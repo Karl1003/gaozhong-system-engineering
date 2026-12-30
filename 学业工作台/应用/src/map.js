@@ -284,9 +284,20 @@ function viewMap(){
     });
     canvas = mapTreeSvg(chap.title, kids, { width: 780, rootW: 164, titleMax: 22 });
   } else {
-    lead = `<div class="page-head"><div><div class="kicker">思维导图 · 第四层 · 节</div><h1>${mapMxEsc(sec.title)}</h1><p class="sub" data-ex>一张图看全：核心知识、易错考法、前后衔接；不用再翻三段文字。</p></div><div class="actions"><a class="btn ghost" href="#subject/${mapMxEsc(subj.code)}">本科板块 · 逻辑 · 视图</a></div></div>`;
+    const RO = window.WB && window.WB.ReadingOnly;
+    const ro = RO ? RO.of(sec.id) : null;
+    const roRes = ro ? Object.keys(window.WB_RESOURCES || {}).map(k => window.WB_RESOURCES[k]).filter(r => r && r.sectionId === sec.id) : [];
+    const roSub = ro ? '本节仅阅读：先读 ' + ro.count + ' 个节点说明；暂无挂节题，不进入学习运行、不计过关。' : '一张图看全：核心知识、易错考法、前后衔接；不用再翻三段文字。';
+    lead = `<div class="page-head"><div><div class="kicker">思维导图 · 第四层 · 节</div><h1>${mapMxEsc(sec.title)} ${ro ? RO.badge(sec.id) : ''}</h1>${ro ? `<p class="footnote map-ro-sub">${roSub}</p>` : `<p class="sub" data-ex>${roSub}</p>`}</div><div class="actions"><a class="btn ghost" href="#subject/${mapMxEsc(subj.code)}">本科板块 · 逻辑 · 视图</a></div></div>`;
     canvas = mapSectionMindSvg(sec, { width: 780, rootW: 156 });
-    aside = `<div class="card map-col map-next"><div class="kicker">学完这一节</div>
+    aside = ro ? `<div class="card map-col map-next"><div class="kicker">读这一节</div>
+      <div class="map-next-acts">
+        <button class="btn small" data-action="open-kn-sec" data-code="${mapMxEsc(subj.code)}" data-ci="${ci}" data-si="${si}">看本节节点</button>
+        ${roRes.length ? `<a class="btn ghost small" href="${mapMxEsc(roRes[0].url)}" target="_blank" rel="noopener">看外部讲解</a>` : ''}
+        <button class="btn ghost small" data-nav="knowledge">回解行相应</button>
+      </div>
+      <p class="footnote">本节仅阅读：先读 ${ro.count} 个节点说明；暂无挂节题，不进入学习运行、不计过关。</p>
+    </div>` : `<div class="card map-col map-next"><div class="kicker">学完这一节</div>
       <div class="map-next-acts">
         <button class="btn small" data-action="open-subject" data-subject="${mapMxEsc(subj.code)}">回本科板块</button>
         <button class="btn ghost small" data-nav="practice">去真实题库</button>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人的系统 · 录入器 v0.3</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1f2328;--tx2:#5b636e;--line:#e3ded4;--acc:#2f6f5e;--rose:#a33}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:17px}.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--tx2)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--tx2);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:54px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:140px}
+button.primary{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;margin-top:10px}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;margin:4px 6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.muted{color:var(--tx2);font-size:13px}.small{font-size:12px}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;background:#eef3f1;color:var(--acc)}
+.tag.b{background:#f3efe6;color:#8a6a1f}.tag.c{background:#f6e9e9;color:var(--rose)}
+.hide{display:none}
+footer{max-width:980px;margin:0 auto;padding:0 16px 30px;color:var(--tx2);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <b>人的系统 · 录入器 v0.3</b>
+  <span class="pill" id="userPill">用户：u-main</span>
+  <span class="pill" id="devPill">设备：—</span>
+  <span class="pill">6 类 + 2 横切 · 数据只在本机</span>
+</header>
+<main>
+  <div class="tabs" id="tabs">
+    <button data-tab="entry" class="on">录入</button>
+    <button data-tab="list">记录</button>
+    <button data-tab="triage">迷茫自查</button>
+    <button data-tab="stats">统计</button>
+    <button data-tab="settings">设置 / 用户 / 导入导出</button>
+  </div>
+
+  <section id="tab-entry">
+    <div class="card">
+      <label for="type">类别（6 类）</label>
+      <select id="type">
+        <option value="state">① 状态 State（情绪/精力/压力/专注/动机/自我效能）</option>
+        <option value="change">② 变化 Change（之前→之后 + 触发 + 恢复）</option>
+        <option value="plan">③ 计划 Plan（目标/期限/if-then/承诺）</option>
+        <option value="method">④ 方法 Method（策略/时机/效果/失败条件）</option>
+        <option value="progress">⑤ 进度 Progress（科目/节/时长/证据）</option>
+        <option value="context">⑥ 情境 Context（场景/支持/规范压力/地点）</option>
+      </select>
+      <div id="fields"></div>
+      <div class="row" style="margin-top:10px">
+        <div><label>来源（横切 B 溯源）</label><select id="src"><option value="self">self 自记</option><option value="other">other 他人告知</option><option value="system">system 系统生成</option></select></div>
+        <div><label>可信度（横切 B）</label><select id="conf"><option value="A">A 直接观察/即时</option><option value="B">B 回忆/转述</option><option value="C">C 推测/补记</option></select></div>
+      </div>
+      <label>备注（可选）</label><input id="commonNote">
+      <button class="primary" id="saveBtn">保存这条记录</button>
+      <span id="saveMsg" class="muted small"></span>
+    </div>
+  </section>
+
+  <section id="tab-triage" class="hide">
+    <div class="card">
+      <h3 style="margin:0 0 6px">迷茫时，先看这一句</h3>
+      <p class="muted small">选最像现在的你（每类 ≥2 个「是」计 1 票），按编号做一件事（5—20 分钟）。不是诊断，是自我整理。</p>
+      <div class="row"><div><label>最近一条 state 的精力（可选）</label><select id="tr-energy"><option value="">没记 / 不想填</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
+      <div id="tr-qs"></div>
+      <button class="primary" id="tr-run">看建议</button> <button class="ghost" id="tr-reset">清空</button>
+      <div id="tr-result" style="margin-top:10px"></div>
+    </div>
+  </section>
+  <section id="tab-list" class="hide">
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <div><label>类别筛选</label><select id="filterType"><option value="">全部</option></select></div>
+        <div><label>条数</label><span id="count" class="muted"></span></div>
+      </div>
+      <table id="listTable"><thead><tr><th>时间</th><th>类</th><th>内容</th><th>溯源</th><th></th></tr></thead><tbody></tbody></table>
+      <p class="muted small" id="emptyTip">还没有记录。</p>
+    </div>
+  </section>
+
+  <section id="tab-stats" class="hide"><div class="card" id="statsBox"></div></section>
+
+  <section id="tab-settings" class="hide">
+    <div class="card">
+      <h3 style="margin:0 0 6px">用户（横切 A 身份与隐私）</h3>
+      <p class="muted small">不同用户记录分开存放（键空间 <code>sz-human-v2:&lt;userId&gt;:records</code>），互不可见。现阶段默认只有 u-main。</p>
+      <div class="row">
+        <div><label>当前用户</label><select id="userSel"></select></div>
+        <div><label>新建用户（id）</label><input id="newUser" placeholder="例：u-main"></div>
+      </div>
+      <button class="ghost" id="switchUser">切换 / 创建</button>
+      <button class="ghost" id="exportBtn">导出当前用户 JSON</button>
+      <button class="ghost" id="importBtn">导入 JSON</button>
+      <input type="file" id="fileInput" accept="application/json" class="hide">
+      <button class="ghost" id="clearBtn" style="color:var(--rose)">清空当前用户记录</button>
+      <p class="muted small" id="settingsMsg"></p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px">边界</h3>
+      <ul class="small muted">
+        <li>数据只在本机浏览器 localStorage，不上传、不联网、不跨用户聚合。</li>
+        <li>不是心理治疗，不做诊断、不贴标签；持续两周以上情绪低落/失眠请拨 12356 或求助专业帮助。</li>
+        <li>工作流运行、闸门、回执属工程系统，不在本工具里。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>人的系统录入器 v0.3 · P-400 法依程式 · 2026-12-30 · 本机原型（新增「迷茫自查」）</footer>
+<script>
+(function(){
+  var P='sz-human-v2:';
+  function ls(k,v){ if(v===undefined){try{return localStorage.getItem(k)}catch(e){return null}} try{localStorage.setItem(k,v)}catch(e){} }
+  function jget(k,d){ try{var s=ls(k); return s?JSON.parse(s):d}catch(e){return d} }
+  function jset(k,v){ ls(k, JSON.stringify(v)) }
+  var device=ls(P+'device'); if(!device){ device='dev-'+Math.random().toString(36).slice(2,10); ls(P+'device',device); }
+  var users=jget(P+'users',null); if(!users){ users=[{id:'u-main',name:'主人',created:new Date().toISOString()}]; jset(P+'users',users); }
+  var curUser=ls(P+'current')||'u-main';
+  function recKey(u){ return P+u+':records'; }
+  function recs(u){ return jget(recKey(u),[]); }
+  function saveRecs(u,a){ jset(recKey(u),a); }
+  var $=function(id){return document.getElementById(id)};
+  var TYPE={state:'状态',change:'变化',plan:'计划',method:'方法',progress:'进度',context:'情境'};
+  var CONF={A:'A',B:'B',C:'C'};
+  var NUM={min:1,max:5,step:1};
+  var DEF={
+    state:[{id:'mood',l:'情绪 1（低）—5（好）',k:'num'},{id:'energy',l:'精力 1—5',k:'num'},{id:'stress',l:'压力 1—5',k:'num'},{id:'focus',l:'专注 1—5',k:'num'},
+      {id:'motivation',l:'动机',k:'sel',o:[['intrinsic','内在（想做）'],['extrinsic','外在（被推着）'],['none','没有']]},{id:'selfEfficacy',l:'自我效能 1—5',k:'num'},{id:'note',l:'一句话',k:'txt'}],
+    change:[{id:'what',l:'发生了什么',k:'txt'},{id:'from',l:'之前',k:'txt'},{id:'to',l:'之后',k:'txt'},{id:'trigger',l:'触发 / 原因',k:'txt'},{id:'recoverMin',l:'恢复到常态（分钟，可空）',k:'num',min:0,max:600}],
+    plan:[{id:'title',l:'目标',k:'txt'},{id:'kind',l:'目标类型',k:'sel',o:[['mastery','掌握目标（学会）'],['performance','表现目标（考好）']]},{id:'due',l:'期限',k:'date'},{id:'ifThen',l:'if-then（如果…就…）',k:'txt'},{id:'commitment',l:'承诺度 1—5',k:'num'},{id:'review',l:'复盘（完成后写）',k:'txt'}],
+    method:[{id:'name',l:'策略 / 方法名',k:'txt'},{id:'when',l:'什么时候用',k:'txt'},{id:'effect',l:'效果 1—5',k:'num'},{id:'fail',l:'失败条件 / 反例',k:'txt'}],
+    progress:[{id:'subject',l:'科目',k:'sel',o:[['语文','语文'],['数学','数学'],['英语','英语'],['物理','物理'],['化学','化学'],['生物','生物']]},{id:'section',l:'节 / 内容',k:'txt'},{id:'minutes',l:'时长（分钟）',k:'num',min:1,max:600},{id:'evidence',l:'证据类型',k:'sel',o:[['A','A 客观证据（做对题/复述）'],['B','B 自述/自评'],['C','C 印象']]},{id:'mastery',l:'掌握自评 1—5（不计掌握度）',k:'num'}],
+    context:[{id:'scene',l:'场景',k:'sel',o:[['school','学校'],['home','家'],['study','自习室/图书馆'],['other','其他']]},{id:'supportFamily',l:'家人支持 1—5',k:'num'},{id:'supportTeacher',l:'老师支持 1—5',k:'num'},{id:'supportPeer',l:'同伴支持 1—5',k:'num'},{id:'normPressure',l:'规范压力 1—5',k:'num'},{id:'place',l:'地点',k:'txt'},{id:'slot',l:'时段',k:'sel',o:[['morning','早'],['noon','午'],['afternoon','下午'],['evening','晚'],['night','夜']]}]
+  };
+  function fieldHtml(f){
+    if(f.k==='sel'){ return '<div><label>'+f.l+'</label><select data-f="'+f.id+'">'+f.o.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></div>'; }
+    if(f.k==='num'){ return '<div><label>'+f.l+'</label><input type="number" data-f="'+f.id+'" value="3" min="'+(f.min!=null?f.min:1)+'" max="'+(f.max!=null?f.max:5)+'"></div>'; }
+    if(f.k==='date'){ return '<div><label>'+f.l+'</label><input type="date" data-f="'+f.id+'"></div>'; }
+    return '<div><label>'+f.l+'</label><input data-f="'+f.id+'" placeholder=""></div>';
+  }
+  function renderFields(){
+    var t=$('type').value; var fs=DEF[t]||[];
+    var rows=''; for(var i=0;i<fs.length;i++){ rows+=fieldHtml(fs[i]); if((i+1)%3===0) rows+='</div><div class="row">'; }
+    $('fields').innerHTML='<div class="row">'+rows+'</div>';
+  }
+  function readFields(){
+    var t=$('type').value; var d={}; var fs=DEF[t]||[];
+    fs.forEach(function(f){ var el=document.querySelector('[data-f="'+f.id+'"]'); if(!el)return; var v=el.value; d[f.id]= f.k==='num' ? (v===''?null:Number(v)) : v; });
+    return d;
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
+  function fmt(ts){ var d=new Date(ts); return d.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); }
+  function summary(r){
+    var d=r.data||{};
+    if(r.type==='state') return '情绪 '+d.mood+' 精力 '+d.energy+' 压力 '+d.stress+' 专注 '+d.focus+' 动机 '+d.motivation+' 效能 '+d.selfEfficacy+(d.note?' · '+d.note:'');
+    if(r.type==='change') return d.what+'：'+d.from+' → '+d.to+(d.trigger?'（'+d.trigger+'）':'')+(d.recoverMin?' · 恢复 '+d.recoverMin+' 分':'');
+    if(r.type==='plan') return d.title+'（'+d.kind+'，'+(d.due||'无期限')+'，承诺 '+d.commitment+'）'+(d.ifThen?' · '+d.ifThen:'');
+    if(r.type==='method') return d.name+' · 效果 '+d.effect+(d.when?' · '+d.when:'')+(d.fail?' · 失败条件：'+d.fail:'');
+    if(r.type==='progress') return d.subject+' · '+d.section+' · '+d.minutes+' 分钟 · 证据 '+d.evidence+' · 自评 '+d.mastery;
+    if(r.type==='context') return d.scene+' · 支持(家/师/伴) '+d.supportFamily+'/'+d.supportTeacher+'/'+d.supportPeer+' · 规范压力 '+d.normPressure+(d.place?' · '+d.place:'');
+    return '';
+  }
+  function renderHeader(){
+    $('userPill').textContent='用户：'+curUser; $('devPill').textContent='设备：'+device.slice(0,8);
+    var sel=$('userSel'); sel.innerHTML=''; users.forEach(function(u){ var o=document.createElement('option'); o.value=u.id; o.textContent=u.id+(u.name?'（'+u.name+'）':''); if(u.id===curUser)o.selected=true; sel.appendChild(o); });
+    var ft=$('filterType'); var cur=ft.value; ft.innerHTML='<option value="">全部</option>'+Object.keys(TYPE).map(function(k){return '<option value="'+k+'">'+TYPE[k]+'</option>'}).join(''); ft.value=cur;
+  }
+  function renderList(){
+    var all=recs(curUser); var f=$('filterType').value; var arr=f?all.filter(function(r){return r.type===f}):all;
+    var tb=$('listTable').querySelector('tbody'); tb.innerHTML='';
+    $('count').textContent=arr.length+' 条（共 '+all.length+' 条）'; $('emptyTip').classList.toggle('hide',arr.length>0);
+    arr.slice().reverse().forEach(function(r){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td class="small">'+fmt(r.ts)+'</td><td><span class="tag">'+(TYPE[r.type]||r.type)+'</span></td><td>'+esc(summary(r))+(r.note?'<div class="muted small">备注：'+esc(r.note)+'</div>':'')+'</td><td><span class="tag '+(r.conf==='B'?'b':r.conf==='C'?'c':'')+'">'+esc(r.src||'self')+'/'+esc(r.conf||'A')+'</span></td><td><button class="ghost" data-del="'+r.id+'">删</button></td>';
+      tb.appendChild(tr);
+    });
+  }
+  function renderStats(){
+    var all=recs(curUser); var by={}; all.forEach(function(r){by[r.type]=(by[r.type]||0)+1});
+    var st=all.filter(function(r){return r.type==='state'});
+    var avg=function(a,k){ if(!a.length)return '—'; var s=0,n=0; a.forEach(function(r){var v=Number(r.data[k]); if(!isNaN(v)){s+=v;n++}}); return n?(s/n).toFixed(1):'—'; };
+    var days={}; all.forEach(function(r){var d=String(r.ts).slice(0,10); days[d]=(days[d]||0)+1});
+    var last7=Object.keys(days).sort().slice(-7).map(function(d){return d.slice(5)+'：'+days[d]}).join('　');
+    var pg=all.filter(function(r){return r.type==='progress'}); var mins=0; pg.forEach(function(r){mins+=Number(r.data.minutes||0)});
+    $('statsBox').innerHTML='<h3 style="margin:0 0 8px">'+esc(curUser)+' 的统计</h3>'+
+      '<p>总数 <b>'+all.length+'</b>　'+Object.keys(TYPE).map(function(k){return TYPE[k]+' '+(by[k]||0)}).join(' · ')+'</p>'+
+      '<p>状态均值：情绪 '+avg(st,'mood')+' / 精力 '+avg(st,'energy')+' / 压力 '+avg(st,'stress')+' / 专注 '+avg(st,'focus')+'（'+st.length+' 次）</p>'+
+      '<p>进度：'+pg.length+' 条，累计 '+mins+' 分钟</p><p class="muted small">最近记录日：'+(last7||'—')+'</p>';
+  }
+  function renderAll(){ renderHeader(); renderList(); renderStats(); }
+
+  $('type').onchange=renderFields;
+  $('saveBtn').onclick=function(){
+    var t=$('type').value; var d=readFields();
+    var arr=recs(curUser);
+    arr.push({id:'h-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6), ts:new Date().toISOString(), type:t, data:d, src:$('src').value, conf:$('conf').value, note:$('commonNote').value.trim(), device:device});
+    saveRecs(curUser,arr);
+    $('saveMsg').textContent='已保存（'+TYPE[t]+'）'; setTimeout(function(){$('saveMsg').textContent=''},2500);
+    $('commonNote').value=''; renderAll();
+  };
+  $('filterType').onchange=renderList;
+  $('listTable').addEventListener('click',function(e){ var id=e.target.getAttribute&&e.target.getAttribute('data-del'); if(!id)return; saveRecs(curUser,recs(curUser).filter(function(r){return r.id!==id})); renderAll(); });
+  $('switchUser').onclick=function(){
+    var v=$('newUser').value.trim();
+    if(v){ if(!users.some(function(u){return u.id===v})){ users.push({id:v,name:'',created:new Date().toISOString()}); jset(P+'users',users); } curUser=v; $('newUser').value=''; }
+    else curUser=$('userSel').value;
+    ls(P+'current',curUser); $('settingsMsg').textContent='当前用户：'+curUser+'（键：'+recKey(curUser)+'）'; renderAll();
+  };
+  $('exportBtn').onclick=function(){
+    var data={schema:'shouzhong/human-record/v0.2', userId:curUser, deviceId:device, exportedAt:new Date().toISOString(), records:recs(curUser)};
+    var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); var a=document.createElement('a');
+    a.href=URL.createObjectURL(b); a.download='human-'+curUser+'-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+    $('settingsMsg').textContent='已导出 '+recs(curUser).length+' 条';
+  };
+  $('importBtn').onclick=function(){ $('fileInput').click(); };
+  $('fileInput').onchange=function(e){
+    var f=e.target.files[0]; if(!f)return; var rd=new FileReader();
+    rd.onload=function(){ try{ var o=JSON.parse(rd.result); var arr=o.records||[]; var cur=recs(curUser); var ids={}; cur.forEach(function(r){ids[r.id]=1});
+      var add=0; arr.forEach(function(r){ if(!ids[r.id]){cur.push(r); add++;} }); saveRecs(curUser,cur); $('settingsMsg').textContent='导入 '+add+' 条（去重后）'; renderAll();
+    }catch(err){ $('settingsMsg').textContent='导入失败：'+err.message; } }; rd.readAsText(f);
+  };
+  $('clearBtn').onclick=function(){ if(!confirm('清空 '+curUser+' 的全部记录？（不影响其他用户）'))return; saveRecs(curUser,[]); $('settingsMsg').textContent='已清空'; renderAll(); };
+  var tabs=$('tabs').querySelectorAll('button');
+  Array.prototype.forEach.call(tabs,function(b){ b.onclick=function(){
+    Array.prototype.forEach.call(tabs,function(x){x.classList.remove('on')}); b.classList.add('on');
+    ['entry','triage','list','stats','settings'].forEach(function(k){ $('tab-'+k).classList.toggle('hide', k!==b.getAttribute('data-tab')); });
+  }; });
+  var trBox = $('tr-qs');
+
+  // ===== 迷茫自查（v0.3 新增）：18 问 → 建议 → 一键记 1 条 method =====
+  var TR = {"classes":[{"cls":"目标缺失","questions":["我说不清今天要做什么？","写了目标但自己不信？","想不出一个 5 分钟内能开始的动作？"],"card":"M-01","psych":"PSY-01"},{"cls":"意义感弱","questions":["知道要做但不知道为什么？","做完了也没什么感觉？","说不出「做这件事是为了谁/为了什么」？"],"card":"M-02","psych":"PSY-12"},{"cls":"受挫","questions":["考砸/卡住后觉得自己不行？","把失败归到「我能力不行」？","同一类题错了又错，不想再看？"],"card":"M-03","psych":"PSY-13"},{"cls":"疲惫","questions":["很累，坐不住，想睡想逃？","连续 2 天以上精力 ≤2 分？","睡得够但还是没劲？"],"card":"M-04","psych":"PSY-01"},{"cls":"比较","questions":["总在看别人分数/进度？","越看越焦虑？","过去 24 小时多次打开排名？"],"card":"M-05","psych":"PSY-12"},{"cls":"信息过载","questions":["要做的事太多，不知道先做哪件？","待办列表 >10 条？","没有「今天」这一格？"],"card":"M-06","psych":"PSY-11"}],"cards":{"M-01":{"id":"M-01","name":"最小下一步","forClass":"目标缺失","when":"说不清今天要做什么、目标写了也不信","steps":["写下今天只做 1 件事（一句话）","缩到 5 分钟内能开始的最小动作","写一句 if-then：如果 [时间/地点]，我就 [动作]","做完打勾；没做就改成更小的一步"],"dose":"5 分钟","notFor":"不适用于已经知道做什么、只是累得动不了（走 M-04）","pitfalls":["目标写成「好好学习」这种无法开始的句子","一次写 5 件事，等于没写","if-then 没写时间地点，落不了地"],"fallback":"5 分钟也做不了 → 再缩小到 1 分钟动作（翻开书/写 1 行）；仍不行 → 走 M-04","recordHint":{"type":"method","fields":["name","when","effect","fail"],"note":"做完写 1 条 method：name=最小下一步，when=用的时机，effect=1—5，fail=没做成的原因"}},"M-02":{"id":"M-02","name":"价值排序三问","forClass":"意义感弱","when":"知道要做但不知道为什么、做了没感觉","steps":["问 3 个为什么：为什么做这件事？再问两次","在答案里找「我自己想要的」那一句","写一句：我想成为 ___，所以今天做 ___","做 10 分钟，记下做完的感觉"],"dose":"10 分钟","notFor":"不替别人做决定；意义感持续缺失超过两周 → 走 PSY-09","pitfalls":["把「别人期待」当成自己的答案","追问变成自我批判","一次追问太久变成空想"],"fallback":"找不到「自己想要的」→ 换成 M-01 先做 1 件小事，做完再回问","recordHint":{"type":"method","fields":["name","when","effect","fail"],"note":"做完写 1 条 method：name=价值排序三问，fail=找不到「自己想要的」那一句"}},"M-03":{"id":"M-03","name":"错题归因换策略","forClass":"受挫","when":"考砸/卡住后觉得「我不行」","steps":["把「我不行」改写成「哪一步卡住」","写出 1 个策略改进（换方法/换例题/问人）","明天用 1 道同类题测一次","记录：之前→之后"],"dose":"15 分钟","notFor":"不把失败全归为策略（睡眠、任务难度也要看）","pitfalls":["把「换策略」变成换更多资料","只写「下次细心」没有具体动作","把失败全归为策略，忽略睡眠与难度"],"fallback":"换策略后 3 天仍无进步 → 找老师/同学问 1 次，或走 PSY-09","recordHint":{"type":"change","fields":["what","from","to","trigger","recoverMin"],"note":"做完写 1 条 change：之前=我不行 → 之后=哪一步卡住 + 策略"}},"M-04":{"id":"M-04","name":"20 分钟恢复 + 任务缩小","forClass":"疲惫","when":"很累、坐不住、想睡想逃（精力 ≤2 分）","steps":["先记 1 条 state（情绪/精力/压力 1—5）","离开屏幕 20 分钟（走动/喝水/小睡）","回来只做 1 件 ≤10 分钟的小任务","做完再决定是否继续"],"dose":"20 分钟","notFor":"连续两周以上情绪低落/失眠 → 立即走 PSY-09（12356 / 12355）","pitfalls":["用刷手机当恢复（不是休息）","恢复后马上又上高强度","把疲惫当懒，骂自己"],"fallback":"连续两周以上情绪低落/失眠 → 立即走 PSY-09（12356 / 12355）","recordHint":{"type":"state","fields":["mood","energy","stress","focus","selfEfficacy"],"note":"先写 1 条 state（记录当下精力），恢复后再写 1 条 state 对比"}},"M-05":{"id":"M-05","name":"只和昨天的自己比","forClass":"比较","when":"总在看别人分数/进度，越看越焦虑","steps":["写下昨天 1 个具体进步（哪怕 1 道题）","关掉排名/他人进度 10 分钟","做 1 道题或 1 页复习","记下今天的 1 个进步"],"dose":"10 分钟","notFor":"不否认排名的信息价值（可看，但不作自我评价）","pitfalls":["把「不看排名」变成逃避考试信息","只写「我很好」不写具体进步","和别人比变成和自己比焦虑"],"fallback":"比完更焦虑 → 停止比较 10 分钟，做 1 道最简单的题（走 M-01）","recordHint":{"type":"change","fields":["what","from","to","trigger","recoverMin"],"note":"做完写 1 条 change：之前=和他人比 → 之后=和昨天的自己比"}},"M-06":{"id":"M-06","name":"三格收纳","forClass":"信息过载","when":"要做的事太多，不知道先做哪件","steps":["把待办分成 3 格：今天 / 这周 / 以后","今天格只留 1 件","其余移出视野（关标签页/收进文件夹）","做完今天 1 件再看这周格"],"dose":"5 分钟","notFor":"不删任务（只是移动）；考试当天不适用","pitfalls":["把任务删了而不是移动","三格写得太细，比原来更乱","今天格留 2 件以上"],"fallback":"三格还是乱 → 只留 1 张纸写 1 件事（M-01）","recordHint":{"type":"plan","fields":["title","due","ifThen","commitment"],"note":"做完写 1 条 plan：title=今天只做这一件，due=今天，ifThen=如果…就…"}}},"psychs":{"PSY-01":{"id":"PSY-01","name":"自我调节学习三阶段","mechanism":"计划—执行—反思循环；缺哪一环补哪一环","action":["写计划一行（做什么/多久）","执行后写一句实际发生","反思一句下次改什么"]},"PSY-02":{"id":"PSY-02","name":"动机调节","mechanism":"给任务找到「为什么值得做」能提高坚持","action":["给当前任务写一句「为什么值得做」","把任务和已有目标挂钩","完成后记一句感受"]},"PSY-03":{"id":"PSY-03","name":"自我效能","mechanism":"把「我做不到」拆成「这一步我还没练」","action":["把大任务拆成 10 分钟第一步","先做会的那一道","记下这次靠什么做对"]},"PSY-04":{"id":"PSY-04","name":"成长型思维","mechanism":"能力可通过努力与策略发展","action":["把「我不会」改成「我还没会」","写一条下次策略","找一道同类题再试"]},"PSY-05":{"id":"PSY-05","name":"自我同情","mechanism":"对自己像对朋友说话，降低羞耻感","action":["写一句会对朋友说的话","分清「事实」与「自我攻击」","选一个可做的小动作"]},"PSY-06":{"id":"PSY-06","name":"实施意图（if-then 计划）","mechanism":"把「想做的事」绑定到具体时间地点","action":["写「如果…（时间/地点），就…（动作）」","只定一个","第二天回看是否发生"]},"PSY-07":{"id":"PSY-07","name":"考试焦虑：三动作","mechanism":"先稳住身体，再拆题，再求助","action":["慢呼吸 4-6 次","先做最有把握的一题","写下卡点，考后问老师/同学"]},"PSY-08":{"id":"PSY-08","name":"注意力与环境设计","mechanism":"减少干扰源比「忍住不看」更省力","action":["手机放到视线外","设 25 分钟一段","结束记一次分心次数"]},"PSY-09":{"id":"PSY-09","name":"求助与安全资源","mechanism":"12356 是全国统一心理援助热线（心理咨询、心理疏导、心理危机干预）；12355 是共青团青少年综合服务台（心理疏导、法律咨询）；紧急危险拨 120/110。","action":["先拨打 12356（心理援助热线）或 12355（青少年服务台）","紧急危险时拨 120/110，并告诉可信任的家人或老师","把情况用一句话写进人的系统（状态/变化），方便复盘"]},"PSY-10":{"id":"PSY-10","name":"检索练习（提取练习）","mechanism":"主动回忆（测试）比重复阅读带来更好的长期保持；重复学习会提高「我记得住」的自信，但延迟测试中先测过的保持显著更好。","action":["合上书，先默写/复述要点，再对照课本","把要点变成小题自测，或做 1 道题","记下想不起的地方，下次优先测它"]},"PSY-11":{"id":"PSY-11","name":"间隔练习","mechanism":"把同一内容分散到多天练习比集中在一次更利于长期保持；保持间隔越长，最佳间隔越长（元分析 839 项评估 / 317 个实验 / 184 篇文章）。","action":["把一次复习拆成 3 次，分布在 3 天","考前 1 周用较长间隔（隔 2—3 天）","到期没复习的标红，第二天补"]},"PSY-12":{"id":"PSY-12","name":"三需要：自主 / 胜任 / 归属","mechanism":"胜任（competence）、自主（autonomy）、归属（relatedness）三种基本心理需要被满足时，自我动机与心理健康增强；受阻时动机与幸福感下降。","action":["自主：自己选今天先做哪科、做多久","胜任：任务调到略高于当前水平（做对 7—8 成）","归属：告诉同伴或家人今天的目标"]},"PSY-13":{"id":"PSY-13","name":"成长型思维与归因","mechanism":"把能力看作可培养的：失败归因于策略与努力方式而非「我不行」；思维干预有研究支持，但并非万能。","action":["把「我学不会」改写成「我还没找到方法」","错题旁写一句策略改进","同类错连续 3 次 → 换方法或求助"]}},"priority":["疲惫","目标缺失","信息过载","受挫","比较","意义感弱"],"boundary":"非心理治疗、不诊断、不贴标签、不替代专业帮助；紧急资源 120/110/12356；持续两周以上情绪低落/失眠请转专业帮助。"};
+  TR.classes.forEach(function(c, ci){
+    var g = document.createElement('div'); g.style.margin='8px 0';
+    var h = document.createElement('div'); h.style.fontWeight='600'; h.textContent = (ci+1)+' · '+c.cls; g.appendChild(h);
+    c.questions.forEach(function(q, qi){
+      var lab = document.createElement('label'); lab.style.cssText='display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:14px;color:var(--tx);cursor:pointer';
+      var cb = document.createElement('input'); cb.type='checkbox'; cb.setAttribute('data-tr', c.cls+'-'+(qi+1)); cb.style.cssText='width:auto;flex:0 0 auto;margin:4px 0 0';
+      var sp = document.createElement('span'); sp.style.flex='1'; sp.textContent = ['①','②','③'][qi]+' '+q;
+      lab.appendChild(cb); lab.appendChild(sp); g.appendChild(lab);
+    });
+    trBox.appendChild(g);
+  });
+  function trEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
+  function trRecommend(answers, energy, raw){
+    var valid = answers.filter(function(a){ return TR.classes.some(function(x){return x.cls===a}) });
+    if(!valid.length && (energy==='' || energy==null)){ return {cls:null, card:null, psych:null, fallback:true, reason: raw>0 ? ('只勾了 '+raw+' 句「是」：每类 ≥2 个「是」计 1 票（边缘仍可试，但不强推）') : '先记 1 条 state（情绪/精力/压力 1—5），再选自查句'}; }
+    var cls=null, reason='';
+    if(energy!=='' && energy!=null && Number(energy)<=2){ cls='疲惫'; reason='最近一条 state 精力 '+energy+' ≤2'; }
+    else if(valid.length){ var cnt={}; valid.forEach(function(a){cnt[a]=(cnt[a]||0)+1}); var mx=Math.max.apply(null,Object.values(cnt)); cls=TR.priority.filter(function(c){return cnt[c]===mx})[0]||valid[0]; reason='自查命中 '+valid.length+' 票：'+Object.keys(cnt).map(function(k){return k+'×'+cnt[k]}).join('、'); }
+    else { return {cls:null, card:null, psych:null, fallback:true, reason:'精力未见低：再勾几句自查（每类 ≥2 个「是」计 1 票）'}; }
+    var hit = TR.classes.filter(function(x){return x.cls===cls})[0];
+    return {cls:cls, card:hit?hit.card:null, psych:hit?hit.psych:null, fallback:false, reason:reason};
+  }
+  function trRender(r){
+    var box=$('tr-result'); box.setAttribute('data-card', r.card||''); box.setAttribute('data-psych', r.psych||'');
+    if(r.fallback || !r.card){ box.innerHTML='<div class="card"><b>先不出卡</b><p>'+trEsc(r.reason)+'</p></div>'; return; }
+    var c=TR.cards[r.card], p=TR.psychs[r.psych];
+    box.innerHTML='<div class="card" id="tr-card"><div><span class="tag">分型</span>'+trEsc(r.cls)+' <span class="muted small">· '+trEsc(r.reason)+'</span></div>'+
+      '<h3 style="margin:6px 0 2px">'+trEsc(c.id)+' '+trEsc(c.name)+'</h3>'+
+      '<p class="muted small">适用：'+trEsc(c.when)+' ｜ 剂量：'+trEsc(c.dose)+'</p>'+
+      '<b>按这 '+c.steps.length+' 步做一件事：</b><ol>'+c.steps.map(function(x){return '<li>'+trEsc(x)+'</li>'}).join('')+'</ol>'+
+      '<b>常见坑：</b><ul>'+c.pitfalls.map(function(x){return '<li>'+trEsc(x)+'</li>'}).join('')+'</ul>'+
+      '<b>做不成时回退：</b>'+trEsc(c.fallback)+'<br>'+
+      '<b>不适用：</b>'+trEsc(c.notFor)+'<br>'+
+      '<span class="tag">心理卡</span>'+trEsc(p.id)+' '+trEsc(p.name)+' <span class="muted small">— '+trEsc(p.mechanism)+'</span>'+
+      '<div style="margin-top:8px"><button class="primary" id="tr-save">把这次记成 1 条 method（' + trEsc(c.name) + '）</button> <span id="tr-msg" class="muted small"></span></div></div>';
+    var btn=$('tr-save');
+    if(btn) btn.onclick=function(){
+      var arr=recs(curUser);
+      arr.push({id:'h-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6), ts:new Date().toISOString(), type:'method',
+        data:{name:c.id+' '+c.name, when:'迷茫自查：'+r.cls, effect:3, fail:''}, src:'self', conf:'A', note:'迷茫自查推荐 '+c.id+'（'+r.cls+'）· '+(r.reason||''), device:device});
+      saveRecs(curUser,arr); $('tr-msg').textContent='已记 1 条 method（记录页可见）'; renderAll();
+    };
+  }
+  $('tr-run').onclick=function(){
+    var answers=[]; trBox.querySelectorAll('input[type=checkbox]:checked').forEach(function(cb){ answers.push(cb.getAttribute('data-tr').split('-')[0]) });
+    var votes=[]; TR.classes.forEach(function(c){ var n=answers.filter(function(a){return a===c.cls}).length; if(n>=2){ for(var i=0;i<n;i++) votes.push(c.cls); } });
+    var r=trRecommend(votes, $('tr-energy').value, answers.length); window.__trLast=r; trRender(r);
+  };
+  $('tr-reset').onclick=function(){ trBox.querySelectorAll('input[type=checkbox]').forEach(function(cb){cb.checked=false}); $('tr-energy').value=''; var b=$('tr-result'); b.innerHTML=''; b.removeAttribute('data-card'); b.removeAttribute('data-psych'); };
+  renderFields(); renderAll();
+})();
+</script>
+</body>
+</html>

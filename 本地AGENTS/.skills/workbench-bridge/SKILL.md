@@ -16,7 +16,9 @@ description: 学业工作台的内容互连与导入：地图四层到板块、�
 ## 硬规则
 
 - 板块 id 只在 `DATA.boards.boards` 里定义；主题到板块的映射只放在 `tool-bridge.js` 的 `TOPIC_BOARD`，不在工具站另抄一份。
+- 任意对象到工具 / 功能 / 面板的连接统一走 `应用/src/connect.js` 的 `WB.connect`：新出链用 `WB.connect.register` 注册 provider，不新写一套静态入口；顶部「连接」/`Alt+L`/`Alt+F` 共享同一面板。
 - 跨源不能直接调父页函数：工具站 `postMessage`，工作台 `tool-bridge` 接收；消息必须校验来源是本页 iframe。
+- 工具页要唤起工作台连接面板时发 `{type:'wb-connect', subject?}`（subject 只接受 `WL/HX/SW/SX`），由 `tool-bridge` 校验来源后调用 `WB.connect.open({hash:'#/subject/<code>'})`；不得自行拼路由或直调父页。
 - 工具站不知道工作台路由；它只发 `{type:'wb-open-board', query, cat}`，路由由工作台决定。
 - 外链能内嵌才内嵌；不能内嵌的保留浏览器并在文案里说明原因，不假装内化。
 - 课表导入只改工作台内 `ut.schedule`，不新建第二份课程表。
@@ -43,6 +45,7 @@ cd E:\高中系统工程
 node 本地AGENTS\.skills\workbench-bridge\scripts\check-bridges.mjs
 node 学业工作台\工具链\巧传成范\tools\check-schedule.mjs
 cd 学业工作台\应用
+node scripts\check-connect.mjs
 node scripts\check-render.mjs
 pwsh scripts\check-all.ps1
 ```

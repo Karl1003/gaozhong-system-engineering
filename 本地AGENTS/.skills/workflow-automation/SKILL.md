@@ -25,7 +25,7 @@ description: 维护学业工作台的 skill 注册表、工作流与自动运行
 | 改工作台源码、配置、构建、闸门 | `gaozhong-system-workbench`、`engineering-playbook` | `workbench-capability-loop`；收尾 `build-all -VerifyIdempotent` + `check-all` |
 | 写或并专题源 | `topic-build`、`workbench-content` | `gate.topics` → `content-intake` → 全量 `gate.all` |
 | 改内容卡、板块、引用 | `workbench-content`、`workbench-bridge` | `content-intake` → `workbench-capability-loop` |
-| 改虚拟实验室、实验卡、模型或数学模块 | `lab-automation`、`lab-interactive-builder` | `lab-delivery`（`lab.verify` 可单独巡检） |
+| 改虚拟实验室、实验卡、模型或数学模块 | `lab-automation`、`lab-interactive-builder` | `lab-delivery`（构建+双轮回归+verify）；全链路 V3 用 `lab-v3`（缺口审计→开源侦察→吸收闸门→构建→回归→verify→证据，读 `lab-v3-workflow`） |
 | 改项目 Skill / 打包 | `skill-packager`、`workflow-automation` | `skill-release`（校验→打包→扫描） |
 | 做复盘、提案、受控改 Skill | `workbench-evolve` | `weekly-evolve` 或 `run-workflow` 后 `apply-skill-change.mjs` |
 | 清理废料、压缩上下文、更新工程现状 | `workspace-upkeep` | `scan-waste.mjs` → 归档/删除 → 现状文档 → `build-all -VerifyIdempotent` + `check-all` |
@@ -34,6 +34,7 @@ description: 维护学业工作台的 skill 注册表、工作流与自动运行
 | 外包可判定、只读回稿任务 | `waibao-dispatch` | `outsource-first` |
 | 学习记录补录 | `study-backfill` | 只写 `工作台账/学习记录/记录.jsonl`，不改产品 |
 | 改外观动效、桥接 | `workbench-fx`、`workbench-bridge` | `workbench-capability-loop` 的专项检查 |
+| 改总览建议卡、自动轮播、就地偏好、设置页归并 | `workbench-usability`、`workbench-fx` | `ui-interaction-loop`（可用性检查 → 视觉专项 → 全量闸门 → 自进化扫描） |
 
 规则：只与本任务相关的技能才读；通用教材处理技能不要拿来改工作台，产品/内容技能也不要拿去批量处理外部教材。
 
@@ -82,3 +83,5 @@ pwsh 本地AGENTS\工具\auto-run.ps1 -UninstallTask    # 移除该任务
 - 2026-12-18：路由表加入 `workspace-upkeep`（清理废料、压缩上下文、更新工程现状）；平台资源线技能（`platform-*`、`resource-preset`）不属工作台产品技能，只在数据收集/平台资源任务使用。
 - 2026-12-18（M5D82）：资源线 5 个技能独立成 `platform-resources` 包并入库；路由表增加平台资源检索/接入预设入口，明确不进产品路由。
 - 2026-12-21：新增 `lab-automation` 与 `lab-delivery` 工作流；实验室交付改走 `lab-workflow.mjs` 一条命令链。
+- 2026-12-22：路由表补 `lab-v3` 全链路工作流（8 阶段、每步绑定 Skill/脚本/outputs 闸门）；实验室最新回归优先取 `plugin.json` 的 `labCompose.acceptance`。
+- 2026-12-23：新增 `ui-interaction-loop` 工作流（`workbench.usability` → `workbench.fx` → `gate.all` → `workbench.evolve`），沉淀总览建议合并/自动轮播/就地偏好/设置页归并类改造的验收链；校验 workflows 18 / FAIL 0。

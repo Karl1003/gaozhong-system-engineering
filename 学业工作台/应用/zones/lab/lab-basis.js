@@ -9,6 +9,7 @@
     'ostax-chem-rx':{org:'OpenStax',title:'Chemistry 2e · 4.2 Classifying Chemical Reactions',year:'2024',kind:'开放教材',url:'https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions'},
     'ostax-bio':{org:'OpenStax',title:'Biology 2e',year:'2024',kind:'开放教材',url:'https://openstax.org/details/books/biology-2e'},
     'ostax-bio-passive':{org:'OpenStax',title:'Biology 2e · 5.2 Passive Transport',year:'2024',kind:'开放教材',url:'https://openstax.org/books/biology-2e/pages/5-2-passive-transport'},
+    'nobel-blood':{org:'Nobel Prize',title:'The Blood Typing Game',year:'2026',kind:'教育游戏',url:'https://www.nobelprize.org/games/blood-typing/'},
     'phet-gas':{org:'PhET · University of Colorado Boulder',title:'Gas Properties',year:'2026',kind:'交互仿真',url:'https://phet.colorado.edu/en/simulations/gas-properties'},
     'phet-gas-guide':{org:'PhET',title:'Gas Properties · Teacher Guide (HTML5)',year:'2026',kind:'教师指南',url:'https://phet.colorado.edu/files/teachers-guide/gas-properties-html-guide_en.pdf'},
     'phet-states':{org:'PhET',title:'States of Matter',year:'2026',kind:'交互仿真',url:'https://phet.colorado.edu/en/simulations/states-of-matter'},
@@ -41,6 +42,18 @@
       limits:['斜槽末端不水平时变为斜抛，不能直接套用平抛公式。','空气阻力在轻球或高速时不可忽略；频闪时间间隔须相等。','坐标原点应取小球在斜槽末端时球心的投影位置，不能直接取槽口边缘。'],
       traps:['把斜槽末端位置当作坐标原点，忽略小球半径。','把某点速度方向当成位移方向：tanα = v_y/v₀，不是 y/x。','每次从不同位置释放小球，导致初速度 v₀ 不同。'],
       refs:['ostax-phys','phet-projectile']
+    },
+    'phy:pendulum':{
+      assumption:'摆角小于 5°，单摆在同一竖直平面内做简谐运动；摆线质量、空气阻力忽略；摆长 L 从悬点量到球心；周期公式 T = 2π√(L/g) 成立。',
+      limits:['摆角较大时实际周期大于小角公式值（T ≈ T₀(1 + θ²/16 + …)），测得的 g 会系统偏小，不能用小角公式直接修正。','摆球做圆锥摆时回复力模型不成立；摆球质量不能改变周期，但空气阻力和浮力会影响振动衰减。','g 随纬度、海拔变化，实验只能测当地重力加速度，不能取得“标准值”。'],
+      traps:['摆长漏加小球半径，代入的 L 偏小使 g 偏小。','在最高点开始计时或只测一次全振动，计时误差大。','把 n 次全振动误记为 n+1 次或 n−1 次，使 T 偏小或偏大。','摆角超过 5° 或形成圆锥摆，周期公式不再严格成立。'],
+      refs:['ostax-phys']
+    },
+    'phy:equilibrium':{
+      assumption:'物体视为质点，三个力共点且在同一平面内平衡；绳、杆轻质理想，铰链、滑轮、光滑环无摩擦；晾衣绳总长 L 大于两杆水平距离 d，两边张力相等。',
+      limits:['实际绳、杆有质量或伸长，滑轮/挂钩有摩擦，可能导致两边张力不等或读数偏离理论值。','物体有大小或力不共点时，不能直接当作共点力处理，需考虑力矩平衡。','拉密定理只适用于三力平衡；四力及以上需先合成或正交分解。','辅助圆只在两分力垂直且合力恒定时成立，不能随意套用到一般夹角。'],
+      traps:['把速度方向当作力的方向；漏画支持力或绳张力。','拉密定理中把力与自身的夹角代入，或把另外两力的夹角取错。','动态三角形中把极值角写成固定角度，忽略 α 变化。','晾衣绳不检查 L>d，或把光滑环当作固定结。','把辅助圆用于两力不垂直或合力不恒定的情形。'],
+      refs:['ostax-phys']
     },
     'phy:circuit':{
       assumption:'导线与电表按理想模型处理：电流表内阻为 0、电压表内阻无穷大；电阻为纯电阻且温度影响忽略；电源用恒定电动势 E 与内阻 r 表示。',
@@ -101,6 +114,18 @@
       limits:['有氧装置需先通空气排除 CO₂ 干扰；无氧装置需密封放置消耗 O₂。','石灰水浑浊度只是半定量指标；无氧呼吸也产生 CO₂，不能只凭 CO₂ 判断有氧呼吸。','温度、酵母菌活性与葡萄糖浓度影响呼吸速率，实验需控制变量。'],
       traps:['混淆 NaOH 溶液的作用：吸收空气中的 CO₂，排除对产物检测的干扰。','无氧装置未密封或放置时间不足；酸性重铬酸钾变灰绿色需在酸性条件下观察。','把有氧呼吸第二阶段在线粒体基质、第三阶段在线粒体内膜的场所记反。'],
       refs:['ostax-bio']
+    },
+    'bio:transport':{
+      assumption:'细胞膜以磷脂双分子层为基本支架；自由扩散顺浓度梯度、不需转运蛋白、不耗 ATP；协助扩散顺浓度梯度、需转运蛋白、不耗 ATP；主动运输逆浓度梯度、需载体蛋白并消耗 ATP。模型速度只用于比较方向与限制因素。',
+      limits:['本模型把三种运输方式放在同一张膜上比较，不代表真实细胞中同一物质同时按三种方式运输。','速率公式中的 0.85、1.15、0.75 与饱和阈值 85% 为教学示意系数，不用于定量计算真实通量。','未表现膜电位、协同运输、胞吞胞吐与转运蛋白调控；主动运输也不只发生在膜外低、膜内高的情境。'],
+      traps:['把协助扩散写成需要消耗 ATP，或把主动运输写成不需要载体蛋白。','认为 ATP 抑制剂会让自由扩散和协助扩散也停止；忽略被动运输的动力来自浓度差。','只看箭头方向不看浓度条件，把主动运输的方向固定记为“膜外 → 膜内”。'],
+      refs:['ostax-bio','ostax-bio-passive']
+    },
+    'bio:blood':{
+      assumption:'ABO 血型由红细胞膜上 A、B 抗原和血浆中天然抗A/抗B决定；Rh 阳性红细胞含 D 抗原，Rh 阴性未致敏者通常无抗D，被 D 抗原致敏后产生抗D。输血相容性按主侧（供者红细胞 vs 受者血浆）与次侧（受者红细胞 vs 供者血浆，仅全血）判断。',
+      limits:['模拟只追踪 ABO 与 RhD 两个血型系统，未涉及 Kell、Duffy、Kidd 等其他血型系统及不规则抗体。','交叉配血与凝集现象为教学示意，不能替代真实血型血清学检测、抗体筛查与临床配血。','Rh 致敏概率、抗体滴度与溶血严重程度个体差异大；模拟只表示“会致敏/已致敏”的定性结果。'],
+      traps:['把 Rh 阴性等同于“血浆一定有抗D”：未致敏者通常无抗D，首次输 Rh 阳性血可不凝集但会致敏。','把 O 型当作万能供血者：O 型红细胞可少量输，但 O 型全血含抗A、抗B，可致 A/B/AB 型受者次侧凝集。','把主侧与次侧对象记反：主侧是供者红细胞遇受者血浆，次侧是受者红细胞遇供者血浆。'],
+      refs:['ostax-bio','nobel-blood']
     },
     'bio:pigments':{
       assumption:'叶绿体色素可溶于层析液；溶解度越高，随层析液在滤纸上扩散越快；SiO₂ 助研磨，CaCO₃ 防止叶绿素被酸破坏。',

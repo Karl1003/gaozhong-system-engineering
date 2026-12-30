@@ -79,7 +79,7 @@
     $('#balMassL').textContent=r.massL.toFixed(1)+' g';
     $('#balMassR').textContent=r.massR.toFixed(1)+' g';
     $('#balConserve').textContent=r.balanced?'原子守恒 ✓':'未守恒';
-    $('#balConserve').style.color=r.balanced?'#4ecb8f':'#ef6b6b';
+    $('#balConserve').style.color=r.balanced?'var(--green)':'var(--red)';
   }
   function updateState(statusText, cls, msg){
     var pill=$('#balStatus');
@@ -93,7 +93,7 @@
     var body=$('#balRows');
     if(!st.rows.length){ body.innerHTML='<tr><td colspan="4" class="note">还没有检查记录：配好系数后点“检查配平”</td></tr>'; $('#balCount').textContent='0 条'; return; }
     body.innerHTML=st.rows.slice(0,8).map(function(r){
-      return '<tr><td>'+r.n+'</td><td>'+r.eq+'</td><td>'+(r.ok?'<span style="color:#4ecb8f">已配平</span>':'<span style="color:#f5d7a5">未配平</span>')+'</td><td>'+r.note+'</td></tr>';
+      return '<tr><td>'+r.n+'</td><td>'+r.eq+'</td><td>'+(r.ok?'<span style="color:var(--green)">已配平</span>':'<span style="color:var(--amber)">未配平</span>')+'</td><td>'+r.note+'</td></tr>';
     }).join('');
     $('#balCount').textContent=st.rows.length+' 条';
   }

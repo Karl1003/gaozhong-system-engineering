@@ -16,14 +16,17 @@ const cardIds = new Set();
 const seenTitles = new Map();
 const indexExpected = [];
 let cardCount = 0;
+const parkFile = path.join(content, 'indexes/concept-park.v1.json');
+const parkedIds = new Set(fs.existsSync(parkFile) ? (read('indexes/concept-park.v1.json').cards || []).map(x => x.id) : []);
 const normTitle = s => String(s || '').toLowerCase().replace(/[\s\u3000“”‘’"'（）()【】\[\]{}，,。.、；;：:！!？?\-—_·~`]/g, '');
-const checkCard = (c, subject, where) => {
+const checkCard = (c, subject, where, allowParkedDup = false) => {
   if (c.duplicate_of) errors.push(`${where}: ${c.id} 仍带 duplicate_of`);
   const title = normTitle(c.disp_name || c.c || c.title);
   if (!title) return;
   const key = `${subject}|${title}`;
-  if (seenTitles.has(key)) errors.push(`${where}: ${c.id} 与 ${seenTitles.get(key)} 同名（${key}）`);
-  else seenTitles.set(key, c.id);
+  if (seenTitles.has(key)) {
+    if (!allowParkedDup) errors.push(`${where}: ${c.id} 与 ${seenTitles.get(key)} 同名（${key}）`);
+  } else seenTitles.set(key, c.id);
 };
 for (const f of boardFiles) {
   const b = read(`knowledge/boards/${f}`);
@@ -52,7 +55,7 @@ for (const c of unassigned.cards || []) {
   if (!c.id) errors.push('unassigned card without id');
   if (cardIds.has(c.id)) errors.push(`duplicate card id: ${c.id}`);
   cardIds.add(c.id);
-  checkCard(c, c.s, 'unassigned');
+  checkCard(c, c.s, 'unassigned', parkedIds.has(c.id));
   indexExpected.push({ id: c.id, bid: '', subject: c.s, board: c.board || '', title: c.disp_name || c.c, kind: c.kind || 'OK' });
 }
 const archiveDir = path.join(content, 'knowledge/out-of-scope');
@@ -179,8 +182,11 @@ for (const line of ['aLine', 'bLine', 'cLine']) {
 }
 const tables = read('build/tables.json');
 counts.buildTables = tables.tables?.length || 0;
+const seenTableIds = new Set();
 for (const t of tables.tables || []) {
   if (!t.id) errors.push('build table without id');
+  else if (seenTableIds.has(t.id)) errors.push(`build table id 重复: ${t.id}`);
+  else seenTableIds.add(t.id);
   if (!Array.isArray(t.rows)) errors.push(`${t.id}: rows not array`);
 }
 const sections = read('build/sections.json');

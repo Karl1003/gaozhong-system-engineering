@@ -1,0 +1,30 @@
+{
+  "schema": "shouzhong/content-contract/v0.1-draft",
+  "id": "learning.plan-psych-cards",
+  "status": "draft（写窗冻结中；进 content/learning/ 需另过内容契约校验与总装受理）",
+  "owner": "P-400（数据与校验）+ 主线（落位与投影）+ P-406（心理卡边界）",
+  "targets": [
+    {
+      "file": "content/learning/plan-cards.json",
+      "schema": "shouzhong/plan-card/v0.1",
+      "projection": "构建脚本生成 应用/data/plan-cards.js；法依程式页「计划」面板只读投影",
+      "required": ["id", "title", "level", "owner", "start", "due", "goal", "scope", "acceptance", "steps", "status", "rollback"],
+      "enums": { "level": ["stage", "week", "day", "project"], "status": ["todo", "doing", "done", "paused"] },
+      "idRule": "^PLAN-\\d{8}-\\d{2}$"
+    },
+    {
+      "file": "content/learning/psych-cards.json",
+      "schema": "shouzhong/psych-card/v0.1",
+      "projection": "构建脚本生成 应用/data/psych-cards.js；法依程式页「心理与动力」卡片只读投影",
+      "required": ["id", "name", "source", "mechanism", "when", "action", "notFor", "evidence", "boundary"],
+      "idRule": "^PSY-\\d{2}$",
+      "boundaryRule": "全局 boundary 与每张卡 boundary 均含 12356；全局声明非心理治疗、不诊断"
+    }
+  ],
+  "source": "回执/P-400/deliverables/治理信息与按键审计-20261229/04-计划卡与心理卡数据.json（psychCards 每卡 boundary 已统一为全局文案，v0.2）",
+  "validator": "回执/P-400/deliverables/计划心理卡-内容契约-20261229/validate-plan-psych.mjs",
+  "acceptance": "node validate-plan-psych.mjs → {\"ok\":true} exit 0；反例（卡 boundary 缺 12356 / 计划卡 id 重复 / 出现「确诊」）exit 1",
+  "forbidden": ["诊断或评估病理", "贴标签", "替代专业帮助", "建第二账本", "新增一级导航"],
+  "boundary": "紧急资源 120/110/12356；持续两周以上情绪低落/失眠请转专业帮助。",
+  "rollback": "删两份 content/learning/*.json 与对应 应用/data/*.js 投影；页面卡片随之空态"
+}

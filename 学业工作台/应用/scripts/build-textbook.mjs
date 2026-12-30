@@ -55,7 +55,7 @@ for (const book of index.books) {
     groups: [{ id: 'tb-' + code, title: book.book, note: '按节展开，页标 [p.N] 为 PDF 页码；原文照录，不改编。', items }]
   };
   const rel = path.join(OUT, 'textbook-' + code + '.js');
-  fs.writeFileSync(rel, `window.__SUBVIEW__=window.__SUBVIEW__||{};window.__SUBVIEW__[${JSON.stringify('textbook-' + code)}]=${JSON.stringify(data)};\n`);
+  fs.writeFileSync(rel, `window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["subview/textbook-${code}"]={"schema":"workbench/subview/v1","version":"1.0.0"};window.__SUBVIEW__=window.__SUBVIEW__||{};window.__SUBVIEW__[${JSON.stringify('textbook-' + code)}]=${JSON.stringify(data)};\n`);
   stats.push([code, book.book, book.sections.length, book.totalChars, fs.statSync(rel).size]);
 }
 

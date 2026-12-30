@@ -140,16 +140,17 @@ tissue:{focus:[480,290],label:'植物组织培养',read:'外植体脱分化形�
 pcr:{focus:[580,260],label:'PCR 仪与电泳条带',read:'变性 90～95℃ → 复性 50～60℃ → 延伸 72℃，循环约 30 次',tip:'PCR 需耐高温 DNA 聚合酶、引物、模板、dNTP 与缓冲液；DNA 由负极向正极迁移'}
 };
 var SCENES=Object.assign({},PHY,CHEM,BIO);
+var OVERRIDES={};
 var MAP={};
 function map(ids,scene,opt){ids.split(' ').forEach(function(id){MAP[id]=Object.assign({scene:scene},opt||{})})}
 map('WL-01 WL-02','tape');map('WL-03 WL-11','freefall');map('WL-04','spring');map('WL-05 WL-06 WL-08','forces');map('WL-07','incline');map('WL-09','projectile');map('WL-10','circular');map('WL-12','capacitor');map('WL-13 WL-14 WL-15','circuit');map('WL-16','collision');map('WL-17','pendulum');map('WL-18','refraction');map('WL-19','interference');map('WL-20 WL-21 WL-22','induction');map('WL-23','oilfilm');map('WL-24','gas');
 map('HX-LAB-1.1','colloid');map('HX-LAB-1.2','conductivity');map('HX-LAB-1.3','ionic');map('HX-LAB-2.1 HX-LAB-2.3','sodium');map('HX-LAB-2.2 HX-LAB-2.6 HX-LAB-2.7','flame');map('HX-LAB-2.4','ionic');map('HX-LAB-2.5','thermal');map('HX-LAB-2.8','chlorine');map('HX-LAB-2.9 HX-LAB-16','ionic');map('HX-LAB-2.10 HX-LAB-1','solution');map('HX-LAB-11','titration');map('HX-LAB-3.1 HX-LAB-3.2 HX-LAB-3.3 HX-LAB-2','iron');map('HX-LAB-3.4 HX-LAB-3.5','amphoteric');map('HX-LAB-3.5b HX-LAB-9','tubeheat');map('HX-LAB-4.1 HX-LAB-3','halogen');map('HX-LAB-4','ionic');map('HX-LAB-5','sulfur');map('HX-LAB-6 HX-LAB-13 HX-LAB-14 HX-LAB-15','electrochem');map('HX-LAB-7','rate');map('HX-LAB-8','molecule');map('HX-LAB-10','equilibrium');map('HX-LAB-12','hydrolysis');map('HX-LAB-17','complex');map('HX-LAB-18','ester');map('HX-LAB-19','functional');map('HX-LAB-20','sugar');
-map('SW-01 SW-06 SW-08','cellfield');map('SW-07','cellmodel');map('SW-02 SW-04','biomolecules');map('SW-03 SW-16 SW-35','dna_rna');map('SW-05','membrane');map('SW-12 SW-14 SW-15 SW-17','mitosis');map('SW-09','enzyme');map('SW-10','respiration');map('SW-11','pigments');map('SW-13 SW-18 SW-19 SW-20','genetics');map('SW-21','ph');map('SW-22','auxin');map('SW-23 SW-24 SW-25 SW-26 SW-27 SW-28 SW-29 SW-30','ecology');map('SW-31 SW-32 SW-33','ferment');map('SW-34','tissue');map('SW-36','pcr');
+map('SW-01 SW-06 SW-08','cellfield');map('SW-07','cellmodel');map('SW-02 SW-04','biomolecules');map('SW-03 SW-16 SW-35','dna_rna');map('SW-05','membrane');map('SW-12 SW-14 SW-15 SW-17','mitosis');map('SW-09 SW-37 SW-38','enzyme');map('SW-10','respiration');map('SW-11 SW-39','pigments');map('SW-13 SW-18 SW-19 SW-20','genetics');map('SW-21','ph');map('SW-22','auxin');map('SW-23 SW-24 SW-25 SW-26 SW-27 SW-28 SW-29 SW-30','ecology');map('SW-31 SW-32 SW-33','ferment');map('SW-34','tissue');map('SW-36','pcr');
 function sceneOf(lab){var m=MAP[lab.id]||{};var name=m.scene||(lab.s==='WL'?'incline':lab.s==='HX'?'flame':'cellfield');return Object.assign({name:name},m)}
 function draw(c,lab,env){
   var pal=env.pal||readPalette();
   backdrop(c,pal);
-  var info=sceneOf(lab);var fn=SCENES[info.name]||PHY.incline;
+  var info=sceneOf(lab);var fn=OVERRIDES[info.name]||SCENES[info.name]||PHY.incline;
   var err=null;
   try{fn(c,lab,env,info)}catch(e){
     err=String(e&&e.message||e);
@@ -168,5 +169,5 @@ function detail(lab,env){
   if(d.track){try{var f=d.track(lab||{},e,t);if(f&&f.length===2)focus=f}catch(err){}}
   return {scene:info.name,focus:[clamp(focus[0],40,920),clamp(focus[1],60,480)],label:d.label,read:d.read,tip:d.tip};
 }
-window.DemoStage={draw:draw,sceneOf:sceneOf,detail:detail,details:function(){return Object.keys(DETAILS)},detailCount:function(){return Object.keys(DETAILS).length},scenes:function(){return Object.keys(SCENES)},mapping:MAP,palette:readPalette};
+window.DemoStage={draw:draw,sceneOf:sceneOf,detail:detail,override:function(name,fn){OVERRIDES[name]=fn},details:function(){return Object.keys(DETAILS)},detailCount:function(){return Object.keys(DETAILS).length},scenes:function(){return Object.keys(SCENES)},mapping:MAP,palette:readPalette};
 })();

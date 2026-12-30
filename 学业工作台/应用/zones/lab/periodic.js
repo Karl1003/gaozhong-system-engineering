@@ -4,7 +4,7 @@
   var DATA=window.PERIODIC_TABLE;
   if(!DATA) return;
   var root=null, searchEl=null, focusEl=null, catsEl=null, legendEl=null, gridEl=null, detailEl=null, countEl=null;
-  var state={ q:'', cat:'all', focusOnly:false, z:0 };
+  var state={ q:'', cat:'all', focusOnly:false, z:0, spCat:'all', eqIo:false };
   var SHELL_NAMES=['K','L','M','N','O','P','Q'];
   var MODEL_OF={'H₂O':'h2o','CO₂':'co2','CH₄':'ch4','NH₃':'nh3','SO₂':'so2','NaCl':'nacl'};
   var QUICK=['H','C','N','O','Na','Mg','Al','Si','Cl','Fe','Cu','Ag'];
@@ -49,6 +49,34 @@
     }
     s+='</svg>';
     return s;
+  }
+  function dotSvg(e){
+    var sh=e.sh||[], outer=sh.length?sh[sh.length-1]:0, c=46;
+    if(outer>8) return '<div class="pt-dot pt-dot-wide"><b>最外层 '+outer+' e⁻</b><span>超出八隅体，按价层电子与成键分析</span></div>';
+    var pos=[[46,14],[64,25],[77,46],[64,67],[46,78],[28,67],[15,46],[28,25]], dots='';
+    for(var i=0;i<outer;i++) dots+='<circle cx="'+pos[i][0]+'" cy="'+pos[i][1]+'" r="3.2" fill="#ffd166"/>';
+    var label=e.s+' 原子最外层电子式：最外层 '+outer+' 个电子';
+    return '<div class="pt-dot"><svg viewBox="0 0 92 92" width="84" height="84" role="img" aria-label="'+esc(label)+'">'
+      +'<circle cx="46" cy="46" r="27" fill="none" stroke="#2a3644" stroke-dasharray="3 3"/>'
+      +'<text x="46" y="52" text-anchor="middle" font-size="19" font-weight="700" fill="#9fd8ff" font-family="Consolas,monospace">'+esc(e.s)+'</text>'
+      +dots+'</svg><span>最外层电子式</span></div>';
+  }
+  function trendHtml(e){
+    var group=DATA.elements.filter(function(x){ return x.gl===e.gl; }).sort(function(a,b){ return a.z-b.z; });
+    var period=DATA.elements.filter(function(x){ return x.p===e.p; }).sort(function(a,b){ return a.z-b.z; });
+    function chips(list){
+      return list.map(function(x){
+        var cur=x.z===e.z, layers=(x.sh||[]).length, en=(x.en==null||x.en==='')?'—':x.en;
+        return '<button type="button" class="pt-elchip'+(cur?' cur':'')+'" data-z="'+x.z+'"'+(cur?' aria-current="true"':'')
+          +' title="'+esc(x.n+' · '+x.s+' · 电子层 '+layers+' · 电负性 '+en)+'">'+esc(x.s)+'<small>'+layers+'层 · EN '+esc(en)+'</small></button>';
+      }).join('');
+    }
+    return '<div class="pt-sub">同族 / 同周期对比 · Periodic trend</div>'
+      +'<div class="pt-trend" data-trend="'+e.z+'">'
+      +'<div class="pt-trend-row"><span class="pt-trend-k">同族 '+esc(e.gl)+'</span><div class="pt-trend-chips">'+chips(group)+'</div></div>'
+      +'<div class="pt-trend-row"><span class="pt-trend-k">第 '+e.p+' 周期</span><div class="pt-trend-chips">'+chips(period)+'</div></div>'
+      +'<p class="pt-empty-note">横向看电子层数相同、核电荷数递增；纵向看最外层电子数相同、电子层数递增。点相邻元素可直接换看。</p>'
+      +'</div>';
   }
   function applyFilter(){
     var q=(state.q||'').trim().toLowerCase();
@@ -111,20 +139,36 @@
     var e=byZ[z];
     if(!e){ renderEmpty(); return; }
     var cat=catOf(e);
-    var sp=(e.sp||[]).map(function(s){
+    var spAll=e.sp||[], eqAll=e.eq||[];
+    var spCats=[];
+    spAll.forEach(function(s){ if(spCats.indexOf(s.c)<0) spCats.push(s.c); });
+    if(state.spCat!=='all' && spCats.indexOf(state.spCat)<0) state.spCat='all';
+    var sp=spAll.filter(function(s){ return state.spCat==='all' || s.c===state.spCat; }).map(function(s){
       var mk=modelForSpecies(s);
       var sol=(s.so && s.so!=='—') ? '<i>溶解性：'+esc(s.so)+'</i>' : '';
       return '<div class="pt-sp"><div class="pt-sp-top"><b>'+esc(s.f)+'</b><span>'+esc(s.n)+'</span><em>'+esc(s.c)+'</em>'+sol
         +(mk?'<button type="button" class="pt-go" data-model="'+mk+'">看模型 →</button>':'')
         +'</div>'+(s.pi?'<p>'+esc(s.pi)+'</p>':'')+'</div>';
     }).join('');
-    var eqs=(e.eq||[]).map(function(x){
+    var spFilter='';
+    if(spAll.length){
+      spFilter='<div class="pt-filter" aria-label="按物质类别筛选"><button type="button" class="pt-fbtn'+(state.spCat==='all'?' on':'')+'" data-spcat="all">全部 <small>'+spAll.length+'</small></button>'
+        +spCats.map(function(c){ var n=spAll.filter(function(s){ return s.c===c; }).length; return '<button type="button" class="pt-fbtn'+(state.spCat===c?' on':'')+'" data-spcat="'+esc(c)+'">'+esc(c)+' <small>'+n+'</small></button>'; }).join('')
+        +'</div>';
+    }
+    var ioN=eqAll.filter(function(x){ return x.io; }).length;
+    var eqs=eqAll.filter(function(x){ return !state.eqIo || x.io; }).map(function(x){
       var rk=RX_OF_EQ[x.e]||'';
       var tags=(x.t?'<em>'+esc(x.t)+'</em>':'')+(x.cn?'<em>条件：'+esc(x.cn)+'</em>':'')+(x.me?'<em>'+esc(x.me)+'</em>':'')+(rk?'<button type="button" class="pt-go pt-go-rx" data-rx="'+rk+'">看微观演示 →</button>':'');
       return '<div class="pt-eq"><div class="pt-eq-top"><code>'+esc(x.e)+'</code>'+tags+'</div>'
         +(x.io?'<div class="pt-ionic">离子方程式：'+esc(x.io)+'</div>':'')
         +(x.pi?'<p>'+esc(x.pi)+'</p>':'')+'</div>';
     }).join('');
+    var eqFilter='';
+    if(eqAll.length){
+      eqFilter='<div class="pt-filter" aria-label="按方程式类型筛选"><button type="button" class="pt-fbtn'+(state.eqIo?'':' on')+'" data-eqio="0">全部方程式 <small>'+eqAll.length+'</small></button>'
+        +'<button type="button" class="pt-fbtn'+(state.eqIo?' on':'')+'" data-eqio="1"'+(ioN?'':' disabled title="该元素高中反应暂无离子方程式"')+'>只看离子方程式 <small>'+ioN+'</small></button></div>';
+    }
     var pos='第 '+e.p+' 周期 · '+e.gl+(e.b?' · '+e.b+' 区':'');
     var vals=(e.v&&e.v.length)?e.v.join('、'):'—';
     var shells=(e.sh||[]).map(function(n,i){ return (SHELL_NAMES[i]||('n'+(i+1)))+'层 '+n; }).join(' · ');
@@ -136,8 +180,9 @@
       +'<div class="meta"><span class="pt-badge" style="--c:'+cat.color+'">'+esc(cat.label)+'</span>Z = '+e.z+' · 相对原子质量 '+esc(e.m)+'<br>'+esc(pos)+'</div></div></div>'
       +(e.su?'<p class="note" style="margin:0 0 8px">'+esc(e.su)+'</p>':'')
       +(e.f && e.hs?'<div class="pt-callout"><b>高中重点</b>'+esc(e.hs)+'</div>':'')
+      +'<div class="pt-summary"><span><b>'+spAll.length+'</b> 常见物质</span><span><b>'+eqAll.length+'</b> 反应方程</span><span><b>'+ioN+'</b> 离子方程式</span></div>'
       +'<div class="pt-sub">原子结构 · Atomic structure</div>'
-      +'<div class="pt-bohr">'+bohrSvg(e)+'<div class="pt-shells"><b>电子层（由内向外）</b><code>'+esc(shells)+'</code><br><b style="margin-top:6px">电子排布式</b><code>'+esc(e.cf)+'</code></div></div>'
+      +'<div class="pt-bohr">'+bohrSvg(e)+dotSvg(e)+'<div class="pt-shells"><b>电子层（由内向外）</b><code>'+esc(shells)+'</code><br><b style="margin-top:6px">电子排布式</b><code>'+esc(e.cf)+'</code><span class="pt-dot-note">电子式只画最外层电子，不表示离子键或空间构型。</span></div></div>'
       +'<div class="pt-kv">'
       +'<span>原子序数</span><span>Z = '+e.z+'</span>'
       +'<span>相对原子质量</span><span>'+esc(e.m)+'</span>'
@@ -149,21 +194,25 @@
       +'<span>密度</span><span>'+esc(dens)+'</span>'
       +'<span>发现年份</span><span>'+esc(e.yr||'—')+'</span>'
       +'</div>'
+      +trendHtml(e)
       +'<div class="pt-sub">常见化合物 · Compounds</div>'
-      +(sp?'<div class="pt-species">'+sp+'</div>':'<p class="pt-empty-note">非高中重点元素：高中阶段先掌握符号、周期表位置与类别，化合物与反应卡片待补，不编造。</p>')
+      +spFilter
+      +(sp?'<div class="pt-species">'+sp+'</div>':'<p class="pt-empty-note">该元素暂无高中阶段常见物质卡片。</p>')
       +'<div class="pt-sub">常见反应 · Reactions</div>'
-      +(eqs?'<div class="pt-eqs">'+eqs+'</div>':'<p class="pt-empty-note">'+(e.f?'该元素高中阶段不要求书写特征反应方程式。':'暂无高中要求的反应卡片。')+'</p>')
+      +eqFilter
+      +(eqs?'<div class="pt-eqs">'+eqs+'</div>':'<p class="pt-empty-note">'+(state.eqIo?'该元素当前反应列表暂无离子方程式；非离子反应不写离子方程式。':(e.f?'该元素高中阶段不要求书写特征反应方程式。':'暂无高中要求的反应卡片。'))+'</p>')
       +'<div class="pt-actions"><button type="button" class="btn small" id="ptSave">保存到记录本</button></div>';
     var save=$('#ptSave');
     if(save) save.addEventListener('click',function(){
       if(!window.LabNotebook) return;
-      window.LabNotebook.add({lab:'模型 · 元素周期表',experiment:'元素 '+e.s+' '+e.n,summary:'Z='+e.z+'；'+pos+'；排布式 '+e.cf+'；'+(e.sp&&e.sp.length?e.sp.length+' 种常见物质 · '+((e.eq||[]).length)+' 条反应':'非高中重点元素')});
+      window.LabNotebook.add({lab:'模型 · 元素周期表',experiment:'元素 '+e.s+' '+e.n,summary:'Z='+e.z+'；'+pos+'；排布式 '+e.cf+'；'+(e.sp&&e.sp.length?e.sp.length+' 种常见物质 · '+((e.eq||[]).length)+' 条反应 · '+ioN+' 条离子方程式':'非高中重点元素')});
       save.textContent='已保存 ✓'; save.disabled=true; setTimeout(function(){ if(save.isConnected){ save.textContent='保存到记录本'; save.disabled=false; } },1600);
     });
   }
   function select(z,opts){
     if(!byZ[z]) return;
     state.z=z;
+    if(!opts || !opts.keepFilter){ state.spCat='all'; state.eqIo=false; }
     gridEl.querySelectorAll('.pt-cell').forEach(function(b){ b.classList.toggle('sel',Number(b.dataset.z)===z); });
     renderDetail(z);
     if(!opts||!opts.noHash){
@@ -209,8 +258,12 @@
       var b=ev.target.closest('.pt-cell'); if(b) select(Number(b.dataset.z),{scroll:true});
     });
     if(detailEl) detailEl.addEventListener('click',function(ev){
-      var q=ev.target.closest('.pt-quick button');
-      if(q){ select(Number(q.dataset.z),{scroll:true}); return; }
+      var q=ev.target.closest('[data-z]');
+      if(q && !q.classList.contains('cur')){ select(Number(q.dataset.z),{scroll:false,keepFilter:true}); return; }
+      var sf=ev.target.closest('[data-spcat]');
+      if(sf){ state.spCat=sf.dataset.spcat; var sTop=detailEl.scrollTop; renderDetail(state.z); detailEl.scrollTop=sTop; return; }
+      var ef=ev.target.closest('[data-eqio]');
+      if(ef && !ef.disabled){ state.eqIo=ef.dataset.eqio==='1'; var eTop=detailEl.scrollTop; renderDetail(state.z); detailEl.scrollTop=eTop; return; }
       var go=ev.target.closest('.pt-go');
       if(go && go.dataset.model && window.ModelLab && window.ModelLab.openModel){
         window.ModelLab.openModel(go.dataset.model);

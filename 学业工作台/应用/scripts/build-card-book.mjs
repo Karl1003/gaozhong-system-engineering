@@ -97,7 +97,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-const body = 'window.__CARD_BOOK__=' + JSON.stringify(map) + ';\n';
+const body = 'window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["card-book"]={"schema":"workbench/card-book/v1","version":"1.0.0"};\n' + 'window.__CARD_BOOK__=' + JSON.stringify(map) + ';\n';
 const out = path.join(APP, 'data', 'card-book.js');
 fs.writeFileSync(out, body, 'utf8');
 

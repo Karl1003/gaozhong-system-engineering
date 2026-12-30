@@ -60,12 +60,19 @@
   }
   function slideHtml(o) {
     var e = o.esc || esc;
+    /* 排版：短事实进 chips，一句导语进 lead，长依据收进 details；不再把 200+ 字塞成一个段落 */
+    var facts = (o.facts && o.facts.length)
+      ? '<div class="lp-hero-facts">' + o.facts.filter(Boolean).map(function (x) { return '<span class="lp-hero-chip">' + e(x) + '</span>'; }).join('') + '</div>'
+      : '';
+    var lead = o.lead ? '<p class="lp-hero-lead">' + e(o.lead) + '</p>' : '';
+    var more = o.more ? '<details class="lp-hero-more"><summary>' + e(o.moreSummary || '展开查看依据') + '</summary><div class="lp-hero-more-body">' + o.more + '</div></details>' : '';
     return '<div class="hero-slide-head">' +
         (o.pill ? '<span class="pill ' + e(o.tone || 'teal') + '">' + e(o.pill) + '</span>' : '') +
         '<span class="hero-slide-kicker">' + e(o.kicker || '') + '</span>' +
       '</div>' +
       '<div class="lp-hero-step"><b class="hero-slide-title">' + e(o.title || '') + '</b></div>' +
-      (o.meta ? '<p class="lp-hero-reason">' + e(o.meta) + '</p>' : '') +
+      facts + lead + more +
+      (!facts && !lead && !more && o.meta ? '<p class="lp-hero-reason">' + e(o.meta) + '</p>' : '') +
       (o.method ? '<div class="hero-slide-method">' + o.method + '</div>' : '') +
       '<div class="overview-actions">' + o.actions + '</div>';
   }
@@ -90,10 +97,9 @@
   function stepSlide(item, isPrimary, now, slot, ov, resume, escFn) {
     var e = escFn;
     var label = KIND_LABEL[item.kind] || item.kind || '下一步';
-    var meta = [];
-    if (item.reason) meta.push(item.reason);
-    meta.push('约 ' + (item.minutes || now.minutes) + ' 分钟');
-    if (slot) meta.push(slot);
+    var facts = ['约 ' + (item.minutes || now.minutes) + ' 分钟'];
+    if (slot) facts.push(slot);
+    var reason = item.reason || '';
     var acts = '<button class="btn lp-go" data-action="ls-start" data-id="' + e(item.id) + '">' + e(item.primaryLabel || '开始') + ' →</button>';
     if (isPrimary) {
       if (ov.alternates && ov.alternates.length) acts += '<button class="btn ghost" data-action="ls-shuffle">换一个</button>';
@@ -104,7 +110,10 @@
     return slideHtml({
       esc: e, tone: isPrimary ? 'teal' : 'blue', pill: label,
       kicker: isPrimary ? '现在最该做' : '备选建议',
-      title: item.title || '', meta: meta.join(' · '), actions: acts
+      title: item.title || '', facts: facts,
+      lead: reason.length <= 46 ? reason : '',
+      more: reason.length > 46 ? '<p>' + e(reason) + '</p>' : '',
+      moreSummary: '为什么推荐这件', actions: acts
     });
   }
   function examData() {
@@ -126,15 +135,17 @@
     if (!p || !p.items || !p.items.length) return '';
     var j = p.judgement || {};
     var energyLabel = { low: '低精力', mid: '一般', high: '状态好' }[p.energy] || p.energy || '一般';
-    var itemsTxt = p.items.map(function (it, i) {
-      return (i + 1) + '. [' + it.reasonCode + '] ' + it.title + '（' + it.minutes + ' 分钟）';
-    }).join('；');
     var daysTxt = p.examDays == null ? '' : (p.examDays > 0 ? ('离估算考试日还有 ' + p.examDays + ' 天') : (p.examDays === 0 ? '今天就是估算考试日' : '估算考试日已过 ' + Math.abs(p.examDays) + ' 天'));
-    var meta = '调度引擎 v1 · 容量 ' + p.capacityMin + ' 分钟 · 精力 ' + energyLabel + (daysTxt ? ' · ' + daysTxt : '') +
-      '（' + p.exam.date + ' · ' + (p.exam.note || '估算') + '）｜这一节：' + p.range +
-      '｜过关线：' + p.passLine.text + '｜今日 ' + p.items.length + ' 件：' + itemsTxt +
-      (p.deferred && p.deferred.length ? '｜顺延 ' + p.deferred.length + ' 件（不记失败、不改掌握）' : '');
-    var title = p.subjectName + ' ' + p.sliceTitle + ' · 今天 ' + p.items.length + ' 件';
+    var facts = ['容量 ' + p.capacityMin + ' 分钟', '精力 ' + energyLabel, daysTxt, '今日 ' + p.items.length + ' 件'].filter(Boolean);
+    var listHtml = '<ol class="lp-hero-list">' + p.items.map(function (it, i) {
+      return '<li><span class="lp-list-code">' + e(it.reasonCode || '') + '</span><b>' + e(it.title) + '</b><em>' + e(it.minutes) + ' 分钟</em></li>';
+    }).join('') + '</ol>';
+    var more = '<p><b>这一节：</b>' + e(p.range) + '</p>' +
+      '<p><b>过关线：</b>' + e(p.passLine.text) + '</p>' +
+      '<p><b>考试估算：</b>' + e(p.exam.date + ' · ' + (p.exam.note || '估算')) + '</p>' +
+      '<p><b>今日清单：</b></p>' + listHtml +
+      (p.deferred && p.deferred.length ? '<p class="footnote">顺延 ' + p.deferred.length + ' 件：不记失败、不改掌握。</p>' : '');
+    var title = p.subjectName + ' ' + p.sliceTitle;
     var acts = p.items.map(function (it, i) {
       return '<button class="btn' + (i === 0 ? ' lp-go' : ' ghost') + '" data-action="ls-start-sec" data-sec="' + e(it.unitId || p.unitId) + '" data-stage-item="' + e(it.taskId) + '" data-stage-code="' + e(it.reasonCode) + '" data-stage-engine="' + e(p.engineSchema || '') + '">' +
         (i === 0 ? '开始：' : '第 ' + (i + 1) + ' 件：') + e(it.shortTitle || it.title) + ' →</button>';
@@ -148,7 +159,9 @@
       pill: '阶段包 · 调度引擎 v1',
       kicker: '高一上期末 · 当前判定：' + j.state + ' · ' + (j.detail || ''),
       title: title,
-      meta: meta,
+      facts: facts,
+      more: more,
+      moreSummary: '查看调度依据与今日清单（' + p.items.length + ' 项）',
       actions: acts
     });
   }
@@ -163,15 +176,21 @@
     }).filter(Boolean).join(' · ');
     var days = cd.days == null ? '' : (cd.days > 0 ? '离估算考试日还有 ' + cd.days + ' 天' : (cd.days === 0 ? '今天是估算考试日' : '估算考试日已过 ' + Math.abs(cd.days) + ' 天'));
     var first = x.list[0] || {};
-    var meta = '估算 ' + cd.date + '（' + (cd.note || '待学校通知') + '）· 窗口 ' + (cd.window || '') + '。' + (cd.official || '');
+    var facts = ['考试日 ' + cd.date, '窗口 ' + (cd.window || '待定'), '今日六科 ' + x.done + '/' + x.list.length];
+    var more = '<p><b>估算说明：</b>' + e(cd.note || '待学校通知') + '</p>' +
+      (cd.official ? '<p><b>官方口径：</b>' + e(cd.official) + '</p>' : '') +
+      (pick ? '<p><b>真实进度：</b>' + e(pick) + '</p>' : '') +
+      (first.today ? '<p><b>今天（' + e(first.range || '') + '）：</b>' + e(first.today) + '</p>' : '');
     var acts = '<button class="btn lp-go" data-action="focus-dash" data-block="exam">看今天六科（已勾 ' + x.done + '/' + x.list.length + '）↓</button>' +
       '<button class="btn ghost" data-nav="progress">到学情备考模式</button>' +
       '<button class="btn ghost" data-action="open-subject" data-subject="' + e(first.code || 'SX') + '">进' + e(first.name || '数学') + '</button>';
     return slideHtml({
       esc: e, tone: 'amber', pill: '期末作战台',
-      kicker: '高一上期末 · 数据源 00 §1—§3 · ' + ((d.progress && d.progress.asOf) || ''),
+      kicker: '高一上期末 · 数据截至 ' + ((d.progress && d.progress.asOf) || '—'),
       title: '期末作战台 · ' + (days || ('估算考试日 ' + cd.date)),
-      meta: meta + '｜真实进度：' + pick + '｜今天（' + (first.range || '') + ' 周）：' + (first.today || ''),
+      facts: facts,
+      more: more,
+      moreSummary: '查看估算依据与真实进度',
       actions: acts
     });
   }
@@ -185,10 +204,19 @@
       : '<button class="btn lp-go" data-action="open-subject" data-subject="' + e(item.s) + '">进入' + e(name) + ' →</button>' +
         '<button class="btn ghost" data-action="rec-to-task" data-subject="' + e(item.s) + '" data-title="' + e(item.todo) + '" data-method="' + e(item.method || '') + '">加入今日</button>';
     var methodHtml = method ? '<button type="button" class="hero-method" data-action="open-method" data-id="' + e(method.id) + '" title="' + e(method.when || '') + '"><span>配方法</span><b>' + e(method.title) + '</b></button>' : '';
+    /* 一条 rec 可能带 100+ 字进度说明：首句留作导语，其余（本周安排）收进 details，不再铺成一整段 */
+    var todo = String(item.todo || '');
+    var bits = todo.split('；');
+    var leadTxt = bits[0] || '';
+    var restTxt = bits.slice(1).join('；');
+    var moreRec = (leadTxt.length > 56 ? '<p>' + e(leadTxt) + '</p>' : '') + (restTxt ? '<p><b>本周继续：</b>' + e(restTxt) + '</p>' : '');
     return slideHtml({
       esc: e, tone: 'blue', pill: '期末推进',
       kicker: name + ' · 期末 · 第 ' + pad2(pos + 1) + ' / ' + pad2(total) + ' 条',
-      title: item.chap || '', meta: item.todo ? '今天可做 · ' + item.todo : '',
+      title: item.chap || '',
+      lead: leadTxt.length <= 56 ? leadTxt : '',
+      more: moreRec,
+      moreSummary: '查看本周进度与安排',
       method: methodHtml, actions: acts
     });
   }
@@ -216,6 +244,43 @@
       '<div class="card today-panel"><div class="progress"><i style="width:' + p.pct + '%"></i></div><div class="progress-meta"><span>' + (oldDone ? '更早完成 ' + oldDone + ' 件 · ' : '') + '已完成 ' + p.done + ' 件</span><span>' + p.pct + '%</span></div>' + carryHtml +
       '<div class="tasks">' + (rows || '<div class="empty"><b>今天还没有任务</b><span>先加一件十五分钟能收口的事，做完再添下一件。</span>' + feHint + '</div>') + '</div>' +
       '<div class="task-add"><button class="btn ghost small" data-action="add-task">＋ 新增</button><span class="footnote">任务按天结算；没做完的留在「以前遗留」，可随时带入今天。</span></div></div></div>';
+  }
+  function subjectStripHtml(e) {
+    var map = window.WB_MAP || { subjects: [] };
+    var order = ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'];
+    var subs = (map.subjects || []).slice().sort(function (a, b) { return order.indexOf(a.code) - order.indexOf(b.code); });
+    if (!subs.length) return '';
+    var q = WB.LS && WB.LS.query && typeof WB.LS.query.subjectState === 'function' ? WB.LS.query : null;
+    var LS = WB.learningState || null;
+    var meta = {
+      YW: ['文', 'amber'], SX: ['数', 'teal'], YY: ['英', 'blue'],
+      WL: ['物', 'violet'], HX: ['化', 'teal'], SW: ['生', 'amber']
+    };
+    var tiles = subs.map(function (s) {
+      var m = meta[s.code] || [String(s.name || s.code).slice(0, 1), 'teal'];
+      var st = null;
+      try { st = q ? q.subjectState(s.code, {}) : null; } catch (err) { st = null; }
+      var stats = (st && st.stats) || {};
+      var passed = Number(stats.passed) || 0;
+      var total = Number(stats.nodeTotal) || 0;
+      var pct = total ? Math.max(0, Math.min(100, Math.round(passed / total * 100))) : 0;
+      var desc = LS && LS.describePos ? LS.describePos(s.code) : null;
+      var cur = (st && st.current) || null;
+      var where = cur ? (cur.title || cur.chapterTitle || '') : (desc ? (desc.sectionTitle || desc.chapterTitle || '') : '');
+      return '<div class="subject-tile-wrap tone-' + m[1] + '">' +
+        '<a class="subject-tile" href="#/subject/' + e(s.code) + '" data-tile-subject="' + e(s.code) + '" title="进入' + e(s.name) + '目录（不直接进必背）">' +
+          '<span class="subject-tile-glyph" aria-hidden="true">' + e(m[0]) + '</span>' +
+          '<span class="subject-tile-body"><b>' + e(s.name) + '</b><small>' + e(where || '进入目录查看') + '</small></span>' +
+          '<span class="subject-tile-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+          '<span class="subject-tile-pct">' + (total ? pct + '%' : '目录') + '</span>' +
+        '</a>' +
+        '<a class="subject-tile-new" href="#/subject/' + e(s.code) + '" target="_blank" rel="noopener" title="在新窗口单独打开' + e(s.name) + '目录" aria-label="在新窗口打开' + e(s.name) + '目录">↗</a>' +
+      '</div>';
+    }).join('');
+    return '<section class="subject-strip" aria-label="六科快捷入口">' +
+      '<div class="subject-strip-head"><div><span class="kicker">六科总览</span><h2>今天从哪一科继续？</h2></div><span class="subject-strip-hint">点一科进它的目录 · 每个目录可单独开窗口</span></div>' +
+      '<div class="subject-strip-grid">' + tiles + '</div>' +
+    '</section>';
   }
   function render(ctx, legacy) {
     if (!WB.LS || !WB.LS.query) return '<section class="page overview"><div class="card ls-empty"><h1>学习运行层暂时不可用</h1><p class="footnote">本机存储可能被拦截或脚本未加载完；可重新加载，或先回总览。</p><div class="ls-link-row"><button class="btn small" data-action="reload-page">重新加载</button><button class="btn ghost small" data-nav="today">返回总览</button></div></div></section>';
@@ -246,7 +311,7 @@
         if (alts[ai] && alts[ai].id && (!p || alts[ai].id !== p.id)) slides.push({ type: 'step', html: stepSlide(alts[ai], false, now, slot, ov, '', e) });
       }
     } else {
-      slides.push({ type: 'step', html: slideHtml({ esc: e, kicker: '今天从这里开始', title: '今天还没有下一步', meta: '先排一件十五分钟能收口的事，或者记一笔现在卡住的地方。', actions: '<button class="btn" data-action="add-task">＋ 加一件 15 分钟任务</button><button class="btn ghost" data-action="ls-low">低精力 5 分钟</button>' + resume }) });
+      slides.push({ type: 'step', html: slideHtml({ esc: e, kicker: '今天从这里开始', title: '今天还没有下一步', lead: '先排一件十五分钟能收口的事，或者记一笔现在卡住的地方。', actions: '<button class="btn" data-action="add-task">＋ 加一件 15 分钟任务</button><button class="btn ghost" data-action="ls-low">低精力 5 分钟</button>' + resume }) });
     }
     if (legacy.recPool) {
       var pool = legacy.recPool();
@@ -304,14 +369,13 @@
       '<button type="button" class="overview-stat" data-action="focus-dash" data-block="tasks" title="看下面的今日任务面板" aria-label="未完成任务"><span>未完成任务</span><b>' + ov.counts.tasks + ' 件</b><small>' + (ov.counts.tasks ? '在下面今日任务面板里' : '今天还没排任务') + '</small></button>' +
       '</div>';
     var ledgerHtml = '<div class="card today-ledger" data-today-ledger data-events-count="' + led.eventsCount + '" data-blocks-count="' + led.blocksCount + '" data-activity-count="' + led.activityCount + '" data-objective-count="' + led.objectiveCorrectQuestions + '">' +
-      '<div class="section-title"><div><span class="kicker">学习账本</span><h2>今日学习活动与掌握证据</h2></div><p>来自 sz-learn-events-v1 与 sz-learn-blocks-v1；与旧任务分栏，不合并为掌握率</p></div>' +
+      '<div class="section-title"><div><span class="kicker">学习账本</span><h2>今日学习活动与掌握证据</h2></div><p>本机账本 · 与旧任务分栏，不合并为掌握率</p></div>' +
       '<div class="mini">' +
-        '<div class="mini-row"><span>学习活动（今日）</span><b data-ledger-activity>' + led.activityCount + ' 次</b></div>' +
-        '<div class="mini-row"><span>客观答对（今日，去重题号）</span><b data-ledger-objective>' + led.objectiveCorrectQuestions + ' 题</b></div>' +
-        '<div class="mini-row"><span>事件账本 sz-learn-events-v1</span><b data-ledger-events>' + led.eventsCount + ' 条</b></div>' +
-        '<div class="mini-row"><span>块记录 sz-learn-blocks-v1</span><b data-ledger-blocks>' + led.blocksCount + ' 块</b></div>' +
+        '<div class="mini-row"><span>学习活动</span><b data-ledger-activity>' + led.activityCount + ' 次</b></div>' +
+        '<div class="mini-row"><span>客观答对（去重题号）</span><b data-ledger-objective>' + led.objectiveCorrectQuestions + ' 题</b></div>' +
+        '<div class="mini-row"><span title="本机存储键：sz-learn-events-v1">事件账本</span><b data-ledger-events>' + led.eventsCount + ' 条</b></div>' +
+        '<div class="mini-row"><span title="本机存储键：sz-learn-blocks-v1">学习块记录</span><b data-ledger-blocks>' + led.blocksCount + ' 块</b></div>' +
       '</div>' +
-      '<p class="footnote">学习活动 ' + led.activityCount + ' 次 · 客观答对 ' + led.objectiveCorrectQuestions + ' 题（分栏，不合并为掌握率）</p>' +
     '</div>';
     var m = ctx.data.methodOfDay;
     var methodHtml = m ? '<div class="card method-of-day"><div class="top"><span class="pill ' + (ctx.data.colors[m.action] || 'blue') + '">' + e(ctx.data.labels[m.action] || m.action) + '</span><span class="pill">今日方法</span></div><div class="big">' + e(m.title) + '</div><p class="footnote">' + e(m.when) + '</p><div class="steps">' + (m.steps || []).slice(0, 3).map(function (s) { return '<div><i aria-hidden="true">·</i><span>' + e(s) + '</span></div>'; }).join('') + '</div><div class="hero-actions" style="margin-top:4px"><button class="btn small" data-action="open-method" data-id="' + e(m.id) + '">展开</button><button class="btn ghost small" data-action="next-method">换一个</button></div></div>' : '';
@@ -337,13 +401,14 @@
         '</svg>' +
         '<div class="overview-copy">' +
           '<div class="overview-topline">' +
-            '<div class="kicker">一体 · 总览 · ' + e(ctx.helpers.todayText()) + ' · ' + e(now.at) + ' ' + e(now.weekday) + '</div>' +
+            '<div class="kicker">' + e(ctx.helpers.todayText()) + ' · ' + e(now.at) + '</div>' +
             prefsHtml(pref) +
           '</div>' +
           '<div class="hero-title" data-type-scope="today.heroTitle" data-type-label="总览主标题"><h1>这一步，做什么</h1></div>' + carousel +
           '<div class="lp-hero-prefs"><span>可用</span>' + minuteChips(now.minutes) + '<span>精力</span>' + energyChips(now.energy) + '</div>' +
         '</div>' + stats +
       '</div>' +
+      subjectStripHtml(e) +
       ledgerHtml +
       '<div class="dash-bar" id="dashBar"></div>' +
       '<div class="dash" id="wbDash">' +
@@ -455,6 +520,18 @@
     win.addEventListener('resize', onResize);
     root.addEventListener('keydown', onKey);
     fitStage();
+    /* 首帧后与字体就绪后再测一次：避免样式/字体尚未稳定时把舞台锁在旧高度，英雄区留出大块空白 */
+    if (win.requestAnimationFrame) win.requestAnimationFrame(fitStage);
+    win.setTimeout(fitStage, 80);
+    if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(fitStage);
+    var heroRO = null, heroRaf = 0;
+    if (win.ResizeObserver) {
+      heroRO = new win.ResizeObserver(function () {
+        if (heroRaf) return;
+        heroRaf = win.requestAnimationFrame(function () { heroRaf = 0; fitStage(); });
+      });
+      slides.forEach(function (s) { heroRO.observe(s); });
+    }
     clearInterval(heroTimer);
     heroTimer = win.setInterval(function () {
       if (paused || hover || focused || doc.hidden) return;
@@ -474,6 +551,8 @@
       doc.removeEventListener('visibilitychange', onVisibility);
       win.removeEventListener('resize', onResize);
       root.removeEventListener('keydown', onKey);
+      if (heroRO) { heroRO.disconnect(); heroRO = null; }
+      if (heroRaf) { win.cancelAnimationFrame(heroRaf); heroRaf = 0; }
     };
   }
   function setupPrefs(root) {

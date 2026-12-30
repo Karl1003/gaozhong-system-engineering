@@ -37,6 +37,8 @@
   }
   function draw(svg, session, result) {
     svg.textContent = '';
+    /* 兼容 v1 会话（gear 在顶层）与内核 v2 会话（gear 在 state 内） */
+    var gearList = session.gear || (session.state && session.state.gear) || [];
     svg.setAttribute('viewBox', '0 0 800 400');
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', '电池、开关、滑动变阻器、电流表和定值电阻串联，电压表与定值电阻并联');
@@ -52,7 +54,7 @@
     label(svg, b, '电源', 'gear-label', 0, 48);
     var sw = POS.s1;
     [sw[0] - 62, sw[0] + 62].forEach(function (x) { svg.appendChild(node('circle', { cx: x, cy: sw[1], r: 5, class: 'terminal' })); });
-    var closed = session.gear.filter(function (g) { return g.uid === 's1'; })[0].model.closed;
+    var closed = gearList.filter(function (g) { return g.uid === 's1'; })[0].model.closed;
     svg.appendChild(node('line', { x1: sw[0] - 57, y1: sw[1], x2: sw[0] + 52, y2: closed ? sw[1] : sw[1] - 35, class: 'symbol' }));
     label(svg, sw, '开关', 'gear-label', 0, 48);
     var rh = POS.rh;

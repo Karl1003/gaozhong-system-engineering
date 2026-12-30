@@ -344,12 +344,6 @@ function viewLab(){
       <ul class="tpl-list">${arr(l.traps).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
   </section>`;
 }
-function sdSecTitle(sec, ci, si){
-  const no = String(sec.no || ((ci + 1) + '.' + (si + 1)));
-  const t = String(sec.title || '');
-  const rest = t.startsWith(no) ? t.slice(no.length).replace(/^[\s·.、-]+/, '') : '';
-  return rest || t;
-}
 function compulsoryOnlyCard(code, c){
   if (code === 'YY') return true;
   const bk = (window.__CARD_BOOK__ || {})[c.id];
@@ -368,65 +362,76 @@ function subjectBoardCardHtml(b){
     <div class="meta"><span>${cards ? cards + ' 张卡' : (state.onlyCompulsory ? '本板块暂无必修一卡' : '本板块暂无卡')}</span><span>进入板块 →</span></div>
   </button>`;
 }
-function subjectDirectoryHtml(code){
+function subjectHomeHtml(code, info){
   const name = SUBJECT_CODE[code] || code;
-  const mapSub = (((window.WB_MAP || {}).subjects) || []).find(s => s.code === code) || null;
-  const chapters = (mapSub && mapSub.chapters) || [];
-  const boards = subjectBoards(code);
-  const cards = boards.reduce((n, b) => n + (b.count || 0), 0);
-  const secCount = chapters.reduce((n, c) => n + ((c.sections || []).length), 0);
-  const LS = WB.learningState || null;
-  const pos = LS ? LS.getPos(code) : { ci: 0, si: 0 };
-  const desc = LS ? LS.describePos(code) : null;
-  const isLang = code === 'YW' || code === 'YY';
-  const RO = WB.ReadingOnly || null;
-  const secMap = {};
-  let startCard = '';
-  if (WB.LS && WB.LS.query) {
-    const st = WB.LS.query.subjectState(code, {});
-    (st.sections || []).forEach(x => { secMap[x.id] = x; });
-    const cur = (st.sections || []).find(x => x.isCurrent) || (st.sections || []).find(x => x.state !== '未学') || (st.sections || [])[0];
-    if (cur) {
-      const pcls = cur.label === '已过关' ? 'teal' : cur.label === '待巩固' ? 'amber' : cur.label === '在学' ? 'blue' : '';
-      const roCur = RO ? RO.of(cur.id) : null;
-      const curActs = roCur
-        ? `<button class="btn small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${roCur.ci}" data-si="${roCur.si}">读这一节（仅阅读） →</button>`
-        : `<button class="btn small" data-action="ls-start-sec" data-sec="${esc(cur.id)}" data-mode="lesson">继续学习 →</button><button class="btn ghost small" data-action="ls-start-sec" data-sec="${esc(cur.id)}" data-mode="preview">先预习 10 分钟</button>`;
-      startCard = `<div class="card sd-start"><div><span class="kicker">学习运行 · 当前起点</span><h2>${esc(cur.title)}</h2><small>${esc(cur.chapterTitle || '')} · 过关 ${cur.passed}/${cur.nodeCount} 节点 · ${cur.label}</small></div><div class="sd-start-acts"><span class="pill ${pcls}">${esc(cur.label)}</span>${curActs}</div></div>`;
-    }
-  }
-  const chHtml = chapters.map((ch, ci) => `<article class="card sd-ch${ci === pos.ci ? ' is-current' : ''}" data-px-id="subject-${esc(code)}-ch-${ci}" data-px-name="${esc(ch.title || ('第 ' + (ci + 1) + ' 章'))}">
-    <div class="sd-ch-head"><span class="kicker">第 ${ci + 1} ${code === 'YW' || code === 'YY' ? '单元' : '章'}</span><h2>${esc(ch.title || '')}</h2><span class="pill">${(ch.sections || []).length} 节</span>${ci === pos.ci ? '<em class="sd-cur">在学</em>' : ''}</div>
-    <div class="sd-secs">${(ch.sections || []).map((sec, si) => `<button type="button" class="sd-sec${ci === pos.ci && si === pos.si ? ' is-current' : ''}" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${ci}" data-si="${si}"><i>${esc(sec.no || ((ci + 1) + '.' + (si + 1)))}</i><b>${esc(sdSecTitle(sec, ci, si))} ${RO ? RO.badge(sec.id) : ''}</b><span>${(sec.nodes || []).length} 节点${(sec.errors || []).length ? ' · ' + (sec.errors || []).length + ' 易错' : ''}${secMap[sec.id] && secMap[sec.id].label && secMap[sec.id].label !== '未学' ? ' · ' + secMap[sec.id].label : ''} →</span></button>`).join('')}</div>
+  const lang = code === 'YW' || code === 'YY';
+  const modelTool = { SX: 'lab-model', WL: 'lab-phy', HX: 'lab-chem', SW: 'lab-bio' }[code] || '';
+  const modelNew = modelTool && window.WB && typeof WB.toolWindowUrl === 'function' ? WB.toolWindowUrl(modelTool) : '';
+  const rows = [];
+  const add = (key, kicker, title, desc, count, href, extra) => {
+    rows.push({ key, kicker, title, desc, count, href, extra: extra || '' });
+  };
+  add('tax', '骨架', lang ? '课文、单元与板块' : '教材目录与知识板块',
+    lang ? '按册—单元—课文定位，或按板块看知识卡；要按单元走就去「课本目录」。' : '按册—章—节或知识板块看卡片；先选骨架，再进内容。',
+    `${info.boards} 板块 · ${info.cards} 卡`, `#/subject/${code}/tax`);
+  if (info.reciteN) add('recite', '语言积累', '必背', lang
+    ? (code === 'YY' ? '句块、范文与读后续写素材；按篇目背，背完做自测。' : '篇目原文、注释与自测。')
+    : '本科必背内容。', `${info.reciteN} 组/篇`, `#/subject/${code}/recite`);
+  if (info.writeN) add('write', '表达', code === 'YW' ? '作文' : '应用文与续写', '按考法整理的写作模板与句块，先看结构再用。', `${info.writeN} 类`, `#/subject/${code}/write`);
+  if (info.readN) add('read', '阅读', '阅读题型模板', '按题型看怎么答，模板句与例题都在这一栏。', `${info.readN} 类`, `#/subject/${code}/read`);
+  if (info.ansN) add('answer', '考试', '答题模板', '三步、模板句、例题与得分要点。', `${info.ansN} 个题型`, `#/subject/${code}/answer`);
+  add('topics', '专题', '本科专题', '从本科真实对象出发，串逻辑链、方法、工具边与题型。', '按本科聚合', `#/subject/${code}/topics`, `<a class="btn ghost small" href="#/subject/${code}/topic">专题总览 →</a>`);
+  add('methods', '方法', '思维方法', '本科在用的思维方法：每条写清考场上怎么用、出处哪一页。', '随节调用', `#/subject/${code}/methods`);
+  add('logic', '结构', '逻辑地图', '本科知识结构一张图：学科—章—节逐层展开。', '层级图', `#/subject/${code}/logic`);
+  add('views', '视图', '本科视图', '关系、统计与模型视图，和当前学科数据联动，不再放静态配图。', '实时联动', `#/subject/${code}/views`);
+  if (info.labN) add('labs', '实验', '必修一实验卡', '器材、步骤、现象、结论、易错，一张卡说清一个实验。', `${info.labN} 张`, `#/subject/${code}/labs`);
+  const omS2 = (window.WBSettings && typeof WBSettings.get === 'function' && WBSettings.get()) || {}; const omNew = omS2.openMode === 'new';
+  const cardsHtml = rows.map(r => `<article class="card sh-card" data-sh="${esc(r.key)}">
+    <div class="sh-card-head"><span class="kicker">${esc(r.kicker)}</span><span class="pill">${esc(r.count)}</span></div>
+    <h2>${esc(r.title)}</h2>
+    <p class="sh-desc">${esc(r.desc)}</p>
+    <div class="sh-actions"><a class="btn small" href="${esc(r.href)}"${omNew ? ' target="_blank" rel="noopener"' : ''}>进入 →</a><a class="btn ghost small" href="${esc(r.href)}" target="_blank" rel="noopener" title="在新窗口打开：${esc(r.title)}">新窗口 ↗</a>${r.extra}</div>
   </article>`).join('');
-  const mainAct = isLang
-    ? `<button class="btn small" data-action="open-recite" data-code="${esc(code)}">先看必背与模板 →</button><button class="btn ghost small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${pos.ci}" data-si="${pos.si}">当前${code === 'YW' ? '单元' : '单元'}：${esc(desc && desc.sectionTitle || desc && desc.chapterTitle || '继续这一节')} →</button>`
-    : `<button class="btn small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${pos.ci}" data-si="${pos.si}">继续在学：${esc(desc && (desc.sectionTitle || desc.chapterTitle) || '这一节')} →</button>`;
-  const shardBanner = (WB.subjectShardUi && WB.subjectShardUi.banner) ? WB.subjectShardUi.banner(code, name) : '';
-  return `<section class="page subject-dir">
-    <div class="card subject-dir-hero">
-      <div class="sd-lead"><div class="kicker">解行相应 · 本科目录</div><h1>${esc(name)}</h1><div class="sub">${chapters.length} ${isLang ? '个单元' : '章'} · ${secCount} 节 · ${boards.length} 板块 · ${cards} 张卡；内容都挂在每一节里，选节进入学习运行台，方法、板块、配图与考法在节内按需调用。当前在学：${esc(desc && (desc.chapterTitle + (desc.sectionTitle ? ' · ' + desc.sectionTitle : '')) || '未定位')}。</div></div>
-      <div class="actions">${mainAct}<button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
-    </div>
-    ${shardBanner}
-    <div class="subject-dir-links card">
-      <span class="kicker">本科资源</span>
-      <a class="btn ghost small" href="#subject/${esc(code)}/logic">逻辑地图</a>
-      <a class="btn ghost small" href="#subject/${esc(code)}/methods">思维方法</a>
-      <a class="btn ghost small" href="#subject/${esc(code)}/topics">本科专题</a>
-      <a class="btn ghost small" href="#subject/${esc(code)}/views">本科视图</a>
-      <a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料</a>
-      <a class="btn ghost small" href="#figures/${esc(code)}">配图库</a>
-    </div>
-    ${startCard}
-    <div class="subject-dir-chaps">${chHtml || '<div class="card"><h3>目录待接入</h3><p class="footnote">这一科还没有章节目录。</p></div>'}</div>
-  </section>`;
+  const modelCard = modelTool ? `<article class="card sh-card sh-card-model" data-sh="model">
+    <div class="sh-card-head"><span class="kicker">模型联动</span><span class="pill teal">实时</span></div>
+    <h2>本科模型演示</h2>
+    <p class="sh-desc">用可拖、可算、会随参数实时变化的模型代替静态配图；可在这里打开，也可以单独开一个窗口放在旁边对照着学。</p>
+    <div class="sh-actions"><button type="button" class="btn small" data-action="open-tool" data-id="${esc(modelTool)}">在这里打开模型 →</button>${modelNew ? `<a class="btn ghost small" href="${esc(modelNew)}" target="_blank" rel="noopener" title="在新窗口单独打开本科模型">单独开窗口 ↗</a>` : ''}</div>
+  </article>` : '';
+  return `<div class="subject-home">
+    <div class="sh-lead"><span class="kicker">学科总目录</span><p class="sh-lead-p">${lang ? '必背、作文/续写、阅读、答题模板都是本科下的子目录；每个子目录可在这里打开，也可新窗口单独打开。' : '教材目录、知识板块、专题、方法、实验卡都是本科下的子目录；每个子目录可在这里打开，也可新窗口单独打开。'}</p></div>
+    <div class="subject-home-grid">${cardsHtml}${modelCard}</div>
+  </div>`;
+}
+/* 学科首页的“当前起点”卡：把学习运行的当前状态、过关进度和最短继续路径放在目录第一屏；不再恢复重复筛选条 */
+function subjectHomeStartHtml(code){
+  const LS = WB.learningState;
+  const map = window.WB_MAP || {};
+  const subj = (map.subjects || []).find(function(x){ return x.code === code; });
+  if (!LS || !subj) return '';
+  const pos = LS.getPos ? LS.getPos(code) : { ci: 0, si: 0 };
+  const ch = (subj.chapters || [])[pos.ci] || (subj.chapters || [])[0];
+  const sec = ch && ((ch.sections || [])[pos.si] || (ch.sections || [])[0]);
+  const st = (WB.LS && WB.LS.query && WB.LS.query.subjectState) ? WB.LS.query.subjectState(code, {}) : null;
+  const cur = st && ((st.sections || []).find(function(x){ return x.isCurrent; }) || (st.sections || []).find(function(x){ return x.state !== '未学'; }) || (st.sections || [])[0]);
+  if (!sec && !cur) return '';
+  const sid = (cur && cur.id) || (sec && sec.id) || '';
+  const title = (cur && cur.title) || (sec && sec.title) || '继续这一节';
+  const chapterTitle = (cur && cur.chapterTitle) || (ch && ch.title) || '';
+  const label = (cur && cur.label) || '';
+  const pcls = label === '已过关' ? 'teal' : label === '待巩固' ? 'amber' : label === '在学' ? 'blue' : '';
+  const progress = cur && cur.nodeCount ? ` · 过关 ${cur.passed || 0}/${cur.nodeCount} 节点` : '';
+  const RO = WB.ReadingOnly ? WB.ReadingOnly.of(sid) : null;
+  const acts = RO
+    ? `<button class="btn small" data-action="open-kn-sec" data-code="${esc(code)}" data-ci="${RO.ci}" data-si="${RO.si}">读这一节（仅阅读） →</button>`
+    : `<button class="btn small" data-action="ls-start-sec" data-sec="${esc(sid)}" data-mode="lesson">继续学习 →</button><button class="btn ghost small" data-action="ls-start-sec" data-sec="${esc(sid)}" data-mode="preview">先预习 10 分钟</button>`;
+  const desc = LS.describePos ? LS.describePos(code) : null;
+  const subline = [chapterTitle || (desc && desc.chapterTitle) || '', progress, label].filter(Boolean).join(' · ');
+  return `<div class="card sd-start"><div><span class="kicker">学习运行 · 当前起点</span><h2>${esc(title)}</h2><small>${esc(subline || '不知道先学哪就从这里继续')}</small></div><div class="sd-start-acts">${label ? `<span class="pill ${pcls}">${esc(label)}</span>` : ''}${acts}</div></div>`;
 }
 function viewSubject(){
   const code = state.subjectPage || 'SX';
   if (code === 'LJ') return viewLogicSubject();
-  const dirFocus = state.secFocus && state.secFocus !== 'all' ? state.secFocus : 'all';
-  if (dirFocus === 'all') return subjectDirectoryHtml(code);
   const name = SUBJECT_CODE[code] || '数学';
   const allBoards = subjectBoards(code).sort((a,b) => String(a.id).localeCompare(String(b.id)));
   const boards = allBoards;
@@ -434,8 +439,9 @@ function viewSubject(){
   if (!TAXONOMY[code]) loadTaxonomy(code);
   if (!window.__SUBJECT_SUBTABLE_INDEX__) loadSubjectSubtablesIndex();
   const mode = state.subjectMode === 'textbook' ? 'textbook' : 'knowledge';
+  const home = !state.secFocus;
   const focus = state.secFocus && state.secFocus !== 'all' ? state.secFocus : 'all';
-  const only = key => focus === 'all' || focus === key;
+  const only = key => !home && (focus === 'all' || focus === key);
   const labN = labsOf(code).length;
   const tplN = tplsOf(code);
   const writeKinds = ['作文', '应用文', '续写'];
@@ -488,21 +494,29 @@ function viewSubject(){
         <button class="btn small ${mode==='textbook'?'on':'ghost'}" data-action="taxonomy-mode" data-mode="textbook">${code==='YY'?'按文章类型':'按课本目录'}</button>
         <span class="footnote">${mode==='knowledge' ? (code==='YY' ? '听力 / 阅读 / 七选五 / 完形 / 语法 / 应用文 / 读后续写' : '无机化学 / 有机化学、力学 / 电磁学这类分法') : (code==='YY' ? '记叙 / 说明 / 议论 / 应用文 / 读后续写，按语篇类型' : '人教A版 / 人教版 / 统编版，按册—章—节')}</span>
       </div>`, ''));
+  const homeIntro = home
+    ? '从下面选一个子目录，或点 ↗ 单独开新窗口。'
+    : `以教材章节为骨架，方法挂到章节里用，专题把板块与题型串起来；考法与答题格式在考试资料栏。`;
+  const tabHtml = Object.entries(SUBJECT_CODE).map(([c, n]) => `<span class="subject-tab-pair"><button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}" title="进入${n}目录">${n}</button><a class="subject-tab-new" href="#/subject/${c}" target="_blank" rel="noopener" title="在新窗口单独打开${n}" aria-label="在新窗口单独打开${n}">↗</a></span>`).join('');
+  const homeHtml = home ? (subjectHomeStartHtml(code) + subjectHomeHtml(code, { boards: boards.length, cards, reciteN, writeN, readN, ansN, labN })) : '';
   return `
-  <section class="page subject-page">
+  <section class="page subject-page${home ? ' is-subject-home' : ''}">
     <div class="subject-head">
-      <div class="subject-head-lead"><div class="kicker">解行相应 · 学科</div><h1>${esc(name)}</h1><span class="subject-sub" data-ex>${boards.length} 个知识板块 · ${cards} 张卡；以教材章节为骨架，方法挂到章节里用，专题把板块与题型串起来；考法与答题格式在考试资料栏。</span></div>
-      <div class="subject-head-acts">${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill violet">考试栏可查</span><button class="btn ghost small" data-action="subject-focus" data-sec="topics">本科专题</button><a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料 →</a><a class="btn ghost small" href="#figures/${esc(code)}">本科配图 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div>
+      <div class="subject-head-lead"><div class="kicker">解行相应 · ${home ? '学科目录' : '学科'}</div><h1>${esc(name)}</h1><span class="subject-sub" data-ex>${esc(homeIntro)}</span></div>
+      <div class="subject-head-acts">${home
+        ? `<button class="btn ghost small" data-nav="knowledge">← 解行相应</button><a class="btn ghost small" href="#/subject/${esc(code)}/exam">考试资料 →</a>`
+        : `<button class="btn ghost small" data-action="subject-focus" data-sec="">← ${esc(name)}目录</button>${reciteN ? `<button class="btn small" data-action="subject-focus" data-sec="recite">必背 ${reciteN}</button>` : ''}<span class="pill teal">${boards.length} 板块</span><span class="pill violet">考试栏可查</span><button class="btn ghost small" data-action="subject-focus" data-sec="topics">本科专题</button><a class="btn ghost small" href="#subject/${esc(code)}/exam">考试资料 →</a><button class="btn ghost small" data-nav="knowledge">← 解行相应</button>`}</div>
     </div>
+    <nav class="own-line i01-crumb" data-i01-crumb aria-label="目录层级"><span class="own-lv">层</span><a class="own-fixed" href="#/knowledge" data-nav="knowledge">解行相应</a><span class="own-sep">›</span><a href="#/subject/${esc(code)}" data-action="subject-focus" data-sec="">${esc(name)}</a>${home ? '<span class="own-sep">›</span><b>目录首页</b>' : '<span class="own-sep">›</span><a href="#/subject/' + esc(code) + '" data-action="subject-focus" data-sec="">目录首页</a><span class="own-sep">›</span><b>' + esc((avail.find(function(x){return x.k===focus})||{}).n || '子页') + '</b>'}</nav>
     <div class="subject-bar">
-      <div class="subject-tabs">${Object.entries(SUBJECT_CODE).map(([c,n]) => `<button class="${c===code?'on':''}" data-action="open-subject" data-subject="${c}">${n}</button>`).join('')}</div>
-      <div class="secbar">
+      <div class="subject-tabs">${tabHtml}</div>
+      ${home ? '' : `<div class="secbar">
         <span class="secbar-k">只看</span>
-        <button class="chip ${focus==='all'?'on':''}" data-action="subject-focus" data-sec="all">全部</button>
+        <button class="chip ${focus==='all'?'on':''}" data-action="subject-focus" data-sec="all">全部展开</button>
         ${avail.map(x => `<button class="chip ${focus===x.k?'on':''}" data-action="subject-focus" data-sec="${x.k}">${esc(x.n)}</button>`).join('')}
-      </div>
+      </div>`}
     </div>
-    <div class="subject-secs">${secs.join('')}</div>
+    <div class="subject-secs">${home ? homeHtml : secs.join('')}</div>
   </section>`;
 }
 

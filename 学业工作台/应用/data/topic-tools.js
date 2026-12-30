@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics + content/indexes/tool-index.json */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-tools"]={"schema":"workbench/topic-tools/v1","version":"1.0.0"};
 window.WB_TOPIC_TOOLS = {
   "schemaVersion": 1,
   "kind": "topic-tools",
@@ -1887,6 +1888,15 @@ window.WB_TOPIC_TOOLS = {
       "why": "周期性暂无承接工具，可扩展 graph 或另立工具边"
     },
     {
+      "topicId": "SX-T-FX",
+      "subject": "SX",
+      "topicTitle": "函数专题",
+      "at": "SX-T-FX-M10",
+      "label": "图象变换点代换",
+      "kind": "方法",
+      "why": "图象变换点代换暂无承接工具，可扩展 graph 或另立工具边"
+    },
+    {
       "topicId": "SX-T-SJ",
       "subject": "SX",
       "topicTitle": "三角函数与解三角形专题",
@@ -1917,6 +1927,6 @@ window.WB_TOPIC_TOOLS = {
   "stats": {
     "toolsWithEdges": 14,
     "toolEdges": 66,
-    "toolNeeds": 5
+    "toolNeeds": 6
   }
 };

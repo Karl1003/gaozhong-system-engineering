@@ -1,8 +1,9 @@
 {
   "schema": "workbench/engineering-ledger/v1",
-  "generatedAt": "2026-12-18 11:59:45",
+  "owner": "main线（单写者）",
+  "generatedAt": "2026-12-30",
   "productRoot": ".",
-  "version": "4.11.0-M5D81",
+  "version": "6.2.1-M5D181",
   "topLevel": [
     {
       "name": "应用",
@@ -84,9 +85,9 @@
       "authority": "index.html；zones/；config/；runtime/health.js",
       "editable": "否，只由 build-web.ps1 生成",
       "build": "build-web.ps1",
-      "notes": "部署导出副本，只由 build-web.ps1 生成；当前为 M5D78 快照，契约门禁要求存在；只在用户明确要求部署时重建。",
-      "fileCount": 200,
-      "bytes": 35432718
+      "notes": "部署导出副本，只由 build-web.ps1 生成；当前为 6.0.1-M5D178 快照（980 文件 / 约 192.7 MB），契约门禁要求存在；只在用户明确要求部署时重建。",
+      "fileCount": 980,
+      "bytes": 192735621
     },
     {
       "name": "发布",
@@ -96,9 +97,9 @@
       "authority": "发布/README.md",
       "editable": "仅发布说明",
       "build": "不生成包，除非用户明确要求",
-      "notes": "线上 4.8.0-M5D77；当前无现行上线包；旧 M5D78 包已归档至 20261218-更新清理；用户明确要求且当周未部署时再生成。",
-      "fileCount": 1,
-      "bytes": 2612
+      "notes": "线上 5.2.0-M5D169；本地 6.0.1-M5D178 现行上线包已生成（未部署）；桌面安装包 6.0.1 在 发布/桌面安装包/，待用户看完成果 OK 后再更新覆盖；用户明确要求且当周未部署时再重建。",
+      "fileCount": 13,
+      "bytes": 168410600
     },
     {
       "name": "收件箱",

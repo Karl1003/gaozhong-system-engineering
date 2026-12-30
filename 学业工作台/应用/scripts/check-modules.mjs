@@ -9,6 +9,7 @@ const files = {
   registry: join(APP, 'src', 'registry.js'),
   router: join(APP, 'src', 'router.js'),
   index: join(APP, 'src', 'modules.index.js'),
+  viewRegistry: join(APP, 'src', 'view-registry.js'),
   today: join(APP, 'src', 'modules', 'today.js'),
   status: join(APP, 'src', 'modules', 'status.js'),
   methods: join(APP, 'src', 'modules', 'methods.js'),
@@ -54,6 +55,7 @@ if (errors.length) {
 const registry = read(files.registry);
 const router = read(files.router);
 const index = read(files.index);
+const viewRegistry = read(files.viewRegistry);
 const today = read(files.today);
 const status = read(files.status);
 const methods = read(files.methods);
@@ -73,8 +75,9 @@ function ok(cond, label, detail = '') { if (!cond) errors.push(`${label}${detail
 
 ok(registry.includes('WB.registry') && registry.includes('WB.register') && registry.includes('register') && registry.includes('has'), 'registry API');
 ok(router.includes('WB.router') && router.includes('idFromHash'), 'router API');
-ok(index.includes("id: 'today'") && index.includes("styleSlot: 'K1'"), 'modules.index today/K1');
-ok(index.includes("id: 'status'") && index.includes("styleSlot: 'K2'"), 'modules.index status/K2');
+ok(index.includes('WB.ARCH.views') && index.includes('WB.modules.index'), 'modules.index 由 view-registry 派生');
+ok(viewRegistry.includes("id: 'today'") && viewRegistry.includes("styleSlot: 'K1'"), 'view-registry today/K1');
+ok(viewRegistry.includes("id: 'status'") && viewRegistry.includes("styleSlot: 'K2'"), 'view-registry status/K2');
 ok(today.includes("id: 'today'") && today.includes("styleSlot: 'K1'"), 'today manifest');
 ok(today.includes('function mount(') && today.includes('function unmount('), 'today lifecycle');
 ok(today.includes("root.dataset.wbModule") && today.includes("root.dataset.wbSlot"), 'today root contract');
@@ -84,61 +87,61 @@ ok(status.includes('function mount(') && status.includes('function unmount('), '
 ok(status.includes("root.dataset.wbModule") && status.includes("root.dataset.wbSlot"), 'status root contract');
 ok(!status.includes('document.'), 'status no direct document access');
 ok(status.includes("data: ['manifest', 'contentDebt']"), 'status declared ctx data');
-ok(index.includes("id: 'methods'") && index.includes("styleSlot: 'K1'"), 'modules.index methods/K1');
+ok(viewRegistry.includes("id: 'methods'") && viewRegistry.includes("styleSlot: 'K1'"), 'view-registry methods/K1');
 ok(methods.includes("id: 'methods'") && methods.includes("route: '#methods'") && methods.includes("styleSlot: 'K1'"), 'methods manifest');
 ok(methods.includes('function mount(') && methods.includes('function unmount('), 'methods lifecycle');
 ok(methods.includes("root.dataset.wbModule") && methods.includes("root.dataset.wbSlot"), 'methods root contract');
 ok(!methods.includes('document.'), 'methods no direct document access');
 ok(methods.includes("data: ['methods']"), 'methods declared ctx data');
-ok(index.includes("id: 'practice'") && index.includes("styleSlot: 'K1'"), 'modules.index practice/K1');
+ok(viewRegistry.includes("id: 'practice'") && viewRegistry.includes("styleSlot: 'K1'"), 'view-registry practice/K1');
 ok(practice.includes("id: 'practice'") && practice.includes("route: '#practice'") && practice.includes("styleSlot: 'K1'"), 'practice manifest');
 ok(practice.includes('function mount(') && practice.includes('function unmount('), 'practice lifecycle');
 ok(practice.includes("root.dataset.wbModule") && practice.includes("root.dataset.wbSlot"), 'practice root contract');
 ok(!practice.includes('document.'), 'practice no direct document access');
 ok(practice.includes("data: ['practice']"), 'practice declared ctx data');
 ok(practice.includes('真实题库') && (practice.includes('WB_QUIZ_INDEX') || practiceBank.includes('WB_QUIZ_INDEX')) && !practice.includes('quarantine/quiz') && !practiceBank.includes('quarantine/quiz'), 'practice authentic bank');
-ok(index.includes("id: 'board'") && index.includes("styleSlot: 'K1'"), 'modules.index board/K1');
+ok(viewRegistry.includes("id: 'board'") && viewRegistry.includes("styleSlot: 'K1'"), 'view-registry board/K1');
 ok(board.includes("id: 'board'") && board.includes("route: '#board'") && board.includes("styleSlot: 'K1'"), 'board manifest');
 ok(board.includes('function mount(') && board.includes('function unmount('), 'board lifecycle');
 ok(board.includes('root.dataset.wbModule') && board.includes('root.dataset.wbSlot'), 'board root contract');
 ok(!board.includes('document.'), 'board no direct document access');
 ok(board.includes("data: ['board']"), 'board declared ctx data');
-ok(index.includes("id: 'toolbox'") && index.includes("styleSlot: 'K2'"), 'modules.index toolbox/K2');
+ok(viewRegistry.includes("id: 'toolbox'") && viewRegistry.includes("styleSlot: 'K2'"), 'view-registry toolbox/K2');
 ok(toolbox.includes("id: 'toolbox'") && toolbox.includes("route: '#toolbox'") && toolbox.includes("styleSlot: 'K2'"), 'toolbox manifest');
 ok(toolbox.includes('function mount(') && toolbox.includes('function unmount('), 'toolbox lifecycle');
 ok(toolbox.includes('root.dataset.wbModule') && toolbox.includes('root.dataset.wbSlot'), 'toolbox root contract');
 ok(!toolbox.includes('document.'), 'toolbox no direct document access');
 ok(toolbox.includes("data: ['tools']"), 'toolbox declared ctx data');
-ok(index.includes("id: 'build'") && index.includes("styleSlot: 'K2'"), 'modules.index build/K2');
+ok(viewRegistry.includes("id: 'build'") && viewRegistry.includes("styleSlot: 'K2'"), 'view-registry build/K2');
 ok(build.includes("id: 'build'") && build.includes("route: '#build'") && build.includes("styleSlot: 'K2'"), 'build manifest');
 ok(build.includes('function mount(') && build.includes('function unmount('), 'build lifecycle');
 ok(build.includes('root.dataset.wbModule') && build.includes('root.dataset.wbSlot'), 'build root contract');
 ok(!build.includes('document.'), 'build no direct document access');
 ok(build.includes("data: ['build']"), 'build declared ctx data');
-ok(index.includes("id: 'knowledge'") && index.includes("styleSlot: 'K1'"), 'modules.index knowledge/K1');
+ok(viewRegistry.includes("id: 'knowledge'") && viewRegistry.includes("styleSlot: 'K1'"), 'view-registry knowledge/K1');
 ok(knowledge.includes("id: 'knowledge'") && knowledge.includes("route: '#knowledge'") && knowledge.includes("styleSlot: 'K1'"), 'knowledge manifest');
 ok(knowledge.includes('function mount(') && knowledge.includes('function unmount('), 'knowledge lifecycle');
 ok(knowledge.includes("root.dataset.wbModule") && knowledge.includes("root.dataset.wbSlot"), 'knowledge root contract');
 ok(!knowledge.includes('document.'), 'knowledge no direct document access');
 ok(knowledge.includes("data: ['knowledge']"), 'knowledge declared ctx data');
-ok(index.includes("id: 'card'") && index.includes("styleSlot: 'K1'"), 'modules.index card/K1');
+ok(viewRegistry.includes("id: 'card'") && viewRegistry.includes("styleSlot: 'K1'"), 'view-registry card/K1');
 ok(card.includes("id: 'card'") && card.includes("route: '#card'") && card.includes("styleSlot: 'K1'"), 'card manifest');
 ok(card.includes('function mount(') && card.includes('function unmount('), 'card lifecycle');
 ok(card.includes("root.dataset.wbModule") && card.includes("root.dataset.wbSlot"), 'card root contract');
 ok(!card.includes('document.'), 'card no direct document access');
 ok(card.includes("data: ['card']"), 'card declared ctx data');
-ok(index.includes("id: 'periodic'") && index.includes("styleSlot: 'K1'"), 'modules.index periodic/K1');
+ok(viewRegistry.includes("id: 'periodic'") && viewRegistry.includes("styleSlot: 'K1'"), 'view-registry periodic/K1');
 ok(periodic.includes("id: 'periodic'") && periodic.includes("route: '#periodic'") && periodic.includes("styleSlot: 'K1'"), 'periodic manifest');
 ok(periodic.includes('function mount(') && periodic.includes('function unmount('), 'periodic lifecycle');
 ok(periodic.includes("root.dataset.wbModule") && periodic.includes("root.dataset.wbSlot"), 'periodic root contract');
 ok(!periodic.includes('document.'), 'periodic no direct document access');
 ok(periodic.includes("data: ['periodic']"), 'periodic declared ctx data');
-ok(/VIEWS\s*=\s*\[[^\]]*'board'/.test(router), 'router board route');
+ok(viewRegistry.includes("id: 'board'") && router.includes('WB.ARCH.staticViews'), 'router board/static views from registry');
 ok(app.includes('board: boardModuleCtx()') && app.includes('tools: {') && app.includes('build: {'), 'app board/tools/build ctx');
 ok(!app.includes('practiceRun') && !app.includes('quizLoader') && !app.includes('state.quiz'), 'app no quiz runtime');
 ok(app.includes("practice: { status: 'authentic', quiz: DATA.quiz }"), 'app practice authentic ctx');
 ok(app.includes('methods: DATA.methods.methods') && app.includes("action === 'open-method'") && app.includes('openMethod(payload.id)'), 'app methods emit bridge');
-for (const id of [...index.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(m => m[1])) {
+for (const id of [...viewRegistry.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(m => m[1])) {
   const legacy = 'function view' + id[0].toUpperCase() + id.slice(1) + '(';
   ok(!app.includes(legacy), `app.js 不得保留已注册视图旧实现 view${id[0].toUpperCase()}${id.slice(1)}`);
 }
@@ -146,7 +149,7 @@ ok((app.match(/\n/g) || []).length + 1 <= APP_BASELINE, `app.js 不增长（基�
 ok((today.match(/\n/g) || []).length + 1 < 800, 'today line count < 800');
 ok(style.includes("el.getAttribute('data-wb-slot')") && style.includes('DEFAULTS[slot]'), 'style-lib slot resolution');
 
-const expectedOrder = ['src/data.js', 'src/registry.js', 'src/router.js', 'src/modules/today.js', 'src/modules/progress.js', 'src/modules/status.js', 'src/modules/methods.js', 'src/modules/practice.js', 'src/modules/board.js', 'src/modules/toolbox.js', 'src/modules/build.js', 'src/modules/knowledge.js', 'src/modules/card.js', 'src/modules/periodic.js', 'src/modules.index.js', 'src/app.js'];
+const expectedOrder = ['src/data.js', 'src/view-registry.js', 'src/registry.js', 'src/router.js', 'src/modules/today.js', 'src/modules/progress.js', 'src/modules/status.js', 'src/modules/methods.js', 'src/modules/practice.js', 'src/modules/board.js', 'src/modules/toolbox.js', 'src/modules/build.js', 'src/modules/knowledge.js', 'src/modules/card.js', 'src/modules/periodic.js', 'src/modules.index.js', 'src/app.js'];
 const positions = expectedOrder.map(x => html.indexOf(x));
 ok(positions.every(p => p >= 0), 'index module script order');
 ok(positions.every((p, i) => i === 0 || p > positions[i - 1]), 'index script order ascending');
@@ -187,8 +190,8 @@ const rel = p => p.startsWith(APP) ? p.slice(APP.length).replace(/^[\\/]/, '') :
 const srcFiles = walk(SRC).filter(p => !/[\\/]data\.js$/.test(p));
 const cssFiles = existsSync(STYLES) ? readdirSync(STYLES).filter(n => n.endsWith('.css')).map(n => join(STYLES, n)) : [];
 
-// 注册表清单（modules.index.js 为唯一视图清单；每个 id 须在对应模块文件内 WB.register）
-const indexEntries = [...index.matchAll(/\{\s*id:\s*'([^']+)',\s*title:[^,]+,\s*route:\s*'([^']+)'/g)]
+// 注册表清单（view-registry.js 由 module-contract.json 生成；每个 id 须在对应模块文件内 WB.register）
+const indexEntries = [...viewRegistry.matchAll(/\{\s*id:\s*'([^']+)',\s*title:[^,]+,\s*route:\s*'([^']+)'/g)]
   .map(m => ({ id: m[1], route: m[2] }));
 
 function moduleManifestId(text) {
@@ -235,21 +238,38 @@ if (!only || only === '实用性') {
   record('实用性', missing.length === 0 && uxIssues.length === 0, `注册视图 ${indexEntries.length} / 有入口 ${indexEntries.length - missing.length}；板块页体验契约 ${uxPass}/${UX_HOOKS.length}；术语便签契约 ${GLOSS_HOOKS.length - glossMissing.length}/${GLOSS_HOOKS.length}`, [...missing, ...uxIssues]);
 }
 
-// 2 体系化：契约条目须含 source/style/data/acceptance 四字段；注册视图须挂契约
+// 2 体系化：v2 契约条目须含 11 项字段；注册视图须挂契约且与契约同源
 if (!only || only === '体系化') {
   const contract = JSON.parse(readFileSync(CONTRACT, 'utf8'));
-  const FIELDS = ['source', 'style', 'data', 'acceptance'];
+  const FIELDS = ['source', 'style', 'data', 'acceptance', 'owner', 'layer', 'slot', 'entry', 'failState', 'retire', 'version'];
+  const owners = Object.keys(contract.owners || {});
+  const layers = Object.keys(contract.layers || {});
   const gaps = contract.modules.map(m => ({
     id: m.id,
-    g: FIELDS.filter(f => !m[f] || (Array.isArray(m[f]) && !m[f].length)),
+    g: FIELDS.filter(f => !m[f] || (Array.isArray(m[f]) && !m[f].length))
+      .concat(owners.length && !owners.includes(m.owner) ? ['owner非法'] : [])
+      .concat(layers.length && !layers.includes(m.layer) ? ['layer非法'] : []),
   })).filter(x => x.g.length);
+  const schemaIssues = contract.schema === 'workbench/module-contract/v2' ? [] : [`schema=${contract.schema || '空'}`];
+  const contractViews = contract.modules.filter(m => m.kind === 'view').map(m => ({
+    id: m.id.replace(/^view\./, ''), title: m.title || m.name, route: m.entry || '#',
+    styleSlot: m.styleSlot || 'K1', version: m.version
+  }));
+  const drift = [];
+  if (contractViews.length !== indexEntries.length) drift.push(`契约视图 ${contractViews.length} ≠ 注册视图 ${indexEntries.length}`);
+  for (const v of contractViews) {
+    const entry = indexEntries.find(e => e.id === v.id);
+    if (!entry || entry.route !== v.route) drift.push(`${v.id} 路由/条目与契约不一致`);
+  }
   const contractSources = new Set(contract.modules.map(m => (m.source || '').replace(/^应用\//, '')));
   const unmatched = indexEntries.map(e => contractSources.has(`src/modules/${e.id}.js`) ? null : e.id).filter(Boolean);
   const lines = [
+    ...schemaIssues,
     ...gaps.map(x => `${x.id} 缺 ${x.g.join('/')}`),
+    ...drift,
     ...unmatched.map(x => `${x.id} 无契约条目`),
   ];
-  record('体系化', gaps.length === 0 && unmatched.length === 0, `契约缺口 ${gaps.length} 项；未挂契约 ${unmatched.length} 个`, lines);
+  record('体系化', gaps.length === 0 && unmatched.length === 0 && drift.length === 0 && schemaIssues.length === 0, `契约 v2 缺口 ${gaps.length} 项；视图同源偏差 ${drift.length} 项；未挂契约 ${unmatched.length} 个`, lines);
 }
 
 // 全局跨模块引用扫描（模块化与一体化共用）
@@ -367,6 +387,13 @@ if (!only || only === '工程化') {
   const gates = JSON.parse(readFileSync(join(APP, 'contracts', 'gate-catalog.json'), 'utf8')).gates || [];
   if (!gates.length) scriptIssues.push('gate-catalog 无闸门');
   gates.forEach(g => checkCmd(`gate:${g.id}`, g.cmd || ''));
+  const gateFiles = gates.map(g => ((String(g.cmd || '').match(/[A-Za-z0-9_.-]+\.(?:mjs|js|ps1|py)/g) || []).pop() || '')).filter(Boolean);
+  const checkAllText = readFileSync(join(APP, 'scripts', 'check-all.ps1'), 'utf8');
+  const checkAllFiles = new Set([...checkAllText.matchAll(/scripts[\\/]([A-Za-z0-9_.-]+\.(?:mjs|js|ps1|py))/g)].map(m => m[1]));
+  const onlyInCheckAll = [...checkAllFiles].filter(f => !gateFiles.includes(f));
+  const onlyInCatalog = gateFiles.filter(f => !checkAllFiles.has(f));
+  if (onlyInCheckAll.length) scriptIssues.push(`check-all 有但 gate-catalog 未登记：${onlyInCheckAll.join('、')}`);
+  if (onlyInCatalog.length) scriptIssues.push(`gate-catalog 有但 check-all 未执行：${onlyInCatalog.join('、')}`);
   const own = JSON.parse(readFileSync(join(APP, 'contracts', 'module-ownership.json'), 'utf8'));
   const owned = new Set([...(own.shared || []), ...((own.packages || []).flatMap(p => p.files || []))]);
   const moduleDir = join(APP, 'src', 'modules');
@@ -394,6 +421,44 @@ if (!only || only === '工程化') {
   const listText = readMaybe(join(APP, 'docs', '五项原则执行清单.md'));
   if (!listText.includes('工程化')) codeIssues.push('五项原则执行清单缺少「工程化」');
   if (!listText.includes('可执行单一源')) codeIssues.push('五项原则执行清单未写明工程化含可执行单一源');
+  const contractDoc = JSON.parse(readFileSync(join(APP, 'contracts', 'module-contract.json'), 'utf8'));
+  if (contractDoc.version !== version) codeIssues.push(`module-contract.json 版本 ${contractDoc.version || '空'} ≠ VERSION ${version}`);
+  const desktopPkgPath = join(APP, 'desktop', 'package.json');
+  if (existsSync(desktopPkgPath)) {
+    const semver = version.split('-')[0];
+    const dp = JSON.parse(readMaybe(desktopPkgPath) || '{}');
+    if (dp.version !== semver) codeIssues.push(`desktop/package.json ${dp.version || '空'} ≠ VERSION 语义版本 ${semver}`);
+    const dl = JSON.parse(readMaybe(join(APP, 'desktop', 'package-lock.json')) || '{}');
+    if (dl.version !== semver || (dl.packages && dl.packages[''] && dl.packages[''].version !== semver)) codeIssues.push('desktop/package-lock.json 版本未对齐 VERSION 语义版本');
+    const extra = Array.isArray(dp.build && dp.build.extraResources) ? dp.build.extraResources : [];
+    if (!extra.some(x => x && x.from === 'build/web-runtime' && x.to === 'web')) codeIssues.push('desktop/package.json 未把 build/web-runtime 作为 extraResources 打进 resources/web');
+    const mainJs = readMaybe(join(APP, 'desktop', 'main.js'));
+    if (!mainJs.includes('process.resourcesPath') || !mainJs.includes("path.join(process.resourcesPath, 'web')")) codeIssues.push('desktop/main.js 未优先加载安装包内置 resources/web');
+    const desktopBuild = readMaybe(join(APP, 'scripts', 'build-desktop.ps1'));
+    if (!desktopBuild.includes('web-runtime') || !desktopBuild.includes('resources\\web')) codeIssues.push('build-desktop.ps1 未把网页版内容打入安装包并校验 resources/web');
+  }
+  const skillDoc = JSON.parse(readMaybe(join(APP, 'config', 'skills.json')) || '{}');
+  const gateAllSkill = (skillDoc.skills || []).find(s => s.id === 'gate.all');
+  if (!gateAllSkill || !(Number(gateAllSkill.timeoutMs) >= 900000)) codeIssues.push('gate.all 的 timeoutMs 需 ≥900000，避免全量闸门被工作流 300s 默认超时误杀');
+  const renderScript = readMaybe(join(APP, 'scripts', 'check-render.mjs'));
+  if (!renderScript.includes('--edge-skip-compat-layer-relaunch')) codeIssues.push('check-render.mjs 需传 --edge-skip-compat-layer-relaunch，避免 Edge 重启动吞掉 --dump-dom 输出');
+  if (!renderScript.includes('RENDER_CONCURRENCY') || !renderScript.includes('renderWorker')) codeIssues.push('check-render.mjs 需保留有限并发 worker，避免 36 条路径串行拖慢全量闸门');
+  if (!readMaybe(join(APP, 'scripts', 'check-paths.mjs')).includes('desktop[\\\\/]build')) codeIssues.push('check-paths.mjs 需跳过 desktop/build 生成物，避免打包副本被当成源');
+  const toolSiteDir = join(ROOT, '学业工作台', '工具链', '巧传成范', 'site');
+  const toolIndex = readMaybe(join(toolSiteDir, 'index.html'));
+  const toolLazy = readMaybe(join(toolSiteDir, 'lazy-tools.js'));
+  if (!toolLazy.includes('MOJU_LAZY') || !toolIndex.includes('lazy-tools.js')) codeIssues.push('巧传成范站点需保留 lazy-tools.js 按需加载器（U-99）');
+  if (/<script\s+src="(?:moju-english-data|moju-vocab-cards|moju-solver-data)\.js/.test(toolIndex) || /<script\s+src="modules\/(?:words|solve|chem)\.js/.test(toolIndex)) codeIssues.push('巧传成范首屏不得同步加载词句镜/解题台大数据脚本');
+  const toolPanelDir = join(toolSiteDir, 'panels');
+  const toolPanelFiles = existsSync(toolPanelDir) ? readdirSync(toolPanelDir).filter((n) => /^panel-[a-z]+\.js$/.test(n)) : [];
+  if (toolPanelFiles.length !== 18) codeIssues.push('巧传成范 18 个面板 DOM 片段需落在 site/panels/panel-*.js（U-99）');
+  if ((toolIndex.match(/<section class="panel/g) || []).length) codeIssues.push('巧传成范 index.html 不得保留内联 panel DOM（U-99 已拆片段）');
+  const toolA11y = readMaybe(join(toolSiteDir, 'a11y-tabs.js'));
+  if (!toolA11y.includes('ArrowRight') || !toolA11y.includes('ArrowLeft') || !toolA11y.includes('aria-controls') || !toolA11y.includes('aria-labelledby') || !toolA11y.includes('Home') || !toolA11y.includes('End')) codeIssues.push('巧传成范需保留 a11y-tabs.js 标签页方向键/Home/End 与 ARIA 关联');
+  if (!/groups\.js"><\/script>\s*<script\s+src="a11y-tabs\.js"><\/script>/.test(toolIndex)) codeIssues.push('巧传成范 index.html 需在 groups.js 之后引入 a11y-tabs.js');
+  const archDocPath = join(APP, 'docs', '架构总纲.md');
+  if (!existsSync(archDocPath) || !readMaybe(archDocPath).includes('module-contract.json')) codeIssues.push('docs/架构总纲.md 缺失或未引用 module-contract.json');
+  if (!readMaybe(join(APP, 'docs', 'INDEX.md')).includes('架构总纲.md')) codeIssues.push('docs/INDEX.md 未登记架构总纲.md');
   for (const k of ['principle-practicality', 'principle-systematic', 'principle-modularity', 'principle-integration', 'principle-engineering']) {
     if (!existsSync(join(ROOT, '本地AGENTS', '.skills', k, 'SKILL.md'))) codeIssues.push(`缺少 ${k} Skill`);
   }

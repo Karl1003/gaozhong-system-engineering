@@ -146,6 +146,8 @@
     const langName = subj.code === 'YW' ? '语文' : '英语';
     const writeName = subj.code === 'YW' ? '作文模板' : '应用文与续写';
     const posText = desc ? (desc.chapterTitle + (desc.sectionTitle ? ' · ' + desc.sectionTitle : '')) : '未定位';
+    const RO = WB.ReadingOnly || null;
+    const roList = RO ? RO.list().filter(x => x.code === subj.code) : [];
     const subjBtns = orderedSubs.map(x => {
       const st = ctx.helpers.subjectStats(x.name);
       const isLang = x.code === 'YW' || x.code === 'YY';
@@ -158,7 +160,7 @@
     if (saved.ci > 0 && pickIdx.length < 2) pickIdx.unshift(saved.ci - 1);
     const unitsHtml = pickIdx.map(i => {
       const ch = subj.chapters[i];
-      const secs = (ch.sections || []).map((sec, j) => `<button type="button" class="kn-lang-sec ${i === saved.ci && j === saved.si ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(subj.code)}" data-ci="${i}" data-si="${j}">${e(sec.title || ('第 ' + (j + 1) + ' 节'))}</button>`).join('');
+      const secs = (ch.sections || []).map((sec, j) => `<button type="button" class="kn-lang-sec ${i === saved.ci && j === saved.si ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(subj.code)}" data-ci="${i}" data-si="${j}">${e(sec.title || ('第 ' + (j + 1) + ' 节'))} ${RO ? RO.badge(sec.id) : ''}</button>`).join('');
       return `<div class="kn-lang-unit"><div class="kn-lang-unit-head"><b>${e(ch.title || ('第 ' + (i + 1) + ' 单元'))}</b><span class="pill">${(ch.sections || []).length} 节</span>${i === saved.ci ? '<em class="sd-cur">在学</em>' : ''}</div><div class="kn-lang-secs">${secs}</div></div>`;
     }).join('');
     return `<div class="knx-page">
@@ -168,7 +170,7 @@
           <button type="button" class="btn ghost small" data-action="open-recite" data-code="YW">语文必背</button>
           <button type="button" class="btn ghost small" data-action="open-recite" data-code="YY">英语必背</button>
           <a class="btn ghost small" href="#topic">专题总览</a>
-          <a class="btn ghost small" href="#figures">配图库</a>
+          <a class="btn ghost small" href="#labkit">模型联动</a>
           <button type="button" class="btn ghost small" data-nav="practice">真实题库</button>
         </div>
       </div>
@@ -177,7 +179,7 @@
           <div class="knx-id"><span class="pill teal">${langName}</span><span class="knx-chap">必背优先</span></div>
         </div>
         <div class="knx-title-row"><h1>先背，再套模板</h1><span class="knx-pos">当前在学：${e(posText)}</span></div>
-        <p class="knx-lead">${langName}打开解行相应时先展示必背篇目与模板；背完再按当前单元进节，把原文、注释、句式和写法带到题里。</p>
+        <p class="knx-lead">${langName}打开解行相应时先展示必背篇目与模板；背完再按当前单元进节，把原文、注释、句式和写法带到题里。${roList.length ? '带「仅阅读」的节只有节点说明，读节点即可，暂无挂节题。' : ''}</p>
       </header>
       <div class="knx-grid">
         <main class="knx-main">
@@ -195,6 +197,10 @@
             <div class="knx-card-head"><span class="kicker">当前单元</span><h2>从在学的这一节继续</h2></div>
             <div class="kn-lang-units">${unitsHtml || '<p class="knx-empty">这部教材的章节目录尚未接入。</p>'}</div>
           </section>
+          ${roList.length ? `<section class="knx-card kn-ro-all">
+            <div class="knx-card-head"><span class="kicker">仅阅读</span><h2>仅阅读 ${roList.length} 节</h2><span class="knx-hint">${e(RO.NOTE)} · 点开读节点说明</span></div>
+            <div class="kn-lang-secs">${roList.map(x => `<button type="button" class="kn-lang-sec" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="${x.ci}" data-si="${x.si}">${e(x.title)} ${RO.badge(x.id)}</button>`).join('')}</div>
+          </section>` : ''}
         </main>
         <aside class="knx-side">
           <section class="knx-card knx-do">
@@ -312,13 +318,89 @@
     return flat;
   }
 
+  const SUBJ_HUB_META = {
+    YW: { tone: 'amber', glyph: '文', tag: '课文 · 必背 · 作文', desc: '按单元看课文与知识卡，必背篇目、阅读模板、作文模板都在语文目录之下。' },
+    SX: { tone: 'teal', glyph: '数', tag: '章节 · 专题 · 模型', desc: '按章—节推进，函数、几何与建模从学习台进入；专题、方法与模型联动随节调用。' },
+    YY: { tone: 'blue', glyph: '英', tag: '必背 · 读写 · 模板', desc: '英语必背、应用文与续写、阅读模板都挂在英语目录下；先到目录看清层级，再选子目录。' },
+    WL: { tone: 'violet', glyph: '物', tag: '力学 · 电磁 · 实验', desc: '按章—节学概念、规律与题型，实验卡、模型演示与真实题库在同一条学习线上。' },
+    HX: { tone: 'teal', glyph: '化', tag: '反应 · 结构 · 实验', desc: '无机与有机按章推进，实验现象、方程式、计算与模型演示都在化学目录里按需打开。' },
+    SW: { tone: 'amber', glyph: '生', tag: '细胞 · 遗传 · 生态', desc: '从分子与细胞到遗传、稳态与生态，概念图、实验卡和题型模板跟着章节走。' }
+  };
+  function knHubHtml(ctx) {
+    const e = ctx.helpers.esc;
+    const map = window.WB_MAP || { subjects: [] };
+    const order = (ctx.data.knowledge.subjectOrder || []);
+    const subs = (map.subjects || []).slice().sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+    const LS = WB.learningState || null;
+    const q = (WB.LS && WB.LS.query && typeof WB.LS.query.subjectState === 'function') ? WB.LS.query : null;
+    const cards = subs.map(function (subj) {
+      const meta = SUBJ_HUB_META[subj.code] || { tone: 'teal', glyph: String(subj.name || '学').slice(0, 1), tag: '学习目录', desc: '' };
+      const st = ctx.helpers.subjectStats(subj.name);
+      let pos = null;
+      try { pos = LS ? LS.describePos(subj.code) : null; } catch (err) { pos = null; }
+      let state = null;
+      try { state = q ? q.subjectState(subj.code, {}) : null; } catch (err2) { state = null; }
+      const stats = (state && state.stats) || {};
+      const passed = Number(stats.passed) || 0;
+      const total = Number(stats.nodeTotal) || 0;
+      const pct = total ? Math.max(0, Math.min(100, Math.round(passed / total * 100))) : 0;
+      const cur = (state && state.current) || null;
+      const curText = cur ? String(cur.chapterTitle || '') + (cur.title ? ' · ' + cur.title : '') : (pos ? String(pos.chapterTitle || '') + (pos.sectionTitle ? ' · ' + pos.sectionTitle : '') : '尚未定位');
+      return `<article class="card hub-subject-card tone-${e(meta.tone)}" data-hub-subject="${e(subj.code)}">
+        <button type="button" class="hub-subject-main" data-action="open-subject" data-subject="${e(subj.code)}" aria-label="进入${e(subj.name)}目录">
+          <span class="hub-subject-top"><span class="hub-glyph" aria-hidden="true">${e(meta.glyph)}</span><span class="hub-subject-id"><b>${e(subj.name)}</b><small>${e(meta.tag)}</small></span><span class="hub-go">进入目录 →</span></span>
+          <span class="hub-subject-desc">${e(meta.desc)}</span>
+          <span class="hub-subject-now"><em>在学</em> ${e(curText)}</span>
+          <span class="hub-subject-foot"><span class="hub-bar"><i style="width:${pct}%"></i></span><span class="hub-pct">${total ? passed + '/' + total + ' 节点 · ' + pct + '%' : st.boards + ' 板块 · ' + st.cards + ' 卡'}</span></span>
+        </button>
+        <a class="hub-subject-new" href="#/subject/${e(subj.code)}" target="_blank" rel="noopener" title="在新窗口单独打开${e(subj.name)}目录">↗</a>
+      </article>`;
+    }).join('');
+    const nodes = subs.map(function (s, i) {
+      const x = 90 + i * 146;
+      const st = ctx.helpers.subjectStats(s.name);
+      return `<g class="hub-map-node"><circle cx="${x}" cy="118" r="34"></circle><text x="${x}" y="124" text-anchor="middle">${e(s.name)}</text><text x="${x}" y="176" text-anchor="middle" class="hub-map-sub">${e(st.boards)} 板块</text></g>`;
+    }).join('');
+    return `<section class="page knowledge-page kn-hub-page">
+      <header class="hub-hero">
+        <div class="hub-hero-copy"><span class="kicker">解行相应 · 六科学习地图</span><h1>先选学科，再进目录</h1><p>六个学科都在同一张学习地图里：点任意一科先到它的<b>学科目录</b>，必背、模板、专题、实验和模型都是目录下的子项，不再绕过目录直接跳进必背。</p></div>
+        <div class="hub-hero-actions"><a class="btn ghost small" href="#labkit">实验与模型</a><a class="btn ghost small" href="#practice">真实题库</a><a class="btn ghost small" href="#progress">学情 · 周报</a></div>
+      </header>
+      <div class="card hub-map-card" data-kn-map>
+        <div class="hub-map-head"><span class="kicker">六科结构图</span><h2>同一主线：学科 → 目录 → 节 → 学习台</h2><span class="footnote">点下方卡片进对应目录</span></div>
+        <svg class="map-svg hub-svg-map" viewBox="0 0 900 210" role="img" aria-label="六科学习地图">
+          <path class="hub-map-line" d="M 90 118 L 820 118"></path>
+          ${nodes}
+        </svg>
+      </div>
+      <div class="hub-subject-grid">${cards || '<div class="card"><h3>学科数据尚未生成</h3><p class="footnote">先运行 scripts/build-map.mjs 再回来。</p></div>'}</div>
+      <div class="hub-bottom-grid">
+        <section class="card hub-tools-card"><div class="section-title"><h2>全局工具</h2><p>跨学科常驻，进任何一科都能调用</p></div>
+          <div class="hub-tool-links">
+            <a href="#topic"><b>专题总览</b><span>跨章对象与方法链</span></a>
+            <a href="#labkit"><b>实验与模型</b><span>3D 实验室与模型联动</span></a>
+            <a href="#practice"><b>真实题库</b><span>按学科筛题与解析</span></a>
+            <a href="#methods"><b>思维方法</b><span>想全、做对、写清</span></a>
+            <a href="#periodic"><b>元素周期表</b><span>化学常用速查</span></a>
+          </div>
+        </section>
+        <section class="card hub-path-card"><div class="section-title"><h2>怎么用这一页</h2><p>三步不迷路</p></div>
+          <ol class="hub-path-list"><li><b>选学科</b><span>点上面六张卡片之一，进入该学科的目录首页。</span></li><li><b>选子目录</b><span>在目录里挑必背、模板、专题、实验或「继续学习」这一节。</span></li><li><b>进学习台</b><span>每次只做一件；结束回到「学情 · 周报」看证据与下一步。</span></li></ol>
+          <div class="hub-key-hints"><span><kbd>Alt</kbd>+<kbd>1…6</kbd> 切学科</span><span><kbd>Alt</kbd>+<kbd>P</kbd> 学情</span><span><kbd>/</kbd> 搜索</span></div>
+        </section>
+      </div>
+    </section>`;
+  }
+
   function knPane(ctx, d) {
     const e = ctx.helpers.esc;
     const s = knState();
     if (!s) return '<div class="knx-card"><p>逻辑地图数据还没生成：跑 <code>node scripts/build-map.mjs</code>。</p></div>';
     const explicitKn = window.__knState && window.__knState.code === s.subj.code;
-    if ((s.subj.code === 'YW' || s.subj.code === 'YY') && !explicitKn) return knLangLanding(ctx, s);
+    if (!explicitKn) return knHubHtml(ctx);
     const { subs, subj, ci, chap, si, sec } = s;
+    const RO = WB.ReadingOnly || null;
+    const ro = RO ? RO.of(sec.id) : null;
     const order = (ctx.data.knowledge.subjectOrder || []);
     const orderedSubs = [...subs].sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
     const secTitle = sec.title;
@@ -357,11 +439,7 @@
     const LSx = WB.learningState || null;
     const subjBtns = orderedSubs.map(x => {
       const st = ctx.helpers.subjectStats(x.name);
-      const isLang = x.code === 'YW' || x.code === 'YY';
-      const xp = LSx ? LSx.getPos(x.code) : { ci: 0, si: 0 };
-      return isLang
-        ? `<button type="button" class="knx-sub ${x.code === subj.code ? 'on' : ''}" data-action="open-subject" data-subject="${e(x.code)}" title="${e(x.name)} · 必背与模板优先">${e(x.name)}</button>`
-        : `<button type="button" class="knx-sub ${x.code === subj.code ? 'on' : ''}" data-action="open-kn-sec" data-code="${e(x.code)}" data-ci="${xp.ci}" data-si="${xp.si}" title="${e(x.name)} · ${st.boards} 板块 · ${st.cards} 张卡">${e(x.name)}</button>`;
+      return `<button type="button" class="knx-sub ${x.code === subj.code ? 'on' : ''}" data-action="open-subject" data-subject="${e(x.code)}" title="进入${e(x.name)}目录 · ${st.boards} 板块 · ${st.cards} 张卡">${e(x.name)}</button>`;
     }).join('');
 
     const chapHtml = subj.chapters.map((c, k) => `<div class="knx-cat-ch ${k === Number(ci) ? 'on' : ''}">
@@ -405,7 +483,7 @@
 
     const relatedHtml = related.length
       ? `<section class="knx-card knx-related">
-        <div class="knx-card-head"><span class="kicker">知识卡</span><h2>本节相关卡</h2><span class="knx-hint">${related.length} 张 · 点开看正文、考法与例题</span></div>
+        <div class="knx-card-head"><span class="kicker">知识卡</span><h2>${ro ? '关键词相关卡（通用，非本节专属）' : '本节相关卡'}</h2><span class="knx-hint">${related.length} 张 · 点开看正文、考法与例题</span></div>
         <div class="knx-rel-grid">${related.map(c => `<button type="button" class="knx-rel" data-action="open-card-page" data-id="${e(c.id)}"><b>${e(c.title)}</b><span>${e(c.kind === 'OK' ? '知识卡' : (c.kind || '知识卡'))}${c.board ? ' · ' + e(c.board) : ''}</span><em>打开 →</em></button>`).join('')}</div>
       </section>`
       : '';
@@ -438,27 +516,37 @@
 
     const briefHtml = briefs.length
       ? `<div class="knx-memo"><span class="kicker">一句话记住</span>${briefs.map(b => `<a href="#card/${e(b.id)}"><b>${e(b.brief.judge)}</b><span>${e((b.brief.lines || []).join(' / '))}</span></a>`).join('')}</div>`
-      : '';
+      : '<div class="knx-memo knx-memo-pending"><span class="kicker">一句话记住</span><span class="footnote">本节暂无已整理的三行话摘要（摘要待补），可直接看相关卡原卡。</span></div>';
 
-    const studyActs = [
-      reciteHit ? `<button type="button" class="btn ghost small" data-action="open-recite" data-title="${encodeURIComponent(reciteHit.title)}">背《${e(reciteHit.title)}》</button>` : '',
-      `<a class="btn ghost small" href="#subject/${e(subj.code)}/exam">查本节考法</a>`,
-      firstBoard ? `<button type="button" class="btn ghost small" data-action="board-add-task" data-board="${e(firstBoard.id)}">排进今日任务</button>` : '',
-      firstBoard ? `<button type="button" class="btn ghost small" data-action="open-board-page" data-id="${e(firstBoard.id)}">看板块卡</button>` : '',
-      `<a class="btn ghost small" href="#subject/${e(subj.code)}/textbook">教材原文</a>`,
-      `<a class="btn ghost small" href="#map/${e(subj.code)}/${Number(ci) + 1}/${Number(si) + 1}">逻辑地图</a>`
-    ].filter(Boolean).join('');
-    const primaryAct = firstCardId
+    const studyActs = ro
+      ? [
+          reciteHit ? `<button type="button" class="btn ghost small" data-action="open-recite" data-title="${encodeURIComponent(reciteHit.title)}">背《${e(reciteHit.title)}》</button>` : '',
+          `<a class="btn ghost small" href="#subject/${e(subj.code)}/exam">看考试资料</a>`,
+          `<a class="btn ghost small" href="#subject/${e(subj.code)}/textbook">教材原文</a>`,
+          `<a class="btn ghost small" href="#map/${e(subj.code)}/${Number(ci) + 1}/${Number(si) + 1}">逻辑地图</a>`,
+          res.length ? `<a class="btn ghost small" href="${e(res[0].url)}" target="_blank" rel="noopener">看外部讲解</a>` : ''
+        ].filter(Boolean).join('')
+      : [
+          reciteHit ? `<button type="button" class="btn ghost small" data-action="open-recite" data-title="${encodeURIComponent(reciteHit.title)}">背《${e(reciteHit.title)}》</button>` : '',
+          `<a class="btn ghost small" href="#subject/${e(subj.code)}/exam">查本节考法</a>`,
+          firstBoard ? `<button type="button" class="btn ghost small" data-action="board-add-task" data-board="${e(firstBoard.id)}">排进今日任务</button>` : '',
+          firstBoard ? `<button type="button" class="btn ghost small" data-action="open-board-page" data-id="${e(firstBoard.id)}">看板块卡</button>` : '',
+          `<a class="btn ghost small" href="#subject/${e(subj.code)}/textbook">教材原文</a>`,
+          `<a class="btn ghost small" href="#map/${e(subj.code)}/${Number(ci) + 1}/${Number(si) + 1}">逻辑地图</a>`
+        ].filter(Boolean).join('');
+    const primaryAct = ro ? '' : (firstCardId
       ? `<button type="button" class="btn primary knx-cta" data-action="board-start" data-card="${e(firstCardId)}">开始学：${e(firstCard.title || '第一张卡')} →</button>`
       : (reciteHit
         ? `<button type="button" class="btn primary knx-cta" data-action="open-recite" data-title="${encodeURIComponent(reciteHit.title)}">背《${e(reciteHit.title)}》 →</button>`
-        : `<a class="btn primary knx-cta" href="#subject/${e(subj.code)}/exam">查本节考法 →</a>`);
-    const studyHint = firstCardId
-      ? `先合上目录说清上面的 ${nodeItems.length} 个节点，再打开第一张卡对照考法与例题；卡住的地方记一句到速记。`
-      : (reciteHit ? '先读原文，再把这篇必背背下来，最后对照考试栏查考法。' : '先看节点与判据，再查考法与教材原文；卡住的地方记进总览速记。');
+        : `<a class="btn primary knx-cta" href="#subject/${e(subj.code)}/exam">查本节考法 →</a>`));
+    const studyHint = ro
+      ? `本节仅阅读：先读 ${nodeItems.length} 个节点说明；暂无挂节题，不进入学习运行、不计过关。`
+      : (firstCardId
+        ? `先合上目录说清上面的 ${nodeItems.length} 个节点，再打开第一张卡对照考法与例题；卡住的地方记一句到速记。`
+        : (reciteHit ? '先读原文，再把这篇必背背下来，最后对照考试栏查考法。' : '先看节点与判据，再查考法与教材原文；卡住的地方记进总览速记。'));
 
     const studyCard = `<section class="knx-side-card knx-do">
-      <div class="knx-side-head"><span class="kicker">马上做</span><span class="knx-do-meta">${e(subj.name)} · ${e(knClean(secTitle))}</span></div>
+      <div class="knx-side-head"><span class="kicker">${ro ? '读这一节' : '马上做'}</span><span class="knx-do-meta">${e(subj.name)} · ${e(knClean(secTitle))}</span></div>
       ${primaryAct}
       <p class="knx-hint">${e(studyHint)}</p>
       <div class="knx-acts">${studyActs}</div>
@@ -474,7 +562,7 @@
           <button type="button" class="btn ghost small" data-action="open-recite" data-code="YW">语文必背</button>
           <button type="button" class="btn ghost small" data-action="open-recite" data-code="YY">英语必背</button>
           <a class="btn ghost small" href="#topic">专题总览</a>
-          <a class="btn ghost small" href="#figures">配图库</a>
+          <a class="btn ghost small" href="#labkit">模型联动</a>
           <button type="button" class="btn ghost small" data-nav="practice">真实题库</button>
         </div>
       </div>
@@ -485,10 +573,10 @@
           <div class="knx-nav">${navBtns}</div>
         </div>
         <div class="knx-title-row">
-          <h1>${e(secTitle)}</h1>
+          <h1>${e(secTitle)} ${ro ? RO.badge(sec.id) : ''}</h1>
           <span class="knx-pos">第 ${Number(ci) + 1} 章 · 第 ${Number(si) + 1} 节 / 本章 ${chap.sections.length} 节</span>
         </div>
-        <p class="knx-lead">这一节讲：<b>${e(nodeText || '（节点待抽）')}</b>${nodeItems.length > 4 ? ` 等 ${nodeItems.length} 个节点` : ''}。先在这里把结构说清楚，再打开卡与考法。</p>
+        <p class="knx-lead">这一节讲：<b>${e(nodeText || '（节点待抽）')}</b>${nodeItems.length > 4 ? ` 等 ${nodeItems.length} 个节点` : ''}。${ro ? `本节仅阅读：读完 ${nodeItems.length} 个节点说明即可；暂无挂节题，不进入学习运行、不计过关。` : '先在这里把结构说清楚，再打开卡与考法。'}</p>
       </header>
 
       <details class="knx-catalog">
@@ -501,7 +589,7 @@
           <section class="knx-card knx-core">
             <div class="knx-card-head"><span class="kicker">核心知识</span><h2>这一节要掌握的 ${nodeItems.length} 个节点</h2><span class="knx-hint">带「打开卡」的节点可直达知识卡</span></div>
             <div class="knx-nodes">${nodesHtml}</div>
-            <div class="knx-judge"><span class="kicker">学会判据</span><p>合上地图能说出这一节 ${nodeItems.length} 个节点谁先谁后，并各举一例，算学会。</p></div>
+            <div class="knx-judge"><span class="kicker">学会判据</span><p>${ro ? `能复述 ${nodeItems.length} 个节点说明即可；本节仅阅读，不记过关。` : `合上地图能说出这一节 ${nodeItems.length} 个节点谁先谁后，并各举一例，算学会。`}</p></div>
             ${briefHtml}
           </section>
 
@@ -521,9 +609,9 @@
           ${studyCard}
           <div class="knx-topics" data-kn-topics hidden></div>
           <div class="knx-rail" data-kn-rail-slot></div>
-          ${figHtml}
+          
           ${resHtml}
-          <div class="knx-figlib"><a class="knx-morelink" href="#figures/${e(subj.code)}">${e(subj.name)}配图库（${figSubjCount} 张）→</a></div>
+          <div class="knx-figlib"><a class="knx-morelink" href="#labkit">本科模型联动 →</a></div>
         </aside>
       </div>
 

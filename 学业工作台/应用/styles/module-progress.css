@@ -193,3 +193,6 @@
   [data-wb-module="progress"] .pg-console-item{align-items:flex-start;flex-direction:column}
   [data-wb-module="progress"] .pg-console-item .btn{width:100%;justify-content:center}
 }
+
+/* I-04：周报页头真实计数行（1670/1947/2072 同源 window.COUNT） */
+[data-wb-module="progress"] .pg-status-head p.pg-counts{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--tx3);margin-top:2px}

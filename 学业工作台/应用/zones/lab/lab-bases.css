@@ -1,3 +1,24 @@
+:root{
+  --bg:#0d1117; --bg-2:#0a0e14; --panel:#151b24; --panel2:#1b2430; --panel3:#101720;
+  --line:#2a3644; --line-soft:#223041; --line2:#35465a;
+  --text:#e6edf3; --muted:#8b9bb0; --tx2:#8b9bb0; --tx3:#7a8ba0;
+  --acc:#3fb6a8; --acc2:#4f9cf9; --on:#041512;
+  --teal:#3fb6a8; --blue:#4f9cf9; --amber:#e0a84f; --red:#ef6b6b; --green:#4ecb8f; --violet:#a78bfa;
+  --r:8px; --bw:1px; --r-card:16px; --r-soft:12px; --r-control:10px; --r-chip:11px; --r-canvas:14px;
+  --gap:16px; --shadow-sm:0 6px 18px rgba(0,0,0,.24); --shadow:0 16px 44px rgba(0,0,0,.36);
+  --focus:0 0 0 3px rgba(63,182,168,.28);
+  --stage-bg:#0a0e14; --stage-panel:#151b24; --stage-panel2:#1b2430; --stage-line:#2a3644; --stage-soft:#223041;
+  --stage-text:#e6edf3; --stage-muted:#8b9bb0;
+  --stage-acc:#3fb6a8; --stage-acc2:#4f9cf9; --stage-amber:#e0a84f; --stage-red:#ef6b6b; --stage-green:#4ecb8f; --stage-violet:#a78bfa;
+  --mono:ui-monospace,"Cascadia Code",Consolas,"Microsoft YaHei",monospace;
+  --scene-warm:#e0a84f;--scene-glass:#9fd8ff;--scene-bench:#3a2a20;
+  --scene-bench-grad:linear-gradient(180deg,#162433 0%,#1c2d3e 52%,#2a2019 52.2%,#3b2b21 70%,#221812 100%);
+  --scene-wood-grad:linear-gradient(180deg,#3e2e23 0%,#2d2119 48%,#1d1510 100%);
+  --scene-stage-grad:linear-gradient(180deg,#14212f 0%,#1a2a3b 74%,#2b2019 74.2%,#1d1510 100%);
+  --note-bg:#fbf0c9;--note-bg2:#f5e4aa;--note-ink:#3b3018;--note-ink2:#2f2510;--note-ink3:#3d321b;--note-ink4:#4a3a16;--note-ink5:#6b5220;--note-ink6:#6d5622;--note-ink7:#7a6326;
+  --note-line:#d9c27c;--note-rule:#b79a52;--note-teal:#2a8f83;--note-teal-dark:#237a6f;--note-teal-hover:#248076;--note-teal-text:#1f6f66;
+  --note-blue:#3f7fa6;--note-blue-text:#2f6385;--note-rust:#c0642f;--note-rust-text:#a24c1c;--note-on:#fff;
+}
 
 
 html[data-base="coldlight"]{
@@ -291,6 +312,8 @@ html[data-base="soviet"] .flow-step.on{background:var(--acc);border-color:var(--
 html[data-base="soviet"] .flow-step.on b{background:var(--on);color:var(--acc);border-color:var(--on)}
 html[data-base="soviet"] .flow-step.done{border-color:var(--acc);color:var(--acc)}
 html[data-base="soviet"] .flow-step.done b{background:var(--acc);color:var(--on);border-color:var(--acc)}
+html[data-base="soviet"] .flow-step.on.done{background:var(--acc);color:var(--on)}
+html[data-base="soviet"] .flow-step.on.done b{background:var(--on);color:var(--acc);border-color:var(--on)}
 html[data-base="soviet"] .workflow,
 html[data-base="soviet"] .apparatus-bar{background:var(--panel);border:2px solid var(--line);border-radius:0}
 html[data-base="soviet"] .step{border:1px solid var(--line);border-radius:0;background:transparent}
@@ -430,3 +453,90 @@ html[data-base="soviet"] :focus-visible{outline:2px solid var(--acc2);outline-of
   html[data-base="coldlight"] .palette-dialog{animation:none}
   html[data-base] .btn:active{transform:none}
 }
+
+/* ============================================================
+   双基底 × 昼/夜 四组合（2026-12-30）
+   独立打开或新窗口打开实验室时，按 URL → 本地偏好 → 工作台设置
+   继承基底与明暗；嵌入工作台时仍由 tool-bridge 同步覆盖。
+   ============================================================ */
+
+/* 轨道控制 · 日间：冷灰蓝控制台（实验画布仍保持暗色） */
+html[data-base="coldlight"][data-theme="day"]{
+  color-scheme:light;
+  --bg:#d4e0e3; --bg-2:#c6d4d8; --panel:#e9f0f1; --panel2:#dfe8ea; --panel3:#d5e0e3;
+  --line:#aec4c9; --line-soft:#bfd1d5; --line2:#8fa9af;
+  --text:#0e242b; --muted:#32525b; --tx2:#32525b; --tx3:#3f5c63;
+  --acc:#0a6e68; --acc2:#1f5f9c; --on:#f7fbfb;
+  --teal:#0a6e68; --blue:#1f5f9c; --amber:#8a5a12; --red:#a02a20; --green:#1f6f48; --violet:#5a3f8c;
+  --shadow-sm:0 4px 12px rgba(8,36,44,.12);
+  --shadow:inset 0 1px 0 rgba(10,110,104,.16),0 10px 24px rgba(8,36,44,.14);
+  --focus:0 0 0 3px rgba(10,110,104,.22);
+}
+html[data-base="coldlight"][data-theme="day"] body{
+  background-color:#d4e0e3;
+  background-image:
+    linear-gradient(rgba(10,110,104,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(10,110,104,.10) 1px,transparent 1px),
+    linear-gradient(rgba(10,110,104,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(10,110,104,.16) 1px,transparent 1px);
+  background-size:40px 40px,40px 40px,200px 200px,200px 200px;
+}
+html[data-base="coldlight"][data-theme="day"] .top{
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  border-bottom:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));
+}
+html[data-base="coldlight"][data-theme="day"] .page-head{ background:color-mix(in srgb,var(--panel) 56%,transparent); }
+html[data-base="coldlight"][data-theme="day"] .pill.ok{color:#1f6f48;border-color:rgba(31,111,72,.45);background:rgba(31,111,72,.08)}
+html[data-base="coldlight"][data-theme="day"] .pill.warn{color:#7a4a0b;border-color:rgba(138,90,18,.45);background:rgba(138,90,18,.08)}
+html[data-base="coldlight"][data-theme="day"] .pill.bad{color:#8f1f16;border-color:rgba(160,42,32,.45);background:rgba(160,42,32,.08)}
+html[data-base="coldlight"][data-theme="day"] .flow-step.done{color:#1f6f48}
+html[data-base="coldlight"][data-theme="day"] .btn.primary:hover{background:color-mix(in srgb,var(--acc) 88%,#000);}
+html[data-base="coldlight"][data-theme="day"] .card{
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--acc) 20%,transparent),0 5px 12px rgba(8,36,44,.10);
+}
+html[data-base="coldlight"][data-theme="day"] .metric b,
+html[data-base="coldlight"][data-theme="day"] .pill,
+html[data-base="coldlight"][data-theme="day"] .tab,
+html[data-base="coldlight"][data-theme="day"] .subtab{ color:var(--text); }
+html[data-base="coldlight"][data-theme="day"] .tab.on,
+html[data-base="coldlight"][data-theme="day"] .tab[aria-current="page"],
+html[data-base="coldlight"][data-theme="day"] .subtab.on{ color:var(--text); }
+
+/* 苏维埃波 · 夜间：深红黑底 + 米金文字 */
+html[data-base="soviet"][data-theme="night"]{
+  color-scheme:dark;
+  --bg:#14110f; --bg-2:#100d0b; --panel:#1d1916; --panel2:#251f1a; --panel3:#17130f;
+  --line:#4a4035; --line-soft:#3a3229; --line2:#6b5b49;
+  --text:#e8dfcc; --muted:#c2b59f; --tx2:#c2b59f; --tx3:#a19582;
+  --acc:#c93628; --acc2:#e8dcc6; --on:#f7f0dd;
+  --teal:#c93628; --blue:#e8dcc6; --amber:#d5a545; --red:#d9483a; --green:#8fb98a; --violet:#c3a4cf;
+  --stage-bg:#14110f;
+  --stage-panel:#1d1916; --stage-panel2:#251f1a; --stage-line:#6b5b49; --stage-soft:#3a3229;
+  --stage-text:#f7f0dd; --stage-muted:#c2b59f;
+  --stage-acc:#e25443; --stage-acc2:#e8dcc6; --stage-amber:#e0b55a; --stage-red:#ee6a5a; --stage-green:#8fb98a; --stage-violet:#c3a4cf;
+  --shadow-sm:none; --shadow:none; --focus:0 0 0 3px rgba(201,54,40,.35);
+}
+html[data-base="soviet"][data-theme="night"] body{
+  background-color:#14110f;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(232,223,204,.045) 0 1px,transparent 1px 24px),
+    linear-gradient(90deg,rgba(201,54,40,.35) 0 8px,transparent 8px);
+}
+html[data-base="soviet"][data-theme="night"] .top{
+  background:#1d1916;
+  border-bottom:3px solid #e8dfcc;
+}
+html[data-base="soviet"][data-theme="night"] .brand{
+  background:#c93628;color:#f7f0dd;border-color:#e8dfcc;
+}
+html[data-base="soviet"][data-theme="night"] .pill.ok{
+  background:#e8dcc6;border-color:#e8dcc6;color:#241f1a;
+}
+html[data-base="soviet"][data-theme="night"] .card-head h2::before,
+html[data-base="soviet"][data-theme="night"] .card-head h3::before{background:#c93628}
+html[data-base="soviet"][data-theme="night"] .btn{background:#1d1916;color:#e8dfcc;border-color:#4a4035}
+html[data-base="soviet"][data-theme="night"] .btn.ghost{border-color:#e8dfcc;color:#e8dfcc}
+html[data-base="soviet"][data-theme="night"] .portal-card .portal-icon{background:#c93628;border-color:#c93628;color:#f7f0dd}
+html[data-base="soviet"][data-theme="night"] .coach-modal,
+html[data-base="soviet"][data-theme="night"] .lab-lens{background:rgba(10,8,7,.78)}
+html[data-base="soviet"][data-theme="night"] .cd-btn{border-color:rgba(247,240,221,.5)}

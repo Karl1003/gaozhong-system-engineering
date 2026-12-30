@@ -2,12 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <title>学业工作台 · 工程面貌总图</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #050d13; color: #e8f5f2; font-family: "Microsoft YaHei UI", "Noto Sans SC", "Segoe UI", sans-serif; }
   body {
-    width: 1920px; min-height: 1360px; padding: 38px 46px 34px;
+    width: 100%; max-width: 1920px; margin: 0 auto; min-height: 100vh; padding: 38px 46px 34px;
     background-color: #050d13;
     background-image:
       radial-gradient(60% 40% at 78% 0%, rgba(72,214,176,.12), transparent 70%),
@@ -80,6 +81,10 @@
   .pillar .tagline { font-size: 12.5px; color: #8ca6a4; margin-bottom: 11px; }
   .pillar .blocks { display: grid; gap: 9px; }
   .blk { padding: 10px 12px; border: 1px solid rgba(72,214,176,.18); background: rgba(4,12,18,.45); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+  .three .blk b { display: flex; justify-content: space-between; gap: 8px; }
+  .three .blk b span { font-family: Consolas, monospace; font-size: 10.5px; color: #8ca6a4; font-weight: 400; letter-spacing: .08em; }
+  .lab-showcase { margin-bottom: 16px; }
   .blk b { font-size: 13.5px; }
   .blk p { font-size: 12.8px; line-height: 1.6; color: #b3cac7; margin-top: 2px; }
   .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
@@ -112,6 +117,16 @@
   .pr b { display: block; font-size: 13.5px; color: #cfe3ff; margin-bottom: 3px; }
   .pr span { font-size: 12.5px; color: #a9c1be; line-height: 1.55; }
   footer { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-family: Consolas, monospace; font-size: 11.5px; color: #6f8d8b; letter-spacing: .08em; }
+  @media (max-width: 1680px) { .three { grid-template-columns: 1fr; } }
+  @media (max-width: 1120px) {
+    body { padding: 26px 22px 24px; }
+    header { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .head-right { justify-content: flex-start; max-width: none; }
+    .row-top, .row-pillars, .row-mid, .row-bottom { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: repeat(2, 1fr); }
+    .pipeline { grid-template-columns: 1fr; }
+    .pipeline > span { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -119,13 +134,13 @@
     <div>
       <div class="eyebrow">GAOZHONG SYSTEM ENGINEERING · WORKBENCH MAP</div>
       <h1>学业工作台 · 工程面貌总图</h1>
-      <div class="sub">一个根，两个工具；三位一体，一条主线：把高中六科建成可复用、可判定、可迭代的学习体系。</div>
+      <div class="sub">一个根，三位一体；学业工作台统一承载解行相应、巧传成范、法依程式，实验室总台与图像模型在巧传成范内互联。</div>
     </div>
     <div class="head-right">
       <span class="tag">本地工作台 · 单页应用</span>
-      <span class="tag">仓库 main · 私有</span>
-      <span class="tag blue">16 项闸门 · 0 FAIL 才交付</span>
-      <span class="tag blue">期末 2027-01-15</span>
+      <span class="tag">电脑端优先 · 高中学段够用</span>
+      <span class="tag blue">实验室包 v3.3.6</span>
+      <span class="tag blue">快照 2026-12-23</span>
     </div>
   </header>
 
@@ -157,13 +172,13 @@
       <h2>现有家底</h2>
       <div class="numbers">
         <div class="num"><b>43</b><span>知识板块</span></div>
-        <div class="num"><b>1881</b><span>可见知识卡</span></div>
-        <div class="num"><b>1123</b><span>练习题目</span></div>
+        <div class="num"><b>1670</b><span>可见知识卡</span></div>
+        <div class="num"><b>2072</b><span>练习题目</span></div>
         <div class="num"><b>656</b><span>术语条目</span></div>
-        <div class="num"><b>62</b><span>六科思想方法</span></div>
         <div class="num"><b>17</b><span>巧传成范工具</span></div>
+        <div class="num"><b>103</b><span>实验室实验卡</span></div>
       </div>
-      <div class="now-line"><b>当前主线：</b>界面与交互纠偏 · 解行相应双线 · 巧传成范内化 · 工程可接手。<br><b>下一阶段：</b>首屏拆包与生成物出库，降低每次改动的成本。</div>
+      <div class="now-line"><b>当前主线：</b>实验室总台升级（全真实验室 · 图像模型 · 工程联动）· 解行相应双线 · 巧传成范内化 · 工程可接手。<br><b>下一阶段：</b>高中电脑端实验继续细化，跨面板联动只走同一套入口。</div>
     </section>
   </div>
 
@@ -177,19 +192,19 @@
         <div class="blk"><b>知识卡</b><p>概念卡四段：看得懂、判得准、用得上；卡片可反查工具，工具页反列「用到的卡」。</p></div>
         <div class="blk"><b>互动学习</b><p>板块页、知识卡页、元素周期表、思维导图与配图；练习答题、错因与复习节律。</p></div>
       </div>
-      <div class="chips"><span class="chip">学科 6+1</span><span class="chip">板块 43</span><span class="chip">卡 1881</span><span class="chip">题 1123</span><span class="chip">术语 656</span></div>
+      <div class="chips"><span class="chip">学科 6+1</span><span class="chip">板块 43</span><span class="chip">卡 1670</span><span class="chip">题 2072</span><span class="chip">术语 656</span></div>
     </section>
 
     <section class="card pillar">
       <div class="head"><span class="cn">巧传成范</span><span class="en">TOOLBOX</span></div>
-      <div class="tagline">工具链 · 本地运行，数据不出设备</div>
+      <div class="tagline">工具链 · 实验室总台 · 图像模型，本地运行数据不出设备</div>
       <div class="blocks">
-        <div class="blk"><b>工作台内使用</b><p>工具卡在工作台内展开 iframe，走工作台皮肤；主题桥用 postMessage 同步基底、昼夜与令牌。</p></div>
-        <div class="blk"><b>工具分区</b><p>效率、计算、文本、格式、逻辑与 AI；控制台 / 待办 / 番茄钟 / 计算器 / 公式库 / 图形模型 / 逻辑与思维。</p></div>
-        <div class="blk"><b>悬浮窗与独立口</b><p>可缩放悬浮窗保留在页面上；独立窗口只作次要出口，不把用户抛离工作台。</p></div>
-        <div class="blk"><b>内容回流</b><p>工具页反列「用到的卡」；公式库、图形模型可跳回解行相应对应板块与卡。</p></div>
+        <div class="blk"><b>工作台内使用</b><p>工具卡与实验室 iframe 在工作台内展开，走工作台皮肤；主题桥用 postMessage 同步基底、昼夜与令牌。</p></div>
+        <div class="blk"><b>工具分区</b><p>效率、计算、文本、格式、逻辑与 AI；图像模型保留函数 / 物理 / 生物 / 化学四类视图，与旧工具箱二合一，不再保留独立副本。</p></div>
+        <div class="blk"><b>实验室总台</b><p>巧传成范 → 实验室总台 → 虚拟演示与全真实验室平级：演示总台 / 实验目录 / 分步演示；全真实验室含三科 5 分区、自由台面、引导任务与第一人称漫游。</p></div>
+        <div class="blk"><b>内容回流与联动</b><p>全真实验室当前操作直接对应实验卡与图像模型；公式库、图像模型可跳回解行相应对应板块与卡。</p></div>
       </div>
-      <div class="chips"><span class="chip">17 工具</span><span class="chip">5 组 + 常用</span><span class="chip">8090 服务</span><span class="chip blue">?embed=1</span></div>
+      <div class="chips"><span class="chip">17 工具</span><span class="chip">103 实验卡</span><span class="chip">69 核心模式</span><span class="chip">24 模型</span><span class="chip blue">全真 v2.3.0</span></div>
     </section>
 
     <section class="card pillar">
@@ -201,8 +216,19 @@
         <div class="blk"><b>法</b><p>宪法只写方向，精确数字与操作细节下放下位法；法条由真实案例驱动。</p></div>
         <div class="blk"><b>闸门</b><p>生成物、配置、契约、路径、数字、渲染、基底、风格差异、动效、归属、动作、对比度、模块大小、首屏预算、内容契约、库同步。</p></div>
       </div>
-      <div class="flex chips"><span class="chip">7 板块</span><span class="chip">52 节</span><span class="chip">64 表</span><span class="chip">12 决策表</span><span class="chip blue">16 闸门</span></div>
+      <div class="flex chips"><span class="chip">7 板块</span><span class="chip">53 节</span><span class="chip">64 表</span><span class="chip">9 分面</span><span class="chip blue">16 闸门</span></div>
     </section>
+  </div>
+
+  <div class="card lab-showcase">
+    <div class="kicker">03B / 实验室总台</div>
+    <h2>巧传成范 → 实验室总台：虚拟演示与全真实验室平级，图像模型同一入口联动</h2>
+    <div class="three">
+      <div class="blk"><b>虚拟演示<span>VIRTUAL DEMO</span></b><p>演示总台 / 实验目录 / 分步演示 / 物理·化学·生物·数学模型台。高中教材实验 103 张卡，教材核心实验台 69 个模式，参数按虚拟演示口径开放。</p></div>
+      <div class="blk"><b>全真实验室<span>FULL LAB · v2.3.0</span></b><p>三科各 5 功能区，自由选器材与试剂，PPE、通风橱、无菌区、危废与引导任务齐全；第一人称漫游可走动用仪器，常量固定教材取值。</p></div>
+      <div class="blk"><b>图像模型<span>GRAPH · 二合一</span></b><p>图像模型已并回巧传成范「图像模型」：函数、物理、生物、化学四类视图。全真实验室当前操作一键请求工作台打开图像模型，并回链对应实验卡。</p></div>
+    </div>
+    <div class="chips"><span class="chip">总工程</span><span class="chip blue">学业工作台</span><span class="chip blue">巧传成范</span><span class="chip">实验室总台</span><span class="chip">虚拟演示</span><span class="chip">全真实验室</span><span class="chip">图像模型</span></div>
   </div>
 
   <div class="grid row-mid">
@@ -251,7 +277,7 @@
 
   <footer>
     <span>项目根 · APP: 学业工作台/应用 · CONTENT: 学业工作台/content</span>
-    <span>2026-12-16 · 工程面貌总图（随源更新）</span>
+    <span>2026-12-23 · 工程面貌总图（随源更新）</span>
   </footer>
 </body>
 </html>

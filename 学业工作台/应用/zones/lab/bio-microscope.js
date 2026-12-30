@@ -2,9 +2,9 @@
   'use strict';
   if(!document.getElementById('view-bio') || !document.getElementById('microCanvas')) return;
   var T=window.LabTools, $=T.$, $$=T.$$, cv=$('#microCanvas'), ctx=cv.getContext('2d');
-  var st={lit:false,slid:false,obj:'low',focus:0.12,bright:false,imageX:-0.55,imageY:-0.35,badHigh:false,log:[]};
+  var st={lit:false,slid:false,obj:'low',eyepiece:10,focus:0.12,bright:false,imageX:-0.55,imageY:-0.35,badHigh:false,log:[]};
 
-  function mag(){ return st.obj==='high'?400:100; }
+  function mag(){ return st.eyepiece*(st.obj==='high'?40:10); }
   function centered(){ return Math.abs(st.imageX)<=0.18 && Math.abs(st.imageY)<=0.18; }
   function focused(){ return st.obj==='high'? (Math.abs(st.focus-0.5)<=0.035) : (Math.abs(st.focus-0.5)<=0.04); }
   function fmtFocus(v){ return Math.round(v*100)/100; }
@@ -43,8 +43,10 @@
     var step=currentStep();
     var done = st.obj==='high' && !st.badHigh && focused();
     T.setFlow('microFlow', done?-1:step, done?6:step);
-    $('#microMag').textContent='10× × '+(st.obj==='high'?'40×':'10×')+' = '+mag()+'×';
+    $('#microMag').textContent=st.eyepiece+'× × '+(st.obj==='high'?'40×':'10×')+' = '+mag()+'×';
     $('#microObj').textContent=st.obj==='high'?'40× 高倍镜':'10× 低倍镜';
+    if($('#microEyepiece')) $('#microEyepiece').value=String(st.eyepiece);
+    if($('#microLensNote')) $('#microLensNote').textContent='目镜 '+st.eyepiece+'×（'+(st.eyepiece===5?'镜筒较长':st.eyepiece===15?'镜筒较短':'标准长度')+'，无螺纹）· 物镜 '+(st.obj==='high'?'40×（镜筒长、离载玻片近）':'10×（镜筒短、离载玻片远）')+'，有螺纹 → 总放大 '+st.eyepiece+'× × '+(st.obj==='high'?'40×':'10×')+' = '+mag()+'×';
     var field=!st.lit?'未对光':(!st.slid?'空白（未放装片）':(st.obj==='high'&&st.badHigh?'找不到物像':(st.focus<0.36||st.focus>0.64?'模糊':(st.obj==='high'?(st.bright?'已调亮 · 细胞大':'较暗 · 细胞大'):'明亮 · 细胞小'))));
     $('#microField').textContent=field;
     $('#microState').textContent=done?'已完成观察':(st.lit?'已对光':'待对光');
@@ -123,7 +125,7 @@
     ctx.save(); ctx.translate(mx-2,topY+20); ctx.rotate(-0.32);
     ctx.fillStyle='#31465a'; ctx.strokeStyle='#89a4bd'; ctx.lineWidth=1.4;
     roundRect(ctx,-15,-24,30,26,6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle='#dce9f5'; ctx.font='bold 9px Consolas,monospace'; ctx.textAlign='center'; ctx.fillText('10×',0,-8);
+    ctx.fillStyle='#dce9f5'; ctx.font='bold 9px Consolas,monospace'; ctx.textAlign='center'; ctx.fillText(st.eyepiece+'×',0,-8);
     ctx.restore();
     
     var nosY=tubeBot+2;
@@ -189,7 +191,7 @@
       ctx.restore(); return;
     }
     
-    var cellW=hi?fr*1.05:fr*0.48;
+    var cellW=(hi?fr*1.05:fr*0.48)*(st.eyepiece/10);
     var cw=cellW, ch=cellW*0.78;
     var ox=fx+st.imageX*cellW, oy=fy+st.imageY*cellW;
     var blur=Math.min(11,Math.abs(st.focus-0.5)*42);
@@ -212,7 +214,8 @@
         ctx.beginPath(); ctx.arc(nx,ny,nr,0,Math.PI*2); ctx.fill();
         if(isTarget){
           ctx.fillStyle='#ffd166'; ctx.font='bold '+(hi?14:10)+'px "Microsoft YaHei"'; ctx.textAlign='center';
-          ctx.fillText('目标细胞',x+cw*0.46,y+ch*0.72);
+          var lx=Math.max(fx-fr+44,Math.min(fx+fr-44,x+cw*0.46)), ly=Math.max(fy-fr+24,Math.min(fy+fr-12,y+ch*0.72));
+          ctx.fillText('目标细胞',lx,ly);
         }
       }
     }
@@ -229,7 +232,7 @@
     ctx.restore();
     
     ctx.textAlign='center'; ctx.fillStyle='rgba(230,237,243,.82)'; ctx.font='10px "Microsoft YaHei"';
-    ctx.fillText(hi?'高倍镜 400× · 细胞大、数目少、视野暗':'低倍镜 100× · 细胞小、数目多、视野亮',fx,fy+fr+22);
+    ctx.fillText((hi?'高倍镜 ':'低倍镜 ')+mag()+'× · '+(hi?'细胞大、数目少、视野暗':'细胞小、数目多、视野亮'),fx,fy+fr+22);
     if(hi && !st.bright && !st.badHigh){
       ctx.fillStyle='#ffd79a'; ctx.fillText('视野偏暗：可换凹面镜 / 大光圈',fx,fy-fr-16);
     }
@@ -247,15 +250,16 @@
     var mode=$('#calcMode')?$('#calcMode').value:'row';
     var n=parseInt($('#calcN')?$('#calcN').value:'16',10);
     if(isNaN(n)||n<0) n=0;
-    var mult=4, res= mode==='row'? n/mult : n/(mult*mult);
+    var eye=st.eyepiece, low=eye*10, high=eye*40, mult=4, res= mode==='row'? n/mult : n/(mult*mult);
+    if($('#calcTitle')) $('#calcTitle').textContent='细胞数目换算（'+low+'× → '+high+'×）';
     $('#calcResult').textContent=(Math.round(res*100)/100)+' 个';
     $('#calcFormula').textContent= mode==='row'
-      ? '单行细胞：' + n + ' ÷ 4 = ' + (Math.round(res*100)/100) + ' 个（放大倍数增大 4 倍，长度方向除以 4）'
-      : '充满视野：' + n + ' ÷ 4² = ' + (Math.round(res*100)/100) + ' 个（面积方向除以 16）';
+      ? '单行细胞：' + n + ' ÷ 4 = ' + (Math.round(res*100)/100) + ' 个（目镜 '+eye+'×：'+low+'× → '+high+'×，放大倍数增大 4 倍，长度方向除以 4）'
+      : '充满视野：' + n + ' ÷ 4² = ' + (Math.round(res*100)/100) + ' 个（目镜 '+eye+'×：'+low+'× → '+high+'×，面积方向除以 16）';
   }
   function reset(){
-    st={lit:false,slid:false,obj:'low',focus:0.12,bright:false,imageX:-0.55,imageY:-0.35,badHigh:false,log:[]};
-    renderRows(); sync();
+    st={lit:false,slid:false,obj:'low',eyepiece:10,focus:0.12,bright:false,imageX:-0.55,imageY:-0.35,badHigh:false,log:[]};
+    renderRows(); sync(); calcCells();
   }
   function addFocus(delta,kind){
     if(!st.lit || !st.slid){ pushLog(kind==='coarse'?'转粗准焦螺旋':'转细准焦螺旋','无效：尚未对光/放装片','先完成对光与放装片'); sync(); return; }
@@ -330,6 +334,13 @@
     setTimeout(function(){ clickIt('#microFineUp'); },2460);
     setTimeout(function(){ clickIt('#microFineUp'); },2620);
   }
+  $('#microEyepiece').addEventListener('change',function(){
+    var v=parseInt(this.value,10)||10, old=st.eyepiece;
+    if(v===old) return;
+    st.eyepiece=v;
+    pushLog('更换目镜 '+old+'× → '+v+'×','总放大倍数 '+old*10+'× / '+old*40+'× → '+v*10+'× / '+v*40+'×','目镜无螺纹、镜头越长放大倍数越小；物镜有螺纹、镜头越长放大倍数越大');
+    sync(); calcCells();
+  });
   $('#microOn').addEventListener('click',function(){
     st.lit=true; pushLog('对光','光圈/反光镜对准通光孔，视野变亮','对光三转：转换器对准通光孔、遮光器选大光圈、反光镜对光（光线暗用凹面镜）'); sync();
   });

@@ -3,7 +3,10 @@
 [data-wb-module="practice"] .pr-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 [data-wb-module="practice"] .pr-head h1{margin:4px 0 6px;font-family:var(--display);font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-.02em}
 [data-wb-module="practice"] .pr-head .sub{max-width:680px;color:var(--tx2);font-size:13px;line-height:1.75}
-[data-wb-module="practice"] .pr-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+[data-wb-module="practice"] .pr-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;container-type:inline-size}
+@container (min-width:910px){[data-wb-module="practice"] .pr-sources>.pr-source:last-child:nth-child(4n+1){grid-column:1/-1}}
+@container (min-width:680px) and (max-width:909.9px){[data-wb-module="practice"] .pr-sources>.pr-source:last-child:nth-child(3n+1){grid-column:1/-1}}
+@container (min-width:450px) and (max-width:679.9px){[data-wb-module="practice"] .pr-sources>.pr-source:last-child:nth-child(2n+1){grid-column:1/-1}}
 [data-wb-module="practice"] .pr-source{display:grid;gap:5px;text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--tx);font:inherit;cursor:pointer;transition:border-color .18s ease,background-color .18s ease,transform .18s ease}
 [data-wb-module="practice"] .pr-source:hover{border-color:var(--line2);transform:translateY(-1px)}
 [data-wb-module="practice"] .pr-source.is-on{border-color:var(--deepseek-line);background:var(--deepseek-weak)}

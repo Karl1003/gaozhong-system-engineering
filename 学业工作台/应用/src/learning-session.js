@@ -17,6 +17,8 @@
   function startBlock(action) {
     var st = store();
     if (!st || !action || !action.kind) return { ok: false, error: '缺少可开始的学习块' };
+    var roSec = (action.targetRefs && action.targetRefs.secId) || '';
+    if (roSec && WB.ReadingOnly && WB.ReadingOnly.has(roSec)) return { ok: false, error: WB.ReadingOnly.BLOCKED };
     if (action.resume && action.blockId) return resumeBlock(action.blockId);
     var prefs = st.readPrefs();
     var active = st.getActiveBlock();
@@ -59,6 +61,7 @@
     }
     if (block.targetRefs && block.targetRefs.taskId) st.markLegacyTaskStarted(block.targetRefs.taskId);
     st.putBlock(block);
+    st.savePrefs({ swap: 0 });
     st.append({ kind: 'block_start', refs: block.targetRefs || {}, value: { kind: block.kind, title: block.title, minutes: block.minutes, steps: block.steps.length, sourceId: action.id || '' } });
     return { ok: true, block: block, session: session };
   }
@@ -79,6 +82,7 @@
     session.blockId = block.id;
     session.stepIndex = Number(block.stepIndex) || 0;
     st.saveSession(session);
+    st.savePrefs({ swap: 0 });
     st.append({ kind: 'block_start', refs: block.targetRefs || {}, value: { kind: block.kind, title: block.title, resumed: true } });
     return { ok: true, block: block, session: session, resumed: true };
   }
@@ -105,6 +109,7 @@
   }
 
   function startSection(secId, mode) {
+    if (secId && WB.ReadingOnly && WB.ReadingOnly.has(secId)) return { ok: false, error: WB.ReadingOnly.BLOCKED };
     var sel = selectors();
     if (!sel) return { ok: false, error: '学习选择器尚未就绪' };
     var ctx = sel.gather({});
@@ -259,6 +264,7 @@
     examState: function (opts) { return selectors() ? selectors().examState(opts) : null; },
     examChecklist: function (opts) { return selectors() ? selectors().examChecklist(opts) : null; },
     examPaper: function (opts) { return selectors() ? selectors().examPaper(opts) : null; },
+    templateEvidence: function (opts) { return selectors() ? selectors().templateEvidence(opts) : null; },
     current: current
   };
   var command = {

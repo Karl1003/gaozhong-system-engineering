@@ -1,6 +1,6 @@
 ---
 name: bilibili-course-notes
-description: 在 B 站上指定课程：采集视频元数据、字幕或音频，转写并按转写纠错检查表逐项校对；用 course2md 对本地视频自动截图并与语稿逐段对齐（本地离线、无需 LLM），按时间点手动抽帧（make_frames.py）作兜底，输出含转写纠错表、例题截图与待核项的结构化课堂整理，归档到课堂语稿目录并供学业工作台复用。用户说「上这节课」「整理这个 B 站视频」「看这个课程并做笔记」「把视频里的题目收下来」时使用。
+description: 在 B 站上指定课程：采集视频元数据、字幕或音频，转写并按转写纠错检查表逐项校对；用 course2md 对本地视频自动截图并与语稿逐段对齐（本地离线、无需 LLM），按时间点手动抽帧（make_frames.py）作兜底，输出含转写纠错表、例题截图与待核项的结构化课堂整理；再转化知识包并做针对性消化吸收（absorption.json、样本库），归档到课堂语稿目录并供学业工作台复用。用户说「上这节课」「整理这个 B 站视频」「看这个课程并做笔记」「把视频里的题目收下来」时使用。
 ---
 
 # B 站课程 · 课堂笔记采集与整理
@@ -22,7 +22,30 @@ description: 在 B 站上指定课程：采集视频元数据、字幕或音频�
   - `frames\`：手动按时间点抽的帧（`make_frames.py` 兜底产物）
 - 命名沿用 `课堂语稿\README.md` 的 `YYYYMMDD-学科-课题-课堂整理.md`；不覆盖已有同名文件，先查重再决定加序号或日期时间。
 
+## 输入预处理：语音/口语转规则
+
+用户的语音输入常带同音错词（如「法意城市／依法成事」=「法依程式」，「工程工工程化」=「工程化」）。先按上下文校正再执行，原词与校正都留痕；用户当场自我更正的，以最后一次为准。
+
+语音里夹带的长期口径、禁令、偏好，按 `数据收集\_数据总管\规则库\README.md` 六步处理：留原话 → 校口误 → 拆原子指令 → 分类查重 → 定落点与校验 → 跑 `voice_rules.py check --run` 并 `render`。一次性任务（「继续」「接着处理」）只执行，不进规则库；规则不停留在对话里。
+
 ## 工作流程
+
+### 0. 一条链接自动入队（流水线，优先）
+
+拿到单条 B 站分享链接（它可能隶属订阅合集，也可能是多 P 系列）时，先跑统一流水线，不再手工拆课次：
+
+```powershell
+cd E:\高中系统工程\数据收集\学科知识采集\课堂语稿\_合集
+python 资源线流水线.py "<URL或BV>" --mode intake          # 只登记：展开合集/多P系列 + 刷新处理计划 + 写样本库
+python 资源线流水线.py "<URL或BV>" --mode run --page 1    # 机器全流程：查重→采集→ASR→course2md→生成 AI 任务单
+```
+
+- **合集/系列展开**：有 `ugc_season` 生成 `season-<id>.json/.md`；无订阅合集但多 P 生成 `series-<BV>.json/.md`；单 P 只登记样本。
+- **查重与状态**：样本库 `样本库.json`、队列 `处理计划.json`、运行状态 `流水线状态.json`；同一 BV 不重复采集。
+- **无字幕自动转写**：`lark-cli drive +upload`（在素材目录内用相对文件名）→ `minutes +upload --file-token` → `minutes +detail --wait-ready --transcript --output-dir <素材>\notes\minutes\<token>`；把 `transcript.txt` 转成 `@说话人 N MM:SS` 块写到 `素材\notes\<token>\unified_transcript.md`，再跑 `course2md_align.py`。
+- **机器步骤止于 `awaiting_ai`**：`素材\pipeline_job.json` 是给 AI 的任务单。AI 按本文件第 4—7 步完成整理稿、知识包、`absorption.json`、索引与校验；内容理解不外包给规则脚本，也不谎称已自动合成。
+- 多 P 系列按「系列地图（`series-*.md`）＋逐 P 处理/按主题吸收」推进，不把 200P 硬合并成一节课；单个 P 的素材独立成目录，日期-学科-标题用页面 part 名。
+- 英文原声（如 3Blue1Brown）：ASR 得英文逐字稿，整理稿用中文转述并保留英文术语/原句锚点，不冒充中文原话。
 
 ### 1. 建素材目录并采集
 
@@ -138,17 +161,33 @@ python 本地AGENTS\.skills\bilibili-course-notes\scripts\make_frames.py "<素�
 1. **例题图像**：把例题题面裁成独立图片，放 `学业工作台\料\知识资产\例题图像\YYYYMMDD-学科-课题\`，配 `例题图像索引.md/json`（编号、例号、题目、知识点、时间点、原抽帧、状态）。
 2. **表格数据**：把整理稿中的对比表/分类表转成 `tables.json`（`id/title/columns/rows/source_anchor`）并在 `README.md` 保留人读表格。
 3. **概念与规则**：把定义、判定顺序、解题模板、易错点转成 `concepts.json`，每条带 `id/title/summary/rules/pitfalls/source_anchor/related_examples`。
-4. **题型识别与解题步骤卡**：按“一题型/一考点一张卡”生成 `methods.json`，不按单题建卡；每卡必须有 `recognition`（keywords/force_pattern/decision_rule/distinguish_from）、`steps`（order/action/key_point）、`decision_points`、`pitfalls`、`related_concepts`、`related_examples`、`source_anchor`。跨包题面信号导航写入 `课堂知识包\方法卡索引.md`。
+4. **题型识别与解题步骤卡**：按“一题型/一考点一张卡”生成 `methods.json`，不按单题建卡；每卡必须有 `recognition`（keywords/force_pattern/decision_rule/distinguish_from）、`steps`（order/action/key_point）、`decision_points`、`pitfalls`、`related_concepts`、`related_examples`、`source_anchor`、`step_origin`（`teacher_explicit` 讲师逐条明示 / `teacher_guided` 讲师给方程式或口诀但未列步骤 / `assistant_distilled` 助手由例题提炼）。**凡 `step_origin` 非 `teacher_explicit` 的学科方法卡，必须同时进入 `学业工作台\料\知识资产\解题步骤提炼\`**：在 `提炼库.json` 追加该题型族 v1（候选号 `SD-*`、C/B 置信度、不确定性清单），方法卡加 `distillation` 标记；讲师未明示时不得写成 `teacher_explicit`。跨包题面信号导航写入 `课堂知识包\方法卡索引.md`，并在对应行标 `〔待复核 C/B〕`。
 5. **例题索引**：生成 `examples.json`，关联题面图、答案、知识点 id、方法卡 `method_ids`/`method_role`（核心/变式/反例）和整理稿锚点；题面以截图为准，答案以课堂核对结果为准；同型题共用方法卡，不复制步骤卡。
 6. **包入口**：在 `学业工作台\料\知识资产\课堂知识包\YYYYMMDD-学科-课题\` 写 `README.md` 与 `manifest.json`（`schema=course-knowledge-pack/v1`，计数与实际一致，`files.methods` 指向 `methods.json`），登记到 `知识资产索引.md`。
-7. **接入边界**：知识包状态先记 `converted` 或 `pending_intake`；需要进学业工作台内容卡/题库时另走 `content-intake`，不在课堂流程里直接改 `content\knowledge\boards` 或 `content\quiz`。
+   - **白板/黑板/PPT 手写必转文字**：视频里出现白板、黑板、手写板书或 PPT 提纲，必须逐字转成 `白板板书.md` 放知识包（原貌代码块＋结构化文字版＋对应概念/表 id），并在 `manifest.files.board_notes` 指向它；不能只在整理稿嵌一张截图了事。整理稿正文同步引用该文字版。
+7. **单题精讲与演示（可选）**：做题方法论统一口径见 `references/problem-solving-methodology.md`（问题表征 × 搜索控制 × 图式迁移；三层结构 × 七个工作面 × 双循环；长题干先分有用/隐含/无关/待核，方法必须写适用条件与失效条件）。用户要求对某道题详细分析或数形结合演示时，按 `references/problem-to-demo.md` 执行（先判方法族，再走七步法；同族训练见 `学业工作台\料\知识资产\解题步骤提炼\多题训练-动态平衡五题.md`，跨科训练见 `多题训练-跨学科七题与方法变体.md`）：在既有 `EX-* / MS-* / KP-*` 上生成 `<题名>-例题精讲.md` 或 `<题名>-数形结合演示.html`（文件名不带编号；标题与正文去掉题目无关称号；数值用 `sinα` 等带名符号与根号精确式；演示按解题步骤逐步推进且无元素重叠）；回写 `manifest.files.digest / files.demo`、`examples.json.digest_ref / demo_ref` 与 `README.md`，保持题目—方法—概念—精讲—演示互链。演示默认本地单文件 HTML，不自动部署。
+8. **文本类题目处理（语文/英语）**：现代文、文学类、文言文、古诗、阅读理解、七选五、语法填空、读后续写等，按 `references/text-response.md`：先定文体/结构，再选答题视角，回文定位，最后套模板；语文三点式（结论→依据→作用/原因），英语（定位→同义替换→排除干扰）；文学类防“无证据象征拔高”，文言文抓断句/翻译采分点，七选五看代词/复现/逻辑，语法填空先句法后词法，读后续写首句是硬约束。模板是脚手架，视角错则三点全偏。
+9. **六科题型路由**：拿到题先判“学科—题型—子型”，再调用针对性动作；速查见 `references/question-type-routing.md`，完整表见 `学业工作台\料\知识资产\解题步骤提炼\六科题型针对性应对.md`。题型没判清不套模板；错题按“题型没识别/表征错/方法错/表达错”四类归因。
+10. **接入边界**：知识包状态先记 `converted` 或 `pending_intake`；需要进学业工作台内容卡/题库时另走 `content-intake`，不在课堂流程里直接改 `content\knowledge\boards` 或 `content\quiz`。
 
-### 7. 归档与交付
+### 7. 消化与吸收（必做，接在知识包校验后）
+
+**必须完整阅读并执行** `references/digest-and-absorption.md`。转化不等于吸收，每节课要产出「这节课给系统增加了什么、怎么用」：
+
+1. **先定吸收画像**：学科基座 × 课程类型 × 来源形态（单课 / 多P系列 / 订阅合集 / 科普动画 / 方法分享 / 拔高专题）。
+2. **写 `absorption.json`**（放知识包目录，schema `course-absorption/v1`）：`digest`（一句话主张、结构、适用边界、未决问题）、`connections`（先修、后续钩子、跨科迁移）、`absorb_targets`（概念卡/方法卡/表/例题/图谱/学习行动/直觉卡/缺口，每个写明去向与真实 refs）、`study_actions`（候选动作，不写台账）、`self_test`（3—5 道检索题，答案回链整理稿）、`transfer_tasks`、`conflicts_or_gaps`、`sample`。
+3. **按类型选吸收通道**：概念课进概念卡与判定表；模型/方法课进方法卡（老师给步骤照记，没给则由同型例题提炼）；刷题课只挂卡并进 Markdown 习题库；梳理课出总表/图谱；实验课进实验流程卡；科普/直觉类（如 3Blue1Brown）进「直觉卡 + 可视化解释 + 课内锚点」，不硬套解题卡；学习方法类进学习行动卡；英语构词/词汇类进规则卡 + 构词网络表 + 例词表 + 应用任务；拔高/强基单列难度层；多P/订阅合集先出系列地图，再按主题吸收。
+4. **回写与登记**：知识包 `README.md` 加「消化与吸收」段；`manifest.files.absorption` 指向 `absorption.json`；`_合集\样本库.md/json` 新增一条样本（类型、样本价值、流程调整）；更新知识资产索引与课堂语稿 README 状态。
+5. **样本反哺**：同类新样本累计 ≥3 条或出现旧流程无法处理的形态时，更新 `合集处理总计划.md` 与吸收矩阵；旧样本不删。
+6. **边界**：吸收不编造视频外结论；推断标 `assistant_distilled`；不写 `study-backfill` 学习台账，不改 `content/`。
+7. **解题步骤复核（与写方法卡同步）**：未明示步骤的卡入 `知识资产\解题步骤提炼\提炼库.json`（规则见该目录 README）。后续同题型族再遇 ≥2 道新题或同合集下一课出现同类题时：追加 v2（不改 v1）→ `step_distill.py --diff` 摆出两版差异 → 按触发条件/步骤骨架/判定点/易错/证据覆盖/结论逐项比较 → `--promote` 写回方法卡。只有比较后才算定稿；新课时仍可先用当前版。收尾跑 `python scripts\step_distill.py --check`。
+
+### 8. 归档与交付
 
 - 整理稿落在 `课堂语稿\`，素材放在 `课堂语稿\_素材\...`；`course2md\` 是对齐底稿与原始输出，留在素材目录内，不入 README 索引表。
-- 更新 `数据收集\学科知识采集\课堂语稿\README.md` 的索引表（日期、学科、课题、文件、状态）。
+- 更新 `数据收集\学科知识采集\课堂语稿\README.md` 的索引表（日期、学科、课题、文件、状态）；更新 `_合集\样本库.md/json`。
 - 如内容与现有 `KJ-*` 资料卡相关，在整理稿里写关联卡号，不改原卡正文。
-- 交付给用户时说明：整理稿路径、截图数量与来源（course2md 自动 / 手动补帧）、知识包与例题图像、题型方法卡数量、主要纠错、待核项；用 `present_files` 交付整理稿与知识包入口。
+- 交付给用户时说明：整理稿路径、截图数量与来源（course2md 自动 / 手动补帧）、知识包与例题图像、题型方法卡数量、**消化吸收结论（一句话主张、吸收去向、自测/迁移）**、样本库新增、主要纠错、待核项；用 `present_files` 交付整理稿与知识包入口（含 `absorption.json`）。
 - 不在未经用户要求时自动写入 `study-backfill` 学习台账、不改产品源码、不生成上线包。
 
 ## 红线
@@ -161,10 +200,14 @@ python 本地AGENTS\.skills\bilibili-course-notes\scripts\make_frames.py "<素�
 
 ## 参考
 
+- 当前总览与数据台账（2026-12-23）：`references/workflow-overview-20261223.md`
+- 单题精讲与演示、语文/英语文本题处理：`references/problem-to-demo.md`、`references/text-response.md`
+- 六科题型路由速查：`references/question-type-routing.md`（完整表在 `学业工作台\料\知识资产\解题步骤提炼\六科题型针对性应对.md`）
 - 转写纠错五类检查表与证据优先级：`references/transcript-error-check.md`
 - 开源项目借鉴与对比：`references/open-source-options.md`
 - 课堂知识转化与接入规范：`references/knowledge-export.md`
-- course2md 使用路线图（2026-12-21）：`references/roadmap-20261221.md`
+- 针对性消化与吸收规范（absorption.json 与样本库）：`references/digest-and-absorption.md`
+- course2md 使用路线图（2026-12-21，历史版；当前见 `references/workflow-overview-20261223.md`）：`references/roadmap-20261221.md`
 - course2md 二进制来源与校验：`E:\高中系统工程\本地AGENTS\工具\course2md\SOURCE.txt`
 - 课堂语稿目录规范：`E:\高中系统工程\数据收集\学科知识采集\课堂语稿\README.md`
 - 现有资料卡交叉核对：`数据收集\学科知识采集\资料卡\`；相关 `KJ-*` 卡只读。

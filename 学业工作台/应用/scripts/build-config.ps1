@@ -29,6 +29,10 @@ foreach ($z in $cfg.zones) {
 
 & node (Join-Path $PSScriptRoot 'run-workflow.mjs') --validate | Out-Host
 if ($LASTEXITCODE -ne 0) { throw '能力与工作流注册表校验失败' }
+& node (Join-Path $PSScriptRoot 'build-recitation.mjs') | Out-Host
+if ($LASTEXITCODE -ne 0) { throw '语文必背 60 篇运行时清单生成失败' }
+& node (Join-Path $PSScriptRoot 'build-assistant-admission.mjs') | Out-Host
+if ($LASTEXITCODE -ne 0) { throw '助手题准入映射生成失败' }
 $packScript = [IO.Path]::GetFullPath((Join-Path $root '..\..\本地AGENTS\.skills\skill-packager\scripts\pack-skills.mjs'))
 & node $packScript --validate | Out-Host
 if ($LASTEXITCODE -ne 0) { throw '项目技能校验失败' }

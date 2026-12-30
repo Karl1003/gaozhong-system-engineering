@@ -176,7 +176,7 @@
         '<span>' + (x.focus ? '本周 ' + e(x.range) + '：' + e(x.focus) + ' · ' : '') + (x.goal ? '周目标：' + e(x.goal) : '') + '</span>' +
         '<span>过关线：' + e(x.pass) + '</span>' +
         (x.safety ? '<span>' + (x.code === 'WL' || x.code === 'HX' ? '安全值（算考）：' : (x.code === 'YY' ? '安全值（待学校确认）：' : (x.code === 'YW' ? '安全值（范围注记）：' : '安全值：'))) + e(x.safety) + '</span>' : '') + '</div>' +
-        '<span class="tag">' + e(x.code) + '</span>' +
+        '<span class="tag">' + e(x.name) + '</span>' +
         '<div class="fe-links">' + links + '</div>' +
         '</div>';
     }).join('');
@@ -190,17 +190,18 @@
       '<div class="card exam-desk"><div class="section-title"><div>' +
         '<span class="kicker">期末作战台 · 高一上（数据源 00-先读我.md · ' + e(d.updated || '') + '）</span>' +
         '<h2>' + cdText + '</h2>' +
-        '<p class="footnote">估算日 ' + e(cd.dateLabel || '') + '（' + e(cd.note || '') + '）· 窗口 ' + e(cd.window || '') + '，' + e(cd.likely || '') + '。' + e(cd.official || '') + '。' + e(cd.rule || '') + '</p>' +
+        '<details class="fe-estimate"><summary>估算依据：' + e(cd.dateLabel || cd.date || '待定') + (cd.window ? ' · 窗口 ' + e(cd.window) : '') + '（展开看说明与来源）</summary>' +
+          '<p class="footnote">估算日 ' + e(cd.dateLabel || '') + '（' + e(cd.note || '') + '）· 窗口 ' + e(cd.window || '') + '，' + e(cd.likely || '') + '。' + e(cd.official || '') + (cd.rule ? '。' + e(cd.rule) : '') + '</p>' +
+          '<p class="footnote">估算来源：' + e(cd.sourceName || '') + '；官方只说 2027-01-30 放寒假，考试日待学校通知。</p></details>' +
       '</div><div class="section-actions"><a class="btn ghost small" href="#progress">到学情看备考模式 →</a></div></div>' +
       '<div class="fe-sec"><div class="kicker">六科当前进度（00 §2 · ' + e((d.progress || {}).asOf || '') + ' ' + e((d.progress || {}).basis || '') + '）</div><div class="mini">' + progHtml + '</div></div>' +
       '<div class="fe-sec"><div class="kicker">今天六科各学什么（' + e(weekRange) + ' 周）· ' + weekNote + '</div>' +
         '<div class="progress"><i style="width:' + pct + '%"></i></div><div class="progress-meta"><span>今日打勾 ' + doneCount + ' / ' + list.length + '（本机保存，按天记账）</span><span>' + pct + '%</span></div>' +
         '<div class="tasks">' + subjHtml + '</div>' +
-        '<div class="task-add"><span class="footnote">周五验证：按各科过关线闭卷做；不过关的进周末承接，不滚雪球。点上面各科按钮直达 学科 exam 视图 / 必背 / 模板。</span></div></div>' +
+        '<div class="task-add"><span class="footnote">周五验证：按各科过关线闭卷做；不过关的进周末承接，不滚雪球。</span></div></div>' +
       '<details class="fe-routine"><summary>每天怎么走（00 §4 课表时段）</summary><div class="mini">' + routine + '</div>' +
         ((d.routineRules || []).length ? '<ul class="footnote">' + d.routineRules.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ul>' : '') +
       '</details>' +
-      '<p class="footnote">估算来源：' + e(cd.sourceName || '') + '；官方只说 2027-01-30 放寒假，考试日待学校通知。</p>' +
       '</div></div>';
   }
 

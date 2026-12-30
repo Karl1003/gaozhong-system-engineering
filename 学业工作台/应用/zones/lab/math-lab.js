@@ -4,6 +4,8 @@ var S=window.LabSci||{};
 var T=window.LabTools||{};
 var N=S.notation||{fmt:function(v,d){return Number(v).toFixed(d==null?2:d);},deg:function(v,d){return Number(v).toFixed(d==null?1:d)+'°';},rad:function(v,d){return Number(v).toFixed(d==null?3:d)+' rad';},coord:function(x,y,d){return '('+Number(x).toFixed(d==null?2:d)+', '+Number(y).toFixed(d==null?2:d)+')';}};
 var C=S.math||{};
+function csvEsc(s){ s=String(s==null?'':s); return /[",\r\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function kvLine(k,v){ return csvEsc(k)+','+csvEsc(v); }
 var KEYS=['func','trig','vector','ellipse','seq','deriv','prob','solid','stats','hyper','parabola','normal','regression','indep','triangle','binomial','perm','hypergeo','condprob','bayes','explog','complex','zero','ineq'];
 var META={
   func:{title:'函数图像与变换',en:'Quadratic function and transformations',route:'#func'},
@@ -996,9 +998,9 @@ function statsCsvLines(){
   var info=statsInfo(P.stats), lines=['项目,数值'];
   lines.push('样本容量 n,'+info.n); lines.push('组距,'+info.binWidth); lines.push('样本均值 x̄,'+N.fmt(info.mean,2)); lines.push('中位数,'+N.fmt(info.median,2)); lines.push('方差 s²,'+N.fmt(info.variance,2)); lines.push('标准差 s,'+N.fmt(info.std,3));
   lines.push('百分位数 P'+info.q+','+N.fmt(info.pct,2)); lines.push('百分位数计算,'+info.pctText);
-  lines.push('当前组,['+info.cur.lo+', '+info.cur.hi+info.cur.suffix); lines.push('当前组频数,'+info.cur.count); lines.push('当前组频率,'+N.fmt(info.cur.freq,3)); lines.push('当前组频率/组距,'+N.fmt(info.cur.density,4));
+  lines.push(kvLine('当前组', '['+info.cur.lo+', '+info.cur.hi+info.cur.suffix)); lines.push('当前组频数,'+info.cur.count); lines.push('当前组频率,'+N.fmt(info.cur.freq,3)); lines.push('当前组频率/组距,'+N.fmt(info.cur.density,4));
   lines.push('直方图估计众数,'+N.fmt(info.modeMid,2)); lines.push('直方图估计均值,'+N.fmt(info.groupMean,2));
-  lines.push('频率分布,'+info.bins.map(function(b){ return '['+b.lo+', '+b.hi+b.suffix+': '+N.fmt(b.freq,3); }).join('；'));
+  lines.push(kvLine('频率分布', info.bins.map(function(b){ return '['+b.lo+', '+b.hi+b.suffix+': '+N.fmt(b.freq,3); }).join('；')));
   return lines;
 }
 function hyperInfo(p){
@@ -1163,7 +1165,7 @@ function syncParabolaUI(){
 function parabolaCsvLines(){
   var info=parabolaInfo(P.parabola), lines=['项目,数值'];
   lines.push('方程,y² = '+N.fmt(2*info.p,2)+'x'); lines.push('参数 p,'+N.fmt(info.p,2)); lines.push('参数 t,'+N.fmt(info.t,2));
-  lines.push('焦点,'+N.coord(info.fx,0,2)); lines.push('准线,x = '+N.fmt(info.hx,2)); lines.push('点 P,'+N.coord(info.px,info.py,2));
+  lines.push(kvLine('焦点', N.coord(info.fx,0,2))); lines.push('准线,x = '+N.fmt(info.hx,2)); lines.push(kvLine('点 P', N.coord(info.px,info.py,2)));
   lines.push('|PF|,'+N.fmt(info.r,2)); lines.push('|PH|,'+N.fmt(info.r,2)); lines.push('通径 2p,'+N.fmt(info.lr,2));
   return lines;
 }
@@ -1258,7 +1260,7 @@ function syncNormalUI(){
 function normalCsvLines(){
   var info=normalInfo(P.normal), lines=['项目,数值'];
   lines.push('均值 μ,'+N.fmt(info.mu,2)); lines.push('标准差 σ,'+N.fmt(info.sigma,2)); lines.push('方差 σ²,'+N.fmt(info.sigma*info.sigma,2)); lines.push('倍数 k,'+N.fmt(info.k,2));
-  lines.push('区间,['+N.fmt(info.lo,2)+', '+N.fmt(info.hi,2)+']'); lines.push('区间概率,'+N.fmt(info.prob,4)); lines.push('百分比,'+N.fmt(info.prob*100,2)+'%'); lines.push('峰值 1/(σ√(2π)),'+N.fmt(info.peak,3));
+  lines.push(kvLine('区间', '['+N.fmt(info.lo,2)+', '+N.fmt(info.hi,2)+']')); lines.push('区间概率,'+N.fmt(info.prob,4)); lines.push('百分比,'+N.fmt(info.prob*100,2)+'%'); lines.push('峰值 1/(σ√(2π)),'+N.fmt(info.peak,3));
   lines.push('3σ 原则,'+N.fmt(info.p1*100,2)+'% / '+N.fmt(info.p2*100,2)+'% / '+N.fmt(info.p3*100,2)+'%');
   return lines;
 }
@@ -1751,8 +1753,8 @@ function syncBinomialUI(){
 }
 function binomialCsvLines(){
   var info=binomialInfo(P.binomial), lines=['项目,数值'];
-  lines.push('幂次 n,'+info.n); lines.push('项指标 k,'+info.k); lines.push('二项式系数 C(n, k),'+info.coef); lines.push('展开项 T(k+1),'+info.term);
-  lines.push('对称系数 C(n, n-k),'+info.sym); lines.push('系数和 ΣC(n, k),'+info.sum); lines.push('最大二项式系数,'+info.maxV); lines.push('系数占比,'+N.fmt(info.ratio*100,2)+'%');
+  lines.push('幂次 n,'+info.n); lines.push('项指标 k,'+info.k); lines.push(kvLine('二项式系数 C(n, k)', info.coef)); lines.push('展开项 T(k+1),'+info.term);
+  lines.push(kvLine('对称系数 C(n, n-k)', info.sym)); lines.push(kvLine('系数和 ΣC(n, k)', info.sum)); lines.push('最大二项式系数,'+info.maxV); lines.push('系数占比,'+N.fmt(info.ratio*100,2)+'%');
   lines.push('展开式,'+info.expansion);
   return lines;
 }
@@ -1853,8 +1855,8 @@ function factRange(m){
 }
 function permCsvLines(){
   var info=permInfo(P.perm), lines=['项目,数值'];
-  lines.push('计数模式,'+info.label); lines.push('元素总数 n,'+info.n); lines.push('选取个数 m,'+info.m); lines.push('排列数 A(n, m),'+info.A); lines.push('组合数 C(n, m),'+info.C);
-  lines.push('m 的阶乘 m!,'+info.mf); lines.push('关系 A = C × m!,'+info.A+' = '+info.C+' × '+info.mf); lines.push('互补组合数 C(n, n − m),'+info.comp); lines.push('当前结果,'+info.sym+'('+info.n+', '+info.m+') = '+info.value);
+  lines.push('计数模式,'+info.label); lines.push('元素总数 n,'+info.n); lines.push('选取个数 m,'+info.m); lines.push(kvLine('排列数 A(n, m)', info.A)); lines.push(kvLine('组合数 C(n, m)', info.C));
+  lines.push('m 的阶乘 m!,'+info.mf); lines.push('关系 A = C × m!,'+info.A+' = '+info.C+' × '+info.mf); lines.push(kvLine('互补组合数 C(n, n − m)', info.comp)); lines.push(kvLine('当前结果', info.sym+'('+info.n+', '+info.m+') = '+info.value));
   return lines;
 }
 function hypergeoInfo(p){
@@ -3243,7 +3245,7 @@ function csvCurrent(){
     name='数学演示-函数图像与变换.csv';
     lines=['项目,数值'];
     lines.push('a,'+N.fmt(p.a,1)); lines.push('h,'+N.fmt(p.h,1)); lines.push('k,'+N.fmt(p.k,1));
-    lines.push('顶点,'+N.coord(p.h,p.k,2)); lines.push('对称轴,x = '+N.fmt(p.h,2)); lines.push('判别式 Δ,'+N.fmt(q.disc,2)); lines.push('实数根,'+q.text); lines.push('值域,'+$('funcRangeMetric').textContent);
+    lines.push(kvLine('顶点', N.coord(p.h,p.k,2))); lines.push('对称轴,x = '+N.fmt(p.h,2)); lines.push('判别式 Δ,'+N.fmt(q.disc,2)); lines.push('实数根,'+q.text); lines.push('值域,'+$('funcRangeMetric').textContent);
   }else if(k==='trig'){
     var i=trigInfo(P.trig.theta);
     name='数学演示-单位圆与三角函数.csv';
@@ -3255,7 +3257,7 @@ function csvCurrent(){
   }else if(k==='ellipse'){
     var el=ellipseInfo(P.ellipse);
     name='数学演示-椭圆定义与离心率.csv';
-    lines=['项目,数值']; lines.push('a,'+N.fmt(el.a,2)); lines.push('b,'+N.fmt(el.b,2)); lines.push('c,'+N.fmt(el.c,2)); lines.push('离心率 e,'+N.fmt(el.e,3)); lines.push('参数角 φ,'+N.fmt(el.phi,0)+'°'); lines.push('P,'+N.coord(el.px,el.py,2)); lines.push('|PF₁|,'+N.fmt(el.r1,2)); lines.push('|PF₂|,'+N.fmt(el.r2,2)); lines.push('和,'+N.fmt(el.sum,2));
+    lines=['项目,数值']; lines.push('a,'+N.fmt(el.a,2)); lines.push('b,'+N.fmt(el.b,2)); lines.push('c,'+N.fmt(el.c,2)); lines.push('离心率 e,'+N.fmt(el.e,3)); lines.push('参数角 φ,'+N.fmt(el.phi,0)+'°'); lines.push(kvLine('P', N.coord(el.px,el.py,2))); lines.push('|PF₁|,'+N.fmt(el.r1,2)); lines.push('|PF₂|,'+N.fmt(el.r2,2)); lines.push('和,'+N.fmt(el.sum,2));
   }else if(k==='seq'){
     var sq=sequenceInfo(P.seq);
     name='数学演示-数列与求和.csv';
@@ -3263,7 +3265,7 @@ function csvCurrent(){
   }else if(k==='deriv'){
     var dv=derivInfo(P.deriv);
     name='数学演示-导数与单调性.csv';
-    lines=['项目,数值']; lines.push('函数,'+cubicText(P.deriv)); lines.push('导函数,'+derivPolyText(P.deriv)); lines.push('切点 x₀,'+N.fmt(dv.x0,2)); lines.push('f(x₀),'+N.fmt(dv.fx,2)); lines.push('f′(x₀) 切线斜率,'+N.fmt(dv.k,2)); lines.push('切线方程,'+tangentText(dv).split('：')[1]); lines.push('极值点,'+extremaText(dv)); lines.push('单调性,'+monoText(dv));
+    lines=['项目,数值']; lines.push('函数,'+cubicText(P.deriv)); lines.push('导函数,'+derivPolyText(P.deriv)); lines.push('切点 x₀,'+N.fmt(dv.x0,2)); lines.push('f(x₀),'+N.fmt(dv.fx,2)); lines.push('f′(x₀) 切线斜率,'+N.fmt(dv.k,2)); lines.push('切线方程,'+tangentText(dv).split('：')[1]); lines.push('极值点,'+extremaText(dv)); lines.push(kvLine('单调性', monoText(dv)));
   }else if(k==='prob'){
     name='数学演示-二项分布与概率.csv';
     lines=probCsvLines();
@@ -3319,6 +3321,7 @@ function csvCurrent(){
     name='数学演示-全概率公式与贝叶斯公式.csv';
     lines=bayesCsvLines();
   }
+  lines=lines.map(function(l){ return Array.isArray(l) ? l.map(csvEsc).join(',') : l; });
   if(T.downloadCsv) T.downloadCsv(name,lines);
   setMsg('已导出 CSV：'+name);
   return lines;
@@ -3439,7 +3442,7 @@ function bindRange(id,handler){
   el.addEventListener('input',function(){ handler(Number(el.value)); });
 }
 function bindModuleEvents(){
-  $$('.subtab[data-math]').forEach(function(btn){ btn.addEventListener('click',function(){ setModule(btn.dataset.math); setMsg(''); }); });
+  $$('.subtab[data-math]').forEach(function(btn){ btn.addEventListener('click',function(){ stopTour(); setModule(btn.dataset.math); setMsg(''); syncNav(); }); });
   KEYS.forEach(function(k){
     var cap=k.charAt(0).toUpperCase()+k.slice(1);
     var demoBtn=$('math'+cap+'Demo'); if(demoBtn) demoBtn.addEventListener('click',function(){ demo(k); setMsg(state.anim?'自动演示中…':'已暂停自动演示'); });
@@ -3934,19 +3937,56 @@ function bindModuleEvents(){
     zcv.addEventListener('pointercancel',function(){ zdrag=''; });
   }
 }
+var tour=0,tourTimer=null;
+function syncNav(){
+  var i=KEYS.indexOf(state.key),el=document.getElementById('mathPos');
+  if(el)el.textContent=(i+1)+' / '+KEYS.length+' · '+META[state.key].title;
+  var pf=document.getElementById('mathProgFill');
+  if(pf)pf.style.width=((i+1)/KEYS.length*100).toFixed(1)+'%';
+}
+function stopTour(){
+  if(tourTimer){clearInterval(tourTimer);tourTimer=null;}
+  tour=0;
+  var b=document.getElementById('mathTour');
+  if(b){b.textContent='轮播';b.classList.remove('on');b.setAttribute('aria-pressed','false');}
+}
+function startTour(){
+  tour=1;
+  var b=document.getElementById('mathTour');
+  if(b){b.textContent='停止轮播';b.classList.add('on');b.setAttribute('aria-pressed','true');}
+  tourTimer=setInterval(function(){
+    if(document.hidden)return;
+    var i=KEYS.indexOf(state.key);
+    setModule(KEYS[(i+1)%KEYS.length],{silentHash:false});
+    setMsg('');
+    syncNav();
+  },3200);
+}
+function stepModule(d){
+  stopTour();
+  var i=KEYS.indexOf(state.key);
+  setModule(KEYS[(i+d+KEYS.length)%KEYS.length]);
+  setMsg('');
+  syncNav();
+}
 function init(){
   bindModuleEvents();
   syncUI();
   var initial=(location.hash||'').replace('#','');
   setModule(KEYS.indexOf(initial)>=0?initial:'func',{silentHash:true});
+  syncNav();
+  var prevB=document.getElementById('mathPrev'),nextB=document.getElementById('mathNext'),tourB=document.getElementById('mathTour');
+  if(prevB)prevB.addEventListener('click',function(){ stepModule(-1); });
+  if(nextB)nextB.addEventListener('click',function(){ stepModule(1); });
+  if(tourB)tourB.addEventListener('click',function(){ if(tour)stopTour(); else startTour(); });
   window.addEventListener('hashchange',function(){
     var k=(location.hash||'').replace('#','');
-    if(KEYS.indexOf(k)>=0&&k!==state.key) setModule(k,{silentHash:true});
+    if(KEYS.indexOf(k)>=0&&k!==state.key){ setModule(k,{silentHash:true}); syncNav(); }
   });
   window.addEventListener('resize',function(){ drawModule(state.key); });
   window.addEventListener('lab-base-change',function(){ drawModule(state.key); });
 }
-window.MathLab={version:'3.0.0',modules:META,keys:KEYS,setModule:setModule,draw:function(k){ drawModule(k||state.key); },setParams:setParams,getParams:getParams,demo:demo,reset:resetCurrent,exportCsv:csvCurrent,save:saveCurrent,state:function(k){ return {current:state.key,animating:!!state.anim,params:getParams(k||state.key)}; }};
+window.MathLab={version:'3.1.0',modules:META,keys:KEYS,setModule:setModule,draw:function(k){ drawModule(k||state.key); },setParams:setParams,getParams:getParams,demo:demo,reset:resetCurrent,exportCsv:csvCurrent,save:saveCurrent,tour:{start:startTour,stop:stopTour,step:stepModule,active:function(){return !!tour;}},state:function(k){ return {current:state.key,animating:!!state.anim,params:getParams(k||state.key)}; }};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
 else setTimeout(init,0);
 })();

@@ -56,6 +56,43 @@ for (const e of entries) {
 }
 check('无空 id 与重复挂载', dupIds.length === 0 && entries.every((e) => e.id && e.secId && e.typeId && e.level), dupIds.length ? '重复：' + dupIds.join('、') : `${entries.length} 条`);
 
+/* ---------- D-03：按准入状态判定（active 必挂载；坏题允许隔离；未知状态报错） ---------- */
+const admission = readJson(path.join(LEARNING, 'admission-status.json'));
+const ADM_STATUSES = toArray(admission.enum);
+const ADM_ALLOWED = ADM_STATUSES.length ? ADM_STATUSES : ['active', 'needs-repair', 'quarantined'];
+const ADM = admission.statuses || {};
+function admissionVerdict(list, statuses, allowed, mountedIds) {
+  const issues = [], activeMissing = [], isolated = [], badMounted = [];
+  const seen = new Set();
+  for (const e of toArray(list)) {
+    const rec = statuses[e.id];
+    const st = rec && rec.status;
+    if (!allowed.includes(st)) { issues.push(`${e.id}:${st || '缺状态'}`); continue; }
+    seen.add(e.id);
+    if (st === 'active') { if (!mountedIds.has(e.id)) activeMissing.push(e.id); }
+    else if (mountedIds.has(e.id)) badMounted.push(e.id);
+    else isolated.push(e.id);
+  }
+  for (const [id, rec] of Object.entries(statuses || {})) {
+    if (!allowed.includes(rec && rec.status)) issues.push(`${id}:${rec && rec.status}`);
+  }
+  return { ok: issues.length === 0 && activeMissing.length === 0, issues, activeMissing, isolated, badMounted };
+}
+const mountedIds = new Set(entries.map((e) => e.id));
+const admMain = admissionVerdict(entries, ADM, ADM_ALLOWED, mountedIds);
+const admBy = (st) => Object.entries(ADM).filter(([, r]) => r && r.status === st).length;
+const isolatedBy = (st) => admMain.isolated.filter((id) => ADM[id] && ADM[id].status === st).length;
+const mountedBad = (st) => admMain.badMounted.filter((id) => ADM[id] && ADM[id].status === st).length;
+check('准入状态合法且 active 必挂载', admMain.ok, admMain.ok ? `active ${admBy('active')}/${admBy('active')} 已挂载；total ${Object.keys(ADM).length}` : [...admMain.issues, ...admMain.activeMissing.map((id) => `active 缺挂载 ${id}`)].slice(0, 5).join('；'));
+check('坏题隔离不逼红并打印清单', admMain.issues.length === 0, admMain.issues.length ? admMain.issues.slice(0, 5).join('；') : `needs-repair ${admBy('needs-repair')}（挂载 ${mountedBad('needs-repair')} / 隔离 ${isolatedBy('needs-repair')}）· quarantined ${admBy('quarantined')}（挂载 ${mountedBad('quarantined')} / 隔离 ${isolatedBy('quarantined')}）· 隔离清单：${admMain.isolated.slice(0, 8).join('、') || '无'}`);
+const fitList = [{ id: 'A' }, { id: 'B' }, { id: 'C' }];
+const fitAdm = { A: { status: 'active' }, B: { status: 'needs-repair' }, C: { status: 'quarantined' } };
+const fitIso = admissionVerdict(fitList, fitAdm, ADM_ALLOWED, new Set(['A', 'B']));
+const fitMiss = admissionVerdict(fitList, fitAdm, ADM_ALLOWED, new Set(['B', 'C']));
+const fitRepair = admissionVerdict(fitList, { A: { status: 'active' }, B: { status: 'active' }, C: { status: 'quarantined' } }, ADM_ALLOWED, new Set(['A', 'C']));
+const fitUnknown = admissionVerdict(fitList, { A: { status: 'active' }, B: { status: 'weird' }, C: { status: 'quarantined' } }, ADM_ALLOWED, new Set(['A', 'C']));
+check('准入状态夹具：active 缺挂载 FAIL / 坏题隔离 PASS / 修复后 active 复检 / 未知状态 FAIL', fitIso.ok && fitIso.isolated.join() === 'C' && fitIso.badMounted.join() === 'B' && !fitMiss.ok && fitMiss.activeMissing.join() === 'A' && !fitRepair.ok && fitRepair.activeMissing.join() === 'B' && !fitUnknown.ok, `隔离 PASS、缺挂载 FAIL、修复转 active 缺挂载 FAIL、未知状态 FAIL`);
+
 const dangling = [];
 const crossSubject = [];
 const badLevel = [];

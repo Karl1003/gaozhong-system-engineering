@@ -60,6 +60,8 @@ $coreEntries = @(
   '本地AGENTS\接管协议.md',
   '本地AGENTS\接手卡.json',
   '本地AGENTS\上下文入口.md',
+  '本地AGENTS\工作框架.md',
+  '本地AGENTS\避坑清单.md',
   '本地AGENTS\现在.md',
   '本地AGENTS\工程现状.md',
   '本地AGENTS\决策台账.md',

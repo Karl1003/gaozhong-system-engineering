@@ -1,0 +1,147 @@
+#!/usr/bin/env node
+/* check-lab-units.cjs · 最小单位与组装工坊（LabUnits / LabUnitsView / embed）离线验收 */
+const path = require('node:path');
+const fs = require('node:fs');
+const root = path.resolve(__dirname, '..');
+const lab = path.join(root, 'zones', 'lab');
+const U = require(path.join(lab, 'lab-units.js'));
+let pass = 0, fail = 0;
+function ok(cond, msg) {
+  if (cond) { pass++; console.log('PASS ' + msg); }
+  else { fail++; console.error('FAIL ' + msg); }
+}
+function nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
+function autoCounts(r) { const c = {}; r.slots.forEach(s => { c[s.unit] = (c[s.unit] || 0) + s.count; }); return c; }
+
+ok(U.version === '1.0.0', '版本 1.0.0');
+ok(U.SUBJECT_ORDER.join(',') === 'bio,chem,phy,math', '四科顺序 bio/chem/phy/math');
+ok(U.unitsOf('bio').length === 15 && U.recipesOf('bio').length === 7 && U.comparesOf('bio').length === 5, '生物：15 单位 / 7 配方 / 5 对比');
+ok(U.unitsOf('chem').length === 12 && U.recipesOf('chem').length === 8 && U.comparesOf('chem').length === 4, '化学：12 单位 / 8 配方 / 4 对比');
+ok(U.unitsOf('phy').length === 19 && U.recipesOf('phy').length === 6 && U.comparesOf('phy').length === 3, '物理：19 单位 / 6 配方 / 3 对比');
+ok(U.unitsOf('math').length === 8 && U.recipesOf('math').length === 4 && U.comparesOf('math').length === 3, '数学：8 单位 / 4 配方 / 3 对比');
+
+// 唯一性与字段完整性
+const unitIds = new Set(), recipeIds = new Set(), cmpIds = new Set();
+let dup = false, badField = false;
+U.SUBJECT_ORDER.forEach(s => {
+  U.unitsOf(s).forEach(u => {
+    if (unitIds.has(u.id)) dup = true; unitIds.add(u.id);
+    if (!nonEmpty(u.name) || !nonEmpty(u.symbol) || !nonEmpty(u.color) || !nonEmpty(u.shape) || !nonEmpty(u.role) || !nonEmpty(u.note)) badField = true;
+  });
+  U.recipesOf(s).forEach(r => {
+    if (recipeIds.has(r.id)) dup = true; recipeIds.add(r.id);
+    if (!nonEmpty(r.name) || !nonEmpty(r.product) || !nonEmpty(r.rule) || !r.steps.length || !nonEmpty(r.bondLabel)) badField = true;
+  });
+  U.comparesOf(s).forEach(c => {
+    if (cmpIds.has(c.id)) dup = true; cmpIds.add(c.id);
+    if (!nonEmpty(c.title) || c.cols.length !== 2 || c.rows.length < 4 || !nonEmpty(c.verdict)) badField = true;
+    c.rows.forEach(row => { if (!nonEmpty(row.dim) || !nonEmpty(row.a) || !nonEmpty(row.b)) badField = true; });
+  });
+});
+ok(!dup, '全部单位 / 配方 / 对比 ID 全局唯一');
+ok(!badField, '单位、配方、对比字段完整且非空');
+
+// 每个配方：单位存在、同科、自动组装通过、步骤与 token 对应
+let allRecipeOk = true;
+U.SUBJECT_ORDER.forEach(s => {
+  U.recipesOf(s).forEach(r => {
+    const c = autoCounts(r);
+    const m = U.match(r.id, c);
+    const tokens = U.assemble(r.id);
+    const total = r.slots.reduce((a, x) => a + x.count, 0);
+    if (!m.ok || tokens.length !== total) { allRecipeOk = false; console.error('  recipe bad:', r.id, m); }
+    r.slots.forEach(sl => {
+      const u = U.unitById(sl.unit);
+      if (!u || !sl.unit.startsWith(s + '-') || sl.count < 1) { allRecipeOk = false; console.error('  slot bad:', r.id, sl.unit); }
+    });
+    const sum = U.composeSummary(r.id, c);
+    if (!sum.includes('组装成功') && !sum.includes('已组装')) { allRecipeOk = false; console.error('  summary bad:', r.id, sum); }
+  });
+});
+ok(allRecipeOk, '全部配方自动组装通过（单位存在、同科、token 数与槽位一致）');
+
+// 匹配正反例
+const h2o = U.recipeById('chem-h2o');
+ok(!!h2o && U.match('chem-h2o', { 'chem-O': 1, 'chem-H': 2 }).ok, 'H₂O 标准配方匹配通过');
+const miss = U.match('chem-h2o', { 'chem-O': 1, 'chem-H': 1 });
+ok(!miss.ok && miss.missing.length === 1 && miss.missing[0].unit === 'chem-H' && miss.missing[0].short === 1, 'H₂O 少 1 个 H 时报告缺 H×1');
+const extra = U.match('chem-h2o', { 'chem-O': 1, 'chem-H': 2, 'chem-C': 1 });
+ok(!extra.ok && extra.extra.length === 1 && extra.extra[0] === 'chem-C', 'H₂O 多出 C 时报告额外单位');
+ok(!U.match('chem-h2o', {}).ok, '空组装台不通过');
+ok(!U.match('no-such-recipe', { 'chem-H': 1 }).ok, '未知配方匹配失败');
+
+// 自由组合
+const freeBio = U.freeRecipe('bio');
+ok(freeBio && freeBio.free === true && freeBio.id === 'bio-free', '生物自由组合虚拟配方存在');
+ok(U.freeRecipe('math').free === true && U.allRecipes('math').length === 5, '数学 allRecipes 含 1 个自由配方');
+ok(U.match('bio-free', {}).ok === false && U.match('bio-free', { 'bio-amino': 2 }).ok === true, '自由组合：空为未完成，有单位即成立');
+ok(U.assemble('bio-free').length === 0, '自由组合不预设 token 顺序');
+ok(U.composeSummary('bio-free', { 'bio-amino': 2, 'bio-glucose': 1 }).includes('氨基酸×2'), '自由组合摘要按点击列出单位');
+ok(U.match('bio-protein', { 'bio-amino': 4 }).ok && U.match('bio-protein', { 'bio-amino': 3 }).missing[0].short === 1, '蛋白质脱水缩合配方：4 氨基酸通过、3 个差 1 个');
+
+// 生物：最小单位与对比
+ok(['bio-amino', 'bio-nucleotide', 'bio-glucose', 'bio-glycerol', 'bio-fattyacid', 'bio-membrane', 'bio-ribosome', 'bio-mitochondrion', 'bio-chloroplast', 'bio-nucleus', 'bio-dna', 'bio-rna'].every(id => !!U.unitById(id)), '生物关键最小单位齐全（单体、细胞器、大分子、细胞结构）');
+ok(U.unitById('bio-amino').role.includes('分子单体') && U.unitById('bio-nucleotide').role.includes('分子单体'), '氨基酸与核苷酸角色为分子单体');
+const bioCmps = U.comparesOf('bio');
+ok(bioCmps.some(c => c.title.includes('真核细胞 vs 原核细胞')) && bioCmps.some(c => c.title.includes('植物细胞 vs 动物细胞')), '生物对比含真核/原核、植物/动物');
+ok(bioCmps.some(c => c.title === 'DNA vs RNA') && bioCmps.some(c => c.title === '蛋白质 vs 核酸') && bioCmps.some(c => c.title.includes('单体 vs 聚合物')), '生物对比含 DNA/RNA、蛋白质/核酸、单体/聚合物');
+const bioCmpUnitsOk = bioCmps.every(c => c.units.every(id => !!U.unitById(id)));
+ok(bioCmpUnitsOk, '生物对比中引用的最小单位全部存在');
+const euk = bioCmps[0];
+const nucleusRow = euk.rows.find(r => r.dim === '细胞核');
+ok(!!nucleusRow && nucleusRow.a.includes('核膜') && nucleusRow.b.includes('拟核'), '真核/原核对比首条抓住核膜与拟核');
+const dnaRna = bioCmps.find(c => c.title === 'DNA vs RNA');
+ok(dnaRna && dnaRna.rows.some(r => r.a.includes('脱氧核糖') && r.b === '核糖') && dnaRna.rows.some(r => r.a.includes('T') && r.b.includes('U')), 'DNA/RNA 对比含五碳糖与碱基差异');
+ok(bioCmps.some(c => c.rows.some(r => r.a === '氨基酸' && r.b === '核苷酸')), '蛋白质/核酸对比含基本单位差异');
+
+// 化学：电子为小球，元素半径/价键衔接 ModelKit
+const e = U.unitById('chem-electron');
+ok(!!e && e.role.includes('亚原子') && e.radius < U.unitById('chem-C').radius, '化学最小单位含电子小球（半径小于碳）');
+ok(U.unitById('chem-C').radius === 0.62 && U.unitById('chem-H').radius === 0.32, '化学单位半径与 ModelKit 尺度一致');
+ok(U.recipeById('chem-h2o').kitKey === 'h2o' && U.recipeById('chem-c6h6').kitKey === 'c6h6' && U.recipeById('chem-nacl').kitKey === 'nacl', '化学配方带 3D 粒子积木跳转键');
+ok(U.match('chem-nacl', { 'chem-Na': 1, 'chem-Cl': 1 }).ok && U.recipeById('chem-nacl').bondLabel.includes('离子键'), 'NaCl 离子键配方成立');
+ok(U.match('chem-c6h6', { 'chem-C': 6, 'chem-H': 6 }).ok, '苯配方 6C+6H 成立');
+ok(U.recipeById('chem-h2so4').slots.length === 3 && U.match('chem-h2so4', { 'chem-S': 1, 'chem-O': 4, 'chem-H': 2 }).ok, '硫酸配方 H2+S1+O4 成立');
+
+// 物理：装置配方与对比
+ok(['phy-power', 'phy-wire', 'phy-switch', 'phy-resistor', 'phy-bulb', 'phy-ammeter', 'phy-voltmeter', 'phy-rheostat', 'phy-incline', 'phy-cart', 'phy-spring', 'phy-weight', 'phy-lens', 'phy-screen'].every(id => !!U.unitById(id)), '物理电学/力学/光学关键元件齐全');
+ok(U.match('phy-series', { 'phy-power': 1, 'phy-switch': 1, 'phy-bulb': 2, 'phy-wire': 4 }).ok, '串联电路配方成立');
+ok(U.match('phy-ohm-law', { 'phy-power': 1, 'phy-switch': 1, 'phy-resistor': 1, 'phy-ammeter': 1, 'phy-voltmeter': 1, 'phy-rheostat': 1, 'phy-wire': 5 }).ok, '伏安法测电阻装置配方成立');
+ok(U.recipeById('phy-series').linkTab === 'circuit' && U.recipeById('phy-incline').linkTab === 'incline' && U.recipeById('phy-spring').linkTab === 'spring', '物理配方带物理演示标签跳转');
+ok(U.comparesOf('phy').some(c => c.title.includes('串联 vs 并联')) && U.comparesOf('phy').some(c => c.title.includes('电流表 vs 电压表')), '物理对比含串并联、电表接法');
+
+// 数学：函数家族与单位圆
+ok(U.unitsOf('math').some(u => u.id === 'math-linear') && U.unitsOf('math').some(u => u.id === 'math-circle'), '数学单位含一次函数与单位圆');
+ok(U.recipeById('math-exp-log').rule.includes('反函数') && U.recipeById('math-exp-log').linkTab === 'family', '指数↔对数配方写明反函数并跳转函数家族');
+ok(U.recipeById('math-trig-circle').formula.includes('sin') && U.match('math-trig-circle', { 'math-circle': 1, 'math-trigonometric': 1 }).ok, '单位圆→三角函数配方成立');
+ok(U.comparesOf('math').some(c => c.title.includes('幂函数 vs 指数函数')), '数学对比含幂函数 vs 指数函数');
+ok(U.comparesOf('math').some(c => c.rows.some(r => r.a === 'R' && r.b === '(0,+∞)')), '指数/对数对比含定义域互换');
+
+// 视图与页面接线
+const view = fs.readFileSync(path.join(lab, 'lab-units-view.js'), 'utf8');
+const embed = fs.readFileSync(path.join(lab, 'lab-units-embed.js'), 'utf8');
+const css = fs.readFileSync(path.join(lab, 'lab-units.css'), 'utf8');
+const modelHtml = fs.readFileSync(path.join(lab, '模型演示.html'), 'utf8');
+const bioHtml = fs.readFileSync(path.join(lab, '生物演示.html'), 'utf8');
+const chemHtml = fs.readFileSync(path.join(lab, '化学演示.html'), 'utf8');
+const phyHtml = fs.readFileSync(path.join(lab, '物理演示.html'), 'utf8');
+const bioTabs = fs.readFileSync(path.join(lab, 'bio-tabs.js'), 'utf8');
+ok(view.includes('LabUnitsView') && view.includes('mountLocked') && view.includes('wb-lab-units-v1:'), '视图导出 LabUnitsView、支持锁定学科与本地记忆');
+ok(view.includes('lu-bio-cards') && view.includes('生物对比 · 高度互鉴') && css.includes('.lu-bio-cards'), '生物对比使用独立卡片布局');
+ok(view.includes('LabDataBridge.record3D') && view.includes("act==='record3d'") && view.includes('与全真实验室数据互通'), '视图接入全真数据互通桥（一键记入全真记录）');
+ok(['模型演示.html', '生物演示.html', '化学演示.html', '物理演示.html'].every(f => {
+  const h = fs.readFileSync(path.join(lab, f), 'utf8');
+  return h.indexOf('lab-data-bridge.js') >= 0 && h.indexOf('lab-data-bridge.js') < h.indexOf('lab-units-view.js');
+}), '四科演示页均在单位视图前加载数据互通桥');
+ok(embed.includes("subject='chem'") && embed.includes("subject='phy'") && embed.includes("'-units-host'"), '嵌入脚本覆盖化学与物理页');
+ok(modelHtml.includes('lab-units.css') && modelHtml.includes('id="modelTabUnits"') && modelHtml.includes('id="modelUnits"') && modelHtml.includes('lab-units-view.js'), '模型页已接入「单位组装」标签、面板与脚本');
+ok(bioHtml.includes('lab-units.css') && bioHtml.includes('data-bio="units"') && bioHtml.includes('id="bio-units-host"') && bioHtml.includes('lab-units-view.js'), '生物页已接入「单位组装与对比」标签、面板与脚本');
+ok(bioTabs.includes("['units','BioUnits']"), 'bio-tabs.js TABS 已登记 units/BioUnits');
+ok(chemHtml.includes('lab-units-embed.js') && chemHtml.includes('lab-units.css'), '化学页已接入内嵌脚本与样式');
+ok(phyHtml.includes('lab-units-embed.js') && phyHtml.includes('lab-units.css'), '物理页已接入内嵌脚本与样式');
+ok(modelHtml.indexOf('model-kit.js') < modelHtml.indexOf('lab-units.js') && modelHtml.indexOf('lab-units.js') < modelHtml.indexOf('lab-units-view.js'), '模型页脚本顺序：粒子积木 → 单位数据 → 视图');
+ok(bioHtml.indexOf('bio-tabs.js') < bioHtml.indexOf('lab-units-view.js'), '生物页脚本顺序：控制器在前、单位视图在后');
+ok(fs.existsSync(path.join(lab, 'lab-units.css')) && css.includes('.lu-workspace') && css.includes('.lu-cmp-table'), '单位样式表包含组装台与对比表样式');
+
+console.log('\ncheck-lab-units: pass ' + pass + ' / fail ' + fail);
+process.exit(fail ? 1 : 0);

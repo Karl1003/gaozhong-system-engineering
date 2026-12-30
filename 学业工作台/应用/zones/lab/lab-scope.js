@@ -23,6 +23,39 @@
       tem:{tag:'透射电镜 TEM · 亚显微结构',sub:'细菌超薄切片 · 重金属染色（模式化）',shortSub:'超薄切片 · 重金属染色',visible:'荚膜、肽聚糖细胞壁、细胞膜、核糖体（唯一的细胞器）、拟核（环状 DNA）、质粒、鞭毛与基体、菌毛',hidden:'原核细胞没有核膜包被的细胞核，也没有线粒体、叶绿体、内质网、高尔基体等膜结合细胞器',mag:20000,barLabel:'200 nm',barPx:58}
     }
   };
+  var PROK_VARIANTS={
+    bacteria:{
+      name:'原核细胞（细菌）结构',en:'Prokaryotic cell (bacterium)',
+      geometry:'荚膜 · 细胞壁 · 细胞膜 · 细胞质 · 拟核 · 质粒 · 鞭毛',bondType:'肽聚糖细胞壁 · 磷脂双分子层',
+      note:'原核细胞没有被核膜包被的细胞核，遗传物质 DNA 集中在拟核区域；只有核糖体一种细胞器，没有内质网、高尔基体、线粒体、叶绿体等。细菌细胞外还有细胞壁，部分细菌具有荚膜和鞭毛。',
+      watch:'拟核是环状 DNA 分子集中分布的区域，无核膜、无核仁；质粒是小型环状 DNA，常与抗生素抗性有关；蓝细菌无叶绿体但含光合色素，能进行光合作用。',
+      scopes:{schema:{sub:'颜色区隔各部分；可拖动观察、滚轮缩放；可切换蓝细菌与支原体',shortSub:'可切换蓝细菌 / 支原体',visible:'荚膜、细胞壁、细胞膜、细胞质、拟核、质粒、核糖体、鞭毛、菌毛',hidden:'示意色不代表真实显微颜色；真实显微视野见“光镜”与“电镜”'}}
+    },
+    cyano:{
+      name:'蓝细菌（原核 · 光合）',en:'Cyanobacterium',
+      geometry:'细胞壁 · 细胞膜 · 细胞质 · 拟核 · 质粒 · 光合片层 · 核糖体',bondType:'肽聚糖细胞壁 · 磷脂双分子层 · 光合色素',
+      note:'蓝细菌是原核生物，没有核膜包被的细胞核，遗传物质集中在拟核；细胞质中没有叶绿体，但含有光合片层及叶绿素、藻蓝素，能进行光合作用。',
+      watch:'常见蓝细菌：颤蓝细菌、念珠蓝细菌、色球蓝细菌、发菜；富营养化水体中蓝细菌大量繁殖可形成水华。',
+      scopes:{
+        schema:{tag:'结构示意 · 蓝细菌',sub:'无叶绿体，含光合片层与藻蓝素 / 叶绿素；可拖动观察、滚轮缩放',shortSub:'无叶绿体，含光合色素',visible:'细胞壁、细胞膜、细胞质、拟核、质粒、核糖体、光合片层、藻蓝素 / 叶绿素',hidden:'蓝细菌是原核生物，没有叶绿体；光合色素分布在光合片层上；示意色不代表真实显微颜色'},
+        light:{tag:'光镜 · 油镜 1000×',sub:'颤蓝细菌 / 念珠蓝细菌 · 水浸片（未染色）',shortSub:'蓝细菌 · 水浸片',visible:'蓝绿色丝状或单细胞菌体，部分种类可见异形胞',hidden:'光合片层、藻蓝素、叶绿素、拟核、核糖体属亚显微结构，普通光镜下不可细辨',mag:1000,barLabel:'10 μm',barPx:56},
+        tem:{tag:'透射电镜 TEM · 亚显微结构',sub:'蓝细菌超薄切片 · 重金属染色（模式化）',shortSub:'蓝细菌超薄切片',visible:'细胞壁、细胞膜、光合片层（类囊体）、藻蓝素 / 叶绿素、拟核（环状 DNA）、核糖体',hidden:'蓝细菌没有叶绿体，光合片层不是叶绿体；原核细胞没有核膜包被的细胞核；电镜标本为死细胞',mag:20000,barLabel:'200 nm',barPx:58}
+      }
+    },
+    myco:{
+      name:'支原体（原核 · 无细胞壁）',en:'Mycoplasma',
+      geometry:'细胞膜 · 细胞质 · 拟核 · 质粒 · 核糖体（无细胞壁）',bondType:'磷脂双分子层 · 无细胞壁',
+      note:'支原体是一类没有细胞壁的原核生物，形态可变；最外层是细胞膜，只有核糖体一种细胞器，遗传物质集中在拟核。',
+      watch:'支原体无细胞壁，因此青霉素、头孢类等抑制细胞壁合成的抗生素不能用来治疗支原体感染；这是支原体与细菌的重要区别。',
+      scopes:{
+        schema:{tag:'结构示意 · 支原体',sub:'无细胞壁，最外层为细胞膜；可拖动观察、滚轮缩放',shortSub:'无细胞壁，最外层为细胞膜',visible:'细胞膜、细胞质、拟核、质粒、核糖体',hidden:'支原体无细胞壁，形态不固定；没有叶绿体、线粒体等膜结合细胞器；示意色不代表真实显微颜色'},
+        light:{tag:'光镜 · 油镜 1000×',sub:'支原体涂片 · 吉姆萨染色（模式化）',shortSub:'支原体涂片',visible:'个体极小、形态多变（球形、丝状等），无固定细胞壁外形',hidden:'支原体无细胞壁；拟核、核糖体、细胞膜等属亚显微结构，普通光镜下难以分辨',mag:1000,barLabel:'1 μm',barPx:58},
+        tem:{tag:'透射电镜 TEM · 亚显微结构',sub:'支原体超薄切片 · 重金属染色（模式化）',shortSub:'支原体超薄切片',visible:'细胞膜（三层单位膜）、细胞质、拟核、核糖体',hidden:'支原体无细胞壁，最外层是细胞膜；没有核膜包被的细胞核，也没有线粒体、叶绿体、内质网、高尔基体等膜结合细胞器',mag:30000,barLabel:'100 nm',barPx:58}
+      }
+    }
+  };
+  var prokVariant='bacteria';
+  function prokCur(){ return PROK_VARIANTS[prokVariant]||PROK_VARIANTS.bacteria; }
   var lastRegions=[];
   function addReg(regions,id,x,y,r,label,en,note){ regions.push({id:id,x:x,y:y,r:r,label:label,en:en,note:note}); }
 
@@ -411,7 +444,49 @@
     ctx.fillStyle='rgba(255,255,255,.2)'; rr(ctx,x-len*.3,y-r*.55,len*.55,wd*.25,wd*.1); ctx.fill();
   }
 
+  function prokPill(ctx,x,y,len,wd,ang,c1,c2,stroke){
+    var r=wd/2;
+    ctx.save(); ctx.translate(x,y); ctx.rotate(ang); rr(ctx,-len/2,-r,len,wd,r);
+    var g=ctx.createLinearGradient(0,-r,0,r); g.addColorStop(0,c2); g.addColorStop(.55,c1); g.addColorStop(1,c1);
+    ctx.fillStyle=g; ctx.fill(); ctx.strokeStyle=stroke||'rgba(25,50,45,.8)'; ctx.lineWidth=1.1; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCyanoLight(ctx,w,h,t,small,regions){
+    var top=small?52:60, bottom=h-26, left=18, right=w-18, gw=right-left, gh=bottom-top, y=top+gh*.5, n=small?3:5;
+    ctx.save();
+    ctx.strokeStyle='rgba(72,132,112,.35)'; ctx.lineWidth=small?5:8; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(left+gw*.08,y+Math.sin(t*.4)*4); ctx.bezierCurveTo(left+gw*.32,y-18,left+gw*.62,y+18,left+gw*.92,y+Math.sin(t*.4+1)*4); ctx.stroke();
+    ctx.restore();
+    for(var i=0;i<n;i++){
+      var u=(i+.5)/n, x=left+gw*(.1+.8*u), yy=y+Math.sin(u*Math.PI*2+t*.4)*(small?7:10);
+      var ang=Math.cos(u*Math.PI*2+t*.4)*.22, len=(small?48:78)*(.86+.18*Math.sin(i*1.7)), wd=small?17:23;
+      prokPill(ctx,x,yy,len,wd,ang,'#2f7f6d','#59b294','rgba(24,60,52,.85)');
+      ctx.save(); ctx.translate(x,yy); ctx.rotate(ang);
+      ctx.strokeStyle='rgba(20,54,47,.45)'; ctx.lineWidth=1;
+      for(var k=-1;k<=1;k++){ ctx.beginPath(); ctx.ellipse(0,0,len*.28,wd*.18,0,0,Math.PI*2); ctx.stroke(); }
+      ctx.restore();
+      addReg(regions,'cell',x,yy,Math.max(len*.55,14),'蓝细菌（菌体）','Cyanobacterium','蓝细菌是原核生物，没有叶绿体；含光合片层及叶绿素、藻蓝素，能进行光合作用；光镜下可见蓝绿色丝状或单细胞菌体');
+    }
+  }
+
+  function drawMycoLight(ctx,w,h,t,small,regions){
+    var top=small?52:58, bottom=h-24, left=14, right=w-14, gw=right-left, gh=bottom-top;
+    var pts=small?[[.26,.38],[.68,.34],[.48,.62],[.8,.68],[.2,.72]]:[[.16,.34],[.38,.24],[.62,.32],[.82,.26],[.28,.58],[.52,.54],[.76,.58],[.42,.78],[.68,.78]];
+    for(var i=0;i<pts.length;i++){
+      var x=left+gw*pts[i][0]+Math.sin(t*.8+i)*2, y=top+gh*pts[i][1]+Math.cos(t*.7+i*1.3)*2, r=(small?5:8)*(.75+.35*Math.sin(i*2.1+1));
+      ctx.save(); ctx.translate(x,y); ctx.rotate(i*.7+t*.1);
+      ctx.beginPath(); ctx.ellipse(0,0,r*1.55,r,0,0,Math.PI*2);
+      ctx.fillStyle='rgba(132,96,170,.78)'; ctx.fill();
+      ctx.strokeStyle='rgba(62,34,92,.9)'; ctx.lineWidth=1.2; ctx.stroke();
+      ctx.restore();
+      if(i<2) addReg(regions,'cell',x,y,r+8,'支原体','Mycoplasma','一类无细胞壁的原核生物，形态多变、个体极小；最外层是细胞膜，光镜油镜下仅见微小多形体');
+    }
+  }
+
   function drawProkLight(ctx,w,h,t,small,regions){
+    if(prokVariant==='cyano'){ drawCyanoLight(ctx,w,h,t,small,regions); return; }
+    if(prokVariant==='myco'){ drawMycoLight(ctx,w,h,t,small,regions); return; }
     var top=small?48:56, bottom=h-18, left=10, right=w-10, gw=right-left, gh=bottom-top;
     if(!small){
       for(var j=0;j<RODS.length;j+=3){
@@ -439,6 +514,8 @@
   }
 
   function drawProkTem(ctx,w,h,t,small,regions){
+    if(prokVariant==='cyano'){ drawCyanoTem(ctx,w,h,t,small,regions); return; }
+    if(prokVariant==='myco'){ drawMycoTem(ctx,w,h,t,small,regions); return; }
     var top=small?62:64, bottom=h-16, cy=(top+bottom)/2;
     var cxp=small?w*.35:w*.39, capW=small?w*.52:w*.52, capH=Math.min((bottom-top)*.62,small?92:190);
     var left=cxp-capW/2, right=cxp+capW/2, topY=cy-capH/2, botY=cy+capH/2, halfH=capH/2;
@@ -530,12 +607,130 @@
     temGrain(ctx,w,h,t);
   }
 
+  function drawCyanoTem(ctx,w,h,t,small,regions){
+    var top=small?64:66, bottom=h-18, cy=(top+bottom)/2, cxp=small?w*.38:w*.42, capW=small?w*.58:w*.54, capH=Math.min((bottom-top)*.6,small?96:190);
+    var left=cxp-capW/2, right=cxp+capW/2, topY=cy-capH/2, botY=cy+capH/2, halfH=capH/2, inset=small?6:10;
+    rr(ctx,left,topY,capW,capH,halfH); var wg=ctx.createLinearGradient(0,topY,0,botY); wg.addColorStop(0,'#9d9b93'); wg.addColorStop(1,'#7e7c75'); ctx.fillStyle=wg; ctx.fill(); ctx.strokeStyle='#1b1d1e'; ctx.lineWidth=2.3; ctx.stroke();
+    ctx.strokeStyle='rgba(45,47,48,.42)'; ctx.lineWidth=1;
+    for(var l=0;l<3;l++){ var li=inset*(l+1)*.3; rr(ctx,left+li,topY+li,capW-li*2,capH-li*2,halfH-li); ctx.stroke(); }
+    rr(ctx,left+inset,topY+inset,capW-inset*2,capH-inset*2,halfH-inset); ctx.fillStyle='rgba(206,218,204,.72)'; ctx.fill(); ctx.strokeStyle='#151718'; ctx.lineWidth=2.2; ctx.stroke();
+    var nrx=capW*.22, nry=capH*.18, ncx=cxp-capW*.05, ncy=cy;
+    ctx.save(); ctx.translate(ncx,ncy); ctx.fillStyle='rgba(232,230,222,.72)'; ctx.beginPath(); ctx.ellipse(0,0,nrx,nry,0,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='rgba(26,28,29,.85)'; ctx.lineWidth=1.5;
+    for(var d=0;d<4;d++){ ctx.beginPath(); for(var s=0;s<=24;s++){ var a=s/24*Math.PI*2+d*.9, fx=Math.cos(a*3+d)*nrx*.5, fy=Math.sin(a*4+d)*nry*.5; if(s===0)ctx.moveTo(fx,fy); else ctx.lineTo(fx,fy);} ctx.stroke(); }
+    ctx.restore();
+    addReg(regions,'nucleoid',ncx,ncy,Math.min(nrx,nry)*.95,'拟核','Nucleoid','环状 DNA 集中区域，无核膜包被；蓝细菌是原核生物，没有成形的细胞核');
+    var lamY0=topY+inset+capH*.2, lamY1=botY-inset-capH*.2;
+    ctx.save(); ctx.lineCap='round';
+    for(var li2=0;li2<4;li2++){
+      var ly=lamY0+(lamY1-lamY0)*(li2/3), x0=left+capW*.2, x1=right-capW*.14;
+      ctx.strokeStyle=li2%2?'rgba(43,123,104,.72)':'rgba(42,102,132,.68)'; ctx.lineWidth=small?2:3;
+      ctx.beginPath(); for(var k=0;k<=28;k++){ var u=k/28, px=x0+(x1-x0)*u, py=ly+Math.sin(u*Math.PI*4+t*.6+li2*.8)*(small?3:5); if(k===0)ctx.moveTo(px,py); else ctx.lineTo(px,py); } ctx.stroke();
+    }
+    ctx.restore();
+    addReg(regions,'thylakoid',cxp+capW*.14,cy-capH*.1,small?22:28,'光合片层','Thylakoid lamellae','蓝细菌没有叶绿体；光合片层（类囊体）上分布叶绿素和藻蓝素，是光合作用的场所');
+    var ribR=rng(812), count=small?55:140;
+    for(var ri=0;ri<count;ri++){ var rx=left+inset+4+ribR()*(capW-inset*2-8), ry=topY+inset+4+ribR()*(capH-inset*2-8); if(!insidePill(rx,ry,cxp,cy,capW/2,capH/2,inset+3)||insideEllipse(rx,ry,ncx,ncy,nrx+4,nry+4)){ ribR(); continue; } ctx.fillStyle='rgba(24,26,27,.55)'; ctx.beginPath(); ctx.arc(rx,ry,small?.9:1.2,0,Math.PI*2); ctx.fill(); }
+    addReg(regions,'ribosome',cxp+capW*.25,cy+capH*.18,small?18:22,'核糖体','Ribosome','原核细胞唯一的细胞器，无膜，是蛋白质合成的场所');
+    addReg(regions,'wall',cxp,topY,small?26:34,'细胞壁','Cell wall','主要成分是肽聚糖；蓝细菌具有细胞壁，但没有叶绿体，光合色素分布在光合片层上');
+    addReg(regions,'membrane',cxp,botY-inset,small?24:30,'细胞膜','Plasma membrane','选择透过性；蓝细菌没有叶绿体，光合作用在光合片层上进行');
+  }
+
+  function drawMycoTem(ctx,w,h,t,small,regions){
+    var cy=h*.54, cx=w*.42, rx=Math.min(w*.22,small?88:150), ry=Math.min(h*.26,small?72:118);
+    ctx.save(); ctx.translate(cx,cy);
+    ctx.beginPath();
+    for(var i=0;i<=64;i++){ var a=i/64*Math.PI*2, wob=1+.08*Math.sin(a*3+t*.4)+.05*Math.cos(a*5-t*.3), x=Math.cos(a)*rx*wob, y=Math.sin(a)*ry*wob; if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.closePath(); ctx.fillStyle='rgba(214,212,204,.8)'; ctx.fill();
+    ctx.strokeStyle='#151718'; ctx.lineWidth=small?3:4; ctx.stroke();
+    ctx.strokeStyle='rgba(244,242,234,.75)'; ctx.lineWidth=small?1.5:2; ctx.stroke();
+    ctx.strokeStyle='#151718'; ctx.lineWidth=small?1.5:2.2; ctx.stroke();
+    ctx.restore();
+    addReg(regions,'membrane',cx,cy+ry*.98,small?24:32,'细胞膜（无细胞壁）','Plasma membrane','支原体没有细胞壁，最外层是细胞膜；因此青霉素等抑制细胞壁合成的抗生素对支原体无效');
+    var nx=cx-rx*.1, ny=cy-ry*.05;
+    ctx.save(); ctx.translate(nx,ny); ctx.fillStyle='rgba(232,230,222,.7)'; ctx.beginPath(); ctx.ellipse(0,0,rx*.38,ry*.3,0,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='rgba(26,28,29,.85)'; ctx.lineWidth=1.6;
+    for(var d=0;d<4;d++){ ctx.beginPath(); for(var s=0;s<=26;s++){ var ang=s/26*Math.PI*2+d*.8, fx=Math.cos(ang*3+d)*rx*.19, fy=Math.sin(ang*4+d)*ry*.15; if(s===0)ctx.moveTo(fx,fy); else ctx.lineTo(fx,fy);} ctx.stroke(); }
+    ctx.restore();
+    addReg(regions,'nucleoid',nx,ny,Math.min(rx,ry)*.42,'拟核','Nucleoid','环状 DNA 集中区域，无核膜包被；支原体是原核生物，没有成形的细胞核');
+    var ribR=rng(909), count=small?42:110;
+    for(var ri=0;ri<count;ri++){ var ang=ribR()*Math.PI*2, rr2=Math.sqrt(ribR())*.78, x=cx+Math.cos(ang)*rx*rr2*.9, y=cy+Math.sin(ang)*ry*rr2*.86; ctx.fillStyle='rgba(24,26,27,.55)'; ctx.beginPath(); ctx.arc(x,y,small?.9:1.2,0,Math.PI*2); ctx.fill(); }
+    addReg(regions,'ribosome',cx+rx*.36,cy+ry*.1,small?18:22,'核糖体','Ribosome','原核细胞唯一的细胞器，无膜，是蛋白质合成的场所');
+    if(!small){ ctx.save(); ctx.textAlign='left'; ctx.fillStyle='rgba(20,24,28,.72)'; ctx.font='11px "Microsoft YaHei"'; ctx.fillText('无细胞壁 · 最外层为细胞膜',Math.max(12,cx-rx),cy+ry+30); ctx.restore(); }
+  }
+
+  function drawProkSchema(ctx,w,h,variant,t,small){
+    var cy=h*(small?.47:.49), cellW=Math.min(w*.66,680), cellH=Math.min(h*(small?.34:.38),170);
+    if(variant==='cyano'){
+      var cx=w/2, bx=cx-cellW/2-Math.min(w*.04,28), by=cy-cellH/2, rad=cellH*.42;
+      ctx.save();
+      ctx.fillStyle='rgba(78,203,143,.08)'; ctx.strokeStyle='#4ecb8f'; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.roundRect(bx,by,cellW,cellH,rad); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle='rgba(127,211,255,.9)'; ctx.lineWidth=1.8;
+      ctx.beginPath(); ctx.roundRect(bx+7,by+7,cellW-14,cellH-14,Math.max(0,rad-6)); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.roundRect(bx+11,by+11,cellW-22,cellH-22,Math.max(0,rad-10)); ctx.clip();
+      for(var l=0;l<4;l++){
+        var ly=by+cellH*(.27+l*.15), x0=bx+cellW*.14, x1=bx+cellW*.88;
+        ctx.strokeStyle=l%2?'rgba(88,190,150,.75)':'rgba(96,168,220,.72)'; ctx.lineWidth=small?2:3;
+        ctx.beginPath(); for(var k=0;k<=30;k++){ var u=k/30, px=x0+(x1-x0)*u, py=ly+Math.sin(u*Math.PI*4+t*.6+l*.8)*(small?3:5); if(k===0)ctx.moveTo(px,py); else ctx.lineTo(px,py); } ctx.stroke();
+      }
+      ctx.restore();
+      var nx=bx+cellW*.30, ny=cy;
+      ctx.fillStyle='rgba(139,111,192,.14)'; ctx.strokeStyle='rgba(166,139,224,.9)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.ellipse(nx,ny,cellW*.13,cellH*.23,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      for(var k2=0;k2<3;k2++){ ctx.beginPath(); for(var j=0;j<=50;j++){ var u2=j/50*Math.PI*2, rr2=.55+.35*Math.sin(u2*3+k2*2+t*.6); var qx=nx+Math.cos(u2+k2*2.1+t*.16)*cellW*.10*rr2, qy=ny+Math.sin(u2+k2*2.1+t*.16)*cellH*.18*rr2; if(j===0)ctx.moveTo(qx,qy); else ctx.lineTo(qx,qy); } ctx.stroke(); }
+      var pxs=[{x:.58,y:-.16,ph:.3},{x:.64,y:.17,ph:2.1}];
+      pxs.forEach(function(pl){ var px=bx+cellW*pl.x, py=cy+cellH*pl.y+Math.sin(t*.8+pl.ph)*1.5, pr=Math.min(9,cellH*.065); ctx.fillStyle='rgba(239,139,181,.2)'; ctx.strokeStyle='#ef8bb5'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.ellipse(px,py,pr+2,pr,0,0,Math.PI*2); ctx.fill(); ctx.stroke(); });
+      for(var r=0;r<34;r++){ var rxp=bx+cellW*(.08+((r*37)%84)/100), ryp=by+cellH*(.14+((r*53)%72)/100); if(Math.abs(rxp-nx)<cellW*.14&&Math.abs(ryp-ny)<cellH*.24) continue; if(rxp>bx+cellW*.5&&rxp<bx+cellW*.74&&Math.abs(ryp-cy)<cellH*.27) continue; ctx.fillStyle='rgba(127,211,255,.8)'; ctx.beginPath(); ctx.arc(rxp,ryp,1.4+((r%3)*.4),0,Math.PI*2); ctx.fill(); }
+      ctx.fillStyle='#e8e1ff'; ctx.font='bold 10px "Microsoft YaHei"'; ctx.textAlign='center'; ctx.fillText('拟核 nucleoid',nx,ny+cellH*.30+12);
+      if(!small){
+        ctx.textAlign='left'; ctx.fillStyle='#dbe8fa'; ctx.font='11px "Microsoft YaHei"'; ctx.fillText('细胞壁（肽聚糖）· 细胞膜',14,26);
+        ctx.fillStyle='rgba(126,225,190,.95)'; ctx.fillText('光合片层（叶绿素 + 藻蓝素，无叶绿体）',14,46);
+        ctx.textAlign='right'; ctx.fillStyle='rgba(159,176,196,.86)'; ctx.font='10.5px "Microsoft YaHei"'; ctx.fillText('蓝细菌（原核 · 光合）· Cyanobacterium',w-12,26);
+        ctx.fillText('蓝绿色菌体 · 可单细胞或丝状',w-12,44);
+      }else{ ctx.textAlign='left'; ctx.fillStyle='#dbe8fa'; ctx.font='10px "Microsoft YaHei"'; ctx.fillText('细胞壁 · 细胞膜 · 光合片层（无叶绿体）',12,22); ctx.textAlign='right'; ctx.fillStyle='rgba(159,176,196,.86)'; ctx.fillText('蓝细菌（原核 · 光合）',w-10,22); }
+      ctx.restore(); return;
+    }
+    var cx2=w/2, rx=Math.min(cellW*.32,small?120:210), ry=Math.min(cellH*.78,small?68:118);
+    ctx.save();
+    ctx.beginPath();
+    for(var i=0;i<=64;i++){ var a=i/64*Math.PI*2, wob=1+.08*Math.sin(a*3+t*.4)+.05*Math.cos(a*5-t*.3); var x=cx2+Math.cos(a)*rx*wob, y=cy+Math.sin(a)*ry*wob; if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.closePath(); ctx.fillStyle='rgba(239,139,181,.10)'; ctx.fill();
+    ctx.strokeStyle='#ef8bb5'; ctx.lineWidth=small?4:5; ctx.stroke();
+    ctx.strokeStyle='rgba(127,211,255,.9)'; ctx.lineWidth=small?1.5:2; ctx.stroke();
+    ctx.fillStyle='rgba(139,111,192,.14)'; ctx.strokeStyle='rgba(166,139,224,.9)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.ellipse(cx2,cy,rx*.38,ry*.3,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    for(var d=0;d<3;d++){ ctx.beginPath(); for(var s=0;s<=48;s++){ var u3=s/48*Math.PI*2, rr3=.55+.35*Math.sin(u3*3+d*2+t*.6); var qx2=cx2+Math.cos(u3+d*2.1+t*.16)*rx*.30*rr3, qy2=cy+Math.sin(u3+d*2.1+t*.16)*ry*.22*rr3; if(s===0)ctx.moveTo(qx2,qy2); else ctx.lineTo(qx2,qy2); } ctx.stroke(); }
+    var prx=[{x:.55,y:-.45},{x:-.50,y:.46}];
+    prx.forEach(function(p){ var px=cx2+rx*p.x, py=cy+ry*p.y, pr=Math.min(8,ry*.12); ctx.fillStyle='rgba(239,139,181,.2)'; ctx.strokeStyle='#ef8bb5'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.ellipse(px,py,pr+2,pr,0,0,Math.PI*2); ctx.fill(); ctx.stroke(); });
+    for(var r2=0;r2<30;r2++){ var rxp2=cx2+Math.cos(r2*2.4+t*.1)*rx*(.25+.55*((r2*17)%10)/10), ryp2=cy+Math.sin(r2*1.9+t*.12)*ry*(.25+.55*((r2*13)%10)/10); ctx.fillStyle='rgba(127,211,255,.8)'; ctx.beginPath(); ctx.arc(rxp2,ryp2,1.4+((r2%3)*.4),0,Math.PI*2); ctx.fill(); }
+    if(!small){
+      ctx.textAlign='left'; ctx.fillStyle='#dbe8fa'; ctx.font='11px "Microsoft YaHei"'; ctx.fillText('细胞膜（无细胞壁，最外层）',14,26);
+      ctx.fillStyle='rgba(255,190,212,.95)'; ctx.fillText('形态多变 · 只有核糖体一种细胞器',14,46);
+      ctx.textAlign='right'; ctx.fillStyle='rgba(159,176,196,.86)'; ctx.font='10.5px "Microsoft YaHei"'; ctx.fillText('支原体（原核 · 无细胞壁）· Mycoplasma',w-12,26);
+      ctx.fillText('青霉素等抑制细胞壁合成的抗生素对它无效',w-12,44);
+    }else{ ctx.textAlign='left'; ctx.fillStyle='#dbe8fa'; ctx.font='10px "Microsoft YaHei"'; ctx.fillText('细胞膜 · 无细胞壁',12,22); ctx.textAlign='right'; ctx.fillStyle='rgba(159,176,196,.86)'; ctx.fillText('支原体（原核 · 无细胞壁）',w-10,22); }
+    ctx.restore();
+  }
+
+  function infoOf(key,scope){
+    var d=DATA[key]; if(!d) return null;
+    scope=scope||'schema';
+    if(key==='prokcell'){
+      var v=prokCur(), o=v.scopes[scope]||v.scopes.schema, base=d[scope]||d.schema;
+      return Object.assign({},base,o,{title:v.name,en:v.en,note:v.note,watch:v.watch,geometry:v.geometry,bondType:v.bondType});
+    }
+    return d[scope]||d.schema;
+  }
+
   window.LabScope=(function(){
     return {
       keys:['cell','animalcell','prokcell'],
       modes:['schema','light','tem'],
       has:function(key){ return !!DATA[key]; },
-      info:function(key,scope){ var d=DATA[key]; if(!d) return null; return d[scope]||d.schema; },
+      info:infoOf,
+      drawProkSchema:drawProkSchema,
+      setProkType:function(v){ if(PROK_VARIANTS[v]) prokVariant=v; },
+      prokType:function(){ return prokVariant; },
+      prokVariants:function(){ return Object.keys(PROK_VARIANTS); },
       hit:function(mode,x,y,w,h,zoom,panX,panY){
         if(mode!=='light'&&mode!=='tem') return null;
         zoom=clamp(zoom||1,.8,1.8); panX=panX||0; panY=panY||0;
@@ -555,7 +750,7 @@
         if(key==='animalcell'){ if(scope==='light') drawAnimalLight(ctx,w,h,t||0,small,regions); else drawAnimalTem(ctx,w,h,t||0,small,regions); }
         if(key==='prokcell'){ if(scope==='light') drawProkLight(ctx,w,h,t||0,small,regions); else drawProkTem(ctx,w,h,t||0,small,regions); }
         ctx.restore();
-        var info=DATA[key][scope];
+        var info=infoOf(key,scope);
         overlayTop(ctx,w,h,info,{small:small,zoom:zoom,mag:fmtMag(info.mag,zoom)});
         scaleBar(ctx,w,h,info.barLabel,info.barPx,zoom,scope==='light');
         drawPick(ctx,w,h,regions,opt.pick,zoom,t||0,panX,panY);
@@ -563,4 +758,12 @@
       }
     };
   })();
+
+  var pv=document.getElementById('modelProkVariant');
+  if(pv) pv.addEventListener('click',function(e){
+    var b=e.target.closest('[data-prok]'); if(!b||!PROK_VARIANTS[b.dataset.prok]) return;
+    prokVariant=b.dataset.prok;
+    pv.querySelectorAll('[data-prok]').forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.classList.toggle('primary',on); x.setAttribute('aria-pressed',on?'true':'false'); });
+    window.dispatchEvent(new CustomEvent('lab:prokchange'));
+  });
 })();

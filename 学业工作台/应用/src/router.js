@@ -1,7 +1,7 @@
 (function (WB) {
   'use strict';
-  var VIEWS = ['today', 'progress', 'methods', 'practice', 'periodic', 'knowledge', 'figures', 'topic', 'board', 'toolbox', 'labkit', 'build', 'status', 'map', 'lesson'];
-  var SECTIONS = ['logic', 'methods', 'topics', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
+  var VIEWS = (WB.ARCH && Array.isArray(WB.ARCH.staticViews)) ? WB.ARCH.staticViews.slice() : [];
+  var SECTIONS = ['all', 'logic', 'methods', 'topics', 'views', 'labs', 'recite', 'write', 'read', 'answer', 'tax'];
 
   var ROUTES = VIEWS.map(function (id) {
     return { kind: 'static', view: id, re: new RegExp('^' + id + '$'), args: [] };
@@ -10,6 +10,7 @@
     { kind: 'lesson', view: 'lesson', re: /^lesson\/([A-Z]{2}-\d+-\d+)$/, args: ['sec'] },
     { kind: 'board', view: 'board', re: /^board\/([A-Z]{2}-B\d{2})$/, args: ['board'] },
     { kind: 'lab', view: 'lab', re: /^lab\/([A-Z]{2}-[A-Za-z0-9.-]+)$/, args: ['lab'] },
+    { kind: 'labkit', view: 'labkit', re: /^labkit\/(full-lab|[A-Z]{2}-[A-Za-z0-9.-]+)$/, args: ['lab'] },
     { kind: 'subject', view: 'subject', re: /^subject\/([A-Z]{2})$/, args: ['subject'] },
     { kind: 'topic', view: 'topic', re: /^subject\/([A-Z]{2})\/topic$/, args: ['subject'] },
     { kind: 'topic', view: 'topic', re: /^topic\/([A-Z0-9][A-Z0-9-]*)$/, args: ['topic'] },
@@ -21,6 +22,8 @@
     { kind: 'map', view: 'map', re: /^map\/([A-Z]{2})\/(\d+)$/, args: ['code', 'ci'] },
     { kind: 'map', view: 'map', re: /^map\/([A-Z]{2})\/(\d+)\/(\d+)$/, args: ['code', 'ci', 'si'] }
   ]);
+
+  /* 注意：不要再把 progress 别名为 today。学情·周报是独立视图（view-registry 有 progress，若干入口用 #/progress / data-nav=progress）；误并会让所有学情入口与学习闭环回退到今日页。 */
 
   function norm(hash) {
     return String(hash || '').replace(/^#\/?/, '').split('?')[0];
@@ -53,6 +56,7 @@
     if (view === 'lesson') return '#lesson' + (p.sec ? '/' + p.sec : '');
     if (view === 'board' && p.board) return '#board/' + p.board;
     if (view === 'lab' && p.lab) return '#lab/' + p.lab;
+    if (view === 'labkit' && p.lab) return '#labkit/' + p.lab;
     if (view === 'subview' && p.subject && p.subview) return '#subject/' + p.subject + '/' + p.subview;
     if (view === 'subject' && p.subject) return '#subject/' + p.subject + (p.sec ? '/' + p.sec : '');
     if (view === 'figures') return '#figures' + (p.code ? '/' + p.code : '');

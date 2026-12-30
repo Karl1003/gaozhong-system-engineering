@@ -143,5 +143,5 @@ const data = {
 };
 
 const outFile = path.join(APP, 'data', 'tri-bridge.js');
-fs.writeFileSync(outFile, `/* 自动生成，勿手改：scripts/build-tri-bridge.mjs · 源 contracts/tri-bridge.json 与各区唯一源 */\nwindow.WB_TRI_BRIDGE = ${JSON.stringify(data, null, 2)};\n`, 'utf8');
+fs.writeFileSync(outFile, `/* 自动生成，勿手改：scripts/build-tri-bridge.mjs · 源 contracts/tri-bridge.json 与各区唯一源 */\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["tri-bridge"]={"schema":"workbench/tri-bridge/v1","version":"1.0.0"};\nwindow.WB_TRI_BRIDGE = ${JSON.stringify(data, null, 2)};\n`, 'utf8');
 console.log(JSON.stringify({ bridges: bridges.length, knowledge, toolbox, governance, records: records.length, runs: runs.length }, null, 2));

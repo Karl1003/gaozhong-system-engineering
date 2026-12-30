@@ -1,6 +1,8 @@
 {
   "schema": "workbench/lab-module-contract/v3",
-  "updated": "2026-12-27",
+  "version": "1.0.0",
+  "owner": "main线（单写者）",
+  "updated": "2026-12-30",
   "status": "active",
   "versionSource": "zones/lab/plugin.json",
   "acceptance": "scripts/check-lab-contract.mjs",
@@ -9,7 +11,26 @@
     "lab-model": "scripts/check-lab-model.cjs",
     "lab-gear": "scripts/check-lab-gear.cjs",
     "lab-csv": "scripts/check-lab-csv.cjs",
-    "lab-atom": "scripts/check-lab-atom.cjs"
+    "lab-atom": "scripts/check-lab-atom.cjs",
+    "lab-kernel": "scripts/check-lab-kernel.cjs",
+    "lab-ohm-law": "scripts/check-lab-ohm-law.cjs",
+    "lab-slices": "scripts/check-lab-slices.cjs",
+    "lab-mechanics": "scripts/check-lab-mechanics.cjs",
+    "lab-mechanics-b2": "scripts/check-lab-mechanics-b2.cjs",
+    "lab-mechanics-b3": "scripts/check-lab-mechanics-b3.cjs",
+    "lab-mechanics-b4": "scripts/check-lab-mechanics-b4.cjs",
+    "lab-3d": "scripts/check-lab-3d.cjs",
+    "lab-mechanics-b5": "scripts/check-lab-mechanics-b5.cjs",
+    "lab-electro-b6": "scripts/check-lab-electro-b6.cjs",
+    "lab-optics-b7": "scripts/check-lab-optics-b7.cjs",
+    "lab-thermal-b8": "scripts/check-lab-thermal-b8.cjs",
+    "lab-fulllab-3d": "scripts/check-fulllab-3d.cjs",
+    "lab-data-bridge": "scripts/check-lab-data-bridge.cjs",
+    "lab-model-kit": "scripts/check-model-kit.cjs",
+    "lab-math-functions": "scripts/check-math-functions.cjs",
+    "lab-units": "scripts/check-lab-units.cjs",
+    "lab-shuli": "scripts/check-shuli-lab.cjs",
+    "lab-shuli-adv": "scripts/check-shuli-adv.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -23,7 +44,7 @@
     "legacy": {
       "math-lab.js": 3992,
       "phy-problem.js": 3053,
-      "lab-app.js": 2198,
+      "lab-app.js": 2248,
       "lab-coach.js": 1273,
       "full-lab.js": 876
     }
@@ -78,6 +99,46 @@
       "file": "欧姆定律闭环.html",
       "title": "欧姆定律闭环",
       "subject": "物理"
+    },
+    {
+      "file": "语文保底.html",
+      "title": "语文保底",
+      "subject": ""
+    },
+    {
+      "file": "数学保底.html",
+      "title": "数学保底",
+      "subject": "数学"
+    },
+    {
+      "file": "英语保底.html",
+      "title": "英语保底",
+      "subject": ""
+    },
+    {
+      "file": "物理保底.html",
+      "title": "物理保底",
+      "subject": "物理"
+    },
+    {
+      "file": "化学保底.html",
+      "title": "化学保底",
+      "subject": "化学"
+    },
+    {
+      "file": "生物保底.html",
+      "title": "生物保底",
+      "subject": "生物"
+    },
+    {
+      "file": "三科实验室-3D样板.html",
+      "title": "三科实验室·3D样板",
+      "subject": ""
+    },
+    {
+      "file": "实验索引.html",
+      "title": "实验索引",
+      "subject": ""
     }
   ],
   "modules": [
@@ -93,6 +154,419 @@
       "source": "ohm-law/ohm-app.js",
       "style": "ohm-law/lab-vertical-slice.css",
       "data": "ohm-law/ohm.definition.js"
+    },
+    {
+      "id": "lab-kernel",
+      "title": "实验室统一内核",
+      "api": "LabKernel",
+      "kind": "core",
+      "subject": "",
+      "page": "欧姆定律闭环.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-kernel/lab-kernel.js",
+      "pages": [
+        "欧姆定律闭环.html",
+        "化学演示.html",
+        "生物演示.html"
+      ],
+      "suite": "lab-kernel"
+    },
+    {
+      "id": "lab-kernel-persistence",
+      "title": "内核持久化（单一存储键方案）",
+      "api": "LabKernelPersistence",
+      "kind": "core",
+      "subject": "",
+      "page": "欧姆定律闭环.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-kernel/lab-kernel-persistence.js",
+      "pages": [
+        "欧姆定律闭环.html",
+        "化学演示.html",
+        "生物演示.html"
+      ],
+      "suite": "lab-kernel"
+    },
+    {
+      "id": "lab-kernel-views",
+      "title": "内核多视图桥",
+      "api": "LabKernelViews",
+      "kind": "core",
+      "subject": "",
+      "page": "欧姆定律闭环.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-kernel/lab-kernel-views.js",
+      "pages": [
+        "欧姆定律闭环.html",
+        "化学演示.html",
+        "生物演示.html"
+      ],
+      "suite": "lab-kernel"
+    },
+    {
+      "id": "lab-kernel-panel",
+      "title": "内核通用闭环面板",
+      "api": "LabKernelPanel",
+      "kind": "core",
+      "subject": "",
+      "page": "化学演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "lab-kernel/lab-kernel-panel.js",
+      "style": "lab-kernel/lab-kernel-panel.css",
+      "pages": [
+        "化学演示.html",
+        "生物演示.html"
+      ],
+      "suite": "lab-kernel"
+    },
+    {
+      "id": "slice-ohm-law",
+      "title": "切片·物理欧姆定律（内核适配）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "欧姆定律闭环.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/ohm-law.js",
+      "pages": [
+        "欧姆定律闭环.html"
+      ],
+      "suite": "lab-ohm-law"
+    },
+    {
+      "id": "slice-chem-titration",
+      "title": "切片·化学中和滴定（内核接入）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/chem-titration.js",
+      "pages": [
+        "化学演示.html"
+      ],
+      "suite": "lab-slices"
+    },
+    {
+      "id": "slice-chem-titration-app",
+      "title": "切片应用·化学中和滴定",
+      "api": "ChemTitrationSlice",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/chem-titration-app.js",
+      "pages": [
+        "化学演示.html"
+      ],
+      "suite": "lab-slices"
+    },
+    {
+      "id": "slice-bio-plasmolysis",
+      "title": "切片·生物质壁分离（内核接入）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/bio-plasmolysis.js",
+      "pages": [
+        "生物演示.html"
+      ],
+      "suite": "lab-slices"
+    },
+    {
+      "id": "slice-bio-plasmolysis-app",
+      "title": "切片应用·生物质壁分离",
+      "api": "BioPlasmolysisSlice",
+      "kind": "experiment",
+      "subject": "SW",
+      "page": "生物演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/bio-plasmolysis-app.js",
+      "pages": [
+        "生物演示.html"
+      ],
+      "suite": "lab-slices"
+    },
+    {
+      "id": "slice-wl-tape-speed",
+      "title": "切片·物理纸带测速度（WL-01）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-tape-speed.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics"
+    },
+    {
+      "id": "slice-wl-cart-acceleration",
+      "title": "切片·物理小车速度随时间变化（WL-02）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-cart-acceleration.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics"
+    },
+    {
+      "id": "slice-wl-free-fall",
+      "title": "切片·物理自由落体测重力加速度（WL-03）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-free-fall.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics"
+    },
+    {
+      "id": "slice-wl-kinematics-app",
+      "title": "切片应用·物理纸带、匀变速与自由落体（WL-01/WL-02/WL-03 页面挂载）",
+      "api": "WlKinematicsSlice",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-kinematics-app.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics"
+    },
+    {
+      "id": "slice-wl-spring-hooke",
+      "title": "切片·物理弹簧弹力与形变量·胡克定律（WL-04）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-spring-hooke.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b2"
+    },
+    {
+      "id": "slice-wl-friction",
+      "title": "切片·物理滑动摩擦力（WL-05）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-friction.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b2"
+    },
+    {
+      "id": "slice-wl-mechanics-b2-app",
+      "title": "切片应用·物理弹簧与摩擦力（WL-04/WL-05 页面挂载）",
+      "api": "WlMechanicsB2",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-mechanics-b2-app.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b2"
+    },
+    {
+      "id": "slice-wl-force-composition",
+      "title": "切片·物理力的合成（WL-06）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-force-composition.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b3"
+    },
+    {
+      "id": "slice-wl-newton-second",
+      "title": "切片·物理牛顿第二定律（WL-07）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-newton-second.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b3"
+    },
+    {
+      "id": "slice-wl-overweight",
+      "title": "切片·物理超重与失重（WL-08）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-overweight.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b3"
+    },
+    {
+      "id": "slice-wl-mechanics-b3-app",
+      "title": "切片应用·物理力的合成、牛二与超失重（WL-06/WL-07/WL-08 页面挂载）",
+      "api": "WlMechanicsB3",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-mechanics-b3-app.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b3"
+    },
+    {
+      "id": "slice-wl-projectile",
+      "title": "切片·物理平抛运动的特点（WL-09）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-projectile.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b4"
+    },
+    {
+      "id": "slice-wl-centripetal",
+      "title": "切片·物理向心力表达式（WL-10）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-centripetal.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b4"
+    },
+    {
+      "id": "slice-wl-mechanical-energy",
+      "title": "切片·物理验证机械能守恒定律（WL-11）",
+      "api": "LabSlices",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-mechanical-energy.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b4"
+    },
+    {
+      "id": "slice-wl-mechanics-b4-app",
+      "title": "切片应用·物理平抛、向心力与机械能（WL-09/WL-10/WL-11 页面挂载）",
+      "api": "WlMechanicsB4",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-mechanics-b4-app.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b4"
+    },
+    {
+      "id": "lab-3d-core",
+      "title": "全真3D视窗·渲染内核（透视投影/深度排序）",
+      "api": "Lab3DCore",
+      "kind": "core",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/lab-3d-core.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-3d"
+    },
+    {
+      "id": "lab-3d-mechanics",
+      "title": "全真3D视窗·力学器材模型（斜面/纸带/弹簧/单摆/自由落体/摩擦/平抛/向心力/机械能，9 器材）",
+      "api": "Lab3DMechanics",
+      "kind": "model",
+      "subject": "WL",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/lab-3d-mechanics.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-3d"
+    },
+    {
+      "id": "lab-3d-slice-link",
+      "title": "全真3D视窗·切片会话只读联动（9 器材↔切片存储键）",
+      "api": "Lab3DSliceLink",
+      "kind": "core",
+      "subject": "WL",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/lab-3d-slice-link.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-3d"
     },
     {
       "id": "tools",
@@ -774,6 +1248,322 @@
       "suite": "lab-atom",
       "source": "lab-atom-draw.js",
       "data": "lab-atom-model.js"
+    },
+    {
+      "id": "slice-wl-momentum-conservation",
+      "title": "物理·验证动量守恒定律（WL-16 气垫导轨滑块碰撞）",
+      "api": "wlMomentumConservation",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-momentum-conservation.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b5"
+    },
+    {
+      "id": "slice-wl-pendulum-g",
+      "title": "物理·用单摆测量重力加速度（WL-17 单摆测 g）",
+      "api": "wlPendulumG",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-pendulum-g.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b5"
+    },
+    {
+      "id": "slice-wl-mechanics-b5-app",
+      "title": "切片应用·物理动量守恒与单摆测 g（WL-16/WL-17 页面挂载）",
+      "api": "WlMechanicsB5",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-mechanics-b5-app.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-mechanics-b5"
+    },
+    {
+      "id": "slice-wl-capacitor",
+      "title": "物理·电容器的电容（WL-12 平行板电容器）",
+      "api": "wlCapacitor",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-capacitor.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-electro-b6"
+    },
+    {
+      "id": "slice-wl-resistivity",
+      "title": "物理·导体电阻率的测量（WL-13 螺旋测微器·伏安法）",
+      "api": "wlResistivity",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-resistivity.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-electro-b6"
+    },
+    {
+      "id": "slice-wl-multimeter",
+      "title": "物理·练习使用多用电表（WL-14 欧姆挡测电阻）",
+      "api": "wlMultimeter",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-multimeter.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-electro-b6"
+    },
+    {
+      "id": "slice-wl-emf-internal",
+      "title": "物理·测量电池的电动势和内阻（WL-15 U-I 图像法）",
+      "api": "wlEmfInternal",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-emf-internal.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-electro-b6"
+    },
+    {
+      "id": "slice-wl-electro-b6-app",
+      "title": "切片应用·物理电学四切片（WL-12—WL-15 页面挂载）",
+      "api": "WlElectroB6",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-electro-b6-app.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-electro-b6"
+    },
+    {
+      "id": "slice-wl-optics-refraction",
+      "title": "物理·测量玻璃的折射率（WL-18 插针法·折射定律）",
+      "api": "wlOpticsRefraction",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-optics-refraction.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-optics-b7"
+    },
+    {
+      "id": "slice-wl-optics-doubleslit",
+      "title": "物理·用双缝干涉测量光的波长（WL-19 Δy=λL/d）",
+      "api": "wlOpticsDoubleSlit",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-optics-doubleslit.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-optics-b7"
+    },
+    {
+      "id": "slice-wl-electromag-induction",
+      "title": "物理·探究电磁感应产生条件与感应电流方向（WL-20 楞次定律）",
+      "api": "wlElectromagInduction",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-electromag-induction.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-optics-b7"
+    },
+    {
+      "id": "slice-wl-electromag-transformer",
+      "title": "物理·变压器电压比与能量守恒（WL-21 理想变压器）",
+      "api": "wlElectromagTransformer",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-electromag-transformer.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-optics-b7"
+    },
+    {
+      "id": "slice-wl-optics-b7-app",
+      "title": "切片应用·物理光学电磁四切片（WL-18—WL-21 页面挂载）",
+      "api": "WlOpticsB7",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-optics-b7-app.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-optics-b7"
+    },
+    {
+      "id": "slice-wl-sensor-control",
+      "title": "物理·利用传感器制作简单的自动控制装置（WL-22 NTC/光敏电阻分压·继电器阈值控制）",
+      "api": "wlSensorControl",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-sensor-control.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-thermal-b8"
+    },
+    {
+      "id": "slice-wl-gas-law",
+      "title": "物理·探究气体等温变化的规律（WL-24 玻意耳定律 pV=C·p–V 图）",
+      "api": "wlGasLaw",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-gas-law.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-thermal-b8"
+    },
+    {
+      "id": "slice-wl-thermal-b8-app",
+      "title": "切片应用·物理热学与传感二切片（WL-22/WL-24 页面挂载）",
+      "api": "WlThermalB8",
+      "kind": "experiment",
+      "subject": "WL",
+      "page": "物理演示.html",
+      "hash": "",
+      "compose": false,
+      "source": "slices/wl-thermal-b8-app.js",
+      "pages": [
+        "物理演示.html"
+      ],
+      "suite": "lab-thermal-b8"
+    },
+    {
+      "id": "fulllab-3d-core",
+      "title": "全真3D内核·软件光栅化（投影/背面剔除/画家算法/光照/射线AABB）",
+      "api": "FullLab3DCore",
+      "kind": "core",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/fulllab-3d-core.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-fulllab-3d"
+    },
+    {
+      "id": "fulllab-3d-physics",
+      "title": "全真3D内核·物理模型（电学/力学/双缝/马吕斯/量热/光电/化学/生物，常量单一源）",
+      "api": "FullLab3DPhysics",
+      "kind": "model",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/fulllab-3d-physics.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-fulllab-3d"
+    },
+    {
+      "id": "fulllab-3d-notes",
+      "title": "全真3D内核·19 站实验便签与 80 台设备批注（数据化）",
+      "api": "FullLab3DNotes",
+      "kind": "model",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/fulllab-3d-notes.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-fulllab-3d"
+    },
+    {
+      "id": "fulllab-3d-world",
+      "title": "全真3D内核·三科 19 工位世界（碰撞盒/拾取/设备形态同步）",
+      "api": "FullLab3DWorld",
+      "kind": "model",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/fulllab-3d-world.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-fulllab-3d"
+    },
+    {
+      "id": "fulllab-3d-fp",
+      "title": "全真3D内核·第一人称体验（WASD/QE/RF/空格/N/V/1-3/C/M/H/G/T/L/P）",
+      "api": "FullLabFP3D",
+      "kind": "experiment",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/fulllab-3d-fp.js",
+      "style": "3d/fulllab-3d-fp.css",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-fulllab-3d"
     }
   ],
   "support": [
@@ -859,6 +1649,25 @@
       "data": "lab-manifest.js",
       "pages": [
         "all"
+      ]
+    },
+    {
+      "id": "theme-boot",
+      "api": "LabThemeBoot",
+      "kind": "runtime",
+      "source": "lab-theme-boot.js",
+      "style": "lab-shell.css",
+      "data": "lab-manifest.js",
+      "pages": [
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html",
+        "数学演示.html",
+        "模型演示.html",
+        "演示总台.html",
+        "实验目录.html",
+        "全真实验室.html",
+        "分步演示.html"
       ]
     },
     {
@@ -1000,6 +1809,17 @@
       "source": "full-lab-fp-stations.js",
       "style": "full-lab-fp.css",
       "data": "full-lab-fp-data.js",
+      "pages": [
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "full-lab-fp-bench",
+      "api": "FullLabFPBench",
+      "kind": "support",
+      "source": "full-lab-fp-bench.js",
+      "style": "full-lab-fp-bench.css",
+      "data": "3d/lab-3d-mechanics.js",
       "pages": [
         "全真实验室.html"
       ]
@@ -1291,6 +2111,140 @@
         "物理演示.html",
         "化学演示.html",
         "生物演示.html"
+      ]
+    },
+    {
+      "id": "lab-data-bridge",
+      "title": "切片 ↔ 全真实验室数据互通桥（切片会话汇总 / 3D 工位记录 / 页面状态条）",
+      "api": "LabDataBridge",
+      "kind": "support",
+      "source": "lab-data-bridge.js",
+      "suite": "lab-data-bridge",
+      "pages": [
+        "物理演示.html",
+        "全真实验室.html"
+      ]
+    },
+    {
+      "id": "model-kit",
+      "title": "粒子积木工坊（模块化球体 / 球棍 / 电子小球的 3D 拼装与价键自检）",
+      "api": "ModelKit",
+      "kind": "support",
+      "source": "model-kit.js",
+      "style": "model-kit.css",
+      "suite": "lab-model-kit",
+      "pages": [
+        "模型演示.html"
+      ]
+    },
+    {
+      "id": "math-function-family",
+      "title": "函数家族与层级（初高中教学顺序 / 性质对照 / 函数关系与反函数同屏）",
+      "api": "MathFunctionFamily",
+      "kind": "support",
+      "source": "math-function-family.js",
+      "style": "math-function-family.css",
+      "suite": "lab-math-functions",
+      "pages": [
+        "数学演示.html"
+      ]
+    },
+    {
+      "id": "lab-units",
+      "title": "最小单位与组装工坊·数据与规则引擎（四科最小单位/配方/对比；模型提出→逻辑验收）",
+      "api": "LabUnits",
+      "kind": "support",
+      "source": "lab-units.js",
+      "style": "lab-units.css",
+      "suite": "lab-units",
+      "pages": [
+        "模型演示.html",
+        "生物演示.html",
+        "化学演示.html",
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "lab-units-view",
+      "title": "最小单位与组装工坊·共享视图（单位库/组装台/对比卡/本机记忆）",
+      "api": "LabUnitsView",
+      "kind": "support",
+      "source": "lab-units-view.js",
+      "pages": [
+        "模型演示.html",
+        "生物演示.html",
+        "化学演示.html",
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "lab-units-embed",
+      "title": "最小单位与组装工坊·化学/物理页内嵌（不改原学科控制器）",
+      "api": "LabUnitsEmbed",
+      "kind": "support",
+      "source": "lab-units-embed.js",
+      "pages": [
+        "化学演示.html",
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "shuli-lab",
+      "title": "数理深潜·七族函数参数化与运动函数联动模型（x–t/v–t、斜率与面积）",
+      "api": "ShuliLab",
+      "kind": "support",
+      "source": "shuli-lab.js",
+      "style": "shuli-lab.css",
+      "suite": "lab-shuli",
+      "pages": [
+        "数学演示.html",
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "shuli-lab-draw",
+      "title": "数理深潜·画布绘制层（函数曲线/悬停读数/运动场景与 x–t、v–t 图像）",
+      "api": "ShuliLabDraw",
+      "kind": "support",
+      "source": "shuli-lab-draw.js",
+      "suite": "lab-shuli",
+      "pages": [
+        "数学演示.html",
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "shuli-lab-view",
+      "title": "数理深潜·共享视图（函数动态台/运动台/双栏聚焦布局/记录本与全真互通）",
+      "api": "ShuliLabView",
+      "kind": "support",
+      "source": "shuli-lab-view.js",
+      "pages": [
+        "数学演示.html",
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "shuli-lab-adv-draw",
+      "title": "数理进阶·画布绘制层（母函数与变换后曲线、追及场景、x–t 交点与 Δx–t 零点）",
+      "api": "ShuliLabAdvDraw",
+      "kind": "support",
+      "source": "shuli-lab-adv-draw.js",
+      "suite": "lab-shuli-adv",
+      "pages": [
+        "数学演示.html",
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "shuli-lab-adv",
+      "title": "数理进阶·共享视图（函数变换工坊 A·f(B(x−h))+k 与追及相遇实验室，并入记录本与全真记录）",
+      "api": "ShuliLabAdvView",
+      "kind": "support",
+      "source": "shuli-lab-adv.js",
+      "pages": [
+        "数学演示.html",
+        "物理演示.html"
       ]
     }
   ]

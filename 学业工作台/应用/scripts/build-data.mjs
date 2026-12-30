@@ -616,6 +616,8 @@ function cardContentModule(boardId, cards) {
     '/* 守中致通 · 卡片正文 · 由 scripts/build-data.mjs 生成，请勿手改 */\n' +
     `/* board=${boardId} cards=${cards.length} */\n`;
   const body = 'window.__CARD_CONTENT__ = window.__CARD_CONTENT__ || {};\n' +
+    'window.__DATA_META__ = window.__DATA_META__ || {};\n' +
+    `window.__DATA_META__["card-content/${boardId}"] = {"schema":"workbench/card-content/v1","version":"1.0.0"};\n` +
     `window.__CARD_CONTENT__[${JSON.stringify(boardId)}] = ${stable(cards, null)};\n`;
   return header + body;
 }

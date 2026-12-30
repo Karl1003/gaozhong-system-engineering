@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{document.documentElement.setAttribute("data-base",localStorage.getItem("wb-lab-base-v1")==="soviet"?"soviet":"coldlight")}catch(e){document.documentElement.setAttribute("data-base","coldlight")}</script>
+<script src="lab-theme-boot.js"></script>
 <title>数学演示 · 函数 / 三角函数 / 平面向量 / 圆锥曲线 / 数列 / 导数 / 概率统计 / 立体几何 / 回归与独立性检验 / 解三角形 / 二项式定理 / 排列组合 / 超几何分布 / 条件概率 / 贝叶斯公式 / 指对函数 / 复数 / 函数零点 / 基本不等式</title>
 <link rel="stylesheet" href="lab-shell.css">
 <link rel="stylesheet" href="lab-scene.css">
@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="lab-v2.css">
 <link rel="stylesheet" href="lab-sci.css">
 <link rel="stylesheet" href="math-lab.css">
+<link rel="stylesheet" href="math-function-family.css">
+<link rel="stylesheet" href="shuli-lab.css">
 </head>
 <body>
 <header class="top">
@@ -23,8 +25,9 @@
       <a class="tab" href="化学演示.html">化学演示</a>
       <a class="tab" href="生物演示.html">生物演示</a>
       <a class="tab on" href="数学演示.html">数学演示</a>
-      <a class="tab" href="模型演示.html">模型</a>
+            <a class="tab" href="模型演示.html">模型</a>
       <a class="tab" href="实验目录.html">实验目录</a>
+      <a class="tab" href="全真实验室.html">全真</a>
     </nav>
     <span class="spacer"></span>
     <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
@@ -34,12 +37,13 @@
 <section class="view on" id="view-math">
   <div class="page-head">
     <div>
-      <div class="kicker">数学演示 · 函数 / 三角函数 / 平面向量 / 圆锥曲线 / 数列 / 导数 / 概率统计 / 立体几何 / 回归与独立性检验 / 解三角形 / 二项式定理 / 排列组合 / 超几何分布 / 条件概率 / 贝叶斯公式 / 指数与对数函数 / 复数 / 函数零点 / 基本不等式</div>
+      <div class="kicker">数学演示 · 24 个交互模块 + 函数家族 + 数理深潜 / 数理进阶</div>
       <h1>数学演示</h1>
-      <p class="sub">按高中数学教材主线组织的 24 个可调参数演示：二次函数图像与变换、单位圆与三角函数、平面向量与数量积、椭圆定义与离心率、数列与求和（等差 / 等比）、导数与单调性（三次函数 / 切线 / 极值）、二项分布与概率、立体几何与 2.5D 投影（正方体 / 线面角）、频率分布直方图与数字特征（均值 / 中位数 / 标准差 / 百分位数）、双曲线与渐近线（焦点 / 离心率 / 焦半径差）、抛物线与焦点准线（定义 / 焦半径 / 通径）、正态分布与 3σ 原则（密度曲线 / 对称区间概率）、线性回归与最小二乘（散点图 / 回归直线 / 残差 / r 与 R²）、独立性检验与 2×2 列联表（χ² 统计量 / 临界值 / 列联表构成比例）、解三角形与正余弦定理（余弦定理 / 正弦定理 / 面积 / 外接圆半径）、计数原理与二项式定理（杨辉三角 / 二项式系数 / 展开通项 / 系数和）、排列与组合（排列数 A(n, m) / 组合数 C(n, m) / 阶乘关系）、超几何分布与不放回抽样（总体与目标元素 / 分布列 / 期望 / 方差 / 最可能值）、条件概率与事件独立性（面积比例 Venn 图 / P(B|A) 与 P(A|B) / 乘法公式 / 独立与互斥辨析）、全概率公式与贝叶斯公式（每 100 人四格分布 / 先验与后验 / 假阳性稀释 / 阳性似然比 LR⁺）、指数函数与对数函数（底数 a / 图像关于 y = x 对称 / 定点 / 反函数关系 / 定义域）、复数与复平面（实部虚部 / 模与辐角 / 共轭复数 / 复平面向量 / 乘法与除法的旋转伸缩）、函数零点与二分法（零点存在性定理 / 区间收缩 / 中点近似值 / 误差）、基本不等式与均值链（a, b &gt; 0 / 矩形与正方形等面积 / H ≤ G ≤ A ≤ Q / 取等条件 / 和定积最大与积定和最小）。坐标网格、刻度、原点、图注与有效数字按数学作图规范呈现，支持键盘滑块、画布拖动或点选、自动演示、CSV 与记录本。</p>
+      <p class="sub">拖滑块或画布，图像实时变化；要点与考点收在折叠区。</p>
     </div>
     <div class="subtabs" role="tablist" aria-label="数学演示切换">
       <button class="subtab on" data-math="func" role="tab" aria-selected="true">函数图像与变换</button>
+      <button class="subtab" id="mathTabFamily" role="tab" aria-selected="false" title="按初高中教学顺序梳理函数家族、性质与关系">函数家族与层级</button>
       <button class="subtab" data-math="trig" role="tab" aria-selected="false">单位圆与三角函数</button>
       <button class="subtab" data-math="vector" role="tab" aria-selected="false">平面向量与数量积</button>
       <button class="subtab" data-math="ellipse" role="tab" aria-selected="false">椭圆定义与离心率</button>
@@ -65,9 +69,24 @@
       <button class="subtab" data-math="ineq" role="tab" aria-selected="false">基本不等式与均值链</button>
     </div>
   </div>
+  <div class="math-nav-row">
+    <button type="button" class="btn small" id="mathPrev">‹ 上一个</button>
+    <button type="button" class="btn small" id="mathNext">下一个 ›</button>
+    <button type="button" class="btn small" id="mathTour" aria-pressed="false">轮播</button>
+    <span class="math-pos" id="mathPos">1 / 24</span>
+    <span class="math-prog" aria-hidden="true"><i id="mathProgFill"></i></span>
+  </div>
   <p class="note math-status" id="mathActionMsg" role="status" aria-live="polite"></p>
 
   <div id="math-func" class="math-module on">
+    <div class="math-graph-entry" id="mathGraphEntry">
+      <div class="math-graph-copy"><b>图像模型 · 函数图像</b><span>多函数叠加、切线、积分与 44 条可视化模型，直接在数学演示内打开。</span></div>
+      <button type="button" class="btn small primary" id="mathGraphOpen" aria-expanded="false" aria-controls="mathGraphPanel">打开图像模型</button>
+    </div>
+    <div class="math-graph-panel" id="mathGraphPanel" hidden>
+      <div class="math-graph-head"><b>图像模型 · 函数图像</b><button type="button" class="btn small" id="mathGraphClose">收起</button></div>
+      <iframe id="mathGraphFrame" title="图像模型 · 函数图像" loading="lazy"></iframe>
+    </div>
     <div class="grid g2">
       <div class="card">
         <div class="math-viewport"><canvas id="mathFuncCanvas" aria-label="二次函数与平移变换图像"></canvas></div>
@@ -104,13 +123,73 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">二次函数经过配方可写成顶点式 y = a(x − h)² + k，其中 (h, k) 为顶点；展开后 y = ax² + bx + c，b = −2ah，c = ah² + k，判别式 Δ = b² − 4ac = −4ak。a 决定开口方向与开口大小，|a| 越大开口越窄。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">开口方向与最值、顶点式与一般式互化、对称轴 x = h、单调区间、值域、判别式与实数根个数、图像平移（左加右减、上加下减）。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">二次项系数 a ≠ 0；平移口诀只作用于自变量 x 与函数值，写成 y = a(x − h)² + k；Δ &gt; 0 两个不等实根，Δ = 0 两个相等实根，Δ &lt; 0 无实根；值域端点由开口方向与顶点纵坐标决定。</p></div>
     </div>
-    <div class="math-terms" aria-label="函数术语"><span><b>顶点式</b> vertex form</span><span><b>对称轴</b> axis of symmetry</span><span><b>判别式</b> discriminant</span><span><b>单调区间</b> monotonic interval</span><span><b>值域</b> range</span></div>
+    <div class="math-terms" aria-label="函数术语"><span><b>顶点式</b> vertex form</span><span><b>对称轴</b> axis of symmetry</span><span><b>判别式</b> discriminant</span><span><b>单调区间</b> monotonic interval</span><span><b>值域</b> range</span></div></div></details>
   </div>
+
+  <section id="math-family" class="math-module" aria-label="函数家族与层级">
+    <div class="mf-hero">
+      <div>
+        <div class="kicker">函数家族 · 初高中教学顺序</div>
+        <h2>一次 → 二次 → 反比例 → 幂 → 指数 → 对数 → 三角</h2>
+        <p class="note" style="margin:0">抓住每条家族的一条解析式、一张典型图像、一组性质，再看它们之间如何“退化、推广、互为反函数”。点路线节点、关系卡片或对照表行都能切换。</p>
+      </div>
+      <div class="mf-stage-legend"><span>初中奠基：一次 / 二次 / 反比例</span><span>高中必修一：幂 / 指数 / 对数 / 三角</span></div>
+    </div>
+    <div class="mf-rail" id="mfRail" aria-label="函数学习路线"></div>
+    <div class="grid g2 mf-main">
+      <div class="card">
+        <div class="card-head"><h2 id="mfGraphTitle">函数图像 · 一次函数</h2><span class="pill" id="mfGraphPill">k ≠ 0 · 直线</span></div>
+        <div class="math-viewport mf-viewport"><canvas id="mfCanvas" aria-label="函数家族典型图像"></canvas></div>
+        <div class="mf-legend" id="mfLegend"></div>
+        <div class="row mf-actions">
+          <label class="mf-toggle" id="mfPairWrap"><input type="checkbox" id="mfPair"> <span>与反函数同屏（y = x 对称）</span></label>
+          <span class="note" id="mfGraphNote" style="margin:0"></span>
+        </div>
+        <p class="sci-figcaption" id="mfCaption">图 · 函数家族典型图像。</p>
+      </div>
+      <div class="card mf-detail-card">
+        <div class="card-head"><h2 id="mfName">一次函数</h2><span class="pill" id="mfStage">初中 · 八年级下册</span></div>
+        <p class="mf-formula" id="mfForm">y = kx + b（k ≠ 0）</p>
+        <p class="note" id="mfSpecial" style="margin:0"></p>
+        <div class="mf-props" id="mfProps"></div>
+        <div class="mf-rel-title">关系 / 互鉴</div>
+        <div class="mf-rel-list" id="mfRelations"></div>
+        <div class="mf-save-row">
+          <button type="button" class="btn small" id="mfFamilySave">保存到记录本</button>
+          <button type="button" class="btn small" id="mfResetView">复位对照</button>
+          <span class="note" id="mfSaveMsg"></span>
+        </div>
+      </div>
+    </div>
+    <div class="card mf-table-card">
+      <div class="card-head"><h2>函数家族性质对照表</h2><span class="pill">定义域 · 值域 · 单调性 · 奇偶性 · 周期 · 图像</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>函数族</th><th>解析式</th><th>定义域</th><th>值域</th><th>单调性</th><th>奇偶性</th><th>周期</th><th>图像特征</th></tr></thead>
+          <tbody id="mfTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid g3 mf-relation-grid" id="mfRelationCards"></div>
+    <details class="lab-more math-more">
+      <summary>要点 · 考点 · 易错 · 术语</summary>
+      <div class="lab-more-body">
+        <div class="grid g3 math-info-grid">
+          <div class="card soft"><h3>层级怎么记</h3><p class="note">初中先学“变化关系”：一次函数是直线（均匀变化），二次函数是抛物线（平方变化），反比例函数是双曲线（乘积一定）。高中必修一把它们收进幂函数 y=x^α，再学指数函数 a^x 与它的反函数 log_a x，最后学带周期性的三角函数。</p></div>
+          <div class="card soft"><h3>关系主线</h3><p class="note">一次函数（a=0 退化）↔ 二次函数；二次函数 = 幂函数 α=2 的平移伸缩；反比例 = 幂函数 α=−1；指数与对数互为反函数（y=x 对称）；三角函数来自单位圆，核心差异是周期性。</p></div>
+          <div class="card soft"><h3>易错提醒</h3><p class="note">幂函数底数是自变量、指数是常数；指数函数底数是常数、指数是自变量。对数函数定义域 x&gt;0；指数函数值域 y&gt;0。反比例函数不能说在全体定义域上单调。三角函数求单调区间要写 k∈Z。</p></div>
+        </div>
+        <div class="math-terms" aria-label="函数家族术语">
+          <span><b>正比例函数</b> direct proportion</span><span><b>反比例函数</b> inverse proportion</span><span><b>幂函数</b> power function</span><span><b>指数函数</b> exponential function</span><span><b>对数函数</b> logarithmic function</span><span><b>反函数</b> inverse function</span><span><b>周期函数</b> periodic function</span>
+        </div>
+      </div>
+    </details>
+  </section>
 
   <div id="math-trig" class="math-module">
     <div class="grid g2">
@@ -155,12 +234,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">在单位圆上，角 θ 的终边与单位圆交于 P(cos θ, sin θ)，因此横坐标是余弦、纵坐标是正弦；弧度制定义 θ = l / r，180° = π rad。同角基本关系 sin²θ + cos²θ = 1，tan θ = sin θ / cos θ（cos θ ≠ 0）。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">任意角与弧度互化、象限角判定、同角三角函数基本关系、诱导公式、特殊角三角函数值、sin / cos 图像周期与最值、tan θ 在 90° + k·180° 处无意义。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">90°、270° 等终边在 y 轴上的角 cos θ = 0，tan θ 不存在；弧度与角度不能混写；判断象限定终边位置，轴上角不属于任何象限；sin²θ 表示 (sin θ)² 而不是 sin(θ²)。</p></div>
     </div>
-    <div class="math-terms" aria-label="三角函数术语"><span><b>单位圆</b> unit circle</span><span><b>弧度制</b> radian measure</span><span><b>终边</b> terminal side</span><span><b>同角关系</b> Pythagorean identity</span><span><b>诱导公式</b> reduction formulas</span><span><b>象限符号</b> signs by quadrant</span></div>
+    <div class="math-terms" aria-label="三角函数术语"><span><b>单位圆</b> unit circle</span><span><b>弧度制</b> radian measure</span><span><b>终边</b> terminal side</span><span><b>同角关系</b> Pythagorean identity</span><span><b>诱导公式</b> reduction formulas</span><span><b>象限符号</b> signs by quadrant</span></div></div></details>
   </div>
 
   <div id="math-vector" class="math-module">
@@ -204,12 +283,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">若 a = (x₁, y₁)，b = (x₂, y₂)，则 a · b = x₁x₂ + y₁y₂ = |a||b|cos θ，其中 θ 为两向量夹角（0° ≤ θ ≤ 180°）。投影数量为 |a|cos θ = (a · b) / |b|（b ≠ 0）；a ⊥ b ⇔ a · b = 0；a ∥ b ⇔ x₁y₂ − x₂y₁ = 0。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">坐标法求数量积、求模（|a| = √(x² + y²)）、求夹角余弦、投影向量与投影数量、共线与垂直的坐标判定、平行四边形法则与三角形法则。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">数量积是标量不是向量；夹角公式分母不能漏写 |a||b|；投影有正负，等于 (a · b)/|b|；共线包括同向与反向，零向量与任意向量共线且夹角不定义；垂直判据是数量积为零。</p></div>
     </div>
-    <div class="math-terms" aria-label="向量术语"><span><b>平面向量</b> plane vector</span><span><b>数量积</b> dot product</span><span><b>夹角</b> angle between vectors</span><span><b>投影</b> projection</span><span><b>共线</b> collinear</span><span><b>垂直</b> perpendicular</span></div>
+    <div class="math-terms" aria-label="向量术语"><span><b>平面向量</b> plane vector</span><span><b>数量积</b> dot product</span><span><b>夹角</b> angle between vectors</span><span><b>投影</b> projection</span><span><b>共线</b> collinear</span><span><b>垂直</b> perpendicular</span></div></div></details>
   </div>
 
   <div id="math-ellipse" class="math-module">
@@ -249,12 +328,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">平面内到两定点 F₁、F₂ 的距离之和等于常数 2a（2a &gt; |F₁F₂| = 2c）的点的轨迹是椭圆。焦点在 x 轴上时标准方程为 x²/a² + y²/b² = 1（a &gt; b &gt; 0），其中 b² = a² − c²，离心率 e = c/a ∈ [0, 1)。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">椭圆定义与焦点三角形、标准方程求解、a、b、c 关系、离心率范围与几何意义、动点距离和恒为 2a、参数方程 (a cos φ, b sin φ) 的几何对应。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">椭圆定义中要求 2a &gt; 2c；焦点在哪个轴上决定分母大小（a² 在对应变量下）；e = c/a 不是 c/b；c = 0 时椭圆退化为圆，e = 0；不要与双曲线 ||PF₁| − |PF₂|| = 2a 混淆。</p></div>
     </div>
-    <div class="math-terms" aria-label="椭圆术语"><span><b>椭圆</b> ellipse</span><span><b>焦点</b> focus</span><span><b>焦距</b> focal distance</span><span><b>离心率</b> eccentricity</span><span><b>长轴</b> major axis</span><span><b>短轴</b> minor axis</span></div>
+    <div class="math-terms" aria-label="椭圆术语"><span><b>椭圆</b> ellipse</span><span><b>焦点</b> focus</span><span><b>焦距</b> focal distance</span><span><b>离心率</b> eccentricity</span><span><b>长轴</b> major axis</span><span><b>短轴</b> minor axis</span></div></div></details>
   </div>
 
   <div id="math-seq" class="math-module">
@@ -300,12 +379,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">数列是定义域为正整数集（或其有限子集）的函数 aₙ = f(n)，图像是一列孤立的点。等差数列：aₙ = a₁ + (n − 1)d，Sₙ = n(a₁ + aₙ)/2 = na₁ + n(n − 1)d/2；等比数列：aₙ = a₁qⁿ⁻¹，q ≠ 1 时 Sₙ = a₁(1 − qⁿ)/(1 − q)，q = 1 时 Sₙ = na₁。等差中项 2A = a + b，等比中项 G² = ab（ab &gt; 0）。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">通项公式与前 n 项和公式、基本量 a₁、d（或 q）、n 的“知三求二”、等差 / 等比数列的判定与证明、累加法与累乘法、错位相减 / 裂项相消 / 分组求和、Sₙ 的最值与单调性、等比求和必须讨论 q = 1。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">等比数列中 q ≠ 0，求和公式使用前必须先讨论 q = 1；通项 aₙ 是关于 n 的指数型表达式，不要与幂函数混淆；等比中项要求 ab &gt; 0 且同号，有两个值；n 只能取正整数，数列图像不是连续曲线；d = 0 或 q = 1 时为常数列，单调性判断要单独说明。</p></div>
     </div>
-    <div class="math-terms" aria-label="数列术语"><span><b>等差数列</b> arithmetic sequence</span><span><b>等比数列</b> geometric sequence</span><span><b>通项公式</b> general term</span><span><b>前 n 项和</b> sum of first n terms</span><span><b>公差</b> common difference</span><span><b>公比</b> common ratio</span></div>
+    <div class="math-terms" aria-label="数列术语"><span><b>等差数列</b> arithmetic sequence</span><span><b>等比数列</b> geometric sequence</span><span><b>通项公式</b> general term</span><span><b>前 n 项和</b> sum of first n terms</span><span><b>公差</b> common difference</span><span><b>公比</b> common ratio</span></div></div></details>
   </div>
 
   <div id="math-deriv" class="math-module">
@@ -348,12 +427,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">导数 f′(x₀) = lim(Δx→0) [f(x₀ + Δx) − f(x₀)] / Δx，几何意义是曲线 y = f(x) 在点 (x₀, f(x₀)) 处切线的斜率；切线方程为 y − f(x₀) = f′(x₀)(x − x₀)。多项式求导用 (xⁿ)′ = nxⁿ⁻¹：f(x) = ax³ + bx² + cx 时 f′(x) = 3ax² + 2bx + c。在区间内 f′(x) &gt; 0 则单调递增，f′(x) &lt; 0 则单调递减。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">导数的几何意义与切线方程（含“过某点”与“在某点处”的区别）、利用导数求单调区间、极大值 / 极小值与闭区间最值、含参分类讨论、三次函数图像与导函数图像的对应关系、f′(x) = 0 的根与极值可疑点的检验。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">f′(x₀) = 0 只是极值可疑点，必须检验 f′ 在 x₀ 两侧是否变号（如 f(x) = x³ 在 x = 0 处无极值）；单调区间之间用“和”或逗号分隔，不要写成并集 ∪；切线方程不要漏掉 y − f(x₀) 而直接把 x₀ 代入；导函数图像看正负与零点，原函数图像看升降与极值，两者不要混读。</p></div>
     </div>
-    <div class="math-terms" aria-label="导数术语"><span><b>导数</b> derivative</span><span><b>导函数</b> derivative function</span><span><b>切线</b> tangent line</span><span><b>单调区间</b> monotonic interval</span><span><b>极大值</b> local maximum</span><span><b>极小值</b> local minimum</span></div>
+    <div class="math-terms" aria-label="导数术语"><span><b>导数</b> derivative</span><span><b>导函数</b> derivative function</span><span><b>切线</b> tangent line</span><span><b>单调区间</b> monotonic interval</span><span><b>极大值</b> local maximum</span><span><b>极小值</b> local minimum</span></div></div></details>
   </div>
 
   <div id="math-prob" class="math-module">
@@ -395,12 +474,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">n 次独立重复试验（伯努利试验）中，每次成功的概率均为 p，成功次数 X 服从二项分布 X ~ B(n, p)。分布列 P(X = k) = C(n, k) p^k (1 − p)^(n − k)，k = 0, 1, …, n，且所有概率之和为 1；数学期望 E(X) = np，方差 D(X) = np(1 − p)，标准差 σ = √(np(1 − p))。最可能取值由 (n + 1)p 的整数位置判定：若 (n + 1)p 不是整数，取它的整数部分；若 (n + 1)p 是整数，则有两个相邻峰值。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">二项分布的判定（独立、重复、每次概率不变）、求指定概率与完整分布列、数学期望与方差、最可能取值、“至少 / 至多”概率求和、二项分布与超几何分布的辨析（有放回与不放回）、与频率分布直方图、正态分布及统计案例的综合应用。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">独立重复试验（有放回）才是二项分布，不放回抽取对应超几何分布；p 是单次试验的成功概率，不是总体中目标元素的比例；C(n, k) 与 C(n, n − k) 相等，计算时取较小的一侧；k 的取值只能是 0 到 n 的整数；E(X) = np，D(X) = np(1 − p)，不要把期望与方差公式混用；求“至少”“至多”时用分布列求和或对立事件，不要漏项。</p></div>
     </div>
-    <div class="math-terms" aria-label="概率术语"><span><b>伯努利试验</b> Bernoulli trial</span><span><b>二项分布</b> binomial distribution</span><span><b>分布列</b> probability distribution</span><span><b>数学期望</b> expectation</span><span><b>方差</b> variance</span><span><b>组合数</b> binomial coefficient</span></div>
+    <div class="math-terms" aria-label="概率术语"><span><b>伯努利试验</b> Bernoulli trial</span><span><b>二项分布</b> binomial distribution</span><span><b>分布列</b> probability distribution</span><span><b>数学期望</b> expectation</span><span><b>方差</b> variance</span><span><b>组合数</b> binomial coefficient</span></div></div></details>
   </div>
 
   <div id="math-solid" class="math-module">
@@ -443,12 +522,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">空间几何体的直观图常用斜二测画法或正交投影。2.5D 投影把空间点 (x, y, z) 先绕竖直轴旋转 θ，再按俯仰角 φ 投影到屏幕平面：平行线仍平行、平行线段长度比不变，因此能在平面画布上低成本呈现立体关系。正方体 ABCD–A₁B₁C₁D₁ 中，AC₁ 为体对角线，AC 为 AC₁ 在底面 ABCD 上的射影，CC₁ ⊥ 底面，所以 ∠C₁AC 是 AC₁ 与底面所成的线面角：sin θ = CC₁ / AC₁ = a / (√3 a) = 1/√3，tan θ = CC₁ / AC = 1/√2，θ ≈ 35.26°；V = a³，S = 6a²，体对角线长为 √3 a，面对角线长为 √2 a。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">直观图与斜二测画法、空间中线面平行与垂直的判定、线面角与二面角的几何找法、正方体 / 长方体的面对角线与体对角线、体积与表面积、外接球与内切球（体对角线等于外接球直径 2R）、空间向量坐标法求空间角与距离。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">线面角是斜线与它在平面内射影的夹角，不是斜线与平面内任意直线的夹角；AC₁ 在底面的射影是 AC 而不是 AB；斜二测画法中平行于 y 轴的线段长度折半，且直观图与原图的面积比不是 1:1；2.5D 投影用于观察空间关系，真实角度与长度以公式和坐标计算为准；体积是 a³，不要与表面积 6a² 或 3a² 混淆。</p></div>
     </div>
-    <div class="math-terms" aria-label="立体几何术语"><span><b>空间直角坐标系</b> rectangular coordinate system in space</span><span><b>斜二测画法</b> oblique axonometric drawing</span><span><b>体对角线</b> space diagonal</span><span><b>线面角</b> angle between line and plane</span><span><b>射影</b> projection</span><span><b>体积</b> volume</span></div>
+    <div class="math-terms" aria-label="立体几何术语"><span><b>空间直角坐标系</b> rectangular coordinate system in space</span><span><b>斜二测画法</b> oblique axonometric drawing</span><span><b>体对角线</b> space diagonal</span><span><b>线面角</b> angle between line and plane</span><span><b>射影</b> projection</span><span><b>体积</b> volume</span></div></div></details>
   </div>
 
   <div id="math-stats" class="math-module">
@@ -496,12 +575,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">频率分布直方图把样本数据按组距 d 分组，横轴为数据区间，纵轴为频率 / 组距，小矩形面积 = 组距 × 频率/组距 = 频率，所有小矩形面积之和为 1。样本均值 x̄ = (1/n)Σxᵢ，样本方差 s² = (1/n)Σ(xᵢ − x̄)²，标准差 s = √s²；直方图估计均值用 Σ(组中值 × 频率)，估计众数取最高矩形底边中点。第 p 百分位数：计算 n × p%，若为整数 k，取第 k 项与第 k + 1 项的平均数；若为非整数，取第 ⌈n × p%⌉ 项；中位数即 P₅₀。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">频率分布直方图的纵轴含义与面积计算、求某组频数 / 频率、补全直方图、由直方图估计众数 / 中位数 / 平均数、百分位数的计算、样本均值与方差 / 标准差、用样本估计总体、分层抽样与统计图表阅读、与二项分布和概率的综合题。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">直方图纵轴是频率 / 组距，不是频率；求频率必须用面积（组距 × 高），各矩形面积之和为 1；中位数是左右面积各为 0.5 的分界线，不是最高矩形的底边中点；百分位数要先判断 n × p% 是否为整数，整数取两项平均、非整数取下一项，不能一律四舍五入；高中样本方差分母是 n，不是 n − 1；标准差与原始数据同单位，方差是平方单位。</p></div>
     </div>
-    <div class="math-terms" aria-label="统计术语"><span><b>频率分布直方图</b> frequency distribution histogram</span><span><b>组距</b> class width</span><span><b>频率</b> relative frequency</span><span><b>百分位数</b> percentile</span><span><b>样本均值</b> sample mean</span><span><b>标准差</b> standard deviation</span></div>
+    <div class="math-terms" aria-label="统计术语"><span><b>频率分布直方图</b> frequency distribution histogram</span><span><b>组距</b> class width</span><span><b>频率</b> relative frequency</span><span><b>百分位数</b> percentile</span><span><b>样本均值</b> sample mean</span><span><b>标准差</b> standard deviation</span></div></div></details>
   </div>
 
   <div id="math-hyper" class="math-module">
@@ -544,12 +623,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">平面内到两定点 F₁(−c, 0)、F₂(c, 0) 的距离之差的绝对值等于常数 2a（0 &lt; 2a &lt; 2c）的点的轨迹是双曲线。焦点在 x 轴上的标准方程为 x²/a² − y²/b² = 1，其中 c² = a² + b²，实轴长 2a、虚轴长 2b、焦距 2c；离心率 e = c/a &gt; 1，e 越大开口越开阔；渐近线为 y = ±(b/a)x，可以由特征矩形 x = ±a、y = ±b 的对角线得到；等轴双曲线 a = b，e = √2，渐近线互相垂直。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">双曲线定义与 ||PF₁| − |PF₂|| = 2a 的应用（焦点三角形周长与差）、由标准方程求 a / b / c / e / 渐近线、由离心率或渐近线求方程、焦点到渐近线的距离等于 b、等轴双曲线、焦点在 y 轴时的标准方程 x² 与 y² 项互换、双曲线与椭圆的定义和 a / b / c 关系辨析、直线与双曲线的位置关系。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">双曲线定义中是距离之差的绝对值，且常数 2a 必须小于 2c；标准方程中 a² = c² − b²，而椭圆中是 a² = b² + c²，两者不要混淆；渐近线方程是 y = ±(b/a)x，不是 ±(a/b)x；焦点在 y 轴的双曲线方程为 y²/a² − x²/b² = 1，渐近线变为 y = ±(a/b)x；离心率 e &gt; 1，椭圆离心率 0 &lt; e &lt; 1；焦点到渐近线的距离为 b，不是 c。</p></div>
     </div>
-    <div class="math-terms" aria-label="双曲线术语"><span><b>双曲线</b> hyperbola</span><span><b>实轴</b> real axis</span><span><b>虚轴</b> imaginary axis</span><span><b>焦点</b> focus</span><span><b>渐近线</b> asymptote</span><span><b>离心率</b> eccentricity</span></div>
+    <div class="math-terms" aria-label="双曲线术语"><span><b>双曲线</b> hyperbola</span><span><b>实轴</b> real axis</span><span><b>虚轴</b> imaginary axis</span><span><b>焦点</b> focus</span><span><b>渐近线</b> asymptote</span><span><b>离心率</b> eccentricity</span></div></div></details>
   </div>
 
   <div id="math-parabola" class="math-module">
@@ -591,12 +670,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">平面内到定点 F 与定直线 l（F ∉ l）距离相等的点的轨迹叫抛物线；定点 F 为焦点，定直线 l 为准线，焦点到准线的距离 p 叫焦准距（p &gt; 0）。焦点在 x 轴正半轴时，标准方程为 y² = 2px，焦点 F(p/2, 0)，准线 x = −p/2；对抛物线上任意一点 P(x₀, y₀)，设 H 为 P 在准线上的射影，则 |PF| = |PH| = x₀ + p/2。过焦点垂直于对称轴的弦叫通径，长为 2p，是所有焦点弦中最短的；其余三种标准形式为 y² = −2px、x² = 2py、x² = −2py。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">抛物线定义与 |PF| = |PH| 的距离转化、由标准方程求焦点 / 准线 / 焦准距 p、由焦点或准线求标准方程、开口向右时的焦半径公式 |PF| = x₀ + p/2、通径长 2p、焦点弦长与中点坐标、利用定义把到焦点的距离转化为到准线的距离求最值、抛物线与二次函数图像关系、直线与抛物线联立（判别式与韦达定理）、抛物线在实际建模中的应用。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">标准方程 y² = 2px（p &gt; 0）中一次项系数是 2p 而不是 p；焦点是 (p/2, 0) 不是 (p, 0)，准线是 x = −p/2 不是 x = −p；焦半径 |PF| = x₀ + p/2 只适用于开口向右的情形，其余方向随标准方程改变；抛物线只有一个焦点、一条准线、一条对称轴，没有中心；通径长是 2p 不是 p；用定义求最值时注意准线的位置及距离恒等关系；不要把 y² = 2px 与二次函数 y = ax² 混为一谈。</p></div>
     </div>
-    <div class="math-terms" aria-label="抛物线术语"><span><b>抛物线</b> parabola</span><span><b>焦点</b> focus</span><span><b>准线</b> directrix</span><span><b>焦半径</b> focal radius</span><span><b>通径</b> latus rectum</span><span><b>对称轴</b> axis of symmetry</span></div>
+    <div class="math-terms" aria-label="抛物线术语"><span><b>抛物线</b> parabola</span><span><b>焦点</b> focus</span><span><b>准线</b> directrix</span><span><b>焦半径</b> focal radius</span><span><b>通径</b> latus rectum</span><span><b>对称轴</b> axis of symmetry</span></div></div></details>
   </div>
 
   <div id="math-normal" class="math-module">
@@ -640,12 +719,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">若随机变量 X 的概率密度函数为 f(x) = 1/(σ√(2π)) · e^{−(x−μ)²/(2σ²)}（x ∈ R），则称 X 服从正态分布，记作 X ~ N(μ, σ²)，其中 μ 是均值（期望），σ 是标准差（σ &gt; 0），方差 D(X) = σ²。正态曲线关于直线 x = μ 对称，在 x = μ 处取得最大值 1/(σ√(2π))，曲线与 x 轴之间的总面积恒为 1；μ 决定曲线的位置（左右平移），σ 决定曲线的形状（σ 越大越扁平分散，σ 越小越瘦高集中）。3σ 原则：P(μ−σ &lt; X &lt; μ+σ) ≈ 0.6827，P(μ−2σ &lt; X &lt; μ+2σ) ≈ 0.9545，P(μ−3σ &lt; X &lt; μ+3σ) ≈ 0.9973；标准化 Z = (X − μ)/σ ~ N(0, 1)。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">正态曲线的对称性（关于 x = μ 对称的两区间概率相等）、利用对称性求 P(X &lt; a) 或 P(X &gt; a)、3σ 原则下的区间概率计算、由 μ 与 σ 写出 N(μ, σ²) 并求 E(X) = μ 与 D(X) = σ²、比较不同 σ 对应的曲线形态、标准正态分布 N(0, 1) 与标准化、正态分布在实际问题（测量误差、成绩、身高、产品质量）中的概率估计、正态密度曲线与 x 轴围成面积为 1。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">σ 是标准差，方差是 σ²，写 N(μ, σ²) 时不要把 σ² 写成 σ；3σ 原则给出的是区间概率而不是某一点的概率，连续型随机变量 P(X = a) = 0；μ 改变只使曲线左右平移，不改变形状，σ 改变才会改变曲线的胖瘦与峰值；对称轴是 x = μ，不一定与 y 轴重合；曲线与 x 轴无限接近但永不相交，总面积恒为 1；求某区间概率时先利用对称性把区间化到关于 μ 对称或已知的 3σ 区间。</p></div>
     </div>
-    <div class="math-terms" aria-label="正态分布术语"><span><b>正态分布</b> normal distribution</span><span><b>正态曲线</b> normal curve</span><span><b>均值</b> mean</span><span><b>标准差</b> standard deviation</span><span><b>3σ 原则</b> three-sigma rule</span><span><b>标准正态分布</b> standard normal distribution</span></div>
+    <div class="math-terms" aria-label="正态分布术语"><span><b>正态分布</b> normal distribution</span><span><b>正态曲线</b> normal curve</span><span><b>均值</b> mean</span><span><b>标准差</b> standard deviation</span><span><b>3σ 原则</b> three-sigma rule</span><span><b>标准正态分布</b> standard normal distribution</span></div></div></details>
   </div>
 
   <div id="math-regression" class="math-module">
@@ -692,12 +771,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">线性回归用最小二乘法估计回归直线 ŷ = bx + a，使残差平方和 Q = Σ(yᵢ − ŷᵢ)² 最小。对 n 组样本 (xᵢ, yᵢ)，记样本中心为 (x̄, ȳ)，则斜率 b = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)²，截距 a = ȳ − b x̄，回归直线必过样本中心 (x̄, ȳ)。相关系数 r = Σ(xᵢ − x̄)(yᵢ − ȳ) / √[Σ(xᵢ − x̄)² · Σ(yᵢ − ȳ)²]，满足 |r| ≤ 1；r &gt; 0 为正相关，r &lt; 0 为负相关，|r| 越接近 1 线性相关程度越强。决定系数 R² = r²，表示回归直线能解释的 y 的变异比例，R² 越接近 1 拟合效果越好；残差 eᵢ = yᵢ − ŷᵢ 是观测值与回归直线预测值之差。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">由样本数据求 x̄、ȳ 与回归方程；利用回归直线过样本中心求参数或预测值；给定 x 求 ŷ 并解释实际意义；相关系数 r 的符号、绝对值大小与相关强弱判断；残差与残差平方和的计算及残差图分析；决定系数 R² 的含义与不同模型拟合效果比较；将非线性关系通过换元转化为线性回归；根据散点图选择合适模型；结合独立性检验辨析“相关关系”与“因果关系”。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">回归方程表示的是预测值，应写作 ŷ = bx + a 而不是 y = bx + a；斜率 b 与相关系数 r 的公式不同，b 带单位、r 无量纲；r 的符号与 b 的符号一致，且 −1 ≤ r ≤ 1；回归直线必过样本中心 (x̄, ȳ)，但不一定经过每一个样本点；最小二乘是使残差平方和最小，不是使残差绝对值之和最小；R² = r² 只适用于一元线性回归；回归预测应在样本范围内合理使用，相关关系不能直接推出因果关系。</p></div>
     </div>
-    <div class="math-terms" aria-label="线性回归术语"><span><b>线性回归</b> linear regression</span><span><b>最小二乘法</b> least squares method</span><span><b>样本中心</b> sample centroid</span><span><b>残差</b> residual</span><span><b>相关系数</b> correlation coefficient</span><span><b>决定系数</b> coefficient of determination</span></div>
+    <div class="math-terms" aria-label="线性回归术语"><span><b>线性回归</b> linear regression</span><span><b>最小二乘法</b> least squares method</span><span><b>样本中心</b> sample centroid</span><span><b>残差</b> residual</span><span><b>相关系数</b> correlation coefficient</span><span><b>决定系数</b> coefficient of determination</span></div></div></details>
   </div>
 
   <div id="math-indep" class="math-module">
@@ -742,12 +821,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">2×2 列联表把两个分类变量的频数按行、列交叉列出：a、b 为组 A 中类别 1、类别 2 的频数，c、d 为组 B 中类别 1、类别 2 的频数，n = a + b + c + d。独立性检验的原假设 H₀ 为两个分类变量相互独立，检验统计量 χ² = n(ad − bc)² / [(a+b)(c+d)(a+c)(b+d)]，自由度 df = (2−1)(2−1) = 1。某格的期望频数 E = （该行合计 × 该列合计）/ n；χ² 刻画观测频数与期望频数的偏离程度，χ² 越大，拒绝 H₀ 的证据越强。常用临界值：χ²₀.₀₅ = 3.841，χ²₀.₀₁ = 6.635，χ²₀.₀₀₁ = 10.828；当 χ² &gt; 临界值时，在相应显著性水平 α 下认为两个分类变量有关联。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">补全 2×2 列联表并求合计；用公式计算 χ² 统计量并与 3.841、6.635、10.828 比较；根据 χ² 值作出“在 α = 0.05 / 0.01 水平认为有关联”的规范表述；由 χ² 临界值反推频数或参数范围；由样本频率估计总体概率；等高堆积条形图判断关联性；独立性检验与反证法的区别；区分“有关联”与“因果关系”；结合线性回归判断两个变量间是函数关系、相关关系还是独立性检验问题。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">χ² 公式分子是 n(ad − bc)²，分母是四个边际和 (a+b)(c+d)(a+c)(b+d)，不要漏乘 n 或写错分母；注意 a、b、c、d 的位置与行、列对应关系不要串格；自由基为 (2−1)(2−1) = 1，对应临界值 3.841 / 6.635 / 10.828；比较方向是 χ² 大于临界值时拒绝 H₀；χ² ≤ 3.841 只能说没有充分证据认为有关联，不能说两个变量相互独立，更不能说证明二者毫无关系；认为有关联也不等于存在因果关系；频数必须是实际计数，不能把百分比或频率代入公式。</p></div>
     </div>
-    <div class="math-terms" aria-label="独立性检验术语"><span><b>列联表</b> contingency table</span><span><b>独立性检验</b> independence test</span><span><b>卡方统计量</b> chi-square statistic</span><span><b>期望频数</b> expected frequency</span><span><b>临界值</b> critical value</span><span><b>显著性水平</b> significance level</span></div>
+    <div class="math-terms" aria-label="独立性检验术语"><span><b>列联表</b> contingency table</span><span><b>独立性检验</b> independence test</span><span><b>卡方统计量</b> chi-square statistic</span><span><b>期望频数</b> expected frequency</span><span><b>临界值</b> critical value</span><span><b>显著性水平</b> significance level</span></div></div></details>
   </div>
 
   <div id="math-triangle" class="math-module">
@@ -791,12 +870,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">在 △ABC 中，角 A、B、C 的对边分别为 a、b、c，外接圆半径为 R，内角和 A + B + C = π。余弦定理：a² = b² + c² − 2bc cos A，b² = c² + a² − 2ca cos B，c² = a² + b² − 2ab cos C；变形得 cos C = (a² + b² − c²)/(2ab)。正弦定理：a / sin A = b / sin B = c / sin C = 2R。三角形面积 S = ½ab sin C = ½bc sin A = ½ac sin B；结合余弦定理可得推论 cos C = (a² + b² − c²)/(2ab)，进而判断角 C 为锐角、直角或钝角。已知两边及其夹角（SAS）时，先用余弦定理求第三边，再用正弦定理求较小边所对的锐角，最后由内角和求第三个角。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">已知两边及其夹角解三角形（余弦定理求第三边）；已知三边解三角形并判断三角形类型；已知两角及一边解三角形（正弦定理）；已知两边及其中一边的对角（SSA）讨论解的个数；边角互化（正弦定理化边为角或化角为边、余弦定理与余弦变形）；判断三角形形状（等腰、直角、钝角、锐角）；求三角形面积、外接圆半径 R 与内切圆半径 r；实际测量中距离、高度、角度问题的建模；解三角形与平面向量数量积、三角恒等变换综合。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">已知两边及其中一边的对角（SSA）时，三角形可能有一解、两解或无解，不能想当然只取一个；用正弦定理求角时，正弦值相等对应锐角或钝角两个可能，必须结合“大边对大角”与内角和判断；余弦定理中夹角是两边所夹的角，不要漏掉系数 2 或写错边；判断三角形类型要看最大角；外接圆半径 R = c / (2 sin C) 而不是 c / sin C；面积公式中的角必须是两边的夹角；角度制与弧度制要统一；三边必须满足两边之和大于第三边。</p></div>
     </div>
-    <div class="math-terms" aria-label="解三角形术语"><span><b>解三角形</b> solving triangles</span><span><b>余弦定理</b> law of cosines</span><span><b>正弦定理</b> law of sines</span><span><b>外接圆半径</b> circumradius</span><span><b>夹角</b> included angle</span><span><b>三角形面积</b> triangle area</span></div>
+    <div class="math-terms" aria-label="解三角形术语"><span><b>解三角形</b> solving triangles</span><span><b>余弦定理</b> law of cosines</span><span><b>正弦定理</b> law of sines</span><span><b>外接圆半径</b> circumradius</span><span><b>夹角</b> included angle</span><span><b>三角形面积</b> triangle area</span></div></div></details>
   </div>
 
   <div id="math-binomial" class="math-module">
@@ -841,12 +920,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">二项式定理：(a + b)ⁿ = C(n, 0) aⁿ + C(n, 1) aⁿ⁻¹b + … + C(n, k) aⁿ⁻ᵏ bᵏ + … + C(n, n) bⁿ，其中组合数 C(n, k) = n! / (k! (n − k)!)（k = 0, 1, …, n）。展开式共有 n + 1 项，第 k + 1 项的通项公式为 Tₖ₊₁ = C(n, k) aⁿ⁻ᵏ bᵏ，这里的 C(n, k) 称为二项式系数。二项式系数具有对称性 C(n, k) = C(n, n − k)，整行系数和 C(n, 0) + C(n, 1) + … + C(n, n) = 2ⁿ；杨辉三角（帕斯卡三角）第 n 行依次为 C(n, 0), C(n, 1), …, C(n, n)，每个数等于其上方两数之和。n 为偶数时中间一项 C(n, n/2) 最大，n 为奇数时中间两项 C(n, (n−1)/2) = C(n, (n+1)/2) 最大。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">求展开式中指定项（常数项、含某字母指定次数的项、有理项）；用通项公式求参数或指数；求展开式各项系数和（赋值法：令 a = b = 1 得 2ⁿ；令 a = 1、b = −1 得奇偶项系数差）；区分二项式系数与项的系数；求二项式系数最大项与系数最大项；利用对称性 C(n, k) = C(n, n − k) 简化计算；杨辉三角的递推规律与组合数恒等式；二项式定理证明整除、求余数与近似计算；二项式定理与计数原理、概率综合。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">通项 Tₖ₊₁ = C(n, k) aⁿ⁻ᵏ bᵏ 中下标是 k + 1 而不是 k，不要写成第 k 项；第 n 行共 n + 1 项而不是 n 项；二项式系数是组合数 C(n, k)，恒为正，而“项的系数”还包含字母前面的数字符号或参数；求各项系数和用赋值法令 a = b = 1，不是直接相加二项式系数；展开式中 a 的指数为 n − k、b 的指数为 k，两者之和恒为 n；n 为奇数时最大二项式系数有两项，不要漏掉对称项；注意组合数 C(n, k) 与排列数 A(n, k) 的区别；通项公式用于 (a + b)ⁿ，带负号或系数时要先化成标准形式再定符号。</p></div>
     </div>
-    <div class="math-terms" aria-label="二项式定理术语"><span><b>二项式定理</b> binomial theorem</span><span><b>二项展开式</b> binomial expansion</span><span><b>二项式系数</b> binomial coefficient</span><span><b>通项</b> general term</span><span><b>组合数</b> combination</span><span><b>杨辉三角</b> Pascal's triangle</span></div>
+    <div class="math-terms" aria-label="二项式定理术语"><span><b>二项式定理</b> binomial theorem</span><span><b>二项展开式</b> binomial expansion</span><span><b>二项式系数</b> binomial coefficient</span><span><b>通项</b> general term</span><span><b>组合数</b> combination</span><span><b>杨辉三角</b> Pascal's triangle</span></div></div></details>
   </div>
 
   <div id="math-perm" class="math-module">
@@ -894,12 +973,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">分类加法计数原理与分步乘法计数原理是计数问题的基础。排列：从 n 个不同元素中取出 m（m ≤ n）个元素，按照一定的顺序排成一列，叫做从 n 个不同元素中取出 m 个元素的一个排列，所有不同排列的个数记作 A(n, m) = n(n − 1)(n − 2)…(n − m + 1) = n! / (n − m)!；n 个元素的全排列 A(n, n) = n!。组合：从 n 个不同元素中取出 m（m ≤ n）个元素并成一组，叫做从 n 个不同元素中取出 m 个元素的一个组合，所有不同组合的个数记作 C(n, m) = A(n, m) / m! = n! / [m!(n − m)!]。排列与组合的联系：先选元素再排序，A(n, m) = C(n, m)·m!；组合数对称性 C(n, m) = C(n, n − m)，常用性质 C(n, 0) = C(n, n) = 1。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">区分排列与组合（是否与顺序有关）；用排列数、组合数公式直接计算；相邻问题捆绑法、不相邻问题插空法、定序问题倍缩法、分组分配问题；特殊元素或特殊位置优先安排；至多 / 至少问题用直接法或间接法；数字组数问题（含 0 的限制、重复数字）；涂色问题与圆排列；二项式定理中的组合数应用；排列组合与古典概型、分布列综合。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">判断是否与顺序有关是分排列组合的第一步；A(n, m) 只乘 m 个连续递减因子的乘积，不要多乘或少乘；C(n, m) 的分母是 m!(n − m)!，不要漏掉 (n − m)!；A(n, m) = C(n, m)·m! 中 m! 是已选 m 个元素的排序方式数；0! = 1，不要误写成 0；解含限制条件的计数题时注意“重复计数”和“遗漏”；分组分配中平均分组要除以组数的阶乘；间接法中“至少一个”的反面是“一个都没有”。</p></div>
     </div>
-    <div class="math-terms" aria-label="排列与组合术语"><span><b>排列</b> permutation</span><span><b>排列数</b> number of permutations</span><span><b>组合</b> combination</span><span><b>组合数</b> number of combinations</span><span><b>阶乘</b> factorial</span><span><b>计数原理</b> counting principle</span></div>
+    <div class="math-terms" aria-label="排列与组合术语"><span><b>排列</b> permutation</span><span><b>排列数</b> number of permutations</span><span><b>组合</b> combination</span><span><b>组合数</b> number of combinations</span><span><b>阶乘</b> factorial</span><span><b>计数原理</b> counting principle</span></div></div></details>
   </div>
 
   <div id="math-hypergeo" class="math-module">
@@ -945,12 +1024,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">一般地，假设一批产品共有 N 件，其中有 M 件次品，从这批产品中随机抽取 n 件（不放回），用 X 表示抽取的 n 件产品中的次品数，则 X 的分布列为 P(X = k) = C(M, k) C(N − M, n − k) / C(N, n)，k = m, m + 1, …, r，其中 m = max(0, n − (N − M))，r = min(n, M)，且 m ≤ k ≤ r；称随机变量 X 服从超几何分布，记作 X ~ H(N, M, n)。其期望 E(X) = n · M / N（即 n · p，p = M/N），方差 D(X) = n · p(1 − p) · (N − n)/(N − 1)。有限总体不放回抽样时，各次抽取不独立，概率由组合数按分步乘法计数原理与古典概型求得。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">识别不放回抽样模型并写出分布列；利用组合数计算 P(X = k) 与分布列概率和；求超几何分布的期望、方差与标准差；求最可能取值（概率最大项）；产品抽检次品数、摸球（红球白球）、男女生代表、选课分组等实际模型；与二项分布对比（有放回 vs 不放回、独立重复试验 vs 有限总体不放回）；当 N 较大时用二项分布近似；超几何分布的期望公式 E(X) = n·M/N 的推导与直接应用。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">超几何分布是不放回抽样，各次抽取不独立，不能用二项分布公式直接算 P(X = k)；k 的取值范围要同时满足 0 ≤ k ≤ n、k ≤ M 且 n − k ≤ N − M，即 max(0, n − (N − M)) ≤ k ≤ min(n, M)；组合数 C(M, k) 中 k 必须不超过 M，C(N − M, n − k) 中 n − k 不能超过 N − M；分母是 C(N, n) 而不是 C(N, M) 或 Nⁿ；方差中的系数是 (N − n)/(N − 1)，不要漏掉有限总体修正；区分“任取 n 个”与“逐次抽取”的表述，不放回时二者等价。</p></div>
     </div>
-    <div class="math-terms" aria-label="超几何分布术语"><span><b>超几何分布</b> hypergeometric distribution</span><span><b>不放回抽样</b> sampling without replacement</span><span><b>目标元素</b> target items</span><span><b>分布列</b> probability distribution</span><span><b>期望</b> expectation</span><span><b>方差</b> variance</span></div>
+    <div class="math-terms" aria-label="超几何分布术语"><span><b>超几何分布</b> hypergeometric distribution</span><span><b>不放回抽样</b> sampling without replacement</span><span><b>目标元素</b> target items</span><span><b>分布列</b> probability distribution</span><span><b>期望</b> expectation</span><span><b>方差</b> variance</span></div></div></details>
   </div>
 
   <div id="math-condprob" class="math-module">
@@ -999,12 +1078,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">条件概率：一般地，设 A、B 为两个随机事件，且 P(A) &gt; 0，称 P(B|A) = P(A∩B) / P(A) 为在事件 A 发生的条件下事件 B 发生的条件概率。乘法公式：P(A∩B) = P(A)·P(B|A) = P(B)·P(A|B)。事件独立性：若 P(A∩B) = P(A)·P(B)，则称事件 A 与事件 B 相互独立，此时 P(B|A) = P(B)、P(A|B) = P(A)。并事件概率：P(A∪B) = P(A) + P(B) − P(A∩B)。互斥事件满足 P(A∩B) = 0，不能同时发生，与“一个事件发生不影响另一个事件发生”的独立性含义不同。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">由 P(A∩B) 与 P(A) 求条件概率；由条件概率反求交事件概率或利用乘法公式求积事件概率；判断两个事件是否相互独立（定义法 P(AB)=P(A)P(B)、条件概率法 P(B|A)=P(B)）；互斥事件与独立事件的辨析；古典概型下缩减样本空间求条件概率；摸球、抽检、比赛胜负、遗传或电路开关等实际情境；独立事件同时发生的概率与至少发生一个的概率；与全概率公式、贝叶斯公式及二项分布综合。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">P(B|A) 与 P(A|B) 一般不相等，条件事件不同；P(B|A) 的样本空间缩减为 A，分母是 P(A) 而不是 P(B) 或 1；P(A∩B) 的取值范围受 P(A)、P(B) 约束，不要取超出上下界的值；独立事件满足 P(AB)=P(A)P(B)，互斥事件满足 P(AB)=0，两者不能混淆；独立事件可以同时发生，互斥事件不能同时发生；只有当 P(A)&gt;0 时 P(B|A) 才有定义；不要把“互斥”误判为“独立”，也不要在 P(AB)≠P(A)P(B) 时套用 P(AB)=P(A)P(B)。</p></div>
     </div>
-    <div class="math-terms" aria-label="条件概率术语"><span><b>条件概率</b> conditional probability</span><span><b>交事件</b> intersection of events</span><span><b>并事件</b> union of events</span><span><b>相互独立</b> mutually independent</span><span><b>互斥事件</b> mutually exclusive events</span><span><b>乘法公式</b> multiplication rule</span></div>
+    <div class="math-terms" aria-label="条件概率术语"><span><b>条件概率</b> conditional probability</span><span><b>交事件</b> intersection of events</span><span><b>并事件</b> union of events</span><span><b>相互独立</b> mutually independent</span><span><b>互斥事件</b> mutually exclusive events</span><span><b>乘法公式</b> multiplication rule</span></div></div></details>
   </div>
 
   <div id="math-bayes" class="math-module">
@@ -1053,12 +1132,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">全概率公式：设 B₁, B₂, …, Bₙ 是一组两两互斥且和事件为样本空间 Ω 的事件，且 P(Bᵢ) &gt; 0，则对任意事件 A 有 P(A) = Σ P(Bᵢ)P(A|Bᵢ)。二分类情形：P(B) = P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)。贝叶斯公式：若 P(A) &gt; 0、P(B) &gt; 0，则 P(A|B) = P(B|A)P(A) / [P(B|A)P(A) + P(B|Aᶜ)P(Aᶜ)]，其中 P(A) 为先验概率，P(A|B) 为后验概率。诊断试验中 P(B|A) 为灵敏度，P(B|Aᶜ) 为假阳性率，P(A|B) 为阳性预测值；阳性似然比 LR⁺ = P(B|A) / P(B|Aᶜ)，后验优势 = 先验优势 × LR⁺。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">识别完备事件组并用全概率公式求复杂事件概率；由结果反推原因用贝叶斯公式求后验概率；产品来自不同车间 / 流水线的次品率问题；疾病筛查中的患病率、灵敏度、假阳性率与阳性预测值；摸球、抽签、敏感问题调查等两阶段随机试验；先验概率变化对后验概率的影响；树状图与 2×2 列联表的互化；似然比与优势形式的贝叶斯更新；与条件概率、独立性、二项分布、超几何分布综合。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">贝叶斯公式分母 P(B) 必须按全概率公式展开，不能漏掉 P(B|Aᶜ)P(Aᶜ) 这一支；P(A|B) 与 P(B|A) 含义不同，不能互换；先验概率 P(A) 不是后验概率 P(A|B)，筛查试验灵敏度高不代表阳性者一定患病；P(B|Aᶜ) 是假阳性率，不是特异度，特异度 = 1 − P(B|Aᶜ)；每 100 人四格人数相加必须为 100，TP 与 FP 之和为阳性人数；不要把 P(A∩B) 与 P(A|B) 混用；条件事件与结果事件要分清，画树状图时第一层写先验、第二层写条件概率。</p></div>
     </div>
-    <div class="math-terms" aria-label="全概率与贝叶斯术语"><span><b>全概率公式</b> law of total probability</span><span><b>贝叶斯公式</b> Bayes' theorem</span><span><b>先验概率</b> prior probability</span><span><b>后验概率</b> posterior probability</span><span><b>灵敏度</b> sensitivity</span><span><b>假阳性率</b> false positive rate</span></div>
+    <div class="math-terms" aria-label="全概率与贝叶斯术语"><span><b>全概率公式</b> law of total probability</span><span><b>贝叶斯公式</b> Bayes' theorem</span><span><b>先验概率</b> prior probability</span><span><b>后验概率</b> posterior probability</span><span><b>灵敏度</b> sensitivity</span><span><b>假阳性率</b> false positive rate</span></div></div></details>
   </div>
   <div id="math-explog" class="math-module">
     <div class="grid g2">
@@ -1101,12 +1180,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">指数函数 y = aˣ（a &gt; 0 且 a ≠ 1）定义域为 ℝ，值域为 (0, +∞)，图像恒过定点 (0, 1)；a &gt; 1 时在 ℝ 上单调递增，0 &lt; a &lt; 1 时在 ℝ 上单调递减。对数函数 y = log_a x（a &gt; 0 且 a ≠ 1）是指数函数的反函数，定义域为 (0, +∞)，值域为 ℝ，图像恒过定点 (1, 0)，单调性与同底指数函数一致；两图像关于直线 y = x 对称，且 log_a(aˣ) = x、a^(log_a x) = x。运算性质：a^(x+y) = aˣ·aʸ，(aˣ)ʸ = a^(xy)，log_a(MN) = log_a M + log_a N，log_a(M/N) = log_a M − log_a N，log_a Mⁿ = n·log_a M，换底公式 log_a M = ln M / ln a。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">利用单调性比较指数幂与对数值的大小；指数函数、对数函数的定点与图像变换；由图像判断底数范围（a &gt; 1 与 0 &lt; a &lt; 1 的区分）；求复合函数 y = a^{f(x)}、y = log_a f(x) 的定义域与单调区间（同增异减）；解指数方程、对数方程与不等式；反函数图像关于 y = x 对称；指数增长 / 衰减、半衰期、复利与对数增长模型；log 运算性质与换底公式化简求值；含参不等式的分类讨论；与导数、数列、概率综合。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">忽略底数条件 a &gt; 0 且 a ≠ 1（a = 1 时指数函数退化为常函数，对数函数无定义）；忽略对数函数定义域 x &gt; 0，对 x₀ ≤ 0 仍套用 log_a x₀；把 y = aˣ 与幂函数 y = xᵃ 混淆；把 a &gt; 1 时“a 越大图像越靠近 y 轴”、0 &lt; a &lt; 1 时“a 越小图像越靠近 y 轴”的规律记反；误以为 log_a(M + N) = log_a M + log_a N；求复合函数单调区间时忘记先求定义域；把“关于 y = x 对称”误套到任意两条函数图像上（仅互为反函数的图像才关于 y = x 对称）；a^x₀ 与 log_a x₀ 的自变量含义不同，不能混用。</p></div>
     </div>
-    <div class="math-terms" aria-label="指数与对数函数术语"><span><b>指数函数</b> exponential function</span><span><b>对数函数</b> logarithmic function</span><span><b>反函数</b> inverse function</span><span><b>定义域</b> domain</span><span><b>单调性</b> monotonicity</span><span><b>定点</b> fixed point</span></div>
+    <div class="math-terms" aria-label="指数与对数函数术语"><span><b>指数函数</b> exponential function</span><span><b>对数函数</b> logarithmic function</span><span><b>反函数</b> inverse function</span><span><b>定义域</b> domain</span><span><b>单调性</b> monotonicity</span><span><b>定点</b> fixed point</span></div></div></details>
   </div>
   <div id="math-complex" class="math-module">
     <div class="grid g2">
@@ -1155,12 +1234,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">复数 z = a + bi（a, b ∈ ℝ，i 为虚数单位，i² = −1），a 为实部 Re z，b 为虚部 Im z；a = 0 且 b ≠ 0 时为纯虚数，b = 0 时为实数。复数相等：a + bi = c + di ⇔ a = c 且 b = d。共轭复数 z̄ = a − bi，性质：z + z̄ = 2a，z − z̄ = 2bi，z·z̄ = a² + b² = |z|²，|z̄| = |z|。模 |z| = √(a² + b²)，在复平面内表示点 (a, b) 到原点的距离；辐角 θ 满足 cos θ = a / |z|、sin θ = b / |z|（z ≠ 0），0° ≤ arg z &lt; 360°。乘法 z₁z₂ = (ac − bd) + (ad + bc)i，|z₁z₂| = |z₁||z₂|，arg(z₁z₂) = arg z₁ + arg z₂（mod 360°）；除法 z₁/z₂ = [(ac + bd) + (bc − ad)i] / (c² + d²)（z₂ ≠ 0），|z₁/z₂| = |z₁|/|z₂|，arg(z₁/z₂) = arg z₁ − arg z₂（mod 360°）。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">求复数的实部、虚部、共轭复数、模与辐角；由“实部为 0”“纯虚数”等条件求参数；复数的四则运算与 i 的幂的周期性（i⁴ⁿ = 1，i⁴ⁿ⁺¹ = i，i⁴ⁿ⁺² = −1，i⁴ⁿ⁺³ = −i）；复数相等与复数方程；复数与复平面内的点、向量一一对应，求复数对应的点所在象限；模的几何意义：|z| 为到原点距离，|z − z₀| = r 表示圆，|z − z₁| = |z − z₂| 表示线段中垂线；乘法与除法的旋转伸缩意义（如乘 i 即逆时针旋转 90°）；共轭复数的性质与 z·z̄ = |z|² 化简；实系数一元二次方程在 Δ &lt; 0 时的共轭虚根；复数的三角形式与乘除运算。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">虚部是 b 而不是 bi；由 z = a + bi 为纯虚数得 a = 0 且 b ≠ 0，不能漏掉 b ≠ 0；两个复数不能比较大小（虚数不能比大小），只能比较它们的模或说明相等；z = 0 时辐角无定义，w = 0 时 z÷w 无定义，分母 c² + d² 不能为零；模 |z| 是非负实数，不能写成负数；辐角按 0° ≤ arg z &lt; 360° 书写，注意象限符号；i² = −1 而不是 1；共轭只变虚部符号，a、b 均为实数时 |z̄| = |z|；复数的模与实数的绝对值记号相同但含义不同；乘法 z·w 中实部是 ac − bd，别写成 ac + bd；几何意义上的“旋转角”是 w 的辐角，不是 w 本身。</p></div>
     </div>
-    <div class="math-terms" aria-label="复数与复平面术语"><span><b>复数</b> complex number</span><span><b>实部 / 虚部</b> real part / imaginary part</span><span><b>共轭复数</b> complex conjugate</span><span><b>复平面</b> complex plane</span><span><b>模</b> modulus</span><span><b>辐角</b> argument</span></div>
+    <div class="math-terms" aria-label="复数与复平面术语"><span><b>复数</b> complex number</span><span><b>实部 / 虚部</b> real part / imaginary part</span><span><b>共轭复数</b> complex conjugate</span><span><b>复平面</b> complex plane</span><span><b>模</b> modulus</span><span><b>辐角</b> argument</span></div></div></details>
   </div>
   <div id="math-zero" class="math-module">
     <div class="grid g2">
@@ -1205,12 +1284,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">函数 y = f(x) 的零点即方程 f(x) = 0 的实数根，也是图像与 x 轴交点的横坐标。零点存在性定理：若 f(x) 在闭区间 [a, b] 上连续，且 f(a)·f(b) &lt; 0，则至少存在一点 c ∈ (a, b) 使 f(c) = 0；该条件充分不必要（如 f(x) = x² 在 [−1, 1] 上有零点但两端同号）。二分法：在 [a, b] 上取中点 m = (a + b)/2，若 f(m) = 0 则 m 为零点；若 f(a)·f(m) &lt; 0 则零点在 (a, m)，令 b = m；否则在 (m, b)，令 a = m；重复直到区间长度 |b − a| &lt; ε（或达到精度要求）。n 次二分后区间长度为 (b − a)/2ⁿ，取中点作近似解时误差不超过 (b − a)/2ⁿ⁺¹（以区间长度为精度时则 |m − x*| ≤ (b − a)/2ⁿ）。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">判断函数零点所在区间（代入端点判断 f(a)·f(b) 符号）；求函数零点个数（图像交点法、单调性与零点存在性定理结合）；根据零点存在性定理求参数取值范围；用二分法求方程近似解并估计精确度（给定 ε，求所需二分次数 n，使 (b − a)/2ⁿ &lt; ε）；二分法程序框图的补全与执行；函数零点与方程根、不等式解集、函数图像交点之间的转化；二次方程根的分布与参数讨论；分段函数、含绝对值函数与复合函数的零点问题；实际问题中的“二分法”建模（如价格调整、材料裁切）。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">零点不是“点”，而是实数；f(a)·f(b) &lt; 0 只能保证区间内有零点，不能说明零点唯一，也不能推出在 (a,b) 外没有零点；定理要求函数在闭区间 [a, b] 上连续，不能忽略连续性；两端同号也可能有零点（偶次重根或区间内有偶数个零点），因此同号不能判定“没有零点”；零点存在时函数值变号是“穿过 x 轴”，偶次重根处不变号；二分法不能求偶次重根（如 x² = 0）的近似解；计算精确度时要区分“区间长度”与“中点误差”的系数；每次二分后必须判断保留哪一半，不能只取中点当作根；端点函数值恰为 0 时端点本身就是精确零点，应直接得出。</p></div>
     </div>
-    <div class="math-terms" aria-label="函数零点与二分法术语"><span><b>函数零点</b> zero of a function</span><span><b>零点存在性定理</b> zero existence theorem / intermediate value theorem</span><span><b>二分法</b> bisection method</span><span><b>区间</b> interval</span><span><b>近似解</b> approximate solution</span><span><b>精确度</b> accuracy / tolerance</span></div>
+    <div class="math-terms" aria-label="函数零点与二分法术语"><span><b>函数零点</b> zero of a function</span><span><b>零点存在性定理</b> zero existence theorem / intermediate value theorem</span><span><b>二分法</b> bisection method</span><span><b>区间</b> interval</span><span><b>近似解</b> approximate solution</span><span><b>精确度</b> accuracy / tolerance</span></div></div></details>
   </div>
   <div id="math-ineq" class="math-module">
     <div class="grid g2">
@@ -1253,12 +1332,12 @@
         </div>
       </div>
     </div>
-    <div class="grid g3 math-info-grid">
+    <details class="lab-more math-more"><summary>要点 · 考点 · 易错 · 术语</summary><div class="lab-more-body"><div class="grid g3 math-info-grid">
       <div class="card soft"><h3>数学本质与公式</h3><p class="note">基本不等式：对 a &gt; 0，b &gt; 0，(a + b)/2 ≥ √(ab)，当且仅当 a = b 时取等号，等价形式为 a + b ≥ 2√(ab)、ab ≤ ((a + b)/2)²。证明：A − G = ((a + b) − 2√(ab))/2 = (√a − √b)²/2 ≥ 0。均值链：调和平均 H = 2ab/(a+b) = 2/(1/a + 1/b)，几何平均 G = √(ab)，算术平均 A = (a + b)/2，平方平均 Q = √((a² + b²)/2)，满足 H ≤ G ≤ A ≤ Q；G − H = √(ab)(√a − √b)²/(a + b) ≥ 0，Q² − A² = (a − b)²/4 ≥ 0，四者相等当且仅当 a = b。最值结论：a + b = S 为定值时 ab ≤ S²/4，a = b = S/2 时取等；ab = P 为定值时 a + b ≥ 2√P，a = b = √P 时取等；a/b + b/a ≥ 2（ab &gt; 0），a = b 时取等。</p></div>
       <div class="card soft"><h3>考点落点</h3><p class="note">直接应用基本不等式求代数式最值（“一正、二定、三相等”）；“和定积最大、积定和最小”模型；配凑定值（如 x + 1/x、x + 1/(x−1)、a + b 与 ab 的相互转化）；“1”的代换（已知 1/a + 1/b = 1 求 a + b 最小值等）；含参数不等式恒成立与最值问题；证明不等式（比较法、综合法、分析法、放缩法）；基本不等式与函数（对勾函数 y = x + k/x）、数列、圆锥曲线、实际优化问题综合；均值链 H ≤ G ≤ A ≤ Q 的大小比较与取等条件；三角、向量、立体几何中的最值问题。</p></div>
       <div class="card soft"><h3>易错提醒</h3><p class="note">忽略“正数”前提：a、b 必须为正（或同号且变形后为正），负数不能直接套用；忽略“定值”条件：和或积不是定值时只能得到不等关系，不能直接求最值；忽略“取等条件”：必须验证 a = b 能否在定义域内取得，取不到等号时最值要改用单调性分析；“1”的代换后展开项数或系数计算出错；连续使用基本不等式时等号成立条件不一致（不能同时取等）；把 (a+b)/2 与 √((a²+b²)/2) 混淆，或把算术平均与几何平均的位置弄反；用 ab ≤ ((a+b)/2)² 时误以为对任意实数成立；求范围时把“最小值”和“取值范围”混为一谈；漏写等号成立条件导致步骤扣分。</p></div>
     </div>
-    <div class="math-terms" aria-label="基本不等式与均值链术语"><span><b>基本不等式</b> AM-GM inequality</span><span><b>算术平均</b> arithmetic mean</span><span><b>几何平均</b> geometric mean</span><span><b>调和平均</b> harmonic mean</span><span><b>平方平均</b> root mean square</span><span><b>取等条件</b> equality condition</span></div>
+    <div class="math-terms" aria-label="基本不等式与均值链术语"><span><b>基本不等式</b> AM-GM inequality</span><span><b>算术平均</b> arithmetic mean</span><span><b>几何平均</b> geometric mean</span><span><b>调和平均</b> harmonic mean</span><span><b>平方平均</b> root mean square</span><span><b>取等条件</b> equality condition</span></div></div></details>
   </div>
 </section>
 </main>
@@ -1273,7 +1352,55 @@
 <script src="lab-manifest.js"></script>
 <script src="lab-v2.js"></script>
 <script src="lab-sci.js"></script>
-<script src="lab-app.js"></script>
+<script src="lab-tools.js"></script>
+<script src="lab-notebook.js"></script>
+<script src="lab-base.js"></script>
+<script src="lab-palette.js"></script>
+<script src="lab-boot.js"></script>
 <script src="math-lab.js"></script>
+<script src="math-function-family.js"></script>
+<script src="lab-data-bridge.js"></script>
+<script src="shuli-lab.js"></script>
+<script src="shuli-lab-draw.js"></script>
+<script src="shuli-lab-view.js"></script>
+<script src="shuli-lab-adv-draw.js"></script>
+<script src="shuli-lab-adv.js"></script>
+<script src="math-exact-bridge.js"></script>
+<script src="math-exact-more.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('mathGraphOpen'),panel=document.getElementById('mathGraphPanel'),frame=document.getElementById('mathGraphFrame'),close=document.getElementById('mathGraphClose');
+  if(!btn||!panel||!frame)return;
+  var loading=false;
+  function abs(target){ try{return new URL(target,location.href).href;}catch(e){return target;} }
+  /* 图像模型内嵌地址：桌面安装包与构建产物的 zones/toolbox/ 就在本级 zones 下（../toolbox/index.html）。
+     旧代码先试 ../../../工具链/...（HTTP 下会被归一化成 /工具链/… 404）并回退 8090 本地服务，两处都不存在；
+     现在只认部署期真实存在的 zones/toolbox 副本，去掉两条死路径。本文件在资源管理器/静态源目录直接打开时无 toolbox 副本属于未构建态。 */
+  function rel(){ return abs('../toolbox/index.html?embed=1#graph'); }
+  function relDeploy(){ return rel(); }
+  function load(){
+    if(frame.dataset.loaded==='1')return;
+    if(loading)return;
+    loading=true;
+    frame.src=relDeploy();
+    frame.dataset.loaded='1';
+    loading=false;
+  }
+  function openPanel(scroll){
+    panel.hidden=false;
+    btn.setAttribute('aria-expanded','true');
+    load();
+    if(scroll){ try{panel.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){} }
+  }
+  btn.addEventListener('click',function(){ openPanel(true); });
+  if(!location.hash||location.hash==='#func'){ openPanel(false); }
+  if(close)close.addEventListener('click',function(){
+    panel.hidden=true;
+    btn.setAttribute('aria-expanded','false');
+    try{btn.focus();}catch(e){}
+  });
+})();
+</script>
+<script>if(window.WBExact&&WBExact.mount){WBExact.mount();}</script>
 </body>
 </html>

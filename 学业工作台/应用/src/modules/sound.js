@@ -28,81 +28,32 @@
   function viewNow() { return String(location.hash || '').replace(/^#\/?/, '').split(/[\/?]/)[0] || 'today'; }
   function isNarration() { return speechOn || narrEls.length > 0; }
   function reduceNow() { return !!(reduceMq && reduceMq.matches); }
-  function trackById(id) {
-    var list = P.bgm.tracks || [];
-    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
-    return null;
-  }
+  function trackById(id) { var list = P.bgm.tracks || []; for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
   function reciteSubject() {
-    try {
-      if (typeof state !== 'undefined' && state && state.view === 'subject') {
-        if (state.secFocus === 'recite' && (state.subjectPage === 'YW' || state.subjectPage === 'YY')) return state.subjectPage;
-        return '';
-      }
-    } catch (e) {}
-    var h = String(location.hash || '');
-    var m = h.match(/^#\/?subject\/(YW|YY)\/recite(?:\?|$)/);
+    try { if (typeof state !== 'undefined' && state && state.view === 'subject') return (state.secFocus === 'recite' && (state.subjectPage === 'YW' || state.subjectPage === 'YY')) ? state.subjectPage : ''; } catch (e) {}
+    var h = String(location.hash || ''), m = h.match(/^#\/?subject\/(YW|YY)\/recite(?:\?|$)/);
     if (m) return m[1];
-    if (/^#\/?recite(?:\?|$)/.test(h)) return 'YW';
-    return '';
+    return /^#\/?recite(?:\?|$)/.test(h) ? 'YW' : '';
   }
-  function reciteTrack(base) {
-    if (!P.recitation || !P.recitation.tracks) return null;
-    var subj = reciteSubject();
-    if (!subj) return null;
-    var byBase = P.recitation.tracks[subj];
-    return byBase && byBase[base] ? trackById(byBase[base]) : null;
-  }
-  function kitNow(s, override) {
-    var k = (override && override.kit) || s.sfxKit || 'auto';
-    return k === 'auto' ? baseNow() : k;
-  }
-  function levelVal(base, level) {
-    var set = P.sfx.levels[base] || P.sfx.levels.coldlight;
-    return set && set[level] != null ? set[level] : set.mid;
-  }
+  function reciteTrack(base) { if (!P.recitation || !P.recitation.tracks) return null; var subj = reciteSubject(); if (!subj) return null; var byBase = P.recitation.tracks[subj]; return byBase && byBase[base] ? trackById(byBase[base]) : null; }
+  function kitNow(s, override) { var k = (override && override.kit) || s.sfxKit || 'auto'; return k === 'auto' ? baseNow() : k; }
+  function levelVal(base, level) { var set = P.sfx.levels[base] || P.sfx.levels.coldlight; return set && set[level] != null ? set[level] : set.mid; }
   function fade(audio, target, ms, done, curve) {
     if (!audio) return;
     target = clamp(target, 0, 1);
-    var id = (audio.__fade || 0) + 1;
-    audio.__fade = id;
-    var from = isFinite(audio.volume) ? audio.volume : 0;
-    var t0 = Date.now();
-    if (!(ms > 0)) {
-      audio.volume = target;
-      if (done) done();
-      return;
-    }
+    var id = (audio.__fade || 0) + 1; audio.__fade = id;
+    var from = isFinite(audio.volume) ? audio.volume : 0, t0 = Date.now();
+    if (!(ms > 0)) { audio.volume = target; if (done) done(); return; }
     var timer = setInterval(function () {
       if (audio.__fade !== id) { clearInterval(timer); return; }
       var p = clamp((Date.now() - t0) / ms, 0, 1);
       var shaped = curve === 'in' ? Math.sin(p * Math.PI / 2) : curve === 'out' ? 1 - Math.cos(p * Math.PI / 2) : p;
       audio.volume = clamp(from + (target - from) * shaped, 0, 1);
-      if (p >= 1) {
-        clearInterval(timer);
-        if (done) done();
-      }
+      if (p >= 1) { clearInterval(timer); if (done) done(); }
     }, 24);
   }
-  function playEl(audio) {
-    try {
-      var pr = audio.play();
-      if (pr && pr.catch) pr.catch(function () {});
-    } catch (e) {}
-  }
-  var sfx = window.WBSoundSfx.create({
-    P: P,
-    clamp: clamp,
-    lin: lin,
-    settings: settings,
-    kitNow: kitNow,
-    levelVal: levelVal,
-    reduceNow: reduceNow,
-    isNarration: isNarration,
-    playEl: playEl,
-    applyLive: applyLive,
-    bgmActive: function () { return !!(current && !current.preview && !current.audio.paused); }
-  });
+  function playEl(audio) { try { var pr = audio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+  var sfx = window.WBSoundSfx.create({ P: P, clamp: clamp, lin: lin, settings: settings, kitNow: kitNow, levelVal: levelVal, reduceNow: reduceNow, isNarration: isNarration, playEl: playEl, applyLive: applyLive, bgmActive: function () { return !!(current && !current.preview && !current.audio.paused); } });
   function emit(category, opts) { return sfx.emit(category, opts); }
   function emitRecite(kind, opts) { return sfx.emitRecite(kind, opts); }
   function previewSfx(opts) { return sfx.previewSfx(opts); }
@@ -119,6 +70,19 @@
       a.addEventListener(ev, function () {
         if (current && current.audio === a) updateDiag();
       });
+    });
+    a.addEventListener('pause', function () {
+      if (a.__wbSwitch) return;
+      setTimeout(function () {
+        if (!current || current.audio !== a || current.preview) return;
+        var s = settings();
+        if (s.bgm && gestureSeen && !userPaused && a.paused && !a.ended) {
+          /* 后台/切到别的软件时系统可能把音频挂起：恢复播放，不重新从头开始 */
+          playEl(a);
+          try { fade(a, current.appliedGain == null ? 0.12 : current.appliedGain, 160); } catch (e) {}
+          updateDiag();
+        }
+      }, 180);
     });
     decks[name] = a;
     return a;
@@ -306,6 +270,7 @@
     var flow = opts.flowOverride || flowMode(s);
     var fadeMs = opts.fadeIn == null ? 600 : opts.fadeIn;
     var src = encodeURI(P.assets.bgmBase + track.file);
+    audio.__wbSwitch = true;
     try { audio.pause(); } catch (e) {}
     if (audio.__wbSrc !== src) {
       audio.__wbSrc = src;
@@ -323,6 +288,7 @@
       nextId: '', pendingId: '', pendingView: '', transitioning: false, appliedGain: gain
     };
     playEl(audio);
+    audio.__wbSwitch = false;
     fade(audio, gain, fadeMs, null, 'in');
     ensureTicker();
     updateDiag();
@@ -431,6 +397,21 @@
     fade(current.audio, g, ms == null ? 180 : ms);
   }
   function applyBgm() { applyLive(180); }
+  function keepBgmAlive() {
+    if (!CAN_PLAY || !gestureSeen || userPaused) return;
+    var s = settings();
+    if (!s.bgm) return;
+    if (current && !current.preview) {
+      if (current.audio && current.audio.paused) {
+        playEl(current.audio);
+        try { fade(current.audio, current.appliedGain == null ? 0.12 : current.appliedGain, 160); } catch (e) {}
+        updateDiag();
+      }
+      ensureTicker();
+    } else if (!current) {
+      syncBgm();
+    }
+  }
   function syncBgm() {
     if (!CAN_PLAY) return;
     if (current && current.preview) return;
@@ -438,6 +419,13 @@
     if (!s.bgm) { stopBgm(450); return; }
     if (userPaused) return;
     if (!gestureSeen) return;
+    if (current && !current.preview && current.audio && current.audio.paused) {
+      playEl(current.audio);
+      try { fade(current.audio, current.appliedGain == null ? 0.12 : current.appliedGain, 180); } catch (e) {}
+      if (bgmTicker) ensureTicker();
+      updateDiag();
+      return;
+    }
     var base = baseNow(), pick = s.bgmPick || 'auto', view = viewNow(), level = s.bgmLevel || 'low', flow = flowMode(s);
     var track = resolveTrack(s, base);
     if (!track) { stopBgm(300); return; }
@@ -568,6 +556,18 @@
   }
   function updateDiag() {
     root.setAttribute('data-sound', current ? current.track.id + (current.preview ? ':preview' : '') : 'idle');
+    /* 顶栏音乐按钮：播放中显示 ⏸，暂停/关闭显示 ♪；点一下在暂停与继续之间切换，状态永远听用户的 */
+    try {
+      var bgmBtn = document.getElementById('bgmToggleBtn');
+      if (bgmBtn) {
+        var playingNow = !!(current && !current.preview && !current.audio.paused && !userPaused);
+        var sNow = settings();
+        bgmBtn.textContent = playingNow ? '⏸' : '▶';
+        bgmBtn.title = playingNow ? '背景音乐：播放中（点击暂停）' : (sNow.bgm ? '背景音乐：已暂停（点击继续播放）' : '背景音乐：关闭（点击开启并播放）');
+        bgmBtn.setAttribute('aria-label', bgmBtn.title);
+        bgmBtn.setAttribute('aria-pressed', playingNow ? 'true' : 'false');
+      }
+    } catch (e) {}
     var detail = {
       id: current ? current.track.id : '',
       label: current ? (current.track.label || current.track.id) : '',
@@ -640,6 +640,21 @@
   }
   function init() {
     root.setAttribute('data-sound-engine', '1');
+    /* 顶栏音乐按钮：用户随时可选暂停或继续；音乐开关关闭时点一下等于「打开并播放」 */
+    var bgmBtn0 = document.getElementById('bgmToggleBtn');
+    if (bgmBtn0) bgmBtn0.addEventListener('click', function (e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      var s = settings();
+      if (!s.bgm) {
+        if (window.WBSettings && typeof window.WBSettings.set === 'function') window.WBSettings.set({ bgm: true });
+        userPaused = false;
+        gestureSeen = true;
+        syncBgm();
+      } else {
+        toggleBgm();
+      }
+      updateDiag();
+    });
     try {
       if ('mediaSession' in navigator) {
         var setMedia = function (name, fn) {
@@ -707,17 +722,16 @@
     window.addEventListener('popstate', syncBgm);
     document.addEventListener('visibilitychange', function () {
       hidden = !!document.hidden;
-      if (hidden) stopSfx();
+      if (hidden) { stopSfx(); setTimeout(keepBgmAlive, 80); }
       else syncBgm();
       updateDiag();
     });
     window.addEventListener('blur', function () {
       setTimeout(function () {
-        var ae = document.activeElement;
-        if (ae && ae.tagName === 'IFRAME') return;
         blurred = true;
+        keepBgmAlive();
         updateDiag();
-      }, 30);
+      }, 120);
     });
     window.addEventListener('focus', function () {
       if (!blurred) return;

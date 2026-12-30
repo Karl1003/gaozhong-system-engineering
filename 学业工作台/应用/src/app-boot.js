@@ -88,6 +88,23 @@
       say('浏览器菜单 → 安装应用');
     });
   }
+  const desktopInstallBtn=document.getElementById('desktopInstallBtn');
+  if(desktopInstallBtn&&!window.WBDesktop){
+    const installUrl=desktopInstallBtn.getAttribute('data-desktop-install')||'';
+    if(installUrl){
+      const installSize=desktopInstallBtn.getAttribute('data-desktop-install-size')||'';
+      const tip=installSize?'下载 Windows 桌面安装包（'+installSize+'）':'下载 Windows 桌面安装包';
+      desktopInstallBtn.title=tip;
+      desktopInstallBtn.setAttribute('aria-label',tip);
+      desktopInstallBtn.hidden=false;
+      desktopInstallBtn.addEventListener('click',()=>{
+        const a=document.createElement('a');
+        a.href=installUrl;a.download='';a.rel='noopener';
+        document.body.appendChild(a);a.click();a.remove();
+        say('已开始下载 Windows 桌面安装包');
+      });
+    }
+  }
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
     window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
   }

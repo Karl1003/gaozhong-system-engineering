@@ -61,6 +61,16 @@ if (cold) {
 if (!names.includes('自然')) fails.push('玻璃未改名「自然」');
 if (names.includes('玻璃')) fails.push('仍在用旧名「玻璃」');
 
+/* 用户 2026-12-26 保留基线：轨道控制（科幻未来感）与苏维埃波（宏大英雄感）是两套核心基底，可完善、不可删换。 */
+for (const [id, wantName] of [['coldlight', '轨道控制'], ['soviet', '苏维埃波']]) {
+  const b = bases.find((x) => x.id === id);
+  if (!b) fails.push(`缺少保留核心基底 ${id}`);
+  else {
+    if (b.name !== wantName) fails.push(`核心基底 ${id} 名称「${b.name}」应为「${wantName}」`);
+    if (b.tier !== 'core') fails.push(`核心基底 ${id} 的 tier 为「${b.tier}」，应保留 core`);
+  }
+}
+
 /* 冷光样式块：不许紫粉渐变（品红/紫罗兰花色或带 purple/pink 关键词的渐变） */
 const coldCss = (css.match(/\[data-base="coldlight"\][\s\S]*?(?=\[data-base="(?!coldlight)|$)/) || [''])[0];
 const hexes = coldCss.match(/#[0-9a-fA-F]{6}/g) || [];

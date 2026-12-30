@@ -11,9 +11,10 @@
 - **法依程式（治理演化系统）**：建设区、三区三桥、工程推进、学习记录与未完成清单。
 - **总装壳**：`index.html`、`src/`、`styles/`、`config/`、`data/`、`contracts/`、`scripts/`、`zones/lab/`；负责加载、路由、主题、状态、操作坞与页内助手。
 - **一源多站**：`contracts/sites.json` 是总站与子站拓扑唯一源，`build-web.ps1` 由同一套源生成「总站 `/` + 工作台 `/workbench/` + 实验室 `/lab/` + 巧传成范 `/tools/`」；根 `sw.js` 是旧根 PWA 一次性注销垫片，子站返回总站链接可用 `-PortalUrl`/`-PortalLabel` 配置，旧地址过渡页带 canonical，详见 [一源多站](docs/一源多站.md)。
+- **Windows 桌面壳**：`desktop/`（Electron 薄壳，不重写页面；`scripts/build-desktop.ps1` 构建 NSIS 安装包）。安装版固定 8772 服务并加载工程内单源 `应用/`，数据目录 `D:\Data\ShouzhongZhitong`；提供托盘后台常驻、关闭到托盘、开机自启、单实例、全局快捷键 `Ctrl+Alt+S`、系统通知（含到期复习提醒）、备份/恢复与设置窗口；安装到 `D:\Apps\守中致通`，详见 `desktop/README.md`。
 - **联动层**：`src/tri-rail.js`（defer，只读 `ctx`/DOM，注入五层闭环条、三格联动与工具挂接，不改模块数据）。
 
-三台系统**同层并列**，详细定义见 [三位一体架构](docs/三位一体架构.md)。工程判据遵循八项原则：**实用性／体系化／模块化／小型化／集成化／统一性／工程化／代码优先**，见 [八项原则执行清单](docs/八项原则执行清单.md)。
+三台系统**同层并列**，详细定义见 [三位一体架构](docs/三位一体架构.md)。工程判据遵循五项原则：**实用性／体系化／模块化（含小型化）／一体化（集成＋统一）／工程化（含可执行单一源）**，见 [五项原则执行清单](docs/五项原则执行清单.md)。
 
 ## 唯一源与生成物
 
@@ -40,10 +41,11 @@
 
 ```powershell
 pwsh scripts\build-all.ps1 -VerifyIdempotent   # 按 contracts/build-dag.json 重建并校验幂等
-pwsh scripts\check-all.ps1                     # 21 项全量闸门，末行 FAIL 0 才可交付
-pwsh scripts\check-all.ps1 -TrackedOnly        # 干净检出 / GitHub Actions 同款，17 项
-node scripts\check-modules.mjs                 # 模块门禁 + 八项原则机检
+pwsh scripts\check-all.ps1                     # 28 项全量闸门（以 contracts/gate-catalog.json 与 check-all.ps1 为准），末行 FAIL 0 才可交付
+pwsh scripts\check-all.ps1 -TrackedOnly        # 干净检出 / GitHub Actions 同款
+node scripts\check-modules.mjs                 # 模块门禁 + 五项原则机检
 node scripts\check-payload.mjs                 # 首屏同步载荷硬上限
+pwsh scripts\build-desktop.ps1 -SkipInstall    # 构建 Windows 桌面版 NSIS 安装包（不自动安装）
 ```
 
 - 生成物不手改：`src/data.js`、`data/subview/*`、`data/quiz-index.js`、`data/quiz/*`、`data/topic-*.js`、`data/tri-bridge.js` 等由构建生成。

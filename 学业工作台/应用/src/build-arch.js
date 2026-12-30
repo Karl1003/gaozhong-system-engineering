@@ -195,6 +195,51 @@
     </section>`;
   }
 
+  function liveArchBlock(esc) {
+    const a = window.WB_ARCH_OVERVIEW;
+    if (!a || !a.totals) return '';
+    const t = a.totals || {};
+    const c = a.completeness || {};
+    const r = a.registry || {};
+    const p = a.panelSlots || {};
+    const ownerNames = a.owners || {};
+    const ownerRows = Object.keys(ownerNames).map((k) => {
+      const n = ((t.owners || {})[k]) || 0;
+      return `<div class="build-arch-live-owner"><b>${esc(ownerNames[k])}</b><span>${n} 项</span><code>${esc(k)}</code></div>`;
+    }).join('');
+    const kindRows = Object.keys(t.kinds || {}).map((k) => `<span class="pill">${esc(k)} ${t.kinds[k]}</span>`).join('');
+    const groups = {};
+    toArray(a.modules).forEach((m) => {
+      const k = m.owner || 'shared';
+      (groups[k] = groups[k] || []).push(m);
+    });
+    const modList = Object.keys(groups).map((k) => {
+      const list = groups[k].map((m) => `<span class="build-arch-live-mod" title="${esc((m.failState || '') + '｜退场：' + (m.retire || ''))}"><b>${esc(m.name || m.id)}</b><code>${esc(m.id)}</code><em>${esc(m.layer || '')} · ${esc(m.version || '')}</em></span>`).join('');
+      return `<section class="build-arch-live-group"><h4>${esc(ownerNames[k] || k)} · ${groups[k].length}</h4><div class="build-arch-live-mods">${list}</div></section>`;
+    }).join('');
+    return `<details class="card build-arch-live" open>
+      <summary><b>契约实时架构总览</b><span>${t.modules || 0} 模块 · ${r.views || 0} 视图（静态 ${r.staticViews || 0}）· ${p.groups || 0} 面板槽位 · 契约字段完整度 ${esc(c.coverage || '')}</span><span class="fold-hint" aria-hidden="true"></span></summary>
+      <div class="build-arch-live-body">
+        <div class="build-arch-live-kpis">
+          <div><b>${t.modules || 0}</b><span>契约模块</span></div>
+          <div><b>${r.views || 0}</b><span>登记视图</span></div>
+          <div><b>${p.groups || 0}</b><span>可编排面板组</span></div>
+          <div><b>${c.missing || 0}</b><span>契约字段缺口</span></div>
+        </div>
+        <div class="build-arch-live-flow">
+          <p><b>视图单一源</b><code>contracts/module-contract.json</code><i>→</i><code>build-architecture.mjs</code><i>→</i><code>src/view-registry.js</code><i>→</i><code>modules.index.js · router.js</code></p>
+          <p><b>槽位单一源</b><code>contracts/panel-slots.json</code><i>→</i><code>data/panel-slots.js</code><i>→</i><code>dash-layout.js</code></p>
+          <p><b>契约结构</b>${kindRows || '<span class="pill">暂无</span>'}</p>
+        </div>
+        <div class="build-arch-live-owners">${ownerRows}</div>
+        <details class="build-arch-live-list">
+          <summary>模块契约清单 · ${t.modules || 0} 项（悬停看失败态与退场方式）<span class="fold-hint" aria-hidden="true"></span></summary>
+          <div class="build-arch-live-groups">${modList}</div>
+        </details>
+      </div>
+    </details>`;
+  }
+
   function archPanel(esc, data) {
     const arch = data && data.architecture;
     if (!arch) return '';
@@ -245,6 +290,7 @@
     return `<details class="card build-arch">
       <summary><b>三位一体内部架构</b><span>一外壳 + ${zoneArr.length} 台子系统 · ${elCount} 要素 / ${relCount} 关系 / ${loopCount} 回路 / ${layerCount} 层 ${modCount} 模块；${cmapCount} 条系统工程概念落点</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-arch-body">
+        ${liveArchBlock(esc)}
         <div class="build-arch-shell"><b>${esc(shell.name || '总装壳')}</b><span>${esc(shell.question || '')}</span><p>${esc(toArray(shell.owns).join(' · '))}</p><small>${esc(shell.boundary || '')}</small></div>
         ${wholeBlock(whole)}
         ${integrationBlock(arch.integration)}
@@ -266,7 +312,7 @@
       <p class="build-principle-fail"><b>失败信号</b>${esc(p.fail)}</p>
       <small>验收：${esc(p.gate)}</small>
     </article>`).join('');
-    return `<details class="card build-principles" open>
+    return `<details class="card build-principles">
       <summary><b>五项原则 · 现行口径</b><span>${list.length} 条 · 目标 → 落点 → 执行 → 失败信号；页面只引用，判据以执行清单与机检为准</span><span class="fold-hint" aria-hidden="true"></span></summary>
       <div class="build-principles-body"><div class="build-principles-grid">${cards}</div></div>
     </details>`;

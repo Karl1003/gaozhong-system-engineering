@@ -1,6 +1,6 @@
 {
   "schema": "build-data-report/v1",
-  "generatedAt": "2026-12-21T23:58:14.245Z",
+  "generatedAt": "2026-12-30T13:08:29.324Z",
   "counts": {
     "boards": 43,
     "cards": 1670,
@@ -18,183 +18,183 @@
   "outputs": [
     {
       "file": "src/data.js",
-      "bytes": 642619
+      "bytes": 642709
     },
     {
       "file": "data/card-content/HX-B01.js",
-      "bytes": 152388
+      "bytes": 152543
     },
     {
       "file": "data/card-content/HX-B02.js",
-      "bytes": 89225
+      "bytes": 89380
     },
     {
       "file": "data/card-content/HX-B03.js",
-      "bytes": 46219
+      "bytes": 46374
     },
     {
       "file": "data/card-content/HX-B04.js",
-      "bytes": 23562
+      "bytes": 23717
     },
     {
       "file": "data/card-content/HX-B05.js",
-      "bytes": 77132
+      "bytes": 77287
     },
     {
       "file": "data/card-content/HX-B06.js",
-      "bytes": 30512
+      "bytes": 30667
     },
     {
       "file": "data/card-content/HX-B07.js",
-      "bytes": 18289
+      "bytes": 18444
     },
     {
       "file": "data/card-content/SW-B01.js",
-      "bytes": 213413
+      "bytes": 213568
     },
     {
       "file": "data/card-content/SW-B02.js",
-      "bytes": 53840
+      "bytes": 53995
     },
     {
       "file": "data/card-content/SW-B03.js",
-      "bytes": 84889
+      "bytes": 85044
     },
     {
       "file": "data/card-content/SW-B04.js",
-      "bytes": 131240
+      "bytes": 131395
     },
     {
       "file": "data/card-content/SW-B05.js",
-      "bytes": 58734
+      "bytes": 58889
     },
     {
       "file": "data/card-content/SW-B06.js",
-      "bytes": 78352
+      "bytes": 78507
     },
     {
       "file": "data/card-content/SW-B07.js",
-      "bytes": 53111
+      "bytes": 53266
     },
     {
       "file": "data/card-content/SX-B01.js",
-      "bytes": 87343
+      "bytes": 87498
     },
     {
       "file": "data/card-content/SX-B02.js",
-      "bytes": 95157
+      "bytes": 95312
     },
     {
       "file": "data/card-content/SX-B03.js",
-      "bytes": 211
+      "bytes": 366
     },
     {
       "file": "data/card-content/SX-B04.js",
-      "bytes": 58951
+      "bytes": 59106
     },
     {
       "file": "data/card-content/SX-B05.js",
-      "bytes": 211
+      "bytes": 366
     },
     {
       "file": "data/card-content/SX-B06.js",
-      "bytes": 1477
+      "bytes": 1632
     },
     {
       "file": "data/card-content/SX-B07.js",
-      "bytes": 211
+      "bytes": 366
     },
     {
       "file": "data/card-content/SX-B08.js",
-      "bytes": 42481
+      "bytes": 42636
     },
     {
       "file": "data/card-content/SX-B09.js",
-      "bytes": 2428
+      "bytes": 2583
     },
     {
       "file": "data/card-content/WL-B01.js",
-      "bytes": 277703
+      "bytes": 277858
     },
     {
       "file": "data/card-content/WL-B02.js",
-      "bytes": 98583
+      "bytes": 98738
     },
     {
       "file": "data/card-content/WL-B03.js",
-      "bytes": 82786
+      "bytes": 82941
     },
     {
       "file": "data/card-content/WL-B04.js",
-      "bytes": 243982
+      "bytes": 244134
     },
     {
       "file": "data/card-content/WL-B05.js",
-      "bytes": 24340
+      "bytes": 24495
     },
     {
       "file": "data/card-content/WL-B06.js",
-      "bytes": 147800
+      "bytes": 147956
     },
     {
       "file": "data/card-content/YW-B01.js",
-      "bytes": 8438
+      "bytes": 8593
     },
     {
       "file": "data/card-content/YW-B02.js",
-      "bytes": 15317
+      "bytes": 15472
     },
     {
       "file": "data/card-content/YW-B03.js",
-      "bytes": 11506
+      "bytes": 11661
     },
     {
       "file": "data/card-content/YW-B04.js",
-      "bytes": 12625
+      "bytes": 12780
     },
     {
       "file": "data/card-content/YW-B05.js",
-      "bytes": 9890
+      "bytes": 10045
     },
     {
       "file": "data/card-content/YW-B06.js",
-      "bytes": 10005
+      "bytes": 10160
     },
     {
       "file": "data/card-content/YY-B01.js",
-      "bytes": 11372
+      "bytes": 11527
     },
     {
       "file": "data/card-content/YY-B02.js",
-      "bytes": 15733
+      "bytes": 15888
     },
     {
       "file": "data/card-content/YY-B03.js",
-      "bytes": 7577
+      "bytes": 7732
     },
     {
       "file": "data/card-content/YY-B04.js",
-      "bytes": 7323
+      "bytes": 7478
     },
     {
       "file": "data/card-content/YY-B05.js",
-      "bytes": 12468
+      "bytes": 12623
     },
     {
       "file": "data/card-content/YY-B06.js",
-      "bytes": 10775
+      "bytes": 10930
     },
     {
       "file": "data/card-content/YY-B07.js",
-      "bytes": 10770
+      "bytes": 10925
     },
     {
       "file": "data/card-content/YY-B08.js",
-      "bytes": 17595
+      "bytes": 17750
     },
     {
       "file": "data/card-content/UNASSIGNED.js",
-      "bytes": 22790
+      "bytes": 22967
     }
   ]
 }

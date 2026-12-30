@@ -4083,6 +4083,8 @@
   var GRAPH_POINTERS = {};
   var GRAPH_DRAW_RAF = 0;
   var GRAPH_LIVE_TIMER = 0;
+  var GRAPH_CHEM_TITRATION_TIMER = 0;
+  var GRAPH_CHEM_TEMP_RAF = 0;
   var GRAPH_INSPECTOR_TIMER = 0;
   var GRAPH_LAST_TAP = 0;
   var GRAPH_ACTIVE_CURVE = 0;
@@ -8190,6 +8192,11 @@
       a: ['酸浓度 / mol·L⁻¹', 1], b: ['碱浓度 / mol·L⁻¹', 1], c: ['滴定体积 / mL', 25],
       note: '强酸强碱滴定在等当点附近出现 pH 突跃；指示剂选择要看突跃范围，不能只看终点颜色。'
     },
+    solubility: {
+      title: '固体溶解度曲线', xLabel: '温度 / °C', yLabel: '溶解度 / g·100g⁻¹水',
+      a: ['温度 / °C', 60], b: ['加入溶质 / g', 60], c: ['', 0],
+      note: 'KNO₃ 溶解度随温度升高迅速增大，NaCl 受温度影响很小；曲线上的点是饱和状态，上方为过饱和会析出晶体，下方为不饱和。'
+    },
     electrochem: {
       title: '原电池—电子流向示意', xLabel: '', yLabel: '',
       a: ['电流 / A', 1], b: ['时间 / s', 10], c: ['摩尔质量 / g·mol⁻¹', 65],
@@ -8554,6 +8561,52 @@
     return select && GRAPH_CHEM_MODEL_DEFS[select.value] ? select.value : 'micro';
   }
 
+  function graphChemSolubility(salt, t) {
+    var T = Math.max(0, Math.min(100, t));
+    return salt === 'nacl' ? 35.7 + 0.042 * T : 13.3 + 0.561 * T + 0.01766 * T * T;
+  }
+
+  function graphChemSolubilityTemp(salt, s) {
+    if (!(s > 0)) return 0;
+    if (salt === 'nacl') {
+      var tn = (s - 35.7) / 0.042;
+      return tn >= 0 && tn <= 100 ? tn : null;
+    }
+    var disc = 0.561 * 0.561 - 4 * 0.01766 * (13.3 - s);
+    if (disc < 0) return null;
+    var tk = (-0.561 + Math.sqrt(disc)) / (2 * 0.01766);
+    return tk >= 0 && tk <= 100 ? tk : null;
+  }
+
+  function graphChemTitrationPh(acidV, acidC, baseC, v) {
+    var kw = 1e-14;
+    var diff = (acidV * acidC - v * baseC) / Math.max(1e-6, acidV + v);
+    var mag = Math.sqrt(diff * diff + 4 * kw);
+    var h = diff >= 0 ? (diff + mag) / 2 : (2 * kw) / (mag - diff);
+    return Math.max(0, Math.min(14, -Math.log10(Math.max(1e-14, h))));
+  }
+
+  function graphChemIndicatorState(indicator, ph) {
+    if (indicator === 'mo') {
+      if (ph < 3.1) return { text: '红色', color: '#e4573f' };
+      if (ph <= 4.4) return { text: '橙色', color: '#e79a2f' };
+      return { text: '黄色', color: '#e2c341' };
+    }
+    if (indicator === 'pp') {
+      if (ph < 8.2) return { text: '无色', color: '#eef2f5' };
+      if (ph <= 10) return { text: '粉红', color: '#e987ad' };
+      return { text: '红色', color: '#d4487f' };
+    }
+    return null;
+  }
+
+  function graphChemStopTimers() {
+    if (GRAPH_CHEM_TITRATION_TIMER) { clearInterval(GRAPH_CHEM_TITRATION_TIMER); GRAPH_CHEM_TITRATION_TIMER = 0; }
+    if (GRAPH_CHEM_TEMP_RAF) { cancelAnimationFrame(GRAPH_CHEM_TEMP_RAF); GRAPH_CHEM_TEMP_RAF = 0; }
+    var play = $('#graphChemTitrationPlay');
+    if (play) play.textContent = '自动滴定';
+  }
+
   function graphChemEquationData(model) {
     if (model === 'ionic') {
       return {
@@ -8624,6 +8677,15 @@
         ]
       };
     }
+    if (model === 'solubility') {
+      return {
+        tag: '溶解平衡',
+        rows: [
+          { label: 'KNO₃ 溶解', formula: 'KNO₃(s) ⇌ K⁺(aq) + NO₃⁻(aq)', note: '曲线上的点饱和；温度升高，KNO₃ 溶解度迅速增大。' },
+          { label: 'NaCl 溶解', formula: 'NaCl(s) ⇌ Na⁺(aq) + Cl⁻(aq)', note: 'NaCl 溶解度受温度影响很小；曲线下方不饱和，上方会析出晶体。' }
+        ]
+      };
+    }
     if (model === 'electrochem') {
       return {
         tag: '电极反应',
@@ -8673,6 +8735,23 @@
       if ($('#graphChemLabelB')) $('#graphChemLabelB').textContent = def.b[0];
       if ($('#graphChemLabelC')) $('#graphChemLabelC').textContent = def.c[0];
       if ($('#graphChemFieldC')) $('#graphChemFieldC').hidden = !def.c[0];
+    }
+    graphChemStopTimers();
+    var solFields = $('#graphChemSolFields');
+    var catField = $('#graphChemCatalystField');
+    var titFields = $('#graphChemTitrationFields');
+    if (solFields) solFields.hidden = model !== 'solubility';
+    if (catField) catField.hidden = model !== 'energy';
+    if (titFields) titFields.hidden = model !== 'titration';
+    if (model === 'titration') {
+      var vMax = Math.max(5, Math.abs(Number($('#graphChemC') ? $('#graphChemC').value : 25) || 25));
+      var vRange = $('#graphChemTitrationV');
+      if (vRange) {
+        vRange.max = String(vMax);
+        if (Number(vRange.value) > vMax) vRange.value = String(vMax);
+      }
+      var vLabel = $('#graphChemTitrationVLabel');
+      if (vLabel && vRange) vLabel.textContent = Number(vRange.value || 0).toFixed(2) + ' mL';
     }
     var charge = $('#graphChemCharge');
     var state = $('#graphChemParticleState');
@@ -9330,6 +9409,8 @@
       $('#graphInfo').textContent = '物质类别网络：单质 → 氧化物 → 酸/碱 → 盐；箭头是常见转化，不是唯一反应路径。';
     } else if (model === 'energy') {
       var er = A, ep = B, ea = Math.max(0, C);
+      var catalyst = $('#graphChemCatalyst') && $('#graphChemCatalyst').checked;
+      var eaCat = ea * 0.55;
       var low = Math.min(er, ep) - Math.max(5, ea * 0.2);
       var high = Math.max(er, ep) + Math.max(10, ea * 1.15);
       var eFrame = graphChartFrame(ctx, cssW, cssH, {
@@ -9340,6 +9421,16 @@
         var base = er + (ep - er) * (t * t * (3 - 2 * t));
         return base + ea * Math.sin(Math.PI * t);
       }, primary, 2.4);
+      if (catalyst) {
+        ctx.setLineDash([5, 4]);
+        graphChartCurve(ctx, eFrame, function (t) {
+          var base = er + (ep - er) * (t * t * (3 - 2 * t));
+          return base + eaCat * Math.sin(Math.PI * t);
+        }, signal, 2.2);
+        ctx.setLineDash([]);
+        ctx.fillStyle = signal; ctx.font = canvasType(10); ctx.textAlign = 'center';
+        ctx.fillText('加催化剂 Eₐ′ = ' + graphChartNum(eaCat, 1), eFrame.px(0.62), eFrame.py((er + ep) / 2 + eaCat) - 10);
+      }
       ctx.strokeStyle = soft; ctx.setLineDash([4, 3]);
       ctx.beginPath(); ctx.moveTo(eFrame.left, eFrame.py(er)); ctx.lineTo(eFrame.px(0.18), eFrame.py(er)); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(eFrame.px(0.82), eFrame.py(ep)); ctx.lineTo(eFrame.left + eFrame.plotW, eFrame.py(ep)); ctx.stroke();
@@ -9360,8 +9451,9 @@
       graphDrawInteractivePoints(ctx);
       graphChemStatBox('<div class="graph-model-stat"><strong>' + (ep < er ? '放热' : '吸热') + '</strong>反应类型</div>' +
         '<div class="graph-model-stat"><strong>' + graphChartNum(ep - er, 1) + '</strong>ΔH</div>' +
-        '<div class="graph-model-stat"><strong>' + graphChartNum(ea, 1) + '</strong>正反应活化能</div>');
-      $('#graphInfo').textContent = '能量曲线：' + (ep < er ? '生成物能量低于反应物，放热；' : '生成物能量高于反应物，吸热；') + '催化剂降低活化能，不改变始末态能量差。';
+        '<div class="graph-model-stat"><strong>' + graphChartNum(ea, 1) + '</strong>正反应活化能</div>' +
+        (catalyst ? '<div class="graph-model-stat"><strong>' + graphChartNum(eaCat, 1) + '</strong>加催化剂后 Eₐ′</div>' : ''));
+      $('#graphInfo').textContent = '能量曲线：' + (ep < er ? '生成物能量低于反应物，放热；' : '生成物能量高于反应物，吸热；') + '催化剂降低活化能，不改变始末态能量差。可拖动反应物 / 生成物 / 过渡态三点直接改参数。';
     } else if (model === 'equilibrium') {
       var kf = Math.max(0.01, Math.abs(A));
       var kb = Math.max(0.01, Math.abs(B));
@@ -9390,6 +9482,10 @@
       var vMax = Math.max(5, Math.abs(C));
       var acidV = 25;
       var eqV = acidV * acidC / baseC;
+      var indicator = $('#graphChemIndicator') ? $('#graphChemIndicator').value : 'pp';
+      var cursorInput = $('#graphChemTitrationV');
+      if (cursorInput) cursorInput.max = String(vMax);
+      var cursorV = cursorInput ? Math.max(0, Math.min(vMax, Number(cursorInput.value) || 0)) : 0;
       var tFrame = graphChartFrame(ctx, cssW, cssH, {
         title: '强酸—强碱滴定', subtitle: '等当点约 ' + graphChartNum(eqV, 1) + ' mL',
         xmin: 0, xmax: vMax, ymin: 0, ymax: 14, xLabel: '加入碱体积 / mL', yLabel: 'pH'
@@ -9400,31 +9496,97 @@
         ctx.fillStyle = 'rgba(63,109,240,.07)';
         ctx.fillRect(tFrame.px(jumpLeft), tFrame.top, tFrame.px(jumpRight) - tFrame.px(jumpLeft), tFrame.plotH);
       }
+      if (indicator !== 'none') {
+        var bands = [
+          { lo: 3.1, hi: 4.4, label: '甲基橙 3.1–4.4', strong: indicator === 'mo' },
+          { lo: 8.2, hi: 10.0, label: '酚酞 8.2–10.0', strong: indicator === 'pp' }
+        ];
+        bands.forEach(function (band) {
+          ctx.fillStyle = band.strong ? 'rgba(198,83,63,.16)' : 'rgba(198,83,63,.06)';
+          ctx.fillRect(tFrame.left, tFrame.py(band.hi), tFrame.plotW, Math.max(1, tFrame.py(band.lo) - tFrame.py(band.hi)));
+          ctx.fillStyle = band.strong ? signal : soft;
+          ctx.font = canvasType(9); ctx.textAlign = 'left';
+          ctx.fillText(band.label, tFrame.left + 4, tFrame.py(band.hi) + 11);
+        });
+      }
       ctx.strokeStyle = soft; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(tFrame.left, tFrame.py(7)); ctx.lineTo(tFrame.left + tFrame.plotW, tFrame.py(7)); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = soft; ctx.font = canvasType(10); ctx.textAlign = 'left';
-      ctx.fillText('pH 7', tFrame.left + tFrame.plotW - 34, tFrame.py(7) - 5);
+      ctx.fillStyle = soft; ctx.font = canvasType(10); ctx.textAlign = 'right';
+      ctx.fillText('pH 7', tFrame.left + tFrame.plotW - 6, tFrame.py(7) - 5);
       graphChartCurve(ctx, tFrame, function (v) {
-        var nAcid = acidV * acidC;
-        var nBase = v * baseC;
-        if (nBase < nAcid) {
-          var h = (nAcid - nBase) / (acidV + v);
-          return Math.max(0, Math.min(14, -Math.log10(Math.max(1e-12, h))));
-        }
-        var oh = (nBase - nAcid) / (acidV + v);
-        return Math.max(0, Math.min(14, 14 + Math.log10(Math.max(1e-12, oh))));
+        return graphChemTitrationPh(acidV, acidC, baseC, v);
       }, primary, 2.4);
-      if (eqV > 0 && eqV < vMax) {
+      if (eqV > 0 && eqV <= vMax) {
         ctx.strokeStyle = signal; ctx.setLineDash([4, 3]);
         ctx.beginPath(); ctx.moveTo(tFrame.px(eqV), tFrame.top); ctx.lineTo(tFrame.px(eqV), tFrame.top + tFrame.plotH); ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = signal; ctx.font = canvasType(10); ctx.textAlign = 'center'; ctx.fillText('等当点', tFrame.px(eqV), tFrame.top - 6);
       }
+      var cursorPh = graphChemTitrationPh(acidV, acidC, baseC, cursorV);
+      ctx.strokeStyle = text; ctx.globalAlpha = 0.45; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(tFrame.px(cursorV), tFrame.top); ctx.lineTo(tFrame.px(cursorV), tFrame.top + tFrame.plotH); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      graphChartDot(ctx, tFrame, cursorV, cursorPh, signal, 4.4);
+      var indState = graphChemIndicatorState(indicator, cursorPh);
+      var titRead = $('#graphChemTitrationVLabel');
+      if (titRead) titRead.textContent = cursorV.toFixed(2) + ' mL · pH ' + cursorPh.toFixed(2) + (indState ? ' · ' + indState.text : '');
       graphChemStatBox('<div class="graph-model-stat"><strong>' + graphChartNum(eqV, 1) + ' mL</strong>等当点体积</div>' +
-        '<div class="graph-model-stat"><strong>pH 7</strong>强酸强碱等当点</div>' +
-        '<div class="graph-model-stat"><strong>突跃</strong>指示剂选择依据</div>');
-      $('#graphInfo').textContent = '强酸强碱滴定在等当点附近出现 pH 突跃；指示剂变色范围应落在突跃范围内。';
+        '<div class="graph-model-stat"><strong>pH ' + cursorPh.toFixed(2) + '</strong>当前 ' + cursorV.toFixed(2) + ' mL</div>' +
+        (indState ? '<div class="graph-model-stat"><strong>' + indState.text + '</strong>' + (indicator === 'pp' ? '酚酞' : '甲基橙') + '颜色</div>' : '<div class="graph-model-stat"><strong>突跃</strong>指示剂选择依据</div>'));
+      $('#graphInfo').textContent = '强酸强碱滴定：等当点体积 ' + graphChartNum(eqV, 1) + ' mL，等当点 pH = 7；突跃范围内指示剂变色。当前滴加 ' + cursorV.toFixed(2) + ' mL，pH = ' + cursorPh.toFixed(2) + '。';
+    } else if (model === 'solubility') {
+      var salt = $('#graphChemSalt') ? $('#graphChemSalt').value : 'kno3';
+      var temp = Math.max(0, Math.min(100, A));
+      var mass = Math.max(0, B);
+      var sat = graphChemSolubility(salt, temp);
+      var yMax = Math.max(salt === 'nacl' ? 60 : 260, mass * 1.08, sat * 1.08);
+      var excess = Math.max(0, mass - sat);
+      var shortfall = Math.max(0, sat - mass);
+      var nearSat = Math.abs(mass - sat) < 1e-6;
+      var solFrame = graphChartFrame(ctx, cssW, cssH, {
+        title: (salt === 'nacl' ? 'NaCl' : 'KNO₃') + ' 溶解度曲线',
+        subtitle: 'T = ' + graphChartNum(temp, 1) + ' ℃ · S = ' + graphChartNum(sat, 1) + ' g/100g 水 · ' + (nearSat ? '恰好饱和' : excess > 0 ? '过饱和' : '不饱和'),
+        xmin: 0, xmax: 100, ymin: 0, ymax: yMax, xLabel: '温度 / ℃', yLabel: '溶解度 / g·100g⁻¹水'
+      });
+      graphChartCurve(ctx, solFrame, function (t) { return graphChemSolubility(salt, t); }, primary, 2.4);
+      ctx.strokeStyle = soft; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(solFrame.left, solFrame.py(mass)); ctx.lineTo(solFrame.left + solFrame.plotW, solFrame.py(mass)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(solFrame.px(temp), solFrame.top); ctx.lineTo(solFrame.px(temp), solFrame.top + solFrame.plotH); ctx.stroke();
+      ctx.setLineDash([]);
+      var tCross = graphChemSolubilityTemp(salt, mass);
+      if (tCross != null) {
+        graphChartDot(ctx, solFrame, tCross, mass, signal, 3.8);
+        ctx.fillStyle = signal; ctx.font = canvasType(9); ctx.textAlign = 'center';
+        ctx.fillText('饱和 ' + graphFriendlyNumber(tCross, 1) + '℃', solFrame.px(tCross), solFrame.py(mass) + 15);
+      }
+      graphChartDot(ctx, solFrame, temp, sat, primary, 4.4);
+      ctx.fillStyle = text; ctx.font = canvasType(10); ctx.textAlign = 'left';
+      ctx.fillText('当前 ' + graphFriendlyNumber(temp, 1) + '℃', Math.min(solFrame.px(temp) + 6, solFrame.left + solFrame.plotW - 62), solFrame.py(sat) - 8);
+      var bw = Math.min(140, solFrame.plotW * 0.34), bh = Math.min(116, solFrame.plotH * 0.42);
+      var bx = solFrame.left + 12, by = solFrame.top + 12;
+      ctx.fillStyle = graphCss('--card', '#fff');
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = graphCss('--border', '#e5e7eb'); ctx.lineWidth = 1.2;
+      ctx.strokeRect(bx, by, bw, bh);
+      var jarW = bw * 0.46, jarH = bh * 0.64, jx = bx + (bw - jarW) / 2, jy = by + bh - jarH - 12;
+      ctx.fillStyle = 'rgba(63,109,240,.13)';
+      ctx.fillRect(jx + 3, jy + jarH * 0.28, jarW - 6, jarH * 0.72 - 3);
+      ctx.strokeStyle = graphCss('--text-soft', '#5d6f71'); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(jx, jy); ctx.lineTo(jx, jy + jarH); ctx.lineTo(jx + jarW, jy + jarH); ctx.lineTo(jx + jarW, jy); ctx.stroke();
+      var crystalCount = excess > 0 ? Math.min(14, Math.max(1, Math.round(excess / Math.max(4, sat * 0.08)))) : 0;
+      for (var ci = 0; ci < crystalCount; ci++) {
+        var cx = jx + 8 + (ci % 7) * ((jarW - 16) / 6);
+        var cy = jy + jarH - 8 - Math.floor(ci / 7) * 7;
+        ctx.fillStyle = signal;
+        ctx.fillRect(cx, cy, 5, 5);
+      }
+      ctx.fillStyle = soft; ctx.font = canvasType(9); ctx.textAlign = 'center';
+      ctx.fillText('烧杯：100 g 水', bx + bw / 2, by + 13);
+      graphChemStatBox('<div class="graph-model-stat"><strong>' + graphChartNum(sat, 1) + ' g</strong>该温度溶解度</div>' +
+        '<div class="graph-model-stat"><strong>' + (nearSat ? '恰好饱和' : excess > 0 ? '过饱和' : '不饱和') + '</strong>' + (excess > 0 ? '析出 ' + graphChartNum(excess, 1) + ' g 晶体' : shortfall > 0 ? '还可溶 ' + graphChartNum(shortfall, 1) + ' g' : '无多余溶质') + '</div>' +
+        '<div class="graph-model-stat"><strong>' + graphChartNum(mass, 1) + ' g</strong>加入溶质</div>');
+      $('#graphInfo').textContent = (salt === 'nacl' ? 'NaCl' : 'KNO₃') + ' 溶解度曲线：' + (salt === 'nacl' ? '受温度影响很小；' : '随温度升高迅速增大；') + '曲线上方过饱和会析出晶体，下方不饱和；曲线下方虚线是加入溶质质量。';
     } else if (model === 'electrochem') {
       var current = Math.max(0, Math.abs(A));
       var seconds = Math.max(0, Math.abs(B));
@@ -10022,6 +10184,7 @@
     }
     if ($('#graphChemModel')) {
       $('#graphChemModel').addEventListener('change', function () {
+        graphChemStopTimers();
         graphChemSyncFields();
         drawGraph();
       });
@@ -10047,6 +10210,81 @@
         });
       }
     });
+    if ($('#graphChemCatalyst')) {
+      $('#graphChemCatalyst').addEventListener('change', function () {
+        if (GRAPH_MODEL_VIEW === 'chemistry') drawGraph();
+      });
+    }
+    if ($('#graphChemSalt')) {
+      $('#graphChemSalt').addEventListener('change', function () {
+        if (GRAPH_MODEL_VIEW === 'chemistry') drawGraph();
+      });
+    }
+    if ($('#graphChemIndicator')) {
+      $('#graphChemIndicator').addEventListener('change', function () {
+        if (GRAPH_MODEL_VIEW === 'chemistry') drawGraph();
+      });
+    }
+    if ($('#graphChemTitrationV')) {
+      $('#graphChemTitrationV').addEventListener('input', function () {
+        if (GRAPH_MODEL_VIEW === 'chemistry') drawGraph();
+      });
+    }
+    if ($('#graphChemTitrationPlay')) {
+      $('#graphChemTitrationPlay').addEventListener('click', function () {
+        var range = $('#graphChemTitrationV');
+        if (!range || graphChemCurrentModel() !== 'titration') return;
+        if (GRAPH_CHEM_TITRATION_TIMER) {
+          clearInterval(GRAPH_CHEM_TITRATION_TIMER);
+          GRAPH_CHEM_TITRATION_TIMER = 0;
+          $('#graphChemTitrationPlay').textContent = '自动滴定';
+          return;
+        }
+        var vMax = Math.max(5, Math.abs(Number($('#graphChemC') ? $('#graphChemC').value : 25) || 25));
+        range.max = String(vMax);
+        range.value = '0';
+        $('#graphChemTitrationPlay').textContent = '暂停滴定';
+        drawGraph();
+        GRAPH_CHEM_TITRATION_TIMER = setInterval(function () {
+          var current = Number(range.value) || 0;
+          var next = Math.min(vMax, current + vMax / 140);
+          range.value = String(next);
+          drawGraph();
+          if (next >= vMax) {
+            clearInterval(GRAPH_CHEM_TITRATION_TIMER);
+            GRAPH_CHEM_TITRATION_TIMER = 0;
+            $('#graphChemTitrationPlay').textContent = '自动滴定';
+          }
+        }, 55);
+      });
+    }
+    function graphChemAnimateTemp(target) {
+      if (GRAPH_CHEM_TEMP_RAF) cancelAnimationFrame(GRAPH_CHEM_TEMP_RAF);
+      var input = $('#graphChemA');
+      if (!input || graphChemCurrentModel() !== 'solubility') return;
+      var from = Math.max(0, Math.min(100, Number(input.value) || 0));
+      var start = 0;
+      function step(ts) {
+        if (!start) start = ts;
+        var u = Math.min(1, (ts - start) / 520);
+        var eased = u * u * (3 - 2 * u);
+        input.value = String(graphPractical(from + (target - from) * eased));
+        if (GRAPH_MODEL_VIEW === 'chemistry') drawGraph();
+        if (u < 1) GRAPH_CHEM_TEMP_RAF = requestAnimationFrame(step);
+        else {
+          GRAPH_CHEM_TEMP_RAF = 0;
+          input.value = String(target);
+          drawGraph();
+        }
+      }
+      GRAPH_CHEM_TEMP_RAF = requestAnimationFrame(step);
+    }
+    if ($('#graphChemSolCool')) {
+      $('#graphChemSolCool').addEventListener('click', function () { graphChemAnimateTemp(20); });
+    }
+    if ($('#graphChemSolHeat')) {
+      $('#graphChemSolHeat').addEventListener('click', function () { graphChemAnimateTemp(100); });
+    }
     graphBioSyncFields();
     graphChemSyncFields();
     graphNormalizeCurveRows();
@@ -11182,6 +11420,91 @@
       formulaRenderStudyMark();
       formulaRenderCards();
     }
+    formulaRenderTableIfOpen();
+  }
+
+  /* ---------- 公式库：可检索表（学科 / 专题 / 关键字） ---------- */
+  var FORMULA_TABLE_ON = false;
+  var FORMULA_TABLE_CAT = 'all';
+  var FORMULA_TABLE_TOPIC = '';
+  var FORMULA_CAT_LABEL = { math: '数学', physics: '物理', chem: '化学', mine: '我的' };
+  function formulaTableItems() {
+    var kw = FORMULA_QUERY.toLowerCase();
+    return FORMULAS.filter(function (item) {
+      if (FORMULA_TABLE_CAT !== 'all' && item.cat !== FORMULA_TABLE_CAT) return false;
+      if (FORMULA_TABLE_TOPIC && (item.topic || '综合') !== FORMULA_TABLE_TOPIC) return false;
+      if (kw) {
+        var hay = (item.name + ' ' + item.formula + ' ' + (item.desc || '') + ' ' + (item.topic || '') + ' ' + (item.cat || '')).toLowerCase();
+        if (hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+  }
+  function formulaTableTopics() {
+    var seen = [];
+    FORMULAS.forEach(function (item) {
+      if (FORMULA_TABLE_CAT !== 'all' && item.cat !== FORMULA_TABLE_CAT) return;
+      var t = item.topic || '综合';
+      if (seen.indexOf(t) === -1) seen.push(t);
+    });
+    return seen;
+  }
+  function formulaTableMode(item) {
+    if (typeof item.calc === 'function') return '函数';
+    if (item.expr && String(item.expr).trim()) return '可算';
+    return '速查';
+  }
+  function formulaTableRender() {
+    var body = $('#formulaTableBody');
+    if (!body) return;
+    var topicSel = $('#formulaTableTopic');
+    if (topicSel) {
+      var topics = formulaTableTopics();
+      if (FORMULA_TABLE_TOPIC && topics.indexOf(FORMULA_TABLE_TOPIC) === -1) FORMULA_TABLE_TOPIC = '';
+      topicSel.innerHTML = '<option value="">全部专题</option>' + topics.map(function (t) {
+        return '<option value="' + resEsc(t) + '">' + resEsc(t) + '</option>';
+      }).join('');
+      topicSel.value = FORMULA_TABLE_TOPIC;
+    }
+    var items = formulaTableItems();
+    var count = { math: 0, physics: 0, chem: 0, mine: 0 };
+    items.forEach(function (item) { count[item.cat] = (count[item.cat] || 0) + 1; });
+    var note = $('#formulaTableNote');
+    if (note) note.textContent = '共 ' + items.length + ' 条（数学 ' + count.math + ' / 物理 ' + count.physics + ' / 化学 ' + count.chem + ' / 我的 ' + count.mine + '）';
+    if (!items.length) {
+      body.innerHTML = '<tr><td colspan="7" class="formula-table-empty">没有匹配的公式；换个学科、专题或关键词试试。</td></tr>';
+      return;
+    }
+    body.innerHTML = items.map(function (item) {
+      var mode = formulaTableMode(item);
+      return '<tr class="formula-table-row' + (item.id === FORMULA_ID ? ' is-active' : '') + '" data-formula-table-id="' + resEsc(item.id) + '" tabindex="0">' +
+        '<td>' + resEsc(FORMULA_CAT_LABEL[item.cat] || item.cat || '') + '</td>' +
+        '<td class="formula-table-topic">' + resEsc(item.topic || '综合') + '</td>' +
+        '<td class="formula-table-name">' + resEsc(item.name) + (item.kind === 'secondary' ? ' <span class="formula-card-kind">二级结论</span>' : '') + '</td>' +
+        '<td class="formula-table-formula">' + resEsc(item.formula) + '</td>' +
+        '<td><span class="formula-table-mode ' + (mode === '速查' ? 'is-ref' : 'is-calc') + '">' + mode + '</span></td>' +
+        '<td>' + resEsc(item.unit || '—') + '</td>' +
+        '<td class="formula-table-desc">' + resEsc(item.desc || '—') + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+  function formulaRenderTableIfOpen() { if (FORMULA_TABLE_ON) formulaTableRender(); }
+  function formulaTableSetOpen(open) {
+    FORMULA_TABLE_ON = !!open;
+    var block = $('#formulaTableBlock');
+    var btn = $('#formulaTableToggle');
+    if (block) block.hidden = !FORMULA_TABLE_ON;
+    if (btn) {
+      btn.setAttribute('aria-pressed', FORMULA_TABLE_ON ? 'true' : 'false');
+      btn.textContent = FORMULA_TABLE_ON ? '收起可检索表' : '可检索表';
+    }
+    if (FORMULA_TABLE_ON) formulaTableRender();
+  }
+  function formulaTableJump(row) {
+    if (!row) return;
+    var id = row.getAttribute('data-formula-table-id');
+    var target = FORMULAS.filter(function (item) { return item.id === id; })[0];
+    if (target) formulaJumpTo(target);
   }
 
   function formulaCurrent() {
@@ -11790,6 +12113,36 @@
         formulaRenderList(true);
       });
     }
+    if ($('#formulaTableToggle')) {
+      $('#formulaTableToggle').addEventListener('click', function () {
+        formulaTableSetOpen(!FORMULA_TABLE_ON);
+      });
+    }
+    if ($('#formulaTableCat')) {
+      $('#formulaTableCat').addEventListener('change', function () {
+        FORMULA_TABLE_CAT = this.value;
+        FORMULA_TABLE_TOPIC = '';
+        formulaTableRender();
+      });
+    }
+    if ($('#formulaTableTopic')) {
+      $('#formulaTableTopic').addEventListener('change', function () {
+        FORMULA_TABLE_TOPIC = this.value;
+        formulaTableRender();
+      });
+    }
+    if ($('#formulaTableBody')) {
+      $('#formulaTableBody').addEventListener('click', function (event) {
+        formulaTableJump(event.target.closest('[data-formula-table-id]'));
+      });
+      $('#formulaTableBody').addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        var row = event.target.closest('[data-formula-table-id]');
+        if (!row) return;
+        event.preventDefault();
+        formulaTableJump(row);
+      });
+    }
     if ($('#formulaLevelFilter')) {
       $('#formulaLevelFilter').addEventListener('change', function () {
         FORMULA_LEVEL = this.value;
@@ -12025,6 +12378,12 @@
   function readSharedTextFile(file) {
     if (window.MOJ_WORDS && typeof window.MOJ_WORDS.readTextFile === 'function') {
       return window.MOJ_WORDS.readTextFile(file);
+    }
+    if (file && /\.docx$/i.test(file.name) && window.MOJU_LAZY && typeof window.MOJU_LAZY.ensure === 'function') {
+      return window.MOJU_LAZY.ensure('words').then(function () {
+        if (window.MOJ_WORDS && typeof window.MOJ_WORDS.readTextFile === 'function') return window.MOJ_WORDS.readTextFile(file);
+        throw new Error('文档抽取层尚未加载');
+      });
     }
     return new Promise(function (resolve, reject) {
       if (!file) { reject(new Error('没有选择文件')); return; }

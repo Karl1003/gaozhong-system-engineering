@@ -5,7 +5,8 @@
   var KEY = 'wb-reading-panels';
   var store = {};
   try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
-  var D = { size: 0, line: 0, measure: 0, contrast: 0 };
+  var D = { size: 0, line: 0, measure: 0, contrast: 0, font: 0 };
+  var RD_FONTS = ['', 'var(--font-reading), "Libre Baskerville", "Noto Serif SC", Georgia, serif', '"LXGW WenKai", "Kaiti SC", KaiTi, serif', 'var(--body), "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif', '"Source Serif 4", "Newsreader", "Noto Serif SC", Georgia, serif', '"LXGW Neo XiHei", "Noto Sans SC", sans-serif', '"Playfair Display", "Noto Serif SC", Georgia, serif', '"Cormorant Garamond", "LXGW WenKai", Georgia, serif'];
 
   function globals() {
     var cs = getComputedStyle(document.documentElement);
@@ -23,7 +24,8 @@
       size: s.size || g.size,
       line: s.line || g.line,
       measure: s.measure || g.measure,
-      contrast: s.contrast || g.contrast
+      contrast: s.contrast || g.contrast,
+      font: s.font || 0
     };
   }
   function save(key, s) {
@@ -35,6 +37,7 @@
     el.style.setProperty('--rd-line', String(s.line));
     el.style.setProperty('--rd-measure', String(s.measure));
     el.setAttribute('data-rd-contrast', s.contrast >= 2 ? 'strong' : 'normal');
+    if (RD_FONTS[s.font || 0]) el.style.setProperty('--rd-font', RD_FONTS[s.font || 0]); else el.style.removeProperty('--rd-font');
   }
   function bar(el, key) {
     var s = state(key);
@@ -59,6 +62,7 @@
     };
     box.appendChild(btn('A−', '字号减一档', function () { step(-1); }));
     box.appendChild(btn('A＋', '字号加一档', function () { step(1); }));
+    box.appendChild(btn('字族', '默认 / 文楷 / 黑体 / 西文衬线 / 新晰黑 / 编辑衬线 / 古典衬线', function () { s.font = ((s.font || 0) + 1) % RD_FONTS.length; save(key, s); paint(el, s); }));
     box.appendChild(btn('行距', '紧凑 / 标准 / 宽松', function () { cycle('line', [1.55, 1.72, 1.95]); }));
     box.appendChild(btn('字宽', '窄 / 中 / 宽', function () { cycle('measure', [56, 72, 96]); }));
     box.appendChild(btn('对比', '标准 / 加强', function () { cycle('contrast', [1, 2]); }));

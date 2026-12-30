@@ -26,7 +26,7 @@ description: 五项原则之「模块化（含小型化）」：一模块一责�
 1. 确认目标模块的 `manifest.id`、文件归属和已有公开接口；先跑机检看当前最大文件和超限项。
 2. 找到改动真正归属的模块；若目标文件接近上限，先拆出独立模块并补契约，再加功能。
 3. 优先复用宿主 `ctx` 或已登记的 `WB.*` 接口；没有才扩接口，并写进契约；共用能力抽成一个函数或一个文件，不复制粘贴。
-4. 改动只落在自己包内文件；共享件（`app.js`、`modules.index.js`、`data.js`、`styles/increments.css`、`content/**`、`scripts/**`）由主线统一合入。
+4. 改动只落在自己包内文件；共享件（`app.js`、`contracts/module-contract.json`、`src/view-registry.js`、`data.js`、`styles/increments.css`、`content/**`、`scripts/**`）由主线统一合入。
 5. 跑模块化机检与 `check-all.ps1`，确认没有新增跨模块引用、拆完后关键信息仍在一屏内可定位。
 
 ## 反例

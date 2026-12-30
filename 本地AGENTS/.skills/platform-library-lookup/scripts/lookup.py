@@ -164,6 +164,38 @@ def collect():
                          "path": "数据收集/平台资源库/马维斯/" + f.name, "entry": "平台文档"})
     except Exception:
         pass
+    st = DC / "平台资源库" / "商汤小浣熊"
+    try:
+        for f in sorted((st / "11-实现原理深挖").glob("*.md")):
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+            lines = [x.strip() for x in txt.splitlines() if x.strip() and not x.strip().startswith("#") and not x.strip().startswith(">") and not x.strip().startswith("|") and not x.strip().startswith("```")]
+            ds = re.sub(r"\s+", " ", lines[0])[:180] if lines else f.stem
+            rows.append({"type": "principle", "platform": "商汤小浣熊", "sub": "实现原理深挖",
+                         "name": f.stem, "text": f.stem + " " + ds, "desc": ds,
+                         "path": "数据收集/平台资源库/商汤小浣熊/11-实现原理深挖/" + f.name, "entry": "机制文档"})
+    except Exception:
+        pass
+    try:
+        for f in sorted((st / "10-可复用模板").glob("*.md")):
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+            lines = [x.strip() for x in txt.splitlines() if x.strip() and not x.strip().startswith("#") and not x.strip().startswith(">") and not x.strip().startswith("|") and not x.strip().startswith("```")]
+            ds = re.sub(r"\s+", " ", lines[0])[:180] if lines else f.stem
+            rows.append({"type": "template", "platform": "商汤小浣熊", "sub": "可复用模板",
+                         "name": f.stem, "text": f.stem + " " + ds, "desc": ds,
+                         "path": "数据收集/平台资源库/商汤小浣熊/10-可复用模板/" + f.name, "entry": "模板"})
+    except Exception:
+        pass
+    try:
+        f = st / "09-学业工作台映射" / "能力映射-学业工作台.md"
+        if f.exists():
+            txt = f.read_text(encoding="utf-8", errors="ignore")
+            lines = [x.strip() for x in txt.splitlines() if x.strip() and not x.strip().startswith("#") and not x.strip().startswith(">") and not x.strip().startswith("|") and not x.strip().startswith("```")]
+            ds = re.sub(r"\s+", " ", lines[0])[:180] if lines else f.stem
+            rows.append({"type": "mapping", "platform": "商汤小浣熊", "sub": "学业工作台映射",
+                         "name": "能力映射-学业工作台", "text": "能力映射 学业工作台 " + txt, "desc": ds,
+                         "path": "数据收集/平台资源库/商汤小浣熊/09-学业工作台映射/能力映射-学业工作台.md", "entry": "映射说明"})
+    except Exception:
+        pass
     return rows
 
 def main():

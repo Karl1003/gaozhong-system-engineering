@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/SX */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-SX"]={"schema":"workbench/topics/v1","version":"1.0.0"};
 window.WB_TOPICS = window.WB_TOPICS || {};
 window.WB_TOPICS["SX"] = {
   "schemaVersion": 2,
@@ -521,6 +522,38 @@ window.WB_TOPICS["SX"] = {
             "card",
             "quiz"
           ]
+        },
+        {
+          "id": "SX-T-BD-M11",
+          "term": "同解变形合法性检查",
+          "gloss": "每步先查定义域与可逆性，再查符号，最后回代验根",
+          "steps": [
+            "查定义域",
+            "查可逆性",
+            "查符号",
+            "回代验根"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "SX-C-1337",
+              "SX-C-1338",
+              "SX-C-1340"
+            ],
+            "quiz": [],
+            "method": "MS-20261222-SX-02"
+          },
+          "deep": {
+            "detail": "同解变形要求每一步在定义域内等价；平方、去分母、乘含参式、约公因式都可能改变解集。",
+            "pitfalls": [
+              "两边同乘含参式不讨论符号",
+              "平方后不回代",
+              "约去公因式导致失根"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
         }
       ],
       "toolEdges": [
@@ -578,8 +611,8 @@ window.WB_TOPICS["SX"] = {
         "按步骤求解并验取等与边界",
         "写解集、最值或范围结论"
       ],
-      "revision": 3,
-      "updated": "2026-12-17",
+      "revision": 4,
+      "updated": "2026-12-22",
       "openSlots": [
         {
           "id": "SX-T-BD-S01",
@@ -631,6 +664,16 @@ window.WB_TOPICS["SX"] = {
           ],
           "status": "open",
           "accept": "抛物线与 x 轴位置关系三情形图"
+        },
+        {
+          "id": "SX-T-BD-S06",
+          "kind": "method",
+          "name": "同解变形合法性检查卡",
+          "at": [
+            "SX-T-BD-M11"
+          ],
+          "status": "filled",
+          "accept": "补定义域—可逆性—符号—回代四查卡"
         }
       ]
     },
@@ -1850,12 +1893,13 @@ window.WB_TOPICS["SX"] = {
           },
           "level": "core",
           "refs": {
-            "cards": [],
+            "cards": [
+              "KP-20261221-SX-01"
+            ],
             "quiz": [],
             "figures": []
           },
           "gap": [
-            "card",
             "quiz",
             "figure"
           ]
@@ -2304,6 +2348,35 @@ window.WB_TOPICS["SX"] = {
             "methodRef",
             "quiz"
           ]
+        },
+        {
+          "id": "SX-T-FX-M10",
+          "term": "图象变换点代换",
+          "gloss": "用关键点代换验证平移、伸缩、对称与翻折",
+          "steps": [
+            "抓关键点",
+            "写对应点",
+            "连点验证",
+            "判零点/参数"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "KP-20261221-SX-01"
+            ],
+            "quiz": [],
+            "method": "MS-20261221-SX-01"
+          },
+          "deep": {
+            "detail": "对 x 左加右减、对 y 上加下减；横向伸缩倍率取倒数。",
+            "pitfalls": [
+              "f(x+a) 平移方向记反",
+              "横向伸缩倍率写成 a"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
         }
       ],
       "toolEdges": [
@@ -2362,8 +2435,8 @@ window.WB_TOPICS["SX"] = {
         "选角度（代数写步骤·图像看选填）与方法",
         "验边界与取等，写结论"
       ],
-      "revision": 4,
-      "updated": "2026-12-18",
+      "revision": 5,
+      "updated": "2026-12-21",
       "openSlots": [
         {
           "id": "SX-T-FX-S01",
@@ -2393,7 +2466,7 @@ window.WB_TOPICS["SX"] = {
           "at": [
             "SX-T-FX-C01"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补平移/伸缩/对称/翻折卡，挂到综合与图象特征"
         },
         {

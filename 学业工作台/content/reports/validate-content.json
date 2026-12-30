@@ -1,7 +1,7 @@
 {
   "schemaVersion": "content/v1",
   "kind": "content-manifest",
-  "generatedAt": "2026-12-21T23:58:14.245Z",
+  "generatedAt": "2026-12-30T13:08:29.324Z",
   "source": {
     "knowledge": "学业工作台-数据-v3.8.11.json",
     "build": "建设区/AI主题全景.html",
@@ -33,14 +33,14 @@
     "source": "content/quarantine/quiz/"
   },
   "boardHashes": {
-    "HX-B01": "sha256:d4b3feb16a15e7311f5fa9db67db9e44dc6983dcb32ebf6dbda7c673b64eca05",
-    "HX-B02": "sha256:11341d86f23c31b5f014b059d9902807a0658bde7e287fc77fc85bb4e8e8a458",
+    "HX-B01": "sha256:59df2771aa3040fc83d7b002799668e0b917edc5a18d9b8ba572f02190990b67",
+    "HX-B02": "sha256:5d6e0a6d506a36f15129b60a9645a1152d0b98ffe200641db6833c46f7f783ec",
     "HX-B03": "sha256:4f3242c12425b5ef570c74041cc0daf8de675c035359714b0b58c2ded272811e",
     "HX-B04": "sha256:4002da57ca3d3c7a50a770762283d77631dde79aa83f737fb2e4739f362e74b3",
     "HX-B05": "sha256:a62f7941ff3d210fc40ac74439f7854996eb9bda2a7465d3498939a15b09607e",
     "HX-B06": "sha256:f7b8675e040bd85d1bc06870c7ed69d5af2297230911d1fa115db688878da314",
     "HX-B07": "sha256:4e6f060d05974119f00ea9463d6254e111fc62cc76d6b0de8136996004fb91ab",
-    "SW-B01": "sha256:c16894b3d486ef2d9b77d6dc0089eedf52c6d052d8ce7ed7ea7f9cb32d9fbd6f",
+    "SW-B01": "sha256:800f4b8c8e12d30ed7976ca5e5681005cbd93076ac36a9059065785ed32d44cc",
     "SW-B02": "sha256:fd2f3cd88849b2bf3e77fa20af2147827601ffe384e6c30faaec51e29926dad2",
     "SW-B03": "sha256:48d1f866e8d21a1f853adb9c2ff2dc8f406cebe7ad25b1863d1853886ea72a47",
     "SW-B04": "sha256:c4317c534d41f07886dfdfb468eacb437a5b53a3c04e8e2921cd07e98b0a4bab",
@@ -50,18 +50,18 @@
     "SX-B01": "sha256:a7b08e3858a5d25304961abf80024babfe10c0b69c703af4f0a9fa982f76cc69",
     "SX-B02": "sha256:35748923adc4816d8b26556a173fc40e68e3be3a926376d90b621cad7eba862f",
     "SX-B03": "sha256:924416e11b410856ae8ff210b3d6c197da76cfaab44df3df014169ade61a5804",
-    "SX-B04": "sha256:7bfd5761e1b2ca16eb60d56e2f14e0961f2373b4815e44cb795e0d79888f64d7",
+    "SX-B04": "sha256:333bd9a3faa194cb592163f6c0a63ba03843ef0a8b42f28c033ce7fce5ea8085",
     "SX-B05": "sha256:47570f7280a316a8701805772a9de318ec02c14c7aa076d5e01a10908504f9a2",
     "SX-B06": "sha256:101cbce7fd79bc4c06c4540ad5019f9668a2f6b3bd0d3ddd29d5cf2decf803b6",
     "SX-B07": "sha256:096a669fd3dca562d907f871bd42818c3b9bd2bfa52b6bb30c447d8c8d2f7d5c",
     "SX-B08": "sha256:7e26ccba973cdf70eabdaede616d62546be0308c846b71c30d0663567d371552",
     "SX-B09": "sha256:b32968372654e55427d326916b6c4081c19a386a5f6885d4b50fd921608317e6",
-    "WL-B01": "sha256:47ca9bd32027df98d438dc429d4dcde5ea0d93ec2ec1d7fe21bd929beed5295a",
-    "WL-B02": "sha256:d3ec98fc17bce07bdc90b806ab70dd8a91bf970148b5a188a5c43e1d0915e87e",
-    "WL-B03": "sha256:a5a6d69a06473900aac848c085348dba0b638cdc37f2b9883a24377eb13bd9f4",
-    "WL-B04": "sha256:3538d86d5ceb3cc4a68b256d65412af671d55333a99b4509c99746bcc9a35322",
+    "WL-B01": "sha256:9d1c24a2756cd0d09fed6a28a66b232a3625d75b535e216ef8ed8074778b5cf7",
+    "WL-B02": "sha256:1e09652a1e00ded52f648ef313aa1f06479a5b0f700588ce64404c14f36919ba",
+    "WL-B03": "sha256:bc2bd688270e60463915d92e11caa3ff0d7a4037e0c26c711842dbb4fcbdee90",
+    "WL-B04": "sha256:aaadb504535af824f52660aa140cbe99da6ce3d886aa14e8edf9776ed85ea381",
     "WL-B05": "sha256:0262515dc02c2f79ac3ea99219986f9c29606d45e74eae4de42bc80e856a9833",
-    "WL-B06": "sha256:688032c1dccb23b1029bfb1add0906322350b8511676441bab5a2fe1f0c8a446",
+    "WL-B06": "sha256:3e4f60f94bf65c716c0fb771ef1a5716ee20da8cafce0f460fda8b6d5372a9dc",
     "YW-B01": "sha256:1dd3590fca917a9643ca07c7e2420795380fa38f7313a8be4dcb94cda20ddd62",
     "YW-B02": "sha256:64f18d1c91801b9f10de3993865d4768e20609af429e99a39adecac73a6a1339",
     "YW-B03": "sha256:a420209986c4090dbb09cd58c691f6566702e9d86bd101caa66360d097734579",
@@ -93,14 +93,14 @@
       "title": "无机化学",
       "subject": "化学",
       "cards": 115,
-      "hash": "sha256:d4b3feb16a15e7311f5fa9db67db9e44dc6983dcb32ebf6dbda7c673b64eca05"
+      "hash": "sha256:59df2771aa3040fc83d7b002799668e0b917edc5a18d9b8ba572f02190990b67"
     },
     {
       "id": "HX-B02",
       "title": "结构化学",
       "subject": "化学",
       "cards": 72,
-      "hash": "sha256:11341d86f23c31b5f014b059d9902807a0658bde7e287fc77fc85bb4e8e8a458"
+      "hash": "sha256:5d6e0a6d506a36f15129b60a9645a1152d0b98ffe200641db6833c46f7f783ec"
     },
     {
       "id": "HX-B03",
@@ -142,7 +142,7 @@
       "title": "细胞生物学",
       "subject": "生物",
       "cards": 141,
-      "hash": "sha256:c16894b3d486ef2d9b77d6dc0089eedf52c6d052d8ce7ed7ea7f9cb32d9fbd6f"
+      "hash": "sha256:800f4b8c8e12d30ed7976ca5e5681005cbd93076ac36a9059065785ed32d44cc"
     },
     {
       "id": "SW-B02",
@@ -212,7 +212,7 @@
       "title": "三角与向量",
       "subject": "数学",
       "cards": 41,
-      "hash": "sha256:7bfd5761e1b2ca16eb60d56e2f14e0961f2373b4815e44cb795e0d79888f64d7"
+      "hash": "sha256:333bd9a3faa194cb592163f6c0a63ba03843ef0a8b42f28c033ce7fce5ea8085"
     },
     {
       "id": "SX-B05",
@@ -254,28 +254,28 @@
       "title": "力学",
       "subject": "物理",
       "cards": 189,
-      "hash": "sha256:47ca9bd32027df98d438dc429d4dcde5ea0d93ec2ec1d7fe21bd929beed5295a"
+      "hash": "sha256:9d1c24a2756cd0d09fed6a28a66b232a3625d75b535e216ef8ed8074778b5cf7"
     },
     {
       "id": "WL-B02",
       "title": "振动与波",
       "subject": "物理",
       "cards": 63,
-      "hash": "sha256:d3ec98fc17bce07bdc90b806ab70dd8a91bf970148b5a188a5c43e1d0915e87e"
+      "hash": "sha256:1e09652a1e00ded52f648ef313aa1f06479a5b0f700588ce64404c14f36919ba"
     },
     {
       "id": "WL-B03",
       "title": "热学",
       "subject": "物理",
       "cards": 54,
-      "hash": "sha256:a5a6d69a06473900aac848c085348dba0b638cdc37f2b9883a24377eb13bd9f4"
+      "hash": "sha256:bc2bd688270e60463915d92e11caa3ff0d7a4037e0c26c711842dbb4fcbdee90"
     },
     {
       "id": "WL-B04",
       "title": "电磁学",
       "subject": "物理",
       "cards": 151,
-      "hash": "sha256:3538d86d5ceb3cc4a68b256d65412af671d55333a99b4509c99746bcc9a35322"
+      "hash": "sha256:aaadb504535af824f52660aa140cbe99da6ce3d886aa14e8edf9776ed85ea381"
     },
     {
       "id": "WL-B05",
@@ -289,7 +289,7 @@
       "title": "近代物理",
       "subject": "物理",
       "cards": 90,
-      "hash": "sha256:688032c1dccb23b1029bfb1add0906322350b8511676441bab5a2fe1f0c8a446"
+      "hash": "sha256:3e4f60f94bf65c716c0fb771ef1a5716ee20da8cafce0f460fda8b6d5372a9dc"
     },
     {
       "id": "YW-B01",

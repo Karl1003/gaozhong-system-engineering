@@ -59,3 +59,4 @@ description: 五项原则之「一体化（集成＋统一）」：把模块接�
 - 2026-12-17：建立；接入 `check-modules --only=集成化`、`check-bases` 与 `check-motion`；统一性同源检查另立 Skill。
 - 2026-12-23：七项原则 v3.0 校正——集成化强调「接成一条用户路径、同一动作源」；统一性扩为「同一套界面语法」六层。
 - 2026-12-23：五项原则 v4.0 合并——原 `principle-unification`（统一性）并入本条，统称「一体化（集成＋统一）」；机检 `--only=一体化` 同时覆盖路由/令牌/跨模块与模块 id/裸 hex 检查，旧参数自动映射；补动作注册表、状态矩阵与「遮掉标签仍像原生」判据。
+- 2026-12-23：下一步选择状态收为单源：总览主卡与顶栏共用 `prefs.swap`（`nextBestPrefsSwap`），开始/恢复学习块时归零；`ls-dismiss` 同源暴露给按钮、命令面板与页内助手，去除两套 cursor 偏移；验证 `check-usability.mjs`、`check-modules --only=一体化`。

@@ -4,7 +4,6 @@
  */
 (function (WB) {
   'use strict';
-
   const manifest = {
     id: 'practice',
     title: '真实题库',
@@ -14,7 +13,6 @@
     version: '3.0.0',
     data: ['practice']
   };
-
   const SUBJECT_ORDER = ['SX', 'WL', 'HX', 'SW', 'YY', 'YW'];
   const SUBJECT_NAME = { SX: '数学', WL: '物理', HX: '化学', SW: '生物', YY: '英语', YW: '语文' };
   const MODES = [
@@ -25,7 +23,6 @@
   ];
   const STORE_KEY = 'wb-practice-v2';
   const KATEX = { loaded: false, pending: false, queue: [] };
-
   const PB = WB.practiceBank;
   const elText = PB.elText;
   const fillBlankCount = PB.fillBlankCount;
@@ -80,12 +77,10 @@
     root._pr = st;
     return st;
   }
-
   function saveLast(st) {
     st.store.last = { source: st.source, subject: st.subject, method: st.method, idx: st.idx };
     writeStore(st.doc, st.store);
   }
-
   function customMode(st) {
     return st.mode === 'follow' || st.mode === 'review';
   }
@@ -117,13 +112,12 @@
     }
     if (!st.filter) return items;
     return items.filter(function (x) {
-      const d = st.store.done[x.id] || '';
+      const d = statusOf(st, x);
       if (st.filter === 'unseen') return !d;
       if (st.filter === 'wrong') return d === 'wrong';
       return true;
     });
   }
-
   function kindCounts(st) {
     const c = { all: 0, choice: 0, fill: 0, subjective: 0 };
     baseFiltered(st).forEach(function (x) {
@@ -136,11 +130,12 @@
   }
 
   function groupStats(st) {
-    const counts = { right: 0, wrong: 0, viewed: 0, unseen: 0 };
+    const counts = { right: 0, wrong: 0, self: 0, viewed: 0, unseen: 0 };
     baseFiltered(st).forEach(function (x) {
-      const d = st.store.done[x.id] || '';
+      const d = statusOf(st, x);
       if (d === 'right') counts.right += 1;
       else if (d === 'wrong') counts.wrong += 1;
+      else if (d === 'self-pass' || d === 'self-keep') counts.self += 1;
       else if (d === 'viewed') counts.viewed += 1;
       else counts.unseen += 1;
     });
@@ -162,11 +157,10 @@
     return SUBJECT_ORDER.filter(function (c) { return by[c] > 0; });
   }
 
-  function statusOf(st, item) {
-    return st.store.done[item.id] || '';
-  }
-
-  function logAttempt(st, item, ok) {
+  function statusOf(st, item) { const d = st.store.done[item.id] || ''; const selfKind = item.kind === 'example' || item.kind === 'exercise' || item.kind === 'subjective' || (item.kind === 'fill' && isSelfFill(item)); return selfKind && (d === 'right' || d === 'wrong') ? 'self-' + (d === 'right' ? 'pass' : 'keep') : d; }
+  function statusText(d) { return d === 'right' ? '已答对' : d === 'wrong' ? '待巩固' : d === 'self-pass' ? '自评：会了（未验证）' : d === 'self-keep' ? '自评：还需巩固（未验证）' : '已练'; }
+  function selfHint(d) { return d === 'self-pass' || d === 'self-keep' ? '<span class="pr-hint">' + statusText(d) + '</span>' : ''; }
+  function logAttempt(st, item, ok, self) {
     const win = st.doc.defaultView || globalThis;
     const LS = win.WB && win.WB.LS;
     if (!LS || !LS.events || !LS.events.append) return;
@@ -175,13 +169,13 @@
     const metaSec = followLike && st.customMeta ? (st.customMeta.secId || '') : '';
     const refs = {
       questionId: item.id, subject: rel.subject || item.subject || st.subject, source: item.source || st.source || '',
-      secId: rel.secId || (st.customMeta && st.customMeta.secId) || '',
-      typeId: rel.typeId || '', level: rel.level || '',
-      title: item.id, errorTag: ok ? '' : '错因未标'
+      secId: followLike ? (rel.secId || metaSec || '') : '',
+      typeId: followLike ? (rel.typeId || '') : '', level: followLike ? (rel.level || '') : '',
+      title: item.id, errorTag: ok || self ? '' : '错因未标'
     };
     if (followLike) { const uid = rel.secId || metaSec || ''; if (uid) refs.unitId = uid; }
-    const selfReported = item.kind === 'example' || item.kind === 'exercise' || item.kind === 'subjective' || (item.kind === 'fill' && isSelfFill(item));
-    try { LS.events.append({ kind: 'quiz_attempt', refs: refs, value: { correct: !!ok, result: ok ? 'correct' : 'wrong', mode: st.mode, self: selfReported } }); } catch (e) { /* 记录失败不阻断练习 */ }
+    const value = self ? { correct: null, result: 'self', selfVerdict: ok ? 'pass' : 'keep', mode: st.mode, self: true } : { correct: !!ok, result: ok ? 'correct' : 'wrong', mode: st.mode, self: false };
+    try { LS.events.append({ kind: 'quiz_attempt', refs: refs, value: value }); } catch (e) { /* 记录失败不阻断练习 */ }
   }
 
   function tagError(st, item, tag) {
@@ -196,7 +190,8 @@
   function markDone(st, item, status) {
     st.store.done[item.id] = status;
     writeStore(st.doc, st.store);
-    if (status === 'right' || status === 'wrong') logAttempt(st, item, status === 'right');
+    if (status === 'self-pass' || status === 'self-keep') logAttempt(st, item, status === 'self-pass', true);
+    else if (status === 'right' || status === 'wrong') logAttempt(st, item, status === 'right', false);
   }
 
   function resetQuestion(st) {
@@ -244,13 +239,13 @@
       const cur = statusOf(st, item);
       return `<div class="pr-steps">${idea}${solution}${reflection}</div>
         <p class="pr-note">${esc(item.note || '')}</p>
-        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">看懂且会做</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button>${cur === 'right' ? '<span class="pr-hint">已记为会做</span>' : cur === 'wrong' ? '<span class="pr-hint">已记为还需巩固</span>' : ''}</div>
+        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">看懂且会做</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button>${selfHint(cur)}</div>
         ${cur === 'wrong' ? errorTagRow(st, item) : ''}`;
     }
     if (item.kind === 'exercise') {
       const cur = statusOf(st, item);
       return `<p class="pr-note">${esc(item.note || '教材原题摘录，无标准答案。')}</p>
-        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">对照课本后会了</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button>${cur === 'right' ? '<span class="pr-hint">已记为会做</span>' : cur === 'wrong' ? '<span class="pr-hint">已记为还需巩固</span>' : ''}</div>
+        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">对照课本后会了</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button>${selfHint(cur)}</div>
         ${cur === 'wrong' ? errorTagRow(st, item) : ''}`;
     }
     const done = isAnswered(st);
@@ -277,14 +272,14 @@
       const show = st.revealed.answer;
       return `<div class="pr-actions"><button class="btn small" data-pr-act="reveal" data-key="answer">${show ? '收起答案与解析' : '对照参考答案'}</button><span class="pr-hint" data-ex>先在横线上填写，再对照答案自评。</span></div>
         ${show ? `<div class="pr-answer"><div class="pr-answer-label">参考答案</div><div class="pr-rich">${elText(ctx, item.answer || '见解析')}</div>${item.solution ? `<div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div>` : ''}</div>
-        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">会了</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button></div>
+        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">会了</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button>${selfHint(statusOf(st, item))}</div>
         ${statusOf(st, item) === 'wrong' ? errorTagRow(st, item) : ''}` : ''}`;
     }
     if (item.kind === 'subjective') {
       const show = st.revealed.answer;
       return `<div class="pr-actions"><button class="btn small" data-pr-act="reveal" data-key="answer">${show ? '收起答案与解析' : '查看答案与解析'}</button></div>
         ${show ? `<div class="pr-answer"><div class="pr-answer-label">参考答案</div><div class="pr-rich">${elText(ctx, item.answer || '见解析')}</div>${item.solution ? `<div class="pr-answer-label">解析</div><div class="pr-rich">${elText(ctx, item.solution)}</div>` : ''}</div>
-        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">会了</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button></div>
+        <div class="pr-actions"><button class="btn small" data-pr-act="self" data-ok="1">会了</button><button class="btn ghost small" data-pr-act="self" data-ok="0">还需巩固</button>${selfHint(statusOf(st, item))}</div>
         ${statusOf(st, item) === 'wrong' ? errorTagRow(st, item) : ''}` : ''}`;
     }
     if (!done) return optionsHtml(st, ctx, item);
@@ -344,7 +339,7 @@
         ${item.page ? metaRow(ctx, '页码', item.page) : ''}
         ${item.knowledge && item.kind !== 'example' && item.kind !== 'exercise' ? metaRow(ctx, '考点', item.knowledge) : ''}
         ${item.methodName ? metaRow(ctx, '方法', item.methodName) : ''}
-        ${status ? `<div class="pr-meta-row"><span>状态</span><b>${esc(status === 'right' ? '已答对' : status === 'wrong' ? '待巩固' : '已练')}</b></div>` : ''}
+        ${status ? `<div class="pr-meta-row"><span>状态</span><b>${esc(statusText(status))}</b></div>` : ''}
       </div>
       <div class="pr-side-card pr-nav-card" data-px-id="practice-nav" data-px-name="题组导航">
         <div class="pr-side-title">题组导航</div>
@@ -379,27 +374,29 @@
     const item = cur && cur.item;
     const meta = st.customMeta || {};
     const types = meta.types || [];
-    const progress = `<div class="pr-progress"><span>本组已练 <b>${stats.right + stats.wrong}</b> / ${base.length}</span><span>答对 <b>${stats.right}</b> · 答错 <b>${stats.wrong}</b> · 答对率 <b>${stats.rate}</b></span></div>`;
+    const fSeen = {}, fQ = {}, fc = { indexed: 0, answers: 0 };
+    ((((st.doc && st.doc.defaultView) || {}).WB_LEARNING_SHARDS || {})[meta.subject || st.subject] || { questions: [] }).questions.forEach(function (q) { if (q && q.id) fQ[q.id] = q; });
+    types.forEach(function (t) { const qids = t.questionIds || []; if (!qids.length) { fc.indexed += Number(t.count) || 0; fc.answers += Number(t.count) || 0; } qids.forEach(function (id) { if (fSeen[id]) return; fSeen[id] = 1; fc.indexed += 1; const q = fQ[id]; if (q && ((q.statusEvidence && q.statusEvidence.hasAnswer === true) || (q.status === 'needs-repair' && Array.isArray(q.statusDefects) && q.statusDefects.indexOf('missing-answer') < 0))) fc.answers += 1; }); });
+    fc.answers = Math.max(fc.answers, types.reduce(function (n, t) { return n + Number(t.count || 0); }, 0));
+    if (st.mode === 'follow' && meta.missing) return `<div class="card pr-loading pr-empty-note"><b>${meta.secId ? '这一节（' + esc(meta.secId) + '）还没有接入学习关系索引' : '当前没有可用的课次'}</b><span>不会用别节的题顶替，也不会把证据写到别节。可以回解行相应换一节，或先用自由选题。</span><div class="pr-empty-acts"><button class="btn small" data-pr-act="mode" data-mode="free">去自由选题</button><button class="btn ghost small" data-nav="knowledge">去解行相应选一节</button><button class="btn ghost small" data-nav="today">回总览</button></div></div>`;
+    const progress = `<div class="pr-progress"><span>本组已练 <b>${stats.right + stats.wrong + stats.self}</b> / ${base.length}</span><span>答对 <b>${stats.right}</b> · 答错 <b>${stats.wrong}</b> · 自评（未验证）<b>${stats.self}</b> · 答对率 <b>${stats.rate}</b></span></div>`;
     const src = sourceSummary(st, ctx);
     let bar = '';
     if (st.mode === 'follow') {
       const total = types.reduce(function (n, t) { return n + Number(t.count || 0); }, 0);
-      bar = `<div class="pr-follow-head card">
-        <div class="pr-follow-top"><div><span class="kicker">跟课练${meta.defaulted ? ' · 默认第一节' : ''}</span><b>${esc(meta.title || '当前课次')}</b><span class="pr-hint">${meta.defaulted ? '当前没有进行中的课次，先展示这一节；可从总览或解行相应开始课次。答题会写回本节题型证据。' : '答题写回本节题型证据；答错自动进回炉。'}</span></div>${progress}</div>
-        ${types.length ? `<div class="pr-chips pr-type-chips"><button class="pr-chip${!meta.typeId ? ' is-on' : ''}" data-pr-act="ftype" data-type="">全部（${total}）</button>${types.map(function (t) {
-          return `<button class="pr-chip${meta.typeId === t.id ? ' is-on' : ''}" data-pr-act="ftype" data-type="${esc(t.id)}">${esc(t.name)}（${t.count}）</button>`;
-        }).join('')}</div>` : ''}
-      </div>`;
+      bar = `<div class="pr-follow-head card"><div class="pr-follow-top"><div><span class="kicker">跟课练${meta.defaulted ? ' · 默认第一节' : ''}</span><b>${esc(meta.title || '当前课次')}</b><span class="pr-hint">${meta.defaulted ? '当前没有进行中的课次，先展示这一节；可从总览或解行相应开始课次。答题会写回本节题型证据。' : '答题写回本节题型证据；答错自动进回炉。'}</span><span class="pr-hint" data-pr-funnel>索引题数 ${fc.indexed} · 有答案数 ${fc.answers} · 可做数 ${total}</span></div>${progress}</div>${types.length ? `<div class="pr-chips pr-type-chips"><button class="pr-chip${!meta.typeId ? ' is-on' : ''}" data-pr-act="ftype" data-type="">全部（${total}）</button>${types.map(function (t) { return `<button class="pr-chip${meta.typeId === t.id ? ' is-on' : ''}" data-pr-act="ftype" data-type="${esc(t.id)}"${Number(t.count) > 0 ? '' : ' disabled aria-disabled="true" title="当前可做 0 题"'}>${esc(t.name)}（${t.count}）</button>`; }).join('')}</div>` : ''}</div>`;
     } else if (st.mode === 'review') {
       bar = PB.reviewHead(st, meta, base.length, progress);
     }
     if (st.customLoading) return bar + src + `<div class="card pr-loading">正在按题型关系加载题目…</div>`;
     if (st.customError) return bar + src + `<div class="card"><div class="pr-result is-wrong"><b>加载失败</b><span>${esc(st.customError)}</span></div><div class="pr-empty-acts"><button class="btn small" data-pr-act="retry">重新加载</button><button class="btn ghost small" data-pr-act="mode" data-mode="free">去自由选题</button><button class="btn ghost small" data-nav="today">回总览</button></div></div>`;
     if (!item) {
-      const msg = st.mode === 'review'
-        ? '当前没有待巩固错题。先在跟课练或自由选题里做题，答错会自动进入回炉队列。'
-        : (base.length ? '这个题型暂时没有可用题目。' : '当前没有可显示的跟课练题目。可以先从总览或解行相应开始一节。');
-      return bar + src + `<div class="card pr-loading">${msg}<div class="pr-empty-acts"><button class="btn small" data-pr-act="mode" data-mode="free">去自由选题</button><button class="btn ghost small" data-nav="knowledge">去解行相应选一节</button><button class="btn ghost small" data-nav="today">回总览</button></div></div>`;
+      const msg = st.mode === 'review' ? '当前没有待巩固错题。先在跟课练或自由选题里做题，答错会自动进入回炉队列。'
+        : meta.typeMissing ? '这个题型（' + esc(meta.typeId || '') + '）不在本节的题型关系里，暂时没有可显示的跟课练题目。'
+        : meta.typeId ? '这个题型当前可做 0 题：题源还没有通过严格 active 准入（needs-repair / quarantined 不计入可做）。可以换一个题型，或去自由选题。'
+        : !meta.totalActive ? '本节（' + esc(meta.title || meta.secId || '') + '）当前可做 0 题：题源还没有通过严格 active 准入，挂节题不算可做题（索引题数 ' + fc.indexed + ' · 有答案数 ' + fc.answers + ' · 可做数 0）。可以回解行相应换一节，或去自由选题。'
+        : base.length ? '当前筛选下没有可显示的跟课练题目，换一个筛选看看。' : '当前没有可显示的跟课练题目。可以先从总览或解行相应开始一节，或去自由选题。';
+      return bar + src + `<div class="card pr-loading pr-empty-note"><b>${msg}</b><div class="pr-empty-acts"><button class="btn small" data-pr-act="mode" data-mode="free">去自由选题</button><button class="btn ghost small" data-nav="knowledge">去解行相应选一节</button><button class="btn ghost small" data-nav="today">回总览</button></div></div>`;
     }
     return bar + src + questionLayout(st, ctx, item, base);
   }
@@ -416,7 +413,7 @@
     const cur = current(st);
     const item = cur && cur.item;
     const doneVals = Object.keys(st.store.done).map(function (k) { return st.store.done[k]; });
-    const totalPracticed = doneVals.filter(function (v) { return v === 'right' || v === 'wrong'; }).length;
+    const totalPracticed = doneVals.filter(function (v) { return v === 'right' || v === 'wrong' || v === 'self-pass' || v === 'self-keep'; }).length;
     const base = baseFiltered(st);
     const list = cur ? cur.list : [];
     const stats = groupStats(st);
@@ -441,7 +438,7 @@
         ${hasGuide ? `<label class="pr-select"><span>方法</span><select data-pr-act="method">${methodOptions(st, ctx)}</select></label>` : ''}
         ${(kc.fill || kc.choice) ? `<label class="pr-select"><span>题型</span><select data-pr-act="kind"><option value=""${!st.kindFilter ? ' selected' : ''}>全部题型（${kc.all}）</option>${kc.fill ? `<option value="fill"${st.kindFilter === 'fill' ? ' selected' : ''}>填空题（${kc.fill}）</option>` : ''}${kc.choice ? `<option value="choice"${st.kindFilter === 'choice' ? ' selected' : ''}>选择题（${kc.choice}）</option>` : ''}${kc.subjective ? `<option value="subjective"${st.kindFilter === 'subjective' ? ' selected' : ''}>解答题（${kc.subjective}）</option>` : ''}</select></label>` : ''}
         <label class="pr-select"><span>状态</span><select data-pr-act="filter"><option value=""${!st.filter ? ' selected' : ''}>全部（${base.length}）</option><option value="unseen"${st.filter === 'unseen' ? ' selected' : ''}>只看未做（${stats.unseen}）</option><option value="wrong"${st.filter === 'wrong' ? ' selected' : ''}>只看待巩固（${stats.wrong}）</option></select></label>
-        <div class="pr-progress"><span>本组已练 <b>${stats.right + stats.wrong}</b> / ${base.length}${st.filter ? ' · 当前 ' + list.length + ' 题' : ''}</span><span>答对 <b>${stats.right}</b> · 答错 <b>${stats.wrong}</b> · 答对率 <b>${stats.rate}</b></span><span>累计已练 <b>${totalPracticed}</b> / ${counts.total || quiz.count || 0}</span></div>
+        <div class="pr-progress"><span>本组已练 <b>${stats.right + stats.wrong + stats.self}</b> / ${base.length}${st.filter ? ' · 当前 ' + list.length + ' 题' : ''}</span><span>答对 <b>${stats.right}</b> · 答错 <b>${stats.wrong}</b> · 自评（未验证）<b>${stats.self}</b> · 答对率 <b>${stats.rate}</b></span><span>累计已练 <b>${totalPracticed}</b> / ${counts.total || quiz.count || 0}</span></div>
       </div>`;
     if (st.loading && !item) {
       return head + toolbar + `<div class="card pr-loading">正在加载 ${esc(SUBJECT_NAME[st.subject] || st.subject)} 题库…</div></section>`;
@@ -630,7 +627,7 @@
         if (cur) {
           const ok = t.getAttribute('data-ok') === '1';
           st.phase = ok ? 'right' : 'wrong';
-          markDone(st, cur.item, ok ? 'right' : 'wrong');
+          markDone(st, cur.item, ok ? 'self-pass' : 'self-keep');
         }
         paint(root, ctx);
         return;

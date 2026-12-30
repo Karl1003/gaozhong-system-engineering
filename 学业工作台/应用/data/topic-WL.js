@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/WL */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-WL"]={"schema":"workbench/topics/v1","version":"1.0.0"};
 window.WB_TOPICS = window.WB_TOPICS || {};
 window.WB_TOPICS["WL"] = {
   "schemaVersion": 2,
@@ -378,7 +379,8 @@ window.WB_TOPICS["WL"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "WL-C-1129"
+              "WL-C-1129",
+              "KP-20261221-WL-34"
             ],
             "figures": []
           },
@@ -435,7 +437,6 @@ window.WB_TOPICS["WL"] = {
             }
           ],
           "gap": [
-            "card:追及相遇",
             "quiz",
             "figure"
           ],
@@ -1063,13 +1064,13 @@ window.WB_TOPICS["WL"] = {
             "cards": [
               "WL-C-1131",
               "WL-GN-059",
-              "WL-C-1148"
+              "WL-C-1148",
+              "KP-20261221-WL-35"
             ],
             "quiz": []
           },
           "gap": [
             "quiz",
-            "card:探究加速度与力质量关系实验",
             "figure"
           ]
         },
@@ -1269,6 +1270,67 @@ window.WB_TOPICS["WL"] = {
             "card",
             "quiz"
           ]
+        },
+        {
+          "id": "WL-T-LX-M07",
+          "term": "追及相遇三看",
+          "gloss": "速度相等看极值，面积差看位移，初始距离定是否相遇",
+          "steps": [
+            "判运动与初始距离",
+            "找速度相等点",
+            "比位移差与距离",
+            "解位移相等检验"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "KP-20261221-WL-34",
+              "WL-C-1129"
+            ],
+            "quiz": [],
+            "method": "MS-20261221-WL-08"
+          },
+          "deep": {
+            "detail": "速度相等是距离极值临界，不一定是相遇；刹车类先算停止时间。",
+            "pitfalls": [
+              "把速度相等当相遇",
+              "忽略刹车停止时间"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
+        },
+        {
+          "id": "WL-T-LX-M08",
+          "term": "控制变量与图线判读",
+          "gloss": "a-F 看截距/弯曲，a-1/M 看是否过原点直线",
+          "steps": [
+            "定不变量",
+            "平衡摩擦力与纸带求 a",
+            "作 a-F / a-1/M 图",
+            "由截距/弯曲判原因"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "KP-20261221-WL-35",
+              "WL-C-1131",
+              "WL-C-1148"
+            ],
+            "quiz": [],
+            "method": "MS-20261221-WL-09"
+          },
+          "deep": {
+            "detail": "未平衡摩擦力或平衡过度看截距；m 未远小于 M 看 a-F 末端下弯。",
+            "pitfalls": [
+              "平衡摩擦力时挂砂桶",
+              "把 a-M 双曲线当直线"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
         }
       ],
       "toolEdges": [
@@ -1342,8 +1404,8 @@ window.WB_TOPICS["WL"] = {
         "用 a 连线：受力 ⇄ 运动（列式或读图）",
         "检验临界、符号与单位"
       ],
-      "revision": 4,
-      "updated": "2026-12-18",
+      "revision": 5,
+      "updated": "2026-12-21",
       "openSlots": [
         {
           "id": "WL-T-LX-S01",
@@ -1352,7 +1414,7 @@ window.WB_TOPICS["WL"] = {
           "at": [
             "WL-T-LX-E03"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补追及相遇临界（速度相等）卡"
         },
         {
@@ -1384,7 +1446,7 @@ window.WB_TOPICS["WL"] = {
           "at": [
             "WL-T-LX-Q03"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补实验步骤、平衡摩擦力与图像误差卡"
         }
       ]

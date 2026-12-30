@@ -126,11 +126,11 @@
   --grid:0; --halo:0; --fd:var(--f-serif); --mut:#271f18;
 }
 
-/* 基底字族：一套基底一套正文字体。模块要换字族必须自己显式写 font-family，
-   不许靠「改 --r / --font」把基底令牌顶掉（口径见 docs\风格契约.md「令牌优先级」）。 */
-[data-base="coldlight"] { --font-body: 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif; --display: var(--font-body); }
+/* 基底字族：一套基底一套正文字体。标题字族走 config/fonts.css 的 --font-display，
+   不在这里顶掉，避免全局标题字体设置与分场景角色失效。 */
+[data-base="coldlight"] { --font-body: 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif; }
 [data-base="paper"]     { --font-body: 'Songti SC', SimSun, 'Microsoft YaHei', serif; }
-[data-base="soviet"]    { --font-body: SimHei, 'Microsoft YaHei', sans-serif; --display: var(--font-body); }
+[data-base="soviet"]    { --font-body: SimHei, 'Microsoft YaHei', sans-serif; }
 [data-base="glass"]     { --font-body: 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif; }
 [data-base="ledger"]    { --font-body: Consolas, 'Microsoft YaHei', monospace; }
 [data-base="kraft"]     { --font-body: KaiTi, 'Kaiti SC', 'Microsoft YaHei', serif; }

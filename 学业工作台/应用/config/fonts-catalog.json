@@ -1,85 +1,325 @@
 {
   "schema": "fonts-catalog/1",
-  "description": "三档字体可切换清单。id 写入 <html data-font-body|display|mono=\"id\">；族名与 @font-face 分片在 config/fonts.css 登记。",
+  "description": "五档基础字体（正文/标题/等宽/阅读/界面/数据/引文）与中西配对的场景字体可切换清单。id 写入 <html data-font-*>；族名与 @font-face 分片在 config/fonts.css 登记。",
   "budget": {
-    "woff2_total_bytes": 4204032,
+    "woff2_total_bytes": 5548500,
     "limit_bytes": 6291456,
     "limit_note": "≤6MB woff2 合计；分片文件命名不带版本号"
   },
   "families": {
     "noto-sans-sc": {
       "label": "Noto Sans SC · 思源黑体",
-      "cssFamily": ["Noto Sans SC"],
+      "cssFamily": [
+        "Noto Sans SC"
+      ],
       "weight": "400 700",
       "source": "本机 Windows 字体目录 NotoSansSC-VF.ttf（VF，wght 轴保留），pyftsubset 子集化（--no-hinting --desubroutinize）",
       "slices": [
-        {"file": "noto-sans-sc-common.woff2", "bytes": 1279012, "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"},
-        {"file": "noto-sans-sc-ext.woff2", "bytes": 17624, "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"}
+        {
+          "file": "noto-sans-sc-common.woff2",
+          "bytes": 1279012,
+          "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"
+        },
+        {
+          "file": "noto-sans-sc-ext.woff2",
+          "bytes": 17624,
+          "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"
+        }
       ]
     },
     "noto-serif-sc": {
       "label": "Noto Serif SC · 思源宋体",
-      "cssFamily": ["Noto Serif SC"],
+      "cssFamily": [
+        "Noto Serif SC"
+      ],
       "weight": "400 700",
       "source": "本机 Windows 字体目录 NotoSerifSC-VF.ttf（VF，wght 轴保留），pyftsubset 子集化（--no-hinting --desubroutinize）",
       "slices": [
-        {"file": "noto-serif-sc-common.woff2", "bytes": 1691788, "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"},
-        {"file": "noto-serif-sc-ext.woff2", "bytes": 23400, "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"}
+        {
+          "file": "noto-serif-sc-common.woff2",
+          "bytes": 1691788,
+          "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"
+        },
+        {
+          "file": "noto-serif-sc-ext.woff2",
+          "bytes": 23400,
+          "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"
+        }
       ]
     },
     "lxgw-wenkai": {
       "label": "LXGW WenKai · 霞鹜文楷",
-      "cssFamily": ["LXGW WenKai"],
+      "cssFamily": [
+        "LXGW WenKai"
+      ],
       "weight": "400 700",
       "source": "GitHub lxgw/LxgwWenKai v1.530 LXGWWenKai-Regular.ttf（24.73MB，经 gh-proxy.com 下载），pyftsubset 子集化（--no-hinting --desubroutinize）",
       "slices": [
-        {"file": "lxgw-wenkai-common.woff2", "bytes": 1071516, "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"},
-        {"file": "lxgw-wenkai-ext.woff2", "bytes": 16144, "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"}
+        {
+          "file": "lxgw-wenkai-common.woff2",
+          "bytes": 1071516,
+          "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF"
+        },
+        {
+          "file": "lxgw-wenkai-ext.woff2",
+          "bytes": 16144,
+          "range": "中文扩展区 U+2E80-2EFF,U+3400-4DBF,U+F900-FAFF"
+        }
       ]
     },
     "inter": {
       "label": "Inter",
-      "cssFamily": ["Inter"],
+      "cssFamily": [
+        "Inter"
+      ],
       "weight": "400",
       "source": "fontsource/inter 5.3.2，unpkg CDN（static woff2 直取，未再子集化）",
       "slices": [
-        {"file": "inter-latin.woff2", "bytes": 23664, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+        {
+          "file": "inter-latin.woff2",
+          "bytes": 23664,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
       ]
     },
     "ibm-plex-sans": {
       "label": "IBM Plex Sans",
-      "cssFamily": ["IBM Plex Sans"],
+      "cssFamily": [
+        "IBM Plex Sans"
+      ],
       "weight": "400",
       "source": "fontsource/ibm-plex-sans 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
       "slices": [
-        {"file": "ibm-plex-sans-latin.woff2", "bytes": 22588, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+        {
+          "file": "ibm-plex-sans-latin.woff2",
+          "bytes": 22588,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
       ]
     },
     "jetbrains-mono": {
       "label": "JetBrains Mono",
-      "cssFamily": ["JetBrains Mono"],
+      "cssFamily": [
+        "JetBrains Mono"
+      ],
       "weight": "400",
       "source": "fontsource/jetbrains-mono 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
       "slices": [
-        {"file": "jetbrains-mono-latin.woff2", "bytes": 21168, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+        {
+          "file": "jetbrains-mono-latin.woff2",
+          "bytes": 21168,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
       ]
     },
     "ibm-plex-mono": {
       "label": "IBM Plex Mono",
-      "cssFamily": ["IBM Plex Mono"],
+      "cssFamily": [
+        "IBM Plex Mono"
+      ],
       "weight": "400",
       "source": "fontsource/ibm-plex-mono 5.3.2，unpkg CDN（static woff2 直取，未再子集化）",
       "slices": [
-        {"file": "ibm-plex-mono-latin.woff2", "bytes": 14648, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+        {
+          "file": "ibm-plex-mono-latin.woff2",
+          "bytes": 14648,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
       ]
     },
     "newsreader": {
       "label": "Newsreader",
-      "cssFamily": ["Newsreader"],
+      "cssFamily": [
+        "Newsreader"
+      ],
       "weight": "400",
       "source": "fontsource/newsreader 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
       "slices": [
-        {"file": "newsreader-latin.woff2", "bytes": 22480, "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"}
+        {
+          "file": "newsreader-latin.woff2",
+          "bytes": 22480,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "space-grotesk": {
+      "label": "Space Grotesk",
+      "cssFamily": [
+        "Space Grotesk"
+      ],
+      "weight": "400",
+      "source": "fontsource/space-grotesk 5.2.5，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "space-grotesk-latin.woff2",
+          "bytes": 13384,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "manrope": {
+      "label": "Manrope",
+      "cssFamily": [
+        "Manrope"
+      ],
+      "weight": "400",
+      "source": "fontsource/manrope 5.2.5，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "manrope-latin.woff2",
+          "bytes": 14136,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "oswald": {
+      "label": "Oswald",
+      "cssFamily": [
+        "Oswald"
+      ],
+      "weight": "400",
+      "source": "fontsource/oswald 5.2.5，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "oswald-latin.woff2",
+          "bytes": 12276,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "source-serif-4": {
+      "label": "Source Serif 4",
+      "cssFamily": [
+        "Source Serif 4"
+      ],
+      "weight": "400",
+      "source": "fontsource/source-serif-4 5.2.5，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "source-serif-4-latin.woff2",
+          "bytes": 20044,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "lxgw-neoxihei": {
+      "label": "LXGW Neo XiHei · 霞鹜新晰黑",
+      "cssFamily": [
+        "LXGW Neo XiHei"
+      ],
+      "weight": "400",
+      "source": "GitHub lxgw/LxgwNeoXiHei release v1.309 LXGWNeoXiHei.ttf（7.48MB），pyftsubset 按应用实收字符子集化（--no-hinting --desubroutinize --layout-features=*）",
+      "slices": [
+        {
+          "file": "lxgw-neoxihei-common.woff2",
+          "bytes": 597412,
+          "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF（按应用实收字符子集）"
+        }
+      ]
+    },
+    "smiley-sans": {
+      "label": "Smiley Sans · 得意黑",
+      "cssFamily": [
+        "Smiley Sans"
+      ],
+      "weight": "400",
+      "source": "GitHub atelier-anchor/smiley-sans release v2.0.1 SmileySans-Oblique.ttf（2.63MB），pyftsubset 按应用实收字符子集化（--no-hinting --desubroutinize --layout-features=*）",
+      "slices": [
+        {
+          "file": "smiley-sans-common.woff2",
+          "bytes": 571096,
+          "range": "latin + 中文常用区 U+3000-303F,U+4E00-9FFF,U+FF00-FFEF（按应用实收字符子集）"
+        }
+      ]
+    },
+    "playfair-display": {
+      "label": "Playfair Display",
+      "cssFamily": [
+        "Playfair Display"
+      ],
+      "weight": "400",
+      "source": "fontsource/playfair-display 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "playfair-display-latin.woff2",
+          "bytes": 21856,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "cormorant-garamond": {
+      "label": "Cormorant Garamond",
+      "cssFamily": [
+        "Cormorant Garamond"
+      ],
+      "weight": "400",
+      "source": "fontsource/cormorant-garamond 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "cormorant-garamond-latin.woff2",
+          "bytes": 22876,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "bebas-neue": {
+      "label": "Bebas Neue",
+      "cssFamily": [
+        "Bebas Neue"
+      ],
+      "weight": "400",
+      "source": "fontsource/bebas-neue 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "bebas-neue-latin.woff2",
+          "bytes": 13768,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "dm-sans": {
+      "label": "DM Sans",
+      "cssFamily": [
+        "DM Sans"
+      ],
+      "weight": "400",
+      "source": "fontsource/dm-sans 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "dm-sans-latin.woff2",
+          "bytes": 14200,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "fira-code": {
+      "label": "Fira Code",
+      "cssFamily": [
+        "Fira Code"
+      ],
+      "weight": "400",
+      "source": "fontsource/fira-code 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "fira-code-latin.woff2",
+          "bytes": 23312,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
+      ]
+    },
+    "libre-baskerville": {
+      "label": "Libre Baskerville",
+      "cssFamily": [
+        "Libre Baskerville"
+      ],
+      "weight": "400",
+      "source": "fontsource/libre-baskerville 5.3.1，unpkg CDN（static woff2 直取，未再子集化）",
+      "slices": [
+        {
+          "file": "libre-baskerville-latin.woff2",
+          "bytes": 20108,
+          "range": "latin / latin-ext / 通用标点 / 箭头与数学符号"
+        }
       ]
     }
   },
@@ -89,10 +329,47 @@
       "htmlAttr": "data-font-body",
       "default": "noto-sans-sc",
       "options": [
-        {"id": "noto-sans-sc", "label": "Noto Sans SC · 思源黑体", "family": ["Noto Sans SC"]},
-        {"id": "lxgw-wenkai", "label": "LXGW WenKai · 霞鹜文楷", "family": ["LXGW WenKai"]},
-        {"id": "inter", "label": "Inter（西文优先，中文兜底 Noto Sans SC）", "family": ["Inter", "Noto Sans SC"]},
-        {"id": "ibm-plex-sans", "label": "IBM Plex Sans（西文优先，中文兜底 Noto Sans SC）", "family": ["IBM Plex Sans", "Noto Sans SC"]}
+        {
+          "id": "noto-sans-sc",
+          "label": "Noto Sans SC · 思源黑体（英文默认 DM Sans）",
+          "family": [
+            "DM Sans",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "lxgw-neoxihei",
+          "label": "LXGW Neo XiHei · 霞鹜新晰黑",
+          "family": [
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "lxgw-wenkai",
+          "label": "LXGW WenKai · 霞鹜文楷",
+          "family": [
+            "LXGW WenKai"
+          ]
+        },
+        {
+          "id": "inter",
+          "label": "Inter（西文优先，中文新晰黑兜底）",
+          "family": [
+            "Inter",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "ibm-plex-sans",
+          "label": "IBM Plex Sans（西文优先，中文新晰黑兜底）",
+          "family": [
+            "IBM Plex Sans",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        }
       ]
     },
     "display": {
@@ -100,10 +377,71 @@
       "htmlAttr": "data-font-display",
       "default": "noto-serif-sc",
       "options": [
-        {"id": "noto-serif-sc", "label": "Noto Serif SC · 思源宋体", "family": ["Noto Serif SC"]},
-        {"id": "newsreader", "label": "Newsreader（西文阅读衬线，中文兜底 Noto Serif SC）", "family": ["Newsreader", "Noto Serif SC"]},
-        {"id": "lxgw-wenkai", "label": "LXGW WenKai · 霞鹜文楷（楷体标题）", "family": ["LXGW WenKai"]},
-        {"id": "inter", "label": "Inter（无衬线标题，中文兜底 Noto Serif SC）", "family": ["Inter", "Noto Serif SC"]}
+        {
+          "id": "noto-serif-sc",
+          "label": "Noto Serif SC · 思源宋体（英文默认 Playfair Display）",
+          "family": [
+            "Playfair Display",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "smiley-sans",
+          "label": "Smiley Sans · 得意黑（倾斜窄体大字/口号）",
+          "family": [
+            "Smiley Sans",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "lxgw-wenkai",
+          "label": "LXGW WenKai · 霞鹜文楷（楷体标题）",
+          "family": [
+            "LXGW WenKai"
+          ]
+        },
+        {
+          "id": "newsreader",
+          "label": "Newsreader（西文阅读衬线，中文兜底 Noto Serif SC）",
+          "family": [
+            "Newsreader",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "playfair-display",
+          "label": "Playfair Display（英文编辑衬线，中文兜底 Noto Serif SC）",
+          "family": [
+            "Playfair Display",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "inter",
+          "label": "Inter（无衬线标题，中文兜底 Noto Serif SC）",
+          "family": [
+            "Inter",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "space-grotesk",
+          "label": "Space Grotesk（西文几何标题，中文兜底 Noto Serif SC）",
+          "family": [
+            "Space Grotesk",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "oswald",
+          "label": "Oswald（窄体标题，中文兜底霞鹜新晰黑）",
+          "family": [
+            "Oswald",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        }
       ]
     },
     "mono": {
@@ -111,15 +449,294 @@
       "htmlAttr": "data-font-mono",
       "default": "jetbrains-mono",
       "options": [
-        {"id": "jetbrains-mono", "label": "JetBrains Mono", "family": ["JetBrains Mono"]},
-        {"id": "ibm-plex-mono", "label": "IBM Plex Mono", "family": ["IBM Plex Mono"]}
+        {
+          "id": "jetbrains-mono",
+          "label": "JetBrains Mono",
+          "family": [
+            "JetBrains Mono"
+          ]
+        },
+        {
+          "id": "fira-code",
+          "label": "Fira Code（带连字代码）",
+          "family": [
+            "Fira Code"
+          ]
+        },
+        {
+          "id": "ibm-plex-mono",
+          "label": "IBM Plex Mono",
+          "family": [
+            "IBM Plex Mono"
+          ]
+        },
+        {
+          "id": "space-grotesk",
+          "label": "Space Grotesk（几何数字/编号）",
+          "family": [
+            "Space Grotesk",
+            "Noto Sans SC"
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "variable": "--font-reading",
+      "htmlAttr": "data-font-reading",
+      "default": "noto-serif-sc",
+      "options": [
+        {
+          "id": "noto-serif-sc",
+          "label": "Noto Serif SC · 思源宋体（英文默认 Libre Baskerville）",
+          "family": [
+            "Libre Baskerville",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "libre-baskerville",
+          "label": "Libre Baskerville（英文长文阅读，中文兜底 Noto Serif SC）",
+          "family": [
+            "Libre Baskerville",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "source-serif-4",
+          "label": "Source Serif 4（西文阅读衬线，中文兜底 Noto Serif SC）",
+          "family": [
+            "Source Serif 4",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "newsreader",
+          "label": "Newsreader（西文阅读衬线，中文兜底 Noto Serif SC）",
+          "family": [
+            "Newsreader",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "lxgw-wenkai",
+          "label": "LXGW WenKai · 霞鹜文楷（纸感阅读）",
+          "family": [
+            "LXGW WenKai"
+          ]
+        },
+        {
+          "id": "lxgw-neoxihei",
+          "label": "LXGW Neo XiHei · 霞鹜新晰黑（现代中文长文）",
+          "family": [
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "noto-sans-sc",
+          "label": "Noto Sans SC · 思源黑体（无衬线长文）",
+          "family": [
+            "Noto Sans SC"
+          ]
+        }
+      ]
+    },
+    "ui": {
+      "variable": "--font-ui",
+      "htmlAttr": "data-font-ui",
+      "default": "inter",
+      "options": [
+        {
+          "id": "inter",
+          "label": "Inter + 霞鹜新晰黑（界面标签/导航）",
+          "family": [
+            "Inter",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "lxgw-neoxihei",
+          "label": "LXGW Neo XiHei · 霞鹜新晰黑（全中文界面）",
+          "family": [
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "dm-sans",
+          "label": "DM Sans + 霞鹜新晰黑（亲和界面）",
+          "family": [
+            "DM Sans",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "manrope",
+          "label": "Manrope + 霞鹜新晰黑（圆润界面）",
+          "family": [
+            "Manrope",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "ibm-plex-sans",
+          "label": "IBM Plex Sans + 霞鹜新晰黑（技术界面）",
+          "family": [
+            "IBM Plex Sans",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "noto-sans-sc",
+          "label": "Noto Sans SC · 全中文无衬线",
+          "family": [
+            "Noto Sans SC"
+          ]
+        }
+      ]
+    },
+    "data": {
+      "variable": "--font-data",
+      "htmlAttr": "data-font-data",
+      "default": "jetbrains-mono",
+      "options": [
+        {
+          "id": "jetbrains-mono",
+          "label": "JetBrains Mono（数据/编号）",
+          "family": [
+            "JetBrains Mono",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "space-grotesk",
+          "label": "Space Grotesk（几何数字/仪表）",
+          "family": [
+            "Space Grotesk",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "bebas-neue",
+          "label": "Bebas Neue（窄体大数字/计数）",
+          "family": [
+            "Bebas Neue",
+            "Oswald",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "fira-code",
+          "label": "Fira Code（连字数字/代码）",
+          "family": [
+            "Fira Code",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "ibm-plex-mono",
+          "label": "IBM Plex Mono（工程数据）",
+          "family": [
+            "IBM Plex Mono",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "inter",
+          "label": "Inter（表格数字）",
+          "family": [
+            "Inter",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        }
+      ]
+    },
+    "accent": {
+      "variable": "--font-accent",
+      "htmlAttr": "data-font-accent",
+      "default": "lxgw-wenkai",
+      "options": [
+        {
+          "id": "lxgw-wenkai",
+          "label": "LXGW WenKai · 霞鹜文楷 + Cormorant Garamond（引文/眉标）",
+          "family": [
+            "Cormorant Garamond",
+            "LXGW WenKai"
+          ]
+        },
+        {
+          "id": "cormorant-garamond",
+          "label": "Cormorant Garamond + 霞鹜文楷（英文古典引文）",
+          "family": [
+            "Cormorant Garamond",
+            "LXGW WenKai"
+          ]
+        },
+        {
+          "id": "playfair-display",
+          "label": "Playfair Display + 思源宋体（英文编辑眉标）",
+          "family": [
+            "Playfair Display",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "smiley-sans",
+          "label": "Smiley Sans · 得意黑（斜体口号/海报大字）",
+          "family": [
+            "Smiley Sans",
+            "Oswald",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "bebas-neue",
+          "label": "Bebas Neue + Oswald（窄体大写口号）",
+          "family": [
+            "Bebas Neue",
+            "Oswald",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "noto-serif-sc",
+          "label": "Noto Serif SC · 思源宋体 + Playfair Display",
+          "family": [
+            "Playfair Display",
+            "Noto Serif SC"
+          ]
+        },
+        {
+          "id": "oswald",
+          "label": "Oswald + 霞鹜新晰黑（窄体大字/主题口号）",
+          "family": [
+            "Oswald",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        },
+        {
+          "id": "space-grotesk",
+          "label": "Space Grotesk + 霞鹜新晰黑（冷光科技眉标）",
+          "family": [
+            "Space Grotesk",
+            "LXGW Neo XiHei",
+            "Noto Sans SC"
+          ]
+        }
       ]
     }
   },
   "notes": [
-    "字符集来源：扫描应用源码、源页面、子台、子台数据、工具链站点的 html/js/css/json/svg 文本并集；未收录生僻字回退系统栈。",
+    "字符集来源：扫描应用源码、源页面、子台、子台数据、工具链站点的 html/js/css/json/svg 文本并集（7029 个码位）；未收录生僻字回退系统栈。",
+    "中文字体：Noto Sans SC / Noto Serif SC / LXGW WenKai / LXGW Neo XiHei / Smiley Sans 五族；前两族为可变字重，后三族为单字重按需子集。",
     "西文分片未收录 vietnamese、cyrillic、greek、greek-ext 子集；需要时再从 fontsource 补对应 woff2。",
     "静态西文分片仅 Regular 400；加粗由浏览器合成，未打包 500/600/700 字重。",
-    "html 上未写 data-font-* 时，走 :root 默认值：noto-sans-sc / noto-serif-sc / jetbrains-mono。"
+    "html 上未写 data-font-* 时，走 :root 默认配对：正文 DM Sans + 思源黑体 / 标题 Playfair Display + 思源宋体 / 等宽 JetBrains Mono / 阅读 Libre Baskerville + 思源宋体 / 界面 Inter + 霞鹜新晰黑 / 数据 JetBrains Mono / 引文 Cormorant Garamond + 霞鹜文楷。"
   ]
 }

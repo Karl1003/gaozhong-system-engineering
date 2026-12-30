@@ -1,151 +1,205 @@
 {
   "schema": "workbench/gate-catalog/v1",
-  "updated": "2026-12-22",
-  "note": "23 项全量闸门的唯一目录；构建期只实测非递归且快的项目，其余由 check-all.ps1 顺序跑完。",
+  "version": "1.0.0",
+  "owner": "main线（单写者）",
+  "updated": "2026-12-29",
+  "note": "28 项全量闸门的目录，条目覆盖 check-all.ps1 全部项；2026-12-29 配退：载荷观察并入首屏预算，新增系统工程声明闸门。",
   "gates": [
     {
       "id": "generated",
+      "cwd": "学业工作台/应用",
       "name": "生成物与源一致",
       "cmd": "node scripts/check-generated.mjs",
       "purpose": "十项生成物哈希一致与三份文档版本同步"
     },
     {
       "id": "config",
+      "cwd": "学业工作台/应用",
       "name": "配置同步与缓存哈希",
       "cmd": "pwsh -File scripts/build-config.ps1",
       "purpose": "版本三处同步，入口脚本与样式 ?v= 按内容哈希重写"
     },
     {
+      "id": "architecture",
+      "cwd": "学业工作台/应用",
+      "name": "架构层单一源",
+      "cmd": "node scripts/check-architecture.mjs",
+      "purpose": "模块契约 v2 全字段；视图/面板槽位由契约生成且运行层无手写重复；架构总览与导出契约版本同步"
+    },
+    {
       "id": "contract",
+      "cwd": "学业工作台/应用",
       "name": "模块契约",
       "cmd": "python scripts/check-engineering-contract.py",
       "purpose": "每个模块 source/style/data/acceptance 齐全且文件存在；模块内嵌静态页引用与项目技能分包可定位"
     },
     {
       "id": "paths",
+      "cwd": "学业工作台/应用",
       "name": "盘符路径",
       "cmd": "node scripts/check-paths.mjs",
       "purpose": "代码与页面无盘符绝对路径、无退场路径"
     },
     {
       "id": "numbers",
+      "cwd": "学业工作台/应用",
       "name": "数字单一源",
       "cmd": "node scripts/check-numbers.mjs",
       "purpose": "计数只从 data.js manifest 派生，源码不写死数字"
     },
     {
       "id": "render",
+      "cwd": "学业工作台/应用",
       "name": "渲染与编号",
       "cmd": "node scripts/check-render.mjs",
       "purpose": "首屏必画；主路径可见文本不出现实体编号"
     },
     {
       "id": "bases",
+      "cwd": "学业工作台/应用",
       "name": "六基底",
       "cmd": "node scripts/check-bases.mjs",
       "purpose": "六基底字段齐全、配方 100%，令牌只在基底块定义"
     },
     {
       "id": "style-diff",
+      "cwd": "学业工作台/应用",
       "name": "风格差异",
       "cmd": "node scripts/check-style-diff.mjs",
       "purpose": "六基底两两至少 3 项差异"
     },
     {
       "id": "motion",
+      "cwd": "学业工作台/应用",
       "name": "动效",
       "cmd": "node scripts/check-motion.mjs",
       "purpose": "单一动效实现，减弱动效完整复位"
     },
     {
       "id": "subview",
+      "cwd": "学业工作台/应用",
       "name": "归属",
       "cmd": "node scripts/check-subview-attribution.mjs",
       "purpose": "模型视图按学科切片，各科 own 与跨科合计等于总数"
     },
     {
       "id": "actions",
+      "cwd": "学业工作台/应用",
       "name": "动作",
       "cmd": "node scripts/check-actions.mjs",
       "purpose": "src 中每个 data-action 已登记、导航目标已注册"
     },
     {
       "id": "contrast",
+      "cwd": "学业工作台/应用",
       "name": "对比度",
       "cmd": "node scripts/check-contrast.js",
       "purpose": "日/夜与各基底文字对比度 20 组达标"
     },
     {
       "id": "modules",
+      "cwd": "学业工作台/应用",
       "name": "模块大小",
       "cmd": "node scripts/check-modules.mjs",
       "purpose": "模块契约与五项原则机检 5/5（工程化含可执行单一源与原代码优先）"
     },
     {
       "id": "budget",
+      "cwd": "学业工作台/应用",
       "name": "首屏预算",
       "cmd": "node scripts/check-budget.mjs",
       "purpose": "data.js 体积/解析耗时与考试分片大小仅作性能观察（超线 WARN）；结构闸门：真实题库不内联、按需分片完整、无过期生成物"
     },
     {
       "id": "refs",
+      "cwd": "学业工作台/应用",
       "name": "引用",
       "cmd": "node scripts/check-refs.mjs",
       "purpose": "工具/板块/卡/方法/节全表交叉引用无悬空"
     },
     {
-      "id": "payload",
-      "name": "载荷",
-      "cmd": "node scripts/check-payload.mjs",
-      "purpose": "入口同步脚本体量仅作性能观察（超线 WARN）；结构闸门：入口脚本与受观察文件存在"
-    },
-    {
       "id": "state",
+      "cwd": "学业工作台/应用",
       "name": "状态源",
       "cmd": "node scripts/check-state.mjs",
       "purpose": "localStorage 键登记 100%，导出导入字节一致"
     },
     {
       "id": "content",
+      "cwd": "学业工作台/应用",
       "name": "内容契约",
       "cmd": "node ../content/scripts/validate-content.mjs",
       "purpose": "内容计数与哈希符合 content/manifest.json"
     },
     {
       "id": "policy",
+      "cwd": "学业工作台/应用",
       "name": "教材口径",
       "cmd": "node scripts/check-policy.mjs",
       "purpose": "湖北新高考语文必背篇目、人教A版数学口径、背诵模板不越界"
     },
     {
       "id": "sound",
+      "cwd": "学业工作台/应用",
       "name": "声音策略",
       "cmd": "node scripts/check-sound.mjs",
       "purpose": "提示音与 BGM 清单、授权登记、逐曲增益、分基底选曲与实验音效桥接一致"
     },
     {
       "id": "library",
+      "cwd": "学业工作台/应用",
       "name": "库同步",
       "cmd": "node scripts/check-library-sync.mjs",
       "purpose": ".gitignore 与 Obsidian 隐藏同一批目录"
     },
     {
       "id": "learning",
+      "cwd": "学业工作台/应用",
       "name": "学习运行层",
       "cmd": "node scripts/check-learning.mjs",
-      "purpose": "P0 存储/选择器/命令、P1 启动台/会话/专注/速记、P2 学情状态页与学科起点、P3 跟课练/回炉与题型接线静态闸门"
+      "purpose": "P0 存储/选择器/命令、P1 启动台/会话/专注/速记、P2 学情状态页与学科起点、P3 跟课练/回炉与题型接线静态闸门 + 行为夹具（真实实现：self 不计答对、known≠过关、整节看证据、严格 active、ctx/opts 双入口一致、metrics 不把 self 当答对/重试；D-02 progress 快照/exportAll/离线报告/metrics 与事件写入即时一致、self 不抬高答对/回炉）"
+    },
+    {
+      "id": "learning-loop",
+      "cwd": "学业工作台/应用",
+      "name": "学习闭环",
+      "cmd": "node scripts/verify-learning-loop.mjs --out %TEMP%/shouzhong-d05-verify",
+      "purpose": "9 步最小学习闭环 E2E（Electron 实机）：冷启动→开始→节点/自评/客观题→错题→收口→账本同步→导出→重载→五条深链；check-all 写临时目录，不覆盖改革回执"
     },
     {
       "id": "relations",
+      "cwd": "学业工作台/应用",
       "name": "关系索引",
       "cmd": "node scripts/check-relations.mjs",
       "purpose": "P3 题型/题目/节点卡/实验映射引用有效、无跨科、无静默丢弃与覆盖率报告"
     },
     {
       "id": "topics",
+      "cwd": "学业工作台/应用",
       "name": "专题源",
       "cmd": "node scripts/check-topics.mjs",
       "purpose": "content/topics 结构、引用、工具边与专题内指针可解析"
+    },
+    {
+      "id": "connect",
+      "cwd": "学业工作台/应用",
+      "name": "对象连接",
+      "cmd": "node scripts/check-connect.mjs",
+      "purpose": "连接分组、上下文命中、目标存在与全量实验索引一致"
+    },
+    {
+      "id": "export-ui",
+      "cwd": "学业工作台/应用",
+      "name": "导出模型",
+      "cmd": "node scripts/check-export-ui.mjs",
+      "purpose": "整科、板块、单卡、合订与按册按章导出有卡可导且不带题库字段"
+    },
+    {
+      "id": "se-declaration",
+      "cwd": "学业工作台/应用",
+      "name": "系统工程声明",
+      "cmd": "node scripts/check-se-declaration.mjs",
+      "purpose": "五步三刀 5 行声明：2026-12-30 起新卡强制，旧卡 legacy 只告警；代替原载荷观察并入首屏预算"
     }
   ]
 }

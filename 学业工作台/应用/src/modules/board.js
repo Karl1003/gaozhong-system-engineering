@@ -77,7 +77,7 @@
   }
 
   function fallbackHtml() {
-    return `<section class="page" data-board-page><div class="page-head"><div><div class="kicker">知识库 · 板块</div><h1>板块未找到</h1><div class="sub">这个地址没有对应的板块。</div></div><div class="actions"><button type="button" class="btn ghost small" data-nav="knowledge">← 返回知识库</button></div></div></section>`;
+    return `<section class="page" data-board-page><div class="page-head"><div><div class="kicker">解行相应 · 板块</div><h1>板块未找到</h1><div class="sub">这个地址没有对应的板块。</div></div><div class="actions"><button type="button" class="btn ghost small" data-nav="knowledge">← 返回解行相应</button></div></div></section>`;
   }
 
   function cardHtml(c, d, e) {
@@ -208,7 +208,7 @@
       <span class="own-leaf">板块</span>
     </nav>
     <div class="page-head board-head">
-      <div><div class="kicker">知识库 · ${e(b.subject)} · 板块</div><h1>${e(b.title)}</h1><div class="sub" data-ex>${e(subBits.join(' · '))}</div></div>
+      <div><div class="kicker">解行相应 · ${e(b.subject)} · 板块</div><h1>${e(b.title)}</h1><div class="sub" data-ex>${e(subBits.join(' · '))}</div></div>
       <div class="actions board-actions">
         ${start ? `<button type="button" class="btn small" data-action="board-start" data-card="${e(start.id)}" title="从「${e(startTitle)}」开始">开始学</button>` : ''}
         ${taskBtn}

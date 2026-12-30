@@ -1,0 +1,194 @@
+/* ============================================================
+   text-clarity.css — 信息清晰度与文字层级（末级文字层）
+   ------------------------------------------------------------
+   目的：以人为本，把主视图与外壳里偏小、偏轻、被压在背景里的文字抬到
+   清晰可读的层级；先看主任务，再看依据，最后看元信息。
+   边界：只调字号 / 字重 / 行高 / 字距 / 文字层级与必要的文字令牌；
+        不写裸色值、不改基底令牌、不动几何结构。
+   ============================================================ */
+
+/* ---------- 1. 外壳与通用控件：所有可点、可读的字抬一档 ---------- */
+body .rail-main { font-size: 14px; font-weight: 650; letter-spacing: .01em; }
+body .rail-sub button, body .rail-sys button { font-size: 13px; }
+body .topbar { font-size: 13.5px; }
+body .topbar .search input { font-size: 13px; }
+body .btn { font-size: 13px; letter-spacing: .015em; }
+#view .btn { font-size: 13px; letter-spacing: .015em; }
+body .btn.small, #view .btn.small { font-size: 12.5px; }
+#view .btn.primary, #view .lp-go { font-size: 13.5px; font-weight: 750; }
+#view .pill { font-size: 12.5px; font-weight: 650; letter-spacing: .03em; }
+#view .kicker { font-size: 12.5px; letter-spacing: .04em; }
+#view input, #view select, #view textarea { font-size: 13.5px; }
+#view .chip, #view .pr-chip, #view .tp-chip, #view .kind-tabs button,
+#view .subject-tabs button, #view .group-tabs button { font-size: 13px; }
+
+/* ---------- 2. 总览英雄区：先看问题，再看主任务，最后看理由与操作 ---------- */
+html[data-base="coldlight"] #view .hero-title h1 {
+  font-size: clamp(30px, 2.2vw, 38px);
+  line-height: 1.15;
+  letter-spacing: .025em;
+}
+#view .hero-carousel .lp-hero-step b.hero-slide-title {
+  font-weight: 700;
+  letter-spacing: .005em;
+  text-wrap: balance;
+}
+html[data-base="coldlight"] #view .hero-carousel .lp-hero-step b.hero-slide-title {
+  font-size: clamp(25px, 2.15vw, 34px);
+  line-height: 1.26;
+}
+#view .hero-carousel .lp-hero-reason {
+  max-width: 660px;
+  margin-bottom: 9px;
+  font-size: 15px;
+  line-height: 1.64;
+  font-weight: 550;
+  color: var(--tx);
+  text-wrap: pretty;
+}
+#view .hero-slide-kicker { font-size: 12.5px; letter-spacing: .08em; font-weight: 750; }
+#view .overview-topline .kicker { font-size: 12.5px; font-weight: 600; }
+#view .hero-method { font-size: 13px; }
+#view .hero-method span { font-size: 12px; }
+#view .hero-count { font-size: 12px; }
+#view .hero-count b { font-size: 18px; }
+#view .hero-count i { font-size: 12px; }
+#view .hero-ctrl { font-size: 14px; }
+#view .hero-pause { font-size: 12px; letter-spacing: 0; }
+#view .today-pref summary { font-size: 12.5px; }
+#view .today-pref summary::before { font-size: 11px; }
+#view .tp-row > b { font-size: 12.5px; }
+#view .tp-note { font-size: 12px; line-height: 1.6; }
+#view .overview-stat > span { font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+#view .overview-stat > b { font-size: 18px; font-weight: 700; line-height: 1.1; }
+#view .overview-stat small { font-size: 12.5px; font-weight: 550; }
+#view .lp-hero-prefs > span { font-size: 12.5px; }
+#view .lp-mini { font-size: 13px; font-weight: 700; padding-top: 4px; padding-bottom: 4px; }
+#view .overview-actions .btn { font-size: 13.5px; }
+
+/* ---------- 3. 总览面板：面板名、课表、任务、速记 ---------- */
+#view .dash-head .dash-name {
+  font-family: var(--type-ui);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+html[data-base="coldlight"] #view .dash-head .dash-name { color: var(--tx); }
+#view .dash-mini b { font-size: 14px; }
+#view .qn-count { font-size: 12.5px; }
+#view .qn-input { font-size: 14.5px; line-height: 1.65; }
+#view .plan-row .plan-time { font-size: 12.5px; font-weight: 600; }
+#view .plan-row .plan-main b { font-size: 14px; font-weight: 650; line-height: 1.45; }
+#view .plan-row .plan-main span { font-size: 12.5px; line-height: 1.5; }
+#view .task-main b { font-size: 14.5px; font-weight: 650; }
+#view .task-main span { font-size: 12.5px; }
+#view .pin-tile b { font-size: 18px; }
+#view .pin-tile small { font-size: 12.5px; line-height: 1.5; }
+#view .pin-top span { font-size: 12.5px; font-weight: 650; }
+#view .pin-empty { font-size: 13px; }
+
+/* ---------- 4. 解行相应（知识页）：正文、节点、要点、方法、侧栏 ---------- */
+#view .knx-title-row h1 { font-size: 24px; line-height: 1.32; }
+#view .knx-chap { font-size: 13px; }
+#view .knx-pos { font-size: 12.5px; }
+#view .knx-lead { font-size: 14.5px; line-height: 1.72; }
+#view .knx-qlinks .btn, #view .knx-nav .btn { font-size: 13px; }
+#view .knx-card-head h2 { font-size: 16px; }
+#view .knx-hint { font-size: 12.5px; line-height: 1.6; }
+#view .knx-empty { font-size: 13.5px; }
+#view .knx-node b { font-size: 14.5px; line-height: 1.4; }
+#view .knx-node small { font-size: 12.5px; line-height: 1.5; }
+#view .knx-node em { font-size: 12.5px; }
+#view .knx-judge p { font-size: 14.5px; line-height: 1.72; }
+#view .knx-list li { font-size: 14px; line-height: 1.72; }
+#view .knx-memo a b { font-size: 13.5px; }
+#view .knx-memo a span { font-size: 13px; line-height: 1.6; }
+#view .knx-rel b, #view .knx-board b { font-size: 14.5px; }
+#view .knx-rel span, #view .knx-board span { font-size: 12.5px; line-height: 1.55; }
+#view .knx-rel em, #view .knx-board em { font-size: 12.5px; }
+#view .knx-method > summary b { font-size: 14.5px; }
+#view .knx-method > summary span { font-size: 13px; line-height: 1.55; }
+#view .knx-method > summary i { font-size: 12.5px; }
+#view .knx-avoid { font-size: 13.5px; line-height: 1.7; }
+#view .knx-cta { font-size: 14px; }
+#view .knx-acts .btn { font-size: 12.5px; }
+#view .knx-do-meta { font-size: 12.5px; }
+#view .knx-side-card .knx-hint { font-size: 13px; line-height: 1.65; }
+#view .knx-topics .topic-inline-card b { font-size: 13.5px; }
+#view .knx-topics .topic-inline-card em { font-size: 12.5px; }
+#view .knx-res b { font-size: 13.5px; }
+#view .knx-res span, #view .knx-res em { font-size: 12.5px; }
+#view .knx-rail .tri-cell .tri-title { font-size: 13.5px; }
+#view .knx-rail .tri-cell .tri-desc { font-size: 12.5px; line-height: 1.6; }
+#view .knx-rail .tri-link-btn { font-size: 12.5px; }
+#view .knx-figs > summary b { font-size: 13.5px; }
+#view .knx-morelink { font-size: 12.5px; }
+#view .knx-cat-ch-head b { font-size: 13.5px; }
+#view .knx-cat-meta { font-size: 12.5px; }
+#view .knx-cat-sec { font-size: 13px; line-height: 1.55; }
+
+/* ---------- 5. 学情（进度页）：指标、建议、步骤 ---------- */
+#view .pg-status-head p { font-size: 14.5px; line-height: 1.7; }
+#view .pg-tab { font-size: 13px; }
+#view .pg-tab-note { font-size: 12.5px; line-height: 1.5; }
+#view .pg-sub-details > summary { font-size: 12.5px; }
+#view .pg-node-mini span { font-size: 12.5px; line-height: 1.5; }
+#view .pg-metric .kicker { font-size: 13px; font-weight: 700; }
+#view .pg-metric > b { font-size: 32px; }
+#view .pg-metric b small { font-size: 13.5px; }
+#view .pg-meta { font-size: 13.5px; line-height: 1.6; }
+#view .pg-sug b { font-size: 15px; }
+#view .pg-sug small { font-size: 13.5px; line-height: 1.55; }
+#view .pg-empty { font-size: 14px; }
+#view .pg-facts { font-size: 13px; }
+#view .pg-steps b { font-size: 14.5px; }
+#view .pg-steps span { font-size: 13.5px; line-height: 1.6; }
+#view .pg-badge { font-size: 12.5px; }
+#view .pg-day-n, #view .pg-day small { font-size: 12.5px; }
+#view .pg-rmetrics span { font-size: 13px; }
+#view .pg-rmetrics small { font-size: 12.5px; }
+#view .pg-rsubs { font-size: 13px; }
+#view .pg-rrecord { font-size: 13px; line-height: 1.6; }
+#view .pg-class-row b { font-size: 14.5px; }
+#view .pg-class-row small { font-size: 13px; }
+#view .pg-class-row time { font-size: 12.5px; }
+
+/* ---------- 6. 方法、板块、题库与状态：把说明文字抬到正文级 ---------- */
+#view .method-kind small { font-size: 13px; }
+#view .method-kind-head i { font-size: 12.5px; }
+#view .method-card h3 { font-size: 16.5px; }
+#view .method-card p { font-size: 13.5px; line-height: 1.66; font-weight: 500; -webkit-line-clamp: 4; }
+#view .method-card .foot span { font-size: 12.5px; }
+#view .tool-card p { font-size: 13.5px; line-height: 1.66; }
+#view .subtable-card p, #view .subtable-detail-body > p { font-size: 13.5px; line-height: 1.7; }
+#view .board-advanced { font-size: 13px; }
+#view .pr-head .sub { font-size: 14.5px; line-height: 1.7; }
+#view .pr-stem { font-size: 17px; line-height: 1.86; }
+#view .pr-opt { font-size: 14.5px; line-height: 1.65; }
+#view .pr-passage { font-size: 15.5px; line-height: 1.85; }
+#view .pr-passage summary { font-size: 13px; }
+#view .pr-hint, #view .pr-note { font-size: 13px; line-height: 1.68; }
+#view .pr-source-summary { font-size: 12.5px; line-height: 1.7; }
+#view .pr-source-summary-item b { font-size: 12.5px; }
+#view .pr-source-meta, #view .pr-progress, #view .pr-select, #view .pr-answer-label { font-size: 12.5px; }
+#view .pr-q-num { font-size: 12.5px; }
+#view .pr-meta-row { font-size: 13px; line-height: 1.55; }
+#view .pr-side-title, #view .pr-nav-row { font-size: 12.5px; }
+#view .pr-result { font-size: 14px; }
+#view .status-ledger-row, #view .mini-row { font-size: 13px; line-height: 1.6; }
+#view [data-wb-module="status"] .stat span { font-size: 12.5px; }
+#view .status-kpi-head span { font-size: 12.5px; }
+
+/* ---------- 7. 通用收口：说明段落、空态、表格与提示 ---------- */
+#view .page-head .sub, #view .page-tools .sub { font-size: 14px; line-height: 1.7; }
+#view .empty-state p, #view .empty p, #view .empty-hint { font-size: 13.5px; line-height: 1.65; }
+#view table th, #view table td { line-height: 1.6; }
+#view summary { line-height: 1.55; }
+#view .hero-carousel .lp-hero-reason, #view .knx-judge p, #view .method-card p,
+#view .pg-sug small, #view .pr-note { text-wrap: pretty; }
+
+/* ---------- 8. 法依程式原则卡与必背句式：小字抬到 12.5px 可读下限 ---------- */
+#view .build-principle-head em { font-size: 12.5px; }
+#view .build-principle p b { font-size: 12.5px; }
+#view .build-principle small { font-size: 12.5px; line-height: 1.65; }
+#view .bc-meta, #view .gk { font-size: 12.5px; line-height: 1.65; }

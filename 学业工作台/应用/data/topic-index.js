@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-index"]={"schema":"workbench/topic-index/v1","version":"1.0.0"};
 window.WB_TOPIC_INDEX = {
   "schemaVersion": 2,
   "kind": "topic-index",
@@ -32,11 +33,11 @@ window.WB_TOPIC_INDEX = {
             "entities": 0,
             "combos": 2,
             "exam": 6,
-            "methods": 10,
+            "methods": 11,
             "toolEdges": 4,
             "cells": 0,
             "filledCells": 0,
-            "gaps": 31
+            "gaps": 32
           }
         },
         {
@@ -55,7 +56,7 @@ window.WB_TOPIC_INDEX = {
             "entities": 8,
             "combos": 4,
             "exam": 5,
-            "methods": 9,
+            "methods": 10,
             "toolEdges": 4,
             "cells": 64,
             "filledCells": 64,
@@ -130,7 +131,7 @@ window.WB_TOPIC_INDEX = {
             "entities": 8,
             "combos": 2,
             "exam": 5,
-            "methods": 6,
+            "methods": 8,
             "toolEdges": 6,
             "cells": 40,
             "filledCells": 40,
@@ -159,11 +160,11 @@ window.WB_TOPIC_INDEX = {
             "entities": 5,
             "combos": 2,
             "exam": 4,
-            "methods": 4,
+            "methods": 5,
             "toolEdges": 3,
             "cells": 25,
             "filledCells": 25,
-            "gaps": 28
+            "gaps": 29
           }
         },
         {
@@ -182,11 +183,11 @@ window.WB_TOPIC_INDEX = {
             "entities": 6,
             "combos": 2,
             "exam": 5,
-            "methods": 4,
+            "methods": 5,
             "toolEdges": 6,
             "cells": 42,
             "filledCells": 42,
-            "gaps": 45
+            "gaps": 42
           }
         },
         {
@@ -205,11 +206,11 @@ window.WB_TOPIC_INDEX = {
             "entities": 5,
             "combos": 2,
             "exam": 5,
-            "methods": 5,
+            "methods": 6,
             "toolEdges": 6,
             "cells": 25,
             "filledCells": 25,
-            "gaps": 46
+            "gaps": 45
           }
         }
       ]
@@ -234,11 +235,11 @@ window.WB_TOPIC_INDEX = {
             "entities": 5,
             "combos": 2,
             "exam": 5,
-            "methods": 4,
+            "methods": 5,
             "toolEdges": 4,
             "cells": 30,
             "filledCells": 30,
-            "gaps": 32
+            "gaps": 30
           }
         },
         {
@@ -257,11 +258,11 @@ window.WB_TOPIC_INDEX = {
             "entities": 10,
             "combos": 2,
             "exam": 5,
-            "methods": 3,
+            "methods": 4,
             "toolEdges": 5,
             "cells": 40,
             "filledCells": 40,
-            "gaps": 53
+            "gaps": 49
           }
         }
       ]
@@ -378,11 +379,11 @@ window.WB_TOPIC_INDEX = {
             "entities": 4,
             "combos": 2,
             "exam": 5,
-            "methods": 4,
+            "methods": 5,
             "toolEdges": 2,
             "cells": 24,
             "filledCells": 24,
-            "gaps": 21
+            "gaps": 22
           }
         },
         {
@@ -515,9 +516,9 @@ window.WB_TOPIC_INDEX = {
     "drafts": 0,
     "cells": 507,
     "filledCells": 507,
-    "gaps": 693,
+    "gaps": 686,
     "toolsWithEdges": 14,
     "toolEdges": 66,
-    "toolNeeds": 5
+    "toolNeeds": 6
   }
 };

@@ -1,3 +1,4 @@
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["face"]={"schema":"workbench/face/v1","version":"1.0.0"};
 window.WB_FACE = {
   "schemaVersion": 1,
   "kind": "engineering-face",

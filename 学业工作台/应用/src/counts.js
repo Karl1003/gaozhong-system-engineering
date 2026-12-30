@@ -16,6 +16,7 @@ window.COUNT = (function () {
   const out = {
     boards: meta('boards'),
     cards: listLen(D.cards),
+    cardsTotal: kw.cardsTotal || listLen(D.cards),
     quiz: (D.quiz && (D.quiz.count || listLen(D.quiz.questions))) || 0,
     tools: meta('tools'),
     views: wb.views || 0,

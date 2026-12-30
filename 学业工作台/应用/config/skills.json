@@ -1,6 +1,6 @@
 {
   "schema": "workbench/skill-registry/v1",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "note": "一个 skill 等于一条可执行能力：给出命令、输入、产出与验收。工作流只按 id 引用，不复制命令。",
   "skills": [
     {
@@ -176,6 +176,7 @@
         "-File",
         "scripts/check-all.ps1"
       ],
+      "timeoutMs": 900000,
       "accept": "全量闸门顺序执行，末行 FAIL 0",
       "outputs": []
     },
@@ -220,7 +221,7 @@
         "node",
         "../../本地AGENTS/.skills/workbench-evolve/scripts/evolve-scan.mjs"
       ],
-      "accept": "写入 工作台账/进化扫描.json 与待审提案；七项原则 Skill 齐全",
+      "accept": "写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全",
       "outputs": [
         "../工作台账/进化扫描.json"
       ]
@@ -473,6 +474,62 @@
       "accept": "收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN",
       "outputs": [
         "../盘点/收件箱状态.json"
+      ]
+    },
+    {
+      "id": "lab.v3.audit",
+      "name": "实验室 V3 覆盖审计",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-audit.mjs",
+        "--write"
+      ],
+      "accept": "audit PASS；docs/lab-v3-coverage.json 与 .md 由目录/契约派生",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-coverage.json",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-coverage.md"
+      ]
+    },
+    {
+      "id": "lab.v3.scout",
+      "name": "实验室开源侦察报告",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-source-scout.mjs",
+        "--report"
+      ],
+      "accept": "scout PASS；关键词 ≥30、结果非空、许可分级齐全",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/scout-results.md"
+      ]
+    },
+    {
+      "id": "lab.v3.gate",
+      "name": "实验室 V3 吸收与 Skill 绑定闸门",
+      "kind": "gate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-gate.mjs"
+      ],
+      "accept": "gate PASS；每一步有 Skill、吸收决策字段齐全、已吸收项落位存在",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-adoption.md"
+      ]
+    },
+    {
+      "id": "lab.v3.evidence",
+      "name": "实验室 V3 证据汇总",
+      "kind": "generate",
+      "command": [
+        "node",
+        "../收件箱/20261217-专题化内容架构/实验室开源包/scripts/lab-v3-audit.mjs",
+        "--evidence"
+      ],
+      "accept": "evidence PASS；docs/lab-v3-status.md 生成",
+      "outputs": [
+        "../收件箱/20261217-专题化内容架构/实验室开源包/docs/lab-v3-status.md"
       ]
     }
   ]

@@ -177,7 +177,7 @@ ok('空态与错误态有重试和返回', /reload-page/.test(todayStart) && /�
 
 const subj = read(files.subject);
 ok('学科目录移除重复只看必修一筛选', !subj.includes('subject-scope') && !subj.includes('只看必修一'), '无 subject-scope / 只看必修一按钮');
-ok('学科起点卡与节状态', /sd-start/.test(subj) && /ls-start-sec/.test(subj) && /secMap\[sec\.id\]/.test(subj), '当前起点卡 + 节状态标签');
+ok('学科起点卡与节状态', /sd-start/.test(subj) && /ls-start-sec/.test(subj) && /subjectState/.test(subj) && /nodeCount/.test(subj) && /ReadingOnly/.test(subj), '当前起点卡（当前节、过关节点、状态标签、阅读限定）');
 
 const chrome = read(files.chrome);
 ok('快捷记 Alt+M 与 Esc 退出专注', /bindLearningKeys/.test(chrome) && /toLowerCase\(\) !== 'm'/.test(chrome) && /quickNoteBtn/.test(chrome) && /focus-mode/.test(chrome) && /Escape/.test(chrome), 'chrome 全局快捷键');

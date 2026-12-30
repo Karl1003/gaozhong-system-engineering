@@ -2,7 +2,7 @@
   "schema": "state-keys/v1",
   "schemaVersion": 1,
   "product": "守中致通",
-  "updated": "2026-12-24",
+  "updated": "2026-12-29",
   "rule": "新增记忆键先登记本文件；新键名用 sz-<层>-<名称>-v<主版本>；旧 xy-* 作为兼容别名保留，读取时先新后旧。",
   "layers": {
     "session": "现场：上次所在页面、筛选、展开状态",
@@ -531,6 +531,51 @@
       "content": "助手动作预览/确认/撤回/审计记录（独立于学习事件账本）",
       "clearable": true,
       "note": "由 src/assistant-actions.js 维护，上限 2000 条；清空不影响 sz-learn-events-v1"
+    },
+    {
+      "key": "sz-prefs-right-w-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "number",
+      "content": "右侧栏宽度（px）",
+      "clearable": true,
+      "note": "空态黄金比例默认宽；范围 280–640，双击复位"
+    },
+    {
+      "key": "sz-prefs-topbar-h-v1",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "number",
+      "content": "顶栏高度（px）",
+      "clearable": true,
+      "note": "空态默认；范围 48–112，双击复位"
+    },
+    {
+      "key": "wb-dash-tools",
+      "layer": "prefs",
+      "owner": "X-SHELL",
+      "format": "flag",
+      "content": "建设板块「工具」面板开关（Q4 减键 T1：decoratePanel 读写，默认关）",
+      "clearable": true,
+      "note": "Q4 减键补丁引入的开关；清除后回到默认关"
+    },
+    {
+      "key": "wb-lab-base-v1",
+      "layer": "prefs",
+      "owner": "P-310",
+      "format": "string",
+      "content": "实验室基底（soviet/coldlight）；settings.js 写入、lab-v2.js 读取",
+      "clearable": true,
+      "note": "P-310 实验室（项目群）归属；与 P-501 ADR-005 实验室归巧传成范一致"
+    },
+    {
+      "key": "wb-lab-theme-v1",
+      "layer": "prefs",
+      "owner": "P-310",
+      "format": "string",
+      "content": "实验室主题（night/day）；settings.js 写入、lab-v2.js 读取",
+      "clearable": true,
+      "note": "P-310 实验室（项目群）归属；与 P-501 ADR-005 实验室归巧传成范一致"
     }
   ]
 }

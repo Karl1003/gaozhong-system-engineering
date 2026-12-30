@@ -56,4 +56,4 @@ node 本地AGENTS\.skills\skill-packager\scripts\pack-skills.mjs --pack all
 
 ## 5. 许可
 
-提交代码或原创文档即同意按根目录 [LICENSE](LICENSE) 的 MIT 许可证发布；不得把不在许可范围内的教材原文、第三方题库、音频或字体作为自有内容提交，边界见 [NOTICE.md](NOTICE.md)。
+提交代码或原创文档即同意按根目录 [LICENSE](LICENSE) 的 **PolyForm Noncommercial License 1.0.0**（非商业源码开放许可，禁止商业用途）发布；不得把不在许可范围内的教材原文、第三方题库、音频或字体作为自有内容提交，边界见 [NOTICE.md](NOTICE.md)。

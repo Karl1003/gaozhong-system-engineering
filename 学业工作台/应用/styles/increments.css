@@ -4164,9 +4164,9 @@ html[data-base="coldlight"][data-theme="night"] .overview-stat > small { color: 
 html[data-base="coldlight"][data-theme="day"] .overview-stat > span::before,
 html[data-base="coldlight"][data-theme="night"] .overview-stat > span::before { color: var(--cl-glow, #5fe0d0); }
 
-/* 冷光按钮：中文改用无衬线正文字体，幽灵键改实心机加工键帽 + 高对比深/浅字，小键降切角避免发糊 */
+/* 冷光按钮：中文改用界面字族（Inter + 霞鹜新晰黑），幽灵键改实心机加工键帽 + 高对比深/浅字，小键降切角避免发糊 */
 html[data-base="coldlight"][data-theme] .btn {
-  font-family: var(--font-body, var(--f-sans)) !important;
+  font-family: var(--type-ui, var(--font-body, var(--f-sans))) !important;
   letter-spacing: .02em !important;
 }
 html[data-base="coldlight"][data-theme] .btn.ghost {
@@ -4382,10 +4382,28 @@ button.overview-stat:focus-visible { outline: 2px solid var(--acc); outline-offs
 .labkit-quick:hover { border-color: var(--acc); color: var(--acc); background: var(--panel); }
 .labkit-quick:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .labkit-bar-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.labkit-search { flex: 0 1 230px; min-width: 170px; }
+#labkitHome[hidden] { display: none; }
+.labkit-search input { width: 100%; padding: 5px 9px; border: 1px solid var(--line); border-radius: calc(var(--r) * .8); background: var(--panel2); color: var(--tx); font: inherit; font-size: 12px; }
+.labkit-search input:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.labkit-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow-soft); }
+.labkit-results[hidden] { display: none; }
+.labkit-result { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); color: var(--tx); font: inherit; text-align: left; cursor: pointer; }
+.labkit-result:hover, .labkit-result.on { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 8%, var(--panel2)); }
+.labkit-result:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+.labkit-res-tag { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--acc); font-size: 11px; font-weight: 700; }
+.labkit-res-tag.s-WL { color: var(--blue); }
+.labkit-res-tag.s-HX { color: var(--amber); }
+.labkit-res-tag.s-SW { color: var(--green); }
+.labkit-res-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.labkit-res-main b { font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+.labkit-res-main small { color: var(--tx3); font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.labkit-res-go { flex: none; color: var(--acc); font-size: 10.5px; }
 [data-wb-module="labkit"] .lab-embed-main { margin: 0; padding: 0; overflow: hidden; min-height: 0; }
 [data-wb-module="labkit"] .lab-embed-main iframe { display: block; width: 100%; height: calc(100vh - 222px); min-height: 560px; border: 0; background: var(--bg); }
 @media (max-width: 1180px) {
   .labkit-quick-row { justify-content: flex-start; }
+  .labkit-search { flex: 1 1 100%; }
   .labkit-bar-acts { margin-left: 0; }
 }
 
@@ -4630,3 +4648,8 @@ html::after{content:'';position:fixed;inset:0;z-index:2147483640;pointer-events:
   .recite-app{grid-template-columns:1fr}
   .recite-side{position:static;max-height:260px}
 }
+.conn-now{margin:0 0 10px;font-size:12px;color:var(--tx2)}
+.conn-now b{color:var(--tx)}
+.conn-palette .fn-group-ctx{padding:10px;border:1px solid var(--teal-line);border-radius:12px;background:var(--panel2)}
+.conn-palette .fn-group-ctx h3{color:var(--teal)}
+.conn-empty{padding:10px 2px}

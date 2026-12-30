@@ -8,8 +8,8 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const contract = JSON.parse(read('contracts/module-contract.json'));
 const workbench = JSON.parse(read('config/workbench.json'));
 
-const indexSrc = read('src/modules.index.js');
-const modules = [...indexSrc.matchAll(/\{ id: '([^']+)', title: '([^']+)', route: '([^']+)', kind: '([^']+)', styleSlot: '([^']+)', version: '([^']+)' \}/g)]
+const indexSrc = read('src/view-registry.js');
+const modules = [...indexSrc.matchAll(/\{ id: '([^']+)', title: '([^']+)', route: '([^']+)', kind: '([^']+)', styleSlot: '([^']+)', version: '([^']+)'/g)]
   .map((m) => ({ id: m[1], title: m[2], route: m[3], kind: m[4], styleSlot: m[5], version: m[6] }));
 
 const dataSrc = read('src/data.js');
@@ -150,7 +150,7 @@ registry.projectSkills.forEach((s) => md.push(line([s.id, s.description])));
 md.push('', '运行：`node scripts/run-workflow.mjs <id>`；预演加 `--dry-run`；反馈报告 `--report`；记录落 `工作台账/工作流运行.jsonl`。');
 md.push('');md.push('', '## 新增模块的复用规则', '');
 md.push('1. 在 `src/modules/<id>.js` 实现 `mount/unmount`，manifest 写 `{ id, route, kind, styleSlot }`，不直接操作其他模块 DOM。');
-md.push('2. 在 `src/modules.index.js` 注册一行，路由即生效；页面不写专属 CSS，优先复用现有样式槽与皮肤。');
+md.push('2. 在 `contracts/module-contract.json` 登记视图（由 `build-architecture.mjs` 生成 `src/view-registry.js`），路由即生效；页面不写专属 CSS，优先复用现有样式槽与皮肤。');
 md.push('3. 需要工具能力时跳 `toolbox://tool/<id>`，不复制实现；需要状态时调 `WBSettings`。');
 md.push('4. 数据只进 `data/` 或模块 `data` 字段，禁止在视图里写死文案与颜色。');
 md.push('');

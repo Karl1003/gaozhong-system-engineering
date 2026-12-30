@@ -62,7 +62,7 @@
     week[day].forEach(function (s) { if (s.cell) map[s.p] = s.cell; });
     cells[day] = map;
   });
-  var seed = { version: '2026-12-21.2', source: '课表 · 一周通用（周一至周四／周五／周六周日）', periods: periods, week: week, cells: cells };
+  var seed = { version: '2026-12-21.2', source: '课表 · 一周通用（周一至周四／周五／周六周日）', autoApply: false, explicitOnly: true, periods: periods, week: week, cells: cells };
   root.SZ_SCHEDULE_DEFAULT = seed;
   root.WB = root.WB || {};
   root.WB.timetableSeed = seed;

@@ -13,13 +13,25 @@ const round = (n, d = 2) => Number(Number(n).toFixed(d));
 
 const roots = [
   { key: '题库与真题', dir: path.join(ROOT, '数据收集', '题库与真题') },
-  { key: '课堂语稿', dir: path.join(ROOT, '数据收集', '学科知识采集', '课堂语稿') },
+  { key: '学科知识采集', dir: path.join(ROOT, '数据收集', '学科知识采集') },
+  { key: '学科工作区', dir: path.join(ROOT, '数据收集', '学科工作区') },
   { key: '信息库存', dir: path.join(ROOT, '数据收集', '信息库存') },
+  { key: '原始资料', dir: path.join(ROOT, '数据收集', '原始资料') },
+  { key: '台账', dir: path.join(ROOT, '数据收集', '台账') },
+  { key: '资料卡', dir: path.join(ROOT, '数据收集', '资料卡') },
+  { key: 'AI工作框架数据收集', dir: path.join(ROOT, '数据收集', 'AI工作框架数据收集') },
   { key: '料/题库', dir: path.join(WB, '料', '题库') },
   { key: '料/电子书域', dir: path.join(WB, '料', '电子书域') },
   { key: '料/教材资产', dir: path.join(WB, '料', '教材资产') },
+  { key: '料/知识资产', dir: path.join(WB, '料', '知识资产') },
+  { key: '料/学习运营', dir: path.join(WB, '料', '学习运营') },
+  { key: 'content', dir: path.join(WB, 'content') },
+  { key: '法', dir: path.join(WB, '法') },
+  { key: '子台', dir: path.join(WB, '子台') },
+  { key: '工具链', dir: path.join(WB, '工具链') },
+  { key: '应用/assets', dir: path.join(APP, 'assets') },
   { key: '本地工程总集', dir: path.join(ROOT, '本地工程总集') },
-  { key: '本地AGENTS/工具/course2md', dir: path.join(ROOT, '本地AGENTS', '工具', 'course2md') },
+  { key: '本地AGENTS', dir: path.join(ROOT, '本地AGENTS') },
 ];
 
 const files = [];
@@ -86,8 +98,8 @@ const excluded = (p) => p.startsWith('学业工作台/收件箱/')
   || p.startsWith('数据收集/Surfcore/')
   || p.startsWith('数据收集/_工具与中间件/')
   || p.startsWith('数据收集/_qoder_build/')
-  || p.includes('AI阅读版')
-  || p.startsWith('数据收集/学科知识采集/_归档/');
+  || p.includes('/_归档/')
+  || p.includes('/_历史归档/');
 
 const rank = (p) => {
   if (p.startsWith('本地工程总集/')) return 0;
@@ -125,8 +137,6 @@ for (const [size, list] of bySize) {
       const paths = hlist.map((x) => x.rel);
       if (paths.some(excluded)) continue;
       if (paths.every((p) => p.startsWith('本地工程总集/'))) continue;
-      if (paths.every((p) => p.startsWith('数据收集/题库与真题/真题Markdown库-2026-12-20/'))) continue;
-      if (new Set(paths.map((p) => path.dirname(p))).size < 2) continue;
       const sorted = [...paths].sort((a, b) => rank(a) - rank(b) || a.length - b.length || a.localeCompare(b));
       const canonical = sorted[0];
       const canonObj = objByRel.get(canonical);

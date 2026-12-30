@@ -2017,7 +2017,37 @@ button.logic-row:hover{background:var(--panel2)}
 .lab-steps{margin:0;padding-left:20px;line-height:1.9;font-size:13.5px}
 .tpl-list{margin:6px 0 0;padding-left:18px;line-height:1.8;font-size:13px;color:var(--tx2)}
 .lab-traps{border-color:var(--amber-line);margin-top:15px}
+.lab-bridge{margin:0 0 14px;border-color:var(--teal)}
+.lab-bridge .section-title{margin-bottom:4px}
+.lab-bridge-note{margin:0 0 10px;font-size:13.5px;line-height:1.8;color:var(--tx2)}
+.lab-bridge-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.lab-bridge-rel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 2px;font-size:12px;color:var(--tx3)}
+.lab-bridge-rel>span{margin-right:2px}
+.lab-rel-chip{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--teal);text-decoration:none;font-size:12px}
+.lab-rel-chip:hover{border-color:var(--teal)}
+.lab-preview{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.lab-preview>summary{cursor:pointer;font-size:12.5px;color:var(--teal);list-style:none}
+.lab-preview>summary::-webkit-details-marker{display:none}
+.lab-preview>summary::before{content:'▸ ';color:var(--tx3)}
+.lab-preview[open]>summary::before{content:'▾ '}
+.lab-preview-frame{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);height:620px}
+.lab-preview-frame iframe{width:100%;height:100%;border:0;display:block}
+.lab-bridge-ext{margin:8px 0 0;font-size:11.5px;line-height:1.7;color:var(--amber)}
+.lab-bridge-foot{margin:8px 0 0}
+@media(max-width:720px){.lab-preview-frame{height:480px}}
 .tpl-card h3{margin:6px 0 4px}
+.tpl-card .top{align-items:center;justify-content:space-between;gap:8px}
+.tpl-check-count{font-size:12px;font-weight:600;color:var(--tx3);font-variant-numeric:tabular-nums}
+.tpl-check-count.is-all{color:var(--teal)}
+.tpl-check-list{list-style:none;padding-left:0;margin-top:8px}
+.tpl-check-item{padding:4px 0;border-bottom:1px dashed var(--line)}
+.tpl-check-item:last-child{border-bottom:0}
+.tpl-check{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:13px;line-height:1.7;color:var(--tx2)}
+.tpl-check input{flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+.tpl-check-item.is-done .tpl-check span{color:var(--tx3);text-decoration:line-through}
+.tpl-check-done{margin:8px 0 0;padding:6px 10px;border:1px solid var(--teal-line);border-radius:10px;background:var(--panel2);color:var(--teal);font-size:12.5px}
+.tpl-check-reset{margin:8px 0 0;padding:0;border:0;background:none;color:var(--tx3);font-size:12px;cursor:pointer;text-decoration:underline}
+.tpl-check-reset:hover{color:var(--teal)}
 
 /* 2026-12-11 必背：注释在前、原文划线热词、译文与句式折叠 */
 .tpl-card.bibei{padding-bottom:14px}
@@ -2190,3 +2220,5 @@ body.rail-icon .rail-resizer{display:none}
 .v5-loop-step span{font-size:10.5px;line-height:1.55;color:var(--tx3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .v5-loop-arrow{font-style:normal;color:var(--tx3);font-size:11px;align-self:center;flex:0 0 auto}
 html[data-base="soviet"] .v5-zone-loop{box-shadow:5px 5px 0 var(--line)}
+
+@media (max-width: 720px){.qn-human{max-width:32px;overflow:hidden;white-space:nowrap;text-indent:-999px;position:relative}.qn-human::before{content:"人";text-indent:0;position:absolute;left:8px;top:0}}

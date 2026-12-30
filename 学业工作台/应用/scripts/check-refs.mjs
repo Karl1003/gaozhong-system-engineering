@@ -131,6 +131,17 @@ for (const b of DATA.boards.boards) {
   }
 }
 
+// 契约 module-contract tool.* → DATA.tools（M8；清账裁决 §2.4：tool.console 归工具壳，列例外）
+{
+  const mcFile = path.join(APP, 'contracts', 'module-contract.json');
+  if (fs.existsSync(mcFile)) {
+    const mc = readJson(mcFile);
+    const EXEMPT = new Set(['tool.console']);
+    const missing = (mc.modules || []).filter((m) => String(m.id || '').startsWith('tool.') && !EXEMPT.has(m.id)).map((m) => String(m.id).slice(5)).filter((id) => !toolIds.has(id));
+    for (const id of missing) add('tools', 'module-contract.modules', 'tool.' + id);
+    if (!missing.length) console.log('PASS 契约 tool.* 模块均能在 DATA.tools 找到（例外 tool.console 归工具壳）');
+  }
+}
 const labels = { tools: '工具 id', boards: '板块/卡片 id', methods: '方法 code/id', sections: '节 id' };
 for (const scope of Object.keys(labels)) {
   const bad = dangling.filter((d) => d.scope === scope);

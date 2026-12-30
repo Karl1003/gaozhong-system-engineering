@@ -22,6 +22,7 @@ html[data-v2] .view > .page-head .sub{margin:0;font-size:13px;line-height:1.75}
 html[data-v2] .page-head .row{margin-top:4px}
 html[data-v2] .v2-tag{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;padding:1px 6px;border:1px solid var(--v2-accent-line);border-radius:var(--r-chip);color:var(--acc);background:var(--v2-accent-soft);line-height:1.5}
 html[data-base="soviet"][data-v2] .v2-tag{border-width:2px}
+html[data-base="soviet"][data-v2] .brand .v2-tag{color:var(--on);border-color:color-mix(in srgb,var(--on) 55%,transparent);background:transparent}
 html[data-v2] .v2-muted{color:var(--muted);font-size:12px}
 html[data-v2] .v2-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:18px;align-items:stretch;padding:22px;margin-bottom:14px;background:linear-gradient(140deg,color-mix(in srgb,var(--panel2) 92%,transparent),color-mix(in srgb,var(--panel) 96%,transparent));border:1px solid var(--v2-edge);border-radius:var(--v2-r-outer);box-shadow:var(--shadow);overflow:hidden}
 html[data-v2] .v2-hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
@@ -153,10 +154,10 @@ html[data-v2] .palette-trigger kbd{background:var(--panel3);border-color:var(--l
   html[data-v2] .portal-card,html[data-v2] .v2-progress i{transition:none}
   html[data-v2] .portal-card:hover{transform:none}
 }
-html[data-lab-embedded] .top-in{flex-wrap:nowrap;gap:10px;padding:8px 14px}
+/* 内嵌到工作台时按钮较多：全部换行显示，绝不用隐藏滚动条截断按钮 */
+html[data-lab-embedded] .top-in{flex-wrap:wrap;gap:8px 10px;padding:8px 14px}
 html[data-lab-embedded] .brand{flex:0 0 auto;min-width:0}
-html[data-lab-embedded] .tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-html[data-lab-embedded] .tabs::-webkit-scrollbar{display:none}
+html[data-lab-embedded] .tabs{flex:1 1 100%;min-width:0;flex-wrap:wrap;overflow-x:visible;scrollbar-width:auto;row-gap:4px}
 html[data-lab-embedded] .tab{flex:0 0 auto;white-space:nowrap}
 html[data-lab-embedded] .top-in>.btn,html[data-lab-embedded] .top-in>.lab-base-btn{flex:0 0 auto;white-space:nowrap}
 .v2-hero-more{margin:8px 0 0;max-width:760px;color:var(--muted);font-size:12.5px;line-height:1.7}
@@ -166,3 +167,15 @@ html[data-lab-embedded] .top-in>.btn,html[data-lab-embedded] .top-in>.lab-base-b
 .v2-hero-more[open] summary::after{content:" −"}
 .v2-hero-more summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
 .v2-hero-more p{margin:8px 0 0;line-height:1.75}
+html[data-v2] .lab-more{border:1px solid var(--line-soft);border-radius:var(--v2-r-outer);background:var(--v2-surface)}
+html[data-v2] .lab-more.model-more{margin-top:12px}
+html[data-v2] .lab-more.v2-ext{margin:16px 0}
+html[data-v2] .lab-more.v2-ext .lab-more-body > p.note{margin:0}
+html[data-v2] .lab-more > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5}
+html[data-v2] .lab-more > summary::-webkit-details-marker{display:none}
+html[data-v2] .lab-more > summary::before{content:"▸";font-family:var(--mono);color:var(--acc);font-size:11px}
+html[data-v2] .lab-more[open] > summary::before{content:"▾"}
+html[data-v2] .lab-more[open] > summary{border-bottom:1px solid var(--line-soft);color:var(--text)}
+html[data-v2] .lab-more > summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+html[data-v2] .lab-more-body{padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+html[data-v2] .lab-more-body > .card{margin-top:0!important;border:1px solid var(--line-soft);border-radius:var(--v2-r-inner)}

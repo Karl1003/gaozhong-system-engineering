@@ -136,13 +136,13 @@ index.totals.toolNeeds = needs.length;
 
 fs.mkdirSync(OUT, { recursive: true });
 const writeJs = (file, body) => fs.writeFileSync(path.join(OUT, file), body, 'utf8');
-writeJs('topic-index.js', `/* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics */\nwindow.WB_TOPIC_INDEX = ${JSON.stringify(index, null, 2)};\n`);
+writeJs('topic-index.js', `/* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics */\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-index"]={"schema":"workbench/topic-index/v1","version":"1.0.0"};\nwindow.WB_TOPIC_INDEX = ${JSON.stringify(index, null, 2)};\n`);
 for (const code of SUBJECT_ORDER) {
   if (!bySubject[code].length) continue;
   const clean = bySubject[code].map(({ _file, ...rest }) => rest);
   const data = { schemaVersion: 2, subject: code, name: SUBJECT_NAME[code], topics: clean };
-  writeJs(`topic-${code}.js`, `/* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/${code} */\nwindow.WB_TOPICS = window.WB_TOPICS || {};\nwindow.WB_TOPICS[${JSON.stringify(code)}] = ${JSON.stringify(data, null, 2)};\n`);
+  writeJs(`topic-${code}.js`, `/* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/${code} */\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-${code}"]={"schema":"workbench/topics/v1","version":"1.0.0"};\nwindow.WB_TOPICS = window.WB_TOPICS || {};\nwindow.WB_TOPICS[${JSON.stringify(code)}] = ${JSON.stringify(data, null, 2)};\n`);
 }
-writeJs('topic-tools.js', `/* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics + content/indexes/tool-index.json */\nwindow.WB_TOPIC_TOOLS = ${JSON.stringify(topicTools, null, 2)};\n`);
+writeJs('topic-tools.js', `/* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics + content/indexes/tool-index.json */\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-tools"]={"schema":"workbench/topic-tools/v1","version":"1.0.0"};\nwindow.WB_TOPIC_TOOLS = ${JSON.stringify(topicTools, null, 2)};\n`);
 
 console.log(JSON.stringify({ topics: topics.length, subjects: Object.keys(index.subjects).length, tools: topicTools.stats.toolsWithEdges, edges: topicTools.stats.toolEdges, needs: topicTools.stats.toolNeeds, gaps: index.totals.gaps }, null, 2));

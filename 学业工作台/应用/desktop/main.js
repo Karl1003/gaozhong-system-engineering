@@ -502,7 +502,26 @@ function createMainWindow(startHidden) {
   });
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:\/\//i.test(url) && !url.startsWith(LOCAL_ORIGIN)) { shell.openExternal(url); return { action: 'deny' }; }
-    return { action: 'allow' };
+    /* 学科页、单个实验室、工具的新窗口：沿用同一套预加载与后台播放能力，音乐不断 */
+    return {
+      action: 'allow',
+      overrideBrowserWindowOptions: {
+        width: 1320,
+        height: 920,
+        minWidth: 960,
+        minHeight: 640,
+        autoHideMenuBar: true,
+        backgroundColor: '#0f1715',
+        webPreferences: {
+          preload: path.join(__dirname, 'preload.js'),
+          contextIsolation: true,
+          nodeIntegration: false,
+          sandbox: false,
+          spellcheck: false,
+          backgroundThrottling: false
+        }
+      }
+    };
   });
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (!url.startsWith(LOCAL_ORIGIN)) { event.preventDefault(); if (/^https?:\/\//i.test(url)) shell.openExternal(url); }

@@ -20,6 +20,16 @@ const APPLY = args.includes('--apply');
 const BOARD_BY_SUBJECT = { 物理: 'WL-B01', 生物: 'SW-B01' };
 const CODE_BY_SUBJECT = { 物理: 'WL', 生物: 'SW' };
 const PACK_SOURCE = '料/知识资产/课堂知识包';
+const TITLE_OVERRIDES = {
+  '20261223-数学-06-23-二倍角公式的进阶方法\u0000KP-W06-C23-03': '找角关系（二倍角）',
+  '20261223-数学-06-24-三角函数基础知识辅助角公式中档\u0000KP-W06-C24-04': '降次升角（辅助角）',
+  '20261223-数学-06-26-三角函数常考模型恒等变换大梳理中档\u0000KP-W06-C26-04': '辅助角公式（模型梳理）',
+  '20261223-数学-06-27-三角恒等变换：不会做题30分钟学会思路\u0000KP-W06-C27-03': '找角关系（配角换元）',
+  '20261223-数学-06-27-三角恒等变换：不会做题30分钟学会思路\u0000KP-W06-C27-04': '缩角（三角形内角）',
+  '20261223-物理-15-BV1DaCoY8EtC-自由落体\u0000KP-20261223-WL-85': '自由落体运动（三公式与比例）',
+  '20261223-物理-17-BV1ZF14YoEiA-重力\u0000KP-20261223-WL-96': '重心（重力与悬挂法）'
+};
+const conceptTitle = (pack, c) => TITLE_OVERRIDES[`${pack.name}\u0000${c.id}`] || c.title;
 
 const now = new Date();
 const TODAY = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -131,8 +141,8 @@ const shortPage = (anchor, topic) => {
 const buildCard = (pack, c, finalId, board) => ({
   id: finalId,
   s: board.subject,
-  c: c.title,
-  disp_name: c.title,
+  c: conceptTitle(pack, c),
+  disp_name: conceptTitle(pack, c),
   board: board.title,
   bid: board.id,
   bcode: board.bcode,
@@ -148,6 +158,7 @@ const buildCard = (pack, c, finalId, board) => ({
     schema: 'knowledge-intake/card/v1',
     pack: pack.name,
     sourceId: c.id,
+    sourceTitle: c.title,
     sourceAnchor: c.source_anchor || '',
     rules: c.rules || [],
     pitfalls: c.pitfalls || [],
@@ -203,11 +214,11 @@ for (const pack of packs) {
     const card = buildCard(pack, c, finalId, board || { id: '', title: '', subject, bcode: '' });
     const existing = bd ? bd.byId.get(finalId) : null;
     const own = Boolean(existing && existing.intake && existing.intake.pack === pack.name && existing.intake.sourceId === c.id);
-    const titleKey = `${subject}|${norm(c.title)}`;
+    const titleKey = `${subject}|${norm(conceptTitle(pack, c))}`;
     let state = 'new';
     if (own) state = 'imported';
     else if (existing) state = 'id_collision';
-    else if (bd && bd.titles.has(norm(c.title))) state = 'title_collision';
+    else if (bd && bd.titles.has(norm(conceptTitle(pack, c)))) state = 'title_collision';
     else if (seenTitles.has(titleKey) && seenTitles.get(titleKey) !== pack.name) state = 'title_collision';
     if (state === 'new') seenTitles.set(titleKey, pack.name);
     else if (state === 'imported') seenTitles.set(titleKey, pack.name);

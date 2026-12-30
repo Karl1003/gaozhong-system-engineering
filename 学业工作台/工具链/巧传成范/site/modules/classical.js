@@ -742,6 +742,12 @@
     if (window.MOJ_WORDS && typeof window.MOJ_WORDS.readTextFile === 'function') {
       return window.MOJ_WORDS.readTextFile(file);
     }
+    if (window.MOJU_LAZY && typeof window.MOJU_LAZY.ensure === 'function') {
+      return window.MOJU_LAZY.ensure('words').then(function () {
+        if (window.MOJ_WORDS && typeof window.MOJ_WORDS.readTextFile === 'function') return window.MOJ_WORDS.readTextFile(file);
+        throw new Error('文档抽取层尚未加载');
+      });
+    }
     return Promise.reject(new Error('文档抽取层尚未加载'));
   }
 

@@ -15,7 +15,7 @@ const trim = (v) => (v == null ? '' : String(v).trim());
 const uniq = (arr) => [...new Set(arr.filter(Boolean))];
 
 function writeMod(id, payload) {
-  const body = `window.__SUBVIEW__ = window.__SUBVIEW__ || {};\nwindow.__SUBVIEW__[${JSON.stringify(id)}] = ${JSON.stringify(payload)};\n`;
+  const body = `window.__DATA_META__ = window.__DATA_META__ || {};\nwindow.__DATA_META__["subview/${id}"] = {"schema":"workbench/subview/v1","version":"1.0.0"};\nwindow.__SUBVIEW__ = window.__SUBVIEW__ || {};\nwindow.__SUBVIEW__[${JSON.stringify(id)}] = ${JSON.stringify(payload)};\n`;
   fs.writeFileSync(path.join(out, `${id}.js`), body, 'utf8');
   return body.length;
 }
@@ -396,8 +396,15 @@ function normTitle(s) {
 function reciteTemplateTitles() {
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(app, 'data', 'templates.js'), 'utf8'), ctx);
+  let extra = {};
+  try { const ectx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(app, 'data', 'recite-extra.js'), 'utf8'), ectx); extra = ectx.window.WB_RECITE_EXTRA || {}; } catch (e) {}
   const list = ((ctx.window.WB_TEMPLATES || {}).list || []).filter((x) => x.s === 'YW' && x.kind === '背诵');
-  return list.map((x) => trim(x.title));
+  return list.map((x) => {
+    const t = trim(x.title);
+    const ex = extra[t];
+    const hasText = (Array.isArray(x.text) && x.text.length > 0) || !!(ex && Array.isArray(ex.text) && ex.text.length > 0);
+    return { title: t, hasText };
+  });
 }
 
 function examView(code) {
@@ -413,17 +420,18 @@ function examView(code) {
   const recitation = new Set(recite.recitationSection || []);
   const partialSet = new Set((recite.partialTitles || []).map(normTitle));
   const templates = reciteTemplateTitles();
-  const normTpl = templates.map(normTitle);
+  const normTpl = templates.map((x) => normTitle(x.title));
   const findTemplate = (title) => {
     const n = normTitle(title);
     const idx = normTpl.findIndex((t) => t === n || t.startsWith(n) || n.startsWith(t));
-    return idx < 0 ? '' : templates[idx];
+    return idx < 0 ? null : templates[idx];
   };
   const statusOf = (title) => {
     const hit = findTemplate(title);
     if (!hit) return '待补全';
-    const h = normTitle(hit);
-    return partialSet.has(h) || [...partialSet].some((p) => h.startsWith(p)) ? '节选·待补全' : '已收录';
+    const h = normTitle(hit.title);
+    if (partialSet.has(h) || [...partialSet].some((p) => h.startsWith(p))) return '节选·待补全';
+    return hit.hasText ? '已收录' : '原文待补';
   };
   if (code === 'YW') {
     const volumeOrder = Array.isArray(recite.volumeOrder) ? recite.volumeOrder : [];
@@ -435,13 +443,14 @@ function examView(code) {
     const rows = ordered.map((x) => [x.title, x.kind || '', x.volume || '待核', recitation.has(x.title) ? '古诗词诵读' : '', statusOf(x.title)]);
     const known = rows.filter((r) => r[4] === '已收录').length;
     const partialNames = rows.filter((r) => r[4] === '节选·待补全').map((r) => '《' + r[0] + '》').join('');
+    const pendingNames = rows.filter((r) => r[4] === '原文待补').map((r) => '《' + r[0] + '》').join('');
     const wenCount = required.filter((x) => x.kind === '文言文').length;
     const shiCount = required.filter((x) => x.kind === '诗词曲').length;
     const byVolume = volumeOrder.map((v) => v + ' ' + required.filter((x) => x.volume === v).length + ' 篇').join('、');
     ywGroup = {
       id: 'yw-required',
       title: '高考必背考查篇目清单（' + required.length + ' 篇）',
-      note: '湖北新高考口径：文言文 ' + wenCount + ' 篇 + 诗词曲 ' + shiCount + ' 首；古诗词诵读中属于本清单的 ' + recitation.size + ' 首仍属必背（2025 全国一卷已考《鹊桥仙》）；课内拓展《沁园春·长沙》不计入。册次分布：' + byVolume + '。工作台已收全文 ' + known + ' / ' + required.length + ' 篇' + (partialNames ? '，' + partialNames + '为节选待补全' : '') + '。',
+      note: '湖北新高考口径：以课标推荐背诵篇目中的 60 篇必背考查清单为准（覆盖必修上/下、选必上/中/下及课标补充），不以教材是否标注「背诵」为界；教材未标「背诵」但列入本清单的古诗词诵读、课标补充篇目同样按必背对待。文言文 ' + wenCount + ' 篇 + 诗词曲 ' + shiCount + ' 首；古诗词诵读中属于本清单的 ' + recitation.size + ' 首仍属必背（2025 全国一卷已考《鹊桥仙》）；课内拓展《沁园春·长沙》不计入。册次分布：' + byVolume + '。工作台已收全文 ' + known + ' / ' + required.length + ' 篇' + (partialNames ? '，' + partialNames + '为节选待补全' : '') + (pendingNames ? '，' + pendingNames + '原文待补（课标补充，现行教材未收）' : '') + '。',
       cols: ['篇目', '类别', '册次', '诵读栏目', '工作台'],
       rows,
     };
@@ -491,11 +500,16 @@ function examView(code) {
     return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
   };
   const scope = ((policy.examScope || {}).subjects || {})[code] || null;
-  const bucket = (kind, id) => {
+  const bucket = (kind, id, row) => {
     if (!scope) return 'in';
     const b = scope[kind] || {};
     if ((b.in || []).includes(id)) return 'in';
     if ((b.boundary || []).includes(id)) return 'boundary';
+    const safety = (scope.safety && scope.safety[kind]) || [];
+    for (const x of safety) {
+      if (typeof x === 'string') { if (x === id) return 'safety'; }
+      else if (x && x.id === id && (!Array.isArray(x.objects) || (row && x.objects.includes(row.object)))) return 'safety';
+    }
     return 'out';
   };
   const formatGroup = (id, title, list, note, collapsed) => ({
@@ -520,6 +534,7 @@ function examView(code) {
   const formatsAll = (formatFact.items || []).filter((x) => x.code === code);
   const formats = formatsAll.filter((r) => bucket('format', r.id) === 'in');
   const formatsBoundary = formatsAll.filter((r) => bucket('format', r.id) === 'boundary');
+  const formatsSafety = formatsAll.filter((r) => bucket('format', r.id) === 'safety');
   const formatsOut = formatsAll.filter((r) => bucket('format', r.id) === 'out');
   if (formats.length) {
     groups.push(formatGroup('exam-format', '答题格式与路径（' + formats.length + ' 类题型）', formats,
@@ -529,12 +544,17 @@ function examView(code) {
     groups.push(formatGroup('exam-format-boundary', '答题格式 · 边界待核（' + formatsBoundary.length + ' 类，不计入必修一范围）', formatsBoundary,
       '来源含人教B版表述、待补必修一真题或跨册混合，按人教A版口径作待核参考，不计入必修一范围、不进入今日推进' + (formatsOut.length ? '；另有 ' + formatsOut.length + ' 类非必修一题型已隔离另册' : '') + '。', true));
   }
+  if (formatsSafety.length) {
+    groups.push(formatGroup('exam-safety-format', '答题格式 · 安全值（' + formatsSafety.length + ' 类，算考）', formatsSafety,
+      '安全值算考（2026-12-25 用户口径「算考，安全空间」）：单列、不计入必修一核心、不参与必修一推送；按基础题型准备。', false));
+  }
 
   const contrastFact = readExam('contrast.json');
   const contrastAll = (contrastFact.rows || []).filter((x) => x.subjectCode === code);
-  const contrast = contrastAll.filter((r) => bucket('contrast', r.id) === 'in');
-  const contrastBoundary = contrastAll.filter((r) => bucket('contrast', r.id) === 'boundary');
-  const contrastOut = contrastAll.filter((r) => bucket('contrast', r.id) === 'out');
+  const contrast = contrastAll.filter((r) => bucket('contrast', r.id, r) === 'in');
+  const contrastBoundary = contrastAll.filter((r) => bucket('contrast', r.id, r) === 'boundary');
+  const contrastSafety = contrastAll.filter((r) => bucket('contrast', r.id, r) === 'safety');
+  const contrastOut = contrastAll.filter((r) => bucket('contrast', r.id, r) === 'out');
   const groupCount = (rows) => new Set(rows.map((r) => r.id)).size;
   const boardIndex = JSON.parse(fs.readFileSync(path.join(product, 'content', 'indexes', 'board-index.json'), 'utf8').replace(/^\uFEFF/, ''));
   const boardById = new Map((boardIndex.boards || []).map((b) => [b.id, b]));
@@ -547,7 +567,7 @@ function examView(code) {
   const contrastCols = ['对比对象', '差异维度', '本考点表现', '对比对象表现', '怎么判', '来源', '对应板块'];
   const contrastRow = (r) => [r.object, r.dimension, r.self, r.other, r.judge, r.source, boardsOf(r.id).map(boardLabel).join(' / ') || '—'];
   const contrastScopeNote = scope
-    ? '已按人教A版必修一主题闸门收口：只列必修一范围考点组，边界待核单列且不计入必修一，非必修一已隔离；'
+    ? '已按人教A版必修一主题闸门收口：只列必修一范围考点组，边界待核单列且不计入必修一，非必修一已隔离' + (contrastSafety.length ? '；安全值单列算考' : '') + '；'
     : '含必修一与后续册次，按来源列区分，当前进度只取必修一者；';
   if (contrast.length) {
     groups.push({
@@ -568,11 +588,21 @@ function examView(code) {
       collapsed: true,
     });
   }
+  if (contrastSafety.length) {
+    groups.push({
+      id: 'exam-safety-contrast',
+      title: '考点辨析 · 安全值（' + contrastSafety.length + ' 条，算考）',
+      note: '安全值算考（2026-12-25 用户口径「算考，安全空间」）：单列、不计入必修一核心、不参与必修一推送；只收与 00 §1.2 安全值对得上的考点组，按基础模型准备；资料查阅。',
+      cols: contrastCols,
+      rows: contrastSafety.map(contrastRow),
+    });
+  }
 
   const tablesFact = readExam('tables.json');
   const tablesAll = (tablesFact.tables || []).filter((x) => x.code === code);
   const tables = tablesAll.filter((x) => bucket('tables', x.id) === 'in');
   const tablesBoundary = tablesAll.filter((x) => bucket('tables', x.id) === 'boundary');
+  const tablesSafety = tablesAll.filter((x) => bucket('tables', x.id) === 'safety');
   const tablesOut = tablesAll.filter((x) => bucket('tables', x.id) === 'out');
   const tableNotes = (policy.examScope || {}).tableNotes || {};
   tables.forEach((j, i) => {
@@ -595,19 +625,31 @@ function examView(code) {
       collapsed: true,
     });
   });
+  tablesSafety.forEach((j, i) => {
+    groups.push({
+      id: 'kt-s' + (i + 1),
+      title: j.name + '（安全值 · ' + j.rows.length + ' 行）',
+      note: [j.kind, '安全值 · 算考（2026-12-25 用户口径）', tableNotes[j.id] || '', j.checkFlag ? '待核 · 以教材/真题为准' : '', '知识表'].filter(Boolean).join(' · '),
+      cols: j.cols.map(trim),
+      rows: j.rows,
+      collapsed: true,
+    });
+  });
   if (ywGroup) groups.push(ywGroup);
   for (const g of ywExtraGroups) groups.push(g);
 
+  const safetyTotal = formatsSafety.length + contrastSafety.length + tablesSafety.length;
   const stats = [['答题格式', formats.length], ['考点辨析', contrast.length], ['知识表', tables.length]];
   if (code === 'YW') stats.unshift(['必背篇目', required.length]);
-  const total = formats.length + contrast.length + tables.length + formatsBoundary.length + contrastBoundary.length + tablesBoundary.length;
+  if (safetyTotal) stats.push(['安全值条目', safetyTotal]);
+  const total = formats.length + contrast.length + tables.length + formatsBoundary.length + contrastBoundary.length + tablesBoundary.length + safetyTotal;
   if (!total && code !== 'YW') return null;
   const isolated = formatsOut.length + contrastOut.length + tablesOut.length;
   return {
     id: 'exam-' + code,
     title: '考试',
     subject: [code],
-    note: cn + '考试资料' + (scope ? '（必修一范围）' : '') + '：答题格式 ' + formats.length + ' 类 · 考点辨析 ' + contrast.length + ' 条 · 知识表 ' + tables.length + ' 张' + (code === 'YW' ? ' · 高考必背篇目与教材同步清单' : '') + (scope && isolated ? '；非必修一 ' + isolated + ' 项已隔离另册，不进本页' : '') + '；资料查阅，不进入今日推进。',
+    note: cn + '考试资料' + (scope ? '（必修一范围' + (scope.safetyNote ? '＋安全值·算考' : '') + '）' : '') + '：答题格式 ' + formats.length + ' 类 · 考点辨析 ' + contrast.length + ' 条 · 知识表 ' + tables.length + ' 张' + (code === 'YW' ? ' · 高考必背篇目与教材同步清单' : '') + (scope && isolated ? '；非必修一 ' + isolated + ' 项已隔离另册，不进本页' : '') + (scope && scope.safetyNote ? '；' + scope.safetyNote : '') + '；资料查阅，不进入今日推进。',
     stats: stats.slice(0, 5),
     groups,
   };

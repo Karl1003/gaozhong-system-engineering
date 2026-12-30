@@ -2,6 +2,7 @@
    源：contracts/curriculum-policy.json → chineseRecitation
    生成：scripts/build-recitation.mjs
 */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["recitation-policy"]={"schema":"workbench/recitation-policy/v1","version":"1.0.0"};
 window.WB_RECITATION_POLICY = {
   "standard": "普通高中语文课程标准（2017年版2020年修订）古诗文背诵推荐篇目",
   "examScope": "湖北新高考：以普通高中语文课程标准（2017年版2020年修订）推荐背诵篇目中的 60 篇必背考查篇目为准，覆盖必修上、必修下、选必上、选必中、选必下及课标补充；是否为必背考查篇目以本 60 篇清单为准，不以教材单元或课文是否标注「背诵」为界。",

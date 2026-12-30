@@ -82,8 +82,7 @@
       <div class="build-ops-head">
         <div><span class="kicker">现在能做什么</span><h2>先做下一步，再看说明</h2><p>待办、闸门和台账是拿来推进的；工程面貌、三区三桥与架构图收在页尾「工程说明」，需要时再展开。</p></div>
         <div class="build-ops-actions">
-          <button type="button" class="btn small" data-action="copy-check-cmd">复制全检命令</button>
-          <button type="button" class="btn ghost small" data-nav="status">打开系统状态</button>
+          
         </div>
       </div>
       <div class="build-ops-grid">
@@ -145,7 +144,7 @@
       const title = esc(t.title || t.name || t.id || '');
       const dom = t.domSectionId || '';
       return dom
-        ? `<li data-dom="${esc(dom)}"><b>${title}</b><button class="btn ghost small" data-action="open-table" data-dom="${esc(dom)}">打开</button></li>`
+        ? `<li data-dom="${esc(dom)}"><b>${title}</b></li>`
         : `<li><b>${title}</b><span class="build-bt-hint">页内查</span></li>`;
     }).join('');
     const body = rows
@@ -164,7 +163,7 @@
     return `<div class="table-row">
           <b title="${esc(t.title || '')}">${esc(t.title || '')}</b>
           <span class="pill ${t.priority === 'P0' ? 'amber' : 'blue'}">${esc(t.priority || '')}</span>
-          <button class="btn ghost small" data-action="open-table" data-dom="${esc(t.domSectionId || '')}">打开</button>
+          
         </div>`;
   }
 
@@ -301,7 +300,7 @@
   <section class="page build-page">
     <div class="card build-bar">
       <div class="build-bar-lead"><div class="kicker">法依程式 · 治理控制机</div><b>管规则、待办、闸门与决策，不摆展柜</b><span>三台并列，共用一套底座；这一页只留能推进的事，说明与架构收在页尾按需展开。</span></div>
-      <div class="actions"><button type="button" class="btn ghost small" data-nav="status">系统状态</button><button type="button" class="btn ghost small" data-action="copy-check-cmd">复制全检命令</button><a class="btn ghost small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
+      <div class="actions"><button type="button" class="btn ghost small" data-nav="status">系统状态</button><select class="btn ghost small" data-build-table-select aria-label="选建设区参考表" title="选一张参考表再点打开表">${tables.map((t) => `<option value="${esc(t.domSectionId || '')}">${esc((t.title || t.name || t.id || '').slice(0, 18))}</option>`).join('')}</select><button type="button" class="btn ghost small" data-action="open-table" data-dom="">打开表</button><button type="button" class="btn ghost small" data-action="copy-check-cmd">复制全检命令</button><a class="btn ghost small" href="全景图.html" target="_blank" rel="noopener">工程面貌总图 ↗</a><a class="btn ghost small" href="内容健康度看板.html" target="_blank" rel="noopener">内容健康度看板 ↗</a><span class="pill violet">${boardCount} 板块</span><span class="pill blue">${sectionCount} 节</span><span class="pill amber">${tableCount} 表</span><span class="pill teal">${decisionCount} 决策表</span></div>
     </div>
     ${rolesPanel(esc)}
     ${contentFactoryPanel()}

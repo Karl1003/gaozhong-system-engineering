@@ -1,0 +1,38 @@
+{
+  "schema": "strip-html-fixture/v1",
+  "package": "A-01",
+  "purpose": "回归验证 stripHtml 先去真实 HTML 标签、再 decode 实体；数学 < 保留、HTML 标签仍被清除。",
+  "elements": ["&lt;", "<div>", "$a<0$"],
+  "cases": [
+    {
+      "id": "F1-entity-lt-with-gt",
+      "note": "复现 SX-06 解析损伤：实体 &lt;/&gt; 先 decode 会与数学 < 配成伪标签吞掉内容",
+      "input": "<div class=\"stem\">当 $a&lt;0$ 且 $x&gt;0$ 时求值</div>",
+      "expected": "当 $a<0$ 且 $x>0$ 时求值"
+    },
+    {
+      "id": "F2-sx13-stem-real-form",
+      "note": "SX-13 题干真实形态：多个 &lt;/&gt; 与我真标签混排；旧实现在 &lt;2\\pi 处截断，新实现完整保留",
+      "input": "<div class=\"stem\">13. 已知 $f(x)=2\\sin(ax+\\theta)$（$a\\in\\mathbf{Z}$，$0\\leq\\theta&lt;2\\pi$）是偶函数，$f(x)$ 在区间 $\\left(0,\\dfrac{\\pi}{2}\\right)$ 单调递增。</div><div class=\"blank\"></div>",
+      "expected": "13. 已知 $f(x)=2\\sin(ax+\\theta)$（$a\\in\\mathbf{Z}$，$0\\leq\\theta<2\\pi$）是偶函数，$f(x)$ 在区间 $\\left(0,\\dfrac{\\pi}{2}\\right)$ 单调递增。"
+    },
+    {
+      "id": "F3-real-tags-cleared",
+      "note": "真实 HTML 标签与 br/p 换行仍按原行为清除",
+      "input": "<div>甲</div><br/><p>乙</p>",
+      "expected": "甲\n乙"
+    },
+    {
+      "id": "F4-encoded-tag-as-text",
+      "note": "被编码的标签字面 &lt;div&gt; decode 后应作为文本保留，不是真实标签",
+      "input": "<div>文本 &lt;div&gt; 与 $a&lt;0$</div>",
+      "expected": "文本 <div> 与 $a<0$"
+    },
+    {
+      "id": "F5-entities-basic",
+      "note": "常见实体解码不回退",
+      "input": "<p>A&nbsp;B &amp; C &quot;D&quot;</p>",
+      "expected": "A B & C \"D\""
+    }
+  ]
+}

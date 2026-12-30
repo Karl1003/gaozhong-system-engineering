@@ -1,0 +1,15 @@
+{
+  "name": "shouzhong-dev-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "守中致通本地开发验证工具箱：视觉回归、可访问性、Schema 校验（统一放在 E 盘，使用系统 Edge，不下载浏览器）",
+  "type": "module",
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "axe-core": "^4.10.2",
+    "pixelmatch": "^7.1.0",
+    "playwright-core": "^1.49.1",
+    "pngjs": "^7.0.0"
+  }
+}

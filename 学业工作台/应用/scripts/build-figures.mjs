@@ -81,7 +81,7 @@ for (const it of items) {
   };
 }
 const js = `/* 生成物，勿手改；源 content/knowledge/figures.json；生成 scripts/build-figures.mjs */
-window.WB_FIGURES = ${JSON.stringify(map, null, 0)};
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["figures"]={"schema":"workbench/figures/v1","version":"1.0.0"};\nwindow.WB_FIGURES = ${JSON.stringify(map, null, 0)};
 `;
 fs.writeFileSync(OUTJS, js, 'utf8');
 console.log(`并入 ${items.length} 张配图（复制 ${copied} 份）→ assets/figures；清单 → data/figures.js`);

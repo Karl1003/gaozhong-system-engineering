@@ -232,6 +232,21 @@
       };
       if (doAnimate) animatePanels(getPanels(), run); else run();
       paintBar();
+      try { dash.dispatchEvent(new CustomEvent('wb:dash-change', { bubbles: true })); } catch (err) {}
+    };
+    dash.__dashApi = {
+      isShown: k => !readHidden().includes(k),
+      setShown: (k, on) => {
+        const block = getPanels().find(x => idOf(x) === k);
+        if (!block) return false;
+        setCollapsed(block, !on, true);
+        return true;
+      },
+      reset: () => {
+        saveOrder(opts.defaultOrder || []);
+        saveHidden([]);
+        if (opts.onReset) opts.onReset();
+      }
     };
     const persistOrder = () => saveOrder(getPanels().map(idOf));
     const restoreOrder = list => {
@@ -444,7 +459,12 @@
     if (isTodayDash && typeof ResizeObserver === 'function') {
       const ro = new ResizeObserver(() => {
         if (!dash.isConnected) { ro.disconnect(); dash.__masonryRO = null; return; }
-        layoutMasonry();
+        /* 和上面两组观察者一样排到下一帧再排砖，避免回调内改高度触发 ResizeObserver 循环告警 */
+        if (dash.__masonryRaf) return;
+        dash.__masonryRaf = requestAnimationFrame(() => {
+          dash.__masonryRaf = 0;
+          if (dash.isConnected) layoutMasonry();
+        });
       });
       ro.observe(dash);
       dash.__masonryRO = ro;
@@ -460,24 +480,7 @@
     createGroup(dash, Object.assign({}, opts, { bar, mode: 'today', skins: true, itemSelector: '.dash-block', collapsedClass: 'is-collapsed' }));
   }
 
-  const AUTO_GROUPS = [
-    { key: 'progress.hero', sel: '.pg-hero', item: '.pg-metric' },
-    { key: 'progress.grid', sel: '.pg-grid', item: '.pg-panel' },
-    { key: 'progress.subjects', sel: '.pg-subs', item: '.pg-sub' },
-    { key: 'status.kpis', sel: '.status-kpis', item: '.status-kpi' },
-    { key: 'status.side', sel: '.status-side', item: '.card' },
-    { key: 'knowledge.main', sel: '.knx-main', item: 'section.knx-card' },
-    { key: 'knowledge.duo', sel: '.knx-duo', item: '.knx-card' },
-    { key: 'knowledge.side', sel: '.knx-side', item: 'section.knx-side-card' },
-    { key: 'practice.side', sel: '.pr-side', item: '.pr-side-card' },
-    { key: 'topic.cols', sel: '.tp-cols', item: '.tp-col' },
-    { key: 'subject.chapters', sel: '.subject-dir-chaps', item: '.sd-ch' },
-    { key: 'build.faces', sel: '.build-page .grid.g2', item: '.face-card' },
-    { key: 'build.bridges', sel: '.build-tri-grid', item: '.build-tri-card' },
-    { key: 'build.human', sel: '.build-human-grid', item: '.build-human-item' },
-    { key: 'build.boards', sel: '.build-page .grid.g4', item: '.card' },
-    { key: 'board.panels', sel: '.bd-panels', item: '.bd-panel' }
-  ];
+  const AUTO_GROUPS = (window.WB_PANEL_SLOTS && Array.isArray(window.WB_PANEL_SLOTS.groups)) ? window.WB_PANEL_SLOTS.groups : [];
   function readAll() { return readMap(GROUP_KEY); }
   function writeAll(all) { writeMap(GROUP_KEY, all); }
   function panelName(el, idx) {
@@ -489,7 +492,8 @@
   function decoratePanel(panel, id, name, canResize) {
     panel.classList.add('wb-px');
     panel.dataset.pxId = id;
-    if (!panel.querySelector(':scope > .px-tools')) {
+    var toolsOn = (window.WB_DASH_TOOLS === true) || (function () { try { return localStorage.getItem('wb-dash-tools') === '1'; } catch (e) { return false; } })();
+    if (toolsOn && !panel.querySelector(':scope > .px-tools')) {
       const tools = document.createElement('div');
       tools.className = 'px-tools';
       tools.innerHTML = `<details class="dash-menu px-menu"><summary title="面板设置：${escHtml(name)}" aria-label="面板设置：${escHtml(name)}">⋯</summary><div class="dash-menu-pop px-pop"><button type="button" class="dash-btn" data-px-move="-1" title="面板前移">前移</button><button type="button" class="dash-btn" data-px-move="1" title="面板后移">后移</button>${canResize ? '<button type="button" class="dash-btn" data-dash-size title="面板大小：自适应 → 窄 → 半宽 → 整行">自适应</button>' : ''}<button type="button" class="dash-btn" data-dash-hide title="收起成小条">收起</button><button type="button" class="dash-btn" data-dash-reset title="恢复本组默认顺序并展开">重置本组</button></div></details>`;
@@ -506,7 +510,7 @@
     if (!container || container.dataset.pxReady === '1') return;
     if (container.__pxRO) { container.__pxRO.disconnect(); container.__pxRO = null; }
     const children = Array.from(container.children).filter(el => !el.matches('.px-tools,.px-mini') && !/^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName) && el.tagName !== 'DETAILS');
-    const panels = children.filter(el => !cfg.item || el.matches(cfg.item));
+    const panels = children.filter(el => (!cfg.item || el.matches(cfg.item)) && !el.matches('a[href], button, summary, [role="button"], [role="link"]'));
     if (panels.length < 2) return;
     container.dataset.pxGroup = cfg.key;
     panels.forEach((panel, idx) => {

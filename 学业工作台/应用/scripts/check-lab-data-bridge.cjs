@@ -1,0 +1,106 @@
+/* check-lab-data-bridge.cjs · 切片 ↔ 全真实验室数据互通桥 离线测试（node scripts/check-lab-data-bridge.cjs） */
+const path = require('path');
+const assert = require('assert');
+const B = require(path.join(__dirname, '..', 'zones', 'lab', 'lab-data-bridge.js'));
+const results = [];
+let fails = 0;
+function test(name, fn) { try { const info = fn(); results.push({ name, pass: true, info: info || '' }); console.log('PASS  ' + name + (info ? '  · ' + info : '')); } catch (e) { fails++; results.push({ name, pass: false, info: e.message }); console.log('FAIL  ' + name + '  · ' + e.message); } }
+function mem() { const d = {}; return { getItem(k) { return d[k] == null ? null : d[k]; }, setItem(k, v) { d[k] = String(v); }, removeItem(k) { delete d[k]; }, _d: d }; }
+function sess(obs, code, pass) { return JSON.stringify({ schema: 'lab/saved-session/v2', savedAt: '2026-12-30T10:00:00.000Z', session: { observations: new Array(obs).fill({}), closure: { verdict: { code: code, pass: pass } } } }); }
+const S = mem();
+
+test('注册表覆盖 25 条切片（23 WL + 化学 + 生物）且键唯一', () => {
+  assert.strictEqual(B.SLICES.length, 25); assert.strictEqual(new Set(B.SLICES.map((x) => x.key)).size, 25);
+  const bySub = {}; B.SLICES.forEach((x) => { bySub[x.subject] = (bySub[x.subject] || 0) + 1; });
+  assert.deepStrictEqual(bySub, { WL: 23, HX: 1, SW: 1 }); return '25 键 / WL 23 HX 1 SW 1';
+});
+test('空存储：total 25 / done 0 / 各工位 0 且 latest 为 null', () => {
+  const sn = B.snapshot(S); assert.strictEqual(sn.total, 25); assert.strictEqual(sn.done, 0); assert.strictEqual(sn.records3D, 0);
+  assert.strictEqual(sn.byStation.mech.total, 13); assert.strictEqual(sn.byStation.elec.total, 7); assert.strictEqual(sn.byStation.optics.total, 2); assert.strictEqual(sn.byStation.thermal.total, 1);
+  assert.strictEqual(sn.byStation.mech.latest, null); return 'mech 13 / elec 7 / optics 2 / thermal 1';
+});
+test('坏 JSON 不抛错按未做处理', () => {
+  S.setItem(B.SLICES[0].key, '{bad json'); const it = B.summarize(S)[0]; assert.strictEqual(it.status, 'empty'); S.removeItem(B.SLICES[0].key); return 'empty';
+});
+test('种子 3 条切片：done 3 / passed 2 / observations 6 / 按学科与工位汇总正确', () => {
+  S.setItem('wb-lab-slice-wl-pendulum-g-v1', sess(2, 'g-measured', true));
+  S.setItem('wb-lab-slice-wl-gas-law-v1', sess(2, 'isotherm-verified', true));
+  S.setItem('wb-lab-slice-wl-multimeter-v1', sess(2, 'not-zeroed', false));
+  const sn = B.snapshot(S); assert.strictEqual(sn.done, 3); assert.strictEqual(sn.passed, 2); assert.strictEqual(sn.observations, 6);
+  assert.strictEqual(sn.byStation.mech.done, 1); assert.strictEqual(sn.byStation.thermal.passed, 1); assert.strictEqual(sn.byStation.elec.passed, 0); assert.strictEqual(sn.byStation.elec.done, 1);
+  assert.strictEqual(sn.byStation.thermal.latest.code, 'WL-24'); return 'done 3 passed 2 obs 6';
+});
+test('stationDigest：mech 含 WL-17 最近结论 g-measured', () => {
+  const d = B.stationDigest(S, 'mech'); assert.strictEqual(d.total, 13); assert.strictEqual(d.done, 1); assert.strictEqual(d.latest.verdict, 'g-measured'); assert.strictEqual(d.slices.length, 13); return d.latest.code + ' ' + d.latest.verdict;
+});
+test('record3D 追加并持久化，可被 records3D 读回，超 200 条截断', () => {
+  const a = B.record3D({ source: '3d-core', subject: 'phy', stationId: 'mech', experiment: '3D 力学台', summary: '斜面小车 a=0.51 m/s²' }, S);
+  assert.strictEqual(a.length, 1); assert.strictEqual(B.records3D(S)[0].stationId, 'mech'); assert.strictEqual(B.snapshot(S).records3D, 1);
+  for (let i = 0; i < 205; i++) B.record3D({ source: '3d-core', subject: 'phy', stationId: 'elec', experiment: 'x' + i, summary: 'y' }, S);
+  assert.strictEqual(B.records3D(S).length, 200); return '1 → 200 截断';
+});
+test('barText 含已做/通过/观测/全真记录与最近全真记录', () => {
+  const t = B.barText(B.snapshot(S)); assert(t.includes('切片已做 3/25')); assert(t.includes('闭环通过 2')); assert(t.includes('累计观测 6')); assert(t.includes('全真 3D 实验记录 200 条')); assert(t.includes('最近全真记录')); return t.slice(0, 60);
+});
+test('record3D 空载荷安全返回', () => { assert.deepStrictEqual(B.record3D(null, S), []); const n = B.records3D(S).length; assert.strictEqual(n, 200); return 'null 安全'; });
+test('原生 envelope 与裸 session 两种形态均可读', () => {
+  const bare = JSON.stringify({ schema: 'lab/session/v2', state: {}, events: [], observations: [{}, {}], closure: { verdict: { code: 'x-ok', pass: true } } });
+  S.setItem('wb-lab-slice-wl-friction-v1', bare); const it = B.readOne(S, B.SLICES.find((x) => x.key === 'wb-lab-slice-wl-friction-v1')); assert.strictEqual(it.status, 'done'); assert.strictEqual(it.observations, 2); assert.strictEqual(it.verdict, 'x-ok'); return 'bare session ok';
+});
+test('25 条切片均带直达链接：物理按 8 个 tab、化学/生物到对应演示页', () => {
+  B.SLICES.forEach((x) => { assert(x.href && /\.html(#|$)/.test(x.href)); });
+  assert.strictEqual(B.SLICES.find((x) => x.id === 'wl-pendulum-g').href, '物理演示.html#wl-b5');
+  assert.strictEqual(B.SLICES.find((x) => x.id === 'wl-gas-law').href, '物理演示.html#wl-b8');
+  assert.strictEqual(B.SLICES.find((x) => x.id === 'chem-titration').href, '化学演示.html');
+  assert.strictEqual(B.SLICES.find((x) => x.id === 'bio-plasmolysis').href, '生物演示.html');
+  const g = B.linkGroups('mech', B.summarize(S).filter((x) => x.station === 'mech')); assert.deepStrictEqual(g.map((x) => x.href), ['物理演示.html#wl-kinematics', '物理演示.html#wl-b2', '物理演示.html#wl-b3', '物理演示.html#wl-b4', '物理演示.html#wl-b5']);
+  return '8 tabs + chem/bio links';
+});
+test('stationDigest 带 latestRecord，stationPanelHtml 输出互鉴面板（工位统计/最近切片/最近 3D/对照/直达链接）', () => {
+  const H = mem();
+  H.setItem('wb-lab-slice-wl-pendulum-g-v1', sess(2, 'g-measured', true));
+  H.setItem('wb-lab-slice-wl-spring-hooke-v1', sess(1, 'hooke-ok', true));
+  H.setItem('wb-lab-slice-wl-gas-law-v1', sess(2, 'isotherm-verified', true));
+  B.record3D({ source: '3d-core', subject: 'phy', stationId: 'mech', experiment: '3D 力学台', summary: '斜面小车 a=0.51 m/s²' }, H);
+  const d = B.stationDigest(H, 'mech'); assert.strictEqual(d.records.length, 1); assert.strictEqual(d.latestRecord.experiment, '3D 力学台');
+  const html = B.stationPanelHtml('mech', H);
+  assert(html.includes('data-ldb="station-panel"')); assert(html.includes('已做 2/13')); assert(html.includes('本工位 3D 记录 1 条'));
+  assert(html.includes('WL-17')); assert(html.includes('g-measured')); assert(html.includes('3D 力学台')); assert(html.includes('互鉴对照'));
+  assert(html.includes('物理演示.html#wl-b5')); assert(html.includes('物理演示.html#wl-kinematics'));
+  assert.strictEqual(B.stationPanelHtml('not-a-station', H), ''); return 'mech 2/13 + 1 rec + links';
+});
+test('stationPanelHtml 无切片/无记录时给出空态与操作提示', () => {
+  const E = mem(); const html = B.stationPanelHtml('bench', E); assert(html.includes('对应切片已做 0/1')); assert(html.includes('本工位对应切片尚未做')); assert(html.includes('还没有记录')); return 'empty-safe';
+});
+test('open3DStation 无 3D 内核时安全返回 false；STATION_SUBJECT 六工位映射完整', () => {
+  assert.strictEqual(B.open3DStation('mech'), false); assert.deepStrictEqual(B.STATION_SUBJECT, { mech: 'phy', elec: 'phy', optics: 'phy', thermal: 'phy', bench: 'chem', micro: 'bio' });
+  assert.strictEqual(B.open3DStation('unknown'), false); return 'safe';
+});
+test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 recordsModel/bySource', () => {
+  const M = mem();
+  B.record3D({ source: '3d-core', subject: 'phy', stationId: 'mech', experiment: '3D 力学台', summary: 'x' }, M);
+  B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木 · 水 H₂O', summary: '3 个模块、2 条球棍' }, M);
+  B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
+  B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
+  const sn = B.snapshot(M);
+  assert.strictEqual(sn.version, '1.2.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
+  assert.strictEqual(B.modelRecords(M).length, 3); assert.strictEqual(sn.latestModelRecord.experiment, '数理深潜 · 指数函数');
+  return '4 recs / 3 model';
+});
+test('v1.2 模型互鉴条：modelBarText/modelBarHtml 含模型记录、切片、3D 与直达链接', () => {
+  const M = mem();
+  M.setItem('wb-lab-slice-wl-gas-law-v1', sess(2, 'isotherm-verified', true));
+  B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木 · 苯 C₆H₆', summary: '12 个模块、12 条球棍' }, M);
+  const sn = B.snapshot(M);
+  const text = B.modelBarText(sn);
+  assert(text.includes('模型演示记录 1 条')); assert(text.includes('切片已做 1/25')); assert(text.includes('全真 3D 记录 1 条')); assert(text.includes('最近模型记录：粒子积木'));
+  const html = B.modelBarHtml(M);
+  assert(html.includes('data-ldb="model-bar"'));
+  assert(html.includes('模型演示 ↔ 全真实验室 · 数据互鉴')); assert(html.includes('粒子积木 · 苯 C₆H₆'));
+  assert(html.includes('全真实验室.html')); assert(html.includes('模型演示.html#kit')); assert(html.includes('数学演示.html#shuli-adv'));
+  assert(html.includes('模型演示记录（1 条'));
+  return 'bar text + html';
+});
+console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
+process.exit(fails ? 1 : 0);

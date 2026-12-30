@@ -480,3 +480,25 @@ html[data-base] :is(.console-hero, .console-focus-row, .console-card, .console-b
 }
 html[data-base] .console-hero::before,
 html[data-base] .console-hero::after { content: none !important; display: none !important; }
+
+/* ---------- 硬性可读性底线（2026-12-29）：按钮/折叠控件不得出现白底白字、黑底黑字 ---------- */
+html[data-base] .graph-section-toggle {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong, var(--border)) !important;
+  border-radius: 7px !important;
+  min-height: 28px;
+}
+html[data-base] .graph-section-toggle:hover {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  background: color-mix(in srgb, var(--primary) 8%, var(--panel)) !important;
+}
+html[data-base] .fold-toggle { color: var(--text) !important; }
+html[data-base] .fold-toggle .fold-action { color: var(--primary) !important; }
+html[data-base] .fold-native > summary { color: var(--text) !important; }
+html[data-base] :is(.card, .panel, .fold, .graph-model-shelf, .graph-console-card) button:not([class]) {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong, var(--border)) !important;
+}

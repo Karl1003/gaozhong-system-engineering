@@ -29,6 +29,7 @@ const mapSource = read(app, 'src/map.js');
 const appSource = read(app, 'src/app.js');
 const toolApp = read(tool, 'app.js');
 const toolIndex = read(tool, 'index.html');
+const labPalette = read(resolve(root, '学业工作台/收件箱/20261217-专题化内容架构/实验室原型'), 'lab-palette.js');
 
 const block = /var TOPIC_BOARD = \{([\s\S]*?)\n  \};/.exec(bridge);
 check('主题表存在', Boolean(block));
@@ -38,6 +39,7 @@ const bad = pairs.filter((p) => !ids.has(p[2]));
 check('主题 id 全部存在', bad.length === 0, bad.map((p) => p[1] + '→' + p[2]).join(', '));
 
 check('消息协议 wb-open-board', /wb-open-board/.test(bridge));
+check('消息协议 wb-connect', /wb-connect/.test(bridge) && /wb-connect/.test(labPalette));
 check('来源校验 fromToolFrame', /function fromToolFrame/.test(bridge) && /contentWindow === source/.test(bridge));
 check('打开板块函数存在', /function openBoardPage/.test(appSource));
 check('打开学科函数存在', /function openSubject/.test(appSource));

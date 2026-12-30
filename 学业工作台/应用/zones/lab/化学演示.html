@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{document.documentElement.setAttribute("data-base",localStorage.getItem("wb-lab-base-v1")==="soviet"?"soviet":"coldlight")}catch(e){document.documentElement.setAttribute("data-base","coldlight")}</script>
+<script src="lab-theme-boot.js"></script>
 <title>化学演示 · 溶液、配制、滴定与限量反应</title>
 <link rel="stylesheet" href="lab-shell.css">
 <link rel="stylesheet" href="lab-scene.css">
@@ -13,6 +13,11 @@
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
 <link rel="stylesheet" href="lab-sci.css">
+<link rel="stylesheet" href="exam-lab.css">
+<link rel="stylesheet" href="lab-live-notes.css">
+<link rel="stylesheet" href="lab-kernel/lab-kernel-panel.css">
+<link rel="stylesheet" href="planar-csv-panel.css">
+<link rel="stylesheet" href="lab-units.css">
 </head>
 <body>
 <header class="top">
@@ -26,7 +31,8 @@
       <a class="tab" href="生物演示.html">生物演示</a>
       <a class="tab" href="数学演示.html">数学演示</a>
       <a class="tab" href="模型演示.html">模型</a>
-      <a class="tab" href="实验目录.html">实验目录</a>
+            <a class="tab" href="实验目录.html">实验目录</a>
+      <a class="tab" href="全真实验室.html">全真</a>
     </nav>
     <span class="spacer"></span>
     <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
@@ -39,7 +45,7 @@
       <div>
         <div class="kicker">化学演示 · 溶液、配制、滴定、气体制备与化学计量</div>
         <h1>化学演示</h1>
-        <p class="sub">六个标准实验：溶液混合演示（混合与现象）、配制一定物质的量浓度溶液、中和滴定（pH 曲线与计算）、实验室制取 CO₂、配平天平（化学方程式配平）、限量反应演示（过量与剩余计算）；另有全高中 40 个化学实验卡入口见「实验目录」。</p>
+        <p class="sub">标准实验与教材核心实验台：溶液混合、配制溶液、中和滴定、制取 CO₂、配平天平、限量反应，以及氯气制备、铁及其化合物、化学平衡、原电池与电解、乙酸乙酯。</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="化学实验切换">
         <button class="subtab on" data-chem="bench" role="tab" aria-selected="true">溶液混合演示</button>
@@ -48,9 +54,16 @@
         <button class="subtab" data-chem="titration" role="tab" aria-selected="false">中和滴定</button>
         <button class="subtab" data-chem="balance" role="tab" aria-selected="false">配平天平</button>
         <button class="subtab" data-chem="limit" role="tab" aria-selected="false">限量反应演示</button>
+        <button class="subtab" data-chem="planar" role="tab" aria-selected="false">速率与浓度曲线</button>
+        <button class="subtab" data-chem="chem-exam" role="tab" aria-selected="false">教材核心实验台</button>
       </div>
     </div>
 
+    <div id="chem-planar" style="display:none">
+      <p class="note">化学速率与浓度曲线为教学示意模型（非动力学微分方程解）；图、读数表与 CSV 同源，可点「注入历史 CSV bug」验证比对器。</p>
+      <div class="cvp-grid" data-planar-grid></div>
+    </div>
+    <div id="chem-exam" style="display:none"></div>
     <div id="chem-bench">
       <div class="workflow" id="benchFlow" aria-label="溶液混合演示实验流程">
         <span class="flow-step on"><b>1</b>选择试剂与体积</span>
@@ -121,6 +134,12 @@
     <div id="chem-co2" style="display:none">
       <div class="row" style="justify-content:flex-end;margin-bottom:12px">
         <button class="btn small" id="co2Save">保存到记录本</button><button class="btn" id="chemReset">重新实验</button>
+      </div>
+      <div class="apparatus-bar" aria-label="二氧化碳制取装置器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M16 3 L16 12 M16 12 L13 20 M13 20 L20 20 M20 20 L17 12"/></svg><b>长颈漏斗</b>·液封</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M14 5 L26 5 L29 20 L11 20 Z"/><path d="M12 14 L28 14"/></svg><b>锥形瓶</b>·CaCO₃+HCl</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M6 7 L22 7 L22 19 M22 7 L34 7"/><rect x="8" y="4" width="16" height="16" rx="2"/></svg><b>导管</b>·向上排空气</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 4 L20 20 M12 9 Q20 2 28 9 M10 20 L30 20"/></svg><b>验满与检验</b>·木条/石灰水</span>
       </div>
       <div class="grid g2">
         <div class="card">
@@ -220,7 +239,7 @@
           <div class="card soft" style="margin-top:12px">
             <div class="card-head" style="margin-bottom:8px"><h3 style="margin:0">滴定曲线与操作提示</h3><span class="pill" id="titStep">步骤 1 / 5</span></div>
             <div class="canvas-wrap" style="margin-bottom:4px"><canvas id="titCurve" aria-label="中和滴定 pH 曲线" style="height:170px"></canvas></div>
-<p class="sci-figcaption"><b>图 1 · 中和滴定曲线（pH–V(HCl)）</b>横轴 V(HCl) / mL，纵轴 pH（无量纲）；蓝色虚线为完整理论曲线，橙红实线为当前滴定路径，竖直虚线标出化学计量点 20.80 mL（pH 7.00）。</p>
+<p class="sci-figcaption"><b>图 1 · 中和滴定曲线（pH–V(HCl)）</b>横轴 V(HCl) / mL，纵轴 pH（无量纲）；橙红实线为当前滴定路径，判定终点后显示完整理论曲线与化学计量点（pH 7.00）。</p>
             <p class="note" id="titMsg" style="margin:0">酸式滴定管用 0.1000 mol·L⁻¹ HCl 润洗 2～3 次，装液、赶气泡、调液面至 0 刻度以上。</p>
           </div>
         </div>
@@ -254,7 +273,7 @@
           </div>
         </div>
       </div>
-      <p class="footer-note">说明：待测 NaOH 实际浓度约 0.1040 mol·L⁻¹（示例），滴定终点体积约 20.80 mL；忽略滴定过程中体积变化对温度的微小影响，按强酸强碱中和计算。</p>
+      <p class="footer-note">说明：待测 NaOH 浓度由会话参数给定，页面只显示反演浓度与相对误差（由滴定模型计算）；忽略滴定过程中体积变化对温度的微小影响，按强酸强碱中和计算。</p>
     </div>
 
     <div id="chem-balance" style="display:none">
@@ -431,15 +450,56 @@
 <script src="lab-manifest.js"></script>
 <script src="lab-v2.js"></script>
 <script src="lab-sci.js"></script>
-<script src="lab-app.js"></script>
+<script src="lab-tools.js"></script>
+<script src="lab-notebook.js"></script>
+<script src="lab-base.js"></script>
+<script src="lab-palette.js"></script>
+<script src="planar-models.js"></script>
+<script src="csv-compare.js"></script>
+<script src="planar-csv-panel.js"></script>
+<script src="lab-planar-host.js"></script>
+<script src="chem-basics.js"></script>
+<script src="lab-exact.js"></script>
+<script src="lab-boot.js"></script>
 <script src="chem-prep.js"></script>
+<script src="lab-model.js"></script>
+<script src="lab-model-equilibrium.js"></script>
+<script src="lab-model-titration.js"></script>
 <script src="chem-titration.js"></script>
+<script src="ohm-law/lab-host-bridge.js"></script>
+<script src="lab-kernel/lab-kernel.js"></script>
+<script src="lab-kernel/lab-kernel-persistence.js"></script>
+<script src="lab-kernel/lab-kernel-views.js"></script>
+<script src="lab-kernel/lab-kernel-panel.js"></script>
+<script src="slices/chem-titration.js"></script>
+<script src="slices/chem-titration-app.js"></script>
 <script src="chem-balance.js"></script>
 <script src="chem-limit.js"></script>
+<script src="lab-exam-shell.js"></script>
+    <script src="lab-exam-controls.js"></script>
+    <script src="lab-learn-loop.js"></script>
+    <script src="lab-sim-input.js"></script>
+    <script src="k01/lab-scene.js"></script>
+    <script src="k01/phy-scene.js"></script>
+    <script src="k01/math-scene.js"></script>
+    <script src="k01/phy-adapter.js"></script>
+    <script src="k01/math-adapter.js"></script>
+    <script src="k01/demo-modes.js"></script>
+    <script src="k01/lab-base-core.js"></script>
+    <script src="chem-exam.js"></script>
 
 <script src="experiments-data.js"></script>
 <script src="lab-basis.js"></script>
 <script src="lab-info.js"></script>
+<script src="lab-procedures.js"></script>
+<script src="lab-coach-data.js"></script>
 <script src="lab-coach.js"></script>
+<script src="lab-method-data.js"></script>
+<script src="lab-live-notes.js"></script>
+<script src="lab-page-notes.js"></script>
+<script src="lab-data-bridge.js"></script>
+<script src="lab-units.js"></script>
+<script src="lab-units-view.js"></script>
+<script src="lab-units-embed.js"></script>
 </body>
 </html>

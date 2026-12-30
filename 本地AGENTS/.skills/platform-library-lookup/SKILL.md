@@ -1,6 +1,6 @@
 ---
 name: platform-library-lookup
-description: 跨平台资源检索：一条命令在 数据收集\技能库（840 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy/Tabbit/马维斯 平台资源库的工作台、包、映射、实现原理、平台文档与架构模板中按关键词查找可用技能与参考资料。工程搭建前要找技能、找模板、找平台参考资料时使用。
+description: 跨平台资源检索：一条命令在 数据收集\技能库（914 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy/Tabbit/马维斯 平台资源库的工作台、包、映射、实现原理、平台文档与架构模板中按关键词查找可用技能与参考资料。工程搭建前要找技能、找模板、找平台参考资料时使用。
 ---
 
 # 跨平台资源检索
@@ -15,8 +15,8 @@ python 本地AGENTS\.skills\platform-library-lookup\scripts\lookup.py 学情 --t
 python 本地AGENTS\.skills\platform-library-lookup\scripts\lookup.py --stats
 ```
 
-- 检索范围（共 1,421 条）：
-  - `技能库\技能索引.json`（840 技能：自研 35 + 千问 151 + 豆包 313 + 搭子 151 + Qoder 78 + Trae 76 + WorkBuddy 36）
+- 检索范围（共 1,495 条）：
+  - `技能库\技能索引.json`（914 技能：自研 36 + 千问 151 + 豆包 386［2026-12-24 同步为 263 内置 + 16 自建 + 107 随包］ + 搭子 151 + Qoder 78 + Trae 76 + WorkBuddy 36）
   - `平台资源库\千问办公\_整理\接入预设.json` 与 `包索引.json`（82 包）
   - `平台资源库\豆包工作\09-工作台专项资料\工作台全目录.csv`（26 工作台）与 `学业工作台可用资源索引.csv`（57 条映射）
   - `平台资源库\Qoder\capabilities.json`（127 条）与 `Trae CN\capabilities.json`（144 条：12 域 + 12 插件 + 109 扩展 + 内置资源）
@@ -31,6 +31,7 @@ python 本地AGENTS\.skills\platform-library-lookup\scripts\lookup.py --stats
 ## 选用规则
 
 1. 先查 `--stats` 确认索引存在；索引缺失时运行 `python 数据收集\技能库\_整理\build_skill_index.py` 重建。
-2. 命中平台技能后先读其 `SKILL.md` 再取脚本；平台专有工具（qwenwork_*、QW Pages、钉钉、宜搭、Supabase、MCP）需本地替换。
-3. 出题/组卷/错题类只读方法，不回流活动区。
+2. 要按“工程阶段／吸收级别”筛豆包升级技能时，改用 `platform-skill-router`（`本地AGENTS\.skills\platform-skill-router\scripts\catalog.py`），它直接读 263 条吸收总表。
+3. 命中平台技能后先读其 `SKILL.md` 再取脚本；平台专有工具（qwenwork_*、QW Pages、钉钉、宜搭、Supabase、MCP）需本地替换。
+4. 出题/组卷/错题类只读方法，不回流活动区。
 

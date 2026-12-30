@@ -1,5 +1,7 @@
 {
   "schema": "workbench/build-dag/v1",
+  "version": "1.0.0",
+  "owner": "main线（单写者）",
   "note": "构建依赖单一清单。节点按依赖拓扑顺序执行；同层保持本表顺序。outputs 用于幂等哈希校验。",
   "nodes": [
     {
@@ -123,7 +125,10 @@
         "../content/learning/question-map.json",
         "../content/learning/node-card.json",
         "data/learning-index.js",
-        "data/learning-index-SX.js"
+        "data/learning-index-SX.js",
+        "data/learning-index-WL.js",
+        "data/learning-index-HX.js",
+        "data/learning-index-SW.js"
       ]
     },
     {
@@ -160,6 +165,21 @@
       ]
     },
     {
+      "id": "architecture",
+      "name": "架构单一源注册表",
+      "cmd": [
+        "node",
+        "scripts/build-architecture.mjs"
+      ],
+      "deps": [],
+      "outputs": [
+        "src/view-registry.js",
+        "data/architecture.js",
+        "data/panel-slots.js",
+        "data/module-contract.js"
+      ]
+    },
+    {
       "id": "config",
       "name": "配置与缓存哈希",
       "cmd": [
@@ -180,7 +200,8 @@
         "engineering",
         "topics",
         "tri-bridge",
-        "relations"
+        "relations",
+        "architecture"
       ],
       "outputs": [
         "config/workbench.js",

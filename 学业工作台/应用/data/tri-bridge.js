@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-tri-bridge.mjs · 源 contracts/tri-bridge.json 与各区唯一源 */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["tri-bridge"]={"schema":"workbench/tri-bridge/v1","version":"1.0.0"};
 window.WB_TRI_BRIDGE = {
   "schemaVersion": 1,
   "kind": "tri-bridge",
@@ -48,7 +49,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "结构缺口",
-          "value": 693
+          "value": 686
         },
         {
           "label": "工具边",
@@ -56,7 +57,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "待补工具",
-          "value": 5
+          "value": 6
         }
       ]
     },
@@ -115,7 +116,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "知识卡",
-          "value": 1935
+          "value": 1947
         },
         {
           "label": "隔离题",
@@ -131,7 +132,7 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "结构缺口",
-          "value": 693
+          "value": 686
         }
       ]
     },
@@ -155,11 +156,11 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "未完成",
-          "value": 45
+          "value": 43
         },
         {
           "label": "已关闭",
-          "value": 19
+          "value": 26
         },
         {
           "label": "专题",
@@ -198,19 +199,19 @@ window.WB_TRI_BRIDGE = {
         },
         {
           "label": "能力",
-          "value": 37
+          "value": 41
         },
         {
           "label": "工作流",
-          "value": 16
+          "value": 18
         },
         {
           "label": "运行记录",
-          "value": 45
+          "value": 90
         },
         {
           "label": "失败运行",
-          "value": 7
+          "value": 21
         }
       ]
     },
@@ -233,15 +234,15 @@ window.WB_TRI_BRIDGE = {
       "metrics": [
         {
           "label": "闸门",
-          "value": 22
+          "value": 28
         },
         {
           "label": "工作流",
-          "value": 16
+          "value": 18
         },
         {
           "label": "能力",
-          "value": 37
+          "value": 41
         }
       ]
     }
@@ -249,29 +250,29 @@ window.WB_TRI_BRIDGE = {
   "projections": {
     "knowledge": {
       "boards": 43,
-      "cardsInBoards": 1919,
-      "cardsTotal": 1935,
-      "quiz": 1332,
+      "cardsInBoards": 1670,
+      "cardsTotal": 1947,
+      "quiz": 2072,
       "quizQuarantined": 1123,
       "topics": 20,
       "topicCells": 507,
       "topicFilledCells": 507,
-      "topicGaps": 693
+      "topicGaps": 686
     },
     "toolbox": {
       "tools": 21,
       "toolsWithTopicEdges": 14,
       "topicEdges": 66,
-      "topicNeeds": 5,
-      "skills": 37,
-      "workflows": 16
+      "topicNeeds": 6,
+      "skills": 41,
+      "workflows": 18
     },
     "governance": {
-      "gates": 22,
-      "openTasks": 45,
-      "closedTasks": 19,
-      "workflowRuns": 45,
-      "workflowFailed": 7,
+      "gates": 28,
+      "openTasks": 43,
+      "closedTasks": 26,
+      "workflowRuns": 90,
+      "workflowFailed": 21,
       "records": 0,
       "recordV2": 0
     }
@@ -286,15 +287,15 @@ window.WB_TRI_BRIDGE = {
       "subjects": []
     },
     "workflow": {
-      "count": 45,
-      "ok": 38,
-      "failed": 7,
-      "lastAt": "2026-12-21T11:44:03.502Z",
+      "count": 90,
+      "ok": 69,
+      "failed": 21,
+      "lastAt": "2026-12-30T12:30:14.048Z",
       "lastOk": true
     },
     "tasks": {
-      "open": 45,
-      "closed": 19
+      "open": 43,
+      "closed": 26
     }
   },
   "gaps": {
@@ -314,6 +315,14 @@ window.WB_TRI_BRIDGE = {
         "label": "周期性",
         "kind": "维度",
         "why": "周期性暂无承接工具，可扩展 graph 或另立工具边"
+      },
+      {
+        "topicId": "SX-T-FX",
+        "subject": "SX",
+        "topicTitle": "函数专题",
+        "label": "图象变换点代换",
+        "kind": "方法",
+        "why": "图象变换点代换暂无承接工具，可扩展 graph 或另立工具边"
       },
       {
         "topicId": "SX-T-SJ",

@@ -85,9 +85,12 @@ function svRows(g, q, limit) {
   const shown = hit.slice(0, limit);
   return { cols, hit: hit.length, total: all.length, shown };
 }
+function svCell(s) {
+  return String(s == null ? '' : s).replace(/（(?:YW|SX|YY|WL|HX|SW|QJ|LG)-[A-Z0-9]+(?:-[A-Z0-9]+)*）/g, '');
+}
 function svRowHtml(cols, r) {
   const text = r.join(' ').toLowerCase();
-  return `<tr data-sv-row data-text="${esc(text)}">${cols.map((c, i) => `<td>${esc(r[i] == null ? '' : r[i])}</td>`).join('')}</tr>`;
+  return `<tr data-sv-row data-text="${esc(text)}">${cols.map((c, i) => `<td>${esc(svCell(r[i]))}</td>`).join('')}</tr>`;
 }
 function svBodyHtml(g, q, limit) {
   if (Array.isArray(g.rows)) {
@@ -116,9 +119,54 @@ function svLessonHtml(L) {
 function svEmph(s) {
   return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 }
+/* 本科视图长文本排版：>140 字的说明不能整段平铺——
+   · 带 ① ② ③ 的用编号列表；· 带 **标签**： 的分条用要点列表；· 其余按 。； 断句成分条 */
+function svRichText(text) {
+  const s = String(text || '').trim();
+  if (s.length <= 90) return `<p>${svEmph(s)}</p>`;
+  /* 英语导图：'"Listening and Speaking" → 话题：… / 地点：… / 活动：…' 按标签拆成要点，不再挤成 300 字一段 */
+  if (s.includes('→') && /(?:话题|地点|活动|功能|语音|产出|语篇|结构|情绪|词汇|语法|句型|成分|事件|时态|读法)：/.test(s)) {
+    const cleaned = s.replace(/^.*?→\s*/, '');
+    const parts = cleaned.split(/(?=(?:话题|地点|活动|功能|语音|产出|语篇|结构|情绪|词汇|语法|句型|成分|事件|时态|读法)：)/).map((t) => t.replace(/[\/\s]+$/, '').trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      return `<ul class="sv-bullets sv-bullets-label">${parts.map((t) => `<li>${svEmph(t)}</li>`).join('')}</ul>`;
+    }
+  }
+  let parts = s.split(/(?=[①-⑳])/).map((t) => t.trim()).filter(Boolean);
+  if (parts.length >= 2) {
+    return `<ol class="sv-bullets">${parts.map((t) => `<li>${svEmph(t.replace(/^[①-⑳]\s*/, ''))}</li>`).join('')}</ol>`;
+  }
+  if (/\*\*[^*]+\*\*：/.test(s)) {
+    parts = s.split(/(?=\*\*[^*]+\*\*：)/).map((t) => t.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      return `<ul class="sv-bullets sv-bullets-label">${parts.map((t) => `<li>${svEmph(t)}</li>`).join('')}</ul>`;
+    }
+  }
+  if (s.length > 110) {
+    parts = s.split(/(?<=。)|(?<=；)/).map((t) => t.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      return `<ul class="sv-bullets">${parts.map((t) => `<li>${svEmph(t)}</li>`).join('')}</ul>`;
+    }
+  }
+  return `<p>${svEmph(s)}</p>`;
+}
 function svBlocksHtml(blocks) {
   if (!Array.isArray(blocks) || !blocks.length) return '';
-  return `<div class="sv-blocks">${blocks.filter((b) => b && b.text).map((b) => `<div class="sv-lblock"><span class="sv-tag">${esc(b.tag || '')}</span><p>${svEmph(b.text)}</p></div>`).join('')}</div>`;
+  return `<div class="sv-blocks">${blocks.filter((b) => b && b.text).map((b) => `<div class="sv-lblock"><span class="sv-tag">${esc(b.tag || '')}</span>${svRichText(b.text)}</div>`).join('')}</div>`;
+}
+/* 教材原文（OCR 未改、整节几千字）：默认折叠，只有点开才渲染分页原文，避免正文墙直接糊屏 */
+function svTextbookHtml(text) {
+  const raw = String(text || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const parts = raw.split(/(?=\[p\.\d+\])/).map((t) => t.trim()).filter(Boolean);
+  const pages = parts.map((seg) => {
+    const m = seg.match(/^\[p\.(\d+)\]\s*([\s\S]*)$/);
+    return m ? { n: m[1], body: m[2] } : null;
+  }).filter(Boolean);
+  if (!pages.length) return `<p>${esc(raw)}</p>`;
+  const chars = raw.replace(/\[p\.\d+\]/g, '').replace(/\s+/g, '').length;
+  return `<details class="sv-tb"><summary>展开教材原文 · ${pages.length} 页 · 约 ${chars} 字</summary>
+    <div class="sv-tb-pages">${pages.map((p) => `<div class="sv-tb-page"><span class="sv-tb-pn">p.${esc(p.n)}</span><div class="sv-tb-txt">${esc(p.body).replace(/\n/g, '<br>')}</div></div>`).join('')}</div>
+  </details>`;
 }
 function svItemHtml(x) {
   const isModel = !!(x.svg || x.url);
@@ -139,10 +187,10 @@ function svItemHtml(x) {
     ${figHtml ? `<details class="sv-figs"><summary>配图 · ${figIds.length} 张（按需展开）</summary>${figHtml}</details>` : ''}
     <div class="sv-item-body">
       <b>${esc(x.title)}</b>
-      ${x.text ? `<p>${svEmph(x.text)}</p>` : ''}
+      ${x.text ? (x.kind === 'textbook' ? svTextbookHtml(x.text) : svRichText(x.text)) : ''}
       ${x.blocks ? svBlocksHtml(x.blocks) : ''}
       ${x.lesson ? svLessonHtml(x.lesson) : ''}
-      ${x.ans ? `<p class="sv-ans">${svEmph(x.ans)}</p>` : ''}
+      ${x.ans ? (String(x.ans).length > 90 ? `<div class="sv-ans sv-ans-rich">${svRichText(x.ans)}</div>` : `<p class="sv-ans">${svEmph(x.ans)}</p>`) : ''}
       ${x.inter ? `<p class="sv-inter">交互：${esc(x.inter)}</p>` : ''}
       ${x.meta ? `<div class="meta">${esc(x.meta)}</div>` : ''}
       ${link}
@@ -200,14 +248,15 @@ function viewSubView() {
   else if (!data) body = `<div class="card"><h3>正在读取${esc(def.name)}视图</h3><p class="footnote">只加载本视图数据，不搬整包；读完自动出现。</p></div>`;
   else body = (data.groups || []).map(svGroupHtml).join('') || `<div class="card"><h3>本视图暂无条目</h3><p class="footnote">数据源为空或尚未回填；不伪造内容。</p></div>`;
   return `<section class="page" data-sv-view="${esc(id)}">
-    <nav class="own-crumb" aria-label="归属链" data-sv-crumb>
+    <nav class="own-crumb" aria-label="归属链" data-sv-crumb data-i01-crumb>
       <button class="own-step" data-nav="knowledge">解行相应</button><span class="own-sep">›</span>
       <button class="own-step" data-action="open-subject" data-subject="${code}">${esc(name)}</button><span class="own-sep">›</span>
+      <button class="own-step" data-action="open-subject" data-subject="${code}">目录首页</button><span class="own-sep">›</span>
       <span class="own-here">${esc(def.name)}</span>${data && data.groups ? `<span class="own-sep">›</span>
       <button class="own-step" data-sv-crumb-group data-code="${code}" data-view="${id}">分组 · ${data.groups.length} 个</button>` : ''}
     </nav>
     <div class="page-head">
-      <div><div class="kicker">知识库 · ${esc(name)} · 本科视图</div><h1>${esc(def.name)}</h1><div class="sub">${esc((data && data.note) || def.note || '')}</div></div>
+      <div><div class="kicker">解行相应 · ${esc(name)} · 本科视图</div><h1>${esc(def.name)}</h1><div class="sub">${esc((data && data.note) || def.note || '')}</div></div>
       <div class="actions">${pills}<button class="btn ghost small" data-action="open-subject" data-subject="${code}">← ${esc(name)}</button></div>
     </div>
     <div class="subject-tabs sv-tabs">${tabs}</div>

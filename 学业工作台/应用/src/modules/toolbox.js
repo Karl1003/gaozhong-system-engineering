@@ -15,6 +15,25 @@
   let ctxRef = null;
   let topicTools = null;
   let topicToolsLoading = false;
+  /* 工具卡只写人话用途，不把“多少控件/几个分区”这种实现数字端给用户 */
+  const TOOL_BLURBS = {
+    todo: ['✓', '把今天要做的事排成清单，逐项计时收口。'],
+    pomodoro: ['◷', '专注计时 + 休息提醒，一次只做一件事。'],
+    calc: ['±', '科学计算、函数与单位换算，算完可回看步骤。'],
+    formula: ['ƒ', '按章节查公式、定理与适用条件。'],
+    words: ['Aa', '近义词、搭配与例句速查，写句子时随用随查。'],
+    text: ['✎', '长文改写、分段、摘要，只在本机处理。'],
+    convert: ['⇄', '格式与文本整理：分段、去空行、转列表。'],
+    ai: ['AI', '让页内助手帮你读材料、出题或整理笔记。'],
+    graph: ['∿', '函数图像与参数联动，拖动看变化。'],
+    periodic: ['元素', '元素周期表与常见元素性质速查。'],
+    geometry: ['△', '几何作图与定理演示，边拖边看。'],
+    molecule: ['⚗', '分子模型与结构简式切换观察。'],
+    timeline: ['⏱', '任务与复习时间线，看今天怎么安排。'],
+    mindmap: ['☍', '把章节对象与关系画成一张结构图。'],
+    matrix: ['▦', '一屏对照概念、题型与方法。'],
+    labnotes: ['✎', '实验记录：现象、数据、结论写在一起。']
+  };
 
   function ensureTopicTools() {
     if (topicTools || topicToolsLoading) return;
@@ -58,19 +77,45 @@
     if (!input || !grid) return;
     const cards = Array.prototype.slice.call(grid.querySelectorAll('.tool-card'));
     const total = cards.length;
+    const title = host.querySelector('#toolListTitle');
+    const toggle = host.querySelector('#toolShowAll');
+    const commonCount = cards.filter(function (c) { return c.getAttribute('data-common') === '1'; }).length;
+    let expanded = !grid.classList.contains('is-preview');
+    const isSearching = function () { return !!String(input.value || '').trim(); };
+    const refreshCount = function (visible) {
+      if (!count) return;
+      if (isSearching()) { count.textContent = '显示 ' + visible + ' / ' + total; return; }
+      if (!toggle) { count.textContent = visible + ' 个'; return; }
+      count.textContent = expanded ? '共 ' + total + ' 个' : '常用 ' + commonCount + ' 个 · 共 ' + total + ' 个';
+      if (title) title.textContent = expanded ? '全部工具' : '常用工具';
+      toggle.textContent = expanded ? '先看常用 ↑' : '展开全部 ' + total + ' 个 ↓';
+      toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    };
     const apply = function () {
       const q = String(input.value || '').trim().toLowerCase();
+      const searching = !!q;
+      grid.classList.toggle('is-searching', searching);
       let shown = 0;
       cards.forEach(function (card) {
         const hay = String(card.getAttribute('data-search') || '').toLowerCase();
         const ok = !q || hay.indexOf(q) !== -1;
         card.classList.toggle('is-filtered', !ok);
-        if (ok) shown += 1;
+        const foldedOut = !searching && !expanded && card.getAttribute('data-common') !== '1';
+        if (ok && !foldedOut) shown += 1;
       });
       if (empty) empty.hidden = shown !== 0;
-      if (count) count.textContent = shown === total ? total + ' 个' : '显示 ' + shown + ' / ' + total;
+      if (toggle) toggle.hidden = searching;
+      if (title && searching) title.textContent = '搜索结果';
+      else if (title) title.textContent = expanded ? '全部工具' : '常用工具';
+      refreshCount(shown);
     };
     input.addEventListener('input', apply);
+    if (toggle) toggle.addEventListener('click', function () {
+      expanded = !expanded;
+      grid.classList.toggle('is-preview', !expanded);
+      apply();
+    });
+    apply();
   }
 
   function mount(host, ctx) {
@@ -119,17 +164,20 @@
     return url.indexOf('?') !== -1 ? url + '&embed=1' : url + '?embed=1';
   }
 
-  function toolCard(t, esc, groupLabels, statusLabels, pins) {
+  function toolCard(t, esc, groupLabels, statusLabels, pins, isCommon) {
     const key = 't:' + t.id;
     const pinned = pins.indexOf(key) !== -1;
     const group = groupLabels[t.group] || t.group;
-    const desc = t.desc || (t.embed ? '' : ((t.buttons || 0) + ' 控件' + (t.folds ? ' · ' + t.folds + ' 分区' : '')));
+    const blurb = TOOL_BLURBS[t.id];
+    const desc = blurb ? blurb[1] : (t.desc || '打开即用');
+    const glyph = blurb ? blurb[0] : (t.title || '·').slice(0, 1);
     const titleText = desc ? `${t.title}（${desc}）` : t.title;
-    return `<div class="card hover tool-card" data-tool-id="${esc(t.id)}" data-search="${esc(t.title + ' ' + group + ' ' + desc)}" style="position:relative">
+    return `<div class="card hover tool-card" data-tool-id="${esc(t.id)}" data-tool-group="${esc(t.group || '')}" data-common="${isCommon ? '1' : '0'}" data-search="${esc(t.title + ' ' + group + ' ' + desc)}" style="position:relative">
     <button type="button" class="tool-open" data-action="open-tool" data-id="${esc(t.id)}">
-      <div class="top"><span class="pill teal">${esc(group)}</span></div>
-      <h3 title="${esc(titleText)}">${esc(titleText)}</h3>
-      <div class="meta"><span>${esc(statusLabels[t.status] || t.status)}</span><span>打开 →</span></div>
+      <span class="tool-card-top"><span class="tool-glyph" aria-hidden="true">${esc(glyph)}</span><span class="pill teal">${esc(group)}</span>${isCommon ? '<span class="tool-common-tag">常用</span>' : ''}</span>
+      <h3 title="${esc(titleText)}">${esc(t.title)}</h3>
+      <p class="tool-blurb">${esc(desc)}</p>
+      <div class="meta"><span>${esc(statusLabels[t.status] || t.status)}</span><span class="tool-open-label">打开 →</span></div>
     </button>
     <button type="button" class="pin-pin ${pinned ? 'on' : ''}" data-action="toggle-pin" data-pin="t:${esc(t.id)}" data-pin-icon="1" aria-pressed="${pinned ? 'true' : 'false'}" title="${pinned ? '取消总览固定' : '固定到总览'}" aria-label="${pinned ? '取消总览固定' : '固定到总览'}">${pinned ? '★' : '☆'}</button>
     <button type="button" class="float-pin" data-action="float-tool" data-id="${esc(t.id)}" title="悬浮此工具" aria-label="悬浮 ${esc(t.title)}">⧉</button>
@@ -158,10 +206,12 @@
     const linksHtml = (useHtml || topicHtml)
       ? `<details class="tool-links"><summary>关联板块与专题</summary><div class="tool-links-body">${useHtml}${topicHtml}</div></details>`
       : '';
+    const standalone = (window.WB && typeof WB.toolWindowUrl === 'function') ? WB.toolWindowUrl(t.id) : '';
     return `<div class="tool-embed" id="toolEmbed">
       <div class="tool-embed-head">
         <div class="tool-embed-title"><button type="button" class="btn ghost small tool-back" data-action="close-tool-embed" title="返回工具列表">← 全部工具</button><b>${esc(t.title)}</b></div>
         <div class="actions">
+          ${standalone ? `<a class="btn ghost small" href="${esc(standalone)}" target="_blank" rel="noopener" title="在新窗口单独打开这个工具">新窗口 ↗</a>` : ''}
           <button type="button" class="btn ghost small" data-action="open-tool-window" data-id="${esc(t.id)}">悬浮窗</button>
           <button type="button" class="btn ghost small" data-action="close-tool-embed">收起</button>
         </div>
@@ -199,7 +249,6 @@
     const groups5 = toolGroupSeq(tools.groups);
     const wanted = tools.group && tools.group !== '全部' ? tools.group : '全部';
     const currentGroup = wanted !== '全部' && groups5.indexOf(wanted) !== -1 ? wanted : '全部';
-    const shown = currentGroup === '全部' ? live : live.filter(function (t) { return gOf(t) === currentGroup; });
     const pinnedTools = live.filter(function (t) { return pins.indexOf('t:' + t.id) !== -1; });
     const fallbackQuick = ['todo', 'pomodoro', 'calc', 'formula', 'words', 'text', 'convert', 'ai']
       .map(function (id) { return live.find(function (t) { return t.id === id; }); })
@@ -208,6 +257,10 @@
       .concat(fallbackQuick.filter(function (t) { return pinnedTools.indexOf(t) === -1; }))
       .concat(live.filter(function (t) { return pinnedTools.indexOf(t) === -1 && fallbackQuick.indexOf(t) === -1; }))
       .slice(0, 8);
+    const commonIds = common.map(function (t) { return t.id; });
+    /* 「全部」不再一次性摊开所有工具卡：先展示常用 8 个，其余按上方分组筛选或点「展开全部」。 */
+    const shown = currentGroup === '全部' ? live : live.filter(function (t) { return gOf(t) === currentGroup; });
+    const folded = currentGroup === '全部';
     const filterChips = [`<button type="button" class="tool-chip ${currentGroup === '全部' ? 'on' : ''}" data-action="filter-tool" data-group="全部">全部 <i>${live.length}</i></button>`]
       .concat(groups5.map(function (g) {
         const items = live.filter(function (t) { return gOf(t) === g; });
@@ -223,18 +276,24 @@
         </div>`
       : '';
     const hasLab = groups5.indexOf('lab') !== -1;
-    const listTitle = currentGroup === '全部' ? '全部工具' : (groupLabels[currentGroup] || currentGroup);
+    const listTitle = currentGroup === '全部' ? '常用工具' : (groupLabels[currentGroup] || currentGroup);
+    const countText = currentGroup === '全部' ? `${common.length} 个常用 · 共 ${live.length} 个` : `${shown.length} 个`;
 
     return `
   <section class="page toolbox-page">
+    <header class="toolbox-hero">
+      <div><span class="kicker">巧传成范 · 工具台</span><h1>要用什么，一点就开</h1><p>常用工具先摆在前面，其余按用途分组或直接搜名称；每个工具都能当前窗口用，也能单独开新窗口。</p></div>
+      <div class="toolbox-hero-stats"><span><b>${live.length}</b><small>全部工具</small></span><span><b>${common.length}</b><small>常用</small></span><span><b>${groups5.length}</b><small>用途分组</small></span></div>
+    </header>
     <div class="card tb-toolbar">
-      <label class="tb-search"><input id="toolboxSearch" type="search" placeholder="搜工具…" aria-label="搜索工具" autocomplete="off"></label>
+      <label class="tb-search"><input id="toolboxSearch" type="search" placeholder="搜工具名或用途，比如：计算、公式、专注…" aria-label="搜索工具" autocomplete="off"></label>
       <div class="tb-chips" role="group" aria-label="按组筛选工具">${filterChips}</div>
     </div>
     ${quickHtml}
     <div class="card tool-list-card">
-      <div class="section-title"><h2>${esc(listTitle)}</h2><span class="pill teal" id="toolShowCount">${shown.length} 个</span></div>
-      <div class="grid g4" id="toolGrid">${shown.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins); }).join('')}</div>
+      <div class="section-title"><h2 id="toolListTitle">${esc(listTitle)}</h2><span class="pill teal" id="toolShowCount">${esc(countText)}</span>${currentGroup === '全部' ? `<button type="button" class="btn ghost small" id="toolShowAll" aria-expanded="false">展开全部 ${live.length} 个 ↓</button>` : ''}</div>
+      <p class="tool-list-hint" data-ex>点卡片直接打开；卡片右上 ☆ 可固定到总览，⧉ 可悬浮在旁边对照使用。</p>
+      <div class="grid g4 tool-grid${folded ? ' is-preview' : ''}" id="toolGrid">${shown.map(function (t) { return toolCard(t, esc, groupLabels, statusLabels, pins, commonIds.indexOf(t.id) !== -1); }).join('')}</div>
       <div class="empty tool-no-hit" id="toolNoHit" hidden><b>没有匹配的工具</b><span>换个词，或切到「全部」</span></div>
     </div>
     ${hasLab ? `<div class="card lab-banner lab-banner-slim">

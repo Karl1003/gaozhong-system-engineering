@@ -141,9 +141,17 @@
       if (doc && doc.documentElement) {
         var root = doc.documentElement;
         var isLab = !!(frame.closest && frame.closest('.lab-embed-main'));
-        root.setAttribute('data-theme', data.theme);
+        var mode = data.theme === 'dark' ? 'night' : 'day';
+        root.setAttribute('data-theme', isLab ? mode : data.theme);
         root.setAttribute('data-base', data.base);
-        if (isLab) root.setAttribute('data-lab-embedded', '1');
+        if (isLab) {
+          root.setAttribute('data-lab-embedded', '1');
+          root.setAttribute('data-lab-theme', mode);
+          try {
+            localStorage.setItem('wb-lab-base-v1', data.base === 'soviet' ? 'soviet' : 'coldlight');
+            localStorage.setItem('wb-lab-theme-v1', mode);
+          } catch (e0) {}
+        }
         root.style.colorScheme = data.theme === 'dark' ? 'dark' : 'light';
         Object.keys(data.vars).forEach(function (k) { root.style.setProperty(k, data.vars[k]); });
         if (isLab) {

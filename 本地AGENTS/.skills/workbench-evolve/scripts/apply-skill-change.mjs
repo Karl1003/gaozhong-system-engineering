@@ -12,7 +12,7 @@ const workbench = path.join(root, '学业工作台');
 const ledgerDir = path.join(workbench, '工作台账');
 const scanFile = path.join(ledgerDir, '进化扫描.json');
 const logFile = path.join(ledgerDir, 'Skill变更.jsonl');
-const archiveRoot = path.resolve(root, '..', '高中系统工程-归档');
+const archiveRoot = path.join(root, '归档');
 
 const args = process.argv.slice(2);
 const valueOf = (flag) => {

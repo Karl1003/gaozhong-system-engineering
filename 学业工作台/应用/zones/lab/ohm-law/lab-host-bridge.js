@@ -5,7 +5,9 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   function createAdapter(options) {
-    var o = options || {}, parent = o.parentWindow, origin = o.targetOrigin || '*';
+    var o = options || {}, parent = o.parentWindow, origin = o.targetOrigin;
+    /* 同源宿主桥必须用精确 origin：不接受通配 '*'，也不接受 file:// 的不透明来源 'null'（明确隔离，不回传） */
+    if (typeof origin !== 'string' || !origin || origin === '*' || origin === 'null') throw new TypeError('宿主桥必须指定精确 origin');
     var sent = [];
     return {
       post: function (event) {

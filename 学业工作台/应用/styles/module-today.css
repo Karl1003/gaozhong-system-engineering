@@ -305,6 +305,7 @@
 .dash-block[data-block="tasks"] .tasks > .empty{flex:1 1 auto;min-height:100%;align-content:center}
 .dash-block[data-block="tasks"] .today-foot{margin-top:0}
 .dash-block[data-block="method"] .method-of-day .steps{flex:1 1 auto;align-content:center}
+.dash-block[data-block="method"] .method-of-day .steps div:nth-child(3){display:flex}
 .dash-block[data-block="method"] .method-of-day .hero-actions{margin-top:0!important}
 .dash-block[data-block="rec"] .rec-body{flex:1 1 auto}
 .dash-block[data-block="dock"] .shortcut-dock .pin-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(84px,1fr);max-height:none;flex:1 1 auto;align-content:stretch}

@@ -164,7 +164,7 @@
     var c=compute(), html='';
     if(c.leftA>0) html+=makeGroup(r.A.sym,c.leftA,r.A.color,'leftover','剩余 '+fmt(c.leftA)+' mol');
     if(c.leftB>0) html+=makeGroup(r.B.sym,c.leftB,r.B.color,'leftover','剩余 '+fmt(c.leftB)+' mol');
-    if(c.exact) html+='<span class="limit-pgroup"><em style="color:#9fe3c1">无剩余反应物</em></span>';
+    if(c.exact) html+='<span class="limit-pgroup"><em style="color:var(--green)">无剩余反应物</em></span>';
     html+=makeGroup(r.P.sym,c.prod,r.P.color,'generated','生成 '+fmt(c.prod)+' mol');
     after.innerHTML=html;
   }
@@ -201,7 +201,7 @@
       var prodExtra='生成 n('+c.r.P.sym+') = '+fmt(c.prod)+' mol（'+(c.r.P.kind==='gas'?fmt(c.prodVol)+' L，标准状况':fmt(c.prodMass)+' g')+'）';
       var extras=(c.r.extra||[]).map(function(e){ return '<br>同时生成 '+e.sym+' '+fmt(r4(c.extent*e.coef))+' mol'+(e.M?('（'+fmt(r4(c.extent*e.coef*e.M),2)+' g）'):''); }).join('');
       var leftTxt=c.exact?'无剩余':leftoverText(c);
-      $('#limitConclusion').innerHTML='<b>'+c.r.name+'</b>：'+cmp+'<br>'+prodExtra+extras+'<br>剩余：'+leftTxt+'。<br><span style="color:#9fe3c1">质量守恒校验：投料总质量 '+fmt(c.total)+' g = 生成物与剩余物质量之和（按化学计量数计算）。</span>';
+      $('#limitConclusion').innerHTML='<b>'+c.r.name+'</b>：'+cmp+'<br>'+prodExtra+extras+'<br>剩余：'+leftTxt+'。<br><span style="color:var(--green)">质量守恒校验：投料总质量 '+fmt(c.total)+' g = 生成物与剩余物质量之和（按化学计量数计算）。</span>';
     }
   }
   function renderRows(){

@@ -1,3 +1,4 @@
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["engineering-library"]={"schema":"workbench/engineering-library/v1","version":"1.0.0"};
 window.WB_ENGINEERING_LIBRARY = {
   "schemaVersion": 4,
   "kind": "engineering-library",

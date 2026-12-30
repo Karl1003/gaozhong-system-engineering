@@ -4259,6 +4259,22 @@ html[data-theme="dark"][data-accent] .calc-help {
 }
 
 /* ---------- 统一折叠模块 ---------- */
+.graph-section-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.625rem;
+  line-height: 1;
+  cursor: pointer;
+}
 .fold {
   margin-top: 16px;
   border-top: 1px solid var(--border);
@@ -4737,6 +4753,18 @@ html[data-theme="dark"][data-accent] .calc-help {
 }
 .graph-bio-controls [hidden],
 .graph-chem-controls [hidden] { display: none; }
+.graph-chem-controls > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.graph-chem-controls > div > div[hidden] { display: none; }
+.graph-chem-controls > div > div .formula-field,
+.graph-chem-controls > div > div .select-inline { flex: 1 1 150px; min-width: 0; }
+#graphChemSolFields, #graphChemTitrationFields { flex: 1 1 100%; width: 100%; grid-column: 1 / -1; }
 .graph-bio-controls > .graph-physics-actions,
 .graph-chem-controls > .graph-physics-actions { grid-column: 1 / -1; }
 .graph-preset-row {
@@ -5062,6 +5090,8 @@ html[data-theme="dark"][data-accent] .calc-help {
   min-height: 35px;
 }
 .graph-chem-controls .chem-check input { width: 15px; height: 15px; accent-color: var(--primary); }
+.graph-chem-controls .chem-check[hidden] { display: none; }
+#graphChemTitrationFields input[type="range"] { width: 100%; }
 
 @media (max-width: 640px) {
   .chem-tree-split { flex-direction: column; }
@@ -6200,6 +6230,13 @@ html[data-theme="dark"][data-accent] .calc-help {
   }
 }
 @media (min-width: 721px) {
+  #graphChemChartFields { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; }
+  #graphChemChartFields > .formula-field,
+  #graphChemChartFields > .chem-check { flex: 1 1 180px; width: auto; }
+  #graphChemChartFields > #graphChemSolFields,
+  #graphChemChartFields > #graphChemTitrationFields { flex: 1 1 100%; }
+}
+@media (min-width: 721px) {
   .graph-chem-controls > div { align-items: start; }
   #graphChemMicroFields {
     grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
@@ -6593,21 +6630,6 @@ html[data-theme="dark"][data-accent] .calc-help {
   .graph-study-block { padding: 9px 10px; }
   .graph-tutor-grid { grid-template-columns: 1fr; }
   .graph-tutor-actions .graph-tutor-hint { width: 100%; }
-}
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 26px;
-  padding: 3px 7px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: transparent;
-  color: var(--text-soft);
-  font-family: inherit;
-  font-size: 0.625rem;
-  line-height: 1;
-  cursor: pointer;
 }
 .graph-section-toggle:hover { border-color: var(--primary); color: var(--primary-deep); }
 .graph-section-toggle .chev { font-size: 0.75rem; line-height: 1; }
@@ -7062,3 +7084,28 @@ html[data-theme="dark"][data-accent] .calc-help {
   text-align: center;
 }
 .pomo-prompt-status.is-on { color: var(--primary); }
+
+/* ---------- 公式库：可检索表（学科 / 专题 / 关键字） ---------- */
+.formula-table-block { margin: 12px 0 16px; }
+.formula-table-pick { margin: 0 0 10px; }
+.formula-table-scroll { max-height: 56vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+.formula-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.formula-table th { position: sticky; top: 0; z-index: 1; background: var(--bg-soft); color: var(--text-soft); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.formula-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); }
+.formula-table tr:last-child td { border-bottom: 0; }
+.formula-table-row { cursor: pointer; }
+.formula-table-row:hover { background: var(--bg-soft); }
+.formula-table-row:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.formula-table-row.is-active { background: var(--primary-soft); }
+.formula-table-topic, .formula-table-name { white-space: nowrap; }
+.formula-table-name { font-weight: 600; }
+.formula-table-formula { font-family: var(--font-mono); white-space: nowrap; }
+.formula-table-desc { color: var(--text-soft); min-width: 12rem; }
+.formula-table-mode { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 0.6875rem; white-space: nowrap; }
+.formula-table-mode.is-calc { background: var(--primary-soft); color: var(--primary); }
+.formula-table-mode.is-ref { background: var(--bg-soft); color: var(--text-soft); }
+.formula-table-empty { text-align: center; color: var(--text-soft); padding: 18px 10px; }
+@media (max-width: 640px) {
+  .formula-table-desc { min-width: 9rem; }
+  .formula-table th, .formula-table td { padding: 6px 8px; }
+}

@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/YY */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-YY"]={"schema":"workbench/topics/v1","version":"1.0.0"};
 window.WB_TOPICS = window.WB_TOPICS || {};
 window.WB_TOPICS["YY"] = {
   "schemaVersion": 2,

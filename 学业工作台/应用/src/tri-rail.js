@@ -196,6 +196,7 @@
       var head = root.querySelector('.knx-id .pill.teal, .kn-node-head .pill.teal');
       var name = head ? head.textContent.trim() : '';
       if (SUBJ_CODE[name]) return SUBJ_CODE[name];
+      try { if (window.WB && WB.learningState && WB.learningState.lastSubject) { var lastSub = WB.learningState.lastSubject(); if (lastSub && SUBJ_NAME[lastSub]) return lastSub; } } catch (e) {}
       var map = window.WB_MAP || { subjects: [] };
       return (arr(map.subjects)[0] || {}).code || '';
     }

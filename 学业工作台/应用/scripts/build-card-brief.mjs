@@ -15,7 +15,8 @@ const LEGACY_NO_SECID = {
 const brief = readJson('content/knowledge/card-brief.json');
 const res = readJson('料/外部资源/资源地图.json');
 const figs = (readJson('content/knowledge/figures.json').items || []);
-const cardIds = new Set((readJson('content/knowledge/card-index.json').cards || []).map((c) => c.id));
+const cards = (readJson('content/knowledge/card-index.json').cards || []);
+const cardIds = new Set(cards.map((c) => c.id));
 const secIds = new Set();
 for (const s of (readJson('content/knowledge/map.json').subjects || [])) {
   for (const c of s.chapters || []) {
@@ -90,17 +91,21 @@ const longTitles = figs.filter((f) => stripLen(f.title) > 12).length;
 if (noSec.length) warns.push(`${noSec.length} 条无 secId，图视图不显示（U-51）：${noSec.join(' ')}`);
 if (longTitles) warns.push(`配图清单另有 ${longTitles} 张图注超 12 字（未引用，资源线待改）`);
 
-const briefJs = `/* 生成物，勿手改；源 content/knowledge/card-brief.json；生成 scripts/build-card-brief.mjs */\nwindow.WB_CARD_BRIEF = ${JSON.stringify(briefOut)};\n`;
-const resJs = `/* 生成物，勿手改；源 料/外部资源/资源地图.json；生成 scripts/build-card-brief.mjs */\nwindow.WB_RESOURCES = ${JSON.stringify(resOut)};\n`;
+const briefJs = `/* 生成物，勿手改；源 content/knowledge/card-brief.json；生成 scripts/build-card-brief.mjs */\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["card-brief"]={"schema":"workbench/card-brief/v1","version":"1.0.0"};\nwindow.WB_CARD_BRIEF = ${JSON.stringify(briefOut)};\n`;
+const resJs = `/* 生成物，勿手改；源 料/外部资源/资源地图.json；生成 scripts/build-card-brief.mjs */\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["resources"]={"schema":"workbench/resources/v1","version":"1.0.0"};\nwindow.WB_RESOURCES = ${JSON.stringify(resOut)};\n`;
 const outBrief = path.join(APP, 'data', 'card-brief.js');
 const outRes = path.join(APP, 'data', 'resources.js');
+const covered = Object.keys(briefOut).length;
+const inBook = cards.filter((c) => c.bid).length;
+const coverPct = inBook ? (covered / inBook * 100).toFixed(2) : '0.00';
+const summary = `卡 ${covered} 条（在册 ${inBook} 张的 ${coverPct}%，其余卡片页显式降级「摘要待补」，不造 brief），资源 ${Object.keys(resOut).length} 条，问题 ${fails.length}，提醒 ${warns.length}`;
 
 if (CHECK) {
   for (const [file, want] of [[outBrief, briefJs], [outRes, resJs]]) {
     if (!fs.existsSync(file)) fails.push(`${path.basename(file)} 未生成：跑 node scripts/build-card-brief.mjs`);
     else if (fs.readFileSync(file, 'utf8') !== want) fails.push(`${path.basename(file)} 与源不一致：跑 node scripts/build-card-brief.mjs`);
   }
-  console.log(`build-card-brief --check：卡 ${Object.keys(briefOut).length} 条，资源 ${Object.keys(resOut).length} 条，问题 ${fails.length}，提醒 ${warns.length}`);
+  console.log(`build-card-brief --check：${summary}`);
   fails.forEach((f) => console.log(' FAIL ' + f));
   warns.forEach((w) => console.log(' WARN ' + w));
   process.exit(fails.length ? 1 : 0);
@@ -108,7 +113,7 @@ if (CHECK) {
 
 fs.writeFileSync(outBrief, briefJs, 'utf8');
 fs.writeFileSync(outRes, resJs, 'utf8');
-console.log(`卡 ${Object.keys(briefOut).length} 条 → data/card-brief.js；资源 ${Object.keys(resOut).length} 条 → data/resources.js；问题 ${fails.length}，提醒 ${warns.length}`);
+console.log(`${summary} → data/card-brief.js + data/resources.js`);
 fails.forEach((f) => console.log(' FAIL ' + f));
 warns.forEach((w) => console.log(' WARN ' + w));
 if (fails.length) process.exit(1);

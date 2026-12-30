@@ -1,7 +1,8 @@
 {
   "schema": "workbench/module-contract/v2",
-  "updated": "2026-12-27",
-  "version": "6.1.0-M5D179",
+  "owner": "main线（单写者）",
+  "updated": "2026-12-30",
+  "version": "6.2.1-M5D181",
   "note": "每个模块须有 source/style/data/acceptance 及 owner/layer/slot/entry/failState/retire/version；v2 由 T-065 补齐，check-modules 与 check-architecture 机检。",
   "owners": {
     "shell": "总装壳",
@@ -223,7 +224,11 @@
         "实验目录 / 物理 / 化学 / 生物 / 模型五个入口可打开",
         "总台 iframe 内嵌，许可证随 zones/lab 保留"
       ],
-      "owner": "learning",
+      "owner": "tooling",
+      "projectOwner": "P-310",
+      "entryOwners": ["learning"],
+      "mountPoints": ["解行相应「实验与模型」", "学习节深链"],
+      "ownershipNote": "owner=tooling 指实验室模块/功能主归属（巧传成范 P-310，与 module-ownership.json 的 toolbox 包一致）；解行相应仅入口挂载，不改变主归属。",
       "layer": "S2",
       "slot": "#labkit / 主内容区",
       "entry": "#labkit",
@@ -464,7 +469,8 @@
       "style": "应用/styles/app-inline.css",
       "data": "应用/data/subview",
       "acceptance": [
-        "七个学科子视图可切换",
+        "学科子视图按 SUBVIEW_BY_SUBJECT 可用集渲染并可切换（数学 8 个；语文、英语、物理、化学、生物各 9 个）",
+        "9 个已登记 subtab.*（vocab/grammar/method/experiment/model/concept/writing/guwen/exam）全部可达；textbook/map/teach/deepen 4 个内置 tab 由 view.subview 按科分片承载",
         "只按需载入当前子视图数据",
         "root 写入 data-wb-module/data-wb-slot"
       ],

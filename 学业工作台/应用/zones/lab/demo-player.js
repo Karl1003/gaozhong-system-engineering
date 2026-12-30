@@ -4,33 +4,82 @@ var $=function(s){return document.querySelector(s)};
 var labs=(window.LAB_CATALOG&&window.LAB_CATALOG.labs)||[];
 var SUBJ={WL:{name:'物理',cls:'phy'},HX:{name:'化学',cls:'chem'},SW:{name:'生物',cls:'bio'}};
 var VIS_KEY={incline:1,spring:1,projectile:1,circuit:1,bench:1,co2:1,prep:1,titration:1,balance:1,limit:1,microscope:1,plasmolysis:1,respiration:1,pigments:1};
-var el={list:$('#demoList'),search:$('#demoSearch'),filters:$('#demoFilters'),canvas:$('#demoCanvas'),title:$('#demoTitle'),meta:$('#demoMeta'),badges:$('#demoBadges'),play:$('#demoPlay'),prev:$('#demoPrev'),next:$('#demoNext'),reset:$('#demoReset'),speed:$('#demoSpeed'),stepCount:$('#demoStepCount'),progress:$('#demoProgress'),dots:$('#demoDots'),stepNo:$('#demoStepNo'),stepTitle:$('#demoStepTitle'),stepText:$('#demoStepText'),save:$('#demoSave'),copy:$('#demoCopy'),special:$('#demoSpecial'),rx:$('#demoRx'),see:$('#demoSee'),why:$('#demoWhy'),purpose:$('#demoPurpose'),essence:$('#demoEssence'),equip:$('#demoEquip'),materials:$('#demoMaterials'),points:$('#demoPoints'),traps:$('#demoTraps'),foot:$('#demoFoot'),random:$('#demoRandom'),countAll:$('#demoCountAll'),hint:$('#demoStageHint'),lens:$('#demoLens'),lensCanvas:$('#demoLensCanvas'),lensTag:$('#demoLensTag'),lensToggle:$('#demoLensToggle'),sticky:$('#demoSticky'),stickyTag:$('#demoStickyTag'),stickyLabel:$('#demoStickyLabel'),stickyRead:$('#demoStickyRead'),stickyTip:$('#demoStickyTip'),stickyTrap:$('#demoStickyTrap')};
+var el={list:$('#demoList'),search:$('#demoSearch'),filters:$('#demoFilters'),canvas:$('#demoCanvas'),title:$('#demoTitle'),meta:$('#demoMeta'),badges:$('#demoBadges'),play:$('#demoPlay'),prev:$('#demoPrev'),next:$('#demoNext'),reset:$('#demoReset'),speed:$('#demoSpeed'),stepCount:$('#demoStepCount'),progress:$('#demoProgress'),dots:$('#demoDots'),stepNo:$('#demoStepNo'),stepTitle:$('#demoStepTitle'),stepOne:$('#demoStepOne'),stepText:$('#demoStepText'),save:$('#demoSave'),copy:$('#demoCopy'),special:$('#demoSpecial'),rx:$('#demoRx'),see:$('#demoSee'),whyNow:$('#demoWhyNow'),trapNow:$('#demoTrapNow'),pointNow:$('#demoPointNow'),why:$('#demoWhy'),purpose:$('#demoPurpose'),essence:$('#demoEssence'),equip:$('#demoEquip'),materials:$('#demoMaterials'),points:$('#demoPoints'),traps:$('#demoTraps'),foot:$('#demoFoot'),random:$('#demoRandom'),countAll:$('#demoCountAll'),hint:$('#demoStageHint'),lens:$('#demoLens'),lensCanvas:$('#demoLensCanvas'),lensTag:$('#demoLensTag'),lensToggle:$('#demoLensToggle'),sticky:$('#demoSticky'),stickyTag:$('#demoStickyTag'),stickyLabel:$('#demoStickyLabel'),stickyRead:$('#demoStickyRead'),stickyTip:$('#demoStickyTip'),stickyTrap:$('#demoStickyTrap'),notes:$('#demoNotes')};
 var ctx=el.canvas?el.canvas.getContext('2d'):null;
 var lensCtx=el.lensCanvas?el.lensCanvas.getContext('2d'):null;
 var LENS=176;
-var state={lab:null,step:0,phase:0,time:0,playing:false,done:false,filter:'ALL',q:'',pal:null,savedStep:-1,lens:false,lensZoom:2.4,lensX:480,lensY:260,lensAuto:true};
+var state={lab:null,step:0,phase:0,time:0,playing:false,done:false,filter:'ALL',q:'',pal:null,savedStep:-1,lens:false,lensZoom:2.4,lensX:480,lensY:260,lensAuto:true,knobs:{},dragKey:null,suppressClick:false};
+var notes=null;
 var lastTs=0,wheelAcc=0,lastWheel=0,zoomAcc=0;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function subjOf(l){return SUBJ[l.s]||{name:'实验',cls:'gen'}}
 function envOf(){
   var ph=Math.max(0,Math.min(1,state.phase));
-  return {step:state.step+1,total:(state.lab&&state.lab.steps||[]).length,phase:ph,p:ph,time:state.time,pal:state.pal||{},playing:state.playing};
+  return {step:state.step+1,total:(state.lab&&state.lab.steps||[]).length,phase:ph,p:ph,time:state.time,pal:state.pal||{},playing:state.playing,k:state.knobs||{}};
+}
+function canInteract(){return !!(state.lab&&window.DemoInteract&&window.DemoInteract.supports(state.lab))}
+function resetKnobs(){state.knobs=canInteract()?window.DemoInteract.init(state.lab):{};state.dragKey=null;state.suppressClick=false}
+function hintText(){
+  var drag=canInteract()?'拖动手柄调参数 · ':'';
+  return state.lens?'放大镜：移动鼠标看局部 · 滚轮调倍率 · 点击播放 / 暂停 · Z 关闭':'画布：'+drag+'点击播放 / 暂停 · 滚轮切步 · Z 细节放大';
+}
+function updateNotes(){
+  if(!notes||!state.lab)return;
+  var d=detailOf(),e=envOf(),live=null;
+  if(window.DemoInteract&&window.DemoInteract.live)live=window.DemoInteract.live(state.lab,state.knobs,e);
+  var rows,curve=null;
+  if(live){rows=live.rows;curve=live.curve}
+  else{var st=stepInfo();rows=[{k:'当前步骤',v:e.step+' / '+e.total},{k:'观察对象',v:d.label||'—'},{k:'读数 / 结论',v:d.read||'—'},{k:'易错提醒',v:st.trap||'—'}]}
+  var methods=window.LabMethodData?window.LabMethodData.forLab(state.lab):[];
+  notes.update({rows:rows,curve:curve,methods:methods});
 }
 function detailOf(){
   if(!state.lab||!window.DemoStage||!window.DemoStage.detail)return {scene:'',focus:[480,260],label:'细节与读数',read:'—',tip:'—'};
   return window.DemoStage.detail(state.lab,envOf());
 }
+function canvasPos(ev){var r=el.canvas.getBoundingClientRect();if(!r.width)return {x:0,y:0};return {x:(ev.clientX-r.left)/r.width*960,y:(ev.clientY-r.top)/r.height*520}}
+function applyDrag(ev){if(!state.dragKey||!state.lab||!window.DemoInteract)return;var pos=canvasPos(ev);window.DemoInteract.apply(state.lab,state.knobs,state.dragKey,pos.x,pos.y);draw()}
 function visualHref(v){
   if(!v)return '';
   if(window.LabTools&&window.LabTools.visualHref)return window.LabTools.visualHref(v);
   if(v.type==='model')return '模型演示.html#'+v.key;
-  if(v.key==='microscope'||v.key==='plasmolysis'||v.key==='respiration'||v.key==='pigments')return '生物演示.html#'+v.key;
+  if(v.key==='microscope'||v.key==='plasmolysis'||v.key==='respiration'||v.key==='blood'||v.key==='pigments')return '生物演示.html#'+v.key;
   if(v.key==='bench'||v.key==='co2'||v.key==='prep'||v.key==='titration'||v.key==='balance'||v.key==='limit')return '化学演示.html#'+v.key;
   return '物理演示.html#'+v.key;
 }
 function visualLabel(v){
+  if(v.type==='demo')return '打开分步演示：'+(v.label||v.key||'');
   if(v.type==='model')return '打开模型演示：'+v.label;
   return '打开专属交互演示：'+v.label;
+}
+function procKeyOf(l){
+  var v=l&&l.visual;
+  if(!v||v.type!=='bench'||!window.LabProcedures)return '';
+  var g=l.s==='WL'?'phy':l.s==='HX'?'chem':l.s==='SW'?'bio':'';
+  var k=g?g+':'+v.key:'';
+  return k&&window.LabProcedures[k]?k:'';
+}
+function procOf(l){
+  var key=procKeyOf(l);
+  var map=window.LabStepMap&&window.LabStepMap[l.id];
+  if(!key||!map||!window.LabProcedures[key])return null;
+  var idx=map[state.step];
+  if(idx==null||idx<0)return null;
+  return {proc:window.LabProcedures[key],idx:idx};
+}
+function stepInfo(){
+  var l=state.lab;
+  if(!l)return {title:'本步操作',op:'—',see:'—',why:'—',trap:'—',point:'—',proc:false};
+  var steps=l.steps||[],st=state.step,traps=l.traps||[],points=l.points||[];
+  var out={title:'本步操作',op:steps[st]||'—',see:l.see||'—',why:l.why||'—',trap:traps.length?traps[st%traps.length]:'按实验卡要求规范操作',point:points.length?points[st%points.length]:'—',proc:false};
+  var hit=procOf(l);
+  if(hit&&hit.idx>=0){
+    var ps=hit.proc.steps[hit.idx];
+    if(ps&&typeof ps==='object'){
+      out.title=ps.t||out.title;out.op=ps.do||out.op;out.why=ps.why||out.why;out.trap=ps.trap||out.trap;out.proc=true;
+    }
+  }
+  return out;
 }
 function filtered(){
   var q=state.q.trim().toLowerCase();
@@ -104,18 +153,22 @@ function renderInfo(){
 }
 function renderStep(){
   var l=state.lab;if(!l)return;
-  var steps=l.steps||[],n=steps.length,st=state.step;
+  var steps=l.steps||[],n=steps.length,st=state.step,info=stepInfo();
   el.stepNo.textContent='步骤 '+(st+1)+' / '+n;
-  el.stepTitle.textContent='当前操作';
+  el.stepTitle.textContent=info.title;
   el.stepText.textContent=steps[st]||'—';
-  var d=detailOf(),traps=l.traps||[];
-  if(el.stickyTag)el.stickyTag.textContent='步骤 '+(st+1)+' / '+n;
+  if(el.stepOne)el.stepOne.textContent=info.op;
+  var d=detailOf();
+  if(el.stickyTag)el.stickyTag.textContent='步骤 '+(st+1)+' / '+n+(info.proc?' · 标准流程':'');
   if(el.stickyLabel)el.stickyLabel.textContent=d.label||'—';
   if(el.stickyRead)el.stickyRead.textContent=d.read||'—';
   if(el.stickyTip)el.stickyTip.textContent=d.tip||'—';
-  if(el.stickyTrap)el.stickyTrap.textContent=traps.length?traps[st%traps.length]:'按实验卡要求规范操作';
+  if(el.stickyTrap)el.stickyTrap.textContent=info.trap;
   if(el.sticky)el.sticky.dataset.scene=d.scene||'';
-  el.see.textContent=l.see||'—';
+  el.see.textContent=info.see;
+  if(el.whyNow)el.whyNow.textContent=info.why;
+  if(el.trapNow)el.trapNow.textContent=info.trap;
+  if(el.pointNow)el.pointNow.textContent=info.point;
   el.why.textContent=l.why||'—';
   el.stepCount.textContent=(st+1)+' / '+n;
   el.prev.disabled=st<=0;
@@ -229,7 +282,7 @@ function setLens(on){
   state.lens=!!on;
   if(el.lens)el.lens.hidden=!state.lens;
   if(el.lensToggle){el.lensToggle.setAttribute('aria-pressed',state.lens?'true':'false');el.lensToggle.classList.toggle('on',state.lens)}
-  if(el.hint)el.hint.textContent=state.lens?'放大镜：移动鼠标看局部 · 滚轮调倍率 · 点击播放 / 暂停 · Z 关闭':'画布：点击播放 / 暂停 · 滚轮切步 · Z 细节放大';
+  if(el.hint)el.hint.textContent=hintText();
   if(state.lens){state.lensAuto=true;draw()}
 }
 function setZoom(z){
@@ -245,14 +298,17 @@ function draw(){
   ctx2.save();
   ctx2.setTransform(cw/960,0,0,ch/520,0,0);
   if(window.DemoStage)window.DemoStage.draw(ctx2,state.lab,envOf());
+  if(window.DemoInteract)window.DemoInteract.draw(ctx2,state.lab,state.knobs,envOf());
   ctx2.restore();
+  updateNotes();
   if(state.lens)drawLens();
 }
 function open(id,opt){
   var l=null;
   for(var i=0;i<labs.length;i++)if(labs[i].id===id){l=labs[i];break}
   if(!l)return false;
-  state.lab=l;state.step=0;state.phase=0;state.time=0;state.done=false;state.playing=opt&&opt.paused?false:true;state.savedStep=-1;state.lensAuto=true;
+  state.lab=l;state.step=0;state.phase=0;state.time=0;state.done=false;state.playing=opt&&opt.paused?false:true;state.savedStep=-1;state.lensAuto=true;resetKnobs();
+  if(el.hint)el.hint.textContent=hintText();
   try{history.replaceState(null,'','#'+l.id)}catch(e){try{location.hash=l.id}catch(e2){}}
   renderInfo();
   renderListActive();
@@ -282,7 +338,8 @@ function fallbackCopy(s){
 }
 function currentText(){
   var l=state.lab;if(!l)return '';
-  return '【'+l.id+'】'+l.title+'\n步骤 '+(state.step+1)+'/'+(l.steps||[]).length+'：'+(l.steps||[])[state.step]+'\n现象：'+(l.see||'')+'\n原理：'+(l.why||'')+'\n本质：'+(l.essence||'');
+  var info=stepInfo();
+  return '【'+l.id+'】'+l.title+'\n步骤 '+(state.step+1)+'/'+(l.steps||[]).length+'：'+info.op+'\n看什么：'+info.see+'\n为什么：'+info.why+'\n易错：'+info.trap+'\n考点：'+info.point+'\n本质：'+(l.essence||'');
 }
 function frame(ts){
   var dt=Math.min(0.06,lastTs?Math.max(0,(ts-lastTs)/1000):0);
@@ -310,6 +367,7 @@ function syncHash(){
 function init(){
   if(!el.list||!el.canvas)return;
   state.pal=window.DemoStage?window.DemoStage.palette():null;
+  if(el.notes&&window.LabLiveNotes)notes=window.LabLiveNotes.mount(el.notes,{collapsed:false});
   el.countAll.textContent=String(labs.length);
   try{var sp=new URLSearchParams(location.search).get('s');if(sp&&SUBJ[sp])state.filter=sp}catch(e){}
   if(state.filter!=='ALL'){
@@ -330,14 +388,54 @@ function init(){
   el.play.addEventListener('click',togglePlay);
   el.prev.addEventListener('click',function(){jump(state.step-1,true)});
   el.next.addEventListener('click',function(){jump(state.step+1,true)});
-  el.reset.addEventListener('click',function(){state.step=0;state.phase=0;state.time=0;state.done=false;state.playing=true;renderStep()});
+  el.reset.addEventListener('click',function(){state.step=0;state.phase=0;state.time=0;state.done=false;state.playing=true;resetKnobs();renderStep()});
   el.dots.addEventListener('click',function(ev){
     var b=ev.target.closest?ev.target.closest('[data-step]'):null;if(!b)return;
     jump(parseInt(b.getAttribute('data-step'),10),true);
   });
-  el.canvas.addEventListener('click',togglePlay);
+  el.canvas.addEventListener('click',function(ev){if(state.suppressClick){state.suppressClick=false;return}togglePlay()});
+  var sh=document.createElement('div'); sh.className='demo-stage-help'; sh.id='demoStageHelp'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-label','当前步骤与器材'); document.body.appendChild(sh);
+  function hideStageHelp(){ sh.classList.remove('show'); }
+  function showStageHelp(x,y){
+    var l=state.lab; if(!l) return;
+    var st=stepInfo(), n=(l.steps||[]).length;
+    var eq=(l.equip||[]).map(function(v){return typeof v==='string'?v:(v.name||v.title||'')}).filter(Boolean).join('、');
+    var mat=(l.materials||[]).map(function(v){return typeof v==='string'?v:(v.name||v.title||'')}).filter(Boolean).join('、');
+    sh.innerHTML='<button type="button" class="dsh-close" aria-label="关闭说明">×</button><div class="dsh-kicker">分步演示 · 右键查看</div><b>'+esc(l.title)+'</b>'+
+      '<p>'+esc('第 '+(state.step+1)+' / '+Math.max(1,n)+' 步：'+(st.op||'—'))+'</p>'+
+      (eq?'<div class="dsh-row"><span>器材</span>'+esc(eq)+'</div>':'')+
+      (mat?'<div class="dsh-row"><span>药品</span>'+esc(mat)+'</div>':'')+
+      (st.trap?'<div class="dsh-row dsh-trap"><span>易错</span>'+esc(st.trap)+'</div>':'')+
+      '<p class="dsh-tip">点击播放 / 暂停 · 滚轮切步 · Z 放大细节；手机可左右滑动查看完整画布。</p>';
+    sh.classList.add('show');
+    var w=sh.offsetWidth, ht=sh.offsetHeight, vw=window.innerWidth, vh=window.innerHeight;
+    var left=Math.max(10,Math.min(vw-w-10,x+12)), top=y-ht-12;
+    if(top<10) top=y+16; if(top+ht>vh-10) top=Math.max(10,vh-ht-10);
+    sh.style.left=left+'px'; sh.style.top=top+'px';
+    clearTimeout(sh._t); sh._t=setTimeout(hideStageHelp,14000);
+    var cb=sh.querySelector('.dsh-close'); if(cb) cb.addEventListener('click',hideStageHelp);
+  }
+  el.canvas.addEventListener('contextmenu',function(ev){ ev.preventDefault(); showStageHelp(ev.clientX,ev.clientY); });
+  document.addEventListener('click',function(ev){ if(sh.classList.contains('show') && !(ev.target.closest && ev.target.closest('#demoStageHelp'))) hideStageHelp(); });
   if(el.lensToggle)el.lensToggle.addEventListener('click',function(){setLens(!state.lens)});
+  el.canvas.addEventListener('pointerdown',function(ev){
+    if(!canInteract())return;
+    var pos=canvasPos(ev),key=window.DemoInteract.hit(state.lab,state.knobs,pos.x,pos.y);
+    if(!key)return;
+    state.dragKey=key;state.suppressClick=true;state.playing=false;state.done=false;state.lensAuto=true;
+    updatePlay();
+    try{el.canvas.setPointerCapture(ev.pointerId)}catch(e){}
+    el.canvas.style.touchAction='none';
+    el.canvas.style.cursor='grabbing';
+    applyDrag(ev);
+    ev.preventDefault();
+  });
   el.canvas.addEventListener('pointermove',function(ev){
+    if(state.dragKey){applyDrag(ev);ev.preventDefault();return}
+    if(canInteract()){
+      var pos=canvasPos(ev),hit=window.DemoInteract.hit(state.lab,state.knobs,pos.x,pos.y);
+      el.canvas.style.cursor=hit?'grab':'pointer';
+    }
     if(!state.lens||ev.pointerType==='touch')return;
     var r=el.canvas.getBoundingClientRect();
     if(!r.width)return;
@@ -346,7 +444,18 @@ function init(){
     state.lensAuto=false;
     drawLens();
   });
+  function endDrag(ev){
+    if(!state.dragKey)return;
+    state.dragKey=null;
+    el.canvas.style.touchAction='';
+    el.canvas.style.cursor='';
+    if(ev){try{el.canvas.releasePointerCapture(ev.pointerId)}catch(e){}}
+    setTimeout(function(){state.suppressClick=false},90);
+  }
+  el.canvas.addEventListener('pointerup',endDrag);
+  el.canvas.addEventListener('pointercancel',endDrag);
   el.canvas.addEventListener('pointerleave',function(){
+    if(!state.dragKey)el.canvas.style.cursor='';
     if(!state.lens)return;
     state.lensAuto=true;
     drawLens();
@@ -378,10 +487,11 @@ function init(){
   window.addEventListener('keydown',function(ev){
     var tag=(ev.target&&ev.target.tagName)||'';
     if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||ev.metaKey||ev.ctrlKey||ev.altKey)return;
+    if(ev.key==='Escape'){hideStageHelp();return}
     if(ev.code==='Space'||ev.key===' '){ev.preventDefault();togglePlay()}
     else if(ev.key==='ArrowRight'){ev.preventDefault();jump(state.step+1,true)}
     else if(ev.key==='ArrowLeft'){ev.preventDefault();jump(state.step-1,true)}
-    else if(ev.key==='r'||ev.key==='R'){ev.preventDefault();state.step=0;state.phase=0;state.time=0;state.done=false;state.playing=true;state.lensAuto=true;renderStep()}
+    else if(ev.key==='r'||ev.key==='R'){ev.preventDefault();state.step=0;state.phase=0;state.time=0;state.done=false;state.playing=true;state.lensAuto=true;resetKnobs();renderStep()}
     else if(ev.key==='z'||ev.key==='Z'){ev.preventDefault();setLens(!state.lens)}
     else if(ev.key==='+'||ev.key==='='){ev.preventDefault();if(!state.lens)setLens(true);setZoom(state.lensZoom+0.2)}
     else if(ev.key==='-'||ev.key==='_'){ev.preventDefault();if(!state.lens)setLens(true);setZoom(state.lensZoom-0.2)}
@@ -407,5 +517,5 @@ function init(){
   requestAnimationFrame(frame);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.DemoPlayer={open:open,jump:jump,toggle:togglePlay,next:function(){jump(state.step+1,true)},prev:function(){jump(state.step-1,true)},reset:function(){state.step=0;state.phase=0;state.time=0;state.done=false;state.playing=true;state.lensAuto=true;renderStep()},state:function(){return {id:state.lab&&state.lab.id,step:state.step,phase:state.phase,playing:state.playing,done:state.done}},scene:function(){return state.lab&&window.DemoStage?window.DemoStage.sceneOf(state.lab).name:''},detail:function(){return detailOf()},lens:function(on){if(typeof on==='undefined')return state.lens;setLens(on);return state.lens},zoom:function(z){if(typeof z==='undefined')return state.lensZoom;setZoom(z);return state.lensZoom},lensState:function(){return {on:state.lens,zoom:state.lensZoom,auto:state.lensAuto,x:state.lensX,y:state.lensY}}};
+window.DemoPlayer={open:open,jump:jump,toggle:togglePlay,next:function(){jump(state.step+1,true)},prev:function(){jump(state.step-1,true)},reset:function(){state.step=0;state.phase=0;state.time=0;state.done=false;state.playing=true;state.lensAuto=true;resetKnobs();renderStep()},state:function(){return {id:state.lab&&state.lab.id,step:state.step,phase:state.phase,playing:state.playing,done:state.done,knobs:state.knobs,drag:state.dragKey}},interact:function(){return {supported:canInteract(),knobs:state.knobs,drag:state.dragKey}},scene:function(){return state.lab&&window.DemoStage?window.DemoStage.sceneOf(state.lab).name:''},detail:function(){return detailOf()},stepInfo:stepInfo,procKey:function(){return state.lab?procKeyOf(state.lab):''},lens:function(on){if(typeof on==='undefined')return state.lens;setLens(on);return state.lens},zoom:function(z){if(typeof z==='undefined')return state.lensZoom;setZoom(z);return state.lensZoom},lensState:function(){return {on:state.lens,zoom:state.lensZoom,auto:state.lensAuto,x:state.lensX,y:state.lensY}}};
 })();

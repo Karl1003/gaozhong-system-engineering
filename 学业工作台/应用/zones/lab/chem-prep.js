@@ -50,7 +50,7 @@
     $('#prepSteps').innerHTML=steps.map(function(s,i){
       var cls=i<prep.step?'done':(i===prep.step?'on':'');
       var picked=i<prep.step;
-      var detail=picked?'<small style="color:#bff3df">'+s.msg+'</small>':(i===prep.step?'<small>'+s.desc+'</small>':'<small>'+s.title+'</small>');
+      var detail=picked?'<small style="color:var(--green)">'+s.msg+'</small>':(i===prep.step?'<small>'+s.desc+'</small>':'<small>'+s.title+'</small>');
       return '<div class="step '+cls+'"><span class="step-n">'+(picked?'✓':(i+1))+'</span><div class="step-b"><b>'+s.title+'</b>'+detail+'</div></div>';
     }).join('');
     var done=prep.step>=6;
@@ -74,5 +74,6 @@
     var done=prep.step>=6;
     window.LabNotebook.add({lab:'化学',experiment:'配制一定物质的量浓度溶液',summary:'100 mL 1.00 mol·L⁻¹ NaCl；步骤 '+Math.min(prep.step,6)+' / 6'+(done?'（已完成，c=1.00 mol·L⁻¹）':'（进行中）')});
   });
+  window.ChemPrep={steps:steps.map(function(s){return s.title;}),state:function(){return {step:prep.step,done:prep.step>=6};},next:function(){if(prep.step<steps.length){prep.step++;renderPrep();}return prep.step;},reset:function(){prep.step=0;renderPrep();}};
   renderPrep();
 })();

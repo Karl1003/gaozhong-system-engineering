@@ -1,0 +1,36 @@
+{
+  "schema": "shouzhong/human-engineering-interface/v0.2",
+  "version": "0.2",
+  "owner": "P-403 数据表与接口契约（起草：P-400 法依程式）",
+  "date": "2026-12-29",
+  "rules": [
+    {
+      "from": "人的系统",
+      "to": "工程系统",
+      "what": "Progress 只读投影（科目/节/时长/证据类型/自评）",
+      "not": "掌握度判定（工程系统只认 A 级客观证据）"
+    },
+    {
+      "from": "工程系统",
+      "to": "人的系统",
+      "what": "Task（今日 1—2 件 + 理由码 R1—R5）与提醒",
+      "not": "心理/情绪数据"
+    },
+    {
+      "from": "工程系统",
+      "to": "人的系统",
+      "what": "闸门/计划状态只读",
+      "not": "人的系统记录写入"
+    }
+  ],
+  "forbidden": [
+    "工作流运行写入人的系统",
+    "人的系统记录写入工程系统回执",
+    "跨 userId 读取",
+    "联网上传"
+  ],
+  "storage": {
+    "browser": "localStorage sz-human-v2:<userId>:records",
+    "product": "数据收集/人的系统/<userId>/records.jsonl（待主线定）"
+  }
+}

@@ -8,7 +8,7 @@
     kind: 'view',
     styleSlot: 'K1',
     data: ['progress'],
-    version: '4.15.0'
+    version: '4.16.0'
   };
   const SUBJECTS = [['SX', '数学'], ['YW', '语文'], ['YY', '英语'], ['WL', '物理'], ['HX', '化学'], ['SW', '生物']];
   const SUBJECT_NAME = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', ALL: '通用' };
@@ -16,7 +16,7 @@
   const KEYS = {
     tasks: 'xy-v2-tasks-v1', plan: 'wb-day-plan-v1',
     notes: 'wb-quick-notes-v1', review: 'xy-v2-card-review-v1', recite: 'wb-recite-v1',
-    report: 'sz-assets-study-report-v1'
+    report: 'sz-assets-study-report-v1', events: 'sz-learn-events-v1', blocks: 'sz-learn-blocks-v1'
   };
   function read(key, fallback) {
     try {
@@ -59,7 +59,17 @@
     const tasksRaw = read(KEYS.tasks, []);
     const tasks = Array.isArray(tasksRaw) ? tasksRaw : [];
     const allPlan = read(KEYS.plan, []);
-    const today = dayKey();
+    const nowDate = new Date();
+    const today = dayKey(nowDate);
+    const learnEventsRaw = read(KEYS.events, []);
+    const learnBlocksRaw = read(KEYS.blocks, []);
+    const learnEvents = Array.isArray(learnEventsRaw) ? learnEventsRaw.filter(e => e && typeof e === 'object' && e.kind) : [];
+    const learnBlocks = Array.isArray(learnBlocksRaw) ? learnBlocksRaw.filter(b => b && b.id && b.status) : [];
+    const learning = WB.LearningStore && typeof WB.LearningStore.studySummary === 'function' ? WB.LearningStore.studySummary() : null;
+    let ledger = null;
+    try { if (WB.LearningSelectors && WB.LearningSelectors.todayProgress) ledger = WB.LearningSelectors.todayProgress({ events: learnEvents, blocks: learnBlocks, now: nowDate }); } catch (e) { ledger = null; }
+    if (!ledger) ledger = { day: today, activityCount: 0, objectiveCorrectQuestions: 0, eventsToday: 0, blocksToday: 0, eventsCount: learnEvents.length, blocksCount: learnBlocks.length, activityCountTotal: 0, objectiveCorrectQuestionsTotal: 0 };
+    ledger = { day: ledger.day || today, activityCount: Number(ledger.activityCount) || 0, objectiveCorrectQuestions: Number(ledger.objectiveCorrectQuestions) || 0, eventsToday: Number(ledger.eventsToday) || 0, blocksToday: Number(ledger.blocksToday) || 0, eventsCount: Number(ledger.eventsCount != null ? ledger.eventsCount : learnEvents.length) || 0, blocksCount: Number(ledger.blocksCount != null ? ledger.blocksCount : learnBlocks.length) || 0, activityCountTotal: Number(ledger.activityCountTotal) || 0, objectiveCorrectQuestionsTotal: Number(ledger.objectiveCorrectQuestionsTotal) || 0 };
     const plan = (Array.isArray(allPlan) ? allPlan : []).filter(x => x && x.day === today);
     const notesRaw = read(KEYS.notes, []);
     const notes = Array.isArray(notesRaw) ? notesRaw : [];
@@ -109,6 +119,7 @@
     return {
       today, tasks, plan, notes, review, recite, report, subjects, weakest, nextTask,
       week: { notes: weekNoteCount },
+      ledger, learning,
       weekly: {
         tasksDone: weekTasks.filter(t => t.done).length, tasksTotal: weekTasks.length,
         planDone: weekPlans.filter(p => p.done).length, planTotal: weekPlans.length,
@@ -139,8 +150,11 @@
     return out.slice(0, 4);
   }
   function summary(s) {
-    const lines = ['# 学习摘要 · ' + s.today + '（V4 学情）', ''];
+    const lines = ['# 学习摘要 · ' + s.today, ''];
     lines.push('- 今日任务：' + s.totals.taskDone + '/' + s.totals.taskTotal + '；今日课表：' + s.totals.planDone + '/' + s.totals.planTotal);
+    var lg = s.ledger || {};
+    lines.push('- 学习账本：学习活动 ' + (Number(lg.activityCount) || 0) + ' 次 · 客观答对 ' + (Number(lg.objectiveCorrectQuestions) || 0) + ' 题（今日，分栏，不合并为掌握率）；事件 ' + (Number(lg.eventsCount) || 0) + ' 条 · 块记录 ' + (Number(lg.blocksCount) || 0) + ' 块');
+    var ln = s.learning || null; if (ln) lines.push('- 学习状态：本周收口 ' + ((ln.blocksWeek) || 0) + ' 块 · 证据 ' + ((ln.eventsCount) || 0) + ' 条 · 本周学习 ' + ((ln.studyMinutesWeek) || 0) + ' 分钟');
     lines.push('- 本周速记：' + s.week.notes + ' 条；本周课堂：' + s.weekly.classes + ' 节；到期复习：' + s.totals.due + ' 张；待补录速记：' + s.totals.pendingNotes + ' 条');
     lines.push('- 必背记录：' + s.totals.recite + ' 条；真实题库 ' + ((typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0) + ' 题（自产题隔离，不进入学情统计）');
     if (s.report) {
@@ -150,7 +164,7 @@
       lines.push('- 台账周报：尚未导入（运行 study-report.mjs 后，在学情页点「导入周报 JSON」选择 study-report.json）');
     }
     lines.push('', '## 六科', '');
-    s.subjects.forEach(x => lines.push('- ' + x.name + '：在学 ' + (x.pos && x.pos.chapterTitle ? x.pos.chapterTitle + (x.pos.sectionTitle ? ' · ' + x.pos.sectionTitle : '') : '未定位') + '；今日任务 ' + x.taskDone + '/' + x.taskTotal + '；课表 ' + x.planDone + '/' + x.planTotal + '；到期复习 ' + x.due + '；必背记录 ' + x.recite));
+    s.subjects.forEach(x => { var q = ln && (ln.subjects || []).find(y => y.code === x.code), qs = q ? '；看板 ' + q.passed + '/' + q.nodeTotal + ' 节点过关' + (q.current && q.current.title ? '（在学 ' + q.current.title + '）' : '') : ''; lines.push('- ' + x.name + '：在学 ' + (x.pos && x.pos.chapterTitle ? x.pos.chapterTitle + (x.pos.sectionTitle ? ' · ' + x.pos.sectionTitle : '') : '未定位') + '；今日任务 ' + x.taskDone + '/' + x.taskTotal + '；课表 ' + x.planDone + '/' + x.planTotal + '；到期复习 ' + x.due + '；必背记录 ' + x.recite + qs); });
     lines.push('', '## 下一步', '');
     suggestions(s).forEach((x, i) => lines.push((i + 1) + '. [' + x.tag + '] ' + x.title + ' — ' + x.desc));
     lines.push('', '> 数据来自本机浏览器 localStorage；把这段发回对话，可按 study-backfill 补录并生成周报。');
@@ -199,6 +213,14 @@
       ${rows}
     </svg>`;
   }
+  function learningExportPayload(s) {
+    const extra = { generatedAt: new Date().toISOString(), summary: summary(s), snapshot: s };
+    return WB.LearningStore && typeof WB.LearningStore.buildExport === 'function' ? WB.LearningStore.buildExport(extra) : Object.assign({ schema: 'workbench/learning-export/v1', exportedAt: extra.generatedAt, prefs: {}, session: null, blocks: [], events: [], projection: null }, extra);
+  }
+  function learningOfflineHtml(s) {
+    const l = s.ledger || {}, g = s.learning || {}, rows = (g.subjects || []).map(x => `<tr><td>${escHtml(x.name)}</td><td>${x.passed}/${x.nodeTotal}</td><td>${x.seen}</td><td>${x.due}</td><td>${x.errors}</td><td>${escHtml(x.current ? x.current.title + (x.current.label ? ' · ' + x.current.label : '') : '未定位')}</td></tr>`).join('');
+    return `<section data-offline="learning"><h2>学习事件与块</h2><div class="grid four"><div><span>今日学习活动</span><b>${Number(l.activityCount) || 0} 次</b><small>今日客观答对 ${Number(l.objectiveCorrectQuestions) || 0} 题（分栏）</small></div><div><span>本周学习</span><b>${Number(g.studyMinutesWeek) || 0} 分钟</b><small>本周收口 ${Number(g.blocksWeek) || 0} 块 · 证据 ${Number(g.eventsCount) || 0} 条</small></div><div><span>学习事件账本</span><b>${Number(l.eventsCount) || 0} 条</b><small>今日 ${Number(l.eventsToday) || 0} 条</small></div><div><span>学习块记录</span><b>${Number(l.blocksCount) || 0} 块</b><small>今日 ${Number(l.blocksToday) || 0} 块</small></div></div></section><section data-offline="subjects"><h2>六科看板</h2><table><thead><tr><th>学科</th><th>节点过关</th><th>只到见过</th><th>到期复习</th><th>错题</th><th>在学</th></tr></thead><tbody>${rows || '<tr><td colspan="6">暂无学习证据</td></tr>'}</tbody></table></section>`;
+  }
   function offlineReportHtml(s) {
     const sug = suggestions(s).map((x, i) => `<li><b>${escHtml(x.tag)}</b>：${escHtml(x.title)} — ${escHtml(x.desc)}</li>`).join('') || '<li>今天没有到期、没有待办。</li>';
     const rep = s.report;
@@ -214,7 +236,7 @@
     </section>` : '<section><h2>台账周报</h2><p class="meta">尚未导入 study-report.json；本机作答与台账复盘分开口径，空样本不造数。</p></section>';
     const rows = s.subjects.map(x => `<tr><td>${escHtml(x.name)}</td><td>${x.taskDone}/${x.taskTotal}</td><td>${x.planDone}/${x.planTotal}</td><td>${x.due}</td><td>${x.recite}</td></tr>`).join('');
     const quizCount = (typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0;
-    const dataJson = JSON.stringify({ schema: 'workbench/progress-offline-report/v1', generatedAt: new Date().toISOString(), snapshot: s })
+    const dataJson = JSON.stringify(Object.assign({}, learningExportPayload(s), { schema: 'workbench/progress-offline-report/v1' }))
       .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
     return `<!doctype html>
 <html lang="zh-CN">
@@ -250,16 +272,17 @@ footer{font-size:12px;color:#64748b;margin-top:16px}
 <body>
 <main>
 <header>
-  <p class="kicker">高中系统工程 · 学业工作台 · V4 学情</p>
+  <p class="kicker">高中系统工程 · 学业工作台 · 学情报告</p>
   <h1>学情报告</h1>
   <p class="meta">${escHtml(s.today)} · 单文件离线生成，不联网 · 数据仅来自本机</p>
 </header>
+${learningOfflineHtml(s)}
 <section>
   <h2>今日概览</h2>
   <div class="grid four">
     <div><span>今日执行</span><b>${s.totals.taskDone}/${s.totals.taskTotal || 0}</b><small>课表 ${s.totals.planDone}/${s.totals.planTotal}</small></div>
     <div><span>本周速记</span><b>${s.week.notes} 条</b><small>待补录 ${s.totals.pendingNotes} 条</small></div>
-    <div><span>到期复习</span><b>${s.totals.due} 张</b><small>按 1/2/4/7/15 天间隔</small></div>
+    <div><span>到期复习</span><b>${s.totals.due} 张</b><small>按 ${typeof reviewIntervalText === 'function' ? reviewIntervalText() : '1 / 3 / 7 / 21 / 60'} 天间隔</small></div>
     <div><span>真实题库</span><b>${quizCount} 题</b><small>真题 / 导引 / 教材原题</small></div>
   </div>
 </section>
@@ -362,6 +385,7 @@ ${repHtml}
         <div class="pg-imp-acts"><button class="btn small" data-pg="apply-transcript">记为已上并更新进度</button><button class="btn ghost small" data-pg="cancel-import">取消</button></div>
       </div>`;
     }
+    if (r.kind === 'learning') return `<div class="pg-import-result" data-pg-learning-import><div class="pg-imp-head"><span class="tag">识别结果</span><b>学情导出 · 事件 ${r.counts.events} 条 · 块 ${r.counts.blocks} 块</b><small>${esc(pending.name)} · ${esc(fmtBytes(pending.size))}</small></div><p>确认还原将覆盖本机学习事件、学习块、偏好、当前会话与投影，不改任务、课表、周报等其他本机数据。</p><div class="pg-imp-acts"><button class="btn small" data-pg="apply-learning">确认还原</button><button class="btn ghost small" data-pg="cancel-import">取消</button></div></div>`;
     return `<div class="pg-import-result is-error">
       <div class="pg-imp-head"><span class="tag">识别结果</span><b>没认出类型</b><small>${esc(pending.name)} · ${esc(fmtBytes(pending.size))}</small></div>
       <p>${esc((r && r.message) || '未知内容')}</p>
@@ -447,35 +471,6 @@ ${repHtml}
     const esc = ctx.helpers.esc;
     const s = buildSnapshot();
     const bars = s.dayBars.map(d => '<div class="pg-day"><span class="pg-day-n">' + d.count + '</span><i><b style="height:' + Math.round(d.count / s.maxDay * 100) + '%"></b></i><small>' + esc(d.label) + '</small></div>').join('');
-    const subjHtml = s.subjects.map(x => {
-      const need = (x.taskTotal - x.taskDone) + (x.planTotal - x.planDone);
-      const hw = pct(x.taskDone + x.planDone, x.taskTotal + x.planTotal);
-      const isLang = x.code === 'YW' || x.code === 'YY';
-      const badge = s.weakest && s.weakest.code === x.code ? '<em class="pg-badge warn">先收这块</em>' : '';
-      const pos = x.pos || {};
-      const posHtml = `<div class="pg-pos"><span class="kicker">在学</span><b>${esc(pos.chapterTitle || '未定位')}</b>${pos.sectionTitle ? `<small>${esc(pos.sectionTitle)}</small>` : ''}</div>`;
-      return `<article class="card pg-sub" data-subject="${x.code}">
-        <div class="pg-sub-head"><div><span class="kicker">${esc(x.name)}</span><h2>${need ? need + '<small> 项待收</small>' : (x.taskTotal + x.planTotal ? '已收口' : '未排')}</h2></div>${badge}</div>
-        ${posHtml}
-        <div class="pg-meter" aria-hidden="true"><i style="width:${hw}%"></i></div>
-        <div class="pg-facts">
-          <span><b>${x.taskDone}/${x.taskTotal}</b>今日任务</span><span><b>${x.planDone}/${x.planTotal}</b>今日课表</span>
-          <span><b>${x.due}</b>到期复习</span>${isLang ? `<span><b>${x.recite}</b>必背记录</span>` : ''}
-        </div>
-        <div class="pg-sub-foot">
-          <button class="btn small" data-action="open-subject" data-subject="${x.code}">${isLang ? '必背与模板' : '看学科'}</button>
-          ${isLang
-            ? `<button class="btn ghost small" data-action="open-recite" data-code="${x.code}">必背</button>`
-            : `<button class="btn ghost small" data-action="open-kn-sec" data-code="${x.code}" data-ci="${pos.ci == null ? 0 : pos.ci}" data-si="${pos.si == null ? 0 : pos.si}">继续这一节</button>`}
-        </div>
-        <div class="pg-taskbar"><i style="width:${hw}%"></i></div>
-      </article>`;
-    }).join('');
-    const sug = suggestions(s);
-    const sugHtml = sug.length ? sug.map(x => `<div class="pg-sug">
-        <div><span class="tag">${esc(x.tag)}</span><b>${esc(x.title)}</b><small>${esc(x.desc)}</small></div>
-        ${x.local ? `<button class="btn small" data-pg="${x.local}">${esc(x.btn)}</button>` : `<button class="btn small" data-action="${x.action}" ${x.attrs || ''}>${esc(x.btn)}</button>`}
-      </div>`).join('') : '<div class="pg-empty">今天没有到期、没有待办——去总览排一节课，或打开解行相应回看一张卡。</div>';
     const dueText = s.totals.due ? s.totals.due + ' 张' : '无';
     const rep = s.report;
     const weeklyHtml = `<div class="card pg-panel pg-weekly">
@@ -527,52 +522,51 @@ ${repHtml}
       <div class="pg-report-foot"><span data-ex>导入只写入本机浏览器键 sz-assets-study-report-v1，不改台账文件</span><button class="btn small" data-pg="import">导入周报 JSON</button></div>
     </div>`;
     return `<div class="pg-archive">
-      <div class="page-head pg-head">
-        <div><div class="kicker">学习驾驶舱 · ${esc(s.today)}</div><h1>学情</h1><div class="sub" data-ex>把上传的课表、课堂转写、今日任务、复习、必背与速记合成一张可行动的图；数据只在本机。</div></div>
+      <div class="pg-status-head">
+        <div><div class="kicker">计划与档案 · ${esc(s.today)}</div><h1>周报与档案</h1><p>先看这一刻的执行与本周节奏；课表、课堂、上传识别和明细收在下面，需要时再展开。</p><p class="pg-counts" data-pg-counts>全库 ${(window.COUNT||{}).cardsTotal} 张知识卡（板块内 ${(window.COUNT||{}).cards}）· 题库 ${(window.COUNT||{}).quiz} 道 · ${(window.COUNT||{}).boards} 板块</p></div>
         <div class="actions">
           <button class="btn ghost small" data-pg="html">导出离线报告</button>
-          <button class="btn ghost small" data-pg="import">导入周报 JSON</button>
           <button class="btn ghost small" data-pg="copy">复制摘要</button>
           <button class="btn ghost small" data-pg="export">导出 JSON</button>
+          <button class="btn ghost small" data-pg="pick-any">导入学情 JSON</button>
           <button class="btn ghost small" data-nav="today">回今天</button>
         </div>
       </div>
+      ${pendingImport && pendingImport.learning ? '<div class="card pg-import">' + importResultHtml(pendingImport, esc) + '</div>' : ''}
       <div class="pg-hero">
         <div class="pg-metric card"><span class="kicker">今日执行</span><b>${s.totals.taskDone}<small>/${s.totals.taskTotal || 0}</small></b><span class="pg-meta">任务完成${s.totals.planTotal ? ' · 课表 ' + s.totals.planDone + '/' + s.totals.planTotal : ' · 课表未排'}</span></div>
         <div class="pg-metric card"><span class="kicker">本周速记</span><b>${s.week.notes}<small> 条</small></b><span class="pg-meta">待补录 ${s.totals.pendingNotes} 条</span></div>
         <div class="pg-metric card"><span class="kicker">到期复习</span><b>${esc(dueText)}</b><span class="pg-meta">按 ${typeof reviewIntervalText === 'function' ? reviewIntervalText() : '1 / 3 / 7 / 21 / 60'} 天间隔</span></div>
         <div class="pg-metric card"><span class="kicker">真实题库</span><b>${(typeof DATA !== 'undefined' && DATA.quiz && DATA.quiz.count) || 0}<small> 题</small></b><span class="pg-meta">真题 / 导引 / 教材原题 · 按需加载</span></div>
       </div>
-      ${importPanelHtml(esc)}
-      ${weekTableHtml()}
       <div class="pg-grid">
-        <div class="card pg-panel">
-          <div class="section-title"><h2>下一步先做哪件</h2><p data-ex>按今日任务、到期复习、学科待办与未补录速记排优先级</p></div>
-          <div class="pg-sugs">${sugHtml}</div>
-        </div>
         <div class="card pg-panel">
           <div class="section-title"><h2>近 7 日速记节奏</h2><p data-ex>每天记了几条，一眼看出断没断</p></div>
           <div class="pg-week">${bars}</div>
           <p class="footnote" data-ex>本周新增 ${s.week.notes} 条；卡点随手记，比事后回想省力。</p>
         </div>
+        ${weeklyHtml}
       </div>
-      ${weeklyHtml}
       ${reportHtml}
-      ${classesHtml}
-      <div class="section-title pg-sec-title"><h2>六科看板</h2><p data-ex>在学章节、今日任务、课表进度、到期复习与必背记录；点「看学科」或「继续这一节」直接到位</p></div>
-      <div class="pg-subs">${subjHtml}</div>
-      <div class="card pg-foot">
-        <div class="section-title"><h2>学情怎么用</h2><p data-ex>数据闭环：传 → 看 → 做 → 记 → 回看</p></div>
-        <div class="pg-steps" data-ex>
-          <div><i>1</i><b>传资料</b><span>课表拖进来变成每周课表并排今天；课堂转写确认后记为已上课堂并更新在学章节。</span></div>
-          <div><i>2</i><b>看今日</b><span>六科里待收项最多的，先收一项再开新内容；点继续这一节直接到在学小节。</span></div>
-          <div><i>3</i><b>留回执</b><span>卡点立刻记学习速记；点「复制摘要」发回对话，按 study-backfill 补录并出周报。</span></div>
-        </div>
-      </div>
+      <details class="pg-arc-fold"><summary>上传识别：课表 / 课堂转写 / 周报</summary>${importPanelHtml(esc)}</details>
+      <details class="pg-arc-fold"><summary>每周课表与打卡${(function(){ var p = WB.learningState && WB.learningState.getWeekPlan ? WB.learningState.getWeekPlan() : {}; var n = 0; Object.keys(p).forEach(function (k) { n += (p[k] || []).length; }); return n ? '（' + n + ' 节）' : ''; })()}</summary>${weekTableHtml() || '<div class="pg-empty">还没有每周课表。展开「上传识别」导入课表即可。</div>'}</details>
+      <details class="pg-arc-fold"><summary>刚上过的课（${classes.length} 条）</summary>${classesHtml}</details>
     </div>`;
   }
+  function ledgerStripHtml(l) {
+    l = l || {};
+    const ev = Number(l.eventsCount) || 0, blk = Number(l.blocksCount) || 0;
+    const act = Number(l.activityCount) || 0, obj = Number(l.objectiveCorrectQuestions) || 0;
+    return '<div class="pg-hero pg-ledger" data-pg-ledger data-events-count="' + ev + '" data-blocks-count="' + blk + '" data-activity-count="' + act + '" data-objective-count="' + obj + '">' +
+      '<div class="pg-metric card" data-ledger="sz-learn-events-v1"><span class="kicker">学习事件账本</span><b>' + ev + '<small> 条</small></b><span class="pg-meta">sz-learn-events-v1 · 今日 ' + (Number(l.eventsToday) || 0) + ' 条</span></div>' +
+      '<div class="pg-metric card" data-ledger="sz-learn-blocks-v1"><span class="kicker">学习块记录</span><b>' + blk + '<small> 块</small></b><span class="pg-meta">sz-learn-blocks-v1 · 今日 ' + (Number(l.blocksToday) || 0) + ' 块</span></div>' +
+      '<div class="pg-metric card" data-ledger="activity"><span class="kicker">今日学习活动</span><b>' + act + '<small> 次</small></b><span class="pg-meta">学习活动 ' + act + ' 次 · 客观答对 ' + obj + ' 题（分栏，不合并为掌握率）</span></div>' +
+      '<div class="pg-metric card" data-ledger="objective"><span class="kicker">今日客观答对</span><b>' + obj + '<small> 题</small></b><span class="pg-meta">去重题号 · 自评不计掌握</span></div>' +
+    '</div>';
+  }
   function render(ctx) {
-    if (!WB.progressStatus || !WB.LS) return renderArchive(ctx);
+    const strip = ledgerStripHtml(buildSnapshot().ledger);
+    if (!WB.progressStatus || !WB.LS) return strip + renderArchive(ctx);
     var prefs = WB.LS.store().readPrefs();
     var tab = prefs.progressTab === 'archive' ? 'archive' : 'status';
     var status = WB.progressStatus.render(ctx);
@@ -583,18 +577,20 @@ ${repHtml}
       '<button type="button" role="tab" aria-selected="' + (tab === 'archive') + '" class="pg-tab' + (tab === 'archive' ? ' on' : '') + '" data-action="progress-tab" data-tab="archive">计划与档案</button>' +
       '<span class="pg-tab-note">状态＝先看会了什么、欠什么、先做哪件；档案＝周报、导入导出、课表与课堂记录</span></div>' +
       (WB.StageConsole && typeof WB.StageConsole.render === 'function' ? WB.StageConsole.render() : '') +
+      strip +
       '<div data-pg-panel="status"' + (tab === 'status' ? '' : ' hidden') + '>' + status + '</div>' +
       '<div data-pg-panel="archive"' + (tab === 'archive' ? '' : ' hidden') + '>' + archive + '</div>' +
       '</section>';
   }
   function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
-    return Promise.resolve(fallbackCopy(text));
+    if (fallbackCopy(text)) return Promise.resolve(true);
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true, () => false);
+    return Promise.resolve(false);
   }
   function fallbackCopy(text) {
     try {
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); const ok = document.execCommand('copy'); ta.remove(); return ok;
     } catch (e) { return false; }
   }
   function pickReportFile(root, ctx) {
@@ -636,6 +632,7 @@ ${repHtml}
     input.click();
   }
   async function handleImportFile(root, ctx, file) {
+    if (file && /\.json$/i.test(file.name || '') && typeof file.text === 'function') { try { const obj = JSON.parse(await file.text()); if (obj && ['workbench/learning-export/v1', 'workbench-progress/v2'].includes(obj.schema)) { const chk = WB.LearningStore && WB.LearningStore.inspectExport ? WB.LearningStore.inspectExport(obj) : { ok: false, error: '学习数据模块未加载' }; pendingImport = chk.ok ? { name: file.name, size: file.size || 0, learning: true, raw: obj, result: { kind: 'learning', counts: chk.counts } } : { name: file.name, size: file.size || 0, learning: true, error: chk.error }; if (root.isConnected) root.innerHTML = render(ctx); return; } } catch (e) {} }
     importBusy = true; importBusyName = file && file.name ? file.name : '文件'; pendingImport = null;
     if (root.isConnected) root.innerHTML = render(ctx);
     try {
@@ -653,6 +650,10 @@ ${repHtml}
     if (!pendingImport || !pendingImport.result) return;
     const r = pendingImport.result;
     const LS = WB.learningState;
+    if (act === 'apply-learning') {
+      try { const res = WB.LearningStore.importAll(pendingImport.raw); pendingImport = null; if (root.isConnected) root.innerHTML = render(ctx); if (typeof toast === 'function') toast('已还原学习事件 ' + res.events + ' 条、学习块 ' + res.blocks + ' 块'); } catch (err) { if (typeof toast === 'function') toast('还原失败：' + err.message); }
+      return;
+    }
     if (act === 'apply-report') {
       const report = normReport(r.report);
       if (!report) { if (typeof toast === 'function') toast('这是离线学情报告或旧格式，不是学习周报 JSON（需要 schema=workbench/study-report/v1）'); return; }
@@ -721,7 +722,7 @@ ${repHtml}
       } else if (act === 'cancel-import') {
         pendingImport = null;
         if (root.isConnected) root.innerHTML = render(ctx);
-      } else if (act === 'apply-report' || act === 'apply-schedule' || act === 'apply-transcript') {
+      } else if (act === 'apply-report' || act === 'apply-schedule' || act === 'apply-transcript' || act === 'apply-learning') {
         applyPendingImport(root, ctx, act);
       } else if (act === 'import') {
         pickReportFile(root, ctx);
@@ -739,7 +740,7 @@ ${repHtml}
       } else if (act === 'export') {
         try {
           const s = buildSnapshot();
-          const blob = new Blob([JSON.stringify({ schema: 'workbench-progress/v2', generatedAt: new Date().toISOString(), summary: summary(s), snapshot: s }, null, 2)], { type: 'application/json' });
+          const blob = new Blob([JSON.stringify(learningExportPayload(s), null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob); const a = document.createElement('a');
           a.href = url; a.download = '学情-' + s.today + '.json'; document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -794,6 +795,6 @@ ${repHtml}
     delete root.dataset.wbModule;
     delete root.dataset.wbSlot;
   }
-  WB.progressView = { summary: summary, snapshot: buildSnapshot };
+  WB.progressView = { summary: summary, snapshot: buildSnapshot, exportData: () => learningExportPayload(buildSnapshot()), offlineReportHtml: () => offlineReportHtml(buildSnapshot()), learningSummary: () => WB.LearningStore && WB.LearningStore.studySummary ? WB.LearningStore.studySummary() : null };
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});

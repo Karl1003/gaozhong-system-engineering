@@ -27,7 +27,7 @@
 
   function briefHtml(c, e) {
   const b = (window.WB_CARD_BRIEF || {})[c.id];
-  if (!b) return '';
+  if (!b) return '<p class="footnote wb-brief-pending">这张卡暂无三行话摘要（摘要待补），直接看下方原卡正文。</p>';
   const figIds = Array.isArray(b.figure) ? b.figure : (b.figure ? [b.figure] : []);
   const figHtml = figIds.map((id) => (typeof figureBlock === 'function' ? figureBlock(id, c.title) : '')).join('');
   const figs = figHtml ? `<details class="wb-brief-figs"><summary>配图 · ${figIds.length} 张（按需展开）</summary>${figHtml}</details>` : '';
@@ -61,7 +61,7 @@ function render(ctx) {
     const c = d.card;
     const e = ctx.helpers.esc;
     if (!c) {
-      return `<section class="page"><div class="page-head"><div><div class="kicker">知识库 · 卡片</div><h1>卡片未找到</h1><div class="sub">这个地址没有对应的卡片。</div></div><div class="actions"><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div></div></section>`;
+      return `<section class="page"><div class="page-head"><div><div class="kicker">解行相应 · 卡片</div><h1>卡片未找到</h1><div class="sub">这个地址没有对应的卡片。</div></div><div class="actions"><button class="btn ghost small" data-nav="knowledge">← 解行相应</button></div></div></section>`;
     }
     const b = d.board;
     const ownTools = Array.isArray(c.tools) && c.tools.length ? c.tools : null;
@@ -83,7 +83,7 @@ function render(ctx) {
       <span class="own-leaf">知识卡</span>
     </nav>
     <div class="page-head">
-      <div><div class="kicker">知识库 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub" data-ex>${e(c.board)} · 知识卡</div></div>
+      <div><div class="kicker">解行相应 · ${e(c.subject)} · 卡片</div><h1>${e(c.title)}</h1><div class="sub" data-ex>${e(c.board)} · 知识卡</div></div>
       <div class="actions"><span class="pill blue">${e(c.subject)}</span><span class="pill teal">${e(c.board)}</span>${bkPill}<button class="btn small" data-action="export-card" data-id="${e(c.id)}">⤓ 导出</button>${d.subjectCode ? `<a class="btn ghost small" href="#subject/${e(d.subjectCode)}/exam">考试栏</a>` : ''}${b ? `<button class="btn ghost small" data-action="open-board-page" data-id="${e(b.id)}">进入板块</button>` : ''}${shadowUrl ? `<button class="btn ghost small" data-action="open-url" data-url="${e(shadowUrl)}">查看原文</button>` : ''}<button class="btn ghost small" data-action="open-card" data-board="${e(c.bid)}" data-card="${e(c.id)}">抽屉查看</button></div>
     </div>
     <div class="review-mark">
@@ -92,6 +92,7 @@ function render(ctx) {
       <button class="btn small" data-action="review-remember" data-id="${e(c.id)}">记住了</button>
       <button class="btn ghost small" data-action="review-forget" data-id="${e(c.id)}">没记住</button>
       <button class="btn ghost small" data-action="card-to-note" data-id="${e(c.id)}">记到速记</button>
+      <button class="btn ghost small" data-action="card-add-task" data-id="${e(c.id)}">排进今日</button>
       ${q ? `<button class="btn ghost small" data-action="review-skip" data-id="${e(c.id)}">跳过</button>` : ''}
       <button class="btn ghost small" data-action="review-again" data-id="${e(c.id)}">再测一次</button>
       <span class="state">${e(d.reviewStatus || '')}</span>

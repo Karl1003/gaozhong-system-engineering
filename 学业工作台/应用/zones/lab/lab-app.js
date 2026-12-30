@@ -1,1101 +1,11 @@
 (function(){
   'use strict';
-  (function(){
-    'use strict';
-    var $=function(s,r){return (r||document).querySelector(s)};
-    var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-    function downloadCsv(name, lines){
-      var blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
-      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
-    }
-    function setFlow(id, active, doneCount){
-      $$('#'+id+' .flow-step').forEach(function(el,i){
-        el.classList.toggle('done', i<doneCount);
-        el.classList.toggle('on', i===active);
-      });
-    }
-  
-    function fitCanvas(cv){
-      var r=cv.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
-      cv.width=Math.max(1,Math.round(r.width*dpr)); cv.height=Math.max(1,Math.round(r.height*dpr));
-      var ctx=cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
-      return {w:r.width,h:r.height};
-    }
-    function visualHref(v){
-      if(!v) return '';
-      if(v.type==='model') return '模型演示.html#'+v.key;
-      if(['microscope','plasmolysis','respiration','pigments'].indexOf(v.key)>=0) return '生物演示.html#'+v.key;
-      if(['bench','co2','prep','titration','balance','limit'].indexOf(v.key)>=0) return '化学演示.html#'+v.key;
-      return '物理演示.html#'+v.key;
-    }
-    window.LabTools={$,$$,downloadCsv,fitCanvas,setFlow,visualHref:visualHref};
-    var Store=window.LabV2.store;
-    var LabNotebook=(function(){
-      function read(){ return Store.getList('notebook'); }
-      function write(a){ Store.setList('notebook',a); }
-      function render(){
-        var n=read();
-        if($('#nbCount')) $('#nbCount').textContent=String(n.length);
-        if($('#nbList')) $('#nbList').innerHTML=n.length?n.map(function(r){
-          return '<tr><td>'+r.time+'</td><td>'+r.lab+'</td><td>'+r.experiment+'</td><td>'+r.summary+'</td></tr>';
-        }).join(''):'<tr><td colspan="4" class="note">还没有保存的实验记录</td></tr>';
-      }
-      function add(entry){
-        var a=read();
-        a.unshift({time:new Date().toLocaleString('zh-CN'),lab:entry.lab||'',experiment:entry.experiment||'',summary:entry.summary||''});
-        if(a.length>100) a.length=100;
-        write(a); render(); return a.length;
-      }
-      function clear(){ write([]); render(); }
-      function exportCsv(){
-        var a=read(); if(!a.length) return false;
-        var lines=['时间,模块,实验,记录摘要'];
-        a.forEach(function(r){ lines.push([r.time,r.lab,r.experiment,r.summary].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')); });
-        downloadCsv('实验记录本.csv', lines); return true;
-      }
-      function init(){
-        if($('#nbToggle')) $('#nbToggle').addEventListener('click',function(){ $('#nbDrawer').classList.toggle('open'); render(); });
-        if($('#nbClose')) $('#nbClose').addEventListener('click',function(){ $('#nbDrawer').classList.remove('open'); });
-        if($('#nbClear')) $('#nbClear').addEventListener('click',function(){ clear(); });
-        if($('#nbExport')) $('#nbExport').addEventListener('click',function(){ exportCsv(); });
-        render();
-      }
-      return {add:add,clear:clear,exportCsv:exportCsv,list:read,render:render,init:init};
-    })();
-    window.LabNotebook=LabNotebook;
-    var LabBase=(function(){
-      var embedded=/[?&]embed=1\b/.test(location.search)||window.parent!==window;
-      var names={coldlight:'轨道控制',soviet:'苏维埃波'};
-      function normalize(v){ return v==='soviet'?'soviet':'coldlight'; }
-      function get(){ return normalize(document.documentElement.getAttribute('data-base')); }
-      function label(b){ return embedded?'基底 · 跟随工作台':'基底 · '+names[b]; }
-      function apply(v){
-        var b=normalize(v);
-        document.documentElement.setAttribute('data-base',b);
-        if(!embedded){ try{ Store.setText('base',b); }catch(e){} }
-        var btn=document.getElementById('labBaseBtn');
-        if(btn){
-          btn.textContent=label(b);
-          btn.disabled=embedded;
-          btn.setAttribute('aria-label',embedded?'基底由工作台统一控制，当前：'+names[b]:'切换设计基底，当前：'+names[b]);
-          btn.title=embedded?'嵌入工作台时基底由外壳统一控制':'切换设计基底：轨道控制 / 苏维埃波';
-          btn.setAttribute('aria-pressed',b==='soviet'?'true':'false');
-        }
-        try{ window.dispatchEvent(new CustomEvent('lab-base-change',{detail:{base:b}})); }catch(e){}
-      }
-      function init(){
-        var topIn=document.querySelector('.top-in');
-        if(topIn && !document.getElementById('labBaseBtn')){
-          var btn=document.createElement('button');
-          btn.type='button'; btn.id='labBaseBtn'; btn.className='btn small lab-base-btn';
-          btn.addEventListener('click',function(){ if(embedded) return; apply(get()==='soviet'?'coldlight':'soviet'); });
-          var ref=document.getElementById('paletteBtn')||document.getElementById('nbToggle');
-          if(ref && ref.parentNode) ref.parentNode.insertBefore(btn,ref); else topIn.appendChild(btn);
-        }
-        apply(get());
-      }
-      return {get:get,set:apply,init:init,names:names,embedded:embedded};
-    })();
-    window.LabBase=LabBase;
-    var LabPalette=(function(){
-      var MAX=40;
-      var byId={}, items=[], shown=[], extra=[], active=-1, open=false, prevFocus=null, prevOverflow='', built=false;
-      var root,input,list,countEl,trigger;
-      function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-      function pageFile(){ var f=location.pathname.split('/').pop()||''; try{ return decodeURIComponent(f); }catch(e){ return f; } }
-      function go(href){ location.href=href; }
-      function setHashSilent(h){ try{ history.replaceState(null,'',h||(location.pathname+location.search)); }catch(e){} }
-      function readRecent(){ var a=Store.getList('recent'); return Array.isArray(a)?a:[]; }
-      function remember(id){ try{ var a=readRecent().filter(function(x){ return x!==id; }); a.unshift(id); Store.setList('recent',a.slice(0,5)); }catch(e){} }
-      function isModelPage(){ return pageFile()==='模型演示.html'; }
-      function openModule(mode){
-        if(isModelPage() && window.ModelLab && window.ModelLab.setMode){
-          setHashSilent(mode==='view'?'':'#'+mode);
-          window.ModelLab.setMode(mode);
-          window.scrollTo(0,0);
-          return;
-        }
-        go('模型演示.html'+(mode==='view'?'':'#'+mode));
-      }
-      function openExperiment(id){
-        if(pageFile()==='实验目录.html' && window.ExpCatalog){
-          try{ history.replaceState(null,'','#exp-'+encodeURIComponent(id)); }catch(e){}
-          window.ExpCatalog.open(id);
-          return;
-        }
-        go('实验目录.html#exp-'+encodeURIComponent(id));
-      }
-      function buildItems(){
-        items=[]; byId={};
-        function add(it){ items.push(it); byId[it.id]=it; }
-        var pages=[
-          ['演示总台.html','演示总台','总台 · 物理 / 化学 / 生物 / 数学 / 模型 / 实验目录入口','总台 首页 导航 入口 home'],
-          ['分步演示.html','分步演示','100 个高中实验全量分步演示播放器 · 现象 / 原理 / 考点同步','分步演示 播放器 全量 动画 100 实验'],
-          ['物理演示.html','物理演示','斜面小车 · 弹簧形变 · 平抛运动 · 电路欧姆定律 · 题图转模拟','物理 斜面 弹簧 平抛 电路 欧姆定律 题图转模拟 受力分析 力学 题图 动作口令 滑轮 抛体'],
-          ['化学演示.html','化学演示','溶液混合演示 · 配制溶液 · 中和滴定 · 制取 CO₂ · 配平天平 · 限量反应','化学 溶液 配制 滴定 二氧化碳 配平 限量'],
-          ['生物演示.html','生物演示','高倍显微镜 · 质壁分离与复原 · 细胞呼吸 · 色素提取与分离','生物 显微镜 质壁分离 复原 呼吸 色素 层析'],
-          ['数学演示.html','数学演示','函数图像与变换 · 单位圆与三角函数 · 平面向量与数量积 · 椭圆定义与离心率 · 数列与求和 · 导数与单调性 · 二项分布与概率 · 立体几何与 2.5D 投影 · 频率分布直方图与数字特征 · 双曲线与渐近线 · 抛物线与焦点准线 · 正态分布与 3σ 原则 · 线性回归与最小二乘 · 独立性检验与 2×2 列联表 · 解三角形与正余弦定理 · 计数原理与二项式定理 · 排列与组合 · 超几何分布与不放回抽样 · 条件概率与事件独立性 · 全概率公式与贝叶斯公式 · 指数函数与对数函数 · 复数与复平面 · 函数零点与二分法 · 基本不等式与均值链','数学 函数 三角 单位圆 向量 数量积 椭圆 离心率 数列 等差 等比 求和 导数 切线 单调性 极值 概率 二项分布 期望 方差 立体几何 正方体 线面角 投影 2.5D 统计 直方图 频率 组距 均值 中位数 标准差 百分位数 双曲线 渐近线 焦点 焦半径 抛物线 准线 通径 焦准距 正态分布 正态曲线 3σ 对称 标准正态 线性回归 最小二乘 散点图 回归直线 残差 相关系数 决定系数 R² 独立性检验 列联表 卡方 临界值 期望频数 显著性 解三角形 正弦定理 余弦定理 外接圆半径 面积 二项式定理 二项式系数 杨辉三角 通项 组合数 展开式 排列 组合 排列组合 排列数 组合数 阶乘 全排列 超几何分布 不放回抽样 分布列 期望 方差 最可能值 摸球 次品 总体 样本 条件概率 事件独立性 独立性 全概率 全概率公式 贝叶斯 贝叶斯公式 先验 后验 假阳性 真阳性 假阴性 真阴性 灵敏度 似然比 筛查 患病率 指数函数 对数函数 反函数 底数 定点 换底公式 单调性 定义域 复数 复平面 实部 虚部 共轭 共轭复数 模 辐角 虚数单位 旋转 伸缩 复数乘法 复数除法 复数的模 函数零点 零点 二分法 零点存在性定理 区间 精确度 近似解 基本不等式 均值不等式 算术平均 几何平均 调和平均 平方平均 均值链 取等条件 和定积最大 积定和最小 对勾函数'],
-          ['模型演示.html','模型演示','分子、晶体、生物结构与 2.5D 电场 · 拼分子 · 反应组合 · 元素周期表','模型 分子 晶体 电场 周期表 拼分子 反应'],
-          ['实验目录.html','实验目录','100 个高中教材实验卡 · 器材药品库 · 考点与易错','实验目录 实验卡 器材 药品 库']
-        ];
-        pages.forEach(function(p){
-          add({ id:'page:'+p[0], cat:'page', catLabel:'页面', badge:'页', title:p[1], sub:p[2], exact:[p[0].toLowerCase(),p[1].toLowerCase()], hay:[p[1],p[2],p[3],p[0]].join(' '), run:function(){
-            if(pageFile()===p[0]){ close(); window.scrollTo({top:0,behavior:'smooth'}); return; }
-            go(p[0]);
-          }});
-        });
-        var mods=[
-          ['view','看模型','化学 / 物理 / 生物模型','化学 / 物理 / 生物模型 · 结构与电场 · 联动元素周期表','模'],
-          ['build','拼分子工坊','价键拼装与自检','目标分子 · 原子托盘 · 价键自检 · 联动三维模型','拼'],
-          ['reaction','反应组合','断键成键与电荷转移','高中高频反应 · 断键成键 · 电子转移 · 能量曲线','反'],
-          ['periodic','元素周期表','全表元素与 Bohr 结构','Bohr 原子结构 · 电子排布 · 常见化合物与反应','周']
-        ];
-        mods.forEach(function(m){
-          add({ id:'module:'+m[0], cat:'module', catLabel:'模型演示', badge:m[4], title:m[1], sub:m[2]+' · '+m[3], exact:[m[0].toLowerCase(),m[1].toLowerCase()], hay:[m[1],m[2],m[3],'模型演示','模型',m[0]].join(' '), run:function(){ openModule(m[0]); }});
-        });
-        if(window.ModelCatalog && window.ModelCatalog.length){
-          var gLabel={chem:'化学模型',phys:'物理模型',bio:'生物模型'};
-          window.ModelCatalog.forEach(function(m){
-            var g=gLabel[m.group]||'模型', b=m.group==='phys'?'物':(m.group==='bio'?'生':'化');
-            add({ id:'model:'+m.key, cat:'model', catLabel:'模型', badge:b, title:m.name, sub:g+' · '+(m.kind||'')+(m.formula?' · '+m.formula:''), exact:[m.key.toLowerCase(),(m.formula||'').toLowerCase()].concat((m.aliases||[]).map(function(x){ return String(x).toLowerCase(); })).concat([(m.en||'').toLowerCase()]), hay:[m.name,m.en,m.key,m.kind,g,m.formula,(m.aliases||[]).join(' ')].join(' '), run:function(){
-              setHashSilent('#'+m.key);
-              if(window.ModelLab && window.ModelLab.openModel) window.ModelLab.openModel(m.key);
-              else if(window.ModelSelect) window.ModelSelect(m.key);
-              window.scrollTo({top:0,behavior:'smooth'});
-            }});
-          });
-        }
-        if(window.REACTION_DATA && window.REACTION_DATA.length){
-          window.REACTION_DATA.forEach(function(r){
-            add({ id:'rx:'+r.key, cat:'reaction', catLabel:'反应组合', badge:'反', title:r.title, sub:(r.equation||'')+(r.type?' · '+r.type:''), exact:[r.key.toLowerCase(),(r.title||'').toLowerCase()], hay:[r.title,r.equation,r.type,r.typeEn,r.essence,r.graph,r.key].join(' '), run:function(){
-              if(isModelPage() && window.ModelLab && window.ModelLab.openReaction){
-                setHashSilent('#reaction-'+encodeURIComponent(r.key));
-                window.ModelLab.openReaction(r.key);
-                return;
-              }
-              go('模型演示.html#reaction-'+encodeURIComponent(r.key));
-            }});
-          });
-        }
-        if(window.PERIODIC_TABLE && window.PERIODIC_TABLE.elements && window.PERIODIC_TABLE.elements.length){
-          var cats={};
-          (window.PERIODIC_TABLE.categories||[]).forEach(function(c){ cats[c.id]=c.label; });
-          window.PERIODIC_TABLE.elements.forEach(function(e){
-            add({ id:'el:'+e.s, cat:'element', catLabel:'元素', badge:e.s, title:e.n+' '+e.s, sub:'原子序数 '+e.z+' · '+(e.gl||'')+' · '+(cats[e.c]||e.c||''), exact:[e.s.toLowerCase(),e.n,String(e.z)], hay:[e.n,e.s,e.z,e.gl,cats[e.c]||'','元素 周期表 化学'].join(' '), run:function(){
-              if(isModelPage() && window.ModelPeriodic && window.ModelPeriodic.open){
-                window.ModelPeriodic.open(e.s);
-                return;
-              }
-              go('模型演示.html#periodic-'+e.s);
-            }});
-          });
-        }
-        if(window.LAB_CATALOG && window.LAB_CATALOG.labs && window.LAB_CATALOG.labs.length){
-          var subj={WL:'物理',HX:'化学',SW:'生物'};
-          window.LAB_CATALOG.labs.forEach(function(l){
-            var sj=subj[l.s]||'实验';
-            add({ id:'exp:'+l.id, cat:'experiment', catLabel:'实验卡', badge:sj.charAt(0), title:l.title, sub:sj+' · '+l.id+' · '+(l.type||''), exact:[l.id.toLowerCase(),(l.title||'').toLowerCase()], hay:[l.title,l.id,l.book,l.ch,l.type,l.rtype||'',l.see||'',l.why||'',l.essence||'',(l.purpose||[]).join(' '),(l.points||[]).join(' '),(l.traps||[]).join(' '),(l.equip||[]).join(' '),(l.materials||[]).join(' '),'实验卡 实验目录'].join(' '), run:function(){ openExperiment(l.id); }});
-          });
-        }
-        extra.forEach(function(it){ if(it&&it.id&&!byId[it.id]){ items.push(it); byId[it.id]=it; } });
-        built=true;
-      }
-      function register(list){
-        (list||[]).forEach(function(it){
-          if(!it||!it.id) return;
-          if(built){ if(!byId[it.id]){ items.push(it); byId[it.id]=it; } }
-          else extra.push(it);
-        });
-      }
-      function scoreItem(it,q,tokens){
-        var hay=(it.hay||it.title||'').toLowerCase(), title=(it.title||'').toLowerCase();
-        for(var i=0;i<tokens.length;i++) if(hay.indexOf(tokens[i])<0) return -1;
-        var s=10;
-        if(title===q) s+=100;
-        else if(title.indexOf(q)===0) s+=70;
-        else if(title.indexOf(q)>=0) s+=50;
-        else if(hay.indexOf(q)===0) s+=20;
-        tokens.forEach(function(t){ if(title.indexOf(t)>=0) s+=10; });
-        return s;
-      }
-      function computeShown(){
-        var q=(input.value||'').trim().toLowerCase();
-        if(!q){
-          var rec=[], seen={};
-          readRecent().forEach(function(id){ var it=byId[id]; if(it && !seen[id]){ seen[id]=1; rec.push({ id:it.id, cat:'recent', catLabel:'最近', badge:it.badge, title:it.title, sub:it.sub, hay:it.hay, run:it.run }); } });
-          var base=items.filter(function(it){ return it.cat==='page'||it.cat==='module'; });
-          return { list:rec.concat(base), total:rec.length+base.length, q:'' };
-        }
-        var tokens=q.split(/\s+/).filter(Boolean), scored=[];
-        items.forEach(function(it){
-          var s=scoreItem(it,q,tokens);
-          if(s>=0 && it.exact && it.exact.indexOf(q)>=0) s+=90;
-          if(s>=0) scored.push({ it:it, s:s });
-        });
-        scored.sort(function(a,b){ return b.s-a.s; });
-        return { list:scored.map(function(x){ return x.it; }), total:scored.length, q:q };
-      }
-      function setActive(i,scroll){
-        if(!shown.length){ active=-1; input.removeAttribute('aria-activedescendant'); return; }
-        active=(i+shown.length)%shown.length;
-        Array.prototype.forEach.call(list.children,function(el,j){
-          var on=j===active;
-          el.classList.toggle('on',on);
-          el.setAttribute('aria-selected',on?'true':'false');
-          if(on){ input.setAttribute('aria-activedescendant',el.id); if(scroll && el.scrollIntoView) el.scrollIntoView({block:'nearest'}); }
-        });
-      }
-      function render(){
-        var r=computeShown();
-        shown=r.list.slice(0,MAX); active=shown.length?0:-1;
-        if(!shown.length){
-          list.innerHTML='<div class="palette-empty">没有匹配项。试试「二氧化碳」「电解水」「量筒」「Fe」或页面名称。</div>';
-          input.removeAttribute('aria-activedescendant');
-          countEl.textContent='0 项';
-          return;
-        }
-        list.innerHTML=shown.map(function(it,i){
-          return '<div class="palette-item'+(i===0?' on':'')+'" id="paletteItem'+i+'" role="option" aria-selected="'+(i===0?'true':'false')+'" data-idx="'+i+'">'+
-            '<span class="palette-badge pb-'+it.cat+'">'+esc(it.badge)+'</span>'+
-            '<span class="palette-main"><b>'+esc(it.title)+'</b><small>'+esc(it.sub||'')+'</small></span>'+
-            '<span class="palette-cat">'+esc(it.catLabel||'')+'</span>'+
-          '</div>';
-        }).join('');
-        if(active>=0) input.setAttribute('aria-activedescendant','paletteItem0');
-        countEl.textContent=r.total>shown.length?('匹配 '+r.total+' 项 · 显示前 '+shown.length+' 项'):(r.q?'匹配 '+r.total+' 项':(r.total+' 项快捷入口'));
-      }
-      function execute(it){
-        if(!it) return;
-        remember(it.id);
-        close();
-        if(it.run) it.run();
-      }
-      function openPalette(){
-        if(open) return;
-        if(!built) buildItems();
-        open=true; prevFocus=document.activeElement; prevOverflow=document.body.style.overflow || '';
-        root.classList.add('open'); root.setAttribute('aria-hidden','false');
-        document.body.style.overflow='hidden';
-        input.value=''; render();
-        setTimeout(function(){ try{ input.focus(); input.select(); }catch(e){} },0);
-      }
-      function close(){
-        if(!open) return;
-        open=false; root.classList.remove('open'); root.setAttribute('aria-hidden','true');
-        document.body.style.overflow=prevOverflow;
-        var f=prevFocus; prevFocus=null;
-        if(f && f.focus && document.contains(f)){ try{ f.focus(); }catch(e){} }
-      }
-      function init(){
-        if(root) return;
-        var topIn=document.querySelector('.top-in');
-        trigger=document.createElement('button');
-        trigger.type='button'; trigger.id='paletteBtn'; trigger.className='btn small palette-trigger';
-        trigger.setAttribute('aria-haspopup','dialog'); trigger.setAttribute('aria-controls','paletteOverlay');
-        trigger.title='快捷搜索与跳转（Ctrl+K）';
-        trigger.innerHTML='搜索 <kbd>Ctrl K</kbd>';
-        var nb=document.getElementById('nbToggle');
-        if(nb && nb.parentNode) nb.parentNode.insertBefore(trigger,nb); else if(topIn) topIn.appendChild(trigger);
-        root=document.createElement('div');
-        root.id='paletteOverlay'; root.className='palette-overlay'; root.setAttribute('aria-hidden','true');
-        root.innerHTML='<div class="palette-dialog" role="dialog" aria-modal="true" aria-label="快捷搜索与跳转">'+
-          '<div class="palette-head"><span class="palette-ico" aria-hidden="true"></span>'+
-          '<input id="paletteInput" class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" aria-label="搜索模型、反应组合、元素、实验卡或页面" placeholder="搜索模型 / 反应组合 / 元素 / 实验卡 / 页面…" autocomplete="off" spellcheck="false">'+
-          '<button type="button" class="palette-esc" id="paletteClose" aria-label="关闭快捷搜索">Esc</button></div>'+
-          '<div class="palette-list" id="paletteList" role="listbox" aria-label="搜索结果"></div>'+
-          '<div class="palette-foot"><span>↑↓ 选择 · Enter 打开 · Esc 关闭</span><span id="paletteCount"></span></div></div>';
-        document.body.appendChild(root);
-        input=document.getElementById('paletteInput'); list=document.getElementById('paletteList'); countEl=document.getElementById('paletteCount');
-        var closeBtn=document.getElementById('paletteClose');
-        trigger.addEventListener('click',function(){ openPalette(); });
-        root.addEventListener('click',function(e){ if(e.target===root) close(); });
-        closeBtn.addEventListener('click',function(){ close(); });
-        closeBtn.addEventListener('keydown',function(e){ if(e.key==='Tab'){ e.preventDefault(); input.focus(); } });
-        input.addEventListener('input',function(){ render(); });
-        input.addEventListener('keydown',function(e){
-          if(e.key==='ArrowDown'){ e.preventDefault(); setActive(active+1,true); }
-          else if(e.key==='ArrowUp'){ e.preventDefault(); setActive(active-1,true); }
-          else if(e.key==='Enter'){ e.preventDefault(); if(active>=0) execute(shown[active]); }
-          else if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
-          else if(e.key==='Tab'){ e.preventDefault(); closeBtn.focus(); }
-        });
-        list.addEventListener('click',function(e){
-          var el=e.target.closest('.palette-item'); if(!el) return;
-          var idx=Number(el.dataset.idx); if(shown[idx]) execute(shown[idx]);
-        });
-        list.addEventListener('mousemove',function(e){
-          var el=e.target.closest('.palette-item'); if(!el) return;
-          var idx=Number(el.dataset.idx); if(idx!==active) setActive(idx,false);
-        });
-        document.addEventListener('keydown',function(e){
-          if((e.ctrlKey||e.metaKey) && !e.altKey && !e.shiftKey && (e.key==='k'||e.key==='K')){
-            e.preventDefault(); e.stopPropagation();
-            if(open) close(); else openPalette();
-            return;
-          }
-          if(open && e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
-        },true);
-        window.addEventListener('hashchange',function(){ if(open) close(); });
-      }
-      return { init:init, open:openPalette, close:close, register:register };
-    })();
-    window.LabPalette=LabPalette;
-
-  if(document.getElementById('view-phy')){
-  
-    var G=9.8, L=3.2;
-    var phy={
-      theta:25, mu:0.15, mass:1, t:0, x:0, v:0, running:false, finished:false,
-      last:0, nextRecord:0, rows:[]
-    };
-    var phyCanvas=$('#phyCanvas'), phyCtx=phyCanvas.getContext('2d');
-    function phyAccel(){
-      var th=phy.theta*Math.PI/180;
-      var drive=G*Math.sin(th), friction=phy.mu*G*Math.cos(th);
-      return drive>friction ? drive-friction : 0;
-    }
-    function phyStuck(){ return phyAccel()<=0 && phy.v<=0; }
-    function updatePhyUI(){
-      $('#lbl-angle').textContent=phy.theta+'°';
-      $('#lbl-mu').textContent=phy.mu.toFixed(2);
-      $('#lbl-mass').textContent=phy.mass.toFixed(1);
-      var a=phyAccel(), th=phy.theta*Math.PI/180;
-      $('#m-a').textContent=a.toFixed(2);
-      $('#m-v').textContent=phy.v.toFixed(2);
-      $('#m-x').textContent=phy.x.toFixed(2);
-      $('#m-t').textContent=phy.t.toFixed(2);
-      $('#phyFormula').textContent='a = g(sinθ − μcosθ) = 9.8 × (sin'+phy.theta+'° − '+phy.mu.toFixed(2)+' × cos'+phy.theta+'°) = '+a.toFixed(2)+' m·s⁻²';
-      var stuck=phyStuck();
-      $('#phyState').textContent=phy.finished?'已到终点':(phy.running?'运动中':(stuck?'静止（静摩擦平衡）':'待开始'));
-      $('#phyFric').textContent=stuck?'静摩擦力平衡重力沿斜面分量':'滑动摩擦力 f = μmg cosθ = '+(phy.mu*phy.mass*G*Math.cos(th)).toFixed(2)+' N';
-      $('#phyStart').textContent=phy.running?'暂停':(phy.finished?'重新开始':'开始');
-      var html=phy.rows.length?phy.rows.map(function(r){return '<tr><td>'+r.t.toFixed(2)+'</td><td>'+r.v.toFixed(2)+'</td><td>'+r.x.toFixed(2)+'</td></tr>'}).join(''):'<tr><td colspan="3" class="note">点击“开始”后自动记录</td></tr>';
-      $('#phyRows').innerHTML=html;
-      updatePhyFlow();
-      drawPhyTape();
-      drawPhyGraph();
-    }
-    function updatePhyFlow(){
-      var active=phy.rows.length>=2?4:(phy.running||phy.rows.length?3:1);
-      setFlow('phyFlow', active, active);
-    }
-    function drawPhyTape(){
-      if(!$('#view-phy').classList.contains('on')) return;
-      var cv=$('#phyTape'); if(!cv) return;
-      var size=fitCanvas(cv); if(!size.w||!size.h) return;
-      var w=size.w,h=size.h,ctx=cv.getContext('2d');
-      ctx.clearRect(0,0,w,h);
-      var a=phyAccel(), x0=30, tapeW=w-60, cy=h/2+4;
-      ctx.fillStyle='#131c27'; ctx.strokeStyle='#2a3644'; ctx.lineWidth=1;
-      roundRect(ctx,x0-10,cy-18,tapeW+20,36,6); ctx.fill(); ctx.stroke();
-      if(phy.t<=0 || a<=0){
-        ctx.fillStyle='#4a5e75'; ctx.fillRect(x0,cy-1,tapeW,2);
-        ctx.fillStyle='#8b9bb0'; ctx.font='12px "Microsoft YaHei"';
-        ctx.fillText(a<=0?'tanθ ≤ μ：小车不会下滑，纸带上不会产生点迹':'点击“开始”释放小车，打点计时器将每 0.1 s 打一点',x0,cy+30);
-        $('#phyTapeInfo').textContent='纸带未开始';
-        return;
-      }
-      var n=Math.min(46,Math.floor(phy.t/0.1)+1);
-      var tmax=Math.max(0.5,phy.t);
-      var xmax=0.5*a*tmax*tmax;
-      var scale=tapeW/Math.max(xmax,0.02);
-      ctx.fillStyle='#4a5e75'; ctx.fillRect(x0,cy-1,tapeW,2);
-      for(var i=0;i<n;i++){
-        var t=i*0.1, px=x0+0.5*a*t*t*scale;
-        if(px>w-26) break;
-        ctx.fillStyle=i===n-1?'#e0a84f':'#9fd8ff';
-        ctx.beginPath(); ctx.arc(px,cy,2.2,0,Math.PI*2); ctx.fill();
-      }
-      ctx.fillStyle='#8b9bb0'; ctx.font='11px "Microsoft YaHei"';
-      ctx.fillText('起点',x0-8,cy+28);
-      $('#phyTapeInfo').textContent='已打点 '+n+' 个 · 相邻点距逐渐增大';
-    }
-    function phyFit(){
-      var n=phy.rows.length;
-      if(n<2) return null;
-      var sx=0,sy=0,sxx=0,sxy=0,syy=0;
-      phy.rows.forEach(function(r){sx+=r.t;sy+=r.v;sxx+=r.t*r.t;sxy+=r.t*r.v;syy+=r.v*r.v});
-      var den=n*sxx-sx*sx;
-      if(Math.abs(den)<1e-9) return null;
-      var a=(n*sxy-sx*sy)/den, b=(sy-a*sx)/n;
-      var ssTot=0,ssRes=0;
-      phy.rows.forEach(function(r){var m=sy/n, f=a*r.t+b; ssTot+=(r.v-m)*(r.v-m); ssRes+=(r.v-f)*(r.v-f)});
-      return {a:a,b:b,r2:ssTot>1e-12?1-ssRes/ssTot:1};
-    }
-    function drawPhyGraph(){
-      if(!$('#view-phy').classList.contains('on')) return;
-      var cv=$('#phyGraph'), size=fitCanvas(cv);
-      if(!size.w || !size.h) return;
-      var w=size.w,h=size.h,ctx=cv.getContext('2d');
-      ctx.clearRect(0,0,w,h);
-      var pl=42,pr=14,pt=14,pb=28, gw=w-pl-pr, gh=h-pt-pb;
-      var fit=phyFit();
-      var tmax=phy.rows.length?Math.max(1,phy.rows[phy.rows.length-1].t*1.08):1;
-      var vmax=phy.rows.length?Math.max(0.5,Math.max.apply(null,phy.rows.map(function(r){return r.v}))*1.15):1;
-      ctx.strokeStyle='rgba(139,155,176,.18)'; ctx.lineWidth=1;
-      for(var i=0;i<=4;i++){
-        var gy=pt+gh*i/4;
-        ctx.beginPath(); ctx.moveTo(pl,gy); ctx.lineTo(w-pr,gy); ctx.stroke();
-        ctx.fillStyle='#8b9bb0'; ctx.font='11px Consolas,monospace';
-        ctx.fillText((vmax*(4-i)/4).toFixed(2), 6, gy+4);
-      }
-      ctx.strokeStyle='#3a4d64'; ctx.strokeRect(pl,pt,gw,gh);
-      ctx.fillStyle='#8b9bb0'; ctx.font='11px "Microsoft YaHei"';
-      ctx.fillText('v / (m·s⁻¹)', pl, 10);
-      ctx.fillText('t / s', w-pr-30, h-8);
-      if(!phy.rows.length){
-        ctx.fillStyle='#8b9bb0'; ctx.font='12px "Microsoft YaHei"';
-        ctx.fillText('点击“开始”后自动绘制 v-t 图像', pl+14, pt+gh/2);
-        $('#phyFit').textContent='至少记录 2 个点后显示线性拟合结果。';
-        return;
-      }
-      function X(t){return pl+t/tmax*gw}
-      function Y(v){return pt+gh-v/vmax*gh}
-      ctx.strokeStyle='#4f9cf9'; ctx.lineWidth=1.8; ctx.beginPath();
-      phy.rows.forEach(function(r,i){if(i===0) ctx.moveTo(X(r.t),Y(r.v)); else ctx.lineTo(X(r.t),Y(r.v));});
-      ctx.stroke();
-      ctx.fillStyle='#4f9cf9';
-      phy.rows.forEach(function(r){ctx.beginPath();ctx.arc(X(r.t),Y(r.v),2.6,0,Math.PI*2);ctx.fill();});
-      if(fit){
-        ctx.strokeStyle='rgba(224,168,79,.85)'; ctx.lineWidth=1.2; ctx.setLineDash([4,3]);
-        ctx.beginPath(); ctx.moveTo(X(phy.rows[0].t),Y(fit.a*phy.rows[0].t+fit.b));
-        var last=phy.rows[phy.rows.length-1];
-        ctx.lineTo(X(last.t),Y(fit.a*last.t+fit.b)); ctx.stroke(); ctx.setLineDash([]);
-        $('#phyFit').textContent='拟合：v = '+fit.a.toFixed(2)+' t + '+fit.b.toFixed(2)+'，a ≈ '+fit.a.toFixed(2)+' m·s⁻²；理论 a = '+phyAccel().toFixed(2)+' m·s⁻²；R² = '+fit.r2.toFixed(4)+'。';
-        var thc=phy.theta*Math.PI/180, ath=phyAccel();
-        var fnet=phy.mass*G*(Math.sin(thc)-phy.mu*Math.cos(thc));
-        var err=ath>0.001?Math.abs(fit.a-ath)/ath*100:0;
-        if(ath>0.001){
-          $('#phyConclusion').textContent='合外力 F合 = mg(sinθ − μcosθ) = '+fnet.toFixed(2)+' N；v-t 图像斜率得 a ≈ '+fit.a.toFixed(2)+' m·s⁻²，与理论值 '+ath.toFixed(2)+' m·s⁻² 的相对偏差为 '+err.toFixed(2)+'%。改变质量 m 时 a 不变，说明 a 由倾角 θ 与动摩擦因数 μ 决定。';
-        } else {
-          $('#phyConclusion').textContent='tanθ ≤ μ，重力沿斜面的分力不超过最大静摩擦力，小车保持静止，纸带上没有点迹；增大倾角或减小动摩擦因数后重试。';
-        }
-      } else {
-        $('#phyFit').textContent='至少记录 2 个点后显示线性拟合结果。';
-        $('#phyConclusion').textContent=phy.rows.length?'继续采集数据：至少记录 2 个点后生成线性拟合与结论。':'开始采集并记录至少 2 个点后生成结论。';
-      }
-    }
-    function drawPhy(){
-      var size=fitCanvas(phyCanvas), w=size.w, h=size.h, ctx=phyCtx;
-      if(!w || !h) return;
-      ctx.clearRect(0,0,w,h);
-      var th=phy.theta*Math.PI/180;
-      var left=54, right=w-42, top=42, bottom=h-46;
-      var baseW=right-left, baseH=bottom-top;
-      var slopeLen=Math.min(baseW, baseH/Math.max(.36,Math.sin(th)));
-      var x0=left+16, y0=bottom-8;
-      var x1=x0+Math.cos(th)*slopeLen, y1=y0-Math.sin(th)*slopeLen;
-      var x2=x0+Math.cos(th)*slopeLen, y2=y0;
-      
-      ctx.strokeStyle='rgba(139,155,176,.08)'; ctx.lineWidth=1;
-      for(var gx=0;gx<w;gx+=36){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,h);ctx.stroke()}
-      for(var gy=0;gy<h;gy+=36){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(w,gy);ctx.stroke()}
-      
-      ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.lineTo(x2,y2); ctx.closePath();
-      var grad=ctx.createLinearGradient(x0,y0,x1,y1);
-      grad.addColorStop(0,'rgba(63,182,168,.18)'); grad.addColorStop(1,'rgba(79,156,249,.09)');
-      ctx.fillStyle=grad; ctx.fill();
-      ctx.strokeStyle='#3a4d64'; ctx.lineWidth=2; ctx.stroke();
-      
-      ctx.strokeStyle='#2a3644'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(left-10,bottom-8); ctx.lineTo(right+8,bottom-8); ctx.stroke();
-      
-      ctx.strokeStyle='rgba(224,168,79,.8)'; ctx.beginPath(); ctx.arc(x0,y0,46,-th,0); ctx.stroke();
-      ctx.fillStyle='#e0a84f'; ctx.font='12px Consolas,monospace'; ctx.fillText(phy.theta+'°',x0+52,y0-12);
-      
-      var frac=Math.min(1,phy.x/L);
-      var px=x1+(x0-x1)*frac, py=y1+(y0-y1)*frac;
-      var bw=44,bh=28;
-      var cx=px-Math.sin(th)*bh/2, cy=py-Math.cos(th)*bh/2;
-      ctx.save(); ctx.translate(cx,cy); ctx.rotate(-th);
-      ctx.fillStyle='#2a6fb7'; ctx.strokeStyle='#8cc4ff'; ctx.lineWidth=1.6;
-      roundRect(ctx,-bw/2,-bh/2,bw,bh,6); ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#eaf5ff'; ctx.font='bold 12px Consolas,monospace'; ctx.fillText('m',-4,4);
-      ctx.restore();
-      
-      var nx=-Math.sin(th), ny=-Math.cos(th); 
-      var ux=Math.cos(th), uy=-Math.sin(th);  
-      function arrow(x,y,dx,dy,color,label){
-        var len=Math.hypot(dx,dy); if(len<2) return;
-        ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=2;
-        ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+dx,y+dy); ctx.stroke();
-        var ang=Math.atan2(dy,dx);
-        ctx.beginPath(); ctx.moveTo(x+dx,y+dy); ctx.lineTo(x+dx-9*Math.cos(ang-.5),y+dy-9*Math.sin(ang-.5)); ctx.lineTo(x+dx-9*Math.cos(ang+.5),y+dy-9*Math.sin(ang+.5)); ctx.closePath(); ctx.fill();
-        if(label){ctx.font='12px "Microsoft YaHei"'; ctx.fillText(label,x+dx+5,y+dy+4)}
-      }
-      var scale=Math.min(70,26+phy.mass*14);
-      arrow(cx,cy,0,scale*0.9,'#4f9cf9','G');
-      arrow(cx,cy,nx*scale*0.75,ny*scale*0.55,'#4ecb8f','N');
-      var stuck=phyStuck();
-      if(!stuck) arrow(cx,cy,ux*scale*0.55,uy*scale*0.55,'#e0a84f','f');
-      if(phy.v>0.05) arrow(cx,cy,-ux*Math.min(90,phy.v*22),-uy*Math.min(90,phy.v*22),'#a78bfa','v');
-      
-      ctx.fillStyle='#8b9bb0'; ctx.font='12px "Microsoft YaHei"';
-      ctx.fillText('起点',x1-34,y1-10);
-      ctx.fillText('终点',x0-30,y0+16);
-      ctx.fillStyle='#e6edf3'; ctx.font='13px Consolas,monospace';
-      ctx.fillText('x = '+phy.x.toFixed(2)+' / '+L.toFixed(1)+' m',left+12,30);
-      
-      if(stuck && !phy.finished){
-        ctx.fillStyle='#e0a84f'; ctx.font='13px "Microsoft YaHei"';
-        ctx.fillText('tanθ ≤ μ：静摩擦足以平衡，滑块保持静止',left+12,h-16);
-      }
-    }
-    function roundRect(ctx,x,y,w,h,r){
-      ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
-    }
-    function phyStep(ts){
-      if(!phy.running) return;
-      if(!phy.last) phy.last=ts;
-      var dt=Math.min(.05,(ts-phy.last)/1000); phy.last=ts;
-      var a=phyAccel();
-      if(a<=0 && phy.v<=0){ phy.running=false; updatePhyUI(); drawPhy(); return; }
-      phy.v+=a*dt; phy.x+=phy.v*dt; phy.t+=dt;
-      while(phy.t>=phy.nextRecord){
-        phy.rows.push({t:phy.t,v:phy.v,x:Math.min(L,phy.x)});
-        phy.nextRecord+=0.5;
-        if(phy.rows.length>14) phy.rows.shift();
-      }
-      if(phy.x>=L){ phy.x=L; phy.finished=true; phy.running=false; phy.rows.push({t:phy.t,v:phy.v,x:L}); }
-      updatePhyUI(); drawPhy();
-      if(phy.running) requestAnimationFrame(phyStep);
-    }
-    function phyToggle(){
-      if(phy.finished){ phyReset(); return; }
-      if(phy.running){ phy.running=false; updatePhyUI(); return; }
-      if(phyStuck()){ updatePhyUI(); drawPhy(); return; }
-      phy.running=true; phy.last=0; updatePhyUI(); requestAnimationFrame(phyStep);
-    }
-    function phyReset(){
-      phy.t=0; phy.x=0; phy.v=0; phy.running=false; phy.finished=false; phy.nextRecord=0; phy.rows=[]; phy.last=0;
-      updatePhyUI(); drawPhy();
-    }
-    $('#phyStart').addEventListener('click',phyToggle);
-    $('#phyReset').addEventListener('click',phyReset);
-    $('#phyCsv').addEventListener('click',function(){
-      if(!phy.rows.length){ $('#phyFit').textContent='暂无数据：先点击“开始”记录至少一个点。'; return; }
-      var lines=['t/s,v/(m·s^-1),x/m'];
-      phy.rows.forEach(function(r){lines.push(r.t.toFixed(3)+','+r.v.toFixed(3)+','+r.x.toFixed(3))});
-      downloadCsv('斜面小车-v-t数据.csv',lines);
-    });
-    ['angle','mu','mass'].forEach(function(id){
-      var el=$('#'+id);
-      el.addEventListener('input',function(){
-        phy[id==='angle'?'theta':id]=parseFloat(el.value);
-        phyReset();
-      });
-    });
-    window.addEventListener('resize',function(){
-      if($('#view-phy').classList.contains('on')){ drawPhy(); drawPhyGraph(); drawPhyTape(); drawSpring(); drawSpringGraph(); }
-      if($('#view-model') && $('#view-model').classList.contains('on')) drawModel();
-    });
-  
-    
-    var springs=[{name:'A · 较软',k:12},{name:'B · 较硬',k:22}];
-    var spring={idx:0,zeroed:false,n:0,rows:[],msg:'先点击“校零”确定弹簧原长，再逐次加挂钩码并记录数据。'};
-    var spCanvas=$('#springCanvas'), spCtx=spCanvas.getContext('2d');
-    function springF(){ return spring.n*0.05*G; }
-    function springXcm(){ return spring.zeroed ? springF()/springs[spring.idx].k*100 : 0; }
-    function updateSpringFlow(){
-      var active=spring.rows.length>=2?4:(spring.rows.length===1?3:(spring.zeroed?2:1));
-      setFlow('springFlow', active, active);
-    }
-    function springFit(){
-      var n=spring.rows.length; if(n<2) return null;
-      var sx=0,sy=0,sxx=0,sxy=0,syy=0;
-      spring.rows.forEach(function(r){sx+=r.x;sy+=r.F;sxx+=r.x*r.x;sxy+=r.x*r.F;syy+=r.F*r.F});
-      var den=n*sxx-sx*sx; if(Math.abs(den)<1e-9) return null;
-      var s=(n*sxy-sx*sy)/den, b=(sy-s*sx)/n;
-      var ssTot=0,ssRes=0;
-      spring.rows.forEach(function(r){var m=sy/n, f=s*r.x+b; ssTot+=(r.F-m)*(r.F-m); ssRes+=(r.F-f)*(r.F-f)});
-      return {s:s,b:b,r2:ssTot>1e-12?1-ssRes/ssTot:1,k:s*100};
-    }
-    function drawSpring(){
-      if(!$('#view-phy').classList.contains('on')) return;
-      if($('#phy-spring').style.display==='none') return;
-      var size=fitCanvas(spCanvas), w=size.w, h=size.h, ctx=spCtx;
-      if(!w||!h) return;
-      ctx.clearRect(0,0,w,h);
-      var tableY=h-34, standX=Math.max(128,w*0.28);
-      ctx.strokeStyle='rgba(139,155,176,.08)'; ctx.lineWidth=1;
-      for(var gx=0;gx<w;gx+=36){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,h);ctx.stroke()}
-      for(var gy=0;gy<h;gy+=36){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(w,gy);ctx.stroke()}
-      
-      ctx.strokeStyle='#2a3644'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(24,tableY); ctx.lineTo(w-24,tableY); ctx.stroke();
-      ctx.fillStyle='#2a3644'; roundRect(ctx,standX-52,tableY-10,104,10,3); ctx.fill();
-      ctx.strokeStyle='#8b9bb0'; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(standX,tableY-10); ctx.lineTo(standX,44); ctx.stroke();
-      ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(standX,72); ctx.lineTo(standX+22,72); ctx.stroke();
-      ctx.fillStyle='#8b9bb0'; ctx.font='12px "Microsoft YaHei"'; ctx.fillText('铁架台',standX-44,tableY+20);
-      
-      var natural=86, top=64, stretchPx=springXcm()*9;
-      var sTop=top+16, sBot=sTop+natural+stretchPx;
-      ctx.strokeStyle='#9fd8ff'; ctx.lineWidth=2.4; ctx.beginPath();
-      ctx.moveTo(standX,sTop);
-      var coils=16, stepY=(natural+stretchPx)/coils;
-      for(var i=1;i<=coils;i++){ ctx.lineTo(standX+(i%2?12:-12), sTop+i*stepY-stepY/2); ctx.lineTo(standX, sTop+i*stepY); }
-      ctx.stroke();
-      
-      var originY=sTop+natural;
-      ctx.strokeStyle='rgba(224,168,79,.55)'; ctx.setLineDash([4,4]); ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(standX-34,originY); ctx.lineTo(standX+96,originY); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle='#e0a84f'; ctx.beginPath(); ctx.moveTo(standX,sBot); ctx.lineTo(standX+12,sBot-5); ctx.lineTo(standX+12,sBot+5); ctx.closePath(); ctx.fill();
-      ctx.fillStyle='#8b9bb0'; ctx.font='11px "Microsoft YaHei"';
-      ctx.fillText('原长位置 x=0',standX+16,originY-6);
-      
-      var rulerX=standX+102, rulerTop=originY-22, rulerH=244;
-      ctx.fillStyle='rgba(16,23,32,.9)'; ctx.strokeStyle='#9fd8ff'; ctx.lineWidth=1.4;
-      roundRect(ctx,rulerX,rulerTop,30,rulerH,4); ctx.fill(); ctx.stroke();
-      ctx.font='10px Consolas,monospace';
-      for(var cm=0;cm<=25;cm++){
-        var yy=originY+cm*9; if(yy>rulerTop+rulerH-4) break;
-        var major=cm%5===0;
-        ctx.strokeStyle='#9fd8ff'; ctx.lineWidth=major?1.4:1;
-        ctx.beginPath(); ctx.moveTo(rulerX,yy); ctx.lineTo(rulerX+(major?14:8),yy); ctx.stroke();
-        if(major){ ctx.fillStyle='#8b9bb0'; ctx.fillText(String(cm),rulerX+16,yy+3.5); }
-      }
-      
-      var hx=standX, hangTop=sBot;
-      ctx.strokeStyle='#c3d2e2'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(hx,hangTop); ctx.lineTo(hx,hangTop+12); ctx.stroke();
-      for(var k=0;k<spring.n;k++){
-        var wy=hangTop+12+k*17;
-        ctx.fillStyle='#3a4b60'; ctx.strokeStyle='#e0a84f'; ctx.lineWidth=1.4;
-        roundRect(ctx,hx-24,wy,48,14,3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle='#f5d7a5'; ctx.font='10px Consolas,monospace'; ctx.fillText('50 g',hx-13,wy+10.5);
-      }
-      if(spring.n===0){
-        ctx.fillStyle='#4a5e75'; ctx.font='12px "Microsoft YaHei"'; ctx.fillText('未挂钩码',hx-26,hangTop+30);
-      }
-      
-      ctx.fillStyle='#e6edf3'; ctx.font='13px "Microsoft YaHei"';
-      ctx.fillText('探究弹簧伸长与弹力关系 · '+springs[spring.idx].name,24,26);
-      ctx.fillStyle='#8b9bb0'; ctx.font='12px "Microsoft YaHei"';
-      ctx.fillText(spring.zeroed?('当前伸长 x = '+springXcm().toFixed(1)+' cm'):'尚未校零',24,46);
-    }
-    function drawSpringGraph(){
-      if(!$('#view-phy').classList.contains('on')) return;
-      if($('#phy-spring').style.display==='none') return;
-      var cv=$('#spGraph'), size=fitCanvas(cv);
-      if(!size.w||!size.h) return;
-      var w=size.w,h=size.h,ctx=cv.getContext('2d');
-      ctx.clearRect(0,0,w,h);
-      var pl=42,pr=14,pt=14,pb=28,gw=w-pl-pr,gh=h-pt-pb,fit=springFit();
-      var xmax=spring.rows.length?Math.max(1,Math.max.apply(null,spring.rows.map(function(r){return r.x}))*1.25):20;
-      var fmax=spring.rows.length?Math.max(0.2,Math.max.apply(null,spring.rows.map(function(r){return r.F}))*1.25):2;
-      ctx.strokeStyle='rgba(139,155,176,.18)'; ctx.lineWidth=1;
-      for(var i=0;i<=4;i++){
-        var gy=pt+gh*i/4;
-        ctx.beginPath(); ctx.moveTo(pl,gy); ctx.lineTo(w-pr,gy); ctx.stroke();
-        ctx.fillStyle='#8b9bb0'; ctx.font='11px Consolas,monospace';
-        ctx.fillText((fmax*(4-i)/4).toFixed(2),6,gy+4);
-      }
-      ctx.strokeStyle='#3a4d64'; ctx.strokeRect(pl,pt,gw,gh);
-      ctx.fillStyle='#8b9bb0'; ctx.font='11px "Microsoft YaHei"';
-      ctx.fillText('F / N',pl,10); ctx.fillText('x / cm',w-pr-32,h-8);
-      if(!spring.rows.length){
-        ctx.fillStyle='#8b9bb0'; ctx.font='12px "Microsoft YaHei"';
-        ctx.fillText('记录至少 1 组数据后绘制 F-x 图像',pl+12,pt+gh/2);
-        $('#spFit').textContent='记录至少 2 组数据后显示拟合结果。';
-        return;
-      }
-      function X(x){return pl+x/xmax*gw}
-      function Y(f){return pt+gh-f/fmax*gh}
-      ctx.fillStyle='#4ecb8f';
-      spring.rows.forEach(function(r){ctx.beginPath();ctx.arc(X(r.x),Y(r.F),3.2,0,Math.PI*2);ctx.fill();});
-      if(fit){
-        ctx.strokeStyle='rgba(224,168,79,.9)'; ctx.lineWidth=1.4; ctx.setLineDash([4,3]);
-        ctx.beginPath(); ctx.moveTo(X(0),Y(fit.b)); ctx.lineTo(X(xmax),Y(fit.s*xmax+fit.b)); ctx.stroke(); ctx.setLineDash([]);
-        $('#spFit').textContent='拟合：F = '+fit.s.toFixed(3)+' x + '+fit.b.toFixed(3)+'（x 以 cm 计），劲度系数 k ≈ '+fit.k.toFixed(1)+' N/m；R² = '+fit.r2.toFixed(4)+'。';
-      } else {
-        $('#spFit').textContent='继续增加不同钩码数并记录至少 2 组数据，才能拟合劲度系数 k。';
-      }
-    }
-    function renderSpring(){
-      var sp=springs[spring.idx], F=springF(), x=springXcm(), fit=springFit();
-      $('#lbl-sp-spring').textContent=sp.name;
-      $('#sp-m').textContent=(spring.n*50)+' g';
-      $('#sp-f').textContent=F.toFixed(2)+' N';
-      $('#sp-x').textContent=x.toFixed(1)+' cm';
-      $('#sp-k').textContent=fit?fit.k.toFixed(1)+' N/m':'—';
-      $('#sp-state').textContent=!spring.zeroed?'待校零':(spring.rows.length>=2?'数据可拟合':(spring.n>0?'钩码已挂':(spring.rows.length?'已记录 1 组':'已校零')));
-      $('#sp-formula').textContent='F = mg = '+F.toFixed(2)+' N；x = '+x.toFixed(1)+' cm（k = '+sp.k+' N/m 的模型弹簧）';
-      $('#spHint').textContent=spring.msg;
-      $('#spRows').innerHTML=spring.rows.length?spring.rows.map(function(r){
-        return '<tr><td>'+r.n+'</td><td>'+r.m+'</td><td>'+r.F.toFixed(2)+'</td><td>'+r.x.toFixed(1)+'</td></tr>';
-      }).join(''):'<tr><td colspan="4" class="note">校零后加挂钩码并点击“记录数据”</td></tr>';
-      updateSpringFlow(); drawSpring(); drawSpringGraph();
-    }
-    $('#spZero').addEventListener('click',function(){
-      spring.zeroed=true; spring.n=0; spring.msg='已校零：此时指针位置记为 x=0；逐次加挂 50 g 钩码并记录指针位置。'; renderSpring();
-    });
-    $('#spAdd').addEventListener('click',function(){
-      if(!spring.zeroed){ spring.msg='请先点击“校零”确定弹簧原长，再挂钩码。'; renderSpring(); return; }
-      if(spring.n>=4){ spring.msg='已挂 4 个钩码（200 g），达到本原型设定的弹性限度，不再增加。'; renderSpring(); return; }
-      spring.n++; spring.msg='已加挂 1 个 50 g 钩码：F = '+springF().toFixed(2)+' N，x = '+springXcm().toFixed(1)+' cm；点击“记录数据”写入表格。'; renderSpring();
-    });
-    $('#spRemove').addEventListener('click',function(){
-      spring.n=0; spring.msg='已取下全部钩码，弹簧恢复原长；可重新加挂不同数量钩码继续实验。'; renderSpring();
-    });
-    $('#spRecord').addEventListener('click',function(){
-      if(!spring.zeroed){ spring.msg='请先点击“校零”确定弹簧原长。'; renderSpring(); return; }
-      if(spring.n===0){ spring.msg='还没有挂钩码：先加挂钩码再记录数据。'; renderSpring(); return; }
-      if(spring.rows.some(function(r){return r.m===spring.n*50})){ spring.msg='该钩码数对应的数据已记录，请改变钩码数量后再记录。'; renderSpring(); return; }
-      var m=spring.n*50, F=springF(), x=springXcm();
-      spring.rows.push({n:spring.rows.length+1,m:m,F:F,x:x});
-      spring.msg='已记录第 '+spring.rows.length+' 组数据：m = '+m+' g，F = '+F.toFixed(2)+' N，x = '+x.toFixed(1)+' cm。';
-      renderSpring();
-    });
-    $('#spCsv').addEventListener('click',function(){
-      if(!spring.rows.length){ spring.msg='暂无数据：先校零、加挂钩码并记录数据。'; renderSpring(); return; }
-      var lines=['次数,m/g,F/N,x/cm'];
-      spring.rows.forEach(function(r){lines.push([r.n,r.m,r.F.toFixed(3),r.x.toFixed(2)].join(','))});
-      downloadCsv('弹簧形变-F-x数据.csv',lines);
-    });
-    $('#sp-spring').addEventListener('input',function(e){
-      spring.idx=parseInt(e.target.value,10); spring.zeroed=false; spring.n=0; spring.rows=[];
-      spring.msg='已切换弹簧规格（'+springs[spring.idx].name+'），请重新校零。'; renderSpring();
-    });
-    $$('.subtab[data-phy]').forEach(function(b){
-      b.addEventListener('click',function(){
-        var which=b.dataset.phy;
-        $$('.subtab[data-phy]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('role','tab');x.setAttribute('aria-selected',x===b?'true':'false')});
-        $('#phy-incline').style.display=which==='incline'?'':'none';
-        $('#phy-spring').style.display=which==='spring'?'':'none';
-        if($('#phy-projectile')) $('#phy-projectile').style.display=which==='projectile'?'':'none';
-        if($('#phy-circuit')) $('#phy-circuit').style.display=which==='circuit'?'':'none';
-        if($('#phy-problem')) $('#phy-problem').style.display=which==='problem'?'':'none';
-        if(which!=='problem' && window.PhyProblem && window.PhyProblem.onHide) window.PhyProblem.onHide();
-        if(which==='incline'){ drawPhy(); drawPhyGraph(); drawPhyTape(); }
-        else if(which==='spring'){ drawSpring(); drawSpringGraph(); }
-        else if(which==='projectile' && window.PhyProjectile){ window.PhyProjectile.draw(); }
-        else if(which==='circuit' && window.PhyCircuit){ window.PhyCircuit.onShow(); }
-        else if(which==='problem' && window.PhyProblem){ window.PhyProblem.onShow(); }
-      });
-    });
-    phyReset();
-    renderSpring();
-    drawPhy(); drawPhyGraph(); drawPhyTape();
-    (function(){
-      function activatePhyHash(){ var k=(location.hash||'').replace(/^#/,'').split('@')[0]; var b=document.querySelector('.subtab[data-phy="'+k+'"]'); if(b) b.click(); }
-      window.addEventListener('hashchange',activatePhyHash); activatePhyHash();
-    })();
-    if($('#phySave')) $('#phySave').addEventListener('click',function(){
-      var fit=phyFit(); if(!fit){ $('#phyConclusion').textContent='至少记录 2 个点后才能保存实验结论。'; return; }
-      var aTh=phyAccel(), th=phy.theta*Math.PI/180;
-      LabNotebook.add({lab:'物理',experiment:'斜面小车',summary:'θ='+phy.theta+'°，μ='+phy.mu.toFixed(2)+'，m='+phy.mass.toFixed(1)+' kg；拟合 a='+fit.a.toFixed(2)+' m·s⁻²，理论 a='+aTh.toFixed(2)+' m·s⁻²，R²='+fit.r2.toFixed(4)+'；数据 '+phy.rows.length+' 组'});
-    });
-    if($('#spSave')) $('#spSave').addEventListener('click',function(){
-      var fit=springFit(); if(!fit){ $('#spFit').textContent='至少记录 2 组数据后才能保存实验结论。'; return; }
-      LabNotebook.add({lab:'物理',experiment:'探究弹簧形变',summary:springs[spring.idx].name+'；'+spring.rows.length+' 组数据，k≈'+fit.k.toFixed(1)+' N/m，R²='+fit.r2.toFixed(4)});
-    });
-  }
-
-  if(document.getElementById('view-chem')){
-  
-    var chemSteps=[
-      {title:'选择反应试剂',desc:'实验室制取 CO₂ 常用哪组试剂？',options:[
-        {label:'大理石 + 稀盐酸',ok:true,why:'正确：反应速率适中，便于控制；生成 CO₂。'},
-        {label:'大理石 + 稀硫酸',ok:false,why:'错误：生成微溶 CaSO₄ 覆盖在大理石表面，反应很快停止。'},
-        {label:'碳酸钠粉末 + 稀盐酸',ok:false,why:'错误：反应过于剧烈，不便于控制和收集。'}
-      ]},
-      {title:'选择发生装置',desc:'需要便于添加液体且能防止气体逸出。',options:[
-        {label:'锥形瓶 + 长颈漏斗 + 双孔塞',ok:true,why:'正确：固液不加热型；长颈漏斗下端伸入液面下形成液封。'},
-        {label:'试管 + 单孔塞（无漏斗）',ok:false,why:'错误：无法随时添加液体，收集量受限；不算最合适装置。'},
-        {label:'锥形瓶 + 分液漏斗',ok:false,why:'可以制取，但本实验更常用长颈漏斗；原型按“长颈漏斗+液封”判定。'}
-      ]},
-      {title:'选择收集方法',desc:'CO₂ 密度比空气大，能溶于水。',options:[
-        {label:'向上排空气法',ok:true,why:'正确：CO₂ 密度大于空气，且能溶于水，不能用排水法。'},
-        {label:'向下排空气法',ok:false,why:'错误：CO₂ 密度比空气大，会沉在瓶底，向下排空气法收集不到。'},
-        {label:'排水法',ok:false,why:'错误：CO₂ 能溶于水并与水反应，排水法损失大。'}
-      ]},
-      {title:'确定导气管位置',desc:'要尽量排尽集气瓶内空气。',options:[
-        {label:'导管伸到集气瓶底部',ok:true,why:'正确：把瓶内空气从上方排出，收集更满。'},
-        {label:'导管刚过瓶口',ok:false,why:'错误：空气排不干净，收集气体不纯。'}
-      ]},
-      {title:'选择验满方法',desc:'怎样判断集气瓶已收集满 CO₂？',options:[
-        {label:'把燃着的木条放在集气瓶口',ok:true,why:'正确：瓶口木条熄灭，说明瓶口附近已充满 CO₂（不燃烧、不支持燃烧）。'},
-        {label:'把燃着的木条伸入瓶内',ok:false,why:'错误：伸入瓶内木条可能熄灭，但不能判断是否已经收集满。'},
-        {label:'向瓶中滴入澄清石灰水',ok:false,why:'错误：澄清石灰水用于检验 CO₂，不是验满。'}
-      ]}
-    ];
-    var chem={idx:0, correct:0, picked:[], wrong:null, state:'idle'};
-    function renderChemArt(){
-      var done=chem.correct, active=chem.idx;
-      var bubbles=(done>=2)?'<g class="bubble">'+
-        '<circle cx="233" cy="228" r="4" fill="#9fd8ff" opacity=".9"/>'+
-        '<circle cx="247" cy="242" r="3" fill="#9fd8ff" opacity=".8" style="animation-delay:-.7s"/>'+
-        '<circle cx="226" cy="250" r="2.5" fill="#9fd8ff" opacity=".7" style="animation-delay:-1.3s"/>'+
-        '</g>':'';
-      var gasLine=done>=3?'stroke="#4ecb8f" stroke-width="4"':'stroke="#33475c" stroke-width="3"';
-      var liquid=done>=1?'#5bc0eb':'#31495f';
-      var solid=done>=1?'#d8d2c4':'#4d5a68';
-      var full=done>=5;
-      $('#chemArt').innerHTML='<svg viewBox="0 0 460 340" role="img" aria-label="锥形瓶发生装置与向上排空气收集装置">'+
-        '<defs><linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff7ff" stop-opacity=".16"/><stop offset="1" stop-color="#9fd8ff" stop-opacity=".05"/></linearGradient></defs>'+
-        
-        '<line x1="30" y1="302" x2="430" y2="302" stroke="#33475c" stroke-width="3"/>'+
-        
-        '<path d="M210 122 L250 122 L266 286 L194 286 Z" fill="url(#glass)" stroke="#9fd8ff" stroke-opacity=".7" stroke-width="2.5"/>'+
-        '<rect x="210" y="108" width="40" height="18" rx="4" fill="none" stroke="#9fd8ff" stroke-opacity=".75" stroke-width="2.5"/>'+
-        
-        '<path d="M200 246 L260 246 L266 286 L194 286 Z" fill="'+liquid+'" opacity=".55"/>'+
-        '<path d="M204 276 Q230 264 256 276 L258 286 L202 286 Z" fill="'+solid+'" opacity=".85"/>'+
-        bubbles+
-        
-        '<path d="M230 62 L230 258" stroke="#9fd8ff" stroke-opacity=".7" stroke-width="16" stroke-linecap="round"/>'+
-        '<path d="M230 62 L230 258" stroke="#0d1117" stroke-width="11" stroke-linecap="round"/>'+
-        '<path d="M214 58 Q230 42 246 58 Z" fill="none" stroke="#9fd8ff" stroke-opacity=".8" stroke-width="2.5"/>'+
-        
-        '<rect x="207" y="98" width="46" height="14" rx="5" fill="#57677a" stroke="#8b9bb0" stroke-width="1.5"/>'+
-        
-        '<path d="M244 100 C300 88 320 88 340 128 L340 248" fill="none" '+gasLine+' stroke-linecap="round"/>'+
-        
-        '<rect x="300" y="150" width="78" height="136" rx="7" fill="url(#glass)" stroke="#9fd8ff" stroke-opacity=".7" stroke-width="2.5"/>'+
-        '<line x1="300" y1="152" x2="378" y2="152" stroke="#9fd8ff" stroke-opacity=".75" stroke-width="2.5"/>'+
-        
-        '<rect x="304" y="'+(full?156:(188-chem.correct*6))+'" width="70" height="'+(full?126:(108+chem.correct*6))+'" rx="5" fill="#9fd8ff" opacity="'+(full?.22:.08+chem.correct*.02)+'"/>'+
-        
-        '<text x="54" y="82" fill="#e6edf3" font-size="14">发生装置</text>'+
-        '<text x="54" y="104" fill="#8b9bb0" font-size="12">固液不加热型</text>'+
-        '<text x="305" y="138" fill="#e6edf3" font-size="14">收集装置</text>'+
-        '<text x="305" y="320" fill="#8b9bb0" font-size="12">向上排空气法</text>'+
-        (full?'<text x="314" y="224" fill="#bff3df" font-size="13">CO₂ 已满</text>':'')+
-        '</svg>';
-    }
-    function renderChem(){
-      var host=$('#chemSteps');
-      host.innerHTML=chemSteps.map(function(s,i){
-        var cls=i<chem.idx?'done':(i===chem.idx?'on':'');
-        var picked=i<chem.idx?chem.picked[i]:(chem.wrong&&chem.wrong.i===i?chem.wrong.j:null);
-        var choices='';
-        if(i<=chem.idx){
-          choices='<div class="choices">'+s.options.map(function(o,j){
-            var c='';
-            if(i<chem.idx && picked===j) c=o.ok?'correct':'wrong';
-            if(i===chem.idx && picked===j) c='wrong';
-            var dis=(i<chem.idx)?'disabled':'';
-            return '<button class="choice '+c+'" data-i="'+i+'" data-j="'+j+'" '+dis+'>'+o.label+'</button>';
-          }).join('')+'</div>';
-        }
-        var why='';
-        if(picked!=null){
-          var po=s.options[picked];
-          why='<small style="color:'+(po.ok?'#bff3df':'#ffc2c2')+'">'+po.why+'</small>';
-        }else if(i===chem.idx){
-          why='<small>'+s.desc+'</small>';
-        }
-        return '<div class="step '+cls+'"><span class="step-n">'+(i<chem.idx?'✓':(i+1))+'</span><div class="step-b"><b>'+s.title+'</b>'+choices+why+'</div></div>';
-      }).join('');
-      $('#chemProgress').textContent='步骤 '+Math.min(chem.idx,chemSteps.length)+' / '+chemSteps.length;
-      $('#chemScore').textContent='正确 '+chem.correct+' / '+chemSteps.length;
-      $('#chemState').textContent=chem.idx>=chemSteps.length?'已完成':(chem.idx===0&&chem.picked[0]==null?'未开始':'进行中');
-      $('#chemResult').style.display=chem.idx>=chemSteps.length?'block':'none';
-      renderChemArt();
-    }
-    $('#chemSteps').addEventListener('click',function(e){
-      var btn=e.target.closest('.choice'); if(!btn) return;
-      var i=+btn.dataset.i, j=+btn.dataset.j;
-      if(i!==chem.idx) return;
-      if(chemSteps[i].options[j].ok){
-        chem.picked[i]=j; chem.correct++; chem.wrong=null; chem.idx++; renderChem(); return;
-      }
-      chem.wrong={i:i,j:j}; renderChem();
-    });
-    $('#chemReset').addEventListener('click',function(){
-      chem={idx:0,correct:0,picked:[],wrong:null,state:'idle'};
-      renderChem();
-    });
-  
-    
-    var benchReagents={
-      hcl:{name:'稀盐酸',formula:'HCl',look:'无色',color:null,ions:'H⁺、Cl⁻'},
-      naoh:{name:'氢氧化钠溶液',formula:'NaOH',look:'无色',color:null,ions:'Na⁺、OH⁻'},
-      na2co3:{name:'碳酸钠溶液',formula:'Na₂CO₃',look:'无色',color:null,ions:'Na⁺、CO₃²⁻'},
-      cuso4:{name:'硫酸铜溶液',formula:'CuSO₄',look:'蓝色',color:'#2f7fd6',ions:'Cu²⁺、SO₄²⁻'},
-      cacl2:{name:'氯化钙溶液',formula:'CaCl₂',look:'无色',color:null,ions:'Ca²⁺、Cl⁻'},
-      nacl:{name:'氯化钠溶液',formula:'NaCl',look:'无色',color:null,ions:'Na⁺、Cl⁻'},
-      h2o:{name:'蒸馏水',formula:'H₂O',look:'无色',color:null,ions:'—'}
-    };
-    var benchReactions={
-      'hcl+na2co3':{eq:'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑',phen:'产生大量无色气泡，溶液仍为无色（生成 CO₂）',tag:'有气泡',gas:true,ions:'Na⁺、Cl⁻（CO₂ 逸出，H₂O 留在溶液中）'},
-      'cuso4+naoh':{eq:'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄',phen:'产生蓝色絮状沉淀（Cu(OH)₂）',tag:'蓝色沉淀',precip:{color:'#3b8fe6'},look:'蓝色沉淀',liquid:'#86bdf0',ions:'Na⁺、SO₄²⁻（Cu²⁺ 转化为 Cu(OH)₂ 沉淀）'},
-      'hcl+naoh':{eq:'HCl + NaOH → NaCl + H₂O',phen:'无明显现象；溶液温度升高，中和反应放热',tag:'温度升高',heat:5.5,look:'无色溶液（温度升高）',liquid:'#b9d9f2',ions:'Na⁺、Cl⁻（H⁺ 与 OH⁻ 结合为 H₂O）'},
-      'cacl2+na2co3':{eq:'CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl',phen:'产生白色沉淀（CaCO₃），溶液仍为无色',tag:'白色沉淀',precip:{color:'#eef4fb'},look:'白色沉淀',liquid:'#c8d9e8',ions:'Na⁺、Cl⁻（Ca²⁺ 转化为 CaCO₃ 沉淀）'}
-    };
-    var bench={pick:'hcl',vol:10,total:0,temp:25,look:'空',liquid:null,precip:null,gas:false,heat:false,contents:{},rows:[],phen:'从右侧试剂架选择一种试剂，设定体积后加入烧杯。',eq:'',tag:'等待加液',ions:'—'};
-    function benchKey(a,b){return [a,b].sort().join('+')}
-    function renderBenchReagents(){
-      $('#benchReagents').innerHTML=Object.keys(benchReagents).map(function(k){
-        var r=benchReagents[k];
-        return '<button class="reagent '+(k===bench.pick?'on':'')+'" data-r="'+k+'"><b><i style="background:'+(r.color||'#b9c7d6')+'"></i>'+r.name+'</b><small>'+r.formula+' · '+r.look+'</small></button>';
-      }).join('');
-      $('#benchPick').textContent=benchReagents[bench.pick]?benchReagents[bench.pick].name+'（'+benchReagents[bench.pick].formula+'）':'未选择';
-    }
-    function renderBenchHint(){
-      var lines=Object.keys(benchReactions).map(function(k){
-        var p=k.split('+');
-        return benchReagents[p[0]].formula+' + '+benchReagents[p[1]].formula+'：'+benchReactions[k].tag+'（'+benchReactions[k].eq+'）';
-      });
-      lines.push('CuSO₄ + H₂O：蓝色变浅（稀释，不发生化学反应）');
-      $('#benchHint').innerHTML=lines.map(function(s){return '<li>'+s+'</li>'}).join('');
-    }
-    function renderBenchArt(){
-      var level=Math.min(1,bench.total/120), h=Math.round(200*level);
-      var liquid=bench.liquid||'rgba(185,217,242,.35)';
-      var bubbles='';
-      if(bench.gas && h>16){
-        for(var i=0;i<9;i++){
-          var bx=184+(i*17)%92, by=270-((i*31)%Math.max(20,h-26));
-          bubbles+='<circle class="bubble" cx="'+bx+'" cy="'+by+'" r="'+(2.5+(i%3))+'" fill="#bfe8ff" opacity=".85" style="animation-delay:-'+(i*.45).toFixed(2)+'s"/>';
-        }
-      }
-      var precip='';
-      if(bench.precip){
-        precip='<ellipse cx="230" cy="281" rx="62" ry="8" fill="'+bench.precip.color+'" opacity=".95"/>'+
-          '<ellipse cx="212" cy="278" rx="18" ry="4" fill="'+bench.precip.color+'" opacity=".9"/>'+
-          '<ellipse cx="248" cy="279" rx="24" ry="5" fill="'+bench.precip.color+'" opacity=".85"/>';
-      }
-      $('#benchArt').innerHTML='<svg viewBox="30 24 400 316" role="img" aria-label="烧杯与溶液状态">'+
-        '<defs><linearGradient id="bglass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff7ff" stop-opacity=".16"/><stop offset="1" stop-color="#9fd8ff" stop-opacity=".05"/></linearGradient>'+
-        '<clipPath id="bclip"><path d="M154 76 L154 262 Q154 286 178 286 L282 286 Q306 286 306 262 L306 76 Z"/></clipPath></defs>'+
-        '<line x1="40" y1="302" x2="420" y2="302" stroke="#33475c" stroke-width="3"/>'+
-        '<text x="42" y="72" fill="#e6edf3" font-size="14">250 mL 烧杯</text>'+
-        '<text x="42" y="94" fill="#8b9bb0" font-size="12">溶液混合演示 · 定性演示</text>'+
-        '<path d="M146 64 Q146 56 154 56 L306 56 Q314 56 314 64 L314 262 Q314 292 284 292 L176 292 Q146 292 146 262 Z" fill="url(#bglass)" stroke="#9fd8ff" stroke-opacity=".75" stroke-width="2.5"/>'+
-        (h>0?'<rect x="154" y="'+(286-h)+'" width="152" height="'+h+'" fill="'+liquid+'" clip-path="url(#bclip)"/>':'')+
-        '<line x1="314" y1="96" x2="328" y2="96" stroke="#8b9bb0"/><text x="333" y="100" fill="#8b9bb0" font-size="11">200</text>'+
-        '<line x1="314" y1="146" x2="328" y2="146" stroke="#8b9bb0"/><text x="333" y="150" fill="#8b9bb0" font-size="11">150</text>'+
-        '<line x1="314" y1="196" x2="328" y2="196" stroke="#8b9bb0"/><text x="333" y="200" fill="#8b9bb0" font-size="11">100</text>'+
-        '<line x1="314" y1="246" x2="328" y2="246" stroke="#8b9bb0"/><text x="333" y="250" fill="#8b9bb0" font-size="11">50</text>'+
-        precip+bubbles+
-        '<text x="42" y="262" fill="'+(bench.heat?'#f5d7a5':'#8b9bb0')+'" font-size="13">'+(bench.total?('T = '+bench.temp.toFixed(1)+' ℃'):'等待加液')+'</text>'+
-        (bench.total?'<text x="42" y="284" fill="#bfe9e2" font-size="13">'+bench.tag+'</text>':'')+
-        '</svg>';
-    }
-    function updateBenchFlow(){
-      var active=bench.rows.length?2:0;
-      setFlow('benchFlow', active, active);
-    }
-    function renderBenchCylinder(){
-      var v=bench.vol, h=Math.round(62*Math.min(1,v/20));
-      $('#benchCylinder').innerHTML='<svg width="48" height="88" viewBox="0 0 48 88" role="img" aria-label="量筒量取">'+
-        '<path d="M12 10 L36 10 L36 76 Q36 82 30 82 L18 82 Q12 82 12 76 Z" fill="rgba(159,216,255,.06)" stroke="#9fd8ff" stroke-width="1.6"/>'+
-        '<rect x="14" y="'+(80-h)+'" width="20" height="'+h+'" fill="rgba(79,156,249,.45)"/>'+
-        '<path d="M28 10 L36 10" stroke="#9fd8ff" stroke-width="1.6"/>'+
-        '<g stroke="#9fd8ff" stroke-opacity=".7" stroke-width="1"><path d="M28 22 L34 22"/><path d="M30 32 L34 32"/><path d="M28 42 L34 42"/><path d="M30 52 L34 52"/><path d="M28 62 L34 62"/><path d="M30 72 L34 72"/></g>'+
-        '</svg>';
-      $('#benchCylText').textContent=v+' mL';
-    }
-    function renderBench(){
-      renderBenchReagents();
-      renderBenchHint();
-      renderBenchArt();
-      updateBenchFlow();
-      renderBenchCylinder();
-      $('#benchVol').textContent=bench.total+' mL';
-      $('#benchTemp').textContent=bench.temp.toFixed(1)+' ℃';
-      $('#benchLook').textContent=bench.look;
-      $('#benchCount').textContent=String(bench.rows.length);
-      $('#benchTag').textContent=bench.tag;
-      $('#benchPhen').textContent=bench.phen;
-      $('#benchIons').textContent='主要微粒：'+bench.ions;
-      var eqEl=$('#benchEq');
-      if(bench.eq){ eqEl.style.display='block'; eqEl.textContent=bench.eq; } else { eqEl.style.display='none'; eqEl.textContent=''; }
-      $('#benchRows').innerHTML=bench.rows.length?bench.rows.map(function(r){
-        return '<tr><td>'+r.n+'</td><td>'+r.reagent+'</td><td>'+r.volume+'</td><td>'+r.phen+'</td><td>'+r.eq+'</td></tr>';
-      }).join(''):'<tr><td colspan="5" class="note">暂无操作记录</td></tr>';
-    }
-    function addToBench(){
-      var id=bench.pick; if(!id) return;
-      var r=benchReagents[id], vol=bench.vol;
-      bench.total+=vol;
-      bench.contents[id]=(bench.contents[id]||0)+vol;
-      var other=Object.keys(bench.contents).filter(function(k){return k!==id && bench.contents[k]>0});
-      var rx=null;
-      for(var i=0;i<other.length;i++){
-        var key=benchKey(id,other[i]);
-        if(benchReactions[key]){ rx=benchReactions[key]; break; }
-      }
-      var phen, eq, tag, ions;
-      if(rx){
-        phen=rx.phen; eq=rx.eq; tag=rx.tag; ions=rx.ions; bench.gas=!!rx.gas; bench.heat=!!rx.heat;
-        if(rx.heat) bench.temp+=rx.heat*(vol/20);
-        if(rx.precip){ bench.precip={color:rx.precip.color}; bench.look=rx.look||bench.look; bench.liquid=rx.liquid||bench.liquid; }
-        else { bench.look=rx.look||bench.look; bench.liquid=rx.liquid||bench.liquid; }
-      } else {
-        var distinct=Object.keys(bench.contents).length;
-        var hasCu=Object.keys(bench.contents).some(function(k){return k==='cuso4'});
-        if(distinct===1){
-          bench.look=r.color?'蓝色溶液':'无色溶液'; bench.liquid=r.color||'rgba(185,217,242,.35)';
-          phen='加入 '+r.name+'，观察其颜色与状态'; eq='—'; tag=r.look+'溶液'; ions=r.ions;
-        } else if(hasCu){
-          bench.look='蓝色溶液';
-          bench.liquid=id==='h2o'?'rgba(80,150,220,.55)':'#2f7fd6';
-          phen=id==='h2o'?'蓝色变浅：加水稀释，无新物质生成':'混合后仍为蓝色溶液，未观察到明显反应现象';
-          eq='—'; tag=id==='h2o'?'稀释':'混合';
-          ions=id==='h2o'?'Cu²⁺、SO₄²⁻（稀释后离子浓度降低）':'Cu²⁺、SO₄²⁻ 等（未发生明显反应）';
-        } else {
-          bench.look='无色溶液'; bench.liquid='rgba(185,217,242,.35)';
-          phen='混合后为无色溶液，未观察到明显现象'; eq='—'; tag='无明显现象';
-          ions=Object.keys(bench.contents).map(function(k){return benchReagents[k].ions}).filter(function(v,i,arr){return v!=='—' && arr.indexOf(v)===i}).join('；')||'—';
-        }
-      }
-      var noEq=eq.indexOf('—')===0;
-      bench.phen=phen; bench.eq=noEq?'':eq; bench.tag=tag; bench.ions=ions||'—';
-      bench.rows.push({n:bench.rows.length+1,reagent:r.formula+' '+r.name,volume:vol,phen:phen,eq:noEq?'—':eq});
-      renderBench();
-    }
-    $('#benchReagents').addEventListener('click',function(e){
-      var b=e.target.closest('.reagent'); if(!b) return;
-      bench.pick=b.dataset.r; renderBenchReagents();
-    });
-    $('#benchVolInput').addEventListener('input',function(e){
-      bench.vol=parseInt(e.target.value,10); $('#lblBenchVol').textContent=bench.vol+' mL'; renderBenchCylinder();
-    });
-    $('#benchAdd').addEventListener('click',addToBench);
-    $('#benchReset').addEventListener('click',function(){
-      bench={pick:bench.pick,vol:bench.vol,total:0,temp:25,look:'空',liquid:null,precip:null,gas:false,heat:false,contents:{},rows:[],phen:'从右侧试剂架选择一种试剂，设定体积后加入烧杯。',eq:'',tag:'等待加液',ions:'—'};
-      renderBench();
-    });
-    $('#benchCsv').addEventListener('click',function(){
-      if(!bench.rows.length){ $('#benchPhen').textContent='暂无数据：先把一种试剂加入烧杯。'; return; }
-      var lines=['步骤,加入试剂,体积/mL,现象,方程式'];
-      bench.rows.forEach(function(r){
-        lines.push([r.n,r.reagent,r.volume,r.phen,r.eq].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(','));
-      });
-      downloadCsv('溶液混合演示-操作记录.csv',lines);
-    });
-    $$('.subtab[data-chem]').forEach(function(b){
-      b.addEventListener('click',function(){
-        var which=b.dataset.chem;
-        $$('.subtab[data-chem]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('role','tab');x.setAttribute('aria-selected',x===b?'true':'false')});
-        $('#chem-bench').style.display=which==='bench'?'':'none';
-        $('#chem-co2').style.display=which==='co2'?'':'none';
-        if($('#chem-prep')) $('#chem-prep').style.display=which==='prep'?'':'none';
-        if($('#chem-titration')) $('#chem-titration').style.display=which==='titration'?'':'none';
-        if($('#chem-balance')) $('#chem-balance').style.display=which==='balance'?'':'none';
-        if($('#chem-limit')) $('#chem-limit').style.display=which==='limit'?'':'none';
-        if(which==='titration' && window.ChemTitration) window.ChemTitration.draw();
-        if(which==='balance' && window.ChemBalance) window.ChemBalance.onShow();
-        if(which==='limit' && window.ChemLimit) window.ChemLimit.onShow();
-      });
-    });
-    renderChem();
-    renderBench();
-    (function(){
-      function activateChemHash(){ var k=(location.hash||'').replace(/^#/,'').split('@')[0]; var b=document.querySelector('.subtab[data-chem="'+k+'"]'); if(b) b.click(); }
-      window.addEventListener('hashchange',activateChemHash); activateChemHash();
-    })();
-    if($('#benchSave')) $('#benchSave').addEventListener('click',function(){
-      if(!bench.rows.length){ $('#benchPhen').textContent='暂无数据：先加入试剂后再保存。'; return; }
-      var last=bench.rows[bench.rows.length-1];
-      LabNotebook.add({lab:'化学',experiment:'溶液混合演示',summary:bench.rows.length+' 步；总体积 '+bench.total+' mL；温度 '+bench.temp.toFixed(1)+' ℃；末步 '+last.reagent+' → '+last.phen+'；'+last.eq});
-    });
-    if($('#co2Save')) $('#co2Save').addEventListener('click',function(){
-      LabNotebook.add({lab:'化学',experiment:'实验室制取 CO₂',summary:'步骤 '+chem.correct+' / '+chemSteps.length+'；'+(chem.idx>=chemSteps.length?'已完成并生成结论':'进行中')});
-    });
-  }
-
+  var T=window.LabTools||{};
+  var $=T.$||function(s,r){return (r||document).querySelector(s)};
+  var $$=T.$$||function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var downloadCsv=T.downloadCsv, fitCanvas=T.fitCanvas, setFlow=T.setFlow, visualHref=T.visualHref;
+  var LabNotebook=window.LabNotebook;
+  var LabBase=window.LabBase;
   if(document.getElementById('view-model')){
   
     var CPK=(window.LabSci&&window.LabSci.cpk)||{};var cpkCol=function(el,fb){return (CPK[el]&&CPK[el].fill)||fb};var ATOM={H:{c:cpkCol('H','#f2f5f8'),r:0.34,label:'H',size:.34},C:{c:cpkCol('C','#6b7380'),r:0.42,label:'C',size:.42},O:{c:cpkCol('O','#ef5b5b'),r:0.44,label:'O',size:.44},N:{c:cpkCol('N','#5b8ef0'),r:0.44,label:'N',size:.44},Na:{c:cpkCol('Na','#a78bfa'),r:0.4,label:'Na⁺',size:.4},Cl:{c:cpkCol('Cl','#4ecb8f'),r:0.56,label:'Cl⁻',size:.56},S:{c:cpkCol('S','#e0b84f'),r:0.46,label:'S',size:.46},F:{c:cpkCol('F','#7ee787'),r:0.32,label:'F',size:.32},B:{c:cpkCol('B','#f08a6c'),r:0.4,label:'B',size:.4}};
@@ -1118,7 +28,7 @@
       atp:{name:'ATP（腺苷三磷酸）',group:'bio',en:'Adenosine triphosphate (ATP)',kind:'生物大分子结构',geometry:'腺苷 + 三个磷酸基团',polarity:'细胞内的直接能源物质',bondType:'高能磷酸键 · 磷酸二酯键',note:'ATP 由一分子腺苷和三个磷酸基团组成，结构简式 A—P～P～P；远离腺苷的高能磷酸键容易水解，释放能量供生命活动利用。',watch:'ATP ⇌ ADP + Pi + 能量：断裂的是远离腺苷的高能磷酸键；ATP 在细胞中含量少但转化极快，是细胞内的直接能源物质。',custom:'atp',legend:['腺苷（A）· 磷酸基团（P）','高能磷酸键（～）'],terms:[{zh:'腺苷三磷酸',en:'adenosine triphosphate (ATP)',note:'由腺苷和三个磷酸基团组成的高能磷酸化合物，是细胞的直接能源物质。'},{zh:'高能磷酸键',en:'high-energy phosphate bond',note:'ATP 中远离腺苷的磷酸基团之间的特殊化学键，水解时释放较多能量。'},{zh:'腺苷二磷酸',en:'adenosine diphosphate (ADP)',note:'ATP 脱去一个磷酸基团后形成的产物，可再接受能量重新合成 ATP。'},{zh:'磷酸基团',en:'phosphate group',note:'ATP 中带负电的 —PO₃²⁻ 基团，三个磷酸基团依次连接在腺苷上。'}]},
       cell:{name:'植物细胞亚显微结构',group:'bio',en:'Ultrastructure of a plant cell',kind:'细胞结构模型',geometry:'细胞壁 · 细胞膜 · 细胞质 · 细胞核 · 细胞器',polarity:'植物细胞（光合作用 + 呼吸作用）',bondType:'磷脂双分子层 · 纤维素细胞壁',note:'植物细胞最外层是细胞壁（主要成分纤维素和果胶），其内是细胞膜；细胞质中有细胞核、液泡、叶绿体、线粒体、内质网、高尔基体、核糖体等。叶绿体等可随胞质环流在细胞内运动。',watch:'细胞壁起支持和保护作用、具有全透性；细胞膜具有选择透过性；叶绿体是光合作用场所，线粒体是有氧呼吸主要场所；成熟植物细胞具有大液泡；细胞核是遗传信息库和代谢控制中心。',custom:'cell',legend:['细胞壁 / 细胞膜 / 细胞质','细胞核 · 叶绿体 · 线粒体 · 液泡 · 内质网 · 高尔基体'],terms:[{zh:'细胞壁',en:'cell wall',note:'植物细胞最外层结构，主要成分是纤维素和果胶，起支持和保护作用，具有全透性。'},{zh:'细胞膜',en:'cell membrane',note:'主要由磷脂双分子层和蛋白质构成，具有选择透过性，控制物质进出。'},{zh:'细胞质基质',en:'cytosol',note:'细胞质中除细胞器外的液体部分，是多种代谢反应的场所，可发生胞质环流。'},{zh:'叶绿体',en:'chloroplast',note:'植物细胞进行光合作用的细胞器，双层膜结构，内含叶绿素和类胡萝卜素。'},{zh:'液泡',en:'vacuole',note:'成熟植物细胞中大的单层膜细胞器，内含细胞液，调节细胞渗透压等。'},{zh:'细胞核',en:'nucleus',note:'遗传信息库和细胞代谢的控制中心，含核膜、核仁、染色质和核孔。'}]},
       animalcell:{name:'动物细胞亚显微结构',group:'bio',en:'Ultrastructure of an animal cell',kind:'细胞结构模型',geometry:'细胞膜 · 细胞质 · 细胞核 · 细胞器',polarity:'动物细胞（无细胞壁、叶绿体和大液泡）',bondType:'磷脂双分子层（无细胞壁）',note:'动物细胞最外层是细胞膜，没有细胞壁；细胞质中有细胞核、线粒体、内质网、高尔基体、核糖体、溶酶体、中心体等。中心体与细胞有丝分裂有关，溶酶体是细胞内的“消化车间”。',watch:'动物细胞无细胞壁、叶绿体和大液泡；溶酶体富含水解酶，能分解衰老、损伤的细胞器；中心体由两个互相垂直的中心粒及周围物质组成，存在于动物和低等植物细胞中。',custom:'animalcell',legend:['细胞膜 · 细胞核 · 线粒体 · 内质网','高尔基体 · 溶酶体 · 中心体 · 核糖体'],terms:[{zh:'细胞膜',en:'cell membrane',note:'主要由磷脂双分子层和蛋白质构成，具有选择透过性，控制物质进出；动物细胞最外层只有细胞膜，没有细胞壁。'},{zh:'溶酶体',en:'lysosome',note:'单层膜细胞器，内含多种水解酶，是细胞的“消化车间”，能分解衰老、损伤的细胞器，吞噬并杀死侵入细胞的病毒或细菌。'},{zh:'中心体',en:'centrosome',note:'由两个互相垂直排列的中心粒及周围物质组成，存在于动物和低等植物细胞中，与细胞的有丝分裂有关。'},{zh:'内质网',en:'endoplasmic reticulum (ER)',note:'由膜连接而成的网状结构，是蛋白质等大分子物质的合成、加工场所和运输通道。'},{zh:'高尔基体',en:'Golgi apparatus',note:'单层膜细胞器，对来自内质网的蛋白质进行加工、分类和包装，在动物细胞中与分泌物的形成有关。'},{zh:'核糖体',en:'ribosome',note:'无膜细胞器，是蛋白质合成的场所，真核细胞与原核细胞共有的细胞器。'}]},
-      prokcell:{name:'原核细胞（细菌）结构',group:'bio',en:'Prokaryotic cell (bacterium)',kind:'细胞结构模型',geometry:'荚膜 · 细胞壁 · 细胞膜 · 细胞质 · 拟核 · 质粒 · 鞭毛',polarity:'原核细胞（无核膜包被的细胞核）',bondType:'肽聚糖细胞壁 · 磷脂双分子层',note:'原核细胞没有被核膜包被的细胞核，遗传物质 DNA 集中在拟核区域；只有核糖体一种细胞器，没有内质网、高尔基体、线粒体、叶绿体等。细菌细胞外还有细胞壁，部分细菌具有荚膜和鞭毛。',watch:'拟核是环状 DNA 分子集中分布的区域，无核膜、无核仁；质粒是小型环状 DNA，常与抗生素抗性有关；蓝细菌无叶绿体但含光合色素，能进行光合作用。',custom:'prokcell',legend:['荚膜 · 细胞壁 · 细胞膜 · 鞭毛','拟核（环状 DNA）· 质粒 · 核糖体'],terms:[{zh:'拟核',en:'nucleoid',note:'原核细胞中 DNA 集中的区域，没有核膜包被，也没有核仁和染色质，只含一个环状 DNA 分子。'},{zh:'质粒',en:'plasmid',note:'原核细胞中除拟核之外的小型环状 DNA 分子，能自主复制，常作为基因工程载体，与抗生素抗性等有关。'},{zh:'核糖体',en:'ribosome',note:'原核细胞中唯一的细胞器，无膜结构，是蛋白质合成的场所。'},{zh:'细胞壁',en:'cell wall',note:'细菌细胞壁的主要成分是肽聚糖，起支持和保护作用；与植物细胞壁成分不同。'},{zh:'荚膜',en:'capsule',note:'部分细菌细胞壁外的一层黏液性物质，具有保护、黏附和抵抗吞噬等作用。'},{zh:'鞭毛',en:'flagellum',note:'部分细菌细胞表面的细长运动器官，能旋转推动细菌运动。'}]},
+      prokcell:{name:'原核细胞（细菌 / 蓝细菌 / 支原体）',group:'bio',en:'Prokaryotic cell (bacterium)',kind:'细胞结构模型',geometry:'荚膜 · 细胞壁 · 细胞膜 · 细胞质 · 拟核 · 质粒 · 鞭毛',polarity:'原核细胞（无核膜包被的细胞核）',bondType:'肽聚糖细胞壁 · 磷脂双分子层',note:'原核细胞没有被核膜包被的细胞核，遗传物质 DNA 集中在拟核区域；只有核糖体一种细胞器，没有内质网、高尔基体、线粒体、叶绿体等。细菌细胞外还有细胞壁，部分细菌具有荚膜和鞭毛。',watch:'拟核是环状 DNA 分子集中分布的区域，无核膜、无核仁；质粒是小型环状 DNA，常与抗生素抗性有关；蓝细菌无叶绿体但含光合色素，能进行光合作用。',custom:'prokcell',legend:['荚膜 · 细胞壁 · 细胞膜 · 鞭毛','拟核（环状 DNA）· 质粒 · 核糖体'],terms:[{zh:'拟核',en:'nucleoid',note:'原核细胞中 DNA 集中的区域，没有核膜包被，也没有核仁和染色质，只含一个环状 DNA 分子。'},{zh:'质粒',en:'plasmid',note:'原核细胞中除拟核之外的小型环状 DNA 分子，能自主复制，常作为基因工程载体，与抗生素抗性等有关。'},{zh:'核糖体',en:'ribosome',note:'原核细胞中唯一的细胞器，无膜结构，是蛋白质合成的场所。'},{zh:'细胞壁',en:'cell wall',note:'细菌细胞壁的主要成分是肽聚糖，起支持和保护作用；与植物细胞壁成分不同。'},{zh:'荚膜',en:'capsule',note:'部分细菌细胞壁外的一层黏液性物质，具有保护、黏附和抵抗吞噬等作用。'},{zh:'鞭毛',en:'flagellum',note:'部分细菌细胞表面的细长运动器官，能旋转推动细菌运动。'}]},
       efield:{name:'点电荷的电场与电势',group:'phys',en:'Electric field and potential of a point charge',kind:'静电场 · 2.5D 空间模型',geometry:'以点电荷为中心的球对称三维电场',polarity:'正电荷向外 / 负电荷向内',bondType:'库仑场（E = kQ/r²，φ = kQ/r）',note:'点电荷的电场沿半径方向、球对称分布：正电荷电场向外、电势为正且随距离降低；负电荷电场向内、电势为负并随距离趋近 0。等势面是以点电荷为球心的球面（投影为同心圆），图中地板网格与 X/Y/Z 轴标出三维空间。',watch:'E = kQ/r²，φ = kQ/r（k = 9.0×10⁹ N·m²/C²）；试探电荷受力 F = q₀E（同号相斥、异号相吸），电势能 Ep = q₀φ。拖动空白处旋转三维视角，滚轮缩放，按住黄色探针拖动读数。',custom:'efield',probe:[0.55,-0.25],srx:0.34,sry:-0.55,params:[{key:'q',label:'场源电荷 Q',min:-6,max:6,step:0.5,value:2,unit:'nC',signed:true},{key:'q0',label:'试探电荷 q₀',min:-2,max:2,step:0.5,value:1,unit:'nC',signed:true},{key:'showEq',label:'显示等势面',type:'check',value:true}],legend:['红：正电荷 · 蓝：负电荷 · 黄：探针与 E','粉：受力 F · 紫虚线：等势面'],terms:[{zh:'电场强度',en:'electric field strength',note:'E=F/q，矢量，方向为正电荷受力方向；点电荷场 E=kQ/r²。'},{zh:'电势',en:'electric potential',note:'φ=Ep/q，标量；点电荷场 φ=kQ/r，正电荷周围为正、负电荷周围为负。'},{zh:'等势面',en:'equipotential surface',note:'电势相等的点构成的面；沿电场线方向电势逐渐降低，等势面与电场线垂直。'},{zh:'电场线',en:'electric field line',note:'为描述电场人为画出的曲线，疏密表示场强大小，切线方向表示场强方向。'},{zh:'电势能',en:'electric potential energy',note:'Ep=qφ，标量；电场力做正功电势能减少，做负功电势能增加。'},{zh:'试探电荷',en:'test charge',note:'电量很小的点电荷，用来探测电场；所受电场力 F=q₀E。'}]},
       cap:{name:'平行板电容器中的匀强电场',group:'phys',en:'Uniform electric field in a parallel-plate capacitor',kind:'匀强电场 · 2.5D 空间模型',geometry:'两平行金属板之间的三维板间区域',polarity:'左板高电势、右板低电势',bondType:'匀强电场（E = U/d）',note:'两平行金属板间形成匀强电场：电场线由带正电的极板指向带负电的极板，等势面与极板平行且等间距（紫色半透明面），板间电势沿电场线方向均匀降低；板外为非匀强区。',watch:'E = U/d：增大电压 U 或减小板间距 d 都会使场强 E 增大；板间某点电势 φ = U·(d−x)/d（以负极板为零势面），板外为非匀强区。拖动空白处旋转三维视角，滚轮缩放，按住黄色探针拖动读数。',custom:'cap',probe:[0.1,-0.08],srx:0.3,sry:-0.62,params:[{key:'u',label:'电压 U',min:2,max:12,step:1,value:6,unit:'V'},{key:'d',label:'板间距 d',min:1,max:4,step:0.5,value:2,unit:'cm'}],legend:['红板 +U · 蓝板 0 V · 紫面：等势面','绿箭头：电场线 · 黄球：探针'],terms:[{zh:'匀强电场',en:'uniform electric field',note:'各点场强大小相等、方向相同的电场，电场线是等间距的平行直线。'},{zh:'电势差',en:'potential difference',note:'U=Ed（匀强电场），沿电场线方向电势降低。'},{zh:'电容',en:'capacitance',note:'C=Q/U，形容电容器容纳电荷的本领；平行板电容器 C=εS/(4πkd)。'},{zh:'电势能',en:'electric potential energy',note:'Ep=qφ；正电荷在电势高处电势能大，负电荷相反。'}]},
       deflect:{name:'带电粒子在匀强电场中的偏转',group:'phys',en:'Deflection of a charged particle in a uniform electric field',kind:'偏转电场 · 2.5D 空间模型',geometry:'两平行极板间的偏转电场与粒子轨迹',polarity:'上板高电势（红）、下板低电势（蓝）',bondType:'类平抛运动（a = eU₂/(md)）',note:'电子经加速电压 U₁ 加速后以 v₀ 垂直进入偏转电场；板间只受竖直方向电场力，做类平抛运动：沿板方向匀速，垂直板方向初速度为 0 的匀加速。纵向位移按比例放大显示。',watch:'qU₁ = ½mv₀²；a = eU₂/(md)；t = L/v₀；偏转位移 y = U₂L²/(4U₁d)；偏转角 tanθ = U₂L/(2U₁d)。增大 U₂ 或减小 U₁、d 都会使偏转增大；若 y > d/2 则打在极板上。',custom:'deflect',srx:0.32,sry:-0.52,params:[{key:'u1',label:'加速电压 U₁',min:200,max:2000,step:100,value:800,unit:'V'},{key:'u2',label:'偏转电压 U₂',min:10,max:200,step:10,value:80,unit:'V'},{key:'len',label:'板长 L',min:2,max:8,step:1,value:4,unit:'cm'},{key:'d',label:'板间距 d',min:1,max:4,step:0.5,value:2,unit:'cm'}],legend:['红板 + · 蓝板 − · 绿箭头：偏转电场','青线：电子轨迹 · 黄虚线：出射方向'],terms:[{zh:'带电粒子的加速',en:'acceleration of a charged particle',note:'qU=½mv²，电场力做功等于动能变化；v₀=√(2qU/m)。'},{zh:'类平抛运动',en:'projectile-like motion in a uniform field',note:'初速度与受力方向垂直：沿初速度方向匀速，沿受力方向匀加速。'},{zh:'偏转位移',en:'deflection displacement',note:'y=qUL²/(2mv₀²d)=U₂L²/(4U₁d)（由 qU₁=½mv₀² 代入）。'},{zh:'偏转角',en:'deflection angle',note:'tanθ=v_y/v₀=qUL/(mv₀²d)=U₂L/(2U₁d)；出射速度反向延长线过板长中点。'}]},
@@ -1219,6 +129,19 @@
       nacl:{ionic:true,cation:'Na⁺',anion:'Cl',anionLone:4}
     };
     Object.keys(LEWIS).forEach(function(k){ if(models[k]) models[k].lewis=LEWIS[k]; });
+    /* 0D（最简式 / 分子式）与 2D 结构简式：按 P-300「分子表示法 0D→2D→3D 阶梯」补全，H₂O 等逐项按化学式写法 */
+    var REP_EXTRA={
+      h2o:{simplest:'H₂O',formula:'H₂O',condensed:'H—O—H',repNote:'最简式 = 分子式 = H₂O；H₂O 是分子式不是结构简式，水无可省略的单键。'},
+      co2:{simplest:'CO₂',formula:'CO₂',condensed:'O=C=O',repNote:'最简式 = 分子式 = CO₂；结构简式 O=C=O 保留双键与直线形连接。'},
+      ch4:{simplest:'CH₄',formula:'CH₄',condensed:'CH₄',repNote:'最简式 = 分子式 = CH₄；甲烷只能写分子式/结构式，结构简式通常写 CH₄ 并注明正四面体。'},
+      nh3:{simplest:'NH₃',formula:'NH₃',condensed:'NH₃',repNote:'最简式 = 分子式 = NH₃；结构简式写 NH₃，空间构型为三角锥形。'},
+      c2h4:{simplest:'CH₂',formula:'C₂H₄',condensed:'CH₂=CH₂',repNote:'最简式 CH₂ ≠ 分子式 C₂H₄；结构简式保留碳碳双键，乙烯为平面形分子。'},
+      c2h2:{simplest:'CH',formula:'C₂H₂',condensed:'CH≡CH',repNote:'最简式 CH ≠ 分子式 C₂H₂；结构简式保留碳碳三键，乙炔为直线形分子。'},
+      c6h6:{simplest:'CH',formula:'C₆H₆',condensed:'C₆H₆',repNote:'最简式 CH ≠ 分子式 C₆H₆；苯环为平面正六边形，结构简式常用 C₆H₆ 或画苯环。'},
+      so2:{simplest:'SO₂',formula:'SO₂',condensed:'SO₂',repNote:'最简式 = 分子式 = SO₂；V 形分子，结构简式写 SO₂。'},
+      bf3:{simplest:'BF₃',formula:'BF₃',condensed:'BF₃',repNote:'最简式 = 分子式 = BF₃；平面三角形，结构简式写 BF₃。'}
+    };
+    Object.keys(REP_EXTRA).forEach(function(k){ if(models[k]) Object.assign(models[k], REP_EXTRA[k]); });
     function crystalKind(key){ return key==='nacl'?'nacl':key==='diamond'?'diamond':''; }
     var CRYSTAL_INFO={
       nacl:{pill:'NaCl · 面心立方',stats:[['6 : 6','配位数 Na⁺ : Cl⁻'],['4 : 4','晶胞内 Na⁺ : Cl⁻'],['282 pm','最近 Na⁺—Cl⁻'],['564 pm','晶胞边长 a']],formula:'均摊法：顶点 ×1/8 · 棱心 ×1/4 · 面心 ×1/2 · 体心 ×1 → Na⁺ = 8×1/8 + 6×1/2 = 4；Cl⁻ = 12×1/4 + 1 = 4；最简比 1 : 1 → 化学式 NaCl。<br>八面体配位：以体心 Cl⁻ 为中心，6 个最近 Na⁺ 位于正八面体六个顶点；反之每个 Na⁺ 也被 6 个 Cl⁻ 包围。'},
@@ -1277,7 +200,7 @@
     }
     function syncScopeUI(){
       var mk=scopeModelInfo(), bar=$('#modelScopeBar'), note=$('#modelScopeNote'), pickEl=$('#modelScopePick'), zbtn=$('#modelScopeZoom'), sw=$('#modelScopeSwitch');
-      if(bar) bar.hidden=!mk;
+      if(bar) bar.hidden=!mk; var pv=$('#modelProkVariant'); if(pv) pv.hidden=!(mk&&model.key==='prokcell');
       if(!mk){
         if(note){ note.hidden=true; note.innerHTML=''; }
         if(pickEl){ pickEl.hidden=true; pickEl.innerHTML=''; }
@@ -1312,10 +235,11 @@
     }
     function cycleScope(){ setScope(SCOPE_MODES[(SCOPE_MODES.indexOf(model.scope)+1)%SCOPE_MODES.length]); }
     function syncRepUI(){
-      var m=models[model.key], sw=$('#modelRepSwitch'), card=$('#repExplainCard'), styleSw=$('#lewisStyleSwitch');
+      var m=models[model.key], sw=$('#modelRepSwitch'), card=$('#repExplainCard'), styleSw=$('#lewisStyleSwitch'), zeroBar=$('#modelZeroBar'), zeroText=$('#modelZeroText');
       var molecular=!m.custom;
       if(sw) sw.hidden=!molecular;
       if(card) card.hidden=!molecular;
+      if(zeroBar) zeroBar.hidden=!molecular;
       if(!molecular){
         if(styleSw) styleSw.hidden=true;
         var hc=$('#modelCanvasHint'); if(hc && hc.dataset.baseHint) hc.innerHTML=hc.dataset.baseHint;
@@ -1324,16 +248,20 @@
         return;
       }
       if(!REP_INFO[model.mode] || (model.mode==='lewis' && !m.lewis)) model.mode='ball';
+      var is2d=model.mode==='lewis';
       $$('#modelRepSwitch .rep-btn').forEach(function(b){
-        if(b.dataset.rep==='lewis') b.hidden=!m.lewis;
-        var on=b.dataset.rep===model.mode;
+        var on=!is2d && b.dataset.rep===model.mode;
         b.classList.toggle('on',on); b.classList.toggle('primary',on);
         b.setAttribute('aria-pressed',on?'true':'false');
       });
-      var is2d=model.mode==='lewis';
-      if(styleSw) styleSw.hidden=!(is2d && m.lewis && !m.lewis.ionic);
+      if(zeroText){
+        zeroText.textContent = m.simplest ? ('最简式 ' + m.simplest + ' · 分子式 ' + (m.formula || '—') + (m.repNote ? ' · ' + m.repNote : '')) : '该模型暂无 0D 数据（最简式 / 分子式）。';
+      }
+      if(styleSw) styleSw.hidden=!m.lewis;
       $$('#lewisStyleSwitch .btn[data-lewis]').forEach(function(b){
-        var on=b.dataset.lewis===model.lewisStyle;
+        var ionic=m.lewis && m.lewis.ionic;
+        if(ionic && b.dataset.lewis!=='dot') b.hidden=true;
+        var on=is2d && b.dataset.lewis===model.lewisStyle;
         b.classList.toggle('on',on); b.classList.toggle('primary',on);
         b.setAttribute('aria-pressed',on?'true':'false');
       });
@@ -1348,15 +276,15 @@
       var h=$('#modelCanvasHint');
       if(h){
         if(!h.dataset.baseHint) h.dataset.baseHint=h.innerHTML;
-        h.innerHTML=is2d?'<b>当前为 2D 电子式 / 结构式</b>：滚轮缩放、双击复位；切换上方球棍/比例/棍状/叠层可看空间构型与原子相对大小。':h.dataset.baseHint;
+        h.innerHTML=is2d?'<b>当前为 2D 表示法（电子式 / 结构式 / 结构简式）</b>：滚轮缩放、双击复位；切回上方 3D 球棍/比例/棍状/叠层可看空间构型与原子相对大小。':h.dataset.baseHint;
       }
       var lg=$('#modelLegend'); if(lg) lg.style.display=is2d?'none':'';
       var info=REP_INFO[model.mode];
-      if($('#repExplainTitle')) $('#repExplainTitle').textContent=info.title;
+      if($('#repExplainTitle')) $('#repExplainTitle').textContent = is2d ? ('2D 表示法 · ' + (model.lewisStyle==='cond'?'结构简式':model.lewisStyle==='line'?'结构式':'电子式')) : info.title;
       if($('#repExplainText')) $('#repExplainText').textContent=info.text;
       if($('#repFocus')) $('#repFocus').textContent=info.focus;
       if($('#repLimit')) $('#repLimit').textContent=info.limit;
-      $$('#repCompare .rep-row[data-rep]').forEach(function(r){ r.classList.toggle('on',r.dataset.rep===model.mode); });
+      $$('#repCompare .rep-row[data-rep]').forEach(function(r){ r.classList.toggle('on', (is2d && r.dataset.rep==='lewis') || (!is2d && r.dataset.rep===model.mode)); });
       syncCrystalUI();
     }
     var mCanvas=$('#modelCanvas'), mCtx=mCanvas.getContext('2d');
@@ -1488,7 +416,7 @@
     var lookupForm=$('#modelLookupForm');
     if(lookupForm) lookupForm.addEventListener('submit',function(e){ e.preventDefault(); handleModelLookup(); });
     function syncModelInfo(){
-      var m=models[model.key];
+      var m=models[model.key]; if(model.key==='prokcell'&&window.LabScope&&LabScope.info){ var pi=LabScope.info('prokcell','schema'); m=Object.assign({},m,{name:pi.title,en:pi.en,note:pi.note,watch:pi.watch,geometry:pi.geometry,bondType:pi.bondType}); }
       if(m.params) m.params.forEach(function(p){ if(typeof model.params[p.key]==='undefined') model.params[p.key]=p.value; });
       $('#modelTitle').textContent=m.name;
       $('#modelKind').textContent=m.kind;
@@ -1937,20 +865,20 @@
       }
       ctx.restore();
     }
-    function drawAnimalCell(ctx,w,h){
+    function drawAnimalCell(ctx,w,h){ if(w<140||h<100) return;
       var t=model.t||0, cx=w/2, small=w<560, cy=h*(small?0.46:0.49), cw=Math.min(w*0.86,760), ch=Math.min(h*(small?0.50:0.56),280);
       var rx=cw*0.45, ry=ch*0.41;
       ctx.save();
       ctx.fillStyle='rgba(111,183,217,.07)'; ctx.strokeStyle='#7fd3ff'; ctx.lineWidth=4;
       ctx.beginPath(); ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
       ctx.strokeStyle='rgba(191,230,245,.72)'; ctx.lineWidth=1.6;
-      ctx.beginPath(); ctx.ellipse(cx,cy,rx-6,ry-6,0,0,Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx,cy,Math.max(1,rx-6),Math.max(1,ry-6),0,0,Math.PI*2); ctx.stroke();
       for(var mp=0;mp<20;mp++){
         var ma=mp*Math.PI*2/20+0.1;
         ctx.fillStyle='rgba(191,230,245,.55)'; ctx.beginPath(); ctx.arc(cx+Math.cos(ma)*(rx-3),cy+Math.sin(ma)*(ry-3),1.8,0,Math.PI*2); ctx.fill();
       }
       ctx.save();
-      ctx.beginPath(); ctx.ellipse(cx,cy,rx-10,ry-10,0,0,Math.PI*2); ctx.clip();
+      ctx.beginPath(); ctx.ellipse(cx,cy,Math.max(1,rx-10),Math.max(1,ry-10),0,0,Math.PI*2); ctx.clip();
       for(var rr=0;rr<30;rr++){
         var ra=rr*2.17+t*0.05, rrad=0.25+((rr*7)%11)/15, rxp=cx+Math.cos(ra)*rx*rrad, ryp=cy+Math.sin(ra)*ry*rrad;
         ctx.fillStyle='rgba(127,211,255,.62)'; ctx.beginPath(); ctx.arc(rxp+Math.sin(t*1.1+rr)*1.4,ryp+Math.cos(t*.8+rr)*1.2,1.5+((rr%3)*.5),0,Math.PI*2); ctx.fill();
@@ -2017,7 +945,7 @@
       }
       ctx.restore();
     }
-    function drawProkCell(ctx,w,h){
+    function drawProkCell(ctx,w,h){ if(window.LabScope&&LabScope.prokType&&LabScope.prokType()!=='bacteria'&&LabScope.drawProkSchema){ LabScope.drawProkSchema(ctx,w,h,LabScope.prokType(),model.t||0,w<560); return; }
       var t=model.t||0, cx=w/2, small=w<560, cy=h*(small?0.47:0.49), cellW=Math.min(w*0.66,680), cellH=Math.min(h*(small?0.34:0.38),170);
       var bx=cx-cellW/2-Math.min(w*0.04,28), by=cy-cellH/2, rad=cellH*0.42;
       ctx.save();
@@ -2412,9 +1340,28 @@
       ctx.textAlign='left'; ctx.textBaseline='alphabetic';
       ctx.font='12px "Microsoft YaHei"';
       ctx.fillStyle='rgba(155,172,194,.92)';
-      ctx.fillText(style==='line'?'2D 结构式 · 短线 = 共价键（双键 2 条、三键 3 条）':'2D 电子式（Lewis 点式）· 每个黄点 = 1 个最外层电子',14,20);
+      ctx.fillText(style==='line'?'2D 结构式 · 短线 = 共价键（双键 2 条、三键 3 条）':style==='cond'?'2D 结构简式 · 省略单键，保留双键、三键与官能团':'2D 电子式（Lewis 点式）· 每个黄点 = 1 个最外层电子',14,20);
       ctx.fillStyle='rgba(139,155,176,.78)';
-      ctx.fillText(style==='line'?'结构式不标孤对电子 · 空间构型请切回球棍模型':'共用电子对在两个原子之间 · 孤对电子只属于一个原子 · 2D 不表示空间构型',14,38);
+      ctx.fillText(style==='line'?'结构式不标孤对电子 · 空间构型请切回球棍模型':style==='cond'?'结构简式看连接关系 · 真实空间几何请切回 3D 球棍 / 空间填充':'共用电子对在两个原子之间 · 孤对电子只属于一个原子 · 2D 不表示空间构型',14,38);
+      if(style==='cond'){
+        var ex=REP_EXTRA[model.key]||{}, txt=ex.condensed||m.formula||'—';
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.font='700 '+Math.max(28,Math.min(48,w*0.055))+'px "Microsoft YaHei",Consolas,sans-serif';
+        ctx.fillStyle='#e6f3ff'; ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=6;
+        ctx.fillText(txt,w/2,h/2);
+        ctx.shadowBlur=0; ctx.font='13px "Microsoft YaHei"'; ctx.fillStyle='rgba(155,172,194,.92)';
+        ctx.fillText('结构简式：省略单键，保留双键、三键与官能团',w/2,h/2+54);
+        if(ex.repNote){
+          ctx.font='12px "Microsoft YaHei"'; ctx.fillStyle='rgba(139,155,176,.86)';
+          var maxW=Math.max(220,w-100), line='', y=h/2+78;
+          for(var ci=0;ci<ex.repNote.length;ci++){
+            var ch=ex.repNote[ci];
+            if(ctx.measureText(line+ch).width>maxW){ ctx.fillText(line,w/2,y); y+=18; line=ch; } else line+=ch;
+          }
+          if(line) ctx.fillText(line,w/2,y);
+        }
+        ctx.restore(); return;
+      }
       function chip(p,text,color,r){
         ctx.save();
         ctx.beginPath(); ctx.arc(p.x,p.y,r,0,Math.PI*2);
@@ -2707,12 +1654,12 @@
       ctx.restore();
     }
     function drawModel(){
-      if(!$('#view-model').classList.contains('on')) return;
+      if(!$('#view-model').classList.contains('on') || $('#modelView').style.display==='none') return;
       var m0=models[model.key];
       if(m0 && m0.custom && (m0.group==='bio' || m0.animated)){
         if(!model.bioRaf){ model._bt=0; model.bioRaf=requestAnimationFrame(bioLoop); }
       }else if(model.bioRaf){ cancelAnimationFrame(model.bioRaf); model.bioRaf=0; }
-      var size=fitCanvas(mCanvas), w=size.w, h=size.h, ctx=mCtx;
+      var size=fitCanvas(mCanvas), w=size.w, h=size.h, ctx=mCtx; if(w<2||h<2) return;
       model._w=w; model._h=h;
       ctx.clearRect(0,0,w,h);
       var m=models[model.key], atoms=m.atoms, bonds=m.bonds;
@@ -2735,7 +1682,7 @@
       if(m.custom==='prokcell'){ drawProkCell(ctx,w,h); return; }
       var mode=REP_INFO[model.mode]?model.mode:'ball';
       if(mode==='lewis'){
-        if(m.lewis){ drawLewis(ctx,w,h,m,(model.lewisStyle==='line'&&!m.lewis.ionic)?'line':'dot'); return; }
+        if(m.lewis){ var st=model.lewisStyle||'dot'; if((st==='line'||st==='cond')&&m.lewis.ionic) st='dot'; drawLewis(ctx,w,h,m,st); return; }
         mode='ball';
       }
       var cx=w/2, cy=h/2, d=7.5;
@@ -2983,7 +1930,7 @@
     }
     function bioLoop(ts){
       var mk=models[model.key];
-      if(!mk || !mk.custom || (mk.group!=='bio' && !mk.animated) || !$('#view-model').classList.contains('on') || document.hidden){
+      if(!mk || !mk.custom || (mk.group!=='bio' && !mk.animated) || !$('#view-model').classList.contains('on') || document.hidden || $('#modelView').style.display==='none' || $('#modelView').offsetParent===null){
         model.bioRaf=0; model._bt=0; model._dt=0; return;
       }
       if(!model._bt) model._bt=ts;
@@ -3024,7 +1971,13 @@
     });
     $('#lewisStyleSwitch').addEventListener('click',function(e){
       var b=e.target.closest('.btn[data-lewis]'); if(!b) return;
-      model.lewisStyle=b.dataset.lewis==='line'?'line':'dot';
+      var mk=models[model.key];
+      if(!mk || !mk.lewis) return;
+      var st=b.dataset.lewis;
+      if(st!=='dot' && st!=='line' && st!=='cond') st='dot';
+      if(mk.lewis.ionic && st!=='dot') st='dot';
+      model.lewisStyle=st;
+      model.mode='lewis';
       syncRepUI(); drawModel();
     });
     if($('#naclCellToggle')) $('#naclCellToggle').addEventListener('click',function(){
@@ -3111,11 +2064,17 @@
       else if(e.key==='-'||e.key==='_'){ model.zoom=Math.max(.55,model.zoom-0.08); $('#modelZoom').value=String(model.zoom); }
       else if(e.key===' '){ $('#modelSpin').click(); }
       else if(e.key==='r'||e.key==='R'){ resetView(); }
-      else if(e.key>='1' && e.key<='5'){
+      else if(e.key>='1' && e.key<='7'){
         if(!mk.custom){
-          var reps=['ball','space','stick','overlay','lewis'];
-          var nextRep=reps[Number(e.key)-1];
-          if(nextRep && nextRep!==model.mode && (nextRep!=='lewis' || mk.lewis)){ model.mode=nextRep; syncRepUI(); }
+          if(e.key>='1' && e.key<='4'){
+            var reps=['ball','space','stick','overlay'];
+            var nextRep=reps[Number(e.key)-1];
+            if(nextRep && nextRep!==model.mode){ model.mode=nextRep; syncRepUI(); }
+          } else if(mk.lewis){
+            var sty=e.key==='5'?'dot':e.key==='6'?'line':'cond';
+            if(mk.lewis.ionic) sty='dot';
+            model.mode='lewis'; model.lewisStyle=sty; syncRepUI();
+          }
         }
       }
       else { handled=false; }
@@ -3278,16 +2237,11 @@
     window.addEventListener('hashchange',selectModelFromHash);
     if($('#modelInfo')) $('#modelInfo').addEventListener('click',function(e){
       var b=e.target.closest('.el-link'); if(b && window.ModelPeriodic) window.ModelPeriodic.open(b.dataset.el);
-    });
+    }); window.addEventListener('lab:prokchange',function(){ model.scopePick=null; syncModelInfo(); drawModel(); });
     if($('#modelSave')) $('#modelSave').addEventListener('click',function(){
       var m=models[model.key];
       LabNotebook.add({lab:'模型',experiment:m.name,summary:m.kind+'；'+(m.geometry||'')+'；'+(m.polarity||'')+'；键角 '+(m.angle?m.angle[3]:'—')+'；'+(m.length||'')});
     });
   }
+})();
 
-  LabNotebook.init();
-  LabBase.init();
-  LabPalette.init();
-  try{ if(window.parent!==window) window.parent.postMessage({type:'lab-prototype-ready',version:'0.2.0'},'*'); }catch(e){}
-})();
-})();

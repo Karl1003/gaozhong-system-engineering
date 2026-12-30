@@ -53,6 +53,10 @@ function validateRegistry() {
     if (!Array.isArray(s.command) || !s.command.length || s.command.some((x) => typeof x !== 'string' || !x.trim())) errors.push(`${s.id}: command 为空或含非字符串`);
     if (!s.accept) errors.push(`${s.id}: 缺少 accept 验收`);
     if (s.outputs !== undefined && (!Array.isArray(s.outputs) || s.outputs.some((x) => typeof x !== 'string'))) errors.push(`${s.id}: outputs 必须为字符串数组`);
+    if (s.timeoutMs !== undefined) {
+      const t = Number(s.timeoutMs);
+      if (!Number.isFinite(t) || t < 1000) errors.push(`${s.id}: timeoutMs 必须为 ≥1000 的毫秒数`);
+    }
   }
   const workflowIds = new Set();
   for (const w of workflows) {
@@ -120,9 +124,10 @@ function runStep(step) {
   if (skill.manual && !allowManual) return { skill: skill.id, status: 'skipped', ms: 0, detail: '手动步骤，加 --allow-manual 才执行', command: skill.command.join(' ') };
   const started = Date.now();
   const cmd = resolveCommand(skill.command);
-  const r = spawnSync(cmd[0], cmd.slice(1), { cwd: root, encoding: 'utf8', timeout: 300000 });
+  const timeoutMs = Number.isFinite(Number(skill.timeoutMs)) && Number(skill.timeoutMs) >= 1000 ? Number(skill.timeoutMs) : 300000;
+  const r = spawnSync(cmd[0], cmd.slice(1), { cwd: root, encoding: 'utf8', timeout: timeoutMs });
   const ms = Date.now() - started;
-  const output = ((r.stdout || '') + (r.stderr || '') + (r.error ? '\n' + r.error.message : '')).trim();
+  const output = ((r.stdout || '') + (r.stderr || '') + (r.error ? '\n' + (r.error.code === 'ETIMEDOUT' ? `命令超时（${Math.round(timeoutMs / 1000)}s）` : r.error.message) : '')).trim();
   const tail = output.split(/\r?\n/).filter((line) => line.trim()).slice(-3).join(' | ');
   return { skill: skill.id, status: !r.error && r.status === 0 ? 'pass' : 'fail', ms, exitCode: r.status, detail: tail, command: skill.command.join(' '), outputs: snapshotOutputs(skill) };
 }

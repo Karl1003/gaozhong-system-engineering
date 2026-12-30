@@ -20,7 +20,7 @@
     // 动效
     motion: true, micro: true, kinetic: true, parallax: true, cursor: true,
     // 布局
-    railIcon: false, rightRail: false, startView: 'today',
+    railIcon: false, rightRail: false, startView: 'today', openMode: 'current',
     fontBody: 'noto-sans-sc', fontDisplay: 'noto-serif-sc', fontMono: 'jetbrains-mono',
     fontReading: 'noto-serif-sc', fontUi: 'inter', fontData: 'jetbrains-mono', fontAccent: 'lxgw-wenkai',
     // 通用
@@ -191,8 +191,10 @@
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
       var s = Object.assign({}, DEFAULTS, raw);
-      /* 右栏改为悬浮便签：旧配置一次性迁到默认隐藏，之后仍可手动打开 */
-      if (!raw.railFloatV2) { s.rightRail = false; s.railFloatV2 = 1; }
+      /* 右栏是可选面板：默认收起，只有用户点顶栏 ◫ 才打开；一次性重置上一版自动打开的状态，之后完全听用户的 */
+      if (raw.railChoiceV2 !== 1) { s.railChoiceV2 = 1; s.rightRail = false; s.railFloatV2 = 1; }
+      /* 旧版右栏悬浮便签迁移兼容 */
+      else if (!raw.railFloatV2) { s.rightRail = false; s.railFloatV2 = 1; }
       /* 旧版只有 xy-theme：首次迁移成明确昼/夜，之后只认 wb-settings-v1 */
       if (!raw.theme) {
         var legacy = null;
@@ -303,6 +305,10 @@
     html.setAttribute('data-inc', [s.micro ? 'micro' : '', s.kinetic ? 'kinetic' : '', s.parallax ? 'parallax' : ''].filter(Boolean).join(' '));
     body.dataset.wbBase = s.base;
     body.dataset.theme = night ? 'dark' : 'light';
+    try {
+      localStorage.setItem('wb-lab-base-v1', s.base === 'soviet' ? 'soviet' : 'coldlight');
+      localStorage.setItem('wb-lab-theme-v1', night ? 'night' : 'day');
+    } catch (e) {}
     if (!opts.preview && opts.syncLegacy) {
       try { localStorage.setItem('xy-theme', body.dataset.theme); localStorage.setItem('dsh-theme', body.dataset.theme); } catch (e) {}
     }
@@ -614,6 +620,12 @@
       }).join('') +
       '</tbody><tfoot><tr><td>合计</td><td>' + sum + '%</td><td>四种风格合成一套基底</td></tr></tfoot></table>';
   }
+  function baseIcon(k) {
+    if (k === 'soviet') {
+      return '<i class="wb-base-ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.6l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L6 9.9l7.1-.7z" fill="currentColor"/><path d="M8 26.6h16M11 29.4h10" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></i>';
+    }
+    return '<i class="wb-base-ic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="10.2"/><circle cx="16" cy="16" r="5.4" opacity=".72"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg></i>';
+  }
   function panesHTML() {
     if (!DRAFT) DRAFT = normalize(Object.assign({}, S));
     return '' +
@@ -621,7 +633,7 @@
       '<h3>外观</h3><p class="d">基底给配色、材质与结构；选中即整套生效。</p>' +
       row('基底', '现役两套完整基底；归档旧配置仅保留兼容，不供新选。',
         '<div class="wb-bases" id="wbBases">' + ACTIVE_BASES.map(function (b) {
-          return '<button class="wb-base" data-base="' + b.k + '"><b style="background:' + b.c + '"></b><span>' + b.n + '</span><small>' + b.d + '</small></button>';
+          return '<button class="wb-base" data-base="' + b.k + '"><b style="background:' + b.c + '"></b>' + baseIcon(b.k) + '<span>' + b.n + '</span><small>' + b.d + '</small></button>';
         }).join('') + '</div>', true) +
       baseDocHtml(DRAFT.base) +
       row('明暗', '与顶栏 ☾/☀ 同一套状态：在这里改，顶栏图标立刻跟着变；选「自动」时按 19:00–7:00 判夜。',
@@ -715,6 +727,7 @@
       row('启动时打开', '下次打开工作台直接进入这一页；日常临时切换仍点左侧导航。', '<select id="wbStartView">' + VIEWS.map(function (v) {
         return '<option value="' + v[0] + '">' + v[1] + '</option>';
       }).join('') + '</select>') +
+      row('默认打开方式', '工具、实验室与学科入口默认怎么打开；每个入口仍可临时选另一种。', '<select id="wbOpenMode"><option value="current">当前页打开</option><option value="new">新窗口打开</option></select>') +
       row('界面语言', '当前版本只提供简体中文，选择器保留为后续多语言入口。', '<span class="wb-tag" style="font:11px var(--mono,monospace);color:var(--tx3)">简体中文（中国）· 固定</span>') +
       row('新手引导', '第一次打开会自动出现，教你认识主架构与各板块；随时可跳过或按 Esc 退出。这里可以随时重看，网页版同样可用。', '<div class="wb-actions-row"><button class="wb-btn" type="button" data-action="open-onboarding">从头看架构</button><button class="wb-btn" type="button" data-action="open-onboarding-current">看当前板块</button></div>') +
       '<div class="wb-sound-group">助手记忆</div>' +
@@ -960,6 +973,8 @@
         paintDraft(); markDirty();
       });
     });
+    var wbOpenModeEl = document.getElementById('wbOpenMode');
+    if (wbOpenModeEl) wbOpenModeEl.addEventListener('change', function (e) { DRAFT.openMode = e.target.value === 'new' ? 'new' : 'current'; markDirty(); });
     document.getElementById('wbStartView').addEventListener('change', function (e) {
       DRAFT.startView = e.target.value; markDirty();
     });
@@ -1198,6 +1213,7 @@
     });
     root.querySelectorAll('[data-sw]').forEach(function (el) { el.checked = !!d[el.dataset.sw]; });
     root.querySelector('#wbStartView').value = d.startView;
+    var wbOpenModePaint = root.querySelector('#wbOpenMode'); if (wbOpenModePaint) wbOpenModePaint.value = d.openMode || 'current';
     var wbTaskMinPaint = root.querySelector('#wbTaskMin');
     if (wbTaskMinPaint) wbTaskMinPaint.value = d.taskMinutes;
     paintBgmSummary();

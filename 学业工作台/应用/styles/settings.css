@@ -302,3 +302,238 @@ body.rail-compact .nav{padding-top:2px}
     margin-left: 8px;
   }
 }
+
+/* ============================================================
+   M5D164 设置中心：留白、卡片化字段 + BGM 全库曲库
+   结构不动，只把原有扁平字段行改成轻卡片；声音页新增曲库浏览器
+   ============================================================ */
+.wb-set__sheet {
+  width: min(1120px, calc(100vw - 40px));
+  height: min(790px, calc(100vh - 48px));
+  border-radius: 22px;
+}
+.wb-set__head { padding: 18px 24px 16px 26px; gap: 16px; }
+.wb-set__title h2 { font-size: 25px; letter-spacing: .01em; }
+.wb-set__meta {
+  padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--tx) 4%, transparent); white-space: nowrap;
+}
+.wb-set__x { width: 36px; height: 36px; border-radius: 12px; transition: background .16s, color .16s, border-color .16s; }
+.wb-set__body { grid-template-columns: 204px minmax(0, 1fr); }
+.wb-set__nav { padding: 14px 12px; gap: 5px; }
+.wb-set__nav button { padding: 6px 10px; border-radius: 12px; gap: 10px; transition: background .18s, color .18s, border-color .18s; }
+.wb-set__nav button i {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+  background: color-mix(in srgb, var(--tx) 6%, transparent); font-size: 13px; line-height: 1; opacity: 1;
+}
+.wb-set__nav button.on i { background: color-mix(in srgb, var(--blue, #5b93ff) 24%, transparent); }
+.wb-set__panes { padding: 20px 26px 30px; }
+.wb-pane h3 { font-size: 17px; }
+.wb-pane .d { max-width: 78ch; margin-bottom: 16px; }
+
+.wb-row {
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: 14px; padding: 13px 15px; margin: 0 0 9px;
+  background: color-mix(in srgb, var(--panel2, var(--panel)) 74%, transparent);
+  gap: 16px; transition: border-color .18s, background .18s;
+}
+.wb-row:first-of-type { border-top: 1px solid color-mix(in srgb, var(--line) 82%, transparent); }
+.wb-row:hover { border-color: color-mix(in srgb, var(--line2, var(--line)) 90%, transparent); }
+.wb-row > label { font-size: 13px; font-weight: 600; line-height: 1.45; }
+.wb-row > label span { margin-top: 3px; line-height: 1.6; }
+.wb-seg { border-radius: 999px; padding: 4px; gap: 2px; }
+.wb-seg button { border-radius: 999px; padding: 6px 12px; transition: background .16s, color .16s; }
+.wb-base, .wb-base-doc { border-radius: 14px; }
+.wb-note { border-radius: 12px; padding: 11px 13px; line-height: 1.72; }
+.wb-btn {
+  border-radius: 999px; padding: 7px 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  transition: border-color .16s, background .16s, transform .16s;
+}
+.wb-btn:hover { transform: translateY(-1px); }
+.wb-btn:active { transform: translateY(0); }
+.wb-actions-row { gap: 8px; }
+
+/* 声音页分组 */
+.wb-sound-group {
+  display: flex; align-items: center; gap: 10px;
+  margin: 20px 0 10px; padding-top: 0; border-top: 0;
+  font-size: 11.5px; letter-spacing: .1em; color: var(--tx2); font-weight: 700;
+}
+.wb-sound-group:first-of-type { margin-top: 4px; }
+.wb-sound-group::after {
+  content: ""; flex: 1 1 auto; min-width: 24px; height: 1px;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+}
+.wb-sound-count { font-weight: 500; letter-spacing: 0; font-size: 11px; color: var(--tx3); }
+
+/* BGM 当前方案卡 */
+.wb-sound-hero {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: 14px; margin: 2px 0 12px; padding: 15px 17px;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue, #5b93ff) 12%, var(--panel2, var(--panel))) 0%, var(--panel2, var(--panel)) 62%);
+  overflow: hidden;
+}
+.wb-sound-hero::after {
+  content: ""; position: absolute; right: -36px; bottom: -58px; width: 180px; height: 180px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blue, #5b93ff) 18%, transparent), transparent 68%);
+}
+.wb-sound-hero__main { position: relative; z-index: 1; display: grid; gap: 3px; min-width: 0; }
+.wb-sound-kicker { font: 10px/1.4 var(--mono, monospace); letter-spacing: .16em; color: var(--tx3); }
+.wb-sound-hero b { font-size: 16.5px; line-height: 1.35; color: var(--tx); overflow-wrap: anywhere; }
+.wb-sound-hero small { color: var(--tx3); font-size: 12px; line-height: 1.55; }
+.wb-sound-hero__acts { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.wb-sound-hero.is-previewing { border-color: color-mix(in srgb, var(--amber, #d6a566) 62%, var(--line)); }
+.wb-sound-hero.is-previewing .wb-sound-kicker::before { content: "● "; color: var(--amber, #d6a566); animation: wbPulse 1.2s ease-in-out infinite; }
+@keyframes wbPulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+
+/* BGM 工具栏 */
+.wb-bgm-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 11px; }
+.wb-bgm-chips {
+  display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--panel2, var(--panel)) 82%, transparent);
+}
+.wb-chip {
+  border: 0; border-radius: 999px; background: transparent; color: var(--tx2);
+  padding: 5px 10px; font: 12px/1.25 inherit; cursor: pointer; white-space: nowrap;
+  transition: background .16s, color .16s;
+}
+.wb-chip:hover { color: var(--tx); background: color-mix(in srgb, var(--tx) 7%, transparent); }
+.wb-chip.on { background: var(--tx); color: var(--bg); font-weight: 700; }
+.wb-bgm-search {
+  display: flex; align-items: center; gap: 6px; flex: 1 1 230px; min-width: 190px; min-height: 32px;
+  padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--panel2, var(--panel)) 82%, transparent); color: var(--tx3);
+}
+.wb-bgm-search:focus-within { border-color: color-mix(in srgb, var(--blue, #5b93ff) 55%, var(--line)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue, #5b93ff) 16%, transparent); }
+.wb-bgm-search > span:first-child { font-size: 13px; opacity: .8; }
+.wb-bgm-search input { flex: 1 1 auto; width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--tx); font: 12.5px/1.3 inherit; padding: 7px 0; }
+.wb-bgm-search input::placeholder { color: var(--tx3); opacity: 1; }
+.wb-bgm-count { flex: none; margin-left: 4px; font: 11px/1.2 var(--mono, monospace); color: var(--tx3); white-space: nowrap; }
+
+/* 曲库卡片 */
+.wb-track-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 10px;
+  max-height: 430px; overflow: auto; padding: 2px 4px 8px 2px; scrollbar-gutter: stable;
+}
+.wb-track {
+  position: relative; display: grid; gap: 8px; min-width: 0;
+  padding: 12px 12px 11px; border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: 14px; background: color-mix(in srgb, var(--panel2, var(--panel)) 88%, transparent);
+  transition: border-color .18s, transform .18s, background .18s, box-shadow .18s;
+}
+.wb-track:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--blue, #5b93ff) 42%, var(--line)); }
+.wb-track.on {
+  border-color: var(--blue, #5b93ff);
+  background: color-mix(in srgb, var(--blue, #5b93ff) 9%, var(--panel2, var(--panel)));
+  box-shadow: 0 8px 20px -16px color-mix(in srgb, var(--blue, #5b93ff) 70%, transparent);
+}
+.wb-track.is-previewing { border-color: var(--amber, #d6a566); box-shadow: 0 0 0 2px color-mix(in srgb, var(--amber, #d6a566) 20%, transparent); }
+.wb-track__meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.wb-track__tag {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  font: 10.5px/1.4 var(--mono, monospace); color: var(--tx3);
+}
+.wb-track__tag.is-coldlight { color: var(--blue, #5b93ff); border-color: color-mix(in srgb, var(--blue, #5b93ff) 40%, var(--line)); }
+.wb-track__tag.is-soviet { color: var(--rose, #e08a72); border-color: color-mix(in srgb, var(--rose, #e08a72) 40%, var(--line)); }
+.wb-track__title { font-size: 13.5px; line-height: 1.45; color: var(--tx); font-weight: 650; overflow-wrap: anywhere; }
+.wb-track__sub { font-size: 11.5px; color: var(--tx3); line-height: 1.5; }
+.wb-track__acts { display: flex; gap: 6px; margin-top: auto; }
+.wb-track__acts .wb-btn { flex: 1 1 0; padding: 6px 8px; font-size: 12px; white-space: nowrap; }
+.wb-track__pick.on { border-color: color-mix(in srgb, var(--blue, #5b93ff) 60%, var(--line)); }
+.wb-track__preview.is-on { border-color: color-mix(in srgb, var(--amber, #d6a566) 70%, var(--line)); color: var(--amber, #d6a566); }
+.wb-track-empty {
+  grid-column: 1 / -1; padding: 26px 12px; text-align: center; font-size: 12.5px;
+  color: var(--tx3); border: 1px dashed var(--line); border-radius: 14px;
+}
+.wb-sound-group #wbVoice, .wb-sound-group #wbVoiceEn { max-width: 260px; text-overflow: ellipsis; }
+
+/* 朗读声音模板：卡片可选、点选即试听 */
+.wb-voice-block { margin: 4px 0 12px; }
+.wb-voice-block__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 7px; }
+.wb-voice-block__head b { font-size: 13px; font-weight: 650; color: var(--tx); }
+.wb-voice-block__head span { font-size: 11.5px; color: var(--tx2); }
+.wb-voice-tpls { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: 8px; }
+.wb-voice-tpl {
+  display: grid; gap: 4px; align-content: start; min-width: 0; padding: 10px 11px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--panel2); color: var(--tx);
+  text-align: left; font: inherit; cursor: pointer;
+  transition: border-color .16s, background .16s, transform .16s, box-shadow .16s;
+}
+.wb-voice-tpl:hover { border-color: color-mix(in srgb, var(--teal) 55%, var(--line2)); transform: translateY(-1px); }
+.wb-voice-tpl:active { transform: translateY(0); }
+.wb-voice-tpl:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.wb-voice-tpl.on {
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 11%, var(--panel2));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--teal) 28%, transparent);
+}
+.wb-voice-tpl__top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.wb-voice-tpl__top b { font-size: 13.5px; line-height: 1.35; color: var(--tx); font-weight: 700; }
+.wb-voice-tpl__top i { flex: 0 0 auto; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--tx2); white-space: nowrap; }
+.wb-voice-tpl.on .wb-voice-tpl__top i { color: var(--teal); }
+.wb-voice-tpl small { font-size: 11.5px; line-height: 1.45; color: var(--tx2); }
+.wb-voice-tpl__voice { font-size: 11px; line-height: 1.4; color: var(--tx2); }
+.wb-voice-empty { grid-column: 1 / -1; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; color: var(--tx2); font-size: 12px; }
+.wb-sound-hint { margin: 2px 0 12px; color: var(--tx2); font-size: 12px; line-height: 1.55; }
+.wb-more-voices { margin: 2px 0 4px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--panel2) 72%, transparent); }
+.wb-more-voices > summary { cursor: pointer; padding: 9px 12px; color: var(--tx2); font-size: 12.5px; font-weight: 650; }
+.wb-more-voices > summary:hover { color: var(--tx); }
+.wb-more-voices__body { display: grid; gap: 8px; padding: 2px 12px 12px; }
+.wb-inline--voice { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wb-inline--voice b { flex: 0 0 64px; font-size: 12px; color: var(--tx2); font-weight: 600; }
+.wb-inline--voice select { flex: 1 1 220px; max-width: 100%; }
+html[data-base="soviet"] .wb-voice-tpl,
+html[data-base="soviet"] .wb-more-voices { border-radius: 0; }
+html[data-base="soviet"] .wb-voice-tpl.on { box-shadow: 3px 3px 0 var(--tx); }
+html[data-base="coldlight"] .wb-voice-tpl { border-radius: 16px; }
+
+@media (max-width: 860px) {
+  .wb-set__sheet { width: calc(100vw - 20px); height: calc(100vh - 24px); border-radius: 16px; }
+  .wb-set__head { padding: 14px 16px; }
+  .wb-set__body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .wb-set__nav { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .wb-set__nav button { width: auto; flex: none; padding: 5px 10px; }
+  .wb-set__panes { padding: 16px 14px 24px; }
+  .wb-row { grid-template-columns: 1fr; gap: 9px; }
+  .wb-row .ctl { justify-self: start; justify-content: flex-start; }
+  .wb-sound-hero { grid-template-columns: 1fr; }
+  .wb-sound-hero__acts { justify-content: flex-start; }
+  .wb-track-grid { grid-template-columns: 1fr; max-height: 380px; }
+}
+
+/* 分场景字体：选项多时换行排布，文字不竖排、不截断 */
+.set-font-roles .wb-seg { flex-wrap: wrap; }
+.set-font-roles .wb-seg button { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-sound-hero.is-previewing .wb-sound-kicker::before { animation: none; }
+  .wb-btn, .wb-chip, .wb-track, .wb-sound-hero { transition: none !important; }
+  .wb-btn:hover, .wb-track:hover { transform: none !important; }
+}
+
+/* 声音页：当前状态、规则卡片与可折叠曲库 */
+.wb-sound-state { display: inline-flex; align-items: center; margin-left: 5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); font-style: normal; letter-spacing: 0; font-size: 10.5px; line-height: 1.5; color: var(--tx3); }
+.wb-sound-state.is-on { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 46%, var(--line)); background: color-mix(in srgb, var(--teal) 10%, transparent); }
+.wb-sound-state.is-off { color: var(--tx3); }
+.wb-sound-hero.is-off b { color: var(--tx2); }
+.wb-sound-rules { display: grid; gap: 0; margin: 0 0 12px; padding: 2px 13px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--panel2, var(--panel)) 84%, transparent); }
+.wb-sound-rules .wb-row { margin: 0; padding: 9px 0; border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); }
+.wb-sound-rules .wb-row:first-child { border-top: 0; }
+.wb-sound-lib { margin: 0 0 12px; padding: 0 13px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--panel2, var(--panel)) 72%, transparent); }
+.wb-sound-lib > summary { display: flex; align-items: center; gap: 9px; padding: 11px 0; cursor: pointer; list-style: none; color: var(--tx); font-size: 12.5px; }
+.wb-sound-lib > summary::-webkit-details-marker { display: none; }
+.wb-sound-lib > summary::before { content: "▸"; color: var(--teal); font-size: 11px; transition: transform .15s; }
+.wb-sound-lib[open] > summary::before { transform: rotate(90deg); }
+.wb-sound-lib > summary small { margin-left: auto; color: var(--tx3); font-size: 11.5px; font-weight: 400; }
+.wb-sound-lib__body { padding: 2px 0 12px; border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent); }
+.wb-assist-mem { display: grid; gap: 6px; margin: 0 0 10px; }
+.wb-mem-item { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--panel2, var(--panel)) 82%, transparent); font-size: 12.5px; }
+.wb-mem-text { flex: 1; min-width: 0; color: var(--tx); overflow-wrap: anywhere; line-height: 1.5; }
+.wb-mem-item .wb-btn { flex: none; padding: 4px 9px; font-size: 11.5px; }

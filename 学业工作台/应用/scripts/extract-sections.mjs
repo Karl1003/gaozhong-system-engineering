@@ -50,7 +50,7 @@ for (const s of index.sections) {
   } else miss.push(s.title);
 }
 
-const body = 'window.__SECTIONS_CONTENT__=' + JSON.stringify(map) + ';\n';
+const body = 'window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["sections-content"]={"schema":"workbench/sections-content/v1","version":"1.0.0"};\n' + 'window.__SECTIONS_CONTENT__=' + JSON.stringify(map) + ';\n';
 fs.writeFileSync(OUT, body, 'utf8');
 
 console.log(`源页 ${(fs.statSync(SRC).size / 1024).toFixed(1)} KB；识别块 ${parsed.length} 个`);

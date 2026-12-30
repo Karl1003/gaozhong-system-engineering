@@ -240,7 +240,14 @@
     if (!/^[A-Za-z][A-Za-z'’-]{1,23}$/.test(src)) return null;
     if (/^(sqrt|sin|cos|tan|log|ln|pi|e|exp|abs|round|floor|ceil|fact|gcd|lcm|ans)$/i.test(src)) return null;
     var words = window.MOJ_WORDS;
-    if (!words || !words.peek) return null;
+    if (!words || !words.peek) {
+      return {
+        name: src,
+        preview: '打开词句镜查询（词库按需载入）',
+        kind: '查词',
+        run: function () { runWords(src); syncHash('words', src); }
+      };
+    }
     var hit;
     try { hit = words.peek(src); } catch (err) { return null; }
     if (!hit) return null;
@@ -372,7 +379,7 @@
   }
 
   function runWords(word) {
-    openTool('words', function () {
+    var finish = function () {
       setValue('#wordsInput', word);
       var words = window.MOJ_WORDS;
       if (!words) return;
@@ -380,6 +387,14 @@
         if (words.analyze) words.analyze();
         else if (words.focusInput) words.focusInput();
       });
+    };
+    openTool('words', function () {
+      setValue('#wordsInput', word);
+      if (window.MOJ_WORDS || !(window.MOJU_LAZY && typeof window.MOJU_LAZY.ensure === 'function')) {
+        finish();
+        return;
+      }
+      window.MOJU_LAZY.ensure('words').then(finish).catch(function () {});
     });
   }
 

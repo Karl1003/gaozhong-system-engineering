@@ -68,7 +68,7 @@ const payload = {
   sources: doc.sources
 };
 
-const text = 'window.WB_FACE = ' + JSON.stringify(payload, null, 2) + ';\n';
+const text = 'window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["face"]={"schema":"workbench/face/v1","version":"1.0.0"};\n' + 'window.WB_FACE = ' + JSON.stringify(payload, null, 2) + ';\n';
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const old = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
 if (old !== text) fs.writeFileSync(OUT, text, 'utf8');
@@ -258,7 +258,7 @@ fivePrinciples.forEach((p, i) => {
   for (const k of ['no', 'name', 'en', 'goal', 'what', 'how', 'fail', 'gate']) need(p, k, 'fivePrinciples[]');
   if (p.name !== FIVE_NAMES[i]) fail(`fivePrinciples[${i}] 名称应为 ${FIVE_NAMES[i]}，当前 ${p.name}`);
 });
-const libText = 'window.WB_ENGINEERING_LIBRARY = ' + JSON.stringify(libDoc, null, 2) + ';\n';
+const libText = 'window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["engineering-library"]={"schema":"workbench/engineering-library/v1","version":"1.0.0"};\n' + 'window.WB_ENGINEERING_LIBRARY = ' + JSON.stringify(libDoc, null, 2) + ';\n';
 const oldLib = fs.existsSync(LIB_OUT) ? fs.readFileSync(LIB_OUT, 'utf8') : '';
 if (oldLib !== libText) fs.writeFileSync(LIB_OUT, libText, 'utf8');
 console.log(`build-face：${dims.length} 个维度、${(doc.plan.queue || []).length} 项队列 → data/face.js；${zones.length} 区 / ${layerCount} 层 / ${moduleCount} 模块 / ${elementCount} 要素 / ${relationCount} 关系 / ${loopCount} 回路、${principles.length} 条方法原则 + ${fivePrinciples.length} 条产品原则 → data/engineering-library.js`);

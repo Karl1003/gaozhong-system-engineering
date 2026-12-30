@@ -21,6 +21,10 @@ const toArray = (v) => (Array.isArray(v) ? v : []);
 
 const typesFile = readJson(path.join(LEARNING, 'types.json'));
 const labsFile = fs.existsSync(path.join(LEARNING, 'section-labs.json')) ? readJson(path.join(LEARNING, 'section-labs.json')) : { links: [] };
+const admissionFile = fs.existsSync(path.join(LEARNING, 'admission-status.json')) ? readJson(path.join(LEARNING, 'admission-status.json')) : { statuses: {} };
+const admissionStatuses = admissionFile.statuses || {};
+const ADMISSION_ENUM = new Set(['active', 'needs-repair', 'quarantined']);
+const evAllTrue = (ev) => ev && ['readable', 'hasAnswer', 'hasSolution', 'attached'].every((k) => ev[k] === true);
 const map = readJson(path.join(CONTENT, 'knowledge', 'map.json'));
 const cardIndex = readJson(path.join(CONTENT, 'knowledge', 'card-index.json'));
 const quizManifest = readJson(path.join(CONTENT, 'quiz', 'manifest.json'));
@@ -131,6 +135,32 @@ function addEntry(entry) {
   }
   const clean = { id: entry.id, source: entry.source, subject: entry.subject, secId: entry.secId, typeId: entry.typeId, level: entry.level, reason: entry.reason };
   if (entry.knowledge) clean.knowledge = entry.knowledge;
+  const adm = admissionStatuses[entry.id];
+  if (adm && adm.status !== undefined) {
+    if (!ADMISSION_ENUM.has(adm.status)) fail(`准入状态非法：${entry.id} status=${JSON.stringify(adm.status)}`);
+    else {
+      const st = adm.status;
+      const reason = typeof adm.statusReason === 'string' ? adm.statusReason.trim() : '';
+      const updated = typeof adm.statusUpdatedAt === 'string' ? adm.statusUpdatedAt.trim() : '';
+      if (!reason) fail(`准入状态缺 statusReason：${entry.id}`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(updated)) fail(`准入状态 statusUpdatedAt 非 YYYY-MM-DD：${entry.id}`);
+      if (st === 'active') {
+        const ev = adm.statusEvidence || {};
+        if (!['readable', 'hasAnswer', 'hasSolution', 'attached'].every((k) => ev[k] === true)) fail(`active 缺 statusEvidence 四键全真：${entry.id}`);
+        else if ((toArray(adm.statusDefects).length) || adm.statusQuarantineRef) fail(`active 不得携带 defects/quarantineRef：${entry.id}`);
+        else { clean.status = 'active'; clean.statusReason = reason; clean.statusUpdatedAt = updated; clean.statusEvidence = { readable: true, hasAnswer: true, hasSolution: true, attached: true }; }
+      } else if (st === 'needs-repair') {
+        if (!toArray(adm.statusDefects).length) fail(`needs-repair 缺非空 statusDefects：${entry.id}`);
+        else if (evAllTrue(adm.statusEvidence)) fail(`needs-repair 与 statusEvidence 四键全真相矛盾：${entry.id}`);
+        else { clean.status = 'needs-repair'; clean.statusReason = reason; clean.statusUpdatedAt = updated; clean.statusDefects = toArray(adm.statusDefects); }
+      } else if (st === 'quarantined') {
+        const ref = typeof adm.statusQuarantineRef === 'string' ? adm.statusQuarantineRef.trim() : '';
+        if (!ref) fail(`quarantined 缺 statusQuarantineRef：${entry.id}`);
+        else if (evAllTrue(adm.statusEvidence)) fail(`quarantined 与 statusEvidence 四键全真相矛盾：${entry.id}`);
+        else { clean.status = 'quarantined'; clean.statusReason = reason; clean.statusUpdatedAt = updated; clean.statusQuarantineRef = ref; }
+      }
+    }
+  }
   entryById[entry.id] = clean;
   entries.push(clean);
 }
@@ -304,6 +334,12 @@ const questionMapOut = {
   counts: {
     mapped: entries.length,
     byLevel: { A: entries.filter((e) => e.level === 'A').length, B: entries.filter((e) => e.level === 'B').length, C: entries.filter((e) => e.level === 'C').length },
+    byStatus: {
+      active: entries.filter((e) => e.status === 'active').length,
+      'needs-repair': entries.filter((e) => e.status === 'needs-repair').length,
+      quarantined: entries.filter((e) => e.status === 'quarantined').length,
+      unmarked: entries.filter((e) => !e.status).length
+    },
     unmapped: unmapped.length,
     bySection: Object.fromEntries(sectionIds.map((id) => [id, (questionsBySec[id] || []).length]))
   },
@@ -369,4 +405,9 @@ fs.writeFileSync(path.join(APP, 'data', 'learning-index.js'), manifestText, 'utf
 writeJson(path.join(LEARNING, 'question-map.json'), questionMapOut);
 writeJson(path.join(LEARNING, 'node-card.json'), nodeCardOut);
 
-console.log(`relations：${sectionIds.length} 节 / ${Object.keys(typeById).length} 题型 / 挂题 ${entries.length}（A ${questionMapOut.counts.byLevel.A} / B ${questionMapOut.counts.byLevel.B} / C ${questionMapOut.counts.byLevel.C}）/ unmapped ${unmapped.length} / 节点有卡 ${nodeCardStats.withCards}/${nodeCardStats.nodes}`);
+console.log(`relations：${sectionIds.length} 节 / ${Object.keys(typeById).length} 题型 / 挂题 ${entries.length}（A ${questionMapOut.counts.byLevel.A} / B ${questionMapOut.counts.byLevel.B} / C ${questionMapOut.counts.byLevel.C}）/ 准入状态（active ${questionMapOut.counts.byStatus.active} / needs-repair ${questionMapOut.counts.byStatus['needs-repair']} / quarantined ${questionMapOut.counts.byStatus.quarantined} / unmarked ${questionMapOut.counts.byStatus.unmarked}）/ unmapped ${unmapped.length} / 节点有卡 ${nodeCardStats.withCards}/${nodeCardStats.nodes}`);
+for (const e of entries.filter((x) => x.status === 'quarantined')) {
+  console.log(`隔离 quarantined：${e.id} | ${e.status} | ${e.statusReason}`);
+}
+const unindexedLabSecIds = [...new Set(toArray(labsFile.links).map((l) => l && l.secId).filter((sid) => sid && sectionIndex[sid] && !sections[sid]))].sort();
+console.log(`节级缺口（map.json 存在且有实验挂接但未在 types.json 建题型索引，节挂题 0，禁止回退别节）：${unindexedLabSecIds.join('、') || '无'}`);

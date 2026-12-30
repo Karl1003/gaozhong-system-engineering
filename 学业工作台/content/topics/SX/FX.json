@@ -1214,12 +1214,13 @@
       },
       "level": "core",
       "refs": {
-        "cards": [],
+        "cards": [
+          "KP-20261221-SX-01"
+        ],
         "quiz": [],
         "figures": []
       },
       "gap": [
-        "card",
         "quiz",
         "figure"
       ]
@@ -1668,6 +1669,35 @@
         "methodRef",
         "quiz"
       ]
+    },
+    {
+      "id": "SX-T-FX-M10",
+      "term": "图象变换点代换",
+      "gloss": "用关键点代换验证平移、伸缩、对称与翻折",
+      "steps": [
+        "抓关键点",
+        "写对应点",
+        "连点验证",
+        "判零点/参数"
+      ],
+      "level": "core",
+      "refs": {
+        "cards": [
+          "KP-20261221-SX-01"
+        ],
+        "quiz": [],
+        "method": "MS-20261221-SX-01"
+      },
+      "deep": {
+        "detail": "对 x 左加右减、对 y 上加下减；横向伸缩倍率取倒数。",
+        "pitfalls": [
+          "f(x+a) 平移方向记反",
+          "横向伸缩倍率写成 a"
+        ]
+      },
+      "gap": [
+        "quiz"
+      ]
     }
   ],
   "toolEdges": [
@@ -1726,8 +1756,8 @@
     "选角度（代数写步骤·图像看选填）与方法",
     "验边界与取等，写结论"
   ],
-  "revision": 4,
-  "updated": "2026-12-18",
+  "revision": 5,
+  "updated": "2026-12-21",
   "openSlots": [
     {
       "id": "SX-T-FX-S01",
@@ -1757,7 +1787,7 @@
       "at": [
         "SX-T-FX-C01"
       ],
-      "status": "open",
+      "status": "filled",
       "accept": "补平移/伸缩/对称/翻折卡，挂到综合与图象特征"
     },
     {

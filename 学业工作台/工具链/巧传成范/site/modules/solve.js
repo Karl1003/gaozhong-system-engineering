@@ -14,6 +14,7 @@
     math: { label: '数学', cat: 'math' },
     physics: { label: '物理', cat: 'physics' },
     chem: { label: '化学', cat: 'chem' },
+    biology: { label: '生物', cat: 'bio' },
     chinese: { label: '语文', cat: 'chinese' },
     english: { label: '英语', cat: 'english' }
   };
@@ -62,7 +63,7 @@
 
   /* ---------- 判断层 ---------- */
   function detectSubject(text) {
-    var scores = { math: 0, physics: 0, chem: 0, chinese: 0, english: 0 };
+    var scores = { math: 0, physics: 0, chem: 0, biology: 0, chinese: 0, english: 0 };
     Object.keys(DATA.subjectWords || {}).forEach(function (key) {
       (DATA.subjectWords[key] || []).forEach(function (word) {
         if (text.indexOf(word) !== -1) scores[key] += Math.min(5, word.length);
@@ -71,6 +72,7 @@
     if (/函数\s*\(|f\(x\)|x²|x\^2|方程|数列|向量/.test(text)) scores.math += 2;
     if (/钠|钾|锂|Cl₂|H₂O|MnO₄|离子方程式|化学方程式|pH/.test(text)) scores.chem += 2;
     if (/受\s*力|加速|速度|位移|电路|电场|磁场/.test(text)) scores.physics += 2;
+    if (/细胞|光合|呼吸作用|酶|基因|遗传|性状|染色体|主动运输|免疫|生态|种群|群落|神经|激素/.test(text)) scores.biology += 3;
     if (/语文作文|议论文|记叙文|材料作文|命题作文|话题作文|立意|审题|自拟标题|不少于800字|不得套作/.test(text)) scores.chinese += 5;
     if (/读后续写|所给段落开头语|续写两段|假定你是李华|词数\s*\d|应用文|建议信|邀请信|感谢信|道歉信|申请信|祝贺信|英文信|英语作文|paragraph\s*\d/i.test(text)) scores.english += 5;
     var best = '综合';

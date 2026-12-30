@@ -178,7 +178,16 @@
     if (win.WB_LEARNING_SHARDS[subjectCode]) return Promise.resolve(win.WB_LEARNING_SHARDS[subjectCode]);
     const meta = win.WB_LEARNING_INDEX && win.WB_LEARNING_INDEX.subjects && win.WB_LEARNING_INDEX.subjects[subjectCode];
     if (!meta || !meta.file) return Promise.resolve(null);
-    return loadScript(doc, meta.file).then(function () { return win.WB_LEARNING_SHARDS[subjectCode] || null; }).catch(function () { return null; });
+    return loadScript(doc, meta.file).then(function () {
+      const shard = win.WB_LEARNING_SHARDS[subjectCode] || null;
+      if (!shard) {
+        const bad = doc.querySelector('script[data-pr-src="' + meta.file + '"]');
+        if (bad) bad.remove();
+        scriptLoads.delete(meta.file);
+        throw new Error('学习关系索引分片未注册：' + subjectCode);
+      }
+      return shard;
+    });
   }
 
   function inferSource(id) {
@@ -226,6 +235,10 @@
         }).filter(Boolean);
       });
     });
+  }
+
+  function isActiveQuestion(q) {
+    return !!(q && q.status === 'active' && !(Array.isArray(q.statusDefects) && q.statusDefects.length) && !q.statusQuarantineRef);
   }
 
   function findQuestionRel(win, qid) {
@@ -301,22 +314,33 @@
     ensureLearningIndex(st.doc, subject).then(function (shard) {
       if (!alive()) return null;
       if (!shard) {
-        st.customLoading = false; st.custom = []; st.customMeta = { secId: '', title: '', typeId: '', types: [] };
+        st.customLoading = false; st.custom = []; st.customMeta = { secId: secId, subject: subject, title: '', typeId: '', types: [], missing: true };
         st.customError = '这个学科的学习关系索引还没有接入；可以先用自由选题或套卷模式。';
         api.paint(root, ctx); return null;
       }
       const ids = Object.keys(shard.sections || {});
-      const pickSec = secId && shard.sections[secId] ? secId : (ids[0] || '');
+      if (secId && !(shard.sections && shard.sections[secId])) {
+        st.customLoading = false; st.custom = []; st.customError = '';
+        st.customMeta = { secId: secId, subject: subject, title: '', typeId: '', types: [], missing: true };
+        api.paint(root, ctx); return null;
+      }
+      const pickSec = secId || ids[0] || '';
       if (!pickSec) {
-        st.customLoading = false; st.custom = []; st.customMeta = { secId: '', title: '', typeId: '', types: [] };
+        st.customLoading = false; st.custom = []; st.customMeta = { secId: '', subject: subject, title: '', typeId: '', types: [], missing: true };
         api.paint(root, ctx); return null;
       }
       const def = shard.sections[pickSec];
-      const activeType = typeId && (def.types || []).some(function (t) { return t.id === typeId; }) ? typeId : '';
-      st.customMeta = { secId: pickSec, subject: subject, title: def.title || pickSec, typeId: activeType, types: def.types || [], defaulted: !activeSec && !meta.secId };
+      const activeQ = (shard.questions || []).filter(function (q) { return q.secId === pickSec && isActiveQuestion(q); });
+      const typeStats = (def.types || []).map(function (t) {
+        const n = activeQ.filter(function (q) { return q.typeId === t.id; }).length;
+        return Object.assign({}, t, { count: n, canPractice: n > 0 });
+      });
+      const typeMissing = !!(typeId && !typeStats.some(function (t) { return t.id === typeId; }));
+      const activeType = typeId && !typeMissing ? typeId : '';
+      st.customMeta = { secId: pickSec, subject: subject, title: def.title || pickSec, typeId: activeType || (typeMissing ? typeId : ''), typeMissing: typeMissing, types: typeStats, totalActive: activeQ.length, defaulted: !activeSec && !meta.secId };
       const typeOrder = (def.types || []).map(function (t) { return t.id; });
       const srcRank = { textbook: 0, 'textbook-b': 1, guide: 2, 'gk2026-hb': 3, 'gk2025-hb': 4 };
-      const entries = (shard.questions || []).filter(function (q) { return q.secId === pickSec && (!activeType || q.typeId === activeType); });
+      const entries = typeMissing ? [] : activeQ.filter(function (q) { return !activeType || q.typeId === activeType; });
       entries.sort(function (a, b) {
         const ta = typeOrder.indexOf(a.typeId), tb = typeOrder.indexOf(b.typeId);
         if (ta !== tb) return ta - tb;
@@ -332,7 +356,7 @@
       });
     }).catch(function (err) {
       if (!alive()) return;
-      st.customLoading = false; st.custom = []; st.customError = (err && err.message) || '加载跟课练失败'; api.paint(root, ctx);
+      st.customLoading = false; st.custom = []; st.customError = '学习关系索引加载失败（' + ((err && err.message) || '网络或分片错误') + '）。检查网络后点“重新加载”，或先去自由选题。'; api.paint(root, ctx);
     });
   }
 
@@ -454,6 +478,7 @@
     ensureIndex: ensureIndex,
     ensureBank: ensureBank,
     ensureLearningIndex: ensureLearningIndex,
+    isActiveQuestion: isActiveQuestion,
     inferSource: inferSource,
     inferSubject: inferSubject,
     resolveItems: resolveItems,

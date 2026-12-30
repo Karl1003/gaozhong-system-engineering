@@ -28,7 +28,11 @@
 ├── concepts.json      # 概念/规则/易错点条目
 ├── tables.json        # 课堂表格结构化数据
 ├── examples.json      # 例题索引：题面图、答案、知识点与方法卡关联
-└── methods.json       # 题型识别与解题步骤卡：一题型/一考点一卡，不按单题建卡
+├── methods.json       # 题型识别与解题步骤卡：一题型/一考点一卡，不按单题建卡
+├── absorption.json    # 消化与吸收：一句话主张、去向、自测/迁移、样本记录（见 digest-and-absorption.md）
+├── <题名>-例题精讲.md   # 可选：单题深挖，不带编号、不带题目无关背景（见 problem-to-demo.md）
+├── <题名>-数形结合演示.html  # 可选：单文件本地交互演示，与知识包互链（见 problem-to-demo.md）
+└── 白板板书.md         # 可选但出现必写：白板/黑板/手写板书逐字转文字（原文结构＋结构化文字版＋对应 id）
 ```
 
 例题题面图放 `例题图像/` 目录；`examples.json` 用相对路径指向它，不重复复制图片。跨知识包的题型识别总入口为 `课堂知识包\方法卡索引.md`。
@@ -41,7 +45,7 @@
 - `generated_at`、`subject`、`topic`、`source_lesson`、`source_video`
 - `status`: `converted`（已转化）/ `pending_intake`（待接入内容卡或题库）
 - `counts`: `concepts`、`tables`、`examples`、`methods`
-- `files`: `readme`、`concepts`、`tables`、`examples`、`methods`、`example_images_index`
+- `files`: `readme`、`concepts`、`tables`、`examples`、`methods`、`example_images_index`、`absorption`、`board_notes`（有白板/板书时必填）；可选 `digest`（单题精讲）、`demo`（交互演示）
 - `intake_targets`: 后续可接入位置（如概念卡、题库、复习卡），只登记方向，不自动改产品源码
 
 ### concepts.json
@@ -72,6 +76,7 @@
 - `method_ids`（关联方法卡 id 数组；反例题可同时挂“误用方法卡”和“推荐方法卡”）
 - `method_role`（核心 / 变式 / 反例；反例需写明改用哪张卡）
 - `status`、`note_ref`
+- 可选 `digest_ref`（单题精讲相对路径）、`demo_ref`（交互演示相对路径）；有对应产物时必填，保证题目、精讲、演示三者互链
 
 ### methods.json（题型识别与解题步骤卡）
 
@@ -103,6 +108,7 @@
 4. `知识资产索引.md` 已登记本包；课堂整理稿的“可复用到学业工作台的部分”有入口；跨包方法卡已登记在 `方法卡索引.md`。
 5. 需要进入学业工作台内容卡/题库时，另走 `content-intake` 与 `workbench-content` 校验；**不在课堂流程里直接改 `content\knowledge\boards` 或 `content\quiz`**。
 6. 接入失败只标记 `pending_intake`，不编造字段，不代改他人板块。
+7. 知识包校验通过后执行 `references/digest-and-absorption.md`，写 `absorption.json` 并登记样本库；`manifest.files.absorption` 可选指向它，不破坏旧包 schema。
 
 ## 六、边界
 

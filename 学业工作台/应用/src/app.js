@@ -51,11 +51,9 @@ function loadTasks(){
   return DEFAULT_TASKS.map(t => ({...t, done:false}));
 }
 function saveTasks(){ try { localStorage.setItem(TASK_KEY, JSON.stringify(state.tasks)); } catch(e){} }
-
 const PERIODIC = DATA.periodic || {elements:[], categories:[]};
 const PERIODIC_BY_Z = new Map((PERIODIC.elements || []).map(e => [e.z, e]));
 const PERIODIC_CAT = Object.fromEntries((PERIODIC.categories || []).map(c => [c.id, c]));
-
 function hexA(hex, a){
   const h = String(hex || '#94a3b8').replace('#','');
   const n = h.length === 3 ? h.split('').map(x => x + x).join('') : h;
@@ -179,7 +177,6 @@ function applyPeriodicFilter(){
   const out = document.getElementById('periodicCount');
   if (out) out.textContent = `${visible} / 118`;
 }
-
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function todayText(){
   const d = new Date();
@@ -201,7 +198,7 @@ function pinMeta(key){
   const kind = key.slice(0, i), id = key.slice(i + 1);
   if (kind === 'p') {
     const products = {
-      knowledge: { label:'产品入口', title:'解行相应', meta:`${COUNT.boards} 板块 · ${COUNT.cards.toLocaleString('zh-CN')} 张知识卡`, action:'open-knowledge' },
+      knowledge: { label:'产品入口', title:'解行相应', meta:`${COUNT.boards} 板块 · ${COUNT.cards.toLocaleString('zh-CN')} 张知识卡（全库 ${COUNT.cardsTotal.toLocaleString('zh-CN')}）· 题库 ${COUNT.quiz.toLocaleString('zh-CN')} 道`, action:'open-knowledge' },
       toolbox: { label:'产品入口', title:'巧传成范', meta:`${COUNT.tools} 工具 · 六科本科视图归解行相应`, action:'open-toolbox' },
       build: { label:'产品入口', title:'法依程式', meta:`${COUNT.buildPanes} 面板 · ${COUNT.buildTables} 表 · ${COUNT.buildBoards} 板块`, action:'open-build' }
     };
@@ -381,8 +378,6 @@ function toggleTheme(){
   try { localStorage.setItem('xy-theme', next); localStorage.setItem('dsh-theme', next); } catch(e){}
   if (state.knowledgeSub) render();
 }
-
-
 function boardCard(b){
   const pinned = state.pins.includes('b:'+b.id);
   return `<div class="card hover board-card ${state.boardFocus===b.id?'focus':''}" style="position:relative">
@@ -395,7 +390,6 @@ function boardCard(b){
     <button class="pin-pin ${pinned?'on':''}" data-action="toggle-pin" data-pin="b:${esc(b.id)}" data-pin-icon="1" aria-pressed="${pinned?'true':'false'}" title="${pinned?'取消总览固定':'固定到总览'}">${pinned?'★':'☆'}</button>
   </div>`;
 }
-
 function subjectBoards(code){
   const name = SUBJECT_CODE[code] || '';
   return (DATA.boards.boards || []).filter(b => b.subject === name);
@@ -518,9 +512,7 @@ function boardPageCard(b){
     <div class="meta"><span>${cards ? cards + ' 张卡' : '本板块暂无卡'}</span><span>进入板块 →</span></div>
   </button>`;
 }
-
 function cardById(id){ return (DATA.cards || []).find(c => c.id === id); }
-
 const CARD_CONTENT = {};
 const CARD_CONTENT_LOADING = {};
 const TAXONOMY = {};
@@ -577,7 +569,6 @@ function openTaxonCards(code, bookId, chId, secId){
   }).join('');
   openDrawer(`<div class="section-title"><h2>${esc(title)}</h2><p>${ids.length} 张卡 · 点卡进入</p><button class="btn ghost small" data-action="close-drawer">关闭</button></div><div style="max-height:65vh;overflow:auto">${rows || '<p class="footnote">这一节点暂无卡片。</p>'}</div>`);
 }
-
 function openTaxonEntries(code, bookId, chId, secId){
   const tx = TAXONOMY[code]; if (!tx) return;
   const book = (tx.textbook.books || []).find(b => b.id === bookId);
@@ -645,7 +636,6 @@ function cardBodyHtml(c, item, loaded){
     ${norm(item.exam) ? `<div class="card" style="grid-column:1/-1"><div class="kicker">考法</div><p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.exam)}</p></div>` : ''}
     ${norm(item.position) ? `<div class="card" style="grid-column:1/-1"><div class="kicker">知识位置说明</div><p style="line-height:1.9;color:var(--tx2);margin:0">${cardText(item.position)}</p></div>` : ''}`;
 }
-
 function openCardPage(id){
   if (!cardById(id)) return;
   state.cardPage = id;
@@ -662,12 +652,12 @@ function openBoardPage(id){
 }
 function openSubject(code){
   if (!SUBJECT_CODE[code]) return;
-  const lang = code === 'YW' || code === 'YY';
-  state.secFocus = lang ? 'recite' : (state.subjectPage !== code ? 'all' : state.secFocus);
-  if (lang) { window.__reciteFocusTitle = ''; window.__bibeiFilter = 'all'; }
+  /* 点学科页签一律回到该学科的目录首页：必背、作文、阅读、专题、板块都是学科下的子目录，不再直接跳进英语必背。 */
+  state.secFocus = '';
+  window.__reciteFocusTitle = '';
   state.subjectPage = code; state.subject = SUBJECT_CODE[code]; state.view = 'subject';
   if (WB.learningState) WB.learningState.setLastSubject(code);
-  location.hash = lang ? '#/subject/' + code + '/recite' : '#/subject/' + code;
+  location.hash = '#/subject/' + code;
   render();
 }
 function renderRight(){
@@ -692,9 +682,11 @@ function renderRight(){
     map: `<div class="card"><h3>逻辑地图</h3><div class="mini"><div class="mini-row"><span>层级</span><b>学科 · 章 · 节</b></div><div class="mini-row"><span>操作</span><b>点节点逐层展开</b></div><div class="mini-row"><span>对应</span><b>解行相应章节</b></div></div></div>`
   };
   const rail = document.getElementById('rightRail'), card = map[state.view];
-  rail.innerHTML = card ? `<button type="button" class="right-close" aria-label="收起右栏便签" title="收起右栏便签（Esc）">×</button>${card}` : ''; rail.hidden = !card;
+  /* 黄金比例右栏：本页上下文卡 + 固定快捷入口，避免宽侧栏只有四行数据显得空。 */
+  const quickCard = `<div class="card right-quick"><h3>快捷入口</h3><div class="right-quick-grid"><a class="right-quick-btn" href="#/today">总览 · 今天</a><a class="right-quick-btn" href="#/progress">学情 · 周报</a><a class="right-quick-btn" href="#/knowledge">解行相应</a><a class="right-quick-btn" href="#/toolbox">巧传成范</a><a class="right-quick-btn" href="#/labkit">实验目录</a><a class="right-quick-btn" href="#/labkit">模型联动</a></div><p class="right-ratio">主区 : 侧栏 = φ : 1（1.618 : 1）</p></div>`;
+  rail.innerHTML = card ? `<div class="right-resizer" id="rightResizer" role="separator" aria-orientation="vertical" aria-label="拖动调整右栏宽度，双击恢复黄金比例" tabindex="0" title="拖动调整右栏宽度，双击恢复黄金比例"></div><button type="button" class="right-close" aria-label="收起右栏便签" title="收起右栏便签（Esc）">×</button>${card}${quickCard}` : '';
+  rail.hidden = !card;
 }
-
 let lastRenderedView = null;
 let lastRenderedSig = null;
 let mountedModuleId = null;
@@ -856,7 +848,6 @@ function render(){
   });
   hydrateRail();
 }
-
 function labelRail(){
   document.querySelectorAll('.nav button, .rail-sub button, .rail-foot').forEach(b => {
     if (b.title) return;
@@ -864,7 +855,6 @@ function labelRail(){
     if (t) b.title = t;
   });
 }
-
 const RAIL_KEY = 'wb-rail-nodes';
 function railState(){
   try { return JSON.parse(localStorage.getItem(RAIL_KEY) || '{}') || {}; } catch (e) { return {}; }
@@ -902,7 +892,6 @@ function hydrateRail(){
   applyRailState();
   labelRail();
 }
-
 function openDrawer(html){ document.getElementById('drawerPanel').innerHTML = html; document.getElementById('drawer').classList.add('show'); }
 function closeDrawer(){ document.getElementById('drawer').classList.remove('show'); }
 function openMethod(id, taskId){
@@ -1042,7 +1031,8 @@ function toolboxBase(){ if (window.WBDesktop && window.WBDesktop.isDesktop) retu
   return URLS.toolbox;
 }
 function toolEmbedUrl(id){ const t = toolById(id); if (!t) return ''; const q = window.WB.graphView.query(id, state.toolGraphView); return t.embed ? t.embed + (q ? '?' + q + '&' : '?') + 'embed=1' : toolboxBase().replace(/\?.*$/, '') + '?embed=1' + (q ? '&' + q : '') + '#' + encodeURIComponent(id); }
-function toolWindowUrl(id){ const t = toolById(id); if (!t) return ''; const theme = document.body.dataset.theme === 'dark' ? 'dark' : 'light'; const q = window.WB.graphView.query(id, state.toolGraphView); return t.embed ? t.embed + (q ? '?' + q : '') : `${toolboxBase()}?theme=${theme}${q ? '&' + q : ''}#${encodeURIComponent(id)}`; }
+function toolWindowUrl(id){ const t = toolById(id); if (!t) return ''; const theme = document.body.dataset.theme === 'dark' ? 'dark' : 'light'; const base = document.documentElement.dataset.base || 'coldlight'; const q = window.WB.graphView.query(id, state.toolGraphView); if (t.embed) { const raw = String(t.embed).replace(/([?&])embed=1&?/, '$1').replace(/[?&]$/, ''); return raw + (q ? (raw.indexOf('?') >= 0 ? '&' : '?') + q : ''); } return `${toolboxBase()}?theme=${theme}&base=${encodeURIComponent(base)}${q ? '&' + q : ''}#${encodeURIComponent(id)}`; }
+if (window.WB) window.WB.toolWindowUrl = toolWindowUrl;
 function openTool(id, opts){
   const t = toolById(id); if (!t) return toast('未找到该工具');
   closeDrawer();
@@ -1109,7 +1099,6 @@ function openBuildTable(dom){
     node.classList.add('focus');
   }, 90);
 }
-
 const SEARCH_TYPE_ORDER = {视图:0, 入口:0, 速记:2, 元素:1, 任务:2, 板块:3, 方法:4, 工具:5, 表:6, 知识卡:7};
 const VIEW_SEARCH = [
   {type:'视图', title:'今日', meta:'任务与进度', view:'today'},
@@ -1210,7 +1199,6 @@ function runSearchHit(i){
     navigate('methods'); openMethod(x.id);
   } else { openBuildTable(x.dom); }
 }
-
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-action]');
   if (a) { handleAction(a); return; }
@@ -1221,7 +1209,6 @@ document.addEventListener('click', e => {
   }
   if (e.target.id === 'drawer') closeDrawer();
 });
-
 document.getElementById('globalSearch').addEventListener('input', e => { state.q = e.target.value; state.searchIndex = -1; renderSearch(state.q); });
 document.addEventListener('input', e => {
   if (e.target.id === 'periodicSearch') {
@@ -1279,7 +1266,15 @@ function applyRoute(desc){
     if (!SUBVIEW_DEFS[d.subview]) return markMissing('没有这个本科视图：' + d.subview);
     state.subView = d.subview; state.view = 'subview'; return render();
   }
-  if (d.kind === 'figures') { if (d.code && !SUBJECT_CODE[d.code]) return markMissing('没有这个学科的配图：' + d.code); state.figuresCode = d.code || ''; state.view = 'figures'; return render(); }
+  if (d.kind === 'figures') {
+    /* 配图库退场：静态配图不再单独成页，改由本科模型/交互台承接（旧书签仍可用）。 */
+    if (d.code && !SUBJECT_CODE[d.code]) return markMissing('没有这个学科：' + d.code);
+    const target = d.code ? '#/subject/' + d.code : '#/labkit';
+    try { history.replaceState(null, '', location.pathname + location.search + target); } catch (e) {}
+    if (d.code) { state.subjectPage = d.code; state.subject = SUBJECT_CODE[d.code]; state.secFocus = ''; state.view = 'subject'; }
+    else state.view = 'labkit';
+    return render();
+  }
   if (d.kind === 'map') {
     const code = d.code || '';
     if (code && !(window.WB_MAP || { subjects: [] }).subjects.some(s => s.code === code)) return markMissing('没有这个学科的图：' + code);

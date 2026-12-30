@@ -237,7 +237,28 @@
     var d = new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
-  function seedWeekPlan() {
+  function readPlanOptIn() {
+    var flag = readJson(KEYS.autoplan, {});
+    return flag && typeof flag === 'object' && flag.optin && typeof flag.optin === 'object' ? flag.optin : {};
+  }
+  function setPlanOptIn(patch) {
+    var flag = readJson(KEYS.autoplan, {});
+    if (!flag || typeof flag !== 'object' || Array.isArray(flag)) flag = {};
+    var cur = flag.optin && typeof flag.optin === 'object' ? flag.optin : {};
+    Object.keys(patch || {}).forEach(function (k) {
+      if (k === 'seedWeekPlan' || k === 'autoApplyToday') cur[k] = !!patch[k];
+    });
+    flag.optin = cur;
+    writeJson(KEYS.autoplan, flag);
+    return cur;
+  }
+  function planOptInOn(name, opts) {
+    if (opts && (opts.explicit === true || opts.optin === true)) return true;
+    if (WB.learningStateOptIn && WB.learningStateOptIn[name] === true) return true;
+    return readPlanOptIn()[name] === true;
+  }
+  function seedWeekPlan(opts) {
+    if (!planOptInOn('seedWeekPlan', opts)) return false;
     try {
       var seed = WB.timetableSeed;
       if (!seed || !seed.week) return false;
@@ -249,24 +270,30 @@
       }
       saveWeekPlan(plan);
       writeJson(KEYS.seed, seed.version);
-      try { localStorage.removeItem(KEYS.autoplan); } catch (e) {}
+      try {
+        var keep = readPlanOptIn();
+        if (Object.keys(keep).length) writeJson(KEYS.autoplan, { optin: keep });
+        else localStorage.removeItem(KEYS.autoplan);
+      } catch (e) {}
       return true;
     } catch (e) { return false; }
   }
-  function autoApplyToday() {
+  function autoApplyToday(opts) {
+    if (!planOptInOn('autoApplyToday', opts)) return 0;
     if (!WB.dayPlan || typeof WB.dayPlan.list !== 'function') return 0;
     try {
       var day = todayDateKey();
       var flag = readJson(KEYS.autoplan, {});
+      var optin = flag && typeof flag === 'object' && flag.optin && typeof flag.optin === 'object' ? flag.optin : {};
       if (WB.dayPlan.list().length) {
-        if (!flag || flag.day !== day) writeJson(KEYS.autoplan, { day: day, added: 0, existing: true });
+        if (!flag || flag.day !== day) writeJson(KEYS.autoplan, { day: day, added: 0, existing: true, optin: optin });
         return 0;
       }
       if (flag && flag.day === day) return 0;
       var slots = slotsForToday().filter(function (s) { return s.kind !== 'buffer'; });
       if (!slots.length) return 0;
       var res = applySlotsToToday(slots);
-      writeJson(KEYS.autoplan, { day: day, added: res.added, at: Date.now() });
+      writeJson(KEYS.autoplan, { day: day, added: res.added, at: Date.now(), optin: optin });
       return res.added;
     } catch (e) { return 0; }
   }
@@ -322,8 +349,8 @@
     todayWeekday: todayWeekday, weekdayFromText: weekdayFromText, periodTime: periodTime,
     getWeekPlan: getWeekPlan, saveWeekPlan: saveWeekPlan, slotsForWeekday: slotsForWeekday, slotsForToday: slotsForToday,
     applySlotsToToday: applySlotsToToday, listClasses: listClasses, addClass: addClass, weekStartKey: weekStartKey,
-    seedWeekPlan: seedWeekPlan, autoApplyToday: autoApplyToday, checkin: checkin, posTitle: posTitle
+    seedWeekPlan: seedWeekPlan, autoApplyToday: autoApplyToday, setPlanOptIn: setPlanOptIn, readPlanOptIn: readPlanOptIn, checkin: checkin, posTitle: posTitle
   };
-  seedWeekPlan();
-  if (WB.dayPlan) autoApplyToday();
+  if (planOptInOn('seedWeekPlan')) seedWeekPlan({ explicit: true });
+  if (planOptInOn('autoApplyToday')) autoApplyToday({ explicit: true });
 })(window.WB = window.WB || {});

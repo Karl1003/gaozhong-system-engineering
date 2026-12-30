@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import crypto from 'node:crypto';
 
 export const STATE_SCHEMA = 'workbench-state/v1';
 export const STATE_VERSION = 1;
@@ -75,12 +76,40 @@ if (isMain) {
   };
   const inFile = readFlag('--in') || args.find((x) => !x.startsWith('--') && x !== readFlag('--out')) || '';
   const outFile = readFlag('--out') || '';
+  const backupFile = readFlag('--backup') || '';
+  const rollbackFile = readFlag('--rollback') || '';
+  const expectSha = readFlag('--expect') || '';
+  const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+  if (rollbackFile) {
+    try {
+      const backup = fs.readFileSync(path.resolve(rollbackFile));
+      const got = sha256(backup);
+      if (expectSha && got !== expectSha) throw new Error(`备份哈希不符：期望 ${expectSha} 实得 ${got}`);
+      if (outFile) {
+        if (path.resolve(outFile) === path.resolve(rollbackFile)) throw new Error('回滚输出不得等于备份文件');
+        fs.writeFileSync(path.resolve(outFile), backup);
+        console.log(`已回滚（sha256 ${got}）：${outFile}`);
+      } else {
+        process.stdout.write(backup.toString('utf8'));
+      }
+      process.exit(0);
+    } catch (error) {
+      console.error(`回滚失败：${error.message}`);
+      process.exit(1);
+    }
+  }
+
   if (!inFile || args.includes('--help') || args.includes('-h')) {
-    console.error('用法：node scripts/migrate-state.mjs --in <状态.json> [--out <迁移后.json>]');
+    console.error('用法：node scripts/migrate-state.mjs --in <状态.json> [--out <迁移后.json>] [--backup <备份.json>] [--rollback <备份.json> [--out <还原.json>] [--expect <sha256>]]');
     process.exit(inFile && (args.includes('--help') || args.includes('-h')) ? 0 : 1);
   }
   try {
     const text = fs.readFileSync(path.resolve(inFile), 'utf8');
+    if (backupFile) {
+      if (path.resolve(backupFile) === path.resolve(inFile)) throw new Error('备份路径不得等于输入路径');
+      fs.copyFileSync(path.resolve(inFile), path.resolve(backupFile));
+      console.log(`已备份（sha256 ${sha256(fs.readFileSync(path.resolve(backupFile)))}）：${backupFile}`);
+    }
     const output = exportState(JSON.parse(text));
     if (outFile) {
       fs.writeFileSync(path.resolve(outFile), output, 'utf8');

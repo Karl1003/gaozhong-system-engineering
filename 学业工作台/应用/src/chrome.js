@@ -2,7 +2,7 @@
 
 
 function wbHmiEditable(target){ return !!(target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || ''))); }
-function wbHmiModalOpen(){ return !!document.querySelector('.wb-set.open, .drawer.show, .wbd-sheet:not([hidden])'); }
+function wbHmiModalOpen(){ return !!document.querySelector('.wb-set.open, .drawer.show, .wbd-sheet:not([hidden]), #wbOnboard.open'); }
 
 (function bindQuickToggles(){
   const btnRail = document.getElementById('railDensityBtn');
@@ -70,6 +70,13 @@ function wbHmiModalOpen(){ return !!document.querySelector('.wb-set.open, .drawe
   const COMPACT = 156, ICON = 56, MIN = 144, MAX = 320;
   const KEY = 'sz-prefs-rail-w-v1';
   const root = document.documentElement;
+  /* m5d114.css 在 body .app 上写死了 --rail-w:156px，只改 :root 的变量会被它遮住；
+     故同步写到 .app 行内（行内样式优先级最高），拖动才会真正改变栅格列宽。 */
+  const setRailW = v => {
+    root.style.setProperty('--rail-w', v);
+    const a = document.querySelector('.app');
+    if (a) a.style.setProperty('--rail-w', v);
+  };
   const handle = document.getElementById('railResizer');
   const clamp = w => Math.min(MAX, Math.max(MIN, Math.round(w)));
   const saved = () => {
@@ -80,7 +87,7 @@ function wbHmiModalOpen(){ return !!document.querySelector('.wb-set.open, .drawe
   };
   const paint = () => {
     const on = !!((window.WBSettings && window.WBSettings.get()) || {}).railIcon;
-    root.style.setProperty('--rail-w', (on ? ICON : saved()) + 'px');
+    setRailW((on ? ICON : saved()) + 'px');
     document.body.classList.toggle('rail-icon', on);
   };
   const save = w => {
@@ -90,7 +97,7 @@ function wbHmiModalOpen(){ return !!document.querySelector('.wb-set.open, .drawe
     let dragging = false, startX = 0, startW = 0;
     const onMove = event => {
       if (!dragging) return;
-      root.style.setProperty('--rail-w', clamp(startW + event.clientX - startX) + 'px');
+      setRailW(clamp(startW + event.clientX - startX) + 'px');
     };
     const stop = () => {
       if (!dragging) return;
@@ -100,7 +107,7 @@ function wbHmiModalOpen(){ return !!document.querySelector('.wb-set.open, .drawe
       document.removeEventListener('pointerup', stop);
       document.removeEventListener('pointercancel', stop);
       const w = document.querySelector('.rail').getBoundingClientRect().width;
-      root.style.setProperty('--rail-w', clamp(w) + 'px');
+      setRailW(clamp(w) + 'px');
       save(w);
     };
     handle.addEventListener('pointerdown', event => {
@@ -116,14 +123,14 @@ function wbHmiModalOpen(){ return !!document.querySelector('.wb-set.open, .drawe
     });
     handle.addEventListener('dblclick', () => {
       save(COMPACT);
-      root.style.setProperty('--rail-w', COMPACT + 'px');
+      setRailW(COMPACT + 'px');
     });
     handle.addEventListener('keydown', event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       const current = document.querySelector('.rail').getBoundingClientRect().width;
       const next = clamp(current + (event.key === 'ArrowRight' ? 16 : -16));
       save(next);
-      root.style.setProperty('--rail-w', next + 'px');
+      setRailW(next + 'px');
       event.preventDefault();
     });
   }
@@ -322,7 +329,7 @@ function backFallback(hash){
 
 (function bindLearningKeys(){
   function editable(t){ return !!(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))); }
-  function modalOpen(){ return !!document.querySelector('.wb-set.open, .drawer.show, .wbd-sheet:not([hidden])'); }
+  function modalOpen(){ return !!document.querySelector('.wb-set.open, .drawer.show, .wbd-sheet:not([hidden]), #wbOnboard.open'); }
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || !event.altKey || event.ctrlKey || event.metaKey) return;
     if (String(event.key || '').toLowerCase() !== 'm') return;
@@ -429,4 +436,179 @@ function backFallback(hash){
   const crumb = document.getElementById('crumbTitle');
   if (crumb && 'MutationObserver' in window) new MutationObserver(() => sync(false)).observe(crumb, { childList: true, subtree: true, characterData: true });
   sync(false);
+})();
+
+/* ============================================================
+   可拖动面板：右栏宽度、顶栏高度（左栏宽度由 bindRailWidth 管）
+   所有值都存 localStorage，双击恢复默认；顶栏实时高度写入 --topbar-live-h 供右栏抽屉避让。
+   ============================================================ */
+(function bindPanelResize(){
+  const RIGHT_KEY = 'sz-prefs-right-w-v1';
+  const TOP_KEY = 'sz-prefs-topbar-h-v1';
+  const RIGHT_MIN = 280, RIGHT_MAX = 640;
+  const TOP_MIN = 48, TOP_MAX = 112;
+  const clampR = w => Math.min(RIGHT_MAX, Math.max(RIGHT_MIN, Math.round(w)));
+  const clampT = h => Math.min(TOP_MAX, Math.max(TOP_MIN, Math.round(h)));
+  const app = document.querySelector('.app');
+  const main = document.querySelector('.main');
+  const topbar = document.querySelector('.main .topbar');
+  const right = document.getElementById('rightRail');
+  const savedRight = () => { try { const n = Number(localStorage.getItem(RIGHT_KEY)); return n ? clampR(n) : 0; } catch (e) { return 0; } };
+  const savedTop = () => { try { const n = Number(localStorage.getItem(TOP_KEY)); return n ? clampT(n) : 0; } catch (e) { return 0; } };
+  let rightDragging = false;
+
+  function autoRightWidth(){
+    if (!app) return 420;
+    const cs = getComputedStyle(app);
+    const gap = parseFloat(cs.columnGap) || 10;
+    const padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0;
+    const railEl = document.querySelector('.rail');
+    const railW = Math.round(railEl ? railEl.getBoundingClientRect().width : 156);
+    const available = app.clientWidth - padL - padR - railW - gap * 2;
+    return Math.max(RIGHT_MIN, Math.min(560, Math.round(available / 2.618)));
+  }
+  function paintRightWidth(){
+    if (!app) return;
+    const saved = savedRight();
+    const w = saved || autoRightWidth();
+    app.style.setProperty('--right-w', w + 'px');
+    const h = document.getElementById('rightResizer');
+    if (h) { h.setAttribute('aria-valuenow', String(w)); h.setAttribute('aria-valuemin', String(RIGHT_MIN)); h.setAttribute('aria-valuemax', String(RIGHT_MAX)); }
+  }
+  function setRightWidth(w, persist){
+    if (!app) return;
+    const val = clampR(w);
+    app.style.setProperty('--right-w', val + 'px');
+    if (persist) { try { localStorage.setItem(RIGHT_KEY, String(val)); } catch (e) {} }
+    const h = document.getElementById('rightResizer');
+    if (h) h.setAttribute('aria-valuenow', String(val));
+  }
+  function resetRightWidth(){ try { localStorage.removeItem(RIGHT_KEY); } catch (e) {} paintRightWidth(); }
+
+  paintRightWidth();
+  if (window.ResizeObserver && app) {
+    try {
+      /* 观察回调只排队到下一帧再写宽度变量，避免“改样式→再次触发观察”的 ResizeObserver 循环报错 */
+      let rafRight = 0;
+      const ro = new ResizeObserver(() => { if (savedRight() || rightDragging) return; cancelAnimationFrame(rafRight); rafRight = requestAnimationFrame(paintRightWidth); });
+      ro.observe(app);
+      const railEl = document.querySelector('.rail');
+      if (railEl) ro.observe(railEl);
+    } catch (e) {}
+  }
+  window.addEventListener('resize', () => { if (!savedRight() && !rightDragging) paintRightWidth(); });
+  window.addEventListener('wb:apply', () => { if (!rightDragging) paintRightWidth(); });
+
+  document.addEventListener('pointerdown', function (event) {
+    const handle = event.target && event.target.closest ? event.target.closest('.right-resizer') : null;
+    if (!handle) return;
+    if (document.body.classList.contains('no-right')) return;
+    const panel = document.querySelector('.app > .right');
+    if (!panel) return;
+    let dragging = true, startX = event.clientX, startW = panel.getBoundingClientRect().width;
+    rightDragging = true;
+    document.body.classList.add('right-resizing');
+    const onMove = ev => {
+      if (!dragging) return;
+      setRightWidth(startW + (startX - ev.clientX), false);
+    };
+    const stop = () => {
+      if (!dragging) return;
+      dragging = false;
+      rightDragging = false;
+      document.body.classList.remove('right-resizing');
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', stop);
+      document.removeEventListener('pointercancel', stop);
+      const w = panel.getBoundingClientRect().width;
+      if (w > 0) setRightWidth(w, true);
+      event.preventDefault();
+    };
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', stop);
+    document.addEventListener('pointercancel', stop);
+    event.preventDefault();
+  });
+  document.addEventListener('dblclick', function (event) {
+    const handle = event.target && event.target.closest ? event.target.closest('.right-resizer') : null;
+    if (handle) { resetRightWidth(); event.preventDefault(); }
+  });
+  document.addEventListener('keydown', function (event) {
+    const handle = event.target && event.target.closest ? event.target.closest('.right-resizer') : null;
+    if (!handle) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      const panel = document.querySelector('.app > .right');
+      const cur = panel ? panel.getBoundingClientRect().width : (savedRight() || autoRightWidth());
+      setRightWidth(cur + (event.key === 'ArrowLeft' ? 16 : -16), true);
+      event.preventDefault();
+    } else if (event.key === 'Home') { resetRightWidth(); event.preventDefault(); }
+  });
+
+  /* 顶栏高度拖动：把手在顶栏下边缘；双击复位 */
+  function paintTopHeight(){
+    if (!main) return;
+    const saved = savedTop();
+    if (saved) main.style.setProperty('--topbar-h', saved + 'px');
+    else main.style.removeProperty('--topbar-h');
+    const h = document.getElementById('topbarResizer');
+    if (h && topbar) h.setAttribute('aria-valuenow', String(Math.round(topbar.getBoundingClientRect().height)));
+  }
+  function setTopHeight(h, persist){
+    if (!main) return;
+    const val = clampT(h);
+    main.style.setProperty('--topbar-h', val + 'px');
+    if (persist) { try { localStorage.setItem(TOP_KEY, String(val)); } catch (e) {} }
+  }
+  function resetTopHeight(){ try { localStorage.removeItem(TOP_KEY); } catch (e) {} paintTopHeight(); }
+
+  paintTopHeight();
+  const topHandle = document.getElementById('topbarResizer');
+  if (topHandle && topbar) {
+    let dragging = false, startY = 0, startH = 0;
+    topHandle.addEventListener('pointerdown', function (event) {
+      dragging = true; startY = event.clientY; startH = topbar.getBoundingClientRect().height;
+      document.body.classList.add('topbar-resizing');
+      event.preventDefault();
+    });
+    document.addEventListener('pointermove', function (event) {
+      if (!dragging) return;
+      setTopHeight(startH + (event.clientY - startY), false);
+    });
+    const stopTop = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove('topbar-resizing');
+      const h = topbar.getBoundingClientRect().height;
+      if (h > 0) setTopHeight(h, true);
+    };
+    document.addEventListener('pointerup', stopTop);
+    document.addEventListener('pointercancel', stopTop);
+    topHandle.addEventListener('dblclick', function (event) { resetTopHeight(); event.preventDefault(); });
+    topHandle.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      const cur = topbar.getBoundingClientRect().height;
+      setTopHeight(cur + (event.key === 'ArrowDown' ? 8 : -8), true);
+      event.preventDefault();
+    });
+  }
+
+  /* 顶栏实时高度：供 ≤1280 右栏抽屉 top 避让（换行、拖动、缩放都会更新） */
+  function publishTopLive(){
+    if (!topbar) return;
+    const h = Math.ceil(topbar.getBoundingClientRect().height || 0);
+    if (h > 0) document.documentElement.style.setProperty('--topbar-live-h', h + 'px');
+    if (main) main.classList.toggle('topbar-tight', main.clientWidth < 900);
+  }
+  publishTopLive();
+  window.addEventListener('resize', publishTopLive);
+  window.addEventListener('wb:apply', () => setTimeout(publishTopLive, 40));
+  if (window.ResizeObserver && topbar) {
+    try {
+      /* 同上：顶栏折叠改 class 会改顶栏自身尺寸，排到下一帧再测量，避免 ResizeObserver 循环告警 */
+      let rafTop = 0;
+      new ResizeObserver(() => { cancelAnimationFrame(rafTop); rafTop = requestAnimationFrame(publishTopLive); }).observe(topbar);
+    } catch (e) {}
+  }
+  setTimeout(publishTopLive, 300);
+  document.addEventListener('click', function () { setTimeout(publishTopLive, 60); }, true);
 })();

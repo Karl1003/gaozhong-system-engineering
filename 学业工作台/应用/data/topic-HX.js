@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/HX */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-HX"]={"schema":"workbench/topics/v1","version":"1.0.0"};
 window.WB_TOPICS = window.WB_TOPICS || {};
 window.WB_TOPICS["HX"] = {
   "schemaVersion": 2,
@@ -23,8 +24,8 @@ window.WB_TOPICS["HX"] = {
       "status": "active",
       "note": "2026-12-17 分线设计（第二批复核调整）：对象-维度矩阵；当前只落必修一第四章层（原子结构、周期律、化学键）；选必 2 分子结构与晶体列后置槽位；face=term-en；隔离题库不挂题。",
       "summary": "结构化学 = 原子结构与周期表位置决定元素性质，化学键决定物质类别；先看结构再看键，性质与化学用语都是这个结构的外在表现。 结构化学 = 原子结构 × 周期表位置 × 元素周期律 × 化学键 × 化学用语：相似对象同字段对比，用对象-维度矩阵呈现；先看结构，再推位置、键型、性质与用语。",
-      "revision": 4,
-      "updated": "2026-12-18",
+      "revision": 5,
+      "updated": "2026-12-22",
       "chain": [
         "看原子结构（质子/中子/电子层）",
         "定周期表位置（周期/族）",
@@ -1066,6 +1067,36 @@ window.WB_TOPICS["HX"] = {
             "methodRef",
             "quiz"
           ]
+        },
+        {
+          "id": "HX-T-JG-M05",
+          "term": "手性分子判断",
+          "gloss": "先找手性碳，再查对称面，最后用镜像旋转判断是否重合",
+          "steps": [
+            "找手性碳",
+            "查对称面",
+            "镜像旋转比对",
+            "判对映关系"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "HX-GN-165",
+              "HX-GN-112"
+            ],
+            "quiz": [],
+            "method": "MS-20261222-HX-03"
+          },
+          "deep": {
+            "detail": "手性判断分两层：局部看手性碳，整体看分子有无对称面；最后用镜像能否旋转重合下结论。",
+            "pitfalls": [
+              "把双键碳当手性碳",
+              "只找一个手性碳就判分子手性"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
         }
       ],
       "toolEdges": [
@@ -1163,6 +1194,16 @@ window.WB_TOPICS["HX"] = {
           ],
           "status": "open",
           "accept": "选择性必修2 杂化、VSEPR、晶体单独回填，不塞进必修层"
+        },
+        {
+          "id": "HX-T-JG-S06",
+          "kind": "method",
+          "name": "手性分子判断卡",
+          "at": [
+            "HX-T-JG-M05"
+          ],
+          "status": "filled",
+          "accept": "补手性碳—对称面—镜像旋转三步卡"
         }
       ]
     },
@@ -1184,10 +1225,10 @@ window.WB_TOPICS["HX"] = {
         "HX-C3"
       ],
       "status": "active",
-      "note": "2026-12-17 分线设计（第二批复核调整：由原「实验与方法」收窄改名）：过程-条件链；只收必修一实验基础，选必实验列后置槽位；face=term-en；隔离题库不挂题。",
+      "note": "2026-12-17 分线设计（第二批复核调整：由原「实验与方法」收窄改名）：过程-条件链；只收必修一实验基础，选必实验列后置槽位；face=term-en；隔离题库不挂题。；2026-12-21 WeduLab 吸收样板：补气体制取顺序与错误后果卡并挂 E02/Q02/C01，新增 M05 与制气步骤卡。",
       "summary": "实验基础 = 目的决定装置与顺序，操作产生现象，现象支撑结论，偏差要回到操作里找原因；实验题考的是这条流程链而不是死记仪器名。 实验基础 = 目的 × 装置 × 操作顺序 × 现象 × 结论 × 误差：目的决定装置和顺序，操作产生现象，现象支撑结论，偏差回到操作里找原因。",
-      "revision": 4,
-      "updated": "2026-12-18",
+      "revision": 6,
+      "updated": "2026-12-21",
       "chain": [
         "定实验目的（制备/除杂/检验）",
         "选装置（发生/净化/收集/尾气）",
@@ -1254,7 +1295,8 @@ window.WB_TOPICS["HX"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "HX-C-0837"
+              "HX-C-0837",
+              "KP-20261221-HX-01"
             ],
             "quiz": []
           },
@@ -1327,7 +1369,8 @@ window.WB_TOPICS["HX"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "HX-C-0835"
+              "HX-C-0835",
+              "KP-20261221-HX-02"
             ],
             "quiz": []
           },
@@ -1339,8 +1382,7 @@ window.WB_TOPICS["HX"] = {
             ]
           },
           "gap": [
-            "quiz",
-            "card:配制溶液误差分析卡"
+            "quiz"
           ]
         },
         {
@@ -1486,7 +1528,8 @@ window.WB_TOPICS["HX"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "HX-GN-036"
+              "HX-GN-036",
+              "KP-20261221-HX-01"
             ],
             "quiz": []
           },
@@ -1516,7 +1559,8 @@ window.WB_TOPICS["HX"] = {
               "line": "先查气密再装药后加热",
               "refs": {
                 "cards": [
-                  "HX-GN-036"
+                  "HX-GN-036",
+                  "KP-20261221-HX-01"
                 ],
                 "quiz": []
               }
@@ -1546,7 +1590,8 @@ window.WB_TOPICS["HX"] = {
               "line": "漏气或收集不全的误差",
               "refs": {
                 "cards": [
-                  "HX-GN-036"
+                  "HX-GN-036",
+                  "KP-20261221-HX-01"
                 ],
                 "quiz": []
               }
@@ -1568,7 +1613,7 @@ window.WB_TOPICS["HX"] = {
             "card:气体制备装置图"
           ],
           "deep": {
-            "detail": "气体制备先定反应原理，再发生、净化、收集、尾气四段选装置；先查气密后装药。",
+            "detail": "气体制备先定反应原理，再按发生、净化、收集、尾气四段选装置；操作按查、装、定、点、收、离、熄，加热固体制气结束先撤导管再熄灯。",
             "pitfalls": [
               "加热前未查气密",
               "尾气不处理或防倒吸漏做"
@@ -2005,7 +2050,8 @@ window.WB_TOPICS["HX"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "HX-GN-036"
+              "HX-GN-036",
+              "KP-20261221-HX-01"
             ],
             "quiz": []
           },
@@ -2036,7 +2082,8 @@ window.WB_TOPICS["HX"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "HX-C-0835"
+              "HX-C-0835",
+              "KP-20261221-HX-02"
             ],
             "quiz": []
           },
@@ -2054,8 +2101,7 @@ window.WB_TOPICS["HX"] = {
             ]
           },
           "gap": [
-            "quiz",
-            "card:配制溶液误差分析卡"
+            "quiz"
           ]
         }
       ],
@@ -2097,16 +2143,18 @@ window.WB_TOPICS["HX"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "HX-GN-036"
+              "HX-GN-036",
+              "KP-20261221-HX-01"
             ],
-            "quiz": []
+            "quiz": [],
+            "method": "MS-20261221-HX-01"
           },
           "deep": {
             "steps": [
-              "定反应条件",
-              "选发生装置",
-              "接净化收集",
-              "排顺序"
+              "看反应物与条件定发生装置",
+              "看气体密度与溶解性定收集",
+              "按查装定点收离熄排顺序",
+              "由错误操作推后果并纠正"
             ],
             "detail": "制气装置选择、净化收集尾气连接与操作顺序。先审题干限制，再按步骤写全得分点。",
             "pitfalls": [
@@ -2158,7 +2206,8 @@ window.WB_TOPICS["HX"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "HX-C-0835"
+              "HX-C-0835",
+              "KP-20261221-HX-02"
             ],
             "quiz": []
           },
@@ -2282,10 +2331,11 @@ window.WB_TOPICS["HX"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "HX-C-0835"
+              "HX-C-0835",
+              "KP-20261221-HX-02"
             ],
             "quiz": [],
-            "method": null
+            "method": "MS-20261221-HX-02"
           },
           "deep": {
             "detail": "误差分析统一回到 c=n/V，避免死记仰视俯视。",
@@ -2295,9 +2345,7 @@ window.WB_TOPICS["HX"] = {
             ]
           },
           "gap": [
-            "methodRef",
-            "quiz",
-            "card:配制溶液误差分析卡"
+            "quiz"
           ]
         },
         {
@@ -2330,6 +2378,28 @@ window.WB_TOPICS["HX"] = {
             "methodRef",
             "quiz",
             "card:物质检验排除干扰卡"
+          ]
+        },
+        {
+          "id": "HX-T-SY-M05",
+          "term": "制气顺序与错误排查",
+          "gloss": "按查装定点收离熄排顺序，由错误操作推出过程性后果与纠正",
+          "steps": [
+            "查气密后装药",
+            "选发生与收集装置",
+            "按查装定点收离熄排序",
+            "推后果写纠正"
+          ],
+          "refs": {
+            "cards": [
+              "KP-20261221-HX-01",
+              "HX-GN-036"
+            ],
+            "quiz": [],
+            "method": "MS-20261221-HX-01"
+          },
+          "gap": [
+            "quiz"
           ]
         }
       ],
@@ -2447,7 +2517,7 @@ window.WB_TOPICS["HX"] = {
             "HX-T-SY-C02",
             "HX-T-SY-Q04"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补 n/V 影响与仰视俯视误差卡"
         },
         {
@@ -2653,14 +2723,14 @@ window.WB_TOPICS["HX"] = {
               "HX-C-0749",
               "HX-C-0750",
               "HX-C-0751",
-              "HX-C-0753"
+              "HX-C-0753",
+              "KP-20261221-HX-02"
             ],
             "quiz": [],
             "methods": []
           },
           "gap": [
             "quiz",
-            "card:配制一定物质的量浓度溶液",
             "figure"
           ]
         }
@@ -3345,13 +3415,13 @@ window.WB_TOPICS["HX"] = {
               "HX-GN-007",
               "HX-C-0749",
               "HX-C-0750",
-              "HX-C-0751"
+              "HX-C-0751",
+              "KP-20261221-HX-02"
             ],
             "quiz": []
           },
           "gap": [
-            "quiz",
-            "card:物质的量浓度与配制"
+            "quiz"
           ]
         }
       ],
@@ -3457,6 +3527,36 @@ window.WB_TOPICS["HX"] = {
           "gap": [
             "quiz"
           ]
+        },
+        {
+          "id": "HX-T-WJ-M06",
+          "term": "配制溶液误差分析",
+          "gloss": "一操作一变量：先问影响 n 还是 V，再回代 c=n/V",
+          "steps": [
+            "写 c=n/V",
+            "判影响 n 或 V",
+            "回代判偏高偏低",
+            "写纠正"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "KP-20261221-HX-02",
+              "HX-C-0835"
+            ],
+            "quiz": [],
+            "method": "MS-20261221-HX-02"
+          },
+          "deep": {
+            "detail": "容量瓶残留水不影响浓度；俯视 V 偏小 c 偏高，仰视 V 偏大 c 偏低。",
+            "pitfalls": [
+              "容量瓶未干燥误判偏低",
+              "摇匀后液面下降又补水"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
         }
       ],
       "toolEdges": [
@@ -3525,8 +3625,8 @@ window.WB_TOPICS["HX"] = {
           ]
         }
       ],
-      "revision": 4,
-      "updated": "2026-12-18",
+      "revision": 5,
+      "updated": "2026-12-21",
       "openSlots": [
         {
           "id": "HX-T-WJ-S01",
@@ -3547,7 +3647,7 @@ window.WB_TOPICS["HX"] = {
             "HX-T-WJ-D05",
             "HX-T-WJ-Q05"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补实验步骤与误差分析卡"
         },
         {

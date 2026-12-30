@@ -1,19 +1,19 @@
 {
   "schema": "workbench/capability-registry/v1",
-  "generated": "2026-12-22",
-  "version": "5.3.1-M5D171",
+  "generated": "2026-12-30",
+  "version": "6.2.1-M5D181",
   "counts": {
-    "modules": 19,
+    "modules": 20,
     "zones": 3,
     "tools": 21,
     "toolButtons": 799,
     "toolTables": 4,
-    "styles": 23,
+    "styles": 32,
     "skins": 0,
     "sharedApis": 8,
-    "skills": 37,
-    "projectSkills": 36,
-    "workflows": 16
+    "skills": 41,
+    "projectSkills": 40,
+    "workflows": 18
   },
   "content": {
     "boards": 43,
@@ -62,7 +62,7 @@
     {
       "id": "card",
       "title": "知识卡",
-      "route": "#card",
+      "route": "#card/<id>",
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.1.0"
@@ -77,11 +77,11 @@
     },
     {
       "id": "toolbox",
-      "title": "工具箱",
+      "title": "巧传成范",
       "route": "#toolbox",
       "kind": "view",
       "styleSlot": "K2",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "labkit",
@@ -93,11 +93,11 @@
     },
     {
       "id": "build",
-      "title": "建设区",
+      "title": "法依程式",
       "route": "#build",
       "kind": "view",
       "styleSlot": "K2",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "id": "practice",
@@ -132,6 +132,14 @@
       "version": "1.2.0"
     },
     {
+      "id": "lesson",
+      "title": "学习会话",
+      "route": "#lesson/<sec>",
+      "kind": "view",
+      "styleSlot": "K1",
+      "version": "1.0.0"
+    },
+    {
       "id": "progress",
       "title": "学情",
       "route": "#progress",
@@ -142,7 +150,7 @@
     {
       "id": "subject",
       "title": "学科",
-      "route": "#subject",
+      "route": "#subject/<code>",
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.0.0"
@@ -150,7 +158,7 @@
     {
       "id": "subview",
       "title": "学科视图",
-      "route": "#subject",
+      "route": "#subject/<code>/<view>",
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.0.0"
@@ -158,7 +166,7 @@
     {
       "id": "lab",
       "title": "实验与背诵",
-      "route": "#lab",
+      "route": "#lab/<id>",
       "kind": "view",
       "styleSlot": "K1",
       "version": "1.0.0"
@@ -418,8 +426,12 @@
     "app-inline.css",
     "archive.css",
     "bases.css",
+    "contrast.css",
     "depth.css",
+    "golden-layout.css",
+    "hard-ranges.css",
     "increments.css",
+    "learning.css",
     "m5d114.css",
     "mobile-app.css",
     "module-board.css",
@@ -433,11 +445,16 @@
     "module-today.css",
     "module-toolbox.css",
     "module-topic.css",
+    "onboarding.css",
     "panel-layout.css",
     "read.css",
     "readability.css",
     "settings.css",
-    "soviet.css"
+    "soviet.css",
+    "text-clarity.css",
+    "today-cycle.css",
+    "type-fit.css",
+    "typography-pass.css"
   ],
   "shared": [
     {
@@ -588,7 +605,7 @@
       "id": "workbench.evolve",
       "name": "自进化扫描",
       "kind": "generate",
-      "accept": "写入 工作台账/进化扫描.json 与待审提案；七项原则 Skill 齐全"
+      "accept": "写入 工作台账/进化扫描.json 与待审提案；五项原则 Skill 齐全"
     },
     {
       "id": "workbench.evolve.apply",
@@ -703,6 +720,30 @@
       "name": "收件箱状态机与淘汰巡检",
       "kind": "gate",
       "accept": "收件箱目录全部具备 manifest 且 status 属 5 态，FAIL 0；超期与大件仅 WARN"
+    },
+    {
+      "id": "lab.v3.audit",
+      "name": "实验室 V3 覆盖审计",
+      "kind": "gate",
+      "accept": "audit PASS；docs/lab-v3-coverage.json 与 .md 由目录/契约派生"
+    },
+    {
+      "id": "lab.v3.scout",
+      "name": "实验室开源侦察报告",
+      "kind": "gate",
+      "accept": "scout PASS；关键词 ≥30、结果非空、许可分级齐全"
+    },
+    {
+      "id": "lab.v3.gate",
+      "name": "实验室 V3 吸收与 Skill 绑定闸门",
+      "kind": "gate",
+      "accept": "gate PASS；每一步有 Skill、吸收决策字段齐全、已吸收项落位存在"
+    },
+    {
+      "id": "lab.v3.evidence",
+      "name": "实验室 V3 证据汇总",
+      "kind": "generate",
+      "accept": "evidence PASS；docs/lab-v3-status.md 生成"
     }
   ],
   "projectSkills": [
@@ -720,6 +761,11 @@
       "id": "bilibili-course-notes",
       "name": "bilibili-course-notes",
       "description": "在 B 站上指定课程：采集视频元数据、字幕或音频，转写并按转写纠错检查表逐项校对；用 course2md 对本地视频自动截图并与语稿逐段对齐（本地离线、无需 LLM），按时间点手动抽帧（make_frames.py）作兜底，输出含转写纠错表…"
+    },
+    {
+      "id": "dev-quality-kit",
+      "name": "dev-quality-kit",
+      "description": "守中致通本地开发验证工具箱（截图、视觉回归、可访问性扫描、Schema 校验）。当需要验证页面改动、对比 UI 前后差异、检查可访问性/对比度、校验内容包或模块契约时使用。"
     },
     {
       "id": "engineering-playbook",
@@ -742,6 +788,26 @@
       "description": "高中虚拟实验室的自动化交付与巡检：用 lab-workflow.mjs 和 lab-delivery 工作流完成构建、打包、契约校验、最新回归与主线同步保护，减少手工复读和 token 消耗。用于实验室改完后的验证、打包、同步、巡检或新增版…"
     },
     {
+      "id": "lab-experiment-design",
+      "name": "lab-experiment-design",
+      "description": "把外部参考与教材实验转为可落地的内容规范：任务链、错误后果、连续过程、自由搭建即时读数、题型方法卡，以及“已吸收/仅登记/不吸收”的落位与验收。用于新增实验台、改写实验卡、把观察到的交互范式沉淀为内容。"
+    },
+    {
+      "id": "lab-source-scout",
+      "name": "lab-source-scout",
+      "description": "实验室开源侦察：按学科关键词矩阵在 GitHub 检索交互实验、模拟器、可视化库与教学平台，核验许可证、去重、评估可借鉴点和我方落位，输出可复查的候选结果。用于扩大参考源、判断能否吸收或只登记。"
+    },
+    {
+      "id": "lab-v3-workflow",
+      "name": "lab-v3-workflow",
+      "description": "高中虚拟实验室 V3 总工作流。把教材缺口审计、开源侦察、许可判定、吸收设计、模块化实现、内容和回归串成可执行链路；每一步绑定明确 Skill、脚本和失败改进路径。用于新增实验、吸收外部项目、升级实验室版本或排查工作流失败。"
+    },
+    {
+      "id": "lab-vertical-slice",
+      "name": "lab-vertical-slice",
+      "description": "把已有实验卡／器材／模型接成可计算、可操作、可观测、可恢复、只发 B 类仿真活动证据的垂直切片；覆盖先预测后观测、会话恢复、宿主幂等回执与 Flash 交接。用于新增探究闭环实验、接实验室宿主或复制到新学科切片。"
+    },
+    {
       "id": "legislation-drafting",
       "name": "legislation-drafting",
       "description": ""
@@ -749,7 +815,7 @@
     {
       "id": "platform-library-lookup",
       "name": "platform-library-lookup",
-      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（840 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy/Tabbit/马维斯 平台资源库的工作台、包、映射、实现原理、平台文档与架构模板中按关键词查找可用技能与…"
+      "description": "跨平台资源检索：一条命令在 数据收集\\技能库（914 个技能索引）与 豆包/搭子/千问/Qoder/Trae CN/WorkBuddy/Tabbit/马维斯 平台资源库的工作台、包、映射、实现原理、平台文档与架构模板中按关键词查找可用技能与…"
     },
     {
       "id": "platform-resource-archivist",
@@ -762,54 +828,49 @@
       "description": "经验转化为 skill 的编写与跨平台适配规范：把一次任务经验或多平台资源库里的做法沉淀成项目 Skill（什么该做成 skill、SKILL.md 写法、脚本/参考件放置、校验打包、名册登记、豆包/千问/搭子/Qoder/Trae/Wor…"
     },
     {
+      "id": "platform-skill-router",
+      "name": "platform-skill-router",
+      "description": "高中系统工程能力总目录（找技能/找插件/找工作流）：统一索引 414 条能力——项目技能 39、平台技能 263、产品工作流 18、产品命令 41、插件 27、工作台 26；按中文大白话、英文 ID、别名或工程阶段检索，返回稳定 ID、用途…"
+    },
+    {
       "id": "platform-workbench-blueprint",
       "name": "platform-workbench-blueprint",
       "description": "跨平台工作台与智能体搭建蓝图：吸收豆包工作、千问办公、百度搭子、Qoder、Trae CN、WorkBuddy 六个平台，以及 Claude Code、Codex、马维斯（Marvis）的外部智能体模式，在新建或改造工作台（新场景、新模块、…"
     },
     {
-      "id": "principle-codeification",
-      "name": "principle-codeification",
-      "description": "八项原则之「代码优先（可执行单一源）」：检查功能、规则、关键状态是否落成可运行、可构建、可机检的代码或契约；当新增功能、改规则、同步状态文档、准备把手写流程变成脚本时使用。"
-    },
-    {
       "id": "principle-engineering",
       "name": "principle-engineering",
-      "description": "八项原则之「工程化」：把事当工程做，检查版本单一源、可重复构建、全量闸门、归属登记与交付留痕。当准备发版、改构建/闸门、合并子智能体或外包产物、发现版本或脚本引用不一致时使用。"
+      "description": "五项原则之「工程化（含可执行单一源）」：单一版本、可重复构建、全量闸门、留痕交接，功能/规则/关键状态落成可机检单一源，本地数据可迁移可恢复可诊断；发版、改构建闸门或同步状态文档时使用。"
     },
     {
       "id": "principle-integration",
       "name": "principle-integration",
-      "description": "八项原则之「集成化」：同一能力只留一套实现，路由、主题令牌、状态和跨模块全局只从单一源走。当准备新增第二套入口、复制状态、改主题令牌、或检查是否存在重复实现和临时补丁时使用。"
-    },
-    {
-      "id": "principle-minimalism",
-      "name": "principle-minimalism",
-      "description": "八项原则之「小型化」：控制单文件体量和认知负荷，一块只回答一个主问题，不把新逻辑塞进已经接近上限的文件。当有人说文件太大、要拆模块、要加功能但不想让主文件膨胀、或检查行数/首屏体积时使用。"
+      "description": "五项原则之「一体化（集成＋统一）」：把模块接成同一条用户路径、同一动作源，同时遵循同一套界面语法，让新模块像工作台原生部分；新增入口、样式或设置时使用。"
     },
     {
       "id": "principle-modularity",
       "name": "principle-modularity",
-      "description": "八项原则之「模块化」：一个模块文件只注册一个 id，模块之间不直接读写彼此内部状态，通过宿主 ctx 或登记的 WB 接口通信。当新增视图、拆模块、修跨模块调用、检查模块归属或出现互相引用时使用。"
+      "description": "五项原则之「模块化（含小型化）」：一模块一责任一所有者一接口，独立数据/视图/验收/替换，并用认知预算约束体量——一块一主问题、一屏可定位、拿掉不塌；新增或拆模块时使用。"
     },
     {
       "id": "principle-practicality",
       "name": "principle-practicality",
-      "description": "八项原则之「实用性」：判断一项改动是否让用户明天的真实学习任务更快或更省力，检查入口、学习闭环和退路是否真的可用。当用户提到实用性、能不能用、学习任务、学习计划、过票、明天哪件真事更快，或要决定做不做一项改动时使用。"
+      "description": "五项原则之「实用性」：以真实使用为最终裁决，检查通用骨架、动态内容、可解释可选择、可访问性、零思考起步、闭环与退路；当评估一项改动是否让用户此时此地的学习更省力时使用。"
     },
     {
       "id": "principle-systematic",
       "name": "principle-systematic",
-      "description": "八项原则之「体系化」：检查模块是否挂上 source/style/data/acceptance 四字段契约，改动是否沿着总纲、契约、验收这条链闭合。当新增模块、移动文件、补验收、检查体系或有人问这项改动归哪一层时使用。"
-    },
-    {
-      "id": "principle-unification",
-      "name": "principle-unification",
-      "description": "八项原则之「统一性」：模块 id、学科代码、状态键、样式令牌和用户可见口径统一从单一源来，模块级样式不写裸色值。当新增样式、增加枚举或学科代码、改状态键、或发现同名概念多种写法时使用。"
+      "description": "五项原则之「体系化」：检查总体—分系统—模块—数据—契约的层级、四线接口、验证矩阵与 ADR 决策留痕，确保变化有处安放；当新增模块、改路径、改数据源或补验收时使用。"
     },
     {
       "id": "project-memory-keeper",
       "name": "project-memory-keeper",
       "description": ""
+    },
+    {
+      "id": "prompt-engineering",
+      "name": "prompt-engineering",
+      "description": "写、改、发提示词时使用：用户要提示词、派单、给百度搭子/商汤/其他外援/子智能体/各线写任务书、调整提示词给出方式时，先读本 Skill。产出可直接复制的单段提示词、对话与模式分配，并按系统工程与逻辑验收。"
     },
     {
       "id": "resource-preset",
@@ -1037,6 +1098,30 @@
       "name": "收件箱状态机巡检",
       "steps": [
         "inbox.check"
+      ]
+    },
+    {
+      "id": "lab-v3",
+      "name": "实验室 V3 全链路",
+      "steps": [
+        "lab.v3.audit",
+        "lab.v3.scout",
+        "lab.v3.gate",
+        "lab.build",
+        "lab.regress.source",
+        "lab.regress.dist",
+        "lab.verify",
+        "lab.v3.evidence"
+      ]
+    },
+    {
+      "id": "ui-interaction-loop",
+      "name": "界面交互整改闭环",
+      "steps": [
+        "workbench.usability",
+        "workbench.fx",
+        "gate.all",
+        "workbench.evolve"
       ]
     }
   ]

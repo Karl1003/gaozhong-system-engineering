@@ -552,7 +552,15 @@
     reset:reset,
     demo:demo,
     onShow:onShow,
-    state:function(){ return {p:st.p,medium:st.medium,conc:st.conc,dead:st.dead,animating:st.animating,paused:st.paused,recovered:st.recovered,dir:st.dir,log:st.log.slice()}; }
+    state:function(){ return {p:st.p,medium:st.medium,conc:st.conc,dead:st.dead,animating:st.animating,paused:st.paused,recovered:st.recovered,dir:st.dir,log:st.log.slice()}; },
+    /* 供统一内核切片写回已稳定的演示状态（只加钩子，不改既有交互） */
+    applyState:function(next){
+      if(!next) return;
+      clearDemo();
+      st.p=+next.p||0; st.medium=next.medium==='sucrose'?'sucrose':'water'; st.conc=+next.conc||0.3; st.dead=!!next.dead; st.recovered=!!next.recovered;
+      st.fromP=st.p; st.toP=st.p; st.trans=1; st.dir=0; st.animating=false; st.paused=false;
+      sync(); draw();
+    }
   };
 
   renderLog();

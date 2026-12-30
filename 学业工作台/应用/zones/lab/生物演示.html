@@ -3,18 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{document.documentElement.setAttribute("data-base",localStorage.getItem("wb-lab-base-v1")==="soviet"?"soviet":"coldlight")}catch(e){document.documentElement.setAttribute("data-base","coldlight")}</script>
-<title>生物演示 · 显微镜、质壁分离、细胞呼吸与色素提取</title>
+<script src="lab-theme-boot.js"></script>
+<title>生物演示 · 显微镜、质壁分离、跨膜运输、细胞呼吸、血型输血与色素提取</title>
 <link rel="stylesheet" href="lab-shell.css">
 <link rel="stylesheet" href="lab-scene.css">
 <link rel="stylesheet" href="bio-microscope.css">
 <link rel="stylesheet" href="bio-plasmolysis.css">
+<link rel="stylesheet" href="lab-kernel/lab-kernel-panel.css">
+<link rel="stylesheet" href="bio-transport.css">
 <link rel="stylesheet" href="bio-respiration.css">
 <link rel="stylesheet" href="bio-pigments.css">
+<link rel="stylesheet" href="bio-blood.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
 <link rel="stylesheet" href="lab-sci.css">
+<link rel="stylesheet" href="exam-lab.css">
+<link rel="stylesheet" href="lab-live-notes.css">
+<link rel="stylesheet" href="planar-csv-panel.css">
+<link rel="stylesheet" href="lab-units.css">
 </head>
 <body>
 <header class="top">
@@ -28,7 +35,8 @@
       <a class="tab on" href="生物演示.html">生物演示</a>
       <a class="tab" href="数学演示.html">数学演示</a>
       <a class="tab" href="模型演示.html">模型</a>
-      <a class="tab" href="实验目录.html">实验目录</a>
+            <a class="tab" href="实验目录.html">实验目录</a>
+      <a class="tab" href="全真实验室.html">全真</a>
     </nav>
     <span class="spacer"></span>
     <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
@@ -40,18 +48,28 @@
     <div>
       <div class="kicker">生物演示 · 分子与细胞 · 显微观察与探究实验</div>
       <h1>生物演示</h1>
-      <p class="sub">四个生物交互演示：<b>高倍显微镜</b>（对光 → 放片 → 低倍调焦 → 移像 → 高倍镜 → 细准焦 → 记录）、<b>探究植物细胞的吸水和失水（质壁分离与复原）</b>、<b>探究酵母菌细胞呼吸的方式</b>（有氧/无氧对照、石灰水 CO₂ 检测与酸性重铬酸钾酒精检测的连续动画）以及<b>绿叶中色素的提取和分离</b>（研磨 → 过滤 → 画线 → 纸层析四条色素带连续分开）。</p>
+      <p class="sub">生物交互演示与教材核心实验台：高倍显微镜、质壁分离与复原、跨膜运输、酵母菌细胞呼吸、ABO/Rh 血型与输血相容性、色素提取与分离，以及物质鉴定、酶特性、光合强度、有丝分裂与性状分离比模拟。</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
       <div class="subtabs" role="tablist" aria-label="生物实验切换">
         <button class="subtab on" data-bio="microscope" role="tab" aria-selected="true">高倍显微镜</button>
         <button class="subtab" data-bio="plasmolysis" role="tab" aria-selected="false">质壁分离与复原</button>
+        <button class="subtab" data-bio="transport" role="tab" aria-selected="false">跨膜运输</button>
         <button class="subtab" data-bio="respiration" role="tab" aria-selected="false">酵母菌细胞呼吸</button>
+        <button class="subtab" data-bio="blood" role="tab" aria-selected="false">血型与输血</button>
         <button class="subtab" data-bio="pigments" role="tab" aria-selected="false">色素提取与分离</button>
+        <button class="subtab" data-bio="planar" role="tab" aria-selected="false">酶活性曲线</button>
+        <button class="subtab" data-bio="units" role="tab" aria-selected="false">单位组装与对比</button>
+        <button class="subtab" data-bio="bio-exam" role="tab" aria-selected="false">教材核心实验台</button>
       </div>
       <div class="row"><a class="btn small" href="实验目录.html">实验目录</a><a class="btn small primary" id="bioCardLink" href="实验目录.html#exp-SW-08">查看实验卡 SW-08</a></div>
     </div>
   </div>
+  <div id="bio-planar" style="display:none">
+    <p class="note">酶活性曲线为定性教学示意（峰值=100%，非实测酶数据）；可切换温度/pH，注意低温抑制可逆恢复与高温/过酸/过碱永久失活的区别。</p>
+    <div class="cvp-grid" data-planar-grid></div>
+  </div>
+  <div id="bio-exam" style="display:none"></div>
   <div id="bio-microscope">
   <div class="workflow" id="microFlow" aria-label="显微镜观察流程">
     <span class="flow-step on"><b>1</b>对光</span>
@@ -64,7 +82,7 @@
   </div>
   <div class="apparatus-bar" aria-label="显微镜实验器材">
     <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 L20 14"/><rect x="10" y="16" width="20" height="5" rx="2"/><path d="M28 13 L31 18"/></svg><b>光学显微镜</b></span>
-    <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="15" y="4" width="10" height="9" rx="2"/><path d="M20 13 L20 20"/></svg><b>目镜 10×</b></span>
+    <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="15" y="4" width="10" height="9" rx="2"/><path d="M20 13 L20 20"/></svg><b>目镜 5× / 10× / 15×</b></span>
     <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M16 4 L24 4 L22 14 L18 14 Z"/><circle cx="20" cy="16" r="2.5"/></svg><b>物镜 10× / 40×</b></span>
     <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="8" y="8" width="24" height="8" rx="2"/><path d="M12 16 L28 16"/></svg><b>洋葱表皮装片</b></span>
     <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="7"/><path d="M20 5 L20 9"/></svg><b>反光镜</b></span>
@@ -94,6 +112,19 @@
         </div>
       </div>
       <div class="micro-sec">
+        <h3>选择目镜 <span class="note" style="font-weight:400">放大倍数 = 目镜 × 物镜</span></h3>
+        <div class="micro-row" style="align-items:center">
+          <label class="note" for="microEyepiece" style="flex:1;min-width:160px">目镜
+            <select id="microEyepiece" class="micro-eyepiece" aria-label="选择目镜放大倍数">
+              <option value="5">5×（视野更亮、细胞更小）</option>
+              <option value="10" selected>10×（标准）</option>
+              <option value="15">15×（视野更暗、细胞更大）</option>
+            </select>
+          </label>
+        </div>
+        <p class="note" id="microLensNote" style="margin:6px 0 0"></p>
+      </div>
+      <div class="micro-sec">
         <h3>③ / ⑥ 调焦 <span class="note" id="microFocusText" style="font-weight:400;margin-left:6px">焦距 0.12</span></h3>
         <div class="focus-bar"><i id="microFocusFill"></i></div>
         <div class="micro-row" style="margin-top:7px">
@@ -109,7 +140,7 @@
           <div style="flex:1;min-width:120px">
             <button class="btn small" id="microHigh" style="width:100%">转换器 → 高倍镜 40×</button>
             <button class="btn small" id="microLow" style="width:100%;margin-top:6px" disabled>转换器 → 低倍镜 10×</button>
-            <button class="btn small" id="microBrightBtn" style="width:100%;margin-top:6px">光圈/反光镜：标准</button>
+            <button class="btn small btn-wrap" id="microBrightBtn" style="width:100%;margin-top:6px">光圈/反光镜：标准</button>
           </div>
           <div class="mv-pad" aria-label="移动装片方向">
             <button class="mv-btn" data-mv="up" aria-label="装片向上移">↑</button>
@@ -128,7 +159,7 @@
         </div>
       </div>
       <div class="micro-sec">
-        <h3>细胞数目换算（100× → 400×）</h3>
+        <h3 id="calcTitle">细胞数目换算（100× → 400×）</h3>
         <div class="micro-calc">
           <label class="note">视野情形
             <select id="calcMode" aria-label="细胞数目换算情形"><option value="row">一行相连（单行）</option><option value="full">充满整个视野</option></select>
@@ -215,12 +246,12 @@
         <div class="micro-sec">
           <h3>② 引流法更换外界溶液 <span class="note" style="font-weight:400;margin-left:6px">滴管滴加 · 吸水纸对侧吸引</span></h3>
           <div class="micro-row">
-            <button class="btn primary" id="plasSucrose">滴加 0.3 g·mL⁻¹ 蔗糖（引流）</button>
+            <button class="btn primary btn-wrap" id="plasSucrose">滴加 0.3 g·mL⁻¹ 蔗糖（引流）</button>
             <button class="btn" id="plasWater" disabled>滴加清水（引流）</button>
           </div>
           <div class="micro-row plas-conc" style="margin-top:8px" role="group" aria-label="蔗糖溶液浓度选择">
             <button class="btn small" id="plasConcStd" aria-pressed="true">标准：0.3 g·mL⁻¹ 蔗糖</button>
-            <button class="btn small" id="plasConcHigh" aria-pressed="false">拓展对照：0.5 g·mL⁻¹（过高）</button>
+            <button class="btn small btn-wrap" id="plasConcHigh" aria-pressed="false">拓展对照：0.5 g·mL⁻¹（过高）</button>
           </div>
           <p class="note" style="margin:7px 0 0">引流操作：在盖玻片一侧滴加溶液，在另一侧用吸水纸吸引，重复 2～3 次，使盖玻片下液体充分替换。</p>
         </div>
@@ -264,6 +295,122 @@
       </div>
     </div>
     <p class="footer-note">说明：本台为标准教材实验的示意模拟，视野中 400× 下多细胞排列、原生质层收缩及水分子流向均为教学放大表达；颜色深浅随液泡体积与细胞液相对浓度变化，不代表真实吸光度测量。</p>
+  </div>
+  <div id="bio-transport" style="display:none">
+    <div class="workflow" id="transFlow" aria-label="跨膜运输实验流程">
+      <span class="flow-step on"><b>1</b>选择运输方式</span>
+      <span class="flow-step"><b>2</b>设定膜内外浓度</span>
+      <span class="flow-step"><b>3</b>设置转运蛋白与 ATP</span>
+      <span class="flow-step"><b>4</b>观察跨膜与读数</span>
+      <span class="flow-step"><b>5</b>记录与对比</span>
+      <span class="flow-step"><b>6</b>判断并解释</span>
+    </div>
+    <div class="apparatus-bar" aria-label="跨膜运输实验器材">
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="5" y="9" width="30" height="6" rx="3"/><path d="M10 9 L10 6 M18 9 L18 6 M26 9 L26 6 M10 15 L10 18 M18 15 L18 18 M26 15 L26 18"/></svg><b>细胞膜 · 磷脂双分子层</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="12" cy="8" r="3"/><circle cx="27" cy="7" r="2.5"/><circle cx="18" cy="17" r="2.5"/><circle cx="30" cy="17" r="3"/></svg><b>膜外溶液（浓度可调）</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="10" cy="12" r="3"/><circle cx="21" cy="9" r="2"/><circle cx="30" cy="14" r="3"/><path d="M6 20 L34 20"/></svg><b>膜内细胞质基质</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="15" y="3" width="10" height="18" rx="4"/><rect x="18" y="7" width="4" height="10" rx="2"/></svg><b>转运蛋白（载体 / 通道）</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8"/><text x="20" y="15" text-anchor="middle" font-size="6" fill="currentColor">ATP</text></svg><b>ATP 能量供应</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M6 12 L34 12"/><path d="M28 7 L34 12 L28 17"/><circle cx="14" cy="7" r="2"/><circle cx="22" cy="17" r="2"/></svg><b>浓度方向与速率读数</b></span>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="apparatus" id="transArt" aria-label="细胞膜跨膜运输动态示意">
+          <canvas id="transCanvas" aria-label="跨膜运输连续动画：上方为膜外、下方为膜内，中间为磷脂双分子层；自由扩散直接穿过脂双层，协助扩散经转运蛋白顺浓度梯度运输，主动运输在载体蛋白和 ATP 供能下逆浓度梯度运输"></canvas>
+          <div class="trans-toast" id="transToast">已记录</div>
+        </div>
+        <div class="metrics plas-metrics" style="margin-top:12px">
+          <div class="metric"><span>运输方式</span><b id="transMode">自由扩散</b></div>
+          <div class="metric"><span>净运输方向</span><b id="transDir">膜外 → 膜内</b></div>
+          <div class="metric"><span>相对速率</span><b id="transRate">5.10 a.u.</b></div>
+          <div class="metric"><span>是否饱和 / 受限</span><b id="transSat">否（不饱和）</b></div>
+          <div class="metric"><span>能量供应</span><b id="transEnergy">不消耗 ATP</b></div>
+          <div class="metric"><span>浓度差</span><b id="transDelta">ΔC = 6.0（外 8.0 / 内 2.0）</b></div>
+          <div class="metric"><span>限制因素</span><b id="transLimit">浓度差</b></div>
+        </div>
+        <div class="card soft" style="margin-top:12px">
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">观察提示</h3><span class="pill" id="transStatus">运输进行中</span></div>
+          <p class="note" id="transModeLine" style="margin:0 0 4px">自由扩散：顺浓度梯度 · 不需转运蛋白 · 不耗能</p>
+          <p class="note" id="transHint" style="margin:0"></p>
+          <p class="note" style="margin:6px 0 0">典型物质：<b id="transModel">O₂ / CO₂ / 甘油</b>。粒子跨膜方向表示净运输；浓度可自由调节，观察速率曲线与饱和点。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>跨膜运输操作台</h2><span class="pill">三种方式对照</span></div>
+        <div class="micro-sec">
+          <h3>① 选择运输方式 <span class="note" style="font-weight:400;margin-left:6px">先判断方向与条件</span></h3>
+          <div class="trans-modes" role="group" aria-label="运输方式选择">
+            <button class="btn small on" data-trans-mode="free" aria-pressed="true">自由扩散</button>
+            <button class="btn small" data-trans-mode="facilitated" aria-pressed="false">协助扩散</button>
+            <button class="btn small" data-trans-mode="active" aria-pressed="false">主动运输</button>
+          </div>
+        </div>
+        <div class="micro-sec">
+          <h3>② 设定膜两侧浓度与转运条件 <span class="note" style="font-weight:400;margin-left:6px">改参数 → 看方向 / 速率 / 曲线</span></h3>
+          <div class="trans-sliders">
+            <div class="trans-slider">
+              <label for="transOut">膜外浓度（相对） <span class="trans-tag" id="transOutTag"></span></label>
+              <input id="transOut" type="range" min="0" max="10" step="0.5" value="8">
+              <b id="transOutVal">8.0</b>
+            </div>
+            <div class="trans-slider">
+              <label for="transIn">膜内浓度（相对） <span class="trans-tag" id="transInTag"></span></label>
+              <input id="transIn" type="range" min="0" max="10" step="0.5" value="2">
+              <b id="transInVal">2.0</b>
+            </div>
+            <div class="trans-slider" id="transCarriersRow">
+              <label for="transCarriers">转运蛋白数量</label>
+              <input id="transCarriers" type="range" min="0" max="12" step="1" value="0" disabled>
+              <b id="transCarriersVal">不需要</b>
+            </div>
+          </div>
+          <div class="trans-atp-row">
+            <button class="btn small" id="transAtp" aria-pressed="false" disabled>ATP 供能：关</button>
+            <span class="note">主动运输需消耗 ATP；被动运输不消耗 ATP。</span>
+          </div>
+        </div>
+        <div class="micro-sec">
+          <h3>③ 观察、记录与错误纠正</h3>
+          <div class="micro-row">
+            <button class="btn primary small" id="transRecord">记录当前读数</button>
+            <button class="btn small" id="transDemo">自动演示</button>
+            <button class="btn small" id="transPause" aria-pressed="false">暂停动画</button>
+            <button class="btn small" id="transReset">重置实验</button>
+          </div>
+          <p id="transConsequence">自由扩散：物质从高浓度一侧向低浓度一侧净移动，直接穿过磷脂双分子层，不需要转运蛋白，不消耗 ATP。</p>
+        </div>
+        <div class="micro-sec">
+          <h3>④ 保存记录</h3>
+          <div class="micro-row">
+            <button class="btn small" id="transSave" disabled>保存到记录本</button>
+            <button class="btn small" id="transCsv" disabled>导出读数 CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <div class="card-head"><h2>跨膜运输读数记录</h2><span class="pill" id="transCount">0 条</span></div>
+        <div class="table-wrap plas-rows">
+          <table>
+            <thead><tr><th>#</th><th>模式与条件</th><th>净运输方向</th><th>相对速率</th><th>结论与依据</th></tr></thead>
+            <tbody id="transRows"><tr><td colspan="5" class="note">还没有读数记录：调整参数后点击“记录当前读数”，或点“自动演示”。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card soft">
+        <h3>高频考点与判断入口</h3>
+        <ul class="note plas-key">
+          <li><b>自由扩散</b>：高浓度 → 低浓度，不需要转运蛋白，不消耗 ATP；实例：O₂、CO₂、甘油、乙醇、苯等。</li>
+          <li><b>协助扩散</b>：高浓度 → 低浓度，需要转运蛋白（载体蛋白或通道蛋白），不消耗 ATP；实例：葡萄糖进入红细胞；速率受转运蛋白数量限制，会出现饱和。</li>
+          <li><b>主动运输</b>：低浓度 → 高浓度（逆浓度梯度），需要载体蛋白，同时消耗 ATP；实例：小肠上皮细胞吸收葡萄糖和氨基酸、根细胞吸收 K⁺；速率受载体蛋白数量与能量供应限制。</li>
+          <li><b>判断入口（三问）</b>：① 看方向——顺浓度梯度还是逆浓度梯度？② 看条件——是否需要转运蛋白，是载体蛋白还是通道蛋白？③ 看能量——是否消耗 ATP。</li>
+          <li><b>易错提醒</b>：葡萄糖进入红细胞是协助扩散，进入小肠上皮细胞是主动运输；载体蛋白具有特异性，一种载体通常只转运一种或一类物质；ATP 抑制剂会使主动运输停止，但不会直接停止自由扩散和协助扩散。</li>
+          <li><b>可判定自查</b>：若膜外 8、膜内 2，自由扩散与协助扩散都向内；若膜外 2、膜内 8，只有主动运输在载体蛋白与 ATP 同时具备时才能继续向内运输。若结果是“运输停止”，先查转运蛋白数量与 ATP 开关。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">说明：本台以“膜外—磷脂双分子层—膜内”为统一场景，比较自由扩散、协助扩散与主动运输的运输方向、转运蛋白与能量需求。速率 a.u. 为相对教学示意，粒子数和动画速度不代表真实通量。</p>
   </div>
   <div id="bio-respiration" style="display:none">
     <div class="workflow" id="respFlow" aria-label="酵母菌细胞呼吸实验流程">
@@ -364,6 +511,121 @@
     </div>
     <p class="footer-note">说明：本台为教材“探究酵母菌细胞呼吸的方式”的示意模拟，以气泡与光点连续表达气流和 CO₂ 产生、以石灰水浑浊度表达 CO₂ 产量；浑浊度为教学示意，不代表真实定量测量。</p>
   </div>
+  <div id="bio-blood" style="display:none">
+    <div class="workflow" id="bloodFlow" aria-label="ABO 与 Rh 血型及输血相容性流程">
+      <span class="flow-step on"><b>1</b>阅读患者情境</span>
+      <span class="flow-step"><b>2</b>核对血型与 Rh</span>
+      <span class="flow-step"><b>3</b>选择血袋与成分</span>
+      <span class="flow-step"><b>4</b>交叉配血</span>
+      <span class="flow-step"><b>5</b>执行输血 / 纠错</span>
+    </div>
+    <div class="apparatus-bar" aria-label="血型与输血实验器材">
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M8 12 L26 12"/><path d="M26 12 L34 12"/><circle cx="8" cy="12" r="4"/></svg><b>受血者血管</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="14" y="4" width="12" height="16" rx="4"/><path d="M20 4 L20 1"/><path d="M17 10 L23 10"/></svg><b>ABO/Rh 血袋</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 4 L20 10 M20 10 L13 4 M20 10 L27 4"/><path d="M20 12 L20 19"/></svg><b>抗A / 抗B / 抗D 试剂</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="7" y="6" width="26" height="12" rx="3"/><circle cx="14" cy="12" r="2.5"/><circle cx="20" cy="12" r="2.5"/><circle cx="26" cy="12" r="2.5"/></svg><b>交叉配血卡</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8"/><path d="M20 12 L26 8"/></svg><b>显微镜</b></span>
+      <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M8 6 L18 6 M18 6 L18 18 L32 18"/><rect x="26" y="4" width="8" height="10" rx="2"/></svg><b>输血器</b></span>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="apparatus" id="bloodArt" aria-label="受血者与血袋交叉配血连续动画">
+          <canvas id="bloodCanvas" aria-label="ABO 与 Rh 血型交叉配血动画：左侧为受血者，右侧为供者血袋，血液经配血窗进入受者；主侧或次侧不合时红细胞成团结块，Rh 致敏时标注 D 抗原致敏"></canvas>
+        </div>
+        <div class="metrics plas-metrics" style="margin-top:12px">
+          <div class="metric"><span>受血者</span><b id="bloodRecLabel">A 型 Rh 阳性(+)</b></div>
+          <div class="metric"><span>供者血袋</span><b id="bloodDonLabel">B 型 Rh 阳性(+) · 红细胞悬液</b></div>
+          <div class="metric"><span>主侧 · 供者红细胞 vs 受者血浆</span><b id="bloodMain">待配血</b></div>
+          <div class="metric"><span>次侧 · 受者红细胞 vs 供者血浆</span><b id="bloodMinor">不适用（无血浆）</b></div>
+          <div class="metric"><span>配血结论</span><b id="bloodVerdict">未配血</b></div>
+          <div class="metric"><span>Rh 安全评估</span><b id="bloodRh">受者 Rh+，无抗D</b></div>
+        </div>
+        <div class="card soft" style="margin-top:12px">
+          <div class="card-head" style="margin-bottom:6px"><h3 style="margin:0">观察提示</h3><span class="pill" id="bloodStatus">待配血</span></div>
+          <p class="note" id="bloodHint" style="margin:0"></p>
+          <p class="note" style="margin:8px 0 0">主侧：供者红细胞抗原 + 受者血浆抗体；次侧：受者红细胞抗原 + 供者血浆抗体（仅全血）。红细胞悬液已去除血浆，次侧不适用。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>急诊配血操作台</h2><span class="pill" id="bloodCasePill">病例 1 / 4 · 已通过 0 / 4</span></div>
+        <div class="micro-sec">
+          <h3>① 急诊患者情境 <span class="note" style="font-weight:400;margin-left:6px">点击切换病例</span></h3>
+          <div class="blood-case" id="bloodCaseCard"></div>
+          <div class="micro-row blood-case-btns" id="bloodCaseBtns" role="group" aria-label="病例选择">
+            <button class="btn small on" data-case="0" aria-pressed="true">病例 1</button>
+            <button class="btn small" data-case="1" aria-pressed="false">病例 2</button>
+            <button class="btn small" data-case="2" aria-pressed="false">病例 3</button>
+            <button class="btn small" data-case="3" aria-pressed="false">病例 4</button>
+          </div>
+        </div>
+        <div class="micro-sec">
+          <h3>② 受者血型 / Rh 状态 <span class="note" style="font-weight:400;margin-left:6px">可自由设置观察</span></h3>
+          <div class="blood-row">
+            <label>ABO 血型
+              <select id="bloodRecType"><option value="A">A 型</option><option value="B">B 型</option><option value="AB">AB 型</option><option value="O">O 型</option></select>
+            </label>
+            <label>Rh 血型
+              <select id="bloodRecRh"><option value="+">Rh 阳性 (+)</option><option value="-">Rh 阴性 (-)</option></select>
+            </label>
+            <label id="bloodSensWrap" class="off">Rh 阴性受者 · 致敏状态
+              <select id="bloodSens" disabled><option value="0">未致敏（无抗D）</option><option value="1">已致敏（含抗D）</option></select>
+            </label>
+          </div>
+        </div>
+        <div class="micro-sec">
+          <h3>③ 选择血库血袋 <span class="note" style="font-weight:400;margin-left:6px">改参数 → 看读数 → 得结论</span></h3>
+          <div class="blood-opts">
+            <label>供者 ABO
+              <select id="bloodDonType"><option value="A">A 型</option><option value="B">B 型</option><option value="AB">AB 型</option><option value="O">O 型</option></select>
+            </label>
+            <label>供者 Rh
+              <select id="bloodDonRh"><option value="+">Rh 阳性 (+)</option><option value="-">Rh 阴性 (-)</option></select>
+            </label>
+            <label>血液成分
+              <select id="bloodProduct"><option value="rbc">红细胞悬液（去血浆）</option><option value="whole">全血（含血浆）</option></select>
+            </label>
+          </div>
+          <div class="micro-row blood-actions" style="margin-top:10px">
+            <button class="btn primary" id="bloodMatch">交叉配血</button>
+            <button class="btn" id="bloodGive" disabled>执行输血</button>
+            <button class="btn small" id="bloodFix" disabled>按纠正方案改选</button>
+          </div>
+          <p id="bloodConsequence">尚无操作：先核对受者血型与 Rh 状态，再选血袋并交叉配血。错误操作在输血后会给出过程性后果与纠正方案。</p>
+        </div>
+        <div class="micro-sec">
+          <h3>④ 记录</h3>
+          <div class="micro-row">
+            <button class="btn small" id="bloodSave" disabled>保存到记录本</button>
+            <button class="btn small" id="bloodCsv" disabled>导出配血 CSV</button>
+            <button class="btn small" id="bloodReset">重置实验</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <div class="card-head"><h2>配血记录</h2><span class="pill" id="bloodCount">0 条</span></div>
+        <div class="table-wrap plas-rows">
+          <table>
+            <thead><tr><th>#</th><th>供者 → 受者</th><th>主侧</th><th>次侧</th><th>结局 · 过程性后果与纠正</th></tr></thead>
+            <tbody id="bloodRows"><tr><td colspan="5" class="note">还没有配血记录：完成一次交叉配血并执行输血后会自动记入。</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card soft">
+        <h3>高频考点与结论</h3>
+        <ul class="note plas-key">
+          <li><b>ABO 抗原与抗体</b>：A 型红细胞含 A 抗原、血浆含抗B；B 型含 B 抗原、血浆含抗A；AB 型含 A、B 抗原、血浆无抗A抗B；O 型红细胞无 A、B 抗原、血浆含抗A抗B。</li>
+          <li><b>主侧与次侧</b>：主侧看供者红细胞抗原与受者血浆抗体；次侧看受者红细胞抗原与供者血浆抗体。红细胞悬液已去除血浆，次侧不适用；全血必须同时主、次侧相合。</li>
+          <li><b>Rh 血型</b>：Rh 阳性红细胞含 D 抗原，Rh 阴性不含 D 抗原。未致敏 Rh 阴性者血浆无抗D；输入 Rh 阳性血后会被致敏并产生抗D，再次输入 Rh 阳性血可发生凝集。</li>
+          <li><b>输血原则</b>：首选同型输血；Rh 阴性受者优先 Rh 阴性血。O 型红细胞可少量输给其他型，但 O 型全血含抗A、抗B，大量输给 A/B/AB 型可致次侧凝集，不能把 O 型当“万能供血者”。</li>
+          <li><b>错误操作 → 后果 → 纠正</b>：输错血型 → 抗原抗体结合使红细胞凝集成团、堵塞微血管，可致溶血、休克甚至死亡 → 立即停止输血，核对血型并改选相容血袋。</li>
+          <li><b>可判定自查</b>：配血前先列出“供者红细胞抗原”和“受者血浆抗体”，有交集即主侧凝集；全血再查“受者红细胞抗原”和“供者血浆抗体”。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">说明：本台以 ABO/Rh 血型抗原—抗体反应为主线，模拟“患者情境 → 选择血袋 → 交叉配血 → 输注后果 → 纠正”的教学流程；动画为示意模拟，不用于临床配血或输血决策。</p>
+  </div>
   <div id="bio-pigments" style="display:none">
     <div class="workflow" id="pigFlow" aria-label="绿叶中色素的提取和分离实验流程">
       <span class="flow-step on"><b>1</b>研磨提取</span>
@@ -409,7 +671,7 @@
             <button class="btn small" id="pigEthanol" aria-pressed="false">无水乙醇</button>
           </div>
           <div class="micro-row" style="margin-top:8px">
-            <button class="btn primary small" id="pigGrind" disabled>① 加入试剂并研磨</button>
+            <button class="btn primary small btn-wrap" id="pigGrind" disabled>① 加入试剂并研磨</button>
             <button class="btn small" id="pigPause" aria-pressed="false" disabled>暂停动画</button>
             <button class="btn small" id="pigReset">重置实验</button>
           </div>
@@ -463,6 +725,10 @@
     </div>
     <p class="footer-note">说明：本台为教材“绿叶中色素的提取和分离”的示意模拟，色素带的颜色、宽度与扩散位置按高中教材结论呈现；连续动画中滤纸条上四条色素带自上而下依次分开，带宽度反映色素相对含量。</p>
   </div>
+  <div id="bio-units" style="display:none">
+    <p class="note">生物最小组成单位 → 组装 → 对比：氨基酸→蛋白质、核苷酸→核酸、葡萄糖→多糖、甘油+脂肪酸→脂肪、细胞器→细胞；下方对比卡覆盖真核/原核、植物/动物、DNA/RNA、蛋白质/核酸、单体/聚合物。</p>
+    <div id="bio-units-host" data-lab-units="bio"></div>
+  </div>
 </section>
 </main>
 <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
@@ -476,15 +742,53 @@
 <script src="lab-manifest.js"></script>
 <script src="lab-v2.js"></script>
 <script src="lab-sci.js"></script>
-<script src="lab-app.js"></script>
+<script src="lab-tools.js"></script>
+<script src="lab-notebook.js"></script>
+<script src="lab-base.js"></script>
+<script src="lab-palette.js"></script>
+<script src="lab-exact.js"></script>
+<script src="lab-boot.js"></script>
 <script src="bio-microscope.js"></script>
 <script src="bio-plasmolysis.js"></script>
+<script src="ohm-law/lab-host-bridge.js"></script>
+<script src="lab-kernel/lab-kernel.js"></script>
+<script src="lab-kernel/lab-kernel-persistence.js"></script>
+<script src="lab-kernel/lab-kernel-views.js"></script>
+<script src="lab-kernel/lab-kernel-panel.js"></script>
+<script src="slices/bio-plasmolysis.js"></script>
+<script src="slices/bio-plasmolysis-app.js"></script>
+<script src="bio-transport.js"></script>
 <script src="bio-respiration.js"></script>
+<script src="bio-blood.js"></script>
 <script src="bio-pigments.js"></script>
+<script src="lab-exam-shell.js"></script>
+    <script src="lab-exam-controls.js"></script>
+    <script src="lab-learn-loop.js"></script>
+    <script src="lab-sim-input.js"></script>
+    <script src="k01/lab-scene.js"></script>
+    <script src="k01/phy-scene.js"></script>
+    <script src="k01/math-scene.js"></script>
+    <script src="k01/phy-adapter.js"></script>
+    <script src="k01/math-adapter.js"></script>
+    <script src="k01/demo-modes.js"></script>
+    <script src="k01/lab-base-core.js"></script>
+    <script src="planar-models.js"></script>
+<script src="csv-compare.js"></script>
+<script src="planar-csv-panel.js"></script>
+<script src="lab-planar-host.js"></script>
+<script src="bio-exam.js"></script>
 <script src="bio-tabs.js"></script>
+<script src="lab-data-bridge.js"></script>
+<script src="lab-units.js"></script>
+<script src="lab-units-view.js"></script>
 <script src="experiments-data.js"></script>
 <script src="lab-basis.js"></script>
 <script src="lab-info.js"></script>
+<script src="lab-procedures.js"></script>
+<script src="lab-coach-data.js"></script>
 <script src="lab-coach.js"></script>
+<script src="lab-method-data.js"></script>
+<script src="lab-live-notes.js"></script>
+<script src="lab-page-notes.js"></script>
 </body>
 </html>

@@ -9,7 +9,8 @@
     predict:'labPredict:',
     visits:'wb-lab-v2-visits',
     meta:'wb-lab-v2-meta',
-    problemHistory:'wb-lab-problem-history-v1'
+    problemHistory:'wb-lab-problem-history-v1',
+    compositions:'wb-lab-compositions-v1'
   });
   var listeners={};
   var resolvers=[];
@@ -17,7 +18,8 @@
   function on(type,fn){ if(typeof fn!=='function') return; (listeners[type]||(listeners[type]=[])).push(fn); }
   function off(type,fn){ var a=listeners[type]; if(!a) return; listeners[type]=a.filter(function(x){return x!==fn}); }
   function emit(type,detail){ (listeners[type]||[]).slice().forEach(function(fn){ try{fn(detail)}catch(e){} }); }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var ESC_MAP={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return ESC_MAP[c]; }); }
   function pageFile(){ var f=location.pathname.split('/').pop()||''; try{ return decodeURIComponent(f); }catch(e){ return f; } }
   function rawGet(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
   function rawSet(key,val){ try{ localStorage.setItem(key,val); return true; }catch(e){ return false; } }
@@ -56,6 +58,7 @@
         revealed:revealed,
         visits:getList('visits').length,
         recent:getList('recent').length,
+        compositions:getList('compositions').length,
         base:getText('base')==='soviet'?'soviet':'coldlight'
       };
     }
@@ -66,6 +69,7 @@
         exportedAt:new Date().toISOString(),
         base:stats().base,
         notebook:getList('notebook'),
+        compositions:getList('compositions'),
         recent:getList('recent'),
         visits:getList('visits'),
         predictions:predictions()
@@ -90,7 +94,14 @@
       });
       var recent=cleanList(data.recent,40).filter(function(x){return typeof x==='string';});
       var visits=cleanList(data.visits,10).filter(function(x){return x&&typeof x==='object'&&typeof x.file==='string';});
+      var compositions=cleanList(data.compositions,30).filter(function(x){return x&&typeof x==='object'&&typeof x.name==='string';}).map(function(x){
+        return {
+          id:String(x.id||''), name:String(x.name||'').slice(0,40), note:String(x.note||'').slice(0,200), updatedAt:String(x.updatedAt||''),
+          items:(Array.isArray(x.items)?x.items:[]).slice(0,40).filter(function(i){return i&&typeof i.id==='string';}).map(function(i){return {id:String(i.id).slice(0,24),note:String(i.note||'').slice(0,120),done:!!i.done};})
+        };
+      }).filter(function(x){return x.id;});
       setList('notebook',notebook);
+      setList('compositions',compositions);
       setList('recent',recent);
       setList('visits',visits);
       allPredictionKeys().forEach(function(k){ rawRemove(k); });
@@ -138,12 +149,17 @@
       ['info','实验信息模块','LabInfo'],
       ['coach','实验教练与流程','LabCoach'],
       ['catalog','实验目录与实验卡','ExpCatalog'],
+      ['compose','我的实验组合与学习单','LabCompose'],
       ['model-lab','模型与晶体显隐','ModelLab'],
       ['model-reaction','反应组合微观','ModelReaction'],
       ['model-builder','拼分子工坊','ModelBuilder'],
       ['model-periodic','元素周期表','ModelPeriodic'],
+      ['model-compare','多维对比模型','ModelCompare'],
       ['phy-projectile','平抛运动','PhyProjectile'],
+      ['phy-pendulum','单摆测重力加速度','PhyPendulum'],
+      ['phy-equilibrium','共点力动态平衡','PhyEquilibrium'],
       ['phy-circuit','电路欧姆定律','PhyCircuit'],
+      ['phy-problem','题图转模拟器','PhyProblem'],
       ['chem-prep','溶液配制','ChemPrep'],
       ['chem-titration','中和滴定','ChemTitration'],
       ['chem-balance','配平天平','ChemBalance'],
@@ -152,9 +168,15 @@
       ['bio-microscope','高倍显微镜','BioMicroscope'],
       ['bio-plasmolysis','质壁分离与复原','BioPlasmolysis'],
       ['bio-respiration','酵母菌细胞呼吸','BioRespiration'],
+      ['bio-transport','跨膜运输实验台','BioTransport'],
+  ['bio-blood','血型与输血相容性','BioBlood'],
       ['bio-pigments','色素提取与分离','BioPigments'],
+      ['phy-exam','教材核心实验台·物理','PhyExam'],
+      ['chem-exam','教材核心实验台·化学','ChemExam'],
+      ['bio-exam','教材核心实验台·生物','BioExam'],
       ['math-lab','数学演示','MathLab'],
-      ['demo-player','全量分步演示','DemoPlayer']
+      ['demo-player','全量分步演示','DemoPlayer'],
+      ['fulllab','全真实验室 · 自由实验台','FullLab']
     ];
   function discoverModules(){
     MODULE_DEFS.forEach(function(d,i){ if(window[d[2]] && !modules[d[0]]) registerModule(d[0],{title:d[1],api:window[d[2]],order:i+1}); });
@@ -219,7 +241,7 @@
     var host=document.getElementById('v2StoreStats');
     if(!host) return;
     var st=Store.stats();
-    host.innerHTML='<span>记录本 <b>'+st.notebook+'</b> 条</span><span>预测 <b>'+st.predictions+'</b> · 已揭晓 <b>'+st.revealed+'</b></span><span>基底 <b>'+esc(baseName(st.base))+'</b></span>';
+    host.innerHTML='<span>记录本 <b>'+st.notebook+'</b> 条</span><span>预测 <b>'+st.predictions+'</b> · 已揭晓 <b>'+st.revealed+'</b></span><span>实验组合 <b>'+st.compositions+'</b> 个</span><span>基底 <b>'+esc(baseName(st.base))+'</b></span>';
   }
   function setStoreMsg(text){ var el=document.getElementById('v2StoreMsg'); if(el) el.textContent=text||''; }
   function enhanceNotebook(){
@@ -242,7 +264,7 @@
     var exportBtn=document.getElementById('v2ExportJson');
     if(exportBtn) exportBtn.addEventListener('click',function(){
       Store.downloadSnapshot();
-      setStoreMsg('已导出学习数据 JSON：含记录本、预测、最近访问与设计基底。');
+      setStoreMsg('已导出学习数据 JSON：含记录本、预测、最近访问、实验组合与设计基底。');
     });
     var input=document.getElementById('v2ImportJson');
     if(input) input.addEventListener('change',function(){
@@ -251,7 +273,7 @@
       Store.importFile(file).then(function(st){
         if(window.LabNotebook&&window.LabNotebook.render) window.LabNotebook.render();
         renderStoreStats();
-        setStoreMsg('导入完成：记录本 '+st.notebook+' 条，预测 '+st.predictions+' 条，已揭晓 '+st.revealed+' 条。');
+        setStoreMsg('导入完成：记录本 '+st.notebook+' 条，实验组合 '+st.compositions+' 个，预测 '+st.predictions+' 条，已揭晓 '+st.revealed+' 条。');
         input.value='';
       }).catch(function(err){
         setStoreMsg('导入失败：'+(err&&err.message?err.message:'文件格式不支持'));
@@ -339,9 +361,10 @@
       html='<span class="v2-tag">V2</span><div class="v2-page-strip-text"><b>全量分步演示播放器</b><span>实验卡 '+c.experiments+' · 分步演示 '+(dc.labs||c.experiments)+' · 场景 '+(dc.scenes||0)+' · 细节放大 '+(dc.details||0)+' 处 · 专属交互 '+c.interactiveLabs+'</span></div>'+
         '<div class="v2-page-strip-chips"><span>物理 '+(c.bySubject.WL||0)+'</span><span>化学 '+(c.bySubject.HX||0)+'</span><span>生物 '+(c.bySubject.SW||0)+'</span></div>';
     }else if(kind==='math'){
-      var sciV=(window.LabSci&&window.LabSci.version)?String(window.LabSci.version).split('.').slice(0,2).join('.'):'3.1';
-      html='<span class="v2-tag">V2</span><div class="v2-page-strip-text"><b>高中数学 24 个交互模块</b><span>函数 · 三角 · 向量 · 椭圆 · 数列 · 导数 · 概率 · 立体几何 · 统计 · 双曲线 · 抛物线 · 正态分布 · 线性回归 · 独立性检验 · 解三角形 · 二项式定理 · 排列组合 · 超几何分布 · 条件概率 · 贝叶斯公式 · 指数与对数 · 复数 · 函数零点 · 基本不等式 · 固定科学图版</span></div>'+
-        '<div class="v2-page-strip-chips"><span>数学 '+(c.mathModules||0)+'</span><span>LabSci '+sciV+'</span><span>双基底外壳</span></div>';
+      var n=c.mathModules||0;
+      var sciV=(window.LabSci&&window.LabSci.version)?String(window.LabSci.version).split('.').slice(0,2).join('.'):'—';
+      html='<span class="v2-tag">V2</span><div class="v2-page-strip-text"><b>数学 '+n+' 模块</b><span>可调参数 · 画布拖动 · 自动演示 · 轮播</span></div>'+
+        '<div class="v2-page-strip-chips"><span>数学 '+n+'</span><span>LabSci '+esc(sciV)+'</span><span>双基底外壳</span></div>';
     }
     if(!html) return;
     var strip=document.createElement('div');
@@ -388,7 +411,7 @@
       var items=[
         ['实验卡',c.experiments,'物理 '+(c.bySubject.WL||0)+' · 化学 '+(c.bySubject.HX||0)+' · 生物 '+(c.bySubject.SW||0)],
         ['交互演示',c.interactiveLabs,'专属交互 '+(c.interactiveLabs)+' · 全量分步 '+((c.demo&&c.demo.labs)||c.experiments)],
-        ['数学模块',c.mathModules||0,'函数 · 三角 · 向量 · 椭圆 · 数列 · 导数 · 概率 · 立体 · 统计 · 双曲线 · 抛物线 · 正态分布 · 线性回归 · 独立性检验 · 解三角形 · 二项式定理 · 排列组合 · 超几何分布 · 条件概率 · 贝叶斯公式 · 指数与对数 · 复数 · 函数零点 · 基本不等式'],
+        ['数学模块',c.mathModules||0,'函数 · 三角 · 向量 · 圆锥曲线 · 数列 · 导数 · 概率统计 · 立体几何'],
         ['结构模型',c.models,'化学 '+(c.modelGroups.chem||0)+' · 生物 '+(c.modelGroups.bio||0)+' · 物理 '+(c.modelGroups.phys||0)],
         ['反应组合',c.reactions,'断键成键 · 电子转移 · 电荷偏移'],
         ['元素周期表',c.elements,'Bohr 结构 · 常见化合物与反应'],
@@ -398,6 +421,8 @@
     }
     var mc=document.getElementById('v2PortalModuleCount');
     if(mc) mc.textContent='V2 内核 · 全站 '+catalogModules().length+' 个模块 · 本页 '+listModules().length+' 个核心模块已接入';
+    var dn=document.getElementById('v2PortalDemoNote');
+    if(dn) dn.textContent=((c.demo&&c.demo.labs)||c.experiments)+' 个物理 / 化学 / 生物实验全量覆盖 · 分步连续演示';
     renderPortalRecent();
     renderPortalStudy();
   }

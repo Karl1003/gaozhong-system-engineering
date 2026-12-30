@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/SW */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-SW"]={"schema":"workbench/topics/v1","version":"1.0.0"};
 window.WB_TOPICS = window.WB_TOPICS || {};
 window.WB_TOPICS["SW"] = {
   "schemaVersion": 2,
@@ -23,8 +24,8 @@ window.WB_TOPICS["SW"] = {
       "status": "active",
       "note": "2026-12-17 分线设计（第二批复核调整）：过程-条件链；face=term-zh；只引用 SW-B07 既有卡；隔离题库不挂题。",
       "summary": "代谢与能量 = 酶降低活化能、ATP 搬运能量，呼吸把有机物分解释能，光合把光能固定成有机物；场所、条件、物质和能量变化构成一条过程链，曲线是它的外显。 代谢与能量 = 酶与 ATP 打底，细胞呼吸分解有机物释能，光合作用固定光能造有机物；场所、条件、物质变化、能量变化与影响因素曲线构成过程链。",
-      "revision": 4,
-      "updated": "2026-12-18",
+      "revision": 5,
+      "updated": "2026-12-21",
       "chain": [
         "认过程（酶/呼吸/光合/因素）",
         "定场所条件（光/酶/温度/CO₂）",
@@ -177,7 +178,8 @@ window.WB_TOPICS["SW"] = {
               "SW-GN-055",
               "SW-GN-291",
               "SW-GN-292",
-              "SW-GN-297"
+              "SW-GN-297",
+              "KP-20261221-SW-06"
             ],
             "quiz": []
           },
@@ -189,8 +191,7 @@ window.WB_TOPICS["SW"] = {
             ]
           },
           "gap": [
-            "quiz",
-            "card:酶活性实验卡"
+            "quiz"
           ]
         }
       ],
@@ -209,7 +210,8 @@ window.WB_TOPICS["SW"] = {
               "SW-GN-295",
               "SW-GN-317",
               "SW-C-0993",
-              "SW-C-0994"
+              "SW-C-0994",
+              "KP-20261221-SW-06"
             ],
             "quiz": []
           },
@@ -293,8 +295,7 @@ window.WB_TOPICS["SW"] = {
             }
           ],
           "gap": [
-            "quiz",
-            "card:酶活性实验卡"
+            "quiz"
           ],
           "deep": {
             "detail": "酶由活细胞产生，降低活化能，具专一性与温和条件。",
@@ -787,7 +788,8 @@ window.WB_TOPICS["SW"] = {
             "cards": [
               "SW-C-0993",
               "SW-C-0994",
-              "SW-GN-317"
+              "SW-GN-317",
+              "KP-20261221-SW-06"
             ],
             "quiz": []
           },
@@ -805,8 +807,7 @@ window.WB_TOPICS["SW"] = {
             ]
           },
           "gap": [
-            "quiz",
-            "card:酶活性实验卡"
+            "quiz"
           ]
         }
       ],
@@ -1086,6 +1087,37 @@ window.WB_TOPICS["SW"] = {
           "gap": [
             "quiz"
           ]
+        },
+        {
+          "id": "SW-T-DA-M05",
+          "term": "酶促反应曲线三看",
+          "gloss": "看横轴自变量，看峰/平台/陡降，再定限制因素或失活",
+          "steps": [
+            "认横轴纵轴",
+            "找最适点/平台",
+            "判限制或失活",
+            "写条件结论"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "KP-20261221-SW-06",
+              "SW-C-0994",
+              "SW-C-1000"
+            ],
+            "quiz": [],
+            "method": "MS-20261221-SW-04"
+          },
+          "deep": {
+            "detail": "低温抑制可恢复，高温与过酸过碱使酶变性失活；平台表示另一因素成为限制。",
+            "pitfalls": [
+              "把高温失活与低温抑制混为一谈",
+              "把底物浓度曲线的平台说成酶失活"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
         }
       ],
       "toolEdges": [
@@ -1168,7 +1200,7 @@ window.WB_TOPICS["SW"] = {
             "SW-T-DA-E01",
             "SW-T-DA-C02"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补专一性/温度/pH 对照实验卡"
         },
         {
@@ -1214,7 +1246,7 @@ window.WB_TOPICS["SW"] = {
         "SW-C6"
       ],
       "status": "active",
-      "note": "2026-12-17 分线设计（第五批样板）：模板 A2 对象-维度矩阵（细胞结构同构可比，表格合适）；面/注/深三层；face=term-zh；只引用 content 既有生物卡；隔离题库不挂题。",
+      "note": "2026-12-17 分线设计（第五批样板）：模板 A2 对象-维度矩阵（细胞结构同构可比，表格合适）；面/注/深三层；face=term-zh；只引用 content 既有生物卡；隔离题库不挂题。；2026-12-21 WeduLab 吸收样板：补细胞膜结构与功能、物质跨膜运输方式、分泌蛋白合成运输三卡并回填 S01/S02/S03，Q03 挂跨膜判断步骤卡。",
       "summary": "细胞 = 结构 × 功能：细胞膜、细胞核、各细胞器按「结构—功能—分布—实验」四维对照；横向对比能直接看出分工、哪些具膜、哪些原核真核共有，因此本板块用表格。",
       "chain": [
         "定对象（细胞结构/物质/细胞器）",
@@ -1247,13 +1279,13 @@ window.WB_TOPICS["SW"] = {
             "cards": [
               "SW-GN-315",
               "SW-GN-049",
-              "SW-C-0907"
+              "SW-C-0907",
+              "KP-20261221-SW-01"
             ],
             "quiz": [],
             "methods": []
           },
           "gap": [
-            "card:细胞膜结构与功能",
             "quiz",
             "figure"
           ]
@@ -1283,14 +1315,14 @@ window.WB_TOPICS["SW"] = {
               "SW-GN-278",
               "SW-GN-275",
               "SW-GN-285",
-              "SW-GN-280"
+              "SW-GN-280",
+              "KP-20261221-SW-03"
             ],
             "quiz": [],
             "methods": []
           },
           "gap": [
-            "quiz",
-            "card:分泌蛋白合成运输"
+            "quiz"
           ]
         },
         {
@@ -1373,7 +1405,8 @@ window.WB_TOPICS["SW"] = {
           "level": "core",
           "refs": {
             "cards": [
-              "SW-GN-315"
+              "SW-GN-315",
+              "KP-20261221-SW-01"
             ],
             "figures": []
           },
@@ -1383,7 +1416,8 @@ window.WB_TOPICS["SW"] = {
               "line": "磷脂双分子层为骨架，蛋白质镶嵌",
               "refs": {
                 "cards": [
-                  "SW-GN-315"
+                  "SW-GN-315",
+                  "KP-20261221-SW-01"
                 ],
                 "quiz": []
               }
@@ -1420,7 +1454,6 @@ window.WB_TOPICS["SW"] = {
             }
           ],
           "gap": [
-            "card:细胞膜结构与功能",
             "quiz",
             "figure"
           ],
@@ -2070,13 +2103,13 @@ window.WB_TOPICS["SW"] = {
           "refs": {
             "cards": [
               "SW-GN-315",
-              "SW-C-0907"
+              "SW-C-0907",
+              "KP-20261221-SW-03"
             ],
             "quiz": [],
             "figures": []
           },
           "gap": [
-            "card:分泌蛋白合成运输",
             "quiz",
             "figure"
           ]
@@ -2191,13 +2224,13 @@ window.WB_TOPICS["SW"] = {
           "id": "SW-T-XB-Q03",
           "term": "物质跨膜运输方式",
           "form": "选择",
-          "gloss": "看是否需载体、是否耗能、顺逆浓度梯度",
+          "gloss": "看物质类别、顺逆浓度、转运蛋白与耗能四问定方式",
           "deep": {
             "steps": [
-              "看是否需要载体",
-              "看是否消耗能量",
-              "看顺浓度还是逆浓度",
-              "判断方式"
+              "判物质类别（小分子/离子 vs 大分子/颗粒）",
+              "判方向（顺/逆浓度梯度）",
+              "判转运蛋白与耗能",
+              "定方式并回代条件自查"
             ],
             "algebra": [
               "自由扩散、协助扩散、主动运输、胞吞胞吐的条件对照"
@@ -2212,12 +2245,13 @@ window.WB_TOPICS["SW"] = {
               "SW-GN-034",
               "SW-GN-308",
               "SW-GN-311",
-              "SW-GN-312"
+              "SW-GN-312",
+              "KP-20261221-SW-02"
             ],
-            "quiz": []
+            "quiz": [],
+            "method": "MS-20261221-SW-01"
           },
           "gap": [
-            "card:物质跨膜运输方式",
             "quiz",
             "figure"
           ]
@@ -2351,6 +2385,28 @@ window.WB_TOPICS["SW"] = {
             "quiz",
             "figure"
           ]
+        },
+        {
+          "id": "SW-T-XB-M04",
+          "term": "跨膜运输方式判断",
+          "gloss": "按类别、方向、转运蛋白、能量四问判定运输方式",
+          "steps": [
+            "判类别",
+            "判方向",
+            "判转运蛋白",
+            "判能量"
+          ],
+          "refs": {
+            "cards": [
+              "KP-20261221-SW-02",
+              "KP-20261220-SW-09"
+            ],
+            "quiz": [],
+            "method": "MS-20261221-SW-01"
+          },
+          "gap": [
+            "quiz"
+          ]
         }
       ],
       "toolEdges": [
@@ -2403,8 +2459,8 @@ window.WB_TOPICS["SW"] = {
           ]
         }
       ],
-      "revision": 4,
-      "updated": "2026-12-18",
+      "revision": 5,
+      "updated": "2026-12-21",
       "openSlots": [
         {
           "id": "SW-T-XB-S01",
@@ -2414,7 +2470,7 @@ window.WB_TOPICS["SW"] = {
             "SW-T-XB-E01",
             "SW-T-XB-D01"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补流动镶嵌模型与功能卡"
         },
         {
@@ -2424,7 +2480,7 @@ window.WB_TOPICS["SW"] = {
           "at": [
             "SW-T-XB-Q03"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补自由扩散/协助扩散/主动运输/胞吞胞吐对照卡"
         },
         {
@@ -2434,7 +2490,7 @@ window.WB_TOPICS["SW"] = {
           "at": [
             "SW-T-XB-C01"
           ],
-          "status": "open",
+          "status": "filled",
           "accept": "补核糖体→内质网→高尔基体→细胞膜路径卡"
         },
         {

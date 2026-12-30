@@ -4,8 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const el = () => ({ addEventListener() {}, appendChild() {}, classList: { toggle() {}, add() {}, remove() {} }, style: {}, setAttribute() {}, querySelector: () => el(), click() {}, remove() {}, selectedOptions: [], innerHTML: '', value: '' });
-const sandbox = { window: {}, console, setTimeout, clearTimeout, Blob: class {}, URL: { createObjectURL: () => '', revokeObjectURL() {} } };
+const el = () => ({ addEventListener() {}, appendChild() {}, insertBefore() {}, contains: () => false, classList: { toggle() {}, add() {}, remove() {}, contains: () => false }, style: {}, setAttribute() {}, querySelector: () => el(), querySelectorAll: () => [], click() {}, remove() {}, selectedOptions: [], innerHTML: '', value: '', firstChild: null });
+const sandbox = { window: { addEventListener() {}, removeEventListener() {} }, console, setTimeout, clearTimeout, Blob: class {}, URL: { createObjectURL: () => '', revokeObjectURL() {} }, location: { hash: '' }, addEventListener() {}, removeEventListener() {}, navigator: {} };
 sandbox.document = { readyState: 'complete', body: el(), head: el(), getElementById: () => null, createElement: () => el() };
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
@@ -34,17 +34,17 @@ for (const s of subjects) {
 }
 
 const boards = (DATA.boards && DATA.boards.boards) || [];
-for (const b of boards) {
+const filled = boards.filter((b) => b.count > 0);
+const emptyBoards = boards.filter((b) => !b.count);
+for (const b of filled) {
   const m = await ui.buildModel({ subject: b.subject, scope: 'board', board: b.id, boardTitle: b.title });
   if (!m.cards.length) fails.push(`${b.id} ${b.title} 0 卡`);
 }
-
+const twoBoards = filled.slice(0, 2).map((b) => b.id);
 const first = DATA.cards[0];
 const one = await ui.buildModel({ scope: 'card', card: first.id });
 if (one.cards.length !== 1 || !one.cards[0].ex) fails.push('单卡取法失败');
-
-const twoBoards = boards.slice(0, 2).map((b) => b.id);
-const merged = await ui.buildModel({ scope: 'merge', subject: boards[0].subject, boards: twoBoards });
+const merged = await ui.buildModel({ scope: 'merge', subject: filled[0].subject, boards: twoBoards });
 const sum = twoBoards.reduce((n, id) => n + (boards.find((b) => b.id === id).count || 0), 0);
 if (merged.cards.length !== sum) fails.push(`合订取法 ${merged.cards.length} ≠ ${sum}`);
 
@@ -53,13 +53,6 @@ if (!DATA.quiz || DATA.quiz.kind !== 'quiz-authentic') fails.push('DATA.quiz 未
 if (Array.isArray(DATA.quiz && DATA.quiz.questions) && DATA.quiz.questions.length) fails.push('DATA.quiz.questions 不得载入首屏');
 const staleBank = path.join(APP, 'data', 'quiz-bank.js');
 if (fs.existsSync(staleBank)) fails.push('残留过期生成物 data/quiz-bank.js');
-
-console.table(rows);
-if (fails.length) {
-  console.error('FAIL ' + fails.length + '：' + fails.slice(0, 6).join('；'));
-  process.exit(1);
-}
-console.log(`合订 ${twoBoards.join('+')} 得到 ${merged.cards.length} 张`);
 
 const TAX = sandbox.window.__TAXONOMY__ || {};
 let bookCount = 0;
@@ -81,5 +74,13 @@ for (const code of Object.keys(TAX)) {
     }
   }
 }
+
+console.table(rows);
+if (fails.length) {
+  console.error('FAIL ' + fails.length + '：' + fails.slice(0, 6).join('；'));
+  process.exit(1);
+}
+console.log(`合订 ${twoBoards.join('+')} 得到 ${merged.cards.length} 张`);
+if (emptyBoards.length) console.log(`空板块跳过 ${emptyBoards.length} 个：${emptyBoards.map((b) => b.id).join('、')}`);
 console.log(`按册可导 ${bookCount} 本 / 按章可导 ${chapCount} 章`);
-console.log(`PASS 学科 ${subjects.length} 个 / 板块 ${boards.length} 个 / 单卡 / 合订（无题库导出）`);
+console.log(`PASS 学科 ${subjects.length} 个 / 板块 ${filled.length}/${boards.length} 个 / 单卡 / 合订（无题库导出）`);

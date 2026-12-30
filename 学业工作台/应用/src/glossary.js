@@ -234,7 +234,7 @@
         : '<div class="glp-def is-empty">这张卡的正文待补；可打开卡片页看教材原文与其他信息。</div>';
     }
     var status = '<div class="glp-status" data-glp-status aria-live="polite"></div>';
-    return '<div class="glp-head"><span class="glp-kind">知识卡 · ' + esc(label || '知识库') + '</span>' +
+    return '<div class="glp-head"><span class="glp-kind">知识卡 · ' + esc(label || '解行相应') + '</span>' +
       '<button type="button" class="glp-x" data-glp-close aria-label="关闭知识卡便签">×</button></div>' +
       alt +
       '<div class="glp-title">' + esc(card.title) + '</div>' +

@@ -1,6 +1,6 @@
 {
   "schema": "workbench/workflow-registry/v1",
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "note": "工作流 = 有序 skill 链。step 只引用 skills.json 的 id，可声明 skipOn（workflow 名）与 failFast。运行记录写 学业工作台/工作台账/工作流运行.jsonl，反馈报告由同一脚本生成。",
   "workflows": [
     {
@@ -294,6 +294,58 @@
       "steps": [
         {
           "skill": "inbox.check"
+        }
+      ]
+    },
+    {
+      "id": "lab-v3",
+      "name": "实验室 V3 全链路",
+      "description": "覆盖审计 → 开源侦察报告 → 吸收与 Skill 绑定闸门 → 构建 → 源码回归 → dist 回归 → 静态契约与五项原则 → 证据汇总；每一步对应明确项目 Skill，失败按 lab-v3-stages.json 的 onFailure 改进。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "lab.v3.audit"
+        },
+        {
+          "skill": "lab.v3.scout"
+        },
+        {
+          "skill": "lab.v3.gate"
+        },
+        {
+          "skill": "lab.build"
+        },
+        {
+          "skill": "lab.regress.source"
+        },
+        {
+          "skill": "lab.regress.dist"
+        },
+        {
+          "skill": "lab.verify"
+        },
+        {
+          "skill": "lab.v3.evidence"
+        }
+      ]
+    },
+    {
+      "id": "ui-interaction-loop",
+      "name": "界面交互整改闭环",
+      "description": "界面合并、就地偏好、自动轮播与对比度适配等交互改造：可用性检查 → 视觉交互专项 → 全量闸门 → 自进化扫描。",
+      "failFast": true,
+      "steps": [
+        {
+          "skill": "workbench.usability"
+        },
+        {
+          "skill": "workbench.fx"
+        },
+        {
+          "skill": "gate.all"
+        },
+        {
+          "skill": "workbench.evolve"
         }
       ]
     }

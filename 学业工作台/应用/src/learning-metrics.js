@@ -35,6 +35,27 @@
     if (isNaN(d.getTime())) return '';
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
+  function attRules() { return WB.LearningStore && WB.LearningStore.attempt; }
+  function attQid(ev) {
+    var R = attRules();
+    if (R) return R.qid(ev);
+    var refs = (ev && ev.refs) || {};
+    return typeof refs.questionId === 'string' ? refs.questionId : '';
+  }
+  function attSelf(ev) {
+    var R = attRules();
+    if (R) return R.isSelf(ev);
+    return !!(ev && ev.kind === 'quiz_attempt' && ev.value && ev.value.self === true);
+  }
+  function attVerdict(ev) {
+    var R = attRules();
+    if (R) return R.verdict(ev);
+    if (!ev || ev.kind !== 'quiz_attempt' || !attQid(ev) || attSelf(ev)) return '';
+    var v = ev.value || {};
+    if (v.correct === true || v.result === 'correct') return 'correct';
+    if (v.correct === false || v.result === 'wrong') return 'wrong';
+    return '';
+  }
   function record(kind, data) {
     if (!enabled()) return null;
     var s = readStore();
@@ -59,11 +80,31 @@
     samples.forEach(function (s) { if (s.kind === kind && s.data && typeof s.data[key] === 'number') out.push(s.data[key]); });
     return out;
   }
+  function localLedger(events, blocks, today) {
+    var evToday = events.filter(function (e) { return e && localDate(e.ts) === today; });
+    var seen = {};
+    events.forEach(function (e) {
+      if (!e || e.kind !== 'quiz_attempt' || !attQid(e) || attSelf(e) || attVerdict(e) !== 'correct') return;
+      if (localDate(e.ts) === today) seen[attQid(e)] = 1;
+    });
+    var blkToday = blocks.filter(function (b) { return b && localDate(b.finishedAt || b.createdAt) === today; });
+    var blkClosedToday = blocks.filter(function (b) { return b && b.finishedAt && localDate(b.finishedAt) === today; });
+    return {
+      day: today,
+      activityCount: evToday.length,
+      objectiveCorrectQuestions: Object.keys(seen).length,
+      eventsToday: evToday.length, blocksToday: blkToday.length, blocksClosedToday: blkClosedToday.length,
+      eventsCount: events.length, blocksCount: blocks.length
+    };
+  }
   function derive(samples, opts) {
     var st = storeApi();
     var events = (opts && opts.events) || (st && st.readEvents ? st.readEvents() : []);
     var blocks = (opts && opts.blocks) || (st && st.readBlocks ? st.readBlocks() : []);
     var today = localDate(new Date());
+    var ledger = null;
+    try { if (WB.LearningSelectors && WB.LearningSelectors.todayProgress) ledger = WB.LearningSelectors.todayProgress({ events: events, blocks: blocks, now: new Date() }); } catch (e) { ledger = null; }
+    if (!ledger) ledger = localLedger(events, blocks, today);
     var rows = [];
     var orientVals = valuesOf(samples, 'orient', 'ms').slice(-20);
     var orientMed = median(orientVals);
@@ -111,27 +152,27 @@
       state: dueTotal ? (dueNow === 0 ? 'ok' : 'warn') : 'none',
       detail: '今日已回忆的卡 ÷（今日已回忆 + 当前仍到期）'
     });
-    var attempts = events.filter(function (ev) { return ev && ev.kind === 'quiz_attempt' && ev.refs && ev.refs.questionId; })
-      .map(function (ev) { return { qid: ev.refs.questionId, t: new Date(ev.ts).getTime(), ok: !!(ev.value && ev.value.correct) }; })
+    var attempts = events.filter(function (ev) { return ev && ev.kind === 'quiz_attempt' && attQid(ev) && !attSelf(ev); })
+      .map(function (ev) { var v = attVerdict(ev); return { qid: attQid(ev), t: new Date(ev.ts).getTime(), ok: v === 'correct', wrong: v === 'wrong' }; })
       .filter(function (a) { return !isNaN(a.t); })
       .sort(function (a, b) { return a.t - b.t; });
     var byQ = {};
     attempts.forEach(function (a) { (byQ[a.qid] = byQ[a.qid] || []).push(a); });
-    var wrongQ = Object.keys(byQ).filter(function (q) { return byQ[q].some(function (a) { return !a.ok; }); });
+    var wrongQ = Object.keys(byQ).filter(function (q) { return byQ[q].some(function (a) { return a.wrong; }); });
     var retried48 = 0;
     wrongQ.forEach(function (q) {
       var list = byQ[q];
-      var wi = list.findIndex(function (a) { return !a.ok; });
+      var wi = list.findIndex(function (a) { return a.wrong; });
       if (wi < 0) return;
       var firstWrong = list[wi];
-      var hit = list.slice(wi + 1).some(function (a) { return a.t - firstWrong.t <= 48 * 3600 * 1000; });
+      var hit = list.some(function (a) { return a.ok && a.t > firstWrong.t && a.t - firstWrong.t <= 48 * 3600 * 1000; });
       if (hit) retried48 += 1;
     });
     rows.push({
       id: 'retry48', name: '错题回炉', target: '48 小时内再试',
       value: wrongQ.length ? retried48 + ' / ' + wrongQ.length + '（' + pct(retried48, wrongQ.length) + '）' : '暂无样本',
       state: wrongQ.length ? (retried48 === wrongQ.length ? 'ok' : 'warn') : 'none',
-      detail: '错过题中 48 小时内再次作答的比例'
+      detail: '客观答错后 48 小时内再次客观答对的比例（自评不计）'
     });
     var po = latestOf(samples, 'prep_open');
     rows.push({
@@ -153,6 +194,7 @@
       enabled: enabled(),
       samples: samples.length,
       perf: pf ? pf.data : null,
+      ledger: ledger,
       rows: rows,
       counts: { ok: rows.filter(function (r) { return r.state === 'ok'; }).length, warn: rows.filter(function (r) { return r.state === 'warn'; }).length, none: rows.filter(function (r) { return r.state === 'none'; }).length }
     };
@@ -166,6 +208,7 @@
     lines.push('');
     lines.push('> 生成时间：' + r.generatedAt + '；样本 ' + r.samples + ' 条；埋点' + (r.enabled ? '开启' : '已关闭') + '。');
     lines.push('> 只作自我观察：不做排名、不惩罚未完成，样本只存本机、不上传。');
+    lines.push('> 学习账本（今日）：学习活动 ' + r.ledger.activityCount + ' 次 · 客观答对 ' + r.ledger.objectiveCorrectQuestions + ' 题（分栏，不合并为掌握率）；sz-learn-events-v1 ' + r.ledger.eventsCount + ' 条 · sz-learn-blocks-v1 ' + r.ledger.blocksCount + ' 块。');
     lines.push('');
     lines.push('| 指标 | 当前 | 目标 | 状态 | 口径 |');
     lines.push('| --- | --- | --- | --- | --- |');
@@ -184,6 +227,7 @@
     return '<button class="close" data-action="close-drawer">关闭</button>' +
       '<div class="kicker">学情 · 指标报告首版</div><h2>学习运行指标（本机）</h2>' +
       '<p class="footnote">只作自我观察：不做排名、不惩罚未完成；样本只存本机、不上传。当前埋点' + (r.enabled ? '开启' : '已关闭') + '，样本 ' + r.samples + ' 条。' + (r.perf ? ' 本次页面脚本就绪约 ' + (r.perf.ready || 0) + ' ms。' : '') + '</p>' +
+      '<p class="footnote" data-metrics-ledger>学习账本（今日）：学习活动 ' + r.ledger.activityCount + ' 次 · 客观答对 ' + r.ledger.objectiveCorrectQuestions + ' 题（分栏，不合并为掌握率）；事件 ' + r.ledger.eventsCount + ' 条 · 块记录 ' + r.ledger.blocksCount + ' 块（sz-learn-events-v1 / sz-learn-blocks-v1）。</p>' +
       '<div class="prep-acts"><button type="button" class="btn small" data-action="metrics-copy">复制 Markdown</button><button type="button" class="btn ghost small" data-action="metrics-export">导出 .md</button><button type="button" class="btn ghost small" data-action="metrics-toggle">' + (r.enabled ? '关闭本机埋点' : '开启本机埋点') + '</button><button type="button" class="btn ghost small" data-action="metrics-reset">清空样本</button></div>' +
       '<table class="metrics-table"><thead><tr><th>指标</th><th>当前</th><th>目标</th><th>状态</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="footnote">达标 ' + r.counts.ok + ' 项 · 待观察 ' + r.counts.warn + ' 项 · 暂无样本 ' + r.counts.none + ' 项。指标定义见「学习运行总架构」§9.1；会话完成率、到期闭环、错题回炉由本机学习事件与块记录派生。</p>';

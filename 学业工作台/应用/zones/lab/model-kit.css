@@ -1,0 +1,66 @@
+/* model-kit.css · 粒子积木工坊（模块化球棍 3D 拼装台） */
+#modelKit .kit-canvas-wrap{
+  position:relative;
+  border:1px solid var(--sci-line,#2a3a4b);
+  background:radial-gradient(120% 90% at 50% 32%,#1a2c41 0%,#0d1724 58%,#080e17 100%);
+  overflow:hidden;
+}
+#mkCanvas{
+  display:block;
+  width:100%;
+  aspect-ratio:16/10;
+  min-height:280px;
+  touch-action:none;
+  cursor:grab;
+  background:transparent;
+}
+#mkCanvas:active{cursor:grabbing}
+.kit-toolbar{gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.kit-toolbar .btn[aria-pressed="true"],
+.kit-toolbar .btn.on{outline:2px solid rgba(255,214,102,.75);outline-offset:1px}
+.kit-seg{display:inline-flex;gap:4px;align-items:center;padding:2px;border:1px solid var(--sci-line,#2a3a4b);background:rgba(10,20,32,.35)}
+.kit-seg button{
+  border:0;background:transparent;color:inherit;font:inherit;font-size:12px;
+  padding:4px 9px;cursor:pointer;
+}
+.kit-seg button.on{background:var(--sci-accent,#4aa8ff);color:#04121f;font-weight:700}
+.kit-seg button[aria-pressed="true"]{background:var(--sci-accent,#4aa8ff);color:#04121f;font-weight:700}
+.kit-seg-label{font-size:12px;color:var(--muted);padding:0 4px}
+.kit-section-title{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  margin:14px 0 8px;font-size:13px;font-weight:700;
+}
+.kit-section-title small{font-weight:400;color:var(--muted);font-size:11px}
+.kit-palette{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;
+}
+.kit-palette.kit-particles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.mk-mod-btn{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:8px 6px;border:1px solid var(--sci-line,#2a3a4b);
+  background:var(--sci-paper,rgba(12,22,34,.4));color:inherit;cursor:pointer;font:inherit;
+  transition:border-color .15s,transform .15s,background .15s;
+}
+.mk-mod-btn:hover{border-color:var(--sci-accent,#4aa8ff);transform:translateY(-1px)}
+.mk-mod-btn.on{border-color:var(--sci-accent,#4aa8ff);background:rgba(74,168,255,.12)}
+.mk-mod-btn b{font-size:12px;font-weight:700;line-height:1.25}
+.mk-mod-btn b small{font-weight:400;color:var(--muted)}
+.mk-mod-btn em{font-style:normal;font-size:10px;color:var(--muted);line-height:1.3;text-align:center}
+.mk-ball{
+  display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#ffffff 0%,var(--c) 58%,rgba(0,0,0,.65) 115%);
+  box-shadow:inset -2px -3px 5px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.4);
+  font-size:9px;font-weight:700;line-height:1;flex:none;
+}
+.kit-templates{display:flex;flex-wrap:wrap;gap:6px}
+.mk-tpl-btn{
+  border:1px solid var(--sci-line,#2a3a4b);background:var(--sci-paper,rgba(12,22,34,.4));
+  color:inherit;font:inherit;font-size:12px;padding:6px 9px;cursor:pointer;
+}
+.mk-tpl-btn:hover{border-color:var(--sci-accent,#4aa8ff)}
+.mk-tpl-btn.on{border-color:var(--sci-accent,#4aa8ff);background:rgba(74,168,255,.12);font-weight:700}
+.mk-tpl-btn small{color:var(--muted);font-weight:400}
+@media (max-width:760px){
+  #mkCanvas{min-height:220px}
+  .kit-palette{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
+}

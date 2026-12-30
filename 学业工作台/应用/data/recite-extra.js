@@ -1,6 +1,7 @@
 /* 必背补充：必修上七篇（2026-12-13）
    与 data/templates.js 同结构，按 title 叠加：有本篇即覆盖原件。
    字段：text 原文分段 / notes 注释（w 必须在 text 里出现，供点词跳注释）/ trans 译文 / gram 句式考点 */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["recite-extra"]={"schema":"workbench/recite-extra/v1","version":"1.0.0"};
 window.WB_RECITE_EXTRA = {
 
 '沁园春·长沙': {

@@ -33,10 +33,20 @@
   }
 
   function initTheme() {
-    var saved = readTheme();
-    if (saved === 'dark' || saved === 'light') {
-      document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+    var q = '';
+    try { q = new URLSearchParams(location.search); } catch (e) {}
+    var qt = q && q.get ? q.get('theme') : '';
+    if (qt === 'dark' || qt === 'light') {
+      document.documentElement.setAttribute('data-theme', qt);
+      try { localStorage.setItem(THEME_KEY, JSON.stringify(qt)); } catch (e) {}
+    } else {
+      var saved = readTheme();
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+      }
     }
+    var qb = q && q.get ? q.get('base') : '';
+    if (qb) document.documentElement.setAttribute('data-base', qb);
   }
 
   function applyEmbed() {

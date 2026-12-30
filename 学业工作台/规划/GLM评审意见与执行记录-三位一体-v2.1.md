@@ -2,7 +2,7 @@
 
 - 日期：2026-12-08
 - 评审人角色：GLM 5.3 Flash（外部架构评审）
-- 评审对象：`产出物\台\学业工作台\规划\三位一体架构-v2.0.md` + `three-domain-architecture.v2.json` + `三位架构模块清单-v2.csv`
+- 评审对象：`学业工作台\规划\三位一体架构-v2.0.md` + `three-domain-architecture.v2.json` + `三位架构模块清单-v2.csv`
 - 本文件用途：**交给 DeepSeek V4.1 Flash 选择性执行**。执行人只改文档与索引设计，不碰生产。
 - 执行产出：架构 v2.1（主报告 + v2 JSON 同步修订）+ 改动对照表。
 

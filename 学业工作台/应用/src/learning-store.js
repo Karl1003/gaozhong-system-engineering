@@ -12,12 +12,14 @@
   var KINDS = [
     'session_start', 'session_end', 'block_start', 'block_step', 'block_end',
     'card_recall', 'quiz_attempt', 'quiz_error_tag', 'note', 'lab_seen', 'lab_done',
-    'recite_done', 'preview_done', 'lesson_close'
+    'recite_done', 'template_check', 'preview_done', 'lesson_close'
   ];
   var MAX_EVENTS = 6000;
   var MAX_BLOCKS = 240;
   var EXAM_SUBJECTS = ['SX', 'WL', 'HX', 'SW', 'YW', 'YY'];
   var STAGE_VIEWS = ['overview', 'sections', 'yuwen', 'yingyu', 'today'];
+  var STUDY_SUBJECTS = [['YW', '语文'], ['SX', '数学'], ['YY', '英语'], ['WL', '物理'], ['HX', '化学'], ['SW', '生物']];
+  var EXPORT_SCHEMA = 'workbench/learning-export/v1';
   var DEFAULT_PREFS = {
     minutes: 25,
     energy: 'mid',
@@ -92,12 +94,29 @@
   function isoNow() { return new Date().toISOString(); }
   function clone(v) { try { return JSON.parse(JSON.stringify(v)); } catch (e) { return v; } }
 
-  function readPrefs() {
-    var p = parseKey(KEYS.prefs, {});
+  function attemptQid(ev) {
+    var refs = (ev && ev.refs) || {};
+    return typeof refs.questionId === 'string' ? refs.questionId : '';
+  }
+  function isSelfAttempt(ev) {
+    return !!(ev && ev.kind === 'quiz_attempt' && ev.value && ev.value.self === true);
+  }
+  function isObjectiveAttempt(ev) {
+    return !!(ev && ev.kind === 'quiz_attempt' && attemptQid(ev) && !isSelfAttempt(ev));
+  }
+  function attemptVerdict(ev) {
+    if (!isObjectiveAttempt(ev)) return '';
+    var v = ev.value || {};
+    if (v.correct === true || v.result === 'correct') return 'correct';
+    if (v.correct === false || v.result === 'wrong') return 'wrong';
+    return '';
+  }
+
+  function normalizePrefs(p) {
     var out = clone(DEFAULT_PREFS);
     if (p && typeof p === 'object' && !Array.isArray(p)) {
       Object.keys(DEFAULT_PREFS).forEach(function (k) {
-        if (p[k] != null) out[k] = p[k];
+        if (p[k] != null) out[k] = clone(p[k]);
       });
     }
     out.minutes = Math.max(5, Math.min(120, Number(out.minutes) || 25));
@@ -112,6 +131,9 @@
     out.examPlan = normalizeExamPlan(out.examPlan);
     out.metricsOn = out.metricsOn !== false;
     return out;
+  }
+  function readPrefs() {
+    return normalizePrefs(parseKey(KEYS.prefs, {}));
   }
   function savePrefs(patch) {
     var cur = readPrefs();
@@ -261,6 +283,99 @@
   }
   function readLegacy(key, fallback) { return parseKey(key, fallback); }
 
+  function validEvent(e) { return !!(e && typeof e === 'object' && e.kind); }
+  function validBlock(b) { return !!(b && b.id && b.status); }
+  function deriveProjection(events) {
+    var list = Array.isArray(events) ? events : [];
+    var last = list.length ? list[list.length - 1] : null;
+    return { schema: 'workbench/projection/v1', eventCount: list.length, lastEventId: last && last.id ? last.id : '', updatedAt: last && last.ts ? last.ts : '' };
+  }
+  function readProjection(events) {
+    var p = parseKey(KEYS.projection, null);
+    return p && typeof p === 'object' && !Array.isArray(p) ? clone(p) : deriveProjection(events);
+  }
+  function exportAll() {
+    var events = readEvents();
+    return {
+      schema: EXPORT_SCHEMA,
+      exportedAt: isoNow(),
+      prefs: readPrefs(),
+      session: readSession(),
+      blocks: readBlocks(),
+      events: events,
+      projection: readProjection(events)
+    };
+  }
+  function buildExport(extra) {
+    var out = exportAll();
+    if (extra && typeof extra === 'object') {
+      Object.keys(extra).forEach(function (k) { if (extra[k] !== undefined) out[k] = extra[k]; });
+    }
+    return out;
+  }
+  function inspectExport(payload) {
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return { ok: false, error: '不是学情导出 JSON' };
+    if (payload.schema === 'workbench-progress/v2') return { ok: false, error: '这是旧版学情导出（workbench-progress/v2），不含学习事件与块，无法还原；请用当前版本重新导出。' };
+    if (payload.schema !== EXPORT_SCHEMA) return { ok: false, error: '不是学情导出 JSON（需要 schema=' + EXPORT_SCHEMA + '）' };
+    if (!Array.isArray(payload.events) || !Array.isArray(payload.blocks) || !payload.prefs || typeof payload.prefs !== 'object' || Array.isArray(payload.prefs)) {
+      return { ok: false, error: '学情导出缺少 prefs / blocks / events 字段，无法还原。' };
+    }
+    var events = payload.events.filter(validEvent).slice(-MAX_EVENTS).map(clone);
+    var blocks = payload.blocks.filter(validBlock).map(clone);
+    if (blocks.length > MAX_BLOCKS) {
+      var active = blocks.filter(function (b) { return b.status === 'active' || b.status === 'paused'; });
+      var rest = blocks.filter(function (b) { return b.status !== 'active' && b.status !== 'paused'; });
+      blocks = rest.slice(rest.length - Math.max(0, MAX_BLOCKS - active.length)).concat(active);
+    }
+    var session = payload.session && typeof payload.session === 'object' && payload.session.blockId ? clone(payload.session) : null;
+    if (session && !blocks.some(function (b) { return b.id === session.blockId; })) session = null;
+    var projection = payload.projection && typeof payload.projection === 'object' && !Array.isArray(payload.projection) ? clone(payload.projection) : deriveProjection(events);
+    var data = { schema: EXPORT_SCHEMA, exportedAt: String(payload.exportedAt || ''), prefs: normalizePrefs(payload.prefs), session: session, blocks: blocks, events: events, projection: projection };
+    return { ok: true, exportedAt: data.exportedAt, counts: { events: events.length, blocks: blocks.length }, prefs: true, session: !!session, projection: true, payload: data };
+  }
+  function importAll(payload) {
+    var info = inspectExport(payload);
+    if (!info.ok) throw new Error(info.error);
+    var data = info.payload;
+    lsSet(KEYS.prefs, JSON.stringify(data.prefs));
+    saveSession(data.session);
+    var blocks = writeBlocks(data.blocks);
+    lsSet(KEYS.events, JSON.stringify(data.events));
+    lsSet(KEYS.projection, JSON.stringify(data.projection));
+    emit({ kind: 'import', refs: {}, value: { events: data.events.length, blocks: blocks.length }, sessionId: data.session ? data.session.id || '' : '' });
+    return { events: data.events.length, blocks: blocks.length, prefs: true, session: !!data.session, projection: true };
+  }
+  function num(v) { var n = Number(v); return Number.isFinite(n) ? n : 0; }
+  function studySummary() {
+    try {
+      var q = root.WB && root.WB.LS && root.WB.LS.query;
+      var sel = root.WB && root.WB.LearningSelectors;
+      var api = q && typeof q.summary === 'function' ? q : sel;
+      if (!api || typeof api.summary !== 'function') return null;
+      var sum = api.summary({}) || {};
+      var subjectApi = api && typeof api.subjectState === 'function' ? api : sel;
+      var subjects = STUDY_SUBJECTS.map(function (pair) {
+        var st = null;
+        try { st = subjectApi && typeof subjectApi.subjectState === 'function' ? subjectApi.subjectState(pair[0], {}) : null; } catch (e) { st = null; }
+        var a = (st && st.stats) || {};
+        var cur = st && st.current;
+        return {
+          code: pair[0], name: pair[1], passed: num(a.passed), nodeTotal: num(a.nodeTotal), seen: num(a.seen), due: num(a.due), errors: num(a.errors), sections: num(a.sections),
+          current: cur ? { id: cur.id || '', title: cur.title || '', chapterTitle: cur.chapterTitle || '', label: cur.label || cur.state || '' } : null
+        };
+      });
+      return {
+        nodesPassed: num(sum.nodesPassed), nodesSeen: num(sum.nodesSeen), nodeTotal: num(sum.nodeTotal),
+        due: num(sum.due), errors: num(sum.errors),
+        blocksToday: num(sum.blocksToday), blocksWeek: num(sum.blocksWeek),
+        eventsToday: num(sum.eventsToday), eventsWeek: num(sum.eventsWeek), eventsCount: num(sum.eventCount),
+        studyMinutesWeek: num(sum.studyMinutesWeek),
+        activityCount: num(sum.activityCount), objectiveCorrectQuestions: num(sum.objectiveCorrectQuestions),
+        subjects: subjects
+      };
+    } catch (e) { return null; }
+  }
+
   WB.LearningStore = {
     KEYS: KEYS,
     KINDS: KINDS,
@@ -268,6 +383,7 @@
     localDateStr: localDateStr,
     shiftDate: shiftDate,
     readPrefs: readPrefs,
+    normalizePrefs: normalizePrefs,
     savePrefs: savePrefs,
     readEvents: readEvents,
     append: append,
@@ -283,16 +399,11 @@
     markLegacyTaskDone: markLegacyTaskDone,
     markLegacyTaskStarted: markLegacyTaskStarted,
     readLegacy: readLegacy,
-    exportAll: function () {
-      return {
-        schema: 'workbench/learning-export/v1',
-        exportedAt: isoNow(),
-        prefs: readPrefs(),
-        session: readSession(),
-        blocks: readBlocks(),
-        events: readEvents(),
-        projection: parseKey(KEYS.projection, null)
-      };
-    }
+    attempt: { qid: attemptQid, isSelf: isSelfAttempt, isObjective: isObjectiveAttempt, verdict: attemptVerdict },
+    exportAll: exportAll,
+    buildExport: buildExport,
+    inspectExport: inspectExport,
+    importAll: importAll,
+    studySummary: studySummary
   };
 })(typeof window !== 'undefined' ? window : globalThis);

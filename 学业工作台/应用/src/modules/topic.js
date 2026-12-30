@@ -201,7 +201,7 @@
       out.push('<button class="own-chip sm" data-action="open-card-page" data-id="' + esc(id) + '">卡 · ' + esc(cardTitle(id)) + '</button>');
     });
     arr(r.figures).forEach(function (id, i) {
-      out.push('<a class="own-chip sm" href="#figures/' + esc(subject || '') + '">配图 ' + (i + 1) + ' · 去图库</a>');
+      out.push('<a class="own-chip sm" href="#labkit">模型联动 ' + (i + 1) + '</a>');
     });
     arr(r.methods).forEach(function (id) {
       const m = methodInfo(id);

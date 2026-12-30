@@ -1,4 +1,5 @@
 /* 自动生成，勿手改：scripts/build-topics.mjs · 源 content/topics/YW */
+window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__["topic-YW"]={"schema":"workbench/topics/v1","version":"1.0.0"};
 window.WB_TOPICS = window.WB_TOPICS || {};
 window.WB_TOPICS["YW"] = {
   "schemaVersion": 2,
@@ -3309,8 +3310,8 @@ window.WB_TOPICS["YW"] = {
       "status": "active",
       "note": "",
       "summary": "议论文写作 = 审题定矛盾，立意定中心论点，用结构推进论证，用论据与语言把观点说透；每一步都可检查、可修改。",
-      "revision": 2,
-      "updated": "2026-12-18",
+      "revision": 3,
+      "updated": "2026-12-22",
       "chain": [
         "读材料找矛盾（审题）",
         "立中心论点（立意）",
@@ -4239,6 +4240,37 @@ window.WB_TOPICS["YW"] = {
           "gap": [
             "quiz"
           ]
+        },
+        {
+          "id": "YW-T-XZ-M05",
+          "term": "论证链填空",
+          "gloss": "把主张、理由、例证、反方回应拆成五格逐项检查",
+          "steps": [
+            "写主张",
+            "配理由",
+            "接例证",
+            "回应反方"
+          ],
+          "level": "core",
+          "refs": {
+            "cards": [
+              "YW-B06-05",
+              "YW-B06-03"
+            ],
+            "quiz": [],
+            "method": "MS-20261222-YW-01"
+          },
+          "deep": {
+            "detail": "论证链不是罗列例子：主张要可反驳，理由是因果解释，例证只支持理由，反方回应限定结论。",
+            "pitfalls": [
+              "以叙代议",
+              "分论点重复",
+              "只列例子不解释"
+            ]
+          },
+          "gap": [
+            "quiz"
+          ]
         }
       ],
       "toolEdges": [
@@ -4312,6 +4344,16 @@ window.WB_TOPICS["YW"] = {
           ],
           "status": "open",
           "accept": "按隔离题库规则后续提供，不直接挂题"
+        },
+        {
+          "id": "YW-T-XZ-S06",
+          "kind": "method",
+          "name": "论证链填空自检卡",
+          "at": [
+            "YW-T-XZ-M05"
+          ],
+          "status": "filled",
+          "accept": "补主张—理由—例证—反方回应五格模板"
         }
       ]
     },

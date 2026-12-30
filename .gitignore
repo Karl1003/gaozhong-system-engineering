@@ -130,3 +130,9 @@
 
 # ---- 学业工作台界面母题小图（符号 mask，KB 级；不受上面的 *.png 忽略） ----
 !学业工作台/应用/assets/symbols/*.png
+
+# ---- 本地助手缓存与平台临时件（2026-12-30 入库卫生） ----
+/.dumate/
+/.workbuddy-ai/
+*.miora
+/build-snapshot.yml

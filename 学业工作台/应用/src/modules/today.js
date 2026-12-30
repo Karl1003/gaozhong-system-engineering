@@ -20,8 +20,10 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
   const HIDE_KEY = 'wb-dash-today-hidden';
   const QN_KEY = 'wb-quick-notes-v1';
   const PLAN_KEY = 'wb-day-plan-v1';
-  const BLOCK_NAME = { notes: '学习速记', plan: '今日课表', rec: '今日推进', tasks: '今日任务', dock: '总览快捷', method: '今日方法' };
-  const DEFAULT_ORDER = ['notes', 'plan', 'rec', 'dock', 'tasks', 'method'];
+  let activeRoot = null, activeCtx = null, activeVisKey = '';
+  function visKey() { return 'today'; }
+  const BLOCK_NAME = { exam: '期末作战台', notes: '学习速记', plan: '今日课表', tasks: '今日任务', dock: '总览快捷', method: '今日方法', status: '系统状态' };
+  const DEFAULT_ORDER = ['exam', 'notes', 'plan', 'dock', 'tasks', 'method', 'status'];
   const SUBJECT_NAME = { YW: '语文', SX: '数学', YY: '英语', WL: '物理', HX: '化学', SW: '生物', LJ: '逻辑与思维' };
   const QN_SUBJECTS = [['SX', '数学'], ['YW', '语文'], ['YY', '英语'], ['WL', '物理'], ['HX', '化学'], ['SW', '生物'], ['ALL', '通用']];
   const QN_KINDS = [['point', '要点'], ['wrong', '错题'], ['question', '疑问'], ['todo', '待办'], ['review', '复盘']];
@@ -45,17 +47,28 @@ function wbTaskSpent(t){ if (!t || !t.startedAt) return 0; return Math.max(0, Ma
   let qnRoot = null;
 function mount(root, ctx) {
     const doc = root.ownerDocument, win = doc.defaultView;
+    try {
+      if (!localStorage.getItem('wb-today-panel-migrated')) {
+        const s = (window.WBSettings && WBSettings.get) ? (WBSettings.get() || {}) : {};
+        let hid = [];
+        try { hid = JSON.parse(localStorage.getItem('wb-dash-today-hidden') || '[]'); } catch (e) { hid = []; }
+        if (!Array.isArray(hid)) hid = [];
+        [['dock', 'showDock'], ['method', 'showMethod'], ['status', 'showStatus']].forEach(([k, p]) => {
+          if (s[p] === false && !hid.includes(k)) hid.push(k);
+        });
+        localStorage.setItem('wb-dash-today-hidden', JSON.stringify(hid));
+        localStorage.setItem('wb-today-panel-migrated', '1');
+      }
+    } catch (e) {}
     root.dataset.wbModule = manifest.id; root.dataset.wbSlot = manifest.styleSlot;
     root.innerHTML = render(ctx); root.__qnEsc = ctx.helpers.esc; root.__qnFiles = []; qnRoot = root;
-    if (WB.todayStart) WB.todayStart.bind(root, ctx); else initDash(root, ctx);
+    activeRoot = root; activeCtx = ctx; activeVisKey = visKey();
+    if (WB.todayStart) WB.todayStart.bind(root, ctx);
+    initDash(root, ctx);
     clearInterval(taskTimer);
     taskTimer = setInterval(() => { root.querySelectorAll('.task-elapsed').forEach(el => { const s = Number(el.dataset.taskStarted) || 0; if (!s) return; const end = Number(el.dataset.taskDone) || Date.now(); el.textContent = '已学 ' + Math.max(0, Math.floor((end - s) / 60000)) + ' 分钟'; }); }, 30000);
-    recIdx = recSeed(); clearInterval(recTimer);
-    recTimer = setInterval(() => { const box = root.querySelector('#recCard'); if (!box) return; recIdx += 1; box.innerHTML = recHtml(ctx, recIdx); }, 15000);
-    if (!root.__recClickHandler) {
-      root.__recClickHandler = e => { const b = e.target.closest('[data-rec-next]'); if (!b) return; recIdx += 1; const box = root.querySelector('#recCard'); if (box) box.innerHTML = recHtml(ctx, recIdx); };
-      root.addEventListener('click', root.__recClickHandler);
-    }
+    clearInterval(recTimer); recTimer = 0;
+    if (root.__recClickHandler) root.removeEventListener('click', root.__recClickHandler);
     if (root.__qnKeyHandler) root.removeEventListener('keydown', root.__qnKeyHandler);
     const slash = { open: false, start: -1, items: [], idx: 0 }; root.__qnSlash = slash;
     root.__qnKeyHandler = e => {
@@ -134,6 +147,8 @@ function mount(root, ctx) {
     closeQnSlash(root, slash);
   }
   function unmount(root) {
+    if (activeRoot === root) { activeRoot = null; activeCtx = null; activeVisKey = ''; }
+    if (root.__heroStop) { try { root.__heroStop(); } catch (e) {} root.__heroStop = null; }
     clearInterval(recTimer); recTimer = 0; clearInterval(taskTimer); taskTimer = 0;
     const doc = root.ownerDocument, win = doc.defaultView, sl = root.__qnSlash;
     if (sl) closeQnSlash(root, sl);
@@ -162,6 +177,11 @@ function mount(root, ctx) {
     return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
   }
   function recPool() {
+    const fe = window.WB && WB.finalExam;
+    if (fe && typeof fe.progressPool === 'function') {
+      const live = fe.progressPool();
+      if (live && live.length) return live.concat([SYS_ENTRY]);
+    }
     const cur = window.WB_CURRICULUM;
     if (!cur || !cur.months) return [];
     const m = new Date().getMonth() + 1;
@@ -196,18 +216,18 @@ function mount(root, ctx) {
     const plan = planBrief();
     return `
       <div class="rec-head">
-        <div><span class="pill blue">今日推进</span><span class="rec-date">${ctx.helpers.todayText()} · 必修一进度 · 第 ${pos + 1}/${pool.length} 条</span></div>
+        <div><span class="pill blue">期末推进</span><span class="rec-date">${ctx.helpers.todayText()} · 期末进度（00 §2）· 第 ${pos + 1}/${pool.length} 条</span></div>
         <div class="rec-acts">
           <button class="btn ghost small" data-rec-next>换一个</button>
           ${isSys
-            ? `<button class="btn small" data-nav="build">进建设区</button>`
+            ? `<button class="btn small" data-nav="build">进法依程式</button>`
             : `<button class="btn small" data-action="open-subject" data-subject="${it.s}">进入${ctx.helpers.esc(name)}</button>`}
         </div>
       </div>
       <div class="rec-body">
         <div class="rec-main">
           ${plan ? `<div class="rec-plan">今日课表 ${ctx.helpers.esc(plan.start)}–${ctx.helpers.esc(plan.end)} · ${ctx.helpers.esc(SUBJECT_NAME[plan.subject] || '通用')} · ${ctx.helpers.esc(plan.title)}</div>` : ''}
-          <div class="rec-sub">${ctx.helpers.esc(name)} · 现在大概在学</div>
+          <div class="rec-sub">${ctx.helpers.esc(name)} · 今天学这一节</div>
           <div class="rec-chap">${ctx.helpers.esc(it.chap)}</div>
           <div class="rec-todo"><b>今天可做</b><span>${ctx.helpers.esc(it.todo)}</span></div>
         </div>
@@ -231,9 +251,9 @@ function mount(root, ctx) {
     } catch (e) { got = []; }
     if (!got.length) return DEFAULT_ORDER.slice();
     const out = got.slice();
+    if (!out.includes('exam')) out.unshift('exam');
     if (!out.includes('notes')) out.unshift('notes');
     if (!out.includes('plan')) out.splice(out.indexOf('notes') + 1, 0, 'plan');
-    if (!out.includes('rec')) out.splice(out.indexOf('plan') + 1, 0, 'rec');
     return out.concat(DEFAULT_ORDER.filter(k => !out.includes(k)));
   }
   function readHidden() {
@@ -433,14 +453,25 @@ function mount(root, ctx) {
     saveQuickNotes(list);
     return true;
   }
-  function removeQuickNote(id) {
+  function removeQuickNote(id, keepFiles) {
     const list = readQuickNotes();
     const hit = list.find(n => n.id === id);
     const next = list.filter(n => n.id !== id);
     if (next.length === list.length) return false;
     saveQuickNotes(next);
-    if (hit) idbDelete((hit.attachments || []).map(a => a.id));
+    if (hit && !keepFiles) idbDelete((hit.attachments || []).map(a => a.id));
     return true;
+  }
+  function restoreQuickNote(note) {
+    if (!note || !note.id) return false;
+    const list = readQuickNotes();
+    if (list.some(n => n.id === note.id)) return true;
+    saveQuickNotes([note, ...list].slice(0, 300));
+    return true;
+  }
+  function purgeQuickFiles(attachments) {
+    const ids = (attachments || []).map(a => a && a.id).filter(Boolean);
+    if (ids.length) idbDelete(ids);
   }
   function getAttachment(noteId, fileId) {
     const note = readQuickNotes().find(n => n.id === noteId);
@@ -479,6 +510,7 @@ function mount(root, ctx) {
           <div class="section-title">
             <div><p data-ex>记下卡点、错题或疑问；Ctrl+Enter 保存，输入 / 可切学科或模板。</p></div>
             <div class="section-actions qn-tools">
+              <a class="btn ghost small qn-human" href="人的系统.html" target="_blank" rel="noopener" title="人的系统录入器：状态/变化/计划/方法/进度/情境；数据只在本机">人的系统</a>
               <span class="qn-count">${pending} 条待补录</span>
               <button class="btn ghost small" data-action="qn-copy">复制</button>
               <button class="btn ghost small" data-action="qn-export">导出</button>
@@ -508,7 +540,7 @@ function mount(root, ctx) {
               <button class="btn ghost small" data-action="qn-open-file" data-id="${esc(n.id)}" data-file="${esc(a.id)}">下载</button>
               ${a.text ? `<details class="qn-file-text"><summary>看文本摘录</summary><pre>${esc(a.text)}</pre></details>` : ''}
             </div>`).join('')}</div>` : '';
-            return `<div class="qn-note ${n.done ? 'is-done' : ''}">
+            return `<div class="qn-note ${n.done ? 'is-done' : ''}" data-qn-id="${esc(n.id)}">
               <span class="qn-tag">${esc(sm)}</span>
               <span class="qn-kind">${esc(km)}</span>
               <div class="qn-body">${n.text ? `<p>${esc(n.text)}</p>` : '<p class="qn-only-files">仅附件</p>'}${attHtml}<small>${esc(noteStamp(n.createdAt))}</small></div>
@@ -602,6 +634,14 @@ function mount(root, ctx) {
     savePlan(next);
     return true;
   }
+  function restorePlan(item) {
+    if (!item || !item.id || toMin(item.start) < 0 || toMin(item.end) <= toMin(item.start)) return false;
+    const list = readPlan();
+    if (list.some(x => x.id === item.id)) return true;
+    const clean = { id: String(item.id), day: dayKey(), start: String(item.start), end: String(item.end), subject: QN_SUB_NAME[item.subject] ? item.subject : 'ALL', title: String(item.title || '').slice(0, 120), done: !!item.done };
+    savePlan(list.concat([clean]).sort((a, b) => toMin(a.start) - toMin(b.start)));
+    return true;
+  }
   function schoolTime(sec) { return String(sec).padStart(2, '0'); }
   function planHtml(ctx, head) {
     const esc = ctx.helpers.esc;
@@ -650,7 +690,7 @@ function mount(root, ctx) {
             <input type="time" id="planStart" value="${defStart}" title="开始时间">
             <span class="plan-dash">至</span>
             <input type="time" id="planEnd" value="${defEnd}" title="结束时间">
-            <select id="planSubject">${subOpts}</select>
+            <select id="planSubject" aria-label="学科">${subOpts}</select>
             <input type="text" id="planTitle" maxlength="120" placeholder="学什么">
             <button class="btn small" data-action="plan-add">＋ 加课</button>
           </div>
@@ -664,12 +704,25 @@ function mount(root, ctx) {
       onReset: () => mount(root, ctx)
     });
   }
-  const legacyApi = { readQuickNotes, addQuickNote, readPlan, togglePlan, setPlanDone, removePlan, planHtml, quickNotesHtml, recHtml, recSeed, wbTodayKey, wbTaskDay, wbTaskSpent };
+  const legacyApi = { readQuickNotes, addQuickNote, readPlan, togglePlan, setPlanDone, removePlan, planHtml, quickNotesHtml, recHtml, recPool, recSeed, wbTodayKey, wbTaskDay, wbTaskSpent, initDash };
   function render(ctx){
     if (WB.todayStart) return WB.todayStart.render(ctx, legacyApi);
     return '<section class="page overview"><div class="card"><h1>今日启动台未加载</h1></div></section>';
   }
-  WB.quickNotes = { list: readQuickNotes, add: addQuickNote, toggle: toggleQuickNote, remove: removeQuickNote, markdown: quickNotesMarkdown, setPrefs: setQuickPrefs, getAttachment };
-  WB.dayPlan = { list: readPlan, add: addPlan, copyLast: copyLastPlan, toggle: togglePlan, setDone: setPlanDone, remove: removePlan };
+  WB.quickNotes = { list: readQuickNotes, add: addQuickNote, toggle: toggleQuickNote, remove: removeQuickNote, restore: restoreQuickNote, purgeFiles: purgeQuickFiles, markdown: quickNotesMarkdown, setPrefs: setQuickPrefs, getAttachment };
+  WB.dayPlan = { list: readPlan, add: addPlan, copyLast: copyLastPlan, toggle: togglePlan, setDone: setPlanDone, remove: removePlan, restore: restorePlan };
+  if (!window.__wbTodayApplyBound) {
+    window.__wbTodayApplyBound = true;
+    window.addEventListener('wb:apply', function () {
+      if (!activeRoot || !activeCtx) return;
+      const doc = activeRoot.ownerDocument, win = doc.defaultView;
+      if (!doc.contains(activeRoot)) return;
+      if (win.location.hash && win.location.hash !== '#today') return;
+      if (visKey() === activeVisKey) return;
+      const y = win.scrollY;
+      mount(activeRoot, activeCtx);
+      win.scrollTo(0, y);
+    });
+  }
   WB.register(manifest, { mount: mount, unmount: unmount });
 })(window.WB = window.WB || {});

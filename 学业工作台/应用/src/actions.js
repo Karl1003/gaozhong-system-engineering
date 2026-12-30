@@ -584,6 +584,9 @@ function handleAction(el){
   }
   if (action === 'open-kn-sec') {
     const kCode = el.dataset.code || '';
+    /* 语文/英语的“学科入口”先到学科目录：必背是学科目录下的一项，不再充当语文学科的首页。
+       只拦“没有节参数”的学科入口；目录里的具体节按钮带 data-ci/data-si，必须正常进节，不能被送回目录。 */
+    if ((kCode === 'YW' || kCode === 'YY') && el.dataset.ci === undefined) { openSubject(kCode); return; }
     const kCi = Number(el.dataset.ci) || 0;
     const kSi = Number(el.dataset.si) || 0;
     window.__knState = { code: kCode, ci: kCi, si: kSi };
@@ -1041,14 +1044,19 @@ function handleAction(el){
     return;
   }
   if (action === 'subject-focus') {
-    const sec = el.dataset.sec || 'all';
+    const sec = el.dataset.sec || '';
+    const code = state.subjectPage || 'SX';
     state.secFocus = sec;
-    if (sec !== 'tax') state.onlyCompulsory = false;
-    if (sec !== 'all') {
+    if (sec && sec !== 'tax') state.onlyCompulsory = false;
+    if (sec && sec !== 'all') {
       const m = secOpenMap();
-      m[(state.subjectPage || 'SX') + ':' + sec] = 1;
+      m[code + ':' + sec] = 1;
       try { localStorage.setItem('wb-sec-open', JSON.stringify(m)); } catch (e) {}
     }
+    try {
+      const h = '#/subject/' + code + (sec ? '/' + sec : '');
+      history.replaceState(null, '', location.pathname + location.search + h);
+    } catch (e) {}
     render();
     return;
   }
@@ -1195,7 +1203,7 @@ function handleAction(el){
   if (action === 'open-method') return openMethod(el.dataset.id);
   if (action === 'open-board') return openBoard(el.dataset.id);
   if (action === 'rail-toggle') { const n = el.dataset.node; const cur = el.closest('.rail-node'); const open = cur ? !cur.classList.contains('is-open') : true; setRailOpen(n, open); return; }
-  if (action === 'open-tool') return openTool(el.dataset.id);
+  if (action === 'open-tool') { var omS = (window.WBSettings && typeof WBSettings.get === 'function' && WBSettings.get()) || {}; if (omS.openMode === 'new' && typeof window.toolWindowUrl === 'function') { var omU = window.toolWindowUrl(el.dataset.id); if (omU) { window.open(omU, '_blank', 'noopener'); return; } } return openTool(el.dataset.id); }
   if (action === 'open-logic-full') return openLogicFull();
   if (action === 'toggle-logic-tree') {
     const open = el.dataset.open === '1';
@@ -1258,7 +1266,7 @@ function handleAction(el){
   if (action === 'float-tool') return openFloatTool(el.dataset.id);
   if (action === 'close-float') return closeFloatTool();
   if (action === 'open-url') return external(el.dataset.url, '外部资源');
-  if (action === 'open-table') return openBuildTable(el.dataset.dom);
+  if (action === 'open-table') return openBuildTable(el.dataset.dom || (document.querySelector('[data-build-table-select]') || {}).value);
   const dead = el.dataset.action || '';
   (window.__deadActions = window.__deadActions || []).push(dead);
   if (window.console && console.warn) console.warn('[action] 未接上', dead, el);

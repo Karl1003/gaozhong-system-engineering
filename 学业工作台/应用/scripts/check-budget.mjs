@@ -61,6 +61,35 @@ const heavy = Object.entries(data)
   .filter((x) => x.kb >= HEAVY_KB)
   .sort((a, b) => b.kb - a.kb);
 
+/* 载荷观察（原 check-payload 第 17 步）并入首屏预算：只 WARN，不阻断。 */
+const payloadObs = contract.payload || {};
+const payloadRows = [];
+let payloadTotal = 0;
+const syncTags = [...html.matchAll(/<script\b([^>]*)>/gi)]
+  .map((m) => m[1])
+  .filter((a) => /src=/.test(a) && !/\b(defer|async)\b/.test(a));
+for (const attrs of syncTags) {
+  const m = attrs.match(/src="([^"]+)"/);
+  if (!m) continue;
+  const rel = m[1].split('?')[0];
+  const full = path.join(APP, rel);
+  if (!fs.existsSync(full)) continue;
+  const bytes = fs.statSync(full).size;
+  payloadRows.push({ rel, bytes });
+  payloadTotal += bytes;
+}
+for (const [rel, limit] of Object.entries(payloadObs.fileBytes || {})) {
+  if (!limit) continue;
+  const full = path.join(APP, rel);
+  if (!fs.existsSync(full)) continue;
+  const bytes = fs.statSync(full).size;
+  if (bytes > limit) warns.push(`[载荷] ${rel} ${bytes} B 超观察线 ${limit} B`);
+}
+if (payloadObs.totalBytes && payloadTotal > payloadObs.totalBytes) warns.push(`[载荷] 入口同步脚本 ${payloadTotal} B 超观察线 ${payloadObs.totalBytes} B`);
+if (payloadObs.targetBytes && payloadTotal > payloadObs.targetBytes) warns.push(`[载荷] 入口同步脚本未达 ${(payloadObs.targetBytes / 1024).toFixed(0)} KiB 拆包参考线：超出 ${payloadTotal - payloadObs.targetBytes} B`);
+const payloadTop = [...payloadRows].sort((a, b) => b.bytes - a.bytes).slice(0, 5);
+if (payloadRows.length) console.log(`载荷观察（原 check-payload 并入）：${payloadRows.length} 个入口同步脚本，合计 ${(payloadTotal / 1024).toFixed(1)} KiB；重块：${payloadTop.map((r) => `${r.rel} ${(r.bytes / 1024).toFixed(1)} KiB`).join('、')}`);
+
 for (const w of warns) console.log('WARN ' + w);
 for (const f of fails) console.log('FAIL ' + f);
 console.log(`data.js ${(bytes / 1024).toFixed(0)} KB，编译+解析 ${ms.toFixed(1)} ms；真实题库 ${total} 题，${chunks.length} 个按需分片（体积与耗时仅观察，不阻断）`);

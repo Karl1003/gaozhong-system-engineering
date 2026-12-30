@@ -88,6 +88,11 @@
   var QN_KIND = [['错题', 'wrong'], ['疑问', 'question'], ['待办', 'todo'], ['复盘', 'review'], ['总结', 'review'], ['知识点', 'point'], ['要点', 'point']];
   var QN_SUB_NAME = { SX: '数学', YW: '语文', YY: '英语', WL: '物理', HX: '化学', SW: '生物', ALL: '通用' };
   var QN_KIND_NAME = { point: '要点', wrong: '错题', question: '疑问', todo: '待办', review: '复盘' };
+  var draftState = null;
+  function AD() { return (window.WB && WB.assistantDraft) || {}; }
+  function readMemories() { return typeof AD().readMemories === 'function' ? AD().readMemories() : []; }
+  function addMemory(t, s) { return typeof AD().addMemory === 'function' ? AD().addMemory(t, s) : null; }
+  function removeMemory(id) { if (typeof AD().removeMemory === 'function') AD().removeMemory(id); }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -95,19 +100,24 @@
     });
   }
   function count(k) { try { return Number(window.COUNT && window.COUNT[k]) || 0; } catch (e) { return 0; } }
-  function today() { return new Date().toISOString().slice(0, 10); }
   function hashDate() {
     var d = new Date();
     return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
   }
   function normText(s) {
-    var t = String(s || '').replace(/[\s，。！？、,.!?；;：:\u3000]/g, '');
+    var decimals = [];
+    var text = String(s || '').replace(/\d+(?:\.\d+)+/g, function (m) {
+      decimals.push(m);
+      return '__DEC' + (decimals.length - 1) + '__';
+    });
+    var t = text.replace(/[\s，。！？、,.!?；;：:\u3000]/g, '');
     ALIAS.forEach(function (a) { t = t.split(a[0]).join(a[1]); });
     var prev;
     do {
       prev = t;
       t = t.replace(/^(嗯|啊|哎|那个|就是|请|麻烦|帮我|帮忙|给我|我想|我要|我看看|看看|能不能帮我|能不能|你可以|可以|现在|然后)+/, '');
     } while (t !== prev);
+    decimals.forEach(function (d, i) { t = t.split('__DEC' + i + '__').join(d); });
     return t;
   }
 
@@ -477,6 +487,154 @@
     });
   }
 
+  function cleanSpeech(t) { return typeof AD().cleanSpeech === 'function' ? AD().cleanSpeech(t) : String(t || '').trim(); }
+  function inferIntent(t) { return typeof AD().inferIntent === 'function' ? AD().inferIntent(t) : 'search'; }
+  function makeDraft(t, k, v) { return AD().makeDraft(t, k, v); }
+  function draftHtml(d) { return AD().draftHtml(d); }
+  function readDraftForm() {
+    var d = draftState; if (!d) return null;
+    var q = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+    var titleEl = document.getElementById('wbDraftTitle');
+    if (titleEl) d.title = titleEl.value;
+    var noteEl = document.getElementById('wbDraftNote');
+    if (noteEl) d.note = noteEl.value;
+    var minEl = document.getElementById('wbDraftMin');
+    if (minEl) d.minutes = Math.max(5, Math.min(240, +minEl.value || 15));
+    var contentEl = document.getElementById('wbDraftContent');
+    if (contentEl) d.content = contentEl.value;
+    var subjEl = document.getElementById('wbDraftSubj');
+    if (subjEl) d.subject = subjEl.value || 'ALL';
+    var targetEl = document.getElementById('wbDraftTarget');
+    if (targetEl) d.target = targetEl.value;
+    var nkEl = document.getElementById('wbDraftNoteKind');
+    if (nkEl) d.noteKind = nkEl.value;
+    return d;
+  }
+  function showDraft(d) {
+    draftState = d;
+    lastChoices = [];
+    out(draftHtml(d));
+    bindDraft();
+  }
+  function saveDraft() {
+    var d = readDraftForm(); if (!d) return;
+    var orig = d.raw;
+    if (d.kind === 'plan') {
+      var title = String(d.title || '').trim() || cleanSpeech(orig);
+      if (!title) return out('<div class="wa-t">行动写空了，先补一句要做什么。</div>');
+      if (d.target === 'task') {
+        var addTask = window.WB && WB.tasks && typeof WB.tasks.add === 'function' ? WB.tasks.add : null;
+        if (addTask) {
+          var task = addTask({ title: title, note: String(d.note || ''), minutes: d.minutes || 15, subject: d.subject && d.subject !== 'ALL' ? d.subject : '' });
+          if (task) {
+            draftState = null;
+            out('<div class="wa-t">已加入今日任务：' + esc(task.title) + '</div><div class="wa-row" data-wa-hint>预计 ' + (task.minutes || 15) + ' 分钟' + (d.note ? ' · ' + esc(d.note) : '') + '<small>在总览「今日任务」里，和手动添加的任务同一份</small></div><div class="wa-ask"><button type="button" class="wa-btn" data-wa-qn-open>去总览看</button></div>');
+            bindSavedOpen('task');
+            return;
+          }
+        }
+        d.target = 'plan';
+      }
+      var qn = window.WB && WB.quickNotes;
+      if (!qn || typeof qn.add !== 'function') return fail('助手', '速记接口不可用，无法保存规划', '保存规划');
+      var planText = '【规划】' + title + (d.when && d.when !== '今天' ? '（' + d.when + '）' : '') + (d.note ? ' · ' + d.note : '');
+      var pnote = qn.add(planText, d.subject || 'ALL', 'todo');
+      if (!pnote) return fail('助手', '规划没写进去', '保存规划');
+      draftState = null;
+      out('<div class="wa-t">已记成规划（学习速记·待办）</div><div class="wa-row" data-wa-hint>「' + esc(planText) + '」<small>在总览「学习速记」里，可补录为正式计划</small></div><div class="wa-ask"><button type="button" class="wa-btn" data-wa-qn-open>去总览看</button><button type="button" class="wa-btn" data-wa-qn-undo>撤回这条</button></div>');
+      bindSavedOpen('note');
+      bindUndoNote(qn, pnote.id);
+      return;
+    }
+    if (d.kind === 'memory') {
+      var content = String(d.content || '').trim();
+      if (!content) return out('<div class="wa-t">记忆内容是空的。</div>');
+      var item = addMemory(content, d.subject);
+      if (!item) return fail('助手', '这条记忆没写进去', '记忆');
+      draftState = null;
+      out('<div class="wa-t">已记住这条约定</div><div class="wa-row" data-wa-hint>「' + esc(item.text) + '」<small>长期保存在本机；可在 设置 → 通用 → 助手记忆 查看或删除</small></div><div class="wa-ask"><button type="button" class="wa-btn" data-wa-mem-open>去设置查看</button></div>');
+      var mb = document.querySelector('#wbAssistOut [data-wa-mem-open]');
+      if (mb) mb.addEventListener('click', function () { try { window.WBSettings && WBSettings.open('general'); } catch (e) {} });
+      return;
+    }
+    var noteContent = String(d.content || '').trim();
+    if (!noteContent) return out('<div class="wa-t">速记内容是空的。</div>');
+    var qn2 = window.WB && WB.quickNotes;
+    if (!qn2 || typeof qn2.add !== 'function') return fail('助手', '速记接口不可用', '速记');
+    var n2 = qn2.add(noteContent, d.subject || 'ALL', d.noteKind || 'point');
+    if (!n2) return fail('助手', '速记没写进去', '速记');
+    draftState = null;
+    out('<div class="wa-t">已记入学习速记：' + esc(QN_SUB_NAME[d.subject] || '通用') + ' · ' + esc(QN_KIND_NAME[d.noteKind] || '要点') + '</div><div class="wa-row" data-wa-hint>「' + esc(noteContent) + '」<small>在总览「学习速记」里，与手动记的同一份</small></div><div class="wa-ask"><button type="button" class="wa-btn" data-wa-qn-open>去总览看</button><button type="button" class="wa-btn" data-wa-qn-undo>撤回这条</button></div>');
+    bindSavedOpen('note');
+    bindUndoNote(qn2, n2.id);
+  }
+  function bindSavedOpen(kind) {
+    var openB = document.querySelector('#wbAssistOut [data-wa-qn-open]');
+    if (openB) openB.addEventListener('click', function () {
+      location.hash = '#today';
+      out('<div class="wa-t">已到总览</div><div class="wa-row" data-wa-hint>' + (kind === 'task' ? '刚加的任务在「今日任务」里。' : '刚记的内容在「学习速记」里。') + '</div>');
+      setTimeout(function () { if (open) toggle(false); }, 650);
+    });
+  }
+  function bindUndoNote(qn, id) {
+    var undoB = document.querySelector('#wbAssistOut [data-wa-qn-undo]');
+    if (undoB) undoB.addEventListener('click', function () {
+      try { qn.remove(id); } catch (e) {}
+      out('<div class="wa-t">已撤回这条内容。</div>');
+    });
+  }
+  function bindDraft() {
+    var save = document.querySelector('#wbAssistOut [data-wa-draft-save]');
+    if (save) save.addEventListener('click', saveDraft);
+    var redo = document.querySelector('#wbAssistOut [data-wa-draft-redo]');
+    if (redo) redo.addEventListener('click', function () {
+      if (!draftState) return;
+      var cur = readDraftForm();
+      var next = makeDraft(cur.raw, cur.kind, (cur.variant || 1) + 1);
+      next.subject = cur.subject || next.subject;
+      next.target = cur.target || next.target;
+      showDraft(next);
+    });
+    var srch = document.querySelector('#wbAssistOut [data-wa-draft-search]');
+    if (srch) srch.addEventListener('click', function () {
+      if (!draftState) return;
+      search(draftState.raw);
+    });
+  }
+  function bindDraftFallback(kw) {
+    var b = document.querySelector('#wbAssistOut [data-wa-draft-fallback]');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var d = makeDraft(kw, inferIntent(kw) === 'search' ? 'note' : inferIntent(kw), 1);
+      showDraft(d);
+    });
+  }
+
+  var lastCoreState = null;
+  function coreTry(text) {
+    var core = window.WB && WB.assistantCore, all = window.WB && WB.palette && typeof WB.palette.allHits === 'function' ? WB.palette.allHits : null;
+    if (!core || typeof core.ask !== 'function' || !all) return null;
+    function hits(q) {
+      var raw = []; try { raw = all(q) || []; } catch (e) { raw = []; }
+      return raw.map(function (h) { var type = (h && h.type) || '', id = (h && (h.id || h.cardId || h.boardId || h.labId || h.title)) || ''; var ref = (h && (h.ref || h.hash)) || (type === '题号' ? ('question:' + (h.title || id)) : ('hit:' + type + ':' + id)); return Object.assign({}, h, { ref: ref, kind: (h && h.kind) || (type === '题号' ? 'question' : '') }); });
+    }
+    var admission = (WB.assistantEvidence && WB.assistantEvidence.admission) || window.WB_ASSIST_ADMISSION || {};
+    return core.ask(text, { allHits: hits, resolve: WB.router && WB.router.resolve, suggestions: ['#today', '#map', '#practice'], admission: admission });
+  }
+  function coreRefClick(ref, d) { if (!ref) return; var hits = d && Array.isArray(d.hits) ? d.hits : []; for (var i = 0; i < hits.length; i += 1) if (hits[i] && hits[i].ref === ref) { jump(hits[i]); return; } if (ref.charAt(0) === '#') { nav(ref); return; } if (ref.indexOf('hit:') === 0 || ref.indexOf('question:') === 0) { var tail = ref.split(':').pop(); if (tail) search(tail); } }
+  function coreChoiceClick(choice) { if (!choice) return; var d = coreTry(choice.label || ''); if (d && d.status === 'OK' && d.html) { renderCoreDecision(d); return; } if (choice.ref && choice.ref.charAt(0) === '#') { nav(choice.ref); return; } out('<div class="wa-t">已选：' + esc(choice.label || '') + '</div><div class="wa-row" data-wa-hint>可以继续用更短的关键词找，或直接说「打开总览」。</div>'); }
+  function coreActClick(actionId, d) { if (actionId === 'act.start') return doNextBest(); if (actionId === 'act.alternate') return doNextBestAlt(); if (actionId === 'act.dismiss') return doDismissBest(); if (actionId === 'act.undo') return undoNav(); if (actionId === 'act.note') return openQuickNote(); if (actionId === 'act.plan') return recommend(); if (actionId === 'act.memory') return showDraft(makeDraft(lastSay || '', 'memory', 1)); if (actionId === 'act.filter') return go('真实题库'); if (actionId === 'act.take') { try { if (window.WB && WB.exportUi && typeof WB.exportUi.openParts === 'function') WB.exportUi.openParts(''); } catch (e) {} return out('<div class="wa-t">已打开模块零件库。</div><div class="wa-row" data-wa-hint>点任一行「取走」存进零件架。</div>'); } if (actionId === 'act.open') { var first = d && d.hits && d.hits[0]; return first ? jump(first) : nav('#today'); } out('<div class="wa-t">已收到。</div><div class="wa-row" data-wa-hint>需要时可直接继续问，或说「打开总览」。</div>'); }
+  function renderCoreDecision(d) {
+    if (!d || !d.html) return false;
+    out(d.html); lastCoreState = d;
+    if (d.status === 'AMBIGUOUS' && Array.isArray(d.choices)) lastChoices = d.choices.map(function (c) { return { label: c.label || '', run: function () { coreChoiceClick(c); } }; });
+    else if (Array.isArray(d.hits)) lastChoices = d.hits.slice(0, 9).map(function (h) { return { label: (h.title || h.label || ''), run: function () { jump(h); } }; });
+    var rootEl = document.getElementById('wbAssistOut');
+    if (rootEl) { rootEl.querySelectorAll('[data-wa-act]').forEach(function (b) { b.addEventListener('click', function () { coreActClick(b.getAttribute('data-wa-act'), d); }); }); rootEl.querySelectorAll('button[data-wa-ref]').forEach(function (b) { b.addEventListener('click', function () { coreRefClick(b.getAttribute('data-wa-ref'), d); }); }); rootEl.querySelectorAll('[data-wa-choice]').forEach(function (b) { b.addEventListener('click', function () { coreChoiceClick(d && d.choices && d.choices[Number(b.getAttribute('data-wa-choice')) - 1]); }); }); }
+    return true;
+  }
+  function tryCoreCard(text) { var d = coreTry(text); return !!(d && d.html && (d.status === 'OK' || d.status === 'AMBIGUOUS') && renderCoreDecision(d)); }
+
   function handle(text, source) {
     text = String(text || '').trim();
     if (!text) return;
@@ -494,6 +652,12 @@
 
     if (/^(返回|回去|撤销|退回去|退回|上一个|上一页|后退|返回上一页)$/.test(t)) return undoNav();
     if (/^(你是谁|怎么用|帮助|help|能干什么|你会什么|怎么用你)$/i.test(t)) return sayHelp();
+    var askCmd = t.match(/^(?:问一问|帮我整理一下|整理一下|整理成|记成计划|规划一下|计划一下)[，,：:\s]*(.+)$/);
+    if (askCmd && askCmd[1] && askCmd[1].length > 1) {
+      var askKind = inferIntent(askCmd[1]);
+      return showDraft(makeDraft(askCmd[1], askKind === 'search' ? 'note' : askKind, 1));
+    }
+    if (/^(?:记住|记牢|以后|从今以后)/.test(t)) return showDraft(makeDraft(text, 'memory', 1));
     var om = t.match(/^(?:就|选|打开|去)?第?([一二三四五六七八九十\d]+)(?:个|条|项|张|题)?$/);
     if (om) return pickChoice(om[1]);
     lastChoices = [];
@@ -558,6 +722,9 @@
     if (/(哪有|哪里|在哪|哪里能|找一找|找找|找|搜|查|有没有)/.test(t)) {
       return search(t.replace(/^(哪有|哪里能|在哪里|在哪|哪里|找一找|找找|找|搜一下|搜|查一下|查|有没有)/, ''));
     }
+    var dk = inferIntent(text);
+    if (dk !== 'search' && (lastSource === 'voice' || text.length >= 10 || /[，,。；;]/.test(text))) return showDraft(makeDraft(text, dk, 1));
+    if (lastSource === 'voice' && text.length >= 6) return showDraft(makeDraft(text, 'note', 1));
     return search(t);
   }
 
@@ -576,19 +743,22 @@
       '<div class="wa-row" data-wa-hint>「下一步」<small>直接执行顶栏下一步：开始最该做的学习块</small></div>' +
       '<div class="wa-row" data-wa-hint>「换一个 / 今天先不做」<small>切换下一条可执行建议，或把这条从今天优先里移出（可撤销）</small></div>' +
       '<div class="wa-row" data-wa-hint>「快速记一笔 / 记速记 化学 错题 …」<small>开速记抽屉，或直接写进「学习速记」</small></div>' +
+      '<div class="wa-row" data-wa-hint>「明天晚上复习化学离子反应」<small>语音或整句话先改写成计划 / 速记草稿，可编辑、可再改一版，确认才保存</small></div>' +
+      '<div class="wa-row" data-wa-hint>「以后晚上先学数学」<small>改写成一条长期记忆约定，可在设置 → 通用 → 助手记忆查看</small></div>' +
       '<div class="wa-row" data-wa-hint>「今天该干什么 / 检查一下」<small>给三件先做的事 / 逐项自检</small></div>' +
-      '<div class="wa-t">Alt+Q 开关；语音点「听」开始，说完自动停。</div>');
+      '<div class="wa-t">Alt+Q 开关；语音点「听」开始，说完自动停；不明确的话会先出改写稿。</div>');
   }
 
   function search(kw) {
     kw = String(kw || '').replace(/^[的把了]|$/g, '').trim();
     if (!kw) return out('<div class="wa-t">要给个词，比如「离子反应」。</div>');
+    if (tryCoreCard(kw)) return;
+    var decimals = kw.match(/\d+(?:\.\d+)+/g) || [];
+    var clean = decimals.length ? decimals[0] : (kw.replace(/(的功能|的作用|怎么学|怎么理解|怎么用|是什么|是啥|怎么样|的|一下)/g, '').trim() || kw);
     var hits = [];
-    try { hits = (typeof searchHits === 'function' ? searchHits(kw) : []) || []; } catch (e) { hits = []; }
-    if (!hits.length && kw.length > 3) {
-      var short = kw.slice(0, 2);
-      try { hits = (typeof searchHits === 'function' ? searchHits(short) : []) || []; } catch (e) {}
-      if (hits.length) kw = short;
+    try { hits = (typeof searchHits === 'function' ? searchHits(clean) : []) || []; } catch (e) { hits = []; }
+    if (!hits.length && clean !== kw) {
+      try { hits = (typeof searchHits === 'function' ? searchHits(kw) : []) || []; } catch (e) { hits = []; }
     }
     if (!hits.length) {
       lastMiss = { kind: 'content', text: kw };
@@ -596,9 +766,10 @@
       out('<div class="wa-t">没找到「' + esc(kw) + '」</div>' +
         '<div class="wa-row" data-wa-hint>换一个更短的名词试，比如把「离子反应方程式怎么写」换成「离子反应」。' + (lastSource === 'voice' ? '听到的词已留在输入框，改完按回车。' : '') + '</div>' +
         '<div class="wa-t">这不是网站坏了，是词没命中索引。</div>' +
-        '<div class="wa-ask"><button type="button" class="wa-btn" data-wa-report>记一下这个词没命中</button>' + (lastSource === 'voice' ? '<button type="button" class="wa-btn" data-wa-mic-retry>重说</button>' : '') + '</div>');
+        '<div class="wa-ask"><button type="button" class="wa-btn wa-btn-main" data-wa-draft-fallback>把这句话整理成计划 / 速记</button><button type="button" class="wa-btn" data-wa-report>记一下这个词没命中</button>' + (lastSource === 'voice' ? '<button type="button" class="wa-btn" data-wa-mic-retry>重说</button>' : '') + '</div>');
       bindReport();
       bindRetry();
+      bindDraftFallback(kw);
       return;
     }
     var html = '<div class="wa-t">找到 ' + hits.length + ' 条（点一条，或说「第一个 / 第二条」直接去）</div>';
@@ -616,15 +787,59 @@
 
   function jump(x) {
     if (!x) return;
+    if (typeof x.run === 'function') { try { x.run(); return; } catch (e) {} }
     if (x.type === '知识卡' || x.cardId) return nav('#card/' + x.cardId);
     if (x.type === '板块' || x.boardId || (x.type === '板块' && x.id)) return nav('#board/' + (x.boardId || x.id));
-    if (x.type === '工具') return nav('#toolbox');
-    if (x.type === '方法') return nav('#methods');
-    if (x.type === '元素') return nav('#periodic');
-    if (x.type === '表') return nav('#build');
-    if (x.type === '任务') return nav('#today');
+    if (x.type === '实验' && x.labId) return nav('#labkit/' + encodeURIComponent(x.labId), true);
+    if (x.type === '工具') {
+      if (!x.id) return nav('#toolbox');
+      return jumpExact('#toolbox', function () { if (typeof openTool === 'function') openTool(x.id); });
+    }
+    if (x.type === '方法') {
+      if (!x.id) return nav('#methods');
+      return jumpExact('#methods', function () { if (typeof openMethod === 'function') openMethod(x.id); });
+    }
+    if (x.type === '表') {
+      if (!x.dom) return nav('#build');
+      return jumpExact('#build', function () { if (typeof openBuildTable === 'function') openBuildTable(x.dom); });
+    }
+    if (x.type === '元素') {
+      if (!x.z) return nav('#periodic');
+      return jumpExact('#periodic', function () { if (typeof openElement === 'function') openElement(x.z); });
+    }
+    if (x.type === '入口' && x.action === 'open-recite') {
+      try { if (typeof handleAction === 'function') return handleAction({ dataset: { action: 'open-recite' } }); } catch (e) {}
+    }
+    if (x.type === '任务') {
+      nav('#today');
+      if (x.taskId) focusTodayItem('.task[data-task-id="' + attrSafe(x.taskId) + '"]');
+      return;
+    }
+    if (x.type === '速记') {
+      nav('#today');
+      if (x.noteId) focusTodayItem('.qn-note[data-qn-id="' + attrSafe(x.noteId) + '"]');
+      return;
+    }
     if (x.type === '视图' && x.view) return nav('#' + x.view);
     nav('#knowledge');
+  }
+  function attrSafe(v) { return String(v || '').replace(/["\\]/g, ''); }
+  function focusTodayItem(sel) {
+    setTimeout(function () {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var fold = el.closest('details'); if (fold) fold.open = true;
+      try { el.scrollIntoView({ behavior: (document.documentElement.dataset.motion === 'off' ? 'auto' : 'smooth'), block: 'center' }); } catch (e) {}
+      el.classList.add('focus');
+      setTimeout(function () { el.classList.remove('focus'); }, 1800);
+    }, 180);
+  }
+  function jumpExact(hash, after) {
+    if (hash && location.hash !== hash) prevHash = location.hash || '#today';
+    location.hash = hash;
+    try { if (typeof window.render === 'function') window.render(); } catch (e) {}
+    if (after) setTimeout(after, 40);
+    setTimeout(function () { if (open) toggle(false); }, 650);
   }
 
   function cnNum(s) {
@@ -698,6 +913,8 @@
     if (h.indexOf('#map') === 0) return '图里点节点看上下游；右上「这一节的图」可回到同一节。';
     if (h.indexOf('#card/') === 0) return '卡上有一图、三行话、一条判据、外部讲解。';
     if (h.indexOf('#subject/') === 0) return '页内分九段：逻辑地图、方法、本科视图、实验卡（必修一）、必背、作文、阅读、答题、目录。';
+    if (h.indexOf('#labkit/') === 0) return '已直达这一项实验对应的演示或实验卡；可继续切换目录或看分步演示。';
+    if (h.indexOf('#lab/') === 0) return '这是实验卡；点「在实验台看：交互演示」会直达这一项实验，不用再找。';
     if (h === '#practice') return '真实题库只收高考真题、导引例题与教材原题；顶部先选来源与学科再作答，自产题不参与练习；说「返回」回刚才那页。';
     return '左侧栏随时可换页，顶栏 ← 回上一层；说「返回」可退回刚才那页。';
   }
@@ -1241,14 +1458,27 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', shell);
   else shell();
+  function askOpen(text) {
+    toggle(true);
+    if (text) setTimeout(function () { handle(String(text), 'text'); }, 70);
+    else setTimeout(function () { var inp = document.getElementById('wbAssistIn'); if (inp) inp.focus(); }, 40);
+  }
   window.WBAssist = {
-    version: '0.5',
+    version: '0.6',
     open: toggle,
     close: function () { if (open) toggle(false); },
     ask: handle,
+    askOpen: askOpen,
     check: runCheck,
     report: reportUi,
     probe: probeAsr,
+    memories: readMemories,
+    removeMemory: removeMemory,
+    draft: function (text, kind, variant) { return makeDraft(text, kind, variant); },
+    askCore: coreTry,
+    coreCard: tryCoreCard,
+    coreState: function () { return lastCoreState; },
+    inferIntent: inferIntent,
     voiceState: function () { return { voice: voice.state, asr: asrState, heard: lastHeard }; }
   };
 })();

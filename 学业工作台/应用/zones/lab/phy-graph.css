@@ -1,0 +1,30 @@
+/* phy-graph.css — P-02 阶段 B 物理图像卡片样式（全部 .phyg-* 作用域，纯追加不改全局） */
+.phyg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px;padding:8px 0}
+.phyg-card{background:#fff;border:1px solid #d7dee8;border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(15,23,42,.06);color:#111827;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.phyg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.phyg-title{font-size:16px;display:block;margin-bottom:4px}
+.phyg-badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;line-height:1.4}
+.phyg-b-A{background:#e0f2fe;color:#075985}.phyg-b-B{background:#fef3c7;color:#92400e}.phyg-b-C{background:#fee2e2;color:#991b1b}
+.phyg-head-btns{display:flex;gap:6px}
+.phyg-btn{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+.phyg-btn:hover{background:#e2e8f0}
+.phyg-selects{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 8px}
+.phyg-sel{font-size:12px;display:flex;align-items:center;gap:6px;color:#334155}
+.phyg-sel select{border:1px solid #cbd5e1;border-radius:6px;padding:3px 6px;background:#fff;font-size:12px}
+.phyg-ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 12px;margin-bottom:8px}
+.phyg-ctl{display:flex;flex-direction:column;font-size:12px;color:#374151}
+.phyg-ctl input[type=range]{width:100%;margin:2px 0}
+.phyg-chk{font-size:12px;color:#334155;display:flex;align-items:center;gap:4px;padding:4px 0}
+.phyg-canvas-wrap{width:100%;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;background:#fff}
+.phyg-canvas{display:block;width:100%;height:300px}
+.phyg-legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0;font-size:12px;color:#374151}
+.phyg-chip{display:inline-flex;align-items:center;gap:5px}
+.phyg-chip i{display:inline-block;width:12px;height:10px;border-radius:2px}
+.phyg-table-wrap{overflow-x:auto}
+.phyg-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.phyg-table th,.phyg-table td{border-bottom:1px solid #eef2f7;padding:5px 6px;text-align:left;vertical-align:top}
+.phyg-table th{color:#475569;font-weight:600;width:48%}
+.phyg-table td{font-variant-numeric:tabular-nums;color:#0f172a}
+.phyg-notes{margin:6px 0;padding-left:18px;font-size:12px;color:#92400e}
+.phyg-notes li{margin:2px 0}
+.phyg-trap{background:#f8fafc;border-left:3px solid #d97706;padding:7px 10px;font-size:12px;color:#334155;line-height:1.5;margin-top:6px;border-radius:0 6px 6px 0}

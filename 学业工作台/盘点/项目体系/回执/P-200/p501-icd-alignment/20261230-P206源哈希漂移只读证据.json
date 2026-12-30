@@ -1,0 +1,119 @@
+{
+  "schema": "shouzhong/p200/p206-source-drift-evidence/v0.1",
+  "generatedAt": "2026-12-30T21:31:18+08:00",
+  "note": "只读证据：P-206 check-exam-structured live 59/60 的根因；P-200 不改 P-206/content。",
+  "metaPath": "content/knowledge/exam-structured/meta.json",
+  "metaFileSha256": "65c5cb7630c66079c9684ec2c578ce3d0931f10697b9901c35c159a5336f9f4b",
+  "totalSourceFiles": 44,
+  "liveMismatchCount": 9,
+  "drifts": [
+    {
+      "path": "content/knowledge/boards/HX-B01.json",
+      "meta": {
+        "bytes": 276306,
+        "sha256": "ee38dbd3c2492b370fe1b6c391e0e8417a9cbeaebcbceee4a895a7fd60f337a1"
+      },
+      "live": {
+        "bytes": 281516,
+        "sha256": "e22e03b6b13dce69b73c1089ebf9ed3e52d52c0003ed37f75e1d82b7dc4e01ac"
+      },
+      "deltaBytes": 5210
+    },
+    {
+      "path": "content/knowledge/boards/HX-B02.json",
+      "meta": {
+        "bytes": 161588,
+        "sha256": "fb37290b3685f71a3ef8f9b8473450aa32053734f6112f1c753e9eb90ff82ac8"
+      },
+      "live": {
+        "bytes": 164738,
+        "sha256": "fe38f1df8ede638dd1c540dd7813645f2aba6edaca982e5aa6ef69c8e959011d"
+      },
+      "deltaBytes": 3150
+    },
+    {
+      "path": "content/knowledge/boards/SW-B01.json",
+      "meta": {
+        "bytes": 380814,
+        "sha256": "75157d802fb1b3d98656fa88bb594b410f5f3c364e416041755399b2fb0305d3"
+      },
+      "live": {
+        "bytes": 387032,
+        "sha256": "024b50fd963f61b9425be01438b8c64ca080eecc393682558605d877c578e760"
+      },
+      "deltaBytes": 6218
+    },
+    {
+      "path": "content/knowledge/boards/SX-B04.json",
+      "meta": {
+        "bytes": 102665,
+        "sha256": "23604bf7a34c20ff898faa129a3796c2141e680a88259928491373bae2538646"
+      },
+      "live": {
+        "bytes": 104499,
+        "sha256": "b09c57408c4e8b0359f96747103e975ef306d9188f49b7d8fc8e4abd801d1556"
+      },
+      "deltaBytes": 1834
+    },
+    {
+      "path": "content/knowledge/boards/WL-B01.json",
+      "meta": {
+        "bytes": 542648,
+        "sha256": "400a03b7bf7631e5c15baa60971f9a84382e8ec1065bebfba9ad423cd71aad86"
+      },
+      "live": {
+        "bytes": 551051,
+        "sha256": "1ae494939f3cce8afeb473f817c2947c0b9208f48893cc19e368f62f1a29577c"
+      },
+      "deltaBytes": 8403
+    },
+    {
+      "path": "content/knowledge/boards/WL-B02.json",
+      "meta": {
+        "bytes": 191436,
+        "sha256": "e9a004c8f7bc6e06091954c015a29090cd594dc269a3595b3be608dbedf2da95"
+      },
+      "live": {
+        "bytes": 194345,
+        "sha256": "518bc9489ed5e2a234adbb66fcd2bc2eaec80bc9e96f13c6f95c2bde8d6e4d67"
+      },
+      "deltaBytes": 2909
+    },
+    {
+      "path": "content/knowledge/boards/WL-B03.json",
+      "meta": {
+        "bytes": 163463,
+        "sha256": "40fe8768f17d51c9fc2da7c20674929dc662c829a2a35bb71446e8f541728c36"
+      },
+      "live": {
+        "bytes": 165902,
+        "sha256": "045a0d730262353353a66944595b7c180f237f74d483dc46a22cb0f95988e7e4"
+      },
+      "deltaBytes": 2439
+    },
+    {
+      "path": "content/knowledge/boards/WL-B04.json",
+      "meta": {
+        "bytes": 448755,
+        "sha256": "2f442e161cf3fb0c05b017dacf557f0b79444a07680cc3f1417773f9bd50b4a0"
+      },
+      "live": {
+        "bytes": 455708,
+        "sha256": "bcd3162bd3efd268180a94ac5bc28377f22f4c2207ae59870ad7a94f9a4d0465"
+      },
+      "deltaBytes": 6953
+    },
+    {
+      "path": "content/knowledge/boards/WL-B06.json",
+      "meta": {
+        "bytes": 285138,
+        "sha256": "6fd9901af0baa1f28555f3696c0031ce02eeb5872beb4a377b38df48c9e6a947"
+      },
+      "live": {
+        "bytes": 289277,
+        "sha256": "ce4777ad965aedb37aefc145adb7f37adcc26f3072980f451ce13cc383207e09"
+      },
+      "deltaBytes": 4139
+    }
+  ]
+}

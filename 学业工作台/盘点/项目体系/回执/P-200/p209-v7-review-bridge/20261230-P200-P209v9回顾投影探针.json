@@ -1,0 +1,86 @@
+{
+  "schema": "shouzhong/p200/p209-v9-review-probe/v0.1",
+  "generatedAt": "2026-12-30T21:48:10+08:00",
+  "title": "2026-12-30 P-200 × P-209 v9 化学 19 题「回顾/校准」投影只读探针（v0.1）",
+  "boundary": "只读探针：读 P-209 v9 隔离样板与 P-200 投影器，不改 P-209/v9/正式 v2-split；化学 19 题无 P-401 正式题关系，未做任何真实投影写入",
+  "sources": {
+    "v9Index": {
+      "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/index.html",
+      "bytes": 93861,
+      "sha256": "22e9fc38e9df33afd31ee444a65a21ff81f2603579fa85b3ba74dede4fd4574c"
+    },
+    "v9App": {
+      "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/app.js",
+      "bytes": 12908,
+      "sha256": "136606a7de5165b61b22a9bb98384ada87b90e336a0bc90826df4b3f884f4b48"
+    },
+    "v9Cards": {
+      "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/data/method-cards-chem.json",
+      "bytes": 43761,
+      "sha256": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5"
+    },
+    "v9Evidence": {
+      "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/evidence/runtime-evidence.json",
+      "bytes": 19588,
+      "sha256": "54b0c6238bc636955a7cf8361683f490d8a242412282cdc01274ec290dc98e4d"
+    },
+    "projector": {
+      "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+      "bytes": 5898,
+      "sha256": "e12fb5edd18a12dc6cdaab0a3525265aa4295db151da555bd6b21129b6c64f1a"
+    }
+  },
+  "v9Facts": {
+    "packSchema": "p209/method-pack/v0.5",
+    "cards": 19,
+    "questions": 19,
+    "cardIdRange": "M-HX-01..M-HX-19",
+    "reviewKey": "p209-v9-chem-review-v1",
+    "progressKey": "p209-v9-chem-progress-v1",
+    "draft": 19,
+    "verified": 0,
+    "reviewFieldOnPackCards": 0,
+    "runtimeVerdict": "P209_V9_CHEM_METHOD_RUNTIME_PASS",
+    "runtimeAssertions": 30,
+    "runtimePassed": 30,
+    "runtimeFailed": 0,
+    "steps": 6,
+    "screenshots": 6
+  },
+  "shape": {
+    "cardIdToQuestionIdResolved": "19/19",
+    "recordKeys": [
+      "errorType",
+      "thought",
+      "rule",
+      "nextAction",
+      "status",
+      "at"
+    ],
+    "sampleCardId": "M-HX-01",
+    "sampleQuestionId": "GK2026-HX-01"
+  },
+  "probes": {
+    "missingRelation": {
+      "ok": false,
+      "code": "E_QUESTION_RELATION",
+      "message": "缺少 1 道题的 P-401 正式题关系：GK2026-HX-01",
+      "missingQuestionIds": [
+        "GK2026-HX-01"
+      ]
+    },
+    "allPassed": {
+      "status": "EMPTY_QUEUE",
+      "tasks": 0,
+      "passedSkipped": 2
+    }
+  },
+  "verdict": "BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK",
+  "findings": [
+    "v9 与 v7 同构：cardId→questionId 19/19 可解析，投影器可直接消费；只需改传 v9 cards 与 localStorage 键 p209-v9-chem-review-v1（PV-01，bridge-ready）",
+    "化学 19 题没有 P-401 正式题关系：真实 relearn 记录以 E_QUESTION_RELATION 原子失败并列出缺项（PV-02，blocker-before-projection）",
+    "全 passed 或无记录 → EMPTY_QUEUE、tasks=[]，passed 不进入 P-204/P-201（PV-03，boundary-ok）",
+    "v9 回顾记录不是 quiz_attempt，不送 P-203；「漏选（部分得分）」自评标签不得覆盖化学客观分（当前化学尚无自动判分闭环）（PV-04，boundary-ok）",
+    "v9 19/19 方法卡 draft、verified=0；review 字段未加（PV-05，info）"
+  ]
+}

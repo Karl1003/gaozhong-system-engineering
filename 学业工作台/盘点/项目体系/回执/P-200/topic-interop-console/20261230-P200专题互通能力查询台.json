@@ -1,7 +1,7 @@
 {
-  "schema": "shouzhong/p200/topic-interop-console/v0.1",
-  "generatedAt": "2026-12-30T21:19:29+08:00",
-  "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.1）",
+  "schema": "shouzhong/p200/topic-interop-console/v0.4",
+  "generatedAt": "2026-12-30T21:55:12+08:00",
+  "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.4，P-209 21:52 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
     "path": "回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json",
@@ -109,11 +109,11 @@
     "sixSubjectsReady": 0,
     "sixSubjectsTotal": 6,
     "sharedKeysTotal": 10,
-    "gapsTotal": 65,
+    "gapsTotal": 67,
     "liveStatesMissing": [],
     "liveStateReceiptMissing": [],
-    "p209StateUpdatedAt": "2026-12-30T21:17:00+08:00",
-    "p209ReceiptBytes": 10300
+    "p209StateUpdatedAt": "2026-12-30T21:52:00+08:00",
+    "p209ReceiptBytes": 10972
   },
   "topics": [
     {
@@ -474,10 +474,10 @@
       "ownership": "外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收",
       "role": "外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引",
       "status": "进行中",
-      "stateUpdatedAt": "2026-12-30T21:17:00+08:00",
-      "stateLastReceipt": "回执/P-209/20261230-应试专项冲刺-应试证据研究与多选判分修正.md",
+      "stateUpdatedAt": "2026-12-30T21:52:00+08:00",
+      "stateLastReceipt": "回执/P-209/20261230-应试专项冲刺-生物22题方法卡与v8适配器.md",
       "stateLastReceiptExists": true,
-      "nextActionHead": "下一棒：①给 v7 补第五步“回顾/校准”交互（错因/复测入口），或按用户队列先扩化学 19 题方法卡（答案已齐）再生物/英语/语文，物理先核 14 题答案（缺第7题）；②已有题可用化后再上网找题（同转化器、同四核、同方法卡规范，不编题）；③按总装 20:28 ④ 出可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张“今日应试”卡，不新增一级导航），只写补丁包与合入说明，未验收不覆盖 v2-split、不改应用",
+      "nextActionHead": "下一棒：①扩英语 67 题或语文 22 题方法卡（先抽检答案与图/材料缺口，同 v10 五步规范；英语有 67 个导引方法名、语文无导引方法名）；②给 v10 生物方法卡接 v6 式自动判分/错因/回炉闭环（或先补 v9 化学自动判分）；③出可合入 v2-split 的最小补丁代码（设计稿已有，未写代码）；④已有题可用化后再上网找新题（同转化器、同四核、同方法卡规范，不编题）；⑤物理 14 题答案待核且缺第7题（归 P-401/P-40",
       "canonical": [
         {
           "path": "回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
@@ -1470,33 +1470,74 @@
   ],
   "p209": {
     "status": "进行中",
-    "stateUpdatedAt": "2026-12-30T21:17:00+08:00",
-    "lastReceipt": "回执/P-209/20261230-应试专项冲刺-应试证据研究与多选判分修正.md",
+    "stateUpdatedAt": "2026-12-30T21:52:00+08:00",
+    "lastReceipt": "回执/P-209/20261230-应试专项冲刺-生物22题方法卡与v8适配器.md",
     "lastReceiptMeta": {
-      "path": "回执/P-209/20261230-应试专项冲刺-应试证据研究与多选判分修正.md",
+      "path": "回执/P-209/20261230-应试专项冲刺-生物22题方法卡与v8适配器.md",
       "exists": true,
-      "bytes": 10300,
-      "sha256": "552781e00a380e14f7f712b9397772b0250194ddfc4cb98fa062ee119530c54e"
+      "bytes": 10972,
+      "sha256": "73da560695400962fd8ec50fccc2cb0fc1fa14a17ae49f8450ab7d1e2cf5e31d"
     },
-    "lastReceiptTitle": "P-209 应试专项冲刺回执 · 应试证据研究、五步方法论升级与多选部分给分修正",
+    "lastReceiptTitle": "2026-12-30 应试专项冲刺回执 · 生物 22 题五步方法卡（v10）与 v8 P-200 适配器投影",
     "q1": "closed",
     "q2": "answered",
     "q3": "answered",
     "q4": "closed",
     "q5": "closed",
-    "q6": "open（仅剩 ④ 最小补丁包；21:03 只出设计稿，21:15 回执自述本轮未写补丁代码）",
+    "q6": "open（仅剩 ④ 最小补丁包；21:52 生物回执仍自述设计稿已有、未写补丁代码）",
     "q7": "open（可选 CSV）",
     "q8": "open（draft→verified 复核计划）",
     "methodCards": {
-      "total": 19,
-      "draft": 19,
+      "total": 60,
+      "draft": 60,
       "verified": 0,
       "schema": "p209/method-card/v0.2",
-      "shapeConforming": "19/19"
+      "shapeConforming": "60/60",
+      "math": {
+        "total": 19,
+        "draft": 19,
+        "verified": 0
+      },
+      "chem": {
+        "total": 19,
+        "draft": 19,
+        "verified": 0,
+        "schema": "p209/method-card/v0.2",
+        "toolChoices": 76
+      },
+      "bio": {
+        "total": 22,
+        "draft": 22,
+        "verified": 0,
+        "schema": "p209/method-card/v0.2",
+        "toolChoices": 88,
+        "reviewObjectCards": 22
+      }
+    },
+    "v7": {
+      "verdict": "P209_V7_METHOD_RUNTIME_PASS",
+      "packSchema": "p209/method-pack/v0.5",
+      "steps": 5,
+      "fifthStepImplemented": true,
+      "buildChecks": 12,
+      "buildChecksAllTrue": true,
+      "assertions": 29,
+      "stepsRun": 6,
+      "screenshots": 5,
+      "runtimeEvidence": {
+        "totalAssertions": 29,
+        "passed": 29,
+        "failed": 0,
+        "pageErrors": 0,
+        "consoleErrors": 0
+      },
+      "reviewKey": "p209-v7-review-v1",
+      "perCardReviewFieldsAdded": false
     },
     "v8": {
       "verdict": "P209_V8_FULLPAPER_PASS",
       "assertions": "36",
+      "assertionsFromVerifyScript": 36,
       "questions": 19,
       "totalScore": 150,
       "objectiveScore": 73,
@@ -1504,18 +1545,168 @@
       "mergedIntoSplit": false,
       "multiPartialRule": true
     },
+    "v9": {
+      "verdict": "P209_V9_CHEM_METHOD_RUNTIME_PASS",
+      "scope": "P-209 隔离试跑 v9 化学 19 题五步方法卡（独立 localStorage 键）",
+      "packSchema": "p209/method-pack/v0.5",
+      "cards": 19,
+      "toolChoices": 76,
+      "cardSchema": "p209/method-card/v0.2",
+      "draft": 19,
+      "verified": 0,
+      "buildChecks": 14,
+      "buildChecksAllTrue": true,
+      "assertions": 30,
+      "passed": 30,
+      "failed": 0,
+      "stepsRun": 6,
+      "screenshots": 6,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "reviewKey": "p209-v9-chem-review-v1",
+      "reviewKeyInPage": true,
+      "mhchem": true,
+      "autoGradingLoop": false,
+      "mergedIntoSplit": false,
+      "sourceFiles": {
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/data/method-cards-chem.json",
+          "exists": true,
+          "bytes": 43761,
+          "sha256": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5"
+        },
+        "index": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/index.html",
+          "exists": true,
+          "bytes": 93861,
+          "sha256": "22e9fc38e9df33afd31ee444a65a21ff81f2603579fa85b3ba74dede4fd4574c"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/build-report.json",
+          "exists": true,
+          "bytes": 944,
+          "sha256": "565c4a0cee013de81f034ab3454df7df384aef3cf7fe78bbbf1d41c2c16a7855"
+        },
+        "runtimeEvidence": {
+          "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/evidence/runtime-evidence.json",
+          "exists": true,
+          "bytes": 19588,
+          "sha256": "54b0c6238bc636955a7cf8361683f490d8a242412282cdc01274ec290dc98e4d"
+        }
+      }
+    },
+    "v10": {
+      "verdict": "P209_V10_BIO_METHOD_RUNTIME_PASS",
+      "scope": "P-209 隔离试跑 v10 生物 22 题五步方法卡（独立 localStorage 键，含首点/计时埋点与逐卡 review 对象）",
+      "packSchema": "p209/method-pack/v0.5",
+      "cards": 22,
+      "toolChoices": 88,
+      "cardSchema": "p209/method-card/v0.2",
+      "draft": 22,
+      "verified": 0,
+      "reviewObjectCards": 22,
+      "reviewObjectDraft": 22,
+      "buildChecks": 17,
+      "buildChecksAllTrue": true,
+      "assertions": 34,
+      "passed": 34,
+      "failed": 0,
+      "stepsRun": 6,
+      "screenshots": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "progressKey": "p209-v10-bio-progress-v1",
+      "reviewKey": "p209-v10-bio-review-v1",
+      "metricsKey": "p209-v10-bio-metrics-v1",
+      "metricsFields": [
+        "firstToolMs",
+        "firstToolCorrect",
+        "firstToolName",
+        "attempts",
+        "wrongTools"
+      ],
+      "autoGradingLoop": false,
+      "mergedIntoSplit": false,
+      "sourceFiles": {
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/data/method-cards-bio.json",
+          "exists": true,
+          "bytes": 65227,
+          "sha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975"
+        },
+        "index": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/index.html",
+          "exists": true,
+          "bytes": 111051,
+          "sha256": "a06104bf3ded175dc816324490e74799185dccf28edfc91c886c8e445617e075"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/build-report.json",
+          "exists": true,
+          "bytes": 1143,
+          "sha256": "4d17a9c8e5e48d6d3cbe60664a7e9c5abdd2d376d59de21b2ab84ccb0e75ad5f"
+        },
+        "runtimeEvidence": {
+          "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/evidence/runtime-evidence.json",
+          "exists": true,
+          "bytes": 24050,
+          "sha256": "ad730cd44fc1f1adc5341271d7485183f7cde34520046ed22a946825ad34babf"
+        }
+      }
+    },
+    "v8Adapter": {
+      "evidencePath": "回执/P-209/隔离试跑/v8-数学19题整卷/evidence/p200-adapter-check.json",
+      "schema": "p209/v8-p200-adapter-check/v0.1",
+      "verdict": "P209_V8_P200_ADAPTER_PASS",
+      "passed": 14,
+      "total": 14,
+      "objectiveCount": 14,
+      "adaptedCount": 3,
+      "rejectedCount": 11,
+      "fullProjectionRejected": "E_QUESTION_RELATION",
+      "fixtureOnly": true,
+      "fixtureNotice": "fixture-only：fixtureRelations 沿用 P-200 参考适配器自检占位（仅 GK2026-SX-03/04/05），不是 P-401 正式题关系；未给关系的题一律要求拒绝，不伪造。Q10 部分得分 3/6 来自 v8 运行态故事线 partialPill，仅记 localOnly.score，不进 canonical。",
+      "sourceFiles": {
+        "evidence": {
+          "path": "回执/P-209/隔离试跑/v8-数学19题整卷/evidence/p200-adapter-check.json",
+          "exists": true,
+          "bytes": 14544,
+          "sha256": "2bba0a2520b0b4eb03b0690e853f3bcb3eebdd20dbaca35ba432ff2917b920c0"
+        }
+      }
+    },
     "docs": {
       "outlineV02Exists": true,
       "quickCardV03Exists": true,
       "evidenceV01Exists": true,
-      "fiveStepOnlyDoc": true
+      "fiveStepImplementedInPage": true
     },
     "receiptFacts": {
+      "historicalV7FiveStep": true,
+      "historicalV7FifthStepPage": true,
+      "historicalV7Remaining140": true,
+      "historicalV9Chem": true,
+      "v9Chem19Cards": true,
+      "v9NoChemAutoLoop": true,
+      "v9Mhchem": true,
+      "latestReceiptIsV10Bio": true,
+      "v10Bio22Cards": true,
+      "v10Metrics": true,
+      "v10ReviewObject": true,
+      "v8Adapter14": true,
+      "v8AdapterFixtureOnly": true,
       "multiPartialFixed": true,
+      "multiPartialRule": true,
       "fiveStep": true,
-      "v8Assertions": "36",
-      "v7PageStillFourStages": true,
-      "remaining140Cards": true
+      "v7Assertions": 29,
+      "fifthStepPage": true,
+      "remaining140Cards": true,
+      "remainingSubjects": [
+        "英语 67",
+        "语文 22",
+        "物理 14（答案待核且缺第 7 题）"
+      ],
+      "noPatchCode": true
     },
     "patchDesign": {
       "path": "回执/P-209/20261230-v2split最小补丁包-设计稿-v0.1.md",
@@ -2046,6 +2237,16 @@
       "topic": "P-209",
       "scope": "patch-review",
       "text": "21:03 最小补丁包设计稿需修 8 条 required-fix：主审查 4 条（F-PATH-01 workspace 前缀缺失、F-V8-02 主观 5 题不得进 auto、F-ADAPTER-02 全量 19 题关系未给、F-ACCEPT-01 验收脚本未落盘）+ 子复核高优 4 条（F-RENDER-02 renderWorkbench 未解构 examCardHtml、F-ROOT-03 无 #p2-exam-root 锚点、F-EVENT-06 草约事件缺 id/sessionId/顶层 evidenceMode 约束、F-DUE-07 本地 dueDate 与 P-204 due=today 混淆）；另有 3 条子复核 advisory"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v9-review-bridge",
+      "text": "21:42 v9 化学 19 题方法卡：19/19 全 draft（0 verified）、仅隔离样板（独立 localStorage p209-v9-chem-progress-v1 / p209-v9-chem-review-v1）；化学自动判分+错因+次日回炉闭环未做，正式 v2-split 接入 0 题；生物 22 / 英语 67 / 语文 22 方法卡未做，物理 14 题答案待核且缺第 7 题；v9 回顾记录同样缺 P-401 正式题关系，投影前只留本地"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v10-bio-metrics",
+      "text": "21:52 v10 生物 22 题方法卡：22/22 全 draft（0 verified）、22 卡已有 review 对象但 status=draft、首点/计时埋点只写本地 localStorage p209-v10-bio-metrics-v1（无正式 P-204/P-203 文本接口）；生物自动判分/错因/次日回炉闭环未做；英语 67 / 语文 22 方法卡未做，物理 14 题答案待核；v8 P-200 适配器 14/14 仅 fixture 3 条、其余 11 题 E_QUESTION_RELATION，正式 v2-split 仍未接"
     }
   ],
   "lookupExamples": [

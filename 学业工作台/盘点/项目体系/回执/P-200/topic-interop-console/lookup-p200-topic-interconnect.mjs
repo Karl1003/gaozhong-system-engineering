@@ -38,7 +38,7 @@ if (has('--stats')) {
   line(`共用键 ${s.sharedKeysTotal} / 缺口记录 ${s.gapsTotal} / 缺失状态 ${s.liveStatesMissing.length} / 回执缺失 ${s.liveStateReceiptMissing.length}`);
   line('专题状态：');
   for (const t of pkg.topics) line(`  ${t.id} ${t.name} | ${t.status} | updatedAt=${t.stateUpdatedAt || '—'} | routes out=${t.outgoingRoutes.join(',') || '—'} in=${t.incomingRoutes.join(',') || '—'}`);
-  line(`P-209：${pkg.p209.q6}；v8=${pkg.p209.v8.verdict} ${pkg.p209.v8.assertions}；19卡 draft=${pkg.p209.methodCards.draft}/verified=${pkg.p209.methodCards.verified}；设计稿 required-fix=${pkg.p209.patchDesign.requiredFixCount}`);
+  line(`P-209：${pkg.p209.q6}；v7 五步=${pkg.p209.v7.fifthStepImplemented}（${pkg.p209.v7.packSchema}，${pkg.p209.v7.assertions} 断言）；v8=${pkg.p209.v8.verdict} ${pkg.p209.v8.assertions}；v9 化学=${pkg.p209.v9.verdict} ${pkg.p209.v9.assertions} 断言/${pkg.p209.v9.buildChecks} 检查；v10 生物=${pkg.p209.v10.verdict} ${pkg.p209.v10.assertions} 断言/${pkg.p209.v10.buildChecks} 检查；v8 适配器=${pkg.p209.v8Adapter.verdict} ${pkg.p209.v8Adapter.passed}/${pkg.p209.v8Adapter.total}；方法卡 draft=${pkg.p209.methodCards.draft}/verified=${pkg.p209.methodCards.verified}（数 ${pkg.p209.methodCards.math.total}+化 ${pkg.p209.methodCards.chem.total}+生 ${pkg.p209.methodCards.bio.total}）；设计稿 required-fix=${pkg.p209.patchDesign.requiredFixCount}`);
   process.exit(0);
 }
 
@@ -62,10 +62,13 @@ if (has('--topic')) {
   line(`入路由：${t.incomingRoutes.join('、') || '无'}；出路由：${t.outgoingRoutes.join('、') || '无'}；关联键：${t.relatedKeys.join('、') || '—'}`);
   line(`关键产物：${(t.canonical || []).map((c) => c.path).join(' ; ')}`);
   if (t.id === 'P-209') {
-    line(`P-209 状态：state.updatedAt=${pkg.p209.stateUpdatedAt}；lastReceipt=${pkg.p209.lastReceipt}（${pkg.p209.lastReceiptTitle}）`);
-    line(`P-209 回执要点：multi-partial-v1=${pkg.p209.receiptFacts.multiPartialFixed}；五步/总纲v0.2=${pkg.p209.docs.outlineV02Exists}；v7 页面仍四段=${pkg.p209.receiptFacts.v7PageStillFourStages}；其余 140 题方法卡未做=${pkg.p209.receiptFacts.remaining140Cards}；本轮仍未写 v2-split 补丁代码`);
-    line(`P-209 v8=${pkg.p209.v8.verdict} ${pkg.p209.v8.assertions} 断言/${pkg.p209.v8.questions} 题；方法卡 draft=${pkg.p209.methodCards.draft}/verified=${pkg.p209.methodCards.verified}（${pkg.p209.methodCards.schema}）`);
-    line(`P-209 设计稿：${pkg.p209.patchDesign.path}；designOnly=${pkg.p209.patchDesign.designOnly}；required-fix=${pkg.p209.patchDesign.requiredFixCount}`);
+    line(`P-209 最新回执：state.updatedAt=${pkg.p209.stateUpdatedAt}；lastReceipt=${pkg.p209.lastReceipt}（${pkg.p209.lastReceiptTitle}）`);
+    line(`P-209 v7 第五步（21:25 历史）：五步落地=${pkg.p209.v7.fifthStepImplemented}（${pkg.p209.v7.packSchema}，构建 ${pkg.p209.v7.buildChecks} 项全 true=${pkg.p209.v7.buildChecksAllTrue}，verify ${pkg.p209.v7.assertions} 断言/${pkg.p209.v7.stepsRun} 步/${pkg.p209.v7.screenshots} 截图，reviewKey=${pkg.p209.v7.reviewKey}）；v7 逐卡 review 字段${pkg.p209.v7.perCardReviewFieldsAdded ? '已加' : '未加'}（v10 生物为独立 review 对象 22/22，不能反推 v7）；其余 140 题未做=${pkg.p209.receiptFacts.historicalV7Remaining140}`);
+    line(`P-209 v9 化学（21:42 历史）：${pkg.p209.v9.verdict} ${pkg.p209.v9.assertions} 断言/${pkg.p209.v9.stepsRun} 步/${pkg.p209.v9.screenshots} 截图，${pkg.p209.v9.buildChecks} 项构建检查全 true=${pkg.p209.v9.buildChecksAllTrue}；${pkg.p209.v9.cards} 卡/${pkg.p209.v9.toolChoices} 工具选项（${pkg.p209.v9.cardSchema}），draft=${pkg.p209.v9.draft}/verified=${pkg.p209.v9.verified}；reviewKey=${pkg.p209.v9.reviewKey}；mhchem=${pkg.p209.v9.mhchem}；自动判分闭环=${pkg.p209.v9.autoGradingLoop}、并入 v2-split=${pkg.p209.v9.mergedIntoSplit}`);
+    line(`P-209 v10 生物（21:52 最新）：${pkg.p209.v10.verdict} ${pkg.p209.v10.assertions} 断言/${pkg.p209.v10.stepsRun} 步/${pkg.p209.v10.screenshots} 截图，${pkg.p209.v10.buildChecks} 项构建检查全 true=${pkg.p209.v10.buildChecksAllTrue}；${pkg.p209.v10.cards} 卡/${pkg.p209.v10.toolChoices} 工具选项（${pkg.p209.v10.cardSchema}），draft=${pkg.p209.v10.draft}/verified=${pkg.p209.v10.verified}；review 对象=${pkg.p209.v10.reviewObjectCards}（status=draft ${pkg.p209.v10.reviewObjectDraft}）；键 progress=${pkg.p209.v10.progressKey} / review=${pkg.p209.v10.reviewKey} / metrics=${pkg.p209.v10.metricsKey}；首点/计时字段=${pkg.p209.v10.metricsFields.join('/')}；自动判分闭环=${pkg.p209.v10.autoGradingLoop}、并入 v2-split=${pkg.p209.v10.mergedIntoSplit}；未做：${pkg.p209.receiptFacts.remainingSubjects.join('、')}`);
+    line(`P-209 v8 P-200 适配器：${pkg.p209.v8Adapter.verdict} ${pkg.p209.v8Adapter.passed}/${pkg.p209.v8Adapter.total}（fixture 适配 ${pkg.p209.v8Adapter.adaptedCount}、拒绝 ${pkg.p209.v8Adapter.rejectedCount}、全量投影拒绝=${pkg.p209.v8Adapter.fullProjectionRejected}；fixture-only=${pkg.p209.v8Adapter.fixtureOnly}）；证据=${pkg.p209.v8Adapter.evidencePath}`);
+    line(`P-209 v8=${pkg.p209.v8.verdict} ${pkg.p209.v8.assertions} 断言/${pkg.p209.v8.questions} 题；multi-partial-v1=${pkg.p209.receiptFacts.multiPartialFixed}；方法卡合计 draft=${pkg.p209.methodCards.draft}/verified=${pkg.p209.methodCards.verified}（${pkg.p209.methodCards.schema}，数学 ${pkg.p209.methodCards.math.total}+化学 ${pkg.p209.methodCards.chem.total}+生物 ${pkg.p209.methodCards.bio.total}）`);
+    line(`P-209 设计稿：${pkg.p209.patchDesign.path}；designOnly=${pkg.p209.patchDesign.designOnly}；required-fix=${pkg.p209.patchDesign.requiredFixCount}；未写补丁代码=${pkg.p209.receiptFacts.noPatchCode}`);
     for (const f of pkg.p209.patchDesign.findings) line(`  [${f.severity}] ${f.id} ${f.title}`);
   }
   process.exit(0);

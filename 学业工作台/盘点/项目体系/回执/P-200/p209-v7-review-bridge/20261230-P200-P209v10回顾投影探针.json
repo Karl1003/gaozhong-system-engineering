@@ -1,0 +1,102 @@
+{
+  "schema": "shouzhong/p200/p209-v10-review-probe/v0.1",
+  "generatedAt": "2026-12-30T21:57:20+08:00",
+  "title": "2026-12-30 P-200 × P-209 v10 生物 22 题「回顾/校准」投影只读探针（v0.1）",
+  "boundary": "只读探针：读 P-209 v10 隔离样板与 P-200 投影器，不改 P-209/v10/正式 v2-split；生物 22 题无 P-401 正式题关系，未做任何真实投影写入；metrics 仅本地行为统计",
+  "sources": {
+    "v10Index": {
+      "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/index.html",
+      "bytes": 111051,
+      "sha256": "a06104bf3ded175dc816324490e74799185dccf28edfc91c886c8e445617e075"
+    },
+    "v10App": {
+      "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/app.js",
+      "bytes": 15628,
+      "sha256": "460cf71de655aa2a9df38bbf01968137a1235b584c0009296fd7ebe385710af3"
+    },
+    "v10Cards": {
+      "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/data/method-cards-bio.json",
+      "bytes": 65227,
+      "sha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975"
+    },
+    "v10Report": {
+      "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/build-report.json",
+      "bytes": 1143,
+      "sha256": "4d17a9c8e5e48d6d3cbe60664a7e9c5abdd2d376d59de21b2ab84ccb0e75ad5f"
+    },
+    "v10Evidence": {
+      "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/evidence/runtime-evidence.json",
+      "bytes": 24050,
+      "sha256": "ad730cd44fc1f1adc5341271d7485183f7cde34520046ed22a946825ad34babf"
+    },
+    "projector": {
+      "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+      "bytes": 5898,
+      "sha256": "e12fb5edd18a12dc6cdaab0a3525265aa4295db151da555bd6b21129b6c64f1a"
+    }
+  },
+  "v10Facts": {
+    "packSchema": "p209/method-pack/v0.5",
+    "cards": 22,
+    "questions": 22,
+    "cardIdRange": "M-SW-01..M-SW-22",
+    "reviewKey": "p209-v10-bio-review-v1",
+    "progressKey": "p209-v10-bio-progress-v1",
+    "metricsKey": "p209-v10-bio-metrics-v1",
+    "draft": 22,
+    "verified": 0,
+    "reviewFieldOnPackCards": 22,
+    "reviewObjectDraft": 22,
+    "dataCards": 22,
+    "runtimeVerdict": "P209_V10_BIO_METHOD_RUNTIME_PASS",
+    "runtimeAssertions": 34,
+    "runtimePassed": 34,
+    "runtimeFailed": 0,
+    "steps": 6,
+    "screenshots": 8,
+    "buildReportSchema": null
+  },
+  "shape": {
+    "cardIdToQuestionIdResolved": "22/22",
+    "recordKeys": [
+      "errorType",
+      "thought",
+      "rule",
+      "nextAction",
+      "status",
+      "at"
+    ],
+    "sampleCardId": "M-SW-01",
+    "sampleQuestionId": "GK2026-SW-01",
+    "sampleReviewObject": {
+      "status": "draft",
+      "reviewer": null,
+      "reviewedAt": null,
+      "methodLibrary": "self-authored-bio-v0.1",
+      "notes": "待生物教师逐卡审定；图依赖题需对照原卷图"
+    }
+  },
+  "probes": {
+    "missingRelation": {
+      "ok": false,
+      "code": "E_QUESTION_RELATION",
+      "message": "缺少 1 道题的 P-401 正式题关系：GK2026-SW-01",
+      "missingQuestionIds": [
+        "GK2026-SW-01"
+      ]
+    },
+    "allPassed": {
+      "status": "EMPTY_QUEUE",
+      "tasks": 0,
+      "passedSkipped": 2
+    }
+  },
+  "verdict": "BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK",
+  "findings": [
+    "v10 与 v7 同构：cardId→questionId 22/22 可解析，投影器可直接消费；传 v10 cards 与 localStorage 键 p209-v10-bio-review-v1（PV-01，bridge-ready）",
+    "生物 22 题没有 P-401 正式题关系：真实 relearn 记录以 E_QUESTION_RELATION 原子失败并列出缺项（PV-02，blocker-before-projection）",
+    "全 passed 或无记录 → EMPTY_QUEUE、tasks=[]，passed 不进入 P-204/P-201（PV-03，boundary-ok）",
+    "v10 回顾记录不是 quiz_attempt，不送 P-203；metrics p209-v10-bio-metrics-v1 的 firstToolMs/attempts/wrongTools 仅本地学习行为统计，也不送 P-203/P-204（PV-04，boundary-ok）",
+    "v10 22/22 卡已有结构化 review 对象但 status=draft、reviewer=null，不等于 verified；22/22 draft、verified=0（PV-05，info）"
+  ]
+}

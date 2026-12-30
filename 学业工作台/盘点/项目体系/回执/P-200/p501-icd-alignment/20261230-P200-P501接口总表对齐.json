@@ -1,0 +1,564 @@
+{
+  "schema": "shouzhong/p200/p501-icd-alignment/v0.1",
+  "generatedAt": "2026-12-30T21:55:54+08:00",
+  "title": "2026-12-30 P-200 专题互通路由 ↔ P-501 ICD 总表对齐（v0.1）",
+  "boundary": "只读对照：不改 P-501 ICD 总表、不改任何专题正式状态/回执/产品；4 条新 ICD 与 4 条修订只是提案，供 P-501 v0.4 或总装裁决引用",
+  "p501Version": "v0.3",
+  "sources": {
+    "p501": {
+      "path": "回执/P-501/20261230-P501-架构总图与接口总表-v0.3.md",
+      "exists": true,
+      "bytes": 36578,
+      "sha256": "29f88f42a7af608accbc35e9bdabdde809c36c438d082a79c8390de729853a8d"
+    },
+    "matrix": {
+      "path": "回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json",
+      "exists": true,
+      "bytes": 41092,
+      "sha256": "3b532f2debbb523a4e92329b3322a25ab4102029064b9d257eeee6b9b06cc9e2"
+    },
+    "consoleV03": {
+      "path": "回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json",
+      "exists": true,
+      "bytes": 74912,
+      "sha256": "632d97ceb05abbe149c3b08da667ad0aa1d33b6aeb1b0a3e2b4a2faa162d9ac2"
+    }
+  },
+  "definition": {
+    "covered": "已有 ICD 行且主责/消费方覆盖路由方向",
+    "partial": "已有 ICD 行但消费方或范围缺项，可用修订补齐",
+    "missing": "无对应 ICD 行，需新增提案"
+  },
+  "summary": {
+    "icdTotal": 14,
+    "routesTotal": 13,
+    "covered": 3,
+    "partial": 5,
+    "missing": 5,
+    "proposals": 4,
+    "amendments": 4,
+    "routesReady": 0,
+    "coverageStatement": "3/13 条路由在 P-501 ICD v0.3 中完整有行；5 条部分覆盖；5 条缺行；端到端 Ready 仍 0/13"
+  },
+  "icds": [
+    {
+      "id": "ICD-01",
+      "title": "阶段包 workbench/stage-pack/v0",
+      "consumers": [
+        "P-101",
+        "P-201",
+        "P-204",
+        "P-209"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": true,
+      "evidenceStatus": "`回执/P-208/stage-pack.example.v0.json`（字段：schema、id、name、phase、version、updatedAt、window、examDate、scope、passLine、budget、weekPlan、tripwires）；**示例已落盘，待集成验收**"
+    },
+    {
+      "id": "ICD-02",
+      "title": "今日计划 workbench/today-plan/v0",
+      "consumers": [
+        "P-101",
+        "P-202",
+        "P-204",
+        "P-208",
+        "P-209"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": true,
+      "evidenceStatus": "`回执/P-201/todayPlan.example.json`（示例含 R3 两条、source 指向 stage-2027-gaoyi-shang-final）；**示例已落盘，待引擎验收**"
+    },
+    {
+      "id": "ICD-03",
+      "title": "数据互联映射 unitId-targetId-map.v1.1",
+      "consumers": [
+        "P-301",
+        "P-302",
+        "P-312",
+        "P-315",
+        "P-316"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-205/unitId-targetId-map.v1.1.json`、`回执/P-205/20261229-第七棒-正式v1.1与P-302消费交接.md`；**v1.1 已落盘，待验收**"
+    },
+    {
+      "id": "ICD-04",
+      "title": "考法渲染 ExamMethodRenderer",
+      "consumers": [
+        "P-103",
+        "P-402",
+        "P-209"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": true,
+      "evidenceStatus": "`回执/P-206/e04/render-exam-method.js`、`exam-method.css`、`check-e04-e05.mjs`；**e04 候选已落盘，待验收/合入**"
+    },
+    {
+      "id": "ICD-05",
+      "title": "实验室模块 API K-01—K-06",
+      "consumers": [
+        "P-205",
+        "P-301"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-310/边界与接口冻结-v2.md` §2；**v2 草案，待验收**"
+    },
+    {
+      "id": "ICD-06",
+      "title": "P-209 应试数据与备份",
+      "consumers": [
+        "解行相应用户",
+        "后续主应用接入"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-209/prototype/v2/report.json`（v5.1 基线 11,617,712 B，sha256 4ebb62bf…）；**v5.1 快照冻结，改动走 B 单回件验收**"
+    },
+    {
+      "id": "ICD-07",
+      "title": "项目接力协议（P-502）",
+      "consumers": [
+        "全部项目窗口",
+        "总装"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`学业工作台/盘点/项目体系/接力入口/`、`状态/`、`调度/`；**2026-12-30 常规校验通过**"
+    },
+    {
+      "id": "ICD-08",
+      "title": "工具使用回执事件 shouzhong/tool-usage-event/v1.1",
+      "consumers": [
+        "P-302（最近使用与推荐效果）",
+        "P-301（跳转层落事件）；学习主线只读活动回执"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-304/20261229-第二棒-事件schema-v1.1.md`、`回执事件schema-v1.md`；**schema v1.1 已定稿，落实现归 P-301/主线，待验收（冻结期内不写应用）**"
+    },
+    {
+      "id": "ICD-09",
+      "title": "界面令牌与布局规范（P-103）",
+      "consumers": [
+        "P-101",
+        "P-301",
+        "P-206",
+        "P-503"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-103/layout-criteria-v0.1.md`、`templates-v0.1.md`、`scripts/check-raw-values.mjs`、`check-concentric-radius.mjs`、`check-overflow-1440-390.mjs`；**两项口径已由总装裁决，规范与脚本草案已落盘；产品实现未动，`#today` 溢出待修，写窗由主线单写者合入**"
+    },
+    {
+      "id": "ICD-10",
+      "title": "数据表与契约层（P-403）",
+      "consumers": [
+        "P-404 闸门",
+        "P-501 架构接口",
+        "全部读数据的项目"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-400/deliverables/P-403/`；**总装已受理其只读盘点为架构盘点依据（非生效契约）；P-403 状态由 P-400 更新并补 version/owner、引用完整性、迁移回滚后验收**"
+    },
+    {
+      "id": "ICD-11",
+      "title": "人的系统记录 shouzhong/human-record/v0.2",
+      "consumers": [
+        "）；消费 P-406（signal/weekly）",
+        "P-101（总览·今天「学习速记」旁入口）",
+        "P-404 闸门"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`提案/P-400-20261229-人的系统落位与录入器接入.md`、`回执/P-400/deliverables/人的系统-落位与接入-20261229/`（`human-store.mjs`、`human-merge.mjs`、自测 12/12）；现状 `users.json` + `u-main/meta.json` + `records.jsonl` 0 条；**总装已受理，页面入口等写窗工单，数据未写真实记录**"
+    },
+    {
+      "id": "ICD-12",
+      "title": "学习支持卡数据契约（计划/心理/方法）",
+      "consumers": [
+        "P-400 `#build` 页面",
+        "P-404 门禁",
+        "P-101 相关入口只读复用"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-400/deliverables/计划心理卡-内容契约-20261229/content-contract-plan-psych.draft.json`、`回执/P-400/deliverables/P-406-迷茫入口-20261230/`（`05-方法卡数据.json`、`recommend.mjs`、`check-human.mjs` 9/9）；**总装已受理方向；数据未落 `content/learning/`，写窗后落并验收**"
+    },
+    {
+      "id": "ICD-13",
+      "title": "本体与接口契约校验（P-403/P-404）",
+      "consumers": [
+        "P-404 治理闸门",
+        "P-501 架构接口",
+        "P-400 人的系统与工程联动"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-400/deliverables/系统工程改造-20261229/本体表-统一映射.json`、`human-engineering-interface.draft.json`、`validate-ontology.mjs`；实跑 `ok:true`、10 行 PASS、`unmappedBase:[\"Unit\",\"Item\"]` exit 0；**总装已受理落产品路线，尚未复制到 `应用/contracts/` 与 `应用/scripts/`，写窗后补 version/owner**"
+    },
+    {
+      "id": "ICD-14",
+      "title": "实验室外链与目录映射（K-06/externalResources）",
+      "consumers": [
+        "P-310",
+        "P-301",
+        "P-302",
+        "P-205"
+      ],
+      "mentionsP210": false,
+      "mentionsP209": false,
+      "evidenceStatus": "`回执/P-317/20261229-第一棒-实验目录-回执.md`、`回执/P-317/subagents/p317-audit/check-external-links.draft.mjs`（dry-run 待检 28 条）；**只读盘点已交、缺口口径已裁；联网 HEAD 与运行态锚点待授权/浏览器**"
+    }
+  ],
+  "routes": [
+    {
+      "id": "R01",
+      "from": "P-201",
+      "to": [
+        "P-204"
+      ],
+      "capability": "todayPlan 契约/校验 → 回炉日计划",
+      "matrixStage": "contract-sample",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [
+        "ICD-02"
+      ],
+      "coverage": "covered",
+      "proposedIcd": null,
+      "amendment": null,
+      "rationale": "ICD-02 todayPlan 主责 P-201，消费方明列 P-204"
+    },
+    {
+      "id": "R02",
+      "from": "P-204",
+      "to": [
+        "P-201"
+      ],
+      "capability": "回炉结果 → todayPlan v0.2 候选联调",
+      "matrixStage": "candidate",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [
+        "ICD-02"
+      ],
+      "coverage": "partial",
+      "proposedIcd": "ICD-P2",
+      "amendment": null,
+      "rationale": "ICD-02 只登记 todayPlan 正向输出；P-204 的 relearnTask/回炉结果反向投影无独立行，due=today 与本地 dueDate 边界未入表"
+    },
+    {
+      "id": "R03",
+      "from": "P-208",
+      "to": [
+        "P-201",
+        "P-204"
+      ],
+      "capability": "stage-pack v0.1 slice/units/nextUnit → todayPlan source=phasePack / R4_NEW_UNIT",
+      "matrixStage": "contract-sample",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [
+        "ICD-01"
+      ],
+      "coverage": "covered",
+      "proposedIcd": null,
+      "amendment": null,
+      "rationale": "ICD-01 stage-pack 主责 P-208，消费方明列 P-201、P-204"
+    },
+    {
+      "id": "R04",
+      "from": "P-205",
+      "to": [
+        "P-210"
+      ],
+      "capability": "学习节深链映射（六科首学节 52 条）",
+      "matrixStage": "partial",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [
+        "ICD-03"
+      ],
+      "coverage": "partial",
+      "proposedIcd": null,
+      "amendment": "ICD-03 消费方增列 P-210（六科首学节 52 条）",
+      "rationale": "ICD-03 名称与能力对应，但消费方未列 P-210"
+    },
+    {
+      "id": "R05",
+      "from": "P-205",
+      "to": [
+        "P-302"
+      ],
+      "capability": "学习节上下文深链消费（学习节→工具/实验/资源）",
+      "matrixStage": "consumer-pending",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [
+        "ICD-03"
+      ],
+      "coverage": "covered",
+      "proposedIcd": null,
+      "amendment": null,
+      "rationale": "ICD-03 消费方明列 P-302"
+    },
+    {
+      "id": "R06",
+      "from": "P-206",
+      "to": [
+        "P-300",
+        "P-401",
+        "P-209"
+      ],
+      "capability": "exam-structured 825 条旁挂只读派生（来源考法结构化）",
+      "matrixStage": "provider-ready",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [
+        "ICD-04"
+      ],
+      "coverage": "partial",
+      "proposedIcd": null,
+      "amendment": "ICD-04 消费方增列 P-300、P-401（数据旁挂交付另列口径）",
+      "rationale": "ICD-04 只覆盖 ExamMethodRenderer 渲染；P-300/P-401 消费未列，825 条旁挂数据的交付口径未单列"
+    },
+    {
+      "id": "R07",
+      "from": "P-206",
+      "to": [
+        "P-210"
+      ],
+      "capability": "题卡映射（examId → 六节首学题卡）",
+      "matrixStage": "proposal-only",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [],
+      "coverage": "missing",
+      "proposedIcd": "ICD-P3",
+      "amendment": null,
+      "rationale": "P-206 examId → P-210 六节题卡映射（12 条全 proposed、确认 0/6）无 ICD 行"
+    },
+    {
+      "id": "R08",
+      "from": "P-203",
+      "to": [
+        "P-204"
+      ],
+      "capability": "SX-4-4 客观题候选 25 道 / E04-E05 证据向量",
+      "matrixStage": "candidate",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [],
+      "coverage": "missing",
+      "proposedIcd": "ICD-P1",
+      "amendment": null,
+      "rationale": "P-203 客观题证据信封（refs.evidenceMode=auto、value.self=false、R2_RELEARN）无 ICD 行"
+    },
+    {
+      "id": "R09",
+      "from": "P-204",
+      "to": [
+        "P-210"
+      ],
+      "capability": "真实次日回炉与证据续接",
+      "matrixStage": "blocked",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [],
+      "coverage": "missing",
+      "proposedIcd": "ICD-P2",
+      "amendment": null,
+      "rationale": "P-204 回炉结果 → P-210 真实次日证据续接无 ICD 行"
+    },
+    {
+      "id": "R10",
+      "from": "P-201",
+      "to": [
+        "P-210"
+      ],
+      "capability": "六科今日链 todayPlan 接入",
+      "matrixStage": "pending-adoption",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [
+        "ICD-02"
+      ],
+      "coverage": "partial",
+      "proposedIcd": null,
+      "amendment": "ICD-02 消费方增列 P-210（六科今日链采用后再升状态）",
+      "rationale": "ICD-02 名称与能力对应，但消费方未列 P-210；六科今日链采用仍 0/6"
+    },
+    {
+      "id": "R11",
+      "from": "P-208",
+      "to": [
+        "P-210"
+      ],
+      "capability": "六科阶段包 scope/weekPlan",
+      "matrixStage": "pending-adoption",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [
+        "ICD-01"
+      ],
+      "coverage": "partial",
+      "proposedIcd": null,
+      "amendment": "ICD-01 消费方增列 P-210（六科阶段包 scope/weekPlan）",
+      "rationale": "ICD-01 名称与能力对应，但消费方未列 P-210；六科阶段包采用仍待落"
+    },
+    {
+      "id": "R12",
+      "from": "P-200",
+      "to": [
+        "P-209"
+      ],
+      "capability": "P-201/P-204/P-206/P-208 → P-209 接口协作只读索引",
+      "matrixStage": "handoff-index-ready",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [],
+      "coverage": "missing",
+      "proposedIcd": "ICD-P4",
+      "amendment": null,
+      "rationale": "P-200 ↔ P-209 只读协作与适配器投影（25 文件索引、adaptAttemptToP203、projectP209ReviewTask）无 ICD 行；ICD-06 只登记 P-209 本地存储与备份"
+    },
+    {
+      "id": "R13",
+      "from": "P-203",
+      "to": [
+        "P-210"
+      ],
+      "capability": "active 客观题证据入口",
+      "matrixStage": "blocked",
+      "matrixEndToEndReady": false,
+      "primaryIcds": [],
+      "coverage": "missing",
+      "proposedIcd": "ICD-P1",
+      "amendment": null,
+      "rationale": "P-203 active 客观题证据入口 → P-210 无 ICD 行；证据信封未登记且 P-210 未列为消费方"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "ICD-P1",
+      "title": "客观题证据信封（P-203 产出 → P-204/P-210 消费）",
+      "proposedOwner": "P-203 主责；P-204、P-210 消费",
+      "coversRoutes": [
+        "R08",
+        "R13"
+      ],
+      "contractShape": "quiz_attempt 信封 {id, ts, sessionId, kind, refs{subject, questionId, evidenceMode:auto}, value{self:false, correct, result, mode}}；错题映射 R2_RELEARN，回炉通过后回写状态",
+      "hardRules": [
+        "只接 evidenceMode=auto；self 不得计掌握",
+        "questionId 必须由 P-401 提供 subject/secId/typeId/unitId/level 关系；缺关系 E_QUESTION_RELATION",
+        "自评主观题留本地 localOnly，不进 P-203 auto",
+        "顶层 evidenceMode 拒收，只放 refs.evidenceMode"
+      ],
+      "evidence": [
+        "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+        "回执/P-203/evidence-interface-suggestion.md",
+        "回执/P-200/p209-patch-review/20261230-P200-P209最小补丁包接入审查.json"
+      ],
+      "status": "proposed（只读提案，未入 P-501 ICD 总表）"
+    },
+    {
+      "id": "ICD-P2",
+      "title": "回炉任务与次日证据（P-204 → P-201/P-210）",
+      "proposedOwner": "P-204 主责；P-201、P-210 消费",
+      "coversRoutes": [
+        "R02",
+        "R09"
+      ],
+      "contractShape": "relearnTask {taskId:<unitId>-relearn, unitId, title, minutes, questionIds, reasonCode:R2_RELEARN, source:relearn} → P-201 todayPlan item {reasonCode:R2, source:dueQueue} → P-210 次日学情视图",
+      "hardRules": [
+        "P-204 due 取任务出现当天 context.today；P-209 本地 dueDate=2026-12-31 只留 localOnly",
+        "P-204 与 P-201 不接收 p209-v8-exam/status/passedAt/nextDue 写入",
+        "真实次日 evidence 未取到前保持 NOT_READY，不用模拟结果充数"
+      ],
+      "evidence": [
+        "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+        "回执/P-200/p210-release-board/20261230-P210六科首学放行板.json"
+      ],
+      "status": "proposed（只读提案，未入 P-501 ICD 总表）"
+    },
+    {
+      "id": "ICD-P3",
+      "title": "题卡映射提案/确认（P-206 ↔ P-210 六节首学）",
+      "proposedOwner": "P-206 / P-300 复核；P-210 消费",
+      "coversRoutes": [
+        "R07"
+      ],
+      "contractShape": "mapping {examId, cardId, confidence, status:proposed|confirmed, evidence}；当前 6 节 12 候选全 proposed、直接命中 0",
+      "hardRules": [
+        "候选不得写成已确认",
+        "禁止用 283 方法名或 819 卡名做子串自动填充",
+        "P-206 825 条知识考法卡不等于 P-209 163 题真题覆盖"
+      ],
+      "evidence": [
+        "回执/P-200/question-card-proposal/20261230-P210题卡映射表-契约提案.json",
+        "回执/P-200/p210-release-board/20261230-P210六科首学放行板.json"
+      ],
+      "status": "proposed（只读提案，未入 P-501 ICD 总表）"
+    },
+    {
+      "id": "ICD-P4",
+      "title": "P-200 ↔ P-209 应试接口投影（只读协作 + 参考适配器）",
+      "proposedOwner": "P-200 提供只读索引与参考适配器；P-209 独立应试专项消费；P-501 登记口径",
+      "coversRoutes": [
+        "R12"
+      ],
+      "contractShape": "入口索引 25 文件 / 4 owner；参考适配器 shouzhong/p200/p209-adapter-reference/v0.1：adaptAttemptToP203 + projectP209ReviewTask；v2-split 最小补丁包仅设计稿",
+      "hardRules": [
+        "P-200 不给 P-209 验收、不写 P-209 文件；正式合入/采用走总装或专项决定",
+        "v2-split 设计稿 8 条 required-fix 未闭合前不得声称可合入",
+        "P-209 v7/v8 隔离样板未并入正式 v2-split/应用/content"
+      ],
+      "evidence": [
+        "回执/P-200/p209-patch-review/20261230-P200-P209最小补丁包接入审查.json",
+        "回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json",
+        "回执/P-200/p209-interface-adapter/下一站-P209对接条.md"
+      ],
+      "status": "proposed（只读提案，未入 P-501 ICD 总表）"
+    }
+  ],
+  "amendments": [
+    {
+      "icd": "ICD-01",
+      "change": "消费方增列 P-210（六科阶段包 scope/weekPlan）",
+      "routes": [
+        "R11"
+      ]
+    },
+    {
+      "icd": "ICD-02",
+      "change": "消费方增列 P-210（六科今日链 todayPlan）",
+      "routes": [
+        "R10"
+      ]
+    },
+    {
+      "icd": "ICD-03",
+      "change": "消费方增列 P-210（六科首学节 52 条深链）",
+      "routes": [
+        "R04"
+      ]
+    },
+    {
+      "icd": "ICD-04",
+      "change": "消费方增列 P-300、P-401（825 条考法渲染消费；数据旁挂另列）",
+      "routes": [
+        "R06"
+      ]
+    }
+  ],
+  "icdNotes": [
+    {
+      "icd": "ICD-04",
+      "note": "P-501 v0.3 状态写「e04 候选已落盘，待验收/合入」；P-206 状态已为已完成（2026-12-30），content/knowledge/exam-structured 已落 825 条。旁证 21:26 P-206 check-exam-structured live 59/60（源哈希 44 文件不一致），P-206 侧需自行修；本对齐不改 P-206。"
+    },
+    {
+      "icd": "ICD-06",
+      "note": "只登记 P-209 本地存储/备份 v5.1 口径；P-209 独立后新增 v7 五步方法教练（29 断言）、v8 整卷（36 断言）均为隔离样板，未并入正式 v2-split，ICD-06 未覆盖这些新契约，需在 ICD-P4 或新版本另列。"
+    },
+    {
+      "icd": "ICD-07",
+      "note": "P-501 v0.3 自报 relay-dispatch --check PASS；P-209 21:22 回执自报 relay-dispatch --check 被外部 P-316-E09 阻塞（未代改），本次对齐只读引用，不裁定。"
+    }
+  ],
+  "boundaryWarnings": [
+    "P-501 v0.3 是 12:05 静态冻结表，未包含 17:00—21:25 的 P-206 完成、P-209 独立应试专项 v7/v8 与 8 条 required-fix 等变化；引用前看本对齐的 icdNotes 与 sources.sha256。",
+    "本对齐不把 P-200 的 13 条路由写进 P-501 正式 ICD 总表；提案是否入表由 P-501/总装决定。",
+    "P-209 为独立应试专项，P-200 只做只读协作与参考适配器，不做 P-209 验收，不写 P-209 文件。"
+  ]
+}

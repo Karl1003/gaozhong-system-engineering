@@ -1,0 +1,272 @@
+{
+  "schema": "shouzhong/p200/p209-v7-review-bridge/v0.1",
+  "generatedAt": "2026-12-30T21:34:30+08:00",
+  "title": "2026-12-30 P-200 × P-209 v7 第五步「回顾/校准」接口只读探针（v0.1）",
+  "boundary": "只读探针：读 P-209 v7 隔离样板与 P-200 适配器，不写 P-209/不写 content/不写应用；fixture 关系仅测试样例，不是正式 P-401 映射",
+  "sources": {
+    "v7Index": {
+      "path": "回执/P-209/隔离试跑/v7-做题方法论/index.html",
+      "bytes": 99882,
+      "sha256": "90cf1b375d70ee06fa94d1662a23b13a2a9592f65a7f0ee26baa3fa28aea69be"
+    },
+    "v7App": {
+      "path": "回执/P-209/隔离试跑/v7-做题方法论/app.js",
+      "bytes": 12905,
+      "sha256": "dae24c65e476ca717fc7548dccaaf33d5bc325b1f70fdc332a38028e610d1603"
+    },
+    "v7Template": {
+      "path": "回执/P-209/隔离试跑/v7-做题方法论/template.html",
+      "bytes": 6423,
+      "sha256": "ea9b2f65fa1fd9ef38e8db43c51cea553e3f5bc49ea5b0e635e8ddfd1cfb7fb9"
+    },
+    "v7Data": {
+      "path": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
+      "bytes": 50001,
+      "sha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
+    },
+    "adapter": {
+      "path": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+      "bytes": 10451,
+      "sha256": "14bc350850a1b485a7d6f0ee79c445b53b9198ad06a8aa23ee9779b4db982adb"
+    },
+    "adapterSelftest": {
+      "path": "回执/P-200/p209-interface-adapter/selftest-p209-adapter.mjs",
+      "bytes": 10864,
+      "sha256": "97f25628ee1c819516786ad2959c30e4415059ee6f4876b969bf26fee051983b"
+    }
+  },
+  "v7Facts": {
+    "packSchema": "p209/method-pack/v0.5",
+    "cards": 19,
+    "questions": 19,
+    "reviewKey": "p209-v7-review-v1",
+    "reviewStorageShape": "object keyed by cardId → {errorType, thought, rule, nextAction, status, at}",
+    "errorTypeOptions": [
+      "无错（回顾通过）",
+      "概念不清",
+      "计算失误",
+      "审题偏差",
+      "方法不会",
+      "工具选错",
+      "漏选（部分得分）",
+      "未作答"
+    ],
+    "passedLabel": "无错（回顾通过）",
+    "errorTypeStatusRule": "无错（回顾通过）→passed；其余 7 项→relearn",
+    "reviewFieldOnPackCards": 0,
+    "atFormat": "YYYY-MM-DD（date-only，无时区）",
+    "hasQuestionIdInRecord": false,
+    "hasSessionIdInRecord": false,
+    "hasEvidenceModeInRecord": false,
+    "hasObjectiveScoreInRecord": false
+  },
+  "recordShape": {
+    "key": "M-SX-03",
+    "record": {
+      "errorType": "计算失误",
+      "thought": "回顾时发现移项符号写错。",
+      "rule": "先确认符号方向，再代入。",
+      "nextAction": "明天重做同类 1 题。",
+      "status": "relearn",
+      "at": "2026-12-30"
+    },
+    "resolvedQuestionId": "GK2026-SX-03",
+    "recordKeys": [
+      "errorType",
+      "thought",
+      "rule",
+      "nextAction",
+      "status",
+      "at"
+    ],
+    "atIsDateOnly": true
+  },
+  "queueProjection": {
+    "totalCards": 19,
+    "cardToQuestionResolved": 19,
+    "p401RelationResolvedUsingFixture": 3,
+    "p401RelationMissingUsingFixture": 16,
+    "fixtureOnly": true
+  },
+  "probes": {
+    "withFixtureRelation": {
+      "ok": true,
+      "p204Task": {
+        "taskId": "SX-4-4-relearn",
+        "unitId": "SX-4-4",
+        "kind": "relearn",
+        "reasonCode": "R2_RELEARN",
+        "reasonLabel": "错题回炉",
+        "title": "回炉：重做 1 道客观错题（自动判分）",
+        "shortTitle": "错题回炉",
+        "minutes": 5,
+        "questionIds": [
+          "GK2026-SX-03"
+        ],
+        "source": "relearn",
+        "due": "2026-12-30",
+        "href": "p209://method/v7"
+      },
+      "p201Item": {
+        "unitId": "SX-4-4",
+        "taskId": "SX-4-4-relearn",
+        "title": "回炉：重做 1 道客观错题（自动判分）",
+        "reasonCode": "R2",
+        "minutes": 5,
+        "source": "dueQueue"
+      },
+      "localOnly": {
+        "id": "p200-v7-probe-local-task",
+        "taskId": "GK2026-SX-03-v7-relearn",
+        "dueDate": "2026-12-31",
+        "status": "open",
+        "passedAt": null,
+        "nextDue": "2027-01-02",
+        "source": "p209-v7-review-v1"
+      }
+    },
+    "withoutRelation": {
+      "ok": false,
+      "error": "E_QUESTION_RELATION"
+    },
+    "passedOrEmptyQueue": {
+      "ok": false,
+      "error": "E_LOCAL_QUESTION_IDS"
+    }
+  },
+  "findings": [
+    {
+      "id": "V7-KEY-01",
+      "severity": "adapter-gap",
+      "title": "v7 回顾记录以 cardId 为键，不直接带 questionId",
+      "detail": "localStorage p209-v7-review-v1 的对象键是方法卡 id（如 M-SX-03），记录体内没有 questionId；需要先用 PACK.cards 的 cardId→questionId 映射（19/19 可解析）再投影。",
+      "evidence": {
+        "sampleCardId": "M-SX-03",
+        "sampleResolvedQuestionId": "GK2026-SX-03",
+        "recordKeys": [
+          "errorType",
+          "thought",
+          "rule",
+          "nextAction",
+          "status",
+          "at"
+        ]
+      }
+    },
+    {
+      "id": "V7-REL-02",
+      "severity": "blocker-before-projection",
+      "title": "19/19 回顾记录都没有 P-401 正式题关系，无法直接生成 P-204 单元回炉任务",
+      "detail": "v7 回顾队列若有 19 条 relearn，cardId→questionId 可解析 19/19，但带 P-401 unitId/secId 的只有 fixture 3/19（仅测试样例），其余 16 条会 E_QUESTION_RELATION。",
+      "evidence": {
+        "total": 19,
+        "cardToQuestionResolved": 19,
+        "relationResolved": 3,
+        "relationMissing": 16,
+        "missingRelationProbe": "E_QUESTION_RELATION"
+      }
+    },
+    {
+      "id": "V7-LOCAL-03",
+      "severity": "boundary-ok",
+      "title": "v7 的 passed/relearn 与 at 只应留在 P-209 本地",
+      "detail": "记录字段 status in {passed,relearn}、at=YYYY-MM-DD（无时区、无时分秒）、无 id/sessionId/evidenceMode；P-200 探针带 fixture 关系投影成功时，P-204 due 取 context.today、P-201 用 dueQueue，本地 dueDate/status/nextDue/source 进 localOnly。",
+      "evidence": {
+        "fixtureProjection": {
+          "tasks": [
+            {
+              "p204Task": {
+                "taskId": "SX-4-4-relearn",
+                "unitId": "SX-4-4",
+                "kind": "relearn",
+                "reasonCode": "R2_RELEARN",
+                "reasonLabel": "错题回炉",
+                "title": "回炉：重做 1 道客观错题（自动判分）",
+                "shortTitle": "错题回炉",
+                "minutes": 5,
+                "questionIds": [
+                  "GK2026-SX-03"
+                ],
+                "source": "relearn",
+                "due": "2026-12-30",
+                "href": "p209://method/v7"
+              },
+              "p201Item": {
+                "unitId": "SX-4-4",
+                "taskId": "SX-4-4-relearn",
+                "title": "回炉：重做 1 道客观错题（自动判分）",
+                "reasonCode": "R2",
+                "minutes": 5,
+                "source": "dueQueue"
+              }
+            }
+          ],
+          "localOnly": {
+            "id": "p200-v7-probe-local-task",
+            "taskId": "GK2026-SX-03-v7-relearn",
+            "dueDate": "2026-12-31",
+            "status": "open",
+            "passedAt": null,
+            "nextDue": "2027-01-02",
+            "source": "p209-v7-review-v1"
+          },
+          "contractNotes": {
+            "dueDate": "P-204 relearnTask 的 due 取任务出现当天 today；本地 dueDate 仅 UI 显示",
+            "status": "P-204 不接收外部 status 写入；状态由客观证据/判定派生",
+            "nextDue": "由 ReviewEngine 计算，本地 nextDue 不外写",
+            "source": "P-204 用 relearn，P-201 投影用 dueQueue；p209-v6-exam 仅留本地层"
+          }
+        },
+        "passedExcludedProbe": "E_LOCAL_QUESTION_IDS"
+      }
+    },
+    {
+      "id": "V7-SCORE-04",
+      "severity": "boundary-ok",
+      "title": "「漏选（部分得分）」是回顾自评选项，不是客观判分证据",
+      "detail": "errorType 选项共 8 个（含 7 个失误标签 + 1 个通过标签）；「漏选（部分得分）」只驱动本地回炉队列，不得写入 P-203 auto 的 correct/score，也不得覆盖 v8 multi-partial-v1 的客观得分。",
+      "evidence": {
+        "errorTypes": [
+          "无错（回顾通过）",
+          "概念不清",
+          "计算失误",
+          "审题偏差",
+          "方法不会",
+          "工具选错",
+          "漏选（部分得分）",
+          "未作答"
+        ],
+        "passedLabel": "无错（回顾通过）",
+        "statusRule": "无错（回顾通过） → passed；其余 → relearn"
+      }
+    },
+    {
+      "id": "V7-PACK-05",
+      "severity": "info",
+      "title": "v7 逐卡 review 字段仍未加，回顾状态只存在 localStorage",
+      "detail": "方法卡文件 schema=p209/method-card/v0.2，cards=19，含 review 字段的 pack card=0/19；回顾状态只在浏览器 p209-v7-review-v1，跨设备/清缓存会丢，不能充当已核方法卡。",
+      "evidence": {
+        "dataSchema": "p209/method-card/v0.2",
+        "cards": 19,
+        "reviewFieldOnPackCards": 0
+      }
+    }
+  ],
+  "summary": {
+    "verdict": "CONDITIONAL_PASS_WITH_GAPS",
+    "findingsTotal": 5,
+    "blockers": 1,
+    "adapterGaps": 1,
+    "boundaryOk": 2,
+    "readyForProjection": false,
+    "safeLocalOnly": true,
+    "readyReason": "需 P-401 正式题关系（19/19 全缺，fixture 仅 3/19）并补 cardId→questionId 投影；在此之前 v7 回顾记录只留在 P-209 本地 localStorage"
+  },
+  "projectionRules": [
+    "只把 status=relearn 的记录送入回炉候选；passed 不进入 P-204/P-201。",
+    "先用 PACK.cards.cardId→questionId 关联题号，再用 P-401 的 subject/secId/typeId/unitId 按 unitId 分组。",
+    "P-204 relearnTask 的 due 取 context.today；v7 本地 dueDate/nextDue/status/at 只进 localOnly。",
+    "回顾 errorType 只是本地反思标签，不能写 P-203 客观证据信封的 correct/result/score，也不能覆盖 v8 的 multi-partial-v1。",
+    "v7 回顾记录不是 quiz_attempt：无 id/sessionId/ts/evidenceMode，不得伪装成 auto 证据送 P-203。"
+  ]
+}

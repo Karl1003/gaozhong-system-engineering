@@ -96,8 +96,17 @@ if (fs.existsSync(path.join(root, p206dir, 'plan.json'))) {
 for (const rel of [
   '回执/P-200/proposals/20261230-P210题卡映射建议-草案.json',
   '回执/P-200/proposals/20261230-P210六节样板题到考法卡映射建议-草案.md',
-  '回执/P-200/check-p210-question-card-map.mjs'
-]) if (!fs.existsSync(path.join(root, rel))) errors.push(`缺 P-210 题卡映射建议文件 ${rel}`);
+  '回执/P-200/check-p210-question-card-map.mjs',
+  '回执/P-200/proposals/20261230-P210六节首学就绪度记分卡.json',
+  '回执/P-200/proposals/20261230-P210六节首学就绪度记分卡.md',
+  '回执/P-200/check-p210-first-run-readiness.mjs'
+]) if (!fs.existsSync(path.join(root, rel))) errors.push(`缺 P-210 题卡映射/就绪度文件 ${rel}`);
+if (fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210六节首学就绪度记分卡.json'))) {
+  const readiness = json('回执/P-200/proposals/20261230-P210六节首学就绪度记分卡.json');
+  if (readiness.schema !== 'shouzhong/p200/p210-first-run-readiness/v0.1' || (readiness.sections || []).length !== 6) errors.push('P-210 首学就绪度记分卡 schema/节数不符');
+  const top = [...(readiness.sections || [])].sort((a, b) => b.score - a.score)[0];
+  if (!top || top.sectionId !== 'SX-4-4' || top.score !== 5) errors.push(`P-210 首学就绪度首推不是 SX-4-4 5/7: ${top?.sectionId} ${top?.score}`);
+}
 if (fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210题卡映射建议-草案.json'))) {
   const qmap = json('回执/P-200/proposals/20261230-P210题卡映射建议-草案.json');
   if (qmap.schema !== 'shouzhong/p200/p210-question-card-map-proposal/v0.1' || (qmap.sections || []).length !== 6) errors.push('P-210 题卡映射建议 schema/节数不符');

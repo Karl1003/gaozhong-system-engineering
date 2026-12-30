@@ -1,0 +1,402 @@
+{
+  "schema": "shouzhong/p200/p210-first-run-readiness/v0.1",
+  "date": "2026-12-30",
+  "status": "只读派生记分卡·草案（不改 P-210/六科/P-206/P-300）",
+  "source": "回执/P-209/六科九面样板数据-v0.1.json + 20261230-P210题卡映射建议-草案.json",
+  "gatesDefinition": {
+    "sampleUsable": "样例题可用（active）",
+    "typesDefined": "本节题型定义已定义",
+    "activeQuestionMap": "有 active 题挂接（question-map active>0）",
+    "nineFacesFull": "九面 9/9 填满（gap=0）",
+    "nodeCardsNonEmpty": "节点卡非空（nodeCardNodes>0）",
+    "examChainIntent": "样例题有 exam-chain intent",
+    "examCardMapConfirmed": "题→考法卡映射已确认（非草案）"
+  },
+  "note": "examCardMapConfirmed 全为 false：目前只有续十一映射建议草案，直接命中 0/6；不得把候选当已确认。",
+  "sections": [
+    {
+      "sectionId": "SX-4-4",
+      "subject": "数学",
+      "sectionTitle": "4.4 对数函数",
+      "questionId": "TEXTBOOK-SX-57",
+      "questionTitle": "4.4 对数函数 习题 第1题（求定义域）",
+      "questionStatus": "active（question-map TEXTBOOK-SX-57，2026-12-27 主线异源复核）",
+      "gates": {
+        "sampleUsable": true,
+        "typesDefined": true,
+        "activeQuestionMap": true,
+        "nineFacesFull": true,
+        "nodeCardsNonEmpty": true,
+        "examChainIntent": false,
+        "examCardMapConfirmed": false
+      },
+      "score": 5,
+      "maxScore": 7,
+      "blockers": [
+        {
+          "gate": "examChainIntent",
+          "label": "样例题有 exam-chain intent"
+        },
+        {
+          "gate": "examCardMapConfirmed",
+          "label": "题→考法卡映射已确认（非草案）"
+        }
+      ],
+      "primaryCardCandidate": {
+        "examId": "P206-EXAM-0294",
+        "cardId": "SX-GN-015",
+        "name": "定义域",
+        "role": "primary",
+        "strength": "strong",
+        "rationale": "样例题直接求函数定义域，考法卡名与设问一致"
+      },
+      "priority": "首推",
+      "nextStep": "最接近首学：P-206/P-300 确认定义域考法卡映射与 exam-chain intent，即可用 active 题 TEXTBOOK-SX-57 试跑首学。",
+      "stats": {
+        "knowledgeNodes": 7,
+        "questionCount": 38,
+        "questionByStatus": {
+          "active": 29,
+          "needs-repair": 9
+        },
+        "nodeCardNodes": 7,
+        "labs": [],
+        "faces": {
+          "filled": 9,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "sectionId": "HX-1-2",
+      "subject": "化学",
+      "sectionTitle": "第二节 离子反应",
+      "questionId": "deepen-KK.v1.json#items[28]",
+      "questionTitle": "离子大量共存判断",
+      "questionStatus": "quarantine（隔离区自编题，未准入）",
+      "gates": {
+        "sampleUsable": false,
+        "typesDefined": true,
+        "activeQuestionMap": false,
+        "nineFacesFull": true,
+        "nodeCardsNonEmpty": true,
+        "examChainIntent": false,
+        "examCardMapConfirmed": false
+      },
+      "score": 3,
+      "maxScore": 7,
+      "blockers": [
+        {
+          "gate": "sampleUsable",
+          "label": "样例题可用（active）"
+        },
+        {
+          "gate": "activeQuestionMap",
+          "label": "有 active 题挂接（question-map active>0）"
+        },
+        {
+          "gate": "examChainIntent",
+          "label": "样例题有 exam-chain intent"
+        },
+        {
+          "gate": "examCardMapConfirmed",
+          "label": "题→考法卡映射已确认（非草案）"
+        }
+      ],
+      "primaryCardCandidate": {
+        "examId": "P206-EXAM-0004",
+        "cardId": "HX-GN-004",
+        "name": "离子反应",
+        "role": "primary",
+        "strength": "medium",
+        "rationale": "离子大量共存属离子反应情境判断，但卡名非共存专属"
+      },
+      "priority": "次",
+      "nextStep": "P-402/P-401 修 9 条 needs-repair 题或 P-400 准入样例题；P-206/P-402 补 3 张空节点卡与 exam-chain。",
+      "stats": {
+        "knowledgeNodes": 8,
+        "questionCount": 9,
+        "questionByStatus": {
+          "needs-repair": 9
+        },
+        "nodeCardNodes": 8,
+        "labs": [
+          "HX-LAB-1.2",
+          "HX-LAB-1.3"
+        ],
+        "faces": {
+          "filled": 9,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "sectionId": "SW-1-2",
+      "subject": "生物",
+      "sectionTitle": "第2节 细胞的多样性和统一性",
+      "questionId": "deepen-KK.v1.json#items[40]",
+      "questionTitle": "原核生物判断",
+      "questionStatus": "quarantine（隔离区自编题，未准入）",
+      "gates": {
+        "sampleUsable": false,
+        "typesDefined": true,
+        "activeQuestionMap": false,
+        "nineFacesFull": true,
+        "nodeCardsNonEmpty": false,
+        "examChainIntent": false,
+        "examCardMapConfirmed": false
+      },
+      "score": 2,
+      "maxScore": 7,
+      "blockers": [
+        {
+          "gate": "sampleUsable",
+          "label": "样例题可用（active）"
+        },
+        {
+          "gate": "activeQuestionMap",
+          "label": "有 active 题挂接（question-map active>0）"
+        },
+        {
+          "gate": "nodeCardsNonEmpty",
+          "label": "节点卡非空（nodeCardNodes>0）"
+        },
+        {
+          "gate": "examChainIntent",
+          "label": "样例题有 exam-chain intent"
+        },
+        {
+          "gate": "examCardMapConfirmed",
+          "label": "题→考法卡映射已确认（非草案）"
+        }
+      ],
+      "primaryCardCandidate": {
+        "examId": "P206-EXAM-0085",
+        "cardId": "SW-GN-302",
+        "name": "原核生物",
+        "role": "primary",
+        "strength": "strong",
+        "rationale": "样例题为原核生物判断，与考法卡同名同主题"
+      },
+      "priority": "次",
+      "nextStep": "P-400 先准入样例题或 P-402 修 5 条 needs-repair 题；P-402/P-206 补节点卡与 exam-chain。",
+      "stats": {
+        "knowledgeNodes": 0,
+        "questionCount": 5,
+        "questionByStatus": {
+          "needs-repair": 5
+        },
+        "nodeCardNodes": 0,
+        "labs": [
+          "SW-01"
+        ],
+        "faces": {
+          "filled": 9,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "sectionId": "YW-1-1",
+      "subject": "语文",
+      "sectionTitle": "沁园春·长沙",
+      "questionId": "deepen-KK.v1.json#items[57]",
+      "questionTitle": "沁园春长沙名句默写",
+      "questionStatus": "quarantine（隔离区自编题，未准入）",
+      "gates": {
+        "sampleUsable": false,
+        "typesDefined": false,
+        "activeQuestionMap": false,
+        "nineFacesFull": true,
+        "nodeCardsNonEmpty": false,
+        "examChainIntent": false,
+        "examCardMapConfirmed": false
+      },
+      "score": 1,
+      "maxScore": 7,
+      "blockers": [
+        {
+          "gate": "sampleUsable",
+          "label": "样例题可用（active）"
+        },
+        {
+          "gate": "typesDefined",
+          "label": "本节题型定义已定义"
+        },
+        {
+          "gate": "activeQuestionMap",
+          "label": "有 active 题挂接（question-map active>0）"
+        },
+        {
+          "gate": "nodeCardsNonEmpty",
+          "label": "节点卡非空（nodeCardNodes>0）"
+        },
+        {
+          "gate": "examChainIntent",
+          "label": "样例题有 exam-chain intent"
+        },
+        {
+          "gate": "examCardMapConfirmed",
+          "label": "题→考法卡映射已确认（非草案）"
+        }
+      ],
+      "primaryCardCandidate": {
+        "examId": "P206-EXAM-0737",
+        "cardId": "YW-B04-09",
+        "name": "情境化名句默写",
+        "role": "primary",
+        "strength": "medium",
+        "rationale": "同主题名句默写考法卡，但为通用情境化默写，不是《沁园春·长沙》专属"
+      },
+      "priority": "后",
+      "nextStep": "P-400 先准入样板题；P-206/P-402 补本节题型定义；P-402/P-401 补 question-map 与节点卡。",
+      "stats": {
+        "knowledgeNodes": 7,
+        "questionCount": 0,
+        "questionByStatus": {},
+        "nodeCardNodes": 0,
+        "labs": [],
+        "faces": {
+          "filled": 9,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "sectionId": "YY-0-2",
+      "subject": "英语",
+      "sectionTitle": "Reading and Thinking",
+      "questionId": "QJ-YY-YD-002-01",
+      "questionTitle": "First Impressions — Han Jing 第一天结束时的感受",
+      "questionStatus": "quarantine（隔离区，未准入）",
+      "gates": {
+        "sampleUsable": false,
+        "typesDefined": false,
+        "activeQuestionMap": false,
+        "nineFacesFull": true,
+        "nodeCardsNonEmpty": false,
+        "examChainIntent": false,
+        "examCardMapConfirmed": false
+      },
+      "score": 1,
+      "maxScore": 7,
+      "blockers": [
+        {
+          "gate": "sampleUsable",
+          "label": "样例题可用（active）"
+        },
+        {
+          "gate": "typesDefined",
+          "label": "本节题型定义已定义"
+        },
+        {
+          "gate": "activeQuestionMap",
+          "label": "有 active 题挂接（question-map active>0）"
+        },
+        {
+          "gate": "nodeCardsNonEmpty",
+          "label": "节点卡非空（nodeCardNodes>0）"
+        },
+        {
+          "gate": "examChainIntent",
+          "label": "样例题有 exam-chain intent"
+        },
+        {
+          "gate": "examCardMapConfirmed",
+          "label": "题→考法卡映射已确认（非草案）"
+        }
+      ],
+      "primaryCardCandidate": {
+        "examId": "P206-EXAM-0762",
+        "cardId": "YY-B02-03",
+        "name": "推理判断题",
+        "role": "primary",
+        "strength": "weak",
+        "rationale": "样例题问人物感受推断，与推理判断题题型相近；非文本专属"
+      },
+      "priority": "后",
+      "nextStep": "P-400 先准入样板题；P-206/P-402 补本节题型定义；P-402/P-401 补 question-map 与节点卡。",
+      "stats": {
+        "knowledgeNodes": 7,
+        "questionCount": 0,
+        "questionByStatus": {},
+        "nodeCardNodes": 0,
+        "labs": [],
+        "faces": {
+          "filled": 9,
+          "gap": 0
+        }
+      }
+    },
+    {
+      "sectionId": "WL-3-4",
+      "subject": "物理",
+      "sectionTitle": "4 力的合成和分解",
+      "questionId": "TEXTBOOK-WL-143",
+      "questionTitle": "4 力的合成和分解 教材习题（合力范围与极值）",
+      "questionStatus": "needs-repair（question-map TEXTBOOK-WL-143，missing-answer、missing-solution）",
+      "gates": {
+        "sampleUsable": false,
+        "typesDefined": true,
+        "activeQuestionMap": false,
+        "nineFacesFull": false,
+        "nodeCardsNonEmpty": false,
+        "examChainIntent": false,
+        "examCardMapConfirmed": false
+      },
+      "score": 1,
+      "maxScore": 7,
+      "blockers": [
+        {
+          "gate": "sampleUsable",
+          "label": "样例题可用（active）"
+        },
+        {
+          "gate": "activeQuestionMap",
+          "label": "有 active 题挂接（question-map active>0）"
+        },
+        {
+          "gate": "nineFacesFull",
+          "label": "九面 9/9 填满（gap=0）"
+        },
+        {
+          "gate": "nodeCardsNonEmpty",
+          "label": "节点卡非空（nodeCardNodes>0）"
+        },
+        {
+          "gate": "examChainIntent",
+          "label": "样例题有 exam-chain intent"
+        },
+        {
+          "gate": "examCardMapConfirmed",
+          "label": "题→考法卡映射已确认（非草案）"
+        }
+      ],
+      "primaryCardCandidate": {
+        "examId": "P206-EXAM-0380",
+        "cardId": "WL-GN-049",
+        "name": "力的合成",
+        "role": "primary",
+        "strength": "strong",
+        "rationale": "样例题为两力合力范围与极值，与力的合成考法卡直接同主题"
+      },
+      "priority": "后",
+      "nextStep": "P-402/P-401 先修 7 条题缺失答案/解析（含样板题）并补 2 个九面 gap；P-402/P-206 补节点卡，再谈首学。",
+      "stats": {
+        "knowledgeNodes": 0,
+        "questionCount": 7,
+        "questionByStatus": {
+          "needs-repair": 7
+        },
+        "nodeCardNodes": 0,
+        "labs": [
+          "WL-06"
+        ],
+        "faces": {
+          "filled": 7,
+          "gap": 2
+        }
+      }
+    }
+  ]
+}

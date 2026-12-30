@@ -63,6 +63,10 @@
 .lu-cmp-verdict{font-size:12px;line-height:1.6;margin:8px 0 0;padding:7px 9px;border-left:3px solid #9b7bf0;background:rgba(155,123,240,.08);border-radius:0 7px 7px 0}
 .lu-cmp-units{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .lu-cmp-units span{font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--sci-line,#2a3a4b);color:var(--muted,#8fa3b8)}
+.lu-cmp-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:11px}
+.lu-cmp-links>span{color:var(--muted,#8fa3b8);font-size:10.5px}
+.lu-cmp-links a{color:var(--sci-accent,#4aa8ff);text-decoration:none;border:1px solid var(--sci-line,#2a3a4b);border-radius:999px;padding:3px 8px;line-height:1.35}
+.lu-cmp-links a:hover{text-decoration:underline;border-color:var(--sci-accent,#4aa8ff)}
 /* 生物页对比卡专用：三列并排对比卡，窄屏自动堆叠 */
 .lu-bio-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
 .lu-bio-card{border:1px solid var(--sci-line,#2a3a4b);border-radius:9px;padding:8px;background:rgba(10,20,32,.22)}

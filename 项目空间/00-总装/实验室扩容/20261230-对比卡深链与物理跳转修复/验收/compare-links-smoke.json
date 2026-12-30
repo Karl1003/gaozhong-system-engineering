@@ -1,0 +1,128 @@
+{
+  "checks": {
+    "bioUnitsLoaded": true,
+    "unitsVersion": "1.2.0/1.2.0",
+    "bioClickModelCompareNavigated": true,
+    "chemUnitsLoaded": true,
+    "phyUnitsLoaded": true,
+    "bioLinks": true,
+    "modelCompareOpened": true,
+    "bioExamRoute": true,
+    "bioRespirationRoute": true,
+    "chemLinks": true,
+    "chemElectrochemRoute": true,
+    "chemExamRoute": true,
+    "phyRecipeLinkFixed": true,
+    "phyCompareLinks": true,
+    "phyCircuitRoute": true,
+    "phyAliases": true,
+    "phyWlb6Route": true,
+    "modelKitRoutes": true,
+    "modelComparePlantanimal": true,
+    "mathFamilyRoute": true,
+    "mobile": true,
+    "noErrors": true
+  },
+  "links": {
+    "bioRespiration": {
+      "has": true,
+      "text": "去演示验证：\n模型对比 · 细胞呼吸 →\n酵母菌细胞呼吸 →",
+      "hrefs": [
+        "模型演示.html#compare-respiration",
+        "生物演示.html#respiration"
+      ]
+    },
+    "chemCrystal": {
+      "text": "去演示验证：\n粒子积木 · NaCl 晶胞（可切超胞） →\n原电池与电解池 →",
+      "hrefs": [
+        "模型演示.html#kit-nacl",
+        "化学演示.html#electrochem"
+      ]
+    },
+    "phyRecipeExt": [
+      "物理演示.html#circuit",
+      "全真实验室.html"
+    ],
+    "phySeries": {
+      "hrefs": [
+        "物理演示.html#circuit",
+        "物理演示.html#wl-b6"
+      ]
+    }
+  },
+  "routes": {
+    "modelCompareRespiration": {
+      "hash": "#compare-respiration",
+      "topic": "respiration",
+      "visible": "block",
+      "tabOn": true
+    },
+    "bioExamMitosis": {
+      "tab": "bio-exam",
+      "mode": "biomitosis",
+      "visible": "block"
+    },
+    "bioRespiration": {
+      "tab": "respiration",
+      "visible": "block"
+    },
+    "chemElectrochem": {
+      "hash": "#electrochem",
+      "tabOn": true,
+      "visible": "block"
+    },
+    "chemExamIon": {
+      "tabOn": true,
+      "mode": "hxion",
+      "visible": "block"
+    },
+    "phyCircuit": {
+      "hash": "#circuit",
+      "tabOn": true,
+      "visible": "block"
+    },
+    "phyCircuitAlias": {
+      "tabOn": true,
+      "visible": "block"
+    },
+    "phyInclineAlias": {
+      "tabOn": true,
+      "visible": "block"
+    },
+    "phyWlb6": {
+      "tabOn": true,
+      "visible": "block"
+    },
+    "modelKitNacl": {
+      "key": "nacl",
+      "visible": "block",
+      "tabOn": true
+    },
+    "modelKitH2o": {
+      "key": "h2o",
+      "visible": "block",
+      "tabOn": true
+    },
+    "modelComparePlantanimal": {
+      "topic": "plantanimal",
+      "visible": "block",
+      "tabOn": true
+    },
+    "mathFamily": {
+      "on": true,
+      "tabOn": true
+    }
+  },
+  "mobile": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "links": 3,
+    "text": "去演示验证：\n模型对比 · 光合作用 →\n探究环境因素对光合作用强度的影响 →\n色素提取与分离 →"
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

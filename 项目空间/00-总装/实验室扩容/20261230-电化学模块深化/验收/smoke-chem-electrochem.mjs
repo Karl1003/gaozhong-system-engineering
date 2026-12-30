@@ -62,7 +62,7 @@ await sleep(600);
 
 report.checks.subtabActive = await evaluate(`document.querySelector('.subtab[data-chem="electrochem"]').classList.contains('on')`);
 report.checks.panelVisible = await evaluate(`getComputedStyle(document.getElementById('chem-electrochem')).display !== 'none'`);
-report.checks.moduleReady = await evaluate(`!!window.ChemElectrochem && window.ChemElectrochem.version === '1.0.0'`);
+report.checks.moduleReady = await evaluate(`!!window.ChemElectrochem && window.ChemElectrochem.version === '1.1.0'`);
 report.checks.chipCount = await evaluate(`document.querySelectorAll('#ecChips [data-ec]').length`);
 report.checks.initialState = await evaluate(`({type:(document.getElementById('ecType')||{}).textContent||'',state:(document.getElementById('ecState')||{}).textContent||'',electron:(document.getElementById('ecElectron')||{}).textContent||'',toggle:(document.getElementById('ecToggle')||{}).textContent||'',anode:(document.getElementById('ecAnodeEq')||{}).textContent||'',cathode:(document.getElementById('ecCathodeEq')||{}).textContent||''})`);
 report.checks.canvasSize = await evaluate(`(function(){var c=document.getElementById('ecCanvas');return {w:c.width,h:c.height,cw:c.clientWidth,ch:c.clientHeight};})()`);

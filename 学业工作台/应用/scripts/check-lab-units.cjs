@@ -13,7 +13,7 @@ function ok(cond, msg) {
 function nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
 function autoCounts(r) { const c = {}; r.slots.forEach(s => { c[s.unit] = (c[s.unit] || 0) + s.count; }); return c; }
 
-ok(U.version === '1.1.0', '版本 1.1.0');
+ok(U.version === '1.2.0', '版本 1.2.0');
 ok(U.SUBJECT_ORDER.join(',') === 'bio,chem,phy,math', '四科顺序 bio/chem/phy/math');
 ok(U.unitsOf('bio').length === 15 && U.recipesOf('bio').length === 7 && U.comparesOf('bio').length === 11, '生物：15 单位 / 7 配方 / 11 对比');
 ok(U.unitsOf('chem').length === 12 && U.recipesOf('chem').length === 8 && U.comparesOf('chem').length === 4, '化学：12 单位 / 8 配方 / 4 对比');
@@ -127,6 +127,69 @@ ok(U.recipeById('math-trig-circle').formula.includes('sin') && U.match('math-tri
 ok(U.comparesOf('math').some(c => c.title.includes('幂函数 vs 指数函数')), '数学对比含幂函数 vs 指数函数');
 ok(U.comparesOf('math').some(c => c.rows.some(r => r.a === 'R' && r.b === '(0,+∞)')), '指数/对数对比含定义域互换');
 
+// 对比卡演示深链：全部指向真实存在的页签 / 实验 ID / 模型模板 / 对比主题
+const rawHtml = {
+  bio: fs.readFileSync(path.join(lab, '生物演示.html'), 'utf8'),
+  chem: fs.readFileSync(path.join(lab, '化学演示.html'), 'utf8'),
+  phy: fs.readFileSync(path.join(lab, '物理演示.html'), 'utf8')
+};
+const tabSets = {};
+Object.keys(rawHtml).forEach(k => {
+  tabSets[k] = new Set(Array.from(rawHtml[k].matchAll(/data-(?:bio|chem|phy)="([^"]+)"/g)).map(m => m[1]));
+});
+const examIds = {
+  bio: new Set(Array.from(fs.readFileSync(path.join(lab, 'bio-exam.js'), 'utf8').matchAll(/id:'([a-z0-9]+)',\s*code:/g)).map(m => m[1])),
+  chem: new Set(Array.from(fs.readFileSync(path.join(lab, 'chem-exam.js'), 'utf8').matchAll(/id:'([a-z0-9]+)',\s*code:/g)).map(m => m[1])),
+  phy: new Set(Array.from(fs.readFileSync(path.join(lab, 'phy-exam.js'), 'utf8').matchAll(/id:'([a-z0-9]+)',\s*code:/g)).map(m => m[1]))
+};
+const compareTopics = new Set(Array.from(fs.readFileSync(path.join(lab, 'model-compare-data.js'), 'utf8').matchAll(/^    ([a-z0-9-]+):\{/gm)).map(m => m[1]));
+const MK = require(path.join(lab, 'model-kit.js'));
+const linkErrors = [], linkHrefs = [];
+let linkDupInCompare = false;
+U.SUBJECT_ORDER.forEach(s => {
+  U.comparesOf(s).forEach(c => {
+    if (!Array.isArray(c.links) || !c.links.length) { linkErrors.push(c.id + ': 缺 links'); return; }
+    if (new Set(c.links.map(l => l.href)).size !== c.links.length) linkDupInCompare = true;
+    c.links.forEach(l => {
+      if (!nonEmpty(l.label) || !nonEmpty(l.href)) { linkErrors.push(c.id + ': 空 label/href'); return; }
+      const parts = l.href.split('#');
+      const page = parts[0], hash = parts[1] || '';
+      const at = hash.split('@');
+      const base = at[0], sub = at[1] || '';
+      if (page === '生物演示.html') {
+        if (!tabSets.bio.has(base)) linkErrors.push(c.id + ': 生物页签不存在 ' + base);
+        if (sub && !examIds.bio.has(sub)) linkErrors.push(c.id + ': 生物实验 ID 不存在 ' + sub);
+      } else if (page === '化学演示.html') {
+        if (!tabSets.chem.has(base)) linkErrors.push(c.id + ': 化学页签不存在 ' + base);
+        if (sub && !examIds.chem.has(sub)) linkErrors.push(c.id + ': 化学实验 ID 不存在 ' + sub);
+      } else if (page === '物理演示.html') {
+        if (!tabSets.phy.has(base)) linkErrors.push(c.id + ': 物理页签不存在 ' + base);
+        if (sub && !examIds.phy.has(sub)) linkErrors.push(c.id + ': 物理实验 ID 不存在 ' + sub);
+      } else if (page === '模型演示.html') {
+        if (hash.indexOf('kit-') === 0) { if (!MK.TEMPLATES[hash.slice(4)]) linkErrors.push(c.id + ': 模型模板不存在 ' + hash); }
+        else if (hash.indexOf('compare-') === 0) { if (!compareTopics.has(hash.slice(8))) linkErrors.push(c.id + ': 模型对比主题不存在 ' + hash); }
+        else if (['kit', 'compare', 'build', 'periodic', 'reaction'].indexOf(hash) < 0) linkErrors.push(c.id + ': 模型锚点不存在 ' + hash);
+      } else if (page === '数学演示.html') {
+        if (hash !== 'family') linkErrors.push(c.id + ': 数学锚点不存在 ' + hash);
+      } else {
+        linkErrors.push(c.id + ': 未登记的演示页 ' + page);
+      }
+      linkHrefs.push(l.href);
+    });
+  });
+});
+if (linkErrors.length) console.error('  link errors:', linkErrors.join(' | '));
+ok(linkErrors.length === 0, '对比演示深链全部指向真实页面与锚点（页签/实验 ID/模型模板/对比主题）');
+ok(!linkDupInCompare, '同一对比内演示深链不重复');
+ok(U.SUBJECT_ORDER.every(s => U.comparesOf(s).every(c => c.links.length >= 1)), '四科全部 21 组对比均配演示深链');
+ok(linkHrefs.length === 42, '对比演示深链共 42 条（生物 24 / 化学 9 / 物理 6 / 数学 3）');
+const respLinks = U.compareById('bio-cmp-respiration').links.map(l => l.href);
+ok(respLinks.indexOf('模型演示.html#compare-respiration') >= 0 && respLinks.indexOf('生物演示.html#respiration') >= 0, '呼吸对比可直达模型对比与酵母菌呼吸实验');
+const crystalLinks = U.compareById('chem-cmp-crystal').links.map(l => l.href);
+ok(crystalLinks.indexOf('模型演示.html#kit-nacl') >= 0 && crystalLinks.indexOf('化学演示.html#electrochem') >= 0, '晶体对比可直达 NaCl 晶胞模型与原电池/电解池');
+const seriesLinks = U.compareById('phy-cmp-series-parallel').links.map(l => l.href);
+ok(seriesLinks.indexOf('物理演示.html#circuit') >= 0 && seriesLinks.every(h => h.indexOf('#phy-circuit') < 0), '串并联对比使用物理页真实锚点 #circuit（不再生成失效 #phy-circuit）');
+
 // 视图与页面接线
 const view = fs.readFileSync(path.join(lab, 'lab-units-view.js'), 'utf8');
 const embed = fs.readFileSync(path.join(lab, 'lab-units-embed.js'), 'utf8');
@@ -138,7 +201,11 @@ const phyHtml = fs.readFileSync(path.join(lab, '物理演示.html'), 'utf8');
 const bioTabs = fs.readFileSync(path.join(lab, 'bio-tabs.js'), 'utf8');
 ok(view.includes('LabUnitsView') && view.includes('mountLocked') && view.includes('wb-lab-units-v1:'), '视图导出 LabUnitsView、支持锁定学科与本地记忆');
 ok(view.includes('lu-bio-cards') && view.includes('生物对比 · 高度互鉴') && css.includes('.lu-bio-cards'), '生物对比使用独立卡片布局');
-ok(view.includes("VERSION = '1.1.0'") && view.includes('data-lu-action="quiz"') && view.includes('lu-quiz-on') && css.includes('.lu-quiz-on .lu-b-side'), '对比卡支持遮住答案自测（右列与结论模糊，一键显示）');
+ok(view.includes("VERSION = '1.2.0'") && view.includes('data-lu-action="quiz"') && view.includes('lu-quiz-on') && css.includes('.lu-quiz-on .lu-b-side'), '对比卡支持遮住答案自测（右列与结论模糊，一键显示）');
+ok(view.includes('lu-cmp-links') && view.includes('去演示验证') && css.includes('.lu-cmp-links a'), '对比卡渲染演示深链区并带独立样式（自测时不模糊）');
+ok(view.includes('物理演示.html#') && view.indexOf("'phy-circuit'") < 0, '物理配方外链改用真实页签锚点');
+const phyScript = fs.readFileSync(path.join(lab, 'phy-basics.js'), 'utf8');
+ok(phyScript.includes('normalizePhyHash') && phyScript.includes("'phy-circuit':'circuit'") && phyScript.includes("'wl-incline':'incline'"), '物理页兼容旧锚点 #phy-circuit / #wl-incline / #wl-spring（归一化到真实页签）');
 ok(view.includes('LabDataBridge.record3D') && view.includes("act==='record3d'") && view.includes('与全真实验室数据互通'), '视图接入全真数据互通桥（一键记入全真记录）');
 ok(['模型演示.html', '生物演示.html', '化学演示.html', '物理演示.html'].every(f => {
   const h = fs.readFileSync(path.join(lab, f), 'utf8');

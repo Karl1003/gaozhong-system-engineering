@@ -83,12 +83,25 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.4.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.5.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
   assert.strictEqual(B.modelRecords(M).length, 3); assert.strictEqual(sn.latestModelRecord.experiment, '数理深潜 · 指数函数');
   return '4 recs / 3 model';
+});
+test('v1.5 电化学记录：source=chem-electrochem 有中文来源标签/配色/筛选，且不计入模型来源', () => {
+  const E = mem();
+  B.record3D({ source: 'chem-electrochem', subject: 'chem', stationId: 'bench', experiment: '电化学 · 锌铜双液原电池（盐桥）', summary: 'Zn + Cu²⁺；回路状态：已接通' }, E);
+  const sn = B.snapshot(E);
+  assert.strictEqual(B.SOURCE_LABELS['chem-electrochem'], '电化学演示');
+  assert.ok(B.SOURCE_COLORS['chem-electrochem']);
+  assert.strictEqual(B.sourceLabel('chem-electrochem'), '电化学演示');
+  assert.strictEqual(sn.records3D, 1); assert.strictEqual(sn.recordsModel, 0); assert.strictEqual(sn.bySource['chem-electrochem'], 1);
+  assert.strictEqual(B.filterRecords(B.records3D(E), { source: 'chem-electrochem', station: 'all' }).length, 1);
+  const html = B.recordChartHtml(B.records3D(E), { title: '全部记录', withSubject: true });
+  assert.ok(html.includes('电化学演示'));
+  return 'label/color/filter/chart ok';
 });
 test('v1.2 模型互鉴条：modelBarText/modelBarHtml 含模型记录、切片、3D 与直达链接', () => {
   const M = mem();

@@ -481,7 +481,12 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
     renderSpring();
     drawPhy(); drawPhyGraph(); drawPhyTape();
     (function(){
-      function activatePhyHash(){ var k=(location.hash||'').replace(/^#/,'').split('@')[0]; var b=document.querySelector('.subtab[data-phy="'+k+'"]'); if(b) b.click(); }
+      function normalizePhyHash(raw){
+        var k=String(raw||'').replace(/^#/,'').split('@')[0];
+        var aliases={'phy-circuit':'circuit','phy-incline':'incline','phy-spring':'spring','wl-incline':'incline','wl-spring':'spring'};
+        return aliases[k]||k;
+      }
+      function activatePhyHash(){ var k=normalizePhyHash(location.hash); var b=document.querySelector('.subtab[data-phy="'+k+'"]'); if(b) b.click(); }
       window.addEventListener('hashchange',activatePhyHash); activatePhyHash();
     })();
     if($('#phySave')) $('#phySave').addEventListener('click',function(){

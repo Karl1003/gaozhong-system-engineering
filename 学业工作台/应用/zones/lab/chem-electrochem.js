@@ -3,7 +3,7 @@
   else { root.ChemElectrochem = factory(); if (root.ChemElectrochem && root.ChemElectrochem.init) root.ChemElectrochem.init(root); }
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var CELLS = [
     {
       key: 'zn-h2so4', type: 'galvanic', short: 'Zn—Cu 稀硫酸', name: '锌铜原电池（稀硫酸）',
@@ -324,8 +324,10 @@
     }
     function saveRecord() {
       var c = cell();
+      var summary = cellSummary(c) + '；回路状态：' + (st.on ? '已接通' : '未接通');
       addRow(st.on ? '已接通并记录' : '未接通时记录');
-      if (root.LabNotebook && root.LabNotebook.add) root.LabNotebook.add({ lab: '化学', experiment: '电化学 · ' + c.name, summary: cellSummary(c) + '；回路状态：' + (st.on ? '已接通' : '未接通') });
+      if (root.LabNotebook && root.LabNotebook.add) root.LabNotebook.add({ lab: '化学', experiment: '电化学 · ' + c.name, summary: summary });
+      if (root.LabDataBridge && root.LabDataBridge.record3D) root.LabDataBridge.record3D({ source: 'chem-electrochem', subject: 'chem', stationId: 'bench', experiment: '电化学 · ' + c.name, summary: summary });
       renderInfo();
     }
     function exportCsv() {

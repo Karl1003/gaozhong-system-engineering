@@ -4,7 +4,7 @@
   'use strict';
   var API = root.LabUnits;
   if(!API){ return; }
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var LS_PREFIX = 'wb-lab-units-v1:';
   var state = {subject:'bio', recipe:'', counts:{}, compares:{}, quiz:{}, checked:false, bridgeMsg:''};
   var SUBJECT_CODE = {bio:'SW', chem:'HX', phy:'WL', math:'SX'};
@@ -180,7 +180,7 @@
     if(subjectId==='chem') html+='<a href="模型演示.html#kit'+(r.kitKey?'-'+r.kitKey:'')+'">打开粒子积木 3D 球棍 →</a>';
     if(subjectId==='math') html+='<a href="数学演示.html#family">打开函数家族与层级 →</a>';
     if(subjectId==='bio') html+='<a href="模型演示.html#compare">打开模型对比 →</a><a href="生物演示.html#bio-exam">去教材实验 →</a>';
-    if(subjectId==='phy' && r.linkTab) html+='<a href="物理演示.html#'+(r.linkTab==='circuit'?'phy-circuit':('wl-'+r.linkTab))+'">去物理演示对应演示 →</a>';
+    if(subjectId==='phy' && r.linkTab) html+='<a href="物理演示.html#'+esc(r.linkTab)+'">去物理演示对应演示 →</a>';
     html+='<a href="全真实验室.html">去全真实验室 →</a></div>';
     html+='</div></div>';
     // 右列：组装台 + 对比
@@ -214,6 +214,9 @@
       html+='<p class="lu-cmp-verdict"><b>一句话辨析：</b>'+esc(cmp.verdict)+'</p>';
       if(cmp.units && cmp.units.length){
         html+='<div class="lu-cmp-units">相关最小单位：'+cmp.units.map(function(id){ var u=API.unitById(id); return u?'<span>'+esc(u.name)+'</span>':''; }).join('')+'</div>';
+      }
+      if(cmp.links && cmp.links.length){
+        html+='<div class="lu-cmp-links" data-lu-cmp-links><span>去演示验证：</span>'+cmp.links.map(function(l){ return '<a href="'+esc(l.href)+'">'+esc(l.label)+' →</a>'; }).join('')+'</div>';
       }
     } else {
       html+='<p class="lu-empty">该学科暂无对比主题。</p>';

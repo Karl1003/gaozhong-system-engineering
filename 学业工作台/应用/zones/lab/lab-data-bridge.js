@@ -8,11 +8,11 @@
   else root.LabDataBridge = factory();
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var VERSION = '1.4.0';
+  var VERSION = '1.5.0';
   var RECORDS_KEY = 'wb-lab-3d-records-v1';
   var MODEL_SOURCES = ['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv'];
-  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'full-lab-fp': '全真第一人称', 'fulllab': '全真3D', '3d-core': '3D 内核' };
-  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
+  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'full-lab-fp': '全真第一人称', 'fulllab': '全真3D', '3d-core': '3D 内核' };
+  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'chem-electrochem': '#e07a5f', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
   var SUBJECT_LABELS = { chem: '化学', phy: '物理', bio: '生物', SX: '数学', WL: '物理', HX: '化学', SW: '生物' };
   var MODEL_LINKS = [
     { id: 'model-kit', label: '粒子积木 · 3D 球棍', href: '模型演示.html#kit' },
@@ -48,7 +48,7 @@
     { key: 'wb-lab-slice-chem-titration-v1', id: 'chem-titration', code: 'HX', title: '酸碱滴定', subject: 'HX', station: 'bench' },
     { key: 'wb-lab-slice-bio-plasmolysis-v1', id: 'bio-plasmolysis', code: 'SW', title: '植物细胞质壁分离', subject: 'SW', station: 'micro' }
   ];
-  var STATION_NAMES = { mech: '力学台（3D 工位 mech）', elec: '电学台（3D 工位 elec）', optics: '光学台（3D 工位 optics）', thermal: '热学台（3D 工位 thermal）', bench: '化学台（3D 工位 bench）', micro: '生物台（3D 工位 micro）' };
+  var STATION_NAMES = { mech: '力学实验区（气垫导轨）', elec: '电磁学实验区（直流电路）', optics: '光学平台（双缝/干涉/偏振）', thermal: '热学实验区（量热器）', bench: '岛式中央实验台（化学混合）', micro: '显微镜室（镜检）' };
   var STATION_SUBJECT = { mech: 'phy', elec: 'phy', optics: 'phy', thermal: 'phy', bench: 'chem', micro: 'bio' };
   var SLICE_TAB = {
     'wl-tape-speed': 'wl-kinematics', 'wl-cart-acceleration': 'wl-kinematics', 'wl-free-fall': 'wl-kinematics',
@@ -344,7 +344,7 @@
   var TERMINAL_STATIONS = { phy: ['mech', 'elec', 'optics', 'thermal'], chem: ['bench'], bio: ['micro'] };
   var TERMINAL_DEFAULT_STATION = { phy: 'mech', chem: 'bench', bio: 'micro' };
   var TERMINAL_STATION_LABELS = { mech: '力学实验区', elec: '电磁学实验区', optics: '光学实验区', thermal: '热学实验区', bench: '化学分析区', micro: '生物显微区' };
-  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
+  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'chem-electrochem': '电化学演示', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
   var TERMINAL_READOUT_META = {
     mech: { device: '气垫导轨 / 光电门', kind: 'mechanics' },
     elec: { device: '直流电路：电流表 / 电压表', kind: 'elec' },

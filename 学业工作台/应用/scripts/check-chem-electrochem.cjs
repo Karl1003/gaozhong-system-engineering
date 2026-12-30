@@ -8,7 +8,7 @@ const m = require(path.join(lab, 'chem-electrochem.js'));
 let total = 0, fail = 0;
 function t(name, fn) { total++; try { fn(); console.log('PASS ' + name); } catch (e) { fail++; console.log('FAIL ' + name + ' :: ' + e.message); } }
 
-t('模块版本为 1.0.0', () => assert.strictEqual(m.version, '1.0.0'));
+t('模块版本为 1.1.0', () => assert.strictEqual(m.version, '1.1.0'));
 t('提供 4 个装置：2 原电池 + 2 电解池', () => {
   const list = m.cellList();
   assert.strictEqual(list.length, 4);
@@ -84,8 +84,16 @@ t('化学演示 HTML 已接入页签、面板、样式和脚本', () => {
   assert.ok(html.includes('<script src="chem-electrochem.js"></script>'));
   assert.ok(html.includes('data-chem="electrochem"'));
   assert.ok(html.includes('id="chem-electrochem"'));
-  ['ecFlow', 'ecArt', 'ecCanvas', 'ecType', 'ecElectron', 'ecVoltage', 'ecState', 'ecTag', 'ecPhen', 'ecOverall', 'ecIon', 'ecName', 'ecChips', 'ecAnodeEq', 'ecCathodeEq', 'ecTotalEq', 'ecToggle', 'ecReset', 'ecSave', 'ecCsv', 'ecHint', 'ecRows', 'ecCount', 'ecTips'].forEach(id => assert.ok(html.includes('id="' + id + '"'), '缺少 #' + id));
+  ['ecFlow', 'ecArt', 'ecCanvas', 'ecType', 'ecElectron', 'ecVoltage', 'ecState', 'ecTag', 'ecPhen', 'ecOverall', 'ecIon', 'ecName', 'ecChips', 'ecAnodeEq', 'ecCathodeEq', 'ecTotalEq', 'ecToggle', 'ecReset', 'ecSave', 'ecCsv', 'ecHint', 'ecRows', 'ecCount', 'ecTips', 'ecFullLink'].forEach(id => assert.ok(html.includes('id="' + id + '"'), '缺少 #' + id));
+  assert.ok(html.includes('href="全真实验室.html#station-bench"'), '缺少全真实验室化学台深链');
   assert.ok(html.indexOf('chem-electrochem.js') < html.indexOf('chem-exam.js'), '脚本应在 chem-exam.js 之前');
+});
+t('保存记录同步写入全真数据桥（source=chem-electrochem / station=bench / subject=chem）', () => {
+  const js = fs.readFileSync(path.join(lab, 'chem-electrochem.js'), 'utf8');
+  assert.ok(js.includes('root.LabDataBridge.record3D'));
+  assert.ok(js.includes("source: 'chem-electrochem'") && js.includes("subject: 'chem'") && js.includes("stationId: 'bench'"));
+  assert.ok(js.includes('LabNotebook.add'), '原有记录本保存保留');
+  assert.ok(js.indexOf('LabNotebook.add') < js.indexOf('LabDataBridge.record3D'), '先写记录本，再写全真数据桥');
 });
 t('chem-basics.js 已接入 electrochem 页签显隐与 onShow', () => {
   const js = fs.readFileSync(path.join(lab, 'chem-basics.js'), 'utf8');

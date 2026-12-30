@@ -3,7 +3,7 @@
    换产物只换配方，不重写单位库。纯数据 / 规则 API 可在 Node 中 require，浏览器挂 window.LabUnits。 */
 (function(root){
   'use strict';
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var SUBJECT_ORDER = ['bio','chem','phy','math'];
 
   function unit(id,name,symbol,color,shape,role,note,extra){
@@ -17,8 +17,9 @@
       bondLabel:bondLabel||'',note:note||'',linkTab:linkTab||'',kitKey:kitKey||''};
   }
   function cmp(id,subject,title,cols,rows,verdict,units){
-    return {id:id,subject:subject,title:title,cols:cols,rows:rows,verdict:verdict,units:units||[]};
+    return {id:id,subject:subject,title:title,cols:cols,rows:rows,verdict:verdict,units:units||[],links:[]};
   }
+  function link(label,href){ return {label:label,href:href}; }
 
   /* ================= 生物：单体 → 大分子 → 结构 → 细胞 ================= */
   var BIO_UNITS = [
@@ -360,6 +361,31 @@
       {dim:'单调性',a:'k>0 增；k<0 减',b:'由对称轴分两段，先增后减或先减后增'}
     ],'a=0 时二次函数退化为一次函数；a≠0 才保留二次项。',['math-linear','math-quadratic'])
   ];
+
+  var COMPARE_LINKS = {
+    'bio-cmp-cell':[link('模型对比 · 真核 vs 原核','模型演示.html#compare-cell'),link('高倍显微镜','生物演示.html#microscope')],
+    'bio-cmp-plant-animal':[link('模型对比 · 植物 vs 动物细胞','模型演示.html#compare-plantanimal'),link('质壁分离与复原','生物演示.html#plasmolysis'),link('观察叶绿体和细胞质流动','生物演示.html#bio-exam@biochloro')],
+    'bio-cmp-dna-rna':[link('模型对比 · DNA vs RNA','模型演示.html#compare-dnarna'),link('DNA 的粗提取与鉴定','生物演示.html#bio-exam@biodna')],
+    'bio-cmp-protein-nucleic':[link('模型对比 · 生物大分子','模型演示.html#compare-biomacro'),link('检测糖类、脂肪、蛋白质','生物演示.html#bio-exam@bioassay')],
+    'bio-cmp-monomer-polymer':[link('模型对比 · 生物大分子','模型演示.html#compare-biomacro'),link('DNA 的粗提取与鉴定','生物演示.html#bio-exam@biodna')],
+    'bio-cmp-respiration':[link('模型对比 · 细胞呼吸','模型演示.html#compare-respiration'),link('酵母菌细胞呼吸','生物演示.html#respiration')],
+    'bio-cmp-photo-resp':[link('模型对比 · 光合作用','模型演示.html#compare-photosynthesis'),link('探究环境因素对光合作用强度的影响','生物演示.html#bio-exam@biophoto'),link('色素提取与分离','生物演示.html#pigments')],
+    'bio-cmp-mitosis-meiosis':[link('观察根尖分生组织细胞的有丝分裂','生物演示.html#bio-exam@biomitosis'),link('高倍显微镜','生物演示.html#microscope')],
+    'bio-cmp-plant-animal-mitosis':[link('观察植物细胞有丝分裂','生物演示.html#bio-exam@biomitosis'),link('高倍显微镜','生物演示.html#microscope')],
+    'bio-cmp-transform-phage':[link('模型对比 · DNA vs RNA','模型演示.html#compare-dnarna'),link('DNA 的粗提取与鉴定（延伸）','生物演示.html#bio-exam@biodna')],
+    'bio-cmp-dna-transcription':[link('模型对比 · DNA vs RNA','模型演示.html#compare-dnarna'),link('DNA 的粗提取与鉴定','生物演示.html#bio-exam@biodna')],
+    'chem-cmp-atom-ion':[link('粒子积木 · NaCl 晶胞','模型演示.html#kit-nacl'),link('电解质导电性与离子反应','化学演示.html#chem-exam@hxion')],
+    'chem-cmp-bond':[link('粒子积木 · 水分子','模型演示.html#kit-h2o'),link('粒子积木 · NaCl 晶胞','模型演示.html#kit-nacl'),link('电解质导电性与离子反应','化学演示.html#chem-exam@hxion')],
+    'chem-cmp-crystal':[link('粒子积木 · NaCl 晶胞（可切超胞）','模型演示.html#kit-nacl'),link('原电池与电解池','化学演示.html#electrochem')],
+    'chem-cmp-pure':[link('拼分子','模型演示.html#build'),link('电解质导电性与离子反应','化学演示.html#chem-exam@hxion')],
+    'phy-cmp-series-parallel':[link('电路 · 欧姆定律','物理演示.html#circuit'),link('电学切片 · 电阻率/电表/电动势','物理演示.html#wl-b6')],
+    'phy-cmp-meter':[link('电路 · 欧姆定律','物理演示.html#circuit'),link('电学切片 · 电表接法','物理演示.html#wl-b6')],
+    'phy-cmp-image':[link('光学切片 · 折射率/双缝','物理演示.html#wl-b7'),link('测量玻璃的折射率','物理演示.html#phy-exam@wl18')],
+    'math-cmp-power-exp':[link('函数家族与层级','数学演示.html#family')],
+    'math-cmp-exp-log':[link('函数家族 · 与反函数同屏','数学演示.html#family')],
+    'math-cmp-linear-quad':[link('函数家族 · 退化与伸缩平移','数学演示.html#family')]
+  };
+  [].concat(BIO_COMPARES,CHEM_COMPARES,PHY_COMPARES,MATH_COMPARES).forEach(function(c){ c.links=COMPARE_LINKS[c.id]||[]; });
 
   var SUBJECTS = {
     bio:{id:'bio',name:'生物',kicker:'分子 → 大分子 → 细胞',summary:'把生物体还原成最小单位：氨基酸、核苷酸、葡萄糖、甘油+脂肪酸、细胞器等；按脱水缩合与组装规则拼成蛋白质、核酸、多糖、脂肪与细胞，再用对比表看清真核/原核、植物/动物、细胞呼吸、分裂方式、遗传实验与 DNA/RNA，并可用「遮住答案自测」合上右列默背。',units:BIO_UNITS,recipes:BIO_RECIPES,compares:BIO_COMPARES},

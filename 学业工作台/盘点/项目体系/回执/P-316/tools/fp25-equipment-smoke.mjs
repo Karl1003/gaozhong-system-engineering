@@ -72,6 +72,15 @@ check('2.5D 第一人称化学区打开并穿戴三件防护', opened && await e
 await evaluate(`FullLabFP.openStation('bench'); true`); await sleep(350);
 const b0 = await panel();
 check('2.5D 岛式中央实验台出现 4 页签', b0.open && b0.tabs.length === 4 && b0.tabs.join('|') === '试剂混合|原电池|电镀|恒温水浴', JSON.stringify(b0.tabs));
+const nameCheck = await evaluate(`(function(){
+  var fp={chem:['入口缓冲区','岛式中央实验台','通风柜','定量分析室','试剂库','应急冲淋站'],bio:['入口缓冲区','生物准备室','显微镜室','无菌操作区','洗消间','应急冲淋站'],phy:['入口缓冲区','力学实验区','电磁学实验区','光学平台','热学实验区','近代物理实验区','用电应急站']};
+  var core={chem:['岛式中央实验台','通风柜','定量分析室','试剂库','应急冲淋站'],bio:['生物准备室','显微镜室','无菌操作区','洗消间','应急冲淋站'],phy:['力学实验区','电磁学实验区','光学平台','热学实验区','近代物理实验区']};
+  var bad=[];
+  Object.keys(fp).forEach(function(s){ var n=FullLabFPData.subjects[s].stations.map(function(x){return x.name}); if(JSON.stringify(n)!==JSON.stringify(fp[s])) bad.push('fp.'+s+':'+n.join('/')); });
+  Object.keys(core).forEach(function(s){ var n=FullLabData.subjects[s].zones.map(function(x){return x.name}); if(JSON.stringify(n)!==JSON.stringify(core[s])) bad.push('core.'+s+':'+n.join('/')); });
+  return {ok:bad.length===0,bad:bad};
+})()`);
+check('2.5D 核心与第一人称 18 站/15 区全部使用真实场所名', nameCheck.ok && b0.title === '岛式中央实验台', JSON.stringify(nameCheck) + ' title=' + b0.title);
 await clickAct('eq-bench-tab', 'data-mode', 'waterbath'); await sleep(250);
 await clickAct('eq-water-temp', 'data-v', '37'); await clickAct('eq-water-run'); await sleep(300);
 const b1 = await panel();

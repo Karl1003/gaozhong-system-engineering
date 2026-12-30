@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-30",
+  "queue": "P-400-patch-queue-20261230",
+  "ok": true,
+  "rows": [
+    {
+      "id": "Q1",
+      "order": 1,
+      "status": "已受理-待写窗"
+    },
+    {
+      "id": "Q2",
+      "order": 2,
+      "status": "已受理-待写窗"
+    },
+    {
+      "id": "Q3",
+      "order": 3,
+      "status": "已受理-待写窗"
+    },
+    {
+      "id": "Q4",
+      "order": 4,
+      "status": "已受理-待写窗"
+    },
+    {
+      "id": "Q5",
+      "order": 5,
+      "status": "待受理（提案 5）"
+    },
+    {
+      "id": "Q6",
+      "order": 6,
+      "status": "待受理（提案 5）"
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    "PASS schema/id/from/basis 齐",
+    "PASS 边界声明：不改 应用/ 与 content/（未收到工单前不落产品）",
+    "PASS 队列 ≥6 项且 id 唯一",
+    "PASS order 严格递增 1..n",
+    "PASS status 取值合法（已受理/待受理/已落产品）",
+    "PASS 每项有 受理方 与 风险",
+    "PASS 每项 sources 非空且文件都存在",
+    "PASS 每项 targets 非空且只写 学业工作台/ 下",
+    "PASS copy/create 的 from 都存在",
+    "PASS 每项 acceptance ≥1 且 node 命令里引用的脚本存在（计划产物除外）",
+    "PASS 每项 rollback 非空",
+    "PASS dependsOn 指向的 id 存在且 order 更小",
+    "PASS done 项证据脚本存在",
+    "PASS 风险只取 低/中/高"
+  ]
+}

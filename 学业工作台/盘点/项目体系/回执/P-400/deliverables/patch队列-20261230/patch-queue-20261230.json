@@ -1,0 +1,273 @@
+{
+  "schema": "shouzhong/patch-queue/v0.1",
+  "id": "P-400-patch-queue-20261230",
+  "from": "P-400 法依程式 · 第四十六次接力 · 2026-12-30",
+  "basis": "总装外援窗口期调度令（2026-12-30）本窗可继续推进第 4 条：把本体表/人的系统入口/减键补丁整理成一张可合入 patch 队列，逐项写验收命令与回滚点，交总装排期",
+  "boundary": "本窗只出队列与校验，不改 应用/ 与 content/；未收到总装合入工单前不落产品",
+  "items": [
+    {
+      "id": "Q1",
+      "title": "本体表与接口契约落产品",
+      "status": "已受理-待写窗",
+      "order": 1,
+      "risk": "低",
+      "dependsOn": [],
+      "受理方": "主线（应用/contracts、应用/scripts）→ P-404 验收",
+      "targets": [
+        {
+          "op": "copy",
+          "file": "学业工作台/应用/contracts/ontology-map.json",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/本体表-统一映射.json"
+        },
+        {
+          "op": "copy",
+          "file": "学业工作台/应用/contracts/human-engineering-interface.json",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/human-engineering-interface.draft.json"
+        },
+        {
+          "op": "copy",
+          "file": "学业工作台/应用/scripts/validate-ontology.mjs",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/validate-ontology.mjs"
+        },
+        {
+          "op": "edit",
+          "file": "学业工作台/应用/scripts/check-connect.mjs",
+          "note": "末尾调用 validate-ontology（不新增 check-all 步）"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/本体表-统一映射.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/human-engineering-interface.draft.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/validate-ontology.mjs"
+      ],
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/应用/scripts/validate-ontology.mjs 学业工作台/应用/contracts/ontology-map.json 学业工作台/应用/contracts/human-engineering-interface.json",
+          "expect": "{\"ok\":true} exit 0；反例（删 1 个硬禁止）exit 1"
+        },
+        {
+          "cmd": "node 学业工作台/应用/scripts/check-connect.mjs",
+          "expect": "exit 0（含本体校验）"
+        }
+      ],
+      "rollback": "git revert 合入提交；或删 3 个新文件 + 还原 check-connect.mjs 末尾调用"
+    },
+    {
+      "id": "Q2",
+      "title": "计划卡 3 张 + 心理卡 13 张落 content/learning",
+      "status": "已受理-待写窗",
+      "order": 2,
+      "risk": "低",
+      "dependsOn": [],
+      "受理方": "主线（content/learning）→ 内容契约校验",
+      "targets": [
+        {
+          "op": "create",
+          "file": "学业工作台/content/learning/plan-cards.json",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/治理信息与按键审计-20261229/04-计划卡与心理卡数据.json#planCards"
+        },
+        {
+          "op": "create",
+          "file": "学业工作台/content/learning/psych-cards.json",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/治理信息与按键审计-20261229/04-计划卡与心理卡数据.json#psychCards"
+        },
+        {
+          "op": "copy",
+          "file": "学业工作台/content/learning/content-contract-plan-psych.json",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/计划心理卡-内容契约-20261229/content-contract-plan-psych.draft.json"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/治理信息与按键审计-20261229/04-计划卡与心理卡数据.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/计划心理卡-内容契约-20261229/content-contract-plan-psych.draft.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/计划心理卡-内容契约-20261229/validate-plan-psych.mjs"
+      ],
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/计划心理卡-内容契约-20261229/validate-plan-psych.mjs",
+          "expect": "{\"ok\":true,\"psychCards\":13} 12 项 PASS（落位后把脚本输入指向 content/learning 两文件复跑）"
+        }
+      ],
+      "rollback": "删两文件（content 新增，无引用前不影响构建）"
+    },
+    {
+      "id": "Q3",
+      "title": "人的系统入口（候选补丁 3 targets）",
+      "status": "已受理-待写窗",
+      "order": 3,
+      "risk": "中",
+      "dependsOn": [
+        "Q1"
+      ],
+      "受理方": "主线（应用/src/modules/today.js、应用/人的系统.html、styles/app-inline.css）",
+      "targets": [
+        {
+          "op": "insert-before",
+          "file": "学业工作台/应用/src/modules/today.js",
+          "note": "锚点：<span class=\"qn-count\">${pending} 条待补录</span>（须唯一命中）"
+        },
+        {
+          "op": "copy",
+          "file": "学业工作台/应用/人的系统.html",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-v0.2/人的系统录入器-v0.2.html"
+        },
+        {
+          "op": "append-css",
+          "file": "学业工作台/应用/styles/app-inline.css",
+          "note": "窄屏把入口折叠进更多"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/candidate-patch-human-entry.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-v0.2/人的系统录入器-v0.2.html"
+      ],
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/selftest-human-store.mjs",
+          "expect": "{\"passed\":12,\"total\":12}"
+        },
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/selftest-human-pipeline.mjs",
+          "expect": "{\"passed\":12,\"total\":12}"
+        },
+        {
+          "cmd": "浏览器：总览·今天 → 「学习速记」旁可见「人的系统」入口，1 次点击打开录入器",
+          "expect": "入口可见、不遮挡今日主按钮；窄屏折叠进更多"
+        }
+      ],
+      "rollback": "git revert 合入提交；或删 应用/人的系统.html + 还原 today.js 与 app-inline.css"
+    },
+    {
+      "id": "Q4",
+      "title": "减键补丁 7 处（#build 可点元素 323→≤100）",
+      "status": "已受理-待写窗",
+      "order": 4,
+      "risk": "中",
+      "dependsOn": [],
+      "受理方": "主线（应用/src）",
+      "targets": [
+        {
+          "op": "replace",
+          "file": "学业工作台/应用/src/dash-layout.js",
+          "note": "T1 decoratePanel"
+        },
+        {
+          "op": "insert-after",
+          "file": "学业工作台/应用/src/type-fit.js",
+          "note": "T2 scan"
+        },
+        {
+          "op": "replace",
+          "file": "学业工作台/应用/src/modules/build.js",
+          "note": "T3 boardCard / T4 decisionRow / T5 页面骨架 / T7 opsPanel"
+        },
+        {
+          "op": "replace",
+          "file": "学业工作台/应用/src/actions.js",
+          "note": "T6 action 分发"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/治理信息与按键审计-20261229/candidate-patch-build-reduce-keys.json"
+      ],
+      "acceptance": [
+        {
+          "cmd": "浏览器实测 #build 页：#view 内可点元素 ≤100、open-table ≤2、dash-btn 0、tf-trigger 1",
+          "expect": "指标达标（基线 323/74/90/25）"
+        },
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/治理一键复核/check-governance.mjs",
+          "expect": "exit 0；8 行 ok"
+        }
+      ],
+      "rollback": "git revert 合入提交（7 处均为单行锚点替换，可逐处回退）"
+    },
+    {
+      "id": "Q5",
+      "title": "P-406 方法卡 6 张 + 「迷茫时」卡落产品",
+      "status": "待受理（提案 5）",
+      "order": 5,
+      "risk": "中",
+      "dependsOn": [
+        "Q2"
+      ],
+      "受理方": "总装受理 → 主线（content/learning + 法依程式页内卡片）",
+      "targets": [
+        {
+          "op": "create",
+          "file": "学业工作台/content/learning/method-cards.json",
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/05-方法卡数据.json"
+        },
+        {
+          "op": "add-card",
+          "file": "学业工作台/应用/src（法依程式页「心理与动力」卡旁 1 张「迷茫时」卡）",
+          "note": "不新增一级导航；文案见 03-迷茫时入口.md §1，样板见 07-迷茫入口-原型.html；规则调用 recommend.mjs，不用页面副本"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/05-方法卡数据.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/03-迷茫时入口.md",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/07-迷茫入口-原型.html",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/recommend.mjs"
+      ],
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/validate-method-cards.mjs",
+          "expect": "ok:true 12 项 PASS"
+        },
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/subagents/p400-human-validators/check-human.mjs",
+          "expect": "{\"ok\":true,\"passed\":7,\"total\":7}"
+        },
+        {
+          "cmd": "浏览器：法依程式页 1 次点击可达「迷茫时」卡；底部热线 12356/12355/120/110 可见",
+          "expect": "不新增一级导航"
+        }
+      ],
+      "rollback": "删 content/learning/method-cards.json + 撤回卡片（不影响既有页面）"
+    },
+    {
+      "id": "Q6",
+      "title": "人的系统周报/信号位（学情·周报顶部）",
+      "status": "待受理（提案 5）",
+      "order": 6,
+      "risk": "低",
+      "dependsOn": [
+        "Q3"
+      ],
+      "受理方": "总装受理 → 主线（学情·周报）",
+      "targets": [
+        {
+          "op": "add-section",
+          "file": "学业工作台/应用/src（学情·周报顶部「信号与建议」段）",
+          "note": "调用 human-signal.mjs 的 signalFor 规则（或移植同规则）"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/human-signal.mjs",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/human-weekly.mjs",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/样例周报-20261230.md"
+      ],
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/selftest-human-pipeline.mjs",
+          "expect": "{\"passed\":12,\"total\":12}"
+        },
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/human-weekly.mjs 学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/样例记录-12条-20261230.json --asof=2026-12-30 --days=3",
+          "expect": "JSON 含 signal.recommend.card=M-04"
+        }
+      ],
+      "rollback": "删「信号与建议」段（无数据写入）"
+    }
+  ],
+  "done": [
+    {
+      "id": "D1",
+      "title": "系统工程声明闸门入 check-all",
+      "status": "已落产品",
+      "evidence": "学业工作台/应用/scripts/check-se-declaration.mjs + check-all.ps1 第 28 步 + gate-catalog.json 28 项",
+      "date": "2026-12-29"
+    }
+  ]
+}

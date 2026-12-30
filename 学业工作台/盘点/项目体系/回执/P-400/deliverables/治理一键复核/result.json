@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "scope": "只读汇总（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件 / SE-GATE / PROPOSAL-LEDGER / HUMAN-VALIDATORS）",
+  "scope": "只读汇总（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件 / SE-GATE / PROPOSAL-LEDGER / HUMAN-VALIDATORS / PATCH-QUEUE）",
   "rows": [
     {
       "key": "P403-P0",
@@ -95,18 +95,18 @@
     },
     {
       "key": "SE-GATE",
-      "ok": true,
-      "exit": 0,
-      "items": 54,
+      "ok": false,
+      "exit": 1,
+      "items": 55,
       "summary": {
-        "total": 54,
-        "newCards": 9,
-        "fail": 0,
-        "legacy": 45,
-        "legacyMissing": 34
+        "total": 55,
+        "newCards": 11,
+        "fail": 1,
+        "legacy": 44,
+        "legacyMissing": 33
       },
       "verdicts": [
-        "提案\\P-100-写窗冲突.md:legacy/missing",
+        "提案\\P-100-写窗冲突.md:new/missing",
         "提案\\P-100.md:legacy/missing",
         "提案\\P-200-20261229-P206迁移落点与P209接单.md:legacy/missing",
         "提案\\P-200-20261229.md:legacy/missing",
@@ -158,6 +158,7 @@
         "回执\\P-400\\20261230-第四十一次接力-P406方法卡v0.2与信号函数.md:new/ok",
         "回执\\P-400\\20261230-第四十三次接力-迷茫入口原型与浏览器实测.md:new/ok",
         "回执\\P-400\\20261230-第四十二次接力-信号周报联调与两用户隔离.md:new/ok",
+        "回执\\P-400\\20261230-第四十五次接力-使用说明与样例周报.md:new/ok",
         "回执\\P-400\\20261230-第四十四次接力-提案受理与受理包v2.md:new/ok",
         "回执\\P-400\\20261230-第四十次接力-P406深化引用校验与推荐函数.md:new/ok"
       ]
@@ -195,6 +196,23 @@
         "",
         "",
         ""
+      ]
+    },
+    {
+      "key": "PATCH-QUEUE",
+      "ok": true,
+      "exit": 0,
+      "items": 6,
+      "summary": {
+        "total": 14
+      },
+      "verdicts": [
+        "Q1:open",
+        "Q2:open",
+        "Q3:open",
+        "Q4:open",
+        "Q5:open",
+        "Q6:open"
       ]
     }
   ]

@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第四十五次接力",
-  "nextAction": "第四十五次接力完成：人的系统使用说明 v0.3（录/看/样例/边界/下一步）、样例记录 12 条（6 类，演示用不入数据根）、样例周报（窗口 12-28→12-30，信号段：疲惫 M-04）、human-weekly 窗口修正（days 天含 asof）；selftest-human-pipeline 12/12、check-human 7/7、闸门 total 54 / 新卡 9 / fail 0。下一棒：等总装受理提案 5；C-02/C-03 真实案例；Skill 合入后跑 skill-packager --validate。",
+  "updatedBy": "法依程式-大项目 第四十六次接力",
+  "nextAction": "第四十六次接力完成：可合入 patch 队列 v1（Q1 本体契约 / Q2 计划心理卡 / Q3 人的系统入口 / Q4 减键 / Q5 P-406 方法卡与迷茫时卡 / Q6 周报信号位；D1 闸门已完成参照），机检 14 项 PASS + 反例 exit 1，并入一键复核第 8 行（PATCH-QUEUE 6）；顺手登记 P-100 两份提案触发新卡规则（外部，SE-GATE fail 1）。下一棒：Skill 自验（sz-governance-se-gate / sz-human-misconception-triage）+ C-02/C-03 案例缺口与收集模板；等总装合入工单。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第四十五次接力-使用说明与样例周报.md",
+  "lastReceipt": "回执/P-400/20261230-第四十六次接力-可合入patch队列.md",
   "workItems": [
     {
       "id": "P-400-E01",

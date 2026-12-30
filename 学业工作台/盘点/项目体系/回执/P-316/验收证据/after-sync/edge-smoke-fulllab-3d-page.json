@@ -1,0 +1,25 @@
+{
+  "page": "全真实验室.html",
+  "checks": {
+    "buttonExists": true,
+    "scriptsLoaded": true
+  },
+  "steps": {
+    "legacyFpOpen": true,
+    "afterClick": {
+      "open": true,
+      "subject": "chem",
+      "stations": 6,
+      "overlay": true,
+      "canvas": true
+    },
+    "switchBio": 6,
+    "switchPhy": 7
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

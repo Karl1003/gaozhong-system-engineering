@@ -1,0 +1,243 @@
+{
+  "mode": "asis",
+  "page": "学业工作台/应用/zones/lab/全真实验室.html",
+  "overridden": [],
+  "checks": {
+    "legacyLoaded": true,
+    "fp3dLoaded": true,
+    "button": true,
+    "versions": {
+      "fp": "1.2.0",
+      "core": "1.0.0",
+      "world": "1.2.0",
+      "physics": "1.0.0",
+      "notes": "1.2.0",
+      "curriculum": "1.2.0"
+    },
+    "curriculum": {
+      "total": 83,
+      "required": 79,
+      "bySubject": {
+        "chem": {
+          "label": "化学",
+          "total": 18,
+          "required": 18,
+          "coreExpected": 18,
+          "ok": true
+        },
+        "bio": {
+          "label": "生物",
+          "total": 40,
+          "required": 40,
+          "coreExpected": 40,
+          "ok": true
+        },
+        "phy": {
+          "label": "物理",
+          "total": 25,
+          "required": 21,
+          "coreExpected": 21,
+          "ok": true
+        }
+      },
+      "common": 15
+    },
+    "hostPanelAtLoad": {
+      "inHost": true,
+      "renamed": 0
+    }
+  },
+  "steps": {
+    "legacyOpen": true,
+    "legacyBefore3dOpen": {
+      "station": true
+    },
+    "legacyBefore3dPanel": {
+      "inHost": true,
+      "open": true,
+      "panel": [
+        836,
+        58,
+        430,
+        688
+      ],
+      "title": "中央实验台",
+      "panels": [
+        {
+          "id": "fpPanel",
+          "parent": "fpOverlay",
+          "open": true
+        },
+        {
+          "id": "fpPanel",
+          "parent": "f3dOverlay",
+          "open": false
+        }
+      ]
+    },
+    "after3dClick": {
+      "open": true,
+      "subject": "chem",
+      "stations": 6,
+      "legacyOpen": false,
+      "renderer": "canvas2d-software"
+    },
+    "switchBio": {
+      "subject": "bio",
+      "stations": 6
+    },
+    "switchPhy": {
+      "subject": "phy",
+      "stations": 7
+    },
+    "switchChem": {
+      "subject": "chem",
+      "stations": 6
+    },
+    "errorsAfterSwitches": 0,
+    "W_move": {
+      "from": [
+        7.5,
+        8.95
+      ],
+      "to": [
+        7.5,
+        7.581
+      ],
+      "moved": 1.369,
+      "pass": true
+    },
+    "keysSubject": {
+      "after2": "bio",
+      "after3": "phy",
+      "after1": "chem",
+      "pass": true
+    },
+    "H_help": {
+      "openAfterH": true,
+      "pass": true
+    },
+    "openStation": {
+      "stationOpen": "elec",
+      "panelOpen": true,
+      "title": "电磁学实验区",
+      "panels": [
+        {
+          "id": "fpPanel",
+          "parent": "f3dOverlay",
+          "open": true
+        }
+      ]
+    },
+    "panelVisible": {
+      "panel": [
+        836,
+        112,
+        430,
+        634
+      ],
+      "notes": [
+        0,
+        0,
+        0
+      ],
+      "overlap": false
+    },
+    "benchVisible": {
+      "inOverlay": true,
+      "open": true,
+      "rect": [
+        14,
+        58,
+        808,
+        688
+      ],
+      "benchOpen": true,
+      "kind": "mech",
+      "nonBlank": 826
+    },
+    "closeReopen": {
+      "closed": {
+        "open": false,
+        "overlay": false
+      },
+      "reopened": true,
+      "subject": "chem",
+      "framesAdvancing": true,
+      "pass": true
+    },
+    "NV": {
+      "target": "bench",
+      "before": {
+        "notes": false,
+        "annot": false
+      },
+      "notes": true,
+      "annot": true,
+      "pass": true
+    },
+    "legacyDom": {
+      "panelInHost": true,
+      "leftovers": 0
+    },
+    "legacyOpen2": {
+      "open": true,
+      "station": true
+    },
+    "legacyIntact": {
+      "legacyOpen": true,
+      "panelClass": true,
+      "panel": [
+        836,
+        58,
+        430,
+        688
+      ],
+      "title": "中央实验台"
+    }
+  },
+  "picks": {
+    "total": 19,
+    "pass": 19,
+    "fail": []
+  },
+  "perf": {
+    "raf": {
+      "frames": 90,
+      "avgMs": 17.92,
+      "p50Ms": 16.7,
+      "p95Ms": 33.3,
+      "fps": 55.8
+    },
+    "renderPer30": 30,
+    "kernel": {
+      "fps": 53.5,
+      "frameMs": 18.68,
+      "renderMs": 10,
+      "faces": 1643,
+      "w": 1280,
+      "h": 760,
+      "scale": 1
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": {
+    "clicks": true,
+    "curriculum": true,
+    "legacyFirst": true,
+    "switches": true,
+    "keys": true,
+    "picks19": true,
+    "panel": true,
+    "bench": true,
+    "closeReopen": true,
+    "NV": true,
+    "legacyIntact": true,
+    "singleLoop": true,
+    "errors": true
+  }
+}

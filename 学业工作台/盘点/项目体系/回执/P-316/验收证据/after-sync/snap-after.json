@@ -1,0 +1,96 @@
+{
+  "prefix": "after",
+  "time": "2026-12-30T13:48:33.891Z",
+  "shots": [],
+  "states": {
+    "loaded": true,
+    "chem": {
+      "subject": "chem",
+      "open": true,
+      "faces": 1569,
+      "fps": 117.4,
+      "renderMs": 6,
+      "labelStats": {
+        "total": 7,
+        "drawn": 7,
+        "overlaps": 0,
+        "safeHits": 0,
+        "droppedOverlap": 0,
+        "droppedSafe": 0,
+        "shifted": 0
+      },
+      "stations": 6
+    },
+    "bio": {
+      "subject": "bio",
+      "open": true,
+      "faces": 1372,
+      "fps": 105.7,
+      "renderMs": 6.1,
+      "labelStats": {
+        "total": 10,
+        "drawn": 9,
+        "overlaps": 1,
+        "safeHits": 0,
+        "droppedOverlap": 1,
+        "droppedSafe": 0,
+        "shifted": 1
+      },
+      "stations": 6
+    },
+    "phyElec": {
+      "subject": "phy",
+      "open": true,
+      "faces": 333,
+      "fps": 189.9,
+      "renderMs": 2.2,
+      "labelStats": {
+        "total": 1,
+        "drawn": 1,
+        "overlaps": 0,
+        "safeHits": 0,
+        "droppedOverlap": 0,
+        "droppedSafe": 0,
+        "shifted": 0
+      },
+      "stations": 7
+    }
+  },
+  "notes": {
+    "open": false,
+    "title": "岛式中央实验台（通用化学操作）",
+    "covers": 15,
+    "currBtn": true,
+    "version": "1.2.0",
+    "curriculum": {
+      "total": 83,
+      "required": 79,
+      "bySubject": {
+        "chem": {
+          "label": "化学",
+          "total": 18,
+          "required": 18,
+          "coreExpected": 18,
+          "ok": true
+        },
+        "bio": {
+          "label": "生物",
+          "total": 40,
+          "required": 40,
+          "coreExpected": 40,
+          "ok": true
+        },
+        "phy": {
+          "label": "物理",
+          "total": 25,
+          "required": 21,
+          "coreExpected": 21,
+          "ok": true
+        }
+      },
+      "common": 15
+    }
+  },
+  "errors": [],
+  "errorCount": 0
+}

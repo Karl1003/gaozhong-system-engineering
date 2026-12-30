@@ -1,0 +1,221 @@
+{
+  "mode": "asis",
+  "page": "学业工作台/应用/zones/lab/全真实验室.html",
+  "overridden": [],
+  "checks": {
+    "legacyLoaded": true,
+    "fp3dLoaded": true,
+    "button": true,
+    "versions": {
+      "fp": "1.0.0",
+      "core": "1.0.0",
+      "world": "1.0.0",
+      "physics": "1.0.0",
+      "notes": "1.0.0",
+      "curriculum": null
+    },
+    "curriculum": null,
+    "hostPanelAtLoad": {
+      "inHost": true,
+      "renamed": 0
+    }
+  },
+  "steps": {
+    "legacyOpen": true,
+    "legacyBefore3dOpen": {
+      "station": true
+    },
+    "legacyBefore3dPanel": {
+      "inHost": true,
+      "open": true,
+      "panel": [
+        836,
+        58,
+        430,
+        688
+      ],
+      "title": "中央实验台",
+      "panels": [
+        {
+          "id": "fpPanel",
+          "parent": "fpOverlay",
+          "open": true
+        },
+        {
+          "id": "fpPanel",
+          "parent": "f3dOverlay",
+          "open": false
+        }
+      ]
+    },
+    "after3dClick": {
+      "open": true,
+      "subject": "chem",
+      "stations": 6,
+      "legacyOpen": false,
+      "renderer": "canvas2d-software"
+    },
+    "switchBio": {
+      "subject": "bio",
+      "stations": 6
+    },
+    "switchPhy": {
+      "subject": "phy",
+      "stations": 7
+    },
+    "switchChem": {
+      "subject": "chem",
+      "stations": 6
+    },
+    "errorsAfterSwitches": 0,
+    "W_move": {
+      "from": [
+        7.5,
+        8.95
+      ],
+      "to": [
+        7.5,
+        5.889
+      ],
+      "moved": 3.061,
+      "pass": true
+    },
+    "keysSubject": {
+      "after2": "bio",
+      "after3": "phy",
+      "after1": "chem",
+      "pass": true
+    },
+    "H_help": {
+      "openAfterH": true,
+      "pass": true
+    },
+    "openStation": {
+      "stationOpen": "elec",
+      "panelOpen": false,
+      "title": "中央实验台",
+      "panels": [
+        {
+          "id": "fpPanel",
+          "parent": "fpOverlay",
+          "open": false
+        },
+        {
+          "id": "fpPanel",
+          "parent": "f3dOverlay",
+          "open": true
+        }
+      ]
+    },
+    "panelVisible": {
+      "panel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "notes": [
+        0,
+        0,
+        0
+      ],
+      "overlap": false
+    },
+    "benchVisible": {
+      "inOverlay": false,
+      "open": true,
+      "rect": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "benchOpen": true,
+      "kind": "mech",
+      "nonBlank": 123
+    },
+    "closeReopen": {
+      "closed": {
+        "open": false,
+        "overlay": false
+      },
+      "reopened": true,
+      "subject": "chem",
+      "framesAdvancing": true,
+      "pass": true
+    },
+    "NV": {
+      "target": "bench",
+      "before": {
+        "notes": false,
+        "annot": false
+      },
+      "notes": true,
+      "annot": true,
+      "pass": true
+    },
+    "legacyDom": {
+      "panelInHost": true,
+      "leftovers": 0
+    },
+    "legacyOpen2": {
+      "open": true,
+      "station": true
+    },
+    "legacyIntact": {
+      "legacyOpen": true,
+      "panelClass": true,
+      "panel": [
+        836,
+        58,
+        430,
+        688
+      ],
+      "title": "中央实验台"
+    }
+  },
+  "picks": {
+    "total": 19,
+    "pass": 19,
+    "fail": []
+  },
+  "perf": {
+    "raf": {
+      "frames": 90,
+      "avgMs": 16.67,
+      "p50Ms": 16.7,
+      "p95Ms": 16.7,
+      "fps": 60
+    },
+    "renderPer30": 30,
+    "kernel": {
+      "fps": 168.3,
+      "frameMs": 5.94,
+      "renderMs": 3.2,
+      "faces": 930,
+      "w": 1280,
+      "h": 760,
+      "scale": 1
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": {
+    "clicks": true,
+    "curriculum": false,
+    "legacyFirst": true,
+    "switches": true,
+    "keys": true,
+    "picks19": true,
+    "panel": false,
+    "bench": false,
+    "closeReopen": true,
+    "NV": true,
+    "legacyIntact": true,
+    "singleLoop": true,
+    "errors": true
+  }
+}

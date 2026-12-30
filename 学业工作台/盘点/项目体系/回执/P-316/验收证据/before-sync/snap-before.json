@@ -1,0 +1,45 @@
+{
+  "prefix": "before",
+  "time": "2026-12-30T13:47:07.041Z",
+  "shots": [],
+  "states": {
+    "loaded": true,
+    "chem": {
+      "subject": "chem",
+      "open": true,
+      "faces": 961,
+      "fps": 192.9,
+      "renderMs": 4,
+      "labelStats": null,
+      "stations": 6
+    },
+    "bio": {
+      "subject": "bio",
+      "open": true,
+      "faces": 948,
+      "fps": 58.7,
+      "renderMs": 4.8,
+      "labelStats": null,
+      "stations": 6
+    },
+    "phyElec": {
+      "subject": "phy",
+      "open": true,
+      "faces": 256,
+      "fps": 74.5,
+      "renderMs": 1.6,
+      "labelStats": null,
+      "stations": 7
+    }
+  },
+  "notes": {
+    "open": false,
+    "title": "中央实验台 · 中央实验台",
+    "covers": 0,
+    "currBtn": false,
+    "version": "1.0.0",
+    "curriculum": null
+  },
+  "errors": [],
+  "errorCount": 0
+}

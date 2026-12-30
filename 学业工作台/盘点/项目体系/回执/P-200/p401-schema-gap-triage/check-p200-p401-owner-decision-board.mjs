@@ -1,0 +1,52 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../../../../..');
+const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
+const B = path.join(here, '20261231-P401题关系补齐-owner总决策板.json');
+const M = path.join(here, '20261231-P401题关系补齐-owner总决策板.md');
+const L = path.join(root, 'content/learning/types.json');
+const Q = path.join(root, 'content/learning/question-map.json');
+let pass = 0, fail = 0;
+const ok = (name, cond, extra = '') => { if (cond) { pass++; console.log(`PASS ${name}${extra ? ' :: ' + extra : ''}`); } else { fail++; console.log(`FAIL ${name}${extra ? ' :: ' + extra : ''}`); } };
+
+const bb = fs.readFileSync(B), mb = fs.readFileSync(M), lb = fs.readFileSync(L), qb = fs.readFileSync(Q);
+const b = JSON.parse(bb), live = JSON.parse(lb), qmap = JSON.parse(qb);
+const pkgs = b.workPackages || [];
+const p1 = pkgs.find((p) => p.packageId === 'WP1-DIRECT-5');
+const p2 = pkgs.find((p) => p.packageId === 'WP2-EXPAND-42');
+const p3 = pkgs.find((p) => p.packageId === 'WP3-YWYY-12');
+const p4 = pkgs.find((p) => p.packageId === 'WP4-PARTIAL-5');
+const allIds = pkgs.flatMap((p) => p.questionIds || []);
+
+ok('01 schema/advisory/flags', b.schema === 'shouzhong/p200/p401-owner-decision-board/v0.1' && b.advisory === true && b.writesP401 === false && b.needsOwnerReview === true && b.ownerDecision === '');
+ok('02 five sources hashes match', Array.isArray(b.sources) && b.sources.length === 5 && b.sources.every((s) => fs.existsSync(path.join(here, s.file)) && sha256(fs.readFileSync(path.join(here, s.file))) === s.sha256));
+ok('03 crosschecks 160 partition clean', b.crossChecks.worklistTotal === 160 && b.crossChecks.assignedTotal === 160 && b.crossChecks.uniqueAssigned === 160 && b.crossChecks.duplicateIds.length === 0 && b.crossChecks.missingIds.length === 0 && b.crossChecks.extraIds.length === 0 && b.crossChecks.packageQuestionTotal === 160 && allIds.length === 160 && new Set(allIds).size === 160);
+ok('04 packages counts 5/61/89/5', pkgs.length === 4 && p1.questionCount === 5 && p2.questionCount === 61 && p3.questionCount === 89 && p4.questionCount === 5 && p1.questionIds.length === 5 && p2.questionIds.length === 61 && p3.questionIds.length === 89 && p4.questionIds.length === 5);
+const triage = JSON.parse(fs.readFileSync(path.join(here, '20261231-P200-P401题关系缺口分诊.json'), 'utf8'));
+const triageIds = new Set(triage.rows.map((r) => r.questionId));
+ok('05 package IDs subset of triage 160', allIds.every((id) => triageIds.has(id)) && triageIds.size === 160);
+ok('06 all ownerDecision empty', b.ownerDecision === '' && pkgs.every((p) => p.ownerDecision === '' && p.advisory === true && p.writesP401 === false) && p3.mapPrerequisite.ownerDecision === '' && p4.rows.every((r) => r.ownerDecision === ''));
+const liveSec = live.sections || {};
+const anchorOk = p1.suggestedIds.every((r) => liveSec[r.secId] && (liveSec[r.secId].types || []).some((t) => t.id === r.typeId) && r.candidateLevel === '');
+const direct = JSON.parse(fs.readFileSync(path.join(here, '20261231-P401五题优先补关系建议.json'), 'utf8'));
+ok('07 WP1 5 anchors live + match source', p1.suggestedIds.length === 5 && anchorOk && p1.suggestedIds.every((r, i) => r.questionId === direct.rows[i].questionId && r.secId === direct.rows[i].candidateSecId && r.typeId === direct.rows[i].candidateTypeId));
+const expand = JSON.parse(fs.readFileSync(path.join(here, '20261231-P401扩节schema草案.json'), 'utf8'));
+const bktIds = p2.buckets.map((x) => x.bucketId);
+ok('08 WP2 42 buckets match expansion draft', p2.buckets.length === 42 && p2.draftSectionCount === 42 && p2.draftTypeCount === 42 && new Set(bktIds).size === 42 && JSON.stringify(bktIds) === JSON.stringify(expand.draftSections.map((x) => x.bucketId)) && p2.buckets.every((x, i) => x.draftSecId === expand.draftSections[i].draftSecId && x.questionCount === expand.draftSections[i].questionCount));
+const ywyy = JSON.parse(fs.readFileSync(path.join(here, '20261231-P401语文英语整科建节设计草案.json'), 'utf8'));
+ok('09 WP3 12/33/89 + map prereq measured', p3.draftSectionCount === 12 && p3.draftTypeCount === 33 && p3.questionCount === 89 && p3.mapPrerequisite.liveMapSectionsFound === 0 && p3.mapPrerequisite.requiresMapSections === 12 && p3.mapPrerequisite.options.length === 2 && p3.mapPrerequisite.ownerDecision === '' && ywyy.summary.totalSections === 12 && ywyy.summary.totalTypes === 33);
+const partial = JSON.parse(fs.readFileSync(path.join(here, '20261231-P401五题部分可用-归属决策单.json'), 'utf8'));
+ok('10 WP4 5 q/13 options match decision sheet', p4.rows.length === 5 && p4.optionCount === 13 && p4.rows.every((r, i) => r.questionId === partial.rows[i].questionId && r.recommendedOptionId === partial.rows[i].recommendedOptionId && r.optionCount === partial.rows[i].options.length && r.ownerDecision === ''));
+ok('11 projection 158/163 + 112/248', b.projection.baseQuestionTotal === 163 && b.projection.baseActive === 3 && b.projection.directPotentialQuestions === 155 && b.projection.directPotentialActiveAfterAll === 158 && b.projection.directPotentialRatio === '158/163 (96.93%)' && b.projection.partialPending === 5 && b.projection.remainingPendingRatio === '5/163 (3.07%)' && b.projection.allDraftSections === 54 && b.projection.allDraftTypes === 75 && b.projection.afterAllSections === 112 && b.projection.afterAllTypes === 248);
+ok('12 owner action order 6 steps covers map/WP1-4/rebuild', b.ownerActionOrder.length === 6 && b.ownerActionOrder.every((s, i) => s.step === i + 1 && s.task && s.owner && s.decisionField) && JSON.stringify(b.ownerActionOrder.map((s) => s.step)) === JSON.stringify([1, 2, 3, 4, 5, 6]));
+const md = mb.toString('utf8');
+ok('13 MD covers 4 packages + all 160 IDs + placeholders', pkgs.every((p) => md.includes(p.packageId)) && allIds.every((id) => md.includes(id)) && md.includes('前置 ownerDecision') && md.includes('ownerDecision') && md.includes('158/163 (96.93%)'));
+ok('14 live P-401 types/question-map unchanged', sha256(lb) === 'f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe' && sha256(qb) === 'ee3decb7a09c19968d52a92967acfefacce3ad53ebea13f511bd5c6e1c31153e', `types=${sha256(lb).slice(0, 12)} qmap=${sha256(qb).slice(0, 12)}`);
+ok('15 board outputs exist nonempty', bb.length > 1000 && mb.length > 500 && b.crossChecks.missingIds.length === 0);
+
+console.log(`CHECK ${fail === 0 ? 'PASS' : 'FAIL'} ${pass}/${pass + fail}`);
+process.exit(fail === 0 ? 0 : 1);

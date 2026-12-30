@@ -1,0 +1,354 @@
+# P-200 2026-12-31 跨专题互通冲刺（P-401 语文英语建节与 map 提案）实跑输出
+
+## design-p200-p401-ywyy-schema.mjs
+WROTE 20261231-P401语文英语整科建节设计草案.json (53957 bytes) / 20261231-P401语文英语整科建节设计草案.md (11486 bytes)
+SNAPSHOT sections=12 types=33 questions=89/89 YW=7/22/22 YY=5/11/67
+exit=0
+
+## check-p200-p401-ywyy-schema-design.mjs
+PASS 01 schema/advisory/flags
+PASS 02 subject counts YW 7/22/22 YY 5/11/67 :: YW 7/22/22 YY 5/11/67
+PASS 03 totals 12 sections / 33 types / 89 questions
+PASS 04 exact 89-question coverage no dup/no missing
+PASS 05 triage scope all NEEDS_NEW_SUBJECT_SCHEMA
+PASS 06 draft sec IDs unique and prefixed
+PASS 07 draft type IDs unique and prefixed by section
+PASS 08 no live ID collision
+PASS 09 each type has name/rule/keywords
+PASS 10 expected per-type counts + YW 1题1型
+PASS 11 ownerDecision empty + advisory per section
+PASS 12 MD covers all sec IDs and question IDs + boundary
+PASS 13 source hashes match live/frozen :: types=f37fa37dfe9f map=57a77d89c903
+PASS 14 source triage sha pinned
+PASS 15 map prerequisite measured: 0/12 exam sections in live map :: map sections YW=43 YY=41 hasDraft=0
+CHECK PASS 15/15
+exit=0
+
+## simulate-p200-p401-ywyy-map-option-a.mjs
+OPTION_A_SIM baseline.ok=false baseline.errors=12 baseline.draftSectionsOk=0/12 baseline.draftTypesOk=0/33
+OPTION_A_SIM optionA.ok=true optionA.errors=0 optionA.sections=70/70 optionA.types=206/206 draftSec=12/12 draftTypes=33/33
+OPTION_A_SIM keywordSelfCoverage types=33/33 questions=89/89 misses=0
+CONCLUSION OPTION_A_STRUCTURALLY_VALID_BASELINE_BLOCKED_BY_MAP
+exit=0
+
+## check-p200-p401-ywyy-option-a-simulation.mjs
+PASS 01 schema/advisory/flags/boundary
+PASS 02 source hashes match
+PASS 03 baseline blocked: 12 map-missing errors
+PASS 04 baseline error IDs exactly 12 draft sections
+PASS 05 option A structurally valid 70/70 sections 206/206 types
+PASS 06 keyword self-coverage 33/33 types 89/89 questions
+PASS 07 conclusion
+PASS 08 live sources pinned unchanged :: map=57a77d89c903b7fb
+PASS 09 simulation JSON nonempty and option A map chapters include EXAM-YW/EXAM-YY
+PASS 10 no P-401 writes indicated
+CHECK PASS 10/10
+exit=0
+
+## build-p200-p401-owner-decision-board.mjs
+WROTE 20261231-P401题关系补齐-owner总决策板.json (28095 bytes) / 20261231-P401题关系补齐-owner总决策板.md (12699 bytes)
+BOARD packages=4 assigned=160 unique=160 dup=0 missing=0 extra=0 projection=158/163 (96.93%)
+exit=0
+
+## check-p200-p401-owner-decision-board.mjs
+PASS 01 schema/advisory/flags
+PASS 02 five sources hashes match
+PASS 03 crosschecks 160 partition clean
+PASS 04 packages counts 5/61/89/5
+PASS 05 package IDs subset of triage 160
+PASS 06 all ownerDecision empty
+PASS 07 WP1 5 anchors live + match source
+PASS 08 WP2 42 buckets match expansion draft
+PASS 09 WP3 12/33/89 + map prereq measured
+PASS 10 WP4 5 q/13 options match decision sheet
+PASS 11 projection 158/163 + 112/248
+PASS 12 owner action order 6 steps covers map/WP1-4/rebuild
+PASS 13 MD covers 4 packages + all 160 IDs + placeholders
+PASS 14 live P-401 types/question-map unchanged :: types=f37fa37dfe9f qmap=ee3decb7a09c
+PASS 15 board outputs exist nonempty
+CHECK PASS 15/15
+exit=0
+
+## propose-p200-p301-map-exam-sections.mjs
+{"chapters":2,"sections":12,"types":33,"questions":89,"nodes":45,"nodeRefsTotal":66,"nodeRefsResolved":66,"nodeRefsUnresolved":0}
+12 0
+exit=0
+
+## check-p200-p301-map-exam-sections-proposal.mjs
+PASS 提案头：advisory=true / writesMap=false / writesP401=false / needsOwnerReview=true
+PASS 源哈希：上游设计草案与本次运行一致
+PASS live map 未改（57a7…4bd）且与提案记录一致
+PASS 2 章：YW-EXAM / YY-EXAM，均挂在对应学科
+PASS 12 节 / 33 题型 / 89 题 / 45 nodes，与设计草案一致
+PASS 12 节 ID 全部形如 <学科>-EX-* 且与草案 12 节一一对应
+PASS 命名映射：直接去 DRAFT- 冲突 12/12、建议 ID 冲突 0
+PASS 33 个建议题型 ID 为 <节 ID>-T<型>，与草案题型数量一致
+PASS 每节 nodes 为题型 nodeIds 保序去重并集，字段结构齐备
+PASS 节点引用：66/66 解析、未解析 0
+PASS 内存克隆：2 章 170 节（教材 158 + exam 12）、0 重复、12 节全在、原教材节全保留
+PASS live map 未被写入提案内容：现有 158 节仍在且无 *-EX-* 节
+PASS MD 已生成且含关键口径（12 节 / 45 nodes / 12/12 冲突 / 66/66）
+PASS owner 分工声明：proposer P-200 / mapOwner P-301 / schemaOwner P-401 / coordinate P-206
+RESULT PASS 14/14
+exit=0
+
+## console build
+WROTE 20261230-P200专题互通能力查询台.json (105697 bytes) / 20261230-P200专题互通能力查询台.md (47168 bytes)
+SNAPSHOT topics=8 buses=6 routes=13 keys=10 gaps=71 missingStates=0
+exit=0
+
+## console check
+PASS schema v1.0 + generatedAt ISO
+PASS 边界声明：只读汇总、不写 201-210、P-209 独立只读
+PASS 汇总：8 专题/6 总线/13 路由/端到端 0/13/六科 0/6/10 共用键/71 缺口
+PASS 状态缺失 0 + 状态回执缺失 0
+PASS 8 个专题卡：P-201..P-210 中 8 个（无 P-202/P-207），P-209 标外部
+PASS 每专题有状态/提供/消费/缺口/入出路由
+PASS P-209 卡：live state 快照 + v12 化学 19 题整卷 + Q6 open + 历史 v7/v9/v10/v11 + v12 52 断言/15 检查/19 题 + v8适配器 14/14 + 149 draft/0 verified（含 v13 语文 22 + v14 英语 67） + 设计稿 required-fix 8 条
+PASS P-209 P-401 题关系覆盖字段：方法卡 3/149 + 全量 163 的 3/163 + unmapped 57/71 + absent 89 + pending 146/160 + liveProjected3 + exam41 + 物理剩余14/缺WL-07
+PASS P-401 题关系缺口分诊字段：160 = 5 直接 + 5 部分 + 61 需扩节/题型 + 89 需整科建节；58 节/173 题型；5 候选与 5 部分候选题号精确；源哈希 live 一致
+PASS P-401 后续包字段：五题建议包 5 题 + 扩节草案 42 节/合并 100/215/潜在 66/160/整科 89/160/部分 5 + 源哈希 live 一致
+PASS P-401 五题部分可用决策单字段：5 题/13 选项/按科 HX2 SW1 SX1 WL1/推荐 HX-03 A、HX-07 A、SW-10 A、SX-03 A、WL-12 B/ownerDecision 留空/源哈希 live 一致
+PASS P-401 语文英语整科建节 + owner 总决策板：12 节/33 题型/89 题、4 包/160 题、投影 158/163 (96.93%)、112/248、ownerDecision 全空、MD/CLI 一致
+PASS P-401 语文英语选项 A 结构模拟：baseline 12 错、optionA 70/70 节 206/206 题型 0 错、关键词 33/33 题型 89/89 题、MD/CLI 一致
+PASS P-301 map exam 域 12 节增补提案：2 章/12 节/45 nodes/33 题型/89 题、去 DRAFT- 冲突 12/12→*-EX-* 0、只读待 P-301/P-401、MD/CLI 一致
+PASS P-209 回执事实：历史 v7 五步/其余 140 题；历史 v9 化学方法卡；历史 v10 生物方法卡；历史 v11 与最新 v12 化学整卷 52 断言/MathJax/方法卡嵌入/主观自评不自动判分/未做 P-200 投影；v8 适配器 14/14/fixture-only；补丁仍只有设计稿
+PASS 共用键 10 个：subject/unitId/questionId/examId/cardId/taskId/source/evidenceMode/methodologyStatus/reviewStatus
+PASS questionId 键含 P-401 关系约束与 E_QUESTION_RELATION
+PASS source 键：P-204 relearn / P-201 dueQueue / p209-v8-exam localOnly 禁止写枚举
+PASS evidenceMode 键：只接 auto、self 抛 E_SELF_FALSE
+PASS 6 条总线 + B6 关联 R12；13 路由
+PASS 六科 6 条全 NOT_READY
+PASS 缺口包含 patch-review 8 条 required-fix、v9 缺口、v10 缺口（历史）、v11 历史与 v12 整卷适配缺口
+PASS MD 含关键口径「专题能力卡」
+PASS MD 含关键口径「跨专题共用键与口径表」
+PASS MD 含关键口径「六条能力总线」
+PASS MD 含关键口径「专题互通路由」
+PASS MD 含关键口径「六科首学互通矩阵」
+PASS MD 含关键口径「P-209 独立应试专项查询卡」
+PASS MD 含关键口径「P-401 题关系覆盖单」
+PASS MD 含关键口径「P-401 题关系缺口分诊」
+PASS MD 含关键口径「五题优先补关系建议包」
+PASS MD 含关键口径「扩节 schema 草案」
+PASS MD 含关键口径「五题部分可用归属决策单」
+PASS MD 含关键口径「缺口清单」
+PASS MD 含关键口径「lookup-p200-topic-interconnect.mjs」
+PASS MD 含关键口径「不是各专题正式状态/验收」
+PASS CLI --stats exit 0 + 关键计数 + P-209 设计稿 required-fix=8 + v7 五步 29 断言 + v9 30 断言/14 检查 + v10 34 断言/17 检查 + v11 51 断言/15 检查 + v12 52 断言/15 检查 + v8 适配器 14/14
+PASS CLI --topic P-209 exit 0 + live 状态快照 + 历史 v7/v9/v10/v11 + 最新 v12 52/52 断言/8 步/6 截图/15 检查/19 题/42-45 + v13/v14 方法卡 + v8 适配器 + 设计稿 + v8 36 断言/149 draft
+PASS CLI P-401 覆盖线：--stats 与 --topic 均显示 3/149、57/89、实跑 3 条与全量 163 的 3/163、71、160、WL-07
+PASS P-401 全量覆盖源文件存在且 console 记录其 sha 与覆盖单一致
+PASS CLI --route R12 exit 0 + handoff-index-ready + 25 文件
+PASS CLI --key questionId exit 0 + P-401 关系 + GK2026-SX-19
+PASS CLI --bus B6 exit 0 + 应试专项承接总线 + R12
+PASS CLI --gaps P-209 exit 0 + patch-review 缺口
+PASS CLI --search 回炉 exit 0 + 命中 topic/route
+PASS CLI --help exit 0 + 用法
+PASS Skill 草案存在且含 name/description/只读约束
+PASS CLI 未找到专题 exit 1
+PASS P-209 新增 v13/v14 对象：判定/卡数/工具选项/构建检查/断言/截图/键/边界/源哈希精确
+PASS P-209 回执事实 v13/v14 + 方法卡 149 张 + 缺口 71 含 v13/v14 方法卡桥 + 剩余仅物理 14
+PASS CLI --stats/--topic 覆盖 v13/v14 方法卡与总桥 149 卡/71 缺口
+RESULT PASS 51/51
+exit=0
+
+## p501 alignment build
+WROTE 20261230-P200-P501接口总表对齐.json (21377 bytes) / 20261230-P200-P501接口总表对齐.md (11459 bytes)
+SNAPSHOT icds=14 routes=13 covered=3 partial=5 missing=5 proposals=4 amendments=4
+exit=0
+
+## p501 alignment check
+PASS schema v0.1 + generatedAt ISO
+PASS 边界：只读对照、不改 P-501/专题、提案只是提案
+PASS 源哈希 live 一致（P-501 / 矩阵 / 查询台 v0.3）
+PASS P-501 v0.3 解析 14 条 ICD，编号 ICD-01..ICD-14
+PASS ICD-01/02/03/04 当前消费方均未列 P-210；ICD-01/02/04 明列 P-209
+PASS 13 条路由全来自矩阵，编号 R01..R13
+PASS 覆盖计数 3 covered / 5 partial / 5 missing，端到端 Ready 0/13
+PASS covered 路由 = R01/R03/R05，partial = R02/R04/R06/R10/R11，missing = R07/R08/R09/R12/R13
+PASS covered 路由有 primaryIcds；partial 有 amendment 或 proposedIcd；missing 有 proposedIcd
+PASS 4 条提案 ICD-P1..P4 覆盖关系：P1=R08/R13、P2=R02/R09、P3=R07、P4=R12
+PASS 4 条修订建议：ICD-01/02/03/04 各含 P-210 或 P-300/P-401
+PASS 关键口径：P-203 只接 auto/self 不计掌握/P-401 关系；P-204 due=today；题卡全 proposed；P-200 不验收 P-209
+PASS 偏差提醒含 ICD-04 P-206 live 59/60、ICD-06 未覆盖 v7/v8、ICD-07 外部 P-316-E09
+PASS JSON 提案状态全部 proposed、不改 P-501 总表
+PASS MD 含关键口径「路由 → ICD 对齐表」
+PASS MD 含关键口径「新 ICD 提案」
+PASS MD 含关键口径「既有 ICD 修订建议」
+PASS MD 含关键口径「登记口径与偏差提醒」
+PASS MD 含关键口径「P-501 ICD v0.3 现有 14 条」
+PASS MD 含关键口径「端到端 Ready 仍」
+PASS MD 含关键口径「不是 P-501 正式 ICD」
+PASS MD 含关键口径「也不是任何专题的状态/验收」
+PASS MD 路由行 13 条 + 提案 4 节 + ICD 摘录 14 行
+PASS 矩阵原文件未改：13 路由/8 专题/0 Ready
+PASS 未写 P-501 目录：对齐产物只在 P-200/p501-icd-alignment
+RESULT PASS 25/25
+exit=0
+
+## health run
+HEALTH OWNED_GREEN_WITH_EXTERNAL_BLOCKERS owned=25/25 pending=1 externalBlocked=2 externalFixed=0
+OK p209-collab PASS exit=0
+OK p209-patch-review PASS exit=0
+OK p209-v2split-precheck-selftest PASS exit=0
+OK topic-interop-console PASS exit=0
+OK p501-icd-alignment PASS exit=0
+OK p209-v7-review-bridge PASS exit=0
+OK p209-v7-review-projector-selftest PASS exit=0
+OK p209-v9-review-probe PASS exit=0
+OK p209-v10-review-probe PASS exit=0
+OK p209-v11-exam-probe PASS exit=0
+OK p209-v11-safe-projector PASS exit=0
+OK p209-v12-exam-probe PASS exit=0
+OK p209-method-cards-matrix PASS exit=0
+OK p209-p401-relation-coverage PASS exit=0
+OK p401-schema-gap-triage PASS exit=0
+OK p401-five-priority-proposal PASS exit=0
+OK p401-expansion-schema-draft PASS exit=0
+OK p401-partial-decision-sheet PASS exit=0
+OK p401-ywyy-schema-design PASS exit=0
+OK p401-ywyy-option-a-sim PASS exit=0
+OK p401-owner-decision-board PASS exit=0
+OK p301-map-exam-sections-proposal PASS exit=0
+OK p210-release-board PASS exit=0
+OK p209-adapter-selftest PASS exit=0
+OK p200-portfolio PASS exit=0
+OK p210-six-subject-acceptance EXPECTED_NOT_READY exit=2
+OK p206-exam-structured EXTERNAL_BLOCKED exit=1
+OK topic-interop-matrix EXTERNAL_BLOCKED exit=1
+exit=0
+
+## health check
+PASS schema v0.1 + generatedAt ISO
+PASS 边界：只读巡检、不改专题、外部阻塞忠实标注、六科 expected pending
+PASS 总评 OWNED_GREEN_WITH_EXTERNAL_BLOCKERS；owned 25/25、pending 1、externalBlocked 2、externalFixed 0、ownedFail 0
+PASS 28 项顺序/分组/实测/exit 全符合预期
+PASS 所有巡检脚本存在且 sha256 与运行记录 live 一致
+PASS owned 摘要行保留各自 PASS 计数：93/43/8+3/51/25/16/20/17/17/31/13/31/31/46/27/13/15/12/15/10/15/14/63/29/portfolio
+PASS 外部阻塞摘要行保留 P-206 59/60 与矩阵 94/96
+PASS MD 含关键口径「总评：**OWNED_GREEN_WITH_EXTERNAL_BLOCKERS**」
+PASS MD 含关键口径「owned 25/25 PASS」
+PASS MD 含关键口径「external-blocked 2」
+PASS MD 含关键口径「| p206-exam-structured | external-blocked | EXTERNAL_BLOCKED | EXTERNAL_BLOCKED | 1 |」
+PASS MD 含关键口径「| p209-p401-relation-coverage | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-schema-gap-triage | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-five-priority-proposal | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-expansion-schema-draft | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-partial-decision-sheet | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-ywyy-schema-design | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-ywyy-option-a-sim | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-owner-decision-board | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p301-map-exam-sections-proposal | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「run-p200-interop-health.mjs」
+PASS MD 结果表 28 行
+RESULT PASS 22/22
+exit=0
+
+## audit-p200-sprint-boundary-20261231-0745.mjs
+PASS P-401 types.json 未改（141159 B / f37f…0ffe）
+PASS P-401 question-map.json 未改（601821 B / ee3d…153e）
+PASS P-301 knowledge/map.json 未改（57a7…4bd）
+PASS 官方 160 题工作表未改（38832 B / 7037…224a）
+PASS 分诊 160 行/5+5+61+89，advisory=true/writesP401=false
+PASS 旧四包仍只读且 ownerDecision 留空
+PASS YW/YY 设计草案 12 节/33 题型/89 题、ownerDecision 全空、advisory/writesP401=false
+PASS 选项 A 模拟：baseline 12 错 → optionA 70/70 节 206/206 题型 0 错、关键词 33/33 题型 89/89 题
+PASS owner 总决策板：4 包 160/160 无缺无重、投影 158/163、ownerDecision 全空
+PASS P-301 map 12 节提案：2 章/12 节/45 nodes/33 题型/89 题、去 DRAFT- 冲突 12/12→*-EX-* 0、writesMap=false
+PASS 新增 8 个脚本与 README/Skill/下一站条存在
+PASS live types/map 无 DRAFT-* 泄漏
+PASS 健康巡检 28 项 / owned 25/25 / checker 22 断言，新增 4 项 PASS
+PASS console 51/51 字段已落盘（ywyy/board/optionA/mapProposal + source hashes）
+PASS Skill v0.14 与下一站条已同步新产物、map 前置、v15 live 快照
+RESULT PASS 15/15
+exit=0
+
+## P-200 portfolio check
+check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则
+六科回执: P-211:回执/P-211/20261229-P211首棒-只读样板回执.md | P-212:回执/P-212/20261229-P212首棒-回执.md | P-213:回执/P-213/20261229-P213首棒-只读样板回执.md | P-214:回执/P-214/20261229-P214首棒-回执.md | P-215:回执/P-215/20261229-P215首棒-只读样板回执.md | P-216:回执/P-216/20261229-P216首棒-只读样板回执.md
+exit=0
+
+## relay-dispatch --check
+提示：项目总表 status 与 状态/*.json 不一致 36 个（总表 status 为立项初始状态，现行状态以状态文件为准；build-mindmap 已按状态文件取）：P-100、P-101、P-102、P-103、P-104、P-200、P-201、P-203 等
+项目体系校验 PASS：项目 50 个（元素 253 个）；对话槽位 47 个（常驻大窗 5 / 按需窗 4 / 临时小窗 38；W0 6 / W1 8 / W2 14 / W3 19）；错误 0。
+exit=0
+
+## lookup --stats
+P-200 专题互通能力查询台 · 2026-12-31T07:48:15+08:00
+专题 8 / 总线 6 / 路由 13 / 端到端 Ready 0/13 / 六科 READY 0/6
+共用键 10 / 缺口记录 71 / 缺失状态 0 / 回执缺失 0
+专题状态：
+  P-201 今日单一调度源 | 进行中 | updatedAt=2026-12-29 | routes out=R01,R10 in=R02,R03
+  P-203 客观题与学习证据 | 待命 | updatedAt=2026-12-30 | routes out=R08,R13 in=—
+  P-204 回炉与次日变化 | 待命 | updatedAt=2026-12-30 | routes out=R02,R09 in=R01,R03,R08
+  P-205 学习节数据互联与深链 | 待命 | updatedAt=2026-12-30 | routes out=R04,R05 in=—
+  P-206 考法结构化 | 已完成 | updatedAt=2026-12-30 | routes out=R06,R07 in=—
+  P-208 阶段包与学习运营 | 进行中 | updatedAt=2026-12-29 | routes out=R03,R11 in=—
+  P-210 六科学习运行 | 进行中 | updatedAt=2026-12-30 | routes out=— in=R04,R07,R09,R10,R11,R13
+  P-209 应试板块（独立应试专项） | 进行中 | updatedAt=2026-12-31T07:39:41+08:00 | routes out=— in=R06,R12
+P-209：open（仅剩 ④ 最小补丁包；v13/v14 方法卡与 v15 英语整卷回执未写补丁代码，正式 v2-split 接入仍 0 题）；v7 五步=true（p209/method-pack/v0.5，29 断言）；v8=P209_V8_FULLPAPER_PASS 36；v9 化学=P209_V9_CHEM_METHOD_RUNTIME_PASS 30 断言/14 检查；v10 生物=P209_V10_BIO_METHOD_RUNTIME_PASS 34 断言/17 检查；v11 生物整卷=P209_V11_BIO_EXAM_PASS 51 断言/15 检查（22 题，客观 34/36）；v12 化学整卷=P209_V12_CHEM_EXAM_PASS 52 断言/15 检查（19 题，客观 42/45）；v13 语文方法卡=P209_V13_YW_METHOD_RUNTIME_PASS 36 断言/18 检查（22 卡）；v14 英语方法卡=P209_V14_YY_METHOD_RUNTIME_PASS 41 断言/26 检查（67 卡）；v8 适配器=P209_V8_P200_ADAPTER_PASS 14/14；方法卡 draft=149/verified=0（数 19+化 19+生 22+语 22+英 67）；P-401 题关系覆盖=3/149（unmapped=57/absent=89/liveProjected=3）；全量 163 题覆盖=3/163（unmapped=71/absent=89/待补=160/物理剩余 14 缺 GK2026-WL-07）；P-401 题关系缺口分诊=5/160 可直接用现有题型、部分可用 5、需扩学科内节/题型 61、需整科建节 89（需 schema 工作 150/160 (93.75%)）；五题优先建议包=5 题（收集 5/5、严格预检 PROJECTED 4/MISSING 145/BLOCKED 0/NO_METHOD_CARD 14）；扩节 schema 草案=42 节（合并后 100/215，潜在直接 66/160 (41.25%)，整科 89/160 (55.63%)）；五题部分可用决策单=5 题/13 选项（推荐 GK2026-HX-03 A/GK2026-HX-07 A/GK2026-SW-10 A/GK2026-SX-03 A/GK2026-WL-12 B，ownerDecision 留空）；设计稿 required-fix=8
+P-401 整科建节与总决策板：语文英语草案 12 节/33 题型/89 题（YW 7/22/22、YY 5/11/67；map 命中 0/12，前置选项 A/B 待 owner）；owner 总决策板 4 包/160 题（WP1 5、WP2 61、WP3 89、WP4 5），全采纳投影 active 158/163（158/163 (96.93%)），节/题型 112/248；选项 A 结构模拟 baseline 12 错→70/70 节 206/206 题型 0 错，关键词自命中 89/89 题；P-301 map 增补提案 2 章/12 节/45 nodes/33 题型/89 题，去 DRAFT 冲突 12/12→*-EX-* 冲突 0，待 P-301/P-401
+exit=0
+
+## lookup --topic P-209
+== P-209 应试板块（独立应试专项） ==
+归属：外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收
+状态：进行中；state.updatedAt=2026-12-31T07:39:41+08:00；lastReceipt=回执/P-209/20261231-应试专项冲刺-英语67题整卷闭环.md（存在=true）
+角色：外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引
+提供：
+  - P-200 侧只读接口索引：4 owner / 25 canonical 文件 / 大小 / SHA-256
+  - P-209 独立专项施工与验收（不在本矩阵核验范围）
+消费：
+  - P-201 todayPlan
+  - P-204 回炉候选
+  - P-206 exam-structured
+  - P-208 stage-pack
+缺口：
+  - P-200 不做 P-209 验收、不写 P-209 文件
+  - P-209 实际消费/验收结果未由本窗核验
+入路由：R06、R12；出路由：无；关联键：subject、questionId、examId、source、evidenceMode、methodologyStatus、reviewStatus
+关键产物：回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json ; 状态/P-209.json
+P-209 最新回执：state.updatedAt=2026-12-31T07:39:41+08:00；lastReceipt=回执/P-209/20261231-应试专项冲刺-英语67题整卷闭环.md（2026-12-31 应试专项冲刺回执 · 英语 67 题整卷闭环（v15））
+P-209 v7 第五步（21:25 历史）：五步落地=true（p209/method-pack/v0.5，构建 12 项全 true=true，verify 29 断言/6 步/5 截图，reviewKey=p209-v7-review-v1）；v7 逐卡 review 字段未加（v10 生物为独立 review 对象 22/22，不能反推 v7）；其余 140 题未做=true
+P-209 v9 化学（21:42 历史）：P209_V9_CHEM_METHOD_RUNTIME_PASS 30 断言/6 步/6 截图，14 项构建检查全 true=true；19 卡/76 工具选项（p209/method-card/v0.2），draft=19/verified=0；reviewKey=p209-v9-chem-review-v1；mhchem=true；自动判分闭环=false、并入 v2-split=false
+P-209 v10 生物（21:52 历史）：P209_V10_BIO_METHOD_RUNTIME_PASS 34 断言/6 步/8 截图，17 项构建检查全 true=true；22 卡/88 工具选项（p209/method-card/v0.2），draft=22/verified=0；review 对象=22（status=draft 22）；键 progress=p209-v10-bio-progress-v1 / review=p209-v10-bio-review-v1 / metrics=p209-v10-bio-metrics-v1；首点/计时字段=firstToolMs/firstToolCorrect/firstToolName/attempts/wrongTools；自动判分闭环=false、并入 v2-split=false；未做：物理 14（答案待核且缺第 7 题）
+P-209 v11 生物整卷（22:05 历史）：P209_V11_BIO_EXAM_PASS 51/51 断言/8 步/6 截图，15 项构建检查全 true=true，页面异常 0/控制台错误 0；22 题（选择 18/主观 4）/满分 100（36+64）/限时 4500s；终态客观 34/36、错题 GK2026-SW-01、主观自评 GK2026-SW-19:partial / GK2026-SW-20:full / GK2026-SW-22:partial（第 21 题未评）；回炉 passed（due 2026-12-31，passedAt 2026-12-30，nextDue 2027-01-02）；方法卡嵌入 22/22（draft=22/verified=0）；存储键=p209-v11-bio-exam-state-v1；客观自动判分=true、主观自动判分=false、并入 v2-split=false；交卷后三问=prep/errors/next；整卷调用卡 v0.4 存在=true
+P-209 v11 P-200 适配探针：回执/P-200/p209-v11-exam-bridge/（PASS 31/31；18 条客观草约、4 条主观自评仅本地；空关系 18/18 E_QUESTION_RELATION；SW-01 单条 fixture 1/18；passed 回炉由适配器 E_REVIEW_STATUS 拒绝、提取器 held=1/可行动=0（双层守卫））
+P-209 v11 安全投影 CLI：回执/P-200/p209-v11-exam-bridge/project-v11-safe.mjs（checker PASS 13/13；live 无关系 verdict=BLOCKED_ON_P401_RELATIONS，objective 0/18、review held=1/actionable=0/projected=0；全 fixture 18/18 OBJECTIVE_PROJECTION_OK；pending 形状可投影 P-204 relearn + P-201 R2/dueQueue；只读演练，不写任何专题）
+P-209 v12 化学整卷（22:15 历史）：P209_V12_CHEM_EXAM_PASS 52/52 断言/8 步/6 截图，15 项构建检查全 true=true，页面异常 0/控制台错误 0；19 题（选择 15/主观 4）/满分 100（45+55）/限时 4500s；终态客观 42/45、错题 GK2026-HX-01、主观自评 GK2026-HX-16:partial / GK2026-HX-17:full / GK2026-HX-18:unrated / GK2026-HX-19:partial；回炉 passed（due 2026-12-31，passedAt 2026-12-30，nextDue 2027-01-02）；方法卡嵌入 19/19（draft=19/verified=0）；存储键=p209-v12-chem-exam-state-v1；客观自动判分=true、主观自动判分=false、并入 v2-split=false；交卷后三问=prep/errors/next；整卷调用卡 v0.5 存在=true
+P-209 v12 P-200 适配探针：回执/P-200/p209-v12-exam-bridge/（PASS 31/31；15 条客观草约、4 条主观自评仅本地；空关系 15/15 E_QUESTION_RELATION；HX-01 单条 fixture 1/15；passed 回炉由适配器 E_REVIEW_STATUS 拒绝、提取器 held=1/可行动=0（双层守卫））
+P-209 v13 语文方法卡（22:25 历史）：P209_V13_YW_METHOD_RUNTIME_PASS 36/36 断言/6 步/7 截图，18 项构建检查全 true=true，页面异常 0/控制台错误 0；22 卡/88 工具选项（pack p209/method-pack-yw/v0.1，卡 schema p209/method-pack-yw/v0.1），draft=22/verified=0；review 对象=22（status=draft 22）；键 progress=p209-v13-yw-progress-v1 / review=p209-v13-yw-review-v1 / metrics=p209-v13-yw-metrics-v1；自动判分闭环=false、并入 v2-split=false
+P-209 v14 英语方法卡（22:48 历史）：P209_V14_YY_METHOD_RUNTIME_PASS 41/41 断言/6 步/9 截图，26 项构建检查全 true=true，页面异常 0/控制台错误 0；67 卡/268 工具选项（pack p209/method-pack-yy/v0.1，卡 schema p209/method-cards-yy/v0.1），draft=67/verified=0；review 对象=67（status=draft 67）；听力 1—20 无音频、录音原文复盘=true；键 progress=p209-v14-yy-progress-v1 / review=p209-v14-yy-review-v1 / metrics=p209-v14-yy-metrics-v1；自动判分闭环=false、并入 v2-split=false
+P-209 方法卡投影总桥：回执/P-200/p209-method-cards-bridge/（checker PASS 31/31；v7/v9/v10/v13/v14 共 149 卡/596 工具选项/111 review 对象，全 draft=149、verified=0；真实缺 P-401 关系 5/5 E_QUESTION_RELATION；全 passed 5/5 EMPTY_QUEUE；fixture 单条形状 5/5 可投影但非正式关系；sourceRefs 只指题库/题源、P-206 方法卡引用 0；P-206 名称字面审计 1 精确同名+5 字面包含候选全 confirmed=false；不写任何专题）
+P-209 P-401 题关系覆盖单：回执/P-200/p209-p401-relation-coverage/（checker PASS 46/46；五版 149 卡：已映射 active 3/149（SX-06/SX-13/SX-19），unmapped 57，absent 89，待补 146；全量 163 题（含物理剩余 14，缺 GK2026-WL-07）：覆盖 3/163、unmapped 71、absent 89、待补 160；六科题库对账 163=163 true=true（19/19/22/22/67/14）；question-map.unmapped 75 条 = 163 题内 71 + 题外 4（GK2025-SW-19/GK2025-SW-20/GK2025-SW-21/GK2025-SW-22）；补关系工作表 160 行（回执/P-200/p209-p401-relation-coverage/20261230-P401补关系工作表-160题.csv；收集器 selftest 5/5）；3 条现有 P-401 active 关系实跑 v7 投影器 3 条 P-204+P-201 非 fixture，负对照 M-SX-01 E_QUESTION_RELATION；预检器 v0.2（selftest 17/17，--scope all 校验 163 题含物理 WL，--strict-p401-types 校验 secId/typeId 存在于 types.json 且 subject 匹配）；v11/v12 共 41 题题号完全落在 v10/v9 方法卡，P-401 映射 0/41；只读，不写 P-401/P-209/content/应用）
+P-209 P-401 题关系缺口分诊：回执/P-200/p401-schema-gap-triage/（checker PASS 27/27；160 题逐题对照 P-401 现有 58 节/173 题型：可直接用现有题型 5/160（5/160 (3.13%)；GK2026-HX-02→HX-1-1/HX-1-1-T1、GK2026-HX-05→HX-4-2/HX-4-2-T2、GK2026-SW-04→SW-5-4/SW-5-4-T1、GK2026-SW-07→SW-5-1/SW-5-1-T2、GK2026-WL-05→WL-3-5/WL-3-5-T1），部分可用 5（GK2026-HX-03、GK2026-HX-07、GK2026-SW-10、GK2026-SX-03、GK2026-WL-12），需扩学科内节/题型 61，需整科建节 89（YW 22/YY 67）；150/160 (93.75%) 题在现有词表下无法落关系；CSV=回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.csv；只读建议，advisory=true、writesP401=false、needsOwnerReview=true，ownerDecision 留空由 P-401 owner 回填）
+P-209 P-401 五题优先建议包与扩节 schema 草案：回执/P-200/p401-schema-gap-triage/（五题建议包 checker PASS 13/13：5 行收集 5/5、错误 0、严格预检 PROJECTED 4/MISSING_RELATION 145/BLOCKED 0/NO_METHOD_CARD 14；candidateLevel 留空由 P-401 owner 定级；扩节 schema 草案 checker PASS 15/15：42 节+42 题型 DRAFT-* 骨架，合并模拟 100 节/215 题型，潜在直接 66/160 (41.25%)，整科 89/160 (55.63%)；均只读 advisory=true/writesP401=false；五题部分可用归属决策单 checker PASS 12/12：5 题共 13 选项（GK2026-HX-03 3/GK2026-HX-07 2/GK2026-SW-10 2/GK2026-SX-03 3/GK2026-WL-12 3），推荐 GK2026-HX-03 A/GK2026-HX-07 A/GK2026-SW-10 A/GK2026-SX-03 A/GK2026-WL-12 B，ownerDecision 留空由 owner 回填）
+P-209 P-401 语文英语整科建节 + owner 总决策板：回执/P-200/p401-schema-gap-triage/（语文英语草案 checker PASS 15/15：12 节/33 题型/89 题，YW 7/22/22、YY 5/11/67，map 命中 0/12 需先定选项 A/B；owner 总决策板 checker PASS 15/15：4 包/160 题（WP1 5/WP2 61/WP3 89/WP4 5），全采纳投影 active 158/163（158/163 (96.93%)），节/题型 112/248，ownerDecision 全空；选项 A 结构模拟 checker PASS 10/10：baseline 12 错、70/70 节与 206/206 题型 0 错、关键词 89/89 自命中；P-301 map exam 域增补提案 checker PASS 14/14：YW-EXAM/YY-EXAM 2 章、12 节、45 nodes、66/66 引用解析；直接去 DRAFT- 与教材节冲突 12/12，正式 ID 用 <学科>-EX-* 冲突 0；writesMap=false/writesP401=false，待 P-301 map owner / P-401 schema owner）
+P-209 v8 P-200 适配器：P209_V8_P200_ADAPTER_PASS 14/14（fixture 适配 3、拒绝 11、全量投影拒绝=E_QUESTION_RELATION；fixture-only=true）；证据=回执/P-209/隔离试跑/v8-数学19题整卷/evidence/p200-adapter-check.json
+P-209 v8=P209_V8_FULLPAPER_PASS 36 断言/19 题；multi-partial-v1=true；方法卡合计 draft=149/verified=0（p209/method-card/v0.2（v13 pack-yw/v0.1、v14 pack-yy/v0.1），数学 19+化学 19+生物 22+语文 22+英语 67）
+P-209 设计稿：回执/P-209/20261230-v2split最小补丁包-设计稿-v0.1.md；designOnly=true；required-fix=8；未写补丁代码=true
+  [required-fix-before-patch] F-PATH-01 设计稿 M1 的 v8 数据路径少了 v2-split workspace 前缀
+  [verified] F-BASE-01 设计稿的 v2-split 插入文件与源码锚点均存在
+  [verified] F-BASE-02 4 个新模块文件在 v2-split 当前均不存在（设计稿为新增文件）
+  [verified] F-BASE-03 组合.mjs 实际是 renderClientScript 返回拼接串，追加 renderExamClient 应在返回表达式中
+  [verified] F-V8-01 v8 19 题数据形状与分值：19 题/150 分，客观 14 题 73 分，主观 5 题 77 分，scoringMode 四类
+  [required-fix-before-patch] F-V8-02 设计稿 M2 不得把 5 道主观自评当自动判分送入 P-203
+  [verified] F-ADAPTER-01 P-200 适配器可接收 v8 客观错题草约：P-203 信封六键/refs/evidenceMode=auto/self=false/result=wrong 全合法
+  [required-fix-before-patch] F-ADAPTER-02 v8 19 题只有 1 条 fixture 题关系可用：全量投影必需 P-401 正式题关系
+  [verified] F-ADAPTER-03 P-204/P-201 source 枚举投影安全：P-204=relearn、P-201=dueQueue；p209-v8-exam 只留在 localOnly
+  [required-fix-before-patch] F-ACCEPT-01 设计稿验收清单未给可复跑脚本路径：需在补丁包内新增 验收-补丁包.mjs（或等价）并输出 P209_V2SPLIT_PATCH_PASS
+  [required-fix-before-patch] F-RENDER-02 子智能体复核 F02（模板插入点/参数缺口）：`renderWorkbench` 第 1 行解构参数只有 `coverageHtml, essenceStats, meta, methodChips, levelChips, methodRows, qualityReviewHtml, six, qualityStats, talkOptions`，没有 `examCardHtml`。只把 `examCardHtml` 放进 context 不会自动出现在函数作用域，会在模板插值处报 `ReferenceError`。
+  [required-fix-before-patch] F-ROOT-03 子智能体复核 F03（DOM 锚点缺失）：正式 v2-split 全目录不存在 `p2-exam-root`，设计稿也没有给出 `#p2-exam-root` 的静态插入点或说明由 M4 动态创建。只按现稿追加脚本，运行时没有挂载节点。
+  [subagent-advisory] F-REPORT-04 子智能体复核 F04（报告字段/插入点不完整）：当前 `report.json` 是生成物，无 `examPatch`，也无 `checks` 键；`examPatch` 必须在 `源码/报告/报告.mjs` 的 `createReport(context)` 增加字段并由 `写出.mjs` 写出，设计稿的仅 4 个插入点没有列 `报告.mjs`。43 项构建检查实际在 `源码/报告/内部检查.mjs`，不是 `report.json` 内；`report.json` 只能作为产物校验对象。
+  [subagent-advisory] F-V8FIELDS-05 子智能体复核 F05（v8 数据契约命名）：`questions.json` 没有 `meta` 键（元数据在顶层），没有 `sourceHash` 或 `sourceHashes` 字段；实际为顶层 `sourceAudit.sourceHtmlSha256` / `sourceAudit.manifestSha256` 与每题 `sourceHtmlSha256`，另每题有 `source: 'gk2026-hb'`。`meta` 与 `sourceHashes` 都需要 M1 自行组装。
+  [required-fix-before-patch] F-EVENT-06 子智能体复核 F06（P-200 适配器字段缺口）：设计稿没有列全适配器所需字段：信封必须有 `id/ts/kind/refs/value/sessionId`；客观事件还需 `refs.questionId`、`refs.evidenceMode='auto'`、`value.mode`、`value.self=false`、`value.correct:boolean`、`value.result:'correct'|'wrong'`。`adaptAttemptToP203` 还需 `context.id`、`context.sessionId`、`context.questionRelations`（P-401 关系：`subject/secId/typeId/unitId`，可选 `level`/`answerRuleVersion`）。v8 只有 `id/n/kind/type/knowledge/answer/source...`，没有 `secId/typeId/unitId/level`，无法从 v8 自证生成 P-401 关系。
+  [required-fix-before-patch] F-DUE-07 子智能体复核 F07（回炉任务 due 与本地字段边界）：P-200 适配器 `projectP209ReviewTask` 生成的 P-204 `relearnTask.due` 取 `context.today`（任务出现当天，即 2026-12-30），不是 v8 元数据 `reviewDueDate` 的 2026-12-31；2026-12-31 是 P-209 本地 `reviewTask.dueDate`，仅进 `localOnly`。`status/passedAt/nextDue/source` 也只留在 `localOnly`；`nextDue` 由 ReviewEngine 派生，P-204/P-201 不接收外部状态写入。另外 `projectP209ReviewTask` 要求本地 `reasonCode='R2_RELEARN'` 与非空 `questionIds`，按 `questionRelations` 的 `unitId` 分组，输出 P-201 item 的 `reasonCode:'R2'`、`source:'dueQueue'`。
+  [subagent-advisory] F-QTYPE-08 子复核 F08 的题型描述与 v8 实际不一致：应为 Q1—Q8 单选、Q9—Q11 多选、Q12—Q14 填空、Q15—Q19 解答
+exit=0
+
+## 状态/P-200.json
+bytes=52869 sha256=c27325b00975f4fa43f92ab9eda408cdb4282b82cee2dc6d37757522e9516a61
+
+## node --check 本轮 14 个 mjs
+全 exit 0（见回执第五节）
+

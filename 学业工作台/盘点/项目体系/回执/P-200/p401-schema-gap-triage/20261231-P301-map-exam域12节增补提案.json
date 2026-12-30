@@ -1,0 +1,624 @@
+{
+  "schema": "shouzhong/p200/p301-map-exam-sections-proposal/v0.1",
+  "generatedAt": "2026-12-31T07:42:00+08:00",
+  "advisory": true,
+  "writesMap": false,
+  "writesP401": false,
+  "needsOwnerReview": true,
+  "boundary": "P-200 只读提案：不写 content/knowledge/map.json、不写 P-401 types/question-map、不写 P-301 状态或回执。是否增补 exam 域章节/节及正式命名由 P-301 map owner 与 P-401 schema owner 审定；P-206 可据此对齐知识节点口径。",
+  "owners": {
+    "proposer": "P-200",
+    "mapOwner": "P-301",
+    "schemaOwner": "P-401",
+    "coordinate": [
+      "P-206"
+    ]
+  },
+  "source": {
+    "ywyyDesignPath": "回执/P-200/p401-schema-gap-triage/20261231-P401语文英语整科建节设计草案.json",
+    "ywyyDesignSha256": "844cbeeba9f936b61d17b3980c690eabc7f40b4699f100743f4877a419c20260",
+    "liveMapPath": "content/knowledge/map.json",
+    "liveMapSha256": "57a77d89c903b7fb72234e604f60530956ef7d7bfced03ec29c75ef44b9f24bd"
+  },
+  "naming": {
+    "rule": "正式 ID 采用 <学科>-EX-<节号>[-T<型>]，不得简单去掉 DRAFT- 前缀：12/12 会与 live map 现有教材节 ID 冲突。",
+    "strippedDraftCollisionCount": 12,
+    "suggestedIdCollisionCount": 0,
+    "mapping": [
+      {
+        "draftSecId": "DRAFT-YW-1-1",
+        "suggestedMapSecId": "YW-EX-1-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YW-1-1-T1",
+          "DRAFT-YW-1-1-T2",
+          "DRAFT-YW-1-1-T3",
+          "DRAFT-YW-1-1-T4",
+          "DRAFT-YW-1-1-T5"
+        ],
+        "suggestedTypeIds": [
+          "YW-EX-1-1-T1",
+          "YW-EX-1-1-T2",
+          "YW-EX-1-1-T3",
+          "YW-EX-1-1-T4",
+          "YW-EX-1-1-T5"
+        ],
+        "nodeCount": 6,
+        "typeCount": 5,
+        "questionCount": 5
+      },
+      {
+        "draftSecId": "DRAFT-YW-2-1",
+        "suggestedMapSecId": "YW-EX-2-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YW-2-1-T1",
+          "DRAFT-YW-2-1-T2",
+          "DRAFT-YW-2-1-T3",
+          "DRAFT-YW-2-1-T4"
+        ],
+        "suggestedTypeIds": [
+          "YW-EX-2-1-T1",
+          "YW-EX-2-1-T2",
+          "YW-EX-2-1-T3",
+          "YW-EX-2-1-T4"
+        ],
+        "nodeCount": 5,
+        "typeCount": 4,
+        "questionCount": 4
+      },
+      {
+        "draftSecId": "DRAFT-YW-3-1",
+        "suggestedMapSecId": "YW-EX-3-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YW-3-1-T1",
+          "DRAFT-YW-3-1-T2",
+          "DRAFT-YW-3-1-T3",
+          "DRAFT-YW-3-1-T4",
+          "DRAFT-YW-3-1-T5"
+        ],
+        "suggestedTypeIds": [
+          "YW-EX-3-1-T1",
+          "YW-EX-3-1-T2",
+          "YW-EX-3-1-T3",
+          "YW-EX-3-1-T4",
+          "YW-EX-3-1-T5"
+        ],
+        "nodeCount": 6,
+        "typeCount": 5,
+        "questionCount": 5
+      },
+      {
+        "draftSecId": "DRAFT-YW-3-2",
+        "suggestedMapSecId": "YW-EX-3-2",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YW-3-2-T1",
+          "DRAFT-YW-3-2-T2"
+        ],
+        "suggestedTypeIds": [
+          "YW-EX-3-2-T1",
+          "YW-EX-3-2-T2"
+        ],
+        "nodeCount": 3,
+        "typeCount": 2,
+        "questionCount": 2
+      },
+      {
+        "draftSecId": "DRAFT-YW-3-3",
+        "suggestedMapSecId": "YW-EX-3-3",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YW-3-3-T1"
+        ],
+        "suggestedTypeIds": [
+          "YW-EX-3-3-T1"
+        ],
+        "nodeCount": 2,
+        "typeCount": 1,
+        "questionCount": 1
+      },
+      {
+        "draftSecId": "DRAFT-YW-4-1",
+        "suggestedMapSecId": "YW-EX-4-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YW-4-1-T1",
+          "DRAFT-YW-4-1-T2",
+          "DRAFT-YW-4-1-T3",
+          "DRAFT-YW-4-1-T4"
+        ],
+        "suggestedTypeIds": [
+          "YW-EX-4-1-T1",
+          "YW-EX-4-1-T2",
+          "YW-EX-4-1-T3",
+          "YW-EX-4-1-T4"
+        ],
+        "nodeCount": 5,
+        "typeCount": 4,
+        "questionCount": 4
+      },
+      {
+        "draftSecId": "DRAFT-YW-5-1",
+        "suggestedMapSecId": "YW-EX-5-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YW-5-1-T1"
+        ],
+        "suggestedTypeIds": [
+          "YW-EX-5-1-T1"
+        ],
+        "nodeCount": 2,
+        "typeCount": 1,
+        "questionCount": 1
+      },
+      {
+        "draftSecId": "DRAFT-YY-1-1",
+        "suggestedMapSecId": "YY-EX-1-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YY-1-1-T1",
+          "DRAFT-YY-1-1-T2"
+        ],
+        "suggestedTypeIds": [
+          "YY-EX-1-1-T1",
+          "YY-EX-1-1-T2"
+        ],
+        "nodeCount": 3,
+        "typeCount": 2,
+        "questionCount": 20
+      },
+      {
+        "draftSecId": "DRAFT-YY-2-1",
+        "suggestedMapSecId": "YY-EX-2-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YY-2-1-T1",
+          "DRAFT-YY-2-1-T2",
+          "DRAFT-YY-2-1-T3",
+          "DRAFT-YY-2-1-T4",
+          "DRAFT-YY-2-1-T5"
+        ],
+        "suggestedTypeIds": [
+          "YY-EX-2-1-T1",
+          "YY-EX-2-1-T2",
+          "YY-EX-2-1-T3",
+          "YY-EX-2-1-T4",
+          "YY-EX-2-1-T5"
+        ],
+        "nodeCount": 6,
+        "typeCount": 5,
+        "questionCount": 20
+      },
+      {
+        "draftSecId": "DRAFT-YY-3-1",
+        "suggestedMapSecId": "YY-EX-3-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YY-3-1-T1"
+        ],
+        "suggestedTypeIds": [
+          "YY-EX-3-1-T1"
+        ],
+        "nodeCount": 2,
+        "typeCount": 1,
+        "questionCount": 15
+      },
+      {
+        "draftSecId": "DRAFT-YY-4-1",
+        "suggestedMapSecId": "YY-EX-4-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YY-4-1-T1"
+        ],
+        "suggestedTypeIds": [
+          "YY-EX-4-1-T1"
+        ],
+        "nodeCount": 2,
+        "typeCount": 1,
+        "questionCount": 10
+      },
+      {
+        "draftSecId": "DRAFT-YY-5-1",
+        "suggestedMapSecId": "YY-EX-5-1",
+        "strippedDraftCollidesWithLiveMap": true,
+        "suggestedMapSecIdCollidesWithLiveMap": false,
+        "draftTypeIds": [
+          "DRAFT-YY-5-1-T1",
+          "DRAFT-YY-5-1-T2"
+        ],
+        "suggestedTypeIds": [
+          "YY-EX-5-1-T1",
+          "YY-EX-5-1-T2"
+        ],
+        "nodeCount": 3,
+        "typeCount": 2,
+        "questionCount": 2
+      }
+    ]
+  },
+  "target": {
+    "file": "content/knowledge/map.json",
+    "insertion": "在对应学科 chapters 末尾各追加 1 个 exam 域章节（不删除、不改写现有教材章节）",
+    "chapters": [
+      {
+        "subjectCode": "YW",
+        "subjectName": "语文",
+        "liveSubjectExists": true,
+        "insertChapter": {
+          "id": "YW-EXAM",
+          "title": "高考题型域（P-200 提案，待 P-301 owner 审定）",
+          "sections": [
+            {
+              "id": "YW-EX-1-1",
+              "no": "EX-1-1",
+              "title": "信息类文本阅读",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "信息类文本阅读",
+                  "v": ""
+                },
+                {
+                  "k": "信息筛选与整合",
+                  "v": ""
+                },
+                {
+                  "k": "信息比对与逻辑推断",
+                  "v": ""
+                },
+                {
+                  "k": "新闻作品写作特点分析",
+                  "v": ""
+                },
+                {
+                  "k": "概括要点",
+                  "v": ""
+                },
+                {
+                  "k": "基于文本提出采访问题并说明理由",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YW-1-1 提案而来；5 题型 / 5 题"
+            },
+            {
+              "id": "YW-EX-2-1",
+              "no": "EX-2-1",
+              "title": "文学类文本阅读",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "文学类文本阅读",
+                  "v": ""
+                },
+                {
+                  "k": "内容与艺术特色分析鉴赏",
+                  "v": ""
+                },
+                {
+                  "k": "画线句理解与分析",
+                  "v": ""
+                },
+                {
+                  "k": "描写真切感的表达方式分析",
+                  "v": ""
+                },
+                {
+                  "k": "语境补写",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YW-2-1 提案而来；4 题型 / 4 题"
+            },
+            {
+              "id": "YW-EX-3-1",
+              "no": "EX-3-1",
+              "title": "文言文阅读",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "文言文阅读",
+                  "v": ""
+                },
+                {
+                  "k": "断句",
+                  "v": ""
+                },
+                {
+                  "k": "实词与课内词义用法比较",
+                  "v": ""
+                },
+                {
+                  "k": "内容概述与细节比对",
+                  "v": ""
+                },
+                {
+                  "k": "句子翻译",
+                  "v": ""
+                },
+                {
+                  "k": "多材料比对与观点论证",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YW-3-1 提案而来；5 题型 / 5 题"
+            },
+            {
+              "id": "YW-EX-3-2",
+              "no": "EX-3-2",
+              "title": "古代诗歌阅读",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "古代诗歌阅读",
+                  "v": ""
+                },
+                {
+                  "k": "内容与表达技巧赏析",
+                  "v": ""
+                },
+                {
+                  "k": "比较鉴赏",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YW-3-2 提案而来；2 题型 / 2 题"
+            },
+            {
+              "id": "YW-EX-3-3",
+              "no": "EX-3-3",
+              "title": "名篇名句默写",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "名篇名句默写",
+                  "v": ""
+                },
+                {
+                  "k": "情境式默写",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YW-3-3 提案而来；1 题型 / 1 题"
+            },
+            {
+              "id": "YW-EX-4-1",
+              "no": "EX-4-1",
+              "title": "语言文字运用",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "语言文字运用",
+                  "v": ""
+                },
+                {
+                  "k": "错别字辨析与改正",
+                  "v": ""
+                },
+                {
+                  "k": "语句复位与语序衔接",
+                  "v": ""
+                },
+                {
+                  "k": "病句辨析与修改",
+                  "v": ""
+                },
+                {
+                  "k": "词语释义与造句",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YW-4-1 提案而来；4 题型 / 4 题"
+            },
+            {
+              "id": "YW-EX-5-1",
+              "no": "EX-5-1",
+              "title": "写作",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "写作",
+                  "v": ""
+                },
+                {
+                  "k": "材料作文",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YW-5-1 提案而来；1 题型 / 1 题"
+            }
+          ]
+        }
+      },
+      {
+        "subjectCode": "YY",
+        "subjectName": "英语",
+        "liveSubjectExists": true,
+        "insertChapter": {
+          "id": "YY-EXAM",
+          "title": "高考题型域（P-200 提案，待 P-301 owner 审定）",
+          "sections": [
+            {
+              "id": "YY-EX-1-1",
+              "no": "EX-1-1",
+              "title": "听力理解",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "听力理解",
+                  "v": ""
+                },
+                {
+                  "k": "听力第一节",
+                  "v": ""
+                },
+                {
+                  "k": "听力第二节",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YY-1-1 提案而来；2 题型 / 20 题"
+            },
+            {
+              "id": "YY-EX-2-1",
+              "no": "EX-2-1",
+              "title": "阅读理解",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "阅读理解",
+                  "v": ""
+                },
+                {
+                  "k": "应用文阅读",
+                  "v": ""
+                },
+                {
+                  "k": "记叙文阅读",
+                  "v": ""
+                },
+                {
+                  "k": "说明文阅读",
+                  "v": ""
+                },
+                {
+                  "k": "实验报告类阅读",
+                  "v": ""
+                },
+                {
+                  "k": "七选五",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YY-2-1 提案而来；5 题型 / 20 题"
+            },
+            {
+              "id": "YY-EX-3-1",
+              "no": "EX-3-1",
+              "title": "完形填空",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "完形填空",
+                  "v": ""
+                },
+                {
+                  "k": "记叙文完形填空",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YY-3-1 提案而来；1 题型 / 15 题"
+            },
+            {
+              "id": "YY-EX-4-1",
+              "no": "EX-4-1",
+              "title": "语法填空",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "语法填空",
+                  "v": ""
+                },
+                {
+                  "k": "说明文语法填空",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YY-4-1 提案而来；1 题型 / 10 题"
+            },
+            {
+              "id": "YY-EX-5-1",
+              "no": "EX-5-1",
+              "title": "写作",
+              "file": "",
+              "nodes": [
+                {
+                  "k": "写作",
+                  "v": ""
+                },
+                {
+                  "k": "应用文写作",
+                  "v": ""
+                },
+                {
+                  "k": "读后续写",
+                  "v": ""
+                }
+              ],
+              "up": [],
+              "down": [],
+              "errors": [],
+              "p200Note": "由 DRAFT-YY-5-1 提案而来；2 题型 / 2 题"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "summary": {
+    "chapters": 2,
+    "sections": 12,
+    "types": 33,
+    "questions": 89,
+    "nodes": 45,
+    "nodeRefsTotal": 66,
+    "nodeRefsResolved": 66,
+    "nodeRefsUnresolved": 0
+  },
+  "formalIdCloneChecks": {
+    "cloneChapterCount": 37,
+    "cloneSectionCount": 170,
+    "duplicateChapterIds": 0,
+    "duplicateSectionIds": 0,
+    "allProposedChapterIdsPresent": true,
+    "allProposedSectionIdsPresent": true,
+    "existingSectionIdsPreserved": true,
+    "cloneSectionIdsCoverProposed": true
+  }
+}

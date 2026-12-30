@@ -43,6 +43,14 @@
 - `20261231-P401扩节schema草案.json` / `.md`：底数 58 节/173 题型 → 合并草案 100 节/215 题型；现有直接 5 + 草案覆盖 61 = **66/160 (41.25%)** 潜在直接可映射；**89/160 (55.63%)**（YW 22/YY 67）仅列为整科多节多题型设计包，不按 1 节 1 题型模拟；5 条部分可用仍待 owner 定主归属。
 - `build-p200-p401-partial-decision-sheet.mjs` / `check-p200-p401-partial-decision-sheet.mjs`：为 5 条 PARTIAL_EXISTING（HX-03/HX-07/SW-10/SX-03/WL-12）逐题出 2—3 个归属选项（共 13 选项），推荐 HX-03 A / HX-07 A / SW-10 A / SX-03 A / WL-12 B（仅 advisory），每题含取舍说明、`ownerDecision` 留空；锚点回查 live `types.json`，checker PASS 12/12。
 - `20261231-P401五题部分可用-归属决策单.json` / `.md`：上述 5 题 13 选项决策单（advisory=true/writesP401=false/needsOwnerReview=true），不改 P-401、不替 owner 定级。
+- `design-p200-p401-ywyy-schema.mjs` / `check-p200-p401-ywyy-schema-design.mjs`：把 89 条 `NEEDS_NEW_SUBJECT_SCHEMA`（YW 22 / YY 67）落成 12 节 / 33 题型 `DRAFT-*` 草案（YW 7 节/22 题型/22 题，1 题 1 型；YY 5 节/11 题型/67 题，按篇章/题型聚合），并实测落库前置：`map.json` 对 12 个 exam 域节命中 0/12，需先选 A（map 增补）或 B（build-relations 支持 exam 节）；checker PASS 15/15。
+- `20261231-P401语文英语整科建节设计草案.json` / `.md`：上述 12 节 / 33 题型 / 89 题设计草案，逐题型含题号、知识原文、建议 questionRule / keywords / nodeIds，`ownerDecision` 全空；文首写明 map 前置选项 A/B 与 `ownerDecision` 留空。
+- `simulate-p200-p401-ywyy-map-option-a.mjs` / `check-p200-p401-ywyy-option-a-simulation.mjs`：只在内存副本按 `build-relations.mjs` 同口径验证——不改 map 时 12 条「节不存在」错误（草案 0/12 节、0/33 题型）；选项 A 增补 12 个 exam 域节后全量 70/70 节、206/206 题型 0 错（草案 12/12 节、33/33 题型通过）；关键词自命中 33/33 题型、89/89 题；checker PASS 10/10。
+- `20261231-P401语文英语-map选项A结构模拟.json`：上述只读模拟结果（baseline / optionA / keywordSelfCoverage / 结论 `OPTION_A_STRUCTURALLY_VALID_BASELINE_BLOCKED_BY_MAP`）。
+- `build-p200-p401-owner-decision-board.mjs` / `check-p200-p401-owner-decision-board.mjs`：把 160 题待补工作表汇总成 4 工作包（WP1 直接 5 / WP2 扩节 42 桶 61 题 / WP3 语文英语 12 节 33 题型 89 题 / WP4 部分可用 5 题 13 选项），160/160 去重分配；6 步 owner 执行顺序；若 WP1+WP2+WP3 全采纳投影 active 158/163（96.93%）、节/题型 112/248；checker PASS 15/15。
+- `20261231-P401题关系补齐-owner总决策板.json` / `.md`：上述 4 包总决策板，board 与各包 `ownerDecision` 全空，供 P-401 owner 逐包勾选。
+- `propose-p200-p301-map-exam-sections.mjs` / `check-p200-p301-map-exam-sections-proposal.mjs`：把选项 A 落成给 P-301 map owner 的可审清单——在 YW/YY chapters 末尾各追加 `YW-EXAM` / `YY-EXAM` 1 章（12 节 / 45 nodes / 33 题型 / 89 题），每节 nodes 取题型 nodeIds 保序去重并集（66/66 引用解析）；关键发现：直接去掉 `DRAFT-` 前缀得 `YW-1-1` 等 12 个 ID 与 live map 教材节 **12/12 冲突**，提案正式 ID 改 `<学科>-EX-*`（0 冲突）；内存克隆 live map 追加 2 章后 170 节 0 重复、原 158 节保留；advisory/writesMap=false/writesP401=false，待 P-301/P-401 审定；checker PASS 14/14。
+- `20261231-P301-map-exam域12节增补提案.json` / `.md`：上述提案（`owners`：proposer P-200 / mapOwner P-301 / schemaOwner P-401 / coordinate P-206）。
 
 ## 复跑
 
@@ -55,6 +63,14 @@ node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/pro
 node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-expansion-schema-draft.mjs
 node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/build-p200-p401-partial-decision-sheet.mjs
 node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-partial-decision-sheet.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/design-p200-p401-ywyy-schema.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-ywyy-schema-design.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/simulate-p200-p401-ywyy-map-option-a.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-ywyy-option-a-simulation.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/build-p200-p401-owner-decision-board.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-owner-decision-board.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/propose-p200-p301-map-exam-sections.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p301-map-exam-sections-proposal.mjs
 ```
 
-已接入 `interop-health` 第 15/16/17/18 项（owned 21/21、总 24 项）与查询台 v1.0 `p209.p401SchemaGap`、`p209.p401FollowUps.partialDecisionSheet`（console checker PASS 48/48）；工作表 `20261230-P401补关系工作表-160题.csv` 哈希保持 `7037f4e4…399224a` 未改。
+已接入 `interop-health` 第 15—22 项（owned 25/25、总 28 项，checker 22/22）与查询台 v1.0 `p209.p401SchemaGap`、`p209.p401FollowUps.*`（含 `mapExamSectionsProposal`，console checker PASS 51/51）；工作表 `20261230-P401补关系工作表-160题.csv` 哈希保持 `7037f4e4…399224a` 未改。

@@ -21,6 +21,13 @@ const P401_SCHEMA_DRAFT_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P40
 const P401_SCHEMA_DRAFT_MD = '回执/P-200/p401-schema-gap-triage/20261231-P401扩节schema草案.md';
 const P401_PARTIAL_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.json';
 const P401_PARTIAL_MD = '回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.md';
+const P401_YWYY_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P401语文英语整科建节设计草案.json';
+const P401_YWYY_MD = '回执/P-200/p401-schema-gap-triage/20261231-P401语文英语整科建节设计草案.md';
+const P401_BOARD_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P401题关系补齐-owner总决策板.json';
+const P401_BOARD_MD = '回执/P-200/p401-schema-gap-triage/20261231-P401题关系补齐-owner总决策板.md';
+const P401_OPTIONA_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P401语文英语-map选项A结构模拟.json';
+const P301_MAP_PROPOSAL_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P301-map-exam域12节增补提案.json';
+const P301_MAP_PROPOSAL_MD = '回执/P-200/p401-schema-gap-triage/20261231-P301-map-exam域12节增补提案.md';
 const rel = (p) => path.join(root, p);
 const readText = (p) => fs.readFileSync(rel(p), 'utf8');
 const readJson = (p) => JSON.parse(readText(p));
@@ -40,6 +47,14 @@ const p401SchemaDraft = readJson(P401_SCHEMA_DRAFT_JSON);
 const p401SchemaDraftMeta = metaOf(P401_SCHEMA_DRAFT_JSON);
 const p401Partial = readJson(P401_PARTIAL_JSON);
 const p401PartialMeta = metaOf(P401_PARTIAL_JSON);
+const p401Ywyy = readJson(P401_YWYY_JSON);
+const p401YwyyMeta = metaOf(P401_YWYY_JSON);
+const p401Board = readJson(P401_BOARD_JSON);
+const p401BoardMeta = metaOf(P401_BOARD_JSON);
+const p401OptionA = readJson(P401_OPTIONA_JSON);
+const p401OptionAMeta = metaOf(P401_OPTIONA_JSON);
+const p301MapProposal = readJson(P301_MAP_PROPOSAL_JSON);
+const p301MapProposalMeta = metaOf(P301_MAP_PROPOSAL_JSON);
 
 const liveStates = matrix.topics.map((t) => {
   const exists = fs.existsSync(rel(t.stateFile));
@@ -225,7 +240,7 @@ const p209 = {
   lastReceiptMeta: p209ReceiptMeta,
   lastReceiptTitle: p209ReceiptText.split(/\r?\n/)[0].replace(/^#\s*/, ''),
   q1: 'closed', q2: 'answered', q3: 'answered', q4: 'closed', q5: 'closed',
-  q6: p209PatchOnlyDesign ? 'open（仅剩 ④ 最小补丁包；v13/v14 方法卡回执未写补丁代码，正式 v2-split 接入仍 0 题）' : 'open（仅剩 ④ 最小补丁包）',
+  q6: p209PatchOnlyDesign ? 'open（仅剩 ④ 最小补丁包；v13/v14 方法卡与 v15 英语整卷回执未写补丁代码，正式 v2-split 接入仍 0 题）' : 'open（仅剩 ④ 最小补丁包）',
   q7: 'open（可选 CSV）', q8: 'open（draft→verified 复核计划）',
   methodCards: {
     total: p209AllCards.length,
@@ -337,6 +352,82 @@ const p209 = {
       json: P401_PARTIAL_JSON,
       source: P401_PARTIAL_JSON,
       sourceMeta: p401PartialMeta
+    },
+    ywyySchemaDesign: {
+      sections: p401Ywyy.summary.totalSections,
+      types: p401Ywyy.summary.totalTypes,
+      questions: p401Ywyy.summary.totalQuestions,
+      coverage: p401Ywyy.summary.coverage,
+      bySubject: p401Ywyy.summary.subjects,
+      mapLiveSectionsFound: p401Ywyy.mapPrerequisite.liveMapSectionsFound,
+      mapRequiresSections: p401Ywyy.mapPrerequisite.requiresMapSections,
+      mapOptions: p401Ywyy.mapPrerequisite.options.length,
+      ownerDecisionPolicy: 'leave-blank-for-P401-owner',
+      advisory: p401Ywyy.advisory,
+      writesP401: p401Ywyy.writesP401,
+      md: P401_YWYY_MD,
+      json: P401_YWYY_JSON,
+      source: P401_YWYY_JSON,
+      sourceMeta: p401YwyyMeta
+    },
+    ownerDecisionBoard: {
+      packages: p401Board.workPackages.map((x) => ({ packageId: x.packageId, questionCount: x.questionCount, ownerDecision: x.ownerDecision })),
+      assignedTotal: p401Board.crossChecks.assignedTotal,
+      uniqueAssigned: p401Board.crossChecks.uniqueAssigned,
+      duplicate: p401Board.crossChecks.duplicateIds.length,
+      missing: p401Board.crossChecks.missingIds.length,
+      projectionActive: p401Board.projection.directPotentialActiveAfterAll,
+      projectionBase: p401Board.projection.baseQuestionTotal,
+      projectionRatio: p401Board.projection.directPotentialRatio,
+      afterAllSections: p401Board.projection.afterAllSections,
+      afterAllTypes: p401Board.projection.afterAllTypes,
+      ownerDecisionPolicy: 'leave-blank-for-P401-owner',
+      advisory: p401Board.advisory,
+      writesP401: p401Board.writesP401,
+      md: P401_BOARD_MD,
+      json: P401_BOARD_JSON,
+      source: P401_BOARD_JSON,
+      sourceMeta: p401BoardMeta
+    },
+    optionASimulation: {
+      conclusion: p401OptionA.conclusion,
+      baselineOk: p401OptionA.baselineWithoutMapChange.ok,
+      baselineErrors: p401OptionA.baselineWithoutMapChange.errors.length,
+      baselineDraftSectionsOk: p401OptionA.baselineWithoutMapChange.draftSectionsOk,
+      optionAOk: p401OptionA.optionAWithExamMapSections.ok,
+      optionASectionsOk: p401OptionA.optionAWithExamMapSections.okSections,
+      optionASectionsTotal: p401OptionA.optionAWithExamMapSections.sectionCount,
+      optionATypesOk: p401OptionA.optionAWithExamMapSections.okTypes,
+      optionATypesTotal: p401OptionA.optionAWithExamMapSections.typeCount,
+      keywordTypesHit: p401OptionA.keywordSelfCoverage.typesWithAtLeastOneKeywordHit,
+      keywordTypesTotal: p401OptionA.keywordSelfCoverage.typesTotal,
+      keywordQuestionsHit: p401OptionA.keywordSelfCoverage.questionsWithIntendedTypeKeywordHit,
+      keywordQuestionsTotal: p401OptionA.keywordSelfCoverage.questionsTotal,
+      advisory: p401OptionA.advisory,
+      writesP401: p401OptionA.writesP401,
+      json: P401_OPTIONA_JSON,
+      source: P401_OPTIONA_JSON,
+      sourceMeta: p401OptionAMeta
+    },
+    mapExamSectionsProposal: {
+      chapters: p301MapProposal.summary.chapters,
+      sections: p301MapProposal.summary.sections,
+      types: p301MapProposal.summary.types,
+      questions: p301MapProposal.summary.questions,
+      nodes: p301MapProposal.summary.nodes,
+      nodeRefsResolved: p301MapProposal.summary.nodeRefsResolved,
+      nodeRefsTotal: p301MapProposal.summary.nodeRefsTotal,
+      strippedDraftCollisionCount: p301MapProposal.naming.strippedDraftCollisionCount,
+      suggestedIdCollisionCount: p301MapProposal.naming.suggestedIdCollisionCount,
+      chapterIds: p301MapProposal.target.chapters.map((x) => x.insertChapter.id),
+      owners: p301MapProposal.owners,
+      advisory: p301MapProposal.advisory,
+      writesMap: p301MapProposal.writesMap,
+      writesP401: p301MapProposal.writesP401,
+      md: P301_MAP_PROPOSAL_MD,
+      json: P301_MAP_PROPOSAL_JSON,
+      source: P301_MAP_PROPOSAL_JSON,
+      sourceMeta: p301MapProposalMeta
     }
   },
   v7: {
@@ -795,6 +886,10 @@ export function renderMarkdown(p) {
   lines.push(`- P-401 五题优先补关系建议包（checker PASS 13/13）：\`${P401_FIVE_CSV}\` / \`.json\` 从 160 题工作表中取 5 条可直接用现有题型的候选，按同表头填 candidateSecId/candidateTypeId（candidateLevel 留空由 P-401 owner 定级）；收集器实跑 5 行全填/0 错误/可输出关系 5，预检器 --scope all --strict-p401-types 得 PROJECTED 4 / MISSING_RELATION 145 / BLOCKED 0 / NO_METHOD_CARD 14 / 范围外 0（物理 WL-05 关系字段齐备 1/非法 0，无方法卡不投影）；仅预检演练，不代表正式关系。`);
   lines.push(`- P-401 扩节 schema 草案（checker PASS 15/15）：\`${P401_SCHEMA_DRAFT_MD}\` / \`.json\` 为 42 个学科内扩节桶各出 1 节+1 题型 DRAFT-* 骨架（不写 P-401）；合并模拟 ${p.p209.p401SchemaGap.existingSections} 节/${p.p209.p401SchemaGap.existingTypes} 题型 → ${p.p209.p401FollowUps.expansionSchemaDraft.afterDraftSections} 节/${p.p209.p401FollowUps.expansionSchemaDraft.afterDraftTypes} 题型；现有直接 5 + 草案覆盖 61 = **${p.p209.p401FollowUps.expansionSchemaDraft.potentialDirectCoverage}** 潜在直接可映射；YW/YY 共 ${p.p209.p401FollowUps.expansionSchemaDraft.wholeSubjectQuestions} 题（${p.p209.p401FollowUps.expansionSchemaDraft.wholeSubjectCoverage}）仅列整科多节多题型设计包，不按 1 节 1 题型模拟；${p.p209.p401FollowUps.expansionSchemaDraft.partialPending} 条部分可用仍待 owner。`);
   lines.push(`- P-401 五题部分可用归属决策单（checker PASS 12/12）：\`${P401_PARTIAL_MD}\` / \`.json\` 为 5 条 PARTIAL_EXISTING（${p401Partial.rows.map((r) => r.questionId).join('/')}）逐题列 ${p401Partial.summary.optionsTotal} 个现有锚点或需扩题型选项（${p401Partial.rows.map((r) => `${r.questionId}=${r.options.length}`).join('、')}）；推荐 ${p401Partial.rows.map((r) => `${r.questionId} ${r.recommendedOptionId}`).join(' / ')}（仅 advisory），ownerDecision 留空由 P-401 owner 回填；不改 P-401。`);
+  lines.push(`- P-401 语文/英语整科建节设计草案（checker PASS 15/15）：\`${P401_YWYY_MD}\` / \`.json\` 覆盖 89 条 NEEDS_NEW_SUBJECT_SCHEMA（YW 22 / YY 67）→ ${p.p209.p401FollowUps.ywyySchemaDesign.sections} 节 / ${p.p209.p401FollowUps.ywyySchemaDesign.types} 题型 DRAFT-*（YW 7 节/22 题型/22 题，YY 5 节/11 题型/67 题）；全部 ownerDecision 留空。**实测落库前置**：live map 只有教材节（YW 43 / YY 41），本草案 12 个 exam 域节在 map 中命中 ${p.p209.p401FollowUps.ywyySchemaDesign.mapLiveSectionsFound}/12；build-relations 要求 types.json 每节必须存在于 map 且 nodeIds 命中，正式落库须先选 A（map 增补 12 节）或 B（build-relations 支持 exam 域节）。`);
+  lines.push(`- P-401 题关系补齐 owner 总决策板（checker PASS 15/15）：\`${P401_BOARD_MD}\` / \`.json\` 把 160 题分区为 4 个工作包（WP1 直接 5 / WP2 扩节 42 桶 61 题 / WP3 语文英语 12 节 33 题型 89 题 / WP4 部分可用 5 题 13 选项），分配合计 ${p.p209.p401FollowUps.ownerDecisionBoard.assignedTotal}/160、去重 ${p.p209.p401FollowUps.ownerDecisionBoard.uniqueAssigned}、重复 ${p.p209.p401FollowUps.ownerDecisionBoard.duplicate}、缺失 ${p.p209.p401FollowUps.ownerDecisionBoard.missing}；若 WP1+WP2+WP3 全采纳，投影 active ${p.p209.p401FollowUps.ownerDecisionBoard.projectionActive}/${p.p209.p401FollowUps.ownerDecisionBoard.projectionBase}（${p.p209.p401FollowUps.ownerDecisionBoard.projectionRatio}），节/题型 ${p.p209.p401FollowUps.ownerDecisionBoard.afterAllSections}/${p.p209.p401FollowUps.ownerDecisionBoard.afterAllTypes}；board.ownerDecision 与 4 包 ownerDecision 全空。`);
+  lines.push(`- P-401 语文/英语 map 选项 A 结构模拟（checker PASS 10/10）：\`${P401_OPTIONA_JSON}\` 只在内存副本中按 build-relations 同口径校验——不改 map 时 ${p.p209.p401FollowUps.optionASimulation.baselineErrors} 条「节不存在」错误（草案节 ${p.p209.p401FollowUps.optionASimulation.baselineDraftSectionsOk}/12 通过）；模拟选项 A 在 map 增补 12 个 exam 域节后，全量 ${p.p209.p401FollowUps.optionASimulation.optionASectionsOk}/${p.p209.p401FollowUps.optionASimulation.optionASectionsTotal} 节、${p.p209.p401FollowUps.optionASimulation.optionATypesOk}/${p.p209.p401FollowUps.optionASimulation.optionATypesTotal} 题型 0 错，草案 12/12 节、33/33 题型通过；关键词自命中 ${p.p209.p401FollowUps.optionASimulation.keywordTypesHit}/${p.p209.p401FollowUps.optionASimulation.keywordTypesTotal} 题型、${p.p209.p401FollowUps.optionASimulation.keywordQuestionsHit}/${p.p209.p401FollowUps.optionASimulation.keywordQuestionsTotal} 题。`);
+  lines.push(`- P-301 map exam 域 12 节增补提案（checker PASS 14/14）：\`${P301_MAP_PROPOSAL_MD}\` / \`.json\` 把选项 A 落成可审清单——在 YW/YY chapters 末尾各追加 \`YW-EXAM\` / \`YY-EXAM\` 1 章，共 ${p.p209.p401FollowUps.mapExamSectionsProposal.sections} 节 / ${p.p209.p401FollowUps.mapExamSectionsProposal.nodes} nodes（题型 nodeIds 并集）/ ${p.p209.p401FollowUps.mapExamSectionsProposal.types} 题型 / ${p.p209.p401FollowUps.mapExamSectionsProposal.questions} 题，节点引用 ${p.p209.p401FollowUps.mapExamSectionsProposal.nodeRefsResolved}/${p.p209.p401FollowUps.mapExamSectionsProposal.nodeRefsTotal} 解析；**关键发现**：直接去掉 \`DRAFT-\` 前缀会与 live map 教材节冲突 ${p.p209.p401FollowUps.mapExamSectionsProposal.strippedDraftCollisionCount}/12，故提案正式 ID 用 \`<学科>-EX-*\`（冲突 ${p.p209.p401FollowUps.mapExamSectionsProposal.suggestedIdCollisionCount}）；owner 分工 proposer P-200 / mapOwner P-301 / schemaOwner P-401 / coordinate P-206；advisory=true / writesMap=false / writesP401=false，待 P-301/P-401 审定。`);
 lines.push('- P-200 × v11 安全投影 CLI（checker PASS 13/13）：`回执/P-200/p209-v11-exam-bridge/project-v11-safe.mjs` 将提取器 + 适配器串成只读演练（`--state` / `--questions` / `--relations` / `--today` / `--out`）；live 无关系 verdict=BLOCKED_ON_P401_RELATIONS（objective 0/18、review actionable=0/held=1/projected=0、主观 4 条仅本地）；SW-01 单条 fixture 1/18，全 fixture 18/18 verdict=OBJECTIVE_PROJECTION_OK；pending 形状可投影 P-204 relearn（due=today）+ P-201 R2/dueQueue；passed 原样任务被 E_REVIEW_STATUS 拒绝；不写 P-201/P-203/P-204/P-209；基线 `回执/P-200/p209-v11-exam-bridge/20261230-P200-P209v11安全投影演练基线.json`。');
   lines.push(`- 21:03 设计稿：\`${p.p209.patchDesign.path}\`，${p.p209.patchDesign.bytes} B，sha256 \`${p.p209.patchDesign.sha256}\`；designOnly=${p.p209.patchDesign.designOnly}；需先修 ${p.p209.patchDesign.requiredFixCount} 条：${p.p209.patchDesign.findings.filter((f) => f.severity === 'required-fix-before-patch').map((f) => `${f.id} ${f.title}`).join('；')}。`);
   lines.push(`- 边界：${p.p209.externalBoundary}。`);

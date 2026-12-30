@@ -1,0 +1,51 @@
+{
+  "schema": "shouzhong/p200/p401-ywyy-map-option-a-simulation/v0.1",
+  "generatedAt": "2026-12-30T23:48:13.494Z",
+  "advisory": true,
+  "writesP401": false,
+  "boundary": "P-200 只读结构模拟：只在内存副本中校验 P-401 build-relations 的节/题型/节点约束，不写 P-401、map、types、question-map 或 content。",
+  "sourceDesignSha256": "844cbeeba9f936b61d17b3980c690eabc7f40b4699f100743f4877a419c20260",
+  "sourceTypesSha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe",
+  "sourceMapSha256": "57a77d89c903b7fb72234e604f60530956ef7d7bfced03ec29c75ef44b9f24bd",
+  "baselineWithoutMapChange": {
+    "ok": false,
+    "errors": [
+      "types.json 节不存在：DRAFT-YW-1-1",
+      "types.json 节不存在：DRAFT-YW-2-1",
+      "types.json 节不存在：DRAFT-YW-3-1",
+      "types.json 节不存在：DRAFT-YW-3-2",
+      "types.json 节不存在：DRAFT-YW-3-3",
+      "types.json 节不存在：DRAFT-YW-4-1",
+      "types.json 节不存在：DRAFT-YW-5-1",
+      "types.json 节不存在：DRAFT-YY-1-1",
+      "types.json 节不存在：DRAFT-YY-2-1",
+      "types.json 节不存在：DRAFT-YY-3-1",
+      "types.json 节不存在：DRAFT-YY-4-1",
+      "types.json 节不存在：DRAFT-YY-5-1"
+    ],
+    "sectionCount": 70,
+    "typeCount": 173,
+    "okSections": 58,
+    "okTypes": 173,
+    "draftSectionsOk": 0,
+    "draftTypesOk": 0
+  },
+  "optionAWithExamMapSections": {
+    "ok": true,
+    "errors": [],
+    "sectionCount": 70,
+    "typeCount": 206,
+    "okSections": 70,
+    "okTypes": 206,
+    "draftSectionsOk": 12,
+    "draftTypesOk": 33
+  },
+  "keywordSelfCoverage": {
+    "typesTotal": 33,
+    "typesWithAtLeastOneKeywordHit": 33,
+    "questionsTotal": 89,
+    "questionsWithIntendedTypeKeywordHit": 89,
+    "misses": []
+  },
+  "conclusion": "OPTION_A_STRUCTURALLY_VALID_BASELINE_BLOCKED_BY_MAP"
+}

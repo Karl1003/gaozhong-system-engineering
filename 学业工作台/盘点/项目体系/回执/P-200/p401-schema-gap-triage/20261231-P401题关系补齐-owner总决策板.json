@@ -1,0 +1,900 @@
+{
+  "schema": "shouzhong/p200/p401-owner-decision-board/v0.1",
+  "generatedAt": "2026-12-30T23:48:13.911Z",
+  "advisory": true,
+  "writesP401": false,
+  "needsOwnerReview": true,
+  "boundary": "P-200 只读总决策板：汇总 160 题四类工作包与 89 题整科建节前置条件，供 P-401 owner 逐包勾选；不写 P-401 types.json/question-map.json/content，不替 owner 决策。",
+  "ownerDecision": "",
+  "sources": [
+    {
+      "file": "20261231-P200-P401题关系缺口分诊.json",
+      "sha256": "107ec8d8389cb102ae1101699a2a356a9236cdf7e31650295ea86c6e5ed4b128"
+    },
+    {
+      "file": "20261231-P401五题优先补关系建议.json",
+      "sha256": "03ca3a14f9a540ef0dc96635efe4413982efec49e95643dc7ad073e1872133f2"
+    },
+    {
+      "file": "20261231-P401扩节schema草案.json",
+      "sha256": "a7cdb7f169fd176f3ab08ff8d9832d8c2e2579de84d027097fc3e4b719a0d618"
+    },
+    {
+      "file": "20261231-P401五题部分可用-归属决策单.json",
+      "sha256": "b6480ed331839eead88d51a7d7de9450898f704c9c18ecf1d8d6a490e2139d40"
+    },
+    {
+      "file": "20261231-P401语文英语整科建节设计草案.json",
+      "sha256": "844cbeeba9f936b61d17b3980c690eabc7f40b4699f100743f4877a419c20260"
+    }
+  ],
+  "crossChecks": {
+    "worklistTotal": 160,
+    "assignedTotal": 160,
+    "uniqueAssigned": 160,
+    "duplicateIds": [],
+    "missingIds": [],
+    "extraIds": [],
+    "packageQuestionTotal": 160
+  },
+  "projection": {
+    "baseQuestionTotal": 163,
+    "baseActive": 3,
+    "worklistTotal": 160,
+    "directPotentialQuestions": 155,
+    "directPotentialActiveAfterAll": 158,
+    "directPotentialRatio": "158/163 (96.93%)",
+    "partialPending": 5,
+    "remainingPendingRatio": "5/163 (3.07%)",
+    "baseSections": 58,
+    "baseTypes": 173,
+    "allDraftSections": 54,
+    "allDraftTypes": 75,
+    "afterAllSections": 112,
+    "afterAllTypes": 248,
+    "assumption": "投影=假设 WP1+WP2+WP3 全部直接采纳且 WP4 尚未定；WP4 5 题即使采纳推荐选项也需按选项扩型/拆挂，不直接计为 active。仅为顾问投影，非 P-401 正式状态。"
+  },
+  "ownerActionOrder": [
+    {
+      "step": 1,
+      "owner": "P-401 owner + P-301/P-206",
+      "task": "先定 YW/YY map 前置选项 A 或 B（见 WP3），否则整科建节无法落 types.json。",
+      "decisionField": "WP3.mapPrerequisite.ownerDecision"
+    },
+    {
+      "step": 2,
+      "owner": "P-401 owner",
+      "task": "采纳/修订 WP1 五题直接候选并落库，跑 build-relations + 预检。",
+      "decisionField": "WP1.ownerDecision"
+    },
+    {
+      "step": 3,
+      "owner": "P-401 owner",
+      "task": "逐桶处理 WP2 42 桶（可合并同节），定义正式节/题型与 nodeIds。",
+      "decisionField": "WP2.ownerDecision"
+    },
+    {
+      "step": 4,
+      "owner": "P-401 owner（协调 P-301/P-206）",
+      "task": "按前置选项落 WP3 12 节/33 题型（语文 22 题 1 题 1 型可合并）。",
+      "decisionField": "WP3.ownerDecision"
+    },
+    {
+      "step": 5,
+      "owner": "P-401 owner",
+      "task": "对 WP4 5 题逐题选定 A/B/C 并落库。",
+      "decisionField": "WP4.ownerDecision"
+    },
+    {
+      "step": 6,
+      "owner": "P-401 owner",
+      "task": "全量重建 question-map，跑 check 与 160 题预检，回填 ownerDecision 与实跑证据。",
+      "decisionField": "board.ownerDecision"
+    }
+  ],
+  "workPackages": [
+    {
+      "packageId": "WP1-DIRECT-5",
+      "title": "直接候选 5 题：按现成 secId/typeId 落关系",
+      "questionCount": 5,
+      "questionIds": [
+        "GK2026-HX-02",
+        "GK2026-HX-05",
+        "GK2026-SW-04",
+        "GK2026-SW-07",
+        "GK2026-WL-05"
+      ],
+      "source": "20261231-P401五题优先补关系建议.json",
+      "sourceSha256": "03ca3a14f9a540ef0dc96635efe4413982efec49e95643dc7ad073e1872133f2",
+      "suggestedIds": [
+        {
+          "questionId": "GK2026-HX-02",
+          "subjectCode": "HX",
+          "secId": "HX-1-1",
+          "typeId": "HX-1-1-T1",
+          "candidateLevel": ""
+        },
+        {
+          "questionId": "GK2026-HX-05",
+          "subjectCode": "HX",
+          "secId": "HX-4-2",
+          "typeId": "HX-4-2-T2",
+          "candidateLevel": ""
+        },
+        {
+          "questionId": "GK2026-SW-04",
+          "subjectCode": "SW",
+          "secId": "SW-5-4",
+          "typeId": "SW-5-4-T1",
+          "candidateLevel": ""
+        },
+        {
+          "questionId": "GK2026-SW-07",
+          "subjectCode": "SW",
+          "secId": "SW-5-1",
+          "typeId": "SW-5-1-T2",
+          "candidateLevel": ""
+        },
+        {
+          "questionId": "GK2026-WL-05",
+          "subjectCode": "WL",
+          "secId": "WL-3-5",
+          "typeId": "WL-3-5-T1",
+          "candidateLevel": ""
+        }
+      ],
+      "action": "P-401 owner 按建议包落 candidateSecId/candidateTypeId；candidateLevel 留空由 owner 定级；落库后重跑 build-relations 与预检。",
+      "countUnit": "5 题",
+      "ownerDecision": "",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "packageId": "WP2-EXPAND-42",
+      "title": "扩节扩型 42 桶：逐桶采纳/合并/驳回",
+      "questionCount": 61,
+      "questionIds": [
+        "GK2026-SX-01",
+        "GK2026-SX-08",
+        "GK2026-SX-17",
+        "GK2026-SX-02",
+        "GK2026-SX-04",
+        "GK2026-SX-05",
+        "GK2026-SX-12",
+        "GK2026-SX-18",
+        "GK2026-SX-07",
+        "GK2026-SX-14",
+        "GK2026-SX-09",
+        "GK2026-SX-10",
+        "GK2026-SX-15",
+        "GK2026-SX-11",
+        "GK2026-SX-16",
+        "GK2026-HX-01",
+        "GK2026-HX-04",
+        "GK2026-HX-06",
+        "GK2026-HX-08",
+        "GK2026-HX-09",
+        "GK2026-HX-12",
+        "GK2026-HX-17",
+        "GK2026-HX-10",
+        "GK2026-HX-11",
+        "GK2026-HX-19",
+        "GK2026-HX-13",
+        "GK2026-HX-14",
+        "GK2026-HX-15",
+        "GK2026-HX-16",
+        "GK2026-HX-18",
+        "GK2026-SW-01",
+        "GK2026-SW-02",
+        "GK2026-SW-05",
+        "GK2026-SW-03",
+        "GK2026-SW-11",
+        "GK2026-SW-06",
+        "GK2026-SW-12",
+        "GK2026-SW-15",
+        "GK2026-SW-08",
+        "GK2026-SW-09",
+        "GK2026-SW-14",
+        "GK2026-SW-17",
+        "GK2026-SW-19",
+        "GK2026-SW-13",
+        "GK2026-SW-20",
+        "GK2026-SW-16",
+        "GK2026-SW-18",
+        "GK2026-SW-22",
+        "GK2026-SW-21",
+        "GK2026-WL-01",
+        "GK2026-WL-02",
+        "GK2026-WL-03",
+        "GK2026-WL-04",
+        "GK2026-WL-14",
+        "GK2026-WL-06",
+        "GK2026-WL-08",
+        "GK2026-WL-09",
+        "GK2026-WL-10",
+        "GK2026-WL-11",
+        "GK2026-WL-13",
+        "GK2026-WL-15"
+      ],
+      "source": "20261231-P401扩节schema草案.json",
+      "sourceSha256": "a7cdb7f169fd176f3ab08ff8d9832d8c2e2579de84d027097fc3e4b719a0d618",
+      "draftSectionCount": 42,
+      "draftTypeCount": 42,
+      "buckets": [
+        {
+          "bucketId": "SX-B01",
+          "draftSecId": "DRAFT-SX-B01",
+          "draftTypeId": "DRAFT-SX-B01-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 统计与概率（中位数、离散型随机变量期望、分布列与条件概率）",
+          "questionCount": 3,
+          "questionIds": [
+            "GK2026-SX-01",
+            "GK2026-SX-08",
+            "GK2026-SX-17"
+          ]
+        },
+        {
+          "bucketId": "SX-B02",
+          "draftSecId": "DRAFT-SX-B02",
+          "draftTypeId": "DRAFT-SX-B02-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 平面向量（基本定理与坐标运算）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SX-02"
+          ]
+        },
+        {
+          "bucketId": "SX-B03",
+          "draftSecId": "DRAFT-SX-B03",
+          "draftTypeId": "DRAFT-SX-B03-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 导数及其应用（几何意义、切线方程）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SX-04"
+          ]
+        },
+        {
+          "bucketId": "SX-B04",
+          "draftSecId": "DRAFT-SX-B04",
+          "draftTypeId": "DRAFT-SX-B04-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 圆锥曲线（抛物线、双曲线、椭圆）",
+          "questionCount": 3,
+          "questionIds": [
+            "GK2026-SX-05",
+            "GK2026-SX-12",
+            "GK2026-SX-18"
+          ]
+        },
+        {
+          "bucketId": "SX-B05",
+          "draftSecId": "DRAFT-SX-B05",
+          "draftTypeId": "DRAFT-SX-B05-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 数列（等差数列、等比数列、分组与建模）",
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-SX-07",
+            "GK2026-SX-14"
+          ]
+        },
+        {
+          "bucketId": "SX-B06",
+          "draftSecId": "DRAFT-SX-B06",
+          "draftTypeId": "DRAFT-SX-B06-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 复数（共轭、模、运算）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SX-09"
+          ]
+        },
+        {
+          "bucketId": "SX-B07",
+          "draftSecId": "DRAFT-SX-B07",
+          "draftTypeId": "DRAFT-SX-B07-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 立体几何（空间位置关系、线面平行、距离与二面角）",
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-SX-10",
+            "GK2026-SX-15"
+          ]
+        },
+        {
+          "bucketId": "SX-B08",
+          "draftSecId": "DRAFT-SX-B08",
+          "draftTypeId": "DRAFT-SX-B08-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 直线与圆（位置关系、弦长与最值）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SX-11"
+          ]
+        },
+        {
+          "bucketId": "SX-B09",
+          "draftSecId": "DRAFT-SX-B09",
+          "draftTypeId": "DRAFT-SX-B09-T1",
+          "subjectCode": "SX",
+          "title": "[草案] 解三角形（余弦定理与坐标法）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SX-16"
+          ]
+        },
+        {
+          "bucketId": "HX-B01",
+          "draftSecId": "DRAFT-HX-B01",
+          "draftTypeId": "DRAFT-HX-B01-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 化学与生活（合理饮食与营养物质）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-01"
+          ]
+        },
+        {
+          "bucketId": "HX-B02",
+          "draftSecId": "DRAFT-HX-B02",
+          "draftTypeId": "DRAFT-HX-B02-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 化学实验基本操作与装置评价",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-04"
+          ]
+        },
+        {
+          "bucketId": "HX-B03",
+          "draftSecId": "DRAFT-HX-B03",
+          "draftTypeId": "DRAFT-HX-B03-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 晶体结构与性质（晶胞计算）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-06"
+          ]
+        },
+        {
+          "bucketId": "HX-B04",
+          "draftSecId": "DRAFT-HX-B04",
+          "draftTypeId": "DRAFT-HX-B04-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 分子结构与性质（空间结构、杂化、键角、极性）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-08"
+          ]
+        },
+        {
+          "bucketId": "HX-B05",
+          "draftSecId": "DRAFT-HX-B05",
+          "draftTypeId": "DRAFT-HX-B05-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 有机化合物结构与性质、有机实验、有机合成推断",
+          "questionCount": 3,
+          "questionIds": [
+            "GK2026-HX-09",
+            "GK2026-HX-12",
+            "GK2026-HX-17"
+          ]
+        },
+        {
+          "bucketId": "HX-B06",
+          "draftSecId": "DRAFT-HX-B06",
+          "draftTypeId": "DRAFT-HX-B06-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 无机物转化与配合物（铜及其化合物、ds 区元素）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-10"
+          ]
+        },
+        {
+          "bucketId": "HX-B07",
+          "draftSecId": "DRAFT-HX-B07",
+          "draftTypeId": "DRAFT-HX-B07-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 化学反应原理（反应热、化学平衡与反应机理）",
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-HX-11",
+            "GK2026-HX-19"
+          ]
+        },
+        {
+          "bucketId": "HX-B08",
+          "draftSecId": "DRAFT-HX-B08",
+          "draftTypeId": "DRAFT-HX-B08-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 物质结构与性质综合（事实与结构因素对应）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-13"
+          ]
+        },
+        {
+          "bucketId": "HX-B09",
+          "draftSecId": "DRAFT-HX-B09",
+          "draftTypeId": "DRAFT-HX-B09-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 电化学（光电化学还原、脉冲偏压）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-14"
+          ]
+        },
+        {
+          "bucketId": "HX-B10",
+          "draftSecId": "DRAFT-HX-B10",
+          "draftTypeId": "DRAFT-HX-B10-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 水溶液中的离子平衡（分布系数、电离常数、物料守恒）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-15"
+          ]
+        },
+        {
+          "bucketId": "HX-B11",
+          "draftSecId": "DRAFT-HX-B11",
+          "draftTypeId": "DRAFT-HX-B11-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 化工流程（赤铁矿制备电池级磷酸铁）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-16"
+          ]
+        },
+        {
+          "bucketId": "HX-B12",
+          "draftSecId": "DRAFT-HX-B12",
+          "draftTypeId": "DRAFT-HX-B12-T1",
+          "subjectCode": "HX",
+          "title": "[草案] 实验制备与产率计算（无水三氟甲磺酸镁）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-HX-18"
+          ]
+        },
+        {
+          "bucketId": "SW-B01",
+          "draftSecId": "DRAFT-SW-B01",
+          "draftTypeId": "DRAFT-SW-B01-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 生态工程与绿色低碳生产",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SW-01"
+          ]
+        },
+        {
+          "bucketId": "SW-B02",
+          "draftSecId": "DRAFT-SW-B02",
+          "draftTypeId": "DRAFT-SW-B02-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 细胞间信息交流与细胞信号传导",
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-SW-02",
+            "GK2026-SW-05"
+          ]
+        },
+        {
+          "bucketId": "SW-B03",
+          "draftSecId": "DRAFT-SW-B03",
+          "draftTypeId": "DRAFT-SW-B03-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 干细胞分化、类器官与细胞衰老",
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-SW-03",
+            "GK2026-SW-11"
+          ]
+        },
+        {
+          "bucketId": "SW-B04",
+          "draftSecId": "DRAFT-SW-B04",
+          "draftTypeId": "DRAFT-SW-B04-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 免疫调节、免疫治疗与植物系统获得性抗性",
+          "questionCount": 3,
+          "questionIds": [
+            "GK2026-SW-06",
+            "GK2026-SW-12",
+            "GK2026-SW-15"
+          ]
+        },
+        {
+          "bucketId": "SW-B05",
+          "draftSecId": "DRAFT-SW-B05",
+          "draftTypeId": "DRAFT-SW-B05-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 基因表达调控（转录因子与激素）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SW-08"
+          ]
+        },
+        {
+          "bucketId": "SW-B06",
+          "draftSecId": "DRAFT-SW-B06",
+          "draftTypeId": "DRAFT-SW-B06-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 遗传规律、变异、遗传筛查与基因定位",
+          "questionCount": 4,
+          "questionIds": [
+            "GK2026-SW-09",
+            "GK2026-SW-14",
+            "GK2026-SW-17",
+            "GK2026-SW-19"
+          ]
+        },
+        {
+          "bucketId": "SW-B07",
+          "draftSecId": "DRAFT-SW-B07",
+          "draftTypeId": "DRAFT-SW-B07-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 群落、种间关系与生态位",
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-SW-13",
+            "GK2026-SW-20"
+          ]
+        },
+        {
+          "bucketId": "SW-B08",
+          "draftSecId": "DRAFT-SW-B08",
+          "draftTypeId": "DRAFT-SW-B08-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 神经调节与脑机接口",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SW-16"
+          ]
+        },
+        {
+          "bucketId": "SW-B09",
+          "draftSecId": "DRAFT-SW-B09",
+          "draftTypeId": "DRAFT-SW-B09-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 基因工程与基因编辑（PCR、限制酶、碱基编辑）",
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-SW-18",
+            "GK2026-SW-22"
+          ]
+        },
+        {
+          "bucketId": "SW-B10",
+          "draftSecId": "DRAFT-SW-B10",
+          "draftTypeId": "DRAFT-SW-B10-T1",
+          "subjectCode": "SW",
+          "title": "[草案] 植物逆境响应与磷吸收调控（泛素连接酶 Ubl）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-SW-21"
+          ]
+        },
+        {
+          "bucketId": "WL-B01",
+          "draftSecId": "DRAFT-WL-B01",
+          "draftTypeId": "DRAFT-WL-B01-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 原子核与核反应（核反应方程配平）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-01"
+          ]
+        },
+        {
+          "bucketId": "WL-B02",
+          "draftSecId": "DRAFT-WL-B02",
+          "draftTypeId": "DRAFT-WL-B02-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 光电效应与量子初步",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-02"
+          ]
+        },
+        {
+          "bucketId": "WL-B03",
+          "draftSecId": "DRAFT-WL-B03",
+          "draftTypeId": "DRAFT-WL-B03-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 热学（理想气体状态方程与分子动理论）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-03"
+          ]
+        },
+        {
+          "bucketId": "WL-B04",
+          "draftSecId": "DRAFT-WL-B04",
+          "draftTypeId": "DRAFT-WL-B04-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 静电场（场强、电势、电势能、带电粒子加速）",
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-WL-04",
+            "GK2026-WL-14"
+          ]
+        },
+        {
+          "bucketId": "WL-B05",
+          "draftSecId": "DRAFT-WL-B05",
+          "draftTypeId": "DRAFT-WL-B05-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 万有引力与天体运动（开普勒第三定律）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-06"
+          ]
+        },
+        {
+          "bucketId": "WL-B06",
+          "draftSecId": "DRAFT-WL-B06",
+          "draftTypeId": "DRAFT-WL-B06-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 交变电流与理想变压器",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-08"
+          ]
+        },
+        {
+          "bucketId": "WL-B07",
+          "draftSecId": "DRAFT-WL-B07",
+          "draftTypeId": "DRAFT-WL-B07-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 圆周运动（竖直圆环、向心力与机械能）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-09"
+          ]
+        },
+        {
+          "bucketId": "WL-B08",
+          "draftSecId": "DRAFT-WL-B08",
+          "draftTypeId": "DRAFT-WL-B08-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 平抛与斜抛运动（包络与最小速率）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-10"
+          ]
+        },
+        {
+          "bucketId": "WL-B09",
+          "draftSecId": "DRAFT-WL-B09",
+          "draftTypeId": "DRAFT-WL-B09-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 电学实验（电阻率测量、图像与误差）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-11"
+          ]
+        },
+        {
+          "bucketId": "WL-B10",
+          "draftSecId": "DRAFT-WL-B10",
+          "draftTypeId": "DRAFT-WL-B10-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 机械波（传播方向、波长周期、振动时间）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-13"
+          ]
+        },
+        {
+          "bucketId": "WL-B11",
+          "draftSecId": "DRAFT-WL-B11",
+          "draftTypeId": "DRAFT-WL-B11-T1",
+          "subjectCode": "WL",
+          "title": "[草案] 动量与能量（弹性正碰、斜面往返、多次碰撞）",
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-WL-15"
+          ]
+        }
+      ],
+      "action": "owner 逐桶决定采纳/合并/驳回；采纳时定义正式节/题型 ID、nodeIds 与关键词，并确认节存在于 knowledge/map.json；同一节可合并多桶。",
+      "countUnit": "42 桶 / 61 题",
+      "ownerDecision": "",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "packageId": "WP3-YWYY-12",
+      "title": "语文/英语整科建节：12 节 / 33 题型 / 89 题",
+      "questionCount": 89,
+      "questionIds": [
+        "GK2026-YW-01",
+        "GK2026-YW-02",
+        "GK2026-YW-03",
+        "GK2026-YW-04",
+        "GK2026-YW-05",
+        "GK2026-YW-06",
+        "GK2026-YW-07",
+        "GK2026-YW-08",
+        "GK2026-YW-09",
+        "GK2026-YW-10",
+        "GK2026-YW-11",
+        "GK2026-YW-12",
+        "GK2026-YW-13",
+        "GK2026-YW-14",
+        "GK2026-YW-15",
+        "GK2026-YW-16",
+        "GK2026-YW-17",
+        "GK2026-YW-18",
+        "GK2026-YW-19",
+        "GK2026-YW-20",
+        "GK2026-YW-21",
+        "GK2026-YW-22",
+        "GK2026-YY-01",
+        "GK2026-YY-02",
+        "GK2026-YY-03",
+        "GK2026-YY-04",
+        "GK2026-YY-05",
+        "GK2026-YY-06",
+        "GK2026-YY-07",
+        "GK2026-YY-08",
+        "GK2026-YY-09",
+        "GK2026-YY-10",
+        "GK2026-YY-11",
+        "GK2026-YY-12",
+        "GK2026-YY-13",
+        "GK2026-YY-14",
+        "GK2026-YY-15",
+        "GK2026-YY-16",
+        "GK2026-YY-17",
+        "GK2026-YY-18",
+        "GK2026-YY-19",
+        "GK2026-YY-20",
+        "GK2026-YY-21",
+        "GK2026-YY-22",
+        "GK2026-YY-23",
+        "GK2026-YY-24",
+        "GK2026-YY-25",
+        "GK2026-YY-26",
+        "GK2026-YY-27",
+        "GK2026-YY-28",
+        "GK2026-YY-29",
+        "GK2026-YY-30",
+        "GK2026-YY-31",
+        "GK2026-YY-32",
+        "GK2026-YY-33",
+        "GK2026-YY-34",
+        "GK2026-YY-35",
+        "GK2026-YY-36",
+        "GK2026-YY-37",
+        "GK2026-YY-38",
+        "GK2026-YY-39",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-42",
+        "GK2026-YY-43",
+        "GK2026-YY-44",
+        "GK2026-YY-45",
+        "GK2026-YY-46",
+        "GK2026-YY-47",
+        "GK2026-YY-48",
+        "GK2026-YY-49",
+        "GK2026-YY-50",
+        "GK2026-YY-51",
+        "GK2026-YY-52",
+        "GK2026-YY-53",
+        "GK2026-YY-54",
+        "GK2026-YY-55",
+        "GK2026-YY-56",
+        "GK2026-YY-57",
+        "GK2026-YY-58",
+        "GK2026-YY-59",
+        "GK2026-YY-60",
+        "GK2026-YY-61",
+        "GK2026-YY-62",
+        "GK2026-YY-63",
+        "GK2026-YY-64",
+        "GK2026-YY-65",
+        "GK2026-YY-66",
+        "GK2026-YY-67"
+      ],
+      "source": "20261231-P401语文英语整科建节设计草案.json",
+      "sourceSha256": "844cbeeba9f936b61d17b3980c690eabc7f40b4699f100743f4877a419c20260",
+      "draftSectionCount": 12,
+      "draftTypeCount": 33,
+      "bySubject": [
+        {
+          "subjectCode": "YW",
+          "sectionCount": 7,
+          "typeCount": 22,
+          "questionCount": 22
+        },
+        {
+          "subjectCode": "YY",
+          "sectionCount": 5,
+          "typeCount": 11,
+          "questionCount": 67
+        }
+      ],
+      "mapPrerequisite": {
+        "checked": true,
+        "liveMapSectionsFound": 0,
+        "requiresMapSections": 12,
+        "finding": "P-401 build-relations.mjs 要求 types.json 的每个节都在 content/knowledge/map.json 中存在，且题型 nodeIds 必须命中该节 nodes；live map 的 YW/YY 只有教材单元节（YW 43 节 / YY 41 节），没有本草案 12 个 exam 域节。",
+        "options": [
+          "A：P-301/P-206 在 map 增补 12 个 exam 域节及 nodes，再由 P-401 owner 落 types.json（改动跨项目，需总装协调）",
+          "B：P-401 owner 改造 build-relations，对 exam 域节豁免教材 map 校验并单独维护 exam 节 nodes（代码改动在 P-401）"
+        ],
+        "ownerDecision": ""
+      },
+      "action": "先由 P-401 owner 与 P-301/P-206 决定 map 前置选项 A（map 增补 12 个 exam 域节）或 B（build-relations 支持 exam 域节）；再决定语文学科是否合并过细题型（22 题 1 题 1 型）。",
+      "countUnit": "12 节 / 33 题型 / 89 题",
+      "ownerDecision": "",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "packageId": "WP4-PARTIAL-5",
+      "title": "部分可用 5 题：13 选项归属决策",
+      "questionCount": 5,
+      "questionIds": [
+        "GK2026-HX-03",
+        "GK2026-HX-07",
+        "GK2026-SW-10",
+        "GK2026-SX-03",
+        "GK2026-WL-12"
+      ],
+      "source": "20261231-P401五题部分可用-归属决策单.json",
+      "sourceSha256": "b6480ed331839eead88d51a7d7de9450898f704c9c18ecf1d8d6a490e2139d40",
+      "optionCount": 13,
+      "rows": [
+        {
+          "questionId": "GK2026-HX-03",
+          "subjectCode": "HX",
+          "recommendedOptionId": "A",
+          "optionCount": 3,
+          "ownerDecision": ""
+        },
+        {
+          "questionId": "GK2026-HX-07",
+          "subjectCode": "HX",
+          "recommendedOptionId": "A",
+          "optionCount": 2,
+          "ownerDecision": ""
+        },
+        {
+          "questionId": "GK2026-SW-10",
+          "subjectCode": "SW",
+          "recommendedOptionId": "A",
+          "optionCount": 2,
+          "ownerDecision": ""
+        },
+        {
+          "questionId": "GK2026-SX-03",
+          "subjectCode": "SX",
+          "recommendedOptionId": "A",
+          "optionCount": 3,
+          "ownerDecision": ""
+        },
+        {
+          "questionId": "GK2026-WL-12",
+          "subjectCode": "WL",
+          "recommendedOptionId": "B",
+          "optionCount": 3,
+          "ownerDecision": ""
+        }
+      ],
+      "action": "owner 逐题在 A/B/C 选项中选定（或另定）；选定后按选项的扩题型/主挂+另扩方案落库；ownerDecision 当前全空。",
+      "countUnit": "5 题 / 13 选项",
+      "ownerDecision": "",
+      "advisory": true,
+      "writesP401": false
+    }
+  ]
+}

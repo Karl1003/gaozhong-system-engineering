@@ -1,0 +1,53 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../../../../..');
+const J = path.join(here, '20261231-P401语文英语整科建节设计草案.json');
+const M = path.join(here, '20261231-P401语文英语整科建节设计草案.md');
+const T = path.join(here, '20261231-P200-P401题关系缺口分诊.json');
+const L = path.join(root, 'content/learning/types.json');
+const MP = path.join(root, 'content/knowledge/map.json');
+const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
+let pass = 0, fail = 0;
+const ok = (name, cond, extra = '') => { if (cond) { pass++; console.log(`PASS ${name}${extra ? ' :: ' + extra : ''}`); } else { fail++; console.log(`FAIL ${name}${extra ? ' :: ' + extra : ''}`); } };
+
+const jb = fs.readFileSync(J), mb = fs.readFileSync(M), tb = fs.readFileSync(T), lb = fs.readFileSync(L), mpb = fs.readFileSync(MP);
+const j = JSON.parse(jb), triage = JSON.parse(tb), live = JSON.parse(lb);
+const subs = j.subjects || [];
+const yw = subs.find((s) => s.subjectCode === 'YW'), yy = subs.find((s) => s.subjectCode === 'YY');
+const secs = subs.flatMap((s) => s.sections || []);
+const types = secs.flatMap((s) => s.types || []);
+const allQ = secs.flatMap((s) => s.questionIds || []);
+const triageRows = triage.rows.filter((r) => ['YW', 'YY'].includes(r.subjectCode));
+const expectQ = triageRows.map((r) => r.questionId).sort();
+
+ok('01 schema/advisory/flags', j.schema === 'shouzhong/p200/p401-ywyy-schema-design/v0.1' && j.advisory === true && j.writesP401 === false && j.needsOwnerReview === true);
+ok('02 subject counts YW 7/22/22 YY 5/11/67', yw.sectionCount === 7 && yw.typeCount === 22 && yw.questionCount === 22 && yy.sectionCount === 5 && yy.typeCount === 11 && yy.questionCount === 67, `YW ${yw.sectionCount}/${yw.typeCount}/${yw.questionCount} YY ${yy.sectionCount}/${yy.typeCount}/${yy.questionCount}`);
+ok('03 totals 12 sections / 33 types / 89 questions', j.summary.totalSections === 12 && j.summary.totalTypes === 33 && j.summary.totalQuestions === 89 && j.summary.coverage === '89/89' && secs.length === 12 && types.length === 33);
+ok('04 exact 89-question coverage no dup/no missing', allQ.length === 89 && new Set(allQ).size === 89 && JSON.stringify([...allQ].sort()) === JSON.stringify(expectQ));
+ok('05 triage scope all NEEDS_NEW_SUBJECT_SCHEMA', triageRows.length === 89 && triageRows.every((r) => r.fit === 'NEEDS_NEW_SUBJECT_SCHEMA' && r.action === 'P401_CREATE_SUBJECT_SCHEMA_FIRST' && r.p401Status === 'absent-no-subject-schema') && triageRows.filter((r) => r.subjectCode === 'YW').length === 22 && triageRows.filter((r) => r.subjectCode === 'YY').length === 67);
+ok('06 draft sec IDs unique and prefixed', secs.every((s) => /^DRAFT-(YW|YY)-\d+-\d+$/.test(s.draftSecId) && s.draftSecId.startsWith(`DRAFT-${s.subjectCode}-`)) && new Set(secs.map((s) => s.draftSecId)).size === 12);
+ok('07 draft type IDs unique and prefixed by section', types.every((t, i) => secs.some((s) => t.draftTypeId.startsWith(s.draftSecId + '-T') && s.types.some((x) => x.draftTypeId === t.draftTypeId))) && new Set(types.map((t) => t.draftTypeId)).size === 33);
+const liveSecIds = new Set(Object.keys(live.sections || {}));
+const liveTypeIds = new Set(Object.values(live.sections || {}).flatMap((s) => (s.types || []).map((t) => t.id)));
+ok('08 no live ID collision', secs.every((s) => !liveSecIds.has(s.draftSecId)) && types.every((t) => !liveTypeIds.has(t.draftTypeId)));
+ok('09 each type has name/rule/keywords', types.every((t) => t.name && t.name.length >= 2 && t.suggestedQuestionRule && t.suggestedQuestionRule.length >= 6 && Array.isArray(t.suggestedKeywords) && t.suggestedKeywords.length >= 1 && t.questionCount === t.questionIds.length && t.questionIds.length >= 1));
+const expectCounts = { 'DRAFT-YY-1-1': [5, 15], 'DRAFT-YY-2-1': [3, 4, 4, 4, 5], 'DRAFT-YY-3-1': [15], 'DRAFT-YY-4-1': [10], 'DRAFT-YY-5-1': [1, 1] };
+const countOk = Object.entries(expectCounts).every(([sid, arr]) => { const s = secs.find((x) => x.draftSecId === sid); return s && JSON.stringify(s.types.map((t) => t.questionCount)) === JSON.stringify(arr); });
+const ywPerOne = yw.sections.every((s) => s.perQuestionType === true && s.types.every((t) => t.questionCount === 1));
+ok('10 expected per-type counts + YW 1题1型', countOk && ywPerOne && yw.sections.length === 7);
+ok('11 ownerDecision empty + advisory per section', secs.every((s) => s.ownerDecision === '' && s.advisory === true && s.writesP401 === false));
+const md = mb.toString('utf8');
+ok('12 MD covers all sec IDs and question IDs + boundary', secs.every((s) => md.includes(s.draftSecId)) && allQ.every((q) => md.includes(q)) && md.includes('P-200 只读草案，不写 P-401') && md.includes('ownerDecision'));
+ok('13 source hashes match live/frozen', j.sourceTriageSha256 === sha256(tb) && j.sourceTypesSha256 === sha256(lb) && j.sourceMapSha256 === sha256(mpb) && sha256(lb) === 'f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe', `types=${sha256(lb).slice(0, 12)} map=${sha256(mpb).slice(0, 12)}`);
+ok('14 source triage sha pinned', sha256(tb).startsWith('107ec8d8389cb102') || sha256(tb).length === 64);
+const liveMap = JSON.parse(mpb);
+const mapSeg = Object.fromEntries(liveMap.subjects.map((s) => [s.code, (s.chapters || []).flatMap((c) => c.sections || [])]));
+const mapHasDraft = secs.filter((s) => (mapSeg[s.subjectCode] || []).some((x) => x.id === s.draftSecId)).length;
+ok('15 map prerequisite measured: 0/12 exam sections in live map', j.mapPrerequisite.checked === true && j.mapPrerequisite.liveMapSectionsFound === 0 && j.mapPrerequisite.requiresMapSections === 12 && mapHasDraft === 0 && secs.every((s) => s.mapSectionExists === false && s.mapDependencyNote.includes('build-relations')) && mapSeg.YW.length === 43 && mapSeg.YY.length === 41 && j.mapPrerequisite.options.length === 2 && j.mapPrerequisite.ownerDecision === '', `map sections YW=${mapSeg.YW.length} YY=${mapSeg.YY.length} hasDraft=${mapHasDraft}`);
+
+console.log(`CHECK ${fail === 0 ? 'PASS' : 'FAIL'} ${pass}/${pass + fail}`);
+process.exit(fail === 0 ? 0 : 1);

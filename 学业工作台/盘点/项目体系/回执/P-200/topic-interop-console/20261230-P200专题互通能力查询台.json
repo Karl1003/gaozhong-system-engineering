@@ -1,6 +1,6 @@
 {
   "schema": "shouzhong/p200/topic-interop-console/v1.0",
-  "generatedAt": "2026-12-31T00:43:06+08:00",
+  "generatedAt": "2026-12-31T07:48:15+08:00",
   "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.7，P-209 扫描时 live state 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
@@ -112,8 +112,8 @@
     "gapsTotal": 71,
     "liveStatesMissing": [],
     "liveStateReceiptMissing": [],
-    "p209StateUpdatedAt": "2026-12-30T22:48:00+08:00",
-    "p209ReceiptBytes": 12599
+    "p209StateUpdatedAt": "2026-12-31T07:39:41+08:00",
+    "p209ReceiptBytes": 12018
   },
   "topics": [
     {
@@ -474,10 +474,10 @@
       "ownership": "外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收",
       "role": "外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引",
       "status": "进行中",
-      "stateUpdatedAt": "2026-12-30T22:48:00+08:00",
-      "stateLastReceipt": "回执/P-209/20261230-应试专项冲刺-英语67题方法卡.md",
+      "stateUpdatedAt": "2026-12-31T07:39:41+08:00",
+      "stateLastReceipt": "回执/P-209/20261231-应试专项冲刺-英语67题整卷闭环.md",
       "stateLastReceiptExists": true,
-      "nextActionHead": "下一棒：①英语 v14 接整卷闭环（67 题 150 分、120 分钟；客观+填空 110 分可自动判，应用文 15 与读后续写 25 只自评/教师评；听力 1—20 无音频，需另配音频或如实标“听后复盘”）；②语文 v13 接整卷闭环（9 单选 30 分自动判、12 简答 60 分逐问自评、作文 60 分自评/教师评，150 分钟待核）；③给 v12/v11/v13/v14 补 P-200 适配器投影（fixture-only，不伪造",
+      "nextActionHead": "下一棒：①英语 v15 整卷闭环已完成（隔离样板），听力 1—20 真实音频、作文 66/67 教师评阅/自动评分、67 张方法卡教师审定仍挂缺口；②语文 v13 接整卷闭环（9 单选 30 分自动判、12 简答 60 分逐问自评、作文 60 分自评/教师评，150 分钟待核；参照 v15 材料组/交卷后三问/回炉/刷新恢复）；③给 v11/v12/v14/v15 补 P-200 适配器投影（fixture-only，不伪造题关系），并",
       "canonical": [
         {
           "path": "回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
@@ -1470,21 +1470,21 @@
   ],
   "p209": {
     "status": "进行中",
-    "stateUpdatedAt": "2026-12-30T22:48:00+08:00",
-    "lastReceipt": "回执/P-209/20261230-应试专项冲刺-英语67题方法卡.md",
+    "stateUpdatedAt": "2026-12-31T07:39:41+08:00",
+    "lastReceipt": "回执/P-209/20261231-应试专项冲刺-英语67题整卷闭环.md",
     "lastReceiptMeta": {
-      "path": "回执/P-209/20261230-应试专项冲刺-英语67题方法卡.md",
+      "path": "回执/P-209/20261231-应试专项冲刺-英语67题整卷闭环.md",
       "exists": true,
-      "bytes": 12599,
-      "sha256": "633402bca9aa4167159e9e031cfdd6ddc1071b02e13e41e90a84b64d2725cebe"
+      "bytes": 12018,
+      "sha256": "27f213d1d1aa73821bf21ecc66d840cac7689540f7b6aaee4f32936e2f144508"
     },
-    "lastReceiptTitle": "2026-12-30 应试专项冲刺回执 · 英语 67 题五步方法卡（v14）与整卷调用卡 v0.7",
+    "lastReceiptTitle": "2026-12-31 应试专项冲刺回执 · 英语 67 题整卷闭环（v15）",
     "q1": "closed",
     "q2": "answered",
     "q3": "answered",
     "q4": "closed",
     "q5": "closed",
-    "q6": "open（仅剩 ④ 最小补丁包；v13/v14 方法卡回执未写补丁代码，正式 v2-split 接入仍 0 题）",
+    "q6": "open（仅剩 ④ 最小补丁包；v13/v14 方法卡与 v15 英语整卷回执未写补丁代码，正式 v2-split 接入仍 0 题）",
     "q7": "open（可选 CSV）",
     "q8": "open（draft→verified 复核计划）",
     "methodCards": {
@@ -1875,6 +1875,146 @@
           "exists": true,
           "bytes": 13923,
           "sha256": "b6480ed331839eead88d51a7d7de9450898f704c9c18ecf1d8d6a490e2139d40"
+        }
+      },
+      "ywyySchemaDesign": {
+        "sections": 12,
+        "types": 33,
+        "questions": 89,
+        "coverage": "89/89",
+        "bySubject": [
+          {
+            "subjectCode": "YW",
+            "sectionCount": 7,
+            "typeCount": 22,
+            "questionCount": 22
+          },
+          {
+            "subjectCode": "YY",
+            "sectionCount": 5,
+            "typeCount": 11,
+            "questionCount": 67
+          }
+        ],
+        "mapLiveSectionsFound": 0,
+        "mapRequiresSections": 12,
+        "mapOptions": 2,
+        "ownerDecisionPolicy": "leave-blank-for-P401-owner",
+        "advisory": true,
+        "writesP401": false,
+        "md": "回执/P-200/p401-schema-gap-triage/20261231-P401语文英语整科建节设计草案.md",
+        "json": "回执/P-200/p401-schema-gap-triage/20261231-P401语文英语整科建节设计草案.json",
+        "source": "回执/P-200/p401-schema-gap-triage/20261231-P401语文英语整科建节设计草案.json",
+        "sourceMeta": {
+          "path": "回执/P-200/p401-schema-gap-triage/20261231-P401语文英语整科建节设计草案.json",
+          "exists": true,
+          "bytes": 53957,
+          "sha256": "844cbeeba9f936b61d17b3980c690eabc7f40b4699f100743f4877a419c20260"
+        }
+      },
+      "ownerDecisionBoard": {
+        "packages": [
+          {
+            "packageId": "WP1-DIRECT-5",
+            "questionCount": 5,
+            "ownerDecision": ""
+          },
+          {
+            "packageId": "WP2-EXPAND-42",
+            "questionCount": 61,
+            "ownerDecision": ""
+          },
+          {
+            "packageId": "WP3-YWYY-12",
+            "questionCount": 89,
+            "ownerDecision": ""
+          },
+          {
+            "packageId": "WP4-PARTIAL-5",
+            "questionCount": 5,
+            "ownerDecision": ""
+          }
+        ],
+        "assignedTotal": 160,
+        "uniqueAssigned": 160,
+        "duplicate": 0,
+        "missing": 0,
+        "projectionActive": 158,
+        "projectionBase": 163,
+        "projectionRatio": "158/163 (96.93%)",
+        "afterAllSections": 112,
+        "afterAllTypes": 248,
+        "ownerDecisionPolicy": "leave-blank-for-P401-owner",
+        "advisory": true,
+        "writesP401": false,
+        "md": "回执/P-200/p401-schema-gap-triage/20261231-P401题关系补齐-owner总决策板.md",
+        "json": "回执/P-200/p401-schema-gap-triage/20261231-P401题关系补齐-owner总决策板.json",
+        "source": "回执/P-200/p401-schema-gap-triage/20261231-P401题关系补齐-owner总决策板.json",
+        "sourceMeta": {
+          "path": "回执/P-200/p401-schema-gap-triage/20261231-P401题关系补齐-owner总决策板.json",
+          "exists": true,
+          "bytes": 28095,
+          "sha256": "78df4b57d60f2737f52c20faed5034beb185cfe5ee434956ee7fc0264e2be61e"
+        }
+      },
+      "optionASimulation": {
+        "conclusion": "OPTION_A_STRUCTURALLY_VALID_BASELINE_BLOCKED_BY_MAP",
+        "baselineOk": false,
+        "baselineErrors": 12,
+        "baselineDraftSectionsOk": 0,
+        "optionAOk": true,
+        "optionASectionsOk": 70,
+        "optionASectionsTotal": 70,
+        "optionATypesOk": 206,
+        "optionATypesTotal": 206,
+        "keywordTypesHit": 33,
+        "keywordTypesTotal": 33,
+        "keywordQuestionsHit": 89,
+        "keywordQuestionsTotal": 89,
+        "advisory": true,
+        "writesP401": false,
+        "json": "回执/P-200/p401-schema-gap-triage/20261231-P401语文英语-map选项A结构模拟.json",
+        "source": "回执/P-200/p401-schema-gap-triage/20261231-P401语文英语-map选项A结构模拟.json",
+        "sourceMeta": {
+          "path": "回执/P-200/p401-schema-gap-triage/20261231-P401语文英语-map选项A结构模拟.json",
+          "exists": true,
+          "bytes": 1867,
+          "sha256": "e7f586db2c23bdf4ecadf17c9bddf4d601b97148f6c01c4f5d32c53cca31a4db"
+        }
+      },
+      "mapExamSectionsProposal": {
+        "chapters": 2,
+        "sections": 12,
+        "types": 33,
+        "questions": 89,
+        "nodes": 45,
+        "nodeRefsResolved": 66,
+        "nodeRefsTotal": 66,
+        "strippedDraftCollisionCount": 12,
+        "suggestedIdCollisionCount": 0,
+        "chapterIds": [
+          "YW-EXAM",
+          "YY-EXAM"
+        ],
+        "owners": {
+          "proposer": "P-200",
+          "mapOwner": "P-301",
+          "schemaOwner": "P-401",
+          "coordinate": [
+            "P-206"
+          ]
+        },
+        "advisory": true,
+        "writesMap": false,
+        "writesP401": false,
+        "md": "回执/P-200/p401-schema-gap-triage/20261231-P301-map-exam域12节增补提案.md",
+        "json": "回执/P-200/p401-schema-gap-triage/20261231-P301-map-exam域12节增补提案.json",
+        "source": "回执/P-200/p401-schema-gap-triage/20261231-P301-map-exam域12节增补提案.json",
+        "sourceMeta": {
+          "path": "回执/P-200/p401-schema-gap-triage/20261231-P301-map-exam域12节增补提案.json",
+          "exists": true,
+          "bytes": 17791,
+          "sha256": "06db9749a29d3477baf7b86636f65b798c27bc8313e49414698578daa49af1e3"
         }
       }
     },

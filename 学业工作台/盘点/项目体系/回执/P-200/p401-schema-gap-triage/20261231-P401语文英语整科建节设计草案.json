@@ -1,0 +1,1318 @@
+{
+  "schema": "shouzhong/p200/p401-ywyy-schema-design/v0.1",
+  "generatedAt": "2026-12-30T23:48:13.069Z",
+  "advisory": true,
+  "writesP401": false,
+  "needsOwnerReview": true,
+  "boundary": "P-200 只读设计草案：为 89 条 NEEDS_NEW_SUBJECT_SCHEMA（YW 22 / YY 67）给出 12 节/33 题型 DRAFT-* 草案与逐题归属，不写 P-401 types.json/question-map.json/content；所有 ownerDecision 留空由 P-401 owner 定。",
+  "sourceTriageSha256": "107ec8d8389cb102ae1101699a2a356a9236cdf7e31650295ea86c6e5ed4b128",
+  "sourceTypesSha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe",
+  "sourceMapSha256": "57a77d89c903b7fb72234e604f60530956ef7d7bfced03ec29c75ef44b9f24bd",
+  "mapPrerequisite": {
+    "checked": true,
+    "liveMapSectionsFound": 0,
+    "requiresMapSections": 12,
+    "finding": "P-401 build-relations.mjs 要求 types.json 的每个节都在 content/knowledge/map.json 中存在，且题型 nodeIds 必须命中该节 nodes；live map 的 YW/YY 只有教材单元节（YW 43 节 / YY 41 节），没有本草案 12 个 exam 域节。",
+    "options": [
+      "A：P-301/P-206 在 map 增补 12 个 exam 域节及 nodes，再由 P-401 owner 落 types.json（改动跨项目，需总装协调）",
+      "B：P-401 owner 改造 build-relations，对 exam 域节豁免教材 map 校验并单独维护 exam 节 nodes（代码改动在 P-401）"
+    ],
+    "ownerDecision": ""
+  },
+  "summary": {
+    "subjects": [
+      {
+        "subjectCode": "YW",
+        "sectionCount": 7,
+        "typeCount": 22,
+        "questionCount": 22
+      },
+      {
+        "subjectCode": "YY",
+        "sectionCount": 5,
+        "typeCount": 11,
+        "questionCount": 67
+      }
+    ],
+    "totalSections": 12,
+    "totalTypes": 33,
+    "totalQuestions": 89,
+    "coverage": "89/89",
+    "perQuestionOneTypeSubjects": [
+      "YW"
+    ]
+  },
+  "subjects": [
+    {
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "sectionCount": 7,
+      "typeCount": 22,
+      "questionCount": 22,
+      "sections": [
+        {
+          "draftSecId": "DRAFT-YW-1-1",
+          "subjectCode": "YW",
+          "subjectName": "语文",
+          "title": "信息类文本阅读",
+          "typeCount": 5,
+          "questionCount": 5,
+          "questionIds": [
+            "GK2026-YW-01",
+            "GK2026-YW-02",
+            "GK2026-YW-03",
+            "GK2026-YW-04",
+            "GK2026-YW-05"
+          ],
+          "perQuestionType": true,
+          "granularityNote": "本草案 1 题 1 题型，粒度较细；owner 可先按此落节，跨年题再合并同义题型。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YW-1-1-T1",
+              "name": "信息筛选与整合（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-01"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）"
+              ],
+              "suggestedQuestionRule": "看到「信息筛选与整合」相关题干/设问时归入本型；信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）（单选题）",
+              "suggestedKeywords": [
+                "信息筛选与整合",
+                "信息类文本阅读",
+                "人物通讯",
+                "科研报道",
+                "筛选并整合文中信息"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "信息类文本阅读",
+                "信息筛选与整合"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-1-1-T2",
+              "name": "信息比对与逻辑推断（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-02"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "信息类文本阅读（信息比对与逻辑推断）"
+              ],
+              "suggestedQuestionRule": "看到「信息比对与逻辑推断」相关题干/设问时归入本型；信息类文本阅读（信息比对与逻辑推断）（单选题）",
+              "suggestedKeywords": [
+                "信息比对与逻辑推断",
+                "信息类文本阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "信息类文本阅读",
+                "信息比对与逻辑推断"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-1-1-T3",
+              "name": "新闻作品写作特点分析（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-03"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "信息类文本阅读（新闻作品写作特点分析）"
+              ],
+              "suggestedQuestionRule": "看到「新闻作品写作特点分析」相关题干/设问时归入本型；信息类文本阅读（新闻作品写作特点分析）（单选题）",
+              "suggestedKeywords": [
+                "新闻作品写作特点分析",
+                "信息类文本阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "信息类文本阅读",
+                "新闻作品写作特点分析"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-1-1-T4",
+              "name": "概括要点（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-04"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）"
+              ],
+              "suggestedQuestionRule": "看到「概括要点」相关题干/设问时归入本型；信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）（简答题）",
+              "suggestedKeywords": [
+                "概括要点",
+                "信息类文本阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "信息类文本阅读",
+                "概括要点"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-1-1-T5",
+              "name": "基于文本提出采访问题并说明理由（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-05"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "信息类文本阅读（基于文本提出采访问题并说明理由）"
+              ],
+              "suggestedQuestionRule": "看到「基于文本提出采访问题并说明理由」相关题干/设问时归入本型；信息类文本阅读（基于文本提出采访问题并说明理由）（简答题）",
+              "suggestedKeywords": [
+                "基于文本提出采访问题并说明理由",
+                "信息类文本阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "信息类文本阅读",
+                "基于文本提出采访问题并说明理由"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YW-2-1",
+          "subjectCode": "YW",
+          "subjectName": "语文",
+          "title": "文学类文本阅读",
+          "typeCount": 4,
+          "questionCount": 4,
+          "questionIds": [
+            "GK2026-YW-06",
+            "GK2026-YW-07",
+            "GK2026-YW-08",
+            "GK2026-YW-09"
+          ],
+          "perQuestionType": true,
+          "granularityNote": "本草案 1 题 1 题型，粒度较细；owner 可先按此落节，跨年题再合并同义题型。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YW-2-1-T1",
+              "name": "内容与艺术特色分析鉴赏（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-06"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "文学类文本阅读（小说内容与艺术特色分析鉴赏）"
+              ],
+              "suggestedQuestionRule": "看到「内容与艺术特色分析鉴赏」相关题干/设问时归入本型；文学类文本阅读（小说内容与艺术特色分析鉴赏）（单选题）",
+              "suggestedKeywords": [
+                "内容与艺术特色分析鉴赏",
+                "文学类文本阅读",
+                "小说内容与艺术特色分析鉴赏"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文学类文本阅读",
+                "内容与艺术特色分析鉴赏"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-2-1-T2",
+              "name": "画线句理解与分析（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-07"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "文学类文本阅读（画线句理解与分析）"
+              ],
+              "suggestedQuestionRule": "看到「画线句理解与分析」相关题干/设问时归入本型；文学类文本阅读（画线句理解与分析）（单选题）",
+              "suggestedKeywords": [
+                "画线句理解与分析",
+                "文学类文本阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文学类文本阅读",
+                "画线句理解与分析"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-2-1-T3",
+              "name": "描写真切感的表达方式分析（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-08"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "文学类文本阅读（分析描写真切感的表达方式）"
+              ],
+              "suggestedQuestionRule": "看到「描写真切感的表达方式分析」相关题干/设问时归入本型；文学类文本阅读（分析描写真切感的表达方式）（简答题）",
+              "suggestedKeywords": [
+                "描写真切感的表达方式分析",
+                "文学类文本阅读",
+                "分析描写真切感的表达方式"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文学类文本阅读",
+                "描写真切感的表达方式分析"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-2-1-T4",
+              "name": "语境补写（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-09"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "文学类文本阅读（语境补写：符合人物与情境的文字）"
+              ],
+              "suggestedQuestionRule": "看到「语境补写」相关题干/设问时归入本型；文学类文本阅读（语境补写：符合人物与情境的文字）（简答题）",
+              "suggestedKeywords": [
+                "语境补写",
+                "文学类文本阅读",
+                "符合人物与情境的文字"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文学类文本阅读",
+                "语境补写"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YW-3-1",
+          "subjectCode": "YW",
+          "subjectName": "语文",
+          "title": "文言文阅读",
+          "typeCount": 5,
+          "questionCount": 5,
+          "questionIds": [
+            "GK2026-YW-10",
+            "GK2026-YW-11",
+            "GK2026-YW-12",
+            "GK2026-YW-13",
+            "GK2026-YW-14"
+          ],
+          "perQuestionType": true,
+          "granularityNote": "本草案 1 题 1 题型，粒度较细；owner 可先按此落节，跨年题再合并同义题型。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YW-3-1-T1",
+              "name": "断句（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-10"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "文言文阅读（断句）"
+              ],
+              "suggestedQuestionRule": "看到「断句」相关题干/设问时归入本型；文言文阅读（断句）（简答题）",
+              "suggestedKeywords": [
+                "断句",
+                "文言文阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文言文阅读",
+                "断句"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-3-1-T2",
+              "name": "实词与课内词义用法比较（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-11"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "文言文阅读（实词与课内文言词义、用法比较）"
+              ],
+              "suggestedQuestionRule": "看到「实词与课内词义用法比较」相关题干/设问时归入本型；文言文阅读（实词与课内文言词义、用法比较）（单选题）",
+              "suggestedKeywords": [
+                "实词与课内词义用法比较",
+                "文言文阅读",
+                "实词与课内文言词义",
+                "用法比较"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文言文阅读",
+                "实词与课内词义用法比较"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-3-1-T3",
+              "name": "内容概述与细节比对（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-12"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "文言文阅读（内容概述与细节比对）"
+              ],
+              "suggestedQuestionRule": "看到「内容概述与细节比对」相关题干/设问时归入本型；文言文阅读（内容概述与细节比对）（单选题）",
+              "suggestedKeywords": [
+                "内容概述与细节比对",
+                "文言文阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文言文阅读",
+                "内容概述与细节比对"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-3-1-T4",
+              "name": "句子翻译（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-13"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "文言文阅读（句子翻译）"
+              ],
+              "suggestedQuestionRule": "看到「句子翻译」相关题干/设问时归入本型；文言文阅读（句子翻译）（简答题）",
+              "suggestedKeywords": [
+                "句子翻译",
+                "文言文阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文言文阅读",
+                "句子翻译"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-3-1-T5",
+              "name": "多材料比对与观点论证（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-14"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "文言文阅读（多材料比对与观点论证）"
+              ],
+              "suggestedQuestionRule": "看到「多材料比对与观点论证」相关题干/设问时归入本型；文言文阅读（多材料比对与观点论证）（简答题）",
+              "suggestedKeywords": [
+                "多材料比对与观点论证",
+                "文言文阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "文言文阅读",
+                "多材料比对与观点论证"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YW-3-2",
+          "subjectCode": "YW",
+          "subjectName": "语文",
+          "title": "古代诗歌阅读",
+          "typeCount": 2,
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-YW-15",
+            "GK2026-YW-16"
+          ],
+          "perQuestionType": true,
+          "granularityNote": "本草案 1 题 1 题型，粒度较细；owner 可先按此落节，跨年题再合并同义题型。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YW-3-2-T1",
+              "name": "内容与表达技巧赏析（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-15"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "古代诗歌阅读（内容与表达技巧赏析）"
+              ],
+              "suggestedQuestionRule": "看到「内容与表达技巧赏析」相关题干/设问时归入本型；古代诗歌阅读（内容与表达技巧赏析）（单选题）",
+              "suggestedKeywords": [
+                "内容与表达技巧赏析",
+                "古代诗歌阅读"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "古代诗歌阅读",
+                "内容与表达技巧赏析"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-3-2-T2",
+              "name": "比较鉴赏（与流行歌词比较，简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-16"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）"
+              ],
+              "suggestedQuestionRule": "看到「比较鉴赏」相关题干/设问时归入本型；古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）（简答题）",
+              "suggestedKeywords": [
+                "比较鉴赏",
+                "古代诗歌阅读",
+                "与流行歌词比较",
+                "分析写风手法相通之处"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "古代诗歌阅读",
+                "比较鉴赏"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YW-3-3",
+          "subjectCode": "YW",
+          "subjectName": "语文",
+          "title": "名篇名句默写",
+          "typeCount": 1,
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-YW-17"
+          ],
+          "perQuestionType": true,
+          "granularityNote": "本草案 1 题 1 题型，粒度较细；owner 可先按此落节，跨年题再合并同义题型。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YW-3-3-T1",
+              "name": "情境式默写（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-17"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "名篇名句默写（情境式默写）"
+              ],
+              "suggestedQuestionRule": "看到「情境式默写」相关题干/设问时归入本型；名篇名句默写（情境式默写）（简答题）",
+              "suggestedKeywords": [
+                "情境式默写",
+                "名篇名句默写"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "名篇名句默写",
+                "情境式默写"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YW-4-1",
+          "subjectCode": "YW",
+          "subjectName": "语文",
+          "title": "语言文字运用",
+          "typeCount": 4,
+          "questionCount": 4,
+          "questionIds": [
+            "GK2026-YW-18",
+            "GK2026-YW-19",
+            "GK2026-YW-20",
+            "GK2026-YW-21"
+          ],
+          "perQuestionType": true,
+          "granularityNote": "本草案 1 题 1 题型，粒度较细；owner 可先按此落节，跨年题再合并同义题型。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YW-4-1-T1",
+              "name": "错别字辨析与改正（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-18"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "语言文字运用（错别字辨析与改正）"
+              ],
+              "suggestedQuestionRule": "看到「错别字辨析与改正」相关题干/设问时归入本型；语言文字运用（错别字辨析与改正）（简答题）",
+              "suggestedKeywords": [
+                "错别字辨析与改正",
+                "语言文字运用"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "语言文字运用",
+                "错别字辨析与改正"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-4-1-T2",
+              "name": "语句复位与语序衔接（单选）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-19"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "语言文字运用（语句复位与语序衔接）"
+              ],
+              "suggestedQuestionRule": "看到「语句复位与语序衔接」相关题干/设问时归入本型；语言文字运用（语句复位与语序衔接）（单选题）",
+              "suggestedKeywords": [
+                "语句复位与语序衔接",
+                "语言文字运用"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "语言文字运用",
+                "语句复位与语序衔接"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-4-1-T3",
+              "name": "病句辨析与修改（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-20"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "语言文字运用（病句辨析与修改）"
+              ],
+              "suggestedQuestionRule": "看到「病句辨析与修改」相关题干/设问时归入本型；语言文字运用（病句辨析与修改）（简答题）",
+              "suggestedKeywords": [
+                "病句辨析与修改",
+                "语言文字运用"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "语言文字运用",
+                "病句辨析与修改"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YW-4-1-T4",
+              "name": "词语释义与造句（简答）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-21"
+              ],
+              "questionTypes": [
+                "简答题"
+              ],
+              "knowledges": [
+                "语言文字运用（词语释义：为热词拟定义项并造句）"
+              ],
+              "suggestedQuestionRule": "看到「词语释义与造句」相关题干/设问时归入本型；语言文字运用（词语释义：为热词拟定义项并造句）（简答题）",
+              "suggestedKeywords": [
+                "词语释义与造句",
+                "语言文字运用",
+                "词语释义",
+                "为热词拟定义项并造句"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "语言文字运用",
+                "词语释义与造句"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YW-5-1",
+          "subjectCode": "YW",
+          "subjectName": "语文",
+          "title": "写作",
+          "typeCount": 1,
+          "questionCount": 1,
+          "questionIds": [
+            "GK2026-YW-22"
+          ],
+          "perQuestionType": true,
+          "granularityNote": "本草案 1 题 1 题型，粒度较细；owner 可先按此落节，跨年题再合并同义题型。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YW-5-1-T1",
+              "name": "材料作文（成长中对某一词语理解的变化）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YW-22"
+              ],
+              "questionTypes": [
+                "作文"
+              ],
+              "knowledges": [
+                "写作（材料作文：成长过程中对某一词语理解的变化）"
+              ],
+              "suggestedQuestionRule": "看到「材料作文」相关题干/设问时归入本型；写作（材料作文：成长过程中对某一词语理解的变化）（作文）",
+              "suggestedKeywords": [
+                "材料作文",
+                "写作"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "写作",
+                "材料作文"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "sectionCount": 5,
+      "typeCount": 11,
+      "questionCount": 67,
+      "sections": [
+        {
+          "draftSecId": "DRAFT-YY-1-1",
+          "subjectCode": "YY",
+          "subjectName": "英语",
+          "title": "听力理解",
+          "typeCount": 2,
+          "questionCount": 20,
+          "questionIds": [
+            "GK2026-YY-01",
+            "GK2026-YY-02",
+            "GK2026-YY-03",
+            "GK2026-YY-04",
+            "GK2026-YY-05",
+            "GK2026-YY-06",
+            "GK2026-YY-07",
+            "GK2026-YY-08",
+            "GK2026-YY-09",
+            "GK2026-YY-10",
+            "GK2026-YY-11",
+            "GK2026-YY-12",
+            "GK2026-YY-13",
+            "GK2026-YY-14",
+            "GK2026-YY-15",
+            "GK2026-YY-16",
+            "GK2026-YY-17",
+            "GK2026-YY-18",
+            "GK2026-YY-19",
+            "GK2026-YY-20"
+          ],
+          "perQuestionType": false,
+          "granularityNote": "按篇章/题型聚合，多题共用 1 题型；owner 可按设问能力再细分。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YY-1-1-T1",
+              "name": "听力第一节（短对话，5 题）",
+              "questionCount": 5,
+              "questionIds": [
+                "GK2026-YY-01",
+                "GK2026-YY-02",
+                "GK2026-YY-03",
+                "GK2026-YY-04",
+                "GK2026-YY-05"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "听力理解（第一节",
+                "听力理解（第一节",
+                "听力理解（第一节",
+                "听力理解（第一节",
+                "听力理解（第一节"
+              ],
+              "suggestedQuestionRule": "看到「听力第一节」相关题干/设问时归入本型；听力理解（第一节（单选题）",
+              "suggestedKeywords": [
+                "听力第一节",
+                "听力理解",
+                "第一节"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "听力理解",
+                "听力第一节"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YY-1-1-T2",
+              "name": "听力第二节（长对话/独白，15 题）",
+              "questionCount": 15,
+              "questionIds": [
+                "GK2026-YY-06",
+                "GK2026-YY-07",
+                "GK2026-YY-08",
+                "GK2026-YY-09",
+                "GK2026-YY-10",
+                "GK2026-YY-11",
+                "GK2026-YY-12",
+                "GK2026-YY-13",
+                "GK2026-YY-14",
+                "GK2026-YY-15",
+                "GK2026-YY-16",
+                "GK2026-YY-17",
+                "GK2026-YY-18",
+                "GK2026-YY-19",
+                "GK2026-YY-20"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节",
+                "听力理解（第二节"
+              ],
+              "suggestedQuestionRule": "看到「听力第二节」相关题干/设问时归入本型；听力理解（第二节（单选题）",
+              "suggestedKeywords": [
+                "听力第二节",
+                "听力理解",
+                "第二节"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "听力理解",
+                "听力第二节"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YY-2-1",
+          "subjectCode": "YY",
+          "subjectName": "英语",
+          "title": "阅读理解",
+          "typeCount": 5,
+          "questionCount": 20,
+          "questionIds": [
+            "GK2026-YY-21",
+            "GK2026-YY-22",
+            "GK2026-YY-23",
+            "GK2026-YY-24",
+            "GK2026-YY-25",
+            "GK2026-YY-26",
+            "GK2026-YY-27",
+            "GK2026-YY-28",
+            "GK2026-YY-29",
+            "GK2026-YY-30",
+            "GK2026-YY-31",
+            "GK2026-YY-32",
+            "GK2026-YY-33",
+            "GK2026-YY-34",
+            "GK2026-YY-35",
+            "GK2026-YY-36",
+            "GK2026-YY-37",
+            "GK2026-YY-38",
+            "GK2026-YY-39",
+            "GK2026-YY-40"
+          ],
+          "perQuestionType": false,
+          "granularityNote": "按篇章/题型聚合，多题共用 1 题型；owner 可按设问能力再细分。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YY-2-1-T1",
+              "name": "应用文阅读（信息获取）",
+              "questionCount": 3,
+              "questionIds": [
+                "GK2026-YY-21",
+                "GK2026-YY-22",
+                "GK2026-YY-23"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+                "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+                "阅读理解（应用文：体育场馆活动与周边配套信息获取）"
+              ],
+              "suggestedQuestionRule": "看到「应用文阅读」相关题干/设问时归入本型；阅读理解（应用文：体育场馆活动与周边配套信息获取）（单选题）",
+              "suggestedKeywords": [
+                "应用文阅读",
+                "阅读理解",
+                "应用文"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "阅读理解",
+                "应用文阅读"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YY-2-1-T2",
+              "name": "记叙文阅读（叙事与主旨）",
+              "questionCount": 4,
+              "questionIds": [
+                "GK2026-YY-24",
+                "GK2026-YY-25",
+                "GK2026-YY-26",
+                "GK2026-YY-27"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+                "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+                "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+                "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+              ],
+              "suggestedQuestionRule": "看到「记叙文阅读」相关题干/设问时归入本型；阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）（单选题）",
+              "suggestedKeywords": [
+                "记叙文阅读",
+                "阅读理解",
+                "记叙文",
+                "纸质词典与电子设备查词",
+                "学习的本质"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "阅读理解",
+                "记叙文阅读"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YY-2-1-T3",
+              "name": "说明文阅读（信息理解与推断）",
+              "questionCount": 4,
+              "questionIds": [
+                "GK2026-YY-28",
+                "GK2026-YY-29",
+                "GK2026-YY-30",
+                "GK2026-YY-31"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+                "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+                "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+                "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+              ],
+              "suggestedQuestionRule": "看到「说明文阅读」相关题干/设问时归入本型；阅读理解（说明文：城市植树、异戊二烯与臭氧污染）（单选题）",
+              "suggestedKeywords": [
+                "说明文阅读",
+                "阅读理解",
+                "说明文",
+                "城市植树",
+                "异戊二烯与臭氧污染"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "阅读理解",
+                "说明文阅读"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YY-2-1-T4",
+              "name": "实验报告类阅读（观点与逻辑）",
+              "questionCount": 4,
+              "questionIds": [
+                "GK2026-YY-32",
+                "GK2026-YY-33",
+                "GK2026-YY-34",
+                "GK2026-YY-35"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+                "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+                "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+                "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+              ],
+              "suggestedQuestionRule": "看到「实验报告类阅读」相关题干/设问时归入本型；阅读理解（实验报告：主动评判艺术之美与抽象思维）（单选题）",
+              "suggestedKeywords": [
+                "实验报告类阅读",
+                "阅读理解",
+                "实验报告",
+                "主动评判艺术之美与抽象思维"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "阅读理解",
+                "实验报告类阅读"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YY-2-1-T5",
+              "name": "七选五（语篇衔接与逻辑）",
+              "questionCount": 5,
+              "questionIds": [
+                "GK2026-YY-36",
+                "GK2026-YY-37",
+                "GK2026-YY-38",
+                "GK2026-YY-39",
+                "GK2026-YY-40"
+              ],
+              "questionTypes": [
+                "填空题"
+              ],
+              "knowledges": [
+                "阅读理解（七选五：说明文语篇衔接与逻辑）",
+                "阅读理解（七选五：说明文语篇衔接与逻辑）",
+                "阅读理解（七选五：说明文语篇衔接与逻辑）",
+                "阅读理解（七选五：说明文语篇衔接与逻辑）",
+                "阅读理解（七选五：说明文语篇衔接与逻辑）"
+              ],
+              "suggestedQuestionRule": "看到「七选五」相关题干/设问时归入本型；阅读理解（七选五：说明文语篇衔接与逻辑）（填空题）",
+              "suggestedKeywords": [
+                "七选五",
+                "阅读理解",
+                "说明文语篇衔接与逻辑"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "阅读理解",
+                "七选五"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YY-3-1",
+          "subjectCode": "YY",
+          "subjectName": "英语",
+          "title": "完形填空",
+          "typeCount": 1,
+          "questionCount": 15,
+          "questionIds": [
+            "GK2026-YY-41",
+            "GK2026-YY-42",
+            "GK2026-YY-43",
+            "GK2026-YY-44",
+            "GK2026-YY-45",
+            "GK2026-YY-46",
+            "GK2026-YY-47",
+            "GK2026-YY-48",
+            "GK2026-YY-49",
+            "GK2026-YY-50",
+            "GK2026-YY-51",
+            "GK2026-YY-52",
+            "GK2026-YY-53",
+            "GK2026-YY-54",
+            "GK2026-YY-55"
+          ],
+          "perQuestionType": false,
+          "granularityNote": "按篇章/题型聚合，多题共用 1 题型；owner 可按设问能力再细分。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YY-3-1-T1",
+              "name": "记叙文完形填空（语境与词义辨析）",
+              "questionCount": 15,
+              "questionIds": [
+                "GK2026-YY-41",
+                "GK2026-YY-42",
+                "GK2026-YY-43",
+                "GK2026-YY-44",
+                "GK2026-YY-45",
+                "GK2026-YY-46",
+                "GK2026-YY-47",
+                "GK2026-YY-48",
+                "GK2026-YY-49",
+                "GK2026-YY-50",
+                "GK2026-YY-51",
+                "GK2026-YY-52",
+                "GK2026-YY-53",
+                "GK2026-YY-54",
+                "GK2026-YY-55"
+              ],
+              "questionTypes": [
+                "单选题"
+              ],
+              "knowledges": [
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）",
+                "完形填空（记叙文：离开小镇后重新认识故乡）"
+              ],
+              "suggestedQuestionRule": "看到「记叙文完形填空」相关题干/设问时归入本型；完形填空（记叙文：离开小镇后重新认识故乡）（单选题）",
+              "suggestedKeywords": [
+                "记叙文完形填空",
+                "完形填空",
+                "记叙文",
+                "离开小镇后重新认识故乡"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "完形填空",
+                "记叙文完形填空"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YY-4-1",
+          "subjectCode": "YY",
+          "subjectName": "英语",
+          "title": "语法填空",
+          "typeCount": 1,
+          "questionCount": 10,
+          "questionIds": [
+            "GK2026-YY-56",
+            "GK2026-YY-57",
+            "GK2026-YY-58",
+            "GK2026-YY-59",
+            "GK2026-YY-60",
+            "GK2026-YY-61",
+            "GK2026-YY-62",
+            "GK2026-YY-63",
+            "GK2026-YY-64",
+            "GK2026-YY-65"
+          ],
+          "perQuestionType": false,
+          "granularityNote": "按篇章/题型聚合，多题共用 1 题型；owner 可按设问能力再细分。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YY-4-1-T1",
+              "name": "说明文语法填空（语篇语法与词形变化）",
+              "questionCount": 10,
+              "questionIds": [
+                "GK2026-YY-56",
+                "GK2026-YY-57",
+                "GK2026-YY-58",
+                "GK2026-YY-59",
+                "GK2026-YY-60",
+                "GK2026-YY-61",
+                "GK2026-YY-62",
+                "GK2026-YY-63",
+                "GK2026-YY-64",
+                "GK2026-YY-65"
+              ],
+              "questionTypes": [
+                "填空题"
+              ],
+              "knowledges": [
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）",
+                "语法填空（说明文：中国农村集市“大集”）"
+              ],
+              "suggestedQuestionRule": "看到「说明文语法填空」相关题干/设问时归入本型；语法填空（说明文：中国农村集市“大集”）（填空题）",
+              "suggestedKeywords": [
+                "说明文语法填空",
+                "语法填空",
+                "说明文",
+                "中国农村集市“大集”"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "语法填空",
+                "说明文语法填空"
+              ]
+            }
+          ]
+        },
+        {
+          "draftSecId": "DRAFT-YY-5-1",
+          "subjectCode": "YY",
+          "subjectName": "英语",
+          "title": "写作",
+          "typeCount": 2,
+          "questionCount": 2,
+          "questionIds": [
+            "GK2026-YY-66",
+            "GK2026-YY-67"
+          ],
+          "perQuestionType": true,
+          "granularityNote": "本草案 1 题 1 题型，粒度较细；owner 可先按此落节，跨年题再合并同义题型。",
+          "ownerDecision": "",
+          "advisory": true,
+          "writesP401": false,
+          "mapSectionExists": false,
+          "mapDependencyNote": "types.json 的节必须存在于 content/knowledge/map.json（build-relations 第 57 行会校验）；当前 map 的 YW/YY 只有教材单元节，没有本草案的 exam 域节。正式落库前须由 P-401 owner 协调 P-301/P-206：在 map 增加对应 exam 域节与 nodes，或让 build-relations 支持 exam 域节独立于教材 map。",
+          "types": [
+            {
+              "draftTypeId": "DRAFT-YY-5-1-T1",
+              "name": "应用文写作（英文报 Opinion 栏投稿）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YY-66"
+              ],
+              "questionTypes": [
+                "作文"
+              ],
+              "knowledges": [
+                "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）"
+              ],
+              "suggestedQuestionRule": "看到「应用文写作」相关题干/设问时归入本型；写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）（作文）",
+              "suggestedKeywords": [
+                "应用文写作",
+                "写作",
+                "第一节",
+                "应用文"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "写作",
+                "应用文写作"
+              ]
+            },
+            {
+              "draftTypeId": "DRAFT-YY-5-1-T2",
+              "name": "读后续写（暴风雪中获陌生人救助）",
+              "questionCount": 1,
+              "questionIds": [
+                "GK2026-YY-67"
+              ],
+              "questionTypes": [
+                "作文"
+              ],
+              "knowledges": [
+                "写作（第二节：读后续写·暴风雪中被陌生人救助）"
+              ],
+              "suggestedQuestionRule": "看到「读后续写」相关题干/设问时归入本型；写作（第二节：读后续写·暴风雪中被陌生人救助）（作文）",
+              "suggestedKeywords": [
+                "读后续写",
+                "写作",
+                "第二节",
+                "暴风雪中被陌生人救助"
+              ],
+              "methodRefs": [],
+              "nodeIds": [
+                "写作",
+                "读后续写"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

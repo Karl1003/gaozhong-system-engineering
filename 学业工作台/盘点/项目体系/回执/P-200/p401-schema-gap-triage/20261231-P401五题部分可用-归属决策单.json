@@ -1,0 +1,371 @@
+{
+  "schema": "shouzhong/p200/p401-partial-decision-sheet/v0.1",
+  "generatedAt": "2026-12-30T16:41:55.797Z",
+  "advisory": true,
+  "writesP401": false,
+  "needsOwnerReview": true,
+  "boundary": "P-200 只读决策支持：为 5 条 PARTIAL_EXISTING 每题列出现有可挂/需扩题型的选项与取舍，推荐仅 advisory；ownerDecision 留空由 P-401 owner 回填；不写 P-401 types.json/question-map.json/content。",
+  "sourceTriageSha256": "107ec8d8389cb102ae1101699a2a356a9236cdf7e31650295ea86c6e5ed4b128",
+  "sourceTypesSha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe",
+  "summary": {
+    "total": 5,
+    "bySubject": {
+      "HX": 2,
+      "SW": 1,
+      "SX": 1,
+      "WL": 1
+    },
+    "optionsTotal": 13,
+    "recommended": [
+      {
+        "questionId": "GK2026-HX-03",
+        "optionId": "A"
+      },
+      {
+        "questionId": "GK2026-HX-07",
+        "optionId": "A"
+      },
+      {
+        "questionId": "GK2026-SW-10",
+        "optionId": "A"
+      },
+      {
+        "questionId": "GK2026-SX-03",
+        "optionId": "A"
+      },
+      {
+        "questionId": "GK2026-WL-12",
+        "optionId": "B"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "questionId": "GK2026-HX-03",
+      "subjectCode": "HX",
+      "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
+      "relatedExistingTypes": [
+        "HX-4-1-T1",
+        "HX-1-2-T2",
+        "HX-4-3-T1",
+        "HX-4-3-T2"
+      ],
+      "relatedExistingTypeNames": [
+        {
+          "id": "HX-4-1-T1",
+          "name": "原子结构与核素、同位素"
+        },
+        {
+          "id": "HX-1-2-T2",
+          "name": "离子方程式书写与正误"
+        },
+        {
+          "id": "HX-4-3-T1",
+          "name": "离子键与离子化合物"
+        },
+        {
+          "id": "HX-4-3-T2",
+          "name": "共价键与共价化合物"
+        }
+      ],
+      "missingDomain": "有机化学用语（加聚方程式）与跨节化学用语综合",
+      "note": "核素符号、离子方程式、电子式分别有现有题型承接；加聚方程式属有机化学，现无节/题型，整题需 owner 定主归属或扩题型。",
+      "recommendedOptionId": "A",
+      "options": [
+        {
+          "id": "A",
+          "label": "在 HX-4-3（化学键）下扩 1 个“化学用语综合（含加聚方程式）”题型，整题主归属新题型",
+          "anchorSecId": "HX-4-3",
+          "anchorTypeId": null,
+          "requiresNewType": true,
+          "coversMissingDomain": true,
+          "tradeoff": "能一次承载核素/电子式/离子方程式/加聚方程式综合；需 P-401 owner 定义新题型 ID、关键词与 nodeIds，且加聚方程式仍属有机化学，长期可能要迁到有机节。",
+          "anchorSecTitle": "第三节 化学键",
+          "anchorTypeName": null,
+          "recommended": true,
+          "advisory": true,
+          "writesP401": false
+        },
+        {
+          "id": "B",
+          "label": "主挂 HX-4-1-T1（原子结构与核素、同位素），加聚方程式另拆",
+          "anchorSecId": "HX-4-1",
+          "anchorTypeId": "HX-4-1-T1",
+          "requiresNewType": false,
+          "coversMissingDomain": false,
+          "tradeoff": "不用先扩 schema，但加聚方程式仍无处落，整题只能算部分覆盖。",
+          "anchorSecTitle": "第一节 原子结构与元素周期表",
+          "anchorTypeName": "原子结构与核素、同位素",
+          "recommended": false,
+          "advisory": true,
+          "writesP401": false
+        },
+        {
+          "id": "C",
+          "label": "主挂 HX-1-2-T2（离子方程式书写与正误），其余化学用语另拆",
+          "anchorSecId": "HX-1-2",
+          "anchorTypeId": "HX-1-2-T2",
+          "requiresNewType": false,
+          "coversMissingDomain": false,
+          "tradeoff": "适合主问法为离子方程式的年份；今年含加聚方程式与电子式，覆盖不全。",
+          "anchorSecTitle": "第二节 离子反应",
+          "anchorTypeName": "离子方程式书写与正误",
+          "recommended": false,
+          "advisory": true,
+          "writesP401": false
+        }
+      ],
+      "ownerDecision": "",
+      "advisory": true,
+      "needsOwnerReview": true,
+      "writesP401": false
+    },
+    {
+      "questionId": "GK2026-HX-07",
+      "subjectCode": "HX",
+      "knowledge": "超分子与分子间作用力",
+      "relatedExistingTypes": [
+        "HX-4-3-T3"
+      ],
+      "relatedExistingTypeNames": [
+        {
+          "id": "HX-4-3-T3",
+          "name": "化学反应本质与分子间作用力"
+        }
+      ],
+      "missingDomain": "超分子",
+      "note": "分子间作用力可由 HX-4-3-T3 承接；超分子属选择性必修内容，现无对应题型。",
+      "recommendedOptionId": "A",
+      "options": [
+        {
+          "id": "A",
+          "label": "在 HX-4-3（化学键）下扩 1 个“超分子与分子间作用力”题型，整题主归属新题型",
+          "anchorSecId": "HX-4-3",
+          "anchorTypeId": null,
+          "requiresNewType": true,
+          "coversMissingDomain": true,
+          "tradeoff": "同时覆盖分子间作用力与超分子；需 owner 补选择性必修超分子知识点与关键词。",
+          "anchorSecTitle": "第三节 化学键",
+          "anchorTypeName": null,
+          "recommended": true,
+          "advisory": true,
+          "writesP401": false
+        },
+        {
+          "id": "B",
+          "label": "主挂 HX-4-3-T3（化学反应本质与分子间作用力），超分子留待扩题型",
+          "anchorSecId": "HX-4-3",
+          "anchorTypeId": "HX-4-3-T3",
+          "requiresNewType": false,
+          "coversMissingDomain": false,
+          "tradeoff": "现有题型可直接用，但超分子部分无归属，关系只能算部分可用。",
+          "anchorSecTitle": "第三节 化学键",
+          "anchorTypeName": "化学反应本质与分子间作用力",
+          "recommended": false,
+          "advisory": true,
+          "writesP401": false
+        }
+      ],
+      "ownerDecision": "",
+      "advisory": true,
+      "needsOwnerReview": true,
+      "writesP401": false
+    },
+    {
+      "questionId": "GK2026-SW-10",
+      "subjectCode": "SW",
+      "knowledge": "群落演替与光合特性（芒萁的光饱和点与净光合速率）",
+      "relatedExistingTypes": [
+        "SW-5-4-T2"
+      ],
+      "relatedExistingTypeNames": [
+        {
+          "id": "SW-5-4-T2",
+          "name": "影响光合作用的因素与曲线"
+        }
+      ],
+      "missingDomain": "群落演替与群落生态",
+      "note": "光饱和点、净光合速率可由 SW-5-4-T2 承接；群落演替属生态学，现无节/题型。",
+      "recommendedOptionId": "A",
+      "options": [
+        {
+          "id": "A",
+          "label": "主挂 SW-5-4-T2（影响光合作用的因素与曲线），群落演替另在生态节扩题型",
+          "anchorSecId": "SW-5-4",
+          "anchorTypeId": "SW-5-4-T2",
+          "requiresNewType": false,
+          "coversMissingDomain": false,
+          "tradeoff": "若主问法是光饱和点/净光合速率，这是最近现有题型；群落演替仍缺节/题型，需补生态学 schema。",
+          "anchorSecTitle": "第4节 光合作用与能量转化",
+          "anchorTypeName": "影响光合作用的因素与曲线",
+          "recommended": true,
+          "advisory": true,
+          "writesP401": false
+        },
+        {
+          "id": "B",
+          "label": "先补生态学群落演替节/题型，整题主归属新题型（含光合曲线交叉）",
+          "anchorSecId": null,
+          "anchorTypeId": null,
+          "requiresNewType": true,
+          "coversMissingDomain": true,
+          "tradeoff": "能一次覆盖群落演替，但需先建整节/题型；若主问法实际是光合曲线，主归属会偏远。",
+          "anchorSecTitle": null,
+          "anchorTypeName": null,
+          "recommended": false,
+          "advisory": true,
+          "writesP401": false
+        }
+      ],
+      "ownerDecision": "",
+      "advisory": true,
+      "needsOwnerReview": true,
+      "writesP401": false
+    },
+    {
+      "questionId": "GK2026-SX-03",
+      "subjectCode": "SX",
+      "knowledge": "集合运算与三角函数求值",
+      "relatedExistingTypes": [
+        "SX-1-3-T1",
+        "SX-5-2-T1"
+      ],
+      "relatedExistingTypeNames": [
+        {
+          "id": "SX-1-3-T1",
+          "name": "交集与并集运算"
+        },
+        {
+          "id": "SX-5-2-T1",
+          "name": "任意角三角函数定义与求值"
+        }
+      ],
+      "missingDomain": "无新知识域；集合运算与三角函数求值跨节综合",
+      "note": "集合运算对应 SX-1-3-T1，三角函数求值对应 SX-5-2-T1；单条题关系需 owner 定主归属或拆分。",
+      "recommendedOptionId": "A",
+      "options": [
+        {
+          "id": "A",
+          "label": "主挂 SX-1-3-T1（交集与并集运算），三角求值作为相关链接",
+          "anchorSecId": "SX-1-3",
+          "anchorTypeId": "SX-1-3-T1",
+          "requiresNewType": false,
+          "coversMissingDomain": true,
+          "tradeoff": "若主问法是集合运算，可直接落现有题型；三角函数求值部分靠跨节相关链接或错因记录，不单独占关系。",
+          "anchorSecTitle": "1.3 集合的基本运算",
+          "anchorTypeName": "交集与并集运算",
+          "recommended": true,
+          "advisory": true,
+          "writesP401": false
+        },
+        {
+          "id": "B",
+          "label": "主挂 SX-5-2-T1（任意角三角函数定义与求值），集合运算作为相关链接",
+          "anchorSecId": "SX-5-2",
+          "anchorTypeId": "SX-5-2-T1",
+          "requiresNewType": false,
+          "coversMissingDomain": true,
+          "tradeoff": "若主问法是三角求值，可直接落现有题型；集合运算部分作为相关链接。",
+          "anchorSecTitle": "5.2 三角函数的概念",
+          "anchorTypeName": "任意角三角函数定义与求值",
+          "recommended": false,
+          "advisory": true,
+          "writesP401": false
+        },
+        {
+          "id": "C",
+          "label": "跨节综合拆为两条关系/两个学习任务（由 owner 决定是否支持一题多节）",
+          "anchorSecId": null,
+          "anchorTypeId": null,
+          "requiresNewType": false,
+          "coversMissingDomain": true,
+          "tradeoff": "最忠实反映跨节综合，但需 P-401/P-209 支持一题多关系或多步任务，改动面最大。",
+          "anchorSecTitle": null,
+          "anchorTypeName": null,
+          "recommended": false,
+          "advisory": true,
+          "writesP401": false
+        }
+      ],
+      "ownerDecision": "",
+      "advisory": true,
+      "needsOwnerReview": true,
+      "writesP401": false
+    },
+    {
+      "questionId": "GK2026-WL-12",
+      "subjectCode": "WL",
+      "knowledge": "实验：验证牛顿第二定律（光电门测加速度、平衡摩擦、图像分析）",
+      "relatedExistingTypes": [
+        "WL-4-2-T1",
+        "WL-4-2-T2",
+        "WL-4-2-T3"
+      ],
+      "relatedExistingTypeNames": [
+        {
+          "id": "WL-4-2-T1",
+          "name": "实验原理与控制变量"
+        },
+        {
+          "id": "WL-4-2-T2",
+          "name": "纸带数据处理与图像"
+        },
+        {
+          "id": "WL-4-2-T3",
+          "name": "实验误差与平衡摩擦力"
+        }
+      ],
+      "missingDomain": "无新知识域；WL-4-2 整节三个题型均涉及",
+      "note": "光电门测加速度、平衡摩擦、图像分析覆盖 WL-4-2-T1/T2/T3；需 owner 按主问法选定单题型。",
+      "recommendedOptionId": "B",
+      "options": [
+        {
+          "id": "A",
+          "label": "主挂 WL-4-2-T1（实验原理与控制变量）",
+          "anchorSecId": "WL-4-2",
+          "anchorTypeId": "WL-4-2-T1",
+          "requiresNewType": false,
+          "coversMissingDomain": true,
+          "tradeoff": "适合主问法考实验原理/控制变量；今年光电门与图像分析占比更高时不选。",
+          "anchorSecTitle": "2 实验：探究加速度与力、质量的关系",
+          "anchorTypeName": "实验原理与控制变量",
+          "recommended": false,
+          "advisory": true,
+          "writesP401": false
+        },
+        {
+          "id": "B",
+          "label": "主挂 WL-4-2-T2（纸带数据处理与图像）",
+          "anchorSecId": "WL-4-2",
+          "anchorTypeId": "WL-4-2-T2",
+          "requiresNewType": false,
+          "coversMissingDomain": true,
+          "tradeoff": "适合主问法考光电门测加速度、图像分析；平衡摩擦细节可挂相关链接。",
+          "anchorSecTitle": "2 实验：探究加速度与力、质量的关系",
+          "anchorTypeName": "纸带数据处理与图像",
+          "recommended": true,
+          "advisory": true,
+          "writesP401": false
+        },
+        {
+          "id": "C",
+          "label": "主挂 WL-4-2-T3（实验误差与平衡摩擦力）",
+          "anchorSecId": "WL-4-2",
+          "anchorTypeId": "WL-4-2-T3",
+          "requiresNewType": false,
+          "coversMissingDomain": true,
+          "tradeoff": "适合主问法考误差分析/为何平衡摩擦力；与今年图像分析主问法可能不完全一致。",
+          "anchorSecTitle": "2 实验：探究加速度与力、质量的关系",
+          "anchorTypeName": "实验误差与平衡摩擦力",
+          "recommended": false,
+          "advisory": true,
+          "writesP401": false
+        }
+      ],
+      "ownerDecision": "",
+      "advisory": true,
+      "needsOwnerReview": true,
+      "writesP401": false
+    }
+  ]
+}

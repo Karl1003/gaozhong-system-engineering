@@ -3,9 +3,9 @@ name: p200-topic-interop-lookup
 description: 查询守中致通 P-200 跨专题数据/信息能力互通快照（专题能力、共用键口径、能力总线、互通路由、P-501 ICD 对齐、六科首学矩阵、P-209 协作与缺口）。当用户问“某专题提供/消费什么”“某路由/键卡在哪”“ICD 总表有没有这一行”“六科首学打通到哪”“P-209 对接进展”时使用。
 ---
 
-# P-200 专题互通能力查询（草案 v0.10，2026-12-30 23:52）
+# P-200 专题互通能力查询（草案 v0.12，2026-12-31 00:55）
 
-本目录是 P-200 的只读查询 Skill 草案，**不是运行时自动注册 Skill**；数据来自 `回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json`（v0.9，P-209 扫描时 live state + 22:25 v13 语文 / 22:48 v14 英语方法卡历史快照，gaps=71，并接入 P-401 题关系覆盖：方法卡 3/149、全量 163 题 3/163），本身是快照，不是各专题正式状态或验收。
+本目录是 P-200 的只读查询 Skill 草案，**不是运行时自动注册 Skill**；数据来自 `回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json`（v1.0，P-209 扫描时 live state + 22:25 v13 语文 / 22:48 v14 英语方法卡历史快照，gaps=71，并接入 P-401 题关系覆盖：方法卡 3/149、全量 163 题 3/163；新增 P-401 题关系缺口分诊：5/160 可直接用现有题型、5 部分可用、61 需扩学科内节/题型、89 需整科建节；`p209.p401FollowUps` 收录 5 题建议包、42 节扩节 schema 草案（潜在直接 66/160 (41.25%)、整科 89/160 (55.63%)）与五题部分可用归属决策单（5 题/13 选项，推荐仅 advisory，`ownerDecision` 留空）），本身是快照，不是各专题正式状态或验收。
 
 ## 快速用法
 
@@ -21,7 +21,7 @@ node 学业工作台/盘点/项目体系/回执/P-200/topic-interop-console/look
 node 学业工作台/盘点/项目体系/回执/P-200/topic-interop-console/lookup-p200-topic-interconnect.mjs --search 回炉
 ```
 
-- `--stats`：全局计数（8 专题/6 总线/13 路由/10 共用键/71 缺口）、专题状态、P-209 v7/v8/v9/v10/v11（22:05 历史）/v12 化学整卷（22:15 历史）/v13 语文方法卡（22:25 历史）/v14 英语方法卡（22:48 历史）、v8 适配器与 P-401 题关系覆盖摘要（五版 3/149 + 全量 163 的 3/163、unmapped 71/待补 160、物理剩余 14 缺 WL-07）。
+- `--stats`：全局计数（8 专题/6 总线/13 路由/10 共用键/71 缺口）、专题状态、P-209 v7/v8/v9/v10/v11（22:05 历史）/v12 化学整卷（22:15 历史）/v13 语文方法卡（22:25 历史）/v14 英语方法卡（22:48 历史）、v8 适配器与 P-401 题关系覆盖摘要（五版 3/149 + 全量 163 的 3/163、unmapped 71/待补 160、物理剩余 14 缺 WL-07）、P-401 题关系缺口分诊（5/160 可直接用现有题型、部分可用 5、需扩学科内节/题型 61、需整科建节 89）。
 - `--topic <id>`：专题能力卡（提供/消费/缺口/路由/状态）；`P-209` 额外带设计稿 findings。
 - `--route <id>` / `--bus <id>`：路由与总线证据、阻塞、下一步。
 - `--key <key>`：共用键口径、生产/消费方与约束。
@@ -33,7 +33,11 @@ node 学业工作台/盘点/项目体系/回执/P-200/topic-interop-console/look
 - `回执/P-200/p501-icd-alignment/20261230-P200-P501接口总表对齐.md`：13 条路由对 P-501 ICD v0.3 的覆盖（3 covered / 5 partial / 5 missing，4 条新 ICD 提案 + 4 条修订建议，全部只读提案）。
 - `回执/P-200/p209-v7-review-bridge/20261230-P200-P209v7回顾校准接口探针.md`：v7 第五步回顾记录投影探针（cardId→questionId 可解析 19/19，P-401 关系 fixture 3/19，结论 `CONDITIONAL_PASS_WITH_GAPS`；测试 16/16）；配套 `project-p209-v7-review.mjs` 自测 20/20。
 - `回执/P-200/p501-icd-alignment/20261230-P206源哈希漂移只读证据.md`：P-206 live 59/60 的 9 个看板漂移定位；配套 `20261230-P206源哈希漂移修复交接单.md` 给出 dry-run 预期新 meta sha256（`4ee2b552…8c6e`）与所有者二选一修复路径（P-200 不执行 --write）。
-- `回执/P-200/interop-health/20261230-P200跨专题互通健康巡检.md`：单命令巡检 20 项（owned 17/17 PASS、六科验收 EXPECTED_NOT_READY、P-206 与矩阵 2 项 EXTERNAL_BLOCKED，总评 `OWNED_GREEN_WITH_EXTERNAL_BLOCKERS`）；重建 `node 学业工作台/盘点/项目体系/回执/P-200/interop-health/run-p200-interop-health.mjs`，校验 `check-p200-interop-health.mjs`（14 断言）。
+- `回执/P-200/interop-health/20261230-P200跨专题互通健康巡检.md`：单命令巡检 24 项（owned 21/21 PASS、六科验收 EXPECTED_NOT_READY、P-206 与矩阵 2 项 EXTERNAL_BLOCKED，总评 `OWNED_GREEN_WITH_EXTERNAL_BLOCKERS`）；重建 `node 学业工作台/盘点/项目体系/回执/P-200/interop-health/run-p200-interop-health.mjs`，校验 `check-p200-interop-health.mjs`（18 断言）。
+- `回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.md` / `.csv` / `.json`：把 160 题补关系工作表逐题对照 P-401 现有 58 节/173 题型分诊——**可直接用现有题型 5/160（3.13%）**（GK2026-HX-02→HX-1-1/HX-1-1-T1、GK2026-HX-05→HX-4-2/HX-4-2-T2、GK2026-SW-04→SW-5-4/SW-5-4-T1、GK2026-SW-07→SW-5-1/SW-5-1-T2、GK2026-WL-05→WL-3-5/WL-3-5-T1）、**部分可用 5**（GK2026-HX-03、HX-07、SW-10、SX-03、WL-12）、**需扩学科内节/题型 61**（SX 15/HX 15/SW 19/WL 12）、**需整科建节 89**（YW 22/YY 67）；即 150/160（93.75%）在现有词表下无法落关系，P-401 首要前置是扩节—题型 schema。所有行 `advisory=true`/`needsOwnerReview=true`/`writesP401=false`，`ownerDecision` 留空供 P-401 owner 回填，另有 44 桶/150 题扩节—题型建议清单 `20261231-P401扩节-题型建议清单.csv`（SX 9/HX 12/SW 10/WL 11/YW 1/YY 1）；不改工作表与 P-401；checker PASS 27/27。
+- `回执/P-200/p401-schema-gap-triage/20261231-P401五题优先补关系建议.csv` / `.json`：把 5 条可直接用现有题型的候选做成「15 列工作表子集 + candidateSecId/candidateTypeId 已填、candidateLevel 留空」的建议包，可直接交收集器→预检器（5 条收集 5/5；`--scope all --strict-p401-types` 实跑 PROJECTED 4 / MISSING_RELATION 145 / BLOCKED 0 / NO_METHOD_CARD 14，物理 WL-05 关系字段齐备 1/非法 0），不改原 160 题工作表与 P-401；`check-p200-p401-five-priority-proposal.mjs` PASS 13/13。
+- `回执/P-200/p401-schema-gap-triage/20261231-P401扩节schema草案.md` / `.json`：42 个学科内扩节桶各给 1 节+1 题型 `DRAFT-<bucketId>` / `DRAFT-<bucketId>-T1` 骨架（不写 P-401）；合并模拟 P-401 从 58 节/173 题型到 100 节/215 题型，5 条现有直接 + 61 条草案承载 = **66/160 (41.25%)** 潜在直接可映射；YW 22/YY 67 共 **89/160 (55.63%)** 仅列为整科多节多题型设计包（不按 1 节 1 题型模拟）；5 条部分可用仍待 owner；checker PASS 15/15。
+- `回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.md` / `.json`：给 5 条 PARTIAL_EXISTING（HX-03/HX-07/SW-10/SX-03/WL-12）逐题列 2—3 个现有锚点或需扩题型选项（共 13 选项），每行含推荐（HX-03 A / HX-07 A / SW-10 A / SX-03 A / WL-12 B，仅 advisory）、取舍、`ownerDecision` 留空；锚点全部回查 live `types.json`，不写 P-401；checker PASS 12/12。
 - `回执/P-200/p209-p401-relation-coverage/20261230-P200-P209-P401题关系覆盖单.md`：五版 149 卡逐题对照 P-401 `question-map.json`/`types.json`，**已映射 active 3/149**（仅 GK2026-SX-06/SX-13/SX-19）、`unmapped` 57（SX 16/HX 19/SW 22，knowledge 未命中别名）、`absent` 89（YW 22/YY 67，P-401 无语文/英语节定义）；**另纳入物理剩余 14 题（WL-01—06、WL-08—15；原库缺 WL-07，答案待核）后全量 163 题覆盖 3/163（unmapped 71 / absent 89 / 待补 160）**，物理 14 题全 unmapped 并单出 `20261230-P200-P401题关系覆盖-物理剩余14题.csv`；六科题库逐题对账 19/19/22/22/67/14=163 与覆盖单 163 行完全一致；`question-map.unmapped` 75 条 = 163 题内 71（57 方法卡 + 14 物理）+ 题外 4 条（GK2025-SW-19..22 去年生物，不计入）；3 条现有 active 关系实跑 v7 投影器 3 条 P-204+P-201（非 fixture），负对照 M-SX-01 仍 `E_QUESTION_RELATION`；v11 22 题、v12 19 题题号 100% 落在 v10/v9 方法卡（41/41），P-401 映射 0/41；checker PASS 46/46，另附候选关系预检器 `preview-p200-p209-p401-relations.mjs`（v0.2，selftest 17/17；基线 PROJECTED 3 / MISSING 146；`--scope all` 追加物理 14 题仅校验候选关系字段，不投影；`--strict-p401-types` 校验 secId/typeId 存在于 P-401 types.json 且 subject 匹配）与 149 行 CSV + 物理 14 题 CSV + `20261230-P401补关系工作表-160题.csv`（146 方法卡 + 14 物理，空白候选列）及工作表收集器 `collect-p200-p401-relations-from-worklist.mjs`（selftest 5/5）供 P-401 owner 补关系。
 - `回执/P-200/p209-v7-review-bridge/20261230-P200-P209v9回顾投影探针.md`：v9 化学 19 题回顾投影只读探针（checker 17/17；cardId→questionId 19/19，缺 P-401 关系时 E_QUESTION_RELATION 列出 GK2026-HX-01 等缺项，结论 `BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK`）。
 - `回执/P-200/p209-v7-review-bridge/20261230-P200-P209v10回顾投影探针.md`：v10 生物 22 题回顾投影只读探针（checker 17/17；cardId→questionId 22/22，缺 P-401 关系时 E_QUESTION_RELATION 列出 GK2026-SW-01，全 passed→EMPTY_QUEUE，结论 `BLOCKED_ON_P401_RELATIONS_PROJECTOR_SHAPE_OK`；metrics 键 `p209-v10-bio-metrics-v1` 仅本地、不送 P-203/P-204）。
@@ -66,6 +70,14 @@ node 学业工作台/盘点/项目体系/回执/P-200/p209-method-cards-bridge/c
 node 学业工作台/盘点/项目体系/回执/P-200/p209-p401-relation-coverage/build-p200-p209-p401-relation-coverage.mjs
 node 学业工作台/盘点/项目体系/回执/P-200/p209-p401-relation-coverage/check-p200-p209-p401-relation-coverage.mjs
 node 学业工作台/盘点/项目体系/回执/P-200/p209-p401-relation-coverage/preview-p200-p209-p401-relations.mjs --self-test
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/build-p200-p401-schema-gap-triage.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-schema-gap-triage.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/build-p200-p401-five-priority-proposal.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-five-priority-proposal.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/propose-p200-p401-expansion-schema.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-expansion-schema-draft.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/build-p200-p401-partial-decision-sheet.mjs
+node 学业工作台/盘点/项目体系/回执/P-200/p401-schema-gap-triage/check-p200-p401-partial-decision-sheet.mjs
 node 学业工作台/盘点/项目体系/回执/P-200/p209-v11-exam-bridge/check-project-v11-safe.mjs
 node 学业工作台/盘点/项目体系/回执/P-200/interop-health/run-p200-interop-health.mjs
 node 学业工作台/盘点/项目体系/回执/P-200/interop-health/check-p200-interop-health.mjs

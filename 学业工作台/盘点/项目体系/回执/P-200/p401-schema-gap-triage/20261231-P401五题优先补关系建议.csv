@@ -1,0 +1,6 @@
+﻿subjectCode,subjectName,questionId,sourceVersion,cardId,knowledge,questionType,p401Status,existingSecId,existingTypeId,existingLevel,candidateSecId,candidateTypeId,candidateLevel,notes
+HX,化学,GK2026-HX-02,v9,M-HX-02,物质的分类（无机物与有机物辨析）,单选题,unmapped-alias-miss,,,,HX-1-1,HX-1-1-T1,,P-200 分诊建议（advisory，非正式关系）；candidateLevel 留空由 P-401 owner 定级；依据：“无机物与有机物辨析”属物质分类，现有 HX-1-1-T1「物质分类方法（树状与交叉）」可承载；level 由 P-401 owner 定。
+HX,化学,GK2026-HX-05,v9,M-HX-05,元素周期律与元素推断（短周期主族元素）,单选题,unmapped-alias-miss,,,,HX-4-2,HX-4-2-T2,,P-200 分诊建议（advisory，非正式关系）；candidateLevel 留空由 P-401 owner 定级；依据：短周期主族元素推断对应 HX-4-2-T2「元素位置、结构与性质推断」；同节 T1 周期律递变相关但非主问法。
+SW,生物,GK2026-SW-04,v10,M-SW-04,生物固定与光合作用（光反应与暗反应的关系）,单选题,unmapped-alias-miss,,,,SW-5-4,SW-5-4-T1,,P-200 分诊建议（advisory，非正式关系）；candidateLevel 留空由 P-401 owner 定级；依据：“光反应与暗反应的关系”对应 SW-5-4-T1「光合作用的过程与场所」；若整题含呼吸作用综合，owner 可改挂 T3。
+SW,生物,GK2026-SW-07,v10,M-SW-07,酶活性探究（底物浓度、温度、酶浓度的影响）,单选题,unmapped-alias-miss,,,,SW-5-1,SW-5-1-T2,,P-200 分诊建议（advisory，非正式关系）；candidateLevel 留空由 P-401 owner 定级；依据：底物浓度、温度、酶浓度对酶活性的影响对应 SW-5-1-T2「酶的特性与影响因素」；T3 为探究实验，按主问法由 owner 定。
+WL,物理,GK2026-WL-05,wl-remaining,,共点力平衡/弹簧弹力与几何关系（圆环上套球）,单选题,unmapped-alias-miss,,,,WL-3-5,WL-3-5-T1,,P-200 分诊建议（advisory，非正式关系）；candidateLevel 留空由 P-401 owner 定级；依据：圆环套球的弹簧弹力与几何关系落在 WL-3-5「共点力的平衡」；WL-3-1-T2 弹力是相关工具点，主归属取 T1。

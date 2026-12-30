@@ -1,6 +1,6 @@
 {
-  "schema": "shouzhong/p200/topic-interop-console/v0.9",
-  "generatedAt": "2026-12-31T00:08:28+08:00",
+  "schema": "shouzhong/p200/topic-interop-console/v1.0",
+  "generatedAt": "2026-12-31T00:43:06+08:00",
   "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.7，P-209 扫描时 live state 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
@@ -1658,6 +1658,224 @@
         "exists": true,
         "bytes": 226877,
         "sha256": "c34ea5c56fea5aa3ab3d754be7b1ae9fb37102188ccda361bfbd07fb10230872"
+      }
+    },
+    "p401SchemaGap": {
+      "total": 160,
+      "byFit": {
+        "MAPPABLE_EXISTING": 5,
+        "PARTIAL_EXISTING": 5,
+        "NEEDS_NEW_SECTION_OR_TYPE": 61,
+        "NEEDS_NEW_SUBJECT_SCHEMA": 89
+      },
+      "directCoverage": "5/160 (3.13%)",
+      "notDirectlyMappable": "155/160 (96.88%)",
+      "requiresSchemaWork": "150/160 (93.75%)",
+      "mappableCount": 5,
+      "partialCount": 5,
+      "needsNewSectionOrTypeCount": 61,
+      "needsNewSubjectSchemaCount": 89,
+      "existingSections": 58,
+      "existingTypes": 173,
+      "bySubject": {
+        "SX": {
+          "subjectCode": "SX",
+          "subjectName": "数学",
+          "total": 16,
+          "MAPPABLE_EXISTING": 0,
+          "PARTIAL_EXISTING": 1,
+          "NEEDS_NEW_SECTION_OR_TYPE": 15,
+          "NEEDS_NEW_SUBJECT_SCHEMA": 0
+        },
+        "HX": {
+          "subjectCode": "HX",
+          "subjectName": "化学",
+          "total": 19,
+          "MAPPABLE_EXISTING": 2,
+          "PARTIAL_EXISTING": 2,
+          "NEEDS_NEW_SECTION_OR_TYPE": 15,
+          "NEEDS_NEW_SUBJECT_SCHEMA": 0
+        },
+        "SW": {
+          "subjectCode": "SW",
+          "subjectName": "生物",
+          "total": 22,
+          "MAPPABLE_EXISTING": 2,
+          "PARTIAL_EXISTING": 1,
+          "NEEDS_NEW_SECTION_OR_TYPE": 19,
+          "NEEDS_NEW_SUBJECT_SCHEMA": 0
+        },
+        "YW": {
+          "subjectCode": "YW",
+          "subjectName": "语文",
+          "total": 22,
+          "MAPPABLE_EXISTING": 0,
+          "PARTIAL_EXISTING": 0,
+          "NEEDS_NEW_SECTION_OR_TYPE": 0,
+          "NEEDS_NEW_SUBJECT_SCHEMA": 22
+        },
+        "YY": {
+          "subjectCode": "YY",
+          "subjectName": "英语",
+          "total": 67,
+          "MAPPABLE_EXISTING": 0,
+          "PARTIAL_EXISTING": 0,
+          "NEEDS_NEW_SECTION_OR_TYPE": 0,
+          "NEEDS_NEW_SUBJECT_SCHEMA": 67
+        },
+        "WL": {
+          "subjectCode": "WL",
+          "subjectName": "物理",
+          "total": 14,
+          "MAPPABLE_EXISTING": 1,
+          "PARTIAL_EXISTING": 1,
+          "NEEDS_NEW_SECTION_OR_TYPE": 12,
+          "NEEDS_NEW_SUBJECT_SCHEMA": 0
+        }
+      },
+      "mappableCandidates": [
+        {
+          "questionId": "GK2026-HX-02",
+          "subjectCode": "HX",
+          "candidateSecId": "HX-1-1",
+          "candidateTypeId": "HX-1-1-T1"
+        },
+        {
+          "questionId": "GK2026-HX-05",
+          "subjectCode": "HX",
+          "candidateSecId": "HX-4-2",
+          "candidateTypeId": "HX-4-2-T2"
+        },
+        {
+          "questionId": "GK2026-SW-04",
+          "subjectCode": "SW",
+          "candidateSecId": "SW-5-4",
+          "candidateTypeId": "SW-5-4-T1"
+        },
+        {
+          "questionId": "GK2026-SW-07",
+          "subjectCode": "SW",
+          "candidateSecId": "SW-5-1",
+          "candidateTypeId": "SW-5-1-T2"
+        },
+        {
+          "questionId": "GK2026-WL-05",
+          "subjectCode": "WL",
+          "candidateSecId": "WL-3-5",
+          "candidateTypeId": "WL-3-5-T1"
+        }
+      ],
+      "partialQuestionIds": [
+        "GK2026-HX-03",
+        "GK2026-HX-07",
+        "GK2026-SW-10",
+        "GK2026-SX-03",
+        "GK2026-WL-12"
+      ],
+      "csv": "回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.csv",
+      "md": "回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.md",
+      "source": "回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.json",
+      "sourceMeta": {
+        "path": "回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.json",
+        "exists": true,
+        "bytes": 179645,
+        "sha256": "107ec8d8389cb102ae1101699a2a356a9236cdf7e31650295ea86c6e5ed4b128"
+      }
+    },
+    "p401FollowUps": {
+      "fivePriorityProposal": {
+        "count": 5,
+        "questionIds": [
+          "GK2026-HX-02",
+          "GK2026-HX-05",
+          "GK2026-SW-04",
+          "GK2026-SW-07",
+          "GK2026-WL-05"
+        ],
+        "candidateLevelPolicy": "leave-blank-for-P401-owner",
+        "advisory": true,
+        "writesP401": false,
+        "collectorProof": {
+          "filled": 5,
+          "unfilled": 0,
+          "errors": 0
+        },
+        "previewProof": {
+          "projected": 4,
+          "missingRelation": 145,
+          "blocked": 0,
+          "noMethodCard": 14,
+          "outOfScope": 0
+        },
+        "csv": "回执/P-200/p401-schema-gap-triage/20261231-P401五题优先补关系建议.csv",
+        "json": "回执/P-200/p401-schema-gap-triage/20261231-P401五题优先补关系建议.json",
+        "source": "回执/P-200/p401-schema-gap-triage/20261231-P401五题优先补关系建议.json",
+        "sourceMeta": {
+          "path": "回执/P-200/p401-schema-gap-triage/20261231-P401五题优先补关系建议.json",
+          "exists": true,
+          "bytes": 4780,
+          "sha256": "03ca3a14f9a540ef0dc96635efe4413982efec49e95643dc7ad073e1872133f2"
+        }
+      },
+      "expansionSchemaDraft": {
+        "draftSections": 42,
+        "draftTypes": 42,
+        "afterDraftSections": 100,
+        "afterDraftTypes": 215,
+        "potentialDirectAfterDraft": 66,
+        "potentialDirectCoverage": "66/160 (41.25%)",
+        "wholeSubjectPrograms": 2,
+        "wholeSubjectQuestions": 89,
+        "wholeSubjectCoverage": "89/160 (55.63%)",
+        "partialPending": 5,
+        "advisory": true,
+        "writesP401": false,
+        "md": "回执/P-200/p401-schema-gap-triage/20261231-P401扩节schema草案.md",
+        "json": "回执/P-200/p401-schema-gap-triage/20261231-P401扩节schema草案.json",
+        "source": "回执/P-200/p401-schema-gap-triage/20261231-P401扩节schema草案.json",
+        "sourceMeta": {
+          "path": "回执/P-200/p401-schema-gap-triage/20261231-P401扩节schema草案.json",
+          "exists": true,
+          "bytes": 46648,
+          "sha256": "a7cdb7f169fd176f3ab08ff8d9832d8c2e2579de84d027097fc3e4b719a0d618"
+        }
+      },
+      "partialDecisionSheet": {
+        "count": 5,
+        "optionsTotal": 13,
+        "bySubject": {
+          "HX": 2,
+          "SW": 1,
+          "SX": 1,
+          "WL": 1
+        },
+        "recommendations": {
+          "GK2026-HX-03": "A",
+          "GK2026-HX-07": "A",
+          "GK2026-SW-10": "A",
+          "GK2026-SX-03": "A",
+          "GK2026-WL-12": "B"
+        },
+        "optionCounts": {
+          "GK2026-HX-03": 3,
+          "GK2026-HX-07": 2,
+          "GK2026-SW-10": 2,
+          "GK2026-SX-03": 3,
+          "GK2026-WL-12": 3
+        },
+        "ownerDecisionPolicy": "leave-blank-for-P401-owner",
+        "advisory": true,
+        "writesP401": false,
+        "needsOwnerReview": true,
+        "md": "回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.md",
+        "json": "回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.json",
+        "source": "回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.json",
+        "sourceMeta": {
+          "path": "回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.json",
+          "exists": true,
+          "bytes": 13923,
+          "sha256": "b6480ed331839eead88d51a7d7de9450898f704c9c18ecf1d8d6a490e2139d40"
+        }
       }
     },
     "v7": {

@@ -5,13 +5,22 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../..');
-export const SCHEMA = 'shouzhong/p200/topic-interop-console/v0.9';
+export const SCHEMA = 'shouzhong/p200/topic-interop-console/v1.0';
 const OUT_JSON = '20261230-P200专题互通能力查询台.json';
 const OUT_MD = '20261230-P200专题互通能力查询台.md';
 const MATRIX_JSON = '回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json';
 const COLLAB_JSON = '回执/P-200/p209-collab/20261230-P200-P209对接协作台.json';
 const PATCH_REVIEW_JSON = '回执/P-200/p209-patch-review/20261230-P200-P209最小补丁包接入审查.json';
 const P401_COVERAGE_JSON = '回执/P-200/p209-p401-relation-coverage/20261230-P200-P209-P401题关系覆盖单.json';
+const P401_TRIAGE_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.json';
+const P401_TRIAGE_MD = '回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.md';
+const P401_TRIAGE_CSV = '回执/P-200/p401-schema-gap-triage/20261231-P200-P401题关系缺口分诊.csv';
+const P401_FIVE_CSV = '回执/P-200/p401-schema-gap-triage/20261231-P401五题优先补关系建议.csv';
+const P401_FIVE_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P401五题优先补关系建议.json';
+const P401_SCHEMA_DRAFT_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P401扩节schema草案.json';
+const P401_SCHEMA_DRAFT_MD = '回执/P-200/p401-schema-gap-triage/20261231-P401扩节schema草案.md';
+const P401_PARTIAL_JSON = '回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.json';
+const P401_PARTIAL_MD = '回执/P-200/p401-schema-gap-triage/20261231-P401五题部分可用-归属决策单.md';
 const rel = (p) => path.join(root, p);
 const readText = (p) => fs.readFileSync(rel(p), 'utf8');
 const readJson = (p) => JSON.parse(readText(p));
@@ -23,6 +32,14 @@ const collab = readJson(COLLAB_JSON);
 const patchReview = readJson(PATCH_REVIEW_JSON);
 const p401Coverage = readJson(P401_COVERAGE_JSON);
 const p401CoverageMeta = metaOf(P401_COVERAGE_JSON);
+const p401Triage = readJson(P401_TRIAGE_JSON);
+const p401TriageMeta = metaOf(P401_TRIAGE_JSON);
+const p401Five = readJson(P401_FIVE_JSON);
+const p401FiveMeta = metaOf(P401_FIVE_JSON);
+const p401SchemaDraft = readJson(P401_SCHEMA_DRAFT_JSON);
+const p401SchemaDraftMeta = metaOf(P401_SCHEMA_DRAFT_JSON);
+const p401Partial = readJson(P401_PARTIAL_JSON);
+const p401PartialMeta = metaOf(P401_PARTIAL_JSON);
 
 const liveStates = matrix.topics.map((t) => {
   const exists = fs.existsSync(rel(t.stateFile));
@@ -253,6 +270,74 @@ const p209 = {
     bySubject: p401Coverage.bySubject,
     source: P401_COVERAGE_JSON,
     sourceMeta: p401CoverageMeta
+  },
+  p401SchemaGap: {
+    total: p401Triage.summary.total,
+    byFit: p401Triage.summary.byFit,
+    directCoverage: p401Triage.summary.directCoverage,
+    notDirectlyMappable: p401Triage.summary.notDirectlyMappable,
+    requiresSchemaWork: p401Triage.summary.requiresSchemaWork,
+    mappableCount: p401Triage.summary.mappableCount,
+    partialCount: p401Triage.summary.partialCount,
+    needsNewSectionOrTypeCount: p401Triage.summary.needsNewSectionOrTypeCount,
+    needsNewSubjectSchemaCount: p401Triage.summary.needsNewSubjectSchemaCount,
+    existingSections: p401Triage.existingSchema.totalSections,
+    existingTypes: p401Triage.existingSchema.totalTypes,
+    bySubject: p401Triage.summary.bySubject,
+    mappableCandidates: p401Triage.mappableCandidates.map((x) => ({ questionId: x.questionId, subjectCode: x.subjectCode, candidateSecId: x.candidateSecId, candidateTypeId: x.candidateTypeId })),
+    partialQuestionIds: p401Triage.partialExisting.map((x) => x.questionId),
+    csv: P401_TRIAGE_CSV,
+    md: P401_TRIAGE_MD,
+    source: P401_TRIAGE_JSON,
+    sourceMeta: p401TriageMeta
+  },
+  p401FollowUps: {
+    fivePriorityProposal: {
+      count: p401Five.rows.length,
+      questionIds: p401Five.rows.map((x) => x.questionId),
+      candidateLevelPolicy: p401Five.candidateLevelPolicy,
+      advisory: p401Five.advisory,
+      writesP401: p401Five.writesP401,
+      collectorProof: { filled: 5, unfilled: 0, errors: 0 },
+      previewProof: { projected: 4, missingRelation: 145, blocked: 0, noMethodCard: 14, outOfScope: 0 },
+      csv: P401_FIVE_CSV,
+      json: P401_FIVE_JSON,
+      source: P401_FIVE_JSON,
+      sourceMeta: p401FiveMeta
+    },
+    expansionSchemaDraft: {
+      draftSections: p401SchemaDraft.summary.draftSections,
+      draftTypes: p401SchemaDraft.summary.draftTypes,
+      afterDraftSections: p401SchemaDraft.summary.afterDraftSections,
+      afterDraftTypes: p401SchemaDraft.summary.afterDraftTypes,
+      potentialDirectAfterDraft: p401SchemaDraft.summary.potentialDirectAfterDraft,
+      potentialDirectCoverage: p401SchemaDraft.summary.potentialDirectCoverage,
+      wholeSubjectPrograms: p401SchemaDraft.summary.wholeSubjectPrograms,
+      wholeSubjectQuestions: p401SchemaDraft.summary.wholeSubjectQuestions,
+      wholeSubjectCoverage: p401SchemaDraft.summary.wholeSubjectCoverage,
+      partialPending: p401SchemaDraft.summary.partialPending,
+      advisory: p401SchemaDraft.advisory,
+      writesP401: p401SchemaDraft.writesP401,
+      md: P401_SCHEMA_DRAFT_MD,
+      json: P401_SCHEMA_DRAFT_JSON,
+      source: P401_SCHEMA_DRAFT_JSON,
+      sourceMeta: p401SchemaDraftMeta
+    },
+    partialDecisionSheet: {
+      count: p401Partial.rows.length,
+      optionsTotal: p401Partial.summary.optionsTotal,
+      bySubject: p401Partial.summary.bySubject,
+      recommendations: Object.fromEntries(p401Partial.rows.map((r) => [r.questionId, r.recommendedOptionId])),
+      optionCounts: Object.fromEntries(p401Partial.rows.map((r) => [r.questionId, r.options.length])),
+      ownerDecisionPolicy: 'leave-blank-for-P401-owner',
+      advisory: p401Partial.advisory,
+      writesP401: p401Partial.writesP401,
+      needsOwnerReview: p401Partial.needsOwnerReview,
+      md: P401_PARTIAL_MD,
+      json: P401_PARTIAL_JSON,
+      source: P401_PARTIAL_JSON,
+      sourceMeta: p401PartialMeta
+    }
   },
   v7: {
     verdict: 'P209_V7_METHOD_RUNTIME_PASS',
@@ -706,6 +791,10 @@ export function renderMarkdown(p) {
   lines.push('- P-200 投影协作：v7/v9/v10/v13/v14 回顾记录统一用 `回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs` 投影，方法卡总桥 `回执/P-200/p209-method-cards-bridge/` 已实测（PASS 31/31；五版 149 卡全 draft、0 verified；缺 P-401 正式题关系 5/5 E_QUESTION_RELATION，不送 P-203；v13 reviewKey `p209-v13-yw-review-v1`，v14 `p209-v14-yy-review-v1`；v10/v13/v14 metrics 仅本地，不进 P-203/P-204；P-206 方法卡引用 0，P-206 名称候选 1 精确同名+5 字面包含全 confirmed=false）。');
   lines.push('- P-200 × v11 整卷适配探针（22:14，PASS 31/31）：`回执/P-200/p209-v11-exam-bridge/extract-p209-v11-drafts.mjs` 从 v11 finalState 提取 18 条客观草约（17 对 1 错，仅 GK2026-SW-01）与 4 条主观自评（仅本地，p203Eligible=false）；空关系 18/18 E_QUESTION_RELATION，SW-01 单条 fixture 关系 1/18 可适配；已 passed 回炉任务原样进 `projectP209ReviewTask` 被 `E_REVIEW_STATUS` 拒绝（tasks=0；2026-12-30 22:12 适配器状态守卫加固），提取器亦按 status 先过滤（仅 pending/failed 可行动），当前 held=1、可行动=0；真实产物 `回执/P-200/p209-v11-exam-bridge/20261230-P200-P209v11整卷闭环适配探针.md`。');
   lines.push(`- P-401 题关系覆盖单（checker PASS 46/46）：\`回执/P-200/p209-p401-relation-coverage/\` 对五版 149 卡逐题只读核对 P-401 现状——已映射 active **${p.p209.p401RelationCoverage.coverage}**（仅 GK2026-SX-06 / SX-13 / SX-19），\`unmapped\` ${p.p209.p401RelationCoverage.unmappedAliasMiss} 题（SX 16 / HX 19 / SW 22，knowledge 未命中别名），\`absent\` ${p.p209.p401RelationCoverage.absentNoSubjectSchema} 题（YW 22 / YY 67，P-401 types.json 无语文/英语节定义）；**含物理剩余 14 题（WL-01—06、WL-08—15；原库缺 WL-07，答案待核）后全量 ${p.p209.p401RelationCoverage.allTotal} 题覆盖 ${p.p209.p401RelationCoverage.allCoverage}**（unmapped ${p.p209.p401RelationCoverage.allUnmappedAliasMiss} / absent ${p.p209.p401RelationCoverage.allAbsentNoSubjectSchema} / 待补 ${p.p209.p401RelationCoverage.allPendingRelations}；物理 14 题全 unmapped，另出物理 14 题 CSV），六科题库逐题对账 **${p.p209.p401RelationCoverage.bankTotal}=${p.p209.p401RelationCoverage.bankTotal} true=${p.p209.p401RelationCoverage.bankInventoryMatched}**（19/19/22/22/67/14）；question-map.unmapped 共 ${p.p209.p401RelationCoverage.unmappedTotalInQuestionMap} 条 = 163 题内 ${p.p209.p401RelationCoverage.allUnmappedAliasMiss} + 163 题外 ${p.p209.p401RelationCoverage.unmappedOutsideGk2026} 条（${p.p209.p401RelationCoverage.unmappedOutsideIds.join('/')}，GK2025 生物，不计入）；**补关系工作表 ${p.p209.p401RelationCoverage.worklistRows} 行**（\`${p.p209.p401RelationCoverage.worklistCsv}\`，空白 candidateSecId/TypeId/Level 列；配套 \`collect-p200-p401-relations-from-worklist.mjs\` 收集器 selftest 5/5，空白表 160 未填/0 错误）；3 条现有 active 关系实跑 v7 投影器 ${p.p209.p401RelationCoverage.liveProjectedTasks} 条 P-204+P-201（非 fixture），负对照 M-SX-01 仍 E_QUESTION_RELATION；附 \`preview-p200-p209-p401-relations.mjs\` 候选题关系预检器（v0.2，selftest 17/17，基线 PROJECTED 3 / MISSING 146；\`--scope all\` 可校验 163 题含物理 WL 关系字段；\`--strict-p401-types\` 额外校验 secId/typeId 存在于 P-401 types.json 且 subject 匹配）与 149 行 CSV + 物理 14 题 CSV 供 P-401 owner 补关系；v11 22 题、v12 19 题题号完全落在 v10/v9 方法卡内（41/41），补 P-401 关系可同步解锁；未写 P-401/P-209/content/应用。`);
+  lines.push(`- P-401 题关系缺口分诊（checker PASS 27/27）：\`${P401_TRIAGE_MD}\` / \`.csv\` / \`.json\`；把 160 题待补关系工作表逐题对照 P-401 现有 ${p.p209.p401SchemaGap.existingSections} 节 / ${p.p209.p401SchemaGap.existingTypes} 题型分诊——**可直接用现有题型 ${p.p209.p401SchemaGap.mappableCount}/160**（${p.p209.p401SchemaGap.directCoverage}：${p.p209.p401SchemaGap.mappableCandidates.map((x) => `${x.questionId}→${x.candidateSecId}/${x.candidateTypeId}`).join('、')}），**部分可用 ${p.p209.p401SchemaGap.partialCount}**（${p.p209.p401SchemaGap.partialQuestionIds.join('、')}），**需扩学科内节/题型 ${p.p209.p401SchemaGap.needsNewSectionOrTypeCount}**，**需整科建节 ${p.p209.p401SchemaGap.needsNewSubjectSchemaCount}**（YW 22 / YY 67）；即 **${p.p209.p401SchemaGap.requiresSchemaWork} 题在现有词表下无法落关系**，P-401 首要前置是扩节—题型 schema 而非继续等表；P-200 只读建议，所有行 advisory=true / writesP401=false / needsOwnerReview=true，ownerDecision 留空由 P-401 owner 回填；未改工作表与 P-401。`);
+  lines.push(`- P-401 五题优先补关系建议包（checker PASS 13/13）：\`${P401_FIVE_CSV}\` / \`.json\` 从 160 题工作表中取 5 条可直接用现有题型的候选，按同表头填 candidateSecId/candidateTypeId（candidateLevel 留空由 P-401 owner 定级）；收集器实跑 5 行全填/0 错误/可输出关系 5，预检器 --scope all --strict-p401-types 得 PROJECTED 4 / MISSING_RELATION 145 / BLOCKED 0 / NO_METHOD_CARD 14 / 范围外 0（物理 WL-05 关系字段齐备 1/非法 0，无方法卡不投影）；仅预检演练，不代表正式关系。`);
+  lines.push(`- P-401 扩节 schema 草案（checker PASS 15/15）：\`${P401_SCHEMA_DRAFT_MD}\` / \`.json\` 为 42 个学科内扩节桶各出 1 节+1 题型 DRAFT-* 骨架（不写 P-401）；合并模拟 ${p.p209.p401SchemaGap.existingSections} 节/${p.p209.p401SchemaGap.existingTypes} 题型 → ${p.p209.p401FollowUps.expansionSchemaDraft.afterDraftSections} 节/${p.p209.p401FollowUps.expansionSchemaDraft.afterDraftTypes} 题型；现有直接 5 + 草案覆盖 61 = **${p.p209.p401FollowUps.expansionSchemaDraft.potentialDirectCoverage}** 潜在直接可映射；YW/YY 共 ${p.p209.p401FollowUps.expansionSchemaDraft.wholeSubjectQuestions} 题（${p.p209.p401FollowUps.expansionSchemaDraft.wholeSubjectCoverage}）仅列整科多节多题型设计包，不按 1 节 1 题型模拟；${p.p209.p401FollowUps.expansionSchemaDraft.partialPending} 条部分可用仍待 owner。`);
+  lines.push(`- P-401 五题部分可用归属决策单（checker PASS 12/12）：\`${P401_PARTIAL_MD}\` / \`.json\` 为 5 条 PARTIAL_EXISTING（${p401Partial.rows.map((r) => r.questionId).join('/')}）逐题列 ${p401Partial.summary.optionsTotal} 个现有锚点或需扩题型选项（${p401Partial.rows.map((r) => `${r.questionId}=${r.options.length}`).join('、')}）；推荐 ${p401Partial.rows.map((r) => `${r.questionId} ${r.recommendedOptionId}`).join(' / ')}（仅 advisory），ownerDecision 留空由 P-401 owner 回填；不改 P-401。`);
 lines.push('- P-200 × v11 安全投影 CLI（checker PASS 13/13）：`回执/P-200/p209-v11-exam-bridge/project-v11-safe.mjs` 将提取器 + 适配器串成只读演练（`--state` / `--questions` / `--relations` / `--today` / `--out`）；live 无关系 verdict=BLOCKED_ON_P401_RELATIONS（objective 0/18、review actionable=0/held=1/projected=0、主观 4 条仅本地）；SW-01 单条 fixture 1/18，全 fixture 18/18 verdict=OBJECTIVE_PROJECTION_OK；pending 形状可投影 P-204 relearn（due=today）+ P-201 R2/dueQueue；passed 原样任务被 E_REVIEW_STATUS 拒绝；不写 P-201/P-203/P-204/P-209；基线 `回执/P-200/p209-v11-exam-bridge/20261230-P200-P209v11安全投影演练基线.json`。');
   lines.push(`- 21:03 设计稿：\`${p.p209.patchDesign.path}\`，${p.p209.patchDesign.bytes} B，sha256 \`${p.p209.patchDesign.sha256}\`；designOnly=${p.p209.patchDesign.designOnly}；需先修 ${p.p209.patchDesign.requiredFixCount} 条：${p.p209.patchDesign.findings.filter((f) => f.severity === 'required-fix-before-patch').map((f) => `${f.id} ${f.title}`).join('；')}。`);
   lines.push(`- 边界：${p.p209.externalBoundary}。`);

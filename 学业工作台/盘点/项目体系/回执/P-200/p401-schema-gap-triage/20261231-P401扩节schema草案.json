@@ -1,0 +1,1253 @@
+{
+  "schema": "shouzhong/p200/p401-expansion-schema-draft/v0.1",
+  "generatedAt": "2026-12-30T16:36:03.499Z",
+  "advisory": true,
+  "writesP401": false,
+  "needsOwnerReview": true,
+  "boundary": "P-200 只读草案：草案节/题型 ID 均带 DRAFT- 前缀，不写入 P-401 types.json/question-map.json；42 个学科内领域桶可各先建 1 节 1 题型草案（覆盖 61 题）；YW/YY 2 个整科桶需 P-401 owner/教研另行设计多节多题型，不按 1 节 1 题型模拟；5 条 PARTIAL_EXISTING 仍需 owner 定主归属。",
+  "sourceTriageSha256": "107ec8d8389cb102ae1101699a2a356a9236cdf7e31650295ea86c6e5ed4b128",
+  "sourceTypesSha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe",
+  "sourceQuestionMapSha256": "ee3decb7a09c19968d52a92967acfefacce3ad53ebea13f511bd5c6e1c31153e",
+  "summary": {
+    "totalQuestions": 160,
+    "baseSections": 58,
+    "baseTypes": 173,
+    "draftSections": 42,
+    "draftTypes": 42,
+    "afterDraftSections": 100,
+    "afterDraftTypes": 215,
+    "existingDirect": 5,
+    "draftCovered": 61,
+    "potentialDirectAfterDraft": 66,
+    "potentialDirectCoverage": "66/160 (41.25%)",
+    "partialPending": 5,
+    "partialQuestionIds": [
+      "GK2026-HX-03",
+      "GK2026-HX-07",
+      "GK2026-SW-10",
+      "GK2026-SX-03",
+      "GK2026-WL-12"
+    ],
+    "wholeSubjectPrograms": 2,
+    "wholeSubjectQuestions": 89,
+    "wholeSubjectCoverage": "89/160 (55.63%)",
+    "bySubject": [
+      {
+        "subjectCode": "SX",
+        "subjectName": "数学",
+        "totalQuestions": 16,
+        "baseSections": 25,
+        "baseTypes": 77,
+        "directExisting": 0,
+        "partialExisting": 1,
+        "draftSections": 9,
+        "draftQuestions": 15,
+        "potentialDirectAfterDraft": 15,
+        "wholeSubjectPrograms": 0,
+        "wholeSubjectQuestions": 0
+      },
+      {
+        "subjectCode": "HX",
+        "subjectName": "化学",
+        "totalQuestions": 19,
+        "baseSections": 11,
+        "baseTypes": 34,
+        "directExisting": 2,
+        "partialExisting": 2,
+        "draftSections": 12,
+        "draftQuestions": 15,
+        "potentialDirectAfterDraft": 17,
+        "wholeSubjectPrograms": 0,
+        "wholeSubjectQuestions": 0
+      },
+      {
+        "subjectCode": "SW",
+        "subjectName": "生物",
+        "totalQuestions": 22,
+        "baseSections": 3,
+        "baseTypes": 9,
+        "directExisting": 2,
+        "partialExisting": 1,
+        "draftSections": 10,
+        "draftQuestions": 19,
+        "potentialDirectAfterDraft": 21,
+        "wholeSubjectPrograms": 0,
+        "wholeSubjectQuestions": 0
+      },
+      {
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "totalQuestions": 14,
+        "baseSections": 19,
+        "baseTypes": 53,
+        "directExisting": 1,
+        "partialExisting": 1,
+        "draftSections": 11,
+        "draftQuestions": 12,
+        "potentialDirectAfterDraft": 13,
+        "wholeSubjectPrograms": 0,
+        "wholeSubjectQuestions": 0
+      },
+      {
+        "subjectCode": "YW",
+        "subjectName": "语文",
+        "totalQuestions": 22,
+        "baseSections": 0,
+        "baseTypes": 0,
+        "directExisting": 0,
+        "partialExisting": 0,
+        "draftSections": 0,
+        "draftQuestions": 0,
+        "potentialDirectAfterDraft": 0,
+        "wholeSubjectPrograms": 1,
+        "wholeSubjectQuestions": 22
+      },
+      {
+        "subjectCode": "YY",
+        "subjectName": "英语",
+        "totalQuestions": 67,
+        "baseSections": 0,
+        "baseTypes": 0,
+        "directExisting": 0,
+        "partialExisting": 0,
+        "draftSections": 0,
+        "draftQuestions": 0,
+        "potentialDirectAfterDraft": 0,
+        "wholeSubjectPrograms": 1,
+        "wholeSubjectQuestions": 67
+      }
+    ]
+  },
+  "draftSections": [
+    {
+      "draftSecId": "DRAFT-SX-B01",
+      "draftTypeId": "DRAFT-SX-B01-T1",
+      "bucketId": "SX-B01",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 统计与概率（中位数、离散型随机变量期望、分布列与条件概率）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "统计与概率（中位数、离散型随机变量期望、分布列与条件概率）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 3,
+      "questionIds": [
+        "GK2026-SX-01",
+        "GK2026-SX-08",
+        "GK2026-SX-17"
+      ],
+      "knowledges": [
+        "GK2026-SX-01：统计（中位数）",
+        "GK2026-SX-08：离散型随机变量的期望（古典概型与对称性）",
+        "GK2026-SX-17：概率与分布列、条件概率"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SX-B02",
+      "draftTypeId": "DRAFT-SX-B02-T1",
+      "bucketId": "SX-B02",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 平面向量（基本定理与坐标运算）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "平面向量（基本定理与坐标运算）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SX-02"
+      ],
+      "knowledges": [
+        "GK2026-SX-02：平面向量基本定理"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SX-B03",
+      "draftTypeId": "DRAFT-SX-B03-T1",
+      "bucketId": "SX-B03",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 导数及其应用（几何意义、切线方程）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "导数及其应用（几何意义、切线方程）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SX-04"
+      ],
+      "knowledges": [
+        "GK2026-SX-04：导数的几何意义（切线方程）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SX-B04",
+      "draftTypeId": "DRAFT-SX-B04-T1",
+      "bucketId": "SX-B04",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 圆锥曲线（抛物线、双曲线、椭圆）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "圆锥曲线（抛物线、双曲线、椭圆）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 3,
+      "questionIds": [
+        "GK2026-SX-05",
+        "GK2026-SX-12",
+        "GK2026-SX-18"
+      ],
+      "knowledges": [
+        "GK2026-SX-05：抛物线的焦点与两点间距离",
+        "GK2026-SX-12：双曲线的离心率",
+        "GK2026-SX-18：椭圆（方程、直线与椭圆、三角形面积与夹角最值）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SX-B05",
+      "draftTypeId": "DRAFT-SX-B05-T1",
+      "bucketId": "SX-B05",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 数列（等差数列、等比数列、分组与建模）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "数列（等差数列、等比数列、分组与建模）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 2,
+      "questionIds": [
+        "GK2026-SX-07",
+        "GK2026-SX-14"
+      ],
+      "knowledges": [
+        "GK2026-SX-07：等差数列与数列分组（实际问题建模）",
+        "GK2026-SX-14：数列与等比数列（存在性探究与最值）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SX-B06",
+      "draftTypeId": "DRAFT-SX-B06-T1",
+      "bucketId": "SX-B06",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 复数（共轭、模、运算）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "复数（共轭、模、运算）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SX-09"
+      ],
+      "knowledges": [
+        "GK2026-SX-09：复数（共轭、模、运算、实数判定）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SX-B07",
+      "draftTypeId": "DRAFT-SX-B07-T1",
+      "bucketId": "SX-B07",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 立体几何（空间位置关系、线面平行、距离与二面角）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "立体几何（空间位置关系、线面平行、距离与二面角）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 2,
+      "questionIds": [
+        "GK2026-SX-10",
+        "GK2026-SX-15"
+      ],
+      "knowledges": [
+        "GK2026-SX-10：空间点线面的位置关系（二面角与距离）",
+        "GK2026-SX-15：立体几何（线面平行证明与点到平面距离）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SX-B08",
+      "draftTypeId": "DRAFT-SX-B08-T1",
+      "bucketId": "SX-B08",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 直线与圆（位置关系、弦长与最值）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "直线与圆（位置关系、弦长与最值）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SX-11"
+      ],
+      "knowledges": [
+        "GK2026-SX-11：直线与圆的位置关系（弦长公式与最值）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SX-B09",
+      "draftTypeId": "DRAFT-SX-B09-T1",
+      "bucketId": "SX-B09",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "title": "[草案] 解三角形（余弦定理与坐标法）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "解三角形（余弦定理与坐标法）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SX-16"
+      ],
+      "knowledges": [
+        "GK2026-SX-16：解三角形（余弦定理）与坐标法求线段长"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B01",
+      "draftTypeId": "DRAFT-HX-B01-T1",
+      "bucketId": "HX-B01",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 化学与生活（合理饮食与营养物质）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "化学与生活（合理饮食与营养物质）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-01"
+      ],
+      "knowledges": [
+        "GK2026-HX-01：化学与生活（合理饮食与营养物质）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B02",
+      "draftTypeId": "DRAFT-HX-B02-T1",
+      "bucketId": "HX-B02",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 化学实验基本操作与装置评价",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "化学实验基本操作与装置评价",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-04"
+      ],
+      "knowledges": [
+        "GK2026-HX-04：化学实验基本操作与装置评价"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B03",
+      "draftTypeId": "DRAFT-HX-B03-T1",
+      "bucketId": "HX-B03",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 晶体结构与性质（晶胞计算）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "晶体结构与性质（晶胞计算）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-06"
+      ],
+      "knowledges": [
+        "GK2026-HX-06：晶体结构与性质（晶胞计算）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B04",
+      "draftTypeId": "DRAFT-HX-B04-T1",
+      "bucketId": "HX-B04",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 分子结构与性质（空间结构、杂化、键角、极性）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "分子结构与性质（空间结构、杂化、键角、极性）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-08"
+      ],
+      "knowledges": [
+        "GK2026-HX-08：分子结构与性质（空间结构、杂化、键角、极性）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B05",
+      "draftTypeId": "DRAFT-HX-B05-T1",
+      "bucketId": "HX-B05",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 有机化合物结构与性质、有机实验、有机合成推断",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "有机化合物结构与性质、有机实验、有机合成推断",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 3,
+      "questionIds": [
+        "GK2026-HX-09",
+        "GK2026-HX-12",
+        "GK2026-HX-17"
+      ],
+      "knowledges": [
+        "GK2026-HX-09：有机化合物结构与性质（力致变色、四元环开环、酰胺键）",
+        "GK2026-HX-12：有机实验（黄酮醇制备：装置、氛围、产率分析）",
+        "GK2026-HX-17：有机合成推断（某类激酶抑制剂的合成中间体 E）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B06",
+      "draftTypeId": "DRAFT-HX-B06-T1",
+      "bucketId": "HX-B06",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 无机物转化与配合物（铜及其化合物、ds 区元素）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "无机物转化与配合物（铜及其化合物、ds 区元素）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-10"
+      ],
+      "knowledges": [
+        "GK2026-HX-10：无机物转化（铜及其化合物、配合物、ds 区元素）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B07",
+      "draftTypeId": "DRAFT-HX-B07-T1",
+      "bucketId": "HX-B07",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 化学反应原理（反应热、化学平衡与反应机理）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "化学反应原理（反应热、化学平衡与反应机理）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 2,
+      "questionIds": [
+        "GK2026-HX-11",
+        "GK2026-HX-19"
+      ],
+      "knowledges": [
+        "GK2026-HX-11：化学平衡与催化剂（反应机理分析）",
+        "GK2026-HX-19：反应热与化学平衡（球磨反应制高纯度氢气）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B08",
+      "draftTypeId": "DRAFT-HX-B08-T1",
+      "bucketId": "HX-B08",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 物质结构与性质综合（事实与结构因素对应）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "物质结构与性质综合（事实与结构因素对应）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-13"
+      ],
+      "knowledges": [
+        "GK2026-HX-13：物质结构与性质（事实与结构因素对应）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B09",
+      "draftTypeId": "DRAFT-HX-B09-T1",
+      "bucketId": "HX-B09",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 电化学（光电化学还原、脉冲偏压）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "电化学（光电化学还原、脉冲偏压）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-14"
+      ],
+      "knowledges": [
+        "GK2026-HX-14：电化学（光电化学还原硝酸根制铵、脉冲偏压）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B10",
+      "draftTypeId": "DRAFT-HX-B10-T1",
+      "bucketId": "HX-B10",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 水溶液中的离子平衡（分布系数、电离常数、物料守恒）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "水溶液中的离子平衡（分布系数、电离常数、物料守恒）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-15"
+      ],
+      "knowledges": [
+        "GK2026-HX-15：水溶液中的离子平衡（分布系数图、电离常数、物料守恒）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B11",
+      "draftTypeId": "DRAFT-HX-B11-T1",
+      "bucketId": "HX-B11",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 化工流程（赤铁矿制备电池级磷酸铁）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "化工流程（赤铁矿制备电池级磷酸铁）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-16"
+      ],
+      "knowledges": [
+        "GK2026-HX-16：化工流程（赤铁矿制备电池级磷酸铁）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-HX-B12",
+      "draftTypeId": "DRAFT-HX-B12-T1",
+      "bucketId": "HX-B12",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "title": "[草案] 实验制备与产率计算（无水三氟甲磺酸镁）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "实验制备与产率计算（无水三氟甲磺酸镁）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-HX-18"
+      ],
+      "knowledges": [
+        "GK2026-HX-18：实验制备（无水三氟甲磺酸镁的制备与产率计算）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B01",
+      "draftTypeId": "DRAFT-SW-B01-T1",
+      "bucketId": "SW-B01",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 生态工程与绿色低碳生产",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "生态工程与绿色低碳生产",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SW-01"
+      ],
+      "knowledges": [
+        "GK2026-SW-01：生态工程与绿色低碳生产（十五五规划要求）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B02",
+      "draftTypeId": "DRAFT-SW-B02-T1",
+      "bucketId": "SW-B02",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 细胞间信息交流与细胞信号传导",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "细胞间信息交流与细胞信号传导",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 2,
+      "questionIds": [
+        "GK2026-SW-02",
+        "GK2026-SW-05"
+      ],
+      "knowledges": [
+        "GK2026-SW-02：细胞间信息交流（信号分子与膜受体）",
+        "GK2026-SW-05：细胞信号传导（线粒体 DNA 与 cGAMP）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B03",
+      "draftTypeId": "DRAFT-SW-B03-T1",
+      "bucketId": "SW-B03",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 干细胞分化、类器官与细胞衰老",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "干细胞分化、类器官与细胞衰老",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 2,
+      "questionIds": [
+        "GK2026-SW-03",
+        "GK2026-SW-11"
+      ],
+      "knowledges": [
+        "GK2026-SW-03：类器官（干细胞分化与培养条件）",
+        "GK2026-SW-11：细胞衰老与基因改造（FOXO3 与 SRCs）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B04",
+      "draftTypeId": "DRAFT-SW-B04-T1",
+      "bucketId": "SW-B04",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 免疫调节、免疫治疗与植物系统获得性抗性",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "免疫调节、免疫治疗与植物系统获得性抗性",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 3,
+      "questionIds": [
+        "GK2026-SW-06",
+        "GK2026-SW-12",
+        "GK2026-SW-15"
+      ],
+      "knowledges": [
+        "GK2026-SW-06：免疫细胞分化与吞噬作用",
+        "GK2026-SW-12：免疫治疗（工程菌表达新抗原与特异性免疫）",
+        "GK2026-SW-15：植物系统获得性抗性（SAR）与 NHP 信号分子"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B05",
+      "draftTypeId": "DRAFT-SW-B05-T1",
+      "bucketId": "SW-B05",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 基因表达调控（转录因子与激素）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "基因表达调控（转录因子与激素）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SW-08"
+      ],
+      "knowledges": [
+        "GK2026-SW-08：基因表达调控与果实成熟（转录因子与激素）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B06",
+      "draftTypeId": "DRAFT-SW-B06-T1",
+      "bucketId": "SW-B06",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 遗传规律、变异、遗传筛查与基因定位",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "遗传规律、变异、遗传筛查与基因定位",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 4,
+      "questionIds": [
+        "GK2026-SW-09",
+        "GK2026-SW-14",
+        "GK2026-SW-17",
+        "GK2026-SW-19"
+      ],
+      "knowledges": [
+        "GK2026-SW-09：产前检查（NIPT 与遗传病筛查）",
+        "GK2026-SW-14：染色体结构变异（易位）与细胞分裂",
+        "GK2026-SW-17：遗传规律（基因互作与连锁互换）",
+        "GK2026-SW-19：基因定位（人—鼠体细胞杂交与荧光原位杂交）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B07",
+      "draftTypeId": "DRAFT-SW-B07-T1",
+      "bucketId": "SW-B07",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 群落、种间关系与生态位",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "群落、种间关系与生态位",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 2,
+      "questionIds": [
+        "GK2026-SW-13",
+        "GK2026-SW-20"
+      ],
+      "knowledges": [
+        "GK2026-SW-13：寄生与根际微生物群落（菟丝子—大豆关系）",
+        "GK2026-SW-20：种间关系与生态位（黑背鸥与南露脊鲸）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B08",
+      "draftTypeId": "DRAFT-SW-B08-T1",
+      "bucketId": "SW-B08",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 神经调节与脑机接口",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "神经调节与脑机接口",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SW-16"
+      ],
+      "knowledges": [
+        "GK2026-SW-16：脑机接口（BCI）与神经调节、语言中枢"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B09",
+      "draftTypeId": "DRAFT-SW-B09-T1",
+      "bucketId": "SW-B09",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 基因工程与基因编辑（PCR、限制酶、碱基编辑）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "基因工程与基因编辑（PCR、限制酶、碱基编辑）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 2,
+      "questionIds": [
+        "GK2026-SW-18",
+        "GK2026-SW-22"
+      ],
+      "knowledges": [
+        "GK2026-SW-18：基因工程（PCR 引物设计与限制酶选择）",
+        "GK2026-SW-22：碱基编辑器（ABE）与基因编辑治疗"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-SW-B10",
+      "draftTypeId": "DRAFT-SW-B10-T1",
+      "bucketId": "SW-B10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "title": "[草案] 植物逆境响应与磷吸收调控（泛素连接酶 Ubl）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "植物逆境响应与磷吸收调控（泛素连接酶 Ubl）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-SW-21"
+      ],
+      "knowledges": [
+        "GK2026-SW-21：泛素连接酶 Ubl 调控玉米低温响应与磷吸收"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B01",
+      "draftTypeId": "DRAFT-WL-B01-T1",
+      "bucketId": "WL-B01",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 原子核与核反应（核反应方程配平）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "原子核与核反应（核反应方程配平）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-01"
+      ],
+      "knowledges": [
+        "GK2026-WL-01：原子核/核反应方程的配平（中子俘获）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B02",
+      "draftTypeId": "DRAFT-WL-B02-T1",
+      "bucketId": "WL-B02",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 光电效应与量子初步",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "光电效应与量子初步",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-02"
+      ],
+      "knowledges": [
+        "GK2026-WL-02：光电效应/太阳能电池的发电条件与功率"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B03",
+      "draftTypeId": "DRAFT-WL-B03-T1",
+      "bucketId": "WL-B03",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 热学（理想气体状态方程与分子动理论）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "热学（理想气体状态方程与分子动理论）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-03"
+      ],
+      "knowledges": [
+        "GK2026-WL-03：理想气体状态方程/温度与分子平均动能、碰撞频率"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B04",
+      "draftTypeId": "DRAFT-WL-B04-T1",
+      "bucketId": "WL-B04",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 静电场（场强、电势、电势能、带电粒子加速）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "静电场（场强、电势、电势能、带电粒子加速）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 2,
+      "questionIds": [
+        "GK2026-WL-04",
+        "GK2026-WL-14"
+      ],
+      "knowledges": [
+        "GK2026-WL-04：电场/由 v-t 图像分析场强与电势、电势能",
+        "GK2026-WL-14：带电粒子在电场中的加速与有界磁场中的圆周运动/几何关系"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B05",
+      "draftTypeId": "DRAFT-WL-B05-T1",
+      "bucketId": "WL-B05",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 万有引力与天体运动（开普勒第三定律）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "万有引力与天体运动（开普勒第三定律）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-06"
+      ],
+      "knowledges": [
+        "GK2026-WL-06：万有引力/椭圆轨道半长轴与周期（开普勒第三定律）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B06",
+      "draftTypeId": "DRAFT-WL-B06-T1",
+      "bucketId": "WL-B06",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 交变电流与理想变压器",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "交变电流与理想变压器",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-08"
+      ],
+      "knowledges": [
+        "GK2026-WL-08：理想变压器/多副线圈、功率与电流有效值最大值"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B07",
+      "draftTypeId": "DRAFT-WL-B07-T1",
+      "bucketId": "WL-B07",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 圆周运动（竖直圆环、向心力与机械能）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "圆周运动（竖直圆环、向心力与机械能）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-09"
+      ],
+      "knowledges": [
+        "GK2026-WL-09：竖直圆环内圆周运动/机械能与对称性、向心力与支持力"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B08",
+      "draftTypeId": "DRAFT-WL-B08-T1",
+      "bucketId": "WL-B08",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 平抛与斜抛运动（包络与最小速率）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "平抛与斜抛运动（包络与最小速率）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-10"
+      ],
+      "knowledges": [
+        "GK2026-WL-10：平抛/斜抛运动的包络（安全抛物线）与落到圆弧的最小速率"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B09",
+      "draftTypeId": "DRAFT-WL-B09-T1",
+      "bucketId": "WL-B09",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 电学实验（电阻率测量、图像与误差）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "电学实验（电阻率测量、图像与误差）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-11"
+      ],
+      "knowledges": [
+        "GK2026-WL-11：实验：测量铅笔芯电阻率（螺旋测微器读数、ρ 表达式、图像求值、误差分析）"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B10",
+      "draftTypeId": "DRAFT-WL-B10-T1",
+      "bucketId": "WL-B10",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 机械波（传播方向、波长周期、振动时间）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "机械波（传播方向、波长周期、振动时间）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-13"
+      ],
+      "knowledges": [
+        "GK2026-WL-13：机械波/波形图判断传播方向、波长周期与质点振动时间"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "draftSecId": "DRAFT-WL-B11",
+      "draftTypeId": "DRAFT-WL-B11-T1",
+      "bucketId": "WL-B11",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "title": "[草案] 动量与能量（弹性正碰、斜面往返、多次碰撞）",
+      "typeName": "主题型草案（待 P-401 owner 定义）",
+      "suggestedSection": "动量与能量（弹性正碰、斜面往返、多次碰撞）",
+      "sourceFit": "NEEDS_NEW_SECTION_OR_TYPE",
+      "questionCount": 1,
+      "questionIds": [
+        "GK2026-WL-15"
+      ],
+      "knowledges": [
+        "GK2026-WL-15：机械能与动量/弹性正碰、斜面往返与多次碰撞的条件分析"
+      ],
+      "status": "draft-proposal",
+      "advisory": true,
+      "writesP401": false
+    }
+  ],
+  "wholeSubjectPrograms": [
+    {
+      "programId": "PROGRAM-YW-FULL",
+      "bucketId": "YW-B01",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "suggestedScope": "语文整科节—题型体系（先建学科 schema）",
+      "questionCount": 22,
+      "questionIds": [
+        "GK2026-YW-01",
+        "GK2026-YW-02",
+        "GK2026-YW-03",
+        "GK2026-YW-04",
+        "GK2026-YW-05",
+        "GK2026-YW-06",
+        "GK2026-YW-07",
+        "GK2026-YW-08",
+        "GK2026-YW-09",
+        "GK2026-YW-10",
+        "GK2026-YW-11",
+        "GK2026-YW-12",
+        "GK2026-YW-13",
+        "GK2026-YW-14",
+        "GK2026-YW-15",
+        "GK2026-YW-16",
+        "GK2026-YW-17",
+        "GK2026-YW-18",
+        "GK2026-YW-19",
+        "GK2026-YW-20",
+        "GK2026-YW-21",
+        "GK2026-YW-22"
+      ],
+      "knowledges": [
+        "GK2026-YW-01：信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）",
+        "GK2026-YW-02：信息类文本阅读（信息比对与逻辑推断）",
+        "GK2026-YW-03：信息类文本阅读（新闻作品写作特点分析）",
+        "GK2026-YW-04：信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）",
+        "GK2026-YW-05：信息类文本阅读（基于文本提出采访问题并说明理由）",
+        "GK2026-YW-06：文学类文本阅读（小说内容与艺术特色分析鉴赏）",
+        "GK2026-YW-07：文学类文本阅读（画线句理解与分析）",
+        "GK2026-YW-08：文学类文本阅读（分析描写真切感的表达方式）",
+        "GK2026-YW-09：文学类文本阅读（语境补写：符合人物与情境的文字）",
+        "GK2026-YW-10：文言文阅读（断句）",
+        "GK2026-YW-11：文言文阅读（实词与课内文言词义、用法比较）",
+        "GK2026-YW-12：文言文阅读（内容概述与细节比对）",
+        "GK2026-YW-13：文言文阅读（句子翻译）",
+        "GK2026-YW-14：文言文阅读（多材料比对与观点论证）",
+        "GK2026-YW-15：古代诗歌阅读（内容与表达技巧赏析）",
+        "GK2026-YW-16：古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）",
+        "GK2026-YW-17：名篇名句默写（情境式默写）",
+        "GK2026-YW-18：语言文字运用（错别字辨析与改正）",
+        "GK2026-YW-19：语言文字运用（语句复位与语序衔接）",
+        "GK2026-YW-20：语言文字运用（病句辨析与修改）",
+        "GK2026-YW-21：语言文字运用（词语释义：为热词拟定义项并造句）",
+        "GK2026-YW-22：写作（材料作文：成长过程中对某一词语理解的变化）"
+      ],
+      "status": "requires-subject-schema-design",
+      "advisory": true,
+      "writesP401": false
+    },
+    {
+      "programId": "PROGRAM-YY-FULL",
+      "bucketId": "YY-B01",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "suggestedScope": "英语整科节—题型体系（先建学科 schema）",
+      "questionCount": 67,
+      "questionIds": [
+        "GK2026-YY-01",
+        "GK2026-YY-02",
+        "GK2026-YY-03",
+        "GK2026-YY-04",
+        "GK2026-YY-05",
+        "GK2026-YY-06",
+        "GK2026-YY-07",
+        "GK2026-YY-08",
+        "GK2026-YY-09",
+        "GK2026-YY-10",
+        "GK2026-YY-11",
+        "GK2026-YY-12",
+        "GK2026-YY-13",
+        "GK2026-YY-14",
+        "GK2026-YY-15",
+        "GK2026-YY-16",
+        "GK2026-YY-17",
+        "GK2026-YY-18",
+        "GK2026-YY-19",
+        "GK2026-YY-20",
+        "GK2026-YY-21",
+        "GK2026-YY-22",
+        "GK2026-YY-23",
+        "GK2026-YY-24",
+        "GK2026-YY-25",
+        "GK2026-YY-26",
+        "GK2026-YY-27",
+        "GK2026-YY-28",
+        "GK2026-YY-29",
+        "GK2026-YY-30",
+        "GK2026-YY-31",
+        "GK2026-YY-32",
+        "GK2026-YY-33",
+        "GK2026-YY-34",
+        "GK2026-YY-35",
+        "GK2026-YY-36",
+        "GK2026-YY-37",
+        "GK2026-YY-38",
+        "GK2026-YY-39",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-42",
+        "GK2026-YY-43",
+        "GK2026-YY-44",
+        "GK2026-YY-45",
+        "GK2026-YY-46",
+        "GK2026-YY-47",
+        "GK2026-YY-48",
+        "GK2026-YY-49",
+        "GK2026-YY-50",
+        "GK2026-YY-51",
+        "GK2026-YY-52",
+        "GK2026-YY-53",
+        "GK2026-YY-54",
+        "GK2026-YY-55",
+        "GK2026-YY-56",
+        "GK2026-YY-57",
+        "GK2026-YY-58",
+        "GK2026-YY-59",
+        "GK2026-YY-60",
+        "GK2026-YY-61",
+        "GK2026-YY-62",
+        "GK2026-YY-63",
+        "GK2026-YY-64",
+        "GK2026-YY-65",
+        "GK2026-YY-66",
+        "GK2026-YY-67"
+      ],
+      "knowledges": [
+        "GK2026-YY-01：听力理解（第一节",
+        "GK2026-YY-02：听力理解（第一节",
+        "GK2026-YY-03：听力理解（第一节",
+        "GK2026-YY-04：听力理解（第一节",
+        "GK2026-YY-05：听力理解（第一节",
+        "GK2026-YY-06：听力理解（第二节",
+        "GK2026-YY-07：听力理解（第二节",
+        "GK2026-YY-08：听力理解（第二节",
+        "GK2026-YY-09：听力理解（第二节",
+        "GK2026-YY-10：听力理解（第二节",
+        "GK2026-YY-11：听力理解（第二节",
+        "GK2026-YY-12：听力理解（第二节",
+        "GK2026-YY-13：听力理解（第二节",
+        "GK2026-YY-14：听力理解（第二节",
+        "GK2026-YY-15：听力理解（第二节",
+        "GK2026-YY-16：听力理解（第二节",
+        "GK2026-YY-17：听力理解（第二节",
+        "GK2026-YY-18：听力理解（第二节",
+        "GK2026-YY-19：听力理解（第二节",
+        "GK2026-YY-20：听力理解（第二节",
+        "GK2026-YY-21：阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+        "GK2026-YY-22：阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+        "GK2026-YY-23：阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+        "GK2026-YY-24：阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+        "GK2026-YY-25：阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+        "GK2026-YY-26：阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+        "GK2026-YY-27：阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+        "GK2026-YY-28：阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+        "GK2026-YY-29：阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+        "GK2026-YY-30：阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+        "GK2026-YY-31：阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+        "GK2026-YY-32：阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+        "GK2026-YY-33：阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+        "GK2026-YY-34：阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+        "GK2026-YY-35：阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+        "GK2026-YY-36：阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "GK2026-YY-37：阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "GK2026-YY-38：阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "GK2026-YY-39：阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "GK2026-YY-40：阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "GK2026-YY-41：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-42：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-43：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-44：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-45：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-46：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-47：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-48：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-49：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-50：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-51：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-52：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-53：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-54：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-55：完形填空（记叙文：离开小镇后重新认识故乡）",
+        "GK2026-YY-56：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-57：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-58：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-59：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-60：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-61：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-62：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-63：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-64：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-65：语法填空（说明文：中国农村集市“大集”）",
+        "GK2026-YY-66：写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）",
+        "GK2026-YY-67：写作（第二节：读后续写·暴风雪中被陌生人救助）"
+      ],
+      "status": "requires-subject-schema-design",
+      "advisory": true,
+      "writesP401": false
+    }
+  ]
+}

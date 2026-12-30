@@ -4,16 +4,18 @@
     "modelBar": true,
     "modelBarText": "模型演示记录 0 条 · 切片已做 0/25（通过 0）· 全真 3D 记录 0 条 · 还没有模型演示记录（在粒子积木/拼分子/单位组装/数理深潜保存后会写入）",
     "kitVisible": true,
-    "templateButtons": 29,
-    "filterButtons": 4,
+    "templateButtons": 31,
+    "filterButtons": 5,
     "ionTemplateButtons": 9,
     "ionHasCscl": true,
-    "templateButtonsAfterFilter": 29,
+    "latticeFilterButtons": 2,
+    "latticeHasNaclCell": true,
+    "templateButtonsAfterFilter": 31,
     "status": "已保存并记入全真实验室",
     "records": {
       "count": 1,
       "first": {
-        "time": "2026-12-30T13:48:46.908Z",
+        "time": "2026-12-30T14:03:45.304Z",
         "source": "model-kit",
         "subject": "chem",
         "stationId": "bench",
@@ -22,6 +24,20 @@
       }
     },
     "barAfterSave": "模型演示记录 1 条 · 切片已做 0/25（通过 0）· 全真 3D 记录 1 条 · 最近模型记录：粒子积木 · 过氧化氢 H₂O₂",
+    "fulllabFilters": {
+      "sourceOptions": 3,
+      "stationOptions": 7,
+      "modelShown": 1,
+      "modelHasBadge": true,
+      "benchShown": 1,
+      "mechShown": 0,
+      "allShown": 1
+    },
+    "deepLink": {
+      "open": true,
+      "subject": "chem",
+      "stationOpen": "bench"
+    },
     "allBars": true,
     "noOverflow": true
   },
@@ -60,7 +76,9 @@
     "text": "模型演示记录 1 条 · 切片已做 2/25（通过 0）· 全真 3D 记录 1 条 · 最近模型记录：粒子积木 · 过氧化氢 H₂O₂",
     "recordCount": 1,
     "latestSource": "model-kit",
-    "latestExperiment": "粒子积木 · 过氧化氢 H₂O₂"
+    "latestExperiment": "粒子积木 · 过氧化氢 H₂O₂",
+    "backLink": true,
+    "sourceBadge": true
   },
   "errors": {
     "exceptions": [],
@@ -72,6 +90,13 @@
     "atoms": "2",
     "bonds": "1",
     "status": "模块 · 氯化铯 CsCl"
+  },
+  "kitLattice": {
+    "formula": "NaCl",
+    "atoms": "27",
+    "bonds": "54",
+    "status": "晶胞 · NaCl",
+    "valence": "✓ 晶胞模型：面心立方 · 配位数 6 · 每个晶胞 4 个 NaCl。球棍示意最近邻离子键（无方向性），不按共价价键数计数。 NaCl 面心立方晶胞：Cl⁻ 占顶点（8）与面心（6），Na⁺ 占棱心（12）与体心（1）；均摊计数 Cl⁻ 8×1/8+6×1/2=4、Na⁺ 12×1/4+1=4 → NaCl。中心 Na⁺ 周围 6 个 Cl⁻，配位数 6。"
   },
   "pass": true
 }

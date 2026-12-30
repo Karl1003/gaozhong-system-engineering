@@ -51,7 +51,9 @@ ws.onmessage = (ev) => {
 const send = (method, params = {}) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, (m) => (m.error ? reject(new Error(method + ' → ' + JSON.stringify(m.error))) : resolve(m.result))); ws.send(JSON.stringify({ id, method, params })); });
 const evaluate = async (expression) => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error('evaluate 失败：' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text)); return r.result.value; };
 const nav = async (page) => {
-  await send('Page.navigate', { url: BASE + '/zones/lab/' + encodeURIComponent(page) });
+  const parts = page.split('#');
+  const url = BASE + '/zones/lab/' + encodeURIComponent(parts[0]) + (parts.length > 1 ? '#' + parts.slice(1).join('#') : '');
+  await send('Page.navigate', { url });
   for (let i = 0; i < 80; i++) { await sleep(200); try { if (await evaluate('document.readyState') === 'complete') break; } catch { /* wait */ } }
   await sleep(900);
 };
@@ -82,6 +84,21 @@ await evaluate(`document.getElementById('mkTemplates').scrollIntoView({block:'ce
 await sleep(300);
 let shot = await send('Page.captureScreenshot', { format: 'png' });
 fs.writeFileSync(path.join(OUT, 'model-kit-cscl.png'), Buffer.from(shot.data, 'base64'));
+await evaluate(`(document.querySelector('#mkTemplates [data-tplfilter="lattice"]')||{click:function(){}}).click(); 1`);
+await sleep(300);
+report.checks.latticeFilterButtons = await evaluate(`document.querySelectorAll('#mkTemplates [data-tpl]').length`);
+report.checks.latticeHasNaclCell = await evaluate(`!!document.querySelector('#mkTemplates [data-tpl="nacl-cell"]') && !!document.querySelector('#mkTemplates [data-tpl="cscl-cell"]')`);
+await evaluate(`(document.querySelector('#mkTemplates [data-tpl="nacl-cell"]')||{click:function(){}}).click(); 1`);
+await sleep(400);
+report.kitLattice = await evaluate(`(function(){
+  return { formula: (document.getElementById('mkFormula')||{}).textContent||'', atoms: (document.getElementById('mkAtoms')||{}).textContent||'',
+    bonds: (document.getElementById('mkBonds')||{}).textContent||'', status: (document.getElementById('mkStatus')||{}).textContent||'',
+    valence: (document.getElementById('mkValence')||{}).textContent||'' };
+})()`);
+await evaluate(`document.getElementById('mkCanvas').scrollIntoView({block:'center'}); 1`);
+await sleep(350);
+shot = await send('Page.captureScreenshot', { format: 'png' });
+fs.writeFileSync(path.join(OUT, 'model-kit-nacl-cell.png'), Buffer.from(shot.data, 'base64'));
 await evaluate(`(document.querySelector('#mkTemplates [data-tplfilter="all"]')||{click:function(){}}).click(); 1`);
 await sleep(300);
 report.checks.templateButtonsAfterFilter = await evaluate(`document.querySelectorAll('#mkTemplates [data-tpl]').length`);
@@ -113,6 +130,30 @@ report.pages.fulllab = await evaluate(`(function(){
   return { bar: !!document.querySelector('[data-ldb="fulllab-bar"]'), text: t ? t.textContent : '', recordCount: recs.length,
     hasModelKit: recs.some(function(r){ return r.source === 'model-kit'; }) };
 })()`);
+report.checks.fulllabFilters = await evaluate(`(function(){
+  var d = document.querySelector('[data-ldb="fulllab-records"]'); if(!d) return {error:'no details'};
+  d.open = true;
+  var s = document.querySelector('[data-ldb-filter-source]'), st = document.querySelector('[data-ldb-filter-station]');
+  var out = {sourceOptions: s ? s.options.length : 0, stationOptions: st ? st.options.length : 0};
+  if(s && st){
+    s.value = 'model'; s.dispatchEvent(new Event('change',{bubbles:true}));
+    out.modelShown = Number((document.querySelector('[data-ldb-rec-shown]')||{}).textContent||-1);
+    out.modelHasBadge = (document.querySelector('[data-ldb-rec-list]')||{}).textContent.indexOf('粒子积木') >= 0;
+    st.value = 'bench'; st.dispatchEvent(new Event('change',{bubbles:true}));
+    out.benchShown = Number((document.querySelector('[data-ldb-rec-shown]')||{}).textContent||-1);
+    st.value = 'mech'; st.dispatchEvent(new Event('change',{bubbles:true}));
+    out.mechShown = Number((document.querySelector('[data-ldb-rec-shown]')||{}).textContent||-1);
+    st.value = 'all'; s.value = 'all'; s.dispatchEvent(new Event('change',{bubbles:true}));
+    out.allShown = Number((document.querySelector('[data-ldb-rec-shown]')||{}).textContent||-1);
+  }
+  return out;
+})()`);
+await nav('全真实验室.html#station-bench');
+await sleep(2600);
+report.checks.deepLink = await evaluate(`(function(){
+  try { var st = window.FullLabFP3D && window.FullLabFP3D.state ? window.FullLabFP3D.state() : null; return st ? {open:!!st.open, subject:st.subject, stationOpen:st.stationOpen} : {error:'no state'}; }
+  catch(e){ return {error:String(e)}; }
+})()`);
 
 for (const p of ['数学演示.html', '化学演示.html', '生物演示.html']) {
   await nav(p);
@@ -127,12 +168,15 @@ report.afterReload = await evaluate(`(function(){
   var recs = (function(){ try { return JSON.parse(localStorage.getItem('wb-lab-3d-records-v1') || '[]'); } catch(e){ return []; } })();
   var t = document.querySelector('[data-ldb="model-text"]');
   return { bar: !!document.querySelector('[data-ldb="model-bar"]'), text: t ? t.textContent : '', recordCount: recs.length,
-    latestSource: recs[0] && recs[0].source, latestExperiment: recs[0] && recs[0].experiment };
+    latestSource: recs[0] && recs[0].source, latestExperiment: recs[0] && recs[0].experiment,
+    backLink: !!document.querySelector('[data-ldb="model-bar"] a[href="全真实验室.html#station-bench"]'),
+    sourceBadge: !!document.querySelector('[data-ldb="model-bar"] [data-ldb-source="model-kit"]') };
 })()`);
 report.checks.allBars = Object.values(report.pages).every((x) => x.bar) && report.checks.modelBar && report.afterReload.bar;
 report.checks.noOverflow = Object.values(report.pages).every((x) => !x.overflowX);
 report.errors = { exceptions: events.exceptions.slice(), consoleErrors: events.consoleErrors.slice(), logErrors: events.logErrors.slice() };
-report.pass = !!(report.checks.modelBar && report.checks.templateButtons === 29 && report.checks.filterButtons === 4 && report.checks.ionTemplateButtons === 9 && report.checks.ionHasCscl && report.kitIon.formula === 'CsCl' && report.kitIon.atoms === '2' && report.kitIon.bonds === '1' && report.checks.templateButtonsAfterFilter === 29 && report.kit.atoms === '4' && report.kit.bonds === '3' && report.checks.records.count >= 1 && report.checks.records.first.source === 'model-kit' && report.pages.fulllab.hasModelKit && report.checks.allBars && report.checks.noOverflow && events.exceptions.length === 0 && events.consoleErrors.length === 0 && events.logErrors.length === 0);
+const ff = report.checks.fulllabFilters || {}, dl = report.checks.deepLink || {};
+report.pass = !!(report.checks.modelBar && report.checks.templateButtons === 31 && report.checks.filterButtons === 5 && report.checks.ionTemplateButtons === 9 && report.checks.ionHasCscl && report.kitIon.formula === 'CsCl' && report.kitIon.atoms === '2' && report.kitIon.bonds === '1' && report.checks.latticeFilterButtons === 2 && report.checks.latticeHasNaclCell && report.kitLattice.formula === 'NaCl' && report.kitLattice.atoms === '27' && report.kitLattice.bonds === '54' && report.checks.templateButtonsAfterFilter === 31 && report.kit.atoms === '4' && report.kit.bonds === '3' && report.checks.records.count >= 1 && report.checks.records.first.source === 'model-kit' && report.pages.fulllab.hasModelKit && ff.modelShown === 1 && ff.modelHasBadge && ff.benchShown === 1 && ff.mechShown === 0 && ff.allShown === 1 && dl.open && dl.subject === 'chem' && dl.stationOpen === 'bench' && report.afterReload.backLink && report.afterReload.sourceBadge && report.checks.allBars && report.checks.noOverflow && events.exceptions.length === 0 && events.consoleErrors.length === 0 && events.logErrors.length === 0);
 fs.writeFileSync(path.join(OUT, 'smart-model-bridge-smoke.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
 ws.close(); edge.kill();

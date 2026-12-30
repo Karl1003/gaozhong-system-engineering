@@ -9,7 +9,7 @@ function ok(cond, msg) {
 }
 function near(a, b, eps = 1e-6) { return Math.abs(a - b) <= eps; }
 
-ok(kit.version === '1.2.0', '版本 1.2.0');
+ok(kit.version === '1.3.0', '版本 1.3.0');
 ok(Object.keys(kit.ELEMENTS).length >= 28, '模块库至少 28 个元素/粒子');
 ok(['H', 'C', 'N', 'O', 'F', 'Cl', 'S', 'Na', 'Si', 'He', 'Ne', 'Ar', 'Zn', 'Ag', 'Ba', 'Cs', 'electron', 'proton', 'neutron'].every(k => !!kit.ELEMENTS[k]), '关键模块齐全');
 ok(kit.ELEMENTS.He.valence === 0 && kit.ELEMENTS.Si.valence === 4 && kit.ELEMENTS.Zn.kind === 'ion', '稀有气体零价键、硅四价键、金属离子类型正确');
@@ -25,10 +25,16 @@ kit.resetColors();
 ok(kit.colorOf('O') === kit.ELEMENTS.O.color && kit.colorOf('H') === kit.ELEMENTS.H.color, 'resetColors 恢复默认色');
 
 const names = kit.templateList().map(t => t.key);
-ok(['h2o', 'co2', 'ch4', 'nh3', 'hcl', 'h2o2', 'c2h6o', 'c2h4o2', 'c2h4', 'c2h2', 'c6h6', 'o2', 'n2', 'nacl', 'cscl', 'cacl2', 'nh4', 'oh', 'co3', 'so2', 'so4', 'na-ion', 'cl-ion', 'he', 'ne', 'ar', 'electron', 'h-atom'].every(k => names.includes(k)), '模板库覆盖常见分子、离子、稀有气体与电子模型');
+ok(['h2o', 'co2', 'ch4', 'nh3', 'hcl', 'h2o2', 'c2h6o', 'c2h4o2', 'c2h4', 'c2h2', 'c6h6', 'o2', 'n2', 'nacl', 'cscl', 'cacl2', 'nh4', 'oh', 'co3', 'so2', 'so4', 'na-ion', 'cl-ion', 'nacl-cell', 'cscl-cell', 'he', 'ne', 'ar', 'electron', 'h-atom'].every(k => names.includes(k)), '模板库覆盖常见分子、离子、晶胞、稀有气体与电子模型');
 const tplList = kit.templateList();
-ok(tplList.length === 29, '模板总数 29');
-ok(tplList.filter(t => t.group === 'molecule').length === 15 && tplList.filter(t => t.group === 'ion').length === 9 && tplList.filter(t => t.group === 'atom').length === 5, '模板分类：分子 15 / 离子与离子化合物 9 / 单原子与粒子 5');
+ok(tplList.length === 31, '模板总数 31');
+ok(tplList.filter(t => t.group === 'molecule').length === 15 && tplList.filter(t => t.group === 'ion').length === 9 && tplList.filter(t => t.group === 'atom').length === 5 && tplList.filter(t => t.group === 'lattice').length === 2, '模板分类：分子 15 / 离子与离子化合物 9 / 单原子与粒子 5 / 晶胞 2');
+const naclCell = kit.loadTemplate('nacl-cell');
+ok(naclCell.atoms.length === 27 && naclCell.bonds.length === 54 && kit.formulaOf(naclCell) === 'NaCl' && kit.valenceReport(naclCell).ok && naclCell.lattice === true, 'NaCl 晶胞 27 离子 54 键、化学式 NaCl、走晶胞校验');
+ok(naclCell.atoms.filter(a => a.el === 'Cl').length === 14 && naclCell.atoms.filter(a => a.el === 'Na').length === 13, 'NaCl 晶胞顶点/面心 Cl 14 与棱心/体心 Na 13');
+const csclCell = kit.loadTemplate('cscl-cell');
+ok(csclCell.atoms.length === 9 && csclCell.bonds.length === 8 && kit.formulaOf(csclCell) === 'CsCl' && kit.valenceReport(csclCell).ok && csclCell.lattice === true, 'CsCl 晶胞 9 离子 8 键（体心配位 8）、化学式 CsCl');
+ok(csclCell.atoms.filter(a => a.el === 'Cs').length === 8 && csclCell.atoms.filter(a => a.el === 'Cl').length === 1, 'CsCl 晶胞 8 顶点 Cs 与 1 体心 Cl');
 
 let allTplOk = true;
 names.forEach(k => {

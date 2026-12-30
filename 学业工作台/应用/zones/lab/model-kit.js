@@ -4,7 +4,7 @@
 (function(root){
   'use strict';
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
   var SUB = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
 
   /* 元素与亚原子粒子模块库：radius 为相对半径（Å 量级），渲染时按同一比例缩放；
@@ -147,6 +147,31 @@
   regTemplate('so4','硫酸根 SO₄²⁻','SO₄²⁻','正四面体：S 与 4 个 O 成键（2 条 S=O 双键 + 2 条 S—O 单键的共振等价格式），整体带 2 个单位负电荷。',
     [['S',0,0,0],['O',0,0.95,0],['O',0.82,-0.35,0],['O',-0.82,-0.35,0],['O',0,0,-0.95]],
     [[0,1,2],[0,2,2],[0,3,1],[0,4,1]]);
+  (function(){
+    var nodes=[], bonds=[], map={}, i, j, k, idx=0, step=1.32;
+    for(i=0;i<3;i++) for(j=0;j<3;j++) for(k=0;k<3;k++){
+      var even=((i+j+k)%2===0);
+      nodes.push([even?'Cl':'Na',(i-1)*step,(j-1)*step,(k-1)*step]);
+      map[i+','+j+','+k]=idx++;
+    }
+    for(i=0;i<3;i++) for(j=0;j<3;j++) for(k=0;k<3;k++){
+      var a=map[i+','+j+','+k];
+      if(i<2) bonds.push([a,map[(i+1)+','+j+','+k],1]);
+      if(j<2) bonds.push([a,map[i+','+(j+1)+','+k],1]);
+      if(k<2) bonds.push([a,map[i+','+j+','+(k+1)],1]);
+    }
+    regTemplate('nacl-cell','氯化钠晶胞 NaCl','NaCl','NaCl 面心立方晶胞：Cl⁻ 占顶点（8）与面心（6），Na⁺ 占棱心（12）与体心（1）；均摊计数 Cl⁻ 8×1/8+6×1/2=4、Na⁺ 12×1/4+1=4 → NaCl。中心 Na⁺ 周围 6 个 Cl⁻，配位数 6。',
+      nodes,bonds,{lattice:true,latticeInfo:'面心立方 · 配位数 6 · 每个晶胞 4 个 NaCl'});
+  })();
+  (function(){
+    var nodes=[['Cl',0,0,0]], bonds=[], i, j, k, d=1.12;
+    for(i=-1;i<=1;i+=2) for(j=-1;j<=1;j+=2) for(k=-1;k<=1;k+=2){
+      nodes.push(['Cs',i*d,j*d,k*d]);
+      bonds.push([0,nodes.length-1,1]);
+    }
+    regTemplate('cscl-cell','氯化铯晶胞 CsCl','CsCl','CsCl 体心立方晶胞：Cl⁻ 占体心（1），Cs⁺ 占 8 个顶点（均摊 8×1/8=1）→ CsCl。体心 Cl⁻ 周围 8 个 Cs⁺，配位数 8。',
+      nodes,bonds,{lattice:true,latticeInfo:'体心立方 · 配位数 8 · 每个晶胞 1 个 CsCl'});
+  })();
   regTemplate('electron','电子 e⁻','e⁻','电子是微小圆球模块；单独放置表示自由电子，可进入成键/转移演示。',
     [['electron',0,0,0]],[] );
   regTemplate('h-atom','氢原子（p⁺ + e⁻）','H','原子核用质子球（可替换成中子球），核外电子用小圆球；虚线为示意轨道。',
@@ -156,17 +181,18 @@
   var TPL_GROUPS = {
     he:'atom',ne:'atom',ar:'atom',electron:'atom','h-atom':'atom',
     'na-ion':'ion','cl-ion':'ion','nh4':'ion','oh':'ion','co3':'ion','so4':'ion',
-    nacl:'ion',cscl:'ion',cacl2:'ion'
+    nacl:'ion',cscl:'ion',cacl2:'ion',
+    'nacl-cell':'lattice','cscl-cell':'lattice'
   };
   function templateList(){
     return Object.keys(TEMPLATES).map(function(k){
       var t=TEMPLATES[k];
-      return {key:t.key,name:t.name,formula:t.formula,note:t.note,group:TPL_GROUPS[k]||'molecule'};
+      return {key:t.key,name:t.name,formula:t.formula,note:t.note,group:TPL_GROUPS[k]||'molecule',lattice:!!t.lattice};
     });
   }
   function loadTemplate(key){
     var t=TEMPLATES[key]||TEMPLATES.h2o;
-    var m={key:t.key,name:t.name,formula:t.formula,note:t.note,atoms:[],bonds:[],guides:clone(t.guides||[])};
+    var m={key:t.key,name:t.name,formula:t.formula,note:t.note,lattice:!!t.lattice,latticeInfo:t.latticeInfo||'',atoms:[],bonds:[],guides:clone(t.guides||[])};
     t.nodes.forEach(function(n){ m.atoms.push({id:n.id,el:n.el,x:n.x,y:n.y,z:n.z||0,color:colorOf(n.el)}); });
     t.bonds.forEach(function(b){ m.bonds.push({id:b.id,a:b.a,b:b.b,order:b.order}); });
     return m;
@@ -206,6 +232,7 @@
     return sum;
   }
   function valenceReport(model){
+    if(model.lattice) return {ok:true,issues:[],rows:[],lattice:true};
     var issues=[], rows=[];
     (model.atoms||[]).forEach(function(a){
       var e=elem(a.el), used=bondOrderSum(model,a.id), max=e.maxValence||e.valence||0;
@@ -217,6 +244,7 @@
     return {ok:issues.length===0,issues:issues,rows:rows};
   }
   function formulaOf(model){
+    if(model.lattice) return model.formula||'';
     var counts={}, order=[], seen={};
     (model.atoms||[]).forEach(function(a){
       var e=elem(a.el);
@@ -367,7 +395,7 @@
       }).join('');
     }
     var th=$('mkTemplates'); if(th){
-      var filters=[['all','全部'],['molecule','分子'],['ion','离子与离子化合物'],['atom','单原子与粒子']];
+      var filters=[['all','全部'],['molecule','分子'],['ion','离子与离子化合物'],['atom','单原子与粒子'],['lattice','晶胞']];
       var all=templateList();
       var shown=state.tplFilter==='all'?all:all.filter(function(t){ return t.group===state.tplFilter; });
       var bar='<div class="mk-tpl-filter" role="group" aria-label="模板分类">'+filters.map(function(f){
@@ -386,11 +414,23 @@
     if($('mkAtoms')) $('mkAtoms').textContent=String(atoms);
     if($('mkBonds')) $('mkBonds').textContent=String(bonds);
     var sel=state.selected?m.atoms.filter(function(a){return a.id===state.selected;})[0]:null;
-    if($('mkSelected')) $('mkSelected').textContent=sel?(elem(sel.el).name+' '+sel.el):'未选中';
+    if($('mkSelected')){
+      if(sel){
+        var se=elem(sel.el);
+        if(m.lattice){ $('mkSelected').textContent=se.name+' '+sel.el+' · 晶胞离子'; }
+        else{
+          var usedSel=bondOrderSum(m,sel.id), maxSel=se.maxValence||se.valence||0;
+          $('mkSelected').textContent=se.name+' '+sel.el+' · 已连 '+usedSel+' / '+(se.maxValence&&se.maxValence>se.valence?'最高 '+maxSel:'常见 '+maxSel);
+        }
+      }else $('mkSelected').textContent='未选中';
+    }
     var rep=valenceReport(m);
     var el=$('mkValence');
     if(el){
-      if(rep.ok){
+      if(m.lattice){
+        el.textContent='✓ 晶胞模型：'+(m.latticeInfo||'按电荷比与配位数核对')+'。球棍示意最近邻离子键（无方向性），不按共价价键数计数。'+(m.note?(' '+m.note):'');
+        el.className='note ok';
+      }else if(rep.ok){
         el.textContent='✓ 价键自检通过：'+atoms+' 个模块、'+bonds+' 条连接，所有原子的成键数都在常见价键数内。'+(m.note?(' '+m.note):'');
         el.className='note ok';
       }else{
@@ -398,7 +438,7 @@
         el.className='note bad';
       }
     }
-    if($('mkStatus')) $('mkStatus').textContent=rep.ok?('模块 · '+(m.name||m.formula||'自定义')):'价键超限';
+    if($('mkStatus')) $('mkStatus').textContent=rep.ok?(m.lattice?'晶胞 · '+(m.formula||'自定义'):'模块 · '+(m.name||m.formula||'自定义')):'价键超限';
     if($('mkModeBond')){ $('mkModeBond').setAttribute('aria-pressed',state.bondMode?'true':'false'); $('mkModeBond').classList.toggle('on',state.bondMode); }
     var orders=document.querySelectorAll('#mkBondOrders [data-order]');
     Array.prototype.forEach.call(orders,function(b){ var on=Number(b.dataset.order)===state.bondOrder; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });

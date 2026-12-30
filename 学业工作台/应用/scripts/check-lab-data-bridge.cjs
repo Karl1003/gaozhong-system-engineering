@@ -83,7 +83,7 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.2.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.3.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
   assert.strictEqual(B.modelRecords(M).length, 3); assert.strictEqual(sn.latestModelRecord.experiment, '数理深潜 · 指数函数');
   return '4 recs / 3 model';
@@ -101,6 +101,31 @@ test('v1.2 模型互鉴条：modelBarText/modelBarHtml 含模型记录、切片�
   assert(html.includes('全真实验室.html')); assert(html.includes('模型演示.html#kit')); assert(html.includes('数学演示.html#shuli-adv'));
   assert(html.includes('模型演示记录（1 条'));
   return 'bar text + html';
+});
+test('v1.3 筛选与来源标签：filterRecords 支持全量/模型来源/精确来源/工位/组合', () => {
+  const M = mem();
+  B.record3D({ source: 'full-lab-fp', subject: 'phy', stationId: 'mech', experiment: '全真第一人称', summary: 'a' }, M);
+  B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木', summary: 'b' }, M);
+  B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子', summary: 'c' }, M);
+  B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜', summary: 'd' }, M);
+  const recs = B.records3D(M);
+  assert.strictEqual(B.sourceLabel('model-kit'), '粒子积木'); assert.strictEqual(B.sourceLabel('full-lab-fp'), '全真第一人称');
+  assert.strictEqual(B.filterRecords(recs, { source: 'model' }).length, 3);
+  assert.strictEqual(B.filterRecords(recs, { source: 'all', station: 'bench' }).length, 2);
+  assert.strictEqual(B.filterRecords(recs, { source: 'model', station: 'bench' }).length, 2);
+  assert.strictEqual(B.filterRecords(recs, { source: 'full-lab-fp' }).length, 1);
+  assert.strictEqual(B.filterRecords(recs, { source: 'all', station: 'mech' }).length, 1);
+  assert.strictEqual(B.stationDeepLink('bench'), '全真实验室.html#station-bench');
+  return 'model 3 / bench 2 / full-lab-fp 1';
+});
+test('v1.3 互鉴条：模型记录带来源徽标与全真工位回链，工位面板显示来源', () => {
+  const M = mem();
+  B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木 · NaCl 晶胞', summary: '27 个模块' }, M);
+  const mh = B.modelBarHtml(M);
+  assert(mh.includes('data-ldb-source="model-kit"')); assert(mh.includes('粒子积木')); assert(mh.includes('全真实验室.html#station-bench')); assert(mh.includes('回链全真工位'));
+  const sh = B.stationPanelHtml('bench', M);
+  assert(sh.includes('最近 3D 记录：粒子积木')); assert(sh.includes('NaCl 晶胞'));
+  return 'source badge + station link';
 });
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 process.exit(fails ? 1 : 0);

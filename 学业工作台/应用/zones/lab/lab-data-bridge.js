@@ -8,9 +8,10 @@
   else root.LabDataBridge = factory();
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
   var RECORDS_KEY = 'wb-lab-3d-records-v1';
   var MODEL_SOURCES = ['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv'];
+  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'full-lab-fp': '全真第一人称', 'fulllab': '全真3D', '3d-core': '3D 内核' };
   var MODEL_LINKS = [
     { id: 'model-kit', label: '粒子积木 · 3D 球棍', href: '模型演示.html#kit' },
     { id: 'model-builder', label: '拼分子', href: '模型演示.html#build' },
@@ -108,6 +109,16 @@
   function modelRecords(storage) {
     return records3D(storage).filter(function (r) { return MODEL_SOURCES.indexOf(r.source) >= 0; });
   }
+  function sourceLabel(source) { return SOURCE_LABELS[source] || source || '未知来源'; }
+  function filterRecords(recs, opts) {
+    var o = opts || {}, src = o.source || 'all', st = o.station || 'all';
+    return (recs || []).filter(function (r) {
+      var okSource = src === 'all' || (src === 'model' ? MODEL_SOURCES.indexOf(r.source) >= 0 : r.source === src);
+      var okStation = st === 'all' || r.stationId === st;
+      return okSource && okStation;
+    });
+  }
+  function stationDeepLink(stationId) { return STATION_NAMES[stationId] ? '全真实验室.html#station-' + stationId : '全真实验室.html'; }
   function snapshot(storage) {
     var items = summarize(storage), recs = records3D(storage), mrecs = modelRecords(storage), bySubject = {}, byStation = {}, bySource = {};
     recs.forEach(function (r) { var k = r.source || 'unknown'; bySource[k] = (bySource[k] || 0) + 1; });
@@ -150,7 +161,7 @@
       ? '<div data-ldb="station-latest-slice">最近切片：<b>' + esc(d.latest.code + ' ' + d.latest.title) + '</b> · ' + esc(verdictBadge(d.latest)) + '（观测 ' + d.latest.observations + '）</div>'
       : '<div data-ldb="station-latest-slice">最近切片：本工位对应切片尚未做</div>';
     var latestRec = d.latestRecord
-      ? '<div data-ldb="station-latest-record">最近 3D 记录：' + esc(String(d.latestRecord.time || '').slice(0, 19).replace('T', ' ')) + ' · ' + esc(d.latestRecord.experiment) + (d.latestRecord.summary ? '：' + esc(d.latestRecord.summary) : '') + '</div>'
+      ? '<div data-ldb="station-latest-record">最近 3D 记录：' + esc(sourceLabel(d.latestRecord.source)) + ' · ' + esc(String(d.latestRecord.time || '').slice(0, 19).replace('T', ' ')) + ' · ' + esc(d.latestRecord.experiment) + (d.latestRecord.summary ? '：' + esc(d.latestRecord.summary) : '') + '</div>'
       : '<div data-ldb="station-latest-record">最近 3D 记录：本工位在 3D 里还没有记录（在面板点「记入记录本」后会出现在这里，并同步到物理演示页）</div>';
     var compare = (d.latest && d.latestRecord)
       ? '<div data-ldb="station-compare" style="margin-top:4px;padding:4px 8px;border-left:2px solid #f0b35a;background:rgba(240,179,90,.08)">互鉴对照：3D 测得「' + esc(String(d.latestRecord.summary || d.latestRecord.experiment).slice(0, 90)) + '」｜切片闭环「' + esc(verdictBadge(d.latest)) + '」——两边各自保留原始数据，只读互照，不互相覆盖。</div>'
@@ -195,9 +206,14 @@
     else { var d = sn.items.filter(function (x) { return x.status === 'done'; }); if (d.length) latest = ' · 最近切片：' + d[d.length - 1].code + ' ' + d[d.length - 1].title + (d[d.length - 1].verdict ? '（' + d[d.length - 1].verdict + '）' : ''); }
     return '数据互通：切片已做 ' + sn.done + '/' + sn.total + '（闭环通过 ' + sn.passed + '）· 累计观测 ' + sn.observations + ' · 全真 3D 实验记录 ' + sn.records3D + ' 条' + latest;
   }
-  function recordRows(recs, limit) {
+  function recordRows(recs, limit, withStationLink) {
     if (!recs.length) return '<li class="note">还没有 3D 工位记入记录本的数据（在 3D 内核或全真面板里点「记入记录本」后这里会出现）</li>';
-    return recs.slice(0, limit || 5).map(function (r) { return '<li>' + esc(String(r.time || '').slice(0, 19).replace('T', ' ')) + ' · ' + esc(r.subject) + '/' + esc(r.stationId) + ' · ' + esc(r.experiment) + '：' + esc(r.summary) + '</li>'; }).join('');
+    return recs.slice(0, limit || 5).map(function (r) {
+      var station = r.stationId ? ' · ' + esc(STATION_NAMES[r.stationId] || r.stationId) : '';
+      var link = withStationLink && r.stationId && STATION_NAMES[r.stationId]
+        ? ' <a href="' + esc(stationDeepLink(r.stationId)) + '" style="color:inherit;font-size:11px">回链全真工位</a>' : '';
+      return '<li><span data-ldb-source="' + esc(r.source || 'unknown') + '">' + esc(sourceLabel(r.source)) + '</span> · ' + esc(String(r.time || '').slice(0, 19).replace('T', ' ')) + ' · ' + esc(r.subject) + '/' + esc(r.stationId) + station + ' · ' + esc(r.experiment) + '：' + esc(r.summary) + link + '</li>';
+    }).join('');
   }
   function sliceRows(items) {
     return items.map(function (it) {
@@ -217,10 +233,14 @@
     host.innerHTML = html;
     host.querySelector('[data-ldb="refresh"]').addEventListener('click', function () { renderPhysicsBar(storage, host); });
   }
+  function optionsHtml(pairs, current) {
+    return pairs.map(function (p) { return '<option value="' + esc(p[0]) + '"' + (String(current) === String(p[0]) ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('');
+  }
   function renderFullLabBar(storage, host) {
     if (!host) return;
     var sn = snapshot(storage), order = ['mech', 'elec', 'optics', 'thermal', 'bench', 'micro'];
     var recs = records3D(storage);
+    var flt = host.__ldbFilter || (host.__ldbFilter = { source: 'all', station: 'all' });
     var rows = order.map(function (id) {
       var bs = sn.byStation[id] || { total: 0, done: 0, passed: 0, latest: null };
       var recN = recs.filter(function (r) { return r.stationId === id; }).length;
@@ -231,15 +251,34 @@
         (goHref ? '<a class="btn small" href="' + esc(goHref) + '" style="font-size:11px;padding:1px 7px;margin-left:4px;text-decoration:none">对应切片</a>' : '');
       return '<li data-ldb-station="' + id + '" style="margin:2px 0"><b>' + esc(STATION_NAMES[id]) + '</b>：对应切片已做 ' + bs.done + '/' + bs.total + '（通过 ' + bs.passed + '）' + esc(tail) + ' · 3D 实验记录 ' + recN + ' 条' + btns + '</li>';
     }).join('');
-    var recHtml = recordRows(recs, 5);
     var sliceHtml = sliceRows(sn.items);
+    var sourceKeys = [];
+    recs.forEach(function (r) { var k = r.source || 'unknown'; if (sourceKeys.indexOf(k) < 0) sourceKeys.push(k); });
+    var sourcePairs = [['all', '全部来源'], ['model', '全部模型来源']].concat(sourceKeys.map(function (k) { return [k, sourceLabel(k)]; }));
+    var stationPairs = [['all', '全部工位']].concat(order.map(function (id) { return [id, STATION_NAMES[id].split('（')[0]]; }));
+    var shown = filterRecords(recs, flt);
     host.innerHTML = '<section class="card" data-ldb="fulllab-bar" style="padding:12px 16px;margin:12px 0">' +
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong style="color:var(--accent,#0a7a72)">切片 ↔ 全真实验室 · 数据互通</strong>' +
       '<span data-ldb="fulllab-text" style="flex:1;min-width:220px">' + esc(barText(sn)) + '</span><button type="button" class="btn small" data-ldb="refresh">刷新</button><a class="btn small" href="物理演示.html" style="text-decoration:none">去物理演示·切片</a></div>' +
       '<ul style="margin:8px 0 4px;padding-left:18px;font-size:12.5px;line-height:1.8">' + rows + '</ul>' +
       '<details data-ldb="fulllab-slices" style="font-size:12px;color:#5f7f86;margin:4px 0"><summary style="cursor:pointer">全部切片清单（' + sn.done + '/' + sn.total + ' 已做，点条目直达）</summary><ul style="margin:4px 0;padding-left:18px;columns:2;column-gap:18px">' + sliceHtml + '</ul></details>' +
-      '<details data-ldb="fulllab-records" style="font-size:12px;color:#5f7f86"><summary style="cursor:pointer">全真 3D 工位记录（' + recs.length + ' 条）</summary><ul style="margin:6px 0;padding-left:18px">' + recHtml + '</ul></details></section>';
+      '<details data-ldb="fulllab-records" style="font-size:12px;color:#5f7f86"><summary style="cursor:pointer">全真 3D 工位记录（<span data-ldb-rec-total>' + recs.length + '</span> 条）</summary>' +
+      '<div data-ldb-rec-filters style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0">' +
+      '<label>来源 <select data-ldb-filter-source>' + optionsHtml(sourcePairs, flt.source) + '</select></label>' +
+      '<label>工位 <select data-ldb-filter-station>' + optionsHtml(stationPairs, flt.station) + '</select></label>' +
+      '<span>显示 <b data-ldb-rec-shown>' + shown.length + '</b> 条</span></div>' +
+      '<ul data-ldb-rec-list style="margin:6px 0;padding-left:18px">' + recordRows(shown, 20, false) + '</ul></details></section>';
     host.querySelector('[data-ldb="refresh"]').addEventListener('click', function () { renderFullLabBar(storage, host); });
+    var selS = host.querySelector('[data-ldb-filter-source]'), selT = host.querySelector('[data-ldb-filter-station]');
+    var applyFilter = function () {
+      flt.source = selS ? selS.value : 'all'; flt.station = selT ? selT.value : 'all';
+      var list = filterRecords(recs, flt);
+      var ul = host.querySelector('[data-ldb-rec-list]'), cnt = host.querySelector('[data-ldb-rec-shown]');
+      if (ul) ul.innerHTML = recordRows(list, 20, false);
+      if (cnt) cnt.textContent = String(list.length);
+    };
+    if (selS) selS.addEventListener('change', applyFilter);
+    if (selT) selT.addEventListener('change', applyFilter);
     host.onclick = function (e) {
       var b = e.target.closest && e.target.closest('[data-ldb-open3d]');
       if (b) { open3DStation(b.getAttribute('data-ldb-open3d')); }
@@ -252,19 +291,198 @@
   function modelBarHtml(storage) {
     var sn = snapshot(storage), mrecs = modelRecords(storage), recs = records3D(storage);
     var links = MODEL_LINKS.map(function (m) { return '<a href="' + esc(m.href) + '" class="btn small" style="text-decoration:none;font-size:11px">' + esc(m.label) + '</a>'; }).join(' ');
+    var srcCounts = MODEL_SOURCES.filter(function (k) { return sn.bySource[k]; }).map(function (k) { return sourceLabel(k) + ' ' + sn.bySource[k]; }).join(' · ');
     return '<div class="card" data-ldb="model-bar" style="padding:10px 14px;margin:0 0 12px;font-size:13px">' +
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong style="color:var(--accent,#0a7a72)">模型演示 ↔ 全真实验室 · 数据互鉴</strong>' +
       '<span data-ldb="model-text" style="flex:1;min-width:220px">' + esc(modelBarText(sn)) + '</span>' +
       '<button type="button" class="btn small" data-ldb="refresh">刷新</button><a class="btn small" href="全真实验室.html" style="text-decoration:none">去全真实验室</a><a class="btn small" href="模型演示.html" style="text-decoration:none">打开模型演示</a></div>' +
       '<div style="margin-top:4px;font-size:12px;color:#5f7f86;display:flex;gap:8px;flex-wrap:wrap">' +
-      '<details data-ldb="model-records" style="flex:1;min-width:240px"><summary style="cursor:pointer">模型演示记录（' + mrecs.length + ' 条，来自粒子积木/拼分子/单位组装/数理）</summary><ul style="margin:4px 0;padding-left:18px">' + recordRows(mrecs, 8) + '</ul></details>' +
-      '<details data-ldb="model-3d-records" style="flex:1;min-width:220px"><summary style="cursor:pointer">全真 3D 实验记录（' + recs.length + ' 条）</summary><ul style="margin:4px 0;padding-left:18px">' + recordRows(recs, 5) + '</ul></details></div>' +
+      '<details data-ldb="model-records" style="flex:1;min-width:240px"><summary style="cursor:pointer">模型演示记录（' + mrecs.length + ' 条' + (srcCounts ? '：' + esc(srcCounts) : '') + '；来自粒子积木/拼分子/单位组装/数理）</summary><ul style="margin:4px 0;padding-left:18px">' + recordRows(mrecs, 8, true) + '</ul></details>' +
+      '<details data-ldb="model-3d-records" style="flex:1;min-width:220px"><summary style="cursor:pointer">全真 3D 实验记录（' + recs.length + ' 条）</summary><ul style="margin:4px 0;padding-left:18px">' + recordRows(recs, 5, true) + '</ul></details></div>' +
       '<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">' + links + '</div></div>';
   }
   function renderModelBar(storage, host) {
     if (!host) return;
     host.innerHTML = modelBarHtml(storage);
     host.querySelector('[data-ldb="refresh"]').addEventListener('click', function () { renderModelBar(storage, host); });
+  }
+  /* ---------- P1 电子终端：只读快照浮层（不改 3D 结构 / 旧第一人称；不写回切片） ---------- */
+  var TERMINAL_VERSION = '0.1.0';
+  var TERMINAL_SUBJECTS = ['chem', 'bio', 'phy'];
+  var TERMINAL_SUBJECT_LABELS = { chem: '化学', bio: '生物', phy: '物理' };
+  var TERMINAL_STATIONS = { phy: ['mech', 'elec', 'optics', 'thermal'], chem: ['bench'], bio: ['micro'] };
+  var TERMINAL_DEFAULT_STATION = { phy: 'mech', chem: 'bench', bio: 'micro' };
+  var TERMINAL_STATION_LABELS = { mech: '力学实验区', elec: '电磁学实验区', optics: '光学实验区', thermal: '热学实验区', bench: '化学分析区', micro: '生物显微区' };
+  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
+  var TERMINAL_LINKS = [
+    { key: 'units', title: '实验装置模型', desc: '最小单位 → 组装配方', label: '模型演示 #units', href: '模型演示.html#units' },
+    { key: 'kit', title: '微观粒子模型', desc: '球棍 / 电子小球', label: '模型演示 #kit', href: '模型演示.html#kit' },
+    { key: 'build', title: '拼分子工坊', desc: '自由拼装 → 记入记录', label: '模型演示 #build', href: '模型演示.html#build' },
+    { key: 'family', title: '数学关系模型', desc: '函数家族与层级', label: '数学演示 #family', href: '数学演示.html#family' },
+    { key: 'shuli', title: '数理深潜', desc: '函数 × 运动同屏', label: '数学演示 #shuli', href: '数学演示.html#shuli' },
+    { key: 'shuli-adv', title: '数理进阶', desc: '函数变换 × 追及相遇', label: '数学演示 #shuli-adv', href: '数学演示.html#shuli-adv' }
+  ];
+  function termSubject(v) { return v === 'chem' || v === 'bio' || v === 'phy' ? v : ''; }
+  function terminalContext(opts) {
+    opts = opts || {};
+    var s3 = opts.state3d || null;
+    var subject = termSubject(opts.subject) || (s3 && termSubject(s3.subject)) || 'chem';
+    var allowed = TERMINAL_STATIONS[subject] || [];
+    var stationId = opts.stationId || '';
+    if (!stationId && s3 && termSubject(s3.subject) === subject) {
+      var cand = s3.stationOpen || (s3.target && s3.target.id) || '';
+      if (allowed.indexOf(cand) >= 0) stationId = cand;
+    }
+    if (allowed.indexOf(stationId) < 0) stationId = TERMINAL_DEFAULT_STATION[subject];
+    return { subject: subject, subjectLabel: TERMINAL_SUBJECT_LABELS[subject], stationId: stationId, stationLabel: TERMINAL_STATION_LABELS[stationId] || stationId, stations: allowed.slice() };
+  }
+  function terminalTime(iso) {
+    var s = String(iso || '');
+    if (!s) return '时间未记录';
+    return s.slice(0, 19).replace('T', ' ');
+  }
+  function terminalVerdict(it) {
+    if (!it || it.status !== 'done') return { text: '未做', tone: 'idle' };
+    var label = it.verdict || '已做';
+    if (it.pass === true) return { text: label + ' · 通过', tone: 'ok' };
+    if (it.pass === false) return { text: label + ' · 未通过', tone: 'warn' };
+    return { text: label, tone: 'done' };
+  }
+  function terminalData(storage, opts) {
+    var sn = snapshot(storage), recs = records3D(storage), ctx = terminalContext(opts);
+    var bs = sn.byStation[ctx.stationId] || { total: 0, done: 0, passed: 0, latest: null };
+    var items = sn.items.filter(function (it) { return it.station === ctx.stationId; });
+    var stationRecs = recs.filter(function (r) { return r.stationId === ctx.stationId; });
+    var recSource = stationRecs.length ? stationRecs : recs;
+    var recent = recSource.slice(0, 3).map(function (r) {
+      return { time: r.time || '', timeLabel: terminalTime(r.time), source: r.source || '', sourceLabel: TERMINAL_SOURCE_LABELS[r.source] || r.source || '记录', stationId: r.stationId || '', stationLabel: TERMINAL_STATION_LABELS[r.stationId] || r.stationId || '', experiment: r.experiment || '未命名记录', summary: r.summary || '' };
+    });
+    var groups = [], seen = {};
+    items.forEach(function (it) { if (it.href && !seen[it.href]) { seen[it.href] = 1; groups.push({ href: it.href, label: it.tabLabel || it.code || '切片' }); } });
+    return {
+      version: TERMINAL_VERSION,
+      snapshotVersion: sn.version,
+      context: ctx,
+      station: { id: ctx.stationId, label: ctx.stationLabel, total: items.length, done: bs.done, passed: bs.passed, records: stationRecs.length, latest: bs.latest || null, slices: items, sliceLinks: groups, progress: items.length ? Math.max(0, Math.min(100, Math.round(bs.done * 100 / items.length))) : 0 },
+      recent: recent,
+      recentScope: stationRecs.length ? 'station' : (recs.length ? 'all' : 'none'),
+      recentTotal: recSource.length,
+      links: TERMINAL_LINKS.map(function (l) { return { key: l.key, title: l.title, desc: l.desc, label: l.label, href: l.href }; }),
+      totals: { slicesTotal: sn.total, slicesDone: sn.done, passed: sn.passed, observations: sn.observations, records3D: sn.records3D, recordsModel: sn.recordsModel }
+    };
+  }
+  function terminalHtml(storage, opts) {
+    var d = terminalData(storage, opts), c = d.context, st = d.station, t = d.totals;
+    var subjBtns = TERMINAL_SUBJECTS.map(function (k) {
+      return '<button type="button" class="flterm-pill' + (k === c.subject ? ' on' : '') + '" role="tab" aria-selected="' + (k === c.subject ? 'true' : 'false') + '" data-flterm-subject="' + k + '">' + esc(TERMINAL_SUBJECT_LABELS[k]) + '</button>';
+    }).join('');
+    var stBtns = c.stations.map(function (id) {
+      return '<button type="button" class="flterm-pill' + (id === c.stationId ? ' on' : '') + '" role="tab" aria-selected="' + (id === c.stationId ? 'true' : 'false') + '" data-flterm-station="' + esc(id) + '" title="' + esc(STATION_NAMES[id] || id) + '">' + esc(TERMINAL_STATION_LABELS[id] || id) + '</button>';
+    }).join('');
+    var statCards = '<div class="flterm-stat"><span>切片已做</span><b>' + t.slicesDone + '<small>/' + t.slicesTotal + '</small></b><em>本工位 ' + st.done + '/' + st.total + '</em></div>' +
+      '<div class="flterm-stat"><span>闭环通过</span><b>' + t.passed + '</b><em>本工位 ' + st.passed + '</em></div>' +
+      '<div class="flterm-stat"><span>累计观测</span><b>' + t.observations + '</b><em>全部切片</em></div>' +
+      '<div class="flterm-stat"><span>3D 记录</span><b>' + t.records3D + '</b><em>模型 ' + t.recordsModel + ' 条</em></div>';
+    var modelCards = d.links.map(function (l) {
+      return '<a class="flterm-model" data-flterm-link="' + esc(l.key) + '" href="' + esc(l.href) + '"><b>' + esc(l.title) + '</b><span>' + esc(l.desc) + '</span><em>' + esc(l.label) + ' ↗</em></a>';
+    }).join('');
+    var sliceLinks = st.sliceLinks.length ? st.sliceLinks.map(function (g) {
+      return '<a class="flterm-slice-link" href="' + esc(g.href) + '">' + esc(g.label) + ' ↗</a>';
+    }).join('') : '<span class="flterm-muted">当前工位暂无切片</span>';
+    var sliceRows = st.slices.length ? st.slices.map(function (it) {
+      var v = terminalVerdict(it);
+      return '<li class="flterm-slice" data-flterm-slice="' + esc(it.id) + '"><a href="' + esc(it.href) + '"><b>' + esc(it.code) + '</b><span>' + esc(it.title) + '</span></a><span class="flterm-badge ' + v.tone + '">' + esc(v.text) + '</span>' + (it.status === 'done' ? '<small>观测 ' + it.observations + ' 次 · 保存 ' + esc(it.savedAt ? terminalTime(it.savedAt) : '时间未记录') + '</small>' : '') + '</li>';
+    }).join('') : '<li class="flterm-empty">当前工位暂无切片数据</li>';
+    var recRows = d.recent.length ? d.recent.map(function (r) {
+      return '<li class="flterm-rec" data-flterm-rec="1"><div class="flterm-rec-meta"><span class="flterm-rec-time">' + esc(r.timeLabel) + '</span><span class="flterm-rec-src">' + esc(r.sourceLabel) + '</span>' + (r.stationLabel ? '<span>' + esc(r.stationLabel) + '</span>' : '') + '</div><b>' + esc(r.experiment) + '</b>' + (r.summary ? '<p>' + esc(r.summary) + '</p>' : '') + '</li>';
+    }).join('') : '<li class="flterm-empty">还没有 3D 工位记录；在 3D 内核或全真面板点「记入记录本」后会出现在这里。</li>';
+    var recNote = d.recentScope === 'station' ? '当前工位 · 共 ' + st.records + ' 条' : (d.recentScope === 'all' ? '当前工位暂无 · 全库 ' + t.records3D + ' 条' : '全库 0 条');
+    return '<div class="flterm-top">' +
+      '<div class="flterm-id"><span class="flterm-led" aria-hidden="true"></span><div><span class="flterm-kicker">LAB TERMINAL · P1 只读原型</span><h2>电子终端</h2></div></div>' +
+      '<div class="flterm-top-actions"><button type="button" class="flterm-btn" data-flterm-action="refresh" title="重新读取本机快照">刷新</button><button type="button" class="flterm-btn flterm-close" data-flterm-action="close" aria-label="关闭电子终端">关闭</button></div>' +
+      '</div><div class="flterm-scroll">' +
+      '<section class="flterm-sec" data-flterm="status"><div class="flterm-sec-head"><h3>当前实验现状</h3><span class="flterm-tag">只读快照 · v' + esc(d.snapshotVersion) + '</span></div>' +
+      '<div class="flterm-row flterm-subjects" role="tablist" aria-label="查看学科">' + subjBtns + '</div>' +
+      '<div class="flterm-row flterm-stations" role="tablist" aria-label="查看工位">' + stBtns + '</div>' +
+      '<div class="flterm-now" data-flterm="current-station"><span class="flterm-now-k">当前工位</span><b>' + esc(c.stationLabel) + '</b><span class="flterm-now-sub">' + esc(c.subjectLabel) + ' · 工位 ' + esc(c.stationId) + ' · 本工位切片 ' + st.done + '/' + st.total + ' · 3D 记录 ' + st.records + ' 条</span></div>' +
+      '<div class="flterm-stats">' + statCards + '</div>' +
+      '<div class="flterm-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + st.progress + '" aria-label="本工位切片完成度"><i style="width:' + st.progress + '%"></i></div></section>' +
+      '<section class="flterm-sec" data-flterm="models"><div class="flterm-sec-head"><h3>模拟模型软件 · 模型直达</h3><span class="flterm-tag">打开即看当前实验</span></div>' +
+      '<div class="flterm-models">' + modelCards + '</div>' +
+      '<div class="flterm-slice-links"><span class="flterm-slice-links-k">当前工位切片</span>' + sliceLinks + '</div></section>' +
+      '<section class="flterm-sec" data-flterm="slices"><div class="flterm-sec-head"><h3>本工位切片进度</h3><span class="flterm-tag">' + st.done + '/' + st.total + ' 已做 · ' + st.passed + ' 通过</span></div>' +
+      '<ul class="flterm-slice-list">' + sliceRows + '</ul></section>' +
+      '<section class="flterm-sec" data-flterm="records"><div class="flterm-sec-head"><h3>最近 3 条 3D 记录</h3><span class="flterm-tag">' + esc(recNote) + '</span></div>' +
+      '<ul class="flterm-records" data-flterm="record-list">' + recRows + '</ul></section>' +
+      '<section class="flterm-sec flterm-foot"><p><b>数据口径</b>：只读 <code>LabDataBridge.snapshot()</code> 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。</p><p><b>未接入态</b>：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。</p></section>' +
+      '</div>';
+  }
+  var TERM = { open: false, subject: 'chem', station: '', storage: null, doc: null, lastFocus: null, shell: null, body: null };
+  function terminalPageContext(doc) {
+    var s3 = null;
+    try { if (typeof window !== 'undefined' && window.FullLabFP3D && typeof window.FullLabFP3D.state === 'function') s3 = window.FullLabFP3D.state(); } catch (e) { s3 = null; }
+    if (s3 && s3.open) return { subject: s3.subject, station: s3.stationOpen || (s3.target && s3.target.id) || '', state3d: s3 };
+    var sub = '';
+    try { if (typeof window !== 'undefined' && window.FullLab && typeof window.FullLab.state === 'function') sub = window.FullLab.state().subject || ''; } catch (e) { sub = ''; }
+    return { subject: sub || 'chem', station: '', state3d: s3 };
+  }
+  function renderTerminal() {
+    if (!TERM.body) return;
+    var d = terminalData(TERM.storage, { subject: TERM.subject, stationId: TERM.station });
+    TERM.subject = d.context.subject; TERM.station = d.context.stationId;
+    TERM.body.innerHTML = terminalHtml(TERM.storage, { subject: TERM.subject, stationId: TERM.station });
+  }
+  function openTerminal() {
+    if (!TERM.shell) return;
+    var cur = terminalPageContext(TERM.doc);
+    TERM.subject = termSubject(cur.subject) || 'chem';
+    TERM.station = '';
+    if (cur.station) TERM.station = terminalContext({ subject: TERM.subject, stationId: cur.station, state3d: cur.state3d }).stationId;
+    renderTerminal();
+    TERM.lastFocus = TERM.doc.activeElement;
+    TERM.shell.classList.add('open'); TERM.shell.setAttribute('aria-hidden', 'false'); TERM.open = true;
+    var closeBtn = TERM.shell.querySelector('[data-flterm-action="close"]');
+    if (closeBtn && closeBtn.focus) { try { closeBtn.focus(); } catch (e) { /* ignore */ } }
+  }
+  function closeTerminal() {
+    if (!TERM.shell) return;
+    TERM.shell.classList.remove('open'); TERM.shell.setAttribute('aria-hidden', 'true'); TERM.open = false;
+    if (TERM.lastFocus && TERM.lastFocus.focus) { try { TERM.lastFocus.focus(); } catch (e) { /* ignore */ } }
+  }
+  function mountTerminal(doc, storage) {
+    doc = doc || (typeof document !== 'undefined' ? document : null);
+    if (!doc || !doc.body) return null;
+    if (doc.__ldbTerminalBound) return doc.getElementById('flTerminal');
+    doc.__ldbTerminalBound = true;
+    TERM.doc = doc; TERM.storage = storage || defaultStorage();
+    var shell = doc.createElement('div'); shell.className = 'flterm-shell'; shell.id = 'flTerminal'; shell.setAttribute('aria-hidden', 'true');
+    shell.innerHTML = '<div class="flterm-mask" data-flterm-action="close"></div><aside class="flterm-panel" role="dialog" aria-modal="false" aria-label="电子终端 · 模拟模型软件"><div class="flterm-body" id="flTerminalBody"></div></aside>';
+    doc.body.appendChild(shell);
+    TERM.shell = shell; TERM.body = shell.querySelector('#flTerminalBody');
+    var btn = doc.getElementById('flTerminalOpen');
+    if (!btn) {
+      btn = doc.createElement('button'); btn.type = 'button'; btn.id = 'flTerminalOpen'; btn.className = 'btn small'; btn.textContent = '电子终端'; btn.title = '电子终端（只读）：当前工位、切片进度、最近 3 条 3D 记录与模型直达';
+      var anchor = doc.getElementById('flRecordTop');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor); else doc.body.appendChild(btn);
+    }
+    btn.addEventListener('click', function () { if (TERM.open) closeTerminal(); else openTerminal(); });
+    shell.addEventListener('click', function (e) {
+      var act = e.target && e.target.closest ? e.target.closest('[data-flterm-action]') : null;
+      if (act) { var a = act.getAttribute('data-flterm-action'); if (a === 'close') closeTerminal(); else if (a === 'refresh') renderTerminal(); return; }
+      var sub = e.target && e.target.closest ? e.target.closest('[data-flterm-subject]') : null;
+      if (sub) { TERM.subject = termSubject(sub.getAttribute('data-flterm-subject')) || TERM.subject; TERM.station = ''; renderTerminal(); return; }
+      var st = e.target && e.target.closest ? e.target.closest('[data-flterm-station]') : null;
+      if (st) { TERM.station = st.getAttribute('data-flterm-station') || ''; renderTerminal(); return; }
+    });
+    if (typeof window !== 'undefined') {
+      window.addEventListener('ldb:changed', function () { if (TERM.open) renderTerminal(); });
+      doc.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || !TERM.open) return;
+        if (doc.querySelector('.f3d-overlay.open') || doc.querySelector('.fp-overlay.open')) return;
+        closeTerminal();
+      });
+    }
+    return shell;
   }
   function mount(storage) {
     if (typeof document === 'undefined') return null;
@@ -286,6 +504,19 @@
       var render2 = function () { renderFullLabBar(st, host2); }; render2();
       window.addEventListener('ldb:changed', function () { try { render2(); } catch (e) { /* ignore */ } });
       setInterval(render2, 2000);
+      var openFromHash = function () {
+        var h = ''; try { h = String(location.hash || '').replace(/^#/, ''); } catch (e) { h = ''; }
+        var m = /^station-([a-z]+)$/.exec(h);
+        if (!m || !STATION_NAMES[m[1]]) return;
+        var tries = 0, timer = setInterval(function () {
+          tries++;
+          var ok = false; try { ok = open3DStation(m[1]); } catch (e) { ok = false; }
+          if (ok || tries >= 12) clearInterval(timer);
+        }, 250);
+      };
+      setTimeout(openFromHash, 300);
+      window.addEventListener('hashchange', openFromHash);
+      mountTerminal(document, st);
       return host2;
     }
     if (/(模型演示|数学演示|化学演示|生物演示)\.html$/.test(page) && !document.querySelector('[data-ldb="host-model"]')) {
@@ -304,5 +535,5 @@
     else setTimeout(function () { mount(); }, 0);
     window.addEventListener('storage', function () { mount(); });
   }
-  return { VERSION: VERSION, RECORDS_KEY: RECORDS_KEY, MODEL_SOURCES: MODEL_SOURCES, MODEL_LINKS: MODEL_LINKS, SLICES: SLICES, STATION_NAMES: STATION_NAMES, STATION_SUBJECT: STATION_SUBJECT, SLICE_TAB: SLICE_TAB, TAB_LABELS: TAB_LABELS, readOne: readOne, summarize: summarize, records3D: records3D, modelRecords: modelRecords, record3D: record3D, snapshot: snapshot, stationDigest: stationDigest, linkGroups: linkGroups, stationPanelHtml: stationPanelHtml, mountStationPanel: mountStationPanel, open3DStation: open3DStation, mount: mount, barText: barText, modelBarText: modelBarText, modelBarHtml: modelBarHtml, renderModelBar: renderModelBar };
+  return { VERSION: VERSION, RECORDS_KEY: RECORDS_KEY, MODEL_SOURCES: MODEL_SOURCES, MODEL_LINKS: MODEL_LINKS, SOURCE_LABELS: SOURCE_LABELS, SLICES: SLICES, STATION_NAMES: STATION_NAMES, STATION_SUBJECT: STATION_SUBJECT, SLICE_TAB: SLICE_TAB, TAB_LABELS: TAB_LABELS, readOne: readOne, summarize: summarize, records3D: records3D, modelRecords: modelRecords, record3D: record3D, sourceLabel: sourceLabel, filterRecords: filterRecords, stationDeepLink: stationDeepLink, snapshot: snapshot, stationDigest: stationDigest, linkGroups: linkGroups, stationPanelHtml: stationPanelHtml, mountStationPanel: mountStationPanel, open3DStation: open3DStation, mount: mount, barText: barText, modelBarText: modelBarText, modelBarHtml: modelBarHtml, renderModelBar: renderModelBar, TERMINAL_VERSION: TERMINAL_VERSION, TERMINAL_LINKS: TERMINAL_LINKS, terminalContext: terminalContext, terminalData: terminalData, terminalHtml: terminalHtml, mountTerminal: mountTerminal, openTerminal: openTerminal, closeTerminal: closeTerminal };
 });

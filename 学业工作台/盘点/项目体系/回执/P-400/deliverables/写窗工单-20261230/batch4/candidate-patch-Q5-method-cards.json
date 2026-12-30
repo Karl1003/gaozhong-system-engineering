@@ -1,0 +1,25 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "Q5",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· 第五十九次接力",
+  "date": "2026-12-30",
+  "status": "候选（未改 content/应用；写窗工单附录 Q5 待受理）",
+  "owner": "main线（单写者）",
+  "basis": "写窗工单附录 Q5（待受理）：P-406 方法卡 6 张落 content/learning；本件先落数据文件，UI「迷茫时」卡待总装受理后再出补丁",
+  "title": "P-406 方法卡 6 张落 content/learning/method-cards.json（数据件；UI 卡另议）",
+  "why": "方法卡数据已在回执区（shouzhong/method-card/v0.1，6 张 M-01—M-06，validate-method-cards 12 项 ok），产品位无此数据件",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "create",
+      "file": "学业工作台/content/learning/method-cards.json",
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/05-方法卡数据.json",
+      "why": "原样写入（schema/classes/boundary/cards 6 张/rev）"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/validate-method-cards.mjs"
+  ],
+  "rollback": "git revert 合入提交；或删 content/learning/method-cards.json",
+  "note": "UI「迷茫时」卡（法依程式页「心理与动力」卡旁 1 张）未出补丁：Q5 尚待总装受理，受理后另出（改 build.js faceBlock，与 Q4/Q7 同文件，须排在 Q4 之后）"
+}

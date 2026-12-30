@@ -1,0 +1,42 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M5",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch3-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后按低风险顺序自查补交剩余写窗工单」：迁移回滚 M0—M5 剩余项落成可执行 patch",
+  "owner": "main线（单写者）",
+  "title": "engineering-ledger 版本对齐 VERSION（6.1.0-M5D179）+ 两份文档同步",
+  "why": "机检缺口 #4：ledger 6.0.1-M5D178 落后 VERSION 6.1.0-M5D179；改后须过 check-generated",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/contracts/engineering-ledger.json",
+      "anchor": "  \"version\": \"6.0.1-M5D178\",",
+      "replace": "  \"version\": \"6.1.0-M5D179\",",
+      "why": "对齐 VERSION 6.1.0-M5D179（ledger 无生成器，手改）"
+    },
+    {
+      "id": "T2",
+      "op": "replace",
+      "file": "学业工作台/应用/docs/架构总纲.md",
+      "anchor": "（当前 `6.0.1-M5D178`）",
+      "replace": "（当前 `6.1.0-M5D179`）",
+      "why": "文档版本同步（check-generated 三份文档版本同步门）"
+    },
+    {
+      "id": "T3",
+      "op": "replace",
+      "file": "学业工作台/应用/docs/一源多站.md",
+      "anchor": "- 口径版本：6.0.1-M5D178",
+      "replace": "- 口径版本：6.1.0-M5D179",
+      "why": "文档版本同步"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/check-generated.mjs",
+    "node 学业工作台/应用/scripts/check-architecture.mjs"
+  ],
+  "rollback": "git revert 该提交；三处版本字符串回退即复原"
+}

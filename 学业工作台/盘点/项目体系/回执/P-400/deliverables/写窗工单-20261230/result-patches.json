@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-30",
+  "ok": true,
+  "passed": 5,
+  "total": 5,
+  "rows": [
+    {
+      "id": "Q0b",
+      "patchId": "P-400-contracts-version-owner-20261230",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-contracts-version-owner.json",
+      "targets": 14,
+      "copy": 0,
+      "acceptance": 3
+    },
+    {
+      "id": "Q0",
+      "patchId": "P-400-product-manifest-counts-20261230",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 2
+    },
+    {
+      "id": "Q1",
+      "patchId": "Q1",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-q1-check-connect.json",
+      "targets": 2,
+      "copy": 3,
+      "acceptance": 3
+    },
+    {
+      "id": "Q7",
+      "patchId": "Q7",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-400-E04/candidate-patch-health-dashboard-entry.json",
+      "targets": 1,
+      "copy": 1,
+      "acceptance": 3
+    },
+    {
+      "id": "M9",
+      "patchId": "M9",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M9-arch-slots-owner.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "M10",
+      "patchId": "M10",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M10-doc-bridges.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "M11",
+      "patchId": "M11",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M11-gate-catalog.json",
+      "targets": 29,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "M13",
+      "patchId": "M13",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M13-tables-meta.json",
+      "targets": 64,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "M14",
+      "patchId": "M14",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M14-connect-six-subjects.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "M8",
+      "patchId": "M8",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M8-checkrefs-tools.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "M2",
+      "patchId": "M2",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M2-relay-status-notice.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "M0",
+      "patchId": "M0",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M0-migration-ledger.json",
+      "targets": 2,
+      "copy": 0,
+      "acceptance": 2
+    },
+    {
+      "id": "M4",
+      "patchId": "M4",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M4-validate-content-table-ids.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "M5",
+      "patchId": "M5",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M5-engineering-ledger-version.json",
+      "targets": 3,
+      "copy": 0,
+      "acceptance": 2
+    },
+    {
+      "id": "M1",
+      "patchId": "M1",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M1-migrate-backup-rollback.json",
+      "targets": 3,
+      "copy": 0,
+      "acceptance": 2
+    },
+    {
+      "id": "Q3",
+      "patchId": "P-400-human-entry-20261229",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/candidate-patch-human-entry.json",
+      "targets": 3,
+      "copy": 0,
+      "acceptance": 2
+    },
+    {
+      "id": "Q4",
+      "patchId": "P-400-build-reduce-keys-20261229",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/治理信息与按键审计-20261229/candidate-patch-build-reduce-keys.json",
+      "targets": 7,
+      "copy": 0,
+      "acceptance": 3
+    },
+    {
+      "id": "Q2",
+      "patchId": "Q2",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch1/candidate-patch-q2-plan-psych-cards.json",
+      "targets": 3,
+      "copy": 0,
+      "acceptance": 2
+    },
+    {
+      "id": "Q4b",
+      "patchId": "Q4b",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch4/candidate-patch-Q4b-state-key.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 1
+    },
+    {
+      "id": "Q5",
+      "patchId": "Q5",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch4/candidate-patch-Q5-method-cards.json",
+      "targets": 1,
+      "copy": 0,
+      "acceptance": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "候选补丁共 20 份：JSON 可解析、schema/字段齐、锚点唯一、复制源存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "补丁编号无重复（按队列编号）",
+      "ok": true,
+      "detail": "Q0b,Q0,Q1,Q7,M9,M10,M11,M13,M14,M8,M2,M0,M4,M5,M1,Q3,Q4,Q2,Q4b,Q5"
+    },
+    {
+      "name": "每份补丁都有回滚点与验收命令",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "按工单顺序（Q0b→Q0→Q1→Q2→Q7→M8→M9→M10→M11→M13→M14→Q3→Q4）顺序套用全部命中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "顺序套用后：改到的 JSON 可解析、JS 语法通过（node --check）",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

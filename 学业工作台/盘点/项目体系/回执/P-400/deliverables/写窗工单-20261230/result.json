@@ -1,145 +1,81 @@
 {
   "date": "2026-12-30",
   "ok": true,
-  "passed": 5,
-  "total": 5,
-  "rows": [
-    {
-      "id": "Q0b",
-      "patchId": "P-400-contracts-version-owner-20261230",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-contracts-version-owner.json",
-      "targets": 14,
-      "copy": 0,
-      "acceptance": 3
-    },
-    {
-      "id": "Q0",
-      "patchId": "P-400-product-manifest-counts-20261230",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json",
-      "targets": 1,
-      "copy": 0,
-      "acceptance": 2
-    },
-    {
-      "id": "Q1",
-      "patchId": "Q1",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-q1-check-connect.json",
-      "targets": 2,
-      "copy": 3,
-      "acceptance": 3
-    },
-    {
-      "id": "Q7",
-      "patchId": "Q7",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-400-E04/candidate-patch-health-dashboard-entry.json",
-      "targets": 1,
-      "copy": 1,
-      "acceptance": 3
-    },
-    {
-      "id": "M9",
-      "patchId": "M9",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M9-arch-slots-owner.json",
-      "targets": 1,
-      "copy": 0,
-      "acceptance": 1
-    },
-    {
-      "id": "M10",
-      "patchId": "M10",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M10-doc-bridges.json",
-      "targets": 1,
-      "copy": 0,
-      "acceptance": 1
-    },
-    {
-      "id": "M11",
-      "patchId": "M11",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M11-gate-catalog.json",
-      "targets": 29,
-      "copy": 0,
-      "acceptance": 1
-    },
-    {
-      "id": "M13",
-      "patchId": "M13",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M13-tables-meta.json",
-      "targets": 64,
-      "copy": 0,
-      "acceptance": 1
-    },
-    {
-      "id": "M14",
-      "patchId": "M14",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M14-connect-six-subjects.json",
-      "targets": 1,
-      "copy": 0,
-      "acceptance": 1
-    },
-    {
-      "id": "M8",
-      "patchId": "M8",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch2/candidate-patch-M8-checkrefs-tools.json",
-      "targets": 1,
-      "copy": 0,
-      "acceptance": 1
-    },
-    {
-      "id": "Q3",
-      "patchId": "P-400-human-entry-20261229",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/candidate-patch-human-entry.json",
-      "targets": 3,
-      "copy": 0,
-      "acceptance": 2
-    },
-    {
-      "id": "Q4",
-      "patchId": "P-400-build-reduce-keys-20261229",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/治理信息与按键审计-20261229/candidate-patch-build-reduce-keys.json",
-      "targets": 7,
-      "copy": 0,
-      "acceptance": 3
-    },
-    {
-      "id": "Q2",
-      "patchId": "Q2",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch1/candidate-patch-q2-plan-psych-cards.json",
-      "targets": 3,
-      "copy": 0,
-      "acceptance": 2
-    },
-    {
-      "id": "Q4b",
-      "patchId": "Q4b",
-      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch4/candidate-patch-Q4b-state-key.json",
-      "targets": 1,
-      "copy": 0,
-      "acceptance": 1
-    }
-  ],
+  "passed": 15,
+  "total": 15,
   "checks": [
     {
-      "name": "候选补丁共 14 份：JSON 可解析、schema/字段齐、锚点唯一、复制源存在",
+      "name": "schema/id/from/date/basis 齐",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "补丁编号无重复（按队列编号）",
-      "ok": true,
-      "detail": "Q0b,Q0,Q1,Q7,M9,M10,M11,M13,M14,M8,Q3,Q4,Q2,Q4b"
-    },
-    {
-      "name": "每份补丁都有回滚点与验收命令",
+      "name": "items 20 项、order 1..20、id W01..W20",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "按工单顺序（Q0b→Q0→Q1→Q2→Q7→M8→M9→M10→M11→M13→M14→Q3→Q4）顺序套用全部命中",
+      "name": "每项都有 riskLevel/targets/acceptanceCommands/rollback/owner",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "顺序套用后：改到的 JSON 可解析、JS 语法通过（node --check）",
+      "name": "批次沿 order 不降且 1—4 齐全",
+      "ok": true,
+      "detail": "[1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4]"
+    },
+    {
+      "name": "低风险项全部排在批次 1—2（中批次里的低风险项必须带 dependsOn）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dependsOn 都指向本工单中更靠前的项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同文件的两项：后者必须在 dependsOn 里声明前者",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两份队列 9 个 Q + 15 个 M 全部被工单/待受理/去重覆盖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "去重恰为 M6→Q0、M7→Q0b+Q1；Q5/Q6 仅在待受理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Q2 无单独补丁文件但标了 queue-targets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每项有 patchRef 或 patchKind",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工单引用的候选补丁：schema 合规、锚点唯一、复制源存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Q2 的 3 个 from 源件存在（含 #planCards/#psychCards 片段）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "验收命令中出现的 node 脚本路径全部存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "待受理 2 项与未入队 2 项均无缺失字段",
       "ok": true,
       "detail": ""
     }

@@ -1,0 +1,25 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M2",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch3-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后按低风险顺序自查补交剩余写窗工单」：迁移回滚 M0—M5 剩余项落成可执行 patch",
+  "owner": "main线（单写者）",
+  "title": "relay-dispatch --check 加「总表 status 与状态文件不一致」提示（非致命）",
+  "why": "只读实测：39/50 项目总表 status ≠ 状态文件；build-mindmap 已按状态文件取（实读 L22/L38/L48 用 enriched projects），缺的只是提示",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-before",
+      "file": "学业工作台/盘点/项目体系/relay-dispatch.mjs",
+      "anchor": "  console.log(`项目体系校验 PASS：项目 ${projects.length} 个",
+      "insert": "  const statusMismatch = projects.filter((p) => stateByProject.get(p.id) && stateByProject.get(p.id).status !== p.status);\n  if (statusMismatch.length) console.log(`提示：项目总表 status 与 状态/*.json 不一致 ${statusMismatch.length} 个（总表 status 为立项初始状态，现行状态以状态文件为准；build-mindmap 已按状态文件取）：${statusMismatch.slice(0, 8).map((p) => p.id).join('、')}${statusMismatch.length > 8 ? ' 等' : ''}`);\n",
+      "why": "在 PASS 行之前打印不一致提示；不 push errors、不改总表"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/盘点/项目体系/relay-dispatch.mjs --check"
+  ],
+  "rollback": "git revert 该提交；或删插入的 2 行"
+}

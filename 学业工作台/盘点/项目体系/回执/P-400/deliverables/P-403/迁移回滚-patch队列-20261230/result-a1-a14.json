@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-30",
+  "ok": true,
+  "passed": 17,
+  "total": 17,
+  "tempDir": "D:\\Temp\\p403-migrate-dnvjPj",
+  "checks": [
+    {
+      "id": "A1",
+      "name": "迁移 exit 0 + stdout 含已迁移 + 输出可解析",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "id": "A1b",
+      "name": "备份判据：backup 与 input 哈希相同且路径不同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A1c",
+      "name": "旧键保留（xy-theme 仍 dark）+ wb-settings-v1 内 theme 由 dark 归一为 night",
+      "ok": true,
+      "detail": "\"dark\""
+    },
+    {
+      "id": "A2",
+      "name": "二次迁移 exit 0 且与 migrated-1 哈希相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A3",
+      "name": "三次迁移字节一致（三份哈希两两相同）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A4",
+      "name": "回滚判据：还原件 SHA256 == 迁移前输入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A5",
+      "name": "还原件再迁移 exit 0 且与 migrated-1 哈希相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A6",
+      "name": "无 --out 写 stdout 完整 JSON，且输入哈希不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A7",
+      "name": "高版本 exit 1 + stderr 含状态版本 9 高于当前支持版本 1 + 不生成输出",
+      "ok": true,
+      "detail": "exit=1 err=迁移失败：状态版本 9 高于当前支持版本 1"
+    },
+    {
+      "id": "A8",
+      "name": "坏 JSON exit 1 + stderr 含迁移失败 + 不生成输出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A9",
+      "name": "数组输入 exit 1 + stderr 含状态输入必须是 JSON 对象",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A10",
+      "name": "无参数 exit 1 + 用法行 + 不产生文件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A11",
+      "name": "裸 --help exit 1（风险提示）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A11b",
+      "name": "--in x --help exit 0 且不迁移（backup 哈希不变）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A12",
+      "name": "缺文件 exit 1 + stderr 含迁移失败",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A13",
+      "name": "重跑覆盖已存在输出 exit 0 且哈希与首次相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "A14",
+      "name": "check-state exit 0 + FAIL 0",
+      "ok": true,
+      "detail": "check-state：7 项，登记 60 键，FAIL 0"
+    }
+  ],
+  "ledger": {
+    "migrationId": "MIG-20261230-01",
+    "date": "2026-12-30",
+    "script": {
+      "path": "学业工作台/应用/scripts/migrate-state.mjs",
+      "schema": "workbench-state/v1",
+      "schemaVersion": 1,
+      "sha256": "1c3663b38d195efe35c0e6dd51d2e76e5a0dc5b3f177507391e946cf6c326811"
+    },
+    "input": {
+      "path": "%TEMP%/p403-migrate-*/input-v0.json（样例，非真实用户数据）",
+      "sha256": "fbbca9d8d322cca4fbc1f5ea33cc1763b6abf4ef0e9cc7ab590c8972c7efeebb",
+      "bytes": 89
+    },
+    "output": {
+      "path": "%TEMP%/p403-migrate-*/migrated-1.json",
+      "sha256": "93f38bcf1110ee969cfeef8adfa8dcc2aa26e57de59ed26dde75d3c1d0bd7aad",
+      "bytes": 196
+    },
+    "backupPath": {
+      "path": "%TEMP%/p403-migrate-*/backup.json",
+      "sha256": "fbbca9d8d322cca4fbc1f5ea33cc1763b6abf4ef0e9cc7ab590c8972c7efeebb"
+    },
+    "checks": {
+      "a1ToA14": "17/17",
+      "idempotent": true,
+      "byteIdentical": true,
+      "rollbackHashEqual": true,
+      "checkState": true
+    },
+    "rollbackResult": "已回滚（sha256 一致）",
+    "executor": "P-400 法依程式 第五十九次接力（脚本实跑，非人工）",
+    "note": "临时目录样例演练；未触真实用户状态（数据收集/人的系统、D 盘）；裸 --help 退 1，已按 A11 记"
+  }
+}

@@ -22,7 +22,7 @@ for (const it of wo.items) {
   seenAbs.add(abs);
   items2.push({ src: it.source, abs });
 }
-for (const d of ['batch1', 'batch2', 'batch4']) for (const f of fs.readdirSync(path.join(here, d)).filter((x) => x.startsWith('candidate-patch'))) {
+for (const d of ['batch1', 'batch2', 'batch3', 'batch4']) for (const f of fs.readdirSync(path.join(here, d)).filter((x) => x.startsWith('candidate-patch'))) {
   const abs = path.join(here, d, f);
   if (seenAbs.has(abs)) continue;
   let id = f;
@@ -70,7 +70,7 @@ ck('补丁编号无重复（按队列编号）', new Set(rows.map((r) => r.id)).
 ck('每份补丁都有回滚点与验收命令', rows.every((r) => r.acceptance > 0));
 
 // 同一文件多处补丁的套用顺序：Q1 → M14（check-connect）；Q7 → Q4（build.js）——模拟顺序套用后仍可解析/语法通过
-const seq = ['Q0b', 'Q0', 'Q1', 'Q2', 'Q7', 'M8', 'M9', 'M10', 'M11', 'M13', 'M14', 'Q3', 'Q4'];
+const seq = ['Q0b', 'Q0', 'Q1', 'Q2', 'Q7', 'M9', 'M10', 'M11', 'M13', 'M14', 'M8', 'M2', 'M0', 'M4', 'M5', 'M1', 'Q3', 'Q4', 'Q4b'];
 const bySrc = Object.fromEntries(items2.map((x) => [x.src, x.abs]));
 const applyText = (text, t) => t.op === 'replace' ? text.replace(t.anchor, t.replace) : (t.op === 'insert-after' || t.op === 'insert-after-schema') ? text.replace(t.anchor, t.anchor + t.insert) : t.op === 'insert-before' ? text.replace(t.anchor, t.insert + t.anchor) : text + t.append;
 const acc = {};
@@ -103,7 +103,7 @@ ck('顺序套用后：改到的 JSON 可解析、JS 语法通过（node --check�
 
 const passed = checks.filter((c) => c.ok).length;
 const ok = passed === checks.length;
-fs.writeFileSync(path.join(here, 'result.json'), JSON.stringify({ date: new Date().toISOString().slice(0, 10), ok, passed, total: checks.length, rows, checks }, null, 2));
+fs.writeFileSync(path.join(here, 'result-patches.json'), JSON.stringify({ date: new Date().toISOString().slice(0, 10), ok, passed, total: checks.length, rows, checks }, null, 2));
 console.log(JSON.stringify({ ok, passed, total: checks.length }));
 if (!ok) for (const c of checks) if (!c.ok) console.error('FAIL ' + c.name + ' ' + (c.detail || ''));
 process.exit(ok ? 0 : 1);

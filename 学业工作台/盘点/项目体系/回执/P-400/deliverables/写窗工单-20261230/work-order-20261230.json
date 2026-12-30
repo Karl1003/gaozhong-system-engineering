@@ -300,12 +300,10 @@
       "sourceTitle": "项目总表 status 与 状态/*.json 不一致 39/50 + 无一致性闸门（新发现）",
       "riskLevel": "中",
       "targets": [
-        "学业工作台/盘点/项目体系/relay-dispatch.mjs",
-        "学业工作台/盘点/项目体系/build-mindmap.mjs",
-        "学业工作台/盘点/项目体系/项目总表.json"
+        "学业工作台/盘点/项目体系/relay-dispatch.mjs"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M2-relay-status-notice.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "node 学业工作台/盘点/项目体系/relay-dispatch.mjs --check（PASS）；node 学业工作台/盘点/项目体系/build-mindmap.mjs；check-migration-queue.mjs 的 F2 行实时复测不一致数"
       ],
@@ -334,7 +332,7 @@
       "acceptanceNote": null,
       "rollback": "只改口径文字：revert 该行；若补值：git revert 总表改动并重跑 relay-dispatch --check",
       "owner": "总装",
-      "note": null,
+      "note": "口径提案见 M3-口径提案-20261230.md（推荐 A：dependsOn 可为空＝无显式依赖；interfaces 项须项目号或「文字：」前缀；P-210 那条改前缀）；总表改动归总装",
       "dependsOn": [
         "M2"
       ],
@@ -351,15 +349,15 @@
         "学业工作台/应用/docs/迁移台账.md",
         "学业工作台/应用/docs/迁移台账.jsonl"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M0-migration-ledger.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/P-403/迁移回滚-patch队列-20261230/check-migration-queue.mjs；并在临时目录实跑 A1—A14（exit 0 且 A2/A3/A5 哈希相同、A4 哈希等于 $h0）"
       ],
       "acceptanceNote": null,
       "rollback": "只在 %TEMP%/p403-migrate-* 临时目录跑样例（A1—A14），不写用户数据；若必须动真实状态：先 Copy 备份并记 SHA256，回滚＝复制回原并比对哈希（A4 判据）；新增台账文件可整文件删除",
       "owner": "main线（应用写权）",
-      "note": null,
+      "note": "A1—A14 已在 %TEMP% 实跑 17/17（result-a1-a14.json，镜像带 M1 后复跑仍 17/17）；台账首行 MIG-20261230-01 以 create 补丁落 应用/docs/迁移台账.md+.jsonl",
       "dependsOn": [],
       "id": "W14",
       "order": 14
@@ -373,8 +371,8 @@
       "targets": [
         "学业工作台/content/scripts/validate-content.mjs"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M4-validate-content-table-ids.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "node 学业工作台/content/scripts/validate-content.mjs；反例（人为重复 id）exit 1"
       ],
@@ -395,15 +393,15 @@
       "targets": [
         "学业工作台/应用/contracts/engineering-ledger.json"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M5-engineering-ledger-version.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "node scripts/check-generated.mjs；node scripts/check-architecture.mjs"
       ],
       "acceptanceNote": null,
       "rollback": "git revert 该提交；重跑 node scripts/check-generated.mjs 与 check-architecture",
       "owner": "main线",
-      "note": null,
+      "note": "实读 check-generated：「三份文档版本同步」门查的是 本地AGENTS/现在.md、学业工作台/更新日志.md、本地AGENTS/工程现状.md（前 24/16 行含 VERSION），不含 ledger；ledger 无闸门，本补丁只对齐数值 6.1.0-M5D179",
       "dependsOn": [],
       "id": "W16",
       "order": 16
@@ -425,7 +423,7 @@
       "acceptanceNote": null,
       "rollback": "git revert + 重跑生成器；只读复跑统计后再改",
       "owner": "main线",
-      "note": null,
+      "note": "调查见 M12-data-schema调查-20261230.md：146 文件=143 js+3 json；含 schema/version 45；缺 101（card-content 44、subview 37、根目录 20）；分 A/B/C/D 四批，本轮不出补丁",
       "dependsOn": [],
       "id": "W17",
       "order": 17
@@ -439,8 +437,8 @@
       "targets": [
         "学业工作台/应用/scripts/migrate-state.mjs"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch3/candidate-patch-M1-migrate-backup-rollback.json",
+      "patchKind": "candidate-patch",
       "acceptanceCommands": [
         "node scripts/check-state.mjs（7 项 FAIL 0）；临时目录 --backup/--rollback 往返哈希一致"
       ],
@@ -527,8 +525,8 @@
         "学业工作台/content/learning/method-cards.json",
         "学业工作台/应用/src（法依程式页「心理与动力」卡旁 1 张「迷茫时」卡）"
       ],
-      "patchRef": null,
-      "patchKind": "manual",
+      "patchRef": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch4/candidate-patch-Q5-method-cards.json",
+      "patchKind": "数据件已出补丁；UI 卡待受理",
       "acceptanceCommands": [
         "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/P-406-迷茫入口-20261230/validate-method-cards.mjs",
         "node 学业工作台/盘点/项目体系/回执/P-400/subagents/p400-human-validators/check-human.mjs",

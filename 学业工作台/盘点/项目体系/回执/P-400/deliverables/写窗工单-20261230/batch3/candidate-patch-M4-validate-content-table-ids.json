@@ -1,0 +1,25 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M4",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch3-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后按低风险顺序自查补交剩余写窗工单」：迁移回滚 M0—M5 剩余项落成可执行 patch",
+  "owner": "main线（单写者）",
+  "title": "validate-content 加 64 表 id 唯一断言",
+  "why": "机检缺口 #1：validate-content 只查非空不查重复；实测 64/64 唯一，加断言不会误伤",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/content/scripts/validate-content.mjs",
+      "anchor": "for (const t of tables.tables || []) {\n  if (!t.id) errors.push('build table without id');\n  if (!Array.isArray(t.rows)) errors.push(`${t.id}: rows not array`);\n}\n",
+      "replace": "const seenTableIds = new Set();\nfor (const t of tables.tables || []) {\n  if (!t.id) errors.push('build table without id');\n  else if (seenTableIds.has(t.id)) errors.push(`build table id 重复: ${t.id}`);\n  else seenTableIds.add(t.id);\n  if (!Array.isArray(t.rows)) errors.push(`${t.id}: rows not array`);\n}\n",
+      "why": "加 seenTableIds 集合；重复 id 计 errors"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/content/scripts/validate-content.mjs"
+  ],
+  "rollback": "git revert 该提交；或还原为原 4 行循环"
+}

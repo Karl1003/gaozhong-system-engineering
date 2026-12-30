@@ -1,0 +1,36 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M0",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch3-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后按低风险顺序自查补交剩余写窗工单」：迁移回滚 M0—M5 剩余项落成可执行 patch",
+  "owner": "main线（单写者）",
+  "title": "迁移回滚 A1—A14 实跑 + 迁移台账首行（MIG-20261230-01）",
+  "why": "机检缺口 #0：migrate-state 无备份/回滚/台账；A1—A14 已在临时目录实跑 17/17（见 result-a1-a14.json）",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "create",
+      "file": "学业工作台/应用/docs/迁移台账.md",
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-403/迁移回滚-patch队列-20261230/迁移台账-MIG-20261230-01.md",
+      "why": "人读台账：首行 MIG-20261230-01 + 字段定义指引"
+    },
+    {
+      "id": "T2",
+      "op": "create",
+      "file": "学业工作台/应用/docs/迁移台账.jsonl",
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-403/迁移回滚-patch队列-20261230/a1-a14-ledger.jsonl",
+      "why": "机读台账：一条迁移一行（10 字段）"
+    }
+  ],
+  "evidence": {
+    "a1ToA14": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-403/迁移回滚-patch队列-20261230/result-a1-a14.json",
+    "runner": "学业工作台/盘点/项目体系/回执/P-400/deliverables/P-403/迁移回滚-patch队列-20261230/run-a1-a14.mjs"
+  },
+  "acceptanceCommands": [
+    "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/P-403/迁移回滚-patch队列-20261230/run-a1-a14.mjs",
+    "node 学业工作台/应用/scripts/check-state.mjs"
+  ],
+  "rollback": "git revert 合入提交；或删 应用/docs/迁移台账.md 与 .jsonl（实跑只在 %TEMP%，未触真实用户状态）"
+}

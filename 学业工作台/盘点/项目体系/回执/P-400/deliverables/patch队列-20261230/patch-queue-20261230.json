@@ -337,7 +337,9 @@
           "expect": "不新增一级导航"
         }
       ],
-      "rollback": "删 content/learning/method-cards.json + 撤回卡片（不影响既有页面）"
+      "rollback": "删 content/learning/method-cards.json + 撤回卡片（不影响既有页面）",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch4/candidate-patch-Q5-method-cards.json",
+      "patchKind": "数据件已出补丁；UI 卡待受理"
     },
     {
       "id": "Q6",

@@ -1,0 +1,42 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M1",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch3-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后按低风险顺序自查补交剩余写窗工单」：迁移回滚 M0—M5 剩余项落成可执行 patch",
+  "owner": "main线（单写者）",
+  "title": "migrate-state 加 --backup / --rollback / --expect（脚本级证据，可选）",
+  "why": "机检缺口 #0 延伸：备份/回滚目前靠执行人手工复制；加 CLI 参数保持默认行为不变",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-after",
+      "file": "学业工作台/应用/scripts/migrate-state.mjs",
+      "anchor": "import { pathToFileURL } from 'node:url';\n",
+      "insert": "import crypto from 'node:crypto';\n",
+      "why": "引入 crypto 算 sha256"
+    },
+    {
+      "id": "T2",
+      "op": "insert-after",
+      "file": "学业工作台/应用/scripts/migrate-state.mjs",
+      "anchor": "  const outFile = readFlag('--out') || '';\n",
+      "insert": "  const backupFile = readFlag('--backup') || '';\n  const rollbackFile = readFlag('--rollback') || '';\n  const expectSha = readFlag('--expect') || '';\n  const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');\n  if (rollbackFile) {\n    try {\n      const backup = fs.readFileSync(path.resolve(rollbackFile));\n      const got = sha256(backup);\n      if (expectSha && got !== expectSha) throw new Error(`备份哈希不符：期望 ${expectSha} 实得 ${got}`);\n      if (outFile) {\n        if (path.resolve(outFile) === path.resolve(rollbackFile)) throw new Error('回滚输出不得等于备份文件');\n        fs.writeFileSync(path.resolve(outFile), backup);\n        console.log(`已回滚（sha256 ${got}）：${outFile}`);\n      } else {\n        process.stdout.write(backup.toString('utf8'));\n      }\n      process.exit(0);\n    } catch (error) {\n      console.error(`回滚失败：${error.message}`);\n      process.exit(1);\n    }\n  }\n\n",
+      "why": "解析 --backup/--rollback/--expect；--rollback 先于迁移处理（哈希不符/输出=备份即退 1）"
+    },
+    {
+      "id": "T3",
+      "op": "insert-after",
+      "file": "学业工作台/应用/scripts/migrate-state.mjs",
+      "anchor": "    const text = fs.readFileSync(path.resolve(inFile), 'utf8');\n",
+      "insert": "    if (backupFile) {\n      if (path.resolve(backupFile) === path.resolve(inFile)) throw new Error('备份路径不得等于输入路径');\n      fs.copyFileSync(path.resolve(inFile), path.resolve(backupFile));\n      console.log(`已备份（sha256 ${sha256(fs.readFileSync(path.resolve(backupFile)))}）：${backupFile}`);\n    }\n",
+      "why": "迁移前复制输入到备份并打印 sha256（路径=输入即退 1）"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/check-state.mjs",
+    "node -e \"const {spawnSync}=require('child_process');const r=spawnSync(process.execPath,['学业工作台/应用/scripts/migrate-state.mjs','--help']);console.log(r.status)\""
+  ],
+  "rollback": "git revert 该提交；默认路径（无新参数）行为不变，check-state 7 项为回归基线"
+}

@@ -18,7 +18,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）、`slices/wl-spring-hooke.js`（WL-04 胡克定律）、`slices/wl-friction.js`（WL-05 滑动摩擦力）、`slices/wl-force-composition.js`（WL-06 力的合成）、`slices/wl-newton-second.js`（WL-07 牛顿第二定律）、`slices/wl-overweight.js`（WL-08 超重与失重）、`slices/wl-projectile.js`（WL-09 平抛运动特点）、`slices/wl-centripetal.js`（WL-10 向心力表达式）、`slices/wl-mechanical-energy.js`（WL-11 验证机械能守恒）、`slices/wl-momentum-conservation.js`（WL-16 验证动量守恒）、`slices/wl-pendulum-g.js`（WL-17 用单摆测 g）、`slices/wl-sensor-control.js`（WL-22 传感器与自动控制）、`slices/wl-gas-law.js`（WL-24 气体定律与 p–V 图）。3D 器材视窗（P-316）：`3d/lab-3d-core.js` + `3d/lab-3d-mechanics.js`（9 器材）+ `3d/lab-3d-slice-link.js`（切片只读联动，9 器材全部映射）+ `3d/全真3D实验台.html`。
 - 页面挂载样板：`slices/wl-kinematics-app.js` + `物理演示.html` 的 subtab `wl-kinematics`（host `#wl-tape-host` / `#wl-cart-host`）+ `phy-basics.js` 一行 toggle。
 - 契约：`契约 contracts/lab-modules.json` 的 `suites.lab-mechanics → scripts/check-lab-mechanics.cjs`，`modules` 每条切片登记 `api / source / page / pages / suite`。
-- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`test-mechanics-b4.cjs`（76 项）、`test-mechanics-b5.cjs`（64 项，WL-16/17）、`test-electro-b6.cjs`（135 项，WL-12—15 电学 4 切片）、`test-optics-b7.cjs`（174 项，WL-18—21 光学/电磁 4 切片）、`test-thermal-b8.cjs`（93 项，WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图 2 切片）、`3d/test-3d.cjs`（55 项）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 B8 + 数据互通桥后 PASS：modules 103 / support 47 / pages 18 / runtime 155 / legacy 5）；互通桥离线测试 `scripts/check-lab-data-bridge.cjs`（13 项，`zones/lab/lab-data-bridge.js` v1.1：25 条切片键按 6 工位汇总 + 切片直达链接 + 3D 实验记录 200 条 + 两页状态条/清单 + 工位面板只读互鉴块 + `open3DStation` 进 3D 工位）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三/四/五批/验收/`、`…/20261230-电学切片第六批/验收/`、`…/20261230-光学电磁切片第七批/验收/`、`…/20261230-热学传感切片第八批/验收/` 与 `…/20261230-3D全真视窗/验收/`。
+- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`test-mechanics-b4.cjs`（76 项）、`test-mechanics-b5.cjs`（64 项，WL-16/17）、`test-electro-b6.cjs`（135 项，WL-12—15 电学 4 切片）、`test-optics-b7.cjs`（174 项，WL-18—21 光学/电磁 4 切片）、`test-thermal-b8.cjs`（93 项，WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图 2 切片）、`3d/test-3d.cjs`（55 项）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 B8 + 数据互通桥 + 模型/数学/单位模块后 PASS：modules 103 / support 52 / pages 18 / runtime 163 / legacy 5）；互通桥离线测试 `scripts/check-lab-data-bridge.cjs`（13 项，`zones/lab/lab-data-bridge.js` v1.1：25 条切片键按 6 工位汇总 + 切片直达链接 + 3D 实验记录 200 条 + 两页状态条/清单 + 工位面板只读互鉴块 + `open3DStation` 进 3D 工位）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三/四/五批/验收/`、`…/20261230-电学切片第六批/验收/`、`…/20261230-光学电磁切片第七批/验收/`、`…/20261230-热学传感切片第八批/验收/` 与 `…/20261230-3D全真视窗/验收/`。
 - 可交接证据（2026-12-30 升 v0.3.0）：同一流水线连续 8 批稳定通过——B1（WL-01—03，76）、B2（WL-04—05，74，委派子智能体）、B3（WL-06—08，72）、B4（WL-09—11，76）、B5（WL-16—17，64）、B6（WL-12—15 电学 4 切片，135，委派子智能体）、B7（WL-18—21 光学/电磁 4 切片，174，委派子智能体）、B8（WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图，93，WL 目录收尾），每批均含 node --check + 套件测试 + 契约机检 + 真实 Edge 冒烟三空。WL 目录 24 张卡已全部有切片或既有实验台覆盖；后续批次的验收命令：`node scripts/check-lab-<suite>.cjs` + `node scripts/check-lab-contract.mjs` + 冒烟脚本三空。
 - 切片族规矩（三批实测后固化）：每个切片都要有「未操作闸门」（`pulled/chosen/set` 之类布尔，run 时 status 非 ok 且 observationEligible=false）；每个读数取值来自 `state` 的可枚举档位（枚举集合外抛错，非整数抛错）；closure 给「不同结论码」而非只给 pass/fail（如 same-direction/right-angle/opposite-direction/parallelogram、balanced/overweight/weightless、hooke-ok/beyond-elastic-limit）。
 - 边界：全部切片仍为 `contentStatus: demo-not-curriculum` 演示 Unit；`evidence {grade:'B',kind:'simulation',masteryEligible:false}` 不能写成已掌握或 A 类。
@@ -46,6 +46,17 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
    - ③ 契约机检 `node scripts/check-lab-contract.mjs` 必须 PASS；
    - ④ 真实 Edge 冒烟（`node:http` 127.0.0.1 静态服务 + CDP headless，profile 放 `os.tmpdir()`）：页面加载 → 新 tab 可见且其它面板隐藏 → 经内核走完整闭环（verdict 正确）→ `localStorage` 出现 `wb-lab-slice-*` → 刷新后观测/闭环/行数恢复 → `exceptions / consoleErrors / logErrors` 三空。
 7. **登记与回交**：`contracts/lab-modules.json` 三处改（`suites` 增项、`modules` 每条切片与 app 各一条含 `api/source/page/pages/suite`、`updated` 日期）；写回执（公式、参数、闭环分支、测试数、冒烟 JSON、耗时/卡点）；把新坑补回本 skill。
+
+## 支持模块扩展模式（非切片的跨页模块，2026-12-30 LabUnits 实测）
+
+> 适用于「最小单位 / 配方 / 对比」这类跨页共享能力：不改内核、不做新切片，用「纯数据引擎 + 共享视图 + 页面接线」三层。
+
+1. **数据/规则引擎**：独立 UMD 文件（如 `lab-units.js`）放纯数据与可 Node `require` 的 API，浏览器挂 `window.LabUnits`；数据字段先自检（ID 全局唯一、跨科引用、配方自动组装通过、反例可失败）。
+2. **共享视图**：`lab-*-view.js` 自动挂载 `[data-lab-*]` host，按学科锁定或可切换；进度写自己的 `localStorage` 键（`wb-lab-<模块>-v1:<subject>`），四页同源可互通；状态持久化 key 与测试断言对应。
+3. **页面接线**：可改原页的直接加按钮/面板/脚本（生物页要同步 `bio-tabs.js` 的 TABS 与 `window.BioUnits`）；不便改控制器的用 embed 脚本（`lab-*-embed.js`）动态追加 tab 与面板，监听自己的点击隐藏原面板、监听原 tab 点击隐藏自己，不改原控制器。
+4. **契约登记**：`support` 每条只能挂一个 `source` + 可选 `style/data`；多文件模块拆成多条 support（`lab-units` / `lab-units-view` / `lab-units-embed`）共用一个 `suite` 即可；新增顶层 js/css 会进 `runtime` 计数，必须同步登记。
+5. **数据互通**：只读 `LabDataBridge.snapshot()`，写只走 `LabDataBridge.record3D()`；不伪造切片键；冒烟在 A 页写入后到 B 页读同一 `localStorage` 键验证跨页可见。
+6. **验收三层**：① `node --check` 全 js；② 套件 `scripts/check-lab-<模块>.cjs` 覆盖数据/反例/自由模式/页面接线字符串（含脚本顺序与脚本引用）；③ 契约机检 PASS；④ 真实 Edge 冒烟覆盖四页打开/切换/组装/对比/记录互通/刷新恢复与三空。
 
 ## 坑清单（实测，勿再踩）
 

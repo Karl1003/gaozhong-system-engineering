@@ -1,0 +1,177 @@
+{
+  "checks": {
+    "modelLoaded": true,
+    "modelOpen": {
+      "tabOn": true,
+      "panelShown": true,
+      "viewHidden": true,
+      "subjectOn": "化学 · 12 单位",
+      "unitCount": 12,
+      "recipeCount": 9,
+      "compareChips": 4,
+      "kitLink": "模型演示.html#kit-h2o"
+    },
+    "modelChemAuto": {
+      "verdict": "✓ 组装成功：已组装 水分子（H₂O）：氧原子×1 + 氢原子×2，连接方式：极性共价单键",
+      "ok": true,
+      "tokens": 3
+    },
+    "modelChemFree": {
+      "verdict": "自由组合完成：自由组合：碳原子×1 + 氢原子×1 + 氧原子×1。",
+      "tokens": 3
+    },
+    "modelChemRemove": "自由组合完成：自由组合：氢原子×1 + 氧原子×1。",
+    "modelBioProtein": {
+      "verdict": "✓ 组装成功：已组装 多肽 / 蛋白质（(氨基酸)n）：氨基酸×4，连接方式：肽键（脱水缩合）",
+      "units": 15,
+      "cards": 6,
+      "subject": "生物 · 15 单位"
+    },
+    "modelBioCompare": {
+      "cards": 5,
+      "text": true,
+      "verdict": "一句话辨析：先看五碳糖和碱基：DNA 有 T 无 U，RNA 有 U 无 T；再"
+    },
+    "modelBridgeRecord": {
+      "count": 1,
+      "source": "lab-units",
+      "subject": "SW",
+      "station": "micro",
+      "experiment": "蛋白质（多肽链） · 多肽 / 蛋白质",
+      "summary": "最小单位组装：已组装 多肽 / 蛋白质（(氨基酸)n）：氨基酸×4，连接方式：肽键（脱水缩合）",
+      "msg": "已写入全真实验室记录（累计 3D 记录 1 条）：多肽 / 蛋白质"
+    },
+    "modelMath": {
+      "verdict": "✓ 组装成功：已组装 反函数对（y=a^x ↔ y=log_a x）：指数函数×1 + 对数函数×1，连接方式：互为反函数",
+      "units": 8,
+      "links": [
+        "数学演示.html#family",
+        "全真实验室.html"
+      ]
+    },
+    "bioOpen": {
+      "loaded": true,
+      "tabOn": true,
+      "panelShown": true,
+      "otherShown": 0,
+      "hostUnits": 15,
+      "subjects": 0,
+      "compares": 5,
+      "cards": 5,
+      "bioTabs": [
+        "microscope",
+        "plasmolysis",
+        "transport",
+        "respiration",
+        "blood",
+        "pigments",
+        "bio-exam",
+        "planar",
+        "units"
+      ],
+      "bridgeLoaded": true,
+      "bridgeLine": "切片实验 1/25 已做、闭环 0 项、累计观测 0 次；全真实验室 3D 记录 1 条。装配完成可一键记入全真记录，与 3D 工位、切片结果同库互鉴。",
+      "bridgeRecords": 1
+    },
+    "bioProteinAuto": {
+      "verdict": "✓ 组装成功：已组装 多肽 / 蛋白质（(氨基酸)n）：氨基酸×4，连接方式：肽键（脱水缩合）",
+      "ok": true,
+      "tokens": 4
+    },
+    "bioDnaRna": {
+      "cards": 5,
+      "deoxy": true,
+      "uracil": true,
+      "verdict": "一句话辨析：先看五碳糖和碱基：DNA 有 T 无 U，RNA 有 U 无 T；再记链数与分布。"
+    },
+    "bioSwitchAway": {
+      "unitsHidden": true,
+      "unitsTabOn": false,
+      "microscopeShown": true
+    },
+    "bioSwitchBack": {
+      "panelShown": true,
+      "verdict": "✓ 组装成功：已组装 多肽 / 蛋白质（(氨基酸)n）：氨基酸×4，连接方式：肽键（脱水缩合）",
+      "cards": 5
+    },
+    "chemEmbed": {
+      "embed": true,
+      "tabExists": true,
+      "tabOn": true,
+      "panelShown": true,
+      "benchShown": false,
+      "allChemPanels": [
+        "chem-units"
+      ],
+      "hostUnits": 12,
+      "hostRecipes": 9
+    },
+    "chemAuto": {
+      "verdict": "✓ 组装成功：已组装 水分子（H₂O）：氧原子×1 + 氢原子×2，连接方式：极性共价单键",
+      "ok": true,
+      "formula": "H₂O"
+    },
+    "chemSwitchAway": {
+      "unitsHidden": true,
+      "benchShown": true,
+      "unitsTabOn": false
+    },
+    "chemSwitchBack": {
+      "panelShown": true,
+      "benchShown": false,
+      "benchInline": "none",
+      "benchComputed": "none",
+      "unitsInline": ""
+    },
+    "chemDebugReactivate": {
+      "benchShown": false,
+      "benchInline": "none"
+    },
+    "phyEmbed": {
+      "embed": true,
+      "tabOn": true,
+      "panelShown": true,
+      "inclineShown": false,
+      "visiblePhys": [
+        "phy-units"
+      ],
+      "hostUnits": 19,
+      "hostRecipes": 7
+    },
+    "phyAuto": {
+      "verdict": "✓ 组装成功：已组装 欧姆定律实验（R = U / I）：电源×1 + 开关×1 + 定值电阻×1 + 电流表×1 + 电压表×1 + 滑动变阻器×1 + 导线×5，连接方式：导线连接",
+      "ok": true,
+      "tokens": 11,
+      "formula": "R = U / I"
+    },
+    "phySwitchAway": {
+      "unitsHidden": true,
+      "inclineShown": true,
+      "unitsTabOn": false
+    },
+    "phySwitchBack": {
+      "panelShown": true,
+      "inclineShown": false,
+      "inclineInline": "none",
+      "inclineComputed": "none",
+      "unitsInline": "",
+      "hash": "#units"
+    },
+    "phyDebugReactivate": {
+      "inclineShown": false,
+      "inclineInline": "none"
+    },
+    "phyReload": {
+      "tabOn": true,
+      "panelShown": true,
+      "verdict": "✓ 组装成功：已组装 欧姆定律实验（R = U / I）：电源×1 + 开关×1 + 定值电阻×1 + 电流表×1 + 电压表×1 + 滑动变阻器×1 + 导线×5，连接方式：导线连接",
+      "tokens": 11
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

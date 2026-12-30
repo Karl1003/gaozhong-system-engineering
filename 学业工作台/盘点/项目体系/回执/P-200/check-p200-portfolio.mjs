@@ -65,6 +65,21 @@ if (retell.length < 2) errors.push(`复述样例不足 2 份（${retell.length}�
 const dry = json('回执/P-200/proposals/20261230-P206回填29条干跑快照.json');
 if (!dry.allValid || dry.counts?.total !== 29 || dry.counts?.validationFail !== 0) errors.push('P-206 干跑快照未通过或不是 29 条');
 
+const p206dir = '回执/P-200/subagents/P206回填源级方案-20261230';
+for (const f of ['findings.md', 'plan.json', 'verify-plan.mjs', 'HANDOFF.md', 'generate-plan.mjs', 'repro-check.mjs', 'lab.mjs']) {
+  if (!fs.existsSync(path.join(root, p206dir, f))) errors.push(`缺 P-206 源级方案文件 ${f}`);
+}
+if (fs.existsSync(path.join(root, p206dir, 'plan.json'))) {
+  const plan = json(`${p206dir}/plan.json`);
+  if (plan.schema !== 'shouzhong/p200/p206-source-fix-plan/v0.1') errors.push(`P-206 源级方案 schema=${plan.schema}`);
+  const kc = {};
+  for (const it of plan.items || []) kc[it.kind] = (kc[it.kind] || 0) + 1;
+  if ((plan.items || []).length !== 29 || kc.FIELD_FIX !== 23 || kc.TEXT_REPLACEMENT !== 2 || kc.NAME_FIX !== 4) errors.push(`P-206 源级方案条目/类型计数不符 ${JSON.stringify(kc)}`);
+  if ((plan.sourceEdits || []).length !== 20) errors.push(`P-206 源级方案 sourceEdits=${(plan.sourceEdits || []).length} ≠ 20`);
+  if ((plan.pipelineRules || []).map((r) => r.id).join(',') !== 'R1,R2,R3,R4') errors.push('P-206 源级方案 pipelineRules 不是 R1–R4');
+  if (plan.rebuildImpact?.statsAfter?.stepsSingle !== 99 || plan.rebuildImpact?.statsAfter?.textBlockTotal !== 40293) errors.push('P-206 源级方案重建后统计基线不符（stepsSingle 99 / textBlockTotal 40293）');
+}
+
 if (errors.length) { console.error('FAIL:', errors.join(' ; ')); process.exit(1); }
-console.log(`check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条`);
+console.log(`check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则`);
 console.log(`六科回执: ${subjReceipts.join(' | ')}`);

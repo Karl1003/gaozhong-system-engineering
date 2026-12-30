@@ -1,0 +1,46 @@
+PASS 产物存在 回执/P-200/repair-assist/build-p210-repair-assist.mjs
+PASS 产物存在 回执/P-200/repair-assist/check-p210-repair-assist.mjs
+PASS 产物存在 回执/P-200/repair-assist/20261230-P210-needs-repair30-原文定位包.json
+PASS 产物存在 回执/P-200/repair-assist/20261230-P210-needs-repair30-原文定位包.md
+PASS 产物存在 回执/P-200/p200-p209-interface-index/build-p200-p209-interface-index.mjs
+PASS 产物存在 回执/P-200/p200-p209-interface-index/check-p200-p209-interface-index.mjs
+PASS 产物存在 回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json
+PASS 产物存在 回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.md
+PASS 产物存在 回执/P-200/p210-release-board/build-p210-release-board.mjs
+PASS 产物存在 回执/P-200/p210-release-board/check-p210-release-board.mjs
+PASS 产物存在 回执/P-200/p210-release-board/20261230-P210六科首学放行板.json
+PASS 产物存在 回执/P-200/p210-release-board/20261230-P210六科首学放行板.md
+PASS 产物存在 回执/P-200/p208-p201-adoption-tool/adopt-five-subject-patch.mjs
+PASS 产物存在 回执/P-200/p208-p201-adoption-tool/ADOPT-TOOL.md
+PASS 产物存在 回执/P-200/20261230-19点46续冲收口回执.md
+PASS 哈希锚点 回执/P-200/repair-assist/20261230-P210-needs-repair30-原文定位包.json | 4612152a89bdb5ca…
+PASS 哈希锚点 回执/P-200/p210-release-board/20261230-P210六科首学放行板.json | 1a2c44dad2b00692…
+PASS 哈希锚点 回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json | 738a2b530e317c1a…
+PASS 哈希锚点 回执/P-200/p208-p201-adoption-tool/adopt-five-subject-patch.mjs | ce66499043c685f4…
+PASS 哈希锚点 回执/P-208/stage-pack.example.v0.1.json | 3000e3e71832e24e…
+PASS 哈希锚点 回执/P-201/check-today-plan.mjs | 7956c583b1ec4ecb…
+PASS 采用工具目录无临时残留 | ADOPT-TOOL.md, adopt-five-subject-patch.mjs
+PASS repair-assist checker | exit=0 check-p210-repair-assist: PASS 542/542
+PASS interface-index checker | exit=0 check-p200-p209-interface-index: PASS 133/133
+PASS release-board checker | exit=0 check-p210-release-board: PASS 63/63
+PASS adoption --check PENDING 0/2 | exit=2 P-201: PENDING
+PASS adoption --self-test PASS 13/13 | exit=0 adopt-five-subject-patch self-test: PASS 13/13
+PASS repair-assist 数据 30/30 | {"edition":2,"volume":23,"page":23,"block":23,"qNo":23,"sourceRef":23}
+PASS repair-assist 23 条缺定位候选计数 | missingLocator=23
+PASS interface-index 4 owner / 25 文件 | entries=4
+PASS interface-index 所有权提示 | 总装插记 2026-12-30 19:40：P-209 已改由独立按需专项对话「应试专项」统筹。本索引只做 P-208/P-201/P-204/P-206 对 
+PASS release-board 全局 0/6 未放行 | {"subjects":6,"landingAccepted":0,"releaseReady":0,"needsRepairTotal":30,"activeObjectiveTotal":0,"activeNonObjectiveTotal":29,"repairAssistLocatedTotal":30,"repairAssistCountTotal":30,"repairAssistMissingLocatorTotal":23,"questionCardProposedRecords":6,"questionCardExamIds":12,"todayChainRehearsal":"PASS","fiveSubjectAdoption":"PENDING"}
+PASS release-board 修复定位/题卡/今日链 | rows=6
+PASS P-200 状态 19:57 续冲 | 2026-12-30T19:57:00+08:00
+PASS P-200 focus 已移除 P-209 | P-205,P-203,P-204,P-201,P-208,P-210,P-206
+PASS P-200 lastReceipt 指向本回执 | 回执/P-200/20261230-19点46续冲收口回执.md
+PASS P-200 notes 追加第五十八接续二十三
+PASS P-210 状态登记 continuation1957 | 回执/P-200/20261230-19点46续冲收口回执.md
+PASS P-210 登记路径存在 receipt | 回执/P-200/20261230-19点46续冲收口回执.md
+PASS P-210 登记路径存在 repairAssist | 回执/P-200/repair-assist/20261230-P210-needs-repair30-原文定位包.json
+PASS P-210 登记路径存在 releaseBoard | 回执/P-200/p210-release-board/20261230-P210六科首学放行板.json
+PASS P-210 登记路径存在 interfaceIndex | 回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json
+PASS P-210 登记路径存在 adoptionTool | 回执/P-200/p208-p201-adoption-tool/adopt-five-subject-patch.mjs
+PASS P-210 notes 追加第五十八接续二十三
+
+check-p200-continuation-20261230: PASS 44/44

@@ -1,0 +1,2819 @@
+{
+  "schema": "shouzhong/p200-p210-needs-repair-source-locator/v1",
+  "generatedAt": "2026-12-30T19:50:00+08:00",
+  "title": "P-210 needs-repair 30 条教材原文定位包（只读辅助，不代修复）",
+  "status": "readonly-assist",
+  "boundary": [
+    "只读 workorder 与教材拆分行，不写 content/quiz/banks、question-map、P-211—P-216 状态/回执、正式 v2-split、应用或 D 盘。",
+    "sourceLineHint 表示题干命中行，不一定是题号起始行；本包 matched.startLine 为规范化后题干/匹配短语的起始行，excerpt 为只读原文摘录。",
+    "derivedLocator 是由源文件页眉、路径、页码标记与题号行就近解析的候选定位，只供 P-402/P-401 修复时核对，不视为已写回字段或已验收。",
+    "answer/solution 仍为缺失，本包不生成答案或解析。"
+  ],
+  "inputs": {
+    "workorderPath": "回执/P-200/proposals/20261230-P210-needs-repair30-修复工单.json",
+    "workorderSha256": "2690d0eb90c7fb23337c50506b237104664c095c092b10697ad2dc94b12320f5"
+  },
+  "summary": {
+    "total": 30,
+    "previouslyLocated": 28,
+    "newlyLocatedByNormalizedSearch": 2,
+    "matched": 30,
+    "unmatched": 0,
+    "entriesWithMissingLocator": 23,
+    "derivedFieldCounts": {
+      "edition": 2,
+      "volume": 23,
+      "page": 23,
+      "block": 23,
+      "qNo": 23,
+      "sourceRef": 23
+    },
+    "bySection": {
+      "P-212 SX-4-4 数学": 9,
+      "P-214 WL-3-4 物理": 7,
+      "P-215 HX-1-2 化学": 9,
+      "P-216 SW-1-2 生物": 5
+    }
+  },
+  "entries": [
+    {
+      "id": "TEXTBOOK-B-SX-413",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "写出函数y=log3x与y=log13x的定义域、值域、单调性，并在同一平面直角坐标系内作出它们的图象．",
+      "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "练习A",
+        "qNo": 2,
+        "page": "PDF p28",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 练习A 第2题",
+        "sourceLineHint": 1006
+      },
+      "locatorMissing": [],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 1006,
+        "endLine": 1006,
+        "occurrences": 1,
+        "nearestHint": 1006,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": null,
+      "excerptStartLine": 1006,
+      "excerptEndLine": 1013,
+      "excerpt": [
+        {
+          "line": 1006,
+          "text": "? 写出函数y=ｌｏｇ3x与y=ｌｏｇ13x的定义域、值域、单调性，并在同一平面直角坐标系内作出它们的图象．"
+        },
+        {
+          "line": 1008,
+          "text": "? 比较下列各题中两个值的大小："
+        },
+        {
+          "line": 1010,
+          "text": "（1）ｌｇ6与ｌｇ8； （2）ｌｏｇ0．56与ｌｏｇ0．54；"
+        },
+        {
+          "line": 1012,
+          "text": "（3）ｌｏｇ230．5与ｌｏｇ230．6；"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-B-SX-429",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "求下列函数的定义域：（1）y=lg√x；（2）y=ln（x-1）2；（3）y=1-log12√x；（4）y=log12x√-1．",
+      "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "习题A",
+        "qNo": 7,
+        "page": "PDF p29",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 习题A 第7题",
+        "sourceLineHint": 527
+      },
+      "locatorMissing": [],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 527,
+        "endLine": 527,
+        "occurrences": 6,
+        "nearestHint": 527,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": null,
+      "excerptStartLine": 527,
+      "excerptEndLine": 534,
+      "excerpt": [
+        {
+          "line": 527,
+          "text": "? 求下列函数的定义域和值域："
+        },
+        {
+          "line": 529,
+          "text": "（1）y=2x+1； （2）y=1-2槡x； （3）y=2槡x．"
+        },
+        {
+          "line": 531,
+          "text": "? 用清水漂洗衣服，若每次能洗去污垢的34，写出存留污垢的百分比y与漂洗次数x的函数关系式，并求出若要使存留的污垢不超过原有的1%所要漂洗的最少次数．"
+        },
+        {
+          "line": 533,
+          "text": "˸ᮥ\u0015\u000e\u0012$"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-B-SX-434",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "求下列函数的定义域：（1）y=log2x+log2（3-x）；（2）y=8log2√x；（3）y=log0．5（4x-3√）；（4）y=x2-x√+1+log2（3x）．",
+      "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "习题B",
+        "qNo": 5,
+        "page": "PDF p30",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 习题B 第5题",
+        "sourceLineHint": 527
+      },
+      "locatorMissing": [],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 527,
+        "endLine": 527,
+        "occurrences": 6,
+        "nearestHint": 527,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": null,
+      "excerptStartLine": 527,
+      "excerptEndLine": 534,
+      "excerpt": [
+        {
+          "line": 527,
+          "text": "? 求下列函数的定义域和值域："
+        },
+        {
+          "line": 529,
+          "text": "（1）y=2x+1； （2）y=1-2槡x； （3）y=2槡x．"
+        },
+        {
+          "line": 531,
+          "text": "? 用清水漂洗衣服，若每次能洗去污垢的34，写出存留污垢的百分比y与漂洗次数x的函数关系式，并求出若要使存留的污垢不超过原有的1%所要漂洗的最少次数．"
+        },
+        {
+          "line": 533,
+          "text": "˸ᮥ\u0015\u000e\u0012$"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-SX-60",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "函数$y=log2x,y=log5x,y=lgx$的图象如图所示, y\n(1)试说明哪个函数对应于哪个图象,并解释为什么; 3\n(2)以已有图象为基础,在同一直角坐标系中画出$y=log^{1}_{2}x,^{2}$\n$y=log^{1}_{5}x,y=log_{1}^{1}_{0}x$的图象;\n(3)从 (2)的图中你发现了什么?",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/数学/数学-必修第一册（人教A版）/04-第四章 指数函数与对数函数/05-4.4 对数函数/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第四章 指数函数与对数函数",
+        "section": "4.4 对数函数",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 21
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 21,
+        "endLine": 21,
+        "occurrences": 1,
+        "nearestHint": 21,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "edition": "人教A版",
+        "volume": "必修第一册",
+        "page": "PDF p147",
+        "block": "习题4.4",
+        "qNo": 4,
+        "sourceRef": "人教A版 必修第一册 第四章 指数函数与对数函数 4.4 对数函数 习题4.4 第4题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 20,
+      "excerptEndLine": 24,
+      "excerpt": [
+        {
+          "line": 20,
+          "text": "4. 函数$y=log2x,y=log5x,y=lgx$的图象如图所示, y"
+        },
+        {
+          "line": 21,
+          "text": "(1)试说明哪个函数对应于哪个图象,并解释为什么; 3"
+        },
+        {
+          "line": 22,
+          "text": "(2)以已有图象为基础,在同一直角坐标系中画出$y=log^{1}_{2}x,^{2}$"
+        },
+        {
+          "line": 23,
+          "text": "$y=log^{1}_{5}x,y=log_{1}^{1}_{0}x$的图象;"
+        },
+        {
+          "line": 24,
+          "text": "(3)从 (2)的图中你发现了什么?"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-B-SX-421",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "利用对数函数的性质与图象求下列方程或不等式的解集：（1）log2x=x-1；（2）log13x>-32（x-1）．",
+      "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "练习B",
+        "qNo": 5,
+        "page": "PDF p28",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 练习B 第5题",
+        "sourceLineHint": 1048
+      },
+      "locatorMissing": [],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 1048,
+        "endLine": 1048,
+        "occurrences": 1,
+        "nearestHint": 1048,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": null,
+      "excerptStartLine": 1048,
+      "excerptEndLine": 1055,
+      "excerpt": [
+        {
+          "line": 1048,
+          "text": "? 利用对数函数的性质与图象求下列方程或不等式的解集："
+        },
+        {
+          "line": 1050,
+          "text": "（1）ｌｏｇ2x=x-1；"
+        },
+        {
+          "line": 1052,
+          "text": "（2）ｌｏｇ13x>-32（x-1）．"
+        },
+        {
+          "line": 1054,
+          "text": "? 利用ｌｇ3≈0．4771，求32018有多少位数．"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-B-SX-435",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "已知0<m<n，比较logm7，logn7的大小．",
+      "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "习题B",
+        "qNo": 6,
+        "page": "PDF p30",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 习题B 第6题",
+        "sourceLineHint": null
+      },
+      "locatorMissing": [],
+      "matched": {
+        "method": "stem_normalized",
+        "startLine": 1142,
+        "endLine": 1142,
+        "occurrences": 1,
+        "nearestHint": null,
+        "anchorDistance": null,
+        "previouslyMatched": false
+      },
+      "derivedLocator": null,
+      "excerptStartLine": 1142,
+      "excerptEndLine": 1149,
+      "excerpt": [
+        {
+          "line": 1142,
+          "text": "? 已知0<m<n，比较ｌｏｇm7，ｌｏｇn7的大小．"
+        },
+        {
+          "line": 1144,
+          "text": "? 已知函数f（x）=ｌｏｇ2（1+x）+ｌｏｇ2（1-x）．"
+        },
+        {
+          "line": 1146,
+          "text": "（1）求f（x）的定义域；"
+        },
+        {
+          "line": 1148,
+          "text": "（2）判断f（x）的奇偶性；"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-B-SX-438",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "设f（x）=logax，其中a>0且a≠1，比较f（x1）+f（x2）与f（x1+x22）的大小，并证明．",
+      "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.2 对数与对数函数",
+        "block": "习题C",
+        "qNo": 2,
+        "page": "PDF p30",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.2 对数与对数函数 习题C 第2题",
+        "sourceLineHint": null
+      },
+      "locatorMissing": [],
+      "matched": {
+        "method": "stem_normalized",
+        "startLine": 1160,
+        "endLine": 1164,
+        "occurrences": 1,
+        "nearestHint": null,
+        "anchorDistance": null,
+        "previouslyMatched": false
+      },
+      "derivedLocator": null,
+      "excerptStartLine": 1160,
+      "excerptEndLine": 1167,
+      "excerpt": [
+        {
+          "line": 1160,
+          "text": "? 设f（x）=ｌｏｇax，其中a>0且a≠1，比较f（x1）+f（x2）"
+        },
+        {
+          "line": 1162,
+          "text": "与f（x1+x22）"
+        },
+        {
+          "line": 1164,
+          "text": "的大小，并证明．"
+        },
+        {
+          "line": 1166,
+          "text": "<a id=\"s004\"></a>"
+        },
+        {
+          "line": 1167,
+          "text": "### 4.3 指数函数与对数函数的关系"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-B-SX-446",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "判断下列函数是否存在反函数：（1）y=1x+2-1；（2）y=x2+2x．",
+      "sourcePath": "学业工作台/料/电子书域/电子书库-AI阅读版-MD-2026-11-30/books/高中教材/数学B版/数学B版必修第二册.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": "人教B版",
+        "volume": "必修第二册",
+        "chapter": "第四章 指数函数对数函数与幂函数",
+        "section": "4.3 指数函数与对数函数的关系",
+        "block": "习题B",
+        "qNo": 3,
+        "page": "PDF p33",
+        "sourceRef": "人教B版必修第二册 第四章 指数函数对数函数与幂函数 4.3 指数函数与对数函数的关系 习题B 第3题",
+        "sourceLineHint": 1187
+      },
+      "locatorMissing": [],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 1187,
+        "endLine": 1187,
+        "occurrences": 3,
+        "nearestHint": 1187,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": null,
+      "excerptStartLine": 1187,
+      "excerptEndLine": 1194,
+      "excerpt": [
+        {
+          "line": 1187,
+          "text": "Γ\u0001\u0012 分别判断下列函数是否存在反函数，如果不存在，说明理由；如果存在，写出反函数．"
+        },
+        {
+          "line": 1189,
+          "text": "（1）xf（x）0"
+        },
+        {
+          "line": 1191,
+          "text": "（2）xg（x）-10-25ᝍ（1）因为f（x）=0时，x=1或x=2，即对应的x不唯一，所以f（x）的反函数不存在．"
+        },
+        {
+          "line": 1193,
+          "text": "（2）因为对g（x）的值域-1，0，1，-2，5｛｝中任意一个值，都只有唯一的x与之对应，所以g（x）的反函数g-1（x）存在，而且反函数可以表示如下．"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-SX-62",
+      "subject": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "stem": "在2$h$内将某种药物注射进患者的血液中.在注射期间,血液中的药物含量呈线性增加;停止注\n射后,血液中的药物含量呈指数衰减.能反映血液中药物含量$Q$随时间$狋$变化的图象是 ( ).\n($A$) ($B$) ($C$) ($D$)\nᤂၹ",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/数学/数学-必修第一册（人教A版）/04-第四章 指数函数与对数函数/05-4.4 对数函数/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第四章 指数函数与对数函数",
+        "section": "4.4 对数函数",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 31
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 31,
+        "endLine": 31,
+        "occurrences": 1,
+        "nearestHint": 31,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "edition": "人教A版",
+        "volume": "必修第一册",
+        "page": "PDF p147",
+        "block": "习题4.4",
+        "qNo": 6,
+        "sourceRef": "人教A版 必修第一册 第四章 指数函数与对数函数 4.4 对数函数 习题4.4 第6题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 31,
+      "excerptEndLine": 34,
+      "excerpt": [
+        {
+          "line": 31,
+          "text": "6. 在2$h$内将某种药物注射进患者的血液中.在注射期间,血液中的药物含量呈线性增加;停止注"
+        },
+        {
+          "line": 32,
+          "text": "射后,血液中的药物含量呈指数衰减.能反映血液中药物含量$Q$随时间$狋$变化的图象是 ( )."
+        },
+        {
+          "line": 33,
+          "text": "($A$) ($B$) ($C$) ($D$)"
+        },
+        {
+          "line": 34,
+          "text": "ᤂၹ"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-WL-143",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "stem": "有两个力, 一个是 10 N, 一个是 2 N,\n它们的合力有可能等于 5 N、10 N、15 N 吗?\n合力的最大值是多少?最小值是多少?",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 11
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 11,
+        "endLine": 11,
+        "occurrences": 1,
+        "nearestHint": 11,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p80",
+        "block": "练习与应用",
+        "qNo": 1,
+        "sourceRef": "必修第一册 第三章 相互作用--力 力的合成和分解 练习与应用 第1题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 10,
+      "excerptEndLine": 12,
+      "excerpt": [
+        {
+          "line": 10,
+          "text": "1. 有两个力, 一个是 10 N, 一个是 2 N,"
+        },
+        {
+          "line": 11,
+          "text": "它们的合力有可能等于 5 N、10 N、15 N 吗?"
+        },
+        {
+          "line": 12,
+          "text": "合力的最大值是多少?最小值是多少?"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-WL-144",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "stem": "有两个力, 它们的合力为 0。 现把其中\n一个向东的 6 N 的力改为向南(大小不变),它\n们合力的大小、方向如何?",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 13
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 13,
+        "endLine": 13,
+        "occurrences": 1,
+        "nearestHint": 13,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p80",
+        "block": "练习与应用",
+        "qNo": 2,
+        "sourceRef": "必修第一册 第三章 相互作用--力 力的合成和分解 练习与应用 第2题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 13,
+      "excerptEndLine": 15,
+      "excerpt": [
+        {
+          "line": 13,
+          "text": "2. 有两个力, 它们的合力为 0。 现把其中"
+        },
+        {
+          "line": 14,
+          "text": "一个向东的 6 N 的力改为向南(大小不变),它"
+        },
+        {
+          "line": 15,
+          "text": "们合力的大小、方向如何?"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-WL-145",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "stem": "两个力互成 30°角,大小分别是 90 N 和\n120 N。通过作图求出合力的大小和方向。如果\n这两个力的大小不变,两个力之间的夹角变为\n150°,通过作图求出合力的大小和方向。",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 17
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 17,
+        "endLine": 17,
+        "occurrences": 2,
+        "nearestHint": 17,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p80",
+        "block": "练习与应用",
+        "qNo": 3,
+        "sourceRef": "必修第一册 第三章 相互作用--力 力的合成和分解 练习与应用 第3题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 16,
+      "excerptEndLine": 19,
+      "excerpt": [
+        {
+          "line": 16,
+          "text": "3. 两个力互成 30°角,大小分别是 90 N 和"
+        },
+        {
+          "line": 17,
+          "text": "120 N。通过作图求出合力的大小和方向。如果"
+        },
+        {
+          "line": 18,
+          "text": "这两个力的大小不变,两个力之间的夹角变为"
+        },
+        {
+          "line": 19,
+          "text": "150°,通过作图求出合力的大小和方向。"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-WL-146",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "stem": "一个竖直向下的 180 N 的力分解为两\n个分力, 一个分力在水平方向上并等于 240 N\n(图 3.4-9),求另一个分力的大小和方向。\n240 N\n180 N\n图 3.4-9",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 21
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 21,
+        "endLine": 21,
+        "occurrences": 1,
+        "nearestHint": 21,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p80",
+        "block": "练习与应用",
+        "qNo": 4,
+        "sourceRef": "必修第一册 第三章 相互作用--力 力的合成和分解 练习与应用 第4题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 20,
+      "excerptEndLine": 25,
+      "excerpt": [
+        {
+          "line": 20,
+          "text": "4. 一个竖直向下的 180 N 的力分解为两"
+        },
+        {
+          "line": 21,
+          "text": "个分力, 一个分力在水平方向上并等于 240 N"
+        },
+        {
+          "line": 22,
+          "text": "(图 3.4-9),求另一个分力的大小和方向。"
+        },
+        {
+          "line": 23,
+          "text": "240 N"
+        },
+        {
+          "line": 24,
+          "text": "180 N"
+        },
+        {
+          "line": 25,
+          "text": "图 3.4-9"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-WL-147",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "stem": "两个力$F_{1}$和$F_{2}$之间的夹角为$\\theta$,其合力\n为$F$。请判断以下说法是否正确,并简述理由。\n(1)合力$F$总比力$F_{1}$和$F_{2}$中的任何一个都大。\n(2)若力$F_{1}$和$F_{2}$大小不变$,\\theta$角越小,则合\n力$F$就越大。\n$$C$$\n图 3.4-8 人的位移\n(3) 若夹角$\\theta$不变, 力$F_{1}$大小不变$,F_{2}$增\n大,则合力$F$一定增大。",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 27
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 27,
+        "endLine": 27,
+        "occurrences": 1,
+        "nearestHint": 27,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p80",
+        "block": "练习与应用",
+        "qNo": 5,
+        "sourceRef": "必修第一册 第三章 相互作用--力 力的合成和分解 练习与应用 第5题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 26,
+      "excerptEndLine": 33,
+      "excerpt": [
+        {
+          "line": 26,
+          "text": "5. 两个力$F_{1}$和$F_{2}$之间的夹角为$\\theta$,其合力"
+        },
+        {
+          "line": 27,
+          "text": "为$F$。请判断以下说法是否正确,并简述理由。"
+        },
+        {
+          "line": 28,
+          "text": "(1)合力$F$总比力$F_{1}$和$F_{2}$中的任何一个都大。"
+        },
+        {
+          "line": 29,
+          "text": "(2)若力$F_{1}$和$F_{2}$大小不变$,\\theta$角越小,则合"
+        },
+        {
+          "line": 30,
+          "text": "力$F$就越大。"
+        },
+        {
+          "line": 31,
+          "text": "$$C$$"
+        },
+        {
+          "line": 32,
+          "text": "图 3.4-8 人的位移"
+        },
+        {
+          "line": 33,
+          "text": "(3) 若夹角$\\theta$不变, 力$F_{1}$大小不变$,F_{2}$增"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-WL-148",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "stem": "如图 3.4-10,倾角为 15°的斜面上放着\n一个木箱,用 100 N 的拉力$F$斜向上拉着木箱,\n$F$与水平方向成 45°角。分别以平行于斜面和垂\n直于斜面的方向为$x$轴和$y$轴建立直角坐标系,\n把$F$分解为沿着两个坐标轴的分力。试在图中\n作出分力$F_{x}$和$F_{y}$,并计算它们的大小。\n$$F$$\n°\n图 3.4-10",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 39
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 39,
+        "endLine": 39,
+        "occurrences": 1,
+        "nearestHint": 39,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p80",
+        "block": "练习与应用",
+        "qNo": 6,
+        "sourceRef": "必修第一册 第三章 相互作用--力 力的合成和分解 练习与应用 第6题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 35,
+      "excerptEndLine": 42,
+      "excerpt": [
+        {
+          "line": 35,
+          "text": "6. 如图 3.4-10,倾角为 15°的斜面上放着"
+        },
+        {
+          "line": 36,
+          "text": "一个木箱,用 100 N 的拉力$F$斜向上拉着木箱,"
+        },
+        {
+          "line": 37,
+          "text": "$F$与水平方向成 45°角。分别以平行于斜面和垂"
+        },
+        {
+          "line": 38,
+          "text": "直于斜面的方向为$x$轴和$y$轴建立直角坐标系,"
+        },
+        {
+          "line": 39,
+          "text": "把$F$分解为沿着两个坐标轴的分力。试在图中"
+        },
+        {
+          "line": 40,
+          "text": "作出分力$F_{x}$和$F_{y}$,并计算它们的大小。"
+        },
+        {
+          "line": 41,
+          "text": "$$F$$"
+        },
+        {
+          "line": 42,
+          "text": "°"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-WL-149",
+      "subject": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "stem": "如图 3.4-11, 把一个物体放在倾角为$\\theta$\n的斜面上, 物体受重力$G$( 物体还受到其他力\n的作用, 图中没有画出 )。 现在需要沿平行于\n斜面方向和垂直于斜面方向对物体的运动分别\n进行研究,把重力$G$沿平行于斜面和垂直于斜\n面方向分解,求两个分力的大小。\n$$O$$\n$$G$$\n图 3.4-11",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/物理/物理-必修第一册/04-第三章 相互作用--力/05-力的合成和分解/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第三章 相互作用--力",
+        "section": "力的合成和分解",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 47
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 47,
+        "endLine": 47,
+        "occurrences": 1,
+        "nearestHint": 47,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p80",
+        "block": "练习与应用",
+        "qNo": 7,
+        "sourceRef": "必修第一册 第三章 相互作用--力 力的合成和分解 练习与应用 第7题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 44,
+      "excerptEndLine": 51,
+      "excerpt": [
+        {
+          "line": 44,
+          "text": "7. 如图 3.4-11, 把一个物体放在倾角为$\\theta$"
+        },
+        {
+          "line": 45,
+          "text": "的斜面上, 物体受重力$G$( 物体还受到其他力"
+        },
+        {
+          "line": 46,
+          "text": "的作用, 图中没有画出 )。 现在需要沿平行于"
+        },
+        {
+          "line": 47,
+          "text": "斜面方向和垂直于斜面方向对物体的运动分别"
+        },
+        {
+          "line": 48,
+          "text": "进行研究,把重力$G$沿平行于斜面和垂直于斜"
+        },
+        {
+          "line": 49,
+          "text": "面方向分解,求两个分力的大小。"
+        },
+        {
+          "line": 50,
+          "text": "$$O$$"
+        },
+        {
+          "line": 51,
+          "text": "$$G$$"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-167",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "在 里或 下能够导电的化合物叫做电解质。电解质溶液之所以能够导电,是由\n于电解质在溶液中发生了 ,产生了。",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 10
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 10,
+        "endLine": 10,
+        "occurrences": 1,
+        "nearestHint": 10,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p25",
+        "block": "练习与应用",
+        "qNo": 1,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第二节 离子反应 练习与应用 第1题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 10,
+      "excerptEndLine": 11,
+      "excerpt": [
+        {
+          "line": 10,
+          "text": "1. 在 里或 下能够导电的化合物叫做电解质。电解质溶液之所以能够导电,是由"
+        },
+        {
+          "line": 11,
+          "text": "于电解质在溶液中发生了 ,产生了。"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-168",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "下列叙述中,正确的是( )。\nA. KNO$_{3}$固体不导电,所以 KNO$_{3}$不是电解质\nB. 铜丝、石墨均能导电,所以它们都是电解质\nC. 熔融的 MgCl$_{2}$能导电,所以 MgCl$_{2}$是电解质\nD. NaCl 溶于水,在通电条件下才能发生电离",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 16
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 16,
+        "endLine": 16,
+        "occurrences": 1,
+        "nearestHint": 16,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p25",
+        "block": "练习与应用",
+        "qNo": 2,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第二节 离子反应 练习与应用 第2题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 12,
+      "excerptEndLine": 16,
+      "excerpt": [
+        {
+          "line": 12,
+          "text": "2. 下列叙述中,正确的是( )。"
+        },
+        {
+          "line": 13,
+          "text": "A. KNO$_{3}$固体不导电,所以 KNO$_{3}$不是电解质"
+        },
+        {
+          "line": 14,
+          "text": "B. 铜丝、石墨均能导电,所以它们都是电解质"
+        },
+        {
+          "line": 15,
+          "text": "C. 熔融的 MgCl$_{2}$能导电,所以 MgCl$_{2}$是电解质"
+        },
+        {
+          "line": 16,
+          "text": "D. NaCl 溶于水,在通电条件下才能发生电离"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-171",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "写出下列物质的电离方程式。\n(1)HNO$_{3}$(2)KOH (3)Fe$_{2}$(SO$_{4}$)$_{3}$(4)NH$_{4}$NO$_{3}$",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 27
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 27,
+        "endLine": 27,
+        "occurrences": 1,
+        "nearestHint": 27,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p25",
+        "block": "练习与应用",
+        "qNo": 5,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第二节 离子反应 练习与应用 第5题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 27,
+      "excerptEndLine": 28,
+      "excerpt": [
+        {
+          "line": 27,
+          "text": "5. 写出下列物质的电离方程式。"
+        },
+        {
+          "line": 28,
+          "text": "(1)HNO$_{3}$(2)KOH (3)Fe$_{2}$(SO$_{4}$)$_{3}$(4)NH$_{4}$NO$_{3}$"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-181",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "下列离子方程式中,正确的是( )。\nA. 将稀硫酸滴在铁片上:2Fe + 6H$^{+}$= 2Fe$^{3}$$^{+}$+ 3H$_{2}$↑\nB. 将碳酸氢钠溶液与稀盐酸混合:HCO$^{-}$$_{3}$+ H$^{+}$= H$_{2}$O + CO$_{2}$↑\n复复习习与与提提高高 3311",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/04-第三节 氧化还原反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第三节 氧化还原反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 85
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 85,
+        "endLine": 85,
+        "occurrences": 1,
+        "nearestHint": 85,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p36",
+        "block": "复习与提高",
+        "qNo": 7,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第三节 氧化还原反应 复习与提高 第7题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 83,
+      "excerptEndLine": 87,
+      "excerpt": [
+        {
+          "line": 83,
+          "text": "7. 下列离子方程式中,正确的是( )。"
+        },
+        {
+          "line": 84,
+          "text": "A. 将稀硫酸滴在铁片上:2Fe + 6H$^{+}$= 2Fe$^{3}$$^{+}$+ 3H$_{2}$↑"
+        },
+        {
+          "line": 85,
+          "text": "B. 将碳酸氢钠溶液与稀盐酸混合:HCO$^{-}$$_{3}$+ H$^{+}$= H$_{2}$O + CO$_{2}$↑"
+        },
+        {
+          "line": 86,
+          "text": "复复习习与与提提高高 3311"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-169",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "下列离子方程式中,正确的是( )。\nA. 将稀硫酸滴在铜片上:Cu + 2H$^{+}$= Cu$^{2}$$^{+}$+ H$_{2}$↑\nB. 将氧化镁与稀盐酸混合:MgO + 2H$^{+}$= Mg$^{2}$$^{+}$+ H$_{2}$O\nC. 将铜片插入硝酸银溶液中:Cu + Ag$^{+}$= Cu$^{2}$$^{+}$+ Ag\nD. 将稀盐酸滴在石灰石上:CaCO$_{3}$+ 2H$^{+}$= Ca$^{2}$$^{+}$+ H$_{2}$CO$_{3}$",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 20
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 20,
+        "endLine": 20,
+        "occurrences": 1,
+        "nearestHint": 20,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p25",
+        "block": "练习与应用",
+        "qNo": 3,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第二节 离子反应 练习与应用 第3题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 17,
+      "excerptEndLine": 21,
+      "excerpt": [
+        {
+          "line": 17,
+          "text": "3. 下列离子方程式中,正确的是( )。"
+        },
+        {
+          "line": 18,
+          "text": "A. 将稀硫酸滴在铜片上:Cu + 2H$^{+}$= Cu$^{2}$$^{+}$+ H$_{2}$↑"
+        },
+        {
+          "line": 19,
+          "text": "B. 将氧化镁与稀盐酸混合:MgO + 2H$^{+}$= Mg$^{2}$$^{+}$+ H$_{2}$O"
+        },
+        {
+          "line": 20,
+          "text": "C. 将铜片插入硝酸银溶液中:Cu + Ag$^{+}$= Cu$^{2}$$^{+}$+ Ag"
+        },
+        {
+          "line": 21,
+          "text": "D. 将稀盐酸滴在石灰石上:CaCO$_{3}$+ 2H$^{+}$= Ca$^{2}$$^{+}$+ H$_{2}$CO$_{3}$"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-170",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "下列各组中的离子,能在溶液中大量共存的是( )。\nA. K$^{+}$、H$^{+}$、SO$^{2}$$_{4}$$^{-}$、OH$^{-}$\nB. Na$^{+}$、Ca$^{2}$$^{+}$、CO$^{2}$$_{3}$$^{-}$、NO$^{-}$$_{3}$\nC. Na$^{+}$、H$^{+}$、Cl$^{-}$、CO$^{2}$$_{3}$$^{-}$\nD. Na$^{+}$、K$^{+}$、Cl$^{-}$、SO$^{2}$$_{4}$$^{-}$",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 22
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 22,
+        "endLine": 22,
+        "occurrences": 1,
+        "nearestHint": 22,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p25",
+        "block": "练习与应用",
+        "qNo": 4,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第二节 离子反应 练习与应用 第4题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 22,
+      "excerptEndLine": 26,
+      "excerpt": [
+        {
+          "line": 22,
+          "text": "4. 下列各组中的离子,能在溶液中大量共存的是( )。"
+        },
+        {
+          "line": 23,
+          "text": "A. K$^{+}$、H$^{+}$、SO$^{2}$$_{4}$$^{-}$、OH$^{-}$"
+        },
+        {
+          "line": 24,
+          "text": "B. Na$^{+}$、Ca$^{2}$$^{+}$、CO$^{2}$$_{3}$$^{-}$、NO$^{-}$$_{3}$"
+        },
+        {
+          "line": 25,
+          "text": "C. Na$^{+}$、H$^{+}$、Cl$^{-}$、CO$^{2}$$_{3}$$^{-}$"
+        },
+        {
+          "line": 26,
+          "text": "D. Na$^{+}$、K$^{+}$、Cl$^{-}$、SO$^{2}$$_{4}$$^{-}$"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-172",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "对于下面 4 组物质,能发生反应的,写出有关反应的化学方程式;属于离子反应的,写出离子方程\n式;不能发生反应的,说明原因。\n(1)硫酸钠溶液与氯化钡溶液\n(2)铝片与硫酸铜溶液\n(3)稀盐酸与碳酸钠溶液\n(4)硝酸钠溶液与氯化钾溶液",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 29
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 29,
+        "endLine": 29,
+        "occurrences": 1,
+        "nearestHint": 29,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p25",
+        "block": "练习与应用",
+        "qNo": 6,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第二节 离子反应 练习与应用 第6题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 29,
+      "excerptEndLine": 34,
+      "excerpt": [
+        {
+          "line": 29,
+          "text": "6. 对于下面 4 组物质,能发生反应的,写出有关反应的化学方程式;属于离子反应的,写出离子方程"
+        },
+        {
+          "line": 30,
+          "text": "式;不能发生反应的,说明原因。"
+        },
+        {
+          "line": 31,
+          "text": "(1)硫酸钠溶液与氯化钡溶液"
+        },
+        {
+          "line": 32,
+          "text": "(2)铝片与硫酸铜溶液"
+        },
+        {
+          "line": 33,
+          "text": "(3)稀盐酸与碳酸钠溶液"
+        },
+        {
+          "line": 34,
+          "text": "(4)硝酸钠溶液与氯化钾溶液"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-173",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "写出与下列离子方程式相对应的一个化学方程式。\n(1)Cu$^{2}$$^{+}$+ 2OH$^{-}$= Cu(OH)$_{2}$↓\n(2)H$^{+}$+ OH$^{-}$= H$_{2}$O\n(3)2H$^{+}$+ CO$^{2}$$_{3}$$^{-}$= H$_{2}$O + CO$_{2}$↑\n(4)Cu$^{2}$$^{+}$+ Fe = Fe$^{2}$$^{+}$+ Cu",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 35
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 35,
+        "endLine": 35,
+        "occurrences": 1,
+        "nearestHint": 35,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p25",
+        "block": "练习与应用",
+        "qNo": 7,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第二节 离子反应 练习与应用 第7题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 35,
+      "excerptEndLine": 39,
+      "excerpt": [
+        {
+          "line": 35,
+          "text": "7. 写出与下列离子方程式相对应的一个化学方程式。"
+        },
+        {
+          "line": 36,
+          "text": "(1)Cu$^{2}$$^{+}$+ 2OH$^{-}$= Cu(OH)$_{2}$↓"
+        },
+        {
+          "line": 37,
+          "text": "(2)H$^{+}$+ OH$^{-}$= H$_{2}$O"
+        },
+        {
+          "line": 38,
+          "text": "(3)2H$^{+}$+ CO$^{2}$$_{3}$$^{-}$= H$_{2}$O + CO$_{2}$↑"
+        },
+        {
+          "line": 39,
+          "text": "(4)Cu$^{2}$$^{+}$+ Fe = Fe$^{2}$$^{+}$+ Cu"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-HX-174",
+      "subject": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "stem": "从稀盐酸、Ba(OH)$_{2}$溶液、Zn 和 CuSO$_{4}$溶液中选出适当的物质,写出实现下列要求的反应的离子方程式。\n(1)实验室制取 H$_{2}$的反应。\n(2)金属与盐的置换反应。\n(3)酸与碱的中和反应。\n(4)生成沉淀的复分解反应。\n20 第一章 物质及其变化",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/化学/化学-必修第一册/02-第一章 物质及其变化/03-第二节 离子反应/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第一章 物质及其变化",
+        "section": "第二节 离子反应",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 40
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 40,
+        "endLine": 40,
+        "occurrences": 1,
+        "nearestHint": 40,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修第一册",
+        "page": "PDF p25",
+        "block": "练习与应用",
+        "qNo": 8,
+        "sourceRef": "必修第一册 第一章 物质及其变化 第二节 离子反应 练习与应用 第8题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 40,
+      "excerptEndLine": 46,
+      "excerpt": [
+        {
+          "line": 40,
+          "text": "8. 从稀盐酸、Ba(OH)$_{2}$溶液、Zn 和 CuSO$_{4}$溶液中选出适当的物质,写出实现下列要求的反应的离子方程式。"
+        },
+        {
+          "line": 41,
+          "text": "(1)实验室制取 H$_{2}$的反应。"
+        },
+        {
+          "line": 42,
+          "text": "(2)金属与盐的置换反应。"
+        },
+        {
+          "line": 43,
+          "text": "(3)酸与碱的中和反应。"
+        },
+        {
+          "line": 44,
+          "text": "(4)生成沉淀的复分解反应。"
+        },
+        {
+          "line": 45,
+          "text": "20 第一章 物质及其变化"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-SW-238",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "stem": "基于对原核生物和真核生物的理解,判\n断下列表述是否正确。\n(1)真菌和细菌是原核生物。                     ( )\n(2)原核生物中既有自养生物,又有异养生\n物。                                                                        ( )\n(3)原核生物是单细胞生物,真核生物既有\n单细胞生物也有多细胞生物。                              ( )",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 10
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 10,
+        "endLine": 10,
+        "occurrences": 1,
+        "nearestHint": 10,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修1-分子与细胞",
+        "page": "PDF p21",
+        "block": "练习与应用",
+        "qNo": 1,
+        "sourceRef": "必修1-分子与细胞 第1章 走近细胞 第2节 细胞的多样性和统一性 练习与应用 第1题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 10,
+      "excerptEndLine": 16,
+      "excerpt": [
+        {
+          "line": 10,
+          "text": "1.基于对原核生物和真核生物的理解,判"
+        },
+        {
+          "line": 11,
+          "text": "断下列表述是否正确。"
+        },
+        {
+          "line": 12,
+          "text": "(1)真菌和细菌是原核生物。                     ( )"
+        },
+        {
+          "line": 13,
+          "text": "(2)原核生物中既有自养生物,又有异养生"
+        },
+        {
+          "line": 14,
+          "text": "物。                                                                        ( )"
+        },
+        {
+          "line": 15,
+          "text": "(3)原核生物是单细胞生物,真核生物既有"
+        },
+        {
+          "line": 16,
+          "text": "单细胞生物也有多细胞生物。                              ( )"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-SW-239",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "stem": "草履虫、衣藻、变形虫和细菌都是单细\n胞生物。尽管它们的大小和形状各不相同,但它\n们都有相似的结构,即都具有                             ( )\nA.细胞膜、细胞质、细胞核、液泡\nB.细胞壁、细胞膜、细胞质、细胞核\nC.细胞膜、细胞质、细胞核、染色体\nD.细胞膜、细胞质、储存遗传物质的场所",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 18
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 18,
+        "endLine": 18,
+        "occurrences": 1,
+        "nearestHint": 18,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修1-分子与细胞",
+        "page": "PDF p21",
+        "block": "练习与应用",
+        "qNo": 2,
+        "sourceRef": "必修1-分子与细胞 第1章 走近细胞 第2节 细胞的多样性和统一性 练习与应用 第2题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 17,
+      "excerptEndLine": 23,
+      "excerpt": [
+        {
+          "line": 17,
+          "text": "2.草履虫、衣藻、变形虫和细菌都是单细"
+        },
+        {
+          "line": 18,
+          "text": "胞生物。尽管它们的大小和形状各不相同,但它"
+        },
+        {
+          "line": 19,
+          "text": "们都有相似的结构,即都具有                             ( )"
+        },
+        {
+          "line": 20,
+          "text": "A.细胞膜、细胞质、细胞核、液泡"
+        },
+        {
+          "line": 21,
+          "text": "B.细胞壁、细胞膜、细胞质、细胞核"
+        },
+        {
+          "line": 22,
+          "text": "C.细胞膜、细胞质、细胞核、染色体"
+        },
+        {
+          "line": 23,
+          "text": "D.细胞膜、细胞质、储存遗传物质的场所"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-SW-240",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "stem": "根瘤菌(属于细菌)与豆科植物共生形成\n根瘤。在对根瘤菌进行分离时,如何根据细胞的\n形态结构特点,来区分根瘤菌细胞与植物细胞?",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 26
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 26,
+        "endLine": 26,
+        "occurrences": 1,
+        "nearestHint": 26,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修1-分子与细胞",
+        "page": "PDF p21",
+        "block": "练习与应用",
+        "qNo": 3,
+        "sourceRef": "必修1-分子与细胞 第1章 走近细胞 第2节 细胞的多样性和统一性 练习与应用 第3题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 24,
+      "excerptEndLine": 26,
+      "excerpt": [
+        {
+          "line": 24,
+          "text": "3.根瘤菌(属于细菌)与豆科植物共生形成"
+        },
+        {
+          "line": 25,
+          "text": "根瘤。在对根瘤菌进行分离时,如何根据细胞的"
+        },
+        {
+          "line": 26,
+          "text": "形态结构特点,来区分根瘤菌细胞与植物细胞?"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-SW-241",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "stem": "细胞虽然形态多种多样,但是基本结构具\n有高度的统一性。细胞为什么会有统一性?细胞\n的多样性又是怎样产生的?",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 29
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 29,
+        "endLine": 29,
+        "occurrences": 1,
+        "nearestHint": 29,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修1-分子与细胞",
+        "page": "PDF p21",
+        "block": "练习与应用",
+        "qNo": 1,
+        "sourceRef": "必修1-分子与细胞 第1章 走近细胞 第2节 细胞的多样性和统一性 练习与应用 第1题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 27,
+      "excerptEndLine": 29,
+      "excerpt": [
+        {
+          "line": 27,
+          "text": "1.细胞虽然形态多种多样,但是基本结构具"
+        },
+        {
+          "line": 28,
+          "text": "有高度的统一性。细胞为什么会有统一性?细胞"
+        },
+        {
+          "line": 29,
+          "text": "的多样性又是怎样产生的?"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    },
+    {
+      "id": "TEXTBOOK-SW-242",
+      "subject": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "stem": "支原体肺炎是一种常见的传染病,其病\n原体是一种称为肺炎支原体的单细胞生物(见下\n图),请据图分析回答。\n(1)支原体与动物细胞的结构有什么区别?\n(2)支原体与细菌的细胞结构有什么区别?\n(3)支原体是真核生物还是原核生物?\n我国科学家合成的酿\n酒酵母染色体模型",
+      "sourcePath": "学业工作台/料/知识资产/教材Markdown拆分-v1/01-按教材/生物/生物学-必修1-分子与细胞/01-第1章 走近细胞/03-第2节 细胞的多样性和统一性/02-例题与习题.md",
+      "sourcePathExists": true,
+      "official": {
+        "edition": null,
+        "volume": null,
+        "chapter": "第1章 走近细胞",
+        "section": "第2节 细胞的多样性和统一性",
+        "block": null,
+        "qNo": null,
+        "page": null,
+        "sourceRef": null,
+        "sourceLineHint": 31
+      },
+      "locatorMissing": [
+        "sourceRef",
+        "page",
+        "qNo",
+        "block",
+        "edition",
+        "volume"
+      ],
+      "matched": {
+        "method": "sourceMatchText",
+        "startLine": 31,
+        "endLine": 31,
+        "occurrences": 1,
+        "nearestHint": 31,
+        "anchorDistance": 0,
+        "previouslyMatched": true
+      },
+      "derivedLocator": {
+        "volume": "必修1-分子与细胞",
+        "page": "PDF p21",
+        "block": "练习与应用",
+        "qNo": 2,
+        "sourceRef": "必修1-分子与细胞 第1章 走近细胞 第2节 细胞的多样性和统一性 练习与应用 第2题",
+        "basis": "由源文件页眉/目录/页码标记/题号行就近解析的候选定位，未经课本封面或题号人工核对"
+      },
+      "excerptStartLine": 30,
+      "excerptEndLine": 37,
+      "excerpt": [
+        {
+          "line": 30,
+          "text": "2.支原体肺炎是一种常见的传染病,其病"
+        },
+        {
+          "line": 31,
+          "text": "原体是一种称为肺炎支原体的单细胞生物(见下"
+        },
+        {
+          "line": 32,
+          "text": "图),请据图分析回答。"
+        },
+        {
+          "line": 33,
+          "text": "(1)支原体与动物细胞的结构有什么区别?"
+        },
+        {
+          "line": 34,
+          "text": "(2)支原体与细菌的细胞结构有什么区别?"
+        },
+        {
+          "line": 35,
+          "text": "(3)支原体是真核生物还是原核生物?"
+        },
+        {
+          "line": 36,
+          "text": "我国科学家合成的酿"
+        },
+        {
+          "line": 37,
+          "text": "酒酵母染色体模型"
+        }
+      ],
+      "stillToFillByOwner": [
+        "answer",
+        "solution"
+      ],
+      "requiredRepair": {
+        "targetFields": [
+          "hasAnswer=true",
+          "answer",
+          "answerSource",
+          "hasSolution=true",
+          "solution",
+          "reviewedAt",
+          "reviewedBy"
+        ],
+        "missing": [
+          "answer",
+          "solution"
+        ],
+        "locatorMissing": [
+          "sourceRef",
+          "page",
+          "qNo",
+          "block",
+          "edition",
+          "volume"
+        ],
+        "note": "须依据课本/教师或可复核推导填入；不得编造。若定位元数据或 OCR 题干有缺/疑，先对照课本原题补全题干与定位，再写答案/解析；answerSource/reviewedBy 用真实来源与复核者标识，同步 question-map 前由 P-401 复核。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "schema": "shouzhong/p200-p210-six-subject-release-board/v1",
+  "generatedAt": "2026-12-30T19:55:00+08:00",
+  "title": "P-210 六科首学放行板（只读汇总；六科均 NOT_READY）",
+  "status": "readonly-summary",
+  "boundary": [
+    "只读汇总：不写 P-211—P-216 状态/回执、不写 content/question-map、不写 P-209 文件、不部署。",
+    "各列来自现有实跑/只读产物；任何单项 PASS 均不等于六科已可真实首学。",
+    "放行判据：学习节运行卡落卡并验收 + 今日链正式采用 + 有 active 客观题可产生真实答错证据 + 题卡映射复核；当前六科全部 NOT_READY。"
+  ],
+  "sources": {
+    "liveAcceptance": {
+      "path": "回执/P-200/p210-acceptance-gate/live-acceptance.json",
+      "schema": "p200/p210-six-subject-acceptance/v1",
+      "verdict": "PENDING",
+      "summary": {
+        "accepted": 0,
+        "pending": 6,
+        "conflicts": 0,
+        "total": 6
+      }
+    },
+    "evidenceInventory": {
+      "path": "回执/P-200/subagents/P206回填源级方案-20261230/p210-evidence-unlock-inventory/p210-evidence-unlock-inventory.json",
+      "summary": {
+        "sections": 6,
+        "totalQuestions": 59,
+        "active": 29,
+        "needsRepair": 30,
+        "quarantined": 0,
+        "activeObjective": 0,
+        "activeNonObjective": 29,
+        "closedCells": 0,
+        "allCellsClosed": false
+      }
+    },
+    "repairAssist": {
+      "path": "回执/P-200/repair-assist/20261230-P210-needs-repair30-原文定位包.json",
+      "summary": {
+        "total": 30,
+        "previouslyLocated": 28,
+        "newlyLocatedByNormalizedSearch": 2,
+        "matched": 30,
+        "unmatched": 0,
+        "entriesWithMissingLocator": 23,
+        "derivedFieldCounts": {
+          "edition": 2,
+          "volume": 23,
+          "page": 23,
+          "block": 23,
+          "qNo": 23,
+          "sourceRef": 23
+        },
+        "bySection": {
+          "P-212 SX-4-4 数学": 9,
+          "P-214 WL-3-4 物理": 7,
+          "P-215 HX-1-2 化学": 9,
+          "P-216 SW-1-2 生物": 5
+        }
+      }
+    },
+    "questionCardProposal": {
+      "path": "回执/P-200/question-card-proposal/20261230-P210题卡映射表-契约提案.json",
+      "summary": {
+        "sections": 6,
+        "records": 6,
+        "examIds": 12,
+        "primaryFilled": 6,
+        "reviewed": 0,
+        "directHitNow": 0
+      }
+    },
+    "fiveSubjectAdoption": {
+      "path": "回执/P-200/20261230-P208-P201五科今日链补丁-采用状态快照.json",
+      "verdict": "PENDING"
+    },
+    "todayChainRehearsal": {
+      "path": "回执/P-200/p210-acceptance-gate/rehearse-p210-six-subject-today-chain.json",
+      "verdict": "PASS"
+    }
+  },
+  "global": {
+    "subjects": 6,
+    "landingAccepted": 0,
+    "releaseReady": 0,
+    "needsRepairTotal": 30,
+    "activeObjectiveTotal": 0,
+    "activeNonObjectiveTotal": 29,
+    "repairAssistLocatedTotal": 30,
+    "repairAssistCountTotal": 30,
+    "repairAssistMissingLocatorTotal": 23,
+    "questionCardProposedRecords": 6,
+    "questionCardExamIds": 12,
+    "todayChainRehearsal": "PASS",
+    "fiveSubjectAdoption": "PENDING"
+  },
+  "rows": [
+    {
+      "projectId": "P-211",
+      "sectionId": "YW-1-1",
+      "subjectName": "语文",
+      "sectionTitle": "沁园春·长沙",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "questionMap": {
+        "total": 0,
+        "active": 0,
+        "needsRepair": 0,
+        "quarantined": 0
+      },
+      "activeObjective": 0,
+      "activeNonObjective": 0,
+      "needsRepairAssist": {
+        "count": 0,
+        "located": 0,
+        "missingLocatorEntries": 0,
+        "allLocated": true
+      },
+      "questionCardProposal": {
+        "records": 1,
+        "examIds": 1,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false
+      },
+      "todayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "releaseVerdict": "NOT_READY",
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-211 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-211 并交落卡回执",
+        "无 needs-repair；需 P-402/P-401 为准入样例题补 active 客观题或确认无客观题放行口径",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-213",
+      "sectionId": "YY-0-2",
+      "subjectName": "英语",
+      "sectionTitle": "Reading and Thinking",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "questionMap": {
+        "total": 0,
+        "active": 0,
+        "needsRepair": 0,
+        "quarantined": 0
+      },
+      "activeObjective": 0,
+      "activeNonObjective": 0,
+      "needsRepairAssist": {
+        "count": 0,
+        "located": 0,
+        "missingLocatorEntries": 0,
+        "allLocated": true
+      },
+      "questionCardProposal": {
+        "records": 1,
+        "examIds": 2,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false
+      },
+      "todayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "releaseVerdict": "NOT_READY",
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-213 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-213 并交落卡回执",
+        "无 needs-repair；需 P-402/P-401 为准入样例题补 active 客观题或确认无客观题放行口径",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "subjectName": "数学",
+      "sectionTitle": "4.4 对数函数",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "questionMap": {
+        "total": 38,
+        "active": 29,
+        "needsRepair": 9,
+        "quarantined": 0
+      },
+      "activeObjective": 0,
+      "activeNonObjective": 29,
+      "needsRepairAssist": {
+        "count": 9,
+        "located": 9,
+        "missingLocatorEntries": 2,
+        "allLocated": true
+      },
+      "questionCardProposal": {
+        "records": 1,
+        "examIds": 3,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false
+      },
+      "todayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "releaseVerdict": "NOT_READY",
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "needs-repair 9 条待 P-402/P-401 补答案/解析",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-212 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-212 并交落卡回执",
+        "P-402/P-401 用 repair-assist 原文定位包修 9 条（本包已定位 9/9）",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "subjectName": "物理",
+      "sectionTitle": "4 力的合成和分解",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "questionMap": {
+        "total": 7,
+        "active": 0,
+        "needsRepair": 7,
+        "quarantined": 0
+      },
+      "activeObjective": 0,
+      "activeNonObjective": 0,
+      "needsRepairAssist": {
+        "count": 7,
+        "located": 7,
+        "missingLocatorEntries": 7,
+        "allLocated": true
+      },
+      "questionCardProposal": {
+        "records": 1,
+        "examIds": 2,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false
+      },
+      "todayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "releaseVerdict": "NOT_READY",
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "needs-repair 7 条待 P-402/P-401 补答案/解析",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-214 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-214 并交落卡回执",
+        "P-402/P-401 用 repair-assist 原文定位包修 7 条（本包已定位 7/7）",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "subjectName": "化学",
+      "sectionTitle": "第二节 离子反应",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "questionMap": {
+        "total": 9,
+        "active": 0,
+        "needsRepair": 9,
+        "quarantined": 0
+      },
+      "activeObjective": 0,
+      "activeNonObjective": 0,
+      "needsRepairAssist": {
+        "count": 9,
+        "located": 9,
+        "missingLocatorEntries": 9,
+        "allLocated": true
+      },
+      "questionCardProposal": {
+        "records": 1,
+        "examIds": 2,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false
+      },
+      "todayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "releaseVerdict": "NOT_READY",
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "needs-repair 9 条待 P-402/P-401 补答案/解析",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-215 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-215 并交落卡回执",
+        "P-402/P-401 用 repair-assist 原文定位包修 9 条（本包已定位 9/9）",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "subjectName": "生物",
+      "sectionTitle": "第2节 细胞的多样性和统一性",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "questionMap": {
+        "total": 5,
+        "active": 0,
+        "needsRepair": 5,
+        "quarantined": 0
+      },
+      "activeObjective": 0,
+      "activeNonObjective": 0,
+      "needsRepairAssist": {
+        "count": 5,
+        "located": 5,
+        "missingLocatorEntries": 5,
+        "allLocated": true
+      },
+      "questionCardProposal": {
+        "records": 1,
+        "examIds": 2,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "examChain": {
+        "status": "外部待闭（未通）",
+        "confirmed": false
+      },
+      "todayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "releaseVerdict": "NOT_READY",
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "needs-repair 5 条待 P-402/P-401 补答案/解析",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-216 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-216 并交落卡回执",
+        "P-402/P-401 用 repair-assist 原文定位包修 5 条（本包已定位 5/5）",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    }
+  ]
+}

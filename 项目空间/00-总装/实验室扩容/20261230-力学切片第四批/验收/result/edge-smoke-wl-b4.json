@@ -1,0 +1,56 @@
+{
+  "page": "物理演示.html",
+  "checks": {
+    "kernelLoaded": true,
+    "tabExists": true,
+    "panelsMountedBeforeClick": 3,
+    "tabActive": true,
+    "panelVisible": true,
+    "otherPanelsHidden": true,
+    "panelsMounted": 3,
+    "savedKeys": [
+      "wb-lab-slice-wl-centripetal-v1",
+      "wb-lab-slice-wl-mechanical-energy-v1",
+      "wb-lab-slice-wl-projectile-v1"
+    ]
+  },
+  "steps": {
+    "proj": {
+      "verdict": "same-time",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "circ": {
+      "verdict": "omega-squared",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "energy": {
+      "verdict": "energy-ok",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    }
+  },
+  "afterReload": {
+    "projObs": 2,
+    "projClosure": "same-time",
+    "projH": 0.8,
+    "circObs": 2,
+    "circClosure": "omega-squared",
+    "circM": 0.1,
+    "energyObs": 2,
+    "energyClosure": "energy-ok",
+    "energyM": 0.2,
+    "projRows": 2,
+    "circRows": 2,
+    "energyRows": 2
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

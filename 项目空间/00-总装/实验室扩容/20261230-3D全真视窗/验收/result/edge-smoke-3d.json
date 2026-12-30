@@ -2,7 +2,7 @@
   "page": "3d/全真3D实验台.html",
   "checks": {
     "coreLoaded": true,
-    "deviceButtons": 6,
+    "deviceButtons": 9,
     "activeDevice": "incline",
     "canvasSize": "1026x671",
     "nonBlank": 1302,
@@ -56,6 +56,27 @@
       "nonBlank": 1302,
       "rows": 2,
       "note": "f = μN，N = mg（g = 9.8 m/"
+    },
+    "projectile": {
+      "device": "projectile",
+      "drawn": 40,
+      "nonBlank": 1302,
+      "rows": 3,
+      "note": "平抛：t = √(2h/g)、x = v₀t、v"
+    },
+    "centripetal": {
+      "device": "centripetal",
+      "drawn": 63,
+      "nonBlank": 1302,
+      "rows": 3,
+      "note": "向心力 F = mω²r、v = ωr（水平面匀"
+    },
+    "energy": {
+      "device": "energy",
+      "drawn": 39,
+      "nonBlank": 1302,
+      "rows": 3,
+      "note": "ΔEp = mgh、ΔEk = ½mv² = m"
     }
   },
   "errors": {

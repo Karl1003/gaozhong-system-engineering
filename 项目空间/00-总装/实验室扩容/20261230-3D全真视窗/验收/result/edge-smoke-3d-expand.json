@@ -1,0 +1,96 @@
+{
+  "page": "3d/全真3D实验台.html",
+  "checks": {
+    "coreLoaded": true,
+    "deviceButtons": 9
+  },
+  "devices": {
+    "projectile": {
+      "drawn": 40,
+      "nonBlank": 1340,
+      "readout": [
+        "运动时间 t = √(2h/g)0.400 s",
+        "水平射程 x = v₀t0.600 m",
+        "落地竖直分速度 vy = gt4.00 m/s"
+      ]
+    },
+    "centripetal": {
+      "drawn": 63,
+      "nonBlank": 1340,
+      "readout": [
+        "向心力 F = mω²r0.32 N",
+        "线速度 v = ωr0.80 m/s",
+        "向心加速度 a = ω²r3.2 m/s²"
+      ]
+    },
+    "energy": {
+      "drawn": 39,
+      "nonBlank": 1340,
+      "readout": [
+        "ΔEp = mgh0.588 J",
+        "ΔEk = mgh(1−f)0.588 J",
+        "下落速度 v2.42 m/s"
+      ]
+    },
+    "spring": {
+      "drawn": 85,
+      "nonBlank": 1340,
+      "readout": [
+        "弹簧弹力 F = kx1.200 N",
+        "形变量 x6.0 cm"
+      ]
+    }
+  },
+  "link": {
+    "before": {
+      "linked": true,
+      "device": "projectile",
+      "title": "WL-09 探究平抛运动的特点",
+      "slice": "wl-projectile",
+      "key": "wb-lab-slice-wl-projectile-v1",
+      "status": "empty",
+      "observations": 0,
+      "text": "WL-09 探究平抛运动的特点：未做"
+    },
+    "rowsBefore": 1,
+    "seeded": {
+      "linked": true,
+      "device": "projectile",
+      "title": "WL-09 探究平抛运动的特点",
+      "slice": "wl-projectile",
+      "key": "wb-lab-slice-wl-projectile-v1",
+      "status": "done",
+      "observations": 3,
+      "verdict": "same-time",
+      "pass": true,
+      "text": "WL-09 探究平抛运动的特点：已做 · 观测 3 · 结论 same-time（通过）"
+    },
+    "pendulum": {
+      "linked": true,
+      "device": "pendulum",
+      "title": "WL-17 用单摆测量重力加速度（B5 待建切片）",
+      "slice": "",
+      "status": "pending",
+      "observations": 0,
+      "text": "WL-17 用单摆测量重力加速度（B5 待建切片）"
+    },
+    "springDefault": {
+      "linked": true,
+      "device": "spring",
+      "title": "WL-04 探究弹簧弹力与形变量的关系",
+      "slice": "wl-spring-hooke",
+      "key": "wb-lab-slice-wl-spring-hooke-v1",
+      "status": "empty",
+      "observations": 0,
+      "text": "WL-04 探究弹簧弹力与形变量的关系：未做"
+    },
+    "text": [
+      "WL-04 探究弹簧弹力与形变量的关系：未做"
+    ]
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

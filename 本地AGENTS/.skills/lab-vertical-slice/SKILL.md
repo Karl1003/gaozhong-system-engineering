@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.2.0
-maturity: 试跑
-status: installed-试跑
+version: 0.3.0
+maturity: 可交接
+status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL。
 ---
 
-# LAB 垂直切片（v0.2.0 · 内核 v1 + GLM-5.4 工作法）
+# LAB 垂直切片（v0.3.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -15,10 +15,11 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 ## 当前落地状态（2026-12-30 更新）
 
 - 内核 v1：`zones/lab/lab-kernel/lab-kernel.js`（`K.validateSlice / K.mount`，VERSION `lab-kernel-1.0.0`）、`lab-kernel-persistence.js`（`KP.storageKey / createStore / memoryStorage`）、`lab-kernel-views.js`（`V.toolBridge / graph / table / feedback / closure / summary`）、`lab-kernel-panel.js`（`LabKernelPanel.mount`，DOM 全带 `data-lk` 钩子）。
-- 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）、`slices/wl-spring-hooke.js`（WL-04 胡克定律）、`slices/wl-friction.js`（WL-05 滑动摩擦力）、`slices/wl-force-composition.js`（WL-06 力的合成）、`slices/wl-newton-second.js`（WL-07 牛顿第二定律）、`slices/wl-overweight.js`（WL-08 超重与失重）。3D 器材视窗（P-316）：`3d/lab-3d-core.js` + `3d/lab-3d-mechanics.js` + `3d/全真3D实验台.html`。
+- 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）、`slices/wl-spring-hooke.js`（WL-04 胡克定律）、`slices/wl-friction.js`（WL-05 滑动摩擦力）、`slices/wl-force-composition.js`（WL-06 力的合成）、`slices/wl-newton-second.js`（WL-07 牛顿第二定律）、`slices/wl-overweight.js`（WL-08 超重与失重）、`slices/wl-projectile.js`（WL-09 平抛运动特点）、`slices/wl-centripetal.js`（WL-10 向心力表达式）、`slices/wl-mechanical-energy.js`（WL-11 验证机械能守恒）。3D 器材视窗（P-316）：`3d/lab-3d-core.js` + `3d/lab-3d-mechanics.js`（9 器材）+ `3d/lab-3d-slice-link.js`（切片只读联动）+ `3d/全真3D实验台.html`。
 - 页面挂载样板：`slices/wl-kinematics-app.js` + `物理演示.html` 的 subtab `wl-kinematics`（host `#wl-tape-host` / `#wl-cart-host`）+ `phy-basics.js` 一行 toggle。
 - 契约：`契约 contracts/lab-modules.json` 的 `suites.lab-mechanics → scripts/check-lab-mechanics.cjs`，`modules` 每条切片登记 `api / source / page / pages / suite`。
-- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`3d/test-3d.cjs`（40 项）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 晚 PASS：modules 77 / support 45 / pages 18 / runtime 152 / legacy 5）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三批/验收/` 与 `…/20261230-3D全真视窗/验收/`。
+- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`test-mechanics-b4.cjs`（76 项）、`3d/test-3d.cjs`（55 项）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 续推后 PASS：modules 82 / support 45 / pages 18 / runtime 152 / legacy 5）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三/四批/验收/` 与 `…/20261230-3D全真视窗/验收/`（`smoke-3d.mjs` + `smoke-3d-expand.mjs`）。
+- 可交接证据（2026-12-30 升 v0.3.0）：同一流水线连续 4 批稳定通过——B1（WL-01—03，76）、B2（WL-04—05，74，委派子智能体 OrganizerAgent 独立完成）、B3（WL-06—08，72）、B4（WL-09—11，76），每批均含 node --check + 套件测试 + 契约机检 + 真实 Edge 冒烟三空。下一批（B5：WL-16 动量守恒 / WL-17 单摆测 g）可直接按本 skill 七步流水线交给小模型或子智能体执行，验收命令：`node scripts/check-lab-mechanics-b5.cjs` + `node scripts/check-lab-contract.mjs` + 冒烟脚本三空。
 - 切片族规矩（三批实测后固化）：每个切片都要有「未操作闸门」（`pulled/chosen/set` 之类布尔，run 时 status 非 ok 且 observationEligible=false）；每个读数取值来自 `state` 的可枚举档位（枚举集合外抛错，非整数抛错）；closure 给「不同结论码」而非只给 pass/fail（如 same-direction/right-angle/opposite-direction/parallelogram、balanced/overweight/weightless、hooke-ok/beyond-elastic-limit）。
 - 边界：全部切片仍为 `contentStatus: demo-not-curriculum` 演示 Unit；`evidence {grade:'B',kind:'simulation',masteryEligible:false}` 不能写成已掌握或 A 类。
 
@@ -71,7 +72,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 不用“测试通过”替代物理/学科审查，不用预测命中率替代掌握。
 - 不改断言去匹配错误输出；先在规则层复算并说明预期。
 - 不把 `mod` 或视图状态序列化进 Session；不整目录覆盖主线产品；不把内核逻辑写进宿主页。
-- 不自行升级为“可交接”：需同一流水线连续稳定 ≥3 次且验收通过。
+- 不自行升级为「可交接」：需同一流水线连续稳定 ≥3 次且验收通过；本 skill 已于 2026-12-30（B1—B4 四批）满足条件升 v0.3.0，后续若改契约或流水线需重新计批。
 
 ## 交付
 

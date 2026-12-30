@@ -9,6 +9,6 @@
       "replace": "scripts: ['moju-solver-data.js', 'moju-solver-data-p0.js', 'modules/chem.js', 'modules/solve.js']," }
   ],
   "risk": "低：新增文件只向 types 追加 8 型（按 id 去重）；未改原有 28 型",
-  "verify": "node check-p0.mjs → 8/8（28→36 型，生物 6、英语 6，新题型触发/方法/逻辑达标）",
+  "verify": "node check-p0.mjs → 11/11（28→36 型，生物 6、英语 6，样题 10→30）",
   "rollback": "删除 moju-solver-data-p0.js 并还原 lazy-tools.js 那一行"
 }

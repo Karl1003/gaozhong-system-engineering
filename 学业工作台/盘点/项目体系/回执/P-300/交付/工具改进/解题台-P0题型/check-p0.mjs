@@ -9,6 +9,14 @@ const cnt=s=>D.types.filter(t=>t.subject===s).length;
 ok(cnt('biology')===6,'生物 6 型（实测 '+cnt('biology')+'）');ok(cnt('english')===6,'英语 6 型（实测 '+cnt('english')+'）');
 const bad=D.types.filter(t=>['bioCell','bioPhotosynthesis','bioHomeostasis','bioEcology','bioExperiment','enReading','enCloze','enSevenOutOfFive'].includes(t.id)).filter(t=>!(t.triggers&&t.triggers.length>=5&&t.methods&&t.methods.length>=3&&t.logic&&t.logic.length>=2));
 ok(bad.length===0,'8 个新题型均满足 触发≥5 / 方法≥3 / 逻辑≥2（不合格 '+bad.map(x=>x.id).join(',')+'）');
+
+ok(D.samples.length===30,'样题 30 条（实测 '+D.samples.length+'）');
+const allow=new Set(D.types.map(t=>t.id).concat(['math','physics','chem']));
+const orphan=D.samples.filter(s=>!allow.has(s.id));
+ok(orphan.length===0,'样题 id 全部可归属（孤儿 '+orphan.map(o=>o.id).join(',')+'）');
+const NEW=['bioCell','bioPhotosynthesis','bioHomeostasis','bioEcology','bioExperiment','enReading','enCloze','enSevenOutOfFive'];
+ok(D.samples.filter(s=>NEW.includes(s.id)).length>=14,'新增题型样题 ≥14 条（实测 '+D.samples.filter(s=>NEW.includes(s.id)).length+'）');
+ok(D.samples.every(s=>s.text&&s.text.length>=10),'每条样题都有题干');
 const lazy=fs.readFileSync(path.join(SITE,'lazy-tools.js'),'utf8');
 ok(lazy.includes("'moju-solver-data.js'"),'lazy-tools.js 现有加载串存在（补丁锚点）');
 ok(!lazy.includes('moju-solver-data-p0.js'),'当前尚未加载 P0 数据文件（补丁未合入）');

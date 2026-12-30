@@ -17,5 +17,29 @@
     { id: 'enSevenOutOfFive', subject: 'english', label: '英语 · 七选五', brief: '结构 · 衔接 · 指代', triggers: ['七选五', '七选五阅读', '句子还原', '段落衔接', '段落还原'], methods: [{ name: '看结构', action: '先看空格在段首（主题句）、段中（衔接）、段尾（总结）。' }, { name: '找指代', action: '划出 it/they/this/such 等指代，回找前文名词。' }, { name: '比选项', action: '剩两个选项时比较逻辑词与重复词。' }], logic: [{ title: '段首句', note: '段首多为主题句，概括本段。' }, { title: '干扰项', note: '细节对但逻辑接不上，排除。' }] }
   ];
   ADD.forEach(function (t) { if (!has[t.id]) D.types.push(t); });
+  // 样题扩容：补 20 条（总数 10 → 30），覆盖新增题型与主干题型
+  var S = [
+    ['bioCell','生物 · 细胞结构与功能','下列细胞器中，不含磷脂分子的是（　）A．线粒体 B．叶绿体 C．核糖体 D．高尔基体','核糖体无膜，不含磷脂；选 C。'],
+    ['bioCell','生物 · 细胞结构与功能','胰岛 B 细胞分泌胰岛素的过程中，依次经过的细胞结构是＿＿＿。','核糖体→内质网→高尔基体→细胞膜（囊泡运输）。'],
+    ['bioPhotosynthesis','生物 · 光合作用与细胞呼吸','将某绿色植物突然从光照移到黑暗处，短时间内 C₃ 含量＿＿＿，C₅ 含量＿＿＿。','光反应停止，ATP、NADPH 减少，C₃ 还原减慢而增多，C₅ 减少。'],
+    ['bioPhotosynthesis','生物 · 光合作用与细胞呼吸','某植物净光合速率为 0 时，叶肉细胞中产生 ATP 的场所有＿＿＿。','细胞质基质、线粒体（叶绿体也产生 ATP，但净光合为 0 指与呼吸相等）。'],
+    ['bioHomeostasis','生物 · 稳态与调节','完成缩手反射的结构基础是＿＿＿，其组成依次为＿＿＿。','反射弧；感受器→传入神经→神经中枢→传出神经→效应器。'],
+    ['bioHomeostasis','生物 · 稳态与调节','血糖浓度升高时，胰岛 B 细胞分泌＿＿＿增多，促进组织细胞＿＿＿葡萄糖。','胰岛素；摄取、利用和储存。'],
+    ['bioEcology','生物 · 生态与群落','某食物链中第一营养级同化量为 1000 kJ，则第三营养级最多可获得能量＿＿＿ kJ。','按 20% 传递：1000×20%×20% = 40 kJ。'],
+    ['bioExperiment','生物 · 实验设计','探究温度对酶活性的影响时，自变量是＿＿＿，因变量是＿＿＿。','温度；酶活性（可用底物剩余量或产物生成量表示）。'],
+    ['bioExperiment','生物 · 实验设计','为验证“淀粉酶只能催化淀粉水解”，应设置的两组实验是＿＿＿。','淀粉+淀粉酶 vs 蔗糖+淀粉酶（单一变量为底物种类）。'],
+    ['enReading','英语 · 阅读理解','Read the passage and answer: What is the main idea of the second paragraph?','回到第二段首句与末句找主题句，再比对选项。'],
+    ['enReading','英语 · 阅读理解','The underlined word "reluctant" in Paragraph 3 most probably means ______.','回上下文找同义/反义线索，如 but / however 后的转折。'],
+    ['enCloze','英语 · 完形填空','The old man walked slowly, ______ his stick in the rain. (A) holding (B) throwing (C) hiding (D) breaking','语境为雨中慢行，选 A holding。'],
+    ['enSevenOutOfFive','英语 · 七选五','Paragraph 2 begins with a blank: ______. The next sentence says "This habit helped him a lot."','段首为主题句，且下句 This habit 指代前句提到的习惯。'],
+    ['enSevenOutOfFive','英语 · 七选五','Choose the sentence that best fits the blank at the end of the paragraph.','段尾多为总结句，与上文逻辑一致。'],
+    ['math','数学 · 一元二次方程','已知关于 x 的方程 x²−2x+m=0 有两个相等的实数根，求 m 的值。','Δ=4−4m=0 ⇒ m=1。'],
+    ['math','数学 · 函数与导数','函数 f(x)=x³−3x 的单调递减区间是＿＿＿。','f′(x)=3x²−3<0 ⇒ −1<x<1。'],
+    ['physics','物理 · 运动学','一物体从静止开始做匀加速直线运动，2 s 内位移为 4 m，求加速度。','x=½at² ⇒ 4=½·a·4 ⇒ a=2 m/s²。'],
+    ['chem','化学 · 化学计量与溶液','配制 100 mL 1 mol/L NaCl 溶液，需 NaCl 质量＿＿＿ g。','n=0.1 mol，m=0.1×58.5=5.85 g。'],
+    ['cnClassical','语文 · 文言断句与翻译','断句：吾尝终日而思矣不如须臾之所学也。','吾尝终日而思矣 / 不如须臾之所学也。'],
+    ['enGrammar','英语 · 语法填空','He insisted that he ______ (be) innocent.','insist 表“坚持说”时从句用陈述语气，填 was。']
+  ];
+  S.forEach(function (r) { D.samples.push({ id: r[0], label: r[1], text: r[2], solution: r[3] }); });
   window.MOJU_SOLVER_DATA_P0 = ADD.map(function (t) { return t.id; });
 })();

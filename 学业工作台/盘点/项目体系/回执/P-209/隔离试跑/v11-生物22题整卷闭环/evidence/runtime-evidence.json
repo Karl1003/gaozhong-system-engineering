@@ -1,0 +1,867 @@
+{
+  "schema": "p209-v11-bio-exam-runtime-evidence/v1",
+  "generatedAt": "2026-12-30T14:01:11.565Z",
+  "startedAt": "2026-12-30T14:01:03.410Z",
+  "browser": "Microsoft Edge 157.0.4341.42（headless=new，CDP 驱动真实点击与刷新）",
+  "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v11-%E7%94%9F%E7%89%A922%E9%A2%98%E6%95%B4%E5%8D%B7%E9%97%AD%E7%8E%AF/index.html",
+  "baseDate": "2026-12-30",
+  "examDate": "2027-01-25",
+  "steps": [
+    {
+      "at": "2026-12-30T14:01:06.308Z",
+      "step": "open-entry",
+      "view": "entry",
+      "daysLeft": "26"
+    },
+    {
+      "at": "2026-12-30T14:01:08.306Z",
+      "step": "start-timer",
+      "selector": "#btn-start",
+      "timerState": "计时中",
+      "timerText": "74:59"
+    },
+    {
+      "at": "2026-12-30T14:01:09.749Z",
+      "step": "click-submit",
+      "selector": "#btn-submit",
+      "viewAfter": "result",
+      "score": "34 / 36",
+      "wrongCount": "1",
+      "subjective": "未自评"
+    },
+    {
+      "at": "2026-12-30T14:01:09.866Z",
+      "step": "self-eval",
+      "summary": "完整 1 · 部分会 2 · 未评 1",
+      "r19": "自评：部分会（能写出 4 / 5 问）"
+    },
+    {
+      "at": "2026-12-30T14:01:09.873Z",
+      "step": "exam-wrapper",
+      "reflection": {
+        "prep": "先看了 v10 方法卡，但没有限时练整卷。",
+        "errors": "第 1 题把“不相符”看成“相符”，属于审题偏差。",
+        "next": "做选非题先圈出“不相符”，做完先回看限定词。"
+      }
+    },
+    {
+      "at": "2026-12-30T14:01:10.184Z",
+      "step": "click-make-review",
+      "selector": "#btn-make-review",
+      "reviewTask": {
+        "dueDate": "2026-12-31",
+        "reasonCode": "R2_RELEARN",
+        "questionIds": [
+          "GK2026-SW-01"
+        ],
+        "status": "pending",
+        "message": "已生成 2026-12-31 回炉任务：1 题（原因码 R2_RELEARN）。"
+      }
+    },
+    {
+      "at": "2026-12-30T14:01:10.816Z",
+      "step": "reload-entry",
+      "view": "entry",
+      "weakest": "最该补：生态工程与绿色低碳生产（十五五规划要求）",
+      "reviewSummary": "2026-12-31 生物回炉：1 题（生态工程与绿色低碳生产（十五五规划要求）），原因码 R2_RELEARN。"
+    },
+    {
+      "at": "2026-12-30T14:01:11.205Z",
+      "step": "submit-review",
+      "selector": "#btn-submit-review",
+      "status": "passed",
+      "nextDue": "2027-01-02"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "入口页显示倒计时 26 天",
+      "ok": true,
+      "observed": "26"
+    },
+    {
+      "name": "首次进入诚实显示尚未诊断",
+      "ok": true,
+      "observed": "尚未诊断"
+    },
+    {
+      "name": "入口页显示今天先做 2026 湖北高考生物整卷",
+      "ok": true,
+      "observed": "先做 2026 湖北高考生物真题整卷（22 题）"
+    },
+    {
+      "name": "入口页提供 v10 五步方法卡链接",
+      "ok": true,
+      "observed": "../v10-生物22题方法卡/index.html"
+    },
+    {
+      "name": "作答视图渲染 22 道真实题",
+      "ok": true,
+      "observed": 22
+    },
+    {
+      "name": "初始倒计时为 75:00",
+      "ok": true,
+      "observed": "75:00"
+    },
+    {
+      "name": "18 道单选共 72 个选项控件",
+      "ok": true,
+      "observed": 72
+    },
+    {
+      "name": "7 道图依赖题显示提示标签",
+      "ok": true,
+      "observed": 7
+    },
+    {
+      "name": "第 7 题题干表格渲染为 HTML 表格（3 行）",
+      "ok": true,
+      "observed": 3
+    },
+    {
+      "name": "第 22 题 (4)(5) 小问已移回题干",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "第 14 题设问已移回题干且 A 项干净",
+      "ok": true,
+      "observed": "染色体移接是生物变异的来源之一"
+    },
+    {
+      "name": "计时器进入计时中",
+      "ok": true,
+      "observed": "计时中"
+    },
+    {
+      "name": "计时 1.2 秒后倒计时文本下降",
+      "ok": true,
+      "observed": "74:59"
+    },
+    {
+      "name": "22 题全部作答",
+      "ok": true,
+      "observed": "已作答 22 / 22"
+    },
+    {
+      "name": "提交后进入判分结果视图",
+      "ok": true,
+      "observed": "result"
+    },
+    {
+      "name": "客观题自动判分 34 / 36（第1题故意错）",
+      "ok": true,
+      "observed": "34 / 36"
+    },
+    {
+      "name": "客观错题计数为 1",
+      "ok": true,
+      "observed": "1"
+    },
+    {
+      "name": "主观题初始显示未自评（不自动判分）",
+      "ok": true,
+      "observed": "未自评"
+    },
+    {
+      "name": "诊断指向最弱知识点生态工程与绿色低碳生产",
+      "ok": true,
+      "observed": "最该补：生态工程与绿色低碳生产（十五五规划要求） —— 客观错题 1 题中失分最高：失 2 分（GK2026-SW-01）。"
+    },
+    {
+      "name": "错题归档仅列出 GK2026-SW-01",
+      "ok": true,
+      "observed": [
+        "GK2026-SW-01"
+      ]
+    },
+    {
+      "name": "逐题判分列出 22 题",
+      "ok": true,
+      "observed": 22
+    },
+    {
+      "name": "22 题均带本题方法卡",
+      "ok": true,
+      "observed": 22
+    },
+    {
+      "name": "第 1 题方法卡含正解工具分类判据法",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "4 道主观题逐问自评条数为 5/4/4/5",
+      "ok": true,
+      "observed": {
+        "GK2026-SW-19": 5,
+        "GK2026-SW-20": 4,
+        "GK2026-SW-21": 4,
+        "GK2026-SW-22": 5
+      }
+    },
+    {
+      "name": "自评汇总为 完整1·部分会2·未评1",
+      "ok": true,
+      "observed": "完整 1 · 部分会 2 · 未评 1"
+    },
+    {
+      "name": "第 19 题勾选 4/5 问显示部分会",
+      "ok": true,
+      "observed": {
+        "pill": "部分会（自评）",
+        "result": "自评：部分会（能写出 4 / 5 问）"
+      }
+    },
+    {
+      "name": "第 20 题勾选 4/4 问显示完整",
+      "ok": true,
+      "observed": "自评：完整（能写出 4 / 4 问）"
+    },
+    {
+      "name": "第 21 题未勾选显示未自评",
+      "ok": true,
+      "observed": "未自评（对照官方答案后勾选上方能写出的问）"
+    },
+    {
+      "name": "自评结果写入本地状态",
+      "ok": true,
+      "observed": {
+        "GK2026-SW-19": {
+          "parts": [
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "rating": "partial"
+        },
+        "GK2026-SW-20": {
+          "parts": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "rating": "full"
+        },
+        "GK2026-SW-22": {
+          "parts": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rating": "partial"
+        }
+      }
+    },
+    {
+      "name": "交卷后三问（Exam Wrapper）写入本地状态",
+      "ok": true,
+      "observed": {
+        "prep": "先看了 v10 方法卡，但没有限时练整卷。",
+        "errors": "第 1 题把“不相符”看成“相符”，属于审题偏差。",
+        "next": "做选非题先圈出“不相符”，做完先回看限定词。"
+      }
+    },
+    {
+      "name": "错因写入本地状态",
+      "ok": true,
+      "observed": {
+        "GK2026-SW-01": "审题偏差"
+      }
+    },
+    {
+      "name": "生成 2026-12-31 回炉任务",
+      "ok": true,
+      "observed": "2026-12-31"
+    },
+    {
+      "name": "回炉原因码为 R2_RELEARN",
+      "ok": true,
+      "observed": "R2_RELEARN"
+    },
+    {
+      "name": "回炉任务包含客观错题 GK2026-SW-01",
+      "ok": true,
+      "observed": [
+        "GK2026-SW-01"
+      ]
+    },
+    {
+      "name": "刷新后回到入口视图",
+      "ok": true,
+      "observed": "entry"
+    },
+    {
+      "name": "刷新后恢复最该补知识点",
+      "ok": true,
+      "observed": "最该补：生态工程与绿色低碳生产（十五五规划要求）"
+    },
+    {
+      "name": "刷新后恢复上次判分摘要 34/36 与主观自评",
+      "ok": true,
+      "observed": "上次判分：客观 34/36，错题 1 题；主观自评：完整 1 · 部分会 2 · 未评 1；最该补：生态工程与绿色低碳生产（十五五规划要求）；今日先做：先重做 GK2026-SW-01 生态工程与绿色低碳生产（十五五规划要求）（第 1 题，2 分），并看本题方法卡"
+    },
+    {
+      "name": "刷新后恢复待回炉任务 2026-12-31 1 题",
+      "ok": true,
+      "observed": "2026-12-31 生物回炉：1 题（生态工程与绿色低碳生产（十五五规划要求）），原因码 R2_RELEARN。"
+    },
+    {
+      "name": "刷新后显示开始回炉入口",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "刷新后判分结果保持 34/36",
+      "ok": true,
+      "observed": "34 / 36"
+    },
+    {
+      "name": "刷新后主观自评汇总保持",
+      "ok": true,
+      "observed": "完整 1 · 部分会 2 · 未评 1"
+    },
+    {
+      "name": "刷新后第 19 题自评勾选保持 4 项",
+      "ok": true,
+      "observed": 4
+    },
+    {
+      "name": "刷新后交卷后三问内容保持",
+      "ok": true,
+      "observed": {
+        "prep": "先看了 v10 方法卡，但没有限时练整卷。",
+        "errors": "第 1 题把“不相符”看成“相符”，属于审题偏差。",
+        "next": "做选非题先圈出“不相符”，做完先回看限定词。"
+      }
+    },
+    {
+      "name": "回炉视图显示 1 道错题",
+      "ok": true,
+      "observed": [
+        "GK2026-SW-01"
+      ]
+    },
+    {
+      "name": "回炉答对后状态 passed",
+      "ok": true,
+      "observed": "passed"
+    },
+    {
+      "name": "回炉通过后下次复习 2027-01-02",
+      "ok": true,
+      "observed": "2027-01-02"
+    },
+    {
+      "name": "回炉判分留下 1 次尝试",
+      "ok": true,
+      "observed": 1
+    },
+    {
+      "name": "入口显示回炉已通过",
+      "ok": true,
+      "observed": "已通过"
+    },
+    {
+      "name": "入口显示下次复习 2027-01-02",
+      "ok": true,
+      "observed": "2026-12-31 生物回炉已通过：1 题全部正确；下次复习 2027-01-02（+3 天）。"
+    },
+    {
+      "name": "页面无未捕获异常",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "页面无 error 级控制台日志",
+      "ok": true,
+      "observed": []
+    }
+  ],
+  "dom": {
+    "initialEntry": {
+      "view": "entry",
+      "daysLeft": "26",
+      "weakest": "尚未诊断",
+      "first": "先做 2026 湖北高考生物真题整卷（22 题）",
+      "cta": "进入 22 题整卷（2026 湖北高考生物真题）",
+      "methodLink": "../v10-生物22题方法卡/index.html",
+      "source": "题源与四核\n      来源：2026 年湖北高考（新高考 I 卷）生物 · A 级原卷打印版 · 原卷页码与知识点逐题保留。\n      四核：来源可核（原卷 HTML SHA-256 与 manifest 一致）· 题干取自题库 · 答案取自原卷解析版 · 解析逐字保留（不编题、不编解析、不改写）。\n      构建副本修复：第 14/17 题选项错位、第 22 题小问错位仅在构建副本按题库自身文本重排；源题库不改。7 道图依赖题标「图依赖·以原卷图为准」，文字转写不等同原图。\n      方法卡：每题答题后可"
+    },
+    "exam": {
+      "title": "2026 年湖北高考（新高考 I 卷）生物 · 22 题整卷",
+      "timerInitial": "75:00",
+      "questionCount": 22,
+      "choiceCount": 72,
+      "figureTags": 7,
+      "q7TableRows": 3,
+      "q22Sub5": true,
+      "q14StemHasMovedQuestion": true,
+      "q14OptionAClean": "染色体移接是生物变异的来源之一"
+    },
+    "result": {
+      "view": "result",
+      "score": "34 / 36",
+      "wrongCount": "1",
+      "subjective": "未自评",
+      "weakest": "最该补：生态工程与绿色低碳生产（十五五规划要求） —— 客观错题 1 题中失分最高：失 2 分（GK2026-SW-01）。",
+      "next": "今天先做：先重做 GK2026-SW-01 生态工程与绿色低碳生产（十五五规划要求）（第 1 题，2 分），并看本题方法卡",
+      "wrongItems": [
+        "GK2026-SW-01"
+      ],
+      "detailCount": 22,
+      "methodBlocks": 22,
+      "rubricCounts": {
+        "GK2026-SW-19": 5,
+        "GK2026-SW-20": 4,
+        "GK2026-SW-21": 4,
+        "GK2026-SW-22": 5
+      },
+      "subjectivePills": {
+        "GK2026-SW-19": "未自评（自评）",
+        "GK2026-SW-20": "未自评（自评）",
+        "GK2026-SW-21": "未自评（自评）",
+        "GK2026-SW-22": "未自评（自评）"
+      },
+      "q1MethodHasTool": true
+    },
+    "selfEval": {
+      "summary": "完整 1 · 部分会 2 · 未评 1",
+      "pill19": "部分会（自评）",
+      "result19": "自评：部分会（能写出 4 / 5 问）",
+      "result20": "自评：完整（能写出 4 / 4 问）",
+      "result21": "未自评（对照官方答案后勾选上方能写出的问）",
+      "state": {
+        "GK2026-SW-19": {
+          "parts": [
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "rating": "partial"
+        },
+        "GK2026-SW-20": {
+          "parts": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "rating": "full"
+        },
+        "GK2026-SW-22": {
+          "parts": [
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rating": "partial"
+        }
+      }
+    },
+    "reflection": {
+      "prep": "先看了 v10 方法卡，但没有限时练整卷。",
+      "errors": "第 1 题把“不相符”看成“相符”，属于审题偏差。",
+      "next": "做选非题先圈出“不相符”，做完先回看限定词。"
+    },
+    "reviewCreated": {
+      "dueDate": "2026-12-31",
+      "reasonCode": "R2_RELEARN",
+      "questionIds": [
+        "GK2026-SW-01"
+      ],
+      "status": "pending",
+      "message": "已生成 2026-12-31 回炉任务：1 题（原因码 R2_RELEARN）。"
+    },
+    "reloadEntry": {
+      "view": "entry",
+      "weakest": "最该补：生态工程与绿色低碳生产（十五五规划要求）",
+      "first": "先重做 GK2026-SW-01 生态工程与绿色低碳生产（十五五规划要求）（第 1 题，2 分），并看本题方法卡",
+      "lastVisible": true,
+      "lastText": "上次判分：客观 34/36，错题 1 题；主观自评：完整 1 · 部分会 2 · 未评 1；最该补：生态工程与绿色低碳生产（十五五规划要求）；今日先做：先重做 GK2026-SW-01 生态工程与绿色低碳生产（十五五规划要求）（第 1 题，2 分），并看本题方法卡",
+      "reviewTag": "待回炉",
+      "reviewSummary": "2026-12-31 生物回炉：1 题（生态工程与绿色低碳生产（十五五规划要求）），原因码 R2_RELEARN。",
+      "startReviewVisible": true
+    },
+    "review": {
+      "view": "review",
+      "title": "2026-12-31 生物回炉 / 次日复测（R2_RELEARN）",
+      "questionIds": [
+        "GK2026-SW-01"
+      ]
+    },
+    "reviewResult": {
+      "status": "passed",
+      "nextDue": "2027-01-02",
+      "passedAt": "2026-12-30",
+      "attempts": 1,
+      "feedback": "回炉通过全部 1 题正确。已从 R2_RELEARN 转回巩固，下次复习 2027-01-02（+3 天）。GK2026-SW-01 生态工程与绿色低碳生产（十五五规划要求）：正确（你的作答：A；标准答案：A）"
+    },
+    "entryAfterReview": {
+      "reviewTag": "已通过",
+      "reviewSummary": "2026-12-31 生物回炉已通过：1 题全部正确；下次复习 2027-01-02（+3 天）。",
+      "weakest": "最该补：生态工程与绿色低碳生产（十五五规划要求）"
+    }
+  },
+  "finalState": {
+    "version": 1,
+    "baseDate": "2026-12-30",
+    "attempt": {
+      "submittedAt": "2026-12-30T14:01:09.472Z",
+      "elapsedSeconds": 2,
+      "autoSubmitted": false,
+      "answers": {
+        "GK2026-SW-01": "B",
+        "GK2026-SW-02": "C",
+        "GK2026-SW-03": "A",
+        "GK2026-SW-04": "A",
+        "GK2026-SW-05": "D",
+        "GK2026-SW-06": "B",
+        "GK2026-SW-07": "D",
+        "GK2026-SW-08": "B",
+        "GK2026-SW-09": "B",
+        "GK2026-SW-10": "D",
+        "GK2026-SW-11": "A",
+        "GK2026-SW-12": "C",
+        "GK2026-SW-13": "D",
+        "GK2026-SW-14": "C",
+        "GK2026-SW-15": "D",
+        "GK2026-SW-16": "C",
+        "GK2026-SW-17": "C",
+        "GK2026-SW-18": "B",
+        "GK2026-SW-19": {
+          "text": "(1) 聚乙二醇（PEG） (2) A、C、F (3) 2 (4) 中；每条染色体含两条染色单体 (5) 表观遗传"
+        },
+        "GK2026-SW-20": {
+          "text": "(1) 调节种群数量、促进协同进化、维持生态系统稳定 (2) 密度制约 (3) 发生改变 (4) 建立自然保护区"
+        },
+        "GK2026-SW-21": {
+          "text": "(1) 升高；Ubl 功能缺失不能降解 T，磷转运蛋白多 (2) 负相关；设计过表达/敲除/对照三组低温实验 (3) 基因通过控制酶合成控制代谢 (4) 扩大种植区域"
+        },
+        "GK2026-SW-22": {
+          "text": "(1) 蛋白质 (2) 心肌细胞特异性表达 (3) C (4) sgRNA6 (5) 基因突变；造血干细胞"
+        }
+      },
+      "results": [
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "B",
+          "correctAnswer": "A",
+          "points": 0,
+          "id": "GK2026-SW-01",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2,
+          "id": "GK2026-SW-02",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 2,
+          "id": "GK2026-SW-03",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 2,
+          "id": "GK2026-SW-04",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 2,
+          "id": "GK2026-SW-05",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 2,
+          "id": "GK2026-SW-06",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 2,
+          "id": "GK2026-SW-07",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 2,
+          "id": "GK2026-SW-08",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 2,
+          "id": "GK2026-SW-09",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 2,
+          "id": "GK2026-SW-10",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 2,
+          "id": "GK2026-SW-11",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2,
+          "id": "GK2026-SW-12",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 2,
+          "id": "GK2026-SW-13",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2,
+          "id": "GK2026-SW-14",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 2,
+          "id": "GK2026-SW-15",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2,
+          "id": "GK2026-SW-16",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2,
+          "id": "GK2026-SW-17",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 2,
+          "id": "GK2026-SW-18",
+          "kind": "choice"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "(1) 聚乙二醇（PEG） (2) A、C、F (3) 2 (4) 中；每条染色体含两条染色单体 (5) 表观遗传",
+          "correctAnswer": "(1) 聚乙二醇（PEG）\n(2) A、C、F\n(3) 2\n(4) ① 中　② 有丝分裂中期每条染色体含有两条染色单体\n(5) 表观遗传",
+          "points": null,
+          "id": "GK2026-SW-19",
+          "kind": "subjective"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "(1) 调节种群数量、促进协同进化、维持生态系统稳定 (2) 密度制约 (3) 发生改变 (4) 建立自然保护区",
+          "correctAnswer": "(1) 调节两个种群的数量，促进二者协同进化，维持生态系统稳定\n(2) ① 密度制约　② 对南露脊鲸种群数量的增长与其种群数量有关\n(3) ① 发生改变　② 黑背鸥食物种类改变后，南露脊鲸改变了生殖周期、游泳呼吸的行为，和黑背鸥的种间关系也从无主动捕食变为存在捕食攻击\n(4) 建立自然保护区",
+          "points": null,
+          "id": "GK2026-SW-20",
+          "kind": "subjective"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "(1) 升高；Ubl 功能缺失不能降解 T，磷转运蛋白多 (2) 负相关；设计过表达/敲除/对照三组低温实验 (3) 基因通过控制酶合成控制代谢 (4) 扩大种植区域",
+          "correctAnswer": "(1) ① 升高　② 突变体 ubl 中 Ubl 基因功能缺失，不能催化磷转运蛋白 T 降解，磷转运蛋白 T 含量高，促进玉米对磷的吸收\n(2) ① 负　② 将生理状态相同的野生型玉米均分为三组，第一组导入蛋白 J 基因使其过表达（增加蛋白 J 含量），第二组敲除蛋白 J 基因（减少蛋白 J 含量），第三组不做处理（作为对照），将三组玉米置于 4℃ 低温环境中培养，一段时间后统计并比较三组玉米的存活率\n(3) 基因通过控制酶的合成来控制代谢过程，进而控制生物体的性状\n(4) 扩大玉米的种植区域，可在气温偏低的北方或高海拔地区种植玉米；降低低温冻害造成的玉米减产，提高玉米在低温地区的产量",
+          "points": null,
+          "id": "GK2026-SW-21",
+          "kind": "subjective"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "(1) 蛋白质 (2) 心肌细胞特异性表达 (3) C (4) sgRNA6 (5) 基因突变；造血干细胞",
+          "correctAnswer": "(1) 蛋白质\n(2) 使 ABE 基因仅在心肌细胞中表达，避免影响其他细胞的正常生理功能\n(3) C\n(4) ① sgRNA6　② 只有基因位点①和②的 A 转换成 G，导致甲硫氨酸变为缬氨酸，才能抑制 CaMKⅡδ 的过度活化，以 sgRNA6 为向导的 ABE 对位点①和②均有较高的编辑效率，而以 sgRNA1 为向导的 ABE 仅对位点①有较高编辑效率，对位点②编辑效率极低\n(5) ① 控制血红蛋白合成的基因发生了基因突变　② 造血干细胞",
+          "points": null,
+          "id": "GK2026-SW-22",
+          "kind": "subjective"
+        }
+      ],
+      "objectiveScore": 34,
+      "objectiveMax": 36,
+      "wrongIds": [
+        "GK2026-SW-01"
+      ],
+      "diagnosis": {
+        "weakestKnowledge": "生态工程与绿色低碳生产（十五五规划要求）",
+        "weakestDetail": "客观错题 1 题中失分最高：失 2 分（GK2026-SW-01）。",
+        "nextQuestionId": "GK2026-SW-01",
+        "nextText": "先重做 GK2026-SW-01 生态工程与绿色低碳生产（十五五规划要求）（第 1 题，2 分），并看本题方法卡"
+      }
+    },
+    "errorTypes": {
+      "GK2026-SW-01": "审题偏差"
+    },
+    "reviewTask": {
+      "id": "p209-v11-review-2026-12-31",
+      "dueDate": "2026-12-31",
+      "questionIds": [
+        "GK2026-SW-01"
+      ],
+      "reasonCode": "R2_RELEARN",
+      "source": "p209-v11-bio-exam",
+      "status": "passed",
+      "createdAt": "2026-12-30T14:01:10.122Z",
+      "reviewAttempts": [
+        {
+          "at": "2026-12-30T14:01:11.146Z",
+          "answers": {
+            "GK2026-SW-01": "A"
+          },
+          "results": [
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "A",
+              "correctAnswer": "A",
+              "points": 2,
+              "id": "GK2026-SW-01"
+            }
+          ],
+          "allCorrect": true
+        }
+      ],
+      "passedAt": "2026-12-30",
+      "nextDue": "2027-01-02"
+    },
+    "selfEval": {
+      "GK2026-SW-19": {
+        "parts": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "rating": "partial"
+      },
+      "GK2026-SW-20": {
+        "parts": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rating": "full"
+      },
+      "GK2026-SW-22": {
+        "parts": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rating": "partial"
+      }
+    },
+    "reflection": {
+      "prep": "先看了 v10 方法卡，但没有限时练整卷。",
+      "errors": "第 1 题把“不相符”看成“相符”，属于审题偏差。",
+      "next": "做选非题先圈出“不相符”，做完先回看限定词。"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "evidence/exam.png",
+      "bytes": 180140
+    },
+    {
+      "file": "evidence/exam-q7-table.png",
+      "bytes": 117108
+    },
+    {
+      "file": "evidence/method-q1.png",
+      "bytes": 110948
+    },
+    {
+      "file": "evidence/result.png",
+      "bytes": 174886
+    },
+    {
+      "file": "evidence/entry-after-reload.png",
+      "bytes": 239584
+    },
+    {
+      "file": "evidence/entry-after-review-passed.png",
+      "bytes": 246085
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "p209-v11-build-report/v1",
+  "ok": true,
+  "generatedAt": "2026-12-30T00:00:00+08:00",
+  "baseDate": "2026-12-30",
+  "examDate": "2027-01-25",
+  "questionCount": 22,
+  "objectiveCount": 18,
+  "subjectiveCount": 4,
+  "objectiveScore": 36,
+  "subjectiveScore": 64,
+  "totalScore": 100,
+  "timeLimitSeconds": 4500,
+  "figureDependentCount": 7,
+  "repairedIds": [
+    "GK2026-SW-14",
+    "GK2026-SW-17",
+    "GK2026-SW-22"
+  ],
+  "repairedKinds": {
+    "GK2026-SW-14": "split-option-stem",
+    "GK2026-SW-17": "split-option-stem",
+    "GK2026-SW-22": "subjective-options-to-stem"
+  },
+  "checks": {
+    "sourceHtmlShaMatch": true,
+    "all22FromGk2026HbBio": true,
+    "allHaveVerifiedAnswerAndSolution": true,
+    "noPendingCaveats": true,
+    "eighteenChoices": true,
+    "fourSubjective": true,
+    "fullPaperScore100": true,
+    "everyChoiceHasFourOptions": true,
+    "everyChoiceAnswerInOptions": true,
+    "everySubjectiveHasRawAnswerParts": true,
+    "everyQuestionHasMethodCard": true,
+    "figureDependentFlagged": true,
+    "q14AndQ17SplitOptionRepaired": true,
+    "q22SubquestionsMovedToStem": true,
+    "hasMethodReviewDraft": true
+  },
+  "hashes": {
+    "questionsJson": "41f52ea2f7b8a199feab2d485f364860e027a1f49c6c19122cf58cbe59f72191",
+    "indexHtml": "4c9d4617840052fecc20bdceb3e7501586091c1079510931bcd849c880d90429",
+    "cards": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975",
+    "bank": "34c9b2994a10f125204e65fa46be39445ff082e3738df81a8915c585d87a22e8",
+    "sourceHtml": "0174425a71fafb456f36612f302be379895b1d230f39c8af887b7788a4be4f8f"
+  },
+  "sizes": {
+    "questionsJson": 121636,
+    "indexHtml": 110197,
+    "cards": 65227
+  }
+}

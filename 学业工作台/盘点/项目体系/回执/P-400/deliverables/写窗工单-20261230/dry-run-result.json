@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-30",
+  "tempDir": "D:\\Temp\\p400-dryrun-WiPKjX",
+  "applyOk": true,
+  "applyLog": [
+    {
+      "id": "Q0b",
+      "ok": true,
+      "applied": 14
+    },
+    {
+      "id": "Q0",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "Q1",
+      "ok": true,
+      "applied": 5
+    },
+    {
+      "id": "Q7",
+      "ok": true,
+      "applied": 2
+    },
+    {
+      "id": "Q2",
+      "ok": true,
+      "applied": 3
+    },
+    {
+      "id": "M9",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "M10",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "M11",
+      "ok": true,
+      "applied": 29
+    },
+    {
+      "id": "M13",
+      "ok": true,
+      "applied": 64
+    },
+    {
+      "id": "M14",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "M8",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "M2",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "M0",
+      "ok": true,
+      "applied": 2
+    },
+    {
+      "id": "M4",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "M5",
+      "ok": true,
+      "applied": 3
+    },
+    {
+      "id": "M12A",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "M12B",
+      "ok": true,
+      "applied": 2
+    },
+    {
+      "id": "M12C1",
+      "ok": true,
+      "applied": 8
+    },
+    {
+      "id": "M12C2",
+      "ok": true,
+      "applied": 7
+    },
+    {
+      "id": "M12D",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "M1",
+      "ok": true,
+      "applied": 3
+    },
+    {
+      "id": "Q3",
+      "ok": true,
+      "applied": 3
+    },
+    {
+      "id": "Q4",
+      "ok": true,
+      "applied": 7
+    },
+    {
+      "id": "Q4b",
+      "ok": true,
+      "applied": 1
+    },
+    {
+      "id": "Q5",
+      "ok": true,
+      "applied": 1
+    }
+  ],
+  "genRows": [
+    {
+      "name": "build-data",
+      "exit": 0,
+      "tail": "  本次写入 46 个文件"
+    },
+    {
+      "name": "build-subview",
+      "exit": 0,
+      "tail": "vocab: 416 KB | grammar: 20 KB | guwen: 23 KB | writing: 11 KB | experiment: 54 KB | model: 30 KB | method: 8 KB | map-Y"
+    },
+    {
+      "name": "build-topics",
+      "exit": 0,
+      "tail": "}"
+    },
+    {
+      "name": "build-tri-bridge",
+      "exit": 0,
+      "tail": "}"
+    },
+    {
+      "name": "extract-sections",
+      "exit": 0,
+      "tail": "输出 D:\\Temp\\p400-dryrun-WiPKjX\\m\\应用\\data\\sections-content.js（108.4 KB）"
+    },
+    {
+      "name": "build-assistant-admission",
+      "exit": 0,
+      "tail": "build-assistant-admission：已同步 815 题准入映射"
+    },
+    {
+      "name": "build-recitation",
+      "exit": 0,
+      "tail": "build-recitation：60 篇必背考查清单已同步 D:\\Temp\\p400-dryrun-WiPKjX\\m\\应用\\data\\recitation-policy.js"
+    },
+    {
+      "name": "build-figures",
+      "exit": 0,
+      "tail": "并入 214 张配图（复制 214 份）→ assets/figures；清单 → data/figures.js"
+    },
+    {
+      "name": "build-card-book",
+      "exit": 0,
+      "tail": "输出 D:\\Temp\\p400-dryrun-WiPKjX\\m\\应用\\data\\card-book.js（557.7 KB）"
+    },
+    {
+      "name": "build-face",
+      "exit": 0,
+      "tail": "build-face：6 个维度、5 项队列 → data/face.js；3 区 / 15 层 / 43 模块 / 19 要素 / 29 关系 / 9 回路、17 条方法原则 + 5 条产品原则 → data/engineering-li"
+    },
+    {
+      "name": "build-card-brief",
+      "exit": 0,
+      "tail": " WARN 2 条无 secId，图视图不显示（U-51）：HX-C-0765 HX-C-0767"
+    },
+    {
+      "name": "build-map",
+      "exit": 0,
+      "tail": "map: 6 学科 / 35 章 / 158 节 / 947 节点"
+    },
+    {
+      "name": "build-quiz",
+      "exit": 0,
+      "tail": "{\"HX\":366,\"SX\":1074,\"WL\":307,\"SW\":34,\"YY\":268,\"YW\":23}"
+    },
+    {
+      "name": "build-relations",
+      "exit": 0,
+      "tail": "节级缺口（map.json 存在且有实验挂接但未在 types.json 建题型索引，节挂题 0，禁止回退别节）：SW-2-1、SW-2-2、SW-2-5、SW-3-1、SW-3-2、SW-3-3、SW-4-1、SW-5-3、SW-6-1"
+    },
+    {
+      "name": "build-status",
+      "exit": 0,
+      "tail": "status.json：6.1.0-M5D179 · 16 项计数"
+    },
+    {
+      "name": "build-engineering-status",
+      "exit": 0,
+      "tail": "OK 工程推进数据：6.1.0-M5D179 · 全量闸门 28 项（构建期实测 2 项：模块契约 FAIL / 盘符路径 FAIL）· 未完成 0 条 · 决策 3 条"
+    },
+    {
+      "name": "build-architecture",
+      "exit": 0,
+      "tail": "build-architecture：views 20 / static 15 / panelSlots 16 / modules 56 → src/view-registry.js、data/architecture.js、data/pa"
+    },
+    {
+      "name": "build-textbook",
+      "exit": 0,
+      "tail": "PASS 33 本教材已生成到 data/subview/textbook-*.js"
+    }
+  ],
+  "chkRows": [
+    {
+      "name": "check-connect",
+      "exit": 0,
+      "tail": "PASS check-connect：全局连接层、29 个节绑定、上下文连接与目标校验全部通过"
+    },
+    {
+      "name": "check-refs",
+      "exit": 0,
+      "tail": "check-refs：悬空 0，FAIL 0"
+    },
+    {
+      "name": "check-architecture",
+      "exit": 0,
+      "tail": "  PASS 模块化框架已登记 v2 字段"
+    },
+    {
+      "name": "check-actions",
+      "exit": 0,
+      "tail": "结果：FAIL 0 / WARN 47"
+    },
+    {
+      "name": "check-numbers",
+      "exit": 0,
+      "tail": "check-numbers：PASS（扫描 src+config + index 侧栏 5 数，跳过 11 个生成物）"
+    },
+    {
+      "name": "check-render",
+      "exit": 1,
+      "tail": " - CSS 仍有可见编号规则：foundry-v3.css"
+    },
+    {
+      "name": "check-state",
+      "exit": 1,
+      "tail": "check-state：7 项，登记 61 键，FAIL 1"
+    },
+    {
+      "name": "check-policy",
+      "exit": 0,
+      "tail": "PASS 教材口径：湖北省武汉市 · 数学人教A版（2019） · 人教B版习题740题（挂接人教A版节555题） · 语文必背60篇（文言20/诗词40，古诗词诵读19在列）· 工作台已收全文60/60篇 · 课内拓展1篇 · 教材同步12篇 · 教材其他7篇 · 事实层：答题格式27/考点396/知识表68（学科5"
+    },
+    {
+      "name": "check-modules",
+      "exit": 1,
+      "tail": "五项原则：4/5 PASS"
+    },
+    {
+      "name": "check-generated",
+      "exit": 0,
+      "tail": "check-generated：17 项生成物，FAIL 0"
+    },
+    {
+      "name": "validate-ontology",
+      "exit": 0,
+      "tail": "{\"ok\":true,\"checks\":[\"PASS 本体表有 version\",\"PASS 本体表有 owner\",\"PASS 接口契约有 version\",\"PASS 接口契约有 owner\",\"PASS base11=11 且唯一\",\"PASS human6=6 类齐全\",\"PASS engineering5=5"
+    },
+    {
+      "name": "validate-content",
+      "exit": 1,
+      "tail": "}"
+    }
+  ],
+  "data": {
+    "total": 146,
+    "has": 146,
+    "missing": []
+  }
+}

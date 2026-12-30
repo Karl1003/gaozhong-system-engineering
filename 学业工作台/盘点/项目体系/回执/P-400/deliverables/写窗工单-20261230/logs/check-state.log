@@ -1,0 +1,8 @@
+PASS schemaVersion 存在且为当前版本：schemaVersion=1，当前=1
+PASS 三层齐全：layers=session/prefs/assets
+PASS 键登记字段与唯一性：登记 61 键
+FAIL 源码使用键全部登记：未登记 2：wb-lab-base-v1、wb-lab-theme-v1
+PASS 登记键均有归属（未使用仅提示）：未在源码命中 16：jst-theme、sz-prefs-kn-nav-w-v1、sz-prefs-kn-browse-fold-v1、sz-assets-study-report-v1、wb-practice-v2、wb-learn-pos-v1、wb-week-plan-v1、wb-class-log-v1、wb-timetable-seed-v1、wb-week-autoplan-v1、sz-learn-events-v1、sz-learn-blocks-v1、sz-learn-session-v1、sz-learn-prefs-v1、sz-learn-projection-v1、sz-learn-corrupt-v1
+PASS 旧键迁移可重复执行：schemaVersion=1，迁移后 theme=night，导出 2082 B
+PASS 导出→导入→再导出字节一致：三次字节完全一致
+check-state：7 项，登记 61 键，FAIL 1

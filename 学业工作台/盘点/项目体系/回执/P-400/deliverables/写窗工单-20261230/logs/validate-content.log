@@ -1,0 +1,65 @@
+{
+  "status": "invalid",
+  "counts": {
+    "boards": 43,
+    "cardsInBoards": 1670,
+    "unassigned": 16,
+    "cardsOutOfScope": 261,
+    "cardsTotal": 1947,
+    "quiz": 2072,
+    "terms": 656,
+    "models": 88,
+    "buildTables": 64,
+    "sections": 52,
+    "quicklook": 1,
+    "methods": 18,
+    "tools": 21,
+    "examFormat": 27,
+    "examContrast": 396,
+    "examTables": 68
+  },
+  "quarantine": {
+    "status": "quarantined",
+    "quizQuestions": 1123,
+    "deepenKKItems": 99,
+    "source": "content/quarantine/quiz/"
+  },
+  "quiz": {
+    "schema": "quiz/manifest/v1",
+    "total": 2072,
+    "bySource": {
+      "gk2026-hb": 163,
+      "gk2025-hb": 5,
+      "guide": 919,
+      "textbook": 245,
+      "textbook-b": 740
+    },
+    "bySubject": {
+      "HX": 366,
+      "SX": 1074,
+      "WL": 307,
+      "SW": 34,
+      "YY": 268,
+      "YW": 23
+    },
+    "files": 17
+  },
+  "errors": 16,
+  "warnings": 1
+}
+HX-B01.json: contentHash mismatch
+HX-B02.json: contentHash mismatch
+SW-B01.json: contentHash mismatch
+SX-B04.json: contentHash mismatch
+WL-B01.json: contentHash mismatch
+WL-B02.json: contentHash mismatch
+WL-B03.json: contentHash mismatch
+WL-B04.json: contentHash mismatch
+WL-B06.json: contentHash mismatch
+unassigned: SW-GN-018 与 SW-GN-054 同名（生物|脱水缩合）
+unassigned: SW-GN-294 与 SW-GN-043 同名（生物|氧化型辅酶ⅰ）
+unassigned: SW-GN-298 与 SW-GN-047 同名（生物|类囊体）
+unassigned: SW-GN-301 与 SW-GN-055 同名（生物|自变量）
+card-index 与板块不同步: SW-GN-018
+card-index 与板块不同步: SW-GN-294
+card-index 与板块不同步: SW-GN-298

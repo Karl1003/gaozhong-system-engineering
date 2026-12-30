@@ -3,8 +3,8 @@
   "projectId": "P-403",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "P-400 法依程式 第六十三次接力（冲刺续）",
-  "nextAction": "合入验收单已出（写窗工单目录 合入验收单-20261230.md，25 行）；M12 五份补丁在 16—20 位。下一步：main 线照单合入；P-403 E04 待 M0 合入后验收；M3 待总装裁。",
+  "updatedBy": "P-400 法依程式 第六十四次接力（冲刺续）",
+  "nextAction": "合入演练通过（25/25 命中、18 生成器 0 错、data 146/146）；合入后需重跑 build-status、build-engineering-status、build-architecture。下一步：main 线照单合入；P-403 E04 待 M0 合入后验收；M3 待总装裁。",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": "回执/P-400/20261230-第五十六次接力-P403迁移回滚patch队列.md",
@@ -34,5 +34,5 @@
       "status": "进行中"
     }
   ],
-  "notes": "2026-12-30 总装清账裁决授权 P-400 更新本状态（原：待命，updatedBy=init）；lastReceipt 保持 null（正式回执归 P-403 窗口）；交付位：回执/P-400/deliverables/P-403/"
+  "notes": "2026-12-30 总装清账裁决授权 P-400 更新本状态（原：待命，updatedBy=init）；lastReceipt 保持 null（正式回执归 P-403 窗口）；交付位：回执/P-400/deliverables/P-403/ 2026-12-30 第六十四次接力：演练报告见 回执/P-400/deliverables/写窗工单-20261230/演练报告-合入25份-20261230.md。"
 }

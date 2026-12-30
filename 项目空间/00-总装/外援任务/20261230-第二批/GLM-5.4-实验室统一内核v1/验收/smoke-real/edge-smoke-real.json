@@ -1,0 +1,139 @@
+{
+  "tag": "real",
+  "lab": "E:\\高中系统工程\\学业工作台\\应用\\zones\\lab",
+  "pages": {
+    "ohm": {
+      "steps": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "kernelLoaded": true,
+      "sessionSchema": "lab/session/v2",
+      "observations": "o1,o2,o3",
+      "closure": "both-varied",
+      "completed": true,
+      "tableRows": 3,
+      "firstRow": "12.99700.29973.010o1",
+      "completeDisabled": true,
+      "evidenceText": "已完成 · B 类模拟证据 · 不计掌握",
+      "svgDrawn": 8,
+      "liveReading": "定值电阻：I = 0.8982 A；U = 4.4910 V。",
+      "message": "实验已完成并保存；只记 lab_done 活动，不判掌握。控制变量检查：既在电阻不变时改变了电压，也在电压不变时改变了电阻。",
+      "savedSchema": "lab/saved-session/v2",
+      "afterReload": {
+        "observations": 3,
+        "completed": true,
+        "tableRows": 3,
+        "evidenceText": "已完成 · B 类模拟证据 · 不计掌握"
+      },
+      "screenshot": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\GLM-5.4-实验室统一内核v1\\验收\\smoke-real\\real-ohm.png",
+      "errors": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    "chem": {
+      "steps": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "kernelLoaded": true,
+      "panelMounted": true,
+      "panelVisible": true,
+      "sessionSchema": "lab/session/v2",
+      "demoAfterPanelAdd": "10.00 mL / 12.56",
+      "closure": "endpoint-early",
+      "completed": true,
+      "demoShowsVolume": "11.00 mL",
+      "demoResultVisible": true,
+      "panelRows": 3,
+      "panelCompleteDisabled": true,
+      "panelMessage": "",
+      "savedSchema": "lab/saved-session/v2",
+      "savedKey": "wb-lab-slice-chem-titration-v1",
+      "noTruthLeak": true,
+      "panelClosure": "终点提前：溶液仍显红色即停止，按当前读数计算会使结果偏低。（endpoint-early）",
+      "panelFeedback": "预测未命中：预测 12.56，实测 10.00 mL；预测未命中：预测 0，实测 1 ；预测未命中：预测 0.104，实测 0.0550 mol·L⁻¹",
+      "screenshotAfterComplete": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\GLM-5.4-实验室统一内核v1\\验收\\smoke-real\\real-chem-complete.png",
+      "afterDemoReset": "11/true",
+      "afterDemoDrop": 11,
+      "afterReload": {
+        "observations": 3,
+        "closure": "endpoint-early",
+        "demoVolume": "11.00 mL",
+        "panelRows": 3
+      },
+      "screenshot": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\GLM-5.4-实验室统一内核v1\\验收\\smoke-real\\real-chem.png",
+      "errors": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    },
+    "bio": {
+      "steps": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "kernelLoaded": true,
+      "panelMounted": true,
+      "sessionSchema": "lab/session/v2",
+      "viewVisible": true,
+      "afterSucrose": "1/sucrose/1",
+      "afterWater": "0/water/true/-1",
+      "closure": "separation-recovery",
+      "completed": true,
+      "panelRows": 2,
+      "demoState": "{\"p\":0,\"medium\":\"water\",\"conc\":0.3,\"dead\":false,\"animating\":false,\"paused\":false",
+      "savedSchema": "lab/saved-session/v2",
+      "afterReload": {
+        "observations": 2,
+        "closure": "separation-recovery",
+        "demoP": 0,
+        "demoMedium": "water",
+        "panelRows": 2
+      },
+      "screenshot": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\GLM-5.4-实验室统一内核v1\\验收\\smoke-real\\real-bio.png",
+      "errors": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": []
+      }
+    }
+  }
+}

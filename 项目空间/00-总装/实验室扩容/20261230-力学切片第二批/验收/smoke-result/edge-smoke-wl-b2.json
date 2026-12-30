@@ -1,0 +1,50 @@
+{
+  "page": "物理演示.html",
+  "checks": {
+    "kernelLoaded": true,
+    "tabExists": true,
+    "panelsMountedBeforeClick": 2,
+    "tabActive": true,
+    "panelVisible": true,
+    "otherPanelsHidden": true,
+    "panelsMounted": 2,
+    "savedKeys": [
+      "wb-lab-slice-wl-friction-v1",
+      "wb-lab-slice-wl-spring-hooke-v1"
+    ]
+  },
+  "steps": {
+    "spring": {
+      "verdict": "hooke-ok",
+      "pass": true,
+      "observations": 2,
+      "rows": 2,
+      "closureText": "F = kx 成立：n=3 时 F = 1.50 N、x = 3.0 cm，k = F/x = 50.0 N/m，弹性限度内 k 恒定。（hooke-ok）"
+    },
+    "friction": {
+      "verdict": "friction-ok",
+      "pass": true,
+      "observations": 2,
+      "rows": 2,
+      "closureText": "匀速直线拉动：T = f；f = μN = 0.25 × 2.00 N = 0.50 N，与示数一致（木块—玻璃，μ=0.25）。（friction-ok）"
+    }
+  },
+  "afterReload": {
+    "springObs": 2,
+    "springClosure": "hooke-ok",
+    "springCompleted": true,
+    "springN": 3,
+    "frictionObs": 2,
+    "frictionClosure": "friction-ok",
+    "frictionCompleted": true,
+    "frictionSurface": "glass",
+    "frictionN": 4,
+    "springRows": 2,
+    "frictionRows": 2
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

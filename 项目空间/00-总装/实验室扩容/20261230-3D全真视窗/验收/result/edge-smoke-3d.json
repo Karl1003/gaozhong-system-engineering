@@ -1,0 +1,66 @@
+{
+  "page": "3d/全真3D实验台.html",
+  "checks": {
+    "coreLoaded": true,
+    "deviceButtons": 6,
+    "activeDevice": "incline",
+    "canvasSize": "1026x671",
+    "nonBlank": 1302,
+    "drawn": 16,
+    "readoutRows": 2,
+    "springDefaultReadout": "1.200 N",
+    "springAfterX10": "2.000 N",
+    "yawBefore": -28,
+    "yawAfter": 60,
+    "entryLinkInFullLab": true
+  },
+  "devices": {
+    "incline": {
+      "device": "incline",
+      "drawn": 16,
+      "nonBlank": 1302,
+      "rows": 2,
+      "note": "重力沿斜面分力 mg·sinθ 与加速度 a=g"
+    },
+    "tape": {
+      "device": "tape",
+      "drawn": 39,
+      "nonBlank": 1302,
+      "rows": 2,
+      "note": "50 Hz 打点，纸带点距按 Δx = v₀T "
+    },
+    "spring": {
+      "device": "spring",
+      "drawn": 85,
+      "nonBlank": 1302,
+      "rows": 2,
+      "note": "胡克定律 F = kx，k = 20 N/m"
+    },
+    "pendulum": {
+      "device": "pendulum",
+      "drawn": 26,
+      "nonBlank": 1302,
+      "rows": 2,
+      "note": "摆长 L = 0.90 m，T = 2π√(L/"
+    },
+    "freefall": {
+      "device": "freefall",
+      "drawn": 32,
+      "nonBlank": 1302,
+      "rows": 2,
+      "note": "释放后 h = ½gt²、v = gt（g = "
+    },
+    "friction": {
+      "device": "friction",
+      "drawn": 25,
+      "nonBlank": 1302,
+      "rows": 2,
+      "note": "f = μN，N = mg（g = 9.8 m/"
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

@@ -15,10 +15,11 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 ## 当前落地状态（2026-12-30 更新）
 
 - 内核 v1：`zones/lab/lab-kernel/lab-kernel.js`（`K.validateSlice / K.mount`，VERSION `lab-kernel-1.0.0`）、`lab-kernel-persistence.js`（`KP.storageKey / createStore / memoryStorage`）、`lab-kernel-views.js`（`V.toolBridge / graph / table / feedback / closure / summary`）、`lab-kernel-panel.js`（`LabKernelPanel.mount`，DOM 全带 `data-lk` 钩子）。
-- 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）。
+- 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）、`slices/wl-spring-hooke.js`（WL-04 胡克定律）、`slices/wl-friction.js`（WL-05 滑动摩擦力）、`slices/wl-force-composition.js`（WL-06 力的合成）、`slices/wl-newton-second.js`（WL-07 牛顿第二定律）、`slices/wl-overweight.js`（WL-08 超重与失重）。3D 器材视窗（P-316）：`3d/lab-3d-core.js` + `3d/lab-3d-mechanics.js` + `3d/全真3D实验台.html`。
 - 页面挂载样板：`slices/wl-kinematics-app.js` + `物理演示.html` 的 subtab `wl-kinematics`（host `#wl-tape-host` / `#wl-cart-host`）+ `phy-basics.js` 一行 toggle。
 - 契约：`契约 contracts/lab-modules.json` 的 `suites.lab-mechanics → scripts/check-lab-mechanics.cjs`，`modules` 每条切片登记 `api / source / page / pages / suite`。
-- 测试：`slices/test-mechanics.cjs`（76 项）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 PASS：modules 68 / support 45 / pages 18 / runtime 152 / legacy 5）；真实 Edge 冒烟 `项目空间/00-总装/实验室扩容/20261230-力学切片第一批/验收/smoke-phy-wl.mjs`。
+- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`3d/test-3d.cjs`（40 项）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 晚 PASS：modules 77 / support 45 / pages 18 / runtime 152 / legacy 5）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三批/验收/` 与 `…/20261230-3D全真视窗/验收/`。
+- 切片族规矩（三批实测后固化）：每个切片都要有「未操作闸门」（`pulled/chosen/set` 之类布尔，run 时 status 非 ok 且 observationEligible=false）；每个读数取值来自 `state` 的可枚举档位（枚举集合外抛错，非整数抛错）；closure 给「不同结论码」而非只给 pass/fail（如 same-direction/right-angle/opposite-direction/parallelogram、balanced/overweight/weightless、hooke-ok/beyond-elastic-limit）。
 - 边界：全部切片仍为 `contentStatus: demo-not-curriculum` 演示 Unit；`evidence {grade:'B',kind:'simulation',masteryEligible:false}` 不能写成已掌握或 A 类。
 
 ## 内核契约要点（写切片前必须对照）

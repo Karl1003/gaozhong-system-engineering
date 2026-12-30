@@ -1,0 +1,38 @@
+{
+  "note": "P-316 全真 3D 器材视窗需要的契约条目（由总装合并进 学业工作台/应用/contracts/lab-modules.json；snippet 单独保存以便并行期不留冲突）",
+  "suites": {
+    "lab-3d": "scripts/check-lab-3d.cjs"
+  },
+  "modules": [
+    {
+      "id": "lab-3d-core",
+      "title": "全真3D视窗·渲染内核（透视投影/深度排序）",
+      "api": "Lab3DCore",
+      "kind": "core",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/lab-3d-core.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-3d"
+    },
+    {
+      "id": "lab-3d-mechanics",
+      "title": "全真3D视窗·力学器材模型（斜面/纸带/弹簧/单摆/自由落体/摩擦）",
+      "api": "Lab3DMechanics",
+      "kind": "model",
+      "subject": "WL",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/lab-3d-mechanics.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-3d"
+    }
+  ]
+}

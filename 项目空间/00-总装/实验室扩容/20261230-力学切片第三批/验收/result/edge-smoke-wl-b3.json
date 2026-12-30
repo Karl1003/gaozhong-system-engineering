@@ -1,0 +1,56 @@
+{
+  "page": "物理演示.html",
+  "checks": {
+    "kernelLoaded": true,
+    "tabExists": true,
+    "panelsMountedBeforeClick": 3,
+    "tabActive": true,
+    "panelVisible": true,
+    "otherPanelsHidden": true,
+    "panelsMounted": 3,
+    "savedKeys": [
+      "wb-lab-slice-wl-force-composition-v1",
+      "wb-lab-slice-wl-newton-second-v1",
+      "wb-lab-slice-wl-overweight-v1"
+    ]
+  },
+  "steps": {
+    "force": {
+      "verdict": "right-angle",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "newton": {
+      "verdict": "newton-second",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "over": {
+      "verdict": "weightless",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    }
+  },
+  "afterReload": {
+    "forceObs": 2,
+    "forceClosure": "right-angle",
+    "forceTheta": 90,
+    "newtonObs": 2,
+    "newtonClosure": "newton-second",
+    "newtonM": 0.5,
+    "overObs": 2,
+    "overClosure": "weightless",
+    "overMode": "down-accel",
+    "forceRows": 2,
+    "newtonRows": 2,
+    "overRows": 2
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

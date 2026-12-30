@@ -11,7 +11,7 @@
   - `site/lab` ← `网页版/lab/`（实验室站，含全真实验室 3D/2.5D 并轨版）
   - `site/tools` ← `网页版/tools/`（巧传成范工具站）
   - `site/portal` ← `网页版/` 总站根文件 + `workbench/`、`lab/`、`tools/` 同源树（完整总站；安装包不入分支）
-- **二进制安装包不进任何 Git 分支**：单文件 235 MB 超过 GitHub 100 MB 限制；走 **GitHub Releases**（标签 `v6.2.1`，资产 `守中致通-6.2.1-setup.exe`）与本机 `学业工作台/发布/桌面安装包/`。教师试用离线包 `守中致通-实验室教师试用-v6.2.1-20261230.zip` 1.8 MB，作为 Release 资产随发。
+- **二进制安装包不进任何 Git 分支**：单文件 235 MB 超过 GitHub 100 MB 限制；走 **GitHub Releases**（标签 `v6.2.1`，资产名因 GitHub API 会剔除中文而使用 ASCII：`ShouzhongZhitong-6.2.1-setup.exe`、`ShouzhongZhitong-Lab-Teacher-v6.2.1-20261230.zip`）与本机 `学业工作台/发布/桌面安装包/`（本机文件名保持中文）。教师试用离线包 1.8 MB，作为 Release 资产随发。
 - **不新开仓库**：四个站点分支与主线共享同一仓库对象库，相同文件（workbench/lab/tools 子树）按内容哈希只存一份；分支只多出目录树对象。
 
 ## 2. 分支与目录分层
@@ -31,12 +31,22 @@
 1. 改源码只在 `main`；`scripts/build-web.ps1` 重建 `学业工作台/网页版/`。
 2. 发布脚本从 `网页版/` 复制到临时目录生成孤儿分支提交并推送；**不把 `网页版/` 加进 `main`**（`.gitignore` 已忽略）。
 3. 站分支提交信息统一 `site: 6.2.1-M5D181 ...`，分支根不带 `网页版/` 外壳。
-4. 安装包放 GitHub Release；总站/工作台「安装软件」入口在真正部署到 GitHub Pages 时改指向 Release 资产 URL（生成脚本加 `-DesktopDownloadBaseUrl` 或等价参数，待部署时做）；本地离线包保持相对 `download/` 路径。
+4. 安装包放 GitHub Release；总站/工作台「安装软件」入口在真正部署到 GitHub Pages 时改指向 Release 资产 URL（生成脚本加 `-DesktopDownloadBaseUrl` 或等价参数，待部署时做）；`site/portal` 分支发布时已将 `index.html` 两处「安装软件」链接临时指向 Release 资产 URL，并在 `download/README.md` 留说明；本地离线包与 `main` 源码构建仍保持相对 `download/` 路径。
 5. 不把 `.dumate/`、`.workbuddy-ai/`、`.miora`、`网页版/`、`发布/`、`node_modules/`、原始教材/题库、安装包 exe/zip 推入任何分支。
 
 ## 4. 本次实际执行（2026-12-30）
 
-- `main`：提交并推送当前源码与文档（含 6.2.1 版本、实验室并轨、源码优化、非商业许可）。
-- 推送四个站点孤儿分支：`site/workbench`、`site/lab`、`site/tools`、`site/portal`。
-- 创建 Release `v6.2.1`：上传 Windows 安装包与教师试用离线 zip（若网络/鉴权允许；失败则保留本机产物并在回执中如实记录）。
+- **`main` 已推送**：`6ba423d7`（6.2.1 并轨、源码优化、出包与许可）随主线推至 `origin/main` 的 `dbfb3083`；推送后并行主线又推进到 `93a0a2d1`（下一轮推送补齐）。
+- **四个站点孤儿分支已推送**（每个分支根目录即站点根，install exe 未进 Git）：
+  - `site/portal` → `f48310e`（含总站 + 三子站；总站下载链接指向 Release；`download/` 仅 README）
+  - `site/workbench` → `ffea396`（1024 文件 / 约 141.8 MB）
+  - `site/lab` → `5e4ecd42`（258 文件 / 约 5.45 MB）
+  - `site/tools` → `8149b683`（76 文件 / 约 4.05 MB）
+- **GitHub Release `v6.2.1` 已创建并上传两资产**（release id `503996691`，非草稿、非预发布）：
+  - 发布页：`https://github.com/Karl1003/gaozhong-system-engineering/releases/tag/v6.2.1`
+  - `ShouzhongZhitong-6.2.1-setup.exe`（246,405,320 B，SHA256 `F150C47A6AE7C22EC6519A49486F9EABD930DB07023FCF9DA682CBD06468B910`）
+  - `ShouzhongZhitong-Lab-Teacher-v6.2.1-20261230.zip`（1,858,598 B，SHA256 `11825A0976DB617959647B1163CAC98189BCC4C189F83C8F1F56BD6A7715A309`）
+  - 说明：通过 GitHub API 直接上传中文文件名会被剔除为 `-`，故 Release 资产名使用 ASCII；本机文件仍保留中文名。
+- **网络说明**：`github.com` 连接偶发 reset/timeout，git push 通过 `-c http.version=HTTP/1.1` 重试成功；Release 与资产上传走 `api.github.com` / `uploads.github.com`。
+- **未做**：未开启 GitHub Pages（不自动部署）；总站/子站分支可直接作为 Pages 或任意静态托管源。
 - 本方案落盘后，v1 文档仅作历史参考。

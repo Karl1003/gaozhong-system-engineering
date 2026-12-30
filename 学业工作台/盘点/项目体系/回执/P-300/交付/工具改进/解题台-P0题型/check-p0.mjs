@@ -1,0 +1,15 @@
+import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import { fileURLToPath } from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));const SITE=path.resolve(here,'../../../../../../../工具链/巧传成范/site');
+const sb={window:{}};vm.createContext(sb);vm.runInContext(fs.readFileSync(path.join(SITE,'moju-solver-data.js'),'utf8'),sb);const before=sb.window.MOJU_SOLVER_DATA.types.length;
+vm.runInContext(fs.readFileSync(path.join(here,'moju-solver-data-p0.js'),'utf8'),sb);const D=sb.window.MOJU_SOLVER_DATA;
+const out=[];const ok=(c,m)=>out.push((c?'✓ ':'✗ ')+m);
+ok(before===28,'加载前 28 型（实测 '+before+'）');
+ok(D.types.length===36,'加载后 36 型（实测 '+D.types.length+'）');
+const cnt=s=>D.types.filter(t=>t.subject===s).length;
+ok(cnt('biology')===6,'生物 6 型（实测 '+cnt('biology')+'）');ok(cnt('english')===6,'英语 6 型（实测 '+cnt('english')+'）');
+const bad=D.types.filter(t=>['bioCell','bioPhotosynthesis','bioHomeostasis','bioEcology','bioExperiment','enReading','enCloze','enSevenOutOfFive'].includes(t.id)).filter(t=>!(t.triggers&&t.triggers.length>=5&&t.methods&&t.methods.length>=3&&t.logic&&t.logic.length>=2));
+ok(bad.length===0,'8 个新题型均满足 触发≥5 / 方法≥3 / 逻辑≥2（不合格 '+bad.map(x=>x.id).join(',')+'）');
+const lazy=fs.readFileSync(path.join(SITE,'lazy-tools.js'),'utf8');
+ok(lazy.includes("'moju-solver-data.js'"),'lazy-tools.js 现有加载串存在（补丁锚点）');
+ok(!lazy.includes('moju-solver-data-p0.js'),'当前尚未加载 P0 数据文件（补丁未合入）');
+console.log(out.join('\n'));process.exit(out.some(x=>x.startsWith('✗'))?1:0);

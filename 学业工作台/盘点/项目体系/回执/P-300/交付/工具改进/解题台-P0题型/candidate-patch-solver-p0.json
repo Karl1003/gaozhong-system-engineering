@@ -1,0 +1,14 @@
+{
+  "title": "解题台 · 题型扩容 P0（生物 5 型 + 英语 3 型）",
+  "targets": ["学业工作台/工具链/巧传成范/site/moju-solver-data-p0.js（新增）", "学业工作台/工具链/巧传成范/site/lazy-tools.js（改 1 行）"],
+  "evidence": "缺口表 v1：生物仅 1 型、英语仅 3 型且缺阅读/完形/七选五",
+  "steps": [
+    { "op": "add_file", "path": "学业工作台/工具链/巧传成范/site/moju-solver-data-p0.js", "from": "回执/P-300/交付/工具改进/解题台-P0题型/moju-solver-data-p0.js" },
+    { "op": "replace", "file": "学业工作台/工具链/巧传成范/site/lazy-tools.js",
+      "find": "scripts: ['moju-solver-data.js', 'modules/chem.js', 'modules/solve.js'],",
+      "replace": "scripts: ['moju-solver-data.js', 'moju-solver-data-p0.js', 'modules/chem.js', 'modules/solve.js']," }
+  ],
+  "risk": "低：新增文件只向 types 追加 8 型（按 id 去重）；未改原有 28 型",
+  "verify": "node check-p0.mjs → 8/8（28→36 型，生物 6、英语 6，新题型触发/方法/逻辑达标）",
+  "rollback": "删除 moju-solver-data-p0.js 并还原 lazy-tools.js 那一行"
+}

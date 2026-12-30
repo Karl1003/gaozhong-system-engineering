@@ -53,7 +53,7 @@
   </div>
   <p class="count" id="count"></p>
   <table>
-    <thead><tr><th>册</th><th>章</th><th>节</th><th>实验</th><th class="c">类型</th><th>操作</th></tr></thead>
+    <thead><tr><th>册</th><th>章</th><th>节</th><th>实验</th><th class="c">类型</th><th>维度</th><th>操作</th></tr></thead>
     <tbody id="tb"></tbody>
   </table>
 </main>
@@ -85,7 +85,7 @@
     var list = D.rows.filter(match);
     $('count').textContent = '显示 ' + list.length + ' / ' + D.rows.length + ' 个实验' + (S.book ? '（' + S.book + '）' : '') + (S.ch ? '（' + S.ch + '）' : '');
     $('pill').textContent = D.rows.length + ' 个实验 · ' + D.books.length + ' 册';
-    if (!list.length){ $('tb').innerHTML = '<tr><td colspan="6" class="empty">没有匹配的实验，换个关键词或清空筛选。</td></tr>'; return; }
+    if (!list.length){ $('tb').innerHTML = '<tr><td colspan="7" class="empty">没有匹配的实验，换个关键词或清空筛选。</td></tr>'; return; }
     $('tb').innerHTML = list.map(function(r){
       var kind = r.book.indexOf('必修') === 0 ? '必修' : '选择性必修';
       return '<tr data-id="'+r.id+'">' +
@@ -93,7 +93,7 @@
         '<td class="c">' + r.ch + '</td>' +
         '<td class="c">' + (r.sec || '—') + '</td>' +
         '<td class="t">' + r.title + '<span class="badge">' + SB[r.s] + ' · ' + kind + '</span></td>' +
-        '<td class="c">' + r.type + '</td>' +
+        '<td class="c">' + r.type + '</td>' +'<td class="c">' + (r.dim||'—') + '</td>' +
         '<td class="act"><a class="btn ghost" href="' + r.card + '" target="_blank" rel="noopener">看卡片</a>' +
         (r.href ? '<a class="btn" href="' + r.href + '" target="_blank" rel="noopener">去演示</a>' : '') + '</td></tr>';
     }).join('');

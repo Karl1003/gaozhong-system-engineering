@@ -24,6 +24,7 @@ ok(secNums.length >= 5, '节号覆盖多个小节（' + secNums.length + ' 种�
 ok(rows.every((r) => /^第.+章/.test(r.ch)), '章名均以「第…章」开头');
 ok(rows.filter((r) => r.book.indexOf('选择性必修') === 0).length === rows.filter((r) => r.book.indexOf('必修') !== 0).length, '选择性必修行数与册表一致');
 
+ok(rows.every((r) => r.dim && r.dim !== '—'), '每行都有维度（0D/1D/2D/3D）', rows.filter((r) => !r.dim || r.dim === '—').map((r) => r.id).join(','));
 console.log('== 2 入口可达 ==');
 const badHref = rows.filter((r) => r.href && !fs.existsSync(path.join(LAB, r.href.split('#')[0])));
 ok(badHref.length === 0, '103 行「去演示」目标文件都存在', badHref.slice(0, 3).map((r) => r.id + '→' + r.href).join(','));

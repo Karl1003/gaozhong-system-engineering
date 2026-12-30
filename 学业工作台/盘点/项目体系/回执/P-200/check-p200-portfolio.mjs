@@ -53,6 +53,18 @@ const dcount = draft.counts || {};
 if ((dcount.total ?? draft.items?.length) !== 29) errors.push('P-206 回填草案总数 ≠ 29');
 if (!fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210六科学习运行只读对账-v1.1正式口径.md'))) errors.push('缺 P-210 只读对账草案');
 
+for (const rel of [
+  '回执/P-200/skills/sz-portfolio-readonly-audit/SKILL.md',
+  '回执/P-200/skills/sz-portfolio-readonly-audit/WORKFLOW.md',
+  '回执/P-200/proposals/20261230-P204第六棒只读验收清单-消费P201契约v0.3.md',
+  '回执/P-200/proposals/20261230-P206回填29条干跑预览.md',
+  '回执/P-200/retell-drafts/_模板-复述留痕.md'
+]) if (!fs.existsSync(path.join(root, rel))) errors.push(`缺 ${rel}`);
+const retell = fs.existsSync(path.join(root, '回执/P-200/retell-drafts')) ? fs.readdirSync(path.join(root, '回执/P-200/retell-drafts')).filter((f) => f.endsWith('.md') && !f.startsWith('_')) : [];
+if (retell.length < 2) errors.push(`复述样例不足 2 份（${retell.length}）`);
+const dry = json('回执/P-200/proposals/20261230-P206回填29条干跑快照.json');
+if (!dry.allValid || dry.counts?.total !== 29 || dry.counts?.validationFail !== 0) errors.push('P-206 干跑快照未通过或不是 29 条');
+
 if (errors.length) { console.error('FAIL:', errors.join(' ; ')); process.exit(1); }
 console.log(`check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条`);
 console.log(`六科回执: ${subjReceipts.join(' | ')}`);

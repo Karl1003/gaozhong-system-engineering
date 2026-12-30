@@ -4,7 +4,7 @@
   "status": "进行中",
   "updatedAt": "2026-12-30",
   "updatedBy": "P-200 解行相应-大项目（父级验收收口 + P-206 回填 29 条）",
-  "nextAction": "总装追加令（12:50）：P-209 v5.2 已改派外援 Kimi K3.1 Pro 续做（第二批输入包已备），本窗暂停对 prototype/v2-split 的一切修改、不双写；本窗当前只做 P-203—P-206 父级验收→P-206 回填 29 条，可并行 P-210 六科只读对账/接口单。 P-200 执行（2026-12-30）：已完成 P-203—P-206 父级验收收口（P-203/204/205 转待命归档、P-206 通过）；已按总装令执行 P-206 回填 29 条：板源 20 处/10 文件 + pipeline-v0.3 R1–R4 + 重建 → check-exam-structured 60/60 PASS（slices 7896、templatePairs 1796→1796、stepsSingle 99、E04 文本块 40293）。P-209 v2-split 保持只读基线（未做 v5.2，外援 Kimi 负责）。下一步：不写 v2-split；可并行 P-210 六科运行卡采纳包（草案/adoption-pack）只读对账与接口单。",
+  "nextAction": "总装追加令（12:50）：P-209 v5.2 已改派外援 Kimi K3.1 Pro 续做（第二批输入包已备），本窗暂停对 prototype/v2-split 的一切修改、不双写；本窗当前只做 P-203—P-206 父级验收→P-206 回填 29 条，可并行 P-210 六科只读对账/接口单。 P-200 执行（2026-12-30）：已完成 P-203—P-206 父级验收收口（P-203/204/205 转待命归档、P-206 通过）；已按总装令执行 P-206 回填 29 条：板源 20 处/10 文件 + pipeline-v0.3 R1–R4 + 重建 → check-exam-structured 60/60 PASS（slices 7896、templateParts 1796、stepsSingle 99、E04 文本块 40293）。P-209 v2-split 保持只读基线（未做 v5.2，外援 Kimi 负责）。下一步：不写 v2-split；可并行 P-210 六科运行卡采纳包（草案/adoption-pack）只读对账与接口单。",
   "blockedBy": [],
   "focus": [
     "P-205",

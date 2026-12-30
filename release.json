@@ -1,0 +1,8 @@
+{
+  "tag_name": "v6.2.1",
+  "target_commitish": "main",
+  "name": "守中致通 6.2.1 · 全真漫游并轨、源码优化与教师出包",
+  "body": "## 守中致通 6.2.1-M5D181（2026-12-30）\n\n本版为**不改效果源码优化 + 全真实验室 3D/2.5D 并轨 + 教师出包**版本。\n\n### 本版要点\n- **全真漫游并轨**：3D 内核成为「进入全真漫游」默认主入口；旧 2.5D 第一人称降为兼容模式，两套漫游内可原地切换同一学科，保留 FullLabFP / FullLabFP3D 接口与原有入口 id 兼容。\n- **源码优化（不改效果）**：9 个实验室页面共用主题引导脚本抽为 lab-theme-boot.js；3D 地图静态底格预计算、工位按 id 建索引；HTML 转义映射表缓存。\n- **版本与校验**：版本升至 6.2.1-M5D181；check-all 28 项 FAIL 0，工程契约 100/0 PASS。\n- **教师试用包**：离线实验室教师试用 zip 随本 Release 提供。\n\n### 下载资产\n- 守中致通-6.2.1-setup.exe（Windows 桌面安装包，约 235 MB，SHA256 F150C47A6AE7C22EC6519A49486F9EABD930DB07023FCF9DA682CBD06468B910）\n- 守中致通-实验室教师试用-v6.2.1-20261230.zip（教师试用离线包，约 1.8 MB）\n\n### 一源多站分支\n- main：唯一源码主线（应用、内容、工具链、文档）。\n- site/portal：运营总站静态站点（含 workbench / lab / tools 子站；安装包不在 Git 历史内，见本 Release）。\n- site/workbench：学业工作台独立子站静态构建。\n- site/lab：实验室独立子站静态构建。\n- site/tools：巧传成范独立子站静态构建。\n\n### 许可\n源码与原创文档采用 PolyForm Noncommercial License 1.0.0（非商业使用）；第三方组件保留其原有许可（见 NOTICE.md）。",
+  "draft": false,
+  "prerelease": false
+}

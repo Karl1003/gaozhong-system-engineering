@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import * as pipeline from './pipeline-v0.2.mjs';
+import * as pipeline from './pipeline-v0.3.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const BUILD_DATE = '2026-12-29';
@@ -141,7 +141,7 @@ export function serialize(ws, records, byCode, sourceHashes, stats) {
     version: '0.2.0',
     status: '待核（全量 reviewStatus=待核；源卡 gsrc 未改；删本目录即回滚）',
     generatedAt: BUILD_DATE,
-    generatedBy: '回执/P-206/build-exam-structured.mjs（+ pipeline-v0.2.mjs）',
+    generatedBy: '回执/P-206/build-exam-structured.mjs（+ pipeline-v0.3.mjs）',
     recordSchema: pipeline.SCHEMA_ID,
     schemaFile: 'schema.v0.2.json',
     schemaSha256,

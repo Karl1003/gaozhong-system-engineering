@@ -1,34 +1,34 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-204",
-  "status": "进行中",
-  "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第十六次接力（集成复核PASS）",
-  "nextAction": "P-200集成复核PASS（第三棒补强）；P-201三项接口已由P-200答复（source可选、deferredReason三值、overflow标记）；保持无新施工：等P-401合入与P-208下一节，真实次日仍待核",
+  "status": "待命",
+  "updatedAt": "2026-12-30",
+  "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+  "nextAction": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-204/20261229-第三棒补强-回执.md",
+  "lastReceipt": "回执/P-204/20261229-第五棒-合入交接与v02联调-回执.md",
   "workItems": [
     {
       "id": "P-204-E01",
       "name": "巩固引擎与 dueQueue",
       "acceptance": "过关后间隔 1/3/7/14 天；到期进 R1",
       "status": "进行中",
-      "evidence": "候选间隔 1/3/7/14 已验（C3f、E5d：12-28→12-29/01-01/01-08/01-22）；到期 R1 路径已验（C4a/C4b、E5e：12-31 R1_DUE_REVIEW）；现引擎首档跳过 +1 天（G-07，C3d/E5c：nextDue 12-31），合入补丁点见合入清单 M-01"
+      "evidence": "候选间隔 1/3/7/14 已验（C3f、E5d：12-28→12-29/01-01/01-08/01-22）；到期 R1 路径已验（C4a/C4b、E5e、H4：12-31 R1_DUE_REVIEW；两单元到期也只出 R1 不出 R4）；现引擎首档跳过 +1 天（G-07，C3d/E5c：nextDue 12-31），合入补丁点见合入清单 M-01"
     },
     {
       "id": "P-204-E02",
       "name": "错题/低分回炉",
       "acceptance": "客观题答错降为需回炉，回炉通过再回已过关",
       "status": "进行中",
-      "evidence": "P-203 5 道小样端到端已验（E4a—E4e、E5a—E5e、E6b）：candidate-SX44-001 答错→12-28 R2 带 questionIds→回炉答对→已过关/PASS_OBJECTIVE passedAt=2026-12-28 clearedCount=1；再错重开 reopenedCount=1；补记再消费 P-203 20plus 25 道候选包（F1—F6b）：25 全对 25/25 过线、25 全错 R2 带全 25 题 minutes 20、错 1 题贯通→回炉通过→1/3/7/14→R1、复测再错 006 重开；候选未并入产品（合入清单 M-02）"
+      "evidence": "P-203 5 道小样端到端已验（E4a—E4e、E5a—E5e、E6b）：candidate-SX44-001 答错→12-28 R2 带 questionIds→回炉答对→已过关/PASS_OBJECTIVE passedAt=2026-12-28 clearedCount=1；再错重开 reopenedCount=1；补记再消费 P-203 20plus 25 道候选包（F1—F6b）：25 全对 25/25 过线、25 全错 R2 带全 25 题 minutes 20、错 1 题贯通→回炉通过→1/3/7/14→R1、复测再错 006 重开；H3：两单元包下 12-28 错 1 题仍只出 R2 不出 R4；候选未并入产品（合入清单 M-02）"
     },
     {
       "id": "P-204-E03",
       "name": "次日变化可见",
       "acceptance": "次日 todayPlan/周报至少一个数变化；无变化给原因",
       "status": "进行中",
-      "evidence": "12-28 无变化原因已给（自评不计/无客观证据/单 slice）；变化路径候选 S2/S3 + P-203 题号贯通（E4d/E5b）；todayPlan 回炉接口对接已落盘（R1 映射、deferred 顺延不记失败、当天已定不重排、次日边界）；G-04 多单元 fixture（两单元→R4_NEW_UNIT）已落盘；真实次日待核（12-28+ 写入 0，学习数据最新 12-27 17:20:26）"
+      "evidence": "12-28 无变化原因已给（自评不计/无客观证据/单 slice）；变化路径候选 S2/S3 + P-203 题号贯通（E4d/E5b）；todayPlan 回炉接口对接已落盘并按 P-201 v0.2 对齐（R1_DUE_REVIEW→R1/dueQueue、R2_RELEARN→R2/dueQueue、R4_NEW_UNIT→R4/phasePack、R3→R3/slice；同 taskId 去重）；G-04 多单元 R4 已在候选 relearn-path.mjs 实现（等待期两单元→1 件 R4_NEW_UNIT SX-4-5-read 10min phasePack；容量不足→deferred/CAPACITY 不套 overflow）；check-relearn-path H1—H6（总 89/89）与 check-p204-todayplan-v02 11/11 验过；合入交接单已落盘（20261229-第五棒-合入交接单.md）；真实次日待核（12-28 写入 0；12-29 写入 422 个为启动/缓存/当日存储，存储层无 12-28 日期串/attempt/relearn）"
     },
     {
       "id": "P-204-E04",
@@ -42,15 +42,32 @@
       "name": "空 dueQueue 原因解释",
       "acceptance": "队列为空时能说清原因，不给假复习任务",
       "status": "进行中",
-      "evidence": "5 类空原因 + 3 类非空原因码（C5a—C5c、C2c、C4a、E3b/E5c/E5e）；产品读模型与文案补丁点见合入清单 M-05（dueQueueExplain + today-start.js:303）"
+      "evidence": "5 类空原因 + 3 类非空原因码（C5a—C5c、C2c、C4a、E3b/E5c/E5e）；两单元等待期空 dueQueue 原因=DQ_EMPTY_WAITING_INTERVAL 且给 R4 下一单元起步（H2/H2b）；产品读模型与文案补丁点见合入清单 M-05（dueQueueExplain + today-start.js:303）"
     },
     {
       "id": "P-204-E06",
       "name": "次日确认验收证据",
       "acceptance": "真实次日或受控注入对照结果落盘，不冒充真实次日",
       "status": "进行中",
-      "evidence": "注入复跑（8/8）+ 纯函数重放 + 受控次日（7/7）+ 第二棒 P-203 端到端（67/67）落盘；真实次日复查：D:\\Data\\ShouzhongZhitong 681 文件、12-28+ 写入 0 → 仍「待核：未取到真实次日证据」"
+      "evidence": "注入复跑（8/8）+ 纯函数重放 + 受控次日（7/7）+ 第二棒 P-203 端到端（67/67）+ 第四棒候选 H 段（H 9，总 89/89）落盘；真实次日只读就绪脚本 check-nextday-ready.mjs（2026-12-29 15:19 只读）：D:\\\\Data\\\\ShouzhongZhitong 787 文件，按日 12-27=175、12-28=0、12-29=422（Cache/Code Cache/GrShaderCache/Local Storage/IndexedDB 等启动与当日存储）；存储层 22 文件 12-28 日期串命中 0、quiz_attempt/relearn/attempt 命中 0、同文件证据 0 → NOT_READY；仍「待核：未取到真实次日证据」，12-29 启动缓存不当作学习证据"
     }
   ],
-  "notes": "第一棒：注入日期与受控次日复现「自评后次日同一节两件、dueQueue 空」；规则缺口 G-01—G-08；候选 relearn-path.mjs + check 47/47。第二棒（2026-12-28）：读 P-203 5 道小样做端到端（候选 adapter 增读 refs.evidenceMode；check 扩展 E 段 20 条 → 67/67 PASS；关键：candidate-SX44-001 答错→12-28 R2 带题号；回炉通过→已过关→候选 1/3/7/14；现产品仍 G-06/G-07，并发现 O-01 未过滤非 auto evidenceMode）；修 L0（复现记录 nextDay 字段）与 L1（SKILL sourceRefs 补全）；产出候选补丁合入清单 M-01—M-05+O-01；真实次日仍待核。第二棒补记（2026-12-28 晚）：消费 P-203 20plus 25 道候选包新增 F 段 13 条 → check 80/80 PASS（旧 47+E20 全保留），25 道全对过线/错 1 贯通/全错 R2 25 题/回炉通过→已过关→1/3/7/14→R1/复测再错重开/自评不进回炉；文档 §6、SKILL 80、合入清单依赖更新。第三棒补强（2026-12-29）：按 P-200 第十四次接力写 todayPlan-回炉接口对接.md（dueQueue→todayPlan items 映射：taskId/unitId/title/reasonCode=R1/minutes/source=dueQueue；deferred 顺延不记失败；当天已定不重排；次日边界；1 处待 P-201 确认 R1 超容兜底）、prepare-formal-ids.mjs（只读干跑：25 条 candidate→待P-401号 映射，扫描 15 文件/10 文件有引用/106 处命中/6 处未匹配 candidate-SX44-01，exit 0，executed=false）、G04-多单元fixture.md（两单元 SX-4-4/SX-4-5 → R4_NEW_UNIT 期望行为与 H 段断言建议）；复跑 check 80/80 PASS；待机期试跑逐题覆盖的 G-09 观察留在规则缺口.md 附记（不计入基线）。未改产品/content/法/项目总表/他人状态；真实次日仍待核。"
+  "notes": "第一棒：注入日期与受控次日复现「自评后次日同一节两件、dueQueue 空」；规则缺口 G-01—G-08；候选 relearn-path.mjs + check 47/47。第二棒（2026-12-28）：读 P-203 5 道小样做端到端（候选 adapter 增读 refs.evidenceMode；check 扩展 E 段 20 条 → 67/67 PASS；关键：candidate-SX44-001 答错→12-28 R2 带题号；回炉通过→已过关→候选 1/3/7/14；现产品仍 G-06/G-07，并发现 O-01 未过滤非 auto evidenceMode）；修 L0（复现记录 nextDay 字段）与 L1（SKILL sourceRefs 补全）；产出候选补丁合入清单 M-01—M-05+O-01；真实次日仍待核。第二棒补记（2026-12-28 晚）：消费 P-203 20plus 25 道候选包新增 F 段 13 条 → check 80/80 PASS（旧 47+E20 全保留），25 道全对过线/错 1 贯通/全错 R2 25 题/回炉通过→已过关→1/3/7/14→R1/复测再错重开/自评不进回炉；文档 §6、SKILL 80、合入清单依赖更新。第三棒补强（2026-12-29）：按 P-200 第十四次接力写 todayPlan-回炉接口对接.md（dueQueue→todayPlan items 映射：taskId/unitId/title/reasonCode=R1/minutes/source=dueQueue；deferred 顺延不记失败；当天已定不重排；次日边界；1 处待 P-201 确认 R1 超容兜底）、prepare-formal-ids.mjs（只读干跑：25 条 candidate→待P-401号 映射，exit 0，executed=false）、G04-多单元fixture.md（两单元 SX-4-4/SX-4-5 → R4_NEW_UNIT 期望行为与 H 段断言建议）；复跑 check 80/80 PASS；待机期试跑逐题覆盖的 G-09 观察留在规则缺口.md 附记（不计入基线）。未改产品/content/法/项目总表/他人状态；真实次日仍待核。第四棒（2026-12-29）：按 P-200 调度在候选 relearn-path.mjs 实现 G-04 多单元 R4_NEW_UNIT（判定顺序 R2→R1到期→STALE R1→等待期 nextUnit 完整且 unitId≠当前节→1 件 kind=new-unit/reasonCode=R4_NEW_UNIT/taskId=nextUnit.firstTask.taskId/unitId=nextUnit.unitId/minutes=firstTask.minutes/source=phasePack；否则 NO_NEXT_UNIT_SINGLE_SLICE；新增可选 capacityMin 参数与 deferred 输出，R4 装不下放 deferred 标 CAPACITY 且不套用 overflow:true；纯函数无副作用）+ 导出 toTodayPlanItems（R1_DUE_REVIEW/R2_RELEARN→R1/dueQueue；R4_NEW_UNIT→R4/phasePack；R3_NEXT_STEP→R3/slice；同 taskId 去重）；check-relearn-path.mjs 新增 H 段 9 条（H1 单 slice 等待期 / H2 两单元等待期用 P-208 v0.1 示例包→SX-4-5-read R4_NEW_UNIT 10min phasePack nextUnitId=SX-4-5 noNextReason='' / H2b 无副作用 / H3 12-28 错 1 题两单元只出 R2 / H4 12-31 到期两单元只出 R1 / H4b STALE 两单元仍优先 R1 / H5 两单元映射 todayPlan R4+R1 taskId 不重复去重 / H5b 容量 5<10 进 deferred CAPACITY 无 overflow / H6 原 80/80 不回归）→ 89/89 PASS；prepare-formal-ids.mjs exit 0 干跑（扫描 17 文件、有引用 12、命中 114、未匹配 9）；真实次日复查：12-28 写入 0，12-29 14:06—14:22 仅应用启动缓存写入，仍待核；接口差异：P-201 v0.1 source 枚举缺 phasePack（候选按 P-200 口径用 phasePack，待 P-201 v0.2 确认）；只写回执/P-204 与 状态/P-204.json，未改产品与真实数据。 第五棒（2026-12-29）：对齐 P-201 todayPlan 契约 v0.2：读 todayPlan-contract-v0.2.md 与 check-today-plan.mjs；toTodayPlanItems 按 v0.2 改 R2_RELEARN→R2/dueQueue（R1_DUE_REVIEW→R1/dueQueue、R4_NEW_UNIT→R4/phasePack、R3_NEXT_STEP→R3/slice、同 taskId 去重不变），todayPlan-回炉接口对接.md 加 v0.2 注记；新增 check-p204-todayplan-v02.mjs（校验器逐条移植 P-201 validate + v0.2 补 deferred 不得 overflow、source 允许 phasePack；现算 H2/H3/H4/H5/H5b 场景）：11/11 PASS exit 0；advisory ADV-01：P-201 checker 把「items 为空」当错，H5b 容量 5<单件 R4 10min 按 v0.2 得 items=[] deferred=[R4 CAPACITY]，严格口径仅此 1 条差异，待 P-201 明确空计划日口径；语义提示：v0.2 把 R2_RELEARN 对到 reasonCode R2 而 R2 名称为证据缺口（候选按条文用 R2+dueQueue，若本意 R1 只改一行常量）；新增 20261229-第五棒-合入交接单.md（候选文件/导出函数/调用点/数据形状/依赖 P-208 v0.1 与 P-201 v0.2/正式题号依赖/合入步骤/回滚/真实次日单列）；新增 check-nextday-ready.mjs（只读 stat + Local Storage/IndexedDB/blob_storage 扫描，不写 D 盘）→ NOT_READY（787 文件、12-28 写入 0、12-29 写入 422 为启动/缓存/当日存储、存储层 12-28 日期串与 attempt/relearn 命中 0）；复跑 check-relearn-path 89/89、prepare-formal-ids DRY-RUN exit 0（扫描 21 文件、有引用 14、命中 119、未匹配 11）、P-201 check-today-plan PASS；未改产品/content/法/项目总表/他人状态/D 盘数据；状态待验收。",
+  "parentAcceptance": {
+    "date": "2026-12-30",
+    "conclusion": "通过（父级集成复核：规则/候选层与 v0.2 联调通过）；真实次日未达、未结项；按用户归档决定不再排活",
+    "receipt": "回执/P-200/20261230-父级验收收口-P203至P206.md",
+    "evidence": [
+      "check-relearn-path 89/89",
+      "check-p204-todayplan-v02 11/11",
+      "check-nextday-ready exit 0 → NOT_READY",
+      "验收记录/P-204.md 第一棒 PASS"
+    ],
+    "gaps": [
+      "真实次日学习证据未取得（仅注入日期 preview）",
+      "候选未合入 P-401/主线",
+      "现役 relearn-path 仍宽门槛旧口径，G6 严格候选未合入",
+      "ADV-01 已由 P-201 v0.3 关闭但 P-204 未切严格执行"
+    ]
+  }
 }

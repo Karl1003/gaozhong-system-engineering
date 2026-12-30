@@ -2,12 +2,12 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-206",
   "status": "待验收",
-  "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 解行相应-大项目（代 P-206 正式首棒落盘）",
-  "nextAction": "首棒已交待验收：content/knowledge/exam-structured/ 旁挂 825 条（9 文件），check-exam-structured.mjs PASS 60/60（重建逐字一致、44 源哈希未变、E04 渲染 825/825、超120=0、缺失占位 218）。验收后下一棒：content 主控确认落点/合并 validate-content 与 manifest；应用接 E04 渲染器（待 P-300/主线）；如需稳定 ID 另派 cardId→正式 ID 分配。",
+  "updatedAt": "2026-12-30",
+  "updatedBy": "P-200 解行相应-大项目（P-206 回填 29 条执行）",
+  "nextAction": "回填 29 条已完成（2026-12-30）：板源 20 处/10 文件→pipeline-v0.3（R1–R4）→重建 exam-structured 9 文件→check-exam-structured 60/60 PASS；slices 7934→7896、templateParts 1802→1796、stepsSingle 98→99、E04 文本块 40343→40293。待下一轮验收/应用接入（E04 接入与筛选点击走查、validate-content/manifest 登记归 P-300/P-401 主线）。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-206/20261229-首棒-正式v0.2与825全量旁挂落盘-回执.md",
+  "lastReceipt": "回执/P-200/20261230-P206回填29条执行回执.md",
   "workItems": [
     {
       "id": "P-206-E01",
@@ -46,5 +46,22 @@
       "status": "待验收"
     }
   ],
-  "notes": "2026-12-29 正式首棒：schema v0.2 定稿、pipeline v0.2、build/check 脚本、content/knowledge/exam-structured/ 9 文件 825 条（YW46/SX76/YY68/WL363/HX15/SW251/unassigned6）；check 60/60 PASS；最大切片/块 118；longSlice=0；stepsMissing=13、examplesMissing=192；原 44 源文件未改。亮点：回执/P-206/e04/demo-825.html 全量交互总览（5.47MB 单文件，825 行全渲染/筛选/搜索/缺口筛选/锚点展开），Edge 无头实测渲染 + 两张截图。"
+  "notes": "2026-12-29 正式首棒：schema v0.2 定稿、pipeline v0.2、build/check 脚本、content/knowledge/exam-structured/ 9 文件 825 条（YW46/SX76/YY68/WL363/HX15/SW251/unassigned6）；check 60/60 PASS；最大切片/块 118；longSlice=0；stepsMissing=13、examplesMissing=192；原 44 源文件未改。亮点：回执/P-206/e04/demo-825.html 全量交互总览（5.47MB 单文件，825 行全渲染/筛选/搜索/缺口筛选/锚点展开），Edge 无头实测渲染 + 两张截图。\n2026-12-30 父级验收通过后执行回填 29 条：见 回执/P-200/20261230-P206回填29条执行回执.md；回滚点 回执/P-200/backups/20261230_P206_v03/。",
+  "parentAcceptance": {
+    "date": "2026-12-30",
+    "conclusion": "通过（父级首棒验收：v0.2 正式 825 条全量旁挂、check-exam-structured 60/60）；放行 29 条回填",
+    "receipt": "回执/P-200/20261230-父级验收收口-P203至P206.md",
+    "evidence": [
+      "check-exam-structured 60/60",
+      "records=825",
+      "slices=7934 templateParts=1802 maxSlice=118 over120=0 longSlice=0 stepsMissing=13 examplesMissing=192",
+      "E04 渲染 825/825 文本块 40343 缺失占位 218"
+    ],
+    "gaps": [
+      "应用接入 E04 与筛选点击自动化走查待 P-300/主线",
+      "validate-content 与 content/manifest 登记待 content 主控/主线",
+      "29 条回填待执行",
+      "稳定 ID 另议"
+    ]
+  }
 }

@@ -1,15 +1,15 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-203",
-  "status": "进行中",
-  "updatedAt": "2026-12-29",
-  "updatedBy": "P-200 第十七次接力（第三棒复核PASS并派第四棒）",
+  "status": "待命",
+  "updatedAt": "2026-12-30",
+  "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
   "independentVerify": true,
   "independentReason": "命中 acceptancePolicy.independentTriggers 第 3 条：客观题答案正确性属自证循环，需验收线独立解 5/5 + 新增 20 道抽/全解",
-  "nextAction": "P-200集成复核PASS（第三棒：合入清单/同源清单/E04-E05接口示例，L0/L1五条回应）；第四棒已派：E04/E05验收向量+check-e04-e05-vectors脚本，024原页可选核对；发「接力」执行",
+  "nextAction": "父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-203/20261229-第三棒-验收后合入准备-回执.md",
+  "lastReceipt": "回执/P-203/20261229-第六棒-候选参考实现-回执.md",
   "workItems": [
     {
       "id": "P-203-E01",
@@ -32,14 +32,14 @@
     {
       "id": "P-203-E04",
       "name": "判分与 Evidence 事件",
-      "acceptance": "choice/fill 可自动判并写入 objective_attempt",
-      "status": "待启动"
+      "acceptance": "choice/fill 可自动判并写入 objective_attempt（第四棒已备验收向量；第六棒已交候选参考实现与真测试 169/169；应用层接入待 P-401/主线）",
+      "status": "进行中"
     },
     {
       "id": "P-203-E05",
       "name": "自评与客观证据分离",
-      "acceptance": "自评只记 self_report，不产生已过关或假复习",
-      "status": "待启动"
+      "acceptance": "自评只记 self_report，不产生已过关或假复习（第四棒已备 E05-1—E05-11 验收向量；第六棒候选实现真测试覆盖 self 隔离/append 异常/文案映射 169/169；真实 UI 走查待 P-401/主线）",
+      "status": "进行中"
     },
     {
       "id": "P-203-E06",
@@ -48,5 +48,24 @@
       "status": "待启动"
     }
   ],
-  "notes": "第一棒（2026-12-28）：5 道 SX-4-4 小样候选，check 232/232。第二棒（2026-12-28）：25 道候选（001—005 逐字段保留第一棒；006—025 新增；choice 17/fill 8；T1=3/T2=9/T3=5/T4=4/T5=4；来源 19 个 active 原题；写时 reviewStatus=待核，候选 JSON 未改）；L0 TEXTBOOK-SX-61 已核（课本 p140 / PDF p147）；check-samples v2 1116/1116、check-p204-input 15/15；子智能体=角色模拟（expand-samples/recheck-answers/validate-l0）。验收线 2026-12-29 11:22 补记第二棒 PASS（独立解 25/25，P-204 F 段 F1—F6b 80/80 消费 25 道，L0 关闭）。第三棒（2026-12-29）：交付 同源复用-处理清单.md（5 组同源 11 道全部保留独立题条，14 单来源）、第三棒-验收后合入清单.md（22+3 落点、正式号映射建议、字段/计数/重建/回滚/归属，候选不执行）、objective-attempt-接口示例.md（quiz_attempt 字段映射、5 类事件示例、E05 隔离 11 检查点）；逐条回应 L0/L1 五条（005 加 L0 指针不改候选；024 保持待核；P-204 已消费 25 道口径写入 20plus 说明/接口建议/Skill v3/HANDOFF/本状态；合入后回归归 P-401/主线；两份 HANDOFF 去重修复）；live 文档加 2026-12-29 口径更正，历史回执不改；未改 content/、应用/、法/、项目总表.json、P-204/P-205；候选未合入 active。"
+  "notes": "第一棒（2026-12-28）：5 道 SX-4-4 小样候选，check 232/232。第二棒（2026-12-28）：25 道候选（001—005 逐字段保留第一棒；006—025 新增；choice 17/fill 8；T1=3/T2=9/T3=5/T4=4/T5=4；来源 19 个 active 原题；写时 reviewStatus=待核，候选 JSON 未改）；L0 TEXTBOOK-SX-61 已核（课本 p140 / PDF p147）；check-samples v2 1116/1116、check-p204-input 15/15；子智能体=角色模拟（expand-samples/recheck-answers/validate-l0）。验收线 2026-12-29 11:22 补记第二棒 PASS（独立解 25/25，P-204 F 段 F1—F6b 80/80 消费 25 道，L0 关闭）。第三棒（2026-12-29）：交付 同源复用-处理清单.md（5 组同源 11 道全部保留独立题条，14 单来源）、第三棒-验收后合入清单.md（22+3 落点、正式号映射建议、字段/计数/重建/回滚/归属，候选不执行）、objective-attempt-接口示例.md（quiz_attempt 字段映射、5 类事件示例、E05 隔离 11 检查点）；逐条回应 L0/L1 五条（005 加 L0 指针不改候选；024 保持待核；P-204 已消费 25 道口径写入 20plus 说明/接口建议/Skill v3/HANDOFF/本状态；合入后回归归 P-401/主线；两份 HANDOFF 去重修复）；live 文档加 2026-12-29 口径更正，历史回执不改；未改 content/、应用/、法/、项目总表.json、P-204/P-205；候选未合入 active。第四棒（2026-12-29）：交付 E04-E05-验收向量.md、e04-e05-vectors.json（schema v1；E04 15 条覆盖 choice/fill 对错归一、self、none、缺字段/非法枚举/非法状态；E05 11 条 E05-1—E05-11 各配正反例；5 个候选快照 006/013/018/023/025 与真实候选逐字段一致）、check-e04-e05-vectors.mjs（只读校验 299/299 PASS，exit 0）、L0-TEXTBOOK-SX-59-原页核对.md（024 原页已核：人教A版必修第一册课本 p140 / PDF p147，习题4.4 第3题火箭题；候选 JSON/题库未回写）；复跑 check-samples 1116/1116、check-p204-input 15/15、relay-dispatch --check PASS（项目 50、元素 249、错误 0）；Skill 升 v4（试跑 4 次）；无新派子智能体；未改 content/、应用/、候选 JSON、项目总表.json、P-204/P-205；E04/E05 尚未在应用实现，合入 active 与正式题号归 P-401/主线。第五棒（2026-12-29）：第四棒复核 PASS 收尾——G1 快照口径改为 6 组字段全等+optionsKeys 由 options[] 派生；G6 读侧门槛统一 refs.evidenceMode==='auto' && value.self===false（并在 E04-E05-验收向量 §2 注记接口示例原式差异，接口示例 §0 加指针）；G2 增补 E04-16—E04-19（INVALID_SELF_VERDICT / EVIDENCE_MODE_AUTO_WITH_SELF_TRUE / SELF_SHAPE_VIOLATION / SELF_FLAG_MISSING），E04 19 条/E05 11 条，check-e04-e05-vectors.mjs 333/333 PASS；新增 20261229-第五棒-合入交接单.md（024 TEXTBOOK-SX-59 回写 edition=人教A版/volume=必修第一册/page=140/pdfPage=147、024 source.adaptation「正确项 A」→「正确项 D」、25 道合入 active 与正式号归 P-401、fill value.response 接受 string|string[] 待决、E05-6/E05-10 须真实测试走查）；check-samples 1116/1116、check-p204-input 15/15、relay-dispatch --check PASS；Skill 升 v5（试跑 5 次）；无新派子智能体；未改 content/、应用/、候选 JSON、项目总表.json、P-204/P-205。第六棒（2026-12-29）：E04/E05 候选参考实现与真测试——核验采纳 P-200 前置草案并落 candidates/objective-attempt.mjs（纯函数 ESM，无外部依赖；导出 gradeObjectiveAttempt/isObjectiveAttempt/deriveEvidenceEvent/appendQuizAttempt 及校验/UI 模式/文案辅助）、check-e04-e05-impl.mjs（169/169 PASS，E04 19/19、E05 11/11；E05-6 mock append/storage 抛错被捕获且不落盘/不动 pending/dueQueue/计数；E05-10 文案不含裸错误码）、20261229-第六棒-候选实现交接单.md（调用点、25 道候选/active 关系、P-401/主线契约登记/E05-6/E05-10 真实走查、回滚）；记录缺口：P-204 现文件 relearn-path.mjs 仍为较宽旧门槛（接受缺 evidenceMode/objective_attempt kind/value.evidenceMode），候选按 G6 严格门槛、未改 P-204；多空 fill 数组契约待确认；真实 UI/localStorage/P-204 联动未做；原三脚本 333/333、1116/1116、15/15，relay --check PASS；Skill 升 v6（试跑 6 次）；无新派子智能体；未改 content/、应用/、正式题号、候选 JSON、项目总表.json、P-204/P-205。",
+  "parentAcceptance": {
+    "date": "2026-12-30",
+    "conclusion": "通过（第一～六棒独立验收均 PASS，候选层成立）；项目级未结项；按用户归档决定不再排活",
+    "receipt": "回执/P-200/20261230-父级验收收口-P203至P206.md",
+    "evidence": [
+      "check-samples 1116/1116",
+      "check-e04-e05-vectors 333/333",
+      "check-e04-e05-impl 169/169",
+      "check-p204-input 15/15",
+      "验收记录/P-203.md 第一～六棒"
+    ],
+    "gaps": [
+      "25 道候选未合入 active（SX-4-4 active 自动可判题=0）",
+      "E04/E05 应用层真实接入与 learning-evidence.json 契约登记未做",
+      "E06 未启动",
+      "第六棒 4 项 L1 代码边界待 P-401/主线",
+      "fill 多空数组契约待定"
+    ]
+  }
 }

@@ -5,11 +5,11 @@
   "version": "0.2.0",
   "status": "待核（全量 reviewStatus=待核；源卡 gsrc 未改；删本目录即回滚）",
   "generatedAt": "2026-12-29",
-  "generatedBy": "回执/P-206/build-exam-structured.mjs（+ pipeline-v0.2.mjs）",
+  "generatedBy": "回执/P-206/build-exam-structured.mjs（+ pipeline-v0.3.mjs）",
   "recordSchema": "shouzhong/p206/exam-method/v0.1",
   "schemaFile": "schema.v0.2.json",
   "schemaSha256": "a0a36443f816beb58cc81e854fdd56787debc19c4a37e73d4846873de11d304a",
-  "extractorVersion": "v0.2-candidate",
+  "extractorVersion": "v0.3",
   "threshold": 120,
   "totalRecords": 825,
   "subjectOrder": [
@@ -27,67 +27,67 @@
       "subject": "语文",
       "subjectCode": "YW",
       "count": 46,
-      "bytes": 255122,
-      "sha256": "98ea0e23ecc38ae040d6d5f9b1718451841b7c88109abbbd9f9a2244ce7476bc"
+      "bytes": 254942,
+      "sha256": "1382a1ed2a15932bb4320ebc9160db2e30af45533f301786369d0e0402afa4b7"
     },
     {
       "name": "SX.json",
       "subject": "数学",
       "subjectCode": "SX",
       "count": 76,
-      "bytes": 372853,
-      "sha256": "d98c572817c886ba97a4edd29335146a4d9923ce106434bb93851d6596dcb486"
+      "bytes": 372592,
+      "sha256": "0c0ef7256e553031bd5fd0530e9955b2dcb74fc2533eac0d5f7bbbac6d5b705e"
     },
     {
       "name": "YY.json",
       "subject": "英语",
       "subjectCode": "YY",
       "count": 68,
-      "bytes": 324631,
-      "sha256": "fd4ff0474b09ac2a4df93368cbde6aac26a23d7af128b9f6b826f4da1529c962"
+      "bytes": 324621,
+      "sha256": "cad5b36e95094f8ae2c9f4f890789eefd079b43584bc283d9ec81919e0611e47"
     },
     {
       "name": "WL.json",
       "subject": "物理",
       "subjectCode": "WL",
       "count": 363,
-      "bytes": 1810719,
-      "sha256": "a2a1cbc1329ad080791414eed537d8dee3baaeefa48e8693a4c4b93c8667708f"
+      "bytes": 1809810,
+      "sha256": "ed080ebf4f4fb6133cd2c78420bfb2b7df5868d0c9a8304a730fbf8993975b7c"
     },
     {
       "name": "HX.json",
       "subject": "化学",
       "subjectCode": "HX",
       "count": 15,
-      "bytes": 82643,
-      "sha256": "fce3eb8544cad09a111af4fbddcc2600864329e2e313a444980a8b4d92e900fc"
+      "bytes": 81945,
+      "sha256": "87f7a7c0637695c38cd4ae6793124ab553c046cb70ae7c201bd77b4ecc98a15b"
     },
     {
       "name": "SW.json",
       "subject": "生物",
       "subjectCode": "SW",
       "count": 251,
-      "bytes": 1230614,
-      "sha256": "951ff14b9efbf868bb6386f9801d628b39b7afa933d8035440f84d739581c4d7"
+      "bytes": 1230624,
+      "sha256": "4e218fc88e1a0819a17059e891a6f32bc2667558592d286cb507c27826c6cbac"
     },
     {
       "name": "unassigned.json",
       "subject": "未分科",
       "subjectCode": "unassigned",
       "count": 6,
-      "bytes": 29799,
-      "sha256": "21f3f086469f142ec9c83b0e4eeac7e21c5746acb4890b66470adfc527d5e4df"
+      "bytes": 29807,
+      "sha256": "0dc903446a8ce68f68afbe59b3751ab7d3993c5fbb4fda463e8695de80c0d5b3"
     }
   ],
   "sourceFileCount": 44,
   "sourceHashes": {
     "content/knowledge/boards/HX-B01.json": {
       "bytes": 276306,
-      "sha256": "cc560fec8b63ba09606b5e9d7e26a35a5d5b7e29aae75a7c39195d8be49830af"
+      "sha256": "ee38dbd3c2492b370fe1b6c391e0e8417a9cbeaebcbceee4a895a7fd60f337a1"
     },
     "content/knowledge/boards/HX-B02.json": {
       "bytes": 161588,
-      "sha256": "57560cf6660198d631b5921effad8db3ef0c553602f235dadb0f621606ef390e"
+      "sha256": "fb37290b3685f71a3ef8f9b8473450aa32053734f6112f1c753e9eb90ff82ac8"
     },
     "content/knowledge/boards/HX-B03.json": {
       "bytes": 86404,
@@ -111,7 +111,7 @@
     },
     "content/knowledge/boards/SW-B01.json": {
       "bytes": 380814,
-      "sha256": "b71671a205dd7a4a45d439cd1141e2f73e025d235895cf03e06165f11faabe03"
+      "sha256": "75157d802fb1b3d98656fa88bb594b410f5f3c364e416041755399b2fb0305d3"
     },
     "content/knowledge/boards/SW-B02.json": {
       "bytes": 105063,
@@ -151,7 +151,7 @@
     },
     "content/knowledge/boards/SX-B04.json": {
       "bytes": 102665,
-      "sha256": "d60e3e6fc7e55aa9a9478e4daf7589f1c0fb03361b07bce4a4ce92b2537e3d36"
+      "sha256": "23604bf7a34c20ff898faa129a3796c2141e680a88259928491373bae2538646"
     },
     "content/knowledge/boards/SX-B05.json": {
       "bytes": 696,
@@ -175,27 +175,27 @@
     },
     "content/knowledge/boards/WL-B01.json": {
       "bytes": 542648,
-      "sha256": "ff0b6ce55153fb650afe39f790cc44f18a00f4bdec7a37eb9a0c8f34aa30a2a8"
+      "sha256": "400a03b7bf7631e5c15baa60971f9a84382e8ec1065bebfba9ad423cd71aad86"
     },
     "content/knowledge/boards/WL-B02.json": {
       "bytes": 191436,
-      "sha256": "b661b7a06d34b361d43bc21251bda204f962b7f553da068c7a446948bc8419d2"
+      "sha256": "e9a004c8f7bc6e06091954c015a29090cd594dc269a3595b3be608dbedf2da95"
     },
     "content/knowledge/boards/WL-B03.json": {
       "bytes": 163463,
-      "sha256": "738d289d80e41cd2b86e2d72d3d570d5fdd5ddc21200f33517b6514ba088461f"
+      "sha256": "40fe8768f17d51c9fc2da7c20674929dc662c829a2a35bb71446e8f541728c36"
     },
     "content/knowledge/boards/WL-B04.json": {
-      "bytes": 448758,
-      "sha256": "60c4a1fb2863be5236dc489d73eca98a88659d0d9c7fb23da0f17b9c0097b608"
+      "bytes": 448755,
+      "sha256": "2f442e161cf3fb0c05b017dacf557f0b79444a07680cc3f1417773f9bd50b4a0"
     },
     "content/knowledge/boards/WL-B05.json": {
       "bytes": 47074,
       "sha256": "128f03ec8592c6a7a5f656eeec0f218c5a175760479b77bf3cd63f68e79b7bd7"
     },
     "content/knowledge/boards/WL-B06.json": {
-      "bytes": 285137,
-      "sha256": "374e5f1c9f22c894b6aa027bb5b882c36a9caeb63a1fd8d30027da733402092a"
+      "bytes": 285138,
+      "sha256": "6fd9901af0baa1f28555f3696c0031ce02eeb5872beb4a377b38df48c9e6a947"
     },
     "content/knowledge/boards/YW-B01.json": {
       "bytes": 11720,
@@ -254,8 +254,8 @@
       "sha256": "f113e2e8058b6f82fd6016b3a1c26e0609a13292210b7464bf48b6e4709951ad"
     },
     "content/knowledge/unassigned.json": {
-      "bytes": 43816,
-      "sha256": "2582ea1d9ef976ace60310732830b9d7b68c1ab399e724063fff4b7706b620b4"
+      "bytes": 43834,
+      "sha256": "3b5bde46b7ef2a185de927ae91b005d915034adda0a99c6e528c05a2c0371b8e"
     }
   },
   "sourceHashesUnchanged": true,
@@ -263,13 +263,13 @@
     "total": 825,
     "slices": {
       "angles": 1666,
-      "steps": 1802,
-      "pitfalls": 2640,
+      "steps": 1796,
+      "pitfalls": 2619,
       "motherQuestions": 884,
-      "examples": 942,
-      "total": 7934
+      "examples": 931,
+      "total": 7896
     },
-    "templateParts": 1802,
+    "templateParts": 1796,
     "maxSlice": {
       "length": 118,
       "id": "P206-EXAM-0759",
@@ -283,7 +283,7 @@
     "over120": 0,
     "longSlice": 0,
     "stepsMissing": 13,
-    "stepsSingle": 98,
+    "stepsSingle": 99,
     "pitfallsMissing": 0,
     "motherMissing": 0,
     "examplesMissing": 192,

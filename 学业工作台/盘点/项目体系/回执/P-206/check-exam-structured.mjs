@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildPayload, serialize, findWorkspace, SUBJECTS, EXPECTED_TOTAL } from './build-exam-structured.mjs';
-import * as pipeline from './pipeline-v0.2.mjs';
+import * as pipeline from './pipeline-v0.3.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WS = findWorkspace();
@@ -102,7 +102,7 @@ for (const f of rebuilt.files) {
 }
 ok('meta.stats 与实算完全一致', JSON.stringify(meta.stats) === JSON.stringify(built.stats));
 ok('超 120=0 / longSlice=0', meta.stats.over120 === 0 && meta.stats.longSlice === 0 && meta.stats.maxSlice.length === 118);
-ok('缺失统计匹配基线 13/98/0/0/192', meta.stats.stepsMissing === 13 && meta.stats.stepsSingle === 98 && meta.stats.pitfallsMissing === 0 && meta.stats.motherMissing === 0 && meta.stats.examplesMissing === 192);
+ok('缺失统计匹配基线 13/99/0/0/192', meta.stats.stepsMissing === 13 && meta.stats.stepsSingle === 99 && meta.stats.pitfallsMissing === 0 && meta.stats.motherMissing === 0 && meta.stats.examplesMissing === 192);
 
 /* 4. 逐条门禁（gaokaoOnly 子串、模板、缺失、长度） */
 let gateFail = 0;
@@ -136,7 +136,7 @@ for (const r of records) {
   if (ga.length <= 150) gateFail += 1;
 }
 ok('逐条严格门禁 0 失败（gaokao 逐字子串含 text/evidence/template.parts）', gateFail === 0, `gateFail=${gateFail}`);
-ok('gaokaoOnly 子串检查项 = 切片*2+模板part = 17670', gaokaoSubChecks === meta.stats.slices.total * 2 + meta.stats.templateParts, `${gaokaoSubChecks}/${meta.stats.slices.total * 2 + meta.stats.templateParts}`);
+ok('gaokaoOnly 子串检查项 = 切片*2+模板part = 17588', gaokaoSubChecks === meta.stats.slices.total * 2 + meta.stats.templateParts, `${gaokaoSubChecks}/${meta.stats.slices.total * 2 + meta.stats.templateParts}`);
 
 /* 5. E04 真实渲染 825 条 */
 const rendererMod = await import(pathToFileURL(path.join(HERE, 'e04/render-exam-method.js')).href);
@@ -200,7 +200,7 @@ for (const r of records) {
 }
 ok('E04 渲染成功 825/825 且 0 异常', renderSuccess === 825 && renderErrors === 0, `${renderSuccess}/${renderErrors}`);
 ok('E04 六字段结构/顺序/标签正确 825/825', structureFail === 0, `structureFail=${structureFail}`);
-ok('E04 渲染文本块总数 40343', textBlockTotal === 40343, String(textBlockTotal));
+ok('E04 渲染文本块总数 40293', textBlockTotal === 40293, String(textBlockTotal));
 ok('E04 全部渲染块≤120（无超阈值块）', overThresholdBlocks === 0 && maxBlock === 118, `max=${maxBlock}, over=${overThresholdBlocks}`);
 ok('E04 缺失占位 218 次（期望=实际=218，占位块校验 0 失败）', missingTotal === 218 && missingExpected === 218 && missingBlockFail === 0, `${missingTotal}/${missingExpected}/fail=${missingBlockFail}`);
 ok('E04 切片文本完整渲染无截断（缺项 0）', sliceMissingInHtml === 0, String(sliceMissingInHtml));

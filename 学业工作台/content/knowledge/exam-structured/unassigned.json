@@ -7,7 +7,7 @@
   "recordSchema": "shouzhong/p206/exam-method/v0.1",
   "schemaRef": "content/knowledge/exam-structured/schema.v0.2.json",
   "schemaSha256": "a0a36443f816beb58cc81e854fdd56787debc19c4a37e73d4846873de11d304a",
-  "extractorVersion": "v0.2-candidate",
+  "extractorVersion": "v0.3",
   "generatedAt": "2026-12-29",
   "count": 6,
   "records": [
@@ -15,7 +15,7 @@
       "schema": "shouzhong/p206/exam-method/v0.1",
       "id": "P206-EXAM-0820",
       "cardId": "SW-GN-018",
-      "name": "脱水缩",
+      "name": "脱水缩合",
       "subject": "未分科",
       "boardId": "unassigned",
       "source": {
@@ -191,7 +191,7 @@
       "schema": "shouzhong/p206/exam-method/v0.1",
       "id": "P206-EXAM-0822",
       "cardId": "SW-GN-294",
-      "name": "氧化型",
+      "name": "氧化型辅酶Ⅰ",
       "subject": "未分科",
       "boardId": "unassigned",
       "source": {
@@ -268,7 +268,7 @@
       "schema": "shouzhong/p206/exam-method/v0.1",
       "id": "P206-EXAM-0823",
       "cardId": "SW-GN-298",
-      "name": "类囊",
+      "name": "类囊体",
       "subject": "未分科",
       "boardId": "unassigned",
       "source": {
@@ -345,7 +345,7 @@
       "schema": "shouzhong/p206/exam-method/v0.1",
       "id": "P206-EXAM-0824",
       "cardId": "SW-GN-301",
-      "name": "自变",
+      "name": "自变量",
       "subject": "未分科",
       "boardId": "unassigned",
       "source": {

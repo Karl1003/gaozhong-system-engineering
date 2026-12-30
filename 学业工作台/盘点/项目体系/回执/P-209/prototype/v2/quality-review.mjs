@@ -250,6 +250,28 @@ export const REVIEW_NOTES = Object.freeze({
     'P206-EXAM-0795': { verdict: 'pass', note: '题干要点逐条编号成提纲，每条配具体信息，成文后逐条回勾；防漏隐含要点、合并要点或写无关内容；任务点覆盖是应用文主要分档依据；正确。' },
     'P206-EXAM-0799': { verdict: 'pass', note: '演讲稿面向在场听众：有称呼问候、背景或设问引入、两到三个论点配例、呼吁或致谢收尾；不能通篇书面语、漏称呼与致谢；正确。' },
     'P206-EXAM-0803': { verdict: 'pass', note: '读原文找出人物、冲突、伏笔与情感走向，由两段首句反推各段情节任务（第一段推进冲突、第二段解决并升华），每段写三四个动作节点；防脱离原文或首段写结局；正确。' }
+  }),
+  eleventhBatch: Object.freeze({
+    'P206-EXAM-0004': { verdict: 'pass', note: '离子反应以溶液中某些离子数目减少为判据（与氧化还原看电子转移并行）；书写先找真正参加反应的微粒，强电解质拆、弱电解质/沉淀/气体保留化学式并核对守恒；与难溶物部分溶解、浓稀硫酸拆写等易错点核过；正确。' },
+    'P206-EXAM-0009': { verdict: 'pass', note: '周期是横行、由核外电子层数决定；主族由最外层电子数定族序数（本卡以短周期主族推断为主）；各周期容量 2、8、8、18、18、32 正确；用原子序数依次减周期容量定位周期与主族的方法核过；正确。' },
+    'P206-EXAM-0012': { verdict: 'pass', note: '分子间作用力（含氢键）为分子间弱相互作用、数量级几到几十 kJ·mol⁻¹，只影响熔沸点等物理性质；化学键为分子内强相互作用、决定化学性质；H₂O 与 H₂S 沸点比较先看氢键核过；正确。' },
+    'P206-EXAM-0013': { verdict: 'pass', note: '卤素位于第ⅦA 族、最外层 7 个电子、易得电子显氧化性；同族从上到下电子层数增多、原子半径增大，单质氧化性 F₂>Cl₂>Br₂>I₂；与碱金属最外层 1 个电子的边界核过；正确。' },
+    'P206-EXAM-0014': { verdict: 'pass', note: '不同种原子成键、共用电子对偏向电负性大的一方为极性共价键；键有极性≠分子有极性，由键的极性与空间构型（对称性、孤对电子）共同决定，CO₂、CH₄、BF₃ 反例核过；正确。' },
+    'P206-EXAM-0343': { verdict: 'pass', note: '作用力与反作用力性质相同、大小相等、方向相反、作用在两个不同物体、同时产生同时消失，不能求合力；与平衡力（同一物体、性质可不同）边界核过；正确。' },
+    'P206-EXAM-0346': { verdict: 'pass', note: '作用力与反作用力是同一次相互作用的两侧、互为对方，称谁为作用力只取决于选谁作研究对象；与「质量大受力大、先有作用后有反作用」易错点对照核过；正确。' },
+    'P206-EXAM-0349': { verdict: 'pass', note: '形变是物体形状或体积的改变、位移是位置的变化，属两个不同物理量；微小形变虽不可见仍能产生弹力；与弹力方向（垂直接触面指向恢复原状）核过；正确。' },
+    'P206-EXAM-0350': { verdict: 'pass', note: '接触力须同时满足接触与挤压（形变），弹力、摩擦力归此类；重力、电场力、磁场力为场力、无需接触；与「接触即有弹力」易错点核过；正确。' },
+    'P206-EXAM-0356': { verdict: 'pass', note: '重心是物体各部分所受重力的等效作用点，由质量分布与形状共同决定；质量均匀且形状规则时与几何中心重合，重心不一定在物体上；悬挂法两悬线交点核过；正确。' },
+    'P206-EXAM-0358': { verdict: 'pass', note: '匀加速直线运动加速度不变且与速度同向；v-t 图倾斜、位移看面积或用 x=v0t+½at²，不能沿用匀速式 x=vt；与匀减速共用公式体系（a 取负）；核过；正确。' },
+    'P206-EXAM-0360': { verdict: 'pass', note: '安全距离=反应时间内匀速位移 v·t反 + 制动距离；制动距离只是刹车后减速位移；常见漏反应段、把 a 直接当 μg 的易错点核过；正确。' },
+    'P206-EXAM-0363': { verdict: 'pass', note: '基本量不依赖其他物理量定义、可独立测量（力学取长度、质量、时间）；速度、加速度属导出量；与基本单位、国际单位制七个基本量的区别核过；正确。' },
+    'P206-EXAM-0365': { verdict: 'pass', note: '导出单位由基本量按定义式或定律式组合化简，1 N=1 kg·m/s²、1 J=1 kg·m²/s² 正确；与基本量分层（物理量层 vs 单位层）核过；正确。' },
+    'P206-EXAM-0373': { verdict: 'pass', note: '参考系是据以观察运动的实物（地面、车厢等），坐标系是定量描述位置的数学框架；先选参考系再建坐标系，两者不能混；核过；正确。' },
+    'P206-EXAM-0374': { verdict: 'pass', note: '平均速度=位移/时间、对应一段过程；瞬时速度是 Δt→0 的极限、对应某一时刻；只有匀速运动中两者相等；用路程代替位移、非匀变速取算术平均的易错点核过；正确。' },
+    'P206-EXAM-0378': { verdict: 'pass', note: '速度是位移与时间的比值、矢量、方向与位移同向；速率是速度的大小、标量；速度大不代表加速度大；核过；正确。' },
+    'P206-EXAM-0379': { verdict: 'pass', note: '共点力平衡的本质是合力为零（a=0），正交分解后 Fx=0、Fy=0；刚体力矩平衡还须 ΣM=0，不能由合力为零替代；与牛顿第二定律边界核过；正确。' },
+    'P206-EXAM-0384': { verdict: 'pass', note: '劲度系数 k 由弹簧自身材料、匝数、粗细等决定，F=kx 中 x 为形变量；k 越大弹簧越硬，不与弹簧长度成反比；F–x 图像斜率求 k 核过；正确。' },
+    'P206-EXAM-0388': { verdict: 'pass', note: '初速度是所取过程开始时刻的速度，末速度是结束时刻的速度；同一运动分段不同身份互换，由过程区间而非时间先后决定；分段问题须核方向（矢量）核过；正确。' }
   })
 });
 
@@ -336,6 +358,12 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-30')
     const n = REVIEW_NOTES.tenthBatch[id];
     return { ...x, category: 'tenth-batch', verdict: n.verdict, note: n.note };
   });
+  const eleventhBatch = Object.keys(REVIEW_NOTES.eleventhBatch).sort().map((id) => {
+    const x = byId.get(id);
+    if (!x) throw new Error('第十一批条目不存在：' + id);
+    const n = REVIEW_NOTES.eleventhBatch[id];
+    return { ...x, category: 'eleventh-batch', verdict: n.verdict, note: n.note };
+  });
   const priorityIds = new Set([...long, ...variant].map((x) => x.id));
   const spotIds = new Set(spotChecks.map((x) => x.id));
   const batch2Ids = new Set(secondBatch.map((x) => x.id));
@@ -347,10 +375,11 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-30')
   const batch8Ids = new Set(eighthBatch.map((x) => x.id));
   const batch9Ids = new Set(ninthBatch.map((x) => x.id));
   const batch10Ids = new Set(tenthBatch.map((x) => x.id));
-  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids, ...batch3Ids, ...batch4Ids, ...batch5Ids, ...batch6Ids, ...batch7Ids, ...batch8Ids, ...batch9Ids, ...batch10Ids]);
-  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size + batch3Ids.size + batch4Ids.size + batch5Ids.size + batch6Ids.size + batch7Ids.size + batch8Ids.size + batch9Ids.size + batch10Ids.size) throw new Error('审校批次存在重复条目');
+  const batch11Ids = new Set(eleventhBatch.map((x) => x.id));
+  const factIds = new Set([...priorityIds, ...spotIds, ...batch2Ids, ...batch3Ids, ...batch4Ids, ...batch5Ids, ...batch6Ids, ...batch7Ids, ...batch8Ids, ...batch9Ids, ...batch10Ids, ...batch11Ids]);
+  if (factIds.size !== priorityIds.size + spotIds.size + batch2Ids.size + batch3Ids.size + batch4Ids.size + batch5Ids.size + batch6Ids.size + batch7Ids.size + batch8Ids.size + batch9Ids.size + batch10Ids.size + batch11Ids.size) throw new Error('审校批次存在重复条目');
   const verdictCounts = {};
-  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch, ...thirdBatch, ...fourthBatch, ...fifthBatch, ...sixthBatch, ...seventhBatch, ...eighthBatch, ...ninthBatch, ...tenthBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
+  for (const x of [...long, ...variant, ...spotChecks, ...secondBatch, ...thirdBatch, ...fourthBatch, ...fifthBatch, ...sixthBatch, ...seventhBatch, ...eighthBatch, ...ninthBatch, ...tenthBatch, ...eleventhBatch]) verdictCounts[x.verdict] = (verdictCounts[x.verdict] || 0) + 1;
   const recordsOut = rows.map((x) => ({
     id: x.id,
     subject: x.subject,
@@ -358,12 +387,12 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-30')
     name: x.name,
     len: x.len,
     structure: 'pass',
-    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : (batch3Ids.has(x.id) ? 'third-batch-checked' : (batch4Ids.has(x.id) ? 'fourth-batch-checked' : (batch5Ids.has(x.id) ? 'fifth-batch-checked' : (batch6Ids.has(x.id) ? 'sixth-batch-checked' : (batch7Ids.has(x.id) ? 'seventh-batch-checked' : (batch8Ids.has(x.id) ? 'eighth-batch-checked' : (batch9Ids.has(x.id) ? 'ninth-batch-checked' : (batch10Ids.has(x.id) ? 'tenth-batch-checked' : 'structural-only'))))))))))
+    factReview: priorityIds.has(x.id) ? 'priority-checked' : (spotIds.has(x.id) ? 'spot-checked' : (batch2Ids.has(x.id) ? 'second-batch-checked' : (batch3Ids.has(x.id) ? 'third-batch-checked' : (batch4Ids.has(x.id) ? 'fourth-batch-checked' : (batch5Ids.has(x.id) ? 'fifth-batch-checked' : (batch6Ids.has(x.id) ? 'sixth-batch-checked' : (batch7Ids.has(x.id) ? 'seventh-batch-checked' : (batch8Ids.has(x.id) ? 'eighth-batch-checked' : (batch9Ids.has(x.id) ? 'ninth-batch-checked' : (batch10Ids.has(x.id) ? 'tenth-batch-checked' : (batch11Ids.has(x.id) ? 'eleventh-batch-checked' : 'structural-only')))))))))))
   }));
   return {
-    schema: 'p209-quality-review/v10',
+    schema: 'p209-quality-review/v11',
     generatedAt,
-    scope: '全库 825 条：结构全检 825/825；人工事实审校 224 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10；第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10；第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10；第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10；第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10；第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10；第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10）= 224 条；其余 601 条仅结构全检，未逐条专家复审。',
+    scope: '全库 825 条：结构全检 825/825；人工事实审校 244 条（优先 34：>100 字长句 19 + v3.6 新增 162 条中措辞变体 15；数值/定义抽查 10；第二批扩面 20：物理数值/公式 10 + 生物定义/过程 10；第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10；第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10；第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10；第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10；第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10；第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10；第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10；第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10；第十一批扩面 20：化学剩余 5 条全部补完 + 物理力学基础 15 条）= 244 条；其余 581 条仅结构全检，未逐条专家复审。',
     total: rows.length,
     summary: {
       structureChecked: rows.length,
@@ -380,6 +409,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-30')
       eighthBatch: eighthBatch.length,
       ninthBatch: ninthBatch.length,
       tenthBatch: tenthBatch.length,
+      eleventhBatch: eleventhBatch.length,
       factChecked: factIds.size,
       structuralOnly: rows.length - factIds.size,
       defects: 0,
@@ -397,6 +427,7 @@ export function buildQualityReview(records, levelOf, generatedAt = '2026-12-30')
     eighthBatch,
     ninthBatch,
     tenthBatch,
+    eleventhBatch,
     records: recordsOut
   };
 }
@@ -409,8 +440,8 @@ export function renderQualityReview(review, escapeHtml) {
 <p class="p2-audit-note">审校：${escapeHtml(x.note)}</p>
 </li>`;
   const section = (title, list, kind, hint) => `<section class="p2-audit-sec"><h4>${title}<small>${hint}</small></h4><ol class="p2-audit-list">${list.map((x) => item(x, kind)).join('')}</ol></section>`;
-  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-batch3="${s.thirdBatch}" data-audit-batch4="${s.fourthBatch}" data-audit-batch5="${s.fifthBatch}" data-audit-batch6="${s.sixthBatch}" data-audit-batch7="${s.seventhBatch}" data-audit-batch8="${s.eighthBatch}" data-audit-batch9="${s.ninthBatch}" data-audit-batch10="${s.tenthBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
-<summary><b>质量审校清单 v4.7</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}；第三批 ${s.thirdBatch}；第四批 ${s.fourthBatch}；第五批 ${s.fifthBatch}；第六批 ${s.sixthBatch}；第七批 ${s.seventhBatch}；第八批 ${s.eighthBatch}；第九批 ${s.ninthBatch}；第十批 ${s.tenthBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
+  return `<details class="p2-audit" id="p2-audit" data-audit-total="${review.total}" data-audit-priority="${s.priorityChecked}" data-audit-long="${s.long}" data-audit-variant="${s.wordingVariant}" data-audit-spot="${s.spotChecked}" data-audit-batch2="${s.secondBatch}" data-audit-batch3="${s.thirdBatch}" data-audit-batch4="${s.fourthBatch}" data-audit-batch5="${s.fifthBatch}" data-audit-batch6="${s.sixthBatch}" data-audit-batch7="${s.seventhBatch}" data-audit-batch8="${s.eighthBatch}" data-audit-batch9="${s.ninthBatch}" data-audit-batch10="${s.tenthBatch}" data-audit-batch11="${s.eleventhBatch}" data-audit-fact="${s.factChecked}" data-audit-defects="${s.defects}">
+<summary><b>质量审校清单 v4.8</b><span>结构全检 <strong>${s.structureChecked}</strong> / ${review.total} · 人工事实审校 <strong>${s.factChecked}</strong> 条（优先 ${s.priorityChecked}：长句 ${s.long} + 措辞变体 ${s.wordingVariant}；抽查 ${s.spotChecked}；扩面 ${s.secondBatch}；第三批 ${s.thirdBatch}；第四批 ${s.fourthBatch}；第五批 ${s.fifthBatch}；第六批 ${s.sixthBatch}；第七批 ${s.seventhBatch}；第八批 ${s.eighthBatch}；第九批 ${s.ninthBatch}；第十批 ${s.tenthBatch}；第十一批 ${s.eleventhBatch}）· 发现缺陷 <strong>${s.defects}</strong> · 展开看逐条审校</span></summary>
 <div class="p2-audit-body">
 <p class="p2-audit-scope">审校口径：${escapeHtml(review.scope)} 每条附审校结论与「看卡」按钮，点「看卡」会自动切到全部并打开对应考法卡。结构全检 = 去重 / 引号括号配平 / 占位 / 句末标点 / 长度五项；人工事实审校 = 逐条对照原卡 value / gaokao 与学科定义核数值、规则、边界。</p>
 ${section('一、超 100 字长句 · ' + s.long + ' 条', review.long, 'long', '优先看是否因要点太多而失焦；本次 19 条全部通过')}
@@ -425,6 +456,7 @@ ${section('九、第七批扩面 · ' + s.seventhBatch + ' 条', review.seventhB
 ${section('十、第八批扩面 · ' + s.eighthBatch + ' 条', review.eighthBatch, 'batch8', '从 structural-only 扩面：数学函数/不等式 10 + 语文阅读与写作 10，逐条核定义、条件、规则与适用边界')}
 ${section('十一、第九批扩面 · ' + s.ninthBatch + ' 条', review.ninthBatch, 'batch9', '从 structural-only 扩面：数学三角函数/对数 10 + 物理力与圆周运动 10，逐条核公式、符号、条件与适用边界')}
 ${section('十二、第十批扩面 · ' + s.tenthBatch + ' 条', review.tenthBatch, 'batch10', '从 structural-only 扩面：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10，逐条核概念、规则、文体与适用边界')}
+${section('十三、第十一批扩面 · ' + s.eleventhBatch + ' 条', review.eleventhBatch, 'batch11', '从 structural-only 扩面：化学剩余 5 条全部补完（0004/0009/0012/0013/0014）+ 物理力学基础 15 条（力与运动/单位制/参考系），逐条核定义、公式、条件与适用边界')}
 </div>
 </details>`;
 }

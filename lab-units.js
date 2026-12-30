@@ -1,0 +1,404 @@
+/* lab-units.js · 最小单位与组装规则引擎（LabUnits）
+   设计原则：每个学科先定“最小组成单位”，再用配方（数量 + 顺序 + 连接/约束）组装成产物；
+   换产物只换配方，不重写单位库。纯数据 / 规则 API 可在 Node 中 require，浏览器挂 window.LabUnits。 */
+(function(root){
+  'use strict';
+  var VERSION = '1.0.0';
+  var SUBJECT_ORDER = ['bio','chem','phy','math'];
+
+  function unit(id,name,symbol,color,shape,role,note,extra){
+    var u={id:id,name:name,symbol:symbol,color:color,shape:shape,role:role,note:note};
+    if(extra) Object.keys(extra).forEach(function(k){ u[k]=extra[k]; });
+    return u;
+  }
+  function recipe(id,subject,name,product,formula,rule,steps,slots,bondLabel,note,linkTab,kitKey){
+    return {id:id,subject:subject,name:name,product:product,formula:formula,rule:rule,steps:steps,
+      slots:slots.map(function(s){ return {unit:s[0],count:s[1],label:s[2]||''}; }),
+      bondLabel:bondLabel||'',note:note||'',linkTab:linkTab||'',kitKey:kitKey||''};
+  }
+  function cmp(id,subject,title,cols,rows,verdict,units){
+    return {id:id,subject:subject,title:title,cols:cols,rows:rows,verdict:verdict,units:units||[]};
+  }
+
+  /* ================= 生物：单体 → 大分子 → 结构 → 细胞 ================= */
+  var BIO_UNITS = [
+    unit('bio-amino','氨基酸','AA','#4aa8ff','sphere','分子单体','蛋白质的基本单位；至少含一个氨基和一个羧基，连在同一个中心碳原子上（还有 R 基）。'),
+    unit('bio-nucleotide','核苷酸','NT','#f0b429','chip','分子单体','核酸的基本单位；由一分子磷酸、一分子五碳糖和一分子含氮碱基组成。'),
+    unit('bio-glucose','葡萄糖','C₆H₁₂O₆','#39b97c','hex','单糖','细胞生命活动的主要能源物质；也是淀粉、糖原、纤维素的基本组成单位。'),
+    unit('bio-glycerol','甘油','C₃H₈O₃','#9b7bf0','rod','脂质组件','三碳骨架，与脂肪酸经酯键结合形成脂肪；也是磷脂的骨架成分。'),
+    unit('bio-fattyacid','脂肪酸','R—COOH','#ef8a5d','rod','脂质组件','含长碳氢链和羧基；与甘油结合形成脂肪，与甘油、磷酸结合形成磷脂。'),
+    unit('bio-membrane','细胞膜','膜','#2ec4c9','ring','细胞结构','主要由磷脂双分子层和蛋白质构成，控制物质进出并进行信息交流；原核、真核细胞都有。'),
+    unit('bio-cytoplasm','细胞质基质','质','#7dd3fc','square','细胞结构','细胞内除细胞器外的液体环境，进行多种代谢反应。'),
+    unit('bio-ribosome','核糖体','rRNA+蛋白','#f472b6','sphere','细胞器','蛋白质合成的场所；原核细胞和真核细胞共有的细胞器（无膜结构）。'),
+    unit('bio-nucleus','细胞核','核','#8b5cf6','ring','细胞器','真核细胞遗传信息库、细胞代谢和遗传的控制中心；有核膜、核仁、染色质。'),
+    unit('bio-nucleoid','拟核','环状DNA','#c084fc','ring','原核结构','原核细胞环状 DNA 集中的区域，无核膜、无核仁，不是细胞核。'),
+    unit('bio-mitochondrion','线粒体','双层膜','#ef5d5d','rod','细胞器','有氧呼吸的主要场所，含少量 DNA 和核糖体；真核细胞有，原核细胞无。'),
+    unit('bio-chloroplast','叶绿体','双层膜','#22c55e','rod','细胞器','绿色植物光合作用的场所，含叶绿素、类胡萝卜素和少量 DNA；原核蓝细菌无叶绿体但能光合。'),
+    unit('bio-cellwall','细胞壁','壁','#b6c2d2','square','细胞结构','植物细胞壁主要含纤维素和果胶；细菌细胞壁主要含肽聚糖；支原体无细胞壁。'),
+    unit('bio-dna','DNA','脱氧核糖核酸','#60a5fa','wave','生物大分子','主要脱氧核糖核苷酸聚合而成的双链分子，储存遗传信息。'),
+    unit('bio-rna','RNA','核糖核酸','#fbbf24','wave','生物大分子','核糖核苷酸聚合成的单链分子，参与遗传信息传递和蛋白质合成。')
+  ];
+  var BIO_RECIPES = [
+    recipe('bio-protein','bio','蛋白质（多肽链）','多肽 / 蛋白质','(氨基酸)n',
+      '氨基酸之间通过脱水缩合形成肽键（—CO—NH—），n 个氨基酸连成多肽链，再盘曲折叠成蛋白质。',
+      ['选氨基酸模块','相邻氨基酸脱水缩合生成肽键','重复聚合形成多肽链','盘曲折叠成蛋白质空间结构'],
+      [['bio-amino',4,'氨基酸残基']],'肽键（脱水缩合）',
+      '示意用 4 个氨基酸表示 n 个氨基酸的聚合；真实蛋白质由 20 种氨基酸按特定顺序组成。','',''),
+    recipe('bio-nucleic','bio','核酸（DNA / RNA）','核酸链','(核苷酸)n',
+      '核苷酸之间通过磷酸二酯键连接成核苷酸链；DNA 通常为双链，RNA 通常为单链。',
+      ['选核苷酸模块','相邻核苷酸形成磷酸二酯键','聚合成长链','DNA 双链 / RNA 单链并有空间折叠'],
+      [['bio-nucleotide',4,'核苷酸残基']],'磷酸二酯键',
+      '示意 4 个核苷酸；DNA 与 RNA 的差异在五碳糖、碱基和链数，见下方对比。','',''),
+    recipe('bio-polysaccharide','bio','多糖（淀粉 / 糖原 / 纤维素）','多糖','(C₆H₁₀O₅)n',
+      '葡萄糖通过脱水缩合形成糖苷键，聚合成长链；连接方式与分支不同形成淀粉、糖原、纤维素。',
+      ['选葡萄糖模块','相邻葡萄糖脱水缩合','聚合成长链','按连接方式/分支形成不同多糖'],
+      [['bio-glucose',4,'葡萄糖残基']],'糖苷键（脱水缩合）',
+      '淀粉、糖原、纤维素的基本单位都是葡萄糖，但空间连接和分支方式不同，功能也不同。','',''),
+    recipe('bio-lipid','bio','脂肪（甘油三酯）','脂肪','C₃H₅(OOCR)₃',
+      '1 分子甘油与 3 分子脂肪酸经酯键结合形成脂肪，同时脱去 3 分子水。',
+      ['选甘油骨架','连接 3 个脂肪酸','酯键形成脂肪','储存能量 / 保温 / 缓冲'],
+      [['bio-glycerol',1,'甘油骨架'],['bio-fattyacid',3,'脂肪酸']],'酯键',
+      '脂肪不是由同一单体重复聚合的聚合物，而是甘油与脂肪酸组装而成；磷脂还需磷酸基团。','',''),
+    recipe('bio-cell-animal','bio','真核细胞（动物型示意）','动物细胞','细胞',
+      '细胞膜包裹细胞质基质，细胞核控制遗传，线粒体供能，核糖体合成蛋白质，DNA 储存在细胞核中。',
+      ['细胞膜形成边界','细胞质基质容纳细胞器','细胞核 + DNA 控制遗传','核糖体、线粒体分工协作'],
+      [['bio-membrane',1,'细胞膜'],['bio-cytoplasm',1,'细胞质基质'],['bio-ribosome',1,'核糖体'],['bio-nucleus',1,'细胞核'],['bio-mitochondrion',1,'线粒体'],['bio-dna',1,'细胞核 DNA']],'组成（分工协作）',
+      '动物细胞无细胞壁、无叶绿体，成熟细胞无大液泡；植物细胞和原核细胞对照见下方。','',''),
+    recipe('bio-cell-plant','bio','真核细胞（植物型示意）','植物细胞','细胞',
+      '在真核细胞基础上增加细胞壁、叶绿体（绿色部分）和大液泡，体现植物细胞的结构特点。',
+      ['细胞壁提供支持保护','细胞膜 + 细胞质基质','细胞核 + 线粒体 + 叶绿体','核糖体合成蛋白质'],
+      [['bio-cellwall',1,'细胞壁'],['bio-membrane',1,'细胞膜'],['bio-cytoplasm',1,'细胞质基质'],['bio-ribosome',1,'核糖体'],['bio-nucleus',1,'细胞核'],['bio-mitochondrion',1,'线粒体'],['bio-chloroplast',1,'叶绿体（绿色部分）'],['bio-dna',1,'细胞核 DNA']],'组成（分工协作）',
+      '叶绿体只存在于绿色植物细胞；成熟植物细胞有大液泡；低等植物还有中心体。','',''),
+    recipe('bio-cell-prok','bio','原核细胞（细菌型示意）','原核细胞','原核细胞',
+      '细胞膜、细胞质基质、核糖体和拟核（环状 DNA）构成原核细胞，没有核膜包被的细胞核和膜结合细胞器。',
+      ['细胞膜形成边界','细胞质基质 + 核糖体','环状 DNA 集中在拟核','多数还有细胞壁（支原体无）'],
+      [['bio-membrane',1,'细胞膜'],['bio-cytoplasm',1,'细胞质基质'],['bio-ribosome',1,'核糖体'],['bio-dna',1,'拟核环状 DNA']],'组成（分工协作）',
+      '原核细胞只有核糖体这一种细胞器；蓝细菌无叶绿体但含光合片层与叶绿素、藻蓝素。','','')
+  ];
+  var BIO_COMPARES = [
+    cmp('bio-cmp-cell','bio','真核细胞 vs 原核细胞',['真核细胞','原核细胞'],[
+      {dim:'细胞核',a:'有以核膜为界限的细胞核（有核仁、染色质）',b:'无核膜，只有拟核（环状 DNA 集中区域）'},
+      {dim:'细胞器',a:'有核糖体、线粒体、叶绿体、内质网、高尔基体等',b:'只有核糖体（无膜结合细胞器）'},
+      {dim:'细胞壁',a:'动物无；植物为纤维素和果胶；真菌为几丁质',b:'多数细菌为肽聚糖；支原体无细胞壁'},
+      {dim:'遗传物质',a:'DNA 与蛋白质结合成染色质/染色体',b:'DNA 裸露、环状，可含小环状质粒'},
+      {dim:'增殖方式',a:'有丝分裂、减数分裂、无丝分裂',b:'二分裂'},
+      {dim:'代表生物',a:'动物、植物、真菌',b:'细菌、蓝细菌、支原体'}
+    ],'根本区别：有无以核膜为界限的细胞核。病毒无细胞结构，两者都不是。',['bio-membrane','bio-ribosome','bio-nucleus','bio-nucleoid']),
+    cmp('bio-cmp-plant-animal','bio','植物细胞 vs 动物细胞',['植物细胞','动物细胞'],[
+      {dim:'细胞壁',a:'有（纤维素和果胶）',b:'无'},
+      {dim:'叶绿体',a:'绿色部分有',b:'无'},
+      {dim:'液泡',a:'成熟细胞有大液泡',b:'一般无（或很小）'},
+      {dim:'中心体',a:'低等植物有',b:'有'},
+      {dim:'储能多糖',a:'淀粉',b:'糖原'},
+      {dim:'共同结构',a:'细胞膜、细胞质、细胞核、线粒体、核糖体、内质网、高尔基体',b:'细胞膜、细胞质、细胞核、线粒体、核糖体、内质网、高尔基体'}
+    ],'植物细胞“三件套”差异：细胞壁、叶绿体、大液泡；呼吸与遗传的共有结构两边都有。',['bio-cellwall','bio-chloroplast','bio-membrane','bio-nucleus']),
+    cmp('bio-cmp-dna-rna','bio','DNA vs RNA',['DNA','RNA'],[
+      {dim:'五碳糖',a:'脱氧核糖',b:'核糖'},
+      {dim:'含氮碱基',a:'A、T、C、G',b:'A、U、C、G'},
+      {dim:'链结构',a:'通常双螺旋双链',b:'通常单链（可局部折叠）'},
+      {dim:'分布',a:'主要在细胞核，线粒体/叶绿体也有',b:'主要在细胞质'},
+      {dim:'功能',a:'遗传信息的主要载体',b:'传递遗传信息、参与蛋白质合成'}
+    ],'先看五碳糖和碱基：DNA 有 T 无 U，RNA 有 U 无 T；再记链数与分布。',['bio-dna','bio-rna','bio-nucleotide']),
+    cmp('bio-cmp-protein-nucleic','bio','蛋白质 vs 核酸',['蛋白质','核酸'],[
+      {dim:'基本单位',a:'氨基酸',b:'核苷酸'},
+      {dim:'连接方式',a:'肽键（脱水缩合）',b:'磷酸二酯键'},
+      {dim:'主要元素',a:'C、H、O、N（部分含 S）',b:'C、H、O、N、P'},
+      {dim:'主要功能',a:'生命活动的主要承担者（结构、催化、运输、调节、免疫）',b:'遗传信息的携带者，参与遗传信息传递与表达'}
+    ],'两者的最小单位不同、连接键不同、功能不同；都由单体聚合而成。',['bio-amino','bio-nucleotide','bio-dna','bio-rna']),
+    cmp('bio-cmp-monomer-polymer','bio','单体 vs 聚合物',['单体 / 基本单位','聚合物 / 组装产物'],[
+      {dim:'蛋白质线',a:'氨基酸',b:'多肽 / 蛋白质'},
+      {dim:'核酸线',a:'核苷酸',b:'DNA / RNA'},
+      {dim:'多糖线',a:'葡萄糖',b:'淀粉 / 糖原 / 纤维素'},
+      {dim:'脂质线',a:'甘油 + 脂肪酸',b:'脂肪（甘油三酯，非严格聚合物）'},
+      {dim:'连接与方向',a:'脱水缩合（或酯化）',b:'水解可拆回单体；顺序/分支不同则产物不同'}
+    ],'抓“最小单位—连接方式—空间结构—功能”四步，就能把生物大分子串成一条线。',['bio-amino','bio-nucleotide','bio-glucose','bio-glycerol','bio-fattyacid'])
+  ];
+
+  /* ================= 化学：原子 / 离子 / 电子 → 分子 / 晶体 ================= */
+  var CHEM_UNITS = [
+    unit('chem-H','氢原子','H','#e8eef6','sphere','原子','相对半径 0.32 · 常见价键数 1',{ink:'#101820',radius:0.32}),
+    unit('chem-C','碳原子','C','#5d6775','sphere','原子','相对半径 0.62 · 常见价键数 4',{ink:'#ffffff',radius:0.62}),
+    unit('chem-N','氮原子','N','#4f7fe8','sphere','原子','相对半径 0.58 · 常见价键数 3',{ink:'#ffffff',radius:0.58}),
+    unit('chem-O','氧原子','O','#ef5350','sphere','原子','相对半径 0.55 · 常见价键数 2',{ink:'#ffffff',radius:0.55}),
+    unit('chem-F','氟原子','F','#5fd38d','sphere','原子','相对半径 0.50 · 常见价键数 1',{ink:'#082016',radius:0.50}),
+    unit('chem-Cl','氯原子','Cl','#34b37a','sphere','原子','相对半径 0.80 · 常见价键数 1',{ink:'#04170e',radius:0.80}),
+    unit('chem-S','硫原子','S','#e2b93b','sphere','原子','相对半径 0.88 · 常见价键数 2/6',{ink:'#241b04',radius:0.88}),
+    unit('chem-Na','钠原子/离子','Na','#a78bfa','sphere','离子/原子','Na 原子易失 1 个电子形成 Na⁺',{ink:'#120c22',radius:1.15}),
+    unit('chem-Ca','钙原子/离子','Ca','#c7a252','sphere','离子/原子','Ca 原子易失 2 个电子形成 Ca²⁺',{ink:'#241a05',radius:1.05}),
+    unit('chem-Fe','铁原子/离子','Fe','#d97742','sphere','离子/原子','常见 Fe²⁺ / Fe³⁺',{ink:'#ffffff',radius:0.78}),
+    unit('chem-Cu','铜原子/离子','Cu','#c47a4d','sphere','离子/原子','常见 Cu²⁺',{ink:'#ffffff',radius:0.76}),
+    unit('chem-electron','电子','e⁻','#ffe066','sphere','亚原子粒子','带 1 个单位负电荷，质量极小；原子核外电子排布决定化学性质。',{ink:'#3a2a00',radius:0.18})
+  ];
+  var CHEM_RECIPES = [
+    recipe('chem-h2o','chem','水 H₂O','水分子','H₂O','2 个 H 各提供 1 个电子，与 O 形成 2 条 O—H 极性共价单键，V 形，键角约 104.5°。',
+      ['选 O 与 2 个 H','H 与 O 各共用 1 对电子','形成 2 条 O—H 单键','V 形 + O 上 2 对孤对电子'],
+      [['chem-O',1,'氧原子'],['chem-H',2,'氢原子']],'极性共价单键','也可在粒子积木中打开 3D 球棍模型继续旋转。','','h2o'),
+    recipe('chem-co2','chem','二氧化碳 CO₂','二氧化碳分子','CO₂','C 与 2 个 O 各形成 C=O 双键，直线形，键角 180°。',
+      ['选 C 与 2 个 O','C 与每个 O 共用 2 对电子','形成 2 条 C=O 双键','直线形'],
+      [['chem-C',1,'碳原子'],['chem-O',2,'氧原子']],'极性共价双键','分子虽含极性键，但空间对称、整体非极性。','','co2'),
+    recipe('chem-ch4','chem','甲烷 CH₄','甲烷分子','CH₄','C 的 4 个价键全部与 H 形成 C—H 单键，正四面体形，键角 109.5°。',
+      ['选 C 与 4 个 H','C 与每个 H 共用 1 对电子','形成 4 条 C—H 单键','正四面体形'],
+      [['chem-C',1,'碳原子'],['chem-H',4,'氢原子']],'极性共价单键','CH₄ 正四面体对称，整体非极性。','','ch4'),
+    recipe('chem-nh3','chem','氨 NH₃','氨分子','NH₃','N 与 3 个 H 形成 N—H 单键，N 上保留 1 对孤对电子，三角锥形。',
+      ['选 N 与 3 个 H','N 与每个 H 共用 1 对电子','形成 3 条 N—H 单键','三角锥形'],
+      [['chem-N',1,'氮原子'],['chem-H',3,'氢原子']],'极性共价单键','N 还有 1 对孤对电子，能与 H⁺ 结合成 NH₄⁺。','','nh3'),
+    recipe('chem-o2','chem','氧气 O₂','氧气分子','O₂','2 个 O 共用 2 对电子，形成 O=O 双键。',
+      ['选 2 个 O','共用 2 对电子','形成 O=O 双键','非极性分子'],
+      [['chem-O',2,'氧原子']],'非极性共价双键','实验室可用过氧化氢或高锰酸钾制氧气。','','o2'),
+    recipe('chem-c6h6','chem','苯 C₆H₆','苯分子','C₆H₆','6 个 C 连成平面正六边形环，每个 C 再连 1 个 H；碳碳键完全相同，形成大 π 键。',
+      ['6 个 C 连成六元环','每个 C 连 1 个 H','碳碳键完全相同（大 π 键）','平面正六边形'],
+      [['chem-C',6,'碳原子'],['chem-H',6,'氢原子']],'碳碳键完全相同（大 π 键）','凯库勒式只是画法；真实苯中 6 个碳碳键完全相同。','','c6h6'),
+    recipe('chem-nacl','chem','氯化钠 NaCl','离子化合物','NaCl','Na 失 1 个电子形成 Na⁺，Cl 得 1 个电子形成 Cl⁻，通过离子键按 1:1 结合成离子晶体。',
+      ['Na 失 1 个电子 → Na⁺','Cl 得 1 个电子 → Cl⁻','Na⁺ 与 Cl⁻ 静电作用','按 1:1 延伸成离子晶体'],
+      [['chem-Na',1,'钠离子 Na⁺'],['chem-Cl',1,'氯离子 Cl⁻']],'离子键（静电作用）','离子键没有方向性；NaCl 中不存在 NaCl 分子。','','nacl'),
+    recipe('chem-h2so4','chem','硫酸 H₂SO₄','硫酸分子','H₂SO₄','2 个 H、1 个 S、4 个 O 通过共价键结合；S 为中心，含 S=O 与 S—O—H。',
+      ['选 1 个 S','连接 4 个 O','2 个 O 再各连 1 个 H','形成 H₂SO₄ 分子'],
+      [['chem-S',1,'硫原子'],['chem-O',4,'氧原子'],['chem-H',2,'氢原子']],'共价键','硫酸是强酸，水溶液中电离出 H⁺ 与 SO₄²⁻。','','')
+  ];
+  var CHEM_COMPARES = [
+    cmp('chem-cmp-atom-ion','chem','原子 vs 离子',['原子','离子'],[
+      {dim:'电性',a:'电中性（质子数 = 核外电子数）',b:'带电（阳离子失电子、阴离子得电子）'},
+      {dim:'结构',a:'质子数决定元素种类',b:'电子层结构常达到稳定结构（如 8 电子）'},
+      {dim:'表示',a:'元素符号（如 Na、Cl）',b:'离子符号（如 Na⁺、Cl⁻）'},
+      {dim:'联系',a:'原子得失电子可变成离子',b:'离子得/失电子可变回原子'}
+    ],'先看质子数与电子数是否相等：相等是原子，不等是离子。',['chem-Na','chem-Cl','chem-electron']),
+    cmp('chem-cmp-bond','chem','共价键 vs 离子键',['共价键','离子键'],[
+      {dim:'形成方式',a:'原子间共用电子对',b:'阴、阳离子间静电作用'},
+      {dim:'方向性/饱和性',a:'有方向性和饱和性',b:'没有方向性和饱和性'},
+      {dim:'常见物质',a:'非金属单质、共价化合物（H₂O、CO₂、CH₄）',b:'活泼金属与活泼非金属形成的离子化合物（NaCl、MgO）'},
+      {dim:'表示',a:'可用结构式/电子式表示共用电子对',b:'常用离子符号表示'}
+    ],'共价键“共用”，离子键“得失后静电吸引”。',['chem-H','chem-O','chem-Na','chem-Cl']),
+    cmp('chem-cmp-crystal','chem','分子晶体 vs 离子晶体',['分子晶体','离子晶体'],[
+      {dim:'构成微粒',a:'分子',b:'阴、阳离子'},
+      {dim:'微粒间作用力',a:'分子间作用力（范德华力、氢键）',b:'离子键'},
+      {dim:'熔沸点',a:'一般较低（如干冰升华、冰融化）',b:'一般较高（如 NaCl 熔点 801 ℃）'},
+      {dim:'导电性',a:'熔融或固态一般不导电（部分溶于水可电离）',b:'固态不导电，熔融或水溶液导电'},
+      {dim:'例子',a:'CO₂、H₂O、O₂',b:'NaCl、CaO'}
+    ],'先判构成微粒：分子掌握分子间作用力，离子靠离子键。',['chem-C','chem-O','chem-Na','chem-Cl']),
+    cmp('chem-cmp-pure','chem','单质 vs 化合物',['单质','化合物'],[
+      {dim:'元素组成',a:'只含一种元素',b:'含两种或两种以上元素'},
+      {dim:'例子',a:'O₂、N₂、Fe、C',b:'H₂O、CO₂、NaCl、CH₄'},
+      {dim:'微观组成',a:'可由原子或同种原子构成的分子/晶体组成',b:'由不同元素的原子或离子组成'},
+      {dim:'注意',a:'O₂ 与 O₃ 是不同单质，混合是混合物',b:'由同种元素组成的化合物如 H₂O₂ 仍属化合物'}
+    ],'单质看元素种类是否只有一种；化合物至少两种元素。',['chem-O','chem-H','chem-C','chem-Na'])
+  ];
+
+  /* ================= 物理：实验元件 → 装置 / 电路 ================= */
+  var PHY_UNITS = [
+    unit('phy-power','电源','E','#f0b429','square','电学元件','提供电压/电能，如电池、学生电源；串联电路中是电压源头。'),
+    unit('phy-wire','导线','—','#8fa3b8','rod','电学元件','连接各元件，形成电流路径；连接时检查接线柱与量程。'),
+    unit('phy-switch','开关','S','#4aa8ff','chip','电学元件','控制电路通断；连接电路时先断开开关。'),
+    unit('phy-resistor','定值电阻','R','#ef8a5d','chip','电学元件','阻值固定，常用于欧姆定律与伏安法测电阻。'),
+    unit('phy-bulb','小灯泡','L','#ffe066','sphere','电学元件','消耗电能发光；额定电压/电流，注意量程与保护。'),
+    unit('phy-ammeter','电流表','A','#2ec4c9','chip','电学仪表','串联在被测电路中，内阻很小，不能直接接在电源两端。'),
+    unit('phy-voltmeter','电压表','V','#9b7bf0','chip','电学仪表','并联在被测元件两端，内阻很大。'),
+    unit('phy-rheostat','滑动变阻器','R滑','#7dd3fc','chip','电学元件','通过改变接入电阻控制电流/电压；接线“一上一下”。'),
+    unit('phy-incline','斜面','θ','#39b97c','rod','力学装置','提供可控倾角，研究匀变速直线运动或牛顿第二定律。'),
+    unit('phy-cart','小车','m','#4aa8ff','square','力学装置','运动研究对象；质量可加砝码改变。'),
+    unit('phy-spring','弹簧','k','#f0b429','wave','力学装置','弹性形变遵循胡克定律 F=kx（弹性限度内）。'),
+    unit('phy-weight','钩码','G','#ef5d5d','sphere','力学装置','提供已知重力，用来拉伸弹簧或作为拉力来源。'),
+    unit('phy-ticker','打点计时器','T','#8b5cf6','chip','力学装置','按固定时间间隔在纸带上打点，用于测速度、加速度。'),
+    unit('phy-tape','纸带','…','#e8eef6','rod','力学数据','记录运动轨迹与时间间隔；用逐差法求加速度。'),
+    unit('phy-ruler','刻度尺','cm','#b6c2d2','rod','测量工具','测量纸带点距或弹簧伸长量；读数要估读到分度值下一位。'),
+    unit('phy-source','光源','F','#ffe066','sphere','光学元件','提供可见光；在光具座上与透镜、光屏共轴放置。'),
+    unit('phy-lens','凸透镜','f','#4aa8ff','ring','光学元件','对光有会聚作用；成像规律由物距 u 与焦距 f 决定。'),
+    unit('phy-screen','光屏','屏','#e8eef6','square','光学元件','承接实像；虚像不能在光屏上呈现。'),
+    unit('phy-bench','光具座','座','#8fa3b8','rod','光学装置','固定光源、透镜、光屏并读出位置，保证共轴等高。')
+  ];
+  var PHY_RECIPES = [
+    recipe('phy-series','phy','串联电路','串联电路','I=I₁=I₂, U=U₁+U₂, R=R₁+R₂',
+      '各元件首尾顺次连接成一条电流路径：电流处处相等，总电压等于各部分电压之和。',
+      ['选电源与开关','导线把灯泡首尾顺次相连','电流表串联接入','闭合开关观察亮度与读数'],
+      [['phy-power',1,'电源'],['phy-switch',1,'开关'],['phy-bulb',2,'小灯泡'],['phy-wire',4,'导线']],'导线连接',
+      '串联电路中一个元件断路，整个电路断路；灯泡亮度随电阻分配电压。','circuit',''),
+    recipe('phy-parallel','phy','并联电路','并联电路','U=U₁=U₂, I=I₁+I₂, 1/R=1/R₁+1/R₂',
+      '各支路两端分别接在一起：各支路电压相等，干路电流等于各支路电流之和。',
+      ['电源与开关接干路','两条支路各接一个灯泡','检查支路电压相同','比较支路与干路电流'],
+      [['phy-power',1,'电源'],['phy-switch',1,'开关'],['phy-bulb',2,'小灯泡'],['phy-wire',6,'导线']],'导线连接',
+      '家庭电路中各用电器通常是并联的，互不影响。','circuit',''),
+    recipe('phy-ohm-law','phy','伏安法测电阻','欧姆定律实验','R = U / I',
+      '电流表串联测电流，电压表并联测电压，滑动变阻器改变电流/电压，多测几组求 R=U/I。',
+      ['断开开关，按电路图连接','电流表串联、电压表并联','滑动变阻器一上一下接入','闭合开关，记录多组 U、I'],
+      [['phy-power',1,'电源'],['phy-switch',1,'开关'],['phy-resistor',1,'定值电阻'],['phy-ammeter',1,'电流表（串联）'],['phy-voltmeter',1,'电压表（并联）'],['phy-rheostat',1,'滑动变阻器'],['phy-wire',5,'导线']],'导线连接',
+      '电流表不能直接接电源两极；电压表可并在电源两端测电源电压；读数先看量程再读分度值。','circuit',''),
+    recipe('phy-incline','phy','斜面小车（匀变速运动）','斜面小车实验','a = Δx / T²（逐差法）',
+      '小车沿斜面下滑，打点计时器在纸带上记录位置，用逐差法或 v-t 图像求加速度。',
+      ['按实验图安装斜面、打点计时器','小车连接纸带，先接通电源','释放小车打出一条纸带','测点距，逐差法求 a'],
+      [['phy-incline',1,'斜面'],['phy-cart',1,'小车'],['phy-ticker',1,'打点计时器'],['phy-tape',1,'纸带'],['phy-ruler',1,'刻度尺']],'装置连接',
+      '先接通电源后释放小车；纸带点距增大说明加速；注意有效数字与单位。','incline',''),
+    recipe('phy-spring','phy','探究弹簧形变','胡克定律实验','F = kx',
+      '弹簧悬挂钩码静止时弹力等于钩码重力，测弹簧伸长量 x，作 F-x 图像，斜率即劲度系数 k。',
+      ['弹簧上端固定、下端挂钩码','记录原长与各次伸长量','静止时 F=G','作 F-x 图像求斜率 k'],
+      [['phy-spring',1,'弹簧'],['phy-weight',4,'钩码'],['phy-ruler',1,'刻度尺']],'装置连接',
+      '必须在弹性限度内；弹簧自重影响可用图像法处理；x 是伸长量不是总长。','spring',''),
+    recipe('phy-lens','phy','凸透镜成像','凸透镜成像实验','u>2f→倒立缩小实像；f<u<2f→倒立放大实像；u<f→正立放大虚像',
+      '光源、凸透镜、光屏共轴等高，移动光屏直到像最清晰，记录物距 u、像距 v 与像的性质。',
+      ['光具座上依次放光源、凸透镜、光屏','调节共轴等高','改变物距 u，移动光屏找清晰像','记录 u、v 与像的大小/倒正/虚实'],
+      [['phy-source',1,'光源'],['phy-lens',1,'凸透镜'],['phy-screen',1,'光屏'],['phy-bench',1,'光具座']],'装置连接',
+      '实像倒立、虚像正立；u=f 不成像；虚像不能用光屏承接，要从透镜另一侧观察。','','')
+  ];
+  var PHY_COMPARES = [
+    cmp('phy-cmp-series-parallel','phy','串联 vs 并联',['串联电路','并联电路'],[
+      {dim:'电流路径',a:'只有一条路径',b:'两条或多条支路'},
+      {dim:'电流关系',a:'I 处处相等',b:'干路 I = 各支路电流之和'},
+      {dim:'电压关系',a:'U总 = 各部分电压之和',b:'各支路电压相等'},
+      {dim:'电阻关系',a:'R总 = R₁ + R₂（越串越大）',b:'1/R总 = 1/R₁ + 1/R₂（越并越小）'},
+      {dim:'断路影响',a:'一处断路全网断路',b:'一支路断路其他支路仍工作'}
+    ],'串联“首尾相接一条路”，并联“并排接在两点间”。',['phy-power','phy-wire','phy-bulb']),
+    cmp('phy-cmp-meter','phy','电流表 vs 电压表',['电流表','电压表'],[
+      {dim:'接法',a:'串联在被测电路中',b:'并联在被测元件两端'},
+      {dim:'内阻',a:'很小（理想为 0）',b:'很大（理想为 ∞）'},
+      {dim:'注意',a:'不能直接接在电源两极',b:'可直接并在电源两端测电源电压'},
+      {dim:'读数',a:'看清量程与分度值，估读',b:'看清量程与分度值，估读'}
+    ],'记忆：电流表“串小”，电压表“并大”。',['phy-ammeter','phy-voltmeter','phy-power']),
+    cmp('phy-cmp-image','phy','实像 vs 虚像',['实像','虚像'],[
+      {dim:'形成',a:'实际光线相交而成',b:'光线的反向延长线相交而成'},
+      {dim:'光屏承接',a:'能呈现在光屏上',b:'不能在光屏上呈现'},
+      {dim:'倒正',a:'倒立（小孔成像、凸透镜 u>f）',b:'正立（平面镜、凸透镜 u<f）'},
+      {dim:'举例',a:'照相机成像、投影仪成像',b:'平面镜成像、放大镜成像'}
+    ],'凸透镜成像先看 u 与 f 的关系，再判断实像/虚像与倒正大小。',['phy-lens','phy-screen','phy-source'])
+  ];
+
+  /* ================= 数学：基本初等函数 → 组合 / 变换 ================= */
+  var MATH_UNITS = [
+    unit('math-linear','一次函数','y=kx+b','#f0b429','curve','函数家族 · 初中','k≠0，图象直线；k 定斜率，b 定截距。'),
+    unit('math-quadratic','二次函数','y=ax²+bx+c','#4aa8ff','curve','函数家族 · 初中','a≠0，图象抛物线；顶点与对称轴决定性质。'),
+    unit('math-inverse','反比例函数','y=k/x','#39b97c','curve','函数家族 · 初中','k≠0，双曲线；它是幂函数 α=−1 的情形。'),
+    unit('math-power','幂函数','y=x^α','#9b7bf0','curve','函数家族 · 必修一','底数为自变量、指数为常数；都过 (1,1)。'),
+    unit('math-exponential','指数函数','y=a^x','#ef5d5d','curve','函数家族 · 必修一','a>0 且 a≠1；值域 (0,+∞)，过 (0,1)。'),
+    unit('math-logarithmic','对数函数','y=log_a x','#ef8a5d','curve','函数家族 · 必修一','指数函数的反函数；定义域 (0,+∞)，过 (1,0)。'),
+    unit('math-trigonometric','三角函数','sin/cos/tan','#2ec4c9','wave','函数家族 · 必修一','由单位圆定义，具有周期性；sin/cos 周期 2π，tan 周期 π。'),
+    unit('math-circle','单位圆','x²+y²=1','#7dd3fc','ring','几何模型','半径为 1 的圆；圆上点的坐标给出 cos 与 sin，是三角函数的最小生成模型。')
+  ];
+  var MATH_RECIPES = [
+    recipe('math-exp-log','math','指数 ↔ 对数（互为反函数）','反函数对','y=a^x ↔ y=log_a x',
+      '指数函数与对数函数互为反函数，图象关于直线 y=x 对称；定义域与值域互换。',
+      ['选指数函数 a^x','交换 x、y 解出 y=log_a x','关于 y=x 对称','定义域/值域互换'],
+      [['math-exponential',1,'指数函数'],['math-logarithmic',1,'对数函数']],'互为反函数',
+      '在数学演示「函数家族与层级」可勾选“与反函数同屏”直接看对称。','family',''),
+    recipe('math-linear-quad','math','一次 → 二次（退化关系）','二次函数族','y=ax²+bx+c (a≠0)',
+      '二次函数在 a=0 时退化为一次函数（或常数函数）；a≠0 才保留二次项。',
+      ['取二次项 ax²','a=0 时退化为 bx+c','a≠0 保持抛物线','比较开口与直线'],
+      [['math-linear',1,'一次函数'],['math-quadratic',1,'二次函数']],'退化 / 推广',
+      '一次函数是“均匀变化”，二次函数是“平方变化”。','family',''),
+    recipe('math-quad-power','math','二次 ↔ 幂函数（伸缩平移）','二次函数','y=a(x−h)²+k',
+      '二次函数 y=ax²+bx+c 可由幂函数 y=x² 经伸缩、平移得到；幂函数把指数推广到任意常数 α。',
+      ['基础模型 y=x²（幂函数 α=2）','伸缩：a·x²','平移：a(x−h)²+k','顶点 (h,k)、对称轴 x=h'],
+      [['math-power',1,'幂函数'],['math-quadratic',1,'二次函数']],'伸缩 / 平移',
+      '幂函数 α=2 是最小模型，二次函数是它在平移伸缩下的家族。','family',''),
+    recipe('math-trig-circle','math','单位圆 → 三角函数','三角函数','sin θ=y, cos θ=x, tan θ=y/x',
+      '单位圆上终边与圆交点的坐标 (x,y) 给出 cos θ=x、sin θ=y；角度周而复始产生周期性。',
+      ['画单位圆','终边与圆交于 P(x,y)','cos θ=x，sin θ=y','tan θ=y/x，周期 2π / π'],
+      [['math-circle',1,'单位圆'],['math-trigonometric',1,'三角函数']],'坐标关系',
+      '三角函数与其它函数族最大不同：周期性、非单射；sin/cos 图象相位相差 π/2。','trig','')
+  ];
+  var MATH_COMPARES = [
+    cmp('math-cmp-power-exp','math','幂函数 vs 指数函数',['幂函数 y=x^α','指数函数 y=a^x'],[
+      {dim:'自变量位置',a:'底数 x 是自变量',b:'指数 x 是自变量'},
+      {dim:'常数位置',a:'指数 α 是常数',b:'底数 a 是常数（a>0, a≠1）'},
+      {dim:'过定点',a:'都过 (1,1)',b:'都过 (0,1)'},
+      {dim:'增长特点',a:'α>0 时随 x 增大而增大',b:'a>1 时爆炸增长，最终快于任何正幂'}
+    ],'看“谁在动”：底数动是幂函数，指数动是指数函数。',['math-power','math-exponential']),
+    cmp('math-cmp-exp-log','math','指数函数 vs 对数函数',['指数函数 y=a^x','对数函数 y=log_a x'],[
+      {dim:'定义域',a:'R',b:'(0,+∞)'},
+      {dim:'值域',a:'(0,+∞)',b:'R'},
+      {dim:'单调性',a:'a>1 增；0<a<1 减',b:'a>1 增；0<a<1 减'},
+      {dim:'定点',a:'(0,1)',b:'(1,0)'},
+      {dim:'关系',a:'与对数函数互为反函数',b:'与指数函数互为反函数，关于 y=x 对称'}
+    ],'定义域与值域互换、定点互换、图象关于 y=x 对称。',['math-exponential','math-logarithmic']),
+    cmp('math-cmp-linear-quad','math','一次函数 vs 二次函数',['一次函数 y=kx+b','二次函数 y=ax²+bx+c'],[
+      {dim:'解析式条件',a:'k≠0',b:'a≠0'},
+      {dim:'图象',a:'直线',b:'抛物线'},
+      {dim:'变化率',a:'变化率恒定（斜率 k）',b:'变化率随 x 改变'},
+      {dim:'单调性',a:'k>0 增；k<0 减',b:'由对称轴分两段，先增后减或先减后增'}
+    ],'a=0 时二次函数退化为一次函数；a≠0 才保留二次项。',['math-linear','math-quadratic'])
+  ];
+
+  var SUBJECTS = {
+    bio:{id:'bio',name:'生物',kicker:'分子 → 大分子 → 细胞',summary:'把生物体还原成最小单位：氨基酸、核苷酸、葡萄糖、甘油+脂肪酸、细胞器等；按脱水缩合与组装规则拼成蛋白质、核酸、多糖、脂肪与细胞，再用对比表看清真核/原核、植物/动物、DNA/RNA。',units:BIO_UNITS,recipes:BIO_RECIPES,compares:BIO_COMPARES},
+    chem:{id:'chem',name:'化学',kicker:'原子 / 离子 / 电子 → 分子 / 晶体',summary:'最小单位是原子、离子与电子；按价键数、键级与空间构型拼成分子或离子晶体。',units:CHEM_UNITS,recipes:CHEM_RECIPES,compares:CHEM_COMPARES},
+    phy:{id:'phy',name:'物理',kicker:'实验元件 → 电路 / 装置',summary:'最小单位是电源、导线、开关、灯泡、电表、传感器、斜面、弹簧、透镜等实验元件；按连接规则拼成电路与装置。',units:PHY_UNITS,recipes:PHY_RECIPES,compares:PHY_COMPARES},
+    math:{id:'math',name:'数学',kicker:'基本函数 → 组合 / 变换',summary:'最小单位是基本初等函数与单位圆；按反函数、退化、伸缩平移、坐标关系拼成函数家族。',units:MATH_UNITS,recipes:MATH_RECIPES,compares:MATH_COMPARES}
+  };
+
+  var UNIT_INDEX={}, RECIPE_INDEX={}, COMPARE_INDEX={};
+  SUBJECT_ORDER.forEach(function(sid){
+    var s=SUBJECTS[sid];
+    s.units.forEach(function(u){ UNIT_INDEX[u.id]=u; });
+    s.recipes.forEach(function(r){ RECIPE_INDEX[r.id]=r; });
+    s.compares.forEach(function(c){ COMPARE_INDEX[c.id]=c; });
+  });
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function subject(id){ return SUBJECTS[id]||null; }
+  function unitsOf(id){ return SUBJECTS[id]?SUBJECTS[id].units:[]; }
+  function recipesOf(id){ return SUBJECTS[id]?SUBJECTS[id].recipes:[]; }
+  function comparesOf(id){ return SUBJECTS[id]?SUBJECTS[id].compares:[]; }
+  function unitById(id){ return UNIT_INDEX[id]||null; }
+  function recipeById(id){
+    if(RECIPE_INDEX[id]) return RECIPE_INDEX[id];
+    var m=/^([a-z]+)-free$/.exec(String(id||''));
+    return (m && SUBJECTS[m[1]]) ? freeRecipe(m[1]) : null;
+  }
+  function compareById(id){ return COMPARE_INDEX[id]||null; }
+  function freeRecipe(subjectId){
+    var s=SUBJECTS[subjectId]; if(!s) return null;
+    return {id:subjectId+'-free',subject:subjectId,free:true,name:'自由组合',product:'自定义组合',formula:'按你的选择',rule:'自由组合：点击任意最小单位按顺序堆叠，组成由你决定；不校验数量，可用下方对比表核对结构。',steps:['从最小单位库点选任意模块','按点击顺序排列组合','观察组成关系与对比表'],slots:[],bondLabel:'自由组合',note:'自由组合用于探索“如果换一种单位/顺序会怎样”；考试中的标准组成以配方为准。',linkTab:'',kitKey:''};
+  }
+  function allRecipes(subjectId){
+    var list=recipesOf(subjectId).slice(); var f=freeRecipe(subjectId); if(f) list.push(f); return list;
+  }
+  function normalizeCounts(counts){
+    var out={}; Object.keys(counts||{}).forEach(function(k){ var n=Number(counts[k])||0; if(n>0) out[k]=n; }); return out;
+  }
+  function match(recipeId, counts){
+    var r=recipeById(recipeId), c=normalizeCounts(counts);
+    if(!r) return {ok:false,missing:[],extra:Object.keys(c),reason:'配方不存在'};
+    if(r.free) return {ok:Object.keys(c).length>0,missing:[],extra:[],free:true};
+    var missing=[], extra=[];
+    r.slots.forEach(function(s){
+      var need=Number(s.count)||0, have=c[s.unit]||0;
+      if(have<need) missing.push({unit:s.unit,need:need,have:have,short:need-have});
+    });
+    Object.keys(c).forEach(function(k){
+      var inRecipe=r.slots.some(function(s){ return s.unit===k; });
+      if(!inRecipe) extra.push(k);
+    });
+    return {ok:missing.length===0 && extra.length===0,missing:missing,extra:extra};
+  }
+  function assemble(recipeId){ // returns repeated unit tokens in recipe slot order
+    var r=recipeById(recipeId); if(!r) return [];
+    if(r.free) return [];
+    var out=[];
+    r.slots.forEach(function(s){ for(var i=0;i<s.count;i++) out.push({unit:s.unit,label:s.label||'',index:out.length}); });
+    return out;
+  }
+  function composeSummary(recipeId, counts){
+    var r=recipeById(recipeId); if(!r) return '';
+    if(r.free){
+      var c=normalizeCounts(counts), parts=[];
+      Object.keys(c).forEach(function(k){ var u=unitById(k); if(u) parts.push(u.name+'×'+c[k]); });
+      return parts.length?('自由组合：'+parts.join(' + ')):'自由组合：还没有选择最小单位';
+    }
+    var m=match(recipeId,counts);
+    if(m.ok) return '已组装 '+r.product+'（'+r.formula+'）：'+r.slots.map(function(s){ var u=unitById(s.unit); return (u?u.name:s.unit)+'×'+s.count; }).join(' + ')+'，连接方式：'+r.bondLabel;
+    var miss=m.missing.map(function(x){ var u=unitById(x.unit); return (u?u.name:x.unit)+' 还差 '+x.short; }).join('；');
+    return '组装中：'+(miss||'还缺必要模块')+(m.extra.length?'；多出：'+m.extra.map(function(k){var u=unitById(k);return u?u.name:k;}).join('、'):'');
+  }
+  function searchUnits(subjectId, query){
+    var q=String(query||'').trim().toLowerCase(); var arr=unitsOf(subjectId);
+    if(!q) return arr;
+    return arr.filter(function(u){ return (u.name+' '+u.symbol+' '+u.role+' '+u.note).toLowerCase().indexOf(q)>=0; });
+  }
+  function unitMap(unitIds){ return (unitIds||[]).map(function(id){ return unitById(id); }).filter(Boolean); }
+
+  var API = {
+    version:VERSION, SUBJECT_ORDER:SUBJECT_ORDER, SUBJECTS:SUBJECTS,
+    subject:subject, unitsOf:unitsOf, recipesOf:recipesOf, comparesOf:comparesOf,
+    allRecipes:allRecipes, freeRecipe:freeRecipe,
+    unitById:unitById, recipeById:recipeById, compareById:compareById,
+    match:match, assemble:assemble, composeSummary:composeSummary, searchUnits:searchUnits,
+    unitMap:unitMap, normalizeCounts:normalizeCounts, clone:clone
+  };
+  if(typeof module!=='undefined' && module.exports) module.exports=API;
+  if(typeof window!=='undefined') window.LabUnits=API;
+})(typeof window!=='undefined'?window:(typeof globalThis!=='undefined'?globalThis:this));

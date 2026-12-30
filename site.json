@@ -1,0 +1,17 @@
+{
+  "schema": "workbench/site/v1",
+  "id": "lab",
+  "name": "实验室",
+  "version": "6.2.1-M5D181",
+  "kind": "static",
+  "entry": "index.html",
+  "path": "lab/",
+  "standalone": true,
+  "parent": "../index.html",
+  "portalBack": {
+    "href": "../index.html",
+    "label": "← 守中致通"
+  },
+  "source": "zones/lab",
+  "note": "由同一套源与 VERSION 构建；本目录可随总站部署，也可单独上传到独立子域名。"
+}

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lab-theme-boot.js"></script>
+<title>守中致通 · 实验室 · 高中虚拟演示</title>
+<link rel="stylesheet" href="lab-shell.css">
+<link rel="stylesheet" href="lab-bases.css">
+<link rel="stylesheet" href="lab-v2.css">
+<link rel="stylesheet" href="lab-sci.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>守中致通 · 实验室</span></div>
+    <nav class="tabs" aria-label="演示导航"><a class="tab" href="../index.html" title="返回守中致通运营总站">← 守中致通</a>
+      <a class="tab on" href="演示总台.html">总台</a>
+      <a class="tab" href="分步演示.html">分步演示</a>
+      <a class="tab" href="物理演示.html">物理演示</a>
+      <a class="tab" href="化学演示.html">化学演示</a>
+      <a class="tab" href="生物演示.html">生物演示</a>
+      <a class="tab" href="数学演示.html">数学演示</a>
+            <a class="tab" href="模型演示.html">模型</a>
+      <a class="tab" href="实验目录.html">实验目录</a>
+      <a class="tab" href="全真实验室.html">全真</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+<section class="view on" id="view-portal">
+  <div class="v2-hero">
+    <div class="v2-hero-main">
+      <div class="v2-eyebrow"><span class="v2-tag">V2</span><span class="kicker">高中全学段 · 必修 + 选择性必修 · 数理化生</span></div>
+      <h1>八个入口，覆盖全高中数学理科演示</h1>
+      <p class="sub">实验卡、分步演示、交互实验、3D 模型与全真自由实验台，全在同一个演示总台。</p>
+      <div class="v2-hero-actions">
+        <a class="btn primary v2-cta" href="分步演示.html">打开分步演示</a>
+        <a class="btn" href="实验目录.html">打开实验目录</a>
+        <a class="btn" href="全真实验室.html">打开全真实验室</a>
+        <a class="btn" href="模型演示.html">打开模型演示</a>
+        <a class="btn" href="数学演示.html#shuli">数理深潜 · 函数×运动</a>
+        <a class="btn" href="数学演示.html#shuli-adv">数理进阶 · 变换×追及</a>
+        <button type="button" class="btn" id="v2PortalPalette">快捷搜索 <kbd>Ctrl K</kbd></button>
+      </div>
+    </div>
+    <div class="v2-kpis" id="v2PortalStats" aria-label="演示数据总览"></div>
+  </div>
+  <div class="v2-path" aria-label="实验学习路径">
+    <div class="v2-path-step"><span class="v2-path-n">1</span><div><b>选实验</b><small>按学科、册次、类型筛选实验卡</small></div></div>
+    <div class="v2-path-step"><span class="v2-path-n">2</span><div><b>进演示</b><small>分步演示连续播放，专属交互可调参数操作</small></div></div>
+    <div class="v2-path-step"><span class="v2-path-n">3</span><div><b>看信息模块</b><small>目的、本质、公式、考点逐块调取</small></div></div>
+    <div class="v2-path-step"><span class="v2-path-n">4</span><div><b>留记录</b><small>写入记录本，导出 CSV / JSON 迁移</small></div></div>
+  </div>
+  <div class="v2-section-head"><h2>八大分区</h2><span class="v2-muted" id="v2PortalModuleCount">V2 内核</span></div>
+  <div class="card" id="shuliBanner" style="margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span class="pill teal">新增 · 数理深潜 / 数理进阶</span>
+    <b>7 族函数动态参数 × 运动 x–t / v–t 联动 × 变换工坊 × 追及相遇</b>
+    <span class="note" style="margin:0">参数—图像—性质实时联动；新增 A·f(B(x−h))+k 变换工坊与 Δx–t 追及相遇实验室，可保存记录本并记入全真实验室。</span>
+    <span class="spacer" style="flex:1"></span>
+    <a class="btn small" href="数学演示.html#shuli">数学页 · 函数×运动 ↗</a>
+    <a class="btn small" href="物理演示.html#shuli">物理页 · 函数×运动 ↗</a>
+    <a class="btn small" href="数学演示.html#shuli-adv">数学页 · 变换×追及 ↗</a>
+    <a class="btn small" href="物理演示.html#shuli-adv">物理页 · 变换×追及 ↗</a>
+  </div>
+  <div class="portal-grid">
+    <a class="card portal-card" href="分步演示.html">
+      <div class="portal-icon">▶</div>
+      <h2>分步演示</h2>
+      <p class="note" id="v2PortalDemoNote">物理 / 化学 / 生物实验全量覆盖 · 分步连续演示</p>
+      <ul><li>左栏按学科筛选、搜索实验名、器材与考点</li><li>画布连续动画 + 步骤播放 / 暂停 / 进度 / 倍速，滚轮切换步骤</li><li>每步同步观察现象、结论原理、目的本质、考点与易错</li><li>有专属交互演示或反应微观演示的实验卡一键直达</li></ul>
+    </a>
+    <a class="card portal-card" href="实验目录.html">
+      <div class="portal-icon">☰</div>
+      <h2>实验目录与实验卡</h2>
+      <p class="note">全高中物理 / 化学 / 生物实验卡与器材药品库</p>
+      <ul><li>按学科、册次、类型、模型/交互筛选与搜索</li><li>每卡：目的、对象、器材、公式、本质、拓展、考点、易错</li><li>信息模块可单块复制，可交互实验直接跳转演示或模型</li></ul>
+    </a>
+    <a class="card portal-card" href="全真实验室.html">
+      <div class="portal-icon">◈</div>
+      <h2>全真实验室 · 自由实验台</h2>
+      <p class="note">化学 / 生物 / 物理三区自由台面 · 自由选器材与试剂 · 反应、镜检、读数</p>
+      <ul><li>化学：常用试剂自由混合，实时给出方程式、现象、pH 与温度估算</li><li>生物：样品、染液与盖玻片自由组合，制片、镜检模拟视野与接种培养</li><li>物理：自由选器材并拖动摆放，按配置检查缺件、调参并读取结果</li><li>教学仿真边界清晰，安全拦截与实验记录同步沉淀</li></ul>
+    </a>
+    <a class="card portal-card" href="物理演示.html">
+      <div class="portal-icon">⚙</div>
+      <h2>物理演示</h2>
+      <p class="note">斜面小车、弹簧形变、平抛运动、电路欧姆定律、题图转模拟、数理深潜 / 数理进阶（函数变换 × 追及相遇）</p>
+      <ul><li>标准实验流程 + 器材栏 + 器材热区 + 实时读数</li><li>纸带 / 图像拟合 / 频闪轨迹 / 串联并联电路</li><li>题图转模拟：上传题图或题干 → 受力图 + 7 类力学模型（斜面 / 水平面 / 传送带 / 倾斜传送带 / 板块 / 滑轮连接体 / 抛体）</li><li>教练层分步引导、先预测、记录本保存</li></ul>
+    </a>
+    <a class="card portal-card" href="化学演示.html">
+      <div class="portal-icon">⚗</div>
+      <h2>化学演示</h2>
+      <p class="note">溶液混合演示、配制溶液、中和滴定、制取 CO₂、配平天平、限量反应演示</p>
+      <ul><li>酸碱滴定曲线、pH、颜色与终点判定</li><li>溶液配制步骤、稀释与反应现象</li><li>方程配平天平、原子计数、限量反应与数据导出</li><li>化学实验卡直达反应微观演示</li></ul>
+    </a>
+    <a class="card portal-card" href="模型演示.html">
+      <div class="portal-icon">⬡</div>
+      <h2>模型与元素周期表</h2>
+      <p class="note">分子 / 晶体 + 2.5D 电场 + 生物大分子与细胞 + 拼分子 + 反应组合 + 元素周期表</p>
+      <ul><li>球棍 / 比例 / 棍状 / 叠层 / 电子式五种表示法，随取随切</li><li>2.5D 电场可拖动探针读 E、φ、F；植物 / 动物 / 原核细胞可切示意 / 光镜 / 电镜</li><li>反应组合看断键成键、电子转移与电荷偏移</li><li>元素周期表：118 种元素的原子结构、电子排布与常考化合物</li></ul>
+    </a>
+    <a class="card portal-card" href="生物演示.html">
+      <div class="portal-icon">◎</div>
+      <h2>生物演示</h2>
+      <p class="note">高倍显微镜、质壁分离与复原、酵母菌细胞呼吸、色素提取与分离</p>
+      <ul><li>高倍显微镜与圆形视野、倒像移像口诀、细胞计数换算</li><li>多细胞组织场连续渗透动画与 0.5 g·mL⁻¹ 蔗糖对照</li><li>有氧 / 无氧双装置连续浑浊度与酸性重铬酸钾变色</li><li>纸层析四条色素带连续分离与缺试剂异常对照</li></ul>
+    </a>
+    <a class="card portal-card" href="数学演示.html">
+      <div class="portal-icon">∑</div>
+      <h2>数学演示</h2>
+      <p class="note">函数、三角、向量、数列、导数、概率统计、立体与解析几何 24 个交互模块 + 函数家族 + 数理深潜 / 数理进阶</p>
+      <ul><li>可调参数 + 画布拖动 / 点选 + 自动演示，读数保留标准有效数字</li><li>上一个 / 下一个 / 轮播，24 个模块连续看</li><li>数理深潜：7 族函数动态参数，与运动 x–t / v–t、斜率与面积同屏互译</li><li>CSV 导出与记录本保存，全站共用双基底</li></ul>
+    </a>
+      </div>
+  <details class="lab-more v2-ext" id="external-wedulab">
+  <summary>外部拓展实验室 · WeduLab 官网直达（只链不内嵌）</summary>
+  <div class="lab-more-body">
+  <div class="grid g2">
+    <div class="card soft">
+      <h3>物理 · 3D 实验台</h3>
+      <p class="note" style="margin:0 0 6px">补本工作台尚未展开的力学、电学、电磁、波光与热学场景，按必修 / 选必册次选用。</p>
+      <ul style="margin:0;padding-left:19px;line-height:1.8;font-size:13px">
+        <li><a href="https://wedulab.com/labs/motion?lang=zh-CN" target="_blank" rel="noopener noreferrer">MotionLab 运动与力</a> · 打点计时器、光电门、气垫导轨与守恒定律（对应 WL-01～WL-08、WL-11、WL-16）。</li>
+        <li><a href="https://wedulab.com/labs/volt?lang=zh-CN" target="_blank" rel="noopener noreferrer">VoltLab 电学实验台</a> · 自由搭建电路、实时电表与数据记录（对应 WL-12～WL-15 与物理演示 <code>#circuit</code>）。</li>
+        <li><a href="https://wedulab.com/labs/fields?lang=zh-CN" target="_blank" rel="noopener noreferrer">FieldLab 电场与磁场</a> · 电场线 / 等势面、电容器、洛伦兹力与电磁感应（对应 WL-20～WL-22 与模型页 2.5D 电场）。</li>
+        <li><a href="https://wedulab.com/labs/waves?lang=zh-CN" target="_blank" rel="noopener noreferrer">WaveLab 振动与波</a> · 弹簧振子、单摆、受迫共振、绳波 / 驻波与多普勒（对应 WL-17）。</li>
+        <li><a href="https://wedulab.com/labs/optics?lang=zh-CN" target="_blank" rel="noopener noreferrer">OpticsLab 光学实验台</a> · 反射折射、全反射、色散、透镜成像与干涉衍射（对应 WL-18、WL-19）。</li>
+        <li><a href="https://wedulab.com/labs/thermo?lang=zh-CN" target="_blank" rel="noopener noreferrer">ThermoLab 热力学</a> · 分子热运动、气体定律、p–V 图与卡诺循环（对应 WL-24 与模型页 <code>#kinetic</code>）。</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <h3>化学 · 3D 实验台</h3>
+      <p class="note" style="margin:0 0 6px">补电化学、晶体、制气错误后果、反应机理与分子构型等当前演示缺口。</p>
+      <ul style="margin:0;padding-left:19px;line-height:1.8;font-size:13px">
+        <li><a href="https://wedulab.com/labs/periodic?lang=zh-CN" target="_blank" rel="noopener noreferrer">PeriodicLab 元素周期表</a> · 三维周期律、温度与物态、原子结构（对应 HX-LAB-3 与模型页周期表）。</li>
+        <li><a href="https://wedulab.com/labs/electro?lang=zh-CN" target="_blank" rel="noopener noreferrer">ElectroLab 原电池与电解池</a> · 盐桥、电镀精炼、法拉第计算与氯碱车间（对应 HX-LAB-6、HX-LAB-13～15）。</li>
+        <li><a href="https://wedulab.com/labs/crystal?lang=zh-CN" target="_blank" rel="noopener noreferrer">CrystalLab 溶液与晶体</a> · 溶解度曲线、晶种结晶与离子排列（对应 HX-LAB-16 与 NaCl / 金刚石晶胞模型）。</li>
+        <li><a href="https://wedulab.com/labs/gas?lang=zh-CN" target="_blank" rel="noopener noreferrer">GasLab 实验室制取气体</a> · O₂ / CO₂ 标准顺序与炸裂、倒吸错误后果（对应化学演示 <code>#co2</code>、<code>#prep</code>）。</li>
+        <li><a href="https://wedulab.com/labs/reaction?lang=zh-CN" target="_blank" rel="noopener noreferrer">ReactionLab 化学反应微观世界</a> · 有效碰撞、活化能与平衡移动（对应 HX-LAB-7、HX-LAB-10 与反应微观视图）。</li>
+        <li><a href="https://wedulab.com/labs/mechanism?lang=zh-CN" target="_blank" rel="noopener noreferrer">MechanismLab 反应机理</a> · 19 个反应机理、电子转移、过渡态与同位素示踪（对应 HX-LAB-18、HX-LAB-19）。</li>
+        <li><a href="https://wedulab.com/labs/vsepr?lang=zh-CN" target="_blank" rel="noopener noreferrer">VSEPR 分子构型</a> · 价层电子对、孤对电子、杂化与极性（对应 HX-LAB-8 与模型页表示法讲堂）。</li>
+        <li><a href="https://wedulab.com/labs/analysis?lang=zh-CN" target="_blank" rel="noopener noreferrer">AnalytLab 化学分析实验台</a> · 滴定终点、离子检验与焰色反应（对应 HX-LAB-11、HX-LAB-2.6、HX-LAB-2.9）。</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <h3>生物 · 3D 实验台</h3>
+      <p class="note" style="margin:0 0 6px">最高优先级：3D 细胞跨膜运输、豌豆遗传、免疫时间轴与生态 / 进化，直接衔接必修一「主动运输 / 被动运输」课堂。</p>
+      <ul style="margin:0;padding-left:19px;line-height:1.8;font-size:13px">
+        <li><a href="https://wedulab.com/labs/cell?lang=zh-CN" target="_blank" rel="noopener noreferrer">CellLab 细胞三维结构</a> · 动植物 / 原核细胞剖面、物质跨膜运输、分泌蛋白与马达蛋白（对应 SW-07、SW-08 与主动运输 / 被动运输课堂）。</li>
+        <li><a href="https://wedulab.com/labs/pea?lang=zh-CN" target="_blank" rel="noopener noreferrer">PeaLab 孟德尔豌豆杂交实验</a> · 七对相对性状、去雄授粉、收荚计数与卡方检验（对应 SW-13）。</li>
+        <li><a href="https://wedulab.com/labs/immune?lang=zh-CN" target="_blank" rel="noopener noreferrer">ImmuneLab 体液免疫</a> · 淋巴结抗原呈递、浆细胞产抗体、疫苗与初次 / 二次免疫抗体曲线（选必 1）。</li>
+        <li><a href="https://wedulab.com/labs/gene?lang=zh-CN" target="_blank" rel="noopener noreferrer">GeneLab 基因的表达</a> · 转录、核糖体选 tRNA、密码子与突变类型（对应 SW-03、SW-16）。</li>
+        <li><a href="https://wedulab.com/labs/evolve?lang=zh-CN" target="_blank" rel="noopener noreferrer">EvolveLab 自然选择</a> · 桦尺蛾、地雀喙与细菌抗药性的真实故事（对应 SW-19、SW-20）。</li>
+        <li><a href="https://wedulab.com/labs/eco?lang=zh-CN" target="_blank" rel="noopener noreferrer">EcoLab 生态系统</a> · 食物网连锁变化、物质循环与能量账本（对应 SW-26、SW-28）。</li>
+        <li><a href="https://wedulab.com/labs/micro?lang=zh-CN" target="_blank" rel="noopener noreferrer">MicroLab 显微镜实验台</a> · 26 种玻片、规范操作、有丝分裂与血球计数板（对应 SW-01、SW-12）。</li>
+        <li><a href="https://wedulab.com/labs/dna?lang=zh-CN" target="_blank" rel="noopener noreferrer">DNALab DNA 的结构</a> · 双螺旋参数、碱基配对与 PDB 1BNA 原子模型（对应 SW-16）。</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <h3>数学 · 3D 与动态几何</h3>
+      <p class="note" style="margin:0 0 6px">已有 24 个数学交互模块覆盖函数、圆锥曲线与概率统计；这里补三维截面、展开图与尺规作图视角。</p>
+      <ul style="margin:0;padding-left:19px;line-height:1.8;font-size:13px">
+        <li><a href="https://wedulab.com/labs/geo?lang=zh-CN" target="_blank" rel="noopener noreferrer">GeoSpace 立体几何</a> · 欧拉公式、正方体 11 种展开图、三视图、三点截正方体、外接球 / 内切球（配合数学演示 <code>#solid</code>）。</li>
+        <li><a href="https://wedulab.com/labs/conic?lang=zh-CN" target="_blank" rel="noopener noreferrer">ConicLab 圆锥曲线</a> · 平面截对顶圆锥、Dandelin 双球、离心率与光学性质（配合 <code>#ellipse</code>、<code>#parabola</code>、<code>#hyper</code>）。</li>
+        <li><a href="https://wedulab.com/labs/func?lang=zh-CN" target="_blank" rel="noopener noreferrer">FuncLab 函数图像</a> · 平移伸缩翻折、指反对称、割线逼近切线、二分法与黎曼和（配合 <code>#func</code>、<code>#deriv</code>、<code>#explog</code>、<code>#zero</code>）。</li>
+        <li><a href="https://wedulab.com/labs/construct?lang=zh-CN" target="_blank" rel="noopener noreferrer">ConstructLab 尺规作图</a> · 12 个经典作图闯关、最少步数回放、翻折叠合与位似。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">外部资源：<a href="https://wedulab.com/?lang=zh-CN" target="_blank" rel="noopener noreferrer">WeduLab 教学工具集</a>（作者 WY，wedulab.com）。其页面免费开放，本页只提供官网链接分享，不镜像、不内嵌、不复制其代码、模型、插图或课件文案；在线使用、截图与录屏请遵守 <a href="https://wedulab.com/LICENSE.txt" target="_blank" rel="noopener noreferrer">WeduLab 使用许可</a>并注明来源。离线学习仍使用本工作台自有演示；后续吸收只借鉴交互范式，自研同类能力。</p>
+  </div>
+  </details>
+  <div class="v2-portal-lower">
+    <section class="v2-panel" aria-label="最近使用">
+      <div class="v2-panel-head"><h2>最近使用</h2><span class="v2-muted">本机访问足迹</span></div>
+      <div id="v2Recent"></div>
+    </section>
+    <section class="v2-panel" aria-label="学习数据">
+      <div class="v2-panel-head"><h2>学习数据</h2><span class="v2-muted">V2 数据层</span></div>
+      <div id="v2StudyStats"></div>
+      <div class="row v2-panel-actions">
+        <button type="button" class="btn small" id="v2PortalOpenNb">打开实验记录本</button>
+        <button type="button" class="btn small" id="v2PortalExport">导出学习数据 JSON</button>
+      </div>
+      <p class="note" id="v2PortalMsg" role="status"></p>
+    </section>
+  </div>
+  <div class="grid g2 v2-principles">
+    <div class="card soft"><h3>V2 模块化演示</h3><p class="note" style="margin:0">实验信息模块独立注册、独立渲染、可单独复制；演示、模型、元素周期表、目录共用同一内核、同一记录本与双基底；页面按需分文件加载，离线打开不依赖外网。</p></div>
+    <div class="card soft"><h3>离线与数据口径</h3><p class="note" style="margin:0">记录本与学习数据只保存在本机浏览器，可导出 CSV 或 JSON；原型不自动上传，也不自动写入工作台学习记录台账。</p></div>
+  </div>
+</section>
+</main>
+  <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+    <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+    <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，也可在下方导出 / 导入学习数据 JSON，不自动写入工作台台账。</p>
+    <div class="table-wrap" style="max-height:280px">
+      <table><thead><tr><th>时间</th><th>模块</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+  </aside>
+<script src="lab-manifest.js"></script>
+<script src="lab-v2.js"></script>
+<script src="lab-sci.js"></script>
+<script src="lab-tools.js"></script>
+<script src="lab-notebook.js"></script>
+<script src="lab-base.js"></script>
+<script src="lab-palette.js"></script>
+<script src="lab-boot.js"></script>
+</body>
+</html>

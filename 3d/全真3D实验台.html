@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全真实验室 · 3D 力学器材视窗（P-316）</title>
+<style>
+  :root{--bg:#0c1520;--panel:#14212e;--line:rgba(150,185,220,.22);--ink:#e8eef5;--mut:#93a8bd;--acc:#2aa3c6}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  body{display:flex;flex-direction:column}
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0f1b28;flex:none}
+  .hd b{font-size:15px}.hd .sub{color:var(--mut);font-size:12.5px;margin-left:8px}
+  .hd a{color:#8fd3ee;text-decoration:none;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+  main{flex:1;display:flex;min-height:0}
+  .panel{width:300px;flex:none;border-right:1px solid var(--line);background:var(--panel);padding:12px;overflow:auto}
+  .devices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .devices button{min-height:38px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#1a2b3c;color:#cfe0ef;font:inherit;font-size:13px;cursor:pointer}
+  .devices button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04121a;font-weight:700}
+  .note{margin:10px 0 6px;color:var(--mut);font-size:12.5px;min-height:34px}
+  .params label{display:block;margin:8px 0 2px;font-size:13px;color:#cfe0ef}
+  .params input[type=range]{width:100%;accent-color:var(--acc)}
+  .params .val{float:right;color:#8fd3ee;font-variant-numeric:tabular-nums}
+  h4{margin:14px 0 6px;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+  .readout{list-style:none;margin:0;padding:0}
+  .readout li{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;margin-bottom:4px;border:1px solid var(--line);border-radius:8px;background:#101d2a;font-size:12.5px}
+  .readout li b{color:#ffd08a;font-weight:700;white-space:nowrap}
+  .hint{margin-top:12px;color:var(--mut);font-size:12px}
+  .stage{flex:1;min-width:0;position:relative}
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  @media (max-width:760px){main{flex-direction:column}.panel{width:100%;border-right:0;border-bottom:1px solid var(--line);max-height:46vh}.stage{min-height:260px}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div><b>全真实验室 · 3D 力学器材视窗</b><span class="sub">P-316 · 纯 Canvas 2D 透视投影（无第三方库）</span></div>
+  <a href="../全真实验室.html">返回全真实验室</a>
+</header>
+<main>
+  <aside class="panel">
+    <div class="devices" id="devices" role="group" aria-label="选择器材"></div>
+    <p class="note" id="note"></p>
+    <div class="params" id="params"></div>
+    <h4>读数（实时）</h4>
+    <ul class="readout" id="readout"></ul>
+    <h4>切片实测（只读）</h4>
+    <ul class="readout" id="sliceLink"></ul>
+    <div class="hint">拖动画面旋转视角 · 滚轮缩放 · 双击复位</div>
+  </aside>
+  <section class="stage" id="stage"><canvas id="lab3d" aria-label="3D 力学器材视窗"></canvas></section>
+</main>
+<script src="lab-3d-core.js"></script>
+<script src="lab-3d-mechanics.js"></script>
+<script src="lab-3d-slice-link.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.Lab3DCore, M = window.Lab3DMechanics;
+  var cv = document.getElementById('lab3d'), ctx = cv.getContext('2d');
+  var devicesEl = document.getElementById('devices'), paramsEl = document.getElementById('params');
+  var noteEl = document.getElementById('note'), readoutEl = document.getElementById('readout'), stage = document.getElementById('stage');
+  var linkEl = document.getElementById('sliceLink'), SL = window.Lab3DSliceLink;
+  var DEFAULT_CAM = { yaw: -28, pitch: 24, dist: 5.6 };
+  var state = { device: 'incline', params: M.defaultParams('incline'), cam: { yaw: DEFAULT_CAM.yaw, pitch: DEFAULT_CAM.pitch, dist: DEFAULT_CAM.dist } };
+  var lastResult = null;
+
+  function buildDevices() {
+    devicesEl.innerHTML = '';
+    M.DEVICES.forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = d.name; b.dataset.device = d.id;
+      b.setAttribute('aria-pressed', d.id === state.device ? 'true' : 'false');
+      b.addEventListener('click', function () { setDevice(d.id); });
+      devicesEl.appendChild(b);
+    });
+  }
+  function buildParams() {
+    paramsEl.innerHTML = '';
+    M.paramSpecs(state.device).forEach(function (s) {
+      var lab = document.createElement('label');
+      var val = document.createElement('span'); val.className = 'val'; val.id = 'val-' + s.key;
+      var input = document.createElement('input');
+      input.type = 'range'; input.min = s.min; input.max = s.max; input.step = s.step; input.value = state.params[s.key];
+      input.dataset.param = s.key;
+      function show() { val.textContent = (+state.params[s.key]).toFixed(s.step < 0.1 ? 2 : 0) + (s.unit ? ' ' + s.unit : ''); }
+      input.addEventListener('input', function () { state.params[s.key] = +input.value; show(); refreshReadout(); draw(); });
+      lab.appendChild(document.createTextNode(s.label + ' '));
+      lab.appendChild(val);
+      lab.appendChild(input);
+      paramsEl.appendChild(lab);
+      show();
+    });
+  }
+  function refreshReadout() {
+    var rows = M.readout(state.device, state.params);
+    readoutEl.innerHTML = '';
+    rows.forEach(function (r) {
+      var li = document.createElement('li');
+      li.appendChild(document.createTextNode(r.label));
+      var b = document.createElement('b'); b.textContent = r.value; li.appendChild(b);
+      readoutEl.appendChild(li);
+    });
+  }
+  function refreshLink() {
+    if (!linkEl || !SL) return null;
+    var r = SL.read(window.localStorage, state.device);
+    linkEl.innerHTML = '';
+    var li = document.createElement('li');
+    li.appendChild(document.createTextNode(r.text));
+    var badge = r.status === 'done' ? (r.pass === true ? '已通过' : r.pass === false ? '未通过' : '已做') : '';
+    if (badge) { var b = document.createElement('b'); b.textContent = badge; li.appendChild(b); }
+    linkEl.appendChild(li);
+    return r;
+  }
+  function setDevice(id) {
+    if (!M.spec(id)) return;
+    state.device = id; state.params = M.defaultParams(id);
+    Array.prototype.forEach.call(devicesEl.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.device === id ? 'true' : 'false'); });
+    noteEl.textContent = M.spec(id).note;
+    buildParams(); refreshReadout(); refreshLink(); draw();
+  }
+  function setParam(key, value) { state.params[key] = +value; var inp = paramsEl.querySelector('input[data-param="' + key + '"]'); if (inp) inp.value = value; buildParams(); refreshReadout(); draw(); }
+  function resize() {
+    var r = stage.getBoundingClientRect();
+    var w = Math.max(320, Math.round(r.width)), h = Math.max(260, Math.round(r.height));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    draw();
+  }
+  function draw() {
+    if (!cv.width || !cv.height) return;
+    var g = ctx.createLinearGradient(0, 0, 0, cv.height);
+    g.addColorStop(0, '#0d1723'); g.addColorStop(1, '#14263a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+    var cam = C.makeCamera({ yaw: state.cam.yaw, pitch: state.cam.pitch, dist: state.cam.dist, target: [0, 0.75, 0], fov: 42, w: cv.width, h: cv.height });
+    var scene = M.buildScene(state.device, state.params);
+    lastResult = C.drawScene(ctx, cam, scene);
+    state.drawn = lastResult.drawn;
+    var info = document.getElementById('fl3dInfo');
+    if (info) info.textContent = state.device + ' · 图元 ' + lastResult.drawn;
+  }
+  var drag = null;
+  cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: state.cam.yaw, pitch: state.cam.pitch }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    state.cam.yaw = drag.yaw + (e.clientX - drag.x) * 0.4;
+    state.cam.pitch = Math.max(6, Math.min(80, drag.pitch - (e.clientY - drag.y) * 0.3));
+    draw();
+  });
+  cv.addEventListener('pointerup', function () { drag = null; });
+  cv.addEventListener('pointercancel', function () { drag = null; });
+  cv.addEventListener('wheel', function (e) { e.preventDefault(); state.cam.dist = Math.max(2.2, Math.min(14, state.cam.dist * (1 + e.deltaY * 0.001))); draw(); }, { passive: false });
+  cv.addEventListener('dblclick', function () { state.cam = { yaw: DEFAULT_CAM.yaw, pitch: DEFAULT_CAM.pitch, dist: DEFAULT_CAM.dist }; draw(); });
+  window.addEventListener('resize', resize);
+
+  window.__lab3d = { state: state, setDevice: setDevice, setParam: setParam, draw: draw, result: function () { return lastResult; },
+    link: function () { return SL ? SL.read(window.localStorage, state.device) : null; },
+    linkRows: function () { return document.querySelectorAll('#sliceLink li').length; },
+    nonBlank: function () { try { var d = ctx.getImageData(0, 0, cv.width, cv.height).data, n = 0; for (var i = 0; i < d.length; i += 1600) { if (d[i + 3] > 0 && (d[i] > 40 || d[i + 1] > 40 || d[i + 2] > 40)) n++; } return n; } catch (e) { return -1; } } };
+
+  buildDevices();
+  setDevice('incline');
+  resize();
+})();
+</script>
+</body>
+</html>

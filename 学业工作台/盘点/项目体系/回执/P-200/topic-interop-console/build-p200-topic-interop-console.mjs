@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../..');
-export const SCHEMA = 'shouzhong/p200/topic-interop-console/v0.4';
+export const SCHEMA = 'shouzhong/p200/topic-interop-console/v0.6';
 const OUT_JSON = '20261230-P200专题互通能力查询台.json';
 const OUT_MD = '20261230-P200专题互通能力查询台.md';
 const MATRIX_JSON = '回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json';
@@ -64,6 +64,8 @@ const busRoutes = {
 const p209State = readJson('状态/P-209.json');
 const p209ReceiptText = readText(p209State.lastReceipt);
 const p209ReceiptMeta = metaOf(p209State.lastReceipt);
+const P209_V10_RECEIPT = '回执/P-209/20261230-应试专项冲刺-生物22题方法卡与v8适配器.md';
+const p209V10ReceiptText = fs.existsSync(rel(P209_V10_RECEIPT)) ? readText(P209_V10_RECEIPT) : '';
 const P209_V7_RECEIPT = '回执/P-209/20261230-应试专项冲刺-v7第五步回顾校准交互.md';
 const p209V7ReceiptText = fs.existsSync(rel(P209_V7_RECEIPT)) ? readText(P209_V7_RECEIPT) : '';
 const P209_V9_RECEIPT = '回执/P-209/20261230-应试专项冲刺-化学19题五步方法卡.md';
@@ -71,6 +73,45 @@ const p209V9ReceiptText = fs.existsSync(rel(P209_V9_RECEIPT)) ? readText(P209_V9
 const p209V7Dir = '回执/P-209/隔离试跑/v7-做题方法论';
 const p209V9Dir = '回执/P-209/隔离试跑/v9-化学19题方法卡';
 const p209V10Dir = '回执/P-209/隔离试跑/v10-生物22题方法卡';
+const p209V11Dir = '回执/P-209/隔离试跑/v11-生物22题整卷闭环';
+const p209V11Questions = readJson(p209V11Dir + '/questions.json');
+const p209V11Report = readJson(p209V11Dir + '/build-report.json');
+const p209V11Evidence = readJson(p209V11Dir + '/evidence/runtime-evidence.json');
+const p209V11AppText = readText(p209V11Dir + '/app.js');
+const p209V11Cards = readJson(p209V11Dir + '/data/method-cards-bio.json').cards || [];
+const p209V11State = p209V11Evidence.finalState || {};
+const p209V11Assertions = Array.isArray(p209V11Evidence.assertions) ? p209V11Evidence.assertions : [];
+const p209V11Checks = Object.keys(p209V11Report.checks || {});
+const p209V11AllChecksTrue = p209V11Checks.length > 0 && p209V11Checks.every((k) => p209V11Report.checks[k] === true);
+const p209V11StorageKey = (p209V11AppText.match(/const STORAGE_KEY = '([^']+)'/) || [])[1] || null;
+const p209V11QuestionList = Array.isArray(p209V11Questions.questions) ? p209V11Questions.questions : [];
+const p209V11ReviewTask = p209V11State.reviewTask || null;
+const p209V11Attempt = p209V11State.attempt || null;
+const p209V11SelfEval = p209V11State.selfEval || {};
+const p209V11ReflectionKeys = p209V11State.reflection ? Object.keys(p209V11State.reflection) : [];
+const p209V11CardEmbedded = p209V11QuestionList.filter((q) => q && q.method && typeof q.method === 'object').length;
+const P209_V11_RECEIPT = '回执/P-209/20261230-应试专项冲刺-生物22题整卷闭环.md';
+const p209V11ReceiptText = fs.existsSync(rel(P209_V11_RECEIPT)) ? readText(P209_V11_RECEIPT) : '';
+const P209_V12_RECEIPT = '回执/P-209/20261230-应试专项冲刺-化学19题整卷闭环.md';
+const p209V12ReceiptText = fs.existsSync(rel(P209_V12_RECEIPT)) ? readText(P209_V12_RECEIPT) : '';
+const p209V12Dir = '回执/P-209/隔离试跑/v12-化学19题整卷闭环';
+const p209V12Questions = readJson(p209V12Dir + '/questions.json');
+const p209V12Report = readJson(p209V12Dir + '/build-report.json');
+const p209V12Evidence = readJson(p209V12Dir + '/evidence/runtime-evidence.json');
+const p209V12AppText = readText(p209V12Dir + '/app.js');
+const p209V12Cards = readJson(p209V12Dir + '/data/method-cards-chem.json').cards || [];
+const p209V12State = p209V12Evidence.finalState || {};
+const p209V12Assertions = Array.isArray(p209V12Evidence.assertions) ? p209V12Evidence.assertions : [];
+const p209V12Checks = Object.keys(p209V12Report.checks || {});
+const p209V12AllChecksTrue = p209V12Checks.length > 0 && p209V12Checks.every((k) => p209V12Report.checks[k] === true);
+const p209V12StorageKey = (p209V12AppText.match(/const STORAGE_KEY = '([^']+)'/) || [])[1] || null;
+const p209V12QuestionList = Array.isArray(p209V12Questions.questions) ? p209V12Questions.questions : [];
+const p209V12ReviewTask = p209V12State.reviewTask || null;
+const p209V12Attempt = p209V12State.attempt || null;
+const p209V12SelfEval = p209V12State.selfEval || {};
+const p209V12SelfEvalSummary = Object.fromEntries(p209V12QuestionList.filter((q) => q.kind === 'subjective').map((q) => [q.id, p209V12SelfEval[q.id]?.rating || 'unrated']));
+const p209V12ReflectionKeys = p209V12State.reflection ? Object.keys(p209V12State.reflection) : [];
+const p209V12CardEmbedded = p209V12QuestionList.filter((q) => q && q.method && typeof q.method === 'object').length;
 const p209V7Cards = readJson(p209V7Dir + '/data/method-cards-math.json').cards || [];
 const p209V9Data = readJson(p209V9Dir + '/data/method-cards-chem.json');
 const p209V9Cards = p209V9Data.cards || [];
@@ -115,7 +156,7 @@ const p209V9DraftCount = p209V9Cards.filter((c) => c.reviewStatus === 'draft').l
 const p209V9VerifiedCount = p209V9Cards.filter((c) => c.reviewStatus === 'verified').length;
 const p209V9ToolChoices = p209V9Cards.reduce((n, c) => n + (Array.isArray(c.toolChoices) ? c.toolChoices.length : 0), 0);
 const p209V7FifthStep = /stepReview/.test(readText(p209V7Dir + '/index.html')) && /reviewErrorType/.test(readText(p209V7Dir + '/index.html'));
-const p209PatchOnlyDesign = patchReview.design?.designOnly === true && (/设计稿已有，未写代码|未写 v2-split 补丁|正式 v2-split 接入仍 0 题|最小补丁包仍只有设计稿|最小补丁包仍只有设计稿、未写补丁代码/.test(p209ReceiptText + '\n' + p209V7ReceiptText) || /未写 v2-split 补丁代码/.test(p209ReceiptText));
+const p209PatchOnlyDesign = patchReview.design?.designOnly === true && (/设计稿已有，未写代码|未写 v2-split 补丁|正式 v2-split 接入仍 0 题|未合入正式 `v2-split`|最小补丁包仍只有设计稿/.test(p209ReceiptText + '\n' + p209V10ReceiptText + '\n' + p209V7ReceiptText) || /未写 v2-split 补丁代码/.test(p209ReceiptText + '\n' + p209V10ReceiptText));
 const p209 = {
   status: p209State.status,
   stateUpdatedAt: p209State.updatedAt,
@@ -123,7 +164,7 @@ const p209 = {
   lastReceiptMeta: p209ReceiptMeta,
   lastReceiptTitle: p209ReceiptText.split(/\r?\n/)[0].replace(/^#\s*/, ''),
   q1: 'closed', q2: 'answered', q3: 'answered', q4: 'closed', q5: 'closed',
-  q6: p209PatchOnlyDesign ? 'open（仅剩 ④ 最小补丁包；21:52 生物回执仍自述设计稿已有、未写补丁代码）' : 'open（仅剩 ④ 最小补丁包）',
+  q6: p209PatchOnlyDesign ? 'open（仅剩 ④ 最小补丁包；22:15 v12 回执未写补丁代码，正式 v2-split 接入仍 0 题）' : 'open（仅剩 ④ 最小补丁包）',
   q7: 'open（可选 CSV）', q8: 'open（draft→verified 复核计划）',
   methodCards: {
     total: p209V7Cards.length + p209V9Cards.length + p209V10Cards.length,
@@ -213,6 +254,88 @@ const p209 = {
       runtimeEvidence: metaOf(p209V10Dir + '/evidence/runtime-evidence.json')
     }
   },
+  v11: {
+    verdict: /P209_V11_BIO_EXAM_PASS/.test(p209V11ReceiptText) ? 'P209_V11_BIO_EXAM_PASS' : null,
+    scope: 'P-209 隔离试跑 v11 生物 22 题整卷闭环（限时作答→18 单选自动判→4 主观逐问自评→方法卡回看→错因→次日回炉→交卷后三问）',
+    questions: p209V11QuestionList.length,
+    choiceCount: p209V11QuestionList.filter((q) => q.kind === 'choice').length,
+    subjectiveCount: p209V11QuestionList.filter((q) => q.kind === 'subjective').length,
+    totalScore: p209V11Questions.totalScore,
+    objectiveScore: p209V11Questions.objectiveScore,
+    subjectiveScore: p209V11Questions.subjectiveScore,
+    timeLimitSeconds: p209V11Questions.timeLimitSeconds,
+    objectiveGrade: p209V11Attempt.objectiveScore ?? null,
+    objectiveMax: p209V11Attempt.objectiveMax ?? null,
+    wrongIds: Array.isArray(p209V11Attempt.wrongIds) ? p209V11Attempt.wrongIds.slice() : [],
+    selfEvalSummary: Object.fromEntries(Object.entries(p209V11SelfEval).map(([k, v]) => [k, v?.rating || 'unrated'])),
+    reviewTask: p209V11ReviewTask ? { id: p209V11ReviewTask.id, dueDate: p209V11ReviewTask.dueDate, status: p209V11ReviewTask.status, reasonCode: p209V11ReviewTask.reasonCode, source: p209V11ReviewTask.source, passedAt: p209V11ReviewTask.passedAt, nextDue: p209V11ReviewTask.nextDue } : null,
+    reflectionKeys: p209V11ReflectionKeys,
+    methodCardsEmbedded: p209V11CardEmbedded,
+    methodCardsDraft: p209V11Cards.filter((c) => c.reviewStatus === 'draft').length,
+    methodCardsVerified: p209V11Cards.filter((c) => c.reviewStatus === 'verified').length,
+    storageKey: p209V11StorageKey,
+    buildChecks: p209V11Checks.length,
+    buildChecksAllTrue: p209V11AllChecksTrue,
+    assertions: p209V11Assertions.length,
+    assertionsOk: p209V11Assertions.filter((a) => a.ok === true).length,
+    stepsRun: Array.isArray(p209V11Evidence.steps) ? p209V11Evidence.steps.length : null,
+    screenshots: Array.isArray(p209V11Evidence.screenshots) ? p209V11Evidence.screenshots.length : null,
+    pageErrors: Array.isArray(p209V11Evidence.pageErrors) ? p209V11Evidence.pageErrors.length : null,
+    consoleErrors: Array.isArray(p209V11Evidence.consoleErrors) ? p209V11Evidence.consoleErrors.length : null,
+    objectiveAutoJudge: true,
+    subjectiveAutoJudge: false,
+    autoGradingLoop: 'objective-only',
+    mergedIntoSplit: false,
+    p200AdapterProjectionDone: /未做 P-200 适配器投影/.test(p209V11ReceiptText) ? false : null,
+    sourceFiles: {
+      index: metaOf(p209V11Dir + '/index.html'),
+      questions: metaOf(p209V11Dir + '/questions.json'),
+      cards: metaOf(p209V11Dir + '/data/method-cards-bio.json'),
+      report: metaOf(p209V11Dir + '/build-report.json'),
+      runtimeEvidence: metaOf(p209V11Dir + '/evidence/runtime-evidence.json')
+    }
+  },
+  v12: {
+    verdict: /P209_V12_CHEM_EXAM_PASS/.test(p209V12ReceiptText) ? 'P209_V12_CHEM_EXAM_PASS' : null,
+    scope: 'P-209 隔离试跑 v12 化学 19 题整卷闭环（限时作答→15 单选自动判→4 解答逐问自评→MathJax/mhchem 排版→方法卡回看→错因→次日回炉→交卷后三问）',
+    questions: p209V12QuestionList.length,
+    choiceCount: p209V12QuestionList.filter((q) => q.kind === 'choice').length,
+    subjectiveCount: p209V12QuestionList.filter((q) => q.kind === 'subjective').length,
+    totalScore: p209V12Questions.totalScore,
+    objectiveScore: p209V12Questions.objectiveScore,
+    subjectiveScore: p209V12Questions.subjectiveScore,
+    timeLimitSeconds: p209V12Questions.timeLimitSeconds,
+    objectiveGrade: p209V12Attempt.objectiveScore ?? null,
+    objectiveMax: p209V12Attempt.objectiveMax ?? null,
+    wrongIds: Array.isArray(p209V12Attempt.wrongIds) ? p209V12Attempt.wrongIds.slice() : [],
+    selfEvalSummary: p209V12SelfEvalSummary,
+    reviewTask: p209V12ReviewTask ? { id: p209V12ReviewTask.id, dueDate: p209V12ReviewTask.dueDate, status: p209V12ReviewTask.status, reasonCode: p209V12ReviewTask.reasonCode, source: p209V12ReviewTask.source, passedAt: p209V12ReviewTask.passedAt, nextDue: p209V12ReviewTask.nextDue } : null,
+    reflectionKeys: p209V12ReflectionKeys,
+    methodCardsEmbedded: p209V12CardEmbedded,
+    methodCardsDraft: p209V12Cards.filter((c) => c.reviewStatus === 'draft').length,
+    methodCardsVerified: p209V12Cards.filter((c) => c.reviewStatus === 'verified').length,
+    storageKey: p209V12StorageKey,
+    buildChecks: p209V12Checks.length,
+    buildChecksAllTrue: p209V12AllChecksTrue,
+    assertions: p209V12Assertions.length,
+    assertionsOk: p209V12Assertions.filter((a) => a.ok === true).length,
+    stepsRun: Array.isArray(p209V12Evidence.steps) ? p209V12Evidence.steps.length : null,
+    screenshots: Array.isArray(p209V12Evidence.screenshots) ? p209V12Evidence.screenshots.length : null,
+    pageErrors: Array.isArray(p209V12Evidence.pageErrors) ? p209V12Evidence.pageErrors.length : null,
+    consoleErrors: Array.isArray(p209V12Evidence.consoleErrors) ? p209V12Evidence.consoleErrors.length : null,
+    objectiveAutoJudge: true,
+    subjectiveAutoJudge: false,
+    autoGradingLoop: 'objective-only',
+    mergedIntoSplit: false,
+    p200AdapterProjectionDone: /未做 P-200 适配器投影/.test(p209V12ReceiptText) ? false : null,
+    sourceFiles: {
+      index: metaOf(p209V12Dir + '/index.html'),
+      questions: metaOf(p209V12Dir + '/questions.json'),
+      cards: metaOf(p209V12Dir + '/data/method-cards-chem.json'),
+      report: metaOf(p209V12Dir + '/build-report.json'),
+      runtimeEvidence: metaOf(p209V12Dir + '/evidence/runtime-evidence.json')
+    }
+  },
   v8Adapter: {
     evidencePath: '回执/P-209/隔离试跑/v8-数学19题整卷/evidence/p200-adapter-check.json',
     schema: p209V8Adapter.schema || null,
@@ -230,6 +353,8 @@ const p209 = {
   docs: {
     outlineV02Exists: fs.existsSync(rel('回执/P-209/20261230-做题方法论总纲-v0.2.md')),
     quickCardV03Exists: fs.existsSync(rel('回执/P-209/20261230-做题方法论速查卡-v0.3.md')),
+    wholePaperCallCardV04Exists: fs.existsSync(rel('回执/P-209/20261230-做题方法论整卷调用卡-v0.4.md')),
+    wholePaperCallCardV05Exists: fs.existsSync(rel('回执/P-209/20261230-做题方法论整卷调用卡-v0.5.md')),
     evidenceV01Exists: fs.existsSync(rel('回执/P-209/20261230-应试方法论证据研究-v0.1.md')),
     fiveStepImplementedInPage: p209V7FifthStep
   },
@@ -241,12 +366,26 @@ const p209 = {
     v9Chem19Cards: /19 张化学方法卡/.test(p209V9ReceiptText),
     v9NoChemAutoLoop: /尚未复制 v6 的自动判分\+错因\+次日回炉闭环|化学 19 题本轮只做方法卡/.test(p209V9ReceiptText),
     v9Mhchem: /tex-svg-full\.js/.test(p209V9ReceiptText) && /mhchem/.test(p209V9ReceiptText),
-    latestReceiptIsV10Bio: /生物 22 题五步方法卡/.test(p209ReceiptText),
-    v10Bio22Cards: /22\/22 卡/.test(p209ReceiptText) && /v10-生物22题方法卡/.test(p209ReceiptText),
-    v10Metrics: /firstToolMs/.test(p209ReceiptText) && /p209-v10-bio-metrics-v1/.test(p209ReceiptText),
-    v10ReviewObject: /逐卡结构化 `review` 字段/.test(p209ReceiptText) && /22 卡均含/.test(p209ReceiptText),
-    v8Adapter14: /P209_V8_P200_ADAPTER_PASS/.test(p209ReceiptText) && /14\/14/.test(p209ReceiptText),
-    v8AdapterFixtureOnly: /fixture-only/.test(p209ReceiptText),
+    historicalV10ReceiptIsBioMethod: /生物 22 题五步方法卡/.test(p209V10ReceiptText),
+    v10Bio22Cards: /22\/22 卡/.test(p209V10ReceiptText) && /v10-生物22题方法卡/.test(p209V10ReceiptText),
+    v10Metrics: /firstToolMs/.test(p209V10ReceiptText) && /p209-v10-bio-metrics-v1/.test(p209V10ReceiptText),
+    v10ReviewObject: /逐卡结构化 `review` 字段/.test(p209V10ReceiptText) && /22 卡均含/.test(p209V10ReceiptText),
+    v8Adapter14: /P209_V8_P200_ADAPTER_PASS/.test(p209V10ReceiptText) && /14\/14/.test(p209V10ReceiptText),
+    v8AdapterFixtureOnly: /fixture-only/.test(p209V10ReceiptText),
+    latestReceiptIsV11BioExam: /P209_V11_BIO_EXAM_PASS/.test(p209V11ReceiptText) && /生物 22 题整卷闭环/.test(p209V11ReceiptText),
+    v11Bio22Exam: /22\/22 真题整卷/.test(p209V11ReceiptText) && /自动判/.test(p209V11ReceiptText) && /主观/.test(p209V11ReceiptText),
+    v11Assertions51: /51\/51 断言/.test(p209V11ReceiptText),
+    v11ExamWrapper: /交卷后三问/.test(p209V11ReceiptText) && /Exam Wrapper/.test(p209V11ReceiptText),
+    v11MethodCardsEmbedded: /22 张 v10 方法卡构建时嵌入 v11/.test(p209V11ReceiptText) || /方法卡构建时嵌入/.test(p209V11ReceiptText),
+    v11SubjectiveSelfOnly: /不自动判分/.test(p209V11ReceiptText) && /完整\/部分会\/不会/.test(p209V11ReceiptText),
+    v11NoP200Projection: /未做 P-200 适配器投影/.test(p209V11ReceiptText),
+    v12ChemExamReceipt: /P209_V12_CHEM_EXAM_PASS/.test(p209V12ReceiptText) && /化学 19 题整卷闭环/.test(p209V12ReceiptText),
+    v12Chem19Exam: /19\/19 真题整卷/.test(p209V12ReceiptText) && /15 道单选/.test(p209V12ReceiptText) && /主观/.test(p209V12ReceiptText),
+    v12Assertions52: /52\/52 断言/.test(p209V12ReceiptText),
+    v12MathJax: /tex-svg-full\.js/.test(p209V12ReceiptText) && /mhchem/.test(p209V12ReceiptText),
+    v12MethodCardsEmbedded: /19 张 v9 化学方法卡构建时嵌入 v12/.test(p209V12ReceiptText),
+    v12SubjectiveSelfOnly: /不自动判分/.test(p209V12ReceiptText) && /完整\/部分会\/不会/.test(p209V12ReceiptText),
+    v12NoP200Projection: /未做 P-200 适配器投影/.test(p209V12ReceiptText),
     multiPartialFixed: p209MultiPartialRule,
     multiPartialRule: p209MultiPartialRule,
     fiveStep: p209V7FifthStep,
@@ -272,12 +411,14 @@ for (const b of matrix.buses) {
 }
 gaps.push({ topic: 'P-209', scope: 'patch-review', text: '21:03 最小补丁包设计稿需修 8 条 required-fix：主审查 4 条（F-PATH-01 workspace 前缀缺失、F-V8-02 主观 5 题不得进 auto、F-ADAPTER-02 全量 19 题关系未给、F-ACCEPT-01 验收脚本未落盘）+ 子复核高优 4 条（F-RENDER-02 renderWorkbench 未解构 examCardHtml、F-ROOT-03 无 #p2-exam-root 锚点、F-EVENT-06 草约事件缺 id/sessionId/顶层 evidenceMode 约束、F-DUE-07 本地 dueDate 与 P-204 due=today 混淆）；另有 3 条子复核 advisory' });
 gaps.push({ topic: 'P-209', scope: 'v9-review-bridge', text: '21:42 v9 化学 19 题方法卡：19/19 全 draft（0 verified）、仅隔离样板（独立 localStorage p209-v9-chem-progress-v1 / p209-v9-chem-review-v1）；化学自动判分+错因+次日回炉闭环未做，正式 v2-split 接入 0 题；生物 22 / 英语 67 / 语文 22 方法卡未做，物理 14 题答案待核且缺第 7 题；v9 回顾记录同样缺 P-401 正式题关系，投影前只留本地' });
-gaps.push({ topic: 'P-209', scope: 'v10-bio-metrics', text: '21:52 v10 生物 22 题方法卡：22/22 全 draft（0 verified）、22 卡已有 review 对象但 status=draft、首点/计时埋点只写本地 localStorage p209-v10-bio-metrics-v1（无正式 P-204/P-203 文本接口）；生物自动判分/错因/次日回炉闭环未做；英语 67 / 语文 22 方法卡未做，物理 14 题答案待核；v8 P-200 适配器 14/14 仅 fixture 3 条、其余 11 题 E_QUESTION_RELATION，正式 v2-split 仍未接' });
+gaps.push({ topic: 'P-209', scope: 'v10-bio-metrics', text: '21:52 历史 v10 生物 22 题方法卡：22/22 全 draft（0 verified）、22 卡已有 review 对象但 status=draft、首点/计时埋点只写本地 localStorage p209-v10-bio-metrics-v1（无正式 P-204/P-203 文本接口）；v10 当时尚未做生物判分/回炉闭环（已由 22:05 v11 补上）；v8 P-200 适配器 14/14 仅 fixture 3 条、其余 11 题 E_QUESTION_RELATION，正式 v2-split 仍未接' });
+gaps.push({ topic: 'P-209', scope: 'v11-exam-bridge', text: '22:05 历史 v11 生物 22 题整卷闭环（隔离）：P209_V11_BIO_EXAM_PASS 51/51 断言、15/15 构建检查、18 单选自动判 36 分 + 4 主观逐问自评 64 分；P-200 提取器可出 18 条客观草约与 4 条主观自评（仅本地）；但无 P-401 正式题关系 → 18/18 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/18 可适配）；passed 回炉任务原样进 projectP209ReviewTask 已由适配器 E_REVIEW_STATUS 拒绝（2026-12-30 22:12 加固），提取器亦先按 status 过滤（仅 pending/failed 可行动，held=1）；v11 未合入 v2-split；英语 67 / 语文 22 方法卡未做，物理 14 题答案待核且缺第 7 题' });
+gaps.push({ topic: 'P-209', scope: 'v12-exam-bridge', text: '22:15 v12 化学 19 题整卷闭环（隔离）：P209_V12_CHEM_EXAM_PASS 52/52 断言、15/15 构建检查、15 单选自动判 45 分（42/45、错题 GK2026-HX-01）+ 4 解答逐问自评 55 分（16 partial/17 full/18 unrated/19 partial）、MathJax/mhchem；P-200 提取器可出 15 条客观草约与 4 条主观自评（仅本地）；但无 P-401 正式题关系 → 15/15 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/15 可适配）；passed 回炉任务由适配器 E_REVIEW_STATUS 与提取器 heldReviewTasks 双层守住（held=1/可行动=0）；v12 未合入 v2-split；P-200 安全投影 CLI 实测 live verdict=BLOCKED_ON_P401_RELATIONS' });
 
 const pkg = {
   schema: SCHEMA,
   generatedAt: cstNow(),
-  title: '2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.4，P-209 21:52 快照）',
+  title: '2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.6，P-209 扫描时 live state 快照）',
   boundary: '只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作',
   baseMatrix: { ...metaOf(MATRIX_JSON), generatedAt: matrix.generatedAt, version: matrix.title, summary: matrix.summary },
   sourceSnapshots: { p209Collab: metaOf(COLLAB_JSON), p209PatchReview: metaOf(PATCH_REVIEW_JSON) },
@@ -336,7 +477,7 @@ export function buildConsole() {
 
 export function renderMarkdown(p) {
   const lines = [];
-  lines.push('# 2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.4，P-209 21:52 快照）');
+  lines.push('# 2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.5，P-209 22:05 快照）');
   lines.push('');
   lines.push(`- 生成：${p.generatedAt}（Asia/Shanghai）`);
   lines.push(`- 边界：${p.boundary}`);
@@ -347,7 +488,7 @@ export function renderMarkdown(p) {
   lines.push(`- 专题 **${p.summary.topicsTotal}** 个、能力总线 **${p.summary.busesTotal}** 条、互通路由 **${p.summary.routesTotal}** 条、**端到端 Ready ${p.summary.routesEndToEndReady}/${p.summary.routesTotal}**、六科 release READY ${p.summary.sixSubjectsReady}/${p.summary.sixSubjectsTotal}。`);
   lines.push(`- 共用键与口径 **${p.summary.sharedKeysTotal}** 条（subject/unitId/questionId/examId/cardId/taskId/source/evidenceMode/methodologyStatus/reviewStatus）；缺口记录 ${p.summary.gapsTotal} 条。`);
   lines.push(`- 实时状态文件缺失：${p.summary.liveStatesMissing.length ? p.summary.liveStatesMissing.join('、') : '无'}；状态指向回执缺失：${p.summary.liveStateReceiptMissing.length ? p.summary.liveStateReceiptMissing.join('、') : '无'}。`);
-  lines.push(`- P-209 独立应试专项：state.updatedAt=${p.p209.stateUpdatedAt}（回读 \`状态/P-209.json\`），lastReceipt=《${p.p209.lastReceiptTitle}》；Q1/Q4/Q5 closed、Q2/Q3 answered、Q6 open（仅剩 ④ 最小补丁包，21:52 生物回执仍自述设计稿已有、未写代码）；v7 方法教练页已补齐第五步（${p.p209.v7.packSchema}，${p.p209.v7.buildChecks} 项构建检查，P209_V7_METHOD_RUNTIME_PASS ${p.p209.v7.assertions} 断言/${p.p209.v7.stepsRun} 步/${p.p209.v7.screenshots} 截图）；v8 P209_V8_FULLPAPER_PASS ${p.p209.v8.assertions} 断言（verify 脚本 addAssert 计数）、multi-partial-v1 已落地=${p.p209.v8.multiPartialRule}；v9 化学 19 题方法卡 ${p.p209.v9.verdict || '—'} ${p.p209.v9.assertions} 断言/${p.p209.v9.stepsRun} 步/${p.p209.v9.screenshots} 截图、${p.p209.v9.buildChecks} 项构建检查、mhchem=${p.p209.v9.mhchem}；v10 生物 22 题方法卡 ${p.p209.v10.verdict || '—'} ${p.p209.v10.assertions} 断言/${p.p209.v10.stepsRun} 步/${p.p209.v10.screenshots} 截图、${p.p209.v10.buildChecks} 项构建检查、review 对象 ${p.p209.v10.reviewObjectCards}/22；v8 P-200 适配器 ${p.p209.v8Adapter.verdict} ${p.p209.v8Adapter.passed}/${p.p209.v8Adapter.total}（fixture-only 3 适配、11 拒绝）；方法卡合计 ${p.p209.methodCards.total} 张（数学 ${p.p209.methodCards.math.total} + 化学 ${p.p209.methodCards.chem.total} + 生物 ${p.p209.methodCards.bio.total}）draft=${p.p209.methodCards.draft}/verified=${p.p209.methodCards.verified}；设计稿需先修 ${p.p209.patchDesign.requiredFixCount} 条 required-fix。`);
+  lines.push(`- P-209 独立应试专项：state.updatedAt=${p.p209.stateUpdatedAt}（回读 \`状态/P-209.json\`），lastReceipt=《${p.p209.lastReceiptTitle}》；Q1/Q4/Q5 closed、Q2/Q3 answered、Q6 open（仅剩 ④ 最小补丁包，22:15 v12 回执未写补丁代码，正式 v2-split 接入仍 0 题）；v7 方法教练页已补齐第五步（${p.p209.v7.packSchema}，${p.p209.v7.buildChecks} 项构建检查，P209_V7_METHOD_RUNTIME_PASS ${p.p209.v7.assertions} 断言/${p.p209.v7.stepsRun} 步/${p.p209.v7.screenshots} 截图）；v8 P209_V8_FULLPAPER_PASS ${p.p209.v8.assertions} 断言（verify 脚本 addAssert 计数）、multi-partial-v1 已落地=${p.p209.v8.multiPartialRule}；v9 化学 19 题方法卡 ${p.p209.v9.verdict || '—'} ${p.p209.v9.assertions} 断言/${p.p209.v9.stepsRun} 步/${p.p209.v9.screenshots} 截图、${p.p209.v9.buildChecks} 项构建检查、mhchem=${p.p209.v9.mhchem}；v10 生物 22 题方法卡 ${p.p209.v10.verdict || '—'} ${p.p209.v10.assertions} 断言/${p.p209.v10.stepsRun} 步/${p.p209.v10.screenshots} 截图、${p.p209.v10.buildChecks} 项构建检查、review 对象 ${p.p209.v10.reviewObjectCards}/22；v11 生物 22 题整卷闭环 ${p.p209.v11.verdict || '—'} ${p.p209.v11.assertions}/${p.p209.v11.assertions} 断言、${p.p209.v11.stepsRun} 步/${p.p209.v11.screenshots} 截图、${p.p209.v11.buildChecks} 项构建检查、客观 ${p.p209.v11.objectiveGrade}/${p.p209.v11.objectiveMax}、主观自评 ${Object.keys(p.p209.v11.selfEvalSummary).length}/4 条、回炉 ${p.p209.v11.reviewTask?.status}/${p.p209.v11.reviewTask?.nextDue}；v8 P-200 适配器 ${p.p209.v8Adapter.verdict} ${p.p209.v8Adapter.passed}/${p.p209.v8Adapter.total}（fixture-only 3 适配、11 拒绝）；方法卡合计 ${p.p209.methodCards.total} 张（数学 ${p.p209.methodCards.math.total} + 化学 ${p.p209.methodCards.chem.total} + 生物 ${p.p209.methodCards.bio.total}）draft=${p.p209.methodCards.draft}/verified=${p.p209.methodCards.verified}；设计稿需先修 ${p.p209.patchDesign.requiredFixCount} 条 required-fix。`);
   lines.push('');
   lines.push('## 1. 专题能力卡');
   lines.push('');
@@ -391,11 +532,16 @@ export function renderMarkdown(p) {
   lines.push(`- 状态：${p.p209.status}，state.updatedAt=${p.p209.stateUpdatedAt}，lastReceipt=\`${p.p209.lastReceipt}\`（${p.p209.lastReceiptMeta.bytes} B，sha256 \`${p.p209.lastReceiptMeta.sha256}\`，《${p.p209.lastReceiptTitle}》）。`);
   lines.push(`- 21:25 历史回执要点（v7 第五步）：v7 方法教练页由四步补齐为五步=${p.p209.v7.fifthStepImplemented}（第五步「回顾/校准」：场内检查、exam wrapper 四问、错因 8 类、回炉队列、遮住重做复测、localStorage ${p.p209.v7.reviewKey}）；pack schema=${p.p209.v7.packSchema}；构建检查 ${p.p209.v7.buildChecks} 项全 true=${p.p209.v7.buildChecksAllTrue}、verify ${p.p209.v7.assertions} 断言/${p.p209.v7.stepsRun} 步/${p.p209.v7.screenshots} 截图，0 页面异常/0 控制台错误；逐卡 review 字段未加=${p.p209.v7.perCardReviewFieldsAdded === false}；总纲 v0.2/速查卡 v0.3/证据研究 v0.1 存在=${p.p209.docs.outlineV02Exists}/${p.p209.docs.quickCardV03Exists}/${p.p209.docs.evidenceV01Exists}；其余 140 题方法卡未做=${p.p209.receiptFacts.historicalV7Remaining140}；仍未写 v2-split 补丁代码=${p.p209.receiptFacts.noPatchCode}。`);
   lines.push(`- 21:42 化学回执要点（v9 历史）：pack schema=${p.p209.v9.packSchema}；${p.p209.v9.cards} 卡/${p.p209.v9.toolChoices} 工具选项，schema ${p.p209.v9.cardSchema}，draft=${p.p209.v9.draft}/verified=${p.p209.v9.verified}；构建 ${p.p209.v9.buildChecks} 项全 true=${p.p209.v9.buildChecksAllTrue}；verify=${p.p209.v9.verdict} ${p.p209.v9.assertions}/${p.p209.v9.assertions} 断言、${p.p209.v9.stepsRun} 步/${p.p209.v9.screenshots} 截图、页面异常 ${p.p209.v9.pageErrors}/控制台错误 ${p.p209.v9.consoleErrors}；独立存储键 ${p.p209.v9.reviewKey}（reviewKeyInPage=${p.p209.v9.reviewKeyInPage}）；mhchem=${p.p209.v9.mhchem}；化学自动判分/回炉闭环=${p.p209.v9.autoGradingLoop}=false、并入正式 v2-split=${p.p209.v9.mergedIntoSplit}=false。`);
-  lines.push(`- 21:52 最新回执要点（v10 生物 22 题 + v8 P-200 适配器）：${p.p209.lastReceiptTitle}；pack schema=${p.p209.v10.packSchema}；${p.p209.v10.cards} 卡/${p.p209.v10.toolChoices} 工具选项（${p.p209.v10.cardSchema}），draft=${p.p209.v10.draft}/verified=${p.p209.v10.verified}；逐卡 review 对象 ${p.p209.v10.reviewObjectCards}/${p.p209.v10.cards}（其中 review.status=draft ${p.p209.v10.reviewObjectDraft}）；构建 ${p.p209.v10.buildChecks} 项全 true=${p.p209.v10.buildChecksAllTrue}；verify=${p.p209.v10.verdict} ${p.p209.v10.assertions}/${p.p209.v10.assertions} 断言、${p.p209.v10.stepsRun} 步/${p.p209.v10.screenshots} 截图、页面异常 ${p.p209.v10.pageErrors}/控制台错误 ${p.p209.v10.consoleErrors}；存储键 progress=${p.p209.v10.progressKey} / review=${p.p209.v10.reviewKey} / metrics=${p.p209.v10.metricsKey}（首点/计时字段 ${p.p209.v10.metricsFields.join('/')}，仅本地，无正式跨专题接口）；自动判分闭环=${p.p209.v10.autoGradingLoop}=false、并入正式 v2-split=${p.p209.v10.mergedIntoSplit}=false；未做：${p.p209.receiptFacts.remainingSubjects.join('、')}。`);
+  lines.push(`- 21:52 历史回执要点（v10 生物 22 题 + v8 P-200 适配器）：pack schema=${p.p209.v10.packSchema}；${p.p209.v10.cards} 卡/${p.p209.v10.toolChoices} 工具选项（${p.p209.v10.cardSchema}），draft=${p.p209.v10.draft}/verified=${p.p209.v10.verified}；逐卡 review 对象 ${p.p209.v10.reviewObjectCards}/${p.p209.v10.cards}（其中 review.status=draft ${p.p209.v10.reviewObjectDraft}）；构建 ${p.p209.v10.buildChecks} 项全 true=${p.p209.v10.buildChecksAllTrue}；verify=${p.p209.v10.verdict} ${p.p209.v10.assertions}/${p.p209.v10.assertions} 断言、${p.p209.v10.stepsRun} 步/${p.p209.v10.screenshots} 截图、页面异常 ${p.p209.v10.pageErrors}/控制台错误 ${p.p209.v10.consoleErrors}；存储键 progress=${p.p209.v10.progressKey} / review=${p.p209.v10.reviewKey} / metrics=${p.p209.v10.metricsKey}（首点/计时字段 ${p.p209.v10.metricsFields.join('/')}，仅本地，无正式跨专题接口）；v10 当时自动判分闭环=false、并入正式 v2-split=${p.p209.v10.mergedIntoSplit}=false（生物闭环已由 v11 补上）；未做：${p.p209.receiptFacts.remainingSubjects.join('、')}。`);
+  lines.push(`- 22:05 历史回执要点（v11 生物 22 题整卷闭环 + 整卷调用卡 v0.4）；${p.p209.v11.questions} 题（选择 ${p.p209.v11.choiceCount} / 主观 ${p.p209.v11.subjectiveCount}），满分 ${p.p209.v11.totalScore}（客观 ${p.p209.v11.objectiveScore} + 主观 ${p.p209.v11.subjectiveScore}），限时 ${p.p209.v11.timeLimitSeconds}s（待核）；${p.p209.v11.verdict} ${p.p209.v11.assertionsOk}/${p.p209.v11.assertions} 断言、${p.p209.v11.stepsRun} 步/${p.p209.v11.screenshots} 截图、页面异常 ${p.p209.v11.pageErrors}/控制台错误 ${p.p209.v11.consoleErrors}；构建 ${p.p209.v11.buildChecks} 项全 true=${p.p209.v11.buildChecksAllTrue}；终态客观 ${p.p209.v11.objectiveGrade}/${p.p209.v11.objectiveMax}，错题 ${JSON.stringify(p.p209.v11.wrongIds)}，主观自评 ${JSON.stringify(p.p209.v11.selfEvalSummary)}，回炉 ${p.p209.v11.reviewTask?.status}（due ${p.p209.v11.reviewTask?.dueDate}，passedAt ${p.p209.v11.reviewTask?.passedAt}，nextDue ${p.p209.v11.reviewTask?.nextDue}），交卷后三问字段 ${p.p209.v11.reflectionKeys.join('/')}；方法卡嵌入 ${p.p209.v11.methodCardsEmbedded}/${p.p209.v11.questions}（draft=${p.p209.v11.methodCardsDraft}/verified=${p.p209.v11.methodCardsVerified}）；存储键 ${p.p209.v11.storageKey}；客观自动判分=${p.p209.v11.objectiveAutoJudge}、主观自动判分=${p.p209.v11.subjectiveAutoJudge}、并入正式 v2-split=${p.p209.v11.mergedIntoSplit}；整卷调用卡 v0.4 存在=${p.p209.docs.wholePaperCallCardV04Exists}。`);
+  lines.push(`- 22:15 历史回执要点（v12 化学 19 题整卷闭环 + 整卷调用卡 v0.5）：《2026-12-30 应试专项冲刺回执 · 化学 19 题整卷闭环（v12）》；${p.p209.v12.questions} 题（选择 ${p.p209.v12.choiceCount} / 主观 ${p.p209.v12.subjectiveCount}），满分 ${p.p209.v12.totalScore}（客观 ${p.p209.v12.objectiveScore} + 主观 ${p.p209.v12.subjectiveScore}），限时 ${p.p209.v12.timeLimitSeconds}s（待核）；${p.p209.v12.verdict} ${p.p209.v12.assertionsOk}/${p.p209.v12.assertions} 断言、${p.p209.v12.stepsRun} 步/${p.p209.v12.screenshots} 截图、页面异常 ${p.p209.v12.pageErrors}/控制台错误 ${p.p209.v12.consoleErrors}；构建 ${p.p209.v12.buildChecks} 项全 true=${p.p209.v12.buildChecksAllTrue}；终态客观 ${p.p209.v12.objectiveGrade}/${p.p209.v12.objectiveMax}，错题 ${JSON.stringify(p.p209.v12.wrongIds)}，主观自评 ${JSON.stringify(p.p209.v12.selfEvalSummary)}，回炉 ${p.p209.v12.reviewTask?.status}（due ${p.p209.v12.reviewTask?.dueDate}，passedAt ${p.p209.v12.reviewTask?.passedAt}，nextDue ${p.p209.v12.reviewTask?.nextDue}），交卷后三问字段 ${p.p209.v12.reflectionKeys.join('/')}；方法卡嵌入 ${p.p209.v12.methodCardsEmbedded}/${p.p209.v12.questions}（draft=${p.p209.v12.methodCardsDraft}/verified=${p.p209.v12.methodCardsVerified}）；存储键 ${p.p209.v12.storageKey}；客观自动判分=${p.p209.v12.objectiveAutoJudge}、主观自动判分=${p.p209.v12.subjectiveAutoJudge}、并入正式 v2-split=${p.p209.v12.mergedIntoSplit}；MathJax/mhchem；整卷调用卡 v0.5 存在=${p.p209.docs.wholePaperCallCardV05Exists}。`);
+  lines.push(`- P-200 × v12 化学整卷适配探针（PASS 31/31）：\`回执/P-200/p209-v12-exam-bridge/\` 提取 15 条客观草约（14 对 1 错，仅 GK2026-HX-01）与 4 条主观自评（仅本地，p203Eligible=false；16 partial/17 full/18 unrated/19 partial）；空关系 15/15 E_QUESTION_RELATION，HX-01 单条 fixture 1/15 可适配（本题 localOnly 0/3，整卷 42/45 留提取器）；passed 回炉任务由适配器 E_REVIEW_STATUS 与提取器 held 双层守住（held=1/可行动=0）；真实产物 \`回执/P-200/p209-v12-exam-bridge/20261230-P200-P209v12整卷闭环适配探针.md\`。`);
   lines.push(`- v8 P-200 适配器投影（P-209 21:45 自检）：${p.p209.v8Adapter.verdict} ${p.p209.v8Adapter.passed}/${p.p209.v8Adapter.total}；客观题 ${p.p209.v8Adapter.objectiveCount} 题中 fixture 适配 ${p.p209.v8Adapter.adaptedCount}、拒绝 ${p.p209.v8Adapter.rejectedCount}（E_QUESTION_RELATION）；全量错题投影被拒=${p.p209.v8Adapter.fullProjectionRejected}；fixture-only（仅 GK2026-SX-03/04/05，非 P-401 正式关系）；证据 \`${p.p209.v8Adapter.evidencePath}\`。P-200 确认该结果与参考适配器契约一致，不视为 P-209 验收。`);
   lines.push(`- 问题单：${Object.entries({ Q1: p.p209.q1, Q2: p.p209.q2, Q3: p.p209.q3, Q4: p.p209.q4, Q5: p.p209.q5, Q6: p.p209.q6, Q7: p.p209.q7, Q8: p.p209.q8 }).map(([k, v]) => `${k} ${v}`).join('；')}。`);
   lines.push(`- 方法卡：合计 ${p.p209.methodCards.total} 张，draft ${p.p209.methodCards.draft}、verified ${p.p209.methodCards.verified}，schema ${p.p209.methodCards.schema}，形状符合 ${p.p209.methodCards.shapeConforming}（数学 ${p.p209.methodCards.math.total} 张：draft ${p.p209.methodCards.math.draft}/verified ${p.p209.methodCards.math.verified}；化学 ${p.p209.methodCards.chem.total} 张：draft ${p.p209.methodCards.chem.draft}/verified ${p.p209.methodCards.chem.verified}，${p.p209.methodCards.chem.toolChoices} 工具选项；生物 ${p.p209.methodCards.bio.total} 张：draft ${p.p209.methodCards.bio.draft}/verified ${p.p209.methodCards.bio.verified}，${p.p209.methodCards.bio.toolChoices} 工具选项，review 对象 ${p.p209.methodCards.bio.reviewObjectCards}）；v8 整卷：${p.p209.v8.verdict} ${p.p209.v8.assertions} 断言，${p.p209.v8.questions} 题/${p.p209.v8.totalScore} 分，客观 ${p.p209.v8.objectiveScore}/主观 ${p.p209.v8.subjectiveScore}，并入正式 v2-split=${p.p209.v8.mergedIntoSplit}。`);
   lines.push('- P-200 投影协作：v7/v9/v10 回顾记录用 `回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs` 投影（PASS 20/20；缺 P-401 正式题关系时原子 E_QUESTION_RELATION，不送 P-203；v9 传 cards+`p209-v9-chem-review-v1`，v10 传 cards+`p209-v10-bio-review-v1`；v10 的 metrics 仅本地，不进 P-203/P-204）。');
+  lines.push('- P-200 × v11 整卷适配探针（22:14，PASS 31/31）：`回执/P-200/p209-v11-exam-bridge/extract-p209-v11-drafts.mjs` 从 v11 finalState 提取 18 条客观草约（17 对 1 错，仅 GK2026-SW-01）与 4 条主观自评（仅本地，p203Eligible=false）；空关系 18/18 E_QUESTION_RELATION，SW-01 单条 fixture 关系 1/18 可适配；已 passed 回炉任务原样进 `projectP209ReviewTask` 被 `E_REVIEW_STATUS` 拒绝（tasks=0；2026-12-30 22:12 适配器状态守卫加固），提取器亦按 status 先过滤（仅 pending/failed 可行动），当前 held=1、可行动=0；真实产物 `回执/P-200/p209-v11-exam-bridge/20261230-P200-P209v11整卷闭环适配探针.md`。');
+lines.push('- P-200 × v11 安全投影 CLI（checker PASS 13/13）：`回执/P-200/p209-v11-exam-bridge/project-v11-safe.mjs` 将提取器 + 适配器串成只读演练（`--state` / `--questions` / `--relations` / `--today` / `--out`）；live 无关系 verdict=BLOCKED_ON_P401_RELATIONS（objective 0/18、review actionable=0/held=1/projected=0、主观 4 条仅本地）；SW-01 单条 fixture 1/18，全 fixture 18/18 verdict=OBJECTIVE_PROJECTION_OK；pending 形状可投影 P-204 relearn（due=today）+ P-201 R2/dueQueue；passed 原样任务被 E_REVIEW_STATUS 拒绝；不写 P-201/P-203/P-204/P-209；基线 `回执/P-200/p209-v11-exam-bridge/20261230-P200-P209v11安全投影演练基线.json`。');
   lines.push(`- 21:03 设计稿：\`${p.p209.patchDesign.path}\`，${p.p209.patchDesign.bytes} B，sha256 \`${p.p209.patchDesign.sha256}\`；designOnly=${p.p209.patchDesign.designOnly}；需先修 ${p.p209.patchDesign.requiredFixCount} 条：${p.p209.patchDesign.findings.filter((f) => f.severity === 'required-fix-before-patch').map((f) => `${f.id} ${f.title}`).join('；')}。`);
   lines.push(`- 边界：${p.p209.externalBoundary}。`);
   lines.push('');

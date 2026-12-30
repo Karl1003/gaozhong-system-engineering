@@ -2,8 +2,8 @@
   "schema": "shouzhong/p200/p209-adapter-selftest/v0.1",
   "adapterSchema": "shouzhong/p200/p209-adapter-reference/v0.1",
   "result": "PASS",
-  "passed": 28,
-  "total": 28,
+  "passed": 29,
+  "total": 29,
   "assertions": [
     {
       "label": "适配输出 kind=quiz_attempt",
@@ -107,6 +107,10 @@
     },
     {
       "label": "P-209 本地 reviewTask reasonCode 非 R2_RELEARN 时拒绝",
+      "ok": true
+    },
+    {
+      "label": "已 passed / 非 pending/failed 的 reviewTask 拒绝，failed 仍可投影",
       "ok": true
     },
     {

@@ -74,7 +74,7 @@ export function projectV7Review({ reviewRecords, cards, questionRelations, today
   if (dup.length > 0) fail('E_DUPLICATE_QUESTION', `多个方法卡指向同一题号：${[...new Set(dup)].join(',')}`);
   const missing = qids.filter((q) => !questionRelations[q]);
   if (missing.length > 0) fail('E_QUESTION_RELATION', `缺少 ${missing.length} 道题的 P-401 正式题关系：${missing.join(',')}`, { missingQuestionIds: missing });
-  const localTask = { id: 'p200-v7-review-' + today, taskId: 'p209-v7-review', reasonCode: 'R2_RELEARN', questionIds: qids };
+  const localTask = { id: 'p200-v7-review-' + today, taskId: 'p209-v7-review', reasonCode: 'R2_RELEARN', questionIds: qids, status: 'pending' };
   const projected = adapterModule.projectP209ReviewTask(localTask, { today, questionRelations, href });
   return {
     schema: SCHEMA,

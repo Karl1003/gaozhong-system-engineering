@@ -1,0 +1,372 @@
+{
+  "schema": "shouzhong/p200/p209-v11-exam-probe/v0.1",
+  "generatedAt": "2026-12-30T22:46:26+08:00",
+  "title": "2026-12-30 P-200 × P-209 v11 生物 22 题整卷闭环适配只读探针（v0.1）",
+  "boundary": "只读探针：读 P-209 v11 隔离样板、其 runtime-evidence finalState 与 P-200 参考适配器，不改 P-209/v11/正式 v2-split/content/应用/法；不写 P-203/P-204/P-201；fixture 关系仅用于形状自检，不是 P-401 正式题关系",
+  "sources": {
+    "v11Index": {
+      "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/index.html",
+      "bytes": 110197,
+      "sha256": "4c9d4617840052fecc20bdceb3e7501586091c1079510931bcd849c880d90429"
+    },
+    "v11Questions": {
+      "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/questions.json",
+      "bytes": 121636,
+      "sha256": "41f52ea2f7b8a199feab2d485f364860e027a1f49c6c19122cf58cbe59f72191"
+    },
+    "v11App": {
+      "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/app.js",
+      "bytes": 30817,
+      "sha256": "456e1cfb3c1e2c580b352776923fccfcfa31f6b419a84991b2c70168f13b1534"
+    },
+    "v11Cards": {
+      "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/data/method-cards-bio.json",
+      "bytes": 65227,
+      "sha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975"
+    },
+    "v11Report": {
+      "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/build-report.json",
+      "bytes": 1692,
+      "sha256": "8f6cb67ef165795668fa18fdb68a7e8713b15f290607b589ba195051e07309b5"
+    },
+    "v11Evidence": {
+      "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/evidence/runtime-evidence.json",
+      "bytes": 27458,
+      "sha256": "0601d7effc9de495f2069de49bd2d8ffb2c49e6e6699ed78b87845a223816a6f"
+    },
+    "v11Readme": {
+      "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/README.md",
+      "bytes": 7431,
+      "sha256": "6e49223ed785fb6c9a21240eb4279d1f50946dc1d527061fe74541157fe2d174"
+    },
+    "extractor": {
+      "path": "回执/P-200/p209-v11-exam-bridge/extract-p209-v11-drafts.mjs",
+      "bytes": 6896,
+      "sha256": "1a217c7f03134dd851ddb191ae0fb3b79075cc1a8bf5356cdc0d6f4404d838a9"
+    },
+    "adapter": {
+      "path": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+      "bytes": 10762,
+      "sha256": "83236d7b762fc3f79b0fa10da0f06579e899f9207e0ddb8c6fb2926af4ad21f2"
+    }
+  },
+  "v11Facts": {
+    "questionCount": 22,
+    "choiceCount": 18,
+    "subjectiveCount": 4,
+    "totalScore": 100,
+    "objectiveScore": 36,
+    "subjectiveScore": 64,
+    "timeLimitSeconds": 4500,
+    "storageKey": "p209-v11-bio-exam-state-v1",
+    "reportOk": true,
+    "reportChecksTrue": 15,
+    "reportChecksTotal": 15,
+    "reportHashesMatchLive": true,
+    "evidenceSchema": "p209-v11-bio-exam-runtime-evidence/v1",
+    "assertionsTotal": 51,
+    "assertionsOk": 51,
+    "steps": 8,
+    "screenshots": 6,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "finalAttempt": {
+      "objectiveScore": 34,
+      "objectiveMax": 36,
+      "wrongIds": [
+        "GK2026-SW-01"
+      ],
+      "elapsedSeconds": 2,
+      "autoSubmitted": false
+    },
+    "finalReviewTask": {
+      "id": "p209-v11-review-2026-12-31",
+      "dueDate": "2026-12-31",
+      "questionIds": [
+        "GK2026-SW-01"
+      ],
+      "reasonCode": "R2_RELEARN",
+      "source": "p209-v11-bio-exam",
+      "status": "passed",
+      "passedAt": "2026-12-30",
+      "nextDue": "2027-01-02",
+      "reviewAttempts": 1
+    },
+    "finalSelfEval": {
+      "GK2026-SW-19": {
+        "parts": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "rating": "partial"
+      },
+      "GK2026-SW-20": {
+        "parts": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rating": "full"
+      },
+      "GK2026-SW-22": {
+        "parts": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rating": "partial"
+      }
+    },
+    "reflectionKeys": [
+      "prep",
+      "errors",
+      "next"
+    ],
+    "readme": {
+      "claimedAssertions": 51,
+      "liveAssertions": 51,
+      "claimedVerdict": "P209_V11_BIO_EXAM_PASS",
+      "readmeIndexHash": "4c9d4617840052fecc20bdceb3e7501586091c1079510931bcd849c880d90429",
+      "liveIndexHash": "4c9d4617840052fecc20bdceb3e7501586091c1079510931bcd849c880d90429",
+      "readmeEvidenceHash": "0601d7effc9de495f2069de49bd2d8ffb2c49e6e6699ed78b87845a223816a6f",
+      "liveEvidenceHash": "0601d7effc9de495f2069de49bd2d8ffb2c49e6e6699ed78b87845a223816a6f",
+      "readmeMatchesLive": true
+    },
+    "p209StateSnapshot": {
+      "updatedAt": "2026-12-30T22:48:00+08:00",
+      "lastReceipt": "回执/P-209/20261230-应试专项冲刺-英语67题方法卡.md",
+      "pointsToV11": false
+    }
+  },
+  "extraction": {
+    "counts": {
+      "objectiveDrafts": 18,
+      "objectiveCorrect": 17,
+      "objectiveWrong": 1,
+      "subjectiveSelfEval": 4,
+      "subjectiveRated": 3,
+      "actionableReviewTasks": 0,
+      "heldReviewTasks": 1
+    },
+    "objectiveWrongIds": [
+      "GK2026-SW-01"
+    ],
+    "errorTypes": {
+      "GK2026-SW-01": "审题偏差"
+    },
+    "subjectiveSelfEval": [
+      {
+        "questionId": "GK2026-SW-19",
+        "rating": "partial",
+        "parts": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-SW-20",
+        "rating": "full",
+        "parts": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-SW-21",
+        "rating": "unrated",
+        "parts": null,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-SW-22",
+        "rating": "partial",
+        "parts": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "p203Eligible": false
+      }
+    ],
+    "actionableReviewTasks": [],
+    "heldReviewTasks": [
+      {
+        "id": "p209-v11-review-2026-12-31",
+        "dueDate": "2026-12-31",
+        "questionIds": [
+          "GK2026-SW-01"
+        ],
+        "reasonCode": "R2_RELEARN",
+        "source": "p209-v11-bio-exam",
+        "status": "passed",
+        "passedAt": "2026-12-30",
+        "nextDue": "2027-01-02",
+        "reviewAttemptsCount": 1,
+        "heldReason": "passed_review_must_not_requeue"
+      }
+    ]
+  },
+  "probes": {
+    "adaptNoRelations": {
+      "attempted": 18,
+      "ok": 0,
+      "failed": 18,
+      "failureCodes": [
+        "E_QUESTION_RELATION"
+      ],
+      "missingQuestionIds": [
+        "GK2026-SW-01",
+        "GK2026-SW-02",
+        "GK2026-SW-03",
+        "GK2026-SW-04",
+        "GK2026-SW-05",
+        "GK2026-SW-06",
+        "GK2026-SW-07",
+        "GK2026-SW-08",
+        "GK2026-SW-09",
+        "GK2026-SW-10",
+        "GK2026-SW-11",
+        "GK2026-SW-12",
+        "GK2026-SW-13",
+        "GK2026-SW-14",
+        "GK2026-SW-15",
+        "GK2026-SW-16",
+        "GK2026-SW-17",
+        "GK2026-SW-18"
+      ]
+    },
+    "adaptFixtureSingleRelation": {
+      "fixtureOnly": true,
+      "fixtureQuestionId": "GK2026-SW-01",
+      "attempted": 18,
+      "ok": 1,
+      "blocked": 17,
+      "blockedCodes": [
+        "E_QUESTION_RELATION"
+      ],
+      "adapted": {
+        "questionId": "GK2026-SW-01",
+        "refs": {
+          "questionId": "GK2026-SW-01",
+          "subject": "SW",
+          "secId": "FIXTURE-SW-01-UNIT",
+          "typeId": "FIXTURE-SW-01-TYPE",
+          "level": "A",
+          "unitId": "FIXTURE-SW-01-UNIT",
+          "evidenceMode": "auto"
+        },
+        "value": {
+          "mode": "exam",
+          "self": false,
+          "correct": false,
+          "result": "wrong",
+          "gradedBy": "auto",
+          "response": "B"
+        },
+        "localOnly": {
+          "examId": "p209-v11-bio-exam-20261230",
+          "score": 0,
+          "maxScore": 2,
+          "at": "2026-12-30T14:01:09.472Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      }
+    },
+    "subjectiveSelfEval": {
+      "count": 4,
+      "eligibleForP203": 0,
+      "adapterRejectsSelfWith": "E_SELF_EVENT_NOT_SUPPORTED",
+      "simulatedProbeOk": false
+    },
+    "rawPassedReviewTaskProjection": {
+      "statusPassed": true,
+      "rawAdapterWouldProject": {
+        "ok": false,
+        "code": "E_REVIEW_STATUS",
+        "message": "P-209 本地 reviewTask.status 必须为 pending/failed，收到：passed；已 passed 的任务不得重复投影回炉",
+        "tasks": 0,
+        "task": null
+      },
+      "adapterRejectsPassed": true,
+      "guardHeldByExtractor": true
+    },
+    "pendingReviewTaskProjection": {
+      "simulatedFromPassedByStatusReset": true,
+      "noRelations": {
+        "ok": false,
+        "code": "E_QUESTION_RELATION",
+        "tasks": 0
+      },
+      "fixtureSingleRelation": {
+        "ok": true,
+        "code": null,
+        "tasks": 1,
+        "p204Task": {
+          "taskId": "FIXTURE-SW-01-UNIT-relearn",
+          "unitId": "FIXTURE-SW-01-UNIT",
+          "kind": "relearn",
+          "reasonCode": "R2_RELEARN",
+          "reasonLabel": "错题回炉",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "shortTitle": "错题回炉",
+          "minutes": 5,
+          "questionIds": [
+            "GK2026-SW-01"
+          ],
+          "source": "relearn",
+          "due": "2026-12-30",
+          "href": ""
+        },
+        "p201Item": {
+          "unitId": "FIXTURE-SW-01-UNIT",
+          "taskId": "FIXTURE-SW-01-UNIT-relearn",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "reasonCode": "R2",
+          "minutes": 5,
+          "source": "dueQueue"
+        },
+        "localOnly": {
+          "id": "p209-v11-review-2026-12-31",
+          "taskId": null,
+          "dueDate": "2026-12-31",
+          "status": "pending",
+          "passedAt": null,
+          "nextDue": null,
+          "source": "p209-v11-bio-exam"
+        }
+      }
+    }
+  },
+  "verdict": "BLOCKED_ON_P401_RELATIONS_EXTRACTOR_READY_STATUS_GUARD_ENFORCED",
+  "findings": [
+    "V11-01 v11 整卷 finalState 可提取 18 条客观 quiz_attempt 草约（17 对 1 错，错题 [\"GK2026-SW-01\"]，客观 34/36）；4 道主观题只有自评，不产生 quiz_attempt；草约按适配器口径把本题 score/maxScore 放 value，适配后 localOnly 保留本题 0/2，整卷 34/36 留在提取器 attempt.localOnly，不塞进单题事件。",
+    "V11-02 真实 v11 无 P-401 生物题关系：18/18 客观草约均以 [\"E_QUESTION_RELATION\"] 被拒；仅给 SW-01 一条 fixture 占位关系时 1/18 可适配、17/18 仍缺关系（fixture-only，不是正式题关系）。",
+    "V11-03 4 道主观自评（已评 3 条、未评 1 条）必须留在 localOnly，不得折算客观错题或送 P-203；按 self 事件送参考适配器被 E_SELF_EVENT_NOT_SUPPORTED 拒绝。",
+    "V11-04 回炉状态守卫已双层加固：适配器 projectP209ReviewTask 现在只接受 status pending/failed，把已 passed 的 v11 回炉任务原样传入以 E_REVIEW_STATUS 拒绝（P-209 本地 reviewTask.status 必须为 pending/failed，收到：passed；已 passed 的任务不得重复投影回炉）（GUARD-ENFORCED）；P-200 提取器仍先按 status 过滤（仅 pending/failed 可行动），passed 任务只进 heldReviewTasks，不外送。",
+    "V11-05 把 v11 任务状态重置为 pending 的形状自检：空关系 → E_QUESTION_RELATION；给 SW-01 fixture 关系 → 1 个 P-204 relearn（taskId FIXTURE-SW-01-UNIT-relearn、due=2026-12-30、minutes=5、R2_RELEARN）与 1 个 P-201 item（R2/dueQueue）；本地 dueDate/status/nextDue 只留 localOnly。",
+    "V11-06 以 live 证据与 build-report 为准：51/51 断言、15/15 构建检查、report 哈希与 live 一致=true；README 与 live 一致=true（宣称 51 项 / live 51 项）；状态/P-209.json updatedAt=2026-12-30T22:48:00+08:00，lastReceipt 指向 v11=false。"
+  ]
+}

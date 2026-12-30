@@ -215,6 +215,14 @@ test('P-209 本地 reviewTask 缺题关系时拒绝而不是生成错误 taskId'
 test('P-209 本地 reviewTask reasonCode 非 R2_RELEARN 时拒绝', () => {
   expectCode(() => projectP209ReviewTask({ reasonCode: 'R1_DUE_REVIEW', questionIds: ['GK2026-SX-03'] }, { today: '2026-12-31', questionRelations: fixtureRelations }), 'E_LOCAL_REASON');
 });
+test('已 passed / 非 pending/failed 的 reviewTask 拒绝，failed 仍可投影', () => {
+  const base = { questionIds: ['GK2026-SX-03', 'GK2026-SX-04'], reasonCode: 'R2_RELEARN' };
+  expectCode(() => projectP209ReviewTask({ ...base, status: 'passed', passedAt: '2026-12-30', nextDue: '2027-01-02' }, { today: '2026-12-30', questionRelations: fixtureRelations }), 'E_REVIEW_STATUS');
+  expectCode(() => projectP209ReviewTask({ ...base, status: 'done' }, { today: '2026-12-30', questionRelations: fixtureRelations }), 'E_REVIEW_STATUS');
+  expectCode(() => projectP209ReviewTask(base, { today: '2026-12-30', questionRelations: fixtureRelations }), 'E_REVIEW_STATUS');
+  const failed = projectP209ReviewTask({ ...base, status: 'failed' }, { today: '2026-12-30', questionRelations: fixtureRelations });
+  ok(failed.tasks.length === 2 && failed.localOnly.status === 'failed');
+});
 test('AdapterError 带错误码', () => {
   let err = null;
   try { toP204RelearnTask({ unitId: '' }); } catch (e) { err = e; }

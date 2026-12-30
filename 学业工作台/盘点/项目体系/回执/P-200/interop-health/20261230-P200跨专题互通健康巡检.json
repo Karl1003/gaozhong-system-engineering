@@ -1,12 +1,12 @@
 {
   "schema": "shouzhong/p200/interop-health/v0.1",
-  "generatedAt": "2026-12-30T21:58:28+08:00",
+  "generatedAt": "2026-12-30T22:46:40+08:00",
   "title": "2026-12-30 P-200 跨专题互通健康巡检（单命令）",
   "boundary": "只读巡检：只运行检查脚本/自测；不改各专题正式状态/回执/产品；P-206 与矩阵为外部阻塞如实标 EXTERNAL_BLOCKED，不算 P-200 失败；六科验收为 EXPECTED_NOT_READY（0/6 待落卡）",
   "summary": {
-    "total": 15,
-    "ownedTotal": 12,
-    "ownedPass": 12,
+    "total": 18,
+    "ownedTotal": 15,
+    "ownedPass": 15,
     "ownedFail": 0,
     "expectedPending": 1,
     "externalBlocked": 2,
@@ -23,7 +23,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 231,
+      "ms": 212,
       "lastLine": "RESULT PASS 93/93",
       "summaryLine": "RESULT PASS 93/93",
       "scriptSha256": "6cd28f479480f28355b5a850e6a86d47f5764eefcc59cd96d2a0ac89e5cb55f3"
@@ -37,7 +37,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 230,
+      "ms": 166,
       "lastLine": "RESULT PASS 43/43",
       "summaryLine": "RESULT PASS 43/43",
       "scriptSha256": "8a77fdc2fe89d27033a1d1706b42845f71c2d52f7f75e1ec6b918f1e8922b6fc"
@@ -53,7 +53,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 235,
+      "ms": 213,
       "lastLine": "SELFTEST READY_FOR_REVIEW required=8/8 advisory=3/3",
       "summaryLine": "SELFTEST READY_FOR_REVIEW required=8/8 advisory=3/3",
       "scriptSha256": "a2f7d0e379d7ff733544edd45823c803f4ec8addabe31a6ca916c99eee95217a"
@@ -67,10 +67,10 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 2180,
+      "ms": 1815,
       "lastLine": "RESULT PASS 34/34",
       "summaryLine": "RESULT PASS 34/34",
-      "scriptSha256": "8ee18e5b4cf45c40f5a88f41598c475645f21ea87d2bb861a9f480c863426bf2"
+      "scriptSha256": "0c0c99c28af5395cd837d69123c12ebf9f152a617be064f34a9b6381750f4445"
     },
     {
       "id": "p501-icd-alignment",
@@ -81,7 +81,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 227,
+      "ms": 202,
       "lastLine": "RESULT PASS 25/25",
       "summaryLine": "RESULT PASS 25/25",
       "scriptSha256": "8881cbac36fb0ef28f2d53717f4fcf73aebcf0756a94025ed3c25cee618e62b2"
@@ -95,10 +95,10 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 219,
+      "ms": 189,
       "lastLine": "RESULT PASS 16/16",
       "summaryLine": "RESULT PASS 16/16",
-      "scriptSha256": "890e00b22cd979f7a4a9c2d0bd17ac02a756affc3aa49adb8053ece58a2cf1ed"
+      "scriptSha256": "9fcbe78635f72620f2350da087e9caef835662acd1ddf751bfdbac1853b520a5"
     },
     {
       "id": "p209-v7-review-projector-selftest",
@@ -109,7 +109,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 219,
+      "ms": 202,
       "lastLine": "RESULT PASS 20/20",
       "summaryLine": "RESULT PASS 20/20",
       "scriptSha256": "062d9f9d6ad691f8ba3d573f7234f253fffc13935f8afbfe2c69a964d0bc0154"
@@ -123,7 +123,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 211,
+      "ms": 201,
       "lastLine": "RESULT PASS 17/17",
       "summaryLine": "RESULT PASS 17/17",
       "scriptSha256": "0bff7a6cd4aff1d00093e5ad29a079c39635b9b64da2cb33387729052f2fdb93"
@@ -137,10 +137,52 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 207,
+      "ms": 199,
       "lastLine": "RESULT PASS 17/17",
       "summaryLine": "RESULT PASS 17/17",
       "scriptSha256": "96cf0df9f7f81bea58560dc49f1a44d3e83c3d3286fa876d15a918aabf4ded9e"
+    },
+    {
+      "id": "p209-v11-exam-probe",
+      "group": "owned",
+      "script": "学业工作台/盘点/项目体系/回执/P-200/p209-v11-exam-bridge/check-p200-p209-v11-exam.mjs",
+      "args": [],
+      "expected": "PASS",
+      "observed": "PASS",
+      "exit": 0,
+      "ok": true,
+      "ms": 211,
+      "lastLine": "RESULT PASS 31/31",
+      "summaryLine": "RESULT PASS 31/31",
+      "scriptSha256": "17dcce5dbc35cd21ffddcba367cd24c9af1069f56dce110000f5dc37c26918a6"
+    },
+    {
+      "id": "p209-v11-safe-projector",
+      "group": "owned",
+      "script": "学业工作台/盘点/项目体系/回执/P-200/p209-v11-exam-bridge/check-project-v11-safe.mjs",
+      "args": [],
+      "expected": "PASS",
+      "observed": "PASS",
+      "exit": 0,
+      "ok": true,
+      "ms": 378,
+      "lastLine": "RESULT PASS 13/13",
+      "summaryLine": "RESULT PASS 13/13",
+      "scriptSha256": "70e0c6a8066c1a86408485cc7d7b5b4300e8c7160fd217d07e8532af5de9361d"
+    },
+    {
+      "id": "p209-v12-exam-probe",
+      "group": "owned",
+      "script": "学业工作台/盘点/项目体系/回执/P-200/p209-v12-exam-bridge/check-p200-p209-v12-exam.mjs",
+      "args": [],
+      "expected": "PASS",
+      "observed": "PASS",
+      "exit": 0,
+      "ok": true,
+      "ms": 215,
+      "lastLine": "RESULT PASS 31/31",
+      "summaryLine": "RESULT PASS 31/31",
+      "scriptSha256": "f2212caad63967bc20a7377a603457f375cfc75c4addb001d50c278ff1d6efab"
     },
     {
       "id": "p210-release-board",
@@ -151,7 +193,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 200,
+      "ms": 197,
       "lastLine": "check-p210-release-board: PASS 63/63",
       "summaryLine": "check-p210-release-board: PASS 63/63",
       "scriptSha256": "db84b0fb662db0eb187e0033b67eba1fd2a29f09cd9bceb4960ec8d6809f93e6"
@@ -165,10 +207,10 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 196,
-      "lastLine": "RESULT PASS 28/28",
-      "summaryLine": "RESULT PASS 28/28",
-      "scriptSha256": "97f25628ee1c819516786ad2959c30e4415059ee6f4876b969bf26fee051983b"
+      "ms": 182,
+      "lastLine": "RESULT PASS 29/29",
+      "summaryLine": "RESULT PASS 29/29",
+      "scriptSha256": "246a8f203425fcc8c0e92ee3c1c9c0dd4f073a36462db5443aba01ad68040613"
     },
     {
       "id": "p200-portfolio",
@@ -179,7 +221,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 248,
+      "ms": 219,
       "lastLine": "六科回执: P-211:回执/P-211/20261229-P211首棒-只读样板回执.md | P-212:回执/P-212/20261229-P212首棒-回执.md | P-213:回执/P-213/20261229-P213首棒-只读样板回执.md | P-214:回执/P-214/20261229-P214首棒-回执.md | P-215:回执/P-215/20261229-P215首棒-只读样板回执.md | P-216:回执/P-216/20261229-P216首棒-只读样板回执.md",
       "summaryLine": "check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则",
       "scriptSha256": "462c4a89eda30182fdda67570f96a0a726a2cd287def273bbda1b30c9478470e"
@@ -193,7 +235,7 @@
       "observed": "EXPECTED_NOT_READY",
       "exit": 2,
       "ok": true,
-      "ms": 246,
+      "ms": 219,
       "lastLine": " - 只读哈希前后未变=true",
       "summaryLine": " - 只读哈希前后未变=true",
       "scriptSha256": "378b7e7e96e87a425cbc91b4a6e26577955460d1091783aec8dd2e9e3bedd887"
@@ -207,7 +249,7 @@
       "observed": "EXTERNAL_BLOCKED",
       "exit": 1,
       "ok": true,
-      "ms": 984,
+      "ms": 879,
       "lastLine": "- 源哈希 44 文件与 meta 完全一致 :: 44",
       "summaryLine": "check-exam-structured: FAIL（通过 59 / 共 60，失败 1）",
       "scriptSha256": "a22cc1fd64db3690a7ca38a99e68ff77d3d2a89a450e6c7aee8b71f44a6af8e2"
@@ -221,7 +263,7 @@
       "observed": "EXTERNAL_BLOCKED",
       "exit": 1,
       "ok": true,
-      "ms": 2103,
+      "ms": 1927,
       "lastLine": "FAILED: 探针 P-206-check live exit 0 且已登记 ; 探针 P-206 文本块=40293",
       "summaryLine": "check-p200-topic-interop-matrix: FAIL 94/96",
       "scriptSha256": "bc5e033e15173574acf162c6865bd5a52de8b13e3bf26c9345e31d24fe2eecef"

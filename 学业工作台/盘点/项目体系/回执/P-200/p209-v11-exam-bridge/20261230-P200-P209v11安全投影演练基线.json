@@ -1,0 +1,220 @@
+{
+  "schema": "shouzhong/p200/p209-v11-safe-projection/v0.1",
+  "baseDate": "2026-12-30",
+  "today": "2026-12-30",
+  "storageKey": "p209-v11-bio-exam-state-v1",
+  "dryRun": true,
+  "boundary": "P-200 只读投影演练：不写 P-203/P-204/P-201，不写 P-209；事件 id 为 dry-run 合成，真实接入须由 append 存储提供 id；fixture 关系不是 P-401 正式题关系。",
+  "verdict": "BLOCKED_ON_P401_RELATIONS",
+  "objective": {
+    "attempted": 18,
+    "adapted": 0,
+    "rejected": 18,
+    "rejectedByCode": {
+      "E_QUESTION_RELATION": 18
+    },
+    "events": [],
+    "rejections": [
+      {
+        "questionId": "GK2026-SW-01",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-01 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-02",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-02 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-03",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-03 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-04",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-04 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-05",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-05 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-06",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-06 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-07",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-07 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-08",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-08 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-09",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-09 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-10",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-10 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-11",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-11 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-12",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-12 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-13",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-13 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-14",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-14 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-15",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-15 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-16",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-16 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-17",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-17 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-SW-18",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-SW-18 的 P-401 题关系映射（subject/secId/typeId）"
+      }
+    ]
+  },
+  "subjectiveSelfEval": {
+    "count": 4,
+    "p203Eligible": 0,
+    "items": [
+      {
+        "questionId": "GK2026-SW-19",
+        "knowledge": "基因定位（人—鼠体细胞杂交与荧光原位杂交）",
+        "maxScore": 16,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "partial",
+        "parts": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "responseCharacters": 57,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-SW-20",
+        "knowledge": "种间关系与生态位（黑背鸥与南露脊鲸）",
+        "maxScore": 16,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "full",
+        "parts": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "responseCharacters": 56,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-SW-21",
+        "knowledge": "泛素连接酶 Ubl 调控玉米低温响应与磷吸收",
+        "maxScore": 16,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 83,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-SW-22",
+        "knowledge": "碱基编辑器（ABE）与基因编辑治疗",
+        "maxScore": 16,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "partial",
+        "parts": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "responseCharacters": 53,
+        "localOnly": true,
+        "p203Eligible": false
+      }
+    ]
+  },
+  "review": {
+    "actionable": 0,
+    "held": 1,
+    "heldReasons": [
+      {
+        "id": "p209-v11-review-2026-12-31",
+        "status": "passed",
+        "heldReason": "passed_review_must_not_requeue"
+      }
+    ],
+    "projected": 0,
+    "tasks": [],
+    "rejected": []
+  },
+  "localOnlyAttempt": {
+    "examId": "p209-v11-bio-exam-20261230",
+    "submittedAt": "2026-12-30T14:01:09.472Z",
+    "elapsedSeconds": 2,
+    "autoSubmitted": false,
+    "objectiveScore": 34,
+    "objectiveMax": 36,
+    "wrongIds": [
+      "GK2026-SW-01"
+    ],
+    "diagnosis": {
+      "weakestKnowledge": "生态工程与绿色低碳生产（十五五规划要求）",
+      "weakestDetail": "客观错题 1 题中失分最高：失 2 分（GK2026-SW-01）。",
+      "nextQuestionId": "GK2026-SW-01",
+      "nextText": "先重做 GK2026-SW-01 生态工程与绿色低碳生产（十五五规划要求）（第 1 题，2 分），并看本题方法卡"
+    },
+    "errorTypes": {
+      "GK2026-SW-01": "审题偏差"
+    },
+    "reflection": {
+      "prep": "先看了 v10 方法卡，但没有限时练整卷。",
+      "errors": "第 1 题把“不相符”看成“相符”，属于审题偏差。",
+      "next": "做选非题先圈出“不相符”，做完先回看限定词。"
+    }
+  }
+}

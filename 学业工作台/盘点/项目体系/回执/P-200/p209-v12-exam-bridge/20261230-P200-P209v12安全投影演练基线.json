@@ -1,0 +1,208 @@
+{
+  "schema": "shouzhong/p200/p209-v11-safe-projection/v0.1",
+  "baseDate": "2026-12-30",
+  "today": "2026-12-30",
+  "storageKey": "p209-v12-chem-exam-state-v1",
+  "dryRun": true,
+  "boundary": "P-200 只读投影演练：不写 P-203/P-204/P-201，不写 P-209；事件 id 为 dry-run 合成，真实接入须由 append 存储提供 id；fixture 关系不是 P-401 正式题关系。",
+  "verdict": "BLOCKED_ON_P401_RELATIONS",
+  "objective": {
+    "attempted": 15,
+    "adapted": 0,
+    "rejected": 15,
+    "rejectedByCode": {
+      "E_QUESTION_RELATION": 15
+    },
+    "events": [],
+    "rejections": [
+      {
+        "questionId": "GK2026-HX-01",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-01 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-02",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-02 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-03",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-03 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-04",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-04 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-05",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-05 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-06",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-06 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-07",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-07 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-08",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-08 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-09",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-09 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-10",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-10 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-11",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-11 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-12",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-12 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-13",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-13 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-14",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-14 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-HX-15",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-HX-15 的 P-401 题关系映射（subject/secId/typeId）"
+      }
+    ]
+  },
+  "subjectiveSelfEval": {
+    "count": 4,
+    "p203Eligible": 0,
+    "items": [
+      {
+        "questionId": "GK2026-HX-16",
+        "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）",
+        "maxScore": 14,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "partial",
+        "parts": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "responseCharacters": 103,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-HX-17",
+        "knowledge": "有机合成推断（某类激酶抑制剂的合成中间体 E）",
+        "maxScore": 14,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "full",
+        "parts": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "responseCharacters": 67,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-HX-18",
+        "knowledge": "实验制备（无水三氟甲磺酸镁的制备与产率计算）",
+        "maxScore": 13,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 70,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-HX-19",
+        "knowledge": "反应热与化学平衡（球磨反应制高纯度氢气）",
+        "maxScore": 14,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "partial",
+        "parts": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "responseCharacters": 50,
+        "localOnly": true,
+        "p203Eligible": false
+      }
+    ]
+  },
+  "review": {
+    "actionable": 0,
+    "held": 1,
+    "heldReasons": [
+      {
+        "id": "p209-v12-review-2026-12-31",
+        "status": "passed",
+        "heldReason": "passed_review_must_not_requeue"
+      }
+    ],
+    "projected": 0,
+    "tasks": [],
+    "rejected": []
+  },
+  "localOnlyAttempt": {
+    "examId": "p209-v12-chem-exam-20261230",
+    "submittedAt": "2026-12-30T14:12:52.659Z",
+    "elapsedSeconds": 2,
+    "autoSubmitted": false,
+    "objectiveScore": 42,
+    "objectiveMax": 45,
+    "wrongIds": [
+      "GK2026-HX-01"
+    ],
+    "diagnosis": {
+      "weakestKnowledge": "化学与生活（合理饮食与营养物质）",
+      "weakestDetail": "客观错题 1 题中失分最高：失 3 分（GK2026-HX-01）。",
+      "nextQuestionId": "GK2026-HX-01",
+      "nextText": "先重做 GK2026-HX-01 化学与生活（合理饮食与营养物质）（第 1 题，3 分），并看本题方法卡"
+    },
+    "errorTypes": {
+      "GK2026-HX-01": "审题偏差"
+    },
+    "reflection": {
+      "prep": "先看了 v9 方法卡，但没有限时练整卷。",
+      "errors": "第 1 题把“不符合”看成“符合”，属于审题偏差。",
+      "next": "做选非题先圈出“不符合/错误”，做完先回看限定词。"
+    }
+  }
+}

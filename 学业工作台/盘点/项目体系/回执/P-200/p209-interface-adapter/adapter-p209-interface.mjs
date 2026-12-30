@@ -1,6 +1,7 @@
 export const SCHEMA = 'shouzhong/p200/p209-adapter-reference/v0.1';
 export const ENVELOPE_KEYS = ['id', 'ts', 'kind', 'refs', 'value', 'sessionId'];
 export const SUBJECTS = new Set(['SX', 'WL', 'HX', 'SW', 'YW', 'YY', '']);
+export const ACTIONABLE_REVIEW_STATUSES = new Set(['pending', 'failed']);
 const TS_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/;
 const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
 
@@ -171,6 +172,9 @@ export function projectP209ReviewTask(localTask, context = {}) {
   if (!localTask || typeof localTask !== 'object') fail('E_LOCAL_TASK', '缺少 P-209 本地 reviewTask');
   if (localTask.reasonCode !== 'R2_RELEARN') fail('E_LOCAL_REASON', 'P-209 本地 reviewTask 必须为 R2_RELEARN');
   if (!Array.isArray(localTask.questionIds) || localTask.questionIds.length === 0) fail('E_LOCAL_QUESTION_IDS', 'P-209 本地 reviewTask 缺 questionIds');
+  if (!ACTIONABLE_REVIEW_STATUSES.has(localTask.status)) {
+    fail('E_REVIEW_STATUS', `P-209 本地 reviewTask.status 必须为 pending/failed，收到：${String(localTask.status)}；已 passed 的任务不得重复投影回炉`);
+  }
   if (!nonEmpty(context.today)) fail('E_TODAY', '缺少 today（P-204 任务的 due 取任务出现当天）');
   const groups = groupWrongQuestionsByUnit({ wrongQuestionIds: localTask.questionIds, questionRelations: context.questionRelations });
   const tasks = groups.map((g) => {

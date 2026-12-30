@@ -61,7 +61,7 @@ const sampleLocalTask = {
   reasonCode: 'R2_RELEARN',
   questionIds: [sampleQuestionId],
   dueDate: '2026-12-31',
-  status: 'open',
+  status: 'pending',
   passedAt: null,
   nextDue: '2027-01-02',
   source: 'p209-v7-review-v1'

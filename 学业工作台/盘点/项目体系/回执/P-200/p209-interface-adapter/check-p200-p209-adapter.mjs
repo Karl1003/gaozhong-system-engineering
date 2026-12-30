@@ -30,13 +30,13 @@ for (const f of ['adapter-p209-interface.mjs', 'selftest-p209-adapter.mjs', 'sel
 
 const report = readJson(`${base}/selftest-report.json`);
 check('自检报告 schema 正确', report.schema === 'shouzhong/p200/p209-adapter-selftest/v0.1', report.schema);
-check('自检报告 PASS 28/28', report.result === 'PASS' && report.passed === 28 && report.total === 28 && report.assertions.length === 28 && report.assertions.every((a) => a.ok === true), `${report.passed}/${report.total}`);
+check('自检报告 PASS 29/29', report.result === 'PASS' && report.passed === 29 && report.total === 29 && report.assertions.length === 29 && report.assertions.every((a) => a.ok === true), `${report.passed}/${report.total}`);
 check('自检报告标注 fixture-only 与边界', /fixture-only/.test(report.fixtureNotice || '') && /不是 P-401 正式题关系/.test(report.fixtureNotice || '') && /不写 P-209/.test(report.boundary || ''), '');
 
 const selftest = spawnSync(process.execPath, [path.join(here, 'selftest-p209-adapter.mjs')], { cwd: repo, encoding: 'utf8', timeout: 60000 });
 const stOut = `${selftest.stdout || ''}${selftest.stderr || ''}`.trim();
 check('自检脚本现跑 exit 0', selftest.status === 0, `exit=${selftest.status}`);
-check('自检脚本现跑 RESULT PASS 28/28', /RESULT PASS 28\/28/.test(stOut), stOut.split(/\r?\n/).filter((l) => /^RESULT/.test(l)).join(' '));
+check('自检脚本现跑 RESULT PASS 29/29', /RESULT PASS 29\/29/.test(stOut), stOut.split(/\r?\n/).filter((l) => /^RESULT/.test(l)).join(' '));
 
 const { SCHEMA, ENVELOPE_KEYS, AdapterError, validateP203Event, adaptAttemptToP203, groupWrongQuestionsByUnit, toP204RelearnTask, toP201TodayPlanItem, projectP209ReviewTask } = await import('./adapter-p209-interface.mjs');
 check('适配器 SCHEMA 固定', SCHEMA === 'shouzhong/p200/p209-adapter-reference/v0.1', SCHEMA);
@@ -71,7 +71,7 @@ const item = toP201TodayPlanItem(task);
 check('P-201 投影 R2/dueQueue 且字段精确', JSON.stringify(item) === JSON.stringify({ unitId: 'SX-4-4', taskId: 'SX-4-4-relearn', title: '回炉：重做 1 道客观错题（自动判分）', reasonCode: 'R2', minutes: 5, source: 'dueQueue' }), JSON.stringify(item));
 const projected = projectP209ReviewTask({ id: 'p209-v6-review-2026-12-31', dueDate: '2026-12-31', questionIds: ['GK2026-SX-03', 'GK2026-SX-04'], reasonCode: 'R2_RELEARN', source: 'p209-v6-exam', status: 'pending', passedAt: null, nextDue: null }, { today: '2026-12-31', questionRelations: rels });
 check('本地整卷 reviewTask 拆 2 单元且本地字段只留 localOnly', projected.tasks.length === 2 && projected.tasks.every((t) => t.p204Task.source === 'relearn' && t.p204Task.due === '2026-12-31' && t.p201Item.reasonCode === 'R2' && t.p201Item.source === 'dueQueue' && !('status' in t.p204Task) && !('dueDate' in t.p204Task) && !('nextDue' in t.p204Task)) && projected.localOnly.status === 'pending' && projected.localOnly.source === 'p209-v6-exam', `tasks=${projected.tasks.length}`);
-check('本地 reviewTask 缺题关系拒绝', errCode(() => projectP209ReviewTask({ reasonCode: 'R2_RELEARN', questionIds: ['UNKNOWN'] }, { today: '2026-12-31', questionRelations: rels })) === 'E_QUESTION_RELATION', '');
+check('本地 reviewTask 缺题关系拒绝', errCode(() => projectP209ReviewTask({ reasonCode: 'R2_RELEARN', questionIds: ['UNKNOWN'], status: 'pending' }, { today: '2026-12-31', questionRelations: rels })) === 'E_QUESTION_RELATION', '');
 check('本地 reviewTask 非 R2_RELEARN 拒绝', errCode(() => projectP209ReviewTask({ reasonCode: 'R1_DUE_REVIEW', questionIds: ['GK2026-SX-03'] }, { today: '2026-12-31', questionRelations: rels })) === 'E_LOCAL_REASON', '');
 
 const responseJsonPath = '回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.json';
@@ -86,7 +86,7 @@ check('应答单与适配器口径一致（14 必填/缺 8，12 字段/缺 8）'
 const md = readText(`${base}/P209接口适配说明.md`);
 check('适配说明写明参考性质/边界/fixture-only', /不是 P-203\/P-204 的正式实现/.test(md) && /fixture-only/.test(md) && /不写 P-209/.test(md), '');
 check('适配说明含 API/错误码/运行命令', /adaptAttemptToP203/.test(md) && /E_QUESTION_RELATION/.test(md) && /check-p200-p209-adapter\.mjs/.test(md), '');
-check('适配说明含 28/28', /28\/28/.test(md), '');
+check('适配说明含 29/29 与 E_REVIEW_STATUS 状态守卫', /29\/29/.test(md) && /E_REVIEW_STATUS/.test(md), '');
 
 const matrix = readJson('回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json');
 const r12 = matrix.routes.find((r) => r.id === 'R12');

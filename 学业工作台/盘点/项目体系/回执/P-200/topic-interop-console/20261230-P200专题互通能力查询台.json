@@ -1,7 +1,7 @@
 {
-  "schema": "shouzhong/p200/topic-interop-console/v0.4",
-  "generatedAt": "2026-12-30T21:55:12+08:00",
-  "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.4，P-209 21:52 快照）",
+  "schema": "shouzhong/p200/topic-interop-console/v0.6",
+  "generatedAt": "2026-12-30T22:46:30+08:00",
+  "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.6，P-209 扫描时 live state 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
     "path": "回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json",
@@ -109,11 +109,11 @@
     "sixSubjectsReady": 0,
     "sixSubjectsTotal": 6,
     "sharedKeysTotal": 10,
-    "gapsTotal": 67,
+    "gapsTotal": 69,
     "liveStatesMissing": [],
     "liveStateReceiptMissing": [],
-    "p209StateUpdatedAt": "2026-12-30T21:52:00+08:00",
-    "p209ReceiptBytes": 10972
+    "p209StateUpdatedAt": "2026-12-30T22:48:00+08:00",
+    "p209ReceiptBytes": 12599
   },
   "topics": [
     {
@@ -474,10 +474,10 @@
       "ownership": "外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收",
       "role": "外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引",
       "status": "进行中",
-      "stateUpdatedAt": "2026-12-30T21:52:00+08:00",
-      "stateLastReceipt": "回执/P-209/20261230-应试专项冲刺-生物22题方法卡与v8适配器.md",
+      "stateUpdatedAt": "2026-12-30T22:48:00+08:00",
+      "stateLastReceipt": "回执/P-209/20261230-应试专项冲刺-英语67题方法卡.md",
       "stateLastReceiptExists": true,
-      "nextActionHead": "下一棒：①扩英语 67 题或语文 22 题方法卡（先抽检答案与图/材料缺口，同 v10 五步规范；英语有 67 个导引方法名、语文无导引方法名）；②给 v10 生物方法卡接 v6 式自动判分/错因/回炉闭环（或先补 v9 化学自动判分）；③出可合入 v2-split 的最小补丁代码（设计稿已有，未写代码）；④已有题可用化后再上网找新题（同转化器、同四核、同方法卡规范，不编题）；⑤物理 14 题答案待核且缺第7题（归 P-401/P-40",
+      "nextActionHead": "下一棒：①英语 v14 接整卷闭环（67 题 150 分、120 分钟；客观+填空 110 分可自动判，应用文 15 与读后续写 25 只自评/教师评；听力 1—20 无音频，需另配音频或如实标“听后复盘”）；②语文 v13 接整卷闭环（9 单选 30 分自动判、12 简答 60 分逐问自评、作文 60 分自评/教师评，150 分钟待核）；③给 v12/v11/v13/v14 补 P-200 适配器投影（fixture-only，不伪造",
       "canonical": [
         {
           "path": "回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
@@ -1470,21 +1470,21 @@
   ],
   "p209": {
     "status": "进行中",
-    "stateUpdatedAt": "2026-12-30T21:52:00+08:00",
-    "lastReceipt": "回执/P-209/20261230-应试专项冲刺-生物22题方法卡与v8适配器.md",
+    "stateUpdatedAt": "2026-12-30T22:48:00+08:00",
+    "lastReceipt": "回执/P-209/20261230-应试专项冲刺-英语67题方法卡.md",
     "lastReceiptMeta": {
-      "path": "回执/P-209/20261230-应试专项冲刺-生物22题方法卡与v8适配器.md",
+      "path": "回执/P-209/20261230-应试专项冲刺-英语67题方法卡.md",
       "exists": true,
-      "bytes": 10972,
-      "sha256": "73da560695400962fd8ec50fccc2cb0fc1fa14a17ae49f8450ab7d1e2cf5e31d"
+      "bytes": 12599,
+      "sha256": "633402bca9aa4167159e9e031cfdd6ddc1071b02e13e41e90a84b64d2725cebe"
     },
-    "lastReceiptTitle": "2026-12-30 应试专项冲刺回执 · 生物 22 题五步方法卡（v10）与 v8 P-200 适配器投影",
+    "lastReceiptTitle": "2026-12-30 应试专项冲刺回执 · 英语 67 题五步方法卡（v14）与整卷调用卡 v0.7",
     "q1": "closed",
     "q2": "answered",
     "q3": "answered",
     "q4": "closed",
     "q5": "closed",
-    "q6": "open（仅剩 ④ 最小补丁包；21:52 生物回执仍自述设计稿已有、未写补丁代码）",
+    "q6": "open（仅剩 ④ 最小补丁包；22:15 v12 回执未写补丁代码，正式 v2-split 接入仍 0 题）",
     "q7": "open（可选 CSV）",
     "q8": "open（draft→verified 复核计划）",
     "methodCards": {
@@ -1654,6 +1654,175 @@
         }
       }
     },
+    "v11": {
+      "verdict": "P209_V11_BIO_EXAM_PASS",
+      "scope": "P-209 隔离试跑 v11 生物 22 题整卷闭环（限时作答→18 单选自动判→4 主观逐问自评→方法卡回看→错因→次日回炉→交卷后三问）",
+      "questions": 22,
+      "choiceCount": 18,
+      "subjectiveCount": 4,
+      "totalScore": 100,
+      "objectiveScore": 36,
+      "subjectiveScore": 64,
+      "timeLimitSeconds": 4500,
+      "objectiveGrade": 34,
+      "objectiveMax": 36,
+      "wrongIds": [
+        "GK2026-SW-01"
+      ],
+      "selfEvalSummary": {
+        "GK2026-SW-19": "partial",
+        "GK2026-SW-20": "full",
+        "GK2026-SW-22": "partial"
+      },
+      "reviewTask": {
+        "id": "p209-v11-review-2026-12-31",
+        "dueDate": "2026-12-31",
+        "status": "passed",
+        "reasonCode": "R2_RELEARN",
+        "source": "p209-v11-bio-exam",
+        "passedAt": "2026-12-30",
+        "nextDue": "2027-01-02"
+      },
+      "reflectionKeys": [
+        "prep",
+        "errors",
+        "next"
+      ],
+      "methodCardsEmbedded": 22,
+      "methodCardsDraft": 22,
+      "methodCardsVerified": 0,
+      "storageKey": "p209-v11-bio-exam-state-v1",
+      "buildChecks": 15,
+      "buildChecksAllTrue": true,
+      "assertions": 51,
+      "assertionsOk": 51,
+      "stepsRun": 8,
+      "screenshots": 6,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "objectiveAutoJudge": true,
+      "subjectiveAutoJudge": false,
+      "autoGradingLoop": "objective-only",
+      "mergedIntoSplit": false,
+      "p200AdapterProjectionDone": false,
+      "sourceFiles": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/index.html",
+          "exists": true,
+          "bytes": 110197,
+          "sha256": "4c9d4617840052fecc20bdceb3e7501586091c1079510931bcd849c880d90429"
+        },
+        "questions": {
+          "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/questions.json",
+          "exists": true,
+          "bytes": 121636,
+          "sha256": "41f52ea2f7b8a199feab2d485f364860e027a1f49c6c19122cf58cbe59f72191"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/data/method-cards-bio.json",
+          "exists": true,
+          "bytes": 65227,
+          "sha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/build-report.json",
+          "exists": true,
+          "bytes": 1692,
+          "sha256": "8f6cb67ef165795668fa18fdb68a7e8713b15f290607b589ba195051e07309b5"
+        },
+        "runtimeEvidence": {
+          "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/evidence/runtime-evidence.json",
+          "exists": true,
+          "bytes": 27458,
+          "sha256": "0601d7effc9de495f2069de49bd2d8ffb2c49e6e6699ed78b87845a223816a6f"
+        }
+      }
+    },
+    "v12": {
+      "verdict": "P209_V12_CHEM_EXAM_PASS",
+      "scope": "P-209 隔离试跑 v12 化学 19 题整卷闭环（限时作答→15 单选自动判→4 解答逐问自评→MathJax/mhchem 排版→方法卡回看→错因→次日回炉→交卷后三问）",
+      "questions": 19,
+      "choiceCount": 15,
+      "subjectiveCount": 4,
+      "totalScore": 100,
+      "objectiveScore": 45,
+      "subjectiveScore": 55,
+      "timeLimitSeconds": 4500,
+      "objectiveGrade": 42,
+      "objectiveMax": 45,
+      "wrongIds": [
+        "GK2026-HX-01"
+      ],
+      "selfEvalSummary": {
+        "GK2026-HX-16": "partial",
+        "GK2026-HX-17": "full",
+        "GK2026-HX-18": "unrated",
+        "GK2026-HX-19": "partial"
+      },
+      "reviewTask": {
+        "id": "p209-v12-review-2026-12-31",
+        "dueDate": "2026-12-31",
+        "status": "passed",
+        "reasonCode": "R2_RELEARN",
+        "source": "p209-v12-chem-exam",
+        "passedAt": "2026-12-30",
+        "nextDue": "2027-01-02"
+      },
+      "reflectionKeys": [
+        "prep",
+        "errors",
+        "next"
+      ],
+      "methodCardsEmbedded": 19,
+      "methodCardsDraft": 19,
+      "methodCardsVerified": 0,
+      "storageKey": "p209-v12-chem-exam-state-v1",
+      "buildChecks": 15,
+      "buildChecksAllTrue": true,
+      "assertions": 52,
+      "assertionsOk": 52,
+      "stepsRun": 8,
+      "screenshots": 6,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "objectiveAutoJudge": true,
+      "subjectiveAutoJudge": false,
+      "autoGradingLoop": "objective-only",
+      "mergedIntoSplit": false,
+      "p200AdapterProjectionDone": false,
+      "sourceFiles": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v12-化学19题整卷闭环/index.html",
+          "exists": true,
+          "bytes": 98728,
+          "sha256": "f6717064265f1f8397e9f09a231e729c6c304b185b649f6b90fc1c4b82d5c3e5"
+        },
+        "questions": {
+          "path": "回执/P-209/隔离试跑/v12-化学19题整卷闭环/questions.json",
+          "exists": true,
+          "bytes": 107228,
+          "sha256": "f5ac13609497596d69404db00ab2aa5b4ee4353380b783e251b0a323e9325c5f"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v12-化学19题整卷闭环/data/method-cards-chem.json",
+          "exists": true,
+          "bytes": 43761,
+          "sha256": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v12-化学19题整卷闭环/build-report.json",
+          "exists": true,
+          "bytes": 1557,
+          "sha256": "237ff98130f2e1ab03a575643adb5f179c007c1ca5f83d2e72511079bd4b05aa"
+        },
+        "runtimeEvidence": {
+          "path": "回执/P-209/隔离试跑/v12-化学19题整卷闭环/evidence/runtime-evidence.json",
+          "exists": true,
+          "bytes": 26733,
+          "sha256": "9404a0b60d4f23991adfe9ed3064906bf1b99864a8595fd60731206ec61f93f3"
+        }
+      }
+    },
     "v8Adapter": {
       "evidencePath": "回执/P-209/隔离试跑/v8-数学19题整卷/evidence/p200-adapter-check.json",
       "schema": "p209/v8-p200-adapter-check/v0.1",
@@ -1678,6 +1847,8 @@
     "docs": {
       "outlineV02Exists": true,
       "quickCardV03Exists": true,
+      "wholePaperCallCardV04Exists": true,
+      "wholePaperCallCardV05Exists": true,
       "evidenceV01Exists": true,
       "fiveStepImplementedInPage": true
     },
@@ -1689,12 +1860,26 @@
       "v9Chem19Cards": true,
       "v9NoChemAutoLoop": true,
       "v9Mhchem": true,
-      "latestReceiptIsV10Bio": true,
+      "historicalV10ReceiptIsBioMethod": true,
       "v10Bio22Cards": true,
       "v10Metrics": true,
       "v10ReviewObject": true,
       "v8Adapter14": true,
       "v8AdapterFixtureOnly": true,
+      "latestReceiptIsV11BioExam": true,
+      "v11Bio22Exam": true,
+      "v11Assertions51": true,
+      "v11ExamWrapper": true,
+      "v11MethodCardsEmbedded": true,
+      "v11SubjectiveSelfOnly": true,
+      "v11NoP200Projection": true,
+      "v12ChemExamReceipt": true,
+      "v12Chem19Exam": true,
+      "v12Assertions52": true,
+      "v12MathJax": true,
+      "v12MethodCardsEmbedded": true,
+      "v12SubjectiveSelfOnly": true,
+      "v12NoP200Projection": true,
       "multiPartialFixed": true,
       "multiPartialRule": true,
       "fiveStep": true,
@@ -2246,7 +2431,17 @@
     {
       "topic": "P-209",
       "scope": "v10-bio-metrics",
-      "text": "21:52 v10 生物 22 题方法卡：22/22 全 draft（0 verified）、22 卡已有 review 对象但 status=draft、首点/计时埋点只写本地 localStorage p209-v10-bio-metrics-v1（无正式 P-204/P-203 文本接口）；生物自动判分/错因/次日回炉闭环未做；英语 67 / 语文 22 方法卡未做，物理 14 题答案待核；v8 P-200 适配器 14/14 仅 fixture 3 条、其余 11 题 E_QUESTION_RELATION，正式 v2-split 仍未接"
+      "text": "21:52 历史 v10 生物 22 题方法卡：22/22 全 draft（0 verified）、22 卡已有 review 对象但 status=draft、首点/计时埋点只写本地 localStorage p209-v10-bio-metrics-v1（无正式 P-204/P-203 文本接口）；v10 当时尚未做生物判分/回炉闭环（已由 22:05 v11 补上）；v8 P-200 适配器 14/14 仅 fixture 3 条、其余 11 题 E_QUESTION_RELATION，正式 v2-split 仍未接"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v11-exam-bridge",
+      "text": "22:05 历史 v11 生物 22 题整卷闭环（隔离）：P209_V11_BIO_EXAM_PASS 51/51 断言、15/15 构建检查、18 单选自动判 36 分 + 4 主观逐问自评 64 分；P-200 提取器可出 18 条客观草约与 4 条主观自评（仅本地）；但无 P-401 正式题关系 → 18/18 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/18 可适配）；passed 回炉任务原样进 projectP209ReviewTask 已由适配器 E_REVIEW_STATUS 拒绝（2026-12-30 22:12 加固），提取器亦先按 status 过滤（仅 pending/failed 可行动，held=1）；v11 未合入 v2-split；英语 67 / 语文 22 方法卡未做，物理 14 题答案待核且缺第 7 题"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v12-exam-bridge",
+      "text": "22:15 v12 化学 19 题整卷闭环（隔离）：P209_V12_CHEM_EXAM_PASS 52/52 断言、15/15 构建检查、15 单选自动判 45 分（42/45、错题 GK2026-HX-01）+ 4 解答逐问自评 55 分（16 partial/17 full/18 unrated/19 partial）、MathJax/mhchem；P-200 提取器可出 15 条客观草约与 4 条主观自评（仅本地）；但无 P-401 正式题关系 → 15/15 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/15 可适配）；passed 回炉任务由适配器 E_REVIEW_STATUS 与提取器 heldReviewTasks 双层守住（held=1/可行动=0）；v12 未合入 v2-split；P-200 安全投影 CLI 实测 live verdict=BLOCKED_ON_P401_RELATIONS"
     }
   ],
   "lookupExamples": [

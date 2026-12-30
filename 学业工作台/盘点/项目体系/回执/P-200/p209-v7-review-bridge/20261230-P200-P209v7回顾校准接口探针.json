@@ -1,6 +1,6 @@
 {
   "schema": "shouzhong/p200/p209-v7-review-bridge/v0.1",
-  "generatedAt": "2026-12-30T21:34:30+08:00",
+  "generatedAt": "2026-12-30T22:46:28+08:00",
   "title": "2026-12-30 P-200 × P-209 v7 第五步「回顾/校准」接口只读探针（v0.1）",
   "boundary": "只读探针：读 P-209 v7 隔离样板与 P-200 适配器，不写 P-209/不写 content/不写应用；fixture 关系仅测试样例，不是正式 P-401 映射",
   "sources": {
@@ -26,13 +26,13 @@
     },
     "adapter": {
       "path": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
-      "bytes": 10451,
-      "sha256": "14bc350850a1b485a7d6f0ee79c445b53b9198ad06a8aa23ee9779b4db982adb"
+      "bytes": 10762,
+      "sha256": "83236d7b762fc3f79b0fa10da0f06579e899f9207e0ddb8c6fb2926af4ad21f2"
     },
     "adapterSelftest": {
       "path": "回执/P-200/p209-interface-adapter/selftest-p209-adapter.mjs",
-      "bytes": 10864,
-      "sha256": "97f25628ee1c819516786ad2959c30e4415059ee6f4876b969bf26fee051983b"
+      "bytes": 11743,
+      "sha256": "246a8f203425fcc8c0e92ee3c1c9c0dd4f073a36462db5443aba01ad68040613"
     }
   },
   "v7Facts": {
@@ -119,7 +119,7 @@
         "id": "p200-v7-probe-local-task",
         "taskId": "GK2026-SX-03-v7-relearn",
         "dueDate": "2026-12-31",
-        "status": "open",
+        "status": "pending",
         "passedAt": null,
         "nextDue": "2027-01-02",
         "source": "p209-v7-review-v1"
@@ -205,7 +205,7 @@
             "id": "p200-v7-probe-local-task",
             "taskId": "GK2026-SX-03-v7-relearn",
             "dueDate": "2026-12-31",
-            "status": "open",
+            "status": "pending",
             "passedAt": null,
             "nextDue": "2027-01-02",
             "source": "p209-v7-review-v1"

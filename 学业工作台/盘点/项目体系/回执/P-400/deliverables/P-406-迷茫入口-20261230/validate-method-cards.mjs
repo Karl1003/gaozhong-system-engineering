@@ -25,6 +25,9 @@ for (const c of cards) {
   if (!CLASSES.includes(c.forClass)) bad.push(`${c.id}.forClass=${c.forClass}`);
 }
 ok(bad.length === 0, '字段齐（name/source/mechanism/when/steps≥2/dose/notFor/evidence/boundary）', bad.join(', '));
+const RTYPES = ['state', 'change', 'plan', 'method', 'progress', 'context'];
+const badHint = cards.filter((c) => !c.recordHint || !RTYPES.includes(c.recordHint.type) || !Array.isArray(c.recordHint.fields) || !c.recordHint.fields.length).map((c) => c.id);
+ok(badHint.length === 0, '每卡有 recordHint（type∈6 类记录、fields 非空）', badHint.join(','));
 const cov = CLASSES.filter((cl) => !cards.some((c) => c.forClass === cl));
 ok(cov.length === 0, '6 类全覆盖', cov.join(','));
 ok(/12356/.test(String(d.boundary || '')), '全局 boundary 含 12356', String(d.boundary || '').slice(0, 40));

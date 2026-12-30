@@ -7,7 +7,11 @@
 | `03-迷茫时入口.md` | 入口文案、6 句自查、3 步流程、转介条件、落位说明 |
 | `04-真实案例-C01.md` | 匿名案例 1 个（用户 2026-12-29 原话，可信度 B） |
 | `05-方法卡数据.json` | 6 张方法卡 M-01—M-06（schema `shouzhong/method-card/v0.1`） |
-| `validate-method-cards.mjs` | 校验 10 项：schema / 6 类 / ≥6 张 / id 唯一 / 字段齐 / 全覆盖 / boundary 含 12356 / 无越界词 |
+| `validate-method-cards.mjs` | 校验 11 项：schema / 6 类 / ≥6 张 / id 唯一 / 字段齐 / recordHint / 全覆盖 / boundary 含 12356 / 无越界词 |
+| `06-深化方案.md` | 第四十次接力深化方案：D1 引用一致性 / D2 执行闭环 / D3 判据可算 / D4 无记录兜底 |
+| `recommend.mjs` | 分型推荐函数（规则）：`node recommend.mjs --selftest` 6/6；输入 6 题答案或 state 记录 → `{class, card, psych, reason}` |
+| `validate-cross-links.mjs` | 02 表 ↔ 05 方法卡 ↔ 04 心理卡 交叉校验（5 项）；可传 3 个路径做反例 |
 
-- 实跑：正例 `ok:true`（6 张，10 项 PASS）exit 0；反例 a/b/c（boundary 缺 12356 / 缺一类 / 步骤 <2）exit 1。
+- 实跑：正例 `ok:true`（6 张，11 项 PASS）exit 0；反例 a/b/c（boundary 缺 12356 / 缺一类 / 步骤 <2）exit 1。
+- 第四十次接力实跑：`recommend.mjs --selftest` 6/6；`validate-cross-links.mjs` 5 项 PASS（反例 2 个 exit 1）。
 - 写窗冻结：未写 `应用/`、`content/`；落位待写窗解除 + 内容契约 + 总装受理。

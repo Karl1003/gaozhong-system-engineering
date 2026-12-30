@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第三十九次接力",
-  "nextAction": "第三十九次接力完成（先方案后动手）：P-406 第一版——方案 01、迷茫自查 6 类（目标缺失/意义感弱/受挫/疲惫/比较/信息过载）、迷茫时入口文案（6 句自查 + 3 步流程 + 12356/12355/120·110）、真实案例 C-01（用户 2026-12-29 原话，如实复盘）、方法卡 6 张 M-01—M-06 + validate-method-cards.mjs（ok:true 6 张 10 项 PASS，3 反例 exit 1）。下一棒：写窗解除后落 ① 本体表与接口契约 ② 人的系统入口补丁 ③ 减键补丁 ④ 计划/心理卡 13 张 + 方法卡 6 张过内容契约 + 总装受理；P-406 状态由父级/本窗按流程回写；案例 C-01 结果回填。",
+  "updatedBy": "法依程式-大项目 第四十次接力",
+  "nextAction": "第四十次接力完成（继续深入，先方案后动手）：P-406 深化——06 深化方案、recommend.mjs（规则推荐，自测 6/6：无记录兜底/精力≤2→疲惫 M-04/答案频次+优先级）、validate-cross-links.mjs（02↔05↔04 5 项 PASS，2 反例 exit 1）、05 每卡加 recordHint（method/change/state/plan）、validate-method-cards 11 项 PASS。下一棒：写窗解除后落页面与 content/learning（计划/心理 13 张 + 方法卡 6 张）；recommend 接 human-weekly 的 state 记录；案例 C-01 结果回填；本体表/接口契约、人的系统入口补丁、减键补丁待落产品。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第三十九次接力-P406迷茫入口与方法卡6张.md",
+  "lastReceipt": "回执/P-400/20261230-第四十次接力-P406深化引用校验与推荐函数.md",
   "workItems": [
     {
       "id": "P-400-E01",

@@ -1,0 +1,504 @@
+/* ============================================================
+   wb-shell.css — 巧传成范 · 学业工作台换壳层
+   令牌常态由学业工作台工具桥注入（内联变量优先）；
+   这里只放独立打开时的冷光核兜底与组件规范，不写 !important 调色板。
+   ============================================================ */
+
+:root {
+  --bg:#dce7e9;
+  --panel:#f5f9f9;
+  --tx:#0e242b;
+  --tx2:#32525b;
+  --tx3:#3f5c63;
+  --line:#b3c7cc;
+  --acc:#0a6e68;
+  --acc2:#1f5f9c;
+  --on:#f7fbfb;
+  --r:2px;
+  --bw:1px;
+  --shadow:0 8px 22px rgba(15,45,52,.20);
+  --fs:14px;
+  --lh:1.68;
+  --f-sans:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,"Segoe UI","PingFang SC",sans-serif;
+  --f-serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --f-mono:"Cascadia Mono","JetBrains Mono","SFMono-Regular",Consolas,monospace;
+
+  --r-card:calc(var(--r) * 1.1);
+  --r-panel:calc(var(--r) * 1.35);
+  --r-control:calc(var(--r) * .8);
+  --r-chip:calc(var(--r) * .65);
+  --r-pill:999px;
+
+  --bg-soft:color-mix(in srgb, var(--bg) 68%, var(--panel));
+  --card:var(--panel);
+  --card-2:color-mix(in srgb, var(--panel) 78%, var(--bg));
+  --card-soft:color-mix(in srgb, var(--panel) 88%, var(--bg));
+  --text:var(--tx);
+  --text-soft:var(--tx2);
+  --border:var(--line);
+  --border-strong:color-mix(in srgb, var(--line) 72%, var(--tx));
+  --primary:var(--acc);
+  --primary-soft:color-mix(in srgb, var(--acc) 14%, transparent);
+  --primary-deep:var(--acc);
+  --primary-fill:var(--acc);
+  --primary-fill-deep:var(--acc);
+  --primary-fill-end:var(--acc2);
+  --primary-ink:var(--on);
+  --secondary:var(--acc2);
+  --secondary-soft:color-mix(in srgb, var(--acc2) 14%, transparent);
+  --secondary-deep:var(--acc2);
+  --secondary-fill:var(--acc2);
+  --secondary-fill-deep:var(--acc2);
+  --secondary-fill-end:var(--acc2);
+  --duo:linear-gradient(135deg, var(--acc), var(--acc2));
+  --duo-deep:linear-gradient(135deg, var(--acc), var(--acc2));
+  --duo-soft:color-mix(in srgb, var(--acc) 12%, transparent);
+  --radius:var(--r-card);
+  --radius-card:var(--r-card);
+  --radius-panel:var(--r-panel);
+  --radius-control:var(--r-control);
+  --radius-chip:var(--r-chip);
+  --radius-pill:var(--r-pill);
+  --font-ui:var(--f-sans);
+  --ring-track:color-mix(in srgb, var(--line) 60%, transparent);
+  --type-base:var(--fs);
+  --type-leading:var(--lh);
+  --danger:var(--acc);
+  --success:var(--acc);
+  --badge-text:var(--on);
+}
+
+html[data-theme="dark"]:not([data-base="soviet"]) {
+  --bg:#02060b;
+  --panel:#061018;
+  --tx:#e7f6f4;
+  --tx2:#92aeaf;
+  --tx3:#6d898d;
+  --line:#132b35;
+  --acc:#3df2d4;
+  --acc2:#6fb4ff;
+  --on:#021310;
+  --r:2px;
+  --bw:1px;
+  --shadow:0 12px 30px rgba(0,0,0,.55);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--tx);
+  font:var(--fs)/var(--lh) var(--font-ui, var(--f-sans));
+}
+
+html[data-base="coldlight"] body {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 10%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+html[data-base="paper"] body {
+  background-image:
+    repeating-linear-gradient(92deg, rgba(122,106,70,.05) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(3deg, rgba(122,106,70,.04) 0 1px, transparent 1px 11px);
+}
+html[data-base="kraft"] body {
+  background-image:
+    repeating-linear-gradient(92deg, rgba(92,64,32,.075) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(2deg, rgba(92,64,32,.05) 0 1px, transparent 1px 13px);
+}
+
+/* 工作台硬直角基底 */
+html[data-base="soviet"] *,
+html[data-base="soviet"] *::before,
+html[data-base="soviet"] *::after { border-radius: 0 !important; box-shadow: none !important; }
+html[data-base="soviet"] .btn.primary { background: var(--acc); color: var(--on); }
+
+/* 卡片与面 */
+.card,
+.panel,
+.stat,
+.notice,
+.logic-panel,
+.guide-section,
+.tool-group,
+.console-card,
+.formula-card,
+.formula-box {
+  background:var(--card);
+  border:var(--bw) solid var(--border);
+  border-radius:var(--radius-card);
+  box-shadow:var(--shadow);
+  color:var(--tx);
+}
+.card:hover { border-color:color-mix(in srgb, var(--primary) 45%, var(--border)); }
+
+/* 压掉旧面板顶部彩色强调边与暖色底 */
+.panel > .card,
+.panel > .console-card,
+#panel-console > .console-card,
+html[data-accent] #panel-console > .console-card { border-top:var(--bw) solid var(--border); }
+.console-hero,
+.logic-subject-head,
+.console-focus-row,
+.logic-lane { background:var(--card-soft) !important; border-color:var(--border) !important; }
+.rank-item .bar i { background:var(--primary) !important; }
+
+/* 按钮 */
+.btn,
+.btn.sm,
+.btn.btn-sm,
+.icon-btn,
+.chip,
+.seg-btn,
+.swap-btn {
+  border:var(--bw) solid var(--border);
+  background:transparent;
+  color:var(--tx2);
+  border-radius:var(--radius-control);
+}
+.btn:hover, .icon-btn:hover, .chip:hover { color:var(--tx); border-color:color-mix(in srgb, var(--primary) 50%, var(--border)); }
+.btn.primary,
+.btn.primary.sm,
+.btn-sm.primary {
+  background:var(--primary);
+  border-color:var(--primary);
+  color:var(--on);
+  font-weight:600;
+}
+.btn.ghost, .btn.ghost.sm { border-color:var(--border); color:var(--tx2); }
+
+/* 胶囊与页签 */
+.pill {
+  border:var(--bw) solid var(--border);
+  border-radius:var(--radius-pill);
+  color:var(--tx2);
+  background:transparent;
+}
+.tab {
+  background:var(--card);
+  border:var(--bw) solid var(--border);
+  border-radius:var(--radius-chip);
+  color:var(--tx2);
+}
+.tab:hover { color:var(--tx); background:var(--bg-soft); }
+.tab.active { background:var(--primary); border-color:var(--primary); color:var(--on); }
+
+/* 输入控件 */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+select,
+textarea,
+textarea.code {
+  background:var(--card-2);
+  border:var(--bw) solid var(--border);
+  color:var(--tx);
+  border-radius:var(--radius-control);
+}
+input:focus, select:focus, textarea:focus, textarea.code:focus {
+  border-color:var(--primary);
+  outline:none;
+  box-shadow:0 0 0 3px var(--primary-soft);
+}
+input[readonly] { color:var(--primary); }
+
+/* 公式排版：与学业工作台同一套等宽/衬线层级 */
+.formula-box, .formula-card { font-family:var(--f-serif); }
+.formula-card.is-active { border-color:var(--primary); box-shadow:0 0 0 1px var(--primary-soft), var(--shadow); }
+
+/* 内嵌态 */
+body.embed .topbar,
+body.embed .footer,
+body.embed .tabs,
+body.embed .bg-glow,
+body.embed .notice { display:none !important; }
+body.embed { height:100%; padding:0; }
+body.embed .stage,
+body.embed main {
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  flex:1 1 auto;
+  min-height:0;
+}
+body.embed .panel,
+body.embed .card { height:100%; }
+body.embed .card { box-shadow:none; border-radius:var(--radius-card); }
+
+/* 纸与牛皮：去掉冷光网格，跟随工作台质感 */
+html[data-base="paper"] .card,
+html[data-base="kraft"] .card {
+  box-shadow:inset 3px 0 0 color-mix(in srgb, var(--border) 26%, transparent);
+  background-image:repeating-linear-gradient(0deg, rgba(112,92,60,.04) 0 1px, transparent 1px 4px);
+}
+
+/* ============================================================
+   苏维埃波：内嵌工具与主工作台同一套红金黑平面海报语言
+   米白/墨黑纸面、硬直角、2px 墨边、红珐琅主按钮、金条收尾
+   ============================================================ */
+html[data-base="soviet"] body {
+  color: var(--tx);
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(135deg, transparent 0 34px, color-mix(in srgb, var(--acc) 6%, transparent) 34px 36px);
+}
+html[data-base="soviet"] :is(h1, h2, h3, h4) { color: var(--tx); }
+html[data-base="soviet"] :is(h1, h2) { font-family: var(--font-display, var(--f-serif)); letter-spacing: .02em; }
+html[data-base="soviet"] :is(.muted, .hint, .sub, .desc, .console-meta, .panel-sub, small) { color: var(--tx2); }
+html[data-base="soviet"] :is(.card, .panel, .stat, .notice, .logic-panel, .guide-section, .tool-group, .console-card, .formula-card, .formula-box, .console-today-card, .console-mini-card, .console-task-card, .console-stat, .logic-card, .logic-stage-card, .logic-note-card, .logic-truth-card, .solve-block, .words-card, .classical-card) {
+  background: var(--card) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] :is(.card, .panel, .console-block, .legend) :is(h2, h3) { color: var(--tx) !important; }
+html[data-base="soviet"] :is(.btn, .btn.sm, .btn.btn-sm, .icon-btn, .chip, .seg-btn, .swap-btn, .copy-btn, .mini-btn, .ghost-btn, .pill) {
+  background: var(--card) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-weight: 700;
+}
+html[data-base="soviet"] :is(.btn, .btn.sm, .btn.btn-sm, .icon-btn, .chip, .seg-btn, .swap-btn, .copy-btn, .mini-btn, .ghost-btn, .pill):hover {
+  background: var(--gold) !important;
+  color: #241f1a !important;
+  border-color: #241f1a !important;
+}
+html[data-base="soviet"] :is(.btn.primary, .btn.primary.sm, .btn-sm.primary, .btn.btn-primary) {
+  background: var(--acc) !important;
+  color: #f7f0dd !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: inset 0 -3px 0 var(--gold) !important;
+  font-weight: 800 !important;
+}
+html[data-base="soviet"] :is(.btn.primary, .btn.primary.sm, .btn-sm.primary, .btn.btn-primary):hover {
+  background: var(--gold) !important;
+  color: #241f1a !important;
+}
+html[data-base="soviet"] .tab {
+  background: var(--card) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--border) !important;
+}
+html[data-base="soviet"] .tab:hover { background: var(--card-2) !important; color: var(--tx) !important; }
+html[data-base="soviet"] .tab.active {
+  background: var(--acc) !important;
+  color: #f7f0dd !important;
+  border-color: #241f1a !important;
+  box-shadow: inset 0 -3px 0 var(--gold) !important;
+}
+html[data-base="soviet"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, textarea.code) {
+  background: var(--card-2) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html[data-base="soviet"] :is(input, textarea)::placeholder { color: var(--tx3) !important; opacity: 1 !important; }
+html[data-base="soviet"] select option { background: var(--card-2); color: var(--tx); }
+html[data-base="soviet"] :is(input, select, textarea):focus {
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 0 2px var(--gold) !important;
+}
+html[data-base="soviet"] :is(.console-hero, .logic-subject-head, .console-focus-row, .logic-lane, .console-focus, .notice, .tip, .callout) {
+  background: var(--card-soft) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--border) !important;
+}
+html[data-base="soviet"] :is(.panel-title-line, .console-section-head, .console-today-head, .console-mini-head) { color: var(--tx); }
+html[data-base="soviet"] :is(.info-dot, .kbd, kbd) {
+  background: var(--card) !important;
+  color: var(--tx) !important;
+  border: 1.5px solid var(--border) !important;
+}
+html[data-base="soviet"] :is(.tag, .badge, .status-pill) {
+  background: var(--gold) !important;
+  color: #241f1a !important;
+  border: 1.5px solid #241f1a !important;
+}
+html[data-base="soviet"] a { color: var(--acc); }
+html[data-base="soviet"][data-theme="dark"] :is(a:not(.btn):not(.tab):not(.pill), .fold-action, .console-inline-link, .console-stat-link, .console-focus-mark, .text-link, .link-btn) {
+  color: var(--gold-hi) !important;
+}
+html[data-base="soviet"] :is(hr, .divider) { border-color: var(--border); }
+html[data-base="soviet"] .calc-display {
+  background: linear-gradient(160deg, #211b16 0%, #120f0c 100%) !important;
+  border: 2px solid #241f1a !important;
+  box-shadow: inset 0 0 0 2px var(--gold), inset 0 -4px 0 #0c0a08 !important;
+}
+html[data-base="soviet"] .calc-display :is(.calc-expr, .calc-value, .calc-frac) { color: var(--gold-hi) !important; }
+html[data-base="soviet"] .calc-mem .key,
+html[data-base="soviet"] .calc-keys .key {
+  background: var(--card) !important;
+  color: var(--tx) !important;
+  border: 2px solid var(--border) !important;
+  box-shadow: none !important;
+  font-weight: 700;
+}
+html[data-base="soviet"] .calc-mem .key,
+html[data-base="soviet"] .calc-keys .key.fn { background: var(--card-2) !important; }
+html[data-base="soviet"] .calc-keys .key.op { color: var(--acc) !important; }
+html[data-base="soviet"][data-theme="dark"] .calc-keys .key.op { color: var(--gold-hi) !important; }
+html[data-base="soviet"] .calc-keys .key:hover { background: var(--gold) !important; color: #241f1a !important; }
+html[data-base="soviet"] .calc-keys .key.equals {
+  background: var(--acc) !important;
+  color: #f7f0dd !important;
+  border-color: #241f1a !important;
+  box-shadow: inset 0 -3px 0 var(--gold) !important;
+}
+html[data-base="soviet"] .calc-keys .key.equals:hover { background: var(--gold) !important; color: #241f1a !important; }
+
+/* 冷光：内嵌工具保持机械网格与冷光描边，补齐昼间浅底下的标题与控件层次 */
+html[data-base="coldlight"] :is(h1, h2, h3, h4) { color: var(--tx); }
+html[data-base="coldlight"] .card { border-color: color-mix(in srgb, var(--acc) 24%, var(--border)); }
+html[data-base="coldlight"] .card:hover { border-color: color-mix(in srgb, var(--acc) 52%, var(--border)); }
+html[data-base="coldlight"] :is(.panel-title-line h2, .console-section-head h3) { color: var(--tx); }
+html[data-base="coldlight"] :is(.muted, .hint, .sub, .desc, .console-meta, .panel-sub) { color: var(--tx2); }
+
+/* ============================================================
+   M5D114：冷光内嵌工具统一硬边、层次与可读性
+   ============================================================ */
+html[data-base="coldlight"] {
+  --r: var(--r, 2px);
+  --primary-ink: var(--on);
+  --badge-text: var(--on);
+}
+html[data-base="coldlight"] body { color: var(--tx); }
+html[data-base="coldlight"] :is(.card, .panel, .stat, .notice, .logic-panel, .guide-section, .tool-group, .console-card, .formula-card, .formula-box, .solve-block, .words-card, .classical-card, .console-block, .console-today-card, .console-mini-card, .console-task-card, .console-stat, .logic-card, .logic-stage-card, .logic-note-card, .logic-truth-card) {
+  background: color-mix(in srgb, var(--panel) 94%, var(--bg)) !important;
+  color: var(--tx) !important;
+  border: 1px solid color-mix(in srgb, var(--acc) 28%, var(--line)) !important;
+  border-radius: var(--r, 2px) !important;
+  box-shadow: none !important;
+}
+html[data-base="coldlight"] :is(.btn, .btn.sm, .btn.btn-sm, .icon-btn, .chip, .seg-btn, .swap-btn, .copy-btn, .mini-btn, .ghost-btn, .tab, .pill, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, textarea.code, .key, .calc-keys .key, .calc-mem .key, kbd) {
+  border-radius: var(--r, 2px) !important;
+}
+html[data-base="coldlight"] :is(.btn, .btn.sm, .btn.btn-sm, .icon-btn, .chip, .seg-btn, .swap-btn, .copy-btn, .mini-btn, .ghost-btn) {
+  background: var(--panel) !important;
+  color: var(--tx2) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+html[data-base="coldlight"] :is(.btn, .btn.sm, .btn.btn-sm, .icon-btn, .chip, .seg-btn, .swap-btn, .copy-btn, .mini-btn, .ghost-btn):hover {
+  color: var(--tx) !important;
+  border-color: var(--acc) !important;
+  background: color-mix(in srgb, var(--acc) 9%, var(--panel)) !important;
+}
+html[data-base="coldlight"] :is(.btn.primary, .btn.primary.sm, .btn-sm.primary, .btn.btn-primary) {
+  background: var(--acc) !important;
+  color: var(--on, #fff) !important;
+  border-color: var(--acc) !important;
+  font-weight: 600;
+}
+html[data-base="coldlight"] :is(.btn.primary, .btn.primary.sm, .btn-sm.primary, .btn.btn-primary):hover {
+  background: color-mix(in srgb, var(--acc) 86%, #000) !important;
+  color: var(--on, #fff) !important;
+}
+html[data-base="coldlight"] :is(.tab.active, .chip.on, .seg-btn.active) {
+  background: var(--acc) !important;
+  color: var(--on, #fff) !important;
+  border-color: var(--acc) !important;
+}
+html[data-base="coldlight"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea, textarea.code) {
+  background: color-mix(in srgb, var(--panel) 72%, var(--bg)) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+html[data-base="coldlight"] :is(input, textarea)::placeholder { color: var(--tx3) !important; opacity: 1 !important; }
+html[data-base="coldlight"] :is(input, select, textarea):focus { border-color: var(--acc) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 16%, transparent) !important; }
+html[data-base="coldlight"] :is(.panel, .stage, main, .card) :is(p, li, dd, dt, td, th) { color: var(--tx); }
+html[data-base="coldlight"] :is(.muted, .hint, .sub, .desc, .console-meta, .panel-sub, .footnote, .note, .caption, .meta, .tip, .field-hint, .form-hint, .help-text, .small, small) { color: var(--tx2) !important; }
+html[data-base="coldlight"] :is(h1, h2, h3, h4, .panel-title-line h2, .console-section-head h3, .section-title h2) { color: var(--tx) !important; }
+html[data-base="coldlight"] :is(.muted, .hint, .sub, .desc) { opacity: 1 !important; }
+html[data-base="coldlight"] .formula-box, html[data-base="coldlight"] .formula-card { font-family: var(--f-serif); }
+html[data-base="coldlight"] :is(.calc-display) { background: color-mix(in srgb, var(--acc) 12%, var(--panel)) !important; border: 1px solid color-mix(in srgb, var(--acc) 42%, var(--line)) !important; }
+html[data-base="coldlight"] .calc-display :is(.calc-expr, .calc-value, .calc-frac) { color: var(--tx) !important; }
+html[data-base="coldlight"] .calc-keys .key.equals { background: var(--acc) !important; color: var(--on, #fff) !important; border-color: var(--acc) !important; }
+html[data-base="coldlight"] :is(.tag, .badge, .status-pill) { background: color-mix(in srgb, var(--acc) 12%, var(--panel)) !important; color: var(--tx) !important; border: 1px solid color-mix(in srgb, var(--acc) 40%, var(--line)) !important; }
+/* ============================================================
+   统一性收口：旧调色板别名全部映射到两套基底规范令牌
+   ============================================================ */
+:root {
+  --signal: var(--acc);
+  --signal-soft: color-mix(in srgb, var(--acc) 12%, transparent);
+  --ink: var(--tx);
+  --paper: var(--panel);
+  --card-solid: var(--panel);
+  --hero-bg: color-mix(in srgb, var(--panel) 82%, var(--acc) 18%);
+  --hero-text: var(--tx);
+  --hero-soft: var(--tx2);
+  --hero-line: var(--line);
+  --hero-accent: var(--acc2);
+  --hero-glow-a: color-mix(in srgb, var(--acc) 13%, transparent);
+  --hero-glow-b: color-mix(in srgb, var(--acc2) 11%, transparent);
+  --screen: color-mix(in srgb, var(--bg) 35%, var(--tx));
+  --screen-text: var(--tx);
+  --grid-line: color-mix(in srgb, var(--tx) 5%, transparent);
+  --panel2: color-mix(in srgb, var(--panel) 86%, var(--bg));
+}
+
+html[data-base] body {
+  background-color: var(--bg);
+  color: var(--tx);
+}
+html[data-base="coldlight"] body {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--acc) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--acc) 10%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+html[data-base="soviet"] body {
+  background-image: none;
+  background-color: var(--bg);
+}
+html[data-base] #panel-console .console-quick-btn {
+  background: var(--card-2) !important;
+  color: var(--tx) !important;
+  border: var(--bw) solid var(--border) !important;
+  border-radius: var(--radius-control) !important;
+  box-shadow: none !important;
+}
+html[data-base] #panel-console .console-quick-btn:hover,
+html[data-base] #panel-console .console-quick-btn:focus-visible {
+  background: color-mix(in srgb, var(--acc) 10%, var(--panel)) !important;
+  border-color: var(--acc) !important;
+}
+html[data-base] #panel-console .console-quick-btn span { color: var(--tx2) !important; }
+html[data-base] #panel-console .console-capture input {
+  background: var(--card-2) !important;
+  color: var(--tx) !important;
+  border: var(--bw) solid var(--border) !important;
+  border-radius: var(--radius-control) !important;
+}
+html[data-base] #panel-console .console-capture .btn {
+  border-radius: var(--radius-control) !important;
+}
+html[data-base] :is(.console-hero, .console-focus-row, .console-card, .console-block) {
+  background-image: none !important;
+}
+html[data-base] .console-hero::before,
+html[data-base] .console-hero::after { content: none !important; display: none !important; }
+
+/* ---------- 硬性可读性底线（2026-12-29）：按钮/折叠控件不得出现白底白字、黑底黑字 ---------- */
+html[data-base] .graph-section-toggle {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong, var(--border)) !important;
+  border-radius: 7px !important;
+  min-height: 28px;
+}
+html[data-base] .graph-section-toggle:hover {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  background: color-mix(in srgb, var(--primary) 8%, var(--panel)) !important;
+}
+html[data-base] .fold-toggle { color: var(--text) !important; }
+html[data-base] .fold-toggle .fold-action { color: var(--primary) !important; }
+html[data-base] .fold-native > summary { color: var(--text) !important; }
+html[data-base] :is(.card, .panel, .fold, .graph-model-shelf, .graph-console-card) button:not([class]) {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong, var(--border)) !important;
+}

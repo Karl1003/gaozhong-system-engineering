@@ -1,0 +1,17 @@
+{
+  "schema": "workbench/site/v1",
+  "id": "tools",
+  "name": "巧传成范",
+  "version": "6.2.1-M5D181",
+  "kind": "static",
+  "entry": "index.html",
+  "path": "tools/",
+  "standalone": true,
+  "parent": "../index.html",
+  "portalBack": {
+    "href": "../index.html",
+    "label": "← 总站"
+  },
+  "source": "../工具链/巧传成范/site",
+  "note": "由同一套源与 VERSION 构建；本目录可随总站部署，也可单独上传到独立子域名。"
+}

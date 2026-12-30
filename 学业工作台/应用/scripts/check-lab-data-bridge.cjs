@@ -83,7 +83,7 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.5.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.6.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
@@ -102,6 +102,33 @@ test('v1.5 电化学记录：source=chem-electrochem 有中文来源标签/配�
   const html = B.recordChartHtml(B.records3D(E), { title: '全部记录', withSubject: true });
   assert.ok(html.includes('电化学演示'));
   return 'label/color/filter/chart ok';
+});
+test('v1.6 统计图按学科分组 + 最近模型直达 + 非模型来源不混入模型统计', () => {
+  const M = mem();
+  B.record3D({ source: 'chem-electrochem', subject: 'chem', stationId: 'bench', experiment: '电化学 · 锌铜原电池（稀硫酸）', summary: 'Zn + 2H⁺' }, M);
+  B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
+  B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木 · NaCl 晶胞', summary: '27 球' }, M);
+  B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木 · 水 H₂O', summary: '3 球' }, M);
+  const chart = B.recordChartHtml(B.records3D(M), { title: '全部记录', withSubject: true });
+  assert(chart.includes('data-ldb-chart-subjects="1"'));
+  assert(chart.includes('data-ldb-chart-subject="chem"') && chart.includes('data-ldb-chart-subject="SX"'));
+  assert(chart.includes('data-ldb-chart-srow="model-kit"') && chart.includes('data-ldb-chart-srow="chem-electrochem"'));
+  assert(chart.indexOf('data-ldb-chart-subject="chem"') < chart.indexOf('data-ldb-chart-subject="SX"'), '按学科固定顺序分组');
+  assert.strictEqual(B.modelRecordHref({ source: 'model-kit', experiment: '粒子积木 · NaCl 晶胞' }), '模型演示.html#kit-nacl');
+  assert.strictEqual(B.modelRecordHref({ source: 'model-kit', experiment: '粒子积木 · CsCl 晶胞' }), '模型演示.html#kit-cscl');
+  assert.strictEqual(B.modelRecordHref({ source: 'model-kit', experiment: '粒子积木 · 水 H₂O' }), '模型演示.html#kit-h2o');
+  assert.strictEqual(B.modelRecordHref({ source: 'model-builder', experiment: '拼分子 · 苯' }), '模型演示.html#build');
+  assert.strictEqual(B.modelRecordHref({ source: 'shuli-adv', experiment: '数理进阶' }), '数学演示.html#shuli-adv');
+  assert.strictEqual(B.modelRecordHref({ source: 'chem-electrochem', experiment: '电化学' }), '');
+  const mh = B.modelBarHtml(M);
+  assert(mh.includes('data-ldb="model-latest"'));
+  assert(mh.includes('data-ldb="model-latest-link"'));
+  assert(mh.includes('模型演示.html#kit-h2o'), '最近一条模型记录是水 H₂O，应直达 #kit-h2o');
+  assert(mh.includes('data-ldb="model-other-note"') && mh.includes('非模型来源记录 1 条（电化学演示）'));
+  assert(mh.includes('全真实验室.html#station-bench'));
+  assert.strictEqual(B.modelRecords(M).length, 3, '电化学记录不计入模型记录');
+  assert.deepStrictEqual(B.snapshot(M).modelBySubject, { chem: 2, SX: 1 });
+  return 'subject groups + latest link + other note';
 });
 test('v1.2 模型互鉴条：modelBarText/modelBarHtml 含模型记录、切片、3D 与直达链接', () => {
   const M = mem();

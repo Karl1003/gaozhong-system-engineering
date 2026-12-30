@@ -2,9 +2,9 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-000",
   "status": "进行中",
-  "updatedAt": "2026-12-30T22:45:00+08:00",
-  "updatedBy": "主线（实验室接力 7：对比卡深链与电化学互链）",
-  "nextAction": "主线本职＝实验室演示与模型演示（全真核心除外）：本接力 7 完成两项：① 对比卡演示深链 LabUnits v1.2.0 / LabUnitsView v1.2.0：21 组对比共 42 条深链（生物 24/化学 9/物理 6/数学 3），逐条校验页签/实验 ID/模型模板/对比主题；对比卡新增「去演示验证」胶囊区（自测时不模糊）；修复物理配方外链为 #circuit/#incline/#spring 并兼容旧锚点 #phy-circuit/#wl-incline/#wl-spring；check-lab-units 75/0；Edge 冒烟 smoke-compare-links 22/22（真实跳转 #compare-respiration、#bio-exam@biomitosis、#chem-exam@hxion、#kit-nacl/#kit-h2o、#compare-plantanimal、#family、#circuit 别名、390 无溢出、三空）。③ 电化学互链 ChemElectrochem v1.1.0 / LabDataBridge v1.5.0：保存电化学记录同步写 record3D（source=chem-electrochem, station=bench），数据桥登记中文来源/配色/终端标签，全真数据条可按「电化学演示」筛选、统计图分色；化学页新增「去全真实验室看记录」→ 全真实验室.html#station-bench；check-chem-electrochem 16/16、check-lab-data-bridge 19/19；Edge 冒烟 smoke-electrochem-bridge 8/8（保存→全真来源选项/筛选 1 条/统计图含电化学演示、三空）。回归 smoke-bio-compare / smoke-chem-electrochem / smoke-model-bridge 全 pass=true；八页体检 overflow=[] dirty=[]（既有移动端 model-chip/fl-subject/fl-zone 裁切非本轮）；契约 PASS（104/59/18/174/5）；check-refs/modules/style-diff/paths/budget/bases 全 PASS。下一棒：① 生物或物理交互实验深化（与全真记录联动）；② 统计图按学科分组/最近模型直达；③ 其余来源是否在模型互鉴条单列的取舍；④ 每轮留回执；⑤ P-400 既有回执声明告警。",
+  "updatedAt": "2026-12-30T22:52:00+08:00",
+  "updatedBy": "主线（实验室接力 8：统计分组与最近模型直达）",
+  "nextAction": "主线本职＝实验室演示与模型演示（全真核心除外）：本接力 8 完成队列 ②③：LabDataBridge v1.6.0 统计图升级为「来源分布 + 按学科分组」（固定顺序 chem→bio→phy→SX→其他，组内条宽按学科分母，data-ldb-chart-subject / data-ldb-chart-srow）；模型互鉴条新增「最近模型直达」（data-ldb=model-latest，按记录来源与实验文本映射既有 hash：model-kit→#kit-nacl/#kit-cscl/#kit-h2o、model-builder→#build、lab-units→#units、shuli-lab→#shuli、shuli-adv→#shuli-adv；真实点击到 #kit-h2o 且 ModelKit 模板为 h2o）；非模型来源（全真第一人称、电化学演示等）不纳入 MODEL_SOURCES、不计入模型统计，单列「非模型来源记录 N 条（中文来源名）」+ 去全真实验室按来源筛选回链（含电化学时 #station-bench）。check-lab-data-bridge 20/20；Edge 冒烟 smoke-bridge-v16 9/9 pass=true（模型条与全真条均按学科分组、最近模型直达、非模型来源说明、三空）；回归 smoke-model-bridge / smoke-electrochem-bridge / smoke-bio-compare 全 pass=true；八页体检 overflow=[] dirty=[]（既有移动端 model-chip/fl-subject/fl-zone 裁切非本轮）；契约 PASS（104/59/18/174/5）；check-refs/modules/style-diff/paths/budget/bases 全 PASS。下一棒：① 生物或物理交互实验深化（与全真记录联动）——优先补凸透镜成像交互实验并回填光学成像对比卡深链；④ 每轮留回执；⑤ P-400 既有回执声明告警。",
   "blockedBy": [],
   "focus": [
     "P-100",
@@ -13,7 +13,7 @@
     "P-400",
     "P-500"
   ],
-  "lastReceipt": "回执/P-000/20261230-主线实验室接力7-对比卡深链与电化学互链.md",
+  "lastReceipt": "回执/P-000/20261230-主线实验室接力8-统计分组与最近模型直达.md",
   "workItems": [
     {
       "id": "P-000-E01",

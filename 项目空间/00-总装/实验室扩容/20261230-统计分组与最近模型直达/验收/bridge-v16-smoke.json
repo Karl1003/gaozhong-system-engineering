@@ -1,0 +1,90 @@
+{
+  "checks": {
+    "clickNavigated": true,
+    "seed": true,
+    "chartGroups": true,
+    "chartSrow": true,
+    "chartText": true,
+    "latestLink": true,
+    "otherNote": true,
+    "fullLabGroups": true,
+    "noErrors": true
+  },
+  "bar": {
+    "seed": {
+      "records3D": 5,
+      "recordsModel": 3,
+      "modelBySubject": {
+        "chem": 2,
+        "SX": 1
+      },
+      "recordsBySubject": {
+        "chem": 3,
+        "SX": 1,
+        "phy": 1
+      },
+      "modelRecords": 3
+    },
+    "view": {
+      "chartText": "模型记录 · 来源分布（共 3 条）粒子积木2数理深潜1按学科分组化学 2 条粒子积木2数学 1 条数理深潜1学科分布：化学 2 · 数学 1",
+      "chartHtml": "<div data-ldb=\"record-chart\" data-total=\"3\" style=\"font-size:11.5px;margin:4px 0 6px\"><div style=\"color:#8fb0b8;margin-bottom:2px\">模型记录 · 来源分布（共 3 条）</div><div data-ldb-chart-row=\"model-kit\" data-count=\"2\" style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><span style=\"width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">粒子积木</span><span style=\"flex:1;min-width:70px;height:8px;background:rgba(120,180,200,.16);border-radius:4px;overflow:hidden\"><i style=\"display:block;height:8px;width:67%;background:#4aa8ff;border-radius:4px\"></i></span><b style=\"width:24px;text-align:right\">2</b></div><div data-ldb-chart-row=\"shuli-lab\" data-count=\"1\" style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><span style=\"width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">数理深潜</span><span style=\"flex:1;min-width:70px;height:8px;background:rgba(120,180,200,.16);border-radius:4px;overflow:hidden\"><i style=\"display:block;height:8px;width:33%;background:#a98bff;border-radius:4px\"></i></span><b style=\"width:24px;text-align:right\">1</b></div><div data-ldb-chart-subjects=\"1\" style=\"margin-top:5px\"><div style=\"color:#8fb0b8;margin-bottom:2px\">按学科分组</div><div data-ldb-chart-subject=\"chem\" data-count=\"2\" style=\"margin:3px 0;padding:3px 6px;border-left:2px solid #35c2a0;background:rgba(120,180,200,.05)\"><div style=\"font-weight:600;color:#b9d3dd\">化学 <span style=\"font-weight:400;color:#8fb0b8\">2 条</span></div><div data-ldb-chart-srow=\"model-kit\" data-count=\"2\" style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><span style=\"width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">粒子积木</span><span style=\"flex:1;min-width:70px;height:8px;background:rgba(120,180,200,.16);border-radius:4px;overflow:hidden\"><i style=\"display:block;height:8px;width:100%;background:#4aa8ff;border-radius:4px\"></i></span><b style=\"width:24px;text-align:right\">2</b></div></div><div data-ldb-chart-subject=\"SX\" data-count=\"1\" style=\"margin:3px 0;padding:3px 6px;border-left:2px solid #a98bff;background:rgba(120,180,200,.05)\"><div style=\"font-weight:600;color:#b9d3dd\">数学 <span style=\"font-weight:400;color:#8fb0b8\">1 条</span></div><div data-ldb-chart-srow=\"shuli-lab\" data-count=\"1\" style=\"display:flex;align-items:center;gap:6px;margin:2px 0\"><span style=\"width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">数理深潜</span><span style=\"flex:1;min-width:70px;height:8px;background:rgba(120,180,200,.16);border-radius:4px;overflow:hidden\"><i style=\"display:block;height:8px;width:100%;background:#a98bff;border-radius:4px\"></i></span><b style=\"width:24px;text-align:right\">1</b></div></div></div><div data-ldb-subject-summary=\"\" style=\"margin-top:3px;color:#8fb0b8\">学科分布：化学 2 · 数学 1</div></div>",
+      "subjects": [
+        {
+          "subject": "chem",
+          "count": "2",
+          "text": "化学 2 条粒子积木2"
+        },
+        {
+          "subject": "SX",
+          "count": "1",
+          "text": "数学 1 条数理深潜1"
+        }
+      ],
+      "srows": [
+        {
+          "source": "model-kit",
+          "count": "2"
+        },
+        {
+          "source": "shuli-lab",
+          "count": "1"
+        }
+      ],
+      "latestText": "最近模型直达：粒子积木 · 水 H₂O · 粒子积木 · 化学 回到该演示",
+      "latestHref": "模型演示.html#kit-h2o",
+      "latestTextLink": "粒子积木 · 水 H₂O",
+      "otherText": "非模型来源记录 2 条（全真第一人称 / 电化学演示）不计入模型统计，已列入下方「全真 3D 实验记录」；去全真实验室按来源筛选",
+      "otherHref": "全真实验室.html#station-bench"
+    },
+    "afterClick": {
+      "hash": "#kit-h2o",
+      "key": "h2o",
+      "kitVisible": "block",
+      "tabOn": true
+    },
+    "fullLab": {
+      "subtitle": true,
+      "subjects": [
+        {
+          "subject": "chem",
+          "count": "3"
+        },
+        {
+          "subject": "phy",
+          "count": "1"
+        },
+        {
+          "subject": "SX",
+          "count": "1"
+        }
+      ],
+      "hasElectro": true
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

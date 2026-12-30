@@ -8,7 +8,7 @@
   else root.LabDataBridge = factory();
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var VERSION = '1.5.0';
+  var VERSION = '1.6.0';
   var RECORDS_KEY = 'wb-lab-3d-records-v1';
   var MODEL_SOURCES = ['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv'];
   var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'full-lab-fp': '全真第一人称', 'fulllab': '全真3D', '3d-core': '3D 内核' };
@@ -118,24 +118,52 @@
     (recs || []).forEach(function (r) { var k = r[field] || 'unknown'; out[k] = (out[k] || 0) + 1; });
     return out;
   }
+  function subjectOrderKey(k) { var i = ['chem', 'bio', 'phy', 'SX'].indexOf(k); return i < 0 ? 99 : i; }
+  function orderedSubjectKeys(obj) {
+    return Object.keys(obj).sort(function (a, b) { var d = subjectOrderKey(a) - subjectOrderKey(b); return d || (a < b ? -1 : a > b ? 1 : 0); });
+  }
   function recordChartHtml(recs, opts) {
     var o = opts || {}, list = recs || [];
     if (!list.length) return '<div data-ldb="record-chart" style="font-size:11.5px;color:#8fb0b8;margin:4px 0">暂无记录可统计</div>';
     var counts = countBy(list, 'source'), keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
     var total = list.length;
-    var rows = keys.map(function (k) {
-      var pct = Math.round(counts[k] / total * 100), col = SOURCE_COLORS[k] || '#7fb6c9';
-      return '<div data-ldb-chart-row="' + esc(k) + '" data-count="' + counts[k] + '" style="display:flex;align-items:center;gap:6px;margin:2px 0">' +
+    function sourceRow(k, n, denom, attr) {
+      var pct = Math.round(n / denom * 100), col = SOURCE_COLORS[k] || '#7fb6c9';
+      return '<div ' + attr + '="' + esc(k) + '" data-count="' + n + '" style="display:flex;align-items:center;gap:6px;margin:2px 0">' +
         '<span style="width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(sourceLabel(k)) + '</span>' +
         '<span style="flex:1;min-width:70px;height:8px;background:rgba(120,180,200,.16);border-radius:4px;overflow:hidden"><i style="display:block;height:8px;width:' + pct + '%;background:' + col + ';border-radius:4px"></i></span>' +
-        '<b style="width:24px;text-align:right">' + counts[k] + '</b></div>';
-    }).join('');
+        '<b style="width:24px;text-align:right">' + n + '</b></div>';
+    }
+    var rows = keys.map(function (k) { return sourceRow(k, counts[k], total, 'data-ldb-chart-row'); }).join('');
     var subj = ''; if (o.withSubject) {
-      var sc = countBy(list, 'subject');
-      subj = '<div data-ldb-subject-summary style="margin-top:3px;color:#8fb0b8">学科分布：' + Object.keys(sc).map(function (k) { return subjectLabel(k) + ' ' + sc[k]; }).join(' · ') + '</div>';
+      var groups = {};
+      list.forEach(function (r) { var s = r.subject || 'unknown'; (groups[s] = groups[s] || []).push(r); });
+      var sKeys = orderedSubjectKeys(groups);
+      var shortSummary = '<div data-ldb-subject-summary style="margin-top:3px;color:#8fb0b8">学科分布：' + sKeys.map(function (k) { return subjectLabel(k) + ' ' + groups[k].length; }).join(' · ') + '</div>';
+      var subjectColor = { chem: '#35c2a0', bio: '#7fd18b', phy: '#4aa8ff', SX: '#a98bff' };
+      var grouped = sKeys.map(function (s) {
+        var sl = groups[s], sc = countBy(sl, 'source');
+        var sk = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a]; });
+        return '<div data-ldb-chart-subject="' + esc(s) + '" data-count="' + sl.length + '" style="margin:3px 0;padding:3px 6px;border-left:2px solid ' + (subjectColor[s] || '#7fb6c9') + ';background:rgba(120,180,200,.05)">' +
+          '<div style="font-weight:600;color:#b9d3dd">' + esc(subjectLabel(s)) + ' <span style="font-weight:400;color:#8fb0b8">' + sl.length + ' 条</span></div>' +
+          sk.map(function (k) { return sourceRow(k, sc[k], sl.length, 'data-ldb-chart-srow'); }).join('') + '</div>';
+      }).join('');
+      subj = '<div data-ldb-chart-subjects="1" style="margin-top:5px"><div style="color:#8fb0b8;margin-bottom:2px">按学科分组</div>' + grouped + '</div>' + shortSummary;
     }
     return '<div data-ldb="record-chart" data-total="' + total + '" style="font-size:11.5px;margin:4px 0 6px">' +
       '<div style="color:#8fb0b8;margin-bottom:2px">' + (o.title ? esc(o.title) + ' · ' : '') + '来源分布（共 ' + total + ' 条）</div>' + rows + subj + '</div>';
+  }
+  function modelRecordHref(r) {
+    if (!r) return '';
+    if (r.source === 'model-kit') {
+      var s = String(r.experiment || '');
+      if (/NaCl/i.test(s)) return '模型演示.html#kit-nacl';
+      if (/CsCl/i.test(s)) return '模型演示.html#kit-cscl';
+      if (/H₂O|H2O|水分子/.test(s)) return '模型演示.html#kit-h2o';
+      return '模型演示.html#kit';
+    }
+    var map = { 'model-builder': '模型演示.html#build', 'lab-units': '模型演示.html#units', 'shuli-lab': '数学演示.html#shuli', 'shuli-adv': '数学演示.html#shuli-adv' };
+    return map[r.source] || '';
   }
   function filterRecords(recs, opts) {
     var o = opts || {}, src = o.source || 'all', st = o.station || 'all';
@@ -318,15 +346,27 @@
     var latest = sn.latestModelRecord ? ' · 最近模型记录：' + sn.latestModelRecord.experiment : ' · 还没有模型演示记录（在粒子积木/拼分子/单位组装/数理深潜保存后会写入）';
     return '模型演示记录 ' + sn.recordsModel + ' 条 · 切片已做 ' + sn.done + '/' + sn.total + '（通过 ' + sn.passed + '）· 全真 3D 记录 ' + sn.records3D + ' 条' + latest;
   }
+  function latestModelLinkHtml(sn) {
+    var r = sn.latestModelRecord;
+    if (!r) return '';
+    var href = modelRecordHref(r) || '模型演示.html';
+    return '<div data-ldb="model-latest" style="margin-top:5px;padding:5px 8px;border:1px solid rgba(120,180,200,.22);border-radius:8px;background:rgba(120,180,200,.06)">最近模型直达：<a href="' + esc(href) + '" data-ldb="model-latest-link" style="color:var(--accent,#4aa8ff);font-weight:600">' + esc(r.experiment || '最近模型记录') + '</a> <span style="color:#8fb0b8">· ' + esc(sourceLabel(r.source)) + ' · ' + esc(subjectLabel(r.subject)) + '</span> <a href="' + esc(href) + '" class="btn small" style="text-decoration:none;font-size:11px;margin-left:4px">回到该演示</a></div>';
+  }
   function modelBarHtml(storage) {
     var sn = snapshot(storage), mrecs = modelRecords(storage), recs = records3D(storage);
     var links = MODEL_LINKS.map(function (m) { return '<a href="' + esc(m.href) + '" class="btn small" style="text-decoration:none;font-size:11px">' + esc(m.label) + '</a>'; }).join(' ');
     var srcCounts = MODEL_SOURCES.filter(function (k) { return sn.bySource[k]; }).map(function (k) { return sourceLabel(k) + ' ' + sn.bySource[k]; }).join(' · ');
+    var otherRecs = recs.filter(function (r) { return MODEL_SOURCES.indexOf(r.source) < 0; });
+    var otherLabels = [];
+    otherRecs.forEach(function (r) { var l = sourceLabel(r.source); if (otherLabels.indexOf(l) < 0) otherLabels.push(l); });
+    var otherHref = otherRecs.some(function (r) { return r.source === 'chem-electrochem'; }) ? '全真实验室.html#station-bench' : '全真实验室.html';
+    var otherNote = otherRecs.length ? '<div data-ldb="model-other-note" style="margin-top:4px;font-size:11.5px;color:#8fb0b8">非模型来源记录 ' + otherRecs.length + ' 条（' + esc(otherLabels.join(' / ')) + '）不计入模型统计，已列入下方「全真 3D 实验记录」；<a href="' + esc(otherHref) + '" style="color:inherit">去全真实验室按来源筛选</a></div>' : '';
     return '<div class="card" data-ldb="model-bar" style="padding:10px 14px;margin:0 0 12px;font-size:13px">' +
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><strong style="color:var(--accent,#0a7a72)">模型演示 ↔ 全真实验室 · 数据互鉴</strong>' +
       '<span data-ldb="model-text" style="flex:1;min-width:220px">' + esc(modelBarText(sn)) + '</span>' +
       '<button type="button" class="btn small" data-ldb="refresh">刷新</button><a class="btn small" href="全真实验室.html" style="text-decoration:none">去全真实验室</a><a class="btn small" href="模型演示.html" style="text-decoration:none">打开模型演示</a></div>' +
       '<div data-ldb="model-chart-wrap" style="margin-top:6px">' + recordChartHtml(mrecs, { title: '模型记录', withSubject: true }) + '</div>' +
+      latestModelLinkHtml(sn) + otherNote +
       '<div style="margin-top:4px;font-size:12px;color:#5f7f86;display:flex;gap:8px;flex-wrap:wrap">' +
       '<details data-ldb="model-records" style="flex:1;min-width:240px"><summary style="cursor:pointer">模型演示记录（' + mrecs.length + ' 条' + (srcCounts ? '：' + esc(srcCounts) : '') + '；来自粒子积木/拼分子/单位组装/数理）</summary><ul style="margin:4px 0;padding-left:18px">' + recordRows(mrecs, 8, true) + '</ul></details>' +
       '<details data-ldb="model-3d-records" style="flex:1;min-width:220px"><summary style="cursor:pointer">全真 3D 实验记录（' + recs.length + ' 条）</summary><ul style="margin:4px 0;padding-left:18px">' + recordRows(recs, 5, true) + '</ul></details></div>' +
@@ -343,7 +383,7 @@
   var TERMINAL_SUBJECT_LABELS = { chem: '化学', bio: '生物', phy: '物理' };
   var TERMINAL_STATIONS = { phy: ['mech', 'elec', 'optics', 'thermal'], chem: ['bench'], bio: ['micro'] };
   var TERMINAL_DEFAULT_STATION = { phy: 'mech', chem: 'bench', bio: 'micro' };
-  var TERMINAL_STATION_LABELS = { mech: '力学实验区', elec: '电磁学实验区', optics: '光学实验区', thermal: '热学实验区', bench: '化学分析区', micro: '生物显微区' };
+  var TERMINAL_STATION_LABELS = { mech: '力学实验区', elec: '电磁学实验区', optics: '光学平台', thermal: '热学实验区', bench: '岛式中央实验台', micro: '显微镜室' };
   var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'chem-electrochem': '电化学演示', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
   var TERMINAL_READOUT_META = {
     mech: { device: '气垫导轨 / 光电门', kind: 'mechanics' },
@@ -631,5 +671,5 @@
     else setTimeout(function () { mount(); }, 0);
     window.addEventListener('storage', function () { mount(); });
   }
-  return { VERSION: VERSION, RECORDS_KEY: RECORDS_KEY, MODEL_SOURCES: MODEL_SOURCES, MODEL_LINKS: MODEL_LINKS, SOURCE_LABELS: SOURCE_LABELS, SOURCE_COLORS: SOURCE_COLORS, SUBJECT_LABELS: SUBJECT_LABELS, SLICES: SLICES, STATION_NAMES: STATION_NAMES, STATION_SUBJECT: STATION_SUBJECT, SLICE_TAB: SLICE_TAB, TAB_LABELS: TAB_LABELS, readOne: readOne, summarize: summarize, records3D: records3D, modelRecords: modelRecords, record3D: record3D, sourceLabel: sourceLabel, subjectLabel: subjectLabel, countBy: countBy, recordChartHtml: recordChartHtml, filterRecords: filterRecords, stationDeepLink: stationDeepLink, snapshot: snapshot, stationDigest: stationDigest, linkGroups: linkGroups, stationPanelHtml: stationPanelHtml, mountStationPanel: mountStationPanel, open3DStation: open3DStation, mount: mount, barText: barText, modelBarText: modelBarText, modelBarHtml: modelBarHtml, renderModelBar: renderModelBar, TERMINAL_VERSION: TERMINAL_VERSION, TERMINAL_LINKS: TERMINAL_LINKS, terminalContext: terminalContext, terminalReadouts: terminalReadouts, terminalReadoutsHtml: terminalReadoutsHtml, terminalData: terminalData, terminalHtml: terminalHtml, mountTerminal: mountTerminal, openTerminal: openTerminal, closeTerminal: closeTerminal, isTerminalOpen: isTerminalOpen, updateTerminalReadouts: updateTerminalReadouts };
+  return { VERSION: VERSION, RECORDS_KEY: RECORDS_KEY, MODEL_SOURCES: MODEL_SOURCES, MODEL_LINKS: MODEL_LINKS, SOURCE_LABELS: SOURCE_LABELS, SOURCE_COLORS: SOURCE_COLORS, SUBJECT_LABELS: SUBJECT_LABELS, SLICES: SLICES, STATION_NAMES: STATION_NAMES, STATION_SUBJECT: STATION_SUBJECT, SLICE_TAB: SLICE_TAB, TAB_LABELS: TAB_LABELS, readOne: readOne, summarize: summarize, records3D: records3D, modelRecords: modelRecords, record3D: record3D, sourceLabel: sourceLabel, subjectLabel: subjectLabel, countBy: countBy, recordChartHtml: recordChartHtml, modelRecordHref: modelRecordHref, filterRecords: filterRecords, stationDeepLink: stationDeepLink, snapshot: snapshot, stationDigest: stationDigest, linkGroups: linkGroups, stationPanelHtml: stationPanelHtml, mountStationPanel: mountStationPanel, open3DStation: open3DStation, mount: mount, barText: barText, modelBarText: modelBarText, modelBarHtml: modelBarHtml, renderModelBar: renderModelBar, TERMINAL_VERSION: TERMINAL_VERSION, TERMINAL_LINKS: TERMINAL_LINKS, terminalContext: terminalContext, terminalReadouts: terminalReadouts, terminalReadoutsHtml: terminalReadoutsHtml, terminalData: terminalData, terminalHtml: terminalHtml, mountTerminal: mountTerminal, openTerminal: openTerminal, closeTerminal: closeTerminal, isTerminalOpen: isTerminalOpen, updateTerminalReadouts: updateTerminalReadouts };
 });

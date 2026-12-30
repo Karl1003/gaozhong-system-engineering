@@ -36,20 +36,20 @@
     var reagents=D.subjects.chem.reagents;
     var opts='<option value="">选择试剂</option>'+reagents.map(function(r){ return '<option value="'+r.id+'"'+(mx.a===r.id?' selected':'')+'>'+esc(r.name+' · '+r.formula+(r.conc?' '+r.conc:''))+'</option>'; }).join('');
     var optsB='<option value="">选择试剂</option>'+reagents.map(function(r){ return '<option value="'+r.id+'"'+(mx.b===r.id?' selected':'')+'>'+esc(r.name+' · '+r.formula+(r.conc?' '+r.conc:''))+'</option>'; }).join('');
-    var html='<div class="fp-sec">'+(st.kind==='hood'?note('<b>通风橱 · 排风运行中</b><p>视窗保持半开，有毒或挥发性反应在此操作；操作后废液分类收集。</p>','ok'):note('<b>中央实验台</b><p>常规混合与观察；若组合会生成有毒气体，系统会拦截并提示转通风橱。</p>',''))+'</div>';
+    var html='<div class="fp-sec">'+(st.kind==='hood'?note('<b>通风柜 · 排风运行中</b><p>视窗保持半开，有毒或挥发性反应在此操作；操作后废液分类收集。</p>','ok'):note('<b>岛式中央实验台</b><p>常规混合与观察；若组合会生成有毒气体，系统会拦截并提示转通风柜。</p>',''))+'</div>';
     var hintTxt;
-    if(!mx.a||!mx.b) hintTxt='先选好试剂 A 与试剂 B；不确定时可从常见组合入手：酸碱中和、沉淀生成、碳酸盐遇酸（有毒气体操作请到通风橱）。';
+    if(!mx.a||!mx.b) hintTxt='先选好试剂 A 与试剂 B；不确定时可从常见组合入手：酸碱中和、沉淀生成、碳酸盐遇酸（有毒气体操作请到通风柜）。';
     else if(!mx.result) hintTxt='两种试剂已选好，点击「开始混合」。';
     else if(mx.result.msg) hintTxt='先选两种不同的试剂，再点击「开始混合」。';
-    else if(mx.result.blocked) hintTxt='这组反应生成有毒或刺激性气体：带着同样两种试剂到通风橱重新混合。';
+    else if(mx.result.blocked) hintTxt='这组反应生成有毒或刺激性气体：带着同样两种试剂到通风柜重新混合。';
     else if(mx.result.ok) hintTxt='已出现明显现象，核对方程式与废液类别后记入记录本。';
-    else hintTxt='当前组合没有对应教材常见反应；换一组：HCl + NaOH、CuSO₄ + NaOH 或 Na₂CO₃ + HCl（通风橱）。';
+    else hintTxt='当前组合没有对应教材常见反应；换一组：HCl + NaOH、CuSO₄ + NaOH 或 Na₂CO₃ + HCl（通风柜）。';
     html+='<div class="fp-sec">'+nextHint(hintTxt)+'</div>';
     html+='<div class="fp-sec"><div class="fp-grid2"><label class="fp-field"><span>试剂 A</span><select data-fp-ch="a">'+opts+'</select></label><label class="fp-field"><span>试剂 B</span><select data-fp-ch="b">'+optsB+'</select></label></div><div class="fp-row"><button type="button" class="fp-btn fp-primary" data-fp-act="mix">开始混合</button><button type="button" class="fp-btn" data-fp-act="mix-clear">清空选择</button></div></div>';
     if(mx.result){
       var r=mx.result;
       if(r.msg){ html+='<div class="fp-sec">'+note('<b>还不能开始</b><p>'+esc(r.msg)+'</p>','warn')+'</div>'; }
-      else if(r.blocked){ html+='<div class="fp-sec">'+note('<b>安全拦截 · 必须转通风橱</b><p>「'+esc(r.rec.name)+'」会生成有毒或刺激性气体（'+esc(r.rec.eq)+'）。请离开中央台，到通风橱内重新操作。</p>','bad')+'</div>'; }
+      else if(r.blocked){ html+='<div class="fp-sec">'+note('<b>安全拦截 · 必须转通风柜</b><p>「'+esc(r.rec.name)+'」会生成有毒或刺激性气体（'+esc(r.rec.eq)+'）。请离开中央台，到通风柜内重新操作。</p>','bad')+'</div>'; }
       else if(!r.ok){ html+='<div class="fp-sec">'+note('<b>未观察到明显现象</b><p>这组试剂在当前条件下没有匹配到教材常见反应。请检查试剂组合与条件；可尝试酸碱中和、沉淀生成、碳酸盐遇酸或配合物显色。</p>','warn')+'</div>'; }
       else {
         var rc=r.rec, used=[mx.a,mx.b].map(function(id){ for(var i=0;i<reagents.length;i++) if(reagents[i].id===id) return reagents[i]; return null; }).filter(Boolean);
@@ -184,7 +184,7 @@
     var html='<div class="fp-sec">'+nextHint('先看情境中的危险来源，再按「先保护人、再处理试剂」的原则选择处置方式。')+'<div class="fp-case"><b>'+esc(sc.q)+'</b></div><div class="fp-opts">'+sc.opts.map(function(o,i){ return '<button type="button" class="fp-opt'+(sf.choice===i?(o.ok?' on':' bad'):'')+'" data-fp-act="safety-pick" data-i="'+i+'">'+esc(o.t)+'</button>'; }).join('')+'</div>';
     if(chosen) html+=note('<b>'+(chosen.ok?'处置正确':'需要纠正')+'</b><p>'+esc(chosen.why)+'</p>',chosen.ok?'ok':'bad');
     if(chosen&&chosen.ok) html+='<div class="fp-row">'+recBtn(st,'安全应急 · '+api.subjectName(),sc.q+' → '+chosen.t+'；'+chosen.why)+'</div>';
-    html+='</div><div class="fp-sec">'+note('<b>应急设施位置</b><p>洗眼器与应急喷淋位于安全应急区；灭火器、急救箱与吸附材料在出口附近；紧急情况先保护人并立即报告。</p>','')+'</div>';
+    html+='</div><div class="fp-sec">'+note('<b>应急设施位置</b><p>洗眼器与应急喷淋位于应急冲淋站；灭火器、急救箱与吸附材料在出口附近；紧急情况先保护人并立即报告。</p>','')+'</div>';
     return {html:html};
   }
   function bPrepCore(st){
@@ -193,7 +193,7 @@
     var stains=[['碘液','碘液'],['亚甲基蓝','亚甲基蓝'],['清水','清水']];
     var order=['滴液','取材','展平','盖盖玻片'], showOrder=['取材','盖盖玻片','滴液','展平'];
     var html='<div class="fp-sec"><p class="fp-lead">在准备台完成装片：先选样品与染液，再按正确顺序操作。盖盖玻片时一侧先接触液滴，再缓缓放下以避免气泡。</p><div class="fp-grid2">'+select('样品','sample',samples,sl.sample)+select('染液 / 液体','stain',stains,sl.stain)+'</div>';
-    if(sl.done){ var sm=FD.bioSamples[sl.sample]; html+=note('<b>装片完成：'+esc(sm.name)+' · '+esc(sl.stain)+'</b><p>'+esc(sm.hint)+'。可将装片带到显微镜站观察。</p>','ok')+'<div class="fp-row"><button type="button" class="fp-btn" data-fp-act="slide-reset">重新制片</button>'+recBtn(st,'临时装片制作 · '+sm.name,sm.name+'，染液：'+sl.stain+'；按滴液→取材→展平→盖盖玻片顺序完成。')+'</div>'; }
+    if(sl.done){ var sm=FD.bioSamples[sl.sample]; html+=note('<b>装片完成：'+esc(sm.name)+' · '+esc(sl.stain)+'</b><p>'+esc(sm.hint)+'。可将装片带到显微镜室观察。</p>','ok')+'<div class="fp-row"><button type="button" class="fp-btn" data-fp-act="slide-reset">重新制片</button>'+recBtn(st,'临时装片制作 · '+sm.name,sm.name+'，染液：'+sl.stain+'；按滴液→取材→展平→盖盖玻片顺序完成。')+'</div>'; }
     else { var prepSteps=['在载玻片中央滴一滴清水或染液。','用镊子或牙签取少量材料放入液滴。','用解剖针轻轻展平材料，避免重叠。','用镊子夹住盖盖玻片一侧先接触液滴，再缓缓放下，避免气泡。']; html+='<div class="fp-sec">'+nextHint('下一步：'+order[sl.progress]+'——'+prepSteps[sl.progress])+'</div><div class="fp-steps">'+showOrder.map(function(step){ var done=order.indexOf(step)<sl.progress; return '<button type="button" class="fp-step'+(done?' on':'')+'" data-fp-act="slide-step" data-step="'+esc(step)+'">'+(done?'✓ ':'')+esc(step)+'</button>'; }).join('')+'</div>'; if(sl.error) html+=note(esc(sl.error),'bad'); html+='<div class="fp-progress-txt">已正确完成 '+sl.progress+' / 4 步</div>'; }
     html+='</div>';
     return {html:html,ch:function(el){ var k=el.getAttribute('data-fp-ch'); if(k==='sample'){ sl.sample=el.value; sl.stain=FD.bioSamples[sl.sample].stain; sl.progress=0; sl.done=false; sl.error=''; show(); } else if(k==='stain'){ sl.stain=el.value; } }};
@@ -536,7 +536,7 @@
   }
   function show(){
     if(!cur||!api) return;
-    setHead(cur.kind==='ppe'?'入口防护站':cur.tag,cur.name);
+    setHead(cur.kind==='ppe'?'入口缓冲区':cur.tag,cur.name);
     var gate=cur.requires&&cur.requires.length&&api.missingPpe(cur.requires).length;
     var res=gate?ppeGate(cur):(builders[cur.kind]||bPpe)(cur);
     var el=$('#fpPanelBody');

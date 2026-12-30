@@ -13,7 +13,7 @@ window.FullLabFPData={
   subjects:{
     chem:{
       id:'chem',name:'化学实验区',tab:'化学',kicker:'CHEMISTRY · 合成与分析',
-      intro:'第一人称走进化学实验室：中央实验台配制与混合，通风橱处理挥发/有毒气体，仪器台称量与测 pH，试剂区分类危废，安全区学习应急。',
+      intro:'第一人称走进化学实验室：岛式中央实验台配制与混合，通风柜处理挥发/有毒气体，定量分析室称量与测 pH，试剂库分类暂存与危废，应急冲淋站学习应急。',
       spawn:{x:7.5,y:8.95,ang:-1.5708},
       walls:{
         top:[1,1,2,3,3,3,3,3,3,3,3,3,7,1,1],
@@ -23,17 +23,17 @@ window.FullLabFPData={
       },
       lights:[{x:3.6,y:3.1,w:1.4,d:0.28},{x:11.4,y:3.1,w:1.4,d:0.28},{x:7.5,y:7.3,w:1.6,d:0.30}],
       stations:[
-        {id:'ppe',zone:'ppe',name:'入口防护站',tag:'防护站',kind:'ppe',x:4.9,y:8.9,w:0.95,h:1.58,hx:0.38,hy:0.30,range:2.05,requires:[],prompt:'穿戴或检查个人防护装备',note:'护目镜、实验服、手套是进入实验区前的第一道防线。'},
-        {id:'bench',zone:'bench',name:'中央实验台',tag:'中央实验台',kind:'bench',x:7.5,y:5.1,w:2.35,h:1.10,hx:1.12,hy:0.46,range:2.25,requires:['goggles','coat','gloves'],prompt:'试剂混合、反应观察与记录',note:'常规配制与观察；有毒或挥发性操作请转通风橱。'},
-        {id:'hood',zone:'hood',name:'通风橱',tag:'通风橱',kind:'hood',x:3.4,y:1.55,w:1.85,h:2.0,hx:0.86,hy:0.40,range:2.15,requires:['goggles','coat','gloves'],prompt:'在通风橱内混合挥发性/有毒试剂',note:'视窗保持半开，排风运行；次氯酸盐与酸的反应必须在此操作。'},
-        {id:'instrument',zone:'instrument',name:'天平与仪器台',tag:'仪器台',kind:'instrument',x:11.5,y:1.55,w:2.1,h:1.12,hx:0.98,hy:0.40,range:2.15,requires:['goggles','coat','gloves'],prompt:'精密称量与 pH 测量',note:'称量前调平与去皮；pH 计使用前先校准。'},
-        {id:'store',zone:'store',name:'试剂与废液区',tag:'试剂废液区',kind:'store',x:1.55,y:5.1,w:1.15,h:1.95,hx:0.43,hy:0.82,range:2.0,requires:['coat','gloves'],prompt:'核对试剂存放与危废分类',note:'酸、碱、氧化剂与有机废液分开收集，标签清楚。'},
-        {id:'safety',zone:'safety',name:'安全应急区',tag:'应急站',kind:'safety',x:13.25,y:7.2,w:1.25,h:1.9,hx:0.40,hy:0.70,range:2.05,requires:[],prompt:'学习洗眼、喷淋与灭火应急',note:'紧急情况下先保护人，再处理试剂。'}
+        {id:'ppe',zone:'ppe',name:'入口缓冲区',tag:'入口缓冲',kind:'ppe',x:4.9,y:8.9,w:0.95,h:1.58,hx:0.38,hy:0.30,range:2.05,requires:[],prompt:'穿戴或检查个人防护装备',note:'护目镜、实验服、手套是进入实验区前的第一道防线。'},
+        {id:'bench',zone:'bench',name:'岛式中央实验台',tag:'岛式实验台',kind:'bench',x:7.5,y:5.1,w:2.35,h:1.10,hx:1.12,hy:0.46,range:2.25,requires:['goggles','coat','gloves'],prompt:'试剂混合、反应观察与记录',note:'常规配制与观察；有毒或挥发性操作请转通风橱。'},
+        {id:'hood',zone:'hood',name:'通风柜',tag:'通风柜',kind:'hood',x:3.4,y:1.55,w:1.85,h:2.0,hx:0.86,hy:0.40,range:2.15,requires:['goggles','coat','gloves'],prompt:'在通风橱内混合挥发性/有毒试剂',note:'视窗保持半开，排风运行；次氯酸盐与酸的反应必须在此操作。'},
+        {id:'instrument',zone:'instrument',name:'定量分析室',tag:'称量与滴定',kind:'instrument',x:11.5,y:1.55,w:2.1,h:1.12,hx:0.98,hy:0.40,range:2.15,requires:['goggles','coat','gloves'],prompt:'精密称量与 pH 测量',note:'称量前调平与去皮；pH 计使用前先校准。'},
+        {id:'store',zone:'store',name:'试剂库',tag:'试剂暂存',kind:'store',x:1.55,y:5.1,w:1.15,h:1.95,hx:0.43,hy:0.82,range:2.0,requires:['coat','gloves'],prompt:'核对试剂存放与危废分类',note:'酸、碱、氧化剂与有机废液分开收集，标签清楚。'},
+        {id:'safety',zone:'safety',name:'应急冲淋站',tag:'应急冲淋',kind:'safety',x:13.25,y:7.2,w:1.25,h:1.9,hx:0.40,hy:0.70,range:2.05,requires:[],prompt:'学习洗眼、喷淋与灭火应急',note:'紧急情况下先保护人，再处理试剂。'}
       ]
     },
     bio:{
       id:'bio',name:'生物实验区',tab:'生物',kicker:'BIOLOGY · 制片、镜检与无菌培养',
-      intro:'第一人称走进生物实验室：准备台制片，显微镜站对焦观察，无菌培养区接种，洗消区高压灭菌，安全区处理溢洒。',
+      intro:'第一人称走进生物实验室：生物准备室制片，显微镜室对焦观察，无菌操作区接种，洗消间高压灭菌，应急冲淋站处理溢洒。',
       spawn:{x:7.5,y:8.95,ang:-1.5708},
       walls:{
         top:[1,1,3,3,3,3,2,2,6,2,2,3,3,1,1],
@@ -43,17 +43,17 @@ window.FullLabFPData={
       },
       lights:[{x:3.5,y:3.0,w:1.4,d:0.28},{x:11.5,y:3.0,w:1.4,d:0.28},{x:7.5,y:7.3,w:1.6,d:0.30}],
       stations:[
-        {id:'ppe',zone:'ppe',name:'入口防护站',tag:'防护站',kind:'ppe',x:4.9,y:8.9,w:0.95,h:1.58,hx:0.38,hy:0.30,range:2.05,requires:[],prompt:'穿戴或检查个人防护装备',note:'进入生物实验区前穿实验服、戴手套；接种时加戴护目镜。'},
-        {id:'prep',zone:'prep',name:'准备与制片台',tag:'准备台',kind:'prep',x:2.7,y:4.0,w:2.0,h:1.08,hx:0.88,hy:0.42,range:2.15,requires:['coat','gloves'],prompt:'取材、滴液与盖盖玻片',note:'滴液、取材、展平、盖盖玻片依次完成，避免气泡。'},
-        {id:'micro',zone:'micro',name:'显微镜站',tag:'显微镜',kind:'micro',x:7.5,y:3.2,w:1.5,h:1.18,hx:0.70,hy:0.38,range:2.1,requires:['coat','gloves'],prompt:'调焦并观察装片结构',note:'先低倍后高倍；调焦时眼睛看物镜，避免压碎装片。'},
-        {id:'culture',zone:'culture',name:'无菌培养区',tag:'无菌培养',kind:'culture',x:11.7,y:1.85,w:1.9,h:1.95,hx:0.88,hy:0.42,range:2.15,requires:['goggles','coat','gloves'],prompt:'在生物安全柜内接种并培养',note:'口腔样品按 BSL-2 操作；接种前后灼烧接种环。'},
-        {id:'wash',zone:'wash',name:'洗消与灭菌区',tag:'洗消灭菌',kind:'wash',x:3.4,y:1.65,w:1.75,h:1.7,hx:0.80,hy:0.40,range:2.1,requires:['coat','gloves'],prompt:'高压灭菌与废弃物处置',note:'培养物先高压灭菌再处置；载玻片放入锐器盒。'},
-        {id:'safety',zone:'safety',name:'安全应急区',tag:'应急站',kind:'safety',x:13.25,y:7.2,w:1.25,h:1.9,hx:0.40,hy:0.70,range:2.05,requires:[],prompt:'学习溢洒处置与洗眼应急',note:'菌液溢洒先覆盖、消毒、静置，再按感染性废物处置。'}
+        {id:'ppe',zone:'ppe',name:'入口缓冲区',tag:'入口缓冲',kind:'ppe',x:4.9,y:8.9,w:0.95,h:1.58,hx:0.38,hy:0.30,range:2.05,requires:[],prompt:'穿戴或检查个人防护装备',note:'进入生物实验区前穿实验服、戴手套；接种时加戴护目镜。'},
+        {id:'prep',zone:'prep',name:'生物准备室',tag:'制片·提取',kind:'prep',x:2.7,y:4.0,w:2.0,h:1.08,hx:0.88,hy:0.42,range:2.15,requires:['coat','gloves'],prompt:'取材、滴液与盖盖玻片',note:'滴液、取材、展平、盖盖玻片依次完成，避免气泡。'},
+        {id:'micro',zone:'micro',name:'显微镜室',tag:'镜检观察',kind:'micro',x:7.5,y:3.2,w:1.5,h:1.18,hx:0.70,hy:0.38,range:2.1,requires:['coat','gloves'],prompt:'调焦并观察装片结构',note:'先低倍后高倍；调焦时眼睛看物镜，避免压碎装片。'},
+        {id:'culture',zone:'culture',name:'无菌操作区',tag:'生物安全柜',kind:'culture',x:11.7,y:1.85,w:1.9,h:1.95,hx:0.88,hy:0.42,range:2.15,requires:['goggles','coat','gloves'],prompt:'在生物安全柜内接种并培养',note:'口腔样品按 BSL-2 操作；接种前后灼烧接种环。'},
+        {id:'wash',zone:'wash',name:'洗消间',tag:'洗消灭菌',kind:'wash',x:3.4,y:1.65,w:1.75,h:1.7,hx:0.80,hy:0.40,range:2.1,requires:['coat','gloves'],prompt:'高压灭菌与废弃物处置',note:'培养物先高压灭菌再处置；载玻片放入锐器盒。'},
+        {id:'safety',zone:'safety',name:'应急冲淋站',tag:'应急冲淋',kind:'safety',x:13.25,y:7.2,w:1.25,h:1.9,hx:0.40,hy:0.70,range:2.05,requires:[],prompt:'学习溢洒处置与洗眼应急',note:'菌液溢洒先覆盖、消毒、静置，再按感染性废物处置。'}
       ]
     },
     phy:{
       id:'phy',name:'物理实验区',tab:'物理',kicker:'PHYSICS · 测量、光学与近代物理',
-      intro:'第一人称走进物理实验室：力学台测速度，电学台连接电路，光学台观察干涉条纹，热学台量热，近代物理台测光电效应。',
+      intro:'第一人称走进物理实验室：力学实验区测速度，电磁学实验区连接电路，光学平台观察干涉条纹，热学实验区量热，近代物理实验区测光电效应。',
       spawn:{x:7.5,y:8.95,ang:-1.5708},
       walls:{
         top:[1,1,2,3,3,3,3,3,3,3,3,3,2,1,1],
@@ -63,13 +63,13 @@ window.FullLabFPData={
       },
       lights:[{x:3.7,y:3.1,w:1.4,d:0.28},{x:11.3,y:3.1,w:1.4,d:0.28},{x:7.5,y:7.3,w:1.6,d:0.30}],
       stations:[
-        {id:'ppe',zone:'ppe',name:'入口防护站',tag:'防护站',kind:'ppe',x:4.9,y:8.9,w:0.95,h:1.58,hx:0.38,hy:0.30,range:2.05,requires:[],prompt:'穿戴或检查个人防护装备',note:'激光实验必须戴对应波长护目镜；热学实验加穿实验服。'},
-        {id:'mech',zone:'mech',name:'力学实验台',tag:'力学台',kind:'mech',x:4.4,y:4.8,w:2.1,h:1.08,hx:0.94,hy:0.42,range:2.15,requires:['goggles'],prompt:'气垫导轨与光电门测速度',note:'导轨调平，挡光条通过光电门时计时。'},
-        {id:'elec',zone:'elec',name:'电学实验台',tag:'电学台',kind:'elec',x:11.3,y:2.2,w:2.1,h:1.22,hx:0.95,hy:0.42,range:2.15,requires:['goggles'],prompt:'连接电路并读取电压电流',note:'电流表串联、电压表并联；先接线后闭合开关。'},
-        {id:'optics',zone:'optics',name:'光学实验台',tag:'光学台',kind:'optics',x:7.5,y:1.8,w:2.15,h:1.15,hx:0.96,hy:0.42,range:2.15,requires:['goggles'],prompt:'双缝干涉、迈克尔逊与偏振观察',note:'小功率激光严禁直视；佩戴激光护目镜后调节光路。'},
-        {id:'thermal',zone:'thermal',name:'热学实验台',tag:'热学台',kind:'thermal',x:2.4,y:6.6,w:1.75,h:1.12,hx:0.78,hy:0.42,range:2.1,requires:['goggles','coat'],prompt:'量热器混合法测温度',note:'热水倒入量热器时缓慢搅拌，减少热损失。'},
-        {id:'modern',zone:'modern',name:'近代物理实验台',tag:'近代物理',kind:'modern',x:12.15,y:5.9,w:2.0,h:1.22,hx:0.88,hy:0.42,range:2.15,requires:['goggles'],prompt:'光电效应测截止电压',note:'遮光调零，单色光照射光电管，记录截止电压。'},
-        {id:'safety',zone:'safety',name:'安全应急区',tag:'应急站',kind:'safety',x:13.2,y:8.35,w:1.25,h:1.9,hx:0.40,hy:0.62,range:2.05,requires:[],prompt:'学习激光、用电与热液应急',note:'先断电、断光，再处理伤情并报告。'}
+        {id:'ppe',zone:'ppe',name:'入口缓冲区',tag:'入口缓冲',kind:'ppe',x:4.9,y:8.9,w:0.95,h:1.58,hx:0.38,hy:0.30,range:2.05,requires:[],prompt:'穿戴或检查个人防护装备',note:'激光实验必须戴对应波长护目镜；热学实验加穿实验服。'},
+        {id:'mech',zone:'mech',name:'力学实验区',tag:'气垫导轨',kind:'mech',x:4.4,y:4.8,w:2.1,h:1.08,hx:0.94,hy:0.42,range:2.15,requires:['goggles'],prompt:'气垫导轨与光电门测速度',note:'导轨调平，挡光条通过光电门时计时。'},
+        {id:'elec',zone:'elec',name:'电磁学实验区',tag:'电学·电磁',kind:'elec',x:11.3,y:2.2,w:2.1,h:1.22,hx:0.95,hy:0.42,range:2.15,requires:['goggles'],prompt:'连接电路并读取电压电流',note:'电流表串联、电压表并联；先接线后闭合开关。'},
+        {id:'optics',zone:'optics',name:'光学平台',tag:'隔振面包板',kind:'optics',x:7.5,y:1.8,w:2.15,h:1.15,hx:0.96,hy:0.42,range:2.15,requires:['goggles'],prompt:'双缝干涉、迈克尔逊与偏振观察',note:'小功率激光严禁直视；佩戴激光护目镜后调节光路。'},
+        {id:'thermal',zone:'thermal',name:'热学实验区',tag:'量热·分子',kind:'thermal',x:2.4,y:6.6,w:1.75,h:1.12,hx:0.78,hy:0.42,range:2.1,requires:['goggles','coat'],prompt:'量热器混合法测温度',note:'热水倒入量热器时缓慢搅拌，减少热损失。'},
+        {id:'modern',zone:'modern',name:'近代物理实验区',tag:'光电效应',kind:'modern',x:12.15,y:5.9,w:2.0,h:1.22,hx:0.88,hy:0.42,range:2.15,requires:['goggles'],prompt:'光电效应测截止电压',note:'遮光调零，单色光照射光电管，记录截止电压。'},
+        {id:'safety',zone:'safety',name:'用电应急站',tag:'总闸消防',kind:'safety',x:13.2,y:8.35,w:1.25,h:1.9,hx:0.40,hy:0.62,range:2.05,requires:[],prompt:'学习激光、用电与热液应急',note:'先断电、断光，再处理伤情并报告。'}
       ]
     }
   },

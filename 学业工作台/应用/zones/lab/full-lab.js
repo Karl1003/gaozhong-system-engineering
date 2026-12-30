@@ -122,12 +122,12 @@
     if(!rg) return;
     if(S.subject==='chem'){
       if(!requirePpe(['goggles','coat','gloves'])) return;
-      if(rid==='naclSolid' && !r.weighed){ msg('先在仪器台用电子天平称量 0.585 g NaCl 固体','warn'); return; }
+      if(rid==='naclSolid' && !r.weighed){ msg('先在定量分析室用电子天平称量 0.585 g NaCl 固体','warn'); return; }
       sel=pickVessel();
       if(!sel){ msg('先在台面放置并选中一个容器','warn'); return; }
       var def=eqDef(sel);
       if(!def || def.kind!=='vessel'){ msg('化学试剂只能加入烧杯、锥形瓶、试管、蒸发皿、圆底烧瓶或量筒等容器','warn'); return; }
-      if(r.zone!=='bench' && r.zone!=='hood'){ msg('试剂取用与混合请在中央实验台或通风橱进行','warn'); return; }
+      if(r.zone!=='bench' && r.zone!=='hood'){ msg('试剂取用与混合请在岛式中央实验台或通风柜进行','warn'); return; }
       var danger=HUB.hoodWarning(sel.contents,rid);
       if(danger && r.zone!=='hood'){
         msg('安全拦截：'+danger,'bad');
@@ -149,7 +149,7 @@
       if(rg.kind==='medium'){
         sel=pickPetri();
         if(!sel){ msg('先在台面放置培养皿','warn'); return; }
-        if(r.zone!=='culture'){ msg('培养基配制与倒平板请在无菌培养区进行','warn'); return; }
+        if(r.zone!=='culture'){ msg('培养基配制与倒平板请在无菌操作区进行','warn'); return; }
         if(sel.defId!=='petri'){ msg('固体培养基应加入培养皿','warn'); return; }
         sel.medium=true;
         addLog('向培养皿中倒入固体培养基并冷却凝固');
@@ -160,9 +160,9 @@
         return;
       }
       if((rg.kind==='stain'||rg.kind==='mount') || (rg.kind==='sample' && (!sel || sel.defId!=='petri'))){
-        if(!sel || sel.defId!=='slide'){ sel=pickSlide(); if(!sel){ msg('先在准备与制片台放置载玻片','warn'); return; } }
+        if(!sel || sel.defId!=='slide'){ sel=pickSlide(); if(!sel){ msg('先在生物准备室放置载玻片','warn'); return; } }
         if(sel.defId==='slide'){
-          if(r.zone!=='prep'){ msg('取样、滴加染液与制片请在准备与制片台进行','warn'); return; }
+          if(r.zone!=='prep'){ msg('取样、滴加染液与制片请在生物准备室进行','warn'); return; }
           if(rg.kind==='sample'){
             sel.sample=rid;
             sel.prepared=false;
@@ -182,7 +182,7 @@
       }
       if(sel && sel.defId==='petri'){
         if(rg.kind==='sample'){
-          if(r.zone!=='culture'){ msg('接种与倒平板请在无菌培养区进行','warn'); return; }
+          if(r.zone!=='culture'){ msg('接种与倒平板请在无菌操作区进行','warn'); return; }
           sel.sample=rid;
           sel.cultured=false;
           addLog('向培养皿接种样品：'+rg.name);
@@ -204,7 +204,7 @@
     if(!requirePpe(['goggles','coat','gloves'])) return;
     sel=pickVessel(); def=eqDef(sel);
     if(!def || def.kind!=='vessel'){ msg('先放置并选中烧杯、锥形瓶、试管、蒸发皿或圆底烧瓶','warn'); return; }
-    if(r.zone!=='bench' && r.zone!=='hood'){ msg('加热请在中央实验台或通风橱进行','warn'); return; }
+    if(r.zone!=='bench' && r.zone!=='hood'){ msg('加热请在岛式中央实验台或通风柜进行','warn'); return; }
     var source=hasDef('hotPlate')?'hotPlate':(hasDef('lamp')?'lamp':'');
     var res=HUB.safeHeat(sel,source);
     if(!res.ok){ msg('安全拦截：'+res.reason,'bad'); addLog('加热拦截：'+res.reason,'bad'); renderLog(); return; }
@@ -220,7 +220,7 @@
     if(!requirePpe(['goggles','coat','gloves'])) return;
     sel=pickVessel(); def=eqDef(sel);
     if(!def || def.kind!=='vessel'){ msg('先放置并选中需要搅拌的容器','warn'); return; }
-    if(r.zone!=='bench' && r.zone!=='hood'){ msg('搅拌请在中央实验台或通风橱进行','warn'); return; }
+    if(r.zone!=='bench' && r.zone!=='hood'){ msg('搅拌请在岛式中央实验台或通风柜进行','warn'); return; }
     if(!hasDef('rod')){ msg('需先在台面放置玻璃棒','warn'); return; }
     if(!sel.contents.length){ msg('容器内没有可搅拌的液体','warn'); return; }
     addLog('用玻璃棒沿器壁顺时针搅拌 '+def.name);
@@ -234,10 +234,10 @@
     sel=pickVessel(); def=eqDef(sel);
     if(!def || def.kind!=='vessel'){ msg('先放置并选中待测容器','warn'); return; }
     if(!sel.contents.length){ msg('容器内没有待测溶液','warn'); return; }
-    if(r.zone!=='instrument'){ msg('pH 测量请切换到天平与仪器台进行','warn'); return; }
+    if(r.zone!=='instrument'){ msg('pH 测量请切换到定量分析室进行','warn'); return; }
     if(!hasDef('phmeter')){ msg('需先在台面放置 pH 计后才能读取 pH','warn'); return; }
     var inf=HUB.info(sel);
-    addLog('在仪器台用 pH 计测量 '+def.name+'，pH ≈ '+inf.ph.toFixed(1)+'，温度 '+inf.temp.toFixed(0)+' ℃');
+    addLog('在定量分析室用 pH 计测量 '+def.name+'，pH ≈ '+inf.ph.toFixed(1)+'，温度 '+inf.temp.toFixed(0)+' ℃');
     r.result=HUB.result(sel);
     r.result.tag='测量完成';
     msg('测量完成：pH ≈ '+inf.ph.toFixed(1)+'，温度 '+inf.temp.toFixed(0)+' ℃','ok');
@@ -247,12 +247,12 @@
   function weighChem(){
     var r=room();
     if(!requirePpe(['goggles','coat','gloves'])) return;
-    if(r.zone!=='instrument'){ msg('称量请切换到天平与仪器台','warn'); return; }
+    if(r.zone!=='instrument'){ msg('称量请切换到定量分析室','warn'); return; }
     if(!hasDef('balance')){ msg('需先在台面放置电子天平','warn'); return; }
     r.weighed=true;
     r.result={kind:'chem',tag:'称量完成',title:'称量氯化钠固体',obs:'电子天平读数 0.585 g；目标质量 m = cVM = 0.100×0.100×58.5 = 0.585 g。',metrics:[{k:'称量质量',v:'0.585 g'},{k:'目标浓度',v:'0.100 mol·L⁻¹'},{k:'溶液体积',v:'100 mL'}],notes:['药品放在称量纸上，不得直接放托盘','称量前调平并去皮，读数稳定后记录'],detail:'仪器：电子天平（0.01 g）'};
     addLog('称量 NaCl 固体 0.585 g');
-    msg('称量完成：0.585 g，可到中央台溶解','ok');
+    msg('称量完成：0.585 g，可到岛式中央实验台溶解','ok');
     refreshTasks();
     renderAll();
   }
@@ -296,7 +296,7 @@
   function titrateChem(step){
     var r=room(), flask=null;
     if(!requirePpe(['goggles','coat','gloves'])) return;
-    if(r.zone!=='bench'){ msg('滴定请在中央实验台进行','warn'); return; }
+    if(r.zone!=='bench'){ msg('滴定请在岛式中央实验台进行','warn'); return; }
     if(!hasDef('burette')){ msg('需先放置酸式滴定管','warn'); return; }
     for(var i=0;i<r.bench.length;i++) if(r.bench[i].defId==='flask') flask=r.bench[i];
     if(!flask || flask.contents.indexOf('naoh')<0 || flask.contents.indexOf('phenol')<0){ msg('锥形瓶中需先加入 NaOH 溶液与酚酞','warn'); return; }
@@ -312,7 +312,7 @@
   }
   function bioObServe(){
     var r=room();
-    if(r.zone!=='micro'){ msg('镜检观察请切换到显微镜站','warn'); return; }
+    if(r.zone!=='micro'){ msg('镜检观察请切换到显微镜室','warn'); return; }
     if(!hasDef('microscope')){ msg('需先在台面放置光学显微镜','warn'); return; }
     var slide=null;
     for(var i=0;i<r.bench.length;i++){
@@ -331,7 +331,7 @@
   function doPrep(){
     var r=room(), sel=selectedItem();
     if(!requirePpe(['coat','gloves'])) return;
-    if(r.zone!=='prep'){ msg('制片请在准备与制片台进行','warn'); return; }
+    if(r.zone!=='prep'){ msg('制片请在生物准备室进行','warn'); return; }
     sel=pickSlide();
     if(!sel){ msg('先在台面放置一张载玻片','warn'); return; }
     if(!sel.sample){ msg('先在载玻片上放置样品','warn'); return; }
@@ -342,14 +342,14 @@
     r.result=BIO.prepResult(sel);
     r.result.meta={sample:sel.sample,liquid:sel.stain};
     addLog('制片：'+r.result.title+'，盖盖玻片');
-    msg('制片完成，切换到显微镜站后点击“镜检观察”','ok');
+    msg('制片完成，切换到显微镜室后点击“镜检观察”','ok');
     refreshTasks();
     renderAll();
   }
   function doCulture(){
     var r=room();
     if(!requirePpe(['coat','gloves'])) return;
-    if(r.zone!=='culture'){ msg('接种培养请切换到无菌培养区','warn'); return; }
+    if(r.zone!=='culture'){ msg('接种培养请切换到无菌操作区','warn'); return; }
     var petri=null;
     for(var i=0;i<r.bench.length;i++) if(r.bench[i].defId==='petri'){ petri=r.bench[i]; if(petri.uid===r.selected) break; }
     if(!petri){ msg('需先在台面放置培养皿并加入培养基','warn'); return; }
@@ -407,7 +407,7 @@
     if(S.subject==='bio'){
       if(!requirePpe(['coat','gloves'])) return;
       if(sel.defId==='petri' && sel.cultured){
-        if(r.zone!=='wash'){ msg('培养物处置请切换到洗消与灭菌区','warn'); return; }
+        if(r.zone!=='wash'){ msg('培养物处置请切换到洗消间','warn'); return; }
         if(!hasDef('autoclave')){ msg('培养物须先经高压蒸汽灭菌锅处理','warn'); return; }
         if(!hasDef('wasteBin')){ msg('需放置生物废弃物桶','warn'); return; }
         var sname=arr(subject().reagents,sel.sample);
@@ -494,7 +494,7 @@
   }
   function recordCurrent(){
     var r=room(), res=r.result, s=subject();
-    var exp=s.short+' · 全真实验台';
+    var exp=s.short+' · 全真实验室';
     var summary='';
     if(res) summary=res.title+'：'+res.obs;
     else {
@@ -601,7 +601,7 @@
     $('#flEquipCount').textContent=s.equipment.length+' 种';
     $('#flSideTitle').textContent=s.id==='phy'?'实验配置':(s.id==='bio'?'样品 / 试剂架':'试剂架');
     $('#flReagentCount').textContent=s.reagents.length?s.reagents.length+' 项':(s.recipes?s.recipes.length+' 组':'0');
-    $('#flSideNote').textContent=s.id==='chem'?'先在台面选中容器，再点击试剂瓶加入；取用前穿戴全套防护，有毒气体操作去通风橱。':(s.id==='bio'?'选中载玻片后点击样品或染液（准备台）；选中培养皿后加入培养基或接种样品（无菌培养区）。':'点击配置查看所需器材与分区；配齐后调节参数并运行读数。');
+    $('#flSideNote').textContent=s.id==='chem'?'先在台面选中容器，再点击试剂瓶加入；取用前穿戴全套防护，有毒气体操作去通风柜。':(s.id==='bio'?'选中载玻片后点击样品或染液（生物准备室）；选中培养皿后加入培养基或接种样品（无菌操作区）。':'点击配置查看所需器材与分区；配齐后调节参数并运行读数。');
     renderSafety();
   }
   function renderShelf(){
@@ -689,14 +689,14 @@
         bits.push('内容物：'+Object.keys(counts).map(function(id){ var rg=arr(subject().reagents,id); return (rg?rg.name:id)+' ×'+counts[id]; }).join('、'));
         var inf=HUB.info(sel);
         bits.push('颜色：'+inf.color+' · pH ≈ '+inf.ph.toFixed(1)+' · 温度约 '+inf.temp.toFixed(0)+' ℃'+(inf.wasteSummary.length?' · 废液：'+inf.wasteSummary.join(' / '):''));
-      } else bits.push('容器为空；在中央台或通风橱取用试剂，废液按类别倒入废液桶。');
+      } else bits.push('容器为空；在岛式中央实验台或通风柜取用试剂，废液按类别倒入废液桶。');
     } else if(S.subject==='bio'){
       if(sel.defId==='slide'){
         var s1=arr(subject().reagents,sel.sample), l1=arr(subject().reagents,sel.stain);
         bits.push('样品：'+(s1?s1.name:'未放置')+' · 液体：'+(l1?l1.name:'未滴加')+' · 盖玻片：'+(sel.prepared?'已制片':'未制片'));
       } else if(sel.defId==='petri'){
         bits.push('培养基：'+(sel.medium?'已加入':'未加入')+' · 样品：'+(sel.sample?((arr(subject().reagents,sel.sample)||{}).name||sel.sample):'未接种')+' · 培养：'+(sel.cultured?'已培养':'未培养'));
-      } else bits.push('显微镜用于镜检；取样、滴加与制片在准备与制片台，接种培养在无菌培养区。');
+      } else bits.push('显微镜用于镜检；取样、滴加与制片在生物准备室，接种培养在无菌操作区。');
     } else if(S.subject==='phy'){
       var rec=currentRecipe();
       if(rec && rec.need.indexOf(sel.defId)>=0) bits.push('属于当前配置「'+rec.name+'」的必需器材。');

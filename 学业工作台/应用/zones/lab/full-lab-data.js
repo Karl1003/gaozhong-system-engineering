@@ -6,15 +6,15 @@ window.FullLabData={
   subjects:{
     chem:{
       id:'chem',short:'化学',tab:'化学实验区',code:'CHEM-01',kicker:'化学 · 合成与分析',
-      title:'化学全真实验台',
-      sub:'自由取用器材与试剂；按真实顺序在中央台或通风橱操作，系统给出反应方程式、现象、pH / 温度估算、危废分类与安全拦截。',
+      title:'化学全真实验室',
+      sub:'自由取用器材与试剂；按真实顺序在岛式中央实验台或通风柜操作，系统给出反应方程式、现象、pH / 温度估算、危废分类与安全拦截。',
       accent:'chem',
       zones:[
-        {id:'bench',name:'中央实验台',hub:'中央台',scene:'bench',note:'常规配制、混合、加热与观察；有毒或挥发性操作转通风橱。',utilities:['实验台','纯水','废液桶'],safety:['洗眼器','灭火毯']},
-        {id:'hood',name:'通风橱',hub:'通风橱',scene:'hood',note:'挥发性、刺激性或有毒气体操作必须在此进行；视窗保持半开。',utilities:['排风','水龙头','气体'],safety:['视窗','洗眼器']},
-        {id:'instrument',name:'天平与仪器台',hub:'仪器台',scene:'balance',note:'精确称量、pH 测量与仪器分析；避免震动与腐蚀性蒸气。',utilities:['电子天平','pH 计','稳压电源'],safety:['防尘罩','校准记录']},
-        {id:'store',name:'试剂与废液区',hub:'试剂柜',scene:'store',note:'试剂分类存放，酸碱、重金属、有机、氧化性与含毒废液分桶收集。',utilities:['试剂柜','废液桶','通风'],safety:['二次容器','危废标签']},
-        {id:'safety',name:'安全应急区',hub:'应急站',scene:'safety',note:'洗眼器、应急喷淋、灭火器、急救箱与吸附材料。',utilities:['洗眼器','喷淋','急救箱'],safety:['冲淋不少于 15 min','灭火毯']}
+        {id:'bench',name:'岛式中央实验台',hub:'岛式实验台',scene:'bench',note:'常规配制、混合、加热与观察；有毒或挥发性操作转通风柜。',utilities:['实验台','纯水','废液桶'],safety:['洗眼器','灭火毯']},
+        {id:'hood',name:'通风柜',hub:'通风柜',scene:'hood',note:'挥发性、刺激性或有毒气体操作必须在此进行；视窗保持半开。',utilities:['排风','水龙头','气体'],safety:['视窗','洗眼器']},
+        {id:'instrument',name:'定量分析室',hub:'定量分析室',scene:'balance',note:'精确称量、pH 测量与仪器分析；避免震动与腐蚀性蒸气。',utilities:['电子天平','pH 计','稳压电源'],safety:['防尘罩','校准记录']},
+        {id:'store',name:'试剂库',hub:'试剂柜',scene:'store',note:'试剂分类存放，酸碱、重金属、有机、氧化性与含毒废液分桶收集。',utilities:['试剂柜','废液桶','通风'],safety:['二次容器','危废标签']},
+        {id:'safety',name:'应急冲淋站',hub:'应急冲淋',scene:'safety',note:'洗眼器、应急喷淋、灭火器、急救箱与吸附材料。',utilities:['洗眼器','喷淋','急救箱'],safety:['冲淋不少于 15 min','灭火毯']}
       ],
       ppe:[{id:'goggles',name:'护目镜'},{id:'coat',name:'实验服'},{id:'gloves',name:'手套'}],
       equipment:[
@@ -28,7 +28,7 @@ window.FullLabData={
         {id:'graduatedCylinder',name:'量筒',spec:'100 mL',icon:'graduatedCylinder',kind:'vessel',note:'量取液体体积；不能加热，读数看凹液面最低处。'},
         {id:'burette',name:'酸式滴定管',spec:'50 mL 聚四氟乙烯活塞',icon:'burette',kind:'tool',note:'滴定前排气泡，读数精确到 0.01 mL。'},
         {id:'lamp',name:'酒精灯',spec:'150 mL',icon:'lamp',kind:'heat',note:'外焰加热；禁止向燃着的灯内加酒精。'},
-        {id:'hotPlate',name:'磁力加热搅拌器',spec:'0–300 ℃',icon:'hotPlate',kind:'heat',note:'加热与搅拌一体；易燃体系须在通风橱内使用。'},
+        {id:'hotPlate',name:'磁力加热搅拌器',spec:'0–300 ℃',icon:'hotPlate',kind:'heat',note:'加热与搅拌一体；易燃体系须在通风柜内使用。'},
         {id:'balance',name:'电子天平',spec:'0.01 g',icon:'balance',kind:'meter',note:'称量前调平，药品不得直接放托盘。'},
         {id:'phmeter',name:'pH 计',spec:'0.01 pH',icon:'phmeter',kind:'meter',note:'测量前用标准缓冲液校准。'},
         {id:'thermometer',name:'温度计',spec:'0–100 ℃',icon:'thermometer',kind:'meter',note:'测量反应温度；注意液泡完全浸入且不触壁。'},
@@ -90,7 +90,7 @@ window.FullLabData={
         {id:'cuo-h2so4',need:['cuo','h2so4'],name:'氧化铜溶于稀硫酸',eq:'CuO + H₂SO₄ → CuSO₄ + H₂O',obs:'黑色固体逐渐溶解，溶液变为蓝色。',color:'blue',temp:2},
         {id:'feso4-naoh',need:['feso4','naoh'],name:'氢氧化亚铁氧化',eq:'FeSO₄ + 2NaOH → Fe(OH)₂↓ + Na₂SO₄',obs:'生成白色沉淀，迅速变为灰绿色，最终变为红褐色。',color:'green',precip:'green',temp:1},
         {id:'fescn',need:['fecl3','kscn'],name:'硫氰化铁配合物',eq:'Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃',obs:'溶液变为血红色，常用于检验 Fe³⁺。',color:'red'},
-        {id:'naclo-hcl',need:['naclo','hcl'],name:'次氯酸盐与酸',eq:'NaClO + 2HCl → NaCl + H₂O + Cl₂↑',obs:'产生黄绿色有刺激性气味的气体；必须在通风橱内操作。',color:'clear',gas:true,hood:true,toxic:true,temp:1},
+        {id:'naclo-hcl',need:['naclo','hcl'],name:'次氯酸盐与酸',eq:'NaClO + 2HCl → NaCl + H₂O + Cl₂↑',obs:'产生黄绿色有刺激性气味的气体；必须在通风柜内操作。',color:'clear',gas:true,hood:true,toxic:true,temp:1},
         {id:'h2so4-bacl2',need:['h2so4','bacl2'],name:'硫酸钡沉淀（硫酸体系）',eq:'H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl',obs:'立即生成白色沉淀，不溶于稀盐酸。',color:'white',precip:'white'},
         {id:'kmno4-h2o2',need:['kmno4','h2o2','h2so4'],name:'高锰酸钾氧化过氧化氢',eq:'2MnO₄⁻ + 5H₂O₂ + 6H⁺ → 2Mn²⁺ + 5O₂↑ + 8H₂O',obs:'紫红色逐渐褪去，产生大量气泡。',color:'clear',gas:true,temp:2},
         {id:'acoh-naoh',need:['ch3cooh','naoh'],name:'醋酸中和',eq:'CH₃COOH + NaOH → CH₃COONa + H₂O',obs:'放热，无明显浑浊；酚酞红色褪去。',color:'clear',temp:3},
@@ -101,12 +101,12 @@ window.FullLabData={
       ],
       actions:['heat','stir','measure','weigh','transfer','dilute','titrate','titrateFast','waste','rinse','record'],
       tasks:[
-        {id:'neutral-indicator',title:'酸碱中和与指示剂',goal:'配制含酚酞的碱液，滴加盐酸至褪色，再到仪器台用 pH 计测量。',hint:'先穿戴护目镜、实验服和手套；在中央台放烧杯，依次加入酚酞、NaOH 溶液、稀盐酸；再切到天平与仪器台放 pH 计并测量。',steps:[
+        {id:'neutral-indicator',title:'酸碱中和与指示剂',goal:'配制含酚酞的碱液，滴加盐酸至褪色，再到定量分析室用 pH 计测量。',hint:'先穿戴护目镜、实验服和手套；在岛式中央实验台放烧杯，依次加入酚酞、NaOH 溶液、稀盐酸；再切到定量分析室放 pH 计并测量。',steps:[
           {text:'穿戴护目镜、实验服和手套',check:{type:'ppe',ids:['goggles','coat','gloves']}},
           {text:'放置烧杯',check:{type:'has',id:'beaker'}},
           {text:'加入酚酞与 NaOH 溶液',check:{type:'contents',def:'beaker',ids:['phenol','naoh']}},
           {text:'加入稀盐酸至红色褪去',check:{type:'reaction',id:'neutral'}},
-          {text:'切换到天平与仪器台',check:{type:'zone',id:'instrument'}},
+          {text:'切换到定量分析室',check:{type:'zone',id:'instrument'}},
           {text:'用 pH 计测量 pH',check:{type:'measured'}}
         ]},
         {id:'precip-waste',title:'蓝色沉淀与重金属废液',goal:'制备 Cu(OH)₂ 沉淀，并把含铜废液按重金属废液收集。',hint:'穿戴防护后放烧杯和废液桶，加入 CuSO₄ 与 NaOH；反应后选中烧杯，点击“倒入废液桶”。',steps:[
@@ -116,14 +116,14 @@ window.FullLabData={
           {text:'观察蓝色沉淀',check:{type:'reaction',id:'cuoh2'}},
           {text:'倒入废液桶（含重金属废液）',check:{type:'waste',category:'heavy'}}
         ]},
-        {id:'co2-hood',title:'通风橱内制取 CO₂',goal:'在通风橱中完成 Na₂CO₃ 与稀盐酸反应，观察气泡。',hint:'先切换到通风橱区，再放烧杯，加入 Na₂CO₃ 溶液和稀盐酸。',steps:[
+        {id:'co2-hood',title:'通风柜内制取 CO₂',goal:'在通风柜中完成 Na₂CO₃ 与稀盐酸反应，观察气泡。',hint:'先切换到通风柜区，再放烧杯，加入 Na₂CO₃ 溶液和稀盐酸。',steps:[
           {text:'穿戴护目镜、实验服和手套',check:{type:'ppe',ids:['goggles','coat','gloves']}},
-          {text:'切换到通风橱区',check:{type:'zone',id:'hood'}},
+          {text:'切换到通风柜区',check:{type:'zone',id:'hood'}},
           {text:'放置烧杯',check:{type:'has',id:'beaker'}},
           {text:'加入 Na₂CO₃ 与稀盐酸',check:{type:'contents',def:'beaker',ids:['na2co3','hcl']}},
           {text:'观察产生二氧化碳',check:{type:'reaction',id:'co2'}}
         ]},
-        {id:'nacl-solution',title:'配制一定物质的量浓度的溶液',goal:'配制 100 mL 0.100 mol·L⁻¹ NaCl 溶液，完成计算、称量、溶解、转移、洗涤、定容与摇匀。',hint:'先算 m = cVM = 0.100×0.100×58.5 = 0.585 g；到仪器台用天平称量，回中央台溶解，再转移入容量瓶、洗涤 2–3 次、定容到刻度并摇匀。',steps:[
+        {id:'nacl-solution',title:'配制一定物质的量浓度的溶液',goal:'配制 100 mL 0.100 mol·L⁻¹ NaCl 溶液，完成计算、称量、溶解、转移、洗涤、定容与摇匀。',hint:'先算 m = cVM = 0.100×0.100×58.5 = 0.585 g；到定量分析室用天平称量，回岛式中央实验台溶解，再转移入容量瓶、洗涤 2–3 次、定容到刻度并摇匀。',steps:[
           {text:'穿戴护目镜、实验服和手套',check:{type:'ppe',ids:['goggles','coat','gloves']}},
           {text:'放置烧杯、容量瓶、玻璃棒与电子天平',check:{type:'has',id:'volumetricFlask'}},
           {text:'称量 0.585 g NaCl 固体',check:{type:'weighed'}},
@@ -155,29 +155,29 @@ window.FullLabData={
           {text:'观察白色凝乳状沉淀（见光变暗）',check:{type:'reaction',id:'agcl'}},
           {text:'废液按含重金属收集',check:{type:'waste',category:'heavy'}}
         ]},
-        {id:'na-water',title:'钠与水的反应',goal:'把少量金属钠投入水中，观察浮、熔、游、响等现象，并把生成的碱性溶液按碱性废液收集。',hint:'中央台放烧杯并加入蒸馏水；用镊子取一小块钠投入水中，观察浮、熔、游、响；再到仪器台放 pH 计测量（pH≈13），最后倒入废液桶按碱性废液收集。',steps:[
+        {id:'na-water',title:'钠与水的反应',goal:'把少量金属钠投入水中，观察浮、熔、游、响等现象，并把生成的碱性溶液按碱性废液收集。',hint:'岛式中央实验台放烧杯并加入蒸馏水；用镊子取一小块钠投入水中，观察浮、熔、游、响；再到定量分析室放 pH 计测量（pH≈13），最后倒入废液桶按碱性废液收集。',steps:[
           {text:'穿戴护目镜、实验服和手套',check:{type:'ppe',ids:['goggles','coat','gloves']}},
           {text:'放置烧杯与废液桶',check:{type:'has',id:'wasteBottle'}},
           {text:'烧杯中加入蒸馏水',check:{type:'contents',def:'beaker',ids:['h2o']}},
           {text:'投入一小块金属钠，观察浮、熔、游、响',check:{type:'reaction',id:'na-h2o'}},
-          {text:'切换到天平与仪器台并放置 pH 计',check:{type:'has',id:'phmeter'}},
+          {text:'切换到定量分析室并放置 pH 计',check:{type:'has',id:'phmeter'}},
           {text:'用 pH 计测量，确认溶液显碱性',check:{type:'measured'}},
           {text:'生成的碱性溶液按碱性废液收集',check:{type:'waste',category:'base'}}
         ]}
       ],
-      safety:['进入实验室先穿戴护目镜、实验服与手套；长发束起。','挥发性、刺激性或有毒气体操作必须在通风橱内进行，视窗保持半开。','含钡、银、铜、铁等重金属废液与含毒废液分类回收，不倒入下水道。','酒精灯用灯帽盖灭，禁止嘴吹；含乙醇体系严禁明火直接加热。','加热时液体不超过容器 1/3，试管口不得对人。']
+      safety:['进入实验室先穿戴护目镜、实验服与手套；长发束起。','挥发性、刺激性或有毒气体操作必须在通风柜内进行，视窗保持半开。','含钡、银、铜、铁等重金属废液与含毒废液分类回收，不倒入下水道。','酒精灯用灯帽盖灭，禁止嘴吹；含乙醇体系严禁明火直接加热。','加热时液体不超过容器 1/3，试管口不得对人。']
     },
     bio:{
       id:'bio',short:'生物',tab:'生物实验区',code:'BIO-02',kicker:'生物 · 显微与培养',
-      title:'生物全真实验台',
-      sub:'在准备台制片、显微镜站观察、无菌培养区接种，按规范完成取样、染色、镜检、培养与灭菌。',
+      title:'生物全真实验室',
+      sub:'在生物准备室制片、显微镜室观察、无菌操作区接种，按规范完成取样、染色、镜检、培养与灭菌。',
       accent:'bio',
       zones:[
-        {id:'prep',name:'准备与制片台',hub:'制片台',scene:'prep',note:'取样、染色、盖盖玻片与临时装片制作。',utilities:['制片台','滴管架','废液杯'],safety:['护目镜','手套']},
-        {id:'micro',name:'显微镜站',hub:'显微镜',scene:'micro',note:'低倍镜找到物像后换高倍镜；换高倍只用细准焦螺旋。',utilities:['显微镜','光源','目镜'],safety:['防滑','镜头清洁']},
-        {id:'culture',name:'无菌培养区',hub:'生物安全柜',scene:'culture',note:'接种、倒平板与培养；细菌与口腔样品必须在生物安全柜内操作。',utilities:['超净台','生物安全柜','培养箱'],safety:['紫外消毒','禁止明火']},
-        {id:'wash',name:'洗消与灭菌区',hub:'高压灭菌锅',scene:'wash',note:'培养物与污染器材先高压灭菌，再按生物废弃物处置。',utilities:['高压灭菌锅','水浴锅','离心机'],safety:['防烫','灭菌记录']},
-        {id:'safety',name:'安全应急区',hub:'应急站',scene:'safety',note:'洗眼器、应急喷淋、急救箱与溢出处理包。',utilities:['洗眼器','喷淋','急救箱'],safety:['冲淋不少于 15 min','生物溢出处理']}
+        {id:'prep',name:'生物准备室',hub:'制片台',scene:'prep',note:'取样、染色、盖盖玻片与临时装片制作。',utilities:['制片台','滴管架','废液杯'],safety:['护目镜','手套']},
+        {id:'micro',name:'显微镜室',hub:'显微镜',scene:'micro',note:'低倍镜找到物像后换高倍镜；换高倍只用细准焦螺旋。',utilities:['显微镜','光源','目镜'],safety:['防滑','镜头清洁']},
+        {id:'culture',name:'无菌操作区',hub:'生物安全柜',scene:'culture',note:'接种、倒平板与培养；细菌与口腔样品必须在生物安全柜内操作。',utilities:['超净台','生物安全柜','培养箱'],safety:['紫外消毒','禁止明火']},
+        {id:'wash',name:'洗消间',hub:'高压灭菌锅',scene:'wash',note:'培养物与污染器材先高压灭菌，再按生物废弃物处置。',utilities:['高压灭菌锅','水浴锅','离心机'],safety:['防烫','灭菌记录']},
+        {id:'safety',name:'应急冲淋站',hub:'应急冲淋',scene:'safety',note:'洗眼器、应急喷淋、急救箱与溢出处理包。',utilities:['洗眼器','喷淋','急救箱'],safety:['冲淋不少于 15 min','生物溢出处理']}
       ],
       ppe:[{id:'goggles',name:'护目镜'},{id:'coat',name:'实验服'},{id:'gloves',name:'手套'}],
       equipment:[
@@ -245,41 +245,41 @@ window.FullLabData={
       ],
       actions:['prep','observe','culture','waste','rinse','record'],
       tasks:[
-        {id:'onion-iodine',title:'洋葱表皮装片与碘液染色',goal:'制作洋葱内表皮临时装片，碘液染色后在显微镜站观察细胞核。',hint:'准备区放载玻片、盖玻片、滴管；加洋葱和碘液，点击制片；切到显微镜站放显微镜并镜检。',steps:[
+        {id:'onion-iodine',title:'洋葱表皮装片与碘液染色',goal:'制作洋葱内表皮临时装片，碘液染色后在显微镜室观察细胞核。',hint:'生物准备室放载玻片、盖玻片、滴管；加洋葱和碘液，点击制片；切到显微镜室放显微镜并镜检。',steps:[
           {text:'穿戴实验服与手套',check:{type:'ppe',ids:['coat','gloves']}},
-          {text:'在准备与制片台放置载玻片与盖玻片',check:{type:'has',id:'coverslip'}},
+          {text:'在生物准备室放置载玻片与盖玻片',check:{type:'has',id:'coverslip'}},
           {text:'在载玻片放置洋葱并滴加碘液',check:{type:'slide',sample:'onion',liquid:'iodine'}},
           {text:'完成制片',check:{type:'prepared',sample:'onion',liquid:'iodine'}},
-          {text:'切换到显微镜站并镜检',check:{type:'observed',sample:'onion',liquid:'iodine'}}
+          {text:'切换到显微镜室并镜检',check:{type:'observed',sample:'onion',liquid:'iodine'}}
         ]},
-        {id:'plasmolysis',title:'洋葱质壁分离观察',goal:'用 0.3 g·mL⁻¹ 蔗糖溶液处理洋葱外表皮，观察质壁分离。',hint:'准备区放载玻片、盖玻片、滴管；加洋葱和蔗糖溶液，制片后到显微镜站镜检。',steps:[
+        {id:'plasmolysis',title:'洋葱质壁分离观察',goal:'用 0.3 g·mL⁻¹ 蔗糖溶液处理洋葱外表皮，观察质壁分离。',hint:'生物准备室放载玻片、盖玻片、滴管；加洋葱和蔗糖溶液，制片后到显微镜室镜检。',steps:[
           {text:'穿戴实验服与手套',check:{type:'ppe',ids:['coat','gloves']}},
           {text:'放置载玻片与盖玻片',check:{type:'has',id:'coverslip'}},
           {text:'载玻片放置洋葱并滴加蔗糖溶液',check:{type:'slide',sample:'onion',liquid:'sucrose'}},
           {text:'完成制片并观察质壁分离',check:{type:'observed',sample:'onion',liquid:'sucrose'}}
         ]},
-        {id:'yeast-culture',title:'酵母菌接种培养与灭菌',goal:'在无菌培养区完成酵母菌接种培养，并用高压灭菌锅处理培养物。',hint:'切到无菌培养区，放超净台、培养箱、培养皿、接种环；加培养基和酵母菌液后接种培养；再到洗消区放高压灭菌锅与废弃物桶处置。',steps:[
+        {id:'yeast-culture',title:'酵母菌接种培养与灭菌',goal:'在无菌操作区完成酵母菌接种培养，并用高压灭菌锅处理培养物。',hint:'切到无菌操作区，放超净台、培养箱、培养皿、接种环；加培养基和酵母菌液后接种培养；再到洗消间放高压灭菌锅与废弃物桶处置。',steps:[
           {text:'穿戴实验服与手套',check:{type:'ppe',ids:['coat','gloves']}},
-          {text:'切换到无菌培养区并放置超净台或生物安全柜',check:{type:'any',ids:['cleanBench','biosafetyCabinet']}},
+          {text:'切换到无菌操作区并放置超净台或生物安全柜',check:{type:'any',ids:['cleanBench','biosafetyCabinet']}},
           {text:'放置恒温培养箱、培养皿与接种环',check:{type:'has',id:'incubator'}},
           {text:'倒入固体培养基并接种酵母菌液',check:{type:'petriSample',sample:'yeast'}},
           {text:'完成接种培养',check:{type:'cultured',sample:'yeast'}},
-          {text:'在洗消区用高压灭菌锅处置培养物',check:{type:'waste',category:'bio'}}
+          {text:'在洗消间用高压灭菌锅处置培养物',check:{type:'waste',category:'bio'}}
         ]}
       ],
       safety:['进入实验室穿实验服、戴手套；接触染液时加戴护目镜。','接种与培养必须在无菌区进行：细菌与口腔样品用生物安全柜，普通教学样品可用超净台。','培养物与污染耗材先高压灭菌，再放入生物废弃物桶；载玻片按锐器/玻璃废物处置。','显微镜先用低倍镜找到物像，换高倍镜只用细准焦螺旋。','不使用真实病原体；实验后洗手并清洁台面。']
     },
     phy:{
       id:'phy',short:'物理',tab:'物理实验区',code:'PHY-03',kicker:'物理 · 测量与探究',
-      title:'物理全真实验台',
+      title:'物理全真实验室',
       sub:'按力学、电学、光学、热学与近代物理分区搭接器材；配置缺件检查、参数调节、公式读数与误差提示。',
       accent:'phy',
       zones:[
-        {id:'mech',name:'力学台',hub:'导轨与支架',scene:'mech',note:'导轨调平、打点计时或光电门计时；运动前检查端点缓冲。',utilities:['导轨','电源','刻度尺'],safety:['防碰撞','调平']},
-        {id:'elec',name:'电学台',hub:'直流稳压电源',scene:'elec',note:'连线前断开开关与电源；电表选择合适量程并注意极性。',utilities:['稳压电源','信号源','电表'],safety:['断电接线','防短路']},
-        {id:'optics',name:'光学台',hub:'光学平台',scene:'optics',note:'光学元件共轴等高；激光只用小功率，严禁直视光束。',utilities:['光学平台','激光器','光具座'],safety:['护目镜','防激光直射']},
-        {id:'thermal',name:'热学台',hub:'量热器',scene:'thermal',note:'量热器隔热、搅拌器上下均匀；读取温度时视线与液柱面相平。',utilities:['量热器','电加热器','温度计'],safety:['防烫','防触电']},
-        {id:'modern',name:'近代物理台',hub:'光电效应仪',scene:'modern',note:'遮光、校准零点后测量截止电压；记录光源波长与光阑。',utilities:['光电效应仪','光源','微电流计'],safety:['遮光','防触电']}
+        {id:'mech',name:'力学实验区',hub:'导轨与支架',scene:'mech',note:'导轨调平、打点计时或光电门计时；运动前检查端点缓冲。',utilities:['导轨','电源','刻度尺'],safety:['防碰撞','调平']},
+        {id:'elec',name:'电磁学实验区',hub:'直流稳压电源',scene:'elec',note:'连线前断开开关与电源；电表选择合适量程并注意极性。',utilities:['稳压电源','信号源','电表'],safety:['断电接线','防短路']},
+        {id:'optics',name:'光学平台',hub:'光学平台',scene:'optics',note:'光学元件共轴等高；激光只用小功率，严禁直视光束。',utilities:['光学平台','激光器','光具座'],safety:['护目镜','防激光直射']},
+        {id:'thermal',name:'热学实验区',hub:'量热器',scene:'thermal',note:'量热器隔热、搅拌器上下均匀；读取温度时视线与液柱面相平。',utilities:['量热器','电加热器','温度计'],safety:['防烫','防触电']},
+        {id:'modern',name:'近代物理实验区',hub:'光电效应仪',scene:'modern',note:'遮光、校准零点后测量截止电压；记录光源波长与光阑。',utilities:['光电效应仪','光源','微电流计'],safety:['遮光','防触电']}
       ],
       ppe:[{id:'goggles',name:'护目镜'},{id:'coat',name:'实验服'}],
       equipment:[
@@ -335,23 +335,23 @@ window.FullLabData={
       ],
       actions:['run','record','rinse'],
       tasks:[
-        {id:'ohm',title:'伏安法测电阻',goal:'在电学台完成伏安法测电阻，得到 10.0 Ω 与对应电流。',hint:'切到电学台，选择“伏安法测电阻”，配齐电源、定值电阻、电流表、电压表、开关、导线，点击运行并读数。',steps:[
+        {id:'ohm',title:'伏安法测电阻',goal:'在电磁学实验区完成伏安法测电阻，得到 10.0 Ω 与对应电流。',hint:'切到电磁学实验区，选择“伏安法测电阻”，配齐电源、定值电阻、电流表、电压表、开关、导线，点击运行并读数。',steps:[
           {text:'佩戴护目镜',check:{type:'ppe',ids:['goggles']}},
-          {text:'切换到电学台',check:{type:'zone',id:'elec'}},
+          {text:'切换到电磁学实验区',check:{type:'zone',id:'elec'}},
           {text:'选择伏安法配置',check:{type:'recipe',id:'ohm'}},
           {text:'配齐配置所需器材',check:{type:'recipeReady',id:'ohm'}},
           {text:'运行并读数',check:{type:'recipeDone',id:'ohm'}}
         ]},
-        {id:'interference',title:'迈克尔逊干涉测波长',goal:'在光学台搭好干涉仪，测量激光波长并记录读数。',hint:'切到光学台，戴护目镜；选择“迈克尔逊干涉测波长”，放激光器、干涉仪、光学平台，运行读数。',steps:[
+        {id:'interference',title:'迈克尔逊干涉测波长',goal:'在光学平台搭好干涉仪，测量激光波长并记录读数。',hint:'切到光学平台，戴护目镜；选择“迈克尔逊干涉测波长”，放激光器、干涉仪、光学平台，运行读数。',steps:[
           {text:'佩戴护目镜',check:{type:'ppe',ids:['goggles']}},
-          {text:'切换到光学台',check:{type:'zone',id:'optics'}},
+          {text:'切换到光学平台',check:{type:'zone',id:'optics'}},
           {text:'放置激光器、干涉仪与光学平台',check:{type:'has',id:'interferometer'}},
           {text:'选择配置并配齐器材',check:{type:'recipeReady',id:'interference'}},
           {text:'运行并读数',check:{type:'recipeDone',id:'interference'}}
         ]},
-        {id:'calorimetry',title:'电热法测比热容',goal:'在热学台用电热法测量水的比热容，并比较 4.2×10³ J·kg⁻¹·K⁻¹。',hint:'切到热学台，放量热器、电加热器、温度计与电源，选择配置并运行。',steps:[
+        {id:'calorimetry',title:'电热法测比热容',goal:'在热学实验区用电热法测量水的比热容，并比较 4.2×10³ J·kg⁻¹·K⁻¹。',hint:'切到热学实验区，放量热器、电加热器、温度计与电源，选择配置并运行。',steps:[
           {text:'佩戴护目镜与实验服',check:{type:'ppe',ids:['goggles','coat']}},
-          {text:'切换到热学台',check:{type:'zone',id:'thermal'}},
+          {text:'切换到热学实验区',check:{type:'zone',id:'thermal'}},
           {text:'放置量热器、电加热器、温度计与电源',check:{type:'has',id:'calorimeter'}},
           {text:'选择配置并运行读数',check:{type:'recipeDone',id:'calorimetry'}}
         ]}

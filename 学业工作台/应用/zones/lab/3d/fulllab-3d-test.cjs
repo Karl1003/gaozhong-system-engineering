@@ -80,9 +80,9 @@ test('真实实验室外壳与细节：房间名牌/出口灯/废液桶/门玻�
 });
 
 /* ---------- 5b. 真实场景选型（第四轮）：命名、便签场景说明、差异化家具 ---------- */
-test('真实场景命名：19 站均有场景名/家具类型/场所说明，同科内不重名且不再统一叫「××台」', () => {
+test('真实场景命名：19 站均有场景名/家具类型/场所说明，同科内不重名且 2.5D 共用面板已对齐', () => {
   let n = 0; const kinds = new Set();
-  WD.SUBJECTS.forEach(s => { const names = worlds[s].stations.map(st => st.name); assert(new Set(names).size === names.length, s + ' 重名 ' + names.join('/')); worlds[s].stations.forEach((st, i) => { const fdName = FD.subjects[s].stations[i].name, sc = WD.SCENE[s + ':' + st.kind]; assert(sc && st.name === sc.name && st.name !== fdName, s + '.' + st.id + ' 场景名未覆盖'); assert(st.tag && st.furn && st.venue, s + '.' + st.id + ' 缺场景字段'); const note = N.get(s, st.kind); assert(note && note.venue && note.venue.length >= 12 && note.title && note.title.length >= 3, s + '.' + st.id + ' 便签缺 venue/title'); const m = st.furn.match(/台|柜|室|区|站|桌|平台|架|间|柱|箱|锅/); assert(m, st.id + ' 家具类型不明'); kinds.add(st.name.replace(/（.*$/, '')); n++; }); });
+  WD.SUBJECTS.forEach(s => { const names = worlds[s].stations.map(st => st.name); assert(new Set(names).size === names.length, s + ' 重名 ' + names.join('/')); worlds[s].stations.forEach((st, i) => { const fdName = FD.subjects[s].stations[i].name, sc = WD.SCENE[s + ':' + st.kind]; assert(sc && st.name === sc.name && st.name === fdName, s + '.' + st.id + ' 场景名未对齐 2.5D'); assert(st.tag && st.furn && st.venue, s + '.' + st.id + ' 缺场景字段'); const note = N.get(s, st.kind); assert(note && note.venue && note.venue.length >= 12 && note.title && note.title.length >= 3, s + '.' + st.id + ' 便签缺 venue/title'); const m = st.furn.match(/台|柜|室|区|站|桌|平台|架|间|柱|箱|锅/); assert(m, st.id + ' 家具类型不明'); kinds.add(st.name.replace(/（.*$/, '')); n++; }); });
   assert(Object.keys(WD.SCENE).length === 19, 'SCENE 应 19 条'); assert(kinds.size >= 12, '场景种类过少 ' + kinds.size);
   return n + ' 站场景名 / ' + kinds.size + ' 种场所 · 例：' + worlds.phy.stations.map(st => st.name).join('、');
 });

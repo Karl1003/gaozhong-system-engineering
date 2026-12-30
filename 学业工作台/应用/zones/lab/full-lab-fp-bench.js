@@ -7,7 +7,7 @@
   var C = window.Lab3DCore, M = window.Lab3DMechanics, SL = window.Lab3DSliceLink;
   if (!C || !M) return;
   var MAP = {
-    mech: { kicker: '力学实验台 · 3D 近景', title: '力学实验台（9 套器材）', devices: ['incline', 'tape', 'spring', 'pendulum', 'freefall', 'friction', 'projectile', 'centripetal', 'energy'] }
+    mech: { kicker: '力学实验区 · 3D 近景', title: '力学实验区（9 套器材）', devices: ['incline', 'tape', 'spring', 'pendulum', 'freefall', 'friction', 'projectile', 'centripetal', 'energy'] }
   };
   var DEFAULT_CAM = { yaw: -28, pitch: 24, dist: 5.6 };
   var S = { open: false, kind: null, device: 'incline', params: {}, cam: { yaw: DEFAULT_CAM.yaw, pitch: DEFAULT_CAM.pitch, dist: DEFAULT_CAM.dist }, drag: null, lastDrawn: 0 };

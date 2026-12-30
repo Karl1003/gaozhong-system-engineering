@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-30T14:56:34.842Z",
-  "page": "http://127.0.0.1:61272/学业工作台/应用/zones/lab/全真实验室.html",
+  "time": "2026-12-30T15:03:37.161Z",
+  "page": "http://127.0.0.1:62422/学业工作台/应用/zones/lab/全真实验室.html",
   "checks": {
     "全真 3D 漫游打开（化学）· 安全引导入口在场": {
       "pass": true,
@@ -72,7 +72,7 @@
     },
     "E01 19 站器材可操作：每站面板至少 1 个可交互控件（按钮/下拉/滑杆/画布），0 站空壳": {
       "pass": true,
-      "detail": "{\"count\":19,\"noControls\":[],\"byStation\":[\"chem.ppe:3\",\"chem.bench:4\",\"chem.hood:4\",\"chem.instrument:6\",\"chem.store:6\",\"chem.safety:3\",\"bio.ppe:3\",\"bio.prep:6\",\"bio.micro:6\",\"bio.culture:6\",\"bio.wash:1\",\"bio.safety:3\",\"phy.ppe:2\",\"phy.mech:4\",\"phy.elec:4\",\"phy.optics:8\",\"phy.thermal:6\",\"phy.modern:5\",\"phy.safety:3\"]}"
+      "detail": "{\"count\":19,\"noControls\":[],\"byStation\":[\"chem.ppe:3\",\"chem.bench:8\",\"chem.hood:6\",\"chem.instrument:6\",\"chem.store:6\",\"chem.safety:3\",\"bio.ppe:3\",\"bio.prep:9\",\"bio.micro:6\",\"bio.culture:6\",\"bio.wash:1\",\"bio.safety:3\",\"phy.ppe:2\",\"phy.mech:4\",\"phy.elec:4\",\"phy.optics:8\",\"phy.thermal:6\",\"phy.modern:5\",\"phy.safety:3\"]}"
     },
     "新增器材站点实拍：化学中央实验台 / 通风柜 / 生物准备室 3 张": {
       "pass": true,
@@ -494,10 +494,10 @@
         "kind": "bench",
         "name": "岛式中央实验台",
         "title": "岛式中央实验台",
-        "bodyLen": 1403,
+        "bodyLen": 1420,
         "panelOpen": true,
-        "controls": 4,
-        "liveControls": 4
+        "controls": 8,
+        "liveControls": 8
       },
       {
         "subject": "chem",
@@ -505,10 +505,10 @@
         "kind": "hood",
         "name": "通风柜",
         "title": "通风柜",
-        "bodyLen": 1407,
+        "bodyLen": 1419,
         "panelOpen": true,
-        "controls": 4,
-        "liveControls": 4
+        "controls": 6,
+        "liveControls": 6
       },
       {
         "subject": "chem",
@@ -560,10 +560,10 @@
         "kind": "prep",
         "name": "生物准备室",
         "title": "生物准备室",
-        "bodyLen": 156,
+        "bodyLen": 174,
         "panelOpen": true,
-        "controls": 6,
-        "liveControls": 6
+        "controls": 9,
+        "liveControls": 9
       },
       {
         "subject": "bio",
@@ -748,14 +748,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 98.7,
-        "frameMs": 10.13,
-        "renderMs": 4,
+        "fps": 95.6,
+        "frameMs": 10.46,
+        "renderMs": 4.4,
         "faces": 754,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 424,
+        "frames": 436,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -818,14 +818,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 149.9,
-        "frameMs": 6.67,
-        "renderMs": 5.3,
+        "fps": 152.2,
+        "frameMs": 6.57,
+        "renderMs": 4,
         "faces": 599,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 460,
+        "frames": 473,
         "stations": 6,
         "labelStats": {
           "total": 1,
@@ -888,14 +888,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 226.6,
-        "frameMs": 4.41,
-        "renderMs": 1.9,
+        "fps": 230.1,
+        "frameMs": 4.35,
+        "renderMs": 1.8,
         "faces": 254,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 497,
+        "frames": 508,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -958,14 +958,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 252.5,
-        "frameMs": 3.96,
+        "fps": 235.9,
+        "frameMs": 4.24,
         "renderMs": 2.9,
         "faces": 438,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 531,
+        "frames": 543,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -1012,14 +1012,14 @@
         "perfHud": false,
         "touch": false,
         "ppe": {},
-        "fps": 132.9,
-        "frameMs": 7.52,
-        "renderMs": 3,
+        "fps": 139.9,
+        "frameMs": 7.15,
+        "renderMs": 4.1,
         "faces": 518,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 566,
+        "frames": 575,
         "stations": 6,
         "labelStats": {
           "total": 2,
@@ -1066,14 +1066,14 @@
         "perfHud": false,
         "touch": false,
         "ppe": {},
-        "fps": 209.2,
-        "frameMs": 4.78,
+        "fps": 209.6,
+        "frameMs": 4.77,
         "renderMs": 2.9,
         "faces": 501,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 601,
+        "frames": 612,
         "stations": 6,
         "labelStats": {
           "total": 2,

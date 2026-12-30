@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-29",
-  "schema": "p209-exam-fusion/v4.5",
+  "generatedAt": "2026-12-30",
+  "schema": "p209-exam-fusion/v4.6",
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 11432088,
-  "sha256": "28e283cb7912d25fc455f0576bad9d6d43987b712280dd127a8ee9f197766b88",
-  "baseDate": "2026-12-29",
+  "bytes": 11459114,
+  "sha256": "dd051bef59d971f29a470320881d201a6c2eaf7e5cd8d916814db1b7c659a6a3",
+  "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
-  "daysLeft": 27,
+  "daysLeft": 26,
   "subjects": [
     {
       "subject": "语文",
@@ -184,8 +184,8 @@
       "unbalanced": 0
     },
     "qualityReview": {
-      "schema": "p209-quality-review/v8",
-      "file": "回执/P-209/prototype/v2/quality-review-v45.json",
+      "schema": "p209-quality-review/v9",
+      "file": "回执/P-209/prototype/v2/quality-review-v46.json",
       "summary": {
         "structureChecked": 825,
         "long": 19,
@@ -199,11 +199,12 @@
         "sixthBatch": 20,
         "seventhBatch": 20,
         "eighthBatch": 20,
-        "factChecked": 184,
-        "structuralOnly": 641,
+        "ninthBatch": 20,
+        "factChecked": 204,
+        "structuralOnly": 621,
         "defects": 0,
         "verdictCounts": {
-          "pass": 184
+          "pass": 204
         }
       }
     }

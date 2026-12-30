@@ -1,0 +1,13 @@
+{
+  "title": "数学演示 · 图像模型内嵌地址改指真实存在的 toolbox 页",
+  "target": "学业工作台/应用/zones/lab/数学演示.html",
+  "evidence": "rel() 指向 ../toolbox/index.html（= 应用/zones/toolbox/index.html），该目录不存在 → 巡检 HTTP 404 1 条；现存页为 学业工作台/工具链/巧传成范/site/index.html",
+  "steps": [
+    {
+      "find": "function rel(){ return abs('../toolbox/index.html?embed=1#graph'); }",
+      "replace": "function rel(){ return abs('../../../工具链/巧传成范/site/index.html?embed=1#graph'); }"
+    }
+  ],
+  "risk": "低：只改一个相对路径；目标文件已实测存在",
+  "verify": "node check-math-toolbox.mjs → PASS；巡检数学页 HTTP 错误 1 → 0"
+}

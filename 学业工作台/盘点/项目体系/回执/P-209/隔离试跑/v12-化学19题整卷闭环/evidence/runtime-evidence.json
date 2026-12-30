@@ -1,0 +1,845 @@
+{
+  "schema": "p209-v12-chem-exam-runtime-evidence/v1",
+  "generatedAt": "2026-12-30T14:12:55.730Z",
+  "startedAt": "2026-12-30T14:12:46.193Z",
+  "browser": "Microsoft Edge 157.0.4341.42（headless=new，CDP 驱动真实点击与刷新）",
+  "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v12-%E5%8C%96%E5%AD%A619%E9%A2%98%E6%95%B4%E5%8D%B7%E9%97%AD%E7%8E%AF/index.html",
+  "baseDate": "2026-12-30",
+  "examDate": "2027-01-25",
+  "steps": [
+    {
+      "at": "2026-12-30T14:12:49.270Z",
+      "step": "open-entry",
+      "view": "entry",
+      "daysLeft": "26"
+    },
+    {
+      "at": "2026-12-30T14:12:51.761Z",
+      "step": "start-timer",
+      "selector": "#btn-start",
+      "timerState": "计时中",
+      "timerText": "74:59"
+    },
+    {
+      "at": "2026-12-30T14:12:53.312Z",
+      "step": "click-submit",
+      "selector": "#btn-submit",
+      "viewAfter": "result",
+      "score": "42 / 45",
+      "wrongCount": "1",
+      "subjective": "未自评"
+    },
+    {
+      "at": "2026-12-30T14:12:53.433Z",
+      "step": "self-eval",
+      "summary": "完整 1 · 部分会 2 · 未评 1",
+      "r16": "自评：部分会（能写出 5 / 6 问）"
+    },
+    {
+      "at": "2026-12-30T14:12:53.439Z",
+      "step": "exam-wrapper",
+      "reflection": {
+        "prep": "先看了 v9 方法卡，但没有限时练整卷。",
+        "errors": "第 1 题把“不符合”看成“符合”，属于审题偏差。",
+        "next": "做选非题先圈出“不符合/错误”，做完先回看限定词。"
+      }
+    },
+    {
+      "at": "2026-12-30T14:12:53.788Z",
+      "step": "click-make-review",
+      "selector": "#btn-make-review",
+      "reviewTask": {
+        "dueDate": "2026-12-31",
+        "reasonCode": "R2_RELEARN",
+        "questionIds": [
+          "GK2026-HX-01"
+        ],
+        "status": "pending",
+        "message": "已生成 2026-12-31 回炉任务：1 题（原因码 R2_RELEARN）。"
+      }
+    },
+    {
+      "at": "2026-12-30T14:12:54.453Z",
+      "step": "reload-entry",
+      "view": "entry",
+      "weakest": "最该补：化学与生活（合理饮食与营养物质）",
+      "reviewSummary": "2026-12-31 化学回炉：1 题（化学与生活（合理饮食与营养物质）），原因码 R2_RELEARN。"
+    },
+    {
+      "at": "2026-12-30T14:12:55.372Z",
+      "step": "submit-review",
+      "selector": "#btn-submit-review",
+      "status": "passed",
+      "nextDue": "2027-01-02"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "入口页显示倒计时 26 天",
+      "ok": true,
+      "observed": "26"
+    },
+    {
+      "name": "首次进入诚实显示尚未诊断",
+      "ok": true,
+      "observed": "尚未诊断"
+    },
+    {
+      "name": "入口页显示今天先做 2026 湖北高考化学整卷",
+      "ok": true,
+      "observed": "先做 2026 湖北高考化学真题整卷（19 题）"
+    },
+    {
+      "name": "入口页提供 v9 化学五步方法卡链接",
+      "ok": true,
+      "observed": "../v9-化学19题方法卡/index.html"
+    },
+    {
+      "name": "作答视图渲染 19 道真实题",
+      "ok": true,
+      "observed": 19
+    },
+    {
+      "name": "初始倒计时为 75:00",
+      "ok": true,
+      "observed": "75:00"
+    },
+    {
+      "name": "15 道单选共 60 个选项控件",
+      "ok": true,
+      "observed": 60
+    },
+    {
+      "name": "12 道图依赖题显示提示标签",
+      "ok": true,
+      "observed": 12
+    },
+    {
+      "name": "题干与选项公式已由 MathJax 排版（mjx-container > 0）",
+      "ok": true,
+      "observed": 168
+    },
+    {
+      "name": "第 16 题题干含已排版公式",
+      "ok": true,
+      "observed": 28
+    },
+    {
+      "name": "第 17 题图依赖标签存在",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "计时器进入计时中",
+      "ok": true,
+      "observed": "计时中"
+    },
+    {
+      "name": "计时 1.2 秒后倒计时文本下降",
+      "ok": true,
+      "observed": "74:59"
+    },
+    {
+      "name": "19 题全部作答",
+      "ok": true,
+      "observed": "已作答 19 / 19"
+    },
+    {
+      "name": "提交后进入判分结果视图",
+      "ok": true,
+      "observed": "result"
+    },
+    {
+      "name": "客观题自动判分 42 / 45（第1题故意错）",
+      "ok": true,
+      "observed": "42 / 45"
+    },
+    {
+      "name": "客观错题计数为 1",
+      "ok": true,
+      "observed": "1"
+    },
+    {
+      "name": "主观题初始显示未自评（不自动判分）",
+      "ok": true,
+      "observed": "未自评"
+    },
+    {
+      "name": "诊断指向化学与生活（合理饮食与营养物质）",
+      "ok": true,
+      "observed": "最该补：化学与生活（合理饮食与营养物质） —— 客观错题 1 题中失分最高：失 3 分（GK2026-HX-01）。"
+    },
+    {
+      "name": "错题归档仅列出 GK2026-HX-01",
+      "ok": true,
+      "observed": [
+        "GK2026-HX-01"
+      ]
+    },
+    {
+      "name": "逐题判分列出 19 题",
+      "ok": true,
+      "observed": 19
+    },
+    {
+      "name": "19 题均带本题方法卡",
+      "ok": true,
+      "observed": 19
+    },
+    {
+      "name": "判分页公式与答案解析已排版",
+      "ok": true,
+      "observed": 232
+    },
+    {
+      "name": "第 1 题方法卡含正解工具分类研究法",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "4 道解答题逐问自评条数为 6/7/6/4",
+      "ok": true,
+      "observed": {
+        "GK2026-HX-16": 6,
+        "GK2026-HX-17": 7,
+        "GK2026-HX-18": 6,
+        "GK2026-HX-19": 4
+      }
+    },
+    {
+      "name": "自评汇总为 完整1·部分会2·未评1",
+      "ok": true,
+      "observed": "完整 1 · 部分会 2 · 未评 1"
+    },
+    {
+      "name": "第 16 题勾选 5/6 问显示部分会",
+      "ok": true,
+      "observed": {
+        "pill": "部分会（自评）",
+        "result": "自评：部分会（能写出 5 / 6 问）"
+      }
+    },
+    {
+      "name": "第 17 题勾选 7/7 问显示完整",
+      "ok": true,
+      "observed": "自评：完整（能写出 7 / 7 问）"
+    },
+    {
+      "name": "第 18 题未勾选显示未自评",
+      "ok": true,
+      "observed": "未自评（对照官方答案后勾选上方能写出的问）"
+    },
+    {
+      "name": "自评结果写入本地状态",
+      "ok": true,
+      "observed": {
+        "GK2026-HX-16": {
+          "parts": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "rating": "partial"
+        },
+        "GK2026-HX-17": {
+          "parts": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rating": "full"
+        },
+        "GK2026-HX-19": {
+          "parts": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "rating": "partial"
+        }
+      }
+    },
+    {
+      "name": "交卷后三问（Exam Wrapper）写入本地状态",
+      "ok": true,
+      "observed": {
+        "prep": "先看了 v9 方法卡，但没有限时练整卷。",
+        "errors": "第 1 题把“不符合”看成“符合”，属于审题偏差。",
+        "next": "做选非题先圈出“不符合/错误”，做完先回看限定词。"
+      }
+    },
+    {
+      "name": "错因写入本地状态",
+      "ok": true,
+      "observed": {
+        "GK2026-HX-01": "审题偏差"
+      }
+    },
+    {
+      "name": "生成 2026-12-31 回炉任务",
+      "ok": true,
+      "observed": "2026-12-31"
+    },
+    {
+      "name": "回炉原因码为 R2_RELEARN",
+      "ok": true,
+      "observed": "R2_RELEARN"
+    },
+    {
+      "name": "回炉任务包含客观错题 GK2026-HX-01",
+      "ok": true,
+      "observed": [
+        "GK2026-HX-01"
+      ]
+    },
+    {
+      "name": "刷新后回到入口视图",
+      "ok": true,
+      "observed": "entry"
+    },
+    {
+      "name": "刷新后恢复最该补知识点",
+      "ok": true,
+      "observed": "最该补：化学与生活（合理饮食与营养物质）"
+    },
+    {
+      "name": "刷新后恢复上次判分摘要 42/45 与主观自评",
+      "ok": true,
+      "observed": "上次判分：客观 42/45，错题 1 题；主观自评：完整 1 · 部分会 2 · 未评 1；最该补：化学与生活（合理饮食与营养物质）；今日先做：先重做 GK2026-HX-01 化学与生活（合理饮食与营养物质）（第 1 题，3 分），并看本题方法卡"
+    },
+    {
+      "name": "刷新后恢复待回炉任务 2026-12-31 1 题",
+      "ok": true,
+      "observed": "2026-12-31 化学回炉：1 题（化学与生活（合理饮食与营养物质）），原因码 R2_RELEARN。"
+    },
+    {
+      "name": "刷新后显示开始回炉入口",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "刷新后判分结果保持 42 / 45",
+      "ok": true,
+      "observed": "42 / 45"
+    },
+    {
+      "name": "刷新后主观自评汇总保持",
+      "ok": true,
+      "observed": "完整 1 · 部分会 2 · 未评 1"
+    },
+    {
+      "name": "刷新后第 16 题自评勾选保持 5 项",
+      "ok": true,
+      "observed": 5
+    },
+    {
+      "name": "刷新后交卷后三问内容保持",
+      "ok": true,
+      "observed": {
+        "prep": "先看了 v9 方法卡，但没有限时练整卷。",
+        "errors": "第 1 题把“不符合”看成“符合”，属于审题偏差。",
+        "next": "做选非题先圈出“不符合/错误”，做完先回看限定词。"
+      }
+    },
+    {
+      "name": "回炉视图显示 1 道错题",
+      "ok": true,
+      "observed": [
+        "GK2026-HX-01"
+      ]
+    },
+    {
+      "name": "回炉答对后状态 passed",
+      "ok": true,
+      "observed": "passed"
+    },
+    {
+      "name": "回炉通过后下次复习 2027-01-02",
+      "ok": true,
+      "observed": "2027-01-02"
+    },
+    {
+      "name": "回炉判分留下 1 次尝试",
+      "ok": true,
+      "observed": 1
+    },
+    {
+      "name": "入口显示回炉已通过",
+      "ok": true,
+      "observed": "已通过"
+    },
+    {
+      "name": "入口显示下次复习 2027-01-02",
+      "ok": true,
+      "observed": "2026-12-31 化学回炉已通过：1 题全部正确；下次复习 2027-01-02（+3 天）。"
+    },
+    {
+      "name": "页面无未捕获异常",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "页面无 error 级控制台日志",
+      "ok": true,
+      "observed": []
+    }
+  ],
+  "dom": {
+    "initialEntry": {
+      "view": "entry",
+      "daysLeft": "26",
+      "weakest": "尚未诊断",
+      "first": "先做 2026 湖北高考化学真题整卷（19 题）",
+      "cta": "进入 19 题整卷（2026 湖北高考化学真题）",
+      "methodLink": "../v9-化学19题方法卡/index.html",
+      "source": "题源与四核\n      来源：2026 年湖北高考（新高考 I 卷）化学 · A 级原卷打印版 · 原卷页码与知识点逐题保留。\n      四核：来源可核（原卷 HTML SHA-256 与 manifest 一致）· 题干取自题库 · 答案取自原卷解析版 · 解析逐字保留（不编题、不编解析、不改写）。\n      图依赖：12 道题题干含「（见图：…）」文字转写，标「图依赖·以原卷图为准」；文字转写不等同原图，正式使用须对照原卷图。\n      方法卡：每题交卷后可在判分页展开本题五步方法卡（判据→选工具→怎么想→怎么答→易错）；19 张方法卡全部 d"
+    },
+    "exam": {
+      "title": "2026 年湖北高考（新高考 I 卷）化学 · 19 题整卷",
+      "timerInitial": "75:00",
+      "questionCount": 19,
+      "choiceCount": 60,
+      "figureTags": 12,
+      "mathCount": 168,
+      "q16Math": 28,
+      "q17FigureTag": true
+    },
+    "result": {
+      "view": "result",
+      "score": "42 / 45",
+      "wrongCount": "1",
+      "subjective": "未自评",
+      "weakest": "最该补：化学与生活（合理饮食与营养物质） —— 客观错题 1 题中失分最高：失 3 分（GK2026-HX-01）。",
+      "next": "今天先做：先重做 GK2026-HX-01 化学与生活（合理饮食与营养物质）（第 1 题，3 分），并看本题方法卡",
+      "wrongItems": [
+        "GK2026-HX-01"
+      ],
+      "detailCount": 19,
+      "methodBlocks": 19,
+      "resultMath": 232,
+      "rubricCounts": {
+        "GK2026-HX-16": 6,
+        "GK2026-HX-17": 7,
+        "GK2026-HX-18": 6,
+        "GK2026-HX-19": 4
+      },
+      "q1MethodHasTool": true
+    },
+    "selfEval": {
+      "summary": "完整 1 · 部分会 2 · 未评 1",
+      "pill16": "部分会（自评）",
+      "result16": "自评：部分会（能写出 5 / 6 问）",
+      "result17": "自评：完整（能写出 7 / 7 问）",
+      "result18": "未自评（对照官方答案后勾选上方能写出的问）",
+      "state": {
+        "GK2026-HX-16": {
+          "parts": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "rating": "partial"
+        },
+        "GK2026-HX-17": {
+          "parts": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rating": "full"
+        },
+        "GK2026-HX-19": {
+          "parts": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "rating": "partial"
+        }
+      }
+    },
+    "reflection": {
+      "prep": "先看了 v9 方法卡，但没有限时练整卷。",
+      "errors": "第 1 题把“不符合”看成“符合”，属于审题偏差。",
+      "next": "做选非题先圈出“不符合/错误”，做完先回看限定词。"
+    },
+    "reviewCreated": {
+      "dueDate": "2026-12-31",
+      "reasonCode": "R2_RELEARN",
+      "questionIds": [
+        "GK2026-HX-01"
+      ],
+      "status": "pending",
+      "message": "已生成 2026-12-31 回炉任务：1 题（原因码 R2_RELEARN）。"
+    },
+    "reloadEntry": {
+      "view": "entry",
+      "weakest": "最该补：化学与生活（合理饮食与营养物质）",
+      "first": "先重做 GK2026-HX-01 化学与生活（合理饮食与营养物质）（第 1 题，3 分），并看本题方法卡",
+      "lastVisible": true,
+      "lastText": "上次判分：客观 42/45，错题 1 题；主观自评：完整 1 · 部分会 2 · 未评 1；最该补：化学与生活（合理饮食与营养物质）；今日先做：先重做 GK2026-HX-01 化学与生活（合理饮食与营养物质）（第 1 题，3 分），并看本题方法卡",
+      "reviewTag": "待回炉",
+      "reviewSummary": "2026-12-31 化学回炉：1 题（化学与生活（合理饮食与营养物质）），原因码 R2_RELEARN。",
+      "startReviewVisible": true
+    },
+    "review": {
+      "view": "review",
+      "title": "2026-12-31 化学回炉 / 次日复测（R2_RELEARN）",
+      "questionIds": [
+        "GK2026-HX-01"
+      ]
+    },
+    "reviewResult": {
+      "status": "passed",
+      "nextDue": "2027-01-02",
+      "passedAt": "2026-12-30",
+      "attempts": 1,
+      "feedback": "回炉通过全部 1 题正确。已从 R2_RELEARN 转回巩固，下次复习 2027-01-02（+3 天）。GK2026-HX-01 化学与生活（合理饮食与营养物质）：正确（你的作答：A；标准答案：A）"
+    },
+    "entryAfterReview": {
+      "reviewTag": "已通过",
+      "reviewSummary": "2026-12-31 化学回炉已通过：1 题全部正确；下次复习 2027-01-02（+3 天）。",
+      "weakest": "最该补：化学与生活（合理饮食与营养物质）"
+    }
+  },
+  "finalState": {
+    "version": 1,
+    "baseDate": "2026-12-30",
+    "attempt": {
+      "submittedAt": "2026-12-30T14:12:52.659Z",
+      "elapsedSeconds": 2,
+      "autoSubmitted": false,
+      "answers": {
+        "GK2026-HX-01": "B",
+        "GK2026-HX-02": "C",
+        "GK2026-HX-03": "C",
+        "GK2026-HX-04": "D",
+        "GK2026-HX-05": "C",
+        "GK2026-HX-06": "B",
+        "GK2026-HX-07": "B",
+        "GK2026-HX-08": "D",
+        "GK2026-HX-09": "A",
+        "GK2026-HX-10": "B",
+        "GK2026-HX-11": "B",
+        "GK2026-HX-12": "C",
+        "GK2026-HX-13": "A",
+        "GK2026-HX-14": "B",
+        "GK2026-HX-15": "D",
+        "GK2026-HX-16": {
+          "text": "(1) 3d64s2 (2) 增大接触面积 (3) 提供 H+ 和 Cl- (4) 2Fe2+ + H2O2 + ... (5) 2.80×10^-3；NH4Cl、MgCl2、AlCl3 (6) Fe2O3"
+        },
+        "GK2026-HX-17": {
+          "text": "(1) 酯基 (2) 取代反应；1 (3) 见原卷结构 (4) 还原剂 (5) 见原卷结构 (6) 见原卷结构 (7) 步骤短、产率高"
+        },
+        "GK2026-HX-18": {
+          "text": "(1) 恒压滴液漏斗 (2) 气泡增多；AgCl (3) 方程式 (4) 冰水浴冷却 (5) 除乙醚并溶解 CF3SO3H (6) 90.1"
+        },
+        "GK2026-HX-19": {
+          "text": "(1) -559.6；熵增 (2) ①②③ (3) 降低；削弱化学键 (4) 产物只有一种气体易分离"
+        }
+      },
+      "results": [
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "B",
+          "correctAnswer": "A",
+          "points": 0,
+          "id": "GK2026-HX-01",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 3,
+          "id": "GK2026-HX-02",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 3,
+          "id": "GK2026-HX-03",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 3,
+          "id": "GK2026-HX-04",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 3,
+          "id": "GK2026-HX-05",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 3,
+          "id": "GK2026-HX-06",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 3,
+          "id": "GK2026-HX-07",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 3,
+          "id": "GK2026-HX-08",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 3,
+          "id": "GK2026-HX-09",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 3,
+          "id": "GK2026-HX-10",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 3,
+          "id": "GK2026-HX-11",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 3,
+          "id": "GK2026-HX-12",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 3,
+          "id": "GK2026-HX-13",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 3,
+          "id": "GK2026-HX-14",
+          "kind": "choice"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 3,
+          "id": "GK2026-HX-15",
+          "kind": "choice"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "(1) 3d64s2 (2) 增大接触面积 (3) 提供 H+ 和 Cl- (4) 2Fe2+ + H2O2 + ... (5) 2.80×10^-3；NH4Cl、MgCl2、AlCl3 (6) Fe2O3",
+          "correctAnswer": "(1) $3d^64s^2$\n(2) 矿石晶格产生微裂纹，增大固液接触面积（同时内部孔隙增多），便于酸液渗透，加快浸出反应速率\n(3) 提供大量 $\\mathrm{H^+}$，增强体系酸性，促进氧化铁矿物溶解；提供 $\\mathrm{Cl^-}$，与 $\\mathrm{Fe^{3+}}$ 形成稳定配离子 $\\mathrm{[FeCl_4]^-}$，促进铁元素浸出；$\\mathrm{Cl^-}$ 不引入杂质，不干扰后续 $\\mathrm{FePO_4}$ 沉淀生成（任答两条）\n(4) $\\mathrm{2Fe^{2+}+H_2O_2+8Cl^-+2H^+=2[FeCl_4]^-+2H_2O}$\n(5) ① $2.80\\times 10^{-3}$　② $\\mathrm{NH_4Cl}$、$\\mathrm{MgCl_2}$、$\\mathrm{AlCl_3}$\n(6) $\\mathrm{Fe_2O_3}$",
+          "points": null,
+          "id": "GK2026-HX-16",
+          "kind": "subjective"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "(1) 酯基 (2) 取代反应；1 (3) 见原卷结构 (4) 还原剂 (5) 见原卷结构 (6) 见原卷结构 (7) 步骤短、产率高",
+          "correctAnswer": "(1) 酯基\n(2) ① 取代反应　② 1\n(3) （见图：C 的结构简式——在 B 的环外 $\\ce{=CH_2}$ 处断键成酮的双环内酰胺，含 —OCH₃ 与两个环内 C=O）\n(4) 做还原剂，将酮羰基还原为羟基\n(5) （见图：F ＋ 环氧氯丙烷 → G，G 为 N 上连 $\\ce{-CH_2-CH(OH)-CH_2Cl}$ 的五元内酰胺，含 —COOCH₃）\n(6) （见图：H 的结构简式——与 G 相比，$\\ce{-CH_2Cl}$ 中的 Cl 被 —OH 取代（即 N 上连 $\\ce{-CH_2-CH(OH)-CH_2OH}$ 的同一母体），保留 —COOCH₃）\n(7) 总产率更高（或合成步骤短，工艺更简洁。答一条即可）",
+          "points": null,
+          "id": "GK2026-HX-17",
+          "kind": "subjective"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "(1) 恒压滴液漏斗 (2) 气泡增多；AgCl (3) 方程式 (4) 冰水浴冷却 (5) 除乙醚并溶解 CF3SO3H (6) 90.1",
+          "correctAnswer": "(1) 恒压滴液漏斗（或恒压分液漏斗）\n(2) ① 气泡增多（或有气泡产生）　② $\\mathrm{AgCl}$\n(3) $\\mathrm{MgCl_2+2CF_3SO_3H\\xrightarrow{60℃}Mg(CF_3SO_3)_2+2HCl\\uparrow}$\n(4) 冰水浴冷却（或缓慢滴加、不断搅拌等）\n(5) 使杂质分解，挥发挥除去乙醚，并使 $\\mathrm{CF_3SO_3H}$ 溶解在氯仿中\n(6) 90.1",
+          "points": null,
+          "id": "GK2026-HX-18",
+          "kind": "subjective"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "(1) -559.6；熵增 (2) ①②③ (3) 降低；削弱化学键 (4) 产物只有一种气体易分离",
+          "correctAnswer": "(1) ① −559.6　② 熵增\n(2) ① 缩短反应时间，且能提高 $\\mathrm{H_2}$ 的产量　② $\\dfrac{2}{V}$　③ $\\dfrac{\\left(\\dfrac{24}{V}\\right)^6}{\\left(\\dfrac{4}{V}\\right)^4}$（或 $\\dfrac{24^6}{4^4V^2}$）\n(3) ① 降低　② 球磨的机械作用削弱（或部分破坏）了反应物中的化学键，使反应物更易断键发生反应，从而降低活化能\n(4) 产物中只有一种气体，固气易分离，可直接得到高纯度 $\\mathrm{H_2}$",
+          "points": null,
+          "id": "GK2026-HX-19",
+          "kind": "subjective"
+        }
+      ],
+      "objectiveScore": 42,
+      "objectiveMax": 45,
+      "wrongIds": [
+        "GK2026-HX-01"
+      ],
+      "diagnosis": {
+        "weakestKnowledge": "化学与生活（合理饮食与营养物质）",
+        "weakestDetail": "客观错题 1 题中失分最高：失 3 分（GK2026-HX-01）。",
+        "nextQuestionId": "GK2026-HX-01",
+        "nextText": "先重做 GK2026-HX-01 化学与生活（合理饮食与营养物质）（第 1 题，3 分），并看本题方法卡"
+      }
+    },
+    "errorTypes": {
+      "GK2026-HX-01": "审题偏差"
+    },
+    "reviewTask": {
+      "id": "p209-v12-review-2026-12-31",
+      "dueDate": "2026-12-31",
+      "questionIds": [
+        "GK2026-HX-01"
+      ],
+      "reasonCode": "R2_RELEARN",
+      "source": "p209-v12-chem-exam",
+      "status": "passed",
+      "createdAt": "2026-12-30T14:12:53.736Z",
+      "reviewAttempts": [
+        {
+          "at": "2026-12-30T14:12:55.307Z",
+          "answers": {
+            "GK2026-HX-01": "A"
+          },
+          "results": [
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "A",
+              "correctAnswer": "A",
+              "points": 3,
+              "id": "GK2026-HX-01"
+            }
+          ],
+          "allCorrect": true
+        }
+      ],
+      "passedAt": "2026-12-30",
+      "nextDue": "2027-01-02"
+    },
+    "selfEval": {
+      "GK2026-HX-16": {
+        "parts": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "rating": "partial"
+      },
+      "GK2026-HX-17": {
+        "parts": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rating": "full"
+      },
+      "GK2026-HX-19": {
+        "parts": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "rating": "partial"
+      }
+    },
+    "reflection": {
+      "prep": "先看了 v9 方法卡，但没有限时练整卷。",
+      "errors": "第 1 题把“不符合”看成“符合”，属于审题偏差。",
+      "next": "做选非题先圈出“不符合/错误”，做完先回看限定词。"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "evidence/exam.png",
+      "bytes": 180341
+    },
+    {
+      "file": "evidence/exam-q16-math.png",
+      "bytes": 204676
+    },
+    {
+      "file": "evidence/method-q1.png",
+      "bytes": 115673
+    },
+    {
+      "file": "evidence/result.png",
+      "bytes": 174362
+    },
+    {
+      "file": "evidence/entry-after-reload.png",
+      "bytes": 230909
+    },
+    {
+      "file": "evidence/entry-after-review-passed.png",
+      "bytes": 232962
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-209 化学19题整卷闭环 v12（隔离试跑）</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+window.MathJax = {
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], packages: { '[+]': ['mhchem'] } },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="vendor/tex-svg-full.js"></script>
+</head>
+<body data-view="entry">
+<header class="topbar">
+  <div class="brand">
+    <span class="badge">P-209 · 隔离试跑 v12</span>
+    <h1>化学 · 2026 湖北高考整卷闭环（19 题 / 100 分）</h1>
+  </div>
+  <nav class="flow" aria-label="闭环流程">
+    <span>应试入口</span><b>→</b><span>限时整卷</span><b>→</b><span>客观自动判 + 主观自评</span><b>→</b><span>方法卡回看</span><b>→</b><span>错因归档</span><b>→</b><span>回炉 / 次日复测</span><b>→</b><span>刷新恢复</span>
+  </nav>
+</header>
+
+<main>
+  <section id="view-entry" class="view" aria-labelledby="entry-title">
+    <div class="entry-hero">
+      <div class="hero-card hero-days">
+        <span class="eyebrow">阶段目标日 2027-01-25</span>
+        <div class="days-line"><span>离考试还有</span><strong id="days-left">--</strong><span>天</span></div>
+        <p class="muted">日期口径与正式 v2-split 基线一致（2026-12-30 构建日）</p>
+      </div>
+      <div class="hero-card">
+        <span class="eyebrow">这科最该补什么</span>
+        <p id="weakest-text" class="hero-main">尚未诊断</p>
+        <p id="weakest-sub" class="muted">先完成本组 19 题整卷，交卷后按 15 道单选的失分自动给出最弱知识点。</p>
+      </div>
+      <div class="hero-card">
+        <span class="eyebrow">今天先做哪题</span>
+        <p id="today-first-text" class="hero-main">先做 2026 湖北高考化学真题整卷（19 题）</p>
+        <p id="today-first-sub" class="muted">第一题：第 1 题 化学与生活；进入后限时 75:00 作答。</p>
+      </div>
+    </div>
+
+    <div id="last-diagnosis" class="panel" hidden>
+      <div class="panel-head">
+        <h2>上次诊断 <span class="tag" id="last-date-tag">2026-12-30</span></h2>
+        <button type="button" class="btn btn-ghost" id="btn-open-last">查看上次判分</button>
+      </div>
+      <p id="last-diagnosis-text"></p>
+    </div>
+
+    <div id="review-card" class="panel review-panel">
+      <div class="panel-head">
+        <h2>回炉 / 次日复测入口</h2>
+        <span class="tag tag-warn" id="review-status-tag">暂无任务</span>
+      </div>
+      <p id="review-summary">还没有回炉任务。做完题交卷后，做错的单选题会在这里生成 2026-12-31 的次日复测入口。</p>
+      <p id="review-result-line" class="muted"></p>
+      <button type="button" class="btn btn-primary" id="btn-start-review" hidden>开始回炉（提前试跑）</button>
+    </div>
+
+    <div class="cta-block">
+      <button type="button" class="btn btn-primary btn-big" id="cta-enter">进入 19 题整卷（2026 湖北高考化学真题）</button>
+      <p class="muted">共 19 题 / 100 分：15 道单选自动判 45 分；4 道解答题只给官方答案逐问自评（14+14+13+14=55 分，不自动判分）。限时 75:00（原卷打印版未载明时长，按常规时长设置，待核）。</p>
+      <p class="muted">先练方法再上卷：<a id="method-link" href="../v9-化学19题方法卡/index.html">打开 v9 化学 19 题五步方法卡</a></p>
+    </div>
+
+    <div class="source-box">
+      <h2>题源与四核</h2>
+      <p><b>来源：</b>2026 年湖北高考（新高考 I 卷）化学 · A 级原卷打印版 · 原卷页码与知识点逐题保留。</p>
+      <p><b>四核：</b>来源可核（原卷 HTML SHA-256 与 manifest 一致）· 题干取自题库 · 答案取自原卷解析版 · 解析逐字保留（不编题、不编解析、不改写）。</p>
+      <p><b>图依赖：</b>12 道题题干含「（见图：…）」文字转写，标「图依赖·以原卷图为准」；文字转写不等同原图，正式使用须对照原卷图。</p>
+      <p><b>方法卡：</b>每题交卷后可在判分页展开本题五步方法卡（判据→选工具→怎么想→怎么答→易错）；19 张方法卡全部 draft，待化学教师审定。</p>
+      <p><b>边界：</b>本页只读取 <code>content/quiz/banks/gk2026-hb-HX.json</code> 与 v9 化学方法卡数据；未合入正式 v2-split，不改 content / 应用。</p>
+    </div>
+  </section>
+
+  <section id="view-exam" class="view" hidden aria-labelledby="exam-title">
+    <div class="exam-head panel">
+      <div>
+        <h2 id="exam-title">2026 年湖北高考（新高考 I 卷）化学 · 19 题整卷</h2>
+        <p class="muted">19 题 / 100 分 · 15 道单选自动判 45 分 · 4 道解答题自评 55 分（不自动判分） · 每题来源与原卷页码见小字</p>
+      </div>
+      <div class="timer-box">
+        <span class="timer-label">限时作答</span>
+        <strong id="exam-timer">75:00</strong>
+        <span id="timer-state" class="tag">未开始</span>
+        <button type="button" class="btn btn-primary" id="btn-start">开始计时作答</button>
+      </div>
+    </div>
+    <div id="question-list" class="question-list"></div>
+    <div class="sticky-actions">
+      <span class="muted" id="answer-progress">已作答 0 / 19</span>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-exam">返回入口</button>
+        <button type="button" class="btn btn-primary" id="btn-submit">提交判分</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-result" class="view" hidden aria-labelledby="result-title">
+    <h2 id="result-title">判分结果</h2>
+    <div class="result-summary">
+      <div class="stat-card">
+        <span class="eyebrow">客观题自动判分</span>
+        <strong id="score-auto">-- / 45</strong>
+        <small>15 道单选 × 3 分；答对得 3 分，答错 0 分</small>
+      </div>
+      <div class="stat-card">
+        <span class="eyebrow">客观错题</span>
+        <strong id="wrong-count">--</strong>
+        <small>答错题进入错因归档与次日回炉</small>
+      </div>
+      <div class="stat-card">
+        <span class="eyebrow">主观题自评（不计自动分）</span>
+        <strong id="subjective-self">未自评</strong>
+        <small>先对照官方答案，再在下方逐问勾选</small>
+      </div>
+    </div>
+
+    <div class="panel diagnosis-panel">
+      <h3>诊断结论</h3>
+      <p id="result-weakest"></p>
+      <p id="result-next"></p>
+      <p class="muted">最弱知识点按客观错题的失分（每题满分 3 分）最高项计算；无客观错题时看主观题自评。</p>
+    </div>
+
+    <div class="panel reflection-panel">
+      <h3>交卷后三问（Exam Wrapper）</h3>
+      <p class="muted">按 Exam Wrapper 的三步自省：准备方式 → 错误类型 → 下次具体改什么。只写给你自己看，保存在本机，刷新保留。</p>
+      <label class="reflect-item"><span>① 考前我是怎么准备的？（用了什么方法、时间花在哪）</span><textarea id="reflect-prep" placeholder="例：先看了方法卡，但只背结论，没有限时练整卷。"></textarea></label>
+      <label class="reflect-item"><span>② 这次错题主要是什么类型？（概念/审题/方法/读图/实验设计…）</span><textarea id="reflect-errors" placeholder="例：第 1 题把“不符合”看成“符合”，属于审题偏差。"></textarea></label>
+      <label class="reflect-item"><span>③ 下一次具体改什么？（写成可执行动作）</span><textarea id="reflect-next" placeholder="例：做选非题先圈出“不符合/错误”，做完先回看限定词。"></textarea></label>
+    </div>
+
+    <div class="panel">
+      <h3>逐题判分、官方解析与本题方法卡</h3>
+      <div id="result-detail-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>错题 / 错因归档（客观错题）</h3>
+      <div id="wrong-list"></div>
+    </div>
+
+    <div class="panel review-panel">
+      <h3>生成回炉 / 次日复测入口</h3>
+      <p id="review-action-hint" class="muted"></p>
+      <button type="button" class="btn btn-primary" id="btn-make-review">生成次日回炉任务</button>
+      <p id="review-created" class="ok-line" hidden></p>
+      <button type="button" class="btn btn-primary" id="btn-start-review-result" hidden>开始回炉（提前试跑）</button>
+    </div>
+
+    <div class="actions"><button type="button" class="btn btn-ghost" id="btn-back-entry-result">返回应试入口</button></div>
+  </section>
+
+  <section id="view-review" class="view" hidden aria-labelledby="review-title">
+    <div class="panel">
+      <h2 id="review-title">回炉 / 次日复测</h2>
+      <p id="review-meta" class="muted"></p>
+    </div>
+    <div id="review-question-list" class="question-list"></div>
+    <div class="sticky-actions">
+      <span class="muted" id="review-progress"></span>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-back-entry-review">返回入口</button>
+        <button type="button" class="btn btn-primary" id="btn-submit-review">提交回炉判分</button>
+      </div>
+    </div>
+    <div id="review-feedback" class="panel" hidden></div>
+  </section>
+</main>
+
+<pre id="selftest-out" hidden></pre>
+<script>
+  window.__P209_DATA__ = __P209_DATA_JSON__;
+</script>
+<script src="app.js"></script>
+</body>
+</html>

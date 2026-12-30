@@ -1,0 +1,50 @@
+{
+  "schema": "p209-v12-build-report/v1",
+  "ok": true,
+  "generatedAt": "2026-12-30T00:00:00+08:00",
+  "baseDate": "2026-12-30",
+  "examDate": "2027-01-25",
+  "questionCount": 19,
+  "objectiveCount": 15,
+  "subjectiveCount": 4,
+  "objectiveScore": 45,
+  "subjectiveScore": 55,
+  "totalScore": 100,
+  "timeLimitSeconds": 4500,
+  "figureDependentCount": 12,
+  "rubricCounts": {
+    "GK2026-HX-16": 6,
+    "GK2026-HX-17": 7,
+    "GK2026-HX-18": 6,
+    "GK2026-HX-19": 4
+  },
+  "checks": {
+    "sourceHtmlShaMatch": true,
+    "all19FromGk2026HbChem": true,
+    "allHaveVerifiedAnswerAndSolution": true,
+    "noPendingCaveats": true,
+    "fifteenChoices": true,
+    "fourSubjective": true,
+    "fullPaperScore100": true,
+    "everyChoiceHasFourOptions": true,
+    "everyChoiceAnswerInOptions": true,
+    "everySubjectiveHasRawAnswerParts": true,
+    "rubricPartsExpected": true,
+    "everyQuestionHasMethodCard": true,
+    "figureDependentFlagged": true,
+    "hasMethodReviewDraft": true,
+    "allMethodLibrariesFilled": true
+  },
+  "hashes": {
+    "questionsJson": "f5ac13609497596d69404db00ab2aa5b4ee4353380b783e251b0a323e9325c5f",
+    "indexHtml": "f6717064265f1f8397e9f09a231e729c6c304b185b649f6b90fc1c4b82d5c3e5",
+    "cards": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5",
+    "bank": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb",
+    "sourceHtml": "3be50f8fcc3df6f5580b3b574c6aa0c9764218a7c97774f457c3c9f133023204"
+  },
+  "sizes": {
+    "questionsJson": 107228,
+    "indexHtml": 98728,
+    "cards": 43761
+  }
+}

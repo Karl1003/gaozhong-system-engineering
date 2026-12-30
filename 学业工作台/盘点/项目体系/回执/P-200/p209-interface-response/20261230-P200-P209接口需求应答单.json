@@ -1,0 +1,698 @@
+{
+  "schema": "shouzhong/p200/p209-interface-response/v0.1",
+  "generatedAt": "2026-12-30T20:18:14+08:00",
+  "title": "2026-12-30 P-200→P-209 接口需求应答单（首棒草约对齐：P-203 证据事件 + P-204 回炉任务）",
+  "ownershipNotice": "P-209 自 2026-12-30 19:40 起为独立按需应试专项，由应试专项窗口负责；P-200 只读其 20:09—20:11 首棒回执与隔离样板 README，做接口应答、字段对齐与缺口清单，不写 P-209 状态/回执/正式 v2-split，不做 P-209 验收。",
+  "boundary": "本单只读 P-203/P-204/P-201/P-209 与学习证据契约；只在 P-200 回执目录写产物，不改 content/应用/法/契约/项目总表.json；不把 P-209 隔离样板自跑 33 项断言当作正式接口验收。",
+  "sourcePins": [
+    {
+      "id": "S01",
+      "path": "回执/P-209/隔离试跑/v6-真实闭环/README.md",
+      "role": "P-209 给 P-203/P-204 的草约原文与本地状态样例",
+      "bytes": 8312,
+      "sha256": "fa54a1a032bd73f872e745f35df941eeaa4fadb77b058f8ee885c40422b20b9a"
+    },
+    {
+      "id": "S02",
+      "path": "回执/P-209/20261230-六科应试覆盖与缺口账.md",
+      "role": "P-209 首棒缺口账与接口协作诉求",
+      "bytes": 8029,
+      "sha256": "83e01550e695447953a364f07468bbdbae75dce04f5402fb41adeba3bb16543f"
+    },
+    {
+      "id": "S03",
+      "path": "回执/P-209/20261230-应试专项首棒-质量真相与数学真实闭环.md",
+      "role": "P-209 独立专项首棒边界与隔离样板口径",
+      "bytes": 15693,
+      "sha256": "e533a67d504b213769fccac548648f8fc6e6a24cd95674fede4d104394f8cac3"
+    },
+    {
+      "id": "S04",
+      "path": "回执/P-203/evidence-interface-suggestion.md",
+      "role": "P-203 证据事件接口建议（建议稿，未合入）",
+      "bytes": 20626,
+      "sha256": "e7ffcbda85bf716ef3970ab3bd9015ca1497f055ddd4c89783ea969c36254a46"
+    },
+    {
+      "id": "S05",
+      "path": "回执/P-203/objective-attempt-接口示例.md",
+      "role": "P-203 objective_attempt 接口示例与 G6 读侧门槛",
+      "bytes": 13838,
+      "sha256": "01f7527f90fc60c73bf70000647a6472b0f6e471f3d921d346c84c4950647d52"
+    },
+    {
+      "id": "S06",
+      "path": "回执/P-204/relearn-path.mjs",
+      "role": "P-204 R2_RELEARN 回炉任务与今日计划投影候选实现",
+      "bytes": 18291,
+      "sha256": "78d65831673e1a21d6b5a5b315953a3df478e5d50165711194209066d7903fd6"
+    },
+    {
+      "id": "S07",
+      "path": "回执/P-201/todayPlan-contract-v0.3.md",
+      "role": "P-201 todayPlan v0.3 的 R2/dueQueue 语义定稿",
+      "bytes": 6470,
+      "sha256": "6661e207db4fe76ff5be5ade8693c8accfe29e591be4db3f10af74aa99d00452"
+    },
+    {
+      "id": "S08",
+      "path": "回执/P-201/todayPlan-contract-v0.4.md",
+      "role": "P-201 todayPlan v0.4 继承关系",
+      "bytes": 3329,
+      "sha256": "8d06522977c486d702f5f3bd6f5e486ee25a0e28fdbebec5615b8d03cad0ecf6"
+    },
+    {
+      "id": "S09",
+      "path": "学业工作台/应用/contracts/learning-evidence.json",
+      "role": "学习证据契约 v1.1.1（quiz_attempt 必填字段、objective_attempt 证据类）",
+      "bytes": 57150,
+      "sha256": "0e89a855e5fd1ea02214e36f88f51468ca350513ac5b677cb5b6fb4f6a2b17d9"
+    },
+    {
+      "id": "S10",
+      "path": "回执/P-200/p209-interface-response/../topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json",
+      "role": "20:06 P-200 专题互通矩阵（R12 P-200→P-209 路由）",
+      "bytes": 41092,
+      "sha256": "3b532f2debbb523a4e92329b3322a25ab4102029064b9d257eeee6b9b06cc9e2"
+    }
+  ],
+  "p209Ask": {
+    "receivedFrom": "P-209 首棒回执（2026-12-30 20:09—20:11，独立提交 651b0894/dfe0749a/6a7f32ec）",
+    "askSummary": "P-209 在隔离数学样板 v6 README 第四节给 P-203/P-204 写了接口草约：客观题提交写 quiz_attempt（evidenceMode=auto、value.self=false），客观错题生成 R2_RELEARN 回炉任务；并希望后续接正式接口。",
+    "eventDraftQuote": "每道客观题提交生成一条 quiz_attempt：{kind:'quiz_attempt', evidenceMode:'auto', value:{self:false, correct:boolean, score:number, maxScore:number}, refs:{questionId, examId}, at}。P-203 现有候选实现使用 objective_attempt 兼容 quiz_attempt；本样板不写 P-203 存储，仅保留同名字段以便接线。",
+    "reviewTaskDraftQuote": "客观错题生成 {taskId, dueDate, reasonCode:'R2_RELEARN', questionIds, source:'p209-v6-exam', status}；回炉通过后更新 status='passed' 与 nextDue。",
+    "reviewTaskStateQuote": "id: p209-v6-review-2026-12-31 / dueDate: 2026-12-31 / questionIds: [GK2026-SX-03] / reasonCode: R2_RELEARN / source: p209-v6-exam / status: pending|passed|failed / passedAt / nextDue",
+    "p209Status": "首棒声明正式 v2-split 合入 0 行、正式接入真题 0 题/0 科、未合入 P-204 正式接口；当前只在隔离副本 localStorage 自跑"
+  },
+  "responses": [
+    {
+      "id": "A",
+      "code": "A",
+      "direction": "P-209 → P-203",
+      "requestTitle": "客观题提交写 quiz_attempt（evidenceMode=auto, value.self=false）",
+      "verdict": "方向与 P-203 同轴，但草约事件缺 8 个契约必填字段、evidenceMode 位置不对、at 需改名，且引用未登记扩展；只能作为隔离草约，不能直接写 P-203 正式存储",
+      "aligned": [
+        "事件 kind 选 quiz_attempt，与 learning-evidence.json v1.1.1 eventKinds 对齐",
+        "value.self=false 与 P-203 客观题判据同轴",
+        "意图写 evidenceMode='auto'，与 P-203 第五棒 G6 读侧门槛方向一致（但位置需移到 refs）",
+        "自评隔离口径（主观题只作 self_report、不写客观 quiz_attempt、不进 R2_RELEARN）与 Q6=A 一致"
+      ],
+      "canonicalSpec": {
+        "contractVersion": "1.1.1",
+        "eventKind": "quiz_attempt",
+        "envelope": [
+          "id",
+          "ts",
+          "kind",
+          "refs",
+          "value",
+          "sessionId"
+        ],
+        "fields": [
+          {
+            "key": "id",
+            "level": "contract",
+            "reason": "信封六键之一"
+          },
+          {
+            "key": "ts",
+            "level": "contract",
+            "reason": "信封六键之一；ISO 8601 时间，P-209 草约的 at 需改名为 ts"
+          },
+          {
+            "key": "kind",
+            "level": "contract",
+            "reason": "固定为 quiz_attempt"
+          },
+          {
+            "key": "refs",
+            "level": "contract",
+            "reason": "信封六键之一"
+          },
+          {
+            "key": "value",
+            "level": "contract",
+            "reason": "信封六键之一"
+          },
+          {
+            "key": "sessionId",
+            "level": "contract",
+            "reason": "信封六键之一"
+          },
+          {
+            "key": "refs.questionId",
+            "level": "contract",
+            "reason": "必填非空题号；缺失则 DR-01 不进入任何派生"
+          },
+          {
+            "key": "refs.subject",
+            "level": "contract",
+            "reason": "必填：SX|WL|HX|SW|YW|YY|\"\""
+          },
+          {
+            "key": "refs.secId",
+            "level": "contract",
+            "reason": "参与节级派生时必填"
+          },
+          {
+            "key": "refs.typeId",
+            "level": "contract",
+            "reason": "参与题型派生时必填"
+          },
+          {
+            "key": "refs.level",
+            "level": "example",
+            "reason": "P-203 接口示例字段表沿用字段"
+          },
+          {
+            "key": "refs.evidenceMode",
+            "level": "gate",
+            "reason": "P-203 第五棒 G6 读侧门槛要求 === 'auto'；字段本身尚待 P-401/主线登记"
+          },
+          {
+            "key": "value.mode",
+            "level": "contract",
+            "reason": "必填非空字符串：practice/relearn/review"
+          },
+          {
+            "key": "value.self",
+            "level": "contract",
+            "reason": "客观题固定 false"
+          },
+          {
+            "key": "value.correct",
+            "level": "contract",
+            "reason": "boolean"
+          },
+          {
+            "key": "value.result",
+            "level": "contract",
+            "reason": "correct|wrong，必须与 value.correct 一致"
+          },
+          {
+            "key": "value.gradedBy",
+            "level": "pending",
+            "reason": "建议可选扩展，待 P-401/主线登记"
+          },
+          {
+            "key": "value.answerRuleVersion",
+            "level": "pending",
+            "reason": "建议可选扩展，待 P-401/主线登记"
+          },
+          {
+            "key": "value.response",
+            "level": "pending",
+            "reason": "建议可选扩展，待 P-401/主线登记"
+          },
+          {
+            "key": "refs.unitId",
+            "level": "optional",
+            "reason": "可选；缺省读侧回退 refs.secId"
+          },
+          {
+            "key": "refs.taskId",
+            "level": "pending",
+            "reason": "建议可选扩展，待 P-401/主线登记"
+          },
+          {
+            "key": "refs.nodeIds",
+            "level": "pending",
+            "reason": "建议可选扩展，待 P-401/主线登记"
+          }
+        ],
+        "objectiveConsistency": "correct===true ⇔ result==='correct'；correct===false ⇔ result==='wrong'；两者矛盾即非法。",
+        "gate": "refs.evidenceMode==='auto' && value.self===false（P-203 G6 / P-204 消费门）",
+        "pendingRegistration": [
+          "refs.evidenceMode",
+          "refs.taskId",
+          "refs.nodeIds",
+          "value.gradedBy",
+          "value.answerRuleVersion",
+          "value.response"
+        ],
+        "registryState": "learning-evidence.json v1.1.1 现文 + P-203 objective-attempt 接口示例（建议稿/待 P-401/主线登记）；E04/E05 尚未实施"
+      },
+      "audit": {
+        "draftKeys": [
+          "kind",
+          "evidenceMode",
+          "at",
+          "refs.questionId",
+          "refs.examId",
+          "value.self",
+          "value.correct",
+          "value.score",
+          "value.maxScore"
+        ],
+        "presentCanonical": [
+          "kind",
+          "refs",
+          "value",
+          "refs.questionId",
+          "value.self",
+          "value.correct"
+        ],
+        "missingContract": [
+          {
+            "field": "id",
+            "reason": "信封六键之一"
+          },
+          {
+            "field": "ts",
+            "reason": "信封六键之一；ISO 8601 时间，P-209 草约的 at 需改名为 ts"
+          },
+          {
+            "field": "sessionId",
+            "reason": "信封六键之一"
+          },
+          {
+            "field": "refs.subject",
+            "reason": "必填：SX|WL|HX|SW|YW|YY|\"\""
+          },
+          {
+            "field": "refs.secId",
+            "reason": "参与节级派生时必填"
+          },
+          {
+            "field": "refs.typeId",
+            "reason": "参与题型派生时必填"
+          },
+          {
+            "field": "value.mode",
+            "reason": "必填非空字符串：practice/relearn/review"
+          },
+          {
+            "field": "value.result",
+            "reason": "correct|wrong，必须与 value.correct 一致"
+          }
+        ],
+        "missingGate": [
+          {
+            "field": "refs.evidenceMode",
+            "reason": "P-203 第五棒 G6 读侧门槛要求 === 'auto'；字段本身尚待 P-401/主线登记"
+          }
+        ],
+        "missingExample": [
+          {
+            "field": "refs.level",
+            "reason": "P-203 接口示例字段表沿用字段"
+          }
+        ],
+        "misplaced": [
+          {
+            "from": "evidenceMode@topLevel",
+            "to": "refs.evidenceMode",
+            "detail": "读侧门槛检查 refs.evidenceMode，不读取顶层字段"
+          },
+          {
+            "from": "at@topLevel",
+            "to": "ts",
+            "detail": "信封六键用 ts（ISO 8601），不接受 at"
+          }
+        ],
+        "unregisteredExtras": [
+          {
+            "field": "refs.examId",
+            "status": "未在 learning-evidence v1.1.1 或 P-203 建议字段表中登记；需 P-401/主线登记后才能作为正式派生依赖"
+          },
+          {
+            "field": "value.score",
+            "status": "未登记；不得替代 value.correct/value.result 的必填一致性"
+          },
+          {
+            "field": "value.maxScore",
+            "status": "未登记；不得替代 value.correct/value.result 的必填一致性"
+          }
+        ],
+        "semanticMismatch": [
+          {
+            "issue": "草约称“objective_attempt 兼容 quiz_attempt”",
+            "correction": "objective_attempt 不是事件 kind，而是 quiz_attempt 且证据门槛成立的派生证据类；实际写入 kind 只能是 quiz_attempt"
+          },
+          {
+            "issue": "草约未写 value.result / value.mode",
+            "correction": "必须补 value.result（correct|wrong，与 correct 一致）与 value.mode（practice/relearn/review）"
+          },
+          {
+            "issue": "草约 refs 只有 questionId / examId",
+            "correction": "真题要被节级/题型/回炉消费，须补 subject、secId、typeId（及示例 level）；需 P-401 题关系映射"
+          }
+        ],
+        "readyForFormalP203Store": false,
+        "verdict": "方向与 P-203 同轴，但草约事件缺 8 个契约必填字段、evidenceMode 位置不对、at 需改名，且引用未登记扩展；只能作为隔离草约，不能直接写 P-203 正式存储"
+      },
+      "adapterTemplate": {
+        "note": "占位符 <...> 必须由 P-401 题关系表或答题会话补齐；不伪造值。",
+        "event": {
+          "id": "<P-203 事件存储 append 生成的 id>",
+          "ts": "<ISO 8601 带时区，如 2026-12-30T20:30:00+08:00>",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-SX-03",
+            "subject": "SX",
+            "secId": "<P-401 题关系映射的 secId>",
+            "typeId": "<P-401 题关系映射的 typeId>",
+            "level": "<题条 level>",
+            "unitId": "<P-401 题关系映射的 unitId，缺省可回退 secId>",
+            "evidenceMode": "auto",
+            "examId": "GK2026-SX"
+          },
+          "value": {
+            "mode": "practice",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "answerRuleVersion": "<题条 answerRule 版本，如有>",
+            "response": "<归一化作答，如 C>",
+            "score": "<待 P-401/主线登记；未登记前勿作为派生依据>",
+            "maxScore": "<待 P-401/主线登记；未登记前勿作为派生依据>"
+          },
+          "sessionId": "<答题会话 id>"
+        },
+        "remainingPendingRegistration": "上面示例中的 refs.evidenceMode、refs.examId、value.gradedBy、value.answerRuleVersion、value.response、value.score/value.maxScore 在正式写库前均需登记或降级为本地字段；契约必填六键与 value.result/mode 不应等待登记。"
+      },
+      "requiredFixes": [
+        {
+          "code": "A-01",
+          "owner": "P-209",
+          "action": "把顶层 evidenceMode 移到 refs.evidenceMode:'auto'（G6 读侧门槛只读 refs）"
+        },
+        {
+          "code": "A-02",
+          "owner": "P-209",
+          "action": "把顶层 at 改为信封 ts，补齐信封六键：id、ts、kind、refs、value、sessionId"
+        },
+        {
+          "code": "A-03",
+          "owner": "P-209",
+          "action": "补 refs.subject、refs.secId、refs.typeId、refs.level；secId/typeId/unitId 需由 P-401 题关系映射真题"
+        },
+        {
+          "code": "A-04",
+          "owner": "P-209",
+          "action": "补 value.mode 与 value.result（correct|wrong）；确保 correct===true ⇔ result==='correct'"
+        },
+        {
+          "code": "A-05",
+          "owner": "P-203/P-401/主线",
+          "action": "在 learning-evidence.json 下一版登记可选字段（refs.evidenceMode/refs.taskId/refs.nodeIds/value.gradedBy/value.answerRuleVersion/value.response），并统一 G6 门槛"
+        },
+        {
+          "code": "A-06",
+          "owner": "P-203/P-401/主线",
+          "action": "对 refs.examId、value.score/maxScore 给出登记或拒绝结论；给真题 GK2026-* 提供正式题号与 secId/typeId/unitId/level 映射"
+        },
+        {
+          "code": "A-07",
+          "owner": "P-203/应用主线",
+          "action": "E04/E05 落地前不开放正式写库；P-209 保留隔离样板并只通过适配层输出草约"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "code": "B",
+      "direction": "P-209 → P-204 → P-201",
+      "requestTitle": "客观错题生成 R2_RELEARN 回炉任务（dueDate/questionIds/reasonCode/status）",
+      "verdict": "P-209 的 reviewTask 是本地整卷回炉 UI 模型，不是 P-204 relearnTask / P-201 todayPlan item；缺 unitId/kind/title/shortTitle/minutes/reasonLabel/due/href 8 项且 source、taskId、投影口径均不一致，不能直接写入 P-204 或 P-201",
+      "aligned": [
+        "概念方向对齐：错题进 R2_RELEARN 回炉，reasonCode 名称与 P-204 候选实现一致",
+        "questionIds 承载错题题号与 P-204 relearnTask.questionIds 方向一致",
+        "自评不进回炉与 P-204 消费门一致",
+        "回炉通过后下次复习由间隔复习引擎给 nextDue 的方向合理（具体日期由 ReviewEngine 计算）"
+      ],
+      "canonicalSpec": {
+        "p204RelearnTask": {
+          "taskId": "<unitId>-relearn",
+          "unitId": "<unitId>",
+          "kind": "relearn",
+          "reasonCode": "R2_RELEARN",
+          "reasonLabel": "错题回炉",
+          "title": "回炉：重做 N 道客观错题（自动判分）",
+          "shortTitle": "错题回炉",
+          "minutes": "max(5, min(20, pending.length * 3))",
+          "questionIds": [
+            "<当前 unitId 待回炉题号>"
+          ],
+          "source": "relearn",
+          "due": "<任务出现当天 today>",
+          "href": "<slice.href 或空字符串>"
+        },
+        "p201TodayPlanItem": {
+          "unitId": "<unitId>",
+          "taskId": "<unitId>-relearn",
+          "title": "回炉：重做 N 道客观错题（自动判分）",
+          "reasonCode": "R2",
+          "minutes": "<max(5,min(20,N*3))>",
+          "source": "dueQueue"
+        },
+        "p201ReasonSemantics": "v0.3 定稿：R2 名称“证据缺口”，包含当前节客观证据未过关/待回炉重做；R2_RELEARN → reasonCode:'R2' + source:'dueQueue'；v0.4 继承。",
+        "p204RegistryState": "P-204 relearn-path.mjs 为候选实现（回执层），尚未合入应用主线；P-209 正式 v2-split 合入 0 行"
+      },
+      "audit": {
+        "draftKeys": [
+          "taskId",
+          "id",
+          "dueDate",
+          "questionIds",
+          "reasonCode",
+          "source",
+          "status",
+          "passedAt",
+          "nextDue"
+        ],
+        "presentCanonical": [
+          "taskId",
+          "reasonCode",
+          "questionIds",
+          "source"
+        ],
+        "missingP204": [
+          {
+            "field": "unitId",
+            "reason": "必填；P-204 按单元生成/消费"
+          },
+          {
+            "field": "kind",
+            "reason": "固定 'relearn'"
+          },
+          {
+            "field": "reasonLabel",
+            "reason": "固定 '错题回炉'"
+          },
+          {
+            "field": "title",
+            "reason": "回炉任务标题"
+          },
+          {
+            "field": "shortTitle",
+            "reason": "短标题"
+          },
+          {
+            "field": "minutes",
+            "reason": "max(5, min(20, 错题数×3))"
+          },
+          {
+            "field": "due",
+            "reason": "P-204 任务项 due 字段（当天）"
+          },
+          {
+            "field": "href",
+            "reason": "切片链接，可为空字符串"
+          }
+        ],
+        "mismatches": [
+          {
+            "field": "source",
+            "p209": "p209-v6-exam",
+            "canonicalP204": "relearn",
+            "canonicalP201": "dueQueue",
+            "detail": "source 不在 P-204/P-201 可接受枚举；来源痕迹只能另放未登记扩展或本地层"
+          },
+          {
+            "field": "taskId",
+            "p209": "p209-v6-review-2026-12-31（样例 id，且同一稿混用 id/taskId）",
+            "canonicalP204": "<unitId>-relearn（如 SX-4-4-relearn）",
+            "canonicalP201": "原样保留 taskId",
+            "detail": "缺 unitId 无法组成规范 taskId；整卷跨单元任务须按单元拆分或等下一版接口定义"
+          },
+          {
+            "field": "reasonCode",
+            "p209": "R2_RELEARN",
+            "canonicalP204": "R2_RELEARN",
+            "canonicalP201": "R2（source 同步为 dueQueue）",
+            "detail": "P-204 原值与 P-201 投影值不同，不能原样透传"
+          },
+          {
+            "field": "questionIds",
+            "p209": "整卷错题（样例 GK2026-SX-03）",
+            "canonicalP204": "当前 unitId 的 pending 题号数组",
+            "canonicalP201": "toTodayPlanItems 不投影该字段（P-201 item 字段表无 questionIds）",
+            "detail": "P-204 的 questionIds 按单元范围；跨节整卷题须按题关系映射到各自 unitId"
+          },
+          {
+            "field": "dueDate",
+            "p209": "固定日期 2026-12-31",
+            "canonicalP204": "任务出现当天的 due（today）",
+            "canonicalP201": "不投影 dueDate；日期由 todayPlan.date 表示",
+            "detail": "P-204 在 deriveDueQueue 内按当天计算，不把静态 dueDate 当契约字段"
+          },
+          {
+            "field": "status/passedAt/nextDue",
+            "p209": "本地 status=pending|passed|failed、passedAt、nextDue",
+            "canonicalP204": "无外部写入 status 字段；状态由客观证据/判定派生，nextDue 由 ReviewEngine 计算",
+            "canonicalP201": "不投影这些字段",
+            "detail": "P-209 应通过写入回炉 quiz_attempt（mode=relearn）让 P-204 重新判定，并读回 judgement/nextDue，不直接写 P-204 状态"
+          }
+        ],
+        "unregisteredLocalFields": [
+          {
+            "field": "dueDate",
+            "disposition": "保留在 P-209 本地 UI 层；不作为 P-204 item 字段"
+          },
+          {
+            "field": "status",
+            "disposition": "保留在 P-209 本地 UI 层；正式状态从 P-204 judgement 派生"
+          },
+          {
+            "field": "passedAt",
+            "disposition": "保留在 P-209 本地 UI 层；正式 passedAt 从 P-204 判定读取"
+          },
+          {
+            "field": "nextDue",
+            "disposition": "保留在 P-209 本地 UI 层；正式 nextDue 由 ReviewEngine 计算"
+          },
+          {
+            "field": "id",
+            "disposition": "与 taskId 二选一；对齐 P-204 时统一用 taskId"
+          }
+        ],
+        "readyForFormalP204Task": false,
+        "verdict": "P-209 的 reviewTask 是本地整卷回炉 UI 模型，不是 P-204 relearnTask / P-201 todayPlan item；缺 unitId/kind/title/shortTitle/minutes/reasonLabel/due/href 8 项且 source、taskId、投影口径均不一致，不能直接写入 P-204 或 P-201"
+      },
+      "adapterTemplate": {
+        "note": "P-209 不应直接写 P-204 状态或 P-201 item；先按 P-401 题关系把真题映射到 unitId，再把每次作答作为 quiz_attempt 交给 P-203/P-204 候选链路派生。",
+        "steps": [
+          "1. 每道客观题提交 -> 按 responseA 的 canonical quiz_attempt 写 P-203 事件（含 refs.questionId/subject/secId/typeId/level/unitId/evidenceMode=auto 与 value.mode/self/correct/result）。",
+          "2. P-204 deriveDueQueue 按 unitId + events + judgement 派生当前单元 R2_RELEARN 回炉任务；跨单元整卷错题按 unitId 分组，不能塞进单一整卷 taskId。",
+          "3. P-204 relearnTask 输出规范 taskId=<unitId>-relearn、kind=relearn、reasonCode=R2_RELEARN、source=relearn、minutes、due、href。",
+          "4. 需要进 P-201 todayPlan 时，由 P-204 toTodayPlanItems 投影为 reasonCode=R2、source=dueQueue、taskId 原样保留。",
+          "5. 回炉作答仍写 quiz_attempt（mode=relearn）；P-204 judgement 变为已过关/PASS_OBJECTIVE 才表示通过，nextDue 由 ReviewEngine 读取，不由 P-209 回写。"
+        ]
+      },
+      "requiredFixes": [
+        {
+          "code": "B-01",
+          "owner": "P-209",
+          "action": "把本地 reviewTask 与 P-204 输出分开：本地 dueDate/status/passedAt/nextDue 只留 UI；对契约侧只发 quiz_attempt 事件并读取 P-204 派生任务"
+        },
+        {
+          "code": "B-02",
+          "owner": "P-209",
+          "action": "给每道真题补 P-401 题关系映射（unitId/secId/typeId/level）；整卷回炉按 unitId 分组，不生成无 unitId 的整卷 taskId"
+        },
+        {
+          "code": "B-03",
+          "owner": "P-204",
+          "action": "保持 taskId=<unitId>-relearn、source=relearn、minutes、due、href 字段表；在交接单中显式声明外部不得写 status/nextDue"
+        },
+        {
+          "code": "B-04",
+          "owner": "P-204/P-201",
+          "action": "确认 P-201 投影固定 reasonCode='R2' + source='dueQueue'；整卷跨单元任务是否登记新 taskId 规范留待下一版接口，不先改枚举"
+        },
+        {
+          "code": "B-05",
+          "owner": "P-209",
+          "action": "若需保留来源痕迹（p209-v6-exam/examId），放本地层或待登记可选扩展；不得写进 source 枚举字段"
+        },
+        {
+          "code": "B-06",
+          "owner": "P-204/应用主线",
+          "action": "P-204 relearn-path 仍是候选未合入；待 P-401/主线合入并通过真实次日验收后，P-209 才能切正式接口"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "topic": "P-206",
+      "finding": "P-206 exam-structured 是 825 条知识卡与 40293 文本块的结构化考法资产；P-209 首棒真实真题库是 content/quiz 的 163 道 2026 湖北 A 级真题，P-209 自述正式 v2-split 合入 0 行、正式接入真题 0 题/0 科，且不拿 825 条知识卡当六科应试覆盖。",
+      "conclusion": "P-206→P-209 的既有路由只供知识卡考法/节点索引，不充当真题覆盖或真题作答证据；两条账分开记。P-209 暂不消费 P-206，无需强行建接。"
+    },
+    {
+      "topic": "P-208",
+      "finding": "P-208 stage-pack v0.1 scope 仅 SX/WL，slice 为 SX-4-4、nextUnit SX-4-5；P-209 是整卷应试闭环，不是阶段包切片，也未声明消费 P-208。",
+      "conclusion": "P-208 阶段包不能直接给整卷回炉提供切片边界；若 P-209 要做章节归因，须经 P-401 题关系把真题映射到 unitId，再按需读 P-208 slice。"
+    },
+    {
+      "topic": "P-201",
+      "finding": "P-201 todayPlan 只收 unitId/taskId/title/reasonCode(R1—R5)/minutes/source 枚举（dueQueue/slice/stage/self/phasePack）的条目；P-209 本地整卷 reviewTask 没有 unitId 且 source=p209-v6-exam、reasonCode=R2_RELEARN，不在 todayPlan 枚举内。",
+      "conclusion": "P-209 不得直接往 todayPlan 写任务；必须经 P-204 relearnTask→toTodayPlanItems 映射为 reasonCode=R2、source=dueQueue。P-201 五科补丁采用仍 PENDING 0/2。"
+    },
+    {
+      "topic": "P-205",
+      "finding": "P-205 v1.1 是知识节→工具/实验/资源的接口映射（全量 64 条），不存真题，也不提供作答证据；P-209 首棒未声明消费 P-205。",
+      "conclusion": "P-205 与 P-209 当前无直接数据流；如果后续要让应试错题跳到对应知识节的实验/工具，再以题关系映射为桥，不提前合表。"
+    },
+    {
+      "topic": "P-210",
+      "finding": "P-210 六科首学放行板当前 accepted 0/6、全 NOT_READY；P-209 应试闭环是独立专项，其 33 项隔离运行态断言与 163 题真题库不改变六科首学放行状态。",
+      "conclusion": "P-209 隔离样板通过不作为 P-210 首学放行证据；P-210 落卡仍按原调度推进。"
+    }
+  ],
+  "ownerActions": [
+    {
+      "owner": "P-209（独立应试专项，仅建议，不归本窗写）",
+      "actions": [
+        "按 A-01—A-04 修正隔离草约事件：证据模式移入 refs.evidenceMode:'auto'，at→ts，补齐信封六键、refs 派生字段与 value.mode/value.result。",
+        "按 B-01/B-02/B-05 将 reviewTask 保留在本地 UI 层，补真题→unitId/secId/typeId/level 映射，按单元适配 P-204，不直接写 P-204/P-201。",
+        "在 A-05/A-06 登记与 B-06 合入完成前，不接 P-203 正式存储、不覆盖正式 v2-split。"
+      ]
+    },
+    {
+      "owner": "P-203 / P-401 / 应用主线",
+      "actions": [
+        "A-05：在 learning-evidence.json 下一版登记建议可选字段并统一 G6 读侧门槛。",
+        "A-06：对 refs.examId、value.score/maxScore 给出登记或拒绝；给 GK2026 真题建正式题号与题关系映射。",
+        "A-07：完成 E04/E05 与契约同步前，接口仍按建议稿对待。"
+      ]
+    },
+    {
+      "owner": "P-204",
+      "actions": [
+        "B-03/B-04：交接单明确 relearnTask 字段表与不得外部写 status/nextDue；确认 P-201 投影 R2/dueQueue 不变。",
+        "B-06：按主线计划合入 relearn-path 候选并补真实次日验收；在此之前 P-209 只可在隔离样板模拟。"
+      ]
+    },
+    {
+      "owner": "P-200",
+      "actions": [
+        "只登记本应答单到 P-200 回执与状态；不改 P-209/P-203/P-204/P-201 正式文件、content、应用、契约。",
+        "待任一 owner 回传修正/adapter 样例或合入后，复核本单并更新矩阵 R12 对应证据；不将端到端 Ready 从 0 改为 1，除非有正式落盘与验收。"
+      ]
+    }
+  ],
+  "summary": {
+    "responsesTotal": 2,
+    "alignedTotal": 8,
+    "requiredFixesTotal": 13,
+    "p209EventContractRequired": 14,
+    "p209EventDraftPresent": 6,
+    "p209EventMissing": 8,
+    "p209EventGateMissing": 1,
+    "p209TaskP204FieldsRequired": 12,
+    "p209TaskDraftPresent": 4,
+    "p209TaskMissing": 8,
+    "p209EventDraftReady": false,
+    "p209TaskDraftReady": false,
+    "formalEndToEndReady": 0,
+    "matrixRoute": "R12",
+    "matrixRouteStage": "handoff-index-ready",
+    "matrixRouteEndToEndReady": false,
+    "p209FormalV2SplitRealQuestions": 0,
+    "p209IsolatedSampleClaimsPass": true,
+    "boundaryTopics": 5
+  }
+}

@@ -1,0 +1,202 @@
+2026-12-30 20:18 P-200→P-209 接口需求应答验收实跑输出
+cwd: E:\高中系统工程
+
+=== P209接口应答 checker ===
+node 学业工作台/盘点/项目体系/回执/P-200/p209-interface-response/check-p200-p209-interface-response.mjs
+PASS JSON 产物存在 | 回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.json
+PASS Markdown 产物存在 | 回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.md
+PASS schema 正确 | shouzhong/p200/p209-interface-response/v0.1
+PASS 标题含 P-200→P-209 接口需求应答 | 2026-12-30 P-200→P-209 接口需求应答单（首棒草约对齐：P-203 证据事件 + P-204 回炉任务）
+PASS generatedAt 为 +08:00 ISO 时间 | 2026-12-30T20:18:14+08:00
+PASS 所有权声明保留 P-209 独立/不写/不验收边界 | P-209 自 2026-12-30 19:40 起为独立按需应试专项，由应试专项窗口负责；P-200 只读其 20:0
+PASS 边界声明只读且不写上游
+PASS 源文件 pin 共 10 项且 ID 唯一 | 10
+PASS 源文件未变 S01 README.md | fa54a1a032bd
+PASS 源文件未变 S02 20261230-六科应试覆盖与缺口账.md | 83e01550e695
+PASS 源文件未变 S03 20261230-应试专项首棒-质量真相与数学真实闭环.md | e533a67d504b
+PASS 源文件未变 S04 evidence-interface-suggestion.md | e7ffcbda85bf
+PASS 源文件未变 S05 objective-attempt-接口示例.md | 01f7527f90fc
+PASS 源文件未变 S06 relearn-path.mjs | 78d65831673e
+PASS 源文件未变 S07 todayPlan-contract-v0.3.md | 6661e207db4f
+PASS 源文件未变 S08 todayPlan-contract-v0.4.md | 8d06522977c4
+PASS 源文件未变 S09 learning-evidence.json | 0e89a855e5fd
+PASS 源文件未变 S10 20261230-P200专题数据信息能力互通矩阵.json | 3b532f2debbb
+PASS 所有源文件指纹与当前一致
+PASS 源口径仍存在 README.md :: evidenceMode:'auto'
+PASS 源口径仍存在 README.md :: refs:{questionId, examId}
+PASS 源口径仍存在 README.md :: source:'p209-v6-exam'
+PASS 源口径仍存在 objective-attempt-接口示例.md :: refs.evidenceMode==='auto'
+PASS 源口径仍存在 relearn-path.mjs :: unitId + '-relearn'
+PASS 源口径仍存在 relearn-path.mjs :: source: 'relearn'
+PASS 源口径仍存在 relearn-path.mjs :: it.reasonCode === 'R2_RELE
+PASS 源口径仍存在 todayPlan-contract-v0.3.md :: R2_RELEARN → reasonCode:'R
+PASS 源口径仍存在 relearn-path.mjs :: source = dueTask ? 'dueQue
+PASS 源口径仍存在 learning-evidence.json :: kind='quiz_attempt'
+PASS 源口径仍存在 learning-evidence.json :: "value.result"
+PASS P-209 提问摘要含两条接口草约
+PASS P-209 事件草约原文记录 evidenceMode/at/examId
+PASS P-209 回炉草约原文记录 source/status
+PASS P-209 状态写明正式 v2-split 合入 0 行
+PASS 应答 2 条且顺序 A/B | A,B
+PASS A 方向 P-209→P-203 | P-209 → P-203
+PASS B 方向 P-209→P-204→P-201 | P-209 → P-204 → P-201
+PASS A/B 结论均为不可直接接线
+PASS A/B 对齐项非空 | 4/4
+PASS A 必做修正含 A-01—A-07 且编号唯一 | A-01,A-02,A-03,A-04,A-05,A-06,A-07
+PASS B 必做修正含 B-01—B-06 且编号唯一 | B-01,B-02,B-03,B-04,B-05,B-06
+PASS 事件草约命中 kind/refs.questionId/value.self/value.correct | kind,refs,value,refs.questionId,value.self,value.correct
+PASS 事件缺 8 个契约必填字段 | id,ts,sessionId,refs.subject,refs.secId,refs.typeId,value.mode,value.result
+PASS G6 门槛字段 refs.evidenceMode 缺失 | refs.evidenceMode
+PASS 事件错位 2 项 evidenceMode@topLevel/at@topLevel | evidenceMode@topLevel,at@topLevel
+PASS 事件未登记扩展 3 项 examId/score/maxScore | refs.examId,value.score,value.maxScore
+PASS 事件语义纠偏 3 项（objective_attempt 非 kind 等）
+PASS 事件草约 ready=false | false
+PASS A canonicalSpec 信封六键与 G6 门槛
+PASS A 待登记字段 6 项 | refs.evidenceMode,refs.taskId,refs.nodeIds,value.gradedBy,value.answerRuleVersion,value.response
+PASS A adapter 模板含信封/refs.evidenceMode/value.result/mode
+PASS A adapter 模板标注占位符不伪造
+PASS 回炉草约命中 taskId/reasonCode/questionIds/source | taskId,reasonCode,questionIds,source
+PASS 回炉缺 8 个 P-204 字段 | unitId,kind,reasonLabel,title,shortTitle,minutes,due,href
+PASS 回炉不一致 6 项 | source,taskId,reasonCode,questionIds,dueDate,status/passedAt/nextDue
+PASS 所有不一致项含 P-204 与 P-201 两列
+PASS 回炉本地未登记字段 5 项 | dueDate,status,passedAt,nextDue,id
+PASS 回炉草约 ready=false | false
+PASS B P-204 规范 taskId=<unitId>-relearn 且 source=relearn
+PASS B P-201 投影 reasonCode=R2 且 source=dueQueue
+PASS B 接线步骤 5 步含问卷事件与 R2 投影
+PASS 其他专题边界覆盖 P-201/P-205/P-206/P-208/P-210 | P-206,P-208,P-201,P-205,P-210
+PASS 每条边界有事实与结论
+PASS P-206 边界写明 825 知识卡 vs 163 真题、不混账
+PASS P-201 边界写明不得直接写 todayPlan 与 PENDING 0/2
+PASS 分工覆盖 P-209/P-203/P-204/P-200 四组 | P-209（独立,P-203 / ,P-204,P-200
+PASS summary 应答 2 条/修正 13 条 | 2/13
+PASS summary 事件必填 14 命中 6 缺 8、门槛缺 1 | 6/14 missing=8
+PASS summary 回炉字段 12 命中 4 缺 8 | 4/12 missing=8
+PASS summary 两个草约 ready=false、正式端到端 0/2 | e2e=0/2
+PASS summary 标注矩阵 R12 且未改 ready | R12/handoff-index-ready/false
+PASS summary 边界 5 条且对齐项 8 条 | 5/8
+PASS MD 含 0/A/B/C/D/E 五段
+PASS MD 含 8/14 与 8/12 审计数字
+PASS MD 含 A-01—A-07 与 B-01—B-06
+PASS MD 含 P-209 独立/边界声明与 0/2
+PASS MD 含 10 条源文件 SHA 指纹 | 10
+PASS MD 无 undefined 输出
+PASS 矩阵 R12 仍为 handoff-index-ready 且 ready=false | handoff-index-ready/false
+PASS P-200 状态 lastReceipt 指向本轮应答回执 | 回执/P-200/20261230-20点P209接口应答回执.md
+PASS P-200 状态 nextAction 登记 P209 接口应答
+PASS P-200 状态 notes 追加本接记录
+PASS P-200 状态 focus 未塞入 P-209 | P-205,P-203,P-204,P-201,P-208,P-210,P-206
+PASS 本轮回执存在且含关键结论 | 回执/P-200/20261230-20点P209接口应答回执.md
+PASS 验收实跑输出已生成（由本轮命令落盘） | 回执/P-200/20261230-20点P209接口应答验收实跑输出.txt
+
+RESULT PASS 85/85
+exit 0
+
+=== 矩阵 checker 回归 ===
+node 学业工作台/盘点/项目体系/回执/P-200/topic-interop-matrix/check-p200-topic-interop-matrix.mjs
+PASS 产物存在 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json
+PASS 产物存在 回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.md
+PASS schema 正确
+PASS 所有权声明保留 P-209 移交边界 | P-209 已按总装 2026-12-30 19:40 插记划归独立按需专项对话「应试专项」统筹；P-200 仅保留 P
+PASS 边界声明只读
+PASS 专题集合 8 个（7 直属/统筹 + P-209 外部） | P-201,P-203,P-204,P-205,P-206,P-208,P-209,P-210
+PASS 统计口径正确 | 7+1
+PASS 专题 P-201 状态文件存在 | 状态/P-201.json
+PASS 专题 P-201 关键产物存在 | 3 项
+PASS 专题 P-201 能力/依赖/缺口非空
+PASS 专题 P-203 状态文件存在 | 状态/P-203.json
+PASS 专题 P-203 关键产物存在 | 3 项
+PASS 专题 P-203 能力/依赖/缺口非空
+PASS 专题 P-204 状态文件存在 | 状态/P-204.json
+PASS 专题 P-204 关键产物存在 | 2 项
+PASS 专题 P-204 能力/依赖/缺口非空
+PASS 专题 P-205 状态文件存在 | 状态/P-205.json
+PASS 专题 P-205 关键产物存在 | 3 项
+PASS 专题 P-205 能力/依赖/缺口非空
+PASS 专题 P-206 状态文件存在 | 状态/P-206.json
+PASS 专题 P-206 关键产物存在 | 3 项
+PASS 专题 P-206 能力/依赖/缺口非空
+PASS 专题 P-208 状态文件存在 | 状态/P-208.json
+PASS 专题 P-208 关键产物存在 | 3 项
+PASS 专题 P-208 能力/依赖/缺口非空
+PASS 专题 P-210 状态文件存在 | 状态/P-210.json
+PASS 专题 P-210 关键产物存在 | 3 项
+PASS 专题 P-210 能力/依赖/缺口非空
+PASS 专题 P-209 状态文件存在 | 状态/P-209.json
+PASS 专题 P-209 关键产物存在 | 2 项
+PASS 专题 P-209 能力/依赖/缺口非空
+PASS P-209 标为外部专题且不归本窗 | 外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收
+PASS P-209 接口索引 4 owner / 25 文件
+PASS 总线 6 条且编号 B1—B6 | B1,B2,B3,B4,B5,B6
+PASS 总线证据/阻塞/下一步非空
+PASS 路由 13 条且编号唯一 | R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13
+PASS 路由端点均在专题/外部协作方清单内
+PASS 端到端 Ready 0/13 如实记录 | recorded=0 live=0
+PASS 路由阶段计数与汇总一致 | {"contract-sample":2,"candidate":2,"partial":1,"consumer-pending":1,"provider-ready":1,"proposal-only":1,"blocked":2,"pending-adoption":2,"handoff-index-ready":1}
+PASS 路由证据与阻塞非空
+PASS P-209 路由 handoff 不计入端到端 Ready
+PASS P-205 实算全量 64=24/25/1/14 | {"available":24,"repair":25,"waiting":1,"none":14,"total":64}
+PASS P-205 实算六节子集 52=21/17/1/13 | {"available":21,"repair":17,"waiting":1,"none":13,"total":52}
+PASS 矩阵 P-205 全量计数一致
+PASS 矩阵 P-205 六节子集计数一致
+PASS P-206 manifest 825/7896/1796 | 825/7896/1796
+PASS P-206 六科 819 + unassigned 6 = 825
+PASS 矩阵 P-206 计数一致 | {"totalRecords":825,"slices":7896,"templateParts":1796,"textBlocks":40293,"missingPlaceholders":218}
+PASS P-203 候选 25 道一致 | candidate-pending-review items=25
+PASS P-204 回炉结果 89/89 且真实次日未取到 | 待核：未取到真实次日证据
+PASS P-204 todayPlan v0.2 联调 11/11
+PASS P-208 scope 覆盖 SX/WL | SX,WL
+PASS P-208 slice/units/nextUnit 正确
+PASS 六科放行板 6 行
+PASS 六科实算 READY 0/6
+PASS 六科 P-211 行存在 | P-211
+PASS 六科 P-211 节/科对应 | 语文 YW-1-1
+PASS 六科 P-211 P-205 计数一致 | {"total":4,"available":1,"repair":0,"waiting":0,"none":3}
+PASS 六科 P-211 P-208 scope 一致
+PASS 六科 P-211 今日链/证据/题卡一致
+PASS 六科 P-212 行存在 | P-212
+PASS 六科 P-212 节/科对应 | 数学 SX-4-4
+PASS 六科 P-212 P-205 计数一致 | {"total":5,"available":2,"repair":2,"waiting":1,"none":0}
+PASS 六科 P-212 P-208 scope 一致
+PASS 六科 P-212 今日链/证据/题卡一致
+PASS 六科 P-213 行存在 | P-213
+PASS 六科 P-213 节/科对应 | 英语 YY-0-2
+PASS 六科 P-213 P-205 计数一致 | {"total":4,"available":0,"repair":0,"waiting":0,"none":4}
+PASS 六科 P-213 P-208 scope 一致
+PASS 六科 P-213 今日链/证据/题卡一致
+PASS 六科 P-214 行存在 | P-214
+PASS 六科 P-214 节/科对应 | 物理 WL-3-4
+PASS 六科 P-214 P-205 计数一致 | {"total":10,"available":3,"repair":4,"waiting":0,"none":3}
+PASS 六科 P-214 P-208 scope 一致
+PASS 六科 P-214 今日链/证据/题卡一致
+PASS 六科 P-215 行存在 | P-215
+PASS 六科 P-215 节/科对应 | 化学 HX-1-2
+PASS 六科 P-215 P-205 计数一致 | {"total":16,"available":9,"repair":6,"waiting":0,"none":1}
+PASS 六科 P-215 P-208 scope 一致
+PASS 六科 P-215 今日链/证据/题卡一致
+PASS 六科 P-216 行存在 | P-216
+PASS 六科 P-216 节/科对应 | 生物 SW-1-2
+PASS 六科 P-216 P-205 计数一致 | {"total":13,"available":6,"repair":5,"waiting":0,"none":2}
+PASS 六科 P-216 P-208 scope 一致
+PASS 六科 P-216 今日链/证据/题卡一致
+PASS 六科年级映射 P-211—P-216 无缺 | P-211,P-212,P-213,P-214,P-215,P-216
+PASS P-209 索引 4 owner / 25 文件 / 0 缺失 | 25
+PASS 探针 P-201-check live exit 0 且已登记 | live=0 recorded=0
+PASS 探针 P-205-check live exit 0 且已登记 | live=0 recorded=0
+PASS 探针 P-206-check live exit 0 且已登记 | live=0 recorded=0
+PASS 探针 P-206 文本块=40293 | live=40293
+PASS 探针 P-208-check live exit 0 且已登记 | live=0 recorded=0
+PASS 探针 P-200-P209-interface-check live exit 0 且已登记 | live=0 recorded=0
+PASS 矩阵 probes 全部 exit 0 | P-201-check:0,P-205-check:0,P-206-check:0,P-208-check:0,P-200-P209-interface-check:0
+PASS 优先级动作 I-01—I-08
+PASS Markdown 含关键章节与口径
+
+check-p200-topic-interop-matrix: PASS 96/96
+exit 0
+
+=== P-200 portfolio 回归 ===
+node 学业工作台/盘点/项目体系/回执/P-200/check-p200-portfolio.mjs
+check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则
+六科回执: P-211:回执/P-211/20261229-P211首棒-只读样板回执.md | P-212:回执/P-212/20261229-P212首棒-回执.md | P-213:回执/P-213/20261229-P213首棒-只读样板回执.md | P-214:回执/P-214/20261229-P214首棒-回执.md | P-215:回执/P-215/20261229-P215首棒-只读样板回执.md | P-216:回执/P-216/20261229-P216首棒-只读样板回执.md
+exit 0
+

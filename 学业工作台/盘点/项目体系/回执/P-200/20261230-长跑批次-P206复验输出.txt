@@ -1,0 +1,5 @@
+check-exam-structured: PASS（通过 60 / 共 60，失败 0）
+records=825 subjects=YW:46 SX:76 YY:68 WL:363 HX:15 SW:251 unassigned:6
+内容统计：slices=7896 templateParts=1796 maxSlice=118 over120=0 longSlice=0 stepsMissing=13 examplesMissing=192
+E04 渲染：825/825 文本块=40293 最大块=118 超阈值块=0 缺失占位=218
+sha256: schema=a0a36443f816beb58cc81e854fdd56787debc19c4a37e73d4846873de11d304a meta=65c5cb7630c66079c9684ec2c578ce3d0931f10697b9901c35c159a5336f9f4b

@@ -1,0 +1,807 @@
+{
+  "schema": "shouzhong/p200/p210-six-subject-interface-closeout/v0.1",
+  "date": "2026-12-30",
+  "status": "只读收口接口单（No formal P-210 landing）",
+  "source": [
+    "回执/P-205/unitId-targetId-map.v1.1.json",
+    "回执/P-209/六科九面样板数据-v0.1.json",
+    "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json",
+    "回执/P-200/proposals/20261230-P210六节首学就绪度记分卡.json",
+    "content/knowledge/exam-structured/*.json"
+  ],
+  "summary": {
+    "linksTotal": 52,
+    "available": 21,
+    "repair": 17,
+    "waiting": 1,
+    "none": 13,
+    "confirmedQuestionCardMaps": 0,
+    "candidateQuestionCardMaps": 12
+  },
+  "mainlineConsume": {
+    "links": "回执/P-205/unitId-targetId-map.v1.1.json（正式 v1.1；六节 52 条）",
+    "runCards": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/（只读草案；正式落盘待授权）",
+    "questionCardMap": "无已确认映射；只有回执/P-200/proposals/20261230-P210题卡映射建议-草案.json（候选）",
+    "acceptanceCommands": [
+      "node 回执/P-200/subagents/复核-P210六科首棒-20261230/check-p210-six-subjects-review.mjs",
+      "node 回执/P-200/check-p210-question-card-map.mjs",
+      "node 回执/P-200/check-p210-first-run-readiness.mjs",
+      "node 回执/P-200/check-p210-candidate-card-quality-audit.mjs"
+    ]
+  },
+  "sections": [
+    {
+      "sectionId": "YW-1-1",
+      "projectId": "P-211",
+      "subject": "语文",
+      "sectionTitle": "沁园春·长沙",
+      "book": "语文·必修上册",
+      "sample": {
+        "questionId": "deepen-KK.v1.json#items[57]",
+        "title": "沁园春长沙名句默写",
+        "status": "quarantine（隔离区自编题，未准入）",
+        "source": "content/quarantine/quiz/deepen-KK.v1.json"
+      },
+      "links": {
+        "total": 4,
+        "available": 1,
+        "repair": 0,
+        "waiting": 0,
+        "none": 3,
+        "idsByStatus": {
+          "可用": [
+            "1"
+          ],
+          "待修": [],
+          "待接": [],
+          "无配套": [
+            null,
+            null,
+            null
+          ]
+        },
+        "problemLinks": []
+      },
+      "gaps": [
+        {
+          "id": "YW-1-1-G01",
+          "kind": "no-question-map-entry",
+          "detail": "content/learning/question-map.json 的 bySection 无 YW-1-1，entries 命中 0 条 → 题目—节—题型挂接缺位。",
+          "returnTo": "P-402 / P-401 / P-206"
+        },
+        {
+          "id": "YW-1-1-G02",
+          "kind": "no-types-definition",
+          "detail": "content/learning/types.json 无 YW-1-1 节（语文节无题型定义）。",
+          "returnTo": "P-206 / P-402"
+        },
+        {
+          "id": "YW-1-1-G03",
+          "kind": "candidate-in-quarantine",
+          "detail": "样板题「沁园春长沙名句默写」仅见 content/quarantine/quiz/deepen-KK.v1.json items[57]（隔离区、自编题、meta 标“已核”），非准入题；无 exam-chain intent/path/skill 记录。",
+          "returnTo": "P-400（准入）/ P-206（考法结构化）"
+        }
+      ],
+      "owners": [
+        "P-402",
+        "P-401",
+        "P-206",
+        "P-400（准入）",
+        "P-206（考法结构化）"
+      ],
+      "questionCardMap": {
+        "confirmed": [],
+        "confirmedCount": 0,
+        "candidates": [
+          {
+            "examId": "P206-EXAM-0737",
+            "cardId": "YW-B04-09",
+            "name": "情境化名句默写",
+            "role": "primary",
+            "strength": "medium",
+            "rationale": "同主题名句默写考法卡，但为通用情境化默写，不是《沁园春·长沙》专属"
+          }
+        ],
+        "statusNote": "全部为候选建议，直接命中 0/6；须 P-206/P-300 确认后才可称已确认"
+      },
+      "readiness": {
+        "score": 1,
+        "maxScore": 7,
+        "priority": "后",
+        "blockers": [
+          "sampleUsable",
+          "typesDefined",
+          "activeQuestionMap",
+          "nodeCardsNonEmpty",
+          "examChainIntent",
+          "examCardMapConfirmed"
+        ],
+        "nextStep": "P-400 先准入样板题；P-206/P-402 补本节题型定义；P-402/P-401 补 question-map 与节点卡。"
+      },
+      "quality": {
+        "primary": "P206-EXAM-0737",
+        "primaryExamplesMissing": false,
+        "reviewPending": "1/1"
+      },
+      "acceptance": {
+        "runCardCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs 回执/P-211 --only=YW-1-1（落盘后）",
+        "sampleRunCard": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/YW-1-1-学习节运行卡.md（草案样本，未落盘）"
+      }
+    },
+    {
+      "sectionId": "YY-0-2",
+      "projectId": "P-213",
+      "subject": "英语",
+      "sectionTitle": "Reading and Thinking",
+      "book": "英语·必修第一册",
+      "sample": {
+        "questionId": "QJ-YY-YD-002-01",
+        "title": "First Impressions — Han Jing 第一天结束时的感受",
+        "status": "quarantine（隔离区，未准入）",
+        "source": "content/quarantine/quiz/quiz.json"
+      },
+      "links": {
+        "total": 4,
+        "available": 0,
+        "repair": 0,
+        "waiting": 0,
+        "none": 4,
+        "idsByStatus": {
+          "可用": [],
+          "待修": [],
+          "待接": [],
+          "无配套": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "problemLinks": []
+      },
+      "gaps": [
+        {
+          "id": "YY-0-2-G01",
+          "kind": "no-question-map-entry",
+          "detail": "content/learning/question-map.json 的 bySection 无 YY-0-2，entries 命中 0 条 → 题目—节—题型挂接缺位。",
+          "returnTo": "P-402 / P-401 / P-206"
+        },
+        {
+          "id": "YY-0-2-G02",
+          "kind": "no-types-definition",
+          "detail": "content/learning/types.json 无 YY-0-2 节（英语节无题型定义）。",
+          "returnTo": "P-206 / P-402"
+        },
+        {
+          "id": "YY-0-2-G03",
+          "kind": "candidate-in-quarantine",
+          "detail": "样板题 QJ-YY-YD-002-01 仅见 content/quarantine/quiz/quiz.json（隔离区）；src 英语必修第一册 PDF p.10（Welcome Unit Reading and Thinking）；无 exam-chain intent/path/skill 记录。",
+          "returnTo": "P-400（准入）/ P-206（考法结构化）"
+        }
+      ],
+      "owners": [
+        "P-402",
+        "P-401",
+        "P-206",
+        "P-400（准入）",
+        "P-206（考法结构化）"
+      ],
+      "questionCardMap": {
+        "confirmed": [],
+        "confirmedCount": 0,
+        "candidates": [
+          {
+            "examId": "P206-EXAM-0762",
+            "cardId": "YY-B02-03",
+            "name": "推理判断题",
+            "role": "primary",
+            "strength": "weak",
+            "rationale": "样例题问人物感受推断，与推理判断题题型相近；非文本专属"
+          },
+          {
+            "examId": "P206-EXAM-0760",
+            "cardId": "YY-B02-01",
+            "name": "细节理解题",
+            "role": "secondary",
+            "strength": "weak",
+            "rationale": "若按定位原文细节作答口径，可参考细节理解题；二选一需 P-300/P-206 定"
+          }
+        ],
+        "statusNote": "全部为候选建议，直接命中 0/6；须 P-206/P-300 确认后才可称已确认"
+      },
+      "readiness": {
+        "score": 1,
+        "maxScore": 7,
+        "priority": "后",
+        "blockers": [
+          "sampleUsable",
+          "typesDefined",
+          "activeQuestionMap",
+          "nodeCardsNonEmpty",
+          "examChainIntent",
+          "examCardMapConfirmed"
+        ],
+        "nextStep": "P-400 先准入样板题；P-206/P-402 补本节题型定义；P-402/P-401 补 question-map 与节点卡。"
+      },
+      "quality": {
+        "primary": "P206-EXAM-0762",
+        "primaryExamplesMissing": true,
+        "reviewPending": "2/2"
+      },
+      "acceptance": {
+        "runCardCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs 回执/P-213 --only=YY-0-2（落盘后）",
+        "sampleRunCard": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/YY-0-2-学习节运行卡.md（草案样本，未落盘）"
+      }
+    },
+    {
+      "sectionId": "SX-4-4",
+      "projectId": "P-212",
+      "subject": "数学",
+      "sectionTitle": "4.4 对数函数",
+      "book": "数学·必修第一册",
+      "sample": {
+        "questionId": "TEXTBOOK-SX-57",
+        "title": "4.4 对数函数 习题 第1题（求定义域）",
+        "status": "active（question-map TEXTBOOK-SX-57，2026-12-27 主线异源复核）",
+        "source": "content/quiz/banks/textbook-SX.json"
+      },
+      "links": {
+        "total": 5,
+        "available": 2,
+        "repair": 2,
+        "waiting": 1,
+        "none": 0,
+        "idsByStatus": {
+          "可用": [
+            "51",
+            "199"
+          ],
+          "待修": [
+            "graph",
+            "formula"
+          ],
+          "待接": [
+            "数学演示.html#explog"
+          ],
+          "无配套": []
+        },
+        "problemLinks": [
+          {
+            "targetType": "tool",
+            "targetId": "graph",
+            "status": "待修",
+            "owner": "P-303 图像数形（消费参数/预设深链）/ P-301 工具布局（参数透传；graph 登记）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "formula",
+            "status": "待修",
+            "owner": "P-303 图像数形 / P-301 工具布局"
+          },
+          {
+            "targetType": "lab-anchor",
+            "targetId": "数学演示.html#explog",
+            "status": "待接",
+            "owner": "P-301 工具布局（登记数学演示工具或入口）/ P-315 数学演示（保持 #explog 锚点）"
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "id": "SX-4-4-G01",
+          "kind": "no-exam-chain",
+          "detail": "样板题 TEXTBOOK-SX-57 在 content/exam/intents|paths|skills 无对应记录（现有唯一 exam-chain 记录属 QJ-SX-FX-031-37）；九面第 1—4 面由题干+解析+题型定义派生，“考察方向 dim / 技能 failureModes”等结构化字段缺位。",
+          "returnTo": "P-206"
+        },
+        {
+          "id": "SX-4-4-G02",
+          "kind": "needs-repair-items",
+          "detail": "SX-4-4 的 38 条中 9 条 needs-repair（missing-answer、missing-solution），本样板题 TEXTBOOK-SX-57 为 29 条 active 之一。",
+          "returnTo": "P-402 / P-401"
+        }
+      ],
+      "owners": [
+        "P-206",
+        "P-402",
+        "P-401"
+      ],
+      "questionCardMap": {
+        "confirmed": [],
+        "confirmedCount": 0,
+        "candidates": [
+          {
+            "examId": "P206-EXAM-0294",
+            "cardId": "SX-GN-015",
+            "name": "定义域",
+            "role": "primary",
+            "strength": "strong",
+            "rationale": "样例题直接求函数定义域，考法卡名与设问一致"
+          },
+          {
+            "examId": "P206-EXAM-0311",
+            "cardId": "SX-GN-115",
+            "name": "常用对数",
+            "role": "secondary",
+            "strength": "strong",
+            "rationale": "根号内 log₂x 需真数>0，属常用对数定义域约束"
+          },
+          {
+            "examId": "P206-EXAM-0317",
+            "cardId": "SX-GN-125",
+            "name": "自然对数",
+            "role": "secondary",
+            "strength": "medium",
+            "rationale": "同节对数函数族参考；样例题底数 0.5/2 为常用/换底范畴，作补充"
+          }
+        ],
+        "statusNote": "全部为候选建议，直接命中 0/6；须 P-206/P-300 确认后才可称已确认"
+      },
+      "readiness": {
+        "score": 5,
+        "maxScore": 7,
+        "priority": "首推",
+        "blockers": [
+          "examChainIntent",
+          "examCardMapConfirmed"
+        ],
+        "nextStep": "最接近首学：P-206/P-300 确认定义域考法卡映射与 exam-chain intent，即可用 active 题 TEXTBOOK-SX-57 试跑首学。"
+      },
+      "quality": {
+        "primary": "P206-EXAM-0294",
+        "primaryExamplesMissing": false,
+        "reviewPending": "3/3"
+      },
+      "acceptance": {
+        "runCardCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs 回执/P-212 --only=SX-4-4（落盘后）",
+        "sampleRunCard": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/SX-4-4-学习节运行卡.md（草案样本，未落盘）"
+      }
+    },
+    {
+      "sectionId": "WL-3-4",
+      "projectId": "P-214",
+      "subject": "物理",
+      "sectionTitle": "4 力的合成和分解",
+      "book": "物理·必修第一册",
+      "sample": {
+        "questionId": "TEXTBOOK-WL-143",
+        "title": "4 力的合成和分解 教材习题（合力范围与极值）",
+        "status": "needs-repair（question-map TEXTBOOK-WL-143，missing-answer、missing-solution）",
+        "source": "content/quiz/banks/textbook-WL.json"
+      },
+      "links": {
+        "total": 10,
+        "available": 3,
+        "repair": 4,
+        "waiting": 0,
+        "none": 3,
+        "idsByStatus": {
+          "可用": [
+            "WL-06",
+            "分步演示.html#WL-06",
+            "实验目录.html#exp-WL-06"
+          ],
+          "待修": [
+            "物理演示.html#equilibrium",
+            "lab-phy",
+            "lab-catalog",
+            "71"
+          ],
+          "待接": [],
+          "无配套": [
+            null,
+            null,
+            null
+          ]
+        },
+        "problemLinks": [
+          {
+            "targetType": "lab-anchor",
+            "targetId": "物理演示.html#equilibrium",
+            "status": "待修",
+            "owner": "P-312 物理演示（保留锚点）/ P-301 工具布局（hash 透传）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-phy",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash / from）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-catalog",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash）"
+          },
+          {
+            "targetType": "resource",
+            "targetId": "71",
+            "status": "待修",
+            "owner": "P-402 内容治理 / 主线合入（候选见 变更清单.md）"
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "id": "WL-3-4-G01",
+          "kind": "no-answer-solution",
+          "detail": "WL-3-4 的 7 条教材题全部 needs-repair（missing-answer、missing-solution）；样板题 TEXTBOOK-WL-143 题库 hasAnswer=false、hasSolution=false → 「处理路径」「核心判断依据」两面标 gap。隔离库另有同考点带解析候选（quiz.json QD-WL-LX-043-15、WL-TK-018 等），未准入、未挂 question-map，只作 P-402 修复参照，不能代填本题。",
+          "returnTo": "P-402（修复）/ P-401（准入）"
+        },
+        {
+          "id": "WL-3-4-G02",
+          "kind": "no-node-card",
+          "detail": "content/learning/node-card.json WL-3-4 nodes={}；content/knowledge/map.json WL-3-4 nodes=[] → 节内无知识点节点卡，涉及概念只能依节级 errors 与题型关键词（evidenceLevel=section）。",
+          "returnTo": "P-402 / P-206"
+        },
+        {
+          "id": "WL-3-4-G03",
+          "kind": "no-exam-chain",
+          "detail": "无 content/exam/intents|paths|skills 记录。",
+          "returnTo": "P-206"
+        }
+      ],
+      "owners": [
+        "P-402（修复）",
+        "P-401（准入）",
+        "P-402",
+        "P-206"
+      ],
+      "questionCardMap": {
+        "confirmed": [],
+        "confirmedCount": 0,
+        "candidates": [
+          {
+            "examId": "P206-EXAM-0380",
+            "cardId": "WL-GN-049",
+            "name": "力的合成",
+            "role": "primary",
+            "strength": "strong",
+            "rationale": "样例题为两力合力范围与极值，与力的合成考法卡直接同主题"
+          },
+          {
+            "examId": "P206-EXAM-0344",
+            "cardId": "WL-GN-002",
+            "name": "共点力",
+            "role": "secondary",
+            "strength": "medium",
+            "rationale": "两力合成属共点力情境，作补充参考"
+          }
+        ],
+        "statusNote": "全部为候选建议，直接命中 0/6；须 P-206/P-300 确认后才可称已确认"
+      },
+      "readiness": {
+        "score": 1,
+        "maxScore": 7,
+        "priority": "后",
+        "blockers": [
+          "sampleUsable",
+          "activeQuestionMap",
+          "nineFacesFull",
+          "nodeCardsNonEmpty",
+          "examChainIntent",
+          "examCardMapConfirmed"
+        ],
+        "nextStep": "P-402/P-401 先修 7 条题缺失答案/解析（含样板题）并补 2 个九面 gap；P-402/P-206 补节点卡，再谈首学。"
+      },
+      "quality": {
+        "primary": "P206-EXAM-0380",
+        "primaryExamplesMissing": false,
+        "reviewPending": "2/2"
+      },
+      "acceptance": {
+        "runCardCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs 回执/P-214 --only=WL-3-4（落盘后）",
+        "sampleRunCard": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/WL-3-4-学习节运行卡.md（草案样本，未落盘）"
+      }
+    },
+    {
+      "sectionId": "HX-1-2",
+      "projectId": "P-215",
+      "subject": "化学",
+      "sectionTitle": "第二节 离子反应",
+      "book": "化学·必修第一册",
+      "sample": {
+        "questionId": "deepen-KK.v1.json#items[28]",
+        "title": "离子大量共存判断",
+        "status": "quarantine（隔离区自编题，未准入）",
+        "source": "content/quarantine/quiz/deepen-KK.v1.json"
+      },
+      "links": {
+        "total": 16,
+        "available": 9,
+        "repair": 6,
+        "waiting": 0,
+        "none": 1,
+        "idsByStatus": {
+          "可用": [
+            "HX-LAB-1.2",
+            "HX-LAB-1.3",
+            "分步演示.html#HX-LAB-1.2",
+            "分步演示.html#HX-LAB-1.3",
+            "实验目录.html#exp-HX-LAB-1.2",
+            "实验目录.html#exp-HX-LAB-1.3",
+            "nacl",
+            "22",
+            "84"
+          ],
+          "待修": [
+            "化学演示.html#chem-exam@hxion",
+            "lab-chem",
+            "lab-catalog",
+            "lab-catalog",
+            "lab-model",
+            "graph"
+          ],
+          "待接": [],
+          "无配套": [
+            null
+          ]
+        },
+        "problemLinks": [
+          {
+            "targetType": "lab-anchor",
+            "targetId": "化学演示.html#chem-exam@hxion",
+            "status": "待修",
+            "owner": "P-313 化学实验演示（保留 #chem-exam@hxion 锚点）/ P-301 工具布局（hash 透传）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-chem",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash / from）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-catalog",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-catalog",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-model",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "graph",
+            "status": "待修",
+            "owner": "P-303 图像数形（消费参数/预设深链）/ P-301 工具布局（参数透传；graph 登记）"
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "id": "HX-1-2-G01",
+          "kind": "candidate-in-quarantine",
+          "detail": "样板题「离子大量共存判断」仅见 content/quarantine/quiz/deepen-KK.v1.json items[28]（隔离区、自编题、meta 标“已核”），非准入题。",
+          "returnTo": "P-400 / P-401"
+        },
+        {
+          "id": "HX-1-2-G02",
+          "kind": "needs-repair-items",
+          "detail": "question-map HX-1-2 的 9 条教材题全部 needs-repair（missing-answer、missing-solution）。",
+          "returnTo": "P-402 / P-401"
+        },
+        {
+          "id": "HX-1-2-G03",
+          "kind": "no-exam-chain",
+          "detail": "无 content/exam/intents|paths|skills 记录。",
+          "returnTo": "P-206"
+        },
+        {
+          "id": "HX-1-2-G04",
+          "kind": "empty-node-cards",
+          "detail": "node-card HX-1-2 中「电离方程式」「自由移动的离子」「原子守恒与电荷守恒」三节点无卡（[]）。",
+          "returnTo": "P-206 / P-402"
+        }
+      ],
+      "owners": [
+        "P-400",
+        "P-401",
+        "P-402",
+        "P-206"
+      ],
+      "questionCardMap": {
+        "confirmed": [],
+        "confirmedCount": 0,
+        "candidates": [
+          {
+            "examId": "P206-EXAM-0004",
+            "cardId": "HX-GN-004",
+            "name": "离子反应",
+            "role": "primary",
+            "strength": "medium",
+            "rationale": "离子大量共存属离子反应情境判断，但卡名非共存专属"
+          },
+          {
+            "examId": "P206-EXAM-0005",
+            "cardId": "HX-GN-005",
+            "name": "离子方程式",
+            "role": "secondary",
+            "strength": "weak",
+            "rationale": "共存判断常涉及离子方程式书写，可作辅助"
+          }
+        ],
+        "statusNote": "全部为候选建议，直接命中 0/6；须 P-206/P-300 确认后才可称已确认"
+      },
+      "readiness": {
+        "score": 3,
+        "maxScore": 7,
+        "priority": "次",
+        "blockers": [
+          "sampleUsable",
+          "activeQuestionMap",
+          "examChainIntent",
+          "examCardMapConfirmed"
+        ],
+        "nextStep": "P-402/P-401 修 9 条 needs-repair 题或 P-400 准入样例题；P-206/P-402 补 3 张空节点卡与 exam-chain。"
+      },
+      "quality": {
+        "primary": "P206-EXAM-0004",
+        "primaryExamplesMissing": true,
+        "reviewPending": "2/2"
+      },
+      "acceptance": {
+        "runCardCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs 回执/P-215 --only=HX-1-2（落盘后）",
+        "sampleRunCard": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/HX-1-2-学习节运行卡.md（草案样本，未落盘）"
+      }
+    },
+    {
+      "sectionId": "SW-1-2",
+      "projectId": "P-216",
+      "subject": "生物",
+      "sectionTitle": "第2节 细胞的多样性和统一性",
+      "book": "生物·必修1",
+      "sample": {
+        "questionId": "deepen-KK.v1.json#items[40]",
+        "title": "原核生物判断",
+        "status": "quarantine（隔离区自编题，未准入）",
+        "source": "content/quarantine/quiz/deepen-KK.v1.json"
+      },
+      "links": {
+        "total": 13,
+        "available": 6,
+        "repair": 5,
+        "waiting": 0,
+        "none": 2,
+        "idsByStatus": {
+          "可用": [
+            "SW-01",
+            "分步演示.html#SW-01",
+            "实验目录.html#exp-SW-01",
+            "compare-cell",
+            "27",
+            "95"
+          ],
+          "待修": [
+            "生物演示.html#microscope",
+            "prokcell",
+            "lab-bio",
+            "lab-catalog",
+            "lab-model"
+          ],
+          "待接": [],
+          "无配套": [
+            null,
+            null
+          ]
+        },
+        "problemLinks": [
+          {
+            "targetType": "lab-anchor",
+            "targetId": "生物演示.html#microscope",
+            "status": "待修",
+            "owner": "P-314 生物实验演示（保留 #microscope 锚点）/ P-301 工具布局（hash 透传）"
+          },
+          {
+            "targetType": "model",
+            "targetId": "prokcell",
+            "status": "待修",
+            "owner": "P-314 生物实验演示（补相关入口）/ P-301 工具布局（hash 透传）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-bio",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash / from）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-catalog",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash）"
+          },
+          {
+            "targetType": "tool",
+            "targetId": "lab-model",
+            "status": "待修",
+            "owner": "P-301 工具布局（入口透传 hash）"
+          }
+        ]
+      },
+      "gaps": [
+        {
+          "id": "SW-1-2-G01",
+          "kind": "candidate-in-quarantine",
+          "detail": "样板题「原核生物判断」仅见 content/quarantine/quiz/deepen-KK.v1.json items[40]（隔离区、自编题、meta 标“已核”），非准入题。",
+          "returnTo": "P-400 / P-401"
+        },
+        {
+          "id": "SW-1-2-G02",
+          "kind": "needs-repair-items",
+          "detail": "question-map SW-1-2 的 5 条教材题全部 needs-repair（missing-answer、missing-solution）。",
+          "returnTo": "P-402 / P-401"
+        },
+        {
+          "id": "SW-1-2-G03",
+          "kind": "no-node-card",
+          "detail": "content/learning/node-card.json SW-1-2 nodes={}；content/knowledge/map.json SW-1-2 nodes=[]。",
+          "returnTo": "P-402 / P-206"
+        },
+        {
+          "id": "SW-1-2-G04",
+          "kind": "no-exam-chain",
+          "detail": "无 content/exam/intents|paths|skills 记录。",
+          "returnTo": "P-206"
+        }
+      ],
+      "owners": [
+        "P-400",
+        "P-401",
+        "P-402",
+        "P-206"
+      ],
+      "questionCardMap": {
+        "confirmed": [],
+        "confirmedCount": 0,
+        "candidates": [
+          {
+            "examId": "P206-EXAM-0085",
+            "cardId": "SW-GN-302",
+            "name": "原核生物",
+            "role": "primary",
+            "strength": "strong",
+            "rationale": "样例题为原核生物判断，与考法卡同名同主题"
+          },
+          {
+            "examId": "P206-EXAM-0059",
+            "cardId": "SW-GN-057",
+            "name": "蓝细菌",
+            "role": "secondary",
+            "strength": "medium",
+            "rationale": "蓝细菌是原核生物典型例证，可作补充"
+          }
+        ],
+        "statusNote": "全部为候选建议，直接命中 0/6；须 P-206/P-300 确认后才可称已确认"
+      },
+      "readiness": {
+        "score": 2,
+        "maxScore": 7,
+        "priority": "次",
+        "blockers": [
+          "sampleUsable",
+          "activeQuestionMap",
+          "nodeCardsNonEmpty",
+          "examChainIntent",
+          "examCardMapConfirmed"
+        ],
+        "nextStep": "P-400 先准入样例题或 P-402 修 5 条 needs-repair 题；P-402/P-206 补节点卡与 exam-chain。"
+      },
+      "quality": {
+        "primary": "P206-EXAM-0085",
+        "primaryExamplesMissing": true,
+        "reviewPending": "2/2"
+      },
+      "acceptance": {
+        "runCardCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs 回执/P-216 --only=SW-1-2（落盘后）",
+        "sampleRunCard": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/SW-1-2-学习节运行卡.md（草案样本，未落盘）"
+      }
+    }
+  ]
+}

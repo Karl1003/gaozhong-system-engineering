@@ -138,6 +138,25 @@ if (fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210候选考
   if (qa.summary?.reviewPending !== 12 || qa.summary?.examplesMissing !== 6 || qa.summary?.primaryExamplesMissing !== 3) errors.push(`P-210 质量审计汇总不符 ${JSON.stringify(qa.summary)}`);
 }
 
+for (const rel of [
+  '回执/P-200/20261230-P203至P206收口清单.md',
+  '回执/P-200/check-p203-p206-closeout.mjs',
+  '回执/P-200/20261230-长跑批次-P206复验输出.txt',
+  '回执/P-200/20261230-P206回填复验与v2-split只读哈希.md',
+  '回执/P-200/20261230-P209-v2-split-只读哈希基线.json',
+  '回执/P-200/check-v2split-readonly-hash.mjs',
+  '回执/P-200/proposals/20261230-P210六科接口单收口.json',
+  '回执/P-200/proposals/20261230-P210六科接口单收口.md',
+  '回执/P-200/check-p210-interface-closeout.mjs',
+  '回执/P-200/20261230-P209-v5.2隔离验收准备清单.md',
+  '回执/P-200/20261230-长跑批次一收口回执.md'
+]) if (!fs.existsSync(path.join(root, rel))) errors.push(`缺长跑批次文件 ${rel}`);
+if (fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210六科接口单收口.json'))) {
+  const ic = json('回执/P-200/proposals/20261230-P210六科接口单收口.json');
+  if (ic.schema !== 'shouzhong/p200/p210-six-subject-interface-closeout/v0.1' || (ic.sections || []).length !== 6) errors.push('P-210 接口单收口 schema/节数不符');
+  if (ic.summary?.linksTotal !== 52 || ic.summary?.available !== 21 || ic.summary?.confirmedQuestionCardMaps !== 0 || ic.summary?.candidateQuestionCardMaps !== 12) errors.push(`P-210 接口单汇总不符 ${JSON.stringify(ic.summary)}`);
+}
+
 if (errors.length) { console.error('FAIL:', errors.join(' ; ')); process.exit(1); }
 console.log(`check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则`);
 console.log(`六科回执: ${subjReceipts.join(' | ')}`);

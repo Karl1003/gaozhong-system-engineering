@@ -1,0 +1,286 @@
+{
+  "schema": "shouzhong/p200/p209-v2split-hash-baseline/v0.1",
+  "date": "2026-12-30",
+  "dir": "回执/P-209/prototype/v2-split",
+  "files": 45,
+  "bytes": 12568114,
+  "aggregateSha256": "b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31",
+  "newest": {
+    "path": "验证日志.md",
+    "size": 8365,
+    "mtime": "2026-12-30T03:38:04.000Z",
+    "sha256": "c262b9b248ba73a5b1dc8747cd7ca40790faf428a5d4d428459bfaad66155192"
+  },
+  "rows": [
+    {
+      "path": "build-preview-v2.mjs",
+      "size": 290,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "97eb236a6b8fcdeaf2d04c82c0020b008d97c040c4529944dfa31c0431681240"
+    },
+    {
+      "path": "check-preview-v2.mjs",
+      "size": 78171,
+      "mtime": "2026-12-30T03:28:08.000Z",
+      "sha256": "6b9d1ce47ee8798011e32b251df41b2d34ad3b7db14c364d53c07a346bd96db8"
+    },
+    {
+      "path": "curation.mjs",
+      "size": 178499,
+      "mtime": "2026-12-30T03:28:08.000Z",
+      "sha256": "f19b43dd32e5d4d3fe24b361efdbf0990ed27591dd28c4fd3d8ccd9b62f13d2e"
+    },
+    {
+      "path": "essence.mjs",
+      "size": 16514,
+      "mtime": "2026-12-30T03:28:08.000Z",
+      "sha256": "e0aa8f19cbfd4d91f462a4d42a8f3888677fbb29246ffdf9b2b45a570e12efe6"
+    },
+    {
+      "path": "index.html",
+      "size": 11617712,
+      "mtime": "2026-12-30T03:09:45.925Z",
+      "sha256": "4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5"
+    },
+    {
+      "path": "quality-review-v48.json",
+      "size": 318388,
+      "mtime": "2026-12-30T03:09:45.928Z",
+      "sha256": "21b9577a3e2aece5aaff98e203ccfe3fd5fd868f8fccbe103941b4a24931efbe"
+    },
+    {
+      "path": "quality-review.mjs",
+      "size": 64457,
+      "mtime": "2026-12-30T03:28:08.000Z",
+      "sha256": "4f7ab4fe521e6f2862a3149a7c426e2b2bb038c7b82bba87c70fc3642166d49a"
+    },
+    {
+      "path": "report.json",
+      "size": 10393,
+      "mtime": "2026-12-30T03:09:45.955Z",
+      "sha256": "d1ceb7ba63388da7cbf2f0b2ac8885fd1978c2245b9f0ff98cfe62c97d6013b0"
+    },
+    {
+      "path": "skill/p209-split-maintain/SKILL.md",
+      "size": 2274,
+      "mtime": "2026-12-30T03:34:44.000Z",
+      "sha256": "37ccc17bf25fd90d15a3ca2f8745fa46f60bdbabbba249d590db427496f3b8a4"
+    },
+    {
+      "path": "skill/p209-split-maintain/pitfalls.md",
+      "size": 2287,
+      "mtime": "2026-12-30T03:34:44.000Z",
+      "sha256": "fbb6721f92f3a08f4bdba3689d176eb158718613192d1673e72c63c752d53d42"
+    },
+    {
+      "path": "skill/p209-split-maintain/scripts/重建并校验.mjs",
+      "size": 2524,
+      "mtime": "2026-12-30T03:34:44.000Z",
+      "sha256": "6b347f526cc9ff9adbc4bef8436bf66188563c0849a6e0ea514419bb41c568c1"
+    },
+    {
+      "path": "skill/p209-split-maintain/workflow.md",
+      "size": 2852,
+      "mtime": "2026-12-30T03:34:44.000Z",
+      "sha256": "6f0b7850a6fad4adb24449a8faa47c79996af38b7912d369bc25d033b0d0c071"
+    },
+    {
+      "path": "拆分映射表.md",
+      "size": 10256,
+      "mtime": "2026-12-30T03:36:00.000Z",
+      "sha256": "07f9fffe0282099e4ba514d4c941d01a9f370e1d6299d7f9462423e9dbda580b"
+    },
+    {
+      "path": "源码/内容/九面.mjs",
+      "size": 4553,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "57ec5f92b9b04914f746a7a8983fa157aa6a384f82a79a9240e04b50e4db1f8b"
+    },
+    {
+      "path": "源码/内容/考法.mjs",
+      "size": 7714,
+      "mtime": "2026-12-30T03:31:40.000Z",
+      "sha256": "83817888ed500b1519662bb76b7feca12a8b65e180e87c32347d1e458b7c80ee"
+    },
+    {
+      "path": "源码/内容/覆盖.mjs",
+      "size": 2518,
+      "mtime": "2026-12-30T03:30:24.000Z",
+      "sha256": "9b3bbb467e13d44e8071cb5380c49d803075b954680a109f193c9e399e058dd4"
+    },
+    {
+      "path": "源码/内容/计划.mjs",
+      "size": 1376,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "dae0b408dc2861d49f87c934be4c52ca6c9b95279dfe8605c4644f825e8c51e9"
+    },
+    {
+      "path": "源码/报告/内部检查.mjs",
+      "size": 17457,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "e8962b4bb6fd16f48e4c6f68f573d98a0d2558d00a0d08f79bc907d1a08c20d3"
+    },
+    {
+      "path": "源码/报告/写出.mjs",
+      "size": 1267,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "2ff0ca998f236abaf8f48465dd0b44ff3a29eba764098a0e6259ed411a0ac44f"
+    },
+    {
+      "path": "源码/报告/报告.mjs",
+      "size": 5058,
+      "mtime": "2026-12-30T03:30:26.000Z",
+      "sha256": "fe841585fb233c4f282939cdeb843e102dfab7890c92e98c97c28f2d97762864"
+    },
+    {
+      "path": "源码/数据/统计.mjs",
+      "size": 2479,
+      "mtime": "2026-12-30T03:30:24.000Z",
+      "sha256": "76f9b52e9125f6bc1b822b5ff34d124f5025ebcc70726dc5e6835eca7a8c46d3"
+    },
+    {
+      "path": "源码/数据/读取.mjs",
+      "size": 3269,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "c7ae94613d9081b680d1051cb0cf6e0473836ea970a6eaf6eb5f4eb0a3f9ce22"
+    },
+    {
+      "path": "源码/样式/页面.mjs",
+      "size": 45293,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "92d09f6379b4444d5a7f5150dcb4c40ac1e7e81752950ea4cf1ac2a543d20b8d"
+    },
+    {
+      "path": "源码/模板/作战台.mjs",
+      "size": 20565,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "72ef968718bb7976d0d290aefc747b144f1b849be677a8f3f5e28d442daec238"
+    },
+    {
+      "path": "源码/模板/弹层.mjs",
+      "size": 3429,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "a03af45745b6f02aee804e3d02eac34dc07ca653e7066b59f2475bf3f4971da1"
+    },
+    {
+      "path": "源码/模板/文档.mjs",
+      "size": 269,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "6f4cd4c501b165f94ff5c10d5b3c05081e63f144ce0d126328a74ff2cfade380"
+    },
+    {
+      "path": "源码/模板/页头.mjs",
+      "size": 7414,
+      "mtime": "2026-12-30T03:30:26.000Z",
+      "sha256": "8a1f54d7d69140bf683a91dd181acabedca48c58655efb3c3287046361c0d30a"
+    },
+    {
+      "path": "源码/浏览器/会话.mjs",
+      "size": 1360,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "ceac31e8c925efd3bd22d866eeaf0db812e6a47af6c71d61d23158d8bf7ecb16"
+    },
+    {
+      "path": "源码/浏览器/分区事件.mjs",
+      "size": 2776,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "c823b9e2165734d67e32b3f41514406bb453914131ccf7d21db00a44c4d87266"
+    },
+    {
+      "path": "源码/浏览器/卡点.mjs",
+      "size": 17690,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "7cdc261ffee82ef86137566075136c33f11f8a825147873ebbdf9696047c246b"
+    },
+    {
+      "path": "源码/浏览器/回炉.mjs",
+      "size": 12120,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "2e6d815823a030931724afb10d9b29a8e4052150cd3402da869ad3b0483d8b4e"
+    },
+    {
+      "path": "源码/浏览器/备份.mjs",
+      "size": 3467,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "9d9667295f2c1e25f620c24c5483646dc4432d63920ddbdd71802d9425b9cc36"
+    },
+    {
+      "path": "源码/浏览器/备份事件.mjs",
+      "size": 2833,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "0702f32b709799bd72e85c5df702a37f9af107ee717324c4e20c4d9ea58bcc1e"
+    },
+    {
+      "path": "源码/浏览器/外壳.mjs",
+      "size": 2490,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "219d15eaea4a5ebb5bbd16daae93e33e441f9b7865ae6d55afd928f11efb7a55"
+    },
+    {
+      "path": "源码/浏览器/存储.mjs",
+      "size": 4164,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "ccf2a6ad04043ec145fa17cf2c306ad8e190a83f6836ed6be23dda1777bd6dc0"
+    },
+    {
+      "path": "源码/浏览器/学习操作.mjs",
+      "size": 5968,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "6e7022dcdc797a9e7460d394448dfadfffd59f1e917dc59e584f62b5a93daed0"
+    },
+    {
+      "path": "源码/浏览器/战报.mjs",
+      "size": 10061,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "9ad616233f6560264d0343af3049b85830114f18465841e43883032b44742dc2"
+    },
+    {
+      "path": "源码/浏览器/筛选.mjs",
+      "size": 7811,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "35bc1515d1bc3ddf6dcf67e484012c464b17d8f7c8c3fadd4ab54da2b825e795"
+    },
+    {
+      "path": "源码/浏览器/组合.mjs",
+      "size": 1015,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "97b8f243cc9e84f36442a3f309526e3837ca45357d9c646b964acf505e0c4e31"
+    },
+    {
+      "path": "源码/浏览器/自测.mjs",
+      "size": 49346,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "7cb174245ded5fa7be7302e8300a78f3438313a366410a49d0fe60ded3907629"
+    },
+    {
+      "path": "源码/浏览器/讲弹层.mjs",
+      "size": 7046,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "3a57e323d9b2d7822d75f782d82c8dd3aed8dd6e8583d90f45616e33d7f78305"
+    },
+    {
+      "path": "源码/浏览器/运行时.mjs",
+      "size": 2259,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "48641608ac7a022c8145633e8941773c12fad3e0c8a4d99d437e58e1a5777a42"
+    },
+    {
+      "path": "源码/编排.mjs",
+      "size": 1817,
+      "mtime": "2026-12-30T03:30:40.000Z",
+      "sha256": "da2c791ba09ee238ba10d2bf974c82be794ae0a288997cc694e2edb49c6f0b1d"
+    },
+    {
+      "path": "源码/路径.mjs",
+      "size": 248,
+      "mtime": "2026-12-30T03:29:48.000Z",
+      "sha256": "d857f629fcfab23a76562213e0041ed317f57f828cf24c98c42d05f7f9fc4873"
+    },
+    {
+      "path": "验证日志.md",
+      "size": 8365,
+      "mtime": "2026-12-30T03:38:04.000Z",
+      "sha256": "c262b9b248ba73a5b1dc8747cd7ca40790faf428a5d4d428459bfaad66155192"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lab/run-result/v1",
+  "title": "运行结果（runner 对一份状态的纯计算）",
+  "type": "object",
+  "required": ["engineVersion", "status", "observationEligible", "metrics", "diagnostics"],
+  "properties": {
+    "engineVersion": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "description": "ok 表示可观测；其它值（open/invalid/…）由切片自定义，均不可生成有效观测。" },
+    "observationEligible": { "type": "boolean" },
+    "metrics": { "type": "array", "items": { "type": "object", "required": ["id", "value", "unit"], "properties": { "id": { "type": "string" }, "value": { "type": "number" }, "unit": { "type": "string" }, "display": { "type": "string" } } } },
+    "diagnostics": { "type": "array", "items": { "type": "object", "required": ["code", "message"], "properties": { "code": { "type": "string" }, "severity": { "type": "string" }, "message": { "type": "string" }, "componentUid": { "type": "string" } } } },
+    "residual": { "type": "number" }
+  }
+}

@@ -1,0 +1,2282 @@
+diff --git a/zones/lab/bio-plasmolysis.js b/zones/lab/bio-plasmolysis.js
+index fcb0b0b..33e44c5 100644
+--- a/zones/lab/bio-plasmolysis.js
++++ b/zones/lab/bio-plasmolysis.js
+@@ -552,7 +552,15 @@
+     reset:reset,
+     demo:demo,
+     onShow:onShow,
+-    state:function(){ return {p:st.p,medium:st.medium,conc:st.conc,dead:st.dead,animating:st.animating,paused:st.paused,recovered:st.recovered,dir:st.dir,log:st.log.slice()}; }
++    state:function(){ return {p:st.p,medium:st.medium,conc:st.conc,dead:st.dead,animating:st.animating,paused:st.paused,recovered:st.recovered,dir:st.dir,log:st.log.slice()}; },
++    /* 供统一内核切片写回已稳定的演示状态（只加钩子，不改既有交互） */
++    applyState:function(next){
++      if(!next) return;
++      clearDemo();
++      st.p=+next.p||0; st.medium=next.medium==='sucrose'?'sucrose':'water'; st.conc=+next.conc||0.3; st.dead=!!next.dead; st.recovered=!!next.recovered;
++      st.fromP=st.p; st.toP=st.p; st.trans=1; st.dir=0; st.animating=false; st.paused=false;
++      sync(); draw();
++    }
+   };
+ 
+   renderLog();
+diff --git a/zones/lab/chem-titration.js b/zones/lab/chem-titration.js
+index b0044c8..ffa8acb 100644
+--- a/zones/lab/chem-titration.js
++++ b/zones/lab/chem-titration.js
+@@ -192,7 +192,16 @@
+     }
+   }
+   window.addEventListener('hashchange',activateFromHash);
+-  window.ChemTitration={draw:function(){renderArt();renderCurve();},eqV:function(){return V_EQ;},volume:function(){return st.V;}};
++  window.ChemTitration={draw:function(){renderArt();renderCurve();},eqV:function(){return V_EQ;},volume:function(){return st.V;},
++    /* 供统一内核切片读写演示状态（只加钩子，不改既有交互） */
++    state:function(){return {V:st.V,started:st.started,finished:st.finished};},
++    applyState:function(next){
++      if(!next) return;
++      st.V=+next.V||0; st.started=!!next.started; st.finished=false;
++      if(next.finished){ if(st.started&&st.V>0) finish(); else st.finished=true; }
++      else { $('#titResult').style.display='none'; }
++      render();
++    }};
+   render();
+   activateFromHash();
+ })();
+\ No newline at end of file
+diff --git a/zones/lab/lab-kernel/contracts/closure-run.schema.json b/zones/lab/lab-kernel/contracts/closure-run.schema.json
+new file mode 100644
+index 0000000..fa562bb
+--- /dev/null
++++ b/zones/lab/lab-kernel/contracts/closure-run.schema.json
+@@ -0,0 +1,22 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "lab/closure-run/v1",
++  "title": "闭环判定记录（一次实验闭环是否成立的可追溯记录）",
++  "description": "evidenceComplete 只表示预测/观测/解释证据齐备；verdict.pass 是切片给出的领域判定。两者都不等于掌握：B 类仿真证据，masteryEligible 恒为 false。",
++  "type": "object",
++  "required": ["schema", "id", "at", "sessionId", "definitionId", "engineVersion", "evidenceComplete", "evidence", "checks", "counts", "verdict", "state"],
++  "properties": {
++    "schema": { "const": "lab/closure-run/v1" },
++    "id": { "type": "string" },
++    "at": { "type": "integer" },
++    "sessionId": { "type": "string" },
++    "definitionId": { "type": "string" },
++    "engineVersion": { "type": "string" },
++    "evidenceComplete": { "const": true },
++    "evidence": { "const": { "grade": "B", "kind": "simulation", "masteryEligible": false } },
++    "checks": { "type": "object", "required": ["minObservations", "explanation", "prediction", "domainVerdict"], "properties": { "minObservations": { "const": true }, "explanation": { "const": true }, "prediction": { "const": true }, "domainVerdict": { "type": ["boolean", "null"] } } },
++    "counts": { "type": "object", "required": ["predictions", "observations", "explanations", "predictionHits", "minValidObservations"] },
++    "verdict": { "anyOf": [{ "type": "null" }, { "type": "object", "required": ["code", "summary", "pass"], "properties": { "code": { "type": "string" }, "summary": { "type": "string" }, "pass": { "type": "boolean" }, "details": {} } }] },
++    "state": { "type": "object" }
++  }
++}
+diff --git a/zones/lab/lab-kernel/contracts/experiment-definition.schema.json b/zones/lab/lab-kernel/contracts/experiment-definition.schema.json
+new file mode 100644
+index 0000000..e859348
+--- /dev/null
++++ b/zones/lab/lab-kernel/contracts/experiment-definition.schema.json
+@@ -0,0 +1,28 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "lab/experiment-definition/v2",
++  "title": "实验定义 v2（通用，不含学科结构）",
++  "description": "v1 把 gear/wires/ports 写进通用契约；v2 改为：initial 状态整体放在 state（任意可序列化对象），合法操作用 controls/actions 的 action id 声明，读数用 readings 声明。学科语义全部留在切片的 runner 与 view mapping。",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["schema", "id", "title", "subject", "unitRef", "contentStatus", "sourceBasis", "evidence", "engine", "steps", "state", "readings", "completion", "limitations"],
++  "properties": {
++    "schema": { "const": "lab/experiment-definition/v2" },
++    "id": { "type": "string", "pattern": "^(demo|wl|hx|sw)-[a-z0-9-]+$" },
++    "title": { "type": "string", "minLength": 1 },
++    "subject": { "enum": ["WL", "HX", "SW", "SX"] },
++    "unitRef": { "type": "string", "minLength": 1 },
++    "contentStatus": { "enum": ["demo-not-curriculum", "needs-repair", "active"] },
++    "sourceBasis": { "type": "object", "required": ["formula", "reference"], "properties": { "formula": { "type": "string", "minLength": 1 }, "reference": { "type": "string", "minLength": 1 } } },
++    "evidence": { "const": { "grade": "B", "kind": "simulation", "masteryEligible": false } },
++    "engine": { "type": "object", "required": ["type", "version"], "properties": { "type": { "type": "string", "minLength": 1 }, "version": { "type": "string", "minLength": 1 } } },
++    "steps": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "object", "required": ["id", "phase", "title", "instruction"], "properties": { "id": { "type": "string", "minLength": 1 }, "phase": { "enum": ["orient", "predict", "operate", "observe", "explain"] }, "title": { "type": "string", "minLength": 1 }, "instruction": { "type": "string", "minLength": 1 } } } },
++    "state": { "type": "object", "description": "初始实验状态：任意可序列化 JSON 对象；内核不解释其字段。" },
++    "readings": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["metricId", "label", "unit"], "properties": { "metricId": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*(\\.[a-zA-Z][a-zA-Z0-9]*)*$" }, "label": { "type": "string", "minLength": 1 }, "unit": { "type": "string" }, "digits": { "type": "integer", "minimum": 0 }, "predictable": { "type": "boolean" }, "tolerance": { "type": "object", "properties": { "relative": { "type": "number", "exclusiveMinimum": 0 }, "absolute": { "type": "number", "exclusiveMinimum": 0 } } } } } },
++    "controls": { "type": "array", "items": { "type": "object", "required": ["action", "label"], "properties": { "action": { "type": "string", "pattern": "^[a-z][a-z0-9]*(/[a-z][a-z0-9-]*)+$" }, "label": { "type": "string", "minLength": 1 }, "unit": { "type": "string" }, "values": { "type": "array", "items": { "type": "number" } }, "min": { "type": "number" }, "max": { "type": "number" }, "step": { "type": "number", "exclusiveMinimum": 0 } } } },
++    "actions": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(/[a-z][a-z0-9-]*)+$" }, "description": "无 UI 控件但仍合法的动作（如演示同步）。" },
++    "completion": { "type": "object", "required": ["minValidObservations", "requireExplanation", "requirePrediction"], "properties": { "minValidObservations": { "type": "integer", "minimum": 1 }, "requireExplanation": { "const": true }, "requirePrediction": { "const": true } } },
++    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
++    "persistence": { "type": "object", "required": ["key"], "properties": { "key": { "type": "string", "pattern": "^wb-lab-slice-(?:[a-z0-9-]+-)?v1$" } } }
++  }
++}
+diff --git a/zones/lab/lab-kernel/contracts/observation.schema.json b/zones/lab/lab-kernel/contracts/observation.schema.json
+new file mode 100644
+index 0000000..3e7408b
+--- /dev/null
++++ b/zones/lab/lab-kernel/contracts/observation.schema.json
+@@ -0,0 +1,18 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "lab/observation/v2",
++  "title": "有效观测（与运行时状态快照、引擎版本强绑定）",
++  "type": "object",
++  "required": ["schema", "id", "at", "engineVersion", "runStatus", "diagnostics", "snapshot", "metrics"],
++  "properties": {
++    "schema": { "const": "lab/observation/v2" },
++    "id": { "type": "string" },
++    "at": { "type": "integer" },
++    "engineVersion": { "type": "string" },
++    "runStatus": { "const": "ok" },
++    "diagnostics": { "type": "array", "items": { "type": "object" } },
++    "residual": { "type": ["number", "null"] },
++    "snapshot": { "type": "object", "required": ["definitionId", "engineVersion", "state"], "properties": { "definitionId": { "type": "string" }, "engineVersion": { "type": "string" }, "state": { "type": "object" } } },
++    "metrics": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "value", "unit"], "properties": { "id": { "type": "string" }, "value": { "type": "number" }, "unit": { "type": "string" } } } }
++  }
++}
+diff --git a/zones/lab/lab-kernel/contracts/run-result.schema.json b/zones/lab/lab-kernel/contracts/run-result.schema.json
+new file mode 100644
+index 0000000..124cb41
+--- /dev/null
++++ b/zones/lab/lab-kernel/contracts/run-result.schema.json
+@@ -0,0 +1,15 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "lab/run-result/v1",
++  "title": "运行结果（runner 对一份状态的纯计算）",
++  "type": "object",
++  "required": ["engineVersion", "status", "observationEligible", "metrics", "diagnostics"],
++  "properties": {
++    "engineVersion": { "type": "string", "minLength": 1 },
++    "status": { "type": "string", "description": "ok 表示可观测；其它值（open/invalid/…）由切片自定义，均不可生成有效观测。" },
++    "observationEligible": { "type": "boolean" },
++    "metrics": { "type": "array", "items": { "type": "object", "required": ["id", "value", "unit"], "properties": { "id": { "type": "string" }, "value": { "type": "number" }, "unit": { "type": "string" }, "display": { "type": "string" } } } },
++    "diagnostics": { "type": "array", "items": { "type": "object", "required": ["code", "message"], "properties": { "code": { "type": "string" }, "severity": { "type": "string" }, "message": { "type": "string" }, "componentUid": { "type": "string" } } } },
++    "residual": { "type": "number" }
++  }
++}
+diff --git a/zones/lab/lab-kernel/contracts/session.schema.json b/zones/lab/lab-kernel/contracts/session.schema.json
+new file mode 100644
+index 0000000..7b3ebed
+--- /dev/null
++++ b/zones/lab/lab-kernel/contracts/session.schema.json
+@@ -0,0 +1,31 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "$id": "lab/session/v2",
++  "title": "实验运行会话 v2（唯一可变事实源）",
++  "description": "state 是唯一的实验状态容器（可序列化）；pendingRun 是最近一次运行及其对应状态快照，状态一变即失效；closure 是闭环判定记录。页面渲染不得复制出第二份实验真值。",
++  "type": "object",
++  "required": ["schema", "id", "definitionId", "subject", "unitRef", "engineVersion", "phase", "stepIndex", "state", "pendingRun", "closure", "predictions", "observations", "explanations", "events", "startedAt", "updatedAt", "completedAt", "evidence"],
++  "properties": {
++    "schema": { "const": "lab/session/v2" },
++    "id": { "type": "string", "pattern": "^[a-zA-Z0-9._:-]{1,160}$" },
++    "definitionId": { "type": "string", "minLength": 1 },
++    "title": { "type": "string" },
++    "subject": { "enum": ["WL", "HX", "SW", "SX"] },
++    "unitRef": { "type": "string", "minLength": 1 },
++    "contentStatus": { "enum": ["demo-not-curriculum", "needs-repair", "active"] },
++    "engineVersion": { "type": "string", "minLength": 1 },
++    "phase": { "enum": ["orient", "predict", "operate", "observe", "explain"] },
++    "stepIndex": { "type": "integer", "minimum": 0, "maximum": 5 },
++    "state": { "type": "object" },
++    "pendingRun": { "anyOf": [{ "type": "null" }, { "type": "object", "required": ["schema", "at", "state", "result"], "properties": { "schema": { "const": "lab/run-result/v1" }, "at": { "type": "integer" }, "state": { "type": "object" }, "result": { "$ref": "run-result.schema.json" } } }] },
++    "closure": { "anyOf": [{ "type": "null" }, { "$ref": "closure-run.schema.json" }] },
++    "predictions": { "type": "array", "items": { "type": "object", "required": ["id", "metricId", "value", "rationale", "at", "observationId"], "properties": { "id": { "type": "string" }, "metricId": { "type": "string" }, "value": { "type": "number" }, "direction": { "type": "string" }, "rationale": { "type": "string", "minLength": 1 }, "at": { "type": "integer" }, "observationId": { "type": ["string", "null"] }, "observed": { "type": ["number", "null"] }, "absoluteError": { "type": ["number", "null"] }, "hit": { "type": ["boolean", "null"] } } } },
++    "observations": { "type": "array", "items": { "$ref": "observation.schema.json" } },
++    "explanations": { "type": "array", "items": { "type": "object", "required": ["id", "text", "observationIds", "at"], "properties": { "id": { "type": "string" }, "text": { "type": "string", "minLength": 8 }, "observationIds": { "type": "array", "minItems": 1, "items": { "type": "string" } }, "at": { "type": "integer" } } } },
++    "events": { "type": "array", "items": { "type": "object", "required": ["seq", "at", "type", "payload"], "properties": { "seq": { "type": "integer", "minimum": 1 }, "at": { "type": "integer" }, "type": { "type": "string" }, "payload": {} } } },
++    "startedAt": { "type": "integer", "minimum": 0 },
++    "updatedAt": { "type": "integer", "minimum": 0 },
++    "completedAt": { "type": ["integer", "null"] },
++    "evidence": { "const": { "grade": "B", "kind": "simulation", "masteryEligible": false } }
++  }
++}
+diff --git a/zones/lab/lab-kernel/lab-kernel-panel.css b/zones/lab/lab-kernel/lab-kernel-panel.css
+new file mode 100644
+index 0000000..e5b45bc
+--- /dev/null
++++ b/zones/lab/lab-kernel/lab-kernel-panel.css
+@@ -0,0 +1,21 @@
++/* lab-kernel-panel.css — 通用闭环面板样式；全部类名以 lk- 前缀隔离，不触碰宿主页面既有样式 */
++.lk-panel{margin-top:14px;padding:12px 14px;border:1px solid rgba(127,154,190,.45);border-radius:10px;background:rgba(127,154,190,.08);font-size:13px;line-height:1.55}
++.lk-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
++.lk-badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,196,86,.18);border:1px solid rgba(255,196,86,.55)}
++.lk-count{margin-left:auto;opacity:.8}
++.lk-step{margin:0 0 8px}
++.lk-controls,.lk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
++.lk-grow{flex:1 1 240px}
++.lk-panel button{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid rgba(127,154,190,.6);background:rgba(255,255,255,.06);color:inherit;cursor:pointer}
++.lk-panel button:disabled{opacity:.45;cursor:not-allowed}
++.lk-panel .lk-primary{border-color:rgba(86,180,233,.8);background:rgba(86,180,233,.18)}
++.lk-panel input,.lk-panel select,.lk-panel textarea{font:inherit;padding:4px 6px;border-radius:6px;border:1px solid rgba(127,154,190,.6);background:rgba(255,255,255,.06);color:inherit;min-width:0}
++.lk-panel textarea{width:100%;box-sizing:border-box}
++.lk-feedback,.lk-status,.lk-closure,.lk-message{margin:4px 0}
++.lk-message[data-tone="bad"]{color:#ffb4b4}
++.lk-message[data-tone="ok"]:empty{display:none}
++.lk-table-wrap{overflow-x:auto;margin:6px 0}
++.lk-table{border-collapse:collapse;width:100%}
++.lk-table th,.lk-table td{border:1px solid rgba(127,154,190,.4);padding:3px 8px;text-align:left;white-space:nowrap}
++.lk-empty{opacity:.7;white-space:normal}
++.lk-evidence{opacity:.85;margin-bottom:0}
+diff --git a/zones/lab/lab-kernel/lab-kernel-panel.js b/zones/lab/lab-kernel/lab-kernel-panel.js
+new file mode 100644
+index 0000000..3b8885d
+--- /dev/null
++++ b/zones/lab/lab-kernel/lab-kernel-panel.js
+@@ -0,0 +1,84 @@
++/* lab-kernel-panel.js — 通用闭环面板（浏览器端，零依赖）
++ * 责任：把任一切片的会话投影成"预测 → 运行 → 观测 → 解释 → 完成"的可操作面板；所有显示都来自 LabKernelViews 的投影，
++ *       面板自己不保存任何实验数值。学科相关的操作按钮由切片应用通过 options.controls 注入。
++ */
++(function (root) {
++  'use strict';
++  var K = root.LabKernel, V = root.LabKernelViews;
++  function esc(s) { return String(s == null ? '' : s); }
++  function mount(container, kernel, slice, options) {
++    var o = options || {}, def = slice.definition, uid = 'lk-' + def.id;
++    if (!container || !kernel || !K || !V) throw new TypeError('面板缺少容器、内核或切片');
++    container.insertAdjacentHTML('beforeend',
++      '<section class="lk-panel" id="' + uid + '" aria-labelledby="' + uid + '-title">' +
++        '<div class="lk-head"><b id="' + uid + '-title">预测 → 观测 → 解释闭环</b><span class="lk-badge">B 类模拟证据 · 不计掌握</span><span class="lk-count" data-lk="counts"></span></div>' +
++        '<p class="lk-step" data-lk="step"></p>' +
++        '<div class="lk-controls" data-lk="controls"></div>' +
++        '<div class="lk-row"><label>预测指标 <select data-lk="metric" aria-label="预测指标"></select></label>' +
++        '<label>预测值 <input type="number" step="any" inputmode="decimal" data-lk="value" aria-label="预测值"></label>' +
++        '<label class="lk-grow">预测依据 <input type="text" data-lk="rationale" placeholder="写出你依据的规律" aria-label="预测依据"></label>' +
++        '<button type="button" data-lk="predict">锁定预测</button></div>' +
++        '<p class="lk-feedback" data-lk="feedback" role="status"></p>' +
++        '<div class="lk-row"><button type="button" class="lk-primary" data-lk="run">运行并取读数</button><button type="button" data-lk="observe">记录观测</button></div>' +
++        '<p class="lk-status" data-lk="runStatus" role="status"></p>' +
++        '<div class="lk-table-wrap"><table class="lk-table"><thead data-lk="thead"></thead><tbody data-lk="tbody"></tbody></table></div>' +
++        '<div class="lk-row lk-grow"><textarea data-lk="explanation" rows="2" placeholder="引用上面的观测数据作解释（至少 8 个字符）" aria-label="解释"></textarea>' +
++        '<button type="button" data-lk="explain">保存解释</button><button type="button" class="lk-primary" data-lk="complete">完成实验</button><button type="button" data-lk="reset">新建会话</button></div>' +
++        '<p class="lk-closure" data-lk="closure"></p><p class="lk-message" data-lk="message" role="status" aria-live="polite"></p>' +
++        '<details><summary>模型边界与已知限制</summary><ul data-lk="limits"></ul><p class="lk-evidence" data-lk="evidence"></p></details>' +
++      '</section>');
++    var el = document.getElementById(uid);
++    var q = function (name) { return el.querySelector('[data-lk="' + name + '"]'); };
++    var predictables = def.readings.filter(function (r) { return r.predictable !== false; });
++    q('metric').innerHTML = predictables.map(function (r) { return '<option value="' + esc(r.metricId) + '">' + esc(r.label + (r.unit ? ' / ' + r.unit : '')) + '</option>'; }).join('');
++    q('limits').innerHTML = def.limitations.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
++    function message(text, bad) { var m = q('message'); m.textContent = text || ''; m.dataset.tone = bad ? 'bad' : 'ok'; }
++    function act(fn) { try { var r = fn(); kernel.save(); if (o.after) o.after(r); message(''); } catch (e) { message(e.message, true); } refresh(); }
++    (o.controls || []).forEach(function (c) {
++      var b = document.createElement('button'); b.type = 'button'; b.textContent = c.label;
++      b.addEventListener('click', function () { act(c.onClick); }); q('controls').appendChild(b);
++    });
++    q('predict').addEventListener('click', function () {
++      var v = Number(q('value').value);
++      act(function () { kernel.predict({ metricId: q('metric').value, value: v, rationale: q('rationale').value }); q('value').value = ''; q('rationale').value = ''; });
++    });
++    q('run').addEventListener('click', function () { act(function () { return kernel.run(); }); });
++    q('observe').addEventListener('click', function () { act(function () { var r = kernel.observe(); message('已记录 ' + r.observation.id + '；读数与状态来自同一份快照。'); return r; }); });
++    q('explain').addEventListener('click', function () {
++      act(function () { var s = kernel.session(); var r = kernel.explain({ text: q('explanation').value, observationIds: s.observations.map(function (x) { return x.id; }) }); q('explanation').value = ''; message('解释已绑定到全部观测。'); return r; });
++    });
++    q('complete').addEventListener('click', function () {
++      act(function () { var r = kernel.complete(); message('实验已完成并保存；只记 lab_done 活动，不判掌握。' + (r.closure.verdict ? r.closure.verdict.summary : '')); if (o.onComplete) o.onComplete(r); return r; });
++    });
++    q('reset').addEventListener('click', function () { act(function () { kernel.clear(); var r = kernel.reset(); if (o.onReset) o.onReset(); return r; }); });
++    function refresh() {
++      var s = kernel.session(); if (!s) return;
++      var sum = V.summary(slice, s), fb = V.feedback(slice, s), t = V.renderTable(slice, s), cl = V.closure(s);
++      q('counts').textContent = '观测 ' + sum.counts.observations + ' · 预测 ' + sum.counts.predictions + ' · 解释 ' + sum.counts.explanations;
++      q('step').textContent = (sum.stepIndex >= 5 ? '已完成：' : '第 ' + (sum.stepIndex + 1) + ' 步 · ' + sum.stepTitle + '：') + sum.stepInstruction;
++      q('feedback').textContent = fb.length ? fb.map(function (f) { return f.text; }).join('；') : '尚未预测';
++      var pr = s.pendingRun;
++      q('runStatus').textContent = pr ? (pr.result.observationEligible ? '运行完成：可以记录观测。' : '运行结果不可观测：' + pr.result.diagnostics.map(function (d) { return d.message; }).join('；')) : '尚未运行，或状态已变化需重新运行。';
++      q('observe').disabled = !(pr && pr.result.observationEligible === true);
++      q('run').disabled = !!s.completedAt; q('predict').disabled = !!s.completedAt; q('explain').disabled = !!s.completedAt;
++      q('complete').disabled = !!s.completedAt || !kernel.canComplete().ok;
++      q('thead').innerHTML = '<tr>' + t.header.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr>';
++      q('tbody').innerHTML = t.rows.length ? t.rows.map(function (r, i) { return '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('')
++        : '<tr><td colspan="' + t.header.length + '" class="lk-empty">完成一次预测、运行和有效观测后，这里显示数据。</td></tr>';
++      q('closure').textContent = cl.text + (cl.verdict ? '（' + cl.verdict.code + '）' : '');
++      q('evidence').textContent = '完成只发 lab_done 活动事件：模拟等级 B、masteryEligible=false，不能直接写"已过关"。引擎 ' + s.engineVersion + '。';
++      if (o.onRefresh) o.onRefresh(s);
++    }
++    refresh();
++    return { el: el, refresh: refresh, message: message };
++  }
++  /* 宿主回传：只在嵌入宿主且来源 origin 精确时发送 lab_done；file:// 来源不透明，明确隔离不回传 */
++  function postToHost(kernel, message) {
++    if (window.parent === window) return false;
++    var origin = window.location.origin;
++    if (window.location.protocol === 'file:' || !origin || origin === 'null') { if (message) message('本地已完成；file:// 页面来源不透明，不向宿主回传。', true); return false; }
++    try { window.LabHostBridge.createAdapter({ parentWindow: window.parent, targetOrigin: origin }).post(kernel.toLabDone()); return true; }
++    catch (e) { if (message) message('本地已完成，但宿主回执未发送：' + e.message, true); return false; }
++  }
++  root.LabKernelPanel = { mount: mount, postToHost: postToHost };
++})(window);
+diff --git a/zones/lab/lab-kernel/lab-kernel-persistence.js b/zones/lab/lab-kernel/lab-kernel-persistence.js
+new file mode 100644
+index 0000000..a0f0882
+--- /dev/null
++++ b/zones/lab/lab-kernel/lab-kernel-persistence.js
+@@ -0,0 +1,64 @@
++/* lab-kernel-persistence.js — 内核持久化（唯一存储键方案）
++ * 责任：把 Session 编解码到任意 Storage 适配器；只认一套键名 wb-lab-slice-<切片>-v1；旧格式通过显式注册的迁移函数读入。
++ * 不管：LearningStore（宿主的学习记录语义，内核不读不写）、DOM、任何旧会话的具体字段（迁移由拥有旧格式的切片提供）。
++ */
++(function (root, factory) {
++  var api = factory();
++  if (typeof module === 'object' && module.exports) module.exports = api;
++  else root.LabKernelPersistence = api;
++})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
++  'use strict';
++  var SAVED = 'lab/saved-session/v2', SESSION = 'lab/session/v2';
++  var KEY_PATTERN = /^wb-lab-slice-(?:[a-z0-9-]+-)?v1$/;   /* 末尾允许空切片名：兼容 v1 时代的默认键 wb-lab-slice-v1 */
++  function fail(message) { throw new TypeError(message); }
++  function isPlainObject(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
++
++  /* 单一键方案：定义可显式指定 persistence.key，否则由 id 派生；两者都必须落在 wb-lab-slice-…-v1 命名空间内 */
++  function storageKey(def) {
++    var key = def && def.persistence && def.persistence.key;
++    if (!key && def && typeof def.id === 'string') key = 'wb-lab-slice-' + def.id.replace(/^(demo|wl|hx|sw)-/, '') + '-v1';
++    if (typeof key !== 'string' || !KEY_PATTERN.test(key)) fail('存储键必须形如 wb-lab-slice-<切片>-v1：' + key);
++    return key;
++  }
++  function validSession(s) {
++    return !!s && s.schema === SESSION && typeof s.id === 'string' && !!s.id && isPlainObject(s.state) && Array.isArray(s.events) &&
++      !!s.evidence && s.evidence.masteryEligible === false && s.evidence.grade === 'B';
++  }
++  function encode(session, storageKeyValue) {
++    if (!validSession(session)) fail('会话结构不完整或证据边界被破坏');
++    var key = storageKeyValue || storageKey({ id: session.definitionId });
++    if (!KEY_PATTERN.test(key)) fail('存储键必须形如 wb-lab-slice-<切片>-v1：' + key);
++    return JSON.stringify({ schema: SAVED, storageKey: key, savedAt: new Date().toISOString(), session: session });
++  }
++  /* migrations：{ '<旧信封或会话 schema>': function(oldSession) → v2 Session }，由拥有旧格式的切片注册 */
++  function decode(raw, migrations) {
++    var v = typeof raw === 'string' ? JSON.parse(raw) : raw;
++    if (!v || typeof v !== 'object') fail('不是受支持的实验会话');
++    var m = migrations || {}, s = null;
++    if (v.schema === SAVED && v.session) s = v.session;
++    else if (v.schema === SESSION) s = v;
++    var migrate = m[v.schema] || (v.session && m[v.session.schema]);
++    if (!s && migrate) s = migrate(v.session || v);
++    if (!s) fail('不是受支持的实验会话：' + (v.schema || '无 schema'));
++    if (s.schema !== SESSION && m[s.schema]) s = m[s.schema](s);
++    if (!validSession(s)) fail('迁移结果不是合法的 v2 会话');
++    return JSON.parse(JSON.stringify(s));
++  }
++  function memoryStorage() {
++    var data = {};
++    return { getItem: function (k) { return data[k] == null ? null : data[k]; },
++      setItem: function (k, v) { data[k] = String(v); }, removeItem: function (k) { delete data[k]; } };
++  }
++  function createStore(storage, key, migrations) {
++    var s = storage || memoryStorage(), k = key;
++    if (typeof k !== 'string' || !KEY_PATTERN.test(k)) fail('存储键必须形如 wb-lab-slice-<切片>-v1：' + k);
++    return {
++      key: function () { return k; },
++      save: function (session) { var raw = encode(session, k); s.setItem(k, raw); return raw; },
++      load: function () { var raw = s.getItem(k); return raw == null ? null : decode(raw, migrations); },
++      clear: function () { s.removeItem(k); }
++    };
++  }
++  return { SCHEMA: SAVED, SESSION_SCHEMA: SESSION, KEY_PATTERN: KEY_PATTERN, storageKey: storageKey,
++    encode: encode, decode: decode, createStore: createStore, memoryStorage: memoryStorage };
++});
+diff --git a/zones/lab/lab-kernel/lab-kernel-views.js b/zones/lab/lab-kernel/lab-kernel-views.js
+new file mode 100644
+index 0000000..36a8aa2
+--- /dev/null
++++ b/zones/lab/lab-kernel/lab-kernel-views.js
+@@ -0,0 +1,103 @@
++/* lab-kernel-views.js — 多视图桥（会话 → 各视图的纯投影）
++ * 原则：视图不保存第二份实验真值；表格、曲线、反馈、闭环、宿主工具目标都由同一 Session 投影得到。
++ * 工具桥：构造宿主消息时 view 为必填，缺失即抛错，杜绝"桥丢 view"。
++ */
++(function (root, factory) {
++  var api = factory();
++  if (typeof module === 'object' && module.exports) module.exports = api;
++  else root.LabKernelViews = api;
++})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
++  'use strict';
++  var TOOL_VIEWS = ['math', 'physics', 'chemistry', 'biology'];
++  function fail(message) { throw new TypeError(message); }
++  function reading(def, id) { return def.readings.filter(function (r) { return r.metricId === id; })[0] || null; }
++  function metricOf(observation, id) { return observation.metrics.filter(function (m) { return m.id === id; })[0] || null; }
++  function fmt(v, digits) { return typeof v === 'number' && isFinite(v) ? v.toFixed(digits == null ? 4 : digits) : '—'; }
++
++  function summary(slice, session) {
++    var def = slice.definition, step = Math.min(session.stepIndex, 4);
++    return { definitionId: def.id, title: def.title, subject: def.subject, unitRef: def.unitRef,
++      phase: session.phase, stepIndex: session.stepIndex, stepTitle: def.steps[step].title, stepInstruction: def.steps[step].instruction,
++      completed: !!session.completedAt, engineVersion: session.engineVersion,
++      counts: { predictions: session.predictions.length, observations: session.observations.length, explanations: session.explanations.length },
++      pendingRun: session.pendingRun ? { status: session.pendingRun.result.status, observationEligible: session.pendingRun.result.observationEligible } : null,
++      evidence: { grade: 'B', kind: 'simulation', masteryEligible: false, text: (session.completedAt ? '已完成' : '进行中') + ' · B 类模拟证据 · 不计掌握' } };
++  }
++  /* 数据表：读数列 + 切片声明的状态列（状态列由 view.stateColumns 的取值函数从快照算出） */
++  function table(slice, session) {
++    var def = slice.definition, cols = (slice.view && slice.view.stateColumns) || [];
++    return {
++      columns: [{ key: 'index', label: '组', unit: '' }]
++        .concat(cols.map(function (c) { return { key: 'state:' + c.key, label: c.label, unit: c.unit || '', digits: c.digits }; }))
++        .concat(def.readings.map(function (r) { return { key: r.metricId, label: r.label, unit: r.unit, digits: r.digits }; })),
++      rows: session.observations.map(function (o, i) {
++        var cells = { index: i + 1 };
++        cols.forEach(function (c) { var v = c.value(o.snapshot.state); cells['state:' + c.key] = typeof v === 'number' ? v : String(v); });
++        def.readings.forEach(function (r) { var m = metricOf(o, r.metricId); cells[r.metricId] = m ? m.value : null; });
++        return { id: o.id, at: o.at, cells: cells };
++      })
++    };
++  }
++  function renderTable(slice, session) {
++    var t = table(slice, session);
++    return { header: t.columns.map(function (c) { return c.label + (c.unit ? ' / ' + c.unit : ''); }),
++      rows: t.rows.map(function (r) {
++        return t.columns.map(function (c) {
++          if (r.cells[c.key] === null || r.cells[c.key] === undefined) return '—';
++          if (typeof r.cells[c.key] === 'number') return c.digits == null ? String(r.cells[c.key]) : fmt(r.cells[c.key], c.digits);
++          return String(r.cells[c.key]);
++        });
++      }) };
++  }
++  /* 曲线：x/y 各取一个读数或一个状态列 */
++  function graph(slice, session) {
++    var g = slice.view && slice.view.graph;
++    if (!g) return null;
++    function axis(spec) {
++      if (!spec) fail('曲线视图缺轴');
++      if (spec.metricId) return { label: spec.label || reading(slice.definition, spec.metricId).label, unit: spec.unit || reading(slice.definition, spec.metricId).unit,
++        get: function (o) { var m = metricOf(o, spec.metricId); return m ? m.value : null; } };
++      var col = ((slice.view && slice.view.stateColumns) || []).filter(function (c) { return c.key === spec.stateKey; })[0];
++      if (!col) fail('曲线视图引用了未声明的状态列：' + spec.stateKey);
++      return { label: spec.label || col.label, unit: spec.unit || col.unit || '', get: function (o) { var v = col.value(o.snapshot.state); return typeof v === 'number' ? v : null; } };
++    }
++    var x = axis(g.x), y = axis(g.y);
++    return { x: { label: x.label, unit: x.unit }, y: { label: y.label, unit: y.unit },
++      points: session.observations.map(function (o) { return { observationId: o.id, x: x.get(o), y: y.get(o) }; }).filter(function (p) { return p.x !== null && p.y !== null; }) };
++  }
++  function feedback(slice, session) {
++    return session.predictions.map(function (p) {
++      var r = reading(slice.definition, p.metricId);
++      return { id: p.id, metricId: p.metricId, label: r ? r.label : p.metricId, unit: r ? r.unit : '', predicted: p.value, observed: p.observed,
++        hit: p.hit, status: p.observationId == null ? 'pending' : (p.hit ? 'hit' : 'miss'),
++        text: p.observationId == null ? '待观测：' + p.value + ' ' + (r ? r.unit : '') : (p.hit ? '预测命中' : '预测未命中') + '：预测 ' + p.value + '，实测 ' + fmt(p.observed, r ? r.digits : 4) + ' ' + (r ? r.unit : '') };
++    });
++  }
++  function closure(session) {
++    var c = session.closure;
++    if (!c) return { completed: !!session.completedAt, evidenceComplete: false, verdict: null, text: '尚未闭环' };
++    return { completed: !!session.completedAt, evidenceComplete: c.evidenceComplete, verdict: c.verdict, counts: c.counts,
++      text: c.verdict ? c.verdict.summary : '证据齐备（无领域判定）' };
++  }
++  /* 宿主工具目标：view 必填且在合法集合内；不提供则抛错而不是静默丢字段 */
++  function toolBridge(slice, session) {
++    var t = slice.view && slice.view.tool;
++    if (!t || typeof t.id !== 'string' || !t.id) fail('切片未声明宿主工具目标');
++    if (TOOL_VIEWS.indexOf(t.view) < 0) fail('宿主工具目标必须指定合法 view：' + t.view);
++    return { type: 'wb-open-tool', id: t.id, view: t.view,
++      source: { definitionId: session.definitionId, sessionId: session.id, observationIds: session.observations.map(function (o) { return o.id; }) } };
++  }
++  function project(slice, session, name) {
++    switch (name) {
++      case 'summary': return summary(slice, session);
++      case 'table': return table(slice, session);
++      case 'renderTable': return renderTable(slice, session);
++      case 'graph': return graph(slice, session);
++      case 'feedback': return feedback(slice, session);
++      case 'closure': return closure(session);
++      case 'tool': return toolBridge(slice, session);
++      default: fail('未知视图：' + name);
++    }
++  }
++  return { TOOL_VIEWS: TOOL_VIEWS, project: project, summary: summary, table: table, renderTable: renderTable, graph: graph, feedback: feedback, closure: closure, toolBridge: toolBridge };
++});
+diff --git a/zones/lab/lab-kernel/lab-kernel.js b/zones/lab/lab-kernel/lab-kernel.js
+new file mode 100644
+index 0000000..70046e5
+--- /dev/null
++++ b/zones/lab/lab-kernel/lab-kernel.js
+@@ -0,0 +1,355 @@
++/* lab-kernel.js — 实验室统一内核 v1（通用层，不含任何学科名词）
++ * 责任：ExperimentDefinition 校验 / 唯一 Session（可序列化实验状态）/ 预测→运行→观测→解释→闭环 / B 类仿真证据边界。
++ * 不管：DOM、存储介质、学科物理（由各切片的 runner 与 view mapping 提供）。
++ * 架构方向：视图 → 切片(definition+runner+view) → 内核；内核不反向依赖任何切片。
++ */
++(function (root, factory) {
++  var api = factory();
++  if (typeof module === 'object' && module.exports) module.exports = api;
++  else root.LabKernel = api;
++})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
++  'use strict';
++  var DEFINITION_SCHEMA = 'lab/experiment-definition/v2';
++  var SESSION_SCHEMA = 'lab/session/v2';
++  var RUN_SCHEMA = 'lab/run-result/v1';
++  var OBSERVATION_SCHEMA = 'lab/observation/v2';
++  var CLOSURE_SCHEMA = 'lab/closure-run/v1';
++  var PHASES = ['orient', 'predict', 'operate', 'observe', 'explain'];
++  var SUBJECTS = ['WL', 'HX', 'SW', 'SX'];
++  var METRIC_ID = /^[a-z][a-zA-Z0-9]*(?:\.[a-zA-Z][a-zA-Z0-9]*)*$/;
++  var ACTION_ID = /^[a-z][a-z0-9]*(?:\/[a-z][a-z0-9-]*)+$/;
++  var EVIDENCE = { grade: 'B', kind: 'simulation', masteryEligible: false };
++
++  function clone(v) { return JSON.parse(JSON.stringify(v)); }
++  function fail(message) { throw new TypeError(message); }
++  function isPlainObject(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
++  /* 可序列化：深检——函数、undefined、symbol、非有限数、DOM 节点、非普通对象都算不可序列化 */
++  function serializable(v) {
++    if (v === null) return true;
++    var t = typeof v;
++    if (t === 'string' || t === 'boolean') return true;
++    if (t === 'number') return isFinite(v);
++    if (t !== 'object') return false;
++    if (v.nodeType !== undefined || typeof v.getItem === 'function') return false;
++    var proto = Object.getPrototypeOf(v);
++    if (proto !== Object.prototype && proto !== null && !Array.isArray(v)) return false;
++    var keys = Object.keys(v);
++    for (var i = 0; i < keys.length; i++) if (!serializable(v[keys[i]])) return false;
++    return true;
++  }
++  function requireSerializable(value, what) {
++    if (!serializable(value)) fail(what + '必须是可序列化数据（不含函数、DOM、NaN）');
++    return value;
++  }
++  function nowFn(now) { return typeof now === 'function' ? now : Date.now; }
++
++  /* ---------- ExperimentDefinition ---------- */
++  function validateDefinition(def) {
++    var errors = [];
++    function need(ok, key) { if (!ok) errors.push(key); }
++    need(def && def.schema === DEFINITION_SCHEMA, 'schema');
++    need(def && /^(demo|wl|hx|sw)-[a-z0-9-]+$/.test(def.id || ''), 'id');
++    need(def && typeof def.title === 'string' && def.title.trim(), 'title');
++    need(def && SUBJECTS.indexOf(def.subject) >= 0, 'subject');
++    need(def && typeof def.unitRef === 'string' && def.unitRef.trim(), 'unitRef');
++    need(def && ['demo-not-curriculum', 'needs-repair', 'active'].indexOf(def.contentStatus) >= 0, 'contentStatus');
++    need(def && isPlainObject(def.sourceBasis) && def.sourceBasis.formula && def.sourceBasis.reference, 'sourceBasis');
++    /* 证据边界为硬规则：定义不得自授掌握资格 */
++    need(def && def.evidence && def.evidence.grade === 'B' && def.evidence.kind === 'simulation' && def.evidence.masteryEligible === false, 'evidence');
++    need(def && isPlainObject(def.engine) && def.engine.type && def.engine.version, 'engine');
++    need(def && Array.isArray(def.steps) && def.steps.length === 5, 'steps');
++    (def && def.steps || []).forEach(function (s, i) {
++      need(s && s.id && s.phase === PHASES[i] && s.title && s.instruction, 'step:' + i);
++    });
++    need(def && isPlainObject(def.state) && serializable(def.state), 'state');
++    need(def && Array.isArray(def.readings) && def.readings.length > 0, 'readings');
++    var ids = {};
++    (def && def.readings || []).forEach(function (r) {
++      need(r && METRIC_ID.test(r.metricId || '') && r.label && typeof r.unit === 'string', 'reading:' + (r && r.metricId));
++      need(r && !ids[r.metricId], 'reading-duplicate:' + (r && r.metricId));
++      ids[r.metricId] = true;
++    });
++    var actions = {};
++    (def && def.controls || []).forEach(function (c) {
++      need(c && ACTION_ID.test(c.action || '') && c.label, 'control:' + (c && c.action));
++      actions[c && c.action] = true;
++    });
++    (def && def.actions || []).forEach(function (a) {
++      need(typeof a === 'string' && ACTION_ID.test(a), 'action:' + a);
++      actions[a] = true;
++    });
++    need(def && isPlainObject(def.completion), 'completion');
++    var c = (def && def.completion) || {};
++    need(Number.isInteger(c.minValidObservations) && c.minValidObservations >= 1, 'completion.minValidObservations');
++    need(c.requireExplanation === true, 'completion.requireExplanation');
++    need(c.requirePrediction === true, 'completion.requirePrediction');
++    need(def && Array.isArray(def.limitations) && def.limitations.length > 0, 'limitations');
++    need(!def || def.persistence === undefined || (isPlainObject(def.persistence) && typeof def.persistence.key === 'string'), 'persistence');
++    return { ok: errors.length === 0, errors: errors };
++  }
++  function requireDefinition(def) {
++    var v = validateDefinition(def);
++    if (!v.ok) fail('实验定义不合法：' + v.errors.join(','));
++    return def;
++  }
++  function declaredActions(def) {
++    var set = {};
++    (def.controls || []).forEach(function (c) { set[c.action] = true; });
++    (def.actions || []).forEach(function (a) { set[a] = true; });
++    return set;
++  }
++  function reading(def, metricId) {
++    return def.readings.filter(function (r) { return r.metricId === metricId; })[0] || null;
++  }
++  function toleranceOf(r, value) {
++    var t = (r && r.tolerance) || {}, tol = 0;
++    if (typeof t.absolute === 'number') tol = t.absolute;
++    if (typeof t.relative === 'number') tol = Math.max(tol, Math.abs(value) * t.relative);
++    return tol > 0 ? tol : Math.max(1e-9, Math.abs(value) * 0.005);
++  }
++
++  /* ---------- 切片：definition + runner(+apply/closure) + view mapping ---------- */
++  function validateSlice(slice) {
++    var errors = validateDefinition(slice && slice.definition).errors.map(function (e) { return 'definition.' + e; });
++    var r = slice && slice.runner;
++    if (!r || typeof r.VERSION !== 'string' || !r.VERSION) errors.push('runner.VERSION');
++    else if (slice.definition && slice.definition.engine && r.VERSION !== slice.definition.engine.version) errors.push('runner.VERSION ≠ definition.engine.version');
++    if (!r || typeof r.run !== 'function') errors.push('runner.run');
++    var needsApply = !!(slice && slice.definition && declaredActions(slice.definition) && Object.keys(declaredActions(slice.definition)).length);
++    if (needsApply && (!r || typeof r.apply !== 'function')) errors.push('runner.apply（定义声明了 controls/actions 就必须实现）');
++    if (r && r.closure !== undefined && typeof r.closure !== 'function') errors.push('runner.closure');
++    return { ok: errors.length === 0, errors: errors };
++  }
++  function requireSlice(slice) {
++    var v = validateSlice(slice);
++    if (!v.ok) fail('实验切片不合法：' + v.errors.join(','));
++    return slice;
++  }
++
++  /* ---------- 唯一 Session ---------- */
++  function createSession(slice, options) {
++    requireSlice(slice);
++    var def = slice.definition, o = options || {}, now = nowFn(o.now);
++    var s = {
++      schema: SESSION_SCHEMA, id: o.id || ('lab-' + now()), definitionId: def.id, title: def.title,
++      subject: def.subject, unitRef: def.unitRef, contentStatus: def.contentStatus, engineVersion: def.engine.version,
++      phase: 'orient', stepIndex: 0, state: clone(def.state), pendingRun: null, closure: null,
++      predictions: [], observations: [], explanations: [], events: [],
++      startedAt: now(), updatedAt: now(), completedAt: null, evidence: clone(EVIDENCE)
++    };
++    validateSessionShape(slice, s);
++    return s;
++  }
++  function validateSessionShape(slice, s) {
++    var def = slice.definition;
++    if (!s || s.schema !== SESSION_SCHEMA || s.definitionId !== def.id || s.engineVersion !== def.engine.version) fail('会话与实验定义或引擎版本不匹配');
++    if (!s.id || !isPlainObject(s.state) || !serializable(s.state)) fail('会话状态不可安全恢复');
++    ['predictions', 'observations', 'explanations', 'events'].forEach(function (k) { if (!Array.isArray(s[k])) fail('会话缺字段 ' + k); });
++    if (!s.evidence || s.evidence.masteryEligible !== false || s.evidence.grade !== 'B') fail('会话证据边界被破坏');
++    return s;
++  }
++  /* 已完成的会话只读：除导出外的一切写操作都拒绝，避免闭环记录被事后改写 */
++  function requireOpen(session) { if (session.completedAt) fail('实验已完成，请新建会话后再操作'); return session; }
++  function event(session, type, payload, now) {
++    session.events.push({ seq: session.events.length + 1, at: now(), type: type, payload: payload === undefined ? {} : clone(payload) });
++    session.updatedAt = now();
++  }
++  function setPhase(session, stepIndex, now) {
++    if (session.stepIndex < stepIndex) { session.stepIndex = stepIndex; session.phase = PHASES[stepIndex]; }
++  }
++
++  /* ---------- 操作：内核只转发已声明动作，不解释其含义 ---------- */
++  function dispatch(slice, session, action, now) {
++    now = nowFn(now);
++    requireOpen(validateSessionShape(slice, session));
++    if (!action || !ACTION_ID.test(action.type || '')) fail('动作须形如 domain/operation');
++    if (!declaredActions(slice.definition)[action.type]) fail('未声明的动作：' + action.type);
++    if (action.payload !== undefined) requireSerializable(action.payload, '动作 payload');
++    if (typeof slice.runner.apply !== 'function') fail('切片未实现 runner.apply');
++    var next = slice.runner.apply(clone(session.state), { type: action.type, payload: action.payload === undefined ? null : clone(action.payload) });
++    requireSerializable(next, '动作后的状态');
++    if (!isPlainObject(next)) fail('动作后的状态必须是对象');
++    session.state = clone(next);
++    session.pendingRun = null;   /* 状态一变，上次运行结果即失效 */
++    event(session, 'action', action, now);
++    return session.state;
++  }
++
++  /* ---------- 运行：runner 把状态算成读数；结果与当时状态绑定 ---------- */
++  function validateRunResult(result, session) {
++    if (!result || result.engineVersion !== session.engineVersion) fail('运行结果与引擎版本不一致');
++    if (typeof result.status !== 'string' || !result.status) fail('运行结果缺 status');
++    if (typeof result.observationEligible !== 'boolean') fail('运行结果缺 observationEligible');
++    if (!Array.isArray(result.metrics) || !Array.isArray(result.diagnostics)) fail('运行结果缺 metrics/diagnostics');
++    result.metrics.forEach(function (m) {
++      if (!m || !METRIC_ID.test(m.id || '') || typeof m.value !== 'number' || !isFinite(m.value) || typeof m.unit !== 'string') fail('读数须含合法 id、有限数值与单位');
++    });
++    if (result.residual !== undefined && (typeof result.residual !== 'number' || !isFinite(result.residual))) fail('residual 须为有限数');
++    return result;
++  }
++  function run(slice, session, now) {
++    now = nowFn(now);
++    requireOpen(validateSessionShape(slice, session));
++    var result = validateRunResult(slice.runner.run(clone(session.state), slice.env || null), session);
++    session.pendingRun = { schema: RUN_SCHEMA, at: now(), state: clone(session.state), result: clone(result) };
++    setPhase(session, 2, now);
++    event(session, 'run', { status: result.status, observationEligible: result.observationEligible }, now);
++    return session.pendingRun.result;
++  }
++
++  /* ---------- 预测 / 观测 / 解释 ---------- */
++  function predict(slice, session, input, now) {
++    now = nowFn(now);
++    requireOpen(validateSessionShape(slice, session));
++    var r = reading(slice.definition, input && input.metricId);
++    if (!r) fail('预测须指向定义中声明的读数');
++    if (r.predictable === false) fail('该读数不开放预测');
++    if (!input || typeof input.value !== 'number' || !isFinite(input.value)) fail('预测值必须是有限数');
++    var p = { id: 'p' + (session.predictions.length + 1), metricId: input.metricId, value: input.value,
++      direction: typeof input.direction === 'string' ? input.direction : '', rationale: String(input.rationale || '').trim(), at: now(),
++      observationId: null, observed: null, absoluteError: null, hit: null };
++    if (!p.rationale) fail('预测须写依据');
++    session.predictions.push(p);
++    session.phase = 'predict';
++    event(session, 'prediction', p, now);
++    return p;
++  }
++  function observe(slice, session, now) {
++    now = nowFn(now);
++    requireOpen(validateSessionShape(slice, session));
++    var pending = session.pendingRun;
++    if (!pending) fail('请先运行；状态变化后须重新运行');
++    if (pending.result.observationEligible !== true || pending.result.status !== 'ok') fail('异常或未就绪的运行不能生成有效观测');
++    var metrics = pending.result.metrics.filter(function (m) { return !!reading(slice.definition, m.id); });
++    if (!metrics.length) fail('运行结果不含定义声明的读数，不能生成观测');
++    var o = { schema: OBSERVATION_SCHEMA, id: 'o' + (session.observations.length + 1), at: now(), engineVersion: session.engineVersion,
++      runStatus: pending.result.status, diagnostics: clone(pending.result.diagnostics),
++      residual: pending.result.residual === undefined ? null : pending.result.residual,
++      snapshot: { definitionId: session.definitionId, engineVersion: session.engineVersion, state: clone(pending.state) },
++      metrics: clone(metrics) };
++    var boundCount = 0;
++    metrics.forEach(function (m) {
++      var open = session.predictions.filter(function (p) { return p.metricId === m.id && p.observationId == null; })[0];
++      if (open) {
++        if (boundCount > 0) fail('一个观测只能绑定一个新预测');
++        open.observationId = o.id; open.observed = m.value; open.absoluteError = m.value - open.value;
++        open.hit = Math.abs(open.absoluteError) <= toleranceOf(reading(slice.definition, m.id), m.value);
++        boundCount += 1;
++      }
++    });
++    if (!boundCount) fail('观测必须绑定一个新的预测');
++    session.observations.push(o);
++    session.pendingRun = null;
++    setPhase(session, 3, now);
++    event(session, 'observation', o, now);
++    return o;
++  }
++  function explain(slice, session, input, now) {
++    now = nowFn(now);
++    requireOpen(validateSessionShape(slice, session));
++    var text = String(input && input.text || '').trim();
++    if (text.length < 8) fail('解释至少 8 个字符，且须说明变量关系');
++    var ids = (input && input.observationIds || []).slice();
++    if (!ids.length || ids.some(function (id) { return !session.observations.some(function (o) { return o.id === id; }); })) fail('解释须引用已记录观测');
++    var x = { id: 'x' + (session.explanations.length + 1), text: text, observationIds: ids, at: now() };
++    session.explanations.push(x);
++    session.phase = 'explain';
++    event(session, 'explanation', x, now);
++    return x;
++  }
++  function advance(session, now) {
++    now = nowFn(now);
++    if (session.stepIndex >= 4 && (!session.observations.length || !session.explanations.length)) fail('没有观测与解释，不能完成实验');
++    session.stepIndex = Math.min(5, session.stepIndex + 1);
++    session.phase = PHASES[Math.min(4, session.stepIndex)];
++    if (session.stepIndex === 5) session.completedAt = now();
++    event(session, 'step', { stepIndex: session.stepIndex, phase: session.phase }, now);
++    return session;
++  }
++
++  /* ---------- 闭环：证据是否齐备 + 领域判定（领域判定不影响"能否完成"，只记录结论） ---------- */
++  function canComplete(slice, session) {
++    var c = slice.definition.completion, reasons = [];
++    if (session.observations.length < c.minValidObservations) reasons.push('有效观测不足 ' + c.minValidObservations + ' 组');
++    if (!session.explanations.length) reasons.push('尚无解释');
++    if (c.requirePrediction && !session.predictions.length) reasons.push('尚无预测');
++    if (c.requirePrediction && session.predictions.some(function (p) { return p.observationId == null; })) reasons.push('有预测尚未绑定观测');
++    return { ok: reasons.length === 0, reasons: reasons };
++  }
++  function complete(slice, session, now) {
++    now = nowFn(now);
++    requireOpen(validateSessionShape(slice, session));
++    var gate = canComplete(slice, session);
++    if (!gate.ok) fail(gate.reasons.join('；'));
++    var verdict = null;
++    if (typeof slice.runner.closure === 'function') {
++      verdict = slice.runner.closure(clone(session.state), session, slice.env || null);
++      if (!verdict || typeof verdict.code !== 'string' || typeof verdict.summary !== 'string' || typeof verdict.pass !== 'boolean') fail('闭环判定须含 code/summary/pass');
++    }
++    var closure = {
++      schema: CLOSURE_SCHEMA, id: 'c' + (session.completedAt ? 2 : 1), at: now(), sessionId: session.id,
++      definitionId: session.definitionId, engineVersion: session.engineVersion,
++      evidenceComplete: true, evidence: clone(EVIDENCE),
++      checks: { minObservations: true, explanation: true, prediction: true, domainVerdict: verdict ? verdict.pass : null },
++      counts: { predictions: session.predictions.length, observations: session.observations.length, explanations: session.explanations.length,
++        predictionHits: session.predictions.filter(function (p) { return p.hit === true; }).length, minValidObservations: slice.definition.completion.minValidObservations },
++      verdict: verdict ? clone(verdict) : null, state: clone(session.state)
++    };
++    session.closure = closure;
++    event(session, 'closure', { id: closure.id, verdict: closure.verdict && closure.verdict.code }, now);
++    while (session.stepIndex < 5) advance(session, now);
++    return closure;
++  }
++  function toLabDone(session, now) {
++    if (!session.completedAt || !session.explanations.length) fail('实验尚未完成');
++    var hits = session.predictions.filter(function (p) { return p.hit === true; }).length;
++    return { kind: 'lab_done', id: 'lab-' + session.id + '-done', ts: new Date(nowFn(now)()).toISOString(),
++      sessionId: session.id, refs: { labId: session.definitionId, secId: session.unitRef || '' },
++      value: { simulation: true, evidenceGrade: 'B', masteryEligible: false, subject: session.subject,
++        observations: session.observations.length, predictions: session.predictions.length, predictionHits: hits,
++        explanations: session.explanations.length, engineVersion: session.engineVersion,
++        closureVerdict: session.closure && session.closure.verdict ? session.closure.verdict.code : null } };
++  }
++
++  /* ---------- 恢复：只接受同定义、同引擎的会话 ---------- */
++  function restore(slice, raw, options) {
++    var s = typeof raw === 'string' ? JSON.parse(raw) : raw;
++    if (s && s.schema === 'lab/saved-session/v2') s = s.session;
++    if (!s || s.schema !== SESSION_SCHEMA || s.definitionId !== slice.definition.id || s.engineVersion !== slice.definition.engine.version) return null;
++    try { validateSessionShape(slice, s); } catch (e) { return null; }
++    s.pendingRun = null;
++    return s;
++  }
++
++  /* ---------- mount：把纯函数绑到一个切片与一个存储适配器上（页面用） ---------- */
++  function mount(slice, options) {
++    requireSlice(slice);
++    var o = options || {};
++    if (o.env) slice = Object.assign({}, slice, { env: o.env });
++    var now = nowFn(o.now), store = o.store || null, session = o.session || null;
++    function current() { if (!session) fail('尚无会话：先 reset() 或 restore()'); return session; }
++    return {
++      slice: function () { return slice; },
++      session: function () { return session; },
++      reset: function () { session = createSession(slice, { now: now, id: o.id }); return session; },
++      restore: function (raw) { session = restore(slice, raw === undefined && store ? store.load() : raw, o); return session; },
++      save: function () { if (store) store.save(current()); return session; },
++      clear: function () { if (store) store.clear(); session = null; },
++      dispatch: function (action) { var s = current(); var r = dispatch(slice, s, action, now); return { session: s, state: r }; },
++      predict: function (input) { var s = current(); var r = predict(slice, s, input, now); return { session: s, prediction: r }; },
++      run: function () { var s = current(); var r = run(slice, s, now); return { session: s, result: r }; },
++      observe: function () { var s = current(); var r = observe(slice, s, now); return { session: s, observation: r }; },
++      explain: function (input) { var s = current(); var r = explain(slice, s, input, now); return { session: s, explanation: r }; },
++      canComplete: function () { return canComplete(slice, current()); },
++      complete: function () { var s = current(); var r = complete(slice, s, now); return { session: s, closure: r }; },
++      toLabDone: function () { return toLabDone(current(), now); }
++    };
++  }
++
++  return { VERSION: 'lab-kernel-1.0.0', SCHEMAS: { definition: DEFINITION_SCHEMA, session: SESSION_SCHEMA, run: RUN_SCHEMA, observation: OBSERVATION_SCHEMA, closure: CLOSURE_SCHEMA },
++    PHASES: PHASES, SUBJECTS: SUBJECTS, EVIDENCE: EVIDENCE,
++    validateDefinition: validateDefinition, requireDefinition: requireDefinition, validateSlice: validateSlice, requireSlice: requireSlice,
++    createSession: createSession, validateSessionShape: validateSessionShape, dispatch: dispatch, run: run, predict: predict, observe: observe,
++    explain: explain, advance: advance, canComplete: canComplete, complete: complete, toLabDone: toLabDone, restore: restore, mount: mount,
++    _toleranceOf: toleranceOf };
++});
+diff --git a/zones/lab/lab-kernel/test-kernel.cjs b/zones/lab/lab-kernel/test-kernel.cjs
+new file mode 100644
+index 0000000..e3f7321
+--- /dev/null
++++ b/zones/lab/lab-kernel/test-kernel.cjs
+@@ -0,0 +1,195 @@
++/* test-kernel.cjs — 内核单测：定义校验 / 唯一会话 / 预测→运行→观测→解释→闭环 / 持久化与 v1 迁移 / 多视图桥 / 内核无电学名词 */
++'use strict';
++var fs = require('fs'), path = require('path');
++var K = require('./lab-kernel.js'), P = require('./lab-kernel-persistence.js'), V = require('./lab-kernel-views.js');
++var pass = 0, failures = [];
++function check(ok, name) { if (ok) pass++; else failures.push(name); }
++function near(a, b, name, eps) { check(Math.abs(a - b) <= (eps || 1e-9), name + '：' + a + ' ≠ ' + b); }
++function throws(fn, name, re) { try { fn(); failures.push(name + '：未抛错'); } catch (e) { if (re && !re.test(e.message)) failures.push(name + '：错误信息不符：' + e.message); else pass++; } }
++function clone(v) { return JSON.parse(JSON.stringify(v)); }
++
++/* ---------- 0. 内核源码不得写死电学器材、端口、导线、gear ---------- */
++var KERNEL_FILES = ['lab-kernel.js', 'lab-kernel-persistence.js', 'lab-kernel-views.js'];
++var ELECTRIC = [/\bgear\b/i, /\bports?\b/i, /\bwires?\b/i, /\bbattery\b/i, /\bammeter\b/i, /\bvoltmeter\b/i, /\bresistor\b/i, /\brheostat\b/i, /\bcircuit\b/i, /器材/, /端口/, /导线/, /电表/, /电路/];
++KERNEL_FILES.forEach(function (f) {
++  var text = fs.readFileSync(path.join(__dirname, f), 'utf8');
++  var hit = ELECTRIC.filter(function (re) { return re.test(text); }).map(String);
++  check(hit.length === 0, '内核 ' + f + ' 不含电学名词：' + hit.join(','));
++});
++
++/* ---------- 1. 定义校验（用非电学的力学切片做样例） ---------- */
++var DEF = {
++  schema: 'lab/experiment-definition/v2', id: 'demo-wl-fall', title: '测自由落体时间', subject: 'WL', unitRef: 'WL-DEMO-FALL', contentStatus: 'demo-not-curriculum',
++  sourceBasis: { formula: 't = sqrt(2h/g)', reference: '理想自由落体；教材册次待核' },
++  evidence: { grade: 'B', kind: 'simulation', masteryEligible: false },
++  engine: { type: 'kinematics', version: 'kinematics-1.0.0' },
++  steps: ['orient', 'predict', 'operate', 'observe', 'explain'].map(function (ph) { return { id: ph, phase: ph, title: ph, instruction: ph }; }),
++  state: { h: 20, g: 9.8 },
++  readings: [{ metricId: 'fall.time', label: '下落时间', unit: 's', digits: 4 }, { metricId: 'fall.height', label: '下落高度', unit: 'm', digits: 2, predictable: false }],
++  controls: [{ action: 'fall/set-height', label: '高度', unit: 'm', min: 1, max: 50, step: 1 }],
++  completion: { minValidObservations: 2, requireExplanation: true, requirePrediction: true },
++  limitations: ['忽略空气阻力']
++};
++var RUNNER = {
++  VERSION: 'kinematics-1.0.0',
++  run: function (s) {
++    if (!(s.h > 0) || !(s.g > 0)) return { engineVersion: this.VERSION, status: 'invalid', observationEligible: false, metrics: [], diagnostics: [{ code: 'bad_state', message: '高度或 g 非法' }] };
++    return { engineVersion: this.VERSION, status: 'ok', observationEligible: true, diagnostics: [], residual: 0,
++      metrics: [{ id: 'fall.time', value: Math.sqrt(2 * s.h / s.g), unit: 's' }, { id: 'fall.height', value: s.h, unit: 'm' }, { id: 'extra.unused', value: 1, unit: '' }] };
++  },
++  apply: function (s, a) { if (a.type !== 'fall/set-height') throw new Error('unexpected'); s.h = a.payload.h; return s; },
++  closure: function (s, session) { var hs = {}; session.observations.forEach(function (o) { hs[o.snapshot.state.h] = true; }); var varied = Object.keys(hs).length >= 2; return { code: varied ? 'height-varied' : 'single-height', summary: varied ? '改变了高度' : '只测了一个高度', pass: varied }; }
++};
++var SLICE = { definition: DEF, runner: RUNNER };
++check(K.validateDefinition(DEF).ok, '通用定义通过校验');
++check(K.validateSlice(SLICE).ok, '切片通过校验');
++var bad;
++bad = clone(DEF); bad.evidence.masteryEligible = true; check(!K.validateDefinition(bad).ok, '定义不得自授掌握资格');
++bad = clone(DEF); bad.evidence.grade = 'A'; check(!K.validateDefinition(bad).ok, '证据等级只能是 B');
++bad = clone(DEF); delete bad.readings; check(!K.validateDefinition(bad).ok, '缺 readings 拒绝');
++bad = clone(DEF); bad.steps.pop(); check(!K.validateDefinition(bad).ok, '步骤必须 5 段');
++bad = clone(DEF); bad.state = { f: function () {} }; check(!K.validateDefinition(bad).ok, 'state 含函数拒绝');
++bad = clone(DEF); bad.controls[0].action = 'no-slash'; check(!K.validateDefinition(bad).ok, '动作 id 必须是 domain/op 形式');
++bad = clone(DEF); bad.completion.minValidObservations = 0; check(!K.validateDefinition(bad).ok, '最少观测数须 ≥1');
++bad = clone(DEF); bad.completion.requireExplanation = false; check(!K.validateDefinition(bad).ok, '解释不可关闭');
++check(!K.validateSlice({ definition: DEF, runner: { VERSION: 'x', run: function () {} } }).ok, 'runner 版本与定义不一致拒绝');
++check(!K.validateSlice({ definition: DEF, runner: { VERSION: 'kinematics-1.0.0', run: function () {} } }).ok, '声明了 controls 却无 apply 拒绝');
++var noCtl = clone(DEF); delete noCtl.controls;
++check(K.validateSlice({ definition: noCtl, runner: { VERSION: 'kinematics-1.0.0', run: function () {} } }).ok, '无控件切片无需 apply');
++
++/* ---------- 2. 唯一会话与动作 ---------- */
++var clock = 1700000000000, now = function () { return ++clock; };
++var s = K.createSession(SLICE, { id: 's-k', now: now });
++check(s.schema === 'lab/session/v2' && s.state.h === 20 && s.pendingRun === null && s.evidence.masteryEligible === false, '会话初始形态');
++s.state.h = 99; check(DEF.state.h === 20, '会话状态与定义初始状态隔离');
++throws(function () { K.dispatch(SLICE, s, { type: 'fall/unknown', payload: { h: 1 } }, now); }, '未声明动作拒绝');
++throws(function () { K.dispatch(SLICE, s, { type: 'fall/set-height', payload: { f: function () {} } }, now); }, '不可序列化 payload 拒绝');
++K.dispatch(SLICE, s, { type: 'fall/set-height', payload: { h: 5 } }, now);
++check(s.state.h === 5 && s.events[s.events.length - 1].type === 'action', '动作改变状态并记事件');
++throws(function () { K.run({ definition: DEF, runner: { VERSION: 'kinematics-1.0.0', run: function () { return { engineVersion: 'other', status: 'ok', observationEligible: true, metrics: [], diagnostics: [] }; } } }, s, now); }, '运行结果引擎版本不一致拒绝');
++throws(function () { K.run({ definition: DEF, runner: { VERSION: 'kinematics-1.0.0', run: function () { return { engineVersion: 'kinematics-1.0.0', status: 'ok', observationEligible: true, metrics: [{ id: 'fall.time', value: 'x', unit: 's' }], diagnostics: [] }; } } }, s, now); }, '运行结果读数非数值拒绝');
++var r = K.run(SLICE, s, now);
++near(r.metrics[0].value, Math.sqrt(10 / 9.8), '运行读数由 runner 计算');
++check(s.pendingRun && s.pendingRun.state.h === 5 && s.stepIndex >= 2, '运行结果绑定当时状态快照并进入操作阶段');
++K.dispatch(SLICE, s, { type: 'fall/set-height', payload: { h: 5 } }, now);
++check(s.pendingRun === null, '状态变化后上次运行失效');
++
++/* ---------- 3. 预测 → 观测 → 解释 → 闭环 ---------- */
++throws(function () { K.predict(SLICE, s, { metricId: 'nope.metric', value: 1, rationale: 'x' }, now); }, '预测须指向声明读数');
++throws(function () { K.predict(SLICE, s, { metricId: 'fall.height', value: 5, rationale: 'x' }, now); }, '不开放预测的读数拒绝');
++throws(function () { K.predict(SLICE, s, { metricId: 'fall.time', value: 1.01, rationale: '' }, now); }, '预测须写依据');
++throws(function () { K.observe(SLICE, s, now); }, '无运行结果不能观测');
++var p1 = K.predict(SLICE, s, { metricId: 'fall.time', value: 1.01, rationale: 't=√(2h/g)≈1.01 s' }, now);
++K.run(SLICE, s, now);
++var o1 = K.observe(SLICE, s, now);
++check(o1.id === 'o1' && p1.observationId === 'o1' && p1.hit === true, '观测绑定预测并按容差判命中');
++check(o1.metrics.length === 2 && !o1.metrics.some(function (m) { return m.id === 'extra.unused'; }), '观测只记录定义声明的读数');
++check(o1.snapshot.state.h === 5 && o1.engineVersion === 'kinematics-1.0.0', '观测快照含状态与引擎版本');
++throws(function () { K.observe(SLICE, s, now); }, '观测后运行结果被消费，不可重复观测');
++/* 不可观测的运行不能生成观测 */
++K.dispatch(SLICE, s, { type: 'fall/set-height', payload: { h: -1 } }, now);
++K.run(SLICE, s, now);
++throws(function () { K.observe(SLICE, s, now); }, '无效运行不能生成观测');
++K.dispatch(SLICE, s, { type: 'fall/set-height', payload: { h: 20 } }, now);
++/* 同一指标两个待绑预测：一次观测只绑最早一个，另一个保持待观测并阻止闭环 */
++K.predict(SLICE, s, { metricId: 'fall.time', value: 2, rationale: 'h 增大则 t 增大' }, now);
++K.predict(SLICE, s, { metricId: 'fall.time', value: 2.1, rationale: '再猜一个' }, now);
++K.run(SLICE, s, now);
++var o2 = K.observe(SLICE, s, now);
++near(o2.metrics[0].value, Math.sqrt(40 / 9.8), '第二组观测值');
++check(s.predictions[1].observationId === 'o2' && s.predictions[1].hit === false && s.predictions[2].observationId === null, '一次观测只绑定最早的待绑预测');
++check(!K.canComplete(SLICE, s).ok && K.canComplete(SLICE, s).reasons.join().indexOf('尚未绑定观测') >= 0, '仍有待绑预测时不能闭环');
++K.run(SLICE, s, now);
++var o3 = K.observe(SLICE, s, now);
++check(o3.id === 'o3' && s.predictions.every(function (p) { return p.observationId != null; }), '再次运行观测后全部预测已绑定');
++/* 不同指标各有待绑预测时，一次观测不能同时绑定两个 */
++var DEF2 = clone(DEF); DEF2.readings[1].predictable = true; var S2 = { definition: DEF2, runner: RUNNER };
++var s3 = K.createSession(S2, { id: 's-two', now: now });
++K.predict(S2, s3, { metricId: 'fall.time', value: 1, rationale: 'a' }, now); K.predict(S2, s3, { metricId: 'fall.height', value: 20, rationale: 'b' }, now);
++K.run(S2, s3, now);
++throws(function () { K.observe(S2, s3, now); }, '两个指标各待绑一次时观测拒绝');
++check(s3.observations.length === 0, '拒绝的观测未写入');
++/* 解释 */
++throws(function () { K.explain(SLICE, s, { text: '短' }, now); }, '解释过短拒绝');
++throws(function () { K.explain(SLICE, s, { text: '这里是一段足够长的解释', observationIds: ['o99'] }, now); }, '解释引用不存在的观测拒绝');
++K.explain(SLICE, s, { text: '高度增大时下落时间按 t=√(2h/g) 增大。', observationIds: ['o1', 'o2'] }, now);
++/* 闭环 */
++check(K.canComplete(SLICE, s).ok, '证据齐备可闭环');
++var c = K.complete(SLICE, s, now);
++check(c.schema === 'lab/closure-run/v1' && c.evidenceComplete === true && c.verdict.pass === true && c.verdict.code === 'height-varied', '闭环记录含领域判定');
++check(s.completedAt && s.stepIndex === 5 && s.closure === c, '闭环后会话完成');
++var done = K.toLabDone(s, function () { return 1700000005000; });
++check(done.kind === 'lab_done' && done.value.simulation === true && done.value.masteryEligible === false && done.value.evidenceGrade === 'B' && done.value.closureVerdict === 'height-varied', 'lab_done 保持 B 类边界并带闭环判定');
++/* 已完成会话只读 */
++throws(function () { K.predict(SLICE, s, { metricId: 'fall.time', value: 1, rationale: 'x' }, now); }, '已完成会话不能再预测', /已完成/);
++throws(function () { K.dispatch(SLICE, s, { type: 'fall/set-height', payload: { h: 1 } }, now); }, '已完成会话不能再操作', /已完成/);
++throws(function () { K.complete(SLICE, s, now); }, '已完成会话不能再次闭环', /已完成/);
++/* 证据不足不能闭环 */
++var s2 = K.createSession(SLICE, { id: 's-short', now: now });
++throws(function () { K.complete(SLICE, s2, now); }, '无证据不能闭环');
++K.predict(SLICE, s2, { metricId: 'fall.time', value: 1, rationale: 'x' }, now);
++check(K.canComplete(SLICE, s2).reasons.join().indexOf('尚未绑定观测') >= 0, '未绑定观测的预测阻止闭环');
++
++/* ---------- 4. 持久化：单一键方案 + v1 迁移 ---------- */
++check(P.storageKey(DEF) === 'wb-lab-slice-wl-fall-v1', '键由定义 id 派生');
++check(P.storageKey({ id: 'demo-ohm-law', persistence: { key: 'wb-lab-slice-ohm-v1' } }) === 'wb-lab-slice-ohm-v1', '切片可显式沿用既有键 wb-lab-slice-ohm-v1');
++check(P.storageKey({ id: 'demo-ohm-law' }) === 'wb-lab-slice-ohm-law-v1', '未显式指定时键由 id 派生');
++throws(function () { P.storageKey({ id: 'demo-ohm-law', persistence: { key: 'wb-learning-store' } }); }, '自定义键必须落在 wb-lab-slice 命名空间');
++throws(function () { P.createStore(P.memoryStorage(), 'anything'); }, '存储键模式校验');
++var raw = P.encode(s, 'wb-lab-slice-wl-fall-v1'), back = P.decode(raw);
++check(JSON.stringify(back) === JSON.stringify(s), '会话保存恢复无损');
++check(JSON.parse(raw).schema === 'lab/saved-session/v2', '保存信封 v2');
++var store = P.createStore(P.memoryStorage(), P.storageKey(DEF)); store.save(s);
++check(store.load().id === 's-k', '存储适配器往返');
++/* 旧格式通过显式注册的迁移函数读入；内核自身不认识任何旧字段 */
++var legacy = { schema: 'lab/saved-session/v0', session: { schema: 'lab/session/v0', id: 's-old', definitionId: 'demo-wl-fall', engineVersion: 'kinematics-1.0.0', h: 7 } };
++var migrations = { 'lab/session/v0': function (old) { return { schema: 'lab/session/v2', id: old.id, definitionId: old.definitionId, engineVersion: old.engineVersion, subject: 'WL', unitRef: 'WL-DEMO-FALL', phase: 'orient', stepIndex: 0, state: { h: old.h }, pendingRun: null, closure: null, predictions: [], observations: [], explanations: [], events: [], startedAt: 1, updatedAt: 1, completedAt: null, evidence: { grade: 'B', kind: 'simulation', masteryEligible: false } }; } };
++var mig = P.decode(JSON.stringify(legacy), migrations);
++check(mig.schema === 'lab/session/v2' && mig.state.h === 7 && mig.id === 's-old', '注册迁移函数后旧会话可读入为 v2');
++throws(function () { P.decode(JSON.stringify(legacy)); }, '未注册迁移的旧格式拒绝');
++throws(function () { P.decode(JSON.stringify({ schema: 'lab/saved-session/v0', session: { schema: 'lab/session/v0', id: 'x' } }), { 'lab/session/v0': function () { return { schema: 'lab/session/v2', id: 'x' }; } }); }, '迁移结果不合法拒绝');
++throws(function () { P.decode('{"schema":"wrong"}'); }, '未知存储 schema 拒绝');
++/* restore：只接受同定义同引擎 */
++check(K.restore(SLICE, raw) !== null && K.restore(SLICE, raw).id === 's-k', 'restore 接受同定义会话');
++check(K.restore(SLICE, raw).pendingRun === null, 'restore 后运行结果清空');
++check(K.restore({ definition: Object.assign({}, DEF, { engine: { type: 'kinematics', version: 'kinematics-2.0.0' } }), runner: RUNNER }, raw) === null, '引擎版本不同的会话不恢复');
++check(K.restore(SLICE, JSON.stringify({ schema: 'lab/saved-session/v2', session: Object.assign({}, s, { evidence: { grade: 'B', kind: 'simulation', masteryEligible: true } }) })) === null, '证据边界被破坏的会话不恢复');
++
++/* ---------- 5. 多视图桥 ---------- */
++var VS = { definition: DEF, runner: RUNNER, view: { stateColumns: [{ key: 'h', label: '高度', unit: 'm', digits: 2, value: function (st) { return st.h; } }],
++  graph: { x: { stateKey: 'h' }, y: { metricId: 'fall.time' } }, tool: { id: 'graph', view: 'physics' } } };
++var sum = V.summary(VS, s);
++check(sum.counts.observations === 3 && sum.completed === true && sum.evidence.masteryEligible === false, '摘要视图');
++var tb = V.table(VS, s);
++check(tb.columns.map(function (c) { return c.key; }).join() === 'index,state:h,fall.time,fall.height' && tb.rows[0].cells['state:h'] === 5, '表格视图含读数列与状态列');
++var rt = V.renderTable(VS, s);
++check(rt.header[0] === '组' && rt.rows[0][1] === '5.00' && rt.rows[1][1] === '20.00', '表格渲染：' + JSON.stringify(rt.rows));
++var g = V.graph(VS, s);
++check(g.points.length === 3 && g.points[0].x === 5 && Math.abs(g.points[1].y - o2.metrics[0].value) < 1e-12, '曲线视图点来自观测');
++var fb = V.feedback(VS, s);
++check(fb[0].status === 'hit' && fb[1].status === 'miss', '反馈视图');
++var cl = V.closure(s);
++check(cl.verdict.code === 'height-varied' && cl.evidenceComplete === true, '闭环视图');
++var tool = V.toolBridge(VS, s);
++check(tool.type === 'wb-open-tool' && tool.view === 'physics' && tool.id === 'graph', '工具桥保留 view 字段');
++throws(function () { V.toolBridge({ definition: DEF, runner: RUNNER }, s); }, '未声明工具目标拒绝');
++throws(function () { V.toolBridge({ definition: DEF, runner: RUNNER, view: { tool: { id: 'graph' } } }, s); }, '工具目标缺 view 抛错而不是静默丢失');
++throws(function () { V.toolBridge({ definition: DEF, runner: RUNNER, view: { tool: { id: 'graph', view: 'bogus' } } }, s); }, '非法 view 拒绝');
++check(V.graph({ definition: DEF, runner: RUNNER }, s) === null, '未声明曲线的切片返回 null');
++
++/* ---------- 6. mount：刷新恢复后继续同一会话 ---------- */
++var mem = P.memoryStorage(), mstore = P.createStore(mem, P.storageKey(DEF));
++var mk = K.mount(SLICE, { store: mstore, now: now });
++throws(function () { mk.predict({ metricId: 'fall.time', value: 1, rationale: 'x' }); }, '无会话时操作报错');
++mk.reset(); mk.predict({ metricId: 'fall.time', value: 1.01, rationale: 'h=5' }); mk.dispatch({ type: 'fall/set-height', payload: { h: 5 } }); mk.run(); mk.observe(); mk.save();
++var mk2 = K.mount(SLICE, { store: mstore, now: now });
++check(mk2.restore() && mk2.session().observations.length === 1 && mk2.session().predictions[0].observationId === 'o1', '刷新后从同一存储键恢复会话');
++mk2.clear(); check(mk2.session() === null && mem.getItem(P.storageKey(DEF)) === null, 'clear 清空会话与存储');
++var mk3 = K.mount(SLICE, { store: mstore, now: now, session: K.createSession(SLICE, { now: now }) });
++check(mk3.session().schema === 'lab/session/v2', '可注入已有会话');
++var withEnv = K.mount({ definition: DEF, runner: { VERSION: 'kinematics-1.0.0', apply: RUNNER.apply, run: function (st, env) { return { engineVersion: 'kinematics-1.0.0', status: env && env.ok ? 'ok' : 'invalid', observationEligible: !!(env && env.ok), metrics: [{ id: 'fall.time', value: 1, unit: 's' }], diagnostics: [] }; } } }, { env: { ok: true }, session: K.createSession(SLICE, { now: now }) });
++check(withEnv.run().result.status === 'ok', 'mount 透传 env 给 runner');
++withEnv.slice().env.ok = false; check(withEnv.run().result.status === 'invalid', 'env 变化影响运行');
++
++console.log(JSON.stringify({ pass: pass, fail: failures.length, failures: failures, kernel: K.VERSION }, null, 2));
++process.exitCode = failures.length ? 1 : 0;
+diff --git a/zones/lab/ohm-law/lab-circuit-view.js b/zones/lab/ohm-law/lab-circuit-view.js
+index abd6937..9b1a11e 100644
+--- a/zones/lab/ohm-law/lab-circuit-view.js
++++ b/zones/lab/ohm-law/lab-circuit-view.js
+@@ -37,6 +37,8 @@
+   }
+   function draw(svg, session, result) {
+     svg.textContent = '';
++    /* 兼容 v1 会话（gear 在顶层）与内核 v2 会话（gear 在 state 内） */
++    var gearList = session.gear || (session.state && session.state.gear) || [];
+     svg.setAttribute('viewBox', '0 0 800 400');
+     svg.setAttribute('role', 'img');
+     svg.setAttribute('aria-label', '电池、开关、滑动变阻器、电流表和定值电阻串联，电压表与定值电阻并联');
+@@ -52,7 +54,7 @@
+     label(svg, b, '电源', 'gear-label', 0, 48);
+     var sw = POS.s1;
+     [sw[0] - 62, sw[0] + 62].forEach(function (x) { svg.appendChild(node('circle', { cx: x, cy: sw[1], r: 5, class: 'terminal' })); });
+-    var closed = session.gear.filter(function (g) { return g.uid === 's1'; })[0].model.closed;
++    var closed = gearList.filter(function (g) { return g.uid === 's1'; })[0].model.closed;
+     svg.appendChild(node('line', { x1: sw[0] - 57, y1: sw[1], x2: sw[0] + 52, y2: closed ? sw[1] : sw[1] - 35, class: 'symbol' }));
+     label(svg, sw, '开关', 'gear-label', 0, 48);
+     var rh = POS.rh;
+diff --git a/zones/lab/ohm-law/lab-experiment.js b/zones/lab/ohm-law/lab-experiment.js
+index 8f6444d..c78d76d 100644
+--- a/zones/lab/ohm-law/lab-experiment.js
++++ b/zones/lab/ohm-law/lab-experiment.js
+@@ -1,140 +1,51 @@
++/* lab-experiment.js — v1 实验契约兼容门面（物理欧姆定律切片专用）
++ * 角色：把旧的 LabExperiment API（gear/wires 在顶层）映射到统一内核 v2（状态在 session.state）。
++ * 目的：既有调用方与 ohm-law/test-core.cjs 不改一行即可继续通过；会话规则只在 lab-kernel 维护一份。
++ */
+ (function (root, factory) {
+-  var api = factory();
+-  if (typeof module === 'object' && module.exports) module.exports = api;
+-  else root.LabExperiment = api;
+-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
++  if (typeof module === 'object' && module.exports) module.exports = factory(require('../lab-kernel/lab-kernel.js'), require('../slices/ohm-law.js'));
++  else root.LabExperiment = factory(root.LabKernel, root.LabSlices && root.LabSlices.ohmLaw);
++})(typeof globalThis !== 'undefined' ? globalThis : this, function (K, OhmSlice) {
+   'use strict';
+-  var SCHEMA = 'lab/experiment-definition/v1';
+-  var PHASES = ['orient', 'predict', 'operate', 'observe', 'explain'];
++  var SCHEMA = K.SCHEMAS.definition;
++  var PHASES = K.PHASES;
+   function clone(v) { return JSON.parse(JSON.stringify(v)); }
+   function fail(message) { throw new TypeError(message); }
+-  function validateDefinition(def) {
+-    var errors = [];
+-    if (!def || def.schema !== SCHEMA) errors.push('schema');
+-    if (!def || !/^demo-[a-z0-9-]+$/.test(def.id || '')) errors.push('id');
+-    if (!def || !def.title || !def.subject || !def.unitRef) errors.push('identity');
+-    if (!def || !def.engine || !def.engine.type || !def.engine.version) errors.push('engine');
+-    if (!def || !Array.isArray(def.gear) || !def.gear.length) errors.push('gear');
+-    if (!def || !Array.isArray(def.steps) || def.steps.length < 3) errors.push('steps');
+-    if (!def || !Array.isArray(def.readings) || !def.readings.length) errors.push('readings');
+-    if (!def || !def.evidence || def.evidence.grade !== 'B' || def.evidence.masteryEligible !== false) errors.push('evidence');
+-    (def && def.gear || []).forEach(function (g) {
+-      if (!g.uid || !g.type || !g.model || !Array.isArray(g.ports) || g.ports.length < 2) errors.push('gear:' + (g.uid || '?'));
+-      var ids = {};
+-      (g.ports || []).forEach(function (p) {
+-        if (!p.id || ids[p.id]) errors.push('port:' + g.uid);
+-        ids[p.id] = true;
+-      });
+-    });
+-    (def && def.steps || []).forEach(function (s, i) {
+-      if (!s.id || s.phase !== PHASES[i]) errors.push('step:' + i);
+-    });
+-    return { ok: errors.length === 0, errors: errors };
+-  }
++
++  function validateDefinition(def) { return K.validateDefinition(def); }
+   function requireDefinition(def) {
+     var v = validateDefinition(def);
+     if (!v.ok) fail('实验定义不合法：' + v.errors.join(','));
+     return def;
+   }
+-  function createSession(def, options) {
+-    requireDefinition(def);
+-    var o = options || {};
+-    var now = typeof o.now === 'function' ? o.now : Date.now;
+-    return {
+-      schema: 'lab/session/v1', definitionId: def.id, engineVersion: def.engine.version,
+-      unitRef: def.unitRef, id: o.id || ('lab-' + now()), phase: 'orient', stepIndex: 0,
+-      gear: clone(def.gear), wires: clone(def.wires || []),
+-      predictions: [], observations: [], explanations: [], events: [],
+-      startedAt: now(), updatedAt: now(), completedAt: null,
+-      evidence: { grade: 'B', kind: 'simulation', masteryEligible: false }
+-    };
+-  }
+-  function event(session, type, payload, now) {
+-    session.events.push({ seq: session.events.length + 1, at: now(), type: type, payload: clone(payload || {}) });
+-    session.updatedAt = now();
+-  }
++  function createSession(def, options) { requireDefinition(def); return K.createSession({ definition: def, runner: OhmSlice.runner }, options); }
+   function setGearModel(session, uid, patch, now) {
+-    var item = session.gear.filter(function (g) { return g.uid === uid; })[0];
+-    if (!item) fail('找不到器材：' + uid);
+-    item.model = Object.assign({}, item.model, patch || {});
+-    event(session, 'gear_model', { uid: uid, model: item.model }, now || Date.now);
+-    return item;
+-  }
+-  function predict(session, input, now) {
+-    now = now || Date.now;
+-    if (!input || !/^[a-z][a-zA-Z0-9]*(?:\.[a-zA-Z][a-zA-Z0-9]*)*$/.test(input.metricId || '')) fail('预测缺合法 metricId');
+-    if (typeof input.value !== 'number' || !isFinite(input.value)) fail('预测值必须是有限数');
+-    var p = { id: 'p' + (session.predictions.length + 1), metricId: input.metricId,
+-      value: input.value, direction: input.direction || '', rationale: String(input.rationale || '').trim(), at: now() };
+-    if (!p.rationale) fail('预测须写依据');
+-    session.predictions.push(p); session.phase = 'predict';
+-    event(session, 'prediction', p, now); return p;
++    var state = K.dispatch(OhmSlice, session, { type: 'gear/model', payload: { uid: uid, patch: patch || {} } }, now || Date.now);
++    return state.gear.filter(function (g) { return g.uid === uid; })[0];
+   }
++  function predict(session, input, now) { return K.predict(OhmSlice, session, input, now || Date.now); }
++  /* v1 观测对象 → 内核 pendingRun：快照里的器材与导线必须是会话当前状态本身，不能由调用方另造一份 */
+   function observe(session, observation, now) {
+     now = now || Date.now;
+     if (!observation || observation.engineVersion !== session.engineVersion) fail('观测与引擎版本不一致');
+     if (observation.status !== 'ok' || observation.observationEligible !== true) fail('异常或开路不能生成有效观测');
+     if (!observation.snapshot || observation.snapshot.definitionId !== session.definitionId || observation.snapshot.engineVersion !== session.engineVersion) fail('观测缺同定义、同引擎快照');
+-    if (!Array.isArray(observation.diagnostics) || typeof observation.residual !== 'number' || !isFinite(observation.residual)) fail('观测须含 diagnostics 与有限 residual');
++    if (JSON.stringify(observation.snapshot.gear) !== JSON.stringify(session.state.gear) || JSON.stringify(observation.snapshot.wires) !== JSON.stringify(session.state.wires)) fail('观测快照与会话当前状态不一致，请用同一会话的 snapshot()');
+     if (!Array.isArray(observation.metrics) || !observation.metrics.length) fail('观测缺 metrics');
+-    observation.metrics.forEach(function (m) {
+-      if (typeof m.value !== 'number' || !isFinite(m.value) || !m.unit || !m.componentUid) fail('读数须含有限值、单位和 componentUid');
+-      if (!session.gear.some(function (g) { return g.uid === m.componentUid; })) fail('读数指向未知器材');
+-    });
+-    var boundCount = 0;
+-    function pBound() { return boundCount > 0; }
+-    var o = clone(observation);
+-    o.id = 'o' + (session.observations.length + 1); o.at = now();
+-    o.metrics.forEach(function (m) {
+-      var pending = session.predictions.filter(function (p) { return p.metricId === m.id && p.observationId == null; })[0];
+-      if (pending) {
+-        if (pBound()) fail('一个观测只能绑定一个新预测');
+-        var tolerance = Math.max(1e-9, Math.abs(m.value) * 0.005);
+-        pending.observationId = o.id; pending.observed = m.value;
+-        pending.absoluteError = m.value - pending.value;
+-        pending.hit = Math.abs(pending.absoluteError) <= tolerance;
+-        boundCount += 1;
+-      }
+-    });
+-    var bound = session.predictions.filter(function (p) { return p.observationId === o.id; });
+-    if (!bound.length) fail('观测必须绑定一个新的预测');
+-    if (bound.some(function (p) { return p.metricId !== bound[0].metricId; })) fail('一个观测只能绑定一个预测指标');
+-    session.observations.push(o); session.phase = 'observe';
+-    event(session, 'observation', o, now); return o;
+-  }
+-  function explain(session, input, now) {
+-    now = now || Date.now;
+-    var text = String(input && input.text || '').trim();
+-    if (text.length < 8) fail('解释至少 8 个字符，且须说明变量关系');
+-    var x = { id: 'x' + (session.explanations.length + 1), text: text,
+-      observationIds: (input.observationIds || []).slice(), at: now() };
+-    if (!x.observationIds.length || x.observationIds.some(function (id) { return !session.observations.some(function (o) { return o.id === id; }); })) fail('解释须引用已记录观测');
+-    session.explanations.push(x); session.phase = 'explain';
+-    event(session, 'explanation', x, now); return x;
+-  }
+-  function advance(session, now) {
+-    now = now || Date.now;
+-    if (session.stepIndex >= 4 && (!session.observations.length || !session.explanations.length)) fail('没有观测与解释，不能完成实验');
+-    session.stepIndex = Math.min(5, session.stepIndex + 1);
+-    session.phase = PHASES[Math.min(4, session.stepIndex)];
+-    if (session.stepIndex === 5) session.completedAt = now();
+-    event(session, 'step', { stepIndex: session.stepIndex, phase: session.phase }, now);
+-    return session;
+-  }
++    session.pendingRun = { schema: K.SCHEMAS.run, at: now(), state: clone(session.state),
++      result: { engineVersion: observation.engineVersion, status: 'ok', observationEligible: true, metrics: clone(observation.metrics),
++        diagnostics: Array.isArray(observation.diagnostics) ? clone(observation.diagnostics) : [],
++        residual: typeof observation.residual === 'number' ? observation.residual : undefined } };
++    return K.observe(OhmSlice, session, now);
++  }
++  function explain(session, input, now) { return K.explain(OhmSlice, session, input, now || Date.now); }
++  function advance(session, now) { return K.advance(session, now || Date.now); }
+   function snapshot(session) {
+-    return { schema: 'lab/snapshot/v1', definitionId: session.definitionId,
+-      engineVersion: session.engineVersion, gear: clone(session.gear), wires: clone(session.wires) };
+-  }
+-  function toLabDone(session, now) {
+-    if (!session.completedAt || !session.explanations.length) fail('实验尚未完成');
+-    var hits = session.predictions.filter(function (p) { return p.hit === true; }).length;
+-    return { kind: 'lab_done', id: 'lab-' + session.id + '-done', ts: new Date((now || Date.now)()).toISOString(),
+-      sessionId: session.id, refs: { labId: session.definitionId, secId: session.unitRef || '' },
+-      value: { simulation: true, evidenceGrade: 'B', masteryEligible: false,
+-        observations: session.observations.length, predictions: session.predictions.length,
+-        predictionHits: hits, explanations: session.explanations.length, engineVersion: session.engineVersion } };
++    return { schema: 'lab/snapshot/v1', definitionId: session.definitionId, engineVersion: session.engineVersion,
++      gear: clone(session.state.gear), wires: clone(session.state.wires) };
+   }
+-  return { SCHEMA: SCHEMA, PHASES: PHASES, validateDefinition: validateDefinition,
++  function toLabDone(session, now) { return K.toLabDone(session, now); }
++  return { SCHEMA: SCHEMA, SCHEMA_V1: 'lab/experiment-definition/v1', PHASES: PHASES, validateDefinition: validateDefinition,
+     createSession: createSession, setGearModel: setGearModel, predict: predict,
+     observe: observe, explain: explain, advance: advance, snapshot: snapshot, toLabDone: toLabDone };
+ });
+diff --git a/zones/lab/ohm-law/lab-host-bridge.js b/zones/lab/ohm-law/lab-host-bridge.js
+index f3bee13..facc149 100644
+--- a/zones/lab/ohm-law/lab-host-bridge.js
++++ b/zones/lab/ohm-law/lab-host-bridge.js
+@@ -5,7 +5,9 @@
+ })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+   'use strict';
+   function createAdapter(options) {
+-    var o = options || {}, parent = o.parentWindow, origin = o.targetOrigin || '*';
++    var o = options || {}, parent = o.parentWindow, origin = o.targetOrigin;
++    /* 同源宿主桥必须用精确 origin：不接受通配 '*'，也不接受 file:// 的不透明来源 'null'（明确隔离，不回传） */
++    if (typeof origin !== 'string' || !origin || origin === '*' || origin === 'null') throw new TypeError('宿主桥必须指定精确 origin');
+     var sent = [];
+     return {
+       post: function (event) {
+diff --git a/zones/lab/ohm-law/lab-persistence.js b/zones/lab/ohm-law/lab-persistence.js
+index e58fd51..5187120 100644
+--- a/zones/lab/ohm-law/lab-persistence.js
++++ b/zones/lab/ohm-law/lab-persistence.js
+@@ -1,39 +1,51 @@
++/* lab-persistence.js — v1 存储契约兼容门面（物理欧姆定律切片专用）
++ * 角色：保持旧 API（encode/decode/createStore/memoryStorage）不变；编解码交给内核持久化（同一套键方案）。
++ * 迁移：旧 v1 会话（器材/导线在顶层）由本文件注册的迁移函数读入并转成 v2；旧格式知识留在切片，不进内核。
++ */
+ (function (root, factory) {
+   var api = factory();
+   if (typeof module === 'object' && module.exports) module.exports = api;
+   else root.LabPersistence = api;
+ })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+   'use strict';
+-  var SCHEMA = 'lab/saved-session/v1';
++  var KP = typeof module === 'object' && module.exports ? require('../lab-kernel/lab-kernel-persistence.js') : (typeof window !== 'undefined' ? window.LabKernelPersistence : null);
++  var SCHEMA = KP.SCHEMA;
++  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+   function fail(message) { throw new TypeError(message); }
+-  function encode(session, storageKey) {
+-    if (!session || session.schema !== 'lab/session/v1' || !session.id || !Array.isArray(session.events)) fail('会话结构不完整');
+-    return JSON.stringify({ schema: SCHEMA, storageKey: storageKey || 'wb-lab-slice-v1', savedAt: new Date().toISOString(), session: session });
+-  }
+-  function decode(raw) {
+-    var v = typeof raw === 'string' ? JSON.parse(raw) : raw;
+-    if (!v || v.schema !== SCHEMA || !v.session || v.session.schema !== 'lab/session/v1') fail('不是受支持的实验会话');
+-    var s = v.session;
+-    if (!s.id || !s.definitionId || !s.engineVersion || !Array.isArray(s.gear) || !Array.isArray(s.wires) || !Array.isArray(s.events)) fail('会话缺字段');
++  /* 旧 v1 会话 → v2：把顶层的 gear/wires 原样放进 state，其余字段按 v1 语义补齐 */
++  function migrateV1(s) {
++    if (!s || s.schema !== 'lab/session/v1' || !s.id || !s.definitionId || !s.engineVersion) fail('会话缺字段');
++    if (!Array.isArray(s.gear) || !Array.isArray(s.wires) || !Array.isArray(s.events)) fail('会话缺字段');
+     var uids = {};
+     s.gear.forEach(function (g) {
+-      if (!g.uid || uids[g.uid] || typeof g.mod === 'object' || typeof g.model !== 'object') fail('会话器材不可安全恢复');
++      if (!g || !g.uid || uids[g.uid] || typeof g.mod === 'object' || typeof g.model !== 'object') fail('会话器材不可安全恢复');
+       uids[g.uid] = true;
+     });
+-    return JSON.parse(JSON.stringify(s));
++    return {
++      schema: 'lab/session/v2', id: s.id, definitionId: s.definitionId, title: '', subject: 'WL', unitRef: s.unitRef,
++      contentStatus: s.contentStatus || 'demo-not-curriculum', engineVersion: s.engineVersion, phase: s.phase, stepIndex: s.stepIndex,
++      state: { gear: clone(s.gear), wires: clone(s.wires) }, pendingRun: null, closure: null,
++      predictions: clone(s.predictions || []), observations: clone(s.observations || []), explanations: clone(s.explanations || []),
++      events: clone(s.events), startedAt: s.startedAt, updatedAt: s.updatedAt, completedAt: s.completedAt == null ? null : s.completedAt,
++      evidence: clone(s.evidence)
++    };
+   }
+-  function memoryStorage() {
+-    var data = {};
+-    return { getItem: function (k) { return data[k] == null ? null : data[k]; },
+-      setItem: function (k, v) { data[k] = String(v); }, removeItem: function (k) { delete data[k]; } };
++  var MIGRATIONS = { 'lab/session/v1': migrateV1 };
++  function encode(session, storageKey) {
++    var s = session && session.schema === 'lab/session/v1' ? migrateV1(session) : session;
++    return KP.encode(s, storageKey || 'wb-lab-slice-v1');
+   }
++  function decode(raw) { return KP.decode(raw, MIGRATIONS); }
++  function memoryStorage() { return KP.memoryStorage(); }
++  /* 与 v1 一致：任意键名都可用（内存/测试场景）；真正落 localStorage 时请使用 wb-lab-slice-<切片>-v1 */
+   function createStore(storage, key) {
+     var s = storage || memoryStorage(), k = key || 'wb-lab-slice-v1';
+     return {
+-      save: function (session) { var raw = encode(session, k); s.setItem(k, raw); return raw; },
++      save: function (session) { var raw = KP.KEY_PATTERN.test(k) ? encode(session, k) : encode(session); s.setItem(k, raw); return raw; },
+       load: function () { var raw = s.getItem(k); return raw == null ? null : decode(raw); },
+       clear: function () { s.removeItem(k); }
+     };
+   }
+-  return { SCHEMA: SCHEMA, encode: encode, decode: decode, createStore: createStore, memoryStorage: memoryStorage };
++  return { SCHEMA: SCHEMA, SCHEMA_V1: 'lab/saved-session/v1', MIGRATIONS: MIGRATIONS, migrateV1: migrateV1,
++    encode: encode, decode: decode, createStore: createStore, memoryStorage: memoryStorage };
+ });
+diff --git a/zones/lab/ohm-law/ohm-app.js b/zones/lab/ohm-law/ohm-app.js
+index 8e65c6d..4d64dc2 100644
+--- a/zones/lab/ohm-law/ohm-app.js
++++ b/zones/lab/ohm-law/ohm-app.js
+@@ -1,26 +1,21 @@
+ (function () {
+   'use strict';
+-  var E = window.LabExperiment, D = window.LabDcEngine, Def = window.OhmDefinition;
+-  var storage = window.LabPersistence.createStore(window.localStorage, 'wb-lab-slice-ohm-v1');
+-  var session = E.createSession(Def), result = null, pendingResult = null;
++  /* 页面只持有内核 mount 返回的句柄：会话、运行结果、闭环都来自 lab-kernel；本文件只负责 DOM 与交互 */
++  var K = window.LabKernel, KP = window.LabKernelPersistence, Def = window.OhmDefinition, Slice = window.LabSlices.ohmLaw, D = window.LabDcEngine;
++  var storage = KP.createStore(window.localStorage, 'wb-lab-slice-ohm-v1', window.LabPersistence.MIGRATIONS);
++  var kernel = K.mount(Slice, { store: storage }), result = null;
++  var session = kernel.restore() || kernel.reset();
+   var $ = function (id) { return document.getElementById(id); };
+   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+   function message(text, bad) { $('sliceMessage').textContent = text; $('sliceMessage').dataset.tone = bad ? 'bad' : 'ok'; }
+-  function snapshot() { return E.snapshot(session); }
+-  function solve() { result = D.solve(snapshot()); return result; }
+-  function save() { storage.save(session); }
+-  function invalidateRun() { pendingResult = null; }
++  function gear(uid) { return session.state.gear.filter(function (g) { return g.uid === uid; })[0]; }
++  function save() { kernel.save(); }
+   function setModel(uid, key, value) {
+-    E.setGearModel(session, uid, (function () { var p = {}; p[key] = value; return p; })());
+-    invalidateRun(); save(); refresh();
++    try { kernel.dispatch({ type: 'gear/model', payload: { uid: uid, patch: (function () { var p = {}; p[key] = value; return p; })() } }); }
++    catch (e) { message(e.message, true); return; }
++    save(); refresh();
+   }
+   function metric(id, source) { return (source || result) && (source || result).metrics.filter(function (m) { return m.id === id; })[0]; }
+-  function observationFromRun() {
+-    var wanted = ['r1.main.current', 'r1.main.voltage', 'am.main.current', 'vm.main.voltage'];
+-    return { engineVersion: D.VERSION, status: pendingResult.status, observationEligible: pendingResult.status === 'ok', snapshot: pendingResult.snapshot,
+-      diagnostics: pendingResult.diagnostics, residual: pendingResult.residual,
+-      metrics: wanted.map(function (id) { return metric(id, pendingResult); }).filter(Boolean) };
+-  }
+   function currentResultText() {
+     if (!result) return '';
+     if (result.status === 'invalid') return result.diagnostics.map(function (d) { return d.message; }).join('；');
+@@ -29,46 +24,47 @@
+     return '定值电阻：I = ' + i.value.toFixed(4) + ' A；U = ' + u.value.toFixed(4) + ' V。';
+   }
+   function refresh() {
+-    solve();
+-    $('uValue').textContent = Number(session.gear[0].model.U).toFixed(1) + ' V';
+-    $('rValue').textContent = session.gear.filter(function (g) { return g.uid === 'r1'; })[0].model.R.toFixed(0) + ' Ω';
+-    var rh = session.gear.filter(function (g) { return g.uid === 'rh'; })[0];
+-    $('rhValue').textContent = Math.round(rh.model.position * 100) + '%';
+-    $('switchBtn').textContent = session.gear[1].model.closed ? '已闭合' : '已断开';
+-    $('switchBtn').setAttribute('aria-pressed', String(session.gear[1].model.closed));
++    session = kernel.session();   /* 会话对象可能已被内核替换（新建/恢复），每次渲染以内核为准 */
++    result = D.solve(session.state);
++    $('uValue').textContent = Number(gear('b1').model.U).toFixed(1) + ' V';
++    $('rValue').textContent = gear('r1').model.R.toFixed(0) + ' Ω';
++    $('rhValue').textContent = Math.round(gear('rh').model.position * 100) + '%';
++    $('switchBtn').textContent = gear('s1').model.closed ? '已闭合' : '已断开';
++    $('switchBtn').setAttribute('aria-pressed', String(gear('s1').model.closed));
+     $('circuitStatus').textContent = result.status === 'ok' ? '电路可观测' : (result.status === 'open' ? '开路' : '电路无效');
+     $('circuitStatus').dataset.status = result.status;
+     $('liveResult').textContent = currentResultText();
+     $('diagnostics').textContent = result.diagnostics.length ? result.diagnostics.map(function (d) { return d.message; }).join('；') : '未发现反接、超量程或电源过流。';
+-    $('predFeedback').textContent = session.predictions.length ? session.predictions.map(function (p) {
+-      return p.observationId == null ? '待观测：' + p.value + ' A' : (p.hit ? '预测命中' : '预测未命中') + '：预测 ' + p.value + ' A，实测 ' + p.observed.toFixed(4) + ' A';
+-    }).join('；') : '尚未预测';
++    var feedback = window.LabKernelViews.feedback(Slice, session);
++    $('predFeedback').textContent = feedback.length ? feedback.map(function (f) { return f.text + ' ' + f.unit; }).join('；') : '尚未预测';
+     $('observationCount').textContent = session.observations.length + ' 组';
+     $('evidenceState').textContent = session.completedAt ? '已完成 · B 类模拟证据 · 不计掌握' : '进行中 · 不计掌握';
+     $('stepText').textContent = session.completedAt ? '已完成：可导出本地会话并回到解释复盘。' : Def.steps[Math.min(session.stepIndex, 4)].instruction;
+-    $('observeBtn').disabled = !(pendingResult && pendingResult.status === 'ok');
+-    $('completeBtn').disabled = !(session.observations.length >= 3 && session.explanations.length && session.predictions.length >= 3 && !session.completedAt);
++    $('observeBtn').disabled = !(session.pendingRun && session.pendingRun.result.observationEligible === true);
++    $('completeBtn').disabled = session.completedAt ? true : !kernel.canComplete().ok;
+     window.LabCircuitView.draw($('circuitSvg'), session, result);
+     renderTable(); renderEvidence();
+   }
+   function renderTable() {
+-    $('observationBody').innerHTML = session.observations.length ? session.observations.map(function (o, i) {
+-      function val(id) { var m = o.metrics.filter(function (x) { return x.id === id; })[0]; return m ? m.value.toFixed(4) : '—'; }
+-      return '<tr><th scope="row">' + (i + 1) + '</th><td>' + val('r1.main.voltage') + '</td><td>' + val('r1.main.current') + '</td><td>' + esc(o.snapshot.gear[0].model.U) + '</td><td>' + esc(o.snapshot.gear[4].model.R) + '</td><td>' + esc(o.id) + '</td></tr>';
++    /* 列由内核表格视图按定义投影：电源设定 → 定值电阻 → 电阻电流 → 电阻电压，避免页面另抄一份字段 */
++    var t = window.LabKernelViews.table(Slice, session);
++    $('observationBody').innerHTML = session.observations.length ? t.rows.map(function (r) {
++      function col(key, digits) { var v = r.cells[key]; return typeof v === 'number' ? v.toFixed(digits) : esc(v); }
++      return '<tr><th scope="row">' + r.cells.index + '</th><td>' + col('r1.main.voltage', 4) + '</td><td>' + col('r1.main.current', 4) + '</td><td>' + col('state:U', 1) + '</td><td>' + col('state:R', 0) + '</td><td>' + esc(r.id) + '</td></tr>';
+     }).join('') : '<tr><td colspan="6">完成一次预测、运行和有效观测后，这里显示数据。</td></tr>';
+   }
+   function renderEvidence() {
+     $('evidenceSummary').textContent = '观测 ' + session.observations.length + ' · 预测 ' + session.predictions.length + ' · 解释 ' + session.explanations.length + ' · 引擎 ' + session.engineVersion;
+     $('evidenceState').title = '这是可复算的模拟证据，不等于真实实验或已掌握。';
+   }
+-  function parentTargetOrigin() {
+-    if (!window.location || window.location.protocol === 'file:') return '*';
+-    return window.location.origin || '*';
+-  }
++  /* 宿主桥：同源页面用精确 origin；file:// 来源不透明时明确隔离、不回传 */
+   function postLabDone() {
+-    var event = E.toLabDone(session);
++    var event;
++    try { event = kernel.toLabDone(); } catch (e) { message(e.message, true); return; }
+     if (window.parent === window) { message('本地已完成；未嵌入工作台，不回传宿主。'); return; }
+-    try { window.LabHostBridge.createAdapter({ parentWindow: window.parent, targetOrigin: parentTargetOrigin() }).post(event); }
++    var origin = window.location.origin;
++    if (window.location.protocol === 'file:' || !origin || origin === 'null') { message('本地已完成；file:// 页面来源不透明，按精确 origin 规则不向宿主回传。', true); return; }
++    try { window.LabHostBridge.createAdapter({ parentWindow: window.parent, targetOrigin: origin }).post(event); }
+     catch (e) { message('本地已完成，但宿主回执未发送：' + e.message, true); }
+   }
+   $('ohmControls').addEventListener('input', function (e) {
+@@ -77,43 +73,39 @@
+     if (el.id === 'rControl') setModel('r1', 'R', Number(el.value));
+     if (el.id === 'rhControl') setModel('rh', 'position', Number(el.value));
+   });
+-  $('switchBtn').addEventListener('click', function () { setModel('s1', 'closed', !session.gear[1].model.closed); });
++  $('switchBtn').addEventListener('click', function () { setModel('s1', 'closed', !gear('s1').model.closed); });
+   $('predictBtn').addEventListener('click', function () {
+     try {
+-      E.predict(session, { metricId: 'r1.main.current', value: Number($('predictionInput').value), rationale: $('rationaleInput').value });
++      kernel.predict({ metricId: 'r1.main.current', value: Number($('predictionInput').value), rationale: $('rationaleInput').value });
+       $('predictionInput').value = ''; $('rationaleInput').value = '';
+-      if (session.stepIndex < 1) E.advance(session);
+       save(); message('预测已锁定；现在运行并记录观测。'); refresh();
+     } catch (e) { message(e.message, true); }
+   });
+   $('runBtn').addEventListener('click', function () {
+     if (!session.predictions.some(function (p) { return p.observationId == null; })) { message('每组观测前先写一个新的预测及依据。', true); return; }
+-    solve();
+-    if (session.stepIndex < 2) E.advance(session);
+-    if (session.stepIndex < 3) E.advance(session);
+-    pendingResult = { status: result.status, engineVersion: result.engineVersion, snapshot: snapshot(),
+-      metrics: result.metrics, diagnostics: result.diagnostics, residual: result.residual };
++    try { result = kernel.run().result; } catch (e) { message(e.message, true); return; }
+     save(); message(result.status === 'ok' ? '运行完成，请记录本次观测。' : currentResultText(), result.status === 'invalid'); refresh();
+   });
+   $('observeBtn').addEventListener('click', function () {
+-    if (!pendingResult) { message('请先运行；参数变化或已记录后须重新运行。', true); refresh(); return; }
+-    if (pendingResult.status !== 'ok') { message('异常或开路状态只记录诊断，不生成有效观测。', true); return; }
+-    var latest = E.observe(session, observationFromRun());
+-    if (session.stepIndex < 4) E.advance(session);
+-    pendingResult = null; save(); message('已记录 ' + latest.id + '；参数与读数来自同一份快照。'); refresh();
++    if (!session.pendingRun) { message('请先运行；参数变化或已记录后须重新运行。', true); refresh(); return; }
++    try { var latest = kernel.observe(); save(); message('已记录 ' + latest.observation.id + '；参数与读数来自同一份快照。'); }
++    catch (e) { message(e.message, true); }
++    refresh();
+   });
+   $('explainBtn').addEventListener('click', function () {
+     try {
+-      E.explain(session, { text: $('explanationInput').value, observationIds: session.observations.map(function (o) { return o.id; }) });
++      kernel.explain({ text: $('explanationInput').value, observationIds: session.observations.map(function (o) { return o.id; }) });
+       $('explanationInput').value = ''; save(); message('解释已绑定到本次观测。'); refresh();
+     } catch (e) { message(e.message, true); }
+   });
+   $('completeBtn').addEventListener('click', function () {
+-    try { if (session.stepIndex < 4) E.advance(session); E.advance(session); save(); postLabDone(); message('实验已完成并保存；只记 lab_done 活动，不判掌握。'); refresh(); }
+-    catch (e) { message(e.message, true); }
++    try {
++      var verdict = kernel.complete().closure.verdict;
++      save(); postLabDone(); message('实验已完成并保存；只记 lab_done 活动，不判掌握。' + (verdict ? '控制变量检查：' + verdict.summary : '')); refresh();
++    } catch (e) { message(e.message, true); }
+   });
+   $('exportBtn').addEventListener('click', function () {
+-    var raw = window.LabPersistence.encode(session, 'wb-lab-slice-ohm-v1');
++    var raw = KP.encode(session, 'wb-lab-slice-ohm-v1');
+     var blob = new Blob([raw], { type: 'application/json;charset=utf-8' });
+     var url = URL.createObjectURL(blob), a = document.createElement('a');
+     a.href = url; a.download = 'lab-ohm-session.json'; document.body.appendChild(a); a.click(); a.remove();
+@@ -122,21 +114,13 @@
+     message('已生成本地 JSON；未上传。');
+   });
+   $('resetBtn').addEventListener('click', function () {
+-    session = E.createSession(Def); pendingResult = null; storage.clear(); save();
++    session = kernel.reset(); storage.clear(); save();
+     $('uControl').value = 3; $('rControl').value = 10; $('rhControl').value = 0;
+     $('exportPreview').value = ''; message('已新建会话。'); refresh();
+   });
+-  try {
+-    var restored = storage.load();
+-    if (restored && restored.definitionId === Def.id && restored.engineVersion === D.VERSION) {
+-      session = restored;
+-      $('uControl').value = session.gear[0].model.U;
+-      $('rControl').value = session.gear[4].model.R;
+-      $('rhControl').value = session.gear[2].model.position;
+-    }
+-  } catch (e) { storage.clear(); session = E.createSession(Def); }
++  if (session) { $('uControl').value = gear('b1').model.U; $('rControl').value = gear('r1').model.R; $('rhControl').value = gear('rh').model.position; }
+   save();
+-  window.OhmSlice = { session: function () { return session; }, result: function () { return result; }, refresh: refresh, snapshot: snapshot,
+-    pendingRun: function () { return pendingResult; } };
++  window.OhmSlice = { session: function () { return session; }, result: function () { return result; }, refresh: refresh,
++    pendingRun: function () { return session.pendingRun; }, kernel: function () { return kernel; } };
+   refresh();
+ })();
+diff --git a/zones/lab/ohm-law/ohm.definition.js b/zones/lab/ohm-law/ohm.definition.js
+index 85b7214..819e349 100644
+--- a/zones/lab/ohm-law/ohm.definition.js
++++ b/zones/lab/ohm-law/ohm.definition.js
+@@ -6,12 +6,14 @@
+   'use strict';
+   function ports(ids) { return ids.map(function (id) { return { id: id, role: 'lead' }; }); }
+   return {
+-    schema: 'lab/experiment-definition/v1', id: 'demo-ohm-law',
++    schema: 'lab/experiment-definition/v2', id: 'demo-ohm-law',
+     title: '探究电流与电压、电阻的关系', subject: 'WL',
+     unitRef: 'WL-DEMO-OHM', contentStatus: 'demo-not-curriculum',
+     sourceBasis: { formula: 'I = U / R', reference: '理想直流稳态模型；教材册次、节次和原页待学科负责人核定' },
+-    evidence: { grade: 'B', kind: 'simulation', masteryEligible: false, minValidObservations: 3 },
++    evidence: { grade: 'B', kind: 'simulation', masteryEligible: false },
+     engine: { type: 'dc-mna', version: 'dc-mna-1.0.0' },
++    /* 沿用旧存储键：升级前保存在浏览器里的会话可被迁移读取，不新增第二套键 */
++    persistence: { key: 'wb-lab-slice-ohm-v1' },
+     steps: [
+       { id: 'orient', phase: 'orient', title: '明确问题', instruction: '一次只改电压或电阻，另一个保持不变。' },
+       { id: 'predict', phase: 'predict', title: '先预测', instruction: '预测定值电阻的电流，并写出依据。' },
+@@ -19,33 +21,38 @@
+       { id: 'observe', phase: 'observe', title: '记录观测', instruction: '读取同一器件的 U 和 I，检查仪表方向与量程。' },
+       { id: 'explain', phase: 'explain', title: '解释与迁移', instruction: '引用数据说明控制变量与变量关系；仿真不替代真实实验。' }
+     ],
+-    gear: [
+-      { uid: 'b1', type: 'battery', name: '电池盒', model: { U: 3, maxI: 3, internalR: 0 }, ports: ports(['pos', 'neg']) },
+-      { uid: 's1', type: 'switch', name: '开关', model: { closed: true }, ports: ports(['a', 'b']) },
+-      { uid: 'rh', type: 'rheostat', name: '滑动变阻器', model: { totalR: 20, position: 0 }, ports: ports(['A', 'W', 'B']) },
+-      { uid: 'am', type: 'ammeter', name: '电流表', model: { range: 0.6, internalR: 0.01 }, ports: ports(['pos', 'neg']) },
+-      { uid: 'r1', type: 'resistor', name: '定值电阻', model: { R: 10 }, ports: ports(['a', 'b']) },
+-      { uid: 'vm', type: 'voltmeter', name: '电压表', model: { range: 15, internalR: 1000000 }, ports: ports(['pos', 'neg']) }
+-    ],
+-    wires: [
+-      { a: { item: 'b1', port: 'pos' }, b: { item: 's1', port: 'a' } },
+-      { a: { item: 's1', port: 'b' }, b: { item: 'rh', port: 'A' } },
+-      { a: { item: 'rh', port: 'W' }, b: { item: 'am', port: 'pos' } },
+-      { a: { item: 'am', port: 'neg' }, b: { item: 'r1', port: 'a' } },
+-      { a: { item: 'r1', port: 'a' }, b: { item: 'vm', port: 'pos' } },
+-      { a: { item: 'r1', port: 'b' }, b: { item: 'vm', port: 'neg' } },
+-      { a: { item: 'r1', port: 'b' }, b: { item: 'b1', port: 'neg' } }
+-    ],
++    /* 唯一实验状态：整体可序列化；电路拓扑与器材参数都在这里，由切片 runner 解释 */
++    state: {
++      gear: [
++        { uid: 'b1', type: 'battery', name: '电池盒', model: { U: 3, maxI: 3, internalR: 0 }, ports: ports(['pos', 'neg']) },
++        { uid: 's1', type: 'switch', name: '开关', model: { closed: true }, ports: ports(['a', 'b']) },
++        { uid: 'rh', type: 'rheostat', name: '滑动变阻器', model: { totalR: 20, position: 0 }, ports: ports(['A', 'W', 'B']) },
++        { uid: 'am', type: 'ammeter', name: '电流表', model: { range: 0.6, internalR: 0.01 }, ports: ports(['pos', 'neg']) },
++        { uid: 'r1', type: 'resistor', name: '定值电阻', model: { R: 10 }, ports: ports(['a', 'b']) },
++        { uid: 'vm', type: 'voltmeter', name: '电压表', model: { range: 15, internalR: 1000000 }, ports: ports(['pos', 'neg']) }
++      ],
++      wires: [
++        { a: { item: 'b1', port: 'pos' }, b: { item: 's1', port: 'a' } },
++        { a: { item: 's1', port: 'b' }, b: { item: 'rh', port: 'A' } },
++        { a: { item: 'rh', port: 'W' }, b: { item: 'am', port: 'pos' } },
++        { a: { item: 'am', port: 'neg' }, b: { item: 'r1', port: 'a' } },
++        { a: { item: 'r1', port: 'a' }, b: { item: 'vm', port: 'pos' } },
++        { a: { item: 'r1', port: 'b' }, b: { item: 'vm', port: 'neg' } },
++        { a: { item: 'r1', port: 'b' }, b: { item: 'b1', port: 'neg' } }
++      ]
++    },
+     readings: [
+       { metricId: 'r1.main.current', label: '定值电阻电流', unit: 'A', digits: 4 },
+       { metricId: 'r1.main.voltage', label: '定值电阻电压', unit: 'V', digits: 4 },
+       { metricId: 'am.main.current', label: '电流表有符号读数', unit: 'A', digits: 4 },
+       { metricId: 'vm.main.voltage', label: '电压表有符号读数', unit: 'V', digits: 4 }
+     ],
++    /* 合法操作：统一用动作 id 声明；内核只认 action，不理解器材 */
+     controls: [
+-      { gearUid: 'b1', key: 'U', label: '电源电压', values: [1.5, 3, 4.5], unit: 'V' },
+-      { gearUid: 'r1', key: 'R', label: '定值电阻', values: [5, 10, 20], unit: 'Ω' },
+-      { gearUid: 'rh', key: 'position', label: '变阻器接入比例', min: 0, max: 1, step: 0.05, unit: '' }
++      { action: 'gear/model', label: '电源电压', unit: 'V', values: [1.5, 3, 4.5] },
++      { action: 'gear/model', label: '定值电阻', unit: 'Ω', values: [5, 10, 20] },
++      { action: 'gear/model', label: '变阻器接入比例', min: 0, max: 1, step: 0.05, unit: '' },
++      { action: 'gear/model', label: '开关状态', unit: '' }
+     ],
+     completion: { minValidObservations: 3, requireExplanation: true, requirePrediction: true },
+     limitations: ['理想直流稳态；不是灯泡温变模型', '默认忽略电源内阻、接触电阻和随机测量误差', '电压表与电流表内阻为显式模型参数，不代表具体学校器材', '仿真结论须由真实实验或教材证据另行核验']
+diff --git a/zones/lab/slices/bio-plasmolysis-app.js b/zones/lab/slices/bio-plasmolysis-app.js
+new file mode 100644
+index 0000000..583719e
+--- /dev/null
++++ b/zones/lab/slices/bio-plasmolysis-app.js
+@@ -0,0 +1,47 @@
++/* slices/bio-plasmolysis-app.js — 生物质壁分离切片的页面接线（仅浏览器）
++ * 职责：把内核会话接到 生物演示.html 的质壁分离演示上。动画与画布由演示负责；动画稳定后把状态同步进会话；
++ *       刷新恢复时把会话状态投影回演示。面板上的操作按钮直接触发演示按钮，不复制演示的操作逻辑。
++ */
++(function () {
++  'use strict';
++  var K = window.LabKernel, KP = window.LabKernelPersistence, S = window.LabSlices && window.LabSlices.bioPlasmolysis, Demo = window.BioPlasmolysis;
++  var host = document.getElementById('bio-plasmolysis');
++  if (!host || !K || !KP || !S || !Demo || typeof Demo.applyState !== 'function') return;
++  var store = KP.createStore(window.localStorage, KP.storageKey(S.definition));
++  var kernel = K.mount(S, { store: store });
++  var session = kernel.restore() || kernel.reset();
++  function project() { var st = session.state; Demo.applyState({ p: st.p, medium: st.medium, conc: st.conc, dead: st.dead, recovered: st.recovered }); }
++  function clickDemo(id) { return function () { var b = document.getElementById(id); if (b && !b.disabled) b.click(); }; }
++  var panel = window.LabKernelPanel.mount(host, kernel, S, {
++    controls: [
++      { label: '用 0.3 g·mL⁻¹ 蔗糖', onClick: clickDemo('plasConcStd') }, { label: '用 0.5 g·mL⁻¹ 蔗糖', onClick: clickDemo('plasConcHigh') },
++      { label: '引流加蔗糖', onClick: clickDemo('plasSucrose') }, { label: '引流加清水', onClick: clickDemo('plasWater') }
++    ],
++    onReset: project,
++    onComplete: function () { window.LabKernelPanel.postToHost(kernel, panel.message); }
++  });
++  var timer = 0, waits = 0;
++  function syncWhenSettled(flowDir) {
++    if (timer) clearTimeout(timer);
++    var d = Demo.state();
++    /* 净流向只在动画期间可见：点击时记下方向，稳定后再随状态一起同步（稳定后演示本身回到 dir=0） */
++    if (d.animating && d.dir) flowDir = d.dir;
++    /* 视图隐藏时演示动画会暂停；等待上限 30 s，超时提示而不无限轮询 */
++    if (d.animating && waits++ < 200) { timer = setTimeout(function () { syncWhenSettled(flowDir); }, 150); return; }
++    waits = 0;
++    if (d.animating) { panel.message('动画尚未稳定（视图可能被隐藏），稳定后再记录。', true); return; }
++    try {
++      kernel.dispatch({ type: 'plasmolysis/sync', payload: { p: d.p, medium: d.medium, conc: d.conc, dead: d.dead, recovered: d.recovered, dir: flowDir || 0, animating: false } });
++      kernel.save();
++    } catch (e) { panel.message(e.message, true); }
++    panel.refresh();
++  }
++  /* 切回本视图时演示会恢复动画：恢复后重新等待稳定并同步 */
++  var demoOnShow = Demo.onShow;
++  Demo.onShow = function () { if (typeof demoOnShow === 'function') demoOnShow(); syncWhenSettled(0); };
++  ['plasSucrose', 'plasWater', 'plasConcStd', 'plasConcHigh', 'plasReset'].forEach(function (id) {
++    var b = document.getElementById(id); if (b) b.addEventListener('click', function () { var first = Demo.state(); setTimeout(function () { syncWhenSettled(first.animating ? first.dir : 0); }, 0); });
++  });
++  project(); kernel.save(); panel.refresh();
++  window.BioPlasmolysisSlice = { kernel: function () { return kernel; }, session: function () { return session; }, refresh: panel.refresh };
++})();
+diff --git a/zones/lab/slices/bio-plasmolysis.js b/zones/lab/slices/bio-plasmolysis.js
+new file mode 100644
+index 0000000..ed5a4ea
+--- /dev/null
++++ b/zones/lab/slices/bio-plasmolysis.js
+@@ -0,0 +1,108 @@
++/* slices/bio-plasmolysis.js — 生物「观察植物细胞的质壁分离与复原」切片（接入统一内核）
++ * 复用既有演示 bio-plasmolysis.js：画布、动画与提示文案不重写；本切片只把"已稳定的实验状态"（分离程度、外界溶液、细胞活性）
++ * 变成可序列化会话状态，并由状态算出读数。状态迁移规则与演示的 addSucrose/addWater 一致（0.3 g·mL⁻¹ 蔗糖→分离；0.5→死亡；清水→复原）。
++ */
++(function (root, factory) {
++  if (typeof module === 'object' && module.exports) module.exports = factory();
++  else {
++    root.LabSlices = root.LabSlices || {};
++    root.LabSlices.bioPlasmolysis = factory();
++  }
++})(typeof window !== 'undefined' ? window : this, function () {
++  'use strict';
++  function fail(m) { throw new TypeError(m); }
++  var definition = {
++    schema: 'lab/experiment-definition/v2', id: 'demo-bio-plasmolysis',
++    title: '观察植物细胞的质壁分离与复原（紫色洋葱鳞片叶外表皮）', subject: 'SW',
++    unitRef: 'SW-DEMO-PLASMOLYSIS', contentStatus: 'demo-not-curriculum',
++    sourceBasis: { formula: '液泡相对体积 = (1−0.42p)(1−0.46p)；p 为原生质层分离程度（0～1）', reference: '渗透作用定性模型；教材册次、节次与实验依据待学科负责人核定' },
++    evidence: { grade: 'B', kind: 'simulation', masteryEligible: false },
++    engine: { type: 'osmosis-state', version: 'osmosis-state-1.0.0' },
++    persistence: { key: 'wb-lab-slice-bio-plasmolysis-v1' },
++    steps: [
++      { id: 'orient', phase: 'orient', title: '明确问题', instruction: '外界溶液浓度高于或低于细胞液时，水分子净流向如何？原生质层与细胞壁会怎样？' },
++      { id: 'predict', phase: 'predict', title: '先预测', instruction: '预测操作后水分子的净流向（+1 流出 / 0 平衡 / −1 流入）及细胞是否存活，并写出依据。' },
++      { id: 'operate', phase: 'operate', title: '引流换液', instruction: '选择蔗糖浓度并引流加入；观察分离后再引流加入清水。' },
++      { id: 'observe', phase: 'observe', title: '记录观测', instruction: '待动画稳定后记录液泡相对体积、净流向与细胞活性。' },
++      { id: 'explain', phase: 'explain', title: '解释与结论', instruction: '引用观测说明原生质层相当于半透膜且具有选择透过性；仿真不替代显微镜观察。' }
++    ],
++    state: { p: 0, medium: 'water', conc: 0.3, dead: false, recovered: false, lastFlow: 0 },
++    readings: [
++      { metricId: 'vacuole.relativeVolume', label: '液泡相对体积', unit: '%', digits: 1 },
++      { metricId: 'flow.direction', label: '水分子净流向（+1 流出 / 0 平衡 / −1 流入）', unit: '', digits: 0, predictable: true },
++      { metricId: 'cell.alive', label: '细胞是否存活（1 存活 / 0 死亡）', unit: '', digits: 0, predictable: true }
++    ],
++    controls: [
++      { action: 'plasmolysis/set-concentration', label: '蔗糖浓度', unit: 'g·mL⁻¹', values: [0.3, 0.5] },
++      { action: 'plasmolysis/add-sucrose', label: '引流加蔗糖' },
++      { action: 'plasmolysis/add-water', label: '引流加清水' }
++    ],
++    actions: ['plasmolysis/sync'],
++    completion: { minValidObservations: 2, requireExplanation: true, requirePrediction: true },
++    limitations: ['渗透过程为定性示意，液泡相对体积按简化公式估算，不代表真实测量值', '0.5 g·mL⁻¹ 蔗糖致细胞死亡为教材口径的简化处理', '动画时长仅为演示节奏，不对应真实时间尺度', '仿真结论须由真实显微镜观察或教材证据另行核验']
++  };
++  function validState(s) {
++    return s && typeof s.p === 'number' && s.p >= 0 && s.p <= 1 && (s.medium === 'water' || s.medium === 'sucrose') && (s.conc === 0.3 || s.conc === 0.5) &&
++      typeof s.dead === 'boolean' && typeof s.recovered === 'boolean' && [1, 0, -1].indexOf(s.lastFlow) >= 0;
++  }
++  function vacuoleVolume(p) { return (1 - 0.42 * p) * (1 - 0.46 * p) * 100; }
++  var runner = {
++    VERSION: definition.engine.version,
++    run: function (state) {
++      if (!validState(state)) return { engineVersion: this.VERSION, status: 'invalid', observationEligible: false, metrics: [], diagnostics: [{ code: 'invalid_state', severity: 'error', message: '实验状态非法' }] };
++      var vac = vacuoleVolume(state.p);
++      var diags = [];
++      if (state.dead) diags.push({ code: 'cell_dead', severity: 'warning', message: '细胞已因过度失水死亡，原生质层失去选择透过性，不能复原。' });
++      return { engineVersion: this.VERSION, status: 'ok', observationEligible: true, diagnostics: diags, residual: 0,
++        metrics: [
++          { id: 'vacuole.relativeVolume', value: vac, unit: '%', display: vac.toFixed(1) + '%' },
++          { id: 'flow.direction', value: state.lastFlow, unit: '', display: state.lastFlow > 0 ? '净流出细胞' : state.lastFlow < 0 ? '净流入细胞' : '动态平衡' },
++          { id: 'cell.alive', value: state.dead ? 0 : 1, unit: '', display: state.dead ? '死亡' : '存活' }
++        ] };
++    },
++    apply: function (state, action) {
++      var p = action.payload || {};
++      switch (action.type) {
++        case 'plasmolysis/set-concentration':
++          if (state.medium === 'sucrose' || state.dead || state.p !== 0) fail('只有在清水初始状态下才能选择蔗糖浓度');
++          if (p.value !== 0.3 && p.value !== 0.5) fail('蔗糖浓度只支持 0.3 或 0.5 g·mL⁻¹');
++          state.conc = p.value; return state;
++        case 'plasmolysis/add-sucrose':
++          if (state.medium === 'sucrose' || state.dead) fail('当前已处于蔗糖溶液或细胞已死亡，不能再加蔗糖');
++          state.medium = 'sucrose'; state.p = 1; state.lastFlow = 1; state.recovered = false; state.dead = state.conc >= 0.5; return state;
++        case 'plasmolysis/add-water':
++          if (state.medium !== 'sucrose') fail('只有发生质壁分离后才能引流加清水');
++          if (state.dead) { state.medium = 'water'; state.lastFlow = 0; return state; }   /* 死亡细胞：加水也不复原，无净水流 */
++          state.medium = 'water'; state.p = 0; state.lastFlow = -1; state.recovered = true; return state;
++        case 'plasmolysis/sync':
++          if (p.animating) fail('动画进行中，待稳定后再同步');
++          if (typeof p.p !== 'number' || typeof p.conc !== 'number') fail('同步状态缺字段');
++          state.p = p.p; state.medium = p.medium === 'sucrose' ? 'sucrose' : 'water'; state.conc = p.conc >= 0.5 ? 0.5 : 0.3; state.dead = !!p.dead; state.recovered = !!p.recovered;
++          if (p.dir > 0) state.lastFlow = 1; else if (p.dir < 0) state.lastFlow = -1; else if (state.p === 0 && state.medium === 'water' && !state.recovered) state.lastFlow = 0;
++          if (!validState(state)) fail('同步后的状态非法');
++          return state;
++        default: fail('不支持的动作：' + action.type);
++      }
++    },
++    /* 领域闭环判定：既观察到活的质壁分离，又观察到复原 */
++    closure: function (state, session) {
++      var separated = session.observations.some(function (o) { return o.snapshot.state.p >= 0.99 && !o.snapshot.state.dead; });
++      var restored = session.observations.some(function (o) { return o.snapshot.state.recovered && o.snapshot.state.p <= 0.01; });
++      var code = separated && restored ? 'separation-recovery' : state.dead ? 'cell-dead' : separated ? 'separation-only' : 'incomplete';
++      return { code: code, pass: code === 'separation-recovery',
++        summary: code === 'separation-recovery' ? '已观察到活细胞的质壁分离与复原：原生质层相当于半透膜且具有选择透过性。'
++          : code === 'cell-dead' ? '细胞因浓度过高失水死亡，未能观察到复原；标准实验应使用 0.3 g·mL⁻¹ 蔗糖。'
++          : code === 'separation-only' ? '已观察到质壁分离，尚未引流加清水观察复原。' : '尚未观察到质壁分离。',
++        details: { separated: separated, restored: restored, dead: state.dead } };
++    }
++  };
++  var view = {
++    stateColumns: [
++      { key: 'medium', label: '外界溶液', unit: '', value: function (st) { return st.medium === 'sucrose' ? st.conc.toFixed(1) + ' g·mL⁻¹ 蔗糖' : '清水'; } },
++      { key: 'p', label: '分离程度', unit: '%', digits: 0, value: function (st) { return st.p * 100; } }
++    ],
++    graph: { x: { stateKey: 'p' }, y: { metricId: 'vacuole.relativeVolume' } },
++    tool: { id: 'graph', view: 'biology' }
++  };
++  return { definition: definition, runner: runner, view: view, vacuoleVolume: vacuoleVolume };
++});
+diff --git a/zones/lab/slices/chem-titration-app.js b/zones/lab/slices/chem-titration-app.js
+new file mode 100644
+index 0000000..7dad55e
+--- /dev/null
++++ b/zones/lab/slices/chem-titration-app.js
+@@ -0,0 +1,42 @@
++/* slices/chem-titration-app.js — 化学中和滴定切片的页面接线（仅浏览器）
++ * 职责：把内核会话接到 化学演示.html 的滴定演示上。演示仍是画布与操作入口；本文件把演示的稳定状态同步进会话，
++ *       并把会话状态投影回演示（刷新恢复时）。待测浓度来自演示会话，通过 runner.configure 注入，不写入持久化状态。
++ */
++(function () {
++  'use strict';
++  var K = window.LabKernel, KP = window.LabKernelPersistence, S = window.LabSlices && window.LabSlices.chemTitration, Demo = window.ChemTitration;
++  var host = document.getElementById('chem-titration');
++  if (!host || !K || !KP || !S || !Demo || typeof Demo.applyState !== 'function') return;
++  function demoConcentration() {
++    var raw = null;
++    try { raw = JSON.parse(sessionStorage.getItem('lab-titration-session') || 'null'); } catch (e) { raw = null; }
++    var src = (window.LabTitrationSession && Number(window.LabTitrationSession.cNaOH) > 0) ? window.LabTitrationSession : raw;
++    return src && Number(src.cNaOH) > 0 ? Number(src.cNaOH) : 0.1040;
++  }
++  S.runner.configure({ cNaOH: demoConcentration() });
++  var store = KP.createStore(window.localStorage, KP.storageKey(S.definition));
++  var kernel = K.mount(S, { store: store });
++  var session = kernel.restore() || kernel.reset();
++  function project() { Demo.applyState({ V: session.state.V, started: session.state.started, finished: session.state.finished }); }
++  function add(dV) { return function () { return kernel.dispatch({ type: 'titration/add', payload: { dV: dV } }); }; }
++  var panel = window.LabKernelPanel.mount(host, kernel, S, {
++    controls: [
++      { label: '开始滴定·记录初读数', onClick: function () { return kernel.dispatch({ type: 'titration/start' }); } },
++      { label: '滴加 5.00 mL', onClick: add(5) }, { label: '滴加 1.00 mL', onClick: add(1) },
++      { label: '加半滴 0.02 mL', onClick: add(0.02) }, { label: '判定终点·计算浓度', onClick: function () { return kernel.dispatch({ type: 'titration/finish' }); } }
++    ],
++    after: project,
++    onComplete: function () { window.LabKernelPanel.postToHost(kernel, panel.message); }
++  });
++  /* 演示自带按钮：操作后把演示的稳定状态同步进同一会话（演示与面板共享一份真值） */
++  function syncFromDemo() {
++    try { var d = Demo.state(); kernel.dispatch({ type: 'titration/sync', payload: { V: d.V, started: d.started, finished: d.finished } }); kernel.save(); }
++    catch (e) { panel.message(e.message, true); }
++    panel.refresh();
++  }
++  ['titStart', 'titDrop5', 'titDrop1', 'titDropHalf', 'titFinish', 'titReset'].forEach(function (id) {
++    var b = document.getElementById(id); if (b) b.addEventListener('click', function () { setTimeout(syncFromDemo, 0); });
++  });
++  project(); kernel.save(); panel.refresh();
++  window.ChemTitrationSlice = { kernel: function () { return kernel; }, session: function () { return session; }, refresh: panel.refresh };
++})();
+diff --git a/zones/lab/slices/chem-titration.js b/zones/lab/slices/chem-titration.js
+new file mode 100644
+index 0000000..cb8802f
+--- /dev/null
++++ b/zones/lab/slices/chem-titration.js
+@@ -0,0 +1,119 @@
++/* slices/chem-titration.js — 化学中和滴定切片（接入统一内核）
++ * 复用既有物理：lab-model.js 的 pHAt（酸在锥形瓶口径）经 pH↔pOH 镜像得到本实验口径（NaOH 在瓶、HCl 滴入），
++ * lab-model-titration.js 的 run 给出等当点体积、反演浓度与带符号相对误差；画布与演示仍由 chem-titration.js 承担。
++ * 待测浓度 c(NaOH) 是"未知量"：由演示页会话通过 runner.configure 注入（env），不写进持久化的会话状态。
++ */
++(function (root, factory) {
++  if (typeof module === 'object' && module.exports) module.exports = factory(require('../lab-model.js'), require('../lab-model-titration.js'));
++  else {
++    root.LabSlices = root.LabSlices || {};
++    root.LabSlices.chemTitration = factory(root.LabModel, root.LabModelTitration);
++  }
++})(typeof window !== 'undefined' ? window : this, function (LM, LMT) {
++  'use strict';
++  var C_HCL = 0.1000, V_NAOH = 20.00, V_MAX = 30, END_TOL = 0.03;
++  var definition = {
++    schema: 'lab/experiment-definition/v2', id: 'demo-chem-titration',
++    title: '强酸与强碱的中和滴定（0.1000 mol·L⁻¹ HCl 滴定 20.00 mL NaOH）', subject: 'HX',
++    unitRef: 'HX-DEMO-TITRATION', contentStatus: 'demo-not-curriculum',
++    sourceBasis: { formula: 'c(NaOH) = c(HCl)·V(HCl) / V(NaOH)；pH 由电荷平衡式计算（强酸强碱理想模型）', reference: '理想强酸强碱滴定；教材册次、节次与实验依据待学科负责人核定' },
++    evidence: { grade: 'B', kind: 'simulation', masteryEligible: false },
++    engine: { type: 'titration-ph', version: 'titration-ph-1.0.0' },
++    persistence: { key: 'wb-lab-slice-chem-titration-v1' },
++    steps: [
++      { id: 'orient', phase: 'orient', title: '明确问题', instruction: '待测 NaOH 浓度未知；用已知浓度的 HCl 滴定，由终点体积反算。' },
++      { id: 'predict', phase: 'predict', title: '先预测', instruction: '预测加入一定体积 HCl 后的 pH（或溶液颜色），并写出依据。' },
++      { id: 'operate', phase: 'operate', title: '操作滴定', instruction: '开始滴定，逐段加入 HCl；接近终点时改加半滴。' },
++      { id: 'observe', phase: 'observe', title: '记录观测', instruction: '记录当前体积下的 pH 与颜色；判定终点后再记录终点体积与反演浓度。' },
++      { id: 'explain', phase: 'explain', title: '解释与误差分析', instruction: '引用数据说明终点判断与误差来源；仿真不替代真实滴定操作。' }
++    ],
++    state: { V: 0, started: false, finished: false },
++    readings: [
++      { metricId: 'titrant.volume', label: '已加入 HCl 体积', unit: 'mL', digits: 2, predictable: true, tolerance: { absolute: 0.02 } },
++      { metricId: 'solution.pH', label: '溶液 pH', unit: '', digits: 2, predictable: true, tolerance: { absolute: 0.15 } },
++      { metricId: 'solution.color', label: '溶液颜色（0 无色 / 1 红色）', unit: '', digits: 0, predictable: true },
++      { metricId: 'endpoint.volume', label: '终点体积（判定终点后）', unit: 'mL', digits: 2, predictable: false },
++      { metricId: 'analyte.concentration', label: '反演 c(NaOH)', unit: 'mol·L⁻¹', digits: 4, predictable: true }
++    ],
++    controls: [
++      { action: 'titration/start', label: '开始滴定（记录初读数）' },
++      { action: 'titration/add', label: '滴加 HCl', unit: 'mL' },
++      { action: 'titration/finish', label: '判定终点·计算浓度' }
++    ],
++    actions: ['titration/sync'],
++    completion: { minValidObservations: 3, requireExplanation: true, requirePrediction: true },
++    limitations: ['强酸强碱理想模型，忽略活度系数、温度与体积变化对浓度的影响', '酚酞变色点按 pH 8.2 处理，与真实指示剂变色范围存在差异', '仿真读数无随机误差；真实滴定须估读到 0.01 mL 并控制半滴加入', '仿真结论须由真实实验或教材证据另行核验']
++  };
++  var env = { cNaOH: 0.1040 };
++  function cA(e) { var v = (e && e.cNaOH) || env.cNaOH; return LM.pos(v, 'cNaOH'); }
++  /* 演示口径 pH（NaOH 在瓶、HCl 滴入）= 14 − pHAt(酸在瓶口径)，与 chem-titration.js 的 pHAt 逐点一致 */
++  function pHAt(V, e) { return 14 - LM.pHAt(cA(e), V_NAOH, C_HCL, V); }
++  function colorAt(pH) { return pH < 8.2 ? 0 : 1; }
++  function round2(v) { return Math.round(v * 100) / 100; }
++  function fail(m) { throw new TypeError(m); }
++  function needStarted(s) { if (!s.started) fail('请先开始滴定并记录初读数'); if (s.finished) fail('已判定终点；如需继续请新建会话'); }
++  var runner = {
++    VERSION: definition.engine.version,
++    configure: function (next) { if (!next || !(next.cNaOH > 0)) fail('cNaOH 必须为正数'); env.cNaOH = next.cNaOH; },
++    run: function (state, e) {
++      var base = { engineVersion: this.VERSION, diagnostics: [], residual: 0 };
++      if (!state.started) return Object.assign(base, { status: 'not-started', observationEligible: false, metrics: [],
++        diagnostics: [{ code: 'not_started', severity: 'info', message: '尚未开始滴定，没有可记录的读数。' }] });
++      if (!(state.V > 0)) return Object.assign(base, { status: 'empty', observationEligible: false, metrics: [],
++        diagnostics: [{ code: 'no_titrant', severity: 'info', message: '尚未加入 HCl，没有可记录的读数。' }] });
++      var pH = pHAt(state.V, e);
++      var metrics = [
++        { id: 'titrant.volume', value: state.V, unit: 'mL' },
++        { id: 'solution.pH', value: pH, unit: '', display: pH.toFixed(2) },
++        { id: 'solution.color', value: colorAt(pH), unit: '', display: colorAt(pH) ? '红色' : '无色' }
++      ];
++      if (state.finished) {
++        var r = LMT.run({ cAnalyte: cA(e), VAnalyte_mL: V_NAOH, cTitrant: C_HCL, indicator: 'phenolphthalein', VEnd_mL: state.V });
++        metrics.push({ id: 'endpoint.volume', value: r.endPointV, unit: 'mL' });
++        metrics.push({ id: 'analyte.concentration', value: r.cBack, unit: 'mol·L⁻¹' });
++        metrics.push({ id: 'endpoint.signedRelErr', value: r.signedRelErr, unit: '' });
++      }
++      return Object.assign(base, { status: 'ok', observationEligible: true, metrics: metrics });
++    },
++    apply: function (state, action) {
++      var p = action.payload || {};
++      switch (action.type) {
++        case 'titration/start':
++          if (state.started) fail('滴定已经开始');
++          state.started = true; state.V = 0; state.finished = false; return state;
++        case 'titration/add':
++          needStarted(state);
++          if (!(p.dV > 0)) fail('滴加体积必须为正数');
++          if (round2(state.V + p.dV) > V_MAX) fail('超过滴定管容量 ' + V_MAX + ' mL');
++          state.V = round2(state.V + p.dV); return state;
++        case 'titration/finish':
++          needStarted(state);
++          if (!(state.V > 0)) fail('尚未加入 HCl，不能判定终点');
++          state.finished = true; return state;
++        case 'titration/sync':
++          if (typeof p.V !== 'number' || !isFinite(p.V) || p.V < 0 || p.V > V_MAX) fail('同步的体积非法');
++          state.V = round2(p.V); state.started = !!p.started; state.finished = !!p.finished; return state;
++        default: fail('不支持的动作：' + action.type);
++      }
++    },
++    /* 领域闭环判定：终点是否判在等当点附近（±0.03 mL，与演示页 verdict 口径一致） */
++    closure: function (state, session, e) {
++      var eqV = LM.eqVolume(cA(e), V_NAOH, C_HCL);
++      if (!state.finished) return { code: 'unfinished', pass: false, summary: '尚未判定终点，滴定闭环未完成。', details: { V: state.V, eqV: eqV } };
++      var r = LMT.run({ cAnalyte: cA(e), VAnalyte_mL: V_NAOH, cTitrant: C_HCL, indicator: 'phenolphthalein', VEnd_mL: state.V });
++      var d = state.V - eqV, code = Math.abs(d) <= END_TOL ? 'endpoint-accurate' : d < 0 ? 'endpoint-early' : 'endpoint-late';
++      var summary = code === 'endpoint-accurate' ? '终点已判在等当点附近（±0.03 mL）：红色恰好褪去，按 c(HCl)V(HCl)=c(NaOH)V(NaOH) 计算误差最小。'
++        : code === 'endpoint-early' ? '终点提前：溶液仍显红色即停止，按当前读数计算会使结果偏低。'
++        : '滴定过量：已超过等当点，按当前读数计算会使结果偏高，应重新滴定并控制半滴加入。';
++      return { code: code, pass: code === 'endpoint-accurate', summary: summary,
++        details: { V: state.V, eqV: +eqV.toFixed(2), cBack: r.cBack, signedRelErr: r.signedRelErr } };
++    }
++  };
++  var view = {
++    stateColumns: [{ key: 'V', label: '已加 HCl', unit: 'mL', digits: 2, value: function (st) { return st.V; } },
++      { key: 'stage', label: '阶段', unit: '', value: function (st) { return st.finished ? '已判定终点' : st.started ? '滴定中' : '未开始'; } }],
++    graph: { x: { stateKey: 'V' }, y: { metricId: 'solution.pH' } },
++    tool: { id: 'graph', view: 'chemistry' }
++  };
++  return { definition: definition, runner: runner, view: view, pHAt: pHAt, C_HCL: C_HCL, V_NAOH: V_NAOH };
++});
+diff --git a/zones/lab/slices/ohm-law.js b/zones/lab/slices/ohm-law.js
+new file mode 100644
+index 0000000..c46b816
+--- /dev/null
++++ b/zones/lab/slices/ohm-law.js
+@@ -0,0 +1,59 @@
++/* slices/ohm-law.js — 物理欧姆定律切片（接入统一内核的适配层）
++ * 组成：definition（数据，v2）+ runner（把状态算成读数、应用已声明动作、给出领域闭环判定）+ view mapping（状态列/曲线/宿主工具目标）。
++ * 物理计算仍由既有 ohm-law/lab-dc-engine.js 承担；本文件不重写任何电路求解。
++ * 学科名词（器材、端口、导线）只存在于本切片与 ohm-law/ 目录，内核不认识它们。
++ */
++(function (root, factory) {
++  if (typeof module === 'object' && module.exports) module.exports = factory(require('../ohm-law/ohm.definition.js'), require('../ohm-law/lab-dc-engine.js'));
++  else {
++    root.LabSlices = root.LabSlices || {};
++    root.LabSlices.ohmLaw = factory(root.OhmDefinition, root.LabDcEngine);
++  }
++})(typeof window !== 'undefined' ? window : this, function (Def, D) {
++  'use strict';
++  function byType(state, type) { return state.gear.filter(function (g) { return g.type === type; })[0]; }
++  function metric(observation, id) { var m = observation.metrics.filter(function (x) { return x.id === id; })[0]; return m ? m.value : NaN; }
++  var runner = {
++    VERSION: D.VERSION,
++    /* 一份状态 → 读数。直接复用既有 MNA 直流引擎（纯函数，同状态同读数）。 */
++    run: function (state) {
++      var r = D.solve(state);
++      return { engineVersion: r.engineVersion, status: r.status, observationEligible: r.observationEligible === true,
++        metrics: r.metrics, diagnostics: r.diagnostics, residual: r.residual, model: r.model };
++    },
++    /* 已声明动作 gear/model：改一件器材的模型参数；其它动作一律拒绝。 */
++    apply: function (state, action) {
++      if (!action || action.type !== 'gear/model') throw new TypeError('不支持的动作：' + (action && action.type));
++      var p = action.payload || {}, item = state.gear.filter(function (g) { return g.uid === p.uid; })[0];
++      if (!item) throw new TypeError('找不到器材：' + p.uid);
++      if (!p.patch || typeof p.patch !== 'object') throw new TypeError('动作缺 patch');
++      item.model = Object.assign({}, item.model, p.patch);
++      return state;
++    },
++    /* 领域闭环判定：是否真的做了控制变量（同一电阻下改过电压，或同一电压下改过电阻）。 */
++    closure: function (state, session) {
++      var byR = {}, byU = {}, battery = byType(state, 'battery'), resistor = byType(state, 'resistor');
++      session.observations.forEach(function (o) {
++        var b = byType(o.snapshot.state, 'battery'), r = byType(o.snapshot.state, 'resistor');
++        if (!b || !r) return;
++        (byR[r.model.R] = byR[r.model.R] || {})[b.model.U] = true;
++        (byU[b.model.U] = byU[b.model.U] || {})[r.model.R] = true;
++      });
++      function varied(groups) { return Object.keys(groups).some(function (k) { return Object.keys(groups[k]).length >= 2; }); }
++      var u = varied(byR), r = varied(byU);
++      var code = u && r ? 'both-varied' : u ? 'voltage-varied' : r ? 'resistance-varied' : 'single-setting';
++      return { code: code, pass: u || r,
++        summary: code === 'both-varied' ? '既在电阻不变时改变了电压，也在电压不变时改变了电阻。' : code === 'voltage-varied' ? '在电阻不变时改变了电压；尚未在电压不变时改变电阻。' : code === 'resistance-varied' ? '在电压不变时改变了电阻；尚未在电阻不变时改变电压。' : '所有观测的电压与电阻设置相同，尚未进行控制变量操作。',
++        details: { batteryUid: battery && battery.uid, resistorUid: resistor && resistor.uid } };
++    }
++  };
++  var view = {
++    stateColumns: [
++      { key: 'U', label: '电源设定', unit: 'V', digits: 1, value: function (st) { var b = byType(st, 'battery'); return b ? b.model.U : NaN; } },
++      { key: 'R', label: '定值电阻', unit: 'Ω', digits: 0, value: function (st) { var r = byType(st, 'resistor'); return r ? r.model.R : NaN; } }
++    ],
++    graph: { x: { metricId: 'r1.main.voltage' }, y: { metricId: 'r1.main.current' } },
++    tool: { id: 'graph', view: 'physics' }
++  };
++  return { definition: Def, runner: runner, view: view, metric: metric };
++});
+diff --git a/zones/lab/slices/test-slices.cjs b/zones/lab/slices/test-slices.cjs
+new file mode 100644
+index 0000000..b271a95
+--- /dev/null
++++ b/zones/lab/slices/test-slices.cjs
+@@ -0,0 +1,193 @@
++/* test-slices.cjs — 三科三条切片在同一个内核上端到端：预测→观测→闭环、本地持久化、刷新恢复、视图桥、三科差异 */
++'use strict';
++var fs = require('fs'), path = require('path');
++var K = require('../lab-kernel/lab-kernel.js'), KP = require('../lab-kernel/lab-kernel-persistence.js'), V = require('../lab-kernel/lab-kernel-views.js');
++var Ohm = require('./ohm-law.js'), Chem = require('./chem-titration.js'), Bio = require('./bio-plasmolysis.js');
++var LegacyP = require('../ohm-law/lab-persistence.js');
++var pass = 0, failures = [];
++function check(ok, name) { if (ok) pass++; else failures.push(name); }
++function throws(fn, name, re) { try { fn(); failures.push(name + '：未抛错'); } catch (e) { if (re && !re.test(e.message)) failures.push(name + '：错误信息不符：' + e.message); else pass++; } }
++function clone(v) { return JSON.parse(JSON.stringify(v)); }
++function metric(obs, id) { var m = obs.metrics.filter(function (x) { return x.id === id; })[0]; return m ? m.value : NaN; }
++var clock = 1700000000000, now = function () { return ++clock; };
++
++/* ---------- 0. 三切片合法性 ---------- */
++var SLICES = { ohm: Ohm, chem: Chem, bio: Bio };
++Object.keys(SLICES).forEach(function (k) {
++  check(K.validateSlice(SLICES[k]).ok, '切片合法：' + k + ' ' + JSON.stringify(K.validateSlice(SLICES[k]).errors));
++  check(SLICES[k].definition.evidence.masteryEligible === false && SLICES[k].definition.evidence.grade === 'B', 'B 类证据边界写进定义：' + k);
++});
++
++/* ---------- 1. 物理：欧姆定律（经切片，不经 v1 门面） ---------- */
++var ohm = K.mount(Ohm, { store: KP.createStore(KP.memoryStorage(), KP.storageKey(Ohm.definition)), now: now });
++check(KP.storageKey(Ohm.definition) === 'wb-lab-slice-ohm-v1', '欧姆切片沿用既有存储键，不新增第二套键');
++ohm.reset();
++throws(function () { ohm.dispatch({ type: 'gear/model', payload: { uid: 'nope', patch: { U: 1 } } }); }, '欧姆：改不存在的器材拒绝', /找不到器材/);
++throws(function () { ohm.dispatch({ type: 'ohm/anything', payload: {} }); }, '欧姆：未声明动作拒绝');
++throws(function () { ohm.observe(); }, '欧姆：未运行不能观测');
++[[3, 10, 0.3], [4.5, 10, 0.45], [4.5, 5, 0.9]].forEach(function (row) {
++  ohm.predict({ metricId: 'r1.main.current', value: row[2], rationale: 'I=U/R' });
++  ohm.dispatch({ type: 'gear/model', payload: { uid: 'b1', patch: { U: row[0] } } });
++  ohm.dispatch({ type: 'gear/model', payload: { uid: 'r1', patch: { R: row[1] } } });
++  check(ohm.session().pendingRun === null, '欧姆：改参数后运行结果失效');
++  ohm.run(); ohm.observe();
++});
++ohm.dispatch({ type: 'gear/model', payload: { uid: 's1', patch: { closed: false } } });
++check(ohm.run().result.status === 'open' && ohm.session().pendingRun.result.observationEligible === false, '欧姆：断开开关后运行结果为开路、不可观测');
++throws(function () { ohm.observe(); }, '欧姆：开路不能生成有效观测');
++ohm.dispatch({ type: 'gear/model', payload: { uid: 's1', patch: { closed: true } } });
++ohm.explain({ text: '电阻不变时电流与电压成正比；电压不变时电流与电阻成反比。', observationIds: ['o1', 'o2', 'o3'] });
++var ohmClosure = ohm.complete().closure;
++check(ohmClosure.verdict.code === 'both-varied' && ohmClosure.verdict.pass === true, '欧姆：闭环判定识别出双变量控制');
++check(ohm.toLabDone().value.closureVerdict === 'both-varied' && ohm.toLabDone().value.masteryEligible === false, '欧姆：lab_done 带闭环判定且不计掌握');
++ohm.save();
++/* 刷新恢复：用同一块存储 */
++var memOhm = KP.memoryStorage(), storeOhm = KP.createStore(memOhm, KP.storageKey(Ohm.definition));
++var ohmA = K.mount(Ohm, { store: storeOhm, now: now }); ohmA.reset(); ohmA.predict({ metricId: 'r1.main.current', value: 0.3, rationale: 'x' }); ohmA.run(); ohmA.observe(); ohmA.save();
++var ohmB = K.mount(Ohm, { store: storeOhm, now: now });
++check(ohmB.restore() && ohmB.session().observations.length === 1 && ohmB.session().state.gear[0].model.U === 3, '欧姆：刷新后从 localStorage 适配器恢复同一会话');
++check(V.toolBridge(Ohm, ohmB.session()).view === 'physics', '欧姆：工具桥 view=physics');
++
++/* ---------- 2. 化学：中和滴定 ---------- */
++Chem.runner.configure({ cNaOH: 0.1040 });
++var memChem = KP.memoryStorage(), storeChem = KP.createStore(memChem, KP.storageKey(Chem.definition));
++var chem = K.mount(Chem, { store: storeChem, now: now }); chem.reset();
++/* 复用既有物理的证明：切片 pH 与 chem-titration.js 内联公式（此处按演示源码复刻为对照）逐点一致 */
++function demoFormula(V) { var nOH = 0.1040 * 20 / 1000, nH = 0.1 * V / 1000, Vt = (20 + V) / 1000; if (Math.abs(nOH - nH) < 1e-10) return 7; if (nOH > nH) return 14 + Math.log10((nOH - nH) / Vt); return -Math.log10((nH - nOH) / Vt); }
++[0, 5, 10, 19, 20, 20.8, 21, 25, 30].forEach(function (V) { check(Math.abs(Chem.pHAt(V) - demoFormula(V)) < 1e-9, '化学：pH 与演示公式一致 @' + V + ' mL（' + Chem.pHAt(V) + ' vs ' + demoFormula(V) + '）'); });
++throws(function () { chem.dispatch({ type: 'titration/add', payload: { dV: 5 } }); }, '化学：未开始不能滴加', /先开始滴定/);
++check(chem.run().result.status === 'not-started' && !chem.run().result.observationEligible, '化学：未开始时运行不可观测');
++chem.dispatch({ type: 'titration/start' });
++throws(function () { chem.dispatch({ type: 'titration/finish' }); }, '化学：未加酸不能判定终点');
++chem.predict({ metricId: 'solution.pH', value: 12.56, rationale: '加入 10 mL HCl 后 n(OH⁻) 剩余，pH 仍大于 7' });
++chem.dispatch({ type: 'titration/add', payload: { dV: 5 } }); chem.dispatch({ type: 'titration/add', payload: { dV: 5 } });
++var r1 = chem.run().result;
++check(r1.status === 'ok' && metric({ metrics: r1.metrics }, 'solution.pH') > 12 && metric({ metrics: r1.metrics }, 'solution.color') === 1, '化学：滴加 10 mL 后 pH≈12.56、仍为红色');
++var co1 = chem.observe().observation;
++check(co1.metrics.length === 3 && chem.session().predictions[0].hit === true, '化学：第一组观测绑定 pH 预测并命中');
++chem.predict({ metricId: 'solution.color', value: 0, rationale: '超过等当点后酚酞褪色' });
++chem.dispatch({ type: 'titration/add', payload: { dV: 10.8 } }); chem.run(); var co2 = chem.observe().observation;
++check(metric(co2, 'solution.color') === 0 && metric(co2, 'solution.pH') < 8.2, '化学：20.80 mL 时溶液无色');
++chem.dispatch({ type: 'titration/finish' });
++throws(function () { chem.dispatch({ type: 'titration/add', payload: { dV: 1 } }); }, '化学：判定终点后不能继续滴加');
++var r3 = chem.run().result;
++check(metric({ metrics: r3.metrics }, 'endpoint.volume') === 20.8 && Math.abs(metric({ metrics: r3.metrics }, 'analyte.concentration') - 0.104) < 1e-9, '化学：判定终点后给出终点体积与反演浓度');
++chem.predict({ metricId: 'analyte.concentration', value: 0.104, rationale: 'c=c(HCl)·V(HCl)/V(NaOH)=0.1×20.80/20.00' });
++var co3 = chem.observe().observation;
++check(chem.session().predictions[2].hit === true && co3.metrics.some(function (m) { return m.id === 'analyte.concentration'; }), '化学：反演浓度预测命中');
++check(JSON.stringify(chem.session()).indexOf('cNaOH') < 0, '化学：待测真值不写入持久化会话');
++chem.explain({ text: '由 c(HCl)V(HCl)=c(NaOH)V(NaOH)，终点体积 20.80 mL 对应浓度约 0.1040 mol·L⁻¹。', observationIds: ['o1', 'o2', 'o3'] });
++var chemClosure = chem.complete().closure;
++check(chemClosure.verdict.code === 'endpoint-accurate' && chemClosure.verdict.pass === true, '化学：闭环判定为终点准确');
++chem.save();
++var chemB = K.mount(Chem, { store: storeChem, now: now }); Chem.runner.configure({ cNaOH: 0.1040 });
++check(chemB.restore() && chemB.session().observations.length === 3 && chemB.session().state.V === 20.8 && chemB.session().closure.verdict.code === 'endpoint-accurate', '化学：刷新后恢复三组观测与闭环判定');
++check(V.toolBridge(Chem, chemB.session()).view === 'chemistry', '化学：工具桥 view=chemistry');
++check(V.graph(Chem, chemB.session()).points.length === 3 && V.graph(Chem, chemB.session()).points[1].x === 20.8, '化学：曲线视图以体积为横轴、pH 为纵轴');
++/* 过量滴定 → 判定不通过，但仍可完成并如实记录 */
++var over = K.mount(Chem, { now: now }); over.reset(); over.dispatch({ type: 'titration/start' }); over.dispatch({ type: 'titration/add', payload: { dV: 22 } });
++over.predict({ metricId: 'solution.pH', value: 2, rationale: 'x' }); over.run(); over.observe(); over.dispatch({ type: 'titration/finish' }); over.run();
++over.predict({ metricId: 'analyte.concentration', value: 0.11, rationale: 'x' }); over.observe(); over.run(); over.predict({ metricId: 'titrant.volume', value: 22, rationale: 'x' }); over.observe();
++over.explain({ text: '滴定过量使计算结果偏高，应重新滴定。', observationIds: ['o1', 'o2', 'o3'] });
++check(over.complete().closure.verdict.code === 'endpoint-late' && over.session().completedAt, '化学：过量滴定记为 endpoint-late，证据齐备仍可完成');
++
++/* ---------- 3. 生物：质壁分离与复原 ---------- */
++var memBio = KP.memoryStorage(), storeBio = KP.createStore(memBio, KP.storageKey(Bio.definition));
++var bio = K.mount(Bio, { store: storeBio, now: now }); bio.reset();
++throws(function () { bio.dispatch({ type: 'plasmolysis/add-water' }); }, '生物：未分离不能加清水');
++throws(function () { bio.dispatch({ type: 'plasmolysis/set-concentration', payload: { value: 0.4 } }); }, '生物：只支持 0.3 / 0.5 g·mL⁻¹');
++check(bio.run().result.status === 'ok' && metric({ metrics: bio.run().result.metrics }, 'flow.direction') === 0, '生物：初始状态净流向为 0（动态平衡）');
++bio.predict({ metricId: 'flow.direction', value: 1, rationale: '蔗糖浓度大于细胞液，水分子净流出' });
++bio.dispatch({ type: 'plasmolysis/add-sucrose' });
++check(bio.session().state.dead === false && bio.session().state.p === 1, '生物：0.3 g·mL⁻¹ 蔗糖后细胞存活、完全分离');
++bio.run(); var bo1 = bio.observe().observation;
++check(metric(bo1, 'flow.direction') === 1 && metric(bo1, 'cell.alive') === 1 && Math.abs(metric(bo1, 'vacuole.relativeVolume') - Bio.vacuoleVolume(1)) < 1e-9, '生物：分离观测含净流向、活性与液泡体积');
++check(Math.abs(Bio.vacuoleVolume(1) - (0.58 * 0.54 * 100)) < 1e-9 && Math.abs(Bio.vacuoleVolume(0) - 100) < 1e-9, '生物：液泡相对体积公式与演示一致');
++bio.predict({ metricId: 'flow.direction', value: -1, rationale: '清水浓度小于细胞液，水分子净流入' });
++bio.dispatch({ type: 'plasmolysis/add-water' });
++check(bio.session().state.recovered === true && bio.session().state.p === 0, '生物：加清水后复原');
++bio.run(); var bo2 = bio.observe().observation;
++check(metric(bo2, 'flow.direction') === -1 && metric(bo2, 'vacuole.relativeVolume') === 100, '生物：复原观测净流向为 −1、液泡恢复 100%');
++check(!bio.canComplete().ok, '生物：无解释不能闭环');
++bio.explain({ text: '原生质层相当于半透膜且具有选择透过性，细胞保持活性时既可分离也可复原。', observationIds: ['o1', 'o2'] });
++check(bio.complete().closure.verdict.code === 'separation-recovery', '生物：闭环判定为分离且复原');
++bio.save();
++var bioB = K.mount(Bio, { store: storeBio, now: now });
++check(bioB.restore() && bioB.session().observations.length === 2 && bioB.session().state.recovered === true, '生物：刷新后恢复观测与状态');
++check(V.toolBridge(Bio, bioB.session()).view === 'biology', '生物：工具桥 view=biology');
++/* 0.5 g·mL⁻¹ → 死亡 → 不能复原 */
++var deadRun = K.mount(Bio, { now: now }); deadRun.reset(); deadRun.dispatch({ type: 'plasmolysis/set-concentration', payload: { value: 0.5 } }); deadRun.dispatch({ type: 'plasmolysis/add-sucrose' });
++check(deadRun.session().state.dead === true, '生物：0.5 g·mL⁻¹ 蔗糖使细胞死亡');
++deadRun.predict({ metricId: 'cell.alive', value: 0, rationale: '浓度过高，细胞失水过多死亡' }); deadRun.run(); var d1 = deadRun.observe().observation;
++check(metric(d1, 'cell.alive') === 0 && d1.diagnostics.length === 1, '生物：死亡观测带诊断信息');
++deadRun.dispatch({ type: 'plasmolysis/add-water' });
++check(deadRun.session().state.p === 1 && deadRun.session().state.lastFlow === 0, '生物：死亡细胞加清水不复原、无净水流');
++deadRun.predict({ metricId: 'flow.direction', value: 0, rationale: 'x' }); deadRun.run(); deadRun.observe();
++deadRun.explain({ text: '细胞死亡后原生质层失去选择透过性，不能复原。', observationIds: ['o1', 'o2'] });
++check(deadRun.complete().closure.verdict.code === 'cell-dead', '生物：闭环判定如实记为 cell-dead');
++
++[ohm, chemB, bioB].forEach(function (k) {
++  throws(function () { k.predict({ metricId: k.slice().definition.readings[0].metricId, value: 1, rationale: 'x' }); }, '三科：已完成会话不可再写（' + k.slice().definition.id + '）', /已完成/);
++  throws(function () { k.run(); }, '三科：已完成会话不可再运行（' + k.slice().definition.id + '）', /已完成/);
++});
++/* ---------- 4. 三科差异：同一个内核承载三类异质实验 ---------- */
++var defs = [Ohm.definition, Chem.definition, Bio.definition];
++check(defs.map(function (d) { return d.subject; }).join() === 'WL,HX,SW', '三科 subject 各不相同');
++check(new Set(defs.map(function (d) { return d.engine.type; })).size === 3, '三科引擎类型各不相同');
++var keySets = defs.map(function (d) { return Object.keys(d.state); });
++check(keySets[0].join() !== keySets[1].join() && keySets[1].join() !== keySets[2].join(), '三科状态字段互不相同');
++var namespaces = defs.map(function (d) { return d.controls.map(function (c) { return c.action.split('/')[0]; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(); });
++check(new Set(namespaces).size === 3 && namespaces.join('|') === 'gear|titration|plasmolysis', '三科动作命名空间互不重叠：' + namespaces.join('|'));
++check(new Set(defs.map(function (d) { return KP.storageKey(d); })).size === 3, '三科存储键互不相同');
++var units = defs.map(function (d) { return d.readings.map(function (r) { return r.unit; }).join(); });
++check(units[0].indexOf('A') >= 0 && units[1].indexOf('mol·L⁻¹') >= 0 && units[2].indexOf('%') >= 0, '三科读数单位各不相同：' + units.join(' | '));
++var flows = [ohmB, chemB, bioB].map(function (k) { return k.session().events.filter(function (e) { return e.type; }).map(function (e) { return e.type; }).join(); });
++check(flows.every(function (f) { return f.indexOf('prediction') >= 0 && f.indexOf('observation') >= 0; }), '三科事件流都由同一内核记录：' + flows.join(' | '));
++/* 同一套规则在三科上都成立 */
++[ohmB, chemB, bioB].forEach(function (k) {
++  throws(function () { k.predict({ metricId: 'zzz.unknown', value: 1, rationale: 'x' }); }, '三科：预测未声明读数一律拒绝（' + k.slice().definition.id + '）');
++  throws(function () { k.complete(); }, '三科：已完成/证据不足时不能再次闭环（' + k.slice().definition.id + '）');
++  check(k.session().evidence.masteryEligible === false, '三科：会话证据边界一致');
++});
++var dones = [ohm, chemB, bioB].map(function (k) { return k.toLabDone().value; });
++check(dones.map(function (v) { return v.subject; }).join() === 'WL,HX,SW', '三科 lab_done 各自带 subject');
++check(dones.every(function (v) { return v.simulation === true && v.masteryEligible === false && v.evidenceGrade === 'B'; }), '三科 lab_done 都是 B 类仿真证据、不计掌握');
++
++/* ---------- 5. 兼容与宿主桥 ---------- */
++/* 升级前浏览器里的 v1 会话（器材在顶层）能被 v1 门面读出、迁移成 v2 并继续在同一存储键下工作 */
++var v1Envelope = { schema: 'lab/saved-session/v1', storageKey: 'wb-lab-slice-ohm-v1', savedAt: '2026-12-27T00:00:00.000Z', session: {
++  schema: 'lab/session/v1', definitionId: 'demo-ohm-law', engineVersion: 'dc-mna-1.0.0', unitRef: 'WL-DEMO-OHM', id: 's-legacy', phase: 'predict', stepIndex: 0,
++  gear: clone(Ohm.definition.state.gear), wires: clone(Ohm.definition.state.wires), predictions: [{ id: 'p1', metricId: 'r1.main.current', value: 0.3, direction: '', rationale: 'I=U/R', at: 1 }],
++  observations: [], explanations: [], events: [{ seq: 1, at: 1, type: 'prediction', payload: {} }], startedAt: 1, updatedAt: 1, completedAt: null,
++  evidence: { grade: 'B', kind: 'simulation', masteryEligible: false } } };
++var legacyMem = KP.memoryStorage(); legacyMem.setItem('wb-lab-slice-ohm-v1', JSON.stringify(v1Envelope));
++var legacyStore = KP.createStore(legacyMem, 'wb-lab-slice-ohm-v1', LegacyP.MIGRATIONS);
++var legacy = K.mount(Ohm, { store: legacyStore, now: now });
++check(legacy.restore() && legacy.session().id === 's-legacy' && legacy.session().state.gear[0].model.U === 3 && legacy.session().predictions[0].rationale === 'I=U/R', '兼容：旧 v1 会话迁移后可继续使用');
++legacy.run(); legacy.observe();
++check(legacy.session().predictions[0].observationId === 'o1', '兼容：迁移后的待绑预测能绑定新观测');
++legacy.save();
++check(JSON.parse(legacyMem.getItem('wb-lab-slice-ohm-v1')).schema === 'lab/saved-session/v2' && JSON.parse(legacyMem.getItem('wb-lab-slice-ohm-v1')).storageKey === 'wb-lab-slice-ohm-v1', '兼容：保存回到同一存储键，信封升级为 v2');
++throws(function () { LegacyP.decode(JSON.stringify({ schema: 'lab/saved-session/v1', session: { schema: 'lab/session/v1', id: 'x', definitionId: 'd', engineVersion: 'e', gear: [{ uid: 'a', model: {}, mod: {} }], wires: [], events: [] } })); }, '兼容：v1 不安全器材记录拒绝', /不可安全恢复/);
++/* v1 门面仍可被旧调用方直接使用（与 test-core 相同的入口） */
++var LegacyE = require('../ohm-law/lab-experiment.js');
++check(LegacyE.validateDefinition(Ohm.definition).ok && LegacyE.PHASES.join() === K.PHASES.join(), '兼容：v1 门面 API 仍可用');
++/* 宿主桥：精确 origin 才能回传；'*' 与缺省一律拒绝 */
++var H = require('../ohm-law/lab-host-bridge.js'), posted = [];
++throws(function () { H.createAdapter({ parentWindow: null }); }, '宿主桥：缺 origin 拒绝', /精确 origin/);
++throws(function () { H.createAdapter({ parentWindow: null, targetOrigin: '*' }); }, '宿主桥：通配 * 拒绝', /精确 origin/);
++throws(function () { H.createAdapter({ parentWindow: null, targetOrigin: 'null' }); }, '宿主桥：file:// 不透明来源拒绝', /精确 origin/);
++var fakeParent = { postMessage: function (m, o) { posted.push({ m: m, o: o }); } };
++H.createAdapter({ parentWindow: fakeParent, targetOrigin: 'https://example.test' }).post(ohm.toLabDone());
++check(posted.length === 1 && posted[0].o === 'https://example.test' && posted[0].m.type === 'wb-lab-evidence', '宿主桥：按精确 origin 发送 wb-lab-evidence');
++throws(function () { H.createAdapter({ parentWindow: fakeParent, targetOrigin: 'https://example.test' }).post({ kind: 'lab_done', id: 'x', value: { simulation: true, evidenceGrade: 'B', masteryEligible: true } }); }, '宿主桥：伪掌握证据拒绝', /不得计入掌握/);
++check(fs.readFileSync(path.join(__dirname, '..', 'ohm-law', 'lab-host-bridge.js'), 'utf8').indexOf("|| '*'") < 0, '宿主桥：源码不再含 targetOrigin 兜底 *');
++/* 内核目录（含面板）不含电学名词 */
++var ELECTRIC = [/\bgear\b/i, /\bports?\b/i, /\bwires?\b/i, /\bbattery\b/i, /\bammeter\b/i, /\bvoltmeter\b/i, /\bresistor\b/i, /\brheostat\b/i, /\bcircuit\b/i, /器材/, /端口/, /导线/, /电路/];
++fs.readdirSync(path.join(__dirname, '..', 'lab-kernel')).filter(function (f) { return /\.(js|css)$/.test(f); }).forEach(function (f) {
++  var text = fs.readFileSync(path.join(__dirname, '..', 'lab-kernel', f), 'utf8'), hit = ELECTRIC.filter(function (re) { return re.test(text); }).map(String);
++  check(hit.length === 0, '内核目录 ' + f + ' 不含电学名词：' + hit.join(','));
++});
++
++console.log(JSON.stringify({ pass: pass, fail: failures.length, failures: failures, slices: ['ohm-law', 'chem-titration', 'bio-plasmolysis'] }, null, 2));
++process.exitCode = failures.length ? 1 : 0;
+diff --git a/zones/lab/化学演示.html b/zones/lab/化学演示.html
+index da34c74..b899829 100644
+--- a/zones/lab/化学演示.html
++++ b/zones/lab/化学演示.html
+@@ -15,6 +15,7 @@
+ <link rel="stylesheet" href="lab-sci.css">
+ <link rel="stylesheet" href="exam-lab.css">
+ <link rel="stylesheet" href="lab-live-notes.css">
++<link rel="stylesheet" href="lab-kernel/lab-kernel-panel.css">
+ <link rel="stylesheet" href="planar-csv-panel.css">
+ </head>
+ <body>
+@@ -464,6 +465,13 @@
+ <script src="lab-model-equilibrium.js"></script>
+ <script src="lab-model-titration.js"></script>
+ <script src="chem-titration.js"></script>
++<script src="ohm-law/lab-host-bridge.js"></script>
++<script src="lab-kernel/lab-kernel.js"></script>
++<script src="lab-kernel/lab-kernel-persistence.js"></script>
++<script src="lab-kernel/lab-kernel-views.js"></script>
++<script src="lab-kernel/lab-kernel-panel.js"></script>
++<script src="slices/chem-titration.js"></script>
++<script src="slices/chem-titration-app.js"></script>
+ <script src="chem-balance.js"></script>
+ <script src="chem-limit.js"></script>
+ <script src="lab-exam-shell.js"></script>
+diff --git a/zones/lab/欧姆定律闭环.html b/zones/lab/欧姆定律闭环.html
+index f5e87ac..839fe8b 100644
+--- a/zones/lab/欧姆定律闭环.html
++++ b/zones/lab/欧姆定律闭环.html
+@@ -5,11 +5,15 @@
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>欧姆定律 · 探究实验闭环</title>
+   <link rel="stylesheet" href="ohm-law/lab-vertical-slice.css">
+-  <script defer src="ohm-law/lab-experiment.js"></script>
++  <script defer src="lab-kernel/lab-kernel.js"></script>
++  <script defer src="lab-kernel/lab-kernel-persistence.js"></script>
++  <script defer src="lab-kernel/lab-kernel-views.js"></script>
+   <script defer src="ohm-law/lab-dc-engine.js"></script>
++  <script defer src="ohm-law/ohm.definition.js"></script>
++  <script defer src="slices/ohm-law.js"></script>
++  <script defer src="ohm-law/lab-experiment.js"></script>
+   <script defer src="ohm-law/lab-persistence.js"></script>
+   <script defer src="ohm-law/lab-host-bridge.js"></script>
+-  <script defer src="ohm-law/ohm.definition.js"></script>
+   <script defer src="ohm-law/lab-circuit-view.js"></script>
+   <script defer src="ohm-law/ohm-app.js"></script>
+ </head>
+diff --git a/zones/lab/生物演示.html b/zones/lab/生物演示.html
+index 5c7fa72..7a9851c 100644
+--- a/zones/lab/生物演示.html
++++ b/zones/lab/生物演示.html
+@@ -9,6 +9,7 @@
+ <link rel="stylesheet" href="lab-scene.css">
+ <link rel="stylesheet" href="bio-microscope.css">
+ <link rel="stylesheet" href="bio-plasmolysis.css">
++<link rel="stylesheet" href="lab-kernel/lab-kernel-panel.css">
+ <link rel="stylesheet" href="bio-transport.css">
+ <link rel="stylesheet" href="bio-respiration.css">
+ <link rel="stylesheet" href="bio-pigments.css">
+@@ -743,6 +744,13 @@
+ <script src="lab-boot.js"></script>
+ <script src="bio-microscope.js"></script>
+ <script src="bio-plasmolysis.js"></script>
++<script src="ohm-law/lab-host-bridge.js"></script>
++<script src="lab-kernel/lab-kernel.js"></script>
++<script src="lab-kernel/lab-kernel-persistence.js"></script>
++<script src="lab-kernel/lab-kernel-views.js"></script>
++<script src="lab-kernel/lab-kernel-panel.js"></script>
++<script src="slices/bio-plasmolysis.js"></script>
++<script src="slices/bio-plasmolysis-app.js"></script>
+ <script src="bio-transport.js"></script>
+ <script src="bio-respiration.js"></script>
+ <script src="bio-blood.js"></script>

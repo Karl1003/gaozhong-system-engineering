@@ -1,0 +1,210 @@
+diff --git a/contracts/lab-modules.json b/contracts/lab-modules.json
+index ea905a8..2869f33 100644
+--- a/contracts/lab-modules.json
++++ b/contracts/lab-modules.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "workbench/lab-module-contract/v3",
+-  "updated": "2026-12-29",
++  "updated": "2026-12-30",
+   "status": "active",
+   "versionSource": "zones/lab/plugin.json",
+   "acceptance": "scripts/check-lab-contract.mjs",
+@@ -9,7 +9,10 @@
+     "lab-model": "scripts/check-lab-model.cjs",
+     "lab-gear": "scripts/check-lab-gear.cjs",
+     "lab-csv": "scripts/check-lab-csv.cjs",
+-    "lab-atom": "scripts/check-lab-atom.cjs"
++    "lab-atom": "scripts/check-lab-atom.cjs",
++    "lab-kernel": "scripts/check-lab-kernel.cjs",
++    "lab-ohm-law": "scripts/check-lab-ohm-law.cjs",
++    "lab-slices": "scripts/check-lab-slices.cjs"
+   },
+   "tokenSources": [
+     "lab-bases.css",
+@@ -124,6 +127,149 @@
+       "style": "ohm-law/lab-vertical-slice.css",
+       "data": "ohm-law/ohm.definition.js"
+     },
++    {
++      "id": "lab-kernel",
++      "title": "实验室统一内核",
++      "api": "LabKernel",
++      "kind": "core",
++      "subject": "",
++      "page": "欧姆定律闭环.html",
++      "hash": "",
++      "compose": false,
++      "source": "lab-kernel/lab-kernel.js",
++      "pages": [
++        "欧姆定律闭环.html",
++        "化学演示.html",
++        "生物演示.html"
++      ],
++      "suite": "lab-kernel"
++    },
++    {
++      "id": "lab-kernel-persistence",
++      "title": "内核持久化（单一存储键方案）",
++      "api": "LabKernelPersistence",
++      "kind": "core",
++      "subject": "",
++      "page": "欧姆定律闭环.html",
++      "hash": "",
++      "compose": false,
++      "source": "lab-kernel/lab-kernel-persistence.js",
++      "pages": [
++        "欧姆定律闭环.html",
++        "化学演示.html",
++        "生物演示.html"
++      ],
++      "suite": "lab-kernel"
++    },
++    {
++      "id": "lab-kernel-views",
++      "title": "内核多视图桥",
++      "api": "LabKernelViews",
++      "kind": "core",
++      "subject": "",
++      "page": "欧姆定律闭环.html",
++      "hash": "",
++      "compose": false,
++      "source": "lab-kernel/lab-kernel-views.js",
++      "pages": [
++        "欧姆定律闭环.html",
++        "化学演示.html",
++        "生物演示.html"
++      ],
++      "suite": "lab-kernel"
++    },
++    {
++      "id": "lab-kernel-panel",
++      "title": "内核通用闭环面板",
++      "api": "LabKernelPanel",
++      "kind": "core",
++      "subject": "",
++      "page": "化学演示.html",
++      "hash": "",
++      "compose": false,
++      "source": "lab-kernel/lab-kernel-panel.js",
++      "style": "lab-kernel/lab-kernel-panel.css",
++      "pages": [
++        "化学演示.html",
++        "生物演示.html"
++      ],
++      "suite": "lab-kernel"
++    },
++    {
++      "id": "slice-ohm-law",
++      "title": "切片·物理欧姆定律（内核适配）",
++      "api": "LabSlices",
++      "kind": "experiment",
++      "subject": "WL",
++      "page": "欧姆定律闭环.html",
++      "hash": "",
++      "compose": false,
++      "source": "slices/ohm-law.js",
++      "pages": [
++        "欧姆定律闭环.html"
++      ],
++      "suite": "lab-ohm-law"
++    },
++    {
++      "id": "slice-chem-titration",
++      "title": "切片·化学中和滴定（内核接入）",
++      "api": "LabSlices",
++      "kind": "experiment",
++      "subject": "HX",
++      "page": "化学演示.html",
++      "hash": "",
++      "compose": false,
++      "source": "slices/chem-titration.js",
++      "pages": [
++        "化学演示.html"
++      ],
++      "suite": "lab-slices"
++    },
++    {
++      "id": "slice-chem-titration-app",
++      "title": "切片应用·化学中和滴定",
++      "api": "ChemTitrationSlice",
++      "kind": "experiment",
++      "subject": "HX",
++      "page": "化学演示.html",
++      "hash": "",
++      "compose": false,
++      "source": "slices/chem-titration-app.js",
++      "pages": [
++        "化学演示.html"
++      ],
++      "suite": "lab-slices"
++    },
++    {
++      "id": "slice-bio-plasmolysis",
++      "title": "切片·生物质壁分离（内核接入）",
++      "api": "LabSlices",
++      "kind": "experiment",
++      "subject": "SW",
++      "page": "生物演示.html",
++      "hash": "",
++      "compose": false,
++      "source": "slices/bio-plasmolysis.js",
++      "pages": [
++        "生物演示.html"
++      ],
++      "suite": "lab-slices"
++    },
++    {
++      "id": "slice-bio-plasmolysis-app",
++      "title": "切片应用·生物质壁分离",
++      "api": "BioPlasmolysisSlice",
++      "kind": "experiment",
++      "subject": "SW",
++      "page": "生物演示.html",
++      "hash": "",
++      "compose": false,
++      "source": "slices/bio-plasmolysis-app.js",
++      "pages": [
++        "生物演示.html"
++      ],
++      "suite": "lab-slices"
++    },
+     {
+       "id": "tools",
+       "title": "实验工具",
+diff --git a/scripts/check-lab-kernel.cjs b/scripts/check-lab-kernel.cjs
+new file mode 100644
+index 0000000..acd510d
+--- /dev/null
++++ b/scripts/check-lab-kernel.cjs
+@@ -0,0 +1,6 @@
++#!/usr/bin/env node
++/* check-lab-kernel.cjs — 契约套件入口：运行 zones/lab/lab-kernel/test-kernel.cjs 并透传退出码 */
++'use strict';
++const path = require('path'), { spawnSync } = require('child_process');
++const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'zones', 'lab', 'lab-kernel/test-kernel.cjs')], { stdio: 'inherit' });
++process.exit(r.status == null ? 1 : r.status);
+diff --git a/scripts/check-lab-ohm-law.cjs b/scripts/check-lab-ohm-law.cjs
+new file mode 100644
+index 0000000..bf50b7e
+--- /dev/null
++++ b/scripts/check-lab-ohm-law.cjs
+@@ -0,0 +1,6 @@
++#!/usr/bin/env node
++/* check-lab-ohm-law.cjs — 契约套件入口：运行 zones/lab/ohm-law/test-core.cjs 并透传退出码 */
++'use strict';
++const path = require('path'), { spawnSync } = require('child_process');
++const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'zones', 'lab', 'ohm-law/test-core.cjs')], { stdio: 'inherit' });
++process.exit(r.status == null ? 1 : r.status);
+diff --git a/scripts/check-lab-slices.cjs b/scripts/check-lab-slices.cjs
+new file mode 100644
+index 0000000..9d0ccdf
+--- /dev/null
++++ b/scripts/check-lab-slices.cjs
+@@ -0,0 +1,6 @@
++#!/usr/bin/env node
++/* check-lab-slices.cjs — 契约套件入口：运行 zones/lab/slices/test-slices.cjs 并透传退出码 */
++'use strict';
++const path = require('path'), { spawnSync } = require('child_process');
++const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'zones', 'lab', 'slices/test-slices.cjs')], { stdio: 'inherit' });
++process.exit(r.status == null ? 1 : r.status);

@@ -31,7 +31,7 @@
     html+=note('进入实验区前先穿实验服、戴护目镜与手套；离开前按医疗废物/普通垃圾桶分类脱下。','')+'</div>';
     return {html:html};
   }
-  function bChemMix(st){
+  function bChemMixCore(st){
     var mem=api.memory, mx=mem.mix||(mem.mix={a:'',b:'',result:null});
     var reagents=D.subjects.chem.reagents;
     var opts='<option value="">选择试剂</option>'+reagents.map(function(r){ return '<option value="'+r.id+'"'+(mx.a===r.id?' selected':'')+'>'+esc(r.name+' · '+r.formula+(r.conc?' '+r.conc:''))+'</option>'; }).join('');
@@ -58,6 +58,94 @@
       }
     }
     return {html:html,ch:function(el){ if(el.getAttribute('data-fp-ch')==='a') mx.a=el.value; else mx.b=el.value; }};
+  }
+  function eqState(){
+    var mem=api.memory, eq=mem.equip||(mem.equip={});
+    if(!eq.benchMode) eq.benchMode='mix';
+    if(!eq.hoodMode) eq.hoodMode='mix';
+    if(!eq.prepMode) eq.prepMode='slide';
+    if(!eq.electro) eq.electro={pair:'zn_cu',elec:'h2so4',ran:false};
+    if(!eq.plating) eq.plating={cathode:'iron',bath:'cuso4',on:false};
+    if(!eq.waterbath) eq.waterbath={temp:'37',ran:false};
+    if(!eq.ester) eq.ester={step:0,error:'',done:false};
+    if(!eq.pcr) eq.pcr={cycles:30,stage:0};
+    if(!eq.gel) eq.gel={loaded:false,on:false,ran:false,voltage:100,time:25};
+    return eq;
+  }
+  function eqRec(exp,sum){ return '<button type="button" class="fp-btn fp-primary" data-fp-act="record" data-exp="'+esc(exp)+'" data-sum="'+esc(sum)+'">记入记录本</button>'; }
+  function eqTabs(mode,tabs){ return '<div class="fp-sec"><div class="fp-row">'+tabs.map(function(t){ return '<button type="button" class="fp-chip'+(mode===t[0]?' on':'')+'" data-fp-act="'+t[2]+'" data-mode="'+t[0]+'">'+esc(t[1])+'</button>'; }).join('')+'</div></div>'; }
+  function eqBtns(act,opts,cur){ return '<div class="fp-row">'+opts.map(function(o){ return '<button type="button" class="fp-chip'+(String(cur)===String(o[0])?' on':'')+'" data-fp-act="'+act+'" data-v="'+esc(o[0])+'">'+esc(o[1])+'</button>'; }).join('')+'</div>'; }
+  function eqElectroResult(e){
+    if(e.pair==='cu_cu') return {ok:false,exp:'原电池 · Cu–Cu',txt:'电流计指针不偏转：两极材料相同，没有电势差，不能构成原电池。',sum:'Cu–Cu 电极组合，电流计不偏转，不能形成原电池。'};
+    if(e.elec==='ethanol') return {ok:false,exp:'原电池 · 乙醇',txt:'电流计指针不偏转：乙醇是非电解质，溶液不导电，不能形成闭合原电池回路。',sum:'乙醇为非电解质，电流计不偏转。'};
+    if(e.pair==='zn_cu'&&e.elec==='h2so4') return {ok:true,exp:'原电池 · Zn–Cu 稀硫酸',txt:'电流计指针偏转；Zn 片逐渐溶解，Cu 片表面产生气泡。Zn 为负极：Zn−2e⁻=Zn²⁺；Cu 为正极：2H⁺+2e⁻=H₂↑。',sum:'Zn–Cu 稀硫酸原电池：Zn 为负极，Cu 为正极，电流计偏转，Cu 片表面产生气泡。'};
+    if(e.pair==='zn_cu'&&e.elec==='cuso4') return {ok:true,exp:'原电池 · Zn–Cu 硫酸铜',txt:'电流计指针偏转；Zn 片逐渐溶解，Cu 片表面析出红色铜。Zn 为负极：Zn−2e⁻=Zn²⁺；Cu 为正极：Cu²⁺+2e⁻=Cu。',sum:'Zn–Cu 硫酸铜原电池：Zn 为负极，Cu 片表面析出红色铜，电流计偏转。'};
+    if(e.pair==='fe_cu'&&e.elec==='h2so4') return {ok:true,exp:'原电池 · Fe–Cu 稀硫酸',txt:'电流计指针偏转；Fe 片逐渐溶解，Cu 片表面产生气泡。Fe 为负极：Fe−2e⁻=Fe²⁺；Cu 为正极：2H⁺+2e⁻=H₂↑。',sum:'Fe–Cu 稀硫酸原电池：Fe 为负极，Cu 片表面产生气泡，电流计偏转。'};
+    return {ok:true,exp:'原电池 · Fe–Cu 硫酸铜',txt:'电流计指针偏转；Fe 片逐渐溶解，Cu 片表面析出红色铜。Fe 为负极：Fe−2e⁻=Fe²⁺；Cu 为正极：Cu²⁺+2e⁻=Cu。',sum:'Fe–Cu 硫酸铜原电池：Fe 为负极逐渐溶解，Cu 片表面析出红色铜。'};
+  }
+  function eqBenchElectro(st,eq){
+    var e=eq.electro;
+    var html='<div class="fp-sec">'+nextHint('选择电极组合与电解质溶液，用导线连接灵敏电流计，观察指针是否偏转及电极现象。')+'</div>';
+    html+='<div class="fp-sec"><p class="fp-lead">电极组合</p>'+eqBtns('eq-electro-pair',[['zn_cu','Zn–Cu'],['fe_cu','Fe–Cu'],['cu_cu','Cu–Cu']],e.pair)+'<p class="fp-lead">电解质溶液</p>'+eqBtns('eq-electro-elec',[['h2so4','稀硫酸'],['cuso4','CuSO₄溶液'],['ethanol','乙醇']],e.elec)+'<div class="fp-row"><button type="button" class="fp-btn fp-primary" data-fp-act="eq-electro-run">连接灵敏电流计</button></div>';
+    if(e.ran){ var r=eqElectroResult(e); html+='<div class="fp-sec">'+note('<b>'+(r.ok?'电流计指针偏转':'电流计指针不偏转')+'</b><p>'+esc(r.txt)+'</p>',r.ok?'ok':'warn')+'<div class="fp-row">'+eqRec(r.exp,r.sum)+'</div></div>'; }
+    html+='</div>';
+    return html;
+  }
+  function eqPlatingResult(p){
+    if(p.bath==='nacl') return {ok:false,exp:'电镀 · NaCl 溶液',txt:'NaCl 溶液中没有镀层金属 Cu²⁺，阴极不析出铜，无法完成镀铜；电镀液必须含镀层金属离子（如 CuSO₄ 溶液）。',sum:'用 NaCl 溶液作电镀液：无 Cu²⁺，不能镀铜。'};
+    if(p.cathode==='copper') return {ok:false,exp:'电镀 · 铜片镀铜',txt:'阴极也是铜片，表面析出铜但无明显变化；电镀时铁制镀件作阴极，镀层才有实际意义。',sum:'铜片作阴极：无可见镀层变化。'};
+    return {ok:true,exp:'电镀 · 铁钉镀铜',txt:'5–10 min 后，铁钉表面覆盖一层红色铜，铜阳极逐渐溶解；阴极 Cu²⁺+2e⁻=Cu，阳极 Cu−2e⁻=Cu²⁺，电镀液浓度基本不变。',sum:'2–3 V 直流电源，铜片接正极、铁钉接负极，CuSO₄ 电镀液：铁钉表面析出红色铜，铜阳极溶解。'};
+  }
+  function eqBenchPlating(st,eq){
+    var p=eq.plating;
+    var html='<div class="fp-sec">'+nextHint('电镀前先把铁制镀件打磨、NaOH 除油、稀盐酸除锈并洗净；铜片接电源正极，待镀件接负极，电镀液含镀层金属离子（如 CuSO₄）。')+'</div>';
+    html+='<div class="fp-sec"><p class="fp-lead">阴极待镀件</p>'+eqBtns('eq-plating-cathode',[['iron','铁钉'],['copper','铜片']],p.cathode)+'<p class="fp-lead">电镀液</p>'+eqBtns('eq-plating-bath',[['cuso4','CuSO₄溶液'],['nacl','NaCl 溶液']],p.bath)+'<div class="fp-row"><button type="button" class="fp-btn fp-primary" data-fp-act="eq-plating-toggle">'+(p.on?'断开 2–3 V 低压电源':'接通 2–3 V 低压电源')+'</button></div>';
+    if(p.on){ var r=eqPlatingResult(p); html+='<div class="fp-sec">'+note('<b>'+(r.ok?'电镀进行中 · 5–10 min':'未形成有效镀层')+'</b><p>'+esc(r.txt)+'</p>',r.ok?'ok':'warn')+'<div class="fp-row">'+eqRec(r.exp,r.sum)+'</div></div>'; }
+    html+='</div>';
+    return html;
+  }
+  function eqWaterResult(w){
+    if(w.temp==='37') return {ok:true,exp:'温度对唾液淀粉酶活性的影响 · 37 ℃',txt:'溶液遇碘不变蓝（或很浅）：淀粉在唾液淀粉酶作用下水解为麦芽糖；37 ℃ 接近唾液淀粉酶的最适温度，酶活性高。',sum:'37 ℃ 水浴 5 min 后加碘液：不变蓝，淀粉被唾液淀粉酶水解。'};
+    if(w.temp==='0') return {ok:false,exp:'温度对唾液淀粉酶活性的影响 · 0 ℃',txt:'溶液变蓝：0 ℃ 低温抑制唾液淀粉酶活性，淀粉几乎未分解。',sum:'0 ℃ 冰水浴后加碘液：变蓝，低温抑制酶活性。'};
+    return {ok:false,exp:'温度对唾液淀粉酶活性的影响 · '+w.temp+' ℃',txt:'溶液变蓝：'+w.temp+' ℃ 高温破坏酶的空间结构，唾液淀粉酶失活，淀粉未被分解。',sum:w.temp+' ℃ 水浴后加碘液：变蓝，高温使酶变性失活。'};
+  }
+  function eqBenchWater(st,eq){
+    var w=eq.waterbath;
+    var html='<div class="fp-sec">'+nextHint('探究温度对唾液淀粉酶活性的影响：取等量淀粉溶液与唾液淀粉酶液分别在设定温度水浴中保温 5 min，混合后继续保温，滴加碘液观察颜色。')+'</div>';
+    html+='<div class="fp-sec"><p class="fp-lead">恒温水浴温度</p>'+eqBtns('eq-water-temp',[['0','0 ℃ 冰水'],['37','37 ℃ 温水'],['60','60 ℃'],['80','80 ℃'],['100','100 ℃ 沸水']],w.temp)+'<div class="fp-row"><button type="button" class="fp-btn fp-primary" data-fp-act="eq-water-run">水浴保温 5 min 后滴加碘液</button></div>';
+    if(w.ran){ var r=eqWaterResult(w); html+='<div class="fp-sec">'+note('<b>碘液检测结果</b><p>'+esc(r.txt)+'</p>',r.ok?'ok':'warn')+'<div class="fp-row">'+eqRec(r.exp,r.sum)+'</div></div>'; }
+    html+='</div>';
+    return html;
+  }
+  function eqHoodEster(st,eq){
+    var es=eq.ester, order=['乙醇+碎瓷片','缓加浓硫酸并冷却','加乙酸','导管口置于 Na₂CO₃ 液面上方','加热反应'];
+    var show=['加乙酸','加热反应','乙醇+碎瓷片','导管口置于 Na₂CO₃ 液面上方','缓加浓硫酸并冷却'];
+    var hints=['先加入乙醇和碎瓷片（防暴沸）。','边振荡边缓慢加入浓硫酸，冷却后再进行下一步。','冷却后加入乙酸，混合均匀。','导管口应位于饱和 Na₂CO₃ 溶液液面上方，防止倒吸。','水浴/酒精灯加热，冷凝管回流，收集粗乙酸乙酯。'];
+    var html='<div class="fp-sec">'+nextHint('乙酸乙酯制备：乙醇 + 乙酸 在浓硫酸催化、加热下生成乙酸乙酯；注意加料顺序、防倒吸与饱和 Na₂CO₃ 接收。')+'</div>';
+    if(es.done){
+      html+='<div class="fp-sec">'+note('<b>制备完成 · 乙酸乙酯</b><p>饱和 Na₂CO₃ 溶液表面出现油状液体，可闻到果香味；乙酸乙酯难溶于水、密度比水小，在液面上层。饱和 Na₂CO₃ 中和乙酸、溶解乙醇并降低乙酸乙酯的溶解度。</p>','ok')+'<div class="fp-row"><button type="button" class="fp-btn" data-fp-act="eq-ester-reset">重新制备</button>'+eqRec('乙酸乙酯的制备','乙醇+碎瓷片，缓加浓硫酸并冷却后加乙酸，导管口置于饱和 Na₂CO₃ 液面上方加热；生成有果香味的油状乙酸乙酯。')+'</div></div>';
+    } else {
+      html+='<div class="fp-sec">'+nextHint('下一步：'+order[es.step]+'——'+hints[es.step])+'<div class="fp-steps">'+show.map(function(step){ var done=order.indexOf(step)<es.step; return '<button type="button" class="fp-step'+(done?' on':'')+'" data-fp-act="eq-ester-step" data-step="'+esc(step)+'">'+(done?'✓ ':'')+esc(step)+'</button>'; }).join('')+'</div>';
+      if(es.error) html+=note(esc(es.error),'bad');
+      html+='<div class="fp-progress-txt">已完成 '+es.step+' / 5 步</div></div>';
+    }
+    return html;
+  }
+  function bChemMix(st){
+    var eq=eqState();
+    if(st.kind==='hood'){
+      var hm=eq.hoodMode==='ester'?'ester':'mix';
+      var ht=eqTabs(hm,[['mix','试剂混合','eq-hood-tab'],['ester','乙酸乙酯制备','eq-hood-tab']]);
+      if(hm==='ester') return {html:ht+eqHoodEster(st,eq)};
+      var rc=bChemMixCore(st); rc.html=ht+rc.html; return rc;
+    }
+    var bm=eq.benchMode;
+    if(bm!=='electro'&&bm!=='plating'&&bm!=='waterbath') bm='mix';
+    var bt=eqTabs(bm,[['mix','试剂混合','eq-bench-tab'],['electro','原电池','eq-bench-tab'],['plating','电镀','eq-bench-tab'],['waterbath','恒温水浴','eq-bench-tab']]);
+    if(bm==='electro') return {html:bt+eqBenchElectro(st,eq)};
+    if(bm==='plating') return {html:bt+eqBenchPlating(st,eq)};
+    if(bm==='waterbath') return {html:bt+eqBenchWater(st,eq)};
+    var r=bChemMixCore(st); r.html=bt+r.html; return r;
   }
   function bInstrument(st){
     var mem=api.memory, ins=mem.instrument||(mem.instrument={mode:'ph',solution:'hcl',calibrated:false,rinsed:false,ph:null,weighSample:'nacl',leveled:false,tare:false,mass:null});
@@ -99,7 +187,7 @@
     html+='</div><div class="fp-sec">'+note('<b>应急设施位置</b><p>洗眼器与应急喷淋位于安全应急区；灭火器、急救箱与吸附材料在出口附近；紧急情况先保护人并立即报告。</p>','')+'</div>';
     return {html:html};
   }
-  function bPrep(st){
+  function bPrepCore(st){
     var mem=api.memory, sl=mem.slide||(mem.slide={sample:'onion',stain:'碘液',progress:0,error:'',done:false});
     var samples=Object.keys(FD.bioSamples).map(function(k){ return [k,FD.bioSamples[k].name]; });
     var stains=[['碘液','碘液'],['亚甲基蓝','亚甲基蓝'],['清水','清水']];
@@ -109,6 +197,37 @@
     else { var prepSteps=['在载玻片中央滴一滴清水或染液。','用镊子或牙签取少量材料放入液滴。','用解剖针轻轻展平材料，避免重叠。','用镊子夹住盖盖玻片一侧先接触液滴，再缓缓放下，避免气泡。']; html+='<div class="fp-sec">'+nextHint('下一步：'+order[sl.progress]+'——'+prepSteps[sl.progress])+'</div><div class="fp-steps">'+showOrder.map(function(step){ var done=order.indexOf(step)<sl.progress; return '<button type="button" class="fp-step'+(done?' on':'')+'" data-fp-act="slide-step" data-step="'+esc(step)+'">'+(done?'✓ ':'')+esc(step)+'</button>'; }).join('')+'</div>'; if(sl.error) html+=note(esc(sl.error),'bad'); html+='<div class="fp-progress-txt">已正确完成 '+sl.progress+' / 4 步</div>'; }
     html+='</div>';
     return {html:html,ch:function(el){ var k=el.getAttribute('data-fp-ch'); if(k==='sample'){ sl.sample=el.value; sl.stain=FD.bioSamples[sl.sample].stain; sl.progress=0; sl.done=false; sl.error=''; show(); } else if(k==='stain'){ sl.stain=el.value; } }};
+  }
+  function eqPcrResult(p){
+    var n=Math.pow(2,p.cycles), mult=n>=1e9?(n/1e9).toFixed(2)+'×10⁹':(n/1e6).toFixed(1)+'×10⁶';
+    return {exp:'DNA 片段的 PCR 扩增',sum:'PCR 循环程序：94 ℃ 变性 30 s、55 ℃ 退火 30 s、72 ℃ 延伸 1 min，共 '+p.cycles+' 个循环；目标片段约扩增 '+mult+' 倍。'};
+  }
+  function eqPrepPcr(st,eq){
+    var p=eq.pcr, stages=['待运行','94 ℃ 预变性 / 变性','55 ℃ 退火','72 ℃ 延伸','循环完成'];
+    var html='<div class="fp-sec">'+nextHint('PCR 仪程序通常为 94 ℃ 变性、55 ℃ 退火、72 ℃ 延伸，循环 30 次左右；先在反应管中加入模板 DNA、引物、耐高温 DNA 聚合酶、dNTP 与缓冲液。')+'</div>';
+    html+='<div class="fp-sec"><p class="fp-lead">循环数</p>'+eqBtns('eq-pcr-cycles',[[25,'25 次'],[30,'30 次'],[35,'35 次']],p.cycles)+'<div class="fp-meter"><span>PCR 程序状态</span><b id="fpPcrStage">'+esc(stages[p.stage])+'</b><i><em style="width:'+Math.round(p.stage/4*100)+'%"></em></i></div>';
+    if(p.stage===0) html+='<div class="fp-row"><button type="button" class="fp-btn fp-primary" data-fp-act="eq-pcr-start">运行 PCR 循环</button></div>';
+    if(p.stage===4){ var r=eqPcrResult(p), n=Math.pow(2,p.cycles), mult=n>=1e9?(n/1e9).toFixed(2)+'×10⁹':(n/1e6).toFixed(1)+'×10⁶'; html+='<div class="fp-sec">'+note('<b>扩增完成</b><p>'+p.cycles+' 个循环后，目标片段约扩增 '+mult+' 倍；取 5 μL 产物与载样缓冲液混合，准备琼脂糖凝胶电泳鉴定。</p>','ok')+'<div class="fp-row">'+eqRec(r.exp,r.sum)+'</div></div>'; }
+    html+='</div>';
+    return html;
+  }
+  function eqPrepGel(st,eq){
+    var g=eq.gel;
+    var html='<div class="fp-sec">'+nextHint('琼脂糖凝胶电泳：DNA 带负电，点样孔靠近负极（黑色端）向正极泳动；电压按极间距 1–5 V/cm 设定，待指示剂前沿接近凝胶边缘停止。')+'</div>';
+    html+='<div class="fp-sec"><p class="fp-lead">电泳电压</p>'+eqBtns('eq-gel-voltage',[[80,'80 V'],[100,'100 V'],[120,'120 V']],g.voltage)+'<p class="fp-lead">电泳时间</p>'+eqBtns('eq-gel-time',[[20,'20 min'],[25,'25 min'],[30,'30 min']],g.time);
+    html+='<div class="fp-row"><button type="button" class="fp-btn'+(g.loaded?' fp-on':'')+'" data-fp-act="eq-gel-load">'+(g.loaded?'已加样（Marker + PCR 产物）':'加样（点入加样孔）')+'</button><button type="button" class="fp-btn fp-primary" data-fp-act="eq-gel-run">接通电源并电泳</button></div>';
+    if(g.ran){ html+='<div class="fp-sec">'+note('<b>电泳完成 · 紫外灯下观察</b><p>Marker 泳道：100、250、500、1000 bp 条带清晰；样品泳道：约 500 bp 处出现单一条带，与 Marker 500 bp 对齐，说明 PCR 扩增产物大小约 500 bp。</p>','ok')+'<div class="fp-row">'+eqRec('琼脂糖凝胶电泳鉴定','PCR 产物经 '+g.voltage+' V、'+g.time+' min 琼脂糖凝胶电泳；Marker 100/250/500/1000 bp，样品在约 500 bp 处呈单一条带。')+'</div></div>'; }
+    html+='</div>';
+    return html;
+  }
+  function bPrep(st){
+    var eq=eqState();
+    var pm=eq.prepMode;
+    if(pm!=='pcr'&&pm!=='gel') pm='slide';
+    var tabs=eqTabs(pm,[['slide','临时装片','eq-prep-tab'],['pcr','PCR 扩增','eq-prep-tab'],['gel','琼脂糖电泳','eq-prep-tab']]);
+    if(pm==='pcr') return {html:tabs+eqPrepPcr(st,eq)};
+    if(pm==='gel') return {html:tabs+eqPrepGel(st,eq)};
+    var r=bPrepCore(st); r.html=tabs+r.html; return r;
   }
   function bMicro(st){
     var mem=api.memory, sl=mem.slide, mi=mem.micro||(mem.micro={sample:(sl&&sl.done?sl.sample:'onion'),objective:10,focus:28,light:70,lowFound:false});
@@ -376,6 +495,43 @@
     if(act==='modern-save'){
       var mo=mem.modern; if(!mo.on) return; var E=hcNow()/mo.lambda, Uc=Math.max(0,E-mo.w);
       api.record(cur,'光电效应',Uc>0?('λ='+mo.lambda+' nm，W='+mo.w.toFixed(2)+' eV；Uc='+Uc.toFixed(2)+' V。'):('λ='+mo.lambda+' nm，W='+mo.w.toFixed(2)+' eV；光子能量低于逸出功，未发生光电效应。')); b.disabled=true; b.textContent='已记入记录本'; return;
+    }
+    var eq=eqState();
+    if(act==='eq-bench-tab'){ clearTimers(); eq.benchMode=b.getAttribute('data-mode'); show(); return; }
+    if(act==='eq-hood-tab'){ clearTimers(); eq.hoodMode=b.getAttribute('data-mode'); show(); return; }
+    if(act==='eq-prep-tab'){ if(eq.prepMode==='pcr'&&eq.pcr.stage>0&&eq.pcr.stage<4) eq.pcr.stage=0; clearTimers(); eq.prepMode=b.getAttribute('data-mode'); show(); return; }
+    if(act==='eq-electro-pair'){ eq.electro.pair=b.getAttribute('data-v'); eq.electro.ran=false; show(); return; }
+    if(act==='eq-electro-elec'){ eq.electro.elec=b.getAttribute('data-v'); eq.electro.ran=false; show(); return; }
+    if(act==='eq-electro-run'){ eq.electro.ran=true; show(); return; }
+    if(act==='eq-plating-cathode'){ eq.plating.cathode=b.getAttribute('data-v'); eq.plating.on=false; show(); return; }
+    if(act==='eq-plating-bath'){ eq.plating.bath=b.getAttribute('data-v'); eq.plating.on=false; show(); return; }
+    if(act==='eq-plating-toggle'){ eq.plating.on=!eq.plating.on; show(); return; }
+    if(act==='eq-water-temp'){ eq.waterbath.temp=b.getAttribute('data-v'); eq.waterbath.ran=false; show(); return; }
+    if(act==='eq-water-run'){ eq.waterbath.ran=true; show(); return; }
+    if(act==='eq-ester-step'){
+      var es=eq.ester, estep=b.getAttribute('data-step'), eorder=['乙醇+碎瓷片','缓加浓硫酸并冷却','加乙酸','导管口置于 Na₂CO₃ 液面上方','加热反应'];
+      if(es.done) return;
+      if(estep===eorder[es.step]){ es.step++; es.error=''; if(es.step===5) es.done=true; }
+      else { es.error='操作顺序不对：当前应先完成「'+eorder[es.step]+'」。'+(eorder[es.step]==='乙醇+碎瓷片'?'先加乙醇和碎瓷片防暴沸。':(eorder[es.step]==='缓加浓硫酸并冷却'?'边振荡边缓慢加入浓硫酸，冷却后再加乙酸。':(eorder[es.step]==='加乙酸'?'冷却后加入乙酸。':(eorder[es.step]==='导管口置于 Na₂CO₃ 液面上方'?'导管口不能插入液面下，防止倒吸。':'连接冷凝管后加热反应。')))); }
+      show(); return;
+    }
+    if(act==='eq-ester-reset'){ eq.ester.step=0; eq.ester.error=''; eq.ester.done=false; show(); return; }
+    if(act==='eq-pcr-cycles'){
+      if(eq.pcr.stage>0&&eq.pcr.stage<4){ api.toast('PCR 循环运行中，待完成后再改循环数','warn'); return; }
+      eq.pcr.cycles=Number(b.getAttribute('data-v')); eq.pcr.stage=0; show(); return;
+    }
+    if(act==='eq-pcr-start'){
+      if(eq.pcr.stage>0&&eq.pcr.stage<4) return;
+      eq.pcr.stage=1; show();
+      [420,840,1260].forEach(function(ms,i){ timers.push(setTimeout(function(){ if(!cur||cur.kind!=='prep') return; var e2=api.memory.equip; if(!e2||e2.prepMode!=='pcr') return; e2.pcr.stage=i+2; show(); },ms)); });
+      return;
+    }
+    if(act==='eq-gel-voltage'){ eq.gel.voltage=Number(b.getAttribute('data-v')); eq.gel.ran=false; eq.gel.on=false; show(); return; }
+    if(act==='eq-gel-time'){ eq.gel.time=Number(b.getAttribute('data-v')); eq.gel.ran=false; eq.gel.on=false; show(); return; }
+    if(act==='eq-gel-load'){ eq.gel.loaded=true; eq.gel.ran=false; eq.gel.on=false; show(); return; }
+    if(act==='eq-gel-run'){
+      if(!eq.gel.loaded){ api.toast('先加样：把 PCR 产物与载样缓冲液点入加样孔','warn'); return; }
+      eq.gel.on=true; eq.gel.ran=true; show(); return;
     }
   }
   function show(){

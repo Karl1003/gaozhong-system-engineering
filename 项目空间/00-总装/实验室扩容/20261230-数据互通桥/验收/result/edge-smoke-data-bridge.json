@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "phyBridgeLoaded": true,
+    "phyBarText": "数据互通：切片已做 2/25（闭环通过 2）· 累计观测 4 · 全真 3D 实验记录 0 条 · 最近切片：SW 植物细胞质壁分离（plasmolysis-ok）",
+    "phyBarStats": {
+      "total": 25,
+      "done": 2,
+      "passed": 2,
+      "obs": 4,
+      "recs": 0
+    },
+    "fulllabBridgeLoaded": true,
+    "fulllabStations": {
+      "mech": "力学台（3D 工位 mech）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 0 条",
+      "elec": "电学台（3D 工位 elec）：对应切片已做 0/7（通过 0） · 未做 · 3D 实验记录 0 条",
+      "optics": "光学台（3D 工位 optics）：对应切片已做 0/2（通过 0） · 未做 · 3D 实验记录 0 条",
+      "thermal": "热学台（3D 工位 thermal）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条",
+      "bench": "化学台（3D 工位 bench）：对应切片已做 1/1（通过 1） · 最近 HX titration-ok ✅ · 3D 实验记录 0 条",
+      "micro": "生物台（3D 工位 micro）：对应切片已做 1/1（通过 1） · 最近 SW plasmolysis-ok ✅ · 3D 实验记录 0 条"
+    },
+    "recordVia3dCore": {
+      "count": 1,
+      "station": "mech",
+      "exp": "3D 力学台 · 斜面小车实验"
+    },
+    "fulllabBarAfterRecord": "数据互通：切片已做 2/25（闭环通过 2）· 累计观测 4 · 全真 3D 实验记录 1 条 · 最近全真记录：3D 力学台 · 斜面小车实验",
+    "fulllabStationsAfterRecord": {
+      "mech": "力学台（3D 工位 mech）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 1 条",
+      "elec": "电学台（3D 工位 elec）：对应切片已做 0/7（通过 0） · 未做 · 3D 实验记录 0 条",
+      "optics": "光学台（3D 工位 optics）：对应切片已做 0/2（通过 0） · 未做 · 3D 实验记录 0 条",
+      "thermal": "热学台（3D 工位 thermal）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条",
+      "bench": "化学台（3D 工位 bench）：对应切片已做 1/1（通过 1） · 最近 HX titration-ok ✅ · 3D 实验记录 0 条",
+      "micro": "生物台（3D 工位 micro）：对应切片已做 1/1（通过 1） · 最近 SW plasmolysis-ok ✅ · 3D 实验记录 0 条"
+    },
+    "phyBarAfter3d": "数据互通：切片已做 2/25（闭环通过 2）· 累计观测 4 · 全真 3D 实验记录 1 条 · 最近全真记录：3D 力学台 · 斜面小车实验",
+    "crossSnapshot": {
+      "done": 2,
+      "passed": 2,
+      "obs": 4,
+      "recs": 1,
+      "latest": "3D 力学台 · 斜面小车实验",
+      "benchDone": 1,
+      "microDone": 1
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

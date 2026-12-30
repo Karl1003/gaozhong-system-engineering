@@ -1,0 +1,55 @@
+{
+  "page": "物理演示.html",
+  "checks": {
+    "kernelLoaded": true,
+    "tabExists": true,
+    "panelsMountedBeforeClick": 2,
+    "tabActive": true,
+    "panelVisible": true,
+    "otherPanelsHidden": true,
+    "panelsMounted": 2,
+    "savedKeys": [
+      "wb-lab-slice-wl-gas-law-v1",
+      "wb-lab-slice-wl-sensor-control-v1"
+    ]
+  },
+  "steps": {
+    "sensor": {
+      "verdict": "threshold-crossing-ok",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "gas": {
+      "verdict": "isotherm-verified",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    }
+  },
+  "afterReload": {
+    "sensorObs": 2,
+    "sensorClosure": "threshold-crossing-ok",
+    "sensorLevel": 50,
+    "sensorRp": 5000,
+    "sensorRelay": [
+      0,
+      1
+    ],
+    "gasObs": 2,
+    "gasClosure": "isotherm-verified",
+    "gasV": 3,
+    "gasT": 20,
+    "gasP": [
+      100,
+      200
+    ],
+    "sensorRows": 2,
+    "gasRows": 2
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

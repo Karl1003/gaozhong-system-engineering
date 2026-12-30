@@ -63,7 +63,9 @@ for (const name of PAGES) {
           const msg = String(e).split('\n')[0].slice(0, 120);
           const kind = /Timeout/i.test(msg) ? 'timeout' : /detached|not attached|gone/i.test(msg) ? 'detached' : /not visible|outside of the viewport/i.test(msg) ? 'hidden' : 'other';
           rec.errKinds[kind] = (rec.errKinds[kind] || 0) + 1;
-          rec.clickErrors.push(kind + ' | ' + label + ' :: ' + msg);
+          let tp = 'err';
+          try { tp = await b.evaluate((el) => { const r = el.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t ? t.tagName + '.' + String(t.className).slice(0, 36) : 'none'; }); } catch (e) {}
+          rec.clickErrors.push(kind + ' | ' + label + ' :: ' + msg + ' | topmost=' + tp);
         }
       }
       await page.keyboard.press('Escape').catch(() => {});

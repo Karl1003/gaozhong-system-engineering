@@ -45,6 +45,8 @@ for (const name of PAGES) {
     const LABEL = "(b) => ((b.getAttribute('aria-label') || b.innerText || b.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24))";
     const all = await page.evaluate((LABEL) => { const f = eval(LABEL); return Array.from(document.querySelectorAll('button')).filter((b) => b.getClientRects().length > 0).map(f); }, LABEL);
     for (const label of all.slice(0, max)) {
+      // 先关掉记录本/抽屉，避免遮挡后续按钮
+      await page.evaluate(() => { document.querySelectorAll('aside.open,[class*="drawer"].open,[class*="drawer"].is-open').forEach((d) => { const c = [...d.querySelectorAll('button')].find((b) => /关闭|close|×|✕/i.test((b.getAttribute('aria-label') || b.textContent || ''))); if (c) c.click(); else d.classList.remove('open', 'is-open'); }); }).catch(() => {});
       const find = () => page.evaluateHandle(([LB, lb]) => { const f = eval(LB); return Array.from(document.querySelectorAll('button')).find((x) => x.getClientRects().length > 0 && f(x) === lb); }, [LABEL, label]).then((h) => h.asElement());
       let b = await find();
       if (!b) continue;

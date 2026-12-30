@@ -1,19 +1,15 @@
 {
- "when": "2026-12-30T04:27:44.842Z",
+ "when": "2026-12-30T04:33:13.207Z",
  "pages": [
   {
    "page": "物理演示.html",
    "buttons": 33,
-   "clicked": 21,
+   "clicked": 24,
    "clickErrors": [
-    "timeout | 题图转模拟 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=B.",
-    "timeout | 教材核心实验台 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-title",
-    "timeout | 运动与电磁图像 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-title",
-    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=BUTTON.btn small",
     "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=none"
    ],
    "errKinds": {
-    "timeout": 5
+    "timeout": 1
    },
    "pageErrors": [],
    "consoleErrors": [],
@@ -42,7 +38,6 @@
     "科学依据",
     "标准流程",
     "收起",
-    "保存到记录本",
     "⋯ 工具",
     "关闭 E c"
    ]
@@ -50,14 +45,12 @@
   {
    "page": "化学演示.html",
    "buttons": 34,
-   "clicked": 20,
+   "clicked": 22,
    "clickErrors": [
-    "timeout | 教材核心实验台 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=B.",
-    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=BUTTON.btn small",
     "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=none"
    ],
    "errKinds": {
-    "timeout": 3
+    "timeout": 1
    },
    "pageErrors": [],
    "consoleErrors": [],
@@ -91,18 +84,12 @@
   {
    "page": "生物演示.html",
    "buttons": 43,
-   "clicked": 20,
+   "clicked": 23,
    "clickErrors": [
-    "timeout | 酶活性曲线 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=B.",
-    "timeout | 教材核心实验台 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-title",
-    "timeout | 标准流程 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=ASIDE.nb-drawer open",
-    "timeout | 保存到记录本 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=BUTTON.btn small",
-    "timeout | 导出操作 CSV :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=BUTTON.btn small",
-    "timeout | 重置实验 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.coach-dock",
     "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=none"
    ],
    "errKinds": {
-    "timeout": 7
+    "timeout": 1
    },
    "pageErrors": [],
    "consoleErrors": [],
@@ -130,9 +117,6 @@
     "科学依据",
     "标准流程",
     "收起",
-    "保存到记录本",
-    "导出操作 CSV",
-    "重置实验",
     "⋯ 工具",
     "关闭 E c"
    ]
@@ -140,26 +124,15 @@
   {
    "page": "数学演示.html",
    "buttons": 42,
-   "clicked": 29,
-   "clickErrors": [
-    "timeout | 导数与单调性 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=ASIDE.nb-drawer open",
-    "timeout | 二项分布与概率 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=ASIDE.nb-drawer open",
-    "timeout | 立体几何与 2.5D 投影 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=ASIDE.nb-drawer open",
-    "timeout | 独立性检验与列联表 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-title",
-    "timeout | 解三角形与正余弦定理 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-title",
-    "timeout | 全概率公式与贝叶斯公式 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-tools",
-    "timeout | 指数函数与对数函数 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-tools",
-    "timeout | 复数与复平面 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-tools"
-   ],
-   "errKinds": {
-    "timeout": 8
-   },
+   "clicked": 37,
+   "clickErrors": [],
+   "errKinds": {},
    "pageErrors": [],
    "consoleErrors": [
     "Failed to load resource: the server responded with a status of 404 (Not Found)"
    ],
    "httpErrors": [
-    "404 http://127.0.0.1:50938/%E5%BA%94%E7%94%A8/zones/toolbox/index.html?embed=1"
+    "404 http://127.0.0.1:61580/%E5%BA%94%E7%94%A8/zones/toolbox/index.html?embed=1"
    ],
    "labels": [
     "切换设计基底，当前：轨道控制",
@@ -204,14 +177,9 @@
   {
    "page": "模型演示.html",
    "buttons": 57,
-   "clicked": 8,
-   "clickErrors": [
-    "timeout | 保存到记录本 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=ASIDE.nb-drawer open",
-    "timeout | 复位视角 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=ASIDE.nb-drawer open"
-   ],
-   "errKinds": {
-    "timeout": 2
-   },
+   "clicked": 10,
+   "clickErrors": [],
+   "errKinds": {},
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
@@ -231,15 +199,9 @@
   {
    "page": "全真实验室.html",
    "buttons": 84,
-   "clicked": 19,
-   "clickErrors": [
-    "timeout | 第一人称漫游 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=ASIDE.nb-drawer open",
-    "timeout | 保存到记录本 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=ASIDE.nb-drawer open",
-    "timeout | 物理\n物理实验区 · 36 器材 · 5 分区 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=DIV.v2-drawer-tools"
-   ],
-   "errKinds": {
-    "timeout": 3
-   },
+   "clicked": 14,
+   "clickErrors": [],
+   "errKinds": {},
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
@@ -252,16 +214,8 @@
     "化学\n化学实验区 · 24 器材 · 29 项试",
     "生物\n生物实验区 · 24 器材 · 18 项试",
     "物理\n物理实验区 · 36 器材 · 5 分区",
-    "安全应急区\n应急站",
     "护目镜 · 未穿戴",
     "实验服 · 未穿戴",
-    "手套 · 未穿戴",
-    "试管\n18×150 mm",
-    "量筒\n100 mL",
-    "酒精灯\n150 mL",
-    "电子天平\n0.01 g",
-    "温度计\n0–100 ℃",
-    "玻璃棒\nφ6×200 mm",
     "移出选中",
     "清空台面",
     "清洗 / 复位",
@@ -271,7 +225,7 @@
   {
    "page": "实验目录.html",
    "buttons": 33,
-   "clicked": 13,
+   "clicked": 12,
    "clickErrors": [],
    "errKinds": {},
    "pageErrors": [],
@@ -289,20 +243,15 @@
     "只看缺口（暂无交互/模型）",
     "打开我的实验组合，当前 0 个实验",
     "实验卡",
-    "器材·药品库",
-    "关闭"
+    "器材·药品库"
    ]
   },
   {
    "page": "分步演示.html",
    "buttons": 128,
-   "clicked": 15,
-   "clickErrors": [
-    "timeout | 随机一个 :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=P.note"
-   ],
-   "errKinds": {
-    "timeout": 1
-   },
+   "clicked": 16,
+   "clickErrors": [],
+   "errKinds": {},
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
@@ -329,8 +278,8 @@
  "totals": {
   "pages": 8,
   "buttons": 454,
-  "clicked": 145,
-  "clickErrors": 29,
+  "clicked": 158,
+  "clickErrors": 3,
   "pageErrors": 0,
   "consoleErrors": 1
  }

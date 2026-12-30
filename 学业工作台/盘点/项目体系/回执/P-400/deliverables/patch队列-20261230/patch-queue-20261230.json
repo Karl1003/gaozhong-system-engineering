@@ -109,7 +109,8 @@
         {
           "op": "copy",
           "file": "学业工作台/应用/人的系统.html",
-          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-v0.2/人的系统录入器-v0.2.html"
+          "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-v0.3/人的系统录入器-v0.3.html",
+          "note": "v0.3（含「迷茫自查」tab）；v0.2 保留为上一版"
         },
         {
           "op": "append-css",
@@ -119,7 +120,7 @@
       ],
       "sources": [
         "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-落位与接入-20261229/candidate-patch-human-entry.json",
-        "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-v0.2/人的系统录入器-v0.2.html"
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/人的系统-v0.3/人的系统录入器-v0.3.html"
       ],
       "acceptance": [
         {

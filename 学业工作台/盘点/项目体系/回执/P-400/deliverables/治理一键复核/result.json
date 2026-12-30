@@ -95,18 +95,18 @@
     },
     {
       "key": "SE-GATE",
-      "ok": false,
-      "exit": 1,
-      "items": 58,
+      "ok": true,
+      "exit": 0,
+      "items": 59,
       "summary": {
-        "total": 58,
-        "newCards": 14,
-        "fail": 1,
+        "total": 59,
+        "newCards": 15,
+        "fail": 0,
         "legacy": 44,
         "legacyMissing": 33
       },
       "verdicts": [
-        "提案\\P-100-写窗冲突.md:new/missing",
+        "提案\\P-100-写窗冲突.md:new/ok",
         "提案\\P-100.md:legacy/missing",
         "提案\\P-200-20261229-P206迁移落点与P209接单.md:legacy/missing",
         "提案\\P-200-20261229.md:legacy/missing",
@@ -158,6 +158,7 @@
         "回执\\P-400\\20261230-第四十一次接力-P406方法卡v0.2与信号函数.md:new/ok",
         "回执\\P-400\\20261230-第四十七次接力-Skill草案自验.md:new/ok",
         "回执\\P-400\\20261230-第四十三次接力-迷茫入口原型与浏览器实测.md:new/ok",
+        "回执\\P-400\\20261230-第四十九次接力-多设备合并human-merge.md:new/ok",
         "回执\\P-400\\20261230-第四十二次接力-信号周报联调与两用户隔离.md:new/ok",
         "回执\\P-400\\20261230-第四十五次接力-使用说明与样例周报.md:new/ok",
         "回执\\P-400\\20261230-第四十八次接力-案例收集模板与缺口.md:new/ok",

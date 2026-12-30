@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第四十九次接力",
-  "nextAction": "第四十九次接力完成：human-merge.mjs 多设备合并（同 userId、按 id 去重、冲突保留 ts 较晚并列差异字段、跨 userId 拒绝、--strict）+ selftest 12/12；使用说明 §4.5；check-human 9/9 并入一键复核（HUMAN-VALIDATORS 9）。下一棒：录入器 v0.3 集成迷茫自查入口；收口复核；C-02/C-03 待用户真实记录；等总装受理提案 5。",
+  "updatedBy": "法依程式-大项目 第五十次接力",
+  "nextAction": "第五十次接力完成：人的系统录入器 v0.3（生成器 build-entry-v0.3.mjs + 第 5 个 tab「迷茫自查」18 问→建议卡→一键记 1 条 method；浏览器 12 用例全过；修复选框宽度）；patch 队列 Q3 复制源改 v0.3。下一棒：收口复核（全链跑一遍 + 入口/状态刷新）；C-02/C-03 待用户真实记录；等总装合入工单。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第四十九次接力-多设备合并human-merge.md",
+  "lastReceipt": "回执/P-400/20261230-第五十次接力-录入器v0.3集成迷茫自查.md",
   "workItems": [
     {
       "id": "P-400-E01",

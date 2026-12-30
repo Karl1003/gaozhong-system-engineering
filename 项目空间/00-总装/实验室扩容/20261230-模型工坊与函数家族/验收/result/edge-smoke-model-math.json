@@ -1,0 +1,111 @@
+{
+  "checks": {
+    "modelKitLoaded": true,
+    "kitOpen": {
+      "tabOn": true,
+      "panelShown": true,
+      "viewHidden": true,
+      "paletteCount": 17,
+      "particleCount": 3,
+      "templateCount": 13,
+      "atoms": 3,
+      "bonds": 2,
+      "formula": "H₂O",
+      "valence": "✓ 价键自检通过：3 个模块、2 条连接，所有原子的成键数都在常见价键数内。 O 与 2 个 H 形成 V 形，键角约 104.5°，O 上 2 对孤对电子。"
+    },
+    "kitBenzene": {
+      "atoms": 12,
+      "bonds": 12,
+      "formula": "C₆H₆",
+      "ok": true
+    },
+    "kitHydrogenAtom": {
+      "atoms": [
+        "proton",
+        "electron"
+      ],
+      "guides": 1,
+      "ok": true
+    },
+    "kitElectronOnly": {
+      "atoms": 1,
+      "el": "electron",
+      "radius": 0.18
+    },
+    "kitReplaceElement": {
+      "beforeEl": "O",
+      "afterEl": "N",
+      "beforeColor": "#ef5350",
+      "afterColor": "#4f7fe8",
+      "changed": true,
+      "formula": "NH₂",
+      "paletteCount": 17
+    },
+    "kitBondControls": {
+      "bondMode": true,
+      "order": 2,
+      "btnOn": "true",
+      "orderBtn": "true"
+    },
+    "kitSave": "已保存到记录本",
+    "mathFamilyLoaded": true,
+    "mathFamilyOpen": {
+      "tabOn": true,
+      "sectionOn": true,
+      "otherVisible": 0,
+      "railNodes": 7,
+      "tableRows": 7,
+      "relationCards": 4,
+      "name": "一次函数",
+      "legend": 3,
+      "canvasW": 766,
+      "canvasH": 479,
+      "hash": "#family",
+      "pos": "函数家族 · 初高中层级"
+    },
+    "mathQuadratic": {
+      "name": "二次函数",
+      "legend": 3,
+      "pairShown": false,
+      "props": 9
+    },
+    "mathExponentialBeforePair": {
+      "name": "指数函数",
+      "pairShown": true,
+      "legend": 2
+    },
+    "mathExponentialPair": {
+      "legend": [
+        "y = 2ˣ（a>1，增）",
+        "y = log₂x（a>1，增）",
+        "y = x（对称轴）"
+      ],
+      "note": "已叠加 对数函数（主曲线）与 y = x 对称轴",
+      "caption": "图 · 指数函数族：a>1 与 0<a<1 的两种典型 exponential 曲线，均过 (0,1"
+    },
+    "mathRelationJump": "对数函数",
+    "mathSaveMsg": "已保存到记录本：对数函数",
+    "mathSwitchAway": {
+      "familyOn": false,
+      "familyTabOn": false,
+      "trigOn": true,
+      "hash": "#trig"
+    },
+    "mathBack": {
+      "familyOn": true,
+      "trigOn": false,
+      "hash": "#family"
+    },
+    "mathHashDirect": {
+      "familyOn": true,
+      "tabOn": true,
+      "name": "对数函数"
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

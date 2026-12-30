@@ -203,7 +203,7 @@ await closeup('bio', 'prep', 0.47, 0.06, 1.06, 0.35, -0.05, 'device-bio-prep-pcr
 await closeup('bio', 'prep', -0.68, 0.2, 1.02, 0.52, 0.14, 'device-bio-prep-electro');
 
 /* ---------- 3. E01 19 站可达与面板可操作巡检（含新增器材站点截图） ---------- */
-const sweep = { opened: [], missing: [], ppeGates: [], shots: [] };
+const sweep = { opened: [], missing: [], noControls: [], ppeGates: [], shots: [] };
 for (const sub of ['chem', 'bio', 'phy']) {
   await evaluate(`(function(){ if (FullLabFP3D.state().subject !== '${sub}') FullLabFP3D.switch('${sub}'); return FullLabFP3D.state().open; })()`);
   await sleep(550);
@@ -213,9 +213,10 @@ for (const sub of ['chem', 'bio', 'phy']) {
     const wantShot = (sub === 'chem' && (st.kind === 'bench' || st.kind === 'hood')) || (sub === 'bio' && st.kind === 'prep');
     await evaluate(`(function(){ FullLabFP3D.teleport(${st.x}, Math.min(10.05, ${st.z} + ${st.hy} + 1.35), -Math.PI/2, 0); FullLabFP3D.lookAt(${JSON.stringify(st.id)}); FullLabFP3D.openStation(${JSON.stringify(st.id)}); return true; })()`);
     await sleep(wantShot ? 800 : 220);
-    const info = await evaluate(`(function(){ var s=FullLabFP3D.state(), p=document.getElementById('fpPanel'), t=document.getElementById('fpPanelTitle'), b=document.getElementById('fpPanelBody'); var body=b?b.innerText.replace(/\\s+/g,' ').trim():''; return { stationOpen:s.stationOpen, panelOpen:!!(p&&p.classList.contains('open')), title:t?t.textContent:'', bodyLen:body.length, bodyStart:body.slice(0,80), overlap:document.documentElement.scrollWidth>document.documentElement.clientWidth+1 }; })()`);
-    sweep.opened.push({ subject: sub, id: st.id, kind: st.kind, name: st.name, title: info.title, bodyLen: info.bodyLen, panelOpen: info.panelOpen });
+    const info = await evaluate(`(function(){ var s=FullLabFP3D.state(), p=document.getElementById('fpPanel'), t=document.getElementById('fpPanelTitle'), b=document.getElementById('fpPanelBody'); var body=b?b.innerText.replace(/\\s+/g,' ').trim():''; var q=function(sel){ return b?b.querySelectorAll(sel).length:0; }; return { stationOpen:s.stationOpen, panelOpen:!!(p&&p.classList.contains('open')), title:t?t.textContent:'', bodyLen:body.length, bodyStart:body.slice(0,80), controls:q('button,select,input,canvas'), liveControls:q('button:not([disabled]),select:not([disabled]),input:not([disabled]),canvas'), hasCanvas:q('canvas')>0, overlap:document.documentElement.scrollWidth>document.documentElement.clientWidth+1 }; })()`);
+    sweep.opened.push({ subject: sub, id: st.id, kind: st.kind, name: st.name, title: info.title, bodyLen: info.bodyLen, panelOpen: info.panelOpen, controls: info.controls, liveControls: info.liveControls });
     if (info.stationOpen !== st.id || !info.panelOpen || !info.title || info.bodyLen < 30) sweep.missing.push({ subject: sub, id: st.id, info });
+    if (info.liveControls < 1) sweep.noControls.push({ subject: sub, id: st.id, kind: st.kind, title: info.title, controls: info.controls, liveControls: info.liveControls });
     if (wantShot) {
       const name = st.kind === 'bench' ? 'equip-chem-bench' : st.kind === 'hood' ? 'equip-chem-hood' : 'equip-bio-prep';
       await shot(name); sweep.shots.push(name);
@@ -227,6 +228,9 @@ report.stationSweep = sweep;
 check('E01 三科 19 站逐站进入：全部门板可打开、标题与正文非空、0 失配',
   sweep.opened.length === 19 && sweep.missing.length === 0,
   JSON.stringify({ count: sweep.opened.length, missing: sweep.missing, titles: sweep.opened.map((x) => x.subject + '.' + x.id + '=' + x.title) }));
+check('E01 19 站器材可操作：每站面板至少 1 个可交互控件（按钮/下拉/滑杆/画布），0 站空壳',
+  sweep.opened.length === 19 && sweep.noControls.length === 0,
+  JSON.stringify({ count: sweep.opened.length, noControls: sweep.noControls, byStation: sweep.opened.map((x) => x.subject + '.' + x.kind + ':' + x.liveControls) }));
 check('新增器材站点实拍：化学中央实验台 / 通风柜 / 生物准备室 3 张',
   sweep.shots.length === 3 && fs.existsSync(path.join(OUT, 'equip-chem-bench.png')) && fs.existsSync(path.join(OUT, 'equip-chem-hood.png')) && fs.existsSync(path.join(OUT, 'equip-bio-prep.png')),
   JSON.stringify(sweep.shots));

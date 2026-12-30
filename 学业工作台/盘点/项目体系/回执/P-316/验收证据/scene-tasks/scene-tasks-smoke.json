@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-30T14:51:23.766Z",
-  "page": "http://127.0.0.1:60810/学业工作台/应用/zones/lab/全真实验室.html",
+  "time": "2026-12-30T14:56:34.842Z",
+  "page": "http://127.0.0.1:61272/学业工作台/应用/zones/lab/全真实验室.html",
   "checks": {
     "全真 3D 漫游打开（化学）· 安全引导入口在场": {
       "pass": true,
@@ -69,6 +69,10 @@
     "E01 三科 19 站逐站进入：全部门板可打开、标题与正文非空、0 失配": {
       "pass": true,
       "detail": "{\"count\":19,\"missing\":[],\"titles\":[\"chem.ppe=入口缓冲区\",\"chem.bench=岛式中央实验台\",\"chem.hood=通风柜\",\"chem.instrument=定量分析室\",\"chem.store=试剂库\",\"chem.safety=应急冲淋站\",\"bio.ppe=入口缓冲区\",\"bio.prep=生物准备室\",\"bio.micro=显微镜室\",\"bio.culture=无菌操作区\",\"bio.wash=洗消间\",\"bio.safety=应急冲淋站\",\"phy.ppe=入口缓冲区\",\"phy.mech=力学实验区\",\"phy.elec=电磁学实验区\",\"phy.optics=光学平台\",\"phy.thermal=热学实验区\",\"phy.modern=近代物理实验区\",\"phy.safety=用电应急站\"]}"
+    },
+    "E01 19 站器材可操作：每站面板至少 1 个可交互控件（按钮/下拉/滑杆/画布），0 站空壳": {
+      "pass": true,
+      "detail": "{\"count\":19,\"noControls\":[],\"byStation\":[\"chem.ppe:3\",\"chem.bench:4\",\"chem.hood:4\",\"chem.instrument:6\",\"chem.store:6\",\"chem.safety:3\",\"bio.ppe:3\",\"bio.prep:6\",\"bio.micro:6\",\"bio.culture:6\",\"bio.wash:1\",\"bio.safety:3\",\"phy.ppe:2\",\"phy.mech:4\",\"phy.elec:4\",\"phy.optics:8\",\"phy.thermal:6\",\"phy.modern:5\",\"phy.safety:3\"]}"
     },
     "新增器材站点实拍：化学中央实验台 / 通风柜 / 生物准备室 3 张": {
       "pass": true,
@@ -480,7 +484,9 @@
         "name": "入口缓冲区",
         "title": "入口缓冲区",
         "bodyLen": 110,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 3,
+        "liveControls": 3
       },
       {
         "subject": "chem",
@@ -489,7 +495,9 @@
         "name": "岛式中央实验台",
         "title": "岛式中央实验台",
         "bodyLen": 1403,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 4,
+        "liveControls": 4
       },
       {
         "subject": "chem",
@@ -498,7 +506,9 @@
         "name": "通风柜",
         "title": "通风柜",
         "bodyLen": 1407,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 4,
+        "liveControls": 4
       },
       {
         "subject": "chem",
@@ -507,7 +517,9 @@
         "name": "定量分析室",
         "title": "定量分析室",
         "bodyLen": 447,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 6,
+        "liveControls": 6
       },
       {
         "subject": "chem",
@@ -516,7 +528,9 @@
         "name": "试剂库",
         "title": "试剂库",
         "bodyLen": 207,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 6,
+        "liveControls": 6
       },
       {
         "subject": "chem",
@@ -525,7 +539,9 @@
         "name": "应急冲淋站",
         "title": "应急冲淋站",
         "bodyLen": 219,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 4,
+        "liveControls": 3
       },
       {
         "subject": "bio",
@@ -534,7 +550,9 @@
         "name": "入口缓冲区",
         "title": "入口缓冲区",
         "bodyLen": 110,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 3,
+        "liveControls": 3
       },
       {
         "subject": "bio",
@@ -543,7 +561,9 @@
         "name": "生物准备室",
         "title": "生物准备室",
         "bodyLen": 156,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 6,
+        "liveControls": 6
       },
       {
         "subject": "bio",
@@ -552,7 +572,9 @@
         "name": "显微镜室",
         "title": "显微镜室",
         "bodyLen": 215,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 7,
+        "liveControls": 6
       },
       {
         "subject": "bio",
@@ -561,7 +583,9 @@
         "name": "无菌操作区",
         "title": "无菌操作区",
         "bodyLen": 164,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 6,
+        "liveControls": 6
       },
       {
         "subject": "bio",
@@ -570,7 +594,9 @@
         "name": "洗消间",
         "title": "洗消间",
         "bodyLen": 123,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 1,
+        "liveControls": 1
       },
       {
         "subject": "bio",
@@ -579,7 +605,9 @@
         "name": "应急冲淋站",
         "title": "应急冲淋站",
         "bodyLen": 174,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 3,
+        "liveControls": 3
       },
       {
         "subject": "phy",
@@ -588,7 +616,9 @@
         "name": "入口缓冲区",
         "title": "入口缓冲区",
         "bodyLen": 101,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 2,
+        "liveControls": 2
       },
       {
         "subject": "phy",
@@ -597,7 +627,9 @@
         "name": "力学实验区",
         "title": "力学实验区",
         "bodyLen": 261,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 5,
+        "liveControls": 4
       },
       {
         "subject": "phy",
@@ -606,7 +638,9 @@
         "name": "电磁学实验区",
         "title": "电磁学实验区",
         "bodyLen": 191,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 5,
+        "liveControls": 4
       },
       {
         "subject": "phy",
@@ -615,7 +649,9 @@
         "name": "光学平台",
         "title": "光学平台",
         "bodyLen": 204,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 8,
+        "liveControls": 8
       },
       {
         "subject": "phy",
@@ -624,7 +660,9 @@
         "name": "热学实验区",
         "title": "热学实验区",
         "bodyLen": 244,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 7,
+        "liveControls": 6
       },
       {
         "subject": "phy",
@@ -633,7 +671,9 @@
         "name": "近代物理实验区",
         "title": "近代物理实验区",
         "bodyLen": 230,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 6,
+        "liveControls": 5
       },
       {
         "subject": "phy",
@@ -642,10 +682,13 @@
         "name": "用电应急站",
         "title": "用电应急站",
         "bodyLen": 166,
-        "panelOpen": true
+        "panelOpen": true,
+        "controls": 3,
+        "liveControls": 3
       }
     ],
     "missing": [],
+    "noControls": [],
     "ppeGates": [],
     "shots": [
       "equip-chem-bench",
@@ -705,14 +748,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 110.3,
-        "frameMs": 9.07,
-        "renderMs": 4.5,
+        "fps": 98.7,
+        "frameMs": 10.13,
+        "renderMs": 4,
         "faces": 754,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 440,
+        "frames": 424,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -775,14 +818,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 173.8,
-        "frameMs": 5.75,
-        "renderMs": 4.2,
+        "fps": 149.9,
+        "frameMs": 6.67,
+        "renderMs": 5.3,
         "faces": 599,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 476,
+        "frames": 460,
         "stations": 6,
         "labelStats": {
           "total": 1,
@@ -845,14 +888,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 240.9,
-        "frameMs": 4.15,
-        "renderMs": 1.5,
+        "fps": 226.6,
+        "frameMs": 4.41,
+        "renderMs": 1.9,
         "faces": 254,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 511,
+        "frames": 497,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -915,14 +958,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 227.8,
-        "frameMs": 4.39,
-        "renderMs": 3.3,
+        "fps": 252.5,
+        "frameMs": 3.96,
+        "renderMs": 2.9,
         "faces": 438,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 545,
+        "frames": 531,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -969,14 +1012,14 @@
         "perfHud": false,
         "touch": false,
         "ppe": {},
-        "fps": 136.4,
-        "frameMs": 7.33,
+        "fps": 132.9,
+        "frameMs": 7.52,
         "renderMs": 3,
         "faces": 518,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 577,
+        "frames": 566,
         "stations": 6,
         "labelStats": {
           "total": 2,
@@ -1023,14 +1066,14 @@
         "perfHud": false,
         "touch": false,
         "ppe": {},
-        "fps": 196.2,
-        "frameMs": 5.1,
-        "renderMs": 2.5,
+        "fps": 209.2,
+        "frameMs": 4.78,
+        "renderMs": 2.9,
         "faces": 501,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 612,
+        "frames": 601,
         "stations": 6,
         "labelStats": {
           "total": 2,

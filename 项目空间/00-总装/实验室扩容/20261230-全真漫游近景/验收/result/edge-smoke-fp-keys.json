@@ -1,0 +1,60 @@
+{
+  "page": "全真实验室.html",
+  "steps": {
+    "opened": true,
+    "E_turnRight": {
+      "before": -1.571,
+      "after": -0.071,
+      "delta": 1.5,
+      "pass": true
+    },
+    "Q_turnLeft": {
+      "before": -0.071,
+      "after": -1.571,
+      "delta": -1.5,
+      "pass": true
+    },
+    "R_lookUp": {
+      "before": 0,
+      "after": 0.22,
+      "pass": true
+    },
+    "F_lookDown": {
+      "before": 0.22,
+      "after": -0.064,
+      "pass": true
+    },
+    "Space_interact": {
+      "toast": "靠近并对准仪器后再操作（空格）",
+      "prompt": "<span>Q / E 转向 · WASD 移动 · Shift 加速 · 空格 操作 · H 说明</span>"
+    },
+    "H_help": {
+      "helpOpen": true,
+      "pass": true
+    },
+    "M_map": {
+      "mapHidden": true,
+      "pass": true,
+      "cssHidden": true
+    },
+    "Digit2_switchBio": {
+      "subject": "bio",
+      "open": true,
+      "pass": true
+    },
+    "C_autoPpe": {
+      "before": "{}",
+      "after": "{\"coat\":true,\"gloves\":true,\"goggles\":true}",
+      "toast": "已一键穿戴：实验服、手套、护目镜"
+    },
+    "Digit3_switchPhy": {
+      "subject": "phy"
+    },
+    "promptIdle": "Q / E 转向 · WASD 移动 · Shift 加速 · 空格 操作 · H 说明"
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

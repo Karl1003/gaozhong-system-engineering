@@ -1,6 +1,6 @@
 {
   "schema": "p209-v6-build-report/v1",
-  "generatedAt": "2026-12-30T12:01:14.051Z",
+  "generatedAt": "2026-12-30T12:46:03.577Z",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "daysLeft": 26,
@@ -38,12 +38,12 @@
   },
   "files": {
     "questions.json": {
-      "bytes": 20197,
-      "sha256": "5d4b814d260ee79f914dc860657052851a906ecb340d2b1419da5c8352b0206f"
+      "bytes": 20198,
+      "sha256": "cadebae3a42b29a10fd6dcf6a0408af7bf37fcab5c8609636ed5e1d799058ed6"
     },
     "index.html": {
-      "bytes": 24991,
-      "sha256": "8b432e906d3d95fdec460adc50502c388c4c6b5ace3d36c8521e4b70abddef20"
+      "bytes": 24992,
+      "sha256": "293d882be70f567960714ea13c0b8ea6d0f5b93f170acf379d661417aadde799"
     },
     "vendor/tex-svg.js": {
       "bytes": 2108580,

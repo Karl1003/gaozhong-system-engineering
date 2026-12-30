@@ -1,7 +1,7 @@
 {
   "schema": "p209/v7-method-runtime-evidence/v0.1",
-  "startedAt": "2026-12-30T12:33:02.321Z",
-  "finishedAt": "2026-12-30T12:33:09.433Z",
+  "startedAt": "2026-12-30T12:54:10.256Z",
+  "finishedAt": "2026-12-30T12:54:19.722Z",
   "edgeVersion": "Microsoft Edge 157.0.4341.42",
   "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v7-%E5%81%9A%E9%A2%98%E6%96%B9%E6%B3%95%E8%AE%BA/index.html",
   "totalAssertions": 18,
@@ -11,34 +11,34 @@
   "consoleErrors": [],
   "steps": [
     {
-      "at": "2026-12-30T12:33:05.477Z",
+      "at": "2026-12-30T12:54:14.050Z",
       "step": "open",
       "questionId": "GK2026-SX-01",
-      "cardCount": 9
+      "cardCount": 19
     },
     {
-      "at": "2026-12-30T12:33:05.574Z",
+      "at": "2026-12-30T12:54:14.144Z",
       "step": "reveal-look",
       "selector": "#btnRevealLook",
       "lookCount": 4
     },
     {
-      "at": "2026-12-30T12:33:06.040Z",
+      "at": "2026-12-30T12:54:14.618Z",
       "step": "pick-tool",
       "wrongFeedback": "✗ 不对：问的是中位数；用平均数会得到 7，是典型混淆项。",
       "rightFeedback": "✓ 对：中位数的定义就是排序后取中间位置，5 个数据取第 3 个。"
     },
     {
-      "at": "2026-12-30T12:33:06.614Z",
+      "at": "2026-12-30T12:54:15.184Z",
       "step": "full-card",
       "lookCount": 4,
       "thinkCount": 3,
       "answerLength": 83
     },
     {
-      "at": "2026-12-30T12:33:08.943Z",
+      "at": "2026-12-30T12:54:19.298Z",
       "step": "switch-all-cards",
-      "count": 9
+      "count": 19
     }
   ],
   "assertions": [
@@ -48,9 +48,9 @@
       "observed": "做题方法论教练"
     },
     {
-      "name": "侧栏显示 9 张题卡",
+      "name": "侧栏显示 19 张题卡",
       "ok": true,
-      "observed": 9
+      "observed": 19
     },
     {
       "name": "初始显示第 1 题 GK2026-SX-01",
@@ -67,7 +67,7 @@
       "ok": true,
       "observed": {
         "title": "做题方法论教练",
-        "cardCount": 9,
+        "cardCount": 19,
         "questionId": "GK2026-SX-01",
         "progressSegs": 4,
         "thinkLocked": true,
@@ -132,7 +132,7 @@
       "observed": "答案形态：选择 B\n      检查点：检查数据是否排序；奇数个取第 (n+1)/2 个。\n      易错点：不排序直接取原顺序中间把中位数当平均数（7）选项看串行"
     },
     {
-      "name": "9 张题卡均可切换并绑定正确题目",
+      "name": "19 张题卡均可切换并绑定正确题目",
       "ok": true,
       "observed": [
         {
@@ -185,7 +185,7 @@
         },
         {
           "idx": 6,
-          "qid": "GK2026-SX-09",
+          "qid": "GK2026-SX-07",
           "active": 1,
           "tools": 4,
           "lookHidden": true,
@@ -193,7 +193,7 @@
         },
         {
           "idx": 7,
-          "qid": "GK2026-SX-12",
+          "qid": "GK2026-SX-08",
           "active": 1,
           "tools": 4,
           "lookHidden": true,
@@ -201,7 +201,87 @@
         },
         {
           "idx": 8,
+          "qid": "GK2026-SX-09",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 9,
+          "qid": "GK2026-SX-10",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 10,
+          "qid": "GK2026-SX-11",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 11,
+          "qid": "GK2026-SX-12",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 12,
+          "qid": "GK2026-SX-13",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 13,
+          "qid": "GK2026-SX-14",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 14,
+          "qid": "GK2026-SX-15",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 15,
+          "qid": "GK2026-SX-16",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 16,
           "qid": "GK2026-SX-17",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 17,
+          "qid": "GK2026-SX-18",
+          "active": 1,
+          "tools": 4,
+          "lookHidden": true,
+          "thinkLocked": true
+        },
+        {
+          "idx": 18,
+          "qid": "GK2026-SX-19",
           "active": 1,
           "tools": 4,
           "lookHidden": true,
@@ -233,7 +313,7 @@
   "dom": {
     "initial": {
       "title": "做题方法论教练",
-      "cardCount": 9,
+      "cardCount": 19,
       "questionId": "GK2026-SX-01",
       "progressSegs": 4,
       "thinkLocked": true,
@@ -292,7 +372,7 @@
     },
     {
       "idx": 6,
-      "qid": "GK2026-SX-09",
+      "qid": "GK2026-SX-07",
       "active": 1,
       "tools": 4,
       "lookHidden": true,
@@ -300,7 +380,7 @@
     },
     {
       "idx": 7,
-      "qid": "GK2026-SX-12",
+      "qid": "GK2026-SX-08",
       "active": 1,
       "tools": 4,
       "lookHidden": true,
@@ -308,7 +388,87 @@
     },
     {
       "idx": 8,
+      "qid": "GK2026-SX-09",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 9,
+      "qid": "GK2026-SX-10",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 10,
+      "qid": "GK2026-SX-11",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 11,
+      "qid": "GK2026-SX-12",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 12,
+      "qid": "GK2026-SX-13",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 13,
+      "qid": "GK2026-SX-14",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 14,
+      "qid": "GK2026-SX-15",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 15,
+      "qid": "GK2026-SX-16",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 16,
       "qid": "GK2026-SX-17",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 17,
+      "qid": "GK2026-SX-18",
+      "active": 1,
+      "tools": 4,
+      "lookHidden": true,
+      "thinkLocked": true
+    },
+    {
+      "idx": 18,
+      "qid": "GK2026-SX-19",
       "active": 1,
       "tools": 4,
       "lookHidden": true,
@@ -324,15 +484,15 @@
   "screenshots": [
     {
       "file": "evidence/v7-tool-wrong.png",
-      "bytes": 114564
+      "bytes": 112872
     },
     {
       "file": "evidence/v7-method-pass.png",
-      "bytes": 116197
+      "bytes": 113970
     },
     {
       "file": "evidence/v7-last-card.png",
-      "bytes": 147425
+      "bytes": 154746
     }
   ],
   "verdict": "P209_V7_METHOD_RUNTIME_PASS"

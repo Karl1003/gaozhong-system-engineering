@@ -16,6 +16,7 @@ node verify.mjs
 - `build.mjs`：读取 `content/quiz/manifest.json` 与 `content/quiz/banks/gk2026-hb-SX.json`，核原卷 HTML SHA-256，选 9 道无待核真题，写 `questions.json`、`index.html`、`build-report.json`，并复制项目既有本地 MathJax 资源到 `vendor/tex-svg.js`。
 - `verify.mjs`：用本机 Edge 157 无头模式（`headless=new`）+ CDP 真实点击与刷新；写出 `evidence/runtime-evidence.json` 和 4 张截图。
 - 实跑结果（2026-12-30）：`build.mjs` ok=true（9 题，客观 8 / 主观 1，客观 41 分 / 主观 15 分 / 总 56 分）；`verify.mjs` 输出 `P209_V6_RUNTIME_PASS`，**33 项断言全过、7 步点击链、0 页面异常、0 error 级控制台日志**。
+- **构建确定性（2026-12-30 第二轮修复）**：`build.mjs` 中写入 `questions.json` / `index.html` 的 `generatedAt` 改为固定 `baseDate + 'T00:00:00+08:00'`（此前用 `new Date().toISOString()` 导致每次构建哈希漂移；`build-report.json` 仍记实际运行时间）。连续两次 `node build.mjs` 的哈希一致：`index.html` = `293d882be70f567960714ea13c0b8ea6d0f5b93f170acf379d661417aadde799`，`questions.json` = `cadebae3a42b29a10fd6dcf6a0408af7bf37fcab5c8609636ed5e1d799058ed6`；`node verify.mjs` 随后仍 33 断言 PASS。首棒回执中旧哈希 `8b432e90…` 为修复前的一次性构建值，以本节为准。
 
 ## 二、样板怎么走通五步
 
@@ -63,8 +64,12 @@ node verify.mjs
 }
 ```
 
-- **P-203 客观题事件（拟）**：每道客观题提交生成一条 `quiz_attempt`：`{kind:'quiz_attempt', evidenceMode:'auto', value:{self:false, correct:boolean, score:number, maxScore:number}, refs:{questionId, examId}, at}`。P-203 现有候选实现使用 `objective_attempt` 兼容 `quiz_attempt`；本样板不写 P-203 存储，仅保留同名字段以便接线。
-- **P-204 回炉任务（拟）**：客观错题生成 `{taskId, dueDate, reasonCode:'R2_RELEARN', questionIds, source:'p209-v6-exam', status}`；回炉通过后更新 `status='passed'` 与 `nextDue`。P-204 当前状态为「待命/候选未合入」，因此本样板先在隔离副本实现最小本地回炉；待 P-204 / 主线确认后替换为正式接口。
+- **P-203 客观题事件（草约 v0.2，已按 P-200 应答单 A-01—A-04 / B-01 等对齐）**：只发 `kind:'quiz_attempt'` 事件，**不直接写 P-203 存储**。信封固定六键：`id`、`ts`、`kind`、`refs`、`value`、`sessionId`；`ts` 为带时区 ISO 8601（**顶层不再有 `at`、`evidenceMode`**）。
+  - `refs`：`questionId`、`subject`、`secId`、`typeId`、`level?`、`unitId`、`evidenceMode:'auto'`。其中 `subject/secId/typeId/level/unitId` 必须由 `context.questionRelations`（P-401 正式题关系）注入，适配器缺关系直接报 `E_QUESTION_RELATION` 拒绝、不伪造；自检里的 `GK2026-SX-03/04/05` 关系是 **fixture-only 占位**，不是 P-401 正式映射。
+  - `value`：`mode`（默认 `'practice'`，可 `context.mode` 覆盖为 `'relearn'`/`'review'`）、`self:false`、`correct:boolean`、`result:'correct'|'wrong'`（须与 `correct` 一致，否则 `E_VALUE_CONSISTENCY`）、`gradedBy:'auto'`，可选 `answerRuleVersion`/`response`；`score/maxScore/examId` 不属 canonical 字段，只进适配器 `localOnly`，不得作为正式派生依赖。`refs.evidenceMode`/`value.gradedBy` 属待登记字段，正式写库前等 P-401/主线登记。
+  - 适配器：只读调用 P-200 参考实现 `回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs`（不自改 P-200 目录）；P-203 E04/E05 实施与字段登记前，只在隔离样板通过适配层出草约，不接正式存储。
+- **P-204 回炉任务（草约 v0.2）**：`reviewTask` 只保留在 P-209 本地 UI 层（`dueDate/status/passedAt/nextDue/source:'p209-v6-exam'` 全部只进 `localOnly`，`source` 不进 P-204/P-201 枚举）。适配器 `projectP209ReviewTask(localTask, { today, questionRelations, href })` 按 `unitId` 拆成 P-204 `relearnTask`：`taskId:'<unitId>-relearn'`、`unitId`、`kind:'relearn'`、`reasonCode:'R2_RELEARN'`、`reasonLabel:'错题回炉'`、`title`、`shortTitle`、`minutes = max(5, min(20, n×3))`、`questionIds`（同单元去重）、`source:'relearn'`、`due:today`、`href`；投影到 P-201 todayPlan 为 `{unitId, taskId, title, reasonCode:'R2', minutes, source:'dueQueue'}`，不输出 `questionIds/dueDate/status`。P-204 任务 `status/nextDue` 由证据/ReviewEngine 派生，P-209 不外写；跨单元错题拆成多个单元任务；P-209 不直接写 P-203/P-204/P-201 任何存储。
+- **本轮对齐自检（2026-12-30 第二轮）**：`node p200-adapter-check.mjs` → `P209_V6_P200_ADAPTER_PASS 12/12`（exit 0；3 条 fixture 关系事件适配通过、5 条无正式关系统一 `E_QUESTION_RELATION` 拒绝、reviewTask 投影为 1 个 `SX-4-4-relearn`、本地 source 不泄漏）；P-200 原始 `selftest-p209-adapter.mjs` → `PASS 28/28`。证据：`evidence/p200-adapter-check.json`。
 - **自评隔离**：主观题 `selfRating` 只作为 `self_report`，不写客观 `quiz_attempt`，不进 `R2_RELEARN` 队列；`diagnosis` 只在无客观错题时参考自评，不把它说成客观证据。
 
 ## 五、最小合入建议（本棒未执行）

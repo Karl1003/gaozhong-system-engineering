@@ -137,7 +137,7 @@ function main() {
 
   const data = {
     schema: 'p209-v6-real-exam-sample/v1',
-    generatedAt: new Date().toISOString(),
+    generatedAt: BASE_DATE + 'T00:00:00+08:00',
     baseDate: BASE_DATE,
     examDate: EXAM_DATE,
     reviewDueDate: addDays(BASE_DATE, 1),

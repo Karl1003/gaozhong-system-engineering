@@ -115,9 +115,9 @@ async function main() {
 
   try {
     await send('Page.navigate', { url: INDEX_URL });
-    await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 9`, 15000, 'v7 方法卡加载');
+    await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 19`, 15000, 'v7 方法卡加载');
     await evalJS(`localStorage.removeItem(${JSON.stringify(PROGRESS_KEY)}); location.reload(); true`).catch(() => {});
-    await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 9`, 15000, '清空进度后加载');
+    await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 19`, 15000, '清空进度后加载');
     await sleep(400);
 
     dom.initial = {
@@ -130,7 +130,7 @@ async function main() {
       lookHidden: await evalJS(`document.getElementById('lookList').classList.contains('hidden')`),
     };
     addAssert('页面标题为做题方法论教练', dom.initial.title.includes('做题方法论教练'), dom.initial.title);
-    addAssert('侧栏显示 9 张题卡', dom.initial.cardCount === 9, dom.initial.cardCount);
+    addAssert('侧栏显示 19 张题卡', dom.initial.cardCount === 19, dom.initial.cardCount);
     addAssert('初始显示第 1 题 GK2026-SX-01', dom.initial.questionId === 'GK2026-SX-01', dom.initial.questionId);
     addAssert('进度条显示 4 个环节', dom.initial.progressSegs === 4, dom.initial.progressSegs);
     addAssert('未选工具前思考步锁定且按钮禁用', dom.initial.thinkLocked && dom.initial.thinkDisabled, dom.initial);
@@ -170,15 +170,15 @@ async function main() {
     const shotPass = await screenshot('v7-method-pass.png');
     addStep('full-card', { lookCount, thinkCount, answerLength: answerText.length });
 
-    // 切换 9 张卡，确认每题都绑定正确题目且四步状态归零
+    // 切换 19 张卡，确认每题都绑定正确题目且四步状态归零
     const switchResults = [];
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 19; i++) {
       await click(`#cardList .cardBtn:nth-child(${i + 1})`, `切到第 ${i + 1} 题`);
       await sleep(80);
       const r = await evalJS(`({ idx: ${i}, qid: document.getElementById('questionCard').dataset.questionId, active: document.querySelectorAll('#cardList .cardBtn.active').length, tools: document.querySelectorAll('#toolGrid .toolBtn').length, lookHidden: document.getElementById('lookList').classList.contains('hidden'), thinkLocked: document.getElementById('stepThink').classList.contains('locked') })`);
       switchResults.push(r);
     }
-    addAssert('9 张题卡均可切换并绑定正确题目', switchResults.every(r => r.active === 1 && r.tools === 4 && r.lookHidden && r.thinkLocked) && switchResults.map(r => r.qid).join(',') === 'GK2026-SX-01,GK2026-SX-02,GK2026-SX-03,GK2026-SX-04,GK2026-SX-05,GK2026-SX-06,GK2026-SX-09,GK2026-SX-12,GK2026-SX-17', switchResults);
+    addAssert('19 张题卡均可切换并绑定正确题目', switchResults.every(r => r.active === 1 && r.tools === 4 && r.lookHidden && r.thinkLocked) && switchResults.map(r => r.qid).join(',') === 'GK2026-SX-01,GK2026-SX-02,GK2026-SX-03,GK2026-SX-04,GK2026-SX-05,GK2026-SX-06,GK2026-SX-07,GK2026-SX-08,GK2026-SX-09,GK2026-SX-10,GK2026-SX-11,GK2026-SX-12,GK2026-SX-13,GK2026-SX-14,GK2026-SX-15,GK2026-SX-16,GK2026-SX-17,GK2026-SX-18,GK2026-SX-19', switchResults);
     await evalJS(`(async () => { if (window.MathJax && MathJax.startup && MathJax.startup.promise) await MathJax.startup.promise; return true; })()`);
     await sleep(250);
     const shotLast = await screenshot('v7-last-card.png');
@@ -186,7 +186,7 @@ async function main() {
 
     // 刷新持久化：第 1 张卡完成标记保留
     await send('Page.reload');
-    await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 9`, 12000, '刷新后加载');
+    await waitFor(`document.readyState === 'complete' && document.querySelectorAll('#cardList .cardBtn').length === 19`, 12000, '刷新后加载');
     await sleep(250);
     const afterReload = await evalJS(`({ done: document.querySelectorAll('#cardList .cardBtn.done').length, stored: JSON.parse(localStorage.getItem(${JSON.stringify(PROGRESS_KEY)}) || '[]') })`);
     addAssert('刷新后完成标记保留 1 张', afterReload.done === 1 && afterReload.stored.includes('M-SX-01'), afterReload);

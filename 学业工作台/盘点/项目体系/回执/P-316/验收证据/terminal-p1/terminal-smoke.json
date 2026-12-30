@@ -1,0 +1,809 @@
+{
+  "time": "2026-12-30T14:11:17.329Z",
+  "page": "http://127.0.0.1:51844/学业工作台/应用/zones/lab/全真实验室.html",
+  "checks": {
+    "默认打开且 aria-hidden=false": {
+      "pass": true,
+      "detail": ""
+    },
+    "当前工位=化学分析区 bench（由页面学科解析）": {
+      "pass": true,
+      "detail": "当前工位化学分析区化学 · 工位 bench · 本工位切片 1/1 · 3D 记录 4 条"
+    },
+    "全局统计 4/25 已做、3 通过、9 观测、5 条 3D 记录": {
+      "pass": true,
+      "detail": "切片已做4/25本工位 1/1闭环通过3本工位 1累计观测9全部切片3D 记录5模型 3 条"
+    },
+    "本工位切片 1 行、进度 100、HX 已通过": {
+      "pass": true,
+      "detail": "HX酸碱滴定titration-ok · 通过观测 3 次 · 保存 2026-12-30 10:00:00"
+    },
+    "最近 3 条记录=chem-rec-4/3/2 倒序，排除 chem-rec-1 与 mech-rec-1": {
+      "pass": true,
+      "detail": "2026-12-30 12:04:00拼分子化学分析区chem-rec-4第 4 条滴定 | 2026-12-30 12:03:00粒子积木化学分析区chem-rec-3第 3 条滴定 | 2026-12-30 12:02:00单位组装化学分析区chem-rec-2第 2 条滴定"
+    },
+    "记录区标明当前工位共 4 条": {
+      "pass": true,
+      "detail": "当前工位 · 共 4 条"
+    },
+    "6 个模型直达链接指向正确锚点": {
+      "pass": true,
+      "detail": "{\"units\":\"模型演示.html#units\",\"kit\":\"模型演示.html#kit\",\"build\":\"模型演示.html#build\",\"family\":\"数学演示.html#family\",\"shuli\":\"数学演示.html#shuli\",\"shuli-adv\":\"数学演示.html#shuli-adv\"}"
+    },
+    "当前工位切片直达=化学演示.html": {
+      "pass": true,
+      "detail": "[{\"href\":\"化学演示.html\",\"text\":\"化学演示·滴定 ↗\"}]"
+    },
+    "P2 未接入态与只读口径明示": {
+      "pass": true,
+      "detail": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡"
+    },
+    "桌面 1280 面板宽 448、无横向溢出、焦点落关闭按钮": {
+      "pass": true,
+      "detail": "{\"rect\":{\"w\":448,\"h\":760,\"left\":822,\"top\":0,\"right\":1270},\"overflow\":{\"panelScrollW\":447,\"panelClientW\":447,\"scrollScrollW\":437,\"scrollClientW\":437,\"docScrollW\":1270,\"docClientW\":1270},\"active\":\"close\"}"
+    },
+    "关键文字对比度 ≥ 4.5": {
+      "pass": true,
+      "detail": "{\".flterm-now b\":10.78,\".flterm-stat b\":7.94,\".flterm-stat span\":6.26,\".flterm-model span\":6.26,\".flterm-model em\":5.06,\".flterm-tag\":6.26,\".flterm-badge.ok\":5.57,\".flterm-badge.warn\":null,\".flterm-rec p\":6.26,\".flterm-foot p\":6.26}"
+    },
+    "切物理后默认工位=力学实验区，4 个工位按钮，13 张切片": {
+      "pass": true,
+      "detail": "{\"current\":\"当前工位力学实验区物理 · 工位 mech · 本工位切片 1/13 · 3D 记录 1 条\",\"st\":[{\"id\":\"mech\",\"text\":\"力学实验区\",\"on\":true},{\"id\":\"elec\",\"text\":\"电磁学实验区\",\"on\":false},{\"id\":\"optics\",\"text\":\"光学实验区\",\"on\":false},{\"id\":\"thermal\",\"text\":\"热学实验区\",\"on\":false}],\"cnt\":13}"
+    },
+    "力学当前工位 1 条记录（mech-rec-1），非全库回退": {
+      "pass": true,
+      "detail": "{\"recs\":[\"2026-12-30 12:00:00全真实验力学实验区mech-rec-1单摆 g 测量\"],\"tag\":\"当前工位 · 共 1 条\"}"
+    },
+    "切电磁学实验区：7 张切片、1/7 已做未通过、进度 14、切片链接 wl-b6": {
+      "pass": true,
+      "detail": "{\"current\":\"当前工位电磁学实验区物理 · 工位 elec · 本工位切片 1/7 · 3D 记录 0 条\",\"progress\":\"14\",\"links\":[{\"href\":\"物理演示.html#wl-b6\",\"text\":\"电容·电阻率·电表·电动势 ↗\"},{\"href\":\"物理演示.html#wl-b7\",\"text\":\"折射·双缝·电磁感应·变压器 ↗\"},{\"href\":\"物理演示.html#wl-b8\",\"text\":\"传感器·气体定律 ↗\"}]}"
+    },
+    "电磁学无本工位记录时回退全库最近 3 条": {
+      "pass": true,
+      "detail": "{\"recs\":[\"2026-12-30 12:04:00拼分子化学分析区chem-rec-4第 4 条滴定\",\"2026-12-30 12:03:00粒子积木化学分析区chem-rec-3第 3 条滴定\",\"2026-12-30 12:02:00单位组装化学分析区chem-rec-2第 2 条滴定\"],\"tag\":\"当前工位暂无 · 全库 5 条\"}"
+    },
+    "电磁学含未通过徽标，关键文字对比度 ≥ 4.5": {
+      "pass": true,
+      "detail": "{\".flterm-now b\":10.78,\".flterm-stat b\":7.94,\".flterm-stat span\":6.26,\".flterm-model span\":6.26,\".flterm-model em\":5.06,\".flterm-tag\":6.26,\".flterm-badge.ok\":null,\".flterm-badge.warn\":5.49,\".flterm-rec p\":6.26,\".flterm-foot p\":6.26}"
+    },
+    "Esc 关闭终端": {
+      "pass": true,
+      "detail": ""
+    },
+    "点遮罩关闭终端": {
+      "pass": true,
+      "detail": ""
+    },
+    "重开后当前工位回到页面学科默认（化学分析区）": {
+      "pass": true,
+      "detail": "当前工位化学分析区化学 · 工位 bench · 本工位切片 1/1 · 3D 记录 4 条"
+    },
+    "刷新按钮保持打开且数据不变": {
+      "pass": true,
+      "detail": ""
+    },
+    "页面切生物后打开终端自动认到生物显微区": {
+      "pass": true,
+      "detail": "{\"current\":\"当前工位生物显微区生物 · 工位 micro · 本工位切片 0/1 · 3D 记录 0 条\",\"cnt\":1}"
+    },
+    "生物显微区无记录回退全库且切片链接=生物演示.html": {
+      "pass": true,
+      "detail": "{\"tag\":\"当前工位暂无 · 全库 5 条\",\"links\":[{\"href\":\"生物演示.html\",\"text\":\"生物演示·质壁分离 ↗\"}]}"
+    },
+    "390 窄屏面板满宽、无横向溢出、统计两列/模型两列": {
+      "pass": true,
+      "detail": "{\"rect\":{\"w\":390,\"h\":844,\"left\":0,\"top\":0,\"right\":390},\"overflow\":{\"panelScrollW\":390,\"panelClientW\":390,\"scrollScrollW\":380,\"scrollClientW\":380,\"docScrollW\":390,\"docClientW\":390},\"statsCols\":2,\"modelCols\":2}"
+    },
+    "冷光夜基底关键文字对比度 ≥ 4.5": {
+      "pass": true,
+      "detail": "{\".flterm-now b\":13.87,\".flterm-stat b\":12.79,\".flterm-stat span\":8.24,\".flterm-model span\":8.24,\".flterm-model em\":9.29,\".flterm-tag\":8.24,\".flterm-badge.ok\":null,\".flterm-badge.warn\":null,\".flterm-rec p\":8.24,\".flterm-foot p\":8.24}"
+    },
+    "苏维埃波基底关键文字对比度 ≥ 4.5": {
+      "pass": true,
+      "detail": "{\".flterm-now b\":10.79,\".flterm-stat b\":8.07,\".flterm-stat span\":5.87,\".flterm-model span\":5.87,\".flterm-model em\":4.98,\".flterm-tag\":5.87,\".flterm-badge.ok\":null,\".flterm-badge.warn\":null,\".flterm-rec p\":5.87,\".flterm-foot p\":5.87}"
+    },
+    "工作台入口 iframe 内电子终端可打开、无溢出、6 个模型链接": {
+      "pass": true,
+      "detail": "{\"open\":true,\"current\":\"当前工位化学分析区化学 · 工位 bench · 本工位切片 1/1 · 3D 记录 4 条\",\"panelW\":448,\"overflow\":false,\"recCount\":3,\"links\":6}"
+    }
+  },
+  "states": {
+    "chem": {
+      "open": true,
+      "ariaHidden": "false",
+      "rect": {
+        "w": 448,
+        "h": 760,
+        "left": 822,
+        "top": 0,
+        "right": 1270
+      },
+      "overflow": {
+        "panelScrollW": 447,
+        "panelClientW": 447,
+        "scrollScrollW": 437,
+        "scrollClientW": 437,
+        "docScrollW": 1270,
+        "docClientW": 1270
+      },
+      "current": "当前工位化学分析区化学 · 工位 bench · 本工位切片 1/1 · 3D 记录 4 条",
+      "stats": "切片已做4/25本工位 1/1闭环通过3本工位 1累计观测9全部切片3D 记录5模型 3 条",
+      "progress": "100",
+      "sliceCount": 1,
+      "recCount": 3,
+      "recs": [
+        "2026-12-30 12:04:00拼分子化学分析区chem-rec-4第 4 条滴定",
+        "2026-12-30 12:03:00粒子积木化学分析区chem-rec-3第 3 条滴定",
+        "2026-12-30 12:02:00单位组装化学分析区chem-rec-2第 2 条滴定"
+      ],
+      "recordTag": "当前工位 · 共 4 条",
+      "slicesTag": "1/1 已做 · 1 通过",
+      "links": [
+        {
+          "key": "units",
+          "href": "模型演示.html#units",
+          "text": "实验装置模型最小单位 → 组装配方模型演示 #units ↗"
+        },
+        {
+          "key": "kit",
+          "href": "模型演示.html#kit",
+          "text": "微观粒子模型球棍 / 电子小球模型演示 #kit ↗"
+        },
+        {
+          "key": "build",
+          "href": "模型演示.html#build",
+          "text": "拼分子工坊自由拼装 → 记入记录模型演示 #build ↗"
+        },
+        {
+          "key": "family",
+          "href": "数学演示.html#family",
+          "text": "数学关系模型函数家族与层级数学演示 #family ↗"
+        },
+        {
+          "key": "shuli",
+          "href": "数学演示.html#shuli",
+          "text": "数理深潜函数 × 运动同屏数学演示 #shuli ↗"
+        },
+        {
+          "key": "shuli-adv",
+          "href": "数学演示.html#shuli-adv",
+          "text": "数理进阶函数变换 × 追及相遇数学演示 #shuli-adv ↗"
+        }
+      ],
+      "stBtns": [
+        {
+          "id": "bench",
+          "text": "化学分析区",
+          "on": true
+        }
+      ],
+      "subjBtns": [
+        {
+          "id": "chem",
+          "text": "化学",
+          "on": true
+        },
+        {
+          "id": "bio",
+          "text": "生物",
+          "on": false
+        },
+        {
+          "id": "phy",
+          "text": "物理",
+          "on": false
+        }
+      ],
+      "sliceRows": [
+        "HX酸碱滴定titration-ok · 通过观测 3 次 · 保存 2026-12-30 10:00:00"
+      ],
+      "sliceLinks": [
+        {
+          "href": "化学演示.html",
+          "text": "化学演示·滴定 ↗"
+        }
+      ],
+      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "statsCols": 4,
+      "modelCols": 2,
+      "contrast": {
+        ".flterm-now b": 10.78,
+        ".flterm-stat b": 7.94,
+        ".flterm-stat span": 6.26,
+        ".flterm-model span": 6.26,
+        ".flterm-model em": 5.06,
+        ".flterm-tag": 6.26,
+        ".flterm-badge.ok": 5.57,
+        ".flterm-badge.warn": null,
+        ".flterm-rec p": 6.26,
+        ".flterm-foot p": 6.26
+      },
+      "active": "close"
+    },
+    "phyMech": {
+      "open": true,
+      "ariaHidden": "false",
+      "rect": {
+        "w": 448,
+        "h": 760,
+        "left": 822,
+        "top": 0,
+        "right": 1270
+      },
+      "overflow": {
+        "panelScrollW": 447,
+        "panelClientW": 447,
+        "scrollScrollW": 437,
+        "scrollClientW": 437,
+        "docScrollW": 1270,
+        "docClientW": 1270
+      },
+      "current": "当前工位力学实验区物理 · 工位 mech · 本工位切片 1/13 · 3D 记录 1 条",
+      "stats": "切片已做4/25本工位 1/13闭环通过3本工位 1累计观测9全部切片3D 记录5模型 3 条",
+      "progress": "8",
+      "sliceCount": 13,
+      "recCount": 1,
+      "recs": [
+        "2026-12-30 12:00:00全真实验力学实验区mech-rec-1单摆 g 测量"
+      ],
+      "recordTag": "当前工位 · 共 1 条",
+      "slicesTag": "1/13 已做 · 1 通过",
+      "links": [
+        {
+          "key": "units",
+          "href": "模型演示.html#units",
+          "text": "实验装置模型最小单位 → 组装配方模型演示 #units ↗"
+        },
+        {
+          "key": "kit",
+          "href": "模型演示.html#kit",
+          "text": "微观粒子模型球棍 / 电子小球模型演示 #kit ↗"
+        },
+        {
+          "key": "build",
+          "href": "模型演示.html#build",
+          "text": "拼分子工坊自由拼装 → 记入记录模型演示 #build ↗"
+        },
+        {
+          "key": "family",
+          "href": "数学演示.html#family",
+          "text": "数学关系模型函数家族与层级数学演示 #family ↗"
+        },
+        {
+          "key": "shuli",
+          "href": "数学演示.html#shuli",
+          "text": "数理深潜函数 × 运动同屏数学演示 #shuli ↗"
+        },
+        {
+          "key": "shuli-adv",
+          "href": "数学演示.html#shuli-adv",
+          "text": "数理进阶函数变换 × 追及相遇数学演示 #shuli-adv ↗"
+        }
+      ],
+      "stBtns": [
+        {
+          "id": "mech",
+          "text": "力学实验区",
+          "on": true
+        },
+        {
+          "id": "elec",
+          "text": "电磁学实验区",
+          "on": false
+        },
+        {
+          "id": "optics",
+          "text": "光学实验区",
+          "on": false
+        },
+        {
+          "id": "thermal",
+          "text": "热学实验区",
+          "on": false
+        }
+      ],
+      "subjBtns": [
+        {
+          "id": "chem",
+          "text": "化学",
+          "on": false
+        },
+        {
+          "id": "bio",
+          "text": "生物",
+          "on": false
+        },
+        {
+          "id": "phy",
+          "text": "物理",
+          "on": true
+        }
+      ],
+      "sliceRows": [
+        "WL-01测量纸带的平均速度和瞬时速度未做",
+        "WL-02探究小车速度随时间变化未做",
+        "WL-03测自由落体加速度未做",
+        "WL-04弹簧弹力与形变量·胡克定律未做",
+        "WL-05滑动摩擦力未做",
+        "WL-06两个互成角度的力的合成未做",
+        "WL-07探究加速度与力、质量的关系未做",
+        "WL-08超重与失重未做",
+        "WL-09探究平抛运动的特点未做",
+        "WL-10探究向心力大小的表达式未做",
+        "WL-11验证机械能守恒定律未做",
+        "WL-16验证动量守恒定律未做",
+        "WL-17用单摆测量重力加速度g-measured · 通过观测 2 次 · 保存 2026-12-30 10:00:00"
+      ],
+      "sliceLinks": [
+        {
+          "href": "物理演示.html#wl-kinematics",
+          "text": "纸带·匀变速 ↗"
+        },
+        {
+          "href": "物理演示.html#wl-b2",
+          "text": "弹簧·摩擦力 ↗"
+        },
+        {
+          "href": "物理演示.html#wl-b3",
+          "text": "力的合成·牛二·超失重 ↗"
+        },
+        {
+          "href": "物理演示.html#wl-b4",
+          "text": "平抛·向心力·机械能 ↗"
+        },
+        {
+          "href": "物理演示.html#wl-b5",
+          "text": "动量·单摆 ↗"
+        }
+      ],
+      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "statsCols": 4,
+      "modelCols": 2,
+      "contrast": {
+        ".flterm-now b": 10.78,
+        ".flterm-stat b": 7.94,
+        ".flterm-stat span": 6.26,
+        ".flterm-model span": 6.26,
+        ".flterm-model em": 5.06,
+        ".flterm-tag": 6.26,
+        ".flterm-badge.ok": 5.57,
+        ".flterm-badge.warn": null,
+        ".flterm-rec p": 6.26,
+        ".flterm-foot p": 6.26
+      },
+      "active": null
+    },
+    "phyElec": {
+      "open": true,
+      "ariaHidden": "false",
+      "rect": {
+        "w": 448,
+        "h": 760,
+        "left": 822,
+        "top": 0,
+        "right": 1270
+      },
+      "overflow": {
+        "panelScrollW": 447,
+        "panelClientW": 447,
+        "scrollScrollW": 437,
+        "scrollClientW": 437,
+        "docScrollW": 1270,
+        "docClientW": 1270
+      },
+      "current": "当前工位电磁学实验区物理 · 工位 elec · 本工位切片 1/7 · 3D 记录 0 条",
+      "stats": "切片已做4/25本工位 1/7闭环通过3本工位 0累计观测9全部切片3D 记录5模型 3 条",
+      "progress": "14",
+      "sliceCount": 7,
+      "recCount": 3,
+      "recs": [
+        "2026-12-30 12:04:00拼分子化学分析区chem-rec-4第 4 条滴定",
+        "2026-12-30 12:03:00粒子积木化学分析区chem-rec-3第 3 条滴定",
+        "2026-12-30 12:02:00单位组装化学分析区chem-rec-2第 2 条滴定"
+      ],
+      "recordTag": "当前工位暂无 · 全库 5 条",
+      "slicesTag": "1/7 已做 · 0 通过",
+      "links": [
+        {
+          "key": "units",
+          "href": "模型演示.html#units",
+          "text": "实验装置模型最小单位 → 组装配方模型演示 #units ↗"
+        },
+        {
+          "key": "kit",
+          "href": "模型演示.html#kit",
+          "text": "微观粒子模型球棍 / 电子小球模型演示 #kit ↗"
+        },
+        {
+          "key": "build",
+          "href": "模型演示.html#build",
+          "text": "拼分子工坊自由拼装 → 记入记录模型演示 #build ↗"
+        },
+        {
+          "key": "family",
+          "href": "数学演示.html#family",
+          "text": "数学关系模型函数家族与层级数学演示 #family ↗"
+        },
+        {
+          "key": "shuli",
+          "href": "数学演示.html#shuli",
+          "text": "数理深潜函数 × 运动同屏数学演示 #shuli ↗"
+        },
+        {
+          "key": "shuli-adv",
+          "href": "数学演示.html#shuli-adv",
+          "text": "数理进阶函数变换 × 追及相遇数学演示 #shuli-adv ↗"
+        }
+      ],
+      "stBtns": [
+        {
+          "id": "mech",
+          "text": "力学实验区",
+          "on": false
+        },
+        {
+          "id": "elec",
+          "text": "电磁学实验区",
+          "on": true
+        },
+        {
+          "id": "optics",
+          "text": "光学实验区",
+          "on": false
+        },
+        {
+          "id": "thermal",
+          "text": "热学实验区",
+          "on": false
+        }
+      ],
+      "subjBtns": [
+        {
+          "id": "chem",
+          "text": "化学",
+          "on": false
+        },
+        {
+          "id": "bio",
+          "text": "生物",
+          "on": false
+        },
+        {
+          "id": "phy",
+          "text": "物理",
+          "on": true
+        }
+      ],
+      "sliceRows": [
+        "WL-12电容器的电容未做",
+        "WL-13导体电阻率的测量未做",
+        "WL-14多用电表·欧姆挡测电阻not-zeroed · 未通过观测 2 次 · 保存 2026-12-30 10:00:00",
+        "WL-15电池电动势与内阻未做",
+        "WL-20电磁感应产生条件与感应电流方向未做",
+        "WL-21变压器电压比与能量守恒未做",
+        "WL-22传感器与自动控制未做"
+      ],
+      "sliceLinks": [
+        {
+          "href": "物理演示.html#wl-b6",
+          "text": "电容·电阻率·电表·电动势 ↗"
+        },
+        {
+          "href": "物理演示.html#wl-b7",
+          "text": "折射·双缝·电磁感应·变压器 ↗"
+        },
+        {
+          "href": "物理演示.html#wl-b8",
+          "text": "传感器·气体定律 ↗"
+        }
+      ],
+      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "statsCols": 4,
+      "modelCols": 2,
+      "contrast": {
+        ".flterm-now b": 10.78,
+        ".flterm-stat b": 7.94,
+        ".flterm-stat span": 6.26,
+        ".flterm-model span": 6.26,
+        ".flterm-model em": 5.06,
+        ".flterm-tag": 6.26,
+        ".flterm-badge.ok": null,
+        ".flterm-badge.warn": 5.49,
+        ".flterm-rec p": 6.26,
+        ".flterm-foot p": 6.26
+      },
+      "active": null
+    },
+    "bio": {
+      "open": true,
+      "ariaHidden": "false",
+      "rect": {
+        "w": 448,
+        "h": 760,
+        "left": 822,
+        "top": 0,
+        "right": 1270
+      },
+      "overflow": {
+        "panelScrollW": 447,
+        "panelClientW": 447,
+        "scrollScrollW": 437,
+        "scrollClientW": 437,
+        "docScrollW": 1270,
+        "docClientW": 1270
+      },
+      "current": "当前工位生物显微区生物 · 工位 micro · 本工位切片 0/1 · 3D 记录 0 条",
+      "stats": "切片已做4/25本工位 0/1闭环通过3本工位 0累计观测9全部切片3D 记录5模型 3 条",
+      "progress": "0",
+      "sliceCount": 1,
+      "recCount": 3,
+      "recs": [
+        "2026-12-30 12:04:00拼分子化学分析区chem-rec-4第 4 条滴定",
+        "2026-12-30 12:03:00粒子积木化学分析区chem-rec-3第 3 条滴定",
+        "2026-12-30 12:02:00单位组装化学分析区chem-rec-2第 2 条滴定"
+      ],
+      "recordTag": "当前工位暂无 · 全库 5 条",
+      "slicesTag": "0/1 已做 · 0 通过",
+      "links": [
+        {
+          "key": "units",
+          "href": "模型演示.html#units",
+          "text": "实验装置模型最小单位 → 组装配方模型演示 #units ↗"
+        },
+        {
+          "key": "kit",
+          "href": "模型演示.html#kit",
+          "text": "微观粒子模型球棍 / 电子小球模型演示 #kit ↗"
+        },
+        {
+          "key": "build",
+          "href": "模型演示.html#build",
+          "text": "拼分子工坊自由拼装 → 记入记录模型演示 #build ↗"
+        },
+        {
+          "key": "family",
+          "href": "数学演示.html#family",
+          "text": "数学关系模型函数家族与层级数学演示 #family ↗"
+        },
+        {
+          "key": "shuli",
+          "href": "数学演示.html#shuli",
+          "text": "数理深潜函数 × 运动同屏数学演示 #shuli ↗"
+        },
+        {
+          "key": "shuli-adv",
+          "href": "数学演示.html#shuli-adv",
+          "text": "数理进阶函数变换 × 追及相遇数学演示 #shuli-adv ↗"
+        }
+      ],
+      "stBtns": [
+        {
+          "id": "micro",
+          "text": "生物显微区",
+          "on": true
+        }
+      ],
+      "subjBtns": [
+        {
+          "id": "chem",
+          "text": "化学",
+          "on": false
+        },
+        {
+          "id": "bio",
+          "text": "生物",
+          "on": true
+        },
+        {
+          "id": "phy",
+          "text": "物理",
+          "on": false
+        }
+      ],
+      "sliceRows": [
+        "SW植物细胞质壁分离未做"
+      ],
+      "sliceLinks": [
+        {
+          "href": "生物演示.html",
+          "text": "生物演示·质壁分离 ↗"
+        }
+      ],
+      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "statsCols": 4,
+      "modelCols": 2,
+      "contrast": {
+        ".flterm-now b": 10.78,
+        ".flterm-stat b": 7.94,
+        ".flterm-stat span": 6.26,
+        ".flterm-model span": 6.26,
+        ".flterm-model em": 5.06,
+        ".flterm-tag": 6.26,
+        ".flterm-badge.ok": null,
+        ".flterm-badge.warn": null,
+        ".flterm-rec p": 6.26,
+        ".flterm-foot p": 6.26
+      },
+      "active": "close"
+    },
+    "mobile": {
+      "open": true,
+      "ariaHidden": "false",
+      "rect": {
+        "w": 390,
+        "h": 844,
+        "left": 0,
+        "top": 0,
+        "right": 390
+      },
+      "overflow": {
+        "panelScrollW": 390,
+        "panelClientW": 390,
+        "scrollScrollW": 380,
+        "scrollClientW": 380,
+        "docScrollW": 390,
+        "docClientW": 390
+      },
+      "current": "当前工位生物显微区生物 · 工位 micro · 本工位切片 0/1 · 3D 记录 0 条",
+      "stats": "切片已做4/25本工位 0/1闭环通过3本工位 0累计观测9全部切片3D 记录5模型 3 条",
+      "progress": "0",
+      "sliceCount": 1,
+      "recCount": 3,
+      "recs": [
+        "2026-12-30 12:04:00拼分子化学分析区chem-rec-4第 4 条滴定",
+        "2026-12-30 12:03:00粒子积木化学分析区chem-rec-3第 3 条滴定",
+        "2026-12-30 12:02:00单位组装化学分析区chem-rec-2第 2 条滴定"
+      ],
+      "recordTag": "当前工位暂无 · 全库 5 条",
+      "slicesTag": "0/1 已做 · 0 通过",
+      "links": [
+        {
+          "key": "units",
+          "href": "模型演示.html#units",
+          "text": "实验装置模型最小单位 → 组装配方模型演示 #units ↗"
+        },
+        {
+          "key": "kit",
+          "href": "模型演示.html#kit",
+          "text": "微观粒子模型球棍 / 电子小球模型演示 #kit ↗"
+        },
+        {
+          "key": "build",
+          "href": "模型演示.html#build",
+          "text": "拼分子工坊自由拼装 → 记入记录模型演示 #build ↗"
+        },
+        {
+          "key": "family",
+          "href": "数学演示.html#family",
+          "text": "数学关系模型函数家族与层级数学演示 #family ↗"
+        },
+        {
+          "key": "shuli",
+          "href": "数学演示.html#shuli",
+          "text": "数理深潜函数 × 运动同屏数学演示 #shuli ↗"
+        },
+        {
+          "key": "shuli-adv",
+          "href": "数学演示.html#shuli-adv",
+          "text": "数理进阶函数变换 × 追及相遇数学演示 #shuli-adv ↗"
+        }
+      ],
+      "stBtns": [
+        {
+          "id": "micro",
+          "text": "生物显微区",
+          "on": true
+        }
+      ],
+      "subjBtns": [
+        {
+          "id": "chem",
+          "text": "化学",
+          "on": false
+        },
+        {
+          "id": "bio",
+          "text": "生物",
+          "on": true
+        },
+        {
+          "id": "phy",
+          "text": "物理",
+          "on": false
+        }
+      ],
+      "sliceRows": [
+        "SW植物细胞质壁分离未做"
+      ],
+      "sliceLinks": [
+        {
+          "href": "生物演示.html",
+          "text": "生物演示·质壁分离 ↗"
+        }
+      ],
+      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "statsCols": 2,
+      "modelCols": 2,
+      "contrast": {
+        ".flterm-now b": 10.78,
+        ".flterm-stat b": 7.94,
+        ".flterm-stat span": 6.26,
+        ".flterm-model span": 6.26,
+        ".flterm-model em": 5.06,
+        ".flterm-tag": 6.26,
+        ".flterm-badge.ok": null,
+        ".flterm-badge.warn": null,
+        ".flterm-rec p": 6.26,
+        ".flterm-foot p": 6.26
+      },
+      "active": "close"
+    },
+    "coldlightNight": {
+      "contrast": {
+        ".flterm-now b": 13.87,
+        ".flterm-stat b": 12.79,
+        ".flterm-stat span": 8.24,
+        ".flterm-model span": 8.24,
+        ".flterm-model em": 9.29,
+        ".flterm-tag": 8.24,
+        ".flterm-badge.ok": null,
+        ".flterm-badge.warn": null,
+        ".flterm-rec p": 8.24,
+        ".flterm-foot p": 8.24
+      }
+    },
+    "soviet": {
+      "contrast": {
+        ".flterm-now b": 10.79,
+        ".flterm-stat b": 8.07,
+        ".flterm-stat span": 5.87,
+        ".flterm-model span": 5.87,
+        ".flterm-model em": 4.98,
+        ".flterm-tag": 5.87,
+        ".flterm-badge.ok": null,
+        ".flterm-badge.warn": null,
+        ".flterm-rec p": 5.87,
+        ".flterm-foot p": 5.87
+      }
+    }
+  },
+  "errors": [
+    "log: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "netFailures": [
+    {
+      "url": "http://127.0.0.1:51844/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
+      "error": "net::ERR_ABORTED",
+      "blocked": ""
+    },
+    {
+      "url": "http://127.0.0.1:51844/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E5%85%A8%E7%9C%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4.html?embed=1",
+      "error": "net::ERR_ABORTED",
+      "blocked": ""
+    },
+    {
+      "url": "http://127.0.0.1:51844/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
+      "error": "net::ERR_ABORTED",
+      "blocked": ""
+    },
+    {
+      "url": "http://127.0.0.1:8090/api/asr/health",
+      "error": "net::ERR_CONNECTION_REFUSED",
+      "blocked": ""
+    }
+  ],
+  "entry": {
+    "frameReady": true,
+    "state": {
+      "open": true,
+      "current": "当前工位化学分析区化学 · 工位 bench · 本工位切片 1/1 · 3D 记录 4 条",
+      "panelW": 448,
+      "overflow": false,
+      "recCount": 3,
+      "links": 6
+    }
+  },
+  "jsErrorCount": 0,
+  "failed": [],
+  "pass": true
+}

@@ -1,6 +1,6 @@
 // 治理一键只读复核（P-400 第十九次接力）——只读汇总，不改任何文件。
 // 用法：node check-governance.mjs
-// 作用：依次运行 8 个只读子脚本（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件 / 系统工程闸门 / 提案受理台账 / 人的系统-P406 校验 / patch 队列），
+// 作用：依次运行 9 个只读子脚本（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件 / 系统工程闸门 / 提案受理台账 / 人的系统-P406 校验 / patch 队列 / Skill 草案自验），
 //       汇总为一张「治理复核总表」，输出 JSON 并落盘 result.json（仅写本目录）。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +20,7 @@ const jobs = [
   { key: 'PROPOSAL-LEDGER', script: path.join(sub, 'p400-proposal-ledger/check-ledger.mjs'), res: path.join(sub, 'p400-proposal-ledger/result.json') },
   { key: 'HUMAN-VALIDATORS', script: path.join(sub, 'p400-human-validators/check-human.mjs'), res: path.join(sub, 'p400-human-validators/result.json') },
   { key: 'PATCH-QUEUE', script: path.join(sub, 'p400-patch-queue/check-patch-queue.mjs'), res: path.join(sub, 'p400-patch-queue/result.json') },
+  { key: 'SKILL-DRAFT', script: path.join(sub, 'p400-skill-check/validate-skill-draft.mjs'), res: path.join(sub, 'p400-skill-check/result.json') },
 ];
 
 const rows = [];
@@ -40,6 +41,6 @@ for (const j of jobs) {
   });
 }
 
-const out = { date: '2026-12-29', scope: '只读汇总（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件 / SE-GATE / PROPOSAL-LEDGER / HUMAN-VALIDATORS / PATCH-QUEUE）', rows };
+const out = { date: '2026-12-29', scope: '只读汇总（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件 / SE-GATE / PROPOSAL-LEDGER / HUMAN-VALIDATORS / PATCH-QUEUE / SKILL-DRAFT）', rows };
 console.log(JSON.stringify(out, null, 2));
 fs.writeFileSync(path.join(here, 'result.json'), JSON.stringify(out, null, 2));

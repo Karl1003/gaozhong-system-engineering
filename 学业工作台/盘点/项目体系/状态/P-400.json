@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第四十六次接力",
-  "nextAction": "第四十六次接力完成：可合入 patch 队列 v1（Q1 本体契约 / Q2 计划心理卡 / Q3 人的系统入口 / Q4 减键 / Q5 P-406 方法卡与迷茫时卡 / Q6 周报信号位；D1 闸门已完成参照），机检 14 项 PASS + 反例 exit 1，并入一键复核第 8 行（PATCH-QUEUE 6）；顺手登记 P-100 两份提案触发新卡规则（外部，SE-GATE fail 1）。下一棒：Skill 自验（sz-governance-se-gate / sz-human-misconception-triage）+ C-02/C-03 案例缺口与收集模板；等总装合入工单。",
+  "updatedBy": "法依程式-大项目 第四十七次接力",
+  "nextAction": "第四十七次接力完成：Skill 草案自验器（基线 pack-skills --validate PASS 40 / FAIL 0；2 份草案 21/21 PASS；描述预算 5501/8000），修订 sz-governance-se-gate（成熟度→试跑、补产品位）与 sz-human-misconception-triage（补实测数与验收命令），并入一键复核第 9 行（SKILL-DRAFT 2）。下一棒：C-02/C-03 案例缺口与收集模板；等总装受理提案 5 → 合入 .skills 并跑 pack-skills --validate（预期 PASS 42）。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第四十六次接力-可合入patch队列.md",
+  "lastReceipt": "回执/P-400/20261230-第四十七次接力-Skill草案自验.md",
   "workItems": [
     {
       "id": "P-400-E01",

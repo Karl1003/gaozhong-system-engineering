@@ -6,8 +6,8 @@ description: 系统工程声明闸门：扫描提案与 P-400 回执，检查每
 # sz-governance-se-gate · 系统工程声明闸门
 
 - 项目号：P-400（法依程式·治理演化）
-- 成熟度：**草稿**（1 次实跑 + scratch 自测；未入产品 check-all，待 P-404 受理）
-- 脚本：`回执/P-400/deliverables/系统工程改造-20261229/check-se-declaration.mjs`（v0.2）
+- 成熟度：**试跑**（2026-12-29 已落产品 `check-all` 第 28 步 + `gate-catalog` 28 项；本草案与产品脚本同为 v0.2，已连续多轮实跑）
+- 脚本：产品 `学业工作台/应用/scripts/check-se-declaration.mjs`（v0.2）；草案 `回执/P-400/deliverables/系统工程改造-20261229/check-se-declaration.mjs`
 
 ## 输入
 
@@ -28,12 +28,13 @@ description: 系统工程声明闸门：扫描提案与 P-400 回执，检查每
 2. 跑 `node check-se-declaration.mjs`（带路径，见下）。
 3. 读末行 JSON：`fail>0` 先修卡；`legacyMissing` 只告警。
 4. 把 `result.json` 留在交付目录作证据；回执写退出码与数字。
-5. 入产品：主线受理 `提案/P-404-20261229-系统工程闸门入check-all.md`（check-all 第 29 项 + 配退第 17 项）。
+5. 入产品（已完成 2026-12-29）：`应用/scripts/check-se-declaration.mjs` + `check-all.ps1` 第 28 步 + `gate-catalog.json` 28 项（原载荷观察并入 `check-budget.mjs` 只 WARN）。
 
 ## 自动化命令
 
 ```
-node "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/check-se-declaration.mjs"; echo $?
+node "学业工作台/应用/scripts/check-se-declaration.mjs"; echo $?          # 产品位
+node "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/check-se-declaration.mjs"; echo $?   # 草案位
 ```
 
 ## 数据反馈字段
@@ -47,7 +48,8 @@ node "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程
 ## 验收命令
 
 ```
-node …/check-se-declaration.mjs; echo $?      # 期望 fail 0、exit 0
+node 学业工作台/应用/scripts/check-se-declaration.mjs; echo $?      # 期望 fail 0、exit 0（产品位）
+node …/check-se-declaration.mjs; echo $?      # 草案位
 # 反例（scratch）：造 20261230-测试.md 只写“定边界” → 期望 FAIL、exit 1
 ```
 

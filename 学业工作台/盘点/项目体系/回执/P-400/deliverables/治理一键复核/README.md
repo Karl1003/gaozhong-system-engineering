@@ -5,7 +5,7 @@
 
 ## 1. 是什么
 
-`check-governance.mjs` 依次运行 8 个只读子脚本并汇总成一张表（第二十九次接力扩到 6 个；第四十一次接力扩到 7 个；第四十六次接力扩到 8 个）：
+`check-governance.mjs` 依次运行 9 个只读子脚本并汇总成一张表（第二十九次接力扩到 6 个；第四十一次扩到 7 个；第四十六次扩到 8 个；第四十七次扩到 9 个）：
 
 | 子脚本 | 覆盖 | 目录 |
 | --- | --- | --- |
@@ -17,6 +17,7 @@
 | `p400-proposal-ledger/check-ledger.mjs` | 提案受理台账（7 份提案：五步三刀/命令/受理方） | `subagents/p400-proposal-ledger/` |
 | `p400-human-validators/check-human.mjs` | 人的系统 / P-406 校验：计划心理卡 13 张、方法卡 6 张、交叉引用 5 项、推荐自测 7/7、落盘自测 12/12、信号/周报联调 12/12、迷茫入口原型 10 项 | `subagents/p400-human-validators/` |
 | `p400-patch-queue/check-patch-queue.mjs` | 可合入 patch 队列（Q1—Q6：源件存在、依赖顺序、验收命令脚本存在、回滚点、done 证据） | `subagents/p400-patch-queue/` |
+| `p400-skill-check/validate-skill-draft.mjs` | Skill 草案自验（2 份：frontmatter/10 节/无废件/草案位/描述预算）+ `.skills` 基线 `pack-skills --validate` | `subagents/p400-skill-check/` |
 
 ## 2. 怎么跑
 
@@ -31,13 +32,13 @@ node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-400\del
 
 | 命令 | 预期 |
 | --- | --- |
-| `node 学业工作台/盘点/项目体系/回执/P-400/deliverables/治理一键复核/check-governance.mjs` | exit 0；8 行 `ok:true` |
+| `node 学业工作台/盘点/项目体系/回执/P-400/deliverables/治理一键复核/check-governance.mjs` | exit 0；9 行 `ok:true` |
 | `node 学业工作台/盘点/项目体系/relay-dispatch.mjs --check` | PASS（50/249/46/0） |
 | `node 学业工作台/法/执行器/合宪自检.mjs --json` | `pass: true` |
 
 ## 4. 数据反馈字段
 
-- 每行：`key`（P403-P0 / P402-P210 / P405-HANDOFF / P404-PREREQ / SE-GATE / PROPOSAL-LEDGER / HUMAN-VALIDATORS / PATCH-QUEUE）、`ok`、`exit`、`items`、`summary`、`verdicts`。
+- 每行：`key`（P403-P0 / P402-P210 / P405-HANDOFF / P404-PREREQ / SE-GATE / PROPOSAL-LEDGER / HUMAN-VALIDATORS / PATCH-QUEUE / SKILL-DRAFT）、`ok`、`exit`、`items`、`summary`、`verdicts`。
 - 复用：下次接力直接跑本脚本即可得到「治理复核总表」，无需重写。
 
 ## 5. 状态块
@@ -45,7 +46,7 @@ node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-400\del
 | 字段 | 内容 |
 | --- | --- |
 | 已用编号 | 无 |
-| 已定粒度 | 8 子脚本 → 1 总表 |
+| 已定粒度 | 9 子脚本 → 1 总表 |
 | 已用词表 | 一键复核、只读汇总、总表、verdicts |
 | 已定边界 | 只读；只写 `deliverables/治理一键复核/` 与子目录 result.json |
 | 对齐声明 | 汇总第十四至十七次接力只读复核 |

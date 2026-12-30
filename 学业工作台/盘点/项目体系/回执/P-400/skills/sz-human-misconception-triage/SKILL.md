@@ -6,7 +6,7 @@ description: P-406 迷茫分型与走卡：6 类自查（每类 3 问）→ 推�
 # sz-human-misconception-triage · 迷茫分型与走卡
 
 - 项目号：P-406（心志与动力支持）· 草案由 P-400 代出（2026-12-30）
-- 成熟度：**草稿**（自测 6/6 + 交叉校验 5 项 + 方法卡校验 12 项；未落产品）
+- 成熟度：**草稿**（推荐自测 7/7 + 交叉校验 5 项 + 方法卡 12 项 + 原型静态 10 项 + 浏览器 9 用例 + 联调 12/12；未落产品）
 - 目录：`回执/P-400/deliverables/P-406-迷茫入口-20261230/`
 
 ## 输入
@@ -49,7 +49,9 @@ node 回执/P-400/deliverables/人的系统-落位与接入-20261229/human-signa
 ```
 node …/P-406-迷茫入口-20261230/validate-method-cards.mjs   # ok:true 12 项
 node …/P-406-迷茫入口-20261230/validate-cross-links.mjs    # ok:true 5 项
-node …/P-406-迷茫入口-20261230/recommend.mjs --selftest    # 6/6
+node …/P-406-迷茫入口-20261230/recommend.mjs --selftest    # 7/7
+node …/P-406-迷茫入口-20261230/validate-entry-prototype.mjs  # 10 项
+node …/人的系统-落位与接入-20261229/selftest-human-pipeline.mjs  # 12/12
 ```
 
 ## 常见坑

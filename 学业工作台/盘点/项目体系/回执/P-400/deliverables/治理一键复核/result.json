@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "scope": "只读汇总（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件 / SE-GATE / PROPOSAL-LEDGER / HUMAN-VALIDATORS / PATCH-QUEUE）",
+  "scope": "只读汇总（P-403 P0 / P-402-P210 / P-405 移交单 / P-404 前置条件 / SE-GATE / PROPOSAL-LEDGER / HUMAN-VALIDATORS / PATCH-QUEUE / SKILL-DRAFT）",
   "rows": [
     {
       "key": "P403-P0",
@@ -97,10 +97,10 @@
       "key": "SE-GATE",
       "ok": false,
       "exit": 1,
-      "items": 55,
+      "items": 56,
       "summary": {
-        "total": 55,
-        "newCards": 11,
+        "total": 56,
+        "newCards": 12,
         "fail": 1,
         "legacy": 44,
         "legacyMissing": 33
@@ -159,6 +159,7 @@
         "回执\\P-400\\20261230-第四十三次接力-迷茫入口原型与浏览器实测.md:new/ok",
         "回执\\P-400\\20261230-第四十二次接力-信号周报联调与两用户隔离.md:new/ok",
         "回执\\P-400\\20261230-第四十五次接力-使用说明与样例周报.md:new/ok",
+        "回执\\P-400\\20261230-第四十六次接力-可合入patch队列.md:new/ok",
         "回执\\P-400\\20261230-第四十四次接力-提案受理与受理包v2.md:new/ok",
         "回执\\P-400\\20261230-第四十次接力-P406深化引用校验与推荐函数.md:new/ok"
       ]
@@ -213,6 +214,19 @@
         "Q4:open",
         "Q5:open",
         "Q6:open"
+      ]
+    },
+    {
+      "key": "SKILL-DRAFT",
+      "ok": true,
+      "exit": 0,
+      "items": 2,
+      "summary": {
+        "total": 21
+      },
+      "verdicts": [
+        "",
+        ""
       ]
     }
   ]

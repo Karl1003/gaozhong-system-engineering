@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-30",
+  "ok": true,
+  "rows": [
+    {
+      "skill": "sz-governance-se-gate",
+      "name": "sz-governance-se-gate",
+      "descLen": 175,
+      "sectionsMissing": 0,
+      "junk": 0,
+      "scripts": 0
+    },
+    {
+      "skill": "sz-human-misconception-triage",
+      "name": "sz-human-misconception-triage",
+      "descLen": 172,
+      "sectionsMissing": 0,
+      "junk": 0,
+      "scripts": 0
+    }
+  ],
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "基线：.skills pack-skills --validate PASS",
+      "ok": true,
+      "detail": "技能校验：PASS 40 / FAIL 0（描述 5154/8000 字符）"
+    },
+    {
+      "name": "草案目录存在且 ≥2 个 Skill",
+      "ok": true,
+      "detail": "sz-governance-se-gate,sz-human-misconception-triage"
+    },
+    {
+      "name": "[sz-governance-se-gate] 有 SKILL.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[sz-governance-se-gate] frontmatter name 与目录名一致",
+      "ok": true,
+      "detail": "sz-governance-se-gate"
+    },
+    {
+      "name": "[sz-governance-se-gate] name 形如 sz-<domain>-<action>（3—4 段小写连字符）",
+      "ok": true,
+      "detail": "sz-governance-se-gate"
+    },
+    {
+      "name": "[sz-governance-se-gate] description ≤400 字符",
+      "ok": true,
+      "detail": "175"
+    },
+    {
+      "name": "[sz-governance-se-gate] 必含 10 节（项目号/成熟度/输入/输出/步骤/自动化/反馈/来源/验收/坑）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[sz-governance-se-gate] 无废件（README/CHANGELOG/*.tmp/*.bak）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[sz-governance-se-gate] scripts/*.mjs 语法通过（无脚本则跳过）",
+      "ok": true,
+      "detail": "无 scripts"
+    },
+    {
+      "name": "[sz-governance-se-gate] scripts 无盘符绝对路径",
+      "ok": true,
+      "detail": "无 scripts"
+    },
+    {
+      "name": "[sz-governance-se-gate] 仍为草案位（未进 .skills）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[sz-human-misconception-triage] 有 SKILL.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[sz-human-misconception-triage] frontmatter name 与目录名一致",
+      "ok": true,
+      "detail": "sz-human-misconception-triage"
+    },
+    {
+      "name": "[sz-human-misconception-triage] name 形如 sz-<domain>-<action>（3—4 段小写连字符）",
+      "ok": true,
+      "detail": "sz-human-misconception-triage"
+    },
+    {
+      "name": "[sz-human-misconception-triage] description ≤400 字符",
+      "ok": true,
+      "detail": "172"
+    },
+    {
+      "name": "[sz-human-misconception-triage] 必含 10 节（项目号/成熟度/输入/输出/步骤/自动化/反馈/来源/验收/坑）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[sz-human-misconception-triage] 无废件（README/CHANGELOG/*.tmp/*.bak）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[sz-human-misconception-triage] scripts/*.mjs 语法通过（无脚本则跳过）",
+      "ok": true,
+      "detail": "无 scripts"
+    },
+    {
+      "name": "[sz-human-misconception-triage] scripts 无盘符绝对路径",
+      "ok": true,
+      "detail": "无 scripts"
+    },
+    {
+      "name": "[sz-human-misconception-triage] 仍为草案位（未进 .skills）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "描述预算：.skills 基线 + 草案 ≤ 8000 字符",
+      "ok": true,
+      "detail": "5154 + 347 = 5501"
+    }
+  ]
+}

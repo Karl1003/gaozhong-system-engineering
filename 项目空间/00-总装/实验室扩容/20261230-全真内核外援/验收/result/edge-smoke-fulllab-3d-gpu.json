@@ -1,0 +1,418 @@
+{
+  "page": "/项目空间/00-总装/实验室扩容/20261230-全真内核外援/交付/demo-fulllab-3d.html",
+  "gpu": "Edge 默认（未禁用 GPU）",
+  "method": "Edge headless --disable-gpu（软件合成），1280×760 视口；按键经 CDP Input.dispatchKeyEvent；帧率 = 120 个 rAF 间隔 + 内核 EMA + bench(60) 同步耗时",
+  "steps": {
+    "loaded": {
+      "core": "1.0.0",
+      "world": "1.0.0",
+      "fp": "1.0.0",
+      "physics": "1.0.0",
+      "singleSource": {
+        "source": "window.FullLabPhysics",
+        "g": 9.8,
+        "hc": 1240
+      }
+    },
+    "opened": true,
+    "stationsChem": 6,
+    "W_move": {
+      "from": [
+        7.5,
+        8.95
+      ],
+      "to": [
+        7.5,
+        8.243
+      ],
+      "moved": 0.707,
+      "pass": true
+    },
+    "E_turnRight": {
+      "before": -1.571,
+      "after": -0.571,
+      "pass": true
+    },
+    "Q_turnLeft": {
+      "after": -1.831,
+      "pass": true
+    },
+    "RF_pitch": {
+      "up": 0.409,
+      "down": -0.005,
+      "pass": true
+    },
+    "A_strafe": {
+      "x": 6.475,
+      "pass": true
+    },
+    "Digit2_bio": {
+      "subject": "bio",
+      "stations": 6,
+      "pass": true
+    },
+    "Digit3_phy": {
+      "subject": "phy",
+      "stations": 7,
+      "pass": true
+    },
+    "C_autoPpe": {
+      "ppe": {
+        "goggles": true,
+        "coat": true
+      },
+      "pass": true
+    },
+    "H_help": {
+      "openAfterH": true,
+      "closedAfterH2": true,
+      "pass": true
+    },
+    "M_map": {
+      "hidden": true,
+      "css": false,
+      "pass": true
+    },
+    "G_overhead": {
+      "overhead": true,
+      "back": true,
+      "pass": true
+    },
+    "T_perf": {
+      "perfHud": true,
+      "pass": true
+    },
+    "L_labels": {
+      "labelsOn": false,
+      "pass": true
+    },
+    "P_pause": {
+      "paused": true,
+      "pass": true
+    },
+    "pick19": {
+      "total": 19,
+      "pass": 19,
+      "detail": [
+        {
+          "subject": "chem",
+          "id": "ppe",
+          "target": true,
+          "note": true,
+          "noteLen": 36,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "chem",
+          "id": "bench",
+          "target": true,
+          "note": true,
+          "noteLen": 31,
+          "annot": true,
+          "devices": 5,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "chem",
+          "id": "hood",
+          "target": true,
+          "note": true,
+          "noteLen": 39,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "chem",
+          "id": "instrument",
+          "target": true,
+          "note": true,
+          "noteLen": 32,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "chem",
+          "id": "store",
+          "target": true,
+          "note": true,
+          "noteLen": 37,
+          "annot": true,
+          "devices": 3,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "chem",
+          "id": "safety",
+          "target": true,
+          "note": true,
+          "noteLen": 27,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "bio",
+          "id": "ppe",
+          "target": true,
+          "note": true,
+          "noteLen": 36,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "bio",
+          "id": "prep",
+          "target": true,
+          "note": true,
+          "noteLen": 34,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "bio",
+          "id": "micro",
+          "target": true,
+          "note": true,
+          "noteLen": 36,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "bio",
+          "id": "culture",
+          "target": true,
+          "note": true,
+          "noteLen": 33,
+          "annot": true,
+          "devices": 5,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "bio",
+          "id": "wash",
+          "target": true,
+          "note": true,
+          "noteLen": 25,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "bio",
+          "id": "safety",
+          "target": true,
+          "note": true,
+          "noteLen": 27,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "phy",
+          "id": "ppe",
+          "target": true,
+          "note": true,
+          "noteLen": 36,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "phy",
+          "id": "mech",
+          "target": true,
+          "note": true,
+          "noteLen": 27,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "phy",
+          "id": "elec",
+          "target": true,
+          "note": true,
+          "noteLen": 28,
+          "annot": true,
+          "devices": 6,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "phy",
+          "id": "optics",
+          "target": true,
+          "note": true,
+          "noteLen": 33,
+          "annot": true,
+          "devices": 5,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "phy",
+          "id": "thermal",
+          "target": true,
+          "note": true,
+          "noteLen": 28,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "phy",
+          "id": "modern",
+          "target": true,
+          "note": true,
+          "noteLen": 39,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        },
+        {
+          "subject": "phy",
+          "id": "safety",
+          "target": true,
+          "note": true,
+          "noteLen": 29,
+          "annot": true,
+          "devices": 4,
+          "panel": true,
+          "closed": true,
+          "notesClosed": true,
+          "pass": true
+        }
+      ]
+    },
+    "physicsElec": {
+      "I": {
+        "label": "电流 I",
+        "value": "0.300",
+        "unit": "A"
+      },
+      "P": {
+        "label": "电功率 P",
+        "value": "0.900",
+        "unit": "W"
+      },
+      "needleA": 0.5
+    }
+  },
+  "perf": {
+    "viewport": "960×540",
+    "raf": {
+      "frames": 120,
+      "avgMs": 70.39,
+      "p50Ms": 72.7,
+      "p95Ms": 78.8,
+      "fpsFromAvg": 14.2
+    },
+    "kernel": {
+      "fps": 56.6,
+      "frameMs": 17.66,
+      "renderMs": 5.2,
+      "faces": 954,
+      "width": 960,
+      "height": 540,
+      "scale": 1
+    },
+    "bench": {
+      "frames": 60,
+      "avgMs": 4.54,
+      "facesPerFrame": 954,
+      "width": 960,
+      "height": 540,
+      "rafFps": 56.6,
+      "rafFrameMs": 17.66
+    },
+    "canvas": {
+      "cssW": 960,
+      "cssH": 540,
+      "pxW": 960,
+      "pxH": 540
+    },
+    "kernelAfterProbe": {
+      "fps": 42.5,
+      "frameMs": 23.56,
+      "renderMs": 4.2,
+      "faces": 954,
+      "scale": 1
+    },
+    "rafBaselineBlank": {
+      "frames": 120,
+      "avgMs": 6.06,
+      "p50Ms": 6.1,
+      "p95Ms": 6.1,
+      "fpsFromAvg": 164.9
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": {
+    "steps": true,
+    "pick19": true,
+    "errors": true
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三维建模 · 键角与分子构型样板 v1</title>
+<style>body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f6f7fb;color:#1c2333}
+header{padding:16px 24px;background:#fff;border-bottom:1px solid #cfd6e4}h1{margin:0;font-size:21px}
+main{display:grid;gap:16px;padding:16px 24px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:#fff;border:1px solid #cfd6e4;border-radius:12px;padding:14px}h2{margin:0 0 8px;font-size:17px}
+canvas{width:100%;height:380px;display:block;background:#fff}
+.note{font-size:13px;color:#5a6478;margin:6px 0 0}
+button{min-height:44px;padding:0 12px;border:1px solid #2f6fed;background:#fff;color:#2f6fed;border-radius:8px;font-size:15px;margin:0 6px 6px 0}
+button.on{background:#2f6fed;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #cfd6e4;padding:4px 6px;text-align:center}</style></head><body>
+<header><h1>三维建模 · 常见分子构型与键角（样板 v1）</h1></header>
+<main>
+<section class="card"><h2>球棍模型（可拖拽旋转）</h2>
+<div id="btns"></div><canvas id="c" width="700" height="560"></canvas>
+<p class="note">拖拽旋转视角；右键或按钮切换分子。</p></section>
+<section class="card"><h2>构型表</h2><table id="tb"></table>
+<p class="note">键角由向量夹角计算，accept.mjs 机检与理论值一致。</p></section>
+</main>
+<script>
+const R=0.87;
+const MOL={
+ H2O:{name:'水 H₂O',center:'O',vsepr:'V 形（sp³ 杂化，2 对孤对电子）',angle:104.5,atoms:[{e:'O',p:[0,0,0]},{e:'H',p:[Math.sin(52.25*Math.PI/180)*R,Math.cos(52.25*Math.PI/180)*R,0]},{e:'H',p:[-Math.sin(52.25*Math.PI/180)*R,Math.cos(52.25*Math.PI/180)*R,0]}]},
+ CH4:{name:'甲烷 CH₄',center:'C',vsepr:'正四面体（sp³）',angle:109.5,atoms:[{e:'C',p:[0,0,0]},{e:'H',p:[0,0,1]},{e:'H',p:[0.9428,0,-0.3333]},{e:'H',p:[-0.4714,0.8165,-0.3333]},{e:'H',p:[-0.4714,-0.8165,-0.3333]}]},
+ CO2:{name:'二氧化碳 CO₂',center:'C',vsepr:'直线形（sp）',angle:180,atoms:[{e:'C',p:[0,0,0]},{e:'O',p:[1,0,0]},{e:'O',p:[-1,0,0]}]},
+ NH3:{name:'氨 NH₃',center:'N',vsepr:'三角锥（sp³，1 对孤对电子）',angle:107,atoms:[{e:'N',p:[0,0,0]},{e:'H',p:[0.872,0,0.35]},{e:'H',p:[-0.436,0.755,0.35]},{e:'H',p:[-0.436,-0.755,0.35]}]},
+ C2H4:{name:'乙烯 C₂H₄',center:'C',vsepr:'平面形（sp²）',angle:120,atoms:[{e:'C',p:[0.67,0,0]},{e:'C',p:[-0.67,0,0]},{e:'H',p:[1.215,0.944,0]},{e:'H',p:[1.215,-0.944,0]},{e:'H',p:[-1.215,0.944,0]},{e:'H',p:[-1.215,-0.944,0]}]},
+ BF3:{name:'三氟化硼 BF₃',center:'B',vsepr:'平面三角形（sp²）',angle:120,atoms:[{e:'B',p:[0,0,0]},{e:'F',p:[1,0,0]},{e:'F',p:[-0.5,0.866,0]},{e:'F',p:[-0.5,-0.866,0]}]}
+};
+const COL={O:'#e03131',H:'#f8f9fa',C:'#343a40',N:'#1971c2',F:'#2f9e44',B:'#f08c00'},RAD={O:30,H:18,C:26,N:28,F:26,B:30};
+let cur='H2O',rx=0.35,ry=0.6;
+function ang(m){const c=m.atoms.find(a=>a.e===m.center)||m.atoms[0];const vs=m.atoms.filter(a=>a!==c&&Math.hypot(a.p[0]-c.p[0],a.p[1]-c.p[1],a.p[2]-c.p[2])<1.75).map(a=>[a.p[0]-c.p[0],a.p[1]-c.p[1],a.p[2]-c.p[2]]);
+ let mx=0;for(let i=0;i<vs.length;i++)for(let j=i+1;j<vs.length;j++){const a=vs[i],b=vs[j];const d=(a[0]*b[0]+a[1]*b[1]+a[2]*b[2])/(Math.hypot(...a)*Math.hypot(...b));mx=Math.max(mx,Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI);}return mx;}
+function draw(){const m=MOL[cur],cv=document.getElementById('c'),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ const cx=cv.width/2,cy=cv.height/2,S=150;const pj=a=>{const x=a[0]*Math.cos(ry)+a[2]*Math.sin(ry),z=-a[0]*Math.sin(ry)+a[2]*Math.cos(ry);const y=a[1]*Math.cos(rx)-z*Math.sin(rx),zz=a[1]*Math.sin(rx)+z*Math.cos(rx);const k=1/(1-zz*0.25);return{x:cx+x*S*k,y:cy-y*S*k,z:zz};};
+ const ps=m.atoms.map(a=>({a,p:pj(a.p)})).sort((u,v)=>u.p.z-v.p.z);
+ for(const A of ps)for(const B of ps)if(A!==B){g.strokeStyle='#868e96';g.lineWidth=8;g.beginPath();g.moveTo(A.p.x,A.p.y);g.lineTo(B.p.x,B.p.y);g.stroke();}
+ for(const A of ps){const r=RAD[A.a.e]||20;g.fillStyle=COL[A.a.e]||'#868e96';g.beginPath();g.arc(A.p.x,A.p.y,r,0,7);g.fill();g.fillStyle='#fff';g.font='bold 15px sans-serif';g.fillText(A.a.e,A.p.x-6,A.p.y+5);}
+ g.fillStyle='#1c2333';g.font='16px sans-serif';g.fillText(m.name+' · 键角 '+ang(m).toFixed(1)+'°',14,28);
+ const tb=document.getElementById('tb');tb.innerHTML='<tr><th>分子</th><th>构型</th><th>键角</th></tr>'+Object.keys(MOL).map(k=>{const q=MOL[k];return '<tr><td>'+q.name+'</td><td>'+q.vsepr+'</td><td>'+ang(q).toFixed(1)+'°</td></tr>';}).join('');
+ window.__vsepr={MOL,ang};}
+const btns=document.getElementById('btns');for(const k of Object.keys(MOL)){const b=document.createElement('button');b.textContent=MOL[k].name;b.className=k===cur?'on':'';b.onclick=()=>{cur=k;[...btns.children].forEach(c=>c.className='');b.className='on';draw();};btns.appendChild(b);}
+let drag=false,lx=0,ly=0;const cv=document.getElementById('c');
+cv.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;};window.onpointerup=()=>drag=false;
+cv.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-lx)*0.01;rx+=(e.clientY-ly)*0.01;lx=e.clientX;ly=e.clientY;draw();};
+draw();
+</script></body></html>

@@ -1,0 +1,86 @@
+{
+  "schema": "shouzhong/p200/p210-adoption-pack-dryrun/v0.1",
+  "date": "2026-12-30",
+  "mode": "Option B（全 43 块：34 replace + 6 create + 3 replace 属方案B对齐块）",
+  "counts": {
+    "blocks": 43,
+    "replace": 37,
+    "create": 6,
+    "targets": 9
+  },
+  "officialChanged": [],
+  "officialRunCards": [],
+  "checks": [
+    {
+      "name": "dryrun check-p210-reconcile",
+      "ok": true,
+      "out": "check-p210-reconcile: PASS 六节 links=52（可用21/待修17/待接1/无配套13），九面=54（有据52/缺口2）"
+    },
+    {
+      "name": "dryrun run-card SX-4-4",
+      "ok": true,
+      "out": "check-run-cards: PASS 运行卡 1/1（--only=SX-4-4）\n - SX-4-4：字段齐全（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单）｜links 5（2/2/1/0）与 v1.1 一致｜来源路径全部存在｜无编造 id"
+    },
+    {
+      "name": "dryrun state P-212",
+      "ok": true,
+      "out": "P-212-E01/P-212-E05=进行中 updatedAt=2026-12-30"
+    },
+    {
+      "name": "dryrun run-card WL-3-4",
+      "ok": true,
+      "out": "check-run-cards: PASS 运行卡 1/1（--only=WL-3-4）\n - WL-3-4：字段齐全（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单）｜links 10（3/4/0/3）与 v1.1 一致｜来源路径全部存在｜无编造 id"
+    },
+    {
+      "name": "dryrun state P-214",
+      "ok": true,
+      "out": "P-214-E01/P-214-E05=进行中 updatedAt=2026-12-30"
+    },
+    {
+      "name": "dryrun run-card YW-1-1",
+      "ok": true,
+      "out": "check-run-cards: PASS 运行卡 1/1（--only=YW-1-1）\n - YW-1-1：字段齐全（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单）｜links 4（1/0/0/3）与 v1.1 一致｜来源路径全部存在｜无编造 id"
+    },
+    {
+      "name": "dryrun state P-211",
+      "ok": true,
+      "out": "P-211-E01/P-211-E04=进行中 updatedAt=2026-12-30"
+    },
+    {
+      "name": "dryrun run-card YY-0-2",
+      "ok": true,
+      "out": "check-run-cards: PASS 运行卡 1/1（--only=YY-0-2）\n - YY-0-2：字段齐全（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单）｜links 4（0/0/0/4）与 v1.1 一致｜来源路径全部存在｜无编造 id"
+    },
+    {
+      "name": "dryrun state P-213",
+      "ok": true,
+      "out": "P-213-E01/P-213-E04=进行中 updatedAt=2026-12-30"
+    },
+    {
+      "name": "dryrun run-card HX-1-2",
+      "ok": true,
+      "out": "check-run-cards: PASS 运行卡 1/1（--only=HX-1-2）\n - HX-1-2：字段齐全（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单）｜links 16（9/6/0/1）与 v1.1 一致｜来源路径全部存在｜无编造 id"
+    },
+    {
+      "name": "dryrun state P-215",
+      "ok": true,
+      "out": "P-215-E01/P-215-E05=进行中 updatedAt=2026-12-30"
+    },
+    {
+      "name": "dryrun run-card SW-1-2",
+      "ok": true,
+      "out": "check-run-cards: PASS 运行卡 1/1（--only=SW-1-2）\n - SW-1-2：字段齐全（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单）｜links 13（6/5/0/2）与 v1.1 一致｜来源路径全部存在｜无编造 id"
+    },
+    {
+      "name": "dryrun state P-216",
+      "ok": true,
+      "out": "P-216-E01/P-216-E05=进行中 updatedAt=2026-12-30"
+    },
+    {
+      "name": "dryrun state P-210",
+      "ok": true,
+      "out": "updatedAt=2026-12-30 nextActionMatch=true"
+    }
+  ],
+  "ok": true
+}

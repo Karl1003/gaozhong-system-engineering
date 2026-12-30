@@ -113,6 +113,19 @@ if (fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210题卡映
   if ((qmap.sections || []).some((s) => s.directHitNow !== false)) errors.push('P-210 题卡映射建议不得声称直接命中');
 }
 
+for (const rel of [
+  '回执/P-200/adoption-pack-dryrun-20261230/run-dryrun.mjs',
+  '回执/P-200/adoption-pack-dryrun-20261230/dryrun-result.json',
+  '回执/P-200/adoption-pack-dryrun-20261230/DRYRUN-REPORT.md'
+]) if (!fs.existsSync(path.join(root, rel))) errors.push(`缺采纳包演练文件 ${rel}`);
+if (fs.existsSync(path.join(root, '回执/P-200/adoption-pack-dryrun-20261230/dryrun-result.json'))) {
+  const dr = json('回执/P-200/adoption-pack-dryrun-20261230/dryrun-result.json');
+  if (dr.schema !== 'shouzhong/p200/p210-adoption-pack-dryrun/v0.1' || dr.ok !== true) errors.push('采纳包演练未通过或 schema 不符');
+  if (dr.counts?.blocks !== 43 || dr.counts?.replace !== 37 || dr.counts?.create !== 6 || dr.counts?.targets !== 9) errors.push(`采纳包演练计数不符 ${JSON.stringify(dr.counts)}`);
+  if ((dr.officialChanged || []).length !== 0 || (dr.officialRunCards || []).length !== 0) errors.push('采纳包演练声称改动了正式文件/生成了正式运行卡');
+  if ((dr.checks || []).length !== 14 || (dr.checks || []).some((c) => !c.ok)) errors.push('采纳包演练检查不是 14/14 PASS');
+}
+
 if (errors.length) { console.error('FAIL:', errors.join(' ; ')); process.exit(1); }
 console.log(`check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则`);
 console.log(`六科回执: ${subjReceipts.join(' | ')}`);

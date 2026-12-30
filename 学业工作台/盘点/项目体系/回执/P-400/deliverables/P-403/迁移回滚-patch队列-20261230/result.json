@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-30",
+  "ok": true,
+  "passed": 23,
+  "total": 23,
+  "facts": {
+    "projects": 50,
+    "elements": 249,
+    "mismatch": 39,
+    "depEmpty": 50,
+    "ifEmpty": 4,
+    "ledger": "6.0.1-M5D178",
+    "appVersion": "6.1.0-M5D179",
+    "contracts": 14,
+    "noV": 11,
+    "noO": 14,
+    "gates": 28,
+    "ph": 1,
+    "noCwd": 28,
+    "toolMods": 22
+  },
+  "checks": [
+    {
+      "name": "schema/id/from/date/basis 齐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "items 15 项、order 1..15 严格递增",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "id 唯一且为 M0—M14",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每项都有 risk/rollbackPoint/action/acceptanceCommand/owner/targets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "优先级取值合法且分布 P0=5 / P1=9 / P2=1 与 summary 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每项都写了回滚点（含 revert / 临时目录 / 删除 之一）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "机检缺口 #0—#11 全部被覆盖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dependsOn 只引用本队列 id 且不自环",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "status 取值合法；已出补丁 = M6、M7",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 项目总表 50 项目 / 249 元素",
+      "ok": true,
+      "detail": "50/249"
+    },
+    {
+      "name": "F2 总表 status 与状态文件不一致数 = 39（实时）",
+      "ok": true,
+      "detail": "39"
+    },
+    {
+      "name": "F3 dependsOn 空 = 50、interfaces 空 = 4（实时）",
+      "ok": true,
+      "detail": "50/4"
+    },
+    {
+      "name": "F4 ledger 版本 ≠ VERSION（实时）",
+      "ok": true,
+      "detail": "6.0.1-M5D178 vs 6.1.0-M5D179"
+    },
+    {
+      "name": "F5 product-manifest 计数：Q0 未合入（1881/1327）或已合入（1670/1947/2072）",
+      "ok": true,
+      "detail": "{\"views\":16,\"boards\":43,\"cards\":1881,\"visibleCards\":1881,\"hiddenCards\":0,\"terms\":656,\"questions\":1327,\"models\":88}"
+    },
+    {
+      "name": "F5b 若 Q0 已合入则 M6 不应仍为「待合入」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F6 契约 14 份：Q0b 未合入（缺 version 11 / 缺 owner 14）或已合入（0/0）",
+      "ok": true,
+      "detail": "14: noV=11 noO=14"
+    },
+    {
+      "name": "F6b 若 Q0b 已合入则 M7 不应仍为「待合入」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F7 gate-catalog 28 门、占位 1、无 cwd 28（实时）",
+      "ok": true,
+      "detail": "28/1/28"
+    },
+    {
+      "name": "F8 module-contract tool.* 模块 22 个（实时）",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "F9 scripts/check-bridges.mjs 不存在（实时）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F10 migrate-state.mjs 无 backup/rollback（实时）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F11 应用/docs/迁移台账.md 尚不存在（M0 待办）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F12 check-connect 两处锚点各唯一 1 次（M7/M14 前提）",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

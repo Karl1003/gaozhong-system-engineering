@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-30",
+  "scope": "人的系统 / P-406 校验（5 个只读脚本）",
+  "ok": true,
+  "rows": [
+    {
+      "name": "计划/心理卡校验",
+      "ok": true,
+      "exit": 0,
+      "summary": {
+        "ok": true,
+        "psychCards": 13
+      }
+    },
+    {
+      "name": "方法卡校验",
+      "ok": true,
+      "exit": 0,
+      "summary": {
+        "ok": true,
+        "cards": 6
+      }
+    },
+    {
+      "name": "交叉引用校验",
+      "ok": true,
+      "exit": 0,
+      "summary": {
+        "ok": true,
+        "rows": 6
+      }
+    },
+    {
+      "name": "推荐函数自测",
+      "ok": true,
+      "exit": 0,
+      "summary": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    {
+      "name": "落盘存储自测",
+      "ok": true,
+      "exit": 0,
+      "summary": {
+        "passed": 12,
+        "total": 12
+      }
+    }
+  ]
+}

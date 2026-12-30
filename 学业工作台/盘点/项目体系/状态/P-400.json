@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第四十次接力",
-  "nextAction": "第四十次接力完成（继续深入，先方案后动手）：P-406 深化——06 深化方案、recommend.mjs（规则推荐，自测 6/6：无记录兜底/精力≤2→疲惫 M-04/答案频次+优先级）、validate-cross-links.mjs（02↔05↔04 5 项 PASS，2 反例 exit 1）、05 每卡加 recordHint（method/change/state/plan）、validate-method-cards 11 项 PASS。下一棒：写窗解除后落页面与 content/learning（计划/心理 13 张 + 方法卡 6 张）；recommend 接 human-weekly 的 state 记录；案例 C-01 结果回填；本体表/接口契约、人的系统入口补丁、减键补丁待落产品。",
+  "updatedBy": "法依程式-大项目 第四十一次接力",
+  "nextAction": "第四十一次接力完成（先方案后动手，连续推进）：02 改每类 3 问（18 问）、05 加 pitfalls/fallback、validate-method-cards 12 项 PASS、04 加 §5 四步回放、08 案例台账；human-signal.mjs（读记录→signals→recommend，4 用例）；check-human.mjs 5/5 并入治理一键复核（7 行 ok）；Skill 草案 sz-human-misconception-triage；调度/P-406.md 加预交记录节。下一棒：写窗解除后落页面与 content/learning；C-02/C-03 真实案例；Skill 总装受理后合入 .skills 并跑 skill-packager --validate；本体表/接口契约、人的系统入口补丁、减键补丁待落产品。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第四十次接力-P406深化引用校验与推荐函数.md",
+  "lastReceipt": "回执/P-400/20261230-第四十一次接力-P406方法卡v0.2与信号函数.md",
   "workItems": [
     {
       "id": "P-400-E01",

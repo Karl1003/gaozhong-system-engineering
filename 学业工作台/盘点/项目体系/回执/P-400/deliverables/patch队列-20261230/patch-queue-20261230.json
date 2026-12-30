@@ -6,10 +6,76 @@
   "boundary": "本窗只出队列与校验，不改 应用/ 与 content/；未收到总装合入工单前不落产品",
   "items": [
     {
+      "id": "Q0",
+      "title": "product-manifest 计数修正 1670/1947/2072",
+      "status": "已受理-待写窗",
+      "order": 1,
+      "risk": "低",
+      "dependsOn": [],
+      "受理方": "main线（单写者，应用/contracts/product-manifest.json）",
+      "targets": [
+        {
+          "op": "replace",
+          "file": "学业工作台/应用/contracts/product-manifest.json",
+          "note": "products[knowledge].counts：cardsInBoards=1670、cardsTotal=1947、cards=1670、visibleCards=1670、questions=2072"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
+      ],
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs",
+          "expect": "{\"ok\":true,\"passed\":10,\"total\":10}"
+        },
+        {
+          "cmd": "node 学业工作台/应用/scripts/check-numbers.mjs",
+          "expect": "exit 0"
+        }
+      ],
+      "rollback": "git revert 合入提交；或把 counts 块恢复为 1881/1881/1327（OLD_BLOCK 在补丁 JSON 内）"
+    },
+    {
+      "id": "Q0b",
+      "title": "14 份契约补 version/owner（缺 version 11 + 缺 owner 14）",
+      "status": "已受理-待写窗",
+      "order": 2,
+      "risk": "低",
+      "dependsOn": [],
+      "受理方": "main线（单写者，应用/contracts/*.json）",
+      "targets": [
+        {
+          "op": "insert-after-schema",
+          "file": "学业工作台/应用/contracts/*.json",
+          "note": "14 份：在 schema 行后插入 version（缺的补 1.0.0）与 owner（统一 main线（单写者））；3 份已有 version 保留"
+        }
+      ],
+      "sources": [
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-contracts-version-owner.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
+      ],
+      "acceptance": [
+        {
+          "cmd": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs",
+          "expect": "14 个目标锚点唯一命中、结果均含 version + owner"
+        },
+        {
+          "cmd": "node 学业工作台/应用/scripts/check-architecture.mjs",
+          "expect": "exit 0"
+        },
+        {
+          "cmd": "node 学业工作台/应用/scripts/check-connect.mjs",
+          "expect": "exit 0"
+        }
+      ],
+      "rollback": "git revert 合入提交（每份只插 1—2 行，可逐文件回退）"
+    },
+    {
       "id": "Q1",
       "title": "本体表与接口契约落产品",
       "status": "已受理-待写窗",
-      "order": 1,
+      "order": 3,
       "risk": "低",
       "dependsOn": [],
       "受理方": "主线（应用/contracts、应用/scripts）→ P-404 验收",
@@ -57,7 +123,7 @@
       "id": "Q2",
       "title": "计划卡 3 张 + 心理卡 13 张落 content/learning",
       "status": "已受理-待写窗",
-      "order": 2,
+      "order": 4,
       "risk": "低",
       "dependsOn": [],
       "受理方": "主线（content/learning）→ 内容契约校验",
@@ -96,7 +162,7 @@
       "id": "Q3",
       "title": "人的系统入口（候选补丁 3 targets）",
       "status": "已受理-待写窗",
-      "order": 3,
+      "order": 5,
       "risk": "中",
       "dependsOn": [
         "Q1"
@@ -144,7 +210,7 @@
       "id": "Q4",
       "title": "减键补丁 7 处（#build 可点元素 323→≤100）",
       "status": "已受理-待写窗",
-      "order": 4,
+      "order": 6,
       "risk": "中",
       "dependsOn": [],
       "受理方": "主线（应用/src）",
@@ -189,7 +255,7 @@
       "id": "Q5",
       "title": "P-406 方法卡 6 张 + 「迷茫时」卡落产品",
       "status": "待受理（提案 5）",
-      "order": 5,
+      "order": 7,
       "risk": "中",
       "dependsOn": [
         "Q2"
@@ -233,7 +299,7 @@
       "id": "Q6",
       "title": "人的系统周报/信号位（学情·周报顶部）",
       "status": "待受理（提案 5）",
-      "order": 6,
+      "order": 8,
       "risk": "低",
       "dependsOn": [
         "Q3"

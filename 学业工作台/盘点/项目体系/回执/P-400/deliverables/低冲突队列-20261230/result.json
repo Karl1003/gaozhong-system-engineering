@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-30",
+  "ok": true,
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "name": "product-manifest 锚点唯一命中",
+      "ok": true,
+      "detail": "hits=1"
+    },
+    {
+      "name": "product-manifest 替换后 JSON 可解析",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "product-manifest 结果：cardsInBoards=1670",
+      "ok": true,
+      "detail": "1670"
+    },
+    {
+      "name": "product-manifest 结果：cardsTotal=1947",
+      "ok": true,
+      "detail": "1947"
+    },
+    {
+      "name": "product-manifest 结果：cards=1670 且 visibleCards=1670",
+      "ok": true,
+      "detail": "1670/1670"
+    },
+    {
+      "name": "product-manifest 结果：questions=2072",
+      "ok": true,
+      "detail": "2072"
+    },
+    {
+      "name": "product-manifest 结果：旧值 1881/1327 已消失",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "契约补丁：全部目标锚点唯一命中且结果含 version + owner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "契约补丁：14 份契约均被覆盖（缺 version 11 + 缺 owner 14）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "契约补丁：3 份已有 version 保留原值（不覆盖）",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "rows": [
+    {
+      "file": "学业工作台/应用/contracts/build-dag.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/curriculum-policy.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/engineering-ledger.json",
+      "hits": 1,
+      "applied": true,
+      "version": "6.0.1-M5D178",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/lab-modules.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/learning-evidence.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.1.1",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/line-integration.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/module-contract.json",
+      "hits": 1,
+      "applied": true,
+      "version": "6.1.0-M5D179",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/module-ownership.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/panel-slots.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/performance-observation.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/product-manifest.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/sites.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    },
+    {
+      "file": "学业工作台/应用/contracts/tri-bridge.json",
+      "hits": 1,
+      "applied": true,
+      "version": "1.0.0",
+      "owner": "main线（单写者）",
+      "ok": true
+    }
+  ]
+}

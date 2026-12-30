@@ -1,0 +1,232 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "P-400-contracts-version-owner-20261230",
+  "from": "P-400 法依程式 · 第五十四次接力",
+  "date": "2026-12-30",
+  "status": "candidate（低冲突队列 Q1b；本窗未改 应用/，供 main 线单写者合入）",
+  "basis": "总装验收后调度令 12:23 第 1 条：现有 14 份契约中 11 份缺 version/owner 的补齐，新增契约带版本/主人；总装清账裁决 §2.3：统一主人字段 owner",
+  "owner": "main线（单写者）",
+  "versionDefault": "1.0.0",
+  "versionNote": "已带 version 的 3 份保留原值（module-contract 6.1.0-M5D179、learning-evidence 1.1.1、engineering-ledger 6.0.1-M5D178）；engineering-ledger 版本落后 VERSION，应由 build-engineering-status.mjs 重生成，不手改",
+  "current": [
+    {
+      "file": "build-dag.json",
+      "schema": "workbench/build-dag/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "curriculum-policy.json",
+      "schema": "workbench/curriculum-policy/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "engineering-ledger.json",
+      "schema": "workbench/engineering-ledger/v1",
+      "version": "6.0.1-M5D178",
+      "owner": null
+    },
+    {
+      "file": "gate-catalog.json",
+      "schema": "workbench/gate-catalog/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "lab-modules.json",
+      "schema": "workbench/lab-module-contract/v3",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "learning-evidence.json",
+      "schema": "workbench/learning-evidence-contract/v1",
+      "version": "1.1.1",
+      "owner": null
+    },
+    {
+      "file": "line-integration.json",
+      "schema": "line-integration/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "module-contract.json",
+      "schema": "workbench/module-contract/v2",
+      "version": "6.1.0-M5D179",
+      "owner": null
+    },
+    {
+      "file": "module-ownership.json",
+      "schema": "module-ownership/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "panel-slots.json",
+      "schema": "workbench/panel-slots/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "performance-observation.json",
+      "schema": "workbench/performance-observation/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "product-manifest.json",
+      "schema": "product-manifest/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "sites.json",
+      "schema": "workbench/sites/v1",
+      "version": null,
+      "owner": null
+    },
+    {
+      "file": "tri-bridge.json",
+      "schema": "workbench/tri-bridge/v1",
+      "version": null,
+      "owner": null
+    }
+  ],
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/build-dag.json",
+      "anchor": "{\n  \"schema\": \"workbench/build-dag/v1\",\n",
+      "insert": "  \"version\": \"1.0.0\",\n  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：构建依赖单一清单（build-data 等节点）",
+      "ownerHint": "构建依赖单一清单（build-data 等节点）"
+    },
+    {
+      "id": "T2",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/curriculum-policy.json",
+      "anchor": "{\n  \"schema\": \"workbench/curriculum-policy/v1\",\n",
+      "insert": "  \"version\": \"1.0.0\",\n  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：课程口径（湖北/武汉，新高考全国卷）",
+      "ownerHint": "课程口径（湖北/武汉，新高考全国卷）"
+    },
+    {
+      "id": "T3",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/engineering-ledger.json",
+      "anchor": "{\n  \"schema\": \"workbench/engineering-ledger/v1\",\n",
+      "insert": "  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 owner（补统一主人字段 main线（单写者））；口径：工程台账（build-engineering-status.mjs 生成；version 6.0.1-M5D178 落后 VERSION，待重生成）",
+      "ownerHint": "工程台账（build-engineering-status.mjs 生成；version 6.0.1-M5D178 落后 VERSION，待重生成）"
+    },
+    {
+      "id": "T4",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/gate-catalog.json",
+      "anchor": "{\r\n  \"schema\": \"workbench/gate-catalog/v1\",\r\n",
+      "insert": "  \"version\": \"1.0.0\",\r\n  \"owner\": \"main线（单写者）\",\r\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：28 项闸门目录（内容口径：P-404 闸门与自动验收）",
+      "ownerHint": "28 项闸门目录（内容口径：P-404 闸门与自动验收）"
+    },
+    {
+      "id": "T5",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/lab-modules.json",
+      "anchor": "{\r\n  \"schema\": \"workbench/lab-module-contract/v3\",\r\n",
+      "insert": "  \"version\": \"1.0.0\",\r\n  \"owner\": \"main线（单写者）\",\r\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：实验模块契约（versionSource = zones/lab/plugin.json = 3.3.9）",
+      "ownerHint": "实验模块契约（versionSource = zones/lab/plugin.json = 3.3.9）"
+    },
+    {
+      "id": "T6",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/learning-evidence.json",
+      "anchor": "{\n  \"schema\": \"workbench/learning-evidence-contract/v1\",\n",
+      "insert": "  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 owner（补统一主人字段 main线（单写者））；口径：学习证据模型与状态派生契约（内容口径：P-404 学习证据契约）",
+      "ownerHint": "学习证据模型与状态派生契约（内容口径：P-404 学习证据契约）"
+    },
+    {
+      "id": "T7",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/line-integration.json",
+      "anchor": "{\n  \"schema\": \"line-integration/v1\",\n",
+      "insert": "  \"version\": \"1.0.0\",\n  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：四条线产品接入域",
+      "ownerHint": "四条线产品接入域"
+    },
+    {
+      "id": "T8",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/module-contract.json",
+      "anchor": "{\n  \"schema\": \"workbench/module-contract/v2\",\n",
+      "insert": "  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 owner（补统一主人字段 main线（单写者））；口径：模块契约 v2（56 模块；version 6.1.0-M5D179 已同步 VERSION）",
+      "ownerHint": "模块契约 v2（56 模块；version 6.1.0-M5D179 已同步 VERSION）"
+    },
+    {
+      "id": "T9",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/module-ownership.json",
+      "anchor": "{\r\n  \"schema\": \"module-ownership/v1\",\r\n",
+      "insert": "  \"version\": \"1.0.0\",\r\n  \"owner\": \"main线（单写者）\",\r\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：模块归属（7 包 + 24 共享）",
+      "ownerHint": "模块归属（7 包 + 24 共享）"
+    },
+    {
+      "id": "T10",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/panel-slots.json",
+      "anchor": "{\n  \"schema\": \"workbench/panel-slots/v1\",\n",
+      "insert": "  \"version\": \"1.0.0\",\n  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：可编排面板组唯一清单",
+      "ownerHint": "可编排面板组唯一清单"
+    },
+    {
+      "id": "T11",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/performance-observation.json",
+      "anchor": "{\n  \"schema\": \"workbench/performance-observation/v1\",\n",
+      "insert": "  \"version\": \"1.0.0\",\n  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：性能观察阈值（只 WARN，不阻断）",
+      "ownerHint": "性能观察阈值（只 WARN，不阻断）"
+    },
+    {
+      "id": "T12",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/product-manifest.json",
+      "anchor": "{\r\n  \"schema\": \"product-manifest/v1\",\r\n",
+      "insert": "  \"version\": \"1.0.0\",\r\n  \"owner\": \"main线（单写者）\",\r\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：产品清单（4 products）",
+      "ownerHint": "产品清单（4 products）"
+    },
+    {
+      "id": "T13",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/sites.json",
+      "anchor": "{\n  \"schema\": \"workbench/sites/v1\",\n",
+      "insert": "  \"version\": \"1.0.0\",\n  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：一源多站清单",
+      "ownerHint": "一源多站清单"
+    },
+    {
+      "id": "T14",
+      "op": "insert-after-schema",
+      "file": "学业工作台/应用/contracts/tri-bridge.json",
+      "anchor": "{\n  \"schema\": \"workbench/tri-bridge/v1\",\n",
+      "insert": "  \"version\": \"1.0.0\",\n  \"owner\": \"main线（单写者）\",\n",
+      "why": "缺 version（补 1.0.0 基线，待主人确认）；缺 owner（补统一主人字段 main线（单写者））；口径：三区三桥契约",
+      "ownerHint": "三区三桥契约"
+    }
+  ],
+  "expectedAfter": "14/14 契约顶层含 version 与 owner；JSON 均可解析；check-connect / check-architecture 等既有闸门不受影响（仅新增两个顶层字段）",
+  "acceptanceCommands": [
+    "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs",
+    "node 学业工作台/应用/scripts/check-architecture.mjs",
+    "node 学业工作台/应用/scripts/check-connect.mjs"
+  ],
+  "rollback": "git revert 合入提交（每份只插入 1—2 行；逐文件可单独回退）"
+}

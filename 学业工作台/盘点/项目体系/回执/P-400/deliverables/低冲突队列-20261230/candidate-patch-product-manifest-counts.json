@@ -1,0 +1,42 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "P-400-product-manifest-counts-20261230",
+  "from": "P-400 法依程式 · 第五十四次接力",
+  "date": "2026-12-30",
+  "status": "candidate（低冲突队列 Q0；本窗未改 应用/，供 main 线单写者合入）",
+  "basis": "总装验收后调度令（2026-12-30 12:23）第 1 条：product-manifest 计数修正 1670/1947/2072；总装清账裁决 §2.4.5：cardsInBoards=1670、cardsTotal=1947、questions=2072，旧值 1881/1327 作废",
+  "source": {
+    "file": "学业工作台/应用/contracts/product-manifest.json",
+    "currentCounts": {
+      "cards": 1881,
+      "visibleCards": 1881,
+      "questions": 1327
+    },
+    "targetCounts": {
+      "cardsInBoards": 1670,
+      "cardsTotal": 1947,
+      "cards": 1670,
+      "visibleCards": 1670,
+      "hiddenCards": 0,
+      "questions": 2072
+    }
+  },
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/contracts/product-manifest.json",
+      "function": "products[knowledge].counts",
+      "anchor": "      \"counts\": {\r\n        \"views\": 16,\r\n        \"boards\": 43,\r\n        \"cards\": 1881,\r\n        \"visibleCards\": 1881,\r\n        \"hiddenCards\": 0,\r\n        \"terms\": 656,\r\n        \"questions\": 1327,\r\n        \"models\": 88\r\n      },",
+      "replace": "      \"counts\": {\r\n        \"views\": 16,\r\n        \"boards\": 43,\r\n        \"cardsInBoards\": 1670,\r\n        \"cardsTotal\": 1947,\r\n        \"cards\": 1670,\r\n        \"visibleCards\": 1670,\r\n        \"hiddenCards\": 0,\r\n        \"terms\": 656,\r\n        \"questions\": 2072,\r\n        \"models\": 88\r\n      },",
+      "anchorHits": 1,
+      "why": "旧计数 1881/1327 作废；新值取 content/manifest.json counts（cardsInBoards 1670 / cardsTotal 1947 / quiz 2072），并保留 cards/visibleCards 别名兼容 src/data.js（app.js 读 knowledgeCounts.visibleCards）"
+    }
+  ],
+  "expectedAfter": "knowledge.counts 含 cardsInBoards=1670、cardsTotal=1947、cards=1670、visibleCards=1670、questions=2072；JSON 可解析；build-data.mjs 重生成时 knowledge.counts.cards/visibleCards/questions 取同值",
+  "acceptanceCommands": [
+    "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs",
+    "node 学业工作台/应用/scripts/check-numbers.mjs"
+  ],
+  "rollback": "git revert 合入提交；或把该 counts 块恢复为 1881/1881/1327（本文件 OLD_BLOCK）"
+}

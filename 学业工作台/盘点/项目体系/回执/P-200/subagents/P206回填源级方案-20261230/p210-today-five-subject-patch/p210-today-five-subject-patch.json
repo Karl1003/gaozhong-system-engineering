@@ -1,0 +1,290 @@
+{
+  "schema": "shouzhong/p200/p210-today-five-subject-patch/v1",
+  "date": "2026-12-30",
+  "window": "P-200 16:52 冲刺",
+  "title": "P-210 六科今日链 P-208/P-201 五科最小补丁草案",
+  "status": "提案样例，待 owner 采用；只读草案，未落盘、未验收、未闭",
+  "notLanded": true,
+  "boundary": "只写本子目录；不改 P-208/P-201 正式文件、状态、回执、content、应用；不写 P-211—P-216；不把提案写成已落盘/已闭",
+  "sources": {
+    "stagePackExample": "回执/P-208/stage-pack.example.v0.1.json",
+    "stagePackSchema": "回执/P-208/stage-pack.schema.v0.1.json",
+    "stagePackCheck": "回执/P-208/check-stage-pack-v01.mjs",
+    "todayPlanContractV04": "回执/P-201/todayPlan-contract-v0.4.md",
+    "todayPlanContractV03": "回执/P-201/todayPlan-contract-v0.3.md",
+    "todayPlanExample": "回执/P-201/todayPlan.example.json",
+    "todayPlanCheck": "回执/P-201/check-today-plan.mjs",
+    "formalProposal": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+    "closeoutJson": "回执/P-200/subagents/P206回填源级方案-20261230/p210-six-subject-interface-gap-closeout/p210-six-subject-interface-gap-closeout.json",
+    "p205Map": "回执/P-205/unitId-targetId-map.v1.1.json",
+    "cards": {
+      "YW-1-1": "回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "YY-0-2": "回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "WL-3-4": "回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "HX-1-2": "回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "SW-1-2": "回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "SX-4-4": "回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md"
+    }
+  },
+  "stagePackBase": {
+    "path": "回执/P-208/stage-pack.example.v0.1.json",
+    "schema": "workbench/stage-pack/v0.1",
+    "id": "g1-final-2027",
+    "version": "2026-12-29.0",
+    "updatedAt": "2026-12-29"
+  },
+  "p208Patch": {
+    "targetPath": "回执/P-208/stage-pack.example.v0.1.json",
+    "applyMode": "最小补丁：只改 scope.sections 与 weekPlan[0].units；slice/units/nextUnit 保持原值不动",
+    "old": {
+      "scopeSections": {
+        "SX": {"core": ["SX-4-4"], "safe": ["SX-4-5"]},
+        "WL": {"core": ["WL-3-4"], "safe": []},
+        "HX": {"core": [], "safe": []},
+        "SW": {"core": [], "safe": []}
+      },
+      "weekPlanWeek1Units": ["SX-4-4"]
+    },
+    "new": {
+      "scopeSections": {
+        "SX": {"core": ["SX-4-4"], "safe": ["SX-4-5"]},
+        "WL": {"core": ["WL-3-4"], "safe": []},
+        "HX": {"core": ["HX-1-2"], "safe": []},
+        "SW": {"core": ["SW-1-2"], "safe": []},
+        "YW": {"core": ["YW-1-1"], "safe": []},
+        "YY": {"core": ["YY-0-2"], "safe": []}
+      },
+      "weekPlanWeek1Units": ["SX-4-4", "WL-3-4", "YW-1-1", "YY-0-2", "HX-1-2", "SW-1-2"]
+    },
+    "operations": [
+      {"op": "replace", "path": "scope.sections.HX.core", "oldValue": [], "newValue": ["HX-1-2"]},
+      {"op": "replace", "path": "scope.sections.SW.core", "oldValue": [], "newValue": ["SW-1-2"]},
+      {"op": "add", "path": "scope.sections.YW", "value": {"core": ["YW-1-1"], "safe": []}},
+      {"op": "add", "path": "scope.sections.YY", "value": {"core": ["YY-0-2"], "safe": []}},
+      {"op": "replace", "path": "weekPlan[0].units", "oldValue": ["SX-4-4"], "newValue": ["SX-4-4", "WL-3-4", "YW-1-1", "YY-0-2", "HX-1-2", "SW-1-2"]}
+    ],
+    "preserved": {
+      "SX": {"core": ["SX-4-4"], "safe": ["SX-4-5"]},
+      "WL": {"core": ["WL-3-4"], "safe": []},
+      "slice": "SX-4-4",
+      "units": "保持原值（SX-4-4 当前、SX-4-5 下一节）",
+      "nextUnit": "SX-4-5",
+      "note": "仅扩 scope/weekPlan；不编造其他五科 nextUnit，不把未确认单元写入 safe"
+    },
+    "notChanged": ["slice", "units", "nextUnit", "id", "version", "updatedAt", "examDate", "passLine", "budget", "tripwires"],
+    "unconfirmedNotAdded": ["YW-1-2", "YY-0-3", "WL-3-5", "HX-1-3", "SW-1-3"]
+  },
+  "todayPlans": [
+    {
+      "sectionId": "YW-1-1",
+      "subject": "YW",
+      "subjectName": "语文",
+      "sliceTitle": "沁园春·长沙",
+      "ifId": "IF-YW-TODAY-01",
+      "owner": "P-201",
+      "status": "提案样例，待 P-201 owner 采用",
+      "plan": {
+        "schema": "workbench/today-plan/v0",
+        "date": "2026-12-30",
+        "capacityMin": 30,
+        "subjectName": "语文",
+        "sliceTitle": "沁园春·长沙",
+        "items": [
+          {
+            "unitId": "YW-1-1",
+            "taskId": "YW-1-1-read",
+            "title": "读课本「沁园春·长沙」+ 例题，梳理本节要点",
+            "reasonCode": "R3",
+            "minutes": 10,
+            "source": "slice"
+          },
+          {
+            "unitId": "YW-1-1",
+            "taskId": "YW-1-1-drill",
+            "title": "遮答案重做例题 + 基础题 5—8 道",
+            "reasonCode": "R3",
+            "minutes": 20,
+            "source": "slice"
+          }
+        ],
+        "deferred": [],
+        "source": {"id": "g1-final-2027", "version": "2026-12-29.0"}
+      }
+    },
+    {
+      "sectionId": "YY-0-2",
+      "subject": "YY",
+      "subjectName": "英语",
+      "sliceTitle": "Reading and Thinking",
+      "ifId": "IF-YY-TODAY-01",
+      "owner": "P-201",
+      "status": "提案样例，待 P-201 owner 采用",
+      "plan": {
+        "schema": "workbench/today-plan/v0",
+        "date": "2026-12-30",
+        "capacityMin": 30,
+        "subjectName": "英语",
+        "sliceTitle": "Reading and Thinking",
+        "items": [
+          {
+            "unitId": "YY-0-2",
+            "taskId": "YY-0-2-read",
+            "title": "读课本 Reading and Thinking + 例题，梳理本节要点",
+            "reasonCode": "R3",
+            "minutes": 10,
+            "source": "slice"
+          },
+          {
+            "unitId": "YY-0-2",
+            "taskId": "YY-0-2-drill",
+            "title": "遮答案重做例题 + 基础题 5—8 道",
+            "reasonCode": "R3",
+            "minutes": 20,
+            "source": "slice"
+          }
+        ],
+        "deferred": [],
+        "source": {"id": "g1-final-2027", "version": "2026-12-29.0"}
+      }
+    },
+    {
+      "sectionId": "WL-3-4",
+      "subject": "WL",
+      "subjectName": "物理",
+      "sliceTitle": "4 力的合成和分解",
+      "ifId": "IF-WL-TODAY-01",
+      "owner": "P-201",
+      "status": "提案样例，待 P-201 owner 采用",
+      "plan": {
+        "schema": "workbench/today-plan/v0",
+        "date": "2026-12-30",
+        "capacityMin": 30,
+        "subjectName": "物理",
+        "sliceTitle": "4 力的合成和分解",
+        "items": [
+          {
+            "unitId": "WL-3-4",
+            "taskId": "WL-3-4-read",
+            "title": "读课本「4 力的合成和分解」+ 例题，梳理本节要点",
+            "reasonCode": "R3",
+            "minutes": 10,
+            "source": "slice"
+          },
+          {
+            "unitId": "WL-3-4",
+            "taskId": "WL-3-4-drill",
+            "title": "遮答案重做例题 + 基础题 5—8 道",
+            "reasonCode": "R3",
+            "minutes": 20,
+            "source": "slice"
+          }
+        ],
+        "deferred": [],
+        "source": {"id": "g1-final-2027", "version": "2026-12-29.0"}
+      }
+    },
+    {
+      "sectionId": "HX-1-2",
+      "subject": "HX",
+      "subjectName": "化学",
+      "sliceTitle": "第二节 离子反应",
+      "ifId": "IF-HX-TODAY-01",
+      "owner": "P-201",
+      "status": "提案样例，待 P-201 owner 采用",
+      "plan": {
+        "schema": "workbench/today-plan/v0",
+        "date": "2026-12-30",
+        "capacityMin": 30,
+        "subjectName": "化学",
+        "sliceTitle": "第二节 离子反应",
+        "items": [
+          {
+            "unitId": "HX-1-2",
+            "taskId": "HX-1-2-read",
+            "title": "读课本「第二节 离子反应」+ 例题，梳理本节要点",
+            "reasonCode": "R3",
+            "minutes": 10,
+            "source": "slice"
+          },
+          {
+            "unitId": "HX-1-2",
+            "taskId": "HX-1-2-drill",
+            "title": "遮答案重做例题 + 基础题 5—8 道",
+            "reasonCode": "R3",
+            "minutes": 20,
+            "source": "slice"
+          }
+        ],
+        "deferred": [],
+        "source": {"id": "g1-final-2027", "version": "2026-12-29.0"}
+      }
+    },
+    {
+      "sectionId": "SW-1-2",
+      "subject": "SW",
+      "subjectName": "生物",
+      "sliceTitle": "第2节 细胞的多样性和统一性",
+      "ifId": "IF-SW-TODAY-01",
+      "owner": "P-201",
+      "status": "提案样例，待 P-201 owner 采用",
+      "plan": {
+        "schema": "workbench/today-plan/v0",
+        "date": "2026-12-30",
+        "capacityMin": 30,
+        "subjectName": "生物",
+        "sliceTitle": "第2节 细胞的多样性和统一性",
+        "items": [
+          {
+            "unitId": "SW-1-2",
+            "taskId": "SW-1-2-read",
+            "title": "读课本「第2节 细胞的多样性和统一性」+ 例题，梳理本节要点",
+            "reasonCode": "R3",
+            "minutes": 10,
+            "source": "slice"
+          },
+          {
+            "unitId": "SW-1-2",
+            "taskId": "SW-1-2-drill",
+            "title": "遮答案重做例题 + 基础题 5—8 道",
+            "reasonCode": "R3",
+            "minutes": 20,
+            "source": "slice"
+          }
+        ],
+        "deferred": [],
+        "source": {"id": "g1-final-2027", "version": "2026-12-29.0"}
+      }
+    }
+  ],
+  "cellMap": [
+    {"cellId": "YW-TODAY-P208", "ifId": "IF-YW-TODAY-01", "sectionId": "YW-1-1", "subject": "YW", "subjectName": "语文", "dimension": "today", "owner": "P-208", "ownerRole": "主责 owner（stage-pack scope/weekPlan）", "patchRef": "p208Patch", "patchTargets": ["scope.sections.YW", "weekPlan[0].units"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-208 owner 采用"},
+    {"cellId": "YW-TODAY-P201", "ifId": "IF-YW-TODAY-01", "sectionId": "YW-1-1", "subject": "YW", "subjectName": "语文", "dimension": "today", "owner": "P-201", "ownerRole": "协同 owner（todayPlan 最小样例）", "patchRef": "todayPlans.YW-1-1", "patchTargets": ["todayPlans[YW-1-1].plan"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-201 owner 采用"},
+    {"cellId": "YY-TODAY-P208", "ifId": "IF-YY-TODAY-01", "sectionId": "YY-0-2", "subject": "YY", "subjectName": "英语", "dimension": "today", "owner": "P-208", "ownerRole": "主责 owner（stage-pack scope/weekPlan）", "patchRef": "p208Patch", "patchTargets": ["scope.sections.YY", "weekPlan[0].units"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-208 owner 采用"},
+    {"cellId": "YY-TODAY-P201", "ifId": "IF-YY-TODAY-01", "sectionId": "YY-0-2", "subject": "YY", "subjectName": "英语", "dimension": "today", "owner": "P-201", "ownerRole": "协同 owner（todayPlan 最小样例）", "patchRef": "todayPlans.YY-0-2", "patchTargets": ["todayPlans[YY-0-2].plan"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-201 owner 采用"},
+    {"cellId": "WL-TODAY-P208", "ifId": "IF-WL-TODAY-01", "sectionId": "WL-3-4", "subject": "WL", "subjectName": "物理", "dimension": "today", "owner": "P-208", "ownerRole": "主责 owner（stage-pack scope/weekPlan）", "patchRef": "p208Patch", "patchTargets": ["weekPlan[0].units"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-208 owner 采用"},
+    {"cellId": "WL-TODAY-P201", "ifId": "IF-WL-TODAY-01", "sectionId": "WL-3-4", "subject": "WL", "subjectName": "物理", "dimension": "today", "owner": "P-201", "ownerRole": "协同 owner（todayPlan 最小样例）", "patchRef": "todayPlans.WL-3-4", "patchTargets": ["todayPlans[WL-3-4].plan"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-201 owner 采用"},
+    {"cellId": "HX-TODAY-P208", "ifId": "IF-HX-TODAY-01", "sectionId": "HX-1-2", "subject": "HX", "subjectName": "化学", "dimension": "today", "owner": "P-208", "ownerRole": "主责 owner（stage-pack scope/weekPlan）", "patchRef": "p208Patch", "patchTargets": ["scope.sections.HX", "weekPlan[0].units"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-208 owner 采用"},
+    {"cellId": "HX-TODAY-P201", "ifId": "IF-HX-TODAY-01", "sectionId": "HX-1-2", "subject": "HX", "subjectName": "化学", "dimension": "today", "owner": "P-201", "ownerRole": "协同 owner（todayPlan 最小样例）", "patchRef": "todayPlans.HX-1-2", "patchTargets": ["todayPlans[HX-1-2].plan"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-201 owner 采用"},
+    {"cellId": "SW-TODAY-P208", "ifId": "IF-SW-TODAY-01", "sectionId": "SW-1-2", "subject": "SW", "subjectName": "生物", "dimension": "today", "owner": "P-208", "ownerRole": "主责 owner（stage-pack scope/weekPlan）", "patchRef": "p208Patch", "patchTargets": ["scope.sections.SW", "weekPlan[0].units"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-208 owner 采用"},
+    {"cellId": "SW-TODAY-P201", "ifId": "IF-SW-TODAY-01", "sectionId": "SW-1-2", "subject": "SW", "subjectName": "生物", "dimension": "today", "owner": "P-201", "ownerRole": "协同 owner（todayPlan 最小样例）", "patchRef": "todayPlans.SW-1-2", "patchTargets": ["todayPlans[SW-1-2].plan"], "closeoutStatus": "外部待闭", "adoptionStatus": "提案样例，待 P-201 owner 采用"}
+  ],
+  "acceptance": {
+    "draftCheck": "node 回执/P-200/subagents/P206回填源级方案-20261230/p210-today-five-subject-patch/check-p210-today-five-subject-patch.mjs",
+    "p208OwnerCheck": "node 回执/P-208/check-stage-pack-v01.mjs",
+    "p201OwnerCheck": "node 回执/P-201/check-today-plan.mjs",
+    "ownerSteps": [
+      "P-208：备份原 stage-pack.example.v0.1.json，按 p208Patch.operations 应用 scope/weekPlan 最小补丁，跑 node 回执/P-208/check-stage-pack-v01.mjs 并将结果写入 P-208 回执。",
+      "P-201：采用五份 todayPlans 样例（新增独立样例文件或纳入 P-201 校验器），跑 node 回执/P-201/check-today-plan.mjs 并新增五份样例校验；回写 P-201 回执。",
+      "P-200/P-210：仅当 P-208 与 P-201 均回执且官方校验通过后，才把 5 个 TODAY 格从外部待闭更新；本草案不自行改状态。"
+    ],
+    "rollback": {
+      "p208": "落盘前备份 回执/P-208/stage-pack.example.v0.1.json；回滚恢复备份文件并重跑 node 回执/P-208/check-stage-pack-v01.mjs。",
+      "p201": "不覆盖 回执/P-201/todayPlan.example.json；五份样例如为新增文件，回滚删除新增文件并重跑 node 回执/P-201/check-today-plan.mjs；如 owner 选择覆盖式集成，落盘前先备份原 example/check 后恢复。"
+    }
+  },
+  "conflicts": [
+    {"id": "C-01", "type": "source-id-version-mismatch", "detail": "P-208 stage-pack.example.v0.1.json 标识为 id=g1-final-2027 / version=2026-12-29.0；P-201 todayPlan.example.json 及 check-today-plan.mjs 内示例仍用 source.id=stage-2027-gaoyi-shang-final / version=2026-12-25。", "owners": ["P-208", "P-201"], "handling": "本草案按任务要求引用 P-208 实际标识 g1-final-2027 / 2026-12-29.0；P-208 若在落盘时升 version，五份 todayPlan 的 source.version 必须同步更新。旧 P-201 示例与新标识不一致，建议 P-201 owner 采用时统一或说明兼容口径。"},
+    {"id": "C-02", "type": "card-landed-claim-vs-receipt", "detail": "六张学习节运行卡 header 写“v1.0（2026-12-30 落盘...已落回 回执/P-211/，待 P-210 验收）”，但 回执/P-211—P-216 目录实际只有 20261229 首棒文件，没有 20261230 运行卡；正式提案与 closeout 仍把学习节列为“可闭/待落盘”。", "owners": ["P-210", "P-211—P-216", "P-200"], "handling": "本草案只用六卡的真实标题与节标识，不改学习节状态、不写 P-211—P-216 回执；学习节不得据此写成已闭，需 P-210/P-211—P-216 核实卡片落盘口径。"},
+    {"id": "C-03", "type": "scope-expanded-top-units-unchanged", "detail": "补丁只扩 scope.sections 与 weekPlan[0].units 至六节；顶层 slice/units/nextUnit 仍是 SX-4-4/SX-4-5。现有 check-stage-pack-v01.mjs 不校验 weekPlan units 与顶层 slice/units 必须一致；模拟补丁可通过，但 P-208 若要求顶层 units 也列六节或为五科补 nextUnit，需要另行确认。", "owners": ["P-208"], "handling": "本草案保持 slice/units/nextUnit 原值，不编造其他五科 nextUnit；只读模拟校验证明现有 stage-pack 校验器通过。"}
+  ]
+}

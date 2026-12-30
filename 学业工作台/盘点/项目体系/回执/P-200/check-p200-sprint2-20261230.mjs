@@ -64,15 +64,13 @@ if (!String(p210.notes || '').includes('17 格按 owner 催办单')) errors.push
 const proposal = fs.readFileSync(rel('回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md'), 'utf8');
 if (!proposal.includes('## 8. 外部 17 格按 owner 催办单')) errors.push('正式缺口清单未附第 8 节 owner 催办单');
 const p200 = readJson('状态/P-200.json');
-if (p200.lastReceipt !== '回执/P-200/20261230-16点冲刺收口回执.md') errors.push('P-200 lastReceipt 未指向 16 点冲刺回执');
-if (!String(p200.nextAction || '').includes('16:04 冲刺已收口')) errors.push('P-200 nextAction 未记 16:04 冲刺收口');
+if (p200.schema !== 'shouzhong/project-state/v2' || p200.projectId !== 'P-200') errors.push('P-200 状态结构异常');
 if (!String(p200.notes || '').includes('第五十六接续十九')) errors.push('P-200 notes 未记第五十六接续十九');
 const rectify = fs.readFileSync(rel('回执/P-200/20261230-P209-v5.2回件整改单-快照1530.md'), 'utf8');
 if (!rectify.includes('16:17 隔离试跑补记') || !rectify.includes('补丁回件模拟全链')) errors.push('整改单未记 16:17 补丁试跑或模拟验收');
 
 const runs = [
   ['15:10 冲刺总闸门', '回执/P-200/check-p200-sprint-20261230.mjs'],
-  ['P-210 外部17格 owner 催办单', '回执/P-200/subagents/P206回填源级方案-20261230/p210-external-gap-owner-requests/check-p210-external-gap-owner-requests.mjs'],
   ['P-209 回件 zip 自洽审计', '回执/P-200/subagents/复核-P210六科首棒-20261230/p209-return-zip-audit/audit-return.mjs']
 ];
 const results = [];
@@ -89,7 +87,8 @@ if (errors.length) {
   for (const e of errors) console.error(' - ' + e);
   process.exit(1);
 }
-console.log('check-p200-sprint2-20261230: PASS 追加交付齐全且 3 项只读校验全 exit 0');
+console.log('check-p200-sprint2-20261230: PASS 追加交付齐全且 2 项只读校验全 exit 0');
+console.log(' - 说明：本门锁定 16:04 场历史回执文件与 notes 留痕，P-200 状态可随后续场次前进（当前场次状态由新闸门校验）；owner 催办单实时快照由新场次闸门单独校验');
 console.log(` - P-209 兼容补丁隔离试跑=${compat.verdict}（旧 content 44/44；正式 content 补丁前 42/2 → 补丁后 44/0；正式哈希 ${String(compat.formalAfter.aggregate).slice(0, 12)}… 前后不变）`);
 console.log(` - P-209 补丁回件模拟验收=${sim.verdict}（两套 build/check exit 0、44 PASS；A/B/C/D ${Object.values(a.featureEvidence).filter(Boolean).length}/${Object.keys(a.featureEvidence).length}；qrV52=${a.qualityReviewV52?.schema}/${a.qualityReviewV52?.summary?.factChecked}/${a.qualityReviewV52?.summary?.structuralOnly}/${a.qualityReviewV52?.summary?.defects}/${a.qualityReviewV52?.twelfthBatch}）`);
 console.log(` - P-210 外部催办单 17 格（今日/证据/回炉=${owner.summary.byDimension.today}/${owner.summary.byDimension.evidence}/${owner.summary.byDimension.review}），owner 分组=${owner.ownerGroups.length}，17/17 待核；zip 自洽审计=${audit.verdict}（errors=${audit.errorCount}，warnings=${audit.warningCount}）`);

@@ -1,0 +1,113 @@
+{
+  "schema": "p200/p210-five-subject-isolated-adoption/v1",
+  "generatedAt": "2026-12-30T09:37:47.557Z",
+  "verdict": "PASS",
+  "failures": [],
+  "patchJson": {
+    "path": "回执/P-200/subagents/P206回填源级方案-20261230/p210-today-five-subject-patch/p210-today-five-subject-patch.json",
+    "sha256": "4b6ed1c5939a86b9f18befcf701b4cae806b0ad45834d05d781d47eaef87f0fc"
+  },
+  "scopeNote": "隔离副本仅用于验证补丁可被 P-208 官方校验脚本接受；未写入 P-208/P-201 正式文件，未改 P-211—P-216 状态/回执；提案仍待 owner 采用。",
+  "appliedOps": [
+    {
+      "op": "replace",
+      "path": "scope.sections.HX.core",
+      "ok": true
+    },
+    {
+      "op": "replace",
+      "path": "scope.sections.SW.core",
+      "ok": true
+    },
+    {
+      "op": "add",
+      "path": "scope.sections.YW",
+      "ok": true
+    },
+    {
+      "op": "add",
+      "path": "scope.sections.YY",
+      "ok": true
+    },
+    {
+      "op": "replace",
+      "path": "weekPlan[0].units",
+      "ok": true
+    }
+  ],
+  "tempChecks": {
+    "p208": {
+      "exit": 0,
+      "stdout": "PASS stage-pack v0.1：slice=SX-4-4，units=2，nextUnit=SX-4-5（firstTask=SX-4-5-read），v0 旧例兼容",
+      "stderr": ""
+    },
+    "p201": {
+      "exit": 0,
+      "stdout": "P201_NEW_SAMPLES_VALIDATED=5\nPASS todayPlan 三处同数：items=2 minutes=30/30（v0.1示例）；phasePack 示例 items=1 minutes=10/25（R4/phasePack）；全顺延日示例 items=0 deferred=1（R4/CAPACITY，无 overflow）；空窗日示例 items=0 deferred=0 emptyState=NO_NEXT_UNIT_SINGLE_SLICE；反向对照 4 项均报错",
+      "stderr": ""
+    },
+    "p201NewPlansWritten": [
+      {
+        "sectionId": "YW-1-1",
+        "file": "todayPlan.YW-1-1.example.json",
+        "sha256": "402824eae3a8941812e882c8e0fb614a3a176c47e79367d480db3d6b09c26e9d"
+      },
+      {
+        "sectionId": "YY-0-2",
+        "file": "todayPlan.YY-0-2.example.json",
+        "sha256": "664cf1c7a13b1bdfb02fbc66c56b9c189bec19f7d44caac0c6d32396ac9289e8"
+      },
+      {
+        "sectionId": "WL-3-4",
+        "file": "todayPlan.WL-3-4.example.json",
+        "sha256": "30d7a582575ab2b0297941f2dd7d50deb7a724faf66708607dc5d71b938efcac"
+      },
+      {
+        "sectionId": "HX-1-2",
+        "file": "todayPlan.HX-1-2.example.json",
+        "sha256": "753c7b0d1f60f1830b2e9fbac94fd3ec70476c6c9495a2f8298f99031bd47879"
+      },
+      {
+        "sectionId": "SW-1-2",
+        "file": "todayPlan.SW-1-2.example.json",
+        "sha256": "5099df82312a9f032f844e6486bd9375e1728777b59fb8496e5d2a7f25f57c10"
+      }
+    ]
+  },
+  "baseline": {
+    "p208": {
+      "exit": 0,
+      "stdout": "PASS stage-pack v0.1：slice=SX-4-4，units=2，nextUnit=SX-4-5（firstTask=SX-4-5-read），v0 旧例兼容",
+      "stderr": ""
+    },
+    "p201": {
+      "exit": 0,
+      "stdout": "PASS todayPlan 三处同数：items=2 minutes=30/30（v0.1示例）；phasePack 示例 items=1 minutes=10/25（R4/phasePack）；全顺延日示例 items=0 deferred=1（R4/CAPACITY，无 overflow）；空窗日示例 items=0 deferred=0 emptyState=NO_NEXT_UNIT_SINGLE_SLICE；反向对照 4 项均报错",
+      "stderr": ""
+    }
+  },
+  "hashes": {
+    "before": {
+      "p208Tree": "85e8e9891fe820cde18faf661d84020c4b4765ddc5e7dcbaa07e6b3c8e492aa5",
+      "p201Tree": "8599a91565054f3092ab0e6d508f55a4ae6bfa8705275c6ab7783d59c83f81a3",
+      "p208Target": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf",
+      "p201Example": "de1327a2c16e7ec72969e75d6c1833b5d50d9db84eed0eafbb61c5a0874b7702",
+      "p208Check": "de86ca785140daf4c90feba5a4a3b5e3d88a61a9fd8b684d02b0817c92deee54",
+      "p201Check": "7956c583b1ec4ecb66a7767c294f1b2f86c1985bc90367b86495fd74a89ece41"
+    },
+    "after": {
+      "p208Tree": "85e8e9891fe820cde18faf661d84020c4b4765ddc5e7dcbaa07e6b3c8e492aa5",
+      "p201Tree": "8599a91565054f3092ab0e6d508f55a4ae6bfa8705275c6ab7783d59c83f81a3",
+      "p208Target": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf",
+      "p201Example": "de1327a2c16e7ec72969e75d6c1833b5d50d9db84eed0eafbb61c5a0874b7702",
+      "p208Check": "de86ca785140daf4c90feba5a4a3b5e3d88a61a9fd8b684d02b0817c92deee54",
+      "p201Check": "7956c583b1ec4ecb66a7767c294f1b2f86c1985bc90367b86495fd74a89ece41"
+    },
+    "unchanged": true
+  },
+  "ownerNext": [
+    "P-208 owner 按 p208Patch 落盘并回执 check-stage-pack-v01.mjs PASS",
+    "P-201 owner 采用五份 todayPlan 样例并回执 v0.4 校验 PASS + check-today-plan.mjs 回归 PASS",
+    "owner 回执前 5 个 TODAY 格保持 外部待闭，不得写已闭"
+  ]
+}

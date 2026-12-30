@@ -1,0 +1,12 @@
+ - 六科 P-211—P-216 状态/回执仍为 12-29 基线，未落正式卡（0/6）
+ - [exit 0] 五科今日链补丁只读校验: RESULT PASS
+ - [exit 0] 五科补丁隔离采用（官方校验）:  - official P-208/P-201 unchanged=true; tempCleaned=true
+ - [exit 0] 六科落卡派工包隔离干跑:  - SW-1-2 → P-216（生物）: PASS｜补丁 4/4｜卡 sha256 d44edc567732…｜realUnchanged=true
+ - [exit 0] 六科派工包官方检查:  - SW-1-2 → P-216（生物）：卡正式 v1.0｜links 13=6/5/0/2｜状态补丁 4 块 待应用｜目标 回执/P-216/SW-1-2-学习节运行卡.md 未落盘
+ - [exit 0] P-210 外部17格 owner 催办单（快照模式）: RESULT PASS
+ - [exit 0] P-209 v2-split 只读哈希基线: check-v2split-readonly-hash: PASS files=45 aggregate=b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31 newestMtime=2026-12-30T03:38:04.000Z
+ - [exit 0] 16:04 场历史追加闸门:  - [exit 0] P-209 回件 zip 自洽审计:  - WARN 交付说明第 78 行把 twelfthBatch 条目与 factReview=twelfth-batch-checked 写在同一句，易读成 twelfthBatch 条目自带 factReview 字段；实际 twelfthBatch 条目字段为 id/subject/level/name/len/core/category/verdict/note，factReview 在 records 上
+ - 隔离采用 JSON：verdict=PASS ops=5/5 P-208官方exit=0 P-201官方exit=0 官方validate新样例=5 unchanged=true
+ - 干跑 JSON：verdict=PASS 学科=6/6 补丁=24/24 真实未变=true tempCleaned=true
+ - P-209 官方验收快照：verdict=BLOCK reasons=2 generatedAt=2026-12-30T09:32:16.583Z return=910d85d8c82e…(46 files) formal=b90c97c9a428…
+check-p200-sprint3-20261230: PASS 16:52 冲刺交付齐全、只读校验全 exit 0、状态与基线一致

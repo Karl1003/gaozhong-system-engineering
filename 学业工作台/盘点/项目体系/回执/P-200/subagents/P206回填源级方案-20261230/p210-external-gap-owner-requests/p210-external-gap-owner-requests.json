@@ -14,33 +14,152 @@
   },
   "summary": {
     "externalPendingCells": 17,
-    "byDimension": {"today": 5, "evidence": 6, "review": 6},
-    "byOwnerGroup": {"P-208": 5, "P-400": 4, "P-402": 1, "P-401 / 主线": 7},
-    "bySection": {"YW-1-1": 3, "SX-4-4": 2, "YY-0-2": 3, "WL-3-4": 3, "HX-1-2": 3, "SW-1-2": 3},
+    "byDimension": {
+      "today": 5,
+      "evidence": 6,
+      "review": 6
+    },
+    "byOwnerGroup": {
+      "P-208": 5,
+      "P-400": 4,
+      "P-402": 1,
+      "P-401 / 主线": 7
+    },
+    "bySection": {
+      "YW-1-1": 3,
+      "SX-4-4": 2,
+      "YY-0-2": 3,
+      "WL-3-4": 3,
+      "HX-1-2": 3,
+      "SW-1-2": 3
+    },
     "pendingVerificationCells": 17,
     "uniqueIfIds": 17,
     "note": "17 格全部来自 closeout JSON 中 status=外部待闭 的单元格，一格只归一个主责 owner 组，协同 owner 全部列出；17 格均标待核，不冒充已闭。"
   },
   "ownerStates": {
-    "P-201": {"projectId": "P-201", "name": "今日单一调度源", "statusPath": "状态/P-201.json", "status": "进行中", "updatedAt": "2026-12-29", "lastReceiptPath": "回执/P-201/20261229-P201契约v0.4-空窗日emptyState.md", "lastReceiptStatus": "存在", "nextActionBrief": "v0.4 已发布（空窗日 emptyState）；下一棒 P-204 切 v0.4 严格口径复跑"},
-    "P-202": {"projectId": "P-202", "name": "学习节与跟课学", "statusPath": "状态/P-202.json", "status": "待启动", "updatedAt": "2026-12-27", "lastReceiptPath": null, "lastReceiptStatus": "待核（状态无 lastReceipt 且无回执目录）", "nextActionBrief": "待父级调度：走 SX-4-4 现有课次列断点并最小接线修复"},
-    "P-203": {"projectId": "P-203", "name": "客观题与学习证据", "statusPath": "状态/P-203.json", "status": "待命", "updatedAt": "2026-12-30", "lastReceiptPath": "回执/P-203/20261229-第六棒-候选参考实现-回执.md", "lastReceiptStatus": "存在", "nextActionBrief": "已归档；未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入等）"},
-    "P-204": {"projectId": "P-204", "name": "回炉与次日变化", "statusPath": "状态/P-204.json", "status": "待命", "updatedAt": "2026-12-30", "lastReceiptPath": "回执/P-204/20261229-第五棒-合入交接与v02联调-回执.md", "lastReceiptStatus": "存在", "nextActionBrief": "已归档；缺口=真实次日证据未取到、未合入 P-401/主线"},
-    "P-205": {"projectId": "P-205", "name": "学习节数据互联与深链", "statusPath": "状态/P-205.json", "status": "待命", "updatedAt": "2026-12-30", "lastReceiptPath": "回执/P-205/20261229-第七棒-正式v1.1落盘回执.md", "lastReceiptStatus": "存在", "nextActionBrief": "已归档；缺口=运行态点击/截图、26 条待修待接、P-302 消费"},
-    "P-206": {"projectId": "P-206", "name": "考法结构化", "statusPath": "状态/P-206.json", "status": "已完成", "updatedAt": "2026-12-30", "lastReceiptPath": "回执/P-200/20261230-P206回填29条执行回执.md", "lastReceiptStatus": "存在", "nextActionBrief": "已完成；后续应用接入、题级映射与 content/manifest 登记归 P-300/P-401 主线"},
-    "P-208": {"projectId": "P-208", "name": "阶段包与学习运营", "statusPath": "状态/P-208.json", "status": "进行中", "updatedAt": "2026-12-29", "lastReceiptPath": "回执/P-208/20261229-P208契约v0.1-更新回执.md", "lastReceiptStatus": "存在", "nextActionBrief": "阶段包 v0.1 已加 slice/units/nextUnit，check-stage-pack-v01 PASS；应用层迁移归主线"},
-    "P-300": {"projectId": "P-300", "name": "巧传成范（工具执行）", "statusPath": "状态/P-300.json", "status": "进行中", "updatedAt": "2026-12-30T15:51:04+08:00", "lastReceiptPath": "回执/P-300/20261230-冲刺-解题台题型缺口表v1.md", "lastReceiptStatus": "存在", "nextActionBrief": "工具改进：解题台现有 28 型（生物仅 1 型），缺口表已出；下一冲刺按 P0 补生物 5 型、英语 3 型候选 patch + 样题补到 ≥30 条"},
-    "P-400": {"projectId": "P-400", "name": "法依程式（治理演化）", "statusPath": "状态/P-400.json", "status": "进行中", "updatedAt": "2026-12-30", "lastReceiptPath": "回执/P-400/20261230-第六十一次接力-冲刺续-M12C1根目录数据meta.md", "lastReceiptStatus": "存在", "nextActionBrief": "第六十一次接力完成：M12-C1 候选补丁（6 个生成器 → 8 个根目录 data 文件加 __DATA_META__，镜像 8/8 带 meta）；M12 补丁 3 份，候选补丁共 23 份；下一棒 main 线按写窗工单合入 23 份，M12-C2 与 D 闸门另开批次，总装裁 M3，Q6 待受理"},
-    "P-401": {"projectId": "P-401", "name": "内容工厂与准入一本账", "statusPath": "状态/P-401.json", "status": "待启动", "updatedAt": "2026-12-27", "lastReceiptPath": null, "lastReceiptStatus": "待核（状态无 lastReceipt 且无回执目录）", "nextActionBrief": "待父级调度：先出一本账清单，再选 50 高频题走准入"},
-    "P-402": {"projectId": "P-402", "name": "六科内容包", "statusPath": "状态/P-402.json", "status": "待命", "updatedAt": "2026-12-28", "lastReceiptPath": null, "lastReceiptStatus": "待核（状态无 lastReceipt 且无回执目录）", "nextActionBrief": "待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容"}
+    "P-201": {
+      "projectId": "P-201",
+      "name": "今日单一调度源",
+      "statusPath": "状态/P-201.json",
+      "status": "进行中",
+      "updatedAt": "2026-12-29",
+      "lastReceiptPath": "回执/P-201/20261229-P201契约v0.4-空窗日emptyState.md",
+      "lastReceiptStatus": "存在",
+      "nextActionBrief": "v0.4 已发布：空窗日 items=[]&&deferred=[] 须带 emptyState（reason 枚举 NO_NEXT_UNIT_SINGLE_SLICE/ALL_DONE/NO_ELIGIBLE_TASK，title/message 非空，nextStep 可选）；非空窗日不得带 emptyState；全顺延日规则不变；check-today-plan PASS（5 示例+4 反向对照）。下一棒：P-204 第六棒切 v0.4 严格口径复跑"
+    },
+    "P-202": {
+      "projectId": "P-202",
+      "name": "学习节与跟课学",
+      "statusPath": "状态/P-202.json",
+      "status": "待启动",
+      "updatedAt": "2026-12-27",
+      "lastReceiptStatus": "待核",
+      "nextActionBrief": "待父级调度：走一遍 SX-4-4 现有课次，列出断点与入口对不上清单，再做最小接线修复。"
+    },
+    "P-203": {
+      "projectId": "P-203",
+      "name": "客观题与学习证据",
+      "statusPath": "状态/P-203.json",
+      "status": "待命",
+      "updatedAt": "2026-12-30",
+      "lastReceiptPath": "回执/P-203/20261229-第六棒-候选参考实现-回执.md",
+      "lastReceiptStatus": "存在",
+      "nextActionBrief": "父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+    },
+    "P-204": {
+      "projectId": "P-204",
+      "name": "回炉与次日变化",
+      "statusPath": "状态/P-204.json",
+      "status": "待命",
+      "updatedAt": "2026-12-30",
+      "lastReceiptPath": "回执/P-204/20261229-第五棒-合入交接与v02联调-回执.md",
+      "lastReceiptStatus": "存在",
+      "nextActionBrief": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+    },
+    "P-205": {
+      "projectId": "P-205",
+      "name": "学习节数据互联与深链",
+      "statusPath": "状态/P-205.json",
+      "status": "待命",
+      "updatedAt": "2026-12-30",
+      "lastReceiptPath": "回执/P-205/20261229-第七棒-正式v1.1落盘回执.md",
+      "lastReceiptStatus": "存在",
+      "nextActionBrief": "父级验收收口（2026-12-30）：通过（正式 v1.1 静态一致性），缺口=运行态点击/截图、26 条待修待接、P-302 消费；2026-12-30 按用户归档决定不再排活。"
+    },
+    "P-206": {
+      "projectId": "P-206",
+      "name": "考法结构化",
+      "statusPath": "状态/P-206.json",
+      "status": "已完成",
+      "updatedAt": "2026-12-30",
+      "lastReceiptPath": "回执/P-200/20261230-P206回填29条执行回执.md",
+      "lastReceiptStatus": "存在",
+      "nextActionBrief": "P-206 已完成（父级验收 + 回填 29 条 + 重建 check 60/60，E01—E06 全完成）。后续应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线，不再在本项目排活。"
+    },
+    "P-208": {
+      "projectId": "P-208",
+      "name": "阶段包与学习运营",
+      "statusPath": "状态/P-208.json",
+      "status": "进行中",
+      "updatedAt": "2026-12-29",
+      "lastReceiptPath": "回执/P-208/20261229-P208契约v0.1-更新回执.md",
+      "lastReceiptStatus": "存在",
+      "nextActionBrief": "阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线"
+    },
+    "P-300": {
+      "projectId": "P-300",
+      "name": "巧传成范（工具执行）",
+      "statusPath": "状态/P-300.json",
+      "status": "进行中",
+      "updatedAt": "2026-12-30T15:51:04+08:00",
+      "lastReceiptPath": "回执/P-300/20261230-冲刺-公式库缺口表v1.md",
+      "lastReceiptStatus": "存在",
+      "nextActionBrief": "工具改进：公式库缺口表已出（239 条，113 条无 expr，化学反应速率 1/电化学 2）。下一冲刺：补 expr 候选（P0 高频公式）+ 化学 20 条候选。"
+    },
+    "P-400": {
+      "projectId": "P-400",
+      "name": "法依程式（治理演化）",
+      "statusPath": "状态/P-400.json",
+      "status": "进行中",
+      "updatedAt": "2026-12-30",
+      "lastReceiptPath": "回执/P-400/20261230-第六十三次接力-冲刺续-合入验收单.md",
+      "lastReceiptStatus": "存在",
+      "nextActionBrief": "第六十三次接力完成：出「合入验收单-20261230.md」（25 份补丁按合入顺序一页列出：改动文件、重跑生成器、验收命令、回滚点；文末 11 条总检命令 + 5 条顺序约束）。下一棒：main 线照单合入 25 份补丁；总装裁 M3；Q6 待受理；C-02/C-03 待用户。"
+    },
+    "P-401": {
+      "projectId": "P-401",
+      "name": "内容工厂与准入一本账",
+      "statusPath": "状态/P-401.json",
+      "status": "待启动",
+      "updatedAt": "2026-12-27",
+      "lastReceiptStatus": "待核",
+      "nextActionBrief": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+    },
+    "P-402": {
+      "projectId": "P-402",
+      "name": "六科内容包",
+      "statusPath": "状态/P-402.json",
+      "status": "待命",
+      "updatedAt": "2026-12-28",
+      "lastReceiptStatus": "待核",
+      "nextActionBrief": "待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
+    }
   },
   "ownerGroups": [
     {
       "ownerGroupId": "P-208",
       "groupTitle": "P-208 阶段包 scope / weekPlan（今日排程）",
       "primaryOwner": "P-208",
-      "coOwners": ["P-201", "P-401 / 主线"],
-      "ownerStateIds": ["P-208", "P-201", "P-401"],
+      "coOwners": [
+        "P-201",
+        "P-401 / 主线"
+      ],
+      "ownerStateIds": [
+        "P-208",
+        "P-201",
+        "P-401"
+      ],
       "cells": [
         {
           "ifId": "IF-YW-TODAY-01",
@@ -51,16 +170,50 @@
           "dimensionLabel": "今日",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-208",
-          "coOwners": ["P-201", "P-401 / 主线"],
+          "coOwners": [
+            "P-201",
+            "P-401 / 主线"
+          ],
           "gapFacts": [
-            {"id": "YW-TODAY-E1", "owner": "P-208", "gapType": "interface", "fact": "stage-pack.scope.sections 无 YW，weekPlan.units 只有 SX-4-4；YW-1-1 未进入今日排程。", "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"},
-            {"id": "YW-TODAY-E2", "owner": "P-201", "gapType": "interface", "fact": "todayPlan 无 YW-1-1 示例/实际输出；仅有共享契约与 SX-4-4 示例。", "evidencePath": "回执/P-201/todayPlan.example.json", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "YW-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "应用今日页未实跑消费 YW-1-1 todayPlan；P-201 实跑未核。", "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md", "supportingPaths": ["状态/P-401.json"]}
+            {
+              "id": "YW-TODAY-E1",
+              "owner": "P-208",
+              "gapType": "interface",
+              "fact": "stage-pack.scope.sections 无 YW，weekPlan.units 只有 SX-4-4；YW-1-1 未进入今日排程。",
+              "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"
+            },
+            {
+              "id": "YW-TODAY-E2",
+              "owner": "P-201",
+              "gapType": "interface",
+              "fact": "todayPlan 无 YW-1-1 示例/实际输出；仅有共享契约与 SX-4-4 示例。",
+              "evidencePath": "回执/P-201/todayPlan.example.json",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "YW-TODAY-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "应用今日页未实跑消费 YW-1-1 todayPlan；P-201 实跑未核。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+              "supportingPaths": [
+                "状态/P-401.json"
+              ]
+            }
           ],
           "minimalRequest": "P-208 在 stage-pack v0.1 中将 YW-1-1 加入 scope.sections.YW.core 与 weekPlan.units；P-201 据此产出 unitId=YW-1-1、reasonCode=R3、source=slice 的 todayPlan 最小样本；P-401 主线接入今日页消费。",
-          "acceptanceCriteria": ["P-208 阶段包 scope 含 YW-1-1 且 weekPlan 含 YW-1-1", "P-201 样本 items≥1，unitId=YW-1-1，字段/枚举/分钟/空窗日规则过 v0.4", "P-401 回传今日页实跑截图/日志"],
+          "acceptanceCriteria": [
+            "P-208 阶段包 scope 含 YW-1-1 且 weekPlan 含 YW-1-1",
+            "P-201 样本 items≥1，unitId=YW-1-1，字段/枚举/分钟/空窗日规则过 v0.4",
+            "P-401 回传今日页实跑截图/日志"
+          ],
           "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs",
-          "acceptanceCommandPaths": ["回执/P-201/check-today-plan.mjs", "回执/P-208/check-stage-pack-v01.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-201/check-today-plan.mjs",
+            "回执/P-208/check-stage-pack-v01.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "P-208 未扩 YW scope、P-201 无 YW todayPlan 样本；待 owner 回执后复跑两项校验。"
@@ -74,16 +227,50 @@
           "dimensionLabel": "今日",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-208",
-          "coOwners": ["P-201", "P-401 / 主线"],
+          "coOwners": [
+            "P-201",
+            "P-401 / 主线"
+          ],
           "gapFacts": [
-            {"id": "YY-TODAY-E1", "owner": "P-208", "gapType": "interface", "fact": "stage-pack.scope.sections 无 YY，YY-0-2 未入排程。", "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"},
-            {"id": "YY-TODAY-E2", "owner": "P-201", "gapType": "interface", "fact": "无 YY-0-2 todayPlan 样本/实际输出。", "evidencePath": "回执/P-201/todayPlan.example.json", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "YY-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "应用今日页未实跑消费 YY-0-2 todayPlan。", "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md", "supportingPaths": ["状态/P-401.json"]}
+            {
+              "id": "YY-TODAY-E1",
+              "owner": "P-208",
+              "gapType": "interface",
+              "fact": "stage-pack.scope.sections 无 YY，YY-0-2 未入排程。",
+              "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"
+            },
+            {
+              "id": "YY-TODAY-E2",
+              "owner": "P-201",
+              "gapType": "interface",
+              "fact": "无 YY-0-2 todayPlan 样本/实际输出。",
+              "evidencePath": "回执/P-201/todayPlan.example.json",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "YY-TODAY-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "应用今日页未实跑消费 YY-0-2 todayPlan。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+              "supportingPaths": [
+                "状态/P-401.json"
+              ]
+            }
           ],
           "minimalRequest": "P-208 在 stage-pack 中新增 scope.sections.YY={core:[\"YY-0-2\"],safe:[]} 且 weekPlan.units 加入 YY-0-2；P-201 产出 unitId=YY-0-2 的最小 todayPlan 样本；P-401 主线接入今日页消费。",
-          "acceptanceCriteria": ["P-208 阶段包 scope 含 YY-0-2 且 weekPlan 含 YY-0-2", "P-201 样本 items≥1，unitId=YY-0-2，字段/枚举/分钟/空窗日规则过 v0.4", "P-401 回传实跑证据"],
+          "acceptanceCriteria": [
+            "P-208 阶段包 scope 含 YY-0-2 且 weekPlan 含 YY-0-2",
+            "P-201 样本 items≥1，unitId=YY-0-2，字段/枚举/分钟/空窗日规则过 v0.4",
+            "P-401 回传实跑证据"
+          ],
           "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs",
-          "acceptanceCommandPaths": ["回执/P-201/check-today-plan.mjs", "回执/P-208/check-stage-pack-v01.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-201/check-today-plan.mjs",
+            "回执/P-208/check-stage-pack-v01.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "P-208 未列 YY scope、P-201 无 YY todayPlan 样本；待 owner 回执后复核。"
@@ -97,16 +284,50 @@
           "dimensionLabel": "今日",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-208",
-          "coOwners": ["P-201", "P-401 / 主线"],
+          "coOwners": [
+            "P-201",
+            "P-401 / 主线"
+          ],
           "gapFacts": [
-            {"id": "WL-TODAY-E1", "owner": "P-208", "gapType": "interface", "fact": "stage-pack weekPlan.units 只有 SX-4-4、slice=SX-4-4；WL-3-4 虽在 scope core 但未排入今日计划。", "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"},
-            {"id": "WL-TODAY-E2", "owner": "P-201", "gapType": "interface", "fact": "无 WL-3-4 todayPlan 样本/实际输出。", "evidencePath": "回执/P-201/todayPlan.example.json", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "WL-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "应用今日页未实跑消费 WL-3-4 todayPlan。", "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md", "supportingPaths": ["状态/P-401.json"]}
+            {
+              "id": "WL-TODAY-E1",
+              "owner": "P-208",
+              "gapType": "interface",
+              "fact": "stage-pack weekPlan.units 只有 SX-4-4、slice=SX-4-4；WL-3-4 虽在 scope core 但未排入今日计划。",
+              "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"
+            },
+            {
+              "id": "WL-TODAY-E2",
+              "owner": "P-201",
+              "gapType": "interface",
+              "fact": "无 WL-3-4 todayPlan 样本/实际输出。",
+              "evidencePath": "回执/P-201/todayPlan.example.json",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "WL-TODAY-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "应用今日页未实跑消费 WL-3-4 todayPlan。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+              "supportingPaths": [
+                "状态/P-401.json"
+              ]
+            }
           ],
           "minimalRequest": "P-208 在 stage-pack 中把 WL-3-4 加入 weekPlan.units 并提供 WL-3-4 slice 配置（或两节配置）；P-201 产出 unitId=WL-3-4 的 todayPlan 样本；P-401 主线接入今日页消费。",
-          "acceptanceCriteria": ["P-208 scope/weekPlan/slice 均含 WL-3-4", "P-201 样本 items≥1，unitId=WL-3-4，字段/枚举/分钟/空窗日规则过 v0.4", "P-401 回传实跑证据"],
+          "acceptanceCriteria": [
+            "P-208 scope/weekPlan/slice 均含 WL-3-4",
+            "P-201 样本 items≥1，unitId=WL-3-4，字段/枚举/分钟/空窗日规则过 v0.4",
+            "P-401 回传实跑证据"
+          ],
           "acceptanceCommand": "node 回执/P-208/check-stage-pack-v01.mjs；node 回执/P-201/check-today-plan.mjs",
-          "acceptanceCommandPaths": ["回执/P-208/check-stage-pack-v01.mjs", "回执/P-201/check-today-plan.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-208/check-stage-pack-v01.mjs",
+            "回执/P-201/check-today-plan.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "P-208 weekPlan/slice 仍为 SX-4-4、P-201 无 WL todayPlan 样本；待 owner 回执后复核。"
@@ -120,16 +341,50 @@
           "dimensionLabel": "今日",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-208",
-          "coOwners": ["P-201", "P-401 / 主线"],
+          "coOwners": [
+            "P-201",
+            "P-401 / 主线"
+          ],
           "gapFacts": [
-            {"id": "HX-TODAY-E1", "owner": "P-208", "gapType": "interface", "fact": "stage-pack.scope.sections.HX 为空，HX-1-2 未入排程。", "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"},
-            {"id": "HX-TODAY-E2", "owner": "P-201", "gapType": "interface", "fact": "无 HX-1-2 todayPlan 样本/实际输出。", "evidencePath": "回执/P-201/todayPlan.example.json", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "HX-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "应用今日页未实跑消费 HX-1-2 todayPlan。", "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md", "supportingPaths": ["状态/P-401.json"]}
+            {
+              "id": "HX-TODAY-E1",
+              "owner": "P-208",
+              "gapType": "interface",
+              "fact": "stage-pack.scope.sections.HX 为空，HX-1-2 未入排程。",
+              "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"
+            },
+            {
+              "id": "HX-TODAY-E2",
+              "owner": "P-201",
+              "gapType": "interface",
+              "fact": "无 HX-1-2 todayPlan 样本/实际输出。",
+              "evidencePath": "回执/P-201/todayPlan.example.json",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "HX-TODAY-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "应用今日页未实跑消费 HX-1-2 todayPlan。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+              "supportingPaths": [
+                "状态/P-401.json"
+              ]
+            }
           ],
           "minimalRequest": "P-208 在 stage-pack 中新增 scope.sections.HX={core:[\"HX-1-2\"],safe:[]} 且 weekPlan.units 加入 HX-1-2；P-201 产出 unitId=HX-1-2 的 todayPlan 样本；P-401 主线接入今日页消费。",
-          "acceptanceCriteria": ["P-208 阶段包 scope 含 HX-1-2 且 weekPlan 含 HX-1-2", "P-201 样本 items≥1，unitId=HX-1-2，字段/枚举/分钟/空窗日规则过 v0.4", "P-401 回传实跑证据"],
+          "acceptanceCriteria": [
+            "P-208 阶段包 scope 含 HX-1-2 且 weekPlan 含 HX-1-2",
+            "P-201 样本 items≥1，unitId=HX-1-2，字段/枚举/分钟/空窗日规则过 v0.4",
+            "P-401 回传实跑证据"
+          ],
           "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs",
-          "acceptanceCommandPaths": ["回执/P-201/check-today-plan.mjs", "回执/P-208/check-stage-pack-v01.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-201/check-today-plan.mjs",
+            "回执/P-208/check-stage-pack-v01.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "P-208 HX scope 为空、P-201 无 HX todayPlan 样本；待 owner 回执后复核。"
@@ -143,16 +398,50 @@
           "dimensionLabel": "今日",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-208",
-          "coOwners": ["P-201", "P-401 / 主线"],
+          "coOwners": [
+            "P-201",
+            "P-401 / 主线"
+          ],
           "gapFacts": [
-            {"id": "SW-TODAY-E1", "owner": "P-208", "gapType": "interface", "fact": "stage-pack.scope.sections.SW 为空，SW-1-2 未入排程。", "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"},
-            {"id": "SW-TODAY-E2", "owner": "P-201", "gapType": "interface", "fact": "无 SW-1-2 todayPlan 样本/实际输出。", "evidencePath": "回执/P-201/todayPlan.example.json", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "SW-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "应用今日页未实跑消费 SW-1-2 todayPlan。", "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md", "supportingPaths": ["状态/P-401.json"]}
+            {
+              "id": "SW-TODAY-E1",
+              "owner": "P-208",
+              "gapType": "interface",
+              "fact": "stage-pack.scope.sections.SW 为空，SW-1-2 未入排程。",
+              "evidencePath": "回执/P-208/stage-pack.example.v0.1.json"
+            },
+            {
+              "id": "SW-TODAY-E2",
+              "owner": "P-201",
+              "gapType": "interface",
+              "fact": "无 SW-1-2 todayPlan 样本/实际输出。",
+              "evidencePath": "回执/P-201/todayPlan.example.json",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "SW-TODAY-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "应用今日页未实跑消费 SW-1-2 todayPlan。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+              "supportingPaths": [
+                "状态/P-401.json"
+              ]
+            }
           ],
           "minimalRequest": "P-208 在 stage-pack 中新增 scope.sections.SW={core:[\"SW-1-2\"],safe:[]} 且 weekPlan.units 加入 SW-1-2；P-201 产出 unitId=SW-1-2 的 todayPlan 样本；P-401 主线接入今日页消费。",
-          "acceptanceCriteria": ["P-208 阶段包 scope 含 SW-1-2 且 weekPlan 含 SW-1-2", "P-201 样本 items≥1，unitId=SW-1-2，字段/枚举/分钟/空窗日规则过 v0.4", "P-401 回传实跑证据"],
+          "acceptanceCriteria": [
+            "P-208 阶段包 scope 含 SW-1-2 且 weekPlan 含 SW-1-2",
+            "P-201 样本 items≥1，unitId=SW-1-2，字段/枚举/分钟/空窗日规则过 v0.4",
+            "P-401 回传实跑证据"
+          ],
           "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs",
-          "acceptanceCommandPaths": ["回执/P-201/check-today-plan.mjs", "回执/P-208/check-stage-pack-v01.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-201/check-today-plan.mjs",
+            "回执/P-208/check-stage-pack-v01.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "P-208 SW scope 为空、P-201 无 SW todayPlan 样本；待 owner 回执后复核。"
@@ -163,8 +452,19 @@
       "ownerGroupId": "P-400",
       "groupTitle": "P-400 后准入与样例题裁定（证据接口）",
       "primaryOwner": "P-400",
-      "coOwners": ["P-402", "P-401 / 主线", "P-206", "P-300"],
-      "ownerStateIds": ["P-400", "P-402", "P-401", "P-206", "P-300"],
+      "coOwners": [
+        "P-402",
+        "P-401 / 主线",
+        "P-206",
+        "P-300"
+      ],
+      "ownerStateIds": [
+        "P-400",
+        "P-402",
+        "P-401",
+        "P-206",
+        "P-300"
+      ],
       "cells": [
         {
           "ifId": "IF-YW-EVID-01",
@@ -175,17 +475,56 @@
           "dimensionLabel": "证据",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-400",
-          "coOwners": ["P-402", "P-401 / 主线", "P-206", "P-300"],
+          "coOwners": [
+            "P-402",
+            "P-401 / 主线",
+            "P-206",
+            "P-300"
+          ],
           "gapFacts": [
-            {"id": "YW-EVID-E1", "owner": "P-400 / P-401", "gapType": "content", "fact": "样例题 deepen-KK.v1.json#items[57] 仅在隔离区；question-map 0 条。", "evidencePath": "content/quarantine/quiz/deepen-KK.v1.json", "supportingPaths": ["content/learning/question-map.json"]},
-            {"id": "YW-EVID-E2", "owner": "P-402 / P-401 / P-206", "gapType": "content", "fact": "无 YW-1-1 题型定义（types.json 无本节）。", "evidencePath": "content/learning/types.json"},
-            {"id": "YW-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "fact": "exam chain 无 questionId/sectionId 映射；P206-EXAM-0737 仅候选待核且非专属。", "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"},
-            {"id": "YW-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "P-203 objective-attempt 候选参考实现未合入应用，真实答题证据未写入。", "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"}
+            {
+              "id": "YW-EVID-E1",
+              "owner": "P-400 / P-401",
+              "gapType": "content",
+              "fact": "样例题 deepen-KK.v1.json#items[57] 仅在隔离区；question-map 0 条。",
+              "evidencePath": "content/quarantine/quiz/deepen-KK.v1.json",
+              "supportingPaths": [
+                "content/learning/question-map.json"
+              ]
+            },
+            {
+              "id": "YW-EVID-E2",
+              "owner": "P-402 / P-401 / P-206",
+              "gapType": "content",
+              "fact": "无 YW-1-1 题型定义（types.json 无本节）。",
+              "evidencePath": "content/learning/types.json"
+            },
+            {
+              "id": "YW-EVID-E3",
+              "owner": "P-206 / P-300 / P-401",
+              "gapType": "interface",
+              "fact": "exam chain 无 questionId/sectionId 映射；P206-EXAM-0737 仅候选待核且非专属。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"
+            },
+            {
+              "id": "YW-EVID-E4",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "P-203 objective-attempt 候选参考实现未合入应用，真实答题证据未写入。",
+              "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"
+            }
           ],
           "minimalRequest": "P-400 裁定样例题 deepen-KK.v1.json#items[57] 准入（或 P-402/P-401 补语文客观题）；P-402/P-401 将样例题/补题挂 question-map active 并补 YW-1-1 题型定义；P-206/P-300 在 question-card-map.json 登记 questionId=deepen-KK.v1.json#items[57] 的 primaryExamId（候选 P206-EXAM-0737）并明确状态（confirmed 前保持待核）；P-401 按 objective-attempt 契约接真实答题写入。",
-          "acceptanceCriteria": ["样例题准入且 question-map YW-1-1 active≥1，objective.sampleIds 非空", "question-card-map.json 存在且该 questionId 有 primaryExamId，状态明确（未 confirmed 不得写已通）", "真实 attempt 可由 objective-attempt 判分写入"],
+          "acceptanceCriteria": [
+            "样例题准入且 question-map YW-1-1 active≥1，objective.sampleIds 非空",
+            "question-card-map.json 存在且该 questionId 有 primaryExamId，状态明确（未 confirmed 不得写已通）",
+            "真实 attempt 可由 objective-attempt 判分写入"
+          ],
           "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
-          "acceptanceCommandPaths": ["回执/P-210/check-four-subjects.mjs", "回执/P-200/check-p210-question-card-map.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-210/check-four-subjects.mjs",
+            "回执/P-200/check-p210-question-card-map.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "样例题隔离、question-map 0 条、候选 P206-EXAM-0737 待核；无 questionId 映射，exam chain 0/6 未通。"
@@ -199,17 +538,56 @@
           "dimensionLabel": "证据",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-400",
-          "coOwners": ["P-402", "P-401 / 主线", "P-206", "P-300"],
+          "coOwners": [
+            "P-402",
+            "P-401 / 主线",
+            "P-206",
+            "P-300"
+          ],
           "gapFacts": [
-            {"id": "YY-EVID-E1", "owner": "P-400 / P-401", "gapType": "content", "fact": "样例题 QJ-YY-YD-002-01 在隔离区；question-map 0 条。", "evidencePath": "content/quarantine/quiz/quiz.json", "supportingPaths": ["content/learning/question-map.json"]},
-            {"id": "YY-EVID-E2", "owner": "P-206 / P-402 / P-401", "gapType": "content", "fact": "YY-0-2 无题型定义（types.json 缺）。", "evidencePath": "content/learning/types.json"},
-            {"id": "YY-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "fact": "examChain 无 questionId 映射；候选 2 条均 weak、待核。", "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"},
-            {"id": "YY-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "objective_attempt 未合应用，无真实答题证据。", "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"}
+            {
+              "id": "YY-EVID-E1",
+              "owner": "P-400 / P-401",
+              "gapType": "content",
+              "fact": "样例题 QJ-YY-YD-002-01 在隔离区；question-map 0 条。",
+              "evidencePath": "content/quarantine/quiz/quiz.json",
+              "supportingPaths": [
+                "content/learning/question-map.json"
+              ]
+            },
+            {
+              "id": "YY-EVID-E2",
+              "owner": "P-206 / P-402 / P-401",
+              "gapType": "content",
+              "fact": "YY-0-2 无题型定义（types.json 缺）。",
+              "evidencePath": "content/learning/types.json"
+            },
+            {
+              "id": "YY-EVID-E3",
+              "owner": "P-206 / P-300 / P-401",
+              "gapType": "interface",
+              "fact": "examChain 无 questionId 映射；候选 2 条均 weak、待核。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"
+            },
+            {
+              "id": "YY-EVID-E4",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "objective_attempt 未合应用，无真实答题证据。",
+              "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"
+            }
           ],
           "minimalRequest": "P-400 裁定 QJ-YY-YD-002-01 准入（或 P-402/P-401 补英语客观题）；P-402/P-401 挂 question-map active 并补 YY-0-2 题型定义；P-206/P-300 明确阅读推断类映射口径（P206-EXAM-0762/0760 二选一或否决）并落 question-card-map.json；P-401 接入 objective_attempt。",
-          "acceptanceCriteria": ["样例题准入或补题，question-map YY-0-2 active≥1，objective.sampleIds 非空", "question-card-map.json 存在且该 questionId 有明确结论（confirmed 或明确未确认）", "真实 attempt 可由 objective-attempt 写入"],
+          "acceptanceCriteria": [
+            "样例题准入或补题，question-map YY-0-2 active≥1，objective.sampleIds 非空",
+            "question-card-map.json 存在且该 questionId 有明确结论（confirmed 或明确未确认）",
+            "真实 attempt 可由 objective-attempt 写入"
+          ],
           "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
-          "acceptanceCommandPaths": ["回执/P-210/check-four-subjects.mjs", "回执/P-200/check-p210-question-card-map.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-210/check-four-subjects.mjs",
+            "回执/P-200/check-p210-question-card-map.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "样例题隔离、question-map 0 条、候选 2 条 weak 待核；无 questionId 映射，exam chain 0/6 未通。"
@@ -223,17 +601,57 @@
           "dimensionLabel": "证据",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-400",
-          "coOwners": ["P-402", "P-401 / 主线", "P-206", "P-300"],
+          "coOwners": [
+            "P-402",
+            "P-401 / 主线",
+            "P-206",
+            "P-300"
+          ],
           "gapFacts": [
-            {"id": "HX-EVID-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "fact": "样例题 deepen-KK.v1.json#items[28] 在隔离区或 9 条 needs-repair；question-map active=0。", "evidencePath": "content/learning/question-map.json", "supportingPaths": ["content/quarantine/quiz/deepen-KK.v1.json"]},
-            {"id": "HX-EVID-E2", "owner": "P-206 / P-402", "gapType": "content", "fact": "HX-1-2 三个节点节点卡为空（电离方程式、自由移动的离子、原子守恒与电荷守恒）。", "evidencePath": "content/learning/node-card.json"},
-            {"id": "HX-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "fact": "无 exam-chain 记录；无 questionId 映射；候选 P206-EXAM-0004/0005 待核。", "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"},
-            {"id": "HX-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "objective-attempt 未合应用，无真实答题证据。", "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"}
+            {
+              "id": "HX-EVID-E1",
+              "owner": "P-400 / P-402 / P-401",
+              "gapType": "content",
+              "fact": "样例题 deepen-KK.v1.json#items[28] 在隔离区或 9 条 needs-repair；question-map active=0。",
+              "evidencePath": "content/learning/question-map.json",
+              "supportingPaths": [
+                "content/quarantine/quiz/deepen-KK.v1.json"
+              ]
+            },
+            {
+              "id": "HX-EVID-E2",
+              "owner": "P-206 / P-402",
+              "gapType": "content",
+              "fact": "HX-1-2 三个节点节点卡为空（电离方程式、自由移动的离子、原子守恒与电荷守恒）。",
+              "evidencePath": "content/learning/node-card.json"
+            },
+            {
+              "id": "HX-EVID-E3",
+              "owner": "P-206 / P-300 / P-401",
+              "gapType": "interface",
+              "fact": "无 exam-chain 记录；无 questionId 映射；候选 P206-EXAM-0004/0005 待核。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"
+            },
+            {
+              "id": "HX-EVID-E4",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "objective-attempt 未合应用，无真实答题证据。",
+              "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"
+            }
           ],
           "minimalRequest": "P-400 裁定 deepen-KK.v1.json#items[28] 准入或 P-402/P-401 修复 9 条 needs-repair 至 question-map active≥1；P-402/P-206 补 3 张空节点卡；P-206/P-300 在 question-card-map.json 登记样例题 primaryExamId=P206-EXAM-0004（0005 副卡或否决）；P-401 接 objective-attempt。",
-          "acceptanceCriteria": ["HX-1-2 question-map active≥1，objective.sampleIds 非空", "3 张空节点卡非空", "question-card-map.json 对该题有明确映射结论", "真实 attempt 可由 objective-attempt 写入"],
+          "acceptanceCriteria": [
+            "HX-1-2 question-map active≥1，objective.sampleIds 非空",
+            "3 张空节点卡非空",
+            "question-card-map.json 对该题有明确映射结论",
+            "真实 attempt 可由 objective-attempt 写入"
+          ],
           "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
-          "acceptanceCommandPaths": ["回执/P-210/check-four-subjects.mjs", "回执/P-200/check-p210-question-card-map.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-210/check-four-subjects.mjs",
+            "回执/P-200/check-p210-question-card-map.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "样例题隔离/9 条待修、3 张空节点卡、候选 P206-EXAM-0004/0005 待核；无 questionId 映射，exam chain 0/6 未通。"
@@ -247,17 +665,57 @@
           "dimensionLabel": "证据",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-400",
-          "coOwners": ["P-402", "P-401 / 主线", "P-206", "P-300"],
+          "coOwners": [
+            "P-402",
+            "P-401 / 主线",
+            "P-206",
+            "P-300"
+          ],
           "gapFacts": [
-            {"id": "SW-EVID-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "fact": "样例题 deepen-KK.v1.json#items[40] 在隔离区或 5 条 needs-repair；question-map active=0。", "evidencePath": "content/learning/question-map.json", "supportingPaths": ["content/quarantine/quiz/deepen-KK.v1.json"]},
-            {"id": "SW-EVID-E2", "owner": "P-402 / P-206", "gapType": "content", "fact": "SW-1-2 无节点卡（node-card nodes={}, map nodes=[]）。", "evidencePath": "content/learning/node-card.json"},
-            {"id": "SW-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "fact": "无 exam-chain 记录；无 questionId 映射；候选 P206-EXAM-0085/0059 待核。", "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"},
-            {"id": "SW-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "objective-attempt 未合应用，无真实答题证据。", "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"}
+            {
+              "id": "SW-EVID-E1",
+              "owner": "P-400 / P-402 / P-401",
+              "gapType": "content",
+              "fact": "样例题 deepen-KK.v1.json#items[40] 在隔离区或 5 条 needs-repair；question-map active=0。",
+              "evidencePath": "content/learning/question-map.json",
+              "supportingPaths": [
+                "content/quarantine/quiz/deepen-KK.v1.json"
+              ]
+            },
+            {
+              "id": "SW-EVID-E2",
+              "owner": "P-402 / P-206",
+              "gapType": "content",
+              "fact": "SW-1-2 无节点卡（node-card nodes={}, map nodes=[]）。",
+              "evidencePath": "content/learning/node-card.json"
+            },
+            {
+              "id": "SW-EVID-E3",
+              "owner": "P-206 / P-300 / P-401",
+              "gapType": "interface",
+              "fact": "无 exam-chain 记录；无 questionId 映射；候选 P206-EXAM-0085/0059 待核。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"
+            },
+            {
+              "id": "SW-EVID-E4",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "objective-attempt 未合应用，无真实答题证据。",
+              "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"
+            }
           ],
           "minimalRequest": "P-400 裁定 deepen-KK.v1.json#items[40] 准入或 P-402/P-401 修复 5 条 needs-repair 至 question-map active≥1；P-402/P-206 补 SW-1-2 节点卡；P-206/P-300 在 question-card-map.json 登记样例题 primaryExamId=P206-EXAM-0085（0059 副卡或否决）；P-401 接 objective-attempt。",
-          "acceptanceCriteria": ["SW-1-2 question-map active≥1，objective.sampleIds 非空", "节点卡非空", "question-card-map.json 对该题有明确映射结论", "真实 attempt 可由 objective-attempt 写入"],
+          "acceptanceCriteria": [
+            "SW-1-2 question-map active≥1，objective.sampleIds 非空",
+            "节点卡非空",
+            "question-card-map.json 对该题有明确映射结论",
+            "真实 attempt 可由 objective-attempt 写入"
+          ],
           "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
-          "acceptanceCommandPaths": ["回执/P-210/check-four-subjects.mjs", "回执/P-200/check-p210-question-card-map.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-210/check-four-subjects.mjs",
+            "回执/P-200/check-p210-question-card-map.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "样例题隔离/5 条待修、无节点卡、候选 P206-EXAM-0085/0059 待核；无 questionId 映射，exam chain 0/6 未通。"
@@ -268,8 +726,17 @@
       "ownerGroupId": "P-402",
       "groupTitle": "P-402 六科内容包（待修题/节点卡修复）",
       "primaryOwner": "P-402",
-      "coOwners": ["P-401 / 主线", "P-206", "P-300"],
-      "ownerStateIds": ["P-402", "P-401", "P-206", "P-300"],
+      "coOwners": [
+        "P-401 / 主线",
+        "P-206",
+        "P-300"
+      ],
+      "ownerStateIds": [
+        "P-402",
+        "P-401",
+        "P-206",
+        "P-300"
+      ],
       "cells": [
         {
           "ifId": "IF-WL-EVID-01",
@@ -280,17 +747,53 @@
           "dimensionLabel": "证据",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-402",
-          "coOwners": ["P-401 / 主线", "P-206", "P-300"],
+          "coOwners": [
+            "P-401 / 主线",
+            "P-206",
+            "P-300"
+          ],
           "gapFacts": [
-            {"id": "WL-EVID-E1", "owner": "P-402 / P-401", "gapType": "content", "fact": "7 条教材题全部 missing-answer/missing-solution（含 TEXTBOOK-WL-143）。", "evidencePath": "content/learning/question-map.json"},
-            {"id": "WL-EVID-E2", "owner": "P-402 / P-206", "gapType": "content", "fact": "WL-3-4 无节点卡，核心判断依据无节点证据。", "evidencePath": "content/learning/node-card.json"},
-            {"id": "WL-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "fact": "无 exam-chain intent/path/skill；无 questionId 映射；候选 P206-EXAM-0380/0344 待核。", "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"},
-            {"id": "WL-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "objective-attempt 未合应用，无真实答题证据。", "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"}
+            {
+              "id": "WL-EVID-E1",
+              "owner": "P-402 / P-401",
+              "gapType": "content",
+              "fact": "7 条教材题全部 missing-answer/missing-solution（含 TEXTBOOK-WL-143）。",
+              "evidencePath": "content/learning/question-map.json"
+            },
+            {
+              "id": "WL-EVID-E2",
+              "owner": "P-402 / P-206",
+              "gapType": "content",
+              "fact": "WL-3-4 无节点卡，核心判断依据无节点证据。",
+              "evidencePath": "content/learning/node-card.json"
+            },
+            {
+              "id": "WL-EVID-E3",
+              "owner": "P-206 / P-300 / P-401",
+              "gapType": "interface",
+              "fact": "无 exam-chain intent/path/skill；无 questionId 映射；候选 P206-EXAM-0380/0344 待核。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"
+            },
+            {
+              "id": "WL-EVID-E4",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "objective-attempt 未合应用，无真实答题证据。",
+              "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"
+            }
           ],
           "minimalRequest": "P-402 修复 WL-3-4 的 7 条教材题答案/解析（先 TEXTBOOK-WL-143）并补 WL-3-4 节点卡；P-401 复核转 active；P-206/P-300 在 question-card-map.json 登记 TEXTBOOK-WL-143 主挂 P206-EXAM-0380（0344 副卡或否决）；P-401 接 objective-attempt。",
-          "acceptanceCriteria": ["TEXTBOOK-WL-143 等 7 题转 active，hasAnswer/hasSolution 齐全", "WL-3-4 节点卡非空", "question-card-map.json 对该题有明确映射结论", "真实 attempt 可由 objective-attempt 写入"],
+          "acceptanceCriteria": [
+            "TEXTBOOK-WL-143 等 7 题转 active，hasAnswer/hasSolution 齐全",
+            "WL-3-4 节点卡非空",
+            "question-card-map.json 对该题有明确映射结论",
+            "真实 attempt 可由 objective-attempt 写入"
+          ],
           "acceptanceCommand": "node 回执/P-214/check-physics-sample.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
-          "acceptanceCommandPaths": ["回执/P-214/check-physics-sample.mjs", "回执/P-200/check-p210-question-card-map.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-214/check-physics-sample.mjs",
+            "回执/P-200/check-p210-question-card-map.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "7 条 needs-repair、无节点卡、候选 P206-EXAM-0380/0344 待核；无 questionId 映射，exam chain 0/6 未通。"
@@ -301,8 +804,25 @@
       "ownerGroupId": "P-401 / 主线",
       "groupTitle": "P-401 / 主线（证据合入、回炉与次日链路）",
       "primaryOwner": "P-401 / 主线",
-      "coOwners": ["P-203", "P-204", "P-201", "P-402", "P-400", "P-206", "P-300"],
-      "ownerStateIds": ["P-401", "P-203", "P-204", "P-201", "P-402", "P-400", "P-206", "P-300"],
+      "coOwners": [
+        "P-203",
+        "P-204",
+        "P-201",
+        "P-402",
+        "P-400",
+        "P-206",
+        "P-300"
+      ],
+      "ownerStateIds": [
+        "P-401",
+        "P-203",
+        "P-204",
+        "P-201",
+        "P-402",
+        "P-400",
+        "P-206",
+        "P-300"
+      ],
       "cells": [
         {
           "ifId": "IF-SX-EVID-01",
@@ -313,17 +833,57 @@
           "dimensionLabel": "证据",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-401 / 主线",
-          "coOwners": ["P-203", "P-402", "P-206", "P-300"],
+          "coOwners": [
+            "P-203",
+            "P-402",
+            "P-206",
+            "P-300"
+          ],
           "gapFacts": [
-            {"id": "SX-EVID-E1", "owner": "P-401 / 主线 / P-203", "gapType": "content", "fact": "P-203 25 道客观候选未合入 active，question-map 无 reviewStatus/客观样本可挂。", "evidencePath": "回执/P-203/sx44-objective-samples-20plus.json", "supportingPaths": ["content/learning/question-map.json"]},
-            {"id": "SX-EVID-E2", "owner": "P-402 / P-401", "gapType": "content", "fact": "SX-4-4 9 条 needs-repair（missing-answer、missing-solution）。", "evidencePath": "content/learning/question-map.json"},
-            {"id": "SX-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "fact": "TEXTBOOK-SX-57 无 exam-chain intent/path/skill 记录；exam-structured 无 questionId 映射；候选 3 条待核。", "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"},
-            {"id": "SX-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "P-203 objective-attempt 未合入应用，真实答题证据未写入。", "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"}
+            {
+              "id": "SX-EVID-E1",
+              "owner": "P-401 / 主线 / P-203",
+              "gapType": "content",
+              "fact": "P-203 25 道客观候选未合入 active，question-map 无 reviewStatus/客观样本可挂。",
+              "evidencePath": "回执/P-203/sx44-objective-samples-20plus.json",
+              "supportingPaths": [
+                "content/learning/question-map.json"
+              ]
+            },
+            {
+              "id": "SX-EVID-E2",
+              "owner": "P-402 / P-401",
+              "gapType": "content",
+              "fact": "SX-4-4 9 条 needs-repair（missing-answer、missing-solution）。",
+              "evidencePath": "content/learning/question-map.json"
+            },
+            {
+              "id": "SX-EVID-E3",
+              "owner": "P-206 / P-300 / P-401",
+              "gapType": "interface",
+              "fact": "TEXTBOOK-SX-57 无 exam-chain intent/path/skill 记录；exam-structured 无 questionId 映射；候选 3 条待核。",
+              "evidencePath": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json"
+            },
+            {
+              "id": "SX-EVID-E4",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "P-203 objective-attempt 未合入应用，真实答题证据未写入。",
+              "evidencePath": "回执/P-203/candidates/objective-attempt.mjs"
+            }
           ],
           "minimalRequest": "P-401/主线按合入清单把 P-203 25 道 SX-4-4 客观候选合入 active 并写 question-map 正式题号；P-402/P-401 修 9 条 needs-repair；P-206/P-300 在 question-card-map.json 确认 TEXTBOOK-SX-57→P206-EXAM-0294（副 0311/0317）；P-401 合入 objective-attempt 并回传真实 attempt。",
-          "acceptanceCriteria": ["SX-4-4 question-map active 客观题≥1，objective.sampleIds 非空", "question-card-map.json 对该题 confirmed 映射（主卡 P206-EXAM-0294）", "真实 attempt 可由 objective-attempt 写入", "无 questionId 映射不得写 exam chain 已通"],
+          "acceptanceCriteria": [
+            "SX-4-4 question-map active 客观题≥1，objective.sampleIds 非空",
+            "question-card-map.json 对该题 confirmed 映射（主卡 P206-EXAM-0294）",
+            "真实 attempt 可由 objective-attempt 写入",
+            "无 questionId 映射不得写 exam chain 已通"
+          ],
           "acceptanceCommand": "node 回执/P-203/check-samples.mjs；node 回执/P-200/check-p210-question-card-map.mjs",
-          "acceptanceCommandPaths": ["回执/P-203/check-samples.mjs", "回执/P-200/check-p210-question-card-map.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-203/check-samples.mjs",
+            "回执/P-200/check-p210-question-card-map.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "25 道客观候选未合 active、9 条待修、候选 3 条待核；无 questionId 映射，exam chain 0/6 未通。"
@@ -337,16 +897,51 @@
           "dimensionLabel": "回炉",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-401 / 主线",
-          "coOwners": ["P-400", "P-402", "P-203", "P-204", "P-201"],
+          "coOwners": [
+            "P-400",
+            "P-402",
+            "P-203",
+            "P-204",
+            "P-201"
+          ],
           "gapFacts": [
-            {"id": "YW-REV-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "fact": "YW 无 active 客观题与真实答题 attempt，无错题进入 dueQueue。", "evidencePath": "content/learning/question-map.json"},
-            {"id": "YW-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "fact": "P-204 relearn-path 候选未合入应用；P-201 v0.4 emptyState 与 P-204 v0.2 映射未对齐。", "evidencePath": "回执/P-204/relearn-path.mjs", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "YW-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "无真实次日证据：check-nextday-ready 为 NOT_READY，应用未产生 YW 次日 dueQueue。", "evidencePath": "回执/P-204/check-nextday-ready.mjs"}
+            {
+              "id": "YW-REV-E1",
+              "owner": "P-400 / P-402 / P-401",
+              "gapType": "content",
+              "fact": "YW 无 active 客观题与真实答题 attempt，无错题进入 dueQueue。",
+              "evidencePath": "content/learning/question-map.json"
+            },
+            {
+              "id": "YW-REV-E2",
+              "owner": "P-401 / 主线",
+              "gapType": "interface",
+              "fact": "P-204 relearn-path 候选未合入应用；P-201 v0.4 emptyState 与 P-204 v0.2 映射未对齐。",
+              "evidencePath": "回执/P-204/relearn-path.mjs",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "YW-REV-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "无真实次日证据：check-nextday-ready 为 NOT_READY，应用未产生 YW 次日 dueQueue。",
+              "evidencePath": "回执/P-204/check-nextday-ready.mjs"
+            }
           ],
           "minimalRequest": "P-401/主线合入 P-203 objective-attempt 与 P-204 relearn-path 并完成 P-201 v0.4 emptyState 映射对齐；先由 P-400/P-402/P-401 完成 YW 证据接口单（至少 1 道 active 客观题），再产生 1 条答错 attempt；次日由 toTodayPlanItems 生成 R1/R2 dueQueue 项并映射 todayPlan。",
-          "acceptanceCriteria": ["check-relearn-path / check-p204-todayplan-v02 PASS", "check-nextday-ready 由 NOT_READY 转 READY 或给出真实日期证据", "YW 次日 dueQueue≥1 且 todayPlan 过 v0.4"],
+          "acceptanceCriteria": [
+            "check-relearn-path / check-p204-todayplan-v02 PASS",
+            "check-nextday-ready 由 NOT_READY 转 READY 或给出真实日期证据",
+            "YW 次日 dueQueue≥1 且 todayPlan 过 v0.4"
+          ],
           "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs",
-          "acceptanceCommandPaths": ["回执/P-204/check-relearn-path.mjs", "回执/P-204/check-p204-todayplan-v02.mjs", "回执/P-204/check-nextday-ready.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-204/check-relearn-path.mjs",
+            "回执/P-204/check-p204-todayplan-v02.mjs",
+            "回执/P-204/check-nextday-ready.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "YW 无 active 客观题/真实 attempt，P-204 未合主线，check-nextday-ready 为 NOT_READY；待真实次日走查。"
@@ -360,16 +955,53 @@
           "dimensionLabel": "回炉",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-401 / 主线",
-          "coOwners": ["P-203", "P-204", "P-201", "P-402"],
+          "coOwners": [
+            "P-203",
+            "P-204",
+            "P-201",
+            "P-402"
+          ],
           "gapFacts": [
-            {"id": "SX-REV-E1", "owner": "P-401 / 主线 / P-203", "gapType": "content", "fact": "25 道客观候选未合入 active，无真实答错 attempt 进入 dueQueue。", "evidencePath": "回执/P-203/sx44-objective-samples-20plus.json", "supportingPaths": ["content/learning/question-map.json"]},
-            {"id": "SX-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "fact": "P-204 回炉候选未合应用；P-201 v0.4 emptyState 与 P-204 候选映射未对齐。", "evidencePath": "回执/P-204/relearn-path.mjs", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "SX-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "真实次日未复现（check-nextday-ready NOT_READY）。", "evidencePath": "回执/P-204/check-nextday-ready.mjs"}
+            {
+              "id": "SX-REV-E1",
+              "owner": "P-401 / 主线 / P-203",
+              "gapType": "content",
+              "fact": "25 道客观候选未合入 active，无真实答错 attempt 进入 dueQueue。",
+              "evidencePath": "回执/P-203/sx44-objective-samples-20plus.json",
+              "supportingPaths": [
+                "content/learning/question-map.json"
+              ]
+            },
+            {
+              "id": "SX-REV-E2",
+              "owner": "P-401 / 主线",
+              "gapType": "interface",
+              "fact": "P-204 回炉候选未合应用；P-201 v0.4 emptyState 与 P-204 候选映射未对齐。",
+              "evidencePath": "回执/P-204/relearn-path.mjs",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "SX-REV-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "真实次日未复现（check-nextday-ready NOT_READY）。",
+              "evidencePath": "回执/P-204/check-nextday-ready.mjs"
+            }
           ],
           "minimalRequest": "P-401/主线将 P-203 25 道 SX-4-4 客观候选合入 active，合入 P-204 relearn-path 并完成 P-201 v0.4 emptyState 映射对齐；用至少 1 道 active 客观题产生 1 条答错 attempt，次日生成 R1/R2 dueQueue 映射 todayPlan。",
-          "acceptanceCriteria": ["check-relearn-path / check-p204-todayplan-v02 PASS", "check-nextday-ready 转 READY 或给出真实日期证据", "SX-4-4 次日 dueQueue≥1 且 todayPlan 过 v0.4"],
+          "acceptanceCriteria": [
+            "check-relearn-path / check-p204-todayplan-v02 PASS",
+            "check-nextday-ready 转 READY 或给出真实日期证据",
+            "SX-4-4 次日 dueQueue≥1 且 todayPlan 过 v0.4"
+          ],
           "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs",
-          "acceptanceCommandPaths": ["回执/P-204/check-relearn-path.mjs", "回执/P-204/check-p204-todayplan-v02.mjs", "回执/P-204/check-nextday-ready.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-204/check-relearn-path.mjs",
+            "回执/P-204/check-p204-todayplan-v02.mjs",
+            "回执/P-204/check-nextday-ready.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "25 道候选未合 active、无真实错题 attempt，P-204 未合主线，check-nextday-ready NOT_READY；待真实次日走查。"
@@ -383,16 +1015,51 @@
           "dimensionLabel": "回炉",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-401 / 主线",
-          "coOwners": ["P-400", "P-402", "P-203", "P-204", "P-201"],
+          "coOwners": [
+            "P-400",
+            "P-402",
+            "P-203",
+            "P-204",
+            "P-201"
+          ],
           "gapFacts": [
-            {"id": "YY-REV-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "fact": "YY 无 active 客观题与真实 attempt。", "evidencePath": "content/learning/question-map.json"},
-            {"id": "YY-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "fact": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。", "evidencePath": "回执/P-204/relearn-path.mjs", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "YY-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "真实次日未复现。", "evidencePath": "回执/P-204/check-nextday-ready.mjs"}
+            {
+              "id": "YY-REV-E1",
+              "owner": "P-400 / P-402 / P-401",
+              "gapType": "content",
+              "fact": "YY 无 active 客观题与真实 attempt。",
+              "evidencePath": "content/learning/question-map.json"
+            },
+            {
+              "id": "YY-REV-E2",
+              "owner": "P-401 / 主线",
+              "gapType": "interface",
+              "fact": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。",
+              "evidencePath": "回执/P-204/relearn-path.mjs",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "YY-REV-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "真实次日未复现。",
+              "evidencePath": "回执/P-204/check-nextday-ready.mjs"
+            }
           ],
           "minimalRequest": "先完成 YY 证据接口单（P-400 准入/补题、question-map active≥1）；P-401/主线合入 P-203 objective-attempt 与 P-204 relearn-path 并完成 v0.4 对齐；用 YY-0-2 至少 1 道 active 客观题产生答错 attempt，次日 R1/R2 dueQueue 映射 todayPlan。",
-          "acceptanceCriteria": ["check-relearn-path / check-p204-todayplan-v02 PASS", "check-nextday-ready 转 READY 或给出真实日期证据", "YY-0-2 次日 dueQueue≥1 且 todayPlan 过 v0.4"],
+          "acceptanceCriteria": [
+            "check-relearn-path / check-p204-todayplan-v02 PASS",
+            "check-nextday-ready 转 READY 或给出真实日期证据",
+            "YY-0-2 次日 dueQueue≥1 且 todayPlan 过 v0.4"
+          ],
           "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs",
-          "acceptanceCommandPaths": ["回执/P-204/check-relearn-path.mjs", "回执/P-204/check-p204-todayplan-v02.mjs", "回执/P-204/check-nextday-ready.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-204/check-relearn-path.mjs",
+            "回执/P-204/check-p204-todayplan-v02.mjs",
+            "回执/P-204/check-nextday-ready.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "YY 无 active 客观题/真实 attempt，P-204 未合主线，check-nextday-ready NOT_READY；待真实次日走查。"
@@ -406,16 +1073,50 @@
           "dimensionLabel": "回炉",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-401 / 主线",
-          "coOwners": ["P-402", "P-203", "P-204", "P-201"],
+          "coOwners": [
+            "P-402",
+            "P-203",
+            "P-204",
+            "P-201"
+          ],
           "gapFacts": [
-            {"id": "WL-REV-E1", "owner": "P-402 / P-401", "gapType": "content", "fact": "无 active 客观题与真实错题 attempt。", "evidencePath": "content/learning/question-map.json"},
-            {"id": "WL-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "fact": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。", "evidencePath": "回执/P-204/relearn-path.mjs", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "WL-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "真实次日未复现。", "evidencePath": "回执/P-204/check-nextday-ready.mjs"}
+            {
+              "id": "WL-REV-E1",
+              "owner": "P-402 / P-401",
+              "gapType": "content",
+              "fact": "无 active 客观题与真实错题 attempt。",
+              "evidencePath": "content/learning/question-map.json"
+            },
+            {
+              "id": "WL-REV-E2",
+              "owner": "P-401 / 主线",
+              "gapType": "interface",
+              "fact": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。",
+              "evidencePath": "回执/P-204/relearn-path.mjs",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "WL-REV-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "真实次日未复现。",
+              "evidencePath": "回执/P-204/check-nextday-ready.mjs"
+            }
           ],
           "minimalRequest": "P-402/P-401 先修复 WL-3-4 7 条 needs-repair 并转 active；P-401/主线合入 P-203 objective-attempt 与 P-204 relearn-path 并完成 v0.4 对齐；用 WL-3-4 至少 1 道 active 客观题产生答错 attempt，次日 R1/R2 dueQueue 映射 todayPlan。",
-          "acceptanceCriteria": ["check-relearn-path / check-p204-todayplan-v02 PASS", "check-nextday-ready 转 READY 或给出真实日期证据", "WL-3-4 次日 dueQueue≥1 且 todayPlan 过 v0.4"],
+          "acceptanceCriteria": [
+            "check-relearn-path / check-p204-todayplan-v02 PASS",
+            "check-nextday-ready 转 READY 或给出真实日期证据",
+            "WL-3-4 次日 dueQueue≥1 且 todayPlan 过 v0.4"
+          ],
           "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs",
-          "acceptanceCommandPaths": ["回执/P-204/check-relearn-path.mjs", "回执/P-204/check-p204-todayplan-v02.mjs", "回执/P-204/check-nextday-ready.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-204/check-relearn-path.mjs",
+            "回执/P-204/check-p204-todayplan-v02.mjs",
+            "回执/P-204/check-nextday-ready.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "WL 无 active 客观题/真实 attempt，P-204 未合主线，check-nextday-ready NOT_READY；待真实次日走查。"
@@ -429,16 +1130,51 @@
           "dimensionLabel": "回炉",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-401 / 主线",
-          "coOwners": ["P-400", "P-402", "P-203", "P-204", "P-201"],
+          "coOwners": [
+            "P-400",
+            "P-402",
+            "P-203",
+            "P-204",
+            "P-201"
+          ],
           "gapFacts": [
-            {"id": "HX-REV-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "fact": "无 active 客观题与真实错题 attempt。", "evidencePath": "content/learning/question-map.json"},
-            {"id": "HX-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "fact": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。", "evidencePath": "回执/P-204/relearn-path.mjs", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "HX-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "真实次日未复现。", "evidencePath": "回执/P-204/check-nextday-ready.mjs"}
+            {
+              "id": "HX-REV-E1",
+              "owner": "P-400 / P-402 / P-401",
+              "gapType": "content",
+              "fact": "无 active 客观题与真实错题 attempt。",
+              "evidencePath": "content/learning/question-map.json"
+            },
+            {
+              "id": "HX-REV-E2",
+              "owner": "P-401 / 主线",
+              "gapType": "interface",
+              "fact": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。",
+              "evidencePath": "回执/P-204/relearn-path.mjs",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "HX-REV-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "真实次日未复现。",
+              "evidencePath": "回执/P-204/check-nextday-ready.mjs"
+            }
           ],
           "minimalRequest": "先完成 HX 证据接口单（P-400 准入或 P-402 修 9 题至 active≥1）；P-401/主线合入 P-203 objective-attempt 与 P-204 relearn-path 并完成 v0.4 对齐；用 HX-1-2 至少 1 道 active 客观题产生答错 attempt，次日 R1/R2 dueQueue 映射 todayPlan。",
-          "acceptanceCriteria": ["check-relearn-path / check-p204-todayplan-v02 PASS", "check-nextday-ready 转 READY 或给出真实日期证据", "HX-1-2 次日 dueQueue≥1 且 todayPlan 过 v0.4"],
+          "acceptanceCriteria": [
+            "check-relearn-path / check-p204-todayplan-v02 PASS",
+            "check-nextday-ready 转 READY 或给出真实日期证据",
+            "HX-1-2 次日 dueQueue≥1 且 todayPlan 过 v0.4"
+          ],
           "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs",
-          "acceptanceCommandPaths": ["回执/P-204/check-relearn-path.mjs", "回执/P-204/check-p204-todayplan-v02.mjs", "回执/P-204/check-nextday-ready.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-204/check-relearn-path.mjs",
+            "回执/P-204/check-p204-todayplan-v02.mjs",
+            "回执/P-204/check-nextday-ready.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "HX 无 active 客观题/真实 attempt，P-204 未合主线，check-nextday-ready NOT_READY；待真实次日走查。"
@@ -452,16 +1188,51 @@
           "dimensionLabel": "回炉",
           "closeoutStatus": "外部待闭",
           "primaryOwner": "P-401 / 主线",
-          "coOwners": ["P-400", "P-402", "P-203", "P-204", "P-201"],
+          "coOwners": [
+            "P-400",
+            "P-402",
+            "P-203",
+            "P-204",
+            "P-201"
+          ],
           "gapFacts": [
-            {"id": "SW-REV-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "fact": "无 active 客观题与真实错题 attempt。", "evidencePath": "content/learning/question-map.json"},
-            {"id": "SW-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "fact": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。", "evidencePath": "回执/P-204/relearn-path.mjs", "supportingPaths": ["回执/P-201/todayPlan-contract-v0.4.md"]},
-            {"id": "SW-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "fact": "真实次日未复现。", "evidencePath": "回执/P-204/check-nextday-ready.mjs"}
+            {
+              "id": "SW-REV-E1",
+              "owner": "P-400 / P-402 / P-401",
+              "gapType": "content",
+              "fact": "无 active 客观题与真实错题 attempt。",
+              "evidencePath": "content/learning/question-map.json"
+            },
+            {
+              "id": "SW-REV-E2",
+              "owner": "P-401 / 主线",
+              "gapType": "interface",
+              "fact": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。",
+              "evidencePath": "回执/P-204/relearn-path.mjs",
+              "supportingPaths": [
+                "回执/P-201/todayPlan-contract-v0.4.md"
+              ]
+            },
+            {
+              "id": "SW-REV-E3",
+              "owner": "P-401 / 主线",
+              "gapType": "runtime",
+              "fact": "真实次日未复现。",
+              "evidencePath": "回执/P-204/check-nextday-ready.mjs"
+            }
           ],
           "minimalRequest": "先完成 SW 证据接口单（P-400 准入或 P-402 修 5 题至 active≥1）；P-401/主线合入 P-203 objective-attempt 与 P-204 relearn-path 并完成 v0.4 对齐；用 SW-1-2 至少 1 道 active 客观题产生答错 attempt，次日 R1/R2 dueQueue 映射 todayPlan。",
-          "acceptanceCriteria": ["check-relearn-path / check-p204-todayplan-v02 PASS", "check-nextday-ready 转 READY 或给出真实日期证据", "SW-1-2 次日 dueQueue≥1 且 todayPlan 过 v0.4"],
+          "acceptanceCriteria": [
+            "check-relearn-path / check-p204-todayplan-v02 PASS",
+            "check-nextday-ready 转 READY 或给出真实日期证据",
+            "SW-1-2 次日 dueQueue≥1 且 todayPlan 过 v0.4"
+          ],
           "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs",
-          "acceptanceCommandPaths": ["回执/P-204/check-relearn-path.mjs", "回执/P-204/check-p204-todayplan-v02.mjs", "回执/P-204/check-nextday-ready.mjs"],
+          "acceptanceCommandPaths": [
+            "回执/P-204/check-relearn-path.mjs",
+            "回执/P-204/check-p204-todayplan-v02.mjs",
+            "回执/P-204/check-nextday-ready.mjs"
+          ],
           "pendingVerification": true,
           "pendingVerificationLabel": "待核",
           "pendingVerificationReason": "SW 无 active 客观题/真实 attempt，P-204 未合主线，check-nextday-ready NOT_READY；待真实次日走查。"
@@ -473,7 +1244,15 @@
     "count": 17,
     "label": "待核",
     "note": "17 个外部待闭格全部标待核；owner 回执/验收前不得写已闭。",
-    "notThrough": ["exam chain 0/6 未通（无 questionId 映射，question-card-map.json 不存在，12 候选全待核）", "证据/回炉 6 科无 active 客观题与真实 attempt", "今日 5 科无 P-208 scope/weekPlan 或 P-201 todayPlan 样本"],
-    "pendingOwnerReceipts": ["P-401 / 主线（状态待启动、无最近回执）", "P-402（状态待命、无最近回执）", "P-202（状态待启动、无最近回执）"]
+    "notThrough": [
+      "exam chain 0/6 未通（无 questionId 映射，question-card-map.json 不存在，12 候选全待核）",
+      "证据/回炉 6 科无 active 客观题与真实 attempt",
+      "今日 5 科无 P-208 scope/weekPlan 或 P-201 todayPlan 样本"
+    ],
+    "pendingOwnerReceipts": [
+      "P-401 / 主线（状态待启动、无最近回执）",
+      "P-402（状态待命、无最近回执）",
+      "P-202（状态待启动、无最近回执）"
+    ]
   }
 }

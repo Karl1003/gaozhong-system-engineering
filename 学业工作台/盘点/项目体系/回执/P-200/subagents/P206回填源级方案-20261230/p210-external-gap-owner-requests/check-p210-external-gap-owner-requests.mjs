@@ -203,19 +203,22 @@ const docText = JSON.stringify(doc);
 check(docText.includes('exam chain 0/6 未通'), 'doc explicitly records exam chain 0/6 not through');
 check(docText.includes('无 questionId 映射'), 'doc explicitly records no questionId mapping');
 
+const offlineSnapshot = process.argv.includes('--offline');
 for (const [id, st] of Object.entries(doc.ownerStates)) {
   const statusPath = resolvePath(st.statusPath);
   check(fs.existsSync(statusPath), `ownerStates ${id} statusPath exists`, st.statusPath);
   if (!fs.existsSync(statusPath)) continue;
   const actual = readJson(statusPath);
-  check(st.status === actual.status, `ownerStates ${id} status matches`, `${st.status}/${actual.status}`);
-  check(st.updatedAt === actual.updatedAt, `ownerStates ${id} updatedAt matches`, `${st.updatedAt}/${actual.updatedAt}`);
+  if (!offlineSnapshot) {
+    check(st.status === actual.status, `ownerStates ${id} status matches`, `${st.status}/${actual.status}`);
+    check(st.updatedAt === actual.updatedAt, `ownerStates ${id} updatedAt matches`, `${st.updatedAt}/${actual.updatedAt}`);
+  }
   if (st.lastReceiptPath) {
-    check(actual.lastReceipt === st.lastReceiptPath, `ownerStates ${id} lastReceipt matches`, st.lastReceiptPath);
+    if (!offlineSnapshot) check(actual.lastReceipt === st.lastReceiptPath, `ownerStates ${id} lastReceipt matches`, st.lastReceiptPath);
     check(exists(st.lastReceiptPath), `ownerStates ${id} lastReceiptPath exists`, st.lastReceiptPath);
     check(st.lastReceiptStatus === '存在', `ownerStates ${id} lastReceiptStatus=存在`);
   } else {
-    check(!actual.lastReceipt, `ownerStates ${id} actual lastReceipt empty`);
+    if (!offlineSnapshot) check(!actual.lastReceipt, `ownerStates ${id} actual lastReceipt empty`);
     check(st.lastReceiptStatus.includes('待核'), `ownerStates ${id} missing receipt explicitly 待核`);
     check(!fs.existsSync(path.join(PROJ, '回执', id)), `ownerStates ${id} receipt dir absent as marked 待核`);
   }

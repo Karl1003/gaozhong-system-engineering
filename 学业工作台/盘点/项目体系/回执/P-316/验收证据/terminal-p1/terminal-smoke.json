@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-30T14:11:17.329Z",
-  "page": "http://127.0.0.1:51844/学业工作台/应用/zones/lab/全真实验室.html",
+  "time": "2026-12-30T14:23:28.333Z",
+  "page": "http://127.0.0.1:51359/学业工作台/应用/zones/lab/全真实验室.html",
   "checks": {
     "默认打开且 aria-hidden=false": {
       "pass": true,
@@ -34,9 +34,9 @@
       "pass": true,
       "detail": "[{\"href\":\"化学演示.html\",\"text\":\"化学演示·滴定 ↗\"}]"
     },
-    "P2 未接入态与只读口径明示": {
+    "3D 关闭时读数卡显示未接入（不造数），只读口径明示": {
       "pass": true,
-      "detail": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡"
+      "detail": "{\"readout\":{\"badge\":\"未接入\",\"status\":\"3D 漫游未打开；进入 3D 对应实验区后读取实时模型\",\"source\":\"来源：FullLab3DPhysics v1.0.0 · 化学混合模型：pH / 温度 / 体积\",\"items\":[],\"warn\":\"\"},\"foot\":\"数据口径：只读 LabDataBridge.snapshot()、3D 记录池（最近 3 条）与 FullLabFP3D.model() 物理模型读数；不写回切\"}"
     },
     "桌面 1280 面板宽 448、无横向溢出、焦点落关闭按钮": {
       "pass": true,
@@ -44,7 +44,7 @@
     },
     "关键文字对比度 ≥ 4.5": {
       "pass": true,
-      "detail": "{\".flterm-now b\":10.78,\".flterm-stat b\":7.94,\".flterm-stat span\":6.26,\".flterm-model span\":6.26,\".flterm-model em\":5.06,\".flterm-tag\":6.26,\".flterm-badge.ok\":5.57,\".flterm-badge.warn\":null,\".flterm-rec p\":6.26,\".flterm-foot p\":6.26}"
+      "detail": "{\".flterm-now b\":10.78,\".flterm-stat b\":7.94,\".flterm-stat span\":6.26,\".flterm-model span\":6.26,\".flterm-model em\":5.06,\".flterm-tag\":6.26,\".flterm-badge.ok\":5.57,\".flterm-badge.warn\":null,\".flterm-readout span\":null,\".flterm-readout b\":null,\".flterm-readout-src b\":8.85,\".flterm-readout-src span\":6.76,\".flterm-rec p\":6.26,\".flterm-foot p\":6.26}"
     },
     "切物理后默认工位=力学实验区，4 个工位按钮，13 张切片": {
       "pass": true,
@@ -64,7 +64,7 @@
     },
     "电磁学含未通过徽标，关键文字对比度 ≥ 4.5": {
       "pass": true,
-      "detail": "{\".flterm-now b\":10.78,\".flterm-stat b\":7.94,\".flterm-stat span\":6.26,\".flterm-model span\":6.26,\".flterm-model em\":5.06,\".flterm-tag\":6.26,\".flterm-badge.ok\":null,\".flterm-badge.warn\":5.49,\".flterm-rec p\":6.26,\".flterm-foot p\":6.26}"
+      "detail": "{\".flterm-now b\":10.78,\".flterm-stat b\":7.94,\".flterm-stat span\":6.26,\".flterm-model span\":6.26,\".flterm-model em\":5.06,\".flterm-tag\":6.26,\".flterm-badge.ok\":null,\".flterm-badge.warn\":5.49,\".flterm-readout span\":null,\".flterm-readout b\":null,\".flterm-readout-src b\":8.85,\".flterm-readout-src span\":6.76,\".flterm-rec p\":6.26,\".flterm-foot p\":6.26}"
     },
     "Esc 关闭终端": {
       "pass": true,
@@ -96,11 +96,11 @@
     },
     "冷光夜基底关键文字对比度 ≥ 4.5": {
       "pass": true,
-      "detail": "{\".flterm-now b\":13.87,\".flterm-stat b\":12.79,\".flterm-stat span\":8.24,\".flterm-model span\":8.24,\".flterm-model em\":9.29,\".flterm-tag\":8.24,\".flterm-badge.ok\":null,\".flterm-badge.warn\":null,\".flterm-rec p\":8.24,\".flterm-foot p\":8.24}"
+      "detail": "{\".flterm-now b\":13.87,\".flterm-stat b\":12.79,\".flterm-stat span\":8.24,\".flterm-model span\":8.24,\".flterm-model em\":9.29,\".flterm-tag\":8.24,\".flterm-badge.ok\":null,\".flterm-badge.warn\":null,\".flterm-readout span\":null,\".flterm-readout b\":null,\".flterm-readout-src b\":11.31,\".flterm-readout-src span\":7.19,\".flterm-rec p\":8.24,\".flterm-foot p\":8.24}"
     },
     "苏维埃波基底关键文字对比度 ≥ 4.5": {
       "pass": true,
-      "detail": "{\".flterm-now b\":10.79,\".flterm-stat b\":8.07,\".flterm-stat span\":5.87,\".flterm-model span\":5.87,\".flterm-model em\":4.98,\".flterm-tag\":5.87,\".flterm-badge.ok\":null,\".flterm-badge.warn\":null,\".flterm-rec p\":5.87,\".flterm-foot p\":5.87}"
+      "detail": "{\".flterm-now b\":10.79,\".flterm-stat b\":8.07,\".flterm-stat span\":5.87,\".flterm-model span\":5.87,\".flterm-model em\":4.98,\".flterm-tag\":5.87,\".flterm-badge.ok\":null,\".flterm-badge.warn\":null,\".flterm-readout span\":null,\".flterm-readout b\":null,\".flterm-readout-src b\":9.14,\".flterm-readout-src span\":6.44,\".flterm-rec p\":5.87,\".flterm-foot p\":5.87}"
     },
     "工作台入口 iframe 内电子终端可打开、无溢出、6 个模型链接": {
       "pass": true,
@@ -203,7 +203,14 @@
           "text": "化学演示·滴定 ↗"
         }
       ],
-      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "readout": {
+        "badge": "未接入",
+        "status": "3D 漫游未打开；进入 3D 对应实验区后读取实时模型",
+        "source": "来源：FullLab3DPhysics v1.0.0 · 化学混合模型：pH / 温度 / 体积",
+        "items": [],
+        "warn": ""
+      },
+      "foot": "数据口径：只读 LabDataBridge.snapshot()、3D 记录池（最近 3 条）与 FullLabFP3D.model() 物理模型读数；不写回切片，不改 3D 器材与物理常量。未接入态：3D 物理模型未运行、学科不匹配或参数未设置时显示“未接入/待测”，没有真实读数不显示假数据。",
       "statsCols": 4,
       "modelCols": 2,
       "contrast": {
@@ -215,6 +222,10 @@
         ".flterm-tag": 6.26,
         ".flterm-badge.ok": 5.57,
         ".flterm-badge.warn": null,
+        ".flterm-readout span": null,
+        ".flterm-readout b": null,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
         ".flterm-rec p": 6.26,
         ".flterm-foot p": 6.26
       },
@@ -356,7 +367,14 @@
           "text": "动量·单摆 ↗"
         }
       ],
-      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "readout": {
+        "badge": "未接入",
+        "status": "3D 漫游未打开；进入 3D 对应实验区后读取实时模型",
+        "source": "来源：FullLab3DPhysics v1.0.0 · 气垫导轨 / 光电门",
+        "items": [],
+        "warn": ""
+      },
+      "foot": "数据口径：只读 LabDataBridge.snapshot()、3D 记录池（最近 3 条）与 FullLabFP3D.model() 物理模型读数；不写回切片，不改 3D 器材与物理常量。未接入态：3D 物理模型未运行、学科不匹配或参数未设置时显示“未接入/待测”，没有真实读数不显示假数据。",
       "statsCols": 4,
       "modelCols": 2,
       "contrast": {
@@ -368,6 +386,10 @@
         ".flterm-tag": 6.26,
         ".flterm-badge.ok": 5.57,
         ".flterm-badge.warn": null,
+        ".flterm-readout span": null,
+        ".flterm-readout b": null,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
         ".flterm-rec p": 6.26,
         ".flterm-foot p": 6.26
       },
@@ -497,7 +519,14 @@
           "text": "传感器·气体定律 ↗"
         }
       ],
-      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "readout": {
+        "badge": "未接入",
+        "status": "3D 漫游未打开；进入 3D 对应实验区后读取实时模型",
+        "source": "来源：FullLab3DPhysics v1.0.0 · 直流电路：电流表 / 电压表",
+        "items": [],
+        "warn": ""
+      },
+      "foot": "数据口径：只读 LabDataBridge.snapshot()、3D 记录池（最近 3 条）与 FullLabFP3D.model() 物理模型读数；不写回切片，不改 3D 器材与物理常量。未接入态：3D 物理模型未运行、学科不匹配或参数未设置时显示“未接入/待测”，没有真实读数不显示假数据。",
       "statsCols": 4,
       "modelCols": 2,
       "contrast": {
@@ -509,6 +538,10 @@
         ".flterm-tag": 6.26,
         ".flterm-badge.ok": null,
         ".flterm-badge.warn": 5.49,
+        ".flterm-readout span": null,
+        ".flterm-readout b": null,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
         ".flterm-rec p": 6.26,
         ".flterm-foot p": 6.26
       },
@@ -609,7 +642,14 @@
           "text": "生物演示·质壁分离 ↗"
         }
       ],
-      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "readout": {
+        "badge": "未接入",
+        "status": "3D 漫游未打开；进入 3D 对应实验区后读取实时模型",
+        "source": "来源：FullLab3DPhysics v1.0.0 · 显微镜：放大倍数 / 清晰度 / 分辨率 / 视野",
+        "items": [],
+        "warn": ""
+      },
+      "foot": "数据口径：只读 LabDataBridge.snapshot()、3D 记录池（最近 3 条）与 FullLabFP3D.model() 物理模型读数；不写回切片，不改 3D 器材与物理常量。未接入态：3D 物理模型未运行、学科不匹配或参数未设置时显示“未接入/待测”，没有真实读数不显示假数据。",
       "statsCols": 4,
       "modelCols": 2,
       "contrast": {
@@ -621,6 +661,10 @@
         ".flterm-tag": 6.26,
         ".flterm-badge.ok": null,
         ".flterm-badge.warn": null,
+        ".flterm-readout span": null,
+        ".flterm-readout b": null,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
         ".flterm-rec p": 6.26,
         ".flterm-foot p": 6.26
       },
@@ -721,7 +765,14 @@
           "text": "生物演示·质壁分离 ↗"
         }
       ],
-      "foot": "数据口径：只读 LabDataBridge.snapshot() 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。未接入态：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。",
+      "readout": {
+        "badge": "未接入",
+        "status": "3D 漫游未打开；进入 3D 对应实验区后读取实时模型",
+        "source": "来源：FullLab3DPhysics v1.0.0 · 显微镜：放大倍数 / 清晰度 / 分辨率 / 视野",
+        "items": [],
+        "warn": ""
+      },
+      "foot": "数据口径：只读 LabDataBridge.snapshot()、3D 记录池（最近 3 条）与 FullLabFP3D.model() 物理模型读数；不写回切片，不改 3D 器材与物理常量。未接入态：3D 物理模型未运行、学科不匹配或参数未设置时显示“未接入/待测”，没有真实读数不显示假数据。",
       "statsCols": 2,
       "modelCols": 2,
       "contrast": {
@@ -733,6 +784,10 @@
         ".flterm-tag": 6.26,
         ".flterm-badge.ok": null,
         ".flterm-badge.warn": null,
+        ".flterm-readout span": null,
+        ".flterm-readout b": null,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
         ".flterm-rec p": 6.26,
         ".flterm-foot p": 6.26
       },
@@ -748,6 +803,10 @@
         ".flterm-tag": 8.24,
         ".flterm-badge.ok": null,
         ".flterm-badge.warn": null,
+        ".flterm-readout span": null,
+        ".flterm-readout b": null,
+        ".flterm-readout-src b": 11.31,
+        ".flterm-readout-src span": 7.19,
         ".flterm-rec p": 8.24,
         ".flterm-foot p": 8.24
       }
@@ -762,6 +821,10 @@
         ".flterm-tag": 5.87,
         ".flterm-badge.ok": null,
         ".flterm-badge.warn": null,
+        ".flterm-readout span": null,
+        ".flterm-readout b": null,
+        ".flterm-readout-src b": 9.14,
+        ".flterm-readout-src span": 6.44,
         ".flterm-rec p": 5.87,
         ".flterm-foot p": 5.87
       }
@@ -772,17 +835,17 @@
   ],
   "netFailures": [
     {
-      "url": "http://127.0.0.1:51844/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
+      "url": "http://127.0.0.1:51359/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
       "error": "net::ERR_ABORTED",
       "blocked": ""
     },
     {
-      "url": "http://127.0.0.1:51844/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E5%85%A8%E7%9C%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4.html?embed=1",
+      "url": "http://127.0.0.1:51359/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E5%85%A8%E7%9C%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4.html?embed=1",
       "error": "net::ERR_ABORTED",
       "blocked": ""
     },
     {
-      "url": "http://127.0.0.1:51844/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
+      "url": "http://127.0.0.1:51359/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
       "error": "net::ERR_ABORTED",
       "blocked": ""
     },

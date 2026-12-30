@@ -110,7 +110,7 @@ const collectExpr = `(function(){
     return Math.round(((Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05))*100)/100;
   }
   var contrast={};
-  ['.flterm-now b','.flterm-stat b','.flterm-stat span','.flterm-model span','.flterm-model em','.flterm-tag','.flterm-badge.ok','.flterm-badge.warn','.flterm-rec p','.flterm-foot p'].forEach(function(sel){
+  ['.flterm-now b','.flterm-stat b','.flterm-stat span','.flterm-model span','.flterm-model em','.flterm-tag','.flterm-badge.ok','.flterm-badge.warn','.flterm-readout span','.flterm-readout b','.flterm-readout-src b','.flterm-readout-src span','.flterm-rec p','.flterm-foot p'].forEach(function(sel){
     var el=shell.querySelector(sel); contrast[sel]=el?ratio(el):null;
   });
   var rect=panel.getBoundingClientRect();
@@ -130,6 +130,7 @@ const collectExpr = `(function(){
     subjBtns:[].map.call(shell.querySelectorAll('[data-flterm-subject]'),function(b){return {id:b.getAttribute('data-flterm-subject'),text:clean(b.textContent),on:b.classList.contains('on')};}),
     sliceRows:[].map.call(shell.querySelectorAll('[data-flterm-slice]'),function(x){return clean(x.textContent);}),
     sliceLinks:[].map.call(shell.querySelectorAll('.flterm-slice-link'),function(a){return {href:a.getAttribute('href'),text:clean(a.textContent)};}),
+    readout:{badge:txt('[data-flterm="readouts"] .flterm-badge'),status:txt('.flterm-readout-src b'),source:txt('.flterm-readout-src span'),items:[].map.call(shell.querySelectorAll('[data-flterm-readout="1"]'),function(x){return clean(x.textContent);}),warn:txt('.flterm-readout-warn')},
     foot:txt('.flterm-foot'),
     statsCols:getComputedStyle(shell.querySelector('.flterm-stats')).gridTemplateColumns.split(' ').length,
     modelCols:getComputedStyle(shell.querySelector('.flterm-models')).gridTemplateColumns.split(' ').length,
@@ -157,7 +158,7 @@ check('记录区标明当前工位共 4 条', /当前工位 · 共 4 条/.test(c
 const linkMap = Object.fromEntries(chem.links.map((l) => [l.key, l.href]));
 check('6 个模型直达链接指向正确锚点', linkMap.units === '模型演示.html#units' && linkMap.kit === '模型演示.html#kit' && linkMap.build === '模型演示.html#build' && linkMap.family === '数学演示.html#family' && linkMap.shuli === '数学演示.html#shuli' && linkMap['shuli-adv'] === '数学演示.html#shuli-adv', JSON.stringify(linkMap));
 check('当前工位切片直达=化学演示.html', chem.sliceLinks.length === 1 && chem.sliceLinks[0].href === '化学演示.html', JSON.stringify(chem.sliceLinks));
-check('P2 未接入态与只读口径明示', /设备读数卡（P2）尚未接入/.test(chem.foot) && /不显示假数据/.test(chem.foot) && /LabDataBridge\.snapshot\(\)/.test(chem.foot), chem.foot.slice(0, 80));
+check('3D 关闭时读数卡显示未接入（不造数），只读口径明示', chem.readout.badge === '未接入' && /3D 漫游未打开/.test(chem.readout.status) && chem.readout.items.length === 0 && /未接入\/待测/.test(chem.foot) && /不显示假数据/.test(chem.foot) && /LabDataBridge\.snapshot\(\)/.test(chem.foot) && /FullLabFP3D\.model\(\)/.test(chem.foot), JSON.stringify({ readout: chem.readout, foot: chem.foot.slice(0, 80) }));
 check('桌面 1280 面板宽 448、无横向溢出、焦点落关闭按钮', chem.rect.w === 448 && positiveOverflow(chem.overflow) && chem.active === 'close', JSON.stringify({ rect: chem.rect, overflow: chem.overflow, active: chem.active }));
 check('关键文字对比度 ≥ 4.5', minContrast(chem.contrast) >= 4.5, JSON.stringify(chem.contrast));
 

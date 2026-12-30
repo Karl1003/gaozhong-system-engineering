@@ -1,0 +1,361 @@
+{
+  "time": "2026-12-30T14:23:46.478Z",
+  "page": "http://127.0.0.1:61174/学业工作台/应用/zones/lab/全真实验室.html",
+  "checks": {
+    "全真漫游可打开（化学）": {
+      "pass": true,
+      "detail": "{\"open\":true,\"subject\":\"chem\",\"renderer\":\"canvas2d-software\",\"x\":7.5,\"y\":8.95,\"z\":8.95,\"ang\":-1.5708,\"pitch\":0,\"zone\":\"实验区走道\",\"target\":null,\"device\":null,\"stationOpen\":null,\"terminal\":{\"x\":5.6,\"z\":10.76,\"range\":3.6},\"nearView\":false,\"done\":[],\"memory\":{},\"helpOpen\":false,\"mapHidden\":false,\"notesOpen\":false,\"annotOpen\":false,\"overhead\":false,\"paused\":false,\"labelsOn\":true,\"perfHud\":false,\"touch\":false,\"ppe\":{},\"fps\":52.9,\"frameMs\":18.92,\"renderMs\":11.3,\"faces\":1569,\"width\":1280,\"height\":760,\"scale\":1,\"frames\":2,\"stations\":6,\"labelStats\":{\"total\":7,\"drawn\":7,\"overlaps\":0,\"safeHits\":0,\"droppedOverlap\":0,\"droppedSafe\":0,\"shifted\":0}}"
+    },
+    "准星对准入口壁挂终端：target=terminal，提示“电子终端”，终端位置登记": {
+      "pass": true,
+      "detail": "{\"target\":\"terminal\",\"prompt\":\"空格电子终端 · 实验信息屏 · 打开当前实验读数与模型\",\"terminal\":{\"x\":5.6,\"z\":10.76,\"range\":3.6}}"
+    },
+    "从 3D 拾取打开终端：浮层在上层（z=220>160）、焦点关闭、无横向溢出": {
+      "pass": true,
+      "detail": "{\"open\":true,\"top\":true,\"zTerm\":220,\"z3d\":160,\"active\":\"close\",\"overflow\":{\"panel\":false,\"scroll\":false,\"doc\":false}}"
+    },
+    "3D 状态下化学读数卡接真实模型：来源为 FullLabFP3D.model(bench)，非“未接入”": {
+      "pass": true,
+      "detail": "{\"badge\":\"实时\",\"status\":\"实时读数 · 只读\",\"source\":\"来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(bench) · 化学混合模型：pH / 温度 / 体积\",\"items\":[\"混合液 pH—待测\",\"温度变化 ΔT0.0℃\",\"总体积40mL\"],\"warn\":\"\"}"
+    },
+    "读数卡文字对比度 ≥ 4.5": {
+      "pass": true,
+      "detail": "{\".flterm-readout span\":6.26,\".flterm-readout b\":5.49,\".flterm-readout-src b\":8.85,\".flterm-readout-src span\":6.76,\".flterm-readout-warn\":null,\".flterm-badge.ok\":5.57,\".flterm-badge.warn\":null}"
+    },
+    "关闭终端后 3D 仍打开": {
+      "pass": true,
+      "detail": ""
+    },
+    "3D 切物理后入口终端仍可拾取": {
+      "pass": true,
+      "detail": "{\"subject\":\"phy\",\"target\":\"terminal\",\"prompt\":\"空格电子终端 · 实验信息屏 · 打开当前实验读数与模型\"}"
+    },
+    "切物理默认力学：读数来源 model(mech)，3 项读数（a/v/Δt）": {
+      "pass": true,
+      "detail": "{\"current\":\"当前工位力学实验区物理 · 工位 mech · 本工位切片 0/13 · 3D 记录 0 条\",\"readout\":{\"badge\":\"实时\",\"status\":\"实时读数 · 只读\",\"source\":\"来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(mech) · 气垫导轨 / 光电门\",\"items\":[\"加速度 a0.51m/s²\",\"末速度 v0.72m/s\",\"挡光时间 Δt14.0ms\"],\"warn\":\"\"}}"
+    },
+    "切电磁学默认断开：读数 0.000 A / 0.00 V / 0.000 W 且显示模型警告": {
+      "pass": true,
+      "detail": "{\"badge\":\"实时\",\"status\":\"实时读数 · 只读\",\"source\":\"来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(elec) · 直流电路：电流表 / 电压表\",\"items\":[\"电流 I0.000A\",\"电压 U0.00V\",\"电功率 P0.000W\"],\"warn\":\"开关断开，电路无电流\"}"
+    },
+    "真实模型实时刷新（未重开终端、不写切片）：3 V/10 Ω → 0.300 A、3.00 V、0.900 W": {
+      "pass": true,
+      "detail": "{\"badge\":\"实时\",\"status\":\"实时读数 · 只读\",\"source\":\"来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(elec) · 直流电路：电流表 / 电压表\",\"items\":[\"电流 I0.300A\",\"电压 U3.00V\",\"电功率 P0.900W\"],\"warn\":\"\"}"
+    },
+    "电磁学读数卡对比度 ≥ 4.5": {
+      "pass": true,
+      "detail": "{\".flterm-readout span\":6.26,\".flterm-readout b\":7.94,\".flterm-readout-src b\":8.85,\".flterm-readout-src span\":6.76,\".flterm-readout-warn\":null,\".flterm-badge.ok\":5.57,\".flterm-badge.warn\":5.49}"
+    },
+    "390 窄屏终端：面板 390、读数两列、无横向溢出、读数仍为 0.300 A": {
+      "pass": true,
+      "detail": "{\"rect\":{\"w\":390,\"h\":843},\"readoutCols\":2,\"overflow\":{\"panel\":false,\"scroll\":false,\"doc\":false},\"items\":[\"电流 I0.300A\",\"电压 U3.00V\",\"电功率 P0.900W\"]}"
+    },
+    "3D 上层终端按 Esc：只关终端，3D 仍打开": {
+      "pass": true,
+      "detail": "{\"terminalOpen\":false,\"threeD\":true,\"target\":\"terminal\"}"
+    },
+    "终端由 3D 重新打开（同一交互入口）": {
+      "pass": true,
+      "detail": ""
+    },
+    "关闭按钮关闭终端且 3D 保持打开": {
+      "pass": true,
+      "detail": ""
+    },
+    "关闭终端后再按 Esc：正常退出 3D 漫游": {
+      "pass": true,
+      "detail": "{\"terminalOpen\":false,\"threeD\":false,\"overlayOpen\":false}"
+    }
+  },
+  "states": {
+    "wall": {
+      "state": {
+        "open": true,
+        "subject": "chem",
+        "renderer": "canvas2d-software",
+        "x": 5.6,
+        "y": 8.8,
+        "z": 8.8,
+        "ang": 1.5708,
+        "pitch": -0.015,
+        "zone": "入口缓冲区",
+        "target": "terminal",
+        "device": null,
+        "stationOpen": null,
+        "terminal": {
+          "x": 5.6,
+          "z": 10.76,
+          "range": 3.6
+        },
+        "nearView": false,
+        "done": [],
+        "memory": {},
+        "helpOpen": false,
+        "mapHidden": false,
+        "notesOpen": false,
+        "annotOpen": false,
+        "overhead": false,
+        "paused": false,
+        "labelsOn": true,
+        "perfHud": false,
+        "touch": false,
+        "ppe": {},
+        "fps": 238.8,
+        "frameMs": 4.19,
+        "renderMs": 1.1,
+        "faces": 46,
+        "width": 1280,
+        "height": 760,
+        "scale": 1,
+        "frames": 31,
+        "stations": 6,
+        "labelStats": {
+          "total": 2,
+          "drawn": 2,
+          "overlaps": 0,
+          "safeHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 1
+        }
+      },
+      "prompt": "空格电子终端 · 实验信息屏 · 打开当前实验读数与模型",
+      "promptOn": true
+    },
+    "chem3d": {
+      "open": true,
+      "top": true,
+      "zTerm": 220,
+      "z3d": 160,
+      "rect": {
+        "w": 448,
+        "h": 759
+      },
+      "overflow": {
+        "panel": false,
+        "scroll": false,
+        "doc": false
+      },
+      "current": "当前工位化学分析区化学 · 工位 bench · 本工位切片 1/1 · 3D 记录 0 条",
+      "readout": {
+        "badge": "实时",
+        "status": "实时读数 · 只读",
+        "source": "来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(bench) · 化学混合模型：pH / 温度 / 体积",
+        "items": [
+          "混合液 pH—待测",
+          "温度变化 ΔT0.0℃",
+          "总体积40mL"
+        ],
+        "warn": ""
+      },
+      "readoutCols": 3,
+      "contrast": {
+        ".flterm-readout span": 6.26,
+        ".flterm-readout b": 5.49,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
+        ".flterm-readout-warn": null,
+        ".flterm-badge.ok": 5.57,
+        ".flterm-badge.warn": null
+      },
+      "active": "close",
+      "threeD": {
+        "open": true,
+        "subject": "chem",
+        "target": "terminal"
+      }
+    },
+    "phyWall": {
+      "subject": "phy",
+      "target": "terminal",
+      "prompt": "空格电子终端 · 实验信息屏 · 打开当前实验读数与模型"
+    },
+    "phyMech3d": {
+      "open": true,
+      "top": true,
+      "zTerm": 220,
+      "z3d": 160,
+      "rect": {
+        "w": 448,
+        "h": 759
+      },
+      "overflow": {
+        "panel": false,
+        "scroll": false,
+        "doc": false
+      },
+      "current": "当前工位力学实验区物理 · 工位 mech · 本工位切片 0/13 · 3D 记录 0 条",
+      "readout": {
+        "badge": "实时",
+        "status": "实时读数 · 只读",
+        "source": "来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(mech) · 气垫导轨 / 光电门",
+        "items": [
+          "加速度 a0.51m/s²",
+          "末速度 v0.72m/s",
+          "挡光时间 Δt14.0ms"
+        ],
+        "warn": ""
+      },
+      "readoutCols": 3,
+      "contrast": {
+        ".flterm-readout span": 6.26,
+        ".flterm-readout b": 7.94,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
+        ".flterm-readout-warn": null,
+        ".flterm-badge.ok": 5.57,
+        ".flterm-badge.warn": null
+      },
+      "active": "close",
+      "threeD": {
+        "open": true,
+        "subject": "phy",
+        "target": "terminal"
+      }
+    },
+    "phyElec3dOff": {
+      "open": true,
+      "top": true,
+      "zTerm": 220,
+      "z3d": 160,
+      "rect": {
+        "w": 448,
+        "h": 759
+      },
+      "overflow": {
+        "panel": false,
+        "scroll": false,
+        "doc": false
+      },
+      "current": "当前工位电磁学实验区物理 · 工位 elec · 本工位切片 1/7 · 3D 记录 0 条",
+      "readout": {
+        "badge": "实时",
+        "status": "实时读数 · 只读",
+        "source": "来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(elec) · 直流电路：电流表 / 电压表",
+        "items": [
+          "电流 I0.000A",
+          "电压 U0.00V",
+          "电功率 P0.000W"
+        ],
+        "warn": "开关断开，电路无电流"
+      },
+      "readoutCols": 3,
+      "contrast": {
+        ".flterm-readout span": 6.26,
+        ".flterm-readout b": 7.94,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
+        ".flterm-readout-warn": 4.86,
+        ".flterm-badge.ok": 5.57,
+        ".flterm-badge.warn": 5.49
+      },
+      "active": null,
+      "threeD": {
+        "open": true,
+        "subject": "phy",
+        "target": "terminal"
+      }
+    },
+    "phyElec3dOn": {
+      "open": true,
+      "top": true,
+      "zTerm": 220,
+      "z3d": 160,
+      "rect": {
+        "w": 448,
+        "h": 759
+      },
+      "overflow": {
+        "panel": false,
+        "scroll": false,
+        "doc": false
+      },
+      "current": "当前工位电磁学实验区物理 · 工位 elec · 本工位切片 1/7 · 3D 记录 0 条",
+      "readout": {
+        "badge": "实时",
+        "status": "实时读数 · 只读",
+        "source": "来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(elec) · 直流电路：电流表 / 电压表",
+        "items": [
+          "电流 I0.300A",
+          "电压 U3.00V",
+          "电功率 P0.900W"
+        ],
+        "warn": ""
+      },
+      "readoutCols": 3,
+      "contrast": {
+        ".flterm-readout span": 6.26,
+        ".flterm-readout b": 7.94,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
+        ".flterm-readout-warn": null,
+        ".flterm-badge.ok": 5.57,
+        ".flterm-badge.warn": 5.49
+      },
+      "active": null,
+      "threeD": {
+        "open": true,
+        "subject": "phy",
+        "target": "terminal"
+      }
+    },
+    "mobile3d": {
+      "open": true,
+      "top": true,
+      "zTerm": 220,
+      "z3d": 160,
+      "rect": {
+        "w": 390,
+        "h": 843
+      },
+      "overflow": {
+        "panel": false,
+        "scroll": false,
+        "doc": false
+      },
+      "current": "当前工位电磁学实验区物理 · 工位 elec · 本工位切片 1/7 · 3D 记录 0 条",
+      "readout": {
+        "badge": "实时",
+        "status": "实时读数 · 只读",
+        "source": "来源：FullLab3DPhysics v1.0.0 · FullLabFP3D.model(elec) · 直流电路：电流表 / 电压表",
+        "items": [
+          "电流 I0.300A",
+          "电压 U3.00V",
+          "电功率 P0.900W"
+        ],
+        "warn": ""
+      },
+      "readoutCols": 2,
+      "contrast": {
+        ".flterm-readout span": 6.26,
+        ".flterm-readout b": 7.94,
+        ".flterm-readout-src b": 8.85,
+        ".flterm-readout-src span": 6.76,
+        ".flterm-readout-warn": null,
+        ".flterm-badge.ok": 5.57,
+        ".flterm-badge.warn": 5.49
+      },
+      "active": null,
+      "threeD": {
+        "open": true,
+        "subject": "phy",
+        "target": "terminal"
+      }
+    },
+    "afterEsc": {
+      "terminalOpen": false,
+      "threeD": true,
+      "target": "terminal"
+    },
+    "afterEsc3d": {
+      "terminalOpen": false,
+      "threeD": false,
+      "overlayOpen": false
+    }
+  },
+  "errors": [],
+  "netFailures": [],
+  "jsErrorCount": 0,
+  "failed": [],
+  "pass": true
+}

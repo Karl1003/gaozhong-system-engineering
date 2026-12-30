@@ -1,0 +1,158 @@
+/* fulllab-3d-test.cjs — 全真 3D 内核离线测试（Node ≥18）
+ * 用法：node fulllab-3d-test.cjs [应用 zones/lab 目录]
+ * 覆盖：数学/光栅内核、19 工位世界与碰撞、准星拾取、物理模型数值、便签与设备批注覆盖、接口状态形状、性能代理（面数/绘制耗时）。
+ */
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const APP = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', '..', '..', '..', '学业工作台', '应用', 'zones', 'lab'));
+const results = []; let fails = 0;
+function test(name, fn) { try { const info = fn(); results.push({ name, pass: true, info: info == null ? '' : info }); console.log('PASS  ' + name + (info ? '  · ' + info : '')); } catch (e) { fails++; results.push({ name, pass: false, info: e.message }); console.log('FAIL  ' + name + '  · ' + e.message); } }
+function assert(c, m) { if (!c) throw new Error(m); }
+function close(a, b, tol) { return Math.abs(a - b) <= (tol == null ? 1e-6 : tol); }
+const sb = { window: {} }; sb.window.window = sb.window; vm.createContext(sb);
+['full-lab-fp-data.js', 'full-lab-data.js', 'full-lab-physics.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(APP, f), 'utf8'), sb, { filename: f }));
+const FD = sb.window.FullLabFPData, D = sb.window.FullLabData;
+assert(FD && D && sb.window.FullLabPhysics, '应用数据未加载：' + APP);
+for (const f of ['fulllab-3d-core.js', 'fulllab-3d-physics.js', 'fulllab-3d-notes.js', 'fulllab-3d-curriculum.js', 'fulllab-3d-world.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sb, { filename: f });
+const C = sb.window.FullLab3DCore, P = sb.window.FullLab3DPhysics, N = sb.window.FullLab3DNotes, WD = sb.window.FullLab3DWorld, CUR = sb.window.FullLab3DCurriculum;
+
+/* ---------- 1. 内核 ---------- */
+test('box 网格 8 顶点 6 面，法线全部朝外', () => { const b = C.box(2, 2, 2), want = [[0, 0, -1], [0, 0, 1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]]; b.faces.forEach((f, i) => want[i].forEach((w, k) => assert(close(C.faceNormal(b.verts, f)[k], w), '法线 ' + i))); return b.faces.length + ' 面'; });
+test('圆柱 / 球：面全部 ≥3 顶点且法线指向外', () => { const cy = C.cylinder(1, 0.5, 2, 8), sp = C.sphere(1, 8, 4); let n = 0; [cy, sp].forEach(m => m.faces.forEach(f => { assert(f.length >= 3, '退化面'); const c = C.meshCenter({ verts: f.map(i => m.verts[i]) }), nn = C.faceNormal(m.verts, f); nn.forEach((v, k) => assert(isFinite(v), 'NaN')); n++; })); return n + ' 面'; });
+test('投影：相机正前方点落在画面中心', () => { const cam = C.makeCamera({ x: 0, y: 1.5, z: 0, yaw: 0 }), p = C.projectPoint(C.cameraBasis(cam), cam, [5, 1.5, 0]); assert(close(p.x, 480) && close(p.y, 270), p.x + ',' + p.y); return 'x=480 y=270'; });
+test('近平面裁剪：顶点在相机后方不产生 NaN', () => { const cam = C.makeCamera({ x: 0, y: 1.5, z: 0 }), B = C.cameraBasis(cam); const q = [[1, 0, -0.5], [1, 0, 5], [-1, 0, 5], [-1, 0, -0.5]].map(v => [v[0], v[1], v[2]]); const out = C.clipNear(q, cam.near); assert(out.length >= 3 && out.every(p => isFinite(p[0]) && p[2] >= cam.near - 1e-9), '裁剪结果 ' + JSON.stringify(out)); return out.length + ' 点'; });
+test('背面剔除：单盒子最多 3 面可见', () => { let calls = 0; const ctx = mockCtx(() => calls++); const cam = C.makeCamera({ x: 0, y: 1.5, z: 0, yaw: 0 }); const r = C.render(ctx, cam, { items: [{ mesh: C.box(2, 2, 2), pos: [3, 1.5, 0], color: [200, 100, 50] }], lights: { ambient: 0.4, dir: [], point: [] } }); assert(r.drawn === 1, 'drawn=' + r.drawn); const r2 = C.render(ctx, C.makeCamera({ x: 0, y: 3, z: 0, yaw: 0, pitch: -0.5 }), { items: [{ mesh: C.box(2, 2, 2), pos: [3, 1.5, 0] }], lights: { ambient: 0.4, dir: [], point: [] } }); assert(r2.drawn <= 3, 'drawn=' + r2.drawn); return 'drawn=' + r.drawn + '/' + r2.drawn; });
+test('射线 AABB：命中距离与遮挡顺序', () => { const b = { min: [2, 0, -1], max: [4, 3, 1] }; assert(close(C.rayAABB([0, 1, 0], [1, 0, 0], b), 2), 't'); assert(C.rayAABB([0, 1, 0], [-1, 0, 0], b) < 0, '反向应未命中'); const items = [{ mesh: C.box(1, 1, 1), pos: [3, 1, 0], pick: 'far' }, { mesh: C.box(1, 1, 1), pos: [2, 1, 0], pick: 'near' }]; assert(C.pickRay(items, [0, 1, 0], [1, 0, 0], 10).pick === 'near', '应先命中近物'); return 'ok'; });
+test('光照：顶面比底面亮，点光源随距离衰减', () => { const L = { ambient: 0.3, dir: [{ dir: [0, 1, 0], i: 0.6 }], point: [{ pos: [0, 3, 0], i: 1, k: 0.2 }] }; const top = C.lightFace([0, 1, 0], [0, 1, 0], L), bot = C.lightFace([0, -1, 0], [0, 1, 0], L), far = C.lightFace([0, 1, 0], [0, 1, 10], L); assert(top > bot && top > far, [top, bot, far].join(',')); return 'top=' + top.toFixed(2) + ' bot=' + bot.toFixed(2) + ' far=' + far.toFixed(2); });
+
+/* ---------- 2. 世界 ---------- */
+const worlds = {}; WD.SUBJECTS.forEach(s => { worlds[s] = WD.build(s, FD, D, N); });
+test('三科世界可建：化学 6 / 生物 6 / 物理 7 = 19 站', () => { const n = WD.SUBJECTS.map(s => worlds[s].stations.length); assert(n.join() === '6,6,7', n.join()); return n.join('/') + ' 站，items ' + WD.SUBJECTS.map(s => worlds[s].items.length).join('/'); });
+test('坐标沿用 FullLabFPData（x/y/hx/hy/range 一致）', () => { WD.SUBJECTS.forEach(s => worlds[s].stations.forEach((st, i) => { const o = FD.subjects[s].stations[i]; ['x', 'y', 'hx', 'hy', 'range', 'id', 'kind'].forEach(k => assert(st[k] === o[k], s + '.' + st.id + '.' + k)); })); return '19 站字段一致'; });
+test('每站有碰撞盒、可拾取设备 ≥3，且设备 id 全部有批注', () => { let dev = 0; WD.SUBJECTS.forEach(s => worlds[s].stations.forEach(st => { assert(st.devices.length >= 3, st.id + ' 设备数 ' + st.devices.length); const note = N.get(s, st.kind); assert(note, '无便签 ' + st.kind); st.devices.forEach(d => { assert(d.howTo && d.readout, s + '.' + st.id + '.' + d.id + ' 缺批注'); dev++; }); })); return dev + ' 台设备批注'; });
+test('出生点不与任何碰撞盒相交', () => { WD.SUBJECTS.forEach(s => { const sp = FD.subjects[s].spawn; assert(WD.inside(worlds[s], sp.x, sp.y, WD.PLAYER_R), s + ' 出生点被占'); }); return '3/3 空位'; });
+test('不穿墙：16 个方向各走 8 s（2.65 m/s）仍在界内且不入任何碰撞盒', () => { let steps = 0; WD.SUBJECTS.forEach(s => { for (let k = 0; k < 16; k++) { const p = { x: FD.subjects[s].spawn.x, z: FD.subjects[s].spawn.y }, a = k / 16 * Math.PI * 2; for (let t = 0; t < 8; t += 1 / 60) { WD.move(worlds[s], p, Math.cos(a) * 2.65 / 60, Math.sin(a) * 2.65 / 60, WD.PLAYER_R); steps++; assert(WD.inside(worlds[s], p.x, p.z, WD.PLAYER_R - 1e-6), s + ' 穿越碰撞体 @' + p.x.toFixed(2) + ',' + p.z.toFixed(2)); } } }); return steps + ' 步全在界内'; });
+test('不穿台：从台外侧正对每台直冲 4 s，停在台面外沿（间隙 = 玩家半径，不穿透）', () => { let n = 0; WD.SUBJECTS.forEach(s => worlds[s].stations.forEach(st => { let done = false; [[1, 0], [-1, 0], [0, 1], [0, -1]].some(d => { const sx = st.x + d[0] * (Math.max(st.hx, 1.2) + 1.6), sz = st.z + d[1] * (Math.max(st.hy, 1.2) + 1.6); if (!WD.inside(worlds[s], sx, sz, WD.PLAYER_R)) return false; const p = { x: sx, z: sz }; for (let t = 0; t < 4; t += 1 / 60) WD.move(worlds[s], p, -d[0] * 2.65 / 60, -d[1] * 2.65 / 60, WD.PLAYER_R); const gap = Math.max(Math.abs(p.x - st.x) - st.hx, Math.abs(p.z - st.z) - st.hy); assert(gap >= WD.PLAYER_R - 1e-6, st.id + ' 穿台 gap=' + gap); assert(Math.hypot(p.x - st.x, p.z - st.z) < st.range + 1.0, st.id + ' 没停在台前'); done = true; return true; }); assert(done, st.id + ' 四周均不可站位'); n++; })); return n + '/19 停在台前'; });
+test('拾取：站到每站台前 1.1 m、瞄准台面设备高度，准星射线命中该站', () => { let n = 0; WD.SUBJECTS.forEach(s => worlds[s].stations.forEach(st => { let ok = false; [[1, 0], [-1, 0], [0, 1], [0, -1]].some(d => { const dist = Math.max(st.hx, st.hy) + 1.1, px = st.x + d[0] * dist, pz = st.z + d[1] * dist; if (!WD.inside(worlds[s], px, pz, WD.PLAYER_R)) return false; const o = [px, 1.55, pz], dir = C.norm([st.x - px, st.aimY - 1.55, st.z - pz]), hit = C.pickRay(worlds[s].pickables, o, dir, 8); if (hit && hit.pick.indexOf(st.id) === 0) { ok = true; return true; } return false; }); assert(ok, st.id + ' 未命中'); n++; })); return n + '/19 可拾取'; });
+test('形态同步：setVisual 改变液体颜色 / 指针角度 / 视窗高度', () => { const w = worlds.chem, bench = w.dyn.bench, ele = w.stations[0]; WD.setVisual(w, 'bench', { liquid: [44, 112, 222], precip: 1 }); assert(bench.liquids.mix.color.join() === '44,112,222' && bench.precip.visible, '液体'); WD.setVisual(w, 'hood', { sash: 0.2 }); const h = w.dyn.hood.sash; assert(close(h.pos[1], 1.04) && close(Math.abs(h.mesh.verts[1][1]) * 2, 0.2, 1e-9), '视窗 ' + h.pos[1]); const wp = worlds.phy; WD.setVisual(wp, 'elec', { needleA: 0.5, led: 1 }); assert(close(wp.dyn.elec.needles.A.rot[2], 0, 1e-9), '指针中位'); WD.setVisual(wp, 'elec', { needleA: 1 }); assert(close(wp.dyn.elec.needles.A.rot[2], -60), '指针满偏 ' + wp.dyn.elec.needles.A.rot[2]); void ele; return '液体/视窗/指针/LED 同步'; });
+
+/* ---------- 3. 物理模型 ---------- */
+const ctx = { FD, D };
+test('电学 I = U/R：3 V / 10 Ω = 0.300 A，P = 0.900 W', () => { const r = P.eval('elec', { u: 3, r: 10, closed: true }, 0, ctx); assert(close(+r.readouts[0].value, 0.3) && close(+r.readouts[2].value, 0.9), JSON.stringify(r.readouts)); assert(r.visual.needleA > 0.49 && r.visual.needleA < 0.51, '指针'); return r.readouts.map(x => x.label + '=' + x.value + x.unit).join('，'); });
+test('力学 a = g·sinθ，v = √(2as)，Δt = 0.01/v（g 取自单一源）', () => { const r = P.eval('mech', { tilt: 3, dist: 0.5 }, 0, ctx), a = 9.8 * Math.sin(3 * Math.PI / 180), v = Math.sqrt(2 * a * 0.5); assert(close(+r.readouts[0].value, a, 0.005) && close(+r.readouts[1].value, v, 0.005), JSON.stringify(r.readouts)); assert(close(+r.readouts[2].value, 10 / v, 0.05), 'Δt'); assert(P.singleSource().g === 9.8, 'g 源'); return 'a=' + a.toFixed(3) + ' v=' + v.toFixed(3) + ' Δt=' + (10 / v).toFixed(1) + ' ms'; });
+test('双缝 Δy = λL/d = 632.8 nm×0.80 m / 0.250 mm = 2.025 mm', () => { const r = P.eval('optics', { mode: 'double' }, 0, ctx); assert(close(+r.readouts[0].value, 2.025, 0.0005), r.readouts[0].value); return 'Δy=' + r.readouts[0].value + ' mm'; });
+test('马吕斯 I/I₀ = cos²60° = 0.250；迈克尔逊 N = 2Δd/λ = 30.0 条', () => { const m = P.eval('optics', { mode: 'malus', angle: 60 }, 0, ctx), i = P.eval('optics', { mode: 'michelson' }, 0, ctx); assert(close(+m.readouts[0].value, 0.25, 1e-3) && close(+i.readouts[0].value, 30.02, 0.02), JSON.stringify([m.readouts[0], i.readouts[0]])); return m.readouts[0].value + ' / ' + i.readouts[0].value; });
+test('量热 T = (100×80 + 100×20)/(200) = 50.0 ℃（不含内筒）→ 含 100 g 铜内筒 48.7 ℃', () => { const r = P.eval('thermal', { mixed: true, mc: 0 }, 0, ctx), r2 = P.eval('thermal', { mixed: true, mc: 100 }, 0, ctx); assert(close(+r.readouts[1].value, 50, 0.05), r.readouts[1].value); assert(+r2.readouts[1].value < 50 && +r2.readouts[1].value > 48, r2.readouts[1].value); return '理论 ' + r.readouts[1].value + ' / 含内筒 ' + r2.readouts[1].value; });
+test('光电效应 E = 1240/λ：400 nm → 3.10 eV，W=2.20 → Uc = 0.90 V；700 nm 无效应', () => { const r = P.eval('modern', { lambda: 400, w: 2.2, on: true }, 0, ctx), r7 = P.eval('modern', { lambda: 700, w: 2.2, on: true }, 0, ctx); assert(close(+r.readouts[0].value, 3.1, 0.005) && close(+r.readouts[1].value, 0.9, 0.005), JSON.stringify(r.readouts)); assert(r7.readouts[1].value === '0.00' && +r7.readouts[2].value === 0, '700nm'); return 'E=3.10 eV Uc=0.90 V'; });
+test('酸碱混合 pH：HCl(pH1)+NaOH(pH13) 等体积 → 7；HCl+水 → 1.30', () => { const a = P.mixpH(FD, 'hcl', 'naoh', 20), b = P.mixpH(FD, 'hcl', 'h2o', 20); assert(close(a.pH, 7, 1e-6), 'a=' + a.pH); assert(close(b.pH, -Math.log10(0.05), 1e-6), 'b=' + b.pH); return '中和 7.00 / 稀释 ' + b.pH.toFixed(2); });
+test('反应表驱动：CuSO₄+NaOH → 蓝色沉淀，温升 1 ℃；次氯酸盐+盐酸须通风橱', () => { const r = P.eval('bench', { a: 'cuso4', b: 'naoh', mixed: true }, 0, Object.assign({ kind: 'bench' }, ctx)); assert(r.visual.precip === 1 && r.visual.liquid.join() === '44,112,222' && r.visual.temp === 21, JSON.stringify(r.visual)); const h = P.eval('bench', { a: 'naclo', b: 'hcl', mixed: true }, 0, Object.assign({ kind: 'bench' }, ctx)); assert(/通风橱/.test(h.warn) || h.gas === 1, JSON.stringify(h)); const h2 = P.eval('hood', { a: 'naclo', b: 'hcl', mixed: true }, 0, Object.assign({ kind: 'hood' }, ctx)); assert(!/须在通风橱/.test(h2.warn), h2.warn); return 'bench ' + r.reaction; });
+test('天平二阶响应：t→∞ 收敛到 2.35 g，且存在稳定判定', () => { const r = P.eval('instrument', { mode: 'mass', leveled: true, tare: true, weighing: true, t: 3, massSample: 'nacl' }, 0, ctx); assert(close(+r.readouts[0].value, 2.35, 0.004) && r.visual.stable, r.readouts[0].value); const r0 = P.eval('instrument', { mode: 'mass', leveled: true, tare: true, weighing: true, t: 0.1 }, 0, ctx); assert(!r0.visual.stable, '0.1 s 应在摆动'); return '3 s → ' + r.readouts[0].value + ' g 稳定'; });
+test('pH 计：未校准示值 = 7 + (pH−7)×0.93 + 0.20（pH 1 → 1.62）；校准后 1.00', () => { const r = P.eval('instrument', { mode: 'ph', solution: 'hcl', calibrated: false, rinsed: true }, 0, ctx), r2 = P.eval('instrument', { mode: 'ph', solution: 'hcl', calibrated: true, rinsed: true }, 5, ctx); assert(r.visual.display === '1.62', r.visual.display); assert(r2.visual.display === '1.00', r2.visual.display); return '未校准 ' + r.visual.display + ' → 校准后 ' + r2.visual.display; });
+test('通风橱面风速 0.42/(1.5×0.30) = 0.93 m/s（过高告警）；0.56 m → 0.50 m/s 达标', () => { const hi = P.eval('hoodAir', { sash: 0.3, fan: true }, 0, ctx), ok = P.eval('hoodAir', { sash: 0.56, fan: true }, 0, ctx); assert(close(+hi.readouts[0].value, 0.9333, 0.006) && /过高/.test(hi.warn), hi.warn); assert(close(+ok.readouts[0].value, 0.5, 0.001) && ok.warn === '', ok.warn); return '0.93 m/s 告警 / 0.50 m/s 达标'; });
+test('显微镜：焦点 72 清晰度 100%，10× 分辨率 1.34 µm，40× 0.52 µm', () => { const a = P.eval('micro', { objective: 10, focus: 72, light: 70 }, 0, ctx), b = P.eval('micro', { objective: 40, focus: 72, light: 70 }, 0, ctx); assert(a.visual.clarity > 0.999 && close(+a.readouts[2].value, 1.342, 0.005) && close(+b.readouts[2].value, 0.516, 0.005), JSON.stringify(a.readouts)); return '清晰度 ' + a.readouts[1].value + '，阿贝 ' + a.readouts[2].value + '/' + b.readouts[2].value + ' µm'; });
+test('高压灭菌：121 ℃ 饱和蒸汽绝压 ≈ 206 kPa（表压 ≈ 105 kPa）', () => { const Pabs = P.steamP(121); assert(Pabs > 200 && Pabs < 212, Pabs); const r = P.eval('wash', { on: true, t: 120 }, 0, ctx); assert(+r.readouts[0].value === 121 && +r.readouts[1].value > 100 && +r.readouts[1].value < 110, JSON.stringify(r.readouts)); return '绝压 ' + Pabs.toFixed(1) + ' kPa，表压 ' + r.readouts[1].value + ' kPa'; });
+test('培养：滞后 1 h 后 20 min 翻倍（7 h → 2^18 倍基数，封顶为样品菌落数）', () => { const r = P.eval('culture', { sample: 'soil', hours: 7 }, 0, ctx); assert(+r.readouts[0].value === 26 && r.readouts[1].value === '37.0', JSON.stringify(r.readouts)); return 'soil 26 CFU @37 ℃'; });
+
+/* ---------- 4. 便签与批注 ---------- */
+test('19 站便签：每站有「做什么」+≥3 步「怎么用」+≥3 台设备批注（含操作与读数）', () => { let n = 0, dev = 0; WD.SUBJECTS.forEach(s => worlds[s].stations.forEach(st => { const note = N.get(s, st.kind); assert(note.what.length >= 12 && note.how.length >= 3, st.id); note.devices.forEach(d => { assert(d.name && d.howTo.length >= 4 && d.readout.length >= 3, d.id); dev++; }); n++; })); return n + ' 便签 / ' + dev + ' 设备批注'; });
+test('物理安全站覆盖：断电按钮批注存在', () => { const n = N.get('phy', 'safety'); assert(n.devices[0].name === '应急断电按钮', n.devices[0].name); return n.devices.map(d => d.name).join('/'); });
+
+/* ---------- 5. 显示层（第三轮整改）：肩部曲线 / 暖白光照 / 标签剔除 / 真实实验室设施 ---------- */
+test('曝光肩部 + 中性暖白：强光下白色面不溢出 255 且偏暖（r≥g≥b）', () => {
+  const fills = []; const cap = new Proxy({}, { get(t, k) { if (k === 'measureText') return () => ({ width: 40 }); return () => {}; }, set(t, k, v) { if (k === 'fillStyle') fills.push(v); return true; } });
+  const cam = C.makeCamera({ x: 0, y: 1.5, z: 0, yaw: 0, w: 960, h: 540 }), scene = { items: [{ mesh: C.box(2, 2, 2), pos: [3, 1.5, 0], color: [255, 255, 255] }], lights: { ambient: 3, dir: [], point: [] } };
+  const r = C.render(cap, cam, scene), rgb = fills.map(s => /^rgb/.test(s || '') ? s.match(/\d+/g).map(Number) : null).filter(Boolean);
+  assert(r.drawn >= 1 && rgb.length >= 1, '未绘制'); rgb.forEach(c => { assert(c[0] <= 254 && c[1] <= 254 && c[2] <= 254, '溢出 ' + c); assert(c[0] >= c[1] && c[1] >= c[2], '不暖 ' + c); }); return '白面强光 → rgb(' + rgb[0].join(',') + ')';
+});
+test('标签优先级 + 安全区剔除 + labelStats：高优先级先占位，压叠与越界被剔除并计数', () => {
+  const ctx = mockCtx(() => {}), cam = C.makeCamera({ x: 0, y: 1.5, z: 0, yaw: 0, w: 960, h: 540 });
+  const mk = (off, prio, text) => ({ p: [5, 1.5, -off], text: text || 'L', size: 12, prio: prio, maxDist: 20 });
+  const scene = { items: [], lights: { ambient: 1, dir: [], point: [] }, labels: [mk(0, 1, '低'), mk(0, 2, '高'), mk(5.6, 1, '越界')], safe: { minX: 10, maxX: 950, minY: 10, maxY: 530 }, cull: true };
+  const ls = C.render(ctx, cam, scene).labelStats;
+  assert(ls && ls.total === 3 && ls.drawn === 1 && ls.droppedOverlap === 1 && ls.droppedSafe === 1, JSON.stringify(ls)); return JSON.stringify(ls);
+});
+test('真实实验室外壳与细节：房间名牌/出口灯/废液桶/门玻璃/化学挡水边+洗瓶/光学面包板孔阵', () => {
+  const chem = worlds.chem, phy = worlds.phy, dots = phy.items.filter(it => it.lod === 2 && it.pos[1] > 0.8 && it.pos[1] < 0.9).length;
+  assert(chem.labels.some(l => l.room && /化学/.test(l.text)), '房间名牌'); assert(chem.labels.some(l => /废液/.test(l.text)), '危废桶标签'); assert(chem.labels.some(l => /出入口/.test(l.text)), '出入口标签');
+  assert(chem.items.some(it => it.wall && it.color.join() === '64,214,120'), '安全出口灯'); assert(chem.items.some(it => it.color.join() === '58,72,88'), '门扇'); assert(chem.items.some(it => it.wall && it.color.join() === '114,130,142'), '墙体');
+  assert(chem.items.some(it => !it.pick && it.color.join() === '150,158,166'), '化学挡水边'); assert(chem.items.some(it => !it.pick && it.color.join() === '212,220,226'), '洗瓶'); assert(dots >= 40, '光学孔阵 ' + dots);
+  const wallN = chem.items.filter(it => it.wall || it.ceil).length; assert(wallN > 200, 'wall/ceil ' + wallN); return '墙顶件 ' + wallN + '，孔阵 ' + dots + ' 点';
+});
+
+/* ---------- 5b. 真实场景选型（第四轮）：命名、便签场景说明、差异化家具 ---------- */
+test('真实场景命名：19 站均有场景名/家具类型/场所说明，同科内不重名且不再统一叫「××台」', () => {
+  let n = 0; const kinds = new Set();
+  WD.SUBJECTS.forEach(s => { const names = worlds[s].stations.map(st => st.name); assert(new Set(names).size === names.length, s + ' 重名 ' + names.join('/')); worlds[s].stations.forEach((st, i) => { const fdName = FD.subjects[s].stations[i].name, sc = WD.SCENE[s + ':' + st.kind]; assert(sc && st.name === sc.name && st.name !== fdName, s + '.' + st.id + ' 场景名未覆盖'); assert(st.tag && st.furn && st.venue, s + '.' + st.id + ' 缺场景字段'); const note = N.get(s, st.kind); assert(note && note.venue && note.venue.length >= 12 && note.title && note.title.length >= 3, s + '.' + st.id + ' 便签缺 venue/title'); const m = st.furn.match(/台|柜|室|区|站|桌|平台|架|间|柱|箱|锅/); assert(m, st.id + ' 家具类型不明'); kinds.add(st.name.replace(/（.*$/, '')); n++; }); });
+  assert(Object.keys(WD.SCENE).length === 19, 'SCENE 应 19 条'); assert(kinds.size >= 12, '场景种类过少 ' + kinds.size);
+  return n + ' 站场景名 / ' + kinds.size + ' 种场所 · 例：' + worlds.phy.stations.map(st => st.name).join('、');
+});
+test('差异化家具与场景要素：光学隔振平台/通风柜排风管/生物安全柜格栅/防爆柜/物理配电箱/暗室遮光帘/分科地垫', () => {
+  const chem = worlds.chem, bio = worlds.bio, phy = worlds.phy, it = (w, f) => w.items.some(f);
+  assert(it(phy, o => o.color.join() === '152,160,170' && o.pos[1] > 0.6 && o.pos[1] < 0.8), '光学平台铝包边');
+  assert(phy.items.filter(o => o.lod === 2 && o.pos[1] > 0.8 && o.pos[1] < 0.9).length >= 100, '面包板孔阵 ≥100');
+  assert(it(phy, o => o.wall && o.color.join() === '48,56,76' && !o.pick), '物理暗室遮光帘');
+  assert(it(chem, o => o.pick === 'hood' && o.pos[1] > 2.25 && o.color.join() === '186,192,200'), '通风柜排风管');
+  assert(it(bio, o => o.pick === 'culture.cabinet' && o.color.join() === '62,72,84'), '生物安全柜前格栅');
+  assert(it(bio, o => o.pick === 'culture' && o.pos[1] > 2.25 && o.color.join() === '186,192,200'), '生物安全柜排风管');
+  assert(it(chem, o => o.pick === 'store.shelf' && o.color.join() === '208,168,48'), '易燃黄防爆柜'); assert(it(chem, o => o.pick === 'store.shelf' && o.color.join() === '66,116,186'), '腐蚀蓝防爆柜');
+  assert(it(chem, o => o.pick === 'safety.eyewash' && o.color.join() === '58,170,102'), '绿色洗眼立柱');
+  assert(it(phy, o => o.pick === 'safety.eyewash' && o.color.join() === '140,148,160'), '物理配电箱');
+  assert(it(phy, o => o.pick === 'mech.track' && o.pos[1] < 0.3 && o.color.join() === '86,98,112'), '台下气泵');
+  assert(it(phy, o => !o.pick && o.color.join() === '118,128,140' && o.pos[1] > 1.0), '电学桌后挡板');
+  assert(it(bio, o => o.wall && o.color.join() === '224,190,60'), 'BSL-2 标牌色块'); assert(it(chem, o => o.wall && o.color.join() === '30,64,86'), '化学安全信息牌');
+  assert(it(bio, o => !o.pick && o.color.join() === '44,54,66'), '显微镜室暗色台垫');
+  assert(it(phy, o => !o.pick && o.color.join() === '26,28,34' && o.pos[1] > 0.8), '近代物理遮光暗箱');
+  return '光学平台/排风管×2/前格栅/防爆柜×2/配电箱/遮光帘/分科地垫/暗箱 均存在';
+});
+
+/* ---------- 5c. 高中实验全口径覆盖（第五轮）：物21 / 化18 / 生40 + 通用设施 ---------- */
+test('第五轮覆盖口径：化学18必做 / 物理21必做+4拓展 / 生物40核心，合计79核心+4拓展=83项，零校验错误', () => {
+  const s = CUR.summary(); assert(s.total === 83 && s.required === 79, 'total ' + s.total + '/' + s.required);
+  assert(CUR.list('chem').length === 18 && CUR.required('chem').length === 18, '化学');
+  assert(CUR.list('phy').length === 25 && CUR.required('phy').length === 21, '物理');
+  assert(CUR.list('bio').length === 40 && CUR.required('bio').length === 40, '生物');
+  assert(CUR.validate().length === 0, CUR.validate().join('; '));
+  const names = CUR.ALL.map(e => e.subject + '|' + e.name); assert(new Set(names).size === names.length, '实验题名重复');
+  return `化${CUR.required('chem').length} / 物${CUR.required('phy').length}+${CUR.list('phy').length - CUR.required('phy').length}拓展 / 生${CUR.required('bio').length} = ${s.total}项`;
+});
+test('第五轮工位映射：83项全部落在同科有效工位，19站合计承接数=各科总项数，且每项有器材/条件清单', () => {
+  const stNames = {}; WD.SUBJECTS.forEach(s => { stNames[s] = worlds[s].stations.map(st => st.kind); });
+  let sum = 0; CUR.ALL.forEach(e => { assert(stNames[e.subject].indexOf(e.scene) >= 0, e.id + ' 主工位 ' + e.scene); e.also.forEach(k => assert(stNames[e.subject].indexOf(k) >= 0, e.id + ' also ' + k)); assert(e.need && e.need.length >= 6, e.id + ' 缺器材清单'); });
+  WD.SUBJECTS.forEach(s => { const want = CUR.list(s).length, got = worlds[s].stations.reduce((n, st) => n + CUR.primaryAt(s, st.kind).length, 0); assert(got === want, s + ' 工位承接 ' + got + ' != ' + want); sum += got; });
+  assert(sum === 83, '合计 ' + sum); return '19站承接 ' + sum + ' 项，0 失配';
+});
+test('第五轮通用设施：入口/应急三科共享、湿法操作化生共享、定量称量三科复用；19站场景显示名与目录一致', () => {
+  const m = {}; CUR.COMMON.forEach(c => { m[c.id] = c; });
+  assert(CUR.COMMON.length === 15, '通用设施数 ' + CUR.COMMON.length);
+  ['ppe', 'safety', 'instrument'].forEach(k => assert(m[k] && m[k].scope.length === 3, k + ' 非三科共享'));
+  assert(m.bench && m.bench.scope.join() === 'chem,bio', '湿法台未化生共享'); assert(m.wash && m.wash.note, '洗消灭菌缺说明');
+  let n = 0; WD.SUBJECTS.forEach(s => worlds[s].stations.forEach(st => { assert(st.name === CUR.sceneLabel(s, st.kind), s + '.' + st.kind + ' 场景名 ' + st.name + ' != ' + CUR.sceneLabel(s, st.kind)); n++; }));
+  return n + ' 站场景名一致；通用设施 ' + CUR.COMMON.length + ' 类';
+});
+test('第五轮场景细节：定量分析室/四色柜/生物水浴与层析/显微计数/无菌锥形瓶/沥干架/力学挂板/电磁扩展/光学折射/气体油膜/示波器', () => {
+  const chem = worlds.chem, bio = worlds.bio, phy = worlds.phy, has = (w, f) => w.items.some(f), col = c => o => o.color && o.color.join() === c && !o.pick;
+  assert(has(chem, col('30,80,140')) && has(chem, col('56,62,70')), '化学容量瓶/滴定台'); assert(has(chem, col('208,168,48')) && has(chem, col('66,116,186')) && has(chem, col('190,64,52')) && has(chem, col('212,214,208')), '四色柜');
+  assert(has(bio, col('176,186,196')) && has(bio, col('204,208,202')) && has(bio, col('234,236,226')), '水浴锅/研钵/层析缸'); assert(has(bio, col('70,78,90')) && has(bio, col('188,210,224')), '计数器/血细胞计数板'); assert(has(bio, col('126,136,148')), '沥干架');
+  assert(has(phy, col('100,110,124')) && has(phy, col('50,58,72')), '力学挂板/打点计时器'); assert(has(phy, col('206,164,52')) && has(phy, col('56,132,92')) && has(phy, col('64,72,84')), '多用电表/传感器板/变压器'); assert(has(phy, col('226,228,220')) && has(phy, col('52,58,70')), '量角盘/滤光片盒'); assert(has(phy, col('128,138,150')) && has(phy, col('112,164,190')), '油膜水盘'); assert(has(phy, col('70,80,94')), '示波器');
+  return '化3项/生5项/物7项场景细节均存在';
+});
+test('第五轮便签同步：场景更名与新器材写入 venue（定量分析室/生物准备室/四色柜/水浴锅/电磁学/油膜/示波器）', () => {
+  const ci = N.get('chem', 'instrument'), bp = N.get('bio', 'prep'), cs = N.get('chem', 'store'), pe = N.get('phy', 'elec'), pt = N.get('phy', 'thermal'), pm = N.get('phy', 'modern');
+  assert(/定量分析室/.test(ci.venue) && /滴定台/.test(ci.venue), 'chem.instrument'); assert(/生物准备室/.test(bp.venue) && /水浴锅/.test(bp.venue), 'bio.prep'); assert(/可燃红/.test(cs.venue) && /毒害灰白/.test(cs.venue), 'chem.store'); assert(/多用电表/.test(pe.venue) && /传感器/.test(pe.venue), 'phy.elec'); assert(/油膜/.test(pt.venue), 'phy.thermal'); assert(/示波器/.test(pm.venue), 'phy.modern'); return '6 站 venue 与新增器材一致';
+});
+
+test('标签智能避让：shiftLabels 时同锚点标签改排候选位，不再压叠', () => {
+  const ctx = mockCtx(() => {}), cam = C.makeCamera({ x: 0, y: 1.5, z: 0, yaw: 0, w: 960, h: 540 });
+  const mk = (prio, text) => ({ p: [5, 1.5, 0], text: text || 'L', size: 12, prio: prio, maxDist: 20 });
+  const scene = { items: [], lights: { ambient: 1, dir: [], point: [] }, labels: [mk(1, '低'), mk(2, '高')], safe: { minX: 10, maxX: 950, minY: 10, maxY: 530 }, cull: true, shiftLabels: true };
+  const ls = C.render(ctx, cam, scene).labelStats;
+  assert(ls && ls.total === 2 && ls.drawn === 2 && ls.overlaps === 0 && ls.droppedOverlap === 0 && ls.shifted === 1, JSON.stringify(ls)); return JSON.stringify(ls);
+});
+
+/* ---------- 6. 性能代理（非帧率声明） ---------- */test('性能代理：960×540 三科各渲染 30 帧，记录可见面数与纯 JS 耗时（真实帧率由 Edge 冒烟测量）', () => { const out = []; WD.SUBJECTS.forEach(s => { const sp = FD.subjects[s].spawn, cam = C.makeCamera({ x: sp.x, y: 1.55, z: sp.y, yaw: sp.ang, w: 960, h: 540 }), w = worlds[s]; w.lights.dir = w.lights.dir; const ctx = mockCtx(() => {}); const t0 = process.hrtime.bigint(); let faces = 0; for (let i = 0; i < 30; i++) { cam.yaw = sp.ang + (i % 30) / 30 * Math.PI * 2; const r = C.render(ctx, cam, w); faces += r.drawn; } const ms = Number(process.hrtime.bigint() - t0) / 1e6 / 30; out.push(s + ' ' + Math.round(faces / 30) + ' 面/帧 ' + ms.toFixed(2) + ' ms/帧(JS)'); }); return out.join('；'); });
+
+function mockCtx(onCall) { const grad = { addColorStop() {} }; return new Proxy({}, { get(t, k) { if (k === 'measureText') return () => ({ width: 40 }); if (k === 'createLinearGradient' || k === 'createRadialGradient') return () => grad; return (...a) => { onCall(...a); }; }, set() { return true; } }); }
+
+console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
+fs.writeFileSync(path.join(__dirname, 'test-result.json'), JSON.stringify({ time: new Date().toISOString(), pass: fails === 0, total: results.length, failed: fails, results }, null, 2));
+process.exit(fails ? 1 : 0);

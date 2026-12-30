@@ -36,8 +36,8 @@ function sess(obs, code, pass) {
 }
 
 test('终端 API 与版本在场，6 个模型直达链接齐全', () => {
-  assert.strictEqual(B.TERMINAL_VERSION, '0.1.0');
-  ['terminalContext', 'terminalData', 'terminalHtml', 'mountTerminal', 'openTerminal', 'closeTerminal'].forEach((k) => assert.strictEqual(typeof B[k], 'function', k));
+  assert.strictEqual(B.TERMINAL_VERSION, '0.2.0');
+  ['terminalContext', 'terminalReadouts', 'terminalReadoutsHtml', 'terminalData', 'terminalHtml', 'mountTerminal', 'openTerminal', 'closeTerminal', 'isTerminalOpen', 'updateTerminalReadouts'].forEach((k) => assert.strictEqual(typeof B[k], 'function', k));
   const hrefs = B.TERMINAL_LINKS.map((x) => x.href);
   ['模型演示.html#units', '模型演示.html#kit', '模型演示.html#build', '数学演示.html#family', '数学演示.html#shuli', '数学演示.html#shuli-adv'].forEach((h) => assert(hrefs.includes(h), h));
   assert.strictEqual(new Set(hrefs).size, 6);
@@ -72,12 +72,60 @@ test('空存储：显示当前工位、未做切片、无 3D 记录、P2 未接�
   assert(html.includes('data-flterm="current-station"') && html.includes('化学分析区'));
   assert(html.includes('未做') && html.includes('当前工位暂无切片') === false);
   assert(html.includes('还没有 3D 工位记录'));
-  assert(html.includes('设备读数卡（P2）尚未接入') && html.includes('不显示假数据'));
+  assert.strictEqual(d.readouts.status, 'not-connected');
+  assert.strictEqual(d.readouts.items.length, 0);
+  assert(html.includes('data-flterm="readouts"') && html.includes('设备读数未接入') && html.includes('不显示假数据'));
   assert(html.includes('LabDataBridge.snapshot()'));
   assert(html.includes('模型演示.html#units') && html.includes('模型演示.html#kit'));
   assert(html.includes('数学演示.html#family') && html.includes('数学演示.html#shuli'));
   assert(html.includes('化学演示.html'));
-  return '25 slices / bench 1 / 0 rec / P2 not connected';
+  return '25 slices / bench 1 / 0 rec / P2 未接入';
+});
+
+test('P2 读数卡：无 3D/学科不匹配→未接入；模型有值→实时；参数未设→待测；值与警告全部转义', () => {
+  const g = globalThis, oldFp = g.FullLabFP3D, oldPhy = g.FullLab3DPhysics;
+  try {
+    g.FullLab3DPhysics = { version: '1.0.0' };
+    g.FullLabFP3D = { state: () => ({ open: false, subject: 'phy' }), model: () => ({ readouts: [], warn: '' }) };
+    let r = B.terminalReadouts({ subject: 'phy', stationId: 'elec' });
+    assert.strictEqual(r.status, 'not-connected');
+    assert(/3D 漫游未打开/.test(r.statusText));
+    g.FullLabFP3D = { state: () => ({ open: true, subject: 'chem' }), model: () => ({ readouts: [], warn: '' }) };
+    r = B.terminalReadouts({ subject: 'phy', stationId: 'elec' });
+    assert.strictEqual(r.status, 'not-connected');
+    assert(/化学区/.test(r.statusText));
+    g.FullLabFP3D = { state: () => ({ open: true, subject: 'phy' }), model: (id) => ({ readouts: [{ label: '电流 I', value: '0.300', unit: 'A' }, { label: '<img src=x>', value: '3.00', unit: 'V' }], warn: '开关 <断>' }) };
+    r = B.terminalReadouts({ subject: 'phy', stationId: 'elec' });
+    assert.strictEqual(r.status, 'live');
+    assert.strictEqual(r.items.length, 2);
+    assert(r.source.includes('FullLab3DPhysics v1.0.0') && r.source.includes('FullLabFP3D.model(elec)'));
+    const html = B.terminalReadoutsHtml(r);
+    assert(html.includes('0.300') && html.includes('电流 I') && html.includes('实时') && html.includes('V'));
+    assert(!html.includes('<img src=x>') && html.includes('&lt;img src=x&gt;') && html.includes('开关 &lt;断&gt;'));
+    g.FullLabFP3D = { state: () => ({ open: true, subject: 'phy' }), model: () => ({ readouts: [{ label: '混合温度 T', value: '—', unit: '℃' }], warn: '尚未倒入热水' }) };
+    r = B.terminalReadouts({ subject: 'phy', stationId: 'thermal' });
+    assert.strictEqual(r.status, 'standby');
+    assert(/参数未设置/.test(r.statusText));
+    const html2 = B.terminalReadoutsHtml(r);
+    assert(html2.includes('待测') && html2.includes('flterm-readout-pending') && html2.includes('尚未倒入热水'));
+    return 'closed→未接入 / mismatch→未接入 / live→实时 / pending→待测 / escaped';
+  } finally {
+    if (oldFp === undefined) delete g.FullLabFP3D; else g.FullLabFP3D = oldFp;
+    if (oldPhy === undefined) delete g.FullLab3DPhysics; else g.FullLab3DPhysics = oldPhy;
+  }
+});
+
+test('P2 读数卡接入 terminalHtml：注入读数（电流/电压/功率）显示来源/单位/实时徽标', () => {
+  const S = mem();
+  const r = { status: 'live', statusText: '实时读数 · 只读', source: 'FullLab3DPhysics v1.0.0 · FullLabFP3D.model(elec)', device: '直流电路：电流表 / 电压表', items: [{ label: '电流 I', value: '0.300', unit: 'A' }, { label: '电压 U', value: '3.00', unit: 'V' }, { label: '电功率 P', value: '0.900', unit: 'W' }], warn: '' };
+  const d = B.terminalData(S, { subject: 'phy', stationId: 'elec', readouts: r });
+  assert.strictEqual(d.readouts.status, 'live');
+  assert.strictEqual(d.readouts.items.length, 3);
+  const html = B.terminalHtml(S, { subject: 'phy', stationId: 'elec', readouts: r });
+  assert(html.includes('data-flterm="readouts"') && html.includes('id="flTerminalReadouts"') && html.includes('实时'));
+  assert.strictEqual((html.match(/data-flterm-readout="1"/g) || []).length, 3);
+  assert(html.includes('电流 I') && html.includes('0.300') && html.includes('电功率 P') && html.includes('FullLabFP3D.model(elec)'));
+  return '3 readouts · source/unit/live badge';
 });
 
 test('切片进度：化学 bench 1/1 通过并显示观测次数与 100% 进度', () => {
@@ -163,13 +211,13 @@ test('转义：记录与切片文本中的 HTML 不原样注入', () => {
 
 test('只读边界：终端模块不调用 record3D / localStorage.setItem / 不改 3D 内核', () => {
   const src = fs.readFileSync(BRIDGE, 'utf8');
-  const start = src.indexOf('/* ---------- P1 电子终端');
+  const start = src.indexOf('/* ---------- P1/P2 电子终端');
   const end = src.indexOf('  function mount(storage)', start);
   assert(start > 0 && end > start);
   const block = src.slice(start, end);
   assert(!/record3D\s*\(/.test(block), '终端不得写记录');
   assert(!/setItem\s*\(/.test(block), '终端不得写 localStorage');
-  assert(block.includes('snapshot(storage)') && block.includes('records3D(storage)'));
+  assert(block.includes('snapshot(storage)') && block.includes('records3D(storage)') && block.includes('FullLabFP3D.model'));
   return 'read-only block';
 });
 
@@ -180,9 +228,13 @@ test('静态接入：HTML 有入口按钮、CSS 有浮层/窄屏/减弱动效、
   assert(html.includes('id="flTerminalOpen"') && html.includes('电子终端'));
   assert(html.indexOf('id="fl3dOpen"') < html.indexOf('id="flTerminalOpen"'));
   assert(bridge.includes('mountTerminal(document, st)'));
-  ['.flterm-shell', '.flterm-shell.open', '.flterm-panel', '.flterm-models', '@media (max-width:560px)', 'prefers-reduced-motion:reduce'].forEach((s) => assert(css.includes(s), s));
+  ['.flterm-shell', '.flterm-shell.open', '.flterm-shell.top', '.flterm-panel', '.flterm-models', '.flterm-readouts', '.flterm-readout-warn', '@media (max-width:560px)', 'prefers-reduced-motion:reduce'].forEach((s) => assert(css.includes(s), s));
   assert(!/--r\s*:|--bw\s*:|--font-body\s*:/.test(css));
-  return 'button + css + auto mount';
+  const world = fs.readFileSync(path.join(LAB, '3d', 'fulllab-3d-world.js'), 'utf8');
+  const fp = fs.readFileSync(path.join(LAB, '3d', 'fulllab-3d-fp.js'), 'utf8');
+  assert(world.includes("pick: 'terminal'") && world.includes('buildTerminal(w)') && world.includes('TERMINAL = {'));
+  assert(fp.includes("hit.pick === 'terminal'") && fp.includes('openTerminalFrom3D') && fp.includes('isTerminalOpen'));
+  return 'button + css + auto mount + 3D terminal';
 });
 
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');

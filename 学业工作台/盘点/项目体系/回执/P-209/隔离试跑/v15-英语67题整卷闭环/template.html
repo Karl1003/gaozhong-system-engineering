@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-209 英语67题整卷闭环 v15（隔离试跑）</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="entry">
+<header class="topbar">
+  <div class="brand">
+    <span class="badge">P-209 · 隔离试跑 v15</span>
+    <h1>英语 · 2026 湖北高考整卷闭环（67 题 / 150 分）</h1>
+  </div>
+  <nav class="flow" aria-label="闭环流程">
+    <span>应试入口</span><b>→</b><span>限时整卷 120:00</span><b>→</b><span>自动判分 110</span><b>→</b><span>作文自评 40</span><b>→</b><span>方法卡回看</span><b>→</b><span>错因归档</span><b>→</b><span>回炉 / 次日复测</span><b>→</b><span>刷新恢复</span>
+  </nav>
+</header>
+
+<main>
+  <section id="view-entry" class="view" aria-labelledby="entry-title">
+    <div class="entry-hero">
+      <div class="hero-card hero-days">
+        <span class="eyebrow">阶段目标日 2027-01-25</span>
+        <div class="days-line"><span>离考试还有</span><strong id="days-left">--</strong><span>天</span></div>
+        <p class="muted">日期口径与正式 v2-split 基线一致（2026-12-30 构建日）</p>
+      </div>
+      <div class="hero-card">
+        <span class="eyebrow">这科最该补什么</span>
+        <p id="weakest-text" class="hero-main">尚未诊断</p>
+        <p id="weakest-sub" class="muted">先完成本卷 67 题整卷，交卷后按自动判分错题/未答的失分给出最弱知识点。</p>
+      </div>
+      <div class="hero-card">
+        <span class="eyebrow">今天先做哪题</span>
+        <p id="today-first-text" class="hero-main">先做 2026 湖北高考英语真题整卷（67 题）</p>
+        <p id="today-first-sub" class="muted">第一题：第 1 题 听力；进入后限时 120:00 作答。</p>
+      </div>
+    </div>
+
+    <div id="last-diagnosis" class="panel" hidden>
+      <div class="panel-head">
+        <h2>上次诊断 <span class="tag" id="last-date-tag">2026-12-30</span></h2>
+        <button type="button" class="btn btn-ghost" id="btn-open-last">查看上次判分</button>
+      </div>
+      <p id="last-diagnosis-text"></p>
+    </div>
+
+    <div id="review-card" class="panel review-panel">
+      <div class="panel-head">
+        <h2>回炉 / 次日复测入口</h2>
+        <span class="tag tag-warn" id="review-status-tag">暂无任务</span>
+      </div>
+      <p id="review-summary">还没有回炉任务。做完题交卷后，自动判分错题/未答会在这里生成 2026-12-31 的次日复测入口。</p>
+      <p id="review-result-line" class="muted"></p>
+      <button type="button" class="btn btn-primary" id="btn-start-review" hidden>开始回炉（提前试跑）</button>
+    </div>
+
+    <div class="cta-block">
+      <button type="button" class="btn btn-primary btn-big" id="cta-enter">进入 67 题整卷（2026 湖北高考英语真题）</button>
+      <p id="cta-note" class="muted">共 67 题 / 150 分：听力 20×1.5=30、阅读 15×2.5=37.5、七选五 5×2.5=12.5、完形 15×1=15、语法 10×1.5=15，自动判分 110 分；应用文 15＋读后续写 25 只自评/教师评，不自动判分。限时 120:00。</p>
+      <p class="muted">听力 1—20 无音频：本卷按“听后复盘卷”使用，题下附题库解析所附录音原文，不冒充真实听力训练。</p>
+      <p class="muted"><button type="button" class="btn btn-ghost" id="btn-retake" hidden>重新做一遍整卷（清空上次判分与回炉）</button></p>
+      <p class="muted">先练五步方法再上卷：<a id="method-link" href="../v14-英语67题方法卡/index.html">打开 v14 英语 67 题五步方法卡</a></p>
+    </div>
+
+    <div class="source-box">
+      <h2>题源与四核</h2>
+      <p><b>来源：</b>2026 年湖北高考（新高考 I 卷）英语 · A 级原卷打印版 · 原卷页码与知识点逐题保留。</p>
+      <p><b>四核：</b>来源可核（原卷 HTML SHA-256 与 manifest 一致）· 题干取自题库 · 答案取自原卷解析版 · 解析逐字保留（不编题、不编解析、不改写）。</p>
+      <p><b>时长：</b>120 分钟已核（2026 全国 I 卷英语卷面 150 分 / 120 分钟；湖北 2026 外语 6 月 8 日 15:00—17:00）。</p>
+      <p><b>听力：</b>1—20 题无音频；题干下显示题库解析所附“录音原文”，只用于听后复盘；真实听力训练需另配音频。</p>
+      <p><b>写作：</b>66 题 15 分、67 题 25 分；只给官方答案、评分维度、参考范文和四问自评勾选，不自动判分。</p>
+      <p><b>方法卡：</b>67 题交卷后可在判分页展开 v14 五步方法卡（判据→选工具→怎么想→怎么答→易错）；全部 draft，待英语教师逐卡审定。</p>
+      <p><b>边界：</b>本页只读取 <code>content/quiz/banks/gk2026-hb-YY.json</code> 与 v14 英语方法卡数据；未合入正式 v2-split，不改 content / 应用。</p>
+    </div>
+  </section>
+
+  <section id="view-exam" class="view" hidden aria-labelledby="exam-title">
+    <div class="exam-head panel">
+      <div>
+        <h2 id="exam-title">2026 年湖北高考（新高考 I 卷）英语 · 67 题整卷</h2>
+        <p class="muted">67 题 / 150 分 · 自动判分 110 分（听力 30＋阅读 37.5＋七选五 12.5＋完形 15＋语法 15）· 作文 40 分交卷后自评 · 120:00</p>
+        <p class="muted">听力 1—20 无音频，题下附录音原文（听后复盘）；写作 66/67 只自评不自动判分。作答草稿与计时刷新保留。</p>
+      </div>
+      <div class="timer-box">
+        <span class="timer-label">限时作答</span>
+        <strong id="exam-timer">120:00</strong>
+        <span id="timer-state" class="tag">未开始</span>
+        <button type="button" class="btn btn-primary" id="btn-start">开始计时作答</button>
+      </div>
+    </div>
+    <div id="question-list" class="question-list"></div>
+    <div class="sticky-actions">
+      <span class="muted" id="answer-progress">已作答 0 / 67</span>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-exam">暂存并返回入口（计时继续）</button>
+        <button type="button" class="btn btn-primary" id="btn-submit">提交判分</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-result" class="view" hidden aria-labelledby="result-title">
+    <h2 id="result-title">判分结果</h2>
+    <p id="result-meta" class="muted"></p>
+    <div class="result-summary">
+      <div class="stat-card">
+        <span class="eyebrow">自动判分（客观＋填空）</span>
+        <strong id="score-auto">-- / 110</strong>
+        <small>听力 30＋阅读 37.5＋七选五 12.5＋完形 15＋语法 15；错题/未答 0 分</small>
+      </div>
+      <div class="stat-card">
+        <span class="eyebrow">自动判分错题 / 未答</span>
+        <strong id="wrong-count">--</strong>
+        <small>进入错因归档与次日回炉；作文自评不进客观回炉</small>
+      </div>
+      <div class="stat-card">
+        <span class="eyebrow">作文自评（不计自动分）</span>
+        <strong id="writing-self">未自评 2 篇</strong>
+        <small>应用文 15＋读后续写 25；对照官方维度逐条勾选</small>
+      </div>
+    </div>
+
+    <div class="panel diagnosis-panel">
+      <h3>诊断结论</h3>
+      <p id="result-weakest"></p>
+      <p id="result-next"></p>
+      <p class="muted">最弱知识点按自动判分错题/未答的失分（每题满分）最高项计算；无自动错题时看作文自评。作文不折算成客观分。</p>
+    </div>
+
+    <div class="panel reflection-panel">
+      <h3>交卷后三问（Exam Wrapper）</h3>
+      <p class="muted">按 Exam Wrapper 的三步自省：准备方式 → 错误类型 → 下次具体改什么。只写给你自己看，保存在本机，刷新保留。</p>
+      <label class="reflect-item"><span>① 考前我是怎么准备的？（用了什么方法、时间花在哪）</span><textarea id="reflect-prep" placeholder="例：先看了 v14 方法卡，但没有按 120 分钟限时走完整卷。"></textarea></label>
+      <label class="reflect-item"><span>② 这次错题主要是什么类型？（词汇/长难句/定位/同义转述/逻辑/语法/审题…）</span><textarea id="reflect-errors" placeholder="例：第 21 题定位到表格但没比对场次，属于细节定位错。"></textarea></label>
+      <label class="reflect-item"><span>③ 下一次具体改什么？（写成可执行动作）</span><textarea id="reflect-next" placeholder="例：阅读先圈题干关键词，再回原文找同义转述，时间盘阅读 30 分钟。"></textarea></label>
+    </div>
+
+    <div class="panel">
+      <h3>逐题判分、官方解析与本题方法卡</h3>
+      <div id="result-detail-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3>错题 / 错因归档（自动判分错题 / 未答）</h3>
+      <div id="wrong-list"></div>
+    </div>
+
+    <div class="panel review-panel">
+      <h3>生成回炉 / 次日复测入口</h3>
+      <p id="review-action-hint" class="muted"></p>
+      <button type="button" class="btn btn-primary" id="btn-make-review">生成次日回炉任务</button>
+      <p id="review-created" class="ok-line" hidden></p>
+      <button type="button" class="btn btn-primary" id="btn-start-review-result" hidden>开始回炉（提前试跑）</button>
+    </div>
+
+    <div class="actions"><button type="button" class="btn btn-ghost" id="btn-back-entry-result">返回应试入口</button></div>
+  </section>
+
+  <section id="view-review" class="view" hidden aria-labelledby="review-title">
+    <div class="panel">
+      <h2 id="review-title">回炉 / 次日复测</h2>
+      <p id="review-meta" class="muted"></p>
+    </div>
+    <div id="review-question-list" class="question-list"></div>
+    <div class="sticky-actions">
+      <span class="muted" id="review-progress"></span>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-back-entry-review">返回入口</button>
+        <button type="button" class="btn btn-primary" id="btn-submit-review">提交回炉判分</button>
+      </div>
+    </div>
+    <div id="review-feedback" class="panel" hidden></div>
+  </section>
+</main>
+
+<script>
+  window.__P209_DATA__ = __P209_DATA_JSON__;
+</script>
+<script src="app.js"></script>
+</body>
+</html>

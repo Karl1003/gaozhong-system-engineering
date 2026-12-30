@@ -1,0 +1,1696 @@
+{
+  "schema": "p209-v15-en-exam-runtime-evidence/v1",
+  "generatedAt": "2026-12-30T23:38:37.829Z",
+  "startedAt": "2026-12-30T23:38:30.603Z",
+  "browser": "（headless=new，CDP 驱动真实点击、刷新与回炉）",
+  "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v15-%E8%8B%B1%E8%AF%AD67%E9%A2%98%E6%95%B4%E5%8D%B7%E9%97%AD%E7%8E%AF/index.html",
+  "baseDate": "2026-12-30",
+  "examDate": "2027-01-25",
+  "storageKey": "p209-v15-en-exam-state-v1",
+  "steps": [
+    {
+      "at": "2026-12-30T23:38:32.200Z",
+      "step": "open-entry",
+      "view": "entry",
+      "daysLeft": "26"
+    },
+    {
+      "at": "2026-12-30T23:38:34.193Z",
+      "step": "start-timer",
+      "selector": "#btn-start",
+      "timerState": "计时中",
+      "timerText": "119:59"
+    },
+    {
+      "at": "2026-12-30T23:38:34.631Z",
+      "step": "reload-exam",
+      "progress": "已作答 3 / 67",
+      "timerState": "计时中",
+      "timerText": "119:59"
+    },
+    {
+      "at": "2026-12-30T23:38:35.084Z",
+      "step": "click-submit",
+      "selector": "#btn-submit",
+      "viewAfter": "result",
+      "score": "98.5 / 110",
+      "wrongCount": "6",
+      "writingSelf": "未自评 2 篇"
+    },
+    {
+      "at": "2026-12-30T23:38:35.198Z",
+      "step": "self-eval",
+      "summary": "完整 1 · 部分会 1",
+      "r66": "自评：完整（勾选 4 / 4 条）",
+      "r67": "自评：部分会（勾选 2 / 4 条）"
+    },
+    {
+      "at": "2026-12-30T23:38:35.208Z",
+      "step": "exam-wrapper",
+      "reflection": {
+        "prep": "先看了 v14 方法卡，但没有在 120 分钟内完整写完作文。",
+        "errors": "第 21 题把“场馆开放时间”与“周边配套”混在一起，细节定位错；第 35 题没时间做。",
+        "next": "阅读先看题干关键词再回文定位；语法填空先判谓语/非谓语再拼写。"
+      }
+    },
+    {
+      "at": "2026-12-30T23:38:35.598Z",
+      "step": "click-make-review",
+      "selector": "#btn-make-review",
+      "reviewTask": {
+        "dueDate": "2026-12-31",
+        "reasonCode": "R2_RELEARN",
+        "questionIds": [
+          "GK2026-YY-01",
+          "GK2026-YY-21",
+          "GK2026-YY-35",
+          "GK2026-YY-40",
+          "GK2026-YY-41",
+          "GK2026-YY-56"
+        ],
+        "status": "pending",
+        "message": "已生成 2026-12-31 回炉任务：6 题（原因码 R2_RELEARN）。"
+      }
+    },
+    {
+      "at": "2026-12-30T23:38:36.170Z",
+      "step": "reload-entry",
+      "view": "entry",
+      "weakest": "最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+      "reviewSummary": "2026-12-31 英语回炉：6 题（第 1 题、第 21 题、第 35 题、第 40 题、第 41 题、第 56 题），原因码 R2_RELEARN。"
+    },
+    {
+      "at": "2026-12-30T23:38:36.910Z",
+      "step": "submit-review-fail",
+      "selector": "#btn-submit-review",
+      "status": "failed",
+      "nextDue": "2026-12-31"
+    },
+    {
+      "at": "2026-12-30T23:38:37.361Z",
+      "step": "submit-review-pass",
+      "selector": "#btn-submit-review",
+      "status": "passed",
+      "nextDue": "2027-01-02"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "入口页显示倒计时 26 天",
+      "ok": true,
+      "observed": "26"
+    },
+    {
+      "name": "首次进入诚实显示尚未诊断",
+      "ok": true,
+      "observed": "尚未诊断"
+    },
+    {
+      "name": "入口页显示今天先做 2026 湖北高考英语整卷（67 题）",
+      "ok": true,
+      "observed": "先做 2026 湖北高考英语真题整卷（67 题）"
+    },
+    {
+      "name": "入口页提供 v14 英语五步方法卡链接",
+      "ok": true,
+      "observed": "../v14-英语67题方法卡/index.html"
+    },
+    {
+      "name": "入口页显式声明听力无音频/听后复盘与写作自评口径",
+      "ok": true,
+      "observed": "题源与四核\n      来源：2026 年湖北高考（新高考 I 卷）英语 · A 级原卷打印版 · 原卷页码与知识点逐题保留。\n      四核：来源可核（原卷 HTML SHA-256 与 manifest 一致）· 题干取自题库 · 答案取自原卷解析版 · 解析逐字保留（不编题、不编解析、不改写）。\n      时长：120 分钟已核（2026 全国 I 卷英语卷面 150 分 / 120 分钟；湖北 2026 外语 6 月 8 日 15:00—17:00）。\n      听力：1—20 题无音频；题干下显示题库解析所附“录音原文”，只用于听后复盘；真实听力训练需另配音频。\n      写作：66 题 15 分、67 题 25 分；只给官方答案、评分维度、参考范文和四问自评勾选，不自动判分。\n      方法卡：67 题交卷后可在判分页展开 v14 五步方法卡（判据→选工具→怎么想→怎么答→易错）；全部 draft，待英语教师逐卡审定。\n      边界：本页只读取 content/quiz/banks/gk2026-hb-YY.json 与 v14 英语方法卡数据；未合入正式 v2-split，不改 content / 应用。"
+    },
+    {
+      "name": "作答视图渲染 67 道真实题",
+      "ok": true,
+      "observed": 67
+    },
+    {
+      "name": "按材料组渲染为 29 组（听力 20 + 阅读 4 + 七选五 1 + 完形 1 + 语法 1 + 写作 2）",
+      "ok": true,
+      "observed": 29
+    },
+    {
+      "name": "初始倒计时为 120:00",
+      "ok": true,
+      "observed": "120:00"
+    },
+    {
+      "name": "55 道选择题共 215 个选项控件、10 个语法填空输入、2 个作文输入",
+      "ok": true,
+      "observed": {
+        "choice": 215,
+        "fill": 10,
+        "essay": 2
+      }
+    },
+    {
+      "name": "20 道听力题均带录音原文与需音频标记",
+      "ok": true,
+      "observed": {
+        "transcripts": 20,
+        "tags": 20
+      }
+    },
+    {
+      "name": "七选五共享 A—G 七条选项",
+      "ok": true,
+      "observed": 7
+    },
+    {
+      "name": "阅读材料按 4 组去重、写作 2 组独立",
+      "ok": true,
+      "observed": {
+        "reading": 4,
+        "writing": 2
+      }
+    },
+    {
+      "name": "计时器进入计时中",
+      "ok": true,
+      "observed": "计时中"
+    },
+    {
+      "name": "计时 1.2 秒后倒计时文本下降",
+      "ok": true,
+      "observed": "119:59"
+    },
+    {
+      "name": "刷新后仍停留在作答视图并恢复计时中",
+      "ok": true,
+      "observed": {
+        "view": "exam",
+        "timerState": "计时中",
+        "timerText": "119:59",
+        "progress": "已作答 3 / 67",
+        "q1Checked": true,
+        "q56Value": "to hold",
+        "q66Value": "Draft before reload: My college life essentials."
+      }
+    },
+    {
+      "name": "刷新后倒计时继续（非重新从 120:00 开始）",
+      "ok": true,
+      "observed": "119:59"
+    },
+    {
+      "name": "刷新后恢复已作答 3 题及原选项/填空/作文内容",
+      "ok": true,
+      "observed": {
+        "view": "exam",
+        "timerState": "计时中",
+        "timerText": "119:59",
+        "progress": "已作答 3 / 67",
+        "q1Checked": true,
+        "q56Value": "to hold",
+        "q66Value": "Draft before reload: My college life essentials."
+      }
+    },
+    {
+      "name": "判分计划覆盖 55 选择（第35题留空）与 10 填空（含大小写/多解样例）及 2 作文",
+      "ok": true,
+      "observed": {
+        "choice": 54,
+        "fill": 10,
+        "essay": 2
+      }
+    },
+    {
+      "name": "第35题留空后已作答 66 / 67",
+      "ok": true,
+      "observed": "已作答 66 / 67"
+    },
+    {
+      "name": "提交后进入判分结果视图",
+      "ok": true,
+      "observed": "result"
+    },
+    {
+      "name": "自动判分 98.5 / 110（错 Q1/21/40/41/56，未答 Q35；Q62 大小写忽略、Q63 多解得对）",
+      "ok": true,
+      "observed": "98.5 / 110"
+    },
+    {
+      "name": "错题/未答计数为 6",
+      "ok": true,
+      "observed": "6"
+    },
+    {
+      "name": "作文初始显示未自评 2 篇（不自动判分）",
+      "ok": true,
+      "observed": "未自评 2 篇"
+    },
+    {
+      "name": "诊断最弱指向第21题应用文（体育场馆活动与周边配套信息获取）",
+      "ok": true,
+      "observed": "最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取） —— 自动判分错题/未答 6 题中失分最高：失 2.5 分（第 21 题）。"
+    },
+    {
+      "name": "今日先做指向重做第 21 题",
+      "ok": true,
+      "observed": "今天先做：先重做 GK2026-YY-21 第 21 题（阅读理解），并看本题方法卡"
+    },
+    {
+      "name": "错题归档按序为 Q1/Q21/Q35/Q40/Q41/Q56",
+      "ok": true,
+      "observed": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ]
+    },
+    {
+      "name": "逐题判分列出 67 题且 67 题均带方法卡",
+      "ok": true,
+      "observed": {
+        "detail": 67,
+        "method": 67
+      }
+    },
+    {
+      "name": "Q62 drawn 判正确、Q63 which 判正确、Q56 to hold 判错",
+      "ok": true,
+      "observed": {
+        "q62": "正确 +1.5 / 1.5 分",
+        "q63": "正确 +1.5 / 1.5 分"
+      }
+    },
+    {
+      "name": "写作自评条数为 Q66 4 条、Q67 4 条",
+      "ok": true,
+      "observed": {
+        "GK2026-YY-66": 4,
+        "GK2026-YY-67": 4
+      }
+    },
+    {
+      "name": "第1题方法卡含正解工具/干扰工具四选一",
+      "ok": true,
+      "observed": {
+        "text": true,
+        "tools": 13
+      }
+    },
+    {
+      "name": "作文作答原文保留到判分页",
+      "ok": true,
+      "observed": {
+        "GK2026-YY-66": 271,
+        "GK2026-YY-67": 341
+      }
+    },
+    {
+      "name": "回炉提示列出 6 题与 2026-12-31",
+      "ok": true,
+      "observed": "将生成 2026-12-31 次日回炉任务（R2_RELEARN），包含本次自动判分错题/未答 6 题：第 1 题、第 21 题、第 35 题、第 40 题、第 41 题、第 56 题。"
+    },
+    {
+      "name": "作文自评汇总为 完整 1 · 部分会 1",
+      "ok": true,
+      "observed": "完整 1 · 部分会 1"
+    },
+    {
+      "name": "Q66 勾选 4/4 显示完整，Q67 勾选 2/4 显示部分会",
+      "ok": true,
+      "observed": {
+        "summary": "完整 1 · 部分会 1",
+        "pill66": "完整（自评）",
+        "pill67": "部分会（自评）",
+        "result66": "自评：完整（勾选 4 / 4 条）",
+        "result67": "自评：部分会（勾选 2 / 4 条）",
+        "state": {
+          "GK2026-YY-66": {
+            "parts": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "rating": "full"
+          },
+          "GK2026-YY-67": {
+            "parts": [
+              true,
+              true,
+              false,
+              false
+            ],
+            "rating": "partial"
+          }
+        }
+      }
+    },
+    {
+      "name": "作文自评写入本地状态",
+      "ok": true,
+      "observed": {
+        "GK2026-YY-66": {
+          "parts": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "rating": "full"
+        },
+        "GK2026-YY-67": {
+          "parts": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "rating": "partial"
+        }
+      }
+    },
+    {
+      "name": "交卷后三问（Exam Wrapper）写入本地状态",
+      "ok": true,
+      "observed": {
+        "prep": "先看了 v14 方法卡，但没有在 120 分钟内完整写完作文。",
+        "errors": "第 21 题把“场馆开放时间”与“周边配套”混在一起，细节定位错；第 35 题没时间做。",
+        "next": "阅读先看题干关键词再回文定位；语法填空先判谓语/非谓语再拼写。"
+      }
+    },
+    {
+      "name": "错因写入本地状态（Q1 审题偏差、Q21 细节定位错）",
+      "ok": true,
+      "observed": {
+        "GK2026-YY-01": "审题偏差",
+        "GK2026-YY-21": "细节定位错"
+      }
+    },
+    {
+      "name": "生成 2026-12-31 回炉任务",
+      "ok": true,
+      "observed": "2026-12-31"
+    },
+    {
+      "name": "回炉原因码为 R2_RELEARN",
+      "ok": true,
+      "observed": "R2_RELEARN"
+    },
+    {
+      "name": "回炉任务包含 6 道错题/未答",
+      "ok": true,
+      "observed": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ]
+    },
+    {
+      "name": "刷新后回到入口视图",
+      "ok": true,
+      "observed": "entry"
+    },
+    {
+      "name": "刷新后恢复最该补知识点（体育场馆活动与周边配套信息获取）",
+      "ok": true,
+      "observed": "最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取）"
+    },
+    {
+      "name": "刷新后恢复上次判分摘要 98.5/110、错题 6 题与作文自评",
+      "ok": true,
+      "observed": "上次判分：自动 98.5/110，错题/未答 6 题；作文自评：完整 1 · 部分会 1；最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取）；今日先做：先重做 GK2026-YY-21 第 21 题（阅读理解），并看本题方法卡"
+    },
+    {
+      "name": "刷新后恢复待回炉任务 2026-12-31 6 题",
+      "ok": true,
+      "observed": "2026-12-31 英语回炉：6 题（第 1 题、第 21 题、第 35 题、第 40 题、第 41 题、第 56 题），原因码 R2_RELEARN。"
+    },
+    {
+      "name": "刷新后显示开始回炉入口",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "刷新后判分结果保持 98.5 / 110",
+      "ok": true,
+      "observed": "98.5 / 110"
+    },
+    {
+      "name": "刷新后作文自评汇总保持 完整 1 · 部分会 1",
+      "ok": true,
+      "observed": "完整 1 · 部分会 1"
+    },
+    {
+      "name": "刷新后 Q66 勾选 4 项、Q67 勾选 2 项保持",
+      "ok": true,
+      "observed": {
+        "q66": 4,
+        "q67": 2
+      }
+    },
+    {
+      "name": "刷新后交卷后三问内容保持",
+      "ok": true,
+      "observed": {
+        "prep": "先看了 v14 方法卡，但没有在 120 分钟内完整写完作文。",
+        "errors": "第 21 题把“场馆开放时间”与“周边配套”混在一起，细节定位错；第 35 题没时间做。",
+        "next": "阅读先看题干关键词再回文定位；语法填空先判谓语/非谓语再拼写。"
+      }
+    },
+    {
+      "name": "刷新后错因选择保持",
+      "ok": true,
+      "observed": "细节定位错"
+    },
+    {
+      "name": "回炉视图按序显示 6 道错题",
+      "ok": true,
+      "observed": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ]
+    },
+    {
+      "name": "回炉视图初始进度 0 / 6 并展开 6 份材料",
+      "ok": true,
+      "observed": {
+        "progress": "回炉已作答 0 / 6",
+        "materials": 6
+      }
+    },
+    {
+      "name": "回炉第 21 题带完整阅读材料",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "回炉 6 题全部填答后进度 6 / 6",
+      "ok": true,
+      "observed": "回炉已作答 6 / 6"
+    },
+    {
+      "name": "回炉首轮有错题：状态 failed、下次仍为 2026-12-31",
+      "ok": true,
+      "observed": {
+        "status": "failed",
+        "nextDue": "2026-12-31",
+        "attempts": 1,
+        "feedback": "回炉未通过仍有错题，保持待回炉；建议今日再练，并回看本题方法卡。第 1 题 听力理解：错误（你的作答：A；标准答案：C）第 21 题 阅读理解：错误（你的作答：A；标准答案：B）第 35 题 阅读理解：错误（你的作答：A；标准答案：D）第 40 题 七选五：错误（你的作答：A；标准答案：B）第 41 题 完形填空：错误（你的作答：A；标准答案：C）第 56 题 语法填空：错误（你的作答：wrong；标准答案：to be held）"
+      }
+    },
+    {
+      "name": "回炉失败反馈明确显示未通过",
+      "ok": true,
+      "observed": "回炉未通过仍有错题，保持待回炉；建议今日再练，并回看本题方法卡。第 1 题 听力理解：错误（你的作答：A；标准答案：C）第 21 题 阅读理解：错误（你的作答：A；标准答案：B）第 35 题 阅读理解：错误（你的作答：A；标准答案：D）第 40 题 七选五：错误（你的作答：A；标准答案：B）第 41 题 完形填空：错误（你的作答：A；标准答案：C）第 56 题 语法填空：错误（你的作答：wrong；标准答案：to be held）"
+    },
+    {
+      "name": "回炉订正全对后状态 passed、下次复习 2027-01-02",
+      "ok": true,
+      "observed": {
+        "status": "passed",
+        "nextDue": "2027-01-02",
+        "passedAt": "2026-12-30",
+        "attempts": 2,
+        "feedback": "回炉通过全部 6 题正确。已从 R2_RELEARN 转回巩固，下次复习 2027-01-02（+3 天）。第 1 题 听力理解：正确（你的作答：C；标准答案：C）第 21 题 阅读理解：正确（你的作答：B；标准答案：B）第 35 题 阅读理解：正确（你的作答：D；标准答案：D）第 40 题 七选五：正确（你的作答：B；标准答案：B）第 41 题 完形填空：正确（你的作答：C；标准答案：C）第 56 题 语法填空：正确（你的作答：to be held；标准答案：to be held）"
+      }
+    },
+    {
+      "name": "回炉通过留下 2 次尝试记录",
+      "ok": true,
+      "observed": 2
+    },
+    {
+      "name": "入口显示回炉已通过",
+      "ok": true,
+      "observed": "已通过"
+    },
+    {
+      "name": "入口显示下次复习 2027-01-02 且隐藏再次回炉按钮",
+      "ok": true,
+      "observed": {
+        "reviewTag": "已通过",
+        "reviewSummary": "2026-12-31 英语回炉已通过：6 题全部正确；下次复习 2027-01-02（+3 天）。",
+        "weakest": "最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+        "startReviewHidden": true
+      }
+    },
+    {
+      "name": "页面无未捕获异常",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "页面无 error 级控制台日志",
+      "ok": true,
+      "observed": []
+    }
+  ],
+  "dom": {
+    "initialEntry": {
+      "view": "entry",
+      "daysLeft": "26",
+      "weakest": "尚未诊断",
+      "first": "先做 2026 湖北高考英语真题整卷（67 题）",
+      "cta": "进入 67 题整卷（2026 湖北高考英语真题）",
+      "methodLink": "../v14-英语67题方法卡/index.html",
+      "source": "题源与四核\n      来源：2026 年湖北高考（新高考 I 卷）英语 · A 级原卷打印版 · 原卷页码与知识点逐题保留。\n      四核：来源可核（原卷 HTML SHA-256 与 manifest 一致）· 题干取自题库 · 答案取自原卷解析版 · 解析逐字保留（不编题、不编解析、不改写）。\n      时长：120 分钟已核（2026 全国 I 卷英语卷面 150 分 / 120 分钟；湖北 2026 外语 6 月 8 日 15:00—17:00）。\n      听力：1—20 题无音频；题干下显示题库解析所附“录音原文”，只用于听后复盘；真实听力训练需另配音频。\n      写作：66 题 15 分、67 题 25 分；只给官方答案、评分维度、参考范文和四问自评勾选，不自动判分。\n      方法卡：67 题交卷后可在判分页展开 v14 五步方法卡（判据→选工具→怎么想→怎么答→易错）；全部 draft，待英语教师逐卡审定。\n      边界：本页只读取 content/quiz/banks/gk2026-hb-YY.json 与 v14 英语方法卡数据；未合入正式 v2-split，不改 content / 应用。"
+    },
+    "exam": {
+      "title": "2026 年湖北高考（新高考 I 卷）英语 · 67 题整卷",
+      "timerInitial": "120:00",
+      "questionCount": 67,
+      "groupCount": 29,
+      "choiceControls": 215,
+      "fillInputs": 10,
+      "essayInputs": 2,
+      "listeningTranscripts": 20,
+      "audioTags": 20,
+      "sevenFiveShared": 7,
+      "readingMaterials": 4,
+      "writingGroups": 2,
+      "sourceNote": "题源与四核\n      来源：2026 年湖北高考（新高考 I 卷）英语 · A 级原卷打印版 · 原卷页码与知识点逐题保留。\n      四核：来源可核（原卷 HTML SHA-256 与 manifest 一致）· 题干取自题库 · 答案取自原卷解析版 · 解析逐字保留（不编题、不编解析、不改写）。\n      时长：120 分钟已核（2026 全国 I 卷英语卷面 150 分 / 120 分钟；湖北 2026 外语 6 月 8 日 15:00—17:00）。\n      听力：1—20 题无音频；题干下显示题库解析所附“录音原文”，只用于听后复盘；真实听力训练需另配音频。\n      写作：66 题 15 分、67 题 25 "
+    },
+    "reloadExam": {
+      "view": "exam",
+      "timerState": "计时中",
+      "timerText": "119:59",
+      "progress": "已作答 3 / 67",
+      "q1Checked": true,
+      "q56Value": "to hold",
+      "q66Value": "Draft before reload: My college life essentials."
+    },
+    "result": {
+      "view": "result",
+      "score": "98.5 / 110",
+      "wrongCount": "6",
+      "writingSelf": "未自评 2 篇",
+      "weakest": "最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取） —— 自动判分错题/未答 6 题中失分最高：失 2.5 分（第 21 题）。",
+      "next": "今天先做：先重做 GK2026-YY-21 第 21 题（阅读理解），并看本题方法卡",
+      "wrongItems": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ],
+      "detailCount": 67,
+      "methodBlocks": 67,
+      "rubricCounts": {
+        "GK2026-YY-66": 4,
+        "GK2026-YY-67": 4
+      },
+      "q62Status": "正确 +1.5 / 1.5 分",
+      "q63Status": "正确 +1.5 / 1.5 分",
+      "q56WrongText": "\n        \n          第 56 题 · 填空题 · 1.5 分\n          \n          错误 0 / 1.5 分\n          语法填空 · 语法填空（说明文：中国农村集市“大集”） · 原卷 p.10\n        \n        你的作答：to hold\n        \n        \n          看官方答案与解析\n          \n            标准答案：to be held\n            解析（原卷解析版原文）：【答案】to be held　【解析】考查非谓语动词。固定句型 it is + adj. + for sb./sth. + to do sth.，不定式作真正主语；hold 与其逻辑主语 them（指 daji）为被动关系，故用不定式的被动式 to be held。\n          \n        \n        \n      \n        看本题五步方法卡（判据→选工具→怎么想→怎么答→易错）\n        \n          一句话方法：语法·非谓语 · 非谓语判断法 draft · self-authored-en-v0.1\n          ① 先看判据：空 56：It is also common for them ___ (hold) during traditional Chinese holidaysIt is + adj. + for sb./sth. + to do 句型them＝daji 与 hold 是被动关系\n          ② 选什么工具（四选一）：× 干扰工具：听力场景推断法 —— 不对：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」。× 干扰工具：阅读主旨概括法 —— 不对：「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」。× 干扰工具：完形词义辨析法 —— 不对：「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」。✓ 正解工具：非谓语判断法 —— 对：本题用「非谓语判断法」。第一步：空 56：It is also common for them ___ (hold) during traditional Chinese holidays；再It is + adj. + for sb./sth. + to do 句型。是否满足 for…to do 句型，且 hold 与 them 被动、带 to。\n          ③ 怎么想：形式主语 it，真正主语用不定式daji 是被举办，且表将来用不定式被动式 to be held填 to be held\n          ④ 怎么答：填空：to be held\n          检查：是否满足 for…to do 句型，且 hold 与 them 被动、带 to。\n          易错：填 holding，忽略 for…to do 句型填 held，漏掉不定式 to be\n          方法卡状态：draft；待英语教师逐卡审定；方法名为自拟草案，不冒充教辅原方法名。听力 1—20 无音频，仅用题库解析所附录音原文作听后复盘，不冒充真实听力训练。\n        \n      ",
+      "q1MethodHasTool": {
+        "text": true,
+        "tools": 13
+      },
+      "essaySavedLengths": {
+        "GK2026-YY-66": 271,
+        "GK2026-YY-67": 341
+      },
+      "reviewHint": "将生成 2026-12-31 次日回炉任务（R2_RELEARN），包含本次自动判分错题/未答 6 题：第 1 题、第 21 题、第 35 题、第 40 题、第 41 题、第 56 题。"
+    },
+    "selfEval": {
+      "summary": "完整 1 · 部分会 1",
+      "pill66": "完整（自评）",
+      "pill67": "部分会（自评）",
+      "result66": "自评：完整（勾选 4 / 4 条）",
+      "result67": "自评：部分会（勾选 2 / 4 条）",
+      "state": {
+        "GK2026-YY-66": {
+          "parts": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "rating": "full"
+        },
+        "GK2026-YY-67": {
+          "parts": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "rating": "partial"
+        }
+      }
+    },
+    "reflection": {
+      "prep": "先看了 v14 方法卡，但没有在 120 分钟内完整写完作文。",
+      "errors": "第 21 题把“场馆开放时间”与“周边配套”混在一起，细节定位错；第 35 题没时间做。",
+      "next": "阅读先看题干关键词再回文定位；语法填空先判谓语/非谓语再拼写。"
+    },
+    "reviewCreated": {
+      "dueDate": "2026-12-31",
+      "reasonCode": "R2_RELEARN",
+      "questionIds": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ],
+      "status": "pending",
+      "message": "已生成 2026-12-31 回炉任务：6 题（原因码 R2_RELEARN）。"
+    },
+    "reloadEntry": {
+      "view": "entry",
+      "weakest": "最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+      "first": "先重做 GK2026-YY-21 第 21 题（阅读理解），并看本题方法卡",
+      "lastVisible": true,
+      "lastText": "上次判分：自动 98.5/110，错题/未答 6 题；作文自评：完整 1 · 部分会 1；最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取）；今日先做：先重做 GK2026-YY-21 第 21 题（阅读理解），并看本题方法卡",
+      "reviewTag": "待回炉",
+      "reviewSummary": "2026-12-31 英语回炉：6 题（第 1 题、第 21 题、第 35 题、第 40 题、第 41 题、第 56 题），原因码 R2_RELEARN。",
+      "startReviewVisible": true
+    },
+    "review": {
+      "view": "review",
+      "title": "2026-12-31 英语回炉 / 次日复测（R2_RELEARN）",
+      "questionIds": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ],
+      "progress": "回炉已作答 0 / 6",
+      "materialOpenCount": 6,
+      "q21HasPassage": true,
+      "q36HasShared": false
+    },
+    "reviewFail": {
+      "status": "failed",
+      "nextDue": "2026-12-31",
+      "attempts": 1,
+      "feedback": "回炉未通过仍有错题，保持待回炉；建议今日再练，并回看本题方法卡。第 1 题 听力理解：错误（你的作答：A；标准答案：C）第 21 题 阅读理解：错误（你的作答：A；标准答案：B）第 35 题 阅读理解：错误（你的作答：A；标准答案：D）第 40 题 七选五：错误（你的作答：A；标准答案：B）第 41 题 完形填空：错误（你的作答：A；标准答案：C）第 56 题 语法填空：错误（你的作答：wrong；标准答案：to be held）"
+    },
+    "reviewPass": {
+      "status": "passed",
+      "nextDue": "2027-01-02",
+      "passedAt": "2026-12-30",
+      "attempts": 2,
+      "feedback": "回炉通过全部 6 题正确。已从 R2_RELEARN 转回巩固，下次复习 2027-01-02（+3 天）。第 1 题 听力理解：正确（你的作答：C；标准答案：C）第 21 题 阅读理解：正确（你的作答：B；标准答案：B）第 35 题 阅读理解：正确（你的作答：D；标准答案：D）第 40 题 七选五：正确（你的作答：B；标准答案：B）第 41 题 完形填空：正确（你的作答：C；标准答案：C）第 56 题 语法填空：正确（你的作答：to be held；标准答案：to be held）"
+    },
+    "entryAfterReview": {
+      "reviewTag": "已通过",
+      "reviewSummary": "2026-12-31 英语回炉已通过：6 题全部正确；下次复习 2027-01-02（+3 天）。",
+      "weakest": "最该补：阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+      "startReviewHidden": true
+    }
+  },
+  "finalState": {
+    "version": 1,
+    "baseDate": "2026-12-30",
+    "examDraft": {
+      "answers": {}
+    },
+    "timer": {
+      "status": "stopped",
+      "startedAt": null,
+      "elapsed": 1
+    },
+    "attempt": {
+      "submittedAt": "2026-12-30T23:38:34.773Z",
+      "elapsedSeconds": 1,
+      "autoSubmitted": false,
+      "answers": {
+        "GK2026-YY-01": "A",
+        "GK2026-YY-56": "to hold",
+        "GK2026-YY-66": "Ranking My College Life Essentials\nFor me, sleep comes first because it keeps me healthy and focused in class. Study comes second since my goal is to build a solid foundation for the future. Socializing comes third, but it still helps me relax and learn from others.",
+        "GK2026-YY-02": "B",
+        "GK2026-YY-03": "A",
+        "GK2026-YY-04": "A",
+        "GK2026-YY-05": "C",
+        "GK2026-YY-06": "A",
+        "GK2026-YY-07": "B",
+        "GK2026-YY-08": "C",
+        "GK2026-YY-09": "A",
+        "GK2026-YY-10": "C",
+        "GK2026-YY-11": "B",
+        "GK2026-YY-12": "C",
+        "GK2026-YY-13": "A",
+        "GK2026-YY-14": "C",
+        "GK2026-YY-15": "B",
+        "GK2026-YY-16": "A",
+        "GK2026-YY-17": "B",
+        "GK2026-YY-18": "A",
+        "GK2026-YY-19": "C",
+        "GK2026-YY-20": "B",
+        "GK2026-YY-21": "A",
+        "GK2026-YY-22": "A",
+        "GK2026-YY-23": "C",
+        "GK2026-YY-24": "A",
+        "GK2026-YY-25": "D",
+        "GK2026-YY-26": "C",
+        "GK2026-YY-27": "B",
+        "GK2026-YY-28": "C",
+        "GK2026-YY-29": "C",
+        "GK2026-YY-30": "B",
+        "GK2026-YY-31": "A",
+        "GK2026-YY-32": "B",
+        "GK2026-YY-33": "A",
+        "GK2026-YY-34": "D",
+        "GK2026-YY-36": "C",
+        "GK2026-YY-37": "F",
+        "GK2026-YY-38": "A",
+        "GK2026-YY-39": "D",
+        "GK2026-YY-40": "A",
+        "GK2026-YY-41": "A",
+        "GK2026-YY-42": "A",
+        "GK2026-YY-43": "B",
+        "GK2026-YY-44": "C",
+        "GK2026-YY-45": "A",
+        "GK2026-YY-46": "D",
+        "GK2026-YY-47": "B",
+        "GK2026-YY-48": "C",
+        "GK2026-YY-49": "A",
+        "GK2026-YY-50": "D",
+        "GK2026-YY-51": "A",
+        "GK2026-YY-52": "B",
+        "GK2026-YY-53": "D",
+        "GK2026-YY-54": "C",
+        "GK2026-YY-55": "B",
+        "GK2026-YY-57": "frequency",
+        "GK2026-YY-58": "the",
+        "GK2026-YY-59": "were",
+        "GK2026-YY-60": "necessities",
+        "GK2026-YY-61": "for",
+        "GK2026-YY-62": "drawn",
+        "GK2026-YY-63": "which",
+        "GK2026-YY-64": "heading",
+        "GK2026-YY-65": "cheaper",
+        "GK2026-YY-67": "Daniel and Rachel suggested that Emily continue her journey by train. Realizing the wisdom in their advice, Emily agreed without hesitation. She thanked them for their kindness and promised to send a postcard when she arrived. On the train, she looked out of the window and thought about how a wrong turn had brought her such warm help."
+      },
+      "results": [
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "A",
+          "correctAnswer": "C",
+          "points": 0,
+          "id": "GK2026-YY-01",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1.5,
+          "id": "GK2026-YY-02",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1.5,
+          "id": "GK2026-YY-03",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1.5,
+          "id": "GK2026-YY-04",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1.5,
+          "id": "GK2026-YY-05",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1.5,
+          "id": "GK2026-YY-06",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1.5,
+          "id": "GK2026-YY-07",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1.5,
+          "id": "GK2026-YY-08",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1.5,
+          "id": "GK2026-YY-09",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1.5,
+          "id": "GK2026-YY-10",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1.5,
+          "id": "GK2026-YY-11",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1.5,
+          "id": "GK2026-YY-12",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1.5,
+          "id": "GK2026-YY-13",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1.5,
+          "id": "GK2026-YY-14",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1.5,
+          "id": "GK2026-YY-15",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1.5,
+          "id": "GK2026-YY-16",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1.5,
+          "id": "GK2026-YY-17",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1.5,
+          "id": "GK2026-YY-18",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1.5,
+          "id": "GK2026-YY-19",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1.5,
+          "id": "GK2026-YY-20",
+          "kind": "choice",
+          "section": "listening"
+        },
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "A",
+          "correctAnswer": "B",
+          "points": 0,
+          "id": "GK2026-YY-21",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 2.5,
+          "id": "GK2026-YY-22",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2.5,
+          "id": "GK2026-YY-23",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 2.5,
+          "id": "GK2026-YY-24",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 2.5,
+          "id": "GK2026-YY-25",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2.5,
+          "id": "GK2026-YY-26",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 2.5,
+          "id": "GK2026-YY-27",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2.5,
+          "id": "GK2026-YY-28",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2.5,
+          "id": "GK2026-YY-29",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 2.5,
+          "id": "GK2026-YY-30",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 2.5,
+          "id": "GK2026-YY-31",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 2.5,
+          "id": "GK2026-YY-32",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 2.5,
+          "id": "GK2026-YY-33",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 2.5,
+          "id": "GK2026-YY-34",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "",
+          "correctAnswer": "D",
+          "points": 0,
+          "id": "GK2026-YY-35",
+          "kind": "choice",
+          "section": "reading"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 2.5,
+          "id": "GK2026-YY-36",
+          "kind": "choice",
+          "section": "seven-five"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "F",
+          "correctAnswer": "F",
+          "points": 2.5,
+          "id": "GK2026-YY-37",
+          "kind": "choice",
+          "section": "seven-five"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 2.5,
+          "id": "GK2026-YY-38",
+          "kind": "choice",
+          "section": "seven-five"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 2.5,
+          "id": "GK2026-YY-39",
+          "kind": "choice",
+          "section": "seven-five"
+        },
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "A",
+          "correctAnswer": "B",
+          "points": 0,
+          "id": "GK2026-YY-40",
+          "kind": "choice",
+          "section": "seven-five"
+        },
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "A",
+          "correctAnswer": "C",
+          "points": 0,
+          "id": "GK2026-YY-41",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1,
+          "id": "GK2026-YY-42",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1,
+          "id": "GK2026-YY-43",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1,
+          "id": "GK2026-YY-44",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1,
+          "id": "GK2026-YY-45",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 1,
+          "id": "GK2026-YY-46",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1,
+          "id": "GK2026-YY-47",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1,
+          "id": "GK2026-YY-48",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1,
+          "id": "GK2026-YY-49",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 1,
+          "id": "GK2026-YY-50",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "A",
+          "correctAnswer": "A",
+          "points": 1,
+          "id": "GK2026-YY-51",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1,
+          "id": "GK2026-YY-52",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "D",
+          "correctAnswer": "D",
+          "points": 1,
+          "id": "GK2026-YY-53",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "C",
+          "correctAnswer": "C",
+          "points": 1,
+          "id": "GK2026-YY-54",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "B",
+          "correctAnswer": "B",
+          "points": 1,
+          "id": "GK2026-YY-55",
+          "kind": "choice",
+          "section": "cloze"
+        },
+        {
+          "auto": true,
+          "correct": false,
+          "yours": "to hold",
+          "correctAnswer": "to be held",
+          "points": 0,
+          "id": "GK2026-YY-56",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "frequency",
+          "correctAnswer": "frequency",
+          "points": 1.5,
+          "id": "GK2026-YY-57",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "the",
+          "correctAnswer": "the",
+          "points": 1.5,
+          "id": "GK2026-YY-58",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "were",
+          "correctAnswer": "were",
+          "points": 1.5,
+          "id": "GK2026-YY-59",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "necessities",
+          "correctAnswer": "necessities",
+          "points": 1.5,
+          "id": "GK2026-YY-60",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "for",
+          "correctAnswer": "for",
+          "points": 1.5,
+          "id": "GK2026-YY-61",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "drawn",
+          "correctAnswer": "Drawn",
+          "points": 1.5,
+          "id": "GK2026-YY-62",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "which",
+          "correctAnswer": "that / which",
+          "points": 1.5,
+          "id": "GK2026-YY-63",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "heading",
+          "correctAnswer": "heading",
+          "points": 1.5,
+          "id": "GK2026-YY-64",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": true,
+          "correct": true,
+          "yours": "cheaper",
+          "correctAnswer": "cheaper",
+          "points": 1.5,
+          "id": "GK2026-YY-65",
+          "kind": "fill",
+          "section": "grammar"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "Ranking My College Life Essentials\nFor me, sleep comes first because it keeps me healthy and focused in class. Study comes second since my goal is to build a solid foundation for the future. Socializing comes third, but it still helps me relax and learn from others.",
+          "correctAnswer": "见官方参考范文与评分维度（不自动判分，自评/教师评）",
+          "points": null,
+          "id": "GK2026-YY-66",
+          "kind": "essay",
+          "section": "writing"
+        },
+        {
+          "auto": false,
+          "correct": null,
+          "yours": "Daniel and Rachel suggested that Emily continue her journey by train. Realizing the wisdom in their advice, Emily agreed without hesitation. She thanked them for their kindness and promised to send a postcard when she arrived. On the train, she looked out of the window and thought about how a wrong turn had brought her such warm help.",
+          "correctAnswer": "见官方参考范文与评分维度（不自动判分，自评/教师评）",
+          "points": null,
+          "id": "GK2026-YY-67",
+          "kind": "essay",
+          "section": "writing"
+        }
+      ],
+      "objectiveScore": 98.5,
+      "objectiveMax": 110,
+      "wrongIds": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ],
+      "unansweredCount": 1,
+      "diagnosis": {
+        "weakestKnowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+        "weakestDetail": "自动判分错题/未答 6 题中失分最高：失 2.5 分（第 21 题）。",
+        "nextQuestionId": "GK2026-YY-21",
+        "nextText": "先重做 GK2026-YY-21 第 21 题（阅读理解），并看本题方法卡"
+      }
+    },
+    "errorTypes": {
+      "GK2026-YY-01": "审题偏差",
+      "GK2026-YY-21": "细节定位错"
+    },
+    "reviewTask": {
+      "id": "p209-v15-review-2026-12-31",
+      "dueDate": "2026-12-31",
+      "questionIds": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ],
+      "reasonCode": "R2_RELEARN",
+      "source": "p209-v15-en-exam",
+      "status": "passed",
+      "createdAt": "2026-12-30T23:38:35.554Z",
+      "reviewAttempts": [
+        {
+          "at": "2026-12-30T23:38:36.863Z",
+          "answers": {
+            "GK2026-YY-01": "A",
+            "GK2026-YY-21": "A",
+            "GK2026-YY-35": "A",
+            "GK2026-YY-40": "A",
+            "GK2026-YY-41": "A",
+            "GK2026-YY-56": "wrong"
+          },
+          "results": [
+            {
+              "auto": true,
+              "correct": false,
+              "yours": "A",
+              "correctAnswer": "C",
+              "points": 0,
+              "id": "GK2026-YY-01"
+            },
+            {
+              "auto": true,
+              "correct": false,
+              "yours": "A",
+              "correctAnswer": "B",
+              "points": 0,
+              "id": "GK2026-YY-21"
+            },
+            {
+              "auto": true,
+              "correct": false,
+              "yours": "A",
+              "correctAnswer": "D",
+              "points": 0,
+              "id": "GK2026-YY-35"
+            },
+            {
+              "auto": true,
+              "correct": false,
+              "yours": "A",
+              "correctAnswer": "B",
+              "points": 0,
+              "id": "GK2026-YY-40"
+            },
+            {
+              "auto": true,
+              "correct": false,
+              "yours": "A",
+              "correctAnswer": "C",
+              "points": 0,
+              "id": "GK2026-YY-41"
+            },
+            {
+              "auto": true,
+              "correct": false,
+              "yours": "wrong",
+              "correctAnswer": "to be held",
+              "points": 0,
+              "id": "GK2026-YY-56"
+            }
+          ],
+          "allCorrect": false
+        },
+        {
+          "at": "2026-12-30T23:38:37.313Z",
+          "answers": {
+            "GK2026-YY-01": "C",
+            "GK2026-YY-21": "B",
+            "GK2026-YY-35": "D",
+            "GK2026-YY-40": "B",
+            "GK2026-YY-41": "C",
+            "GK2026-YY-56": "to be held"
+          },
+          "results": [
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "C",
+              "correctAnswer": "C",
+              "points": 1.5,
+              "id": "GK2026-YY-01"
+            },
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "B",
+              "correctAnswer": "B",
+              "points": 2.5,
+              "id": "GK2026-YY-21"
+            },
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "D",
+              "correctAnswer": "D",
+              "points": 2.5,
+              "id": "GK2026-YY-35"
+            },
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "B",
+              "correctAnswer": "B",
+              "points": 2.5,
+              "id": "GK2026-YY-40"
+            },
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "C",
+              "correctAnswer": "C",
+              "points": 1,
+              "id": "GK2026-YY-41"
+            },
+            {
+              "auto": true,
+              "correct": true,
+              "yours": "to be held",
+              "correctAnswer": "to be held",
+              "points": 1.5,
+              "id": "GK2026-YY-56"
+            }
+          ],
+          "allCorrect": true
+        }
+      ],
+      "passedAt": "2026-12-30",
+      "nextDue": "2027-01-02"
+    },
+    "selfEval": {
+      "GK2026-YY-66": {
+        "parts": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "rating": "full"
+      },
+      "GK2026-YY-67": {
+        "parts": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rating": "partial"
+      }
+    },
+    "reflection": {
+      "prep": "先看了 v14 方法卡，但没有在 120 分钟内完整写完作文。",
+      "errors": "第 21 题把“场馆开放时间”与“周边配套”混在一起，细节定位错；第 35 题没时间做。",
+      "next": "阅读先看题干关键词再回文定位；语法填空先判谓语/非谓语再拼写。"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "evidence/exam.png",
+      "bytes": 168200
+    },
+    {
+      "file": "evidence/exam-seven-five.png",
+      "bytes": 117917
+    },
+    {
+      "file": "evidence/method-q1.png",
+      "bytes": 129058
+    },
+    {
+      "file": "evidence/result.png",
+      "bytes": 180735
+    },
+    {
+      "file": "evidence/entry-after-reload.png",
+      "bytes": 232341
+    },
+    {
+      "file": "evidence/review-failed.png",
+      "bytes": 172625
+    },
+    {
+      "file": "evidence/review-passed.png",
+      "bytes": 172639
+    },
+    {
+      "file": "evidence/entry-after-review-passed.png",
+      "bytes": 227864
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

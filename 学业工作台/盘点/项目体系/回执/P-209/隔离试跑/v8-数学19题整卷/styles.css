@@ -157,6 +157,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px clamp(14px, 3.5vw, 32px)
 .status-pill { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
 .status-correct { background: var(--ok-soft); color: var(--ok); }
 .status-wrong { background: var(--bad-soft); color: var(--bad); }
+.status-partial { background: var(--warn-soft); color: var(--warn); }
 .status-self { background: var(--warn-soft); color: var(--warn); }
 .your-answer { font-size: 13px; color: var(--muted); }
 details { margin-top: 6px; }

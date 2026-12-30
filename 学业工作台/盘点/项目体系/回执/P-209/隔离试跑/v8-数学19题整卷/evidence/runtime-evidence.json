@@ -1,64 +1,65 @@
 {
   "schema": "p209-v8-runtime-evidence/v1",
-  "generatedAt": "2026-12-30T12:59:29.456Z",
-  "startedAt": "2026-12-30T12:59:15.120Z",
+  "generatedAt": "2026-12-30T13:10:54.149Z",
+  "startedAt": "2026-12-30T13:10:42.604Z",
   "browser": "Microsoft Edge 157.0.4341.42（headless=new，CDP 驱动真实点击与刷新）",
   "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v8-%E6%95%B0%E5%AD%A619%E9%A2%98%E6%95%B4%E5%8D%B7/index.html",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "steps": [
     {
-      "at": "2026-12-30T12:59:18.384Z",
+      "at": "2026-12-30T13:10:45.484Z",
       "step": "open-entry",
       "view": "entry",
       "daysLeft": "26"
     },
     {
-      "at": "2026-12-30T12:59:18.766Z",
+      "at": "2026-12-30T13:10:45.839Z",
       "step": "click-enter",
       "selector": "#cta-enter",
       "viewAfter": "exam",
       "questionCards": 19
     },
     {
-      "at": "2026-12-30T12:59:20.427Z",
+      "at": "2026-12-30T13:10:47.497Z",
       "step": "start-timer",
       "selector": "#btn-start",
       "timerState": "计时中",
       "timerText": "119:59"
     },
     {
-      "at": "2026-12-30T12:59:25.054Z",
+      "at": "2026-12-30T13:10:50.984Z",
       "step": "click-submit",
       "selector": "#btn-submit",
       "viewAfter": "result",
-      "score": "68 / 73",
-      "wrongCount": "1",
+      "score": "65 / 73",
+      "wrongCount": "2",
       "subjective": "完整 3 · 部分会 1 · 不会 1"
     },
     {
-      "at": "2026-12-30T12:59:25.171Z",
+      "at": "2026-12-30T13:10:51.068Z",
       "step": "click-make-review",
       "selector": "#btn-make-review",
       "reviewTask": {
         "dueDate": "2026-12-31",
         "reasonCode": "R2_RELEARN",
         "questionIds": [
-          "GK2026-SX-03"
+          "GK2026-SX-03",
+          "GK2026-SX-10"
         ],
         "status": "pending",
-        "message": "已生成 2026-12-31 回炉任务：1 题（原因码 R2_RELEARN）。"
+        "message": "已生成 2026-12-31 回炉任务：2 题（原因码 R2_RELEARN）。"
       }
     },
     {
-      "at": "2026-12-30T12:59:25.830Z",
+      "at": "2026-12-30T13:10:51.632Z",
       "step": "reload-entry",
       "view": "entry",
       "weakest": "最该补：集合运算与三角函数求值",
-      "reviewSummary": "2026-12-31 数学回炉：1 题（集合运算与三角函数求值），原因码 R2_RELEARN。"
+      "reviewSummary": "2026-12-31 数学回炉：2 题（集合运算与三角函数求值、空间点线面的位置关系（二面角与距离）），原因码 R2_RELEARN。"
     },
     {
-      "at": "2026-12-30T12:59:29.076Z",
+      "at": "2026-12-30T13:10:53.803Z",
       "step": "submit-review",
       "selector": "#btn-submit-review",
       "status": "passed",
@@ -112,14 +113,19 @@
       "observed": "result"
     },
     {
-      "name": "客观题自动判分 68 / 73",
+      "name": "客观题自动判分 65 / 73（第3题0分、第10题部分3分）",
       "ok": true,
-      "observed": "68 / 73"
+      "observed": "65 / 73"
     },
     {
-      "name": "客观错题计数为 1",
+      "name": "客观未全对计数为 2（错题 + 部分得分）",
       "ok": true,
-      "observed": "1"
+      "observed": "2"
+    },
+    {
+      "name": "多选部分给分显示 部分正确 +3 / 6 分",
+      "ok": true,
+      "observed": "部分正确 +3 / 6 分"
     },
     {
       "name": "主观题显示聚合自评（含部分会）且不自动判分",
@@ -129,13 +135,14 @@
     {
       "name": "诊断指向最弱知识点集合运算与三角函数求值",
       "ok": true,
-      "observed": "最该补：集合运算与三角函数求值 —— 客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。"
+      "observed": "最该补：集合运算与三角函数求值 —— 客观未全对 2 题中失分最高：失 5 分（GK2026-SX-03）。"
     },
     {
-      "name": "错题归档列出 GK2026-SX-03",
+      "name": "错题归档列出 GK2026-SX-03 与部分得分 GK2026-SX-10",
       "ok": true,
       "observed": [
-        "GK2026-SX-03"
+        "GK2026-SX-03",
+        "GK2026-SX-10"
       ]
     },
     {
@@ -162,6 +169,14 @@
       }
     },
     {
+      "name": "部分得分的漏选错因写入本地状态",
+      "ok": true,
+      "observed": {
+        "GK2026-SX-03": "概念不清",
+        "GK2026-SX-10": "漏选（部分得分）"
+      }
+    },
+    {
       "name": "生成 2026-12-31 回炉任务",
       "ok": true,
       "observed": "2026-12-31"
@@ -172,10 +187,11 @@
       "observed": "R2_RELEARN"
     },
     {
-      "name": "回炉任务只包含客观错题 GK2026-SX-03",
+      "name": "回炉任务包含客观未全对 GK2026-SX-03 与 GK2026-SX-10",
       "ok": true,
       "observed": [
-        "GK2026-SX-03"
+        "GK2026-SX-03",
+        "GK2026-SX-10"
       ]
     },
     {
@@ -189,14 +205,14 @@
       "observed": "最该补：集合运算与三角函数求值"
     },
     {
-      "name": "刷新后恢复上次判分摘要 68/73",
+      "name": "刷新后恢复上次判分摘要 65/73",
       "ok": true,
-      "observed": "上次判分：客观 68/73，错 1 题；最该补：集合运算与三角函数求值；今日先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）"
+      "observed": "上次判分：客观 65/73，未全对 2 题；最该补：集合运算与三角函数求值；今日先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）"
     },
     {
-      "name": "刷新后恢复待回炉任务 2026-12-31 1 题",
+      "name": "刷新后恢复待回炉任务 2026-12-31 2 题",
       "ok": true,
-      "observed": "2026-12-31 数学回炉：1 题（集合运算与三角函数求值），原因码 R2_RELEARN。"
+      "observed": "2026-12-31 数学回炉：2 题（集合运算与三角函数求值、空间点线面的位置关系（二面角与距离）），原因码 R2_RELEARN。"
     },
     {
       "name": "刷新后显示开始回炉入口",
@@ -204,15 +220,16 @@
       "observed": true
     },
     {
-      "name": "刷新后判分结果保持 68/73",
+      "name": "刷新后判分结果保持 65/73",
       "ok": true,
-      "observed": "68 / 73"
+      "observed": "65 / 73"
     },
     {
-      "name": "回炉视图只显示 1 道错题",
+      "name": "回炉视图显示 2 道未全对题",
       "ok": true,
       "observed": [
-        "GK2026-SX-03"
+        "GK2026-SX-03",
+        "GK2026-SX-10"
       ]
     },
     {
@@ -238,7 +255,7 @@
     {
       "name": "入口显示下次复习 2027-01-02",
       "ok": true,
-      "observed": "2026-12-31 数学回炉已通过：1 题全部正确；下次复习 2027-01-02（+3 天）。"
+      "observed": "2026-12-31 数学回炉已通过：2 题全部正确；下次复习 2027-01-02（+3 天）。"
     }
   ],
   "dom": {
@@ -257,14 +274,17 @@
     },
     "result": {
       "view": "result",
-      "score": "68 / 73",
-      "wrongCount": "1",
+      "score": "65 / 73",
+      "wrongCount": "2",
       "subjective": "完整 3 · 部分会 1 · 不会 1",
-      "weakest": "最该补：集合运算与三角函数求值 —— 客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。",
+      "weakest": "最该补：集合运算与三角函数求值 —— 客观未全对 2 题中失分最高：失 5 分（GK2026-SX-03）。",
       "next": "今天先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）",
       "wrongItems": [
-        "GK2026-SX-03"
+        "GK2026-SX-03",
+        "GK2026-SX-10"
       ],
+      "partialPill": "部分正确 +3 / 6 分",
+      "partialPillTrim": "部分正确 +3 / 6 分",
       "detailCount": 19,
       "rubricCounts": {
         "GK2026-SX-15": 3,
@@ -278,26 +298,28 @@
       "dueDate": "2026-12-31",
       "reasonCode": "R2_RELEARN",
       "questionIds": [
-        "GK2026-SX-03"
+        "GK2026-SX-03",
+        "GK2026-SX-10"
       ],
       "status": "pending",
-      "message": "已生成 2026-12-31 回炉任务：1 题（原因码 R2_RELEARN）。"
+      "message": "已生成 2026-12-31 回炉任务：2 题（原因码 R2_RELEARN）。"
     },
     "reloadEntry": {
       "view": "entry",
       "weakest": "最该补：集合运算与三角函数求值",
       "first": "先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）",
       "lastVisible": true,
-      "lastText": "上次判分：客观 68/73，错 1 题；最该补：集合运算与三角函数求值；今日先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）",
+      "lastText": "上次判分：客观 65/73，未全对 2 题；最该补：集合运算与三角函数求值；今日先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）",
       "reviewTag": "待回炉",
-      "reviewSummary": "2026-12-31 数学回炉：1 题（集合运算与三角函数求值），原因码 R2_RELEARN。",
+      "reviewSummary": "2026-12-31 数学回炉：2 题（集合运算与三角函数求值、空间点线面的位置关系（二面角与距离）），原因码 R2_RELEARN。",
       "startReviewVisible": true
     },
     "review": {
       "view": "review",
       "title": "2026-12-31 数学回炉 / 次日复测（R2_RELEARN）",
       "questionIds": [
-        "GK2026-SX-03"
+        "GK2026-SX-03",
+        "GK2026-SX-10"
       ]
     },
     "reviewResult": {
@@ -305,11 +327,11 @@
       "nextDue": "2027-01-02",
       "passedAt": "2026-12-30",
       "attempts": 1,
-      "feedback": "回炉通过全部 1 题正确。已从 R2_RELEARN 转回巩固，下次复习 2027-01-02（+3 天）。GK2026-SX-03 集合运算与三角函数求值：正确（你的作答：C；标准答案：C）"
+      "feedback": "回炉通过全部 2 题正确。已从 R2_RELEARN 转回巩固，下次复习 2027-01-02（+3 天）。GK2026-SX-03 集合运算与三角函数求值：正确（你的作答：C；标准答案：C）GK2026-SX-10 空间点线面的位置关系（二面角与距离）：正确（你的作答：BC；标准答案：BC）"
     },
     "entryAfterReview": {
       "reviewTag": "已通过",
-      "reviewSummary": "2026-12-31 数学回炉已通过：1 题全部正确；下次复习 2027-01-02（+3 天）。",
+      "reviewSummary": "2026-12-31 数学回炉已通过：2 题全部正确；下次复习 2027-01-02（+3 天）。",
       "weakest": "最该补：集合运算与三角函数求值"
     }
   },
@@ -317,7 +339,7 @@
     "version": 1,
     "baseDate": "2026-12-30",
     "attempt": {
-      "submittedAt": "2026-12-30T12:59:21.985Z",
+      "submittedAt": "2026-12-30T13:10:48.944Z",
       "elapsedSeconds": 2,
       "autoSubmitted": false,
       "answers": {
@@ -330,7 +352,7 @@
         "GK2026-SX-07": "B",
         "GK2026-SX-08": "A",
         "GK2026-SX-09": "ACD",
-        "GK2026-SX-10": "BC",
+        "GK2026-SX-10": "B",
         "GK2026-SX-11": "BCD",
         "GK2026-SX-12": "√66/6",
         "GK2026-SX-13": "3π/2,1",
@@ -432,6 +454,7 @@
         {
           "auto": true,
           "correct": true,
+          "partial": false,
           "yours": "ACD",
           "correctAnswer": "ACD",
           "points": 6,
@@ -440,16 +463,18 @@
         },
         {
           "auto": true,
-          "correct": true,
-          "yours": "BC",
+          "correct": false,
+          "partial": true,
+          "yours": "B",
           "correctAnswer": "BC",
-          "points": 6,
+          "points": 3,
           "id": "GK2026-SX-10",
           "kind": "multi"
         },
         {
           "auto": true,
           "correct": true,
+          "partial": false,
           "yours": "BCD",
           "correctAnswer": "BCD",
           "points": 6,
@@ -539,37 +564,44 @@
           "kind": "subjective"
         }
       ],
-      "objectiveScore": 68,
+      "objectiveScore": 65,
       "objectiveMax": 73,
       "wrongIds": [
-        "GK2026-SX-03"
+        "GK2026-SX-03",
+        "GK2026-SX-10"
+      ],
+      "partialIds": [
+        "GK2026-SX-10"
       ],
       "subjectiveSelf": "完整 3 · 部分会 1 · 不会 1",
       "diagnosis": {
         "weakestKnowledge": "集合运算与三角函数求值",
-        "weakestDetail": "客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。",
+        "weakestDetail": "客观未全对 2 题中失分最高：失 5 分（GK2026-SX-03）。",
         "nextQuestionId": "GK2026-SX-03",
         "nextText": "先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）"
       }
     },
     "errorTypes": {
-      "GK2026-SX-03": "概念不清"
+      "GK2026-SX-03": "概念不清",
+      "GK2026-SX-10": "漏选（部分得分）"
     },
     "reviewTask": {
       "id": "p209-v8-review-2026-12-31",
       "dueDate": "2026-12-31",
       "questionIds": [
-        "GK2026-SX-03"
+        "GK2026-SX-03",
+        "GK2026-SX-10"
       ],
       "reasonCode": "R2_RELEARN",
       "source": "p209-v8-exam",
       "status": "passed",
-      "createdAt": "2026-12-30T12:59:25.066Z",
+      "createdAt": "2026-12-30T13:10:50.998Z",
       "reviewAttempts": [
         {
-          "at": "2026-12-30T12:59:28.972Z",
+          "at": "2026-12-30T13:10:53.723Z",
           "answers": {
-            "GK2026-SX-03": "C"
+            "GK2026-SX-03": "C",
+            "GK2026-SX-10": "BC"
           },
           "results": [
             {
@@ -579,6 +611,15 @@
               "correctAnswer": "C",
               "points": 5,
               "id": "GK2026-SX-03"
+            },
+            {
+              "auto": true,
+              "correct": true,
+              "partial": false,
+              "yours": "BC",
+              "correctAnswer": "BC",
+              "points": 6,
+              "id": "GK2026-SX-10"
             }
           ],
           "allCorrect": true
@@ -595,15 +636,15 @@
     },
     {
       "file": "evidence/result.png",
-      "bytes": 155608
+      "bytes": 160359
     },
     {
       "file": "evidence/entry-after-reload.png",
-      "bytes": 209743
+      "bytes": 212554
     },
     {
       "file": "evidence/entry-after-review-passed.png",
-      "bytes": 212581
+      "bytes": 213277
     }
   ],
   "pageErrors": [],

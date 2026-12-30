@@ -1,34 +1,34 @@
 {
   "schema": "p209-v6-runtime-evidence/v1",
-  "generatedAt": "2026-12-30T12:46:12.289Z",
-  "startedAt": "2026-12-30T12:46:03.774Z",
+  "generatedAt": "2026-12-30T13:11:09.279Z",
+  "startedAt": "2026-12-30T13:11:01.165Z",
   "browser": "Microsoft Edge 157.0.4341.42（headless=new，CDP 驱动真实点击与刷新）",
   "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v6-%E7%9C%9F%E5%AE%9E%E9%97%AD%E7%8E%AF/index.html",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "steps": [
     {
-      "at": "2026-12-30T12:46:06.717Z",
+      "at": "2026-12-30T13:11:04.019Z",
       "step": "open-entry",
       "view": "entry",
       "daysLeft": "26"
     },
     {
-      "at": "2026-12-30T12:46:06.978Z",
+      "at": "2026-12-30T13:11:04.277Z",
       "step": "click-enter",
       "selector": "#cta-enter",
       "viewAfter": "exam",
       "questionCards": 9
     },
     {
-      "at": "2026-12-30T12:46:08.644Z",
+      "at": "2026-12-30T13:11:05.953Z",
       "step": "start-timer",
       "selector": "#btn-start",
       "timerState": "计时中",
       "timerText": "29:59"
     },
     {
-      "at": "2026-12-30T12:46:10.262Z",
+      "at": "2026-12-30T13:11:07.426Z",
       "step": "click-submit",
       "selector": "#btn-submit",
       "viewAfter": "result",
@@ -37,7 +37,7 @@
       "subjective": "部分会（自评）"
     },
     {
-      "at": "2026-12-30T12:46:10.349Z",
+      "at": "2026-12-30T13:11:07.538Z",
       "step": "click-make-review",
       "selector": "#btn-make-review",
       "reviewTask": {
@@ -51,14 +51,14 @@
       }
     },
     {
-      "at": "2026-12-30T12:46:10.942Z",
+      "at": "2026-12-30T13:11:08.207Z",
       "step": "reload-entry",
       "view": "entry",
       "weakest": "最该补：集合运算与三角函数求值",
       "reviewSummary": "2026-12-31 数学回炉：1 题（集合运算与三角函数求值），原因码 R2_RELEARN。"
     },
     {
-      "at": "2026-12-30T12:46:11.928Z",
+      "at": "2026-12-30T13:11:08.953Z",
       "step": "submit-review",
       "selector": "#btn-submit-review",
       "status": "passed",
@@ -129,7 +129,7 @@
     {
       "name": "诊断指向最弱知识点集合运算与三角函数求值",
       "ok": true,
-      "observed": "最该补：集合运算与三角函数求值 —— 客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。"
+      "observed": "最该补：集合运算与三角函数求值 —— 客观未全对 1 题中失分最高：失 5 分（GK2026-SX-03）。"
     },
     {
       "name": "错题归档列出 GK2026-SX-03",
@@ -249,7 +249,7 @@
       "score": "36 / 41",
       "wrongCount": "1",
       "subjective": "部分会（自评）",
-      "weakest": "最该补：集合运算与三角函数求值 —— 客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。",
+      "weakest": "最该补：集合运算与三角函数求值 —— 客观未全对 1 题中失分最高：失 5 分（GK2026-SX-03）。",
       "next": "今天先做：先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）",
       "wrongItems": [
         "GK2026-SX-03"
@@ -299,7 +299,7 @@
     "version": 1,
     "baseDate": "2026-12-30",
     "attempt": {
-      "submittedAt": "2026-12-30T12:46:09.364Z",
+      "submittedAt": "2026-12-30T13:11:06.684Z",
       "elapsedSeconds": 2,
       "autoSubmitted": false,
       "answers": {
@@ -374,6 +374,7 @@
         {
           "auto": true,
           "correct": true,
+          "partial": false,
           "yours": "ACD",
           "correctAnswer": "ACD",
           "points": 6,
@@ -406,10 +407,11 @@
       "wrongIds": [
         "GK2026-SX-03"
       ],
+      "partialIds": [],
       "subjectiveSelf": "partial",
       "diagnosis": {
         "weakestKnowledge": "集合运算与三角函数求值",
-        "weakestDetail": "客观错题 1 题中失分最高：失 5 分（GK2026-SX-03）。",
+        "weakestDetail": "客观未全对 1 题中失分最高：失 5 分（GK2026-SX-03）。",
         "nextQuestionId": "GK2026-SX-03",
         "nextText": "先重做 GK2026-SX-03 集合运算与三角函数求值（第 3 题，5 分）"
       }
@@ -426,10 +428,10 @@
       "reasonCode": "R2_RELEARN",
       "source": "p209-v6-exam",
       "status": "passed",
-      "createdAt": "2026-12-30T12:46:10.271Z",
+      "createdAt": "2026-12-30T13:11:07.456Z",
       "reviewAttempts": [
         {
-          "at": "2026-12-30T12:46:11.844Z",
+          "at": "2026-12-30T13:11:08.872Z",
           "answers": {
             "GK2026-SX-03": "C"
           },
@@ -457,15 +459,15 @@
     },
     {
       "file": "evidence/result.png",
-      "bytes": 150436
+      "bytes": 153067
     },
     {
       "file": "evidence/entry-after-reload.png",
-      "bytes": 204189
+      "bytes": 204217
     },
     {
       "file": "evidence/entry-after-review-passed.png",
-      "bytes": 207320
+      "bytes": 207349
     }
   ],
   "pageErrors": [],

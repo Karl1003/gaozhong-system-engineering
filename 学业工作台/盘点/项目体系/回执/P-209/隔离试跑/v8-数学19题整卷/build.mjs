@@ -112,7 +112,7 @@ function main() {
     const maxScore = parseScore(raw.score);
     let scoringMode = 'self-eval';
     if (raw.kind === 'choice') scoringMode = 'single-exact';
-    else if (raw.kind === 'multi') scoringMode = 'multi-exact';
+    else if (raw.kind === 'multi') scoringMode = 'multi-partial-v1';
     else if (raw.kind === 'fill') scoringMode = 'fill-normalized';
     else if (raw.kind === 'subjective') scoringMode = 'self-eval';
     else throw new Error(id + ' 未知题型：' + raw.kind);
@@ -220,6 +220,7 @@ function main() {
       atLeastOneObjective: objective.length >= 1,
       atLeastOneSubjectiveSelfEval: subjective.length >= 1,
       allNineteenQuestions: questions.length === 19 && objective.length === 14 && subjective.length === 5,
+      multiPartialRule: questions.filter((q) => q.kind === 'multi').every((q) => q.scoringMode === 'multi-partial-v1'),
       fullPaperScore150: objectiveScore === 73 && subjectiveScore === 77 && data.totalScore === 150,
       everySubjectiveHasRubric: subjective.every((q) => Array.isArray(q.rubric) && q.rubric.length >= 2),
       figureDependentQuestionsDescribed: questions.every((q) => !/如图/.test(q.stem) || q.stem.includes('（见图：'))

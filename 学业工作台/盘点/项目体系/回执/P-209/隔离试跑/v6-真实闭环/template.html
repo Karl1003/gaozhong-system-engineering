@@ -97,12 +97,12 @@
       <div class="stat-card">
         <span class="eyebrow">客观题自动判分</span>
         <strong id="score-auto">-- / 41</strong>
-        <small>单选 6×5 + 多选 6（全对才得分） + 填空 5</small>
+        <small>单选 6×5 + 多选 6（全对满分；漏选无错按项给分；错选 0 分） + 填空 5</small>
       </div>
       <div class="stat-card">
-        <span class="eyebrow">客观错题</span>
+        <span class="eyebrow">客观未全对（含部分得分）</span>
         <strong id="wrong-count">--</strong>
-        <small>错题进入错因归档与次日回炉</small>
+        <small>未全对题进入错因归档与次日回炉</small>
       </div>
       <div class="stat-card">
         <span class="eyebrow">主观题自评</span>
@@ -115,7 +115,7 @@
       <h3>诊断结论</h3>
       <p id="result-weakest"></p>
       <p id="result-next"></p>
-      <p class="muted">最弱知识点按客观错题失分最高项计算；无客观错题时看主观自评。</p>
+      <p class="muted">最弱知识点按客观未全对题的失分（满分 − 已得分）最高项计算；无未全对题时看主观自评。</p>
     </div>
 
     <div class="panel">
@@ -124,7 +124,7 @@
     </div>
 
     <div class="panel">
-      <h3>错题 / 错因归档</h3>
+      <h3>错题 / 错因归档（未全对，含部分得分）</h3>
       <div id="wrong-list"></div>
     </div>
 

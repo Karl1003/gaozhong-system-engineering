@@ -48,11 +48,11 @@ node verify.mjs
 
 | 文件 | SHA-256 |
 |---|---|
-| `index.html` | `f37d098650a92d286308b9998036455c8a9871463d65d14bbc5f663b2d53da22`（97,054 B） |
-| `data/method-cards-math.json` | `bf676391c8336547348a32fa8968e7ff170fd98048fc017fd476b1ef40c6885c` |
-| `v6 questions.json`（前 9 题输入） | `cadebae3a42b29a10fd6dcf6a0408af7bf37fcab5c8609636ed5e1d799058ed6` |
+| `index.html` | `59133eff233ad386ce8fc9965873e8162c97ce5dec46336c3803af68fae365b7`（97,289 B） |
+| `data/method-cards-math.json` | `8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3` |
+| `v6 questions.json`（前 9 题输入） | `db1a942ffea453c129ebaaa1d79f9b7aa1afa9133a7394fa0b636a75d5132ec2` |
 | `vendor/tex-svg.js` | `d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882` |
-| `evidence/runtime-evidence.json` | `a8b53c4f0e9265644da3bdf77ddd3c13f36596125129c56c4ebb37cc5e5dca93` |
+| `evidence/runtime-evidence.json` | `87bd9f82fb7531bdeff08a95a468c8ebeb7883e625840ed89acdd187a9ae715b` |
 
 ## 4. 边界与回滚
 
@@ -60,6 +60,7 @@ node verify.mjs
 - 回滚：删除本目录即可，不影响 v6 与正式基线。
 - 质量口径：本样板覆盖 2026 湖北数学 A 级 19 题的方法卡，但**其余 140 道真题（六科）尚无深卡**，不能按本样板宣称「全科方法论已上线」；Q15 含「如图」但题库已附文字图形描述，Q18 代几无图依赖；Q19 为抽象函数证明，方法卡做了压缩，学生仍应以官方解析为准。
 - 已知不足：页面暂无首点统计/计时埋点；「迁移」「回炉复错率」尚未接入真实学生使用；语文、生物方法库未建；物理 14 题答案待核。
+- 第三轮修订（2026-12-30）：Q9（M-SX-09）方法卡按 2026 新高考多选规则修正为「全对 6 分，漏选无错按项给分，错选 0 分」，Q11 易错点补「漏选只拿部分分」。页面仍为四段（判据/工具/思考/作答）；方法论总纲 v0.2 已在四关外加第五关「回顾/校准」，**v7 页面尚未加第五关，不在本版冒称已实现**。
 
 ## 5. 开源借鉴卡
 

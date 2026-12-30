@@ -221,7 +221,7 @@ async function main() {
     for (const key of ['A', 'C', 'D']) {
       await click(`#view-exam input[type=checkbox][data-qid="GK2026-SX-09"][value="${key}"]`, `多选 GK2026-SX-09=${key}`);
     }
-    for (const key of ['B', 'C']) {
+    for (const key of ['B']) {
       await click(`#view-exam input[type=checkbox][data-qid="GK2026-SX-10"][value="${key}"]`, `多选 GK2026-SX-10=${key}`);
     }
     for (const key of ['B', 'C', 'D']) {
@@ -255,15 +255,18 @@ async function main() {
       weakest: await text('#result-weakest'),
       next: await text('#result-next'),
       wrongItems: await evalJS(`Array.from(document.querySelectorAll('#wrong-list .wrong-item')).map(x => x.dataset.qid)`),
+      partialPill: await evalJS(`(document.querySelector('#result-detail-list .detail-item[data-qid="GK2026-SX-10"] .status-pill') || {}).textContent || ''`),
+      partialPillTrim: await evalJS(`((document.querySelector('#result-detail-list .detail-item[data-qid="GK2026-SX-10"] .status-pill') || {}).textContent || '').trim()`),
       detailCount: await evalJS(`document.querySelectorAll('#result-detail-list .detail-item').length`),
       rubricCounts: await evalJS(`Object.fromEntries(Array.from(document.querySelectorAll('#result-detail-list .detail-item')).filter(x => ['GK2026-SX-15','GK2026-SX-16','GK2026-SX-17','GK2026-SX-18','GK2026-SX-19'].includes(x.dataset.qid)).map(x => [x.dataset.qid, x.querySelectorAll('.solution-body li').length]))`)
     };
     addAssert('提交后进入判分结果视图', dom.result.view === 'result', dom.result.view);
-    addAssert('客观题自动判分 68 / 73', dom.result.score === '68 / 73', dom.result.score);
-    addAssert('客观错题计数为 1', dom.result.wrongCount === '1', dom.result.wrongCount);
+    addAssert('客观题自动判分 65 / 73（第3题0分、第10题部分3分）', dom.result.score === '65 / 73', dom.result.score);
+    addAssert('客观未全对计数为 2（错题 + 部分得分）', dom.result.wrongCount === '2', dom.result.wrongCount);
+    addAssert('多选部分给分显示 部分正确 +3 / 6 分', dom.result.partialPillTrim.includes('部分正确') && dom.result.partialPillTrim.includes('+3 / 6'), dom.result.partialPillTrim);
     addAssert('主观题显示聚合自评（含部分会）且不自动判分', dom.result.subjective.includes('部分会') && dom.result.subjective.includes('完整') && dom.result.subjective.includes('不会'), dom.result.subjective);
     addAssert('诊断指向最弱知识点集合运算与三角函数求值', dom.result.weakest.includes('集合运算与三角函数求值'), dom.result.weakest);
-    addAssert('错题归档列出 GK2026-SX-03', JSON.stringify(dom.result.wrongItems) === JSON.stringify(['GK2026-SX-03']), dom.result.wrongItems);
+    addAssert('错题归档列出 GK2026-SX-03 与部分得分 GK2026-SX-10', JSON.stringify(dom.result.wrongItems) === JSON.stringify(['GK2026-SX-03','GK2026-SX-10']), dom.result.wrongItems);
     addAssert('逐题判分列出 19 题', dom.result.detailCount === 19, dom.result.detailCount);
     addAssert('5 道主观题都有逐问自评细则（至少 2 条）', ['GK2026-SX-15','GK2026-SX-16','GK2026-SX-17','GK2026-SX-18','GK2026-SX-19'].every(id => dom.result.rubricCounts[id] >= 2), dom.result.rubricCounts);
     addStep('click-submit', { selector: '#btn-submit', viewAfter: 'result', score: dom.result.score, wrongCount: dom.result.wrongCount, subjective: dom.result.subjective });
@@ -271,6 +274,9 @@ async function main() {
     await evalJS(`(() => { const sel = document.querySelector('#wrong-list select.error-type[data-qid="GK2026-SX-03"]'); sel.value = '概念不清'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
     const sErr = await state();
     addAssert('错因写入本地状态', sErr.errorTypes['GK2026-SX-03'] === '概念不清', sErr.errorTypes);
+    await evalJS(`(() => { const sel = document.querySelector('#wrong-list select.error-type[data-qid="GK2026-SX-10"]'); sel.value = '漏选（部分得分）'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+    const sErr2 = await state();
+    addAssert('部分得分的漏选错因写入本地状态', sErr2.errorTypes['GK2026-SX-10'] === '漏选（部分得分）', sErr2.errorTypes);
 
     await click('#btn-make-review', '生成次日回炉任务');
     await waitFor(`!document.getElementById('review-created').hidden`, 5000, '回炉任务生成提示');
@@ -284,7 +290,7 @@ async function main() {
     };
     addAssert('生成 2026-12-31 回炉任务', dom.reviewCreated.dueDate === '2026-12-31', dom.reviewCreated.dueDate);
     addAssert('回炉原因码为 R2_RELEARN', dom.reviewCreated.reasonCode === 'R2_RELEARN', dom.reviewCreated.reasonCode);
-    addAssert('回炉任务只包含客观错题 GK2026-SX-03', JSON.stringify(dom.reviewCreated.questionIds) === JSON.stringify(['GK2026-SX-03']), dom.reviewCreated.questionIds);
+    addAssert('回炉任务包含客观未全对 GK2026-SX-03 与 GK2026-SX-10', JSON.stringify(dom.reviewCreated.questionIds) === JSON.stringify(['GK2026-SX-03','GK2026-SX-10']), dom.reviewCreated.questionIds);
     addStep('click-make-review', { selector: '#btn-make-review', reviewTask: dom.reviewCreated });
 
     const shotResult = await screenshot('result.png');
@@ -304,24 +310,26 @@ async function main() {
     };
     addAssert('刷新后回到入口视图', dom.reloadEntry.view === 'entry', dom.reloadEntry.view);
     addAssert('刷新后恢复最该补知识点', dom.reloadEntry.weakest.includes('集合运算与三角函数求值'), dom.reloadEntry.weakest);
-    addAssert('刷新后恢复上次判分摘要 68/73', dom.reloadEntry.lastVisible && dom.reloadEntry.lastText.includes('68/73'), dom.reloadEntry.lastText);
-    addAssert('刷新后恢复待回炉任务 2026-12-31 1 题', dom.reloadEntry.reviewSummary.includes('2026-12-31') && dom.reloadEntry.reviewSummary.includes('1 题'), dom.reloadEntry.reviewSummary);
+    addAssert('刷新后恢复上次判分摘要 65/73', dom.reloadEntry.lastVisible && dom.reloadEntry.lastText.includes('65/73'), dom.reloadEntry.lastText);
+    addAssert('刷新后恢复待回炉任务 2026-12-31 2 题', dom.reloadEntry.reviewSummary.includes('2026-12-31') && dom.reloadEntry.reviewSummary.includes('2 题'), dom.reloadEntry.reviewSummary);
     addAssert('刷新后显示开始回炉入口', dom.reloadEntry.startReviewVisible, dom.reloadEntry.startReviewVisible);
     addStep('reload-entry', { view: 'entry', weakest: dom.reloadEntry.weakest, reviewSummary: dom.reloadEntry.reviewSummary });
     const shotReload = await screenshot('entry-after-reload.png');
 
     await click('#btn-open-last', '查看上次判分');
     await waitFor(`document.body.dataset.view === 'result'`, 5000, '查看上次判分');
-    addAssert('刷新后判分结果保持 68/73', (await text('#score-auto')) === '68 / 73', await text('#score-auto'));
+    addAssert('刷新后判分结果保持 65/73', (await text('#score-auto')) === '65 / 73', await text('#score-auto'));
     await click('#btn-start-review-result', '开始回炉');
-    await waitFor(`document.body.dataset.view === 'review' && document.querySelectorAll('#review-question-list .question').length === 1`, 8000, '回炉视图');
+    await waitFor(`document.body.dataset.view === 'review' && document.querySelectorAll('#review-question-list .question').length === 2`, 8000, '回炉视图');
     dom.review = {
       view: await evalJS('document.body.dataset.view'),
       title: await text('#review-title'),
       questionIds: await evalJS(`Array.from(document.querySelectorAll('#review-question-list .question')).map(x => x.dataset.qid)`)
     };
-    addAssert('回炉视图只显示 1 道错题', JSON.stringify(dom.review.questionIds) === JSON.stringify(['GK2026-SX-03']), dom.review.questionIds);
-    await click('#view-review input[type=radio][data-qid="GK2026-SX-03"][value="C"]', '回炉选 C');
+    addAssert('回炉视图显示 2 道未全对题', JSON.stringify(dom.review.questionIds) === JSON.stringify(['GK2026-SX-03','GK2026-SX-10']), dom.review.questionIds);
+    await click('#view-review input[type=radio][data-qid="GK2026-SX-03"][value="C"]', '回炉 GK2026-SX-03 选 C');
+    await click('#view-review input[type=checkbox][data-qid="GK2026-SX-10"][value="B"]', '回炉 GK2026-SX-10 选 B');
+    await click('#view-review input[type=checkbox][data-qid="GK2026-SX-10"][value="C"]', '回炉 GK2026-SX-10 选 C');
     await click('#btn-submit-review', '提交回炉判分');
     await waitFor(`!document.getElementById('review-feedback').hidden`, 5000, '回炉判分反馈');
     const sPass = await state();

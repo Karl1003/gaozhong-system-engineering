@@ -91,7 +91,7 @@ function main() {
     const maxScore = parseScore(raw.score);
     let scoringMode = 'self-eval';
     if (raw.kind === 'choice') scoringMode = 'single-exact';
-    else if (raw.kind === 'multi') scoringMode = 'multi-exact';
+    else if (raw.kind === 'multi') scoringMode = 'multi-partial-v1';
     else if (raw.kind === 'fill') scoringMode = 'fill-normalized';
     else if (raw.kind === 'subjective') scoringMode = 'self-eval';
     else throw new Error(id + ' 未知题型：' + raw.kind);

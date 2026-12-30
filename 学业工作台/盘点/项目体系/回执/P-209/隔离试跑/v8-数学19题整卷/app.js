@@ -126,7 +126,7 @@
         <label class="option">
           <input type="checkbox" name="${prefix}_${q.id}" data-qid="${esc(q.id)}" data-kind="multi" value="${esc(o.key)}" ${cur.includes(o.key) ? 'checked' : ''}>
           <span class="opt-key">${esc(o.key)}</span><span class="opt-text">${esc(o.text)}</span>
-        </label>`).join('') + '</div><p class="muted">多选题：按标准答案完全匹配才得分（不引入部分给分规则）。</p>';
+        </label>`).join('') + '</div><p class="muted">多选题：全部选对得满分；只选对部分且无错选按项给部分分（3 个正确项选 1 得 2、选 2 得 4；2 个正确项选 1 得 3）；有错选得 0 分。具体以本省当年评分细则为准。</p>';
     } else if (q.kind === 'fill') {
       const cur = draft.answers[q.id] || '';
       body = `<input class="fill-input" type="text" data-qid="${esc(q.id)}" data-kind="fill" value="${esc(cur)}" autocomplete="off" placeholder="输入最简结果，例如：√66/6 或 \\frac{\\sqrt{66}}{6}">`;
@@ -160,7 +160,7 @@
     const attempt = state.attempt;
     if (!attempt) {
       $('weakest-text').textContent = '尚未诊断';
-      $('weakest-sub').textContent = `先完成本组 ${DATA.questionCount} 题，交卷后按错题失分自动给出最弱知识点。`;
+      $('weakest-sub').textContent = `先完成本组 ${DATA.questionCount} 题，交卷后按客观未全对失分自动给出最弱知识点。`;
       $('today-first-text').textContent = `先做 2026 湖北高考数学真题整卷（${DATA.questionCount} 题）`;
       $('today-first-sub').textContent = `第一题：第 1 题 统计（中位数）；进入后限时 ${formatTime(DATA.timeLimitSeconds)} 作答。`;
       $('last-diagnosis').hidden = true;
@@ -168,9 +168,9 @@
       $('weakest-text').textContent = '最该补：' + attempt.diagnosis.weakestKnowledge;
       $('weakest-sub').textContent = attempt.diagnosis.weakestDetail;
       $('today-first-text').textContent = attempt.diagnosis.nextText;
-      $('today-first-sub').textContent = `来自 ${DATA.baseDate} 判分：客观 ${attempt.objectiveScore}/${DATA.objectiveScore}，错 ${attempt.wrongIds.length} 题。`;
+      $('today-first-sub').textContent = `来自 ${DATA.baseDate} 判分：客观 ${attempt.objectiveScore}/${DATA.objectiveScore}，未全对 ${attempt.wrongIds.length} 题。`;
       $('last-diagnosis').hidden = false;
-      $('last-diagnosis-text').textContent = `上次判分：客观 ${attempt.objectiveScore}/${DATA.objectiveScore}，错 ${attempt.wrongIds.length} 题；最该补：${attempt.diagnosis.weakestKnowledge}；今日先做：${attempt.diagnosis.nextText}`;
+      $('last-diagnosis-text').textContent = `上次判分：客观 ${attempt.objectiveScore}/${DATA.objectiveScore}，未全对 ${attempt.wrongIds.length} 题；最该补：${attempt.diagnosis.weakestKnowledge}；今日先做：${attempt.diagnosis.nextText}`;
     }
 
     const rt = state.reviewTask;
@@ -189,7 +189,7 @@
       tag.textContent = '待回炉';
       tag.className = 'tag tag-warn';
       summary.textContent = `${rt.dueDate} 数学回炉：${rt.questionIds.length} 题（${rt.questionIds.map((id) => BY_ID.get(id).knowledge).join('、')}），原因码 ${rt.reasonCode}。`;
-      resultLine.textContent = '由 2026-12-30 客观错题生成；主观题自评不进客观回炉队列。';
+      resultLine.textContent = '由 2026-12-30 客观未全对题生成；主观题自评不进客观回炉队列。';
       startBtn.hidden = false;
     } else if (rt.status === 'passed') {
       tag.textContent = '已通过';
@@ -200,7 +200,7 @@
     } else {
       tag.textContent = '仍需回炉';
       tag.className = 'tag tag-bad';
-      summary.textContent = `${rt.dueDate} 数学回炉未通过：仍有错题，保持待回炉；建议再练。`;
+      summary.textContent = `${rt.dueDate} 数学回炉未通过：仍有未全对题，保持待回炉；建议再练。`;
       resultLine.textContent = '最近一次回炉判分未全部正确。';
       startBtn.hidden = false;
     }
@@ -297,7 +297,19 @@
     if (q.kind === 'multi') {
       const yours = sortLetters(ans || '');
       const expected = sortLetters(q.answer);
-      return { auto: true, correct: yours === expected, yours, correctAnswer: q.answer, points: yours === expected ? q.maxScore : 0 };
+      const picked = yours.split('').filter(Boolean);
+      const exp = expected.split('');
+      const correct = yours === expected;
+      const hasWrong = picked.some((x) => !exp.includes(x));
+      let points = 0;
+      let partial = false;
+      if (correct) {
+        points = q.maxScore;
+      } else if (picked.length && !hasWrong) {
+        points = Math.round(q.maxScore * picked.length / exp.length);
+        partial = points > 0 && points < q.maxScore;
+      }
+      return { auto: true, correct, partial, yours, correctAnswer: q.answer, points };
     }
     if (q.kind === 'fill') {
       const yours = String(ans || '').trim();
@@ -324,7 +336,7 @@
       wrong.forEach((r) => {
         const q = BY_ID.get(r.id);
         const cur = byKnowledge.get(q.knowledge) || { knowledge: q.knowledge, lost: 0, ids: [] };
-        cur.lost += q.maxScore;
+        cur.lost += q.maxScore - r.points;
         cur.ids.push(r.id);
         byKnowledge.set(q.knowledge, cur);
       });
@@ -333,7 +345,7 @@
       const firstQ = BY_ID.get(top.ids[0]);
       return {
         weakestKnowledge: top.knowledge,
-        weakestDetail: `客观错题 ${wrong.length} 题中失分最高：失 ${top.lost} 分（${top.ids.join('、')}）。`,
+        weakestDetail: `客观未全对 ${wrong.length} 题中失分最高：失 ${top.lost} 分（${top.ids.join('、')}）。`,
         nextQuestionId: firstQ.id,
         nextText: `先重做 ${firstQ.id} ${firstQ.knowledge}（第 ${firstQ.n} 题，${firstQ.scoreText}）`
       };
@@ -367,6 +379,7 @@
     const objectiveResults = results.filter((r) => r.auto);
     const objectiveScore = objectiveResults.reduce((s, r) => s + r.points, 0);
     const wrongIds = objectiveResults.filter((r) => !r.correct).map((r) => r.id);
+    const partialIds = objectiveResults.filter((r) => r.partial).map((r) => r.id);
     const subjResults = results.filter((r) => !r.auto);
     const ratingFull = subjResults.filter((r) => r.selfRating === 'full').length;
     const ratingPartial = subjResults.filter((r) => r.selfRating === 'partial').length;
@@ -388,6 +401,7 @@
       objectiveScore,
       objectiveMax: DATA.objectiveScore,
       wrongIds,
+      partialIds,
       subjectiveSelf,
       diagnosis
     };
@@ -436,7 +450,9 @@
       if (r.auto) {
         pill = r.correct
           ? `<span class="status-pill status-correct">正确 +${r.points} 分</span>`
-          : `<span class="status-pill status-wrong">错误 0 / ${q.maxScore} 分</span>`;
+          : r.partial
+            ? `<span class="status-pill status-partial">部分正确 +${r.points} / ${q.maxScore} 分</span>`
+            : `<span class="status-pill status-wrong">错误 0 / ${q.maxScore} 分</span>`;
       } else {
         pill = `<span class="status-pill status-self">${esc(r.selfLabel)} · 不自动判分</span>`;
       }
@@ -462,7 +478,7 @@
     const wrongList = $('wrong-list');
     wrongList.innerHTML = '';
     if (!attempt.wrongIds.length) {
-      wrongList.innerHTML = '<p class="muted">本组客观题无错题，无错因归档；主观题自评仅作回看提醒，不进客观回炉队列。</p>';
+      wrongList.innerHTML = '<p class="muted">本组客观题无未全对题，无错因归档；主观题自评仅作回看提醒，不进客观回炉队列。</p>';
     } else {
       attempt.wrongIds.forEach((id) => {
         const q = BY_ID.get(id);
@@ -471,7 +487,7 @@
         item.className = 'wrong-item';
         item.dataset.qid = id;
         const cur = state.errorTypes[id] || '未归因';
-        const options = ['未归因', '概念不清', '计算失误', '审题偏差', '方法不会', '未作答'];
+        const options = ['未归因', '概念不清', '计算失误', '审题偏差', '方法不会', '漏选（部分得分）', '未作答'];
         item.innerHTML = `
           <div class="wrong-item-head">
             <b>${esc(id)} · 第 ${q.n} 题 · ${esc(q.knowledge)}</b>
@@ -489,10 +505,10 @@
     const hint = $('review-action-hint');
     const makeBtn = $('btn-make-review');
     if (attempt.wrongIds.length) {
-      hint.textContent = `将生成 ${DATA.reviewDueDate} 次日回炉任务（R2_RELEARN），仅包含本次客观错题 ${attempt.wrongIds.length} 题：${attempt.wrongIds.join('、')}。`;
+      hint.textContent = `将生成 ${DATA.reviewDueDate} 次日回炉任务（R2_RELEARN），包含本次客观未全对 ${attempt.wrongIds.length} 题（含部分得分）：${attempt.wrongIds.join('、')}。`;
       makeBtn.disabled = false;
     } else {
-      hint.textContent = '本组无客观错题，不生成客观回炉任务。';
+      hint.textContent = '本组无客观未全对题，不生成客观回炉任务。';
       makeBtn.disabled = true;
     }
     syncReviewCreatedUI();
@@ -513,7 +529,7 @@
       startBtn.hidden = true;
     } else if (rt.status === 'failed') {
       created.hidden = false;
-      created.textContent = `${rt.dueDate} 回炉未通过：仍有错题，保持待回炉。`;
+      created.textContent = `${rt.dueDate} 回炉未通过：仍有未全对题，保持待回炉。`;
       startBtn.hidden = false;
     } else {
       created.hidden = false;
@@ -545,7 +561,7 @@
     const rt = state.reviewTask;
     if (!rt) return;
     $('review-title').textContent = `${rt.dueDate} 数学回炉 / 次日复测（${rt.reasonCode}）`;
-    $('review-meta').textContent = `题目：${rt.questionIds.join('、')} · 来源：2026 湖北高考数学原卷 · 原因：2026-12-30 客观答错 · 状态：${rt.status === 'passed' ? '已通过' : rt.status === 'failed' ? '未通过' : '待回炉'}`;
+    $('review-meta').textContent = `题目：${rt.questionIds.join('、')} · 来源：2026 湖北高考数学原卷 · 原因：2026-12-30 客观未全对 · 状态：${rt.status === 'passed' ? '已通过' : rt.status === 'failed' ? '未通过' : '待回炉'}`;
     const list = $('review-question-list');
     list.innerHTML = '';
     rt.questionIds.forEach((id) => list.appendChild(renderQuestionCard(BY_ID.get(id), reviewDraft, { review: true })));
@@ -603,12 +619,12 @@
     fb.className = 'panel ' + (allCorrect ? 'review-pass' : 'review-fail');
     const detail = results.map((r) => {
       const q = BY_ID.get(r.id);
-      return `<li>${esc(r.id)} ${esc(q.knowledge)}：${r.correct ? '正确' : '错误'}（你的作答：${esc(r.yours || '未作答')}；标准答案：${esc(q.answer)}）</li>`;
+      return `<li>${esc(r.id)} ${esc(q.knowledge)}：${r.correct ? '正确' : r.partial ? `部分正确 +${r.points}/${q.maxScore}` : '错误'}（你的作答：${esc(r.yours || '未作答')}；标准答案：${esc(q.answer)}）</li>`;
     }).join('');
     if (allCorrect) {
       fb.innerHTML = `<h3>回炉通过</h3><p>全部 ${results.length} 题正确。已从 R2_RELEARN 转回巩固，下次复习 ${rt.nextDue}（+3 天）。</p><ul>${detail}</ul>`;
     } else {
-      fb.innerHTML = `<h3>回炉未通过</h3><p>仍有错题，保持待回炉；建议今日再练。</p><ul>${detail}</ul>`;
+      fb.innerHTML = `<h3>回炉未通过</h3><p>仍有未全对题（部分正确也不通过），保持待回炉；建议今日再练。</p><ul>${detail}</ul>`;
     }
     typeset(fb);
     updateReviewProgress();

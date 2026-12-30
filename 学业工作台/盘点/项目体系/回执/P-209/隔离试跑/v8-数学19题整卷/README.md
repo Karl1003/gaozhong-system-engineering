@@ -6,7 +6,7 @@
 
 - 入口页 → 19 题整卷作答（限时 **120:00**）→ 提交判分 → 诊断结论 → 逐题官方解析与主观自评 → 错因归档 → 生成次日回炉任务 → 刷新恢复 → 回炉通过。
 - 题源：`content/quiz/banks/gk2026-hb-SX.json` 全部 19 题；题干、答案、解析逐字取自题库，不编题、不编解析。
-- 分值：客观 14 题 **73 分**（单选 8×5=40；多选 3×6=18，全对才得分；填空 3×5=15）；主观 5 题 **77 分**（第 15 题 13 分、第 16 题 15 分、第 17 题 15 分、第 18 题 17 分、第 19 题 17 分）；合计 **150 分**。
+- 分值：客观 14 题 **73 分**（单选 8×5=40；多选 3×6=18，**全对满分；漏选无错按项给部分分；错选 0 分**；填空 3×5=15）；主观 5 题 **77 分**（第 15 题 13 分、第 16 题 15 分、第 17 题 15 分、第 18 题 17 分、第 19 题 17 分）；合计 **150 分**。
 - 主观题只给官方答案/解析 + 逐问自评细则，**不自动判分**；结果页显示 5 道主观题的聚合自评（完整/部分会/不会/未自评）。
 - 填空归一化：第 12 题接受 `√66/6`、`\frac{\sqrt{66}}{6}` 等；第 13 题接受 `3π/2,1`（含中英文逗号、分号、顿号等写法）；第 14 题接受 `∛12/2`、`cbrt(12)/2`、`\sqrt[3]{12}/2` 等。
 
@@ -18,20 +18,20 @@ node build.mjs
 node verify.mjs
 ```
 
-- `node build.mjs`：`ok=true`，19 题 / 客观 14 / 主观 5 / 客观 73 / 主观 77 / 总 150；10 项构建检查全 `true`（含 `allNineteenQuestions`、`fullPaperScore150`、`everySubjectiveHasRubric`、`figureDependentQuestionsDescribed`）。连续两次构建 `index.html` 哈希一致。
-- `node verify.mjs`：**`P209_V8_FULLPAPER_PASS`**，34 项断言全过、7 步真实点击链、0 页面异常、0 error 级控制台日志；4 张截图（`exam.png`、`result.png`、`entry-after-reload.png`、`entry-after-review-passed.png`）。
-- 验收脚本设计：19 题全部作答；第 3 题故意选错（A，标准答案 C），其余客观全对 → 客观自动判 **68 / 73**、错 1 题；主观自评刻意设为 完整 3 / 部分会 1 / 不会 1；第 3 题错因写「概念不清」→ 生成 `2026-12-31` 回炉任务（`R2_RELEARN`，仅含 `GK2026-SX-03`）→ 刷新恢复 → 回炉答 C 通过，下次复习 `2027-01-02`。
-- 运行证据：`evidence/runtime-evidence.json`（18,523 B，sha256 `2c412021c374b54ba9a3a2147b1338eaf871fa571d98a0aca57f86715742fe40`）。
+- `node build.mjs`：`ok=true`，19 题 / 客观 14 / 主观 5 / 客观 73 / 主观 77 / 总 150；11 项构建检查全 `true`（含 `allNineteenQuestions`、`multiPartialRule`、`fullPaperScore150`、`everySubjectiveHasRubric`、`figureDependentQuestionsDescribed`）。连续两次构建 `index.html` 哈希一致。
+- `node verify.mjs`：**`P209_V8_FULLPAPER_PASS`**，36 项断言全过、7 步真实点击链、0 页面异常、0 error 级控制台日志；4 张截图（`exam.png`、`result.png`、`entry-after-reload.png`、`entry-after-review-passed.png`）。
+- 验收脚本设计（2026-12-30 第三轮改按多选部分给分口径）：19 题全部作答；第 3 题故意选错（A，标准答案 C）得 0/5；第 10 题多选只选 B（标准答案 BC）得部分分 **3/6**；第 9 题 ACD、第 11 题 BCD 全对；其余填空全对 → 客观自动判 **65 / 73**、未全对 2 题（03 错题 + 10 部分得分）；主观自评刻意设为 完整 3 / 部分会 1 / 不会 1；第 3 题错因「概念不清」、第 10 题错因「漏选（部分得分）」→ 生成 `2026-12-31` 回炉任务（`R2_RELEARN`，含 `GK2026-SX-03`、`GK2026-SX-10`）→ 刷新恢复 → 回炉答 C 与 BC 通过，下次复习 `2027-01-02`。
+- 运行证据：`evidence/runtime-evidence.json`（20,091 B，sha256 `173bd354572c2ff6af1063c10475248fb7280d08f8751749b7bfd3ccc3d093f8`）。
 
 ## 三、文件哈希（2026-12-30 最终构建）
 
 | 文件 | 字节 | SHA-256 |
 |---|---:|---|
-| `index.html` | 67,602 | `fc95003e284b955c0c2a358476e3c37a7a54ef8c6d97387f447dee85191f968d` |
-| `questions.json` | 65,253 | `268f51446f74c8306d0747c88182962c6dae05acd7fd76529a879718f0f9cf54` |
-| `app.js` | 37,467 | `74f67f95a657eae0319707166392fc37a59c0201df1fee4bc0284c8db8ab343b` |
-| `build.mjs` | 11,841 | `1cbd69b879417eaa06be3a36a6454fc20521d58756fedf0ab41bdc162f7439bc` |
-| `verify.mjs` | 21,351 | `bc5598b4cb089e7f72c13f11affc51093862b44639f94ff61a27f38308e613d9` |
+| `index.html` | 67,778 | `797dfaa325719c326eae261adb45fcfa449e48c271bc443880424b0e6e130576` |
+| `questions.json` | 65,268 | `a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727` |
+| `app.js` | 38,471 | `8973195881fe504e004792f8f82547de31ef65994e1464517b7a1eefa528d714` |
+| `build.mjs` | 11,966 | `063735e3b44c1bfb79e40a8cf9e961054c6af2c8da7ab210e2c143ca8593b25d` |
+| `verify.mjs` | 22,709 | `85f26ab837430a03e3b212dc7d2c2ddbb6baad135abfd7fb2e8827a5a5351d0b` |
 | `vendor/tex-svg.js` | 2,108,580 | `d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882` |
 
 > 原卷 HTML sha `a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b`，与 manifest 一致（`sourceHtmlShaMatch=true`）。
@@ -50,5 +50,5 @@ node verify.mjs
 1. 隔离样板：只读 `content/quiz/banks/gk2026-hb-SX.json` 与打印版 HTML，不修改 `content/`、`学业工作台/应用/`、法区，未覆盖正式 `v2-split`。
 2. 第 15 题原卷依赖图形，题干中已含「（见图：…）」文字说明（构建检查 `figureDependentQuestionsDescribed=true`）；文字说明不等同原图，正式合入时应补图。
 3. 第 18 题解析提到「见图」，但题干无图且为代数几何问题，不影响作答。
-4. 主观题自评依赖用户诚实勾选，不自动判分，不进客观错题回炉队列；客观判分采用单选/多选精确匹配、填空归一化匹配，不引入多选部分给分。
+4. 主观题自评依赖用户诚实勾选，不自动判分，不进客观未全对回炉队列；客观判分采用单选精确匹配、**多选部分给分（`multi-partial-v1`：全对满分；漏选无错按项给分；错选 0 分）**、填空归一化匹配。多选部分得分的赋分按 2024 改革后通行规则实现（2 个正确项选 1 得 3；3 个正确项选 1 得 2、选 2 得 4），2026 原卷说明只写「部分选对得部分分」，**具体以本省当年评分细则为准**。
 5. 这是隔离试跑样板，不是正式上线产物；正式合入需走最小补丁包与 v2-split 验收。

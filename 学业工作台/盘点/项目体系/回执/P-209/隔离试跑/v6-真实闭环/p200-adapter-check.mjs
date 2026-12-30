@@ -44,7 +44,7 @@ for (const q of objective) {
     sessionId: SESSION,
     questionRelations: hasFixtureRelation ? fixtureRelations : {},
     response: q.answer,
-    answerRuleVersion: q.type === '多选题' ? 'multi-exact-v1' : q.type === '填空题' ? 'fill-normalized-v1' : 'single-exact-v1'
+    answerRuleVersion: q.type === '多选题' ? 'multi-partial-v1' : q.type === '填空题' ? 'fill-normalized-v1' : 'single-exact-v1'
   };
   if (hasFixtureRelation) {
     const out = adaptAttemptToP203(draft, context);

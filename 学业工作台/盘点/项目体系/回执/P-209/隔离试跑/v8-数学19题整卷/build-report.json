@@ -45,18 +45,19 @@
     "atLeastOneObjective": true,
     "atLeastOneSubjectiveSelfEval": true,
     "allNineteenQuestions": true,
+    "multiPartialRule": true,
     "fullPaperScore150": true,
     "everySubjectiveHasRubric": true,
     "figureDependentQuestionsDescribed": true
   },
   "files": {
     "questions.json": {
-      "bytes": 65253,
-      "sha256": "268f51446f74c8306d0747c88182962c6dae05acd7fd76529a879718f0f9cf54"
+      "bytes": 65268,
+      "sha256": "a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727"
     },
     "index.html": {
-      "bytes": 67602,
-      "sha256": "fc95003e284b955c0c2a358476e3c37a7a54ef8c6d97387f447dee85191f968d"
+      "bytes": 67778,
+      "sha256": "797dfaa325719c326eae261adb45fcfa449e48c271bc443880424b0e6e130576"
     },
     "vendor/tex-svg.js": {
       "bytes": 2108580,

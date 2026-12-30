@@ -18,7 +18,15 @@ const INST={
  beaker:{name:'烧杯',r:0.45,h:1.0,cap:100,unit:'mL',use:'溶解、稀释、加热（垫石棉网）'},
  cylinder:{name:'量筒',r:0.18,h:1.6,cap:50,unit:'mL',use:'量取液体体积，读数平视凹液面最低处'},
  tube:{name:'试管',r:0.14,h:1.4,cap:20,unit:'mL',use:'少量试剂反应，液体不超过 1/3'},
- flask:{name:'锥形瓶',r:0.5,h:1.1,cap:150,unit:'mL',use:'滴定、振荡反应'}
+ flask:{name:'锥形瓶',r:0.5,h:1.1,cap:150,unit:'mL',use:'滴定、振荡反应'},
+ gasjar:{name:'集气瓶',r:0.38,h:0.95,cap:250,unit:'mL',use:'收集与存放气体'},
+ volflask:{name:'容量瓶',r:0.28,h:1.3,cap:100,unit:'mL',use:'配制一定物质的量浓度溶液'},
+ rflask:{name:'圆底烧瓶',r:0.52,h:1.2,cap:250,unit:'mL',use:'加热反应（垫石棉网）'},
+ thermo:{name:'温度计',r:0.05,h:1.6,cap:0,unit:'℃',use:'测温度，水银球全浸入液体'},
+ sepfun:{name:'分液漏斗',r:0.3,h:1.2,cap:125,unit:'mL',use:'分离互不相溶的液体'},
+ dropper:{name:'滴瓶',r:0.2,h:0.9,cap:60,unit:'mL',use:'盛放少量液体试剂'},
+ evapdish:{name:'蒸发皿',r:0.55,h:0.25,cap:50,unit:'mL',use:'蒸发浓缩溶液'},
+ crucible:{name:'坩埚',r:0.3,h:0.4,cap:30,unit:'mL',use:'高温灼烧固体（泥三角）'}
 };
 let cur='beaker',rot=0.5,fill=0.5;
 const btns=document.getElementById('btns');

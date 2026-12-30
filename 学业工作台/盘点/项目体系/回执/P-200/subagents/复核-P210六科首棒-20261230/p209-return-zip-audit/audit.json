@@ -1,0 +1,1282 @@
+{
+  "auditAt": "2026-12-30T08:47:03.916Z",
+  "target": {
+    "receipt": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件",
+    "v2Dir": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件\\工作区\\P209-原型与校验包\\工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split",
+    "zip": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件\\P209-v5.2-拆分工程.zip",
+    "doc": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件\\交付说明.md",
+    "formalBaseline": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split"
+  },
+  "checks": [
+    {
+      "id": "zip_vs_dir_identical",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "zip_entry_count",
+      "expected": 46,
+      "actual": 46,
+      "ok": true
+    },
+    {
+      "id": "zip_file_entry_count_equals_dir",
+      "expected": 46,
+      "actual": 46,
+      "ok": true
+    },
+    {
+      "id": "zip_size_doc_claim_1291831",
+      "expected": 1291831,
+      "actual": 1291831,
+      "ok": true
+    },
+    {
+      "id": "zip_no_bad_entries",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "id": "zip_no_suspicious_paths",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "id": "zip_no_duplicate_names",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "id": "zip_no_dir_entries",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "id": "formal_baseline_files_45",
+      "expected": 45,
+      "actual": 45,
+      "ok": true
+    },
+    {
+      "id": "diff_modified_count_matches_doc",
+      "expected": 25,
+      "actual": 25,
+      "ok": true
+    },
+    {
+      "id": "diff_added_only_quality_v52",
+      "expected": [
+        "quality-review-v52.json"
+      ],
+      "actual": [
+        "quality-review-v52.json"
+      ],
+      "ok": true
+    },
+    {
+      "id": "diff_removed_none",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "id": "diff_modified_set_matches_doc_list",
+      "expected": 0,
+      "actual": 0,
+      "ok": true,
+      "note": "{\"missingFromExpectedModified\":[],\"extraModified\":[]}"
+    },
+    {
+      "id": "unchanged_key_files_claim",
+      "expected": [
+        "build-preview-v2.mjs",
+        "essence.mjs",
+        "quality-review-v48.json",
+        "源码/浏览器/组合.mjs",
+        "源码/编排.mjs"
+      ],
+      "actual": [
+        "build-preview-v2.mjs",
+        "essence.mjs",
+        "quality-review-v48.json",
+        "源码/浏览器/组合.mjs",
+        "源码/编排.mjs"
+      ],
+      "ok": true
+    },
+    {
+      "id": "index_bytes_doc_11648100",
+      "expected": 11648100,
+      "actual": 11648100,
+      "ok": true
+    },
+    {
+      "id": "index_sha_doc",
+      "expected": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684",
+      "actual": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684",
+      "ok": true
+    },
+    {
+      "id": "report_bytes_doc_11107",
+      "expected": 11107,
+      "actual": 11107,
+      "ok": true
+    },
+    {
+      "id": "report_sha_doc",
+      "expected": "a65b54be920c788b36f01f74b4b8fd75c87fb10bf8bc56c7fd8685d262127980",
+      "actual": "a65b54be920c788b36f01f74b4b8fd75c87fb10bf8bc56c7fd8685d262127980",
+      "ok": true
+    },
+    {
+      "id": "quality_v52_bytes_doc_330491",
+      "expected": 330491,
+      "actual": 330491,
+      "ok": true
+    },
+    {
+      "id": "quality_v52_sha_doc",
+      "expected": "74971ff0ea80b4f351ae7350bce744fe33f6451ebe6569fe0df8a2e1510b7ab9",
+      "actual": "74971ff0ea80b4f351ae7350bce744fe33f6451ebe6569fe0df8a2e1510b7ab9",
+      "ok": true
+    },
+    {
+      "id": "quality_v48_unchanged_vs_formal",
+      "expected": "21b9577a3e2aece5aaff98e203ccfe3fd5fd868f8fccbe103941b4a24931efbe",
+      "actual": "21b9577a3e2aece5aaff98e203ccfe3fd5fd868f8fccbe103941b4a24931efbe",
+      "ok": true
+    },
+    {
+      "id": "report_bytes_equals_index",
+      "expected": 11648100,
+      "actual": 11648100,
+      "ok": true
+    },
+    {
+      "id": "report_sha_equals_index",
+      "expected": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684",
+      "actual": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684",
+      "ok": true
+    },
+    {
+      "id": "report_version_v52",
+      "expected": "v5.2",
+      "actual": "v5.2",
+      "ok": true
+    },
+    {
+      "id": "report_schema_v52",
+      "expected": "p209-exam-fusion/v5.2",
+      "actual": "p209-exam-fusion/v5.2",
+      "ok": true
+    },
+    {
+      "id": "report_review_futureClickable",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "report_review_futureModeRule",
+      "expected": "提前自测按今天重排，不覆盖原排期字段；只写 clearedLog 一处",
+      "actual": "提前自测按今天重排，不覆盖原排期字段；只写 clearedLog 一处",
+      "ok": true
+    },
+    {
+      "id": "report_board_keyboard",
+      "expected": "toolbar-roving+scroll-region",
+      "actual": "toolbar-roving+scroll-region",
+      "ok": true
+    },
+    {
+      "id": "report_board_focusReturn",
+      "expected": "按 data-ov-board-subj 回焦当前项",
+      "actual": "按 data-ov-board-subj 回焦当前项",
+      "ok": true
+    },
+    {
+      "id": "report_board_allGroups_36",
+      "expected": 36,
+      "actual": 36,
+      "ok": true
+    },
+    {
+      "id": "report_backup_includeViewOption",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "report_backup_defaultIncludeView",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "report_backup_noViewBehavior_has_whole_key_and_old_compat",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "report_quality_obj_matches_doc",
+      "expected": "{\"total\":825,\"withCore\":825,\"unique\":825,\"duplicates\":0,\"empty\":0,\"minLen\":33,\"p25Len\":56,\"medianLen\":62,\"p75Len\":71,\"maxLen\":129,\"avgLen\":64.9,\"over100\":19,\"placeholders\":0,\"badEnd\":0,\"unbalanced\":0}",
+      "actual": "{\"total\":825,\"withCore\":825,\"unique\":825,\"duplicates\":0,\"empty\":0,\"minLen\":33,\"p25Len\":56,\"medianLen\":62,\"p75Len\":71,\"maxLen\":129,\"avgLen\":64.9,\"over100\":19,\"placeholders\":0,\"badEnd\":0,\"unbalanced\":0}",
+      "ok": true
+    },
+    {
+      "id": "report_qualityReview_schema",
+      "expected": "p209-quality-review/v12",
+      "actual": "p209-quality-review/v12",
+      "ok": true
+    },
+    {
+      "id": "report_qualityReview_file",
+      "expected": "回执/P-209/prototype/v2-split/quality-review-v52.json",
+      "actual": "回执/P-209/prototype/v2-split/quality-review-v52.json",
+      "ok": true
+    },
+    {
+      "id": "report_qualityReview_summary",
+      "expected": "{\"defects\":0,\"eighthBatch\":20,\"eleventhBatch\":20,\"factChecked\":264,\"fifthBatch\":20,\"fourthBatch\":20,\"long\":19,\"ninthBatch\":20,\"priorityChecked\":34,\"secondBatch\":20,\"seventhBatch\":20,\"sixthBatch\":20,\"spotChecked\":10,\"structuralOnly\":561,\"structureChecked\":825,\"tenthBatch\":20,\"thirdBatch\":20,\"twelfthBatch\":20,\"verdictCounts\":{\"pass\":264},\"wordingVariant\":15}",
+      "actual": "{\"defects\":0,\"eighthBatch\":20,\"eleventhBatch\":20,\"factChecked\":264,\"fifthBatch\":20,\"fourthBatch\":20,\"long\":19,\"ninthBatch\":20,\"priorityChecked\":34,\"secondBatch\":20,\"seventhBatch\":20,\"sixthBatch\":20,\"spotChecked\":10,\"structuralOnly\":561,\"structureChecked\":825,\"tenthBatch\":20,\"thirdBatch\":20,\"twelfthBatch\":20,\"verdictCounts\":{\"pass\":264},\"wordingVariant\":15}",
+      "ok": true
+    },
+    {
+      "id": "report_correctedIds",
+      "expected": [
+        "P206-EXAM-0289",
+        "P206-EXAM-0292",
+        "P206-EXAM-0302",
+        "P206-EXAM-0308",
+        "P206-EXAM-0177"
+      ],
+      "actual": [
+        "P206-EXAM-0289",
+        "P206-EXAM-0292",
+        "P206-EXAM-0302",
+        "P206-EXAM-0308",
+        "P206-EXAM-0177"
+      ],
+      "ok": true
+    },
+    {
+      "id": "report_file_path_same_as_formal_legacy",
+      "expected": "回执/P-209/prototype/v2/index.html",
+      "actual": "回执/P-209/prototype/v2/index.html",
+      "ok": true
+    },
+    {
+      "id": "index_title_v52",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "index_meta_version_v52",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "index_no_old_schema_v51",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "id": "index_markers_A",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "index_markers_B",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "index_markers_C",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "index_markers_D",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "id": "quality_schema_v12",
+      "expected": "p209-quality-review/v12",
+      "actual": "p209-quality-review/v12",
+      "ok": true
+    },
+    {
+      "id": "quality_summary_equals_report",
+      "expected": "{\"defects\":0,\"eighthBatch\":20,\"eleventhBatch\":20,\"factChecked\":264,\"fifthBatch\":20,\"fourthBatch\":20,\"long\":19,\"ninthBatch\":20,\"priorityChecked\":34,\"secondBatch\":20,\"seventhBatch\":20,\"sixthBatch\":20,\"spotChecked\":10,\"structuralOnly\":561,\"structureChecked\":825,\"tenthBatch\":20,\"thirdBatch\":20,\"twelfthBatch\":20,\"verdictCounts\":{\"pass\":264},\"wordingVariant\":15}",
+      "actual": "{\"defects\":0,\"eighthBatch\":20,\"eleventhBatch\":20,\"factChecked\":264,\"fifthBatch\":20,\"fourthBatch\":20,\"long\":19,\"ninthBatch\":20,\"priorityChecked\":34,\"secondBatch\":20,\"seventhBatch\":20,\"sixthBatch\":20,\"spotChecked\":10,\"structuralOnly\":561,\"structureChecked\":825,\"tenthBatch\":20,\"thirdBatch\":20,\"twelfthBatch\":20,\"verdictCounts\":{\"pass\":264},\"wordingVariant\":15}",
+      "ok": true
+    },
+    {
+      "id": "quality_summary_equals_expected",
+      "expected": "{\"defects\":0,\"eighthBatch\":20,\"eleventhBatch\":20,\"factChecked\":264,\"fifthBatch\":20,\"fourthBatch\":20,\"long\":19,\"ninthBatch\":20,\"priorityChecked\":34,\"secondBatch\":20,\"seventhBatch\":20,\"sixthBatch\":20,\"spotChecked\":10,\"structuralOnly\":561,\"structureChecked\":825,\"tenthBatch\":20,\"thirdBatch\":20,\"twelfthBatch\":20,\"verdictCounts\":{\"pass\":264},\"wordingVariant\":15}",
+      "actual": "{\"defects\":0,\"eighthBatch\":20,\"eleventhBatch\":20,\"factChecked\":264,\"fifthBatch\":20,\"fourthBatch\":20,\"long\":19,\"ninthBatch\":20,\"priorityChecked\":34,\"secondBatch\":20,\"seventhBatch\":20,\"sixthBatch\":20,\"spotChecked\":10,\"structuralOnly\":561,\"structureChecked\":825,\"tenthBatch\":20,\"thirdBatch\":20,\"twelfthBatch\":20,\"verdictCounts\":{\"pass\":264},\"wordingVariant\":15}",
+      "ok": true
+    },
+    {
+      "id": "quality_twelfthBatch_len_20",
+      "expected": 20,
+      "actual": 20,
+      "ok": true
+    },
+    {
+      "id": "quality_twelfthBatch_all_category",
+      "expected": [
+        "twelfth-batch"
+      ],
+      "actual": [
+        "twelfth-batch"
+      ],
+      "ok": true
+    },
+    {
+      "id": "quality_twelfthBatch_all_verdict_pass",
+      "expected": [
+        "pass"
+      ],
+      "actual": [
+        "pass"
+      ],
+      "ok": true
+    },
+    {
+      "id": "quality_records_len_825",
+      "expected": 825,
+      "actual": 825,
+      "ok": true
+    },
+    {
+      "id": "quality_records_all_structure_pass",
+      "expected": [
+        "pass"
+      ],
+      "actual": [
+        "pass"
+      ],
+      "ok": true
+    },
+    {
+      "id": "quality_records_factChecked_264",
+      "expected": 264,
+      "actual": 264,
+      "ok": true
+    },
+    {
+      "id": "quality_records_structuralOnly_561",
+      "expected": 561,
+      "actual": 561,
+      "ok": true
+    },
+    {
+      "id": "quality_records_twelfthIds_match",
+      "expected": "[\"P206-EXAM-0063\",\"P206-EXAM-0065\",\"P206-EXAM-0098\",\"P206-EXAM-0099\",\"P206-EXAM-0105\",\"P206-EXAM-0153\",\"P206-EXAM-0157\",\"P206-EXAM-0177\",\"P206-EXAM-0184\",\"P206-EXAM-0190\",\"P206-EXAM-0269\",\"P206-EXAM-0289\",\"P206-EXAM-0292\",\"P206-EXAM-0300\",\"P206-EXAM-0301\",\"P206-EXAM-0302\",\"P206-EXAM-0308\",\"P206-EXAM-0329\",\"P206-EXAM-0330\",\"P206-EXAM-0338\"]",
+      "actual": "[\"P206-EXAM-0063\",\"P206-EXAM-0065\",\"P206-EXAM-0098\",\"P206-EXAM-0099\",\"P206-EXAM-0105\",\"P206-EXAM-0153\",\"P206-EXAM-0157\",\"P206-EXAM-0177\",\"P206-EXAM-0184\",\"P206-EXAM-0190\",\"P206-EXAM-0269\",\"P206-EXAM-0289\",\"P206-EXAM-0292\",\"P206-EXAM-0300\",\"P206-EXAM-0301\",\"P206-EXAM-0302\",\"P206-EXAM-0308\",\"P206-EXAM-0329\",\"P206-EXAM-0330\",\"P206-EXAM-0338\"]",
+      "ok": true
+    },
+    {
+      "id": "quality_corrected_5_have_notes",
+      "expected": 5,
+      "actual": 5,
+      "ok": true
+    },
+    {
+      "id": "quality_twelfthBatch_factReview_field_location",
+      "expected": "交付说明称 twelfthBatch 20 条 category=twelfth-batch、factReview=twelfth-batch-checked",
+      "actual": {
+        "twelfthBatchHasFactReviewField": false,
+        "twelfthBatchKeys": [
+          "category",
+          "core",
+          "id",
+          "len",
+          "level",
+          "name",
+          "note",
+          "subject",
+          "verdict"
+        ],
+        "recordsWithTwelfthFactReview": 20
+      },
+      "ok": false,
+      "severity": "DOC_FIELD_LOCATION_WARN",
+      "note": "事实正确但字段落点表述错位：twelfthBatch 条目无 factReview 字段；factReview=twelfth-batch-checked 位于 records 的 20 条上，category=twelfth-batch 位于 twelfthBatch 条目上。"
+    },
+    {
+      "id": "original_hash_rows_74",
+      "expected": 74,
+      "actual": 74,
+      "ok": true
+    },
+    {
+      "id": "original_hash_mismatches_0",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "id": "main_guard_and_round_gate_not_in_package",
+      "expected": 0,
+      "actual": 0,
+      "ok": true
+    },
+    {
+      "id": "internal_check_keys_47",
+      "expected": 47,
+      "actual": 47,
+      "ok": true
+    },
+    {
+      "id": "internal_check_v52_new_4",
+      "expected": [
+        "v52BackupOption",
+        "v52BoardKeyboard",
+        "v52FutureClick",
+        "v52QualityReview"
+      ],
+      "actual": [
+        "v52BackupOption",
+        "v52BoardKeyboard",
+        "v52FutureClick",
+        "v52QualityReview"
+      ],
+      "ok": true
+    },
+    {
+      "id": "internal_check_qualityReview264_replaced_244",
+      "expected": true,
+      "actual": {
+        "has264": true,
+        "has244": false
+      },
+      "ok": true
+    },
+    {
+      "id": "selftest_three_v52_segments",
+      "expected": true,
+      "actual": {
+        "futureClick": true,
+        "boardKeyboard": true,
+        "backupViewOption": true
+      },
+      "ok": true
+    },
+    {
+      "id": "public_check_five_v52_static_labels_present",
+      "expected": 5,
+      "actual": 5,
+      "ok": true
+    },
+    {
+      "id": "quality_five_corrected_notes_have_pre_review",
+      "expected": [
+        "P206-EXAM-0177",
+        "P206-EXAM-0289",
+        "P206-EXAM-0292",
+        "P206-EXAM-0302",
+        "P206-EXAM-0308"
+      ],
+      "actual": [
+        "P206-EXAM-0177",
+        "P206-EXAM-0289",
+        "P206-EXAM-0292",
+        "P206-EXAM-0302",
+        "P206-EXAM-0308"
+      ],
+      "ok": true
+    },
+    {
+      "id": "quality_total_825",
+      "expected": 825,
+      "actual": 825,
+      "ok": true
+    },
+    {
+      "id": "index_backup_version_5_2",
+      "expected": 1,
+      "actual": 1,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "交付说明第 78 行把 twelfthBatch 条目与 factReview=twelfth-batch-checked 写在同一句，易读成 twelfthBatch 条目自带 factReview 字段；实际 twelfthBatch 条目字段为 id/subject/level/name/len/core/category/verdict/note，factReview 在 records 上且 20 条 ID 与 twelfthBatch 完全一致。"
+  ],
+  "notes": [],
+  "zip": {
+    "file": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件\\P209-v5.2-拆分工程.zip",
+    "size": 1291831,
+    "sha256": "b34e6057a0903f072108dc2099c2a9f818530a7412d1814e1ee612da1f27ef4a",
+    "entryCount": 46,
+    "fileEntryCount": 46,
+    "dirEntryCount": 0,
+    "badEntries": [],
+    "duplicateNames": [],
+    "suspiciousPaths": []
+  },
+  "dir": {
+    "fileCount": 46,
+    "treeSha256": "1cee6e5fc9cf7598e9ced058a4a26fbc4c08972ee7782107dbf33485a77319bb",
+    "files": [
+      {
+        "path": "拆分映射表.md",
+        "size": 13949,
+        "sha256": "18fd8ee86eafa16a10160739a505fae7e2c89d46c7fc8d93f31f91f56025c2ed"
+      },
+      {
+        "path": "验证日志.md",
+        "size": 13359,
+        "sha256": "1c1528a110b1a659c1cd86d4a863dcfec5efcf24ad478e7381a1ed7502e0922a"
+      },
+      {
+        "path": "源码/报告/报告.mjs",
+        "size": 5672,
+        "sha256": "dec7a62f47556810b73281e6558083b337c96a953dbaa009edcca5d1bb7ce6ca"
+      },
+      {
+        "path": "源码/报告/内部检查.mjs",
+        "size": 18714,
+        "sha256": "a2a581d4670991dee08433c3048a615b5c285be04f9ed0ca618a83454e51c9b0"
+      },
+      {
+        "path": "源码/报告/写出.mjs",
+        "size": 1267,
+        "sha256": "018ee57f4ce4f9aa1e5c8854e003594f84a4238d3c737716dfa4e42f1c28c934"
+      },
+      {
+        "path": "源码/编排.mjs",
+        "size": 1817,
+        "sha256": "da2c791ba09ee238ba10d2bf974c82be794ae0a288997cc694e2edb49c6f0b1d"
+      },
+      {
+        "path": "源码/浏览器/备份.mjs",
+        "size": 3546,
+        "sha256": "bf8b886bc28dea8f5b7523e32b3a79850f9e0283902a48dae5f0f152cea908ea"
+      },
+      {
+        "path": "源码/浏览器/备份事件.mjs",
+        "size": 3069,
+        "sha256": "5e7df8d465474560bc31460ca50007be46e64f0fa9b0d7fc40129133c91bc404"
+      },
+      {
+        "path": "源码/浏览器/存储.mjs",
+        "size": 4164,
+        "sha256": "ccf2a6ad04043ec145fa17cf2c306ad8e190a83f6836ed6be23dda1777bd6dc0"
+      },
+      {
+        "path": "源码/浏览器/分区事件.mjs",
+        "size": 4405,
+        "sha256": "ed86deb4d796564dd023384623e1a25fcdd5727ca6f0d33473b4d5a538ce1cae"
+      },
+      {
+        "path": "源码/浏览器/回炉.mjs",
+        "size": 12930,
+        "sha256": "b8d6542df73cfea7ed84378ba0056269d44088a961bb521f759f26f74fa856dc"
+      },
+      {
+        "path": "源码/浏览器/会话.mjs",
+        "size": 1360,
+        "sha256": "ceac31e8c925efd3bd22d866eeaf0db812e6a47af6c71d61d23158d8bf7ecb16"
+      },
+      {
+        "path": "源码/浏览器/讲弹层.mjs",
+        "size": 7231,
+        "sha256": "0eaf223f8bfcf5c2c5bacd938def0fbf1a265e48ce85f2e7b6559bd78c6f9a5a"
+      },
+      {
+        "path": "源码/浏览器/卡点.mjs",
+        "size": 17690,
+        "sha256": "7cdc261ffee82ef86137566075136c33f11f8a825147873ebbdf9696047c246b"
+      },
+      {
+        "path": "源码/浏览器/筛选.mjs",
+        "size": 7811,
+        "sha256": "35bc1515d1bc3ddf6dcf67e484012c464b17d8f7c8c3fadd4ab54da2b825e795"
+      },
+      {
+        "path": "源码/浏览器/外壳.mjs",
+        "size": 2490,
+        "sha256": "219d15eaea4a5ebb5bbd16daae93e33e441f9b7865ae6d55afd928f11efb7a55"
+      },
+      {
+        "path": "源码/浏览器/学习操作.mjs",
+        "size": 6133,
+        "sha256": "4e3cf656676fdb91057a04dcb245266578f5b737146d7f791aadd895729fd7de"
+      },
+      {
+        "path": "源码/浏览器/运行时.mjs",
+        "size": 2274,
+        "sha256": "c8d721d597e955cd22d92188ab481dec8fe87ee325f987c377ec5839d7bc5dcc"
+      },
+      {
+        "path": "源码/浏览器/战报.mjs",
+        "size": 10061,
+        "sha256": "9ad616233f6560264d0343af3049b85830114f18465841e43883032b44742dc2"
+      },
+      {
+        "path": "源码/浏览器/自测.mjs",
+        "size": 57338,
+        "sha256": "c8182e07f866a7fcd25558280f4beec8677687e126b21a9b6658fd9ac94f0833"
+      },
+      {
+        "path": "源码/浏览器/组合.mjs",
+        "size": 1015,
+        "sha256": "97b8f243cc9e84f36442a3f309526e3837ca45357d9c646b964acf505e0c4e31"
+      },
+      {
+        "path": "源码/路径.mjs",
+        "size": 248,
+        "sha256": "d857f629fcfab23a76562213e0041ed317f57f828cf24c98c42d05f7f9fc4873"
+      },
+      {
+        "path": "源码/模板/弹层.mjs",
+        "size": 3429,
+        "sha256": "a03af45745b6f02aee804e3d02eac34dc07ca653e7066b59f2475bf3f4971da1"
+      },
+      {
+        "path": "源码/模板/文档.mjs",
+        "size": 269,
+        "sha256": "6f4cd4c501b165f94ff5c10d5b3c05081e63f144ce0d126328a74ff2cfade380"
+      },
+      {
+        "path": "源码/模板/页头.mjs",
+        "size": 7672,
+        "sha256": "2cb24b3a474a5a51265f40cf315ce7746eaf688b828c555ce5177c564891b27e"
+      },
+      {
+        "path": "源码/模板/作战台.mjs",
+        "size": 21239,
+        "sha256": "ee40d12f777859e59f6e101b142e846a16a73763f780877a786949d26e74028d"
+      },
+      {
+        "path": "源码/内容/覆盖.mjs",
+        "size": 2518,
+        "sha256": "9b3bbb467e13d44e8071cb5380c49d803075b954680a109f193c9e399e058dd4"
+      },
+      {
+        "path": "源码/内容/计划.mjs",
+        "size": 1376,
+        "sha256": "dae0b408dc2861d49f87c934be4c52ca6c9b95279dfe8605c4644f825e8c51e9"
+      },
+      {
+        "path": "源码/内容/九面.mjs",
+        "size": 4553,
+        "sha256": "57ec5f92b9b04914f746a7a8983fa157aa6a384f82a79a9240e04b50e4db1f8b"
+      },
+      {
+        "path": "源码/内容/考法.mjs",
+        "size": 7714,
+        "sha256": "83817888ed500b1519662bb76b7feca12a8b65e180e87c32347d1e458b7c80ee"
+      },
+      {
+        "path": "源码/数据/读取.mjs",
+        "size": 3269,
+        "sha256": "c7ae94613d9081b680d1051cb0cf6e0473836ea970a6eaf6eb5f4eb0a3f9ce22"
+      },
+      {
+        "path": "源码/数据/统计.mjs",
+        "size": 2479,
+        "sha256": "76f9b52e9125f6bc1b822b5ff34d124f5025ebcc70726dc5e6835eca7a8c46d3"
+      },
+      {
+        "path": "源码/样式/页面.mjs",
+        "size": 45761,
+        "sha256": "e05414f3257cc5abf5485bc5437c97e0c67a6381ea9b28bbf5d9832b52440b36"
+      },
+      {
+        "path": "build-preview-v2.mjs",
+        "size": 290,
+        "sha256": "97eb236a6b8fcdeaf2d04c82c0020b008d97c040c4529944dfa31c0431681240"
+      },
+      {
+        "path": "check-preview-v2.mjs",
+        "size": 89405,
+        "sha256": "30e7ca5bc08844eaaa491ea8b359d0b4bb6bf7611d80fd54c419dc8716d938bd"
+      },
+      {
+        "path": "curation.mjs",
+        "size": 178687,
+        "sha256": "2ff1acb3d6b194c178156a34441db2b98023b7f051e51577548e7d5ccd77dc94"
+      },
+      {
+        "path": "essence.mjs",
+        "size": 16514,
+        "sha256": "e0aa8f19cbfd4d91f462a4d42a8f3888677fbb29246ffdf9b2b45a570e12efe6"
+      },
+      {
+        "path": "index.html",
+        "size": 11648100,
+        "sha256": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684"
+      },
+      {
+        "path": "quality-review-v48.json",
+        "size": 318388,
+        "sha256": "21b9577a3e2aece5aaff98e203ccfe3fd5fd868f8fccbe103941b4a24931efbe"
+      },
+      {
+        "path": "quality-review-v52.json",
+        "size": 330491,
+        "sha256": "74971ff0ea80b4f351ae7350bce744fe33f6451ebe6569fe0df8a2e1510b7ab9"
+      },
+      {
+        "path": "quality-review.mjs",
+        "size": 70061,
+        "sha256": "022d1bbbdb6e167bf94aca52f3d2f79167f97f596ba133b0c5eaead3e5767bb3"
+      },
+      {
+        "path": "report.json",
+        "size": 11107,
+        "sha256": "a65b54be920c788b36f01f74b4b8fd75c87fb10bf8bc56c7fd8685d262127980"
+      },
+      {
+        "path": "skill/p209-split-maintain/pitfalls.md",
+        "size": 4386,
+        "sha256": "05cda245ca9bab28c81433b8666c2343705b60c769b98b9f4340ee518e336a63"
+      },
+      {
+        "path": "skill/p209-split-maintain/scripts/重建并校验.mjs",
+        "size": 4424,
+        "sha256": "4b79de0e536d8fac1b50faaf4790b48a2da2eec0d7c49f2a46651f2324bf8b02"
+      },
+      {
+        "path": "skill/p209-split-maintain/SKILL.md",
+        "size": 4402,
+        "sha256": "256faba02a5303b2e5d903a404d3583e31fc0ef17f4778888ca7b4abfe938ea2"
+      },
+      {
+        "path": "skill/p209-split-maintain/workflow.md",
+        "size": 5060,
+        "sha256": "b324bf32fe2384adb8c9d24de7b2efc6ef31600c4c2c437be19d5b2c19f8f522"
+      }
+    ]
+  },
+  "zipVsDir": {
+    "identical": true,
+    "identicalCount": 46,
+    "onlyInZip": [],
+    "onlyInDir": [],
+    "mismatches": [],
+    "zipDirs": []
+  },
+  "diffVsFormalV51": {
+    "formalFileCount": 45,
+    "formalTreeSha256": "a4b9db76cb621a3721036bab75062ff6b5f1d3acaa37b81fd93b98fc0b1f9623",
+    "deliveryFileCount": 46,
+    "addedCount": 1,
+    "added": [
+      "quality-review-v52.json"
+    ],
+    "removedCount": 0,
+    "removed": [],
+    "modifiedCount": 25,
+    "modified": [
+      "check-preview-v2.mjs",
+      "curation.mjs",
+      "index.html",
+      "quality-review.mjs",
+      "report.json",
+      "skill/p209-split-maintain/SKILL.md",
+      "skill/p209-split-maintain/pitfalls.md",
+      "skill/p209-split-maintain/scripts/重建并校验.mjs",
+      "skill/p209-split-maintain/workflow.md",
+      "拆分映射表.md",
+      "源码/报告/内部检查.mjs",
+      "源码/报告/写出.mjs",
+      "源码/报告/报告.mjs",
+      "源码/样式/页面.mjs",
+      "源码/模板/作战台.mjs",
+      "源码/模板/页头.mjs",
+      "源码/浏览器/分区事件.mjs",
+      "源码/浏览器/回炉.mjs",
+      "源码/浏览器/备份.mjs",
+      "源码/浏览器/备份事件.mjs",
+      "源码/浏览器/学习操作.mjs",
+      "源码/浏览器/自测.mjs",
+      "源码/浏览器/讲弹层.mjs",
+      "源码/浏览器/运行时.mjs",
+      "验证日志.md"
+    ],
+    "unchangedCount": 20,
+    "unchanged": [
+      "build-preview-v2.mjs",
+      "essence.mjs",
+      "quality-review-v48.json",
+      "源码/内容/九面.mjs",
+      "源码/内容/考法.mjs",
+      "源码/内容/覆盖.mjs",
+      "源码/内容/计划.mjs",
+      "源码/数据/统计.mjs",
+      "源码/数据/读取.mjs",
+      "源码/模板/弹层.mjs",
+      "源码/模板/文档.mjs",
+      "源码/浏览器/会话.mjs",
+      "源码/浏览器/卡点.mjs",
+      "源码/浏览器/外壳.mjs",
+      "源码/浏览器/存储.mjs",
+      "源码/浏览器/战报.mjs",
+      "源码/浏览器/筛选.mjs",
+      "源码/浏览器/组合.mjs",
+      "源码/编排.mjs",
+      "源码/路径.mjs"
+    ],
+    "docClaim": {
+      "modified": 25,
+      "added": 1,
+      "removed": 0,
+      "total": 46
+    },
+    "docExpectedModified": [
+      "check-preview-v2.mjs",
+      "curation.mjs",
+      "index.html",
+      "quality-review.mjs",
+      "report.json",
+      "skill/p209-split-maintain/SKILL.md",
+      "skill/p209-split-maintain/pitfalls.md",
+      "skill/p209-split-maintain/scripts/重建并校验.mjs",
+      "skill/p209-split-maintain/workflow.md",
+      "拆分映射表.md",
+      "源码/报告/内部检查.mjs",
+      "源码/报告/写出.mjs",
+      "源码/报告/报告.mjs",
+      "源码/样式/页面.mjs",
+      "源码/模板/作战台.mjs",
+      "源码/模板/页头.mjs",
+      "源码/浏览器/分区事件.mjs",
+      "源码/浏览器/回炉.mjs",
+      "源码/浏览器/备份.mjs",
+      "源码/浏览器/备份事件.mjs",
+      "源码/浏览器/学习操作.mjs",
+      "源码/浏览器/自测.mjs",
+      "源码/浏览器/讲弹层.mjs",
+      "源码/浏览器/运行时.mjs",
+      "验证日志.md"
+    ],
+    "missingFromExpectedModified": [],
+    "extraModified": []
+  },
+  "artifacts": {
+    "index": {
+      "size": 11648100,
+      "sha256": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684"
+    },
+    "report": {
+      "size": 11107,
+      "sha256": "a65b54be920c788b36f01f74b4b8fd75c87fb10bf8bc56c7fd8685d262127980"
+    },
+    "qualityV52": {
+      "size": 330491,
+      "sha256": "74971ff0ea80b4f351ae7350bce744fe33f6451ebe6569fe0df8a2e1510b7ab9"
+    },
+    "qualityV48": {
+      "size": 318388,
+      "sha256": "21b9577a3e2aece5aaff98e203ccfe3fd5fd868f8fccbe103941b4a24931efbe"
+    }
+  },
+  "indexMarkers": {
+    "A": {
+      "data-ov-rev-future": 9,
+      "提前练": 2,
+      "reviewMode": 25
+    },
+    "B": {
+      "p2-ov-boardsubj": 10,
+      "data-ov-board-subj": 21,
+      "p2-ov-boards": 53
+    },
+    "C": {
+      "p2-bk-withview": 4,
+      "不含筛选条件": 2,
+      "含筛选条件": 4,
+      "buildBackup(opts)": 1
+    },
+    "D": {
+      "data-audit-kind=\"batch12\"": 20,
+      "data-audit-fact=\"264\"": 1,
+      "data-audit-batch12=\"20\"": 1,
+      "第十二批": 5
+    }
+  },
+  "qualityReview": {
+    "schema": "p209-quality-review/v12",
+    "generatedAt": "2026-12-30",
+    "topKeys": [
+      "schema",
+      "generatedAt",
+      "scope",
+      "total",
+      "summary",
+      "long",
+      "variant",
+      "spotChecks",
+      "secondBatch",
+      "thirdBatch",
+      "fourthBatch",
+      "fifthBatch",
+      "sixthBatch",
+      "seventhBatch",
+      "eighthBatch",
+      "ninthBatch",
+      "tenthBatch",
+      "eleventhBatch",
+      "twelfthBatch",
+      "records"
+    ],
+    "total": 825,
+    "summary": {
+      "structureChecked": 825,
+      "long": 19,
+      "wordingVariant": 15,
+      "priorityChecked": 34,
+      "spotChecked": 10,
+      "secondBatch": 20,
+      "thirdBatch": 20,
+      "fourthBatch": 20,
+      "fifthBatch": 20,
+      "sixthBatch": 20,
+      "seventhBatch": 20,
+      "eighthBatch": 20,
+      "ninthBatch": 20,
+      "tenthBatch": 20,
+      "eleventhBatch": 20,
+      "twelfthBatch": 20,
+      "factChecked": 264,
+      "structuralOnly": 561,
+      "defects": 0,
+      "verdictCounts": {
+        "pass": 264
+      }
+    },
+    "twelfthBatchCount": 20,
+    "twelfthBatchKeys": [
+      "category",
+      "core",
+      "id",
+      "len",
+      "level",
+      "name",
+      "note",
+      "subject",
+      "verdict"
+    ],
+    "twelfthBatchCategories": [
+      "twelfth-batch"
+    ],
+    "twelfthBatchVerdicts": [
+      "pass"
+    ],
+    "twelfthBatchHasFactReviewField": false,
+    "recordsCount": 825,
+    "recordsStructure": {
+      "pass": 825
+    },
+    "recordsFactReview": {
+      "structural-only": 561,
+      "fifth-batch-checked": 20,
+      "tenth-batch-checked": 20,
+      "eighth-batch-checked": 20,
+      "seventh-batch-checked": 20,
+      "twelfth-batch-checked": 20,
+      "fourth-batch-checked": 20,
+      "ninth-batch-checked": 20,
+      "priority-checked": 34,
+      "sixth-batch-checked": 20,
+      "third-batch-checked": 20,
+      "eleventh-batch-checked": 20,
+      "second-batch-checked": 20,
+      "spot-checked": 10
+    },
+    "twelfthBatchRecordIds": [
+      "P206-EXAM-0063",
+      "P206-EXAM-0065",
+      "P206-EXAM-0098",
+      "P206-EXAM-0099",
+      "P206-EXAM-0105",
+      "P206-EXAM-0153",
+      "P206-EXAM-0157",
+      "P206-EXAM-0177",
+      "P206-EXAM-0184",
+      "P206-EXAM-0190",
+      "P206-EXAM-0269",
+      "P206-EXAM-0289",
+      "P206-EXAM-0292",
+      "P206-EXAM-0300",
+      "P206-EXAM-0301",
+      "P206-EXAM-0302",
+      "P206-EXAM-0308",
+      "P206-EXAM-0329",
+      "P206-EXAM-0330",
+      "P206-EXAM-0338"
+    ],
+    "twelfthBatchIds": [
+      "P206-EXAM-0063",
+      "P206-EXAM-0065",
+      "P206-EXAM-0098",
+      "P206-EXAM-0099",
+      "P206-EXAM-0105",
+      "P206-EXAM-0153",
+      "P206-EXAM-0157",
+      "P206-EXAM-0177",
+      "P206-EXAM-0184",
+      "P206-EXAM-0190",
+      "P206-EXAM-0269",
+      "P206-EXAM-0289",
+      "P206-EXAM-0292",
+      "P206-EXAM-0300",
+      "P206-EXAM-0301",
+      "P206-EXAM-0302",
+      "P206-EXAM-0308",
+      "P206-EXAM-0329",
+      "P206-EXAM-0330",
+      "P206-EXAM-0338"
+    ],
+    "correctedEntries": {
+      "P206-EXAM-0289": {
+        "verdict": "pass",
+        "note": "预审发现只解 f′(x)>0 不能单独保证得到最大递增区间，已补临界点连接复核与定义判号；独立区间仍不用并集拼接，复审通过。"
+      },
+      "P206-EXAM-0292": {
+        "verdict": "pass",
+        "note": "预审发现“f′≥0 且不恒为 0”未限定范围，可能误容纳常数段；已改为“任何子区间上不恒为 0”，与严格递增定义一致，复审通过。"
+      },
+      "P206-EXAM-0302": {
+        "verdict": "pass",
+        "note": "预审发现“开区间端点取不到只能写下确界”概括过宽，已限定为下确界仅在取不到的端点趋近，并明确区间内部仍可能取到最小值；复审通过。"
+      },
+      "P206-EXAM-0308": {
+        "verdict": "pass",
+        "note": "预审补清后对照原卡单调性/单调区间边界，收紧并集禁忌：彼此独立且不能保持同一单调性的区间分别写，不作并集拼接；复审通过。"
+      },
+      "P206-EXAM-0177": {
+        "verdict": "pass",
+        "note": "预审建议补全稳态口径，已纳入“成分和理化性质”及神经—体液—免疫调节网络；内环境是细胞生存的直接环境，动态平衡并非固定不变，复审通过。"
+      }
+    },
+    "preReviewNoteIds": [
+      "P206-EXAM-0177",
+      "P206-EXAM-0289",
+      "P206-EXAM-0292",
+      "P206-EXAM-0302",
+      "P206-EXAM-0308"
+    ]
+  },
+  "originalHashAudit": {
+    "exists": true,
+    "rows": 74,
+    "mismatches": [],
+    "missing": []
+  },
+  "rollbackAnchors": {
+    "A": [
+      {
+        "file": "源码/浏览器/回炉.mjs",
+        "needle": "futItems",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/回炉.mjs",
+        "needle": "reviewMode",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/讲弹层.mjs",
+        "needle": "showTalk",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/讲弹层.mjs",
+        "needle": "closeTalk",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/学习操作.mjs",
+        "needle": "earlyFuture",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/分区事件.mjs",
+        "needle": "data-ov-rev-future",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/自测.mjs",
+        "needle": "future-click",
+        "found": true
+      }
+    ],
+    "B": [
+      {
+        "file": "源码/模板/作战台.mjs",
+        "needle": "p2-ov-boardsubj",
+        "found": true
+      },
+      {
+        "file": "源码/模板/作战台.mjs",
+        "needle": "p2-ov-boards",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/回炉.mjs",
+        "needle": "aria-label",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/分区事件.mjs",
+        "needle": "p2-ov-boardsubj",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/分区事件.mjs",
+        "needle": "p2-ov-boards",
+        "found": true
+      },
+      {
+        "file": "源码/样式/页面.mjs",
+        "needle": ".p2-bkview",
+        "found": true
+      }
+    ],
+    "C": [
+      {
+        "file": "源码/浏览器/备份.mjs",
+        "needle": "buildBackup(opts)",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/备份.mjs",
+        "needle": "includeView",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/备份事件.mjs",
+        "needle": "不含筛选条件",
+        "found": true
+      },
+      {
+        "file": "源码/模板/作战台.mjs",
+        "needle": "p2-bk-withview",
+        "found": true
+      },
+      {
+        "file": "源码/样式/页面.mjs",
+        "needle": ".p2-bkview",
+        "found": true
+      }
+    ],
+    "D": [
+      {
+        "file": "源码/浏览器/自测.mjs",
+        "needle": "backup-view-option",
+        "found": true
+      },
+      {
+        "file": "源码/浏览器/自测.mjs",
+        "needle": "board-keyboard",
+        "found": true
+      },
+      {
+        "file": "源码/报告/报告.mjs",
+        "needle": "twelfthBatchCorrectedIds",
+        "found": true
+      },
+      {
+        "file": "源码/报告/写出.mjs",
+        "needle": "quality-review-v52.json",
+        "found": true
+      },
+      {
+        "file": "源码/报告/内部检查.mjs",
+        "needle": "qualityReview264",
+        "found": true
+      }
+    ]
+  },
+  "missingInCheck": {
+    "mainGuardOrRoundGate": []
+  },
+  "internalCheckStatic": {
+    "count": 47,
+    "v52Keys": [
+      "v52FutureClick",
+      "v52BoardKeyboard",
+      "v52BackupOption",
+      "v52QualityReview"
+    ],
+    "hasQualityReview244": false,
+    "hasQualityReview264": true
+  },
+  "selftestMarkers": {
+    "futureClick": true,
+    "boardKeyboard": true,
+    "backupViewOption": true
+  },
+  "publicCheckStatic": {
+    "v5.2 未来预告直达回炉": true,
+    "v5.2 薄弱板块键盘": true,
+    "v5.2 备份筛选可选": true,
+    "v5.2 质量事实审校 244→264": true,
+    "v5.2 维护 Skill 与一键门禁同步": true
+  },
+  "doc": {
+    "size": 26323,
+    "sha256": "21618491f89a580b310bc453102da228f1a7b4f0c2dc6cd8bccbee1400615e75",
+    "keyClaims": {
+      "zipFiles": 46,
+      "zipBytes": 1291831,
+      "version": "v5.2",
+      "schema": "p209-exam-fusion/v5.2",
+      "internalChecks": 47,
+      "publicChecks": 44,
+      "changedFiles": 25,
+      "addedFiles": 1,
+      "totalFiles": 46,
+      "qualitySchema": "p209-quality-review/v12",
+      "factChecked": 264,
+      "structuralOnly": 561,
+      "defects": 0,
+      "twelfthBatch": 20
+    }
+  },
+  "verdict": "PASS",
+  "errorCount": 0,
+  "warningCount": 1,
+  "summary": {
+    "zipVsDir": "一致（46/46 逐文件 SHA-256 相同）",
+    "diffVsFormal": "相对正式 v5.1（45 文件）实际：改 25、增 1、删 0、未变 20；交付说明声明 25 改/1 增/0 删/46 合计。",
+    "report": {
+      "version": "v5.2",
+      "schema": "p209-exam-fusion/v5.2",
+      "shaOk": true,
+      "bytesOk": true
+    },
+    "quality": {
+      "schema": "p209-quality-review/v12",
+      "factChecked": 264,
+      "structuralOnly": 561,
+      "twelfthBatch": 20,
+      "summaryOk": true
+    },
+    "originalHash": {
+      "rows": 74,
+      "mismatches": 0,
+      "missing": 0
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "shouzhong/p200/p209-v52-formal-content-compat/v0.1",
+  "generatedAt": "2026-12-30T08:15:41.813Z",
+  "returnDir": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件",
+  "patchId": "p209-v52-formal-content-compat-v1",
+  "target": "check-preview-v2.mjs",
+  "formalBefore": {
+    "files": 45,
+    "bytes": 12568114,
+    "aggregate": "b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31",
+    "matchesBaseline": true
+  },
+  "formalAfter": {
+    "files": 45,
+    "bytes": 12568114,
+    "aggregate": "b90c97c9a42862de55082afab8c052a06064889a6aaa774c6a136d6b36db0a31"
+  },
+  "runDir": "已清理临时隔离目录（不写正式 v2-split，不写回件）",
+  "beforePatch": {
+    "exit": 1,
+    "error": null,
+    "bytes": null,
+    "sha256": null,
+    "passCount": null,
+    "failCount": "2",
+    "failLines": [
+      "  FAIL 源统计与 meta 一致：7934 切片 / 1802 模板段 / 最长 118 / 超 120=0 / stepsMissing=13 / examplesMissing=192 → Expected values to be strictly equal:",
+      "  FAIL 编校修逐条核源：23 条字段回填全部是原卡原文子串（名字修来源 original.value），2 条引号替换后字段零不配平 → P206-EXAM-0580 原卡中找不到待修串：「负载增大」指电阻减小还是增大」",
+      "check-preview-v2: FAIL（通过 42，失败 2）",
+      "  - 源统计与 meta 一致：7934 切片 / 1802 模板段 / 最长 118 / 超 120=0 / stepsMissing=13 / examplesMissing=192 → Expected values to be strictly equal:",
+      "  - 编校修逐条核源：23 条字段回填全部是原卡原文子串（名字修来源 original.value），2 条引号替换后字段零不配平 → P206-EXAM-0580 原卡中找不到待修串：「负载增大」指电阻减小还是增大」"
+    ],
+    "tail": [
+      "  PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未完成：已清 1 / 4 条」与「继续今日清单（剩 3 条）」→点继续打开补位后第 1 条并回显上次卡点→依次清 3 条到 4/4、今日战报 4 条→关闭弹层点「收尾上次连讲（已清完）」显示「上次连讲完成：4 / 4 条卡点已清」并清除续接键→校验 7 天柱状条（今日高亮 4 条、roving tabindex 只在今日柱）与可折叠明细、buildTodaySummary 含今日 4 条/近 7 天 4 条/卡点已清空、buildTodaySummaryMarkdown 含标题/今日已清/近 7 天表格/今天行/收工句、复制 Markdown 按钮存在→点今日柱展开当天已清 4 条明细（含交集运算与「（今天）」、柱高亮 aria-pressed）再点收起→键盘 ← 到昨天零条提示并回焦、→ 回今天、Home 到 7 天前、End 回今天、Esc 收起回焦今日柱→导出备份快照校验 4 条 ok＋4 条今日流水（version 5.1，带 view 筛选记忆）→清空状态后 7 天柱状条归零、粘贴备份点「导入合并」恢复 4 条 ok、进度已讲出 4、今日战报 4 条与成功提示（筛选记忆随备份恢复）→重标数学 2 条/物理 1 条：选数学出现「清空数学卡点」、点一下弹两步确认栏、取消保留 2 条、再确认清空数学 2 条且物理 1 条卡点/已讲出 1/今日战报 1 条保留、清空回执出现并在切到物理后清除→回全部出现「清空全部卡点」、点一下弹确认栏（文案含已讲出、自测记录与今日战报保留）、取消保留、再确认清空全部 1 条且已讲出 1/今日战报 1 条保留、回执与无卡点状态、按钮消失→v4.9 五区键盘切区（→ 今日/End 审校/Home 总览/← 环回审校并回焦）→历史 2 天清题按 1/3/7 天间隔到期为今天（回炉 1 条），点回炉打开弹层显示「集合、逻辑与数系」「同板块 14 条」「今天回炉」并切我先讲→点同板块切到全库数学 SX-B01 筛选 14 条→清板块筛选回数学 76 条→总览薄弱板块显示 WL-B02 振动与波「卡 1 / 36」，切到全部 36 组后按物理过滤仅显示物理板块、再切回全部，点入物理 WL-B02 显示 36 条→回总览点数学科卡回数学 76 条→Markdown 含 YAML frontmatter type/date/tags/review_due 与任务清单→卡点清零、筛选与五区复位，data-selftest=ok 且无未捕获错误",
+      "  PASS 原卡本义完整边界（v3.4）：540 条含分号的多重边界整句保留，不再截到分号前；提取文本逐条为 original.value 子串且止于句号",
+      "check-preview-v2: FAIL（通过 42，失败 2）",
+      "  - 源统计与 meta 一致：7934 切片 / 1802 模板段 / 最长 118 / 超 120=0 / stepsMissing=13 / examplesMissing=192 → Expected values to be strictly equal:",
+      "7896 !== 7934",
+      "  - 编校修逐条核源：23 条字段回填全部是原卡原文子串（名字修来源 original.value），2 条引号替换后字段零不配平 → P206-EXAM-0580 原卡中找不到待修串：「负载增大」指电阻减小还是增大」"
+    ],
+    "tries": [
+      {
+        "exit": 1,
+        "passCount": null,
+        "failCount": "2",
+        "transientEdgeNull": false
+      }
+    ]
+  },
+  "afterPatch": {
+    "exit": 0,
+    "error": null,
+    "bytes": null,
+    "sha256": null,
+    "passCount": "44",
+    "failCount": null,
+    "failLines": [],
+    "tail": [
+      "    渲染器：Edge",
+      "  PASS DOM 渲染（Edge 优先、Edge 零输出时 Electron 备用并如实打印）：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」",
+      "    渲染器：Edge",
+      "  PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未完成：已清 1 / 4 条」与「继续今日清单（剩 3 条）」→点继续打开补位后第 1 条并回显上次卡点→依次清 3 条到 4/4、今日战报 4 条→关闭弹层点「收尾上次连讲（已清完）」显示「上次连讲完成：4 / 4 条卡点已清」并清除续接键→校验 7 天柱状条（今日高亮 4 条、roving tabindex 只在今日柱）与可折叠明细、buildTodaySummary 含今日 4 条/近 7 天 4 条/卡点已清空、buildTodaySummaryMarkdown 含标题/今日已清/近 7 天表格/今天行/收工句、复制 Markdown 按钮存在→点今日柱展开当天已清 4 条明细（含交集运算与「（今天）」、柱高亮 aria-pressed）再点收起→键盘 ← 到昨天零条提示并回焦、→ 回今天、Home 到 7 天前、End 回今天、Esc 收起回焦今日柱→导出备份快照校验 4 条 ok＋4 条今日流水（version 5.1，带 view 筛选记忆）→清空状态后 7 天柱状条归零、粘贴备份点「导入合并」恢复 4 条 ok、进度已讲出 4、今日战报 4 条与成功提示（筛选记忆随备份恢复）→重标数学 2 条/物理 1 条：选数学出现「清空数学卡点」、点一下弹两步确认栏、取消保留 2 条、再确认清空数学 2 条且物理 1 条卡点/已讲出 1/今日战报 1 条保留、清空回执出现并在切到物理后清除→回全部出现「清空全部卡点」、点一下弹确认栏（文案含已讲出、自测记录与今日战报保留）、取消保留、再确认清空全部 1 条且已讲出 1/今日战报 1 条保留、回执与无卡点状态、按钮消失→v4.9 五区键盘切区（→ 今日/End 审校/Home 总览/← 环回审校并回焦）→历史 2 天清题按 1/3/7 天间隔到期为今天（回炉 1 条），点回炉打开弹层显示「集合、逻辑与数系」「同板块 14 条」「今天回炉」并切我先讲→点同板块切到全库数学 SX-B01 筛选 14 条→清板块筛选回数学 76 条→总览薄弱板块显示 WL-B02 振动与波「卡 1 / 36」，切到全部 36 组后按物理过滤仅显示物理板块、再切回全部，点入物理 WL-B02 显示 36 条→回总览点数学科卡回数学 76 条→Markdown 含 YAML frontmatter type/date/tags/review_due 与任务清单→卡点清零、筛选与五区复位，data-selftest=ok 且无未捕获错误",
+      "  PASS 原卡本义完整边界（v3.4）：540 条含分号的多重边界整句保留，不再截到分号前；提取文本逐条为 original.value 子串且止于句号",
+      "check-preview-v2: PASS（44 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 审校 264 条 0 缺陷（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20 + 第五批 20 + 第六批 20 + 第七批 20 + 第八批 20 + 第九批 20 + 第十批 20 + 第十一批 20 + 第十二批 20，化学 15/15 全审）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿分层收束 + 分层自测 3 条达标线×3 档 + 自测卡点 rubric 条目沉淀 + 错因训练闭环（按科看卡点只练/连讲按科限定 / 单科与全部两步确认清卡 / Top 卡点筛选 / 只练卡点 / 卡点连讲 / 今日先清 3 条双模式：全局 Top3 与按科各 1 条 / 清空自动补位徽章＋提示＋并入连讲 / 今日清单与按科清单双会话跨刷新续接 / 近 7 天柱状战报点柱看当天明细＋键盘 ← → / Home / End 切天与 Esc 收起＋折叠明细＋复制今日小结＋复制 Markdown 小结＋今日已清 / 学习档案导出备份＋导入合并恢复）+ 五区分层信息布局（APG Tabs 键盘切区 / 默认总览 / 其余四区 hidden）+ 36 板块数据互联（825 行带 boardId 与板块名 / 薄弱板块 Top5 / 全库板块筛选 / 弹层同板块联动 / 1·3·7 天回炉队列）+ 开源消化（FSRS / APG Tabs / Shneiderman / Obsidian Daily Note / Anthropic Skills / 高考公开数据集线索；Markdown YAML frontmatter）+ 825 六段 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / 11647438 B）"
+    ],
+    "tries": [
+      {
+        "exit": 0,
+        "passCount": "44",
+        "failCount": null,
+        "transientEdgeNull": false
+      }
+    ]
+  },
+  "patchApplied": true,
+  "verdict": "PASS",
+  "reasons": [],
+  "bundledBuild": {
+    "exit": 0,
+    "error": null,
+    "bytes": "11648100",
+    "sha256": "f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684",
+    "passCount": null,
+    "failCount": null,
+    "failLines": [],
+    "tail": [
+      "P-209 v5.2 preview written: bytes=11648100 sha256=f8547d7c83f675a21efcbfcd21d192bf7798c929a2aa9c57a8758c1b6097c684 daysLeft=26 methods=825 boards=35 missingRows=204 essence={\"total\":825,\"withEssence\":825,\"withPath\":825,\"fromSteps\":812,\"curatedFallback\":13,\"gap\":0,\"withAngles\":825,\"withTraps\":825,\"withMothers\":825,\"examplesMissing\":192,\"authored\":825,\"withSourceMeaning\":825,\"withCoord\":825,\"coordBoundary\":825,\"maxEssenceLength\":125,\"maxEssenceId\":\"P206-EXAM-0814\"} lecture={\"total\":825,\"withScript\":825,\"gap\":0,\"curatedNote\":13,\"exampleMissing\":192,\"authored\":825,\"withSourceMeaning\":825,\"withCoord\":825,\"coordBoundary\":825,\"minChars\":617,\"maxChars\":1099,\"maxCharsId\":\"P206-EXAM-0759\",\"medianChars\":734,\"paragraphs6\":825,\"withLevelClosing\":825,\"closingByLevel\":{\"必掌握\":572,\"掌握\":149,\"了解\":104}} curation={\"fieldFixed\":23,\"textFixed\":2,\"nameFixed\":4,\"authored\":825} coverage={\"total\":825,\"authored\":825,\"mustTotal\":572,\"mustAuthored\":572,\"remaining\":0,\"bySubject\":{\"语文\":{\"total\":46,\"authored\":46,\"mustTotal\":38,\"mustAuthored\":38},\"数学\":{\"total\":76,\"authored\":76,\"mustTotal\":48,\"mustAuthored\":48},\"英语\":{\"total\":68,\"authored\":68,\"mustTotal\":45,\"mustAuthored\":45},\"物理\":{\"total\":363,\"authored\":363,\"mustTotal\":255,\"mustAuthored\":255},\"化学\":{\"total\":15,\"authored\":15,\"mustTotal\":13,\"mustAuthored\":13},\"生物\":{\"total\":251,\"authored\":251,\"mustTotal\":169,\"mustAuthored\":169},\"未分科\":{\"total\":6,\"authored\":6,\"mustTotal\":4,\"mustAuthored\":4}},\"byLevel\":{\"必掌握\":{\"total\":572,\"authored\":572},\"掌握\":{\"total\":149,\"authored\":149},\"了解\":{\"total\":104,\"authored\":104}}} quality={\"total\":825,\"withCore\":825,\"unique\":825,\"duplicates\":0,\"empty\":0,\"minLen\":33,\"p25Len\":56,\"medianLen\":62,\"p75Len\":71,\"maxLen\":129,\"avgLen\":64.9,\"over100\":19,\"placeholders\":0,\"badEnd\":0,\"unbalanced\":0} review={\"structureChecked\":825,\"long\":19,\"wordingVariant\":15,\"priorityChecked\":34,\"spotChecked\":10,\"secondBatch\":20,\"thirdBatch\":20,\"fourthBatch\":20,\"fifthBatch\":20,\"sixthBatch\":20,\"seventhBatch\":20,\"eighthBatch\":20,\"ninthBatch\":20,\"tenthBatch\":20,\"eleventhBatch\":20,\"twelfthBatch\":20,\"factChecked\":264,\"structuralOnly\":561,\"defects\":0,\"verdictCounts\":{\"pass\":264}}",
+      "checks {\"subjects6\":true,\"methodRows825\":true,\"articles825\":true,\"missingPlaceholders218\":true,\"essence825\":true,\"essencePath825\":true,\"essenceCurated13\":true,\"essenceBlocks825\":true,\"lecture825\":true,\"coord825\":true,\"sourceMeaning825\":true,\"authored\":true,\"coverageAll825\":true,\"quality825\":true,\"levelFilter825\":true,\"levelClosing825\":true,\"qualityReview264\":true,\"quizRubric3\":true,\"selfCheckUi\":true,\"gapDrillUi\":true,\"today3Ui\":true,\"chainProgressUi\":true,\"talkLevelUi\":true,\"fieldFix\":true,\"talkUi\":true,\"nineFaces54\":true,\"gapFaces2\":true,\"todayLogUi\":true,\"backupUi\":true,\"weekLogUi\":true,\"weekKeyUi\":true,\"gapSubjectUi\":true,\"gapClearUi\":true,\"zoneLayout\":true,\"dataLink\":true,\"borrowDigest\":true,\"v50Review\":true,\"v50BoardTop\":true,\"v50ViewMemory\":true,\"v51ReviewFlow\":true,\"v51BoardSubject\":true,\"v51BackupView\":true,\"v52FutureClick\":true,\"v52BoardKeyboard\":true,\"v52BackupOption\":true,\"v52QualityReview\":true,\"noExternal\":true}"
+    ]
+  },
+  "bundledBeforePatch": {
+    "exit": 0,
+    "error": null,
+    "bytes": null,
+    "sha256": null,
+    "passCount": "44",
+    "failCount": null,
+    "failLines": [],
+    "tail": [
+      "    渲染器：Edge",
+      "  PASS DOM 渲染（Edge 优先、Edge 零输出时 Electron 备用并如实打印）：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」",
+      "    渲染器：Edge",
+      "  PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未完成：已清 1 / 4 条」与「继续今日清单（剩 3 条）」→点继续打开补位后第 1 条并回显上次卡点→依次清 3 条到 4/4、今日战报 4 条→关闭弹层点「收尾上次连讲（已清完）」显示「上次连讲完成：4 / 4 条卡点已清」并清除续接键→校验 7 天柱状条（今日高亮 4 条、roving tabindex 只在今日柱）与可折叠明细、buildTodaySummary 含今日 4 条/近 7 天 4 条/卡点已清空、buildTodaySummaryMarkdown 含标题/今日已清/近 7 天表格/今天行/收工句、复制 Markdown 按钮存在→点今日柱展开当天已清 4 条明细（含交集运算与「（今天）」、柱高亮 aria-pressed）再点收起→键盘 ← 到昨天零条提示并回焦、→ 回今天、Home 到 7 天前、End 回今天、Esc 收起回焦今日柱→导出备份快照校验 4 条 ok＋4 条今日流水（version 5.1，带 view 筛选记忆）→清空状态后 7 天柱状条归零、粘贴备份点「导入合并」恢复 4 条 ok、进度已讲出 4、今日战报 4 条与成功提示（筛选记忆随备份恢复）→重标数学 2 条/物理 1 条：选数学出现「清空数学卡点」、点一下弹两步确认栏、取消保留 2 条、再确认清空数学 2 条且物理 1 条卡点/已讲出 1/今日战报 1 条保留、清空回执出现并在切到物理后清除→回全部出现「清空全部卡点」、点一下弹确认栏（文案含已讲出、自测记录与今日战报保留）、取消保留、再确认清空全部 1 条且已讲出 1/今日战报 1 条保留、回执与无卡点状态、按钮消失→v4.9 五区键盘切区（→ 今日/End 审校/Home 总览/← 环回审校并回焦）→历史 2 天清题按 1/3/7 天间隔到期为今天（回炉 1 条），点回炉打开弹层显示「集合、逻辑与数系」「同板块 14 条」「今天回炉」并切我先讲→点同板块切到全库数学 SX-B01 筛选 14 条→清板块筛选回数学 76 条→总览薄弱板块显示 WL-B02 振动与波「卡 1 / 36」，切到全部 36 组后按物理过滤仅显示物理板块、再切回全部，点入物理 WL-B02 显示 36 条→回总览点数学科卡回数学 76 条→Markdown 含 YAML frontmatter type/date/tags/review_due 与任务清单→卡点清零、筛选与五区复位，data-selftest=ok 且无未捕获错误",
+      "  PASS 原卡本义完整边界（v3.4）：540 条含分号的多重边界整句保留，不再截到分号前；提取文本逐条为 original.value 子串且止于句号",
+      "check-preview-v2: PASS（44 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 审校 264 条 0 缺陷（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20 + 第五批 20 + 第六批 20 + 第七批 20 + 第八批 20 + 第九批 20 + 第十批 20 + 第十一批 20 + 第十二批 20，化学 15/15 全审）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿分层收束 + 分层自测 3 条达标线×3 档 + 自测卡点 rubric 条目沉淀 + 错因训练闭环（按科看卡点只练/连讲按科限定 / 单科与全部两步确认清卡 / Top 卡点筛选 / 只练卡点 / 卡点连讲 / 今日先清 3 条双模式：全局 Top3 与按科各 1 条 / 清空自动补位徽章＋提示＋并入连讲 / 今日清单与按科清单双会话跨刷新续接 / 近 7 天柱状战报点柱看当天明细＋键盘 ← → / Home / End 切天与 Esc 收起＋折叠明细＋复制今日小结＋复制 Markdown 小结＋今日已清 / 学习档案导出备份＋导入合并恢复）+ 五区分层信息布局（APG Tabs 键盘切区 / 默认总览 / 其余四区 hidden）+ 36 板块数据互联（825 行带 boardId 与板块名 / 薄弱板块 Top5 / 全库板块筛选 / 弹层同板块联动 / 1·3·7 天回炉队列）+ 开源消化（FSRS / APG Tabs / Shneiderman / Obsidian Daily Note / Anthropic Skills / 高考公开数据集线索；Markdown YAML frontmatter）+ 825 六段 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / 11648100 B）"
+    ],
+    "tries": [
+      {
+        "exit": 0,
+        "passCount": "44",
+        "failCount": null,
+        "transientEdgeNull": false
+      }
+    ]
+  },
+  "bundledContent": {
+    "totalRecords": 825,
+    "slices": 7934,
+    "templateParts": 1802
+  },
+  "patchAnchors": {
+    "statsBlock": true,
+    "textReplacementLine": true
+  },
+  "bundledAfterPatch": {
+    "exit": 0,
+    "error": null,
+    "bytes": null,
+    "sha256": null,
+    "passCount": "44",
+    "failCount": null,
+    "failLines": [],
+    "tail": [
+      "    渲染器：Edge",
+      "  PASS DOM 渲染（Edge 优先、Edge 零输出时 Electron 备用并如实打印）：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」",
+      "    渲染器：Edge",
+      "  PASS DOM 自测模式（?selftest=1；Edge/备用 Chromium 由上方渲染器行标明）v5.2（含 future-click / board-keyboard / backup-view-option）：必掌握层先「还卡住」记 3 条卡点并提示→勾满 3/3 后已讲出 1 且卡点清除、今日战报显示「今日已清 1 条」与交集运算→下一条→层级筛选（数学 了解 12 / 掌握 16 / 必掌握 48 → 全部层级+必掌握 572 → 全部层级 825 → 数学 76）→搜索「万有引力定律」→了解层只勾 2/3 标「还卡住」记第 3 条卡点且列表可重讲、按科看卡点切到物理后统计与提示同步、切回全部→审校清单「看卡」自动切全部并打开→只练卡点（仅显示 1 条）→Top 卡点筛选「会辨析」→卡点连讲打开了解层自测并回显上次卡点→补勾+已讲出后卡点清零、显示 0 条且卡点连讲禁用→退出卡点训练回到 825 条→今日先清 3 条（4 条卡点按 必掌握/缺口/最近 排序取前 3，重标卡点后今日战报回 0 条）→按科看卡点数学 2 条/物理 2 条筛选正确→切「按科各 1 条」显示「今日按科先清 2 科」（数学/物理各 1）→切回全局 Top3→按序连讲打开第 1 条并显示已清 0/3→清第 1 条显示 1/4、新补位徽章＋「自动补位 1 条：火箭的质量比」提示且第 4 条自动并入队列、今日战报 1 条→启动按科连讲并验证两套会话并存→模拟刷新后按科显示「按科清单未完成：已清 0 / 2 条」与「继续按科清单（剩 2 条）」→切回全局显示「今日清单未完成：已清 1 / 4 条」与「继续今日清单（剩 3 条）」→点继续打开补位后第 1 条并回显上次卡点→依次清 3 条到 4/4、今日战报 4 条→关闭弹层点「收尾上次连讲（已清完）」显示「上次连讲完成：4 / 4 条卡点已清」并清除续接键→校验 7 天柱状条（今日高亮 4 条、roving tabindex 只在今日柱）与可折叠明细、buildTodaySummary 含今日 4 条/近 7 天 4 条/卡点已清空、buildTodaySummaryMarkdown 含标题/今日已清/近 7 天表格/今天行/收工句、复制 Markdown 按钮存在→点今日柱展开当天已清 4 条明细（含交集运算与「（今天）」、柱高亮 aria-pressed）再点收起→键盘 ← 到昨天零条提示并回焦、→ 回今天、Home 到 7 天前、End 回今天、Esc 收起回焦今日柱→导出备份快照校验 4 条 ok＋4 条今日流水（version 5.1，带 view 筛选记忆）→清空状态后 7 天柱状条归零、粘贴备份点「导入合并」恢复 4 条 ok、进度已讲出 4、今日战报 4 条与成功提示（筛选记忆随备份恢复）→重标数学 2 条/物理 1 条：选数学出现「清空数学卡点」、点一下弹两步确认栏、取消保留 2 条、再确认清空数学 2 条且物理 1 条卡点/已讲出 1/今日战报 1 条保留、清空回执出现并在切到物理后清除→回全部出现「清空全部卡点」、点一下弹确认栏（文案含已讲出、自测记录与今日战报保留）、取消保留、再确认清空全部 1 条且已讲出 1/今日战报 1 条保留、回执与无卡点状态、按钮消失→v4.9 五区键盘切区（→ 今日/End 审校/Home 总览/← 环回审校并回焦）→历史 2 天清题按 1/3/7 天间隔到期为今天（回炉 1 条），点回炉打开弹层显示「集合、逻辑与数系」「同板块 14 条」「今天回炉」并切我先讲→点同板块切到全库数学 SX-B01 筛选 14 条→清板块筛选回数学 76 条→总览薄弱板块显示 WL-B02 振动与波「卡 1 / 36」，切到全部 36 组后按物理过滤仅显示物理板块、再切回全部，点入物理 WL-B02 显示 36 条→回总览点数学科卡回数学 76 条→Markdown 含 YAML frontmatter type/date/tags/review_due 与任务清单→卡点清零、筛选与五区复位，data-selftest=ok 且无未捕获错误",
+      "  PASS 原卡本义完整边界（v3.4）：540 条含分号的多重边界整句保留，不再截到分号前；提取文本逐条为 original.value 子串且止于句号",
+      "check-preview-v2: PASS（44 项；825 讲透 + 825 原卡本义（540 条多重边界整句）+ 825 名师本质句（825/825 全库覆盖，必掌握 572/572）+ 质量体检 825/825 + 审校 264 条 0 缺陷（长句 19 + 措辞变体 15 + 抽查 10 + 第二批 20 + 第三批 20 + 第四批 20 + 第五批 20 + 第六批 20 + 第七批 20 + 第八批 20 + 第九批 20 + 第十批 20 + 第十一批 20 + 第十二批 20，化学 15/15 全审）+ 层级筛选 必掌握 572 / 掌握 149 / 了解 104 + 825 口述稿分层收束 + 分层自测 3 条达标线×3 档 + 自测卡点 rubric 条目沉淀 + 错因训练闭环（按科看卡点只练/连讲按科限定 / 单科与全部两步确认清卡 / Top 卡点筛选 / 只练卡点 / 卡点连讲 / 今日先清 3 条双模式：全局 Top3 与按科各 1 条 / 清空自动补位徽章＋提示＋并入连讲 / 今日清单与按科清单双会话跨刷新续接 / 近 7 天柱状战报点柱看当天明细＋键盘 ← → / Home / End 切天与 Esc 收起＋折叠明细＋复制今日小结＋复制 Markdown 小结＋今日已清 / 学习档案导出备份＋导入合并恢复）+ 五区分层信息布局（APG Tabs 键盘切区 / 默认总览 / 其余四区 hidden）+ 36 板块数据互联（825 行带 boardId 与板块名 / 薄弱板块 Top5 / 全库板块筛选 / 弹层同板块联动 / 1·3·7 天回炉队列）+ 开源消化（FSRS / APG Tabs / Shneiderman / Obsidian Daily Note / Anthropic Skills / 高考公开数据集线索；Markdown YAML frontmatter）+ 825 六段 / 812 原卡步骤 + 13 整理主线 / 54 面 / 2 缺口 / 218 占位 / 11648100 B）"
+    ],
+    "tries": [
+      {
+        "exit": 0,
+        "passCount": "44",
+        "failCount": null,
+        "transientEdgeNull": false
+      }
+    ]
+  },
+  "formalContent": {
+    "totalRecords": 825,
+    "slices": 7896,
+    "templateParts": 1796
+  },
+  "build": {
+    "exit": 0,
+    "error": null,
+    "bytes": "11647438",
+    "sha256": "c72caff94d4be92f9fb715e80392947c3a61b34dfd768f51ff7265cddac30ebd",
+    "passCount": null,
+    "failCount": null,
+    "failLines": [],
+    "tail": [
+      "P-209 v5.2 preview written: bytes=11647438 sha256=c72caff94d4be92f9fb715e80392947c3a61b34dfd768f51ff7265cddac30ebd daysLeft=26 methods=825 boards=35 missingRows=204 essence={\"total\":825,\"withEssence\":825,\"withPath\":825,\"fromSteps\":812,\"curatedFallback\":13,\"gap\":0,\"withAngles\":825,\"withTraps\":825,\"withMothers\":825,\"examplesMissing\":192,\"authored\":825,\"withSourceMeaning\":825,\"withCoord\":825,\"coordBoundary\":825,\"maxEssenceLength\":125,\"maxEssenceId\":\"P206-EXAM-0814\"} lecture={\"total\":825,\"withScript\":825,\"gap\":0,\"curatedNote\":13,\"exampleMissing\":192,\"authored\":825,\"withSourceMeaning\":825,\"withCoord\":825,\"coordBoundary\":825,\"minChars\":617,\"maxChars\":1099,\"maxCharsId\":\"P206-EXAM-0759\",\"medianChars\":734,\"paragraphs6\":825,\"withLevelClosing\":825,\"closingByLevel\":{\"必掌握\":572,\"掌握\":149,\"了解\":104}} curation={\"fieldFixed\":23,\"textFixed\":2,\"nameFixed\":4,\"authored\":825} coverage={\"total\":825,\"authored\":825,\"mustTotal\":572,\"mustAuthored\":572,\"remaining\":0,\"bySubject\":{\"语文\":{\"total\":46,\"authored\":46,\"mustTotal\":38,\"mustAuthored\":38},\"数学\":{\"total\":76,\"authored\":76,\"mustTotal\":48,\"mustAuthored\":48},\"英语\":{\"total\":68,\"authored\":68,\"mustTotal\":45,\"mustAuthored\":45},\"物理\":{\"total\":363,\"authored\":363,\"mustTotal\":255,\"mustAuthored\":255},\"化学\":{\"total\":15,\"authored\":15,\"mustTotal\":13,\"mustAuthored\":13},\"生物\":{\"total\":251,\"authored\":251,\"mustTotal\":169,\"mustAuthored\":169},\"未分科\":{\"total\":6,\"authored\":6,\"mustTotal\":4,\"mustAuthored\":4}},\"byLevel\":{\"必掌握\":{\"total\":572,\"authored\":572},\"掌握\":{\"total\":149,\"authored\":149},\"了解\":{\"total\":104,\"authored\":104}}} quality={\"total\":825,\"withCore\":825,\"unique\":825,\"duplicates\":0,\"empty\":0,\"minLen\":33,\"p25Len\":56,\"medianLen\":62,\"p75Len\":71,\"maxLen\":129,\"avgLen\":64.9,\"over100\":19,\"placeholders\":0,\"badEnd\":0,\"unbalanced\":0} review={\"structureChecked\":825,\"long\":19,\"wordingVariant\":15,\"priorityChecked\":34,\"spotChecked\":10,\"secondBatch\":20,\"thirdBatch\":20,\"fourthBatch\":20,\"fifthBatch\":20,\"sixthBatch\":20,\"seventhBatch\":20,\"eighthBatch\":20,\"ninthBatch\":20,\"tenthBatch\":20,\"eleventhBatch\":20,\"twelfthBatch\":20,\"factChecked\":264,\"structuralOnly\":561,\"defects\":0,\"verdictCounts\":{\"pass\":264}}",
+      "checks {\"subjects6\":true,\"methodRows825\":true,\"articles825\":true,\"missingPlaceholders218\":true,\"essence825\":true,\"essencePath825\":true,\"essenceCurated13\":true,\"essenceBlocks825\":true,\"lecture825\":true,\"coord825\":true,\"sourceMeaning825\":true,\"authored\":true,\"coverageAll825\":true,\"quality825\":true,\"levelFilter825\":true,\"levelClosing825\":true,\"qualityReview264\":true,\"quizRubric3\":true,\"selfCheckUi\":true,\"gapDrillUi\":true,\"today3Ui\":true,\"chainProgressUi\":true,\"talkLevelUi\":true,\"fieldFix\":true,\"talkUi\":true,\"nineFaces54\":true,\"gapFaces2\":true,\"todayLogUi\":true,\"backupUi\":true,\"weekLogUi\":true,\"weekKeyUi\":true,\"gapSubjectUi\":true,\"gapClearUi\":true,\"zoneLayout\":true,\"dataLink\":true,\"borrowDigest\":true,\"v50Review\":true,\"v50BoardTop\":true,\"v50ViewMemory\":true,\"v51ReviewFlow\":true,\"v51BoardSubject\":true,\"v51BackupView\":true,\"v52FutureClick\":true,\"v52BoardKeyboard\":true,\"v52BackupOption\":true,\"v52QualityReview\":true,\"noExternal\":true}"
+    ]
+  },
+  "qualityAfterPatch": {
+    "version": "v5.2"
+  },
+  "outputHtmlSha256": "c72caff94d4be92f9fb715e80392947c3a61b34dfd768f51ff7265cddac30ebd"
+}

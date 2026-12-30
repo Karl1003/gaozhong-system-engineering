@@ -1,0 +1,7 @@
+check-p200-sprint2-20261230: PASS 追加交付齐全且 3 项只读校验全 exit 0
+ - P-209 兼容补丁隔离试跑=PASS（旧 content 44/44；正式 content 补丁前 42/2 → 补丁后 44/0；正式哈希 b90c97c9a428… 前后不变）
+ - P-209 补丁回件模拟验收=PASS（两套 build/check exit 0、44 PASS；A/B/C/D 12/12；qrV52=p209-quality-review/v12/264/561/0/20）
+ - P-210 外部催办单 17 格（今日/证据/回炉=5/6/6），owner 分组=4，17/17 待核；zip 自洽审计=PASS（errors=0，warnings=1）
+ - [exit 0] 15:10 冲刺总闸门:  - [exit 0] P-208 stage-pack: PASS stage-pack v0.1：slice=SX-4-4，units=2，nextUnit=SX-4-5（firstTask=SX-4-5-read），v0 旧例兼容
+ - [exit 0] P-210 外部17格 owner 催办单: RESULT PASS
+ - [exit 0] P-209 回件 zip 自洽审计:  - WARN 交付说明第 78 行把 twelfthBatch 条目与 factReview=twelfth-batch-checked 写在同一句，易读成 twelfthBatch 条目自带 factReview 字段；实际 twelfthBatch 条目字段为 id/subject/level/name/len/core/category/verdict/note，factReview 在 records 上且 20 条 ID 与

@@ -10,12 +10,14 @@
     "ionHasCscl": true,
     "latticeFilterButtons": 2,
     "latticeHasNaclCell": true,
+    "superBtnVisibleOnLattice": true,
     "templateButtonsAfterFilter": 31,
+    "superBtnHiddenOnMolecule": true,
     "status": "已保存并记入全真实验室",
     "records": {
       "count": 1,
       "first": {
-        "time": "2026-12-30T14:03:45.304Z",
+        "time": "2026-12-30T14:15:30.042Z",
         "source": "model-kit",
         "subject": "chem",
         "stationId": "bench",
@@ -24,9 +26,18 @@
       }
     },
     "barAfterSave": "模型演示记录 1 条 · 切片已做 0/25（通过 0）· 全真 3D 记录 1 条 · 最近模型记录：粒子积木 · 过氧化氢 H₂O₂",
+    "modelChart": {
+      "chart": true,
+      "rows": 1,
+      "hasKitBar": true,
+      "hasSubject": true
+    },
     "fulllabFilters": {
       "sourceOptions": 3,
       "stationOptions": 7,
+      "chartRows": 1,
+      "chartHasModelKit": true,
+      "chartHasSubject": true,
       "modelShown": 1,
       "modelHasBadge": true,
       "benchShown": 1,
@@ -97,6 +108,20 @@
     "bonds": "54",
     "status": "晶胞 · NaCl",
     "valence": "✓ 晶胞模型：面心立方 · 配位数 6 · 每个晶胞 4 个 NaCl。球棍示意最近邻离子键（无方向性），不按共价价键数计数。 NaCl 面心立方晶胞：Cl⁻ 占顶点（8）与面心（6），Na⁺ 占棱心（12）与体心（1）；均摊计数 Cl⁻ 8×1/8+6×1/2=4、Na⁺ 12×1/4+1=4 → NaCl。中心 Na⁺ 周围 6 个 Cl⁻，配位数 6。"
+  },
+  "kitSuper": {
+    "formula": "NaCl",
+    "atoms": "125",
+    "bonds": "300",
+    "status": "超胞 · NaCl",
+    "btn": "返回晶胞",
+    "valence": "✓ 晶胞模型：2×2×2 超胞 · 5×5×5 格点 · 125 离子 · 300 根最近邻球棍 · 均摊 8 个 NaCl。球棍示意最近邻离子键（无方向性），不按共价价键数计数。 把 NaCl 晶胞在三维方向各重复 2 次得到 2×2×2 超胞（5×5×5 格点）：Cl⁻ 63 个、Na⁺ 62 个、Na—Cl 最近邻球棍 300 根，均摊对应 8 个 NaCl；可点击「返回晶胞」回到单胞。"
+  },
+  "kitSuperBack": {
+    "atoms": "27",
+    "bonds": "54",
+    "status": "晶胞 · NaCl",
+    "btn": "超胞 2×2×2"
   },
   "pass": true
 }

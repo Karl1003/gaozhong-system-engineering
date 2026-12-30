@@ -4,7 +4,7 @@
 (function(root){
   'use strict';
 
-  var VERSION = '1.3.0';
+  var VERSION = '1.4.0';
   var SUB = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
 
   /* 元素与亚原子粒子模块库：radius 为相对半径（Å 量级），渲染时按同一比例缩放；
@@ -184,18 +184,36 @@
     nacl:'ion',cscl:'ion',cacl2:'ion',
     'nacl-cell':'lattice','cscl-cell':'lattice'
   };
-  function templateList(){
-    return Object.keys(TEMPLATES).map(function(k){
-      var t=TEMPLATES[k];
-      return {key:t.key,name:t.name,formula:t.formula,note:t.note,group:TPL_GROUPS[k]||'molecule',lattice:!!t.lattice};
-    });
+  function templateList(){ return Object.keys(TEMPLATES).map(function(k){ var t=TEMPLATES[k]; return {key:t.key,name:t.name,formula:t.formula,note:t.note,group:TPL_GROUPS[k]||'molecule',lattice:!!t.lattice}; }); }
+  function expandSupercell(model){
+    if(!model||!model.lattice) return null;
+    var key=model.key, atoms=[], bonds=[], i, j, k, grid={};
+    function add(el,x,y,z){ atoms.push({id:'a'+(atoms.length+1),el:el,x:x,y:y,z:z,color:colorOf(el)}); return atoms.length; }
+    function link(ai,bi){ bonds.push({id:'b'+(bonds.length+1),a:'a'+ai,b:'a'+bi,order:1}); }
+    function make(note,info){ return {key:key,supercell:true,name:model.name+' · 2×2×2 超胞',formula:model.formula,note:note,lattice:true,latticeInfo:info,atoms:atoms,bonds:bonds,guides:[]}; }
+    if(key==='nacl-cell'){
+      for(i=0;i<5;i++) for(j=0;j<5;j++) for(k=0;k<5;k++) map((i-2)*1.32,(j-2)*1.32,(k-2)*1.32,i+','+j+','+k,(i+j+k)%2===0?'Cl':'Na');
+      for(i=0;i<5;i++) for(j=0;j<5;j++) for(k=0;k<5;k++){
+        var a=idx(i+','+j+','+k); if(i<4) link(a,idx((i+1)+','+j+','+k)); if(j<4) link(a,idx(i+','+(j+1)+','+k)); if(k<4) link(a,idx(i+','+j+','+(k+1)));
+      }
+      return make('把 NaCl 晶胞在三维方向各重复 2 次得到 2×2×2 超胞（5×5×5 格点）：Cl⁻ 63 个、Na⁺ 62 个、Na—Cl 最近邻球棍 300 根，均摊对应 8 个 NaCl；可点击「返回晶胞」回到单胞。','2×2×2 超胞 · 5×5×5 格点 · 125 离子 · 300 根最近邻球棍 · 均摊 8 个 NaCl');
+    }
+    if(key==='cscl-cell'){
+      var d=1.12, a=2*d;
+      for(i=0;i<3;i++) for(j=0;j<3;j++) for(k=0;k<3;k++) map((i-1)*a,(j-1)*a,(k-1)*a,i+','+j+','+k,'Cs');
+      for(i=0;i<2;i++) for(j=0;j<2;j++) for(k=0;k<2;k++){
+        var ci=add('Cl',(i-0.5)*a,(j-0.5)*a,(k-0.5)*a);
+        for(var di=0;di<2;di++) for(var dj=0;dj<2;dj++) for(var dk=0;dk<2;dk++) link(ci,idx((i+di)+','+(j+dj)+','+(k+dk)));
+      }
+      return make('把 CsCl 晶胞在三维方向各重复 2 次得到 2×2×2 超胞：Cs⁺ 27 个（3×3×3 顶点）、Cl⁻ 8 个体心、Cs—Cl 配位球棍 64 根，均摊对应 8 个 CsCl；可点击「返回晶胞」回到单胞。','2×2×2 超胞 · 3×3×3 Cs⁺ 顶点 + 8 个体心 Cl⁻ · 35 离子 · 64 根球棍 · 均摊 8 个 CsCl');
+    }
+    return null;
+    function map(x,y,z,key,el){ grid[key]=add(el,x,y,z); }
+    function idx(key){ return grid[key]; }
   }
   function loadTemplate(key){
-    var t=TEMPLATES[key]||TEMPLATES.h2o;
-    var m={key:t.key,name:t.name,formula:t.formula,note:t.note,lattice:!!t.lattice,latticeInfo:t.latticeInfo||'',atoms:[],bonds:[],guides:clone(t.guides||[])};
-    t.nodes.forEach(function(n){ m.atoms.push({id:n.id,el:n.el,x:n.x,y:n.y,z:n.z||0,color:colorOf(n.el)}); });
-    t.bonds.forEach(function(b){ m.bonds.push({id:b.id,a:b.a,b:b.b,order:b.order}); });
-    return m;
+    var t=TEMPLATES[key]||TEMPLATES.h2o, m={key:t.key,name:t.name,formula:t.formula,note:t.note,lattice:!!t.lattice,latticeInfo:t.latticeInfo||'',atoms:[],bonds:[],guides:clone(t.guides||[])};
+    t.nodes.forEach(function(n){ m.atoms.push({id:n.id,el:n.el,x:n.x,y:n.y,z:n.z||0,color:colorOf(n.el)}); }); t.bonds.forEach(function(b){ m.bonds.push({id:b.id,a:b.a,b:b.b,order:b.order}); }); return m;
   }
 
   /* ---------- 几何 / 校验 / 公式 ---------- */
@@ -309,6 +327,7 @@
     elem:elem,
     templateList:templateList,
     loadTemplate:loadTemplate,
+    expandSupercell:expandSupercell,
     rotatePoint:rotatePoint,
     inverseRotate:inverseRotate,
     project:project,
@@ -336,7 +355,7 @@
   var panel=$('modelKit');
   var state={
     model:loadTemplate('h2o'),
-    selected:null, bondMode:false, bondOrder:1, tplFilter:'all',
+    selected:null, bondMode:false, bondOrder:1, tplFilter:'all', supercell:false,
     yaw:0.55, pitch:-0.28, zoom:1, autoRotate:true, showLabels:true,
     drag:null, hover:null, modeBound:false, loopStarted:false
   };
@@ -438,7 +457,7 @@
         el.className='note bad';
       }
     }
-    if($('mkStatus')) $('mkStatus').textContent=rep.ok?(m.lattice?'晶胞 · '+(m.formula||'自定义'):'模块 · '+(m.name||m.formula||'自定义')):'价键超限';
+    if($('mkStatus')) $('mkStatus').textContent=rep.ok?(m.lattice?((m.supercell?'超胞':'晶胞')+' · '+(m.formula||'自定义')):'模块 · '+(m.name||m.formula||'自定义')):'价键超限';
     if($('mkModeBond')){ $('mkModeBond').setAttribute('aria-pressed',state.bondMode?'true':'false'); $('mkModeBond').classList.toggle('on',state.bondMode); }
     var orders=document.querySelectorAll('#mkBondOrders [data-order]');
     Array.prototype.forEach.call(orders,function(b){ var on=Number(b.dataset.order)===state.bondOrder; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
@@ -448,9 +467,9 @@
         : '拖动空白旋转 · 滚轮缩放 · 拖动原子移动 · 选中原子后点模块库可替换元素（只改颜色与半径）。';
     }
   }
-  function refresh(){
-    renderPalette(); renderReadout(); draw();
-  }
+  function syncSuperBtn(){ var b=$('mkSuper'); if(!b) return; var can=!!(state.model&&state.model.lattice); b.style.display=can?'':'none'; b.textContent=state.supercell?'返回晶胞':'超胞 2×2×2'; b.setAttribute('aria-pressed',state.supercell?'true':'false'); b.classList.toggle('on',state.supercell); }
+  function toggleSupercell(){ if(!state.model||!state.model.lattice) return false; if(state.supercell){ state.model=loadTemplate(state.model.key); state.supercell=false; state.zoom=1; } else { var m=expandSupercell(state.model); if(!m) return false; state.model=m; state.supercell=true; state.zoom=0.46; } state.selected=null; state.bondMode=false; refresh(); return state.supercell; }
+  function refresh(){ syncSuperBtn(); renderPalette(); renderReadout(); draw(); }
 
   function drawBond(a1,a2,order,persp){
     var dx=a2.x-a1.x, dy=a2.y-a1.y, len=Math.hypot(dx,dy)||1;
@@ -655,26 +674,9 @@
     state.model.name='自定义模块组合';
     refresh();
   }
-  function useTemplate(key){
-    state.model=loadTemplate(key);
-    state.selected=null;
-    state.bondMode=false;
-    state.yaw=0.55; state.pitch=-0.28; state.zoom=1;
-    refresh();
-  }
-  function removeSelected(){
-    if(!state.selected) return;
-    removeAtom(state.model,state.selected);
-    state.selected=null;
-    state.model.formula=formulaOf(state.model);
-    state.model.name='自定义模块组合';
-    refresh();
-  }
-  function clearAll(){
-    state.model={key:'',name:'自定义模块组合',formula:'—',note:'',atoms:[],bonds:[],guides:[],_seq:0};
-    state.selected=null;
-    refresh();
-  }
+  function useTemplate(key){ state.model=loadTemplate(key); state.selected=null; state.supercell=false; state.bondMode=false; state.yaw=0.55; state.pitch=-0.28; state.zoom=1; refresh(); }
+  function removeSelected(){ if(!state.selected) return; removeAtom(state.model,state.selected); state.selected=null; state.model.formula=formulaOf(state.model); state.model.name='自定义模块组合'; refresh(); }
+  function clearAll(){ state.model={key:'',name:'自定义模块组合',formula:'—',note:'',atoms:[],bonds:[],guides:[],_seq:0}; state.supercell=false; state.selected=null; refresh(); }
 
   function initUI(){
     renderPalette(); renderReadout();
@@ -721,6 +723,8 @@
         draw();
       });
     }
+    var sup=$('mkSuper');
+    if(sup) sup.addEventListener('click',toggleSupercell);
     var save=$('mkSave');
     if(save) save.addEventListener('click',function(){
       var rep=valenceReport(state.model);
@@ -738,7 +742,7 @@
       if($('mkStatus')) $('mkStatus').textContent=bridged?'已保存并记入全真实验室':(window.LabNotebook&&window.LabNotebook.add?'已保存到记录本':'记录本未加载');
     });
     var reset=$('mkResetView');
-    if(reset) reset.addEventListener('click',function(){ state.yaw=0.55; state.pitch=-0.28; state.zoom=1; draw(); });
+    if(reset) reset.addEventListener('click',function(){ state.yaw=0.55; state.pitch=-0.28; state.zoom=state.supercell?0.46:1; draw(); });
     cv.addEventListener('pointerdown',onDown);
     cv.addEventListener('pointermove',onMove);
     cv.addEventListener('pointerup',onUp);
@@ -778,6 +782,7 @@
   API.view={
     state:state,
     useTemplate:useTemplate,
+    toggleSupercell:toggleSupercell,
     selectModule:selectModule,
     removeSelected:removeSelected,
     clearAll:clearAll,

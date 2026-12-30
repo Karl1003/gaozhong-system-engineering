@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.5.2
+version: 0.5.3
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.5.2 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.5.3 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -17,7 +17,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 内核 v1：`zones/lab/lab-kernel/lab-kernel.js`（`K.validateSlice / K.mount`，VERSION `lab-kernel-1.0.0`）、`lab-kernel-persistence.js`（`KP.storageKey / createStore / memoryStorage`）、`lab-kernel-views.js`（`V.toolBridge / graph / table / feedback / closure / summary`）、`lab-kernel-panel.js`（`LabKernelPanel.mount`，DOM 全带 `data-lk` 钩子）。
 - 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）、`slices/wl-spring-hooke.js`（WL-04 胡克定律）、`slices/wl-friction.js`（WL-05 滑动摩擦力）、`slices/wl-force-composition.js`（WL-06 力的合成）、`slices/wl-newton-second.js`（WL-07 牛顿第二定律）、`slices/wl-overweight.js`（WL-08 超重与失重）、`slices/wl-projectile.js`（WL-09 平抛运动特点）、`slices/wl-centripetal.js`（WL-10 向心力表达式）、`slices/wl-mechanical-energy.js`（WL-11 验证机械能守恒）、`slices/wl-momentum-conservation.js`（WL-16 验证动量守恒）、`slices/wl-pendulum-g.js`（WL-17 用单摆测 g）、`slices/wl-sensor-control.js`（WL-22 传感器与自动控制）、`slices/wl-gas-law.js`（WL-24 气体定律与 p–V 图）。3D 器材视窗（P-316）：`3d/lab-3d-core.js` + `3d/lab-3d-mechanics.js`（9 器材）+ `3d/lab-3d-slice-link.js`（切片只读联动，9 器材全部映射）+ `3d/全真3D实验台.html`。
 - 页面挂载样板：`slices/wl-kinematics-app.js` + `物理演示.html` 的 subtab `wl-kinematics`（host `#wl-tape-host` / `#wl-cart-host`）+ `phy-basics.js` 一行 toggle。
-- 模型/数据互通：`model-kit.js` v1.3.0（28 模块 / 31 模板，含 Cs 与 9 个离子/离子化合物模板 + NaCl 面心立方晶胞 27 离子 54 键 + CsCl 体心立方晶胞 9 离子 8 键；`maxValence` 支持 N 4 / S 6 / P 5 / Cl 7 最高价键数；晶胞走 `lattice:true` 专用核验；模板按 molecule 15 / ion 9 / atom 5 / lattice 2 分组，5 个筛选按钮；保存同步写 `LabDataBridge.record3D`，`source:model-kit`）；`model-builder.js` 保存写 `source:model-builder`；`lab-data-bridge.js` v1.3.0（`MODEL_SOURCES`、`modelRecords`、`recordsModel/bySource/latestModelRecord`、`sourceLabel`、`filterRecords`、`stationDeepLink`、`modelBarHtml` 来源徽标与「回链全真工位」、全真页来源/工位双下拉筛选、`#station-<id>` 自动进 3D 工位；四页互鉴条自动挂载）。测试：`check-model-kit.cjs` 50/0、`check-lab-data-bridge.cjs` 17/17；八页体检脚本 `验收/audit-lab-pages.mjs` 实测 8 页 × 1440/390：无页面级横向溢出、无 console/log 错误、模型页与全真页/物理页状态条齐全（模型页移动端模板 chip 与全真页学科 chip 在各自横向滚动容器内，不是页面溢出）。
+- 模型/数据互通：`model-kit.js` v1.4.0（28 模块 / 31 模板，含 Cs 与 9 个离子/离子化合物模板 + NaCl 面心立方晶胞 27 离子 54 键 + CsCl 体心立方晶胞 9 离子 8 键；`maxValence` 支持 N 4 / S 6 / P 5 / Cl 7 最高价键数；晶胞走 `lattice:true` 专用核验；模板按 molecule 15 / ion 9 / atom 5 / lattice 2 分组，5 个筛选按钮；v1.4 新增 `expandSupercell(model)` 与 `#mkSuper` 按钮：NaCl 2×2×2 超胞 125 离子 300 键（Cl 63 / Na 62）、CsCl 2×2×2 超胞 35 离子 64 键（Cs 27 / Cl 8），仅晶胞模板显示按钮、自动 zoom 0.46、再点返回单胞；保存同步写 `LabDataBridge.record3D`，`source:model-kit`）；`model-builder.js` 保存写 `source:model-builder`；`lab-data-bridge.js` v1.4.0（`MODEL_SOURCES`、`modelRecords`、`recordsModel/bySource/latestModelRecord`、`sourceLabel`、`subjectLabel`、`countBy`、`recordChartHtml` 来源分色条形图+学科汇总、`snapshot` 增加 `recordsBySubject/modelBySubject`、`filterRecords`、`stationDeepLink`、`modelBarHtml` 来源徽标与「回链全真工位」、全真页来源/工位双下拉筛选、`#station-<id>` 自动进 3D 工位；四页互鉴条自动挂载，模型互鉴条与全真记录详情均内嵌来源统计图）。测试：`check-model-kit.cjs` 57/0、`check-lab-data-bridge.cjs` 18/18；八页体检脚本 `验收/audit-lab-pages.mjs` 实测 8 页 × 1440/390：无页面级横向溢出、无 console/log 错误、模型页与全真页/物理页状态条齐全（模型页移动端模板 chip 与全真页学科 chip 在各自横向滚动容器内，不是页面溢出）。
 - 契约：`契约 contracts/lab-modules.json` 的 `suites.lab-mechanics → scripts/check-lab-mechanics.cjs`，`modules` 每条切片登记 `api / source / page / pages / suite`。
 - 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`test-mechanics-b4.cjs`（76 项）、`test-mechanics-b5.cjs`（64 项，WL-16/17）、`test-electro-b6.cjs`（135 项，WL-12—15 电学 4 切片）、`test-optics-b7.cjs`（174 项，WL-18—21 光学/电磁 4 切片）、`test-thermal-b8.cjs`（93 项，WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图 2 切片）、`3d/test-3d.cjs`（55 项）、`scripts/check-shuli-lab.cjs`（63 项，`zones/lab/shuli-lab.js` + `shuli-lab-draw.js` + `shuli-lab-view.js` 数理深潜：7 族函数动态参数 + 运动 x–t/v–t 联动 + 数理互译 + 记录本/全真桥）、`scripts/check-shuli-adv.cjs`（66 项，`shuli-lab.js` v1.1 函数变换工坊 A·f(B(x−h))+k + `shuli-lab-adv-draw.js` + `shuli-lab-adv.js` 追及相遇实验室）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 数理进阶后 PASS：modules 103 / support 57 / pages 18 / runtime 169 / legacy 5）；互通桥离线测试 `scripts/check-lab-data-bridge.cjs`（13 项，`zones/lab/lab-data-bridge.js` v1.1：25 条切片键按 6 工位汇总 + 切片直达链接 + 3D 实验记录 200 条 + 两页状态条/清单 + 工位面板只读互鉴块 + `open3DStation` 进 3D 工位）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三/四/五批/验收/`、`…/20261230-电学切片第六批/验收/`、`…/20261230-光学电磁切片第七批/验收/`、`…/20261230-热学传感切片第八批/验收/`、`…/20261230-数理深潜/验收/`、`…/20261230-数理进阶/验收/` 与 `…/20261230-3D全真视窗/验收/`。
 - 可交接证据（2026-12-30 升 v0.3.0）：同一流水线连续 8 批稳定通过——B1（WL-01—03，76）、B2（WL-04—05，74，委派子智能体）、B3（WL-06—08，72）、B4（WL-09—11，76）、B5（WL-16—17，64）、B6（WL-12—15 电学 4 切片，135，委派子智能体）、B7（WL-18—21 光学/电磁 4 切片，174，委派子智能体）、B8（WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图，93，WL 目录收尾），每批均含 node --check + 套件测试 + 契约机检 + 真实 Edge 冒烟三空。WL 目录 24 张卡已全部有切片或既有实验台覆盖；后续批次的验收命令：`node scripts/check-lab-<suite>.cjs` + `node scripts/check-lab-contract.mjs` + 冒烟脚本三空。
@@ -87,6 +87,9 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 画布内多段图布局要给底部操作提示留 `captionH`（16px），否则提示文字会压在 Δx–t 图的边框和刻度上。
 - 离子晶格不能用共价价键数校验：NaCl 晶胞里每个 Na⁺/Cl⁻ 最近邻配位 6 个，直接走 `valenceReport` 会误报超价；晶胞模板必须带 `lattice:true` 并走晶胞专用核验（电荷比 + 配位数），`formulaOf` 也要短路返回模板化学式，否则 3×3×3 点阵会算成 Na₁₃Cl₁₄。
 - 模型模板按钮标题已含化学式（如「氯化钠 NaCl」）时不要再拼一遍 `<small>` 化学式，用 `name.indexOf(formula) === -1` 判断，否则界面上会出现「氯化钠 NaCl NaCl」双份。
+- 晶胞超胞（2×2×2）不要让用户自己拼点阵：NaCl 5×5×5 格点共 125 离子 300 根最近邻键、Cl 63/Na 62；CsCl 为 3×3×3 顶点 Cs（27）+ 8 个体心 Cl、64 键；`expandSupercell` 返回全新对象不改模板，`valenceReport` 继续走 `lattice:true` 短路；超胞物理尺度是单胞 2 倍，缩放 `zoom` 用 0.46（单胞 1），否则画布顶部会裁掉原子。
+- ModelKit 的 `pushAtom/add` 返回的是 1-based 序号，网格 `map` 存的就是它；不要再 `+1` 或 `-1`，否则会出现 `a125`/`a35` 这类不存在的球棍端点（本轮曾因此失败 1 项测试）。
+- `model-kit.js` 已逼近契约 800 行上限：新增功能后要压行（合并纯函数/单行化小函数或迁出共享视图），本轮从 844 压到 793；`check-lab-contract.mjs` 必须实跑看 `modules/support/runtime` 三个数。
 - 视图激活时如页面已有其它互斥标签模块（如 `ShuliLabView`），新模块要显式调用对方的 `deactivate()`，仅靠各自监听「其它 subtab 点击」在深链直达 `#shuli-adv` 时会漏关旧模块。
 
 ## 硬验收（可机检）

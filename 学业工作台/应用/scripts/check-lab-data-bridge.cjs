@@ -83,7 +83,9 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.3.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.4.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
+  assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
   assert.strictEqual(B.modelRecords(M).length, 3); assert.strictEqual(sn.latestModelRecord.experiment, '数理深潜 · 指数函数');
   return '4 recs / 3 model';
@@ -126,6 +128,23 @@ test('v1.3 互鉴条：模型记录带来源徽标与全真工位回链，工位
   const sh = B.stationPanelHtml('bench', M);
   assert(sh.includes('最近 3D 记录：粒子积木')); assert(sh.includes('NaCl 晶胞'));
   return 'source badge + station link';
+});
+test('v1.4 来源分色统计图：recordChartHtml 输出条宽/计数/学科汇总，模型互鉴条内嵌统计图', () => {
+  const M = mem();
+  B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木 · NaCl 晶胞', summary: '27 球' }, M);
+  B.record3D({ source: 'model-kit', subject: 'chem', stationId: 'bench', experiment: '粒子积木 · CsCl 晶胞', summary: '9 球' }, M);
+  B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 苯', summary: '12 球' }, M);
+  B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
+  B.record3D({ source: 'full-lab-fp', subject: 'phy', stationId: 'mech', experiment: '全真第一人称', summary: '斜面' }, M);
+  const sn = B.snapshot(M);
+  assert.deepStrictEqual(sn.modelBySubject, { chem: 3, SX: 1 });
+  assert.deepStrictEqual(sn.recordsBySubject, { chem: 3, SX: 1, phy: 1 });
+  const chart = B.recordChartHtml(B.records3D(M), { title: '全部记录', withSubject: true });
+  assert(chart.includes('data-ldb="record-chart"')); assert(chart.includes('data-ldb-chart-row="model-kit"')); assert(chart.includes('data-count="2"'));
+  assert(chart.includes('width:40%')); assert(chart.includes('学科分布：')); assert(chart.includes('化学 3')); assert(chart.includes('物理 1')); assert(chart.includes('数学 1'));
+  assert(B.recordChartHtml([]).includes('暂无记录'));
+  assert(B.modelBarHtml(M).includes('data-ldb="model-chart-wrap"')); assert(B.modelBarHtml(M).includes('data-ldb="record-chart"'));
+  return 'modelBySubject + bars + subject summary';
 });
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 process.exit(fails ? 1 : 0);

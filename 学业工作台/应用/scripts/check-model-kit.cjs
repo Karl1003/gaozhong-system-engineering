@@ -9,7 +9,7 @@ function ok(cond, msg) {
 }
 function near(a, b, eps = 1e-6) { return Math.abs(a - b) <= eps; }
 
-ok(kit.version === '1.3.0', '版本 1.3.0');
+ok(kit.version === '1.4.0', '版本 1.4.0');
 ok(Object.keys(kit.ELEMENTS).length >= 28, '模块库至少 28 个元素/粒子');
 ok(['H', 'C', 'N', 'O', 'F', 'Cl', 'S', 'Na', 'Si', 'He', 'Ne', 'Ar', 'Zn', 'Ag', 'Ba', 'Cs', 'electron', 'proton', 'neutron'].every(k => !!kit.ELEMENTS[k]), '关键模块齐全');
 ok(kit.ELEMENTS.He.valence === 0 && kit.ELEMENTS.Si.valence === 4 && kit.ELEMENTS.Zn.kind === 'ion', '稀有气体零价键、硅四价键、金属离子类型正确');
@@ -35,6 +35,26 @@ ok(naclCell.atoms.filter(a => a.el === 'Cl').length === 14 && naclCell.atoms.fil
 const csclCell = kit.loadTemplate('cscl-cell');
 ok(csclCell.atoms.length === 9 && csclCell.bonds.length === 8 && kit.formulaOf(csclCell) === 'CsCl' && kit.valenceReport(csclCell).ok && csclCell.lattice === true, 'CsCl 晶胞 9 离子 8 键（体心配位 8）、化学式 CsCl');
 ok(csclCell.atoms.filter(a => a.el === 'Cs').length === 8 && csclCell.atoms.filter(a => a.el === 'Cl').length === 1, 'CsCl 晶胞 8 顶点 Cs 与 1 体心 Cl');
+const naclSuper = kit.expandSupercell(naclCell);
+ok(naclSuper && naclSuper.atoms.length === 125 && naclSuper.bonds.length === 300 && naclSuper.supercell === true && naclSuper.lattice === true, 'NaCl 2×2×2 超胞 125 离子 300 键');
+ok(naclSuper.atoms.filter(a => a.el === 'Cl').length === 63 && naclSuper.atoms.filter(a => a.el === 'Na').length === 62, 'NaCl 超胞 5×5×5 格点 Cl 63 / Na 62');
+ok(kit.formulaOf(naclSuper) === 'NaCl' && kit.valenceReport(naclSuper).ok, 'NaCl 超胞化学式 NaCl 且走晶胞校验放行');
+const csclSuper = kit.expandSupercell(csclCell);
+ok(csclSuper && csclSuper.atoms.length === 35 && csclSuper.bonds.length === 64 && csclSuper.atoms.filter(a => a.el === 'Cs').length === 27 && csclSuper.atoms.filter(a => a.el === 'Cl').length === 8, 'CsCl 2×2×2 超胞 27 Cs + 8 Cl、64 键');
+ok(kit.formulaOf(csclSuper) === 'CsCl' && kit.valenceReport(csclSuper).ok && kit.expandSupercell(kit.loadTemplate('h2o')) === null, 'CsCl 超胞放行、非晶胞返回 null');
+let superLinksOk = true;
+for (const sm of [naclSuper, csclSuper]) {
+  const ids = new Set(sm.atoms.map(a => a.id));
+  const pairs = new Set();
+  for (const b of sm.bonds) {
+    if (!ids.has(b.a) || !ids.has(b.b) || b.a === b.b) { superLinksOk = false; break; }
+    const key = b.a < b.b ? b.a + '|' + b.b : b.b + '|' + b.a;
+    if (pairs.has(key)) superLinksOk = false;
+    pairs.add(key);
+  }
+}
+ok(superLinksOk, '超胞所有球棍端点有效、无自连无重复');
+ok(naclCell.atoms.length === 27 && naclCell.bonds.length === 54, 'expandSupercell 不修改原始晶胞模板');
 
 let allTplOk = true;
 names.forEach(k => {

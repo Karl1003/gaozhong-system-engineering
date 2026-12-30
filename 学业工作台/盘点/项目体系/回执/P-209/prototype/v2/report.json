@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-30",
-  "version": "v5.0",
-  "schema": "p209-exam-fusion/v5.0",
+  "version": "v5.1",
+  "schema": "p209-exam-fusion/v5.1",
   "review": {
     "grades": [
       "good",
@@ -15,7 +15,9 @@
     ],
     "hardIntervalDays": 1,
     "dueRule": "latestGrade=hard → +1 天；否则按达标日数 1 / 3 / 7 天",
-    "flow": "今日回炉到期 → 弹层提示 → 我讲清楚了 / 讲得磕绊，明天再练 → 更新下次到期并实时刷新今日回炉数"
+    "flow": "今日回炉到期 → 弹层提示 → 我讲清楚了 / 讲得磕绊，明天再练 → 更新下次到期并实时刷新今日回炉数",
+    "flowCounts": "今日战报与 Markdown 战报每条追加「已清 N 次 / 达标 N 次」；总览回炉队列追加「未来 7 天」预告，昨天磕绊今天自动回到到期队列（磕绊复练）",
+    "flowRule": "clearedLabel 从 clearedHistory 取 days.length / goodDays.length；reviewModel.future 按 daysUntil 升序；hard 最后档 +1 天"
   },
   "boardPanorama": {
     "ranges": [
@@ -25,7 +27,17 @@
     ],
     "allGroups": 36,
     "default": "5",
-    "note": "有卡点板块按卡点数→卡点率→必掌握数排名；全部 36 组含未分科 6 条"
+    "subjectFilter": [
+      "全部",
+      "语文",
+      "数学",
+      "英语",
+      "物理",
+      "化学",
+      "生物",
+      "未分科"
+    ],
+    "note": "有卡点板块按卡点数→卡点率→必掌握数排名；全部 36 组含未分科 6 条；按科过滤可与 Top 5/Top 10/全部叠加"
   },
   "filterMemory": {
     "key": "p209-lecture-view-v1",
@@ -34,9 +46,11 @@
       "curLv",
       "curBoard",
       "search",
-      "onlyMiss"
+      "onlyMiss",
+      "boardSubj"
     ],
-    "restore": "刷新后恢复；无记忆时仍默认数学 76 条"
+    "restore": "刷新后恢复；无记忆时仍默认数学 76 条",
+    "backup": "备份 JSON 新增 view（version 1），导入合并时恢复筛选条件（res.view=1）"
   },
   "workflow": {
     "skill": "p209-exam-workbench-evolution",
@@ -112,8 +126,10 @@
   "dataLink": [
     "marks→六科进度/薄弱板块",
     "marks+gaps→今日先清",
-    "clearedLog+marks→1/3/7 天回炉队列",
-    "boardId→薄弱板块榜/全库板块筛选",
+    "clearedLog+marks→1/3/7 天回炉队列 + 未来 7 天预告",
+    "clearedHistory→今日战报已清/达标次数",
+    "boardId→薄弱板块榜（可按科过滤）/全库板块筛选",
+    "view→备份 JSON 迁移（cur/curLv/curBoard/search/onlyMiss/boardSubj）",
     "talk 弹层↔同板块考法",
     "todayCleared→Markdown 战报 YAML frontmatter"
   ],
@@ -169,8 +185,8 @@
     }
   ],
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 11608601,
-  "sha256": "7fba29560f64d181cac2872d0617ef0b8c9462b10dc543736a5f9451cf20c2a1",
+  "bytes": 11617712,
+  "sha256": "4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "daysLeft": 26,

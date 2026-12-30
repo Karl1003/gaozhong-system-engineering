@@ -1,9 +1,129 @@
 {
   "generatedAt": "2026-12-30",
-  "schema": "p209-exam-fusion/v4.8",
+  "version": "v4.9",
+  "schema": "p209-exam-fusion/v4.9",
+  "layout": {
+    "zones": [
+      "overview",
+      "today",
+      "learn",
+      "all",
+      "audit"
+    ],
+    "zoneLabels": {
+      "overview": "总览",
+      "today": "今日作战",
+      "learn": "开讲·自测",
+      "all": "全库 825",
+      "audit": "审校·档案"
+    },
+    "defaultZone": "overview",
+    "method": "五区 tablist（APG Tabs / roving tabindex）；总览 → 筛选 → 按需细节（Shneiderman）",
+    "boards": {
+      "named": 35,
+      "total": 36,
+      "rows": {
+        "YW-B01": 5,
+        "YW-B02": 10,
+        "YW-B03": 8,
+        "YW-B04": 9,
+        "YW-B05": 7,
+        "YW-B06": 7,
+        "SX-B01": 14,
+        "SX-B02": 37,
+        "SX-B04": 18,
+        "SX-B08": 6,
+        "SX-B09": 1,
+        "YY-B01": 8,
+        "YY-B02": 12,
+        "YY-B03": 6,
+        "YY-B04": 6,
+        "YY-B05": 10,
+        "YY-B06": 9,
+        "YY-B07": 7,
+        "YY-B08": 10,
+        "WL-B01": 117,
+        "WL-B02": 36,
+        "WL-B03": 32,
+        "WL-B04": 107,
+        "WL-B05": 9,
+        "WL-B06": 62,
+        "HX-B01": 8,
+        "HX-B02": 6,
+        "HX-B06": 1,
+        "SW-B01": 82,
+        "SW-B02": 18,
+        "SW-B03": 28,
+        "SW-B04": 52,
+        "SW-B05": 23,
+        "SW-B06": 27,
+        "SW-B07": 21,
+        "unassigned": 6
+      }
+    }
+  },
+  "dataLink": [
+    "marks→六科进度/薄弱板块",
+    "marks+gaps→今日先清",
+    "clearedLog+marks→1/3/7 天回炉队列",
+    "boardId→薄弱板块榜/全库板块筛选",
+    "talk 弹层↔同板块考法",
+    "todayCleared→Markdown 战报 YAML frontmatter"
+  ],
+  "borrow": [
+    {
+      "name": "FSRS 间隔重复",
+      "repo": "open-spaced-repetition/fsrs4anki",
+      "license": "MIT",
+      "stars": 4176,
+      "checkedAt": "2026-12-30",
+      "level": "L3",
+      "adopted": "自写 1/3/7 天回炉队列，不引外部库，不冒充完整 FSRS"
+    },
+    {
+      "name": "WAI-ARIA APG Tabs",
+      "repo": "w3c/aria-practices",
+      "license": "W3C 文档许可",
+      "checkedAt": "2026-12-30",
+      "level": "L3",
+      "adopted": "五区 tablist + roving tabindex + ←→/Home/End"
+    },
+    {
+      "name": "Shneiderman 视觉信息检索箴言",
+      "repo": "1996 IJHCS 论文",
+      "license": "学术引用",
+      "checkedAt": "2026-12-30",
+      "level": "L2",
+      "adopted": "总览 → 缩放筛选 → 按需细节"
+    },
+    {
+      "name": "Obsidian Daily Note 模板",
+      "repo": "社区模板惯例",
+      "license": "社区惯例（未复制模板文件）",
+      "checkedAt": "2026-12-30",
+      "level": "L2",
+      "adopted": "Markdown 战报 YAML frontmatter + 任务清单"
+    },
+    {
+      "name": "Anthropic Skills 规范",
+      "repo": "anthropics/skills",
+      "license": "多数子目录 Apache-2.0",
+      "checkedAt": "2026-12-30",
+      "level": "L2",
+      "adopted": "SKILL.md 规范产出 p209-selfcheck-coach 草案"
+    },
+    {
+      "name": "高考公开数据集（题源线索）",
+      "repo": "OpenLMLab/GAOKAO-Bench 等",
+      "license": "见清单逐项",
+      "checkedAt": "2026-12-30",
+      "level": "L1",
+      "adopted": "只登记为 P-206/P-402 题源线索，不内嵌版权题"
+    }
+  ],
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 11516872,
-  "sha256": "a4d3a823609610a23d2c37bc403dcf210ffa94679a61286e546a2de4428f4593",
+  "bytes": 11592444,
+  "sha256": "fb9aa986774bf9f281fc26bd5647b7078902baf16846783bf48442974e8ad7e8",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "daysLeft": 26,

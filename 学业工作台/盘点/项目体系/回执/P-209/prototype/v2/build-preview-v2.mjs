@@ -1,4 +1,4 @@
-// P-209 第二十六棒 · 应试作战台 v4.8（融合 P-206 考法 825 条）离线单文件原型生成器
+// P-209 第二十七棒 · 应试作战台 v4.9（融合 P-206 考法 825 条）离线单文件原型生成器
 // 用法：node build-preview-v2.mjs
 // 只读：六科九面样板数据 v0.1、P-208 stage-pack.example.v0.json、P-201 todayPlan.example.json、content/knowledge/exam-structured/*
 // 只写：本目录 index.html + report.json + quality-review-v48.json
@@ -35,6 +35,14 @@ for (const [code] of SUBJECT_CODES) {
 if (rawRecords.length !== meta.totalRecords) throw new Error('records mismatch ' + rawRecords.length);
 const records = rawRecords.map(applyCuration);
 const curationStats = summarizeCuration(rawRecords);
+const boardTitles = { unassigned: '未分科板块' };
+for (const f of fs.readdirSync(path.join(WS, 'content/knowledge/boards')).filter((x) => x.endsWith('.json'))) {
+  const bj = JSON.parse(fs.readFileSync(path.join(WS, 'content/knowledge/boards', f), 'utf8'));
+  if (bj.board && bj.board.id) boardTitles[bj.board.id] = bj.board.title || bj.board.name || bj.board.id;
+}
+const boardRowCounts = {};
+for (const r of records) { const b = r.boardId || 'unassigned'; boardRowCounts[b] = (boardRowCounts[b] || 0) + 1; }
+const boardNamedCount = Object.keys(boardRowCounts).filter((b) => b !== 'unassigned').length;
 
 const countBySubject = {};
 for (const r of records) countBySubject[r.subject || '未分科'] = (countBySubject[r.subject || '未分科'] || 0) + 1;
@@ -232,7 +240,9 @@ for (const r of records) {
   const cnt = (o) => (o || []).length;
   const lv = levelOf(r);
   const lvCls = LEVEL_CLASS[lv] || 'other';
-  methodRows.push(`<details class="p2-mrow" id="m-${r.id}" data-msubject="${escapeHtml(sName)}" data-level="${escapeHtml(lv)}" data-has-missing="${mc > 0 ? '1' : '0'}" data-search="${escapeHtml(txt)}">
+  const boardId = r.boardId || 'unassigned';
+  const boardName = boardTitles[boardId] || boardId;
+  methodRows.push(`<details class="p2-mrow" id="m-${r.id}" data-msubject="${escapeHtml(sName)}" data-level="${escapeHtml(lv)}" data-mboard="${escapeHtml(boardId)}" data-boardname="${escapeHtml(boardName)}" data-has-missing="${mc > 0 ? '1' : '0'}" data-search="${escapeHtml(txt)}">
 <summary class="p2-msum"><span class="p2-msubject">${escapeHtml(sName)}</span><span class="p2-lvbadge p2-lvbadge--${lvCls}">${escapeHtml(lv)}</span><span class="p2-mname">${escapeHtml(r.name)}</span><span class="p2-mmeta"><code>${escapeHtml(r.cardId)}</code><span>${escapeHtml(r.boardId)}</span></span><span class="p2-mcounts"><span class="p2-epill">讲透</span><span>角 ${cnt(f.angles)}</span><span>步 ${cnt(f.steps)}</span><span>易 ${cnt(f.pitfalls)}</span><span>母 ${cnt(f.motherQuestions)}</span><span>例 ${cnt(f.examples)}</span>${mc ? `<span class="p2-mmiss">缺 ${mc}</span>` : ''}</span></summary>
 <div class="p2-mbody">${renderEssence(r)}${html}</div>
 </details>`);
@@ -647,8 +657,90 @@ body.p2-modal-open{overflow:hidden}
 .p2-markrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:12px;color:#93a6c8}
 .p2-foot{border-top:1px solid #1b2c4a;margin-top:20px;padding:16px 0 34px;color:#6e84a8;font-size:11.5px;line-height:1.85}
 .p2-foot code{color:#a9bcde;font-family:Consolas,monospace}
-@media (max-width:980px){.p2-hero{grid-template-columns:1fr}.p2-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-face-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-mkpis{grid-template-columns:repeat(3,minmax(0,1fr))}.p2-mmeta,.p2-mcounts{display:none}}
-@media (max-width:640px){.p2-subject-grid,.p2-face-grid,.p2-egrid,.p2-cgrid{grid-template-columns:1fr}.p2-src{text-align:left}.p2-modal{padding:8px}.p2-modal-dialog{padding:12px;max-height:94vh}.p2-talkbar{padding:12px}}
+.p2-zonebar{position:sticky;top:8px;z-index:40;margin:0 0 14px;padding:8px;border:1px solid #1e3558;border-radius:16px;background:rgba(8,16,30,.94);box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.p2-zone-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.p2-ztab{appearance:none;border:1px solid #183150;border-radius:12px;background:#0b182b;color:#cfe0f7;padding:9px 11px 8px;text-align:left;font:inherit;cursor:pointer;min-width:0;transition:border-color .15s,background .15s}
+.p2-ztab:hover{border-color:#3f6b9a;background:#10233d}
+.p2-ztab b{display:flex;align-items:center;gap:5px;font-size:13.5px;color:#eaf5ff;font-weight:700;line-height:1.25}
+.p2-ztab span{display:block;font-size:10.5px;color:#85a0c4;line-height:1.45;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2-ztab .p2-zcount{font-style:normal;font-weight:600;font-size:10px;color:#ffd58a;border:1px solid #4b3d25;background:#231c10;border-radius:999px;padding:0 6px;line-height:1.65;margin-left:auto}
+.p2-ztab.is-on{border-color:#4d86b8;background:linear-gradient(180deg,#173453,#0e2039);box-shadow:inset 0 0 0 1px rgba(90,209,230,.15)}
+.p2-ztab.is-on b{color:#fff}
+.p2-ztab.is-on span{color:#b5d3ef}
+.p2-ztab:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
+.p2-zonehint{font-size:10.5px;color:#7e98bc;padding:6px 4px 0;line-height:1.4}
+.p2-zone[hidden]{display:none}
+.p2-zone{scroll-margin-top:120px}
+.p2-ov{padding:2px 0 4px}
+.p2-ov-start{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.p2-ov-startlabel{font-size:11.5px;color:#8aa4c4;margin-right:2px}
+.p2-ovbtn{appearance:none;border:1px solid #2a4d78;border-radius:999px;background:#0e2238;color:#d6e8fb;padding:5px 13px;font:inherit;font-size:12px;cursor:pointer}
+.p2-ovbtn:hover{border-color:#5ad1e6;color:#fff}
+.p2-ovbtn--primary{border-color:#8a6b3a;background:#2a2010;color:#ffe1ae}
+.p2-ovbtn em{font-style:normal;color:#ffd58a;margin-left:3px}
+.p2-ov-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.p2-ovkpi{position:relative;border:1px solid #1e3558;border-radius:14px;background:linear-gradient(180deg,#0d1d33,#0b1729);padding:11px 14px 10px;min-width:0;overflow:hidden}
+.p2-ovkpi:after{content:'';position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:rgba(90,209,230,.06)}
+.p2-ovkpi b{display:block;font-size:11.5px;color:#8aa4c4;font-weight:600;letter-spacing:.03em}
+.p2-ovkpi strong{display:block;font-size:30px;line-height:1.15;color:#f0c37e;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.p2-ovkpi span{display:block;font-size:10.5px;color:#87a2c5;line-height:1.45}
+.p2-ovkpi span em{font-style:normal;color:#f0c37e}
+.p2-ovkpi--ok strong{color:#7de3b6}
+.p2-ovkpi--stuck strong{color:#ffb36b}
+.p2-ovkpi--due strong{color:#7fd7ee}
+.p2-ov-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.p2-ovcard{border:1px solid #1e3558;border-radius:14px;background:#0c1a2e;padding:11px 14px 12px;min-width:0}
+.p2-ovcard-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.p2-ovcard-head h3{margin:0;font-size:13.5px;color:#f0c37e;letter-spacing:.01em}
+.p2-ovskey{font-size:10px;color:#7d97bb;border:1px solid #223f64;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.p2-ovsub{display:grid;grid-template-columns:44px minmax(0,1fr) 128px;gap:8px;align-items:center;width:100%;background:transparent;border:0;border-top:1px dashed #1a3152;padding:7px 2px;color:#cfe0f7;font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.p2-ovsub:first-child{border-top:0}
+.p2-ovsub:hover{background:#10233b}
+.p2-ovsub b{color:#e8f3ff;font-weight:600}
+.p2-ovbar{display:flex;height:7px;border-radius:999px;background:#132842;overflow:hidden;margin:0 0 3px}
+.p2-ovbar i{display:block;height:100%}
+.p2-ovbar .ok{background:#38b98a}
+.p2-ovbar .st{background:#e8964a}
+.p2-ovsub em{display:block;font-style:normal;font-size:10px;color:#829dbf;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2-ovboard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;width:100%;background:transparent;border:0;border-top:1px dashed #1a3152;padding:7px 2px;color:#cfe0f7;font:inherit;text-align:left;cursor:pointer}
+.p2-ovboard:first-child{border-top:0}
+.p2-ovboard:hover{background:#10233b}
+.p2-ovboard b{font-size:12.5px;color:#e8f3ff;font-weight:600}
+.p2-ovboard span{font-size:10.5px;color:#829dbf}
+.p2-ovboard strong{grid-row:1 / span 2;grid-column:2;font-size:12px;color:#ffb36b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.p2-ovempty{font-size:11.5px;color:#7e98bc;line-height:1.7;margin:2px 0 0}
+.p2-ovnote{font-size:10.5px;color:#7e98bc;line-height:1.6;margin:0 0 8px}
+.p2-ovrev{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed #1a3152}
+.p2-ovrev:first-child{border-top:0}
+.p2-ovrev div{min-width:0}
+.p2-ovrev b{display:block;font-size:12.5px;color:#e8f3ff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2-ovrev span{display:block;font-size:10px;color:#829dbf;margin-top:1px}
+.p2-ovrev span em{font-style:normal;color:#7fd7ee}
+.p2-ovrev button{appearance:none;flex:none;border:1px solid #2c6f86;background:#123e4f;color:#dff8ff;border-radius:999px;padding:3px 12px;font:inherit;font-size:11px;cursor:pointer}
+.p2-ovrev button:hover{border-color:#5ad1e6;background:#165066}
+.p2-ovrevmore{font-size:10px;color:#829dbf;margin:5px 0 0}
+.p2-ovborrow{margin:0;padding:0;list-style:none}
+.p2-ovborrow li{font-size:11.5px;color:#b7cdea;line-height:1.55;padding:5px 0;border-top:1px dashed #1a3152}
+.p2-ovborrow li:first-child{border-top:0;padding-top:0}
+.p2-ovborrow b{color:#e8f3ff;font-weight:600}
+.p2-ovflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding:9px 12px;border:1px solid #1b3557;border-radius:12px;background:#0a1526}
+.p2-ovstep{font-size:11px;color:#d6e8fb;border:1px solid #294c77;background:#10233d;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.p2-ovflow i{font-style:normal;color:#5c7da6;font-size:11px}
+.p2-ovflowtail{font-size:10px;color:#728cb0;margin-left:auto}
+.p2-bchip{appearance:none;border:1px solid #8a6b3a;background:#2a2010;color:#ffe1ae;border-radius:999px;padding:2px 9px;font:inherit;font-size:11px;cursor:pointer;margin-left:2px}
+.p2-bchip[hidden]{display:none}
+.p2-talklink{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:8px 0 2px;padding:7px 10px;border:1px solid #1d3a60;border-radius:10px;background:#0b1a2f;font-size:11px;color:#9db8d9;line-height:1.5}
+.p2-talklink code{color:#d4e5fa;font-family:Consolas,monospace;font-size:10.5px}
+.p2-talklink b{color:#f0c37e}
+.p2-linkbtn{appearance:none;border:1px solid #2c5a86;background:#0f2c45;color:#d8ecff;border-radius:999px;padding:3px 10px;font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}
+.p2-linkbtn:hover{border-color:#5ad1e6;color:#fff}
+.p2-headmore{margin:8px 0 0;border:1px solid #1c3354;border-radius:10px;background:#0a1526;padding:6px 10px}
+.p2-headmore summary{cursor:pointer;font-size:11.5px;color:#8fb0d6}
+.p2-headmore .p2-lead{margin:8px 0 2px}
+.p2-footmore{margin:6px 0}
+.p2-footmore summary{cursor:pointer;font-size:11.5px;color:#8fb0d6}
+@media (max-width:980px){.p2-hero{grid-template-columns:1fr}.p2-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-face-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-mkpis{grid-template-columns:repeat(3,minmax(0,1fr))}.p2-mmeta,.p2-mcounts{display:none}.p2-ov-grid{grid-template-columns:1fr}.p2-zone-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.p2-subject-grid,.p2-face-grid,.p2-egrid,.p2-cgrid{grid-template-columns:1fr}.p2-src{text-align:left}.p2-modal{padding:8px}.p2-modal-dialog{padding:12px;max-height:94vh}.p2-talkbar{padding:12px}.p2-ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-zone-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.p2-ovflowtail{margin-left:0;flex-basis:100%}}
 `;
 
 const js = `
@@ -681,7 +773,7 @@ const js = `
     card.addEventListener('click',function(ev){
       var b=ev.target.closest('[data-act]'); if(!b) return;
       if(b.getAttribute('data-act')==='nine'){openNine(b.getAttribute('data-subject'));document.getElementById('p2-sec-nine').scrollIntoView({behavior:'smooth',block:'start'});}
-      if(b.getAttribute('data-act')==='methods'){setFilter(b.getAttribute('data-subject'));document.getElementById('p2-sec-methods').scrollIntoView({behavior:'smooth',block:'start'});}
+      if(b.getAttribute('data-act')==='methods'){setFilter(b.getAttribute('data-subject'));setZone('all');document.getElementById('p2-sec-methods').scrollIntoView({behavior:'smooth',block:'start'});}
     });
   });
   var rows=[].slice.call(document.querySelectorAll('.p2-mrow'));
@@ -699,8 +791,18 @@ const js = `
   var missingRows=rows.filter(function(r){return r.getAttribute('data-has-missing')==='1';}).length;
   var drillOn=false, drillChain=false, gapFilter=null, chainQueue=[], chainTotal=0, chainMode='', chainSummary='', filledIds={}, todayNotice='', todayMode='top3', gapSubject=null;
   var clearConfirm='', weekPick='';
+  var zone='overview', curBoard='';
+  var ZONES=['overview','today','learn','all','audit'];
+  var ZONE_LABELS={overview:'总览',today:'今日作战',learn:'开讲·自测',all:'全库 825',audit:'审校·档案'};
+  var boardTitles={};
+  rows.forEach(function(r){var b=r.getAttribute('data-mboard'); if(b&&!boardTitles[b]) boardTitles[b]=r.getAttribute('data-boardname')||b;});
   var emptyDefault='没有匹配的记录，换个关键词或取消筛选。';
   function stuckCount(subj){var n=0; rows.forEach(function(r){if(marks[r.id]==='stuck' && (!subj||r.getAttribute('data-msubject')===subj)) n++;}); return n;}
+  function syncBoardChip(){
+    var b=document.getElementById('p2-btfilter-clear'); if(!b) return;
+    if(curBoard){b.hidden=false; b.textContent='板块：'+(boardTitles[curBoard]||curBoard)+' ×'; b.setAttribute('aria-label','清除板块筛选');}
+    else {b.hidden=true; b.textContent='';}
+  }
   function applyMethods(){
     var q=(search.value||'').trim().toLowerCase();
     var om=onlyMiss.checked; var shown=0;
@@ -709,10 +811,11 @@ const js = `
       var okQ=!q||r.getAttribute('data-search').indexOf(q)!==-1;
       var okM=!om||r.getAttribute('data-has-missing')==='1';
       var okL=curLv==='全部'||r.getAttribute('data-level')===curLv;
+      var okB=!curBoard||r.getAttribute('data-mboard')===curBoard;
       var okD=!drillOn||marks[r.id]==='stuck'; if(okD&&drillOn&&gapSubject&&r.getAttribute('data-msubject')!==gapSubject) okD=false;
-      var ok=okS&&okQ&&okM&&okL&&okD; r.hidden=!ok; if(ok) shown++;
+      var ok=okS&&okQ&&okM&&okL&&okB&&okD; r.hidden=!ok; if(ok) shown++;
     });
-    stat.textContent='显示 '+shown+' / '+rows.length+(drillOn?' · 卡点训练':'');
+    stat.textContent='显示 '+shown+' / '+rows.length+(curBoard?' · 板块 '+(boardTitles[curBoard]||curBoard):'')+(drillOn?' · 卡点训练':'');
     var dn=drillOn?(gapSubject?stuckCount(gapSubject):stuckCount()):0;
     empty.textContent=drillOn?(dn?'卡点训练中：只显示'+(gapSubject?'（'+gapSubject+'）':'')+'还卡住的 '+dn+' 条。':'卡点已清空！点「退出卡点训练」回到全部。'):emptyDefault;
     empty.style.display=shown?'none':'block';
@@ -720,14 +823,25 @@ const js = `
   }
   window.setFilter=function(name){
     if(!chips.some(function(c){return c.getAttribute('data-mfilter')===name;})) name='全部';
-    cur=name; curLv='全部'; lvChips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-lvfilter')==='全部');}); chips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-mfilter')===name);}); applyMethods();
+    cur=name; curLv='全部'; curBoard=''; syncBoardChip();
+    lvChips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-lvfilter')==='全部');}); chips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-mfilter')===name);}); applyMethods();
   };
-  chips.forEach(function(c){c.addEventListener('click',function(){cur=c.getAttribute('data-mfilter');chips.forEach(function(x){x.classList.toggle('is-on',x===c);});applyMethods();});});
+  window.setBoardFilter=function(code){
+    var hit=null; rows.forEach(function(r){if(!hit&&r.getAttribute('data-mboard')===code) hit=r;});
+    if(!hit) return;
+    cur=hit.getAttribute('data-msubject')||'未分科'; curBoard=code; curLv='全部';
+    lvChips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-lvfilter')==='全部');});
+    chips.forEach(function(c){c.classList.toggle('is-on',c.getAttribute('data-mfilter')===cur);});
+    syncBoardChip(); applyMethods(); setZone('all');
+  };
+  function clearBoardFilter(){curBoard=''; syncBoardChip(); applyMethods();}
+  chips.forEach(function(c){c.addEventListener('click',function(){cur=c.getAttribute('data-mfilter'); curBoard=''; syncBoardChip(); chips.forEach(function(x){x.classList.toggle('is-on',x===c);});applyMethods();});});
   lvChips.forEach(function(c){c.addEventListener('click',function(){curLv=c.getAttribute('data-lvfilter');lvChips.forEach(function(x){x.classList.toggle('is-on',x===c);});applyMethods();});});
+  var btClear=document.getElementById('p2-btfilter-clear'); if(btClear) btClear.addEventListener('click',clearBoardFilter);
   document.querySelectorAll('[data-audit-open]').forEach(function(b){b.addEventListener('click',function(){
     var row=document.getElementById('m-'+b.getAttribute('data-audit-open')); if(!row) return;
     if(drillOn){drillOn=false; stopChain(); syncDrillUI();}
-    search.value=''; onlyMiss.checked=false; window.setFilter('全部'); row.open=true;
+    search.value=''; onlyMiss.checked=false; window.setFilter('全部'); row.open=true; setZone('all');
     try{row.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
   })});
   search.addEventListener('input',applyMethods); onlyMiss.addEventListener('change',applyMethods);
@@ -822,15 +936,21 @@ const js = `
   }
   function buildTodaySummaryMarkdown(){
     var list=todayCleared(), week=last7Cleared(), stuck=sortStuck('today'), wd=weekDays();
-    var lines=['## P-209 今日战报 · '+todayKey(),''];
+    var rm=reviewModel();
+    var subjects=[];
+    list.forEach(function(x){var s=x.subject||'未分科'; if(subjects.indexOf(s)===-1) subjects.push(s);});
+    stuck.forEach(function(r){var s=r.getAttribute('data-msubject')||'未分科'; if(subjects.indexOf(s)===-1) subjects.push(s);});
+    var tags=['P-209','今日战报'].concat(subjects).join(', ');
+    var lines=['---','type: p209-今日战报','date: '+todayKey(),'weekday: '+wd[wd.length-1].wd,'tags: ['+tags+']','cleared_today: '+list.length,'cleared_week: '+week,'stuck: '+stuck.length,'review_due: '+rm.due.length,'---','','## P-209 今日战报 · '+todayKey(),''];
     lines.push('- 今日已清 '+list.length+' 条'+(list.length?('：'+list.map(function(x){return (x.subject?x.subject+' · ':'')+x.name;}).join('；')):''));
     lines.push('- 近 7 天共清 '+week+' 条 · 当前还卡住 '+stuck.length+' 条');
+    lines.push('- 今日回炉到期 '+rm.due.length+' 条（间隔 1 / 3 / 7 天，FSRS 思想简化）');
     lines.push('','### 近 7 天每日已清','','| 日期 | 星期 | 已清 |','| --- | --- | --- |');
     wd.forEach(function(d){lines.push('| '+d.key+' | '+d.wd+(d.today?'（今天）':'')+' | '+d.count+' |');});
     lines.push('');
     if(stuck.length){
       lines.push('### 下一步先清','');
-      topForMode(todayMode).forEach(function(r,i){lines.push((i+1)+'. '+(r.getAttribute('data-msubject')||'')+' · '+nameOf(r));});
+      topForMode(todayMode).forEach(function(r){lines.push('- [ ] '+(r.getAttribute('data-msubject')||'')+' · '+nameOf(r)+'（'+r.getAttribute('data-level')+'）');});
       lines.push('');
       var by={}; stuck.forEach(function(r){var s=r.getAttribute('data-msubject')||'未分科'; by[s]=(by[s]||0)+1;});
       lines.push('### 卡点按科','');
@@ -936,7 +1056,7 @@ const js = `
       var s=savedSessions[k];
       if(s&&s.ids&&pendingOf(s).length) sessOut[k]={ids:s.ids.slice(),total:s.total,mode:s.mode};
     });
-    return {app:'p209-exam-fusion',version:'4.8',exportedAt:new Date().toISOString(),todayMode:todayMode,marks:marks,gaps:gaps,sessions:{version:2,sessions:sessOut},clearedLog:clearedLog};
+    return {app:'p209-exam-fusion',version:'4.9',exportedAt:new Date().toISOString(),todayMode:todayMode,marks:marks,gaps:gaps,sessions:{version:2,sessions:sessOut},clearedLog:clearedLog};
   }
   function applyBackup(obj){
     if(!obj||typeof obj!=='object'||Array.isArray(obj)) throw new Error('备份顶层不是对象');
@@ -1034,6 +1154,127 @@ const js = `
     return (g&&g.level&&LEVEL_QUIZ[g.level])?gapLabelList(g):['未记具体条（重讲后细化）'];
   }
   function escHtml(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function dateAddKey(key,n){var p=String(key).split('-'); return dateKey(new Date(+p[0],+p[1]-1,+p[2]+n));}
+  function dayDiff(a,b){return Math.round((Date.parse(b+'T00:00:00')-Date.parse(a+'T00:00:00'))/86400000);}
+  function setText(id,v){var el=document.getElementById(id); if(el) el.textContent=String(v);}
+  function setZone(name,focusTab){
+    if(ZONES.indexOf(name)===-1) name='overview';
+    zone=name;
+    [].slice.call(document.querySelectorAll('#p2-zone-tabs [data-zone]')).forEach(function(t){
+      var on=t.getAttribute('data-zone')===name;
+      t.classList.toggle('is-on',on);
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.setAttribute('tabindex',on?'0':'-1');
+    });
+    [].slice.call(document.querySelectorAll('[data-zone-panel]')).forEach(function(p){p.hidden=p.getAttribute('data-zone-panel')!==name;});
+    var hint=document.getElementById('p2-zonehint'); if(hint) hint.textContent='当前分区：'+(ZONE_LABELS[name]||name)+' · ← → / Home / End 切区';
+    if(focusTab){var tb=document.querySelector('#p2-zone-tabs [data-zone="'+name+'"]'); if(tb){try{tb.focus();}catch(e){}}}
+    if(name==='overview') renderOverview();
+    if(name==='all') applyMethods();
+  }
+  window.setZone=setZone;
+  function clearedHistory(){
+    var idx={};
+    Object.keys(clearedLog.days||{}).forEach(function(k){
+      var es=clearedLog.days[k]||[];
+      es.forEach(function(e){ if(!e||!e.id) return; var h=idx[e.id]||(idx[e.id]={days:[],last:''}); if(h.days.indexOf(k)===-1) h.days.push(k); if(!h.last||k>h.last) h.last=k; });
+    });
+    return idx;
+  }
+  function reviewModel(){
+    var tk=todayKey(), hist=clearedHistory(), due=[], upcoming=0, infos={};
+    rows.forEach(function(r){
+      var id=r.id, h=hist[id], info=null;
+      if(marks[id]==='stuck'){ info={kind:'stuck',label:'还卡住 · 走今日先清'}; }
+      else if(h){
+        var n=h.days.length, iv=n<=1?1:(n===2?3:7), dueKey=dateAddKey(h.last,iv), gap=dayDiff(tk,dueKey);
+        info={kind:'scheduled',due:dueKey,iv:iv,clearedTimes:n,daysUntil:gap,isDue:gap<=0,label:gap<0?('逾期 '+(-gap)+' 天 · 回炉'):(gap===0?'今天回炉':('+'+gap+' 天后回炉'))};
+        if(gap<=0) due.push(r); else upcoming++;
+      }
+      else if(marks[id]==='ok'){ info={kind:'okuntracked',label:'已讲出 · 暂无清题日'}; }
+      if(info) infos[id]=info;
+    });
+    var lw={'必掌握':0,'掌握':1,'了解':2};
+    due.sort(function(a,b){
+      var A=infos[a.id], B=infos[b.id];
+      if(A.daysUntil!==B.daysUntil) return A.daysUntil-B.daysUntil;
+      var la=(lw[a.getAttribute('data-level')]!==undefined?lw[a.getAttribute('data-level')]:3);
+      var lb=(lw[b.getAttribute('data-level')]!==undefined?lw[b.getAttribute('data-level')]:3);
+      return la-lb;
+    });
+    return {hist:hist,infos:infos,due:due,upcoming:upcoming};
+  }
+  function renderOverview(){
+    var bySub={}, ok=0, stuck=0;
+    var subjOrder=['语文','数学','英语','物理','化学','生物','未分科'];
+    subjOrder.forEach(function(s){bySub[s]={total:0,ok:0,stuck:0,must:0};});
+    var boardStats={};
+    rows.forEach(function(r){
+      var s=r.getAttribute('data-msubject')||'未分科', lv=r.getAttribute('data-level'), st=marks[r.id];
+      var o=bySub[s]||(bySub[s]={total:0,ok:0,stuck:0,must:0});
+      o.total++; if(st==='ok'){o.ok++; ok++;} else if(st==='stuck'){o.stuck++; stuck++;} if(lv==='必掌握')o.must++;
+      var b=r.getAttribute('data-mboard')||'unassigned';
+      var bo=boardStats[b]||(boardStats[b]={id:b,name:r.getAttribute('data-boardname')||boardTitles[b]||b,subject:s,total:0,ok:0,stuck:0,must:0});
+      bo.total++; if(st==='ok')bo.ok++; else if(st==='stuck')bo.stuck++; if(lv==='必掌握')bo.must++;
+    });
+    var rm=reviewModel(), tk=todayKey();
+    setText('p2-ov-ok',ok); setText('p2-ov-stuck',stuck); setText('p2-ov-today',todayCleared().length); setText('p2-ov-week',last7Cleared()); setText('p2-ov-due',rm.due.length);
+    var stuckSubjs=subjOrder.filter(function(s){return bySub[s].stuck>0;});
+    setText('p2-ov-stuck-sub',stuck?stuckSubjs.length+' 科有卡点 · 去今日先清':'暂无卡点 · 保持');
+    var startBtn=document.getElementById('p2-ov-start-today'); if(startBtn) startBtn.textContent=stuck?('卡点 '+stuck):'0';
+    setText('p2-zbadge-today','卡点 '+stuck);
+    var subEl=document.getElementById('p2-ov-subjects');
+    if(subEl){
+      subEl.innerHTML=subjOrder.map(function(s){
+        var o=bySub[s], rest=Math.max(0,o.total-o.ok-o.stuck);
+        var okPct=o.total?(o.ok/o.total*100):0, stPct=o.total?(o.stuck/o.total*100):0;
+        return '<button type="button" class="p2-ovsub" data-ov-subject="'+escHtml(s)+'" aria-label="筛选 '+escHtml(s)+'：已讲 '+o.ok+'，还卡住 '+o.stuck+'，未讲 '+rest+'">'+
+          '<b>'+escHtml(s)+'</b>'+
+          '<span><span class="p2-ovbar"><i class="ok" style="width:'+okPct.toFixed(1)+'%"></i><i class="st" style="width:'+stPct.toFixed(1)+'%"></i></span><em>'+o.total+' 条 · 必掌握 '+o.must+'</em></span>'+
+          '<em>已讲 '+o.ok+' · 卡 '+o.stuck+' · 未讲 '+rest+'</em></button>';
+      }).join('');
+    }
+    var boardEl=document.getElementById('p2-ov-boards');
+    if(boardEl){
+      var weak=Object.keys(boardStats).map(function(k){return boardStats[k];}).filter(function(o){return o.stuck>0;}).sort(function(a,b){
+        if(b.stuck!==a.stuck) return b.stuck-a.stuck;
+        var ra=a.stuck/a.total, rb=b.stuck/b.total; if(rb!==ra) return rb-ra;
+        return b.must-a.must;
+      }).slice(0,5);
+      if(weak.length){
+        boardEl.innerHTML=weak.map(function(o){
+          return '<button type="button" class="p2-ovboard" data-ov-board="'+escHtml(o.id)+'" aria-label="筛选板块 '+escHtml(o.name)+'">'+
+            '<b>'+escHtml(o.name)+'</b><span>'+escHtml(o.subject)+' · '+escHtml(o.id)+' · 共 '+o.total+' 条 · 必掌握 '+o.must+'</span><strong>卡 '+o.stuck+' / '+o.total+'</strong></button>';
+        }).join('');
+      } else {
+        boardEl.innerHTML='<p class="p2-ovempty">还没有卡点。去「开讲·自测」标一条「还卡住」，这里会按卡点数排出最该补的前 5 个板块。</p>';
+      }
+    }
+    var revEl=document.getElementById('p2-ov-review');
+    if(revEl){
+      if(rm.due.length){
+        var top=rm.due.slice(0,5).map(function(r){
+          var info=rm.infos[r.id], b=r.getAttribute('data-mboard')||'unassigned';
+          return '<div class="p2-ovrev"><div><b>'+escHtml(r.getAttribute('data-msubject')||'')+' · '+escHtml(nameOf(r))+'</b>'+
+            '<span>'+escHtml((boardTitles[b]||b))+' · '+escHtml(r.getAttribute('data-level')||'')+' · 第 '+info.clearedTimes+' 次清题（+'+info.iv+' 天）· <em>'+escHtml(info.label)+'</em></span></div>'+
+            '<button type="button" data-review-open="'+escHtml(String(r.id).replace(/^m-/,''))+'">回炉</button></div>';
+        }).join('');
+        revEl.innerHTML=top+(rm.due.length>5?'<p class="p2-ovrevmore">只列最急 5 条，共 '+rm.due.length+' 条到期 · 排队未到期 '+rm.upcoming+' 条</p>':(rm.upcoming?'<p class="p2-ovrevmore">另有 '+rm.upcoming+' 条未到期，按 1 / 3 / 7 天自动排期。</p>':''));
+      } else {
+        revEl.innerHTML='<p class="p2-ovempty">今天没有到期回炉。'+(rm.upcoming?('还有 '+rm.upcoming+' 条在排队，按 1 / 3 / 7 天自动到期。'):'先讲出一条，明天会进入回炉队列。')+'</p>';
+      }
+    }
+  }
+  function renderTalkLink(row){
+    var el=document.getElementById('p2-talk-link'); if(!el) return;
+    var board=row.getAttribute('data-mboard')||'unassigned';
+    var bname=row.getAttribute('data-boardname')||boardTitles[board]||board;
+    var total=0,okc=0,stuckc=0;
+    rows.forEach(function(r){ if(r.getAttribute('data-mboard')===board){ total++; if(marks[r.id]==='ok')okc++; else if(marks[r.id]==='stuck')stuckc++; } });
+    var rm=reviewModel(), info=rm.infos[row.id];
+    el.innerHTML='<span class="p2-talkboard">板块：<b>'+escHtml(bname)+'</b> <code>'+escHtml(board)+'</code> · 同板块 '+total+' 条（已讲 '+okc+' · 卡住 '+stuckc+'）· 回炉：'+escHtml(info?info.label:'未讲出')+'</span>'+
+      '<button type="button" class="p2-linkbtn" data-talk-board="'+escHtml(board)+'">看同板块考法</button>';
+  }
   function gapSeverity(r){var g=gaps[r.id]; return (g&&g.missing&&g.missing.length)?g.missing.length:3;}
   function sortStuck(mode){
     var list=rows.filter(function(r){return marks[r.id]==='stuck';});
@@ -1280,6 +1521,7 @@ const js = `
     var tp=document.getElementById('p2-talk-progress'); if(tp) tp.textContent='已讲出 '+ok+' / '+rows.length;
     renderTodayLog();
     updateGapsUI();
+    renderOverview();
   }
   function rubricItems(){return [].slice.call(document.querySelectorAll('#p2-rubric-items [data-rubric-item]'));}
   function updateRubric(){
@@ -1317,6 +1559,7 @@ const js = `
     var hintEl=document.getElementById('p2-talk-levelhint');
     var hintSrc=row.querySelector('.p2-lvhint');
     if(hintEl) hintEl.innerHTML=hintSrc?hintSrc.innerHTML:'';
+    renderTalkLink(row);
     document.getElementById('p2-quiz-name').textContent=row.getAttribute('data-msubject')+' · '+name;
     var lv=row.getAttribute('data-level')||'必掌握'; var lq=LEVEL_QUIZ[lv]||LEVEL_QUIZ['必掌握'];
     document.getElementById('p2-quiz-goal').textContent=lq.line;
@@ -1378,8 +1621,40 @@ const js = `
     showTalk(pool[Math.floor(Math.random()*pool.length)]);
   });
   document.getElementById('p2-talk-close').addEventListener('click',closeTalk);
-  modal.addEventListener('click',function(ev){if(ev.target.closest('[data-talk-close]')) closeTalk();});
+  modal.addEventListener('click',function(ev){
+    var tb=ev.target.closest('[data-talk-board]');
+    if(tb){var code=tb.getAttribute('data-talk-board'); closeTalk(); window.setBoardFilter(code); return;}
+    if(ev.target.closest('[data-talk-close]')) closeTalk();
+  });
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!modal.hidden) closeTalk();});
+  var zTabs=document.getElementById('p2-zone-tabs');
+  if(zTabs){
+    zTabs.addEventListener('click',function(ev){var b=ev.target.closest('[data-zone]'); if(b) setZone(b.getAttribute('data-zone'),false);});
+    zTabs.addEventListener('keydown',function(ev){
+      var b=ev.target.closest('[data-zone]'); if(!b) return;
+      var i=ZONES.indexOf(b.getAttribute('data-zone')); if(i<0) return;
+      var to=-1;
+      if(ev.key==='ArrowLeft') to=(i-1+ZONES.length)%ZONES.length;
+      else if(ev.key==='ArrowRight') to=(i+1)%ZONES.length;
+      else if(ev.key==='Home') to=0;
+      else if(ev.key==='End') to=ZONES.length-1;
+      else return;
+      ev.preventDefault(); setZone(ZONES[to],true);
+    });
+  }
+  var ovZone=document.getElementById('p2-zone-overview');
+  if(ovZone){
+    ovZone.addEventListener('click',function(ev){
+      var g=ev.target.closest('[data-ov-go]');
+      if(g){var t=g.getAttribute('data-ov-go'); setZone(t,false); if(t==='today'){var sc=document.getElementById('p2-selfcheck'); if(sc) sc.open=true;} if(t==='learn'){var q=document.getElementById('p2-talkq'); if(q){try{q.focus();}catch(e){}}} return;}
+      var s=ev.target.closest('[data-ov-subject]');
+      if(s){var subj=s.getAttribute('data-ov-subject'); if(window.setFilter) window.setFilter(subj); setZone('all'); return;}
+      var b=ev.target.closest('[data-ov-board]');
+      if(b){if(window.setBoardFilter) window.setBoardFilter(b.getAttribute('data-ov-board')); return;}
+      var rv=ev.target.closest('[data-review-open]');
+      if(rv){var id=rv.getAttribute('data-review-open'), rr=document.getElementById('m-'+id); if(rr){showTalk(rr); setTalkTab('quiz');} return;}
+    });
+  }
   document.querySelectorAll('[data-talk-tab]').forEach(function(b){b.addEventListener('click',function(){var name=b.getAttribute('data-talk-tab'); if(name==='quiz'){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;} setTalkTab(name);});});
   document.getElementById('p2-talk-toquiz').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=false;document.getElementById('p2-talk-answer').hidden=true;setTalkTab('quiz');});
   document.getElementById('p2-talk-reveal').addEventListener('click',function(){document.getElementById('p2-talk-quizcard').hidden=true;document.getElementById('p2-talk-answer').hidden=false;});
@@ -1643,12 +1918,12 @@ const js = `
           if(!ok) throw new Error('at today-finish');
           dbg='backup-roundtrip';
           var bk=buildBackup(), sm=buildTodaySummary();
-          ok=ok && bk.app==='p209-exam-fusion' && bk.version==='4.8' && bk.marks[bestRow.id]==='ok' && bk.marks[extraRow.id]==='ok' && bk.marks[midRow.id]==='ok' && bk.marks[knowRow.id]==='ok' && bk.clearedLog.days[todayKey()] && bk.clearedLog.days[todayKey()].length===4 && bk.sessions && bk.sessions.sessions && Object.keys(bk.sessions.sessions).length===0;
+          ok=ok && bk.app==='p209-exam-fusion' && bk.version==='4.9' && bk.marks[bestRow.id]==='ok' && bk.marks[extraRow.id]==='ok' && bk.marks[midRow.id]==='ok' && bk.marks[knowRow.id]==='ok' && bk.clearedLog.days[todayKey()] && bk.clearedLog.days[todayKey()].length===4 && bk.sessions && bk.sessions.sessions && Object.keys(bk.sessions.sessions).length===0;
           if(!ok) throw new Error('at backup-snapshot');
           var mdSm=buildTodaySummaryMarkdown();
-          ok=ok && sm.indexOf('今日已清 4 条')!==-1 && sm.indexOf('交集运算')!==-1 && sm.indexOf('近 7 天共清 4 条')!==-1 && sm.indexOf('当前还卡住 0 条')!==-1 && sm.indexOf('卡点已清空')!==-1 && mdSm.indexOf('## P-209 今日战报 · '+todayKey())!==-1 && mdSm.indexOf('- 今日已清 4 条：数学 · 交集运算')!==-1 && mdSm.indexOf('- 近 7 天共清 4 条 · 当前还卡住 0 条')!==-1 && mdSm.indexOf('### 近 7 天每日已清')!==-1 && mdSm.indexOf('| 日期 | 星期 | 已清 |')!==-1 && mdSm.indexOf('| '+todayKey()+' | 周三（今天） | 4 |')!==-1 && mdSm.indexOf('卡点已清空，今天可以收工。')!==-1 && !!document.getElementById('p2-todaylog-md') && document.querySelectorAll('#p2-week .p2-weekcol').length===7 && document.querySelectorAll('#p2-week .p2-weekcol.is-today').length===1 && document.querySelectorAll('#p2-week .p2-weekcol[tabindex="0"]').length===1 && document.querySelector('#p2-week .p2-weekcol[tabindex="0"]').getAttribute('data-week-day')===todayKey() && dfsText('p2-weekhint').indexOf('← →')!==-1 && dfsText('p2-weekhist').indexOf(todayKey())!==-1 && !!document.getElementById('p2-todaylog-copy') && document.getElementById('p2-todaylog-text').hidden;
+          ok=ok && mdSm.indexOf('---\\ntype: p209-今日战报\\ndate: '+todayKey()+'\\n')===0 && mdSm.indexOf('tags: [P-209, 今日战报, 数学, 物理]')!==-1 && mdSm.indexOf('review_due: 0')!==-1 && sm.indexOf('今日已清 4 条')!==-1 && sm.indexOf('交集运算')!==-1 && sm.indexOf('近 7 天共清 4 条')!==-1 && sm.indexOf('当前还卡住 0 条')!==-1 && sm.indexOf('卡点已清空')!==-1 && mdSm.indexOf('## P-209 今日战报 · '+todayKey())!==-1 && mdSm.indexOf('- 今日已清 4 条：数学 · 交集运算')!==-1 && mdSm.indexOf('- 近 7 天共清 4 条 · 当前还卡住 0 条')!==-1 && mdSm.indexOf('### 近 7 天每日已清')!==-1 && mdSm.indexOf('| 日期 | 星期 | 已清 |')!==-1 && mdSm.indexOf('| '+todayKey()+' | 周三（今天） | 4 |')!==-1 && mdSm.indexOf('卡点已清空，今天可以收工。')!==-1 && !!document.getElementById('p2-todaylog-md') && document.querySelectorAll('#p2-week .p2-weekcol').length===7 && document.querySelectorAll('#p2-week .p2-weekcol.is-today').length===1 && document.querySelectorAll('#p2-week .p2-weekcol[tabindex="0"]').length===1 && document.querySelector('#p2-week .p2-weekcol[tabindex="0"]').getAttribute('data-week-day')===todayKey() && dfsText('p2-weekhint').indexOf('← →')!==-1 && dfsText('p2-weekhist').indexOf(todayKey())!==-1 && !!document.getElementById('p2-todaylog-copy') && document.getElementById('p2-todaylog-text').hidden;
           if(!ok) throw new Error('at week-summary '+JSON.stringify(mdSm));
-          dbg='week-pick'; var scDet=document.getElementById('p2-selfcheck'); if(scDet) scDet.open=true; document.querySelector('#p2-week [data-week-day="'+todayKey()+'"]').click();
+          dbg='week-pick'; setZone('today',false); var scDet=document.getElementById('p2-selfcheck'); if(scDet) scDet.open=true; document.querySelector('#p2-week [data-week-day="'+todayKey()+'"]').click();
           ok=ok && weekPick===todayKey() && !document.getElementById('p2-weekday').hidden && dfsText('p2-weekday').indexOf('已清 4 条')!==-1 && dfsText('p2-weekday').indexOf('交集运算')!==-1 && dfsText('p2-weekday').indexOf('（今天）')!==-1 && document.querySelectorAll('#p2-week .p2-weekcol.is-on').length===1 && document.querySelector('#p2-week .p2-weekcol.is-on').getAttribute('aria-pressed')==='true';
           if(!ok) throw new Error('at week-pick');
           document.querySelector('#p2-week [data-week-day="'+todayKey()+'"]').click();
@@ -1717,11 +1992,64 @@ const js = `
           document.querySelector('#p2-gapconfirm [data-gap-clear-yes]').click();
           ok=ok && clearConfirm==='' && gapSubject===null && marks[midRow.id]===undefined && gaps[midRow.id]===undefined && marks[knowRow.id]==='ok' && stuckCount()===0 && dfsText('p2-gapstat').indexOf('暂无卡点记录')!==-1 && dfsText('p2-gapmsg').indexOf('已清空全部 1 条卡点；已讲出 1 条、今日战报 1 条保留。')!==-1 && !document.getElementById('p2-gapmsg').hidden && dfsText('p2-progress').indexOf('已讲出 1 · 还卡住 0')!==-1 && todayCleared().length===1 && dfsText('p2-todaylog').indexOf('今日已清 1 条')!==-1 && !document.querySelector('#p2-gapsubj [data-gap-clear-all]') && !document.querySelector('#p2-gapsubj [data-gap-clear-subject]') && document.getElementById('p2-gapconfirm').hidden && drillOn===false;
           if(!ok) throw new Error('at clear-all-done '+dfsText('p2-gapstat')+' | '+dfsText('p2-gapmsg')+' | '+dfsText('p2-progress'));
+          dbg='zone-layout';
+          setZone('overview',false);
+          ok=ok && zone==='overview' && !document.getElementById('p2-zone-overview').hidden && document.getElementById('p2-zone-today').hidden && document.getElementById('p2-ztab-overview').getAttribute('aria-selected')==='true' && document.getElementById('p2-ztab-today').getAttribute('tabindex')==='-1' && dfsText('p2-ov-ok')==='1' && dfsText('p2-ov-stuck')==='0' && dfsText('p2-ov-today')==='1' && dfsText('p2-ov-due')==='0';
+          if(!ok) throw new Error('at zone-layout '+zone+' '+dfsText('p2-ov-ok'));
+          dbg='zone-keys';
+          setZone('overview',true);
+          keyEv(document.getElementById('p2-ztab-overview'),'ArrowRight');
+          ok=ok && zone==='today' && !document.getElementById('p2-zone-today').hidden && document.getElementById('p2-zone-overview').hidden && document.activeElement===document.getElementById('p2-ztab-today') && document.getElementById('p2-ztab-today').getAttribute('aria-selected')==='true';
+          if(!ok) throw new Error('at zone-key-right '+zone+' '+document.activeElement.id);
+          keyEv(document.getElementById('p2-ztab-today'),'End');
+          ok=ok && zone==='audit' && !document.getElementById('p2-zone-audit').hidden;
+          if(!ok) throw new Error('at zone-key-end '+zone);
+          keyEv(document.getElementById('p2-ztab-audit'),'Home');
+          ok=ok && zone==='overview';
+          if(!ok) throw new Error('at zone-key-home '+zone);
+          keyEv(document.getElementById('p2-ztab-overview'),'ArrowLeft');
+          ok=ok && zone==='audit' && document.activeElement===document.getElementById('p2-ztab-audit');
+          if(!ok) throw new Error('at zone-key-wrap '+zone);
+          setZone('overview',false);
+          dbg='review-due';
+          var pastA=dateAddKey(todayKey(),-4), pastB=dateAddKey(todayKey(),-3);
+          marks[bestRow.id]='ok';
+          clearedLog.days[pastA]=[{id:bestRow.id,name:nameOf(bestRow),subject:'数学',level:'必掌握',at:1}];
+          clearedLog.days[pastB]=[{id:bestRow.id,name:nameOf(bestRow),subject:'数学',level:'必掌握',at:2}];
+          updateProgress();
+          var bestEid=String(bestRow.id).replace(/^m-/,'');
+          ok=ok && dfsText('p2-ov-ok')==='2' && dfsText('p2-ov-due')==='1' && dfsText('p2-ov-review').indexOf('数学 · 交集运算')!==-1 && dfsText('p2-ov-review').indexOf('今天回炉')!==-1 && !!document.querySelector('#p2-ov-review [data-review-open="'+bestEid+'"]');
+          if(!ok) throw new Error('at review-due '+dfsText('p2-ov-due')+' '+dfsText('p2-ov-review').slice(0,160));
+          document.querySelector('#p2-ov-review [data-review-open="'+bestEid+'"]').click();
+          ok=ok && !modal.hidden && talkCur===bestRow && !document.getElementById('p2-talk-quizcard').hidden && dfsText('p2-talk-link').indexOf('集合、逻辑与数系')!==-1 && dfsText('p2-talk-link').indexOf('同板块 14 条')!==-1 && dfsText('p2-talk-link').indexOf('今天回炉')!==-1 && !!document.querySelector('#p2-talk-link [data-talk-board="SX-B01"]');
+          if(!ok) throw new Error('at review-open '+bestRow.id+'|'+nameOf(bestRow)+'|'+cur+'|'+(talkCur?talkCur.id+'|'+nameOf(talkCur):'-')+'|'+dfsText('p2-talk-link').slice(0,160));
+          dbg='talk-board-link';
+          document.querySelector('#p2-talk-link [data-talk-board="SX-B01"]').click();
+          ok=ok && modal.hidden && zone==='all' && cur==='数学' && curBoard==='SX-B01' && !document.getElementById('p2-zone-all').hidden && !document.getElementById('p2-btfilter-clear').hidden && dfsText('p2-btfilter-clear').indexOf('集合、逻辑与数系')!==-1 && dfsText('p2-mstat').indexOf('显示 14 / 825')!==-1 && rows.filter(function(r){return !r.hidden;}).length===14 && rows.filter(function(r){return !r.hidden;}).every(function(r){return r.getAttribute('data-mboard')==='SX-B01' && r.getAttribute('data-msubject')==='数学';});
+          if(!ok) throw new Error('at talk-board-link '+zone+' '+cur+' '+curBoard+' '+dfsText('p2-mstat'));
+          document.getElementById('p2-btfilter-clear').click();
+          ok=ok && curBoard==='' && document.getElementById('p2-btfilter-clear').hidden && dfsText('p2-mstat').indexOf('显示 76 / 825')!==-1;
+          if(!ok) throw new Error('at board-clear '+dfsText('p2-mstat'));
+          dbg='overview-board';
+          setZone('overview',false);
+          marks[midRow.id]='stuck'; gaps[midRow.id]={level:midRow.getAttribute('data-level'),missing:[0,1,2],at:Date.now()};
+          updateProgress();
+          ok=ok && dfsText('p2-ov-stuck')==='1' && dfsText('p2-zbadge-today')==='卡点 1' && dfsText('p2-ov-boards').indexOf('振动与波')!==-1 && dfsText('p2-ov-boards').indexOf('卡 1 / 36')!==-1 && !!document.querySelector('#p2-ov-boards [data-ov-board="WL-B02"]');
+          if(!ok) throw new Error('at overview-board '+dfsText('p2-ov-boards').slice(0,200));
+          document.querySelector('#p2-ov-boards [data-ov-board="WL-B02"]').click();
+          ok=ok && zone==='all' && cur==='物理' && curBoard==='WL-B02' && dfsText('p2-mstat').indexOf('显示 36 / 825')!==-1;
+          if(!ok) throw new Error('at overview-board-click '+zone+' '+cur+' '+curBoard+' '+dfsText('p2-mstat'));
+          document.getElementById('p2-btfilter-clear').click();
+          dbg='overview-subject';
+          setZone('overview',false);
+          document.querySelector('#p2-ov-subjects [data-ov-subject="数学"]').click();
+          ok=ok && zone==='all' && cur==='数学' && curBoard==='' && dfsText('p2-mstat').indexOf('显示 76 / 825')!==-1;
+          if(!ok) throw new Error('at overview-subject '+zone+' '+cur+' '+curBoard+' '+dfsText('p2-mstat'));
         } else {ok=false; dbg='no-today';}
       }
     }catch(e){ok=false; dbg='err:'+e.message;}
     document.documentElement.setAttribute('data-selftest-step',dbg);
-    drillOn=false; drillChain=false; gapFilter=null; gapSubject=null; clearConfirm=''; weekPick=''; chainQueue=[]; chainTotal=0; chainMode=''; chainSummary=''; filledIds={}; todayNotice=''; savedSessions={};
+    drillOn=false; drillChain=false; gapFilter=null; gapSubject=null; clearConfirm=''; weekPick=''; curBoard=''; syncBoardChip(); chainQueue=[]; chainTotal=0; chainMode=''; chainSummary=''; filledIds={}; todayNotice=''; savedSessions={};
     if(modal){modal.hidden=true; document.body.classList.remove('p2-modal-open');}
     try{
       if(old==='{}'){localStorage.removeItem(STORE_KEY);marks={};} else {localStorage.setItem(STORE_KEY,old);marks=JSON.parse(old);}
@@ -1735,7 +2063,10 @@ const js = `
     var cleanTa=document.getElementById('p2-backup-text'); if(cleanTa) cleanTa.value='';
     var cleanLogTa=document.getElementById('p2-todaylog-text'); if(cleanLogTa){cleanLogTa.hidden=true; cleanLogTa.value='';}
     setBackupMsg('备份含自测记录、卡点、连讲队列与今日流水，只存本机。',null);
+    try{search.value=''; onlyMiss.checked=false;}catch(e){}
+    window.setFilter('全部'); curBoard=''; syncBoardChip();
     updateProgress();
+    setZone('overview',false);
     document.documentElement.setAttribute('data-selftest',ok?'ok':'fail');
   }
   updateProgress();
@@ -1765,8 +2096,8 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P-209 应试板块 · 六科作战台（考法 825 直击本质 v4.8）</title>
-<meta name="p209-version" content="p209-exam-fusion/v4.8">
+<title>P-209 应试板块 · 六科作战台（考法 825 五区分层 v4.9）</title>
+<meta name="p209-version" content="p209-exam-fusion/v4.9">
 <style>${e04Css}</style>
 <style>${cssPage}</style>
 </head>
@@ -1774,9 +2105,10 @@ const html = `<!doctype html>
 <div class="p2-top"><div class="p2-wrap">
   <header class="p2-head">
     <div>
-      <p class="p2-eyebrow">P-209 应试板块 · 第二十六棒「全部清卡·键控看日」v4.8 · 离线单文件</p>
+      <p class="p2-eyebrow">P-209 应试板块 · 第二十七棒「分区作战台 · 数据互联 · 开源消化」v4.9 · 离线单文件</p>
       <h1 class="p2-title">应试 · 六科作战台 <span style="font-size:15px;font-weight:500;color:#5ad1e6;vertical-align:middle">考法 825 · 条条讲透 · 开口能讲</span></h1>
-      <p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.8」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 244 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20 + 第四批扩面 20 + 第五批扩面 20 + 第六批扩面 20 + 第七批扩面 20 + 第八批扩面 20 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10 + 第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10 + 第十一批扩面 20：化学剩余 5 条全部补完 + 物理力学基础 15 条；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：可按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物），按 Top 卡点筛选、只练卡点（按当前科限定）、卡点连讲（按当前科限定）、选科后两步确认「清空该科卡点」（只清该科还卡住标记，已讲出与今日战报保留）、全部视角两步确认「清空全部卡点」（只清全部还卡住标记，已讲出、自测记录与今日战报保留）、今日先清 3 条支持「全局 Top3 / 按科各 1 条」两种模式，清掉一条后自动从剩余卡点补位并在清单标「新补位」＋显示补位提示，新补位条目自动并入正在进行的连讲队列；今日清单与按科清单各自独立保存连讲队列，刷新后按当前模式分别续接，互不覆盖，重讲时显示上次卡在哪几条）；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」，展示近 7 天逐日柱状条（点任意一天柱，柱下展开当天已清明细；键盘 ← → / Home / End 切天、Esc 收起）与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报，另可一键「复制 Markdown 小结」带走带近 7 天表格、下一步先清与卡点按科分组的 Markdown 记录（标卡点即撤回该条）；学习档案可一键导出 JSON 备份（自测记录/卡点/连讲会话/今日流水）并可粘贴或选文件「导入合并」恢复；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p>
+      <p class="p2-lead">五区分层作战台：总览四数 → 今日先清 → 开讲·自测 → 全库 825 → 审校·档案。每一条考法都带板块归属（36 个知识板块）、间隔回炉排期（1 / 3 / 7 天）与自测记录，数字全部从本机数据实时派生。</p>
+      <details class="p2-headmore"><summary>数据口径与 v4.8 基线说明（点开）</summary><p class="p2-lead">六科同构 · 每科九面卡 + P-206 考法 825 条「直击本质 v4.8」：原卡本义 825 条（逐字取 original.value 完整边界原句，含分号并列的多重边界整句）→ 名师本质句 825 条（全库 825/825 全覆盖；七科整科覆盖：语文 46/46、数学 76/76、英语 68/68、物理 363/363（必掌握 255/255）、化学 15/15、生物 251/251（必掌握 169/169）、未分科 6/6；编者据原卡提炼）→ 质量体检 825/825（去重 825、引号括号全配平、占位 0、33–129 字、中位 62 字、均值 64.9 字）→ 质量审校 244 条逐条通过（超 100 字长句 19 + 措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20 + 第四批扩面 20 + 第五批扩面 20 + 第六批扩面 20 + 第七批扩面 20 + 第八批扩面 20 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10 + 第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10 + 第十一批扩面 20：化学剩余 5 条全部补完 + 物理力学基础 15 条；0 缺陷）→ 按层级学：必掌握 572 / 掌握 149 / 了解 104 可一键筛选，每张卡写明「层级怎么用」→ 知识坐标 825（在哪儿 / 承上 / 启下 / 边界 / 层级）→ 题面怎么认 → 破题怎么走 → 哪里会丢分 → 母题怎么问 → 口述稿 825 条六段（收束段按层级讲清「这一条要学到什么程度」）/ 我先讲自测（按层级给 3 条达标线 + 3 条勾选 rubric，三条全勾才能点「我讲清楚了」；分层进度按 572/149/104 计数；「还卡住」把卡点细到具体 rubric 条目，写入本机「我的自测卡点」错因训练台：可按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物），按 Top 卡点筛选、只练卡点（按当前科限定）、卡点连讲（按当前科限定）、选科后两步确认「清空该科卡点」（只清该科还卡住标记，已讲出与今日战报保留）、全部视角两步确认「清空全部卡点」（只清全部还卡住标记，已讲出、自测记录与今日战报保留）、今日先清 3 条支持「全局 Top3 / 按科各 1 条」两种模式，清掉一条后自动从剩余卡点补位并在清单标「新补位」＋显示补位提示，新补位条目自动并入正在进行的连讲队列；今日清单与按科清单各自独立保存连讲队列，刷新后按当前模式分别续接，互不覆盖，重讲时显示上次卡在哪几条）；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」，展示近 7 天逐日柱状条（点任意一天柱，柱下展开当天已清明细；键盘 ← → / Home / End 切天、Esc 收起）与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报，另可一键「复制 Markdown 小结」带走带近 7 天表格、下一步先清与卡点按科分组的 Markdown 记录（标卡点即撤回该条）；学习档案可一键导出 JSON 备份（自测记录/卡点/连讲会话/今日流水）并可粘贴或选文件「导入合并」恢复；23 条字段编校 + 2 条引号修 + 4 条截断名修；不编题、不补写、不冒充应用已合入</p></details>
     </div>
     <div class="p2-src">阶段包 <code>回执/P-208/stage-pack.example.v0.json</code><br>今日计划 <code>回执/P-201/todayPlan.example.json</code><br>考法方法 <code>content/knowledge/exam-structured/</code></div>
   </header>
@@ -1815,45 +2147,114 @@ const html = `<!doctype html>
     <div class="p2-tabs" id="p2-nine-tabs">${nineTabs}</div>
     ${ninePanels}
   </section>
-  <section class="p2-section" id="p2-sec-methods">
-    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 老师开讲</h2><p>三条路任选：① 在下方「老师即刻开讲」输入任意知识点；② 展开任一行看讲透卡＋口述稿；③ 点「开讲」后切「我先讲」抽认自测。每行下方仍保留 P-206 E04 六字段原卡依据。</p></div><span class="p2-tag">825/825 全库覆盖 · 质量体检 825/825 · 审校 244 条 0 缺陷 · 按层级：必掌握 572 / 掌握 149 / 了解 104 · 点柱/键盘看当天 · 单科/全部清卡 · 复制 Markdown 小结 · 备份可存</span></div>
-    ${coverageHtml}
-    ${qualityReviewHtml}
-    <div class="p2-talkbar" id="p2-talkbar">
-      <div class="p2-talkintro"><span class="p2-talkbadge">讲</span><div><b>老师即刻开讲</b><p>输入任意考法 / 知识点，点「开讲」：本质、识别、破题、易错、母题，一次讲透；还能合上讲稿自己先讲一遍。</p></div></div>
-      <div class="p2-talkcontrols"><input id="p2-talkq" class="p2-talkq" type="search" list="p2-talklist" placeholder="输入知识点：交集运算 / 万有引力定律 / 氧化还原反应…" aria-label="输入考法开讲"><datalist id="p2-talklist">${talkOptions}</datalist><button type="button" class="p2-btn p2-btn--primary" id="p2-talkgo">开讲</button><button type="button" class="p2-btn" id="p2-talkrandom">随机开讲</button></div>
-      <div class="p2-talkmeta"><span id="p2-progress">自测记录：已讲出 0 · 还卡住 0 · 未讲 825</span><span id="p2-lvprogress" class="p2-lvprogress">分层进度：必掌握 0 / 572 · 掌握 0 / 149 · 了解 0 / 104</span><span id="p2-talkbar-msg" class="p2-talkerr" role="status"></span><button type="button" id="p2-progress-reset">清空自测记录</button></div>
-    </div>
-    <details class="p2-selfcheck" id="p2-selfcheck">
-      <summary><b>我的自测卡点</b><span id="p2-gapstat" class="p2-gapstat">暂无卡点记录</span></summary>
-      <div class="p2-drillbar"><button type="button" class="p2-drillbtn" id="p2-drill-start" aria-pressed="false">只练卡点 0 条</button><button type="button" class="p2-drillbtn" id="p2-drill-chain">卡点连讲</button><button type="button" class="p2-drillbtn p2-drillbtn--resume" id="p2-chain-resume" hidden>继续连讲</button><span class="p2-drillinfo" id="p2-drillinfo">卡点训练：先标记「还卡住」</span><span class="p2-gaptop" id="p2-gaptop"></span></div>
-      <div class="p2-gapsubj" id="p2-gapsubj"></div>
-      <div class="p2-gapconfirm" id="p2-gapconfirm" hidden></div>
-      <div class="p2-gapmsg" id="p2-gapmsg" role="status" hidden></div>
-      <div class="p2-chainprog" id="p2-chainprog">连讲进度：暂无卡点</div>
-      <div class="p2-todaylog" id="p2-todaylog" data-today-cleared="0" data-week-cleared="0"><b>今日战报</b><span>今日已清 0 条 · 近 7 天 0 条</span><em>清掉一条会记在这里，明天从 0 开始。</em></div>
-      <textarea class="p2-backuptext p2-todaylogtext" id="p2-todaylog-text" hidden aria-label="今日小结文本" placeholder="复制受限时，今日小结会出现在这里，可手动复制。"></textarea>
-      <div class="p2-today3" id="p2-today3" hidden></div>
-      <div class="p2-gaplist" id="p2-gaplist"><p class="p2-gapempty">先讲一条并标记「还卡住」，这里会记下卡在第几条 rubric，并可从卡点直接重讲。</p></div>
-      <div class="p2-backupbar" id="p2-backupbar">
-        <button type="button" id="p2-backup-export">导出备份</button>
-        <button type="button" id="p2-backup-import">导入合并</button>
-        <label class="p2-backupfile">选备份文件<input type="file" id="p2-backup-file" accept=".json,application/json" hidden></label>
-        <span class="p2-backupmsg" id="p2-backup-msg" role="status">备份含自测记录、卡点、连讲队列与今日流水，只存本机。</span>
+<section class="p2-section" id="p2-sec-methods">
+    <div class="p2-sec-head"><div><h2>考法方法库 · 825 条 · 五区作战台</h2><p>先看总览，再清今日卡点；要讲一条去「开讲·自测」，要查全库去「全库 825」，审校与备份在「审校·档案」。五区支持鼠标或 ← → / Home / End 切换。</p></div><span class="p2-tag">v4.9 · 五区分层 · 36 板块互联 · 1/3/7 天回炉 · 开源消化</span></div>
+    <div class="p2-zonebar">
+      <div class="p2-zone-tabs" id="p2-zone-tabs" role="tablist" aria-label="考法作战台分区">
+        <button type="button" role="tab" class="p2-ztab is-on" id="p2-ztab-overview" data-zone="overview" aria-selected="true" aria-controls="p2-zone-overview" tabindex="0"><b>总览</b><span>四数 · 六科 · 薄弱板块 · 回炉</span></button>
+        <button type="button" role="tab" class="p2-ztab" id="p2-ztab-today" data-zone="today" aria-selected="false" aria-controls="p2-zone-today" tabindex="-1"><b>今日作战<em class="p2-zcount" id="p2-zbadge-today">卡点 0</em></b><span>先清 · 卡点 · 连讲 · 战报</span></button>
+        <button type="button" role="tab" class="p2-ztab" id="p2-ztab-learn" data-zone="learn" aria-selected="false" aria-controls="p2-zone-learn" tabindex="-1"><b>开讲·自测<em class="p2-zcount">825</em></b><span>老师讲 · 我先讲 · 3 条达标线</span></button>
+        <button type="button" role="tab" class="p2-ztab" id="p2-ztab-all" data-zone="all" aria-selected="false" aria-controls="p2-zone-all" tabindex="-1"><b>全库 825<em class="p2-zcount">825</em></b><span>筛选 · 层级 · 板块 · 原卡依据</span></button>
+        <button type="button" role="tab" class="p2-ztab" id="p2-ztab-audit" data-zone="audit" aria-selected="false" aria-controls="p2-zone-audit" tabindex="-1"><b>审校·档案<em class="p2-zcount">244</em></b><span>244 条审校 · 备份恢复</span></button>
       </div>
-      <textarea class="p2-backuptext" id="p2-backup-text" aria-label="备份 JSON 文本框" placeholder="点「导出备份」会在这里生成备份 JSON；恢复时把备份 JSON 粘贴到这里，再点「导入合并」。"></textarea>
-    </details>
-    <div class="p2-methods">
-      <div class="p2-mkpis"><div class="p2-mkpi"><strong>825</strong><span>全量记录</span></div><div class="p2-mkpi"><strong>${essenceStats.withPath}/825</strong><span>本质讲透（原卡步骤 ${essenceStats.fromSteps} + 整理主线 ${essenceStats.curatedFallback}）</span></div><div class="p2-mkpi"><strong>${meta.stats.slices.total}</strong><span>结构切片（模板段 ${meta.stats.templateParts}）</span></div><div class="p2-mkpi"><strong>${meta.stats.maxSlice.length}</strong><span>最长单块（字）</span></div><div class="p2-mkpi"><strong>0</strong><span>超 120 字</span></div><div class="p2-mkpi"><strong>${meta.stats.stepsMissing * 2 + meta.stats.examplesMissing}</strong><span>缺失占位（步骤 13 / 模板 13 / 示例 192）</span></div></div>
-      <div class="p2-mtool"><input id="p2-msearch" class="p2-msearch" type="search" placeholder="搜知识点、卡号、看板号或原文关键词…" aria-label="搜索考法"><div class="p2-mchips">${methodChips}</div><div class="p2-lvchips" id="p2-lvchips"><span class="p2-lvlabel">按层级</span>${levelChips}</div><label class="p2-mcheck"><input id="p2-mmissonly" type="checkbox"><span id="p2-mmiss-label">仅看有缺口</span></label><span class="p2-mstat" id="p2-mstat"></span></div>
-      <div class="p2-mbar"><span>点一行展开「老师讲透」＋「老师口述稿」＋六字段原卡依据 · 默认显示数学（与今日任务同科），可切六科或全部</span><span><button type="button" id="p2-openall">展开全部</button> <button type="button" id="p2-closeall">收起全部</button> <button type="button" id="p2-random">随机抽一条</button></span></div>
-      <div id="p2-mempty" class="p2-mempty">没有匹配的记录，换个关键词或取消筛选。</div>
-      ${methodRows.join('\n')}
+      <div class="p2-zonehint" id="p2-zonehint">当前分区：总览 · ← → / Home / End 切区</div>
     </div>
+    <section class="p2-zone" id="p2-zone-overview" role="tabpanel" aria-labelledby="p2-ztab-overview" data-zone-panel="overview">
+      <div class="p2-ov">
+        <div class="p2-ov-start" id="p2-ov-start">
+          <span class="p2-ov-startlabel">从哪开始</span>
+          <button type="button" class="p2-ovbtn p2-ovbtn--primary" data-ov-go="today">今日先清 <em id="p2-ov-start-today">0</em></button>
+          <button type="button" class="p2-ovbtn" data-ov-go="learn">开讲一条</button>
+          <button type="button" class="p2-ovbtn" data-ov-go="all">全库 825</button>
+          <button type="button" class="p2-ovbtn" data-ov-go="audit">审校 244 条</button>
+        </div>
+        <div class="p2-ov-kpis">
+          <div class="p2-ovkpi p2-ovkpi--ok"><b>已讲出</b><strong id="p2-ov-ok">0</strong><span>/ 825 · 开口讲清楚</span></div>
+          <div class="p2-ovkpi p2-ovkpi--stuck"><b>还卡住</b><strong id="p2-ov-stuck">0</strong><span id="p2-ov-stuck-sub">暂无卡点 · 保持</span></div>
+          <div class="p2-ovkpi"><b>今日已清</b><strong id="p2-ov-today">0</strong><span>条 · 近 7 天 <em id="p2-ov-week">0</em> 条</span></div>
+          <div class="p2-ovkpi p2-ovkpi--due"><b>今日回炉</b><strong id="p2-ov-due">0</strong><span>条 · 间隔 1 / 3 / 7 天到期</span></div>
+        </div>
+        <div class="p2-ov-grid">
+          <div class="p2-ovcard" id="p2-ov-card-subjects">
+            <div class="p2-ovcard-head"><h3>六科进度分布</h3><span class="p2-ovskey">点一科 → 全库筛选</span></div>
+            <div id="p2-ov-subjects"></div>
+          </div>
+          <div class="p2-ovcard" id="p2-ov-card-boards">
+            <div class="p2-ovcard-head"><h3>薄弱板块 Top 5</h3><span class="p2-ovskey">按还卡住数排名</span></div>
+            <div id="p2-ov-boards"></div>
+          </div>
+          <div class="p2-ovcard" id="p2-ov-card-review">
+            <div class="p2-ovcard-head"><h3>间隔回炉队列</h3><span class="p2-ovskey">FSRS 思想 · 1 / 3 / 7 天</span></div>
+            <p class="p2-ovnote">还卡住的走「今日先清」；已讲出的按清题次数排下一次回炉：首次 +1 天、第二次 +3 天、第三次起 +7 天（本地流水派生，不引外部库，不冒充完整 FSRS 算法）。</p>
+            <div id="p2-ov-review"></div>
+          </div>
+          <div class="p2-ovcard" id="p2-ov-card-borrow">
+            <div class="p2-ovcard-head"><h3>开源借鉴 · 已消化</h3><span class="p2-ovskey">清单在 回执/P-209/开源借鉴/</span></div>
+            <ul class="p2-ovborrow" id="p2-ov-borrow">
+              <li><b>FSRS / 间隔重复</b>（MIT）→ 回炉间隔 1 / 3 / 7 天，自写轻量调度，不引依赖</li>
+              <li><b>WAI-ARIA APG Tabs</b>（W3C）→ 五区分区 tablist + roving tabindex，← → / Home / End 切区</li>
+              <li><b>Shneiderman 视觉信息检索箴言</b>（1996）→ 总览 → 筛选 → 按需细节</li>
+              <li><b>Obsidian Daily Note 模板</b> → Markdown 战报 YAML frontmatter + 任务清单</li>
+              <li><b>Anthropic Skills 规范</b>（Apache-2.0 示例）→ 产出 p209-selfcheck-coach/SKILL.md</li>
+              <li><b>高考公开数据集</b>（GAOKAO-Bench 等）→ 只登记为 P-206 / P-402 题源线索，不内嵌版权题</li>
+            </ul>
+          </div>
+        </div>
+        <div class="p2-ov-flow" id="p2-ov-flow">
+          <span class="p2-ovstep">自测标记</span><i>→</i><span class="p2-ovstep">卡点 / 已讲出</span><i>→</i><span class="p2-ovstep">今日先清</span><i>→</i><span class="p2-ovstep">今日战报</span><i>→</i><span class="p2-ovstep">间隔回炉</span><i>→</i><span class="p2-ovstep">薄弱板块</span>
+          <span class="p2-ovflowtail">所有数字从本地 marks / gaps / clearedLog 与 825 行板块属性实时派生</span>
+        </div>
+      </div>
+    </section>
+    <section class="p2-zone" id="p2-zone-today" role="tabpanel" aria-labelledby="p2-ztab-today" data-zone-panel="today" hidden>
+      <p class="p2-ovnote" style="margin:2px 0 10px">今日只做三件事：看「今日先清」→ 点一条开讲 → 清掉后战报自动记一笔；卡点、连讲、7 天战报都在这一区。</p>
+      <details class="p2-selfcheck" id="p2-selfcheck" open>
+        <summary><b>我的自测卡点</b><span id="p2-gapstat" class="p2-gapstat">暂无卡点记录</span></summary>
+        <div class="p2-drillbar"><button type="button" class="p2-drillbtn" id="p2-drill-start" aria-pressed="false">只练卡点 0 条</button><button type="button" class="p2-drillbtn" id="p2-drill-chain">卡点连讲</button><button type="button" class="p2-drillbtn p2-drillbtn--resume" id="p2-chain-resume" hidden>继续连讲</button><span class="p2-drillinfo" id="p2-drillinfo">卡点训练：先标记「还卡住」</span><span class="p2-gaptop" id="p2-gaptop"></span></div>
+        <div class="p2-gapsubj" id="p2-gapsubj"></div>
+        <div class="p2-gapconfirm" id="p2-gapconfirm" hidden></div>
+        <div class="p2-gapmsg" id="p2-gapmsg" role="status" hidden></div>
+        <div class="p2-chainprog" id="p2-chainprog">连讲进度：暂无卡点</div>
+        <div class="p2-todaylog" id="p2-todaylog" data-today-cleared="0" data-week-cleared="0"><b>今日战报</b><span>今日已清 0 条 · 近 7 天 0 条</span><em>清掉一条会记在这里，明天从 0 开始。</em></div>
+        <textarea class="p2-backuptext p2-todaylogtext" id="p2-todaylog-text" hidden aria-label="今日小结文本" placeholder="复制受限时，今日小结会出现在这里，可手动复制。"></textarea>
+        <div class="p2-today3" id="p2-today3" hidden></div>
+        <div class="p2-gaplist" id="p2-gaplist"><p class="p2-gapempty">先讲一条并标记「还卡住」，这里会记下卡在第几条 rubric，并可从卡点直接重讲。</p></div>
+      </details>
+    </section>
+    <section class="p2-zone" id="p2-zone-learn" role="tabpanel" aria-labelledby="p2-ztab-learn" data-zone-panel="learn" hidden>
+      <div class="p2-talkbar" id="p2-talkbar">
+        <div class="p2-talkintro"><span class="p2-talkbadge">讲</span><div><b>老师即刻开讲</b><p>输入任意考法 / 知识点，点「开讲」：本质、识别、破题、易错、母题，一次讲透；还能合上讲稿自己先讲一遍。</p></div></div>
+        <div class="p2-talkcontrols"><input id="p2-talkq" class="p2-talkq" type="search" list="p2-talklist" placeholder="输入知识点：交集运算 / 万有引力定律 / 氧化还原反应…" aria-label="输入考法开讲"><datalist id="p2-talklist">${talkOptions}</datalist><button type="button" class="p2-btn p2-btn--primary" id="p2-talkgo">开讲</button><button type="button" class="p2-btn" id="p2-talkrandom">随机开讲</button></div>
+        <div class="p2-talkmeta"><span id="p2-progress">自测记录：已讲出 0 · 还卡住 0 · 未讲 825</span><span id="p2-lvprogress" class="p2-lvprogress">分层进度：必掌握 0 / 572 · 掌握 0 / 149 · 了解 0 / 104</span><span id="p2-talkbar-msg" class="p2-talkerr" role="status"></span><button type="button" id="p2-progress-reset">清空自测记录</button></div>
+      </div>
+    </section>
+    <section class="p2-zone" id="p2-zone-all" role="tabpanel" aria-labelledby="p2-ztab-all" data-zone-panel="all" hidden>
+      ${coverageHtml}
+      <div class="p2-methods">
+        <div class="p2-mkpis"><div class="p2-mkpi"><strong>825</strong><span>全量记录</span></div><div class="p2-mkpi"><strong>${essenceStats.withPath}/825</strong><span>本质讲透（原卡步骤 ${essenceStats.fromSteps} + 整理主线 ${essenceStats.curatedFallback}）</span></div><div class="p2-mkpi"><strong>${meta.stats.slices.total}</strong><span>结构切片（模板段 ${meta.stats.templateParts}）</span></div><div class="p2-mkpi"><strong>${meta.stats.maxSlice.length}</strong><span>最长单块（字）</span></div><div class="p2-mkpi"><strong>0</strong><span>超 120 字</span></div><div class="p2-mkpi"><strong>${meta.stats.stepsMissing * 2 + meta.stats.examplesMissing}</strong><span>缺失占位（步骤 13 / 模板 13 / 示例 192）</span></div></div>
+        <div class="p2-mtool"><input id="p2-msearch" class="p2-msearch" type="search" placeholder="搜知识点、卡号、看板号或原文关键词…" aria-label="搜索考法"><div class="p2-mchips">${methodChips}</div><div class="p2-lvchips" id="p2-lvchips"><span class="p2-lvlabel">按层级</span>${levelChips}</div><label class="p2-mcheck"><input id="p2-mmissonly" type="checkbox"><span id="p2-mmiss-label">仅看有缺口</span></label><button type="button" class="p2-bchip" id="p2-btfilter-clear" hidden></button><span class="p2-mstat" id="p2-mstat"></span></div>
+        <div class="p2-mbar"><span>点一行展开「老师讲透」＋「老师口述稿」＋六字段原卡依据 · 默认显示数学（与今日任务同科），可切六科、按层级或从总览点板块进入</span><span><button type="button" id="p2-openall">展开全部</button> <button type="button" id="p2-closeall">收起全部</button> <button type="button" id="p2-random">随机抽一条</button></span></div>
+        <div id="p2-mempty" class="p2-mempty">没有匹配的记录，换个关键词或取消筛选。</div>
+        ${methodRows.join('\n')}
+      </div>
+    </section>
+    <section class="p2-zone" id="p2-zone-audit" role="tabpanel" aria-labelledby="p2-ztab-audit" data-zone-panel="audit" hidden>
+      ${qualityReviewHtml}
+      <div class="p2-ovcard" id="p2-audit-archive" style="margin-top:12px">
+        <div class="p2-ovcard-head"><h3>学习档案备份</h3><span class="p2-ovskey">只存本机 · 不上传</span></div>
+        <div class="p2-backupbar" id="p2-backupbar">
+          <button type="button" id="p2-backup-export">导出备份</button>
+          <button type="button" id="p2-backup-import">导入合并</button>
+          <label class="p2-backupfile">选备份文件<input type="file" id="p2-backup-file" accept=".json,application/json" hidden></label>
+          <span class="p2-backupmsg" id="p2-backup-msg" role="status">备份含自测记录、卡点、连讲队列与今日流水，只存本机。</span>
+        </div>
+        <textarea class="p2-backuptext" id="p2-backup-text" aria-label="备份 JSON 文本框" placeholder="点「导出备份」会在这里生成备份 JSON；恢复时把备份 JSON 粘贴到这里，再点「导入合并」。"></textarea>
+      </div>
+    </section>
   </section>
   <footer class="p2-foot">
     <div>数据来源：<code>回执/P-209/六科九面样板数据-v0.1.json</code>（六科 54 面，有据 ${six.summary.filledFaces} / 缺口 ${six.summary.gapFaces}）· <code>回执/P-208/stage-pack.example.v0.json</code> · <code>回执/P-201/todayPlan.example.json</code> · <code>content/knowledge/exam-structured/</code>（825 条，P-206 正式首棒）。</div>
-    <div>边界：本页是 P-209 第二十六棒「全部清卡·键控看日」v4.8 离线样板（原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；人工事实审校 244 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10 + 第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10 + 第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10 + 第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10 + 第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10 + 第十一批扩面 20：化学剩余 5 条全部补完（0004/0009/0012/0013/0014）+ 物理力学基础 15 条）逐条通过、0 缺陷，其余 581 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物，只练卡点与卡点连讲按当前科限定，选科后两步确认清空该科卡点、全部视角两步确认清空全部卡点并保留已讲出与自测记录）、按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条（全局 Top3 / 按科各 1 条两种模式，必掌握优先 → 缺口多优先 → 最近卡住优先），清掉一条后自动从剩余卡点补位并标「新补位」＋提示补位条目，新补位条目自动并入正在进行的连讲队列，今日清单与按科清单各自独立保存连讲队列、刷新后按当前模式分别续接互不覆盖，重讲时显示上次卡在哪几条；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」并列出今日已清条目，展示近 7 天逐日柱状条（点任意一天柱，柱下展开当天已清明细；键盘 ← → / Home / End 切天、Esc 收起）与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报，另可一键「复制 Markdown 小结」生成含近 7 天每日表格、下一步先清、卡点按科分组的 Markdown 学习记录，标「还卡住」会撤回该条；备份与恢复把自测记录、卡点、双会话队列、今日流水合成一份 JSON，可下载或复制文本框，并粘贴或选文件「导入合并」，只在本机读写、不上传；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div>
+    <details class="p2-footmore"><summary>边界与口径（点开）</summary><div>边界：本页是 P-209 第二十七棒「分区作战台」v4.9 离线样板（在 v4.8 第二十六棒「全部清卡·键控看日」基础上：① 五区分层信息布局 总览 / 今日作战 / 开讲·自测 / 全库 825 / 审校·档案；② 825 条考法接上 36 个知识板块，薄弱板块榜、板块筛选、弹层同板块联动；③ 间隔回炉 1 / 3 / 7 天；④ 开源借鉴：FSRS 间隔思想、WAI-ARIA APG Tabs、Shneiderman 视觉信息检索箴言、Obsidian Daily Note 模板、Anthropic Skills 规范、高考公开数据集题源线索；⑤ Markdown 战报加 YAML frontmatter 与任务清单。v4.8 基线：原卡本义 825 条逐字取原卡 original.value 完整边界原句（540 条含分号的多重边界已整句还原，原 v3.3 截到分号前）；名师本质句 825 条为编者据原卡定位提炼，不冒充原文，全库 825/825 全覆盖（其中必掌握层 572/572 全覆盖），质量体检 825/825 全检：去重 825、引号括号全配平、无占位、长度 ${qualityStats.minLen}–${qualityStats.maxLen} 字（中位 ${qualityStats.medianLen} 字）；人工事实审校 244 条（超 100 字长句 19 + v3.6 新增措辞变体 15 + 数值/定义抽查 10 + 第二批扩面 20 + 第三批扩面 20：化学公式/定义 10 + 英语语法/方法 10 + 第四批扩面 20：物理电磁学公式/概念 10 + 数学公式/定理/定义 10 + 第五批扩面 20：生物概念/结构 10 + 语文阅读方法 10 + 第六批扩面 20：物理力学概念/规律 10 + 英语阅读方法/语篇 10 + 第七批扩面 20：数学集合/函数/区间 10 + 生物分子/细胞 10 + 第八批扩面 20：数学函数/不等式 10 + 语文阅读与写作 10 + 第九批扩面 20：数学三角函数/对数 10 + 物理力与圆周运动 10 + 第十批扩面 20：语文古诗文/语用/写作 10 + 英语听力/七选五/完形/写作 10 + 第十一批扩面 20：化学剩余 5 条全部补完（0004/0009/0012/0013/0014）+ 物理力学基础 15 条）逐条通过、0 缺陷，其余 581 条为结构全检、未逐条专家复审；按层级学：必掌握 572 / 掌握 149 / 了解 104，可一键筛选，原卡层级为 必掌握/掌握/了解 三档；口述稿 825 条收束段按层级补「学到什么程度」，自测弹层按层级生成 3 条达标线 + 3 条 rubric，三条全勾才可标记已讲出，并带分层进度；标记「还卡住」会记录未勾的 rubric 条目，显示在「我的自测卡点」错因训练台，支持按科看卡点（全部 / 语文 / 数学 / 英语 / 物理 / 化学 / 生物，只练卡点与卡点连讲按当前科限定，选科后两步确认清空该科卡点、全部视角两步确认清空全部卡点并保留已讲出与自测记录）、按 Top 卡点筛选、只练卡点、卡点连讲、今日先清 3 条（全局 Top3 / 按科各 1 条两种模式，必掌握优先 → 缺口多优先 → 最近卡住优先），清掉一条后自动从剩余卡点补位并标「新补位」＋提示补位条目，新补位条目自动并入正在进行的连讲队列，今日清单与按科清单各自独立保存连讲队列、刷新后按当前模式分别续接互不覆盖，重讲时显示上次卡在哪几条；今日战报按本地日期记「今日已清 N 条 · 近 7 天 M 条」并列出今日已清条目，展示近 7 天逐日柱状条（点任意一天柱，柱下展开当天已清明细；键盘 ← → / Home / End 切天、Esc 收起）与可折叠明细（保留 30 天流水），一键「复制今日小结」生成可粘贴的纯文本战报，另可一键「复制 Markdown 小结」生成含近 7 天每日表格、下一步先清、卡点按科分组的 Markdown 学习记录，标「还卡住」会撤回该条；备份与恢复把自测记录、卡点、双会话队列、今日流水合成一份 JSON，可下载或复制文本框，并粘贴或选文件「导入合并」，只在本机读写、不上传；知识坐标 825 条逐字取原卡 original.value；21 条误切/丢项 + 2 条引号不配 + 4 条截断名在展示层编校修并逐项核源（共 29 条记录，其中 4 条截断名另计），P-206/P-402 源文件未改待回填），不改应用、不改题库、不代 P-400 准入；题源在隔离区的仍标隔离区；WL-3-4 的两面缺口如实留空；应用合入仍归 P-300/主线；自测记录与卡点只存本机浏览器，不上传。</div></details>
   </footer>
 </main>
 <div class="p2-modal" id="p2-modal" hidden>
@@ -1864,6 +2265,7 @@ const html = `<!doctype html>
       <div class="p2-moda-tools"><span id="p2-talk-progress" class="p2-talkprog"></span><button type="button" class="p2-xbtn" id="p2-talk-close" aria-label="关闭">×</button></div>
     </header>
     <p class="p2-tlv" id="p2-talk-levelhint"></p>
+    <div class="p2-talklink" id="p2-talk-link"></div>
     <div class="p2-modal-tabs"><button type="button" data-talk-tab="teach" class="is-on">老师讲</button><button type="button" data-talk-tab="quiz">我先讲 · 自测</button></div>
     <div class="p2-talkpane" id="p2-talk-teach">
       <div class="p2-talkscript" id="p2-talk-script"></div>
@@ -1901,7 +2303,24 @@ fs.writeFileSync(path.join(HERE, 'quality-review-v48.json'), JSON.stringify(qual
 const sha = crypto.createHash('sha256').update(html).digest('hex');
 const report = {
   generatedAt: '2026-12-30',
-  schema: 'p209-exam-fusion/v4.8',
+  version: 'v4.9',
+  schema: 'p209-exam-fusion/v4.9',
+  layout: {
+    zones: ['overview', 'today', 'learn', 'all', 'audit'],
+    zoneLabels: { overview: '总览', today: '今日作战', learn: '开讲·自测', all: '全库 825', audit: '审校·档案' },
+    defaultZone: 'overview',
+    method: '五区 tablist（APG Tabs / roving tabindex）；总览 → 筛选 → 按需细节（Shneiderman）',
+    boards: { named: boardNamedCount, total: Object.keys(boardRowCounts).length, rows: boardRowCounts }
+  },
+  dataLink: ['marks→六科进度/薄弱板块', 'marks+gaps→今日先清', 'clearedLog+marks→1/3/7 天回炉队列', 'boardId→薄弱板块榜/全库板块筛选', 'talk 弹层↔同板块考法', 'todayCleared→Markdown 战报 YAML frontmatter'],
+  borrow: [
+    { name: 'FSRS 间隔重复', repo: 'open-spaced-repetition/fsrs4anki', license: 'MIT', stars: 4176, checkedAt: '2026-12-30', level: 'L3', adopted: '自写 1/3/7 天回炉队列，不引外部库，不冒充完整 FSRS' },
+    { name: 'WAI-ARIA APG Tabs', repo: 'w3c/aria-practices', license: 'W3C 文档许可', checkedAt: '2026-12-30', level: 'L3', adopted: '五区 tablist + roving tabindex + ←→/Home/End' },
+    { name: 'Shneiderman 视觉信息检索箴言', repo: '1996 IJHCS 论文', license: '学术引用', checkedAt: '2026-12-30', level: 'L2', adopted: '总览 → 缩放筛选 → 按需细节' },
+    { name: 'Obsidian Daily Note 模板', repo: '社区模板惯例', license: '社区惯例（未复制模板文件）', checkedAt: '2026-12-30', level: 'L2', adopted: 'Markdown 战报 YAML frontmatter + 任务清单' },
+    { name: 'Anthropic Skills 规范', repo: 'anthropics/skills', license: '多数子目录 Apache-2.0', checkedAt: '2026-12-30', level: 'L2', adopted: 'SKILL.md 规范产出 p209-selfcheck-coach 草案' },
+    { name: '高考公开数据集（题源线索）', repo: 'OpenLMLab/GAOKAO-Bench 等', license: '见清单逐项', checkedAt: '2026-12-30', level: 'L1', adopted: '只登记为 P-206/P-402 题源线索，不内嵌版权题' }
+  ],
   file: '回执/P-209/prototype/v2/index.html',
   bytes: Buffer.byteLength(html),
   sha256: sha,
@@ -1918,7 +2337,7 @@ const report = {
   }
 };
 fs.writeFileSync(path.join(HERE, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
-console.log(`P-209 v4.8 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)} review=${JSON.stringify(qualityReview.summary)}`);
+console.log(`P-209 v4.9 preview written: bytes=${report.bytes} sha256=${sha} daysLeft=${daysLeft} methods=${records.length} boards=${boardNamedCount} missingRows=${missingRows} essence=${JSON.stringify(essenceStats)} lecture=${JSON.stringify(lectureStats)} curation=${JSON.stringify(curationStats)} coverage=${JSON.stringify(coverageStats)} quality=${JSON.stringify(qualityStats)} review=${JSON.stringify(qualityReview.summary)}`);
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -1953,6 +2372,9 @@ const checks = {
   weekKeyUi: html.includes("ev.key==='ArrowLeft'") && html.includes("ev.key==='ArrowRight'") && html.includes("ev.key==='Home'") && html.includes("ev.key==='End'") && html.includes("ev.key==='Escape'") && html.includes('tabindex="') && html.includes('aria-label="') && html.includes('p2-weekhint'),
   gapSubjectUi: html.includes('id="p2-gapsubj"') && html.includes('data-gap-subject') && html.includes('function gapSubjectChips(allStuck)') && html.includes('var drillOn=false, drillChain=false, gapFilter=null') && html.includes('gapSubject=null') && html.includes('按科看卡点') && html.includes('卡点训练中：当前只看') && html.includes('mode===\'recent\'&&gapSubject'),
   gapClearUi: html.includes('id="p2-gapconfirm"') && html.includes('id="p2-gapmsg"') && html.includes('function clearSubjectStuck(subj)') && html.includes('function clearAllStuck()') && html.includes('data-gap-clear-subject') && html.includes('data-gap-clear-all') && html.includes('data-gap-clear-yes') && html.includes('data-gap-clear-no') && html.includes('确认清空') && html.includes('已讲出与今日战报保留') && html.includes('已清空「') && html.includes('已清空全部 ') && html.includes('已讲出、自测记录与今日战报保留') && html.includes("clearConfirm==='*'"),
+  zoneLayout: ['overview', 'today', 'learn', 'all', 'audit'].every((z) => html.includes('data-zone="' + z + '"') && html.includes('data-zone-panel="' + z + '"')) && html.includes('role="tablist"') && html.includes('id="p2-zone-tabs"') && (html.match(/role="tab"/g) || []).length === 5 && (html.match(/data-zone-panel="/g) || []).length === 5 && html.includes('<section class="p2-zone" id="p2-zone-overview" role="tabpanel" aria-labelledby="p2-ztab-overview" data-zone-panel="overview">') && ['today', 'learn', 'all', 'audit'].every((z) => new RegExp('id="p2-zone-' + z + '"[^>]*data-zone-panel="' + z + '" hidden>').test(html)) && html.includes('id="p2-ov-ok"') && html.includes('id="p2-ov-subjects"') && html.includes('id="p2-ov-boards"') && html.includes('id="p2-ov-review"') && html.includes('data-ov-go="today"') && html.includes('function setZone(name,focusTab)') && html.includes("ev.key==='ArrowRight'") && html.includes('tabindex=\"-1\"') && html.includes('id="p2-zonehint"'),
+  dataLink: (html.match(/data-mboard="/g) || []).length === 825 && (html.match(/data-boardname="/g) || []).length === 825 && boardNamedCount === 35 && boardRowCounts['SX-B01'] === 14 && boardRowCounts['WL-B01'] === 117 && Object.values(boardRowCounts).reduce((a, b) => a + b, 0) === 825 && html.includes('集合、逻辑与数系') && html.includes('data-boardname="力学"') && html.includes('function reviewModel()') && html.includes('n===2?3:7') && html.includes('function renderOverview()') && html.includes('data-ov-subject=') && html.includes('data-ov-board=') && html.includes('data-review-open=') && html.includes('data-talk-board=') && html.includes('id="p2-btfilter-clear"') && html.includes('window.setBoardFilter=function(code)') && html.includes('id="p2-talk-link"') && html.includes('function renderTalkLink(row)') && html.includes('curBoard') && html.includes('同板块 '),
+  borrowDigest: html.includes('FSRS / 间隔重复') && html.includes('WAI-ARIA APG Tabs') && html.includes('Shneiderman') && html.includes('Obsidian Daily Note') && html.includes('Anthropic Skills') && html.includes('GAOKAO-Bench') && html.includes('type: p209-今日战报') && html.includes("'tags: ['+tags+']'") && html.includes("- [ ] ") && html.includes('review_due: ') && html.includes('id="p2-ov-borrow"') && html.includes('p2-headmore') && html.includes('p2-footmore'),
   noExternal: !/https?:\/\//.test(cssPage) && !/src="http/.test(html)
 };
 console.log('checks', JSON.stringify(checks));

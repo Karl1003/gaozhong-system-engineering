@@ -454,7 +454,7 @@ check('禁区基线为 v4（含 v0/v2/v3 留痕）：P-209 既有文件哈希一
   assert.equal(bad.length, 0, bad.join(' | '));
   if (notes.length) console.log('  INFO 应用/content 自 v4 观测：' + notes.join(' | '));
 });
-check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、第三至第二十六棒白名单文件', () => {
+check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 handoff-to-p300/、prototype/、subagents/、skills/、开源借鉴/、第三至第二十七棒白名单文件', () => {
   const base = baseline.p209Existing;
   const dir = J(__dirname);
   const allowedNewFiles = [
@@ -482,7 +482,8 @@ check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 ha
     '20261229-P209第二十三棒-战报备份v4.5-今日已清流水学习档案备份恢复与事实审校扩面184条.md',
     '20261230-P209第二十四棒-周战报按科卡点v4.6-近7天柱状战报复制小结卡点按科筛选与事实审校扩面204条.md',
     '20261230-P209第二十五棒-单科清卡点柱看日v4.7-点柱看当天明细单科两步确认清卡与事实审校扩面224条.md',
-    '20261230-P209第二十六棒-全部清卡键控看日v4.8-清空全部卡点键盘切天Markdown小结与事实审校扩面244条.md'
+    '20261230-P209第二十六棒-全部清卡键控看日v4.8-清空全部卡点键盘切天Markdown小结与事实审校扩面244条.md',
+    '20261230-P209第二十七棒-分区作战台数据互联与开源消化v4.9-五区信息分布板块联动间隔回炉与开源借鉴清单.md'
   ];
   const nowTop = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !allowedNewFiles.includes(e.name)).map((e) => e.name).sort();
   assert.deepEqual(nowTop, base.names, '既有文件列表变化');
@@ -493,7 +494,7 @@ check('既有 P-209 回执文件逐文件哈希一致；回执目录只多出 ha
     assert.equal(s, base.perFile[f], f + ' 内容被改');
   }
   const dirs = fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
-  assert.deepEqual(dirs, ['handoff-to-p300', 'prototype', 'subagents'], '回执目录下子目录仅为 handoff-to-p300/、prototype/ 与 subagents/');
+  assert.deepEqual(dirs, ['handoff-to-p300', 'prototype', 'skills', 'subagents', '开源借鉴'], '回执目录下子目录仅为 handoff-to-p300/、prototype/、skills/、subagents/ 与 开源借鉴/');
 });
 
 console.log('\n== 拿掉模拟摘要 ==');

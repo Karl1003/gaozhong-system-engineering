@@ -1,0 +1,88 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M12C1",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch6-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后自查补交剩余写窗工单」：M12 调查分批的 C 批第一批（根目录 20 文件里的 8 个）",
+  "owner": "main线（单写者）",
+  "title": "M12-C 第一批：6 个生成器 → 8 个根目录 data 文件加 __DATA_META__",
+  "why": "M12 调查：根目录 20 个 data/*.js 缺 schema/version；第一批取 6 个生成器产出的 8 个文件（assistant-admission、recitation-policy、figures、card-book、face、engineering-library、card-brief、resources）",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-assistant-admission.mjs",
+      "anchor": "*/\\nwindow.WB_ASSIST_ADMISSION = ' + JSON.stringify(map) + ';\\n';",
+      "replace": "*/\\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"assistant-admission\"]={\"schema\":\"workbench/assistant-admission/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_ASSIST_ADMISSION = ' + JSON.stringify(map) + ';\\n';",
+      "why": "assistant-admission 前置 workbench/assistant-admission/v1"
+    },
+    {
+      "id": "T2",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-recitation.mjs",
+      "anchor": "*/\\nwindow.WB_RECITATION_POLICY = ' + JSON.stringify(payload, null, 2) + ';\\n';",
+      "replace": "*/\\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"recitation-policy\"]={\"schema\":\"workbench/recitation-policy/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_RECITATION_POLICY = ' + JSON.stringify(payload, null, 2) + ';\\n';",
+      "why": "recitation-policy 前置 workbench/recitation-policy/v1"
+    },
+    {
+      "id": "T3",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-figures.mjs",
+      "anchor": "window.WB_FIGURES = ${JSON.stringify(map, null, 0)};",
+      "replace": "window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"figures\"]={\"schema\":\"workbench/figures/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_FIGURES = ${JSON.stringify(map, null, 0)};",
+      "why": "figures 前置 workbench/figures/v1"
+    },
+    {
+      "id": "T4",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-card-book.mjs",
+      "anchor": "const body = 'window.__CARD_BOOK__=' + JSON.stringify(map) + ';\\n';",
+      "replace": "const body = 'window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"card-book\"]={\"schema\":\"workbench/card-book/v1\",\"version\":\"1.0.0\"};\\n' + 'window.__CARD_BOOK__=' + JSON.stringify(map) + ';\\n';",
+      "why": "card-book 前置 workbench/card-book/v1"
+    },
+    {
+      "id": "T5",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-face.mjs",
+      "anchor": "const text = 'window.WB_FACE = ' + JSON.stringify(payload, null, 2) + ';\\n';",
+      "replace": "const text = 'window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"face\"]={\"schema\":\"workbench/face/v1\",\"version\":\"1.0.0\"};\\n' + 'window.WB_FACE = ' + JSON.stringify(payload, null, 2) + ';\\n';",
+      "why": "face 前置 workbench/face/v1"
+    },
+    {
+      "id": "T6",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-face.mjs",
+      "anchor": "const libText = 'window.WB_ENGINEERING_LIBRARY = ' + JSON.stringify(libDoc, null, 2) + ';\\n';",
+      "replace": "const libText = 'window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"engineering-library\"]={\"schema\":\"workbench/engineering-library/v1\",\"version\":\"1.0.0\"};\\n' + 'window.WB_ENGINEERING_LIBRARY = ' + JSON.stringify(libDoc, null, 2) + ';\\n';",
+      "why": "engineering-library 前置 workbench/engineering-library/v1"
+    },
+    {
+      "id": "T7",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-card-brief.mjs",
+      "anchor": "window.WB_CARD_BRIEF = ${JSON.stringify(briefOut)};",
+      "replace": "window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"card-brief\"]={\"schema\":\"workbench/card-brief/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_CARD_BRIEF = ${JSON.stringify(briefOut)};",
+      "why": "card-brief 前置 workbench/card-brief/v1"
+    },
+    {
+      "id": "T8",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-card-brief.mjs",
+      "anchor": "window.WB_RESOURCES = ${JSON.stringify(resOut)};",
+      "replace": "window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"resources\"]={\"schema\":\"workbench/resources/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_RESOURCES = ${JSON.stringify(resOut)};",
+      "why": "resources 前置 workbench/resources/v1"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/build-assistant-admission.mjs",
+    "node 学业工作台/应用/scripts/build-recitation.mjs",
+    "node 学业工作台/应用/scripts/build-figures.mjs",
+    "node 学业工作台/应用/scripts/build-card-book.mjs",
+    "node 学业工作台/应用/scripts/build-face.mjs",
+    "node 学业工作台/应用/scripts/build-card-brief.mjs",
+    "node 学业工作台/应用/scripts/check-generated.mjs"
+  ],
+  "rollback": "git revert 该提交并重跑上述 6 个生成器",
+  "note": "套补丁后必须重跑 6 个生成器（不重跑 → check-generated 差 8 个）；第二批（answer-bank、sections-content、recite-extra、topic-* 9 个、tri-bridge）另出"
+}

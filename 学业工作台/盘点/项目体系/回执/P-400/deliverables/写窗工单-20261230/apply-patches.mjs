@@ -16,7 +16,7 @@ if (!mirror || mirror === path.join(root, '学业工作台') || !(fs.existsSync(
 const wo = JSON.parse(fs.readFileSync(path.join(here, 'work-order-20261230.json'), 'utf8'));
 const patchOf = {};
 for (const it of wo.items) if (it.patchRef) patchOf[it.source] = it.patchRef;
-for (const d of ['batch1', 'batch2', 'batch3', 'batch4', 'batch5']) for (const f of fs.readdirSync(path.join(here, d)).filter((x) => x.startsWith('candidate-patch'))) {
+for (const d of ['batch1', 'batch2', 'batch3', 'batch4', 'batch5', 'batch6']) for (const f of fs.readdirSync(path.join(here, d)).filter((x) => x.startsWith('candidate-patch'))) {
   const p = JSON.parse(fs.readFileSync(path.join(here, d, f), 'utf8'));
   if (!patchOf[p.id]) patchOf[p.id] = path.relative(root, path.join(here, d, f)).split(path.sep).join('/');
 }

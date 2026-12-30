@@ -179,18 +179,26 @@
       "targets": 2,
       "copy": 0,
       "acceptance": 3
+    },
+    {
+      "id": "M12C1",
+      "patchId": "M12C1",
+      "file": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch6/candidate-patch-M12C1-root-data-meta.json",
+      "targets": 8,
+      "copy": 0,
+      "acceptance": 7
     }
   ],
   "checks": [
     {
-      "name": "候选补丁共 22 份：JSON 可解析、schema/字段齐、锚点唯一、复制源存在",
+      "name": "候选补丁共 23 份：JSON 可解析、schema/字段齐、锚点唯一、复制源存在",
       "ok": true,
       "detail": ""
     },
     {
       "name": "补丁编号无重复（按队列编号）",
       "ok": true,
-      "detail": "Q0b,Q0,Q1,Q7,M9,M10,M11,M13,M14,M8,M2,M0,M4,M5,M12,M1,Q3,Q4,Q2,Q4b,Q5,M12B"
+      "detail": "Q0b,Q0,Q1,Q7,M9,M10,M11,M13,M14,M8,M2,M0,M4,M5,M12,M1,Q3,Q4,Q2,Q4b,Q5,M12B,M12C1"
     },
     {
       "name": "每份补丁都有回滚点与验收命令",

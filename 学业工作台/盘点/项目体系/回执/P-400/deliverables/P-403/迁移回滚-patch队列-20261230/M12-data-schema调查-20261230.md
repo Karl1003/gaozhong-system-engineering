@@ -44,3 +44,10 @@
 - 设计：只多挂一个 `window.__DATA_META__` 全局表，**不改** `__CARD_CONTENT__` / `__SUBVIEW__` 既有结构，消费方零改动。
 - 套补丁后必须重跑对应生成器（不重跑 → `check-generated` 会报差 44 / 37 个）；回滚＝revert 后重跑。
 - C 批（根目录 20 文件）与 D 批（闸门断言）仍未做。
+
+## 5. 第六十一次接力补记：C 批第一批（8 个根目录文件）
+
+- 补丁：`写窗工单-20261230/batch6/candidate-patch-M12C1-root-data-meta.json`（6 个生成器 → 8 个 data 文件：build-assistant-admission、build-recitation、build-figures、build-card-book、build-face（face + engineering-library）、build-card-brief（card-brief + resources））。
+- 镜像 `%SCRATCH%/p57/m` 套补丁后重跑 6 个生成器：8/8 文件含 `__DATA_META__`（每文件 1 行，node --check 通过）；`check-refs` PASS、`check-connect` PASS、`check-actions` FAIL 0、`check-state` FAIL 0、`check-numbers` PASS、`check-policy` PASS。
+- 镜像 `check-render` 报 1 条内容层 FAIL（学科首页·生物起点卡缺继续入口）与 `check-card-brief` 的 SW-C-0998 内容 FAIL：属镜像 content 副本与真实工作区漂移，与「前置 1 行 meta」无关（真实工作区 check-render 仍 PASS）。
+- 剩 C2（12 个）：answer-bank、sections-content、recite-extra、topic-*（9）、tri-bridge；D 批（闸门断言）待 C 全合入后加。

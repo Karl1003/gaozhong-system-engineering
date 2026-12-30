@@ -22,7 +22,7 @@ for (const it of wo.items) {
   seenAbs.add(abs);
   items2.push({ src: it.source, abs });
 }
-for (const d of ['batch1', 'batch2', 'batch3', 'batch4', 'batch5']) for (const f of fs.readdirSync(path.join(here, d)).filter((x) => x.startsWith('candidate-patch'))) {
+for (const d of ['batch1', 'batch2', 'batch3', 'batch4', 'batch5', 'batch6']) for (const f of fs.readdirSync(path.join(here, d)).filter((x) => x.startsWith('candidate-patch'))) {
   const abs = path.join(here, d, f);
   if (seenAbs.has(abs)) continue;
   let id = f;

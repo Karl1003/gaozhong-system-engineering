@@ -2,7 +2,7 @@
 
 ## 状态
 
-- **状态：完成（只读复核＋§4 运行卡补齐草案＋运行卡采纳包 adoption-pack）｜待续（解冻后按 apply-runbook 应用补丁、补待补项与验收）**
+- **状态：完成（只读复核＋§4 运行卡补齐草案＋运行卡采纳包 adoption-pack＋P-206 回填后复核 post-p206-recheck）｜待续（解冻后按 apply-runbook 应用补丁、补待补项与验收）**
 - 执行：P-200 解行相应-大项目（本窗）＋三路并行子复核（语英 / 数理 / 化生）
 - 写入边界：只写 `E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-200\subagents\复核-P210六科首棒-20261230\`；未改正式状态/回执/对账表/校验脚本/P-205/P-209/应用/content，未碰已归档的 P-203/P-204/P-205 与 P-209 冻结快照
 
@@ -78,8 +78,17 @@
 - 仍待补（与第二轮同，落卡后各科继续补）：evidence.self、运行路径六步实跑、P-209 gap 的 impact/nextCheck、语英 types 未定义与客观题、WL nodes 空与九面 2 面 gap、HX 3 节点无卡、SW nodes 空与 SW-01.lab.related 缺 prokcell、SX P-203 25 候选验收；外部 owner 催办次序不变（P-301 → P-402/P-401/P-400 → P-303 → P-313/314/315/312 → P-206/P-300/P-208/P-203/P-201/202/204）。
 - 下一步：解冻放行后照 `apply-runbook.md` 从第 0 步执行；若任一 OLD 命中≠1，停并回报（别窗改动过目标文件），重跑 `build-adoption-pack.mjs` 再生成 `check-adoption-pack.mjs` 校验。
 
+## 续跑补记（2026-12-30 第四轮：P-206 回填 29 条后只读复核 post-p206-recheck/）
+
+- 触发：P-206 完成 29 条回填并重建（meta sha256 `65c5cb76…9f4b`、check 60/60）；总装要求做回填后只读复核。
+- 本轮完成（只写 `post-p206-recheck/` 与本 HANDOFF；未改任何正式文件/状态/content/P-209 v2-split，未碰已归档 P-203/P-204/P-205）：
+  1. `post-p206-recheck/check-post-p206.mjs`：只读校验 ✅ PASS（exit 0）。断言：① 重跑 `adoption-pack/check-adoption-pack.mjs`（43 块 OLD 仍唯一命中、P-210 v1.1 校验草案试跑 PASS 52/21）；② `回执/P-205/unitId-targetId-map.v1.1.json` sha256 仍 `a12edbd4…6297`，六节 links=52（21/17/1/13）逐节不变；`回执/P-209/六科九面样板数据-v0.1.json` 54（有据52/缺口2；WL-3-4=7/2，其余 9/0）不变；③ `content/knowledge/exam-structured/meta.json` sha256 `65c5cb76…9f4b`、records=825、slices=7896、templateParts=1796、stepsSingle=99、over120/longSlice=0；并只读复跑 `回执/P-206/check-exam-structured.mjs` 得 PASS 60/60 与 E04 文本块=40293（40293 不在 meta.json 字段，由该校验脚本实时渲染断言，本脚本同步解析其输出）；④ 六节样板题 questionId 令牌在 exam-structured 全库 0 命中、记录无 questionId/sectionId/questionRef 字段（0 条）。
+  2. `post-p206-recheck/POST-P206-RECHECK.md`：① 校验结论；② 六节样板题→exam-structured 映射判定（**直接命中 0/6、仅同科不可映射 6/6、无映射 0/6**）：YW `deepen-KK.v1.json#items[57]`（同科仅 P206-EXAM-0737/YW-B04-09 情境化名句默写）、YY `QJ-YY-YD-002-01`（无 First Impressions/Han Jing 专属，仅 YY-B02-03 推理判断题等题型卡）、SX `TEXTBOOK-SX-57`（仅 SX-GN-003 值域/006 函数/115 常用对数/125 自然对数 等考法卡）、WL `TEXTBOOK-WL-143`（仅 WL-GN-002 共点力/049 力的合成/048 共点力平衡）、HX `deepen-KK.v1.json#items[28]`（仅 HX-GN-003 电解质/004 离子反应/005 离子方程式）、SW `deepen-KK.v1.json#items[40]`（仅 SW-GN-027 细胞/057 蓝细菌/302 原核生物/273 雄原核）；记录全部以知识板块 `cardId` 组织、无节/题级挂接，宁缺毋滥不判直接命中；③ 29 条回填中与六节主题相邻 3 条（P206-EXAM-0003、0085、0380）重建后在库，仍是考法卡而非题级映射，不改变判定；④ adoption-pack 仍可直接执行（43 块 OLD 唯一命中）与 P-206 回填零路径重叠、无冲突；⑤ 等待总装解除：外援 v5.2 期间停写令（放行 P-210 切 v1.1 与六科落卡）、P-206 待验收/E06；外部 owner 次序不变。
+- 复跑命令（任意目录）：`node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-200\subagents\复核-P210六科首棒-20261230\post-p206-recheck\check-post-p206.mjs"` → PASS，exit 0。
+- 下一步：同第三轮等待项；解冻后先跑 `check-post-p206.mjs` 与 `check-adoption-pack.mjs` 再按 `apply-runbook.md` 第 0—3 步执行；P-206 回填验收归总装/P-200 父级。
+
 ## 续跑提示词
 
 ```text
-接力。先读 学业工作台\盘点\项目体系\回执\P-200\subagents\复核-P210六科首棒-20261230\HANDOFF.md 与 findings.md，复跑 node 回执\P-200\subagents\复核-P210六科首棒-20261230\check-p210-six-subjects-review.mjs（六节 52＝21/17/1/13、九面 52/2、六科回执 6/6；exit 0）、node 回执\P-200\subagents\复核-P210六科首棒-20261230\run-cards-draft\check-run-cards.mjs（6/6 PASS）与 node 回执\P-200\subagents\复核-P210六科首棒-20261230\adoption-pack\check-adoption-pack.mjs（文件齐/PATCH 43 块 OLD 唯一/一致/52-21；exit 0）。若仍冻结：只读现状不变（只写该目录）。若已解冻放行：照 adoption-pack\apply-runbook.md 第 0—3 步执行（先 P-210 切 v1.1 基线 52：check-p210-reconcile.mjs 整套替换 + 对账表 7 块 + 状态 3 块；再六科按 P-212→P-214→P-211→P-213→P-215→P-216 落卡+状态 4 块；每步跑验收命令，任一步不符即停并回滚该文件）。若目标文件已被别窗改动导致 OLD≠1，重跑 adoption-pack\build-adoption-pack.mjs 重建补丁并跑 check-adoption-pack.mjs。不得改 content/应用/P-209、已归档 P-203/P-204/P-205 与 P-209 冻结快照。
+接力。先读 学业工作台\盘点\项目体系\回执\P-200\subagents\复核-P210六科首棒-20261230\HANDOFF.md、findings.md 与 post-p206-recheck\POST-P206-RECHECK.md，复跑 node 回执\P-200\subagents\复核-P210六科首棒-20261230\check-p210-six-subjects-review.mjs（六节 52＝21/17/1/13、九面 52/2、六科回执 6/6；exit 0）、node 回执\P-200\subagents\复核-P210六科首棒-20261230\run-cards-draft\check-run-cards.mjs（6/6 PASS）、node 回执\P-200\subagents\复核-P210六科首棒-20261230\adoption-pack\check-adoption-pack.mjs（文件齐/PATCH 43 块 OLD 唯一/一致/52-21；exit 0）与 node 回执\P-200\subagents\复核-P210六科首棒-20261230\post-p206-recheck\check-post-p206.mjs（六节 52/九面 52-2 不变、P-206 meta 7896/1796/99/40293、六节样板题 0 直接映射；exit 0）。若仍冻结：只读现状不变（只写该目录）。若已解冻放行：照 adoption-pack\apply-runbook.md 第 0—3 步执行（先 P-210 切 v1.1 基线 52：check-p210-reconcile.mjs 整套替换 + 对账表 7 块 + 状态 3 块；再六科按 P-212→P-214→P-211→P-213→P-215→P-216 落卡+状态 4 块；每步跑验收命令，任一步不符即停并回滚该文件）；P-206 回填 29 条已落地待父级验收，回填不构成六节样板题的直接映射（0/6），六节 examChain/九面 gap 仍按原 owner 催办。若目标文件已被别窗改动导致 OLD≠1，重跑 adoption-pack\build-adoption-pack.mjs 重建补丁并跑 check-adoption-pack.mjs。不得改 content/应用/P-209、已归档 P-203/P-204/P-205 与 P-209 冻结快照。
 ```

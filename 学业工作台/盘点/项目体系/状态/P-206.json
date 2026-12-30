@@ -1,10 +1,10 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-206",
-  "status": "待验收",
+  "status": "已完成",
   "updatedAt": "2026-12-30",
-  "updatedBy": "P-200 解行相应-大项目（P-206 回填 29 条执行）",
-  "nextAction": "回填 29 条已完成（2026-12-30）：板源 20 处/10 文件→pipeline-v0.3（R1–R4）→重建 exam-structured 9 文件→check-exam-structured 60/60 PASS；slices 7934→7896、templateParts 1802→1796、stepsSingle 98→99、E04 文本块 40343→40293。待下一轮验收/应用接入（E04 接入与筛选点击走查、validate-content/manifest 登记归 P-300/P-401 主线）。",
+  "updatedBy": "P-200 解行相应-大项目（回填后父级验收收口）",
+  "nextAction": "P-206 已完成（父级验收 + 回填 29 条 + 重建 check 60/60，E01—E06 全完成）。后续应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线，不再在本项目排活。",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": "回执/P-200/20261230-P206回填29条执行回执.md",
@@ -43,13 +43,13 @@
       "id": "P-206-E06",
       "name": "内容验收与回滚",
       "acceptance": "原数据可恢复，内容有来源",
-      "status": "待验收"
+      "status": "已完成"
     }
   ],
-  "notes": "2026-12-29 正式首棒：schema v0.2 定稿、pipeline v0.2、build/check 脚本、content/knowledge/exam-structured/ 9 文件 825 条（YW46/SX76/YY68/WL363/HX15/SW251/unassigned6）；check 60/60 PASS；最大切片/块 118；longSlice=0；stepsMissing=13、examplesMissing=192；原 44 源文件未改。亮点：回执/P-206/e04/demo-825.html 全量交互总览（5.47MB 单文件，825 行全渲染/筛选/搜索/缺口筛选/锚点展开），Edge 无头实测渲染 + 两张截图。\n2026-12-30 父级验收通过后执行回填 29 条：见 回执/P-200/20261230-P206回填29条执行回执.md；回滚点 回执/P-200/backups/20261230_P206_v03/。",
+  "notes": "2026-12-29 正式首棒：schema v0.2 定稿、pipeline v0.2、build/check 脚本、content/knowledge/exam-structured/ 9 文件 825 条（YW46/SX76/YY68/WL363/HX15/SW251/unassigned6）；check 60/60 PASS；最大切片/块 118；longSlice=0；stepsMissing=13、examplesMissing=192；原 44 源文件未改。亮点：回执/P-206/e04/demo-825.html 全量交互总览（5.47MB 单文件，825 行全渲染/筛选/搜索/缺口筛选/锚点展开），Edge 无头实测渲染 + 两张截图。\n2026-12-30 父级验收通过后执行回填 29 条：见 回执/P-200/20261230-P206回填29条执行回执.md；回滚点 回执/P-200/backups/20261230_P206_v03/。\n2026-12-30 回填后父级验收通过：check-exam-structured 60/60、check-post-p206 PASS；E06 转已完成，项目关项。",
   "parentAcceptance": {
     "date": "2026-12-30",
-    "conclusion": "通过（父级首棒验收：v0.2 正式 825 条全量旁挂、check-exam-structured 60/60）；放行 29 条回填",
+    "conclusion": "通过（父级首棒验收 + 回填后复核）：v0.2 825 条 check 60/60；回填 29 条后 check 60/60，slices 7896、templateParts 1796、stepsSingle 99、E04 文本块 40293",
     "receipt": "回执/P-200/20261230-父级验收收口-P203至P206.md",
     "evidence": [
       "check-exam-structured 60/60",
@@ -62,6 +62,21 @@
       "validate-content 与 content/manifest 登记待 content 主控/主线",
       "29 条回填待执行",
       "稳定 ID 另议"
-    ]
+    ],
+    "postBackfill": {
+      "date": "2026-12-30",
+      "receipt": "回执/P-200/20261230-续十-P210回填后子智能体复核收口与P206回填验收.md",
+      "evidence": [
+        "check-exam-structured 60/60",
+        "check-post-p206 PASS",
+        "29 条回填目标落地",
+        "E06 内容验收与回滚：备份+确定性重建通过"
+      ],
+      "remainingOwnerGaps": [
+        "应用接入 E04 / 筛选点击自动化走查归 P-300/主线",
+        "题级映射 0/6 与 content/exam chain 需 P-206/P-300 另建",
+        "validate-content/manifest 登记归 content 主控/主线"
+      ]
+    }
   }
 }

@@ -1,0 +1,754 @@
+{
+  "schema": "shouzhong/p200/p209-collab/v0.1",
+  "date": "2026-12-30",
+  "title": "2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧）",
+  "observationWindow": "2026-12-30 20:21–20:32（Asia/Shanghai）",
+  "boundary": {
+    "p209Write": false,
+    "p200WriteOnly": "回执/P-200/p209-collab/",
+    "noDirectChatSendTool": true,
+    "handshake": "对话间直接发消息工具不可用；采用项目体系共享文件握手：P-200 写本目录，P-209 的接力入口/调度/回执是其正式写区；P-200 只读观察应试专项会话与 P-209 回执，不把会话观察写成 P-209 正式状态。"
+  },
+  "p209Snapshot": {
+    "state": {
+      "updatedAt": "2026-12-30T20:08:51+08:00",
+      "updatedBy": "应试专项（P-209 独立按需专项 · 首棒）",
+      "status": "进行中",
+      "lastReceipt": "回执/P-209/20261230-应试专项首棒-质量真相与数学真实闭环.md",
+      "nextAction": "下一棒：把数学 19 题整卷接入隔离样板，并出可合入 v2-split 的最小补丁包（4 个独立模块 + 总览/今日区 1 张今日应试卡，不新增一级导航），复跑 build/verify 与正式基线守卫；再按 化学→生物→英语→语文→物理（先补答案）顺序复制；正式合入前不覆盖 v2-split。",
+      "source": {
+        "path": "状态/P-209.json",
+        "bytes": 22031,
+        "sha256": "40c74a3cbae9ae694a86206dc0e8df10bf1364d03fcaca3b01fd6d14a75d1611"
+      }
+    },
+    "dispatch": {
+      "source": {
+        "path": "调度/P-209.md",
+        "bytes": 8662,
+        "sha256": "2f3717666c60e6392e7d9fe4cf353809af85564f00bb4e2d1744180586f50b6b"
+      },
+      "interfaceRuling": {
+        "hasInterfaceRuling": true,
+        "nextOrder": [
+          "① 修构建确定性并复验（build 两次 index.html/questions.json 哈希一致）",
+          "② 按 P-200 协议改隔离样板接口草约并用适配器自检通过",
+          "③ 数学 19 题整卷接入隔离样板（补齐 Q15/16/18/19 主观自评细则）",
+          "④ 出可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张「今日应试」卡），未获验收前不覆盖正式 v2-split"
+        ]
+      }
+    },
+    "activeConversationObservation": {
+      "observedAt": "2026-12-30 20:22–20:30（Asia/Shanghai）",
+      "conversationTitle": "应试专项开工自检",
+      "status": "in_progress",
+      "directionSummary": "先把已有试卷题目转化好，之后再上网找题；重点转向做题方法论：先看什么判据、用什么工具或方法、怎么想怎么答（思维方法也属于做题工具）。",
+      "notFormalReceipt": true
+    },
+    "questionConversion": {
+      "sourceFiles": [
+        {
+          "path": "回执/P-209/题库转化/conversion-report.json",
+          "bytes": 2361,
+          "sha256": "b4ba1f79ab5a698bd34c92ea96d58ea0930430492bb6a3d9447d8bb3d92f6708"
+        },
+        {
+          "path": "回执/P-209/题库转化/method-tool-library.json",
+          "bytes": 128094,
+          "sha256": "e8a357a9e46cf14738f8caab8e11d3cbeb6a07856c1999ad0522f1524b4e1efc"
+        },
+        {
+          "path": "回执/P-209/题库转化/converted-questions.json",
+          "bytes": 6216526,
+          "sha256": "88b0e8ba2abdaa95c7c6d21e4e2f0a0e3a51fed9f75a290fdd7b19dcad89ada0"
+        }
+      ],
+      "schema": "p209/question-conversion/v1",
+      "generatedAt": "2026-12-30T12:30:26.313Z",
+      "totals": {
+        "allNormalized": 2738,
+        "contentBanks": 2072,
+        "cLevelRaw": 666,
+        "examPaperItems": 168,
+        "methodExamples": 919,
+        "textbookExercises": 985,
+        "cLevelUsable": 0,
+        "cLevelProvisionalCandidates": 26,
+        "contentCanAutoGrade": 130,
+        "contentCanPractice": 1051,
+        "contentFigureMentioned": 361,
+        "cLevelFigureMentioned": 153
+      },
+      "byLibrary": {
+        "exam-paper": 168,
+        "method-example": 919,
+        "textbook-exercise": 985,
+        "c-level-paper": 666
+      },
+      "bySubject": {
+        "SW": 138,
+        "YW": 132,
+        "HX": 455,
+        "SX": 1187,
+        "WL": 365,
+        "YY": 455,
+        "UNK": 6
+      },
+      "byAnswerStatus": {
+        "exam-paper:source-verified": 154,
+        "exam-paper:pending-verification": 14,
+        "method-example:example-solution": 868,
+        "method-example:missing": 51,
+        "textbook-exercise:missing": 956,
+        "textbook-exercise:present": 29,
+        "c-level-paper:key-list": 11,
+        "c-level-paper:question-like": 195,
+        "c-level-paper:has-answer": 135,
+        "c-level-paper:instructions": 29,
+        "c-level-paper:missing": 296
+      },
+      "examPaperBySubject": {
+        "SW:fill": 8,
+        "YW:fill": 2,
+        "HX:choice": 15,
+        "HX:fill": 4,
+        "SW:choice": 18,
+        "SX:choice": 8,
+        "SX:multi": 3,
+        "SX:fill": 3,
+        "SX:subjective": 5,
+        "WL:choice": 7,
+        "WL:multi": 2,
+        "WL:subjective": 5,
+        "YW:choice": 9,
+        "YW:subjective": 12,
+        "YY:choice": 50,
+        "YY:subjective": 7,
+        "YY:fill": 10
+      },
+      "methodTools": {
+        "totalMethods": 283,
+        "bySubject": {
+          "HX": 72,
+          "SX": 72,
+          "WL": 72,
+          "YY": 67
+        },
+        "note": "来自 guide-*.json 的 methodName 实证；中文/生物无导引例题，待从 2026 真题与知识卡补方法名。"
+      },
+      "cLevel": {
+        "papers": 32,
+        "rawQuestions": 666,
+        "usableCount": 0,
+        "provisionalCandidates": 26,
+        "papersWithInstructionProblem": 28,
+        "papersWithAnswerQuestionLike": 18,
+        "papersFullRecall": 9
+      },
+      "examItemsObserved": 168,
+      "examMethodNameNonNull": 0,
+      "examMethodologyStatus": {
+        "pending-deep-card": 168
+      }
+    },
+    "v7Methodology": {
+      "snapshotNote": "快照；P-209 正在推进，实时文件可能已变，不作硬 pin",
+      "sourceFiles": [
+        {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
+          "bytes": 14965,
+          "sha256": "c3e67595d26c4bf6ea7757ffa6e55cb1a842a8c5e4b1a9348247bda42271e9c4"
+        },
+        {
+          "path": "回执/P-209/隔离试跑/v7-做题方法论/build-report.json",
+          "bytes": 782,
+          "sha256": "3e24cd93e6fc4335b761d0fe59bd835f98cc0fa24b3cfd9f3cb9cdb09192a471"
+        }
+      ],
+      "schema": "p209/method-card/v0.1",
+      "title": "2026 湖北高考数学 A 级 · 9 题方法卡（试跑）",
+      "cardCount": 9,
+      "questionIds": [
+        "GK2026-SX-01",
+        "GK2026-SX-02",
+        "GK2026-SX-03",
+        "GK2026-SX-04",
+        "GK2026-SX-05",
+        "GK2026-SX-06",
+        "GK2026-SX-09",
+        "GK2026-SX-12",
+        "GK2026-SX-17"
+      ],
+      "totalToolChoices": 36,
+      "cardFields": [
+        "id",
+        "questionId",
+        "short",
+        "firstLook",
+        "tool",
+        "toolChoices",
+        "thinking",
+        "answer",
+        "pitfalls"
+      ],
+      "buildChecks": {
+        "questionCount": true,
+        "cardCount": true,
+        "uniqueQuestionIds": true,
+        "allQuestionsExist": true,
+        "eachHasFourTools": true,
+        "eachHasFirstLook": true,
+        "eachHasThinking": true,
+        "eachHasAnswer": true,
+        "eachHasPitfalls": true
+      },
+      "fieldMapping": [
+        {
+          "v7Field": "firstLook[]（先看什么判据/条件/出口）",
+          "p200Available": "P-206 angles（考察角度）+ pitfalls（易错）；exam-chain preconditions + X-INTENT.traps",
+          "gap": "P-206 为知识卡级、全待核；v7 逐题的“出口/选项特征”是 P-209 自有，不可由 P-206 直接生成"
+        },
+        {
+          "v7Field": "tool{name,family} + toolChoices[]（选什么工具/干扰项反馈）",
+          "p200Available": "P-206 steps/template；exam-chain skillType/ K-PATH.skills[]；P-209 方法工具库 283 方法名",
+          "gap": "P-206 无“四个工具择一 + 每个干扰项反馈”；P-209 283 方法名与 P-206 仅 2 同名/18 子串候选；需 P-209 逐题写"
+        },
+        {
+          "v7Field": "thinking[]（怎么想）",
+          "p200Available": "P-206 steps[]/template；exam-chain steps[] + goal",
+          "gap": "P-206 是知识卡通用步骤，不能直接当某道真题的个性化推理链；9 题探针 0 确认映射"
+        },
+        {
+          "v7Field": "answer{form,check}（怎么答/怎么验）",
+          "p200Available": "P-209 自身 answer/solution；P-206 motherQuestions/examples 仅作参考",
+          "gap": "P-206 无逐题作答形式/检验式；主观题评分细则仍缺"
+        },
+        {
+          "v7Field": "pitfalls[]（易错）",
+          "p200Available": "P-206 pitfalls；exam-chain failureModes/traps",
+          "gap": "仅可作为候选提示；须逐题核对，不能照搬知识卡易错"
+        },
+        {
+          "v7Field": "questionId（题级挂载）",
+          "p200Available": "P-206 cardId/boardId（知识卡级）；exam-chain X-INTENT.questionId 仅 1 个示例",
+          "gap": "P-206→真题题级映射 0 确认；P-401 题关系未给；v7 9 卡按 questionId 自建，方向正确但不可外推覆盖 163 题"
+        }
+      ]
+    },
+    "methodLibraryOverlapWithP206": {
+      "p209MethodLibraryTotal": 283,
+      "p209MethodLibraryBySubject": {
+        "化学": 72,
+        "数学": 72,
+        "物理": 72,
+        "英语": 67
+      },
+      "p206MethodCardsTotal": 825,
+      "exactNameMatches": 2,
+      "exactMatches": [
+        {
+          "subject": "数学",
+          "subjectCode": "SX",
+          "methodName": "分析法",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "SX-GN-059",
+              "methodId": "P206-EXAM-0337",
+              "name": "分析法"
+            }
+          ]
+        },
+        {
+          "subject": "数学",
+          "subjectCode": "SX",
+          "methodName": "解析法",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "SX-GN-057",
+              "methodId": "P206-EXAM-0280",
+              "name": "解析法"
+            }
+          ]
+        }
+      ],
+      "substringCandidateMatches": 18,
+      "substringCandidates": [
+        {
+          "subject": "数学",
+          "subjectCode": "SX",
+          "methodName": "差异分析法",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "SX-GN-059",
+              "methodId": "P206-EXAM-0337",
+              "name": "分析法"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "数学",
+          "subjectCode": "SX",
+          "methodName": "变量分离法",
+          "count": 2,
+          "p206Cards": [
+            {
+              "cardId": "SX-GN-011",
+              "methodId": "P206-EXAM-0290",
+              "name": "变量"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "受力分析与力的合成法",
+          "count": 4,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-049",
+              "methodId": "P206-EXAM-0380",
+              "name": "力的合成"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "等效单摆法",
+          "count": 4,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-211",
+              "methodId": "P206-EXAM-0469",
+              "name": "单摆"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "电荷量法",
+          "count": 4,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-119",
+              "methodId": "P206-EXAM-0570",
+              "name": "电荷量"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "电惯性法",
+          "count": 4,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-031",
+              "methodId": "P206-EXAM-0366",
+              "name": "惯性"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "安培力做功求解法",
+          "count": 4,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-367",
+              "methodId": "P206-EXAM-0601",
+              "name": "安培力"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "运动学图像应用法",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-066",
+              "methodId": "P206-EXAM-0396",
+              "name": "运动学"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "动力学图像分析法",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-039",
+              "methodId": "P206-EXAM-0371",
+              "name": "力学"
+            },
+            {
+              "cardId": "WL-GN-061",
+              "methodId": "P206-EXAM-0391",
+              "name": "动力学"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "运动的合成与分解",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-191",
+              "methodId": "P206-EXAM-0438",
+              "name": "运动的合成"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "平抛运动临界分析法",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-165",
+              "methodId": "P206-EXAM-0416",
+              "name": "平抛运动"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "圆周运动绳杆模型",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-162",
+              "methodId": "P206-EXAM-0413",
+              "name": "圆周运动"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "机械能守恒法",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-176",
+              "methodId": "P206-EXAM-0426",
+              "name": "机械能"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "物理",
+          "subjectCode": "WL",
+          "methodName": "安培力冲量求和法",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "WL-GN-367",
+              "methodId": "P206-EXAM-0601",
+              "name": "安培力"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "英语",
+          "subjectCode": "YY",
+          "methodName": "词义猜测",
+          "count": 5,
+          "p206Cards": [
+            {
+              "cardId": "YY-B02-04",
+              "methodId": "P206-EXAM-0763",
+              "name": "词义猜测题"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "英语",
+          "subjectCode": "YY",
+          "methodName": "议论文语篇",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "YY-B02-09",
+              "methodId": "P206-EXAM-0768",
+              "name": "议论文语篇特点"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "英语",
+          "subjectCode": "YY",
+          "methodName": "长难句",
+          "count": 3,
+          "p206Cards": [
+            {
+              "cardId": "YY-B02-11",
+              "methodId": "P206-EXAM-0770",
+              "name": "长难句拆解"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "subject": "英语",
+          "subjectCode": "YY",
+          "methodName": "记叙文语篇",
+          "count": 2,
+          "p206Cards": [
+            {
+              "cardId": "YY-B02-10",
+              "methodId": "P206-EXAM-0769",
+              "name": "记叙文语篇特点"
+            }
+          ],
+          "accepted": false
+        }
+      ],
+      "acceptedMappings": 0,
+      "note": "仅按同科 methodName 与 P-206 知识卡名做名称对账；exact=同名，substring=子串候选（全部 accepted=false）。P-206 全部 reviewStatus=待核；不得自动合并成正式方法库。"
+    },
+    "examKnowledgeProbe": {
+      "examItems": 168,
+      "examNoKnowledge": 0,
+      "itemsWithAnyNameSubstringCandidate": 42,
+      "acceptedMappings": 0,
+      "samples": [
+        {
+          "id": "GK2025-SW-20",
+          "subjectCode": "SW",
+          "knowledge": "mRNA 疫苗与体液免疫",
+          "candidates": [
+            {
+              "cardId": "SW-GN-130",
+              "name": "体液"
+            },
+            {
+              "cardId": "SW-GN-131",
+              "name": "体液免疫"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "id": "GK2025-SW-21",
+          "subjectCode": "SW",
+          "knowledge": "群落物种组成、种群增长与生态系统稳定性",
+          "candidates": [
+            {
+              "cardId": "SW-GN-112",
+              "name": "种群"
+            },
+            {
+              "cardId": "SW-GN-208",
+              "name": "生态系统"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "id": "GK2025-SW-22",
+          "subjectCode": "SW",
+          "knowledge": "基因表达调控与植物激素调节",
+          "candidates": [
+            {
+              "cardId": "SW-GN-155",
+              "name": "植物激素"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "id": "GK2026-HX-03",
+          "subjectCode": "HX",
+          "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
+          "candidates": [
+            {
+              "cardId": "HX-GN-005",
+              "name": "离子方程式"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "id": "GK2026-HX-07",
+          "subjectCode": "HX",
+          "knowledge": "超分子与分子间作用力",
+          "candidates": [
+            {
+              "cardId": "HX-GN-013",
+              "name": "分子间作用力"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "id": "GK2026-SW-01",
+          "subjectCode": "SW",
+          "knowledge": "生态工程与绿色低碳生产（十五五规划要求）",
+          "candidates": [
+            {
+              "cardId": "SW-GN-193",
+              "name": "生态工程"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "id": "GK2026-SW-02",
+          "subjectCode": "SW",
+          "knowledge": "细胞间信息交流（信号分子与膜受体）",
+          "candidates": [
+            {
+              "cardId": "SW-GN-027",
+              "name": "细胞"
+            }
+          ],
+          "accepted": false
+        },
+        {
+          "id": "GK2026-SW-03",
+          "subjectCode": "SW",
+          "knowledge": "类器官（干细胞分化与培养条件）",
+          "candidates": [
+            {
+              "cardId": "SW-GN-027",
+              "name": "细胞"
+            },
+            {
+              "cardId": "SW-GN-038",
+              "name": "器官"
+            },
+            {
+              "cardId": "SW-GN-048",
+              "name": "细胞分化"
+            }
+          ],
+          "accepted": false
+        }
+      ],
+      "note": "用 168 道 exam-paper 题的 knowledge 字段与同科 P-206 知识卡名做子串探针；只作候选提示，不是题级方法挂载。"
+    }
+  },
+  "p200Ready": [
+    {
+      "id": "R1",
+      "name": "接口需求应答单",
+      "md": "回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.md",
+      "json": "回执/P-200/p209-interface-response/20261230-P200-P209接口需求应答单.json",
+      "check": "回执/P-200/p209-interface-response/check-p200-p209-interface-response.mjs",
+      "result": "checker PASS 85/85",
+      "purpose": "逐字段应答 P-209→P-203 事件与 P-209→P-204 回炉草约（A-01—A-07、B-01—B-06）"
+    },
+    {
+      "id": "R2",
+      "name": "接口适配参考器",
+      "md": "回执/P-200/p209-interface-adapter/P209接口适配说明.md",
+      "adapter": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+      "selftest": "回执/P-200/p209-interface-adapter/selftest-p209-adapter.mjs",
+      "check": "回执/P-200/p209-interface-adapter/check-p200-p209-adapter.mjs",
+      "result": "selftest PASS 28/28；checker PASS 41/41",
+      "purpose": "adaptAttemptToP203 / validateP203Event / groupWrongQuestionsByUnit / toP204RelearnTask / toP201TodayPlanItem / projectP209ReviewTask"
+    },
+    {
+      "id": "R3",
+      "name": "做题方法论只读接口包",
+      "md": "回执/P-200/p209-method-interop/20261230-P200-P209做题方法论接口说明.md",
+      "json": "回执/P-200/p209-method-interop/20261230-P200-P209做题方法论接口包.json",
+      "lookup": "回执/P-200/p209-method-interop/lookup-p200-p209-method.mjs",
+      "check": "回执/P-200/p209-method-interop/check-p200-p209-method-interop.mjs",
+      "result": "checker PASS 34/34",
+      "purpose": "P-206 825 方法卡（angles/steps/template/pitfalls/motherQuestions/examples，全待核）+ exam-chain 示例 schema（2 技能/1 路径/1 意图）+ 9 题探针 0 确认映射"
+    }
+  ],
+  "p209NextActions": [
+    {
+      "id": "N1",
+      "priority": 1,
+      "action": "先修构建确定性并复验（总装 20:28 插记第一件）",
+      "detail": "隔离试跑 v6 的 build.mjs 不把 new Date() 写进嵌入数据；连续 build 两次核对 index.html/questions.json 哈希一致，重跑 verify.mjs 后更新回执哈希。P-200 不写 P-209 文件。"
+    },
+    {
+      "id": "N2",
+      "priority": 2,
+      "action": "按 P-200 协议改接口草约并用适配器自检",
+      "detail": "复制/调用 p209-interface-adapter/adapter-p209-interface.mjs：顶层 evidenceMode→refs.evidenceMode=auto，at→ts，补信封 id/sessionId/value.mode/result，题关系由 context.questionRelations 注入；reviewTask 只留本地 UI 层，经 projectP209ReviewTask 按 unitId 拆 P-204 任务 + P-201 投影。"
+    },
+    {
+      "id": "N3",
+      "priority": 3,
+      "action": "题目转化与方法论层并行推进时，用方法接口包做交叉参考但不并表",
+      "detail": "P-209 已有 2738 条归一化题目、283 个方法名（导引例题，4 科），并于 20:32 产出 v7 做题方法论隔离样板（9 张方法卡，schema p209/method-card/v0.1，每卡 firstLook/tool/toolChoices/thinking/answer/pitfalls）；168 道 exam-paper 的 methodName 均空、methodologyStatus 均 pending-deep-card。P-206 方法卡 825（全待核）与其仅 2 个同名、18 个子串候选；只能作为参考/候选，须保留 reviewStatus=待核与来源，题级挂载需 P-401 或 P-209 自建人工标注。"
+    },
+    {
+      "id": "N4",
+      "priority": 4,
+      "action": "整卷接入后出最小补丁包（4 模块 + 今日应试卡）并按科复制",
+      "detail": "数学 19 题补齐主观自评细则；正式合入前不覆盖 v2-split、不改应用/content；化学→生物→英语→语文→物理（先核答案）顺序不变；825 条知识卡不计入六科真题覆盖。"
+    }
+  ],
+  "requestsFromP200ToP209": [
+    {
+      "id": "Q1",
+      "request": "回传隔离样板接适配器的自检结果：命令、exit code、通过数、适配字段、被拒原因（如有）",
+      "where": "P-209 回执/README 第四节或新回执，P-200 只读消费"
+    },
+    {
+      "id": "Q2",
+      "request": "回传 168 道 exam-paper 题的题级方法挂载计划：methodologyStatus 由 pending-deep-card 如何推进、methodName 打算如何取值、需要 P-200/P-206/P-401 提供什么",
+      "where": "P-209 回执或题库转化报告"
+    },
+    {
+      "id": "Q3",
+      "request": "确认 283 个 methodName 与 P-206 825 方法卡的对账口径：是否要 P-200 出逐条候选表（当前 2 同名/18 子串候选，全待核）",
+      "where": "P-209 回执；若需要，P-200 在下一次对接中生成独立候选表（不写 P-209）"
+    },
+    {
+      "id": "Q4",
+      "request": "确认 v7 的 p209/method-card/v0.1 是否作为做题方法论正式草案，并回传字段定稿/缺口（firstLook/tool/toolChoices/thinking/answer/pitfalls）；P-200 据此出 P-206 字段交叉填表建议并更新接口应答/适配器/矩阵 R12 证据",
+      "where": "P-209 回执；P-200 不替 P-209 定正式契约"
+    }
+  ],
+  "p200Commitments": [
+    "P-200 每次接力先只读应试专项会话与 P-209 最新状态/回执/题库转化目录，再更新本协作台快照。",
+    "P-209 回传适配器自检或方法论 schema 后，P-200 更新 p209-interface-response / p209-interface-adapter / p209-method-interop 并在本目录回记。",
+    "P-200 不写 P-209 状态/回执/产品，不做 P-209 验收；正式端到端 0/2 与矩阵 R12 仍按实证记录，不因协作台文件升级为 ready。",
+    "P-200 的 825 方法卡全为待核、9 题探针 0 确认映射、168 题探针只证伪：不替 P-401 造题级映射，不把 P-206 当六科真题覆盖。"
+  ],
+  "openGaps": [
+    "P-203 E04/E05 未实施，refs.evidenceMode/refs.taskId/refs.nodeIds/value.gradedBy/value.answerRuleVersion/value.response 待 P-401/主线登记",
+    "P-204 relearn-path 候选未合入应用主线；真实次日回炉未取到",
+    "P-401 题级关系/题级方法映射未给；P-206 知识卡与 P-209 真题之间 verified mapping = 0",
+    "P-209 正式 v2-split 合入真题 0 行/0 题；隔离样板 v6 9 题；数学 19 题整卷与最小补丁包待 P-209 下一棒",
+    "P-209 题库转化 2738 条中 C 级 666 条可用 0、暂定候选 26；exam-paper 168 条 methodName 全空、methodologyStatus 全 pending-deep-card",
+    "P-209 方法库 283 条仅覆盖化学/数学/物理/英语，语文/生物待补"
+  ]
+}

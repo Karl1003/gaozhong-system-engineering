@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lab/session/v2",
+  "title": "实验运行会话 v2（唯一可变事实源）",
+  "description": "state 是唯一的实验状态容器（可序列化）；pendingRun 是最近一次运行及其对应状态快照，状态一变即失效；closure 是闭环判定记录。页面渲染不得复制出第二份实验真值。",
+  "type": "object",
+  "required": ["schema", "id", "definitionId", "subject", "unitRef", "engineVersion", "phase", "stepIndex", "state", "pendingRun", "closure", "predictions", "observations", "explanations", "events", "startedAt", "updatedAt", "completedAt", "evidence"],
+  "properties": {
+    "schema": { "const": "lab/session/v2" },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9._:-]{1,160}$" },
+    "definitionId": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "subject": { "enum": ["WL", "HX", "SW", "SX"] },
+    "unitRef": { "type": "string", "minLength": 1 },
+    "contentStatus": { "enum": ["demo-not-curriculum", "needs-repair", "active"] },
+    "engineVersion": { "type": "string", "minLength": 1 },
+    "phase": { "enum": ["orient", "predict", "operate", "observe", "explain"] },
+    "stepIndex": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "state": { "type": "object" },
+    "pendingRun": { "anyOf": [{ "type": "null" }, { "type": "object", "required": ["schema", "at", "state", "result"], "properties": { "schema": { "const": "lab/run-result/v1" }, "at": { "type": "integer" }, "state": { "type": "object" }, "result": { "$ref": "run-result.schema.json" } } }] },
+    "closure": { "anyOf": [{ "type": "null" }, { "$ref": "closure-run.schema.json" }] },
+    "predictions": { "type": "array", "items": { "type": "object", "required": ["id", "metricId", "value", "rationale", "at", "observationId"], "properties": { "id": { "type": "string" }, "metricId": { "type": "string" }, "value": { "type": "number" }, "direction": { "type": "string" }, "rationale": { "type": "string", "minLength": 1 }, "at": { "type": "integer" }, "observationId": { "type": ["string", "null"] }, "observed": { "type": ["number", "null"] }, "absoluteError": { "type": ["number", "null"] }, "hit": { "type": ["boolean", "null"] } } } },
+    "observations": { "type": "array", "items": { "$ref": "observation.schema.json" } },
+    "explanations": { "type": "array", "items": { "type": "object", "required": ["id", "text", "observationIds", "at"], "properties": { "id": { "type": "string" }, "text": { "type": "string", "minLength": 8 }, "observationIds": { "type": "array", "minItems": 1, "items": { "type": "string" } }, "at": { "type": "integer" } } } },
+    "events": { "type": "array", "items": { "type": "object", "required": ["seq", "at", "type", "payload"], "properties": { "seq": { "type": "integer", "minimum": 1 }, "at": { "type": "integer" }, "type": { "type": "string" }, "payload": {} } } },
+    "startedAt": { "type": "integer", "minimum": 0 },
+    "updatedAt": { "type": "integer", "minimum": 0 },
+    "completedAt": { "type": ["integer", "null"] },
+    "evidence": { "const": { "grade": "B", "kind": "simulation", "masteryEligible": false } }
+  }
+}

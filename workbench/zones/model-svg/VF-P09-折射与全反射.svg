@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<rect width="560" height="400" fill="#ffffff"/>
+<text x="280" y="22" font-size="14" fill="#2b2b2b" font-weight="bold">光的折射与全反射临界角</text>
+<line x1="120" y1="210" x2="440" y2="210" stroke="#2b2b2b" stroke-width="1.6" />
+<line x1="280" y1="210" x2="280" y2="60" stroke="#2b2b2b" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="360" y="80" fill="#2b2b2b" font-size="12" text-anchor="middle">空气 n₁</text>
+<text x="360" y="330" fill="#2b2b2b" font-size="12" text-anchor="middle">水/玻璃 n₂&gt;n₁</text>
+<line x1="150" y1="100" x2="280" y2="210" stroke="#b0553f" stroke-width="2.2" />
+<polygon points="280,210 273.277,208.05 276.964,203.692" fill="#b0553f"/>
+<line x1="280" y1="210" x2="390" y2="340" stroke="#b0553f" stroke-width="2.2" />
+<polygon points="390,340 383.692,336.964 388.05,333.277" fill="#b0553f"/>
+<line x1="280" y1="210" x2="346" y2="358" stroke="#2f8f6b" stroke-width="2.2" />
+<polygon points="346,358 340.79,353.325 346.004,351" fill="#2f8f6b"/>
+<text x="220" y="194" fill="#b0553f" font-size="12" text-anchor="middle">入射角 θ₁</text>
+<text x="400" y="318" fill="#2f8f6b" font-size="12" text-anchor="start">折射角 θ₂&lt;θ₁</text>
+<text x="370" y="380" fill="#2b2b2b" font-size="12" text-anchor="start">θ₁增大到临界角 → 全反射（sin C=n₁/n₂）</text>
+<circle cx="280" cy="210" r="3.4" fill="#2b2b2b"/>
+<text x="556" y="392" font-size="10" fill="#9a9a9a" text-anchor="end">VF-01 自绘素材 · #21 · 浏览器直接打开·可缩放</text>
+</svg>

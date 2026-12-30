@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数学保底 · 高一上期末</title><style>
+:root{--bg:#f4f6f1;--card:#fff;--ink:#1f2a24;--muted:#66736c;--line:#dfe4dc;--a:#2f6b4f;--a2:#e5f0e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
+header{max-width:900px;margin:0 auto;padding:20px 18px 4px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px}
+.bar{max-width:900px;margin:12px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{padding:7px 13px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13.5px;color:var(--a);text-decoration:none}
+.btn.on{background:var(--a);color:#fff;border-color:var(--a)}
+main{max-width:900px;margin:0 auto;padding:6px 18px 50px}
+h2{font-size:18px;margin:26px 0 8px;padding-top:6px;border-top:2px solid var(--a2)}
+h3{font-size:15.5px;margin:16px 0 6px;color:#244a33}
+h4{font-size:14px;margin:12px 0 4px}
+p{margin:6px 0;font-size:14.5px}
+li{font-size:14.5px;margin:3px 0}
+.tbl-wrap{overflow-x:auto;margin:8px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff;min-width:480px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--a2);color:#244a33}
+table.mask td:not(:first-child){color:transparent;background:#eef2ec;text-shadow:none}
+table.mask td:not(:first-child):hover{color:var(--ink);background:#fff}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0 4px;font-size:13.5px}
+.toc a{color:var(--a);text-decoration:none;margin-right:12px;white-space:nowrap;display:inline-block;padding:2px 0}
+code{background:#eef2ec;padding:1px 5px;border-radius:5px;font-size:13px}
+.foot{max-width:900px;margin:0 auto;padding:0 18px 24px;color:#8a958f;font-size:12px}
+</style></head>
+<body>
+<header>
+  <h1>数学保底 <span style="font-size:13px;color:#2f6b4f;background:#e5f0e8;padding:2px 8px;border-radius:999px">高一上期末</span></h1>
+  <div class="sub">湖北 · 新高考Ⅰ卷 · 自产《高一上期末公式与结论速查、题型模型、易错》· 读、背、遮住自测</div>
+</header>
+<div class="bar">
+  <button class="btn" id="maskBtn" onclick="toggleMask()">遮住表格答案列</button>
+  <a class="btn" href="生物保底.html">← 回生物保底</a>
+  <a class='btn' href='数学演示.html' target='_blank' rel='noopener'>数学演示 ↗</a>
+</div>
+<div style="max-width:900px;margin:0 auto;padding:6px 18px 0"><div class="toc"><a href='#h1'>高一上期末 · 数学必备清单（人教A版 必修第一册）</a><a href='#h2'>1 怎么用这一册</a><a href='#h3'>2 公式与结论速查</a><a href='#h4'>3 必背模型与题型套路</a><a href='#h5'>4 易错点与踩坑清单（24 条）</a><a href='#h6'>5 考前速览一页纸（20 条）</a></div></div>
+<main>
+<h2 id='h1'>高一上期末 · 数学必备清单（人教A版 必修第一册）</h2>
+<p><strong>教材口径</strong>：人教A版 数学 必修第一册（第一～五章）｜ <strong>考区</strong>：湖北 · 新高考Ⅰ卷 ｜ <strong>用途</strong>：考前手持背记、临考速览</p>
+<h2 id='h2'>1 怎么用这一册</h2>
+<p>三轮走：第一轮只背第 2 节，念式子不念名字，每天一遍；第二轮做第 3 节六个模型，每型一题，卡住就回查表；第三轮只扫第 4 节。过关标准：合书能默出任一行式子并说出条件；第 5 节 20 条能口述；任抽一条错法能讲清「错在哪、怎么改」。</p>
+<h2 id='h3'>2 公式与结论速查</h2>
+<h3>2.1 集合与常用逻辑用语（第一章）</h3>
+<div class='tbl-wrap'><table><tr><th>名称</th><th>式子</th><th>成立条件／范围</th><th>什么时候用</th></tr><tr><td>元素三性</td><td>确定性、互异性、无序性</td><td>任一集合</td><td>判能否构成集合；求出参数回代验互异</td></tr><tr><td>子集个数</td><td>含 n 个元素：子集 2ⁿ 个，真子集 2ⁿ−1 个，非空真子集 2ⁿ−2 个</td><td>n 为元素个数</td><td>数子集、真子集</td></tr><tr><td>三种运算</td><td>A∩B={x｜x∈A 且 x∈B}；A∪B={x｜x∈A 或 x∈B}；∁_UA={x｜x∈U 且 x∉A}</td><td>补集须先定全集 U</td><td>集合运算题</td></tr><tr><td>空集地位</td><td>∅⊆A；A≠∅ 时 ∅⫋A</td><td>任意集合 A</td><td>含参讨论先单列 A=∅</td></tr><tr><td>德摩根律</td><td>∁_U(A∪B)=(∁_UA)∩(∁_UB)；∁_U(A∩B)=(∁_UA)∪(∁_UB)</td><td>同一全集 U</td><td>补集与交并混合</td></tr><tr><td>容斥</td><td>｜A∪B｜=｜A｜+｜B｜−｜A∩B｜</td><td>A、B 为有限集</td><td>数人数、三集合计数</td></tr><tr><td>四类条件</td><td>p⇒q 真：p 充分、q 必要；两向都通：充要；两向都不通：既不充分也不必要</td><td>p、q 为命题</td><td>判「p 是 q 的什么条件」</td></tr><tr><td>集合与条件</td><td>A⫋B 时「x∈A」是「x∈B」的充分不必要条件；A=B 时为充要条件</td><td>A、B 同一全集下</td><td>用包含关系快速判条件</td></tr><tr><td>量词否定</td><td>¬(∀x∈M，p(x)) 为 ∃x∈M，¬p(x)；¬(∃x∈M，p(x)) 为 ∀x∈M，¬p(x)</td><td>范围 M 不变</td><td>写命题的否定、判真假</td></tr></table></div>
+<h3>2.2 一元二次函数、方程和不等式（第二章）</h3>
+<div class='tbl-wrap'><table><tr><th>名称</th><th>式子</th><th>成立条件／范围</th><th>什么时候用</th></tr><tr><td>作差比较</td><td>a−b&gt;0 ⇔ a&gt;b；a−b=0 ⇔ a=b；a−b&lt;0 ⇔ a&lt;b</td><td>a、b∈R</td><td>比较大小、证不等式第一步</td></tr><tr><td>不等式性质</td><td>a&gt;b ⇒ a+c&gt;b+c；a&gt;b 且 c&gt;0 ⇒ ac&gt;bc；c&lt;0 ⇒ ac&lt;bc</td><td>乘除负数必变号</td><td>解不等式、放缩</td></tr><tr><td>重要不等式</td><td>a²+b²≥2ab</td><td>a、b∈R；a=b 取等</td><td>有平方和、不限正负</td></tr><tr><td>基本不等式</td><td>√(ab)≤(a+b)/2，即 a+b≥2√(ab)</td><td>a&gt;0、b&gt;0；a=b 取等</td><td>和定求积最大、积定求和最小</td></tr><tr><td>积和互化</td><td>ab≤((a+b)/2)²</td><td>a&gt;0、b&gt;0</td><td>已知和求积的最大值</td></tr><tr><td>判别式</td><td>Δ=b²−4ac</td><td>ax²+bx+c=0（a≠0）</td><td>判根个数、定解集</td></tr><tr><td>解集口诀</td><td>a&gt;0 时：&gt;0 取两根之外，&lt;0 取两根之间</td><td>a&gt;0、Δ&gt;0；a&lt;0 先乘 −1 变号</td><td>快速写解集</td></tr><tr><td>韦达定理</td><td>x₁+x₂=−b/a，x₁x₂=c/a</td><td>Δ≥0</td><td>两根和积、由解集反求系数</td></tr><tr><td>恒成立（R 上）</td><td>ax²+bx+c&gt;0 对一切 x∈R 成立 ⇔ a&gt;0 且 Δ&lt;0</td><td>a≠0；a=0 另验 b=0、c&gt;0</td><td>求参数范围</td></tr></table></div>
+<h3>2.3 函数的概念与性质（第三章）</h3>
+<div class='tbl-wrap'><table><tr><th>名称</th><th>式子</th><th>成立条件／范围</th><th>什么时候用</th></tr><tr><td>三要素</td><td>定义域、对应关系、值域；三者全同才是同一函数</td><td>判同一函数看定义域与对应关系</td><td>判两个函数是否相同</td></tr><tr><td>定义域四限制</td><td>分母≠0；偶次根被开方数≥0；真数&gt;0；零次幂底数≠0</td><td>逐条列出后取交集</td><td>求定义域</td></tr><tr><td>单调性定义</td><td>x₁&lt;x₂ 时 f(x₁)&lt;f(x₂) 为增；f(x₁)&gt;f(x₂) 为减</td><td>x₁、x₂ 在区间 D 内任取</td><td>定义法证明、判增减</td></tr><tr><td>复合单调</td><td>内外层同增或同减 ⇒ 复合增；一增一减 ⇒ 复合减</td><td>内层值域在外层定义域内</td><td>判 y=f(g(x)) 的单调性</td></tr><tr><td>奇偶性</td><td>f(−x)=f(x) 为偶（关于 y 轴对称）；f(−x)=−f(x) 为奇（关于原点对称）</td><td>定义域关于原点对称</td><td>判奇偶、补图、求对称点</td></tr><tr><td>奇函数在 0 处</td><td>0 在定义域内则 f(0)=0</td><td>f(x) 为奇函数</td><td>求参数、求值</td></tr><tr><td>幂函数</td><td>y=xᵅ（系数为 1）；y=x、x²、x³、x^½、x⁻¹ 都过 (1,1)</td><td>底数为自变量、指数为常数</td><td>识图、比大小、判 α 范围</td></tr><tr><td>平移</td><td>y=f(x+a) 由 y=f(x) 左移 a（a&gt;0）；y=f(x)+b 上移 b（b&gt;0）</td><td>a、b 为常数</td><td>图象变换、写解析式</td></tr><tr><td>对称翻折</td><td>y=−f(x) 关于 x 轴；y=f(−x) 关于 y 轴；y=｜f(x)｜把轴下方翻上；y=f(｜x｜) 右半对称到左</td><td>—</td><td>由图象写解析式</td></tr><tr><td>二次函数</td><td>对称轴 x=−b/(2a)，顶点 (−b/(2a)，(4ac−b²)/(4a))</td><td>a≠0</td><td>区间最值分轴在左、轴在内、轴在右</td></tr><tr><td>函数建模</td><td>设自变量与因变量、写解析式并标明取值范围</td><td>模型只在给定范围内有效</td><td>一次、二次、分段函数应用题</td></tr></table></div>
+<h3>2.4 指数函数与对数函数（第四章）</h3>
+<div class='tbl-wrap'><table><tr><th>名称</th><th>式子</th><th>成立条件／范围</th><th>什么时候用</th></tr><tr><td>分数指数</td><td>a^(m/n)=ⁿ√(aᵐ)；a^(−m/n)=1/a^(m/n)</td><td>a&gt;0，m、n∈N*，n&gt;1</td><td>根式与分数指数互化</td></tr><tr><td>指数运算</td><td>aʳ·aˢ=a^(r+s)；(aʳ)ˢ=a^(rs)；(ab)ʳ=aʳbʳ；aʳ/aˢ=a^(r−s)</td><td>a&gt;0、b&gt;0，r、s∈Q</td><td>化简求值</td></tr><tr><td>指对互化</td><td>aᵇ=N ⇔ logₐN=b</td><td>a&gt;0 且 a≠1，N&gt;0</td><td>求值、解指对方程</td></tr><tr><td>对数运算</td><td>logₐ(MN)=logₐM+logₐN；logₐ(M/N)=logₐM−logₐN；logₐMⁿ=n·logₐM</td><td>M&gt;0、N&gt;0，同底</td><td>合并或拆开对数式</td></tr><tr><td>换底</td><td>logₐb=log_c b/log_c a；logₐb·log_b a=1；log_(a^m)(b^n)=(n/m)·logₐb</td><td>a、b、c&gt;0 且≠1</td><td>异底计算、比大小</td></tr><tr><td>指对函数</td><td>y=aˣ：定义域 R、值域 (0,+∞)、过 (0,1)；y=logₐx：定义域 (0,+∞)、值域 R、过 (1,0)</td><td>a&gt;1 增，0&lt;a&lt;1 减</td><td>比大小、解不等式</td></tr><tr><td>反函数</td><td>y=aˣ 与 y=logₐx 的图象关于 y=x 对称，定义域与值域互换</td><td>同底</td><td>由一图推另一图</td></tr><tr><td>零点定理</td><td>图象连续且 f(a)·f(b)&lt;0 ⇒ (a,b) 内至少一个零点</td><td>闭区间端点连续</td><td>判零点存在、定所在区间</td></tr><tr><td>二分法</td><td>每步取中点 c=(a+b)/2，保留端点异号的一半</td><td>区间长小于精度 ε 时停</td><td>求方程近似解</td></tr><tr><td>增长差异</td><td>a&gt;1 时指数越来越快，对数越来越慢，一次函数匀速</td><td>自变量充分大</td><td>建模选型、比增速</td></tr></table></div>
+<h3>2.5 三角函数（第五章）</h3>
+<div class='tbl-wrap'><table><tr><th>名称</th><th>式子</th><th>成立条件／范围</th><th>什么时候用</th></tr><tr><td>角度弧度</td><td>π rad=180°；1 rad=(180/π)°≈57.3°</td><td>同式只用一种单位</td><td>角度弧度互化</td></tr><tr><td>弧长面积</td><td>l=｜α｜r；S=½lr=½｜α｜r²</td><td>α 用弧度</td><td>扇形、弧长计算</td></tr><tr><td>同角关系</td><td>sin²α+cos²α=1；tanα=sinα/cosα</td><td>含 tan 时 cosα≠0</td><td>知一求二、化简</td></tr><tr><td>诱导公式</td><td>sin(π−α)=sinα；cos(π−α)=−cosα；sin(π/2+α)=cosα；cos(π/2+α)=−sinα</td><td>任意角；「奇变偶不变，符号看象限」</td><td>化到锐角求值</td></tr><tr><td>和差角</td><td>sin(α±β)=sinαcosβ±cosαsinβ；cos(α±β)=cosαcosβ∓sinαsinβ；tan(α±β)=(tanα±tanβ)/(1∓tanαtanβ)</td><td>各正切有意义</td><td>拆角、配角求值</td></tr><tr><td>二倍角</td><td>sin2α=2sinαcosα；cos2α=cos²α−sin²α=2cos²α−1=1−2sin²α；tan2α=2tanα/(1−tan²α)</td><td>1−tan²α≠0</td><td>升次降次、求值</td></tr><tr><td>半角</td><td>sin(α/2)=±√((1−cosα)/2)；cos(α/2)=±√((1+cosα)/2)；tan(α/2)=±√((1−cosα)/(1+cosα))</td><td>符号由 α/2 所在象限定</td><td>降次求值</td></tr><tr><td>辅助角</td><td>a·sinx+b·cosx=√(a²+b²)·sin(x+φ)，其中 cosφ=a/√(a²+b²)、sinφ=b/√(a²+b²)</td><td>a²+b²≠0</td><td>化一段、求周期最值</td></tr><tr><td>周期</td><td>Asin(ωx+φ)、Acos(ωx+φ)：T=2π/｜ω｜；tan(ωx+φ)：T=π/｜ω｜</td><td>ω≠0</td><td>求周期</td></tr><tr><td>振幅初相</td><td>A=(最大值−最小值)/2；相位 ωx+φ；初相 φ</td><td>A&gt;0、ω&gt;0</td><td>由图象读参数</td></tr><tr><td>对称最值</td><td>正弦型：ωx+φ=π/2+kπ 得对称轴，ωx+φ=kπ 得中心 (x₀,0)</td><td>k∈Z</td><td>求对称轴、中心、最值</td></tr><tr><td>平移伸缩</td><td>y=sin(ωx+φ)=sin[ω(x+φ/ω)]，左移 φ/ω（φ&gt;0）</td><td>先伸缩与先平移的平移量不同</td><td>图象变换</td></tr></table></div>
+<p><strong>特殊角函数值（必背）</strong></p>
+<div class='tbl-wrap'><table><tr><th>α</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th></tr><tr><td>sinα</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr><tr><td>cosα</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr><tr><td>tanα</td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>不存在</td></tr></table></div>
+<p><strong>正弦、余弦、正切图象性质（k∈Z）</strong></p>
+<div class='tbl-wrap'><table><tr><th>函数</th><th>周期</th><th>单调增区间</th><th>对称轴／对称中心</th><th>最值与奇偶性</th></tr><tr><td>y=sinx</td><td>2π</td><td>[−π/2+2kπ，π/2+2kπ]</td><td>轴 x=π/2+kπ；中心 (kπ,0)</td><td>最大 1（x=π/2+2kπ）、最小 −1（x=−π/2+2kπ）；奇</td></tr><tr><td>y=cosx</td><td>2π</td><td>[−π+2kπ，2kπ]</td><td>轴 x=kπ；中心 (π/2+kπ,0)</td><td>最大 1（x=2kπ）、最小 −1（x=π+2kπ）；偶</td></tr><tr><td>y=tanx</td><td>π</td><td>(−π/2+kπ，π/2+kπ) 内递增，无减区间</td><td>无对称轴；中心 (kπ/2,0)</td><td>无最大值最小值；奇</td></tr></table></div>
+<h2 id='h4'>3 必背模型与题型套路</h2>
+<h3>3.1 集合运算与含参集合</h3>
+<p>① <strong>化简</strong>：含不等式的集合先解成区间。② <strong>画数轴</strong>：并集取覆盖、交集取重叠、补集先画全集再去掉 A。③ <strong>写结果</strong>：全卷统一用区间或统一用 {x｜…}。④ <strong>含参先分空集</strong>：由 A⊆B 求参数，先令 A=∅ 解一遍，再解非空，最后取并。⑤ <strong>回代</strong>：验元素互异、端点大小、空集是否重复计入。</p>
+<h3>3.2 充要条件判定</h3>
+<p>① 分清条件 p 与结论 q（「p 是 q 的什么条件」中 p 在前）。② 试 p⇒q 成不成立。③ 试 q⇒p 成不成立；两向都成才写充要。④ 答案只写四选一原话。⑤ 首选集合法：A⊆B 则 p 充分，小范围推大范围比推命题快。</p>
+<h3>3.3 一元二次不等式与基本不等式最值</h3>
+<p>解不等式三步：化二次项系数为正 → 求 Δ 与两根 → 大于取两边、小于取中间。最值四步：<strong>一正</strong>（各项化为正）→ <strong>二定</strong>（和或积为定值，不定就拆项、凑项或用「1」的代换）→ <strong>三相等</strong>（令两项相等解取等点）→ <strong>四回代</strong>（取等点不在给的范围就改用单调性）。</p>
+<h3>3.4 函数性质判定与指对幂比较</h3>
+<p>单调性证明五步：设 x₁&lt;x₂ → 作差 f(x₁)−f(x₂) → 通分或因式分解 → 定号 → 下结论。奇偶性三步：先看定义域是否关于原点对称 → 算 f(−x) → 与 f(x) 比。比大小四招：同底用单调、同真数化同底、异底插 0 与 1、仍不行就换底作差。</p>
+<h3>3.5 零点、二分法与模型选型</h3>
+<p>零点定理三步：确认图象连续 → 算两端点函数值 → 异号即有零点（只保证存在，不保证唯一）。二分法四步：取中点 → 算 f(c) → 与 f(a)、f(b) 比号 → 保留含零点的半边，区间长小于 ε 停。数零点个数改画图：把 f(x)=0 化成 g(x)=h(x)，数两图象交点。</p>
+<h3>3.6 三角函数：图象性质、恒等变换、y=Asin(ωx+φ)</h3>
+<p>① <strong>单调区间与对称轴</strong>：把 ωx+φ 整体放进 sin 的标准区间或对称位置，再解 x（ω&gt;0 不等号不变向）。② <strong>求解析式</strong>：A=(最大值−最小值)/2 → 由相邻对称轴（或零点）距离定 T=2π/ω → 代最高点得 ωx₀+φ=π/2+2kπ，按 ｜φ｜&lt;π 取 φ。③ <strong>化简求值</strong>：先看角的关系（拆角、配角），再选公式，最后统一函数名与次数。④ <strong>化一段</strong>：asinx+bcosx 用辅助角化成 √(a²+b²)sin(x+φ)，再读周期与最值。⑤ <strong>平移</strong>：先写成 sin[ω(x+φ/ω)]，平移量是 φ/ω，不是 φ。</p>
+<h2 id='h5'>4 易错点与踩坑清单（24 条）</h2>
+<ol>
+<li>把 ∅ 写成 {∅} 或 {0} → ∅ 不含元素；{0} 含一个元素 0；∅ 是任何集合的子集。</li>
+<li>含参 A⊆B 只解非空情形 → 先单列 A=∅ 求一遍，再解非空，最后取并。</li>
+<li>求出参数直接收工 → 回代验互异（如 a=1 使 {a−2，a²} 两元素相同）与端点大小。</li>
+<li>结果一半写区间一半写 {x｜…} → 全卷统一，端点开闭与不等式一致。</li>
+<li>补集脱离全集 → 先写出全集 U 再取不属于 A 的部分；换全集则补集变。</li>
+<li>把「p 是 q 的充分条件」判成「q 是 p 的充分条件」→ p⇒q 时 p 充分、q 必要，方向不能反。</li>
+<li>只验一个方向就写充要 → 两向都验，只通一向写「充分不必要」或「必要不充分」。</li>
+<li>写含量词命题的否定只否定结论 → 量词同时互换（∀↔∃），范围 M 不动。</li>
+<li>以为找不到反例就能断定全称命题为真 → 全称为假只需一个反例，为真要给一般性证明。</li>
+<li>二次不等式二次项系数为负不变号 → 先乘 −1 并把不等号反向，再取两根内外。</li>
+<li>解集端点开闭跟着根走 → 只看原不等式是否含等号，含等号用闭区间。</li>
+<li>基本不等式不验正数就套 → 一正二定三相等，缺一项不能下最值结论。</li>
+<li>取等点解出后不回代 → 取等点必须落在给的范围，否则改用单调性求最值。</li>
+<li>用 a²+b²≥2ab 求「和的最小值」→ 该式只管平方和与积，求和最小值要用 a+b≥2√(ab)。</li>
+<li>求定义域把多条限制取并集 → 各限制取交集；分段函数才用各段区间求并。</li>
+<li>判单调只代两个特殊值 → 必须任取 x₁&lt;x₂ 作差定号，或用已证性质推。</li>
+<li>单调区间之间用 ∪ 连接 → 分开写「在 (−∞,0) 上递减，在 (0,+∞) 上递减」。</li>
+<li>判奇偶不先看定义域 → 定义域不关于原点对称就直接答非奇非偶。</li>
+<li>把「f(x+1) 是偶函数」当成「f(x) 是偶函数」→ 前者对称轴是 x=1，后者才是 y 轴。</li>
+<li>指对互化把底数与真数位置写错 → aᵇ=N ⇔ logₐN=b，真数就是幂 N，必须大于 0。</li>
+<li>负真数、零真数仍硬算 → 先解真数&gt;0 得定义域，答案以定义域为边界。</li>
+<li>比大小只会同底 → 同底用单调、同真数化同底、异底插 0 与 1，再不行换底作差。</li>
+<li>把零点定理当成「有零点必异号」→ 定理只说异号时至少一个零点，同号时可能有偶数个。</li>
+<li>求 φ 漏掉 k∈Z 或取了不合条件的值 → 代最高点得 ωx₀+φ=π/2+2kπ，再按 ｜φ｜&lt;π 取定。</li>
+</ol>
+<h2 id='h6'>5 考前速览一页纸（20 条）</h2>
+<ol>
+<li>子集 2ⁿ 个，真子集 2ⁿ−1 个；∅ 是任何集合的子集。</li>
+<li>含参 A⊆B：先分 A=∅，再解非空，最后取并。</li>
+<li>补集先在脑子里写下全集 U。</li>
+<li>p⇒q：p 充分、q 必要；两向都通才叫充要。</li>
+<li>含量词命题的否定：∀↔∃，结论取反，范围不动。</li>
+<li>a²+b²≥2ab（任意实数，a=b 取等）。</li>
+<li>√(ab)≤(a+b)/2（a&gt;0、b&gt;0）；一正二定三相等。</li>
+<li>二次不等式：先化 a&gt;0，大于取两边、小于取中间。</li>
+<li>定义域：分母≠0、偶次根被开方数≥0、真数&gt;0、零次幂底≠0，取交集。</li>
+<li>单调性证明：任取 x₁&lt;x₂，作差变形定号。</li>
+<li>奇偶性先验定义域对称；奇函数 0 处有定义则 f(0)=0。</li>
+<li>单调区间分开写，不用 ∪ 连。</li>
+<li>aᵇ=N ⇔ logₐN=b（a&gt;0 且≠1，N&gt;0）。</li>
+<li>logₐ(MN)=logₐM+logₐN，但 logₐ(M+N) 不能拆。</li>
+<li>换底：logₐb=log_c b/log_c a。</li>
+<li>比大小：同底用单调，异底插 0 与 1。</li>
+<li>零点定理：连续且两端异号 ⇒ 区间内至少一个零点。</li>
+<li>二分法：保留异号半边，区间长小于 ε 为止。</li>
+<li>sin²α+cos²α=1，tanα=sinα/cosα；诱导公式符号看象限。</li>
+<li>辅助角 asinx+bcosx=√(a²+b²)sin(x+φ)；T=2π/ω，平移量 φ/ω。</li>
+</ol>
+</main>
+<div class="foot">内容来自我们自己写的《高一上期末·六科必备清单》（收件箱/20261223-六科期末必备清单/稿/数学.md）· 仅自用。</div>
+<script>
+let masked = false;
+function toggleMask(){
+  masked = !masked;
+  document.querySelectorAll('table').forEach(t => t.classList.toggle('mask', masked));
+  const b = document.getElementById('maskBtn');
+  b.textContent = masked ? '显示表格答案列' : '遮住表格答案列';
+  b.classList.toggle('on', masked);
+}
+</script>
+</body></html>

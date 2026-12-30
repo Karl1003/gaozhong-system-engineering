@@ -1,0 +1,146 @@
+/* craft-pass.css · 第四十七次接力（P-100 / sz-frontend-craft 三条做法落点）
+   只加不改：不碰栅格与宽度，只补动效令牌、按压反馈、reduced-motion 总网、触控 44px 底线。
+   令牌引用：所有时长/曲线写成语义名，换手感只改这一处。 */
+
+:root {
+  --craft-dur-press: 120ms;
+  --craft-dur-spring: 320ms;
+  --craft-ease-press: cubic-bezier(.2, .7, .2, 1);
+  --craft-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --craft-stagger: 60ms;
+  --craft-touch: 44px;
+}
+
+/* 1 · 按压反馈：只动 transform，不碰布局 */
+.btn, .ui-btn, .tri-link-btn, .wa-btn, .dash-btn, .right-quick-btn, .pg-tab, .chip,
+.rail-main, .rail-caret, .rail-group-head, .rail-install, summary {
+  transition: transform var(--craft-dur-press) var(--craft-ease-press),
+              background-color var(--craft-dur-press) linear,
+              border-color var(--craft-dur-press) linear;
+}
+.btn:active, .ui-btn:active, .tri-link-btn:active, .wa-btn:active, .dash-btn:active,
+.right-quick-btn:active, .pg-tab:active, .chip:active, .rail-main:active, .rail-caret:active,
+.rail-install:active, summary:active, button:not(:disabled):active {
+  transform: scale(.97);
+}
+.btn:disabled, .ui-btn:disabled, button:disabled, button[aria-disabled="true"] { transform: none; }
+
+/* 2 · 入场错峰：容器 [data-stagger]（或 .rail-group-body）的子项依次升起 */
+@keyframes craft-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+[data-stagger] > *, .rail-group-body > * {
+  animation: craft-rise var(--craft-dur-spring) var(--craft-ease-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--craft-stagger));
+}
+[data-stagger] > *:nth-child(2), .rail-group-body > *:nth-child(2) { animation-delay: calc(1 * var(--craft-stagger)); }
+[data-stagger] > *:nth-child(3), .rail-group-body > *:nth-child(3) { animation-delay: calc(2 * var(--craft-stagger)); }
+[data-stagger] > *:nth-child(4), .rail-group-body > *:nth-child(4) { animation-delay: calc(3 * var(--craft-stagger)); }
+[data-stagger] > *:nth-child(5), .rail-group-body > *:nth-child(5) { animation-delay: calc(4 * var(--craft-stagger)); }
+[data-stagger] > *:nth-child(6), .rail-group-body > *:nth-child(6) { animation-delay: calc(5 * var(--craft-stagger)); }
+[data-stagger] > *:nth-child(7), .rail-group-body > *:nth-child(7) { animation-delay: calc(6 * var(--craft-stagger)); }
+[data-stagger] > *:nth-child(n+8), .rail-group-body > *:nth-child(n+8) { animation-delay: calc(7 * var(--craft-stagger)); }
+
+/* 3 · reduced-motion 总网：任何遗漏的动效一律降为瞬时 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-stagger] > *, .rail-group-body > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* 4 · 触控 44px 底线（粗指针或 ≤640px 视口）；桌面鼠标不受影响 */
+@media (pointer: coarse), (max-width: 640px) {
+  button, summary, .btn, .ui-btn, .tri-link-btn, .wa-btn, .dash-btn, .right-quick-btn,
+  .pg-tab, .chip, [role="button"] {
+    min-height: var(--craft-touch);
+    min-width: var(--craft-touch);
+  }
+  .pg-tab, .chip { display: inline-flex; align-items: center; justify-content: center; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  select, textarea { min-height: var(--craft-touch); }
+  input[type="checkbox"], input[type="radio"] {
+    min-width: var(--craft-touch);
+    min-height: var(--craft-touch);
+  }
+}
+
+/* 5 · φ 令牌（第五十五次接力补回；原 P-105 写在 m5d114.css 的块被并发覆盖，见 提案/P-100-写窗冲突.md）
+   自有文件内定义，值与他窗 golden-layout.css 的 --phi 相同；换手感只改这一处。 */
+:root {
+  --phi: 1.6180339887;
+  --gr-1: .618rem;
+  --gr-2: 1rem;
+  --gr-3: 1.618rem;
+  --gr-4: 2.618rem;
+  --gr-5: 4.236rem;
+}
+
+/* 6 · 主区路由进入错峰（第六十三次接力）：只动 opacity/transform，不碰布局；
+   #view.view-enter 由 src/app.js render() 在路由变化时加、950ms 后移除。 */
+@media (prefers-reduced-motion: no-preference) {
+  #view.view-enter [data-block] {
+    animation: craft-rise var(--craft-dur-spring) var(--craft-ease-spring) both;
+  }
+  #view.view-enter [data-block]:nth-child(2) { animation-delay: calc(1 * var(--craft-stagger)); }
+  #view.view-enter [data-block]:nth-child(3) { animation-delay: calc(2 * var(--craft-stagger)); }
+  #view.view-enter [data-block]:nth-child(4) { animation-delay: calc(3 * var(--craft-stagger)); }
+  #view.view-enter [data-block]:nth-child(n+5) { animation-delay: calc(4 * var(--craft-stagger)); }
+}
+
+/* 4b · 44px 底线加力（第六十九次接力实测：390 视口 186 个可点元素中 80 个 <44px；
+   原因＝类选择器（如 .theme-btn{min-height:36px}）盖过了标签规则 button{min-height:44px}。
+   只在粗指针 / ≤640px 生效，桌面鼠标不受影响。 */
+@media (pointer: coarse), (max-width: 640px) {
+  button, summary, [role="button"], .btn, .ui-btn, .tri-link-btn, .wa-btn, .dash-btn, .right-quick-btn,
+  .pg-tab, .chip, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea {
+    min-height: var(--craft-touch) !important;
+  }
+  button.theme-btn, .rail-caret, button.rail-install, button.rail-main {
+    min-width: var(--craft-touch) !important;
+  }
+  .rail-caret, button.theme-btn { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* 4c · 图标按钮加力（第六十九次接力复测：.theme-btn 仍 36×36，因其自身 min-height 带更高优先级） */
+@media (pointer: coarse), (max-width: 640px) {
+  button.theme-btn, button.rail-main, .rail-caret, button.rail-install, button.mobile-nav-btn {
+    min-height: var(--craft-touch) !important;
+  }
+}
+
+/* 4d · 图标按钮加力二（第六十九次接力复测：4c 仍被盖，用重复类提高优先级） */
+@media (pointer: coarse), (max-width: 640px) {
+  button.theme-btn.theme-btn.theme-btn, .rail-caret.rail-caret, button.rail-main.rail-main {
+    min-height: var(--craft-touch) !important;
+  }
+}
+
+/* 4e · 图标按钮宽度底线（4d 同法，宽度） */
+@media (pointer: coarse), (max-width: 640px) {
+  button.theme-btn.theme-btn.theme-btn, .rail-caret.rail-caret {
+    min-width: var(--craft-touch) !important;
+  }
+}
+
+/* 4f · 余量（4e 后剩 .tf-trigger 33×44、a.btn.ghost 38×44） */
+@media (pointer: coarse), (max-width: 640px) {
+  .tf-trigger.tf-trigger, a.btn.ghost.btn.ghost, a.btn.btn {
+    min-width: var(--craft-touch) !important;
+    min-height: var(--craft-touch) !important;
+  }
+}
+
+/* 4g · 例外：hero 刻度条 .hero-tick 是装饰性刻度，强行 44px 宽会被 .hero-ticks 裁掉（第七十四次实测）；
+   只保留高度底线，不强制宽度。 */
+@media (pointer: coarse), (max-width: 640px) {
+  .hero-tick.hero-tick { min-width: 0 !important; }
+}

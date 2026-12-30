@@ -1,0 +1,320 @@
+/* ============================================================
+   守中致通 · 黄金比例面板布局 v1（φ = 1.618）
+   解决的问题：
+   1) 真三栏：左栏定宽、主区 : 右栏 = 1.618 : 1；右栏回到自己的栅格列，
+      不再 fixed 悬浮盖住顶栏或正文；窄屏才退化为不遮顶栏的右侧抽屉。
+   2) 总览英雄区、总览主体网格、学情/状态/地图/建设/今日复盘等
+      左主右辅面板统一 1.618 : 1，不再各写 1.35/.9、1.55/.85 等近似值。
+   3) 学科目录页铺满主区（原来被 .subject-secs 两列网格挤到左半屏，右边大片空白）。
+   4) 顶栏按钮组独立成组、不收缩、不省略：Aa 字体按钮与所有图标永不被面板/窗口切掉。
+   层叠：本文件在 index.html 最后加载，覆盖 m5d114.css 与各模块的近似比例。
+   ============================================================ */
+:root{
+  --phi: 1.6180339887;
+  --golden-main: 1.618fr;
+  --golden-side: 1fr;
+  --golden-gap: clamp(10px, 1.13vw, 18px);
+  --golden-pad: clamp(14px, 1.13vw, 21px);
+  --golden-right-min: 280px;
+  /* 默认右栏按 φ 计算；JS 会按真实可用宽度重算并写 --right-w；用户拖动后以用户宽为准 */
+  --right-w-default: clamp(280px, calc((100vw - 156px - 2 * var(--golden-gap)) / 2.618), 560px);
+}
+
+/* ---------- 1. 真三栏壳：rail | main 1.618 | right 1 ---------- */
+html body:not(.no-right) .app{
+  grid-template-columns: var(--rail-w, 156px) minmax(0, 1fr) minmax(var(--golden-right-min), var(--right-w, var(--right-w-default))) !important;
+  gap: var(--golden-gap) !important;
+  padding: 10px var(--golden-gap) 0 !important;
+}
+html body:not(.no-right) .app.overview-mode{
+  grid-template-columns: var(--rail-w, 156px) minmax(0, 1fr) !important;
+}
+html body.rail-icon:not(.no-right) .app{
+  grid-template-columns: 56px minmax(0, 1fr) minmax(var(--golden-right-min), var(--right-w, var(--right-w-default))) !important;
+}
+html body.rail-icon:not(.no-right) .app.overview-mode{
+  grid-template-columns: 56px minmax(0, 1fr) !important;
+}
+
+/* 右栏：自己的第三列，粘性跟随；不再是盖在页面上的 fixed 小卡 */
+html body:not(.no-right) .app > .right{
+  display: block !important;
+  position: sticky !important;
+  top: 10px !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: calc(100vh - 20px) !important;
+  max-height: none !important;
+  align-self: start;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px !important;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
+  z-index: 20;
+}
+html body:not(.no-right) .app > .right .card{
+  margin: 0 !important;
+  padding: 16px 40px 16px 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body:not(.no-right) .app > .right .card h3{
+  font-size: 16px !important;
+  line-height: 1.35;
+  margin: 0 0 12px !important;
+}
+html body:not(.no-right) .app > .right .mini-row{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line);
+}
+html body:not(.no-right) .app > .right .mini-row:last-child{ border-bottom: 0; }
+html body:not(.no-right) .app > .right .mini-row span{ font-size: 13px; color: var(--tx2); }
+html body:not(.no-right) .app > .right .mini-row b{ font-size: 15px; color: var(--tx); text-align: right; }
+html body:not(.no-right) .app > .right .right-quick{
+  margin-top: 12px !important;
+  padding: 16px 16px 14px !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+}
+html body:not(.no-right) .app > .right .right-quick h3{ margin: 0 0 10px !important; font-size: 15px !important; }
+.right-quick-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.right-quick-btn{
+  display: flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 6px 8px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel2); color: var(--tx);
+  font-size: 13px; line-height: 1.3; text-align: center; text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.right-quick-btn:hover{ border-color: var(--acc); color: var(--acc); }
+.right-ratio{
+  margin: 14px 0 0; padding-top: 10px; border-top: 1px dashed var(--line);
+  color: var(--tx3); font-family: var(--mono); font-size: 11px; line-height: 1.5; letter-spacing: .04em;
+}
+
+/* 右栏拖动条：贴着右栏左边缘，拖动改变右栏宽度（主区随之变化），双击回到 φ 比例 */
+/* 把手必须落在右栏自身的 padding 盒内：.right 是 overflow:auto，left:-9px 会被裁掉 9px，只剩 3px 可抓 */
+.right-resizer{
+  position: absolute; left: 0; top: 8px; bottom: 8px; width: 12px;
+  cursor: col-resize; z-index: 8; touch-action: none; border-radius: 6px;
+}
+.right-resizer::after{
+  content: ''; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 3px;
+  border-radius: 3px; background: color-mix(in srgb, var(--line) 78%, transparent); transition: background .15s ease;
+}
+.right-resizer:hover::after, .right-resizer:focus-visible::after, body.right-resizing .right-resizer::after{ background: var(--acc); }
+/* 左栏原有拖动条也给出常驻细线，和右栏/顶栏一样看得出来能拖 */
+.rail-resizer::after{ background: color-mix(in srgb, var(--line) 78%, transparent) !important; }
+.rail-resizer:hover::after, .rail-resizer:focus-visible::after, body.rail-resizing .rail-resizer::after{ background: var(--acc) !important; }
+.right-resizer:focus-visible{ outline: none; }
+body.right-resizing, body.right-resizing *{ cursor: col-resize !important; user-select: none !important; }
+
+/* 1280 以下：右栏退化为不遮顶栏的抽屉（top 用实时顶栏高度变量 --topbar-live-h） */
+@media (max-width: 1280px){
+  html body:not(.no-right) .app,
+  html body.rail-icon:not(.no-right) .app{
+    grid-template-columns: var(--rail-w, 156px) minmax(0, 1fr) !important;
+  }
+  html body.rail-icon:not(.no-right) .app{
+    grid-template-columns: 56px minmax(0, 1fr) !important;
+  }
+  html body:not(.no-right) .app > .right{
+    position: fixed !important;
+    top: calc(var(--topbar-live-h, 56px) + 16px) !important;
+    right: 12px !important;
+    width: min(360px, calc(100vw - 24px)) !important;
+    height: auto !important;
+    max-height: calc(100vh - var(--topbar-live-h, 56px) - 32px) !important;
+    z-index: 70;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .28);
+  }
+}
+
+/* ---------- 2. 总览与页面主/辅面板：统一 1.618 : 1 ---------- */
+html body .overview-hero{
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr) !important;
+  gap: clamp(16px, 1.618vw, 28px) !important;
+  padding: var(--golden-pad) !important;
+}
+html body .overview-grid{
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr) !important;
+  gap: clamp(12px, 1.13vw, 18px) !important;
+}
+html body .pg-grid,
+html body [data-wb-module="progress"] .pg-grid,
+html body .pg-status-grid,
+html body .status-page .status-split,
+html body .map-page .map-layout.has-aside,
+html body [data-wb-module="build"] .build-ops-grid,
+html body .rec-body{
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr) !important;
+  gap: clamp(12px, 1.13vw, 18px) !important;
+}
+/* 主面板内的卡片/分区间距也按 φ 的收敛值（保持硬性范围的 12–18px） */
+html body .page{ row-gap: clamp(10px, 1.13vw, 16px); }
+html body .overview-hero .pg-console{ gap: 10px; }
+
+@media (max-width: 1280px){
+  html body .overview-hero{ grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr) !important; }
+  html body .overview-grid{ grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr) !important; }
+}
+@media (max-width: 980px){
+  html body .overview-hero,
+  html body .overview-grid,
+  html body .pg-grid,
+  html body [data-wb-module="progress"] .pg-grid,
+  html body .pg-status-grid,
+  html body .status-page .status-split,
+  html body .map-page .map-layout.has-aside,
+  html body [data-wb-module="build"] .build-ops-grid,
+  html body .rec-body{ grid-template-columns: 1fr !important; }
+}
+
+/* ---------- 3. 学科目录页铺满主区 ---------- */
+html body .subject-page.is-subject-home .subject-secs{
+  display: block !important;
+  grid-template-columns: 1fr !important;
+}
+html body .subject-page.is-subject-home .subject-secs > .subject-home{
+  grid-column: 1 / -1 !important;
+  width: 100%;
+  display: grid;
+  gap: var(--golden-gap);
+}
+html body .subject-page.is-subject-home .subject-home-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: var(--golden-gap);
+  align-items: stretch;
+}
+html body .subject-page.is-subject-home .sh-card{ min-height: 176px; }
+html body .subject-page.is-subject-home .sh-lead{ padding: var(--golden-pad); }
+
+/* ---------- 4. 顶栏保险：Aa 与全部图标永不裁切 ---------- */
+html body .main .topbar{
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--topbar-h, 0);
+  overflow: visible;
+}
+.topbar-resizer{
+  position: absolute; left: 0; right: 0; bottom: -5px; height: 10px;
+  cursor: row-resize; z-index: 72; touch-action: none;
+}
+.topbar-resizer::after{
+  content: ''; position: absolute; left: 20%; right: 20%; top: 4px; height: 2px;
+  border-radius: 2px; background: color-mix(in srgb, var(--line) 62%, transparent); transition: background .15s ease;
+}
+.topbar-resizer:hover::after, .topbar-resizer:focus-visible::after, body.topbar-resizing .topbar-resizer::after{ background: var(--acc); }
+.topbar-resizer:focus-visible{ outline: none; }
+body.topbar-resizing, body.topbar-resizing *{ cursor: row-resize !important; user-select: none !important; }
+html body .main .topbar .topbar-actions #bgmToggleBtn[aria-pressed="true"]{ color: var(--acc); border-color: var(--acc); }
+.topbar-actions{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  white-space: nowrap;
+}
+html body .main .topbar .topbar-actions .theme-btn{
+  flex: 0 0 32px;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  line-height: 1;
+  white-space: nowrap;
+}
+html body .main .topbar .topbar-actions #typePickerBtn{
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 36px;
+  padding: 0 7px;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: 0;
+  overflow: visible;
+  text-overflow: clip;
+}
+html body .main .topbar .search-wrap{
+  flex: 1 1 150px;
+  min-width: 86px;
+  margin-left: 4px;
+}
+html body .main .topbar .crumb{
+  flex: 0 1 auto;
+  min-width: 40px;
+  overflow: hidden;
+}
+html body .main .topbar .crumb b{
+  display: inline-block;
+  max-width: 10em;
+  vertical-align: bottom;
+}
+html body .main .topbar .next-best-btn{
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 15em;
+  overflow: hidden;
+}
+html body .main .topbar .next-best-label{ max-width: 8em; }
+/* 主区变窄（右栏打开/窗口缩小）时：第一行导航 + 全部图标，搜索框单独第二行占满，避免图标组被挤到第二行只占右角 */
+html body .main.topbar-tight .topbar .search-wrap{
+  flex: 1 1 100% !important;
+  max-width: none !important;
+  order: 4;
+  margin-left: 0 !important;
+}
+html body .main.topbar-tight .topbar .topbar-actions{ margin-left: auto; }
+html body .main.topbar-tight .topbar .crumb b{ max-width: 7em; }
+
+@media (max-width: 1500px){
+  html body .main .topbar .next-best-label{ max-width: 6em; }
+  html body .main .topbar .theme-btn{ min-width: 30px; }
+  html body .main .topbar .topbar-actions .theme-btn{ flex-basis: 30px; width: 30px; min-width: 30px; height: 30px; min-height: 30px; }
+  html body .main .topbar .topbar-actions #typePickerBtn{ width: auto; min-width: 34px; flex-basis: auto; }
+}
+@media (max-width: 1180px){
+  html body .main .topbar{ flex-wrap: wrap; row-gap: 6px; }
+  html body .main .topbar .topbar-actions{ margin-left: 0; }
+  html body .main .topbar .search-wrap{ flex: 1 1 100%; order: 4; max-width: none; margin-left: 0; }
+  html body .main .topbar .crumb b{ max-width: 7em; }
+}
+@media (max-width: 760px){
+  html body .main .topbar{ flex-wrap: wrap; }
+  html body .main .topbar .topbar-actions{ width: 100%; flex-wrap: wrap; justify-content: flex-start; }
+}
+
+/* ---------- 5. 今日总览防横向溢出（吸收 P-103 补丁，修 .fe-task 1700px 撑宽） ---------- */
+.tasks{ grid-template-columns: minmax(0, 1fr) !important; }
+.task{ min-width: 0; }
+.task.fe-task{ flex-wrap: wrap; align-items: flex-start; }
+.task.fe-task .task-main{ flex: 1 1 200px; min-width: 0; }
+.task.fe-task .fe-links{ display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; min-width: 0; }
+.task.fe-task .fe-links .btn{ white-space: normal; flex: 0 1 auto; min-width: 0; }
+html body .overview-hero,
+html body .overview-grid{ max-width: 100%; min-width: 0; }
+html body .overview-hero > *,
+html body .overview-grid > *{ min-width: 0; }
+@media (max-width: 640px){
+  .overview-hero .today-pref{ position: static; }
+  .overview-hero .today-pref-panel{ position: absolute; left: 12px; right: 12px; top: auto; width: auto; max-height: none; z-index: 80; }
+}

@@ -1,0 +1,58 @@
+/* math-function-family.css · 函数家族与层级面板 */
+#math-family{--mf-line:var(--sci-line,rgba(120,145,170,.3));}
+.mf-hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin:0 0 12px;flex-wrap:wrap}
+.mf-hero h2{margin:4px 0 6px;font-size:20px;line-height:1.35}
+.mf-hero .kicker{font-size:12px;color:var(--sci-accent,#4aa8ff);font-weight:700;letter-spacing:.06em}
+.mf-stage-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+.mf-stage-legend span{padding:4px 9px;border:1px solid var(--mf-line);background:rgba(74,168,255,.06)}
+.mf-stage-legend span:last-child{background:rgba(240,180,41,.08)}
+.mf-rail{display:flex;flex-direction:column;gap:10px;margin:0 0 14px;padding:12px;border:1px solid var(--mf-line);background:var(--sci-paper,rgba(12,22,34,.2))}
+.mf-stage{display:flex;flex-direction:column;gap:8px}
+.mf-stage-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mf-stage-head b{font-size:13px}
+.mf-stage-head span{font-size:11px;color:var(--muted)}
+.mf-stage-nodes{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.mf-node{position:relative;display:flex;flex-direction:column;gap:2px;align-items:flex-start;min-width:118px;flex:1 1 118px;max-width:190px;padding:8px 10px;border:1px solid var(--mf-line);background:var(--sci-paper,#fff);color:inherit;font:inherit;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s,background .15s}
+.mf-node:hover{border-color:var(--sci-accent,#4aa8ff);transform:translateY(-1px)}
+.mf-node.on{border-color:var(--sci-accent,#4aa8ff);box-shadow:inset 0 0 0 1px var(--sci-accent,#4aa8ff);background:rgba(74,168,255,.1)}
+.mf-node em{font-style:normal;font-size:10px;font-weight:700;color:var(--sci-accent,#4aa8ff);letter-spacing:.08em}
+.mf-node b{font-size:13px}
+.mf-node small{font-size:10px;color:var(--muted)}
+.mf-arrow{display:flex;align-items:center;color:var(--muted);font-size:13px;flex:none}
+.mf-main{margin-top:2px}
+.mf-viewport canvas{display:block;width:100%;aspect-ratio:16/10;min-height:260px;background:var(--sci-paper,#fff)}
+.mf-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px;font-size:12px;color:var(--muted)}
+.mf-legend span{display:inline-flex;align-items:center;gap:6px}
+.mf-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.mf-actions{margin-top:8px;gap:10px;flex-wrap:wrap;align-items:center}
+.mf-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}
+.mf-formula{font-family:Consolas,"Cambria Math","Microsoft YaHei",monospace;font-size:17px;font-weight:700;margin:2px 0 6px;padding:8px 10px;border-left:3px solid var(--sci-accent,#4aa8ff);background:rgba(74,168,255,.07)}
+.mf-props{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0 12px}
+.mf-prop{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed var(--mf-line);font-size:12px;line-height:1.55}
+.mf-prop span{color:var(--muted);font-weight:600}
+.mf-prop b{font-weight:500}
+.mf-rel-title{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--sci-accent,#4aa8ff);margin:10px 0 6px}
+.mf-rel-list{display:flex;flex-direction:column;gap:8px}
+.mf-rel-item{padding:8px 10px;border:1px solid var(--mf-line);background:var(--sci-paper,rgba(12,22,34,.2));font-size:12px}
+.mf-rel-item b{display:block;margin-bottom:3px}
+.mf-rel-item p{margin:0 0 6px;color:var(--muted);line-height:1.55}
+.mf-rel-link{border:1px solid var(--sci-accent,#4aa8ff);background:transparent;color:inherit;font:inherit;font-size:11px;padding:3px 8px;cursor:pointer;margin:0 6px 4px 0}
+.mf-rel-link:hover{background:rgba(74,168,255,.14)}
+.mf-table-card{margin-top:14px}
+.mf-table-card .table-wrap{overflow-x:auto}
+.mf-table-card table{width:100%;border-collapse:collapse;font-size:12px;min-width:920px}
+.mf-table-card th,.mf-table-card td{padding:8px 9px;border-bottom:1px solid var(--mf-line);text-align:left;vertical-align:top;line-height:1.5}
+.mf-table-card th{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.mf-table-card tbody tr{cursor:pointer}
+.mf-table-card tbody tr:hover{background:rgba(74,168,255,.06)}
+.mf-table-card tbody tr.on{background:rgba(74,168,255,.12);box-shadow:inset 3px 0 0 var(--sci-accent,#4aa8ff)}
+.mf-relation-grid{margin-top:14px}
+.mf-rel-card h3{font-size:13px;margin:0 0 6px}
+.mf-rel-links{display:flex;flex-wrap:wrap;gap:4px}
+.mf-save-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.mf-save-row .note{margin:0;color:var(--muted);font-size:12px}
+@media (max-width:760px){
+  .mf-node{min-width:100px;flex-basis:100px}
+  .mf-arrow{display:none}
+  .mf-prop{grid-template-columns:64px 1fr}
+}

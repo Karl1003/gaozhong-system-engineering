@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" version="1.1"><title>函数的概念</title><desc>从定义域 X 到值域 Y 的对应：每个自变量唯一确定一个函数值。</desc>
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 360 
+L 576 360 
+L 576 0 
+L 0 0 
+z
+" style="fill: #eef3f8"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 169.65 288.9 
+C 185.373229 288.9 200.454592 277.615268 211.572593 257.531136 
+C 222.690595 237.447004 228.9375 210.203252 228.9375 181.8 
+C 228.9375 153.396748 222.690595 126.152996 211.572593 106.068864 
+C 200.454592 85.984732 185.373229 74.7 169.65 74.7 
+C 153.926771 74.7 138.845408 85.984732 127.727407 106.068864 
+C 116.609405 126.152996 110.3625 153.396748 110.3625 181.8 
+C 110.3625 210.203252 116.609405 237.447004 127.727407 257.531136 
+C 138.845408 277.615268 153.926771 288.9 169.65 288.9 
+z
+" clip-path="url(#pb52933f967)" style="fill: #0e7c9b; opacity: 0.12; stroke: #0e7c9b; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 420.75 288.9 
+C 436.473229 288.9 451.554592 277.615268 462.672593 257.531136 
+C 473.790595 237.447004 480.0375 210.203252 480.0375 181.8 
+C 480.0375 153.396748 473.790595 126.152996 462.672593 106.068864 
+C 451.554592 85.984732 436.473229 74.7 420.75 74.7 
+C 405.026771 74.7 389.945408 85.984732 378.827407 106.068864 
+C 367.709405 126.152996 361.4625 153.396748 361.4625 181.8 
+C 361.4625 210.203252 367.709405 237.447004 378.827407 257.531136 
+C 389.945408 277.615268 405.026771 288.9 420.75 288.9 
+z
+" clip-path="url(#pb52933f967)" style="fill: #b4543a; opacity: 0.12; stroke: #b4543a; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 357.975 118.8 
+L 349.605 121.32 
+L 349.605 119.2725 
+L 218.475 119.2725 
+L 218.475 118.3275 
+L 349.605 118.3275 
+L 349.605 116.28 
+z
+" clip-path="url(#pb52933f967)" style="fill: #5a6f7e; stroke: #5a6f7e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 357.975 159.75 
+L 350.211236 163.535472 
+L 349.820471 161.518622 
+L 218.565176 182.265427 
+L 218.384824 181.334573 
+L 349.640119 160.587768 
+L 349.249354 158.570919 
+z
+" clip-path="url(#pb52933f967)" style="fill: #5a6f7e; stroke: #5a6f7e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 357.975 244.8 
+L 349.605 247.32 
+L 349.605 245.2725 
+L 218.475 245.2725 
+L 218.475 244.3275 
+L 349.605 244.3275 
+L 349.605 242.28 
+z
+" clip-path="url(#pb52933f967)" style="fill: #5a6f7e; stroke: #5a6f7e; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: middle; fill: #1f3b4d" x="169.65" y="81" transform="rotate(-0 169.65 81)">定义域 X</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: middle; fill: #1f3b4d" x="420.75" y="81" transform="rotate(-0 420.75 81)">值域 Y</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: end; fill: #1f3b4d" x="159.1875" y="118.8" transform="rotate(-0 159.1875 118.8)">x = 0</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: start; fill: #1f3b4d" x="431.2125" y="118.8" transform="rotate(-0 431.2125 118.8)">f(0) = 1</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: end; fill: #1f3b4d" x="159.1875" y="181.8" transform="rotate(-0 159.1875 181.8)">x = 1</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: start; fill: #1f3b4d" x="431.2125" y="159.75" transform="rotate(-0 431.2125 159.75)">f(1) = 2</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: end; fill: #1f3b4d" x="159.1875" y="244.8" transform="rotate(-0 159.1875 244.8)">x = 2</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: start; fill: #1f3b4d" x="431.2125" y="244.8" transform="rotate(-0 431.2125 244.8)">f(2) = 5</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 12px; font-family: 'Microsoft YaHei', 'SimHei', sans-serif; text-anchor: middle; fill: #5a6f7e" x="295.2" y="298.35" transform="rotate(-0 295.2 298.35)">函数 f：X → Y，每个 x 在 Y 中有唯一确定的 f(x) 与之对应</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb52933f967">
+   <rect x="72" y="43.2" width="446.4" height="277.2"/>
+  </clipPath>
+ </defs>
+</svg>

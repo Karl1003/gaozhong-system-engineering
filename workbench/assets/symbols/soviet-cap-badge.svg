@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250" width="280" height="250" role="img" aria-label="苏联红军式帽徽：金叶环、红珐琅五角星与金锤镰">
+  <defs>
+    <linearGradient id="svg-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8d166"/>
+      <stop offset=".48" stop-color="#f8d166"/>
+      <stop offset=".48" stop-color="#c9962c"/>
+      <stop offset="1" stop-color="#c9962c"/>
+    </linearGradient>
+    <linearGradient id="svg-gold-2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#dba437"/>
+      <stop offset=".5" stop-color="#dba437"/>
+      <stop offset=".5" stop-color="#f8d87a"/>
+      <stop offset="1" stop-color="#f8d87a"/>
+    </linearGradient>
+    <linearGradient id="svg-gold-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe38a"/>
+      <stop offset=".38" stop-color="#ffe38a"/>
+      <stop offset=".38" stop-color="#e8b541"/>
+      <stop offset=".72" stop-color="#e8b541"/>
+      <stop offset=".72" stop-color="#b27b1c"/>
+      <stop offset="1" stop-color="#b27b1c"/>
+    </linearGradient>
+    <linearGradient id="svg-red" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#dc2f1f"/>
+      <stop offset=".38" stop-color="#dc2f1f"/>
+      <stop offset=".38" stop-color="#b51a13"/>
+      <stop offset=".78" stop-color="#b51a13"/>
+      <stop offset=".78" stop-color="#8d100c"/>
+      <stop offset="1" stop-color="#8d100c"/>
+    </linearGradient>
+    <linearGradient id="svg-hs-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe68f"/>
+      <stop offset=".44" stop-color="#ffe68f"/>
+      <stop offset=".44" stop-color="#e2ab3a"/>
+      <stop offset=".8" stop-color="#e2ab3a"/>
+      <stop offset=".8" stop-color="#b3771a"/>
+      <stop offset="1" stop-color="#b3771a"/>
+    </linearGradient>
+    <linearGradient id="svg-shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".34"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+    </linearGradient>
+    <filter id="svg-soft" x="-8%" y="-8%" width="118%" height="120%">
+      <feDropShadow dx="2.2" dy="2.8" stdDeviation="0" flood-color="#3d0705" flood-opacity=".45"/>
+    </filter>
+    <g id="svg-grain">
+      <path d="M0 8 C-9 -2 -10 -20 0 -34 C10 -20 9 -2 0 8 Z" stroke-linejoin="round"/>
+      <path d="M0 2 V-26" fill="none" stroke="#7a5410" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <g id="svg-leaf">
+      <!-- 单穗麦穗：中央穗轴 + 五对麦粒 + 顶粒 -->
+      <path d="M0 4 V-80" fill="none" stroke="#7a5410" stroke-width="2.6" stroke-linecap="round"/>
+
+      <use href="#svg-grain" transform="translate(2 -12) rotate(34)" fill="#f2c54e" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(-2 -12) rotate(-34)" fill="#d59d32" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(2 -25) rotate(34)" fill="#f6cd58" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(-2 -25) rotate(-34)" fill="#dca537" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(2 -38) rotate(34)" fill="#f2c54e" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(-2 -38) rotate(-34)" fill="#d59d32" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(2 -51) rotate(34)" fill="#f6cd58" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(-2 -51) rotate(-34)" fill="#dca537" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(2 -64) rotate(34)" fill="#f2c54e" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(-2 -64) rotate(-34)" fill="#d59d32" stroke="#6b470c" stroke-width="1.7"/>
+      <use href="#svg-grain" transform="translate(0 -58)" fill="#ffe07a" stroke="#6b470c" stroke-width="1.7"/>
+    </g>
+    <path id="svg-star" d="M140 24 L157.9 79.3 L214.2 78.9 L169 113.4 L185.7 167.1 L140 134.5 L94.3 167.1 L111 113.4 L65.8 78.9 L122.1 79.3 Z"/>
+    <clipPath id="svg-star-clip">
+      <use href="#svg-star"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#svg-soft)">
+    <!-- 金叶环：左右对称，自底部扎结向上环抱 -->
+    <g transform="translate(140 0)">
+      <g>
+        <path d="M-2 205 C-26 204 -48 195 -62 176 C-80 152 -84 122 -78 94 C-74 76 -66 60 -58 48" fill="none" stroke="#6b470c" stroke-width="10" stroke-linecap="round"/>
+        <path d="M-2 205 C-26 204 -48 195 -62 176 C-80 152 -84 122 -78 94 C-74 76 -66 60 -58 48" fill="none" stroke="url(#svg-gold)" stroke-width="6" stroke-linecap="round"/>
+        <use href="#svg-leaf" transform="translate(-12 206) rotate(-99) scale(.80)"/>
+        <use href="#svg-leaf" transform="translate(-34 199) rotate(-79) scale(.84)"/>
+        <use href="#svg-leaf" transform="translate(-54 186) rotate(-60) scale(.86)"/>
+        <use href="#svg-leaf" transform="translate(-68 169) rotate(-44) scale(.88)"/>
+        <use href="#svg-leaf" transform="translate(-77 149) rotate(-31) scale(.86)"/>
+        <use href="#svg-leaf" transform="translate(-82 128) rotate(-21) scale(.82)"/>
+        <use href="#svg-leaf" transform="translate(-82 107) rotate(-11) scale(.78)"/>
+        <use href="#svg-leaf" transform="translate(-77 87) rotate(0) scale(.72)"/>
+        <use href="#svg-leaf" transform="translate(-68 68) rotate(11) scale(.64)"/>
+        <use href="#svg-leaf" transform="translate(-58 52) rotate(22) scale(.56)"/>
+      </g>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-12 206) rotate(-99) scale(.80)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-34 199) rotate(-79) scale(.84)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-54 186) rotate(-60) scale(.86)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-68 169) rotate(-44) scale(.88)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-77 149) rotate(-31) scale(.86)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-82 128) rotate(-21) scale(.82)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-82 107) rotate(-11) scale(.78)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-77 87) rotate(0) scale(.72)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-68 68) rotate(11) scale(.64)"/>
+      <use href="#svg-leaf" transform="scale(-1 1) translate(-58 52) rotate(22) scale(.56)"/>
+      </g>
+
+    <!-- 底部金质扎结：横向棱杠，取勋章扣环的横棱样式 -->
+    <g>
+      <rect x="104" y="203" width="14" height="8" rx="2" fill="url(#svg-gold-2)" stroke="#6b470c" stroke-width="1.6"/>
+      <rect x="162" y="203" width="14" height="8" rx="2" fill="url(#svg-gold-2)" stroke="#6b470c" stroke-width="1.6"/>
+      <rect x="112" y="198" width="56" height="19" rx="5" fill="url(#svg-gold-2)" stroke="#6b470c" stroke-width="1.8"/>
+      <path d="M119 203 H161 M119 213 H161" fill="none" stroke="#7a5410" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+      <rect x="117" y="205.4" width="46" height="5.4" rx="1.4" fill="#b32218" stroke="#5e3c08" stroke-width="1"/>
+      <path d="M119 206.8 H161" fill="none" stroke="#ff8a66" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <path d="M120 200.6 H160" fill="none" stroke="#fff2ac" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+      <path d="M112 198 V217 M168 198 V217" fill="none" stroke="#7a5410" stroke-width="1.2" opacity=".65"/>
+    </g>
+
+    <!-- 五角星：暗金底托 + 金边 + 红珐琅 -->
+    <use href="#svg-star" fill="#5e3c08" stroke="#5e3c08" stroke-width="13" stroke-linejoin="miter"/>
+    <use href="#svg-star" fill="url(#svg-red)" stroke="url(#svg-gold-rim)" stroke-width="8.5" stroke-linejoin="miter"/>
+    <g clip-path="url(#svg-star-clip)">
+      <path d="M140 104 L140 24 L157.9 79.3 Z" fill="#fff" opacity=".14"/>
+      <path d="M140 104 L157.9 79.3 L214.2 78.9 Z" fill="#000" opacity=".13"/>
+      <path d="M140 104 L214.2 78.9 L169 113.4 Z" fill="#fff" opacity=".08"/>
+      <path d="M140 104 L169 113.4 L185.7 167.1 Z" fill="#000" opacity=".10"/>
+      <path d="M140 104 L94.3 167.1 L111 113.4 Z" fill="#000" opacity=".08"/>
+      <path d="M140 104 L65.8 78.9 L111 113.4 Z" fill="#fff" opacity=".10"/>
+      <path d="M140 104 L65.8 78.9 L94.3 167.1 Z" fill="#000" opacity=".10"/>
+      <path d="M140 104 L140 24 L122.1 79.3 Z" fill="#fff" opacity=".06"/>
+      <path d="M140 104 L140 24 L157.9 79.3 Z" fill="url(#svg-shine)"/>
+      <circle cx="118" cy="70" r="52" fill="url(#svg-shine)" opacity=".55"/>
+      <g stroke="#ffd86b" stroke-width=".8" opacity=".2">
+        <path d="M140 104 L140 26 M140 104 L214 80 M140 104 L186 167 M140 104 L94 167 M140 104 L66 80"/>
+        <path d="M140 104 L155 28 M140 104 L172 29 M140 104 L188 34 M140 104 L202 45 M140 104 L212 63 M140 104 L214 94 M140 104 L208 116 M140 104 L197 140 M140 104 L176 158 M140 104 L158 156" opacity=".8"/>
+        <path d="M140 104 L125 28 M140 104 L108 29 M140 104 L92 34 M140 104 L78 45 M140 104 L68 63 M140 104 L66 94 M140 104 L72 116 M140 104 L83 140 M140 104 L104 158 M140 104 L122 156" opacity=".8"/>
+      </g>
+      <path d="M140 104 L140 30 M140 104 L207 80 M140 104 L181 160 M140 104 L99 160 M140 104 L73 80" stroke="#5e0a08" stroke-width="1.1" opacity=".28"/>
+    </g>
+    <use href="#svg-star" fill="none" stroke="#ffe98a" stroke-width="1.4" opacity=".72" transform="translate(140 104) scale(.925) translate(-140 -104)"/>
+
+
+    <!-- 镰刀与锤子：按标准比例矢量重绘（杆、柄、刃、锤头一体成型） -->
+    <g transform="translate(91.9 56.4) scale(0.236)">
+      <g fill="#5e3c08" stroke="#5e3c08" stroke-width="18" stroke-linejoin="round">
+        <path d="M128.5,330.7C295.4,485.6,565.9,206.4,220.2,4.1l0,0c257.2,285.8,10.3,373.4-79.1,285.2l-4.5-3.7c-3.7,4.1-7.3,8.2-11,12.3c-6.9-6.5-17.7-8.5-21,2.7c-13.6-0.9-21.6,6.6-25.2,20.7c-25.3,16.8-52.7,31.5-68.5,57.8c-9,27.9,8.8,40,28.9,37.7c33-13.7,43.2-43.4,60.9-67.8c12.5-4,23.1-9.3,25-20.7"/>
+        <path d="M131.7,81.5l-93.3,88.8l49.7,49.7l43-43.2c83.8,85,148.9,151.1,229.8,233.2c22.4,23.2,61.4-8.4,36.4-35.2c-85.5-83.3-144.7-143.4-233.8-230.7l52.8-53.1L131.7,81.5z"/>
+      </g>
+      <path d="M128.5,330.7C295.4,485.6,565.9,206.4,220.2,4.1l0,0c257.2,285.8,10.3,373.4-79.1,285.2l-4.5-3.7c-3.7,4.1-7.3,8.2-11,12.3c-6.9-6.5-17.7-8.5-21,2.7c-13.6-0.9-21.6,6.6-25.2,20.7c-25.3,16.8-52.7,31.5-68.5,57.8c-9,27.9,8.8,40,28.9,37.7c33-13.7,43.2-43.4,60.9-67.8c12.5-4,23.1-9.3,25-20.7" fill="url(#svg-hs-gold)" stroke="#6b470c" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M131.7,81.5l-93.3,88.8l49.7,49.7l43-43.2c83.8,85,148.9,151.1,229.8,233.2c22.4,23.2,61.4-8.4,36.4-35.2c-85.5-83.3-144.7-143.4-233.8-230.7l52.8-53.1L131.7,81.5z" fill="url(#svg-hs-gold)" stroke="#6b470c" stroke-width="7" stroke-linejoin="round"/>
+      <g transform="translate(204 210) scale(.972) translate(-204 -210)" fill="none" stroke="#fff6c4" stroke-width="6" opacity=".36" stroke-linejoin="round">
+        <path d="M128.5,330.7C295.4,485.6,565.9,206.4,220.2,4.1l0,0c257.2,285.8,10.3,373.4-79.1,285.2l-4.5-3.7c-3.7,4.1-7.3,8.2-11,12.3c-6.9-6.5-17.7-8.5-21,2.7c-13.6-0.9-21.6,6.6-25.2,20.7c-25.3,16.8-52.7,31.5-68.5,57.8c-9,27.9,8.8,40,28.9,37.7c33-13.7,43.2-43.4,60.9-67.8c12.5-4,23.1-9.3,25-20.7"/>
+        <path d="M131.7,81.5l-93.3,88.8l49.7,49.7l43-43.2c83.8,85,148.9,151.1,229.8,233.2c22.4,23.2,61.4-8.4,36.4-35.2c-85.5-83.3-144.7-143.4-233.8-230.7l52.8-53.1L131.7,81.5z"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+/* ============================================================
+   守中致通 · 文字排版整治 v1（2026-12-29）
+   针对：大段文字墙、标题重复、冗余说明。
+   规则：短事实做 chips，一句导语最多 2 行，长依据收进 <details>；每段最多 72ch；标题不重复。
+   ============================================================ */
+
+/* 1) 标题层级：不重复、不压行 */
+#view .page :is(h1, h2, h3, h4){ text-wrap: balance; line-height: 1.28; }
+#view .page .hero-slide-title{ max-width: 28ch; font-size: clamp(24px, 2.15vw, 32px); line-height: 1.22; letter-spacing: .01em; }
+#view .page .section-title h2{ line-height: 1.3; }
+#view .page .section-title p{ max-width: 52ch; font-size: 12px; line-height: 1.55; color: var(--tx3); }
+
+/* 2) 正文：一行 22–36 个汉字左右，段落不铺满整屏 */
+#view .page :is(p, li, dd, blockquote){ line-height: 1.72; }
+#view .page :is(p, .sub, .footnote, .sh-lead-p, .knx-lead, .logic-panel-lead, .logic-note){
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+#view .page .footnote{ line-height: 1.62; font-size: 12px; color: var(--tx2); }
+#view .page .labkit-help{ max-width: 76ch; }
+
+/* 3) 今日英雄区：事实 chips + 一句导语 + 可展开依据 */
+.lp-hero-facts{ display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 6px; max-width: 64ch; }
+.lp-hero-chip{
+  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in srgb, var(--panel2) 78%, transparent);
+  color: var(--tx); font-size: 12px; line-height: 1.4; white-space: normal;
+}
+.lp-hero-lead{
+  margin: 6px 0 4px !important; max-width: 62ch !important;
+  color: var(--tx2); font-size: 13.5px; line-height: 1.72;
+}
+.lp-hero-reason{ max-width: 62ch !important; font-size: 13.5px; line-height: 1.72; color: var(--tx2); }
+.lp-hero-more{
+  margin: 6px 0 2px; max-width: 72ch;
+  padding: 7px 10px; border: 1px dashed var(--line); border-radius: 8px;
+  background: color-mix(in srgb, var(--panel2) 42%, transparent);
+  color: var(--tx2); font-size: 12.5px; line-height: 1.65;
+}
+.lp-hero-more > summary{
+  width: max-content; max-width: 100%; cursor: pointer;
+  color: var(--acc); font-size: 12.5px; font-weight: 600; line-height: 1.5;
+}
+.lp-hero-more-body{ margin-top: 6px; display: grid; gap: 3px; }
+.lp-hero-more-body p{ margin: 0 !important; max-width: 68ch !important; line-height: 1.65; }
+.lp-hero-more-body p b{ color: var(--tx); font-weight: 600; }
+.lp-hero-list{ list-style: none; margin: 3px 0 2px; padding: 0; display: grid; gap: 4px; }
+.lp-hero-list li{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; line-height: 1.55; }
+.lp-list-code{ font-family: var(--mono); font-size: 10.5px; color: var(--acc); padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; }
+.lp-hero-list li b{ color: var(--tx); font-weight: 600; }
+.lp-hero-list li em{ font-style: normal; color: var(--tx3); font-size: 11.5px; }
+
+/* 4) 学情/知识页的长说明：不抢标题 */
+.pg-console-next{ max-width: 64ch; line-height: 1.65; }
+.fe-estimate{ margin: 4px 0 0; max-width: 70ch; color: var(--tx2); font-size: 12.5px; line-height: 1.65; }
+.fe-estimate > summary{ width: max-content; max-width: 100%; cursor: pointer; color: var(--acc); font-weight: 600; font-size: 12.5px; line-height: 1.5; }
+.fe-estimate p{ margin: 4px 0 !important; max-width: 68ch !important; }
+/* 本科视图长说明：按 ①②③ / **标签** / 。； 拆成编号或要点列表，不再 300 字一整段 */
+.sv-lblock > p{ max-width: 72ch; }
+.sv-bullets{ margin: 6px 0 2px; padding-left: 1.35em; display: grid; gap: 4px; max-width: 72ch; }
+.sv-bullets li{ line-height: 1.68; font-size: 12.5px; color: var(--tx); }
+.sv-bullets li::marker{ color: var(--acc); font-weight: 600; }
+.sv-bullets li strong{ color: var(--tx); font-weight: 650; }
+.sv-bullets-label{ list-style: none; padding-left: 0; }
+.sv-bullets-label li{ padding-left: 10px; border-left: 2px solid var(--line, rgba(120,150,160,.25)); }
+/* 英语导图答案分条后的左侧竖线（与旧 p.sv-ans 同款） */
+.sv-item-body .sv-ans-rich{ color: var(--teal); border-left: 2px solid var(--teal-line); padding-left: 8px; margin: 6px 0; }
+.sv-ans-rich .sv-bullets{ margin: 2px 0; }
+.sv-ans-rich .sv-bullets li{ font-size: 12px; }
+/* 教材原文：默认折叠；展开后按页分块、限高滚动，每页带页码行标 */
+.sv-tb{ margin: 6px 0 2px; max-width: 72ch; }
+.sv-tb > summary{ width: max-content; max-width: 100%; cursor: pointer; color: var(--acc); font-weight: 600; font-size: 12.5px; line-height: 1.6; }
+.sv-tb-pages{ display: grid; gap: 10px; margin-top: 8px; max-height: 56vh; overflow: auto; padding-right: 6px; }
+.sv-tb-page{ display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; }
+.sv-tb-pn{ font: 10.5px/1.7 ui-monospace, monospace; color: var(--tx2); }
+.sv-tb-txt{ font-size: 12.5px; line-height: 1.78; color: var(--tx); word-break: break-word; }
+.knx-hero .knx-lead{ max-width: 68ch; line-height: 1.72; }
+.knx-side .knx-card p, .knx-main .knx-card p{ max-width: 70ch; }
+
+/* 5) 学科目录：标题唯一、摘要最多两行 */
+.subject-page.is-subject-home .subject-head-lead h1{ font-size: 26px; line-height: 1.2; }
+.subject-page.is-subject-home .sh-lead h2{ font-size: 20px; }
+.subject-page.is-subject-home .sh-desc{ display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.subject-page.is-subject-home .subject-sub{ max-width: 46ch; font-size: 13px; line-height: 1.6; color: var(--tx2); }
+.subject-page.is-subject-home .subject-bar{ padding: 6px 10px; }
+.subject-page.is-subject-home .subject-bar .secbar{ display: none; }
+
+/* 6) 列表与卡片里的段落：统一间距，避免整块文字 */
+#view .page :is(.card, .mini, .logic-panel){ font-size: 14px; }
+#view .page :is(.card, .mini) p{ margin: 5px 0; }
+#view .page :is(.card, .mini) ul, #view .page :is(.card, .mini) ol{ margin: 5px 0; padding-left: 1.25em; }
+#view .page :is(.card, .mini) li{ margin: 3px 0; }
+
+/* 7) 窄屏：限宽不再卡死，允许换行 */
+@media (max-width: 760px){
+  #view .page :is(p, .sub, .footnote, .sh-lead-p, .knx-lead){ max-width: none; }
+  .lp-hero-facts, .lp-hero-lead, .lp-hero-more{ max-width: none; }
+}
+
+/* P-108 溢出修复（2026-12-29）：390 下 .fe-estimate > summary 的 width:max-content 把 #today 撑到 544px → 改为可换行 */
+.fe-estimate > summary{width:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}

@@ -1,0 +1,17 @@
+{
+  "schema": "workbench/site/v1",
+  "id": "workbench",
+  "name": "学业工作台",
+  "version": "6.2.1-M5D181",
+  "kind": "spa",
+  "entry": "index.html",
+  "path": "workbench/",
+  "standalone": true,
+  "parent": "../index.html",
+  "portalBack": {
+    "href": "../index.html",
+    "label": "← 返回总站"
+  },
+  "source": ".",
+  "note": "由同一套源与 VERSION 构建；本目录可随总站部署，也可单独上传到独立子域名。"
+}

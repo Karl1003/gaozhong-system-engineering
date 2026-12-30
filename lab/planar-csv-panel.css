@@ -1,0 +1,38 @@
+/* planar-csv-panel.css — 「图｜表｜CSV 同源三视图」作用域样式（全 .cvp-*，固定分区不被浮层穿插） */
+.cvp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:16px}
+.cvp-card{background:#fff;border:1px solid #d7dee8;border-radius:12px;padding:14px 16px;color:#111827;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+.cvp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.cvp-title{font-size:16px;display:block;margin-bottom:4px}
+.cvp-badge{font-size:11px;background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 8px}
+.cvp-btns{display:flex;gap:6px;flex-wrap:wrap}
+.cvp-btn,.cvp-fmt{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:6px;padding:4px 9px;font-size:12px;cursor:pointer}
+.cvp-btn.small{padding:2px 8px}
+.cvp-btn:hover{background:#e2e8f0}
+.cvp-basis{font-size:11.5px;color:#475569;margin:6px 0;line-height:1.4}
+.cvp-selects{display:flex;gap:12px;margin-bottom:4px}
+.cvp-sel{font-size:12px;display:flex;align-items:center;gap:6px;color:#334155}
+.cvp-sel select{border:1px solid #cbd5e1;border-radius:6px;padding:3px 6px;font-size:12px}
+.cvp-ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:3px 12px;margin:4px 0 8px}
+.cvp-ctl{display:flex;flex-direction:column;font-size:12px;color:#374151}
+.cvp-ctl input[type=range]{width:100%;margin:2px 0}
+.cvp-split{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}
+@media(max-width:760px){.cvp-split{grid-template-columns:1fr}}
+.cvp-cvwrap{width:100%;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+.cvp-canvas{display:block;width:100%;height:260px;cursor:crosshair}
+.cvp-hover{font-size:11.5px;color:#0f766e;margin-top:5px;min-height:32px;line-height:1.4}
+.cvp-sub{font-size:12px;font-weight:700;color:#334155;margin-bottom:4px}
+.cvp-table{width:100%;border-collapse:collapse;font-size:12px}
+.cvp-table th,.cvp-table td{border-bottom:1px solid #eef2f7;padding:5px 4px;text-align:left;vertical-align:top}
+.cvp-table th{color:#475569;font-weight:600;width:50%}
+.cvp-table td{font-variant-numeric:tabular-nums;color:#0f172a}
+.cvp-csvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px;font-size:12.5px}
+.cvp-status{border-radius:6px;padding:3px 8px;font-weight:600}
+.cvp-status.ok{background:#dcfce7;color:#166534}.cvp-status.warn{background:#fef3c7;color:#92400e}.cvp-status.bad{background:#fee2e2;color:#991b1b}
+.cvp-csvview{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:#0f172a;color:#e2e8f0;border-radius:6px;padding:6px;max-height:150px;overflow:auto;line-height:1.45}
+.cvp-line{white-space:pre;padding:0 4px;border-radius:3px}
+.cvp-line.err{background:rgba(239,68,68,.32);color:#fecaca}
+.cvp-line.warn{background:rgba(245,158,11,.25);color:#fde68a}
+.cvp-diffs{margin:5px 0;padding-left:18px;font-size:11.5px;line-height:1.45}
+.cvp-diffs .lv-error{color:#b91c1c}.cvp-diffs .lv-warn{color:#b45309}.cvp-diffs .lv-ok{color:#15803d}
+.cvp-notes{font-size:11.5px;color:#475569}.cvp-notes p{margin:2px 0}
+.cvp-trap{background:#f8fafc;border-left:3px solid #d97706;padding:6px 9px;font-size:12px;color:#334155;line-height:1.45;margin-top:auto;border-radius:0 6px 6px 0}

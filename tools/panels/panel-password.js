@@ -1,0 +1,8 @@
+/* 巧传成范面板片段：password（U-99 自 index.html 拆出，DOM 与 aria 原样保留） */
+(function () {
+  var slot = document.querySelector('[data-panel-slot="password"]');
+  if (!slot) return;
+  var tpl = document.createElement('template');
+  tpl.innerHTML = "<section class=\"panel\" id=\"panel-password\" role=\"tabpanel\" aria-label=\"密码生成\">\n    <div class=\"card\">\n      <div class=\"card-head\">\n        <div>\n          <h2>密码生成</h2>\n          <p class=\"muted\">生成足够强度的随机密码，全部在本地计算。</p>\n        </div>\n      </div>\n\n      <div class=\"pwd-output\">\n        <code id=\"pwdValue\">点击下方按钮生成</code>\n        <button class=\"btn ghost\" id=\"pwdCopy\" type=\"button\">复制</button>\n      </div>\n\n      <div class=\"field\">\n        <label for=\"pwdLength\">长度：<strong id=\"pwdLengthLabel\">16</strong></label>\n        <input id=\"pwdLength\" type=\"range\" min=\"6\" max=\"40\" value=\"16\" />\n      </div>\n\n      <div class=\"switch-grid\">\n        <label class=\"check\"><input type=\"checkbox\" id=\"optUpper\" checked /> 大写字母</label>\n        <label class=\"check\"><input type=\"checkbox\" id=\"optLower\" checked /> 小写字母</label>\n        <label class=\"check\"><input type=\"checkbox\" id=\"optNumber\" checked /> 数字</label>\n        <label class=\"check\"><input type=\"checkbox\" id=\"optSymbol\" checked /> 符号</label>\n      </div>\n\n      <div class=\"row\">\n        <button class=\"btn primary\" id=\"pwdGen\" type=\"button\">生成密码</button>\n        <span class=\"strength\" id=\"pwdStrength\"></span>\n      </div>\n    </div>\n  </section>";
+  slot.parentNode.replaceChild(tpl.content.firstElementChild, slot);
+})();

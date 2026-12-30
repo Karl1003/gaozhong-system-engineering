@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<title>超重与失重的观察</title>
+<desc>加速上升示数变大（超重）；加速下降示数变小（失重）</desc>
+<rect width="800" height="500" fill="#eef3f8"/>
+<text x="32" y="42" font-size="18" font-weight="600" fill="#14212b" font-family="-apple-system,'Microsoft YaHei',sans-serif">超重与失重的观察</text>
+<text x="32" y="66" font-size="12" fill="#5a6f7e" font-family="-apple-system,'Microsoft YaHei',sans-serif">物理 · 第四章 超重和失重</text>
+<rect x="560" y="28" width="208" height="172" fill="#ffffff" stroke="#cfdbe6" rx="6"/>
+<text x="576" y="52" font-size="13" font-weight="600" fill="#0e7c9b" font-family="-apple-system,'Microsoft YaHei',sans-serif">现象</text>
+<text x="576" y="76" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">加速上升示数变大（超重）；加速下降示</text>
+<text x="576" y="96" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">数变小（失重）</text>
+<g class="apparatus-icon" transform="translate(213,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <line x1="5" y1="3" x2="9" y2="3"/>
+    <line x1="5" y1="21" x2="9" y2="21"/>
+    <path d="M5 3 L11 7 L5 11 L11 15 L5 19"/>
+  </g>
+</g>
+<g stroke="#0e7c9b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="285" y1="150" x2="313" y2="150"/>
+  <polyline points="307,146 313,150 307,154"/>
+</g>
+<g class="apparatus-icon" transform="translate(323,118) scale(2.6666666666666665)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="5" r="3" />
+  <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" />
+  </g>
+</g>
+<text x="60" y="216" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">1. 钩码挂弹簧测力计下静止，记示数</text>
+<text x="60" y="233" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">2. 手持测力计突然上升、突然下降</text>
+<text x="60" y="250" font-size="12" fill="#1f3b4d" font-family="-apple-system,'Microsoft YaHei',sans-serif">3. 观察示数与静止时对比</text>
+<g class="gear-icon" transform="translate(334,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <line x1="5" y1="3" x2="9" y2="3"/>
+    <line x1="5" y1="21" x2="9" y2="21"/>
+    <path d="M5 3 L11 7 L5 11 L11 15 L5 19"/>
+  </g>
+</g>
+<text x="358" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">弹簧</text>
+<g class="gear-icon" transform="translate(418,384) scale(2)">
+  <g stroke="#1f3b4d" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="5" r="3" />
+  <path d="M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z" />
+  </g>
+</g>
+<text x="442" y="452" font-size="12" fill="#1f3b4d" text-anchor="middle" font-family="-apple-system,'Microsoft YaHei',sans-serif">砝码</text>
+</svg>

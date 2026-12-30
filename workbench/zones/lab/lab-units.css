@@ -1,0 +1,79 @@
+/* lab-units.css · 最小单位与组装工坊（跨学科共用样式） */
+.lu-host{display:block}
+.lu-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.lu-head h3{margin:0;font-size:16px}
+.lu-head p{margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--muted,#8fa3b8);max-width:820px}
+.lu-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--sci-line,#2a3a4b);border-radius:999px;font-size:11px;color:var(--muted,#8fa3b8);white-space:nowrap}
+.lu-subjects{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.lu-subjects button{border:1px solid var(--sci-line,#2a3a4b);background:transparent;color:inherit;font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.lu-subjects button.on{background:var(--sci-accent,#4aa8ff);border-color:transparent;color:#04121f;font-weight:700}
+.lu-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+.lu-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lu-card{border:1px solid var(--sci-line,#2a3a4b);border-radius:10px;background:rgba(10,20,32,.22);padding:10px}
+[data-theme="day"] .lu-card{background:rgba(240,246,252,.6)}
+.lu-card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.lu-card-title small{font-weight:400;color:var(--muted,#8fa3b8);font-size:11px}
+.lu-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.lu-unit{display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid var(--sci-line,#2a3a4b);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer;text-align:left;line-height:1.3}
+.lu-unit:hover{border-color:var(--sci-accent,#4aa8ff)}
+.lu-unit b{display:block;font-size:11.5px;font-weight:700}
+.lu-unit em{display:block;font-style:normal;font-size:10px;color:var(--muted,#8fa3b8)}
+.lu-shape{flex:0 0 18px;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#07111c}
+.lu-shape.sphere{border-radius:50%}
+.lu-shape.rod{border-radius:5px;height:10px;margin-top:4px}
+.lu-shape.hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.lu-shape.chip{border-radius:3px}
+.lu-shape.ring{border-radius:50%;border:3px solid currentColor;background:transparent!important}
+.lu-shape.square{border-radius:3px}
+.lu-shape.wave{border-radius:50% 50% 50% 4px}
+.lu-unit.nope{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.lu-unit.over{border-color:#d68910;background:rgba(214,137,16,.14)}
+.lu-recipe-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.lu-recipe-tabs button{border:1px solid var(--sci-line,#2a3a4b);background:transparent;color:inherit;font:inherit;font-size:12px;padding:4px 9px;border-radius:7px;cursor:pointer}
+.lu-recipe-tabs button.on{background:rgba(74,168,255,.16);border-color:var(--sci-accent,#4aa8ff);font-weight:700}
+.lu-rule{font-size:12px;line-height:1.65;margin:0 0 6px}
+.lu-formula{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(74,168,255,.12);border:1px solid rgba(74,168,255,.25);margin-bottom:6px}
+.lu-steps{margin:0;padding-left:18px;font-size:11.5px;line-height:1.65;color:var(--muted,#8fa3b8)}
+.lu-note{font-size:11px;line-height:1.55;color:var(--muted,#8fa3b8);margin:6px 0 0}
+.lu-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lu-btn{border:1px solid var(--sci-line,#2a3a4b);background:transparent;color:inherit;font:inherit;font-size:12px;padding:5px 10px;border-radius:7px;cursor:pointer}
+.lu-btn.primary{background:var(--sci-accent,#4aa8ff);border-color:transparent;color:#04121f;font-weight:700}
+.lu-btn:disabled{opacity:.4;cursor:not-allowed}
+.lu-workspace{min-height:118px;border:1px dashed var(--sci-line,#2a3a4b);border-radius:9px;padding:10px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;background:rgba(8,14,23,.18)}
+[data-theme="day"] .lu-workspace{background:rgba(255,255,255,.55)}
+.lu-token{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;border:1px solid var(--sci-line,#2a3a4b);font-size:11px;line-height:1.2;background:rgba(8,14,23,.3)}
+.lu-token .dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.lu-token.bond{border:0;background:transparent;color:var(--muted,#8fa3b8);padding:0 1px;font-size:12px}
+.lu-empty{font-size:12px;color:var(--muted,#8fa3b8)}
+.lu-verdict{font-size:12px;font-weight:700;padding:7px 9px;border-radius:8px;margin-top:8px;line-height:1.55}
+.lu-verdict.ok{background:rgba(57,185,124,.14);border:1px solid rgba(57,185,124,.45)}
+.lu-verdict.bad{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.4)}
+.lu-verdict.idle{background:rgba(143,163,184,.1);border:1px solid var(--sci-line,#2a3a4b);font-weight:400}
+.lu-ext-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lu-ext-links a{font-size:11px;color:var(--sci-accent,#4aa8ff);text-decoration:none;border:1px solid var(--sci-line,#2a3a4b);border-radius:999px;padding:3px 8px}
+.lu-ext-links a:hover{text-decoration:underline}
+/* 对比表 */
+.lu-compare-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.lu-compare-chips button{border:1px solid var(--sci-line,#2a3a4b);background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:4px 9px;border-radius:999px;cursor:pointer}
+.lu-compare-chips button.on{background:rgba(155,123,240,.2);border-color:#9b7bf0;font-weight:700}
+.lu-cmp-table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.55}
+.lu-cmp-table th,.lu-cmp-table td{border:1px solid var(--sci-line,#2a3a4b);padding:6px 7px;vertical-align:top;text-align:left}
+.lu-cmp-table th{background:rgba(74,168,255,.1);font-weight:700}
+.lu-cmp-table td:first-child{white-space:nowrap;font-weight:600;color:var(--muted,#8fa3b8)}
+.lu-cmp-verdict{font-size:12px;line-height:1.6;margin:8px 0 0;padding:7px 9px;border-left:3px solid #9b7bf0;background:rgba(155,123,240,.08);border-radius:0 7px 7px 0}
+.lu-cmp-units{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.lu-cmp-units span{font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--sci-line,#2a3a4b);color:var(--muted,#8fa3b8)}
+/* 生物页对比卡专用：三列并排对比卡，窄屏自动堆叠 */
+.lu-bio-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+.lu-bio-card{border:1px solid var(--sci-line,#2a3a4b);border-radius:9px;padding:8px;background:rgba(10,20,32,.22)}
+.lu-bio-card h4{margin:0 0 4px;font-size:12px}
+.lu-bio-card p{margin:0;font-size:11px;line-height:1.55;color:var(--muted,#8fa3b8)}
+.lu-bio-card b{font-size:11px;display:block;margin-top:4px}
+/* 内嵌脚本使用的 tab 按钮 */
+.lu-embed-tab{display:inline-flex;align-items:center;gap:4px}
+.lu-embed-tab::before{content:"◇";font-size:10px;opacity:.85}
+.lu-embed-note{font-size:11px;color:var(--muted,#8fa3b8);margin:0 0 8px;line-height:1.55}
+@media(max-width:860px){
+  .lu-grid{grid-template-columns:1fr}
+  .lu-units{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+}

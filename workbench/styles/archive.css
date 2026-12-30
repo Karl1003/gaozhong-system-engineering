@@ -1,0 +1,111 @@
+/* ============================================================
+   archive.css — 档案区：本期已删 / 已合并的风格，代码留档
+   版本：A1.0 / 2026-12-08
+   ------------------------------------------------------------
+   这些不是候选，是「可复活的零件」：
+   如果实践中发现某处非它不可，直接 <section data-archive="xxx" data-theme="day">
+   即可局部启用，不需要改动 bases.css。
+   已删（用户决议）：报刊编辑 / 瑞士网格 / 新粗野 / 材质自然 / 信息图表
+   已合并：电子墨水 + 数据墨水 → paper；极光/HUD/工程蓝图/维度层叠 → coldlight
+   ============================================================ */
+
+/* ---------- A1. 报刊编辑（已删·留档）多栏 + 首字下沉 + 细分割线 ---------- */
+[data-archive="newspaper"][data-theme="day"] {
+  --bg:#fbfaf6; --panel:#fbfaf6; --tx:#141312; --tx2:#4a4741; --tx3:#7d7970;
+  --line:#1a1917; --acc:#8c1d18; --acc2:#1a1917; --on:#fbfaf6;
+  --r:0px; --bw:1px; --shadow:none; --fd:var(--f-serif);
+  --grid:0; --halo:0; background:var(--bg); color:var(--tx); font-family:var(--f-serif);
+}
+[data-archive="newspaper"] .ui-h1 { font-size: calc(var(--fs) * 2); letter-spacing: -.02em; border-bottom: 3px double var(--line); padding-bottom: 8px; }
+[data-archive="newspaper"] .ui-sub { font-style: italic; }
+[data-archive="newspaper"] .ui-card { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 10px 0; }
+[data-archive="newspaper"] .ui-cols { columns: 2 220px; column-rule: 1px solid var(--line); column-gap: 22px; }
+[data-archive="newspaper"] .ui-cols p { margin: 0 0 8px; break-inside: avoid; }
+[data-archive="newspaper"] .ui-cols p:first-child::first-letter {
+  float: left; font-size: 3.1em; line-height: .92; padding: 2px 6px 0 0; font-weight: 600;
+}
+
+/* ---------- A2. 瑞士网格（已删·留档）无衬线 + 强对齐 + 无圆角 ---------- */
+[data-archive="swiss"][data-theme="day"] {
+  --bg:#ffffff; --panel:#ffffff; --tx:#111111; --tx2:#555555; --tx3:#8a8a8a;
+  --line:#e2e2e2; --acc:#e2231a; --acc2:#111111; --on:#ffffff;
+  --r:0px; --bw:1px; --shadow:none; --fd:var(--f-sans);
+  --grid:0; --halo:0; background:var(--bg); color:var(--tx);
+}
+[data-archive="swiss"] .ui-h1 { font: 700 calc(var(--fs) * 1.9)/1.12 var(--f-sans); letter-spacing: -.03em; }
+[data-archive="swiss"] .ui-grid12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+[data-archive="swiss"] .ui-card { border: 0; border-top: 2px solid var(--tx); border-radius: 0; padding: 10px 0 14px; }
+
+/* ---------- A3. 新粗野（已删·留档）硬边 + 实心投影 + 高饱和 ---------- */
+[data-archive="neobrutal"][data-theme="day"] {
+  --bg:#f4f1e8; --panel:#ffffff; --tx:#111111; --tx2:#333333; --tx3:#666666;
+  --line:#111111; --acc:#ffe14d; --acc2:#ff5c8a; --on:#111111;
+  --r:0px; --bw:2px; --shadow:4px 4px 0 #111111; --fd:var(--f-sans);
+  --grid:0; --halo:0; background:var(--bg); color:var(--tx);
+}
+[data-archive="neobrutal"] .ui-card { border: var(--bw) solid var(--line); box-shadow: var(--shadow); border-radius: 0; }
+[data-archive="neobrutal"] .ui-btn { border-width: 2px; border-radius: 0; box-shadow: 3px 3px 0 var(--line); font-weight: 700; }
+[data-archive="neobrutal"] .ui-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+
+/* ---------- A4. 材质自然（已删·留档）纸纹 + 纸边 + 暖影 ---------- */
+[data-archive="material"][data-theme="day"] {
+  --bg:#f1ece1; --panel:#fffdf6; --tx:#2a241d; --tx2:#63594b; --tx3:#8e8374;
+  --line:#ddd2bd; --acc:#5b7a4f; --acc2:#a8713f; --on:#ffffff;
+  --r:8px; --bw:1px; --shadow:0 2px 4px rgba(90,70,40,.10), 0 10px 24px rgba(90,70,40,.06); --fd:var(--f-serif);
+  --grid:0; --halo:0; background:var(--bg); color:var(--tx);
+}
+[data-archive="material"] .ui-card {
+  background-image: repeating-linear-gradient(0deg, rgba(120,90,50,.04) 0 1px, transparent 1px 4px);
+  border-color: var(--line);
+}
+[data-archive="material"] .ui-h1 { font-family: var(--f-serif); }
+
+/* ---------- A5. 信息图表（已删·留档）数据优先 + 图例 + 网格底 ---------- */
+[data-archive="infographic"][data-theme="day"] {
+  --bg:#f7f9fb; --panel:#ffffff; --tx:#12202b; --tx2:#4d6172; --tx3:#7f93a2;
+  --line:#d9e2eb; --acc:#1273a8; --acc2:#d9822b; --on:#ffffff;
+  --r:3px; --bw:1px; --shadow:none; --fd:var(--f-sans);
+  --grid:0; --halo:0; background:var(--bg); color:var(--tx);
+}
+[data-archive="infographic"] .ui-figure { display: grid; gap: 2px; }
+[data-archive="infographic"] .ui-legend { display: flex; gap: 10px; font: calc(var(--fs) * .68)/1.6 var(--f-mono); color: var(--tx2); }
+[data-archive="infographic"] .ui-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+[data-archive="infographic"] .ui-table td { border-bottom: 1px solid var(--line); }
+
+/* ---------- M1. 电子墨水（已并入 paper·留原式） ---------- */
+[data-archive="ink"][data-theme="day"] {
+  --bg:#fbfaf6; --panel:#ffffff; --tx:#141312; --tx2:#57534b; --tx3:#8b877c;
+  --line:#e2ddd0; --acc:#1a1a1a; --acc2:#6f6552; --on:#ffffff;
+  --r:4px; --bw:1px; --shadow:none; --fd:var(--f-serif);
+  --grid:0; --halo:0; background:var(--bg); color:var(--tx);
+}
+
+/* ---------- M2. 数据墨水（已并入 paper·留原式：等宽数字 + 刻度） ---------- */
+[data-archive="data-ink"][data-theme="day"] {
+  --bg:#fcfbf7; --panel:#ffffff; --tx:#1b1a17; --tx2:#5c584f; --tx3:#918c80;
+  --line:#d6d0c0; --acc:#2b4a6f; --acc2:#8a6a4f; --on:#ffffff;
+  --r:2px; --bw:1px; --shadow:none; --fd:var(--f-sans);
+  --grid:0; --halo:0; background:var(--bg); color:var(--tx);
+}
+[data-archive="data-ink"] .ui-table td.n { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+/* ============================================================
+   冷光四预设：合并后以参数形式保留，不单独出风格
+   用法：<section data-base="coldlight" data-theme="night" data-cold="hud">
+   ============================================================ */
+[data-base="coldlight"][data-cold="aurora"]    { --halo:.80; --grid:.15; --depth:.50; --hue:186; --scan:0; }
+[data-base="coldlight"][data-cold="hud"]       { --halo:.25; --grid:.80; --depth:.35; --hue:168; --scan:1; }
+[data-base="coldlight"][data-cold="blueprint"] { --halo:.10; --grid:.90; --depth:.20; --hue:208; --scan:0; }
+[data-base="coldlight"][data-cold="dimension"] { --halo:.55; --grid:.10; --depth:.95; --hue:262; --scan:0; }
+
+/* HUD 扫描线：只给工具与门禁，不给阅读区 */
+[data-base="coldlight"][data-scan="1"] .ui-scanline {
+  position: relative; overflow: hidden;
+}
+[data-base="coldlight"][data-scan="1"] .ui-scanline::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 28%;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--acc) 12%, transparent), transparent);
+  animation: ui-scan 5.5s linear infinite;
+}
+@keyframes ui-scan { from { top: -30%; } to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { [data-base="coldlight"] .ui-scanline::after { display: none; } }

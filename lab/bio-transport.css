@@ -1,0 +1,32 @@
+#transArt{height:500px;min-height:0;padding:0;overflow:hidden;position:relative}
+#transCanvas{display:block;width:100%;height:100%;position:relative;z-index:1}
+.trans-modes{display:flex;gap:6px;flex-wrap:wrap}
+.trans-modes .btn{flex:1 1 110px;justify-content:center;font-size:12.5px;padding:7px 8px}
+.trans-modes .btn.on{border-color:color-mix(in srgb,var(--acc) 65%,var(--line));background:color-mix(in srgb,var(--acc) 12%,var(--panel2));color:var(--text)}
+.trans-sliders{display:grid;grid-template-columns:1fr;gap:9px;margin-top:8px}
+.trans-slider{display:grid;grid-template-columns:minmax(164px,auto) minmax(70px,1fr) 44px;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.trans-slider label{display:flex;align-items:center;gap:4px;flex-wrap:wrap;line-height:1.35;min-width:0}
+.trans-slider input[type=range]{width:100%;accent-color:var(--acc)}
+.trans-slider b{text-align:right;color:var(--text);font-size:12.5px;font-variant-numeric:tabular-nums}
+.trans-slider.disabled{opacity:.55}
+.trans-tag{font-size:10px;color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 55%,var(--line));border-radius:var(--r-chip);padding:0 5px;line-height:15px}
+.trans-tag:empty{display:none}
+.trans-atp-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.trans-atp-row .btn.on{border-color:color-mix(in srgb,var(--amber) 70%,var(--line));background:color-mix(in srgb,var(--amber) 14%,var(--panel2));color:var(--amber)}
+#transConsequence{margin:10px 0 0;padding:9px 11px;border:1px solid var(--line-soft);border-radius:var(--r-soft);background:var(--panel3);color:var(--text);font-size:12.5px;line-height:1.65}
+#transConsequence.bad{border-color:color-mix(in srgb,var(--red) 55%,var(--line));color:color-mix(in srgb,var(--red) 70%,var(--text));background:color-mix(in srgb,var(--red) 10%,var(--panel3))}
+#transConsequence.warn{border-color:color-mix(in srgb,var(--amber) 55%,var(--line));color:color-mix(in srgb,var(--amber) 70%,var(--text));background:color-mix(in srgb,var(--amber) 10%,var(--panel3))}
+#transConsequence.ok{border-color:color-mix(in srgb,var(--green) 45%,var(--line));color:color-mix(in srgb,var(--green) 70%,var(--text));background:color-mix(in srgb,var(--green) 10%,var(--panel3))}
+#bio-transport .metrics .metric b{font-size:13px;line-height:1.4}
+.trans-toast{position:absolute;right:12px;bottom:12px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r-chip);padding:5px 11px;color:var(--text);font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
+.trans-toast.show{opacity:1}
+@media (max-width:860px){
+  #transArt{height:440px}
+  .trans-slider{grid-template-columns:minmax(148px,auto) minmax(60px,1fr) 44px}
+}
+@media (max-width:560px){
+  #transArt{height:360px}
+  .trans-slider{grid-template-columns:1fr 52px;gap:4px 8px}
+  .trans-slider label{grid-column:1 / -1}
+  .trans-slider b{grid-column:2}
+}

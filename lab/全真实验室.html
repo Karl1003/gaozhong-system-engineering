@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lab-theme-boot.js"></script>
+<title>全真实验室 · 化学 · 生物 · 物理专业实验台</title>
+<link rel="stylesheet" href="lab-shell.css">
+<link rel="stylesheet" href="lab-bases.css">
+<link rel="stylesheet" href="lab-v2.css">
+<link rel="stylesheet" href="full-lab.css">
+<link rel="stylesheet" href="full-lab-fp.css">
+<link rel="stylesheet" href="full-lab-fp-bench.css">
+<link rel="stylesheet" href="3d/fulllab-3d-fp.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟演示</span></div>
+    <nav class="tabs" aria-label="演示导航"><a class="tab" href="../index.html" title="返回守中致通运营总站">← 守中致通</a>
+      <a class="tab" href="演示总台.html">总台</a>
+      <a class="tab" href="分步演示.html">分步演示</a>
+      <a class="tab" href="物理演示.html">物理演示</a>
+      <a class="tab" href="化学演示.html">化学演示</a>
+      <a class="tab" href="生物演示.html">生物演示</a>
+      <a class="tab" href="数学演示.html">数学演示</a>
+      <a class="tab" href="模型演示.html">模型</a>
+      <a class="tab" href="实验目录.html">实验目录</a>
+      <a class="tab on" href="全真实验室.html" aria-current="page">全真</a>
+      <a class="tab" href="3d/全真3D实验台.html">3D 视窗</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main class="fl-main">
+  <section class="view on" id="view-full">
+    <div class="page-head fl-head">
+      <div>
+        <div class="kicker" id="flKicker">全真实验室</div>
+        <h1 id="flTitle">全真实验室 · 自由实验台</h1>
+        <p class="sub" id="flSub"></p>
+      </div>
+      <div class="row">
+        <span class="pill" id="flSpec">教学仿真</span>
+        <button class="btn small primary" id="fl3dOpen" title="全真漫游主入口：真 3D 内核，三科 19 工位第一人称；可在漫游内切换到 2.5D 兼容模式（WASD 走，Q/E 转向，空格操作，N 便签，V 批注）">进入全真漫游</button>
+        <button class="btn small" id="flFpOpen" title="2.5D 第一人称兼容模式（同一实验区，可在漫游内切回 3D）">2.5D 兼容</button>
+        <button class="btn small" id="flRecordTop">保存到记录本</button>
+      </div>
+    </div>
+    <div class="fl-subjects" id="flSubjects" role="tablist" aria-label="实验区切换"></div>
+    <div class="fl-workbar card">
+      <div class="fl-workbar-row"><span class="fl-workbar-lbl">功能分区</span><div class="fl-zones" id="flZones"></div></div>
+      <div class="fl-workbar-row"><span class="fl-workbar-lbl">个人防护</span><div class="fl-ppe" id="flPpe"></div></div>
+      <div class="fl-zone-info" id="flZoneInfo"></div>
+    </div>
+    <div class="fl-grid">
+      <aside class="card fl-side">
+        <div class="card-head"><h2>器材架</h2><span class="pill" id="flEquipCount"></span></div>
+        <p class="note fl-tip">点击器材放入台面；台面上的器材可拖动摆放，点击选中后再取用试剂或执行操作。</p>
+        <div class="fl-shelf" id="flShelf"></div>
+      </aside>
+      <section class="card fl-center">
+        <div class="fl-bench-head">
+          <div><b id="flRoomName"></b><span class="note" id="flRoomNote"></span></div>
+          <div class="row"><button class="btn small" id="flClearSel">移出选中</button><button class="btn small" id="flReset">清空台面</button></div>
+        </div>
+        <div class="fl-stage" id="flStage" data-subject="chem">
+          <div class="fl-room">
+            <div class="fl-wall">
+              <div class="fl-shelf-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="fl-hood" aria-hidden="true"><span id="flHoodLabel">通风橱</span><i></i></div>
+              <div class="fl-panel" aria-hidden="true"><span id="flSceneCode"></span></div>
+            </div>
+            <div class="fl-bench-back" aria-hidden="true"></div>
+            <div class="fl-bench-top" id="flBench">
+              <div class="fl-empty" id="flEmpty">从左侧器材架选择器材放到台面</div>
+            </div>
+            <div class="fl-bench-front" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="fl-stage-hint" id="flHint" role="status">先选器材，再取用试剂</div>
+        </div>
+        <div class="fl-actions" id="flActions"></div>
+        <div class="fl-selection" id="flSelection"></div>
+      </section>
+      <aside class="fl-right">
+        <div class="card fl-task-card">
+          <div class="card-head"><h2>引导任务</h2><span class="pill" id="flTaskProgress"></span></div>
+          <div class="fl-tasks" id="flTasks"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 id="flSideTitle">试剂 / 样品架</h2><span class="pill" id="flReagentCount"></span></div>
+          <p class="note fl-tip" id="flSideNote"></p>
+          <div class="fl-reagents" id="flReagents"></div>
+          <div class="fl-recipes" id="flRecipes" hidden></div>
+        </div>
+        <div class="card fl-result-card">
+          <div class="card-head"><h2>观察与读数</h2><span class="pill" id="flResultTag">待操作</span></div>
+          <div id="flResult" class="fl-result" aria-live="polite"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>工程联动</h2><span class="pill" id="flBridgeCount"></span></div>
+          <p class="note fl-tip" id="flBridgeNote"></p>
+          <div id="flBridge"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>安全与规范</h2></div>
+          <ul class="fl-safety" id="flSafety"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>操作记录</h2><button class="btn small" id="flClearLog">清空</button></div>
+          <ul class="fl-log" id="flLog"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<section class="fp-overlay" id="fpOverlay" aria-hidden="true" aria-label="第一人称实验室漫游">
+  <div class="fp-wrap" id="fpWrap">
+    <canvas id="fpCanvas" class="fp-canvas"></canvas>
+    <div class="fp-vignette"></div>
+    <div class="fp-tags" id="fpTags"></div>
+    <div class="fp-cross"><i></i></div>
+  </div>
+  <div class="fp-hud-top">
+    <div class="fp-brand">
+      <b>全真实验室 · 第一人称</b>
+      <span id="fpSubject">化学实验区</span>
+      <div class="fp-switch" id="fpSwitch" aria-label="切换实验区"></div>
+    </div>
+    <div class="fp-top-actions">
+      <button type="button" class="fp-btn" id="fp3D" title="切换到同一实验区的真 3D 内核">3D 内核</button>
+      <button type="button" class="fp-btn" id="fpHelp">操作说明</button>
+      <button type="button" class="fp-btn" id="fpExit">退出漫游</button>
+    </div>
+  </div>
+  <div class="fp-ppe" id="fpPpe" aria-label="个人防护穿戴"></div>
+  <div class="fp-status"><span id="fpZone">实验区走道</span><span id="fpDone">功能区探索 0 / 5</span></div>
+  <div class="fp-toast" id="fpToast" role="status"></div>
+  <div class="fp-prompt idle" id="fpPrompt"></div>
+  <div class="fp-map"><canvas id="fpMap" width="180" height="132"></canvas><span class="fp-map-lbl">实验区平面 · 视野扇区</span></div>
+  <div class="fp-help" id="fpHelpBox" hidden>
+    <b>第一人称操作说明</b>
+    <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或 <kbd>↑</kbd><kbd>↓</kbd> 前后左右移动，按住 <kbd>Shift</kbd> 加速；<kbd>Q</kbd> 视角左转、<kbd>E</kbd> 视角右转（<kbd>←</kbd><kbd>→</kbd> 同样可用），<kbd>R</kbd> 抬头、<kbd>F</kbd> 低头；鼠标 / 手指拖动画面也可转动视角。</p>
+    <p>靠近实验台并对准仪器，准星与标签高亮后按 <kbd>空格</kbd> 或点击「操作」打开仪器面板；力学实验台会同时在左侧展开 3D 器材近景。<kbd>Esc</kbd> 先关闭面板，再按一次退出漫游。</p>
+    <p>快捷：<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 切换化学 / 生物 / 物理实验区，<kbd>C</kbd> 一键穿戴当前区所需防护，<kbd>M</kbd> 收起或展开小地图，<kbd>H</kbd> 开关本说明。</p>
+    <p>顶部可切换化学 / 生物 / 物理实验区并就地穿脱护目镜、实验服、手套；小地图显示分区与已探索功能区。</p>
+  </div>
+  <div class="fp-stick" id="fpStick" aria-label="移动摇杆"><i id="fpKnob"></i></div>
+  <button type="button" class="fp-actbtn" id="fpAct" aria-label="操作当前仪器">操作</button>
+  <section class="fp-bench" id="fpBench" aria-hidden="true" aria-label="实验台 3D 近景沉浸操作">
+    <div class="fp-bench-head">
+      <div><span class="fp-panel-kicker" id="fpBenchKicker">实验台 · 3D 近景</span><h3 id="fpBenchTitle">实验台近景</h3></div>
+      <button type="button" class="fp-btn" id="fpBenchClose">收起近景</button>
+    </div>
+    <div class="fp-bench-tabs" id="fpBenchTabs" role="group" aria-label="该台负责的器材"></div>
+    <div class="fp-bench-stage" id="fpBenchStage">
+      <canvas id="fpBenchCanvas" aria-label="实验台 3D 近景器材"></canvas>
+      <div class="fp-bench-hud">
+        <p class="fp-bench-note" id="fpBenchNote"></p>
+        <ul id="fpBenchReadout"></ul>
+        <p class="fp-bench-link" id="fpBenchLink"></p>
+      </div>
+    </div>
+  </section>
+  <aside class="fp-panel" id="fpPanel" aria-label="仪器操作面板">
+    <div class="fp-panel-head">
+      <div><span class="fp-panel-kicker" id="fpPanelKicker">仪器</span><h3 id="fpPanelTitle">操作面板</h3></div>
+      <button type="button" class="fp-btn" id="fpPanelClose">关闭</button>
+    </div>
+    <div class="fp-panel-body" id="fpPanelBody"></div>
+  </aside>
+</section>
+<aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+  <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+  <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
+  <div class="table-wrap" style="max-height:280px">
+    <table><thead><tr><th>时间</th><th>模块</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+</aside>
+<script src="lab-manifest.js"></script>
+<script src="lab-v2.js"></script>
+<script src="lab-tools.js"></script>
+<script src="lab-notebook.js"></script>
+<script src="lab-base.js"></script>
+<script src="lab-palette.js"></script>
+<script src="full-lab-data.js"></script>
+<script src="full-lab-physics.js"></script>
+<script src="full-lab-icons.js"></script>
+<script src="full-lab-chem.js"></script>
+<script src="full-lab-bio.js"></script>
+<script src="full-lab-phy.js"></script>
+<script src="full-lab.js"></script>
+<script src="experiments-data.js"></script>
+<script src="full-lab-bridge.js"></script>
+<script src="full-lab-fp-data.js"></script>
+<script src="full-lab-fp-art.js"></script>
+<script src="full-lab-fp-sprites.js"></script>
+<script src="full-lab-fp-views.js"></script>
+<script src="full-lab-fp-stations.js"></script>
+<script src="3d/lab-3d-core.js"></script>
+<script src="3d/lab-3d-mechanics.js"></script>
+<script src="3d/lab-3d-slice-link.js"></script>
+<script src="full-lab-fp-bench.js"></script>
+<script src="full-lab-fp.js"></script>
+<script src="lab-data-bridge.js"></script>
+<script src="3d/fulllab-3d-core.js"></script>
+<script src="3d/fulllab-3d-physics.js"></script>
+<script src="3d/fulllab-3d-notes.js"></script>
+<script src="3d/fulllab-3d-world.js"></script>
+<script src="3d/fulllab-3d-fp.js"></script>
+<script>
+(function(){
+  var b = document.getElementById('fl3dOpen');
+  if (!b) return;
+  b.addEventListener('click', function(){
+    if (!window.FullLabFP3D) return;
+    var cur = 'chem';
+    try { if (window.FullLab && FullLab.state) cur = FullLab.state().subject || cur; } catch (e) {}
+    try { if (window.FullLabFP && FullLabFP.state && FullLabFP.state().open) FullLabFP.close(); } catch (e) {}
+    FullLabFP3D.open(cur);
+  });
+})();
+</script>
+<script src="lab-boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071019">
+<meta name="description" content="守中致通 · 一源多站运营总站：进入学业工作台、实验室与巧传成范子站。">
+<title>守中致通 · 运营总站</title>
+<link rel="icon" href="assets/app-icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#071019;--panel:#0c1722;--panel2:#0f1e2c;--line:rgba(126,176,214,.18);--line2:rgba(126,176,214,.32);--text:#e8f2fb;--muted:#8fa8bd;--cyan:#7cc8ff;--teal:#49d7c5;--gold:#f0c36a;--mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;--sans:"PingFang SC","Microsoft YaHei UI","Noto Sans SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.bg-grid{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(124,200,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(124,200,255,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 72%);opacity:.9;z-index:0}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.28}
+.glow-a{width:520px;height:520px;top:-240px;right:-80px;background:#1d7fb8}
+.glow-b{width:420px;height:420px;top:260px;left:-220px;background:#178c83;opacity:.2}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 0 12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:38px;height:38px;color:var(--cyan);flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(124,200,255,.35))}
+.brand b{display:block;font-size:17px;letter-spacing:.08em}
+.brand span{display:block;font:10px/1.4 var(--mono);color:var(--muted);letter-spacing:.16em}
+.top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.ver{font:12px/1.4 var(--mono);color:var(--cyan);border:1px solid rgba(124,200,255,.35);background:rgba(124,200,255,.08);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ver-sub{font:11px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.top-link{font-size:13px;color:var(--muted);border-bottom:1px solid transparent;padding:2px 0}
+.top-link:hover{color:var(--text);border-color:var(--cyan)}
+.top-download{color:var(--teal)}
+.hero{padding:70px 0 42px;max-width:920px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font:11px/1.4 var(--mono);letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+.kicker:before{content:"";width:24px;height:1px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.hero h1{margin:18px 0 18px;font-size:clamp(34px,5.6vw,62px);line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--teal);text-shadow:0 0 28px rgba(73,215,197,.28)}
+.lead{max-width:720px;margin:0;color:#b7cada;font-size:clamp(15px,1.7vw,18px);line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:7px;border:1px solid var(--line2);background:rgba(12,23,34,.75);color:var(--text);font-size:14px;font-weight:600;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);background:rgba(124,200,255,.1)}
+.btn.primary{background:linear-gradient(120deg,rgba(124,200,255,.22),rgba(73,215,197,.16));border-color:rgba(124,200,255,.6);color:#f4fbff;box-shadow:0 0 28px rgba(124,200,255,.12)}
+.btn.desktop-download{border-color:rgba(240,195,106,.55);background:rgba(240,195,106,.1);color:#fff3d6}
+.btn.desktop-download:hover{border-color:var(--gold);background:rgba(240,195,106,.16)}
+.btn.desktop-download span{color:var(--gold)}
+.btn span{font-family:var(--mono);color:var(--cyan)}
+.hero-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:46px;max-width:760px}
+.hero-meta div{border:1px solid var(--line);background:rgba(12,23,34,.58);border-radius:8px;padding:12px 14px}
+.hero-meta b{display:block;font:700 22px/1.2 var(--mono);color:var(--text)}
+.hero-meta span{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.section{padding:44px 0 12px}
+.section-head{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 18px;margin-bottom:22px}
+.section-head h2{margin:0;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.01em}
+.section-head p{margin:0;color:var(--muted);font-size:13px;max-width:640px}
+.site-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.site-card{position:relative;display:flex;flex-direction:column;min-height:330px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(160deg,rgba(15,30,44,.92),rgba(10,20,31,.9));overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.site-card:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent 70%);opacity:.85}
+.site-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 58%,transparent);box-shadow:0 16px 42px rgba(0,0,0,.32),0 0 28px color-mix(in srgb,var(--accent) 12%,transparent)}
+.site-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.site-order{font:12px/1 var(--mono);color:var(--muted);letter-spacing:.08em}
+.site-badge{font-size:11px;line-height:1.4;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:3px 9px}
+.site-card h3{margin:0;font-size:24px;letter-spacing:.02em}
+.site-tagline{margin:5px 0 12px;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.02em}
+.site-desc{margin:0;color:#a9bccd;font-size:13.5px;line-height:1.75;flex:1}
+.site-tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 7px;background:rgba(7,16,25,.45)}
+.site-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.site-enter{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f4fbff;border-bottom:1px solid color-mix(in srgb,var(--accent) 55%,transparent);padding:4px 0}
+.site-enter span{font-family:var(--mono);color:var(--accent);transition:transform .18s ease}
+.site-card:hover .site-enter span{transform:translateX(4px)}
+.site-copy{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--muted);font:11px/1.4 var(--sans);border-radius:5px;padding:5px 9px;cursor:pointer}
+.site-copy:hover{color:var(--text);border-color:var(--line2)}
+.deploy{padding-top:52px}
+.deploy-card{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;border:1px solid var(--line);background:rgba(12,23,34,.55);border-radius:12px;padding:28px}
+.deploy-card h2{margin:10px 0 0;font-size:24px;line-height:1.3}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:12px;counter-increment:s}
+.steps li:before{content:counter(s,decimal-leading-zero);font:700 12px/1.8 var(--mono);color:var(--teal);border:1px solid rgba(73,215,197,.35);border-radius:5px;text-align:center;height:26px}
+.steps b{display:block;font-size:14px;margin-bottom:2px}
+.steps span{color:var(--muted);font-size:13px;line-height:1.75}
+code{font-family:var(--mono);font-size:.92em;color:#cfe8ff;background:rgba(124,200,255,.09);border:1px solid rgba(124,200,255,.16);border-radius:4px;padding:1px 5px}
+.foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:44px 0 30px;color:var(--muted);font:11px/1.6 var(--mono);letter-spacing:.04em}
+.foot-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ver-open,.checksum-link{font:inherit;letter-spacing:inherit;color:var(--cyan);background:none;border:0;border-bottom:1px dotted rgba(124,200,255,.55);padding:0;cursor:pointer}
+.ver-open:hover,.checksum-link:hover{color:#f4fbff;border-bottom-style:solid}
+.checksum-link{color:var(--muted);text-decoration:none}
+.checksum-link:hover{color:var(--cyan)}
+.chg-dialog{width:min(720px,calc(100vw - 32px));max-height:min(72vh,720px);border:1px solid var(--line2);border-radius:12px;background:var(--panel);color:var(--text);padding:0;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.chg-dialog::backdrop{background:rgba(3,8,14,.72);backdrop-filter:blur(4px)}
+.chg-dialog-inner{padding:22px 24px 24px}
+.chg-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px}
+.chg-dialog-head h2{margin:0;font-size:20px;letter-spacing:.01em}
+.chg-dialog-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.chg-close{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:6px;padding:5px 10px;font:12px/1.4 var(--sans);cursor:pointer}
+.chg-close:hover{color:var(--text);border-color:var(--cyan)}
+.chg-list{display:grid;gap:18px;margin-top:16px}
+.chg{border-top:1px solid var(--line);padding-top:14px}
+.chg-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chg-head b{font:13px/1.4 var(--mono);color:var(--cyan)}
+.chg-head span{font:11px/1.4 var(--mono);color:var(--muted)}
+.chg h3{margin:6px 0 8px;font-size:15px}
+.chg ul{margin:0;padding-left:18px;display:grid;gap:5px;color:#b7cada;font-size:13px;line-height:1.7}
+@media(max-width:920px){.site-grid{grid-template-columns:1fr 1fr}.deploy-card{grid-template-columns:1fr}.hero{padding-top:48px}}
+@media(max-width:640px){.wrap{padding:0 16px}.top{padding-top:18px}.ver-sub{display:none}.hero{padding:42px 0 26px}.hero-meta{grid-template-columns:1fr 1fr}.site-grid{grid-template-columns:1fr}.site-card{min-height:0}.deploy-card{padding:20px}.foot{padding-top:30px}}
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./index.html" aria-label="守中致通运营总站">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11.35" y="11.35" width="25.3" height="25.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 0.8V9.15M24 13.55V19.2M24 28.8V34.45M24 38.85V47.2" stroke="currentColor" stroke-width="2"/><circle class="mark-pin" cx="24" cy="24" r="2.6" fill="currentColor"/></svg>
+      <div><b>守中致通</b><span>CENTERED FLOW · 一源多站</span></div>
+    </a>
+    <div class="top-right">
+      <span class="ver">v6.2.1</span>
+      <span class="ver-sub">6.2.1-M5D181</span>
+      <a class="top-link top-download" href="https://github.com/Karl1003/gaozhong-system-engineering/releases/download/v6.2.1/%E5%AE%88%E4%B8%AD%E8%87%B4%E9%80%9A-6.2.1-setup.exe" download>安装软件 ↓</a>
+      <a class="top-link" href="#sites">站点目录 ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="kicker">ONE SOURCE · MULTI-SITE</div>
+      <h1>一个总站，<br><em>多个可独立分享</em>的学习站点。</h1>
+      <p class="lead">学业工作台、实验室、巧传成范由同一套源文件与同一个版本源构建；总站负责导航，子站各自拥有入口、版本与部署边界。只把实验室链接发给老师，对方打开的就是实验室子站。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="./workbench/index.html">进入学业工作台 <span>→</span></a>
+        <a class="btn desktop-download" href="https://github.com/Karl1003/gaozhong-system-engineering/releases/download/v6.2.1/%E5%AE%88%E4%B8%AD%E8%87%B4%E9%80%9A-6.2.1-setup.exe" download><span>⤓</span>安装 Windows 桌面版（235.0 MB）</a>
+        <a class="btn" href="./lab/index.html">打开实验室</a>
+        <a class="btn" href="#sites">查看全部子站</a>
+      </div>
+      <div class="hero-meta" aria-label="站点概览">
+        <div><b>3</b><span>已接入子站</span></div>
+        <div><b>1</b><span>版本源</span></div>
+        <div><b>1</b><span>源码树</span></div>
+        <div><b>∞</b><span>可持续扩展</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="sites">
+      <div class="section-head">
+        <span class="kicker">SUBSITES</span>
+        <h2>子站目录</h2>
+        <p>每个子站都可独立访问。同一域名下按路径隔离；把单个子站目录单独上传到子域名，就是真正独立部署的子网站。</p>
+      </div>
+      <div class="site-grid"><article class="site-card" style="--accent: #7cc8ff" data-site-id="workbench">
+  <div class="site-card-top"><span class="site-order">01</span><span class="site-badge">主产品</span></div>
+  <h3>学业工作台</h3>
+  <p class="site-tagline">解行相应 &#183; 巧传成范 &#183; 法依程式</p>
+  <p class="site-desc">三位一体的学习总装面：六科知识、真实题库、方法工具、实验室入口、学情与建设治理，共用同一套数据与路由。</p>
+  <div class="site-tags"><span class="tag">三位一体</span><span class="tag">六科学习</span><span class="tag">可安装 PWA</span></div>
+  <div class="site-actions">
+    <a class="site-enter" href="./workbench/index.html">进入子站 <span>→</span></a>
+    <button class="site-copy" type="button" data-copy-site="./workbench/" title="复制这个子站的完整链接">复制链接</button>
+  </div>
+</article>
+<article class="site-card" style="--accent: #49d7c5" data-site-id="lab">
+  <div class="site-card-top"><span class="site-order">02</span><span class="site-badge">可单独分享</span></div>
+  <h3>实验室</h3>
+  <p class="site-tagline">高中虚拟演示与实验目录</p>
+  <p class="site-desc">物理、化学、生物、数学交互演示与实验卡；独立入口、独立版本，适合只把实验室链接发给老师或同学。</p>
+  <div class="site-tags"><span class="tag">实验目录</span><span class="tag">交互演示</span><span class="tag">独立子站</span></div>
+  <div class="site-actions">
+    <a class="site-enter" href="./lab/index.html">进入子站 <span>→</span></a>
+    <button class="site-copy" type="button" data-copy-site="./lab/" title="复制这个子站的完整链接">复制链接</button>
+  </div>
+</article>
+<article class="site-card" style="--accent: #f0c36a" data-site-id="tools">
+  <div class="site-card-top"><span class="site-order">03</span><span class="site-badge">工具子站</span></div>
+  <h3>巧传成范</h3>
+  <p class="site-tagline">计算、求解、文本与效率工具</p>
+  <p class="site-desc">独立工具链入口：计算器、单位换算、公式与模型、解题台、格式处理、学习效率工具；本地优先，数据留在浏览器。</p>
+  <div class="site-tags"><span class="tag">工具链</span><span class="tag">本地优先</span><span class="tag">独立子站</span></div>
+  <div class="site-actions">
+    <a class="site-enter" href="./tools/index.html">进入子站 <span>→</span></a>
+    <button class="site-copy" type="button" data-copy-site="./tools/" title="复制这个子站的完整链接">复制链接</button>
+  </div>
+</article></div>
+    </section>
+
+    <section class="section deploy">
+      <div class="deploy-card">
+        <div>
+          <div class="kicker">HOW IT WORKS</div>
+          <h2>一源多站，<br>怎么运转</h2>
+        </div>
+        <ol class="steps">
+          <li><div><b>单一清单</b><span><code>contracts/sites.json</code> 登记总站与各子站；新增或调整子站只改这一处。</span></div></li>
+          <li><div><b>单次构建</b><span>构建器从同一套源码生成总站与子站目录，各自带 <code>VERSION</code> 与 <code>site.json</code>。</span></div></li>
+          <li><div><b>按需分享</b><span>总站链接给所有人；只要实验室时只发 <code>/lab/</code>；需要独立权限时把 <code>lab/</code> 目录单独部署到子域名。</span></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>守中致通 · 运营总站</span>
+    <span class="foot-right">
+      <button type="button" class="ver-open" id="verOpen" aria-haspopup="dialog" aria-controls="verDialog">版本 6.2.1-M5D181 · 构建于 2026-12-30 21:29:07</button>
+      <a class="checksum-link" href="SHA256SUMS.txt" download>校验文件</a>
+    </span>
+  </footer>
+</div>
+<dialog class="chg-dialog" id="verDialog" aria-labelledby="verDialogTitle">
+  <div class="chg-dialog-inner">
+    <div class="chg-dialog-head">
+      <div><h2 id="verDialogTitle">变更记录</h2><p>数据源：sites.json.changelog；当前版本 6.2.1-M5D181</p></div>
+      <button type="button" class="chg-close" id="verClose" aria-label="关闭变更记录">关闭</button>
+    </div>
+    <div class="chg-list"><section class="chg"><div class="chg-head"><b>6.2.1-M5D181</b><span>2026-12-30</span></div><h3>6.2.1 全真漫游并轨、源码优化与教师出包</h3><ul><li>全真实验室并轨：3D 内核作为「进入全真漫游」默认主入口，旧 2.5D 第一人称降为兼容模式；两套漫游内均可原地切换到同一学科的另一内核，保留 FullLabFP / FullLabFP3D 接口与原有入口 id 兼容。</li><li>源码优化（不改效果）：9 个实验室页面共用的主题引导脚本抽为 lab-theme-boot.js 并登记契约；3D 漫游地图静态底格预计算、工位按 id 建索引替代线性查找；HTML 转义映射表缓存。</li><li>交付与验证：版本升至 6.2.1-M5D181，重建网页版并生成 6.2.1 Windows 桌面安装包；同步 6.2.1 教师试用离线包，沿用 PolyForm Noncommercial 1.0.0 许可。</li></ul></section><section class="chg"><div class="chg-head"><b>6.2.0-M5D180</b><span>2026-12-30</span></div><h3>6.2 实验室扩容与教师试用版</h3><ul><li>全真实验室：3D 内核外援回件验收合入（32/32 单测、19/19 站拾取、960&#215;540 60 FPS）；全真数据互通桥 v1.1（25 切片键&#215;6 工位、3D 记录 200 条）；物理 WL-22 传感器自动控制、WL-24 气体定律补全，WL 目录 24 卡清零。</li><li>模型与数理：粒子积木 ModelKit v1.0（20 元素/13 模板/球棍单双三键）、函数家族 MathFunctionFamily v1.0（七族教学顺序）、最小单位 LabUnits v1.0（54 单位/25 配方/15 对比）、数理深潜 ShuliLab v1.0（七族函数动态台&#215;运动图像联动）。</li><li>合规与交付：全仓库源码与原创文档许可统一为 PolyForm Noncommercial License 1.0.0（非商业源码开放，保留第三方许可例外）；生成 6.2 教师试用包（实验室独立静态子站，可离线直接打开）。</li></ul></section><section class="chg"><div class="chg-head"><b>6.1.0-M5D179</b><span>2026-12-27</span></div><h3>6.1 桌面基础补全与学习闭环收口</h3><ul><li>桌面软件基础：关于与版本构建号、本版更新说明、F11 全屏、Ctrl +/-/0 缩放、Ctrl+R 刷新、托盘软件子菜单、设置内重启/退出/日志/诊断。</li><li>学习回路 BA-1 收口：12 项缺陷修复、四科阶段范围、必修上 16 篇必背、语文英语各 7 类题型、198 词与 5 周计划；SX-4-4 29 题 active。</li><li>实验室欧姆定律垂直切片（试跑）：新增探究实验入口与 B 级模拟证据回执，不直接计掌握。</li><li>朗读链路按统一口径下掉；双基底、BGM、必背专属配乐与界面音效保留。</li></ul></section><section class="chg"><div class="chg-head"><b>6.0.1-M5D178</b><span>2026-12-23</span></div><h3>学习运行总架构 + Windows 桌面版 + 五项原则收口</h3><ul><li>学习运行闭环：学习事件账本、动态下一步建议、课次 MVP、专注模式与速记、学情 2.0（状态 + 档案）、学科起点卡与备考模式。</li><li>内容与关系：数学 3–5 章与建模关系索引、物化生实验挂节、背诵接入 recite_done、备课包导出/打印与题库多模式。</li><li>Windows 桌面版 6.0.0：Electron 薄壳、托盘后台、开机自启、单实例、全局快捷键、系统通知与本地数据备份恢复。</li><li>五项原则合并落地：实用性 / 体系化 / 模块化 / 一体化 / 工程化；可逆性归入工程化，机检与总纲同步。</li><li>发布治理：修正发布口径，补齐一源多站版本说明、变更记录、SHA256 校验入口与旧根 PWA 垫片退场判据。</li></ul></section><section class="chg"><div class="chg-head"><b>5.2.0-M5D169</b><span>2026-12-22</span></div><h3>一源多站与线上验证基线</h3><ul><li>总站 + 学业工作台 / 实验室 / 巧传成范三个子站，共享同一版本源与源码树。</li><li>线上 `/VERSION`、`/sites.json`、总站、三个子站与旧地址过渡页均完成 200 验证。</li><li>发布说明与旧根 PWA 注销垫片随包生成。</li></ul></section></div>
+  </div>
+</dialog>
+<script>
+(function(){
+  var h = location.hash || '';
+  var appHash = /^#(?:today|progress|methods|practice|periodic|knowledge|figures|topic|board|toolbox|labkit|build|status|map|recite|card\/|board\/|lab\/|subject\/|subview\/|topic\/)/.test(h);
+  if (appHash) { location.replace('workbench/index.html' + h); return; }
+  var dlg = document.getElementById('verDialog');
+  var opener = document.getElementById('verOpen');
+  if (dlg && opener && dlg.showModal) {
+    opener.addEventListener('click', function(){ dlg.showModal(); });
+    var close = document.getElementById('verClose');
+    if (close) close.addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(ev){ if (ev.target === dlg) dlg.close(); });
+  } else if (dlg && opener) {
+    opener.addEventListener('click', function(){ dlg.setAttribute('open',''); });
+  }
+  document.querySelectorAll('[data-copy-site]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var rel = btn.getAttribute('data-copy-site') || '';
+      var url = new URL(rel, location.href).href;
+      var done = function(){ var t = btn.textContent; btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = t; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ window.prompt('复制子站链接', url); });
+      else window.prompt('复制子站链接', url);
+    });
+  });
+})();
+</script>
+</body>
+</html>

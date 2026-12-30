@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="lab-theme-boot.js"></script>
+<title>实验目录 · 高中全学段实验卡</title>
+<link rel="stylesheet" href="lab-shell.css">
+<style>
+.cat-stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cat-stat{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-soft);padding:8px 12px;min-width:96px;flex:1 1 120px}
+.cat-stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.cat-stat span{color:var(--muted);font-size:12px}
+#catCoverage{margin:0 0 14px}
+.cov-table{width:100%;border-collapse:collapse;font-size:12px;min-width:620px}
+.cov-table th,.cov-table td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+.cov-table thead th{color:var(--muted);font-weight:500}
+.cov-table tbody tr:last-child td,.cov-table tbody tr:last-child th{border-bottom:0}
+.cov-num{display:flex;align-items:center;gap:6px;min-width:112px}
+.cov-num b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cov-bar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.cov-bar i{display:block;height:100%;background:var(--teal);border-radius:2px}
+.cov-bar.gap i{background:var(--sci-vermillion)}
+.cat-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.cat-toolbar.filter{position:sticky;top:74px;z-index:17;background:var(--bg);padding:8px 0;margin-top:-4px}
+.cat-search{flex:1;min-width:200px;max-width:420px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-control);padding:8px 11px;color:var(--text);outline:none}
+.cat-search:focus{border-color:var(--acc);box-shadow:var(--focus)}
+.cat-select{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-control);padding:8px 10px;color:var(--text)}
+.cat-fbtn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:7px 12px;border-radius:var(--r-chip);font-size:12px}
+.cat-fbtn.on{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));background:color-mix(in srgb,var(--acc) 14%,var(--panel2));color:var(--text)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:10px}
+.lab-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-soft);padding:12px 13px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:7px;min-height:132px}
+.lab-card:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.lab-card .lc-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px}
+.lab-card .lc-title{font-size:14px;font-weight:700;line-height:1.42}
+.lab-card .lc-meta{color:var(--muted);font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lab-card .lc-foot{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sub-tag{display:inline-block;padding:1px 7px;border-radius:var(--r-chip);font-size:11px;font-weight:600}
+.s-WL{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}.s-HX{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}.s-SW{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}
+.v-tag{border:1px solid color-mix(in srgb,var(--violet) 55%,var(--line));color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,transparent)}
+.t-count{color:var(--muted);font-size:11px;border:1px solid var(--line);border-radius:var(--r-chip);padding:1px 7px}
+.cat-empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r-soft)}
+.cat-modal{position:fixed;inset:0;background:rgba(5,8,12,.7);z-index:60;display:none;padding:24px;overflow:auto}
+.cat-modal.open{display:block}
+.cat-dialog{max-width:980px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 20px;box-shadow:var(--shadow)}
+.cat-dialog .m-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.cat-dialog h2{font-size:20px;margin:0 0 4px}
+.cat-dialog .m-meta{color:var(--muted);font-size:12px;margin-bottom:10px}
+.cat-dims{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.cat-mods{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:12px;color:var(--muted)}.cat-mods span{letter-spacing:.06em;margin-right:2px}.cat-mods a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel2);border-radius:var(--r-chip);padding:3px 10px;transition:.15s}.cat-mods a:hover{border-color:var(--acc);color:var(--acc)}
+.cat-dims span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:var(--r-chip);padding:2px 9px;background:var(--panel2)}
+.cat-cov{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.cat-cov span{font-size:11px;color:var(--acc);border:1px solid var(--acc);border-radius:var(--r-chip);padding:2px 9px;background:var(--panel2)}
+.cat-cov span.miss{color:var(--muted);border-color:var(--line)}
+.m-sec{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-soft);padding:10px 12px;margin-bottom:10px}
+.m-sec h3{margin:0 0 6px;font-size:13px;color:var(--text)}
+.m-sec p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.m-sec ol,.m-sec ul{margin:0;padding-left:19px;color:var(--muted);font-size:13px;line-height:1.7}
+.chip-wrap{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--panel2);border-radius:var(--r-control);padding:3px 8px;font-size:12px;color:var(--text)}
+.chip.eq{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}.chip.mat{border-color:color-mix(in srgb,var(--amber) 40%,var(--line))}
+.cat-related{margin-top:4px}.cat-related .rel-link{color:var(--acc);border-color:var(--acc);text-decoration:none}.cat-related .rel-link:hover{background:var(--panel)}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rx-link{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,var(--line));text-decoration:none}
+.rx-jump{margin-top:8px;display:inline-block;text-decoration:none}
+.rx-type{color:var(--amber)}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.inv-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-soft);padding:11px 12px}
+.inv-card b{display:block;font-size:13px;margin-bottom:3px}
+.inv-card small{color:var(--muted);font-size:11.5px;line-height:1.5;display:block}
+.inv-card .pill{margin-left:4px}
+@media(max-width:760px){.m-grid{grid-template-columns:1fr}.cat-modal{padding:10px}.cat-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="lab-bases.css">
+<link rel="stylesheet" href="lab-v2.css">
+<link rel="stylesheet" href="lab-sci.css">
+<link rel="stylesheet" href="lab-compose.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><i></i><span>高中虚拟演示</span></div>
+    <nav class="tabs" aria-label="演示导航">
+      <a class="tab" href="演示总台.html">总台</a>
+      <a class="tab" href="分步演示.html">分步演示</a>
+      <a class="tab" href="物理演示.html">物理演示</a>
+      <a class="tab" href="化学演示.html">化学演示</a>
+      <a class="tab" href="生物演示.html">生物演示</a>
+      <a class="tab" href="数学演示.html">数学演示</a>
+      <a class="tab" href="模型演示.html">模型</a>
+            <a class="tab on" href="实验目录.html">实验目录</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="btn small" id="nbToggle">实验记录本 <span id="nbCount">0</span></button>
+  </div>
+</header>
+<main>
+<section class="view on" id="view-catalog">
+  <div class="page-head">
+    <div>
+      <div class="kicker">高中全学段 · 必修 + 选择性必修</div>
+      <h1>实验目录与实验卡</h1>
+      <p class="sub">物理 / 化学 / 生物全高中教材实验卡：点开一张，看目的、步骤、现象与考点。</p>
+    </div>
+  </div>
+  <div class="cat-stats" id="catStats"></div>
+  <div id="catCoverage"></div>
+  <div class="cat-toolbar" id="catSubjects"></div>
+  <div class="row" style="margin-bottom:12px">
+    <span class="note">交互演示直达：</span>
+    <a class="btn small" href="欧姆定律闭环.html?embed=1&labProtocol=1" title="预测→运行→三组观测→解释；只记 B 类模拟活动证据，不计掌握">欧姆定律闭环 · 探究实验</a>
+    <a class="btn small" href="化学演示.html#balance">配平天平</a>
+    <a class="btn small" href="模型演示.html#build">拼分子工坊</a>
+    <a class="btn small" href="物理演示.html#projectile">平抛 · 卷尺与轨迹对照</a>
+    <a class="btn small" href="物理演示.html#pendulum">单摆 · 测重力加速度</a>
+    <a class="btn small" href="物理演示.html#problem">题图转模拟 · 受力分析与动作控制</a>
+    <a class="btn small" href="生物演示.html#microscope">高倍显微镜演示</a>
+    <a class="btn small" href="生物演示.html#transport">跨膜运输 · 自由扩散与主动运输</a>
+    <a class="btn small" href="数学演示.html#ellipse">数学 · 椭圆定义与离心率</a>
+    <a class="btn small" href="数学演示.html#seq">数学 · 数列与求和</a>
+    <a class="btn small" href="数学演示.html#deriv">数学 · 导数与单调性</a>
+    <a class="btn small" href="数学演示.html#prob">数学 · 二项分布与概率</a>
+    <a class="btn small" href="数学演示.html#solid">数学 · 立体几何与 2.5D 投影</a>
+    <a class="btn small" href="数学演示.html#stats">数学 · 频率分布直方图与统计</a>
+    <a class="btn small" href="数学演示.html#hyper">数学 · 双曲线与渐近线</a>
+    <a class="btn small" href="数学演示.html#parabola">数学 · 抛物线与焦点准线</a>
+    <a class="btn small" href="数学演示.html#normal">数学 · 正态分布与 3σ 原则</a>
+    <a class="btn small" href="数学演示.html#regression">数学 · 线性回归与最小二乘</a>
+    <a class="btn small" href="数学演示.html#indep">数学 · 独立性检验与列联表</a>
+    <a class="btn small" href="数学演示.html#triangle">数学 · 解三角形与正余弦定理</a>
+    <a class="btn small" href="数学演示.html#binomial">数学 · 计数原理与二项式定理</a>
+    <a class="btn small" href="数学演示.html#perm">数学 · 排列与组合</a>
+    <a class="btn small" href="数学演示.html#hypergeo">数学 · 超几何分布与不放回抽样</a>
+        <a class="btn small" href="数学演示.html#condprob">数学 · 条件概率与事件独立性</a>
+        <a class="btn small" href="数学演示.html#bayes">数学 · 全概率公式与贝叶斯公式</a>
+        <a class="btn small" href="数学演示.html#explog">数学 · 指数函数与对数函数</a>
+        <a class="btn small" href="数学演示.html#complex">数学 · 复数与复平面</a>
+        <a class="btn small" href="数学演示.html#zero">数学 · 函数零点与二分法</a>
+        <a class="btn small" href="数学演示.html#ineq">数学 · 基本不等式与均值链</a>
+  </div>
+  <details class="card soft" id="extWedulab" style="margin:0 0 12px">
+    <summary style="cursor:pointer"><b>外部拓展实验 · WeduLab 官网直达</b> <span class="note">只提供官网链接，不内嵌、不镜像、不复制；按实验卡匹配可从卡片上的「拓展 · WeduLab」直接进入</span></summary>
+    <p class="note" style="margin:8px 0 4px"><b>物理：</b><a href="https://wedulab.com/labs/motion?lang=zh-CN" target="_blank" rel="noopener noreferrer">运动与力</a> · <a href="https://wedulab.com/labs/volt?lang=zh-CN" target="_blank" rel="noopener noreferrer">电学实验台</a> · <a href="https://wedulab.com/labs/fields?lang=zh-CN" target="_blank" rel="noopener noreferrer">电场与磁场</a> · <a href="https://wedulab.com/labs/waves?lang=zh-CN" target="_blank" rel="noopener noreferrer">振动与波</a> · <a href="https://wedulab.com/labs/optics?lang=zh-CN" target="_blank" rel="noopener noreferrer">光学实验台</a> · <a href="https://wedulab.com/labs/thermo?lang=zh-CN" target="_blank" rel="noopener noreferrer">热力学</a></p>
+    <p class="note" style="margin:4px 0"><b>化学：</b><a href="https://wedulab.com/labs/periodic?lang=zh-CN" target="_blank" rel="noopener noreferrer">元素周期表</a> · <a href="https://wedulab.com/labs/electro?lang=zh-CN" target="_blank" rel="noopener noreferrer">原电池与电解池</a> · <a href="https://wedulab.com/labs/crystal?lang=zh-CN" target="_blank" rel="noopener noreferrer">溶液与晶体</a> · <a href="https://wedulab.com/labs/gas?lang=zh-CN" target="_blank" rel="noopener noreferrer">实验室制取气体</a> · <a href="https://wedulab.com/labs/reaction?lang=zh-CN" target="_blank" rel="noopener noreferrer">化学反应微观世界</a> · <a href="https://wedulab.com/labs/mechanism?lang=zh-CN" target="_blank" rel="noopener noreferrer">反应机理</a> · <a href="https://wedulab.com/labs/vsepr?lang=zh-CN" target="_blank" rel="noopener noreferrer">分子构型</a> · <a href="https://wedulab.com/labs/analysis?lang=zh-CN" target="_blank" rel="noopener noreferrer">化学分析实验台</a></p>
+    <p class="note" style="margin:4px 0"><b>生物：</b><a href="https://wedulab.com/labs/cell?lang=zh-CN" target="_blank" rel="noopener noreferrer">细胞三维结构</a> · <a href="https://wedulab.com/labs/pea?lang=zh-CN" target="_blank" rel="noopener noreferrer">孟德尔豌豆杂交实验</a> · <a href="https://wedulab.com/labs/immune?lang=zh-CN" target="_blank" rel="noopener noreferrer">体液免疫</a> · <a href="https://wedulab.com/labs/gene?lang=zh-CN" target="_blank" rel="noopener noreferrer">基因的表达</a> · <a href="https://wedulab.com/labs/evolve?lang=zh-CN" target="_blank" rel="noopener noreferrer">自然选择</a> · <a href="https://wedulab.com/labs/eco?lang=zh-CN" target="_blank" rel="noopener noreferrer">生态系统</a> · <a href="https://wedulab.com/labs/micro?lang=zh-CN" target="_blank" rel="noopener noreferrer">显微镜实验台</a> · <a href="https://wedulab.com/labs/dna?lang=zh-CN" target="_blank" rel="noopener noreferrer">DNA 的结构</a></p>
+    <p class="note" style="margin:4px 0"><b>数学：</b><a href="https://wedulab.com/labs/geo?lang=zh-CN" target="_blank" rel="noopener noreferrer">立体几何</a> · <a href="https://wedulab.com/labs/conic?lang=zh-CN" target="_blank" rel="noopener noreferrer">圆锥曲线</a> · <a href="https://wedulab.com/labs/func?lang=zh-CN" target="_blank" rel="noopener noreferrer">函数图像</a> · <a href="https://wedulab.com/labs/construct?lang=zh-CN" target="_blank" rel="noopener noreferrer">尺规作图</a></p>
+    <p class="note" style="margin:6px 0 0">来源：WeduLab（wedulab.com），作者 WY。页面免费开放；本工作台只作链接分享，不镜像、不内嵌、不复制其代码、模型、插图或文案；在线使用、截图与录屏请遵守 <a href="https://wedulab.com/LICENSE.txt" target="_blank" rel="noopener noreferrer">WeduLab 使用许可</a>并注明来源。</p>
+  </details>
+  <div class="card soft" style="margin:0 0 12px;padding:10px 12px">
+    <b>期末保底 · 三用入口</b>
+    <span class="note">读一遍（背记表）→ 考前速览 → 真题 / 遮表自测；按“学新知、复习、深入自测”摆内容</span>
+    <div class="row" style="margin-top:8px">
+      <a class="btn small" href="生物保底.html">生物保底</a>
+      <a class="btn small" href="语文保底.html">语文保底</a>
+      <a class="btn small" href="数学保底.html">数学保底</a>
+      <a class="btn small" href="英语保底.html">英语保底</a>
+      <a class="btn small" href="物理保底.html">物理保底</a>
+      <a class="btn small" href="化学保底.html">化学保底</a>
+    </div>
+  </div>
+  <div class="cat-toolbar filter">
+    <input class="cat-search" id="catSearch" aria-label="搜索实验、仪器、药品或考点" placeholder="搜索实验名、仪器、药品、考点…">
+    <select class="cat-select" id="catVol" aria-label="按册次筛选"></select>
+    <select class="cat-select" id="catType" aria-label="按类型筛选"></select>
+    <button class="cat-fbtn" id="catVisual">仅看 模型/交互</button>
+    <button class="cat-fbtn" id="catGap">只看缺口（暂无交互/模型）</button>
+    <span class="spacer"></span>
+    <button class="cat-fbtn on" id="tabCards">实验卡</button>
+    <button class="cat-fbtn" id="tabInv">器材·药品库</button>
+  </div>
+  <div id="catCards">
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+  <div id="catInv" style="display:none">
+    <p class="note" id="invHint" style="margin:0 0 10px"></p>
+    <div class="inv-grid" id="invGrid"></div>
+  </div>
+  <p class="footer-note" id="catFoot"></p>
+</section>
+</main>
+<div class="cat-modal" id="catModal" role="dialog" aria-modal="true">
+  <div class="cat-dialog" id="catDialog"></div>
+</div>
+<aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
+  <div class="card-head"><h2 style="margin:0">实验记录本</h2><button class="btn small" id="nbClose">关闭</button></div>
+  <p class="note" style="margin-top:0">记录保存在本机浏览器；可导出 CSV，不自动写入工作台台账。</p>
+  <div class="table-wrap" style="max-height:280px">
+    <table><thead><tr><th>时间</th><th>模块</th><th>实验</th><th>记录摘要</th></tr></thead><tbody id="nbList"><tr><td colspan="4" class="note">还没有保存的实验记录</td></tr></tbody></table>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn small" id="nbExport">导出记录本 CSV</button><button class="btn small" id="nbClear">清空记录本</button></div>
+</aside>
+<script src="lab-manifest.js"></script>
+<script src="lab-v2.js"></script>
+<script src="lab-sci.js"></script>
+<script src="lab-tools.js"></script>
+<script src="lab-notebook.js"></script>
+<script src="lab-base.js"></script>
+<script src="lab-palette.js"></script>
+<script src="lab-boot.js"></script>
+<script src="lab-basis.js"></script>
+<script src="lab-info.js"></script>
+<script src="experiments-data.js"></script>
+<script src="catalog.js"></script>
+<script src="lab-compose.js"></script>
+</body>
+</html>

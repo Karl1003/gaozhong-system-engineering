@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-size="13" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="480" fill="#ffffff"/>
+  <text x="400" y="28" font-size="16" fill="#2b2b2b" font-weight="bold" text-anchor="middle">位移—时间图像（x-t）与速度—时间图像（v-t）对照</text>
+
+  <!-- 左面板：x-t -->
+  <text x="200" y="62" font-size="14" fill="#3b6ea5" font-weight="bold" text-anchor="middle">x-t 图像</text>
+  <!-- 坐标轴 -->
+  <line x1="80" y1="330" x2="360" y2="330" stroke="#2b2b2b" stroke-width="1.6"/>
+  <line x1="80" y1="330" x2="80" y2="110" stroke="#2b2b2b" stroke-width="1.6"/>
+  <polygon points="360,330 352,326 352,334" fill="#2b2b2b"/>
+  <polygon points="80,110 76,118 84,118" fill="#2b2b2b"/>
+  <text x="366" y="346" font-size="12" fill="#2b2b2b">t / s</text>
+  <text x="62" y="106" font-size="12" fill="#2b2b2b">x / m</text>
+  <!-- 网格 -->
+  <g stroke="#e6e6e6" stroke-width="1">
+    <line x1="140" y1="130" x2="140" y2="330"/>
+    <line x1="200" y1="130" x2="200" y2="330"/>
+    <line x1="260" y1="130" x2="260" y2="330"/>
+    <line x1="320" y1="130" x2="320" y2="330"/>
+    <line x1="80" y1="280" x2="360" y2="280"/>
+    <line x1="80" y1="230" x2="360" y2="230"/>
+    <line x1="80" y1="180" x2="360" y2="180"/>
+  </g>
+  <!-- 匀速直线：过原点倾斜直线 -->
+  <line x1="80" y1="330" x2="320" y2="170" stroke="#2f8f6b" stroke-width="2.4"/>
+  <text x="250" y="160" font-size="12" fill="#2f8f6b">匀速直线：x = vt</text>
+  <!-- 匀变速：凹向上抛物线 -->
+  <path d="M 80 330 Q 200 320 320 150" fill="none" stroke="#b0553f" stroke-width="2.4"/>
+  <text x="150" y="300" font-size="12" fill="#b0553f">匀变速：x = v₀t + ½at²</text>
+  <!-- 切线斜率标注 -->
+  <line x1="150" y1="286" x2="220" y2="250" stroke="#8a6bb5" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="120" y="272" font-size="12" fill="#8a6bb5">切线斜率 = 瞬时速度</text>
+
+  <!-- 右面板：v-t -->
+  <text x="580" y="62" font-size="14" fill="#3b6ea5" font-weight="bold" text-anchor="middle">v-t 图像</text>
+  <line x1="460" y1="330" x2="740" y2="330" stroke="#2b2b2b" stroke-width="1.6"/>
+  <line x1="460" y1="330" x2="460" y2="110" stroke="#2b2b2b" stroke-width="1.6"/>
+  <polygon points="740,330 732,326 732,334" fill="#2b2b2b"/>
+  <polygon points="460,110 456,118 464,118" fill="#2b2b2b"/>
+  <text x="746" y="346" font-size="12" fill="#2b2b2b">t / s</text>
+  <text x="442" y="106" font-size="12" fill="#2b2b2b">v / (m·s⁻¹)</text>
+  <g stroke="#e6e6e6" stroke-width="1">
+    <line x1="520" y1="130" x2="520" y2="330"/>
+    <line x1="580" y1="130" x2="580" y2="330"/>
+    <line x1="640" y1="130" x2="640" y2="330"/>
+    <line x1="700" y1="130" x2="700" y2="330"/>
+    <line x1="460" y1="280" x2="740" y2="280"/>
+    <line x1="460" y1="230" x2="740" y2="230"/>
+    <line x1="460" y1="180" x2="740" y2="180"/>
+  </g>
+  <!-- 匀速：水平线 -->
+  <line x1="460" y1="230" x2="720" y2="230" stroke="#2f8f6b" stroke-width="2.4"/>
+  <text x="600" y="220" font-size="12" fill="#2f8f6b">匀速直线：v = v₀</text>
+  <!-- 匀加速：上升直线 -->
+  <line x1="460" y1="300" x2="720" y2="150" stroke="#b0553f" stroke-width="2.4"/>
+  <text x="560" y="160" font-size="12" fill="#b0553f">匀加速：v = v₀ + at</text>
+  <!-- 面积阴影梯形 -->
+  <polygon points="460,330 460,300 720,150 720,330" fill="#dbe7f3" fill-opacity="0.65" stroke="#3b6ea5" stroke-width="1.2"/>
+  <text x="500" y="316" font-size="12" fill="#3b6ea5">图线与时间轴围成的面积 = 位移</text>
+
+  <!-- 底部对照结论 -->
+  <g font-size="12" fill="#2b2b2b">
+    <text x="60" y="396">对照要点：x-t 图的斜率表示速度，图线下方面积无直接物理意义；</text>
+    <text x="60" y="420">v-t 图的斜率表示加速度，图线与时间轴围成的有向面积表示位移。</text>
+    <text x="60" y="448">同一运动在两种图像中的形状不同，不能把 x-t 的“弯曲”误当成轨迹。</text>
+  </g>
+  <text x="780" y="470" font-size="10" fill="#9a9a9a" text-anchor="end">VF-P13 自绘素材 · 离线可用 · 浏览器直接打开可缩放</text>
+</svg>

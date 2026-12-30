@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lab/closure-run/v1",
+  "title": "闭环判定记录（一次实验闭环是否成立的可追溯记录）",
+  "description": "evidenceComplete 只表示预测/观测/解释证据齐备；verdict.pass 是切片给出的领域判定。两者都不等于掌握：B 类仿真证据，masteryEligible 恒为 false。",
+  "type": "object",
+  "required": ["schema", "id", "at", "sessionId", "definitionId", "engineVersion", "evidenceComplete", "evidence", "checks", "counts", "verdict", "state"],
+  "properties": {
+    "schema": { "const": "lab/closure-run/v1" },
+    "id": { "type": "string" },
+    "at": { "type": "integer" },
+    "sessionId": { "type": "string" },
+    "definitionId": { "type": "string" },
+    "engineVersion": { "type": "string" },
+    "evidenceComplete": { "const": true },
+    "evidence": { "const": { "grade": "B", "kind": "simulation", "masteryEligible": false } },
+    "checks": { "type": "object", "required": ["minObservations", "explanation", "prediction", "domainVerdict"], "properties": { "minObservations": { "const": true }, "explanation": { "const": true }, "prediction": { "const": true }, "domainVerdict": { "type": ["boolean", "null"] } } },
+    "counts": { "type": "object", "required": ["predictions", "observations", "explanations", "predictionHits", "minValidObservations"] },
+    "verdict": { "anyOf": [{ "type": "null" }, { "type": "object", "required": ["code", "summary", "pass"], "properties": { "code": { "type": "string" }, "summary": { "type": "string" }, "pass": { "type": "boolean" }, "details": {} } }] },
+    "state": { "type": "object" }
+  }
+}

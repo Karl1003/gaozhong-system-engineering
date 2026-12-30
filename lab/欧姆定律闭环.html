@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>欧姆定律 · 探究实验闭环</title>
+  <link rel="stylesheet" href="ohm-law/lab-vertical-slice.css">
+  <script defer src="lab-kernel/lab-kernel.js"></script>
+  <script defer src="lab-kernel/lab-kernel-persistence.js"></script>
+  <script defer src="lab-kernel/lab-kernel-views.js"></script>
+  <script defer src="ohm-law/lab-dc-engine.js"></script>
+  <script defer src="ohm-law/ohm.definition.js"></script>
+  <script defer src="slices/ohm-law.js"></script>
+  <script defer src="ohm-law/lab-experiment.js"></script>
+  <script defer src="ohm-law/lab-persistence.js"></script>
+  <script defer src="ohm-law/lab-host-bridge.js"></script>
+  <script defer src="ohm-law/lab-circuit-view.js"></script>
+  <script defer src="ohm-law/ohm-app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#sliceMain">跳到实验台</a>
+<header class="lab-header">
+  <div><span class="eyebrow">LAB VERTICAL SLICE · 探究闭环</span><h1>探究电流与电压、电阻的关系</h1></div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+    <span class="demo-badge">本地仿真 · B 类证据 · 不计掌握</span>
+    <a href="实验目录.html?embed=1&labProtocol=1" style="font-size:12px;color:var(--accent);font-weight:650">← 返回实验目录</a>
+  </div>
+</header>
+<main id="sliceMain">
+  <ol class="step-strip" aria-label="实验任务链">
+    <li><b>1 · 明确问题</b><span>控制变量</span></li>
+    <li><b>2 · 先预测</b><span>数值与依据</span></li>
+    <li><b>3 · 搭接操作</b><span>参数与拓扑</span></li>
+    <li><b>4 · 记录观测</b><span>按器件读数</span></li>
+    <li><b>5 · 解释迁移</b><span>引用证据</span></li>
+  </ol>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="circuitHeading">
+      <div class="panel-heading"><h2 id="circuitHeading">交互电路台</h2><span class="status" id="circuitStatus" data-status="ok">待运行</span></div>
+      <svg id="circuitSvg"></svg>
+      <p class="live-result" id="liveResult" role="status" aria-live="polite"></p>
+      <p class="diagnostics" id="diagnostics"></p>
+    </section>
+    <div>
+      <section class="panel" aria-labelledby="controlHeading">
+        <div class="panel-heading"><h2 id="controlHeading">操作</h2><span class="status" id="observationCount">0 组</span></div>
+        <div class="controls" id="ohmControls">
+          <label for="uControl"><span class="control-head"><span>电源电压</span><output class="control-value" id="uValue">3.0 V</output></span><input id="uControl" type="range" min="1.5" max="4.5" step="1.5" value="3"></label>
+          <label for="rControl"><span class="control-head"><span>定值电阻</span><output class="control-value" id="rValue">10 Ω</output></span><input id="rControl" type="range" min="5" max="20" step="5" value="10"></label>
+          <label for="rhControl"><span class="control-head"><span>变阻器接入比例</span><output class="control-value" id="rhValue">0%</output></span><input id="rhControl" type="range" min="0" max="1" step="0.05" value="0"></label>
+          <div class="switch-row"><span>开关状态</span><button type="button" id="switchBtn" aria-pressed="true">已闭合</button></div>
+        </div>
+        <div class="action-grid"><button class="primary" type="button" id="runBtn">运行电路</button><button type="button" id="observeBtn">记录观测</button><button type="button" id="resetBtn">新建会话</button></div>
+      </section>
+      <section class="panel" aria-labelledby="predictHeading">
+        <div class="panel-heading"><h2 id="predictHeading">先预测，再观测</h2></div>
+        <div class="predict-grid">
+          <label for="predictionInput">电流 / A<input id="predictionInput" type="number" step="any" inputmode="decimal" required></label>
+          <label for="rationaleInput">预测依据<input id="rationaleInput" type="text" required placeholder="例如：R 不变，U 变小则 I 变小"></label>
+          <button type="button" id="predictBtn">锁定预测</button>
+        </div>
+        <p class="feedback" id="predFeedback" role="status">尚未预测</p>
+      </section>
+    </div>
+  </div>
+  <section class="panel" style="margin-top:16px" aria-labelledby="dataHeading">
+    <div class="panel-heading"><h2 id="dataHeading">同一份会话的数据表</h2><span class="status">参数与读数同源</span></div>
+    <div class="table-wrap"><table><thead><tr><th scope="col">组</th><th scope="col">电阻电压 / V</th><th scope="col">电阻电流 / A</th><th scope="col">电源设定 / V</th><th scope="col">定值电阻 / Ω</th><th scope="col">观测引用</th></tr></thead><tbody id="observationBody"></tbody></table></div>
+  </section>
+  <div class="evidence-layout">
+    <section class="panel" aria-labelledby="explainHeading">
+      <div class="panel-heading"><h2 id="explainHeading">解释与完成</h2><span class="status" id="evidenceState">进行中 · 不计掌握</span></div>
+      <p id="stepText"></p>
+      <label for="explanationInput">基于数据解释控制变量与变量关系<textarea id="explanationInput" placeholder="至少记录三组有效观测；解释须引用这些观测，不能只写“我懂了”。"></textarea></label>
+      <div class="explanation-actions"><button type="button" id="explainBtn">保存解释</button><button class="primary" type="button" id="completeBtn" disabled>完成实验</button><button type="button" id="exportBtn">导出 JSON</button></div>
+    </section>
+    <section class="panel" aria-labelledby="evidenceHeading">
+      <div class="panel-heading"><h2 id="evidenceHeading">证据边界</h2></div>
+      <p id="evidenceSummary"></p>
+      <p>完成只发 <code>lab_done</code> 活动事件。模拟等级 B、<code>masteryEligible=false</code>，不能直接写“已过关”。</p>
+      <label for="exportPreview">本地导出预览<textarea id="exportPreview" readonly spellcheck="false"></textarea></label>
+    </section>
+  </div>
+  <p class="message" id="sliceMessage" role="status" aria-live="polite">先写预测及依据，再运行并记录至少三组有效观测。</p>
+  <details><summary>模型假设、内容状态与已知边界</summary><ul><li>理想直流稳态模型；不是灯泡温变模型。</li><li>默认忽略电源内阻、接触电阻与随机测量误差；仪表内阻为显式参数，不对应具体学校器材。</li><li>本页已接入实验室目录，但「WL-DEMO-OHM」仍是演示 Unit 引用，正式教材册节与实验依据待学科负责人核定。</li><li>实验证据用于回顾模拟过程；真实实验、客观题与掌握判定另走主线评价规则。</li></ul></details>
+</main>
+</body>
+</html>

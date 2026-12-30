@@ -1,64 +1,77 @@
 ---
 name: lab-vertical-slice
-version: 0.1.0
+version: 0.2.0
 maturity: 试跑
 status: installed-试跑
-description: 把已有实验卡／器材／模型接成可计算、可操作、可观测、可恢复、只发 B 类仿真活动证据的垂直切片；覆盖先预测后观测、会话恢复、宿主幂等回执与 Flash 交接。用于新增探究闭环实验、接实验室宿主或复制到新学科切片。
+description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL。
 ---
 
-# LAB 垂直切片
+# LAB 垂直切片（v0.2.0 · 内核 v1 + GLM-5.4 工作法）
 
 ## 何时使用
 
-已有实验目录、演示或器材，但缺统一定义、运行会话、可信观测或学习活动回执时使用。不要把“新增页面／器材数／覆盖率”当成实验闭环。
+已有实验目录卡（`zones/lab/experiments-data.js` 的 LAB_CATALOG）、演示或器材，但缺统一定义 / 运行会话 / 可信观测 / 活动回执时用。**不要**把“新增页面 / 器材数 / 覆盖率”当成实验闭环。
 
-## 当前落地状态（2026-12-27 吸收）
+## 当前落地状态（2026-12-30 更新）
 
-- 产品入口：`学业工作台/应用/zones/lab/欧姆定律闭环.html`，资源在 `zones/lab/ohm-law/`，已登记 `contracts/lab-modules.json`，并在 `实验目录.html` 与 `labkit.js` 露出入口。
-- 宿主回执：`src/modules/tool-bridge.js` 只接受 `.lab-embed-main iframe` 且同源（本地 `file:` 为 `null` origin）的 `wb-lab-evidence`；`lab_done` 强制 `simulation=true / evidenceGrade=B / masteryEligible=false`，按事件 ID 幂等，只写 `WB.LearningStore` 活动日志。
-- `src/app.js` 已把 `graphView` 从 `wb-open-tool` 透传到巧传成范嵌页查询参数；`labkit.js` 的 LAB iframe 带 `labProtocol=1`。
-- 边界：当前欧姆切片仍是 `demo-not-curriculum` 演示 Unit；不得把仿真 B 类证据写成已掌握或 A 类证据；正式 Unit／教材册节待学科负责人核定。
-- 工作流与交接：`references/workflow.md`、`references/references.md`、`references/FL-LAB-01.md`。
+- 内核 v1：`zones/lab/lab-kernel/lab-kernel.js`（`K.validateSlice / K.mount`，VERSION `lab-kernel-1.0.0`）、`lab-kernel-persistence.js`（`KP.storageKey / createStore / memoryStorage`）、`lab-kernel-views.js`（`V.toolBridge / graph / table / feedback / closure / summary`）、`lab-kernel-panel.js`（`LabKernelPanel.mount`，DOM 全带 `data-lk` 钩子）。
+- 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）。
+- 页面挂载样板：`slices/wl-kinematics-app.js` + `物理演示.html` 的 subtab `wl-kinematics`（host `#wl-tape-host` / `#wl-cart-host`）+ `phy-basics.js` 一行 toggle。
+- 契约：`契约 contracts/lab-modules.json` 的 `suites.lab-mechanics → scripts/check-lab-mechanics.cjs`，`modules` 每条切片登记 `api / source / page / pages / suite`。
+- 测试：`slices/test-mechanics.cjs`（76 项）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 PASS：modules 68 / support 45 / pages 18 / runtime 152 / legacy 5）；真实 Edge 冒烟 `项目空间/00-总装/实验室扩容/20261230-力学切片第一批/验收/smoke-phy-wl.mjs`。
+- 边界：全部切片仍为 `contentStatus: demo-not-curriculum` 演示 Unit；`evidence {grade:'B',kind:'simulation',masteryEligible:false}` 不能写成已掌握或 A 类。
 
-## 必须遵守
+## 内核契约要点（写切片前必须对照）
 
-1. 用户写权优先：外援／Flash 只写指定收件箱；主线决定产品合入。
-2. 先读目标目录规则与现有实现；复用既有对象、器材与内容，不另造平行注册表。
-3. 先逻辑后拆解：公式／规则先列证据与反例，再拆定义、会话、引擎、视图、适配。
-4. 仿真 = B 类 `simulation`，`masteryEligible=false`；不能写成已掌握、A 类证据或客观答题。
-5. 没有教材／公式／器材依据写“待核”；不得复制授权不明代码或上传项目资料。
+- **definition**：`schema:'lab/experiment-definition/v2'`，`id` ∈ `^(demo|wl|hx|sw)-[a-z0-9-]+$`；`steps` 必须 5 个、相位固定 `orient → predict → operate → observe → explain`；`evidence` 硬规则 `{grade:'B', kind:'simulation', masteryEligible:false}`；`readings[].metricId` 形如 `域.量`（`^[a-z][a-zA-Z0-9]*(\.[a-z][a-zA-Z0-9]*)*$`）；`controls/actions` 动作为 `domain/operation`（如 `tape/set-segment`）；`completion {minValidObservations, requireExplanation:true, requirePrediction:true}`；`limitations` 至少 1 条；`persistence.key` = `wb-lab-slice-<id>-v1`（必须等于 `KP.storageKey(def)`）；`readings[].predictable:false` 表示辅助量（时间、周期等），不得调 `predict`。
+- **runner**：`VERSION === definition.engine.version`（不等 `mount` 直接抛）；`run(state)` 返回 `{engineVersion, status, observationEligible, metrics[], diagnostics[], residual}`；声明了 controls 就必须有 `apply(state, payload)`；可选 `closure(state, session)` 返回 `{code, summary, pass, details}`。
+- **会话流**：`predict({metricId,value,rationale})`（rationale 非空）→ `dispatch({type,payload})`（未声明动作抛错；改参数会把 `pendingRun` 置 null）→ `run()` → `observe()`（必须 `pendingRun && observationEligible && status==='ok'`，一个观测只绑一个新预测，命中按 `reading.tolerance`）→ `explain({text:≥8字, observationIds:[]})` → `canComplete()` → `complete()` → `toLabDone()`（`masteryEligible:false`）。
+- **view**：`view.tool {id, view:'physics'|…}` 走 `V.toolBridge`；`view.graph {x, y}` 轴用 `{metricId}` 或 `{stateKey}`（stateKey 必须先写进 `view.stateColumns`）；`V.table / feedback / closure / summary` 供面板投影。
+- **面板**：`LabKernelPanel.mount(container, kernel, slice, {controls:[{label,onClick}], after, onComplete, onReset, onRefresh})`；`refresh()` 重绘；**面板控件点击后自动 `kernel.save()`**，直接调 `kernel.*` 不会保存，脚本里要显式 `k.save()`。
 
-## 输入
+## GLM-5.4 工作法 · 七步流水线（本 skill 核心，照做即可复现）
 
-- 一张实验卡或一个明确模型；目标 Unit 或显式 demo 标记。
-- 已有对象／器材／页面与宿主契约；可用公式及适用范围。
-- 输出目录、允许的验证命令、浏览器与存储边界。
+> 来源：Lab-1（GLM-5.4 外援单，内核 v1 + 三科切片）与力学第一批（WL-01/02）两轮实测。核心思想：**先把契约写成机器能拒的校验器，再一条一条薄切片复制；不碰内核、不碰宿主。**
 
-## 工作流（与 `references/workflow.md` 配套）
+1. **先冻契约，后写代码**：开工先写死 definition schema、engine version、5 相位、存储键、B 类证据硬规则、closure 返回结构，并落进 `validateSlice`——让错误切片在 `mount` 前就被拒，而不是靠人看。
+2. **单切片薄竖切**：一个切片 = `definition + runner + view` 三件套，写在 `zones/lab/slices/<id>.js`（UMD：`(function(root,factory){…})(this,function(){… return {definition, runner, view, …导出纯函数 }})`）；导出模型纯函数（`dotX / speedAt / pHAt`）供测试。**不新建平行注册表、不改内核、不改宿主页**；切片必须可独立 URL/iframe 打开，不要求外层壳（I-03）。
+3. **模型 + 反例**：参数模型（如纸带 `T=0.02 s, v0=0.10 m/s, a=0.50 m/s²`）必须配至少一个“能推翻简单假设”的反例参数（WL-01 的 2→8 非中点 → `not-midpoint`；WL-02 的 n=1/2/5 三种计数间隔 → 同一 `accel`）。
+4. **会话流与持久化**：预测→动作→运行→观测（绑新预测）→解释→闭环；每次动作后 `save()`；页面启动 `kernel.restore() || kernel.reset()`；`persistence.key` 与 `KP.storageKey` 对齐。
+5. **页面挂载最小侵入**：新 subtab 一个按钮 + 一个面板 div（2 个 `.card` + host 子 div）+ `<link>` 一份 `lab-kernel-panel.css` + `</body>` 前按序 7 个 `<script>`（内核 4 件 → 切片 2 件 → app 1 件）+ 既有 tab 切换脚本里加 1 行 `display` 切换；交互全部经 `LabKernelPanel` 的 `controls` 注入，页面不写业务逻辑。
+6. **三层验证（缺一不算完成）**：
+   - ① `node --check` 全部 js；
+   - ② 纯函数测试 `slices/test-<suite>.cjs`：每个读数、非法动作/越界/非整数/非允许枚举、predictable:false 拒绝、预测不命中仍可完成、刷新恢复、`toolBridge`、`graph` 轴、各 closure 分支；入口 `scripts/check-lab-<suite>.cjs`（spawn 透传退出码）；失败即 exit 1；
+   - ③ 契约机检 `node scripts/check-lab-contract.mjs` 必须 PASS；
+   - ④ 真实 Edge 冒烟（`node:http` 127.0.0.1 静态服务 + CDP headless，profile 放 `os.tmpdir()`）：页面加载 → 新 tab 可见且其它面板隐藏 → 经内核走完整闭环（verdict 正确）→ `localStorage` 出现 `wb-lab-slice-*` → 刷新后观测/闭环/行数恢复 → `exceptions / consoleErrors / logErrors` 三空。
+7. **登记与回交**：`contracts/lab-modules.json` 三处改（`suites` 增项、`modules` 每条切片与 app 各一条含 `api/source/page/pages/suite`、`updated` 日期）；写回执（公式、参数、闭环分支、测试数、冒烟 JSON、耗时/卡点）；把新坑补回本 skill。
 
-1. **定边界**：区分演示、探究、自由装配；写模型假设与排除项。
-2. **定唯一事实**：`ExperimentDefinition` 为静态定义，`Session` 为唯一可变事实；Observation／Evidence 可重放，View 只投影。
-3. **定引擎**：输入、单位、参考方向、异常和残差先写预期；实现后至少一个能推翻简单模型的反例。
-4. **定任务链**：orient→predict→operate→observe→explain；有效观测绑定新预测，参数变更使待记录结果失效。
-5. **定宿主**：仅已知 LAB iframe；事件 ID 幂等；`lab_done` 只进活动日志。
-6. **验证**：纯函数→语法→真实浏览器→刷新恢复→窄屏→证据边界；保留失败样例与未覆盖项。
-7. **回传**：SKILL 版本、工作流、正例／反例、feedback 字段、耗时和卡点；主线独立复跑。
+## 坑清单（实测，勿再踩）
 
-## 硬验收
+- `git apply` 在非仓库根静默无效（exit 0、0 文件）：必须在仓库根 + `--directory="学业工作台/应用"`。
+- runner 的 `VERSION` 与 `definition.engine.version` 不一致 → `mount` 直接抛。
+- 对 `predictable:false` 的读数调 `predict` 会被拒；测试里要专门断言这一点。
+- `dispatch` 改参数后 `pendingRun = null`，必须重新 `run()` 才能 `observe()`。
+- 一个预测只能绑一个观测；`explain` 的 `observationIds` 必须引用已存在观测，文本 ≥8 字。
+- `controls` 的 `apply` 必须自己校验 payload（越界、非整数、不在枚举里都抛错），别依赖调用方。
+- `contract` 机检：`runtime` 只数 `zones/lab` 顶层 html/js/css（`slices/`、`lab-kernel/` 不计入）；`legacy` 行数是棘轮（逐字节比对，非必要不改）；`modules` 的 `js` 条目 `api` 名必须出现在源文件里。
+- 冒烟脚本：直接调 `kernel.*` 不会 `save`，要显式 `k.save()`；`favicon.ico` 服务返回 204 免得 `logErrors` 误报。
+- 冒烟里 `complete()` 后要 `k.save()` 再 `refresh()`，否则刷新后 `closure` 丢失（真实 UI 由面板控件自动保存，不受影响）。
+- 物理口径：打点计时器 50 Hz → 相邻点 `T=0.02 s`；计数间隔 n 个点 → `T₀ = n×T`；`v_中间时刻 = 平均速度` 仅对匀变速成立（closure 判据据此）。
 
-- 同一会话驱动操作、数据与导出；会话无函数／DOM／整个模块对象。
-- 完成至少三组有效观测与三组预测，解释引用实际观测；无预测、开路、非法端口不记有效观测。
-- 重复记录不重复计，参数改变使旧运行失效，刷新恢复定义／引擎／会话／观测一致。
-- 引擎断言含参考方向、单位和反例；浏览器控制台无错误，页面无横向溢出。
-- `lab_done` 的 B／simulation／masteryEligible=false 不能被发送方或接收方绕过。
+## 硬验收（可机检）
+
+- `node scripts/check-lab-<suite>.cjs` → `fail: 0`、exit 0（本轮 lab-mechanics 76/76）。
+- `node scripts/check-lab-contract.mjs` → PASS、exit 0。
+- 冒烟 JSON：`errors` 三空、`afterReload` 观测/闭环/行数一致、`savedKeys` 含对应存储键。
+- 仿真 = B 类 `simulation`，`masteryEligible=false`，不得写成已掌握。
 
 ## 禁止
 
-- 不用“测试通过”替代物理／学科审查，不用预测命中率替代掌握。
+- 不用“测试通过”替代物理/学科审查，不用预测命中率替代掌握。
 - 不改断言去匹配错误输出；先在规则层复算并说明预期。
-- 不把 `mod` 或视图状态序列化进 Session；不整目录覆盖主线产品。
-- 不自行升级为“可交接”：需同一工作流连续稳定 ≥3 次且验收通过。
+- 不把 `mod` 或视图状态序列化进 Session；不整目录覆盖主线产品；不把内核逻辑写进宿主页。
+- 不自行升级为“可交接”：需同一流水线连续稳定 ≥3 次且验收通过。
 
 ## 交付
 
-候选代码／补丁、定义与契约、测试命令、正例／反例、浏览器 QA、feedback.json、manifest 与待核清单。基线实现见产品 `zones/lab/ohm-law/`；Flash 字段与步骤见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

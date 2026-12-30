@@ -1,0 +1,56 @@
+{
+  "page": "物理演示.html",
+  "checks": {
+    "kernelLoaded": true,
+    "tabExists": true,
+    "panelsMountedBeforeClick": 3,
+    "tabActive": true,
+    "panelVisible": true,
+    "otherPanelsHidden": true,
+    "panelsMounted": 3,
+    "savedKeys": [
+      "wb-lab-slice-wl-cart-acceleration-v1",
+      "wb-lab-slice-wl-free-fall-v1",
+      "wb-lab-slice-wl-tape-speed-v1"
+    ]
+  },
+  "steps": {
+    "tape": {
+      "verdict": "midpoint-equal",
+      "pass": true,
+      "observations": 2,
+      "rows": 2,
+      "closureText": "所选点正是该段的中间时刻：平均速度 0.140 m/s 与这一点瞬时速度 0.140 m/s 相等（匀变速时 v̄ = v_中间时刻）。（midpoint-equal）"
+    },
+    "cart": {
+      "verdict": "uniform-acceleration",
+      "pass": true,
+      "observations": 3,
+      "rows": 3
+    },
+    "fall": {
+      "verdict": "g-measured",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    }
+  },
+  "afterReload": {
+    "tapeObs": 2,
+    "tapeClosure": "midpoint-equal",
+    "tapeCompleted": true,
+    "cartObs": 3,
+    "cartClosure": "uniform-acceleration",
+    "cartStep": 2,
+    "fallObs": 2,
+    "fallClosure": "g-measured",
+    "tapeRows": 2,
+    "cartRows": 3,
+    "fallRows": 2
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

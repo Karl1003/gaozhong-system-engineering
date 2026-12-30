@@ -1,0 +1,90 @@
+{
+  "generatedFor": "六科 §4 学习节运行卡落卡派工包（供 P-211—P-216 各自窗口执行）",
+  "dispatchDate": "2026-12-30",
+  "targets": [
+    {
+      "sectionId": "YW-1-1",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "projectId": "P-211",
+      "cardSource": "cards/YW-1-1-学习节运行卡.md",
+      "targetPath": "回执/P-211/YW-1-1-学习节运行卡.md",
+      "statePatch": "state-patches/P-211-state-patch.md",
+      "statePath": "状态/P-211.json",
+      "workItems": [
+        "P-211-E01",
+        "P-211-E04"
+      ]
+    },
+    {
+      "sectionId": "YY-0-2",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "projectId": "P-213",
+      "cardSource": "cards/YY-0-2-学习节运行卡.md",
+      "targetPath": "回执/P-213/YY-0-2-学习节运行卡.md",
+      "statePatch": "state-patches/P-213-state-patch.md",
+      "statePath": "状态/P-213.json",
+      "workItems": [
+        "P-213-E01",
+        "P-213-E04"
+      ]
+    },
+    {
+      "sectionId": "SX-4-4",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "projectId": "P-212",
+      "cardSource": "cards/SX-4-4-学习节运行卡.md",
+      "targetPath": "回执/P-212/SX-4-4-学习节运行卡.md",
+      "statePatch": "state-patches/P-212-state-patch.md",
+      "statePath": "状态/P-212.json",
+      "workItems": [
+        "P-212-E01",
+        "P-212-E05"
+      ]
+    },
+    {
+      "sectionId": "WL-3-4",
+      "subjectCode": "WL",
+      "subjectName": "物理",
+      "projectId": "P-214",
+      "cardSource": "cards/WL-3-4-学习节运行卡.md",
+      "targetPath": "回执/P-214/WL-3-4-学习节运行卡.md",
+      "statePatch": "state-patches/P-214-state-patch.md",
+      "statePath": "状态/P-214.json",
+      "workItems": [
+        "P-214-E01",
+        "P-214-E05"
+      ]
+    },
+    {
+      "sectionId": "HX-1-2",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "projectId": "P-215",
+      "cardSource": "cards/HX-1-2-学习节运行卡.md",
+      "targetPath": "回执/P-215/HX-1-2-学习节运行卡.md",
+      "statePatch": "state-patches/P-215-state-patch.md",
+      "statePath": "状态/P-215.json",
+      "workItems": [
+        "P-215-E01",
+        "P-215-E05"
+      ]
+    },
+    {
+      "sectionId": "SW-1-2",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "projectId": "P-216",
+      "cardSource": "cards/SW-1-2-学习节运行卡.md",
+      "targetPath": "回执/P-216/SW-1-2-学习节运行卡.md",
+      "statePatch": "state-patches/P-216-state-patch.md",
+      "statePath": "状态/P-216.json",
+      "workItems": [
+        "P-216-E01",
+        "P-216-E05"
+      ]
+    }
+  ]
+}

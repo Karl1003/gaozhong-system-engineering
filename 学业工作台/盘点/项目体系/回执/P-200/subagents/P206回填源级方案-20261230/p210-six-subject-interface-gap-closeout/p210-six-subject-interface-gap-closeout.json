@@ -1,0 +1,813 @@
+{
+  "schema": "shouzhong/p200/p210-six-subject-interface-gap-closeout/v1",
+  "date": "2026-12-30",
+  "window": "P-200 冲刺 · 只读核对 P-211—P-216 首棒回执/状态与 P-200 六科接口单，关闭六科今日/学习节/证据/回炉接口缺口",
+  "status": "只读清单；不改任何官方状态、回执、content、应用；不改归档 P-203/P-204/P-205",
+  "statusLegend": {
+    "已闭": "接口层所需契约/样本/验收命令已存在且只读复跑通过，无 P-200 侧待补接口项；下游应用实跑或内容治理仍可单列外部依赖。",
+    "可闭": "P-200 侧收口件（运行卡草案/接口单/提案/验收命令/样本）已备或可在本窗交付；正式落回与运行态由对应 owner 完成，未把草案写成正式完成。",
+    "外部待闭": "接口层缺口依赖其他 owner 的正式动作、数据、映射或 scope 变更，P-200 只能给出最小可执行接口单，不能越权代做。"
+  },
+  "statusRule": "单元格 status 判定：externalPending 中存在 gapType=interface → 外部待闭；否则若 closable 非空 → 可闭；否则若 closed 非空 → 已闭。runtime/content/handoff 类型的外部依赖单列，不冒充已闭。",
+  "sources": {
+    "p201Contract": "回执/P-201/todayPlan-contract-v0.4.md",
+    "p201Example": "回执/P-201/todayPlan.example.json",
+    "p201Check": "回执/P-201/check-today-plan.mjs",
+    "p208StagePack": "回执/P-208/stage-pack.example.v0.1.json",
+    "p208Check": "回执/P-208/check-stage-pack-v01.mjs",
+    "p205Map": "回执/P-205/unitId-targetId-map.v1.1.json",
+    "p200InterfaceCloseout": "回执/P-200/proposals/20261230-P210六科接口单收口.json",
+    "p200QuestionCardMap": "回执/P-200/proposals/20261230-P210题卡映射建议-草案.json",
+    "runCardsDir": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/",
+    "runCardsCheck": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs",
+    "questionMap": "content/learning/question-map.json",
+    "examStructuredDir": "content/knowledge/exam-structured/",
+    "p203CandidateImpl": "回执/P-203/candidates/objective-attempt.mjs",
+    "p203Samples": "回执/P-203/sx44-objective-samples-20plus.json",
+    "p204Relearn": "回执/P-204/relearn-path.mjs",
+    "p204TodayPlanMap": "回执/P-204/todayPlan-回炉接口对接.md",
+    "p204Check": "回执/P-204/check-relearn-path.mjs",
+    "p204TodayPlanCheck": "回执/P-204/check-p204-todayplan-v02.mjs"
+  },
+  "sharedVerification": {
+    "commands": [
+      {
+        "command": "node 回执/P-201/check-today-plan.mjs",
+        "result": "PASS todayPlan 三处同数：items=2 minutes=30/30（v0.1示例）；phasePack 示例 items=1 minutes=10/25（R4/phasePack）；全顺延日示例 items=0 deferred=1（R4/CAPACITY，无 overflow）；空窗日示例 items=0 deferred=0 emptyState=NO_NEXT_UNIT_SINGLE_SLICE；反向对照 4 项均报错",
+        "exitCode": 0
+      },
+      {
+        "command": "node 回执/P-208/check-stage-pack-v01.mjs",
+        "result": "PASS stage-pack v0.1：slice=SX-4-4，units=2，nextUnit=SX-4-5（firstTask=SX-4-5-read），v0 旧例兼容",
+        "exitCode": 0
+      },
+      {
+        "command": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs",
+        "result": "PASS 六科运行卡草案字段齐全、links 与 P-205 v1.1 一致、来源路径全部存在、无编造 id",
+        "exitCode": 0
+      },
+      {
+        "command": "node 回执/P-200/check-p210-interface-closeout.mjs",
+        "result": "PASS 六节 52（21/17/1/13）·题卡映射已确认 0/6 / 候选 12 · 六科缺口/owner/验收命令齐全",
+        "exitCode": 0
+      },
+      {
+        "command": "node 回执/P-210/check-four-subjects.mjs",
+        "result": "PASS 四科学习节只读样板：map 四节存在；HX-1-2=9 全待修、SW-1-2=5 全待修；语英 0 条如实；实验挂接有据",
+        "exitCode": 0
+      },
+      {
+        "command": "node 回执/P-200/check-p210-question-card-map.mjs",
+        "result": "PASS 6 节 / 12 个候选 / 直接命中 0（全部为建议，不改 exam-structured）",
+        "exitCode": 0
+      },
+      {
+        "command": "node 回执/P-206/check-exam-structured.mjs",
+        "result": "check-exam-structured: PASS（通过 60 / 共 60，失败 0）；records=825；slices=7896；templateParts=1796；meta.stats.stepsSingle=99；E04 文本块=40293；maxBlock=118；超阈值块=0",
+        "exitCode": 0
+      }
+    ],
+    "p201ContractVersion": "v0.4",
+    "p208StagePackScope": {
+      "SX": {"core": ["SX-4-4"], "safe": ["SX-4-5"]},
+      "WL": {"core": ["WL-3-4"], "safe": []},
+      "HX": {"core": [], "safe": []},
+      "SW": {"core": [], "safe": []},
+      "YW": "not listed in scope.sections",
+      "YY": "not listed in scope.sections"
+    },
+    "p208WeekPlanUnits": ["SX-4-4"],
+    "p201ExampleContainedSection": "SX-4-4",
+    "p205MapSummary": {
+      "version": "v1.1",
+      "linksTotal": 52,
+      "可用": 21,
+      "待修": 17,
+      "待接": 1,
+      "无配套": 13
+    }
+  },
+  "examChainVerification": {
+    "schema": "shouzhong/p200/p210-exam-chain-verification/v1",
+    "status": "外部待闭",
+    "conclusion": "P-206 回填 29 条已落官方且 check-exam-structured 60/60；但 825 条 exam-structured 记录字段仅有 schema,id,cardId,name,subject,boardId,source,original,flags,fields,reviewStatus，无 questionId/sectionId/questionRef/examIds/questionCardMap 任一映射字段；content/knowledge 下不存在 question-card-map.json；题卡直接命中 0/6，12 条候选全部 reviewStatus=待核。六科 exam chain 均未通，不得写成已通；统一列外部待闭，owner=P-206/P-300/P-401。",
+    "p206BackfillApplied": true,
+    "officialCheck": "PASS 60/60（失败 0）",
+    "records": 825,
+    "subjectRecordCounts": {
+      "YW": 46,
+      "SX": 76,
+      "YY": 68,
+      "WL": 363,
+      "HX": 15,
+      "SW": 251,
+      "unassigned": 6
+    },
+    "meta": {
+      "extractorVersion": "v0.3",
+      "version": "0.2.0",
+      "totalRecords": 825,
+      "slicesTotal": 7896,
+      "templateParts": 1796,
+      "stepsSingle": 99,
+      "textBlockTotal": 40293,
+      "maxBlock": 118,
+      "over120": 0,
+      "metaSha256": "65c5cb7630c66079c9684ec2c578ce3d0931f10697b9901c35c159a5336f9f4b",
+      "schemaSha256": "a0a36443f816beb58cc81e854fdd56787debc19c4a37e73d4846873de11d304a"
+    },
+    "linkageCheck": {
+      "recordsChecked": 825,
+      "linkageFieldsChecked": ["questionId", "sectionId", "questionRef", "examIds", "questionCardMap"],
+      "recordsWithAnyLinkageField": 0,
+      "questionCardMapFileExists": false,
+      "questionCardMapExpectedPath": "content/knowledge/exam-structured/question-card-map.json",
+      "directHitNow": "0/6"
+    },
+    "candidateMappings": {
+      "total": 12,
+      "primary": 6,
+      "secondary": 6,
+      "confirmed": 0,
+      "reviewStatus": "全部待核",
+      "examplesMissing": 6,
+      "primaryExamplesMissing": 3,
+      "note": "12 条全部来自 P-200 题卡映射建议-草案，未写入 exam-structured 或正式映射表；不得把候选当已确认。"
+    },
+    "perSubject": [
+      {"sectionId": "YW-1-1", "projectId": "P-211", "confirmed": false, "usableAfterBackfill": false, "status": "外部待闭", "candidates": ["P206-EXAM-0737"], "primary": "P206-EXAM-0737", "primaryExamplesMissing": false, "reason": "无 questionId/sectionId 映射；候选 P206-EXAM-0737 为通用情境化名句默写，reviewStatus=待核，样例题在隔离区未准入"},
+      {"sectionId": "YY-0-2", "projectId": "P-213", "confirmed": false, "usableAfterBackfill": false, "status": "外部待闭", "candidates": ["P206-EXAM-0762", "P206-EXAM-0760"], "primary": "P206-EXAM-0762", "primaryExamplesMissing": true, "reason": "无 questionId/sectionId 映射；候选 2 条 strength=weak、primary 缺 examples，reviewStatus=待核；样例题在隔离区未准入"},
+      {"sectionId": "SX-4-4", "projectId": "P-212", "confirmed": false, "usableAfterBackfill": false, "status": "外部待闭", "candidates": ["P206-EXAM-0294", "P206-EXAM-0311", "P206-EXAM-0317"], "primary": "P206-EXAM-0294", "primaryExamplesMissing": false, "reason": "无 questionId/sectionId 映射；TEXTBOOK-SX-57 为 active 但无 exam-chain 记录；候选 3 条仅建议、reviewStatus=待核"},
+      {"sectionId": "WL-3-4", "projectId": "P-214", "confirmed": false, "usableAfterBackfill": false, "status": "外部待闭", "candidates": ["P206-EXAM-0380", "P206-EXAM-0344"], "primary": "P206-EXAM-0380", "primaryExamplesMissing": false, "reason": "无 questionId/sectionId 映射；样例题 needs-repair 且无 exam-chain 记录；候选 2 条仅建议、reviewStatus=待核"},
+      {"sectionId": "HX-1-2", "projectId": "P-215", "confirmed": false, "usableAfterBackfill": false, "status": "外部待闭", "candidates": ["P206-EXAM-0004", "P206-EXAM-0005"], "primary": "P206-EXAM-0004", "primaryExamplesMissing": true, "reason": "无 questionId/sectionId 映射；样例题在隔离区未准入；候选 primary 缺 examples、reviewStatus=待核"},
+      {"sectionId": "SW-1-2", "projectId": "P-216", "confirmed": false, "usableAfterBackfill": false, "status": "外部待闭", "candidates": ["P206-EXAM-0085", "P206-EXAM-0059"], "primary": "P206-EXAM-0085", "primaryExamplesMissing": true, "reason": "无 questionId/sectionId 映射；样例题在隔离区未准入；候选 primary 缺 examples、reviewStatus=待核"}
+    ]
+  },
+  "summary": {
+    "subjects": 6,
+    "interfaceCells": 24,
+    "cellStatusCounts": {"已闭": 1, "可闭": 6, "外部待闭": 17},
+    "byInterface": {
+      "today": {"已闭": 1, "可闭": 0, "外部待闭": 5},
+      "learningSection": {"已闭": 0, "可闭": 6, "外部待闭": 0},
+      "evidence": {"已闭": 0, "可闭": 0, "外部待闭": 6},
+      "review": {"已闭": 0, "可闭": 0, "外部待闭": 6}
+    },
+    "examChainConfirmed": 0,
+    "examChainTotal": 6,
+    "examChainUsableAfterBackfill": 0,
+    "objectivelyUsableEvidenceSubjects": 0,
+    "realNextDayReadySubjects": 0,
+    "subjectFirstRunStatus": "P-211—P-216 全部 status=进行中，updatedAt=2026-12-29，workItems 全部待启动；首棒回执已交，P-212/P-214 为运行样板，其余四科为只读样板，均未冒充完成。",
+    "closableInThisWindow": [
+      "六科学习节运行卡草案 v0.1（6 份齐，check-run-cards PASS）与对应验收命令",
+      "六科今日/学习节/证据/回炉最小可执行接口单（本清单 JSON）",
+      "P-206 exam chain 只读核验结论（P-206 回填已落官方，但无 questionId 映射，0/6 未通）",
+      "P-201 v0.4、P-208 v0.1、P-205 v1.1、P-203/P-204 候选层既有契约与只读验收命令引用"
+    ]
+  },
+  "subjects": [
+    {
+      "projectId": "P-211",
+      "sectionId": "YW-1-1",
+      "subject": "YW",
+      "subjectName": "语文",
+      "sectionTitle": "沁园春·长沙",
+      "book": "必修上册",
+      "state": {"status": "进行中", "updatedAt": "2026-12-29", "workItemsStatus": "全部待启动", "lastReceipt": "回执/P-211/20261229-P211首棒-只读样板回执.md"},
+      "firstRun": {"mode": "只读样板", "receipt": "回执/P-211/20261229-P211首棒-只读样板回执.md", "checkCommand": "node 回执/P-210/check-four-subjects.mjs", "checkResult": "PASS"},
+      "sample": {"questionId": "deepen-KK.v1.json#items[57]", "title": "沁园春长沙名句默写", "status": "quarantine", "source": "content/quarantine/quiz/deepen-KK.v1.json", "index": 57},
+      "questionMap": {"total": 0, "active": 0, "needsRepair": 0},
+      "links": {"total": 4, "可用": 1, "待修": 0, "待接": 0, "无配套": 3},
+      "gaps": [
+        {"id": "YW-1-1-G01", "kind": "no-question-map-entry", "owner": "P-402 / P-401 / P-206"},
+        {"id": "YW-1-1-G02", "kind": "no-types-definition", "owner": "P-206 / P-402"},
+        {"id": "YW-1-1-G03", "kind": "candidate-in-quarantine", "owner": "P-400 / P-401 / P-206"}
+      ],
+      "runCardDraft": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/YW-1-1-学习节运行卡.md",
+      "examChain": {"status": "外部待闭", "confirmed": false, "usableAfterBackfill": false, "directHitNow": false, "primary": "P206-EXAM-0737", "candidates": ["P206-EXAM-0737"], "note": "无 questionId 映射，候选仅为建议；不得写成已通"},
+      "interfaces": {
+        "today": {
+          "label": "今日",
+          "status": "外部待闭",
+          "statusReason": "P-201 v0.4 契约可复用，但 P-208 阶段包 scope 不含 YW（无 core/safe），weekPlan 仅 SX-4-4，todayPlan 示例仅 SX-4-4；YW-1-1 未入排程，且 P-202 运行态未启动。",
+          "closed": [
+            {"id": "YW-TODAY-C1", "kind": "契约", "path": "回执/P-201/todayPlan-contract-v0.4.md", "evidence": "P-201 契约 v0.4 已发布；check-today-plan PASS（含空窗日 emptyState 规则）", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "YW-TODAY-W1", "kind": "接口单", "path": "本文件 subjects[YW-1-1].interfaces.today.minimalInterfaceOrders[0]", "description": "P-200 已给 P-208/P-201 最小可执行接口单（scope 加入 YW-1-1、weekPlan 增加 YW-1-1、生成 todayPlan 样本），本窗只出提案不改官方阶段包", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs（契约回归）；P-208 扩 scope 后复跑 node 回执/P-208/check-stage-pack-v01.mjs"}
+          ],
+          "externalPending": [
+            {"id": "YW-TODAY-E1", "owner": "P-208", "gapType": "interface", "gap": "stage-pack.scope.sections 无 YW，weekPlan.units 只有 SX-4-4；YW-1-1 未进入今日排程。", "unblockCondition": "P-208 正式把 YW-1-1 加入 scope.sections.YW.core 与 weekPlan，并更新阶段包示例/校验。"},
+            {"id": "YW-TODAY-E2", "owner": "P-201", "gapType": "interface", "gap": "todayPlan 无 YW-1-1 示例/实际输出；仅有共享契约与 SX-4-4 示例。", "unblockCondition": "P-201 基于 v0.4 产出 YW-1-1 的 todayPlan 样本并通过 check-today-plan.mjs 同类校验。"},
+            {"id": "YW-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "应用今日页未实跑消费 YW-1-1 todayPlan；P-201 实跑未核。", "unblockCondition": "主线合入 todayPlan 消费并回传应用实跑截图/日志。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-YW-TODAY-01", "owner": "P-208 → P-201", "request": "在 stage-pack v0.1 中新增 scope.sections.YW={core:[\"YW-1-1\"],safe:[]} 且 weekPlan.units 加入 YW-1-1；P-201 据此产出含 unitId=YW-1-1、reasonCode=R3、source=slice 的 todayPlan 最小样本。", "expectedArtifact": "P-208 更新阶段包示例；P-201 回执/P-201 下 YW-1-1 todayPlan 样本 JSON", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs", "acceptanceCriteria": "items 至少 1 条且 taskId/unitId/title/reasonCode/minutes 齐全、分钟不超 capacityMin、source.id/version 非空；P-208 scope 含 YW-1-1。"}
+          ]
+        },
+        "learningSection": {
+          "label": "学习节",
+          "status": "可闭",
+          "statusReason": "P-200 侧运行卡草案 v0.1 已备且 check-run-cards PASS；P-205 正式 v1.1 映射 YW 4 条（1 可用/0 待修/0 待接/3 无配套）一致；正式落回 P-211 与 P-202 运行态、内容治理属外部待办，不冒充已闭。",
+          "closed": [
+            {"id": "YW-LEARN-C1", "kind": "只读事实", "path": "回执/P-205/unitId-targetId-map.v1.1.json", "evidence": "YW-1-1 links=4（可用1/待修0/待接0/无配套3），P-205 正式 v1.1 已落盘", "result": "PASS"},
+            {"id": "YW-LEARN-C2", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/YW-1-1-学习节运行卡.md", "evidence": "运行卡草案字段齐全、来源路径存在、无编造 id；check-run-cards PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "YW-LEARN-W1", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/YW-1-1-学习节运行卡.md", "description": "运行卡草案 v0.1 可交 P-211 确认后落回回执/P-211；本窗不改官方回执", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"},
+            {"id": "YW-LEARN-W2", "kind": "验收命令", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "description": "六科联合验收命令已实跑 PASS；P-211 落盘后按同一校验器复核 YW-1-1", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"}
+          ],
+          "externalPending": [
+            {"id": "YW-LEARN-E1", "owner": "P-211", "gapType": "handoff", "gap": "运行卡仍为草案 v0.1，未落回 回执/P-211/，workItems 全部待启动。", "unblockCondition": "P-211 下一棒确认并落回运行卡，回写 workItems。"},
+            {"id": "YW-LEARN-E2", "owner": "P-202", "gapType": "runtime", "gap": "P-202 状态=待启动，学习节/跟课学/收口未实跑。", "unblockCondition": "P-202 提供学习节运行态契约与实跑证据。"},
+            {"id": "YW-LEARN-E3", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "question-map 0 条、types 无 YW-1-1、样例题在隔离区，学习节客观练习无内容。", "unblockCondition": "P-400 准入样例题；P-402/P-401 补 question-map 与题型定义并准入。"},
+            {"id": "YW-LEARN-E4", "owner": "P-205 / P-303 / P-317", "gapType": "content", "gap": "links 3 条无配套（仅 1 条可用外链资源）；无语文实验/模型/学科工具。", "unblockCondition": "P-205 跟踪；P-303 补工具参数/条目；P-317 补外部资源或明确降级。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-YW-LEARN-01", "owner": "P-211（主）/ P-205 / P-206", "request": "P-211 确认并落回 YW-1-1 运行卡 v1；P-206 在题卡映射表确认/否决 P206-EXAM-0737；P-205 保持 links 与 v1.1 一致并跟踪 3 无配套缺口。", "expectedArtifact": "回执/P-211 YW-1-1 学习节运行卡（cardStatus=确认/v1）", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "acceptanceCriteria": "运行卡含标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单；links 与 P-205 v1.1 逐行一致；无编造 id。"}
+          ]
+        },
+        "evidence": {
+          "label": "证据",
+          "status": "外部待闭",
+          "statusReason": "YW-1-1 question-map 0 条、无 active 客观题；样例题在隔离区未准入；P-203 objective-attempt 接口为候选层未合主线；examChain 0/6 无 questionId 映射。",
+          "closed": [
+            {"id": "YW-EVID-C1", "kind": "只读事实", "path": "content/learning/question-map.json", "evidence": "secId=YW-1-1 条目 0，active=0；无可用客观证据样本", "result": "PASS（0 条如实）"},
+            {"id": "YW-EVID-C2", "kind": "契约", "path": "回执/P-203/candidates/objective-attempt.mjs", "evidence": "P-203 候选参考实现存在（objective_attempt 判定/写入纯函数，归档只读，未合主线）", "result": "归档候选"}
+          ],
+          "closable": [
+            {"id": "YW-EVID-W1", "kind": "接口单", "path": "本文件 subjects[YW-1-1].interfaces.evidence.minimalInterfaceOrders[0]", "description": "本窗给 P-400/P-402/P-401/P-206 的最小证据与题卡映射接口单；不越权改 question-map/exam-structured", "acceptanceCommand": "node 回执/P-200/check-p210-question-card-map.mjs；后续 question-map 条目出现后 node 回执/P-210/check-four-subjects.mjs 复核"},
+            {"id": "YW-EVID-W2", "kind": "验收命令", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "description": "证据字段当前如实为 none/[]/未提供，验收命令可复跑确认未编造客观样本", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"}
+          ],
+          "externalPending": [
+            {"id": "YW-EVID-E1", "owner": "P-400 / P-401", "gapType": "content", "gap": "样例题 deepen-KK.v1.json#items[57] 仅在隔离区；question-map 0 条。", "unblockCondition": "P-400 准入样例题或 P-402/P-401 补题并写入 question-map active。"},
+            {"id": "YW-EVID-E2", "owner": "P-402 / P-401 / P-206", "gapType": "content", "gap": "无 YW-1-1 题型定义（types.json 无本节）。", "unblockCondition": "P-206/P-402 补题型定义，P-401 准入后再挂 evidence。"},
+            {"id": "YW-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "gap": "exam chain 无 questionId/sectionId 映射；P206-EXAM-0737 仅候选待核且非专属。", "unblockCondition": "P-206/P-300 确认 question-card-map.json 题级映射并复核；题未准入前不得写成已通。"},
+            {"id": "YW-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "P-203 objective-attempt 候选参考实现未合入应用，真实答题证据未写入。", "unblockCondition": "主线合入 objective_attempt 写入与 E04 判分，回传真实 attempt 证据。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-YW-EVID-01", "owner": "P-400 → P-402/P-401 → P-206/P-300", "request": "先由 P-400 裁定样例题准入；P-402/P-401 将其挂入 question-map（status=active、结构化字段齐全）并补题型定义；P-206/P-300 在 question-card-map.json 登记 questionId=deepen-KK.v1.json#items[57] 的 examId/primaryExamId/status/evidence；P-401 按 objective-attempt 契约接收答题写入。", "expectedArtifact": "question-map active 条目 + types 定义 + question-card-map.json 正式映射", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs；本目录 check 脚本复跑", "acceptanceCriteria": "question-map 该节 active≥1；objective.sampleIds 非空；question-card-map.json 存在且该 questionId 有 primaryExamId 且 status=confirmed；无 questionId 映射时仍保持 0/6 未通。"}
+          ]
+        },
+        "review": {
+          "label": "回炉",
+          "status": "外部待闭",
+          "statusReason": "YW 无 active 客观题与真实 attempt，dueQueue 为空；P-204 relearn-path 为归档候选未合应用；P-201 v0.4 emptyState 与 P-204 候选映射待主线对齐；真实次日未复现。",
+          "closed": [
+            {"id": "YW-REV-C1", "kind": "契约", "path": "回执/P-204/relearn-path.mjs", "evidence": "P-204 回炉候选 relearn-path.mjs 与 toTodayPlanItems 存在（归档候选，未合主线）", "result": "候选层"},
+            {"id": "YW-REV-C2", "kind": "接口", "path": "回执/P-204/todayPlan-回炉接口对接.md", "evidence": "dueQueue→todayPlan items 映射接口已写（R1/R2→dueQueue；候选对 P-201 v0.2）", "result": "候选层"}
+          ],
+          "closable": [
+            {"id": "YW-REV-W1", "kind": "接口单", "path": "本文件 subjects[YW-1-1].interfaces.review.minimalInterfaceOrders[0]", "description": "本窗给出 P-401 主线合入 P-204 候选 + 使用 YW 真实证据触发 dueQueue 的最小接口单；不改 P-204 归档文件", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-201/check-today-plan.mjs"},
+            {"id": "YW-REV-W2", "kind": "验收命令", "path": "回执/P-204/check-nextday-ready.mjs", "description": "真实次日只读检查脚本现为 NOT_READY；作为外部待闭是否解除的只读验收命令", "acceptanceCommand": "node 回执/P-204/check-nextday-ready.mjs"}
+          ],
+          "externalPending": [
+            {"id": "YW-REV-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "YW 无 active 客观题与真实答题 attempt，无错题进入 dueQueue。", "unblockCondition": "先完成 YW 证据接口单（样例题准入 + question-map active），再由应用产生真实错题。"},
+            {"id": "YW-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "gap": "P-204 relearn-path 候选未合入应用；P-201 v0.4 emptyState 与 P-204 v0.2 映射未对齐。", "unblockCondition": "主线合入 P-204 候选并完成 v0.4 空窗日/R2/R4 映射回归；P-204/P-201 出具对齐说明。"},
+            {"id": "YW-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "无真实次日证据：check-nextday-ready 为 NOT_READY，应用未产生 YW 次日 dueQueue。", "unblockCondition": "真实次日走查回传 attempt/relearn 记录与今日页截图。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-YW-REV-01", "owner": "P-401 / 主线（消费 P-203/P-204/P-201）", "request": "在主线合入 P-203 objective-attempt 与 P-204 relearn-path；对 YW-1-1 用至少 1 道 active 客观题产生答错 attempt，次日由 toTodayPlanItems 生成 R1/R2 dueQueue 项，并保持 P-201 v0.4 emptyState 合法。", "expectedArtifact": "应用真实 attempt + 次日 todayPlan dueQueue 项 + check-nextday-ready 结果", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs", "acceptanceCriteria": "check-relearn-path/check-p204-todayplan-v02 PASS；check-nextday-ready 由 NOT_READY 转 READY 或给出真实日期记录；YW dueQueue 至少 1 条且 todayPlan 不超容。"}
+          ]
+        }
+      }
+    },
+    {
+      "projectId": "P-212",
+      "sectionId": "SX-4-4",
+      "subject": "SX",
+      "subjectName": "数学",
+      "sectionTitle": "4.4 对数函数",
+      "book": "必修第一册",
+      "state": {"status": "进行中", "updatedAt": "2026-12-29", "workItemsStatus": "全部待启动", "lastReceipt": "回执/P-212/20261229-P212首棒-回执.md"},
+      "firstRun": {"mode": "运行样板", "receipt": "回执/P-212/20261229-P212首棒-回执.md", "checkCommand": "node 回执/P-212/check-math-sample.mjs", "checkResult": "PASS（38 题，active 29/待修 9）"},
+      "sample": {"questionId": "TEXTBOOK-SX-57", "title": "4.4 对数函数 习题 第1题（求定义域）", "status": "active", "source": "content/quiz/banks/textbook-SX.json", "questionMapStatus": "active"},
+      "questionMap": {"total": 38, "active": 29, "needsRepair": 9},
+      "links": {"total": 5, "可用": 2, "待修": 2, "待接": 1, "无配套": 0},
+      "gaps": [
+        {"id": "SX-4-4-G01", "kind": "no-exam-chain", "owner": "P-206"},
+        {"id": "SX-4-4-G02", "kind": "needs-repair-items", "owner": "P-402 / P-401"}
+      ],
+      "runCardDraft": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/SX-4-4-学习节运行卡.md",
+      "examChain": {"status": "外部待闭", "confirmed": false, "usableAfterBackfill": false, "directHitNow": false, "primary": "P206-EXAM-0294", "candidates": ["P206-EXAM-0294", "P206-EXAM-0311", "P206-EXAM-0317"], "note": "TEXTBOOK-SX-57 为 active 且无 exam-chain intent/path/skill 记录；无 questionId 映射；候选 3 条仅建议；不得写成已通"},
+      "interfaces": {
+        "today": {
+          "label": "今日",
+          "status": "已闭",
+          "statusReason": "P-201 v0.4 契约、P-208 阶段包 scope（SX core=SX-4-4，weekPlan= SX-4-4，slice=SX-4-4）与 todayPlan 示例（2 条 SX-4-4 R3 任务，30/30 分钟）均存在且 check-today-plan/check-stage-pack PASS；接口层已闭。应用实跑仍属 P-401 外部依赖。",
+          "closed": [
+            {"id": "SX-TODAY-C1", "kind": "契约", "path": "回执/P-201/todayPlan-contract-v0.4.md", "evidence": "todayPlan 契约 v0.4；check-today-plan PASS", "result": "PASS"},
+            {"id": "SX-TODAY-C2", "kind": "样本", "path": "回执/P-201/todayPlan.example.json", "evidence": "items=2（unitId=SX-4-4，taskId=SX-4-4-read/SX-4-4-drill，reasonCode=R3，minutes=10+20=30/30）", "result": "PASS"},
+            {"id": "SX-TODAY-C3", "kind": "契约", "path": "回执/P-208/stage-pack.example.v0.1.json", "evidence": "scope.sections.SX.core=[SX-4-4]，safe=[SX-4-5]，weekPlan.units=[SX-4-4]，slice=SX-4-4，nextUnit=SX-4-5；check-stage-pack-v01 PASS", "result": "PASS"}
+          ],
+          "closable": [],
+          "externalPending": [
+            {"id": "SX-TODAY-E1", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "应用今日页未实跑消费 SX-4-4 todayPlan；P-201 生成器实跑未核。", "unblockCondition": "主线合入 todayPlan 消费并回传 SX-4-4 今日页实跑截图/日志。"},
+            {"id": "SX-TODAY-E2", "owner": "P-202", "gapType": "runtime", "gap": "P-202 状态=待启动；学习节/收口未实跑。" , "unblockCondition": "P-202 给出学习节运行态实跑证据。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-SX-TODAY-01", "owner": "P-401 / 主线（消费 P-201 v0.4 + P-208 v0.1）", "request": "用既有 P-208 SX-4-4 阶段包调用 P-201 todayPlan，按 todayPlan.example.json 同形输出 SX-4-4 今日计划并在今日页消费；接入 P-204 toTodayPlanItems 的 R1/R2/R4 映射。", "expectedArtifact": "应用今日页实跑截图/日志 + todayPlan JSON 样本", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs", "acceptanceCriteria": "todayPlan 字段/枚举/分钟/空窗日规则通过 P-201 v0.4 校验；SX-4-4 至少 1 条可执行任务；不超 capacityMin。"}
+          ]
+        },
+        "learningSection": {
+          "label": "学习节",
+          "status": "可闭",
+          "statusReason": "P-200 运行卡草案 v0.1 已备且 check-run-cards PASS；首棒有运行样板与 check-math-sample PASS（38 题，active 29/待修 9）；P-205 v1.1 links=5（2/2/1/0）一致；正式落回 P-212、P-202 运行态与待修题归外部 owner。",
+          "closed": [
+            {"id": "SX-LEARN-C1", "kind": "样本", "path": "回执/P-212/数学学习节样板-SX-4-4.md", "evidence": "P-212 首棒运行样板；check-math-sample.mjs PASS（38 题，active 29/待修 9）", "result": "PASS"},
+            {"id": "SX-LEARN-C2", "kind": "只读事实", "path": "回执/P-205/unitId-targetId-map.v1.1.json", "evidence": "SX-4-4 links=5（可用2/待修2/待接1/无配套0）", "result": "PASS"},
+            {"id": "SX-LEARN-C3", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/SX-4-4-学习节运行卡.md", "evidence": "六科运行卡草案字段齐全、来源存在；check-run-cards PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "SX-LEARN-W1", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/SX-4-4-学习节运行卡.md", "description": "运行卡草案 v0.1 交 P-212 确认后落回回执/P-212；P-212 首棒运行样板可复用", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"},
+            {"id": "SX-LEARN-W2", "kind": "验收命令", "path": "回执/P-212/check-math-sample.mjs", "description": "P-212 首棒运行样板验收命令，已 PASS", "acceptanceCommand": "node 回执/P-212/check-math-sample.mjs"}
+          ],
+          "externalPending": [
+            {"id": "SX-LEARN-E1", "owner": "P-212", "gapType": "handoff", "gap": "运行卡仍为草案 v0.1，未落回 回执/P-212/，workItems 全部待启动。", "unblockCondition": "P-212 下一棒确认并落回运行卡，回写 workItems。"},
+            {"id": "SX-LEARN-E2", "owner": "P-202", "gapType": "runtime", "gap": "P-202 待启动，学习节运行态未实跑。", "unblockCondition": "P-202 提供学习节/跟课学/收口实跑证据。"},
+            {"id": "SX-LEARN-E3", "owner": "P-402 / P-401", "gapType": "content", "gap": "9 条 needs-repair（missing-answer、missing-solution）；样板题 TEXTBOOK-SX-57 为 29 条 active 之一。", "unblockCondition": "P-402 修复 9 条，P-401 复核准入后更新 question-map。"},
+            {"id": "SX-LEARN-E4", "owner": "P-303 / P-301 / P-315", "gapType": "content", "gap": "links 待修 2（graph preset=log、formula q=对数函数）、待接 1（数学演示.html#explog 未登记工具条目）。", "unblockCondition": "P-303/P-301 落地参数透传与工具登记，P-315 保持锚点，再复跑链接校验。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-SX-LEARN-01", "owner": "P-212（主）/ P-401 / P-206", "request": "P-212 确认并落回 SX-4-4 运行卡 v1；P-401 按 P-203 25 道客观候选验收结论推进合入 active（若主线排期）；P-206/P-300 确认 SX-4-4 题卡映射。", "expectedArtifact": "回执/P-212 学习节运行卡（cardStatus=确认/v1）+ 更新后的 links/evidence", "acceptanceCommand": "node 回执/P-212/check-math-sample.mjs；node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "acceptanceCriteria": "运行卡字段齐全；links 与 P-205 v1.1 逐行一致；active 题数、needs-repair 数如实；无编造 id。"}
+          ]
+        },
+        "evidence": {
+          "label": "证据",
+          "status": "外部待闭",
+          "statusReason": "SX-4-4 有 38 条 question-map（active 29 全为教材主观题，needs-repair 9），无 auto 客观样本；P-203 25 道客观候选尚未合入 active；examChain 无 questionId 映射，TEXTBOOK-SX-57 仍无 exam-chain 记录。",
+          "closed": [
+            {"id": "SX-EVID-C1", "kind": "只读事实", "path": "content/learning/question-map.json", "evidence": "secId=SX-4-4 共 38 条：active 29（教材主观题）、needs-repair 9；TEXTBOOK-SX-57=active", "result": "PASS（事实）"},
+            {"id": "SX-EVID-C2", "kind": "契约", "path": "回执/P-203/candidates/objective-attempt.mjs", "evidence": "P-203 objective-attempt 候选参考实现存在（归档只读；25 道 SX-4-4 客观候选在 sx44-objective-samples-20plus.json，未合 active）", "result": "归档候选"}
+          ],
+          "closable": [
+            {"id": "SX-EVID-W1", "kind": "接口单", "path": "本文件 subjects[SX-4-4].interfaces.evidence.minimalInterfaceOrders[0]", "description": "本窗给出 P-401/P-203/P-206 的最小接口单：25 道候选合入 active、question-card-map 确认、证据写入主线", "acceptanceCommand": "node 回执/P-203/check-samples.mjs；node 回执/P-200/check-p210-question-card-map.mjs"},
+            {"id": "SX-EVID-W2", "kind": "验收命令", "path": "回执/P-203/check-samples.mjs", "description": "P-203 候选客观题校验脚本（已有 PASS 记录，作为合入前回归）", "acceptanceCommand": "node 回执/P-203/check-samples.mjs"}
+          ],
+          "externalPending": [
+            {"id": "SX-EVID-E1", "owner": "P-401 / 主线 / P-203", "gapType": "content", "gap": "P-203 25 道客观候选未合入 active，question-map 无 reviewStatus/客观样本可挂。", "unblockCondition": "P-401/主线按合入清单将 25 道合入 active 并回写正式题号；P-203 交付已归档。"},
+            {"id": "SX-EVID-E2", "owner": "P-402 / P-401", "gapType": "content", "gap": "SX-4-4 9 条 needs-repair（missing-answer、missing-solution）。", "unblockCondition": "P-402 修复、P-401 复核后 question-map status 转 active。"},
+            {"id": "SX-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "gap": "TEXTBOOK-SX-57 无 exam-chain intent/path/skill 记录；exam-structured 无 questionId 映射；候选 3 条待核。", "unblockCondition": "P-206/P-300 登记 question-card-map.json 映射（主挂 P206-EXAM-0294），P-401 合入 exam-chain 消费。"},
+            {"id": "SX-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "P-203 objective-attempt 未合入应用，真实答题证据未写入。", "unblockCondition": "主线合入 E04/E05 实现并回传真实 attempt 证据。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-SX-EVID-01", "owner": "P-401/主线 → P-206/P-300", "request": "P-401 主线合入 P-203 25 道客观候选到 active 并写 question-map；P-206/P-300 在 question-card-map.json 确认 TEXTBOOK-SX-57 的 primaryExamId=P206-EXAM-0294（可选副卡 0311/0317）；P-401 合入 objective-attempt 写入真实 attempt。", "expectedArtifact": "question-map active 客观条目 + question-card-map.json 正式映射 + 真实 objective_attempt 样例", "acceptanceCommand": "node 回执/P-203/check-samples.mjs；node 回执/P-200/check-p210-question-card-map.mjs；本目录 check 脚本复跑", "acceptanceCriteria": "SX-4-4 active 客观题≥1；question-card-map 对 TEXTBOOK-SX-57 有 confirmed 映射；objective.sampleIds 非空；真实 attempt 可由 E04 判定；无 questionId 映射不得写 exam chain 已通。"}
+          ]
+        },
+        "review": {
+          "label": "回炉",
+          "status": "外部待闭",
+          "statusReason": "SX-4-4 尚无 active 客观题（25 道仅候选）与真实 attempt，dueQueue 为空；P-204 relearn-path 为归档候选未合主线；P-201 v0.4 与 P-204 映射待对齐；真实次日未复现。",
+          "closed": [
+            {"id": "SX-REV-C1", "kind": "契约", "path": "回执/P-204/relearn-path.mjs", "evidence": "P-204 relearn-path.mjs 与 toTodayPlanItems 存在（归档候选，未合主线）", "result": "候选层"},
+            {"id": "SX-REV-C2", "kind": "接口", "path": "回执/P-204/todayPlan-回炉接口对接.md", "evidence": "P-204→P-201 dueQueue 映射文档存在；P-204 候选消费 P-203 25 道端到端测试 80/80 记录", "result": "候选层"}
+          ],
+          "closable": [
+            {"id": "SX-REV-W1", "kind": "接口单", "path": "本文件 subjects[SX-4-4].interfaces.review.minimalInterfaceOrders[0]", "description": "本窗给出主线合入 P-203+P-204 并用 SX-4-4 25 道候选产生真实错题的最小接口单", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-201/check-today-plan.mjs"},
+            {"id": "SX-REV-W2", "kind": "验收命令", "path": "回执/P-204/check-nextday-ready.mjs", "description": "真实次日只读检查现为 NOT_READY；作为解除外部待闭的验收命令", "acceptanceCommand": "node 回执/P-204/check-nextday-ready.mjs"}
+          ],
+          "externalPending": [
+            {"id": "SX-REV-E1", "owner": "P-401 / 主线 / P-203", "gapType": "content", "gap": "25 道客观候选未合入 active，无真实答错 attempt 进入 dueQueue。", "unblockCondition": "完成 SX 证据接口单后，用至少 1 道 active 客观题产生错题。"},
+            {"id": "SX-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "gap": "P-204 回炉候选未合应用；P-201 v0.4 emptyState 与 P-204 候选映射未对齐。", "unblockCondition": "主线合入 P-204 候选，P-204/P-201 出具 v0.4 对齐与回归说明。"},
+            {"id": "SX-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "真实次日未复现（check-nextday-ready NOT_READY）。", "unblockCondition": "真实次日走查回传 attempt/relearn 记录与今日页截图。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-SX-REV-01", "owner": "P-401/主线（消费 P-203/P-204/P-201）", "request": "将 P-203 25 道候选按合入清单落 active，合入 P-204 relearn-path；在 SX-4-4 产生 1 条答错 objective_attempt，次日生成 R1/R2 dueQueue 并映射到 todayPlan，保持 P-201 v0.4 emptyState 规则。", "expectedArtifact": "应用真实 attempt + 次日 dueQueue/todayPlan 项 + check-nextday-ready 结果", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs", "acceptanceCriteria": "两个候选校验 PASS；check-nextday-ready 转 READY 或给出真实日期证据；SX-4-4 次日 dueQueue 有 R1/R2 项且 todayPlan 合法。"}
+          ]
+        }
+      }
+    },
+    {
+      "projectId": "P-213",
+      "sectionId": "YY-0-2",
+      "subject": "YY",
+      "subjectName": "英语",
+      "sectionTitle": "Reading and Thinking",
+      "book": "必修第一册",
+      "state": {"status": "进行中", "updatedAt": "2026-12-29", "workItemsStatus": "全部待启动", "lastReceipt": "回执/P-213/20261229-P213首棒-只读样板回执.md"},
+      "firstRun": {"mode": "只读样板", "receipt": "回执/P-213/20261229-P213首棒-只读样板回执.md", "checkCommand": "node 回执/P-210/check-four-subjects.mjs", "checkResult": "PASS"},
+      "sample": {"questionId": "QJ-YY-YD-002-01", "title": "First Impressions — Han Jing 第一天结束时的感受", "status": "quarantine", "source": "content/quarantine/quiz/quiz.json"},
+      "questionMap": {"total": 0, "active": 0, "needsRepair": 0},
+      "links": {"total": 4, "可用": 0, "待修": 0, "待接": 0, "无配套": 4},
+      "gaps": [
+        {"id": "YY-0-2-G01", "kind": "no-question-map-entry", "owner": "P-402 / P-401 / P-206"},
+        {"id": "YY-0-2-G02", "kind": "no-types-definition", "owner": "P-206 / P-402"},
+        {"id": "YY-0-2-G03", "kind": "candidate-in-quarantine", "owner": "P-400 / P-401 / P-206"}
+      ],
+      "runCardDraft": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/YY-0-2-学习节运行卡.md",
+      "examChain": {"status": "外部待闭", "confirmed": false, "usableAfterBackfill": false, "directHitNow": false, "primary": "P206-EXAM-0762", "candidates": ["P206-EXAM-0762", "P206-EXAM-0760"], "note": "无 questionId 映射；候选 2 条均 weak，primary 缺 examples；reviewStatus=待核；不得写成已通"},
+      "interfaces": {
+        "today": {
+          "label": "今日",
+          "status": "外部待闭",
+          "statusReason": "P-208 stage-pack.scope 不含 YY，weekPlan 仅 SX-4-4，todayPlan 示例仅 SX-4-4；YY-0-2 未入排程，P-202 未启动。",
+          "closed": [
+            {"id": "YY-TODAY-C1", "kind": "契约", "path": "回执/P-201/todayPlan-contract-v0.4.md", "evidence": "P-201 v0.4 契约可用；check-today-plan PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "YY-TODAY-W1", "kind": "接口单", "path": "本文件 subjects[YY-0-2].interfaces.today.minimalInterfaceOrders[0]", "description": "P-200 给 P-208/P-201 的最小接口单：scope 纳入 YY-0-2 并生成 todayPlan 样本；不越权改官方阶段包", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；P-208 扩 scope 后 node 回执/P-208/check-stage-pack-v01.mjs"}
+          ],
+          "externalPending": [
+            {"id": "YY-TODAY-E1", "owner": "P-208", "gapType": "interface", "gap": "stage-pack.scope.sections 无 YY，YY-0-2 未入排程。", "unblockCondition": "P-208 把 YY-0-2 加入 scope.sections.YY.core 与 weekPlan。"},
+            {"id": "YY-TODAY-E2", "owner": "P-201", "gapType": "interface", "gap": "无 YY-0-2 todayPlan 样本/实际输出。", "unblockCondition": "P-201 产出 YY-0-2 todayPlan 样本并通过 v0.4 校验。"},
+            {"id": "YY-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "应用今日页未实跑消费 YY-0-2 todayPlan。", "unblockCondition": "主线合入消费并回传实跑证据。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-YY-TODAY-01", "owner": "P-208 → P-201", "request": "在 stage-pack 中新增 YY scope core=[\"YY-0-2\"] 与 weekPlan；P-201 产出 unitId=YY-0-2 的最小 todayPlan 样本（R3/slice）。", "expectedArtifact": "更新后的 P-208 阶段包 + P-201 的 YY-0-2 todayPlan 样本", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs", "acceptanceCriteria": "items 至少 1 条、字段/枚举/分钟/空窗日规则通过 v0.4；stage scope 含 YY-0-2。"}
+          ]
+        },
+        "learningSection": {
+          "label": "学习节",
+          "status": "可闭",
+          "statusReason": "P-200 运行卡草案 v0.1 已备且 check-run-cards PASS；P-205 v1.1 links=4（0/0/0/4）一致；正式落回 P-213、P-202 运行态与全无配套内容治理属外部 owner。",
+          "closed": [
+            {"id": "YY-LEARN-C1", "kind": "只读事实", "path": "回执/P-205/unitId-targetId-map.v1.1.json", "evidence": "YY-0-2 links=4（可用0/待修0/待接0/无配套4），全无配套", "result": "PASS"},
+            {"id": "YY-LEARN-C2", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/YY-0-2-学习节运行卡.md", "evidence": "运行卡草案字段齐全、来源路径存在；check-run-cards PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "YY-LEARN-W1", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/YY-0-2-学习节运行卡.md", "description": "运行卡草案 v0.1 交 P-213 确认落回；本窗不改官方回执", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"},
+            {"id": "YY-LEARN-W2", "kind": "验收命令", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "description": "六科联合验收命令已实跑 PASS", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"}
+          ],
+          "externalPending": [
+            {"id": "YY-LEARN-E1", "owner": "P-213", "gapType": "handoff", "gap": "运行卡为草案 v0.1，未落回 回执/P-213/，workItems 全部待启动。", "unblockCondition": "P-213 下一棒确认落卡并回写 workItems。"},
+            {"id": "YY-LEARN-E2", "owner": "P-202", "gapType": "runtime", "gap": "P-202 待启动，学习节运行态未实跑。", "unblockCondition": "P-202 提供学习节实跑证据。"},
+            {"id": "YY-LEARN-E3", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "question-map 0 条、types 无 YY-0-2、样例题 QJ-YY-YD-002-01 在隔离区。", "unblockCondition": "P-400 准入；P-402/P-401 补题与题型定义。"},
+            {"id": "YY-LEARN-E4", "owner": "P-205 / P-301 / P-303 / P-402", "gapType": "content", "gap": "links 4 条全无配套（无实验/工具/模型/资源）；英语查词 words 无节级参数透传。", "unblockCondition": "P-205 跟踪；P-301/P-303 补 words ?q= 或资源；P-402 补 resource sectionId=YY-0-2 后复评。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-YY-LEARN-01", "owner": "P-213（主）/ P-205 / P-206", "request": "P-213 确认并落回 YY-0-2 运行卡 v1；P-205 跟踪 4 条无配套并明确至少 1 条可补资源/工具；P-206/P-300 确认或否决 P206-EXAM-0762/0760 映射。", "expectedArtifact": "回执/P-213 学习节运行卡 v1 + link 缺口跟踪记录", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "acceptanceCriteria": "运行卡字段齐全；links 与 P-205 v1.1 一致；无配套逐条 owner/解除条件明确；无编造 id。"}
+          ]
+        },
+        "evidence": {
+          "label": "证据",
+          "status": "外部待闭",
+          "statusReason": "YY-0-2 question-map 0 条、无 active 客观题；样例题在隔离区；examChain 0/6 无 questionId 映射；P-203 objective-attempt 未合主线。",
+          "closed": [
+            {"id": "YY-EVID-C1", "kind": "只读事实", "path": "content/learning/question-map.json", "evidence": "secId=YY-0-2 条目 0，active=0", "result": "PASS（0 条如实）"},
+            {"id": "YY-EVID-C2", "kind": "契约", "path": "回执/P-203/candidates/objective-attempt.mjs", "evidence": "P-203 objective-attempt 候选参考实现存在（归档只读）", "result": "归档候选"}
+          ],
+          "closable": [
+            {"id": "YY-EVID-W1", "kind": "接口单", "path": "本文件 subjects[YY-0-2].interfaces.evidence.minimalInterfaceOrders[0]", "description": "本窗给 P-400/P-402/P-401/P-206 的最小证据接口单；不越权改 question-map/exam-structured", "acceptanceCommand": "node 回执/P-200/check-p210-question-card-map.mjs；后续 node 回执/P-210/check-four-subjects.mjs"},
+            {"id": "YY-EVID-W2", "kind": "验收命令", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "description": "运行卡证据字段当前 none/[]/未提供 可由 check 复跑确认未编造", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"}
+          ],
+          "externalPending": [
+            {"id": "YY-EVID-E1", "owner": "P-400 / P-401", "gapType": "content", "gap": "样例题 QJ-YY-YD-002-01 在隔离区；question-map 0 条。", "unblockCondition": "P-400 准入样例题或 P-402/P-401 补英语客观题并挂 question-map active。"},
+            {"id": "YY-EVID-E2", "owner": "P-206 / P-402 / P-401", "gapType": "content", "gap": "YY-0-2 无题型定义（types.json 缺）。", "unblockCondition": "P-206/P-402 补题型定义并准入。"},
+            {"id": "YY-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "gap": "examChain 无 questionId 映射；候选 2 条均 weak、待核。", "unblockCondition": "P-206/P-300 确认阅读推断类映射口径，落 question-card-map.json。"},
+            {"id": "YY-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "objective_attempt 未合应用，无真实答题证据。", "unblockCondition": "主线合入 E04/E05 并回传真实 attempt。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-YY-EVID-01", "owner": "P-400 → P-402/P-401 → P-206/P-300", "request": "P-400 裁定样例题准入；P-402/P-401 将样例题挂 question-map active 并补题型定义；P-206/P-300 明确 YY 阅读推断类映射口径（细节题/推理题二选一或确认不确定）并在 question-card-map.json 记录；P-401 接入 objective_attempt。", "expectedArtifact": "question-map active 条目 + types 定义 + question-card-map.json 正式映射", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs；本目录 check 脚本复跑", "acceptanceCriteria": "question-map 该节 active≥1；objective.sampleIds 非空；question-card-map 对该 questionId 有 confirmed primaryExamId（或明确未确认）；无映射不得写成已通。"}
+          ]
+        },
+        "review": {
+          "label": "回炉",
+          "status": "外部待闭",
+          "statusReason": "YY 无 active 客观题与真实 attempt，dueQueue 为空；P-204 候选未合主线；真实次日未复现。",
+          "closed": [
+            {"id": "YY-REV-C1", "kind": "契约", "path": "回执/P-204/relearn-path.mjs", "evidence": "P-204 relearn-path.mjs 与 toTodayPlanItems 存在（归档候选）", "result": "候选层"},
+            {"id": "YY-REV-C2", "kind": "接口", "path": "回执/P-204/todayPlan-回炉接口对接.md", "evidence": "dueQueue→todayPlan 映射接口文档存在", "result": "候选层"}
+          ],
+          "closable": [
+            {"id": "YY-REV-W1", "kind": "接口单", "path": "本文件 subjects[YY-0-2].interfaces.review.minimalInterfaceOrders[0]", "description": "本窗给出主线合入 P-203/P-204 并以 YY 真实错题触发 dueQueue 的最小接口单", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-201/check-today-plan.mjs"},
+            {"id": "YY-REV-W2", "kind": "验收命令", "path": "回执/P-204/check-nextday-ready.mjs", "description": "真实次日只读检查命令", "acceptanceCommand": "node 回执/P-204/check-nextday-ready.mjs"}
+          ],
+          "externalPending": [
+            {"id": "YY-REV-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "YY 无 active 客观题与真实 attempt。", "unblockCondition": "先完成 YY 证据接口单，再由应用产生错题。"},
+            {"id": "YY-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "gap": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。", "unblockCondition": "主线合入 P-204 候选并完成 v0.4 回归。"},
+            {"id": "YY-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "真实次日未复现。", "unblockCondition": "真实次日走查回传记录。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-YY-REV-01", "owner": "P-401/主线（消费 P-203/P-204/P-201）", "request": "合入 P-203 objective-attempt 与 P-204 relearn-path；用 YY-0-2 至少 1 道 active 客观题产生答错 attempt，次日由 toTodayPlanItems 生成 R1/R2 dueQueue 项并满足 P-201 v0.4。", "expectedArtifact": "真实 attempt + 次日 todayPlan/dueQueue + check-nextday-ready 结果", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs", "acceptanceCriteria": "候选校验 PASS；check-nextday-ready 转 READY 或给出真实日期；YY dueQueue≥1 且 todayPlan 合法。"}
+          ]
+        }
+      }
+    },
+    {
+      "projectId": "P-214",
+      "sectionId": "WL-3-4",
+      "subject": "WL",
+      "subjectName": "物理",
+      "sectionTitle": "4 力的合成和分解",
+      "book": "必修第一册",
+      "state": {"status": "进行中", "updatedAt": "2026-12-29", "workItemsStatus": "全部待启动", "lastReceipt": "回执/P-214/20261229-P214首棒-回执.md"},
+      "firstRun": {"mode": "运行样板", "receipt": "回执/P-214/20261229-P214首棒-回执.md", "checkCommand": "node 回执/P-214/check-physics-sample.mjs", "checkResult": "PASS（7 题全 needs-repair；section-labs WL-3-4→WL-06）"},
+      "sample": {"questionId": "TEXTBOOK-WL-143", "title": "4 力的合成和分解 教材习题（合力范围与极值）", "status": "needs-repair", "source": "content/quiz/banks/textbook-WL.json", "defects": ["missing-answer", "missing-solution"]},
+      "questionMap": {"total": 7, "active": 0, "needsRepair": 7},
+      "links": {"total": 10, "可用": 3, "待修": 4, "待接": 0, "无配套": 3},
+      "gaps": [
+        {"id": "WL-3-4-G01", "kind": "no-answer-solution", "owner": "P-402 / P-401"},
+        {"id": "WL-3-4-G02", "kind": "no-node-card", "owner": "P-402 / P-206"},
+        {"id": "WL-3-4-G03", "kind": "no-exam-chain", "owner": "P-206"}
+      ],
+      "runCardDraft": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/WL-3-4-学习节运行卡.md",
+      "examChain": {"status": "外部待闭", "confirmed": false, "usableAfterBackfill": false, "directHitNow": false, "primary": "P206-EXAM-0380", "candidates": ["P206-EXAM-0380", "P206-EXAM-0344"], "note": "无 questionId 映射；样例题 needs-repair 且无 exam-chain 记录；候选 2 条待核；不得写成已通"},
+      "interfaces": {
+        "today": {
+          "label": "今日",
+          "status": "外部待闭",
+          "statusReason": "P-208 stage-pack scope 含 WL-3-4 core，但 weekPlan 仅 SX-4-4、slice=SX-4-4、todayPlan 示例仅 SX-4-4；无 WL-3-4 todayPlan 样本/实际输出。",
+          "closed": [
+            {"id": "WL-TODAY-C1", "kind": "契约", "path": "回执/P-201/todayPlan-contract-v0.4.md", "evidence": "P-201 v0.4 契约可用；check-today-plan PASS", "result": "PASS"},
+            {"id": "WL-TODAY-C2", "kind": "契约", "path": "回执/P-208/stage-pack.example.v0.1.json", "evidence": "scope.sections.WL.core=[WL-3-4]（slice/weekPlan 仍为 SX-4-4）", "result": "PASS（scope 含 WL）"}
+          ],
+          "closable": [
+            {"id": "WL-TODAY-W1", "kind": "接口单", "path": "本文件 subjects[WL-3-4].interfaces.today.minimalInterfaceOrders[0]", "description": "本窗给 P-208/P-201 的最小接口单：weekPlan/slice/样本加入 WL-3-4；不越权改官方阶段包", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs"}
+          ],
+          "externalPending": [
+            {"id": "WL-TODAY-E1", "owner": "P-208", "gapType": "interface", "gap": "stage-pack weekPlan.units 只有 SX-4-4，slice=SX-4-4；WL-3-4 虽在 scope core 但未排入今日计划。", "unblockCondition": "P-208 将 WL-3-4 加入 weekPlan/slice 并更新示例校验。"},
+            {"id": "WL-TODAY-E2", "owner": "P-201", "gapType": "interface", "gap": "无 WL-3-4 todayPlan 样本/实际输出。", "unblockCondition": "P-201 产出 unitId=WL-3-4 的 todayPlan 样本并通过 v0.4 校验。"},
+            {"id": "WL-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "应用今日页未实跑消费 WL-3-4 todayPlan。", "unblockCondition": "主线合入消费并回传实跑证据。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-WL-TODAY-01", "owner": "P-208 → P-201", "request": "P-208 在 stage-pack 中把 weekPlan.units 加入 WL-3-4、slice 切为 WL-3-4（或提供两节配置）；P-201 产出 unitId=WL-3-4 的 todayPlan 样本。", "expectedArtifact": "更新后的 P-208 阶段包 + P-201 的 WL-3-4 todayPlan 样本", "acceptanceCommand": "node 回执/P-208/check-stage-pack-v01.mjs；node 回执/P-201/check-today-plan.mjs", "acceptanceCriteria": "stage scope/weekPlan/slice 均含 WL-3-4；todayPlan 字段/枚举/分钟/空窗日规则通过 v0.4。"}
+          ]
+        },
+        "learningSection": {
+          "label": "学习节",
+          "status": "可闭",
+          "statusReason": "P-200 运行卡草案 v0.1 已备且 check-run-cards PASS；P-214 首棒运行样板 check-physics-sample PASS；P-205 v1.1 links=10（3/4/0/3）一致；正式落回 P-214、P-202 运行态、7 题修复与节点卡属外部 owner。",
+          "closed": [
+            {"id": "WL-LEARN-C1", "kind": "样本", "path": "回执/P-214/物理学习节样板-WL-3-4.md", "evidence": "P-214 首棒运行样板；check-physics-sample.mjs PASS（7 题全 needs-repair；section-labs WL-3-4→WL-06）", "result": "PASS"},
+            {"id": "WL-LEARN-C2", "kind": "只读事实", "path": "回执/P-205/unitId-targetId-map.v1.1.json", "evidence": "WL-3-4 links=10（可用3/待修4/待接0/无配套3）", "result": "PASS"},
+            {"id": "WL-LEARN-C3", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/WL-3-4-学习节运行卡.md", "evidence": "运行卡草案字段齐全、来源存在；check-run-cards PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "WL-LEARN-W1", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/WL-3-4-学习节运行卡.md", "description": "运行卡草案 v0.1 交 P-214 确认落回回执/P-214", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"},
+            {"id": "WL-LEARN-W2", "kind": "验收命令", "path": "回执/P-214/check-physics-sample.mjs", "description": "P-214 首棒运行样板验收命令，已 PASS", "acceptanceCommand": "node 回执/P-214/check-physics-sample.mjs"}
+          ],
+          "externalPending": [
+            {"id": "WL-LEARN-E1", "owner": "P-214", "gapType": "handoff", "gap": "运行卡为草案 v0.1，未落回 回执/P-214/，workItems 全部待启动。", "unblockCondition": "P-214 下一棒确认落卡并回写 workItems。"},
+            {"id": "WL-LEARN-E2", "owner": "P-202", "gapType": "runtime", "gap": "P-202 待启动，学习节运行态未实跑。", "unblockCondition": "P-202 提供学习节实跑证据。"},
+            {"id": "WL-LEARN-E3", "owner": "P-402 / P-401", "gapType": "content", "gap": "WL-3-4 7 条教材题全部 needs-repair（missing-answer、missing-solution），样板题 TEXTBOOK-WL-143 含同缺。", "unblockCondition": "P-402 修复 7 题答案/解析并补九面 2 个 gap，P-401 复核准入。"},
+            {"id": "WL-LEARN-E4", "owner": "P-402 / P-206", "gapType": "content", "gap": "WL-3-4 无节点卡（node-card nodes={}, map nodes=[]）。", "unblockCondition": "P-402/P-206 补节点卡并回写 evidenceLevel。"},
+            {"id": "WL-LEARN-E5", "owner": "P-301 / P-303 / P-312 / P-402", "gapType": "content", "gap": "links 待修 4（lab-phy/lab-catalog 深链、无本体演示、资源 #71 错挂 WL-2-4）、无配套 3；错挂资源 #77/#205 未迁。", "unblockCondition": "P-301/P-303/P-312 落地深链与演示；P-402/主线合入 C-01/C-04/C-05 后复跑校验。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-WL-LEARN-01", "owner": "P-214（主）/ P-402 / P-401 / P-301", "request": "P-214 确认并落回 WL-3-4 运行卡 v1；P-402/P-401 先修 7 条答案/解析并准入，补节点卡；P-301/P-303/P-312 解除深链缺口；P-206/P-300 确认题卡映射。", "expectedArtifact": "回执/P-214 学习节运行卡 v1 + 修复后的 question-map active + links 复评", "acceptanceCommand": "node 回执/P-214/check-physics-sample.mjs；node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "acceptanceCriteria": "运行卡字段齐全；links 与 P-205 v1.1 一致；WL evidence.objective.mode 转 auto 且 sampleIds 非空；无编造 id。"}
+          ]
+        },
+        "evidence": {
+          "label": "证据",
+          "status": "外部待闭",
+          "statusReason": "WL-3-4 7 条 question-map 全部 needs-repair，无 active 客观题；样例题缺答案/解析；无节点卡；examChain 无 questionId 映射。",
+          "closed": [
+            {"id": "WL-EVID-C1", "kind": "只读事实", "path": "content/learning/question-map.json", "evidence": "secId=WL-3-4 共 7 条，全部 needs-repair；TEXTBOOK-WL-143 defects=missing-answer/missing-solution", "result": "PASS（事实）"},
+            {"id": "WL-EVID-C2", "kind": "契约", "path": "回执/P-203/candidates/objective-attempt.mjs", "evidence": "P-203 objective-attempt 候选参考实现存在（归档只读）", "result": "归档候选"}
+          ],
+          "closable": [
+            {"id": "WL-EVID-W1", "kind": "接口单", "path": "本文件 subjects[WL-3-4].interfaces.evidence.minimalInterfaceOrders[0]", "description": "本窗给 P-402/P-401/P-206 的最小证据接口单；不越权改题库/question-map", "acceptanceCommand": "node 回执/P-214/check-physics-sample.mjs；node 回执/P-200/check-p210-question-card-map.mjs"},
+            {"id": "WL-EVID-W2", "kind": "验收命令", "path": "回执/P-214/check-physics-sample.mjs", "description": "物理样板的 7 题全 needs-repair 事实可由首棒脚本复跑", "acceptanceCommand": "node 回执/P-214/check-physics-sample.mjs"}
+          ],
+          "externalPending": [
+            {"id": "WL-EVID-E1", "owner": "P-402 / P-401", "gapType": "content", "gap": "7 条教材题全部 missing-answer/missing-solution（含 TEXTBOOK-WL-143）。", "unblockCondition": "P-402 依据隔离库带解析候选人工修复答案/解析，P-401 复核准入后 question-map 转 active。"},
+            {"id": "WL-EVID-E2", "owner": "P-402 / P-206", "gapType": "content", "gap": "WL-3-4 无节点卡，核心判断依据无节点证据。", "unblockCondition": "补 node-card WL-3-4 节点卡并由 P-402 复核。"},
+            {"id": "WL-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "gap": "无 exam-chain intent/path/skill；无 questionId 映射；候选 P206-EXAM-0380/0344 待核。", "unblockCondition": "P-206/P-300 在样例题准入后确认 question-card-map 正式映射。"},
+            {"id": "WL-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "objective-attempt 未合应用，无真实答题证据。", "unblockCondition": "主线合入 E04/E05 并回传真实 attempt。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-WL-EVID-01", "owner": "P-402/P-401 → P-206/P-300", "request": "P-402 修复 7 条答案/解析（先 TEXTBOOK-WL-143），P-401 复核转 active 并补节点卡；P-206/P-300 在 question-card-map.json 登记 TEXTBOOK-WL-143 的 primaryExamId=P206-EXAM-0380（可选副卡 0344）；P-401 接入 objective-attempt。", "expectedArtifact": "修复后的 question-map active + 节点卡 + question-card-map.json 正式映射", "acceptanceCommand": "node 回执/P-214/check-physics-sample.mjs；node 回执/P-200/check-p210-question-card-map.mjs；本目录 check 脚本复跑", "acceptanceCriteria": "TEXTBOOK-WL-143 status=active 且 hasAnswer/hasSolution/hasSolutionEvidence 齐全；question-card-map confirmed；objective.sampleIds 非空；无 questionId 映射不得写成已通。"}
+          ]
+        },
+        "review": {
+          "label": "回炉",
+          "status": "外部待闭",
+          "statusReason": "WL-3-4 无 active 客观题与真实 attempt，dueQueue 为空；P-204 候选未合主线；真实次日未复现。",
+          "closed": [
+            {"id": "WL-REV-C1", "kind": "契约", "path": "回执/P-204/relearn-path.mjs", "evidence": "P-204 relearn-path.mjs 与 toTodayPlanItems 存在（归档候选）", "result": "候选层"},
+            {"id": "WL-REV-C2", "kind": "接口", "path": "回执/P-204/todayPlan-回炉接口对接.md", "evidence": "dueQueue→todayPlan 映射接口文档存在", "result": "候选层"}
+          ],
+          "closable": [
+            {"id": "WL-REV-W1", "kind": "接口单", "path": "本文件 subjects[WL-3-4].interfaces.review.minimalInterfaceOrders[0]", "description": "本窗给出主线合入 P-203/P-204 并用 WL 真实错题触发 dueQueue 的最小接口单", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-201/check-today-plan.mjs"},
+            {"id": "WL-REV-W2", "kind": "验收命令", "path": "回执/P-204/check-nextday-ready.mjs", "description": "真实次日只读检查命令", "acceptanceCommand": "node 回执/P-204/check-nextday-ready.mjs"}
+          ],
+          "externalPending": [
+            {"id": "WL-REV-E1", "owner": "P-402 / P-401", "gapType": "content", "gap": "无 active 客观题与真实错题 attempt。", "unblockCondition": "先完成 WL 证据接口单（7 题修复准入），再由应用产生错题。"},
+            {"id": "WL-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "gap": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。", "unblockCondition": "主线合入 P-204 候选并完成 v0.4 回归。"},
+            {"id": "WL-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "真实次日未复现。", "unblockCondition": "真实次日走查回传记录。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-WL-REV-01", "owner": "P-401/主线（消费 P-203/P-204/P-201）", "request": "合入 P-203 objective-attempt 与 P-204 relearn-path；用 WL-3-4 至少 1 道 active 客观题产生答错 attempt，次日生成 R1/R2 dueQueue 项并满足 P-201 v0.4。", "expectedArtifact": "真实 attempt + 次日 todayPlan/dueQueue + check-nextday-ready 结果", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs", "acceptanceCriteria": "候选校验 PASS；check-nextday-ready 转 READY 或给出真实日期；WL dueQueue≥1 且 todayPlan 合法。"}
+          ]
+        }
+      }
+    },
+    {
+      "projectId": "P-215",
+      "sectionId": "HX-1-2",
+      "subject": "HX",
+      "subjectName": "化学",
+      "sectionTitle": "第二节 离子反应",
+      "book": "必修第一册",
+      "state": {"status": "进行中", "updatedAt": "2026-12-29", "workItemsStatus": "全部待启动", "lastReceipt": "回执/P-215/20261229-P215首棒-只读样板回执.md"},
+      "firstRun": {"mode": "只读样板", "receipt": "回执/P-215/20261229-P215首棒-只读样板回执.md", "checkCommand": "node 回执/P-210/check-four-subjects.mjs", "checkResult": "PASS"},
+      "sample": {"questionId": "deepen-KK.v1.json#items[28]", "title": "离子大量共存判断", "status": "quarantine", "source": "content/quarantine/quiz/deepen-KK.v1.json", "index": 28},
+      "questionMap": {"total": 9, "active": 0, "needsRepair": 9},
+      "links": {"total": 16, "可用": 9, "待修": 6, "待接": 0, "无配套": 1},
+      "gaps": [
+        {"id": "HX-1-2-G01", "kind": "candidate-in-quarantine", "owner": "P-400 / P-401"},
+        {"id": "HX-1-2-G02", "kind": "needs-repair-items", "owner": "P-402 / P-401"},
+        {"id": "HX-1-2-G03", "kind": "no-exam-chain", "owner": "P-206"},
+        {"id": "HX-1-2-G04", "kind": "empty-node-cards", "owner": "P-206 / P-402"}
+      ],
+      "runCardDraft": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/HX-1-2-学习节运行卡.md",
+      "examChain": {"status": "外部待闭", "confirmed": false, "usableAfterBackfill": false, "directHitNow": false, "primary": "P206-EXAM-0004", "candidates": ["P206-EXAM-0004", "P206-EXAM-0005"], "note": "无 questionId 映射；样例题在隔离区；primary 缺 examples；reviewStatus=待核；不得写成已通"},
+      "interfaces": {
+        "today": {
+          "label": "今日",
+          "status": "外部待闭",
+          "statusReason": "P-208 stage-pack.scope.sections.HX core=[]、safe=[]，weekPlan 仅 SX-4-4；HX-1-2 未入排程，P-202 未启动。",
+          "closed": [
+            {"id": "HX-TODAY-C1", "kind": "契约", "path": "回执/P-201/todayPlan-contract-v0.4.md", "evidence": "P-201 v0.4 契约可用；check-today-plan PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "HX-TODAY-W1", "kind": "接口单", "path": "本文件 subjects[HX-1-2].interfaces.today.minimalInterfaceOrders[0]", "description": "P-200 给 P-208/P-201 的最小接口单：scope 纳入 HX-1-2 并生成 todayPlan 样本；不越权改官方阶段包", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；P-208 扩 scope 后 node 回执/P-208/check-stage-pack-v01.mjs"}
+          ],
+          "externalPending": [
+            {"id": "HX-TODAY-E1", "owner": "P-208", "gapType": "interface", "gap": "stage-pack.scope.sections.HX 为空，HX-1-2 未入排程。", "unblockCondition": "P-208 将 HX-1-2 加入 scope.sections.HX.core 与 weekPlan。"},
+            {"id": "HX-TODAY-E2", "owner": "P-201", "gapType": "interface", "gap": "无 HX-1-2 todayPlan 样本/实际输出。", "unblockCondition": "P-201 产出 unitId=HX-1-2 的 todayPlan 样本并通过 v0.4 校验。"},
+            {"id": "HX-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "应用今日页未实跑消费 HX-1-2 todayPlan。", "unblockCondition": "主线合入消费并回传实跑证据。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-HX-TODAY-01", "owner": "P-208 → P-201", "request": "在 stage-pack 中新增 HX scope core=[\"HX-1-2\"] 与 weekPlan；P-201 产出 unitId=HX-1-2 的最小 todayPlan 样本（R3/slice）。", "expectedArtifact": "更新后的 P-208 阶段包 + P-201 的 HX-1-2 todayPlan 样本", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs", "acceptanceCriteria": "items 至少 1 条、字段/枚举/分钟/空窗日规则通过 v0.4；stage scope 含 HX-1-2。"}
+          ]
+        },
+        "learningSection": {
+          "label": "学习节",
+          "status": "可闭",
+          "statusReason": "P-200 运行卡草案 v0.1 已备且 check-run-cards PASS；P-205 v1.1 links=16（9/6/0/1）一致；P-215 首棒只读样板与 check-four-subjects PASS；正式落回 P-215、P-202 运行态、9 题修复、空节点卡与深链待修属外部 owner。",
+          "closed": [
+            {"id": "HX-LEARN-C1", "kind": "只读事实", "path": "回执/P-205/unitId-targetId-map.v1.1.json", "evidence": "HX-1-2 links=16（可用9/待修6/待接0/无配套1）", "result": "PASS"},
+            {"id": "HX-LEARN-C2", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/HX-1-2-学习节运行卡.md", "evidence": "运行卡草案字段齐全、来源路径存在；check-run-cards PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "HX-LEARN-W1", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/HX-1-2-学习节运行卡.md", "description": "运行卡草案 v0.1 交 P-215 确认落回回执/P-215", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"},
+            {"id": "HX-LEARN-W2", "kind": "验收命令", "path": "回执/P-210/check-four-subjects.mjs", "description": "四科只读样板验收命令，已 PASS", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs"}
+          ],
+          "externalPending": [
+            {"id": "HX-LEARN-E1", "owner": "P-215", "gapType": "handoff", "gap": "运行卡为草案 v0.1，未落回 回执/P-215/，workItems 全部待启动。", "unblockCondition": "P-215 下一棒确认落卡并回写 workItems。"},
+            {"id": "HX-LEARN-E2", "owner": "P-202", "gapType": "runtime", "gap": "P-202 待启动，学习节运行态未实跑。", "unblockCondition": "P-202 提供学习节实跑证据。"},
+            {"id": "HX-LEARN-E3", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "样例题 deepen-KK.v1.json#items[28] 在隔离区；question-map 9 条全 needs-repair；无 HX-1-2 题型定义。", "unblockCondition": "P-400 准入样例题或 P-402/P-401 修 9 题并准入；P-402 补类型定义。"},
+            {"id": "HX-LEARN-E4", "owner": "P-206 / P-402", "gapType": "content", "gap": "HX-1-2 三节点节点卡空（电离方程式、自由移动的离子、原子守恒与电荷守恒）。", "unblockCondition": "P-206/P-402 补空节点卡。"},
+            {"id": "HX-LEARN-E5", "owner": "P-301 / P-303 / P-313 / P-317 / P-402", "gapType": "content", "gap": "links 待修 6（化学演示直点、lab-chem/lab-catalog/lab-model 深链、graph preset、formula 无条目）、无配套 1。", "unblockCondition": "P-301/P-303/P-313/P-317 落地深链、预设与条目；P-402 补 formula/资源后复评。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-HX-LEARN-01", "owner": "P-215（主）/ P-402 / P-401 / P-301", "request": "P-215 确认并落回 HX-1-2 运行卡 v1；P-400/P-402/P-401 解决样例题准入或 9 题修复，补 3 张空节点卡；P-301/P-303/P-313 修复 6 条待修链接；P-206/P-300 确认题卡映射。", "expectedArtifact": "回执/P-215 学习节运行卡 v1 + 修复后的 question-map active + links 复评", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "acceptanceCriteria": "运行卡字段齐全；links 与 P-205 v1.1 一致；objective.mode 转 auto 且无空节点卡；无编造 id。"}
+          ]
+        },
+        "evidence": {
+          "label": "证据",
+          "status": "外部待闭",
+          "statusReason": "HX-1-2 question-map 9 条全 needs-repair，无 active 客观题；样例题在隔离区；空节点卡 3 个；examChain 无 questionId 映射。",
+          "closed": [
+            {"id": "HX-EVID-C1", "kind": "只读事实", "path": "content/learning/question-map.json", "evidence": "secId=HX-1-2 共 9 条，全部 needs-repair；active=0", "result": "PASS（事实）"},
+            {"id": "HX-EVID-C2", "kind": "契约", "path": "回执/P-203/candidates/objective-attempt.mjs", "evidence": "P-203 objective-attempt 候选参考实现存在（归档只读）", "result": "归档候选"}
+          ],
+          "closable": [
+            {"id": "HX-EVID-W1", "kind": "接口单", "path": "本文件 subjects[HX-1-2].interfaces.evidence.minimalInterfaceOrders[0]", "description": "本窗给 P-400/P-402/P-401/P-206 的最小证据接口单；不越权改题库/question-map/exam-structured", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs"},
+            {"id": "HX-EVID-W2", "kind": "验收命令", "path": "回执/P-210/check-four-subjects.mjs", "description": "四科只读样板命令可复跑确认 HX-1-2=9 全待修、SW=5 全待修、语英 0 条如实", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs"}
+          ],
+          "externalPending": [
+            {"id": "HX-EVID-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "样例题在隔离区或 9 条 needs-repair；question-map active=0。", "unblockCondition": "P-400 准入样例题或 P-402 修复 9 题，P-401 复核后 question-map active≥1。"},
+            {"id": "HX-EVID-E2", "owner": "P-206 / P-402", "gapType": "content", "gap": "HX-1-2 三个节点节点卡为空（电离方程式、自由移动的离子、原子守恒与电荷守恒）。", "unblockCondition": "补节点卡并复核。"},
+            {"id": "HX-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "gap": "无 exam-chain 记录；无 questionId 映射；候选 P206-EXAM-0004/0005 待核。", "unblockCondition": "P-206/P-300 在样例题准入/9 题修复后确认 question-card-map 正式映射。"},
+            {"id": "HX-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "objective-attempt 未合应用，无真实答题证据。", "unblockCondition": "主线合入 E04/E05 并回传真实 attempt。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-HX-EVID-01", "owner": "P-400/P-402/P-401 → P-206/P-300", "request": "先裁定样例题准入（P-400）或修复 9 条 needs-repair（P-402/P-401），使 HX-1-2 question-map active≥1；补 3 张空节点卡；P-206/P-300 在 question-card-map.json 登记样例题 primaryExamId=P206-EXAM-0004（候选 0005 作副卡或否决）；P-401 接入 objective_attempt。", "expectedArtifact": "question-map active 条目 + 节点卡 + question-card-map.json 正式映射", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs；本目录 check 脚本复跑", "acceptanceCriteria": "HX-1-2 active≥1；节点卡非空；question-card-map confirmed；objective.sampleIds 非空；无映射不得写成已通。"}
+          ]
+        },
+        "review": {
+          "label": "回炉",
+          "status": "外部待闭",
+          "statusReason": "HX-1-2 无 active 客观题与真实 attempt，dueQueue 为空；P-204 候选未合主线；真实次日未复现。",
+          "closed": [
+            {"id": "HX-REV-C1", "kind": "契约", "path": "回执/P-204/relearn-path.mjs", "evidence": "P-204 relearn-path.mjs 与 toTodayPlanItems 存在（归档候选）", "result": "候选层"},
+            {"id": "HX-REV-C2", "kind": "接口", "path": "回执/P-204/todayPlan-回炉接口对接.md", "evidence": "dueQueue→todayPlan 映射接口文档存在", "result": "候选层"}
+          ],
+          "closable": [
+            {"id": "HX-REV-W1", "kind": "接口单", "path": "本文件 subjects[HX-1-2].interfaces.review.minimalInterfaceOrders[0]", "description": "本窗给出主线合入 P-203/P-204 并用 HX 真实错题触发 dueQueue 的最小接口单", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-201/check-today-plan.mjs"},
+            {"id": "HX-REV-W2", "kind": "验收命令", "path": "回执/P-204/check-nextday-ready.mjs", "description": "真实次日只读检查命令", "acceptanceCommand": "node 回执/P-204/check-nextday-ready.mjs"}
+          ],
+          "externalPending": [
+            {"id": "HX-REV-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "无 active 客观题与真实错题 attempt。", "unblockCondition": "先完成 HX 证据接口单，再由应用产生错题。"},
+            {"id": "HX-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "gap": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。", "unblockCondition": "主线合入 P-204 候选并完成 v0.4 回归。"},
+            {"id": "HX-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "真实次日未复现。", "unblockCondition": "真实次日走查回传记录。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-HX-REV-01", "owner": "P-401/主线（消费 P-203/P-204/P-201）", "request": "合入 P-203 objective-attempt 与 P-204 relearn-path；用 HX-1-2 至少 1 道 active 客观题产生答错 attempt，次日生成 R1/R2 dueQueue 项并满足 P-201 v0.4。", "expectedArtifact": "真实 attempt + 次日 todayPlan/dueQueue + check-nextday-ready 结果", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs", "acceptanceCriteria": "候选校验 PASS；check-nextday-ready 转 READY 或给出真实日期；HX dueQueue≥1 且 todayPlan 合法。"}
+          ]
+        }
+      }
+    },
+    {
+      "projectId": "P-216",
+      "sectionId": "SW-1-2",
+      "subject": "SW",
+      "subjectName": "生物",
+      "sectionTitle": "第2节 细胞的多样性和统一性",
+      "book": "必修1",
+      "state": {"status": "进行中", "updatedAt": "2026-12-29", "workItemsStatus": "全部待启动", "lastReceipt": "回执/P-216/20261229-P216首棒-只读样板回执.md"},
+      "firstRun": {"mode": "只读样板", "receipt": "回执/P-216/20261229-P216首棒-只读样板回执.md", "checkCommand": "node 回执/P-210/check-four-subjects.mjs", "checkResult": "PASS"},
+      "sample": {"questionId": "deepen-KK.v1.json#items[40]", "title": "原核生物判断", "status": "quarantine", "source": "content/quarantine/quiz/deepen-KK.v1.json", "index": 40},
+      "questionMap": {"total": 5, "active": 0, "needsRepair": 5},
+      "links": {"total": 13, "可用": 6, "待修": 5, "待接": 0, "无配套": 2},
+      "gaps": [
+        {"id": "SW-1-2-G01", "kind": "candidate-in-quarantine", "owner": "P-400 / P-401"},
+        {"id": "SW-1-2-G02", "kind": "needs-repair-items", "owner": "P-402 / P-401"},
+        {"id": "SW-1-2-G03", "kind": "no-node-card", "owner": "P-402 / P-206"},
+        {"id": "SW-1-2-G04", "kind": "no-exam-chain", "owner": "P-206"}
+      ],
+      "runCardDraft": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/SW-1-2-学习节运行卡.md",
+      "examChain": {"status": "外部待闭", "confirmed": false, "usableAfterBackfill": false, "directHitNow": false, "primary": "P206-EXAM-0085", "candidates": ["P206-EXAM-0085", "P206-EXAM-0059"], "note": "无 questionId 映射；样例题在隔离区；primary 缺 examples；reviewStatus=待核；不得写成已通"},
+      "interfaces": {
+        "today": {
+          "label": "今日",
+          "status": "外部待闭",
+          "statusReason": "P-208 stage-pack.scope.sections.SW core=[]、safe=[]，weekPlan 仅 SX-4-4；SW-1-2 未入排程，P-202 未启动。",
+          "closed": [
+            {"id": "SW-TODAY-C1", "kind": "契约", "path": "回执/P-201/todayPlan-contract-v0.4.md", "evidence": "P-201 v0.4 契约可用；check-today-plan PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "SW-TODAY-W1", "kind": "接口单", "path": "本文件 subjects[SW-1-2].interfaces.today.minimalInterfaceOrders[0]", "description": "P-200 给 P-208/P-201 的最小接口单：scope 纳入 SW-1-2 并生成 todayPlan 样本；不越权改官方阶段包", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；P-208 扩 scope 后 node 回执/P-208/check-stage-pack-v01.mjs"}
+          ],
+          "externalPending": [
+            {"id": "SW-TODAY-E1", "owner": "P-208", "gapType": "interface", "gap": "stage-pack.scope.sections.SW 为空，SW-1-2 未入排程。", "unblockCondition": "P-208 将 SW-1-2 加入 scope.sections.SW.core 与 weekPlan。"},
+            {"id": "SW-TODAY-E2", "owner": "P-201", "gapType": "interface", "gap": "无 SW-1-2 todayPlan 样本/实际输出。", "unblockCondition": "P-201 产出 unitId=SW-1-2 的 todayPlan 样本并通过 v0.4 校验。"},
+            {"id": "SW-TODAY-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "应用今日页未实跑消费 SW-1-2 todayPlan。", "unblockCondition": "主线合入消费并回传实跑证据。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-SW-TODAY-01", "owner": "P-208 → P-201", "request": "在 stage-pack 中新增 SW scope core=[\"SW-1-2\"] 与 weekPlan；P-201 产出 unitId=SW-1-2 的最小 todayPlan 样本（R3/slice）。", "expectedArtifact": "更新后的 P-208 阶段包 + P-201 的 SW-1-2 todayPlan 样本", "acceptanceCommand": "node 回执/P-201/check-today-plan.mjs；node 回执/P-208/check-stage-pack-v01.mjs", "acceptanceCriteria": "items 至少 1 条、字段/枚举/分钟/空窗日规则通过 v0.4；stage scope 含 SW-1-2。"}
+          ]
+        },
+        "learningSection": {
+          "label": "学习节",
+          "status": "可闭",
+          "statusReason": "P-200 运行卡草案 v0.1 已备且 check-run-cards PASS；P-205 v1.1 links=13（6/5/0/2）一致；P-216 首棒只读样板与 check-four-subjects PASS；正式落回 P-216、P-202 运行态、5 题修复、节点卡与深链待修属外部 owner。",
+          "closed": [
+            {"id": "SW-LEARN-C1", "kind": "只读事实", "path": "回执/P-205/unitId-targetId-map.v1.1.json", "evidence": "SW-1-2 links=13（可用6/待修5/待接0/无配套2）", "result": "PASS"},
+            {"id": "SW-LEARN-C2", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/SW-1-2-学习节运行卡.md", "evidence": "运行卡草案字段齐全、来源路径存在；check-run-cards PASS", "result": "PASS"}
+          ],
+          "closable": [
+            {"id": "SW-LEARN-W1", "kind": "样本", "path": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/SW-1-2-学习节运行卡.md", "description": "运行卡草案 v0.1 交 P-216 确认落回回执/P-216", "acceptanceCommand": "node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs"},
+            {"id": "SW-LEARN-W2", "kind": "验收命令", "path": "回执/P-210/check-four-subjects.mjs", "description": "四科只读样板验收命令，已 PASS", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs"}
+          ],
+          "externalPending": [
+            {"id": "SW-LEARN-E1", "owner": "P-216", "gapType": "handoff", "gap": "运行卡为草案 v0.1，未落回 回执/P-216/，workItems 全部待启动。", "unblockCondition": "P-216 下一棒确认落卡并回写 workItems。"},
+            {"id": "SW-LEARN-E2", "owner": "P-202", "gapType": "runtime", "gap": "P-202 待启动，学习节运行态未实跑。", "unblockCondition": "P-202 提供学习节实跑证据。"},
+            {"id": "SW-LEARN-E3", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "样例题 deepen-KK.v1.json#items[40] 在隔离区；question-map 5 条全 needs-repair；无 SW-1-2 题型定义。", "unblockCondition": "P-400 准入样例题或 P-402/P-401 修 5 题并准入；P-402 补类型定义。"},
+            {"id": "SW-LEARN-E4", "owner": "P-402 / P-206", "gapType": "content", "gap": "SW-1-2 无节点卡（node-card nodes={}, map nodes=[]）。", "unblockCondition": "P-402/P-206 补节点卡。"},
+            {"id": "SW-LEARN-E5", "owner": "P-301 / P-303 / P-314 / P-317 / P-402", "gapType": "content", "gap": "links 待修 5（生物演示直点、lab-bio/lab-catalog/lab-model 深链、#prokcell 未挂 SW-01.lab.related、graph/formula 无配套）、无配套 2。", "unblockCondition": "P-301/P-303/P-314/P-317 落地深链/模型 related/条目，P-402 补资源后复评。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-SW-LEARN-01", "owner": "P-216（主）/ P-402 / P-401 / P-301", "request": "P-216 确认并落回 SW-1-2 运行卡 v1；P-400/P-402/P-401 解决样例题准入或 5 题修复，补节点卡；P-301/P-303/P-314 修复 5 条待修链接；P-206/P-300 确认题卡映射。", "expectedArtifact": "回执/P-216 学习节运行卡 v1 + 修复后的 question-map active + links 复评", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs", "acceptanceCriteria": "运行卡字段齐全；links 与 P-205 v1.1 一致；objective.mode 转 auto 且节点卡非空；无编造 id。"}
+          ]
+        },
+        "evidence": {
+          "label": "证据",
+          "status": "外部待闭",
+          "statusReason": "SW-1-2 question-map 5 条全 needs-repair，无 active 客观题；样例题在隔离区；无节点卡；examChain 无 questionId 映射。",
+          "closed": [
+            {"id": "SW-EVID-C1", "kind": "只读事实", "path": "content/learning/question-map.json", "evidence": "secId=SW-1-2 共 5 条，全部 needs-repair；active=0", "result": "PASS（事实）"},
+            {"id": "SW-EVID-C2", "kind": "契约", "path": "回执/P-203/candidates/objective-attempt.mjs", "evidence": "P-203 objective-attempt 候选参考实现存在（归档只读）", "result": "归档候选"}
+          ],
+          "closable": [
+            {"id": "SW-EVID-W1", "kind": "接口单", "path": "本文件 subjects[SW-1-2].interfaces.evidence.minimalInterfaceOrders[0]", "description": "本窗给 P-400/P-402/P-401/P-206 的最小证据接口单；不越权改题库/question-map/exam-structured", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs"},
+            {"id": "SW-EVID-W2", "kind": "验收命令", "path": "回执/P-210/check-four-subjects.mjs", "description": "四科只读样板命令可复跑确认 SW=5 全待修、HX=9 全待修、语英 0 条如实", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs"}
+          ],
+          "externalPending": [
+            {"id": "SW-EVID-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "样例题在隔离区或 5 条 needs-repair；question-map active=0。", "unblockCondition": "P-400 准入样例题或 P-402 修复 5 题，P-401 复核后 question-map active≥1。"},
+            {"id": "SW-EVID-E2", "owner": "P-402 / P-206", "gapType": "content", "gap": "SW-1-2 无节点卡。", "unblockCondition": "补节点卡并复核。"},
+            {"id": "SW-EVID-E3", "owner": "P-206 / P-300 / P-401", "gapType": "interface", "gap": "无 exam-chain 记录；无 questionId 映射；候选 P206-EXAM-0085/0059 待核。", "unblockCondition": "P-206/P-300 在样例题准入/5 题修复后确认 question-card-map 正式映射。"},
+            {"id": "SW-EVID-E4", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "objective-attempt 未合应用，无真实答题证据。", "unblockCondition": "主线合入 E04/E05 并回传真实 attempt。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-SW-EVID-01", "owner": "P-400/P-402/P-401 → P-206/P-300", "request": "先裁定样例题准入（P-400）或修复 5 条 needs-repair（P-402/P-401），使 SW-1-2 question-map active≥1；补节点卡；P-206/P-300 在 question-card-map.json 登记样例题 primaryExamId=P206-EXAM-0085（候选 0059 作副卡或否决）；P-401 接入 objective_attempt。", "expectedArtifact": "question-map active 条目 + 节点卡 + question-card-map.json 正式映射", "acceptanceCommand": "node 回执/P-210/check-four-subjects.mjs；node 回执/P-200/check-p210-question-card-map.mjs；本目录 check 脚本复跑", "acceptanceCriteria": "SW-1-2 active≥1；节点卡非空；question-card-map confirmed；objective.sampleIds 非空；无映射不得写成已通。"}
+          ]
+        },
+        "review": {
+          "label": "回炉",
+          "status": "外部待闭",
+          "statusReason": "SW-1-2 无 active 客观题与真实 attempt，dueQueue 为空；P-204 候选未合主线；真实次日未复现。",
+          "closed": [
+            {"id": "SW-REV-C1", "kind": "契约", "path": "回执/P-204/relearn-path.mjs", "evidence": "P-204 relearn-path.mjs 与 toTodayPlanItems 存在（归档候选）", "result": "候选层"},
+            {"id": "SW-REV-C2", "kind": "接口", "path": "回执/P-204/todayPlan-回炉接口对接.md", "evidence": "dueQueue→todayPlan 映射接口文档存在", "result": "候选层"}
+          ],
+          "closable": [
+            {"id": "SW-REV-W1", "kind": "接口单", "path": "本文件 subjects[SW-1-2].interfaces.review.minimalInterfaceOrders[0]", "description": "本窗给出主线合入 P-203/P-204 并用 SW 真实错题触发 dueQueue 的最小接口单", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-201/check-today-plan.mjs"},
+            {"id": "SW-REV-W2", "kind": "验收命令", "path": "回执/P-204/check-nextday-ready.mjs", "description": "真实次日只读检查命令", "acceptanceCommand": "node 回执/P-204/check-nextday-ready.mjs"}
+          ],
+          "externalPending": [
+            {"id": "SW-REV-E1", "owner": "P-400 / P-402 / P-401", "gapType": "content", "gap": "无 active 客观题与真实错题 attempt。", "unblockCondition": "先完成 SW 证据接口单，再由应用产生错题。"},
+            {"id": "SW-REV-E2", "owner": "P-401 / 主线", "gapType": "interface", "gap": "P-204 回炉候选未合应用；v0.4 emptyState 未对齐。", "unblockCondition": "主线合入 P-204 候选并完成 v0.4 回归。"},
+            {"id": "SW-REV-E3", "owner": "P-401 / 主线", "gapType": "runtime", "gap": "真实次日未复现。", "unblockCondition": "真实次日走查回传记录。"}
+          ],
+          "minimalInterfaceOrders": [
+            {"id": "IF-SW-REV-01", "owner": "P-401/主线（消费 P-203/P-204/P-201）", "request": "合入 P-203 objective-attempt 与 P-204 relearn-path；用 SW-1-2 至少 1 道 active 客观题产生答错 attempt，次日生成 R1/R2 dueQueue 项并满足 P-201 v0.4。", "expectedArtifact": "真实 attempt + 次日 todayPlan/dueQueue + check-nextday-ready 结果", "acceptanceCommand": "node 回执/P-204/check-relearn-path.mjs；node 回执/P-204/check-p204-todayplan-v02.mjs；node 回执/P-204/check-nextday-ready.mjs", "acceptanceCriteria": "候选校验 PASS；check-nextday-ready 转 READY 或给出真实日期；SW dueQueue≥1 且 todayPlan 合法。"}
+          ]
+        }
+      }
+    }
+  ]
+}

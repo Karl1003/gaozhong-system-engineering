@@ -87,6 +87,12 @@
 - 复跑命令（任意目录）：`node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-200\subagents\复核-P210六科首棒-20261230\post-p206-recheck\check-post-p206.mjs"` → PASS，exit 0。
 - 下一步：同第三轮等待项；解冻后先跑 `check-post-p206.mjs` 与 `check-adoption-pack.mjs` 再按 `apply-runbook.md` 第 0—3 步执行；P-206 回填验收归总装/P-200 父级。
 
+## 续跑补记（2026-12-30 第五轮：六科落卡派工包 six-subject-dispatch-20261230/）
+
+- 冲刺令期间新建 `six-subject-dispatch-20261230/`：六张正式 v1.0 学习节运行卡（`cards/`）、六份状态补丁（`state-patches/`，共 24 块 replace：nextAction/updatedAt/E01/E04或E05）、目标路径表（`target-paths.json`）、生成器与只读总检查（`check-dispatch-pack.mjs`，支持 `--only=<节>`）。
+- 主对话复核：修正 DISPATCH/HANDOFF 中 3 处指向不存在文档的引用（`回执/P-210/20261230-P210-边界与接口冻结-v1.1.md` → 实际 `回执/P-210/边界与接口冻结.md`）后，实跑 `node six-subject-dispatch-20261230/check-dispatch-pack.mjs` → **PASS 6/6**；目标 6 科均未落盘、状态补丁 24 块待应用；六节 links 与 v1.1 一致合计 52=21/17/1/13，无编造 id。
+- 正式派工单：`回执/P-200/proposals/20261230-P210六科落卡派工单.md`；六科落盘后由 P-210 按冻结 §4 逐科验收，P-200 不代写六科状态/回执。
+
 ## 续跑提示词
 
 ```text

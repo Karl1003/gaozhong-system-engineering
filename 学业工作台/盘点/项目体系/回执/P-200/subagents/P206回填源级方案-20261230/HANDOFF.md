@@ -37,3 +37,14 @@
 - R3/R4 采用源锚定 + 构建期断言（2 条步骤保护 / 10 条 examples 修订），保证本单零附带漂移；全局 examples 整句化预计会改 405 条，全局步分规则 40+ 条，留待 P-206 后续专项评审。
 - 板源 14 处 `、→；` 属标点规范化，写回前需 P-402/内容主控确认；若退回，只能保留 P-209 的 pitfalls 展示层覆盖（不推荐）。
 - 4 条 `unassigned` 卡仍 `noncon=true`，本方案只改 `disp_name`（P-206 record.name 来源）；是否同步 `c` 由 P-402 定（不影响 60 项）。
+
+## 2026-12-30 补记 · P-210 六科接口缺口关闭清单（只读）
+
+- 产物目录：`回执/P-200/subagents/P206回填源级方案-20261230/p210-six-subject-interface-gap-closeout/`
+  - `p210-six-subject-interface-gap-closeout.json`（24 格逐科清单：今日/学习节/证据/回炉，含已闭/可闭/外部待闭、owner、最小可执行接口单；95,630 B，sha256 `b26803ffe5f942fa0635a913afbda1b9943f176550dc59fcb39462bc3c71ca1b`）
+  - `p210-six-subject-interface-gap-closeout.md`（可读版逐科接口关闭清单；23,684 B，sha256 `61860f62700d091579f225f7e8e4d250b7fe73cf06596412ba860cab4a2bb129`）
+  - `check-p210-six-subject-interface-closeout.mjs`（只读校验脚本；22,969 B，sha256 `eb92f4e9ce0a50cef5d05ee05862abae9e3cd52754fd6a59e9426668b67aef65`）
+- 校验结果：`node 回执/P-200/subagents/P206回填源级方案-20261230/p210-six-subject-interface-gap-closeout/check-p210-six-subject-interface-closeout.mjs` → **PASS（通过 838 / 共 838，失败 0，exit 0）**；输出 `subjects=6 cells=24 status=已闭:1 可闭:6 外部待闭:17`；P-206 官方校验复跑 PASS 60/60（825 / 7896 / 1796 / 99 / 40293）；脚本同步复跑 P-201、P-208、六科运行卡、P-200 接口单校验均 exit 0。
+- 核心结论：24 格中 已闭 1（SX-4-4 今日接口）、可闭 6（六科学习节运行卡草案/验收命令已备）、外部待闭 17；**P-206 回填后 825 条 exam-structured 无 questionId/sectionId/questionRef 映射字段，question-card-map.json 不存在，题卡直接命中 0/6、12 条候选全部待核，六科 exam chain 均未通，统一标外部待闭，不得写成已通**。
+- 主对话验收：主对话已复核并采用上述 MD/JSON/check，并已写入正式提案 `回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md`（正式提案由主对话写入，不在本子目录写域）。
+- 边界：本轮仅追加本 HANDOFF 补记；未改任何官方状态、回执、`content/**`、应用、P-209 冻结快照及归档 P-203/P-204/P-205，未改其他文件。

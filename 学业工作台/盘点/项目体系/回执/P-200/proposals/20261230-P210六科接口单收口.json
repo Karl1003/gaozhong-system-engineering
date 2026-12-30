@@ -1,7 +1,7 @@
 {
   "schema": "shouzhong/p200/p210-six-subject-interface-closeout/v0.1",
   "date": "2026-12-30",
-  "status": "只读收口接口单（No formal P-210 landing）",
+  "status": "只读收口接口单（P-210 层已于 2026-12-30 15:15 正式切 v1.1；六科落卡正式 0/6 待各科窗口）",
   "source": [
     "回执/P-205/unitId-targetId-map.v1.1.json",
     "回执/P-209/六科九面样板数据-v0.1.json",
@@ -20,7 +20,7 @@
   },
   "mainlineConsume": {
     "links": "回执/P-205/unitId-targetId-map.v1.1.json（正式 v1.1；六节 52 条）",
-    "runCards": "回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/（只读草案；正式落盘待授权）",
+    "runCards": "回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/（正式 v1.0 派工包；六科落卡 0/6 待各科窗口；历史 run-cards-draft/ 只读保留）",
     "questionCardMap": "无已确认映射；只有回执/P-200/proposals/20261230-P210题卡映射建议-草案.json（候选）",
     "acceptanceCommands": [
       "node 回执/P-200/subagents/复核-P210六科首棒-20261230/check-p210-six-subjects-review.mjs",

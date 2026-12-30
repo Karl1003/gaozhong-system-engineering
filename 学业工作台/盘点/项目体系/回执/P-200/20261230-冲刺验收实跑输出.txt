@@ -1,0 +1,14 @@
+check-p200-sprint-20261230: PASS 冲刺交付齐全且 11 项只读校验全 exit 0
+ - P-209 当前回件判定=BLOCK（快照 2026-12-30T08:00:35.321Z；正式 v2-split 哈希 b90c97c9a428… 不变）
+ - P-210 六科落卡目标 0/6 已落盘（派工包 6 卡 + 状态补丁 24 块待应用）；接口缺口 24 格=已闭1/可闭6/外部待闭17
+ - [exit 0] P-210 对账 v1.1: check-p210-reconcile: PASS 六节 links=52（可用21/待修17/待接1/无配套13），九面=54（有据52/缺口2）
+ - [exit 0] P-210 六科复核:  - P-216 进行中 | md=1 | workItems=5 | 回执/P-216/20261229-P216首棒-只读样板回执.md
+ - [exit 0] P-210 应用后守卫:  - P-216 SW-1-2：运行卡 待落盘 · 状态 待应用
+ - [exit 0] P-210 接口单收口: check-p210-interface-closeout: PASS 六节 52（21/17/1/13）·题卡映射已确认 0/6 / 候选 12 · 六科缺口/owner/验收命令齐全
+ - [exit 0] P-203—P-206 收口: check-p203-p206-closeout: PASS P-203/P-204/P-205 待命归档（parentAcceptance+回执齐）· P-206 已完成（E01—E06 全完成，postBackfill 7896/40293 齐）
+ - [exit 0] P-200 汇总: 六科回执: P-211:回执/P-211/20261229-P211首棒-只读样板回执.md | P-212:回执/P-212/20261229-P212首棒-回执.md | P-213:回执/P-213/20261229-P213首棒-只读样板回执.md | P-214:回执/P-214/20261229-P214首棒-回执.md | P-215:回执/P
+ - [exit 0] 六科落卡派工包:  - SW-1-2 → P-216（生物）：卡正式 v1.0｜links 13=6/5/0/2｜状态补丁 4 块 待应用｜目标 回执/P-216/SW-1-2-学习节运行卡.md 未落盘
+ - [exit 0] 六科接口缺口关闭: P-206 回填后六科 exam chain 仍全部为外部待闭；无 questionId 映射不得写成已通
+ - [exit 0] P-206 考法结构化: sha256: schema=a0a36443f816beb58cc81e854fdd56787debc19c4a37e73d4846873de11d304a meta=65c5cb7630c66079c9684ec2c578ce3d0931f10697b9901c35c159a5336f9f4b
+ - [exit 0] P-201 todayPlan: PASS todayPlan 三处同数：items=2 minutes=30/30（v0.1示例）；phasePack 示例 items=1 minutes=10/25（R4/phasePack）；全顺延日示例 items=0 deferred=1（R4/CAPACITY，无 overflow）；空窗日示例 items=0 deferred=0 emptyS
+ - [exit 0] P-208 stage-pack: PASS stage-pack v0.1：slice=SX-4-4，units=2，nextUnit=SX-4-5（firstTask=SX-4-5-read），v0 旧例兼容

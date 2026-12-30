@@ -2,12 +2,12 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-312",
   "status": "进行中",
-  "updatedAt": "2026-12-29",
-  "updatedBy": "巧传成范大窗（第十四次接力：运行态缺陷定位）",
-  "nextAction": "运行态实测发现缺陷：① 共点力动态平衡读数 F 最小值 显示「0 sin 35° N」（应 10 sin 35° ≈ 5.74 N），证据 phy-equilibrium.js:450 setMetric + :93 prodTrig；② F、N 只给符号式无数值（:453）。下一棒：出 candidate-patch-phy-equilibrium.json（读数补数值，accept：G=10,α=35° → F_min=5.74 N）；仍待合入：R-04 候选补丁、#parallelogram 接入。",
+  "updatedAt": "2026-12-30",
+  "updatedBy": "巧传成范-大项目（P-300 冲刺 2026-12-30：候选补丁交付并复跑 10/10）",
+  "nextAction": "候选已交（P-300）：回执/P-300/交付/平衡读数候选补丁/candidate-patch-phy-equilibrium.json + check-equilibrium-numbers.draft.mjs（10/10）；应用/zones/lab/phy-equilibrium.js 仍含「0 sin 35」未合入，待主线合入后复验。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-300/20261229-第十三次接力-狂暴模式实验室攻坚.md",
+  "lastReceipt": "回执/P-300/20261230-长跑批次收口.md",
   "workItems": [
     {
       "id": "P-312-E01",

@@ -52,6 +52,17 @@ const draft = json('回执/P-200/proposals/20261230-P206回填29条修复数据-
 const dcount = draft.counts || {};
 if ((dcount.total ?? draft.items?.length) !== 29) errors.push('P-206 回填草案总数 ≠ 29');
 if (!fs.existsSync(path.join(root, '回执/P-200/proposals/20261230-P210六科学习运行只读对账-v1.1正式口径.md'))) errors.push('缺 P-210 只读对账草案');
+if (!fs.existsSync(path.join(root, '回执/P-200/20261230-P210六科只读对账补记-回填后接口单.md'))) errors.push('缺 P-210 回填后只读对账补记');
+if (!fs.existsSync(path.join(root, '回执/P-200/20261230-父级验收收口-P203至P206.md'))) errors.push('缺父级验收收口回执');
+if (!fs.existsSync(path.join(root, '回执/P-200/20261230-P206回填29条执行回执.md'))) errors.push('缺 P-206 回填执行回执');
+const p206state = json('状态/P-206.json');
+if (p206state.status !== '待验收' || p206state.lastReceipt !== '回执/P-200/20261230-P206回填29条执行回执.md') errors.push(`P-206 状态/回执不符: ${p206state.status} / ${p206state.lastReceipt}`);
+const p206meta = json('../../content/knowledge/exam-structured/meta.json');
+if (p206meta.stats?.slices?.total !== 7896 || p206meta.stats?.templateParts !== 1796 || p206meta.stats?.stepsSingle !== 99) errors.push(`P-206 meta 回填后统计不符: ${JSON.stringify(p206meta.stats?.slices?.total)}/${p206meta.stats?.templateParts}/${p206meta.stats?.stepsSingle}`);
+const adoptDir = '回执/P-200/subagents/复核-P210六科首棒-20261230/adoption-pack';
+for (const f of ['apply-runbook.md', 'check-adoption-pack.mjs', 'patches/P-210-reconcile-alignment.draft.md', 'patches/check-p210-reconcile.v1.1.draft.mjs']) {
+  if (!fs.existsSync(path.join(root, adoptDir, f))) errors.push(`缺六科采纳包文件 ${f}`);
+}
 
 for (const rel of [
   '回执/P-200/skills/sz-portfolio-readonly-audit/SKILL.md',

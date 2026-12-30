@@ -60,8 +60,8 @@
 ## 5. Git 存档
 
 - 只 `git add` 本轮路径：`回执/P-400/deliverables/人的系统-落位与接入-20261229/`（human-merge、selftest、使用说明、README）、`subagents/p400-human-validators/`、`deliverables/治理一键复核/`、`subagents/_子智能体台账.md`、本回执、`状态/P-400.json`；不 `git add -A`。
-- 本轮提交：`待回填`（P-400 第四十九次接力）。
-- commit 短哈希：`待回填`（本回执补记短哈希后另作一次只含回执的小提交）。
+- 本轮提交：`da0f3417`（P-400 第四十九次接力）。
+- commit 短哈希：`da0f3417`（本回执补记短哈希后另作一次只含回执的小提交）。
 
 ## 6. 五项原则验收表
 

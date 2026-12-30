@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-30T12:32:34.781Z",
+  "checks": {
+    "questionCount": true,
+    "cardCount": true,
+    "uniqueQuestionIds": true,
+    "allQuestionsExist": true,
+    "eachHasFourTools": true,
+    "eachHasFirstLook": true,
+    "eachHasThinking": true,
+    "eachHasAnswer": true,
+    "eachHasPitfalls": true
+  },
+  "questions": 9,
+  "cards": 9,
+  "toolChoices": 36,
+  "hashes": {
+    "indexHtml": "62aa3f89f36126aaf2349cde9f79d9e8be9f2791a0de54796a596d577cf4bed1",
+    "cards": "c3e67595d26c4bf6ea7757ffa6e55cb1a842a8c5e4b1a9348247bda42271e9c4",
+    "questions": "a72eea8c6e3bf2b815588f15125751b14085a4009ffe42ce08c15c553f80c989",
+    "vendor": "d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882"
+  },
+  "sizes": {
+    "indexHtml": 32820
+  }
+}

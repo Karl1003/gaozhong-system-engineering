@@ -1,0 +1,93 @@
+{
+  "schema": "p209/question-conversion/v1",
+  "generatedAt": "2026-12-30T12:30:26.313Z",
+  "policy": "只读源数据；不修改 content/、应用/、数据收集/；C 级 OCR 原样入账并标质量，不伪装四核真题；不编题、不补答案。",
+  "totals": {
+    "allNormalized": 2738,
+    "contentBanks": 2072,
+    "cLevelRaw": 666,
+    "examPaperItems": 168,
+    "methodExamples": 919,
+    "textbookExercises": 985,
+    "cLevelUsable": 0,
+    "cLevelProvisionalCandidates": 26,
+    "contentCanAutoGrade": 130,
+    "contentCanPractice": 1051,
+    "contentFigureMentioned": 361,
+    "cLevelFigureMentioned": 153
+  },
+  "bySource": {
+    "gk2025-hb": 5,
+    "gk2026-hb": 163,
+    "guide": 919,
+    "textbook": 245,
+    "textbook-b": 740,
+    "c-level-2026-handoff": 666
+  },
+  "bySubject": {
+    "SW": 138,
+    "YW": 132,
+    "HX": 455,
+    "SX": 1187,
+    "WL": 365,
+    "YY": 455,
+    "UNK": 6
+  },
+  "byLibrary": {
+    "exam-paper": 168,
+    "method-example": 919,
+    "textbook-exercise": 985,
+    "c-level-paper": 666
+  },
+  "byAnswerStatus": {
+    "exam-paper:source-verified": 154,
+    "exam-paper:pending-verification": 14,
+    "method-example:example-solution": 868,
+    "method-example:missing": 51,
+    "textbook-exercise:missing": 956,
+    "textbook-exercise:present": 29,
+    "c-level-paper:key-list": 11,
+    "c-level-paper:question-like": 195,
+    "c-level-paper:has-answer": 135,
+    "c-level-paper:instructions": 29,
+    "c-level-paper:missing": 296
+  },
+  "examPaperBySubject": {
+    "SW:fill": 8,
+    "YW:fill": 2,
+    "HX:choice": 15,
+    "HX:fill": 4,
+    "SW:choice": 18,
+    "SX:choice": 8,
+    "SX:multi": 3,
+    "SX:fill": 3,
+    "SX:subjective": 5,
+    "WL:choice": 7,
+    "WL:multi": 2,
+    "WL:subjective": 5,
+    "YW:choice": 9,
+    "YW:subjective": 12,
+    "YY:choice": 50,
+    "YY:subjective": 7,
+    "YY:fill": 10
+  },
+  "methodTools": {
+    "totalMethods": 283,
+    "bySubject": {
+      "HX": 72,
+      "SX": 72,
+      "WL": 72,
+      "YY": 67
+    },
+    "note": "来自 guide-*.json 的 methodName 实证；中文/生物无导引例题，待从 2026 真题与知识卡补方法名。"
+  },
+  "cLevel": {
+    "papers": 32,
+    "rawQuestions": 666,
+    "usableCount": 0,
+    "provisionalCandidates": 26,
+    "papersWithInstructionProblem": 28,
+    "papersWithAnswerQuestionLike": 18,
+    "papersFullRecall": 9
+  }
+}

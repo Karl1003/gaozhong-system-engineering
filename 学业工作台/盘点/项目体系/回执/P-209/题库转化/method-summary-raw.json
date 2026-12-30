@@ -1,0 +1,1425 @@
+{
+  "SX": [
+    {
+      "name": "公式法",
+      "count": 5,
+      "sample": "GUIDE-SX-M01-E01"
+    },
+    {
+      "name": "消元法",
+      "count": 4,
+      "sample": "GUIDE-SX-M04-E01"
+    },
+    {
+      "name": "定义法",
+      "count": 4,
+      "sample": "GUIDE-SX-M05-E01"
+    },
+    {
+      "name": "待定系数法",
+      "count": 4,
+      "sample": "GUIDE-SX-M18-E01"
+    },
+    {
+      "name": "数形结合",
+      "count": 4,
+      "sample": "GUIDE-SX-M26-E01"
+    },
+    {
+      "name": "整体考虑",
+      "count": 4,
+      "sample": "GUIDE-SX-M28-E01"
+    },
+    {
+      "name": "基向量法",
+      "count": 4,
+      "sample": "GUIDE-SX-M46-E01"
+    },
+    {
+      "name": "点差法",
+      "count": 4,
+      "sample": "GUIDE-SX-M63-E01"
+    },
+    {
+      "name": "参数法",
+      "count": 4,
+      "sample": "GUIDE-SX-M65-E01"
+    },
+    {
+      "name": "插空法",
+      "count": 4,
+      "sample": "GUIDE-SX-M66-E01"
+    },
+    {
+      "name": "配方法",
+      "count": 3,
+      "sample": "GUIDE-SX-M02-E01"
+    },
+    {
+      "name": "换元法",
+      "count": 3,
+      "sample": "GUIDE-SX-M03-E01"
+    },
+    {
+      "name": "分析法",
+      "count": 3,
+      "sample": "GUIDE-SX-M07-E01"
+    },
+    {
+      "name": "综合法",
+      "count": 3,
+      "sample": "GUIDE-SX-M08-E01"
+    },
+    {
+      "name": "比较法",
+      "count": 3,
+      "sample": "GUIDE-SX-M09-E01"
+    },
+    {
+      "name": "构造法",
+      "count": 3,
+      "sample": "GUIDE-SX-M10-E01"
+    },
+    {
+      "name": "基本量法",
+      "count": 3,
+      "sample": "GUIDE-SX-M11-E01"
+    },
+    {
+      "name": "对称法",
+      "count": 3,
+      "sample": "GUIDE-SX-M12-E01"
+    },
+    {
+      "name": "增量法",
+      "count": 3,
+      "sample": "GUIDE-SX-M13-E01"
+    },
+    {
+      "name": "导数法",
+      "count": 3,
+      "sample": "GUIDE-SX-M14-E01"
+    },
+    {
+      "name": "枚举法",
+      "count": 3,
+      "sample": "GUIDE-SX-M15-E01"
+    },
+    {
+      "name": "向量法",
+      "count": 3,
+      "sample": "GUIDE-SX-M16-E01"
+    },
+    {
+      "name": "面积法",
+      "count": 3,
+      "sample": "GUIDE-SX-M17-E01"
+    },
+    {
+      "name": "正难则反",
+      "count": 3,
+      "sample": "GUIDE-SX-M20-E01"
+    },
+    {
+      "name": "裂项法",
+      "count": 3,
+      "sample": "GUIDE-SX-M21-E01"
+    },
+    {
+      "name": "赋值法",
+      "count": 3,
+      "sample": "GUIDE-SX-M22-E01"
+    },
+    {
+      "name": "估算法",
+      "count": 3,
+      "sample": "GUIDE-SX-M23-E01"
+    },
+    {
+      "name": "配凑法",
+      "count": 3,
+      "sample": "GUIDE-SX-M24-E01"
+    },
+    {
+      "name": "命题转换",
+      "count": 3,
+      "sample": "GUIDE-SX-M27-E01"
+    },
+    {
+      "name": "局部处理",
+      "count": 3,
+      "sample": "GUIDE-SX-M29-E01"
+    },
+    {
+      "name": "均值代换",
+      "count": 3,
+      "sample": "GUIDE-SX-M32-E01"
+    },
+    {
+      "name": "借助数轴",
+      "count": 3,
+      "sample": "GUIDE-SX-M33-E01"
+    },
+    {
+      "name": "均值不等式",
+      "count": 3,
+      "sample": "GUIDE-SX-M34-E01"
+    },
+    {
+      "name": "变角变次",
+      "count": 3,
+      "sample": "GUIDE-SX-M36-E01"
+    },
+    {
+      "name": "“1”的代换",
+      "count": 3,
+      "sample": "GUIDE-SX-M37-E01"
+    },
+    {
+      "name": "差异分析法",
+      "count": 3,
+      "sample": "GUIDE-SX-M38-E01"
+    },
+    {
+      "name": "边角互化",
+      "count": 3,
+      "sample": "GUIDE-SX-M39-E01"
+    },
+    {
+      "name": "和差代换",
+      "count": 3,
+      "sample": "GUIDE-SX-M40-E01"
+    },
+    {
+      "name": "齐次化",
+      "count": 3,
+      "sample": "GUIDE-SX-M42-E01"
+    },
+    {
+      "name": "构造对偶",
+      "count": 3,
+      "sample": "GUIDE-SX-M43-E01"
+    },
+    {
+      "name": "合一变形",
+      "count": 3,
+      "sample": "GUIDE-SX-M44-E01"
+    },
+    {
+      "name": "差积互化",
+      "count": 3,
+      "sample": "GUIDE-SX-M45-E01"
+    },
+    {
+      "name": "极化恒等式",
+      "count": 3,
+      "sample": "GUIDE-SX-M47-E01"
+    },
+    {
+      "name": "进退互用",
+      "count": 3,
+      "sample": "GUIDE-SX-M50-E01"
+    },
+    {
+      "name": "不动点",
+      "count": 3,
+      "sample": "GUIDE-SX-M51-E01"
+    },
+    {
+      "name": "倒序相加法",
+      "count": 3,
+      "sample": "GUIDE-SX-M52-E01"
+    },
+    {
+      "name": "同除一式",
+      "count": 3,
+      "sample": "GUIDE-SX-M53-E01"
+    },
+    {
+      "name": "倒置变换",
+      "count": 3,
+      "sample": "GUIDE-SX-M54-E01"
+    },
+    {
+      "name": "平方开方",
+      "count": 3,
+      "sample": "GUIDE-SX-M56-E01"
+    },
+    {
+      "name": "累差累商",
+      "count": 3,
+      "sample": "GUIDE-SX-M57-E01"
+    },
+    {
+      "name": "分组求和",
+      "count": 3,
+      "sample": "GUIDE-SX-M58-E01"
+    },
+    {
+      "name": "增项减项",
+      "count": 3,
+      "sample": "GUIDE-SX-M59-E01"
+    },
+    {
+      "name": "解析法",
+      "count": 3,
+      "sample": "GUIDE-SX-M62-E01"
+    },
+    {
+      "name": "设而不求",
+      "count": 3,
+      "sample": "GUIDE-SX-M64-E01"
+    },
+    {
+      "name": "捆绑法",
+      "count": 3,
+      "sample": "GUIDE-SX-M67-E01"
+    },
+    {
+      "name": "隔板法",
+      "count": 3,
+      "sample": "GUIDE-SX-M68-E01"
+    },
+    {
+      "name": "补形法",
+      "count": 3,
+      "sample": "GUIDE-SX-M70-E01"
+    },
+    {
+      "name": "模型法",
+      "count": 3,
+      "sample": "GUIDE-SX-M72-E01"
+    },
+    {
+      "name": "判别式法",
+      "count": 2,
+      "sample": "GUIDE-SX-M06-E01"
+    },
+    {
+      "name": "排除法",
+      "count": 2,
+      "sample": "GUIDE-SX-M19-E01"
+    },
+    {
+      "name": "变更主元",
+      "count": 2,
+      "sample": "GUIDE-SX-M25-E02"
+    },
+    {
+      "name": "变量分离法",
+      "count": 2,
+      "sample": "GUIDE-SX-M30-E01"
+    },
+    {
+      "name": "适度放缩",
+      "count": 2,
+      "sample": "GUIDE-SX-M31-E01"
+    },
+    {
+      "name": "柯西不等式",
+      "count": 2,
+      "sample": "GUIDE-SX-M35-E01"
+    },
+    {
+      "name": "三角代换",
+      "count": 2,
+      "sample": "GUIDE-SX-M41-E01"
+    },
+    {
+      "name": "等高线",
+      "count": 2,
+      "sample": "GUIDE-SX-M48-E01"
+    },
+    {
+      "name": "递推法",
+      "count": 2,
+      "sample": "GUIDE-SX-M49-E01"
+    },
+    {
+      "name": "两边取对数",
+      "count": 2,
+      "sample": "GUIDE-SX-M55-E01"
+    },
+    {
+      "name": "数学归纳法",
+      "count": 2,
+      "sample": "GUIDE-SX-M60-E01"
+    },
+    {
+      "name": "错位相减",
+      "count": 2,
+      "sample": "GUIDE-SX-M61-E01"
+    },
+    {
+      "name": "等体积法",
+      "count": 2,
+      "sample": "GUIDE-SX-M69-E01"
+    },
+    {
+      "name": "辅助平面法",
+      "count": 2,
+      "sample": "GUIDE-SX-M71-E01"
+    }
+  ],
+  "WL": [
+    {
+      "name": "摩擦力突变分析法",
+      "count": 4,
+      "sample": "GUIDE-WL-M04-E01"
+    },
+    {
+      "name": "受力分析与力的合成法",
+      "count": 4,
+      "sample": "GUIDE-WL-M05-E01"
+    },
+    {
+      "name": "力的几何化法",
+      "count": 4,
+      "sample": "GUIDE-WL-M06-E01"
+    },
+    {
+      "name": "隔离法",
+      "count": 4,
+      "sample": "GUIDE-WL-M11-E01"
+    },
+    {
+      "name": "轨道相切法",
+      "count": 4,
+      "sample": "GUIDE-WL-M18-E01"
+    },
+    {
+      "name": "变力做功求解法",
+      "count": 4,
+      "sample": "GUIDE-WL-M21-E01"
+    },
+    {
+      "name": "动能两点差值法",
+      "count": 4,
+      "sample": "GUIDE-WL-M23-E01"
+    },
+    {
+      "name": "微元法",
+      "count": 4,
+      "sample": "GUIDE-WL-M33-E01"
+    },
+    {
+      "name": "等效单摆法",
+      "count": 4,
+      "sample": "GUIDE-WL-M38-E01"
+    },
+    {
+      "name": "电荷量法",
+      "count": 4,
+      "sample": "GUIDE-WL-M49-E01"
+    },
+    {
+      "name": "电惯性法",
+      "count": 4,
+      "sample": "GUIDE-WL-M50-E01"
+    },
+    {
+      "name": "双杆切割模型",
+      "count": 4,
+      "sample": "GUIDE-WL-M52-E01"
+    },
+    {
+      "name": "安培力做功求解法",
+      "count": 4,
+      "sample": "GUIDE-WL-M54-E01"
+    },
+    {
+      "name": "光电方程分析法",
+      "count": 4,
+      "sample": "GUIDE-WL-M60-E01"
+    },
+    {
+      "name": "极端法",
+      "count": 4,
+      "sample": "GUIDE-WL-M67-E01"
+    },
+    {
+      "name": "极值求解法",
+      "count": 4,
+      "sample": "GUIDE-WL-M69-E01"
+    },
+    {
+      "name": "模型类比法",
+      "count": 4,
+      "sample": "GUIDE-WL-M70-E01"
+    },
+    {
+      "name": "运动学图像应用法",
+      "count": 3,
+      "sample": "GUIDE-WL-M01-E01"
+    },
+    {
+      "name": "分段法和全程法",
+      "count": 3,
+      "sample": "GUIDE-WL-M02-E01"
+    },
+    {
+      "name": "追及相遇模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M03-E01"
+    },
+    {
+      "name": "动态平衡分析法",
+      "count": 3,
+      "sample": "GUIDE-WL-M07-E01"
+    },
+    {
+      "name": "绳、杆、弹簧模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M08-E01"
+    },
+    {
+      "name": "动力学图像分析法",
+      "count": 3,
+      "sample": "GUIDE-WL-M09-E01"
+    },
+    {
+      "name": "视重法",
+      "count": 3,
+      "sample": "GUIDE-WL-M10-E01"
+    },
+    {
+      "name": "传送带模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M12-E01"
+    },
+    {
+      "name": "滑块-木板模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M13-E01"
+    },
+    {
+      "name": "运动的合成与分解",
+      "count": 3,
+      "sample": "GUIDE-WL-M14-E01"
+    },
+    {
+      "name": "平抛运动临界分析法",
+      "count": 3,
+      "sample": "GUIDE-WL-M15-E01"
+    },
+    {
+      "name": "坐标变换分解法",
+      "count": 3,
+      "sample": "GUIDE-WL-M16-E01"
+    },
+    {
+      "name": "圆周运动绳杆模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M17-E01"
+    },
+    {
+      "name": "天体共线模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M19-E01"
+    },
+    {
+      "name": "引力等效-对称法",
+      "count": 3,
+      "sample": "GUIDE-WL-M20-E01"
+    },
+    {
+      "name": "机车启动模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M22-E01"
+    },
+    {
+      "name": "机械能守恒法",
+      "count": 3,
+      "sample": "GUIDE-WL-M24-E01"
+    },
+    {
+      "name": "功能关系法",
+      "count": 3,
+      "sample": "GUIDE-WL-M25-E01"
+    },
+    {
+      "name": "对称法与补偿法",
+      "count": 3,
+      "sample": "GUIDE-WL-M26-E01"
+    },
+    {
+      "name": "电场图解法",
+      "count": 3,
+      "sample": "GUIDE-WL-M27-E01"
+    },
+    {
+      "name": "等效力场法",
+      "count": 3,
+      "sample": "GUIDE-WL-M28-E01"
+    },
+    {
+      "name": "电场功能转化分析法",
+      "count": 3,
+      "sample": "GUIDE-WL-M29-E01"
+    },
+    {
+      "name": "等效电路法",
+      "count": 3,
+      "sample": "GUIDE-WL-M30-E01"
+    },
+    {
+      "name": "动态电路寻根溯源法",
+      "count": 3,
+      "sample": "GUIDE-WL-M31-E01"
+    },
+    {
+      "name": "U-I图像分析法",
+      "count": 3,
+      "sample": "GUIDE-WL-M32-E01"
+    },
+    {
+      "name": "人船模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M34-E01"
+    },
+    {
+      "name": "共速对称法",
+      "count": 3,
+      "sample": "GUIDE-WL-M36-E01"
+    },
+    {
+      "name": "简谐运动参考圆法",
+      "count": 3,
+      "sample": "GUIDE-WL-M37-E01"
+    },
+    {
+      "name": "波动分析法",
+      "count": 3,
+      "sample": "GUIDE-WL-M39-E01"
+    },
+    {
+      "name": "波的叠加干涉法",
+      "count": 3,
+      "sample": "GUIDE-WL-M40-E01"
+    },
+    {
+      "name": "光路化曲为直法",
+      "count": 3,
+      "sample": "GUIDE-WL-M41-E01"
+    },
+    {
+      "name": "近似估算法",
+      "count": 3,
+      "sample": "GUIDE-WL-M42-E01"
+    },
+    {
+      "name": "干涉分类法",
+      "count": 3,
+      "sample": "GUIDE-WL-M43-E01"
+    },
+    {
+      "name": "安培力冲量求和法",
+      "count": 3,
+      "sample": "GUIDE-WL-M44-E01"
+    },
+    {
+      "name": "有界磁场最值法",
+      "count": 3,
+      "sample": "GUIDE-WL-M45-E01"
+    },
+    {
+      "name": "动态圆分析法",
+      "count": 3,
+      "sample": "GUIDE-WL-M46-E01"
+    },
+    {
+      "name": "配速法",
+      "count": 3,
+      "sample": "GUIDE-WL-M47-E01"
+    },
+    {
+      "name": "磁发散与磁聚焦",
+      "count": 3,
+      "sample": "GUIDE-WL-M48-E01"
+    },
+    {
+      "name": "单杆切割模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M51-E01"
+    },
+    {
+      "name": "电容电感分析法",
+      "count": 3,
+      "sample": "GUIDE-WL-M53-E01"
+    },
+    {
+      "name": "电流有效值法",
+      "count": 3,
+      "sample": "GUIDE-WL-M55-E01"
+    },
+    {
+      "name": "气态方程法",
+      "count": 3,
+      "sample": "GUIDE-WL-M57-E01"
+    },
+    {
+      "name": "气体变质量转换法",
+      "count": 3,
+      "sample": "GUIDE-WL-M58-E01"
+    },
+    {
+      "name": "热学图像转换法",
+      "count": 3,
+      "sample": "GUIDE-WL-M59-E01"
+    },
+    {
+      "name": "轨道能量量子化",
+      "count": 3,
+      "sample": "GUIDE-WL-M61-E01"
+    },
+    {
+      "name": "半衰期判别法",
+      "count": 3,
+      "sample": "GUIDE-WL-M62-E01"
+    },
+    {
+      "name": "等效替代法",
+      "count": 3,
+      "sample": "GUIDE-WL-M64-E01"
+    },
+    {
+      "name": "理想化法",
+      "count": 3,
+      "sample": "GUIDE-WL-M65-E01"
+    },
+    {
+      "name": "归纳法",
+      "count": 3,
+      "sample": "GUIDE-WL-M66-E01"
+    },
+    {
+      "name": "思维可视法",
+      "count": 3,
+      "sample": "GUIDE-WL-M68-E01"
+    },
+    {
+      "name": "控制变量法",
+      "count": 3,
+      "sample": "GUIDE-WL-M71-E01"
+    },
+    {
+      "name": "能量辐射模型",
+      "count": 3,
+      "sample": "GUIDE-WL-M72-E01"
+    },
+    {
+      "name": "子弹打木块模型",
+      "count": 2,
+      "sample": "GUIDE-WL-M35-E02"
+    },
+    {
+      "name": "变压器等效法",
+      "count": 2,
+      "sample": "GUIDE-WL-M56-E01"
+    },
+    {
+      "name": "类比推理法",
+      "count": 2,
+      "sample": "GUIDE-WL-M63-E02"
+    }
+  ],
+  "HX": [
+    {
+      "name": "键角比较法",
+      "count": 8,
+      "sample": "GUIDE-HX-M44-E01"
+    },
+    {
+      "name": "“打包”法",
+      "count": 8,
+      "sample": "GUIDE-HX-M67-E01"
+    },
+    {
+      "name": "待定系数法",
+      "count": 6,
+      "sample": "GUIDE-HX-M03-E01"
+    },
+    {
+      "name": "电子守恒法",
+      "count": 6,
+      "sample": "GUIDE-HX-M04-E01"
+    },
+    {
+      "name": "通式模型法",
+      "count": 6,
+      "sample": "GUIDE-HX-M55-E01"
+    },
+    {
+      "name": "角色互换法",
+      "count": 6,
+      "sample": "GUIDE-HX-M58-E01"
+    },
+    {
+      "name": "定1法",
+      "count": 5,
+      "sample": "GUIDE-HX-M02-E01"
+    },
+    {
+      "name": "结晶模型法",
+      "count": 5,
+      "sample": "GUIDE-HX-M17-E01"
+    },
+    {
+      "name": "K值判断法",
+      "count": 5,
+      "sample": "GUIDE-HX-M34-E01"
+    },
+    {
+      "name": "辩证分析法",
+      "count": 5,
+      "sample": "GUIDE-HX-M42-E01"
+    },
+    {
+      "name": "极性分析法",
+      "count": 5,
+      "sample": "GUIDE-HX-M43-E01"
+    },
+    {
+      "name": "六元环状法",
+      "count": 5,
+      "sample": "GUIDE-HX-M51-E01"
+    },
+    {
+      "name": "插入法",
+      "count": 5,
+      "sample": "GUIDE-HX-M63-E01"
+    },
+    {
+      "name": "强弱比较法",
+      "count": 5,
+      "sample": "GUIDE-HX-M64-E01"
+    },
+    {
+      "name": "渐变分析法",
+      "count": 5,
+      "sample": "GUIDE-HX-M72-E01"
+    },
+    {
+      "name": "分类研究法",
+      "count": 4,
+      "sample": "GUIDE-HX-M01-E01"
+    },
+    {
+      "name": "极值法",
+      "count": 4,
+      "sample": "GUIDE-HX-M05-E01"
+    },
+    {
+      "name": "差量法",
+      "count": 4,
+      "sample": "GUIDE-HX-M06-E01"
+    },
+    {
+      "name": "化归法",
+      "count": 4,
+      "sample": "GUIDE-HX-M07-E01"
+    },
+    {
+      "name": "关系式法",
+      "count": 4,
+      "sample": "GUIDE-HX-M08-E01"
+    },
+    {
+      "name": "线型分析法",
+      "count": 4,
+      "sample": "GUIDE-HX-M10-E01"
+    },
+    {
+      "name": "热重法",
+      "count": 4,
+      "sample": "GUIDE-HX-M12-E01"
+    },
+    {
+      "name": "类比推理法",
+      "count": 4,
+      "sample": "GUIDE-HX-M13-E01"
+    },
+    {
+      "name": "拆分法",
+      "count": 4,
+      "sample": "GUIDE-HX-M14-E01"
+    },
+    {
+      "name": "分离模型法",
+      "count": 4,
+      "sample": "GUIDE-HX-M16-E01"
+    },
+    {
+      "name": "三段式法",
+      "count": 4,
+      "sample": "GUIDE-HX-M19-E01"
+    },
+    {
+      "name": "控制变量法",
+      "count": 4,
+      "sample": "GUIDE-HX-M20-E01"
+    },
+    {
+      "name": "等效H法",
+      "count": 4,
+      "sample": "GUIDE-HX-M21-E01"
+    },
+    {
+      "name": "终始态分析法",
+      "count": 4,
+      "sample": "GUIDE-HX-M27-E01"
+    },
+    {
+      "name": "数形结合法",
+      "count": 4,
+      "sample": "GUIDE-HX-M28-E01"
+    },
+    {
+      "name": "等效转化法",
+      "count": 4,
+      "sample": "GUIDE-HX-M29-E01"
+    },
+    {
+      "name": "近似计算法",
+      "count": 4,
+      "sample": "GUIDE-HX-M33-E01"
+    },
+    {
+      "name": "物料守恒法",
+      "count": 4,
+      "sample": "GUIDE-HX-M35-E01"
+    },
+    {
+      "name": "动静转换法",
+      "count": 4,
+      "sample": "GUIDE-HX-M36-E01"
+    },
+    {
+      "name": "缺项配平法",
+      "count": 4,
+      "sample": "GUIDE-HX-M41-E01"
+    },
+    {
+      "name": "等电子体法",
+      "count": 4,
+      "sample": "GUIDE-HX-M45-E01"
+    },
+    {
+      "name": "氢键模型法",
+      "count": 4,
+      "sample": "GUIDE-HX-M47-E01"
+    },
+    {
+      "name": "降维法",
+      "count": 4,
+      "sample": "GUIDE-HX-M52-E01"
+    },
+    {
+      "name": "残基法",
+      "count": 4,
+      "sample": "GUIDE-HX-M60-E01"
+    },
+    {
+      "name": "菜单法",
+      "count": 4,
+      "sample": "GUIDE-HX-M66-E01"
+    },
+    {
+      "name": "电性分析法",
+      "count": 4,
+      "sample": "GUIDE-HX-M71-E01"
+    },
+    {
+      "name": "平均值法",
+      "count": 3,
+      "sample": "GUIDE-HX-M09-E02"
+    },
+    {
+      "name": "递变分析法",
+      "count": 3,
+      "sample": "GUIDE-HX-M15-E01"
+    },
+    {
+      "name": "叠加法",
+      "count": 3,
+      "sample": "GUIDE-HX-M18-E01"
+    },
+    {
+      "name": "奇偶互换法",
+      "count": 3,
+      "sample": "GUIDE-HX-M22-E01"
+    },
+    {
+      "name": "商余法",
+      "count": 3,
+      "sample": "GUIDE-HX-M23-E01"
+    },
+    {
+      "name": "图示法",
+      "count": 3,
+      "sample": "GUIDE-HX-M24-E01"
+    },
+    {
+      "name": "电池模型法",
+      "count": 3,
+      "sample": "GUIDE-HX-M25-E01"
+    },
+    {
+      "name": "绿色取舍法",
+      "count": 3,
+      "sample": "GUIDE-HX-M26-E01"
+    },
+    {
+      "name": "关键点法",
+      "count": 3,
+      "sample": "GUIDE-HX-M30-E01"
+    },
+    {
+      "name": "催化分析法",
+      "count": 3,
+      "sample": "GUIDE-HX-M31-E01"
+    },
+    {
+      "name": "主次分析法",
+      "count": 3,
+      "sample": "GUIDE-HX-M37-E01"
+    },
+    {
+      "name": "溯源法",
+      "count": 3,
+      "sample": "GUIDE-HX-M38-E01"
+    },
+    {
+      "name": "结构分析法",
+      "count": 3,
+      "sample": "GUIDE-HX-M46-E01"
+    },
+    {
+      "name": "分数坐标法",
+      "count": 3,
+      "sample": "GUIDE-HX-M48-E01"
+    },
+    {
+      "name": "均摊法",
+      "count": 3,
+      "sample": "GUIDE-HX-M49-E01"
+    },
+    {
+      "name": "同位素示踪法",
+      "count": 3,
+      "sample": "GUIDE-HX-M54-E01"
+    },
+    {
+      "name": "几何模型法",
+      "count": 3,
+      "sample": "GUIDE-HX-M56-E01"
+    },
+    {
+      "name": "不饱和度法",
+      "count": 3,
+      "sample": "GUIDE-HX-M57-E01"
+    },
+    {
+      "name": "增减碳法",
+      "count": 3,
+      "sample": "GUIDE-HX-M59-E01"
+    },
+    {
+      "name": "片段分析法",
+      "count": 3,
+      "sample": "GUIDE-HX-M61-E01"
+    },
+    {
+      "name": "整体思维法",
+      "count": 3,
+      "sample": "GUIDE-HX-M65-E01"
+    },
+    {
+      "name": "图像特殊值法",
+      "count": 3,
+      "sample": "GUIDE-HX-M68-E01"
+    },
+    {
+      "name": "归纳法",
+      "count": 3,
+      "sample": "GUIDE-HX-M69-E01"
+    },
+    {
+      "name": "演绎法",
+      "count": 3,
+      "sample": "GUIDE-HX-M70-E01"
+    },
+    {
+      "name": "数轴分析法",
+      "count": 2,
+      "sample": "GUIDE-HX-M11-E01"
+    },
+    {
+      "name": "耦合促进法",
+      "count": 2,
+      "sample": "GUIDE-HX-M32-E01"
+    },
+    {
+      "name": "程序选择法",
+      "count": 2,
+      "sample": "GUIDE-HX-M39-E01"
+    },
+    {
+      "name": "综合分析法",
+      "count": 2,
+      "sample": "GUIDE-HX-M40-E01"
+    },
+    {
+      "name": "几何套用法",
+      "count": 2,
+      "sample": "GUIDE-HX-M50-E01"
+    },
+    {
+      "name": "按图索骥法",
+      "count": 2,
+      "sample": "GUIDE-HX-M53-E01"
+    },
+    {
+      "name": "逆合成推断法",
+      "count": 2,
+      "sample": "GUIDE-HX-M62-E01"
+    }
+  ],
+  "YY": [
+    {
+      "name": "动词的及物性",
+      "count": 6,
+      "sample": "GUIDE-YY-M04-E01"
+    },
+    {
+      "name": "构词法",
+      "count": 5,
+      "sample": "GUIDE-YY-M07-E01"
+    },
+    {
+      "name": "人称和指示指称",
+      "count": 5,
+      "sample": "GUIDE-YY-M09-E01"
+    },
+    {
+      "name": "时间逻辑",
+      "count": 5,
+      "sample": "GUIDE-YY-M18-E01"
+    },
+    {
+      "name": "词义猜测",
+      "count": 5,
+      "sample": "GUIDE-YY-M27-E01"
+    },
+    {
+      "name": "结尾的创作",
+      "count": 5,
+      "sample": "GUIDE-YY-M53-E01"
+    },
+    {
+      "name": "推理谬误的避免",
+      "count": 5,
+      "sample": "GUIDE-YY-M60-E01"
+    },
+    {
+      "name": "词性转化",
+      "count": 4,
+      "sample": "GUIDE-YY-M01-E01"
+    },
+    {
+      "name": "概念隐喻",
+      "count": 4,
+      "sample": "GUIDE-YY-M03-E01"
+    },
+    {
+      "name": "近义词",
+      "count": 4,
+      "sample": "GUIDE-YY-M11-E01"
+    },
+    {
+      "name": "转折关系",
+      "count": 4,
+      "sample": "GUIDE-YY-M14-E01"
+    },
+    {
+      "name": "并列关系",
+      "count": 4,
+      "sample": "GUIDE-YY-M15-E01"
+    },
+    {
+      "name": "因果关系",
+      "count": 4,
+      "sample": "GUIDE-YY-M16-E01"
+    },
+    {
+      "name": "研究报告语篇",
+      "count": 4,
+      "sample": "GUIDE-YY-M23-E01"
+    },
+    {
+      "name": "传记语篇",
+      "count": 4,
+      "sample": "GUIDE-YY-M25-E01"
+    },
+    {
+      "name": "信息组织方式",
+      "count": 4,
+      "sample": "GUIDE-YY-M31-E01"
+    },
+    {
+      "name": "语音修辞的运用",
+      "count": 4,
+      "sample": "GUIDE-YY-M54-E01"
+    },
+    {
+      "name": "推断言外之意",
+      "count": 4,
+      "sample": "GUIDE-YY-M57-E01"
+    },
+    {
+      "name": "事实和观点",
+      "count": 4,
+      "sample": "GUIDE-YY-M59-E01"
+    },
+    {
+      "name": "归纳与演绎",
+      "count": 4,
+      "sample": "GUIDE-YY-M61-E01"
+    },
+    {
+      "name": "词汇意义迁移",
+      "count": 3,
+      "sample": "GUIDE-YY-M02-E01"
+    },
+    {
+      "name": "词汇的情感意义",
+      "count": 3,
+      "sample": "GUIDE-YY-M06-E01"
+    },
+    {
+      "name": "习语或俚语",
+      "count": 3,
+      "sample": "GUIDE-YY-M08-E01"
+    },
+    {
+      "name": "省略",
+      "count": 3,
+      "sample": "GUIDE-YY-M10-E01"
+    },
+    {
+      "name": "上下义",
+      "count": 3,
+      "sample": "GUIDE-YY-M12-E01"
+    },
+    {
+      "name": "语义场",
+      "count": 3,
+      "sample": "GUIDE-YY-M13-E01"
+    },
+    {
+      "name": "增补关系",
+      "count": 3,
+      "sample": "GUIDE-YY-M17-E01"
+    },
+    {
+      "name": "议论文语篇",
+      "count": 3,
+      "sample": "GUIDE-YY-M21-E01"
+    },
+    {
+      "name": "新闻语篇",
+      "count": 3,
+      "sample": "GUIDE-YY-M22-E01"
+    },
+    {
+      "name": "书评语篇",
+      "count": 3,
+      "sample": "GUIDE-YY-M24-E01"
+    },
+    {
+      "name": "语篇类型和来源",
+      "count": 3,
+      "sample": "GUIDE-YY-M26-E01"
+    },
+    {
+      "name": "同义转述",
+      "count": 3,
+      "sample": "GUIDE-YY-M28-E01"
+    },
+    {
+      "name": "引题方式",
+      "count": 3,
+      "sample": "GUIDE-YY-M30-E01"
+    },
+    {
+      "name": "主旨句",
+      "count": 3,
+      "sample": "GUIDE-YY-M32-E01"
+    },
+    {
+      "name": "主题意义",
+      "count": 3,
+      "sample": "GUIDE-YY-M33-E01"
+    },
+    {
+      "name": "标题的概括",
+      "count": 3,
+      "sample": "GUIDE-YY-M34-E01"
+    },
+    {
+      "name": "长难句",
+      "count": 3,
+      "sample": "GUIDE-YY-M36-E01"
+    },
+    {
+      "name": "时态的表意功能",
+      "count": 3,
+      "sample": "GUIDE-YY-M37-E01"
+    },
+    {
+      "name": "修饰性成分",
+      "count": 3,
+      "sample": "GUIDE-YY-M38-E01"
+    },
+    {
+      "name": "强调的运用",
+      "count": 3,
+      "sample": "GUIDE-YY-M39-E01"
+    },
+    {
+      "name": "要点的拓展",
+      "count": 3,
+      "sample": "GUIDE-YY-M42-E01"
+    },
+    {
+      "name": "所给句的衔接",
+      "count": 3,
+      "sample": "GUIDE-YY-M50-E01"
+    },
+    {
+      "name": "修辞的运用",
+      "count": 3,
+      "sample": "GUIDE-YY-M55-E01"
+    },
+    {
+      "name": "推断未知信息",
+      "count": 3,
+      "sample": "GUIDE-YY-M58-E01"
+    },
+    {
+      "name": "思维的逻辑性",
+      "count": 3,
+      "sample": "GUIDE-YY-M62-E01"
+    },
+    {
+      "name": "中西语言表达差异",
+      "count": 3,
+      "sample": "GUIDE-YY-M66-E01"
+    },
+    {
+      "name": "词汇正式性和非正式性",
+      "count": 2,
+      "sample": "GUIDE-YY-M05-E01"
+    },
+    {
+      "name": "记叙文语篇",
+      "count": 2,
+      "sample": "GUIDE-YY-M19-E01"
+    },
+    {
+      "name": "问题—解决语篇",
+      "count": 2,
+      "sample": "GUIDE-YY-M20-E01"
+    },
+    {
+      "name": "语境的利用",
+      "count": 2,
+      "sample": "GUIDE-YY-M29-E01"
+    },
+    {
+      "name": "写作目的",
+      "count": 2,
+      "sample": "GUIDE-YY-M35-E01"
+    },
+    {
+      "name": "句型类别",
+      "count": 2,
+      "sample": "GUIDE-YY-M40-E01"
+    },
+    {
+      "name": "应用文审题",
+      "count": 2,
+      "sample": "GUIDE-YY-M41-E01"
+    },
+    {
+      "name": "事件的评价",
+      "count": 2,
+      "sample": "GUIDE-YY-M44-E01"
+    },
+    {
+      "name": "礼貌原则的运用",
+      "count": 2,
+      "sample": "GUIDE-YY-M45-E01"
+    },
+    {
+      "name": "情节的构建",
+      "count": 2,
+      "sample": "GUIDE-YY-M47-E01"
+    },
+    {
+      "name": "文化知识",
+      "count": 2,
+      "sample": "GUIDE-YY-M56-E01"
+    },
+    {
+      "name": "批判性思维",
+      "count": 2,
+      "sample": "GUIDE-YY-M64-E01"
+    },
+    {
+      "name": "幽默",
+      "count": 2,
+      "sample": "GUIDE-YY-M65-E01"
+    },
+    {
+      "name": "中西思维差异",
+      "count": 2,
+      "sample": "GUIDE-YY-M67-E02"
+    },
+    {
+      "name": "读者意识",
+      "count": 1,
+      "sample": "GUIDE-YY-M43-E01"
+    },
+    {
+      "name": "续写原文分析",
+      "count": 1,
+      "sample": "GUIDE-YY-M46-E01"
+    },
+    {
+      "name": "识别和解决冲突",
+      "count": 1,
+      "sample": "GUIDE-YY-M48-E01"
+    },
+    {
+      "name": "主线的识别和运用",
+      "count": 1,
+      "sample": "GUIDE-YY-M49-E01"
+    },
+    {
+      "name": "语言的协同",
+      "count": 1,
+      "sample": "GUIDE-YY-M51-E01"
+    },
+    {
+      "name": "对话的构建",
+      "count": 1,
+      "sample": "GUIDE-YY-M52-E01"
+    },
+    {
+      "name": "创新思维",
+      "count": 1,
+      "sample": "GUIDE-YY-M63-E01"
+    }
+  ]
+}

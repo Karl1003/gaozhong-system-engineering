@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-209 做题方法论教练（隔离试跑 v0.1）</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = {
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] }
+  };
+</script>
+<script src="vendor/tex-svg.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">P-209</span>
+    <div>
+      <h1>做题方法论教练</h1>
+      <p class="sub">先看判据 → 再选工具 → 怎么想 → 怎么答</p>
+    </div>
+  </div>
+  <div class="meta">
+    <span class="pill" id="packMeta">2026 湖北高考数学 · 9 题</span>
+    <span class="pill subtle">隔离试跑 v0.1 · 不直接给答案</span>
+    <a class="link" href="../v6-真实闭环/index.html">去 v6 限时作答</a>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="sideHead">
+      <h2>题卡</h2>
+      <span id="cardCount" class="count"></span>
+    </div>
+    <p class="hint">先自己看题：这道题第一步看什么？再用工具选择检验判断。</p>
+    <div id="cardList" class="cardList" role="listbox" aria-label="方法卡列表"></div>
+    <div class="sideNote">
+      <strong>四问纪律</strong>
+      <ol>
+        <li>先看判据：问法、条件、限制、出口</li>
+        <li>选工具：说得出为什么用它、为什么不用别的</li>
+        <li>怎么想：每一步写得出中间产物</li>
+        <li>怎么答：按答案形态和步骤分作答</li>
+      </ol>
+    </div>
+  </aside>
+
+  <section class="stage" aria-live="polite">
+    <div class="progress" id="progressBar"></div>
+    <article class="questionCard" id="questionCard"></article>
+    <section class="step" id="stepLook">
+      <div class="stepHead">
+        <span class="stepNo">①</span>
+        <div><h2>先看什么判据</h2><p>不要先算：先圈设问、条件、限制、答案出口。</p></div>
+        <button class="btn ghost" id="btnRevealLook">我圈完了，展开判据</button>
+      </div>
+      <ul class="lookList hidden" id="lookList"></ul>
+    </section>
+    <section class="step" id="stepTool">
+      <div class="stepHead">
+        <span class="stepNo">②</span>
+        <div><h2>用什么工具</h2><p>先选一个，再听为什么。选错会告诉你为什么不是它。</p></div>
+      </div>
+      <div class="toolGrid" id="toolGrid"></div>
+      <div class="feedback hidden" id="toolFeedback"></div>
+    </section>
+    <section class="step locked" id="stepThink">
+      <div class="stepHead">
+        <span class="stepNo">③</span>
+        <div><h2>怎么想</h2><p>工具选定后，才展开思考链。</p></div>
+        <button class="btn ghost" id="btnRevealThink" disabled>显示思考链</button>
+      </div>
+      <ol class="thinkList hidden" id="thinkList"></ol>
+    </section>
+    <section class="step locked" id="stepAnswer">
+      <div class="stepHead">
+        <span class="stepNo">④</span>
+        <div><h2>怎么答</h2><p>答案形态、检查点、最容易丢分的地方。</p></div>
+        <button class="btn ghost" id="btnRevealAnswer" disabled>显示作答规范</button>
+      </div>
+      <div class="answerBox hidden" id="answerBox"></div>
+    </section>
+  </section>
+</main>
+<footer class="foot">
+  <span>P-209 应试专项 · 隔离试跑 v7 · 只读引用 2026 湖北高考数学 A 级题</span>
+  <span>方法论：判据 → 工具 → 思考 → 作答；方法也是一种做题工具。</span>
+</footer>
+<script>window.__METHOD_PACK__ = /*__PACK__*/null;</script>
+<script src="app.js"></script>
+</body>
+</html>

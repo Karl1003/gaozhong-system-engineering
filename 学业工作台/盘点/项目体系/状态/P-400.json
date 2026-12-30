@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第六十二次接力（冲刺续）",
-  "nextAction": "第六十二次接力完成：M12-C2（build-topics/build-tri-bridge/extract-sections + answer-bank/recite-extra，12/12 带 __DATA_META__）与 M12-D（check-generated 加 data 文件 schema/version 断言，镜像 146/146，反例 FAIL）；M12 五份补丁齐（A/B/C1/C2/D），候选补丁共 25 份（validate-all-patches 5/5）。下一棒：main 线按写窗工单合入 25 份（M12 按 A→B→C1→C2→D，合入后重跑对应生成器）；总装裁 M3；Q6 待受理；C-02/C-03 待用户。",
+  "updatedBy": "法依程式-大项目 第六十三次接力（冲刺续）",
+  "nextAction": "第六十三次接力完成：出「合入验收单-20261230.md」（25 份补丁按合入顺序一页列出：改动文件、重跑生成器、验收命令、回滚点；文末 11 条总检命令 + 5 条顺序约束）。下一棒：main 线照单合入 25 份补丁；总装裁 M3；Q6 待受理；C-02/C-03 待用户。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第六十二次接力-冲刺续-M12C2与M12D.md",
+  "lastReceipt": "回执/P-400/20261230-第六十三次接力-冲刺续-合入验收单.md",
   "workItems": [
     {
       "id": "P-400-E01",

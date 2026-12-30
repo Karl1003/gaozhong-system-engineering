@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-209 语文做题方法论教练（隔离试跑 v13）</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">P-209</span>
+    <div>
+      <h1>语文做题方法论教练</h1>
+      <p class="sub">五步：判据 → 选工具 → 怎么想 → 怎么答 → 回顾/校准</p>
+    </div>
+  </div>
+  <div class="meta">
+    <span class="pill" id="packMeta">2026 湖北高考语文 · 22 题</span>
+    <span class="pill subtle">隔离试跑 v13 · 语文五步教练</span>
+    <a class="link" href="../v12-化学19题整卷闭环/index.html">去 v12 化学限时作答</a>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="sideHead">
+      <h2>题卡</h2>
+      <span id="cardCount" class="count"></span>
+    </div>
+    <p class="hint">先自己看题与材料：这道题第一步看什么？再用工具选择检验判断。</p>
+    <div id="cardList" class="cardList" role="listbox" aria-label="方法卡列表"></div>
+    <div class="sideNote">
+      <strong>五问纪律</strong>
+      <ol>
+        <li>判读：问法、条件、限制、出口</li>
+        <li>选路：说得出为什么用它、为什么不用别的</li>
+        <li>执行：每一步写得出中间产物</li>
+        <li>作答：按答案形态和得分点写</li>
+        <li>回顾/校准：场内检查 + 场后四问</li>
+      </ol>
+    </div>
+    <div class="sideNote metricsBox">
+      <strong>首点 / 计时</strong>
+      <div id="metricsSummary" class="metricsSummary">暂无记录（点工具后自动记录首点正误与用时）</div>
+    </div>
+    <div class="sideNote reviewQueueBox">
+      <strong>回炉队列</strong>
+      <div id="reviewQueue" class="reviewQueue"><p class="empty">暂无回炉题</p></div>
+    </div>
+  </aside>
+
+  <section class="stage" aria-live="polite">
+    <div class="progress" id="progressBar"></div>
+    <article class="questionCard" id="questionCard"></article>
+    <section class="step" id="stepLook">
+      <div class="stepHead">
+        <span class="stepNo">①</span>
+        <div><h2>先看什么判据</h2><p>不先堆知识：先圈设问、对象、限制、答案出口。</p></div>
+        <button class="btn ghost" id="btnRevealLook">我圈完了，展开判据</button>
+      </div>
+      <ul class="lookList hidden" id="lookList"></ul>
+    </section>
+    <section class="step" id="stepTool">
+      <div class="stepHead">
+        <span class="stepNo">②</span>
+        <div><h2>用什么工具</h2><p>先选一个，再听为什么。选错会告诉你为什么不是它。</p></div>
+      </div>
+      <div class="toolGrid" id="toolGrid"></div>
+      <div class="feedback hidden" id="toolFeedback"></div>
+    </section>
+    <section class="step locked" id="stepThink">
+      <div class="stepHead">
+        <span class="stepNo">③</span>
+        <div><h2>怎么想</h2><p>工具选定后，才展开思考链。</p></div>
+        <button class="btn ghost" id="btnRevealThink" disabled>显示思考链</button>
+      </div>
+      <ol class="thinkList hidden" id="thinkList"></ol>
+    </section>
+    <section class="step locked" id="stepAnswer">
+      <div class="stepHead">
+        <span class="stepNo">④</span>
+        <div><h2>怎么答</h2><p>答案形态、检查点、最容易丢分的地方。</p></div>
+        <button class="btn ghost" id="btnRevealAnswer" disabled>显示作答规范</button>
+      </div>
+      <div class="answerBox hidden" id="answerBox"></div>
+    </section>
+    <section class="step locked" id="stepReview">
+      <div class="stepHead">
+        <span class="stepNo">⑤</span>
+        <div><h2>回顾 / 校准</h2><p>交卷前查场内，训练后做 exam wrapper 四问；错因不写笼统“粗心”。</p></div>
+        <button class="btn ghost" id="btnRevealReview" disabled>开始回顾 / 校准</button>
+      </div>
+      <div class="reviewBox hidden" id="reviewBox">
+        <div class="reviewCheck">
+          <h3>场内回顾（交卷前）</h3>
+          <ul id="reviewCheckList"></ul>
+        </div>
+        <div class="reviewForm">
+          <h3>场后校准（exam wrapper 四问）</h3>
+          <label>1. 这次错在哪类？
+            <select id="reviewErrorType">
+              <option value="">请选择……</option>
+              <option value="无错（回顾通过）">无错（回顾通过）</option>
+              <option value="文本读错">文本读错</option>
+              <option value="要点遗漏">要点遗漏</option>
+              <option value="审题偏差">审题偏差</option>
+              <option value="方法不会">方法不会</option>
+              <option value="工具选错">工具选错</option>
+              <option value="表达不规范">表达不规范</option>
+              <option value="知识遗忘">知识遗忘</option>
+              <option value="时间不足">时间不足</option>
+              <option value="未作答">未作答</option>
+            </select>
+          </label>
+          <label>2. 当时我是怎么想的？错在哪一步？
+            <textarea id="reviewThought" rows="2" placeholder="写出错误路径的第一步，不只写“粗心”"></textarea>
+          </label>
+          <label>3. 正确路径的关键判据 / 第一步是什么？
+            <textarea id="reviewRule" rows="2" placeholder="下次靠什么信号认出这条路？"></textarea>
+          </label>
+          <label>4. 下次遇到同类题先做什么具体动作？
+            <textarea id="reviewNext" rows="2" placeholder="写成一个可检查的动作"></textarea>
+          </label>
+          <div class="reviewActions">
+            <button class="btn" id="btnSaveReview">保存回顾记录</button>
+            <button class="btn ghost" id="btnRetest">遮住重做（复测）</button>
+          </div>
+          <p class="feedback hidden" id="reviewFeedback"></p>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+<footer class="foot">
+  <span>P-209 应试专项 · 隔离试跑 v13 · 只读引用 2026 湖北高考语文 A 级题</span>
+  <span>方法论五步：判读 → 选路 → 执行 → 作答 → 回顾/校准；方法也是一种做题工具。</span>
+</footer>
+<script>window.__METHOD_PACK__ = /*__PACK__*/null;</script>
+<script src="app.js"></script>
+</body>
+</html>

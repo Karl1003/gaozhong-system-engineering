@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>零维建模 · 化学式与式量样板 v1</title>
+<style>body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f6f7fb;color:#1c2333}
+header{padding:16px 24px;background:#fff;border-bottom:1px solid #cfd6e4}h1{margin:0;font-size:21px}
+main{padding:16px 24px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid #cfd6e4;border-radius:12px;padding:14px}
+h2{margin:0 0 6px;font-size:18px}.f{font-size:30px;font-weight:700;color:#2f6fed;margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #cfd6e4;padding:4px 6px;text-align:center}
+.note{font-size:13px;color:#5a6478}</style></head><body>
+<header><h1>零维建模 · 化学式 / 最简式 / 式量（样板 v1）</h1></header>
+<main id="grid"></main>
+<script>
+const A={H:1,C:12,N:14,O:16,Na:23,S:32,Cl:35.5,Fe:56,Cu:64,Ca:40};
+const MOL=[
+ {n:'水',f:'H₂O',s:'H₂O',c:{H:2,O:1}},
+ {n:'甲烷',f:'CH₄',s:'CH₄',c:{C:1,H:4}},
+ {n:'乙醇',f:'C₂H₅OH',s:'C₂H₆O',c:{C:2,H:6,O:1}},
+ {n:'乙酸',f:'CH₃COOH',s:'C₂H₄O₂',c:{C:2,H:4,O:2}},
+ {n:'葡萄糖',f:'C₆H₁₂O₆',s:'CH₂O',c:{C:6,H:12,O:6}},
+ {n:'氯化钠',f:'NaCl',s:'NaCl',c:{Na:1,Cl:1}},
+ {n:'硫酸',f:'H₂SO₄',s:'H₂SO₄',c:{H:2,S:1,O:4}},
+ {n:'碳酸钙',f:'CaCO₃',s:'CaCO₃',c:{Ca:1,C:1,O:3}}
+];
+function mass(c){return Object.entries(c).reduce((a,[e,n])=>a+A[e]*n,0);}
+document.getElementById('grid').innerHTML=MOL.map(m=>`<section class="card"><h2>${m.n}</h2><div class="f">${m.f}</div>
+<table><tr><th>最简式</th><th>分子式</th><th>式量</th></tr><tr><td>${m.s}</td><td>${m.f}</td><td>${mass(m.c)}</td></tr></table>
+<p class="note">0D 只给「有什么、有多少」，不含结构。</p></section>`).join('');
+window.__formula={A,MOL,mass};
+</script></body></html>

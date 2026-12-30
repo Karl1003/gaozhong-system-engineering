@@ -1,0 +1,68 @@
+{
+  "page": "物理演示.html",
+  "checks": {
+    "kernelLoaded": true,
+    "tabExists": true,
+    "panelsMountedBeforeClick": 4,
+    "tabActive": true,
+    "panelVisible": true,
+    "otherPanelsHidden": true,
+    "panelsMounted": 4,
+    "savedKeys": [
+      "wb-lab-slice-wl-electromag-induction-v1",
+      "wb-lab-slice-wl-electromag-transformer-v1",
+      "wb-lab-slice-wl-optics-doubleslit-v1",
+      "wb-lab-slice-wl-optics-refraction-v1"
+    ]
+  },
+  "steps": {
+    "refraction": {
+      "verdict": "refraction-ok",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "doubleslit": {
+      "verdict": "dy-proportional-to-wavelength",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "induction": {
+      "verdict": "induced-ccw",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    },
+    "transformer": {
+      "verdict": "u2-proportional-to-n2",
+      "pass": true,
+      "observations": 2,
+      "rows": 2
+    }
+  },
+  "afterReload": {
+    "refObs": 2,
+    "refClosure": "refraction-ok",
+    "refI": 60,
+    "dblObs": 2,
+    "dblClosure": "dy-proportional-to-wavelength",
+    "dblLam": 650,
+    "indObs": 2,
+    "indClosure": "induced-ccw",
+    "indPole": "N",
+    "indMotion": "insert",
+    "trfObs": 2,
+    "trfClosure": "u2-proportional-to-n2",
+    "trfN2": 200,
+    "refRows": 2,
+    "dblRows": 2,
+    "indRows": 2,
+    "trfRows": 2
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  }
+}

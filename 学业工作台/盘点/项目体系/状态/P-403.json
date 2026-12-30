@@ -3,11 +3,11 @@
   "projectId": "P-403",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "P-400 法依程式 第五十二次接力（总装清账裁决 2026-12-30 授权）",
-  "nextAction": "总装清账裁决（2026-12-30）：P-403 转进行中，交付指向 回执/P-400/deliverables/P-403/（数据表与契约盘点、引用完整性与迁移缺口、迁移回滚验收方案、新增契约登记-20261230）。下一步：写窗工单后落 product-manifest 计数修正（1670/1947/2072）、现有 14 份契约 version/owner 统一、迁移回滚落地；正式回执/状态由 P-403 窗口按本状态接续。",
+  "updatedBy": "P-400 法依程式 第五十三次接力（总装验收后调度令 12:23 第 1 条）",
+  "nextAction": "正式回执已落盘（回执/P-400/deliverables/P-403/正式回执-20261230.md）。下一步（总装验收后调度令 12:23 第 2、3 条）：① 低冲突队列交总装——product-manifest 计数修正 1670/1947/2072；现有 14 份契约中 11 份补 version/owner；本体表/接口契约 + validate-ontology.mjs 并入 check-connect.mjs（不新增 check-all 步）；② P-403 迁移回滚：把 50 项目/249 元素契约、迁移缺口、回滚验收方案（A1—A14）整理成可执行 patch 队列，逐项标风险与回滚点。正式 回执/P-403/ 正式位由 P-403 窗口接续。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-400/deliverables/P-403/正式回执-20261230.md",
   "workItems": [
     {
       "id": "P-403-E01",

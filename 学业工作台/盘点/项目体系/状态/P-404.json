@@ -3,11 +3,11 @@
   "projectId": "P-404",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "P-400 法依程式 第五十二次接力（总装清账裁决 2026-12-30 授权）",
-  "nextAction": "总装清账裁决（2026-12-30）：系统工程声明闸门已落产品（应用/scripts/check-se-declaration.mjs v0.2 + check-all.ps1 第 28 步 + gate-catalog.json 28 项），P-404 转进行中；验收记录补齐：产品位复跑 exit 0（新卡 fail 0、legacy 只告警）+ 回执/P-400/deliverables/P-404/（闸门台账、第三轮复核、闸门缺口与验收接口）。后续 28 项闸门台账 / 一退一进 / 回归证据链归 P-404 窗口接续。",
+  "updatedBy": "P-400 法依程式 第五十三次接力（总装验收后调度令 12:23 第 1 条）",
+  "nextAction": "正式回执已落盘（回执/P-400/deliverables/P-404/正式回执-20261230.md）；系统工程声明闸门已落产品（应用/scripts/check-se-declaration.mjs v0.2 + check-all 第 28 步 + gate-catalog 28 项；产品位复跑 total 62 / 新卡 18 / fail 0）。下一步：① 第 13 项对比度口径待 P-100/P-103 或总装裁决（12 组合）；② 第 9 项降 WARN（附条件）与第 21 项 T-065 崩溃根因留档归写权者；③ D-03/D-04 准入断言补齐、check-content-factory.mjs 入列提案。正式 回执/P-404/ 正式位由 P-404 窗口接续。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": null,
+  "lastReceipt": "回执/P-400/deliverables/P-404/正式回执-20261230.md",
   "workItems": [
     {
       "id": "P-404-E01",

@@ -138,3 +138,22 @@
 .f3d-covers b{display:block;color:#e6f1f3;font-size:11.5px;font-weight:600}
 .f3d-covers em{font-style:normal;color:#8ea3ab;font-size:10.5px}
 @media(max-width:720px){.f3d-curr-body{grid-template-columns:1fr}.f3d-curr{top:140px;max-height:calc(100% - 220px)}}
+
+/* 第七轮：实验前安全引导面板（复用 .f3d-curr 容器；四步判定卡） */
+.f3d-task{width:min(720px,calc(100vw - 28px))}
+.f3d-task-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.f3d-task-prog{flex:none;height:6px;border-radius:3px;background:rgba(70,110,124,.35);overflow:hidden}
+.f3d-task-prog i{display:block;height:100%;background:var(--f3d-accent,#40c4be);transition:width .25s ease}
+.f3d-task-step{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid rgba(70,110,124,.5);border-radius:8px;background:rgba(12,30,40,.55)}
+.f3d-task-step.done{border-color:rgba(64,196,190,.75);background:rgba(64,196,190,.1)}
+.f3d-task-mark{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1px solid rgba(70,110,124,.7);color:#b8ccd2;background:rgba(16,37,49,.7)}
+.f3d-task-step.done .f3d-task-mark{border-color:var(--f3d-accent,#40c4be);background:rgba(64,196,190,.25);color:#fff}
+.f3d-task-txt{flex:1;min-width:0}
+.f3d-task-txt b{display:block;font-size:13px;color:#e9f6f7;margin-bottom:2px}
+.f3d-task-txt p{margin:0;font-size:12px;line-height:1.55;color:#b9cdd3}
+.f3d-task-txt em{display:block;margin-top:4px;font-style:normal;font-size:11.5px;color:#f0c36a}
+.f3d-task-step.done .f3d-task-txt em{color:#7fe0d6}
+.f3d-task-go{flex:none;align-self:center;padding:5px 9px;border:1px solid rgba(70,110,124,.65);border-radius:6px;background:rgba(16,37,49,.75);color:#e6f1f3;font-family:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.f3d-task-go:hover{border-color:var(--f3d-accent,#40c4be);background:rgba(64,196,190,.2)}
+@media(max-width:560px){.f3d-task-step{flex-wrap:wrap}.f3d-task-go{margin-left:34px}}
+@media(prefers-reduced-motion:reduce){.f3d-task-prog i{transition:none}}

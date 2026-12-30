@@ -267,6 +267,27 @@
       DC(-0.02, T + 0.035, -0.16, 0.06, 0.014, 0.06, PAL.glass, { alpha: 0.35, double: true, spec: 0.45, lod: 1 }, 10); DC(-0.02, T + 0.006, -0.16, 0.05, 0.05, 0.022, PAL.glass, { alpha: 0.3, double: true, lod: 1 }, 10);
       [[-0.08, 0.02, 0.02, [40, 44, 52]], [-0.02, 0.02, 0.02, [205, 58, 50]], [0.04, 0.02, 0.02, [205, 58, 50]], [-0.02, 0.065, 0.02, [52, 64, 82]], [-0.02, 0.11, 0.02, [228, 230, 232]]].forEach(function (ba) { A(C.sphere(ba[2], 7, 4), ba[0], T + ba[1] + 0.01, 0.27, ba[3], { lod: 1 }); });
       DB(-0.02, T + 0.04, 0.27, 0.008, 0.07, 0.008, [190, 198, 206], { lod: 1 }); DB(-0.05, T + 0.075, 0.27, 0.06, 0.008, 0.008, [190, 198, 206], { rot: [0, 0, 28], lod: 1 });
+      /* 第七轮：电化学实验角（原电池 / 电镀槽）与恒温水浴锅——补齐化学能转电能、简单电镀、反应速率与糖类水浴等高中必做实验器材 */
+      Cy2(-0.82, T + 0.06, -0.28, 0.058, 0.058, 0.11, PAL.glass, { alpha: 0.42, double: true, pick: st.id + '.electro', lod: 1, spec: 0.5 }, 12);
+      Cy2(-0.82, T + 0.034, -0.28, 0.052, 0.052, 0.052, [206, 226, 236], { alpha: 0.72, pick: null, lod: 1 }, 12);
+      B(-0.846, T + 0.1, -0.3, 0.014, 0.12, 0.042, [150, 158, 168], { pick: st.id + '.electro', lod: 1 });
+      B(-0.794, T + 0.1, -0.3, 0.014, 0.12, 0.042, [188, 96, 64], { pick: st.id + '.electro', lod: 1 });
+      B(-0.74, T + 0.16, -0.31, 0.12, 0.006, 0.006, [190, 50, 44], { pick: st.id + '.electro', lod: 1 });
+      B(-0.652, T + 0.16, -0.31, 0.07, 0.006, 0.006, [42, 46, 54], { pick: st.id + '.electro', lod: 1 });
+      meter(-0.66, -0.35, 'E', 'electro', [60, 70, 82]);
+      Cy2(-0.86, T + 0.045, 0.33, 0.052, 0.052, 0.09, PAL.glass, { alpha: 0.42, double: true, pick: st.id + '.plating', lod: 1, spec: 0.5 }, 12);
+      Cy2(-0.86, T + 0.027, 0.33, 0.047, 0.047, 0.048, [52, 132, 214], { alpha: 0.78, pick: null, lod: 1 }, 12);
+      B(-0.885, T + 0.09, 0.31, 0.012, 0.11, 0.038, [194, 104, 66], { pick: st.id + '.plating', lod: 1 });
+      B(-0.835, T + 0.09, 0.31, 0.012, 0.11, 0.038, [178, 184, 192], { pick: st.id + '.plating', lod: 1 });
+      B(-0.68, T + 0.045, 0.35, 0.13, 0.07, 0.08, [58, 68, 80], { pick: st.id + '.plating', lod: 1 });
+      B(-0.68, T + 0.086, 0.35, 0.1, 0.014, 0.05, [204, 62, 48], { pick: st.id + '.plating', lod: 1 });
+      B(-0.755, T + 0.115, 0.335, 0.09, 0.005, 0.005, [190, 50, 44], { pick: st.id + '.plating', lod: 1 });
+      B(-0.665, T + 0.085, 0.31, 0.09, 0.005, 0.005, [40, 44, 52], { pick: st.id + '.plating', lod: 1 });
+      DB(0.84, T + 0.06, 0.29, 0.22, 0.12, 0.16, [176, 186, 196], { pick: st.id + '.waterbath', spec: 0.35 });
+      DB(0.84, T + 0.123, 0.29, 0.17, 0.012, 0.11, [64, 140, 188], { pick: st.id + '.waterbath', lod: 1 });
+      DB(0.82, T + 0.07, 0.372, 0.075, 0.034, 0.008, [22, 48, 44], { emissive: 0.4, lod: 1, pick: null });
+      DB(0.8, T + 0.088, 0.377, 0.034, 0.012, 0.004, [120, 226, 178], { emissive: 0.8, lod: 1, pick: null });
+      [[0.79, 0], [0.85, 0.02]].forEach(function (tb) { DC(tb[0], T + 0.135, 0.27 + tb[1], 0.016, 0.016, 0.11, PAL.glass, { alpha: 0.5, double: true, spec: 0.45, lod: 1 }, 8); });
     } else if (k === 'hood' || k === 'culture') {
       var dep = hy * 2, isHood = k === 'hood', body = isHood ? [226, 230, 234] : [214, 226, 236];
       B(0, 0.44, 0, hx * 2, 0.88, dep, body, { pick: st.id + '.' + (isHood ? 'bottle' : 'cabinet') });
@@ -288,6 +309,17 @@
         B(-0.45, 2.98, 0, 0.36, 0.04, 0.36, [150, 158, 168], { pick: null, lod: 1 });
         [-1, 1].forEach(function (sd) { [1.5, 1.68].forEach(function (yy) { B(sd * (hx - 0.05), yy, hy - 0.02, 0.05, 0.018, 0.02, sd < 0 ? [224, 178, 64] : [86, 96, 110], { pick: null, lod: 1 }); }); });
         B(0, 1.5, -hy + 0.1, hx * 2 - 0.26, 0.9, 0.02, [150, 162, 174], { pick: null, lod: 1 });
+        /* 第七轮：柜内右侧酯化/回流装置（圆底烧瓶 + 斜置冷凝管 + 饱和碳酸钠接收烧杯） */
+        B(0.52, 0.932, -0.18, 0.16, 0.024, 0.12, [56, 62, 70], { pick: st.id + '.ester', lod: 1 });
+        Cy2(0.47, 1.16, -0.18, 0.012, 0.012, 0.48, PAL.metal, { pick: st.id + '.ester', spec: 0.5, lod: 1 }, 8);
+        B(0.55, 1.11, -0.14, 0.14, 0.012, 0.012, [62, 68, 78], { pick: st.id + '.ester', lod: 1 });
+        A(C.sphere(0.065, 10, 6), 0.6, 1.045, -0.08, PAL.glass, { alpha: 0.4, double: true, spec: 0.5, pick: st.id + '.ester' });
+        A(C.sphere(0.045, 8, 5), 0.6, 1.03, -0.08, [232, 218, 178], { alpha: 0.55, pick: null, lod: 1 });
+        DC(0.63, 1.13, -0.08, 0.017, 0.017, 0.08, PAL.glass, { alpha: 0.45, double: true, pick: st.id + '.ester', lod: 1, rot: [0, 0, -35] }, 8);
+        DC(0.73, 1.22, -0.08, 0.028, 0.028, 0.36, PAL.glass, { alpha: 0.42, double: true, spec: 0.5, pick: st.id + '.ester', rot: [0, 0, -35] }, 10);
+        DC(0.73, 1.22, -0.08, 0.012, 0.012, 0.42, PAL.glass, { alpha: 0.48, double: true, pick: st.id + '.ester', lod: 1, rot: [0, 0, -35] }, 8);
+        DC(0.74, 0.965, 0.02, 0.04, 0.04, 0.09, PAL.glass, { alpha: 0.4, double: true, pick: st.id + '.ester', lod: 1 }, 10);
+        DC(0.74, 0.945, 0.02, 0.036, 0.036, 0.045, [206, 226, 236], { alpha: 0.62, pick: null, lod: 1 }, 10);
       } else {
         /* 生物安全柜：前格栅回风口 + 顶部 HEPA 箱与排风管（区别于只保护样品的超净台） */
         B(0, 0.93, hy + 0.008, hx * 2 - 0.2, 0.055, 0.02, [62, 72, 84], { pick: st.id + '.cabinet', lod: 1 });
@@ -367,6 +399,21 @@
       DB(0.18, T + 0.085, -0.31, 0.16, 0.17, 0.12, PAL.glass, { alpha: 0.28, double: true, spec: 0.5, lod: 1 }, {}); DB(0.18, T + 0.172, -0.31, 0.18, 0.012, 0.14, [88, 98, 112], { lod: 1 }); DB(0.18, T + 0.086, -0.31, 0.085, 0.15, 0.004, [234, 236, 226], { lod: 1 }); DB(0.18, T + 0.035, -0.31, 0.1, 0.025, 0.008, [86, 152, 76], { lod: 1 }); A(C.sphere(0.012, 6, 4), 0.17, T + 0.12, -0.305, [232, 186, 52], { lod: 1 });
       DC(0.7, T + 0.014, 0.22, 0.075, 0.075, 0.026, PAL.glass, { alpha: 0.35, double: true, spec: 0.45, lod: 1 }, 12); DC(0.7, T + 0.018, 0.22, 0.064, 0.064, 0.012, [198, 216, 220], { alpha: 0.5, lod: 1 }, 12);
       [[0.68, 0.21], [0.71, 0.23], [0.73, 0.2], [0.69, 0.24]].forEach(function (rt) { DC(rt[0], T + 0.028, rt[1], 0.007, 0.009, 0.035, [200, 170, 116], { rot: [0, 0, 38], lod: 1 }, 5); });
+      /* 第七轮：分子生物学角——PCR 仪（0.47,0.06）与水平电泳槽/稳压电源（左前），补齐 DNA 提取、扩增与电泳鉴定器材 */
+      DB(0.47, T + 0.045, 0.06, 0.16, 0.09, 0.14, [68, 76, 88], { pick: st.id + '.pcr', spec: 0.35 });
+      DB(0.47, T + 0.102, 0.06, 0.15, 0.03, 0.13, [196, 204, 212], { pick: st.id + '.pcr', lod: 1 });
+      DB(0.47, T + 0.155, 0.08, 0.07, 0.016, 0.02, [40, 50, 58], { pick: st.id + '.pcr', lod: 1 });
+      DB(0.47, T + 0.054, 0.134, 0.085, 0.034, 0.006, [22, 48, 44], { emissive: 0.4, lod: 1, pick: null });
+      DB(0.47, T + 0.07, 0.138, 0.05, 0.01, 0.003, [120, 226, 178], { emissive: 0.8, lod: 1, pick: null });
+      DB(-0.68, T + 0.03, 0.28, 0.24, 0.055, 0.14, [188, 210, 224], { alpha: 0.55, spec: 0.35, pick: st.id + '.electro' });
+      DB(-0.68, T + 0.058, 0.28, 0.2, 0.006, 0.1, [62, 74, 90], { pick: st.id + '.electro', lod: 1 });
+      DB(-0.68, T + 0.026, 0.23, 0.2, 0.02, 0.014, [190, 50, 44], { pick: st.id + '.electro', lod: 1 });
+      DB(-0.68, T + 0.026, 0.33, 0.2, 0.02, 0.014, [40, 44, 52], { pick: st.id + '.electro', lod: 1 });
+      DB(-0.8, T + 0.06, 0.1, 0.12, 0.12, 0.1, [86, 98, 112], { pick: st.id + '.electro', spec: 0.3 });
+      DB(-0.82, T + 0.075, 0.152, 0.055, 0.03, 0.006, [22, 48, 44], { emissive: 0.4, lod: 1, pick: null });
+      DB(-0.8, T + 0.125, 0.1, 0.1, 0.01, 0.08, [60, 68, 80], { pick: st.id + '.electro', lod: 1 });
+      B(-0.74, T + 0.09, 0.17, 0.09, 0.006, 0.006, [190, 50, 44], { pick: st.id + '.electro', lod: 1 });
+      B(-0.74, T + 0.09, 0.17, 0.006, 0.006, 0.13, [40, 44, 52], { pick: st.id + '.electro', lod: 1 });
     } else if (k === 'micro') {
       table(T); B(0, T + 0.015, 0, 0.16, 0.03, 0.22, [40, 46, 56], { pick: st.id + '.scope' }); B(0.02, T + 0.14, -0.07, 0.06, 0.22, 0.06, [40, 46, 56], { rot: [0, 0, -14], pick: st.id + '.scope' });
       Cy2(-0.03, T + 0.3, -0.05, 0.02, 0.02, 0.1, [40, 46, 56], { rot: [0, 0, -28], pick: st.id + '.scope', lod: 1 }, 8);
@@ -526,5 +573,5 @@
   function hitAny(w, x, z, r) { for (var i = 0; i < w.colliders.length; i++) { var c = w.colliders[i]; if (x + r > c.min[0] && x - r < c.max[0] && z + r > c.min[2] && z - r < c.max[2]) return true; } return false; }
   function inside(w, x, z, r) { return !hitAny(w, x, z, r == null ? 0.001 : r); }
 
-  return { version: '1.2.1', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
+  return { version: '1.3.0', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
 });

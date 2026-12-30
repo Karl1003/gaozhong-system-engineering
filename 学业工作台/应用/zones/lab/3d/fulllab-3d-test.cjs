@@ -189,6 +189,17 @@ test('第六轮 3D 电子终端不抢 19 站拾取：各站原命中仍归本站
   return n + '/19 站拾取不被抢 · 终端可隐藏';
 });
 
+test('第七轮 实验器材补齐：原电池/电镀槽/恒温水浴、酯化回流、PCR 仪与水平电泳，批注与便签场景同步', () => {
+  const has = (w, id) => w.items.some(o => o.pick === id);
+  const bench = worlds.chem.stations.find(s => s.kind === 'bench'), hood = worlds.chem.stations.find(s => s.kind === 'hood'), prep = worlds.bio.stations.find(s => s.kind === 'prep');
+  ['electro', 'plating', 'waterbath'].forEach(k => { assert(has(worlds.chem, bench.id + '.' + k), 'bench 缺 ' + k); assert(bench.devices.some(d => d.id === k), 'bench 批注缺 ' + k); });
+  assert(has(worlds.chem, hood.id + '.ester') && hood.devices.some(d => d.id === 'ester'), 'hood 酯化装置/批注缺');
+  ['pcr', 'electro'].forEach(k => { assert(has(worlds.bio, prep.id + '.' + k), 'prep 缺 ' + k); assert(prep.devices.some(d => d.id === k), 'prep 批注缺 ' + k); });
+  const nb = N.get('chem', 'bench'), nh = N.get('chem', 'hood'), np = N.get('bio', 'prep');
+  assert(/原电池/.test(nb.venue) && /恒温水浴锅/.test(nb.venue), 'bench venue 未同步'); assert(/酯化\/回流装置/.test(nh.venue), 'hood venue 未同步'); assert(/PCR 仪/.test(np.venue) && /水平电泳槽/.test(np.venue), 'prep venue 未同步');
+  assert(CUR.version === '1.3.0' && CUR.sceneLabel('chem', 'bench') === '岛式中央实验台', '课程版本/场景名');
+  return '化学 bench+3 / hood+1，生物 prep+2；批注与 venue 同步';
+});
 /* ---------- 6. 性能代理（非帧率声明） ---------- */test('性能代理：960×540 三科各渲染 30 帧，记录可见面数与纯 JS 耗时（真实帧率由 Edge 冒烟测量）', () => { const out = []; WD.SUBJECTS.forEach(s => { const sp = FD.subjects[s].spawn, cam = C.makeCamera({ x: sp.x, y: 1.55, z: sp.y, yaw: sp.ang, w: 960, h: 540 }), w = worlds[s]; w.lights.dir = w.lights.dir; const ctx = mockCtx(() => {}); const t0 = process.hrtime.bigint(); let faces = 0; for (let i = 0; i < 30; i++) { cam.yaw = sp.ang + (i % 30) / 30 * Math.PI * 2; const r = C.render(ctx, cam, w); faces += r.drawn; } const ms = Number(process.hrtime.bigint() - t0) / 1e6 / 30; out.push(s + ' ' + Math.round(faces / 30) + ' 面/帧 ' + ms.toFixed(2) + ' ms/帧(JS)'); }); return out.join('；'); });
 
 function mockCtx(onCall) { const grad = { addColorStop() {} }; return new Proxy({}, { get(t, k) { if (k === 'measureText') return () => ({ width: 40 }); if (k === 'createLinearGradient' || k === 'createRadialGradient') return () => grad; return (...a) => { onCall(...a); }; }, set() { return true; } }); }

@@ -1,8 +1,9 @@
-/* fulllab-3d-curriculum.js — 高中实验全口径覆盖目录与通用设施映射（P-316 · 第五轮 · v1.2.0）
+/* fulllab-3d-curriculum.js — 高中实验全口径覆盖目录与通用设施映射（P-316 · 第五轮 · v1.3.0）
  * 口径：化学 18 个必做学生实验、物理 21 个必做学生实验（2017 年版 2020 年修订普通高中课程标准）；生物按课标与 2019 人教版
  *       5 册教材“探究·实践”及教育部《中小学实验教学基本目录（2023）》口径整理 40 项核心实验/实践（含模型、调查、讨论）。
  *       `scene` 是本工位主落位（对应 FullLabFPData 的工位 kind）；`also` 是相邻共享工位；`need` 是该实验所需通用器材/条件。
  *       通用设施（ppe / safety / wash / store / instrument 等）在三科之间按真实实验室复用；19 站坐标与设备 id 不变。
+ *       v1.3.0：新增「安全引导」面板——按真实实验室实验前安全准入流程，判定 PPE 穿戴、危废分类、应急情景与实验记录四步。
  * 只读依赖：无（纯数据 + 查询函数）；UMD：window.FullLab3DCurriculum / require()。
  */
 (function (root, factory) {
@@ -11,7 +12,7 @@
   root.FullLab3DCurriculum = api;
   if (root.document) bindUi(root, api);
   function bindUi(root, C) {
-    var panel = null, filter = 'all', ui = { open: false, filter: 'all', shown: 0, total: C.ALL.length };
+    var panel = null, filter = 'all', ui = { open: false, filter: 'all', shown: 0, total: C.ALL.length }, taskPanel = null, taskTimer = null, taskOpen = false;
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function fp() { return root.FullLabFP3D; }
     function ensurePanel() {
@@ -42,6 +43,7 @@
     }
     function open() {
       var api = fp(); if (!api || !api.state().open) return false;
+      if (taskOpen) closeTask();
       filter = 'all'; ensurePanel(); render(); panel.classList.add('on'); panel.setAttribute('aria-hidden', 'false'); ui.open = true;
       var btn = root.document.getElementById('f3dCurr'); if (btn) btn.classList.add('on');
       return true;
@@ -58,9 +60,75 @@
       var st = api.stations().filter(function (x) { return x.kind === e.scene; })[0]; if (!st) return false;
       api.teleport(st.x, Math.min(10.05, st.z + st.hy + 1.35), -Math.PI / 2, 0); api.openStation(st.id); return true;
     }
+    /* ---------- v1.3.0 实验前安全引导：按真实实验室准入流程判定 4 步，只读 3D 当前状态 ---------- */
+    function taskState() {
+      var api = fp(); if (!api || !api.state || !api.state().open) return null;
+      var st = api.state(), fd = root.FullLabFPData || {}, ses = st.memory || {}, subject = st.subject;
+      var req = [], sts = ((fd.subjects || {})[subject] || {}).stations || [];
+      sts.forEach(function (s) { (s.requires || []).forEach(function (id) { if (req.indexOf(id) < 0) req.push(id); }); });
+      var ppeNames = { goggles: '护目镜', coat: '实验服', gloves: '手套' };
+      function pn(id) { return ppeNames[id] || id; }
+      var worn = st.ppe || {}, miss = req.filter(function (id) { return !worn[id]; });
+      var store = ses.store || {}, safety = ses.safety || {}, sc = (fd.safetyScenarios || {})[subject] || { opts: [] }, chosen = safety.choice >= 0 ? sc.opts[safety.choice] : null;
+      var doneN = (st.done || []).length, mainKind = subject === 'chem' ? 'bench' : subject === 'bio' ? 'micro' : 'mech';
+      var steps = [
+        { id: 'ppe', title: '穿戴本区个人防护', desc: '真实实验室准入：按本区要求穿戴' + req.map(pn).join('、') + '；点顶部防护按钮或按 C 一键穿戴。', ok: miss.length === 0, note: miss.length ? '待完成 · 还缺 ' + miss.map(pn).join('、') : '已完成 · 防护齐全', go: 'ppe', goLabel: '去入口缓冲区' },
+        { id: 'waste', title: '完成 1 次危废分类', desc: '在试剂库（危废暂存区）读出废液名称，投入正确的分类收集桶。', ok: !!(store.fixed >= 1), note: store.fixed >= 1 ? '已完成 · 已答对 ' + store.fixed + ' 题' : '待完成 · 尚未答对', go: 'store', goLabel: '去试剂库' },
+        { id: 'safety', title: '完成本区安全情景处置', desc: '在应急站选择本区真实情景的正确处置方式（先保护人，再处理试剂）。', ok: !!(chosen && chosen.ok), note: chosen && chosen.ok ? '已完成 · 应急情景处置正确' : (chosen ? '待完成 · 上次处置不正确，可重新作答' : '待完成 · 尚未作答'), go: 'safety', goLabel: '去应急站' },
+        { id: 'record', title: '完成 1 次操作并记入记录本', desc: '在任一工位完成一次真实操作并点击「记入记录本」（如危废分类、应急处置或主工位实验）。', ok: doneN >= 1, note: doneN >= 1 ? '已完成 · 已记录 ' + doneN + ' 条' : '待完成 · 记录本仍为空', go: mainKind, goLabel: '去主工位' }
+      ];
+      var done = steps.filter(function (x) { return x.ok; }).length;
+      return { subject: subject, subjectLabel: subject === 'chem' ? '化学' : subject === 'bio' ? '生物' : '物理', steps: steps, done: done, total: steps.length, complete: done === steps.length };
+    }
+    function ensureTaskPanel() {
+      var o = root.document.getElementById('f3dOverlay'); if (!o) return null;
+      if (taskPanel && o.contains(taskPanel)) return taskPanel;
+      taskPanel = root.document.createElement('section'); taskPanel.id = 'f3dTaskPanel'; taskPanel.className = 'f3d-curr f3d-task'; taskPanel.setAttribute('aria-hidden', 'true');
+      taskPanel.innerHTML = '<div class="f3d-curr-head"><div><span class="f3d-kicker">实验前安全引导 · 真实实验室准入流程</span><h3>安全准入与实验引导</h3><p class="f3d-curr-sub" id="f3dTaskSub"></p></div><button type="button" id="f3dTaskClose">关闭</button></div>' +
+        '<div class="f3d-task-body" id="f3dTaskBody"></div><div class="f3d-curr-foot">判定只读当前 3D 状态：防护穿戴、危废分类正确数、安全情景作答与实验记录本；不改切片会话、不写回物理参数。</div>';
+      o.appendChild(taskPanel);
+      taskPanel.querySelector('#f3dTaskClose').addEventListener('click', function () { closeTask(); });
+      taskPanel.querySelector('#f3dTaskBody').addEventListener('click', function (e) { var b = e.target.closest('[data-task-go]'); if (b) goKind(b.getAttribute('data-task-go')); });
+      if (!o.__f3dTaskObs && root.MutationObserver) { o.__f3dTaskObs = 1; new root.MutationObserver(function () { if (taskOpen && !o.classList.contains('open')) closeTask(); }).observe(o, { attributes: true, attributeFilter: ['class'] }); }
+      return taskPanel;
+    }
+    function renderTask() {
+      if (!taskPanel || !taskOpen) return;
+      var t = taskState(); if (!t) return;
+      taskPanel.querySelector('#f3dTaskSub').textContent = t.subjectLabel + '实验区 · 已完成 ' + t.done + ' / ' + t.total + (t.complete ? ' · 引导任务已通过，可开始实验' : ' · 按顺序完成以下 4 步，全部完成即本次准入通过');
+      taskPanel.querySelector('#f3dTaskBody').innerHTML = '<div class="f3d-task-prog" aria-hidden="true"><i style="width:' + Math.round(t.done / t.total * 100) + '%"></i></div>' + t.steps.map(function (s, i) {
+        return '<div class="f3d-task-step' + (s.ok ? ' done' : '') + '" data-task-step="' + esc(s.id) + '"><span class="f3d-task-mark">' + (s.ok ? '✓' : (i + 1)) + '</span><div class="f3d-task-txt"><b>' + (i + 1) + ' · ' + esc(s.title) + '</b><p>' + esc(s.desc) + '</p><em>' + esc(s.note) + '</em></div><button type="button" class="f3d-task-go" data-task-go="' + esc(s.go) + '">' + esc(s.goLabel) + '</button></div>';
+      }).join('');
+    }
+    function openTask() {
+      var api = fp(); if (!api || !api.state().open) return false;
+      if (ui.open) close();
+      ensureTaskPanel(); taskOpen = true; taskPanel.classList.add('on'); taskPanel.setAttribute('aria-hidden', 'false');
+      var btn = root.document.getElementById('f3dTasks'); if (btn) btn.classList.add('on');
+      renderTask();
+      if (taskTimer) clearInterval(taskTimer);
+      taskTimer = root.setInterval(renderTask, 400);
+      return true;
+    }
+    function closeTask() {
+      taskOpen = false; if (taskTimer) { clearInterval(taskTimer); taskTimer = null; }
+      if (taskPanel) { taskPanel.classList.remove('on'); taskPanel.setAttribute('aria-hidden', 'true'); }
+      var btn = root.document.getElementById('f3dTasks'); if (btn) btn.classList.remove('on');
+    }
+    function goKind(kind) {
+      var api = fp(); if (!api || !api.state().open || !kind) return false;
+      closeTask();
+      if (api.state().overhead) { var tb = root.document.getElementById('f3dTop'); if (tb) tb.click(); }
+      var st = api.stations().filter(function (x) { return x.kind === kind; })[0]; if (!st) return false;
+      if (api.state().stationOpen) api.closeStation();
+      api.teleport(st.x, Math.min(10.05, st.z + st.hy + 1.35), -Math.PI / 2, 0); api.openStation(st.id); return true;
+    }
     root.document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#f3dCurr'); if (b) { e.preventDefault(); if (ui.open) close(); else open(); } });
     root.document.addEventListener('keydown', function (e) { if (!ui.open) return; if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } else if (e.code !== 'Tab') e.stopPropagation(); }, true);
+    root.document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#f3dTasks'); if (b) { e.preventDefault(); if (taskOpen) closeTask(); else openTask(); } });
+    root.document.addEventListener('keydown', function (e) { if (!taskOpen) return; if (e.code === 'Escape') { e.preventDefault(); e.stopPropagation(); closeTask(); } else if (e.code !== 'Tab') e.stopPropagation(); }, true);
     C.ui = { open: open, close: close, toggle: function () { return ui.open ? (close(), false) : open(); }, state: function () { return Object.assign({}, ui); }, go: go, refresh: render };
+    C.task = { open: openTask, close: closeTask, toggle: function () { return taskOpen ? (closeTask(), false) : openTask(); }, state: taskState, go: goKind, isOpen: function () { return taskOpen; } };
   }
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
@@ -217,5 +285,5 @@
     return errs;
   }
 
-  return { version: '1.2.0', ALL: ALL, CHEM: CHEM, PHY: PHY, BIO: BIO, COMMON: COMMON, SUBJECT_LABEL: SUBJECT_LABEL, CORE_COUNT: CORE_COUNT, list: list, required: required, byStation: byStation, primaryAt: primaryAt, sceneLabel: sceneLabel, summary: summary, validate: validate };
+  return { version: '1.3.0', ALL: ALL, CHEM: CHEM, PHY: PHY, BIO: BIO, COMMON: COMMON, SUBJECT_LABEL: SUBJECT_LABEL, CORE_COUNT: CORE_COUNT, list: list, required: required, byStation: byStation, primaryAt: primaryAt, sceneLabel: sceneLabel, summary: summary, validate: validate };
 });

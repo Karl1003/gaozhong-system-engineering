@@ -78,7 +78,7 @@
     var o = document.createElement('section'); o.id = 'f3dOverlay'; o.className = 'f3d-overlay'; o.setAttribute('aria-hidden', 'true'); o.setAttribute('aria-label', '全真实验室 3D 第一人称');
     o.innerHTML = '<div class="f3d-wrap" id="f3dWrap"><canvas id="f3dCanvas" class="f3d-canvas"></canvas><div class="f3d-vignette"></div><div class="f3d-cross"><i></i><i></i><b></b></div></div>' +
       '<div class="f3d-top"><div class="f3d-brand"><b>全真实验室 · 真 3D 内核</b><span id="f3dSubject"></span><div class="f3d-switch" id="f3dSwitch" role="tablist" aria-label="切换实验区"></div></div>' +
-      '<div class="f3d-actions"><button type="button" id="f3dCurr">实验目录</button><button type="button" id="f3dHelp">帮助 H</button><button type="button" id="f3dNote">便签 N</button><button type="button" id="f3dAnnot">批注 V</button><button type="button" id="f3dTop">俯瞰 G</button><button type="button" id="f3dPerf">性能 T</button><button type="button" id="f3dExit">退出 Esc</button></div></div>' +
+      '<div class="f3d-actions"><button type="button" id="f3dTasks">安全引导</button><button type="button" id="f3dCurr">实验目录</button><button type="button" id="f3dHelp">帮助 H</button><button type="button" id="f3dNote">便签 N</button><button type="button" id="f3dAnnot">批注 V</button><button type="button" id="f3dTop">俯瞰 G</button><button type="button" id="f3dPerf">性能 T</button><button type="button" id="f3dExit">退出 Esc</button></div></div>' +
       '<div class="f3d-ppe" id="f3dPpe" aria-label="个人防护"></div><div class="f3d-status"><span id="f3dZone"></span><span id="f3dDone"></span><span id="f3dPerfHud" hidden></span></div>' +
       '<div class="f3d-live" id="f3dLive" aria-live="polite"></div>' +
       '<div class="f3d-toast" id="f3dToast" role="status"></div><div class="f3d-prompt idle" id="f3dPrompt"></div>' +
@@ -426,7 +426,7 @@
   function teleport(x, z, ang, pitch) { var p = session(S.subject).p; p.x = x; p.z = z; p.ang = ang == null ? p.ang : ang; p.pitch = pitch == null ? p.pitch : pitch; updateTarget(); }
   function lookAt(st) { if (typeof st === 'string') st = S.world.stations.filter(function (s) { return s.id === st; })[0]; if (!st) return false; var p = session(S.subject).p; p.ang = Math.atan2(st.z - p.z, st.x - p.x); p.pitch = Math.atan2(st.aimY - EYE, Math.hypot(st.x - p.x, st.z - p.z)); updateTarget(); return true; }
   root.FullLabFP3D = {
-    version: '1.2.1', KEYS: KEYS, open: open, close: close, switch: switchSubject, interact: interact,
+    version: '1.3.0', KEYS: KEYS, open: open, close: close, switch: switchSubject, interact: interact,
     openStation: function (id) { if (!S.open || !S.world) return false; var st = S.world.stations.filter(function (s) { return s.id === id; })[0]; return st ? openStation(st) : false; },
     closeStation: closeStation, api: api, teleport: teleport, lookAt: lookAt, bench: bench, notes: function (kind) { return N.get(S.subject, kind); }, stations: function () { return S.world ? S.world.stations.map(function (s) { var CUR = root.FullLab3DCurriculum; return { id: s.id, kind: s.kind, name: s.name, fpName: s.fpName || s.name, venue: s.venue || '', furn: s.furn || '', x: s.x, z: s.z, hx: s.hx, hy: s.hy, aimY: s.aimY, range: s.range, covers: CUR && CUR.primaryAt ? CUR.primaryAt(S.subject, s.kind).length : 0, devices: s.devices.map(function (d) { return d.id; }) }; }) : []; },
     setSim: function (stId, params) { var ses = session(S.subject); ses.sim[stId] = Object.assign({}, ses.sim[stId] || {}, params); ses.simT[stId] = 0; },

@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>二维建模 · 细胞结构图样板 v1</title>
+<style>body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f6f7fb;color:#1c2333}
+header{padding:16px 24px;background:#fff;border-bottom:1px solid #cfd6e4}h1{margin:0;font-size:21px}
+main{display:grid;gap:16px;padding:16px 24px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:#fff;border:1px solid #cfd6e4;border-radius:12px;padding:14px}h2{margin:0 0 8px;font-size:17px}
+canvas{width:100%;height:420px;display:block;background:#fff}
+.note{font-size:13px;color:#5a6478;margin:6px 0 0}
+button{min-height:44px;padding:0 14px;border:1px solid #2f6fed;background:#fff;color:#2f6fed;border-radius:8px;font-size:15px;margin-right:8px}
+button.on{background:#2f6fed;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #cfd6e4;padding:4px 6px;text-align:left}
+</style></head><body>
+<header><h1>二维建模 · 植物细胞结构图（样板 v1）</h1></header>
+<main>
+<section class="card"><h2>植物细胞（示意）</h2>
+<div><button id="bAll" class="on">显示全部标注</button><button id="bLab">只看细胞器</button></div>
+<canvas id="c" width="700" height="700"></canvas>
+<p class="note">各结构位置为示意；数值（如叶绿体直径 4–6 μm）为课标常见范围。</p></section>
+<section class="card"><h2>结构清单</h2><table id="tb"></table>
+<p class="note">accept.mjs 机检结构数与标注文本一致。</p></section>
+</main>
+<script>
+const PARTS=[
+ {k:'wall',n:'细胞壁',d:'植物细胞最外层，全透性，支持保护',x:120,y:110,w:460,h:480,c:'#8ce99a'},
+ {k:'mem',n:'细胞膜',d:'紧贴细胞壁内侧，控制物质进出',x:132,y:122,w:436,h:456,c:'#74c0fc'},
+ {k:'cyto',n:'细胞质基质',d:'含多种酶的溶胶，代谢场所',x:146,y:136,w:408,h:428,c:'#fff3bf'},
+ {k:'nuc',n:'细胞核',d:'遗传信息库，含核膜与核仁',x:330,y:300,w:90,h:90,c:'#e599f7'},
+ {k:'vac',n:'液泡',d:'内含细胞液，维持膨压',x:470,y:200,w:70,h:120,c:'#99e9f2'},
+ {k:'chl',n:'叶绿体',d:'光合作用场所，直径 4–6 μm',x:190,y:200,w:50,h:30,c:'#40c057'},
+ {k:'mit',n:'线粒体',d:'有氧呼吸主要场所',x:220,y:420,w:46,h:24,c:'#fa5252'},
+ {k:'rib',n:'核糖体',d:'蛋白质合成场所',x:560,y:480,w:22,h:16,c:'#f59f00'},
+ {k:'er',n:'内质网',d:'蛋白质与脂质加工运输',x:180,y:520,w:80,h:30,c:'#adb5bd'},
+ {k:'gol',n:'高尔基体',d:'对蛋白质加工分类包装',x:540,y:360,w:60,h:30,c:'#e8590c'}
+];
+function draw(mode){const cv=document.getElementById('c'),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
+ for(const p of PARTS){const a=p.k==='wall'||p.k==='mem';g.fillStyle=a?'rgba(0,0,0,0)':p.c;g.strokeStyle=a?'#2b8a3e':'#495057';g.lineWidth=a?5:2;
+  g.fillRect(p.x,p.y,p.w,p.h);g.strokeRect(p.x,p.y,p.w,p.h);
+  if(mode==='all'){g.fillStyle='#1c2333';g.font='15px sans-serif';g.fillText(p.n,p.x+4,p.y-6);}}
+ const tb=document.getElementById('tb');tb.innerHTML='<tr><th>结构</th><th>功能</th></tr>'+PARTS.map(p=>'<tr><td>'+p.n+'</td><td>'+p.d+'</td></tr>').join('');
+ window.__cell=PARTS;}
+document.getElementById('bAll').onclick=()=>{draw('all');document.getElementById('bAll').className='on';document.getElementById('bLab').className='';};
+document.getElementById('bLab').onclick=()=>{draw('none');document.getElementById('bLab').className='on';document.getElementById('bAll').className='';};
+draw('all');
+</script></body></html>

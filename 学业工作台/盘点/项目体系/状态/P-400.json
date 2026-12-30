@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第四十二次接力",
-  "nextAction": "第四十二次接力完成：human-signal v0.2（拆纯函数 signalFor + isMain 守卫）、human-weekly v0.2（report.signal + MD「信号与建议」段）、selftest-human-pipeline 12/12（两用户隔离 + 跨桶拦截）、recommend 7/7（无答案引导自查）、check-human 6/6 并入一键复核（SE-GATE 50 / HUMAN-VALIDATORS 6）、validate-method-cards 反例 d exit 1。下一棒：写窗解除后落页面与 content/learning；C-02/C-03 真实案例；Skill 总装受理后合入 .skills 并跑 skill-packager --validate；本体表/接口契约、人的系统入口补丁、减键补丁待落产品。",
+  "updatedBy": "法依程式-大项目 第四十三次接力",
+  "nextAction": "第四十三次接力完成：迷茫入口可点原型（build-misconception-entry.mjs 读 02/05/心理卡 → 07-迷茫入口-原型.html 20,559 字节，自包含）；托管浏览器 9 用例全过（修 F 兜底文案与 fallback 清 psych）；validate-entry-prototype 10 项 PASS；check-human 7/7 并网；调度/P-406 预交节加原型。下一棒：写窗解除后落页面与 content/learning；C-02/C-03 真实案例；Skill 总装受理后合入 .skills 并跑 skill-packager --validate；本体表/接口契约、人的系统入口补丁、减键补丁待落产品。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第四十二次接力-信号周报联调与两用户隔离.md",
+  "lastReceipt": "回执/P-400/20261230-第四十三次接力-迷茫入口原型与浏览器实测.md",
   "workItems": [
     {
       "id": "P-400-E01",

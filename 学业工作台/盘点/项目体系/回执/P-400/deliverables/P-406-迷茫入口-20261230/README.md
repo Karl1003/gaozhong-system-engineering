@@ -12,8 +12,13 @@
 | `recommend.mjs` | 分型推荐函数（规则）：`node recommend.mjs --selftest` 7/7；输入答案或 state 记录 → `{class, card, psych, reason, fallback}`（无答案且精力正常 → 引导自查） |
 | `validate-cross-links.mjs` | 02 表 ↔ 05 方法卡 ↔ 04 心理卡 交叉校验（5 项）；可传 3 个路径做反例 |
 | `08-案例台账.md` | C-01（回放/模拟）+ 待收集 C-02/C-03 + 真实走卡率 |
+| `07-迷茫入口-原型.html` | 可点原型（自包含）：精力可选 + 18 问 + 看建议 → 方法卡（步骤/坑/回退/recordHint）+ 心理卡 + 热线栏 |
+| `build-misconception-entry.mjs` | 原型生成器：读 02 / 05 / 心理卡数据 → 写 `07-迷茫入口-原型.html` |
+| `validate-entry-prototype.mjs` | 原型静态校验 10 项（6×3 问 / 卡一致 / pitfalls / 心理卡 13 / 热线 / 无外链） |
+| `07-原型实测记录-20261230.md` | 托管浏览器 9 用例（全部通过；修 2 处：F 兜底文案、fallback 清 psych） |
 
 - 实跑：正例 `ok:true`（6 张，12 项 PASS）exit 0；反例 a/b/c（boundary 缺 12356 / 缺一类 / 步骤 <2）exit 1；第四十二次接力补反例 d（删 pitfalls+fallback）exit 1。
 - 第四十次接力实跑：`recommend.mjs --selftest` 6/6；`validate-cross-links.mjs` 5 项 PASS（反例 2 个 exit 1）。
 - 第四十二次接力实跑：`recommend.mjs --selftest` 7/7（新增「精力 4 无答案 → 引导自查」）；`validate-method-cards` 12 项 PASS。
+- 第四十三次接力实跑：`build-misconception-entry.mjs` 生成 20,559 字节；`validate-entry-prototype.mjs` 10 项 PASS；浏览器 9 用例全过。
 - 写窗冻结：未写 `应用/`、`content/`；落位待写窗解除 + 内容契约 + 总装受理。

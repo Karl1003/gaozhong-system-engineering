@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迷茫时，先看这一句 · P-406 入口原型</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#5b6577;--line:#dfe3ea;--acc:#2f6feb;--warn:#b54708}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 90px}
+h1{font-size:22px;margin:6px 0 4px}.sub{color:var(--mute);margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.panel h2{font-size:16px;margin:0 0 8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+label.q{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.grp{margin:8px 0 10px}.grp .t{font-weight:600;margin:0 0 2px}
+.hint{color:var(--mute);font-size:13px}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+#result .card{border:1px solid var(--acc);border-radius:10px;padding:12px 14px;background:#f3f7ff}
+#result ol{margin:6px 0 6px 20px;padding:0}#result ul{margin:6px 0 6px 20px;padding:0}
+.tag{display:inline-block;background:#e8eefc;color:#1f4bb8;border-radius:999px;padding:1px 9px;font-size:13px;margin-right:6px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff7ed;border-top:1px solid #fed7aa;color:var(--warn);text-align:center;padding:8px 10px;font-size:13px}
+.mute{color:var(--mute)} .warn{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>迷茫时，先看这一句</h1>
+  <p class="sub">选最像现在的你（每类 ≥2 个「是」计 1 票），按编号做一件事（每件 5—20 分钟）。不是诊断，是自我整理。</p>
+
+  <div class="panel">
+    <h2>① 最近一条 state 的精力（可选）</h2>
+    <div class="row"><label for="energy">精力 1—5：</label>
+      <select id="energy"><option value="">没记 / 不想填</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <span class="hint">精力 ≤2 时先走「疲惫」卡（M-04）：累的时候其他方法效果差。</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>② 自查 6 类 · 18 问（哪几句最像现在的自己）</h2>
+    <div id="qs"></div>
+    <div class="row"><button id="btn-recommend">看建议</button><button class="ghost" id="btn-reset">清空</button></div>
+  </div>
+
+  <div class="panel" id="result" aria-live="polite"><span class="mute">还没有建议：勾完上面的问题后点「看建议」。</span></div>
+</div>
+<div class="foot">需要帮助时 · 心理援助热线 12356 · 青少年服务台 12355 · 紧急 120 / 110 ｜ 非心理治疗、不诊断、不贴标签、不替代专业帮助；紧急资源 120/110/12356；持续两周以上情绪低落/失眠请转专业帮助。</div>
+<script>
+const DATA = {"classes":[{"cls":"目标缺失","questions":["我说不清今天要做什么？","写了目标但自己不信？","想不出一个 5 分钟内能开始的动作？"],"card":"M-01","psych":"PSY-01"},{"cls":"意义感弱","questions":["知道要做但不知道为什么？","做完了也没什么感觉？","说不出「做这件事是为了谁/为了什么」？"],"card":"M-02","psych":"PSY-12"},{"cls":"受挫","questions":["考砸/卡住后觉得自己不行？","把失败归到「我能力不行」？","同一类题错了又错，不想再看？"],"card":"M-03","psych":"PSY-13"},{"cls":"疲惫","questions":["很累，坐不住，想睡想逃？","连续 2 天以上精力 ≤2 分？","睡得够但还是没劲？"],"card":"M-04","psych":"PSY-01"},{"cls":"比较","questions":["总在看别人分数/进度？","越看越焦虑？","过去 24 小时多次打开排名？"],"card":"M-05","psych":"PSY-12"},{"cls":"信息过载","questions":["要做的事太多，不知道先做哪件？","待办列表 >10 条？","没有「今天」这一格？"],"card":"M-06","psych":"PSY-11"}],"cards":{"M-01":{"id":"M-01","name":"最小下一步","forClass":"目标缺失","when":"说不清今天要做什么、目标写了也不信","steps":["写下今天只做 1 件事（一句话）","缩到 5 分钟内能开始的最小动作","写一句 if-then：如果 [时间/地点]，我就 [动作]","做完打勾；没做就改成更小的一步"],"dose":"5 分钟","notFor":"不适用于已经知道做什么、只是累得动不了（走 M-04）","pitfalls":["目标写成「好好学习」这种无法开始的句子","一次写 5 件事，等于没写","if-then 没写时间地点，落不了地"],"fallback":"5 分钟也做不了 → 再缩小到 1 分钟动作（翻开书/写 1 行）；仍不行 → 走 M-04","recordHint":{"type":"method","fields":["name","when","effect","fail"],"note":"做完写 1 条 method：name=最小下一步，when=用的时机，effect=1—5，fail=没做成的原因"},"source":"Zimmerman 2002（目标设定/时间管理，Theory Into Practice 41(2):64-70）；Gollwitzer 1999（if-then 计划，American Psychologist 54(7):493-503）","evidence":"Zimmerman 2002；Gollwitzer 1999"},"M-02":{"id":"M-02","name":"价值排序三问","forClass":"意义感弱","when":"知道要做但不知道为什么、做了没感觉","steps":["问 3 个为什么：为什么做这件事？再问两次","在答案里找「我自己想要的」那一句","写一句：我想成为 ___，所以今天做 ___","做 10 分钟，记下做完的感觉"],"dose":"10 分钟","notFor":"不替别人做决定；意义感持续缺失超过两周 → 走 PSY-09","pitfalls":["把「别人期待」当成自己的答案","追问变成自我批判","一次追问太久变成空想"],"fallback":"找不到「自己想要的」→ 换成 M-01 先做 1 件小事，做完再回问","recordHint":{"type":"method","fields":["name","when","effect","fail"],"note":"做完写 1 条 method：name=价值排序三问，fail=找不到「自己想要的」那一句"},"source":"Ryan & Deci 2000（自我决定论：自主/胜任/归属，American Psychologist 55(1):68-78）","evidence":"Ryan & Deci 2000"},"M-03":{"id":"M-03","name":"错题归因换策略","forClass":"受挫","when":"考砸/卡住后觉得「我不行」","steps":["把「我不行」改写成「哪一步卡住」","写出 1 个策略改进（换方法/换例题/问人）","明天用 1 道同类题测一次","记录：之前→之后"],"dose":"15 分钟","notFor":"不把失败全归为策略（睡眠、任务难度也要看）","pitfalls":["把「换策略」变成换更多资料","只写「下次细心」没有具体动作","把失败全归为策略，忽略睡眠与难度"],"fallback":"换策略后 3 天仍无进步 → 找老师/同学问 1 次，或走 PSY-09","recordHint":{"type":"change","fields":["what","from","to","trigger","recoverMin"],"note":"做完写 1 条 change：之前=我不行 → 之后=哪一步卡住 + 策略"},"source":"Dweck 2006（成长型思维）；Roediger & Karpicke 2006（检索练习，Psychological Science 17(3):249-255）","evidence":"Dweck 2006；Roediger & Karpicke 2006"},"M-04":{"id":"M-04","name":"20 分钟恢复 + 任务缩小","forClass":"疲惫","when":"很累、坐不住、想睡想逃（精力 ≤2 分）","steps":["先记 1 条 state（情绪/精力/压力 1—5）","离开屏幕 20 分钟（走动/喝水/小睡）","回来只做 1 件 ≤10 分钟的小任务","做完再决定是否继续"],"dose":"20 分钟","notFor":"连续两周以上情绪低落/失眠 → 立即走 PSY-09（12356 / 12355）","pitfalls":["用刷手机当恢复（不是休息）","恢复后马上又上高强度","把疲惫当懒，骂自己"],"fallback":"连续两周以上情绪低落/失眠 → 立即走 PSY-09（12356 / 12355）","recordHint":{"type":"state","fields":["mood","energy","stress","focus","selfEfficacy"],"note":"先写 1 条 state（记录当下精力），恢复后再写 1 条 state 对比"},"source":"Zimmerman 2002（时间管理/任务分解）；PSY-09（转介口径）","evidence":"Zimmerman 2002；PSY-09 转介口径"},"M-05":{"id":"M-05","name":"只和昨天的自己比","forClass":"比较","when":"总在看别人分数/进度，越看越焦虑","steps":["写下昨天 1 个具体进步（哪怕 1 道题）","关掉排名/他人进度 10 分钟","做 1 道题或 1 页复习","记下今天的 1 个进步"],"dose":"10 分钟","notFor":"不否认排名的信息价值（可看，但不作自我评价）","pitfalls":["把「不看排名」变成逃避考试信息","只写「我很好」不写具体进步","和别人比变成和自己比焦虑"],"fallback":"比完更焦虑 → 停止比较 10 分钟，做 1 道最简单的题（走 M-01）","recordHint":{"type":"change","fields":["what","from","to","trigger","recoverMin"],"note":"做完写 1 条 change：之前=和他人比 → 之后=和昨天的自己比"},"source":"Ryan & Deci 2000（胜任需要：与自己的进步比，而非与他人排名比）","evidence":"Ryan & Deci 2000"},"M-06":{"id":"M-06","name":"三格收纳","forClass":"信息过载","when":"要做的事太多，不知道先做哪件","steps":["把待办分成 3 格：今天 / 这周 / 以后","今天格只留 1 件","其余移出视野（关标签页/收进文件夹）","做完今天 1 件再看这周格"],"dose":"5 分钟","notFor":"不删任务（只是移动）；考试当天不适用","pitfalls":["把任务删了而不是移动","三格写得太细，比原来更乱","今天格留 2 件以上"],"fallback":"三格还是乱 → 只留 1 张纸写 1 件事（M-01）","recordHint":{"type":"plan","fields":["title","due","ifThen","commitment"],"note":"做完写 1 条 plan：title=今天只做这一件，due=今天，ifThen=如果…就…"},"source":"Zimmerman 2002（时间管理）；Gollwitzer 1999（把「今天」落到 if-then）","evidence":"Zimmerman 2002；Gollwitzer 1999"}},"psychs":{"PSY-01":{"id":"PSY-01","name":"自我调节学习三阶段","mechanism":"计划—执行—反思循环；缺哪一环补哪一环","when":"学完没感觉、不知道哪里卡住","action":["写计划一行（做什么/多久）","执行后写一句实际发生","反思一句下次改什么"],"notFor":"持续两周以上情绪低落/失眠 → 转专业帮助（12356）"},"PSY-02":{"id":"PSY-02","name":"动机调节","mechanism":"给任务找到「为什么值得做」能提高坚持","when":"不想开始、觉得没意义","action":["给当前任务写一句「为什么值得做」","把任务和已有目标挂钩","完成后记一句感受"],"notFor":"不承诺提分；不把「没动力」归因为懒"},"PSY-03":{"id":"PSY-03","name":"自我效能","mechanism":"把「我做不到」拆成「这一步我还没练」","when":"遇到难题想放弃","action":["把大任务拆成 10 分钟第一步","先做会的那一道","记下这次靠什么做对"],"notFor":"不替代心理咨询"},"PSY-04":{"id":"PSY-04","name":"成长型思维","mechanism":"能力可通过努力与策略发展","when":"考差后觉得自己不行","action":["把「我不会」改成「我还没会」","写一条下次策略","找一道同类题再试"],"notFor":"不把情绪问题归因于「心态不好」"},"PSY-05":{"id":"PSY-05","name":"自我同情","mechanism":"对自己像对朋友说话，降低羞耻感","when":"考砸后自责停不下来","action":["写一句会对朋友说的话","分清「事实」与「自我攻击」","选一个可做的小动作"],"notFor":"不等于自我放纵"},"PSY-06":{"id":"PSY-06","name":"实施意图（if-then 计划）","mechanism":"把「想做的事」绑定到具体时间地点","when":"总想不起来开始","action":["写「如果…（时间/地点），就…（动作）」","只定一个","第二天回看是否发生"],"notFor":"不堆多条计划"},"PSY-07":{"id":"PSY-07","name":"考试焦虑：三动作","mechanism":"先稳住身体，再拆题，再求助","when":"考前心慌、脑子空白","action":["慢呼吸 4-6 次","先做最有把握的一题","写下卡点，考后问老师/同学"],"notFor":"不做诊断、不评估病理；持续焦虑请转专业帮助"},"PSY-08":{"id":"PSY-08","name":"注意力与环境设计","mechanism":"减少干扰源比「忍住不看」更省力","when":"总被手机/消息打断","action":["手机放到视线外","设 25 分钟一段","结束记一次分心次数"],"notFor":"不评价自制力"},"PSY-09":{"id":"PSY-09","name":"求助与安全资源","mechanism":"12356 是全国统一心理援助热线（心理咨询、心理疏导、心理危机干预）；12355 是共青团青少年综合服务台（心理疏导、法律咨询）；紧急危险拨 120/110。","when":"持续两周以上情绪低落或失眠、无法学习、出现伤害自己的念头时","action":["先拨打 12356（心理援助热线）或 12355（青少年服务台）","紧急危险时拨 120/110，并告诉可信任的家人或老师","把情况用一句话写进人的系统（状态/变化），方便复盘"],"notFor":"不替代医疗诊断与治疗；不替代紧急救援"},"PSY-10":{"id":"PSY-10","name":"检索练习（提取练习）","mechanism":"主动回忆（测试）比重复阅读带来更好的长期保持；重复学习会提高「我记得住」的自信，但延迟测试中先测过的保持显著更好。","when":"复习已学内容、记忆类科目（文言、单词、公式）","action":["合上书，先默写/复述要点，再对照课本","把要点变成小题自测，或做 1 道题","记下想不起的地方，下次优先测它"],"notFor":"不适用于完全没学过的新知识（先学再测）"},"PSY-11":{"id":"PSY-11","name":"间隔练习","mechanism":"把同一内容分散到多天练习比集中在一次更利于长期保持；保持间隔越长，最佳间隔越长（元分析 839 项评估 / 317 个实验 / 184 篇文章）。","when":"安排复习、背记清单","action":["把一次复习拆成 3 次，分布在 3 天","考前 1 周用较长间隔（隔 2—3 天）","到期没复习的标红，第二天补"],"notFor":"不把全部复习堆在考前一晚"},"PSY-12":{"id":"PSY-12","name":"三需要：自主 / 胜任 / 归属","mechanism":"胜任（competence）、自主（autonomy）、归属（relatedness）三种基本心理需要被满足时，自我动机与心理健康增强；受阻时动机与幸福感下降。","when":"没动力、觉得被逼着学","action":["自主：自己选今天先做哪科、做多久","胜任：任务调到略高于当前水平（做对 7—8 成）","归属：告诉同伴或家人今天的目标"],"notFor":"不把动力低归因为懒或能力差"},"PSY-13":{"id":"PSY-13","name":"成长型思维与归因","mechanism":"把能力看作可培养的：失败归因于策略与努力方式而非「我不行」；思维干预有研究支持，但并非万能。","when":"考砸、觉得学不会时","action":["把「我学不会」改写成「我还没找到方法」","错题旁写一句策略改进","同类错连续 3 次 → 换方法或求助"],"notFor":"不把改变想法当万能药；持续情绪问题走 PSY-09"}},"priority":["疲惫","目标缺失","信息过载","受挫","比较","意义感弱"],"boundary":"非心理治疗、不诊断、不贴标签、不替代专业帮助；紧急资源 120/110/12356；持续两周以上情绪低落/失眠请转专业帮助。","hotline":"12356 · 12355 · 120 · 110"};
+const PRIORITY = DATA.priority;
+const el = (id) => document.getElementById(id);
+const qBox = el('qs');
+DATA.classes.forEach((c, ci) => {
+  const d = document.createElement('div'); d.className = 'grp'; d.dataset.cls = c.cls;
+  const t = document.createElement('div'); t.className = 't'; t.textContent = (ci + 1) + ' · ' + c.cls; d.appendChild(t);
+  c.questions.forEach((q, qi) => {
+    const lab = document.createElement('label'); lab.className = 'q';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.q = c.cls + '-' + (qi + 1);
+    const sp = document.createElement('span'); sp.textContent = ['①', '②', '③'][qi] + ' ' + q;
+    lab.appendChild(cb); lab.appendChild(sp); d.appendChild(lab);
+  });
+  qBox.appendChild(d);
+});
+function recommend(input) {
+  const answers = input.answers.filter((c) => DATA.classes.some((x) => x.cls === c));
+  const energy = input.energy === '' ? null : Number(input.energy);
+  const raw = input.raw || 0;
+  if (!answers.length && energy === null) {
+    const reason = raw > 0 ? '只勾了 ' + raw + ' 句「是」：每类 ≥2 个「是」计 1 票（边缘仍可试，但不强推）' : '先记 1 条 state（情绪/精力/压力 1—5），再选自查句';
+    return { cls: null, card: null, psych: null, reason, fallback: true };
+  }
+  let cls = null, reason = '';
+  if (energy !== null && !isNaN(energy) && energy <= 2) { cls = '疲惫'; reason = '最近一条 state 精力 ' + energy + ' ≤2'; }
+  else if (answers.length) {
+    const count = {}; answers.forEach((a) => (count[a] = (count[a] || 0) + 1));
+    const max = Math.max(...Object.values(count));
+    cls = PRIORITY.find((c) => count[c] === max) || answers[0];
+    reason = '自查命中 ' + answers.length + ' 票：' + Object.entries(count).map(([k, v]) => k + '×' + v).join('、');
+  } else { return { cls: null, card: null, psych: null, reason: '精力未见低：再勾几句自查（每类 ≥2 个「是」计 1 票）', fallback: true }; }
+  const hit = DATA.classes.find((x) => x.cls === cls);
+  return { cls, card: hit ? hit.card : null, psych: hit ? hit.psych : null, reason, fallback: false };
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+function render(r) {
+  const box = el('result');
+  if (r.fallback || !r.card) { box.innerHTML = '<div class="card"><b>先不出卡</b><p>' + esc(r.reason) + '</p></div>'; box.dataset.card = ''; box.dataset.psych = ''; return; }
+  const c = DATA.cards[r.card], p = DATA.psychs[r.psych];
+  const li = (arr) => '<ul>' + arr.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+  box.dataset.card = r.card; box.dataset.psych = r.psych;
+  box.innerHTML = '<div class="card" id="result-card">' +
+    '<div><span class="tag">分型</span>' + esc(r.cls) + ' <span class="hint">· ' + esc(r.reason) + '</span></div>' +
+    '<h2 style="margin:8px 0 2px">' + esc(c.id) + ' ' + esc(c.name) + '</h2>' +
+    '<p class="hint">适用：' + esc(c.when) + ' ｜ 剂量：' + esc(c.dose) + '</p>' +
+    '<div><b>按这 ' + c.steps.length + ' 步做一件事：</b><ol>' + c.steps.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol></div>' +
+    '<div><b>常见坑：</b>' + li(c.pitfalls) + '</div>' +
+    '<div><b>做不成时回退：</b>' + esc(c.fallback) + '</div>' +
+    '<div><b>做完记 1 条：</b>' + esc(c.recordHint.type) + ' — ' + esc(c.recordHint.note) + '</div>' +
+    '<div><b>不适用：</b>' + esc(c.notFor) + '</div>' +
+    '<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">' +
+    '<div><span class="tag">心理卡</span>' + esc(p.id) + ' ' + esc(p.name) + ' <span class="hint">— ' + esc(p.mechanism) + '</span></div>' +
+    '<div><b>心理卡动作：</b>' + li(p.action) + '</div>' +
+    '<p class="hint">来源：' + esc(c.source) + '</p></div>';
+}
+el('btn-recommend').addEventListener('click', () => {
+  const answers = [];
+  qBox.querySelectorAll('input[type=checkbox]:checked').forEach((cb) => answers.push(cb.dataset.q.split('-')[0]));
+  const energy = el('energy').value;
+  // 每类 ≥2 个「是」计票：票数 = 该类勾选数（0—3），≥2 才进 answers（与 02 表口径一致）
+  const votes = [];
+  DATA.classes.forEach((c) => { const n = answers.filter((a) => a === c.cls).length; if (n >= 2) for (let i = 0; i < n; i++) votes.push(c.cls); });
+  window.__last = { answers: votes, energy, raw: answers.length };
+  render(recommend({ answers: votes, energy, raw: answers.length }));
+});
+el('btn-reset').addEventListener('click', () => {
+  qBox.querySelectorAll('input[type=checkbox]').forEach((cb) => (cb.checked = false));
+  el('energy').value = ''; const box = el('result'); box.dataset.card = ''; box.innerHTML = '<span class="mute">还没有建议：勾完上面的问题后点「看建议」。</span>';
+});
+</script>
+</body>
+</html>

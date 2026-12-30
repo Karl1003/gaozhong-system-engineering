@@ -149,6 +149,46 @@ test('标签智能避让：shiftLabels 时同锚点标签改排候选位，不�
   assert(ls && ls.total === 2 && ls.drawn === 2 && ls.overlaps === 0 && ls.droppedOverlap === 0 && ls.shifted === 1, JSON.stringify(ls)); return JSON.stringify(ls);
 });
 
+test('第六轮 3D 电子终端：三科入口墙面各 1 台可拾取实验信息屏，壁挂不占地面碰撞、有名称标签', () => {
+  let n = 0;
+  WD.SUBJECTS.forEach(s => {
+    const w = worlds[s], t = w.terminal;
+    assert(t && t.x === 5.6 && t.z === 10.76 && t.range >= 3, s + ' 终端坐标/范围');
+    assert(w.items.some(o => o.wall && o.pick === 'terminal'), s + ' 缺可拾取壁挂屏幕');
+    assert(w.labels.some(l => /电子终端/.test(l.text || '')), s + ' 缺终端标签');
+    assert(w.colliders.filter(c => c.station).length === w.stations.length, s + ' 终端不应新增工位地面碰撞体');
+    assert(!WD.hitAny(w, 5.6, 9.3, WD.PLAYER_R), s + ' 终端前站位被新增碰撞体挡住');
+    const o = [5.6, 1.55, 9.3], dir = C.norm([t.x - o[0], t.y - o[1], t.z - o[2]]), hit = C.pickRay(w.pickables, o, dir, 8);
+    assert(hit && hit.pick === 'terminal', s + ' 准星射线未命中 terminal：' + (hit && hit.pick));
+    assert(WD.inside(w, 5.6, 9.3, WD.PLAYER_R), s + ' 终端前站位被挡');
+    n++;
+  });
+  return n + '/3 入口壁挂终端 · 可拾取 · 0 新碰撞体';
+});
+test('第六轮 3D 电子终端不抢 19 站拾取：各站原命中仍归本站，终端屏幕在俯瞰隐藏后不可拾取', () => {
+  let n = 0;
+  WD.SUBJECTS.forEach(s => {
+    const w = worlds[s], t = w.terminal;
+    w.stations.forEach(st => {
+      let ok = false;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].some(d => {
+        const dist = Math.max(st.hx, st.hy) + 1.1, px = st.x + d[0] * dist, pz = st.z + d[1] * dist;
+        if (!WD.inside(w, px, pz, WD.PLAYER_R)) return false;
+        const o = [px, 1.55, pz], dir = C.norm([st.x - px, st.aimY - 1.55, st.z - pz]), hit = C.pickRay(w.pickables, o, dir, 8);
+        if (hit && hit.pick.indexOf(st.id) === 0) { ok = true; return true; }
+        return false;
+      });
+      assert(ok, s + '.' + st.id + ' 被终端或其他物体抢拾取'); n++;
+    });
+    const screens = w.items.filter(it => it.wall && it.pick === 'terminal');
+    screens.forEach(it => { it.visible = false; });
+    const hit = C.pickRay(w.pickables, [5.6, 1.55, 9.3], C.norm([t.x - 5.6, t.y - 1.55, t.z - 9.3]), 8);
+    screens.forEach(it => { it.visible = true; });
+    assert(!hit || hit.pick !== 'terminal', s + ' 终端隐藏后仍可拾取');
+  });
+  return n + '/19 站拾取不被抢 · 终端可隐藏';
+});
+
 /* ---------- 6. 性能代理（非帧率声明） ---------- */test('性能代理：960×540 三科各渲染 30 帧，记录可见面数与纯 JS 耗时（真实帧率由 Edge 冒烟测量）', () => { const out = []; WD.SUBJECTS.forEach(s => { const sp = FD.subjects[s].spawn, cam = C.makeCamera({ x: sp.x, y: 1.55, z: sp.y, yaw: sp.ang, w: 960, h: 540 }), w = worlds[s]; w.lights.dir = w.lights.dir; const ctx = mockCtx(() => {}); const t0 = process.hrtime.bigint(); let faces = 0; for (let i = 0; i < 30; i++) { cam.yaw = sp.ang + (i % 30) / 30 * Math.PI * 2; const r = C.render(ctx, cam, w); faces += r.drawn; } const ms = Number(process.hrtime.bigint() - t0) / 1e6 / 30; out.push(s + ' ' + Math.round(faces / 30) + ' 面/帧 ' + ms.toFixed(2) + ' ms/帧(JS)'); }); return out.join('；'); });
 
 function mockCtx(onCall) { const grad = { addColorStop() {} }; return new Proxy({}, { get(t, k) { if (k === 'measureText') return () => ({ width: 40 }); if (k === 'createLinearGradient' || k === 'createRadialGradient') return () => grad; return (...a) => { onCall(...a); }; }, set() { return true; } }); }

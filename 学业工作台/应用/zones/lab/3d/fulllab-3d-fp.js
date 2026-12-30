@@ -127,6 +127,7 @@
   function renderPrompt() {
     var t = targetStation();
     if (S.stationOpen) { el.prompt.className = 'f3d-prompt'; el.prompt.innerHTML = '<span>面板已打开 · <kbd>Esc</kbd> 关闭返回</span>'; return; }
+    if (S.target === 'terminal') { el.prompt.className = 'f3d-prompt on'; el.prompt.innerHTML = '<kbd>空格</kbd><span><b>电子终端</b> · 实验信息屏 · 打开当前实验读数与模型</span>'; return; }
     if (t) { var dev = S.device && t.devices.filter(function (d) { return d.id === S.device; })[0]; el.prompt.className = 'f3d-prompt on'; el.prompt.innerHTML = '<kbd>空格</kbd><span><b>' + esc(t.name) + '</b>' + (dev ? ' · ' + esc(dev.name) : '') + ' · ' + esc(t.prompt) + '</span><kbd>N</kbd><span>便签</span><kbd>V</kbd><span>批注</span>'; }
     else { el.prompt.className = 'f3d-prompt idle'; el.prompt.innerHTML = '<span>WASD 走动 · Q / E 转向 · R / F 俯仰 · 拖动画面看 · 空格 操作 · N 便签 · V 批注 · G 俯瞰 · H 帮助</span>'; }
   }
@@ -152,6 +153,10 @@
     window.addEventListener('keydown', function (e) {
       if (!S.open) return;
       var c = e.code;
+      if (root.LabDataBridge && typeof root.LabDataBridge.isTerminalOpen === 'function' && root.LabDataBridge.isTerminalOpen()) {
+        if (c === 'Escape') { e.preventDefault(); root.LabDataBridge.closeTerminal(); }
+        return;
+      }
       if (c === 'Escape') { e.preventDefault(); if (S.stationOpen) closeStation(); else if (S.notesOpen) { S.notesOpen = false; S.annotOpen = false; renderNotes(); } else close(); return; }
       if (S.stationOpen && (c === 'Space' || c === 'Enter')) return;
       if (c === 'Space' || c === 'Enter' || c === 'ArrowUp' || c === 'ArrowDown' || c === 'ArrowLeft' || c === 'ArrowRight') e.preventDefault();
@@ -259,16 +264,33 @@
   }
   function pickAt(sx, sy) {
     var cam = camera(0), eye = [cam.x, cam.y, cam.z], dir = C.rayFromScreen(cam, sx, sy), hit = C.pickRay(S.world.pickables, eye, dir, 12), st = null, dev = null;
-    if (hit) { var parts = String(hit.pick).split('.'); st = S.world.stations.filter(function (s) { return s.id === parts[0]; })[0] || null; dev = parts[1] || null; }
+    if (hit && hit.pick === 'terminal') {
+      var tm = S.world.terminal, pp = session(S.subject).p;
+      if (tm && Math.hypot(tm.x - pp.x, tm.z - pp.z) <= tm.range + 0.4) return { terminal: true, station: null, device: null };
+      hit = null;
+    }
+    if (hit && hit.pick !== 'terminal') { var parts = String(hit.pick).split('.'); st = S.world.stations.filter(function (s) { return s.id === parts[0]; })[0] || null; dev = parts[1] || null; }
     if (!st) { var best = null, bt = 1e9; S.world.colliders.forEach(function (c) { if (!c.station) return; var t = C.rayAABB(eye, dir, c); if (t >= 0 && t < bt) { bt = t; best = c.station; } }); if (best) st = S.world.stations.filter(function (s) { return s.id === best; })[0]; }
     if (!st) return null;
     var p = session(S.subject).p, d = Math.hypot(st.x - p.x, st.z - p.z); if (d > st.range + 0.9) return null;
     return { station: st, device: dev };
   }
-  function updateTarget() { var r = pickAt(S.W / 2, S.H / 2); var prev = S.target; S.target = r ? r.station.id : null; S.device = r ? r.device : null; if (prev !== S.target) { S.deviceSel = null; renderPrompt(); if (S.notesOpen) renderNotes(); } }
+  function updateTarget() { var r = pickAt(S.W / 2, S.H / 2); var prev = S.target; S.target = r ? (r.terminal ? 'terminal' : r.station.id) : null; S.device = r && !r.terminal ? r.device : null; if (prev !== S.target) { S.deviceSel = null; renderPrompt(); if (S.notesOpen) renderNotes(); } }
+  function terminalNearStation() {
+    var p = session(S.subject).p, best = '', bd = 4.2;
+    S.world.stations.forEach(function (st) { var d = Math.hypot(st.x - p.x, st.z - p.z); if (d < bd) { bd = d; best = st.id; } });
+    return best;
+  }
+  function openTerminalFrom3D() {
+    if (!(root.LabDataBridge && typeof root.LabDataBridge.openTerminal === 'function')) { toast('电子终端未挂载（LabDataBridge 未加载）', 'warn'); return false; }
+    S.keys = {}; resetStick();
+    root.LabDataBridge.openTerminal({ subject: S.subject, stationId: terminalNearStation(), from3d: true });
+    return true;
+  }
   function clickPick(sx, sy) {
     if (S.stationOpen) return;
     var r = el.canvas.getBoundingClientRect(), x = (sx - r.left) * (S.W / r.width), y = (sy - r.top) * (S.H / r.height), hit = pickAt(x, y);
+    if (hit && hit.terminal) { S.target = 'terminal'; S.device = null; openTerminalFrom3D(); return; }
     if (hit) { S.target = hit.station.id; S.device = hit.device; openStation(hit.station); } else toast('走近并对准设备后再操作（空格）', 'warn');
   }
 
@@ -385,7 +407,7 @@
     renderNotes(); renderPrompt(); renderLive(); toast('已靠近「' + st.name + '」· 面板可操作 · N 便签 · V 批注 · Esc 返回', 'ok'); return true;
   }
   function closeStation() { S.uiDirty = true; S.live = null; renderLive(); el.overlay.classList.remove('station-open'); if (BENCH) BENCH.close(); if (STN && STN.isOpen()) STN.close(); else { S.stationOpen = null; S.near = { back: true, t: 0, from: camSnapshot() }; el.panel.classList.remove('open'); el.panel.setAttribute('aria-hidden', 'true'); renderPrompt(); } }
-  function interact() { if (!S.open || S.stationOpen) return; var t = targetStation(); if (t) openStation(t); else toast('走近并对准仪器后再操作（空格）', 'warn'); }
+  function interact() { if (!S.open || S.stationOpen) return; if (S.target === 'terminal') { openTerminalFrom3D(); return; } var t = targetStation(); if (t) openStation(t); else toast('走近并对准仪器后再操作（空格）', 'warn'); }
 
   /* ---------- 对外接口（对齐 FullLabFP） ---------- */
   function open(sub) {
@@ -404,12 +426,12 @@
   function teleport(x, z, ang, pitch) { var p = session(S.subject).p; p.x = x; p.z = z; p.ang = ang == null ? p.ang : ang; p.pitch = pitch == null ? p.pitch : pitch; updateTarget(); }
   function lookAt(st) { if (typeof st === 'string') st = S.world.stations.filter(function (s) { return s.id === st; })[0]; if (!st) return false; var p = session(S.subject).p; p.ang = Math.atan2(st.z - p.z, st.x - p.x); p.pitch = Math.atan2(st.aimY - EYE, Math.hypot(st.x - p.x, st.z - p.z)); updateTarget(); return true; }
   root.FullLabFP3D = {
-    version: '1.2.0', KEYS: KEYS, open: open, close: close, switch: switchSubject, interact: interact,
+    version: '1.2.1', KEYS: KEYS, open: open, close: close, switch: switchSubject, interact: interact,
     openStation: function (id) { if (!S.open || !S.world) return false; var st = S.world.stations.filter(function (s) { return s.id === id; })[0]; return st ? openStation(st) : false; },
     closeStation: closeStation, api: api, teleport: teleport, lookAt: lookAt, bench: bench, notes: function (kind) { return N.get(S.subject, kind); }, stations: function () { return S.world ? S.world.stations.map(function (s) { var CUR = root.FullLab3DCurriculum; return { id: s.id, kind: s.kind, name: s.name, fpName: s.fpName || s.name, venue: s.venue || '', furn: s.furn || '', x: s.x, z: s.z, hx: s.hx, hy: s.hy, aimY: s.aimY, range: s.range, covers: CUR && CUR.primaryAt ? CUR.primaryAt(S.subject, s.kind).length : 0, devices: s.devices.map(function (d) { return d.id; }) }; }) : []; },
     setSim: function (stId, params) { var ses = session(S.subject); ses.sim[stId] = Object.assign({}, ses.sim[stId] || {}, params); ses.simT[stId] = 0; },
     model: function (stId) { var st = S.world.stations.filter(function (s) { return s.id === stId; })[0]; return st ? evalModel(st.id, st.kind) : null; },
-    state: function () { var s = session(S.subject), p = s.p; return { open: S.open, subject: S.subject, renderer: 'canvas2d-software', x: +p.x.toFixed(3), y: +p.z.toFixed(3), z: +p.z.toFixed(3), ang: +p.ang.toFixed(4), pitch: +p.pitch.toFixed(4), zone: zoneName(), target: S.target, device: S.device, stationOpen: S.stationOpen, nearView: !!S.near, done: Object.keys(s.done), memory: s.memory, helpOpen: S.helpOpen, mapHidden: S.mapHidden, notesOpen: S.notesOpen, annotOpen: S.annotOpen, overhead: S.overhead, paused: S.paused, labelsOn: S.labelsOn, perfHud: S.perfHud, touch: S.touch, ppe: ppeState(), fps: S.fps, frameMs: S.frameMs, renderMs: S.renderMs, faces: S.faces, width: S.W, height: S.H, scale: S.scale, frames: S.frames, stations: S.world ? S.world.stations.length : 0, labelStats: S.labelStats }; }
+    state: function () { var s = session(S.subject), p = s.p; return { open: S.open, subject: S.subject, renderer: 'canvas2d-software', x: +p.x.toFixed(3), y: +p.z.toFixed(3), z: +p.z.toFixed(3), ang: +p.ang.toFixed(4), pitch: +p.pitch.toFixed(4), zone: zoneName(), target: S.target, device: S.device, stationOpen: S.stationOpen, terminal: S.world && S.world.terminal ? { x: S.world.terminal.x, z: S.world.terminal.z, range: S.world.terminal.range } : null, nearView: !!S.near, done: Object.keys(s.done), memory: s.memory, helpOpen: S.helpOpen, mapHidden: S.mapHidden, notesOpen: S.notesOpen, annotOpen: S.annotOpen, overhead: S.overhead, paused: S.paused, labelsOn: S.labelsOn, perfHud: S.perfHud, touch: S.touch, ppe: ppeState(), fps: S.fps, frameMs: S.frameMs, renderMs: S.renderMs, faces: S.faces, width: S.W, height: S.H, scale: S.scale, frames: S.frames, stations: S.world ? S.world.stations.length : 0, labelStats: S.labelStats }; }
   };
   function init() { ensureDom(); bindUi(); bindKeys(); bindPointer(); bindStick(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

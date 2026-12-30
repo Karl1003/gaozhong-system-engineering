@@ -337,14 +337,22 @@
     host.innerHTML = modelBarHtml(storage);
     host.querySelector('[data-ldb="refresh"]').addEventListener('click', function () { renderModelBar(storage, host); });
   }
-  /* ---------- P1 电子终端：只读快照浮层（不改 3D 结构 / 旧第一人称；不写回切片） ---------- */
-  var TERMINAL_VERSION = '0.1.0';
+  /* ---------- P1/P2 电子终端：只读快照浮层（不改 3D 结构 / 旧第一人称；不写回切片） ---------- */
+  var TERMINAL_VERSION = '0.2.0';
   var TERMINAL_SUBJECTS = ['chem', 'bio', 'phy'];
   var TERMINAL_SUBJECT_LABELS = { chem: '化学', bio: '生物', phy: '物理' };
   var TERMINAL_STATIONS = { phy: ['mech', 'elec', 'optics', 'thermal'], chem: ['bench'], bio: ['micro'] };
   var TERMINAL_DEFAULT_STATION = { phy: 'mech', chem: 'bench', bio: 'micro' };
   var TERMINAL_STATION_LABELS = { mech: '力学实验区', elec: '电磁学实验区', optics: '光学实验区', thermal: '热学实验区', bench: '化学分析区', micro: '生物显微区' };
   var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
+  var TERMINAL_READOUT_META = {
+    mech: { device: '气垫导轨 / 光电门', kind: 'mechanics' },
+    elec: { device: '直流电路：电流表 / 电压表', kind: 'elec' },
+    optics: { device: '双缝干涉 / 光学平台', kind: 'optics' },
+    thermal: { device: '量热器', kind: 'thermal' },
+    bench: { device: '化学混合模型：pH / 温度 / 体积', kind: 'chem-mix' },
+    micro: { device: '显微镜：放大倍数 / 清晰度 / 分辨率 / 视野', kind: 'micro' }
+  };
   var TERMINAL_LINKS = [
     { key: 'units', title: '实验装置模型', desc: '最小单位 → 组装配方', label: '模型演示 #units', href: '模型演示.html#units' },
     { key: 'kit', title: '微观粒子模型', desc: '球棍 / 电子小球', label: '模型演示 #kit', href: '模型演示.html#kit' },
@@ -379,6 +387,45 @@
     if (it.pass === false) return { text: label + ' · 未通过', tone: 'warn' };
     return { text: label, tone: 'done' };
   }
+  function terminalReadouts(opts) {
+    opts = opts || {};
+    if (opts.readouts) return opts.readouts;
+    var ctx = terminalContext(opts), meta = TERMINAL_READOUT_META[ctx.stationId] || null;
+    var g = typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : {});
+    var fp = g.FullLabFP3D, phy = g.FullLab3DPhysics;
+    var status = 'not-connected', statusText = '', source = 'FullLab3DPhysics' + (phy && phy.version ? ' v' + phy.version : ''), items = [], warn = '';
+    if (!meta) statusText = '当前工位未登记读数模型';
+    else if (!fp || typeof fp.state !== 'function' || typeof fp.model !== 'function') statusText = '3D 物理模型未加载';
+    else {
+      var st3 = null; try { st3 = fp.state(); } catch (e) { st3 = null; }
+      if (!st3 || !st3.open) statusText = '3D 漫游未打开；进入 3D 对应实验区后读取实时模型';
+      else if (st3.subject !== ctx.subject) statusText = '当前 3D 在' + (TERMINAL_SUBJECT_LABELS[st3.subject] || st3.subject) + '区；切到' + ctx.subjectLabel + '实验区后读取';
+      else {
+        var model = null; try { model = fp.model(ctx.stationId); } catch (e) { model = null; }
+        if (!model || !model.readouts || !model.readouts.length) statusText = '当前工位没有可用模型读数';
+        else {
+          items = model.readouts.map(function (r) { return { label: String(r.label == null ? '' : r.label), value: String(r.value == null ? '—' : r.value), unit: String(r.unit == null ? '' : r.unit) }; });
+          warn = String(model.warn || '');
+          source = 'FullLab3DPhysics' + (phy && phy.version ? ' v' + phy.version : '') + ' · FullLabFP3D.model(' + ctx.stationId + ')';
+          var pending = items.every(function (r) { return r.value === '—' || r.value === '----' || r.value === ''; });
+          status = pending ? 'standby' : 'live';
+          statusText = pending ? '模型已连接 · 参数未设置，读数待测' : '实时读数 · 只读';
+        }
+      }
+    }
+    return { status: status, statusText: statusText, source: source, device: meta ? meta.device : '', kind: meta ? meta.kind : '', items: items, warn: warn, stationId: ctx.stationId };
+  }
+  function terminalReadoutsHtml(r) {
+    r = r || { status: 'not-connected', statusText: '未接入', source: '', items: [], warn: '' };
+    var tagTone = r.status === 'live' ? 'ok' : (r.status === 'standby' ? 'warn' : '');
+    var rows = (r.items || []).length ? '<div class="flterm-readouts">' + r.items.map(function (it) {
+      var isPending = it.value === '—' || it.value === '----' || it.value === '';
+      return '<div class="flterm-readout' + (isPending ? ' pending' : '') + '" data-flterm-readout="1"><span>' + esc(it.label) + '</span><b>' + esc(it.value) + (isPending ? '<small class="flterm-readout-pending">待测</small>' : (it.unit ? '<small>' + esc(it.unit) + '</small>' : '')) + '</b></div>';
+    }).join('') + '</div>' : '<p class="flterm-empty">设备读数未接入：' + esc(r.statusText || '暂无真实读数') + '</p>';
+    return '<div class="flterm-sec-head"><h3>设备读数</h3><span class="flterm-tag"><span class="flterm-badge ' + tagTone + '">' + esc(r.status === 'live' ? '实时' : (r.status === 'standby' ? '待测' : '未接入')) + '</span></span></div>' +
+      '<p class="flterm-readout-src"><b>' + esc(r.statusText || '') + '</b>' + (r.source ? '<span>来源：' + esc(r.source) + (r.device ? ' · ' + esc(r.device) : '') + '</span>' : '') + '</p>' +
+      rows + (r.warn ? '<p class="flterm-readout-warn">' + esc(r.warn) + '</p>' : '');
+  }
   function terminalData(storage, opts) {
     var sn = snapshot(storage), recs = records3D(storage), ctx = terminalContext(opts);
     var bs = sn.byStation[ctx.stationId] || { total: 0, done: 0, passed: 0, latest: null };
@@ -390,6 +437,7 @@
     });
     var groups = [], seen = {};
     items.forEach(function (it) { if (it.href && !seen[it.href]) { seen[it.href] = 1; groups.push({ href: it.href, label: it.tabLabel || it.code || '切片' }); } });
+    var readouts = terminalReadouts(Object.assign({}, opts, { subject: ctx.subject, stationId: ctx.stationId }));
     return {
       version: TERMINAL_VERSION,
       snapshotVersion: sn.version,
@@ -399,6 +447,7 @@
       recentScope: stationRecs.length ? 'station' : (recs.length ? 'all' : 'none'),
       recentTotal: recSource.length,
       links: TERMINAL_LINKS.map(function (l) { return { key: l.key, title: l.title, desc: l.desc, label: l.label, href: l.href }; }),
+      readouts: readouts,
       totals: { slicesTotal: sn.total, slicesDone: sn.done, passed: sn.passed, observations: sn.observations, records3D: sn.records3D, recordsModel: sn.recordsModel }
     };
   }
@@ -429,7 +478,7 @@
     }).join('') : '<li class="flterm-empty">还没有 3D 工位记录；在 3D 内核或全真面板点「记入记录本」后会出现在这里。</li>';
     var recNote = d.recentScope === 'station' ? '当前工位 · 共 ' + st.records + ' 条' : (d.recentScope === 'all' ? '当前工位暂无 · 全库 ' + t.records3D + ' 条' : '全库 0 条');
     return '<div class="flterm-top">' +
-      '<div class="flterm-id"><span class="flterm-led" aria-hidden="true"></span><div><span class="flterm-kicker">LAB TERMINAL · P1 只读原型</span><h2>电子终端</h2></div></div>' +
+      '<div class="flterm-id"><span class="flterm-led" aria-hidden="true"></span><div><span class="flterm-kicker">LAB TERMINAL · P2 读数原型</span><h2>电子终端</h2></div></div>' +
       '<div class="flterm-top-actions"><button type="button" class="flterm-btn" data-flterm-action="refresh" title="重新读取本机快照">刷新</button><button type="button" class="flterm-btn flterm-close" data-flterm-action="close" aria-label="关闭电子终端">关闭</button></div>' +
       '</div><div class="flterm-scroll">' +
       '<section class="flterm-sec" data-flterm="status"><div class="flterm-sec-head"><h3>当前实验现状</h3><span class="flterm-tag">只读快照 · v' + esc(d.snapshotVersion) + '</span></div>' +
@@ -438,6 +487,7 @@
       '<div class="flterm-now" data-flterm="current-station"><span class="flterm-now-k">当前工位</span><b>' + esc(c.stationLabel) + '</b><span class="flterm-now-sub">' + esc(c.subjectLabel) + ' · 工位 ' + esc(c.stationId) + ' · 本工位切片 ' + st.done + '/' + st.total + ' · 3D 记录 ' + st.records + ' 条</span></div>' +
       '<div class="flterm-stats">' + statCards + '</div>' +
       '<div class="flterm-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + st.progress + '" aria-label="本工位切片完成度"><i style="width:' + st.progress + '%"></i></div></section>' +
+      '<section class="flterm-sec" data-flterm="readouts"><div id="flTerminalReadouts">' + terminalReadoutsHtml(d.readouts) + '</div></section>' +
       '<section class="flterm-sec" data-flterm="models"><div class="flterm-sec-head"><h3>模拟模型软件 · 模型直达</h3><span class="flterm-tag">打开即看当前实验</span></div>' +
       '<div class="flterm-models">' + modelCards + '</div>' +
       '<div class="flterm-slice-links"><span class="flterm-slice-links-k">当前工位切片</span>' + sliceLinks + '</div></section>' +
@@ -445,14 +495,14 @@
       '<ul class="flterm-slice-list">' + sliceRows + '</ul></section>' +
       '<section class="flterm-sec" data-flterm="records"><div class="flterm-sec-head"><h3>最近 3 条 3D 记录</h3><span class="flterm-tag">' + esc(recNote) + '</span></div>' +
       '<ul class="flterm-records" data-flterm="record-list">' + recRows + '</ul></section>' +
-      '<section class="flterm-sec flterm-foot"><p><b>数据口径</b>：只读 <code>LabDataBridge.snapshot()</code> 与 3D 记录池（最近 3 条）；不写回切片，不改 3D 器材与物理常量。</p><p><b>未接入态</b>：设备读数卡（P2）尚未接入，没有真实读数时保持“未接入”，不显示假数据。</p></section>' +
+      '<section class="flterm-sec flterm-foot"><p><b>数据口径</b>：只读 <code>LabDataBridge.snapshot()</code>、3D 记录池（最近 3 条）与 <code>FullLabFP3D.model()</code> 物理模型读数；不写回切片，不改 3D 器材与物理常量。</p><p><b>未接入态</b>：3D 物理模型未运行、学科不匹配或参数未设置时显示“未接入/待测”，没有真实读数不显示假数据。</p></section>' +
       '</div>';
   }
-  var TERM = { open: false, subject: 'chem', station: '', storage: null, doc: null, lastFocus: null, shell: null, body: null };
+  var TERM = { open: false, subject: 'chem', station: '', storage: null, doc: null, lastFocus: null, shell: null, body: null, top: false, timer: null };
   function terminalPageContext(doc) {
     var s3 = null;
     try { if (typeof window !== 'undefined' && window.FullLabFP3D && typeof window.FullLabFP3D.state === 'function') s3 = window.FullLabFP3D.state(); } catch (e) { s3 = null; }
-    if (s3 && s3.open) return { subject: s3.subject, station: s3.stationOpen || (s3.target && s3.target.id) || '', state3d: s3 };
+    if (s3 && s3.open) return { subject: s3.subject, station: s3.stationOpen || (typeof s3.target === 'string' && s3.target !== 'terminal' ? s3.target : ''), state3d: s3 };
     var sub = '';
     try { if (typeof window !== 'undefined' && window.FullLab && typeof window.FullLab.state === 'function') sub = window.FullLab.state().subject || ''; } catch (e) { sub = ''; }
     return { subject: sub || 'chem', station: '', state3d: s3 };
@@ -463,12 +513,23 @@
     TERM.subject = d.context.subject; TERM.station = d.context.stationId;
     TERM.body.innerHTML = terminalHtml(TERM.storage, { subject: TERM.subject, stationId: TERM.station });
   }
-  function openTerminal() {
+  function updateTerminalReadouts() {
+    if (!TERM.body) return;
+    var host = TERM.body.querySelector('#flTerminalReadouts');
+    if (!host) return;
+    var r = terminalReadouts({ subject: TERM.subject, stationId: TERM.station });
+    host.innerHTML = terminalReadoutsHtml(r);
+  }
+  function openTerminal(opts) {
     if (!TERM.shell) return;
+    opts = opts || {};
     var cur = terminalPageContext(TERM.doc);
-    TERM.subject = termSubject(cur.subject) || 'chem';
+    TERM.subject = termSubject(opts.subject) || termSubject(cur.subject) || 'chem';
     TERM.station = '';
-    if (cur.station) TERM.station = terminalContext({ subject: TERM.subject, stationId: cur.station, state3d: cur.state3d }).stationId;
+    var stationId = opts.stationId || (opts.from3d ? '' : cur.station);
+    if (stationId) TERM.station = terminalContext({ subject: TERM.subject, stationId: stationId, state3d: opts.from3d ? null : cur.state3d }).stationId;
+    TERM.top = !!(opts.from3d || opts.onTop);
+    TERM.shell.classList.toggle('top', TERM.top);
     renderTerminal();
     TERM.lastFocus = TERM.doc.activeElement;
     TERM.shell.classList.add('open'); TERM.shell.setAttribute('aria-hidden', 'false'); TERM.open = true;
@@ -477,9 +538,10 @@
   }
   function closeTerminal() {
     if (!TERM.shell) return;
-    TERM.shell.classList.remove('open'); TERM.shell.setAttribute('aria-hidden', 'true'); TERM.open = false;
+    TERM.shell.classList.remove('open', 'top'); TERM.shell.setAttribute('aria-hidden', 'true'); TERM.open = false; TERM.top = false;
     if (TERM.lastFocus && TERM.lastFocus.focus) { try { TERM.lastFocus.focus(); } catch (e) { /* ignore */ } }
   }
+  function isTerminalOpen() { return !!TERM.open; }
   function mountTerminal(doc, storage) {
     doc = doc || (typeof document !== 'undefined' ? document : null);
     if (!doc || !doc.body) return null;
@@ -510,9 +572,11 @@
       window.addEventListener('storage', function () { if (TERM.open) renderTerminal(); });
       doc.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape' || !TERM.open) return;
-        if (doc.querySelector('.f3d-overlay.open') || doc.querySelector('.fp-overlay.open')) return;
+        if (!TERM.top && (doc.querySelector('.f3d-overlay.open') || doc.querySelector('.fp-overlay.open'))) return;
+        if (e.stopPropagation) e.stopPropagation();
         closeTerminal();
       });
+      TERM.timer = setInterval(function () { if (TERM.open) updateTerminalReadouts(); }, 800);
     }
     return shell;
   }
@@ -567,5 +631,5 @@
     else setTimeout(function () { mount(); }, 0);
     window.addEventListener('storage', function () { mount(); });
   }
-  return { VERSION: VERSION, RECORDS_KEY: RECORDS_KEY, MODEL_SOURCES: MODEL_SOURCES, MODEL_LINKS: MODEL_LINKS, SOURCE_LABELS: SOURCE_LABELS, SOURCE_COLORS: SOURCE_COLORS, SUBJECT_LABELS: SUBJECT_LABELS, SLICES: SLICES, STATION_NAMES: STATION_NAMES, STATION_SUBJECT: STATION_SUBJECT, SLICE_TAB: SLICE_TAB, TAB_LABELS: TAB_LABELS, readOne: readOne, summarize: summarize, records3D: records3D, modelRecords: modelRecords, record3D: record3D, sourceLabel: sourceLabel, subjectLabel: subjectLabel, countBy: countBy, recordChartHtml: recordChartHtml, filterRecords: filterRecords, stationDeepLink: stationDeepLink, snapshot: snapshot, stationDigest: stationDigest, linkGroups: linkGroups, stationPanelHtml: stationPanelHtml, mountStationPanel: mountStationPanel, open3DStation: open3DStation, mount: mount, barText: barText, modelBarText: modelBarText, modelBarHtml: modelBarHtml, renderModelBar: renderModelBar, TERMINAL_VERSION: TERMINAL_VERSION, TERMINAL_LINKS: TERMINAL_LINKS, terminalContext: terminalContext, terminalData: terminalData, terminalHtml: terminalHtml, mountTerminal: mountTerminal, openTerminal: openTerminal, closeTerminal: closeTerminal };
+  return { VERSION: VERSION, RECORDS_KEY: RECORDS_KEY, MODEL_SOURCES: MODEL_SOURCES, MODEL_LINKS: MODEL_LINKS, SOURCE_LABELS: SOURCE_LABELS, SOURCE_COLORS: SOURCE_COLORS, SUBJECT_LABELS: SUBJECT_LABELS, SLICES: SLICES, STATION_NAMES: STATION_NAMES, STATION_SUBJECT: STATION_SUBJECT, SLICE_TAB: SLICE_TAB, TAB_LABELS: TAB_LABELS, readOne: readOne, summarize: summarize, records3D: records3D, modelRecords: modelRecords, record3D: record3D, sourceLabel: sourceLabel, subjectLabel: subjectLabel, countBy: countBy, recordChartHtml: recordChartHtml, filterRecords: filterRecords, stationDeepLink: stationDeepLink, snapshot: snapshot, stationDigest: stationDigest, linkGroups: linkGroups, stationPanelHtml: stationPanelHtml, mountStationPanel: mountStationPanel, open3DStation: open3DStation, mount: mount, barText: barText, modelBarText: modelBarText, modelBarHtml: modelBarHtml, renderModelBar: renderModelBar, TERMINAL_VERSION: TERMINAL_VERSION, TERMINAL_LINKS: TERMINAL_LINKS, terminalContext: terminalContext, terminalReadouts: terminalReadouts, terminalReadoutsHtml: terminalReadoutsHtml, terminalData: terminalData, terminalHtml: terminalHtml, mountTerminal: mountTerminal, openTerminal: openTerminal, closeTerminal: closeTerminal, isTerminalOpen: isTerminalOpen, updateTerminalReadouts: updateTerminalReadouts };
 });

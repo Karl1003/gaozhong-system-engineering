@@ -45,6 +45,7 @@
     var w = { subject: subject, def: def, items: [], colliders: [], labels: [], dyn: {}, stations: [], bounds: { minX: 0.5, maxX: 14.5, minZ: 0.5, maxZ: 10.5 }, fog: { color: [7, 20, 28], near: 5, far: 30 } };
     w.lights = { ambient: 0.40, dir: [{ dir: C.norm([0.25, 1, 0.35]), i: 0.60 }], point: def.lights.map(function (L) { return { pos: [L.x, 2.8, L.y], i: 0.95, k: 0.16 }; }) };
     buildShell(w, def, subject, FD);
+    buildTerminal(w);
     def.stations.forEach(function (st) {
       var sc = sceneOf(subject, st.kind);
       var s = Object.assign({}, st, { z: st.y, devices: [], aimY: (st.kind === 'hood' || st.kind === 'culture') ? 1.3 : (st.kind === 'bench' || st.kind === 'instrument' || st.kind === 'prep' || st.kind === 'micro' || st.kind === 'mech' || st.kind === 'elec' || st.kind === 'optics' || st.kind === 'thermal' || st.kind === 'modern') ? TABLE_H + 0.12 : 1.0 });
@@ -58,7 +59,23 @@
       Object.keys(names).forEach(function (id) { var dev = note && note.devices.filter(function (d) { return d.id === id; })[0]; s.devices.push({ id: id, name: dev ? dev.name : id, howTo: dev ? dev.howTo : '', readout: dev ? dev.readout : '' }); });
     });
     w.pickables = w.items.filter(function (it) { return !!it.pick; });
+    w.terminal = TERMINAL;
     return w;
+  }
+  var TERMINAL = { x: 5.6, y: 1.52, z: 10.76, range: 3.6 };
+  function buildTerminal(w) {
+    var tx = TERMINAL.x, ty = TERMINAL.y, tz = TERMINAL.z;
+    Bx(w, tx, ty, tz + 0.04, 1.02, 0.70, 0.05, [46, 58, 70], { wall: true });
+    Bx(w, tx, ty, tz + 0.002, 0.92, 0.58, 0.03, [10, 20, 28], { wall: true, pick: 'terminal' });
+    Bx(w, tx, ty, tz - 0.016, 0.84, 0.50, 0.006, [18, 92, 104], { wall: true, pick: 'terminal', emissive: 0.6 });
+    Bx(w, tx, ty + 0.15, tz - 0.023, 0.86, 0.04, 0.004, [24, 126, 140], { wall: true, emissive: 0.7, lod: 1 });
+    [0.05, -0.03, -0.11].forEach(function (dy, i) {
+      Bx(w, tx - 0.10, ty + dy, tz - 0.024, 0.46 - i * 0.10, 0.024, 0.004, i === 0 ? [222, 242, 238] : [154, 204, 208], { wall: true, emissive: 0.8, lod: 1 });
+      Bx(w, tx + 0.20, ty + dy, tz - 0.024, 0.10, 0.024, 0.004, [80, 190, 190], { wall: true, emissive: 0.6, lod: 1 });
+    });
+    Bx(w, tx, ty - 0.38, tz - 0.018, 0.30, 0.02, 0.012, [92, 204, 206], { wall: true, emissive: 0.8, lod: 1 });
+    Bx(w, tx, ty - 0.47, tz - 0.09, 0.76, 0.035, 0.18, [62, 74, 86], { wall: true });
+    w.labels.push({ p: [tx, 2.02, tz - 0.08], text: '电子终端 · 实验信息屏', size: 11, color: '#d9f3f1', bg: 'rgba(6,18,26,0.72)', maxDist: 9, prio: 1 });
   }
 
   /* ---------- 外壳：墙 / 地 / 顶 / 灯 ---------- */
@@ -509,5 +526,5 @@
   function hitAny(w, x, z, r) { for (var i = 0; i < w.colliders.length; i++) { var c = w.colliders[i]; if (x + r > c.min[0] && x - r < c.max[0] && z + r > c.min[2] && z - r < c.max[2]) return true; } return false; }
   function inside(w, x, z, r) { return !hitAny(w, x, z, r == null ? 0.001 : r); }
 
-  return { version: '1.2.0', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
+  return { version: '1.2.1', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
 });

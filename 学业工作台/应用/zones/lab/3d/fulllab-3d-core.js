@@ -87,8 +87,22 @@
     }
     return k;
   }
-  function css(col, k, fog, f) {
+  /* 高光肩部曲线：≤200 保持原值，之上用 tanh 压缩到 255 以内，避免台面/灯面过曝成纯白 */
+  function shoulder(v) { return v <= 200 ? v : 200 + 55 * Math.tanh((v - 200) / 55); }
+  function specular(n, c, eye, L) {
+    var v = norm(sub(eye, c)), s = 0, i;
+    for (i = 0; i < L.point.length; i++) {
+      var d = sub(L.point[i].pos, c), dist = Math.sqrt(dot(d, d)) || 1, ld = [d[0] / dist, d[1] / dist, d[2] / dist], nl = dot(n, ld);
+      if (nl <= 0) continue;
+      var hx = ld[0] + v[0], hy = ld[1] + v[1], hz = ld[2] + v[2], hl = Math.sqrt(hx * hx + hy * hy + hz * hz) || 1, nh = Math.max(0, (n[0] * hx + n[1] * hy + n[2] * hz) / hl);
+      s += Math.pow(nh, 16) * L.point[i].i / (1 + L.point[i].k * dist * dist);
+    }
+    return s;
+  }
+  function css(col, k, fog, f, spec) {
     var r = col[0] * k, g = col[1] * k, b = col[2] * k;
+    if (spec) { var s = spec * 255 * 0.55; r += s; g += s; b += s; }
+    r = shoulder(r); g = shoulder(g); b = shoulder(b);
     r = r + (fog[0] - r) * f; g = g + (fog[1] - g) * f; b = b + (fog[2] - b) * f;
     return 'rgb(' + (r > 255 ? 255 : r | 0) + ',' + (g > 255 ? 255 : g | 0) + ',' + (b > 255 ? 255 : b | 0) + ')';
   }
@@ -130,6 +144,7 @@
     var t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
     var B = cameraBasis(cam), W = cam.w, H = cam.h, L = scene.lights || { ambient: 0.42, dir: [], point: [] }, fog = scene.fog || { color: [8, 22, 30], near: 4, far: 26 };
     var far = cam.far + 10, poly = [], stats = { items: 0, faces: 0, drawn: 0, culled: 0 }, items = scene.items, i, j;
+    ctx.fillStyle = scene.bg || '#08161e'; ctx.fillRect(0, 0, W, H);
     for (i = 0; i < items.length; i++) {
       var it = items[i];
       if (it.visible === false || (it.lod && it.lod > scene.lodMax)) continue;
@@ -146,6 +161,8 @@
         if (depth < cam.near) { stats.culled++; continue; }
         var k = it.emissive ? Math.max(1, it.emissive) : lightFace(n, c, L);
         if (n[1] < -0.5 && !it.emissive) k *= 0.72;
+        var spec = (it.spec && !it.emissive) ? specular(n, c, B.eye, L) * it.spec : 0;
+        var warm = it.emissive ? base : [base[0], base[1] * 0.965, base[2] * 0.915];
         var fv = clamp((depth - fog.near) / (fog.far - fog.near), 0, 0.93), pts = [], kk, ok = true;
         for (kk = 0; kk < f.length; kk++) {
           var q = sub(it._wv[f[kk]], B.eye), z = dot(q, B.fwd);
@@ -160,7 +177,7 @@
         }
         if (x1 < 0 || y1 < 0 || x0 > W || y0 > H || x1 - x0 < 0.4 && y1 - y0 < 0.4) { stats.culled++; continue; }
         stats.faces++;
-        poly.push({ d: depth, s: scr, col: css(base, k, fog.color, fv), a: it.alpha == null ? 1 : it.alpha, hl: it.hl, e: !!it.emissive });
+        poly.push({ d: depth, s: scr, col: css(warm, k, fog.color, fv, spec), a: it.alpha == null ? 1 : it.alpha, hl: it.hl, e: !!it.emissive });
       }
     }
     poly.sort(function (a, b) { return b.d - a.d; });
@@ -176,32 +193,48 @@
     }
     ctx.globalAlpha = 1;
     stats.drawn = poly.length;
-    drawLabels(ctx, cam, B, scene.labels || [], fog);
+    stats.labelStats = drawLabels(ctx, cam, B, scene.labels || [], fog, scene);
     stats.ms = +((typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0).toFixed(2);
     return stats;
   }
-  function drawLabels(ctx, cam, B, labels, fog) {
-    var i, list = [];
+  /* 标签绘制：高优先级先占位；scene.cull=true 时剔除压叠与超出安全区的标签；scene.shiftLabels=true 时先尝试上下左右候选位避开叠字 */
+  function drawLabels(ctx, cam, B, labels, fog, scene) {
+    var i, j, list = [], safe = scene && scene.safe, cull = !!(scene && scene.cull), shift = !!(scene && scene.shiftLabels);
     for (i = 0; i < labels.length; i++) {
       var lb = labels[i]; if (lb.hidden) continue;
       var p = projectPoint(B, cam, lb.p); if (!p || p.z > (lb.maxDist || 8)) continue;
       if (p.x < -80 || p.x > cam.w + 80 || p.y < -40 || p.y > cam.h + 40) continue;
       list.push({ p: p, lb: lb });
     }
-    list.sort(function (a, b) { return b.p.z - a.p.z; });
+    list.sort(function (a, b) { var pa = a.lb.prio || 0, pb = b.lb.prio || 0; return pa !== pb ? pb - pa : a.p.z - b.p.z; });
+    var st = { total: list.length, drawn: 0, overlaps: 0, safeHits: 0, droppedOverlap: 0, droppedSafe: 0, shifted: 0 }, placed = [];
     for (i = 0; i < list.length; i++) {
       var q = list[i], t = q.lb, size = t.size || 12, alpha = 1 - clamp((q.p.z - fog.near) / (fog.far - fog.near), 0, 0.6);
       ctx.font = (t.bold === false ? '' : '600 ') + size + 'px "Microsoft YaHei",system-ui,sans-serif';
       var w = ctx.measureText(t.text).width + 10, h = size + 8, x = q.p.x, y = q.p.y;
+      var cands = [{ x0: x - w / 2, y0: y - h, x1: x + w / 2, y1: y }];
+      if (shift) cands.push({ x0: x - w / 2, y0: y + 4, x1: x + w / 2, y1: y + 4 + h }, { x0: x - w / 2, y0: y - h - 14, x1: x + w / 2, y1: y - 14 }, { x0: x - w - 8, y0: y - h / 2, x1: x - 8, y1: y + h / 2 }, { x0: x + 8, y0: y - h / 2, x1: x + w + 8, y1: y + h / 2 });
+      var r = null, ov = false, out = false, chosen = 0;
+      for (var ci = 0; ci < cands.length; ci++) {
+        var cr = cands[ci], cov = false, cout = !!safe && (cr.x0 < safe.minX || cr.x1 > safe.maxX || cr.y0 < safe.minY || cr.y1 > safe.maxY);
+        for (j = 0; j < placed.length; j++) { var oo = placed[j]; if (cr.x0 < oo.x1 && cr.x1 > oo.x0 && cr.y0 < oo.y1 && cr.y1 > oo.y0) { cov = true; break; } }
+        if (ci === 0) { r = cr; ov = cov; out = cout; }
+        if (!cov && !cout) { r = cr; ov = false; out = false; chosen = ci; break; }
+      }
+      if (chosen > 0) st.shifted++;
+      if (ov) st.overlaps++; if (out) st.safeHits++;
+      if (cull && (ov || out)) { if (ov) st.droppedOverlap++; if (out) st.droppedSafe++; continue; }
+      placed.push(r); st.drawn++;
       ctx.globalAlpha = alpha;
       ctx.fillStyle = t.bg || 'rgba(6,18,26,0.78)';
-      ctx.fillRect(x - w / 2, y - h, w, h);
+      ctx.fillRect(r.x0, r.y0, w, h);
       ctx.fillStyle = t.color || '#e8f4f6';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(t.text, x, y - h / 2);
+      ctx.fillText(t.text, (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2);
       if (t.pin) { ctx.fillStyle = t.color || '#e8f4f6'; ctx.fillRect(x - 0.5, y - 0.5, 1, 1); }
     }
     ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    return st;
   }
 
   /* ---------- 射线 ---------- */

@@ -202,7 +202,7 @@
 
   function evalModel(kind, params, t, ctx) {
     var m = models[kind]; if (!m) return null;
-    var p = Object.assign({}, m.defaults, params || {});
+    var p = Object.assign({}, m.defaults); Object.keys(params || {}).forEach(function (k) { if (params[k] !== undefined && params[k] !== null) p[k] = params[k]; });
     return m.eval(p, t || 0, ctx || {});
   }
   return { version: '1.0.0', models: models, eval: evalModel, mixpH: mixpH, steamP: steamP, singleSource: singleSource, MASS: MASS, COLOR: COLOR };

@@ -1,0 +1,734 @@
+{
+  "project": "P-316 全真实验室 · 工作包 A · 真 3D 内核（外援）",
+  "package": "fulllab-3d",
+  "version": "1.2.0",
+  "date": "2026-12-30",
+  "role": "总架构师兼主工程师（外援对话）；子智能体：参考检索（两轮）",
+  "deliveryDir": "项目空间/00-总装/实验室扩容/20261230-全真内核外援/交付",
+  "entries": {
+    "core": "fulllab-3d-core.js",
+    "world": "fulllab-3d-world.js",
+    "fp": "fulllab-3d-fp.js",
+    "demo": "demo-fulllab-3d.html",
+    "test": "fulllab-3d-test.cjs",
+    "curriculum": "fulllab-3d-curriculum.js"
+  },
+  "globals": {
+    "fulllab-3d-core.js": "window.FullLab3DCore",
+    "fulllab-3d-physics.js": "window.FullLab3DPhysics",
+    "fulllab-3d-notes.js": "window.FullLab3DNotes",
+    "fulllab-3d-world.js": "window.FullLab3DWorld",
+    "fulllab-3d-fp.js": "window.FullLabFP3D",
+    "fulllab-3d-curriculum.js": "window.FullLab3DCurriculum（含 .ui）"
+  },
+  "loadOrder": [
+    "fulllab-3d-core.js",
+    "fulllab-3d-physics.js",
+    "fulllab-3d-notes.js",
+    "fulllab-3d-world.js",
+    "fulllab-3d-fp.js",
+    "fulllab-3d-curriculum.js",
+    "fulllab-3d-fp.css (link)"
+  ],
+  "readOnlyDependencies": [
+    "学业工作台/应用/zones/lab/full-lab-fp-data.js (FullLabFPData)",
+    "学业工作台/应用/zones/lab/full-lab-data.js (FullLabData)",
+    "学业工作台/应用/zones/lab/full-lab-physics.js (FullLabPhysics: g=9.8, hc=1240)",
+    "学业工作台/应用/zones/lab/full-lab-fp-art.js, full-lab-fp-sprites.js, full-lab-fp-views.js, full-lab-fp-stations.js (STN.open(st, api))",
+    "学业工作台/应用/zones/lab/3d/lab-3d-core.js, lab-3d-mechanics.js, lab-3d-slice-link.js, full-lab-fp-bench.js (FullLabFPBench)",
+    "学业工作台/应用/zones/lab/lab-bases.css, full-lab-fp.css, full-lab-fp-bench.css"
+  ],
+  "api": {
+    "FullLabFP3D": [
+      "open(sub)",
+      "close()",
+      "switch(sub)",
+      "interact()",
+      "openStation(id)",
+      "closeStation()",
+      "api()",
+      "teleport(x,z,ang,pitch)",
+      "lookAt(idOrStation)",
+      "notes(kind)",
+      "stations()",
+      "setSim(stId,params)",
+      "model(stId)",
+      "bench(n)",
+      "state()",
+      "KEYS"
+    ],
+    "state": [
+      "open",
+      "subject",
+      "renderer",
+      "x",
+      "y",
+      "z",
+      "ang",
+      "pitch",
+      "zone",
+      "target",
+      "device",
+      "stationOpen",
+      "nearView",
+      "done",
+      "memory",
+      "helpOpen",
+      "mapHidden",
+      "notesOpen",
+      "annotOpen",
+      "overhead",
+      "paused",
+      "labelsOn",
+      "perfHud",
+      "touch",
+      "ppe",
+      "fps",
+      "frameMs",
+      "renderMs",
+      "faces",
+      "width",
+      "height",
+      "scale",
+      "frames",
+      "stations",
+      "labelStats"
+    ],
+    "FullLab3DCurriculum": [
+      "list()",
+      "required()",
+      "byStation(stationId)",
+      "primaryAt(stationId)",
+      "sceneLabel(sceneId)",
+      "summary()",
+      "validate()",
+      "CHEM",
+      "PHY",
+      "BIO",
+      "COMMON"
+    ],
+    "FullLab3DCurriculum.ui": [
+      "open()",
+      "close()",
+      "toggle()",
+      "state()",
+      "go(id)",
+      "refresh()"
+    ]
+  },
+  "files": [
+    {
+      "path": "check-integration-fulllab-3d.mjs",
+      "lines": 174,
+      "sha256": "902b29f5866acfb748632d03e5ecdabd03e0853b88cdb83126b7c3afce70a930",
+      "role": "真实 全真实验室.html 整合检查（override/asis）"
+    },
+    {
+      "path": "demo-fulllab-3d.html",
+      "lines": 69,
+      "sha256": "26a2d9c77c65455c8fe066d1b926f4b47e5cc2376bf9126decb98fda9487e953",
+      "role": "演示页"
+    },
+    {
+      "path": "fulllab-3d-core.js",
+      "lines": 261,
+      "sha256": "e07ecf2156d4bcf908918ff3abf60e384aae5b80d2080be22148f87eb64611b9",
+      "role": "内核：数学/网格/相机/光照/渲染（肩部曲线+高光+暖白）/射线/标签剔除与 labelStats"
+    },
+    {
+      "path": "fulllab-3d-curriculum.js",
+      "lines": 221,
+      "sha256": "5ebfa9a35b8c95c961a95007f630fb32d9839cc19481b2eaca12ca0f541d7008",
+      "role": "第五轮：高中实验全口径目录 83 条（化 18/物 21+4 拓展/生 40 核心）+ 15 类通用设施映射 + 目录面板 UI go(id)"
+    },
+    {
+      "path": "fulllab-3d-fp.css",
+      "lines": 140,
+      "sha256": "de4717088b3da736cd1b1282cbadcd4a7f035292f350c381f3acf2fb9a2ad5b6",
+      "role": "外壳样式（含 .f3d-live、.f3d-venue、.f3d-curr 目录面板、便签 covers、深色细滚动条）"
+    },
+    {
+      "path": "fulllab-3d-fp.js",
+      "lines": 416,
+      "sha256": "6f37ab01747e61727bb3627c2422023a2a635c052a48571b05b44644b574ac34",
+      "role": "第一人称控制器/宿主 DOM 借用/俯瞰/近景动态取景/实时读数条/便签 covers 区/实验目录按钮/接口"
+    },
+    {
+      "path": "fulllab-3d-notes.js",
+      "lines": 194,
+      "sha256": "a7976e5754f1d6362c129b285cf389c3b7952268b91e1c1e8179eab845828d0e",
+      "role": "19 站场景化便签（title + venue）+ 80 设备批注（第五轮同步 venue/新增器材，设备批注未动）"
+    },
+    {
+      "path": "fulllab-3d-physics.js",
+      "lines": 209,
+      "sha256": "45e83b94407ba2317bc92e03103f932fa853a5e9897a14b76f8aea17a3730ff0",
+      "role": "15 类工位物理模型（常量单一源，未改）"
+    },
+    {
+      "path": "fulllab-3d-test.cjs",
+      "lines": 151,
+      "sha256": "1ac53a14a1d9e06f6b73843e361e5e7e521a14bc81d48e94954d915490881db8",
+      "role": "离线测试 42 项"
+    },
+    {
+      "path": "fulllab-3d-world.js",
+      "lines": 513,
+      "sha256": "32102983fc407a1b9adc3243e6c0eaac3523b3f76d9de8633c61b65e615eb9b6",
+      "role": "三科世界/真实实验室外壳与设施/19 站 SCENE 场景名与差异化家具（第五轮：3 处更名、通用/分科实验器材、四色危化柜，全部 pick:null）"
+    },
+    {
+      "path": "perf-probe-fulllab-3d.mjs",
+      "lines": 102,
+      "sha256": "0abc19cb3bcea6f95ea01211f2ef1cc96d8e7e65dede2b19d7dcffd10fed927e",
+      "role": "性能拆解探针"
+    },
+    {
+      "path": "skills/sz-lab3d-probe-loop/SKILL.md",
+      "lines": 88,
+      "sha256": "6918f766e91ce2c4d6794d36a3a36370db97b4a0b43ae8f0c4ed9aec4e2b7ed5",
+      "role": "Skill 草案（试跑；已连续第 3/4/5 轮实跑）"
+    },
+    {
+      "path": "smoke-fulllab-3d.mjs",
+      "lines": 153,
+      "sha256": "e41c8ba7252e8d6f004976a83c7614a373dd482c7313a601584cfe47787b1b14",
+      "role": "Edge headless 冒烟（http / file / GPU 三模式）"
+    },
+    {
+      "path": "test-result.json",
+      "lines": 218,
+      "sha256": "ae1eb916b4236bda8fda535e01526975d04a5d0158e67a41247e521e4bbb4946",
+      "role": "离线测试结果"
+    },
+    {
+      "path": "workflow/compare-probe.mjs",
+      "lines": 69,
+      "sha256": "f5cc53aa754cff96c04ef00d2d9aff50b94d0527a2989913a9261393492483ea",
+      "role": "before→after 对比 + 25 条网关"
+    },
+    {
+      "path": "workflow/curriculum-tour.mjs",
+      "lines": 98,
+      "sha256": "01392f4e4673b6dd159028c17b648c2b15e6fdbeecb2b943f04bb12f47acee4a",
+      "role": "第五轮：实验目录面板 11 项交互巡检 + 6 张截图"
+    },
+    {
+      "path": "workflow/probe-fulllab-3d.mjs",
+      "lines": 139,
+      "sha256": "f486328994af01985edbbeeb3da9e1419978f3f99812cc9589d1e504102bd18d",
+      "role": "打点探针（三科×三视角像素/标签/覆盖/性能 + 9 张截图）"
+    },
+    {
+      "path": "workflow/rebuild-manifest.mjs",
+      "lines": 93,
+      "sha256": "12fd8e91e6b2c0a49310805e18391cfb7d7d4bc5353a925ca12e8ff11b9fd7d7",
+      "role": "manifest 重算器"
+    },
+    {
+      "path": "workflow/scene-tour.mjs",
+      "lines": 67,
+      "sha256": "d0a9a3a6c4445bfbeeac011ceb048566b07e61571584b0e933e11bc332b71b16",
+      "role": "第五轮：19 站全部场景实拍巡检 + 19 站场景名/venue 核对"
+    },
+    {
+      "path": "workflow/基线-before-实测记录.json",
+      "lines": 24,
+      "sha256": "8623bdc22564fdd4a856aa96b941db772a03793b5d496b5ada463c87bbc90042",
+      "role": "整改前实测基线（转录自整改文档，原 dump 清理时误删）"
+    },
+    {
+      "path": "workflow/打点工作流.md",
+      "lines": 49,
+      "sha256": "8f1cecf3084eb1c5ad566f4fc0d7c14724ec020cacf238e06516cb2923ccff40",
+      "role": "打点工作流说明"
+    },
+    {
+      "path": "workflow/打点阈值.json",
+      "lines": 106,
+      "sha256": "e93a14f4d992a7f935585582d284febb70e7b7fcc5c980b4286132327036f08b",
+      "role": "阈值/反馈字段/整改台账"
+    },
+    {
+      "path": "交付说明.md",
+      "lines": 183,
+      "sha256": "84187ff45c448e9acc53ee3836723a2f1dd9adddc5dc6bf5f3521878e3635e46",
+      "role": "自测数字/限制/待办"
+    },
+    {
+      "path": "交接与整改.md",
+      "lines": 134,
+      "sha256": "b7ab598b2b9cdf03a14c16f635d5e3bbfb7ac97672e6eba29e0166e417ce5c02",
+      "role": "交接清单 + 前两轮整改与实证"
+    },
+    {
+      "path": "参考与借鉴.md",
+      "lines": 88,
+      "sha256": "c88d0a93f35d7e66d794b97c1a3905dd93bce1577ec227b800181aa8641d40a1",
+      "role": "开源借鉴卡 + sourceRefs（含真实实验室来源）"
+    },
+    {
+      "path": "回件放这里.md",
+      "lines": 4,
+      "sha256": "b86cac55582efc01dfa6ba46f48377fa00e32b56d66bc525ee3ca23c23b2826b",
+      "role": "收件说明（原始占位）"
+    },
+    {
+      "path": "子智能体/参考检索.md",
+      "lines": 375,
+      "sha256": "56f1b190ebb996a227dbf46ac7d831371ea211f97266229f4244cbe544c2ad2b",
+      "role": "第一轮子智能体检索底稿"
+    },
+    {
+      "path": "子智能体/真实实验室参照.md",
+      "lines": 203,
+      "sha256": "3f81afb518ff94dab5710d2a89fdcb96f2e3b7e6199e69d3ab151c50f93e6ef1",
+      "role": "第三轮子智能体调研底稿"
+    },
+    {
+      "path": "接入说明.md",
+      "lines": 79,
+      "sha256": "4e3158bbafd55cb0daa715d94338f8d2f9f5cf3a25ea168836f64725455f0a5d",
+      "role": "接入指南"
+    },
+    {
+      "path": "整改与打点反馈.md",
+      "lines": 81,
+      "sha256": "99c1a3a56855f6fbe45e7c7762d5dacd549956b30aa3562f8a0979ef9ca197b3",
+      "role": "整改前后数字与回合记录（含第五轮 R7 收口实测）"
+    },
+    {
+      "path": "方案要点.md",
+      "lines": 81,
+      "sha256": "6952a0534e108aba85f4c2794dba721ddb3e8dd705c2f203ef670b6e3cd769d9",
+      "role": "架构与设计"
+    },
+    {
+      "path": "真实场景选型与命名对照.md",
+      "lines": 68,
+      "sha256": "d2540148462c8460fcd22baac887a13fb130df64c6dcf0b71132223eca53bd25",
+      "role": "第四轮：真实场景选型原则、19 站原名→场所名对照、房间差异、近景修正与边界"
+    },
+    {
+      "path": "真实实验室参照与更新维度.md",
+      "lines": 90,
+      "sha256": "4402e8c694d0299c723ed697415fd5fc82d57c97602a4fe2cc0f7e5dba98374a",
+      "role": "真实实验室参照落地对账与后续维度（含第四轮落地）"
+    }
+  ],
+  "tests": {
+    "offline": {
+      "command": "node fulllab-3d-test.cjs",
+      "result": "ALL PASS · 42 项",
+      "output": "test-result.json"
+    },
+    "smoke": {
+      "command": "node smoke-fulllab-3d.mjs \"<工程根>\" \"<验收目录>\"（F3D_FILE=1 / F3D_GPU=1 切换模式）",
+      "result": "http: steps=true pick19=true errors=true raf=59.5 kernel=129.6 bench=9.19ms；-file: steps=true pick19=true errors=true raf=53.9 kernel=52.9 bench=13.49ms；-gpu: steps=true pick19=true errors=true raf=43.5 kernel=61.3 bench=11.12ms",
+      "evidence": [
+        "验收/edge-smoke-fulllab-3d.json",
+        "验收/edge-smoke-fulllab-3d-file.json",
+        "验收/edge-smoke-fulllab-3d-gpu.json"
+      ]
+    },
+    "probe": {
+      "command": "node workflow/probe-fulllab-3d.mjs \"<工程根>\" after \"<验收目录>\"；node workflow/compare-probe.mjs . after",
+      "evidence": [
+        "验收/打点数据-before.json",
+        "验收/打点数据-after.json",
+        "验收/打点对比-before-after.json"
+      ],
+      "result": "网关 25/25 通过；近景过曝 chem/bio/phy → 0.0004/0.0036/0.0027；俯瞰 edge → 0.011/0.0108/0.0134；性能 rAF 58.5 fps、kernel 89.3 fps、bench 13.07 ms、faces 1604"
+    },
+    "sceneTour": {
+      "command": "node workflow/scene-tour.mjs \"<工程根>\" \"<验收目录>\"",
+      "evidence": [
+        "验收/scene-tour.json",
+        "验收/scene-tour/"
+      ],
+      "count": 19,
+      "shots": 19,
+      "errorCount": 0,
+      "result": "19 站场景名/venue 核对通过；19 站实拍 0 错误"
+    },
+    "curriculumTour": {
+      "command": "node workflow/curriculum-tour.mjs \"<工程根>\" \"<验收目录>\"",
+      "evidence": [
+        "验收/curriculum-tour.json",
+        "验收/curriculum-tour/"
+      ],
+      "pass": 11,
+      "total": 11,
+      "shots": 6,
+      "errorCount": 0,
+      "result": "11/11 通过；6 张截图 0 错误（83/18/25/40、跨科前往工位、便签 covers 15）"
+    },
+    "integration": {
+      "command": "node check-integration-fulllab-3d.mjs \"<工程根>\" override|asis \"<验收目录>\"",
+      "result": "override 13 项中 13/13 全 true（含 curriculum；19/19 拾取、面板/单链/旧版完好、errors）；asis 为应用旧快照（curriculum/panel/bench false，待主对话同步 core/notes/world/fp/css/curriculum 并在 全真实验室.html 追加 curriculum script 后复跑应全绿）",
+      "evidence": [
+        "验收/integration-override.json",
+        "验收/integration-asis.json",
+        "验收/in-app-elec-near.png",
+        "验收/in-app-mech-bench.png"
+      ]
+    }
+  },
+  "sourceRefs": [
+    {
+      "repo": "ccajas/JS-TinyRenderer",
+      "license": "MIT（已核）",
+      "level": "L3",
+      "borrowed": "剔除→裁剪→投影→排序流水线顺序；edge-function 填充思路",
+      "boundary": "全部重写为 Canvas 2D 路径填充"
+    },
+    {
+      "repo": "RaymonDev/asciilib",
+      "license": "MIT（已核）",
+      "level": "L3",
+      "borrowed": "同色批量绘制思想",
+      "boundary": "未复制代码"
+    },
+    {
+      "repo": "paprika3d / Luis Reis collision",
+      "license": "文章（L4）",
+      "level": "L4",
+      "borrowed": "分轴逐轴移动贴墙滑动",
+      "boundary": "自行实现"
+    },
+    {
+      "source": "webgpufundamentals.org ray-AABB",
+      "license": "文章代码（L4）",
+      "level": "L4",
+      "borrowed": "slab 射线-AABB",
+      "boundary": "自行实现"
+    },
+    {
+      "source": "OpenStax University Physics / Chemistry 2e / Microbiology / Biology 2e",
+      "license": "CC BY-NC-SA 4.0（已核）",
+      "level": "L4",
+      "borrowed": "公式形式与量纲",
+      "boundary": "不复制图文，不改工程常量"
+    },
+    {
+      "source": "WAI-ARIA APG",
+      "license": "W3C（L3）",
+      "level": "L3",
+      "borrowed": "对话框/标签页语义",
+      "boundary": "自写 DOM"
+    },
+    {
+      "source": "学业工作台/应用/zones/lab",
+      "license": "MIT（工程内）",
+      "level": "L1",
+      "borrowed": "接口契约、api() 形状、坐标与常量单一源",
+      "boundary": "只读调用"
+    }
+  ],
+  "redlines": {
+    "externalLibs": false,
+    "cdn": false,
+    "build": false,
+    "git": false,
+    "package": false,
+    "deploy": false,
+    "modifiedOutsideDelivery": false,
+    "physicsConstantsChanged": false,
+    "maxFileLines": 513,
+    "maxAllowed": 800
+  },
+  "fileCount": 33,
+  "handoff": {
+    "file": "交接与整改.md",
+    "extra": [
+      "整改与打点反馈.md",
+      "真实实验室参照与更新维度.md",
+      "真实场景选型与命名对照.md",
+      "workflow/打点工作流.md",
+      "skills/sz-lab3d-probe-loop/SKILL.md"
+    ],
+    "sumup": "第五轮（v1.2.0）：新增 curriculum.js（83 条覆盖目录+面板）、19 站更名与器材补齐、显示层修正；主对话同步应用 zones/lab/3d/（含 curriculum.js）并在 全真实验室.html 追加一行 curriculum script 后复跑 check-integration asis（应 13/13 全绿）与 check-lab-contract",
+    "pendingSync": [
+      "fulllab-3d-core.js",
+      "fulllab-3d-notes.js",
+      "fulllab-3d-world.js",
+      "fulllab-3d-fp.js",
+      "fulllab-3d-fp.css",
+      "fulllab-3d-curriculum.js（新增，同时改 全真实验室.html 加载）",
+      "fulllab-3d-test.cjs"
+    ],
+    "alreadySameInApp": [
+      "fulllab-3d-physics.js"
+    ]
+  },
+  "integration": {
+    "domBorrow": "open() 时 hostTake() 把宿主 #fpPanel/#fpBench 子树换入 #f3dOverlay（STN/BENCH 命中可见节点），close() 时 hostRestore() 原位换回（旧版 FullLabFP 与 BENCH 缓存的节点引用始终有效）；init() 只建模板不碰宿主节点"
+  },
+  "updatedAt": "2026-12-30",
+  "acceptanceDir": "项目空间/00-总装/实验室扩容/20261230-全真内核外援/验收",
+  "acceptanceFiles": [
+    {
+      "path": "验收/curriculum-tour/01-all.png",
+      "lines": null,
+      "sha256": "8bdcf72ab17d588ae5cb44ab060da7a17b7b129800c8e32806e1213391619221"
+    },
+    {
+      "path": "验收/curriculum-tour/02-chem.png",
+      "lines": null,
+      "sha256": "8f8c71daa70103bfdcd283d528e62b929a8f65d9a3b66269f09c1c7fb99fb7dc"
+    },
+    {
+      "path": "验收/curriculum-tour/03-phy.png",
+      "lines": null,
+      "sha256": "52c9115fd76f18403424340f8d455bf00c99f9bdaad076b9d6f1e76bb2b67b8c"
+    },
+    {
+      "path": "验收/curriculum-tour/04-bio.png",
+      "lines": null,
+      "sha256": "df7645db114d4394aa03ded4b5733a84c331c17dfca3ac31ed8cb9b5dc3973e6"
+    },
+    {
+      "path": "验收/curriculum-tour/05-go-phy-mech.png",
+      "lines": null,
+      "sha256": "79f9cb215d34ad75898aa1b7906e599cb4c2fc45ca0b7290be06cc91311c2dae"
+    },
+    {
+      "path": "验收/curriculum-tour/06-note-covers.png",
+      "lines": null,
+      "sha256": "a4dca51221580b2be21405ca37bec2aaa6a231b48254a926078f717253e31ef6"
+    },
+    {
+      "path": "验收/curriculum-tour.json",
+      "lines": 73,
+      "sha256": "2cadb02f5ac7085d03a4dadb4d7c11b72e54353841f435adee3767d0b953c4e9"
+    },
+    {
+      "path": "验收/edge-smoke-fulllab-3d-file.json",
+      "lines": 436,
+      "sha256": "8fe4c9f7ba63d3e2cde160ebe2bd9223f2cf8b54eca9b2d045ab0e17d8029487"
+    },
+    {
+      "path": "验收/edge-smoke-fulllab-3d-gpu.json",
+      "lines": 436,
+      "sha256": "bde2ad14d1c3ef8b3b24b29fc9caffe40334888ac7e755bd7d449f212a14f2f0"
+    },
+    {
+      "path": "验收/edge-smoke-fulllab-3d.json",
+      "lines": 436,
+      "sha256": "e12e130ed61b11ab1b0fdcee4baed262c699421a55225e41218a465d22db6a8a"
+    },
+    {
+      "path": "验收/fulllab-3d-bio-micro-near.png",
+      "lines": null,
+      "sha256": "1e43100f78fb64b98bbdd00600f71a4260b65d7a707057a8ec80e11456dc9d09"
+    },
+    {
+      "path": "验收/fulllab-3d-chem-bench-near.png",
+      "lines": null,
+      "sha256": "8b5d169aa91025b78e20cbd0b4094f30f11b833518ef5fac0159029de2fcc5e4"
+    },
+    {
+      "path": "验收/fulllab-3d-first-person-960x540.png",
+      "lines": null,
+      "sha256": "7790dcf5171631b227e6352192469e52f86f21fd2bd36f438cdde6d9ddd13aad"
+    },
+    {
+      "path": "验收/fulllab-3d-overhead-phy.png",
+      "lines": null,
+      "sha256": "f741339d4c14be48496480aff3088665875aacb871f6667107482bede52b4dcd"
+    },
+    {
+      "path": "验收/fulllab-3d-phy-elec-near.png",
+      "lines": null,
+      "sha256": "f577571e3cf620e500497b8290d8c35759d9439ab66d1eba298ed1511912d52e"
+    },
+    {
+      "path": "验收/in-app-elec-near.png",
+      "lines": null,
+      "sha256": "ae1f1126eef0faeecd4d370ae6a6d0e1bdbf29a02aa077b9e71477163f3d305d"
+    },
+    {
+      "path": "验收/in-app-mech-bench.png",
+      "lines": null,
+      "sha256": "1aaf12c09798c6551f42a75f580b24cb1907f33c79ee03246f2fba187c86400a"
+    },
+    {
+      "path": "验收/integration-asis.json",
+      "lines": 221,
+      "sha256": "de08fa7e9af8316daed6ed1df187084b0856cefafea9e189ed5bf9f09d97fca3"
+    },
+    {
+      "path": "验收/integration-override.json",
+      "lines": 252,
+      "sha256": "e8434017bf53aeb44341c472e676648280bfaa33abb7f8ea4a7a5c968681e8cf"
+    },
+    {
+      "path": "验收/probe-after-bio-fp.png",
+      "lines": null,
+      "sha256": "a6fbb5ece863e310758df8258de14b74359bea52b42ee2c0cd8abf89288e31dc"
+    },
+    {
+      "path": "验收/probe-after-bio-near.png",
+      "lines": null,
+      "sha256": "514300e28b9559b0f9d86e7ef159bb4dae4abb2c84610b3f060e2e1a11a39484"
+    },
+    {
+      "path": "验收/probe-after-bio-overhead.png",
+      "lines": null,
+      "sha256": "5bb2efc4b0e211e46839e1ce3ff5468f843c2d69d3d4277229cb53ac86d8d580"
+    },
+    {
+      "path": "验收/probe-after-chem-fp.png",
+      "lines": null,
+      "sha256": "577a8ab7309c27a3f27f4abaac72d08c0dda701dd4ae7715b4479957c8b57760"
+    },
+    {
+      "path": "验收/probe-after-chem-near.png",
+      "lines": null,
+      "sha256": "33e5d5dcba02fd1c2c0712a512b39fcd02dd7dcfaf76d80e696ef190ceac3d13"
+    },
+    {
+      "path": "验收/probe-after-chem-overhead.png",
+      "lines": null,
+      "sha256": "eac8cef926d248db6d2662d92dece4bfa96228489a9df073d1b1581bfda147aa"
+    },
+    {
+      "path": "验收/probe-after-first-person-960x540.png",
+      "lines": null,
+      "sha256": "954dc2b97201ed56b327013fb3b54f9c96c2086c52cb4553524e09395b5ccdc6"
+    },
+    {
+      "path": "验收/probe-after-phy-fp.png",
+      "lines": null,
+      "sha256": "30efc0d3877b52f4c03e7cd2e6aea61738b5af5e0228fe506481daccc9160969"
+    },
+    {
+      "path": "验收/probe-after-phy-near.png",
+      "lines": null,
+      "sha256": "b7aab48d3562cccbb639d12f6dcf2265895e59eccb91ed261f6a05010f21d6a5"
+    },
+    {
+      "path": "验收/probe-after-phy-overhead.png",
+      "lines": null,
+      "sha256": "2dee4626d5aa36c80641e4a4c7dfda264633fc82cef4b6d3665c8fa150cb190b"
+    },
+    {
+      "path": "验收/scene-tour/bio-culture.png",
+      "lines": null,
+      "sha256": "8b0b8afb5e24f4eb6db3a852aeadaaaf6b04e42d2f025c645c641a5e95346f23"
+    },
+    {
+      "path": "验收/scene-tour/bio-micro.png",
+      "lines": null,
+      "sha256": "09db767ca06c45d286a326ce2422873a44234cea5a0d3363dc65f4e906fd95c1"
+    },
+    {
+      "path": "验收/scene-tour/bio-ppe.png",
+      "lines": null,
+      "sha256": "edca7cdadfea51fd63e7a2973e0ca4e7c1745d8e0e7817391935d2f51d09ac10"
+    },
+    {
+      "path": "验收/scene-tour/bio-prep.png",
+      "lines": null,
+      "sha256": "9208bd60e96683339a9b79265b1c0165d4f69125310cd60b3d45b8eaae5a17d6"
+    },
+    {
+      "path": "验收/scene-tour/bio-safety.png",
+      "lines": null,
+      "sha256": "5ea44a433fe7369774af744df3425701a2c369b31acb09c74b395148b2fbb824"
+    },
+    {
+      "path": "验收/scene-tour/bio-wash.png",
+      "lines": null,
+      "sha256": "4e4b65e4d567f8412b455d478917280fa54d99b65e34aaee3d1c41eb5c1e1fae"
+    },
+    {
+      "path": "验收/scene-tour/chem-bench.png",
+      "lines": null,
+      "sha256": "22090e4f20be5ec97fdcf6d6d470cdbcccc6406b65395c76835c2aed36f6434b"
+    },
+    {
+      "path": "验收/scene-tour/chem-hood.png",
+      "lines": null,
+      "sha256": "98e2dccb9a902a0e551e1ab0546323c5442cf745e4f9e5adeceab7a5a3adb4ba"
+    },
+    {
+      "path": "验收/scene-tour/chem-instrument.png",
+      "lines": null,
+      "sha256": "27333458088465fab9b181c7621ebdb689157ac7591c0ad62aef433d71535cca"
+    },
+    {
+      "path": "验收/scene-tour/chem-ppe.png",
+      "lines": null,
+      "sha256": "3e73f2153a3362334d513ca0b12792caf3b2f3411cc91a4b109086167671eedf"
+    },
+    {
+      "path": "验收/scene-tour/chem-safety.png",
+      "lines": null,
+      "sha256": "32cce1ca865e6ce91003780864e91223f02416d6b62ce57f9f85f80455903203"
+    },
+    {
+      "path": "验收/scene-tour/chem-store.png",
+      "lines": null,
+      "sha256": "be6a59d0eeb6718429bcf530677ed69c9bc653bdbbdea6c1c8a030e52d193329"
+    },
+    {
+      "path": "验收/scene-tour/phy-elec.png",
+      "lines": null,
+      "sha256": "b7da507eaeb0e502c220c31c0177ee3a1170cec0fa618eaabe63594ac583e653"
+    },
+    {
+      "path": "验收/scene-tour/phy-mech.png",
+      "lines": null,
+      "sha256": "f6ecfe87e8e70409603014d3bfaef779ce8df3eaeacb5e588e21e5d74646f5a0"
+    },
+    {
+      "path": "验收/scene-tour/phy-modern.png",
+      "lines": null,
+      "sha256": "fac3cc2912e0ce0a079de4a4c74f8f73e1849d5d2b6eee73c3a37850008d7b01"
+    },
+    {
+      "path": "验收/scene-tour/phy-optics.png",
+      "lines": null,
+      "sha256": "1df6e6189a9f34a638492a869833d81752a2ce96f12ba0b8c811d5d771d12ce0"
+    },
+    {
+      "path": "验收/scene-tour/phy-ppe.png",
+      "lines": null,
+      "sha256": "c0626f5b8fd44eb9c0b0b972115530c8d111d627c01b35e2bbedd5f3050082b8"
+    },
+    {
+      "path": "验收/scene-tour/phy-safety.png",
+      "lines": null,
+      "sha256": "6a2f5e40081fcb81d9aa90aa98c358f46eb15850f8230726944047e3776ef0ef"
+    },
+    {
+      "path": "验收/scene-tour/phy-thermal.png",
+      "lines": null,
+      "sha256": "0e586f0bd04cefa22e475c86007fd9f108a6f7f292bb9edfab4790358e2ddd3d"
+    },
+    {
+      "path": "验收/scene-tour.json",
+      "lines": 466,
+      "sha256": "cc38a5f6bf91248b37f97b419cfa1f5cda64360fc5d3f29a4aed2a3fc35fce16"
+    },
+    {
+      "path": "验收/打点对比-before-after.json",
+      "lines": 535,
+      "sha256": "71fd6813df93eb894a3095a5fc9264d61b6b5b8da86adf733b4fd4a5bb25ed45"
+    },
+    {
+      "path": "验收/打点数据-after.json",
+      "lines": 421,
+      "sha256": "dd1c3f49608cab8ea921c830cf7e292b3655ced2493734cf8b89d4df541897f6"
+    }
+  ],
+  "skill": {
+    "name": "sz-lab3d-probe-loop",
+    "maturity": "试跑",
+    "note": "第 3/4/5 轮连续实跑通过；待主线验收合入本地AGENTS/.skills 并跑 skill-packager --validate 后升可交接",
+    "path": "skills/sz-lab3d-probe-loop/SKILL.md",
+    "workflow": "workflow/打点工作流.md",
+    "thresholds": "workflow/打点阈值.json"
+  }
+}

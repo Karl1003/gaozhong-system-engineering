@@ -1,0 +1,308 @@
+{
+  "schema": "p200/review/p209-v2split-patch-design/v0.1",
+  "reviewedAt": "2026-12-30",
+  "reviewer": "P-200 只读复核（p209-patch-design-review）",
+  "subject": {
+    "title": "v2-split 最小补丁包设计稿 v0.1（4 独立模块 + 1 张「今日应试」卡）",
+    "path": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\20261230-v2split最小补丁包-设计稿-v0.1.md",
+    "sha256": "2c9c8696cefea84d6c459df4b839dc23383d600d58ae8841cbb0634a524ca7d5",
+    "status": "设计稿；未合入；本次只读复核，不改 P-209/v2-split"
+  },
+  "boundary": {
+    "writesOfficialP209": false,
+    "writesP201P203P204": false,
+    "writesContentOrApp": false,
+    "scoresP209": false,
+    "writesOfficialState": false,
+    "note": "只读复核与 P-200 侧建议；不构成 P-209 验收，不写任何正式状态或回执。"
+  },
+  "verdict": {
+    "code": "CONDITIONAL_PASS_WITH_GAPS",
+    "label": "方向可行，合入前需闭合 7 项缺口/命名差异",
+    "summary": "4 独立模块与「总览 1 卡 + 今日区 1 卡、不新增 tab」的边界清楚；正式 v2-split 的 4 个插入文件、五区 tablist、总览网格与今日区锚点均存在且精确。设计稿仍是增量设计，4 个源码/应试/*.mjs 与新增 DOM/字段当前均不存在。合入前必须闭合 M1 路径与隔离包缺 v8、renderWorkbench 未解构 examCardHtml、#p2-exam-root 无静态锚点、examPatch 需改报告.mjs、v8 字段命名、P-200 适配器信封/题关系/回炉 due 映射、Q12-Q14 题型描述等缺口。"
+  },
+  "inputHashes": {
+    "design": "2c9c8696cefea84d6c459df4b839dc23383d600d58ae8841cbb0634a524ca7d5",
+    "v2_reading": "c7ae94613d9081b680d1051cb0cf6e0473836ea970a6eaf6eb5f4eb0a3f9ce22",
+    "v2_orchestration": "da2c791ba09ee238ba10d2bf974c82be794ae0a288997cc694e2edb49c6f0b1d",
+    "v2_workbench": "72ef968718bb7976d0d290aefc747b144f1b849be677a8f3f5e28d442daec238",
+    "v2_browser_compose": "97b8f243cc9e84f36442a3f309526e3837ca45357d9c646b964acf505e0c4e31",
+    "v2_report": "d1ceb7ba63388da7cbf2f0b2ac8885fd1978c2245b9f0ff98cfe62c97d6013b0",
+    "v2_internal_checks": "e8962b4bb6fd16f48e4c6f68f573d98a0d2558d00a0d08f79bc907d1a08c20d3",
+    "v2_report_builder": "fe841585fb233c4f282939cdeb843e102dfab7890c92e98c97c28f2d97762864",
+    "v8_questions": "a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727",
+    "v8_build_report": "b47faea695a034321b5de1cb993d32857058ababfa010517263301e5fb304b13",
+    "p200_adapter": "14bc350850a1b485a7d6f0ee79c445b53b9198ad06a8aa23ee9779b4db982adb",
+    "p200_adapter_doc": "2e2c52911a0fbcd9561a48a2b9fafbaed1ab99e9b5611b2ac2961e53e9da0a10"
+  },
+  "facts": {
+    "v2split": {
+      "workspaceFormal": "E:\\高中系统工程\\学业工作台",
+      "moduleFiles": {
+        "M1": {"path": "源码/应试/数据.mjs", "exists": false, "expected": "合入时新增"},
+        "M2": {"path": "源码/应试/判分.mjs", "exists": false, "expected": "合入时新增"},
+        "M3": {"path": "源码/应试/存储.mjs", "exists": false, "expected": "合入时新增"},
+        "M4": {"path": "源码/应试/界面.mjs", "exists": false, "expected": "合入时新增"}
+      },
+      "anchors": {
+        "reading_loadSources": {"file": "源码/数据/读取.mjs", "line": 17, "text": "export async function loadSources(paths) {", "exists": true},
+        "reading_workspace": {"file": "源码/数据/读取.mjs", "line": 18, "text": "const workspace = paths.workspace;", "exists": true},
+        "reading_return": {"file": "源码/数据/读取.mjs", "line": 55, "text": "return { six, stage, today, meta, e04Css, renderExamMethod, escapeHtml, records, curationStats, boardTitles, boardRowCounts, boardNamedCount, countBySubject, sourceHashes };", "exists": true},
+        "orchestration_loadSources": {"file": "源码/编排.mjs", "line": 16, "text": "const data = await loadSources(paths);", "exists": true},
+        "orchestration_clientScript": {"file": "源码/编排.mjs", "line": 28, "text": "const js = renderClientScript(LEVEL_QUIZ);", "exists": true},
+        "orchestration_context": {"file": "源码/编排.mjs", "line": 29, "text": "const context = { paths, ...data, ...plan, ...nineFaces, ...methods, coverageStats, qualityStats, essenceStats, lectureStats, qualityReview, qualityReviewHtml, coverageHtml, cssPage, js, LEVEL_QUIZ };", "exists": true},
+        "workbench_signature": {"file": "源码/模板/作战台.mjs", "line": 1, "text": "export function renderWorkbench({ coverageHtml, essenceStats, meta, methodChips, levelChips, methodRows, qualityReviewHtml, six, qualityStats, talkOptions }) {", "exists": true, "destructuresExamCardHtml": false},
+        "zone_tablist": {"file": "源码/模板/作战台.mjs", "line": 5, "text": "<div class=\"p2-zone-tabs\" id=\"p2-zone-tabs\" role=\"tablist\" aria-label=\"考法作战台分区\">", "exists": true, "tabCount": 5},
+        "zone_overview": {"file": "源码/模板/作战台.mjs", "line": 14, "selector": "#p2-zone-overview", "exists": true},
+        "overview_grid": {"file": "源码/模板/作战台.mjs", "line": 29, "selector": "#p2-zone-overview .p2-ov-grid", "exists": true},
+        "existing_overview_cards": [
+          {"id": "p2-ov-card-subjects", "line": 30},
+          {"id": "p2-ov-card-boards", "line": 34},
+          {"id": "p2-ov-card-review", "line": 40},
+          {"id": "p2-ov-card-borrow", "line": 45}
+        ],
+        "zone_today": {"file": "源码/模板/作战台.mjs", "line": 63, "selector": "#p2-zone-today", "exists": true},
+        "today_selfcheck": {"file": "源码/模板/作战台.mjs", "line": 65, "text": "<details class=\"p2-selfcheck\" id=\"p2-selfcheck\" open>", "exists": true, "classAndIdBothPresent": true},
+        "browser_renderClientScript": {"file": "源码/浏览器/组合.mjs", "line": 16, "text": "export function renderClientScript(LEVEL_QUIZ) {", "exists": true},
+        "browser_compose": {"file": "源码/浏览器/组合.mjs", "line": 17, "text": "return '\\n' + renderShell() + ... + renderBackupEvents() + renderSelftest();", "exists": true, "renderBackupEventsAtLine": 13}
+      },
+      "identifierPresence": {
+        "loadExamPack": false,
+        "renderExamCard": false,
+        "renderExamClient": false,
+        "examPack": false,
+        "examCardHtml": false,
+        "p2-ov-card-exam": false,
+        "p2-exam-root": false,
+        "examPatch": false
+      },
+      "buildChecks": {
+        "internalChecksCount": 43,
+        "source": "源码/报告/内部检查.mjs",
+        "reportJsonHasChecksKey": false,
+        "reportJsonHasExamPatch": false,
+        "reportKeys": ["generatedAt", "version", "schema", "review", "boardPanorama", "filterMemory", "workflow", "layout", "dataLink", "borrow", "file", "bytes", "sha256", "baseDate", "examDate", "daysLeft", "subjects", "examMethods", "sourceHashes"]
+      }
+    },
+    "v8": {
+      "questionsPath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v8-数学19题整卷\\questions.json",
+      "exists": true,
+      "fileSha256": "a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727",
+      "fileSizeBytes": 65268,
+      "fileLastWriteTimeLocal": "2026-12-30 21:10:42",
+      "concurrentUpdateObserved": true,
+      "initialObservedSha256": "268f51446f74c8306d0747c88182962c6dae05acd7fd76529a879718f0f9cf54",
+      "initialObservedSizeBytes": 65253,
+      "note": "复核过程中 v8 questions.json 被其他窗口并发更新（65253→65268 B，mtime 21:10:42）；复核在更新后重读并确认题数/分值/哈希字段/日期均未变，仅文件整体 SHA-256 变化。",
+      "topLevelKeys": ["schema", "generatedAt", "baseDate", "examDate", "reviewDueDate", "reviewNextDueAfterPass", "subject", "subjectName", "source", "sourceTitle", "sourceNote", "sourceAudit", "timeLimitSeconds", "selectionPolicy", "questionCount", "objectiveCount", "subjectiveCount", "totalScore", "objectiveScore", "subjectiveScore", "questions"],
+      "schema": "p209-v6-real-exam-sample/v1",
+      "questionCount": 19,
+      "objectiveCount": 14,
+      "subjectiveCount": 5,
+      "kindCounts": {"choice": 8, "multi": 3, "fill": 3, "subjective": 5},
+      "totalScore": 150,
+      "objectiveScore": 73,
+      "subjectiveScore": 77,
+      "scoreSums": {"all": 150, "objective": 73, "subjective": 77},
+      "source": "gk2026-hb",
+      "sourceTitle": "2026年湖北高考（新高考 I 卷）",
+      "sourceAudit": {
+        "sourceHtmlSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
+        "manifestSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
+        "match": true
+      },
+      "allQuestionsSourceHtmlSha256Equal": true,
+      "all19MatchSourceAudit": true,
+      "hasMetaKey": false,
+      "hasSourceHashField": false,
+      "hasSourceHashesField": false,
+      "hasPerQuestionSourceHtmlSha256": true,
+      "dates": {"baseDate": "2026-12-30", "examDate": "2027-01-25", "reviewDueDate": "2026-12-31", "reviewNextDueAfterPass": "2027-01-02"},
+      "figureDependentQuestionsDescribed": true,
+      "buildReportChecks": 10,
+      "questionKindsForAcceptanceExamples": {"Q3": "choice", "Q11": "multi", "Q12": "fill", "Q13": "fill", "Q14": "fill"}
+    },
+    "workspacePathCheck": {
+      "formalV2SplitResolvedWorkspace": "E:\\高中系统工程\\学业工作台",
+      "designRelativePathFromWorkspace": "回执/P-209/隔离试跑/v8-数学19题整卷/questions.json",
+      "designRelativePathExistsUnderFormalWorkspace": false,
+      "actualRelativePathFromWorkspace": "盘点/项目体系/回执/P-209/隔离试跑/v8-数学19题整卷/questions.json",
+      "actualRelativePathExistsUnderFormalWorkspace": true,
+      "isolatedReturnWorkbench": "E:\\高中系统工程\\项目空间\\00-总装\\外援任务\\20261230-第二批\\KimiK3.1Pro-P209-v5.2\\回件\\工作区\\P209-原型与校验包\\工作台",
+      "isolatedReturnWorkbenchExists": true,
+      "isolatedReturnHasP209IsolationRun": false,
+      "isolatedReturnHasDepthPath": false
+    },
+    "adapter": {
+      "envelopeKeys": ["id", "ts", "kind", "refs", "value", "sessionId"],
+      "kind": "quiz_attempt",
+      "refsRequiredByValidator": ["questionId", "subject", "secId", "typeId", "evidenceMode=auto"],
+      "valueRequiredByValidator": ["mode", "self=false", "correct:boolean", "result:correct|wrong"],
+      "relationRequiredByAdapt": ["questionId", "subject", "secId", "typeId", "unitId(optional->secId)", "level(optional)", "answerRuleVersion(optional)"],
+      "contextRequiredByAdapt": ["id", "sessionId", "questionRelations or questionRelation", "today for projectP209ReviewTask"],
+      "p204RelearnTask": {
+        "kind": "relearn",
+        "reasonCode": "R2_RELEARN",
+        "reasonLabel": "错题回炉",
+        "minutesRule": "max(5,min(20,N*3))",
+        "questionIds": "按 unitId 分组后的错题题号",
+        "source": "relearn",
+        "due": "today（任务出现当天，不是 P-209 本地 dueDate）"
+      },
+      "p201TodayPlanItem": {"reasonCode": "R2", "source": "dueQueue", "fields": ["unitId", "taskId", "title", "reasonCode", "minutes", "source"]},
+      "localOnly": ["id", "taskId", "dueDate", "status", "passedAt", "nextDue", "source"],
+      "designMentionsSessionId": false,
+      "designMentionsQuestionRelations": false,
+      "designMentionsEnvelopeId": false,
+      "designSaysOnlyQuizAttemptDraft": true,
+      "designForbidsWritingP209V8ExamIntoSourceEnum": true
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "critical",
+      "category": "M1 数据路径/隔离包可运行性",
+      "claim": "M1 构建期读取 `回执/P-209/隔离试跑/v8-数学19题整卷/questions.json`",
+      "actual": "正式 v2-split 的 workspace 解为 `学业工作台`，实际文件在 `盘点/项目体系/回执/P-209/隔离试跑/...`；设计稿路径缺少 `盘点/项目体系/` 前缀，且官方回件隔离包 `工作台` 下没有 `盘点/项目体系/回执/P-209/隔离试跑/` 目录，也不存在 `回执/P-209/隔离试跑/`。按现稿直接构建会读不到文件。",
+      "evidence": [
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\路径.mjs:8",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\数据\\读取.mjs:17-22",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v8-数学19题整卷\\questions.json"
+      ],
+      "recommendation": "设计稿把 M1 输入改为显式契约：`loadExamPack({workspace, examPackPath?})`，默认相对 workspace 用 `盘点/项目体系/回执/P-209/隔离试跑/v8-数学19题整卷/questions.json`；隔离合入时先在 `回件/工作台/盘点/项目体系/回执/P-209/隔离试跑/v8-数学19题整卷/` 放入 v8 只读副本或传 `--exam-pack`。找不到时返回 `{ok:false, reason}`，卡片降级「应试数据未接入」，不得抛错拖垮主页面。"
+    },
+    {
+      "id": "F02",
+      "severity": "high",
+      "category": "模板插入点/参数缺口",
+      "claim": "在 `#p2-zone-overview .p2-ov-grid` 内新增 `id=\"p2-ov-card-exam\"`，内容由 `examCardHtml` 注入；今日区也注入同一 `examCardHtml`",
+      "actual": "`renderWorkbench` 第 1 行解构参数只有 `coverageHtml, essenceStats, meta, methodChips, levelChips, methodRows, qualityReviewHtml, six, qualityStats, talkOptions`，没有 `examCardHtml`。只把 `examCardHtml` 放进 context 不会自动出现在函数作用域，会在模板插值处报 `ReferenceError`。",
+      "evidence": [
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\模板\\作战台.mjs:1",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\编排.mjs:29-30",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\模板\\文档.mjs:6"
+      ],
+      "recommendation": "在设计稿 §三 明确增加第 5 处微改：`renderWorkbench({ ..., examCardHtml })` 解构 `examCardHtml = ''`（默认空串以便拿掉 M1/M4 时不塌），并在总览网格与今日区各插入一次 `examCardHtml`。"
+    },
+    {
+      "id": "F03",
+      "severity": "high",
+      "category": "DOM 锚点缺失",
+      "claim": "M4 追加 `renderExamClient()`，作为独立 IIFE 挂在 `#p2-exam-root` 弹层",
+      "actual": "正式 v2-split 全目录不存在 `p2-exam-root`，设计稿也没有给出 `#p2-exam-root` 的静态插入点或说明由 M4 动态创建。只按现稿追加脚本，运行时没有挂载节点。",
+      "evidence": [
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\模板\\作战台.mjs",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\浏览器\\组合.mjs:13-17"
+      ],
+      "recommendation": "二选一并在设计稿写死：① M4 的 IIFE 在 `document.body` 末尾 `createElement('div')` 创建 `#p2-exam-root`（拿掉 M4 不影响页面）；② 在 `作战台.mjs` 末尾追加空容器 `<div id=\"p2-exam-root\"></div>` 作为明确插入点。"
+    },
+    {
+      "id": "F04",
+      "severity": "medium",
+      "category": "报告字段/插入点不完整",
+      "claim": "构建报告新增 `examPatch` 字段，原 43 项检查不变；§三 第 5 条写 `check-preview-v2.mjs / report.json`",
+      "actual": "当前 `report.json` 是生成物，无 `examPatch`，也无 `checks` 键；`examPatch` 必须在 `源码/报告/报告.mjs` 的 `createReport(context)` 增加字段并由 `写出.mjs` 写出，设计稿的仅 4 个插入点没有列 `报告.mjs`。43 项构建检查实际在 `源码/报告/内部检查.mjs`，不是 `report.json` 内；`report.json` 只能作为产物校验对象。",
+      "evidence": [
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\报告\\报告.mjs:1-62",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\报告\\写出.mjs:11-12",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\源码\\报告\\内部检查.mjs:3-49",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\prototype\\v2-split\\report.json"
+      ],
+      "recommendation": "把 `源码/报告/报告.mjs` 列入合入改动；新增 `examPatch: { enabled, source, questionCount, objectiveScore, subjectiveScore, totalScore, sourceHashes }`（字段名按 M1 合同）；在 `内部检查.mjs` 增补检查而保持原 43 键不删，另用 `check-preview-v2.mjs` 验证产物；`examPatch` 不得冒充 `checks`。"
+    },
+    {
+      "id": "F05",
+      "severity": "medium",
+      "category": "v8 数据契约命名",
+      "claim": "M1 返回 `{ meta, questions, sourceHashes }`，§四 写每题 `sourceHtmlSha256` 可核；文字另称 `sourceHash`",
+      "actual": "`questions.json` 没有 `meta` 键（元数据在顶层），没有 `sourceHash` 或 `sourceHashes` 字段；实际为顶层 `sourceAudit.sourceHtmlSha256` / `sourceAudit.manifestSha256` 与每题 `sourceHtmlSha256`，另每题有 `source: 'gk2026-hb'`。`meta` 与 `sourceHashes` 都需要 M1 自行组装。",
+      "evidence": [
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v8-数学19题整卷\\questions.json",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\20261230-v2split最小补丁包-设计稿-v0.1.md:21,43"
+      ],
+      "recommendation": "设计稿把 M1 返回契约写成说明性映射：`meta` 由顶层 `schema/subject/source/baseDate/examDate/reviewDueDate/reviewNextDueAfterPass/totalScore/objectiveScore/subjectiveScore/questionCount/objectiveCount/subjectiveCount` 抽取；`sourceHashes = { sourceHtmlSha256, manifestSha256, questions: [...每题 sourceHtmlSha256] }`；不要把 `sourceHash` 当成读取字段。"
+    },
+    {
+      "id": "F06",
+      "severity": "high",
+      "category": "P-200 适配器字段缺口",
+      "claim": "§六 说 M3 同步接 P-200 投影（只发 `quiz_attempt` 草约事件，不写 P-203/P-204/P-201，不把 `p209-v8-exam` 写进 `source` 枚举）",
+      "actual": "设计稿没有列全适配器所需字段：信封必须有 `id/ts/kind/refs/value/sessionId`；客观事件还需 `refs.questionId`、`refs.evidenceMode='auto'`、`value.mode`、`value.self=false`、`value.correct:boolean`、`value.result:'correct'|'wrong'`。`adaptAttemptToP203` 还需 `context.id`、`context.sessionId`、`context.questionRelations`（P-401 关系：`subject/secId/typeId/unitId`，可选 `level`/`answerRuleVersion`）。v8 只有 `id/n/kind/type/knowledge/answer/source...`，没有 `secId/typeId/unitId/level`，无法从 v8 自证生成 P-401 关系。",
+      "evidence": [
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\p209-interface-adapter\\adapter-p209-interface.mjs:2-39,43-113",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\p209-interface-adapter\\P209接口适配说明.md:18-43",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\20261230-v2split最小补丁包-设计稿-v0.1.md:59"
+      ],
+      "recommendation": "M3 明确 `id`（事件唯一 id，可 `crypto.randomUUID()`）与 `sessionId`（本机稳定会话 id，存 localStorage）由本地生成并在草约事件顶层提供；`ts` 用带时区 ISO 8601；草约事件保留 `refs.questionId` 与 `value.correct/result/mode/self:false`，`evidenceMode:'auto'` 放 `refs`（适配器会拒绝顶层 `evidenceMode`）；题关系从 P-401/主线只读映射注入，不得用 `knowledge` 猜测 `secId/typeId`，缺关系时由适配器 `E_QUESTION_RELATION` 拒绝。"
+    },
+    {
+      "id": "F07",
+      "severity": "high",
+      "category": "回炉任务 due 与本地字段边界",
+      "claim": "§四 验收：第 3 题错→68/73→错因→回炉任务 2026-12-31→刷新恢复→回炉通过 2027-01-02",
+      "actual": "P-200 适配器 `projectP209ReviewTask` 生成的 P-204 `relearnTask.due` 取 `context.today`（任务出现当天，即 2026-12-30），不是 v8 元数据 `reviewDueDate` 的 2026-12-31；2026-12-31 是 P-209 本地 `reviewTask.dueDate`，仅进 `localOnly`。`status/passedAt/nextDue/source` 也只留在 `localOnly`；`nextDue` 由 ReviewEngine 派生，P-204/P-201 不接收外部状态写入。另外 `projectP209ReviewTask` 要求本地 `reasonCode='R2_RELEARN'` 与非空 `questionIds`，按 `questionRelations` 的 `unitId` 分组，输出 P-201 item 的 `reasonCode:'R2'`、`source:'dueQueue'`。",
+      "evidence": [
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\p209-interface-adapter\\adapter-p209-interface.mjs:132-203",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\p209-interface-adapter\\P209接口适配说明.md:45-51",
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v8-数学19题整卷\\questions.json"
+      ],
+      "recommendation": "在验收故事线分开标注：P-209 本地 `dueDate=2026-12-31`、`reviewNextDueAfterPass=2027-01-02` 是本地 UI/ReviewEngine 派生；投影给 P-204 时 `due=context.today`（2026-12-30），`source='relearn'`；P-201 投影 `reasonCode='R2'`、`source='dueQueue'`。P-204/P-201 绝不收 `p209-v8-exam`、`status/passedAt/nextDue`。"
+    },
+    {
+      "id": "F08",
+      "severity": "low",
+      "category": "验收题型描述",
+      "claim": "§四 引擎：单选/多选/填空归一化（Q12/Q13/Q14）",
+      "actual": "v8 第 12、13、14 题全部是 `kind:'fill'`（填空题）；多选是 Q11（`kind:'multi'`，answer `BCD`）。Q12-Q14 可做三题填空归一化用例，但不能同时代表单选/多选。",
+      "evidence": [
+        "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v8-数学19题整卷\\questions.json"
+      ],
+      "recommendation": "验收用例改为：单选 Q1-Q10、多选 Q11、填空 Q12-Q14（Q12/Q13/Q14 全为填空归一化）；主观 Q15-Q19 只自评不自动判分。"
+    }
+  ],
+  "adapterMapping": {
+    "v8QuestionFields": ["id", "n", "kind", "type", "stem", "options", "answer", "solution", "scoreText", "maxScore", "page", "knowledge", "source", "sourceTitle", "sourceFile", "sourceHtmlSha256", "quality", "hasAnswer", "hasSolution", "scoringMode", "acceptedAnswers", "rubric", "selfEvalNote"],
+    "draftToP203": [
+      {"from": "v8 question.id", "to": "refs.questionId", "status": "可直接映射（如 GK2026-SX-03）", "gap": "无"},
+      {"from": "M3 session id", "to": "sessionId", "status": "设计稿未命名", "gap": "需 M3 本机稳定生成并持久化"},
+      {"from": "M3 event id", "to": "id", "status": "设计稿未命名", "gap": "需事件唯一 id；适配器 context.id 必须非空"},
+      {"from": "M3 ts/at", "to": "ts（ISO 8601 带时区）", "status": "设计稿未写", "gap": "顶层 at 会被 validate 拒绝；适配器输出 ts"},
+      {"from": "kind", "to": "kind:'quiz_attempt'", "status": "设计稿已写", "gap": "无"},
+      {"from": "evidenceMode", "to": "refs.evidenceMode:'auto'", "status": "设计稿未写", "gap": "顶层 evidenceMode 会被 validate 拒绝"},
+      {"from": "value.self", "to": "value.self:false", "status": "设计稿未写", "gap": "必须 false；自评主观题不走此适配器"},
+      {"from": "value.correct + value.result", "to": "value.correct:boolean, value.result:'correct'|'wrong'", "status": "设计稿仅说 quiz_attempt 草约", "gap": "必须同时给且一致；错题是 result:'wrong', correct:false"},
+      {"from": "value.mode", "to": "value.mode（practice/relearn/review）", "status": "设计稿未写", "gap": "缺省 practice；回炉重做可填 relearn"},
+      {"from": "P-401 题关系（v8 无）", "to": "refs.subject/secId/typeId/unitId（可选 level）", "status": "v8 无 secId/typeId/unitId/level", "gap": "必须由 P-401/主线只读映射注入；不得用 knowledge 猜"},
+      {"from": "refs.examId / value.score/maxScore", "to": "localOnly.examId/score/maxScore", "status": "未登记字段", "gap": "不得进入 canonical 事件体或作正式派生依据"},
+      {"from": "value.gradedBy / evidenceMode / answerRuleVersion / response", "to": "pendingRegistrationUsed", "status": "待 P-401/主线下一版登记", "gap": "正式写库前需登记；当前仅为参考适配器"}
+    ],
+    "reviewToP204P201": [
+      {"from": "localTask.reasonCode", "to": "P-204 R2_RELEARN / P-201 R2", "status": "必须 R2_RELEARN", "gap": "设计稿 M3 未声明本地 reviewTask 必填字段"},
+      {"from": "localTask.questionIds", "to": "按 P-401 unitId 分组的 questionIds", "status": "非空数组", "gap": "需 questionRelations；缺映射拒绝 E_QUESTION_RELATION"},
+      {"from": "localTask.dueDate=2026-12-31", "to": "P-204 due=context.today（2026-12-30）", "status": "localOnly 仅 UI 显示", "gap": "验收故事线不要把本地次日 dueDate 写成 P-204 due"},
+      {"from": "localTask.status/passedAt/nextDue/source", "to": "localOnly", "status": "不外写 P-204/P-201", "gap": "nextDue 由 ReviewEngine 派生；source 不写 p209-v8-exam"},
+      {"from": "P-204 relearnTask", "to": "P-201 item：unitId/taskId/title/reasonCode:R2/minutes/source:dueQueue", "status": "toP201TodayPlanItem 投影", "gap": "不输出 questionIds/dueDate/status"}
+    ]
+  },
+  "preMergeAcceptance": [
+    "G1 隔离边界：补丁只在隔离 overlay/副本中；正式 prototype/v2-split、content、应用、P-201/P-203/P-204 状态与回执哈希前后不变；给出一键回滚点。",
+    "G2 构建回归：old 43/43 `内部检查.mjs` 全 true；`report.json` 新增 `examPatch` 且字段与 M1 契约一致；`check-preview-v2.mjs` 原检查不回归。",
+    "G3 M1 契约与路径：`loadExamPack({workspace})` 在正式仓库与隔离回件均可解析（显式 `--exam-pack` 或回件内放入 v8 副本）；返回 `{meta, questions, sourceHashes}` 且 19/150/73/77、19 题 `sourceHtmlSha256` 全等于 `a2cc2077...049b`；缺少文件时 `ok:false` 降级而不抛错。",
+    "G4 模板与 DOM：`renderWorkbench` 解构 `examCardHtml`；`#p2-ov-card-exam` 在 `.p2-ov-grid` 内恰好 1 个；`#p2-zone-today` 中 `p2-selfcheck` 之前恰好 1 个；`role=\"tab\"` 仍恰好 5 个且无新 tab；`#p2-exam-root` 有明确来源（静态锚点或 M4 动态创建）。",
+    "G5 M2 引擎：纯 Node 单测覆盖单选 Q1-Q10、多选 Q11、填空 Q12-Q14 归一化、主观 Q15-Q19 不自动判分；第 3 题错得 68/73、诊断/错因输出；单元测试可重复。",
+    "G6 M3 本地闭环：`p209-exam-state-v1` 独立存储；refresh 恢复 attempt/reviewTask；本地 `dueDate=2026-12-31`、`reviewNextDueAfterPass=2027-01-02` 与 v8 元数据一致；不污染 825 条既有 localStorage 键。",
+    "G7 P-200 适配器：M3 草约事件满足 `ENVELOPE_KEYS` 六项与 `validateP203Event`；`adaptAttemptToP203(draft, {id,sessionId,ts,questionRelations})` 成功；缺 `questionRelations` 必须被 `E_QUESTION_RELATION` 拒绝；`projectP209ReviewTask(localTask,{today,questionRelations})` 输出 P-204 `R2_RELEARN`/due=today 与 P-201 `R2/dueQueue`；`p209-v8-exam` 不进入 P-204/P-201 source 枚举。",
+    "G8 浏览器故事线：Edge headless 需真实跑出总览卡→作答→第 3 题错→68/73→错因→刷新恢复→回炉通过；只记录测试 fixture 或隔离试跑，不把模拟写成正式次日已复现。",
+    "G9 拿掉不塌：逐项移除 M1/M2/M3/M4 的 import 或调用，页面仍可 build/打开，卡显示对应降级文案，主站 825 考法与既有五区交互不崩。",
+    "G10 不越权：未获用户/总装验收前不写入 `学业工作台/应用/`、不改 `content/`、不覆盖正式 v2-split、不部署；P-200 只读复核不写 P-209 状态/不打分。"
+  ],
+  "removalCheckpoints": [
+    {"id": "R1", "removed": "M1 数据.mjs", "expected": "build 仍过 old 43/43；卡片显示「应试数据未接入」；不抛 ReferenceError，其他区正常。"},
+    {"id": "R2", "removed": "M2 判分.mjs", "expected": "主页面仍能加载；提交判分按钮禁用或提示不可用；不崩作答层外页面。"},
+    {"id": "R3", "removed": "M3 存储.mjs", "expected": "页面仍加载；状态提示刷新后丢失；不影响 825 讲卡既有存储与备份恢复。"},
+    {"id": "R4", "removed": "M4 界面.mjs", "expected": "卡片显示「今日应试未挂载」；无弹层/无新 tab；总览和今日区其余内容正常。"},
+    {"id": "R5", "removed": "examCardHtml 注入/模板参数", "expected": "`renderWorkbench` 默认空串，不因 undefined 产生可见 `undefined` 文案或异常；原 43 项检查仍全 true。"},
+    {"id": "R6", "removed": "P-200 投影（不发草约事件）", "expected": "P-209 本地作答/回炉 UI 可运行；P-203/P-204/P-201 无任何新事件/任务/状态写入。"}
+  ]
+}

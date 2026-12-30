@@ -14,7 +14,7 @@ const sha256 = (p) => crypto.createHash('sha256').update(fs.readFileSync(abs(p))
 const meta = (p) => ({ path: p, bytes: fs.statSync(abs(p)).size, sha256: sha256(p) });
 const mtimeCst = (p) => new Date(fs.statSync(abs(p)).mtimeMs + 8 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 19);
 
-export const SCHEMA = 'shouzhong/p200/p209-collab/v0.2';
+export const SCHEMA = 'shouzhong/p200/p209-collab/v0.3';
 const DATE = '2026-12-30';
 const JSON_NAME = '20261230-P200-P209对接协作台.json';
 const MD_NAME = '20261230-P200-P209对接协作台.md';
@@ -33,6 +33,8 @@ const P209_ADAPTER_EVIDENCE_PATH = '回执/P-209/隔离试跑/v6-真实闭环/ev
 const P209_METHOD_MASTER_PATH = '回执/P-209/20261230-做题方法论总纲-v0.1.md';
 const P209_CONV_LEDGER_PATH = '回执/P-209/20261230-已有试卷题目转化总账.md';
 const P209_RECEIPT_PATH = '回执/P-209/20261230-应试专项冲刺-已有题目转化与方法论样板.md';
+const P209_PATCH_DESIGN_PATH = '回执/P-209/20261230-v2split最小补丁包-设计稿-v0.1.md';
+const V2SPLIT_PREFIX = '回执/P-209/prototype/v2-split/';
 
 const p200Method = readJson(P200_METHOD_PATH);
 const p206 = p200Method.p206MethodIndex;
@@ -57,6 +59,36 @@ const q1q4ReplyExists = fs.existsSync(abs(P209_Q1Q4_REPLY_PATH));
 const q1q4ReplyText = q1q4ReplyExists ? readText(P209_Q1Q4_REPLY_PATH) : '';
 const adapterEvidenceExists = fs.existsSync(abs(P209_ADAPTER_EVIDENCE_PATH));
 const adapterEvidence = adapterEvidenceExists ? readJson(P209_ADAPTER_EVIDENCE_PATH) : null;
+const patchDesignExists = fs.existsSync(abs(P209_PATCH_DESIGN_PATH));
+const patchDesignText = patchDesignExists ? readText(P209_PATCH_DESIGN_PATH) : '';
+const v2splitBattle = fs.existsSync(abs(V2SPLIT_PREFIX + '源码/模板/作战台.mjs')) ? readText(V2SPLIT_PREFIX + '源码/模板/作战台.mjs') : '';
+const patchDesign = patchDesignExists ? {
+  ...meta(P209_PATCH_DESIGN_PATH),
+  title: patchDesignText.split(/\r?\n/)[0].replace(/^#\s*/, ''),
+  designOnly: /状态：\*\*设计稿/.test(patchDesignText) && /未合入、未改/.test(patchDesignText),
+  modules: [
+    { id: 'M1', name: '应试数据', file: '源码/应试/数据.mjs', purpose: '构建期读取 v8 19题整卷/可选 v7 方法卡，校验 sha/题数/分值', exportApi: 'loadExamPack' },
+    { id: 'M2', name: '应试判分', file: '源码/应试/判分.mjs', purpose: '纯函数判分/归一化/主观自评/诊断', exportApi: 'gradeOne/gradeAll/computeDiagnosis/fillNorm/sortLetters' },
+    { id: 'M3', name: '应试存储', file: '源码/应试/存储.mjs', purpose: 'localStorage p209-exam-state-v1 attempt/errorTypes/reviewTask', exportApi: 'loadState/saveState/makeReviewTask/submitReview' },
+    { id: 'M4', name: '应试界面', file: '源码/应试/界面.mjs', purpose: '服务端卡片 HTML + 浏览器作答层挂载/事件绑定', exportApi: 'renderExamCard/renderExamClient' }
+  ].map((x) => ({ ...x, existsInV2Split: fs.existsSync(abs(V2SPLIT_PREFIX + x.file)), mentionedInDesign: patchDesignText.includes(x.file) })),
+  insertionFiles: ['源码/数据/读取.mjs', '源码/编排.mjs', '源码/模板/作战台.mjs', '源码/浏览器/组合.mjs'].map((x) => ({ file: x, existsInV2Split: fs.existsSync(abs(V2SPLIT_PREFIX + x)) })),
+  anchors: {
+    overviewGridInSource: /class="p2-ov-grid"/.test(v2splitBattle),
+    overviewZoneIdInSource: /id="p2-zone-overview"/.test(v2splitBattle),
+    todayZoneInSource: /id="p2-zone-today"/.test(v2splitBattle),
+    selfcheckInSource: /id="p2-selfcheck"/.test(v2splitBattle),
+    designNamesOverviewSelector: /#p2-zone-overview \.p2-ov-grid/.test(patchDesignText),
+    designSaysFiveTabs: /五区 tab/.test(patchDesignText) && /不新增 tab/.test(patchDesignText)
+  },
+  v8SourceReferenced: /v8-数学19题整卷\/questions\.json/.test(patchDesignText),
+  mentionsQuizAttemptDraft: /quiz_attempt/.test(patchDesignText),
+  mentionsP209SourceEnumForbidden: /p209-v8-exam/.test(patchDesignText) && /不写进|不把/.test(patchDesignText),
+  acceptanceChecklistItems: (patchDesignText.match(/^- \[ \]/gm) || []).length,
+  nextHopIsolationDir: /补丁包-v2split/.test(patchDesignText),
+  statesNotMerged: /未合入/.test(patchDesignText) && /未改 `prototype\/v2-split\/`/.test(patchDesignText)
+} : null;
+const q6DesignOnly = Boolean(patchDesign && patchDesign.designOnly && patchDesign.modules.every((m) => !m.existsInV2Split));
 
 const exactMatches = [];
 const substringCandidates = [];
@@ -366,8 +398,8 @@ const p200MethodSupplySnapshot = {
 const pkg = {
   schema: SCHEMA,
   date: DATE,
-  title: '2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧 · v0.2）',
-  observationWindow: '2026-12-30 20:21 起（v7 为 20:50 构建时快照；P-209 21:00 补落新回执并与状态对齐；构建时快照；Asia/Shanghai）',
+  title: '2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧 · v0.3）',
+  observationWindow: '2026-12-30 20:21 起（v7 为 20:50 构建时快照；21:00 补落回执；21:03 最小补丁包设计稿；21:04 状态快照；构建时快照；Asia/Shanghai）',
   boundary: {
     p209Write: false,
     p200WriteOnly: '回执/P-200/p209-collab/',
@@ -413,6 +445,7 @@ const pkg = {
       examMethodologyStatus: examStatuses
     },
     methodologyMaster: methodMaster,
+    patchDesignObservation: patchDesign,
     conversionLedger,
     v7Methodology,
     methodLibraryOverlapWithP206: {
@@ -502,10 +535,10 @@ const pkg = {
       id: 'N4',
       priority: 4,
       action: v8Delivered
-        ? '接口裁决剩余：v2-split 最小补丁包（构建确定性、适配器自检、数学 19 题整卷隔离样板均已回传）'
+        ? '接口裁决剩余：v2-split 最小补丁包（构建确定性、适配器自检、数学 19 题整卷隔离样板、21:03 最小补丁包设计稿均已回传；设计稿≠补丁包）'
         : '接口裁决剩余待回传：数学 19 题整卷接入隔离样板 + v2-split 最小补丁包（适配器自检 Q1 已闭合 12/12；构建确定性 v7 README 声明已固定）',
       detail: v8Delivered
-        ? `20:28 裁决四项：①构建确定性——P-209 21:00 回执称 v6/v7 去掉 new Date，generatedAt 固定，连续两次构建哈希一致；②适配器自检 Q1 20:55 回传 12/12 PASS；③数学 19 题整卷 v8 隔离样板 21:00 回传：19/19 题、150 分、客观 73 / 主观 77、P209_V8_FULLPAPER_PASS 34 断言、4 截图，尚未并入正式 v2-split；④可合入 v2-split 最小补丁包仍未做（回执 §四 自述）。正式 v2-split 0 行/0 题。P-200 只读记录、不做 P-209 验收、不写 v2-split。`
+        ? `20:28 裁决四项：①构建确定性——P-209 21:00 回执称 v6/v7 去掉 new Date，generatedAt 固定，连续两次构建哈希一致；②适配器自检 Q1 20:55 回传 12/12 PASS；③数学 19 题整卷 v8 隔离样板 21:00 回传：19/19 题、150 分、客观 73 / 主观 77、P209_V8_FULLPAPER_PASS 34 断言、4 截图，尚未并入正式 v2-split；④20:03–21:03 只出了《v2-split 最小补丁包设计稿 v0.1》（4 模块 M1 数据/M2 判分/M3 存储/M4 界面 + 总览/今日同卡；只是设计稿，补丁代码未写、未改 v2-split）；P-209 回执 §四仍自述未做可合入补丁包。正式 v2-split 0 行/0 题。P-200 只读记录、不做 P-209 验收、不写 v2-split。`
         : `20:28 裁决四项：①构建确定性 v7 README 声明 generatedAt 固定且两次哈希一致；②适配器自检 P-209 20:55 回传 Q1：p200-adapter-check.mjs 12/12 PASS；③数学 19 题整卷、④v2-split 最小补丁包仍未回传；正式 v2-split 0 行/0 题。P-200 不做 P-209 验收、不写 v2-split。`
     },
     {
@@ -552,9 +585,9 @@ const pkg = {
       id: 'Q6',
       status: 'open',
       request: v8Delivered
-        ? '20:28 接口裁决剩余项：③ 数学 19 题整卷已由 v8 隔离样板回传（P209_V8_FULLPAPER_PASS 34 断言、v8 21:00 回执；未并入正式 v2-split）；④ 可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张今日应试卡，不新增一级导航）仍待 P-209 下一棒；正式 v2-split 仍 0 行/0 题'
+        ? `20:28 接口裁决剩余项：③ 数学 19 题整卷已由 v8 隔离样板回传（P209_V8_FULLPAPER_PASS 34 断言、21:00 回执；未并入正式 v2-split）；④ 可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张今日应试卡，不新增一级导航）：P-209 21:03 已出《v2-split 最小补丁包设计稿 v0.1》（${patchDesign ? patchDesign.bytes + ' B，sha256 ' + patchDesign.sha256.slice(0, 8) + '…；4 模块均为新增未落盘、4 插入文件存在=' + patchDesign.insertionFiles.every((x) => x.existsInV2Split) + '；只是设计稿，不是补丁包）' : '设计稿未见'}；仍待 P-209 下一棒在隔离目录交可运行补丁包与验收，正式 v2-split 仍 0 行/0 题`
         : '20:28 接口裁决剩余两项：③ 数学 19 题整卷接入隔离样板（含 Q15/16/18/19 主观自评细则）；④ 可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张今日应试卡，不新增一级导航）；正式 v2-split 仍 0 行/0 题',
-      where: v8Delivered ? `已回 ③：\`${state209.lastReceipt}\` §一/§四；④仍 open` : 'P-209 回执 / 隔离样板 README'
+      where: v8Delivered ? `已回 ③：\`${state209.lastReceipt}\` §一/§四；④设计稿 \`${P209_PATCH_DESIGN_PATH}\`（${patchDesignExists ? '存在，仅设计稿' : '未见'}）；补丁包仍 open` : 'P-209 回执 / 隔离样板 README'
     },
     {
       id: 'Q7',
@@ -580,7 +613,7 @@ const pkg = {
     'P-203 E04/E05 未实施，refs.evidenceMode/refs.taskId/refs.nodeIds/value.gradedBy/value.answerRuleVersion/value.response 待 P-401/主线登记',
     'P-204 relearn-path 候选未合入应用主线；真实次日回炉未取到',
     'P-401 题级关系/题级方法映射未给；P-206 知识卡与 P-209 真题之间 verified mapping = 0；P-209 Q1 的 3 条题关系仅 fixture、5 题仍 E_QUESTION_RELATION 拒绝',
-    `${v8Delivered ? `P-209 21:00 回执已回传 v8 数学 19 题整卷隔离样板（P209_V8_FULLPAPER_PASS 34 断言、19 题/150 分/客观 73/主观 77）；v2-split 最小补丁包仍待 P-209 下一棒` : 'P-209 回执仍待数学 19 题整卷隔离样板与 v2-split 最小补丁包'}；正式 v2-split 合入真题 0 行/0 题；隔离样板 v6 9 题、v7 19 张方法卡 schema v0.2（19/19 形状完全符合，但全为 draft、verified=0）`,
+    `${v8Delivered ? `P-209 21:00 回执已回传 v8 数学 19 题整卷隔离样板（P209_V8_FULLPAPER_PASS 34 断言、19 题/150 分/客观 73/主观 77）；21:03 只出《v2-split 最小补丁包设计稿 v0.1》（4 模块/4 插入文件${patchDesign && patchDesign.insertionFiles.every((x) => x.existsInV2Split) ? '存在' : '待核'}，设计稿不是补丁包）；可运行最小补丁包仍待 P-209 下一棒` : 'P-209 回执仍待数学 19 题整卷隔离样板与 v2-split 最小补丁包'}；正式 v2-split 合入真题 0 行/0 题；隔离样板 v6 9 题、v7 19 张方法卡 schema v0.2（19/19 形状完全符合，但全为 draft、verified=0）`,
     'P-209 题库转化 2738 条中 C 级 666 条可用 0、暂定候选 26；exam-paper 168 条 methodName 全空、methodologyStatus 仍 pending-deep-card；已有深卡 19/168（全数学），其余 149 道无深卡（物理 14 需先核答案）；P-209 回传 Q2 的状态词表/挂载规则尚未回写题库转化数据',
     'P-209 方法库 283 条仅覆盖化学/数学/物理/英语，语文/生物待补；P-206 六科卡名种子 819 条全待核且多为概念名；Q3 已答不并表，可选 20 条候选对账 CSV 尚未导出',
     'P-200 R4 候选：42/168 题有候选、69 链接/52 卡，但 53 条为 ≤3 字低精度风险、较长名仅 16 条，已确认 0；不能自动挂卡',
@@ -598,7 +631,7 @@ function renderMarkdown(p) {
   const e = s.examKnowledgeProbe;
   const m = s.methodologyMaster;
   const lines = [];
-  lines.push('# 2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧 · v0.2）');
+  lines.push('# 2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧 · v0.3）');
   lines.push('');
   lines.push(`> **观察窗**：${p.observationWindow}。**边界**：P-200 不写 P-209 状态/回执/产品；${p.boundary.handshake}`);
   lines.push('');
@@ -620,6 +653,17 @@ function renderMarkdown(p) {
     lines.push(`  - **Q2 answered**：5 个状态词表（pending-deep-card 140 / needs-answer-verification 14 / method-card-drafted 19 / method-card-reviewed 0 / method-card-repair 0）；有卡≠已核（19 draft、verified=0）；methodName=方法卡正确 tool.name，禁止 283/819 子串自动填充；关键路径待 P-401 正式题关系。`);
     lines.push(`  - **Q3 answered**：不需要全量 819 CSV 或 283×825 矩阵；可不阻塞地导出 20 条同名/子串候选对账 CSV；283 只作 L1 种子不直接挂题，P-206 只作 accepted:false 候选。`);
     lines.push(`  - **Q4 closed**：\`p209/method-card/v0.2\` 为正式草案，采纳 reviewStatus/sourceRefs；19/19 short ≤8；build 11 项全 true、运行态 18/18 PASS；19 张仍 draft、verified=0；sourceRefs 未到逐页/逐题图源核验。`);
+  }
+  const pd = s.patchDesignObservation;
+  if (pd) {
+    lines.push('');
+    lines.push('### 21:03 最小补丁包设计稿（只读观察，非代码/非合入）');
+    lines.push('');
+    lines.push(`- 设计稿：\`${pd.path}\`，${pd.bytes} B，sha256 \`${pd.sha256}\`；标题「${pd.title}」；只是设计稿=${pd.designOnly}、未合入=${pd.statesNotMerged}、下一棒隔离目录=${pd.nextHopIsolationDir}。`);
+    lines.push(`- 4 模块（新增，v2-split 当前均存在=${pd.modules.every((x) => x.existsInV2Split)}）：${pd.modules.map((x) => `${x.id} ${x.name} \`${x.file}\`（${x.purpose}）`).join('；')}。`);
+    lines.push(`- 插入文件（均在正式 v2-split 存在=${pd.insertionFiles.every((x) => x.existsInV2Split)}）：${pd.insertionFiles.map((x) => `\`${x.file}\`=${x.existsInV2Split}`).join('、')}；源码锚点：p2-ov-grid=${pd.anchors.overviewGridInSource}、p2-zone-overview id=${pd.anchors.overviewZoneIdInSource}、p2-zone-today=${pd.anchors.todayZoneInSource}、p2-selfcheck=${pd.anchors.selfcheckInSource}。`);
+    lines.push(`- 验收清单条目=${pd.acceptanceChecklistItems}（构建/卡片/数据/引擎/浏览器/拿掉检验/回滚/边界）；引用 v8 questions.json=${pd.v8SourceReferenced}、提到 quiz_attempt 草约事件=${pd.mentionsQuizAttemptDraft}、不把 p209-v8-exam 写进 source 枚举=${pd.mentionsP209SourceEnumForbidden}。`);
+    lines.push('- P-200 只读观察：设计稿不是补丁代码，v2-split 0 行改动；P-200 的 P-200 侧接入审查/验收清单见 `回执/P-200/p209-patch-review/`（本轮）与子智能体草案，P-209 Q6 ④ 仍 open。');
   }
   lines.push(`- **P-209 正在接 P-200 适配器**：\`${s.adapterWorkObservation.path}\`，${s.adapterWorkObservation.source.bytes} B，sha256 \`${s.adapterWorkObservation.source.sha256}\`；import P-200 适配器=${s.adapterWorkObservation.importsP200Adapter}、validateP203Event=${s.adapterWorkObservation.usesValidateP203Event}、3 条 fixture 题关系=${s.adapterWorkObservation.mentionsFixtureRelations}、5 题 E_QUESTION_RELATION 拒绝=${s.adapterWorkObservation.mentionsEQuestionRelationRejected}；Q1 已于 20:55 回传闭合。`);
   lines.push(`- 20:38 nextAction：${s.state.nextAction}`);

@@ -1,0 +1,272 @@
+RUN AT 2026-12-30 21:20:06 +08:00
+
+## check-p200-p209-collab.mjs
+PASS 产物存在 build-p200-p209-collab.mjs | 回执/P-200/p209-collab/build-p200-p209-collab.mjs
+PASS 产物存在 20261230-P200-P209对接协作台.json | 回执/P-200/p209-collab/20261230-P200-P209对接协作台.json
+PASS 产物存在 20261230-P200-P209对接协作台.md | 回执/P-200/p209-collab/20261230-P200-P209对接协作台.md
+PASS 协作台 schema v0.3 / date 固定 | shouzhong/p200/p209-collab/v0.3 2026-12-30
+PASS 观察窗 20:21 起（v7 20:50 构建时快照） | 2026-12-30 20:21 起（v7 为 20:50 构建时快照；21:00 补落回执；21:03 最小补丁包设计稿；21:04 状态快照；构建时快照；Asia/Shanghai）
+PASS 边界：不写 P-209、无直接发消息工具、共享文件握手
+PASS P-209 状态快照 21:04:03、new lastReceipt、nextAction 非空 | 2026-12-30T21:04:03+08:00
+PASS 状态回执已补齐：声明新回执存在、21:00 落盘、v8/19卡/确定性/draft/未并入/补丁待做 | 回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md
+PASS P-209 正在写 p200-adapter-check.mjs：import P-200 适配器、3 fixture、5 题拒绝、回执已给 | d6c816a1afd1
+PASS 21:03 最小补丁包设计稿快照：存在、designOnly、4模块未落盘、4插入文件存在、锚点、验收8条、quiz_attempt/源枚举 | 6554 B 2c9c8696cefe
+PASS P-209 20:55 回传 Q1—Q4 存在且守边界 | c513fd9b977f
+PASS Q1 已闭合：适配器自检 12/12 PASS + evidence 12/12 + 5 题拒绝 | {"verdict":"P209_V6_P200_ADAPTER_PASS","passed":12,"total":12,"adaptedCount":3,"rejectedCount":5}
+PASS Q2 answered：5 状态词表（140/14/19/0/0）+ 有卡≠已核 + 需 P-401 | {"pending-deep-card":140,"needs-answer-verification":14,"method-card-drafted":19,"method-card-reviewed":0,"method-card-repair":0}
+PASS Q3 answered：不要全量 CSV，可选 20 条候选 CSV，不自动并表
+PASS Q4 closed：schema v0.2 正式草案，采纳 reviewStatus/sourceRefs，19 draft/0 verified | "p209/method-card/v0.2"
+PASS 调度快照含 20:28 接口裁决与 4 步顺序
+PASS 会话观察标注非正式回执
+PASS 旧冲刺回执：首轮 v7 9 卡 PASS、未合入正式、20:51:43 追加第二轮更正段 | 回执/P-209/20261230-应试专项冲刺-已有题目转化与方法论样板.md
+PASS 题库转化快照：2738 条与分库计数 | {"exam-paper":168,"method-example":919,"textbook-exercise":985,"c-level-paper":666}
+PASS 题库转化快照：判分/练习/C 级口径 | {"allNormalized":2738,"contentBanks":2072,"cLevelRaw":666,"examPaperItems":168,"methodExamples":919,"textbookExercises":985,"cLevelUsable":0,"cLevelProvisionalCandidates":26,"contentCanAutoGrade":130,"contentCanPractice":1051,"contentFigureMentioned":361,"cLevelFigureMentioned":153}
+PASS 方法工具库 283 条（四科）且语文/生物待补 | {"HX":72,"SX":72,"WL":72,"YY":67}
+PASS 168 道 exam-paper 的 methodName 全空、methodologyStatus 全 pending-deep-card | {"pending-deep-card":168}
+PASS 总纲 v0.1 快照：标题、版本、试跑、四关、9 字段 | P-209 做题方法论总纲 v0.1（2026-12-30）
+PASS 总纲字段约束：firstLook≥3 / toolChoices 4选1 / thinking≥3 / pitfalls≥2
+PASS 总纲覆盖（20:55 文本）：深卡 19/168，缺 149；schema v0.2；无导引方法名 语文/生物 | {"deepCards":19,"examQuestions":168,"deepCardGap":149,"initialDeclaredDeepCards":9,"liveV7DeepCards":19,"liveV7DeepCardGap":149,"subjectsWithDeepCards":["数学"],"noGuideMethodSubjects":["语文","生物"],"note":"总纲 v0.1 文本 20:55 更新为「已扩至 19/19 数学方法卡并升 schema v0.2」；其余 149 道真题只有题面/答案入账、没有深卡；六科扩展顺序为数学收尾→物理→化学/生物→语文/英语→找题前置。构建时 v7 数据快照 19 张（全数学；2026 湖北高考数学 A 级 · 19 题方法卡（试跑 v0.4）），以 v7Methodology 快照为准。"}
+PASS v7 实时快照 19 张（全数学；其余 149 道无深卡） | 19/149
+PASS P-200 建议两项字段已被 P-209 v0.2 采纳（只记时间先后）
+PASS P-200 建议的 schema 增补 2 项 reviewStatus/sourceRefs
+PASS 转化总账快照：2738/168/130/1051/C级0/候选26 | {"unifiedQuestions":2738,"examPaper":168,"contentCanAutoGrade":130,"contentCanPractice":1051,"cLevelUsable":0,"cLevelProvisionalCandidates":26,"methodToolNames":283,"noGuideMethodSubjects":["语文","生物"],"cLevelRepairNote":"C 级 666 条需原 PDF 重 OCR/重切才可用；仓库当前没有 C 级原 PDF，B 级 34 卷结构化文件未找到。"}
+PASS 方法对账：283 vs 825，同名 2、子串候选 18、已确认 0 | 2/18
+PASS 同名项为数学「分析法」「解析法」
+PASS 子串候选全部 accepted=false
+PASS 168 题 knowledge 探针：42 有候选 / 69 链接 / 52 卡 / 53 低精度 / 16 较长名 / 0 确认 | 42/69/53/16
+PASS v7 做题方法论快照：schema v0.2、19 卡、76 工具反馈、build 19/76 全 true | p209/method-card/v0.2 19 cards 76 choices
+PASS v7 运行态 evidence：P209_V7_METHOD_RUNTIME_PASS 18/18、0 失败 | {"verdict":"P209_V7_METHOD_RUNTIME_PASS","totalAssertions":18,"passed":18,"failed":0,"finishedAt":"2026-12-30T12:54:19.722Z","allPass":true}
+PASS v7 卡片字段含 firstLook/tool/toolChoices/thinking/answer/pitfalls | id,questionId,short,firstLook,tool,toolChoices,thinking,answer,pitfalls,reviewStatus,sourceRefs
+PASS v7 build checks 11 项全 true 且字段映射 6 行 | 11
+PASS v7 P-200 只读形状检查：19/19 完全符合、0 告警、0 硬错误、schema v0.2 | 19/19
+PASS P-200 对接包 4 个且结果计数正确 | checker 81/85（P-209 README/源 pin 与历史 lastReceipt 快照失配，非新回归） | selftest PASS 28/28；checker 39/41（应答单源 pin 与历史 lastReceipt 快照失配，非新回归） | checker PASS 34/34 | checker PASS 60/60（v7 schema v0.2：19/19 完全符合、0 告警、0 硬错误；reviewStatus=draft 19、sourceRefs 38）
+PASS P-200 对接包路径全部存在 | 15/15
+PASS 适配器目录有给 P-209 的下一站对接条
+PASS R4 供给包快照与供给包 JSON 一致（168/42/69/52/53/16） | 42/69/52
+PASS R4 供给包六科供给板 6 行
+PASS R4 与供给包 v7 形状检查一致（19/19/0/0，v0.2） | 19/19
+PASS P-209 下一步顺序 5 条且覆盖数学19题/物理/C级/待回传/供给包
+PASS 向 P-209 提 8 个回执问题 Q1—Q8，状态 closed/answered/answered/closed/closed 后接 Q6—Q8 open | Q1:closed,Q2:answered,Q3:answered,Q4:closed,Q5:closed,Q6:open,Q7:open,Q8:open
+PASS P-200 对接承诺 >=5 条且保留 0/2、R12、待核、候选 false
+PASS 未闭合缺口 >=8 条 | 9
+PASS 协作台 MD 含关键口径「v0.3」
+PASS 协作台 MD 含关键口径「21:04:03」
+PASS 协作台 MD 含关键口径「21:03 最小补丁包设计稿」
+PASS 协作台 MD 含关键口径「设计稿不是补丁代码」
+PASS 协作台 MD 含关键口径「p2-ov-grid」
+PASS 协作台 MD 含关键口径「quiz_attempt」
+PASS 协作台 MD 含关键口径「状态回执对齐」
+PASS 协作台 MD 含关键口径「21:00 现役冲刺回执」
+PASS 协作台 MD 含关键口径「P209_V8_FULLPAPER_PASS」
+PASS 协作台 MD 含关键口径「v8 数学 19 题整卷」
+PASS 协作台 MD 含关键口径「p200-adapter-check.mjs」
+PASS 协作台 MD 含关键口径「P-209 → P-200 回传」
+PASS 协作台 MD 含关键口径「12/12」
+PASS 协作台 MD 含关键口径「Q1 closed」
+PASS 协作台 MD 含关键口径「Q2 answered」
+PASS 协作台 MD 含关键口径「Q3 answered」
+PASS 协作台 MD 含关键口径「Q4 closed」
+PASS 协作台 MD 含关键口径「Q5 closed」
+PASS 协作台 MD 含关键口径「p209/method-card/v0.2」
+PASS 协作台 MD 含关键口径「做题方法论总纲 v0.1」
+PASS 协作台 MD 含关键口径「试跑」
+PASS 协作台 MD 含关键口径「19/168」
+PASS 协作台 MD 含关键口径「其余 149 道无深卡」
+PASS 协作台 MD 含关键口径「19 张」
+PASS 协作台 MD 含关键口径「19/19 张完全符合」
+PASS 协作台 MD 含关键口径「--shape」
+PASS 协作台 MD 含关键口径「20:50 构建时快照」
+PASS 协作台 MD 含关键口径「42/168」
+PASS 协作台 MD 含关键口径「69 条链接」
+PASS 协作台 MD 含关键口径「52 张不同卡」
+PASS 协作台 MD 含关键口径「53 条」
+PASS 协作台 MD 含关键口径「16 条」
+PASS 协作台 MD 含关键口径「819 条」
+PASS 协作台 MD 含关键口径「数学 19 题深卡」
+PASS 协作台 MD 含关键口径「物理先核 14 题」
+PASS 协作台 MD 含关键口径「C 级 666」
+PASS 协作台 MD 含关键口径「Q1（closed）」
+PASS 协作台 MD 含关键口径「Q2（answered）」
+PASS 协作台 MD 含关键口径「Q3（answered）」
+PASS 协作台 MD 含关键口径「Q4（closed）」
+PASS 协作台 MD 含关键口径「R4 方法卡素材供给包」
+PASS 协作台 MD 含关键口径「p209-method-supply」
+PASS 协作台 MD 含关键口径「reviewStatus」
+PASS 协作台 MD 含关键口径「sourceRefs」
+PASS 协作台 MD 含关键口径「不是 P-209 正式状态/验收」
+RESULT PASS 93/93
+
+## check-p200-p209-v2split-patch-review.mjs
+PASS schema v0.2 + generatedAt ISO
+PASS 边界声明：只读审查、不写 P-209/v2-split
+PASS 设计稿存在、6554 B、sha256 2c9c8696…、designOnly
+PASS v2-split baseline v5.1 + index 11,617,712 B + sha 一致
+PASS 4 模块均新增未落盘且设计稿均提到
+PASS 4 插入文件均存在且 sha 非空
+PASS 4 源码锚点存在 + 五区 tab=5 + 路径表达式/组合/编排函数存在
+PASS v8 19题/150分/客观73/主观77/14客观/5主观/19 sourceHtml/5 rubric
+PASS v8 scoringModes 四类计数
+PASS v8 schema p209-v6-real-exam-sample/v1
+PASS P-200 adapter schema + 6 键信封
+PASS adapter probes 7/7 ok
+PASS v8 客观错题 fixture 适配 P-203 成功且 localOnly 留 examId/score/maxScore
+PASS 缺题关系拒绝 E_QUESTION_RELATION
+PASS 主观 self 不进 auto：E_SELF_FALSE
+PASS reviewTask 投影：P-204 relearn / P-201 dueQueue / localOnly 留 p209-v8-exam
+PASS F-DUE-07 探针：P-204 due=today(2026-12-30)，本地 dueDate=2026-12-31 只留 localOnly，P-201 source=dueQueue
+PASS F-EVENT-06 探针：P-203 信封顶层 evidenceMode 被拒绝
+PASS findings 17 条：required-fix 8（主 4 + 子高优 4）+ advisory 3 + verified 6
+PASS 子智能体复核合并：CONDITIONAL_PASS_WITH_GAPS、F01—F08 全在、映射 8 条
+PASS 子智能体关键事实落到 J/F：renderWorkbench 未解构 examCardHtml、无 p2-exam-root、report 无 examPatch/checks、内部检查无 examPatch
+PASS 子复核 F08 题型描述已更正：Q1—Q8 单选/Q9—Q11 多选/Q12—Q14 填空/Q15—Q19 解答
+PASS F-PATH-01 指出 workspace 相对前缀缺失并给正确路径
+PASS 8 条 P-200 最小合入闸门 G1—G8
+PASS 结论：baseline 兼容 true、requiredFix 8、readyForPatchImplementation false
+PASS MD 含关键口径「只读接入审查」
+PASS MD 含关键口径「设计稿可进入隔离补丁实现」
+PASS MD 含关键口径「路径少了 v2-split workspace 前缀」
+PASS MD 含关键口径「F-PATH-01」
+PASS MD 含关键口径「F-V8-02」
+PASS MD 含关键口径「F-ADAPTER-02」
+PASS MD 含关键口径「F-ACCEPT-01」
+PASS MD 含关键口径「F-RENDER-02」
+PASS MD 含关键口径「F-ROOT-03」
+PASS MD 含关键口径「F-EVENT-06」
+PASS MD 含关键口径「F-DUE-07」
+PASS MD 含关键口径「CONDITIONAL_PASS_WITH_GAPS」
+PASS MD 含关键口径「子智能体独立复核」
+PASS MD 含关键口径「P209_V2SPLIT_PATCH_PASS」
+PASS MD 含关键口径「P-204 relearn」
+PASS MD 含关键口径「P-201 dueQueue」
+PASS MD 含关键口径「P-200 不给 P-209 验收」
+PASS MD 含关键口径「0 行/0 题」
+RESULT PASS 43/43
+
+## check-p200-topic-interop-console.mjs
+PASS schema v0.1 + generatedAt ISO
+PASS 边界声明：只读汇总、不写 201-210、P-209 独立只读
+PASS 汇总：8 专题/6 总线/13 路由/端到端 0/13/六科 0/6/10 共用键/65 缺口
+PASS 状态缺失 0 + 状态回执缺失 0
+PASS 8 个专题卡：P-201..P-210 中 8 个（无 P-202/P-207），P-209 标外部
+PASS 每专题有状态/提供/消费/缺口/入出路由
+PASS P-209 卡：live state 21:17 + 21:15 回执 + Q6 open + v8 36 断言/multi-partial-v1 + 19 draft/0 verified + 设计稿 required-fix 8 条
+PASS P-209 回执事实：多选修正=true、五步总纲 v0.2/速查卡 v0.3/证据研究 v0.1 存在、v7 页面仍四段=true、其余 140 卡未做=true
+PASS 共用键 10 个：subject/unitId/questionId/examId/cardId/taskId/source/evidenceMode/methodologyStatus/reviewStatus
+PASS questionId 键含 P-401 关系约束与 E_QUESTION_RELATION
+PASS source 键：P-204 relearn / P-201 dueQueue / p209-v8-exam localOnly 禁止写枚举
+PASS evidenceMode 键：只接 auto、self 抛 E_SELF_FALSE
+PASS 6 条总线 + B6 关联 R12；13 路由
+PASS 六科 6 条全 NOT_READY
+PASS 缺口包含 patch-review 8 条 required-fix
+PASS MD 含关键口径「专题能力卡」
+PASS MD 含关键口径「跨专题共用键与口径表」
+PASS MD 含关键口径「六条能力总线」
+PASS MD 含关键口径「专题互通路由」
+PASS MD 含关键口径「六科首学互通矩阵」
+PASS MD 含关键口径「P-209 独立应试专项查询卡」
+PASS MD 含关键口径「缺口清单」
+PASS MD 含关键口径「lookup-p200-topic-interconnect.mjs」
+PASS MD 含关键口径「不是各专题正式状态/验收」
+PASS CLI --stats exit 0 + 关键计数 + P-209 设计稿 required-fix=8
+PASS CLI --topic P-209 exit 0 + 21:17 状态 + 21:15 回执要点 + 设计稿 F-PATH-01/F-RENDER-02 + 36 断言/19 draft
+PASS CLI --route R12 exit 0 + handoff-index-ready + 25 文件
+PASS CLI --key questionId exit 0 + P-401 关系 + GK2026-SX-19
+PASS CLI --bus B6 exit 0 + 应试专项承接总线 + R12
+PASS CLI --gaps P-209 exit 0 + patch-review 缺口
+PASS CLI --search 回炉 exit 0 + 命中 topic/route
+PASS CLI --help exit 0 + 用法
+PASS Skill 草案存在且含 name/description/只读约束
+PASS CLI 未找到专题 exit 1
+RESULT PASS 34/34
+
+## check-design-review.mjs (subagent p209-patch-design-review)
+  PASS 产物四件套存在且 review.json 可解析
+  PASS 输入哈希与 review.json 一致
+  PASS 设计稿含 4 模块路径与 4 处插入点声明
+  PASS 4 个新模块当前不存在（设计稿标注合入时新增）
+  PASS 读取.mjs 插入锚点精确且无 examPack/loadExamPack
+  PASS 编排.mjs 锚点精确且无 examPack/examCardHtml
+  PASS 作战台.mjs 锚点/五区 tablist/网格/今日区精确，且未解构 examCardHtml
+  PASS 组合.mjs 并列 renderBackupEvents 精确，且无 renderExamClient/#p2-exam-root
+  PASS 源码树无新符号；report.json 无 checks/examPatch，内部检查恰 43 项
+  PASS v8 questions.json 数/分/哈希/字段命名与复核一致
+  PASS workspace 路径核对：正式需盘点前缀，隔离包缺 v8
+  PASS P-200 adapter 信封必填字段/拒绝与隔离映射
+  PASS 设计稿未写 sessionId/questionRelations/信封 id（缺口已记录）
+  PASS review.json 发现清单齐全且 findings.md 含最小验收/拿掉不塌
+  PASS 全部只读输入哈希前后不变
+REVIEW PASS 15/15 checks
+
+## lookup --stats
+P-200 专题互通能力查询台 · 2026-12-30T21:19:29+08:00
+专题 8 / 总线 6 / 路由 13 / 端到端 Ready 0/13 / 六科 READY 0/6
+共用键 10 / 缺口记录 65 / 缺失状态 0 / 回执缺失 0
+专题状态：
+  P-201 今日单一调度源 | 进行中 | updatedAt=2026-12-29 | routes out=R01,R10 in=R02,R03
+  P-203 客观题与学习证据 | 待命 | updatedAt=2026-12-30 | routes out=R08,R13 in=—
+  P-204 回炉与次日变化 | 待命 | updatedAt=2026-12-30 | routes out=R02,R09 in=R01,R03,R08
+  P-205 学习节数据互联与深链 | 待命 | updatedAt=2026-12-30 | routes out=R04,R05 in=—
+  P-206 考法结构化 | 已完成 | updatedAt=2026-12-30 | routes out=R06,R07 in=—
+  P-208 阶段包与学习运营 | 进行中 | updatedAt=2026-12-29 | routes out=R03,R11 in=—
+  P-210 六科学习运行 | 进行中 | updatedAt=2026-12-30 | routes out=— in=R04,R07,R09,R10,R11,R13
+  P-209 应试板块（独立应试专项） | 进行中 | updatedAt=2026-12-30T21:17:00+08:00 | routes out=— in=R06,R12
+P-209：open（仅剩 ④ 最小补丁包；21:03 只出设计稿，21:15 回执自述本轮未写补丁代码）；v8=P209_V8_FULLPAPER_PASS 36；19卡 draft=19/verified=0；设计稿 required-fix=8
+
+## lookup --topic P-209
+== P-209 应试板块（独立应试专项） ==
+归属：外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收
+状态：进行中；state.updatedAt=2026-12-30T21:17:00+08:00；lastReceipt=回执/P-209/20261230-应试专项冲刺-应试证据研究与多选判分修正.md（存在=true）
+角色：外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引
+提供：
+  - P-200 侧只读接口索引：4 owner / 25 canonical 文件 / 大小 / SHA-256
+  - P-209 独立专项施工与验收（不在本矩阵核验范围）
+消费：
+  - P-201 todayPlan
+  - P-204 回炉候选
+  - P-206 exam-structured
+  - P-208 stage-pack
+缺口：
+  - P-200 不做 P-209 验收、不写 P-209 文件
+  - P-209 实际消费/验收结果未由本窗核验
+入路由：R06、R12；出路由：无；关联键：subject、questionId、examId、source、evidenceMode、methodologyStatus、reviewStatus
+关键产物：回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json ; 状态/P-209.json
+P-209 状态：state.updatedAt=2026-12-30T21:17:00+08:00；lastReceipt=回执/P-209/20261230-应试专项冲刺-应试证据研究与多选判分修正.md（P-209 应试专项冲刺回执 · 应试证据研究、五步方法论升级与多选部分给分修正）
+P-209 回执要点：multi-partial-v1=true；五步/总纲v0.2=true；v7 页面仍四段=true；其余 140 题方法卡未做=true；本轮仍未写 v2-split 补丁代码
+P-209 v8=P209_V8_FULLPAPER_PASS 36 断言/19 题；方法卡 draft=19/verified=0（p209/method-card/v0.2）
+P-209 设计稿：回执/P-209/20261230-v2split最小补丁包-设计稿-v0.1.md；designOnly=true；required-fix=8
+  [required-fix-before-patch] F-PATH-01 设计稿 M1 的 v8 数据路径少了 v2-split workspace 前缀
+  [verified] F-BASE-01 设计稿的 v2-split 插入文件与源码锚点均存在
+  [verified] F-BASE-02 4 个新模块文件在 v2-split 当前均不存在（设计稿为新增文件）
+  [verified] F-BASE-03 组合.mjs 实际是 renderClientScript 返回拼接串，追加 renderExamClient 应在返回表达式中
+  [verified] F-V8-01 v8 19 题数据形状与分值：19 题/150 分，客观 14 题 73 分，主观 5 题 77 分，scoringMode 四类
+  [required-fix-before-patch] F-V8-02 设计稿 M2 不得把 5 道主观自评当自动判分送入 P-203
+  [verified] F-ADAPTER-01 P-200 适配器可接收 v8 客观错题草约：P-203 信封六键/refs/evidenceMode=auto/self=false/result=wrong 全合法
+  [required-fix-before-patch] F-ADAPTER-02 v8 19 题只有 1 条 fixture 题关系可用：全量投影必需 P-401 正式题关系
+  [verified] F-ADAPTER-03 P-204/P-201 source 枚举投影安全：P-204=relearn、P-201=dueQueue；p209-v8-exam 只留在 localOnly
+  [required-fix-before-patch] F-ACCEPT-01 设计稿验收清单未给可复跑脚本路径：需在补丁包内新增 验收-补丁包.mjs（或等价）并输出 P209_V2SPLIT_PATCH_PASS
+  [required-fix-before-patch] F-RENDER-02 子智能体复核 F02（模板插入点/参数缺口）：`renderWorkbench` 第 1 行解构参数只有 `coverageHtml, essenceStats, meta, methodChips, levelChips, methodRows, qualityReviewHtml, six, qualityStats, talkOptions`，没有 `examCardHtml`。只把 `examCardHtml` 放进 context 不会自动出现在函数作用域，会在模板插值处报 `ReferenceError`。
+  [required-fix-before-patch] F-ROOT-03 子智能体复核 F03（DOM 锚点缺失）：正式 v2-split 全目录不存在 `p2-exam-root`，设计稿也没有给出 `#p2-exam-root` 的静态插入点或说明由 M4 动态创建。只按现稿追加脚本，运行时没有挂载节点。
+  [subagent-advisory] F-REPORT-04 子智能体复核 F04（报告字段/插入点不完整）：当前 `report.json` 是生成物，无 `examPatch`，也无 `checks` 键；`examPatch` 必须在 `源码/报告/报告.mjs` 的 `createReport(context)` 增加字段并由 `写出.mjs` 写出，设计稿的仅 4 个插入点没有列 `报告.mjs`。43 项构建检查实际在 `源码/报告/内部检查.mjs`，不是 `report.json` 内；`report.json` 只能作为产物校验对象。
+  [subagent-advisory] F-V8FIELDS-05 子智能体复核 F05（v8 数据契约命名）：`questions.json` 没有 `meta` 键（元数据在顶层），没有 `sourceHash` 或 `sourceHashes` 字段；实际为顶层 `sourceAudit.sourceHtmlSha256` / `sourceAudit.manifestSha256` 与每题 `sourceHtmlSha256`，另每题有 `source: 'gk2026-hb'`。`meta` 与 `sourceHashes` 都需要 M1 自行组装。
+  [required-fix-before-patch] F-EVENT-06 子智能体复核 F06（P-200 适配器字段缺口）：设计稿没有列全适配器所需字段：信封必须有 `id/ts/kind/refs/value/sessionId`；客观事件还需 `refs.questionId`、`refs.evidenceMode='auto'`、`value.mode`、`value.self=false`、`value.correct:boolean`、`value.result:'correct'|'wrong'`。`adaptAttemptToP203` 还需 `context.id`、`context.sessionId`、`context.questionRelations`（P-401 关系：`subject/secId/typeId/unitId`，可选 `level`/`answerRuleVersion`）。v8 只有 `id/n/kind/type/knowledge/answer/source...`，没有 `secId/typeId/unitId/level`，无法从 v8 自证生成 P-401 关系。
+  [required-fix-before-patch] F-DUE-07 子智能体复核 F07（回炉任务 due 与本地字段边界）：P-200 适配器 `projectP209ReviewTask` 生成的 P-204 `relearnTask.due` 取 `context.today`（任务出现当天，即 2026-12-30），不是 v8 元数据 `reviewDueDate` 的 2026-12-31；2026-12-31 是 P-209 本地 `reviewTask.dueDate`，仅进 `localOnly`。`status/passedAt/nextDue/source` 也只留在 `localOnly`；`nextDue` 由 ReviewEngine 派生，P-204/P-201 不接收外部状态写入。另外 `projectP209ReviewTask` 要求本地 `reasonCode='R2_RELEARN'` 与非空 `questionIds`，按 `questionRelations` 的 `unitId` 分组，输出 P-201 item 的 `reasonCode:'R2'`、`source:'dueQueue'`。
+  [subagent-advisory] F-QTYPE-08 子复核 F08 的题型描述与 v8 实际不一致：应为 Q1—Q8 单选、Q9—Q11 多选、Q12—Q14 填空、Q15—Q19 解答
+
+## lookup --key questionId
+== 共用键 questionId：题号 ==
+值：SX-4-4 候选客观题ID、GK2026-SX-01 … GK2026-SX-19
+生产：P-203 客观题候选25；P-209 v8 19题整卷；P-401 题关系映射
+消费：P-203 证据信封 refs.questionId；P-204 questionIds；P-209 reviewTask
+约束：P-200 adapter 必须提供 P-401 关系（subject/secId/typeId/unitId/level）；fixture 3 条不是正式映射；缺关系 E_QUESTION_RELATION
+证据：回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs; 回执/P-209/隔离试跑/v8-数学19题整卷/questions.json
+
+## lookup --route R12
+== R12 P-200 → P-209 ==
+能力：P-201/P-204/P-206/P-208 → P-209 接口协作只读索引
+阶段：handoff-index-ready；端到端 Ready：NO
+证据：
+  - P-200→P-209 接口协作索引：owners=P-201/P-204/P-206/P-208，files=25，missing=0
+  - check-p200-p209-interface-index.mjs 实跑 PASS 133/133
+阻塞：
+  - P-209 已划归独立应试专项；P-200 不做 P-209 验收
+  - P-209 实际消费结果未由本窗核验

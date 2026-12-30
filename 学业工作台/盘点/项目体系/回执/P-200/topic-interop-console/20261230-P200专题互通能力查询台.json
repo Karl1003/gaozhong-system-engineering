@@ -1,0 +1,2060 @@
+{
+  "schema": "shouzhong/p200/topic-interop-console/v0.1",
+  "generatedAt": "2026-12-30T21:19:29+08:00",
+  "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.1）",
+  "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
+  "baseMatrix": {
+    "path": "回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json",
+    "exists": true,
+    "bytes": 41092,
+    "sha256": "3b532f2debbb523a4e92329b3322a25ab4102029064b9d257eeee6b9b06cc9e2",
+    "generatedAt": "2026-12-30T20:05:17+08:00",
+    "version": "P-200 专题数据信息能力互通矩阵",
+    "summary": {
+      "topicsTotal": 8,
+      "managedTopicsTotal": 7,
+      "externalTopicsTotal": 1,
+      "busesTotal": 6,
+      "routesTotal": 13,
+      "routesEndToEndReady": 0,
+      "routeStages": {
+        "contract-sample": 2,
+        "candidate": 2,
+        "partial": 1,
+        "consumer-pending": 1,
+        "provider-ready": 1,
+        "proposal-only": 1,
+        "blocked": 2,
+        "pending-adoption": 2,
+        "handoff-index-ready": 1
+      },
+      "sixSubjectsTotal": 6,
+      "sixSubjectsReady": 0,
+      "p205Whole": {
+        "available": 24,
+        "repair": 25,
+        "waiting": 1,
+        "none": 14,
+        "total": 64
+      },
+      "p205SixSectionSubset": {
+        "available": 21,
+        "repair": 17,
+        "waiting": 1,
+        "none": 13,
+        "total": 52
+      },
+      "p208CoveredSections": [
+        "SX",
+        "WL"
+      ],
+      "p206Exam": {
+        "totalRecords": 825,
+        "slices": 7896,
+        "templateParts": 1796,
+        "textBlocks": 40293,
+        "missingPlaceholders": 218
+      },
+      "p203Candidates": 25,
+      "p204Relearn": {
+        "passed": 89,
+        "failed": 0,
+        "total": 89,
+        "realNextDay": false
+      },
+      "p208StagePack": {
+        "schema": "workbench/stage-pack/v0.1",
+        "coveredSections": [
+          "SX",
+          "WL"
+        ],
+        "flatSections": [
+          "SX",
+          "WL",
+          "HX",
+          "SW"
+        ],
+        "slice": "SX-4-4",
+        "units": 2,
+        "nextUnit": "SX-4-5"
+      },
+      "checks": {
+        "P-201-check": 0,
+        "P-205-check": 0,
+        "P-206-check": 0,
+        "P-208-check": 0,
+        "P-200-P209-interface-check": 0
+      }
+    }
+  },
+  "sourceSnapshots": {
+    "p209Collab": {
+      "path": "回执/P-200/p209-collab/20261230-P200-P209对接协作台.json",
+      "exists": true,
+      "bytes": 53730,
+      "sha256": "3bae01e20f117e8b6a1700ec33f1365cf55561c8c33502b2b13ffdb4cbedbc6d"
+    },
+    "p209PatchReview": {
+      "path": "回执/P-200/p209-patch-review/20261230-P200-P209最小补丁包接入审查.json",
+      "exists": true,
+      "bytes": 43346,
+      "sha256": "b7d1eee16df919b67bae90eb473c9825e8182e4f6f4621ce4f672c0c30e61704"
+    }
+  },
+  "summary": {
+    "topicsTotal": 8,
+    "busesTotal": 6,
+    "routesTotal": 13,
+    "routesEndToEndReady": 0,
+    "sixSubjectsReady": 0,
+    "sixSubjectsTotal": 6,
+    "sharedKeysTotal": 10,
+    "gapsTotal": 65,
+    "liveStatesMissing": [],
+    "liveStateReceiptMissing": [],
+    "p209StateUpdatedAt": "2026-12-30T21:17:00+08:00",
+    "p209ReceiptBytes": 10300
+  },
+  "topics": [
+    {
+      "id": "P-201",
+      "name": "今日单一调度源",
+      "ownership": "P-200 直属专题（本窗只读引用）",
+      "role": "生产今日计划契约/校验（todayPlan v0.4）",
+      "status": "进行中",
+      "stateUpdatedAt": "2026-12-29",
+      "stateLastReceipt": "回执/P-201/20261229-P201契约v0.4-空窗日emptyState.md",
+      "stateLastReceiptExists": true,
+      "nextActionHead": "v0.4 已发布：空窗日 items=[]&&deferred=[] 须带 emptyState（reason 枚举 NO_NEXT_UNIT_SINGLE_SLICE/ALL_DONE/NO_ELIGIBLE_TASK，title/message 非空，nextStep 可选）；非空窗日不得带 emptyState；全顺延日规则不变；check-today-plan PASS（5 示例+4 反向对照）。下一棒：P-204 第六棒切 v",
+      "canonical": [
+        {
+          "path": "回执/P-201/todayPlan-contract-v0.4.md",
+          "kind": "contract",
+          "version": "v0.4"
+        },
+        {
+          "path": "回执/P-201/check-today-plan.mjs",
+          "kind": "validator"
+        },
+        {
+          "path": "回执/P-201/todayPlan.example.json",
+          "kind": "example"
+        }
+      ],
+      "provides": [
+        "todayPlan v0.4 契约与校验（items/minutes 同数、分源、deferred、空窗日 emptyState）",
+        "source=phasePack 的 R4 新单元承接样例",
+        "六科今日链演练的 todayPlan 接入位"
+      ],
+      "consumes": [
+        "P-208 stage-pack：slice/units/nextUnit（候选 phasePack 来源）",
+        "P-204 回炉结果：R1/R2/R3/R4 候选项"
+      ],
+      "gaps": [
+        "P-204 第六棒尚未切 v0.4 严格口径复跑（P-201 nextAction）",
+        "P-208/P-201 五科补丁正式采用 PENDING 0/2",
+        "六科今日链演练 PASS 6/6，但正式落卡仍 0/6"
+      ],
+      "outgoingRoutes": [
+        "R01",
+        "R10"
+      ],
+      "incomingRoutes": [
+        "R02",
+        "R03"
+      ],
+      "relatedKeys": [
+        "subject",
+        "unitId",
+        "taskId",
+        "source"
+      ]
+    },
+    {
+      "id": "P-203",
+      "name": "客观题与学习证据",
+      "ownership": "P-200 直属专题（父级验收通过；用户归档不排活）",
+      "role": "生产客观题候选与 E04/E05 证据接口向量",
+      "status": "待命",
+      "stateUpdatedAt": "2026-12-30",
+      "stateLastReceipt": "回执/P-203/20261229-第六棒-候选参考实现-回执.md",
+      "stateLastReceiptExists": true,
+      "nextActionHead": "父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。",
+      "canonical": [
+        {
+          "path": "回执/P-203/sx44-objective-samples-20plus.json",
+          "kind": "candidate-samples",
+          "status": "candidate-pending-review"
+        },
+        {
+          "path": "回执/P-203/e04-e05-vectors.json",
+          "kind": "vectors"
+        },
+        {
+          "path": "回执/P-203/objective-attempt-接口示例.md",
+          "kind": "interface-example"
+        }
+      ],
+      "provides": [
+        "SX-4-4 客观题候选 25 道（candidate-pending-review，非 active）",
+        "E04 判分写入 objective_attempt / E05 证据向量",
+        "P-204 回炉路径的 evidence 输入样例"
+      ],
+      "consumes": [
+        "教材原题/题库候选（P-401/P-402/内容线）"
+      ],
+      "gaps": [
+        "25 道候选未合入 active（归 P-401/主线）",
+        "E04/E05 应用接入、E06、4 项 L1 代码边界未闭",
+        "P-210 六科 active 客观题均为 0"
+      ],
+      "outgoingRoutes": [
+        "R08",
+        "R13"
+      ],
+      "incomingRoutes": [],
+      "relatedKeys": [
+        "subject",
+        "questionId",
+        "evidenceMode"
+      ]
+    },
+    {
+      "id": "P-204",
+      "name": "回炉与次日变化",
+      "ownership": "P-200 直属专题（父级验收通过；用户归档不排活）",
+      "role": "生产回炉规则候选、次日变化联调结果与真实次日证据位",
+      "status": "待命",
+      "stateUpdatedAt": "2026-12-30",
+      "stateLastReceipt": "回执/P-204/20261229-第五棒-合入交接与v02联调-回执.md",
+      "stateLastReceiptExists": true,
+      "nextActionHead": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。",
+      "canonical": [
+        {
+          "path": "回执/P-204/check-relearn-path-result.json",
+          "kind": "check-result"
+        },
+        {
+          "path": "回执/P-204/check-p204-todayplan-v02-result.json",
+          "kind": "check-result"
+        }
+      ],
+      "provides": [
+        "回炉路径检查结果 89/89（fail 0）",
+        "todayPlan v0.2 联调 11/11（H 场景）",
+        "P-208 R4_NEW_UNIT→P-201 phasePack 的消费样例"
+      ],
+      "consumes": [
+        "P-203 客观题候选与 evidence 接口样例",
+        "P-201 todayPlan 契约（验于 v0.2，待切 v0.4）",
+        "P-208 stage-pack v0.1（nextUnit/slice）"
+      ],
+      "gaps": [
+        "真实次日证据：待核：未取到真实次日证据",
+        "未合入 P-401/主线",
+        "P-204 已归档不排活；P-201 v0.4 严格口径尚待复跑"
+      ],
+      "outgoingRoutes": [
+        "R02",
+        "R09"
+      ],
+      "incomingRoutes": [
+        "R01",
+        "R03",
+        "R08"
+      ],
+      "relatedKeys": [
+        "unitId",
+        "questionId",
+        "taskId",
+        "source"
+      ]
+    },
+    {
+      "id": "P-205",
+      "name": "学习节数据互联与深链",
+      "ownership": "P-200 直属专题（父级验收通过；用户归档不排活）",
+      "role": "生产学习节 unitId→工具/实验/资源深链映射",
+      "status": "待命",
+      "stateUpdatedAt": "2026-12-30",
+      "stateLastReceipt": "回执/P-205/20261229-第七棒-正式v1.1落盘回执.md",
+      "stateLastReceiptExists": true,
+      "nextActionHead": "父级验收收口（2026-12-30）：通过（正式 v1.1 静态一致性），缺口=运行态点击/截图、26 条待修待接、P-302 消费；2026-12-30 按用户归档决定不再排活。",
+      "canonical": [
+        {
+          "path": "回执/P-205/unitId-targetId-map.v1.1.json",
+          "kind": "mapping",
+          "version": "v1.1"
+        },
+        {
+          "path": "回执/P-205/check-merged-v1.1.mjs",
+          "kind": "validator"
+        },
+        {
+          "path": "回执/P-205/20261229-第七棒-正式v1.1落盘回执.md",
+          "kind": "receipt"
+        }
+      ],
+      "provides": [
+        "全量 v1.1：64 条 / 7 节（可用 24、待修 25、待接 1、无配套 14）",
+        "六科首学节子集：52 条（可用 21、待修 17、待接 1、无配套 13）",
+        "每条 link 的 status/clickable/owner/evidence/clickCondition"
+      ],
+      "consumes": [
+        "应用/data/labs.js、resources.js、工具索引、section-labs.json 等目标存在性源"
+      ],
+      "gaps": [
+        "运行态点击/截图未验",
+        "全量 26 条待修待接（六科首学子集 18 条：待修 17 + 待接 1）",
+        "P-302 消费未闭"
+      ],
+      "outgoingRoutes": [
+        "R04",
+        "R05"
+      ],
+      "incomingRoutes": [],
+      "relatedKeys": [
+        "unitId"
+      ]
+    },
+    {
+      "id": "P-206",
+      "name": "考法结构化",
+      "ownership": "P-200 直属专题（已完成）",
+      "role": "生产 content/knowledge/exam-structured 只读派生（825 条）",
+      "status": "已完成",
+      "stateUpdatedAt": "2026-12-30",
+      "stateLastReceipt": "回执/P-200/20261230-P206回填29条执行回执.md",
+      "stateLastReceiptExists": true,
+      "nextActionHead": "P-206 已完成（父级验收 + 回填 29 条 + 重建 check 60/60，E01—E06 全完成）。后续应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线，不再在本项目排活。",
+      "canonical": [
+        {
+          "path": "content/knowledge/exam-structured/meta.json",
+          "kind": "manifest"
+        },
+        {
+          "path": "content/knowledge/exam-structured/schema.v0.2.json",
+          "kind": "schema"
+        },
+        {
+          "path": "回执/P-206/demo-825-report.json",
+          "kind": "demo-report"
+        }
+      ],
+      "provides": [
+        "考法结构全量 825 条（六科 819 + unassigned 6）",
+        "slices=7896 / templateParts=1796 / 文本块=40293",
+        "按题型切片、角度、步骤、母题、易错与例题的只读考法结构"
+      ],
+      "consumes": [
+        "内容/知识卡（回填区已解冻；源卡 gsrc 不改）"
+      ],
+      "gaps": [
+        "应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线",
+        "六节题卡映射 0 已确认 / 12 examId 候选 proposed"
+      ],
+      "outgoingRoutes": [
+        "R06",
+        "R07"
+      ],
+      "incomingRoutes": [],
+      "relatedKeys": [
+        "subject",
+        "cardId"
+      ]
+    },
+    {
+      "id": "P-208",
+      "name": "阶段包与学习运营",
+      "ownership": "P-200 直属专题（本窗只读引用）",
+      "role": "生产阶段包契约 v0.1（scope/weekPlan/slice/units/nextUnit）",
+      "status": "进行中",
+      "stateUpdatedAt": "2026-12-29",
+      "stateLastReceipt": "回执/P-208/20261229-P208契约v0.1-更新回执.md",
+      "stateLastReceiptExists": true,
+      "nextActionHead": "阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线",
+      "canonical": [
+        {
+          "path": "回执/P-208/stage-pack.schema.v0.1.json",
+          "kind": "schema",
+          "version": "v0.1"
+        },
+        {
+          "path": "回执/P-208/stage-pack.example.v0.1.json",
+          "kind": "example",
+          "version": "workbench/stage-pack/v0.1"
+        },
+        {
+          "path": "回执/P-208/check-stage-pack-v01.mjs",
+          "kind": "validator"
+        }
+      ],
+      "provides": [
+        "阶段包 scope（core/safe 节）",
+        "slice（当前节）与 units（2 件）",
+        "nextUnit 与 firstTask（R4_NEW_UNIT 的 phasePack 来源）"
+      ],
+      "consumes": [
+        "学习节/内容节清单与用户阶段信息"
+      ],
+      "gaps": [
+        "当前示例 scope 仅覆盖 SX/WL（YW/YY/HX/SW 为空）",
+        "P-208/P-201 五科补丁正式采用 PENDING 0/2",
+        "正式六科落卡 0/6"
+      ],
+      "outgoingRoutes": [
+        "R03",
+        "R11"
+      ],
+      "incomingRoutes": [],
+      "relatedKeys": [
+        "subject",
+        "unitId"
+      ]
+    },
+    {
+      "id": "P-210",
+      "name": "六科学习运行",
+      "ownership": "P-200 统筹项目群（P-211—P-216 只读汇总）",
+      "role": "六科首学运行的总承接与验收位（P-211 语文 / P-212 数学 / P-213 英语 / P-214 物理 / P-215 化学 / P-216 生物）",
+      "status": "进行中",
+      "stateUpdatedAt": "2026-12-30",
+      "stateLastReceipt": "回执/P-210/20261229-P210-六科样板对账表.md",
+      "stateLastReceiptExists": true,
+      "nextActionHead": "六科首棒复核已切正式 v1.1 口径（六节 links=52 可用21/待修17/待接1/无配套13；九面54有据52/缺口2）；六科 §4 学习节运行卡正式 v1.0 派工包已备（回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/，check-dispatch-pack PASS 6/6）；落卡用 p210-landing-gates/land-",
+      "canonical": [
+        {
+          "path": "回执/P-200/p210-release-board/20261230-P210六科首学放行板.json",
+          "kind": "release-board"
+        },
+        {
+          "path": "回执/P-200/proposals/20261230-P210六科接口缺口关闭清单.md",
+          "kind": "interface-gap-closeout"
+        },
+        {
+          "path": "状态/P-210.json",
+          "kind": "state"
+        }
+      ],
+      "provides": [
+        "六科逐科首学放行判定、blockers、nextActions",
+        "六科首学节清单（YW-1-1 / SX-4-4 / YY-0-2 / WL-3-4 / HX-1-2 / SW-1-2）",
+        "六科今日链演练与正式采用状态"
+      ],
+      "consumes": [
+        "P-201 todayPlan",
+        "P-203 active 客观题/evidence",
+        "P-204 回炉",
+        "P-205 深链",
+        "P-206 题卡映射",
+        "P-208 阶段包"
+      ],
+      "gaps": [
+        "六科正式落卡 0/6、release ready 0/6",
+        "needs-repair 30 条待 P-402/P-401",
+        "active 客观题 0；exam chain 0/6；题卡映射 0 已确认"
+      ],
+      "outgoingRoutes": [],
+      "incomingRoutes": [
+        "R04",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R13"
+      ],
+      "relatedKeys": [
+        "unitId",
+        "cardId"
+      ]
+    },
+    {
+      "id": "P-209",
+      "name": "应试板块（独立应试专项）",
+      "ownership": "外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收",
+      "role": "外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引",
+      "status": "进行中",
+      "stateUpdatedAt": "2026-12-30T21:17:00+08:00",
+      "stateLastReceipt": "回执/P-209/20261230-应试专项冲刺-应试证据研究与多选判分修正.md",
+      "stateLastReceiptExists": true,
+      "nextActionHead": "下一棒：①给 v7 补第五步“回顾/校准”交互（错因/复测入口），或按用户队列先扩化学 19 题方法卡（答案已齐）再生物/英语/语文，物理先核 14 题答案（缺第7题）；②已有题可用化后再上网找题（同转化器、同四核、同方法卡规范，不编题）；③按总装 20:28 ④ 出可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张“今日应试”卡，不新增一级导航），只写补丁包与合入说明，未验收不覆盖 v2-split、不改应用",
+      "canonical": [
+        {
+          "path": "回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
+          "kind": "handoff-index"
+        },
+        {
+          "path": "状态/P-209.json",
+          "kind": "external-state"
+        }
+      ],
+      "provides": [
+        "P-200 侧只读接口索引：4 owner / 25 canonical 文件 / 大小 / SHA-256",
+        "P-209 独立专项施工与验收（不在本矩阵核验范围）"
+      ],
+      "consumes": [
+        "P-201 todayPlan",
+        "P-204 回炉候选",
+        "P-206 exam-structured",
+        "P-208 stage-pack"
+      ],
+      "gaps": [
+        "P-200 不做 P-209 验收、不写 P-209 文件",
+        "P-209 实际消费/验收结果未由本窗核验"
+      ],
+      "outgoingRoutes": [],
+      "incomingRoutes": [
+        "R06",
+        "R12"
+      ],
+      "relatedKeys": [
+        "subject",
+        "questionId",
+        "examId",
+        "source",
+        "evidenceMode",
+        "methodologyStatus",
+        "reviewStatus"
+      ]
+    }
+  ],
+  "sharedKeys": [
+    {
+      "key": "subject",
+      "meaning": "学科代码",
+      "values": [
+        "SX",
+        "WL",
+        "HX",
+        "SW",
+        "YW",
+        "YY",
+        "unassigned",
+        "(空串)"
+      ],
+      "producers": [
+        "P-206 exam-structured 六科文件",
+        "P-209 题库转化",
+        "P-201/P-208 阶段包"
+      ],
+      "consumers": [
+        "P-200 adapter SUBJECTS",
+        "P-203 证据信封 refs.subject",
+        "P-206 考法卡 subject"
+      ],
+      "constraint": "P-200 adapter SUBJECTS 含空串；P-206 unassigned 6 条不当六科；P-203 refs.subject 必须是 SUBJECTS 内值",
+      "evidence": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs; content/knowledge/exam-structured/meta.json"
+    },
+    {
+      "key": "unitId",
+      "meaning": "学习单元/节 ID（书→单元→节）",
+      "values": [
+        "SX-4-4",
+        "SX-4-5",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2",
+        "HX-1-2",
+        "SW-1-2"
+      ],
+      "producers": [
+        "P-205 unitId-targetId-map",
+        "P-208 stage-pack slice/nextUnit",
+        "P-201 todayPlan"
+      ],
+      "consumers": [
+        "P-204 relearnTask.taskId=<unitId>-relearn",
+        "P-210 六科首学",
+        "P-200 adapter"
+      ],
+      "constraint": "adapter 取 relation.unitId 或 relation.secId；P-204 taskId 必须 unitId + \"-relearn\"",
+      "evidence": "回执/P-205/unitId-targetId-map.v1.1.json; 回执/P-208/stage-pack.example.v0.1.json"
+    },
+    {
+      "key": "questionId",
+      "meaning": "题号",
+      "values": [
+        "SX-4-4 候选客观题ID",
+        "GK2026-SX-01 … GK2026-SX-19"
+      ],
+      "producers": [
+        "P-203 客观题候选25",
+        "P-209 v8 19题整卷",
+        "P-401 题关系映射"
+      ],
+      "consumers": [
+        "P-203 证据信封 refs.questionId",
+        "P-204 questionIds",
+        "P-209 reviewTask"
+      ],
+      "constraint": "P-200 adapter 必须提供 P-401 关系（subject/secId/typeId/unitId/level）；fixture 3 条不是正式映射；缺关系 E_QUESTION_RELATION",
+      "evidence": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs; 回执/P-209/隔离试跑/v8-数学19题整卷/questions.json"
+    },
+    {
+      "key": "examId",
+      "meaning": "试卷/整卷 ID",
+      "values": [
+        "GK2026-SX",
+        "其它 P-209 整卷"
+      ],
+      "producers": [
+        "P-209 整卷"
+      ],
+      "consumers": [
+        "P-209 本地状态 / P-200 adapter localOnly"
+      ],
+      "constraint": "P-200 adapter 把 examId 放 localOnly，并列入 droppedUnregistered；不写入 P-203 信封 refs",
+      "evidence": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs"
+    },
+    {
+      "key": "cardId",
+      "meaning": "P-206 考法卡/知识卡 ID",
+      "values": [
+        "SX-...",
+        "WL-...",
+        "SW-GN-130 等"
+      ],
+      "producers": [
+        "P-206 exam-structured 825 条"
+      ],
+      "consumers": [
+        "P-206→P-210 题卡映射提案（12 examId proposed）",
+        "P-200 R4 供给包候选（accepted:false）"
+      ],
+      "constraint": "P-206 825 知识卡 ≠ P-209 163 真题覆盖；题卡映射 0 确认；候选卡不得直接当方法卡工具",
+      "evidence": "content/knowledge/exam-structured/meta.json; 回执/P-200/p210-release-board/20261230-P210六科首学放行板.json"
+    },
+    {
+      "key": "taskId",
+      "meaning": "学习任务 ID",
+      "values": [
+        "<unitId>-relearn",
+        "P-201 todayPlan item.taskId"
+      ],
+      "producers": [
+        "P-204 relearnTask",
+        "P-201 todayPlan"
+      ],
+      "consumers": [
+        "P-201 todayPlan",
+        "P-204 回炉队列"
+      ],
+      "constraint": "P-200 adapter 只投影 R2_RELEARN；P-204 source=relearn、P-201 source=dueQueue",
+      "evidence": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs"
+    },
+    {
+      "key": "source",
+      "meaning": "任务/项目来源枚举（分域）",
+      "values": [
+        "P-204: relearn",
+        "P-201: dueQueue / phasePack",
+        "P-209 本地: p209-v8-exam 仅 localOnly"
+      ],
+      "producers": [
+        "P-204",
+        "P-201",
+        "P-209 本地"
+      ],
+      "consumers": [
+        "P-201 todayPlan",
+        "P-204 回炉队列"
+      ],
+      "constraint": "禁止把 p209-v8-exam 写进 P-204/P-201 的 source 枚举；P-200 adapter 会投影为 relearn/dueQueue",
+      "evidence": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs; 回执/P-209/20261230-v2split最小补丁包-设计稿-v0.1.md §六"
+    },
+    {
+      "key": "evidenceMode",
+      "meaning": "证据模式",
+      "values": [
+        "auto",
+        "self"
+      ],
+      "producers": [
+        "P-209 草约事件"
+      ],
+      "consumers": [
+        "P-203 证据信封 refs.evidenceMode"
+      ],
+      "constraint": "P-200 adapter 只接 auto；self:true 客观草约抛 E_SELF_FALSE；主观自评留本地，不走 P-203 auto",
+      "evidence": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs; 回执/P-200/p209-patch-review/20261230-P200-P209最小补丁包接入审查.json"
+    },
+    {
+      "key": "methodologyStatus",
+      "meaning": "P-209 真题方法卡状态词表",
+      "values": [
+        "pending-deep-card",
+        "needs-answer-verification",
+        "method-card-drafted",
+        "method-card-reviewed",
+        "method-card-repair"
+      ],
+      "producers": [
+        "P-209 题库转化 conversion-report"
+      ],
+      "consumers": [
+        "P-209 方法卡/整卷",
+        "P-200 协作台只读快照"
+      ],
+      "constraint": "有卡≠已核：method-card-drafted 19 全 draft；禁止用 283 导引方法名/819 卡名子串自动填充",
+      "evidence": "回执/P-209/20261230-P209-P200对接回传-Q1-Q4与适配器自检.md"
+    },
+    {
+      "key": "reviewStatus",
+      "meaning": "方法卡复核状态",
+      "values": [
+        "draft",
+        "verified",
+        "needs-repair"
+      ],
+      "producers": [
+        "P-209 方法卡 schema p209/method-card/v0.2"
+      ],
+      "consumers": [
+        "P-209 v7 方法卡",
+        "P-200 p209-method-supply 只读形状检查"
+      ],
+      "constraint": "当前 19 张数学方法卡全 draft、verified=0；P-200 不替 P-209 改状态",
+      "evidence": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json"
+    }
+  ],
+  "buses": [
+    {
+      "id": "B1",
+      "name": "今日计划总线",
+      "path": "P-208 / P-204 → P-201 todayPlan v0.4 → P-210 六科今日链",
+      "status": "contract-and-rehearsal-pass / adoption-pending",
+      "evidence": [
+        "P-201 check PASS（5 示例 + 4 反向对照）",
+        "P-204 todayPlan v0.2 联调 11/11",
+        "六科今日链演练 PASS 6/6、正式采用 PENDING"
+      ],
+      "blockers": [
+        "P-204 未切 v0.4 严格口径复跑",
+        "五科补丁正式采用 PENDING 0/2",
+        "六科落卡 0/6"
+      ],
+      "next": "P-208/P-201 owner 采用五科补丁；六科窗口落卡；P-401/主线合入",
+      "relatedRoutes": [
+        "R01",
+        "R02",
+        "R03",
+        "R10",
+        "R11"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "证据与回炉总线",
+      "path": "P-203 objective_attempt/evidence → P-204 回炉 → P-201 todayPlan / P-210",
+      "status": "candidate-and-controlled-only",
+      "evidence": [
+        "P-203 25 道候选（candidate-pending-review）",
+        "P-204 check-relearn-path 89/89（注入/控制测试）",
+        "realNextDay 未取到真实次日证据"
+      ],
+      "blockers": [
+        "25 道候选未合入 active",
+        "六科 active 客观题 0",
+        "无真实次日证据"
+      ],
+      "next": "P-402/P-401 修 30 条+合入 active；真实次日取证后复跑 P-204",
+      "relatedRoutes": [
+        "R08",
+        "R09",
+        "R13"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "学习节深链总线",
+      "path": "P-205 unitId→targetId v1.1 → P-210 六科首学 / P-302 消费",
+      "status": "static-partial / runtime-and-consumer-pending",
+      "evidence": [
+        "全量 64 条 = 可用 24 / 待修 25 / 待接 1 / 无配套 14",
+        "六科首学子集 52 条 = 可用 21 / 待修 17 / 待接 1 / 无配套 13",
+        "check-merged-v1.1.mjs exit 0"
+      ],
+      "blockers": [
+        "18 条六节待修/待接（全量 26 条）",
+        "运行态点击/截图未验",
+        "P-302 消费未闭"
+      ],
+      "next": "P-205/主线修 17 待修+1 待接并补运行态点击；P-302 消费回执",
+      "relatedRoutes": [
+        "R04",
+        "R05"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "考法/题卡总线",
+      "path": "P-206 exam-structured 825 → P-300/P-401/P-209 导出；P-206→P-210 题卡映射提案",
+      "status": "provider-ready / mapping-proposal-only",
+      "evidence": [
+        "meta：825 条、7896 slices、1796 templateParts",
+        "check-exam-structured：825/825，文本块=40293，超阈值 0，缺失占位 218",
+        "P-210 放行板：6 条提案 / 12 examId 全 proposed"
+      ],
+      "blockers": [
+        "题卡映射 0 已确认 / 12 候选",
+        "六科 exam chain 0/6、active 客观题 0",
+        "应用接入归 P-300/P-401 主线"
+      ],
+      "next": "P-206/P-300 复核题卡提案；P-300/P-401 完成应用接入与题级映射登记",
+      "relatedRoutes": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "阶段包总线",
+      "path": "P-208 stage-pack v0.1 → P-201/P-204 / P-210 六科",
+      "status": "contract-sample-pass / adoption-pending",
+      "evidence": [
+        "check-stage-pack-v01：slice=SX-4-4，units=2，nextUnit=SX-4-5",
+        "示例 scope 覆盖 SX/WL；YW/YY/HX/SW 为空",
+        "P-208/P-201 五科补丁：--check PENDING 0/2，隔离自测 PASS 13/13"
+      ],
+      "blockers": [
+        "五科补丁未正式采用",
+        "六科落卡 0/6"
+      ],
+      "next": "P-208/P-201 owner 执行 adopt-five-subject-patch.mjs --apply --owner=...；六科窗口落卡",
+      "relatedRoutes": [
+        "R03",
+        "R11"
+      ]
+    },
+    {
+      "id": "B6",
+      "name": "应试专项承接总线",
+      "path": "P-201 / P-204 / P-206 / P-208 → P-200 只读索引 → P-209 独立应试专项",
+      "status": "handoff-index-ready / external-consumption-unverified",
+      "evidence": [
+        "P-200→P-209 接口协作索引：4 owner / 25 文件 / filesMissing 0",
+        "check-p200-p209-interface-index PASS 133/133（4 owner 检查）"
+      ],
+      "blockers": [
+        "P-209 已划归独立应试专项；P-200 不做 P-209 验收、不写 P-209 文件",
+        "P-209 消费结果未由本窗核验"
+      ],
+      "next": "应试专项按索引消费；P-200 仅在接口变更时刷新只读索引",
+      "relatedRoutes": [
+        "R12"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "R01",
+      "from": "P-201",
+      "to": [
+        "P-204"
+      ],
+      "capability": "todayPlan 契约/校验 → 回炉日计划",
+      "stage": "contract-sample",
+      "endToEndReady": false,
+      "evidence": [
+        "回执/P-204/check-p204-todayplan-v02-result.json（11/11，contract=todayPlan-contract-v0.2.md）",
+        "回执/P-201/check-today-plan.mjs 实跑 PASS"
+      ],
+      "blockers": [
+        "P-204 第六棒切 v0.4 严格口径复跑未做（P-201 nextAction）",
+        "P-204 已归档不排活；合入归 P-401/主线"
+      ]
+    },
+    {
+      "id": "R02",
+      "from": "P-204",
+      "to": [
+        "P-201"
+      ],
+      "capability": "回炉结果 → todayPlan v0.2 候选联调",
+      "stage": "candidate",
+      "endToEndReady": false,
+      "evidence": [
+        "回执/P-204/check-p204-todayplan-v02-result.json（11/11）",
+        "回执/P-204/check-relearn-path-result.json（89/89，控制/注入测试）"
+      ],
+      "blockers": [
+        "无真实次日证据",
+        "未合入主线"
+      ]
+    },
+    {
+      "id": "R03",
+      "from": "P-208",
+      "to": [
+        "P-201",
+        "P-204"
+      ],
+      "capability": "stage-pack v0.1 slice/units/nextUnit → todayPlan source=phasePack / R4_NEW_UNIT",
+      "stage": "contract-sample",
+      "endToEndReady": false,
+      "evidence": [
+        "check-stage-pack-v01.mjs PASS：slice=SX-4-4 units=2 nextUnit=SX-4-5",
+        "check-today-plan.mjs PASS：phasePack 示例 items=1 minutes=10/25（R4/phasePack）",
+        "check-p204-todayplan-v02-result.json 11/11：H2_waitingR4 source=phasePack"
+      ],
+      "blockers": [
+        "五科今日链补丁正式采用 PENDING 0/2",
+        "阶段包示例 scope 仅 SX/WL；YW/YY/HX/SW 为空"
+      ]
+    },
+    {
+      "id": "R04",
+      "from": "P-205",
+      "to": [
+        "P-210"
+      ],
+      "capability": "学习节深链映射（六科首学节 52 条）",
+      "stage": "partial",
+      "endToEndReady": false,
+      "evidence": [
+        "P-205 v1.1 六节子集：总 52，可用 21，待修 17，待接 1，无配套 13",
+        "check-merged-v1.1.mjs 实跑 exit 0"
+      ],
+      "blockers": [
+        "六节 52 条：可用 21 / 待修 17 / 待接 1 / 无配套 13",
+        "运行态点击/截图未验（P-205 状态）",
+        "P-302 消费未闭（P-205 状态）"
+      ]
+    },
+    {
+      "id": "R05",
+      "from": "P-205",
+      "to": [
+        "P-302"
+      ],
+      "capability": "学习节上下文深链消费（学习节→工具/实验/资源）",
+      "stage": "consumer-pending",
+      "endToEndReady": false,
+      "evidence": [
+        "回执/P-205/20261229-第七棒-正式v1.1与P-302消费交接.md",
+        "状态/P-205.json nextAction：缺口=运行态点击/截图、26 条待修待接、P-302 消费"
+      ],
+      "blockers": [
+        "P-302 消费未闭",
+        "运行态点击/截图未验"
+      ]
+    },
+    {
+      "id": "R06",
+      "from": "P-206",
+      "to": [
+        "P-300",
+        "P-401",
+        "P-209"
+      ],
+      "capability": "exam-structured 825 条旁挂只读派生（来源考法结构化）",
+      "stage": "provider-ready",
+      "endToEndReady": false,
+      "evidence": [
+        "meta.json totalRecords=825，slices=7896，templateParts=1796",
+        "check-exam-structured.mjs 实跑 exit 0：825/825 文本块=40293 最大块=118 超阈值块=0 缺失占位=218"
+      ],
+      "blockers": [
+        "应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线（P-206 状态）"
+      ]
+    },
+    {
+      "id": "R07",
+      "from": "P-206",
+      "to": [
+        "P-210"
+      ],
+      "capability": "题卡映射（examId → 六节首学题卡）",
+      "stage": "proposal-only",
+      "endToEndReady": false,
+      "evidence": [
+        "P-210 六科首学放行板：6 条提案 / 12 examId / 状态全 proposed / directConfirmed 0"
+      ],
+      "blockers": [
+        "0 已确认 / 12 候选 proposed；待 P-206/P-300 复核"
+      ]
+    },
+    {
+      "id": "R08",
+      "from": "P-203",
+      "to": [
+        "P-204"
+      ],
+      "capability": "SX-4-4 客观题候选 25 道 / E04-E05 证据向量",
+      "stage": "candidate",
+      "endToEndReady": false,
+      "evidence": [
+        "sx44-objective-samples-20plus.json：items=25，status=candidate-pending-review",
+        "check-relearn-path-result.json 89/89（含 e2eP203/e2eP203v2 联调）"
+      ],
+      "blockers": [
+        "25 道候选未合入 active（归 P-401/主线）",
+        "P-210 active 客观题 0"
+      ]
+    },
+    {
+      "id": "R09",
+      "from": "P-204",
+      "to": [
+        "P-210"
+      ],
+      "capability": "真实次日回炉与证据续接",
+      "stage": "blocked",
+      "endToEndReady": false,
+      "evidence": [
+        "check-relearn-path-result.json realNextDay=\"待核：未取到真实次日证据\"",
+        "P-210 放行板：六科 todayChain.adoption 全 PENDING"
+      ],
+      "blockers": [
+        "无真实次日证据",
+        "无 active 客观题",
+        "未合入主线"
+      ]
+    },
+    {
+      "id": "R10",
+      "from": "P-201",
+      "to": [
+        "P-210"
+      ],
+      "capability": "六科今日链 todayPlan 接入",
+      "stage": "pending-adoption",
+      "endToEndReady": false,
+      "evidence": [
+        "P-210 放行板：六科 todayChain.rehearsal 全 PASS、adoption 全 PENDING",
+        "P-200 18:44 五科今日链补丁隔离演练 PASS 6/6（候选层）"
+      ],
+      "blockers": [
+        "P-208/P-201 五科补丁正式采用 PENDING 0/2",
+        "六科今日链演练 PASS 但非正式落卡"
+      ]
+    },
+    {
+      "id": "R11",
+      "from": "P-208",
+      "to": [
+        "P-210"
+      ],
+      "capability": "六科阶段包 scope/weekPlan",
+      "stage": "pending-adoption",
+      "endToEndReady": false,
+      "evidence": [
+        "stage-pack.example.v0.1.json scope 覆盖：SX/WL（示例层）",
+        "P-210 放行板：六科 todayChain.adoption 全 PENDING"
+      ],
+      "blockers": [
+        "五科补丁正式采用 PENDING 0/2",
+        "YW/YY/HX/SW scope 为空（待补丁 adopted）"
+      ]
+    },
+    {
+      "id": "R12",
+      "from": "P-200",
+      "to": [
+        "P-209"
+      ],
+      "capability": "P-201/P-204/P-206/P-208 → P-209 接口协作只读索引",
+      "stage": "handoff-index-ready",
+      "endToEndReady": false,
+      "evidence": [
+        "P-200→P-209 接口协作索引：owners=P-201/P-204/P-206/P-208，files=25，missing=0",
+        "check-p200-p209-interface-index.mjs 实跑 PASS 133/133"
+      ],
+      "blockers": [
+        "P-209 已划归独立应试专项；P-200 不做 P-209 验收",
+        "P-209 实际消费结果未由本窗核验"
+      ]
+    },
+    {
+      "id": "R13",
+      "from": "P-203",
+      "to": [
+        "P-210"
+      ],
+      "capability": "active 客观题证据入口",
+      "stage": "blocked",
+      "endToEndReady": false,
+      "evidence": [
+        "P-210 放行板：六科 activeObjective 全 0",
+        "P-210 needs-repair 30 条（SX 9 / WL 7 / HX 9 / SW 5）待修"
+      ],
+      "blockers": [
+        "active 客观题 0（六科全）",
+        "needs-repair 30 条待 P-402/P-401 修复"
+      ]
+    }
+  ],
+  "sixSubjects": [
+    {
+      "projectId": "P-211",
+      "subjectName": "语文",
+      "subjectCode": "YW",
+      "sectionId": "YW-1-1",
+      "sectionTitle": "沁园春·长沙",
+      "releaseVerdict": "NOT_READY",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "p205Links": {
+        "total": 4,
+        "available": 1,
+        "repair": 0,
+        "waiting": 0,
+        "none": 3
+      },
+      "p208StagePackScope": {
+        "core": [],
+        "safe": [],
+        "inScope": false
+      },
+      "p201TodayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "p203Evidence": {
+        "activeObjective": 0,
+        "activeNonObjective": 0,
+        "questionMap": {
+          "total": 0,
+          "active": 0,
+          "needsRepair": 0,
+          "quarantined": 0
+        }
+      },
+      "p206QuestionCardProposal": {
+        "records": 1,
+        "examIds": 1,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-211 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-211 并交落卡回执",
+        "无 needs-repair；需 P-402/P-401 为准入样例题补 active 客观题或确认无客观题放行口径",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-212",
+      "subjectName": "数学",
+      "subjectCode": "SX",
+      "sectionId": "SX-4-4",
+      "sectionTitle": "4.4 对数函数",
+      "releaseVerdict": "NOT_READY",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "p205Links": {
+        "total": 5,
+        "available": 2,
+        "repair": 2,
+        "waiting": 1,
+        "none": 0
+      },
+      "p208StagePackScope": {
+        "core": [
+          "SX-4-4"
+        ],
+        "safe": [
+          "SX-4-5"
+        ],
+        "inScope": true
+      },
+      "p201TodayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "p203Evidence": {
+        "activeObjective": 0,
+        "activeNonObjective": 29,
+        "questionMap": {
+          "total": 38,
+          "active": 29,
+          "needsRepair": 9,
+          "quarantined": 0
+        }
+      },
+      "p206QuestionCardProposal": {
+        "records": 1,
+        "examIds": 3,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "needs-repair 9 条待 P-402/P-401 补答案/解析",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-212 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-212 并交落卡回执",
+        "P-402/P-401 用 repair-assist 原文定位包修 9 条（本包已定位 9/9）",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-213",
+      "subjectName": "英语",
+      "subjectCode": "YY",
+      "sectionId": "YY-0-2",
+      "sectionTitle": "Reading and Thinking",
+      "releaseVerdict": "NOT_READY",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "p205Links": {
+        "total": 4,
+        "available": 0,
+        "repair": 0,
+        "waiting": 0,
+        "none": 4
+      },
+      "p208StagePackScope": {
+        "core": [],
+        "safe": [],
+        "inScope": false
+      },
+      "p201TodayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "p203Evidence": {
+        "activeObjective": 0,
+        "activeNonObjective": 0,
+        "questionMap": {
+          "total": 0,
+          "active": 0,
+          "needsRepair": 0,
+          "quarantined": 0
+        }
+      },
+      "p206QuestionCardProposal": {
+        "records": 1,
+        "examIds": 2,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-213 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-213 并交落卡回执",
+        "无 needs-repair；需 P-402/P-401 为准入样例题补 active 客观题或确认无客观题放行口径",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-214",
+      "subjectName": "物理",
+      "subjectCode": "WL",
+      "sectionId": "WL-3-4",
+      "sectionTitle": "4 力的合成和分解",
+      "releaseVerdict": "NOT_READY",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "p205Links": {
+        "total": 10,
+        "available": 3,
+        "repair": 4,
+        "waiting": 0,
+        "none": 3
+      },
+      "p208StagePackScope": {
+        "core": [
+          "WL-3-4"
+        ],
+        "safe": [],
+        "inScope": true
+      },
+      "p201TodayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "p203Evidence": {
+        "activeObjective": 0,
+        "activeNonObjective": 0,
+        "questionMap": {
+          "total": 7,
+          "active": 0,
+          "needsRepair": 7,
+          "quarantined": 0
+        }
+      },
+      "p206QuestionCardProposal": {
+        "records": 1,
+        "examIds": 2,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "needs-repair 7 条待 P-402/P-401 补答案/解析",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-214 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-214 并交落卡回执",
+        "P-402/P-401 用 repair-assist 原文定位包修 7 条（本包已定位 7/7）",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-215",
+      "subjectName": "化学",
+      "subjectCode": "HX",
+      "sectionId": "HX-1-2",
+      "sectionTitle": "第二节 离子反应",
+      "releaseVerdict": "NOT_READY",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "p205Links": {
+        "total": 16,
+        "available": 9,
+        "repair": 6,
+        "waiting": 0,
+        "none": 1
+      },
+      "p208StagePackScope": {
+        "core": [],
+        "safe": [],
+        "inScope": false
+      },
+      "p201TodayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "p203Evidence": {
+        "activeObjective": 0,
+        "activeNonObjective": 0,
+        "questionMap": {
+          "total": 9,
+          "active": 0,
+          "needsRepair": 9,
+          "quarantined": 0
+        }
+      },
+      "p206QuestionCardProposal": {
+        "records": 1,
+        "examIds": 2,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "needs-repair 9 条待 P-402/P-401 补答案/解析",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-215 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-215 并交落卡回执",
+        "P-402/P-401 用 repair-assist 原文定位包修 9 条（本包已定位 9/9）",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    },
+    {
+      "projectId": "P-216",
+      "subjectName": "生物",
+      "subjectCode": "SW",
+      "sectionId": "SW-1-2",
+      "sectionTitle": "第2节 细胞的多样性和统一性",
+      "releaseVerdict": "NOT_READY",
+      "landing": {
+        "verdict": "PENDING_LANDING",
+        "ok": false,
+        "cardStatus": "PENDING_CARD",
+        "receiptStatus": "PENDING_RECEIPT",
+        "errorCount": 7
+      },
+      "p205Links": {
+        "total": 13,
+        "available": 6,
+        "repair": 5,
+        "waiting": 0,
+        "none": 2
+      },
+      "p208StagePackScope": {
+        "core": [],
+        "safe": [],
+        "inScope": false
+      },
+      "p201TodayChain": {
+        "rehearsal": "PASS",
+        "adoption": "PENDING"
+      },
+      "p203Evidence": {
+        "activeObjective": 0,
+        "activeNonObjective": 0,
+        "questionMap": {
+          "total": 5,
+          "active": 0,
+          "needsRepair": 5,
+          "quarantined": 0
+        }
+      },
+      "p206QuestionCardProposal": {
+        "records": 1,
+        "examIds": 2,
+        "statuses": [
+          "proposed"
+        ],
+        "directConfirmed": 0
+      },
+      "blockers": [
+        "学习节运行卡未落盘（PENDING_LANDING）",
+        "needs-repair 5 条待 P-402/P-401 补答案/解析",
+        "active 客观题 0（无客观证据入口）",
+        "P-208/P-201 五科今日链采用 PENDING 0/2",
+        "exam chain 未通/no questionId 映射",
+        "题卡映射 1 条全 proposed（reviewed 0，directHit 0）"
+      ],
+      "nextActions": [
+        "由 P-216 窗口按 p210-acceptance-gate/P210-ACCEPTANCE-RUNBOOK.md 先跑 land-six-subject.mjs --check，再 --apply --subject=P-216 并交落卡回执",
+        "P-402/P-401 用 repair-assist 原文定位包修 5 条（本包已定位 5/5）",
+        "P-208/P-201 owner 采用五科今日链补丁（自测/演练已 PASS，正式仍 PENDING）",
+        "P-206/P-300 复核题卡映射契约提案（当前 6/6 全 proposed）"
+      ]
+    }
+  ],
+  "p209": {
+    "status": "进行中",
+    "stateUpdatedAt": "2026-12-30T21:17:00+08:00",
+    "lastReceipt": "回执/P-209/20261230-应试专项冲刺-应试证据研究与多选判分修正.md",
+    "lastReceiptMeta": {
+      "path": "回执/P-209/20261230-应试专项冲刺-应试证据研究与多选判分修正.md",
+      "exists": true,
+      "bytes": 10300,
+      "sha256": "552781e00a380e14f7f712b9397772b0250194ddfc4cb98fa062ee119530c54e"
+    },
+    "lastReceiptTitle": "P-209 应试专项冲刺回执 · 应试证据研究、五步方法论升级与多选部分给分修正",
+    "q1": "closed",
+    "q2": "answered",
+    "q3": "answered",
+    "q4": "closed",
+    "q5": "closed",
+    "q6": "open（仅剩 ④ 最小补丁包；21:03 只出设计稿，21:15 回执自述本轮未写补丁代码）",
+    "q7": "open（可选 CSV）",
+    "q8": "open（draft→verified 复核计划）",
+    "methodCards": {
+      "total": 19,
+      "draft": 19,
+      "verified": 0,
+      "schema": "p209/method-card/v0.2",
+      "shapeConforming": "19/19"
+    },
+    "v8": {
+      "verdict": "P209_V8_FULLPAPER_PASS",
+      "assertions": "36",
+      "questions": 19,
+      "totalScore": 150,
+      "objectiveScore": 73,
+      "subjectiveScore": 77,
+      "mergedIntoSplit": false,
+      "multiPartialRule": true
+    },
+    "docs": {
+      "outlineV02Exists": true,
+      "quickCardV03Exists": true,
+      "evidenceV01Exists": true,
+      "fiveStepOnlyDoc": true
+    },
+    "receiptFacts": {
+      "multiPartialFixed": true,
+      "fiveStep": true,
+      "v8Assertions": "36",
+      "v7PageStillFourStages": true,
+      "remaining140Cards": true
+    },
+    "patchDesign": {
+      "path": "回执/P-209/20261230-v2split最小补丁包-设计稿-v0.1.md",
+      "bytes": 6554,
+      "sha256": "2c9c8696cefea84d6c459df4b839dc23383d600d58ae8841cbb0634a524ca7d5",
+      "designOnly": true,
+      "requiredFixCount": 8,
+      "findings": [
+        {
+          "id": "F-PATH-01",
+          "severity": "required-fix-before-patch",
+          "title": "设计稿 M1 的 v8 数据路径少了 v2-split workspace 前缀"
+        },
+        {
+          "id": "F-BASE-01",
+          "severity": "verified",
+          "title": "设计稿的 v2-split 插入文件与源码锚点均存在"
+        },
+        {
+          "id": "F-BASE-02",
+          "severity": "verified",
+          "title": "4 个新模块文件在 v2-split 当前均不存在（设计稿为新增文件）"
+        },
+        {
+          "id": "F-BASE-03",
+          "severity": "verified",
+          "title": "组合.mjs 实际是 renderClientScript 返回拼接串，追加 renderExamClient 应在返回表达式中"
+        },
+        {
+          "id": "F-V8-01",
+          "severity": "verified",
+          "title": "v8 19 题数据形状与分值：19 题/150 分，客观 14 题 73 分，主观 5 题 77 分，scoringMode 四类"
+        },
+        {
+          "id": "F-V8-02",
+          "severity": "required-fix-before-patch",
+          "title": "设计稿 M2 不得把 5 道主观自评当自动判分送入 P-203"
+        },
+        {
+          "id": "F-ADAPTER-01",
+          "severity": "verified",
+          "title": "P-200 适配器可接收 v8 客观错题草约：P-203 信封六键/refs/evidenceMode=auto/self=false/result=wrong 全合法"
+        },
+        {
+          "id": "F-ADAPTER-02",
+          "severity": "required-fix-before-patch",
+          "title": "v8 19 题只有 1 条 fixture 题关系可用：全量投影必需 P-401 正式题关系"
+        },
+        {
+          "id": "F-ADAPTER-03",
+          "severity": "verified",
+          "title": "P-204/P-201 source 枚举投影安全：P-204=relearn、P-201=dueQueue；p209-v8-exam 只留在 localOnly"
+        },
+        {
+          "id": "F-ACCEPT-01",
+          "severity": "required-fix-before-patch",
+          "title": "设计稿验收清单未给可复跑脚本路径：需在补丁包内新增 验收-补丁包.mjs（或等价）并输出 P209_V2SPLIT_PATCH_PASS"
+        },
+        {
+          "id": "F-RENDER-02",
+          "severity": "required-fix-before-patch",
+          "title": "子智能体复核 F02（模板插入点/参数缺口）：`renderWorkbench` 第 1 行解构参数只有 `coverageHtml, essenceStats, meta, methodChips, levelChips, methodRows, qualityReviewHtml, six, qualityStats, talkOptions`，没有 `examCardHtml`。只把 `examCardHtml` 放进 context 不会自动出现在函数作用域，会在模板插值处报 `ReferenceError`。"
+        },
+        {
+          "id": "F-ROOT-03",
+          "severity": "required-fix-before-patch",
+          "title": "子智能体复核 F03（DOM 锚点缺失）：正式 v2-split 全目录不存在 `p2-exam-root`，设计稿也没有给出 `#p2-exam-root` 的静态插入点或说明由 M4 动态创建。只按现稿追加脚本，运行时没有挂载节点。"
+        },
+        {
+          "id": "F-REPORT-04",
+          "severity": "subagent-advisory",
+          "title": "子智能体复核 F04（报告字段/插入点不完整）：当前 `report.json` 是生成物，无 `examPatch`，也无 `checks` 键；`examPatch` 必须在 `源码/报告/报告.mjs` 的 `createReport(context)` 增加字段并由 `写出.mjs` 写出，设计稿的仅 4 个插入点没有列 `报告.mjs`。43 项构建检查实际在 `源码/报告/内部检查.mjs`，不是 `report.json` 内；`report.json` 只能作为产物校验对象。"
+        },
+        {
+          "id": "F-V8FIELDS-05",
+          "severity": "subagent-advisory",
+          "title": "子智能体复核 F05（v8 数据契约命名）：`questions.json` 没有 `meta` 键（元数据在顶层），没有 `sourceHash` 或 `sourceHashes` 字段；实际为顶层 `sourceAudit.sourceHtmlSha256` / `sourceAudit.manifestSha256` 与每题 `sourceHtmlSha256`，另每题有 `source: 'gk2026-hb'`。`meta` 与 `sourceHashes` 都需要 M1 自行组装。"
+        },
+        {
+          "id": "F-EVENT-06",
+          "severity": "required-fix-before-patch",
+          "title": "子智能体复核 F06（P-200 适配器字段缺口）：设计稿没有列全适配器所需字段：信封必须有 `id/ts/kind/refs/value/sessionId`；客观事件还需 `refs.questionId`、`refs.evidenceMode='auto'`、`value.mode`、`value.self=false`、`value.correct:boolean`、`value.result:'correct'|'wrong'`。`adaptAttemptToP203` 还需 `context.id`、`context.sessionId`、`context.questionRelations`（P-401 关系：`subject/secId/typeId/unitId`，可选 `level`/`answerRuleVersion`）。v8 只有 `id/n/kind/type/knowledge/answer/source...`，没有 `secId/typeId/unitId/level`，无法从 v8 自证生成 P-401 关系。"
+        },
+        {
+          "id": "F-DUE-07",
+          "severity": "required-fix-before-patch",
+          "title": "子智能体复核 F07（回炉任务 due 与本地字段边界）：P-200 适配器 `projectP209ReviewTask` 生成的 P-204 `relearnTask.due` 取 `context.today`（任务出现当天，即 2026-12-30），不是 v8 元数据 `reviewDueDate` 的 2026-12-31；2026-12-31 是 P-209 本地 `reviewTask.dueDate`，仅进 `localOnly`。`status/passedAt/nextDue/source` 也只留在 `localOnly`；`nextDue` 由 ReviewEngine 派生，P-204/P-201 不接收外部状态写入。另外 `projectP209ReviewTask` 要求本地 `reasonCode='R2_RELEARN'` 与非空 `questionIds`，按 `questionRelations` 的 `unitId` 分组，输出 P-201 item 的 `reasonCode:'R2'`、`source:'dueQueue'`。"
+        },
+        {
+          "id": "F-QTYPE-08",
+          "severity": "subagent-advisory",
+          "title": "子复核 F08 的题型描述与 v8 实际不一致：应为 Q1—Q8 单选、Q9—Q11 多选、Q12—Q14 填空、Q15—Q19 解答"
+        }
+      ]
+    },
+    "externalBoundary": "P-209 为独立应试专项；P-200 只读索引与适配器协作，不写 P-209 文件，不做 P-209 验收"
+  },
+  "gaps": [
+    {
+      "topic": "P-201",
+      "scope": "topic",
+      "text": "P-204 第六棒尚未切 v0.4 严格口径复跑（P-201 nextAction）"
+    },
+    {
+      "topic": "P-201",
+      "scope": "topic",
+      "text": "P-208/P-201 五科补丁正式采用 PENDING 0/2"
+    },
+    {
+      "topic": "P-201",
+      "scope": "topic",
+      "text": "六科今日链演练 PASS 6/6，但正式落卡仍 0/6"
+    },
+    {
+      "topic": "P-203",
+      "scope": "topic",
+      "text": "25 道候选未合入 active（归 P-401/主线）"
+    },
+    {
+      "topic": "P-203",
+      "scope": "topic",
+      "text": "E04/E05 应用接入、E06、4 项 L1 代码边界未闭"
+    },
+    {
+      "topic": "P-203",
+      "scope": "topic",
+      "text": "P-210 六科 active 客观题均为 0"
+    },
+    {
+      "topic": "P-204",
+      "scope": "topic",
+      "text": "真实次日证据：待核：未取到真实次日证据"
+    },
+    {
+      "topic": "P-204",
+      "scope": "topic",
+      "text": "未合入 P-401/主线"
+    },
+    {
+      "topic": "P-204",
+      "scope": "topic",
+      "text": "P-204 已归档不排活；P-201 v0.4 严格口径尚待复跑"
+    },
+    {
+      "topic": "P-205",
+      "scope": "topic",
+      "text": "运行态点击/截图未验"
+    },
+    {
+      "topic": "P-205",
+      "scope": "topic",
+      "text": "全量 26 条待修待接（六科首学子集 18 条：待修 17 + 待接 1）"
+    },
+    {
+      "topic": "P-205",
+      "scope": "topic",
+      "text": "P-302 消费未闭"
+    },
+    {
+      "topic": "P-206",
+      "scope": "topic",
+      "text": "应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线"
+    },
+    {
+      "topic": "P-206",
+      "scope": "topic",
+      "text": "六节题卡映射 0 已确认 / 12 examId 候选 proposed"
+    },
+    {
+      "topic": "P-208",
+      "scope": "topic",
+      "text": "当前示例 scope 仅覆盖 SX/WL（YW/YY/HX/SW 为空）"
+    },
+    {
+      "topic": "P-208",
+      "scope": "topic",
+      "text": "P-208/P-201 五科补丁正式采用 PENDING 0/2"
+    },
+    {
+      "topic": "P-208",
+      "scope": "topic",
+      "text": "正式六科落卡 0/6"
+    },
+    {
+      "topic": "P-210",
+      "scope": "topic",
+      "text": "六科正式落卡 0/6、release ready 0/6"
+    },
+    {
+      "topic": "P-210",
+      "scope": "topic",
+      "text": "needs-repair 30 条待 P-402/P-401"
+    },
+    {
+      "topic": "P-210",
+      "scope": "topic",
+      "text": "active 客观题 0；exam chain 0/6；题卡映射 0 已确认"
+    },
+    {
+      "topic": "P-209",
+      "scope": "topic",
+      "text": "P-200 不做 P-209 验收、不写 P-209 文件"
+    },
+    {
+      "topic": "P-209",
+      "scope": "topic",
+      "text": "P-209 实际消费/验收结果未由本窗核验"
+    },
+    {
+      "topic": "R01",
+      "scope": "route",
+      "text": "P-204 第六棒切 v0.4 严格口径复跑未做（P-201 nextAction）",
+      "from": "P-201",
+      "to": [
+        "P-204"
+      ]
+    },
+    {
+      "topic": "R01",
+      "scope": "route",
+      "text": "P-204 已归档不排活；合入归 P-401/主线",
+      "from": "P-201",
+      "to": [
+        "P-204"
+      ]
+    },
+    {
+      "topic": "R02",
+      "scope": "route",
+      "text": "无真实次日证据",
+      "from": "P-204",
+      "to": [
+        "P-201"
+      ]
+    },
+    {
+      "topic": "R02",
+      "scope": "route",
+      "text": "未合入主线",
+      "from": "P-204",
+      "to": [
+        "P-201"
+      ]
+    },
+    {
+      "topic": "R03",
+      "scope": "route",
+      "text": "五科今日链补丁正式采用 PENDING 0/2",
+      "from": "P-208",
+      "to": [
+        "P-201",
+        "P-204"
+      ]
+    },
+    {
+      "topic": "R03",
+      "scope": "route",
+      "text": "阶段包示例 scope 仅 SX/WL；YW/YY/HX/SW 为空",
+      "from": "P-208",
+      "to": [
+        "P-201",
+        "P-204"
+      ]
+    },
+    {
+      "topic": "R04",
+      "scope": "route",
+      "text": "六节 52 条：可用 21 / 待修 17 / 待接 1 / 无配套 13",
+      "from": "P-205",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R04",
+      "scope": "route",
+      "text": "运行态点击/截图未验（P-205 状态）",
+      "from": "P-205",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R04",
+      "scope": "route",
+      "text": "P-302 消费未闭（P-205 状态）",
+      "from": "P-205",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R05",
+      "scope": "route",
+      "text": "P-302 消费未闭",
+      "from": "P-205",
+      "to": [
+        "P-302"
+      ]
+    },
+    {
+      "topic": "R05",
+      "scope": "route",
+      "text": "运行态点击/截图未验",
+      "from": "P-205",
+      "to": [
+        "P-302"
+      ]
+    },
+    {
+      "topic": "R06",
+      "scope": "route",
+      "text": "应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线（P-206 状态）",
+      "from": "P-206",
+      "to": [
+        "P-300",
+        "P-401",
+        "P-209"
+      ]
+    },
+    {
+      "topic": "R07",
+      "scope": "route",
+      "text": "0 已确认 / 12 候选 proposed；待 P-206/P-300 复核",
+      "from": "P-206",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R08",
+      "scope": "route",
+      "text": "25 道候选未合入 active（归 P-401/主线）",
+      "from": "P-203",
+      "to": [
+        "P-204"
+      ]
+    },
+    {
+      "topic": "R08",
+      "scope": "route",
+      "text": "P-210 active 客观题 0",
+      "from": "P-203",
+      "to": [
+        "P-204"
+      ]
+    },
+    {
+      "topic": "R09",
+      "scope": "route",
+      "text": "无真实次日证据",
+      "from": "P-204",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R09",
+      "scope": "route",
+      "text": "无 active 客观题",
+      "from": "P-204",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R09",
+      "scope": "route",
+      "text": "未合入主线",
+      "from": "P-204",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R10",
+      "scope": "route",
+      "text": "P-208/P-201 五科补丁正式采用 PENDING 0/2",
+      "from": "P-201",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R10",
+      "scope": "route",
+      "text": "六科今日链演练 PASS 但非正式落卡",
+      "from": "P-201",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R11",
+      "scope": "route",
+      "text": "五科补丁正式采用 PENDING 0/2",
+      "from": "P-208",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R11",
+      "scope": "route",
+      "text": "YW/YY/HX/SW scope 为空（待补丁 adopted）",
+      "from": "P-208",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R12",
+      "scope": "route",
+      "text": "P-209 已划归独立应试专项；P-200 不做 P-209 验收",
+      "from": "P-200",
+      "to": [
+        "P-209"
+      ]
+    },
+    {
+      "topic": "R12",
+      "scope": "route",
+      "text": "P-209 实际消费结果未由本窗核验",
+      "from": "P-200",
+      "to": [
+        "P-209"
+      ]
+    },
+    {
+      "topic": "R13",
+      "scope": "route",
+      "text": "active 客观题 0（六科全）",
+      "from": "P-203",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "R13",
+      "scope": "route",
+      "text": "needs-repair 30 条待 P-402/P-401 修复",
+      "from": "P-203",
+      "to": [
+        "P-210"
+      ]
+    },
+    {
+      "topic": "B1",
+      "scope": "bus",
+      "text": "P-204 未切 v0.4 严格口径复跑"
+    },
+    {
+      "topic": "B1",
+      "scope": "bus",
+      "text": "五科补丁正式采用 PENDING 0/2"
+    },
+    {
+      "topic": "B1",
+      "scope": "bus",
+      "text": "六科落卡 0/6"
+    },
+    {
+      "topic": "B2",
+      "scope": "bus",
+      "text": "25 道候选未合入 active"
+    },
+    {
+      "topic": "B2",
+      "scope": "bus",
+      "text": "六科 active 客观题 0"
+    },
+    {
+      "topic": "B2",
+      "scope": "bus",
+      "text": "无真实次日证据"
+    },
+    {
+      "topic": "B3",
+      "scope": "bus",
+      "text": "18 条六节待修/待接（全量 26 条）"
+    },
+    {
+      "topic": "B3",
+      "scope": "bus",
+      "text": "运行态点击/截图未验"
+    },
+    {
+      "topic": "B3",
+      "scope": "bus",
+      "text": "P-302 消费未闭"
+    },
+    {
+      "topic": "B4",
+      "scope": "bus",
+      "text": "题卡映射 0 已确认 / 12 候选"
+    },
+    {
+      "topic": "B4",
+      "scope": "bus",
+      "text": "六科 exam chain 0/6、active 客观题 0"
+    },
+    {
+      "topic": "B4",
+      "scope": "bus",
+      "text": "应用接入归 P-300/P-401 主线"
+    },
+    {
+      "topic": "B5",
+      "scope": "bus",
+      "text": "五科补丁未正式采用"
+    },
+    {
+      "topic": "B5",
+      "scope": "bus",
+      "text": "六科落卡 0/6"
+    },
+    {
+      "topic": "B6",
+      "scope": "bus",
+      "text": "P-209 已划归独立应试专项；P-200 不做 P-209 验收、不写 P-209 文件"
+    },
+    {
+      "topic": "B6",
+      "scope": "bus",
+      "text": "P-209 消费结果未由本窗核验"
+    },
+    {
+      "topic": "P-209",
+      "scope": "patch-review",
+      "text": "21:03 最小补丁包设计稿需修 8 条 required-fix：主审查 4 条（F-PATH-01 workspace 前缀缺失、F-V8-02 主观 5 题不得进 auto、F-ADAPTER-02 全量 19 题关系未给、F-ACCEPT-01 验收脚本未落盘）+ 子复核高优 4 条（F-RENDER-02 renderWorkbench 未解构 examCardHtml、F-ROOT-03 无 #p2-exam-root 锚点、F-EVENT-06 草约事件缺 id/sessionId/顶层 evidenceMode 约束、F-DUE-07 本地 dueDate 与 P-204 due=today 混淆）；另有 3 条子复核 advisory"
+    }
+  ],
+  "lookupExamples": [
+    "node 学业工作台/盘点/项目体系/回执/P-200/topic-interop-console/lookup-p200-topic-interconnect.mjs --stats",
+    "node .../lookup-p200-topic-interconnect.mjs --topic P-209",
+    "node .../lookup-p200-topic-interconnect.mjs --route R12",
+    "node .../lookup-p200-topic-interconnect.mjs --key questionId",
+    "node .../lookup-p200-topic-interconnect.mjs --bus B6",
+    "node .../lookup-p200-topic-interconnect.mjs --gaps P-209",
+    "node .../lookup-p200-topic-interconnect.mjs --search 回炉"
+  ]
+}

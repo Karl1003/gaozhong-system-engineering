@@ -1,8 +1,8 @@
 {
-  "schema": "shouzhong/p200/p209-collab/v0.2",
+  "schema": "shouzhong/p200/p209-collab/v0.3",
   "date": "2026-12-30",
-  "title": "2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧 · v0.2）",
-  "observationWindow": "2026-12-30 20:21 起（v7 为 20:50 构建时快照；P-209 21:00 补落新回执并与状态对齐；构建时快照；Asia/Shanghai）",
+  "title": "2026-12-30 P-200 ↔ P-209 对接协作台（P-200 侧 · v0.3）",
+  "observationWindow": "2026-12-30 20:21 起（v7 为 20:50 构建时快照；21:00 补落回执；21:03 最小补丁包设计稿；21:04 状态快照；构建时快照；Asia/Shanghai）",
   "boundary": {
     "p209Write": false,
     "p200WriteOnly": "回执/P-200/p209-collab/",
@@ -11,15 +11,15 @@
   },
   "p209Snapshot": {
     "state": {
-      "updatedAt": "2026-12-30T21:00:21+08:00",
+      "updatedAt": "2026-12-30T21:04:03+08:00",
       "updatedBy": "应试专项（P-209 独立按需专项 · 数学19题全量方法卡、19题整卷样板与构建确定性修复）",
       "status": "进行中",
       "lastReceipt": "回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md",
       "nextAction": "下一棒：①按总装 20:28 ④ 出可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张「今日应试」卡，不新增一级导航），只写补丁包与合入说明，未验收不覆盖 v2-split、不改应用/content；②方法卡扩科：先化学 19 题（答案已齐）再生物/英语/语文，物理先核 14 题答案（缺第7题）并与 P-401 对账；已有题可用化后再上网找题；③v8 19题整卷可补 P-200 适配器投影（当前 v6 已 12/12）；④GitHub 可达后补推本地提交并回读 origin/main。",
       "source": {
         "path": "状态/P-209.json",
-        "bytes": 26323,
-        "sha256": "e3f166394c71eb25d228e9f7d79a64eaf516e2b19590831b6cc5d17f1b1db10e"
+        "bytes": 26612,
+        "sha256": "5866119edfd648db0926892028baf60ca0e11bf2aef3f8132941b85e2a7da617"
       }
     },
     "dispatch": {
@@ -56,9 +56,9 @@
       "stateDeclaredExists": true,
       "stateDeclaredReceipt": {
         "path": "回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md",
-        "bytes": 7483,
-        "sha256": "4391bf1539e8396630b7927c3a7f2b5af27122dc8cef0f2b1eb9a01acb876ea7",
-        "mtimeObservedCst": "2026-12-30 21:00:15",
+        "bytes": 8899,
+        "sha256": "91082f7287cc2befb79e359d1f1c8bed011f97a4bca4149be45159f02c817371",
+        "mtimeObservedCst": "2026-12-30 21:03:59",
         "title": "P-209 应试专项冲刺回执 · 数学 19 题全量方法卡、19 题整卷样板与构建确定性修复",
         "v7Cards19": true,
         "v8FullPaperPass": true,
@@ -73,14 +73,14 @@
         "indicatesNoFormalMerge": true,
         "minimalPatchPending": true
       },
-      "stateDeclaredUpdatedAt": "2026-12-30T21:00:21+08:00",
+      "stateDeclaredUpdatedAt": "2026-12-30T21:04:03+08:00",
       "oldReceiptUpdatedAtObservation": "2026-12-30 20:51:43 文件 mtime（构建时观察）",
       "title": "P-209 冲刺回执 · 已有试卷题目统一转化 + 做题方法论总纲 v0.1 + v7 方法教练样板",
       "firstRoundNineCardV7Pass": true,
       "hasSecondRound19CardAddendum": true,
       "indicatesNoFormalMerge": true,
       "commitMentioned": "64fe5a3b",
-      "note": "状态文件 2026-12-30 21:00:15 前后已对齐（缺失回执已补齐）：lastReceipt 指向的「回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md」已于 2026-12-30 21:00:15 补落（7483 B），state updatedAt=2026-12-30T21:00:21+08:00；回执自报 v8 19题整卷 P209_V8_FULLPAPER_PASS 34 断言、v7 19/19 卡 schema v0.2 全 draft、构建确定性修复；P-200 只读记录，不作 P-209 验收。"
+      "note": "状态文件 2026-12-30 21:03:59 前后已对齐（缺失回执已补齐）：lastReceipt 指向的「回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md」已于 2026-12-30 21:03:59 补落（8899 B），state updatedAt=2026-12-30T21:04:03+08:00；回执自报 v8 19题整卷 P209_V8_FULLPAPER_PASS 34 断言、v7 19/19 卡 schema v0.2 全 draft、构建确定性修复；P-200 只读记录，不作 P-209 验收。"
     },
     "adapterWorkObservation": {
       "observedAt": "2026-12-30 20:53（构建时；Asia/Shanghai）",
@@ -379,6 +379,83 @@
       ],
       "p200SuggestedFieldsAdoptedByP209": true,
       "p200SuggestedFieldsAdoptionNote": "P-200 于 20:37 建议 reviewStatus/sourceRefs；P-209 20:55 回传 Q4 确认采纳并写入 schema p209/method-card/v0.2（19 张 draft；sourceRefs 38 条）。只记时间先后，不宣称因果，不替代 P-209 契约。"
+    },
+    "patchDesignObservation": {
+      "path": "回执/P-209/20261230-v2split最小补丁包-设计稿-v0.1.md",
+      "bytes": 6554,
+      "sha256": "2c9c8696cefea84d6c459df4b839dc23383d600d58ae8841cbb0634a524ca7d5",
+      "title": "v2-split 最小补丁包设计稿 v0.1（4 独立模块 + 1 张「今日应试」卡）",
+      "designOnly": true,
+      "modules": [
+        {
+          "id": "M1",
+          "name": "应试数据",
+          "file": "源码/应试/数据.mjs",
+          "purpose": "构建期读取 v8 19题整卷/可选 v7 方法卡，校验 sha/题数/分值",
+          "exportApi": "loadExamPack",
+          "existsInV2Split": false,
+          "mentionedInDesign": true
+        },
+        {
+          "id": "M2",
+          "name": "应试判分",
+          "file": "源码/应试/判分.mjs",
+          "purpose": "纯函数判分/归一化/主观自评/诊断",
+          "exportApi": "gradeOne/gradeAll/computeDiagnosis/fillNorm/sortLetters",
+          "existsInV2Split": false,
+          "mentionedInDesign": true
+        },
+        {
+          "id": "M3",
+          "name": "应试存储",
+          "file": "源码/应试/存储.mjs",
+          "purpose": "localStorage p209-exam-state-v1 attempt/errorTypes/reviewTask",
+          "exportApi": "loadState/saveState/makeReviewTask/submitReview",
+          "existsInV2Split": false,
+          "mentionedInDesign": true
+        },
+        {
+          "id": "M4",
+          "name": "应试界面",
+          "file": "源码/应试/界面.mjs",
+          "purpose": "服务端卡片 HTML + 浏览器作答层挂载/事件绑定",
+          "exportApi": "renderExamCard/renderExamClient",
+          "existsInV2Split": false,
+          "mentionedInDesign": true
+        }
+      ],
+      "insertionFiles": [
+        {
+          "file": "源码/数据/读取.mjs",
+          "existsInV2Split": true
+        },
+        {
+          "file": "源码/编排.mjs",
+          "existsInV2Split": true
+        },
+        {
+          "file": "源码/模板/作战台.mjs",
+          "existsInV2Split": true
+        },
+        {
+          "file": "源码/浏览器/组合.mjs",
+          "existsInV2Split": true
+        }
+      ],
+      "anchors": {
+        "overviewGridInSource": true,
+        "overviewZoneIdInSource": true,
+        "todayZoneInSource": true,
+        "selfcheckInSource": true,
+        "designNamesOverviewSelector": true,
+        "designSaysFiveTabs": true
+      },
+      "v8SourceReferenced": true,
+      "mentionsQuizAttemptDraft": true,
+      "mentionsP209SourceEnumForbidden": true,
+      "acceptanceChecklistItems": 8,
+      "nextHopIsolationDir": true,
+      "statesNotMerged": true
     },
     "conversionLedger": {
       "source": {
@@ -1148,8 +1225,8 @@
     {
       "id": "N4",
       "priority": 4,
-      "action": "接口裁决剩余：v2-split 最小补丁包（构建确定性、适配器自检、数学 19 题整卷隔离样板均已回传）",
-      "detail": "20:28 裁决四项：①构建确定性——P-209 21:00 回执称 v6/v7 去掉 new Date，generatedAt 固定，连续两次构建哈希一致；②适配器自检 Q1 20:55 回传 12/12 PASS；③数学 19 题整卷 v8 隔离样板 21:00 回传：19/19 题、150 分、客观 73 / 主观 77、P209_V8_FULLPAPER_PASS 34 断言、4 截图，尚未并入正式 v2-split；④可合入 v2-split 最小补丁包仍未做（回执 §四 自述）。正式 v2-split 0 行/0 题。P-200 只读记录、不做 P-209 验收、不写 v2-split。"
+      "action": "接口裁决剩余：v2-split 最小补丁包（构建确定性、适配器自检、数学 19 题整卷隔离样板、21:03 最小补丁包设计稿均已回传；设计稿≠补丁包）",
+      "detail": "20:28 裁决四项：①构建确定性——P-209 21:00 回执称 v6/v7 去掉 new Date，generatedAt 固定，连续两次构建哈希一致；②适配器自检 Q1 20:55 回传 12/12 PASS；③数学 19 题整卷 v8 隔离样板 21:00 回传：19/19 题、150 分、客观 73 / 主观 77、P209_V8_FULLPAPER_PASS 34 断言、4 截图，尚未并入正式 v2-split；④20:03–21:03 只出了《v2-split 最小补丁包设计稿 v0.1》（4 模块 M1 数据/M2 判分/M3 存储/M4 界面 + 总览/今日同卡；只是设计稿，补丁代码未写、未改 v2-split）；P-209 回执 §四仍自述未做可合入补丁包。正式 v2-split 0 行/0 题。P-200 只读记录、不做 P-209 验收、不写 v2-split。"
     },
     {
       "id": "N5",
@@ -1186,14 +1263,14 @@
     {
       "id": "Q5",
       "status": "closed",
-      "request": "状态回执补齐：P-209 已补落 `回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md`（7483 B，mtime 2026-12-30 21:00:15 CST），state updatedAt=2026-12-30T21:00:21+08:00 对齐；回执自报 v8 数学19题整卷隔离样板 P209_V8_FULLPAPER_PASS 34 断言、v7 19/19 深卡 schema v0.2 全 draft、构建确定性修复；P-200 已只读复核（不验收）",
+      "request": "状态回执补齐：P-209 已补落 `回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md`（8899 B，mtime 2026-12-30 21:03:59 CST），state updatedAt=2026-12-30T21:04:03+08:00 对齐；回执自报 v8 数学19题整卷隔离样板 P209_V8_FULLPAPER_PASS 34 断言、v7 19/19 深卡 schema v0.2 全 draft、构建确定性修复；P-200 已只读复核（不验收）",
       "where": "已回：`回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md`；P-200 只读消费"
     },
     {
       "id": "Q6",
       "status": "open",
-      "request": "20:28 接口裁决剩余项：③ 数学 19 题整卷已由 v8 隔离样板回传（P209_V8_FULLPAPER_PASS 34 断言、v8 21:00 回执；未并入正式 v2-split）；④ 可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张今日应试卡，不新增一级导航）仍待 P-209 下一棒；正式 v2-split 仍 0 行/0 题",
-      "where": "已回 ③：`回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md` §一/§四；④仍 open"
+      "request": "20:28 接口裁决剩余项：③ 数学 19 题整卷已由 v8 隔离样板回传（P209_V8_FULLPAPER_PASS 34 断言、21:00 回执；未并入正式 v2-split）；④ 可合入 v2-split 的最小补丁包（4 独立模块 + 总览/今日 1 张今日应试卡，不新增一级导航）：P-209 21:03 已出《v2-split 最小补丁包设计稿 v0.1》（6554 B，sha256 2c9c8696…；4 模块均为新增未落盘、4 插入文件存在=true；只是设计稿，不是补丁包）；仍待 P-209 下一棒在隔离目录交可运行补丁包与验收，正式 v2-split 仍 0 行/0 题",
+      "where": "已回 ③：`回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md` §一/§四；④设计稿 `回执/P-209/20261230-v2split最小补丁包-设计稿-v0.1.md`（存在，仅设计稿）；补丁包仍 open"
     },
     {
       "id": "Q7",
@@ -1219,11 +1296,11 @@
     "P-203 E04/E05 未实施，refs.evidenceMode/refs.taskId/refs.nodeIds/value.gradedBy/value.answerRuleVersion/value.response 待 P-401/主线登记",
     "P-204 relearn-path 候选未合入应用主线；真实次日回炉未取到",
     "P-401 题级关系/题级方法映射未给；P-206 知识卡与 P-209 真题之间 verified mapping = 0；P-209 Q1 的 3 条题关系仅 fixture、5 题仍 E_QUESTION_RELATION 拒绝",
-    "P-209 21:00 回执已回传 v8 数学 19 题整卷隔离样板（P209_V8_FULLPAPER_PASS 34 断言、19 题/150 分/客观 73/主观 77）；v2-split 最小补丁包仍待 P-209 下一棒；正式 v2-split 合入真题 0 行/0 题；隔离样板 v6 9 题、v7 19 张方法卡 schema v0.2（19/19 形状完全符合，但全为 draft、verified=0）",
+    "P-209 21:00 回执已回传 v8 数学 19 题整卷隔离样板（P209_V8_FULLPAPER_PASS 34 断言、19 题/150 分/客观 73/主观 77）；21:03 只出《v2-split 最小补丁包设计稿 v0.1》（4 模块/4 插入文件存在，设计稿不是补丁包）；可运行最小补丁包仍待 P-209 下一棒；正式 v2-split 合入真题 0 行/0 题；隔离样板 v6 9 题、v7 19 张方法卡 schema v0.2（19/19 形状完全符合，但全为 draft、verified=0）",
     "P-209 题库转化 2738 条中 C 级 666 条可用 0、暂定候选 26；exam-paper 168 条 methodName 全空、methodologyStatus 仍 pending-deep-card；已有深卡 19/168（全数学），其余 149 道无深卡（物理 14 需先核答案）；P-209 回传 Q2 的状态词表/挂载规则尚未回写题库转化数据",
     "P-209 方法库 283 条仅覆盖化学/数学/物理/英语，语文/生物待补；P-206 六科卡名种子 819 条全待核且多为概念名；Q3 已答不并表，可选 20 条候选对账 CSV 尚未导出",
     "P-200 R4 候选：42/168 题有候选、69 链接/52 卡，但 53 条为 ≤3 字低精度风险、较长名仅 16 条，已确认 0；不能自动挂卡",
     "P-209 回传 Q1/Q4 closed、Q2/Q3 answered（20261230-P209-P200对接回传-Q1-Q4与适配器自检.md）；Q5 状态回执缺失 closed（21:00 补落新回执并对齐）；Q6 的 ③数学 19 题整卷隔离样板 已由 v8 回传（P209_V8_FULLPAPER_PASS 34 断言），④v2-split 最小补丁包仍 open",
-    "P-209 状态指向回执已于 21:00 补齐：`回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md`（7483 B，mtime 2026-12-30 21:00:15 CST），state updatedAt=2026-12-30T21:00:21+08:00 对齐；旧 20:42 回执 20:51:43 的「第二轮更正」段保留为历史；21:00 Q5 closed"
+    "P-209 状态指向回执已于 21:00 补齐：`回执/P-209/20261230-应试专项冲刺-数学19题全量方法卡与确定性修复.md`（8899 B，mtime 2026-12-30 21:03:59 CST），state updatedAt=2026-12-30T21:04:03+08:00 对齐；旧 20:42 回执 20:51:43 的「第二轮更正」段保留为历史；21:00 Q5 closed"
   ]
 }

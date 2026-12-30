@@ -51,3 +51,13 @@
 - 镜像 `%SCRATCH%/p57/m` 套补丁后重跑 6 个生成器：8/8 文件含 `__DATA_META__`（每文件 1 行，node --check 通过）；`check-refs` PASS、`check-connect` PASS、`check-actions` FAIL 0、`check-state` FAIL 0、`check-numbers` PASS、`check-policy` PASS。
 - 镜像 `check-render` 报 1 条内容层 FAIL（学科首页·生物起点卡缺继续入口）与 `check-card-brief` 的 SW-C-0998 内容 FAIL：属镜像 content 副本与真实工作区漂移，与「前置 1 行 meta」无关（真实工作区 check-render 仍 PASS）。
 - 剩 C2（12 个）：answer-bank、sections-content、recite-extra、topic-*（9）、tri-bridge；D 批（闸门断言）待 C 全合入后加。
+
+## 6. 第六十二次接力补记：C2（12 文件）与 D（闸门）——M12 五份补丁齐
+
+| 批 | 补丁 | 改什么 | 镜像实跑 |
+| --- | --- | --- | --- |
+| C2 | `batch7/candidate-patch-M12C2-root-data-meta.json`（7 targets） | build-topics.mjs（topic-index、topic-<code> 6 科、topic-tools）+ build-tri-bridge.mjs（tri-bridge）+ extract-sections.mjs（sections-content）+ 手写文件 answer-bank.js、recite-extra.js 各插 1 行 | 重跑 3 个生成器后 12/12 带 `__DATA_META__`；`node --check` 全过 |
+| D | `batch8/candidate-patch-M12D-data-schema-gate.json` | check-generated.mjs 加一行「data 文件含 schema/version（M12）」 | 镜像 PASS `146/146 带 schema/version 或 __DATA_META__`；反例（删 answer-bank 的 meta 行）→ `FAIL 缺 1/146`；check-generated 行数 16→17 |
+
+- 全量：镜像 data 目录 146 文件（143 .js + 3 .json）**146/146** 带 schema/version 或 `__DATA_META__`（A 44 + B 37 + C1 8 + C2 12 + 原有 45）。
+- M12D 必须在 A/B/C1/C2 之后套用；C2 的手写文件（answer-bank、recite-extra）不需要重跑生成器，其余 10 个需重跑 build-topics / build-tri-bridge / extract-sections。

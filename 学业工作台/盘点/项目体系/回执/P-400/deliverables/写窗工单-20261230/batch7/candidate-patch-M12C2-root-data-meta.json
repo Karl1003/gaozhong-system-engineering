@@ -1,0 +1,77 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "M12C2",
+  "from": "法依程式-大项目 冲刺 20261230（P-400）· build-batch7-patches.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装冲刺令 15:10「清队后自查补交剩余写窗工单」：M12 调查分批的 C 批第二批（根目录剩 12 个 data 文件）",
+  "owner": "main线（单写者）",
+  "title": "M12-C2：topic-*（8）+ tri-bridge + sections-content + answer-bank + recite-extra 加 __DATA_META__",
+  "why": "根目录 20 个 data/*.js 缺 schema/version；C1 已交 8 个，本件交剩 12 个（3 个生成器 + 2 个手写文件）",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-topics.mjs",
+      "anchor": "*/\\nwindow.WB_TOPIC_INDEX = ${JSON.stringify(index, null, 2)};",
+      "replace": "*/\\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"topic-index\"]={\"schema\":\"workbench/topic-index/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_TOPIC_INDEX = ${JSON.stringify(index, null, 2)};",
+      "why": "topic-index.js 前置 meta"
+    },
+    {
+      "id": "T2",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-topics.mjs",
+      "anchor": "*/\\nwindow.WB_TOPICS = window.WB_TOPICS || {};\\nwindow.WB_TOPICS[${JSON.stringify(code)}] = ${JSON.stringify(data, null, 2)};",
+      "replace": "*/\\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"topic-${code}\"]={\"schema\":\"workbench/topics/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_TOPICS = window.WB_TOPICS || {};\\nwindow.WB_TOPICS[${JSON.stringify(code)}] = ${JSON.stringify(data, null, 2)};",
+      "why": "topic-<code>.js 前置 meta（6 科）"
+    },
+    {
+      "id": "T3",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-topics.mjs",
+      "anchor": "*/\\nwindow.WB_TOPIC_TOOLS = ${JSON.stringify(topicTools, null, 2)};",
+      "replace": "*/\\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"topic-tools\"]={\"schema\":\"workbench/topic-tools/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_TOPIC_TOOLS = ${JSON.stringify(topicTools, null, 2)};",
+      "why": "topic-tools.js 前置 meta"
+    },
+    {
+      "id": "T4",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/build-tri-bridge.mjs",
+      "anchor": "*/\\nwindow.WB_TRI_BRIDGE = ${JSON.stringify(data, null, 2)};",
+      "replace": "*/\\nwindow.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"tri-bridge\"]={\"schema\":\"workbench/tri-bridge/v1\",\"version\":\"1.0.0\"};\\nwindow.WB_TRI_BRIDGE = ${JSON.stringify(data, null, 2)};",
+      "why": "tri-bridge.js 前置 meta"
+    },
+    {
+      "id": "T5",
+      "op": "replace",
+      "file": "学业工作台/应用/scripts/extract-sections.mjs",
+      "anchor": "const body = 'window.__SECTIONS_CONTENT__=' + JSON.stringify(map) + ';\\n';",
+      "replace": "const body = 'window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"sections-content\"]={\"schema\":\"workbench/sections-content/v1\",\"version\":\"1.0.0\"};\\n' + 'window.__SECTIONS_CONTENT__=' + JSON.stringify(map) + ';\\n';",
+      "why": "sections-content.js 前置 meta"
+    },
+    {
+      "id": "T6",
+      "op": "insert-before",
+      "file": "学业工作台/应用/data/answer-bank.js",
+      "anchor": "window.WB_ANSWER = {",
+      "insert": "window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"answer-bank\"]={\"schema\":\"workbench/answer-bank/v1\",\"version\":\"1.0.0\"};\r\n",
+      "why": "手写数据文件：在 window.WB_ANSWER 之前插一行 meta"
+    },
+    {
+      "id": "T7",
+      "op": "insert-before",
+      "file": "学业工作台/应用/data/recite-extra.js",
+      "anchor": "window.WB_RECITE_EXTRA = {",
+      "insert": "window.__DATA_META__=window.__DATA_META__||{};window.__DATA_META__[\"recite-extra\"]={\"schema\":\"workbench/recite-extra/v1\",\"version\":\"1.0.0\"};\r\n",
+      "why": "手写数据文件：在 window.WB_RECITE_EXTRA 之前插一行 meta"
+    }
+  ],
+  "acceptanceCommands": [
+    "node 学业工作台/应用/scripts/build-topics.mjs",
+    "node 学业工作台/应用/scripts/build-tri-bridge.mjs",
+    "node 学业工作台/应用/scripts/extract-sections.mjs",
+    "node 学业工作台/应用/scripts/check-generated.mjs"
+  ],
+  "rollback": "git revert 该提交并重跑 build-topics / build-tri-bridge / extract-sections；两个手写文件删插入的 1 行",
+  "note": "套补丁后重跑 3 个生成器（不重跑 → check-generated 差 10 个：topic-* 8、tri-bridge、sections-content）；answer-bank / recite-extra 为手写文件，补丁直接插 1 行，不依赖生成器"
+}

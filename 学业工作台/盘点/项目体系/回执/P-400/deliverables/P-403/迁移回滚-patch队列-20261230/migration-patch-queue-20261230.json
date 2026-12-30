@@ -329,12 +329,14 @@
       "owner": "main线",
       "dependsOn": [],
       "acceptanceCommand": "统计 schema 覆盖数上升；check-all FAIL 0",
-      "note": "A/B/C1 三份补丁：M12A build-data.mjs（card-content 44，镜像 44/44）；M12B build-subview.mjs + build-textbook.mjs（subview 37/37）；M12C1 6 个生成器 → 8 个根目录文件（assistant-admission、recitation-policy、figures、card-book、face、engineering-library、card-brief、resources，镜像 8/8 带 __DATA_META__）。剩 C2：answer-bank、sections-content、recite-extra、topic-* 9、tri-bridge（12 个）与 D 批闸门",
+      "note": "五份补丁齐：M12A（card-content 44）、M12B（subview 37）、M12C1（根目录 8）、M12C2（根目录剩 12：topic-* 8、tri-bridge、sections-content、answer-bank、recite-extra）、M12D（check-generated 加「data 文件含 schema/version」断言）。镜像实跑：146/146 文件带 schema/version 或 __DATA_META__；M12D 反例（删 1 行 meta）→ FAIL 缺 1/146",
       "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch5/candidate-patch-M12A-card-content-meta.json",
       "patchFiles": [
         "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch5/candidate-patch-M12A-card-content-meta.json",
         "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch5/candidate-patch-M12B-subview-meta.json",
-        "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch6/candidate-patch-M12C1-root-data-meta.json"
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch6/candidate-patch-M12C1-root-data-meta.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch7/candidate-patch-M12C2-root-data-meta.json",
+        "学业工作台/盘点/项目体系/回执/P-400/deliverables/写窗工单-20261230/batch8/candidate-patch-M12D-data-schema-gate.json"
       ]
     },
     {

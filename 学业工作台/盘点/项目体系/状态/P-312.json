@@ -3,11 +3,11 @@
   "projectId": "P-312",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "巧传成范-大项目（P-300 冲刺 2026-12-30：候选补丁交付并复跑 10/10）",
-  "nextAction": "候选已交（P-300）：回执/P-300/交付/平衡读数候选补丁/candidate-patch-phy-equilibrium.json + check-equilibrium-numbers.draft.mjs（10/10）；应用/zones/lab/phy-equilibrium.js 仍含「0 sin 35」未合入，待主线合入后复验。",
+  "updatedBy": "巧传成范-大项目（P-300 冲刺 2026-12-30：读数补丁已合入复验）",
+  "nextAction": "已合入复验：应用/zones/lab/phy-equilibrium.js:450 setMetric(3,'F 最小值',x.Fmin+' N')，旧「0 sin 35」已消失（grep 计数 0）；G=10、α=35° 理论值 10·sin35°≈5.74 N。下一步：运行态读面板数字复核。",
   "blockedBy": [],
   "focus": [],
-  "lastReceipt": "回执/P-300/20261230-长跑批次收口.md",
+  "lastReceipt": "回执/P-300/20261230-冲刺-P312读数补丁合入复验.md",
   "workItems": [
     {
       "id": "P-312-E01",

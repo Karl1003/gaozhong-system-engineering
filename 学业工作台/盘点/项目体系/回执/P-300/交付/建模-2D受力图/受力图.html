@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二维建模 · 受力分析图样板 v1</title>
+<style>body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f6f7fb;color:#1c2333}
+header{padding:16px 24px;background:#fff;border-bottom:1px solid #cfd6e4}h1{margin:0;font-size:21px}
+main{display:grid;gap:16px;padding:16px 24px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid #cfd6e4;border-radius:12px;padding:14px}h2{margin:0 0 8px;font-size:17px}
+canvas{width:100%;height:300px;display:block;background:#fff}
+.note{font-size:13px;color:#5a6478;margin:6px 0 0}
+.ctl{display:flex;gap:8px;align-items:center;margin:6px 0}.ctl input{flex:1;min-height:44px}.ctl button{min-height:44px;padding:0 14px;border:1px solid #2f6fed;background:#2f6fed;color:#fff;border-radius:8px;font-size:15px}
+.val{font-weight:600;color:#2f6fed}</style></head><body>
+<header><h1>二维建模 · 斜面滑块受力分析图（样板 v1）</h1></header>
+<main>
+<section class="card"><h2>斜面滑块：G / N / f 三力</h2>
+<canvas id="c" width="640" height="600"></canvas>
+<div class="ctl"><label for="th">倾角 θ</label><input id="th" type="range" min="0" max="60" value="30"><button id="go">重置</button></div>
+<p class="note">G=mg=10 N，θ=<span class="val" id="tv">30</span>°；G 分解为 沿斜面 mg·sinθ=<span class="val" id="s">5.00</span> N 与 垂直斜面 mg·cosθ=<span class="val" id="k">8.66</span> N。</p></section>
+<section class="card"><h2>读数表</h2><table id="tb" border="1" cellpadding="4" style="border-collapse:collapse;width:100%;font-size:14px"></table>
+<p class="note">由同一份数据生成；accept.mjs 机检 sin/cos 与读数一致。</p></section>
+</main>
+<script>
+const G=10;
+function calc(th){const r=th*Math.PI/180;return {th,sin:Math.sin(r),cos:Math.cos(r),along:G*Math.sin(r),perp:G*Math.cos(r)};}
+function draw(th){
+ const c=document.getElementById('c'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
+ const r=th*Math.PI/180,ox=70,oy=H-70,L=460;
+ g.strokeStyle='#1c2333';g.lineWidth=3;g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+L*Math.cos(r),oy-L*Math.sin(r));g.stroke();
+ const px=ox+L*0.5*Math.cos(r),py=oy-L*0.5*Math.sin(r);
+ g.save();g.translate(px,py);g.rotate(-r);g.fillStyle='#748ffc';g.fillRect(-45,-38,90,38);g.restore();
+ function arrow(x1,y1,x2,y2,col,lab){g.strokeStyle=col;g.fillStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-12*Math.cos(a-0.4),y2-12*Math.sin(a-0.4));g.lineTo(x2-12*Math.cos(a+0.4),y2-12*Math.sin(a+0.4));g.fill();
+  g.font='15px sans-serif';g.fillText(lab,x2+6,y2-4);}
+ const S=22;
+ arrow(px,py,px,py+G*S,'#d9480f','G=10N');
+ arrow(px,py,px-G*Math.sin(r)*S,py-G*Math.cos(r)*S,'#2f6fed','N');
+ arrow(px,py,px+G*Math.sin(r)*S,py+G*Math.cos(r)*S,'#2f9e44','mg·cosθ');
+ arrow(px,py,px+G*Math.cos(r)*S,py-G*Math.sin(r)*S,'#7048e8','mg·sinθ');
+ g.fillStyle='#5a6478';g.font='15px sans-serif';g.fillText('θ='+th+'°',ox+60,oy-10);
+ const d=calc(th);document.getElementById('tv').textContent=th;document.getElementById('s').textContent=d.along.toFixed(2);document.getElementById('k').textContent=d.perp.toFixed(2);
+ const tb=document.getElementById('tb');tb.innerHTML='<tr><th>θ</th><th>sinθ</th><th>cosθ</th><th>沿斜面/N</th><th>垂直/N</th></tr>'+[0,15,30,45,60].map(t=>{const q=calc(t);return '<tr><td>'+t+'</td><td>'+q.sin.toFixed(3)+'</td><td>'+q.cos.toFixed(3)+'</td><td>'+q.along.toFixed(2)+'</td><td>'+q.perp.toFixed(2)+'</td></tr>';}).join('');
+}
+document.getElementById('th').oninput=e=>draw(+e.target.value);
+document.getElementById('go').onclick=()=>{document.getElementById('th').value=30;draw(30);};
+draw(30);window.__force={calc,draw,G};
+</script></body></html>

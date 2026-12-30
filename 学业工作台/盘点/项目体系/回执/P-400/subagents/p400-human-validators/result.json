@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "scope": "人的系统 / P-406 校验（5 个只读脚本）",
+  "scope": "人的系统 / P-406 校验（6 个只读脚本）",
   "ok": true,
   "rows": [
     {
@@ -35,12 +35,21 @@
       "ok": true,
       "exit": 0,
       "summary": {
-        "passed": 6,
-        "total": 6
+        "passed": 7,
+        "total": 7
       }
     },
     {
       "name": "落盘存储自测",
+      "ok": true,
+      "exit": 0,
+      "summary": {
+        "passed": 12,
+        "total": 12
+      }
+    },
+    {
+      "name": "信号/周报联调自测",
       "ok": true,
       "exit": 0,
       "summary": {

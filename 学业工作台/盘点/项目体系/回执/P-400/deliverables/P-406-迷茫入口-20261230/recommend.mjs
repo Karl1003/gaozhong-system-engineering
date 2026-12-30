@@ -43,6 +43,7 @@ export function recommend(input = {}) {
     cls = null;
   }
   const hit = cls ? map[cls] : null;
+  if (!cls) return { class: null, card: null, psych: null, reason: '精力未见低：先做 02 表 18 问自查，选最像的 1—2 句再走卡', fallback: true };
   return { class: cls, card: hit ? hit.card : null, psych: hit ? hit.psych : null, reason, fallback: false };
 }
 
@@ -55,6 +56,7 @@ if (isMain) {
     ['答案 信息过载×2 → 信息过载 M-06', { answers: ['目标缺失', '信息过载', '信息过载'] }, (r) => r.class === '信息过载' && r.card === 'M-06'],
     ['并列 疲惫+比较 → 疲惫', { answers: ['疲惫', '比较'] }, (r) => r.class === '疲惫' && r.card === 'M-04'],
     ['精力 1 + 答案 比较 → 仍 疲惫', { state: [{ data: { energy: 1 } }], answers: ['比较'] }, (r) => r.class === '疲惫'],
+    ['精力 4 无答案 → 引导自查（不出卡）', { state: [{ data: { energy: 4 } }] }, (r) => r.class === null && r.card === null && r.fallback === true && /自查/.test(r.reason)],
   ];
   let pass = 0;
   for (const [name, input, check] of cases) {

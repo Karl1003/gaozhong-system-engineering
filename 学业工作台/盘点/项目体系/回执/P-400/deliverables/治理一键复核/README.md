@@ -15,7 +15,7 @@
 | `p404-prereq-check/check-prereq.mjs` | P-404 第 9/13/3/15/17 项前置条件 | `subagents/p404-prereq-check/` |
 | `系统工程改造-20261229/check-se-declaration.mjs` | 系统工程声明闸门（新卡 2026-12-30 起强制、旧卡 legacy） | `deliverables/系统工程改造-20261229/` |
 | `p400-proposal-ledger/check-ledger.mjs` | 提案受理台账（7 份提案：五步三刀/命令/受理方） | `subagents/p400-proposal-ledger/` |
-| `p400-human-validators/check-human.mjs` | 人的系统 / P-406 校验：计划心理卡 13 张、方法卡 6 张、交叉引用 5 项、推荐自测 6/6、落盘自测 12/12 | `subagents/p400-human-validators/` |
+| `p400-human-validators/check-human.mjs` | 人的系统 / P-406 校验：计划心理卡 13 张、方法卡 6 张、交叉引用 5 项、推荐自测 7/7、落盘自测 12/12、信号/周报联调 12/12 | `subagents/p400-human-validators/` |
 
 ## 2. 怎么跑
 

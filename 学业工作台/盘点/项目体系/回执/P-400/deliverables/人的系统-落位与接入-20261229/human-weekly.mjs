@@ -3,6 +3,7 @@
 // 零依赖；不上传、不写数据根（只写 --out 指定的文件）。
 import fs from 'node:fs';
 import path from 'node:path';
+import { signalFor } from './human-signal.mjs';
 
 const args = process.argv.slice(2);
 const flag = (k, d) => { const a = args.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
@@ -57,7 +58,8 @@ const progress = { n: pg.length, minutes: Object.values(bySub).reduce((a, b) => 
 const cx = inWin.filter((r) => r.type === 'context');
 const context = { n: cx.length, supportFamily: avg(cx.map((r) => num(r.data && r.data.supportFamily))), supportTeacher: avg(cx.map((r) => num(r.data && r.data.supportTeacher))), supportPeer: avg(cx.map((r) => num(r.data && r.data.supportPeer))), normPressure: avg(cx.map((r) => num(r.data && r.data.normPressure))) };
 
-const report = { schema: 'shouzhong/human-weekly/v0.1', userId, asof, days, window: { from: new Date(start).toISOString().slice(0, 10), to: asof }, totalAll: all.length, totalInWindow: inWin.length, byType, state, change, plan, method, progress, context };
+const signal = signalFor(all, { userId, asof }); // 联调：同一批记录派生 P-406 信号（v0.2）
+const report = { schema: 'shouzhong/human-weekly/v0.2', userId, asof, days, window: { from: new Date(start).toISOString().slice(0, 10), to: asof }, totalAll: all.length, totalInWindow: inWin.length, byType, state, change, plan, method, progress, context, signal };
 console.log(JSON.stringify(report));
 
 if (outMd) {
@@ -72,6 +74,7 @@ if (outMd) {
     '## 方法', `- ${method.n} 条；效果前 5：${method.items.map((x) => `${x.name} ${x.effect ?? '—'}`).join('、') || '—'}`, '',
     '## 进度', `- ${progress.n} 条，共 ${progress.minutes} 分钟；按科目：${JSON.stringify(progress.bySubject)}；证据：${JSON.stringify(progress.evidence)}`, '',
     '## 情境', `- 支持：家人 ${context.supportFamily ?? '—'} / 老师 ${context.supportTeacher ?? '—'} / 同伴 ${context.supportPeer ?? '—'}；规范压力 ${context.normPressure ?? '—'}（${context.n} 次）`, '',
+    '## 信号与建议（P-406 迷茫入口）', `- 信号：连续低精力 ${signal.signals.consecutiveLowEnergy} 天 · 3 天内到期计划 ${signal.signals.plansDueSoon} 件 · 近 7 天低效方法 ${signal.signals.lowEffectMethods} 条`, `- 建议：${signal.recommend.fallback ? '先记 1 条 state（情绪/精力/压力 1—5），再选自查句' : `${signal.recommend.class} → 方法卡 ${signal.recommend.card} + 心理卡 ${signal.recommend.psych}`}`, `- 理由：${signal.recommend.reason}`, '',
     '> 边界：自评与记录只用于自我调节，不计掌握度、不做诊断；持续两周以上情绪低落/失眠请转专业帮助（12356）。',
   ].join('\n');
   fs.writeFileSync(outMd, md + '\n');

@@ -97,10 +97,10 @@
       "key": "SE-GATE",
       "ok": true,
       "exit": 0,
-      "items": 49,
+      "items": 50,
       "summary": {
-        "total": 49,
-        "newCards": 4,
+        "total": 50,
+        "newCards": 5,
         "fail": 0,
         "legacy": 45,
         "legacyMissing": 34
@@ -154,6 +154,7 @@
         "回执\\P-400\\20261230-第三十七次接力-人的系统周报脚本.md:new/ok",
         "回执\\P-400\\20261230-第三十九次接力-P406迷茫入口与方法卡6张.md:new/ok",
         "回执\\P-400\\20261230-第三十八次接力-资料补充与心理卡13张.md:new/ok",
+        "回执\\P-400\\20261230-第四十一次接力-P406方法卡v0.2与信号函数.md:new/ok",
         "回执\\P-400\\20261230-第四十次接力-P406深化引用校验与推荐函数.md:new/ok"
       ]
     },
@@ -179,9 +180,10 @@
       "key": "HUMAN-VALIDATORS",
       "ok": true,
       "exit": 0,
-      "items": 5,
+      "items": 6,
       "summary": {},
       "verdicts": [
+        "",
         "",
         "",
         "",

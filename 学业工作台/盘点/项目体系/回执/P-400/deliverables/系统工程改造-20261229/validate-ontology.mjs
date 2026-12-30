@@ -18,6 +18,12 @@ const HUMAN6 = ['state', 'change', 'plan', 'method', 'progress', 'context'];
 const ENG5 = ['workflow_run', 'gate', 'project', 'receipt', 'engineering_plan'];
 const FORBIDDEN = [['工作流运行', '人的系统'], ['人的系统记录', '工程'], ['跨 userId 读取'], ['联网上传']]; // 每条=关键词组，全部命中才算
 
+// 总装清账裁决（2026-12-30）：两份契约落盘前必须各有 version 与 owner（统一主人字段）
+ok(typeof onto.version === 'string' && onto.version.length > 0, '本体表有 version', String(onto.version));
+ok(typeof onto.owner === 'string' && onto.owner.length > 0, '本体表有 owner', String(onto.owner));
+ok(typeof ifc.version === 'string' && ifc.version.length > 0, '接口契约有 version', String(ifc.version));
+ok(typeof ifc.owner === 'string' && ifc.owner.length > 0, '接口契约有 owner', String(ifc.owner));
+
 const base = Array.isArray(onto.base11) ? onto.base11 : [];
 ok(base.length === 11 && new Set(base).size === 11, 'base11=11 且唯一', `实际 ${base.length} 个 / 去重 ${new Set(base).size}`);
 const h6 = onto.human6 || {};

@@ -32,6 +32,12 @@ ck('每项 acceptance ≥1 且 node 命令里引用的脚本存在（计划产�
 })));
 ck('每项 rollback 非空', items.every((it) => typeof it.rollback === 'string' && it.rollback.length >= 6));
 ck('dependsOn 指向的 id 存在且 order 更小', items.every((it) => (it.dependsOn || []).every((d) => { const t = items.find((x) => x.id === d); return t && t.order < it.order; })));
+ck('Q1 两份契约源 JSON 含 version 与 owner（总装清账裁决）', (() => {
+  const q1 = items.find((x) => x.id === 'Q1');
+  if (!q1) return false;
+  const files = (q1.sources || []).filter((f) => f.endsWith('.json'));
+  return files.length >= 2 && files.every((f) => { try { const j = JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')); return typeof j.version === 'string' && j.version.length > 0 && typeof j.owner === 'string' && j.owner.length > 0; } catch { return false; } });
+})());
 ck('done 项证据脚本存在', (q.done || []).every((d) => d.evidence && d.evidence.includes('check-se-declaration.mjs') && exists('学业工作台/应用/scripts/check-se-declaration.mjs')));
 ck('风险只取 低/中/高', items.every((it) => ['低', '中', '高'].includes(it.risk)));
 

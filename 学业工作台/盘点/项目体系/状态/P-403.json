@@ -1,10 +1,10 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-403",
-  "status": "待命",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "status": "进行中",
+  "updatedAt": "2026-12-30",
+  "updatedBy": "P-400 法依程式 第五十二次接力（总装清账裁决 2026-12-30 授权）",
+  "nextAction": "总装清账裁决（2026-12-30）：P-403 转进行中，交付指向 回执/P-400/deliverables/P-403/（数据表与契约盘点、引用完整性与迁移缺口、迁移回滚验收方案、新增契约登记-20261230）。下一步：写窗工单后落 product-manifest 计数修正（1670/1947/2072）、现有 14 份契约 version/owner 统一、迁移回滚落地；正式回执/状态由 P-403 窗口按本状态接续。",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": null,
@@ -13,26 +13,26 @@
       "id": "P-403-E01",
       "name": "数据表与数据字典",
       "acceptance": "64 表有 ID/字段/主人",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-403-E02",
       "name": "模块契约与版本",
       "acceptance": "contracts 与数据变更同步",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-403-E03",
       "name": "资源引用完整性检查",
       "acceptance": "坏 id/错挂可机检报告",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-403-E04",
       "name": "数据迁移与旧版兼容",
       "acceptance": "迁移脚本可回滚，旧数据可读",
-      "status": "待启动"
+      "status": "进行中"
     }
   ],
-  "notes": ""
+  "notes": "2026-12-30 总装清账裁决授权 P-400 更新本状态（原：待命，updatedBy=init）；lastReceipt 保持 null（正式回执归 P-403 窗口）；交付位：回执/P-400/deliverables/P-403/"
 }

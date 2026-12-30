@@ -1,10 +1,10 @@
 {
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-404",
-  "status": "待命",
-  "updatedAt": "2026-12-27",
-  "updatedBy": "init",
-  "nextAction": "待命：等父级调度首棒或用户明确开窗；未开窗不开工。",
+  "status": "进行中",
+  "updatedAt": "2026-12-30",
+  "updatedBy": "P-400 法依程式 第五十二次接力（总装清账裁决 2026-12-30 授权）",
+  "nextAction": "总装清账裁决（2026-12-30）：系统工程声明闸门已落产品（应用/scripts/check-se-declaration.mjs v0.2 + check-all.ps1 第 28 步 + gate-catalog.json 28 项），P-404 转进行中；验收记录补齐：产品位复跑 exit 0（新卡 fail 0、legacy 只告警）+ 回执/P-400/deliverables/P-404/（闸门台账、第三轮复核、闸门缺口与验收接口）。后续 28 项闸门台账 / 一退一进 / 回归证据链归 P-404 窗口接续。",
   "blockedBy": [],
   "focus": [],
   "lastReceipt": null,
@@ -13,26 +13,26 @@
       "id": "P-404-E01",
       "name": "28 项闸门台账",
       "acceptance": "每项写清拦过什么真实事故",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-404-E02",
       "name": "新闸门配一退",
       "acceptance": "新增闸门必须附删除/降级旧闸门",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-404-E03",
       "name": "自动验收脚本与验收线接口",
       "acceptance": "验收线可读机器结果",
-      "status": "待启动"
+      "status": "进行中"
     },
     {
       "id": "P-404-E04",
       "name": "回归证据链",
       "acceptance": "每次验收有命令与结果可复跑",
-      "status": "待启动"
+      "status": "进行中"
     }
   ],
-  "notes": ""
+  "notes": "2026-12-30 总装清账裁决授权 P-400 更新本状态（原：待命，updatedBy=init）；lastReceipt 保持 null（正式回执归 P-404 窗口）；交付位：回执/P-400/deliverables/P-404/"
 }

@@ -34,8 +34,8 @@
       "status": "待受理（提案 5）"
     }
   ],
-  "passed": 14,
-  "total": 14,
+  "passed": 15,
+  "total": 15,
   "checks": [
     "PASS schema/id/from/basis 齐",
     "PASS 边界声明：不改 应用/ 与 content/（未收到工单前不落产品）",
@@ -49,6 +49,7 @@
     "PASS 每项 acceptance ≥1 且 node 命令里引用的脚本存在（计划产物除外）",
     "PASS 每项 rollback 非空",
     "PASS dependsOn 指向的 id 存在且 order 更小",
+    "PASS Q1 两份契约源 JSON 含 version 与 owner（总装清账裁决）",
     "PASS done 项证据脚本存在",
     "PASS 风险只取 低/中/高"
   ]

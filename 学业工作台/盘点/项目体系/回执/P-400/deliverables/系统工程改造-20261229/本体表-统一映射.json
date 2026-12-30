@@ -1,5 +1,7 @@
 {
-  "schema": "shouzhong/ontology-map/v0.1",
+  "schema": "shouzhong/ontology-map/v0.2",
+  "version": "0.2",
+  "owner": "P-403 数据表与接口契约（起草：P-400 法依程式）",
   "date": "2026-12-29",
   "note": "本体 11 对象 + 人的系统 6 类 + 工程系统 5 对象；同一事实只有一个主人",
   "base11": [

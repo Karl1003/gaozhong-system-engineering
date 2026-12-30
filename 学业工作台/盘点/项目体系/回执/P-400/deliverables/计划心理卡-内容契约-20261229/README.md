@@ -4,7 +4,7 @@
 
 | 件 | 内容 |
 | --- | --- |
-| `validate-plan-psych.mjs` | 只读校验 04 数据件：计划卡 3 张 + 心理卡 8 张，12 项断言（schema / 张数 / id 唯一 / 字段齐 / 边界含 12356 / 无越界词） |
+| `validate-plan-psych.mjs` | 只读校验 04 数据件：计划卡 3 张 + 心理卡 13 张（2026-12-30 起；旧 8 张版作废），12 项断言（schema / 张数 / id 唯一 / 字段齐 / 边界含 12356 / 无越界词） |
 | `content-contract-plan-psych.draft.json` | 内容契约草案：落位 `content/learning/plan-cards.json`、`psych-cards.json`；必填字段、枚举、id 规则、边界规则、禁止项、回滚 |
 
 ## 实跑

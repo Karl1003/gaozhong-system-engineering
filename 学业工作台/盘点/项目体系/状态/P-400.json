@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第五十一次接力",
-  "nextAction": "第五十一次接力完成（第 46—50 次收口）：阶段验收一页（全链 16 项复跑全过：治理一键复核 9 行 ok、check-human 9/9、闸门 total 60 / 新卡 16 / fail 0、队列 14/14、Skill 21/21、三份自测各 12/12、推荐 7/7、relay-dispatch PASS、合宪自检 pass=true）；顺手登记 P-100 提案已补 5 行（已消除）。下一棒：等总装合入工单（Q1→Q2→Q3/Q4→Q5→Q6）与提案 5 受理；用户给出真实记录时按 09 模板补 C-02/C-03。",
+  "updatedBy": "法依程式-大项目 第五十二次接力",
+  "nextAction": "第五十二次接力完成（落实总装清账裁决 2026-12-30）：状态/P-403.json 与 状态/P-404.json 转进行中并指向交付位（授权内）；两份契约 JSON 补 version=0.2 + owner（schema v0.2），validate-ontology 14 项 PASS + 反例 exit 1；P-403 数据字典新增契约登记-20261230；口径同步（3 计划 + 13 心理 + 6 方法，旧 8 张作废；product-manifest 1670/1947/2072）；patch 队列 Q1/Q2 注记 + 队列校验 15/15；一键复核 9 行 ok、闸门 total 61 / 新卡 17 / fail 0、relay-dispatch PASS、合宪自检 pass=true。下一棒：等总装写窗工单（Q1→Q6）与合入；C-02/C-03 待用户真实记录。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第五十一次接力-阶段验收收口.md",
+  "lastReceipt": "回执/P-400/20261230-第五十二次接力-落实总装清账裁决.md",
   "workItems": [
     {
       "id": "P-400-E01",

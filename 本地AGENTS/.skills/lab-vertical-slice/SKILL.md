@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.4.0
+version: 0.5.0
 maturity: 可交接
 status: installed-可交接
-description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL。
+description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.4.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.5.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -18,7 +18,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 参考切片：`slices/ohm-law.js`（电学）、`slices/chem-titration.js`（化学）、`slices/wl-tape-speed.js`（WL-01 纸带测速度）、`slices/wl-cart-acceleration.js`（WL-02 小车速度随时间变化）、`slices/wl-free-fall.js`（WL-03 自由落体测 g）、`slices/wl-spring-hooke.js`（WL-04 胡克定律）、`slices/wl-friction.js`（WL-05 滑动摩擦力）、`slices/wl-force-composition.js`（WL-06 力的合成）、`slices/wl-newton-second.js`（WL-07 牛顿第二定律）、`slices/wl-overweight.js`（WL-08 超重与失重）、`slices/wl-projectile.js`（WL-09 平抛运动特点）、`slices/wl-centripetal.js`（WL-10 向心力表达式）、`slices/wl-mechanical-energy.js`（WL-11 验证机械能守恒）、`slices/wl-momentum-conservation.js`（WL-16 验证动量守恒）、`slices/wl-pendulum-g.js`（WL-17 用单摆测 g）、`slices/wl-sensor-control.js`（WL-22 传感器与自动控制）、`slices/wl-gas-law.js`（WL-24 气体定律与 p–V 图）。3D 器材视窗（P-316）：`3d/lab-3d-core.js` + `3d/lab-3d-mechanics.js`（9 器材）+ `3d/lab-3d-slice-link.js`（切片只读联动，9 器材全部映射）+ `3d/全真3D实验台.html`。
 - 页面挂载样板：`slices/wl-kinematics-app.js` + `物理演示.html` 的 subtab `wl-kinematics`（host `#wl-tape-host` / `#wl-cart-host`）+ `phy-basics.js` 一行 toggle。
 - 契约：`契约 contracts/lab-modules.json` 的 `suites.lab-mechanics → scripts/check-lab-mechanics.cjs`，`modules` 每条切片登记 `api / source / page / pages / suite`。
-- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`test-mechanics-b4.cjs`（76 项）、`test-mechanics-b5.cjs`（64 项，WL-16/17）、`test-electro-b6.cjs`（135 项，WL-12—15 电学 4 切片）、`test-optics-b7.cjs`（174 项，WL-18—21 光学/电磁 4 切片）、`test-thermal-b8.cjs`（93 项，WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图 2 切片）、`3d/test-3d.cjs`（55 项）、`scripts/check-shuli-lab.cjs`（63 项，`zones/lab/shuli-lab.js` + `shuli-lab-draw.js` + `shuli-lab-view.js` 数理深潜：7 族函数动态参数 + 运动 x–t/v–t 联动 + 数理互译 + 记录本/全真桥）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 数理深潜后 PASS：modules 103 / support 55 / pages 18 / runtime 167 / legacy 5）；互通桥离线测试 `scripts/check-lab-data-bridge.cjs`（13 项，`zones/lab/lab-data-bridge.js` v1.1：25 条切片键按 6 工位汇总 + 切片直达链接 + 3D 实验记录 200 条 + 两页状态条/清单 + 工位面板只读互鉴块 + `open3DStation` 进 3D 工位）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三/四/五批/验收/`、`…/20261230-电学切片第六批/验收/`、`…/20261230-光学电磁切片第七批/验收/`、`…/20261230-热学传感切片第八批/验收/`、`…/20261230-数理深潜/验收/` 与 `…/20261230-3D全真视窗/验收/`。
+- 测试：`slices/test-mechanics.cjs`（76 项）、`test-mechanics-b2.cjs`（74 项）、`test-mechanics-b3.cjs`（72 项）、`test-mechanics-b4.cjs`（76 项）、`test-mechanics-b5.cjs`（64 项，WL-16/17）、`test-electro-b6.cjs`（135 项，WL-12—15 电学 4 切片）、`test-optics-b7.cjs`（174 项，WL-18—21 光学/电磁 4 切片）、`test-thermal-b8.cjs`（93 项，WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图 2 切片）、`3d/test-3d.cjs`（55 项）、`scripts/check-shuli-lab.cjs`（63 项，`zones/lab/shuli-lab.js` + `shuli-lab-draw.js` + `shuli-lab-view.js` 数理深潜：7 族函数动态参数 + 运动 x–t/v–t 联动 + 数理互译 + 记录本/全真桥）、`scripts/check-shuli-adv.cjs`（66 项，`shuli-lab.js` v1.1 函数变换工坊 A·f(B(x−h))+k + `shuli-lab-adv-draw.js` + `shuli-lab-adv.js` 追及相遇实验室）；契约机检 `scripts/check-lab-contract.mjs`（2026-12-30 数理进阶后 PASS：modules 103 / support 57 / pages 18 / runtime 169 / legacy 5）；互通桥离线测试 `scripts/check-lab-data-bridge.cjs`（13 项，`zones/lab/lab-data-bridge.js` v1.1：25 条切片键按 6 工位汇总 + 切片直达链接 + 3D 实验记录 200 条 + 两页状态条/清单 + 工位面板只读互鉴块 + `open3DStation` 进 3D 工位）；真实 Edge 冒烟在 `项目空间/00-总装/实验室扩容/20261230-力学切片第一/二/三/四/五批/验收/`、`…/20261230-电学切片第六批/验收/`、`…/20261230-光学电磁切片第七批/验收/`、`…/20261230-热学传感切片第八批/验收/`、`…/20261230-数理深潜/验收/`、`…/20261230-数理进阶/验收/` 与 `…/20261230-3D全真视窗/验收/`。
 - 可交接证据（2026-12-30 升 v0.3.0）：同一流水线连续 8 批稳定通过——B1（WL-01—03，76）、B2（WL-04—05，74，委派子智能体）、B3（WL-06—08，72）、B4（WL-09—11，76）、B5（WL-16—17，64）、B6（WL-12—15 电学 4 切片，135，委派子智能体）、B7（WL-18—21 光学/电磁 4 切片，174，委派子智能体）、B8（WL-22 传感器与自动控制 / WL-24 气体定律与 p–V 图，93，WL 目录收尾），每批均含 node --check + 套件测试 + 契约机检 + 真实 Edge 冒烟三空。WL 目录 24 张卡已全部有切片或既有实验台覆盖；后续批次的验收命令：`node scripts/check-lab-<suite>.cjs` + `node scripts/check-lab-contract.mjs` + 冒烟脚本三空。
 - 切片族规矩（三批实测后固化）：每个切片都要有「未操作闸门」（`pulled/chosen/set` 之类布尔，run 时 status 非 ok 且 observationEligible=false）；每个读数取值来自 `state` 的可枚举档位（枚举集合外抛错，非整数抛错）；closure 给「不同结论码」而非只给 pass/fail（如 same-direction/right-angle/opposite-direction/parallelogram、balanced/overweight/weightless、hooke-ok/beyond-elastic-limit）。
 - 边界：全部切片仍为 `contentStatus: demo-not-curriculum` 演示 Unit；`evidence {grade:'B',kind:'simulation',masteryEligible:false}` 不能写成已掌握或 A 类。
@@ -58,6 +58,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 5. **数据互通**：只读 `LabDataBridge.snapshot()`，写只走 `LabDataBridge.record3D()`；不伪造切片键；冒烟在 A 页写入后到 B 页读同一 `localStorage` 键验证跨页可见。
 6. **验收三层**：① `node --check` 全 js；② 套件 `scripts/check-lab-<模块>.cjs` 覆盖数据/反例/自由模式/页面接线字符串（含脚本顺序与脚本引用）；③ 契约机检 PASS；④ 真实 Edge 冒烟覆盖四页打开/切换/组装/对比/记录互通/刷新恢复与三空。
 7. **数理深潜样板（2026-12-30，单文件 800 行上限实测）**：一个跨页模块拆三层——`shuli-lab.js`（纯数据/求值 API，Node `require` + 浏览器 `window.ShuliLab`）、`shuli-lab-draw.js`（画布绘制 `ShuliLabDraw`，只接收 `{root, family, p, pair, progress, hoverX}` / `{root, motion, t, summary}`，不碰 DOM、不读闭包 state）、`shuli-lab-view.js`（状态/DOM/事件/存储/动效，≤800 行）。页面按 `shuli-lab.js → shuli-lab-draw.js → shuli-lab-view.js` 顺序引入；`contracts/lab-modules.json` 的 `support` 三条各挂一个 `source` + 共用 `suite`。跨页记忆用同源 `localStorage`（`wb-shuli-v1`），全真记录写 `LabDataBridge.record3D({source:'shuli-lab', subject, stationId, experiment, summary})`。
+8. **数理进阶扩展模式（2026-12-30，在既有模块上继续深入而不撑炸视图）**：原模型 `shuli-lab.js` 升 v1.1.0 增纯函数（函数变换工坊 `TRANSFORM_* / normalizeTransform / transformBase / transformEval / transformFormula / transformInfo / transformCurve`、追及相遇 `PURSUIT_* / pursuitState / pursuitSeries / pursuitMeetTimes / pursuitSummary`），既有 7 族与运动 API 保持兼容；新增视图与绘制另起文件 `shuli-lab-adv-draw.js`（`ShuliLabAdvDraw`）+ `shuli-lab-adv.js`（`ShuliLabAdvView`，独立 `#sl-adv-root`、`#mathTabAdv`/`#phyTabAdv`、`#shuli-adv` 深链、`wb-shuli-adv-v1`、source=`shuli-adv`），不往原 795 行视图里加。激活时显式调 `ShuliLabView.deactivate()` 让位，标签互斥；新增套件 `check-shuli-adv.cjs` 并同步把旧套件里的版本断言从 1.0.0 改为 1.1.0；`support` 只登记新视图与绘制两条（模型沿用原 `shuli-lab` 条目），契约数字同步 support 57 / runtime 169。
 
 ## 坑清单（实测，勿再踩）
 
@@ -77,6 +78,12 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 冒烟捕获的 `Runtime.exceptionThrown` 会因 rAF 重复堆积同一异常：先修根因（如绘制层缺 `EPS`）再看三空，不要只看 pass 字段。
 - 读数/公式字符串用 `formatNumber` 会去掉尾零（`9.00 m` → `9 m`）：冒烟断言按实际格式写，别按手算小数位写。
 - 物理口径：打点计时器 50 Hz → 相邻点 `T=0.02 s`；计数间隔 n 个点 → `T₀ = n×T`；`v_中间时刻 = 平均速度` 仅对匀变速成立（closure 判据据此）。
+- 扩展旧模型升版本时，旧套件里写死的版本断言（如 `L.VERSION === '1.0.0'`）必须同步升级，否则回归挂；模型纯函数新增时保留旧导出不动。
+- `getElementById()` 只接受纯 id，不能传 CSS 选择器（如 `'#sla-mv-props .sl-prop b'`）；这类选择器在冒烟脚本里要用 `querySelector`，否则报 null 读 `textContent`。
+- 全页截图 helper 做窄屏截图时必须用当前 `window.innerWidth/innerHeight` 设置/恢复 `Emulation.setDeviceMetricsOverride`，不要硬编码 1280：否则重排成桌面宽后被 `clip` 裁右半边，且高度按窄屏算导致大片空白。
+- 追及相遇的「最小 |Δx|」候选集含相遇时刻零点；两次相遇时最小 |Δx|=0，更有信息量的是最大 |Δx| 与符号（如 3−6t+t² 在 t=3 取 −6 m），summary 同时给 `minGap/maxGap/maxGapSigned/maxGapTime`。
+- 画布内多段图布局要给底部操作提示留 `captionH`（16px），否则提示文字会压在 Δx–t 图的边框和刻度上。
+- 视图激活时如页面已有其它互斥标签模块（如 `ShuliLabView`），新模块要显式调用对方的 `deactivate()`，仅靠各自监听「其它 subtab 点击」在深链直达 `#shuli-adv` 时会漏关旧模块。
 
 ## 硬验收（可机检）
 

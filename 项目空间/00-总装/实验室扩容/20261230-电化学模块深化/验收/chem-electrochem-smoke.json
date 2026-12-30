@@ -1,0 +1,146 @@
+{
+  "page": "化学演示.html#electrochem",
+  "checks": {
+    "subtabActive": true,
+    "panelVisible": true,
+    "moduleReady": true,
+    "chipCount": 4,
+    "initialState": {
+      "type": "原电池（化学能→电能）",
+      "state": "回路未闭合",
+      "electron": "未形成闭合回路",
+      "toggle": "闭合回路",
+      "anode": "Zn − 2e⁻ → Zn²⁺",
+      "cathode": "2H⁺ + 2e⁻ → H₂↑"
+    },
+    "canvasSize": {
+      "w": 766,
+      "h": 388,
+      "cw": 766,
+      "ch": 388
+    },
+    "afterSave": {
+      "rows": 1,
+      "count": "1 条",
+      "first": "锌铜双液原电池（盐桥）",
+      "notebook": true
+    },
+    "afterReset": {
+      "state": "回路未闭合",
+      "toggle": "闭合回路"
+    },
+    "noOverflow1440": true,
+    "noOverflow390": true,
+    "allCellsBeforeOff": true,
+    "allCellsOn": true,
+    "allCellsOff": true,
+    "allCanvasDrawn": true,
+    "saveAndReset": true,
+    "noPageOverflow": true
+  },
+  "cells": [
+    {
+      "key": "zn-h2so4",
+      "before": {
+        "name": "锌铜原电池（稀硫酸）",
+        "state": "回路未闭合",
+        "toggle": "闭合回路",
+        "eq": "Zn + 2H⁺ → Zn²⁺ + H₂↑"
+      },
+      "on": {
+        "state": "放电中",
+        "toggle": "断开回路",
+        "electron": "Zn（负极）→ 导线 → Cu（正极）",
+        "tag": "放电中",
+        "phen": "锌片逐渐溶解变薄；铜片表面产生气泡（H₂）；溶液温度升高。铜片本身不消耗。"
+      },
+      "off": {
+        "state": "回路未闭合",
+        "toggle": "闭合回路",
+        "electron": "未形成闭合回路"
+      },
+      "nonTransparentSamples": 945
+    },
+    {
+      "key": "zn-cuso4",
+      "before": {
+        "name": "锌铜双液原电池（盐桥）",
+        "state": "回路未闭合",
+        "toggle": "闭合回路",
+        "eq": "Zn + Cu²⁺ → Zn²⁺ + Cu"
+      },
+      "on": {
+        "state": "放电中",
+        "toggle": "断开回路",
+        "electron": "Zn（负极）→ 导线 → Cu（正极）",
+        "tag": "放电中",
+        "phen": "锌片逐渐溶解；铜片表面析出红色固体 Cu；右杯蓝色 CuSO₄ 溶液逐渐变浅。盐桥维持两杯电中性。"
+      },
+      "off": {
+        "state": "回路未闭合",
+        "toggle": "闭合回路",
+        "electron": "未形成闭合回路"
+      },
+      "nonTransparentSamples": 972
+    },
+    {
+      "key": "cucl2-electrolysis",
+      "before": {
+        "name": "电解 CuCl₂ 溶液（惰性电极）",
+        "state": "电源未接通",
+        "toggle": "接通电源",
+        "eq": "CuCl₂ —电解→ Cu + Cl₂↑"
+      },
+      "on": {
+        "state": "电解进行中",
+        "toggle": "切断电源",
+        "electron": "阳极 → 电源正极；电源负极 → 阴极",
+        "tag": "电解中",
+        "phen": "阳极（左）产生刺激性气味气体 Cl₂，能使湿润淀粉 KI 试纸变蓝；阴极（右）析出红色固体 Cu；蓝绿色溶液逐渐变浅。"
+      },
+      "off": {
+        "state": "电源未接通",
+        "toggle": "接通电源",
+        "electron": "未形成闭合回路"
+      },
+      "nonTransparentSamples": 954
+    },
+    {
+      "key": "nacl-electrolysis",
+      "before": {
+        "name": "电解饱和食盐水（氯碱）",
+        "state": "电源未接通",
+        "toggle": "接通电源",
+        "eq": "2NaCl + 2H₂O —电解→ 2NaOH + H₂↑ + Cl₂↑"
+      },
+      "on": {
+        "state": "电解进行中",
+        "toggle": "切断电源",
+        "electron": "阳极 → 电源正极；电源负极 → 阴极",
+        "tag": "电解中",
+        "phen": "两极均有气泡：阳极（左）产生刺激性气味 Cl₂，阴极（右）产生 H₂；阴极附近滴入酚酞变红（生成 NaOH）。"
+      },
+      "off": {
+        "state": "电源未接通",
+        "toggle": "接通电源",
+        "electron": "未形成闭合回路"
+      },
+      "nonTransparentSamples": 954
+    }
+  ],
+  "layout": {
+    "narrow": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "panelW": 354,
+      "canvasW": 318,
+      "canvasH": 308
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

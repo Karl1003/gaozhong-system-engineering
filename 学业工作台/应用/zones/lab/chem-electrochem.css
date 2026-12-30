@@ -1,0 +1,37 @@
+#ecArt{height:390px;min-height:0;padding:0;overflow:hidden}
+#ecCanvas{width:100%;height:100%;min-height:350px;display:block;position:relative;z-index:1}
+#ecChips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.ec-chip{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:var(--r-chip);padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;line-height:1.3;transition:border-color .15s,color .15s,background .15s}
+.ec-chip:hover{border-color:var(--acc);color:var(--text)}
+.ec-chip.on{border-color:var(--acc);color:var(--text);background:color-mix(in srgb,var(--green) 14%,var(--panel2));font-weight:700}
+.ec-eq-wrap{background:var(--panel3);border:1px solid var(--line);border-radius:var(--r-soft);padding:10px 12px;margin:8px 0 10px}
+.ec-half{display:flex;flex-direction:column;gap:2px;padding:5px 0}
+.ec-half span{font-size:11px;color:var(--muted)}
+.ec-half b{font-family:Consolas,monospace;font-size:13.5px;color:var(--text);line-height:1.55;word-break:break-word}
+.ec-total{margin-top:4px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.65}
+.ec-total span{font-family:Consolas,monospace;color:var(--acc);font-weight:700;font-size:13px;word-break:break-word}
+.ec-compare{font-size:12px;line-height:1.85;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-soft);padding:9px 11px;margin:10px 0 0}
+.ec-compare b{color:var(--text)}
+#ecTips{margin:0;padding-left:18px;font-size:12.5px;line-height:1.9;color:var(--muted)}
+#ecTips li{margin-bottom:3px}
+#ecOverall{font-size:12.5px;line-height:1.7;color:var(--acc);word-break:break-word}
+#ecIon{font-size:12px;line-height:1.75;word-break:break-word}
+#ecPhen{font-size:12.5px;line-height:1.75}
+#ecHint{font-size:12px;line-height:1.7}
+#ecElectron{font-size:12.5px!important;line-height:1.45}
+#ecVoltage{font-size:13px!important;line-height:1.45}
+#ecName{max-width:60%;text-align:right;white-space:normal;line-height:1.3}
+#ecRows td{font-size:12px;line-height:1.55}
+@media (max-width:720px){
+  #ecArt{height:340px}
+  #ecCanvas{min-height:300px}
+  #ecName{max-width:58%}
+  #ecChips{gap:6px}
+  .ec-chip{font-size:11.5px;padding:5px 8px}
+}
+@media (max-width:420px){
+  #ecArt{height:310px}
+  #ecCanvas{min-height:280px}
+  .ec-half b{font-size:12.5px}
+  .ec-total span{font-size:12px}
+}

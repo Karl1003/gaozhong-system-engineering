@@ -30,7 +30,8 @@
     "lab-math-functions": "scripts/check-math-functions.cjs",
     "lab-units": "scripts/check-lab-units.cjs",
     "lab-shuli": "scripts/check-shuli-lab.cjs",
-    "lab-shuli-adv": "scripts/check-shuli-adv.cjs"
+    "lab-shuli-adv": "scripts/check-shuli-adv.cjs",
+    "lab-chem-electrochem": "scripts/check-chem-electrochem.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -854,6 +855,19 @@
       "compose": true,
       "source": "chem-limit.js",
       "style": "chem-limit.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "chem-electrochem",
+      "title": "原电池与电解池",
+      "api": "ChemElectrochem",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "#electrochem",
+      "compose": true,
+      "source": "chem-electrochem.js",
+      "style": "chem-electrochem.css",
       "data": "experiments-data.js"
     },
     {

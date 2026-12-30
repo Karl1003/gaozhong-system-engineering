@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="lab-scene.css">
 <link rel="stylesheet" href="chem-balance.css">
 <link rel="stylesheet" href="chem-limit.css">
+<link rel="stylesheet" href="chem-electrochem.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -54,6 +55,7 @@
         <button class="subtab" data-chem="titration" role="tab" aria-selected="false">中和滴定</button>
         <button class="subtab" data-chem="balance" role="tab" aria-selected="false">配平天平</button>
         <button class="subtab" data-chem="limit" role="tab" aria-selected="false">限量反应演示</button>
+        <button class="subtab" data-chem="electrochem" role="tab" aria-selected="false">原电池与电解池</button>
         <button class="subtab" data-chem="planar" role="tab" aria-selected="false">速率与浓度曲线</button>
         <button class="subtab" data-chem="chem-exam" role="tab" aria-selected="false">教材核心实验台</button>
       </div>
@@ -437,6 +439,72 @@
       </div>
       <p class="footer-note">说明：相对原子质量取 H 1、C 12、O 16、Na 23、Al 27、Cl 35.5、Fe 56、Cu 64；摩尔质量 M 单位 g·mol⁻¹；标准状况下气体摩尔体积 Vm = 22.4 L/mol（仅用于气体 CO₂、H₂）。投料与剩余均以“物质的量”换算，忽略溶液体积变化与溶解热；粒子示意按 1 粒 = 0.05 mol 等比例放大，用于核对计量关系。</p>
     </div>
+
+    <div id="chem-electrochem" style="display:none">
+      <div class="workflow" id="ecFlow" aria-label="电化学演示流程">
+        <span class="flow-step on"><b>1</b>选择装置</span>
+        <span class="flow-step"><b>2</b>判断类型与电极</span>
+        <span class="flow-step"><b>3</b>接通并观察电子/离子</span>
+        <span class="flow-step"><b>4</b>写出两极反应</span>
+        <span class="flow-step"><b>5</b>记录现象与守恒</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="apparatus" id="ecArt" aria-label="原电池与电解池示意图">
+            <canvas id="ecCanvas" aria-label="原电池与电解池动态示意"></canvas>
+          </div>
+          <div class="metrics" style="margin-top:12px">
+            <div class="metric"><span>装置类型</span><b id="ecType">原电池（化学能→电能）</b></div>
+            <div class="metric"><span>电子流向</span><b id="ecElectron">未形成闭合回路</b></div>
+            <div class="metric"><span>电压 / 电源</span><b id="ecVoltage">—</b></div>
+            <div class="metric"><span>回路状态</span><b id="ecState">未接通</b></div>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <div class="card-head" style="margin-bottom:8px"><h3 style="margin:0">装置现象与反应方向</h3><span class="pill" id="ecTag">待接通</span></div>
+            <p class="note" id="ecPhen" style="margin:0">选择装置后闭合回路或接通电源，观察电极表面、气泡与颜色变化。</p>
+            <p id="ecOverall" style="margin:10px 0 0">总反应：—</p>
+            <p class="note" id="ecIon" style="margin:8px 0 0">离子迁移：—</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>电化学控制台</h2><span class="pill" id="ecName">锌铜原电池（稀硫酸）</span></div>
+          <div id="ecChips" aria-label="选择电化学装置"></div>
+          <div class="ec-eq-wrap">
+            <div class="ec-half"><span>阳极 / 负极反应（氧化）</span><b id="ecAnodeEq">—</b></div>
+            <div class="ec-half"><span>阴极 / 正极反应（还原）</span><b id="ecCathodeEq">—</b></div>
+            <div class="ec-total">总反应：<span id="ecTotalEq">—</span></div>
+          </div>
+          <div class="row" style="margin-bottom:8px">
+            <button class="btn primary" id="ecToggle">闭合回路</button>
+            <button class="btn" id="ecReset">重置装置</button>
+            <button class="btn small" id="ecSave">保存到记录本</button>
+            <button class="btn small" id="ecCsv">导出 CSV</button>
+          </div>
+          <p class="note" id="ecHint" style="margin:6px 0 0">—</p>
+          <div class="ec-compare">
+            <b>判断口诀：</b>原电池——负氧正还（负极失电子、正极得电子）；电解池——阳氧阴还（阳极失电子、阴极得电子）。<br>
+            <b>电子 vs 离子：</b>电子只在外电路导线中定向移动；电解质溶液里是阳离子移向阴极（得电子）、阴离子移向阳极（失电子）。<br>
+            <b>盐桥：</b>双液原电池中，盐桥形成闭合回路并平衡两杯电荷，不是电子通道。
+          </div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><h2>电化学实验记录</h2><span class="pill" id="ecCount">0 条</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>装置</th><th>类型</th><th>总反应</th><th>状态</th></tr></thead>
+              <tbody id="ecRows"><tr><td colspan="5" class="note">还没有记录：接通回路后点“保存到记录本”或“导出 CSV”</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card soft">
+          <div class="card-head"><h2 style="margin:0">高频易错点</h2><span class="pill">随装置切换</span></div>
+          <ul class="note" id="ecTips"></ul>
+        </div>
+      </div>
+      <p class="footer-note">说明：电极反应与电压按标准电极电势作教学示意（Zn²⁺/Zn −0.76 V、Cu²⁺/Cu +0.34 V、H⁺/H₂ 0.00 V）；气泡、析出与颜色变化为示意动画，不代表真实反应速率；电解池电源电压以“外接直流电源”示意，不标注具体数值。</p>
+    </div>
   </section>
 </main>
   <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
@@ -475,6 +543,7 @@
 <script src="slices/chem-titration-app.js"></script>
 <script src="chem-balance.js"></script>
 <script src="chem-limit.js"></script>
+<script src="chem-electrochem.js"></script>
 <script src="lab-exam-shell.js"></script>
     <script src="lab-exam-controls.js"></script>
     <script src="lab-learn-loop.js"></script>

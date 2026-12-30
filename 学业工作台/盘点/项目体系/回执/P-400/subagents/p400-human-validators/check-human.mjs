@@ -1,4 +1,4 @@
-// 人的系统 / P-406 校验汇总（p400-human-validators）——只读：依次跑 8 个只读校验并汇总。
+// 人的系统 / P-406 校验汇总（p400-human-validators）——只读：依次跑 9 个只读校验并汇总。
 // 用法：node check-human.mjs ；写本目录 result.json
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,6 +17,7 @@ const jobs = [
   { name: '信号/周报联调自测', script: path.join(deliv, '人的系统-落位与接入-20261229/selftest-human-pipeline.mjs'), args: [] },
   { name: '迷茫入口原型校验', script: path.join(deliv, 'P-406-迷茫入口-20261230/validate-entry-prototype.mjs'), args: [] },
   { name: '案例台账校验', script: path.join(deliv, 'P-406-迷茫入口-20261230/validate-case-ledger.mjs'), args: [] },
+  { name: '多设备合并自测', script: path.join(deliv, '人的系统-落位与接入-20261229/selftest-human-merge.mjs'), args: [] },
 ];
 const rows = [];
 for (const j of jobs) {
@@ -27,7 +28,7 @@ for (const j of jobs) {
   try { const o = JSON.parse(last); summary = { ok: o.ok, passed: o.passed, total: o.total, cards: o.cards, psychCards: o.psychCards, rows: o.rows }; } catch { summary = { raw: last.slice(0, 120) }; }
   rows.push({ name: j.name, ok: r.status === 0, exit: r.status, summary });
 }
-const out = { date: new Date().toISOString().slice(0, 10), scope: '人的系统 / P-406 校验（8 个只读脚本）', ok: rows.every((r) => r.ok), rows };
+const out = { date: new Date().toISOString().slice(0, 10), scope: '人的系统 / P-406 校验（9 个只读脚本）', ok: rows.every((r) => r.ok), rows };
 console.log(JSON.stringify({ ok: out.ok, passed: rows.filter((r) => r.ok).length, total: rows.length }));
 fs.writeFileSync(path.join(here, 'result.json'), JSON.stringify(out, null, 2));
 process.exit(out.ok ? 0 : 1);

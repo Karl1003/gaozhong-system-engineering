@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "scope": "人的系统 / P-406 校验（8 个只读脚本）",
+  "scope": "人的系统 / P-406 校验（9 个只读脚本）",
   "ok": true,
   "rows": [
     {
@@ -71,6 +71,15 @@
       "exit": 0,
       "summary": {
         "ok": true
+      }
+    },
+    {
+      "name": "多设备合并自测",
+      "ok": true,
+      "exit": 0,
+      "summary": {
+        "passed": 12,
+        "total": 12
       }
     }
   ]

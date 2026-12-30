@@ -13,6 +13,8 @@
 | `样例记录-12条-20261230.json` | 6 类样例（12 条：state×3 / plan×4 / method×3 / change×1 / progress×1），可直接喂 signal / weekly |
 | `样例周报-20261230.md` | 样例输出（窗口 12-28 → 12-30）：6 段 + 「信号与建议」段（疲惫 → M-04 + PSY-01） |
 | `使用说明-人的系统与迷茫入口-v0.3.md` | 给用户的一页：怎么录 / 怎么看 / 样例 / 边界 / 下一步 |
+| `human-merge.mjs` | 多设备合并（同一 userId、不同设备导出件 → 一份；按 id 去重、冲突保留 ts 较晚者、跨 userId 报错、`--strict` 有冲突 exit 1） |
+| `selftest-human-merge.mjs` | 合并自测 12 用例（去重/冲突/排序/分类计数/跨用户拒绝/可导入/严格模式） |
 
 - 配套提案：`提案/P-400-20261229-人的系统落位与录入器接入.md`；`提案/P-400-20261230-P406预交件与Skill受理.md`
 - 复用物：`回执/P-400/skills/sz-governance-se-gate/SKILL.md`（系统工程声明闸门 Skill 草案）

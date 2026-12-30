@@ -7,32 +7,71 @@
       "done": 2,
       "passed": 2,
       "obs": 4,
-      "recs": 0
+      "recs": 0,
+      "sliceRows": 25,
+      "hrefOk": true
     },
     "fulllabBridgeLoaded": true,
     "fulllabStations": {
-      "mech": "力学台（3D 工位 mech）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 0 条",
-      "elec": "电学台（3D 工位 elec）：对应切片已做 0/7（通过 0） · 未做 · 3D 实验记录 0 条",
-      "optics": "光学台（3D 工位 optics）：对应切片已做 0/2（通过 0） · 未做 · 3D 实验记录 0 条",
-      "thermal": "热学台（3D 工位 thermal）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条",
-      "bench": "化学台（3D 工位 bench）：对应切片已做 1/1（通过 1） · 最近 HX titration-ok ✅ · 3D 实验记录 0 条",
-      "micro": "生物台（3D 工位 micro）：对应切片已做 1/1（通过 1） · 最近 SW plasmolysis-ok ✅ · 3D 实验记录 0 条"
+      "mech": "力学台（3D 工位 mech）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片",
+      "elec": "电学台（3D 工位 elec）：对应切片已做 0/7（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片",
+      "optics": "光学台（3D 工位 optics）：对应切片已做 0/2（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片",
+      "thermal": "热学台（3D 工位 thermal）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片",
+      "bench": "化学台（3D 工位 bench）：对应切片已做 1/1（通过 1） · 最近 HX titration-ok ✅ · 3D 实验记录 0 条进 3D 工位对应切片",
+      "micro": "生物台（3D 工位 micro）：对应切片已做 1/1（通过 1） · 最近 SW plasmolysis-ok ✅ · 3D 实验记录 0 条进 3D 工位对应切片"
+    },
+    "fullLabDetails": {
+      "sliceRows": 25,
+      "open3dBench": true
+    },
+    "open3dBench": {
+      "open": true,
+      "subject": "chem",
+      "stationOpen": "bench",
+      "scopedBox": true,
+      "text": "切片 ↔ 全真实验室 · 数据互鉴对应切片已做 1/1（通过 1）· 本工位 3D 记录 0 条最近切片：HX 酸碱滴定 · titration-ok ✅（观测 2）最近 3D 记录：本工位在 3D 里还没有记录（在面板点「记入记录本」后会出现在这里，并同步到物理演示页）切片：化学演示·滴定本工位切片清单（1 张，点条目直达）HX 酸碱滴定 — titration-ok ✅ · 观测 2全库切片进度 2/25 · 全库 3D 记录 0 ",
+      "hasTitration": true,
+      "hasCount": true,
+      "hasLink": true,
+      "panelInOverlay": true
     },
     "recordVia3dCore": {
       "count": 1,
       "station": "mech",
-      "exp": "3D 力学台 · 斜面小车实验"
+      "exp": "3D 力学台 · 斜面小车实验",
+      "openStation": true
+    },
+    "mechStationPanel": {
+      "text": "切片 ↔ 全真实验室 · 数据互鉴对应切片已做 0/13（通过 0）· 本工位 3D 记录 1 条最近切片：本工位对应切片尚未做最近 3D 记录：2026-12-30 11:38:00 · 3D 力学台 · 斜面小车实验：a=0.513 m/s² · v=0.72 m/s切片：纸带·匀变速 切片：弹簧·摩擦力 切片：力的合成·牛二·超失重 切片：平抛·向心力·机械能 切片：动量·单摆本工位切片清单（13 张，点条目直达）WL-01 测量纸带的平均速度和瞬时速度 — 未做WL-02 探究小车速度随时间变化 — 未做WL-03 测自由落体加速度 — 未做WL",
+      "hasCount": true,
+      "hasRecord": true,
+      "hasCompare": false,
+      "hasLink": true,
+      "hrefs": [
+        "物理演示.html#wl-kinematics",
+        "物理演示.html#wl-b2",
+        "物理演示.html#wl-b3",
+        "物理演示.html#wl-b4",
+        "物理演示.html#wl-b5",
+        "物理演示.html#wl-kinematics",
+        "物理演示.html#wl-kinematics",
+        "物理演示.html#wl-kinematics"
+      ]
     },
     "fulllabBarAfterRecord": "数据互通：切片已做 2/25（闭环通过 2）· 累计观测 4 · 全真 3D 实验记录 1 条 · 最近全真记录：3D 力学台 · 斜面小车实验",
     "fulllabStationsAfterRecord": {
-      "mech": "力学台（3D 工位 mech）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 1 条",
-      "elec": "电学台（3D 工位 elec）：对应切片已做 0/7（通过 0） · 未做 · 3D 实验记录 0 条",
-      "optics": "光学台（3D 工位 optics）：对应切片已做 0/2（通过 0） · 未做 · 3D 实验记录 0 条",
-      "thermal": "热学台（3D 工位 thermal）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条",
-      "bench": "化学台（3D 工位 bench）：对应切片已做 1/1（通过 1） · 最近 HX titration-ok ✅ · 3D 实验记录 0 条",
-      "micro": "生物台（3D 工位 micro）：对应切片已做 1/1（通过 1） · 最近 SW plasmolysis-ok ✅ · 3D 实验记录 0 条"
+      "mech": "力学台（3D 工位 mech）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 1 条进 3D 工位对应切片",
+      "elec": "电学台（3D 工位 elec）：对应切片已做 0/7（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片",
+      "optics": "光学台（3D 工位 optics）：对应切片已做 0/2（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片",
+      "thermal": "热学台（3D 工位 thermal）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片",
+      "bench": "化学台（3D 工位 bench）：对应切片已做 1/1（通过 1） · 最近 HX titration-ok ✅ · 3D 实验记录 0 条进 3D 工位对应切片",
+      "micro": "生物台（3D 工位 micro）：对应切片已做 1/1（通过 1） · 最近 SW plasmolysis-ok ✅ · 3D 实验记录 0 条进 3D 工位对应切片"
     },
     "phyBarAfter3d": "数据互通：切片已做 2/25（闭环通过 2）· 累计观测 4 · 全真 3D 实验记录 1 条 · 最近全真记录：3D 力学台 · 斜面小车实验",
+    "phyDetailsAfter3d": {
+      "recRows": 1,
+      "text": "全真 3D 实验记录（1 条）2026-12-30 11:38:00 · phy/mech · 3D 力学台 · 斜面小车实验：a=0.513 m/s² · v=0.72 m/s"
+    },
     "crossSnapshot": {
       "done": 2,
       "passed": 2,

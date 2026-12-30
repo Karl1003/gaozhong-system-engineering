@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.5.3
+version: 0.5.4
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.5.3 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.5.4 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -91,6 +91,10 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - ModelKit 的 `pushAtom/add` 返回的是 1-based 序号，网格 `map` 存的就是它；不要再 `+1` 或 `-1`，否则会出现 `a125`/`a35` 这类不存在的球棍端点（本轮曾因此失败 1 项测试）。
 - `model-kit.js` 已逼近契约 800 行上限：新增功能后要压行（合并纯函数/单行化小函数或迁出共享视图），本轮从 844 压到 793；`check-lab-contract.mjs` 必须实跑看 `modules/support/runtime` 三个数。
 - 视图激活时如页面已有其它互斥标签模块（如 `ShuliLabView`），新模块要显式调用对方的 `deactivate()`，仅靠各自监听「其它 subtab 点击」在深链直达 `#shuli-adv` 时会漏关旧模块。
+- `LabUnits` 扩充某科对比时，除了数据 `lab-units.js` 还要同步 `scripts/check-lab-units.cjs` 里写死的数量断言（生物 5→11、版本 1.0.0→1.1.0）和子标题摘要 `bio.summary`；对比卡的 `cmp.units` 只能引用已有 15 个生物单位 ID（`bio-glucose`/`bio-mitochondrion`/`bio-cytoplasm` 等），没有 ATP/酶单独单位，别硬造。
+- 生物页「记入全真实验室记录」要求先组装成功：冒烟必须先点 `[data-lu-action="auto"]`（或手动配齐）再点 `[data-lu-action="record3d"]`，否则只得到「当前组合还没有组装成功」提示，`wb-lab-3d-records-v1` 仍为 0 条。
+- 对比卡「遮住答案自测」用宿主 class `lu-quiz-on` 同时模糊右列 `.lu-b-side`/表格第 3 列与结论 `.lu-cmp-verdict`；重渲染后 `renderHost` 要重新 `el.classList.toggle('lu-quiz-on', !!state.quiz[subjectId])`，否则切换对比主题后自测态丢失。
+- 生物对比默认卡片渲染在 `lab-units-view.js` 的 `.lu-bio-cards`，右列包在 `.lu-b-side` 内；改结构时保留 `lu-bio-cards`/`lu-bio-card` 类名，单测按这两个类名和 `lu-quiz-on` 断言。
 
 ## 硬验收（可机检）
 
@@ -108,4 +112,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 103 / support 58 / pages 18 / runtime 170 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 58 / pages 18 / runtime 172 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

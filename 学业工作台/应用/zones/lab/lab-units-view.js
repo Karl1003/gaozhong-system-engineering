@@ -4,9 +4,9 @@
   'use strict';
   var API = root.LabUnits;
   if(!API){ return; }
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var LS_PREFIX = 'wb-lab-units-v1:';
-  var state = {subject:'bio', recipe:'', counts:{}, compares:{}, checked:false, bridgeMsg:''};
+  var state = {subject:'bio', recipe:'', counts:{}, compares:{}, quiz:{}, checked:false, bridgeMsg:''};
   var SUBJECT_CODE = {bio:'SW', chem:'HX', phy:'WL', math:'SX'};
   function stationFor(subjectId, recipe){
     if(subjectId==='bio') return 'micro';
@@ -190,7 +190,8 @@
     var v=verdictInfo(r,counts);
     html+='<div class="lu-verdict '+v.cls+'" data-lu-verdict>'+esc(v.text)+'</div></div>';
     // 对比
-    html+='<div class="lu-card"><div class="lu-card-title"><span>④ '+(subjectId==='bio'?'生物对比 · 高度互鉴':'对比与互鉴')+'</span><small>同步看差异与共同点</small></div>';
+    var quizOn=!!state.quiz[subjectId];
+    html+='<div class="lu-card"><div class="lu-card-title"><span>④ '+(subjectId==='bio'?'生物对比 · 高度互鉴':'对比与互鉴')+'</span><span class="lu-cmp-tools"><small>同步看差异与共同点</small><button type="button" class="lu-quiz-btn'+(quizOn?' on':'')+'" data-lu-action="quiz" aria-pressed="'+(quizOn?'true':'false')+'">'+(quizOn?'显示答案':'遮住答案自测')+'</button></span></div>';
     html+='<div class="lu-compare-chips">';
     sub.compares.forEach(function(c){
       html+='<button type="button" data-lu-compare="'+esc(c.id)+'" class="'+(cmp&&cmp.id===c.id?'on':'')+'">'+esc(c.title)+'</button>';
@@ -200,7 +201,7 @@
       if(subjectId==='bio'){
         html+='<div class="lu-bio-cards">';
         cmp.rows.forEach(function(row){
-          html+='<div class="lu-bio-card"><h4>'+esc(row.dim)+'</h4><b>'+esc(cmp.cols[0])+'</b><p>'+esc(row.a)+'</p><b>'+esc(cmp.cols[1])+'</b><p>'+esc(row.b)+'</p></div>';
+          html+='<div class="lu-bio-card"><h4>'+esc(row.dim)+'</h4><b>'+esc(cmp.cols[0])+'</b><p>'+esc(row.a)+'</p><div class="lu-b-side"><b>'+esc(cmp.cols[1])+'</b><p>'+esc(row.b)+'</p></div></div>';
         });
         html+='</div>';
       } else {
@@ -228,6 +229,7 @@
     html+='</div>';
     html+='</div></div>';
     el.innerHTML=html;
+    el.classList.toggle('lu-quiz-on', !!state.quiz[subjectId]);
     el._luSubject=subjectId;
     bindHost(el, subjectId, lock);
     return el;
@@ -255,6 +257,7 @@
       if(t.dataset.luRemove){ clickUnit(t.dataset.luRemove, -1, t.dataset.luRemove.split('-')[0], hostSubject, lock); return; }
       if(t.dataset.luRecipe){ selectRecipe(t.dataset.luRecipe, hostSubject, lock); return; }
       if(t.dataset.luCompare){ state.compares[hostSubject]=t.dataset.luCompare; saveSubject(); rerenderAll(); return; }
+      if(t.dataset.luAction && t.dataset.luAction==='quiz'){ state.quiz[hostSubject]=!state.quiz[hostSubject]; rerenderAll(); return; }
       if(t.dataset.luAction){
         var act=t.dataset.luAction;
         if(act==='auto') autoAssemble(hostSubject, lock);

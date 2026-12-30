@@ -13,9 +13,9 @@ function ok(cond, msg) {
 function nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
 function autoCounts(r) { const c = {}; r.slots.forEach(s => { c[s.unit] = (c[s.unit] || 0) + s.count; }); return c; }
 
-ok(U.version === '1.0.0', '版本 1.0.0');
+ok(U.version === '1.1.0', '版本 1.1.0');
 ok(U.SUBJECT_ORDER.join(',') === 'bio,chem,phy,math', '四科顺序 bio/chem/phy/math');
-ok(U.unitsOf('bio').length === 15 && U.recipesOf('bio').length === 7 && U.comparesOf('bio').length === 5, '生物：15 单位 / 7 配方 / 5 对比');
+ok(U.unitsOf('bio').length === 15 && U.recipesOf('bio').length === 7 && U.comparesOf('bio').length === 11, '生物：15 单位 / 7 配方 / 11 对比');
 ok(U.unitsOf('chem').length === 12 && U.recipesOf('chem').length === 8 && U.comparesOf('chem').length === 4, '化学：12 单位 / 8 配方 / 4 对比');
 ok(U.unitsOf('phy').length === 19 && U.recipesOf('phy').length === 6 && U.comparesOf('phy').length === 3, '物理：19 单位 / 6 配方 / 3 对比');
 ok(U.unitsOf('math').length === 8 && U.recipesOf('math').length === 4 && U.comparesOf('math').length === 3, '数学：8 单位 / 4 配方 / 3 对比');
@@ -93,6 +93,16 @@ ok(!!nucleusRow && nucleusRow.a.includes('核膜') && nucleusRow.b.includes('拟
 const dnaRna = bioCmps.find(c => c.title === 'DNA vs RNA');
 ok(dnaRna && dnaRna.rows.some(r => r.a.includes('脱氧核糖') && r.b === '核糖') && dnaRna.rows.some(r => r.a.includes('T') && r.b.includes('U')), 'DNA/RNA 对比含五碳糖与碱基差异');
 ok(bioCmps.some(c => c.rows.some(r => r.a === '氨基酸' && r.b === '核苷酸')), '蛋白质/核酸对比含基本单位差异');
+const byId = id => bioCmps.find(c => c.id === id);
+const resp = byId('bio-cmp-respiration'), photoResp = byId('bio-cmp-photo-resp'), mitosisMeiosis = byId('bio-cmp-mitosis-meiosis');
+const plantAnimalMit = byId('bio-cmp-plant-animal-mitosis'), transformPhage = byId('bio-cmp-transform-phage'), dnaTrans = byId('bio-cmp-dna-transcription');
+ok(!!resp && resp.rows.some(r => r.dim === '主要场所' && r.a.includes('线粒体') && r.b.includes('细胞质基质')) && resp.rows.some(r => r.a.includes('少量 ATP') && r.b.includes('少量 ATP')), '新增：有氧/无氧呼吸对比抓住场所与第一阶段共同点');
+ok(!!photoResp && photoResp.rows.some(r => r.a.includes('类囊体薄膜') && r.b.includes('线粒体')) && photoResp.rows.some(r => r.a.includes('稳定的化学能') && r.b.includes('ATP')), '新增：光合/细胞呼吸对比抓住场所与能量流向');
+ok(!!mitosisMeiosis && mitosisMeiosis.rows.some(r => r.a.includes('不联会') && r.b.includes('联会')) && mitosisMeiosis.rows.some(r => r.b.includes('减半')), '新增：有丝/减数分裂对比抓住同源染色体行为与数目减半');
+ok(!!plantAnimalMit && plantAnimalMit.rows.some(r => r.a.includes('细胞板') && r.b.includes('缢裂')) && plantAnimalMit.rows.some(r => r.a.includes('中心体') && r.b.includes('中心体')), '新增：植物/动物有丝分裂对比抓住细胞板与缢裂、中心体差异');
+ok(!!transformPhage && transformPhage.rows.some(r => r.b.includes('³⁵S') && r.b.includes('³²P')) && transformPhage.rows.some(r => r.a.includes('DNA') && r.b.includes('DNA 是遗传物质')), '新增：转化实验/噬菌体侵染对比抓住同位素标记与 DNA 结论');
+ok(!!dnaTrans && dnaTrans.rows.some(r => r.a.includes('脱氧核苷酸') && r.b.includes('核糖核苷酸')) && dnaTrans.rows.some(r => r.a.includes('A—T') && r.b.includes('A—U')), '新增：DNA 复制/转录对比抓住原料与碱基配对差异');
+ok(bioCmps.filter(c => c.units.length > 0).length === 11, '生物 11 组对比均关联最小单位');
 
 // 化学：电子为小球，元素半径/价键衔接 ModelKit
 const e = U.unitById('chem-electron');
@@ -128,6 +138,7 @@ const phyHtml = fs.readFileSync(path.join(lab, '物理演示.html'), 'utf8');
 const bioTabs = fs.readFileSync(path.join(lab, 'bio-tabs.js'), 'utf8');
 ok(view.includes('LabUnitsView') && view.includes('mountLocked') && view.includes('wb-lab-units-v1:'), '视图导出 LabUnitsView、支持锁定学科与本地记忆');
 ok(view.includes('lu-bio-cards') && view.includes('生物对比 · 高度互鉴') && css.includes('.lu-bio-cards'), '生物对比使用独立卡片布局');
+ok(view.includes("VERSION = '1.1.0'") && view.includes('data-lu-action="quiz"') && view.includes('lu-quiz-on') && css.includes('.lu-quiz-on .lu-b-side'), '对比卡支持遮住答案自测（右列与结论模糊，一键显示）');
 ok(view.includes('LabDataBridge.record3D') && view.includes("act==='record3d'") && view.includes('与全真实验室数据互通'), '视图接入全真数据互通桥（一键记入全真记录）');
 ok(['模型演示.html', '生物演示.html', '化学演示.html', '物理演示.html'].every(f => {
   const h = fs.readFileSync(path.join(lab, f), 'utf8');

@@ -1,0 +1,33 @@
+{
+  "schema": "shouzhong/p200/p401-active-relations-snapshot/v0.1",
+  "title": "2026-12-30 P-401 现成 active 题关系快照（P-200 只读派生，仅 3 条）",
+  "note": "从 content/learning/question-map.json 现有 3 条 GK2026 数学 active 关系派生；不是 P-401 新写关系，不含伪造 unitId/typeId/secId；供 P-401 题关系预检器基线演示。",
+  "source": "content/learning/question-map.json",
+  "derivedFrom": "回执/P-200/p209-p401-relation-coverage/20261230-P200-P209-P401题关系覆盖单.json#liveProjection.questionRelations",
+  "relations": {
+    "GK2026-SX-06": {
+      "subject": "SX",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "C",
+      "status": "active",
+      "source": "content/learning/question-map.json"
+    },
+    "GK2026-SX-13": {
+      "subject": "SX",
+      "secId": "SX-5-4",
+      "typeId": "SX-5-4-T2",
+      "level": "C",
+      "status": "active",
+      "source": "content/learning/question-map.json"
+    },
+    "GK2026-SX-19": {
+      "subject": "SX",
+      "secId": "SX-3-2",
+      "typeId": "SX-3-2-T1",
+      "level": "C",
+      "status": "active",
+      "source": "content/learning/question-map.json"
+    }
+  }
+}

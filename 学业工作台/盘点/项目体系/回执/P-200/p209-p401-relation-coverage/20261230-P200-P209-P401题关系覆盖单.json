@@ -1,0 +1,6293 @@
+{
+  "schema": "shouzhong/p200/p209-p401-relation-coverage/v0.1",
+  "generatedAt": "2026-12-31T00:08:25+08:00",
+  "title": "2026-12-30 P-200 × P-209 × P-401 题关系覆盖单（五版方法卡 149 卡已映射 3/149；含物理全量 163 题已映射 3/163）",
+  "boundary": "只读覆盖审计：读 P-209 五版方法卡、物理剩余 14 题、v11/v12 题号、P-401 content/learning/question-map.json 与 types.json 及六科题库；不写 P-401/P-209/content/应用，不伪造 secId/typeId/unitId；3 条 active 关系仅作现成覆盖证据与实跑投影，不改 P-209 卡片。",
+  "sources": {
+    "matrix": {
+      "path": "回执/P-200/p209-method-cards-bridge/20261230-P200-P209方法卡回顾投影总桥.json",
+      "bytes": 24094,
+      "sha256": "58b84d43efa9f4a4262fbecb58a113bb4ffa5eabc8b16fae9ab32319f5e5e93a"
+    },
+    "questionMap": {
+      "path": "content/learning/question-map.json",
+      "bytes": 601821,
+      "sha256": "ee3decb7a09c19968d52a92967acfefacce3ad53ebea13f511bd5c6e1c31153e"
+    },
+    "types": {
+      "path": "content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+    },
+    "adapter": {
+      "path": "回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+      "bytes": 10762,
+      "sha256": "83236d7b762fc3f79b0fa10da0f06579e899f9207e0ddb8c6fb2926af4ad21f2"
+    },
+    "projector": {
+      "path": "回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs",
+      "bytes": 5917,
+      "sha256": "92c0fcdc28133761661af84e32c59ac0a65da562ee5d64a068fd5a9dc5d619b7"
+    },
+    "cardFiles": [
+      {
+        "path": "回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
+        "bytes": 50001,
+        "sha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
+      },
+      {
+        "path": "回执/P-209/隔离试跑/v9-化学19题方法卡/data/method-cards-chem.json",
+        "bytes": 43761,
+        "sha256": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5"
+      },
+      {
+        "path": "回执/P-209/隔离试跑/v10-生物22题方法卡/data/method-cards-bio.json",
+        "bytes": 65227,
+        "sha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975"
+      },
+      {
+        "path": "回执/P-209/隔离试跑/v13-语文22题方法卡/data/method-cards-yw.json",
+        "bytes": 72658,
+        "sha256": "58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416"
+      },
+      {
+        "path": "回执/P-209/隔离试跑/v14-英语67题方法卡/data/method-cards-yy.json",
+        "bytes": 209329,
+        "sha256": "765731c2311dcdaa2c4efdfd12c04888fa25dba368c078eed4675454bc47d4a7"
+      }
+    ],
+    "questionBanks": [
+      {
+        "path": "content/quiz/banks/gk2026-hb-HX.json",
+        "bytes": 56125,
+        "sha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb"
+      },
+      {
+        "path": "content/quiz/banks/gk2026-hb-SW.json",
+        "bytes": 60605,
+        "sha256": "34c9b2994a10f125204e65fa46be39445ff082e3738df81a8915c585d87a22e8"
+      },
+      {
+        "path": "content/quiz/banks/gk2026-hb-SX.json",
+        "bytes": 58230,
+        "sha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89"
+      },
+      {
+        "path": "content/quiz/banks/gk2026-hb-WL.json",
+        "bytes": 40528,
+        "sha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8"
+      },
+      {
+        "path": "content/quiz/banks/gk2026-hb-YW.json",
+        "bytes": 131043,
+        "sha256": "d6698b3402a06a240904d13689564c65d74ad8617a078245e6ebd7a1179e8e65"
+      },
+      {
+        "path": "content/quiz/banks/gk2026-hb-YY.json",
+        "bytes": 162955,
+        "sha256": "d3ddc1cf8baf9e57e36f7f41af33653e63e95b62609d189a64d7d387cd269107"
+      }
+    ]
+  },
+  "p401Inventory": {
+    "questionMapSchema": "learning/question-map/v1",
+    "questionMapCounts": {
+      "mapped": 815,
+      "byLevel": {
+        "A": 800,
+        "B": 12,
+        "C": 3
+      },
+      "byStatus": {
+        "active": 32,
+        "needs-repair": 771,
+        "quarantined": 12,
+        "unmarked": 0
+      },
+      "unmapped": 75,
+      "bySection": {
+        "HX-1-1": 3,
+        "HX-1-2": 9,
+        "HX-1-3": 4,
+        "HX-2-1": 6,
+        "HX-2-2": 8,
+        "HX-2-3": 4,
+        "HX-3-1": 17,
+        "HX-3-2": 0,
+        "HX-4-1": 11,
+        "HX-4-2": 10,
+        "HX-4-3": 0,
+        "SW-1-2": 5,
+        "SW-5-1": 1,
+        "SW-5-4": 2,
+        "SX-1-1": 14,
+        "SX-1-2": 16,
+        "SX-1-3": 32,
+        "SX-1-4": 13,
+        "SX-1-5": 30,
+        "SX-2-1": 14,
+        "SX-2-2": 22,
+        "SX-2-3": 37,
+        "SX-3-1": 33,
+        "SX-3-2": 43,
+        "SX-3-3": 16,
+        "SX-3-4": 10,
+        "SX-4-1": 20,
+        "SX-4-2": 23,
+        "SX-4-3": 31,
+        "SX-4-4": 38,
+        "SX-4-5": 44,
+        "SX-5-1": 34,
+        "SX-5-2": 47,
+        "SX-5-3": 17,
+        "SX-5-4": 64,
+        "SX-5-5": 53,
+        "SX-5-6": 15,
+        "SX-5-7": 6,
+        "SX-6-1": 0,
+        "WL-1-1": 3,
+        "WL-1-2": 4,
+        "WL-1-3": 1,
+        "WL-1-4": 5,
+        "WL-2-1": 2,
+        "WL-2-2": 4,
+        "WL-2-3": 6,
+        "WL-2-4": 2,
+        "WL-3-1": 5,
+        "WL-3-2": 4,
+        "WL-3-3": 4,
+        "WL-3-4": 7,
+        "WL-3-5": 2,
+        "WL-4-1": 3,
+        "WL-4-2": 2,
+        "WL-4-3": 3,
+        "WL-4-4": 1,
+        "WL-4-5": 5,
+        "WL-4-6": 0
+      }
+    },
+    "entries": 815,
+    "unmapped": 75,
+    "unmappedBySubject": {
+      "HX": 19,
+      "SW": 26,
+      "SX": 16,
+      "WL": 14
+    },
+    "gk2026MappedIds": [
+      "GK2026-SX-06",
+      "GK2026-SX-13",
+      "GK2026-SX-19"
+    ],
+    "sectionCountsBySubject": {
+      "SX": 25,
+      "WL": 19,
+      "HX": 11,
+      "SW": 3
+    },
+    "typeCountsBySubject": {
+      "SX": 77,
+      "WL": 53,
+      "HX": 34,
+      "SW": 9
+    },
+    "sectionIdsBySubject": {
+      "SX": [
+        "SX-1-1",
+        "SX-1-2",
+        "SX-1-3",
+        "SX-1-4",
+        "SX-1-5",
+        "SX-2-1",
+        "SX-2-2",
+        "SX-2-3",
+        "SX-3-1",
+        "SX-3-2",
+        "SX-3-3",
+        "SX-3-4",
+        "SX-4-1",
+        "SX-4-2",
+        "SX-4-3",
+        "SX-4-4",
+        "SX-4-5",
+        "SX-5-1",
+        "SX-5-2",
+        "SX-5-3",
+        "SX-5-4",
+        "SX-5-5",
+        "SX-5-6",
+        "SX-5-7",
+        "SX-6-1"
+      ],
+      "WL": [
+        "WL-1-1",
+        "WL-1-2",
+        "WL-1-3",
+        "WL-1-4",
+        "WL-2-1",
+        "WL-2-2",
+        "WL-2-3",
+        "WL-2-4",
+        "WL-3-1",
+        "WL-3-2",
+        "WL-3-3",
+        "WL-3-4",
+        "WL-3-5",
+        "WL-4-1",
+        "WL-4-2",
+        "WL-4-3",
+        "WL-4-4",
+        "WL-4-5",
+        "WL-4-6"
+      ],
+      "HX": [
+        "HX-1-1",
+        "HX-1-2",
+        "HX-1-3",
+        "HX-2-1",
+        "HX-2-2",
+        "HX-2-3",
+        "HX-3-1",
+        "HX-3-2",
+        "HX-4-1",
+        "HX-4-2",
+        "HX-4-3"
+      ],
+      "SW": [
+        "SW-1-2",
+        "SW-5-1",
+        "SW-5-4"
+      ]
+    },
+    "aliasSubjects": [
+      "SX"
+    ]
+  },
+  "summary": {
+    "versions": 5,
+    "cards": 149,
+    "uniqueQuestions": 149,
+    "mappedActive": 3,
+    "unmappedAliasMiss": 57,
+    "absentNoSubjectSchema": 89,
+    "pendingRelations": 146,
+    "coverage": "3/149",
+    "liveProjectedTasks": 3,
+    "examQuestionsCovered": 41
+  },
+  "allGk2026Coverage": {
+    "totalQuestions": 163,
+    "methodCards": 149,
+    "remainingNoMethodCard": 14,
+    "missingQuestionNumbers": [
+      "GK2026-WL-07"
+    ],
+    "mappedActive": 3,
+    "unmappedAliasMiss": 71,
+    "absentNoSubjectSchema": 89,
+    "pendingRelations": 160,
+    "coverage": "3/163",
+    "bySubject": {
+      "SX": {
+        "subjectName": "数学",
+        "total": 19,
+        "mappedActive": 3,
+        "unmappedAliasMiss": 16,
+        "absentNoSubjectSchema": 0
+      },
+      "HX": {
+        "subjectName": "化学",
+        "total": 19,
+        "mappedActive": 0,
+        "unmappedAliasMiss": 19,
+        "absentNoSubjectSchema": 0
+      },
+      "SW": {
+        "subjectName": "生物",
+        "total": 22,
+        "mappedActive": 0,
+        "unmappedAliasMiss": 22,
+        "absentNoSubjectSchema": 0
+      },
+      "YW": {
+        "subjectName": "语文",
+        "total": 22,
+        "mappedActive": 0,
+        "unmappedAliasMiss": 0,
+        "absentNoSubjectSchema": 22
+      },
+      "YY": {
+        "subjectName": "英语",
+        "total": 67,
+        "mappedActive": 0,
+        "unmappedAliasMiss": 0,
+        "absentNoSubjectSchema": 67
+      },
+      "WL": {
+        "subjectName": "物理",
+        "total": 14,
+        "mappedActive": 0,
+        "unmappedAliasMiss": 14,
+        "absentNoSubjectSchema": 0
+      }
+    },
+    "note": "P-209 2026 河北卷六科题库共 163 题：五版方法卡 149 题 + 物理剩余 14 题（WL-01—06、WL-08—15；原库缺 WL-07；物理题答案待核、无方法卡）。物理 14 题在 question-map 全为 unmapped（knowledge 未命中别名表）。"
+  },
+  "bankInventory": {
+    "totalBankQuestions": 163,
+    "coveredByRows": 163,
+    "methodCardRows": 149,
+    "remainingRows": 14,
+    "allMatch": true,
+    "bySubject": [
+      {
+        "subjectCode": "SX",
+        "subjectName": "数学",
+        "bankRef": "content/quiz/banks/gk2026-hb-SX.json",
+        "bankCount": 19,
+        "rowCount": 19,
+        "missingFromRows": [],
+        "rowsNotInBank": [],
+        "matches": true
+      },
+      {
+        "subjectCode": "HX",
+        "subjectName": "化学",
+        "bankRef": "content/quiz/banks/gk2026-hb-HX.json",
+        "bankCount": 19,
+        "rowCount": 19,
+        "missingFromRows": [],
+        "rowsNotInBank": [],
+        "matches": true
+      },
+      {
+        "subjectCode": "SW",
+        "subjectName": "生物",
+        "bankRef": "content/quiz/banks/gk2026-hb-SW.json",
+        "bankCount": 22,
+        "rowCount": 22,
+        "missingFromRows": [],
+        "rowsNotInBank": [],
+        "matches": true
+      },
+      {
+        "subjectCode": "YW",
+        "subjectName": "语文",
+        "bankRef": "content/quiz/banks/gk2026-hb-YW.json",
+        "bankCount": 22,
+        "rowCount": 22,
+        "missingFromRows": [],
+        "rowsNotInBank": [],
+        "matches": true
+      },
+      {
+        "subjectCode": "YY",
+        "subjectName": "英语",
+        "bankRef": "content/quiz/banks/gk2026-hb-YY.json",
+        "bankCount": 67,
+        "rowCount": 67,
+        "missingFromRows": [],
+        "rowsNotInBank": [],
+        "matches": true
+      },
+      {
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "bankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "bankCount": 14,
+        "rowCount": 14,
+        "missingFromRows": [],
+        "rowsNotInBank": [],
+        "matches": true
+      }
+    ]
+  },
+  "questionMapUnmappedReconciliation": {
+    "questionMapUnmappedTotal": 75,
+    "inGk2026Set": 71,
+    "outsideGk2026Set": 4,
+    "outsideEntries": [
+      {
+        "id": "GK2025-SW-19",
+        "subject": "SW",
+        "knowledge": "病毒的结构、增殖与基因表达",
+        "reason": "knowledge 未命中别名表"
+      },
+      {
+        "id": "GK2025-SW-20",
+        "subject": "SW",
+        "knowledge": "mRNA 疫苗与体液免疫",
+        "reason": "knowledge 未命中别名表"
+      },
+      {
+        "id": "GK2025-SW-21",
+        "subject": "SW",
+        "knowledge": "群落物种组成、种群增长与生态系统稳定性",
+        "reason": "knowledge 未命中别名表"
+      },
+      {
+        "id": "GK2025-SW-22",
+        "subject": "SW",
+        "knowledge": "基因表达调控与植物激素调节",
+        "reason": "knowledge 未命中别名表"
+      }
+    ],
+    "note": "question-map.unmapped 共 75 条：71 条属于 2026 河北卷 163 题（方法卡 57 + 物理 14）；另 4 条是 GK2025-SW-19..22（去年生物题），不在 2026 卷 163 题内，不应计入 163 题待补。"
+  },
+  "remainingSubject": {
+    "subjectCode": "WL",
+    "subjectName": "物理",
+    "bankRef": "content/quiz/banks/gk2026-hb-WL.json",
+    "bankCount": 14,
+    "expectedRange": "GK2026-WL-01..15",
+    "missingQuestionNumbers": [
+      "GK2026-WL-07"
+    ],
+    "note": "物理 14 题答案待核且原库缺第 7 题；无方法卡；P-401 question-map 全部为 unmapped。",
+    "rows": [
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-01",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "choice",
+        "questionType": "单选题",
+        "knowledge": "原子核/核反应方程的配平（中子俘获）",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "原子核/核反应方程的配平（中子俘获）"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-02",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "choice",
+        "questionType": "单选题",
+        "knowledge": "光电效应/太阳能电池的发电条件与功率",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "光电效应/太阳能电池的发电条件与功率"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-03",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "choice",
+        "questionType": "单选题",
+        "knowledge": "理想气体状态方程/温度与分子平均动能、碰撞频率",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "理想气体状态方程/温度与分子平均动能、碰撞频率"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-04",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "choice",
+        "questionType": "单选题",
+        "knowledge": "电场/由 v-t 图像分析场强与电势、电势能",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "电场/由 v-t 图像分析场强与电势、电势能"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-05",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "choice",
+        "questionType": "单选题",
+        "knowledge": "共点力平衡/弹簧弹力与几何关系（圆环上套球）",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "共点力平衡/弹簧弹力与几何关系（圆环上套球）"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-06",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "choice",
+        "questionType": "单选题",
+        "knowledge": "万有引力/椭圆轨道半长轴与周期（开普勒第三定律）",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "万有引力/椭圆轨道半长轴与周期（开普勒第三定律）"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-08",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "choice",
+        "questionType": "多选题",
+        "knowledge": "理想变压器/多副线圈、功率与电流有效值最大值",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "理想变压器/多副线圈、功率与电流有效值最大值"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-09",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "multi",
+        "questionType": "多选题",
+        "knowledge": "竖直圆环内圆周运动/机械能与对称性、向心力与支持力",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "竖直圆环内圆周运动/机械能与对称性、向心力与支持力"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-10",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "multi",
+        "questionType": "多选题",
+        "knowledge": "平抛/斜抛运动的包络（安全抛物线）与落到圆弧的最小速率",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "平抛/斜抛运动的包络（安全抛物线）与落到圆弧的最小速率"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-11",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "subjective",
+        "questionType": "实验题",
+        "knowledge": "实验：测量铅笔芯电阻率（螺旋测微器读数、ρ 表达式、图像求值、误差分析）",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "实验：测量铅笔芯电阻率（螺旋测微器读数、ρ 表达式、图像求值、误差分析）"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-12",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "subjective",
+        "questionType": "实验题",
+        "knowledge": "实验：验证牛顿第二定律（光电门测加速度、平衡摩擦、图像分析）",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "实验：验证牛顿第二定律（光电门测加速度、平衡摩擦、图像分析）"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-13",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "subjective",
+        "questionType": "计算题",
+        "knowledge": "机械波/波形图判断传播方向、波长周期与质点振动时间",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "机械波/波形图判断传播方向、波长周期与质点振动时间"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-14",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "subjective",
+        "questionType": "计算题",
+        "knowledge": "带电粒子在电场中的加速与有界磁场中的圆周运动/几何关系",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "带电粒子在电场中的加速与有界磁场中的圆周运动/几何关系"
+        }
+      },
+      {
+        "cardId": "",
+        "questionId": "GK2026-WL-15",
+        "version": "wl-remaining",
+        "subjectCode": "WL",
+        "subjectName": "物理",
+        "short": "",
+        "kind": "subjective",
+        "questionType": "计算题",
+        "knowledge": "机械能与动量/弹性正碰、斜面往返与多次碰撞的条件分析",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-WL.json",
+        "questionSourceRef": "2026高考湖北新高考I卷-物理-打印版.html",
+        "p401Status": "unmapped-alias-miss",
+        "readyForProjection": false,
+        "p401": {
+          "source": "question-map.json:unmapped",
+          "status": "unmapped",
+          "reason": "knowledge 未命中别名表",
+          "knowledge": "机械能与动量/弹性正碰、斜面往返与多次碰撞的条件分析"
+        }
+      }
+    ]
+  },
+  "bySubject": {
+    "SX": {
+      "subjectName": "数学",
+      "total": 19,
+      "mappedActive": 3,
+      "unmappedAliasMiss": 16,
+      "absentNoSubjectSchema": 0
+    },
+    "HX": {
+      "subjectName": "化学",
+      "total": 19,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 19,
+      "absentNoSubjectSchema": 0
+    },
+    "SW": {
+      "subjectName": "生物",
+      "total": 22,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 22,
+      "absentNoSubjectSchema": 0
+    },
+    "YW": {
+      "subjectName": "语文",
+      "total": 22,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 0,
+      "absentNoSubjectSchema": 22
+    },
+    "YY": {
+      "subjectName": "英语",
+      "total": 67,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 0,
+      "absentNoSubjectSchema": 67
+    }
+  },
+  "byVersion": [
+    {
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "total": 19,
+      "mappedActive": 3,
+      "unmappedAliasMiss": 16,
+      "absentNoSubjectSchema": 0
+    },
+    {
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "total": 19,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 19,
+      "absentNoSubjectSchema": 0
+    },
+    {
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "total": 22,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 22,
+      "absentNoSubjectSchema": 0
+    },
+    {
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "total": 22,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 0,
+      "absentNoSubjectSchema": 22
+    },
+    {
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "total": 67,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 0,
+      "absentNoSubjectSchema": 67
+    }
+  ],
+  "knowledgeClusters": {
+    "SX": {
+      "subjectName": "数学",
+      "distinct": 19,
+      "clusters": [
+        {
+          "knowledge": "导数的几何意义（切线方程）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-04"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "等差数列与数列分组（实际问题建模）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-07"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "复数（共轭、模、运算、实数判定）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-09"
+          ],
+          "kinds": [
+            "multi"
+          ]
+        },
+        {
+          "knowledge": "概率与分布列、条件概率",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-17"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "函数综合（集合定义、奇偶性、单调性与抽象函数证明）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-19"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-06"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "集合运算与三角函数求值",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-03"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "解三角形（余弦定理）与坐标法求线段长",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-16"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "空间点线面的位置关系（二面角与距离）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-10"
+          ],
+          "kinds": [
+            "multi"
+          ]
+        },
+        {
+          "knowledge": "离散型随机变量的期望（古典概型与对称性）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-08"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "立体几何（线面平行证明与点到平面距离）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-15"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "抛物线的焦点与两点间距离",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-05"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "平面向量基本定理",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-02"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "三角函数的奇偶性与单调性（含参求值）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-13"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "数列与等比数列（存在性探究与最值）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-14"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "双曲线的离心率",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-12"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "统计（中位数）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-01"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "椭圆（方程、直线与椭圆、三角形面积与夹角最值）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-18"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "直线与圆的位置关系（弦长公式与最值）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SX-11"
+          ],
+          "kinds": [
+            "multi"
+          ]
+        }
+      ]
+    },
+    "HX": {
+      "subjectName": "化学",
+      "distinct": 19,
+      "clusters": [
+        {
+          "knowledge": "超分子与分子间作用力",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-07"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "电化学（光电化学还原硝酸根制铵、脉冲偏压）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-14"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "反应热与化学平衡（球磨反应制高纯度氢气）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-19"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "分子结构与性质（空间结构、杂化、键角、极性）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-08"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-16"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "化学平衡与催化剂（反应机理分析）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-11"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "化学实验基本操作与装置评价",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-04"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-03"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "化学与生活（合理饮食与营养物质）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-01"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "晶体结构与性质（晶胞计算）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-06"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "实验制备（无水三氟甲磺酸镁的制备与产率计算）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-18"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "水溶液中的离子平衡（分布系数图、电离常数、物料守恒）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-15"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "无机物转化（铜及其化合物、配合物、ds 区元素）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-10"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "物质的分类（无机物与有机物辨析）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-02"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "物质结构与性质（事实与结构因素对应）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-13"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "有机合成推断（某类激酶抑制剂的合成中间体 E）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-17"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "有机化合物结构与性质（力致变色、四元环开环、酰胺键）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-09"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "有机实验（黄酮醇制备：装置、氛围、产率分析）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-12"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "元素周期律与元素推断（短周期主族元素）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-HX-05"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        }
+      ]
+    },
+    "SW": {
+      "subjectName": "生物",
+      "distinct": 22,
+      "clusters": [
+        {
+          "knowledge": "产前检查（NIPT 与遗传病筛查）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-09"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "泛素连接酶 Ubl 调控玉米低温响应与磷吸收",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-21"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "基因表达调控与果实成熟（转录因子与激素）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-08"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "基因定位（人—鼠体细胞杂交与荧光原位杂交）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-19"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "基因工程（PCR 引物设计与限制酶选择）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-18"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "寄生与根际微生物群落（菟丝子—大豆关系）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-13"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "碱基编辑器（ABE）与基因编辑治疗",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-22"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "类器官（干细胞分化与培养条件）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-03"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "酶活性探究（底物浓度、温度、酶浓度的影响）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-07"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "免疫细胞分化与吞噬作用",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-06"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "免疫治疗（工程菌表达新抗原与特异性免疫）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-12"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "脑机接口（BCI）与神经调节、语言中枢",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-16"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "群落演替与光合特性（芒萁的光饱和点与净光合速率）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-10"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "染色体结构变异（易位）与细胞分裂",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-14"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "生态工程与绿色低碳生产（十五五规划要求）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-01"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "生物固定与光合作用（光反应与暗反应的关系）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-04"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "细胞间信息交流（信号分子与膜受体）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-02"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "细胞衰老与基因改造（FOXO3 与 SRCs）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-11"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "细胞信号传导（线粒体 DNA 与 cGAMP）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-05"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "遗传规律（基因互作与连锁互换）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-17"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "植物系统获得性抗性（SAR）与 NHP 信号分子",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-15"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "种间关系与生态位（黑背鸥与南露脊鲸）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-SW-20"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        }
+      ]
+    },
+    "YW": {
+      "subjectName": "语文",
+      "distinct": 22,
+      "clusters": [
+        {
+          "knowledge": "古代诗歌阅读（内容与表达技巧赏析）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-15"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-16"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "名篇名句默写（情境式默写）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-17"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "文学类文本阅读（分析描写真切感的表达方式）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-08"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "文学类文本阅读（画线句理解与分析）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-07"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "文学类文本阅读（小说内容与艺术特色分析鉴赏）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-06"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "文学类文本阅读（语境补写：符合人物与情境的文字）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-09"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "文言文阅读（断句）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-10"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "文言文阅读（多材料比对与观点论证）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-14"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "文言文阅读（句子翻译）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-13"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "文言文阅读（内容概述与细节比对）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-12"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "文言文阅读（实词与课内文言词义、用法比较）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-11"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "写作（材料作文：成长过程中对某一词语理解的变化）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-22"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-04"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "信息类文本阅读（基于文本提出采访问题并说明理由）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-05"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-01"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "信息类文本阅读（新闻作品写作特点分析）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-03"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "信息类文本阅读（信息比对与逻辑推断）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-02"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "语言文字运用（病句辨析与修改）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-20"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "语言文字运用（词语释义：为热词拟定义项并造句）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-21"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "语言文字运用（错别字辨析与改正）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-18"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "语言文字运用（语句复位与语序衔接）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YW-19"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        }
+      ]
+    },
+    "YY": {
+      "subjectName": "英语",
+      "distinct": 11,
+      "clusters": [
+        {
+          "knowledge": "听力理解（第二节",
+          "count": 15,
+          "questionIds": [
+            "GK2026-YY-06",
+            "GK2026-YY-07",
+            "GK2026-YY-08",
+            "GK2026-YY-09",
+            "GK2026-YY-10",
+            "GK2026-YY-11",
+            "GK2026-YY-12",
+            "GK2026-YY-13",
+            "GK2026-YY-14",
+            "GK2026-YY-15",
+            "GK2026-YY-16",
+            "GK2026-YY-17",
+            "GK2026-YY-18",
+            "GK2026-YY-19",
+            "GK2026-YY-20"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+          "count": 15,
+          "questionIds": [
+            "GK2026-YY-41",
+            "GK2026-YY-42",
+            "GK2026-YY-43",
+            "GK2026-YY-44",
+            "GK2026-YY-45",
+            "GK2026-YY-46",
+            "GK2026-YY-47",
+            "GK2026-YY-48",
+            "GK2026-YY-49",
+            "GK2026-YY-50",
+            "GK2026-YY-51",
+            "GK2026-YY-52",
+            "GK2026-YY-53",
+            "GK2026-YY-54",
+            "GK2026-YY-55"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+          "count": 10,
+          "questionIds": [
+            "GK2026-YY-56",
+            "GK2026-YY-57",
+            "GK2026-YY-58",
+            "GK2026-YY-59",
+            "GK2026-YY-60",
+            "GK2026-YY-61",
+            "GK2026-YY-62",
+            "GK2026-YY-63",
+            "GK2026-YY-64",
+            "GK2026-YY-65"
+          ],
+          "kinds": [
+            "fill"
+          ]
+        },
+        {
+          "knowledge": "听力理解（第一节",
+          "count": 5,
+          "questionIds": [
+            "GK2026-YY-01",
+            "GK2026-YY-02",
+            "GK2026-YY-03",
+            "GK2026-YY-04",
+            "GK2026-YY-05"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+          "count": 5,
+          "questionIds": [
+            "GK2026-YY-36",
+            "GK2026-YY-37",
+            "GK2026-YY-38",
+            "GK2026-YY-39",
+            "GK2026-YY-40"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+          "count": 4,
+          "questionIds": [
+            "GK2026-YY-24",
+            "GK2026-YY-25",
+            "GK2026-YY-26",
+            "GK2026-YY-27"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+          "count": 4,
+          "questionIds": [
+            "GK2026-YY-32",
+            "GK2026-YY-33",
+            "GK2026-YY-34",
+            "GK2026-YY-35"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+          "count": 4,
+          "questionIds": [
+            "GK2026-YY-28",
+            "GK2026-YY-29",
+            "GK2026-YY-30",
+            "GK2026-YY-31"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+          "count": 3,
+          "questionIds": [
+            "GK2026-YY-21",
+            "GK2026-YY-22",
+            "GK2026-YY-23"
+          ],
+          "kinds": [
+            "choice"
+          ]
+        },
+        {
+          "knowledge": "写作（第二节：读后续写·暴风雪中被陌生人救助）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YY-67"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        },
+        {
+          "knowledge": "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）",
+          "count": 1,
+          "questionIds": [
+            "GK2026-YY-66"
+          ],
+          "kinds": [
+            "subjective"
+          ]
+        }
+      ]
+    }
+  },
+  "examBridgeCoverage": [
+    {
+      "version": "v11",
+      "subjectCode": "SW",
+      "examQuestions": 22,
+      "matchedMethodCardVersion": "v10",
+      "matched": 22,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 22,
+      "absentNoSubjectSchema": 0,
+      "source": {
+        "path": "回执/P-209/隔离试跑/v11-生物22题整卷闭环/questions.json",
+        "bytes": 121636,
+        "sha256": "41f52ea2f7b8a199feab2d485f364860e027a1f49c6c19122cf58cbe59f72191"
+      }
+    },
+    {
+      "version": "v12",
+      "subjectCode": "HX",
+      "examQuestions": 19,
+      "matchedMethodCardVersion": "v9",
+      "matched": 19,
+      "mappedActive": 0,
+      "unmappedAliasMiss": 19,
+      "absentNoSubjectSchema": 0,
+      "source": {
+        "path": "回执/P-209/隔离试跑/v12-化学19题整卷闭环/questions.json",
+        "bytes": 107228,
+        "sha256": "f5ac13609497596d69404db00ab2aa5b4ee4353380b783e251b0a323e9325c5f"
+      }
+    }
+  ],
+  "liveProjection": {
+    "basis": "P-401 question-map.json 现有 3 条 active 关系 + v7 数学方法卡；非 fixture、非新写题关系",
+    "today": "2026-12-31",
+    "inputCardIds": [
+      "M-SX-06",
+      "M-SX-13",
+      "M-SX-19"
+    ],
+    "inputQuestionIds": [
+      "GK2026-SX-06",
+      "GK2026-SX-13",
+      "GK2026-SX-19"
+    ],
+    "questionRelations": {
+      "GK2026-SX-06": {
+        "subject": "SX",
+        "secId": "SX-4-2",
+        "typeId": "SX-4-2-T2",
+        "level": "C",
+        "status": "active",
+        "source": "content/learning/question-map.json"
+      },
+      "GK2026-SX-13": {
+        "subject": "SX",
+        "secId": "SX-5-4",
+        "typeId": "SX-5-4-T2",
+        "level": "C",
+        "status": "active",
+        "source": "content/learning/question-map.json"
+      },
+      "GK2026-SX-19": {
+        "subject": "SX",
+        "secId": "SX-3-2",
+        "typeId": "SX-3-2-T1",
+        "level": "C",
+        "status": "active",
+        "source": "content/learning/question-map.json"
+      }
+    },
+    "status": "PROJECTED",
+    "considered": 3,
+    "tasks": [
+      {
+        "p204Task": {
+          "taskId": "SX-4-2-relearn",
+          "unitId": "SX-4-2",
+          "kind": "relearn",
+          "reasonCode": "R2_RELEARN",
+          "reasonLabel": "错题回炉",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "shortTitle": "错题回炉",
+          "minutes": 5,
+          "questionIds": [
+            "GK2026-SX-06"
+          ],
+          "source": "relearn",
+          "due": "2026-12-31",
+          "href": "p200-live-p401-relation-coverage"
+        },
+        "p201Item": {
+          "unitId": "SX-4-2",
+          "taskId": "SX-4-2-relearn",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "reasonCode": "R2",
+          "minutes": 5,
+          "source": "dueQueue"
+        }
+      },
+      {
+        "p204Task": {
+          "taskId": "SX-5-4-relearn",
+          "unitId": "SX-5-4",
+          "kind": "relearn",
+          "reasonCode": "R2_RELEARN",
+          "reasonLabel": "错题回炉",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "shortTitle": "错题回炉",
+          "minutes": 5,
+          "questionIds": [
+            "GK2026-SX-13"
+          ],
+          "source": "relearn",
+          "due": "2026-12-31",
+          "href": "p200-live-p401-relation-coverage"
+        },
+        "p201Item": {
+          "unitId": "SX-5-4",
+          "taskId": "SX-5-4-relearn",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "reasonCode": "R2",
+          "minutes": 5,
+          "source": "dueQueue"
+        }
+      },
+      {
+        "p204Task": {
+          "taskId": "SX-3-2-relearn",
+          "unitId": "SX-3-2",
+          "kind": "relearn",
+          "reasonCode": "R2_RELEARN",
+          "reasonLabel": "错题回炉",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "shortTitle": "错题回炉",
+          "minutes": 5,
+          "questionIds": [
+            "GK2026-SX-19"
+          ],
+          "source": "relearn",
+          "due": "2026-12-31",
+          "href": "p200-live-p401-relation-coverage"
+        },
+        "p201Item": {
+          "unitId": "SX-3-2",
+          "taskId": "SX-3-2-relearn",
+          "title": "回炉：重做 1 道客观错题（自动判分）",
+          "reasonCode": "R2",
+          "minutes": 5,
+          "source": "dueQueue"
+        }
+      }
+    ],
+    "localOnlyNotes": [
+      "errorType",
+      "thought",
+      "rule",
+      "nextAction",
+      "status",
+      "at"
+    ],
+    "negativeControl": {
+      "cardId": "M-SX-01",
+      "questionId": "GK2026-SX-01",
+      "expected": "E_QUESTION_RELATION",
+      "actual": "E_QUESTION_RELATION",
+      "passed": true,
+      "detail": {
+        "missingQuestionIds": [
+          "GK2026-SX-01"
+        ]
+      }
+    }
+  },
+  "gaps": {
+    "unmappedAliasMiss": [
+      {
+        "cardId": "M-HX-01",
+        "questionId": "GK2026-HX-01",
+        "subjectCode": "HX",
+        "knowledge": "化学与生活（合理饮食与营养物质）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-02",
+        "questionId": "GK2026-HX-02",
+        "subjectCode": "HX",
+        "knowledge": "物质的分类（无机物与有机物辨析）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-03",
+        "questionId": "GK2026-HX-03",
+        "subjectCode": "HX",
+        "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-04",
+        "questionId": "GK2026-HX-04",
+        "subjectCode": "HX",
+        "knowledge": "化学实验基本操作与装置评价",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-05",
+        "questionId": "GK2026-HX-05",
+        "subjectCode": "HX",
+        "knowledge": "元素周期律与元素推断（短周期主族元素）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-06",
+        "questionId": "GK2026-HX-06",
+        "subjectCode": "HX",
+        "knowledge": "晶体结构与性质（晶胞计算）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-07",
+        "questionId": "GK2026-HX-07",
+        "subjectCode": "HX",
+        "knowledge": "超分子与分子间作用力",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-08",
+        "questionId": "GK2026-HX-08",
+        "subjectCode": "HX",
+        "knowledge": "分子结构与性质（空间结构、杂化、键角、极性）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-09",
+        "questionId": "GK2026-HX-09",
+        "subjectCode": "HX",
+        "knowledge": "有机化合物结构与性质（力致变色、四元环开环、酰胺键）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-10",
+        "questionId": "GK2026-HX-10",
+        "subjectCode": "HX",
+        "knowledge": "无机物转化（铜及其化合物、配合物、ds 区元素）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-11",
+        "questionId": "GK2026-HX-11",
+        "subjectCode": "HX",
+        "knowledge": "化学平衡与催化剂（反应机理分析）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-12",
+        "questionId": "GK2026-HX-12",
+        "subjectCode": "HX",
+        "knowledge": "有机实验（黄酮醇制备：装置、氛围、产率分析）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-13",
+        "questionId": "GK2026-HX-13",
+        "subjectCode": "HX",
+        "knowledge": "物质结构与性质（事实与结构因素对应）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-14",
+        "questionId": "GK2026-HX-14",
+        "subjectCode": "HX",
+        "knowledge": "电化学（光电化学还原硝酸根制铵、脉冲偏压）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-15",
+        "questionId": "GK2026-HX-15",
+        "subjectCode": "HX",
+        "knowledge": "水溶液中的离子平衡（分布系数图、电离常数、物料守恒）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-16",
+        "questionId": "GK2026-HX-16",
+        "subjectCode": "HX",
+        "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）",
+        "questionType": "解答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-17",
+        "questionId": "GK2026-HX-17",
+        "subjectCode": "HX",
+        "knowledge": "有机合成推断（某类激酶抑制剂的合成中间体 E）",
+        "questionType": "解答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-18",
+        "questionId": "GK2026-HX-18",
+        "subjectCode": "HX",
+        "knowledge": "实验制备（无水三氟甲磺酸镁的制备与产率计算）",
+        "questionType": "解答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-HX-19",
+        "questionId": "GK2026-HX-19",
+        "subjectCode": "HX",
+        "knowledge": "反应热与化学平衡（球磨反应制高纯度氢气）",
+        "questionType": "解答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json"
+      },
+      {
+        "cardId": "M-SW-01",
+        "questionId": "GK2026-SW-01",
+        "subjectCode": "SW",
+        "knowledge": "生态工程与绿色低碳生产（十五五规划要求）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-02",
+        "questionId": "GK2026-SW-02",
+        "subjectCode": "SW",
+        "knowledge": "细胞间信息交流（信号分子与膜受体）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-03",
+        "questionId": "GK2026-SW-03",
+        "subjectCode": "SW",
+        "knowledge": "类器官（干细胞分化与培养条件）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-04",
+        "questionId": "GK2026-SW-04",
+        "subjectCode": "SW",
+        "knowledge": "生物固定与光合作用（光反应与暗反应的关系）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-05",
+        "questionId": "GK2026-SW-05",
+        "subjectCode": "SW",
+        "knowledge": "细胞信号传导（线粒体 DNA 与 cGAMP）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-06",
+        "questionId": "GK2026-SW-06",
+        "subjectCode": "SW",
+        "knowledge": "免疫细胞分化与吞噬作用",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-07",
+        "questionId": "GK2026-SW-07",
+        "subjectCode": "SW",
+        "knowledge": "酶活性探究（底物浓度、温度、酶浓度的影响）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-08",
+        "questionId": "GK2026-SW-08",
+        "subjectCode": "SW",
+        "knowledge": "基因表达调控与果实成熟（转录因子与激素）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-09",
+        "questionId": "GK2026-SW-09",
+        "subjectCode": "SW",
+        "knowledge": "产前检查（NIPT 与遗传病筛查）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-10",
+        "questionId": "GK2026-SW-10",
+        "subjectCode": "SW",
+        "knowledge": "群落演替与光合特性（芒萁的光饱和点与净光合速率）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-11",
+        "questionId": "GK2026-SW-11",
+        "subjectCode": "SW",
+        "knowledge": "细胞衰老与基因改造（FOXO3 与 SRCs）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-12",
+        "questionId": "GK2026-SW-12",
+        "subjectCode": "SW",
+        "knowledge": "免疫治疗（工程菌表达新抗原与特异性免疫）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-13",
+        "questionId": "GK2026-SW-13",
+        "subjectCode": "SW",
+        "knowledge": "寄生与根际微生物群落（菟丝子—大豆关系）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-14",
+        "questionId": "GK2026-SW-14",
+        "subjectCode": "SW",
+        "knowledge": "染色体结构变异（易位）与细胞分裂",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-15",
+        "questionId": "GK2026-SW-15",
+        "subjectCode": "SW",
+        "knowledge": "植物系统获得性抗性（SAR）与 NHP 信号分子",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-16",
+        "questionId": "GK2026-SW-16",
+        "subjectCode": "SW",
+        "knowledge": "脑机接口（BCI）与神经调节、语言中枢",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-17",
+        "questionId": "GK2026-SW-17",
+        "subjectCode": "SW",
+        "knowledge": "遗传规律（基因互作与连锁互换）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-18",
+        "questionId": "GK2026-SW-18",
+        "subjectCode": "SW",
+        "knowledge": "基因工程（PCR 引物设计与限制酶选择）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-19",
+        "questionId": "GK2026-SW-19",
+        "subjectCode": "SW",
+        "knowledge": "基因定位（人—鼠体细胞杂交与荧光原位杂交）",
+        "questionType": "实验题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-20",
+        "questionId": "GK2026-SW-20",
+        "subjectCode": "SW",
+        "knowledge": "种间关系与生态位（黑背鸥与南露脊鲸）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-21",
+        "questionId": "GK2026-SW-21",
+        "subjectCode": "SW",
+        "knowledge": "泛素连接酶 Ubl 调控玉米低温响应与磷吸收",
+        "questionType": "实验题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SW-22",
+        "questionId": "GK2026-SW-22",
+        "subjectCode": "SW",
+        "knowledge": "碱基编辑器（ABE）与基因编辑治疗",
+        "questionType": "实验题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json"
+      },
+      {
+        "cardId": "M-SX-01",
+        "questionId": "GK2026-SX-01",
+        "subjectCode": "SX",
+        "knowledge": "统计（中位数）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-02",
+        "questionId": "GK2026-SX-02",
+        "subjectCode": "SX",
+        "knowledge": "平面向量基本定理",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-03",
+        "questionId": "GK2026-SX-03",
+        "subjectCode": "SX",
+        "knowledge": "集合运算与三角函数求值",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-04",
+        "questionId": "GK2026-SX-04",
+        "subjectCode": "SX",
+        "knowledge": "导数的几何意义（切线方程）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-05",
+        "questionId": "GK2026-SX-05",
+        "subjectCode": "SX",
+        "knowledge": "抛物线的焦点与两点间距离",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-07",
+        "questionId": "GK2026-SX-07",
+        "subjectCode": "SX",
+        "knowledge": "等差数列与数列分组（实际问题建模）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-08",
+        "questionId": "GK2026-SX-08",
+        "subjectCode": "SX",
+        "knowledge": "离散型随机变量的期望（古典概型与对称性）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-09",
+        "questionId": "GK2026-SX-09",
+        "subjectCode": "SX",
+        "knowledge": "复数（共轭、模、运算、实数判定）",
+        "questionType": "多选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-10",
+        "questionId": "GK2026-SX-10",
+        "subjectCode": "SX",
+        "knowledge": "空间点线面的位置关系（二面角与距离）",
+        "questionType": "多选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-11",
+        "questionId": "GK2026-SX-11",
+        "subjectCode": "SX",
+        "knowledge": "直线与圆的位置关系（弦长公式与最值）",
+        "questionType": "多选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-12",
+        "questionId": "GK2026-SX-12",
+        "subjectCode": "SX",
+        "knowledge": "双曲线的离心率",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-14",
+        "questionId": "GK2026-SX-14",
+        "subjectCode": "SX",
+        "knowledge": "数列与等比数列（存在性探究与最值）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-15",
+        "questionId": "GK2026-SX-15",
+        "subjectCode": "SX",
+        "knowledge": "立体几何（线面平行证明与点到平面距离）",
+        "questionType": "解答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-16",
+        "questionId": "GK2026-SX-16",
+        "subjectCode": "SX",
+        "knowledge": "解三角形（余弦定理）与坐标法求线段长",
+        "questionType": "解答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-17",
+        "questionId": "GK2026-SX-17",
+        "subjectCode": "SX",
+        "knowledge": "概率与分布列、条件概率",
+        "questionType": "解答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      },
+      {
+        "cardId": "M-SX-18",
+        "questionId": "GK2026-SX-18",
+        "subjectCode": "SX",
+        "knowledge": "椭圆（方程、直线与椭圆、三角形面积与夹角最值）",
+        "questionType": "解答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json"
+      }
+    ],
+    "absentNoSubjectSchema": [
+      {
+        "cardId": "M-YW-01",
+        "questionId": "GK2026-YW-01",
+        "subjectCode": "YW",
+        "knowledge": "信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-02",
+        "questionId": "GK2026-YW-02",
+        "subjectCode": "YW",
+        "knowledge": "信息类文本阅读（信息比对与逻辑推断）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-03",
+        "questionId": "GK2026-YW-03",
+        "subjectCode": "YW",
+        "knowledge": "信息类文本阅读（新闻作品写作特点分析）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-04",
+        "questionId": "GK2026-YW-04",
+        "subjectCode": "YW",
+        "knowledge": "信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-05",
+        "questionId": "GK2026-YW-05",
+        "subjectCode": "YW",
+        "knowledge": "信息类文本阅读（基于文本提出采访问题并说明理由）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-06",
+        "questionId": "GK2026-YW-06",
+        "subjectCode": "YW",
+        "knowledge": "文学类文本阅读（小说内容与艺术特色分析鉴赏）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-07",
+        "questionId": "GK2026-YW-07",
+        "subjectCode": "YW",
+        "knowledge": "文学类文本阅读（画线句理解与分析）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-08",
+        "questionId": "GK2026-YW-08",
+        "subjectCode": "YW",
+        "knowledge": "文学类文本阅读（分析描写真切感的表达方式）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-09",
+        "questionId": "GK2026-YW-09",
+        "subjectCode": "YW",
+        "knowledge": "文学类文本阅读（语境补写：符合人物与情境的文字）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-10",
+        "questionId": "GK2026-YW-10",
+        "subjectCode": "YW",
+        "knowledge": "文言文阅读（断句）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-11",
+        "questionId": "GK2026-YW-11",
+        "subjectCode": "YW",
+        "knowledge": "文言文阅读（实词与课内文言词义、用法比较）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-12",
+        "questionId": "GK2026-YW-12",
+        "subjectCode": "YW",
+        "knowledge": "文言文阅读（内容概述与细节比对）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-13",
+        "questionId": "GK2026-YW-13",
+        "subjectCode": "YW",
+        "knowledge": "文言文阅读（句子翻译）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-14",
+        "questionId": "GK2026-YW-14",
+        "subjectCode": "YW",
+        "knowledge": "文言文阅读（多材料比对与观点论证）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-15",
+        "questionId": "GK2026-YW-15",
+        "subjectCode": "YW",
+        "knowledge": "古代诗歌阅读（内容与表达技巧赏析）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-16",
+        "questionId": "GK2026-YW-16",
+        "subjectCode": "YW",
+        "knowledge": "古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-17",
+        "questionId": "GK2026-YW-17",
+        "subjectCode": "YW",
+        "knowledge": "名篇名句默写（情境式默写）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-18",
+        "questionId": "GK2026-YW-18",
+        "subjectCode": "YW",
+        "knowledge": "语言文字运用（错别字辨析与改正）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-19",
+        "questionId": "GK2026-YW-19",
+        "subjectCode": "YW",
+        "knowledge": "语言文字运用（语句复位与语序衔接）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-20",
+        "questionId": "GK2026-YW-20",
+        "subjectCode": "YW",
+        "knowledge": "语言文字运用（病句辨析与修改）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-21",
+        "questionId": "GK2026-YW-21",
+        "subjectCode": "YW",
+        "knowledge": "语言文字运用（词语释义：为热词拟定义项并造句）",
+        "questionType": "简答题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YW-22",
+        "questionId": "GK2026-YW-22",
+        "subjectCode": "YW",
+        "knowledge": "写作（材料作文：成长过程中对某一词语理解的变化）",
+        "questionType": "作文",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json"
+      },
+      {
+        "cardId": "M-YY-01",
+        "questionId": "GK2026-YY-01",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第一节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-02",
+        "questionId": "GK2026-YY-02",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第一节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-03",
+        "questionId": "GK2026-YY-03",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第一节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-04",
+        "questionId": "GK2026-YY-04",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第一节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-05",
+        "questionId": "GK2026-YY-05",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第一节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-06",
+        "questionId": "GK2026-YY-06",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-07",
+        "questionId": "GK2026-YY-07",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-08",
+        "questionId": "GK2026-YY-08",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-09",
+        "questionId": "GK2026-YY-09",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-10",
+        "questionId": "GK2026-YY-10",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-11",
+        "questionId": "GK2026-YY-11",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-12",
+        "questionId": "GK2026-YY-12",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-13",
+        "questionId": "GK2026-YY-13",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-14",
+        "questionId": "GK2026-YY-14",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-15",
+        "questionId": "GK2026-YY-15",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-16",
+        "questionId": "GK2026-YY-16",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-17",
+        "questionId": "GK2026-YY-17",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-18",
+        "questionId": "GK2026-YY-18",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-19",
+        "questionId": "GK2026-YY-19",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-20",
+        "questionId": "GK2026-YY-20",
+        "subjectCode": "YY",
+        "knowledge": "听力理解（第二节",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-21",
+        "questionId": "GK2026-YY-21",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-22",
+        "questionId": "GK2026-YY-22",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-23",
+        "questionId": "GK2026-YY-23",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-24",
+        "questionId": "GK2026-YY-24",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-25",
+        "questionId": "GK2026-YY-25",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-26",
+        "questionId": "GK2026-YY-26",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-27",
+        "questionId": "GK2026-YY-27",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-28",
+        "questionId": "GK2026-YY-28",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-29",
+        "questionId": "GK2026-YY-29",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-30",
+        "questionId": "GK2026-YY-30",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-31",
+        "questionId": "GK2026-YY-31",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-32",
+        "questionId": "GK2026-YY-32",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-33",
+        "questionId": "GK2026-YY-33",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-34",
+        "questionId": "GK2026-YY-34",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-35",
+        "questionId": "GK2026-YY-35",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-36",
+        "questionId": "GK2026-YY-36",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-37",
+        "questionId": "GK2026-YY-37",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-38",
+        "questionId": "GK2026-YY-38",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-39",
+        "questionId": "GK2026-YY-39",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-40",
+        "questionId": "GK2026-YY-40",
+        "subjectCode": "YY",
+        "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-41",
+        "questionId": "GK2026-YY-41",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-42",
+        "questionId": "GK2026-YY-42",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-43",
+        "questionId": "GK2026-YY-43",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-44",
+        "questionId": "GK2026-YY-44",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-45",
+        "questionId": "GK2026-YY-45",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-46",
+        "questionId": "GK2026-YY-46",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-47",
+        "questionId": "GK2026-YY-47",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-48",
+        "questionId": "GK2026-YY-48",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-49",
+        "questionId": "GK2026-YY-49",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-50",
+        "questionId": "GK2026-YY-50",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-51",
+        "questionId": "GK2026-YY-51",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-52",
+        "questionId": "GK2026-YY-52",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-53",
+        "questionId": "GK2026-YY-53",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-54",
+        "questionId": "GK2026-YY-54",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-55",
+        "questionId": "GK2026-YY-55",
+        "subjectCode": "YY",
+        "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+        "questionType": "单选题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-56",
+        "questionId": "GK2026-YY-56",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-57",
+        "questionId": "GK2026-YY-57",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-58",
+        "questionId": "GK2026-YY-58",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-59",
+        "questionId": "GK2026-YY-59",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-60",
+        "questionId": "GK2026-YY-60",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-61",
+        "questionId": "GK2026-YY-61",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-62",
+        "questionId": "GK2026-YY-62",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-63",
+        "questionId": "GK2026-YY-63",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-64",
+        "questionId": "GK2026-YY-64",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-65",
+        "questionId": "GK2026-YY-65",
+        "subjectCode": "YY",
+        "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+        "questionType": "填空题",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-66",
+        "questionId": "GK2026-YY-66",
+        "subjectCode": "YY",
+        "knowledge": "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）",
+        "questionType": "作文",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      },
+      {
+        "cardId": "M-YY-67",
+        "questionId": "GK2026-YY-67",
+        "subjectCode": "YY",
+        "knowledge": "写作（第二节：读后续写·暴风雪中被陌生人救助）",
+        "questionType": "作文",
+        "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json"
+      }
+    ]
+  },
+  "handoffToP401": [
+    "P0：补齐 YW 22 / YY 67 共 89 题的 P-401 节—题型定义（types.json 当前 YW/YY 节数均为 0，question-map 未收录）。",
+    "P0：为已收录但 knowledge 未命中别名的 57 题补贴关系（SX 16 / HX 19 / SW 22）；可复用现有 HX 11 节 / SW 3 节并补别名，SW 仅有 3 节，可能需先扩节定义。",
+    "P1：现有 3 条 active 关系（SX-06 / SX-13 / SX-19）已能通过方法卡回顾投影桥真实产出 3 条 P-204 回炉任务 + P-201 dueQueue（本单 liveProjection 实跑）；补齐其余 146 题后按同一构建复跑即可全量解锁。",
+    "P1：v11 生物 22 题与 v12 化学 19 题题号分别是 v10/v9 方法卡题子集（22/22、19/19）；为这 41 题补关系可同时解锁整卷适配器的客观回炉投影，不需要 P-200 侧改 schema。",
+    "P1：物理剩余 14 题（WL-01—06、WL-08—15；原库缺 WL-07，答案待核）在 question-map 全为 unmapped；如后续给物理补方法卡/整卷，可复用同一套关系字段一并纳入（P-401 types.json 现有物理 19 节、53 题型可用）。",
+    "P2：adapter 允许 unitId 缺省时回退 secId；若 P-401 希望按更细单元分组回炉，请在题关系中显式给 unitId。"
+  ],
+  "findings": [
+    "149 张方法卡对应 149 个唯一题号；P-401 question-map 当前仅 3 条 active（SX-06/SX-13/SX-19），coverage 3/149。",
+    "57 题已在 question-map.unmapped（SX 16 / HX 19 / SW 22），原因是 knowledge 未命中别名；P-401 当前 aliases 仅定义 SX 学科。",
+    "89 题完全不在 question-map（YW 22 / YY 67），根因是 P-401 types.json 无 YW/YY 节定义（section 仅 SX 25/WL 19/HX 11/SW 3）。",
+    "liveProjection 使用 3 条现有 P-401 active 关系实跑 projectV7Review：PROJECTED，3 条 P-204 task + P-201 item；负对照 M-SX-01 仍被 E_QUESTION_RELATION 阻断。",
+    "v11 22 题与 v12 19 题均完全落在五版方法卡题号内（分别 v10/v9），其 P-401 关系为 0/41 已映射（v11 全部 SW unmapped，v12 全部 HX unmapped）。",
+    "P-209 2026 河北卷六科题库共 163 题（方法卡 149 + 物理剩余 14）：全量 P-401 已映射 3/163，unmapped 71（57+物理14），absent 89，待补 160；物理原库缺 GK2026-WL-07。",
+    "六科题库逐题对账：SX19/HX19/SW22/YW22/YY67/WL14 合计 163，与覆盖单 163 行完全一致（missingFromRows=0、rowsNotInBank=0）；五科方法卡题号 149/149 全在对应题库。",
+    "question-map.unmapped 75 条对账：71 条属于 2026 卷 163 题（57 方法卡 + 14 物理），4 条为 GK2025-SW-19/GK2025-SW-20/GK2025-SW-21/GK2025-SW-22（GK2025 生物，不在 163 题内，不计入 163 待补）。"
+  ],
+  "rows": [
+    {
+      "cardId": "M-HX-01",
+      "questionId": "GK2026-HX-01",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "化学与生活·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "化学与生活（合理饮食与营养物质）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "化学与生活（合理饮食与营养物质）"
+      }
+    },
+    {
+      "cardId": "M-HX-02",
+      "questionId": "GK2026-HX-02",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "无机/有机物辨析",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "物质的分类（无机物与有机物辨析）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "物质的分类（无机物与有机物辨析）"
+      }
+    },
+    {
+      "cardId": "M-HX-03",
+      "questionId": "GK2026-HX-03",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "化学用语·辨错",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）"
+      }
+    },
+    {
+      "cardId": "M-HX-04",
+      "questionId": "GK2026-HX-04",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "实验装置·评价",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "化学实验基本操作与装置评价",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "化学实验基本操作与装置评价"
+      }
+    },
+    {
+      "cardId": "M-HX-05",
+      "questionId": "GK2026-HX-05",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "元素推断·位构性",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "元素周期律与元素推断（短周期主族元素）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "元素周期律与元素推断（短周期主族元素）"
+      }
+    },
+    {
+      "cardId": "M-HX-06",
+      "questionId": "GK2026-HX-06",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "晶胞·KPF₆",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "晶体结构与性质（晶胞计算）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "晶体结构与性质（晶胞计算）"
+      }
+    },
+    {
+      "cardId": "M-HX-07",
+      "questionId": "GK2026-HX-07",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "超分子·作用力",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "超分子与分子间作用力",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "超分子与分子间作用力"
+      }
+    },
+    {
+      "cardId": "M-HX-08",
+      "questionId": "GK2026-HX-08",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "结构·键角极性",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "分子结构与性质（空间结构、杂化、键角、极性）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "分子结构与性质（空间结构、杂化、键角、极性）"
+      }
+    },
+    {
+      "cardId": "M-HX-09",
+      "questionId": "GK2026-HX-09",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "力致变色·断键",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "有机化合物结构与性质（力致变色、四元环开环、酰胺键）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "有机化合物结构与性质（力致变色、四元环开环、酰胺键）"
+      }
+    },
+    {
+      "cardId": "M-HX-10",
+      "questionId": "GK2026-HX-10",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "铜转化·试剂替代",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "无机物转化（铜及其化合物、配合物、ds 区元素）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "无机物转化（铜及其化合物、配合物、ds 区元素）"
+      }
+    },
+    {
+      "cardId": "M-HX-11",
+      "questionId": "GK2026-HX-11",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "催化机理·平衡",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "化学平衡与催化剂（反应机理分析）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "化学平衡与催化剂（反应机理分析）"
+      }
+    },
+    {
+      "cardId": "M-HX-12",
+      "questionId": "GK2026-HX-12",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "有机实验·产率",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "有机实验（黄酮醇制备：装置、氛围、产率分析）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "有机实验（黄酮醇制备：装置、氛围、产率分析）"
+      }
+    },
+    {
+      "cardId": "M-HX-13",
+      "questionId": "GK2026-HX-13",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "事实—结构配对",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "物质结构与性质（事实与结构因素对应）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "物质结构与性质（事实与结构因素对应）"
+      }
+    },
+    {
+      "cardId": "M-HX-14",
+      "questionId": "GK2026-HX-14",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "电化学·质子膜",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "电化学（光电化学还原硝酸根制铵、脉冲偏压）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "电化学（光电化学还原硝酸根制铵、脉冲偏压）"
+      }
+    },
+    {
+      "cardId": "M-HX-15",
+      "questionId": "GK2026-HX-15",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "分布系数·守恒",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "水溶液中的离子平衡（分布系数图、电离常数、物料守恒）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "水溶液中的离子平衡（分布系数图、电离常数、物料守恒）"
+      }
+    },
+    {
+      "cardId": "M-HX-16",
+      "questionId": "GK2026-HX-16",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "化工流程·磷酸铁",
+      "kind": "fill",
+      "questionType": "解答题",
+      "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）"
+      }
+    },
+    {
+      "cardId": "M-HX-17",
+      "questionId": "GK2026-HX-17",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "有机合成·路线",
+      "kind": "fill",
+      "questionType": "解答题",
+      "knowledge": "有机合成推断（某类激酶抑制剂的合成中间体 E）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "有机合成推断（某类激酶抑制剂的合成中间体 E）"
+      }
+    },
+    {
+      "cardId": "M-HX-18",
+      "questionId": "GK2026-HX-18",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "制备实验·产率",
+      "kind": "fill",
+      "questionType": "解答题",
+      "knowledge": "实验制备（无水三氟甲磺酸镁的制备与产率计算）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "实验制备（无水三氟甲磺酸镁的制备与产率计算）"
+      }
+    },
+    {
+      "cardId": "M-HX-19",
+      "questionId": "GK2026-HX-19",
+      "version": "v9",
+      "subjectCode": "HX",
+      "subjectName": "化学",
+      "short": "反应热·球磨平衡",
+      "kind": "fill",
+      "questionType": "解答题",
+      "knowledge": "反应热与化学平衡（球磨反应制高纯度氢气）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-HX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-化学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "反应热与化学平衡（球磨反应制高纯度氢气）"
+      }
+    },
+    {
+      "cardId": "M-SW-01",
+      "questionId": "GK2026-SW-01",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "绿色生产·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "生态工程与绿色低碳生产（十五五规划要求）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "生态工程与绿色低碳生产（十五五规划要求）"
+      }
+    },
+    {
+      "cardId": "M-SW-02",
+      "questionId": "GK2026-SW-02",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "信息传递·辨同",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "细胞间信息交流（信号分子与膜受体）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "细胞间信息交流（信号分子与膜受体）"
+      }
+    },
+    {
+      "cardId": "M-SW-03",
+      "questionId": "GK2026-SW-03",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "类器官·推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "类器官（干细胞分化与培养条件）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "类器官（干细胞分化与培养条件）"
+      }
+    },
+    {
+      "cardId": "M-SW-04",
+      "questionId": "GK2026-SW-04",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "光合固碳·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "生物固定与光合作用（光反应与暗反应的关系）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "生物固定与光合作用（光反应与暗反应的关系）"
+      }
+    },
+    {
+      "cardId": "M-SW-05",
+      "questionId": "GK2026-SW-05",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "信号链·推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "细胞信号传导（线粒体 DNA 与 cGAMP）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "细胞信号传导（线粒体 DNA 与 cGAMP）"
+      }
+    },
+    {
+      "cardId": "M-SW-06",
+      "questionId": "GK2026-SW-06",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "免疫细胞·辨析",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "免疫细胞分化与吞噬作用",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "免疫细胞分化与吞噬作用"
+      }
+    },
+    {
+      "cardId": "M-SW-07",
+      "questionId": "GK2026-SW-07",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "酶促表格·判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "酶活性探究（底物浓度、温度、酶浓度的影响）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "酶活性探究（底物浓度、温度、酶浓度的影响）"
+      }
+    },
+    {
+      "cardId": "M-SW-08",
+      "questionId": "GK2026-SW-08",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "调控链·推导",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "基因表达调控与果实成熟（转录因子与激素）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "基因表达调控与果实成熟（转录因子与激素）"
+      }
+    },
+    {
+      "cardId": "M-SW-09",
+      "questionId": "GK2026-SW-09",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "NIPT·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "产前检查（NIPT 与遗传病筛查）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "产前检查（NIPT 与遗传病筛查）"
+      }
+    },
+    {
+      "cardId": "M-SW-10",
+      "questionId": "GK2026-SW-10",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "柱形图·对照",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "群落演替与光合特性（芒萁的光饱和点与净光合速率）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "群落演替与光合特性（芒萁的光饱和点与净光合速率）"
+      }
+    },
+    {
+      "cardId": "M-SW-11",
+      "questionId": "GK2026-SW-11",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "抗衰老·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "细胞衰老与基因改造（FOXO3 与 SRCs）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "细胞衰老与基因改造（FOXO3 与 SRCs）"
+      }
+    },
+    {
+      "cardId": "M-SW-12",
+      "questionId": "GK2026-SW-12",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "免疫治疗·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "免疫治疗（工程菌表达新抗原与特异性免疫）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "免疫治疗（工程菌表达新抗原与特异性免疫）"
+      }
+    },
+    {
+      "cardId": "M-SW-13",
+      "questionId": "GK2026-SW-13",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "寄生生态·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "寄生与根际微生物群落（菟丝子—大豆关系）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "寄生与根际微生物群落（菟丝子—大豆关系）"
+      }
+    },
+    {
+      "cardId": "M-SW-14",
+      "questionId": "GK2026-SW-14",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "易位图像·判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "染色体结构变异（易位）与细胞分裂",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "染色体结构变异（易位）与细胞分裂"
+      }
+    },
+    {
+      "cardId": "M-SW-15",
+      "questionId": "GK2026-SW-15",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "嫁接实验·对照",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "植物系统获得性抗性（SAR）与 NHP 信号分子",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "植物系统获得性抗性（SAR）与 NHP 信号分子"
+      }
+    },
+    {
+      "cardId": "M-SW-16",
+      "questionId": "GK2026-SW-16",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "脑机接口·判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "脑机接口（BCI）与神经调节、语言中枢",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "脑机接口（BCI）与神经调节、语言中枢"
+      }
+    },
+    {
+      "cardId": "M-SW-17",
+      "questionId": "GK2026-SW-17",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "分离比·分析",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "遗传规律（基因互作与连锁互换）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "遗传规律（基因互作与连锁互换）"
+      }
+    },
+    {
+      "cardId": "M-SW-18",
+      "questionId": "GK2026-SW-18",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "引物酶切·判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "基因工程（PCR 引物设计与限制酶选择）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "基因工程（PCR 引物设计与限制酶选择）"
+      }
+    },
+    {
+      "cardId": "M-SW-19",
+      "questionId": "GK2026-SW-19",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "基因定位·交集",
+      "kind": "fill",
+      "questionType": "实验题",
+      "knowledge": "基因定位（人—鼠体细胞杂交与荧光原位杂交）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "基因定位（人—鼠体细胞杂交与荧光原位杂交）"
+      }
+    },
+    {
+      "cardId": "M-SW-20",
+      "questionId": "GK2026-SW-20",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "种群生态·作答",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "种间关系与生态位（黑背鸥与南露脊鲸）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "种间关系与生态位（黑背鸥与南露脊鲸）"
+      }
+    },
+    {
+      "cardId": "M-SW-21",
+      "questionId": "GK2026-SW-21",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "实验设计·验证",
+      "kind": "fill",
+      "questionType": "实验题",
+      "knowledge": "泛素连接酶 Ubl 调控玉米低温响应与磷吸收",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "泛素连接酶 Ubl 调控玉米低温响应与磷吸收"
+      }
+    },
+    {
+      "cardId": "M-SW-22",
+      "questionId": "GK2026-SW-22",
+      "version": "v10",
+      "subjectCode": "SW",
+      "subjectName": "生物",
+      "short": "碱基编辑·匹配",
+      "kind": "fill",
+      "questionType": "实验题",
+      "knowledge": "碱基编辑器（ABE）与基因编辑治疗",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-生物-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "碱基编辑器（ABE）与基因编辑治疗"
+      }
+    },
+    {
+      "cardId": "M-SX-01",
+      "questionId": "GK2026-SX-01",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "统计·中位数",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "统计（中位数）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "统计（中位数）"
+      }
+    },
+    {
+      "cardId": "M-SX-02",
+      "questionId": "GK2026-SX-02",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "向量·基本定理",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "平面向量基本定理",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "平面向量基本定理"
+      }
+    },
+    {
+      "cardId": "M-SX-03",
+      "questionId": "GK2026-SX-03",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "集合·三角函数值",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "集合运算与三角函数求值",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "集合运算与三角函数求值"
+      }
+    },
+    {
+      "cardId": "M-SX-04",
+      "questionId": "GK2026-SX-04",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "导数·切线方程",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "导数的几何意义（切线方程）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "导数的几何意义（切线方程）"
+      }
+    },
+    {
+      "cardId": "M-SX-05",
+      "questionId": "GK2026-SX-05",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "抛物线·焦点距离",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "抛物线的焦点与两点间距离",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "抛物线的焦点与两点间距离"
+      }
+    },
+    {
+      "cardId": "M-SX-06",
+      "questionId": "GK2026-SX-06",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "函数最值·含参",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "mapped-active",
+      "readyForProjection": true,
+      "p401": {
+        "source": "question-map.json:entries",
+        "status": "active",
+        "secId": "SX-4-2",
+        "typeId": "SX-4-2-T2",
+        "unitId": "SX-4-2",
+        "unitIdDerived": true,
+        "level": "C",
+        "reason": "knowledge「函数最值与恒成立（含参指数型分式函数）」命中别名「函数最值与恒成立」→ SX-4-2-T2（C 级，先试点待确认）",
+        "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+        "statusReason": "Q4=A 四项口径复算通过：题干/选项可读、答案「B」、解析 2036 字、归属 SX-4-2/SX-4-2-T2；抽取完整性待 D-04 断言复算",
+        "statusUpdatedAt": "2026-12-25",
+        "statusEvidence": {
+          "readable": true,
+          "hasAnswer": true,
+          "hasSolution": true,
+          "attached": true
+        }
+      }
+    },
+    {
+      "cardId": "M-SX-07",
+      "questionId": "GK2026-SX-07",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "数列·分组与奇偶",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "等差数列与数列分组（实际问题建模）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "等差数列与数列分组（实际问题建模）"
+      }
+    },
+    {
+      "cardId": "M-SX-08",
+      "questionId": "GK2026-SX-08",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "期望·对称配对",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "离散型随机变量的期望（古典概型与对称性）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "离散型随机变量的期望（古典概型与对称性）"
+      }
+    },
+    {
+      "cardId": "M-SX-09",
+      "questionId": "GK2026-SX-09",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "复数·多选逐项",
+      "kind": "multi",
+      "questionType": "多选题",
+      "knowledge": "复数（共轭、模、运算、实数判定）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "复数（共轭、模、运算、实数判定）"
+      }
+    },
+    {
+      "cardId": "M-SX-10",
+      "questionId": "GK2026-SX-10",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "空间·二面角降维",
+      "kind": "multi",
+      "questionType": "多选题",
+      "knowledge": "空间点线面的位置关系（二面角与距离）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "空间点线面的位置关系（二面角与距离）"
+      }
+    },
+    {
+      "cardId": "M-SX-11",
+      "questionId": "GK2026-SX-11",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "圆·弦长与最值",
+      "kind": "multi",
+      "questionType": "多选题",
+      "knowledge": "直线与圆的位置关系（弦长公式与最值）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "直线与圆的位置关系（弦长公式与最值）"
+      }
+    },
+    {
+      "cardId": "M-SX-12",
+      "questionId": "GK2026-SX-12",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "双曲线·离心率",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "双曲线的离心率",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "双曲线的离心率"
+      }
+    },
+    {
+      "cardId": "M-SX-13",
+      "questionId": "GK2026-SX-13",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "三角·偶函数单调",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "三角函数的奇偶性与单调性（含参求值）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "mapped-active",
+      "readyForProjection": true,
+      "p401": {
+        "source": "question-map.json:entries",
+        "status": "active",
+        "secId": "SX-5-4",
+        "typeId": "SX-5-4-T2",
+        "unitId": "SX-5-4",
+        "unitIdDerived": true,
+        "level": "C",
+        "reason": "knowledge「三角函数的奇偶性与单调性（含参求值）」命中别名「三角函数的奇偶性与单调性」→ SX-5-4-T2（C 级，先试点待确认）",
+        "knowledge": "三角函数的奇偶性与单调性（含参求值）",
+        "statusReason": "Q4=A 四项口径复算通过：题干/选项可读、答案「① $\\dfrac{3\\pi}{2}$　② 1」、解析 2451 字、归属 SX-5-4/SX-5-4-T2；抽取完整性待 D-04 断言复算",
+        "statusUpdatedAt": "2026-12-25",
+        "statusEvidence": {
+          "readable": true,
+          "hasAnswer": true,
+          "hasSolution": true,
+          "attached": true
+        }
+      }
+    },
+    {
+      "cardId": "M-SX-14",
+      "questionId": "GK2026-SX-14",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "数列·三项分块",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "数列与等比数列（存在性探究与最值）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "数列与等比数列（存在性探究与最值）"
+      }
+    },
+    {
+      "cardId": "M-SX-15",
+      "questionId": "GK2026-SX-15",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "立几·线面角",
+      "kind": "subjective",
+      "questionType": "解答题",
+      "knowledge": "立体几何（线面平行证明与点到平面距离）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "立体几何（线面平行证明与点到平面距离）"
+      }
+    },
+    {
+      "cardId": "M-SX-16",
+      "questionId": "GK2026-SX-16",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "解三角形·建系",
+      "kind": "subjective",
+      "questionType": "解答题",
+      "knowledge": "解三角形（余弦定理）与坐标法求线段长",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "解三角形（余弦定理）与坐标法求线段长"
+      }
+    },
+    {
+      "cardId": "M-SX-17",
+      "questionId": "GK2026-SX-17",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "概率·投球分布列",
+      "kind": "subjective",
+      "questionType": "解答题",
+      "knowledge": "概率与分布列、条件概率",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "概率与分布列、条件概率"
+      }
+    },
+    {
+      "cardId": "M-SX-18",
+      "questionId": "GK2026-SX-18",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "椭圆·面积比夹角",
+      "kind": "subjective",
+      "questionType": "解答题",
+      "knowledge": "椭圆（方程、直线与椭圆、三角形面积与夹角最值）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "unmapped-alias-miss",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json:unmapped",
+        "status": "unmapped",
+        "reason": "knowledge 未命中别名表",
+        "knowledge": "椭圆（方程、直线与椭圆、三角形面积与夹角最值）"
+      }
+    },
+    {
+      "cardId": "M-SX-19",
+      "questionId": "GK2026-SX-19",
+      "version": "v7",
+      "subjectCode": "SX",
+      "subjectName": "数学",
+      "short": "函数·集合反证",
+      "kind": "subjective",
+      "questionType": "解答题",
+      "knowledge": "函数综合（集合定义、奇偶性、单调性与抽象函数证明）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-SX.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-数学-打印版.html",
+      "p401Status": "mapped-active",
+      "readyForProjection": true,
+      "p401": {
+        "source": "question-map.json:entries",
+        "status": "active",
+        "secId": "SX-3-2",
+        "typeId": "SX-3-2-T1",
+        "unitId": "SX-3-2",
+        "unitIdDerived": true,
+        "level": "C",
+        "reason": "knowledge「函数综合（集合定义、奇偶性、单调性与抽象函数证明）」命中别名「抽象函数证明」→ SX-3-2-T1（C 级，先试点待确认）",
+        "knowledge": "函数综合（集合定义、奇偶性、单调性与抽象函数证明）",
+        "statusReason": "Q4=A 四项口径复算通过：题干/选项可读、答案「(1) $D(-1)=\\left(0,\\dfra」、解析 4413 字、归属 SX-3-2/SX-3-2-T1；抽取完整性待 D-04 断言复算",
+        "statusUpdatedAt": "2026-12-25",
+        "statusEvidence": {
+          "readable": true,
+          "hasAnswer": true,
+          "hasSolution": true,
+          "attached": true
+        }
+      }
+    },
+    {
+      "cardId": "M-YW-01",
+      "questionId": "GK2026-YW-01",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "信息类·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-01"
+      }
+    },
+    {
+      "cardId": "M-YW-02",
+      "questionId": "GK2026-YW-02",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "信息类·辨正",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "信息类文本阅读（信息比对与逻辑推断）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-02"
+      }
+    },
+    {
+      "cardId": "M-YW-03",
+      "questionId": "GK2026-YW-03",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "新闻特点·选恰",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "信息类文本阅读（新闻作品写作特点分析）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-03"
+      }
+    },
+    {
+      "cardId": "M-YW-04",
+      "questionId": "GK2026-YW-04",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "领跑表现·概括",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-04"
+      }
+    },
+    {
+      "cardId": "M-YW-05",
+      "questionId": "GK2026-YW-05",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "采访问题·设计",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "信息类文本阅读（基于文本提出采访问题并说明理由）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-05"
+      }
+    },
+    {
+      "cardId": "M-YW-06",
+      "questionId": "GK2026-YW-06",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "小说鉴赏·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "文学类文本阅读（小说内容与艺术特色分析鉴赏）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-06"
+      }
+    },
+    {
+      "cardId": "M-YW-07",
+      "questionId": "GK2026-YW-07",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "画线句·理解",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "文学类文本阅读（画线句理解与分析）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-07"
+      }
+    },
+    {
+      "cardId": "M-YW-08",
+      "questionId": "GK2026-YW-08",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "真切感·分析",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "文学类文本阅读（分析描写真切感的表达方式）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-08"
+      }
+    },
+    {
+      "cardId": "M-YW-09",
+      "questionId": "GK2026-YW-09",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "语境补写·列文",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "文学类文本阅读（语境补写：符合人物与情境的文字）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-09"
+      }
+    },
+    {
+      "cardId": "M-YW-10",
+      "questionId": "GK2026-YW-10",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "文言·断句",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "文言文阅读（断句）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-10"
+      }
+    },
+    {
+      "cardId": "M-YW-11",
+      "questionId": "GK2026-YW-11",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "文言实词·比较",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "文言文阅读（实词与课内文言词义、用法比较）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-11"
+      }
+    },
+    {
+      "cardId": "M-YW-12",
+      "questionId": "GK2026-YW-12",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "文言概述·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "文言文阅读（内容概述与细节比对）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-12"
+      }
+    },
+    {
+      "cardId": "M-YW-13",
+      "questionId": "GK2026-YW-13",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "文言翻译·落实",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "文言文阅读（句子翻译）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-13"
+      }
+    },
+    {
+      "cardId": "M-YW-14",
+      "questionId": "GK2026-YW-14",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "材料印证·观点",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "文言文阅读（多材料比对与观点论证）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-14"
+      }
+    },
+    {
+      "cardId": "M-YW-15",
+      "questionId": "GK2026-YW-15",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "诗歌赏析·选非",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "古代诗歌阅读（内容与表达技巧赏析）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-15"
+      }
+    },
+    {
+      "cardId": "M-YW-16",
+      "questionId": "GK2026-YW-16",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "诗与歌词·求同",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-16"
+      }
+    },
+    {
+      "cardId": "M-YW-17",
+      "questionId": "GK2026-YW-17",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "情境默写·定位",
+      "kind": "fill",
+      "questionType": "简答题",
+      "knowledge": "名篇名句默写（情境式默写）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-17"
+      }
+    },
+    {
+      "cardId": "M-YW-18",
+      "questionId": "GK2026-YW-18",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "错别字·辨析",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "语言文字运用（错别字辨析与改正）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-18"
+      }
+    },
+    {
+      "cardId": "M-YW-19",
+      "questionId": "GK2026-YW-19",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "语句复位·排序",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "语言文字运用（语句复位与语序衔接）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-19"
+      }
+    },
+    {
+      "cardId": "M-YW-20",
+      "questionId": "GK2026-YW-20",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "病句·修改",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "语言文字运用（病句辨析与修改）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-20"
+      }
+    },
+    {
+      "cardId": "M-YW-21",
+      "questionId": "GK2026-YW-21",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "热词释义·造句",
+      "kind": "subjective",
+      "questionType": "简答题",
+      "knowledge": "语言文字运用（词语释义：为热词拟定义项并造句）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-21"
+      }
+    },
+    {
+      "cardId": "M-YW-22",
+      "questionId": "GK2026-YW-22",
+      "version": "v13",
+      "subjectCode": "YW",
+      "subjectName": "语文",
+      "short": "作文·词语变化",
+      "kind": "subjective",
+      "questionType": "作文",
+      "knowledge": "写作（材料作文：成长过程中对某一词语理解的变化）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YW.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-语文-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YW 节定义或 question-map 未收录 GK2026-YW-22"
+      }
+    },
+    {
+      "cardId": "M-YY-01",
+      "questionId": "GK2026-YY-01",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·身份判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第一节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-01"
+      }
+    },
+    {
+      "cardId": "M-YY-02",
+      "questionId": "GK2026-YY-02",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·场景判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第一节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-02"
+      }
+    },
+    {
+      "cardId": "M-YY-03",
+      "questionId": "GK2026-YY-03",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·主旨概括",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第一节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-03"
+      }
+    },
+    {
+      "cardId": "M-YY-04",
+      "questionId": "GK2026-YY-04",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·建议推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第一节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-04"
+      }
+    },
+    {
+      "cardId": "M-YY-05",
+      "questionId": "GK2026-YY-05",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·目的判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第一节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-05"
+      }
+    },
+    {
+      "cardId": "M-YY-06",
+      "questionId": "GK2026-YY-06",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·比较信息",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-06"
+      }
+    },
+    {
+      "cardId": "M-YY-07",
+      "questionId": "GK2026-YY-07",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·原因定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-07"
+      }
+    },
+    {
+      "cardId": "M-YY-08",
+      "questionId": "GK2026-YY-08",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·数字计算",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-08"
+      }
+    },
+    {
+      "cardId": "M-YY-09",
+      "questionId": "GK2026-YY-09",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·细节定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-09"
+      }
+    },
+    {
+      "cardId": "M-YY-10",
+      "questionId": "GK2026-YY-10",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·细节定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-10"
+      }
+    },
+    {
+      "cardId": "M-YY-11",
+      "questionId": "GK2026-YY-11",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·身份判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-11"
+      }
+    },
+    {
+      "cardId": "M-YY-12",
+      "questionId": "GK2026-YY-12",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·态度判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-12"
+      }
+    },
+    {
+      "cardId": "M-YY-13",
+      "questionId": "GK2026-YY-13",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·行动预测",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-13"
+      }
+    },
+    {
+      "cardId": "M-YY-14",
+      "questionId": "GK2026-YY-14",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·细节定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-14"
+      }
+    },
+    {
+      "cardId": "M-YY-15",
+      "questionId": "GK2026-YY-15",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·时间对比",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-15"
+      }
+    },
+    {
+      "cardId": "M-YY-16",
+      "questionId": "GK2026-YY-16",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·同义转述",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-16"
+      }
+    },
+    {
+      "cardId": "M-YY-17",
+      "questionId": "GK2026-YY-17",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·细节定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-17"
+      }
+    },
+    {
+      "cardId": "M-YY-18",
+      "questionId": "GK2026-YY-18",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·应急规则",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-18"
+      }
+    },
+    {
+      "cardId": "M-YY-19",
+      "questionId": "GK2026-YY-19",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·目的推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-19"
+      }
+    },
+    {
+      "cardId": "M-YY-20",
+      "questionId": "GK2026-YY-20",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "听力·规则细节",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "听力理解（第二节",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-20"
+      }
+    },
+    {
+      "cardId": "M-YY-21",
+      "questionId": "GK2026-YY-21",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "应用文·表格计数",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-21"
+      }
+    },
+    {
+      "cardId": "M-YY-22",
+      "questionId": "GK2026-YY-22",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "应用文·距离定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-22"
+      }
+    },
+    {
+      "cardId": "M-YY-23",
+      "questionId": "GK2026-YY-23",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "应用文·规则定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-23"
+      }
+    },
+    {
+      "cardId": "M-YY-24",
+      "questionId": "GK2026-YY-24",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "记叙文·细节定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-24"
+      }
+    },
+    {
+      "cardId": "M-YY-25",
+      "questionId": "GK2026-YY-25",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "记叙文·情感推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-25"
+      }
+    },
+    {
+      "cardId": "M-YY-26",
+      "questionId": "GK2026-YY-26",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "记叙文·推理判断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-26"
+      }
+    },
+    {
+      "cardId": "M-YY-27",
+      "questionId": "GK2026-YY-27",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "记叙文·主旨推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-27"
+      }
+    },
+    {
+      "cardId": "M-YY-28",
+      "questionId": "GK2026-YY-28",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "说明文·因果细节",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-28"
+      }
+    },
+    {
+      "cardId": "M-YY-29",
+      "questionId": "GK2026-YY-29",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "说明文·观点推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-29"
+      }
+    },
+    {
+      "cardId": "M-YY-30",
+      "questionId": "GK2026-YY-30",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "说明文·词义猜测",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-30"
+      }
+    },
+    {
+      "cardId": "M-YY-31",
+      "questionId": "GK2026-YY-31",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "说明文·观点推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-31"
+      }
+    },
+    {
+      "cardId": "M-YY-32",
+      "questionId": "GK2026-YY-32",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "实验·步骤定位",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-32"
+      }
+    },
+    {
+      "cardId": "M-YY-33",
+      "questionId": "GK2026-YY-33",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "实验·数据比对",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-33"
+      }
+    },
+    {
+      "cardId": "M-YY-34",
+      "questionId": "GK2026-YY-34",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "实验·目的推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-34"
+      }
+    },
+    {
+      "cardId": "M-YY-35",
+      "questionId": "GK2026-YY-35",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "实验·主旨概括",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-35"
+      }
+    },
+    {
+      "cardId": "M-YY-36",
+      "questionId": "GK2026-YY-36",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "七选五·总分总结",
+      "kind": "subjective",
+      "questionType": "填空题",
+      "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-36"
+      }
+    },
+    {
+      "cardId": "M-YY-37",
+      "questionId": "GK2026-YY-37",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "七选五·指代衔接",
+      "kind": "subjective",
+      "questionType": "填空题",
+      "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-37"
+      }
+    },
+    {
+      "cardId": "M-YY-38",
+      "questionId": "GK2026-YY-38",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "七选五·递进承接",
+      "kind": "subjective",
+      "questionType": "填空题",
+      "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-38"
+      }
+    },
+    {
+      "cardId": "M-YY-39",
+      "questionId": "GK2026-YY-39",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "七选五·例证承接",
+      "kind": "subjective",
+      "questionType": "填空题",
+      "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-39"
+      }
+    },
+    {
+      "cardId": "M-YY-40",
+      "questionId": "GK2026-YY-40",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "七选五·前后呼应",
+      "kind": "subjective",
+      "questionType": "填空题",
+      "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-40"
+      }
+    },
+    {
+      "cardId": "M-YY-41",
+      "questionId": "GK2026-YY-41",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·名词辨析",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-41"
+      }
+    },
+    {
+      "cardId": "M-YY-42",
+      "questionId": "GK2026-YY-42",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·副词逻辑",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-42"
+      }
+    },
+    {
+      "cardId": "M-YY-43",
+      "questionId": "GK2026-YY-43",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·名词复现",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-43"
+      }
+    },
+    {
+      "cardId": "M-YY-44",
+      "questionId": "GK2026-YY-44",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·语境推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-44"
+      }
+    },
+    {
+      "cardId": "M-YY-45",
+      "questionId": "GK2026-YY-45",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·情感态度",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-45"
+      }
+    },
+    {
+      "cardId": "M-YY-46",
+      "questionId": "GK2026-YY-46",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·动词搭配",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-46"
+      }
+    },
+    {
+      "cardId": "M-YY-47",
+      "questionId": "GK2026-YY-47",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·转折逻辑",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-47"
+      }
+    },
+    {
+      "cardId": "M-YY-48",
+      "questionId": "GK2026-YY-48",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·语境推断",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-48"
+      }
+    },
+    {
+      "cardId": "M-YY-49",
+      "questionId": "GK2026-YY-49",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·词义辨析",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-49"
+      }
+    },
+    {
+      "cardId": "M-YY-50",
+      "questionId": "GK2026-YY-50",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·固定搭配",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-50"
+      }
+    },
+    {
+      "cardId": "M-YY-51",
+      "questionId": "GK2026-YY-51",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·上下文概括",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-51"
+      }
+    },
+    {
+      "cardId": "M-YY-52",
+      "questionId": "GK2026-YY-52",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·词义辨析",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-52"
+      }
+    },
+    {
+      "cardId": "M-YY-53",
+      "questionId": "GK2026-YY-53",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·动词短语",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-53"
+      }
+    },
+    {
+      "cardId": "M-YY-54",
+      "questionId": "GK2026-YY-54",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·词义辨析",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-54"
+      }
+    },
+    {
+      "cardId": "M-YY-55",
+      "questionId": "GK2026-YY-55",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "完形·词义辨析",
+      "kind": "choice",
+      "questionType": "单选题",
+      "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-55"
+      }
+    },
+    {
+      "cardId": "M-YY-56",
+      "questionId": "GK2026-YY-56",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·非谓语",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-56"
+      }
+    },
+    {
+      "cardId": "M-YY-57",
+      "questionId": "GK2026-YY-57",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·词性转换",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-57"
+      }
+    },
+    {
+      "cardId": "M-YY-58",
+      "questionId": "GK2026-YY-58",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·冠词",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-58"
+      }
+    },
+    {
+      "cardId": "M-YY-59",
+      "questionId": "GK2026-YY-59",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·时态一致",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-59"
+      }
+    },
+    {
+      "cardId": "M-YY-60",
+      "questionId": "GK2026-YY-60",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·名词复数",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-60"
+      }
+    },
+    {
+      "cardId": "M-YY-61",
+      "questionId": "GK2026-YY-61",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·介词搭配",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-61"
+      }
+    },
+    {
+      "cardId": "M-YY-62",
+      "questionId": "GK2026-YY-62",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·非谓语",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-62"
+      }
+    },
+    {
+      "cardId": "M-YY-63",
+      "questionId": "GK2026-YY-63",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·定语从句",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-63"
+      }
+    },
+    {
+      "cardId": "M-YY-64",
+      "questionId": "GK2026-YY-64",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·非谓语",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-64"
+      }
+    },
+    {
+      "cardId": "M-YY-65",
+      "questionId": "GK2026-YY-65",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "语法·比较级",
+      "kind": "fill",
+      "questionType": "填空题",
+      "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-65"
+      }
+    },
+    {
+      "cardId": "M-YY-66",
+      "questionId": "GK2026-YY-66",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "作文·应用文排序",
+      "kind": "subjective",
+      "questionType": "作文",
+      "knowledge": "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-66"
+      }
+    },
+    {
+      "cardId": "M-YY-67",
+      "questionId": "GK2026-YY-67",
+      "version": "v14",
+      "subjectCode": "YY",
+      "subjectName": "英语",
+      "short": "作文·读后续写",
+      "kind": "subjective",
+      "questionType": "作文",
+      "knowledge": "写作（第二节：读后续写·暴风雪中被陌生人救助）",
+      "questionBankRef": "content/quiz/banks/gk2026-hb-YY.json",
+      "questionSourceRef": "学业工作台/料/题库/2026湖北新高考I卷-A级打印版/2026高考湖北新高考I卷-英语-打印版.html",
+      "p401Status": "absent-no-subject-schema",
+      "readyForProjection": false,
+      "p401": {
+        "source": "question-map.json",
+        "status": "absent",
+        "reason": "types.json 无 YY 节定义或 question-map 未收录 GK2026-YY-67"
+      }
+    }
+  ]
+}

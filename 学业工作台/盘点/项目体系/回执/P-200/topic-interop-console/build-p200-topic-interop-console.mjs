@@ -5,12 +5,13 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../..');
-export const SCHEMA = 'shouzhong/p200/topic-interop-console/v0.7';
+export const SCHEMA = 'shouzhong/p200/topic-interop-console/v0.9';
 const OUT_JSON = '20261230-P200专题互通能力查询台.json';
 const OUT_MD = '20261230-P200专题互通能力查询台.md';
 const MATRIX_JSON = '回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json';
 const COLLAB_JSON = '回执/P-200/p209-collab/20261230-P200-P209对接协作台.json';
 const PATCH_REVIEW_JSON = '回执/P-200/p209-patch-review/20261230-P200-P209最小补丁包接入审查.json';
+const P401_COVERAGE_JSON = '回执/P-200/p209-p401-relation-coverage/20261230-P200-P209-P401题关系覆盖单.json';
 const rel = (p) => path.join(root, p);
 const readText = (p) => fs.readFileSync(rel(p), 'utf8');
 const readJson = (p) => JSON.parse(readText(p));
@@ -20,6 +21,8 @@ const cstNow = () => new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(
 const matrix = readJson(MATRIX_JSON);
 const collab = readJson(COLLAB_JSON);
 const patchReview = readJson(PATCH_REVIEW_JSON);
+const p401Coverage = readJson(P401_COVERAGE_JSON);
+const p401CoverageMeta = metaOf(P401_COVERAGE_JSON);
 
 const liveStates = matrix.topics.map((t) => {
   const exists = fs.existsSync(rel(t.stateFile));
@@ -218,6 +221,38 @@ const p209 = {
     bio: { total: p209V10Cards.length, draft: p209V10DraftCount, verified: p209V10VerifiedCount, schema: p209V10Data.schema || null, toolChoices: p209V10ToolChoices, reviewObjectCards: p209V10ReviewObjCount },
     chinese: { total: p209V13Cards.length, draft: p209V13DraftCount, verified: p209V13VerifiedCount, schema: p209V13Data.schema || null, toolChoices: p209V13ToolChoices, reviewObjectCards: p209V13ReviewObjCount },
     english: { total: p209V14Cards.length, draft: p209V14DraftCount, verified: p209V14VerifiedCount, schema: p209V14Data.schema || null, toolChoices: p209V14ToolChoices, reviewObjectCards: p209V14ReviewObjCount }
+  },
+  p401RelationCoverage: {
+    total: p401Coverage.summary.cards,
+    mappedActive: p401Coverage.summary.mappedActive,
+    unmappedAliasMiss: p401Coverage.summary.unmappedAliasMiss,
+    absentNoSubjectSchema: p401Coverage.summary.absentNoSubjectSchema,
+    pendingRelations: p401Coverage.summary.pendingRelations,
+    coverage: p401Coverage.summary.coverage,
+    liveProjectedTasks: p401Coverage.summary.liveProjectedTasks,
+    examQuestionsCovered: p401Coverage.summary.examQuestionsCovered,
+    allTotal: p401Coverage.allGk2026Coverage.totalQuestions,
+    allCoverage: p401Coverage.allGk2026Coverage.coverage,
+    allMappedActive: p401Coverage.allGk2026Coverage.mappedActive,
+    allUnmappedAliasMiss: p401Coverage.allGk2026Coverage.unmappedAliasMiss,
+    allAbsentNoSubjectSchema: p401Coverage.allGk2026Coverage.absentNoSubjectSchema,
+    allPendingRelations: p401Coverage.allGk2026Coverage.pendingRelations,
+    remainingNoMethodCard: p401Coverage.allGk2026Coverage.remainingNoMethodCard,
+    remainingSubjectCode: p401Coverage.remainingSubject.subjectCode,
+    missingQuestionNumbers: p401Coverage.allGk2026Coverage.missingQuestionNumbers,
+    bankInventoryMatched: p401Coverage.bankInventory.allMatch,
+    bankTotal: p401Coverage.bankInventory.totalBankQuestions,
+    bankCounts: Object.fromEntries(p401Coverage.bankInventory.bySubject.map((b) => [b.subjectCode, b.bankCount])),
+    unmappedTotalInQuestionMap: p401Coverage.questionMapUnmappedReconciliation.questionMapUnmappedTotal,
+    unmappedOutsideGk2026: p401Coverage.questionMapUnmappedReconciliation.outsideGk2026Set,
+    unmappedOutsideIds: p401Coverage.questionMapUnmappedReconciliation.outsideEntries.map((e) => e.id),
+    worklistCsv: '回执/P-200/p209-p401-relation-coverage/20261230-P401补关系工作表-160题.csv',
+    worklistRows: p401Coverage.allGk2026Coverage.pendingRelations,
+    remainingCsv: '回执/P-200/p209-p401-relation-coverage/20261230-P200-P401题关系覆盖-物理剩余14题.csv',
+    allBySubject: p401Coverage.allGk2026Coverage.bySubject,
+    bySubject: p401Coverage.bySubject,
+    source: P401_COVERAGE_JSON,
+    sourceMeta: p401CoverageMeta
   },
   v7: {
     verdict: 'P209_V7_METHOD_RUNTIME_PASS',
@@ -670,6 +705,7 @@ export function renderMarkdown(p) {
   lines.push(`- 方法卡：合计 ${p.p209.methodCards.total} 张，draft ${p.p209.methodCards.draft}、verified ${p.p209.methodCards.verified}，schema ${p.p209.methodCards.schema}，形状符合 ${p.p209.methodCards.shapeConforming}（数学 ${p.p209.methodCards.math.total} 张：draft ${p.p209.methodCards.math.draft}/verified ${p.p209.methodCards.math.verified}；化学 ${p.p209.methodCards.chem.total} 张：draft ${p.p209.methodCards.chem.draft}/verified ${p.p209.methodCards.chem.verified}，${p.p209.methodCards.chem.toolChoices} 工具选项；生物 ${p.p209.methodCards.bio.total} 张：draft ${p.p209.methodCards.bio.draft}/verified ${p.p209.methodCards.bio.verified}，${p.p209.methodCards.bio.toolChoices} 工具选项，review 对象 ${p.p209.methodCards.bio.reviewObjectCards}；语文 ${p.p209.methodCards.chinese.total} 张：draft ${p.p209.methodCards.chinese.draft}/verified ${p.p209.methodCards.chinese.verified}，${p.p209.methodCards.chinese.toolChoices} 工具选项，review 对象 ${p.p209.methodCards.chinese.reviewObjectCards}；英语 ${p.p209.methodCards.english.total} 张：draft ${p.p209.methodCards.english.draft}/verified ${p.p209.methodCards.english.verified}，${p.p209.methodCards.english.toolChoices} 工具选项，review 对象 ${p.p209.methodCards.english.reviewObjectCards}）；v8 整卷：${p.p209.v8.verdict} ${p.p209.v8.assertions} 断言，${p.p209.v8.questions} 题/${p.p209.v8.totalScore} 分，客观 ${p.p209.v8.objectiveScore}/主观 ${p.p209.v8.subjectiveScore}，并入正式 v2-split=${p.p209.v8.mergedIntoSplit}。`);
   lines.push('- P-200 投影协作：v7/v9/v10/v13/v14 回顾记录统一用 `回执/P-200/p209-v7-review-bridge/project-p209-v7-review.mjs` 投影，方法卡总桥 `回执/P-200/p209-method-cards-bridge/` 已实测（PASS 31/31；五版 149 卡全 draft、0 verified；缺 P-401 正式题关系 5/5 E_QUESTION_RELATION，不送 P-203；v13 reviewKey `p209-v13-yw-review-v1`，v14 `p209-v14-yy-review-v1`；v10/v13/v14 metrics 仅本地，不进 P-203/P-204；P-206 方法卡引用 0，P-206 名称候选 1 精确同名+5 字面包含全 confirmed=false）。');
   lines.push('- P-200 × v11 整卷适配探针（22:14，PASS 31/31）：`回执/P-200/p209-v11-exam-bridge/extract-p209-v11-drafts.mjs` 从 v11 finalState 提取 18 条客观草约（17 对 1 错，仅 GK2026-SW-01）与 4 条主观自评（仅本地，p203Eligible=false）；空关系 18/18 E_QUESTION_RELATION，SW-01 单条 fixture 关系 1/18 可适配；已 passed 回炉任务原样进 `projectP209ReviewTask` 被 `E_REVIEW_STATUS` 拒绝（tasks=0；2026-12-30 22:12 适配器状态守卫加固），提取器亦按 status 先过滤（仅 pending/failed 可行动），当前 held=1、可行动=0；真实产物 `回执/P-200/p209-v11-exam-bridge/20261230-P200-P209v11整卷闭环适配探针.md`。');
+  lines.push(`- P-401 题关系覆盖单（checker PASS 46/46）：\`回执/P-200/p209-p401-relation-coverage/\` 对五版 149 卡逐题只读核对 P-401 现状——已映射 active **${p.p209.p401RelationCoverage.coverage}**（仅 GK2026-SX-06 / SX-13 / SX-19），\`unmapped\` ${p.p209.p401RelationCoverage.unmappedAliasMiss} 题（SX 16 / HX 19 / SW 22，knowledge 未命中别名），\`absent\` ${p.p209.p401RelationCoverage.absentNoSubjectSchema} 题（YW 22 / YY 67，P-401 types.json 无语文/英语节定义）；**含物理剩余 14 题（WL-01—06、WL-08—15；原库缺 WL-07，答案待核）后全量 ${p.p209.p401RelationCoverage.allTotal} 题覆盖 ${p.p209.p401RelationCoverage.allCoverage}**（unmapped ${p.p209.p401RelationCoverage.allUnmappedAliasMiss} / absent ${p.p209.p401RelationCoverage.allAbsentNoSubjectSchema} / 待补 ${p.p209.p401RelationCoverage.allPendingRelations}；物理 14 题全 unmapped，另出物理 14 题 CSV），六科题库逐题对账 **${p.p209.p401RelationCoverage.bankTotal}=${p.p209.p401RelationCoverage.bankTotal} true=${p.p209.p401RelationCoverage.bankInventoryMatched}**（19/19/22/22/67/14）；question-map.unmapped 共 ${p.p209.p401RelationCoverage.unmappedTotalInQuestionMap} 条 = 163 题内 ${p.p209.p401RelationCoverage.allUnmappedAliasMiss} + 163 题外 ${p.p209.p401RelationCoverage.unmappedOutsideGk2026} 条（${p.p209.p401RelationCoverage.unmappedOutsideIds.join('/')}，GK2025 生物，不计入）；**补关系工作表 ${p.p209.p401RelationCoverage.worklistRows} 行**（\`${p.p209.p401RelationCoverage.worklistCsv}\`，空白 candidateSecId/TypeId/Level 列；配套 \`collect-p200-p401-relations-from-worklist.mjs\` 收集器 selftest 5/5，空白表 160 未填/0 错误）；3 条现有 active 关系实跑 v7 投影器 ${p.p209.p401RelationCoverage.liveProjectedTasks} 条 P-204+P-201（非 fixture），负对照 M-SX-01 仍 E_QUESTION_RELATION；附 \`preview-p200-p209-p401-relations.mjs\` 候选题关系预检器（v0.2，selftest 17/17，基线 PROJECTED 3 / MISSING 146；\`--scope all\` 可校验 163 题含物理 WL 关系字段；\`--strict-p401-types\` 额外校验 secId/typeId 存在于 P-401 types.json 且 subject 匹配）与 149 行 CSV + 物理 14 题 CSV 供 P-401 owner 补关系；v11 22 题、v12 19 题题号完全落在 v10/v9 方法卡内（41/41），补 P-401 关系可同步解锁；未写 P-401/P-209/content/应用。`);
 lines.push('- P-200 × v11 安全投影 CLI（checker PASS 13/13）：`回执/P-200/p209-v11-exam-bridge/project-v11-safe.mjs` 将提取器 + 适配器串成只读演练（`--state` / `--questions` / `--relations` / `--today` / `--out`）；live 无关系 verdict=BLOCKED_ON_P401_RELATIONS（objective 0/18、review actionable=0/held=1/projected=0、主观 4 条仅本地）；SW-01 单条 fixture 1/18，全 fixture 18/18 verdict=OBJECTIVE_PROJECTION_OK；pending 形状可投影 P-204 relearn（due=today）+ P-201 R2/dueQueue；passed 原样任务被 E_REVIEW_STATUS 拒绝；不写 P-201/P-203/P-204/P-209；基线 `回执/P-200/p209-v11-exam-bridge/20261230-P200-P209v11安全投影演练基线.json`。');
   lines.push(`- 21:03 设计稿：\`${p.p209.patchDesign.path}\`，${p.p209.patchDesign.bytes} B，sha256 \`${p.p209.patchDesign.sha256}\`；designOnly=${p.p209.patchDesign.designOnly}；需先修 ${p.p209.patchDesign.requiredFixCount} 条：${p.p209.patchDesign.findings.filter((f) => f.severity === 'required-fix-before-patch').map((f) => `${f.id} ${f.title}`).join('；')}。`);
   lines.push(`- 边界：${p.p209.externalBoundary}。`);

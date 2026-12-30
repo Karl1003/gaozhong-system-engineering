@@ -1,0 +1,1570 @@
+{
+  "schema": "shouzhong/p200/p209-p401-relation-preview/v0.2",
+  "generatedAt": "2026-12-30T23:50:16+08:00",
+  "today": "2026-12-30",
+  "scope": {
+    "mode": "method-cards",
+    "methodCards": 149,
+    "questions": 149,
+    "remainingNoMethodCard": 0,
+    "totalQuestions": 149
+  },
+  "inputEntries": 3,
+  "summary": {
+    "total": 149,
+    "projected": 3,
+    "missingRelation": 146,
+    "blocked": 0,
+    "noMethodCard": 0,
+    "extraRelations": 0,
+    "byBlockCode": {},
+    "byVersion": {
+      "v9": {
+        "total": 19,
+        "projected": 0,
+        "missingRelation": 19,
+        "blocked": 0,
+        "noMethodCard": 0
+      },
+      "v10": {
+        "total": 22,
+        "projected": 0,
+        "missingRelation": 22,
+        "blocked": 0,
+        "noMethodCard": 0
+      },
+      "v7": {
+        "total": 19,
+        "projected": 3,
+        "missingRelation": 16,
+        "blocked": 0,
+        "noMethodCard": 0
+      },
+      "v13": {
+        "total": 22,
+        "projected": 0,
+        "missingRelation": 22,
+        "blocked": 0,
+        "noMethodCard": 0
+      },
+      "v14": {
+        "total": 67,
+        "projected": 0,
+        "missingRelation": 67,
+        "blocked": 0,
+        "noMethodCard": 0
+      }
+    },
+    "remaining": {
+      "total": 0,
+      "noMethodCard": 0,
+      "relationProvided": 0,
+      "relationReady": 0,
+      "relationInvalid": 0,
+      "relationMissing": 0
+    }
+  },
+  "missingRelationIds": [
+    "GK2026-HX-01",
+    "GK2026-HX-02",
+    "GK2026-HX-03",
+    "GK2026-HX-04",
+    "GK2026-HX-05",
+    "GK2026-HX-06",
+    "GK2026-HX-07",
+    "GK2026-HX-08",
+    "GK2026-HX-09",
+    "GK2026-HX-10",
+    "GK2026-HX-11",
+    "GK2026-HX-12",
+    "GK2026-HX-13",
+    "GK2026-HX-14",
+    "GK2026-HX-15",
+    "GK2026-HX-16",
+    "GK2026-HX-17",
+    "GK2026-HX-18",
+    "GK2026-HX-19",
+    "GK2026-SW-01",
+    "GK2026-SW-02",
+    "GK2026-SW-03",
+    "GK2026-SW-04",
+    "GK2026-SW-05",
+    "GK2026-SW-06",
+    "GK2026-SW-07",
+    "GK2026-SW-08",
+    "GK2026-SW-09",
+    "GK2026-SW-10",
+    "GK2026-SW-11",
+    "GK2026-SW-12",
+    "GK2026-SW-13",
+    "GK2026-SW-14",
+    "GK2026-SW-15",
+    "GK2026-SW-16",
+    "GK2026-SW-17",
+    "GK2026-SW-18",
+    "GK2026-SW-19",
+    "GK2026-SW-20",
+    "GK2026-SW-21",
+    "GK2026-SW-22",
+    "GK2026-SX-01",
+    "GK2026-SX-02",
+    "GK2026-SX-03",
+    "GK2026-SX-04",
+    "GK2026-SX-05",
+    "GK2026-SX-07",
+    "GK2026-SX-08",
+    "GK2026-SX-09",
+    "GK2026-SX-10",
+    "GK2026-SX-11",
+    "GK2026-SX-12",
+    "GK2026-SX-14",
+    "GK2026-SX-15",
+    "GK2026-SX-16",
+    "GK2026-SX-17",
+    "GK2026-SX-18",
+    "GK2026-YW-01",
+    "GK2026-YW-02",
+    "GK2026-YW-03",
+    "GK2026-YW-04",
+    "GK2026-YW-05",
+    "GK2026-YW-06",
+    "GK2026-YW-07",
+    "GK2026-YW-08",
+    "GK2026-YW-09",
+    "GK2026-YW-10",
+    "GK2026-YW-11",
+    "GK2026-YW-12",
+    "GK2026-YW-13",
+    "GK2026-YW-14",
+    "GK2026-YW-15",
+    "GK2026-YW-16",
+    "GK2026-YW-17",
+    "GK2026-YW-18",
+    "GK2026-YW-19",
+    "GK2026-YW-20",
+    "GK2026-YW-21",
+    "GK2026-YW-22",
+    "GK2026-YY-01",
+    "GK2026-YY-02",
+    "GK2026-YY-03",
+    "GK2026-YY-04",
+    "GK2026-YY-05",
+    "GK2026-YY-06",
+    "GK2026-YY-07",
+    "GK2026-YY-08",
+    "GK2026-YY-09",
+    "GK2026-YY-10",
+    "GK2026-YY-11",
+    "GK2026-YY-12",
+    "GK2026-YY-13",
+    "GK2026-YY-14",
+    "GK2026-YY-15",
+    "GK2026-YY-16",
+    "GK2026-YY-17",
+    "GK2026-YY-18",
+    "GK2026-YY-19",
+    "GK2026-YY-20",
+    "GK2026-YY-21",
+    "GK2026-YY-22",
+    "GK2026-YY-23",
+    "GK2026-YY-24",
+    "GK2026-YY-25",
+    "GK2026-YY-26",
+    "GK2026-YY-27",
+    "GK2026-YY-28",
+    "GK2026-YY-29",
+    "GK2026-YY-30",
+    "GK2026-YY-31",
+    "GK2026-YY-32",
+    "GK2026-YY-33",
+    "GK2026-YY-34",
+    "GK2026-YY-35",
+    "GK2026-YY-36",
+    "GK2026-YY-37",
+    "GK2026-YY-38",
+    "GK2026-YY-39",
+    "GK2026-YY-40",
+    "GK2026-YY-41",
+    "GK2026-YY-42",
+    "GK2026-YY-43",
+    "GK2026-YY-44",
+    "GK2026-YY-45",
+    "GK2026-YY-46",
+    "GK2026-YY-47",
+    "GK2026-YY-48",
+    "GK2026-YY-49",
+    "GK2026-YY-50",
+    "GK2026-YY-51",
+    "GK2026-YY-52",
+    "GK2026-YY-53",
+    "GK2026-YY-54",
+    "GK2026-YY-55",
+    "GK2026-YY-56",
+    "GK2026-YY-57",
+    "GK2026-YY-58",
+    "GK2026-YY-59",
+    "GK2026-YY-60",
+    "GK2026-YY-61",
+    "GK2026-YY-62",
+    "GK2026-YY-63",
+    "GK2026-YY-64",
+    "GK2026-YY-65",
+    "GK2026-YY-66",
+    "GK2026-YY-67"
+  ],
+  "remainingNoMethodCardIds": [],
+  "remainingRelationStatus": [],
+  "extraRelationIds": [],
+  "blocked": [],
+  "results": [
+    {
+      "cardId": "M-HX-01",
+      "questionId": "GK2026-HX-01",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-02",
+      "questionId": "GK2026-HX-02",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-03",
+      "questionId": "GK2026-HX-03",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-04",
+      "questionId": "GK2026-HX-04",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-05",
+      "questionId": "GK2026-HX-05",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-06",
+      "questionId": "GK2026-HX-06",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-07",
+      "questionId": "GK2026-HX-07",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-08",
+      "questionId": "GK2026-HX-08",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-09",
+      "questionId": "GK2026-HX-09",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-10",
+      "questionId": "GK2026-HX-10",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-11",
+      "questionId": "GK2026-HX-11",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-12",
+      "questionId": "GK2026-HX-12",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-13",
+      "questionId": "GK2026-HX-13",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-14",
+      "questionId": "GK2026-HX-14",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-15",
+      "questionId": "GK2026-HX-15",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-16",
+      "questionId": "GK2026-HX-16",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-17",
+      "questionId": "GK2026-HX-17",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-18",
+      "questionId": "GK2026-HX-18",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-HX-19",
+      "questionId": "GK2026-HX-19",
+      "version": "v9",
+      "subjectCode": "HX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-01",
+      "questionId": "GK2026-SW-01",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-02",
+      "questionId": "GK2026-SW-02",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-03",
+      "questionId": "GK2026-SW-03",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-04",
+      "questionId": "GK2026-SW-04",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-05",
+      "questionId": "GK2026-SW-05",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-06",
+      "questionId": "GK2026-SW-06",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-07",
+      "questionId": "GK2026-SW-07",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-08",
+      "questionId": "GK2026-SW-08",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-09",
+      "questionId": "GK2026-SW-09",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-10",
+      "questionId": "GK2026-SW-10",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-11",
+      "questionId": "GK2026-SW-11",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-12",
+      "questionId": "GK2026-SW-12",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-13",
+      "questionId": "GK2026-SW-13",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-14",
+      "questionId": "GK2026-SW-14",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-15",
+      "questionId": "GK2026-SW-15",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-16",
+      "questionId": "GK2026-SW-16",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-17",
+      "questionId": "GK2026-SW-17",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-18",
+      "questionId": "GK2026-SW-18",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-19",
+      "questionId": "GK2026-SW-19",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-20",
+      "questionId": "GK2026-SW-20",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-21",
+      "questionId": "GK2026-SW-21",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SW-22",
+      "questionId": "GK2026-SW-22",
+      "version": "v10",
+      "subjectCode": "SW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-01",
+      "questionId": "GK2026-SX-01",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-02",
+      "questionId": "GK2026-SX-02",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-03",
+      "questionId": "GK2026-SX-03",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-04",
+      "questionId": "GK2026-SX-04",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-05",
+      "questionId": "GK2026-SX-05",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-06",
+      "questionId": "GK2026-SX-06",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "PROJECTED",
+      "code": null,
+      "taskIds": [
+        "SX-4-2-relearn"
+      ]
+    },
+    {
+      "cardId": "M-SX-07",
+      "questionId": "GK2026-SX-07",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-08",
+      "questionId": "GK2026-SX-08",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-09",
+      "questionId": "GK2026-SX-09",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-10",
+      "questionId": "GK2026-SX-10",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-11",
+      "questionId": "GK2026-SX-11",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-12",
+      "questionId": "GK2026-SX-12",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-13",
+      "questionId": "GK2026-SX-13",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "PROJECTED",
+      "code": null,
+      "taskIds": [
+        "SX-5-4-relearn"
+      ]
+    },
+    {
+      "cardId": "M-SX-14",
+      "questionId": "GK2026-SX-14",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-15",
+      "questionId": "GK2026-SX-15",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-16",
+      "questionId": "GK2026-SX-16",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-17",
+      "questionId": "GK2026-SX-17",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-18",
+      "questionId": "GK2026-SX-18",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-SX-19",
+      "questionId": "GK2026-SX-19",
+      "version": "v7",
+      "subjectCode": "SX",
+      "status": "PROJECTED",
+      "code": null,
+      "taskIds": [
+        "SX-3-2-relearn"
+      ]
+    },
+    {
+      "cardId": "M-YW-01",
+      "questionId": "GK2026-YW-01",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-02",
+      "questionId": "GK2026-YW-02",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-03",
+      "questionId": "GK2026-YW-03",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-04",
+      "questionId": "GK2026-YW-04",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-05",
+      "questionId": "GK2026-YW-05",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-06",
+      "questionId": "GK2026-YW-06",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-07",
+      "questionId": "GK2026-YW-07",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-08",
+      "questionId": "GK2026-YW-08",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-09",
+      "questionId": "GK2026-YW-09",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-10",
+      "questionId": "GK2026-YW-10",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-11",
+      "questionId": "GK2026-YW-11",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-12",
+      "questionId": "GK2026-YW-12",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-13",
+      "questionId": "GK2026-YW-13",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-14",
+      "questionId": "GK2026-YW-14",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-15",
+      "questionId": "GK2026-YW-15",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-16",
+      "questionId": "GK2026-YW-16",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-17",
+      "questionId": "GK2026-YW-17",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-18",
+      "questionId": "GK2026-YW-18",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-19",
+      "questionId": "GK2026-YW-19",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-20",
+      "questionId": "GK2026-YW-20",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-21",
+      "questionId": "GK2026-YW-21",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YW-22",
+      "questionId": "GK2026-YW-22",
+      "version": "v13",
+      "subjectCode": "YW",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-01",
+      "questionId": "GK2026-YY-01",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-02",
+      "questionId": "GK2026-YY-02",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-03",
+      "questionId": "GK2026-YY-03",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-04",
+      "questionId": "GK2026-YY-04",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-05",
+      "questionId": "GK2026-YY-05",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-06",
+      "questionId": "GK2026-YY-06",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-07",
+      "questionId": "GK2026-YY-07",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-08",
+      "questionId": "GK2026-YY-08",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-09",
+      "questionId": "GK2026-YY-09",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-10",
+      "questionId": "GK2026-YY-10",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-11",
+      "questionId": "GK2026-YY-11",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-12",
+      "questionId": "GK2026-YY-12",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-13",
+      "questionId": "GK2026-YY-13",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-14",
+      "questionId": "GK2026-YY-14",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-15",
+      "questionId": "GK2026-YY-15",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-16",
+      "questionId": "GK2026-YY-16",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-17",
+      "questionId": "GK2026-YY-17",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-18",
+      "questionId": "GK2026-YY-18",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-19",
+      "questionId": "GK2026-YY-19",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-20",
+      "questionId": "GK2026-YY-20",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-21",
+      "questionId": "GK2026-YY-21",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-22",
+      "questionId": "GK2026-YY-22",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-23",
+      "questionId": "GK2026-YY-23",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-24",
+      "questionId": "GK2026-YY-24",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-25",
+      "questionId": "GK2026-YY-25",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-26",
+      "questionId": "GK2026-YY-26",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-27",
+      "questionId": "GK2026-YY-27",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-28",
+      "questionId": "GK2026-YY-28",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-29",
+      "questionId": "GK2026-YY-29",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-30",
+      "questionId": "GK2026-YY-30",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-31",
+      "questionId": "GK2026-YY-31",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-32",
+      "questionId": "GK2026-YY-32",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-33",
+      "questionId": "GK2026-YY-33",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-34",
+      "questionId": "GK2026-YY-34",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-35",
+      "questionId": "GK2026-YY-35",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-36",
+      "questionId": "GK2026-YY-36",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-37",
+      "questionId": "GK2026-YY-37",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-38",
+      "questionId": "GK2026-YY-38",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-39",
+      "questionId": "GK2026-YY-39",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-40",
+      "questionId": "GK2026-YY-40",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-41",
+      "questionId": "GK2026-YY-41",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-42",
+      "questionId": "GK2026-YY-42",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-43",
+      "questionId": "GK2026-YY-43",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-44",
+      "questionId": "GK2026-YY-44",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-45",
+      "questionId": "GK2026-YY-45",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-46",
+      "questionId": "GK2026-YY-46",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-47",
+      "questionId": "GK2026-YY-47",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-48",
+      "questionId": "GK2026-YY-48",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-49",
+      "questionId": "GK2026-YY-49",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-50",
+      "questionId": "GK2026-YY-50",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-51",
+      "questionId": "GK2026-YY-51",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-52",
+      "questionId": "GK2026-YY-52",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-53",
+      "questionId": "GK2026-YY-53",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-54",
+      "questionId": "GK2026-YY-54",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-55",
+      "questionId": "GK2026-YY-55",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-56",
+      "questionId": "GK2026-YY-56",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-57",
+      "questionId": "GK2026-YY-57",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-58",
+      "questionId": "GK2026-YY-58",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-59",
+      "questionId": "GK2026-YY-59",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-60",
+      "questionId": "GK2026-YY-60",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-61",
+      "questionId": "GK2026-YY-61",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-62",
+      "questionId": "GK2026-YY-62",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-63",
+      "questionId": "GK2026-YY-63",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-64",
+      "questionId": "GK2026-YY-64",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-65",
+      "questionId": "GK2026-YY-65",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-66",
+      "questionId": "GK2026-YY-66",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    },
+    {
+      "cardId": "M-YY-67",
+      "questionId": "GK2026-YY-67",
+      "version": "v14",
+      "subjectCode": "YY",
+      "status": "MISSING_RELATION",
+      "code": "E_QUESTION_RELATION",
+      "taskIds": []
+    }
+  ],
+  "inputPath": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-200\\p209-p401-relation-coverage\\20261230-P200-P401现成active关系快照.json",
+  "inputErrors": []
+}

@@ -24,7 +24,7 @@ const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(path.join(
 const readText = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const readJson = (p) => JSON.parse(readText(p));
 
-check('schema v0.1 + generatedAt ISO', j.schema === 'shouzhong/p200/p501-icd-alignment/v0.1' && /^2026-12-30T\d{2}:\d{2}:\d{2}\+08:00$/.test(j.generatedAt || ''), j.schema);
+check('schema v0.1 + generatedAt ISO', j.schema === 'shouzhong/p200/p501-icd-alignment/v0.1' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(j.generatedAt || ''), j.schema);
 check('边界：只读对照、不改 P-501/专题、提案只是提案', /只读对照/.test(j.boundary) && /不改 P-501/.test(j.boundary) && /只是提案/.test(j.boundary));
 check('源哈希 live 一致（P-501 / 矩阵 / 查询台 v0.3）', j.sources.p501.sha256 === sha('回执/P-501/20261230-P501-架构总图与接口总表-v0.3.md') && j.sources.matrix.sha256 === sha('回执/P-200/topic-interop-matrix/20261230-P200专题数据信息能力互通矩阵.json') && j.sources.consoleV03.sha256 === sha('回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json'));
 check('P-501 v0.3 解析 14 条 ICD，编号 ICD-01..ICD-14', j.icds.length === 14 && j.icds.map((x) => x.id).join(',') === 'ICD-01,ICD-02,ICD-03,ICD-04,ICD-05,ICD-06,ICD-07,ICD-08,ICD-09,ICD-10,ICD-11,ICD-12,ICD-13,ICD-14', j.icds.map((x) => x.id).join(','));

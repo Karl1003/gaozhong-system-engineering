@@ -1,6 +1,6 @@
 {
-  "schema": "shouzhong/p200/topic-interop-console/v0.7",
-  "generatedAt": "2026-12-30T23:04:12+08:00",
+  "schema": "shouzhong/p200/topic-interop-console/v0.9",
+  "generatedAt": "2026-12-31T00:08:28+08:00",
   "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.7，P-209 扫描时 live state 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
@@ -1528,6 +1528,136 @@
         "schema": "p209/method-cards-yy/v0.1",
         "toolChoices": 268,
         "reviewObjectCards": 67
+      }
+    },
+    "p401RelationCoverage": {
+      "total": 149,
+      "mappedActive": 3,
+      "unmappedAliasMiss": 57,
+      "absentNoSubjectSchema": 89,
+      "pendingRelations": 146,
+      "coverage": "3/149",
+      "liveProjectedTasks": 3,
+      "examQuestionsCovered": 41,
+      "allTotal": 163,
+      "allCoverage": "3/163",
+      "allMappedActive": 3,
+      "allUnmappedAliasMiss": 71,
+      "allAbsentNoSubjectSchema": 89,
+      "allPendingRelations": 160,
+      "remainingNoMethodCard": 14,
+      "remainingSubjectCode": "WL",
+      "missingQuestionNumbers": [
+        "GK2026-WL-07"
+      ],
+      "bankInventoryMatched": true,
+      "bankTotal": 163,
+      "bankCounts": {
+        "SX": 19,
+        "HX": 19,
+        "SW": 22,
+        "YW": 22,
+        "YY": 67,
+        "WL": 14
+      },
+      "unmappedTotalInQuestionMap": 75,
+      "unmappedOutsideGk2026": 4,
+      "unmappedOutsideIds": [
+        "GK2025-SW-19",
+        "GK2025-SW-20",
+        "GK2025-SW-21",
+        "GK2025-SW-22"
+      ],
+      "worklistCsv": "回执/P-200/p209-p401-relation-coverage/20261230-P401补关系工作表-160题.csv",
+      "worklistRows": 160,
+      "remainingCsv": "回执/P-200/p209-p401-relation-coverage/20261230-P200-P401题关系覆盖-物理剩余14题.csv",
+      "allBySubject": {
+        "SX": {
+          "subjectName": "数学",
+          "total": 19,
+          "mappedActive": 3,
+          "unmappedAliasMiss": 16,
+          "absentNoSubjectSchema": 0
+        },
+        "HX": {
+          "subjectName": "化学",
+          "total": 19,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 19,
+          "absentNoSubjectSchema": 0
+        },
+        "SW": {
+          "subjectName": "生物",
+          "total": 22,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 22,
+          "absentNoSubjectSchema": 0
+        },
+        "YW": {
+          "subjectName": "语文",
+          "total": 22,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 0,
+          "absentNoSubjectSchema": 22
+        },
+        "YY": {
+          "subjectName": "英语",
+          "total": 67,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 0,
+          "absentNoSubjectSchema": 67
+        },
+        "WL": {
+          "subjectName": "物理",
+          "total": 14,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 14,
+          "absentNoSubjectSchema": 0
+        }
+      },
+      "bySubject": {
+        "SX": {
+          "subjectName": "数学",
+          "total": 19,
+          "mappedActive": 3,
+          "unmappedAliasMiss": 16,
+          "absentNoSubjectSchema": 0
+        },
+        "HX": {
+          "subjectName": "化学",
+          "total": 19,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 19,
+          "absentNoSubjectSchema": 0
+        },
+        "SW": {
+          "subjectName": "生物",
+          "total": 22,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 22,
+          "absentNoSubjectSchema": 0
+        },
+        "YW": {
+          "subjectName": "语文",
+          "total": 22,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 0,
+          "absentNoSubjectSchema": 22
+        },
+        "YY": {
+          "subjectName": "英语",
+          "total": 67,
+          "mappedActive": 0,
+          "unmappedAliasMiss": 0,
+          "absentNoSubjectSchema": 67
+        }
+      },
+      "source": "回执/P-200/p209-p401-relation-coverage/20261230-P200-P209-P401题关系覆盖单.json",
+      "sourceMeta": {
+        "path": "回执/P-200/p209-p401-relation-coverage/20261230-P200-P209-P401题关系覆盖单.json",
+        "exists": true,
+        "bytes": 226877,
+        "sha256": "c34ea5c56fea5aa3ab3d754be7b1ae9fb37102188ccda361bfbd07fb10230872"
       }
     },
     "v7": {

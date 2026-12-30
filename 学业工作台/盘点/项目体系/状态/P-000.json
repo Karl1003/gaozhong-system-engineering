@@ -2,9 +2,9 @@
   "schema": "shouzhong/project-state/v2",
   "projectId": "P-000",
   "status": "进行中",
-  "updatedAt": "2026-12-30T22:52:00+08:00",
-  "updatedBy": "主线（实验室接力 8：统计分组与最近模型直达）",
-  "nextAction": "主线本职＝实验室演示与模型演示（全真核心除外）：本接力 8 完成队列 ②③：LabDataBridge v1.6.0 统计图升级为「来源分布 + 按学科分组」（固定顺序 chem→bio→phy→SX→其他，组内条宽按学科分母，data-ldb-chart-subject / data-ldb-chart-srow）；模型互鉴条新增「最近模型直达」（data-ldb=model-latest，按记录来源与实验文本映射既有 hash：model-kit→#kit-nacl/#kit-cscl/#kit-h2o、model-builder→#build、lab-units→#units、shuli-lab→#shuli、shuli-adv→#shuli-adv；真实点击到 #kit-h2o 且 ModelKit 模板为 h2o）；非模型来源（全真第一人称、电化学演示等）不纳入 MODEL_SOURCES、不计入模型统计，单列「非模型来源记录 N 条（中文来源名）」+ 去全真实验室按来源筛选回链（含电化学时 #station-bench）。check-lab-data-bridge 20/20；Edge 冒烟 smoke-bridge-v16 9/9 pass=true（模型条与全真条均按学科分组、最近模型直达、非模型来源说明、三空）；回归 smoke-model-bridge / smoke-electrochem-bridge / smoke-bio-compare 全 pass=true；八页体检 overflow=[] dirty=[]（既有移动端 model-chip/fl-subject/fl-zone 裁切非本轮）；契约 PASS（104/59/18/174/5）；check-refs/modules/style-diff/paths/budget/bases 全 PASS。下一棒：① 生物或物理交互实验深化（与全真记录联动）——优先补凸透镜成像交互实验并回填光学成像对比卡深链；④ 每轮留回执；⑤ P-400 既有回执声明告警。",
+  "updatedAt": "2026-12-30T23:05:00+08:00",
+  "updatedBy": "主线（实验室接力 9：凸透镜成像交互实验与全真光学平台互通）",
+  "nextAction": "主线本职＝实验室演示与模型演示（全真核心除外）：接力 8 完成数据桥 v1.6.0 统计按学科分组 + 最近模型直达 + 非模型来源单列说明（check-lab-data-bridge 20/20、smoke-bridge-v16 9/9）。本接力 9 完成队列①物理交互实验深化：新增旁挂模块 PhyLens v1.0.0（phy-lens.js 379 行 + phy-lens.css，不改 phy-basics 主体仅 3 行页签接线）：物理页新增「凸透镜成像」页签 #lens，含 Canvas 三条特殊光线、F/2F 标记、物体箭头可左右拖动、u/f/h 滑块、自动演示、复位、五条成像规律速查表高亮当前行、实时便签 90ms 同步；覆盖 u>2f 照相机 / u=2f 等大实像 / f<u<2f 投影仪 / u=f 不成像 / u<f 放大镜虚像，像距超 ±60 cm 标出界；保存写 LabNotebook + LabDataBridge.record3D(source=phy-lens, subject=phy, stationId=optics) 并回链全真光学平台 #station-optics。LabDataBridge v1.7.0 登记 phy-lens 来源（凸透镜成像/#e879f9）；LabUnits v1.3.0 回填 phy-cmp-image 深链→#lens（43 条）与 phy-lens 配方 linkTab=lens；契约 support 60 / runtime 176。check-phy-lens 11/11；check-lab-data-bridge 21/21；check-lab-units 77/0；Edge 冒烟 smoke-phy-lens 17/17 pass=true（五区状态、真实鼠标拖动物体、自动演示、保存→记录本+数据桥、点击去全真→来源下拉出现「凸透镜成像」并按光学平台统计、390 无溢出、三空）；回归 smart-model-bridge / electrochem-bridge / compare-links / bio-compare 全 pass=true；八页体检 overflow=[] dirty=[]（既有移动端 model-chip/fl-subject/fl-zone 裁切非本轮）；契约 PASS（104/60/18/176/5）；六闸门全 PASS。下一棒：① P-400 既有回执声明告警（他人范围，待 P-400 窗口处理）；② 物理其他实验（电磁感应/变压器等）与全真记录联动逐项接入；③ 凸透镜可选深化：光屏位置手动拖动找清晰像；④ 每轮留回执。",
   "blockedBy": [],
   "focus": [
     "P-100",
@@ -13,7 +13,7 @@
     "P-400",
     "P-500"
   ],
-  "lastReceipt": "回执/P-000/20261230-主线实验室接力8-统计分组与最近模型直达.md",
+  "lastReceipt": "回执/P-000/20261230-主线实验室接力9-凸透镜成像交互实验.md",
   "workItems": [
     {
       "id": "P-000-E01",

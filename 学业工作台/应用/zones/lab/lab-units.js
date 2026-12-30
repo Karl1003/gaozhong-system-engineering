@@ -3,7 +3,7 @@
    换产物只换配方，不重写单位库。纯数据 / 规则 API 可在 Node 中 require，浏览器挂 window.LabUnits。 */
 (function(root){
   'use strict';
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
   var SUBJECT_ORDER = ['bio','chem','phy','math'];
 
   function unit(id,name,symbol,color,shape,role,note,extra){
@@ -283,7 +283,7 @@
       '光源、凸透镜、光屏共轴等高，移动光屏直到像最清晰，记录物距 u、像距 v 与像的性质。',
       ['光具座上依次放光源、凸透镜、光屏','调节共轴等高','改变物距 u，移动光屏找清晰像','记录 u、v 与像的大小/倒正/虚实'],
       [['phy-source',1,'光源'],['phy-lens',1,'凸透镜'],['phy-screen',1,'光屏'],['phy-bench',1,'光具座']],'装置连接',
-      '实像倒立、虚像正立；u=f 不成像；虚像不能用光屏承接，要从透镜另一侧观察。','','')
+      '实像倒立、虚像正立；u=f 不成像；虚像不能用光屏承接，要从透镜另一侧观察。','lens','')
   ];
   var PHY_COMPARES = [
     cmp('phy-cmp-series-parallel','phy','串联 vs 并联',['串联电路','并联电路'],[
@@ -380,7 +380,7 @@
     'chem-cmp-pure':[link('拼分子','模型演示.html#build'),link('电解质导电性与离子反应','化学演示.html#chem-exam@hxion')],
     'phy-cmp-series-parallel':[link('电路 · 欧姆定律','物理演示.html#circuit'),link('电学切片 · 电阻率/电表/电动势','物理演示.html#wl-b6')],
     'phy-cmp-meter':[link('电路 · 欧姆定律','物理演示.html#circuit'),link('电学切片 · 电表接法','物理演示.html#wl-b6')],
-    'phy-cmp-image':[link('光学切片 · 折射率/双缝','物理演示.html#wl-b7'),link('测量玻璃的折射率','物理演示.html#phy-exam@wl18')],
+    'phy-cmp-image':[link('凸透镜成像规律','物理演示.html#lens'),link('光学切片 · 折射率/双缝','物理演示.html#wl-b7'),link('测量玻璃的折射率','物理演示.html#phy-exam@wl18')],
     'math-cmp-power-exp':[link('函数家族与层级','数学演示.html#family')],
     'math-cmp-exp-log':[link('函数家族 · 与反函数同屏','数学演示.html#family')],
     'math-cmp-linear-quad':[link('函数家族 · 退化与伸缩平移','数学演示.html#family')]

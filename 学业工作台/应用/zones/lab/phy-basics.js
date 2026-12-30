@@ -456,6 +456,7 @@
         if($('#phy-circuit')) $('#phy-circuit').style.display=which==='circuit'?'':'none';
         if($('#phy-pendulum')) $('#phy-pendulum').style.display=which==='pendulum'?'':'none';
         if($('#phy-equilibrium')) $('#phy-equilibrium').style.display=which==='equilibrium'?'':'none';
+        if($('#phy-lens')) $('#phy-lens').style.display=which==='lens'?'':'none';
         if($('#phy-problem')) $('#phy-problem').style.display=which==='problem'?'':'none';
         if($('#phy-exam')) $('#phy-exam').style.display=which==='phy-exam'?'':'none';
         if($('#phy-wl-kinematics')) $('#phy-wl-kinematics').style.display=which==='wl-kinematics'?'':'none';
@@ -467,12 +468,14 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
     if($('#phy-wl-b7')) $('#phy-wl-b7').style.display=which==='wl-b7'?'':'none';
     if($('#phy-wl-b8')) $('#phy-wl-b8').style.display=which==='wl-b8'?'':'none';
         if(which!=='problem' && window.PhyProblem && window.PhyProblem.onHide) window.PhyProblem.onHide();
+        if(which!=='lens' && window.PhyLens && window.PhyLens.onHide) window.PhyLens.onHide();
         if(which==='incline'){ drawPhy(); drawPhyGraph(); drawPhyTape(); }
         else if(which==='spring'){ drawSpring(); drawSpringGraph(); }
         else if(which==='projectile' && window.PhyProjectile){ window.PhyProjectile.draw(); }
         else if(which==='circuit' && window.PhyCircuit){ window.PhyCircuit.onShow(); }
         else if(which==='pendulum' && window.PhyPendulum){ window.PhyPendulum.onShow(); }
         else if(which==='equilibrium' && window.PhyEquilibrium){ window.PhyEquilibrium.onShow(); }
+        else if(which==='lens' && window.PhyLens){ window.PhyLens.onShow(); }
         else if(which==='problem' && window.PhyProblem){ window.PhyProblem.onShow(); }
         else if(which==='phy-exam' && window.PhyExam){ window.PhyExam.onShow(); }
       });

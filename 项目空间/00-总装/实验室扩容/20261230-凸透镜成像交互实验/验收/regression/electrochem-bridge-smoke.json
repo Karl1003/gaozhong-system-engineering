@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "panelActive": true,
+    "fullLink": true,
+    "savedBridgeRecord": true,
+    "fullLabBar": true,
+    "sourceOption": true,
+    "filterShowsRecord": true,
+    "chartHasSource": true,
+    "noErrors": true
+  },
+  "afterSave": {
+    "records": 1,
+    "source": "chem-electrochem",
+    "subject": "chem",
+    "stationId": "bench",
+    "experiment": "电化学 · 锌铜原电池（稀硫酸）",
+    "summary": "锌铜原电池（稀硫酸）：Zn + 2H⁺ → Zn²⁺ + H₂↑；阳极/负极反应 Zn − 2e⁻ → Zn²⁺；阴极/正极反应 2H⁺ + 2e⁻ → H₂↑；电子流向 Zn（负极）→ 导线 → Cu（正极）；现象 锌片逐渐溶解变薄；铜片表面产生气泡（H₂）；溶液温度升高。铜片本身不消耗。；回路状态：未接通",
+    "rows": 1
+  },
+  "fullLab": {
+    "hash": "#station-bench",
+    "bar": true,
+    "option": {
+      "value": "chem-electrochem",
+      "text": "电化学演示"
+    },
+    "selected": "chem-electrochem",
+    "shown": "1",
+    "listText": "电化学演示 · 2026-12-30 15:00:34 · chem/bench · 岛式中央实验台（化学混合） · 电化学 · 锌铜原电池（稀硫酸）：锌铜原电池（稀硫酸）：Zn + 2H⁺ → Zn²⁺ + H₂↑；阳极/负极反应 Zn − 2e⁻ → Zn²⁺；阴极/正极反应 2H⁺ + 2e⁻ → H₂↑；电子流向 Zn（负极）→ 导线 → Cu（正极）；现象 锌片逐渐溶解变薄；铜片表面产生气泡（H₂）；溶液温度升高。铜片本身不消耗。；回路状态：未接通",
+    "chartText": "全部记录 · 来源分布（共 1 条）电化学演示1按学科分组化学 1 条电化学演示1学科分布：化学 1",
+    "fullText": true
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

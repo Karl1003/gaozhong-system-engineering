@@ -83,7 +83,7 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.6.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.7.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
@@ -102,6 +102,23 @@ test('v1.5 电化学记录：source=chem-electrochem 有中文来源标签/配�
   const html = B.recordChartHtml(B.records3D(E), { title: '全部记录', withSubject: true });
   assert.ok(html.includes('电化学演示'));
   return 'label/color/filter/chart ok';
+});
+test('v1.7 凸透镜成像记录：source=phy-lens 有中文标签/配色/光学工位，且不计入模型来源', () => {
+  const E = mem();
+  B.record3D({ source: 'phy-lens', subject: 'phy', stationId: 'optics', experiment: '凸透镜成像 · u=30.0 cm / f=10.0 cm', summary: 'v=15.0 cm；倒立缩小实像；照相机；像高 3.0 cm' }, E);
+  const sn = B.snapshot(E);
+  assert.strictEqual(B.SOURCE_LABELS['phy-lens'], '凸透镜成像');
+  assert.strictEqual(B.SOURCE_COLORS['phy-lens'], '#e879f9');
+  assert.strictEqual(B.sourceLabel('phy-lens'), '凸透镜成像');
+  assert.strictEqual(sn.records3D, 1); assert.strictEqual(sn.recordsModel, 0); assert.strictEqual(sn.bySource['phy-lens'], 1);
+  assert.strictEqual(B.filterRecords(B.records3D(E), { source: 'phy-lens', station: 'optics' }).length, 1);
+  assert.strictEqual(B.filterRecords(B.records3D(E), { source: 'all', station: 'optics' }).length, 1);
+  const html = B.recordChartHtml(B.records3D(E), { title: '全部记录', withSubject: true });
+  assert.ok(html.includes('凸透镜成像'));
+  const mh = B.modelBarHtml(E);
+  assert.ok(mh.includes('非模型来源记录 1 条（凸透镜成像）'));
+  assert.ok(mh.includes('全真实验室.html'), '非模型来源说明回链全真');
+  return 'label/color/optics station/model-excluded ok';
 });
 test('v1.6 统计图按学科分组 + 最近模型直达 + 非模型来源不混入模型统计', () => {
   const M = mem();

@@ -13,7 +13,7 @@ function ok(cond, msg) {
 function nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
 function autoCounts(r) { const c = {}; r.slots.forEach(s => { c[s.unit] = (c[s.unit] || 0) + s.count; }); return c; }
 
-ok(U.version === '1.2.0', '版本 1.2.0');
+ok(U.version === '1.3.0', '版本 1.3.0');
 ok(U.SUBJECT_ORDER.join(',') === 'bio,chem,phy,math', '四科顺序 bio/chem/phy/math');
 ok(U.unitsOf('bio').length === 15 && U.recipesOf('bio').length === 7 && U.comparesOf('bio').length === 11, '生物：15 单位 / 7 配方 / 11 对比');
 ok(U.unitsOf('chem').length === 12 && U.recipesOf('chem').length === 8 && U.comparesOf('chem').length === 4, '化学：12 单位 / 8 配方 / 4 对比');
@@ -118,6 +118,7 @@ ok(['phy-power', 'phy-wire', 'phy-switch', 'phy-resistor', 'phy-bulb', 'phy-amme
 ok(U.match('phy-series', { 'phy-power': 1, 'phy-switch': 1, 'phy-bulb': 2, 'phy-wire': 4 }).ok, '串联电路配方成立');
 ok(U.match('phy-ohm-law', { 'phy-power': 1, 'phy-switch': 1, 'phy-resistor': 1, 'phy-ammeter': 1, 'phy-voltmeter': 1, 'phy-rheostat': 1, 'phy-wire': 5 }).ok, '伏安法测电阻装置配方成立');
 ok(U.recipeById('phy-series').linkTab === 'circuit' && U.recipeById('phy-incline').linkTab === 'incline' && U.recipeById('phy-spring').linkTab === 'spring', '物理配方带物理演示标签跳转');
+ok(U.recipeById('phy-lens').linkTab === 'lens' && U.recipeById('phy-lens').formula.includes('u>2f'), '凸透镜成像配方跳转物理演示 #lens 并写明成像规律');
 ok(U.comparesOf('phy').some(c => c.title.includes('串联 vs 并联')) && U.comparesOf('phy').some(c => c.title.includes('电流表 vs 电压表')), '物理对比含串并联、电表接法');
 
 // 数学：函数家族与单位圆
@@ -182,13 +183,15 @@ if (linkErrors.length) console.error('  link errors:', linkErrors.join(' | '));
 ok(linkErrors.length === 0, '对比演示深链全部指向真实页面与锚点（页签/实验 ID/模型模板/对比主题）');
 ok(!linkDupInCompare, '同一对比内演示深链不重复');
 ok(U.SUBJECT_ORDER.every(s => U.comparesOf(s).every(c => c.links.length >= 1)), '四科全部 21 组对比均配演示深链');
-ok(linkHrefs.length === 42, '对比演示深链共 42 条（生物 24 / 化学 9 / 物理 6 / 数学 3）');
+ok(linkHrefs.length === 43, '对比演示深链共 43 条（生物 24 / 化学 9 / 物理 7 / 数学 3）');
 const respLinks = U.compareById('bio-cmp-respiration').links.map(l => l.href);
 ok(respLinks.indexOf('模型演示.html#compare-respiration') >= 0 && respLinks.indexOf('生物演示.html#respiration') >= 0, '呼吸对比可直达模型对比与酵母菌呼吸实验');
 const crystalLinks = U.compareById('chem-cmp-crystal').links.map(l => l.href);
 ok(crystalLinks.indexOf('模型演示.html#kit-nacl') >= 0 && crystalLinks.indexOf('化学演示.html#electrochem') >= 0, '晶体对比可直达 NaCl 晶胞模型与原电池/电解池');
 const seriesLinks = U.compareById('phy-cmp-series-parallel').links.map(l => l.href);
 ok(seriesLinks.indexOf('物理演示.html#circuit') >= 0 && seriesLinks.every(h => h.indexOf('#phy-circuit') < 0), '串并联对比使用物理页真实锚点 #circuit（不再生成失效 #phy-circuit）');
+const imageLinks = U.compareById('phy-cmp-image').links.map(l => l.href);
+ok(imageLinks.indexOf('物理演示.html#lens') >= 0 && imageLinks.indexOf('物理演示.html#wl-b7') >= 0, '实像 vs 虚像对比可直达凸透镜成像交互实验');
 
 // 视图与页面接线
 const view = fs.readFileSync(path.join(lab, 'lab-units-view.js'), 'utf8');

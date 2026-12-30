@@ -1,0 +1,13 @@
+#phy-lens .lens-canvas-wrap canvas{height:390px;cursor:ew-resize;touch-action:pan-y}
+#phy-lens .lens-metrics .metric b{font-size:16px}
+#phy-lens .lens-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#phy-lens .lens-rule-table td,#phy-lens .lens-rule-table th{padding:5px 6px;font-size:12px;white-space:nowrap}
+#phy-lens .lens-rule-table tr.on td{background:rgba(79,156,249,.16);color:var(--sci-ink,#e6edf3);font-weight:600}
+#phy-lens .lens-rule-table tr.on td:first-child{box-shadow:inset 3px 0 0 #4f9cf9}
+#phy-lens .lens-rule-card .table-wrap{overflow-x:auto}
+#phy-lens #lensSaveMsg{min-height:18px}
+@media (max-width:640px){
+  #phy-lens .lens-canvas-wrap canvas{height:330px}
+  #phy-lens .lens-metrics .metric b{font-size:14px}
+  #phy-lens .lens-rule-table td,#phy-lens .lens-rule-table th{font-size:11px;padding:4px 4px}
+}

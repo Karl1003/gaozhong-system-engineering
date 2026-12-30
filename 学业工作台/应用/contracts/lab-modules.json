@@ -32,7 +32,8 @@
     "lab-shuli": "scripts/check-shuli-lab.cjs",
     "lab-shuli-adv": "scripts/check-shuli-adv.cjs",
     "lab-chem-electrochem": "scripts/check-chem-electrochem.cjs",
-    "lab-model-kit-lattice": "scripts/check-model-kit-lattice.cjs"
+    "lab-model-kit-lattice": "scripts/check-model-kit-lattice.cjs",
+    "lab-phy-lens": "scripts/check-phy-lens.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2271,6 +2272,18 @@
       "source": "shuli-lab-adv.js",
       "pages": [
         "数学演示.html",
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-lens",
+      "title": "凸透镜成像规律交互实验（三条特殊光线、拖动物体、f/u/h 可调、虚像与不成像、记录本与全真光学平台互通）",
+      "api": "PhyLens",
+      "kind": "support",
+      "source": "phy-lens.js",
+      "style": "phy-lens.css",
+      "suite": "lab-phy-lens",
+      "pages": [
         "物理演示.html"
       ]
     }

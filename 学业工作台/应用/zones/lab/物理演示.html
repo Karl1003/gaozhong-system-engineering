@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="phy-circuit.css">
     <link rel="stylesheet" href="phy-pendulum.css">
 <link rel="stylesheet" href="phy-equilibrium.css">
+<link rel="stylesheet" href="phy-lens.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -57,6 +58,7 @@
         <button class="subtab" data-phy="circuit" role="tab" aria-selected="false">电路 · 欧姆定律</button>
         <button class="subtab" data-phy="pendulum" role="tab" aria-selected="false">单摆测重力加速度</button>
         <button class="subtab" data-phy="equilibrium" role="tab" aria-selected="false">共点力动态平衡</button>
+        <button class="subtab" data-phy="lens" role="tab" aria-selected="false">凸透镜成像</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
         <button class="subtab" data-phy="graph" role="tab" aria-selected="false">运动与电磁图像</button>
@@ -466,6 +468,79 @@
       </div>
       <p class="footer-note">说明：模型读数由共点力平衡方程实时计算；五种模型共用“选对象 → 受力分析 → 作图/列式 → 读变化 → 查边界”的分析链，不替代教材实验测量。</p>
     </div>
+    <div id="phy-lens" style="display:none">
+      <div class="workflow" id="lensFlow" aria-label="凸透镜成像实验流程">
+        <span class="flow-step on"><b>1</b>共轴等高放器材</span>
+        <span class="flow-step"><b>2</b>移动物体改变物距 u</span>
+        <span class="flow-step"><b>3</b>观察像的倒正与大小</span>
+        <span class="flow-step"><b>4</b>读像距 v 与像高</span>
+        <span class="flow-step"><b>5</b>归纳成像规律</span>
+      </div>
+      <div class="apparatus-bar" aria-label="凸透镜成像实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="5"/><path d="M20 3 L20 6 M20 18 L20 21 M11 12 L14 12 M26 12 L29 12"/></svg><b>光源</b>·物体</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 C13 8 13 16 20 21 C27 16 27 8 20 3 Z"/><path d="M20 3 L20 21"/></svg><b>凸透镜</b>·f 可调</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="16" y="3" width="8" height="18" rx="1"/><path d="M20 5 L20 19"/></svg><b>光屏</b>·承接实像</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M4 18 L36 18"/><path d="M8 18 L8 14 M16 18 L16 14 M24 18 L24 14 M32 18 L32 14"/></svg><b>光具座</b>·共轴等高</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap lens-canvas-wrap">
+            <canvas id="lensCanvas" aria-label="凸透镜成像光路图：可左右拖动左侧物体改变物距"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:#4ecb8f"></i>物体</span>
+              <span><i class="dot" style="background:#f2c14e"></i>平行光→过 F</span>
+              <span><i class="dot" style="background:#4f9cf9"></i>过光心</span>
+              <span><i class="dot" style="background:#ff8a8a"></i>过 F→平行</span>
+              <span><i class="dot" style="background:#ffb86b"></i>实像</span>
+              <span><i class="dot" style="background:#c084fc"></i>虚像</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 凸透镜成像光路</b><span id="lensCaption">—</span></p>
+          <div class="metrics lens-metrics" style="margin-top:12px">
+            <div class="metric"><span>物距 u</span><b id="lensMu">30.0 cm</b></div>
+            <div class="metric"><span>像距 v</span><b id="lensMv">15.0 cm</b></div>
+            <div class="metric"><span>像高</span><b id="lensMhi">3.0 cm</b></div>
+            <div class="metric"><span>像的性质</span><b id="lensMnature" style="font-size:14px">倒立缩小实像</b></div>
+          </div>
+          <div class="lens-actions" style="margin-top:12px">
+            <button class="btn primary" id="lensDemo">▶ 自动演示</button>
+            <button class="btn" id="lensReset">复位</button>
+            <button class="btn small" id="lensSave">保存到记录本</button>
+            <a class="btn small" id="lensFullLink" href="全真实验室.html#station-optics">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="lensSaveMsg" style="margin:8px 0 0" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「凸透镜成像」· 光学平台工位）。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="lensApp">照相机（u &gt; 2f）</span></div>
+          <div class="control"><label><span>物距 u（物体到凸透镜的距离）</span><b id="lensUVal">30.0 cm</b></label><input type="range" id="lensU" min="2" max="50" step="0.5" value="30" aria-label="物距 u"></div>
+          <div class="control"><label><span>焦距 f（凸透镜）</span><b id="lensFVal">10.0 cm</b></label><input type="range" id="lensF" min="5" max="15" step="1" value="10" aria-label="焦距 f"></div>
+          <div class="control"><label><span>物体高度 h（可调）</span><b id="lensHVal">6.0 cm</b></label><input type="range" id="lensH" min="3" max="10" step="0.5" value="6" aria-label="物体高度 h"></div>
+          <p class="note" id="lensWarn" style="margin:0 0 8px">可以直接在光路图上左右拖动左侧绿色物体改变物距；三条特殊光线相交于像点。</p>
+          <div class="card soft lens-rule-card" style="margin-top:6px">
+            <h3>凸透镜成像规律速查</h3>
+            <div class="table-wrap">
+              <table class="lens-rule-table">
+                <thead><tr><th>物距条件</th><th>像的性质</th><th>像距</th><th>应用</th></tr></thead>
+                <tbody>
+                  <tr data-lens-row="u>2f"><td>u &gt; 2f</td><td>倒立、缩小、实像</td><td>f &lt; v &lt; 2f</td><td>照相机</td></tr>
+                  <tr data-lens-row="u=2f"><td>u = 2f</td><td>倒立、等大、实像</td><td>v = 2f</td><td>测焦距</td></tr>
+                  <tr data-lens-row="f<u<2f"><td>f &lt; u &lt; 2f</td><td>倒立、放大、实像</td><td>v &gt; 2f</td><td>投影仪</td></tr>
+                  <tr data-lens-row="u=f"><td>u = f</td><td>不成像（平行光射出）</td><td>—</td><td>探照灯</td></tr>
+                  <tr data-lens-row="u<f"><td>u &lt; f</td><td>正立、放大、虚像</td><td>像与物同侧</td><td>放大镜</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">口诀：一倍焦距分虚实，二倍焦距分大小；实像倒立异侧，虚像正立同侧；物近像远像变大。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note" id="lensFormula" style="margin:0 0 6px">1/f = 1/u + 1/v → v = uf/(u − f)</p>
+            <p class="note" id="lensConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：按薄透镜近轴近似计算；物距 u &gt; 0，实像在透镜另一侧（v &gt; 0，倒立），虚像与物同侧（v &lt; 0，正立）；光路图中超出 ±60 cm 视野的像会标注出界，实际实验应调节光具座共轴等高并移动光屏找最清晰的像。</p>
+    </div>
     <div id="phy-pendulum" style="display:none">
       <div class="workflow" id="pendFlow" aria-label="单摆测量重力加速度实验流程">
         <span class="flow-step on"><b>1</b>组装单摆·测摆长 L</span>
@@ -739,6 +814,7 @@
 <script src="lab-palette.js"></script>
 <script src="lab-exact.js"></script>
 <script src="demo-interact.js"></script>
+<script src="phy-lens.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

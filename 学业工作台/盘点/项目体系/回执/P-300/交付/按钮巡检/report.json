@@ -1,16 +1,12 @@
 {
- "when": "2026-12-30T04:33:13.207Z",
+ "when": "2026-12-30T04:52:14.591Z",
  "pages": [
   {
    "page": "物理演示.html",
    "buttons": 33,
-   "clicked": 24,
-   "clickErrors": [
-    "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=none"
-   ],
-   "errKinds": {
-    "timeout": 1
-   },
+   "clicked": 23,
+   "clickErrors": [],
+   "errKinds": {},
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
@@ -37,21 +33,15 @@
     "易错提醒",
     "科学依据",
     "标准流程",
-    "收起",
-    "⋯ 工具",
-    "关闭 E c"
+    "⋯ 工具"
    ]
   },
   {
    "page": "化学演示.html",
    "buttons": 34,
    "clicked": 22,
-   "clickErrors": [
-    "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=none"
-   ],
-   "errKinds": {
-    "timeout": 1
-   },
+   "clickErrors": [],
+   "errKinds": {},
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
@@ -77,20 +67,15 @@
     "易错提醒",
     "科学依据",
     "标准流程",
-    "⋯ 工具",
-    "关闭 E c"
+    "⋯ 工具"
    ]
   },
   {
    "page": "生物演示.html",
    "buttons": 43,
-   "clicked": 23,
-   "clickErrors": [
-    "timeout | 关闭 E c :: TimeoutError: elementHandle.click: Timeout 1200ms exceeded. | topmost=none"
-   ],
-   "errKinds": {
-    "timeout": 1
-   },
+   "clicked": 22,
+   "clickErrors": [],
+   "errKinds": {},
    "pageErrors": [],
    "consoleErrors": [],
    "httpErrors": [],
@@ -116,15 +101,13 @@
     "易错提醒",
     "科学依据",
     "标准流程",
-    "收起",
-    "⋯ 工具",
-    "关闭 E c"
+    "⋯ 工具"
    ]
   },
   {
    "page": "数学演示.html",
    "buttons": 42,
-   "clicked": 37,
+   "clicked": 30,
    "clickErrors": [],
    "errKinds": {},
    "pageErrors": [],
@@ -132,7 +115,7 @@
     "Failed to load resource: the server responded with a status of 404 (Not Found)"
    ],
    "httpErrors": [
-    "404 http://127.0.0.1:61580/%E5%BA%94%E7%94%A8/zones/toolbox/index.html?embed=1"
+    "404 http://127.0.0.1:59240/%E5%BA%94%E7%94%A8/zones/toolbox/index.html?embed=1"
    ],
    "labels": [
     "切换设计基底，当前：轨道控制",
@@ -164,14 +147,7 @@
     "基本不等式与均值链",
     "‹ 上一个",
     "下一个 ›",
-    "轮播",
-    "自动演示",
-    "重置",
-    "导出 CSV",
-    "保存到记录本",
-    "导出精确值 CSV",
-    "记到精确值记录本",
-    "清空记录"
+    "轮播"
    ]
   },
   {
@@ -199,7 +175,7 @@
   {
    "page": "全真实验室.html",
    "buttons": 84,
-   "clicked": 14,
+   "clicked": 12,
    "clickErrors": [],
    "errKinds": {},
    "pageErrors": [],
@@ -217,15 +193,13 @@
     "护目镜 · 未穿戴",
     "实验服 · 未穿戴",
     "移出选中",
-    "清空台面",
-    "清洗 / 复位",
-    "记录到本子"
+    "清空台面"
    ]
   },
   {
    "page": "实验目录.html",
    "buttons": 33,
-   "clicked": 12,
+   "clicked": 7,
    "clickErrors": [],
    "errKinds": {},
    "pageErrors": [],
@@ -238,18 +212,13 @@
     "全部学科 103",
     "物理 24",
     "化学 40",
-    "生物 39",
-    "仅看 模型/交互",
-    "只看缺口（暂无交互/模型）",
-    "打开我的实验组合，当前 0 个实验",
-    "实验卡",
-    "器材·药品库"
+    "生物 39"
    ]
   },
   {
    "page": "分步演示.html",
    "buttons": 128,
-   "clicked": 16,
+   "clicked": 8,
    "clickErrors": [],
    "errKinds": {},
    "pageErrors": [],
@@ -263,23 +232,15 @@
     "全部 103",
     "物理",
     "化学",
-    "生物",
-    "SW-01\n使用高倍显微镜观察几种细胞\n生物 ·",
-    "SW-02\n检测生物组织中的糖类、脂肪和蛋白质\n",
-    "SW-06\n用高倍显微镜观察叶绿体和细胞质的流动",
-    "SW-07\n尝试制作真核细胞的三维结构模型\n生物",
-    "SW-08\n探究植物细胞的吸水和失水\n生物 · ",
-    "SW-09\n比较过氧化氢在不同条件下的分解\n生物",
-    "SW-37\n淀粉酶对淀粉和蔗糖的水解作用\n生物 ",
-    "SW-38\n影响酶活性的条件\n生物 · 必修1 "
+    "生物"
    ]
   }
  ],
  "totals": {
   "pages": 8,
   "buttons": 454,
-  "clicked": 158,
-  "clickErrors": 3,
+  "clicked": 134,
+  "clickErrors": 0,
   "pageErrors": 0,
   "consoleErrors": 1
  }

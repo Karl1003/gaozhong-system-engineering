@@ -47,7 +47,7 @@ for (const name of PAGES) {
     for (const label of all.slice(0, max)) {
       // 先关掉记录本/抽屉，避免遮挡后续按钮
       await page.evaluate(() => { document.querySelectorAll('aside.open,[class*="drawer"].open,[class*="drawer"].is-open').forEach((d) => { const c = [...d.querySelectorAll('button')].find((b) => /关闭|close|×|✕/i.test((b.getAttribute('aria-label') || b.textContent || ''))); if (c) c.click(); else d.classList.remove('open', 'is-open'); }); }).catch(() => {});
-      const find = () => page.evaluateHandle(([LB, lb]) => { const f = eval(LB); return Array.from(document.querySelectorAll('button')).find((x) => x.getClientRects().length > 0 && f(x) === lb); }, [LABEL, label]).then((h) => h.asElement());
+      const find = () => page.evaluateHandle(([LB, lb]) => { const f = eval(LB); return Array.from(document.querySelectorAll('button')).find((x) => { if (f(x) !== lb) return false; const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }); }, [LABEL, label]).then((h) => h.asElement());
       let b = await find();
       if (!b) continue;
       try { if (!(await b.isVisible())) continue; } catch (e) { continue; }

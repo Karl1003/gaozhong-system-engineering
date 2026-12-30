@@ -4,6 +4,9 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const cliArgs = process.argv.slice(2);
+const cardDir = cliArgs.find((a) => !a.startsWith('--')) ? path.resolve(cliArgs.find((a) => !a.startsWith('--'))) : here;
+const onlyArg = (cliArgs.find((a) => a.startsWith('--only=')) || '').slice(7);
 const projectSystem = path.resolve(here, '../../../../..');
 const appRoot = path.resolve(projectSystem, '../..');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -19,6 +22,8 @@ const EXPECT = {
   'SW-1-2': { code: 'SW', proj: 'P-216', links: 13, dist: { 可用: 6, 待修: 5, 待接: 0, 无配套: 2 }, typesDefined: true, nodes: 0 }
 };
 const STATUS = ['可用', '待修', '待接', '无配套'];
+if (onlyArg && !EXPECT[onlyArg]) { console.error(`FAIL: --only=${onlyArg} 不是六节之一`); process.exit(1); }
+const targets = onlyArg ? { [onlyArg]: EXPECT[onlyArg] } : EXPECT;
 const REQUIRED_SECTIONS = ['标识', 'nodes', 'types', 'links', 'evidence', 'gaps', '运行路径', 'sourceRefs', '待补清单'];
 
 const mapCtx = { window: {} };
@@ -72,8 +77,8 @@ const errors = [];
 const notes = [];
 let cardsChecked = 0;
 
-for (const [secId, exp] of Object.entries(EXPECT)) {
-  const cardPath = path.join(here, `${secId}-学习节运行卡.md`);
+for (const [secId, exp] of Object.entries(targets)) {
+  const cardPath = path.join(cardDir, `${secId}-学习节运行卡.md`);
   if (!fs.existsSync(cardPath)) { errors.push(`${secId} 缺卡文件 ${cardPath}`); continue; }
   cardsChecked += 1;
   const text = readText(cardPath);
@@ -225,8 +230,8 @@ if (errors.length) {
   for (const e of errors) console.error(' - ' + e);
   process.exit(1);
 }
-console.log(`check-run-cards: PASS 六科运行卡草案 ${cardsChecked}/6`);
-for (const [secId, exp] of Object.entries(EXPECT)) {
+console.log(`check-run-cards: PASS 运行卡 ${cardsChecked}/${Object.keys(targets).length}${onlyArg ? `（--only=${onlyArg}）` : '（六科草案/落盘同构校验）'}`);
+for (const [secId, exp] of Object.entries(targets)) {
   console.log(` - ${secId}：字段齐全（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单）｜links ${exp.links}（${exp.dist.可用}/${exp.dist.待修}/${exp.dist.待接}/${exp.dist.无配套}）与 v1.1 一致｜来源路径全部存在｜无编造 id`);
 }
 if (notes.length) for (const n of notes) console.log(' 注: ' + n);

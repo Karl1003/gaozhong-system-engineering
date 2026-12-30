@@ -2,7 +2,7 @@
 
 ## 状态
 
-- **状态：完成（只读复核＋§4 运行卡补齐草案）｜待续（解冻后落正式回执目录、补待补项与验收）**
+- **状态：完成（只读复核＋§4 运行卡补齐草案＋运行卡采纳包 adoption-pack）｜待续（解冻后按 apply-runbook 应用补丁、补待补项与验收）**
 - 执行：P-200 解行相应-大项目（本窗）＋三路并行子复核（语英 / 数理 / 化生）
 - 写入边界：只写 `E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-200\subagents\复核-P210六科首棒-20261230\`；未改正式状态/回执/对账表/校验脚本/P-205/P-209/应用/content，未碰已归档的 P-203/P-204/P-205 与 P-209 冻结快照
 
@@ -59,8 +59,27 @@
   - SW-1-2：nodes/节点卡空；SW-01.lab.related 无 prokcell 入口（待 P-314）。
 - 下一步（未变，落正式时的原子动作）：解冻/有写权后各科把对应 `run-cards-draft/<节>-学习节运行卡.md` 复核确认后写入 `回执/P-21x/`（文件名去掉「草案」字样、文内标题行写版本），随后 P-210 复跑 `check-run-cards.mjs`（改路径指向正式目录）＋ `check-p210-six-subjects-review.mjs`；P-210 自身 check 切 v1.1 基线 52 仍待做；外部催办次序不变（P-301 → P-402/P-401/P-400 → P-303 → P-313/314/315/312 → P-206/P-300/P-208/P-203/P-201/202/204）。
 
+## 续跑补记（2026-12-30 第三轮：六科运行卡采纳包 adoption-pack/）
+
+- 触发：把 `run-cards-draft/` 做成解冻后可执行的采纳包。
+- 本轮完成（只写本子智能体目录；未改 P-210/P-211—P-216 正式状态回执、content/应用/P-209，未碰已归档 P-203/P-204/P-205）：
+  1. `adoption-pack/apply-runbook.md`：有序落盘手册——第 0 步前置/基线/备份/补丁格式；第 1 步 P-210 切正式 v1.1 基线（1.1 `check-p210-reconcile.mjs` 整套替换或 3 块 replace；1.2 对账表 7 块 replace（50→52、SX 行 5：2/2/1/0、YY 行配状态词、注与结论 2）；1.3 `状态/P-210.json` 3 块（nextAction 50→52、updatedAt、updatedBy））；第 2 步六科逐科落卡（P-212→P-214→P-211→P-213→P-215→P-216，各 1 块 create 运行卡 + 4 块状态 replace：nextAction/updatedAt/E01/缺口清单项→进行中）；第 3 步总验收（六科 check-run-cards `--only`、check-p210-six-subjects-review、check-p210-reconcile 52、check-adoption-pack）；第 4 步回滚与失败处置；每步带验收命令与期望输出。
+  2. `adoption-pack/patches/`（全部草案，只读依据现有状态/回执）：
+     - `P-210-reconcile-alignment.draft.md`（check 脚本 3 块 + 对账表 7 块 + 验收；口径差说明：仅 SX-4-4 新增 #51/#199 两可用）
+     - `p210-state-nextAction.txt`（P-210 状态 3 块）
+     - `check-p210-reconcile.v1.1.draft.mjs`（P-210 校验脚本整件新版：只读正式 v1.1、六节 52＝21/17/1/13、逐节断言、九面 52/2；可选目录参数）
+     - `P-211/P-212/P-213/P-214/P-215/P-216-run-card-append.md`（各科：1 块 create `回执/P-21x/<节>-学习节运行卡.md`，CREATE 体＝run-cards-draft 草案＋三处正式化替换（标题 v1.0 / 交付性质行 / cardStatus v1.0）；状态 4 块 replace）
+     - 共 43 个 PATCH 块（replace 37 / create 6），补丁块格式 `===PATCH target=… mode=replace|create===` + `---OLD`/`---NEW`/`===END===`。
+  3. `adoption-pack/build-adoption-pack.mjs`：补丁生成器（读正式文件取精确 OLD，重跑可重建 patches）。
+  4. `adoption-pack/check-adoption-pack.mjs`：只读校验 ✅ PASS（exit 0）。断言：12 件必需文件齐；runbook 含三步与全部命令/目标；43 个 PATCH 块目标均在允许写域（回执/P-210、回执/P-21x、状态/P-210、状态/P-21x）不越界；每个 replace 的 OLD 在当前目标文件唯一命中（=1）且 OLD≠NEW；create 目标当前不存在；模拟应用后：状态 JSON 全部合法、P-210 nextAction 含 links=52 可用21 且无 50/19、六科 nextAction 含各自运行卡文件名且 E01+缺口项=进行中、updatedAt=2026-12-30、对账表无 `50：19/17/1/13` 且含 `52：21/17/1/13` SX 行 5：2/2/1/0、check 脚本读 v1.1 且基线 52/21 无 draft；六张运行卡 CREATE 体与 run-cards-draft 草案（三处替换后）6/6 逐字一致；无编造项目号（所有 P-xxx 均有状态文件）/无不存在路径；试跑 `check-p210-reconcile.v1.1.draft.mjs` 输出 PASS 52/21。负向测试：把 P-211 补丁 updatedAt 的 OLD 改坏 → FAIL「OLD 出现 0 次」，还原后复跑 PASS。
+  5. 顺带增强 `run-cards-draft/check-run-cards.mjs`：支持 `[目录] --only=<节>`，便于落盘后逐科验收（默认六科仍 PASS 6/6）。本 HANDOFF 追加本补记。
+- 本轮校验输出（`node adoption-pack/check-adoption-pack.mjs`）：
+  `check-adoption-pack: PASS 文件齐(12/12)｜PATCH 块 43（replace 37 / create 6），OLD 全部在目标文件当前唯一命中｜六张运行卡 CREATE 体＝run-cards-draft 草案＋三处正式化替换（6/6 一致）｜模拟应用后状态 JSON 合法且基线 52/21｜无编造项目号/路径｜P-210 v1.1 校验草案试跑 PASS`
+- 仍待补（与第二轮同，落卡后各科继续补）：evidence.self、运行路径六步实跑、P-209 gap 的 impact/nextCheck、语英 types 未定义与客观题、WL nodes 空与九面 2 面 gap、HX 3 节点无卡、SW nodes 空与 SW-01.lab.related 缺 prokcell、SX P-203 25 候选验收；外部 owner 催办次序不变（P-301 → P-402/P-401/P-400 → P-303 → P-313/314/315/312 → P-206/P-300/P-208/P-203/P-201/202/204）。
+- 下一步：解冻放行后照 `apply-runbook.md` 从第 0 步执行；若任一 OLD 命中≠1，停并回报（别窗改动过目标文件），重跑 `build-adoption-pack.mjs` 再生成 `check-adoption-pack.mjs` 校验。
+
 ## 续跑提示词
 
 ```text
-接力。先读 学业工作台\盘点\项目体系\回执\P-200\subagents\复核-P210六科首棒-20261230\HANDOFF.md 与 findings.md，复跑 node 回执\P-200\subagents\复核-P210六科首棒-20261230\check-p210-six-subjects-review.mjs（六节 52＝21/17/1/13、九面 52/2、六科回执 6/6；exit 0）与 node 回执\P-200\subagents\复核-P210六科首棒-20261230\run-cards-draft\check-run-cards.mjs（六科 §4 运行卡草案 6/6 PASS；exit 0）。若仍在冻结期，只读现状不变（只写该目录）。若已解冻或有写权：①P-210 校验脚本/对账表/状态切正式 v1.1 基线 52；②各科确认 run-cards-draft 对应运行卡草案并落回 回执/P-21x/（去「草案」、文内写版本），补齐七类「待补」；③P-210 对正式目录复跑 check-run-cards.mjs；④按 owner 发催办（P-301 → P-402/P-401/P-400 → P-303 → P-313/314/315/312 → P-206/P-300/P-208/P-203/P-201/202/204）。若上游数据变化，重跑 run-cards-draft/build-run-cards.mjs 再生六卡并跑 check。不得改他人状态/回执、应用/content、已归档 P-203/P-204/P-205 与 P-209 冻结快照。
+接力。先读 学业工作台\盘点\项目体系\回执\P-200\subagents\复核-P210六科首棒-20261230\HANDOFF.md 与 findings.md，复跑 node 回执\P-200\subagents\复核-P210六科首棒-20261230\check-p210-six-subjects-review.mjs（六节 52＝21/17/1/13、九面 52/2、六科回执 6/6；exit 0）、node 回执\P-200\subagents\复核-P210六科首棒-20261230\run-cards-draft\check-run-cards.mjs（6/6 PASS）与 node 回执\P-200\subagents\复核-P210六科首棒-20261230\adoption-pack\check-adoption-pack.mjs（文件齐/PATCH 43 块 OLD 唯一/一致/52-21；exit 0）。若仍冻结：只读现状不变（只写该目录）。若已解冻放行：照 adoption-pack\apply-runbook.md 第 0—3 步执行（先 P-210 切 v1.1 基线 52：check-p210-reconcile.mjs 整套替换 + 对账表 7 块 + 状态 3 块；再六科按 P-212→P-214→P-211→P-213→P-215→P-216 落卡+状态 4 块；每步跑验收命令，任一步不符即停并回滚该文件）。若目标文件已被别窗改动导致 OLD≠1，重跑 adoption-pack\build-adoption-pack.mjs 重建补丁并跑 check-adoption-pack.mjs。不得改 content/应用/P-209、已归档 P-203/P-204/P-205 与 P-209 冻结快照。
 ```

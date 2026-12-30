@@ -1,0 +1,24 @@
+# P-210 状态补丁草案｜状态/P-210.json
+# 依据：状态/P-210.json（只读，2026-12-29 版）；旧口径 nextAction 的 links=50 可用19 → 正式 v1.1 links=52 可用21。
+# 用法：解冻后按块 replace（每块 OLD 在当前文件中唯一）。
+
+===PATCH target=状态/P-210.json mode=replace===
+---OLD
+  "nextAction": "六科样板对账已交（六节 links=50 可用19/待修17/待接1/无配套13；九面54有据52/缺口2）；下一棒：WL-3-4 补答案/解析归P-402/P-401，待修归P-301/P-303/P-317/P-314，exam chain 归P-206，准入归P-400；应用竖切归P-300/主线",
+---NEW
+  "nextAction": "六科首棒复核已切正式 v1.1 口径（六节 links=52 可用21/待修17/待接1/无配套13；九面54有据52/缺口2）；六科 §4 学习节运行卡补齐草案已备（回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/，check-run-cards PASS），下一步：六科逐科落卡回执并回写 workItems；待补与外部缺口仍按 owner 催办：WL-3-4 答案/解析归P-402/P-401，待修归P-301/P-303/P-317/P-314/P-312，exam chain 归P-206，准入归P-400；应用竖切归P-300/主线",
+===END===
+
+===PATCH target=状态/P-210.json mode=replace===
+---OLD
+  "updatedAt": "2026-12-29",
+---NEW
+  "updatedAt": "2026-12-30",
+===END===
+
+===PATCH target=状态/P-210.json mode=replace===
+---OLD
+  "updatedBy": "P-200 统筹（六科样板对账）",
+---NEW
+  "updatedBy": "P-200 统筹（六科样板对账；2026-12-30 切正式 v1.1）",
+===END===

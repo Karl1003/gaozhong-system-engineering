@@ -1,0 +1,326 @@
+{
+  "schema": "shouzhong/p200/p206-source-edits-patch/v0.1",
+  "date": "2026-12-30",
+  "status": "draft-unapplied (freeze)",
+  "workspaceRoot": "E:/高中系统工程/学业工作台",
+  "note": "只读生成的待应用补丁；解冻后按 apply-runbook-v03.md 应用。preSha256 用于 apply 前校验；若 formattingMatchesCanonical=false，应用时保留原文件格式仅对目标字符串做替换（不要整文件重序列化）。",
+  "fileCount": 10,
+  "editCount": 20,
+  "editsByKind": {
+    "punctuation-separator-normalize": 14,
+    "typo-quote-fix": 2,
+    "name-completion": 4
+  },
+  "files": [
+    {
+      "file": "content/knowledge/boards/HX-B01.json",
+      "preBytes": 276306,
+      "preSha256": "cc560fec8b63ba09606b5e9d7e26a35a5d5b7e29aae75a7c39195d8be49830af",
+      "cardCount": 115,
+      "editCount": 2,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "ee38dbd3c2492b370fe1b6c391e0e8417a9cbeaebcbceee4a895a7fd60f337a1",
+      "edits": [
+        {
+          "id": "P206-EXAM-0006",
+          "cardId": "HX-GN-006",
+          "pointer": "/cards/5/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把25 ℃、101 kPa的条件仍按22.4 L·mol⁻¹计算、对水、SO₃、CCl₄、苯、乙醇等在此条件下非气态的物质按气体处理、把气体的摩尔体积误用于溶液体积",
+          "new": "把25 ℃、101 kPa的条件仍按22.4 L·mol⁻¹计算；对水、SO₃、CCl₄、苯、乙醇等在此条件下非气态的物质按气体处理；把气体的摩尔体积误用于溶液体积",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0003",
+          "cardId": "HX-GN-003",
+          "pointer": "/cards/2/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把盐酸、氨水等混合物当电解质、把Cl₂、SO₂、CO₂等自身不电离的物质当电解质、认为电解质在任何状态下都导电",
+          "new": "把盐酸、氨水等混合物当电解质；把Cl₂、SO₂、CO₂等自身不电离的物质当电解质；认为电解质在任何状态下都导电",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/boards/HX-B02.json",
+      "preBytes": 161588,
+      "preSha256": "57560cf6660198d631b5921effad8db3ef0c553602f235dadb0f621606ef390e",
+      "cardCount": 72,
+      "editCount": 1,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "fb37290b3685f71a3ef8f9b8473450aa32053734f6112f1c753e9eb90ff82ac8",
+      "edits": [
+        {
+          "id": "P206-EXAM-0010",
+          "cardId": "HX-GN-011",
+          "pointer": "/cards/1/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把NaOH、Na₂O₂、NH₄Cl这类含共价键的离子化合物判成共价化合物、把AlCl₃当离子化合物、认为共价化合物在熔融状态下都能导电",
+          "new": "把NaOH、Na₂O₂、NH₄Cl这类含共价键的离子化合物判成共价化合物；把AlCl₃当离子化合物；认为共价化合物在熔融状态下都能导电",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/boards/SW-B01.json",
+      "preBytes": 380814,
+      "preSha256": "b71671a205dd7a4a45d439cd1141e2f73e025d235895cf03e06165f11faabe03",
+      "cardCount": 141,
+      "editCount": 2,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "75157d802fb1b3d98656fa88bb594b410f5f3c364e416041755399b2fb0305d3",
+      "edits": [
+        {
+          "id": "P206-EXAM-0023",
+          "cardId": "SW-GN-008",
+          "pointer": "/cards/7/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把 Fe、Zn 当大量元素（作用重要但含量极少）、把 Ca 与 B 的地位对调、把含量最多的元素 C 与含量最多的化合物水混为一谈",
+          "new": "把 Fe、Zn 当大量元素（作用重要但含量极少）；把 Ca 与 B 的地位对调；把含量最多的元素 C 与含量最多的化合物水混为一谈",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0085",
+          "cardId": "SW-GN-302",
+          "pointer": "/cards/75/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把蓝细菌、细菌当真菌、认为原核生物都没有细胞壁、把拟核当作真正的细胞核",
+          "new": "把蓝细菌、细菌当真菌；认为原核生物都没有细胞壁；把拟核当作真正的细胞核",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/boards/SX-B04.json",
+      "preBytes": 102665,
+      "preSha256": "d60e3e6fc7e55aa9a9478e4daf7589f1c0fb03361b07bce4a4ce92b2537e3d36",
+      "cardCount": 41,
+      "editCount": 1,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "23604bf7a34c20ff898faa129a3796c2141e680a88259928491373bae2538646",
+      "edits": [
+        {
+          "id": "P206-EXAM-0318",
+          "cardId": "SX-GN-063",
+          "pointer": "/cards/0/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "直接取 x=0、π/2 等标准值而忽略相位 φ 与系数 ω 导致整体错位、五点取在一个周期内却多取或少取、连线时波峰波谷高度与 ±A 不符",
+          "new": "直接取 x=0、π/2 等标准值而忽略相位 φ 与系数 ω 导致整体错位；五点取在一个周期内却多取或少取；连线时波峰波谷高度与 ±A 不符",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/boards/WL-B01.json",
+      "preBytes": 542648,
+      "preSha256": "ff0b6ce55153fb650afe39f790cc44f18a00f4bdec7a37eb9a0c8f34aa30a2a8",
+      "cardCount": 189,
+      "editCount": 4,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "400a03b7bf7631e5c15baa60971f9a84382e8ec1065bebfba9ad423cd71aad86",
+      "edits": [
+        {
+          "id": "P206-EXAM-0392",
+          "cardId": "WL-GN-062",
+          "pointer": "/cards/50/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把 cm、g、min、h 当 SI 单位、把「国际单位」与「国际单位制单位」混、在运算中途换单位导致数量级错误",
+          "new": "把 cm、g、min、h 当 SI 单位；把「国际单位」与「国际单位制单位」混；在运算中途换单位导致数量级错误",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0363",
+          "cardId": "WL-GN-027",
+          "pointer": "/cards/20/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把速度、加速度当基本量、把基本量与基本单位混为一谈、误以为国际单位制下基本量只有三个（实为七个）",
+          "new": "把速度、加速度当基本量；把基本量与基本单位混为一谈；误以为国际单位制下基本量只有三个（实为七个）",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0371",
+          "cardId": "WL-GN-039",
+          "pointer": "/cards/29/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把热现象、电磁现象的运动归入力学的机械运动、把力学等同于「力的计算」",
+          "new": "把热现象、电磁现象的运动归入力学的机械运动；把力学等同于「力的计算」",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0426",
+          "cardId": "WL-GN-176",
+          "pointer": "/cards/84/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把内能、电能算入机械能、忘记弹性势能而漏项、认为机械能一定守恒",
+          "new": "把内能、电能算入机械能；忘记弹性势能而漏项；认为机械能一定守恒",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/boards/WL-B02.json",
+      "preBytes": 191436,
+      "preSha256": "b661b7a06d34b361d43bc21251bda204f962b7f553da068c7a446948bc8419d2",
+      "cardCount": 63,
+      "editCount": 1,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "e9a004c8f7bc6e06091954c015a29090cd594dc269a3595b3be608dbedf2da95",
+      "edits": [
+        {
+          "id": "P206-EXAM-0464",
+          "cardId": "WL-GN-203",
+          "pointer": "/cards/5/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把入射角取为入射线与界面的夹角、法线画错导致整体角度偏移、入射角与反射角、折射角混读",
+          "new": "把入射角取为入射线与界面的夹角；法线画错导致整体角度偏移；入射角与反射角、折射角混读",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/boards/WL-B03.json",
+      "preBytes": 163463,
+      "preSha256": "738d289d80e41cd2b86e2d72d3d570d5fdd5ddc21200f33517b6514ba088461f",
+      "cardCount": 54,
+      "editCount": 1,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "40fe8768f17d51c9fc2da7c20674929dc662c829a2a35bb71446e8f541728c36",
+      "edits": [
+        {
+          "id": "P206-EXAM-0523",
+          "cardId": "WL-GN-330",
+          "pointer": "/cards/31/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把热量、功当状态参量、认为一个参量即可确定状态、把状态参量与过程量混",
+          "new": "把热量、功当状态参量；认为一个参量即可确定状态；把状态参量与过程量混",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/boards/WL-B04.json",
+      "preBytes": 448758,
+      "preSha256": "60c4a1fb2863be5236dc489d73eca98a88659d0d9c7fb23da0f17b9c0097b608",
+      "cardCount": 151,
+      "editCount": 3,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "2f442e161cf3fb0c05b017dacf557f0b79444a07680cc3f1417773f9bd50b4a0",
+      "edits": [
+        {
+          "id": "P206-EXAM-0625",
+          "cardId": "WL-GN-397",
+          "pointer": "/cards/110/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把 L 与电流、电动势混、认为 L 随电流变、忽略加铁芯可使 L 大增",
+          "new": "把 L 与电流、电动势混；认为 L 随电流变；忽略加铁芯可使 L 大增",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0594",
+          "cardId": "WL-GN-359",
+          "pointer": "/cards/76/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "punctuation-separator-normalize",
+          "old": "把压阻效应与热敏、光敏效应混、认为形变只改长度不改变电阻率、把金属丝应变片与半导体压阻笼统等同",
+          "new": "把压阻效应与热敏、光敏效应混；认为形变只改长度不改变电阻率；把金属丝应变片与半导体压阻笼统等同",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0580",
+          "cardId": "WL-GN-134",
+          "pointer": "/cards/56/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "typo-quote-fix",
+          "old": "「负载增大」指电阻减小还是增大」",
+          "new": "「负载增大」指电阻减小还是增大",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/boards/WL-B06.json",
+      "preBytes": 285137,
+      "preSha256": "374e5f1c9f22c894b6aa027bb5b882c36a9caeb63a1fd8d30027da733402092a",
+      "cardCount": 90,
+      "editCount": 1,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "6fd9901af0baa1f28555f3696c0031ce02eeb5872beb4a377b38df48c9e6a947",
+      "edits": [
+        {
+          "id": "P206-EXAM-0679",
+          "cardId": "WL-GN-298",
+          "pointer": "/cards/37/gsrc/gaokao",
+          "field": "gsrc.gaokao",
+          "editKind": "typo-quote-fix",
+          "old": "«核力作用于相邻核子」",
+          "new": "「核力作用于相邻核子」",
+          "occurrencesExpected": 1
+        }
+      ]
+    },
+    {
+      "file": "content/knowledge/unassigned.json",
+      "preBytes": 43816,
+      "preSha256": "2582ea1d9ef976ace60310732830b9d7b68c1ab399e724063fff4b7706b620b4",
+      "cardCount": 16,
+      "editCount": 4,
+      "formattingMatchesCanonical": true,
+      "postSha256IfCanonical": "3b5bde46b7ef2a185de927ae91b005d915034adda0a99c6e528c05a2c0371b8e",
+      "edits": [
+        {
+          "id": "P206-EXAM-0820",
+          "cardId": "SW-GN-018",
+          "pointer": "/cards/3/disp_name",
+          "field": "disp_name",
+          "editKind": "name-completion",
+          "old": "脱水缩",
+          "new": "脱水缩合",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0822",
+          "cardId": "SW-GN-294",
+          "pointer": "/cards/5/disp_name",
+          "field": "disp_name",
+          "editKind": "name-completion",
+          "old": "氧化型",
+          "new": "氧化型辅酶Ⅰ",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0823",
+          "cardId": "SW-GN-298",
+          "pointer": "/cards/6/disp_name",
+          "field": "disp_name",
+          "editKind": "name-completion",
+          "old": "类囊",
+          "new": "类囊体",
+          "occurrencesExpected": 1
+        },
+        {
+          "id": "P206-EXAM-0824",
+          "cardId": "SW-GN-301",
+          "pointer": "/cards/7/disp_name",
+          "field": "disp_name",
+          "editKind": "name-completion",
+          "old": "自变",
+          "new": "自变量",
+          "occurrencesExpected": 1
+        }
+      ]
+    }
+  ]
+}

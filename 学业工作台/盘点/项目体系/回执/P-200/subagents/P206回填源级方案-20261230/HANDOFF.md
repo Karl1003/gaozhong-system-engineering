@@ -1,49 +1,39 @@
-# HANDOFF · P-206 回填 29 条源级修复方案（P-200 冻结期只读）
+# HANDOFF · P-206 回填 29 条源级修复（方案 + v0.3 草案实现层）
 
-## 交付物（全部在本目录 `回执/P-200/subagents/P206回填源级方案-20261230/`）
+> 冻结期只读产出，全部在 `回执/P-200/subagents/P206回填源级方案-20261230/`；未改 `回执/P-206/` 官方文件、`content/**`、P-209 冻结快照、归档 P-203/204/205 与任何状态文件。
+
+## 交付物
 
 | 文件 | 用途 |
 |---|---|
-| `findings.md` | 调研结论：根因分类、pipeline 修改位置、板源 20 处改动清单、29 条逐条台账、重建/60 项影响 |
-| `plan.json` | 机器可读方案：29 条 items、20 处 sourceEdits、R1–R4 pipelineRules（含 R3/R4 源锚点）、rebuildImpact 统计基线 |
-| `verify-plan.mjs` | 只读验证脚本；依赖同目录 `lab.mjs`（v0.3 内存模拟提取器） |
-| `generate-plan.mjs` + `repro-check.mjs` | 由草案/板源生成 plan.json 的可复跑脚本（只读） |
+| `findings.md` | 调研结论：根因分类、pipeline 位置、板源 20 处改动清单、29 条逐条台账、重建/60 项影响 |
+| `plan.json` | 机器可读方案：29 条 items、20 处 sourceEdits、R1–R4 pipelineRules（含 R3/R4 锚点）、rebuildImpact 基线 |
+| `verify-plan.mjs` | 方案只读验证：`node verify-plan.mjs` → **PASS（15/15）** |
+| `pipeline-v0.3.draft.mjs` | 官方 `pipeline-v0.2.mjs` 副本 + 实现 R1–R4；`EXTRACTOR_VERSION='v0.3-draft'`；导出 `extractRawV03/extractFieldsV03/buildRecord/validateFields/splitTopV03Protected` 等 |
+| `verify-v03.mjs` | 用 draft pipeline 对 825 条内存全量抽取（应用 sourceEdits 到板源副本，不写盘）；`node verify-v03.mjs` → **PASS（19/19）** |
+| `source-edits.patch.json` | 待应用板源补丁：10 文件 / 20 编辑，含 JSON pointer、old/new、preSha256、postSha256IfCanonical、occurrencesExpected |
+| `apply-source-edits.mjs` | 补丁应用脚本：默认 dry-run（校验 pre/post hash），`--write` 才写；已跑 **DRY-RUN PASS files=10 edits=20** |
+| `apply-runbook-v03.md` | 解冻后逐步命令：预检 → 备份 → 应用补丁 → 装 v0.3 pipeline → 改 check 两处基线 → 重建 → 60/60 → 回滚 → P-209 下游 |
+| `generate-plan.mjs`、`gen-patch.mjs`、`repro-check.mjs`、`lab.mjs` | 方案/补丁可复跑辅助（只读） |
 
-验证命令与结果：
+## 校验输出摘要（本次实跑）
 
-```powershell
-cd E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-200\subagents\P206回填源级方案-20261230
-node verify-plan.mjs
-# verify-plan: PASS（15/15）
-```
+- `node verify-plan.mjs`：**PASS（15/15）**
+- `node verify-v03.mjs`：**PASS（19/19）**
+  - draft 管线 `v0.3-draft`、官方 `pipeline-v0.2.mjs` 仍 `v0.2-candidate`（官方未改）
+  - 20 处 sourceEdits 单次命中并应用到内存副本；内存板源仍 825 张且 `gaokao>150`
+  - 825 条抽取 ID/卡映射与现网一致；29 条达草案目标；其余 796 条零漂移（name/fields/flags）
+  - 825/825 通过 `draft.validateFields` 与 gaokao-only 子串检查（含 template.parts）
+  - stats 完全匹配 `plan.rebuildImpact.statsAfter`：切片 **7896**、模板段 **1796**、stepsSingle **99**、textBlockTotal **40293**、maxSlice **118**、over120 **0**、longSlice 0、stepsMissing 13 / pitfallsMissing 0 / motherMissing 0 / examplesMissing 192、maxBlock 118、缺失占位 218
+  - R3/R4 负向断言：篡改锚点后分别抛 `R3 anchor missing` / `R4 anchor missing`；正向全部锚点逐字存在且 ≤120
+- `node apply-source-edits.mjs`（dry-run）：**PASS files=10 edits=20**（未写文件）
 
-## 一句话结论
+## 核心结论
 
-29 条可源级闭环：**10 个板源文件 20 处改动（14 条 `gsrc.gaokao` 易错项顿号→分号、2 条错引号修正、4 条 `disp_name` 补全）+ P-206 管线 R1–R4 四条规则**；内存模拟重建 29 条达草案目标、其余 796 条零漂移、825 条 validateFields/子串全过。`check-exam-structured` 60 项仅第 105 行（stepsSingle 98→99）与第 203 行（textBlockTotal 40343→40293）两处字面基线需同步更新。
+29 条源级闭环 = **10 个板源文件 20 处改动**（14 条 `gsrc.gaokao` 易错条目间 `、→；`、2 条错引号修正、4 条 `unassigned.json` `disp_name` 补全）+ **P-206 管线 R1–R4**。解冻后按 `apply-runbook-v03.md` 执行；`check-exam-structured` 60 项只需同步改 2 处字面基线：第 105 行 `stepsSingle 98→99`、第 203 行 `textBlockTotal 40343→40293`；第 139 行是动态断言（17588，可选改文案）。
 
-## 解冻后执行顺序（对 P-206 / P-402）
+## 待决/风险
 
-1. 按 `plan.json → sourceEdits`（20 处，10 文件）改板源：
-   - `content/knowledge/boards/{HX-B01,HX-B02,SW-B01,SX-B04,WL-B01,WL-B02,WL-B03,WL-B04,WL-B06}.json`（16 处 `gsrc.gaokao`）
-   - `content/knowledge/unassigned.json`（4 处 `disp_name`：SW-GN-018/294/298/301）
-   - 每处 old 在字段内单次命中；不碰其它字段、不碰 `P-203/P-204/P-205` 归档、不碰 P-209 快照。
-2. 按 `plan.json → pipelineRules` 改 `回执/P-206/pipeline-v0.2.mjs`：
-   - R1：`splitTopV02` pairs 加 `['[', ']']`（第 68 行附近）；
-   - R2：dunhao 分支优先按 `；` 切分（第 161–164 行）；
-   - R3：2 条源锚定步骤保护（锚串见 plan，构建时断言存在）；
-   - R4：10 条源锚定 examples 修订（目标文本见 plan，构建时断言子串且 ≤120 字）；
-   - 建议 `EXTRACTOR_VERSION` 升 `v0.3`，`SCHEMA_ID` 不变。
-3. 重建：`node 回执/P-206/build-exam-structured.mjs --write`（825 条 + meta 重算；14 条 pitfalls 卡与 2 条错引号卡的 `original.gaokao` 会同步为改后板源文本）。
-4. 更新 `回执/P-206/check-exam-structured.mjs` 两处字面基线：第 105 行 `stepsSingle === 99`、第 203 行 `textBlockTotal === 40293`（第 139 行断言为动态读取，文案中的 17670 可顺手改 17588）。运行期望 `60/60 PASS`。
-5. 通知 P-209：撤 `curation.mjs` 三表（FIELD_FIXES 23 / TEXT_REPLACEMENTS 2 / NAME_FIXES 4），重建预览，更新 `check-preview-v2.mjs` 展示层硬编码基线（7934→7896、1802→1796、data-field-fix 25→0 等），跑 `round-gate 8/8`。
-
-## 关键基线（重建后）
-
-- 记录 825；切片 7896（-38）；模板段 1796（-6）；最长切片 118（未改的 P206-EXAM-0759）；over120=0；stepsMissing 13 / stepsSingle 99 / pitfallsMissing 0 / motherMissing 0 / examplesMissing 192；E04 渲染文本块 40293、maxBlock 118、缺占位 218。
-- 只读边界已守：未写任何 `content/**`、P-206/P-209 正式文件、状态文件；仅在本目录产出文件。
-
-## 风险/待决
-
-- R3/R4 刻意做成「源锚定断言」而非全局规则（全局 examples 整句化会改 405 条、全局步分规则会改 40+ 条），避免超范围漂移；后续全面升级 P-206 抽取规则需另立单并全量重算基线。
-- 板源标点规范化（`、→；`）需 P-402/内容主控解冻后确认；若退回，则只能保留 P-209 的 14 条 pitfalls 展示层覆盖。
-- 4 条 `unassigned` 卡仍保留 `noncon=true`，本方案只补 `disp_name`；是否同步 `c` 由 P-402 定（不影响 P-206 的 60 项）。
+- R3/R4 采用源锚定 + 构建期断言（2 条步骤保护 / 10 条 examples 修订），保证本单零附带漂移；全局 examples 整句化预计会改 405 条，全局步分规则 40+ 条，留待 P-206 后续专项评审。
+- 板源 14 处 `、→；` 属标点规范化，写回前需 P-402/内容主控确认；若退回，只能保留 P-209 的 pitfalls 展示层覆盖（不推荐）。
+- 4 条 `unassigned` 卡仍 `noncon=true`，本方案只改 `disp_name`（P-206 record.name 来源）；是否同步 `c` 由 P-402 定（不影响 60 项）。

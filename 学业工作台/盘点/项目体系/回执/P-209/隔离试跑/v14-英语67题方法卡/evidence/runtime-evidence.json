@@ -1,0 +1,2273 @@
+{
+  "schema": "p209/v14-yy-runtime-evidence/v0.1",
+  "startedAt": "2026-12-30T14:39:28.203Z",
+  "finishedAt": "2026-12-30T14:39:43.625Z",
+  "edgeVersion": "Microsoft Edge 157.0.4341.42",
+  "url": "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v14-%E8%8B%B1%E8%AF%AD67%E9%A2%98%E6%96%B9%E6%B3%95%E5%8D%A1/index.html",
+  "totalAssertions": 41,
+  "passed": 41,
+  "failed": 0,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "steps": [
+    {
+      "at": "2026-12-30T14:39:31.245Z",
+      "step": "open",
+      "questionId": "GK2026-YY-01",
+      "cardCount": 67,
+      "passageChars": 184
+    },
+    {
+      "at": "2026-12-30T14:39:31.314Z",
+      "step": "reveal-look",
+      "selector": "#btnRevealLook",
+      "lookCount": 3
+    },
+    {
+      "at": "2026-12-30T14:39:31.745Z",
+      "step": "pick-tool",
+      "wrongFeedback": "✗ 不对：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「身份场景推断法」。",
+      "rightFeedback": "✓ 对：本题用「身份场景推断法」。第一步：问 Who is the man：判断人物身份，不是复述事实；再圈对话线索：办门禁卡、带参观、向大家打招呼、再谈工作职责。回看女士的接待安排是否指向“入职”：办卡—参观—介绍同事—谈职责，而不是面试或商务拜访。"
+    },
+    {
+      "at": "2026-12-30T14:39:32.261Z",
+      "step": "full-card",
+      "lookCount": 3,
+      "thinkCount": 4,
+      "answerLength": 159
+    },
+    {
+      "at": "2026-12-30T14:39:33.537Z",
+      "step": "review-calibration",
+      "errorOptions": 14,
+      "relearnQueue": "待回炉 1 题01 听力·身份判断细节定位错",
+      "passedQueue": "暂无回炉题"
+    },
+    {
+      "at": "2026-12-30T14:39:41.668Z",
+      "step": "switch-all-cards",
+      "count": 67,
+      "posCounts": [
+        17,
+        17,
+        17,
+        16
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "name": "页面标题为英语做题方法论教练",
+      "ok": true,
+      "observed": "英语做题方法论教练"
+    },
+    {
+      "name": "侧栏显示 67 张题卡",
+      "ok": true,
+      "observed": 67
+    },
+    {
+      "name": "初始显示第 1 题 GK2026-YY-01",
+      "ok": true,
+      "observed": "GK2026-YY-01"
+    },
+    {
+      "name": "进度条显示 5 个环节",
+      "ok": true,
+      "observed": 5
+    },
+    {
+      "name": "未选工具前思考步锁定且按钮禁用",
+      "ok": true,
+      "observed": {
+        "title": "英语做题方法论教练",
+        "cardCount": 67,
+        "questionId": "GK2026-YY-01",
+        "progressSegs": 5,
+        "thinkLocked": true,
+        "thinkDisabled": true,
+        "lookHidden": true,
+        "reviewLocked": true,
+        "reviewDisabled": true,
+        "queueText": "暂无回炉题",
+        "passageChars": 184,
+        "passageSummary": "录音原文（题库解析所附）（约 184 字）· 可滚动",
+        "topChips": "GK2026-YY-01\n        听力·身份判断\n        单选题 · 1.5 分\n        \n        需音频·本卡仅作听后复盘\n        听力理解（第一节",
+        "options": 3,
+        "stem": "录音原文（题库解析所附）（约 184 字）· 可滚动M: Do I need a card to enter the building? W: Yes. You'll get your card this afternoon. Now let me show you around and say hello to everyone, and then we'll talk about your job duties.1. Who is the man?A. A business client.B. A job applicant.C. A new staff member."
+      }
+    },
+    {
+      "name": "未展开作答前回顾步锁定且按钮禁用",
+      "ok": true,
+      "observed": {
+        "title": "英语做题方法论教练",
+        "cardCount": 67,
+        "questionId": "GK2026-YY-01",
+        "progressSegs": 5,
+        "thinkLocked": true,
+        "thinkDisabled": true,
+        "lookHidden": true,
+        "reviewLocked": true,
+        "reviewDisabled": true,
+        "queueText": "暂无回炉题",
+        "passageChars": 184,
+        "passageSummary": "录音原文（题库解析所附）（约 184 字）· 可滚动",
+        "topChips": "GK2026-YY-01\n        听力·身份判断\n        单选题 · 1.5 分\n        \n        需音频·本卡仅作听后复盘\n        听力理解（第一节",
+        "options": 3,
+        "stem": "录音原文（题库解析所附）（约 184 字）· 可滚动M: Do I need a card to enter the building? W: Yes. You'll get your card this afternoon. Now let me show you around and say hello to everyone, and then we'll talk about your job duties.1. Who is the man?A. A business client.B. A job applicant.C. A new staff member."
+      }
+    },
+    {
+      "name": "初始判据列表收起",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "初始回炉队列为空",
+      "ok": true,
+      "observed": "暂无回炉题"
+    },
+    {
+      "name": "第 1 题展示听力录音原文、3 个选项与需音频提示",
+      "ok": true,
+      "observed": {
+        "passageChars": 184,
+        "options": 3,
+        "summary": "录音原文（题库解析所附）（约 184 字）· 可滚动",
+        "chips": "GK2026-YY-01\n        听力·身份判断\n        单选题 · 1.5 分\n        \n        需音频·本卡仅作听后复盘\n        听力理解（第一节"
+      }
+    },
+    {
+      "name": "展开判据后显示至少 3 条判据",
+      "ok": true,
+      "observed": 3
+    },
+    {
+      "name": "选错工具显示 ✗ 及原因",
+      "ok": true,
+      "observed": "✗ 不对：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「身份场景推断法」。"
+    },
+    {
+      "name": "选错工具不解除思考锁定",
+      "ok": true,
+      "observed": {
+        "locked": true,
+        "disabled": true
+      }
+    },
+    {
+      "name": "选对工具显示 ✓ 及原因",
+      "ok": true,
+      "observed": "✓ 对：本题用「身份场景推断法」。第一步：问 Who is the man：判断人物身份，不是复述事实；再圈对话线索：办门禁卡、带参观、向大家打招呼、再谈工作职责。回看女士的接待安排是否指向“入职”：办卡—参观—介绍同事—谈职责，而不是面试或商务拜访。"
+    },
+    {
+      "name": "选对工具解锁思考步",
+      "ok": true,
+      "observed": {
+        "locked": false,
+        "disabled": false,
+        "progress": [
+          "M-YY-01"
+        ]
+      }
+    },
+    {
+      "name": "选对工具后进度写入 localStorage",
+      "ok": true,
+      "observed": [
+        "M-YY-01"
+      ]
+    },
+    {
+      "name": "首点埋点记录首点选错、2 次尝试与 1 个错选工具",
+      "ok": true,
+      "observed": {
+        "firstToolMs": 567,
+        "firstToolCorrect": false,
+        "firstToolName": "词义猜测法",
+        "wrongTools": [
+          "词义猜测法"
+        ],
+        "attempts": 2,
+        "lastAt": "2026-12-30T14:39:31.664Z"
+      }
+    },
+    {
+      "name": "展开思考链显示至少 3 步",
+      "ok": true,
+      "observed": 4
+    },
+    {
+      "name": "展开作答规范显示答案形态/检查点/易错点",
+      "ok": true,
+      "observed": "答案形态：选择 C（A new staff member）\n      检查点：回看女士的接待安排是否指向“入职”：办卡—参观—介绍同事—谈职责，而不是面试或商务拜访。\n      易错点：把“谈工作职责”误当求职面试，选 job appl"
+    },
+    {
+      "name": "作答展开后回顾/校准步解锁",
+      "ok": true,
+      "observed": {
+        "locked": false,
+        "disabled": false
+      }
+    },
+    {
+      "name": "回顾/校准展示场内检查 4 条",
+      "ok": true,
+      "observed": {
+        "visible": true,
+        "checkCount": 4,
+        "optionCount": 14,
+        "checkText": "\n      对齐问法：选择 C（A new staff member）\n      检查点：回看女士的接待安排是否指向“入职”：办卡—参观—介绍同事—谈职责，而不是面试或商务拜访。\n      易错点：把“谈工作职责”误当求职面试，选 job applicant；看到 business 相关词就选 client，忽略办卡和参观流程\n      通用检查：设问正反 / 要点齐全 / 回原文找依据 / 词数·拼写·时态 / 题号对齐。"
+      }
+    },
+    {
+      "name": "场后校准含英语 12 类错因（含无错与未作答）",
+      "ok": true,
+      "observed": 14
+    },
+    {
+      "name": "保存需回炉记录并显示反馈",
+      "ok": true,
+      "observed": "已保存：需回炉（细节定位错）。已加入侧栏回炉队列，明天先复测。"
+    },
+    {
+      "name": "回炉队列显示 1 题且题卡带回炉标记",
+      "ok": true,
+      "observed": {
+        "queue": "待回炉 1 题01 听力·身份判断细节定位错",
+        "cardClass": "cardBtn active done relearn"
+      }
+    },
+    {
+      "name": "复测遮住答案并锁定后续步骤，保留回炉记录",
+      "ok": true,
+      "observed": {
+        "lookHidden": true,
+        "toolCorrect": 0,
+        "thinkLocked": true,
+        "answerHidden": true,
+        "reviewLocked": true,
+        "storedStatus": "relearn"
+      }
+    },
+    {
+      "name": "复测保存为回顾通过",
+      "ok": true,
+      "observed": "已保存：回顾通过 ✓ 不再留在回炉队列。"
+    },
+    {
+      "name": "通过后移出回炉队列并带通过标记",
+      "ok": true,
+      "observed": {
+        "queue": "暂无回炉题",
+        "cardClass": "cardBtn active done mastered"
+      }
+    },
+    {
+      "name": "67 张题卡均可切换并绑定正确题目",
+      "ok": true,
+      "observed": [
+        "GK2026-YY-01",
+        "GK2026-YY-02",
+        "GK2026-YY-03",
+        "GK2026-YY-04",
+        "GK2026-YY-05",
+        "GK2026-YY-06",
+        "GK2026-YY-07",
+        "GK2026-YY-08",
+        "GK2026-YY-09",
+        "GK2026-YY-10",
+        "GK2026-YY-11",
+        "GK2026-YY-12",
+        "GK2026-YY-13",
+        "GK2026-YY-14",
+        "GK2026-YY-15",
+        "GK2026-YY-16",
+        "GK2026-YY-17",
+        "GK2026-YY-18",
+        "GK2026-YY-19",
+        "GK2026-YY-20",
+        "GK2026-YY-21",
+        "GK2026-YY-22",
+        "GK2026-YY-23",
+        "GK2026-YY-24",
+        "GK2026-YY-25",
+        "GK2026-YY-26",
+        "GK2026-YY-27",
+        "GK2026-YY-28",
+        "GK2026-YY-29",
+        "GK2026-YY-30",
+        "GK2026-YY-31",
+        "GK2026-YY-32",
+        "GK2026-YY-33",
+        "GK2026-YY-34",
+        "GK2026-YY-35",
+        "GK2026-YY-36",
+        "GK2026-YY-37",
+        "GK2026-YY-38",
+        "GK2026-YY-39",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-42",
+        "GK2026-YY-43",
+        "GK2026-YY-44",
+        "GK2026-YY-45",
+        "GK2026-YY-46",
+        "GK2026-YY-47",
+        "GK2026-YY-48",
+        "GK2026-YY-49",
+        "GK2026-YY-50",
+        "GK2026-YY-51",
+        "GK2026-YY-52",
+        "GK2026-YY-53",
+        "GK2026-YY-54",
+        "GK2026-YY-55",
+        "GK2026-YY-56",
+        "GK2026-YY-57",
+        "GK2026-YY-58",
+        "GK2026-YY-59",
+        "GK2026-YY-60",
+        "GK2026-YY-61",
+        "GK2026-YY-62",
+        "GK2026-YY-63",
+        "GK2026-YY-64",
+        "GK2026-YY-65",
+        "GK2026-YY-66",
+        "GK2026-YY-67"
+      ]
+    },
+    {
+      "name": "前 65 题展示材料，66/67 作文无独立材料块",
+      "ok": true,
+      "observed": [
+        [
+          "GK2026-YY-01",
+          184
+        ],
+        [
+          "GK2026-YY-02",
+          133
+        ],
+        [
+          "GK2026-YY-03",
+          173
+        ],
+        [
+          "GK2026-YY-04",
+          129
+        ],
+        [
+          "GK2026-YY-05",
+          235
+        ],
+        [
+          "GK2026-YY-06",
+          239
+        ],
+        [
+          "GK2026-YY-07",
+          182
+        ],
+        [
+          "GK2026-YY-08",
+          212
+        ],
+        [
+          "GK2026-YY-09",
+          111
+        ],
+        [
+          "GK2026-YY-10",
+          129
+        ],
+        [
+          "GK2026-YY-11",
+          172
+        ],
+        [
+          "GK2026-YY-12",
+          202
+        ],
+        [
+          "GK2026-YY-13",
+          144
+        ],
+        [
+          "GK2026-YY-14",
+          196
+        ],
+        [
+          "GK2026-YY-15",
+          92
+        ],
+        [
+          "GK2026-YY-16",
+          311
+        ],
+        [
+          "GK2026-YY-17",
+          78
+        ],
+        [
+          "GK2026-YY-18",
+          104
+        ],
+        [
+          "GK2026-YY-19",
+          71
+        ],
+        [
+          "GK2026-YY-20",
+          93
+        ],
+        [
+          "GK2026-YY-21",
+          1806
+        ],
+        [
+          "GK2026-YY-22",
+          1806
+        ],
+        [
+          "GK2026-YY-23",
+          1806
+        ],
+        [
+          "GK2026-YY-24",
+          1805
+        ],
+        [
+          "GK2026-YY-25",
+          1805
+        ],
+        [
+          "GK2026-YY-26",
+          1805
+        ],
+        [
+          "GK2026-YY-27",
+          1805
+        ],
+        [
+          "GK2026-YY-28",
+          1923
+        ],
+        [
+          "GK2026-YY-29",
+          1923
+        ],
+        [
+          "GK2026-YY-30",
+          1923
+        ],
+        [
+          "GK2026-YY-31",
+          1923
+        ],
+        [
+          "GK2026-YY-32",
+          2085
+        ],
+        [
+          "GK2026-YY-33",
+          2085
+        ],
+        [
+          "GK2026-YY-34",
+          2085
+        ],
+        [
+          "GK2026-YY-35",
+          2085
+        ],
+        [
+          "GK2026-YY-36",
+          2293
+        ],
+        [
+          "GK2026-YY-37",
+          2293
+        ],
+        [
+          "GK2026-YY-38",
+          2293
+        ],
+        [
+          "GK2026-YY-39",
+          2293
+        ],
+        [
+          "GK2026-YY-40",
+          2293
+        ],
+        [
+          "GK2026-YY-41",
+          1371
+        ],
+        [
+          "GK2026-YY-42",
+          1371
+        ],
+        [
+          "GK2026-YY-43",
+          1371
+        ],
+        [
+          "GK2026-YY-44",
+          1371
+        ],
+        [
+          "GK2026-YY-45",
+          1371
+        ],
+        [
+          "GK2026-YY-46",
+          1371
+        ],
+        [
+          "GK2026-YY-47",
+          1371
+        ],
+        [
+          "GK2026-YY-48",
+          1371
+        ],
+        [
+          "GK2026-YY-49",
+          1371
+        ],
+        [
+          "GK2026-YY-50",
+          1371
+        ],
+        [
+          "GK2026-YY-51",
+          1371
+        ],
+        [
+          "GK2026-YY-52",
+          1371
+        ],
+        [
+          "GK2026-YY-53",
+          1371
+        ],
+        [
+          "GK2026-YY-54",
+          1371
+        ],
+        [
+          "GK2026-YY-55",
+          1371
+        ],
+        [
+          "GK2026-YY-56",
+          1426
+        ],
+        [
+          "GK2026-YY-57",
+          1426
+        ],
+        [
+          "GK2026-YY-58",
+          1426
+        ],
+        [
+          "GK2026-YY-59",
+          1426
+        ],
+        [
+          "GK2026-YY-60",
+          1426
+        ],
+        [
+          "GK2026-YY-61",
+          1426
+        ],
+        [
+          "GK2026-YY-62",
+          1426
+        ],
+        [
+          "GK2026-YY-63",
+          1426
+        ],
+        [
+          "GK2026-YY-64",
+          1426
+        ],
+        [
+          "GK2026-YY-65",
+          1426
+        ],
+        [
+          "GK2026-YY-66",
+          0
+        ],
+        [
+          "GK2026-YY-67",
+          0
+        ]
+      ]
+    },
+    {
+      "name": "20 张听力卡均标需音频与录音原文，后 45 张为阅读材料",
+      "ok": true,
+      "observed": {
+        "audio": 20,
+        "reading": 45
+      }
+    },
+    {
+      "name": "36/41/56 的共享材料题干有明确操作提示，66/67 作文题干完整",
+      "ok": true,
+      "observed": {
+        "q36": {
+          "seven": true,
+          "cloze": false,
+          "grammar": false,
+          "essay": false,
+          "continuation": false
+        },
+        "q41": {
+          "seven": false,
+          "cloze": true,
+          "grammar": false,
+          "essay": false,
+          "continuation": false
+        },
+        "q56": {
+          "seven": false,
+          "cloze": false,
+          "grammar": true,
+          "essay": false,
+          "continuation": false
+        },
+        "q66": {
+          "seven": false,
+          "cloze": false,
+          "grammar": false,
+          "essay": true,
+          "continuation": false
+        },
+        "q67": {
+          "seven": false,
+          "cloze": false,
+          "grammar": false,
+          "essay": false,
+          "continuation": true
+        }
+      }
+    },
+    {
+      "name": "正确工具位置按 17/17/17/16 打散，避免总在 A",
+      "ok": true,
+      "observed": [
+        17,
+        17,
+        17,
+        16
+      ]
+    },
+    {
+      "name": "第 1 题录音原文默认展开、含对话原文且 3 个选项可见",
+      "ok": true,
+      "observed": {
+        "passageOpen": true,
+        "passageChars": 184,
+        "hasScript": true,
+        "options": 3,
+        "audioChip": true
+      }
+    },
+    {
+      "name": "第 36 题七选五显示 A—G 选项与空位提示",
+      "ok": true,
+      "observed": {
+        "hasOptions": true,
+        "stem": "阅读材料（约 2312 字）· 可滚动阅读下面短文，从短文后的选项中选出可以填入空白处的最佳选项。选项中有两项为多余选项。【阅读材料】Museums, once quiet places filled with history, are now full of digital excitement. By using machine learning and advanced algorithms (算法), these institutions are creating personalized visitor journeys, protecting delicate collections, and revealing hidden stories. ___36___AI transforms a standard museum trip into a personalized and interactive adventure. Smart recommendation engines analyze data such as exhibit popularity and visitors' past behavior to suggest specific exhibits and events, making each visit unique and surprising. ___37___ These digital assistants engage visitors in dynamic conversations and offer context-sensitive insights that deepen understanding and satisfy curiosity.Beyond visitor interaction, AI plays a crucial role in preserving priceless artworks. Since the exhibits in museums sustain natural decay (破损) over time, early detection is vital. AI can help identify the slightest signs of decay, such as cracks or discoloration, which are often invisible to the human eye. ___38___ Moreover, by predicting future decay patterns, AI helps museums take preventive measures and improve preservation strategies.AI also significantly enhances the educational value of museums, particularly for children and families. ___39___ For instance, interactive exhibits powered by AI can adjust their content and difficulty level based on the user's preferences and responses. This adaptability ensures that complex historical concepts become accessible and engaging for young minds.Looking ahead, the rapid advancement of AI promises both exciting possibilities and ethical (伦理的) challenges. Museums are working together with AI ethicists to develop fair algorithms. ___40___ Strict policies should be established to protect visitors' information.A. This capability allows for timely restoration.B. Visitor data collection also raises privacy issues.C. In short, AI is redefining the museum in all respects.D. It tailors learning experiences to different age groups and learning styles.E. Museums are not only places to store artworks, but also spaces for learning.F. Furthermore, AI-powered virtual guides are replacing traditional tour guides.G. AI is changing this by using image recognition technology to analyze exhibits.36. 从短文后 A—G 选项中选出最佳选项，填入第 36 空。"
+      }
+    },
+    {
+      "name": "第 56 题语法填空显示填空要求与原文空位",
+      "ok": true,
+      "observed": {
+        "stem": "阅读材料（约 1433 字）· 可滚动阅读下面短文，在空白处填入 1 个适当的单词或括号内单词的正确形式。【阅读材料】Daji, or big open-air fairs, typically take place on specific dates of the lunar calendar, for example, on dates with five or seven as the last digit. It is also common for them ___56___ (hold) during traditional Chinese holidays such as the Spring Festival and the Mid-Autumn Festival, as well as other local festivals. The exact dates and ___57___ (frequent) of daji vary from region to region.Daji originated from the ancient folk custom of trading goods, which dates back to ___58___ Han Dynasty. As transportation and communication ___59___ (be) underdeveloped at that time, it was very difficult for households to obtain daily ___60___ (necessity). As a solution, people gathered at specific locations on set days to trade their surplus (剩余的) items ___61___ what they needed.In addition to being venues for buying and selling, daji are occasions for socializing and entertainment. People from near and far crowd into these markets on daji days. ___62___ (draw) by the aroma (香味) of street food, they line up in front of stands ___63___ serve steaming dumplings and hot noodle soup. While eating and enjoying street performances, they chat with each other and share stories of their daily lives. Before ___64___ (head) home, they fill their shopping bags with fresh fruit and vegetables from local farmers, at prices significantly ___65___ (cheap) than those found in supermarkets.56. 在空白处填入 1 个适当的单词或括号内单词的正确形式。",
+        "passageHasBlank": true
+      }
+    },
+    {
+      "name": "第 66 题应用文无独立材料块且标题要求可见",
+      "ok": true,
+      "observed": {
+        "noPassage": true,
+        "stemHas": true
+      }
+    },
+    {
+      "name": "刷新后完成标记保留 1 张",
+      "ok": true,
+      "observed": {
+        "done": 1,
+        "mastered": 1,
+        "stored": [
+          "M-YY-01"
+        ],
+        "review": {
+          "M-YY-01": {
+            "errorType": "无错（回顾通过）",
+            "thought": "复测先找办卡、参观、谈职责三处接待线索，再判断是新员工",
+            "rule": "听力身份题看接待流程链，不靠单个词",
+            "nextAction": "先圈三处流程动作再选身份",
+            "status": "passed",
+            "at": "2026-12-30"
+          }
+        },
+        "metrics": {
+          "M-YY-01": {
+            "firstToolMs": 567,
+            "firstToolCorrect": false,
+            "firstToolName": "词义猜测法",
+            "wrongTools": [
+              "词义猜测法"
+            ],
+            "attempts": 3,
+            "lastAt": "2026-12-30T14:39:32.867Z"
+          }
+        },
+        "summary": "已记录 1 题首点：首点选对 0 题，首点选错 1 题；平均首点用时 1 秒",
+        "queue": "暂无回炉题",
+        "globalState": true
+      }
+    },
+    {
+      "name": "刷新后回顾通过记录保留且回炉队列为空",
+      "ok": true,
+      "observed": {
+        "mastered": 1,
+        "review": {
+          "errorType": "无错（回顾通过）",
+          "thought": "复测先找办卡、参观、谈职责三处接待线索，再判断是新员工",
+          "rule": "听力身份题看接待流程链，不靠单个词",
+          "nextAction": "先圈三处流程动作再选身份",
+          "status": "passed",
+          "at": "2026-12-30"
+        },
+        "queue": "暂无回炉题"
+      }
+    },
+    {
+      "name": "刷新后首点/计时记录保留且摘要正确",
+      "ok": true,
+      "observed": {
+        "metric": {
+          "firstToolMs": 567,
+          "firstToolCorrect": false,
+          "firstToolName": "词义猜测法",
+          "wrongTools": [
+            "词义猜测法"
+          ],
+          "attempts": 3,
+          "lastAt": "2026-12-30T14:39:32.867Z"
+        },
+        "summary": "已记录 1 题首点：首点选对 0 题，首点选错 1 题；平均首点用时 1 秒"
+      }
+    },
+    {
+      "name": "刷新后全局状态对象为 v14",
+      "ok": true,
+      "observed": true
+    },
+    {
+      "name": "页面无异常",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "无 error 控制台日志",
+      "ok": true,
+      "observed": []
+    }
+  ],
+  "dom": {
+    "initial": {
+      "title": "英语做题方法论教练",
+      "cardCount": 67,
+      "questionId": "GK2026-YY-01",
+      "progressSegs": 5,
+      "thinkLocked": true,
+      "thinkDisabled": true,
+      "lookHidden": true,
+      "reviewLocked": true,
+      "reviewDisabled": true,
+      "queueText": "暂无回炉题",
+      "passageChars": 184,
+      "passageSummary": "录音原文（题库解析所附）（约 184 字）· 可滚动",
+      "topChips": "GK2026-YY-01\n        听力·身份判断\n        单选题 · 1.5 分\n        \n        需音频·本卡仅作听后复盘\n        听力理解（第一节",
+      "options": 3,
+      "stem": "录音原文（题库解析所附）（约 184 字）· 可滚动M: Do I need a card to enter the building? W: Yes. You'll get your card this afternoon. Now let me show you around and say hello to everyone, and then we'll talk about your job duties.1. Who is the man?A. A business client.B. A job applicant.C. A new staff member."
+    },
+    "review": {
+      "revPanel": {
+        "visible": true,
+        "checkCount": 4,
+        "optionCount": 14,
+        "checkText": "\n      对齐问法：选择 C（A new staff member）\n      检查点：回看女士的接待安排是否指向“入职”：办卡—参观—介绍同事—谈职责，而不是面试或商务拜访。\n      易错点：把“谈工作职责”误当求职面试，选 job applicant；看到 business 相关词就选 client，忽略办卡和参观流程\n      通用检查：设问正反 / 要点齐全 / 回原文找依据 / 词数·拼写·时态 / 题号对齐。"
+      },
+      "savedRelearn": {
+        "feedback": "已保存：需回炉（细节定位错）。已加入侧栏回炉队列，明天先复测。",
+        "stored": {
+          "M-YY-01": {
+            "errorType": "细节定位错",
+            "thought": "只抓住 job 相关词就猜，没有回看女士安排办卡、参观、谈职责的接待流程",
+            "rule": "听力身份题：抓称呼之外的流程线索，如办卡、参观、职责，判断是入职而非面试",
+            "nextAction": "先圈出三处流程动作，再判断人物身份，不用单个词猜",
+            "status": "relearn",
+            "at": "2026-12-30"
+          }
+        },
+        "queue": "待回炉 1 题01 听力·身份判断细节定位错",
+        "queueBtns": 1,
+        "cardClass": "cardBtn active done relearn"
+      },
+      "afterRetest": {
+        "lookHidden": true,
+        "toolCorrect": 0,
+        "thinkLocked": true,
+        "answerHidden": true,
+        "reviewLocked": true,
+        "storedStatus": "relearn"
+      },
+      "savedPass": {
+        "feedback": "已保存：回顾通过 ✓ 不再留在回炉队列。",
+        "stored": {
+          "M-YY-01": {
+            "errorType": "无错（回顾通过）",
+            "thought": "复测先找办卡、参观、谈职责三处接待线索，再判断是新员工",
+            "rule": "听力身份题看接待流程链，不靠单个词",
+            "nextAction": "先圈三处流程动作再选身份",
+            "status": "passed",
+            "at": "2026-12-30"
+          }
+        },
+        "queue": "暂无回炉题",
+        "queueBtns": 0,
+        "cardClass": "cardBtn active done mastered"
+      }
+    }
+  },
+  "switchResults": [
+    {
+      "idx": 0,
+      "qid": "GK2026-YY-01",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 184,
+      "passageSummary": "录音原文（题库解析所附）（约 184 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 1,
+      "qid": "GK2026-YY-02",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 133,
+      "passageSummary": "录音原文（题库解析所附）（约 133 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 2,
+      "qid": "GK2026-YY-03",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 173,
+      "passageSummary": "录音原文（题库解析所附）（约 173 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 3,
+      "qid": "GK2026-YY-04",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 129,
+      "passageSummary": "录音原文（题库解析所附）（约 129 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 4,
+      "qid": "GK2026-YY-05",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 235,
+      "passageSummary": "录音原文（题库解析所附）（约 235 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 5,
+      "qid": "GK2026-YY-06",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 239,
+      "passageSummary": "录音原文（题库解析所附）（约 239 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 6,
+      "qid": "GK2026-YY-07",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 182,
+      "passageSummary": "录音原文（题库解析所附）（约 182 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 7,
+      "qid": "GK2026-YY-08",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 212,
+      "passageSummary": "录音原文（题库解析所附）（约 212 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 8,
+      "qid": "GK2026-YY-09",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 111,
+      "passageSummary": "录音原文（题库解析所附）（约 111 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 9,
+      "qid": "GK2026-YY-10",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 129,
+      "passageSummary": "录音原文（题库解析所附）（约 129 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 10,
+      "qid": "GK2026-YY-11",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 172,
+      "passageSummary": "录音原文（题库解析所附）（约 172 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 11,
+      "qid": "GK2026-YY-12",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 202,
+      "passageSummary": "录音原文（题库解析所附）（约 202 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 12,
+      "qid": "GK2026-YY-13",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 144,
+      "passageSummary": "录音原文（题库解析所附）（约 144 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 13,
+      "qid": "GK2026-YY-14",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 196,
+      "passageSummary": "录音原文（题库解析所附）（约 196 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 14,
+      "qid": "GK2026-YY-15",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 92,
+      "passageSummary": "录音原文（题库解析所附）（约 92 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 15,
+      "qid": "GK2026-YY-16",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 311,
+      "passageSummary": "录音原文（题库解析所附）（约 311 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 16,
+      "qid": "GK2026-YY-17",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 78,
+      "passageSummary": "录音原文（题库解析所附）（约 78 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 17,
+      "qid": "GK2026-YY-18",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 104,
+      "passageSummary": "录音原文（题库解析所附）（约 104 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 18,
+      "qid": "GK2026-YY-19",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 71,
+      "passageSummary": "录音原文（题库解析所附）（约 71 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 19,
+      "qid": "GK2026-YY-20",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 93,
+      "passageSummary": "录音原文（题库解析所附）（约 93 字）· 可滚动",
+      "audioChip": true,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 20,
+      "qid": "GK2026-YY-21",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1806,
+      "passageSummary": "阅读材料（约 1823 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 21,
+      "qid": "GK2026-YY-22",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1806,
+      "passageSummary": "阅读材料（约 1823 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 22,
+      "qid": "GK2026-YY-23",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1806,
+      "passageSummary": "阅读材料（约 1823 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 23,
+      "qid": "GK2026-YY-24",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1805,
+      "passageSummary": "阅读材料（约 1816 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 24,
+      "qid": "GK2026-YY-25",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1805,
+      "passageSummary": "阅读材料（约 1816 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 25,
+      "qid": "GK2026-YY-26",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1805,
+      "passageSummary": "阅读材料（约 1816 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 26,
+      "qid": "GK2026-YY-27",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1805,
+      "passageSummary": "阅读材料（约 1816 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 27,
+      "qid": "GK2026-YY-28",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1923,
+      "passageSummary": "阅读材料（约 1936 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 28,
+      "qid": "GK2026-YY-29",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1923,
+      "passageSummary": "阅读材料（约 1936 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 29,
+      "qid": "GK2026-YY-30",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1923,
+      "passageSummary": "阅读材料（约 1936 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 30,
+      "qid": "GK2026-YY-31",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1923,
+      "passageSummary": "阅读材料（约 1936 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 31,
+      "qid": "GK2026-YY-32",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2085,
+      "passageSummary": "阅读材料（约 2096 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 32,
+      "qid": "GK2026-YY-33",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2085,
+      "passageSummary": "阅读材料（约 2096 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 33,
+      "qid": "GK2026-YY-34",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2085,
+      "passageSummary": "阅读材料（约 2096 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 34,
+      "qid": "GK2026-YY-35",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2085,
+      "passageSummary": "阅读材料（约 2096 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 35,
+      "qid": "GK2026-YY-36",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2293,
+      "passageSummary": "阅读材料（约 2312 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": true,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 36,
+      "qid": "GK2026-YY-37",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2293,
+      "passageSummary": "阅读材料（约 2312 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 37,
+      "qid": "GK2026-YY-38",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2293,
+      "passageSummary": "阅读材料（约 2312 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 38,
+      "qid": "GK2026-YY-39",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2293,
+      "passageSummary": "阅读材料（约 2312 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 39,
+      "qid": "GK2026-YY-40",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 2293,
+      "passageSummary": "阅读材料（约 2312 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 40,
+      "qid": "GK2026-YY-41",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": true,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 41,
+      "qid": "GK2026-YY-42",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 42,
+      "qid": "GK2026-YY-43",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 43,
+      "qid": "GK2026-YY-44",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 44,
+      "qid": "GK2026-YY-45",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 45,
+      "qid": "GK2026-YY-46",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 46,
+      "qid": "GK2026-YY-47",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 47,
+      "qid": "GK2026-YY-48",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 48,
+      "qid": "GK2026-YY-49",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 49,
+      "qid": "GK2026-YY-50",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 50,
+      "qid": "GK2026-YY-51",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 51,
+      "qid": "GK2026-YY-52",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 52,
+      "qid": "GK2026-YY-53",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 53,
+      "qid": "GK2026-YY-54",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 54,
+      "qid": "GK2026-YY-55",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1371,
+      "passageSummary": "阅读材料（约 1380 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 55,
+      "qid": "GK2026-YY-56",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": true,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 56,
+      "qid": "GK2026-YY-57",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 57,
+      "qid": "GK2026-YY-58",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 58,
+      "qid": "GK2026-YY-59",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 59,
+      "qid": "GK2026-YY-60",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 60,
+      "qid": "GK2026-YY-61",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 61,
+      "qid": "GK2026-YY-62",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 62,
+      "qid": "GK2026-YY-63",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 63,
+      "qid": "GK2026-YY-64",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 3,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 64,
+      "qid": "GK2026-YY-65",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 0,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 1426,
+      "passageSummary": "阅读材料（约 1433 字）· 可滚动",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 65,
+      "qid": "GK2026-YY-66",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 1,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 0,
+      "passageSummary": "",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": true,
+        "continuation": false
+      }
+    },
+    {
+      "idx": 66,
+      "qid": "GK2026-YY-67",
+      "active": 1,
+      "tools": 4,
+      "correctIdx": 2,
+      "lookHidden": true,
+      "thinkLocked": true,
+      "reviewLocked": true,
+      "passageChars": 0,
+      "passageSummary": "",
+      "audioChip": false,
+      "flags": {
+        "seven": false,
+        "cloze": false,
+        "grammar": false,
+        "essay": false,
+        "continuation": true
+      }
+    }
+  ],
+  "afterReload": {
+    "done": 1,
+    "mastered": 1,
+    "stored": [
+      "M-YY-01"
+    ],
+    "review": {
+      "M-YY-01": {
+        "errorType": "无错（回顾通过）",
+        "thought": "复测先找办卡、参观、谈职责三处接待线索，再判断是新员工",
+        "rule": "听力身份题看接待流程链，不靠单个词",
+        "nextAction": "先圈三处流程动作再选身份",
+        "status": "passed",
+        "at": "2026-12-30"
+      }
+    },
+    "metrics": {
+      "M-YY-01": {
+        "firstToolMs": 567,
+        "firstToolCorrect": false,
+        "firstToolName": "词义猜测法",
+        "wrongTools": [
+          "词义猜测法"
+        ],
+        "attempts": 3,
+        "lastAt": "2026-12-30T14:39:32.867Z"
+      }
+    },
+    "summary": "已记录 1 题首点：首点选对 0 题，首点选错 1 题；平均首点用时 1 秒",
+    "queue": "暂无回炉题",
+    "globalState": true
+  },
+  "screenshots": [
+    {
+      "file": "evidence/v14-yy-tool-wrong.png",
+      "bytes": 125409
+    },
+    {
+      "file": "evidence/v14-yy-method-pass.png",
+      "bytes": 129981
+    },
+    {
+      "file": "evidence/v14-yy-review-relearn.png",
+      "bytes": 144027
+    },
+    {
+      "file": "evidence/v14-yy-review-passed.png",
+      "bytes": 138921
+    },
+    {
+      "file": "evidence/v14-yy-last-card.png",
+      "bytes": 149665
+    },
+    {
+      "file": "evidence/v14-yy-listening-q1.png",
+      "bytes": 119463
+    },
+    {
+      "file": "evidence/v14-yy-seven-five-q36.png",
+      "bytes": 141252
+    },
+    {
+      "file": "evidence/v14-yy-grammar-q56.png",
+      "bytes": 139337
+    },
+    {
+      "file": "evidence/v14-yy-essay-q66.png",
+      "bytes": 123804
+    }
+  ],
+  "verdict": "P209_V14_YY_METHOD_RUNTIME_PASS"
+}

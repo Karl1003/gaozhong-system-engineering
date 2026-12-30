@@ -3,15 +3,15 @@
   "projectId": "P-400",
   "status": "进行中",
   "updatedAt": "2026-12-30",
-  "updatedBy": "法依程式-大项目 第五十四次接力",
-  "nextAction": "第五十四次接力完成（调度令 12:23 第 1 条：低冲突队列交总装）：Q0 product-manifest 计数修正（cardsInBoards 1670 / cardsTotal 1947 / cards 1670 / visibleCards 1670 / questions 2072）与 Q0b 14 份契约补 version/owner（缺 version 11 补 1.0.0、缺 owner 14 补 main线（单写者））两份候选补丁 + 机检 10/10（反例 ok:false）；patch 队列 8 项（Q0、Q0b、Q1—Q6）校验 15/15；一键复核 9 行 ok（PATCH-QUEUE 8）；relay-dispatch PASS；合宪自检 pass=true。下一棒（调度令第 1 条余项 + 第 2、3 条）：Q1 的 check-connect.mjs 锚点补丁 + 本体契约复制清单；P-403 迁移回滚 patch 队列（逐项风险与回滚点）；P-406 正式回执/状态核对。",
+  "updatedBy": "法依程式-大项目 第五十五次接力",
+  "nextAction": "第五十五次接力完成（调度令 12:23 第 1 条余项 + 第 3 条）：P-406 核对未落 → 父级补齐正式回执（回执/P-406/20261230-P406第一棒正式回执.md）+ 状态置进行中（E01—E07）；Q1 check-connect 锚点补丁（2 处插入 + 3 件复制，候选补丁 + 校验器 19/19，反例 ok:false）；队列 Q1 补 patchFile/patchCheck。下一棒（调度令第 2 条）：P-403 迁移回滚 patch 队列（逐项风险与回滚点）；之后 Q1—Q6 合入工单交 main 线。",
   "blockedBy": [],
   "focus": [
     "P-402",
     "P-403",
     "P-405"
   ],
-  "lastReceipt": "回执/P-400/20261230-第五十四次接力-低冲突队列patch.md",
+  "lastReceipt": "回执/P-400/20261230-第五十五次接力-Q1补丁与P406正式回执.md",
   "workItems": [
     {
       "id": "P-400-E01",

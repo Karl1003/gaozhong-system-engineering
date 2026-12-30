@@ -117,7 +117,10 @@
         }
       ],
       "rollback": "git revert 合入提交；或删 3 个新文件 + 还原 check-connect.mjs 末尾调用",
-      "note": "总装清账裁决（2026-12-30）附加条件：两份 JSON 已补 version=0.2 与 owner；落盘前须保留这两字段（validate-ontology 14 项含 4 项 version/owner 断言）"
+      "note": "总装清账裁决（2026-12-30）附加条件：两份 JSON 已补 version=0.2 与 owner；落盘前须保留这两字段（validate-ontology 14 项含 4 项 version/owner 断言）",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-q1-check-connect.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-q1-patch.mjs",
+      "anchorNote": "check-connect.mjs 2 处插入（import spawnSync；if (fail.length) 之前调 validate-ontology）+ 3 件复制；已实读锚点各唯一 1 次"
     },
     {
       "id": "Q2",

@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-30",
+  "ok": true,
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "name": "schema 为 shouzhong/candidate-patch/v0.1",
+      "ok": true,
+      "detail": "shouzhong/candidate-patch/v0.1"
+    },
+    {
+      "name": "targets 恰为 2 处且都指向 check-connect.mjs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy 恰为 3 项（2 契约 JSON + 1 校验器）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "acceptanceCommands 含 validate-q1-patch 与 check-connect",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rollback 写明可回退",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两处锚点各唯一命中 1 次",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "插入后文本与原文不同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "插入后含 spawnSync import 且位于首个 import 段内",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "插入后 validate-ontology 调用恰 1 次",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "插入块位于 fail 汇总之前、console.log PASS 之前",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "原 fail 汇总与 PASS 行保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "插入块内的三件路径齐（contracts 两件 + scripts 一件）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "插入后 node --check 语法通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy 源存在：本体表-统一映射.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy 源 本体表-统一映射.json 含 version+owner",
+      "ok": true,
+      "detail": "0.2/P-403 数据表与接口契约（起草：P-400 法依程式）"
+    },
+    {
+      "name": "copy 源存在：human-engineering-interface.draft.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy 源 human-engineering-interface.draft.json 含 version+owner",
+      "ok": true,
+      "detail": "0.2/P-403 数据表与接口契约（起草：P-400 法依程式）"
+    },
+    {
+      "name": "copy 源存在：validate-ontology.mjs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "尚未合入：应用/contracts 下无 ontology-map.json 或 已合入后可复跑",
+      "ok": true,
+      "detail": "pending"
+    }
+  ]
+}

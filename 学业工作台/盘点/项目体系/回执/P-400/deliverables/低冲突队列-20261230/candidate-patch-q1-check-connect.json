@@ -1,0 +1,55 @@
+{
+  "schema": "shouzhong/candidate-patch/v0.1",
+  "id": "Q1",
+  "from": "回执/P-400/deliverables/低冲突队列-20261230/build-q1-patch.mjs",
+  "date": "2026-12-30",
+  "status": "候选（未改应用；写权在 main 线）",
+  "basis": "总装验收后调度令 12:23 第 1 条余项：Q1 check-connect 锚点补丁 + 本体契约复制清单",
+  "owner": "main线（单写者）",
+  "targets": [
+    {
+      "id": "T1",
+      "op": "insert-after",
+      "file": "学业工作台/应用/scripts/check-connect.mjs",
+      "anchor": "import { fileURLToPath } from 'node:url';\n",
+      "insert": "import { spawnSync } from 'node:child_process';\n",
+      "why": "引入 spawnSync（仅此一处 import 增行）"
+    },
+    {
+      "id": "T2",
+      "op": "insert-before",
+      "file": "学业工作台/应用/scripts/check-connect.mjs",
+      "anchor": "if (fail.length) {\n",
+      "insert": "\n// 本体表 + 接口契约校验（低冲突队列 Q1 并入；契约与校验器随本补丁一并复制到 contracts/ 与 scripts/）\n{\n  const vo = path.join(APP, 'scripts', 'validate-ontology.mjs');\n  const om = path.join(APP, 'contracts', 'ontology-map.json');\n  const hi = path.join(APP, 'contracts', 'human-engineering-interface.json');\n  if (!fs.existsSync(vo) || !fs.existsSync(om) || !fs.existsSync(hi)) {\n    ok(false, '缺少本体表/接口契约或校验器（scripts/validate-ontology.mjs、contracts/ontology-map.json、contracts/human-engineering-interface.json）');\n  } else {\n    const r = spawnSync(process.execPath, [vo, om, hi], { encoding: 'utf8' });\n    let last = String(r.stdout || '').trim().split('\\n').pop() || '';\n    if (last.length > 120) last = last.slice(0, 120) + '…';\n    ok(r.status === 0, '本体表/接口契约校验未通过（validate-ontology）：' + last);\n  }\n}\n\n",
+      "why": "在 fail 汇总之前追加本体表/接口契约校验；缺件或校验失败 → ok(false) → 原有 fail 汇总 exit 1"
+    }
+  ],
+  "copy": [
+    {
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/本体表-统一映射.json",
+      "to": "学业工作台/应用/contracts/ontology-map.json",
+      "note": "本体表（schema shouzhong/ontology-map/v0.2，version 0.2，owner P-403）"
+    },
+    {
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/human-engineering-interface.draft.json",
+      "to": "学业工作台/应用/contracts/human-engineering-interface.json",
+      "note": "人的系统↔工程接口契约（v0.2，version/owner 齐）"
+    },
+    {
+      "from": "学业工作台/盘点/项目体系/回执/P-400/deliverables/系统工程改造-20261229/validate-ontology.mjs",
+      "to": "学业工作台/应用/scripts/validate-ontology.mjs",
+      "note": "校验器（14 项，反例 exit 1）"
+    }
+  ],
+  "expectedAfter": {
+    "check-connect.mjs": "末尾出现 1 次 validate-ontology 调用；node scripts/check-connect.mjs 输出含「本体表/接口契约校验未通过」的失败项数为 0",
+    "contracts/": "ontology-map.json、human-engineering-interface.json 各含 version 与 owner",
+    "scripts/": "validate-ontology.mjs 落位后 node scripts/validate-ontology.mjs contracts/ontology-map.json contracts/human-engineering-interface.json exit 0（14 项）"
+  },
+  "acceptanceCommands": [
+    "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-q1-patch.mjs",
+    "node 学业工作台/应用/scripts/check-connect.mjs",
+    "node 学业工作台/应用/scripts/validate-ontology.mjs 学业工作台/应用/contracts/ontology-map.json 学业工作台/应用/contracts/human-engineering-interface.json"
+  ],
+  "rollback": "git revert 合入提交（仅 1 个文件 2 处插入 + 3 个新增文件）；或手工删 2 处插入块与 3 个新文件即回到合入前状态"
+}

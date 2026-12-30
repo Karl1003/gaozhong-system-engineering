@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-30",
+  "ok": true,
+  "passed": 15,
+  "total": 15,
+  "checks": [
+    {
+      "name": "schema/id/from/date/basis 齐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "items 19 项、order 1..19、id W01..W19",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每项都有 riskLevel/targets/acceptanceCommands/rollback/owner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "批次沿 order 不降且 1—4 齐全",
+      "ok": true,
+      "detail": "[1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,3,4,4]"
+    },
+    {
+      "name": "低风险项全部排在批次 1—2（中批次里的低风险项必须带 dependsOn）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dependsOn 都指向本工单中更靠前的项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同文件的两项：后者必须在 dependsOn 里声明前者",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两份队列 8 个 Q + 15 个 M 全部被工单/待受理/去重覆盖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "去重恰为 M6→Q0、M7→Q0b+Q1；Q5/Q6 仅在待受理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Q2 无单独补丁文件但标了 queue-targets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每项有 patchRef 或 patchKind",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "5 份候选补丁：schema 合规、锚点唯一、复制源存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Q2 的 3 个 from 源件存在（含 #planCards/#psychCards 片段）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "验收命令中出现的 node 脚本路径全部存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "待受理 2 项与未入队 2 项均无缺失字段",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

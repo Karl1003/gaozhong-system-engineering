@@ -34,7 +34,9 @@
           "expect": "exit 0"
         }
       ],
-      "rollback": "git revert 合入提交；或把 counts 块恢复为 1881/1881/1327（OLD_BLOCK 在补丁 JSON 内）"
+      "rollback": "git revert 合入提交；或把 counts 块恢复为 1881/1881/1327（OLD_BLOCK 在补丁 JSON 内）",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-product-manifest-counts.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
     },
     {
       "id": "Q0b",
@@ -69,7 +71,9 @@
           "expect": "exit 0"
         }
       ],
-      "rollback": "git revert 合入提交（每份只插 1—2 行，可逐文件回退）"
+      "rollback": "git revert 合入提交（每份只插 1—2 行，可逐文件回退）",
+      "patchFile": "学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/candidate-patch-contracts-version-owner.json",
+      "patchCheck": "node 学业工作台/盘点/项目体系/回执/P-400/deliverables/低冲突队列-20261230/validate-lowrisk-patches.mjs"
     },
     {
       "id": "Q1",
@@ -159,7 +163,8 @@
         }
       ],
       "rollback": "删两文件（content 新增，无引用前不影响构建）",
-      "note": "数据只认一套：plan-cards 3 + psych-cards 13 + method-cards 6（Q5）；旧 8 张心理卡版作废，不单落；psych-cards 含 12356 与安全边界"
+      "note": "数据只认一套：plan-cards 3 + psych-cards 13 + method-cards 6（Q5）；旧 8 张心理卡版作废，不单落；psych-cards 含 12356 与安全边界",
+      "patchKind": "queue-targets（create/copy，无单独补丁文件；按 targets 的 from 复制）"
     },
     {
       "id": "Q3",

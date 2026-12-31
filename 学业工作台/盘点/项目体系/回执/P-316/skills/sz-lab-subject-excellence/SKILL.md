@@ -6,7 +6,7 @@ description: 单科实验室极致化方法（P-316 试点：化学）。当要�
 # sz-lab-subject-excellence · 单科实验室极致化与迁移
 
 - 项目号：P-316（守中致通 · 全真实验室）
-- 成熟度：试跑（第二十二轮以化学为首个试点；同一流程在第二、第三个学科或工程稳定跑通 ≥3 次后升「可交接」）
+- 成熟度：试跑（第二十二轮以化学为首个试点；第二十四轮形成通用现象过渡引擎并覆盖化学 14 配方；同一流程在第二、第三个学科或工程稳定跑通 ≥3 次后升「可交接」）
 - 定位：不要求各科同步完善；先把一门学科做到「对象真实、场景完整、实验可做、现象可见、记录可查、证据可验」，再把过程资产抽象成可迁移接口与清单，供其他学科与其他工程复用。
 
 ## 一、输入
@@ -49,6 +49,7 @@ description: 单科实验室极致化方法（P-316 试点：化学）。当要�
 - 3D 化学器皿：`FullLab3DChem`（`makeBeaker/makeConical/makeRoundFlask/makeCylinder/makeTestTube/makeFunnel/makeEvapDish`、`beakerShell/addBenchSet/addHoodSet`），文件 `zones/lab/3d/fulllab-3d-chem.js`，加载顺序在 `fulllab-3d-vessels.js` 之后、`fulllab-3d-world.js` 之前（HTML 与 `fulllab-3d-test.cjs` 同步）。
 - 台面对象：`LabBenchModels.add(id, name, desc, size, buildFn, center)`，每物件一个 `bench/models/<kebab>.js`，HTML 按序引入。
 - 台面配方：`LabBenchRecipes.add({ id, station, subject, title, goal, note, safety, setup, steps, actions, act, drop, tag, phenomenon, readouts, result })`，每配方一个 `bench/recipes/<kebab>.js`，HTML 与 `bench-test.cjs` 同步加载并补通关器。
+- 现象过渡（第二十四轮）：模型层 `M.sec(t) / M.prog(d,t,key,dur) / M.ramp(d,t,key,dur) / M.mix / M.fade(d,t,key,fallback,dur)`；配方层 `K.tint(data,key,val,dur)`（`key='liquid'` 自动写 `liquidColor` 与 `liquidColorFrom`）、`K.lvl(data,val,dur)`、`K.grow(data,key,dur)`、`K.tween(data,key,val,dur)`、`K.fx(S,dur)`、`K.clearTw(data,keys)`；数据契约＝目标值 + `From` + `At` + `Dur`；调度层 `needsAnim` 扫描 `S.fxUntil` 与全部 `*At/*Dur`。字段即时终值必须保留，模型负责从 `From` 渐变到目标值。
 - 截图/冒烟：真实无头 Edge CDP 脚本放 `回执/P-316/tools/roundNN-*.mjs`，输出 JSON + PNG 到 `回执/P-316/验收证据/roundNN-*/`。
 
 ## 六、验收命令（应用根：`E:\高中系统工程\学业工作台\应用`）
@@ -59,7 +60,8 @@ node scripts/check-fulllab-3d.cjs
 node zones/lab/bench/bench-test.cjs
 node scripts/check-lab-data-bridge.cjs
 node scripts/check-lab-contract.mjs
-node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\tools\round22-chem-smoke.mjs"
+node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\tools\round24-chem-smoke.mjs"
+node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\tools\round23-chem-smoke.mjs"
 ```
 
 判据：离线测试全 PASS；配方 `SOLVE solved=total`；真机冒烟 `jsError=0` 且关键步骤/截图可读；新增无 NaN；面数不超新预算；未触碰并行线文件。
@@ -82,6 +84,8 @@ node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\too
 6. 多个窗口并行时不要 `git add -A`；共享注册表被并行改动时，避免把他人改动一并提交。
 7. 面数预算阈值写在测试里，新增真实细节后需同步阈值并在回执里说明依据，不可悄悄删断言。
 8. 现象顺序不能跳：状态机 `steps[].done` 与 `target` 必须和实际允许的操作顺序一致；错误前置操作给提示而不是静默。
+9. 时间基准不要用 `Date.now() % 100000 / 1000`（每 100 秒回绕一次）：跨回绕点的 `At` 会让过渡卡在起始帧；统一用 `Date.now()/1000` 单调秒，并让 `buildItems`、`needsAnim`、`K.nowSec`、模型默认 `M.sec` 四处同源。
+10. `needsAnim` 对持续状态（`steam/boiling/lit/on/dripping`）要区分「持续现象」与「有限时长的过渡」：有时长的用 `*At/*Dur` 调度，到时模型必须画回终态（不画任何中间粒子），否则停帧后会留下冻结水珠/粒子。
 
 ## 九、来源与许可
 

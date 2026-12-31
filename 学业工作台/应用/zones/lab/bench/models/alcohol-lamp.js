@@ -8,7 +8,7 @@
   var FLAME_OUT = C.cylinder(0.02, 0, 0.085, 12, true), FLAME_IN = C.cylinder(0.01, 0, 0.046, 10, true);
   var GLOW = C.sphere(0.06, 10, 6);
   M.add('alcoholLamp', '酒精灯', '酒精灯：用火柴点燃，用灯帽盖灭，绝对不能用嘴吹。火焰分外焰、内焰、焰心，外焰温度最高；灯内酒精不超过容积的 2/3。', [0.18, 0.17, 0.16], function (d, t) {
-    d = d || {}; var out = [], tt = t || 0;
+    d = d || {}; var out = [], tt = M.sec(t);
     out.push(it(BODY, [0, 0.034, 0], [176, 214, 226], { alpha: 0.5, double: true, spec: 0.75 }));
     out.push(it(LIQ, [0, 0.024, 0], [196, 226, 232], { alpha: 0.6, double: true }));
     out.push(it(SHOULDER, [0, 0.073, 0], [190, 222, 234], { alpha: 0.62, double: true }));
@@ -19,7 +19,8 @@
       var wig = Math.sin(tt * 10.5) * 0.004 + Math.sin(tt * 23) * 0.002;
       out.push(it(FLAME_OUT, [wig * 0.5, 0.16 + wig, 0], [255, 184, 64], { emissive: 1.35, alpha: 0.9, double: true }));
       out.push(it(FLAME_IN, [0, 0.137 + wig, 0], [128, 186, 255], { emissive: 1.8, alpha: 0.92, double: true }));
-      out.push(it(GLOW, [0, 0.16, 0], [255, 190, 92], { soft: true, alpha: 0.34, decal: 3 }));
+      out.push(it(GLOW, [0, 0.16, 0], [255, 190, 92], { soft: true, alpha: 0.3 + 0.055 * Math.sin(tt * 11), decal: 3 }));
+      out.push(it(C.sphere(0.014, 7, 4), [wig * 0.4, 0.129 + wig * 0.5, 0], [255, 232, 168], { soft: true, alpha: 0.4, emissive: 0.4, decal: 3 }));
     }
     return out;
   }, [0, 0.2, 0]);

@@ -7,15 +7,20 @@
   function addSalt(S) {
     var f = S.flags, b = K.obj(S, 'beaker'), s = K.obj(S, 'sample');
     if (f.saltIn) return msg('粗盐样品已经加入烧杯。', '');
-    b.data.precip = [196, 186, 164]; b.data.level = 0; b.data.liquidColor = [228, 236, 240];
     f.saltIn = true; K.home(s);
+    s.data.taken = true; s.data.takenAt = K.nowSec(); s.data.takenDur = 0.9;
+    K.lvl(b.data, 0, 0.4); b.data.liquidColor = [228, 236, 240];
+    b.data.precipFrom = [210, 202, 182]; b.data.precip = [196, 186, 164]; K.grow(b.data, 'precip', 1.3); K.fx(S, 1.6);
     return msg('取少量粗盐样品放入烧杯：白色粗盐中混有黄褐色难溶性泥沙。', 'ok');
   }
   function addWater(S) {
     var f = S.flags, b = K.obj(S, 'beaker'), w = K.obj(S, 'wash');
     if (!f.saltIn) return msg('烧杯里还没有粗盐样品：先把粗盐样品加入烧杯。', 'warn');
     if (f.water) return msg('已经加入蒸馏水。', '');
-    b.data.level = 0.52; b.data.liquidColor = [226, 234, 236]; f.water = true; K.home(w);
+    K.lvl(b.data, 0.52, 1.2); K.tint(b.data, 'liquid', [226, 234, 236], 1.2);
+    b.data.turbid = true; b.data.turbidColor = [224, 231, 232]; b.data.turbidAt = K.nowSec(); b.data.turbidDur = 1.2;
+    f.water = true; K.home(w);
+    var wd = w.data; wd.flow = true; wd.flowAt = K.nowSec(); wd.flowDur = 1.5; K.fx(S, 1.9);
     return msg('向烧杯中加入适量蒸馏水（约 20 mL）：粗盐逐渐溶解，水略显浑浊，泥沙沉在杯底。', 'ok');
   }
   function stir(S) {
@@ -24,8 +29,10 @@
     if (!f.water) return msg('还没有加蒸馏水：溶解粗盐需要先加适量蒸馏水。', 'warn');
     if (f.filtered) return msg('溶液已经过滤完成，不需要再搅拌。', '');
     if (f.stirred) return msg('已经充分搅拌，粗盐基本溶解，杯底只剩不溶性泥沙。', '');
-    b.data.level = 0.52; b.data.liquidColor = [224, 238, 244]; b.data.precip = [154, 132, 102];
-    f.stirred = true; K.home(r); r.data.tipColor = [224, 238, 244];
+    K.lvl(b.data, 0.52, 0.5); K.tint(b.data, 'liquid', [224, 238, 244], 1.3); b.data.turbid = false;
+    b.data.precipFrom = Array.isArray(b.data.precip) ? b.data.precip.slice() : [196, 186, 164]; b.data.precip = [154, 132, 102]; K.grow(b.data, 'precip', 1.5);
+    b.data.swirlAt = K.nowSec(); b.data.swirlDur = 1.6;
+    f.stirred = true; K.home(r); r.data.tipColor = [224, 238, 244]; K.fx(S, 2.0);
     return msg('用玻璃棒轻轻搅拌：粗盐逐渐溶解，杯底剩下的黄褐色固体是不溶性泥沙。', 'ok');
   }
   function filter(S) {
@@ -34,26 +41,33 @@
     if (!f.water) return msg('还要先加蒸馏水溶解粗盐。', 'warn');
     if (!f.stirred) return msg('粗盐还没有充分溶解：先用玻璃棒搅拌，让粗盐溶解后再过滤。', 'warn');
     if (f.filtered) return msg('过滤已经完成：泥沙留在滤纸上，滤液已在下方烧杯中。', '');
-    b.data.level = 0.02; b.data.precip = null; b.data.liquidColor = [226, 238, 244];
-    fl.data.residue = true; fl.data.wet = true; fl.data.dripping = true; fl.data.residueColor = [156, 132, 100];
-    b2.data.level = 0.42; b2.data.precip = null; b2.data.liquidColor = [216, 236, 244];
-    f.filtered = true; K.home(b);
+    var tm = K.nowSec(), fd = fl.data;
+    K.lvl(b.data, 0.02, 0.9); K.tint(b.data, 'liquid', [226, 238, 244], 0.9); b.data.precip = null; delete b.data.precipAt; delete b.data.precipDur; delete b.data.precipFrom;
+    fd.residueColor = [156, 132, 100]; fd.residue = true; K.tint(fd, 'resColor', [156, 132, 100], 1.2); K.grow(fd, 'residue', 1.6);
+    fd.wet = true; fd.wetAt = tm; fd.wetDur = 1.4;
+    fd.dripping = true; fd.dripAt = tm; fd.dripDur = 3.6;
+    K.lvl(b2.data, 0.42, 1.7); b2.data.precip = null; K.tint(b2.data, 'liquid', [216, 236, 244], 1.4);
+    f.filtered = true; K.home(b); K.fx(S, 2.6);
     return msg('沿玻璃棒把粗盐溶液倒入漏斗（一贴、二低、三靠）：泥沙留在滤纸上，澄清滤液经漏斗颈流入下方烧杯。', 'ok');
   }
   function pourFiltrate(S) {
     var f = S.flags, b2 = K.obj(S, 'beaker2'), ev = K.obj(S, 'evap');
     if (!f.filtered) return msg('还没有过滤得到澄清滤液：先把粗盐溶液沿玻璃棒倒入漏斗过滤。', 'warn');
     if (f.inEvap) return msg('澄清滤液已经倒入蒸发皿。', '');
-    b2.data.level = 0; ev.data.solution = true; ev.data.liquidColor = [208, 234, 244]; ev.data.solid = false; ev.data.steam = false;
-    f.inEvap = true; K.home(b2);
+    K.lvl(b2.data, 0, 0.9);
+    var ed = ev.data, tm = K.nowSec();
+    ed.solution = true; ed.solutionAt = tm; ed.solutionDur = 1.1; K.tint(ed, 'liquid', [208, 234, 244], 1.1);
+    ed.solid = false; delete ed.solidAt; delete ed.solidDur; delete ed.steamFadeAt; delete ed.steamFadeDur; ed.steam = false; ed.heating = false;
+    var fd = K.obj(S, 'funnel').data; fd.dripping = false;
+    f.inEvap = true; K.home(b2); K.fx(S, 1.7);
     return msg('把澄清滤液倒入蒸发皿：滤液无色透明，可以蒸发结晶了。', 'ok');
   }
   function placeEvap(S) {
     var f = S.flags, ev = K.obj(S, 'evap'), tr = K.obj(S, 'tripod');
     if (!f.inEvap) return msg('蒸发皿里还没有滤液：先把澄清滤液倒入蒸发皿。', 'warn');
     if (f.onTripod) return msg('蒸发皿已经放在三脚架的石棉网上。', '');
-    ev.x = tr.x; ev.z = tr.z; ev.fixed = true; ev.data.lift = 0.18; ev.data.onTripod = true;
-    f.onTripod = true;
+    ev.x = tr.x; ev.z = tr.z; ev.fixed = true; K.tween(ev.data, 'lift', 0.18, 0.85); ev.data.onTripod = true;
+    f.onTripod = true; K.fx(S, 1.3);
     return msg('把蒸发皿平稳放在三脚架的石棉网上：蒸发皿可以直接受热，无需垫石棉网以外的其他容器。', 'ok');
   }
   function heat(S) {
@@ -62,17 +76,18 @@
     if (!f.onTripod) return msg('蒸发皿还没有放在三脚架上：先拖蒸发皿到三脚架（或选中蒸发皿点“放到三脚架上”）。', 'warn');
     if (f.heating) return msg('正在加热蒸发：蒸发皿中液体受热，水蒸气不断逸出。', '');
     if (f.stopped) return msg('已经停止加热并利用余热蒸干，得到白色精盐。', 'warn');
+    var tm = K.nowSec();
     lamp.x = tr.x; lamp.z = tr.z; lamp.fixed = true; lamp.data.lit = true;
-    ev.data.heating = true; ev.data.steam = true; ev.data.solution = true; ev.data.solid = false;
-    f.heating = true;
+    ev.data.heating = true; ev.data.heatAt = tm; ev.data.heatDur = 1.4; ev.data.steam = true; delete ev.data.steamFadeAt; ev.data.solution = true; ev.data.solid = false; delete ev.data.solidAt; delete ev.data.solidDur;
+    f.heating = true; K.fx(S, 2.2);
     return msg('点燃酒精灯用外焰加热蒸发皿，并用玻璃棒不断搅拌：液体受热浓缩，出现大量水蒸气（不断搅拌防止液滴飞溅）。', 'ok');
   }
   function stopHeat(S) {
     var f = S.flags, ev = K.obj(S, 'evap'), lamp = K.obj(S, 'lamp');
     if (!f.heating) return msg('现在没有在加热：先点燃酒精灯加热蒸发。', 'warn');
-    lamp.data.lit = false; ev.data.heating = false; ev.data.steam = false; ev.data.solution = false; ev.data.solid = true;
-    f.heating = false; f.stopped = true;
-    return msg('出现较多固体时停止加热：盖灭酒精灯，利用余热蒸干，得到白色纯净的精盐。', 'ok');
+    var tm = K.nowSec(); lamp.data.lit = false; ev.data.heating = false; ev.data.steam = false; ev.data.steamFadeAt = tm; ev.data.steamFadeDur = 2.6; ev.data.solid = true; ev.data.solidAt = tm; ev.data.solidDur = 2.3; ev.data.solution = false;
+    f.heating = false; f.stopped = true; K.fx(S, 2.8);
+    return msg('出现较多固体时停止加热：盖灭酒精灯，利用余热蒸干，白色晶体在蒸发皿中逐渐析出，得到纯净的精盐。', 'ok');
   }
 
   K.add({

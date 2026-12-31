@@ -23,9 +23,8 @@
       }
     }
   }
-  M.add('washBottle', '洗瓶', '聚乙烯洗瓶：半透明瓶身可见液面与内置吸管，螺旋盖带防滑纹，弯形出水管用于冲洗电极和器壁；装 75% 酒精时换橙色盖与易燃标识。挤压瓶身出水。', [0.15, 0.24, 0.13], function (d) {
-    d = d || {};
-    var out = [], alc = !!d.alcohol;
+  M.add('washBottle', '洗瓶', '聚乙烯洗瓶：半透明瓶身可见液面与内置吸管，螺旋盖带防滑纹，弯形出水管用于冲洗电极和器壁；装 75% 酒精时换橙色盖与易燃标识。挤压瓶身出水。', [0.15, 0.24, 0.13], function (d, t) {
+    d = d || {}; var out = [], tm = M.sec(t), alc = !!d.alcohol;
     var bodyC = alc ? [224, 236, 230] : [210, 230, 240];
     var capC = alc ? [208, 132, 42] : [46, 112, 188];
     var tag = alc ? [208, 86, 42] : [62, 118, 180];
@@ -51,9 +50,17 @@
     var tubeC = [224, 240, 246];
     tube(out, [[0, 0.190, 0], [0, 0.204, 0], [-0.008, 0.213, 0.004], [-0.022, 0.218, 0.011], [-0.042, 0.216, 0.020], [-0.064, 0.207, 0.028], [-0.083, 0.192, 0.035], [-0.095, 0.174, 0.040], [-0.099, 0.160, 0.042]], tubeC, 0.0065);
     out.push(it(C.cylinder(0.0068, 0.0048, 0.014, 8, true), [-0.100, 0.156, 0.0425], tubeC, { alpha: 0.85, double: true }));
-    if (d.flow) {
-      out.push(it(DROPLET, [-0.102, 0.140 - ((d.flow === true ? 0 : 0.0)), 0.043], [206, 232, 246], { alpha: 0.8 }));
-      out.push(it(DROPLET, [-0.106, 0.110, 0.044], [206, 232, 246], { alpha: 0.7 }));
+    var flowOn = false, flowP = 0;
+    if (d.flowAt != null) { flowP = (tm - d.flowAt) / (d.flowDur || 1.3); flowOn = flowP >= 0 && flowP < 1; }
+    else flowOn = !!d.flow;
+    if (flowOn) {
+      var fA = d.flowAt != null ? Math.sin(Math.PI * Math.min(1, flowP * 1.05 + 0.04)) : 1;
+      out.push(it(C.sphere(0.0042, 6, 4), [-0.101, 0.148, 0.043], [214, 238, 250], { alpha: 0.85 * fA, emissive: 0.15 }));
+      for (var fj = 0; fj < 5; fj++) {
+        var ff = ((tm * 2.4 + fj * 0.21) % 1);
+        out.push(it(DROPLET, [-0.103 - ff * 0.012, 0.142 - ff * 0.13, 0.043 + ff * 0.006], [206, 232, 246], { alpha: (0.82 - ff * 0.35) * fA, emissive: 0.1 }));
+      }
+      out.push(it(C.sphere(0.012, 7, 4), [-0.104, 0.01, 0.043], [214, 236, 248], { alpha: 0.25 * fA, soft: true }));
     }
     out.push(it(LABEL, [0, 0.062, 0.0468], [242, 238, 220], {}));
     out.push(it(BAND, [0, 0.0815, 0.0474], tag, {}));

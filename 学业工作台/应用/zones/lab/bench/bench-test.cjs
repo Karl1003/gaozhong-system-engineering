@@ -70,6 +70,43 @@ for (const [id, data] of variants) {
 }
 console.log('MODEL_DETAIL ' + JSON.stringify({ variants: variants.length, fails: detailFails }));
 
+const animFails = [];
+const animSamples = [
+  ['beaker', { level: 0.5, levelFrom: 0.1, levelAt: 10, levelDur: 0.9, liquidColor: [220, 120, 80], liquidFrom: [200, 220, 230], liquidAt: 10, liquidDur: 1.2, precip: [170, 80, 50], precipFrom: [230, 230, 220], precipAt: 10, precipDur: 1.9, gas: true, gasAt: 10, gasDur: 2.6, gasIntensity: 1.4, fume: true, fumeAt: 10, fumeDur: 4.4, oil: true, oilAt: 10, oilDur: 2.6, warm: true, warmAt: 10, warmDur: 2.4, swirlAt: 10, swirlDur: 1.5, turbid: true, turbidColor: [226, 200, 180], turbidAt: 10, turbidDur: 1.8, powder: true, powderAt: 10, powderDur: 1.2, powderColor: [238, 242, 242], powderColorFrom: [220, 220, 220], powderColorAt: 10, powderColorDur: 1 }],
+  ['testTube', { level: 0.5, levelFrom: 0.2, levelAt: 10, levelDur: 0.8, liquidColor: [160, 60, 40], liquidFrom: [220, 230, 235], liquidAt: 10, liquidDur: 1.1, precip: [148, 72, 44], precipFrom: [232, 226, 206], precipAt: 10, precipDur: 1.4, gas: true, gasAt: 10, gasDur: 2.8, gasKind: 'cl2', gasIntensity: 1.3, turbid: true, turbidColor: [244, 234, 170], turbidAt: 10, turbidDur: 1.7, swirlAt: 10, swirlDur: 1.5 }],
+  ['erlenmeyerFlask', { level: 0.44, levelFrom: 0.1, levelAt: 10, levelDur: 0.9, liquidColor: [242, 184, 198], liquidFrom: [230, 236, 238], liquidAt: 10, liquidDur: 1.4, plumeAt: 10, plumeDur: 1.7, plumeColor: [242, 150, 188], swirlAt: 10, swirlDur: 1.6 }],
+  ['roundFlask', { lift: 0.18, liftFrom: 0, liftAt: 10, liftDur: 0.8, level: 0.42, levelFrom: 0.1, levelAt: 10, levelDur: 0.8, liquidColor: [220, 200, 150], liquidFrom: [230, 236, 238], liquidAt: 10, liquidDur: 1.4, boiling: true, boilAt: 10, boilDur: 1.4, steam: true, oil: true, oilAt: 10, oilDur: 3.2 }],
+  ['roundFlask', { level: 0.3, liquidColor: [220, 200, 150], steam: false, steamFadeAt: 10, steamFadeDur: 2.2, turbid: true, turbidColor: [240, 230, 190], turbidAt: 10, turbidDur: 2 }],
+  ['waterBath', { running: true, temp: 92, tubeColor: [242, 232, 176], tubeColorFrom: [180, 220, 240], tubeColorAt: 10, tubeColorDur: 1.7, turbid: true, turbidColor: [242, 232, 176], turbidAt: 10, turbidDur: 1.7 }],
+  ['evaporatingDish', { lift: 0.18, liftFrom: 0, liftAt: 10, liftDur: 0.8, solution: true, solutionAt: 10, solutionDur: 1.1, liquidColor: [208, 234, 244], liquidFrom: [220, 228, 232], liquidAt: 10, liquidDur: 1.1, heating: true, heatAt: 10, heatDur: 1.4, steam: true }],
+  ['evaporatingDish', { lift: 0.18, solution: false, liquidColor: [208, 234, 244], steam: false, steamFadeAt: 10, steamFadeDur: 2.6, solid: true, solidAt: 10, solidDur: 2.3 }],
+  ['funnel', { wet: true, wetAt: 10, wetDur: 1.4, residue: true, residueAt: 10, residueDur: 1.6, resColor: [156, 132, 100], resColorFrom: [216, 219, 208], resColorAt: 10, resColorDur: 1.2, dripping: true, dripAt: 10, dripDur: 3.6 }],
+  ['electrodeStrip', { metal: 'cu', anodeDissolve: true, dissolveAt: 10, dissolveDur: 2.4, bubbles: true, bubbleIntensity: 1.2 }],
+  ['electrodeStrip', { metal: 'fe', kind: 'nail', coated: true, coatedAt: 10, coatedDur: 3.0, deposit: true, depositAt: 10, depositDur: 3.0 }],
+  ['galvanometer', { needleFrom: 0, needle: 36, needleAt: 10, needleDur: 1.35 }],
+  ['weighPaper', { lift: 0.143, liftFrom: 0, liftAt: 10, liftDur: 0.7, powder: true, powderAt: 10, powderDur: 1.4, powderColor: [236, 238, 238], powderColorFrom: [200, 220, 235], powderColorAt: 10, powderColorDur: 1 }],
+  ['volumetricFlask', { level: 0.9, levelFrom: 0.42, levelAt: 10, levelDur: 1.1, liquidColor: [162, 208, 228], liquidFrom: [160, 200, 220], liquidAt: 10, liquidDur: 1.2, mixed: true, mixedAt: 10, mixedDur: 1.4, swirlAt: 10, swirlDur: 1.5 }],
+  ['dropperBottle', { color: [180, 100, 40], glass: 'amber', level: 0.5, levelFrom: 0.4, levelAt: 10, levelDur: 0.8, dripAt: 10, dripDur: 0.9 }],
+  ['sampleDish', { color: [236, 238, 240], taken: true, takenAt: 10, takenDur: 0.9, liquid: true, liquidAt: 10, liquidDur: 1, liquidColor: [220, 230, 235], liquidColorFrom: [236, 238, 240], liquidColorAt: 10, liquidColorDur: 1 }],
+  ['washBottle', { flow: true, flowAt: 10, flowDur: 1.5 }],
+  ['alcoholLamp', { lit: true }]
+];
+for (const [id, data] of animSamples) {
+  for (const t of [10, 10.35, 11.2, 12.6, 16, 30]) {
+    try {
+      const out = M.get(id).build(data, t, true);
+      if (!Array.isArray(out) || !out.length) throw new Error('empty items');
+      for (const it of out) {
+        if (!it.mesh || !Array.isArray(it.pos) || !Array.isArray(it.color)) throw new Error('bad item');
+        if (it.pos.some(v => !Number.isFinite(v)) || it.color.some(v => !Number.isFinite(v))) throw new Error('non-finite');
+        if (Number.isFinite(it.alpha) && (it.alpha < 0 || it.alpha > 1.01)) throw new Error('alpha out of range ' + it.alpha);
+      }
+    } catch (e) { animFails.push(id + '@' + t + ': ' + e.message); }
+  }
+}
+console.log('ANIM ' + JSON.stringify({ samples: animSamples.length, fails: animFails.slice(0, 8), count: animFails.length }));
+if (animFails.length) process.exitCode = 1;
+
 load('references/lab-references.js');
 const REF = global.LabBenchReferences;
 const refFails = [];

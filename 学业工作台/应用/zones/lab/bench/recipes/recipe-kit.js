@@ -78,19 +78,57 @@
     if (raw && raw.hood && !allowHood) {
       return { ok: false, tone: 'bad', msg: '安全拦截：' + rn + ' 与 ' + cs.map(K.reagentName).join('、') + ' 会生成有毒/刺激性气体（' + raw.name + '），必须转到通风柜内操作，本次未倒入。' };
     }
-    cs.push(rid); b.level = Math.min(0.8, (b.level || 0) + 0.17);
+    cs.push(rid);
+    var tm = K.nowSec(), prevLv = b.level || 0, prevCol = Array.isArray(b.liquidColor) ? b.liquidColor.slice() : [204, 228, 236];
+    b.levelFrom = prevLv; b.levelAt = tm; b.levelDur = 0.85; b.level = Math.min(0.8, prevLv + 0.17);
     if (rec) {
       b.reaction = rec.id; b.reactionName = rec.name; b.eq = rec.eq; b.obs = rec.obs;
-      b.precip = rec.precip || null; b.gas = !!rec.gas; b.bubbles = !!rec.gas; b.steam = (rec.temp || 0) >= 3; b.glow = rec.color === 'red';
+      b.precip = rec.precip || null; b.gas = !!rec.gas; b.bubbles = !!rec.gas; b.steam = false; b.glow = rec.color === 'red';
+      b.warm = (rec.temp || 0) >= 3; b.warmAt = tm; b.warmDur = 2.6;
       var map = { clear: [198, 224, 234], blue: [92, 164, 226], white: [220, 228, 230], brown: [158, 116, 88], green: [124, 178, 144], red: [218, 62, 62], black: [70, 74, 78] };
+      b.liquidFrom = prevCol; b.liquidAt = tm; b.liquidDur = rec.precip ? 1.6 : 1.3;
       b.liquidColor = (map[rec.color] || [198, 224, 234]).slice();
+      if (rec.precip) { delete b.precipFrom; b.precipAt = tm; b.precipDur = 2.0; }
+      if (rec.gas) { b.gasAt = tm; b.gasDur = 2.6; b.gasIntensity = (rec.temp || 0) >= 3 ? 1.5 : 1; b.gasKind = rec.toxic ? 'cl2' : 'co2'; if (rec.toxic) { b.gasColor = [196, 214, 96]; b.fume = true; b.fumeAt = tm; b.fumeDur = 4.4; } else { delete b.gasColor; delete b.fume; } }
       b.contentsReaction = cs.slice();
+      K.fx(S, 3.0);
       if (S.api && S.api.memory) S.api.memory.lastReaction = { id: rec.id, name: rec.name, eq: rec.eq, at: Date.now() };
       return { ok: true, tone: 'ok', msg: '【' + rec.name + '】' + rec.obs + '  ' + rec.eq, rec: rec };
     }
     var c = K.liquidColor(rid);
-    if (c[0] < 215 || c[2] < 200 || b.level < 0.2) b.liquidColor = c;
+    if (c[0] < 215 || c[2] < 200 || b.level < 0.2) { b.liquidFrom = prevCol; b.liquidAt = tm; b.liquidDur = 1.0; b.liquidColor = c; }
+    K.fx(S, 1.8);
     return { ok: true, tone: '', msg: '已倒入' + rn + '，振荡观察：暂未观察到明显现象。', rec: null };
+  };
+  K.nowSec = function () { return Date.now() / 1000; };
+  K.fx = function (S, dur) { if (!S) return; S.fxUntil = Math.max(S.fxUntil || 0, K.nowSec() + (dur || 2.4)); };
+  K.tween = function (d, key, val, dur, delay) {
+    var t = K.nowSec();
+    if (!d) return val;
+    d[key + 'From'] = d[key] == null ? val : d[key];
+    d[key + 'At'] = t + (delay || 0);
+    d[key + 'Dur'] = dur || 1.1;
+    d[key] = val;
+    return val;
+  };
+  K.tint = function (d, key, val, dur, delay) {
+    var t = K.nowSec(), ck = key === 'liquid' ? 'liquidColor' : key;
+    if (!d) return val;
+    d[ck + 'From'] = Array.isArray(d[ck]) ? d[ck].slice() : val;
+    d[key + 'At'] = t + (delay || 0);
+    d[key + 'Dur'] = dur || 1.1;
+    d[ck] = val;
+    return val;
+  };
+  K.lvl = function (d, val, dur, delay) { return K.tween(d, 'level', val, dur, delay); };
+  K.grow = function (d, key, dur, delay) {
+    if (!d) return;
+    d[key + 'At'] = K.nowSec() + (delay || 0);
+    d[key + 'Dur'] = dur || 1.4;
+  };
+  K.clearTw = function (d, keys) {
+    if (!d) return;
+    (keys || ['level', 'liquid', 'precip', 'tubeColor', 'oil', 'solid', 'solution', 'lift', 'pressure']).forEach(function (k) { delete d[k + 'At']; delete d[k + 'Dur']; delete d[k + 'From']; });
   };
   K.color = K.liquidColor;
   root.LabBenchRecipes = K;

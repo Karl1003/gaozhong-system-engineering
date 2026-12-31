@@ -52,11 +52,18 @@
       var o = os[i], d = o && o.data; if (!o || o.hidden || !d) continue;
       var tags = [];
       if (d.gas || d.bubbles) tags.push('产生气泡');
+      if (d.fume) tags.push('逸出黄绿色刺激性气体');
       if (d.precip) tags.push('生成沉淀');
+      if (d.turbid) tags.push('溶液变浑浊');
+      if (d.warm) tags.push('手触杯壁微热（放热）');
+      if (d.oil) tags.push('液面出现油状液层');
+      if (d.coated || d.deposit) tags.push('电极表面析出红色铜');
       if (d.steam) tags.push('逸出水蒸气');
       if (d.boiling) tags.push('液体沸腾');
       if (d.glow) tags.push('发出亮光');
       if (d.used) tags.push('吸水纸已渗湿');
+      if (d.residue) tags.push('滤纸上留下不溶性泥沙');
+      if (d.solid) tags.push('出现白色固体');
       if (tags.length) out.push({ uid: o.uid, text: tags.join('、'), tone: 'ok' });
     }
     return out;
@@ -245,7 +252,7 @@
   }
   function buildItems() {
     if (!V.task || !V.S) return;
-    var S = V.S, def = V.task, t = (Date.now() % 100000) / 1000, dragUid = V.drag ? V.drag.uid : null;
+    var S = V.S, def = V.task, t = Date.now() / 1000, dragUid = V.drag ? V.drag.uid : null;
     ensureEnv();
     var items = V.env.slice(), objs = [], poseNow = null;
     for (var i = 0; i < S.objs.length; i++) {
@@ -927,8 +934,26 @@
   function needsAnim() {
     if (V.pulse) return true;
     if (V.S && V.S.flags && V.S.flags.running) return true;
-    var sec = (Date.now() % 100000) / 1000, os = (V.S && V.S.objs) || [];
-    for (var i = 0; i < os.length; i++) { var d = os[i].data; if (!d || os[i].hidden) continue; if (d.running || d.gas || d.bubbles || d.steam || d.boiling || d.flow || d.glowing) return true; if (d.dripAt != null && sec - d.dripAt < 1.2) return true; if (d.turbid && d.turbidAt != null && sec - d.turbidAt < (d.turbidDur || 1.7) + 0.1) return true; }
+    var sec = Date.now() / 1000, os = (V.S && V.S.objs) || [];
+    if (V.S && V.S.fxUntil && sec < V.S.fxUntil + 0.15) return true;
+    for (var i = 0; i < os.length; i++) {
+      var d = os[i].data; if (!d || os[i].hidden) continue;
+      if (d.running || d.steam || d.boiling || d.glowing || d.heating || d.lit || d.on) return true;
+      if (d.dripping && d.dripAt == null) return true;
+      if (d.flow && d.flowAt == null) return true;
+      if (d.gas && d.gasAt == null) return true;
+      if (d.bubbles && d.bubbleAt == null) return true;
+      if (d.dripAt != null && sec - d.dripAt < 1.2) return true;
+      if (d.turbid && d.turbidAt != null && sec - d.turbidAt < (d.turbidDur || 1.7) + 0.1) return true;
+      for (var k in d) {
+        if (!Object.prototype.hasOwnProperty.call(d, k) || k.slice(-2) !== 'At') continue;
+        var at = d[k]; if (typeof at !== 'number') continue;
+        var base = k.slice(0, -2), dur = d[base + 'Dur'];
+        if (dur == null && (base === 'drip' || base === 'flow')) dur = 1.2;
+        if (dur != null && sec >= at && sec < at + dur + 0.25) return true;
+        if (base.indexOf('steam') === 0 && dur != null && sec < at + dur + 0.1) return true;
+      }
+    }
     return false;
   }
   function loop(ts) {

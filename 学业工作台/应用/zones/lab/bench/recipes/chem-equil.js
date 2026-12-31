@@ -107,20 +107,20 @@
     if (src.uid === 'b_fecl3') {
       if (dst.uid !== 't2') return msg('FeCl₃ 溶液应滴入②号试管：与①号对照，观察增大 Fe³⁺ 浓度后的颜色变化。', 'warn');
       if (f.feAdded) return msg('②号试管已经加过 FeCl₃ 了，观察颜色即可。', '');
-      f.feAdded = true; dst.data.liquidColor = [136, 40, 20]; dst.data.level = 0.5; K.home(src);
-      return msg('滴入 FeCl₃ 溶液：②号中 Fe³⁺ 浓度增大，平衡向正反应方向移动，Fe(SCN)₃ 增多，溶液颜色明显加深（暗红）。', 'ok');
+      f.feAdded = true; K.tint(dst.data, 'liquid', [136, 40, 20], 2.2); K.lvl(dst.data, 0.5, 0.8); dst.data.swirlAt = K.nowSec(); dst.data.swirlDur = 1.4; K.home(src); K.fx(S, 2.7);
+      return msg('滴入 FeCl₃ 溶液：②号中 Fe³⁺ 浓度增大，平衡向正反应方向移动，Fe(SCN)₃ 增多，溶液颜色逐渐加深（暗红）。', 'ok');
     }
     if (src.uid === 'b_kscn') {
       if (dst.uid !== 't3') return msg('KSCN 溶液应滴入③号试管：与①号对照，观察增大 SCN⁻ 浓度后的颜色变化。', 'warn');
       if (f.kscnAdded) return msg('③号试管已经加过 KSCN 了，观察颜色即可。', '');
-      f.kscnAdded = true; dst.data.liquidColor = [126, 34, 18]; dst.data.level = 0.5; K.home(src);
-      return msg('滴入 KSCN 溶液：③号中 SCN⁻ 浓度增大，平衡向正反应方向移动，Fe(SCN)₃ 增多，溶液颜色明显加深（深红）。', 'ok');
+      f.kscnAdded = true; K.tint(dst.data, 'liquid', [126, 34, 18], 2.2); K.lvl(dst.data, 0.5, 0.8); dst.data.swirlAt = K.nowSec(); dst.data.swirlDur = 1.4; K.home(src); K.fx(S, 2.7);
+      return msg('滴入 KSCN 溶液：③号中 SCN⁻ 浓度增大，平衡向正反应方向移动，Fe(SCN)₃ 增多，溶液颜色逐渐加深（深红）。', 'ok');
     }
     if (src.uid === 'b_naoh') {
       if (dst.uid !== 't1') return msg('NaOH 溶液应滴入①号试管：观察 Fe³⁺ 被消耗、平衡向逆反应方向移动的现象。', 'warn');
       if (f.naohAdded) return msg('①号试管已经加过 NaOH 了，观察红褐色沉淀即可。', '');
-      f.naohAdded = true; dst.data.liquidColor = [230, 212, 164]; dst.data.level = 0.5; dst.data.precip = [158, 86, 56]; K.home(src);
-      return msg('滴入 NaOH 溶液：OH⁻ 与 Fe³⁺ 结合生成红褐色 Fe(OH)₃ 沉淀，Fe³⁺ 浓度减小，平衡向逆反应方向移动，红色变浅并出现红褐色沉淀。', 'ok');
+      f.naohAdded = true; K.tint(dst.data, 'liquid', [230, 212, 164], 2.0); K.lvl(dst.data, 0.5, 0.8); dst.data.precipFrom = [226, 214, 184]; dst.data.precip = [158, 86, 56]; K.grow(dst.data, 'precip', 2.4); dst.data.swirlAt = K.nowSec(); dst.data.swirlDur = 1.5; K.home(src); K.fx(S, 2.9);
+      return msg('滴入 NaOH 溶液：OH⁻ 与 Fe³⁺ 结合生成红褐色 Fe(OH)₃ 沉淀，Fe³⁺ 浓度减小，平衡向逆反应方向移动，红色逐渐变浅并析出红褐色沉淀。', 'ok');
     }
     return msg('这瓶试剂不能滴入试管。', 'warn');
   }

@@ -1,0 +1,194 @@
+{
+  "time": "2026-12-31T12:22:36.775Z",
+  "checks": {
+    "页面启动：54 个台面物件模型 + 31 个配方加载": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"models\":54,\"recipes\":31,\"work\":\"1.0.0\"}"
+    },
+    "打开粗盐提纯实验台（9 步）": {
+      "pass": true,
+      "detail": "chem-bench-salt"
+    },
+    "取粗盐：杯底粗盐沉淀由粗渐细生长（precipAt/precipDur/precipFrom 渐进字段）": {
+      "pass": true,
+      "detail": "{\"precip\":[196,186,164],\"precipAt\":1798719761.443,\"precipDur\":1.3,\"precipFrom\":[210,202,182]}"
+    },
+    "加蒸馏水：液面 1.2 s 渐升、水色渐变、略显浑浊，洗瓶水流动态": {
+      "pass": true,
+      "detail": "{\"level\":0.52,\"levelAt\":1798719762.36,\"levelDur\":1.2,\"liquidAt\":1798719762.36,\"turbid\":true,\"turbidAt\":1798719762.36,\"flow\":true,\"flowAt\":1798719762.36,\"flowDur\":1.5}"
+    },
+    "玻璃棒搅拌：旋纹与泥沙沉淀渐变（swirlAt/precipAt/precipFrom），浑浊消除": {
+      "pass": true,
+      "detail": "{\"precip\":[154,132,102],\"precipAt\":1798719763.205,\"precipDur\":1.5,\"swirlAt\":1798719763.205,\"swirlDur\":1.6,\"levelAt\":1798719763.205,\"turbid\":false}"
+    },
+    "过滤：滤纸湿润/泥沙显色与下落生长、漏斗颈水滴动态、滤液渐入下方烧杯": {
+      "pass": true,
+      "detail": "{\"wetAt\":1798719764.21,\"residueAt\":1798719764.21,\"resColorAt\":1798719764.21,\"resColor\":[156,132,100],\"dripAt\":1798719764.21,\"dripDur\":3.6,\"b2level\":0.42,\"b2levelAt\":1798719764.21,\"b2levelDur\":1.7,\"b2liquidAt\":1798719764.21}"
+    },
+    "滤液倒入蒸发皿：液面渐显、烧杯倒空": {
+      "pass": true,
+      "detail": "{\"solution\":true,\"solutionAt\":1798719765.276,\"liquidAt\":1798719765.276,\"b2level\":0}"
+    },
+    "蒸发皿上三脚架：抬升 0.85 s 过渡（liftAt/liftFrom）": {
+      "pass": true,
+      "detail": "{\"lift\":0.18,\"liftAt\":1798719765.874,\"liftDur\":0.85,\"liftFrom\":0}"
+    },
+    "点燃酒精灯加热：热浪/气泡与蒸汽渐强（heatAt/heatDur）": {
+      "pass": true,
+      "detail": "{\"heating\":true,\"heatAt\":1798719766.72,\"heatDur\":1.4,\"steam\":true}"
+    },
+    "停止加热：余热蒸汽渐散 + 精盐晶体逐颗析出 + 溶液渐干（三组过渡字段）": {
+      "pass": true,
+      "detail": "{\"steam\":false,\"steamFadeAt\":1798719768.251,\"steamFadeDur\":2.6,\"solid\":true,\"solidAt\":1798719768.251,\"solidDur\":2.3,\"solution\":false,\"msgs\":[\"✦ 滤纸上留下不溶性泥沙\",\"✦ 出现较多白色固体（精盐），停止加热后利用余热蒸干\"]}"
+    },
+    "切换到化学平衡实验台": {
+      "pass": true,
+      "detail": "chem-bench-equilibrium"
+    },
+    "FeCl3 滴入试管2：硫氰化铁红色由浅入深 2.2 s 渐变并伴旋纹": {
+      "pass": true,
+      "detail": "{\"liquidColor\":[136,40,20],\"liquidColorFrom\":[202,104,54],\"liquidAt\":1798719773.959,\"liquidDur\":2.2,\"swirlAt\":1798719773.959,\"swirlDur\":1.4}"
+    },
+    "KSCN 滴入试管3：颜色加深平滑过渡": {
+      "pass": true,
+      "detail": "{\"liquidAt\":1798719777.288,\"liquidDur\":2.2,\"liquidColorFrom\":[202,104,54],\"liquidColor\":[126,34,18]}"
+    },
+    "NaOH 滴入试管1：红褐色 Fe(OH)3 沉淀渐变生成并伴旋纹与现象标签": {
+      "pass": true,
+      "detail": "{\"precip\":[158,86,56],\"precipFrom\":[226,214,184],\"precipAt\":1798719780.368,\"precipDur\":2.4,\"liquidAt\":1798719780.368,\"swirlAt\":1798719780.368,\"msgs\":[\"✦ 暗红加深 · Fe(SCN)₃ 增多\",\"✦ 深红加深 · Fe(SCN)₃ 增多\",\"✦ 红褐色 Fe(OH)₃ 沉淀 · 红色变浅\",\"✦ 对照：②③加深 / ①变浅\"]}"
+    },
+    "记录本自动新页：写入化学平衡实验（现象/结论可读）": {
+      "pass": true,
+      "detail": "{\"recorded\":true,\"count\":1,\"open\":true,\"title\":\"浓度对化学平衡的影响（Fe³⁺–SCN⁻）\",\"hasLe\":true}"
+    },
+    "页面零 JS 异常 / 控制台错误": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 54,
+      "recipes": 31,
+      "work": "1.0.0"
+    },
+    "saltAdd": {
+      "precip": [
+        196,
+        186,
+        164
+      ],
+      "precipAt": 1798719761.443,
+      "precipDur": 1.3,
+      "precipFrom": [
+        210,
+        202,
+        182
+      ]
+    },
+    "saltWater": {
+      "level": 0.52,
+      "levelAt": 1798719762.36,
+      "levelDur": 1.2,
+      "liquidAt": 1798719762.36,
+      "turbid": true,
+      "turbidAt": 1798719762.36,
+      "flow": true,
+      "flowAt": 1798719762.36,
+      "flowDur": 1.5
+    },
+    "saltStir": {
+      "precip": [
+        154,
+        132,
+        102
+      ],
+      "precipAt": 1798719763.205,
+      "precipDur": 1.5,
+      "swirlAt": 1798719763.205,
+      "swirlDur": 1.6,
+      "levelAt": 1798719763.205,
+      "turbid": false
+    },
+    "saltFilter": {
+      "wetAt": 1798719764.21,
+      "residueAt": 1798719764.21,
+      "resColorAt": 1798719764.21,
+      "resColor": [
+        156,
+        132,
+        100
+      ],
+      "dripAt": 1798719764.21,
+      "dripDur": 3.6,
+      "b2level": 0.42,
+      "b2levelAt": 1798719764.21,
+      "b2levelDur": 1.7,
+      "b2liquidAt": 1798719764.21
+    },
+    "saltStop": {
+      "steam": false,
+      "steamFadeAt": 1798719768.251,
+      "steamFadeDur": 2.6,
+      "solid": true,
+      "solidAt": 1798719768.251,
+      "solidDur": 2.3,
+      "solution": false,
+      "msgs": [
+        "✦ 滤纸上留下不溶性泥沙",
+        "✦ 出现较多白色固体（精盐），停止加热后利用余热蒸干"
+      ]
+    },
+    "eqFe": {
+      "liquidColor": [
+        136,
+        40,
+        20
+      ],
+      "liquidColorFrom": [
+        202,
+        104,
+        54
+      ],
+      "liquidAt": 1798719773.959,
+      "liquidDur": 2.2,
+      "swirlAt": 1798719773.959,
+      "swirlDur": 1.4
+    },
+    "eqNaoh": {
+      "precip": [
+        158,
+        86,
+        56
+      ],
+      "precipFrom": [
+        226,
+        214,
+        184
+      ],
+      "precipAt": 1798719780.368,
+      "precipDur": 2.4,
+      "liquidAt": 1798719780.368,
+      "swirlAt": 1798719780.368,
+      "msgs": [
+        "✦ 暗红加深 · Fe(SCN)₃ 增多",
+        "✦ 深红加深 · Fe(SCN)₃ 增多",
+        "✦ 红褐色 Fe(OH)₃ 沉淀 · 红色变浅",
+        "✦ 对照：②③加深 / ①变浅"
+      ]
+    },
+    "notebook": {
+      "recorded": true,
+      "count": 1,
+      "open": true,
+      "title": "浓度对化学平衡的影响（Fe³⁺–SCN⁻）",
+      "hasLe": true
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "total": 16,
+  "failed": 0
+}

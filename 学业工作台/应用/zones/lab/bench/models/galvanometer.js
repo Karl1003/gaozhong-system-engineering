@@ -9,8 +9,12 @@
   function wire(out, a, b, col) {
     var n = 8; for (var i = 0; i <= n; i++) { var k = i / n; out.push(it(LEAD, [a[0] + (b[0] - a[0]) * k, a[1] + Math.sin(k * Math.PI) * 0.016, a[2] + (b[2] - a[2]) * k], col, {})); }
   }
-  M.add('galvanometer', '灵敏电流计', '灵敏电流计：接线柱红正黑负，指针向电流流入方向偏转。指针不偏转说明没有闭合回路、两极材料相同或溶液不导电。', [0.21, 0.19, 0.18], function (d) {
-    d = d || {}; var out = [], ang = -(d.needle || 0) * Math.PI / 180, pv = [0, 0.058, 0.036];
+  M.add('galvanometer', '灵敏电流计', '灵敏电流计：接线柱红正黑负，指针向电流流入方向偏转。指针不偏转说明没有闭合回路、两极材料相同或溶液不导电。', [0.21, 0.19, 0.18], function (d, t) {
+    d = d || {}; var out = [], pv = [0, 0.058, 0.036];
+    var target = Number(d.needle) || 0, from = d.needleFrom != null ? Number(d.needleFrom) : target;
+    var np = M.prog(d, t, 'needle', d.needleDur || 1.15);
+    var val = np <= 0 ? from : (np >= 1 ? target : from + (target - from) * (1 - Math.pow(1 - np, 2) * Math.cos(np * Math.PI * 3.2)));
+    var ang = -val * Math.PI / 180;
     out.push(it(BASE, [0, 0.016, 0], [48, 56, 62], {}));
     out.push(it(CASE, [0, 0.088, 0], [62, 72, 78], { spec: 0.45 }));
     out.push(it(FACE, [0, 0.09, 0.029], [238, 238, 226], {}));

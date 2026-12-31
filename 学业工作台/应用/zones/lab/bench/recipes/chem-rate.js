@@ -3,31 +3,33 @@
   'use strict';
   var K = window.LabBenchRecipes;
   function msg(m, t) { return { msg: m, tone: t || '' }; }
-  function nowSec() { return (Date.now() % 100000) / 1000; }
+  function nowSec() { return Date.now() / 1000; }
   function acidTo(S, src, dst) {
     var f = S.flags;
     if (dst.uid === 't2' && !f.t2bath) return msg('先把 2 号试管放入 60℃ 恒温水浴锅预热，再滴加稀硫酸；否则无法与 1 号形成温度对照。', 'warn');
     if (dst.uid === 't1') {
       if (f.t1done) return msg('1 号试管已经加入稀硫酸，浅黄色浑浊已出现（8.0 s）。', 'warn');
       f.t1done = true; f.t1t = 8.0;
-      dst.data.level = 0.42; dst.data.liquidColor = [242, 232, 170]; dst.data.turbid = true; dst.data.precip = [236, 214, 92]; dst.data.turbidAt = nowSec(); dst.data.turbidDur = 1.8;
-      S.stopwatch.data.seconds = 8.0; S.stopwatch.data.running = false;
+      K.lvl(dst.data, 0.42, 0.6); K.tint(dst.data, 'liquid', [242, 232, 170], 2.0); dst.data.turbid = true; dst.data.turbidColor = [244, 234, 170]; dst.data.turbidAt = nowSec(); dst.data.turbidDur = 1.9;
+      dst.data.precipFrom = [234, 226, 188]; dst.data.precip = [236, 214, 92]; K.grow(dst.data, 'precip', 2.1);
+      S.stopwatch.data.seconds = 8.0; S.stopwatch.data.running = false; K.fx(S, 2.5);
       K.home(src);
       var r = msg('向 1 号试管（0.10 mol/L Na₂S₂O₃，25℃）加入 2 mL 0.10 mol/L 稀硫酸并同时按下秒表：约 8.0 s 后溶液出现浅黄色浑浊（析出硫沉淀）。', 'ok'); r.fxUid = 't1'; return r;
     }
     if (dst.uid === 't2') {
       if (f.t2done) return msg('2 号试管已经加入稀硫酸，60℃ 下 2.5 s 即出现浑浊。', 'warn');
       f.t2done = true; f.t2t = 2.5;
-      K.obj(S, 'bath').data.tubeColor = [242, 232, 176];
-      S.stopwatch.data.seconds = 2.5; S.stopwatch.data.running = false;
+      var bt = K.obj(S, 'bath').data; K.tween(bt, 'tubeColor', [242, 232, 176], 1.7); bt.turbid = true; bt.turbidColor = [244, 234, 170]; bt.turbidAt = nowSec(); bt.turbidDur = 1.7;
+      S.stopwatch.data.seconds = 2.5; S.stopwatch.data.running = false; K.fx(S, 2.3);
       K.home(src);
       var r2 = msg('向 2 号试管（已在 60℃ 水浴中预热）加入稀硫酸并计时：仅约 2.5 s 就出现浅黄色浑浊，明显快于 1 号。', 'ok'); r2.fxUid = 'bath'; return r2;
     }
     if (dst.uid === 't3') {
       if (f.t3done) return msg('3 号试管已经加入稀硫酸，约 16.0 s 才出现浑浊。', 'warn');
       f.t3done = true; f.t3t = 16.0;
-      dst.data.level = 0.42; dst.data.liquidColor = [242, 232, 170]; dst.data.turbid = true; dst.data.precip = [236, 214, 92]; dst.data.turbidAt = nowSec(); dst.data.turbidDur = 2.2;
-      S.stopwatch.data.seconds = 16.0; S.stopwatch.data.running = false;
+      K.lvl(dst.data, 0.42, 0.6); K.tint(dst.data, 'liquid', [242, 232, 170], 2.2); dst.data.turbid = true; dst.data.turbidColor = [244, 234, 170]; dst.data.turbidAt = nowSec(); dst.data.turbidDur = 2.3;
+      dst.data.precipFrom = [234, 226, 188]; dst.data.precip = [236, 214, 92]; K.grow(dst.data, 'precip', 2.5);
+      S.stopwatch.data.seconds = 16.0; S.stopwatch.data.running = false; K.fx(S, 3.0);
       K.home(src);
       var r3 = msg('向 3 号试管（0.05 mol/L Na₂S₂O₃，25℃）加入稀硫酸并计时：约 16.0 s 才出现浅黄色浑浊，明显慢于 1 号。', 'ok'); r3.fxUid = 't3'; return r3;
     }
@@ -38,9 +40,9 @@
     if (f.t2bath) return msg('2 号试管已经在 60℃ 恒温水浴中预热。', 'warn');
     if (f.t2done) return msg('2 号试管已经反应完，不必再放入水浴。', 'warn');
     t2.hidden = true; t2.x = bath.x; t2.z = bath.z;
-    bath.data.running = true; bath.data.temp = 60; bath.data.bubbles = false; bath.data.tubeColor = [206, 224, 228];
+    bath.data.running = true; bath.data.temp = 60; bath.data.bubbles = false; K.tween(bath.data, 'tubeColor', [206, 224, 228], 1.2); delete bath.data.turbid; delete bath.data.turbidAt; delete bath.data.turbidDur;
     bath.data.noTubes = false; bath.data.tubeCount = 1;
-    f.t2bath = true;
+    f.t2bath = true; K.fx(S, 1.5);
     var r = msg('把 2 号试管放入 60℃ 恒温水浴锅预热，使管内 Na₂S₂O₃ 溶液达到 60℃ 后再加酸。', 'ok'); r.fxUid = 'bath'; return r;
   }
 

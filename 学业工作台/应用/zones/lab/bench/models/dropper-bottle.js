@@ -14,16 +14,16 @@
   var MARK = C.box(0.012, 0.0018, 0.002), MARK_SHORT = C.box(0.008, 0.0018, 0.002);
   var GLOSS = C.box(0.0042, 0.048, 0.002);
   function tint(c, amber) { return amber ? [Math.round(c[0] * 0.68 + 30), Math.round(c[1] * 0.55 + 20), Math.round(c[2] * 0.38 + 10)] : c; }
-  M.add('dropperBottle', '滴瓶', '英式滴瓶：磨口滴管与瓶身配套，红胶头、长玻璃管、瓶身刻度与标签齐全，瓶内液面清晰可见。滴管不能伸入容器内、不能平放或倒置；把滴瓶拖到试管、锥形瓶、研钵或载玻片上即可滴加。', [0.085, 0.20, 0.085], function (d) {
+  M.add('dropperBottle', '滴瓶', '英式滴瓶：磨口滴管与瓶身配套，红胶头、长玻璃管、瓶身刻度与标签齐全，瓶内液面清晰可见。滴管不能伸入容器内、不能平放或倒置；把滴瓶拖到试管、锥形瓶、研钵或载玻片上即可滴加。', [0.085, 0.20, 0.085], function (d, t) {
     d = d || {};
-    var out = [], amber = d.glass === 'amber' || d.amber === true;
+    var out = [], tm = M.sec(t), amber = d.glass === 'amber' || d.amber === true;
     var glass = amber ? [150, 102, 54] : [192, 222, 232];
     var glassA = amber ? 0.66 : 0.30;
     var liquid = Array.isArray(d.liquidColor) ? d.liquidColor : (Array.isArray(d.color) ? d.color : [216, 234, 240]);
     var bulb = Array.isArray(d.bulbColor) ? d.bulbColor : [196, 52, 44];
     var tag = Array.isArray(d.tagColor) ? d.tagColor : [200, 152, 42];
     var paper = amber ? [236, 228, 204] : [242, 240, 226];
-    var lv = d.empty ? 0 : Math.max(0, Math.min(0.95, d.level == null ? 0.62 : d.level));
+    var lv = d.empty ? 0 : Math.max(0, Math.min(0.95, M.ramp(d, t, 'level', 0.8)));
     var markC = amber ? [236, 240, 238] : [86, 104, 112];
     out.push(it(GLASS, [0, 0, 0], glass, { alpha: glassA, double: true, spec: 0.92 }));
     out.push(it(INNER_BASE, [0, 0.006, 0], amber ? [174, 122, 68] : [204, 228, 236], { alpha: 0.42, double: true }));
@@ -55,6 +55,15 @@
     out.push(it(MARK, [0.0247, 0.042, 0.0192], markC, { rot: [0, 52, 0], alpha: 0.85 }));
     out.push(it(MARK_SHORT, [0.0247, 0.052, 0.0192], markC, { rot: [0, 52, 0], alpha: 0.85 }));
     out.push(it(GLOSS, [-0.0185, 0.038, 0.0212], [246, 252, 255], { alpha: 0.22, rot: [0, -40, 0] }));
+    if (d.dripAt != null) {
+      var dp = (tm - d.dripAt) / 0.9;
+      if (dp >= 0 && dp < 1) {
+        var dlv = Array.isArray(d.color) ? d.color : (Array.isArray(d.liquidColor) ? d.liquidColor : [196, 228, 240]);
+        var dy = 0.142 - dp * 0.09;
+        out.push(it(C.sphere(0.0036, 6, 4), [0, Math.max(0.028, dy), 0.0015], dlv, { alpha: 0.9 * (1 - dp * 0.25), spec: 0.9, emissive: 0.2 }));
+        if (dp > 0.82) out.push(it(C.sphere(0.003, 6, 4), [0, 0.024 - (dp - 0.82) * 0.05, 0], dlv, { alpha: 0.8 * (1 - dp) / 0.18, spec: 0.9 }));
+      }
+    }
     return out;
   }, [0, 0.205, 0]);
 })();

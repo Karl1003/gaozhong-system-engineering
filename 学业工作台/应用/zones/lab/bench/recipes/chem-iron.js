@@ -8,12 +8,18 @@
     var f = S.flags;
     if (!f.white3) return msg('③号试管还没有生成白色沉淀：先滴加 NaOH 溶液。', 'warn');
     if (f.ox3 === 0) {
-      f.ox3 = 1; tube.data.precip = [176, 188, 162]; tube.data.liquidColor = [210, 220, 204];
-      return msg('振荡或放置片刻：白色 Fe(OH)₂ 迅速被空气里的 O₂ 氧化，沉淀变为灰绿色（Fe(OH)₂ 与 Fe(OH)₃ 的混合物）。', 'ok');
+      f.ox3 = 1; var t0 = K.nowSec();
+      tube.data.precipFrom = Array.isArray(tube.data.precip) ? tube.data.precip.slice() : [238, 242, 238];
+      tube.data.precip = [176, 188, 162]; K.grow(tube.data, 'precip', 2.2);
+      K.tint(tube.data, 'liquid', [210, 220, 204], 2.1); tube.data.swirlAt = t0; tube.data.swirlDur = 1.6; K.fx(S, 2.7);
+      return msg('振荡或放置片刻：白色 Fe(OH)₂ 逐渐被空气里的 O₂ 氧化，沉淀变为灰绿色（Fe(OH)₂ 与 Fe(OH)₃ 的混合物）。', 'ok');
     }
     if (f.ox3 === 1) {
-      f.ox3 = 2; tube.data.precip = [148, 72, 44]; tube.data.liquidColor = [218, 206, 176];
-      return msg('继续振荡/放置：Fe(OH)₂ 完全被氧化，沉淀变为红褐色 Fe(OH)₃。4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃。', 'ok');
+      f.ox3 = 2; var t1 = K.nowSec();
+      tube.data.precipFrom = Array.isArray(tube.data.precip) ? tube.data.precip.slice() : [176, 188, 162];
+      tube.data.precip = [148, 72, 44]; K.grow(tube.data, 'precip', 2.2);
+      K.tint(tube.data, 'liquid', [218, 206, 176], 2.1); tube.data.swirlAt = t1; tube.data.swirlDur = 1.6; K.fx(S, 2.7);
+      return msg('继续振荡/放置：Fe(OH)₂ 完全被氧化，沉淀逐渐变为红褐色 Fe(OH)₃。4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃。', 'ok');
     }
     return msg('③号试管中的沉淀已经是红褐色 Fe(OH)₃。', '');
   }
@@ -24,32 +30,32 @@
       if (dst.uid !== 't1' && dst.uid !== 't2') return msg('FeCl₃ 溶液只加入①号、②号试管；③④号用 FeSO₄ 溶液做 Fe²⁺ 的对照。', 'warn');
       if (dst.uid === 't1' && f.f1) return msg('①号试管已经加入 FeCl₃ 溶液。', '');
       if (dst.uid === 't2' && f.f2) return msg('②号试管已经加入 FeCl₃ 溶液。', '');
-      d.liquidColor = [232, 196, 92]; d.level = 0.38; d.precip = null;
+      K.tint(d, 'liquid', [232, 196, 92], 1.3); K.lvl(d, 0.38, 0.6); d.precip = null; delete d.precipAt; delete d.precipDur; delete d.precipFrom; d.swirlAt = K.nowSec(); d.swirlDur = 1.3;
       if (dst.uid === 't1') f.f1 = true; else f.f2 = true;
-      K.home(src);
+      K.home(src); K.fx(S, 1.7);
       return msg('向' + dst.label.slice(0, 2) + '滴入约 2 mL FeCl₃ 溶液，溶液呈浅黄色（含 Fe³⁺）。', 'ok');
     }
     if (src.uid === 'b_feso4') {
       if (dst.uid !== 't3' && dst.uid !== 't4') return msg('FeSO₄ 溶液只加入③号、④号试管；①②号用 FeCl₃ 溶液做 Fe³⁺ 实验。', 'warn');
       if (dst.uid === 't3' && f.f3) return msg('③号试管已经加入 FeSO₄ 溶液。', '');
       if (dst.uid === 't4' && f.f4) return msg('④号试管已经加入 FeSO₄ 溶液。', '');
-      d.liquidColor = [164, 204, 170]; d.level = 0.38; d.precip = null;
+      K.tint(d, 'liquid', [164, 204, 170], 1.3); K.lvl(d, 0.38, 0.6); d.precip = null; delete d.precipAt; delete d.precipDur; delete d.precipFrom; d.swirlAt = K.nowSec(); d.swirlDur = 1.3;
       if (dst.uid === 't3') f.f3 = true; else f.f4 = true;
-      K.home(src);
+      K.home(src); K.fx(S, 1.7);
       return msg('向' + dst.label.slice(0, 2) + '滴入约 2 mL FeSO₄ 溶液，溶液呈浅绿色（含 Fe²⁺）。', 'ok');
     }
     if (src.uid === 'b_kscn') {
       if (dst.uid === 't1') {
         if (!f.f1) return msg('①号试管还没有 FeCl₃ 溶液：先滴加 FeCl₃ 溶液，再滴 KSCN 溶液。', 'warn');
         if (f.red1) return msg('①号试管已经变血红色。', '');
-        f.red1 = true; d.liquidColor = [176, 28, 22]; d.level = 0.46; d.precip = null; K.home(src);
+        f.red1 = true; K.tint(d, 'liquid', [176, 28, 22], 1.9); K.lvl(d, 0.46, 0.6); d.precip = null; d.swirlAt = K.nowSec(); d.swirlDur = 1.4; K.home(src); K.fx(S, 2.4);
         return msg('①号试管变血红色：Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃，这是检验 Fe³⁺ 的特征反应。', 'ok');
       }
       if (dst.uid === 't4') {
         if (!f.f4) return msg('④号试管还没有 FeSO₄ 溶液：先滴加 FeSO₄ 溶液，再滴 KSCN 溶液。', 'warn');
         if (f.red4) return msg('④号试管已经变血红色（Fe²⁺ 已被氯水氧化成 Fe³⁺）。', '');
         if (f.kscn4) return msg('④号试管加 KSCN 后仍无明显现象；接着滴加氯水，观察是否变红。', '');
-        f.kscn4 = true; d.liquidColor = [164, 204, 170]; d.level = 0.44; K.home(src);
+        f.kscn4 = true; K.tint(d, 'liquid', [164, 204, 170], 1.0); K.lvl(d, 0.44, 0.6); d.swirlAt = K.nowSec(); d.swirlDur = 1.3; K.home(src); K.fx(S, 1.6);
         return msg('④号试管无明显现象（仍为浅绿色）：Fe²⁺ 与 SCN⁻ 不生成血红色配合物，说明 Fe²⁺ 不能使 KSCN 溶液变红。', 'ok');
       }
       return msg('KSCN 溶液应滴入①号（检验 Fe³⁺）或④号（检验 Fe²⁺ 是否被氧化）。', 'warn');
@@ -58,13 +64,13 @@
       if (dst.uid === 't2') {
         if (!f.f2) return msg('②号试管还没有 FeCl₃ 溶液：先滴加 FeCl₃ 溶液，再滴 NaOH 溶液。', 'warn');
         if (f.brown2) return msg('②号试管已经生成红褐色沉淀。', '');
-        f.brown2 = true; d.liquidColor = [226, 214, 184]; d.precip = [148, 72, 44]; d.level = 0.46; K.home(src);
+        f.brown2 = true; K.tint(d, 'liquid', [226, 214, 184], 1.9); d.precipFrom = [232, 226, 206]; d.precip = [148, 72, 44]; K.grow(d, 'precip', 2.3); K.lvl(d, 0.46, 0.6); d.swirlAt = K.nowSec(); d.swirlDur = 1.5; K.home(src); K.fx(S, 2.8);
         return msg('②号试管出现红褐色沉淀：Fe³⁺ + 3OH⁻ → Fe(OH)₃↓（红褐色）。', 'ok');
       }
       if (dst.uid === 't3') {
         if (!f.f3) return msg('③号试管还没有 FeSO₄ 溶液：先滴加 FeSO₄ 溶液，再滴 NaOH 溶液。', 'warn');
         if (f.white3) return msg('③号试管已经生成白色沉淀，选中③号试管振荡/放置观察颜色变化。', '');
-        f.white3 = true; d.liquidColor = [226, 234, 230]; d.precip = [238, 242, 238]; d.level = 0.46; K.home(src);
+        f.white3 = true; K.tint(d, 'liquid', [226, 234, 230], 1.6); d.precipFrom = [240, 243, 242]; d.precip = [238, 242, 238]; K.grow(d, 'precip', 1.7); K.lvl(d, 0.46, 0.6); d.swirlAt = K.nowSec(); d.swirlDur = 1.4; K.home(src); K.fx(S, 2.1);
         return msg('③号试管生成白色絮状沉淀：Fe²⁺ + 2OH⁻ → Fe(OH)₂↓（白色）。它在空气里不稳定，马上振荡/放置观察。', 'ok');
       }
       return msg('NaOH 溶液应滴入②号（Fe³⁺）或③号（Fe²⁺）试管。', 'warn');
@@ -74,7 +80,7 @@
       if (!f.f4) return msg('④号试管还没有 FeSO₄ 溶液：先滴加 FeSO₄ 溶液。', 'warn');
       if (!f.kscn4) return msg('先向④号试管滴加 KSCN 溶液，确认 Fe²⁺ 不显血红色，再滴加氯水。', 'warn');
       if (f.red4) return msg('④号试管已经变血红色。', '');
-      f.red4 = true; d.liquidColor = [176, 28, 22]; d.level = 0.5; d.precip = null; K.home(src);
+      f.red4 = true; K.tint(d, 'liquid', [176, 28, 22], 1.9); K.lvl(d, 0.5, 0.6); d.precip = null; d.swirlAt = K.nowSec(); d.swirlDur = 1.4; K.home(src); K.fx(S, 2.4);
       return msg('滴入氯水后④号试管变血红色：2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻，生成的 Fe³⁺ 与 SCN⁻ 结合成血红色 Fe(SCN)₃。', 'ok');
     }
     return msg('这瓶试剂不参与铁及其化合物的性质实验。', 'warn');

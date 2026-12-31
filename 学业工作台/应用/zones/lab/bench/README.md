@@ -1,4 +1,4 @@
-# 台面操作模式（LabBenchWork）· 第十三—二十三轮
+# 台面操作模式（LabBenchWork）· 第十三—二十四轮
 
 > 位置：`学业工作台/应用/zones/lab/bench/`。全真实验室纯 3D 页进入工位后，由 `full-lab-fp-stations.js` 委托给本目录接管；旧「右侧表单 + 标签页 + 下拉选试剂」面板已不再用于实验操作。
 
@@ -30,7 +30,7 @@
 | `bench-notebook-view.js` | 实验记录本视图 `LabBenchNotebookView`（v1.2.0）：纸质本子双页样式（左目录 P.01… + 学科筛选胶囊「全部/化学/生物/物理」 + 关键字搜索框 `#lbwNbSearch`（匹配标题/目的/学科/工位/日期/现象/读数/标签/操作记录/结论/我的记录）；右纸页：日期、学科工位、已记录印章、目的、「同一实验 · 历次记录」历史页互跳条、步骤打勾、操作记录时间线、现象与读数、结论、横线「我的记录」自动保存、删除本页二次确认、按当前筛选/搜索范围导出 Markdown/CSV（文件名带「-筛选」）、Esc 合上本子），移动端目录横排与筛选栏横滚 |
 | `bench-work.js` | 台面操作控制器 `LabBenchWork`：PPE 门禁、实验卡切换、3D 台面（画布 + DOM 标签 + 拾取 + 拖放 + 视角）、按工位加载分站环境、拖动微抬与目标金圈 + 浮字动作提示、源容器倾倒倾斜姿态、拖错目标弹回原位、步骤栏（步骤徽章 + 进度点 + 步骤文字/提示 + 「最近操作」）、顶部「物件归位」「实验记录本 N」「真实资料库」、选中物件「放回原位」、右栏物件/读数（含现象行）/结论、现象浮签与成功操作脉冲光环、操作日志 `oplog`（去连续重复、上限 60 条，失败拖放也记入，随记录写入记录本）、滴定管滴落动画 `dripAt`、`dropVerb` 覆盖滴瓶→研钵/广口瓶用药匙→研钵/玻璃棒→研钵/玻璃棒→滤纸条/滤纸条→烧杯、记录本自动翻开新页、键盘拦截、测试钩子（`objData(uid)` 读取物件数据、`project/center(uid)` 取物件屏幕坐标、`openRefs/closeRefs` 控制资料库）；第十九轮新增资料库弹层（分类页签、跨分类搜索、当前实验自动定位、图片/视频/声音/器皿/数据表渲染，Esc 优先关闭）与全站光照调校（`LIGHTS` 主光/冷补光/顶光/侧光/前补光）；第二十三轮物件注释改为**默认全部隐藏**，仅当鼠标悬浮到该物件、选中该物件、拖动该物件或拖放到该物件上时显示，光标移出台面物件即隐藏 |
 | `bench-work.css` | 浅色洁净实验室界面样式；桌面三栏 `262 / 1fr / 278`，≤980 单列（台面在前），≤640 移动端；含 `.lbw-drophint` 拖放浮字提示、`.lbw-hint-l` 进度点与 `.lbw-hint .last` 最近操作、`.lbw-phen-chip` 现象浮签、`.lbw-home` 放回原位、`.lbw-nb*` 纸质记录本；第二十三轮 `.lbw-tag` 默认 `display:none`，底板与边框全透明、无投影，仅保留文字白色描边，选中态用极淡青色半透明底和细描边，不再遮挡台面视野 |
-| `bench-test.cjs` | Node 离线回归：54 模型 build 冒烟（1014 items / 0 bad）+ 8 组瓶型变体（细口/广口粉末/玻璃塞/滴瓶琥珀/洗瓶酒精/洗瓶空/试管浑浊渐进）`prepare` 校验 + 资料库结构/计数/素材校验 + 36 组环境场景 + 31 配方初始化 + 31 配方自动通关（含粗盐提纯溶解/过滤/蒸发/余热蒸干全流程与错误顺序拦截）+ 记录本数据层（含操作时间线与 Markdown/CSV）+ 配方现象 + 负例（含容量瓶/质壁分离/平衡滴错试管/弹簧未记原长与超限拦截/滴定跳步与半滴时机/过氧化氢滴错试管/反应速率未预热入浴拦截与 acid→bath 正例/色素提取未研磨未画线拦截、水浴锅空载与单支试管计数） |
+| `bench-test.cjs` | Node 离线回归：54 模型 build 冒烟（1042 items / 0 bad）+ 8 组瓶型变体 + **ANIM 18 组过渡样本 × 6 时刻（无 NaN/alpha 越界）** + 资料库校验 + 36 环境 + 31 配方 + 31 通关 + 记录本 + 现象 + 负例 |
 
 ## 二、怎么像做实验一样用
 
@@ -73,7 +73,8 @@
 ## 六、验收命令
 
 - `node 学业工作台/应用/zones/lab/bench/references/build-references.cjs`（改资料库 JSON 后重建 `lab-references.js`，输出 `REFERENCES {"experiments":11,"vessels":11,"images":30,"videos":43,"sounds":8,"audioFiles":8}`；如需重新生成 8 条 WAV 先跑 `node references/synth-sounds.cjs`）
-- `node 学业工作台/应用/zones/lab/bench/bench-test.cjs`（应输出 MODELS 54 模型/1014 items/0 bad、MODEL_DETAIL 8 变体/0 失败、REFERENCES 0 失败、NOTEBOOK fails []、PHENOMENON fails []、ENV 36 场景 0 失败、RECIPES 31、SOLVE 31/31、NEG 无失败）
+- `node 学业工作台/应用/zones/lab/bench/bench-test.cjs`（应输出 MODELS 54 模型/1042 items/0 bad、MODEL_DETAIL 8 变体/0 失败、ANIM 18 样本/0 失败、REFERENCES 0 失败、NOTEBOOK fails []、PHENOMENON fails []、ENV 36 场景 0 失败、RECIPES 31、SOLVE 31/31、NEG 无失败）
+- `node 学业工作台/盘点/项目体系/回执/P-316/tools/round24-chem-smoke.mjs`（第二十四轮真实 Edge 冒烟 16/16、jsError 0：粗盐提纯与化学平衡的渐进展、余热淡出、颜色/沉淀/旋纹过渡字段断言；14 张实拍在 `验收证据/round24-chem/`）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round23-chem-smoke.mjs`（第二十三轮真实 Edge 冒烟 15/15、jsError 0：54 模型/31 配方加载、粗盐提纯 9 步全流程、注释默认隐藏/悬浮显示/透明底、过滤装置与蒸发皿状态、记录本；10 张实拍在 `验收证据/round23-chem/`）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round22-chem-smoke.mjs`（第二十二轮真实 Edge 冒烟 12/12、jsError 0；10 张实拍在 `验收证据/round22-chem/`）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round21-vessels-smoke.mjs`（第二十一轮真实 Edge 冒烟 6/6、jsError 0：模块/版本/8 瓶型、三科世界合法与面数预算、36 组台面环境与化学实验台真瓶货架、台面模式打开、首帧性能 <40ms；6 张实拍在 `验收证据/round21-vessels/`）
@@ -95,3 +96,5 @@
 第二十二轮化学单科极致化：新增共享化学器材模块 `../3d/fulllab-3d-chem.js`（v1.0.0，UMD，`FullLab3DChem`；7 类旋转成型器皿 + 台面套件 91 件 + 通风柜套件，标准依据 GB/T 28211—2011、GB/T 24464—2009、GB/T 21298—2007、QB/T 1457—2006），3D 化学中央台与通风柜的旧占位方块几何换成真实器皿；新增配方 `recipes/chem-iron.js`「铁及其化合物的性质（Fe³⁺ / Fe²⁺ 转化与检验）」；`test-tube.js` 沉淀层改为静态圆柱沉淀层 + 3 颗粒，③号试管白色→灰绿→红褐沉淀更清楚；`bench-work.css` `.lbw-read b` 增加 `min-width:0 / flex:1 1 auto / overflow-wrap:anywhere`，关键离子方程式在右栏自动换行不再被截断。验证：`bench-test.cjs` **52 模型/1006 items/0 bad · ENV 36 场景 0 失败 · RECIPES 30 · SOLVE 30/30 · NEG 无失败**；`round22-chem-smoke.mjs` 真实 Edge **12/12 · jsError 0**（10 张实拍在 `验收证据/round22-chem/`）。
 
 第二十三轮注释悬浮化与粗盐提纯：`bench-work.js` 增加 `hover` 状态，`onMove` 仅在指针位于画布上时按 `pickAt` 更新悬停物件并即时重排标签；`positionLabels` 只对“悬浮 / 选中 / 拖动中 / 拖放目标”的物件显示 `.lbw-tag`，其余默认隐藏；现象浮签仍独立显示。`bench-work.css` `.lbw-tag` 改为透明底、无投影、透明边框，文字加白色描边保证在深色台面和浅色背景上都可读；选中态只保留极淡青色半透明底与细边。新增独立模型 `models/funnel.js`（铁架台底座/立杆/铁圈/夹持臂 + 旋转成型玻璃漏斗 + 紧贴滤纸 + 滤渣颗粒，`data.residue/wet/dripping`）与 `models/evaporating-dish.js`（瓷蒸发皿旋转成型 + 滤液层 + 加热气泡/水蒸气 + 白色精盐晶体，`data.solution/heating/steam/solid/lift`）；新增配方 `recipes/chem-salt.js`（「粗盐中难溶性杂质的去除（溶解 · 过滤 · 蒸发结晶）」9 步，支持拖放与按钮双通道，错误顺序拦截，滤纸留泥沙/滤液澄清/水蒸气/精盐现象与记录本结论）。验证：`bench-test.cjs` **54 模型/1014 items/0 bad · ENV 36 场景 0 失败 · RECIPES 31 · SOLVE 31/31 · NEG 无失败**；`round23-chem-smoke.mjs` 真实 Edge **15/15 · jsError 0**（10 张实拍在 `验收证据/round23-chem/`）；`fulllab-3d-test.cjs` 59/59、`check-fulllab-3d.cjs` 59/59、`check-lab-data-bridge.cjs` 31/31。
+
+第二十四轮化学现象渐进过渡：`bench-models.js` 增 `M.sec/clamp01/ease/out/prog/ramp/mix/fade`，`recipe-kit.js` 增 `K.nowSec/fx/tween/tint/lvl/grow/clearTw` 并改造 `pourBeaker`；时钟统一 `Date.now()/1000` 消除 `% 100000` 每 100 秒回绕导致过渡卡起始帧的 bug。15 个模型接入渐进：烧杯（液位/液色/浑浊/油层/暖色/旋纹/沉淀/气泡/烟雾/粉末）、试管（液位/液色/沉淀色与下落/气体/浑浊/旋纹）、锥形瓶（羽流/旋纹）、圆底烧瓶（分段液柱/沸腾/余热蒸汽）、水浴锅（管液色渐变/温度条/气泡）、蒸发皿（滤液渐显/晶体逐颗/余热蒸汽淡出，并修复 t 未声明错误）、漏斗（滤纸润湿/滤渣显色/水珠）、电极片（镀层增厚/阳极溶解/红铜沉积/蚀点）、灵敏电流计（阻尼指针）、酒精灯（焰心闪烁）、称量纸（粉堆渐大/落粉）、容量瓶（瓶底液球修正/混合底环/旋纹）、滴瓶（管内滴落）、样品皿（取样变矮）、洗瓶（动态水流）；化学 14 个配方（chem、chem-more、chem-equil、chem-titration、chem-rate、chem-iron、chem-salt 及经 pourBeaker/stir 自动受益的 mix）全部改为过渡字段驱动，字段终值保持兼容，`autoPhenomena` 增烟雾/浑浊/微热/油层/镀层/滤渣/固体标签；`needsAnim` 支持 `fxUntil` 与所有 `*At/*Dur` 扫描。`bench-test.cjs` 增 ANIM 18 组×6 时刻压力测试；`round24-chem-smoke.mjs` 真实 Edge 16/16、jsError 0（14 张实拍在 `验收证据/round24-chem/`），round23 回归 15/15。验证：`bench-test.cjs` **54 模型/1042 items/0 bad · ANIM 18/0 · ENV 36 场景 0 失败 · RECIPES 31 · SOLVE 31/31 · NEG 无失败**；`fulllab-3d-test.cjs` 59/59、`check-fulllab-3d.cjs` 59/59、`check-lab-data-bridge.cjs` 31/31。

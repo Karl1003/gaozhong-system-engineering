@@ -4,7 +4,7 @@
   var K = window.LabBenchRecipes, D = window.FullLabData, FD = window.FullLabFPData;
   function msg(m, t) { return { msg: m, tone: t || '' }; }
   function res(handled, r) { return { handled: true, msg: r && r.msg, tone: r && r.tone }; }
-  function clearBeaker(b) { b.contents = []; b.level = 0; b.liquidColor = [204, 228, 236]; b.precip = null; b.gas = false; b.bubbles = false; b.steam = false; b.glow = false; b.reaction = null; b.reactionName = ''; b.eq = ''; b.obs = ''; }
+  function clearBeaker(b) { b.contents = []; b.level = 0; b.liquidColor = [204, 228, 236]; b.precip = null; b.gas = false; b.bubbles = false; b.steam = false; b.glow = false; b.reaction = null; b.reactionName = ''; b.eq = ''; b.obs = ''; b.oil = false; b.warm = false; b.fume = false; b.turbid = false; if (K.clearTw) K.clearTw(b, ['level', 'liquid', 'precip', 'oil', 'warm', 'turbid', 'swirl', 'gas', 'fume']); }
   function bottle(S, rid, x, z, extra) {
     var r = K.reagent(rid) || { name: rid, color: 'clear', waste: 'general' };
     var tc = r.ghs && r.ghs.length ? [214, 86, 74] : [80, 140, 130];
@@ -18,7 +18,9 @@
       var bk = beaker(S), d = bk.data;
       if (!d.contents || !d.contents.length) return msg('烧杯里还没有液体，先倒入试剂。', 'warn');
       S.flags.stirred = true;
+      d.swirlAt = K.nowSec(); d.swirlDur = 1.5; K.fx(S, 1.9);
       if (d.bubbles || d.gas) return msg('搅拌后气泡上升更快，观察到：' + (d.obs || '明显现象'), 'ok');
+      if (d.warm) return msg('搅拌时手触烧杯外壁感觉微热，溶液' + (d.obs || '有变化') + '。', 'ok');
       return msg(d.reactionName ? '搅拌后观察到：' + d.obs : '用玻璃棒轻轻搅拌，玻璃棒不要碰撞杯壁；暂未观察到明显现象。', d.reactionName ? 'ok' : '');
     }
     return K.add({
@@ -167,13 +169,17 @@
       return { ok: e.ok, title: e.ok ? '电流计指针偏转 · 形成原电池' : '电流计指针不偏转', lines: [e.txt, '判断：' + (e.ok ? '活泼金属作负极发生氧化反应，较不活泼金属（或导电电极）作正极发生还原反应。' : '构成原电池需要：两种活泼性不同的电极、电解质溶液、形成闭合回路。')], exp: e.exp, sum: e.sum };
     }
   });
-  function resetElectro(S) { S.flags.connected = false; S.flags.electro = null; var g = K.obj(S, 'galvo'); if (g) g.data.needle = 0; K.byModel(S, 'electrodeStrip').forEach(function (e) { e.data.deposit = false; e.data.bubbles = false; e.data.anodeDissolve = false; }); }
+  function resetElectro(S) {
+    S.flags.connected = false; S.flags.electro = null;
+    var g = K.obj(S, 'galvo'); if (g) { g.data.needle = 0; delete g.data.needleFrom; delete g.data.needleAt; delete g.data.needleDur; }
+    K.byModel(S, 'electrodeStrip').forEach(function (e) { var d = e.data; d.deposit = false; d.bubbles = false; d.anodeDissolve = false; delete d.depositAt; delete d.depositDur; delete d.dissolveAt; delete d.dissolveDur; delete d.bubbleAt; delete d.bubbleDur; delete d.coatedAt; delete d.coatedDur; });
+  }
   function pourElectro(S, b) {
     var bk = K.obj(S, 'beaker'), d = bk.data, rid = b.uid.slice(2);
     K.home(b);
     if (d.contents.length) return msg('烧杯里已有溶液；先点烧杯“倒掉溶液并清洗”再换溶液。', 'warn');
     if (K.byModel(S, 'electrodeStrip').some(function (e) { return e.data.in; })) return msg('先把电极取出来，再倒入溶液。', 'warn');
-    d.contents = [rid]; d.level = 0.55; d.liquidColor = K.liquidColor(rid); resetElectro(S);
+    d.contents = [rid]; K.lvl(d, 0.55, 0.9); K.tint(d, 'liquid', K.liquidColor(rid), 1.1); resetElectro(S); K.fx(S, 1.6);
     return msg('已倒入' + K.reagentName(rid) + '。' + (rid === 'ethanol' ? '乙醇是非电解质，预测电流计会不会偏转？' : '再插入两根电极。'), '');
   }
   function insertElectrode(S, el) {
@@ -199,14 +205,15 @@
     var same = a.data.metal === b.data.metal;
     var pair = { zn: 'Zn', fe: 'Fe', cu: 'Cu' }[a.data.metal] + '–' + { zn: 'Zn', fe: 'Fe', cu: 'Cu' }[b.data.metal];
     if (a.data.metal === b.data.metal) pair = 'Cu–Cu'; else { var nm = { zn: 'Zn', fe: 'Fe', cu: 'Cu' }; pair = nm[anode.data.metal] + '–' + nm[cathode.data.metal]; }
-    var r = electroText(pair, rid);
-    var g = K.obj(S, 'galvo'); g.data.needle = r.ok ? 36 : 0;
+    var r = electroText(pair, rid), g = K.obj(S, 'galvo'), tm = K.nowSec();
     resetElectro(S);
-    g.data.needle = r.ok ? 36 : 0;
+    g.data.needleFrom = 0; g.data.needle = r.ok ? 36 : 0; g.data.needleAt = tm; g.data.needleDur = 1.35;
     S.flags.connected = true; S.flags.electro = { ok: r.ok, txt: r.txt, pair: pair, elec: rid };
     if (r.ok) {
-      if (rid === 'cuso4') { cathode.data.deposit = true; anode.data.anodeDissolve = true; }
-      else if (rid === 'h2so4') { cathode.data.bubbles = true; anode.data.anodeDissolve = true; }
+      anode.data.anodeDissolve = true; anode.data.dissolveAt = tm; anode.data.dissolveDur = 2.8;
+      if (rid === 'cuso4') { cathode.data.deposit = true; cathode.data.depositAt = tm; cathode.data.depositDur = 2.8; }
+      else if (rid === 'h2so4') { cathode.data.bubbles = true; cathode.data.bubbleIntensity = 1.1; }
+      K.fx(S, 3.2);
     }
     var pairLabel = pair === 'Cu–Cu' ? 'Cu–Cu' : pair;
     var elecLabel = rid === 'h2so4' ? '稀硫酸' : (rid === 'cuso4' ? '硫酸铜' : '乙醇');
@@ -275,12 +282,12 @@
       return { ok: true, title: '铁钉表面析出红色铜 · 电镀成功', lines: ['阴极（铁钉）：Cu²⁺ + 2e⁻ = Cu，铁钉表面覆盖一层红色铜。', '阳极（铜片）：Cu − 2e⁻ = Cu²⁺，铜片逐渐溶解。', '电镀液浓度基本不变；电镀液必须含镀层金属离子（CuSO₄），NaCl 溶液不能镀铜。'], exp: '电镀 · 铁钉镀铜', sum: '2–3 V 直流电源，铜片接正极、铁钉接负极，CuSO₄ 电镀液：铁钉表面析出红色铜，铜阳极溶解。' };
     }
   });
-  function resetPlating(S) { S.flags.plated = false; var pw = K.obj(S, 'power'); pw.data.on = false; var nail = K.obj(S, 'el_nail'); nail.data.coated = false; nail.data.deposit = false; nail.data.bubbles = false; K.obj(S, 'el_cu').data.bubbles = false; }
+  function resetPlating(S) { S.flags.plated = false; var pw = K.obj(S, 'power'); pw.data.on = false; var nail = K.obj(S, 'el_nail'); nail.data.coated = false; nail.data.deposit = false; nail.data.bubbles = false; delete nail.data.coatedAt; delete nail.data.coatedDur; delete nail.data.depositAt; delete nail.data.depositDur; var cu = K.obj(S, 'el_cu'); cu.data.bubbles = false; cu.data.anodeDissolve = false; delete cu.data.dissolveAt; delete cu.data.dissolveDur; delete cu.data.bubbleAt; delete cu.data.bubbleDur; }
   function pourPlating(S, b) {
     var bk = K.obj(S, 'beaker'), d = bk.data, rid = b.uid.slice(2); K.home(b);
     if (d.contents.length) return msg('烧杯里已有溶液；先点烧杯“倒掉溶液并清洗”再换溶液。', 'warn');
     if (K.byModel(S, 'electrodeStrip').some(function (e) { return e.data.in; })) return msg('先把电极取出来，再倒入溶液。', 'warn');
-    d.contents = [rid]; d.level = 0.55; d.liquidColor = K.liquidColor(rid); resetPlating(S);
+    d.contents = [rid]; K.lvl(d, 0.55, 0.9); K.tint(d, 'liquid', K.liquidColor(rid), 1.1); resetPlating(S); K.fx(S, 1.6);
     return msg('已倒入' + K.reagentName(rid) + '。' + (rid === 'nacl' ? '注意：NaCl 溶液里没有 Cu²⁺，能镀上铜吗？' : '再放入铁钉和铜片。'), '');
   }
   function insertPlating(S, el) {
@@ -300,7 +307,9 @@
     if (!(nail.data.in && cu.data.in)) return msg('铁钉和铜片都要插入烧杯，才能形成电镀回路。', 'warn');
     if (d.contents[0] === 'nacl') return msg('不能电镀：NaCl 溶液中没有 Cu²⁺，阴极不会析出铜。请倒掉 NaCl 溶液，换用 CuSO₄ 溶液。', 'bad');
     if (d.contents[0] !== 'cuso4') return msg('电镀液必须含镀层金属离子（CuSO₄ 溶液）。', 'warn');
-    pw.data.on = true; S.flags.plated = true; nail.data.coated = true; nail.data.deposit = true;
+    var tm = K.nowSec();
+    pw.data.on = true; S.flags.plated = true; nail.data.coated = true; nail.data.coatedAt = tm; nail.data.coatedDur = 3.0; nail.data.deposit = true; nail.data.depositAt = tm; nail.data.depositDur = 3.0;
+    cu.data.anodeDissolve = true; cu.data.dissolveAt = tm; cu.data.dissolveDur = 3.0; K.fx(S, 3.4);
     return msg('接通 2.5 V 直流电：铁钉（阴极）表面逐渐覆盖一层红色铜，铜片（阳极）逐渐溶解。点击“记入记录本”保存结果。', 'ok');
   }
 
@@ -330,13 +339,13 @@
       var b = K.obj(S, 'bath').data;
       if (id === 'temp') {
         if (b.running) return msg('水浴运行中不能改温度，先停止水浴。', 'warn');
-        var list = [37, 0, 60, 80, 100], i = list.indexOf(b.temp); b.temp = list[(i + 1) % list.length]; S.flags.tempSet = true; S.flags.warmed = false; S.flags.iodine = false; S.flags.tempAt = null; b.tubeColor = [214, 228, 232];
+        var list = [37, 0, 60, 80, 100], i = list.indexOf(b.temp); b.temp = list[(i + 1) % list.length]; S.flags.tempSet = true; S.flags.warmed = false; S.flags.iodine = false; S.flags.tempAt = null; K.tween(b, 'tubeColor', [214, 228, 232], 1.0); delete b.turbid; b.bubbles = false; K.fx(S, 1.3);
         return msg('水浴温度设定为 ' + b.temp + ' ℃。点“启动水浴保温 5 min”。', '');
       }
       if (id === 'run') {
-        if (b.running) { b.running = false; S.flags.warmed = false; b.tubeColor = [214, 228, 232]; S.flags.iodine = false; return msg('已停止水浴加热。', ''); }
+        if (b.running) { b.running = false; S.flags.warmed = false; K.tween(b, 'tubeColor', [214, 228, 232], 0.9); b.bubbles = false; S.flags.iodine = false; return msg('已停止水浴加热。', ''); }
         if (!S.flags.tempSet) return msg('请先点“设定温度”选择水浴温度。', 'warn');
-        b.running = true; S.flags.warmed = true;
+        b.running = true; b.bubbles = b.temp >= 90; S.flags.warmed = true;
         return msg('水浴已升至 ' + b.temp + ' ℃ 并保温 5 min，两支试管中的反应液已达到设定温度。现在滴加碘液检测。', 'ok');
       }
       if (id === 'drop') return dropIodine(S, obj);
@@ -361,9 +370,10 @@
     if (!S.flags.warmed || !b.running) return msg('先启动水浴保温 5 min，让试管达到设定温度，再滴加碘液。', 'warn');
     if (S.flags.iodine) return msg('试管中已经滴加过碘液了。', 'warn');
     S.flags.iodine = true; S.flags.tempAt = String(b.temp);
-    if (b.temp === 37) { b.tubeColor = [214, 228, 232]; return msg('滴入碘液：两支试管中的溶液均不变蓝（或很浅）。37 ℃ 接近唾液淀粉酶的最适温度，淀粉已被水解。', 'ok'); }
-    b.tubeColor = [84, 108, 196];
-    return msg('滴入碘液：溶液变蓝。' + b.temp + ' ℃ ' + (b.temp === 0 ? '低温抑制唾液淀粉酶活性' : '高温使唾液淀粉酶变性失活') + '，淀粉未被分解。', 'warn');
+    K.tint(K.obj(S, 'iodine').data, 'liquid', [196, 146, 60], 0.8);
+    if (b.temp === 37) { K.tween(b, 'tubeColor', [214, 228, 232], 1.2); return msg('滴入碘液：两支试管中的溶液均不变蓝（或很浅）。37 ℃ 接近唾液淀粉酶的最适温度，淀粉已被水解。', 'ok'); }
+    K.tween(b, 'tubeColor', [84, 108, 196], 2.4); b.turbid = true; b.turbidColor = [116, 140, 212]; b.turbidAt = K.nowSec(); b.turbidDur = 2.2; K.fx(S, 3.0);
+    return msg('滴入碘液：溶液逐渐变蓝。' + b.temp + ' ℃ ' + (b.temp === 0 ? '低温抑制唾液淀粉酶活性' : '高温使唾液淀粉酶变性失活') + '，淀粉未被分解。', 'warn');
   }
 
   K.add({
@@ -400,7 +410,7 @@
     act: function (S, obj, id) {
       if (id === 'add') return addFlask(S, obj.uid);
       if (id === 'heat') return heatEster(S);
-      if (id === 'snuff') { obj.data.lit = false; var f = K.obj(S, 'flask'); f.data.boiling = false; f.data.steam = false; return msg('用灯帽盖灭酒精灯（不可用嘴吹灭）。', ''); }
+      if (id === 'snuff') { obj.data.lit = false; var f = K.obj(S, 'flask'); f.data.boiling = false; f.data.steam = false; f.data.steamFadeAt = K.nowSec(); f.data.steamFadeDur = 2.2; K.fx(S, 2.6); return msg('用灯帽盖灭酒精灯（不可用嘴吹灭）。', ''); }
       if (id === 'up') return setTubePos(S, false);
       if (id === 'down') return setTubePos(S, true);
       if (id === 'reset') return resetEster(S);
@@ -434,10 +444,10 @@
     if (st >= 4) return msg('反应液已经配好；接下来调整导管口位置并加热。', 'warn');
     if (idx !== st) return msg('加料顺序不对：现在应先加入「' + EST_NAMES[st] + '」。' + (st === 0 ? EST_TIPS[0] : '正确顺序：乙醇 → 碎瓷片 → 浓硫酸 → 乙酸。'), 'warn');
     S.flags.stage = st + 1;
-    if (uid === 'b_ethanol') { f.level = 0.22; f.liquidColor = [204, 228, 236]; return msg('已加入乙醇。接着加入碎瓷片防暴沸。', 'ok'); }
-    if (uid === 'chips') { f.chips = true; return msg('已加入碎瓷片：加热时碎瓷片提供气化中心，防止暴沸。', 'ok'); }
-    if (uid === 'b_h2so4') { f.level = 0.32; f.liquidColor = [210, 222, 214]; return msg('浓硫酸已缓慢加入并振荡冷却：起催化剂和吸水剂作用。', 'ok'); }
-    f.level = 0.44; f.liquidColor = [212, 224, 228]; return msg('已加入乙酸。下一步：调整导管口到 Na₂CO₃ 液面上方。', 'ok');
+    if (uid === 'b_ethanol') { K.lvl(f, 0.22, 0.8); K.tint(f, 'liquid', [204, 228, 236], 0.9); K.fx(S, 1.2); return msg('已加入乙醇。接着加入碎瓷片防暴沸。', 'ok'); }
+    if (uid === 'chips') { f.chips = true; K.fx(S, 0.8); return msg('已加入碎瓷片：加热时碎瓷片提供气化中心，防止暴沸。', 'ok'); }
+    if (uid === 'b_h2so4') { K.lvl(f, 0.32, 0.9); K.tint(f, 'liquid', [210, 222, 214], 1.2); K.fx(S, 1.4); return msg('浓硫酸已缓慢加入并振荡冷却：起催化剂和吸水剂作用。', 'ok'); }
+    K.lvl(f, 0.44, 0.9); K.tint(f, 'liquid', [212, 224, 228], 1.0); K.fx(S, 1.3); return msg('已加入乙酸。下一步：调整导管口到 Na₂CO₃ 液面上方。', 'ok');
   }
   function setTubePos(S, dip) {
     if (S.flags.stage < 4) return msg('先把反应液按顺序配好（乙醇→碎瓷片→浓硫酸→乙酸），再调整导管。', 'warn');
@@ -452,12 +462,15 @@
     if (S.flags.stage < 4) return msg('加料顺序不对：先按「乙醇 → 碎瓷片 → 浓硫酸 → 乙酸」配好反应液，再加热。', 'warn');
     if (del.dip) return msg('导管口浸在液面以下，会倒吸！先把导管口调整到液面上方。', 'bad');
     if (!S.flags.tubeOk) return msg('先把导管口调整到 Na₂CO₃ 液面上方，再加热。', 'warn');
-    lamp.lit = true; f.boiling = true; f.steam = true; rec.oil = true; rec.level = Math.max(0.42, rec.level || 0.42); S.flags.stage = 5;
-    return msg('酒精灯加热：圆底烧瓶中液体沸腾，乙酸乙酯蒸气经导管冷凝后在饱和 Na₂CO₃ 溶液液面上方形成油状液层，并能闻到果香味。', 'ok');
+    var tm = K.nowSec();
+    lamp.lit = true; f.boiling = true; f.boilAt = tm; f.boilDur = 1.4; f.steam = true; delete f.steamFadeAt;
+    rec.oil = true; rec.oilAt = tm; rec.oilDur = 3.2; K.lvl(rec, Math.max(0.42, rec.level || 0.42), 0.9); S.flags.stage = 5; K.fx(S, 3.6);
+    return msg('酒精灯加热：圆底烧瓶中液体逐渐沸腾，乙酸乙酯蒸气经导管冷凝后在饱和 Na₂CO₃ 溶液液面上方形成油状液层，并能闻到果香味。', 'ok');
   }
   function resetEster(S) {
     var f = K.obj(S, 'flask').data, rec = K.obj(S, 'receiver').data, lamp = K.obj(S, 'lamp').data, del = K.obj(S, 'delivery').data;
-    f.level = 0; f.liquidColor = [204, 228, 236]; f.chips = false; f.boiling = false; f.steam = false; rec.oil = false; lamp.lit = false; del.dip = false;
+    f.level = 0; K.tint(f, 'liquid', [204, 228, 236], 0.8); f.chips = false; f.boiling = false; f.steam = false; delete f.boilAt; delete f.boilDur; delete f.steamFadeAt; delete f.steamFadeDur;
+    rec.oil = false; delete rec.oilAt; delete rec.oilDur; K.clearTw(f, ['level', 'liquid']); K.clearTw(rec, ['level', 'oil']); lamp.lit = false; del.dip = false;
     S.flags.stage = 0; S.flags.tubeOk = false;
     return msg('已倒掉反应液，装置复位，可重新制备。', '');
   }
@@ -533,8 +546,8 @@
     var sm = K.obj(S, 'sample'), d = sm.data, rid = b.uid.slice(2); K.home(b);
     if (d.contents.length) return msg('样品杯里已有待测液；先点样品杯“倒掉并清洗”，再换一种待测液。', 'warn');
     var el = K.obj(S, 'electrode'); if (el.data.in === 'sample') { el.data.in = null; K.home(el); }
-    d.contents = [rid]; d.level = 0.55; d.liquidColor = K.liquidColor(rid); S.flags.sample = rid;
-    S.flags.rinsed = false; resetPhMeasure(S);
+    d.contents = [rid]; K.lvl(d, 0.55, 0.9); K.tint(d, 'liquid', K.liquidColor(rid), 1.1); S.flags.sample = rid;
+    S.flags.rinsed = false; resetPhMeasure(S); K.fx(S, 1.6);
     return msg('样品杯已倒入' + K.reagentName(rid) + '。', '');
   }
   function putElectrode(S, place) {
@@ -546,7 +559,7 @@
     if (!f.calibrated) return msg('电极还没有校准：先把电极浸入 pH 4.00 缓冲液，再点 pH 计“校准”。', 'warn');
     if (!f.rinsed) return msg('校准后电极上残留缓冲液，先用蒸馏水冲洗并用滤纸吸干，再测待测液。', 'warn');
     if (!bk.data.contents.length) return msg('样品杯里还没有待测液，先倒入待测液。', 'warn');
-    el.data.in = 'sample'; el.x = bk.x + 0.03; el.z = bk.z; f.measured = true; f.ph = K.chemPh(bk.data.contents[0]); K.obj(S, 'meter').data.display = f.ph.toFixed(2);
+    el.data.in = 'sample'; el.x = bk.x + 0.03; el.z = bk.z; f.measured = true; f.ph = K.chemPh(bk.data.contents[0]); var m = K.obj(S, 'meter').data; m.display = f.ph.toFixed(2); m.displayAt = K.nowSec(); bk.data.swirlAt = K.nowSec(); bk.data.swirlDur = 1.3; K.fx(S, 1.8);
     var ac = f.ph < 6.9 ? '酸性' : (f.ph > 7.1 ? '碱性' : '中性');
     return msg('pH 计读数稳定：' + K.reagentName(bk.data.contents[0]) + ' 的 pH = ' + f.ph.toFixed(2) + '，溶液显' + ac + '。', 'ok');
   }
@@ -554,12 +567,13 @@
     if (!S.flags.calibrated) return msg('先校准电极，再冲洗后测样。', 'warn');
     if (S.flags.rinsed) return msg('电极已经冲洗并吸干。', '');
     var el = K.obj(S, 'electrode'); el.data.in = null; K.home(el); S.flags.rinsed = true;
+    var w = K.obj(S, 'wash'); if (w) { w.data.flow = true; w.data.flowAt = K.nowSec(); w.data.flowDur = 1.5; } K.fx(S, 1.8);
     return msg('用蒸馏水冲洗电极表面，再用滤纸轻轻吸干（不要擦拭玻璃膜）。现在可以浸入待测液。', 'ok');
   }
   function calibratePh(S) {
     var el = K.obj(S, 'electrode'), m = K.obj(S, 'meter').data;
     if (el.data.in !== 'buffer') return msg('请先把电极浸入 pH 4.00 标准缓冲液，再点“校准 pH 计”。', 'warn');
-    S.flags.calibrated = true; m.calibrated = true; m.display = '4.00'; S.flags.rinsed = false; resetPhMeasure(S); m.display = '4.00';
+    S.flags.calibrated = true; m.calibrated = true; m.display = '4.00'; m.displayAt = K.nowSec(); S.flags.rinsed = false; resetPhMeasure(S); m.display = '4.00'; m.displayAt = K.nowSec(); K.fx(S, 1.4);
     return msg('pH 计已用 pH 4.00 标准缓冲液校准，显示 4.00。取出电极后用蒸馏水冲洗并吸干。', 'ok');
   }
 
@@ -624,14 +638,14 @@
     var f = S.flags, bal = K.obj(S, 'bal'), paper = K.obj(S, 'paper');
     if (f.paperOn) return msg('称量纸已经放在托盘上了。', 'warn');
     if (!bal.data.leveled) return msg('先调平天平，再把称量纸放到托盘上。', 'warn');
-    paper.x = bal.x; paper.z = bal.z; paper.data.lift = 0.143; f.paperOn = true; f.tared = false; f.sample = null; f.mass = null; bal.data.display = '0.00';
+    paper.x = bal.x; paper.z = bal.z; K.tween(paper.data, 'lift', 0.143, 0.7); paper.data.powder = false; f.paperOn = true; f.tared = false; f.sample = null; f.mass = null; bal.data.display = '0.00'; K.fx(S, 1.0);
     return msg('称量纸已放在天平托盘中央。点天平“去皮（TARE）”，显示屏归零。', 'ok');
   }
   function tareBal(S) {
     var f = S.flags, bal = K.obj(S, 'bal').data, paper = K.obj(S, 'paper').data;
     if (!bal.leveled) return msg('天平还没调平，先调平再称量。', 'warn');
     if (!f.paperOn) return msg('托盘上还没有称量纸，药品不能直接放托盘。', 'warn');
-    f.tared = true; bal.display = '0.00'; paper.powder = false; f.sample = null; f.mass = null;
+    f.tared = true; bal.display = '0.00'; paper.powder = false; delete paper.powderAt; delete paper.powderDur; f.sample = null; f.mass = null;
     return msg('已按去皮键（TARE）：称量纸质量被扣除，显示屏为 0.00 g。现在可以取样称量。', 'ok');
   }
   function takeSample(S, dish) {
@@ -639,14 +653,18 @@
     if (!bal.leveled) return msg('先调平天平。', 'warn');
     if (!f.paperOn) return msg('先把称量纸放到天平托盘上。', 'warn');
     if (!f.tared) return msg('先按去皮键（TARE），把称量纸质量扣除后再取药。', 'warn');
-    var isN = dish.uid === 'dish_nacl', mass = isN ? 2.35 : 3.12;
-    paper.powder = true; paper.powderColor = (dish.data.color || [236, 238, 238]).slice(); f.sample = dish.uid; f.mass = mass; bal.display = mass.toFixed(2);
+    var isN = dish.uid === 'dish_nacl', mass = isN ? 2.35 : 3.12, tm = K.nowSec();
+    K.tint(paper, 'powderColor', (dish.data.color || [236, 238, 238]).slice(), 1.0);
+    paper.powder = true; paper.powderAt = tm; paper.powderDur = 1.4;
+    dish.data.taken = true; dish.data.takenAt = tm; dish.data.takenDur = 0.9;
+    f.sample = dish.uid; f.mass = mass; bal.display = mass.toFixed(2); bal.displayAt = tm; K.fx(S, 2.2);
     return msg('用药匙取' + (isN ? ' NaCl' : ' CuSO₄·5H₂O ') + '放到称量纸上：天平读数 ' + mass.toFixed(2) + ' g。', 'ok');
   }
   function resetBal(S) {
     var f = S.flags, bal = K.obj(S, 'bal'), paper = K.obj(S, 'paper');
     f.paperOn = false; f.tared = false; f.sample = null; f.mass = null; bal.data.leveled = false; bal.data.display = '0.00';
-    paper.x = paper.homeX; paper.z = paper.homeZ; paper.data.lift = 0; paper.data.powder = false;
+    paper.x = paper.homeX; paper.z = paper.homeZ; K.tween(paper.data, 'lift', 0, 0.6); paper.data.powder = false; delete paper.data.powderAt; delete paper.data.powderDur;
+    ['dish_nacl', 'dish_cuso4'].forEach(function (u) { var ds = K.obj(S, u); if (ds) { delete ds.data.taken; delete ds.data.takenAt; delete ds.data.takenDur; } }); K.fx(S, 1.0);
     return msg('天平已归零复位：称量纸回到台面，请重新调平、放称量纸并去皮。', '');
   }
 })();

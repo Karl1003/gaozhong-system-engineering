@@ -4,15 +4,14 @@
   var K = window.LabBenchRecipes;
   function msg(m, t) { return { msg: m, tone: t || '' }; }
   function placed(S) { return K.near(K.obj(S, 'flask'), K.obj(S, 'stand'), 0.14); }
-  function nowSec() { return (Date.now() % 100000) / 1000; }
+  function nowSec() { return Date.now() / 1000; }
   function dropAt(S) { K.obj(S, 'burette').data.dripAt = nowSec(); }
   function cHcl(v) { return 0.1000 * v / 20.00; }
   function addIndicator(S, bottle) {
     var f = S.flags;
     if (f.indicator) return msg('锥形瓶中已经滴加了 2 滴酚酞指示剂，溶液仍为无色。', 'warn');
     f.indicator = true;
-    var fl = K.obj(S, 'flask'); fl.data.drops = 2; fl.data.level = 0.4;
-    if (bottle) K.home(bottle);
+    var fl = K.obj(S, 'flask'); fl.data.drops = 2; K.lvl(fl.data, 0.4, 0.6); if (bottle) { bottle.data.dripAt = nowSec(); bottle.data.dripDur = 0.9; K.home(bottle); } K.fx(S, 1.2);
     return msg('向锥形瓶中滴加 2 滴酚酞指示剂，振荡：溶液无色（酚酞在酸性、中性溶液中无色）。', 'ok');
   }
   function placeFlask(S, flask) {
@@ -31,21 +30,24 @@
     if (f.endpoint) return msg('已经到达滴定终点（浅粉红色半分钟不褪色），读数 20.04 mL；直接记录结果即可。', 'warn');
     if (kind === 'fast') {
       if (f.v >= 19) return msg('读数已接近 19.00 mL，请改用缓慢逐滴加入。', 'warn');
-      f.v = 19.00; B.data.reading = f.v; B.data.bubble = false; dropAt(S);
+      f.v = 19.00; B.data.reading = f.v; B.data.bubble = false; dropAt(S); fl.data.swirlAt = nowSec(); fl.data.swirlDur = 1.4; K.fx(S, 1.8);
       return msg('逐滴加入 NaOH 并不断振荡锥形瓶：滴定管读数 19.00 mL，溶液仍为无色。已接近终点，改为缓慢逐滴加入。', 'ok');
     }
     if (kind === 'slow') {
       if (f.v < 19) return msg('还没到 19.00 mL，先逐滴加入至接近终点。', 'warn');
       if (f.v >= 20) return msg('读数已到 20.00 mL，请改用半滴加入精调终点。', 'warn');
-      f.v = Math.round((f.v + 0.25) * 100) / 100; B.data.reading = f.v; dropAt(S);
+      f.v = Math.round((f.v + 0.25) * 100) / 100; B.data.reading = f.v; dropAt(S); fl.data.swirlAt = nowSec(); fl.data.swirlDur = 1.3; K.fx(S, 1.7);
       if (f.v >= 20) return msg('缓慢逐滴加入至 20.00 mL，溶液仍为无色；改用半滴加入，观察局部浅粉红色是否振荡后褪去。', 'ok');
       return msg('缓慢逐滴加入并振荡：读数 ' + f.v.toFixed(2) + ' mL，溶液仍为无色，接近终点。', 'ok');
     }
     if (kind === 'half') {
       if (f.v < 20) return msg('读数还不到 20.00 mL，先用缓慢逐滴加入；接近 20.00 mL 后再改用半滴精调。', 'warn');
       f.v = 20.04; f.endpoint = true; B.data.reading = f.v; dropAt(S);
-      fl.data.liquidColor = [242, 184, 198]; fl.data.level = 0.44; fl.data.drops = 2;
-      var r = msg('半滴加入：溶液变为浅粉红色，振荡后全瓶颜色均匀，30 s 内不褪色——到达滴定终点！终点读数 20.04 mL，消耗 NaOH 标准液 20.04 mL。', 'ok');
+      var tm = nowSec();
+      K.tint(fl.data, 'liquid', [242, 184, 198], 1.9); K.lvl(fl.data, 0.44, 0.8); fl.data.drops = 2;
+      fl.data.plumeAt = tm; fl.data.plumeColor = [242, 150, 188]; fl.data.plumeDur = 1.9;
+      fl.data.swirlAt = tm; fl.data.swirlDur = 1.7; K.fx(S, 2.5);
+      var r = msg('半滴加入：溶液由无色逐渐变为浅粉红色，振荡后全瓶颜色均匀，30 s 内不褪色——到达滴定终点！终点读数 20.04 mL，消耗 NaOH 标准液 20.04 mL。', 'ok');
       r.fxUid = 'flask'; return r;
     }
     return null;
@@ -101,6 +103,7 @@
       }
       if (obj.uid === 'phenol' && id === 'drop') return addIndicator(S, obj);
       if (obj.uid === 'flask' && id === 'swirl') {
+        var fd = K.obj(S, 'flask').data; fd.swirlAt = nowSec(); fd.swirlDur = 1.5; K.fx(S, 1.8);
         if (f.endpoint) return msg('振荡后溶液呈均匀浅粉红色，30 s 内不褪色，终点判断可靠。', 'ok');
         return msg(f.indicator ? '振荡摇匀：溶液仍为无色澄清，继续滴加 NaOH。' : '振荡摇匀：溶液无色澄清；还未加酚酞指示剂。', '');
       }

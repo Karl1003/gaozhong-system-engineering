@@ -8,8 +8,9 @@
   var MARK = C.box(0.014, 0.002, 0.002), GLOSS = C.box(0.006, 0.12, 0.003), DOT = C.sphere(0.005, 6, 4), BUB = C.sphere(0.0035, 6, 4), SED = C.cylinder(0.0215, 0.0175, 0.016, 12, true);
   M.add('testTube', '试管', '玻璃试管：用于少量试剂的反应与比色（如浓度对化学平衡的影响）。可放在试管架上；加热时须用试管夹并先均匀预热，管口不能对着人。', [0.075, 0.23, 0.075], function (d, t) {
     d = d || {};
-    var out = [], glass = [196, 226, 236], lvl = Math.max(0, Math.min(1, d.level == null ? 0.4 : d.level));
-    var liq = Array.isArray(d.liquidColor) ? d.liquidColor : [214, 128, 74];
+    var out = [], glass = [196, 226, 236], tm = M.sec(t), lvl = Math.max(0, Math.min(1, M.ramp(d, t, 'level', 0.8)));
+    var liq = M.fade(d, t, 'liquid', [214, 128, 74], 1.1);
+    if (d.turbid) { var tpMix = d.turbidAt != null ? M.ease(M.prog(d, t, 'turbid', d.turbidDur || 1.7)) : 1; liq = M.mix(liq, Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184], tpMix * 0.6); }
     out.push(it(BOT, [0, 0.025, 0], glass, { alpha: 0.42, double: true, spec: 0.85 }));
     out.push(it(BODY, [0, 0.105, 0], glass, { alpha: 0.36, double: true, spec: 0.85 }));
     out.push(it(RIM, [0, 0.189, 0], glass, { alpha: 0.55, double: true, spec: 0.85 }));
@@ -22,7 +23,7 @@
       out.push(it(LIQ_BOT, [0, 0.025, 0], liq, { alpha: 0.86 }));
       out.push(it(pick.mesh, [0, 0.026 + pick.h / 2, 0], liq, { alpha: 0.84 }));
       if (d.turbid) {
-        var tt = t || 0;
+        var tt = tm;
         var tp = d.turbidAt != null ? Math.max(0, Math.min(1, (tt - d.turbidAt) / (d.turbidDur || 1.7))) : 1;
         var ease = 1 - (1 - tp) * (1 - tp);
         var tc = Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184];
@@ -40,19 +41,40 @@
           for (var sd = 0; sd < 4; sd++) out.push(it(DOT, [Math.cos(sd * 1.9) * 0.008, 0.016 + (sd % 2) * 0.002, Math.sin(sd * 1.9) * 0.007], [226, 196, 72], { alpha: 0.8 }));
         }
       }
+      if (d.swirlAt != null) {
+        var sd2 = d.swirlDur || 1.5, sp2 = (tm - d.swirlAt) / sd2;
+        if (sp2 >= 0 && sp2 < 1) {
+          var sfade = 1 - sp2;
+          for (var si = 0; si < 4; si++) {
+            var ang = si * 1.57 + sp2 * 9.5;
+            out.push(it(DOT, [Math.cos(ang) * 0.011, 0.03 + pick.h * 0.8 + Math.sin(sp2 * 6.28 + si) * 0.009, Math.sin(ang) * 0.011], [242, 248, 250], { alpha: 0.5 * sfade }));
+          }
+        }
+      }
     }
     if (d.precip) {
-      var pc = Array.isArray(d.precip) ? d.precip : [156, 84, 52];
-      out.push(it(SED, [0, 0.014, 0], pc, { alpha: 0.88, spec: 0.12 }));
-      out.push(it(DOT, [0.006, 0.026, 0.004], pc, {}));
-      out.push(it(DOT, [-0.008, 0.025, -0.003], pc, {}));
-      out.push(it(DOT, [0.002, 0.028, -0.009], pc, {}));
+      var pp = M.ease(M.prog(d, t, 'precip', 1.4));
+      var pc = M.fade(d, t, 'precip', [156, 84, 52], 1.2);
+      if (pp > 0.02) {
+        out.push(it(SED, [0, 0.014, 0], pc, { alpha: 0.3 + 0.6 * pp, spec: 0.12 }));
+        if (pp < 0.98) {
+          for (var pd = 0; pd < 6; pd++) { var pa = pd * 1.9 + tm * 0.4; out.push(it(DOT, [Math.cos(pa) * 0.009, 0.02 + (1 - pp) * (0.045 + (pd % 3) * 0.012), Math.sin(pa) * 0.009], pc, { alpha: 0.78 })); }
+        } else {
+          out.push(it(DOT, [0.006, 0.026, 0.004], pc, {}));
+          out.push(it(DOT, [-0.008, 0.025, -0.003], pc, {}));
+          out.push(it(DOT, [0.002, 0.028, -0.009], pc, {}));
+        }
+      }
     }
     if (d.gas) {
-      var tt = t || 0;
-      for (var bi = 0; bi < 3; bi++) {
-        var by = 0.055 + ((tt * 0.085 + bi * 0.04) % 0.115);
-        out.push(it(BUB, [0.006 - bi * 0.006, by, bi === 1 ? 0.004 : -0.003], [236, 244, 246], { alpha: 0.72 }));
+      var gasDur = d.gasDur || 2.8, gp = d.gasAt != null ? (tm - d.gasAt) / gasDur : 0.3;
+      if (gp < 1) {
+        var ga = gp < 0 ? 0 : (gp < 0.12 ? gp / 0.12 : (gp > 0.7 ? Math.max(0, (1 - gp) / 0.3) : 1));
+        var gi = Math.max(0.6, Math.min(1.8, d.gasIntensity || 1)), gn = Math.round(4 * gi);
+        for (var bi = 0; bi < gn; bi++) {
+          var by = 0.04 + ((tm * (0.11 + (bi % 2) * 0.03) + bi * 0.04) % 0.125);
+          out.push(it(BUB, [0.007 - (bi % 4) * 0.0045, by, bi % 2 ? 0.004 : -0.003], d.gasKind === 'cl2' ? [210, 226, 136] : [236, 244, 246], { alpha: 0.72 * ga }));
+        }
       }
     }
     return out;

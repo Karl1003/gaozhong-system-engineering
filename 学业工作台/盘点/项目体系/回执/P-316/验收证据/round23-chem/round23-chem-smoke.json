@@ -1,0 +1,157 @@
+{
+  "time": "2026-12-31T11:56:51.340Z",
+  "checks": {
+    "54 个物件模型 + 31 个配方随页加载；新增 funnel 过滤装置、evaporatingDish 蒸发皿与 9 步粗盐提纯配方": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"env\":\"1.1.0\",\"models\":54,\"recipes\":31,\"salt\":true,\"steps\":9,\"funnel\":true,\"evap\":true}"
+    },
+    "粗盐提纯实验 9 个物件就位；默认无选中时所有物件注释标签全部隐藏": {
+      "pass": true,
+      "detail": "{\"total\":9,\"visible\":0,\"texts\":[],\"state\":[\"sample\",\"beaker\",\"wash\",\"rod\",\"funnel\",\"beaker2\",\"tripod\",\"evap\",\"lamp\"]}"
+    },
+    "鼠标悬浮烧杯：仅烧杯注释显示，底色透明（alpha=0）、无投影边框透明": {
+      "pass": true,
+      "detail": "{\"visible\":[\"beaker:烧杯（粗盐溶液） · 空烧杯\"],\"bg\":\"rgba(0, 0, 0, 0)\",\"border\":\"rgba(0, 0, 0, 0)\",\"shadow\":\"none\"}"
+    },
+    "光标移出实验台物件后，注释标签立即全部隐藏（不占用全局视野）": {
+      "pass": true,
+      "detail": "visible=0"
+    },
+    "步骤①：粗盐样品加入烧杯，杯底出现白色粗盐与黄褐色泥沙固体": {
+      "pass": true,
+      "detail": "{\"d1\":{\"level\":0,\"precip\":[196,186,164]},\"msg\":\"取少量粗盐样品放入烧杯：白色粗盐中混有黄褐色难溶性泥沙。\"}"
+    },
+    "负向校验：未溶解前直接拖去过滤不生效，并提示先加蒸馏水、搅拌溶解": {
+      "pass": true,
+      "detail": "还要先加蒸馏水溶解粗盐。"
+    },
+    "步骤②：洗瓶加蒸馏水，烧杯液面上升至 0.52 并略显浑浊": {
+      "pass": true,
+      "detail": "{\"level\":0.52,\"liquidColor\":[226,234,236]}"
+    },
+    "步骤③：玻璃棒搅拌后粗盐溶解，杯底只留不溶性泥沙 [154,132,102]，玻璃棒蘸液": {
+      "pass": true,
+      "detail": "{\"d3\":{\"level\":0.52,\"precip\":[154,132,102],\"liquidColor\":[224,238,244],\"tip\":[224,238,244]},\"msg\":\"用玻璃棒轻轻搅拌：粗盐逐渐溶解，杯底剩下的黄褐色固体是不溶性泥沙。\"}"
+    },
+    "步骤④：沿玻璃棒过滤——滤纸上有泥沙、湿润，下方烧杯收到 0.42 澄清滤液，粗盐烧杯倒空": {
+      "pass": true,
+      "detail": "{\"residue\":true,\"wet\":true,\"b2level\":0.42,\"b2color\":[216,236,244],\"bLevel\":0.02,\"msgs\":[\"✦ 滤纸上留下不溶性泥沙\",\"✦ 滤液澄清透明\"]}"
+    },
+    "步骤⑤：澄清滤液倒入蒸发皿，滤液烧杯倒空": {
+      "pass": true,
+      "detail": "{\"solution\":true,\"b2level\":0}"
+    },
+    "步骤⑥：蒸发皿平稳放到三脚架石棉网上（抬升 0.18、与三脚架同心固定）": {
+      "pass": true,
+      "detail": "{\"lift\":0.18,\"onTripod\":true,\"ex\":0.36,\"ez\":-0.03,\"tx\":0.36,\"tz\":-0.03,\"fixed\":true}"
+    },
+    "步骤⑦：酒精灯移至三脚架正下方点燃，外焰加热蒸发皿，出现“大量水蒸气逸出”现象": {
+      "pass": true,
+      "detail": "{\"steam\":true,\"heating\":true,\"lit\":true,\"lx\":0.36,\"lz\":-0.03,\"tx\":0.36,\"tz\":-0.03,\"proj\":{\"lamp\":[761,355],\"tripod\":[762,350],\"evap\":[759,389]},\"msgs\":[\"✦ 滤纸上留下不溶性泥沙\",\"✦ 大量水蒸气逸出，液体受热浓缩\"]}"
+    },
+    "步骤⑧：出现较多固体时停止加热——酒精灯熄灭、蒸汽消失、蒸发皿析出白色精盐，结论含“一贴二低三靠”": {
+      "pass": true,
+      "detail": "{\"stopped\":true,\"solid\":true,\"lit\":false,\"msgs\":[\"✦ 滤纸上留下不溶性泥沙\",\"✦ 出现较多白色固体（精盐），停止加热后利用余热蒸干\"]}"
+    },
+    "步骤⑨记入记录本：自动翻到新页，标题含粗盐，页内出现操作时间线、“一贴二低三靠”与“精盐”": {
+      "pass": true,
+      "detail": "{\"recorded\":true,\"count\":1,\"open\":true,\"title\":\"粗盐中难溶性杂质的去除（溶解 · 过滤 · 蒸发结晶）\",\"ops\":9,\"hasFilter\":true,\"hasSalt\":true}"
+    },
+    "页面零 JS 异常 / 控制台错误": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "env": "1.1.0",
+      "models": 54,
+      "recipes": 31,
+      "salt": true,
+      "steps": 9,
+      "funnel": true,
+      "evap": true
+    },
+    "labelsDefault": {
+      "total": 9,
+      "visible": 0,
+      "texts": [],
+      "state": [
+        "sample",
+        "beaker",
+        "wash",
+        "rod",
+        "funnel",
+        "beaker2",
+        "tripod",
+        "evap",
+        "lamp"
+      ]
+    },
+    "hoverBeaker": {
+      "visible": [
+        "beaker:烧杯（粗盐溶液） · 空烧杯"
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgba(0, 0, 0, 0)",
+      "shadow": "none"
+    },
+    "hoverFunnel": [
+      "beaker:烧杯（粗盐溶液） · 溶液已过滤",
+      "funnel:过滤装置（漏斗与滤纸） · 滤纸上有泥沙"
+    ],
+    "heating": {
+      "steam": true,
+      "heating": true,
+      "lit": true,
+      "lx": 0.36,
+      "lz": -0.03,
+      "tx": 0.36,
+      "tz": -0.03,
+      "proj": {
+        "lamp": [
+          761,
+          355
+        ],
+        "tripod": [
+          762,
+          350
+        ],
+        "evap": [
+          759,
+          389
+        ]
+      },
+      "msgs": [
+        "✦ 滤纸上留下不溶性泥沙",
+        "✦ 大量水蒸气逸出，液体受热浓缩"
+      ]
+    },
+    "notebook": {
+      "recorded": true,
+      "count": 1,
+      "open": true,
+      "title": "粗盐中难溶性杂质的去除（溶解 · 过滤 · 蒸发结晶）",
+      "ops": 9,
+      "hasFilter": true,
+      "hasSalt": true
+    }
+  },
+  "perf": {
+    "bench": {
+      "frames": 36,
+      "avgMs": 31.19,
+      "facesPerFrame": 3699,
+      "width": 1280,
+      "height": 760,
+      "rafFps": 37.3,
+      "rafFrameMs": 26.8
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "total": 15,
+  "failed": 0
+}

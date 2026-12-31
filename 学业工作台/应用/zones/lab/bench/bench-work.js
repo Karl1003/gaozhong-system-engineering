@@ -13,7 +13,7 @@
   var FOG = { color: [221, 230, 234], near: 20, far: 60 };
   var V = {
     open: false, mainOn: false, station: null, api: null, tasks: [], task: null, S: null,
-    env: [], envKey: null, scene: null, items: [], objs: [], labelEls: {}, sel: null, dropHover: null,
+    env: [], envKey: null, scene: null, items: [], objs: [], labelEls: {}, sel: null, dropHover: null, hover: null,
     cam: null, cssW: 960, cssH: 560, dpr: 1, yaw: DEF_VIEW.yaw, pitch: DEF_VIEW.pitch, zoom: 1, fit: 1.54,
     press: null, drag: null, orbit: null, dirty: true, raf: 0, lastDraw: 0, toastTimer: 0, pose: null,
     pulse: null, phens: [], phenEls: {}, nbHost: null, resSeen: '', el: null, canvas: null, ctx: null, ro: null, keysBound: false,
@@ -386,7 +386,9 @@
       V.pitch = clamp(V.orbit.pitch - ddy * 0.004, -1.08, -0.12);
       V.dirty = true; return;
     }
-    if (!V.press && !V.drag && V.cam) V.canvas.classList.toggle('pointing', !!pickAt(e.clientX, e.clientY));
+    var hoverUid = e.target === V.canvas && V.cam ? (pickAt(e.clientX, e.clientY) || null) : null;
+    if (hoverUid !== V.hover) { V.hover = hoverUid; V.dirty = true; positionLabels(); }
+    if (!V.press && !V.drag && V.cam) V.canvas.classList.toggle('pointing', !!hoverUid);
   }
   function onUp(e) {
     if (!V.open) return;
@@ -871,32 +873,39 @@
       p = C.projectPoint(B, V.cam, e.anchor);
       if (!p || p.x < -60 || p.x > W + 60 || p.y < -30 || p.y > H + 30) { el.style.display = 'none'; continue; }
       var tgO = call(V.task.tag, V.task, [V.S, e.o], '');
-      el.style.display = 'block';
-      el.style.maxWidth = Math.max(90, Math.min(176, W * 0.28)) + 'px';
-      el.textContent = e.o.label + (tgO ? ' · ' + tgO : '');
-      var w = el.offsetWidth || 80, h = el.offsetHeight || 22;
-      var left = p.x - w / 2, top = p.y - 6 - h;
-      for (var k = 0; k < 12; k++) {
-        var hit = false;
-        for (var j = 0; j < placed.length; j++) {
-          var q = placed[j];
-          if (left < q.x + q.w + 3 && left + w + 3 > q.x && top < q.y + q.h + 2 && top + h + 2 > q.y) { hit = true; break; }
+      var active = V.sel === e.o.uid || V.hover === e.o.uid || (V.drag && V.drag.uid === e.o.uid) || V.dropHover === e.o.uid;
+      var left = p.x, top = p.y - 28, w = 0, h = 0;
+      if (active) {
+        el.style.display = 'block';
+        el.style.maxWidth = Math.max(90, Math.min(176, W * 0.28)) + 'px';
+        el.textContent = e.o.label + (tgO ? ' · ' + tgO : '');
+        w = el.offsetWidth || 80; h = el.offsetHeight || 22;
+        left = p.x - w / 2; top = p.y - 6 - h;
+        for (var k = 0; k < 12; k++) {
+          var hit = false;
+          for (var j = 0; j < placed.length; j++) {
+            var q = placed[j];
+            if (left < q.x + q.w + 3 && left + w + 3 > q.x && top < q.y + q.h + 2 && top + h + 2 > q.y) { hit = true; break; }
+          }
+          if (!hit) break;
+          top -= (h + 3);
         }
-        if (!hit) break;
-        top -= (h + 3);
+        left = Math.max(4, Math.min(W - w - 4, left)); top = Math.max(4, Math.min(H - h - 4, top));
+        placed.push({ x: left, y: top, w: w, h: h });
+        el.style.left = left + 'px'; el.style.top = top + 'px'; el.style.transform = 'none';
+        el.classList.add('on');
+        el.classList.toggle('sel', V.sel === e.o.uid);
+        el.classList.toggle('tgt', tg === e.o.uid);
+      } else {
+        el.style.display = 'none'; el.classList.remove('on', 'sel', 'tgt');
       }
-      left = Math.max(4, Math.min(W - w - 4, left)); top = Math.max(4, Math.min(H - h - 4, top));
-      placed.push({ x: left, y: top, w: w, h: h });
-      el.style.left = left + 'px'; el.style.top = top + 'px'; el.style.transform = 'none';
-      el.classList.toggle('sel', V.sel === e.o.uid);
-      el.classList.toggle('tgt', tg === e.o.uid);
       var pe = V.phenEls[e.o.uid];
       if (pe) {
         pe.style.display = 'block';
         pe.style.maxWidth = Math.max(120, Math.min(238, W * 0.44)) + 'px';
         var pw = pe.offsetWidth || 120, ph = pe.offsetHeight || 22;
         var pl = Math.max(4, Math.min(W - pw - 4, p.x - pw / 2));
-        var pt = top + h + 3;
+        var pt = active ? top + h + 3 : p.y - ph - 6;
         if (pt + ph > H - 62) pt = Math.max(4, top - ph - 3);
         for (var kk = 0; kk < 8; kk++) {
           var hit2 = false;
@@ -1002,7 +1011,7 @@
     ensureDom();
     if (V.open) close();
     V.station = st; V.api = api; V.tasks = K.byStation(st.id);
-    V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null; V.pulse = null; V.resSeen = ''; V.sfxLast = null; V.sfxCount = 0; sfxSync();
+    V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.hover = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null; V.pulse = null; V.resSeen = ''; V.sfxLast = null; V.sfxCount = 0; sfxSync();
     resetView();
     $('lbwStation').textContent = st.fpName || st.name || '实验台';
     $('lbwSub').textContent = (typeof api.subjectName === 'function' ? call(api.subjectName, api, [], '') : '') + ' · 台面操作模式 · 本工位 ' + V.tasks.length + ' 项实验';
@@ -1021,7 +1030,7 @@
     unbindKeys(); clearTimeout(V.toastTimer);
     if (V.el) { V.el.classList.remove('on'); V.el.setAttribute('aria-hidden', 'true'); }
     root.document.documentElement.classList.remove('lbw-lock');
-    V.press = null; V.drag = null; V.orbit = null; V.dropHover = null; hideDropHint();
+    V.press = null; V.drag = null; V.orbit = null; V.dropHover = null; V.hover = null; hideDropHint();
     if (V.canvas) V.canvas.classList.remove('grabbing', 'pointing');
     var box = $('lbwInset'); if (box) box.classList.remove('on');
     closeHelp(); closeRefs();

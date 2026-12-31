@@ -1,0 +1,381 @@
+{
+  "schema": "p209/unified-model-layer-build-report/v1",
+  "generatedAt": "2026-12-31",
+  "output": "data/unified-model-cards.json",
+  "bytes": 659051,
+  "sha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
+  "sources": {
+    "v22": {
+      "path": "盘点/项目体系/回执/P-209/隔离试跑/v22-题目模型卡-v1/data/题目模型卡-v1.json",
+      "sha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648",
+      "bytes": 128331,
+      "schema": "p209/exam-model-card-layer/v1",
+      "version": "v1.0",
+      "title": "2026 湖北高考数学19题+物理15题 题目模型卡层（隔离草案）",
+      "cardCount": 34,
+      "familyCount": 15
+    },
+    "v24": {
+      "path": "盘点/项目体系/回执/P-209/隔离试跑/v24-题目模型卡-四科扩展/data/题目模型卡四科扩展-v1.json",
+      "sha256": "5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89",
+      "bytes": 517495,
+      "schema": "p209/exam-model-card-layer/v1",
+      "version": "v1.1-extended-4subjects",
+      "title": "题目模型卡·化学/生物/语文/英语130题扩展草案",
+      "cardCount": 130,
+      "familyCount": 71
+    }
+  },
+  "stats": {
+    "modelCards": 164,
+    "subjects": 6,
+    "families": 86,
+    "questions": 164,
+    "typeCardsLinked": 30,
+    "compositeCardsLinked": 51,
+    "compositeLinkedQuestions": 99,
+    "singlePointModels": 65,
+    "draftOnly": true,
+    "repairedFields": 20,
+    "subjectStats": [
+      {
+        "subjectCode": "SX",
+        "subject": "数学",
+        "count": 19,
+        "familyCount": 9,
+        "questionIds": [
+          "GK2026-SX-01",
+          "GK2026-SX-02",
+          "GK2026-SX-03",
+          "GK2026-SX-04",
+          "GK2026-SX-05",
+          "GK2026-SX-06",
+          "GK2026-SX-07",
+          "GK2026-SX-08",
+          "GK2026-SX-09",
+          "GK2026-SX-10",
+          "GK2026-SX-11",
+          "GK2026-SX-12",
+          "GK2026-SX-13",
+          "GK2026-SX-14",
+          "GK2026-SX-15",
+          "GK2026-SX-16",
+          "GK2026-SX-17",
+          "GK2026-SX-18",
+          "GK2026-SX-19"
+        ]
+      },
+      {
+        "subjectCode": "WL",
+        "subject": "物理",
+        "count": 15,
+        "familyCount": 6,
+        "questionIds": [
+          "GK2026-WL-01",
+          "GK2026-WL-02",
+          "GK2026-WL-03",
+          "GK2026-WL-04",
+          "GK2026-WL-05",
+          "GK2026-WL-06",
+          "GK2026-WL-07",
+          "GK2026-WL-08",
+          "GK2026-WL-09",
+          "GK2026-WL-10",
+          "GK2026-WL-11",
+          "GK2026-WL-12",
+          "GK2026-WL-13",
+          "GK2026-WL-14",
+          "GK2026-WL-15"
+        ]
+      },
+      {
+        "subjectCode": "HX",
+        "subject": "化学",
+        "count": 19,
+        "familyCount": 19,
+        "questionIds": [
+          "GK2026-HX-01",
+          "GK2026-HX-02",
+          "GK2026-HX-03",
+          "GK2026-HX-04",
+          "GK2026-HX-05",
+          "GK2026-HX-06",
+          "GK2026-HX-07",
+          "GK2026-HX-08",
+          "GK2026-HX-09",
+          "GK2026-HX-10",
+          "GK2026-HX-11",
+          "GK2026-HX-12",
+          "GK2026-HX-13",
+          "GK2026-HX-14",
+          "GK2026-HX-15",
+          "GK2026-HX-16",
+          "GK2026-HX-17",
+          "GK2026-HX-18",
+          "GK2026-HX-19"
+        ]
+      },
+      {
+        "subjectCode": "SW",
+        "subject": "生物",
+        "count": 22,
+        "familyCount": 22,
+        "questionIds": [
+          "GK2026-SW-01",
+          "GK2026-SW-02",
+          "GK2026-SW-03",
+          "GK2026-SW-04",
+          "GK2026-SW-05",
+          "GK2026-SW-06",
+          "GK2026-SW-07",
+          "GK2026-SW-08",
+          "GK2026-SW-09",
+          "GK2026-SW-10",
+          "GK2026-SW-11",
+          "GK2026-SW-12",
+          "GK2026-SW-13",
+          "GK2026-SW-14",
+          "GK2026-SW-15",
+          "GK2026-SW-16",
+          "GK2026-SW-17",
+          "GK2026-SW-18",
+          "GK2026-SW-19",
+          "GK2026-SW-20",
+          "GK2026-SW-21",
+          "GK2026-SW-22"
+        ]
+      },
+      {
+        "subjectCode": "YW",
+        "subject": "语文",
+        "count": 22,
+        "familyCount": 21,
+        "questionIds": [
+          "GK2026-YW-01",
+          "GK2026-YW-02",
+          "GK2026-YW-03",
+          "GK2026-YW-04",
+          "GK2026-YW-05",
+          "GK2026-YW-06",
+          "GK2026-YW-07",
+          "GK2026-YW-08",
+          "GK2026-YW-09",
+          "GK2026-YW-10",
+          "GK2026-YW-11",
+          "GK2026-YW-12",
+          "GK2026-YW-13",
+          "GK2026-YW-14",
+          "GK2026-YW-15",
+          "GK2026-YW-16",
+          "GK2026-YW-17",
+          "GK2026-YW-18",
+          "GK2026-YW-19",
+          "GK2026-YW-20",
+          "GK2026-YW-21",
+          "GK2026-YW-22"
+        ]
+      },
+      {
+        "subjectCode": "YY",
+        "subject": "英语",
+        "count": 67,
+        "familyCount": 9,
+        "questionIds": [
+          "GK2026-YY-01",
+          "GK2026-YY-02",
+          "GK2026-YY-03",
+          "GK2026-YY-04",
+          "GK2026-YY-05",
+          "GK2026-YY-06",
+          "GK2026-YY-07",
+          "GK2026-YY-08",
+          "GK2026-YY-09",
+          "GK2026-YY-10",
+          "GK2026-YY-11",
+          "GK2026-YY-12",
+          "GK2026-YY-13",
+          "GK2026-YY-14",
+          "GK2026-YY-15",
+          "GK2026-YY-16",
+          "GK2026-YY-17",
+          "GK2026-YY-18",
+          "GK2026-YY-19",
+          "GK2026-YY-20",
+          "GK2026-YY-21",
+          "GK2026-YY-22",
+          "GK2026-YY-23",
+          "GK2026-YY-24",
+          "GK2026-YY-25",
+          "GK2026-YY-26",
+          "GK2026-YY-27",
+          "GK2026-YY-28",
+          "GK2026-YY-29",
+          "GK2026-YY-30",
+          "GK2026-YY-31",
+          "GK2026-YY-32",
+          "GK2026-YY-33",
+          "GK2026-YY-34",
+          "GK2026-YY-35",
+          "GK2026-YY-36",
+          "GK2026-YY-37",
+          "GK2026-YY-38",
+          "GK2026-YY-39",
+          "GK2026-YY-40",
+          "GK2026-YY-41",
+          "GK2026-YY-42",
+          "GK2026-YY-43",
+          "GK2026-YY-44",
+          "GK2026-YY-45",
+          "GK2026-YY-46",
+          "GK2026-YY-47",
+          "GK2026-YY-48",
+          "GK2026-YY-49",
+          "GK2026-YY-50",
+          "GK2026-YY-51",
+          "GK2026-YY-52",
+          "GK2026-YY-53",
+          "GK2026-YY-54",
+          "GK2026-YY-55",
+          "GK2026-YY-56",
+          "GK2026-YY-57",
+          "GK2026-YY-58",
+          "GK2026-YY-59",
+          "GK2026-YY-60",
+          "GK2026-YY-61",
+          "GK2026-YY-62",
+          "GK2026-YY-63",
+          "GK2026-YY-64",
+          "GK2026-YY-65",
+          "GK2026-YY-66",
+          "GK2026-YY-67"
+        ]
+      }
+    ]
+  },
+  "repairedFamilyIds": {
+    "v22": 0,
+    "v24": 130
+  },
+  "repairs": [
+    {
+      "cardId": "MD-YY-01",
+      "field": "knowledge",
+      "from": "听力理解（第一节",
+      "to": "听力理解（第一节）"
+    },
+    {
+      "cardId": "MD-YY-02",
+      "field": "knowledge",
+      "from": "听力理解（第一节",
+      "to": "听力理解（第一节）"
+    },
+    {
+      "cardId": "MD-YY-03",
+      "field": "knowledge",
+      "from": "听力理解（第一节",
+      "to": "听力理解（第一节）"
+    },
+    {
+      "cardId": "MD-YY-04",
+      "field": "knowledge",
+      "from": "听力理解（第一节",
+      "to": "听力理解（第一节）"
+    },
+    {
+      "cardId": "MD-YY-05",
+      "field": "knowledge",
+      "from": "听力理解（第一节",
+      "to": "听力理解（第一节）"
+    },
+    {
+      "cardId": "MD-YY-06",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-07",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-08",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-09",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-10",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-11",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-12",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-13",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-14",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-15",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-16",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-17",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-18",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-19",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    },
+    {
+      "cardId": "MD-YY-20",
+      "field": "knowledge",
+      "from": "听力理解（第二节",
+      "to": "听力理解（第二节）"
+    }
+  ]
+}

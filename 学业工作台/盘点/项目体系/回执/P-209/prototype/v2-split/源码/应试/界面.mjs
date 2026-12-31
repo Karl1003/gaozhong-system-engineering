@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.8';
+export const EXAM_VERSION = 'v2split-exam-v1.9';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -187,7 +187,7 @@ export function renderExamCard({ packs, pack }) {
   const primary = ready[0];
   const title = primary.sourceTitle || '高考数学';
   const days = daysBetween(primary.baseDate, primary.examDate);
-  const dateLine = days === null ? '' : `距 ${esc(primary.examDate)} · ${days} 天（基准 ${esc(primary.baseDate)}）`;
+  const dateLine = days === null ? '' : `<span data-exam-countdown="${esc(primary.examDate)}">距 ${esc(primary.examDate)} · ${days} 天（基准 ${esc(primary.baseDate)}）</span>`;
   const subjectTitle = ready.length > 1
     ? ready.map((item) => `${item.subjectName} ${item.questionCount} 题`).join(' + ')
     : `${primary.subjectName} ${primary.questionCount} 题`;
@@ -787,6 +787,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       sourceHashes: PACK.sourceHashes,
       formulaCount: FORMULA_COUNT,
       formulaMissing: 0,
+      examDate: PACK.examDate || '',
       methodCardCount: PACK.methodCardCount || 0,
       methodSha256: PACK.methodSha256 || '',
       storageKey: STORAGE_KEY
@@ -839,6 +840,24 @@ export function renderExamClient({ packs, grade, storage }) {
     '  var PAPERS = ' + safeJson(entries) + ';',
     '  var RUNTIMES = {};',
     '  var ACTIVE_ID = PAPERS[0].id;',
+    '  function examDaysLeft(examDate) {',
+    "    var parts = String(examDate || '').split('-').map(Number);",
+    '    if (parts.length !== 3 || parts.some(function(n){ return !isFinite(n); })) return null;',
+    '    var now = new Date();',
+    '    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());',
+    '    var target = Date.UTC(parts[0], parts[1] - 1, parts[2]);',
+    '    return Math.round((target - today) / 86400000);',
+    '  }',
+    '  function updateExamCountdown() {',
+    "    var nodes = document.querySelectorAll('[data-exam-countdown]');",
+    '    for (var i = 0; i < nodes.length; i += 1) {',
+    "      var examDate = nodes[i].getAttribute('data-exam-countdown');",
+    '      var left = examDaysLeft(examDate);',
+    '      if (left === null) continue;',
+    "      nodes[i].textContent = left >= 0 ? '距 ' + examDate + ' · ' + left + ' 天' : '考试日 ' + examDate + ' 已过';",
+    '    }',
+    '  }',
+    '  updateExamCountdown();',
     '  function setActivePaper(id) { if (RUNTIMES[id]) ACTIVE_ID = id; }',
     '  PAPERS.forEach(function(item){',
     '    var runtime = (' + examClientRuntime.toString() + ')(item.pack, item.formula, item.formulaCount, gradeOne, gradeAll, createExamStore, item.storageKey, ' + JSON.stringify(EXAM_VERSION) + ', item.judgment, item.rootId, item.id, setActivePaper);',

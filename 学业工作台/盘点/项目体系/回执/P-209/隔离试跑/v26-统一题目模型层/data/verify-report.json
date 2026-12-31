@@ -1,0 +1,155 @@
+{
+  "schema": "p209/unified-model-layer-verify-report/v1",
+  "checkedAt": "2026-12-31",
+  "passed": 29,
+  "total": 29,
+  "failed": 0,
+  "dataSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
+  "checks": [
+    {
+      "name": "构建确定性：连续两次重建文本逐字节一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "磁盘数据与当前源码重建一致",
+      "ok": true,
+      "detail": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+    },
+    {
+      "name": "build-report 的 bytes/sha 与数据文件一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "schema/version/date/reviewStatus 固定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "六科 164 张模型卡 / 86 族 / 164 题 / 164 单选题号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学科张数 SX19 WL15 HX19 SW22 YW22 YY67",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "学科模型族 SX9 WL6 HX19 SW22 YW21 YY9",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模型卡 id 164 个全部唯一",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelKey 164 个全部唯一",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "questionIds 164 个全部唯一且一卡一题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "题号前缀与学科一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全部为草案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模型卡字段集一致且完整",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模型族 schema 统一为 id/subjectCode/subject/name/count/cardIds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模型族 id 86 个唯一且都挂到对应学科",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每张卡都在且只在一个族的 cardIds 中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每张卡 familyId 存在且 familyName 与族名一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v24 原 130 条错链已全部修正（familyId 与族 id 一致）",
+      "ok": true,
+      "detail": "{\"v22\":0,\"v24\":130}"
+    },
+    {
+      "name": "源哈希锁定 v22 与 v24",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "两份源文件现状与锁定哈希一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字段完整性：名称/短名/工具/思考/依据/答题形式/检查/步骤/陷阱均非空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "四层句法 recognize/judge/exclude 全部非空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "逻辑六键 signal/model/tool/criterion/boundary/check 全部非空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "20 条截断括号已补全，全部 knowledge 括号配平",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "补全后的英语听力考点为第一节/第二节",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "统计一致：题型 30 / 复合 51 / 挂复合 99 / 单点 65",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "每科统计与实体一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "源分量统计锁定 34 + 130",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无生成时刻漂移（无 ISO 时间串）",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

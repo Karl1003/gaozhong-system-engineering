@@ -5,7 +5,7 @@
 - 主柱模板字符串的初始换行、末尾换行、模块拼接顺序都进入最终 HTML；移动代码后若只差少量字节，先检查拼接处，不要改原校验。
 - `源码/浏览器/组合.mjs` 的首个 `'\n'` 对应原 `const js = \`` 后的换行；各浏览器模块末尾换行对应原行边界。
 - `源码/样式/页面.mjs` 和三个 HTML 模板同样是精确模板，不是可随意格式化的片段。
-- 合入三卷应试模块与四层判断逻辑卡后正式 `index.html` = `14542031` B / `c618bee4…dc0a`；关闭判断卡态 `14269435` B / `77a1e199…a690`；`../v2/index.html` 仍为旧冻结 11617712 B / `4ebb62bf…9cb5`，两者不再逐字节相等。旧 `v2-split` 冻结契约文档的历史字节数不要拿来当当前 gate。
+- 合入三卷应试模块、四层判断逻辑卡与 v26 统一题目模型层后正式 `index.html` = `14543022` B / `425d1752…7f10`；关闭判断卡态 `14270426` B / `e57f975f…6c7d`；`../v2/index.html` 仍为旧冻结 11617712 B / `4ebb62bf…9cb5`，两者不再逐字节相等。旧 `v2-split` 冻结契约文档的历史字节数不要拿来当当前 gate。
 
 ## 浏览器共享闭包与应试运行态
 
@@ -17,7 +17,8 @@
 - 运行态输入即保存：root 委托 `input`/`change`，答题写入 `state.answers`，回炉草稿写入 `state.review.answers`；结果页不再渲染 `[data-input-qid]`，关闭弹层时不能把答案清空。
 - `renderExamCard` 每个座位仍是一个 `.p2-ovcard.p2-exam-card`，内含数学/物理/化学三行 `.p2-exam-paper`，先数学后物理后化学；`[data-exam-open]` 第一个命中数学，数学卡状态用 `[data-exam-status="SX"]`，物理用 `[data-exam-status="WL"]`，化学用 `[data-exam-status="HX"]`。测试不要把所有 `[data-exam-status]` 当数学。
 - `loadExamModule()` 动态 import 四个模块；`P209_EXAM_ALLOW_DEGRADED=1` 时才允许降级构建（旧环境变量 `P209_PATCH_ALLOW_DEGRADED` 兼容）。正常构建必须 4 模块全在、57 项检查全绿；任一模块缺失时 `cardHtml` 都渲染降级占位（即使数据包已读入），但 `report` 仍保留已读入包的元数据。
-- 四层判断逻辑卡 `判断.mjs` 只读 v19 v2.1 数据（SHA `75b7389d…57783`，schema `p209/exam-judgment-library/v2.1`）取数学 19 真题卡 + 4 题型卡 + 10 复合卡、化学 19 真题卡 + 5 题型卡 + 8 复合卡，读物理 15 题判断卡（SHA `15769ed8…19f2`，schema `p209-physics-judgment-cards/v1`，version `v1.0`）取物理 15 真题卡 + 4 题型卡 + 7 复合卡；并从 v22 题目模型卡层（SHA `595df7b9…3a648`，schema `p209/exam-model-card-layer/v1`）按 `subjectCode` 取数学 19 / 物理 15 张题目模型卡，从 v24 题目模型卡四科扩展（SHA `5689d41e…fe89`）取化学 19 张题目模型卡。`P209_JUDGMENT_OFF=1` 关闭时三套 `PAPERS` 内嵌 `judgment` 都是空对象、`count=0,modelCount=0`。默认启用，卡片必须默认折叠且摘要带「规则草案 · 未审定」；审查数据后若改 `reviewStatus`，同步 UI 的 `data-judgment-status` 与内部检查。
+- 四层判断逻辑卡 `判断.mjs` 只读 v19 v2.1 数据（SHA `75b7389d…57783`，schema `p209/exam-judgment-library/v2.1`）取数学 19 真题卡 + 4 题型卡 + 10 复合卡、化学 19 真题卡 + 5 题型卡 + 8 复合卡，读物理 15 题判断卡（SHA `15769ed8…19f2`，schema `p209-physics-judgment-cards/v1`，version `v1.0`）取物理 15 真题卡 + 4 题型卡 + 7 复合卡；题目模型卡只读 v26 统一题目模型层（SHA `2b254237…048b9`，schema `p209/exam-model-card-layer/v2`，version `v2.0-unified-164`，164 卡 / 86 族）再按 `subjectCode` 切片；模型层已修正 v24 的 130 条 `familyId` 错链并补全 20 条英语听力截断括号，正式源码不得再分读 v22/v24。`P209_JUDGMENT_OFF=1` 关闭时三套 `PAPERS` 内嵌 `judgment` 都是空对象、`count=0,modelCount=0`。默认启用，卡片必须默认折叠且摘要带「规则草案 · 未审定」；审查数据后若改 `reviewStatus`，同步 UI 的 `data-judgment-status` 与内部检查。
+- 倒计时必须按天刷新：静态 HTML 保留基准日 26 天回退文本以维持离线确定性，但浏览器加载后 `updateExamCountdown()` 会把总览与今日两处 `[data-exam-countdown]` 改成按当天算的 `距 2027-01-25 · N 天`；验收不能写死 26 天，应比较运行态文本与测试机当日计算值。
 - 物理原卷图：`figureHtml()` 在题干和解析中渲染 `<figure class="p2ex-figure" data-figure-qid="…">`，图依赖题共 11 题 12 图；Q11 是 1 个 figure 含 2 张原图，不要按「每题单图」断言。题干不再含 `（见图：…）`，图注文字收进折叠 `details.p2ex-fignote`。注意数学讲义正文本来就有 `（见图：…）`，不要用「整页 HTML 不含 `（见图：`」做检查。
 - 化学原卷图：`figureHtml()` 对带 `label` 的图项在图片后输出 `<div class="p2ex-figcap">label · 官方原卷图</div>`；化学 14 题 19 图（Q7 2 图、Q12 2 图、Q17 3 图、Q19 2 图，其余单图），作答页与结果页均为 14 `.p2ex-figure` / 19 `.p2ex-figure-img` / 19 `.p2ex-figcap`。Q4/Q13 表格题以整张表格图作为 figure、选项为纯字母（`A. A`…`D. D`），题干不含「见图」；Q17 题干为「结构简式如图。」；全卷题干/选项不得含 `（见图` 或 Markdown 表格压扁的 `|`。`p2ex-fignote` 折叠注记只对 `figure.notes` 非空时输出（物理与化学 Q17/Q19 使用）。
 - CSS 由 `renderExamStyles()` 并入 `cssPage` 放进 `<head>` 一次；卡片渲染函数不得再输出 `<style id="p2ex-style">`。
@@ -25,7 +26,7 @@
 ## 路径与报告口径
 
 - 从 `v2-split/` 到 `学业工作台/` 的相对深度必须保持 `../../../../../..`。移动目录会同时破坏数据加载、一键脚本和沙箱验收。
-- `report.json` 中 `file` 与 `examMethods.qualityReview.file` 仍指向 `回执/P-209/prototype/v2/...`，这是 v5.1 冻结报告口径，不是漏改路径；实际产物写在本目录。`examPatch` 是新增字段，版本 `v2split-exam-v1.8`、`paperCount=3`、含 `papers[]` 与 `physics` / `chemistry` 摘要；`judgment` 是数学判断摘要，`physicsJudgment` 是物理判断摘要，`chemistryJudgment` 是化学判断摘要，均含 `modelCount/modelSource/modelSourceSha256`。
+- `report.json` 中 `file` 与 `examMethods.qualityReview.file` 仍指向 `回执/P-209/prototype/v2/...`，这是 v5.1 冻结报告口径，不是漏改路径；实际产物写在本目录。`examPatch` 是新增字段，版本 `v2split-exam-v1.9`、`paperCount=3`、含 `papers[]` 与 `physics` / `chemistry` 摘要；`judgment` 是数学判断摘要，`physicsJudgment` 是物理判断摘要，`chemistryJudgment` 是化学判断摘要，均含 `modelCount/modelSource/modelSourceSha256/modelSchema/modelVersion/modelLayerCount/modelFamilyCount`。
 - 物理包哈希：`隔离试跑/v23-物理15题整卷/data/physics-exam-pack.json` = `c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22`；化学包哈希：`隔离试跑/v25-化学19题整卷/data/chemistry-exam-pack.json` = `c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9`；`数据.mjs` 的 `EXPECTED_PHYSICS_SHA256` / `EXPECTED_CHEMISTRY_SHA256` 与内部检查/验收都锁死它们，改包必须同步重跑 v23/v25 verify 与正式验收。化学源审计同时锁定 v12 化学题 `f5ac1360…c5f`、v9 方法卡 `fd4b2014…61d5`、v19 判断库 `75b7389d…7783`、v24 模型卡 `5689d41e…fe89`、官方 PDF `e7ec0492…8681`。
 - `BASE_DATE='2026-12-30'`、考试日、旧主柱版本号与 825/36 等口径均不可借重构更新；物理/化学 baseDate `2026-12-31` 只来自 v23/v25 数据包本身。
 

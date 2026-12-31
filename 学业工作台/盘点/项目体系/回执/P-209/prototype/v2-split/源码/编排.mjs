@@ -39,6 +39,10 @@ function summarizeJudgment(judgment) {
     modelCount: value.modelCount || 0,
     modelSource: value.modelSource || '',
     modelSourceSha256: value.modelSourceSha256 || '',
+    modelSchema: value.modelSchema || '',
+    modelVersion: value.modelVersion || '',
+    modelLayerCount: value.modelLayerCount || 0,
+    modelFamilyCount: value.modelFamilyCount || 0,
     ids: Array.isArray(value.ids) ? value.ids : []
   };
 }

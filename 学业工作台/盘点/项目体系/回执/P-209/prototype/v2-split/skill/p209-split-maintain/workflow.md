@@ -19,7 +19,8 @@
   - `判分.mjs` 负责 M2，`clientGradeSource()` 必须能序列化进运行态；
   - `存储.mjs` 负责 M3，`review.answers` 持久化回炉草稿，`clientStorageSource()` 必须能序列化进运行态；
   - `界面.mjs` 负责 M4，构建期用 Temml 预渲染公式；三卷各用一个 root/存储键/runtime，物理 root 为 `p2-exam-root-WL`、存储键 `p209-v2split-exam-v1-WL`，化学 root 为 `p2-exam-root-HX`、存储键 `p209-v2split-exam-v1-HX`；运行态函数内只用浏览器可用语法，DOM 查询必须限定在 `ROOT_ID` / `PAPER_ID` 作用域；`figureHtml()` 内嵌原图并折叠图注，图项带 `label` 时在图片后输出 `<div class="p2ex-figcap">label · 官方原卷图</div>`，作答页和结果页都渲染；判断逻辑卡也由运行态 `judgmentCardHtml()` 渲染，每套卷的 `PAPERS` 项内嵌自身 judgment，结果页默认折叠、作答页不渲染。
-  - `判断.mjs` 负责只读加载 v19 v2.1 判断库（SHA 锁定 + schema/version 校验），筛数学 19 张真题卡、4 张题型卡、10 张复合考法卡、化学 19 张真题卡、5 张题型卡、8 张复合考法卡；并只读加载物理 15 题判断卡（SHA `15769ed8…19f2`，schema `p209-physics-judgment-cards/v1`，version `v1.0`），取 15 真题卡、4 题型卡、7 复合卡（7 题挂复合）；同时读取 v22 题目模型卡层（SHA `595df7b9…3a648`，schema `p209/exam-model-card-layer/v1`，version `v1.0`）按 `subjectCode` 取数学 19 / 物理 15 张题目模型卡，并读取 v24 题目模型卡层（SHA `5689d41e…fe89`）取化学 19 张题目模型卡按题号一一挂接；校验三句判据、logic 链、4 工具（1 正 3 错）、`typeCardId`/`compositeIds` 可解析、模型卡 `modelKey`/`logic`/题号唯一；默认启用，`P209_JUDGMENT_OFF=1` 可关闭。
+  - `判断.mjs` 负责只读加载 v19 v2.1 判断库（SHA 锁定 + schema/version 校验），筛数学 19 张真题卡、4 张题型卡、10 张复合考法卡、化学 19 张真题卡、5 张题型卡、8 张复合考法卡；并只读加载物理 15 题判断卡（SHA `15769ed8…19f2`，schema `p209-physics-judgment-cards/v1`，version `v1.0`），取 15 真题卡、4 题型卡、7 复合卡（7 题挂复合）；题目模型卡改读 v26 统一题目模型层（SHA `2b254237…048b9`，schema `p209/exam-model-card-layer/v2`，version `v2.0-unified-164`，164 卡 / 86 族），单层加载器一次校验全层与族双向回指，再按 `subjectCode` 取数学 19 / 物理 15 / 化学 19 张；三科复用同一个 `loadSubjectJudgment()`，不再各写一份重复加载器；校验三句判据、logic 链、4 工具（1 正 3 错）、`typeCardId`/`compositeIds` 可解析、模型卡 `modelKey`/`logic`/族归属/题号唯一；默认启用，`P209_JUDGMENT_OFF=1` 可关闭。
+  - 卡片倒计时由 `renderExamCard()` 输出 `[data-exam-countdown]` 静态回退，再由 `renderExamClient()` 注入的 `updateExamCountdown()` 在页面加载时按当天本机日期刷新总览与今日两处文本。
 - 四层判断卡由运行态 `judgmentCardHtml()` 渲染：题目模型（三句 + 6 行链：信号/模型/工具/判据/边界/检查），①真题判断（三句 + 5 行链 + 四工具），②题型判断（三句 + 4 行链），③复合判断（组件/接口/三句/边界检查，单点题显式提示）；结果页默认折叠、作答页不渲染、每张标「规则草案 · 未审定」。
 - 报告：改 `源码/报告/报告.mjs`；写盘与哈希归 `写出.mjs`；内部断言归 `内部检查.mjs`（当前 57 键）。
 
@@ -33,8 +34,8 @@ node 验收-应试模块.mjs
 node check-preview-v2.mjs
 ```
 
-- 构建必须退出 0，内部 57 项 `checks` 全部为 `true`，产出固定 bytes/SHA（`14542031` B / `c618bee4…dc0a`）；关闭判断卡构建也必须 57 项全绿并固定 `14269435` B / `77a1e199…a690`。
-- 应试验收必须 `P209_V2SPLIT_EXAM_PASS 152/152`，含 M1—M3 单测（数学 + 物理 + 化学）、三构建同哈希、4 次逐模块拿掉仍通过、Edge 无头三卷闭环与 15 张截图（数学 01–09，物理 10–12，化学 13 作答页、14 结果页、15 Q5 判断卡）。
+- 构建必须退出 0，内部 57 项 `checks` 全部为 `true`，产出固定 bytes/SHA（`14543022` B / `425d1752…7f10`）；关闭判断卡构建也必须 57 项全绿并固定 `14270426` B / `e57f975f…6c7d`。
+- 应试验收必须 `P209_V2SPLIT_EXAM_PASS 154/154`，含 M1—M3 单测（数学 + 物理 + 化学）、v26 统一模型层校验、三构建同哈希、4 次逐模块拿掉仍通过、Edge 无头三卷闭环与 15 张截图（数学 01–09，物理 10–12，化学 13 作答页、14 结果页、15 Q5 判断卡）。
 - `check-preview-v2.mjs` 当前已知基线为 36 通过 / 3 失败（源统计 7896 vs 7934、P206-EXAM-0580 编校核源、Edge selftest），不属于应试模块引入；若出现其它失败必须查清，不能改 `content/` 或删除断言来掩盖。
 
 ## 4. 完整验收
@@ -47,8 +48,8 @@ node skill/p209-split-maintain/scripts/重建并校验.mjs
 
 再检查：
 
-- `index.html`、`report.json` 均重新生成；`report.json.examPatch.version = v2split-exam-v1.8`、`paperCount=3`，`report.json.judgment` 为 `count=19,typeCount=4,compositeCount=10,linkedCompositeQuestions=10,modelCount=19,reviewStatus=draft`，`report.json.physicsJudgment` 为 `count=15,typeCount=4,compositeCount=7,linkedCompositeQuestions=7,modelCount=15,reviewStatus=draft`，`report.json.chemistryJudgment` 为 `count=19,typeCount=5,compositeCount=8,linkedCompositeQuestions=8,modelCount=19,reviewStatus=draft`。
-- `验收证据/runtime-evidence.json` 与 15 张截图刷新，断言 152/152。
+- `index.html`、`report.json` 均重新生成；`report.json.examPatch.version = v2split-exam-v1.9`、`paperCount=3`，`report.json.judgment` 为 `count=19,typeCount=4,compositeCount=10,linkedCompositeQuestions=10,modelCount=19,reviewStatus=draft`，`report.json.physicsJudgment` 为 `count=15,typeCount=4,compositeCount=7,linkedCompositeQuestions=7,modelCount=15,reviewStatus=draft`，`report.json.chemistryJudgment` 为 `count=19,typeCount=5,compositeCount=8,linkedCompositeQuestions=8,modelCount=19,reviewStatus=draft`；三份摘要均带 `modelSource=…/v26-统一题目模型层/…`、`modelSchema=p209/exam-model-card-layer/v2`、`modelVersion=v2.0-unified-164`、`modelLayerCount=164`、`modelFamilyCount=86`。
+- `验收证据/runtime-evidence.json` 与 15 张截图刷新，断言 154/154。
 - 四层判断逻辑卡默认折叠、标注「规则草案 · 未审定」；`P209_JUDGMENT_OFF=1` 时三份报告均为 `enabled=false,count=0,modelCount=0` 且 57 项检查全绿。
 - 四个原样支撑/校验模块与 `../v2/` 逐字节一致；`../v2/index.html` 仍是旧冻结哈希。
 - 一键脚本对 `check-preview-v2.mjs` 只放行上述 3 项已知存量失败，出现新失败即退出非 0。
@@ -60,7 +61,7 @@ node skill/p209-split-maintain/scripts/重建并校验.mjs
 2. 保留输入包的 `工作台/content/`、P-201/P-206/P-208、P-209 只读数据与 skills；ZIP 本身不复制这些只读事实源。
 3. 删除已存在的生成产物（`index.html`、`report.json`、`验收证据/` 下旧证据或在全新解压目录操作），运行一键脚本。
 4. 对比重建前后 `index.html` 与 `report.json` 的哈希/字段；`index.html` 必须逐字节一致。
-5. 将真实命令、退出码、bytes/SHA、152 项结果、已知 3 项失败与哈希审计写入 `验证日志.md`。
+5. 将真实命令、退出码、bytes/SHA、154 项结果、已知 3 项失败与哈希审计写入 `验证日志.md`。
 
 ## 6. 扩展原则
 

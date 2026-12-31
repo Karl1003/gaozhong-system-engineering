@@ -85,6 +85,7 @@ export function createReport(context) {
   subjects: six.subjects.map((s) => ({ subject: s.subjectName, section: s.sectionId, filled: s.coverage.filled, gap: s.coverage.gap, methods: countBySubject[s.subjectName] || 0 })),
   examMethods: { total: records.length, missingRows, missingPlaceholders: meta.stats.stepsMissing * 2 + meta.stats.examplesMissing, essence: essenceStats, lecture: lectureStats, curation: curationStats, coverage: coverageStats, quality: qualityStats, qualityReview: { schema: qualityReview.schema, file: qualityReviewFile, summary: qualityReview.summary } },
   sourceHashes,
-  examPatch: examReportOf(context)
+  examPatch: examReportOf(context),
+  judgment: context.judgmentReport || { enabled: false, ok: true, reason: 'unavailable', source: '', sourceSha256: '', schema: '', version: '', count: 0, typeCount: 0, compositeCount: 0, linkedCompositeQuestions: 0, reviewStatus: '', ids: [] }
   };
 }

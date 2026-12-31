@@ -10,8 +10,28 @@ import { renderClientScript } from './浏览器/组合.mjs';
 import { renderDocument } from './模板/文档.mjs';
 import { buildQualityReview, renderQualityReview } from '../quality-review.mjs';
 import { levelOf, summarizeEssence, summarizeLectures, LEVEL_QUIZ } from '../essence.mjs';
+import { loadJudgment } from './应试/判断.mjs';
 
 const EXAM_SOURCE = '盘点/项目体系/回执/P-209/隔离试跑/v8-数学19题整卷/questions.json';
+
+function summarizeJudgment(judgment) {
+  const value = judgment || {};
+  return {
+    enabled: Boolean(value.enabled),
+    ok: value.ok !== false,
+    reason: value.reason == null ? 'unavailable' : value.reason,
+    source: value.source || '',
+    sourceSha256: value.sourceSha256 || '',
+    schema: value.schema || '',
+    version: value.version || '',
+    count: value.count || 0,
+    typeCount: value.typeCount || 0,
+    compositeCount: value.compositeCount || 0,
+    linkedCompositeQuestions: value.linkedCompositeQuestions || 0,
+    reviewStatus: value.reviewStatus || '',
+    ids: Array.isArray(value.ids) ? value.ids : []
+  };
+}
 
 async function optionalImport(specifier) {
   try {
@@ -80,9 +100,10 @@ async function loadExamModule(workspace) {
   if (!storageModule) missing.push('存储');
   if (missing.length) return degraded('缺少模块：' + missing.join('、'), pack);
   try {
-    const clientHtml = renderExamClient({ pack, grade: gradeModule, storage: storageModule });
+    const judgment = loadJudgment(workspace, pack);
+    const clientHtml = renderExamClient({ pack, grade: gradeModule, storage: storageModule, judgment });
     const cardHtml = renderExamCard({ pack });
-    return { enabled: true, ok: true, reason: '', cardHtml, clientHtml, css, report: makeReport(true, '', pack) };
+    return { enabled: true, ok: true, reason: '', cardHtml, clientHtml, css, judgment, report: makeReport(true, '', pack) };
   } catch (error) {
     return degraded('M4 渲染异常：' + error.message, pack);
   }
@@ -102,6 +123,7 @@ export async function buildPreview(metaUrl) {
   const methods = renderMethodLibrary({ ...data, coverageStats });
   const coverageHtml = renderCoverage({ coverageStats, qualityStats, qualityReview });
   const examPatch = await loadExamModule(paths.workspace);
+  const judgmentReport = summarizeJudgment(examPatch.judgment);
   const cssPage = renderPageStyles() + (examPatch.css || '');
   const js = renderClientScript(LEVEL_QUIZ) + (examPatch.clientHtml || '');
   const context = {
@@ -121,6 +143,7 @@ export async function buildPreview(metaUrl) {
     js,
     LEVEL_QUIZ,
     examPatch,
+    judgmentReport,
     examCardHtml: examPatch.cardHtml || ''
   };
   const html = renderDocument(context);

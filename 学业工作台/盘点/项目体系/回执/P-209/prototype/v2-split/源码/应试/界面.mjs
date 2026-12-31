@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.4';
+export const EXAM_VERSION = 'v2split-exam-v1.5';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -121,6 +121,28 @@ const EXAM_CSS = `
 .p2ex-method .is-ok{color:#7ef0b2}
 .p2ex-method .is-no{color:#ff9d9d}
 .p2ex-method-tag{display:inline-block;border:1px solid #2a4f78;border-radius:999px;padding:0 6px;margin-left:6px;font-size:11px;color:#9db6d6}
+.p2ex-judgment{margin-top:8px;border:1px solid #3b5f8a;border-radius:10px;padding:8px 10px;background:#0d1a2c;font-size:12.5px;line-height:1.65}
+.p2ex-judgment summary{cursor:pointer;color:#f0c37e;font-weight:700}
+.p2ex-judgment-sec{margin-top:7px}
+.p2ex-judgment-sec b{color:#9db6d6;font-weight:600}
+.p2ex-jdraft{margin-top:6px;padding:4px 8px;border:1px dashed #7a6330;border-radius:7px;background:#1b190e;color:#f0c37e;font-size:12px}
+.p2ex-jline{margin:4px 0;padding:5px 8px;border-radius:7px;border:1px solid #2a4f78;background:#07101e}
+.p2ex-jline--recognize{border-color:#2f7d55;background:#0b1f16;color:#8df0ba}
+.p2ex-jline--judge{border-color:#7a6330;background:#1b190e;color:#f0d08a}
+.p2ex-jline--exclude{border-color:#8a3a3a;background:#210d0d;color:#ffaaaa}
+.p2ex-jchain{margin-top:7px;display:grid;gap:3px}
+.p2ex-jchain-row{color:#d6e6ff}
+.p2ex-jchain-row i{display:inline-block;min-width:56px;color:#7cb8e8;font-style:normal}
+.p2ex-judgment ul{margin:3px 0 0 18px;padding:0}
+.p2ex-judgment .is-ok{color:#7ef0b2}
+.p2ex-judgment .is-no{color:#ff9d9d}
+.p2ex-judgment-q{margin-top:4px}
+.p2ex-judgment-type{margin-top:10px;padding-top:8px;border-top:1px dashed #2a4f78}
+.p2ex-judgment-comp{margin-top:10px;padding-top:8px;border-top:1px dashed #2a4f78}
+.p2ex-jcomp{margin:5px 0;padding:6px 8px;border:1px dashed #2a4f78;border-radius:8px}
+.p2ex-jcomp-head{color:#f0c37e;font-weight:700}
+.p2ex-jcomp-meta{color:#9db6d6;font-size:12px;margin:2px 0 4px}
+.p2ex-judgment-single{color:#9db6d6}
 .p2ex-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .p2ex-note{font-size:12px;color:#9db6d6}
 .p2ex-msg{padding:8px 10px;border-radius:10px;border:1px solid #7a6330;background:#1c1a0e;color:#f0c37e;font-size:13px;margin-bottom:10px}
@@ -155,7 +177,7 @@ export function renderExamCard({ pack }) {
 </div>`;
 }
 
-function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, createExamStore, EXAM_STORAGE_KEY, VERSION) {
+function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, createExamStore, EXAM_STORAGE_KEY, VERSION, JUDGMENT) {
   'use strict';
   const STORE = createExamStore(window.localStorage, EXAM_STORAGE_KEY);
   let state = STORE.load();
@@ -166,6 +188,9 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
   const timeLimit = Number(PACK.timeLimitSeconds) > 0 ? Number(PACK.timeLimitSeconds) : 7200;
   const QUESTIONS = Array.isArray(PACK.questions) ? PACK.questions : [];
   const QUESTION_BY_ID = Object.fromEntries(QUESTIONS.map((item) => [item.id, item]));
+  const JUDGMENT_CARDS = (JUDGMENT && JUDGMENT.cards) || {};
+  const JUDGMENT_TYPES = (JUDGMENT && JUDGMENT.types) || {};
+  const JUDGMENT_COMPOSITES = (JUDGMENT && JUDGMENT.composites) || {};
   const MODE_LABEL = {
     'single-exact': '单选 · 自动判',
     'multi-partial-v1': '多选 · 部分得分',
@@ -355,6 +380,61 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     if (pitfalls.length) html += '<div class="p2ex-method-sec p2ex-method-pitfalls"><b>⑤ 易错点</b><ul>' + pitfalls.map((line) => '<li>' + rich(line) + '</li>').join('') + '</ul></div>';
     return html + '</details>';
   }
+  function judgmentLines(parts) {
+    const p = parts || {};
+    let html = '';
+    if (p.recognize) html += '<div class="p2ex-jline p2ex-jline--recognize"><b>识别</b>：' + rich(p.recognize) + '</div>';
+    if (p.judge) html += '<div class="p2ex-jline p2ex-jline--judge"><b>判定</b>：' + rich(p.judge) + '</div>';
+    if (p.exclude) html += '<div class="p2ex-jline p2ex-jline--exclude"><b>排除</b>：' + rich(p.exclude) + '</div>';
+    return html;
+  }
+  function judgmentChain(rows) {
+    const clean = rows.filter((row) => row[1]);
+    if (!clean.length) return '';
+    return '<div class="p2ex-jchain">' + clean.map((row) => '<div class="p2ex-jchain-row"><i>' + esc(row[0]) + '</i>' + rich(row[1]) + '</div>').join('') + '</div>';
+  }
+  function judgmentCardHtml(item) {
+    const card = JUDGMENT_CARDS[item.id];
+    if (!card) return '';
+    const logic = card.logic || {};
+    const typeCard = card.typeCardId ? JUDGMENT_TYPES[card.typeCardId] : null;
+    const compositeCards = (card.compositeIds || []).map((id) => JUDGMENT_COMPOSITES[id]).filter(Boolean);
+    const draft = (card.reviewStatus || 'draft') !== 'reviewed';
+    const chain = judgmentChain([
+      ['信号', logic.signal],
+      ['候选考法', logic.candidate],
+      ['选工具', logic.tool],
+      ['判据', logic.criterion],
+      ['检查', logic.check]
+    ]);
+    let html = '<details class="p2ex-judgment" data-judgment-qid="' + esc(item.id) + '" data-judgment-status="' + esc(draft ? 'draft' : 'reviewed') + '" data-type-card="' + esc(card.typeCardId || '') + '" data-composite-count="' + compositeCards.length + '"><summary>判断逻辑卡 · ' + esc(card.short || item.knowledge || '') + '<span class="p2ex-method-tag">三层判读：真题 / 题型 / 复合</span><span class="p2ex-method-tag">' + (draft ? '规则草案 · 未审定' : '已审定') + '</span></summary>';
+    if (draft) html += '<div class="p2ex-jdraft">规则草案 · 未审定：仅作做题思路提示，以教材、评分标准与教师意见为准。</div>';
+    html += '<div class="p2ex-judgment-sec p2ex-judgment-q"><b>① 真题判断 · ' + esc(card.type || '') + '</b>' + judgmentLines(card.sentenceParts) + chain;
+    const choices = card.toolChoices || [];
+    if (choices.length) html += '<div class="p2ex-judgment-sec"><b>四工具辨析</b><ul>' + choices.map((choice) => '<li class="' + (choice.correct ? 'is-ok' : 'is-no') + '">' + (choice.correct ? '✓ ' : '× ') + rich(choice.name) + '：' + rich(choice.feedback || '') + '</li>').join('') + '</ul></div>';
+    html += '</div>';
+    if (typeCard) {
+      const tl = typeCard.logic || {};
+      html += '<div class="p2ex-judgment-sec p2ex-judgment-type" data-type-card="' + esc(typeCard.id) + '"><b>② 题型判断 · ' + esc(typeCard.name) + '</b>' + judgmentLines(typeCard.sentenceParts)
+        + judgmentChain([['信号', tl.signal], ['判型', tl.criterion], ['边界', typeCard.boundary || tl.boundary], ['检查', tl.check]])
+        + '</div>';
+    }
+    if (compositeCards.length) {
+      html += '<div class="p2ex-judgment-sec p2ex-judgment-comp"><b>③ 复合判断 · ' + compositeCards.length + ' 类</b>';
+      compositeCards.forEach((comp, index) => {
+        const cl = comp.logic || {};
+        html += '<div class="p2ex-jcomp" data-composite-id="' + esc(comp.id) + '"><div class="p2ex-jcomp-head">' + esc((index + 1) + '. ' + comp.name) + '</div>'
+          + '<div class="p2ex-jcomp-meta">组件：' + esc((comp.components || []).join(' × ')) + '；接口：' + rich(comp.interface || cl.interface || '') + '</div>'
+          + judgmentLines(comp.sentenceParts)
+          + judgmentChain([['边界', comp.boundary || cl.boundary], ['检查', cl.check]])
+          + '</div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="p2ex-judgment-sec p2ex-judgment-single"><b>③ 复合判断</b>：本题按单点题处理（未挂复合考法卡）。</div>';
+    }
+    return html + '</details>';
+  }
   function questionHtml(item, answers, options) {
     const opts = options || {};
     const result = opts.result;
@@ -397,6 +477,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       }
       html += '<details' + (opts.openSolution ? ' open' : '') + '><summary>标准答案与解析（折叠）</summary><div>标准答案：' + rich(item.answer) + '</div><div style="white-space:pre-wrap;margin-top:6px">' + rich(item.solution) + '</div></details>';
       html += methodCardHtml(item, Boolean(opts.openMethod));
+      html += judgmentCardHtml(item);
       html += '</div>';
     }
     return html + '</section>';
@@ -649,6 +730,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       methodCardCount: PACK.methodCardCount || 0,
       methodSha256: PACK.methodSha256 || ''
     }),
+    judgment: () => ({ count: Object.keys(JUDGMENT_CARDS).length, ids: Object.keys(JUDGMENT_CARDS), typeCount: Object.keys(JUDGMENT_TYPES).length, compositeCount: Object.keys(JUDGMENT_COMPOSITES).length }),
     reset: () => {
       state = STORE.clear();
       reviewFeedback = '';
@@ -659,7 +741,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
   };
 }
 
-export function renderExamClient({ pack, grade, storage }) {
+export function renderExamClient({ pack, grade, storage, judgment }) {
   const formula = buildFormulaMap(pack);
   const safeJson = (value) => JSON.stringify(value)
     .replace(/</g, '\\u003c')
@@ -673,7 +755,8 @@ export function renderExamClient({ pack, grade, storage }) {
     '  var PACK = ' + safeJson(pack) + ';',
     '  var FORMULA = ' + safeJson(formula.map) + ';',
     '  var FORMULA_COUNT = ' + formula.count + ';',
-    '  (' + examClientRuntime.toString() + ')(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, createExamStore, EXAM_STORAGE_KEY, ' + JSON.stringify(EXAM_VERSION) + ');',
+    '  var JUDGMENT = ' + safeJson(judgment && judgment.ok ? { cards: judgment.cards || {}, types: judgment.types || {}, composites: judgment.composites || {} } : { cards: {}, types: {}, composites: {} }) + ';',
+    '  (' + examClientRuntime.toString() + ')(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, createExamStore, EXAM_STORAGE_KEY, ' + JSON.stringify(EXAM_VERSION) + ', JUDGMENT);',
     '})();'
   ].join('\n');
 }

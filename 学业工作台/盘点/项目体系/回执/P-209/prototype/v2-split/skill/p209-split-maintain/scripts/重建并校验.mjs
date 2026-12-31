@@ -5,8 +5,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const expectedBytes = 12080000;
-const expectedSha256 = 'aba7a69197f0f46a522ec09c1b69bd934ea03028948434a0045ef6232a23f529';
+const expectedBytes = 12165882;
+const expectedSha256 = 'a87bb67f5096c97cd4d49938a4a0af9ad929b0f1f78dcbbe322296785d388be7';
 const oldIndexSha256 = '4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5';
 const knownPreviewFailures = ['源统计与 meta 一致', '编校修逐条核源', 'Edge 无头自测模式'];
 
@@ -30,7 +30,7 @@ if (build.status !== 0) throw new Error('build exited ' + build.status + '\n' + 
 const checkMatch = build.out.match(/checks (\{.*\})\n/);
 if (!checkMatch) throw new Error('build 输出缺少 checks');
 const checks = JSON.parse(checkMatch[1]);
-if (Object.keys(checks).length !== 48 || !Object.values(checks).every(Boolean)) {
+if (Object.keys(checks).length !== 51 || !Object.values(checks).every(Boolean)) {
   throw new Error('内部检查未全绿：' + JSON.stringify(Object.entries(checks).filter(([, value]) => !value)));
 }
 
@@ -41,8 +41,17 @@ if (bytes !== expectedBytes || digest !== expectedSha256) {
   throw new Error('index mismatch: bytes=' + bytes + ' sha256=' + digest);
 }
 
+const report = JSON.parse(fs.readFileSync(path.join(root, 'report.json'), 'utf8'));
+if (!(report.judgment && report.judgment.enabled === true && report.judgment.ok === true && report.judgment.count === 19 && report.judgment.typeCount === 4 && report.judgment.compositeCount === 10 && report.judgment.linkedCompositeQuestions === 10 && report.judgment.reviewStatus === 'draft' && report.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783')) {
+  throw new Error('judgment 报告摘要不匹配：' + JSON.stringify(report.judgment));
+}
+const indexHtml = fs.readFileSync(indexFile, 'utf8');
+if (!indexHtml.includes('var JUDGMENT = {') || !indexHtml.includes('data-judgment-qid=') || !indexHtml.includes('data-type-card=') || !indexHtml.includes('data-composite-id=') || !indexHtml.includes('规则草案 · 未审定')) {
+  throw new Error('index 缺少三层判断逻辑卡运行态或草案标注');
+}
+
 const acceptance = run('验收-应试模块.mjs');
-if (acceptance.status !== 0 || !/P209_V2SPLIT_EXAM_PASS 84\/84/.test(acceptance.out)) {
+if (acceptance.status !== 0 || !/P209_V2SPLIT_EXAM_PASS 92\/92/.test(acceptance.out)) {
   throw new Error('应试模块验收未通过：exit=' + acceptance.status + '\n' + acceptance.out.slice(-2000));
 }
 
@@ -88,4 +97,4 @@ if (fs.existsSync(hashList)) {
   console.log('ORIGINAL_HASH_AUDIT files=' + rows.length + ' mismatches=0');
 }
 
-console.log('P209_SPLIT_GATE_OK bytes=' + bytes + ' sha256=' + digest + ' checks=48 exam=84/84');
+console.log('P209_SPLIT_GATE_OK bytes=' + bytes + ' sha256=' + digest + ' checks=51 exam=92/92');

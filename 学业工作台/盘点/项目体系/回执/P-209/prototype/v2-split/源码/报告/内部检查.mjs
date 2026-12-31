@@ -1,6 +1,8 @@
 export function runInternalChecks(context) {
-  const { html, essenceStats, lectureStats, coverageStats, qualityStats, qualityReview, LEVEL_QUIZ, curationStats, boardNamedCount, boardRowCounts, cssPage } = context;
+  const { html, essenceStats, lectureStats, coverageStats, qualityStats, qualityReview, LEVEL_QUIZ, curationStats, boardNamedCount, boardRowCounts, cssPage, judgmentReport } = context;
 const allowDegraded = process.env.P209_EXAM_ALLOW_DEGRADED === '1' || process.env.P209_PATCH_ALLOW_DEGRADED === '1';
+const judgmentDisabled = process.env.P209_JUDGMENT_OFF === '1';
+const judgmentSha = '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783';
 const checks = {
   subjects6: (html.match(/class="p2-subject"/g) || []).length === 6,
   methodRows825: (html.match(/<details class="p2-mrow"/g) || []).length === 825,
@@ -47,8 +49,15 @@ const checks = {
   examPatchCardTwice: allowDegraded || ((html.match(/class="p2-ovcard p2-exam-card"/g) || []).length === 2 && html.includes('id="p2-ov-exam-slot"') && html.includes('id="p2-today-exam-slot"') && (html.match(/<style id="p2ex-style">/g) || []).length === 0 && html.includes('.p2ex-mask{position:fixed') && html.includes('.p2ex-dialog{')),
   examPatchData19: allowDegraded || ((html.match(/"scoringMode":"single-exact"/g) || []).length === 8 && (html.match(/"scoringMode":"multi-partial-v1"/g) || []).length === 3 && (html.match(/"scoringMode":"fill-normalized"/g) || []).length === 3 && (html.match(/"scoringMode":"self-eval"/g) || []).length === 5),
   examPatchRoot: allowDegraded || (context.examPatch && context.examPatch.ok === true && html.includes("el.id = 'p2-exam-root'") && html.includes('window.__p209ExamPatch = {')),
-  examPatchReport: allowDegraded || (!!(context.examPatch && context.examPatch.ok === true && context.examPatch.report && context.examPatch.report.version === 'v2split-exam-v1.4' && context.examPatch.report.questionCount === 19 && context.examPatch.report.objectiveScore === 73 && context.examPatch.report.subjectiveScore === 77 && context.examPatch.report.totalScore === 150 && context.examPatch.report.methodCardCount === 19 && context.examPatch.report.sourceHashes && context.examPatch.report.sourceHashes.questionsSha256 && context.examPatch.report.sourceHashes.sourceHtmlSha256 && context.examPatch.report.sourceHashes.methodSha256)),
+  examPatchReport: allowDegraded || (!!(context.examPatch && context.examPatch.ok === true && context.examPatch.report && context.examPatch.report.version === 'v2split-exam-v1.5' && context.examPatch.report.questionCount === 19 && context.examPatch.report.objectiveScore === 73 && context.examPatch.report.subjectiveScore === 77 && context.examPatch.report.totalScore === 150 && context.examPatch.report.methodCardCount === 19 && context.examPatch.report.sourceHashes && context.examPatch.report.sourceHashes.questionsSha256 && context.examPatch.report.sourceHashes.sourceHtmlSha256 && context.examPatch.report.sourceHashes.methodSha256)),
   examPatchRuntime: allowDegraded || (html.includes("state.review.status === 'passed'") && html.includes('PACK.reviewNextDueAfterPass') && html.includes('gradeAll(PACK, state.answers)') && html.includes('createExamStore(window.localStorage, EXAM_STORAGE_KEY)') && html.includes('data-exam-open') && html.includes('p2-exam-root')),
+  judgmentGate: allowDegraded || (judgmentDisabled
+    ? Boolean(judgmentReport && judgmentReport.enabled === false && judgmentReport.ok === true && judgmentReport.count === 0 && judgmentReport.typeCount === 0 && judgmentReport.compositeCount === 0 && judgmentReport.sourceSha256 === '')
+    : Boolean(judgmentReport && judgmentReport.enabled === true && judgmentReport.ok === true && judgmentReport.count === 19 && judgmentReport.typeCount === 4 && judgmentReport.compositeCount === 10 && judgmentReport.linkedCompositeQuestions === 10 && judgmentReport.reviewStatus === 'draft' && judgmentReport.schema === 'p209/exam-judgment-library/v2.1' && judgmentReport.version === 'v2.1' && judgmentReport.ids.length === 19 && judgmentReport.ids.every((id) => /^GK2026-SX-\d\d$/.test(id)) && judgmentReport.sourceSha256 === judgmentSha)),
+  judgmentRuntime: allowDegraded || (judgmentDisabled
+    ? html.includes('var JUDGMENT = {"cards":{},"types":{},"composites":{}};')
+    : (html.includes('var JUDGMENT = {') && html.includes('"reviewStatus":"draft"') && html.includes('p2ex-judgment') && html.includes('data-judgment-qid=') && html.includes('data-type-card=') && html.includes('data-composite-id=') && html.includes('function judgmentCardHtml') && html.includes('规则草案 · 未审定') && (html.match(/<style id="p2ex-style">/g) || []).length === 0)),
+  judgmentClosedByDefault: allowDegraded || judgmentDisabled || (html.includes('<details class="p2ex-judgment"') && !html.includes('<details class="p2ex-judgment" open') && !html.includes('class="p2ex-judgment" open')),
   noExternal: !/https?:\/\//.test(cssPage) && !/src="http/.test(html)
 };
 console.log('checks', JSON.stringify(checks));

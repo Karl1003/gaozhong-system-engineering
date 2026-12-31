@@ -185,8 +185,8 @@
     }
   ],
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 12080000,
-  "sha256": "aba7a69197f0f46a522ec09c1b69bd934ea03028948434a0045ef6232a23f529",
+  "bytes": 12165882,
+  "sha256": "a87bb67f5096c97cd4d49938a4a0af9ad929b0f1f78dcbbe322296785d388be7",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "daysLeft": 26,
@@ -404,7 +404,7 @@
     "enabled": true,
     "ok": true,
     "reason": "",
-    "version": "v2split-exam-v1.4",
+    "version": "v2split-exam-v1.5",
     "modules": {
       "data": true,
       "grade": true,
@@ -424,5 +424,40 @@
       "sourceHtmlSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
       "methodSha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
     }
+  },
+  "judgment": {
+    "enabled": true,
+    "ok": true,
+    "reason": "",
+    "source": "盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+    "sourceSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+    "schema": "p209/exam-judgment-library/v2.1",
+    "version": "v2.1",
+    "count": 19,
+    "typeCount": 4,
+    "compositeCount": 10,
+    "linkedCompositeQuestions": 10,
+    "reviewStatus": "draft",
+    "ids": [
+      "GK2026-SX-01",
+      "GK2026-SX-02",
+      "GK2026-SX-03",
+      "GK2026-SX-04",
+      "GK2026-SX-05",
+      "GK2026-SX-06",
+      "GK2026-SX-07",
+      "GK2026-SX-08",
+      "GK2026-SX-09",
+      "GK2026-SX-10",
+      "GK2026-SX-11",
+      "GK2026-SX-12",
+      "GK2026-SX-13",
+      "GK2026-SX-14",
+      "GK2026-SX-15",
+      "GK2026-SX-16",
+      "GK2026-SX-17",
+      "GK2026-SX-18",
+      "GK2026-SX-19"
+    ]
   }
 }

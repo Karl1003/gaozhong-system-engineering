@@ -5,7 +5,7 @@
 - 主柱模板字符串的初始换行、末尾换行、模块拼接顺序都进入最终 HTML；移动代码后若只差少量字节，先检查拼接处，不要改原校验。
 - `源码/浏览器/组合.mjs` 的首个 `'\n'` 对应原 `const js = \`` 后的换行；各浏览器模块末尾换行对应原行边界。
 - `源码/样式/页面.mjs` 和三个 HTML 模板同样是精确模板，不是可随意格式化的片段。
-- 合入应试模块后正式 `index.html` = 12080000 B / `aba7a691…f529`；`../v2/index.html` 仍为旧冻结 11617712 B / `4ebb62bf…9cb5`，两者不再逐字节相等。旧 `v2-split` 冻结契约文档的历史字节数不要拿来当当前 gate。
+- 合入应试模块与三层判断逻辑卡后正式 `index.html` = 12165882 B / `a87bb67f…88be7`；`../v2/index.html` 仍为旧冻结 11617712 B / `4ebb62bf…9cb5`，两者不再逐字节相等。旧 `v2-split` 冻结契约文档的历史字节数不要拿来当当前 gate。
 
 ## 浏览器共享闭包与应试运行态
 
@@ -14,13 +14,14 @@
 - `LEVEL_QUIZ` 只在 `筛选.mjs` 的构建参数中序列化；不要复制第二份层级 rubric 数据。
 - 应试运行态由 `examClientRuntime.toString()`、`grade.clientGradeSource()`、`storage.clientStorageSource()` 拼接注入；这三个函数内只能使用浏览器环境可用语法，不能引用 Node 全局或模块作用域变量。
 - 运行态输入即保存：root 委托 `input`/`change`，答题写入 `state.answers`，回炉草稿写入 `state.review.answers`；结果页不再渲染 `[data-input-qid]`，关闭弹层时不能把答案清空。
-- `loadExamModule()` 动态 import 四个模块；`P209_EXAM_ALLOW_DEGRADED=1` 时才允许降级构建（旧环境变量 `P209_PATCH_ALLOW_DEGRADED` 兼容）。正常构建必须 4 模块全在、48 项检查全绿。
+- `loadExamModule()` 动态 import 四个模块；`P209_EXAM_ALLOW_DEGRADED=1` 时才允许降级构建（旧环境变量 `P209_PATCH_ALLOW_DEGRADED` 兼容）。正常构建必须 4 模块全在、51 项检查全绿。
+- 三层判断逻辑卡 `判断.mjs` 只读 v19 v2.1 数据（SHA `75b7389d…57783`，schema `p209/exam-judgment-library/v2.1`），取 19 真题卡 + 4 题型卡 + 10 复合卡；`P209_JUDGMENT_OFF=1` 关闭时仍保留 CSS/运行态但 `JUDGMENT = {"cards":{},"types":{},"composites":{}}`、`count=0`。默认启用，卡片必须默认折叠且摘要带「规则草案 · 未审定」；审查数据后若改 `reviewStatus`，同步 UI 的 `data-judgment-status` 与内部检查。
 - CSS 由 `renderExamStyles()` 并入 `cssPage` 放进 `<head>` 一次；卡片渲染函数不得再输出 `<style id="p2ex-style">`。
 
 ## 路径与报告口径
 
 - 从 `v2-split/` 到 `学业工作台/` 的相对深度必须保持 `../../../../../..`。移动目录会同时破坏数据加载、一键脚本和沙箱验收。
-- `report.json` 中 `file` 与 `examMethods.qualityReview.file` 仍指向 `回执/P-209/prototype/v2/...`，这是 v5.1 冻结报告口径，不是漏改路径；实际产物写在本目录。`examPatch` 是新增字段，版本 `v2split-exam-v1.4`。
+- `report.json` 中 `file` 与 `examMethods.qualityReview.file` 仍指向 `回执/P-209/prototype/v2/...`，这是 v5.1 冻结报告口径，不是漏改路径；实际产物写在本目录。`examPatch` 是新增字段，版本 `v2split-exam-v1.5`；`judgment` 是判断逻辑卡摘要字段。
 - `BASE_DATE='2026-12-30'`、考试日、旧主柱版本号与 825/36 等口径均不可借重构更新。
 
 ## 冻结文件与校验

@@ -3,7 +3,7 @@
 ## 1. 定位事实源与改动层
 
 1. 阅读工程根 `拆分映射表.md`，按原函数或页面职责找到模块，不在入口堆业务逻辑。
-2. 阅读 `源码/编排.mjs`，确认数据在上下文中的来源与消费位置；应试模块由 `loadExamModule()` 动态装载并写入 `context.examPatch` / `context.examCardHtml`。
+2. 阅读 `源码/编排.mjs`，确认数据在上下文中的来源与消费位置；应试模块由 `loadExamModule()` 动态装载并写入 `context.examPatch` / `context.examCardHtml`；判断逻辑卡由 `loadJudgment()` 从 v19 v2.1 判断库取数学 19 张真题卡，摘要写入 `context.judgmentReport`。
 3. 数据事实只能来自既有只读 JSON、P-206 渲染器及原样支撑模块；不要在模板里复制数据清单。
 4. 浏览器交互的源代码是返回字符串的构建模块。修改前先阅读 `源码/浏览器/组合.mjs`，理解共享 IIFE 闭包与拼接顺序；应试模块运行态由 `界面.mjs` 的 `examClientRuntime` 序列化注入，不要改回字符串拼接或 `eval`。
 
@@ -18,8 +18,10 @@
   - `数据.mjs` 负责 M1 读 v8 数学 19 题与 v7 方法卡、校验 SHA/题量/schema 并返回显式字段；
   - `判分.mjs` 负责 M2，`clientGradeSource()` 必须能序列化进运行态；
   - `存储.mjs` 负责 M3，`review.answers` 持久化回炉草稿，`clientStorageSource()` 必须能序列化进运行态；
-  - `界面.mjs` 负责 M4，构建期用 Temml 预渲染公式；运行态函数 `examClientRuntime` 用 `toString()` 注入，函数内只用浏览器可用语法。
-- 报告：改 `源码/报告/报告.mjs`；写盘与哈希归 `写出.mjs`；内部断言归 `内部检查.mjs`（当前 48 键）。
+  - `界面.mjs` 负责 M4，构建期用 Temml 预渲染公式；运行态函数 `examClientRuntime` 用 `toString()` 注入，函数内只用浏览器可用语法。判断逻辑卡也由运行态 `judgmentCardHtml()` 渲染，`JUDGMENT` 只含压缩后的 19 张数学卡，结果页默认折叠、作答页不渲染。
+  - `判断.mjs` 负责只读加载 v19 v2.1 判断库（SHA 锁定 + schema/version 校验），筛数学 19 张真题卡、4 张题型卡、10 张复合考法卡；校验三句判据、logic 链、4 工具（1 正 3 错）、`typeCardId` 可解析、`compositeIds` 可解析且复合卡回指真题；默认启用，`P209_JUDGMENT_OFF=1` 可关闭。
+- 三层判断卡由运行态 `judgmentCardHtml()` 渲染：①真题判断（三句 + 5 行链 + 四工具），②题型判断（三句 + 4 行链），③复合判断（组件/接口/三句/边界检查，单点题显式提示）；结果页默认折叠、作答页不渲染、每张标「规则草案 · 未审定」。
+- 报告：改 `源码/报告/报告.mjs`；写盘与哈希归 `写出.mjs`；内部断言归 `内部检查.mjs`（当前 51 键）。
 
 ## 3. 每次修改后的回归
 
@@ -31,8 +33,8 @@ node 验收-应试模块.mjs
 node check-preview-v2.mjs
 ```
 
-- 构建必须退出 0，内部 48 项 `checks` 全部为 `true`，产出固定 bytes/SHA。
-- 应试验收必须 `P209_V2SPLIT_EXAM_PASS 84/84`，含 M1—M3 单测、双构建同哈希、4 次逐模块拿掉仍通过、Edge 无头闭环与 7 张截图。
+- 构建必须退出 0，内部 51 项 `checks` 全部为 `true`，产出固定 bytes/SHA（12,165,882 B / `a87bb67f…88be7`）。
+- 应试验收必须 `P209_V2SPLIT_EXAM_PASS 92/92`，含 M1—M3 单测、双构建同哈希、4 次逐模块拿掉仍通过、Edge 无头闭环与 9 张截图（含 08 判断卡 Q1、09 复合判断 Q3）。
 - `check-preview-v2.mjs` 当前已知基线为 36 通过 / 3 失败（源统计 7896 vs 7934、P206-EXAM-0580 编校核源、Edge selftest），不属于应试模块引入；若出现其它失败必须查清，不能改 `content/` 或删除断言来掩盖。
 
 ## 4. 完整验收
@@ -45,8 +47,9 @@ node skill/p209-split-maintain/scripts/重建并校验.mjs
 
 再检查：
 
-- `index.html`、`report.json` 均重新生成；`report.json.examPatch.version = v2split-exam-v1.4`。
-- `验收证据/runtime-evidence.json` 与 7 张截图刷新，断言 84/84。
+- `index.html`、`report.json` 均重新生成；`report.json.examPatch.version = v2split-exam-v1.5`，`report.json.judgment` 为 `count=19,typeCount=4,compositeCount=10,linkedCompositeQuestions=10,reviewStatus=draft`。
+- `验收证据/runtime-evidence.json` 与 9 张截图刷新，断言 92/92。
+- 三层判断逻辑卡默认折叠、标注「规则草案 · 未审定」；`P209_JUDGMENT_OFF=1` 时报告 `enabled=false,count=0` 且 51 项检查全绿。
 - 四个原样支撑/校验模块与 `../v2/` 逐字节一致；`../v2/index.html` 仍是旧冻结哈希。
 - 一键脚本对 `check-preview-v2.mjs` 只放行上述 3 项已知存量失败，出现新失败即退出非 0。
 - 没有新增 npm、网络、外链、机器绝对路径或临时文件依赖。
@@ -57,7 +60,7 @@ node skill/p209-split-maintain/scripts/重建并校验.mjs
 2. 保留输入包的 `工作台/content/`、P-201/P-206/P-208、P-209 只读数据与 skills；ZIP 本身不复制这些只读事实源。
 3. 删除已存在的生成产物（`index.html`、`report.json`、`验收证据/` 下旧证据或在全新解压目录操作），运行一键脚本。
 4. 对比重建前后 `index.html` 与 `report.json` 的哈希/字段；`index.html` 必须逐字节一致。
-5. 将真实命令、退出码、bytes/SHA、84 项结果、已知 3 项失败与哈希审计写入 `验证日志.md`。
+5. 将真实命令、退出码、bytes/SHA、92 项结果、已知 3 项失败与哈希审计写入 `验证日志.md`。
 
 ## 6. 扩展原则
 

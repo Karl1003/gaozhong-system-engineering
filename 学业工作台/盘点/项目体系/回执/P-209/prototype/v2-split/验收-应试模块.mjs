@@ -18,7 +18,7 @@ const EVIDENCE_DIR = path.join(HERE, '验收证据');
 const EDGE = process.env.P209_EDGE || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const STORAGE_KEY = EXAM_STORAGE_KEY;
 const BUILD_FILES = ['build-preview-v2.mjs', 'check-preview-v2.mjs', 'curation.mjs', 'essence.mjs', 'quality-review.mjs', 'quality-review-v48.json'];
-const FORMAL_HASH_FILES = ['源码/编排.mjs', '源码/模板/作战台.mjs', '源码/报告/报告.mjs', '源码/报告/内部检查.mjs', '源码/应试/数据.mjs', '源码/应试/判分.mjs', '源码/应试/存储.mjs', '源码/应试/界面.mjs', 'index.html', 'report.json'];
+const FORMAL_HASH_FILES = ['源码/编排.mjs', '源码/模板/作战台.mjs', '源码/报告/报告.mjs', '源码/报告/内部检查.mjs', '源码/应试/数据.mjs', '源码/应试/判分.mjs', '源码/应试/存储.mjs', '源码/应试/界面.mjs', '源码/应试/判断.mjs', 'index.html', 'report.json'];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const assertions = [];
 let failed = 0;
@@ -264,15 +264,16 @@ async function main() {
 
   copySandbox();
   const build1 = runBuild(SANDBOX);
-  assert('正式源码构建通过（exit 0）且 48 项检查全绿', build1.exit === 0 && build1.checks && Object.keys(build1.checks).length === 48 && Object.values(build1.checks).every(Boolean), build1.stderr || '');
+  assert('正式源码构建通过（exit 0）且 51 项检查全绿', build1.exit === 0 && build1.checks && Object.keys(build1.checks).length === 51 && Object.values(build1.checks).every(Boolean), build1.stderr || '');
   const checkKeys = build1.checks ? Object.keys(build1.checks) : [];
-  assert('内部检查保留原 43 键并增补 5 项 = 48 项', checkKeys.length === 48 && ['examPatchCardTwice', 'examPatchData19', 'examPatchRoot', 'examPatchReport', 'examPatchRuntime'].every((key) => key in build1.checks));
+  assert('内部检查保留原 43 键并增补 8 项 = 51 项', checkKeys.length === 51 && ['examPatchCardTwice', 'examPatchData19', 'examPatchRoot', 'examPatchReport', 'examPatchRuntime', 'judgmentGate', 'judgmentRuntime', 'judgmentClosedByDefault'].every((key) => key in build1.checks));
   const rep1 = build1.report;
-  assert('report.json 新增 examPatch 且版本/字段/哈希完整', rep1 && rep1.version === 'v5.1' && rep1.schema === 'p209-exam-fusion/v5.1' && rep1.examPatch && rep1.examPatch.ok === true && rep1.examPatch.enabled === true && rep1.examPatch.version === 'v2split-exam-v1.4' && rep1.examPatch.questionCount === 19 && rep1.examPatch.objectiveCount === 14 && rep1.examPatch.subjectiveCount === 5 && rep1.examPatch.objectiveScore === 73 && rep1.examPatch.subjectiveScore === 77 && rep1.examPatch.totalScore === 150 && rep1.examPatch.methodCardCount === 19 && Object.values(rep1.examPatch.modules).every(Boolean) && rep1.examPatch.sourceHashes && rep1.examPatch.sourceHashes.questionsSha256 === 'a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727' && rep1.examPatch.sourceHashes.sourceHtmlSha256 === 'a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b' && rep1.examPatch.sourceHashes.methodSha256 === '8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3', rep1 && rep1.examPatch);
+  assert('report.json 新增 examPatch 且版本/字段/哈希完整', rep1 && rep1.version === 'v5.1' && rep1.schema === 'p209-exam-fusion/v5.1' && rep1.examPatch && rep1.examPatch.ok === true && rep1.examPatch.enabled === true && rep1.examPatch.version === 'v2split-exam-v1.5' && rep1.examPatch.questionCount === 19 && rep1.examPatch.objectiveCount === 14 && rep1.examPatch.subjectiveCount === 5 && rep1.examPatch.objectiveScore === 73 && rep1.examPatch.subjectiveScore === 77 && rep1.examPatch.totalScore === 150 && rep1.examPatch.methodCardCount === 19 && Object.values(rep1.examPatch.modules).every(Boolean) && rep1.examPatch.sourceHashes && rep1.examPatch.sourceHashes.questionsSha256 === 'a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727' && rep1.examPatch.sourceHashes.sourceHtmlSha256 === 'a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b' && rep1.examPatch.sourceHashes.methodSha256 === '8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3', rep1 && rep1.examPatch);
+  assert('report.json 判断逻辑摘要：19 真题卡 + 4 题型卡 + 10 复合卡、v19 数据哈希锁定、状态草案', rep1 && rep1.judgment && rep1.judgment.enabled === true && rep1.judgment.ok === true && rep1.judgment.reason === '' && rep1.judgment.count === 19 && rep1.judgment.typeCount === 4 && rep1.judgment.compositeCount === 10 && rep1.judgment.linkedCompositeQuestions === 10 && rep1.judgment.schema === 'p209/exam-judgment-library/v2.1' && rep1.judgment.version === 'v2.1' && rep1.judgment.reviewStatus === 'draft' && rep1.judgment.ids.length === 19 && rep1.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && rep1.judgment.source.includes('v19-应试判断逻辑库-v2.1'), rep1 && rep1.judgment);
   const html1 = build1.html;
   assert('总览与今日各注入 1 张同源应试卡（2 卡 / 5 区 tab 未增）', (html1.match(/class="p2-ovcard p2-exam-card"/g) || []).length === 2 && html1.includes('id="p2-ov-exam-slot"') && html1.includes('id="p2-today-exam-slot"') && (html1.match(/id="p2-ztab-/g) || []).length === 5);
   assert('应试样式只在 head 注入一份，不再出现第二套 style#p2ex-style', !html1.includes('<style id="p2ex-style">') && html1.split('</head>')[0].includes('.p2ex-mask{position:fixed') && html1.split('</head>')[0].includes('.p2ex-dialog{width:min(980px,100%)') && (html1.match(/\.p2ex-mask\{position:fixed/g) || []).length === 1);
-  assert('应试卡文案由 pack 动态生成，不再写死最小补丁或固定倒计时', html1.includes('距 2027-01-25 · 26 天（基准 2026-12-30）') && html1.includes('限时 120:00') && html1.includes('19 题 / 150 分') && !html1.includes('最小补丁') && html1.includes('v2split-exam-v1.4') && !html1.includes('v2split-patch-v1.3'));
+  assert('应试卡文案由 pack 动态生成，不再写死最小补丁或固定倒计时', html1.includes('距 2027-01-25 · 26 天（基准 2026-12-30）') && html1.includes('限时 120:00') && html1.includes('19 题 / 150 分') && !html1.includes('最小补丁') && html1.includes('v2split-exam-v1.5') && !html1.includes('v2split-patch-v1.3') && html1.includes('规则草案 · 未审定'));
   assert('公式预渲染仍离线自包含：无 http(s) / fetch / XHR，MathML 已静默嵌入', !/https?:\/\//.test(html1) && !/\bfetch\s*\(/.test(html1) && !/XMLHttpRequest/.test(html1) && html1.includes('p2ex-math') && html1.includes('p2ex-method'));
   const sha1 = sha256File(path.join(SANDBOX, 'index.html'));
   const build2 = runBuild(SANDBOX);
@@ -280,7 +281,7 @@ async function main() {
   assert('构建确定性：连续两次构建 index.html 同哈希', build2.exit === 0 && sha1 === sha2, { sha1, sha2 });
   assert('正式 index.html 与正式源码重建结果一致', sha1 === sha256File(path.join(HERE, 'index.html')));
   const formalReport = JSON.parse(fs.readFileSync(path.join(HERE, 'report.json'), 'utf8'));
-  assert('正式 report.json 的 examPatch 与源码一致', formalReport.examPatch && formalReport.examPatch.ok === true && formalReport.examPatch.version === 'v2split-exam-v1.4' && formalReport.examPatch.questionCount === 19);
+  assert('正式 report.json 的 examPatch 与源码一致', formalReport.examPatch && formalReport.examPatch.ok === true && formalReport.examPatch.version === 'v2split-exam-v1.5' && formalReport.examPatch.questionCount === 19);
 
   const knockouts = [];
   const koMap = [['数据.mjs', 'data'], ['判分.mjs', 'grade'], ['存储.mjs', 'storage'], ['界面.mjs', 'interface']];
@@ -301,7 +302,7 @@ async function main() {
       degradedCard = report && report.enabled === true && report.ok === false && (build.html.match(/class="p2-ovcard p2-exam-card p2-exam-card--degraded"/g) || []).length === 2 && !build.html.includes('window.__p209ExamPatch = {');
     }
     const countsRight = name === '数据.mjs' ? report && report.questionCount === 0 : (name === '界面.mjs' ? true : report && report.questionCount === 19 && report.totalScore === 150);
-    assert('拿掉 ' + name + '：构建仍通过（allow-degraded，48 检查全绿）', okBuild, build.stderr || '');
+    assert('拿掉 ' + name + '：构建仍通过（allow-degraded，51 检查全绿）', okBuild, build.stderr || '');
     assert('拿掉 ' + name + '：报告标记 ok=false 且 modules.' + key + '=false', report && report.ok === false && moduleFlag, report);
     assert('拿掉 ' + name + '：主工作台五区与两处插槽不塌且降级占位正确', structureIntact && degradedCard && countsRight, { structureIntact, degradedCard, countsRight, reason: report && report.reason });
     knockouts.push({ module: name, key, buildExit: build.exit, reportOk: report ? report.ok : null, enabled: report ? report.enabled : null, version: report ? report.version : '', modules: report ? report.modules : null, reason: report ? report.reason : '', structureIntact, degradedCard, countsRight });
@@ -415,13 +416,15 @@ async function main() {
       rootHidden: document.getElementById('p2-exam-root').hidden,
       version: window.__p209ExamPatch.version,
       pack: window.__p209ExamPatch.pack(),
+      judgment: window.__p209ExamPatch.judgment(),
       state: window.__p209ExamPatch.state(),
       cardText: document.querySelector('#p2-ov-exam-slot [data-exam-card="ready"]') ? document.querySelector('#p2-ov-exam-slot [data-exam-card="ready"]').textContent : ''
     }))()`);
     assert('运行态：五区 tab 仍为 5 个', initInfo.tabs === 5, initInfo.tabs);
     assert('运行态：总览与今日两处均渲染可用应试卡', initInfo.readyCards === 2 && initInfo.slots === 2);
     assert('运行态：M4 动态创建 #p2-exam-root 且初始隐藏', initInfo.rootExists === true && initInfo.rootHidden === true);
-    assert('运行态：应试 API 版本与 pack 摘要正确（v1.4 / 757 公式）', initInfo.version === 'v2split-exam-v1.4' && initInfo.pack.questionCount === 19 && initInfo.pack.objectiveScore === 73 && initInfo.pack.subjectiveScore === 77 && initInfo.pack.totalScore === 150 && initInfo.pack.formulaCount === 757 && initInfo.pack.formulaMissing === 0 && initInfo.pack.methodCardCount === 19, initInfo.pack);
+    assert('运行态：应试 API 版本与 pack 摘要正确（v1.5 / 757 公式）', initInfo.version === 'v2split-exam-v1.5' && initInfo.pack.questionCount === 19 && initInfo.pack.objectiveScore === 73 && initInfo.pack.subjectiveScore === 77 && initInfo.pack.totalScore === 150 && initInfo.pack.formulaCount === 757 && initInfo.pack.formulaMissing === 0 && initInfo.pack.methodCardCount === 19, initInfo.pack);
+    assert('运行态：判断逻辑 API 挂载 19 真题卡 + 4 题型卡 + 10 复合卡', initInfo.judgment.count === 19 && initInfo.judgment.ids.length === 19 && initInfo.judgment.ids[0] === 'GK2026-SX-01' && initInfo.judgment.ids[18] === 'GK2026-SX-19' && initInfo.judgment.typeCount === 4 && initInfo.judgment.compositeCount === 10, initInfo.judgment);
     assert('运行态：初始无本机存储记录', initInfo.state.submitted === false && initInfo.state.review.status === 'idle');
     assert('运行态：卡片文案动态显示 26 天与 120:00 限时', initInfo.cardText.includes('26 天') && initInfo.cardText.includes('120:00') && initInfo.cardText.includes('19 题'), initInfo.cardText);
 
@@ -456,12 +459,14 @@ async function main() {
       timerText: document.querySelector('#p2-exam-root #p2ex-timer') ? document.querySelector('#p2-exam-root #p2ex-timer').textContent : '',
       timer: window.__p209ExamPatch.timer(),
       answersShownBeforeSubmit: document.querySelectorAll('#p2-exam-root .p2ex-answer').length,
+      judgmentCardsBeforeSubmit: document.querySelectorAll('#p2-exam-root .p2ex-judgment').length,
       title: document.querySelector('#p2-exam-root #p2ex-title').textContent
     }))()`);
     assert('一键进入 19 题整卷：8 单选 / 3 多选 / 3 填空 / 5 解答', examInfo.q === 19 && examInfo.single === 8 && examInfo.multi === 3 && examInfo.fill === 3 && examInfo.self === 5, examInfo);
     assert('作答页公式渲染为 MathML：题干/选项均有公式且 Q2 题干无残美元符', examInfo.totalMath >= 100 && examInfo.stemMath >= 20 && examInfo.optMath >= 20 && !examInfo.mathStemText.includes('$'), { totalMath: examInfo.totalMath, stemMath: examInfo.stemMath, optMath: examInfo.optMath });
     assert('首次打开即启动 120:00 倒计时并显示剩余时间', examInfo.timer.startedAt > 0 && examInfo.timer.remainingSeconds >= 7180 && examInfo.timer.remainingSeconds <= 7200 && /^剩余 (120:00|119:\d\d)$/.test(examInfo.timerText), { timerText: examInfo.timerText, timer: examInfo.timer });
     assert('作答前不泄露答案/解析', examInfo.answersShownBeforeSubmit === 0);
+    assert('作答页不渲染判断逻辑卡，不提前泄露判据', examInfo.judgmentCardsBeforeSubmit === 0, examInfo.judgmentCardsBeforeSubmit);
     await screenshot('03-exam-modal.png');
 
     await setInputs(mixedAns);
@@ -538,6 +543,14 @@ async function main() {
         methodTools: document.querySelectorAll('#p2-exam-root .p2ex-method-tools').length,
         methodThinking: document.querySelectorAll('#p2-exam-root .p2ex-method-thinking').length,
         methodPitfalls: document.querySelectorAll('#p2-exam-root .p2ex-method-pitfalls').length,
+        judgmentCards: document.querySelectorAll('#p2-exam-root .p2ex-judgment').length,
+        judgmentOpen: document.querySelectorAll('#p2-exam-root .p2ex-judgment[open]').length,
+        judgmentDraft: document.querySelectorAll('#p2-exam-root .p2ex-judgment[data-judgment-status="draft"]').length,
+        judgmentDraftLabels: Array.from(document.querySelectorAll('#p2-exam-root .p2ex-judgment')).filter((el) => el.querySelector('summary') && el.querySelector('summary').textContent.includes('规则草案 · 未审定')).length,
+        judgmentTypes: document.querySelectorAll('#p2-exam-root .p2ex-judgment-type').length,
+        judgmentCompositeSections: document.querySelectorAll('#p2-exam-root .p2ex-judgment-comp').length,
+        judgmentCompositeCards: document.querySelectorAll('#p2-exam-root .p2ex-jcomp').length,
+        judgmentSingleNotes: document.querySelectorAll('#p2-exam-root .p2ex-judgment-single').length,
         rubricBoxes: document.querySelectorAll('#p2-exam-root .p2ex-rubric-box').length,
         selfScores: document.querySelectorAll('#p2-exam-root [data-selfscore]').length,
         autoSubmitted: st.timer.autoSubmitted,
@@ -552,7 +565,59 @@ async function main() {
     assert('结果页显示客观得分且 19 题解析/5 题自评细则齐全', afterSubmit.summary.includes('客观得分 50 / 73') && afterSubmit.answersShown === 19 && afterSubmit.selfScores === 5, { answersShown: afterSubmit.answersShown, rubricBoxes: afterSubmit.rubricBoxes, selfScores: afterSubmit.selfScores });
     assert('结果页解析与标准答案同样渲染 MathML（含折叠区）', afterSubmit.solutionMath >= 100, { solutionMath: afterSubmit.solutionMath });
     assert('结果页 19 题均挂五步方法卡，5 道未全对题默认展开方法卡', afterSubmit.methodCards === 19 && afterSubmit.methodOpen === 5 && afterSubmit.methodFirst === 19 && afterSubmit.methodTools === 19 && afterSubmit.methodThinking === 19 && afterSubmit.methodPitfalls === 19, { methodCards: afterSubmit.methodCards, methodOpen: afterSubmit.methodOpen });
+    assert('结果页 19 题均挂三层判断逻辑卡，默认折叠且逐张标注规则草案·未审定', afterSubmit.judgmentCards === 19 && afterSubmit.judgmentOpen === 0 && afterSubmit.judgmentDraft === 19 && afterSubmit.judgmentDraftLabels === 19, { judgmentCards: afterSubmit.judgmentCards, judgmentOpen: afterSubmit.judgmentOpen, judgmentDraft: afterSubmit.judgmentDraft, judgmentDraftLabels: afterSubmit.judgmentDraftLabels });
+    assert('结果页三层判断分布：19 题型段 + 10 复合段（10 题挂复合卡、9 题按单点处理）', afterSubmit.judgmentTypes === 19 && afterSubmit.judgmentCompositeSections === 10 && afterSubmit.judgmentCompositeCards === 10 && afterSubmit.judgmentSingleNotes === 9, { types: afterSubmit.judgmentTypes, compSections: afterSubmit.judgmentCompositeSections, compCards: afterSubmit.judgmentCompositeCards, singleNotes: afterSubmit.judgmentSingleNotes });
     await screenshot('04-result.png');
+    const judgmentQ1 = await evalJS(`(() => {
+      const el = document.querySelector('#p2-exam-root .p2ex-judgment[data-judgment-qid="GK2026-SX-01"]');
+      if (!el) return null;
+      el.querySelector('summary').click();
+      el.scrollIntoView({ block: 'center' });
+      const q = el.querySelector('.p2ex-judgment-q');
+      const type = el.querySelector('.p2ex-judgment-type');
+      const text = el.textContent;
+      return {
+        open: el.open,
+        qLines: q ? q.querySelectorAll('.p2ex-jline').length : 0,
+        qRecognize: !!(q && q.querySelector('.p2ex-jline--recognize')),
+        qJudge: !!(q && q.querySelector('.p2ex-jline--judge')),
+        qExclude: !!(q && q.querySelector('.p2ex-jline--exclude')),
+        qChainRows: q ? q.querySelectorAll('.p2ex-jchain-row').length : 0,
+        qChoices: q ? q.querySelectorAll('li').length : 0,
+        qOkChoices: q ? q.querySelectorAll('li.is-ok').length : 0,
+        qNoChoices: q ? q.querySelectorAll('li.is-no').length : 0,
+        typeName: type ? type.querySelector('b').textContent : '',
+        typeChainRows: type ? type.querySelectorAll('.p2ex-jchain-row').length : 0,
+        typeLines: type ? type.querySelectorAll('.p2ex-jline').length : 0,
+        singleNote: !!el.querySelector('.p2ex-judgment-single') && el.querySelector('.p2ex-judgment-single').textContent.includes('未挂复合考法卡'),
+        compositeCount: el.getAttribute('data-composite-count'),
+        draftLabel: text.includes('规则草案 · 未审定'),
+        draftNote: text.includes('仅作做题思路提示'),
+        text
+      };
+    })()`);
+    assert('展开 Q1 三层判断卡：真题三句判别 + 5 行链 + 四工具 1 正 3 错；题型段 4 行链；单点题提示', judgmentQ1 && judgmentQ1.open && judgmentQ1.qLines === 3 && judgmentQ1.qRecognize && judgmentQ1.qJudge && judgmentQ1.qExclude && judgmentQ1.qChainRows === 5 && judgmentQ1.qChoices === 4 && judgmentQ1.qOkChoices === 1 && judgmentQ1.qNoChoices === 3 && judgmentQ1.typeName.includes('题型判断') && judgmentQ1.typeLines === 3 && judgmentQ1.typeChainRows === 4 && judgmentQ1.singleNote && judgmentQ1.compositeCount === '0' && judgmentQ1.draftLabel && judgmentQ1.draftNote && judgmentQ1.text.includes('中位数') && judgmentQ1.text.includes('定义法'), judgmentQ1);
+    await screenshot('08-judgment-card.png');
+    const judgmentQ3 = await evalJS(`(() => {
+      const el = document.querySelector('#p2-exam-root .p2ex-judgment[data-judgment-qid="GK2026-SX-03"]');
+      if (!el) return null;
+      el.querySelector('summary').click();
+      el.scrollIntoView({ block: 'center' });
+      const comp = el.querySelector('.p2ex-jcomp');
+      return {
+        open: el.open,
+        compositeCount: el.getAttribute('data-composite-count'),
+        compId: comp ? comp.getAttribute('data-composite-id') : '',
+        compHead: comp ? comp.querySelector('.p2ex-jcomp-head').textContent : '',
+        compMeta: comp ? comp.querySelector('.p2ex-jcomp-meta').textContent : '',
+        compLines: comp ? comp.querySelectorAll('.p2ex-jline').length : 0,
+        compChainRows: comp ? comp.querySelectorAll('.p2ex-jchain-row').length : 0,
+        compSections: el.querySelectorAll('.p2ex-judgment-comp').length,
+        typeSections: el.querySelectorAll('.p2ex-judgment-type').length
+      };
+    })()`);
+    assert('展开 Q3 三层判断卡：复合考法段显示组件、接口、三句与边界检查链', judgmentQ3 && judgmentQ3.open && judgmentQ3.compositeCount === '1' && judgmentQ3.compId && judgmentQ3.compHead.includes('集合运算') && judgmentQ3.compHead.includes('三角函数') && judgmentQ3.compMeta.includes('组件：') && judgmentQ3.compMeta.includes('接口：') && judgmentQ3.compLines === 3 && judgmentQ3.compChainRows === 2 && judgmentQ3.compSections === 1 && judgmentQ3.typeSections === 1, judgmentQ3);
+    await screenshot('09-judgment-composite-q3.png');
 
     await evalJS(`(() => { const boxes = Array.from(document.querySelectorAll('#p2-exam-root [data-rubric-qid="GK2026-SX-15"]')); boxes.slice(0, 2).forEach((el) => el.click()); return true; })()`);
     await sleep(150);
@@ -565,6 +630,8 @@ async function main() {
 
     await click('#p2-ov-exam-slot [data-exam-open]');
     await waitFor('!!document.querySelector("#p2-exam-root #p2ex-result-summary")', 8000, '刷新后结果页恢复');
+    const reloadedJudgment = await evalJS(`(() => ({ cards: document.querySelectorAll('#p2-exam-root .p2ex-judgment').length, open: document.querySelectorAll('#p2-exam-root .p2ex-judgment[open]').length, draft: document.querySelectorAll('#p2-exam-root .p2ex-judgment[data-judgment-status="draft"]').length, types: document.querySelectorAll('#p2-exam-root .p2ex-judgment-type').length, comps: document.querySelectorAll('#p2-exam-root .p2ex-judgment-comp').length }))()`);
+    assert('刷新后恢复结果页：19 张判断卡、19 题型段、10 复合段、默认折叠与草案标注保持', reloadedJudgment.cards === 19 && reloadedJudgment.open === 0 && reloadedJudgment.draft === 19 && reloadedJudgment.types === 19 && reloadedJudgment.comps === 10, reloadedJudgment);
     await click('#p2ex-open-review');
     await waitFor('document.querySelectorAll("#p2-exam-root .p2ex-q").length === 5', 8000, '回炉 5 题打开');
     const failReview = {};
@@ -669,10 +736,10 @@ async function main() {
       bytes: fs.statSync(path.join(SANDBOX, 'index.html')).size,
       reportExamPatch: rep1.examPatch
     },
-    build: { checks: buildFinal.checks, checkCount: Object.keys(buildFinal.checks).length, deterministic: sha1 === sha2, formalIndexMatchesBuild: sha1 === sha256File(path.join(HERE, 'index.html')) },
+    build: { checks: buildFinal.checks, checkCount: Object.keys(buildFinal.checks).length, deterministic: sha1 === sha2, formalIndexMatchesBuild: sha1 === sha256File(path.join(HERE, 'index.html')), judgment: formalReport.judgment },
     knockouts,
     runtime: {
-      steps: ['初始化', '总览卡', '今日卡', '整卷 19 题', '作答自动保存', '刷新恢复并回填控件', '作答判分 50/73', '结果页无输入框', '主观自评', '刷新恢复', '回炉首轮失败保留草稿', '失败刷新恢复草稿', '订正通过', '二次刷新', '超时自动交卷', '恢复已通过状态'],
+      steps: ['初始化', '总览卡', '今日卡', '整卷 19 题', '作答自动保存', '刷新恢复并回填控件', '作答判分 50/73', '结果页无输入框', '三层判断逻辑卡 19+19+10 默认折叠与草案标注', '展开 Q1 真题/题型/单点提示', '展开 Q3 复合判断', '主观自评', '刷新恢复', '回炉首轮失败保留草稿', '失败刷新恢复草稿', '订正通过', '二次刷新', '超时自动交卷', '恢复已通过状态'],
       screenshots: shots,
       pageErrors,
       consoleErrors

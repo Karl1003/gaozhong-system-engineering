@@ -1,0 +1,232 @@
+{
+  "schema": "p209/interop-build-report/v1",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-31T20:45:00+08:00",
+  "packageId": "p209-interop-v1",
+  "sourceLedger": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/应试判断逻辑库.json",
+      "exists": true,
+      "bytes": 6222884,
+      "sha256": "6a31bd168e804038ccc1499915cfa0ed3f41794cb0cff6213e70cf16d15ec678"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+      "exists": true,
+      "bytes": 108654,
+      "sha256": "9383be4a9b45f34e55fabc044c8b0928a986861be910bebacdc20be01c93e68e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/unified-model-cards.json",
+      "exists": true,
+      "bytes": 659051,
+      "sha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
+      "exists": true,
+      "bytes": 50001,
+      "sha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v9-化学19题方法卡/data/method-cards-chem.json",
+      "exists": true,
+      "bytes": 43761,
+      "sha256": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v10-生物22题方法卡/data/method-cards-bio.json",
+      "exists": true,
+      "bytes": 65227,
+      "sha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v13-语文22题方法卡/data/method-cards-yw.json",
+      "exists": true,
+      "bytes": 72658,
+      "sha256": "58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v14-英语67题方法卡/data/method-cards-yy.json",
+      "exists": true,
+      "bytes": 209329,
+      "sha256": "765731c2311dcdaa2c4efdfd12c04888fa25dba368c078eed4675454bc47d4a7"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json",
+      "exists": true,
+      "bytes": 40028,
+      "sha256": "58ac5a8290de0f9e764c43f8d2fdd4001a5593aa45b1b755d1ab12ee88f0f203"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-SX.json",
+      "exists": true,
+      "bytes": 58230,
+      "sha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-WL.json",
+      "exists": true,
+      "bytes": 41033,
+      "sha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-HX.json",
+      "exists": true,
+      "bytes": 56125,
+      "sha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-SW.json",
+      "exists": true,
+      "bytes": 60605,
+      "sha256": "34c9b2994a10f125204e65fa46be39445ff082e3738df81a8915c585d87a22e8"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-YY.json",
+      "exists": true,
+      "bytes": 162955,
+      "sha256": "d3ddc1cf8baf9e57e36f7f41af33653e63e95b62609d189a64d7d387cd269107"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-YW.json",
+      "exists": true,
+      "bytes": 131043,
+      "sha256": "d6698b3402a06a240904d13689564c65d74ad8617a078245e6ebd7a1179e8e65"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/meta.json",
+      "exists": true,
+      "bytes": 10266,
+      "sha256": "65c5cb7630c66079c9684ec2c578ce3d0931f10697b9901c35c159a5336f9f4b"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/HX.json",
+      "exists": true,
+      "bytes": 81945,
+      "sha256": "87f7a7c0637695c38cd4ae6793124ab553c046cb70ae7c201bd77b4ecc98a15b"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/SW.json",
+      "exists": true,
+      "bytes": 1230624,
+      "sha256": "4e218fc88e1a0819a17059e891a6f32bc2667558592d286cb507c27826c6cbac"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/SX.json",
+      "exists": true,
+      "bytes": 372592,
+      "sha256": "0c0ef7256e553031bd5fd0530e9955b2dcb74fc2533eac0d5f7bbbac6d5b705e"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/WL.json",
+      "exists": true,
+      "bytes": 1809810,
+      "sha256": "ed080ebf4f4fb6133cd2c78420bfb2b7df5868d0c9a8304a730fbf8993975b7c"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/YW.json",
+      "exists": true,
+      "bytes": 254942,
+      "sha256": "1382a1ed2a15932bb4320ebc9160db2e30af45533f301786369d0e0402afa4b7"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/YY.json",
+      "exists": true,
+      "bytes": 324621,
+      "sha256": "cad5b36e95094f8ae2c9f4f890789eefd079b43584bc283d9ec81919e0611e47"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/unassigned.json",
+      "exists": true,
+      "bytes": 29807,
+      "sha256": "0dc903446a8ce68f68afbe59b3751ab7d3993c5fbb4fda463e8695de80c0d5b3"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md",
+      "exists": true,
+      "bytes": 9148,
+      "sha256": "62d4a5519de5da5fa0651151018eade675bc0e2fa0a32e6310bcbb155b1b5240"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+      "exists": true,
+      "bytes": 10762,
+      "sha256": "83236d7b762fc3f79b0fa10da0f06579e899f9207e0ddb8c6fb2926af4ad21f2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/selftest-report.json",
+      "exists": true,
+      "bytes": 3363,
+      "sha256": "14f4ecac1fd149a871228ce876f5946fae345adc619cef772beb6aa3a449407e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md",
+      "exists": true,
+      "bytes": 3329,
+      "sha256": "8d06522977c486d702f5f3bd6f5e486ee25a0e28fdbebec5615b8d03cad0ecf6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+      "exists": true,
+      "bytes": 18291,
+      "sha256": "78d65831673e1a21d6b5a5b315953a3df478e5d50165711194209066d7903fd6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+      "exists": true,
+      "bytes": 6579,
+      "sha256": "fdd38317f0dbcf6a17a3ce1e4e9b84f1c009de84f595e0c80717b81984a11b9b"
+    }
+  ],
+  "counts": {
+    "subjects": 6,
+    "questions": 164,
+    "judgmentCards": 1070,
+    "modelCards": 164,
+    "totalCardsWithModels": 1234,
+    "typeCards": 30,
+    "knowledgeCards": 825,
+    "compositeCards": 51,
+    "questionJudgmentCards": 164,
+    "modelFamilies": 86,
+    "methodCards": 164,
+    "methodCardsMissing": 0,
+    "p206Records": 825,
+    "p206LinkedKnowledgeCards": 825,
+    "directQuestionKnowledgeLinks": 0,
+    "pendingP401": true,
+    "objectiveQuestions": 113,
+    "subjectiveQuestions": 51,
+    "reviewStatusCounts": {
+      "unknown": 81,
+      "待核": 825,
+      "draft": 328
+    },
+    "learningQuestionCards": 164,
+    "learningRecallUnits": 1234,
+    "interleavedSets": 35
+  },
+  "outputs": {
+    "ownership": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/职责边界-v1.json",
+      "bytes": 3523,
+      "sha256": "9f2c72b28327b9a08cd177e7e9025e45dec1bf2f0b6b7ef03149b64388db3cc0"
+    },
+    "interop": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1505484,
+      "sha256": "fe7a27b599752100e253ddc1dabc7451f9cea578082527af399d9c05d3f52694"
+    },
+    "learning": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3318447,
+      "sha256": "2ae42f43c00f1556b98cdc1c27e26ddce4b10e67ef14a5a77794e86280d64763"
+    },
+    "alignment": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/考标对齐审计.json",
+      "bytes": 29673,
+      "sha256": "f2372434b196d0eb335e6652096c5ac7ab6490ea81b15ac45ed14b4a3ac38c33"
+    }
+  }
+}

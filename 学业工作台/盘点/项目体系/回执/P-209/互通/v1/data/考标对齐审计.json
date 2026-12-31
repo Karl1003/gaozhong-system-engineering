@@ -1,0 +1,1139 @@
+{
+  "schema": "p209/assessment-alignment/v1",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-31T20:45:00+08:00",
+  "status": "audit-draft-proxy",
+  "scope": "六科 164 题 × 1234 张判断/模型卡 × 825 张 P-206 考法卡",
+  "officialFramework": {
+    "notice": "教育部关于印发普通高中课程方案和语文等学科课程标准（2017年版2020年修订）的通知（教材〔2020〕3号）",
+    "noticeUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html",
+    "evaluationSystem": {
+      "name": "中国高考评价体系",
+      "core": "一核：立德树人、服务选才、引导教学",
+      "layers": "四层：核心价值、学科素养、关键能力、必备知识",
+      "wings": "四翼：基础性、综合性、应用性、创新性"
+    },
+    "subjectStandards": {
+      "YW": "普通高中语文课程标准（2017年版2020年修订）",
+      "SX": "普通高中数学课程标准（2017年版2020年修订）",
+      "YY": "普通高中英语课程标准（2017年版2020年修订）",
+      "WL": "普通高中物理课程标准（2017年版2020年修订）",
+      "HX": "普通高中化学课程标准（2017年版2020年修订）",
+      "SW": "普通高中生物学课程标准（2017年版2020年修订）"
+    },
+    "note": "若学校/地区已采用 2025 日常修订版，以学校现行版本为准；本审计只做框架对照，不冒充官方逐题编码。"
+  },
+  "curriculumStandards": {
+    "revision": "2017年版2020年修订",
+    "sourceUrl": "http://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html",
+    "subjects": {
+      "YW": {
+        "subject": "语文",
+        "competencies": {
+          "语言建构与运用": [
+            "语言",
+            "词语",
+            "成语",
+            "病句",
+            "衔接",
+            "表达",
+            "修辞",
+            "句式",
+            "翻译",
+            "文言",
+            "实词",
+            "虚词",
+            "语篇",
+            "写作",
+            "作文",
+            "口语"
+          ],
+          "思维发展与提升": [
+            "思路",
+            "论证",
+            "逻辑",
+            "推断",
+            "比较",
+            "分析",
+            "概括",
+            "归纳",
+            "判断",
+            "推理",
+            "评价",
+            "质疑",
+            "辩证",
+            "梳理"
+          ],
+          "审美鉴赏与创造": [
+            "形象",
+            "意象",
+            "意境",
+            "鉴赏",
+            "赏析",
+            "审美",
+            "艺术",
+            "风格",
+            "手法",
+            "情感",
+            "表现"
+          ],
+          "文化传承与理解": [
+            "文化",
+            "传统",
+            "经典",
+            "历史",
+            "古人",
+            "文言",
+            "诗歌",
+            "风俗",
+            "民族",
+            "典籍",
+            "思想"
+          ]
+        }
+      },
+      "SX": {
+        "subject": "数学",
+        "competencies": {
+          "数学抽象": [
+            "定义",
+            "概念",
+            "抽象",
+            "函数",
+            "集合",
+            "数列",
+            "表示",
+            "符号"
+          ],
+          "逻辑推理": [
+            "证明",
+            "推理",
+            "推导",
+            "判断",
+            "充分",
+            "必要",
+            "归纳",
+            "类比",
+            "命题",
+            "逻辑"
+          ],
+          "数学建模": [
+            "建模",
+            "模型",
+            "应用",
+            "实际",
+            "问题",
+            "优化",
+            "概率",
+            "统计",
+            "估计",
+            "解三角形"
+          ],
+          "直观想象": [
+            "图像",
+            "图形",
+            "几何",
+            "空间",
+            "直观",
+            "向量",
+            "曲线",
+            "坐标系",
+            "位置"
+          ],
+          "数学运算": [
+            "计算",
+            "化简",
+            "求值",
+            "方程",
+            "不等式",
+            "运算",
+            "公式",
+            "导数",
+            "比值",
+            "参数"
+          ],
+          "数据分析": [
+            "数据",
+            "统计",
+            "概率",
+            "分布",
+            "样本",
+            "中位数",
+            "平均数",
+            "方差",
+            "回归",
+            "随机"
+          ]
+        }
+      },
+      "YY": {
+        "subject": "英语",
+        "competencies": {
+          "语言能力": [
+            "词",
+            "句",
+            "语法",
+            "语篇",
+            "阅读",
+            "听",
+            "写",
+            "翻译",
+            "表达",
+            "填空",
+            "选项",
+            "段落",
+            "语境"
+          ],
+          "文化意识": [
+            "文化",
+            "传统",
+            "节日",
+            "历史",
+            "中外",
+            "跨文化",
+            "价值观",
+            "习俗",
+            "社会"
+          ],
+          "思维品质": [
+            "推断",
+            "主旨",
+            "结构",
+            "逻辑",
+            "概括",
+            "比较",
+            "分析",
+            "态度",
+            "观点",
+            "目的",
+            "衔接"
+          ],
+          "学习能力": [
+            "词义",
+            "猜词",
+            "策略",
+            "上下文",
+            "总结",
+            "复盘",
+            "方法",
+            "语境"
+          ]
+        }
+      },
+      "WL": {
+        "subject": "物理",
+        "competencies": {
+          "物理观念": [
+            "动量",
+            "能量",
+            "电场",
+            "磁场",
+            "感应",
+            "机械能",
+            "圆周运动",
+            "牛顿",
+            "引力",
+            "原子核",
+            "光电效应",
+            "气体",
+            "变压器",
+            "机械波",
+            "电阻率"
+          ],
+          "科学思维": [
+            "模型",
+            "推理",
+            "受力",
+            "分析",
+            "临界",
+            "条件",
+            "图像",
+            "几何",
+            "方程",
+            "守恒",
+            "判断",
+            "推导",
+            "公式"
+          ],
+          "科学探究": [
+            "实验",
+            "测量",
+            "读数",
+            "误差",
+            "方案",
+            "器材",
+            "步骤",
+            "验证",
+            "操作",
+            "螺旋测微器",
+            "光电门"
+          ],
+          "科学态度与责任": [
+            "能源",
+            "环境",
+            "环保",
+            "安全",
+            "节能",
+            "可持续发展",
+            "科技",
+            "社会",
+            "责任",
+            "核能",
+            "太阳能"
+          ]
+        }
+      },
+      "HX": {
+        "subject": "化学",
+        "competencies": {
+          "宏观辨识与微观探析": [
+            "物质",
+            "元素",
+            "离子",
+            "分子",
+            "原子",
+            "结构",
+            "性质",
+            "颜色",
+            "沉淀",
+            "气体",
+            "微粒",
+            "晶体",
+            "官能团"
+          ],
+          "变化观念与平衡思想": [
+            "反应",
+            "平衡",
+            "速率",
+            "转化",
+            "条件",
+            "电离",
+            "水解",
+            "氧化",
+            "还原",
+            "催化剂",
+            "温度"
+          ],
+          "证据推理与模型认知": [
+            "推理",
+            "证据",
+            "模型",
+            "结构",
+            "判断",
+            "规律",
+            "守恒",
+            "计算",
+            "图像",
+            "分析",
+            "关系"
+          ],
+          "科学探究与创新意识": [
+            "实验",
+            "装置",
+            "操作",
+            "方案",
+            "探究",
+            "检验",
+            "分离",
+            "提纯",
+            "设计",
+            "步骤",
+            "现象"
+          ],
+          "科学态度与社会责任": [
+            "能源",
+            "环境",
+            "污染",
+            "绿色",
+            "回收",
+            "安全",
+            "社会",
+            "生活",
+            "工业",
+            "可持续",
+            "健康"
+          ]
+        }
+      },
+      "SW": {
+        "subject": "生物",
+        "competencies": {
+          "生命观念": [
+            "细胞",
+            "基因",
+            "蛋白质",
+            "遗传",
+            "进化",
+            "稳态",
+            "生态",
+            "代谢",
+            "光合",
+            "呼吸",
+            "结构",
+            "功能",
+            "激素",
+            "免疫"
+          ],
+          "科学思维": [
+            "推理",
+            "分析",
+            "判断",
+            "模型",
+            "遗传",
+            "概率",
+            "曲线",
+            "实验",
+            "比较",
+            "归纳",
+            "机制",
+            "关系"
+          ],
+          "科学探究": [
+            "实验",
+            "探究",
+            "步骤",
+            "变量",
+            "对照",
+            "测量",
+            "观察",
+            "结果",
+            "结论",
+            "方案",
+            "操作"
+          ],
+          "社会责任": [
+            "生态",
+            "环境",
+            "健康",
+            "疾病",
+            "疫苗",
+            "农业",
+            "资源",
+            "保护",
+            "社会",
+            "医疗",
+            "伦理",
+            "可持续发展"
+          ]
+        }
+      }
+    }
+  },
+  "fourWingsCodebook": {
+    "基础性": {
+      "proxy": "未挂复合卡的题（单点/基础练）",
+      "basis": "以 compositeIds 为空作为代理，非官方逐题编码"
+    },
+    "综合性": {
+      "proxy": "挂了复合卡的题（多重复合考法）",
+      "basis": "以 compositeIds 非空作为代理，非官方逐题编码"
+    },
+    "应用性": {
+      "proxy": "题卡/模型/方法文本命中应用情境词",
+      "keywords": [
+        "应用",
+        "生活",
+        "生产",
+        "实验",
+        "情境",
+        "工程",
+        "工艺",
+        "环境",
+        "能源",
+        "农业",
+        "工业",
+        "健康",
+        "社会",
+        "日常",
+        "实际",
+        "测量",
+        "装置"
+      ],
+      "basis": "关键词代理，仅用于发现覆盖缺口"
+    },
+    "创新性": {
+      "proxy": "题卡/模型/方法文本命中探究/开放/设计词",
+      "keywords": [
+        "开放",
+        "探究",
+        "设计",
+        "新定义",
+        "创新",
+        "推导",
+        "证明",
+        "论述",
+        "评价",
+        "方案",
+        "误差分析",
+        "实验设计",
+        "多解",
+        "探索"
+      ],
+      "basis": "关键词代理，仅用于发现覆盖缺口"
+    }
+  },
+  "summary": {
+    "subjects": 6,
+    "questions": 164,
+    "objectiveQuestions": 113,
+    "subjectiveQuestions": 51,
+    "compositeLinkedQuestions": 99,
+    "compositeCoverageRatio": 0.604,
+    "methodCardsMissing": 0,
+    "cardsTotal": 1234,
+    "cardsNonReviewed": 1234,
+    "reviewStatusCounts": {
+      "unknown": 81,
+      "待核": 825,
+      "draft": 328
+    },
+    "judgmentCards": 1070,
+    "modelCards": 164,
+    "knowledgeCards": 825,
+    "officialItemLevelCoding": false
+  },
+  "bySubject": {
+    "SX": {
+      "subject": "数学",
+      "questionCount": 19,
+      "objectiveCount": 11,
+      "subjectiveCount": 8,
+      "typeCardCount": 0,
+      "knowledgeCardCount": 76,
+      "compositeCardCount": 0,
+      "compositeLinkedQuestions": 10,
+      "methodCardCount": 19,
+      "methodCardMissing": 0,
+      "competencies": [
+        {
+          "competency": "数学抽象",
+          "keywordCount": 8,
+          "hitQuestions": 13,
+          "hitRatio": 0.684,
+          "examples": [
+            "GK2026-SX-01",
+            "GK2026-SX-02",
+            "GK2026-SX-03"
+          ]
+        },
+        {
+          "competency": "逻辑推理",
+          "keywordCount": 10,
+          "hitQuestions": 6,
+          "hitRatio": 0.316,
+          "examples": [
+            "GK2026-SX-06",
+            "GK2026-SX-09",
+            "GK2026-SX-10"
+          ]
+        },
+        {
+          "competency": "数学建模",
+          "keywordCount": 10,
+          "hitQuestions": 6,
+          "hitRatio": 0.316,
+          "examples": [
+            "GK2026-SX-01",
+            "GK2026-SX-03",
+            "GK2026-SX-07"
+          ]
+        },
+        {
+          "competency": "直观想象",
+          "keywordCount": 9,
+          "hitQuestions": 8,
+          "hitRatio": 0.421,
+          "examples": [
+            "GK2026-SX-01",
+            "GK2026-SX-02",
+            "GK2026-SX-04"
+          ]
+        },
+        {
+          "competency": "数学运算",
+          "keywordCount": 10,
+          "hitQuestions": 16,
+          "hitRatio": 0.842,
+          "examples": [
+            "GK2026-SX-01",
+            "GK2026-SX-03",
+            "GK2026-SX-04"
+          ]
+        },
+        {
+          "competency": "数据分析",
+          "keywordCount": 10,
+          "hitQuestions": 3,
+          "hitRatio": 0.158,
+          "examples": [
+            "GK2026-SX-01",
+            "GK2026-SX-08",
+            "GK2026-SX-17"
+          ]
+        }
+      ],
+      "fourWingsProxy": {
+        "基础性": {
+          "proxyCount": 9,
+          "ratio": 0.474,
+          "basis": "未挂复合卡的题（单点/基础练）"
+        },
+        "综合性": {
+          "proxyCount": 10,
+          "ratio": 0.526,
+          "basis": "挂了复合卡的题（多重复合考法）"
+        },
+        "应用性": {
+          "proxyCount": 1,
+          "ratio": 0.053,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-SX-07"
+          ]
+        },
+        "创新性": {
+          "proxyCount": 6,
+          "ratio": 0.316,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-SX-06",
+            "GK2026-SX-10",
+            "GK2026-SX-14"
+          ]
+        }
+      }
+    },
+    "WL": {
+      "subject": "物理",
+      "questionCount": 15,
+      "objectiveCount": 10,
+      "subjectiveCount": 5,
+      "typeCardCount": 0,
+      "knowledgeCardCount": 363,
+      "compositeCardCount": 0,
+      "compositeLinkedQuestions": 7,
+      "methodCardCount": 15,
+      "methodCardMissing": 0,
+      "competencies": [
+        {
+          "competency": "物理观念",
+          "keywordCount": 15,
+          "hitQuestions": 14,
+          "hitRatio": 0.933,
+          "examples": [
+            "GK2026-WL-01",
+            "GK2026-WL-02",
+            "GK2026-WL-03"
+          ]
+        },
+        {
+          "competency": "科学思维",
+          "keywordCount": 13,
+          "hitQuestions": 14,
+          "hitRatio": 0.933,
+          "examples": [
+            "GK2026-WL-01",
+            "GK2026-WL-02",
+            "GK2026-WL-03"
+          ]
+        },
+        {
+          "competency": "科学探究",
+          "keywordCount": 11,
+          "hitQuestions": 2,
+          "hitRatio": 0.133,
+          "examples": [
+            "GK2026-WL-11",
+            "GK2026-WL-12"
+          ]
+        },
+        {
+          "competency": "科学态度与责任",
+          "keywordCount": 11,
+          "hitQuestions": 2,
+          "hitRatio": 0.133,
+          "examples": [
+            "GK2026-WL-02",
+            "GK2026-WL-10"
+          ]
+        }
+      ],
+      "fourWingsProxy": {
+        "基础性": {
+          "proxyCount": 8,
+          "ratio": 0.533,
+          "basis": "未挂复合卡的题（单点/基础练）"
+        },
+        "综合性": {
+          "proxyCount": 7,
+          "ratio": 0.467,
+          "basis": "挂了复合卡的题（多重复合考法）"
+        },
+        "应用性": {
+          "proxyCount": 2,
+          "ratio": 0.133,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-WL-11",
+            "GK2026-WL-12"
+          ]
+        },
+        "创新性": {
+          "proxyCount": 1,
+          "ratio": 0.067,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-WL-11"
+          ]
+        }
+      }
+    },
+    "HX": {
+      "subject": "化学",
+      "questionCount": 19,
+      "objectiveCount": 15,
+      "subjectiveCount": 4,
+      "typeCardCount": 0,
+      "knowledgeCardCount": 15,
+      "compositeCardCount": 0,
+      "compositeLinkedQuestions": 8,
+      "methodCardCount": 19,
+      "methodCardMissing": 0,
+      "competencies": [
+        {
+          "competency": "宏观辨识与微观探析",
+          "keywordCount": 13,
+          "hitQuestions": 19,
+          "hitRatio": 1,
+          "examples": [
+            "GK2026-HX-01",
+            "GK2026-HX-02",
+            "GK2026-HX-03"
+          ]
+        },
+        {
+          "competency": "变化观念与平衡思想",
+          "keywordCount": 11,
+          "hitQuestions": 19,
+          "hitRatio": 1,
+          "examples": [
+            "GK2026-HX-01",
+            "GK2026-HX-02",
+            "GK2026-HX-03"
+          ]
+        },
+        {
+          "competency": "证据推理与模型认知",
+          "keywordCount": 11,
+          "hitQuestions": 18,
+          "hitRatio": 0.947,
+          "examples": [
+            "GK2026-HX-01",
+            "GK2026-HX-02",
+            "GK2026-HX-03"
+          ]
+        },
+        {
+          "competency": "科学探究与创新意识",
+          "keywordCount": 11,
+          "hitQuestions": 6,
+          "hitRatio": 0.316,
+          "examples": [
+            "GK2026-HX-04",
+            "GK2026-HX-12",
+            "GK2026-HX-14"
+          ]
+        },
+        {
+          "competency": "科学态度与社会责任",
+          "keywordCount": 11,
+          "hitQuestions": 3,
+          "hitRatio": 0.158,
+          "examples": [
+            "GK2026-HX-01",
+            "GK2026-HX-04",
+            "GK2026-HX-12"
+          ]
+        }
+      ],
+      "fourWingsProxy": {
+        "基础性": {
+          "proxyCount": 11,
+          "ratio": 0.579,
+          "basis": "未挂复合卡的题（单点/基础练）"
+        },
+        "综合性": {
+          "proxyCount": 8,
+          "ratio": 0.421,
+          "basis": "挂了复合卡的题（多重复合考法）"
+        },
+        "应用性": {
+          "proxyCount": 6,
+          "ratio": 0.316,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-HX-01",
+            "GK2026-HX-04",
+            "GK2026-HX-12"
+          ]
+        },
+        "创新性": {
+          "proxyCount": 1,
+          "ratio": 0.053,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-HX-04"
+          ]
+        }
+      }
+    },
+    "SW": {
+      "subject": "生物",
+      "questionCount": 22,
+      "objectiveCount": 18,
+      "subjectiveCount": 4,
+      "typeCardCount": 0,
+      "knowledgeCardCount": 251,
+      "compositeCardCount": 0,
+      "compositeLinkedQuestions": 14,
+      "methodCardCount": 22,
+      "methodCardMissing": 0,
+      "competencies": [
+        {
+          "competency": "生命观念",
+          "keywordCount": 14,
+          "hitQuestions": 22,
+          "hitRatio": 1,
+          "examples": [
+            "GK2026-SW-01",
+            "GK2026-SW-02",
+            "GK2026-SW-03"
+          ]
+        },
+        {
+          "competency": "科学思维",
+          "keywordCount": 12,
+          "hitQuestions": 18,
+          "hitRatio": 0.818,
+          "examples": [
+            "GK2026-SW-02",
+            "GK2026-SW-03",
+            "GK2026-SW-04"
+          ]
+        },
+        {
+          "competency": "科学探究",
+          "keywordCount": 11,
+          "hitQuestions": 10,
+          "hitRatio": 0.455,
+          "examples": [
+            "GK2026-SW-01",
+            "GK2026-SW-07",
+            "GK2026-SW-09"
+          ]
+        },
+        {
+          "competency": "社会责任",
+          "keywordCount": 12,
+          "hitQuestions": 8,
+          "hitRatio": 0.364,
+          "examples": [
+            "GK2026-SW-01",
+            "GK2026-SW-04",
+            "GK2026-SW-06"
+          ]
+        }
+      ],
+      "fourWingsProxy": {
+        "基础性": {
+          "proxyCount": 8,
+          "ratio": 0.364,
+          "basis": "未挂复合卡的题（单点/基础练）"
+        },
+        "综合性": {
+          "proxyCount": 14,
+          "ratio": 0.636,
+          "basis": "挂了复合卡的题（多重复合考法）"
+        },
+        "应用性": {
+          "proxyCount": 14,
+          "ratio": 0.636,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-SW-01",
+            "GK2026-SW-04",
+            "GK2026-SW-06"
+          ]
+        },
+        "创新性": {
+          "proxyCount": 6,
+          "ratio": 0.273,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-SW-01",
+            "GK2026-SW-05",
+            "GK2026-SW-07"
+          ]
+        }
+      }
+    },
+    "YY": {
+      "subject": "英语",
+      "questionCount": 67,
+      "objectiveCount": 50,
+      "subjectiveCount": 17,
+      "typeCardCount": 0,
+      "knowledgeCardCount": 68,
+      "compositeCardCount": 0,
+      "compositeLinkedQuestions": 39,
+      "methodCardCount": 67,
+      "methodCardMissing": 0,
+      "competencies": [
+        {
+          "competency": "语言能力",
+          "keywordCount": 13,
+          "hitQuestions": 67,
+          "hitRatio": 1,
+          "examples": [
+            "GK2026-YY-01",
+            "GK2026-YY-02",
+            "GK2026-YY-03"
+          ]
+        },
+        {
+          "competency": "文化意识",
+          "keywordCount": 9,
+          "hitQuestions": 2,
+          "hitRatio": 0.03,
+          "examples": [
+            "GK2026-YY-37",
+            "GK2026-YY-52"
+          ]
+        },
+        {
+          "competency": "思维品质",
+          "keywordCount": 11,
+          "hitQuestions": 44,
+          "hitRatio": 0.657,
+          "examples": [
+            "GK2026-YY-01",
+            "GK2026-YY-02",
+            "GK2026-YY-03"
+          ]
+        },
+        {
+          "competency": "学习能力",
+          "keywordCount": 8,
+          "hitQuestions": 39,
+          "hitRatio": 0.582,
+          "examples": [
+            "GK2026-YY-01",
+            "GK2026-YY-02",
+            "GK2026-YY-03"
+          ]
+        }
+      ],
+      "fourWingsProxy": {
+        "基础性": {
+          "proxyCount": 28,
+          "ratio": 0.418,
+          "basis": "未挂复合卡的题（单点/基础练）"
+        },
+        "综合性": {
+          "proxyCount": 39,
+          "ratio": 0.582,
+          "basis": "挂了复合卡的题（多重复合考法）"
+        },
+        "应用性": {
+          "proxyCount": 20,
+          "ratio": 0.299,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-YY-06",
+            "GK2026-YY-07",
+            "GK2026-YY-11"
+          ]
+        },
+        "创新性": {
+          "proxyCount": 3,
+          "ratio": 0.045,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-YY-12",
+            "GK2026-YY-16",
+            "GK2026-YY-32"
+          ]
+        }
+      }
+    },
+    "YW": {
+      "subject": "语文",
+      "questionCount": 22,
+      "objectiveCount": 9,
+      "subjectiveCount": 13,
+      "typeCardCount": 0,
+      "knowledgeCardCount": 46,
+      "compositeCardCount": 0,
+      "compositeLinkedQuestions": 21,
+      "methodCardCount": 22,
+      "methodCardMissing": 0,
+      "competencies": [
+        {
+          "competency": "语言建构与运用",
+          "keywordCount": 16,
+          "hitQuestions": 18,
+          "hitRatio": 0.818,
+          "examples": [
+            "GK2026-YW-01",
+            "GK2026-YW-02",
+            "GK2026-YW-03"
+          ]
+        },
+        {
+          "competency": "思维发展与提升",
+          "keywordCount": 14,
+          "hitQuestions": 17,
+          "hitRatio": 0.773,
+          "examples": [
+            "GK2026-YW-01",
+            "GK2026-YW-02",
+            "GK2026-YW-03"
+          ]
+        },
+        {
+          "competency": "审美鉴赏与创造",
+          "keywordCount": 11,
+          "hitQuestions": 7,
+          "hitRatio": 0.318,
+          "examples": [
+            "GK2026-YW-02",
+            "GK2026-YW-04",
+            "GK2026-YW-06"
+          ]
+        },
+        {
+          "competency": "文化传承与理解",
+          "keywordCount": 11,
+          "hitQuestions": 11,
+          "hitRatio": 0.5,
+          "examples": [
+            "GK2026-YW-06",
+            "GK2026-YW-09",
+            "GK2026-YW-10"
+          ]
+        }
+      ],
+      "fourWingsProxy": {
+        "基础性": {
+          "proxyCount": 1,
+          "ratio": 0.045,
+          "basis": "未挂复合卡的题（单点/基础练）"
+        },
+        "综合性": {
+          "proxyCount": 21,
+          "ratio": 0.955,
+          "basis": "挂了复合卡的题（多重复合考法）"
+        },
+        "应用性": {
+          "proxyCount": 11,
+          "ratio": 0.5,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-YW-01",
+            "GK2026-YW-02",
+            "GK2026-YW-05"
+          ]
+        },
+        "创新性": {
+          "proxyCount": 5,
+          "ratio": 0.227,
+          "basis": "关键词代理，仅用于发现覆盖缺口",
+          "examples": [
+            "GK2026-YW-01",
+            "GK2026-YW-04",
+            "GK2026-YW-05"
+          ]
+        }
+      }
+    }
+  },
+  "itemLevelOfficialCoding": {
+    "status": "not-started",
+    "why": "当前卡片有知识主题、题型、考法与复合关系，但没有逐题官方课标/四翼编码；自动关键词只能做审计代理，不能冒充官方编码。",
+    "recommendedSchema": {
+      "questionId": "GK2026-XX-NN",
+      "coreCompetencies": [
+        "学科核心素养名称"
+      ],
+      "fourWings": [
+        "基础性|综合性|应用性|创新性"
+      ],
+      "curriculumStandardRef": "课标条目/学业质量水平（如已核）",
+      "evidence": "题干/设问/解题关键步的证据摘录",
+      "codedBy": "审定人/AI 草案",
+      "reviewStatus": "draft|reviewed|rejected"
+    },
+    "nextAction": "下一轮先做六科各 3 题人工样标（共 18 题）验证编码表，再全量；本轮不伪造逐题标签。"
+  },
+  "gaps": [
+    {
+      "id": "G-01",
+      "gap": "物理 15 题方法卡补齐草案已入（M-WL-01—15，draft），待逐题审定后才算正式清账",
+      "evidence": "methodCards=164, questions=164, missing=0, reviewStatus=draft; 15/15 verifiedAnswer 与题库一致",
+      "owner": "P-209",
+      "priority": "P1"
+    },
+    {
+      "id": "G-02",
+      "gap": "判断/模型卡 1234 张均未审定：draft 328（真题判断 164＋模型 164）、待核 825（考点）、未标状态 81（题型 30＋复合 51）",
+      "evidence": "reviewStatusCounts={\"unknown\":81,\"待核\":825,\"draft\":328}; nonReviewed=1234/1234",
+      "owner": "P-209",
+      "priority": "P0"
+    },
+    {
+      "id": "G-03",
+      "gap": "题→考点正式关系 pending：P-209 题卡与 825 考点卡无直接外键",
+      "evidence": "P-401 2026-12-30 快照 3/149 active（不含 WL-07）；本索引不伪造",
+      "owner": "P-401（P-209 出需求）",
+      "priority": "P1"
+    },
+    {
+      "id": "G-04",
+      "gap": "官方逐题考标编码未开始：本审计仅到学科×素养/四翼代理",
+      "evidence": "itemLevelOfficialCoding.status=not-started",
+      "owner": "P-209",
+      "priority": "P1"
+    },
+    {
+      "id": "G-05",
+      "gap": "化学考点卡仅 15 张，六科最薄",
+      "evidence": "HX knowledgeCards=15",
+      "owner": "P-209",
+      "priority": "P1"
+    },
+    {
+      "id": "G-06",
+      "gap": "825 张考点卡 check 字段为易错点语义（check_semantics），待语义分层清理",
+      "evidence": "v30/v31 记录；本索引已用 pitfall-check 提示区分",
+      "owner": "P-209",
+      "priority": "P1"
+    },
+    {
+      "id": "G-07",
+      "gap": "主观题与作文需自评/教师评阅；英语听力真实音频按用户口径暂不做",
+      "evidence": "现有整卷闭环为客观自动判 + 主观自评；无教师评阅接入",
+      "owner": "P-209/P-200 接口",
+      "priority": "P2"
+    }
+  ],
+  "sources": [
+    {
+      "title": "教育部关于印发普通高中课程方案和语文等学科课程标准（2017年版2020年修订）的通知（教材〔2020〕3号）",
+      "url": "http://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html"
+    },
+    {
+      "title": "中国高考评价体系（一核四层四翼）",
+      "url": ""
+    }
+  ]
+}

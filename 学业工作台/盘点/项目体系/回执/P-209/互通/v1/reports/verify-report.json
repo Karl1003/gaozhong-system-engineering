@@ -1,0 +1,275 @@
+{
+  "schema": "p209/interop-verify/v1",
+  "packageId": "p209-interop-v1",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-31T20:45:00+08:00",
+  "passed": 49,
+  "failed": 0,
+  "total": 49,
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "00 四份数据与构建报告可解析",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "01 输出哈希一致:ownership",
+      "pass": true,
+      "detail": "9f2c72b28327b9a08cd177e7e9025e45dec1bf2f0b6b7ef03149b64388db3cc0"
+    },
+    {
+      "name": "01 输出哈希一致:interop",
+      "pass": true,
+      "detail": "fe7a27b599752100e253ddc1dabc7451f9cea578082527af399d9c05d3f52694"
+    },
+    {
+      "name": "01 输出哈希一致:learning",
+      "pass": true,
+      "detail": "2ae42f43c00f1556b98cdc1c27e26ddce4b10e67ef14a5a77794e86280d64763"
+    },
+    {
+      "name": "01 输出哈希一致:alignment",
+      "pass": true,
+      "detail": "f2372434b196d0eb335e6652096c5ac7ab6490ea81b15ac45ed14b4a3ac38c33"
+    },
+    {
+      "name": "02 源文件台账全部存在且哈希一致",
+      "pass": true,
+      "detail": "count=29"
+    },
+    {
+      "name": "03 题目=164",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "04 判断卡=1070（题型30/考点825/复合51/真题164）",
+      "pass": true,
+      "detail": "{\"subjects\":6,\"questions\":164,\"judgmentCards\":1070,\"modelCards\":164,\"totalCardsWithModels\":1234,\"typeCards\":30,\"knowledgeCards\":825,\"compositeCards\":51,\"questionJudgmentCards\":164,\"modelFamilies\":86,\"methodCards\":164,\"methodCardsMissing\":0,\"p206Records\":825,\"p206LinkedKnowledgeCards\":825,\"directQuestionKnowledgeLinks\":0,\"pendingP401\":true,\"objectiveQuestions\":113,\"subjectiveQuestions\":51,\"reviewStatusCounts\":{\"unknown\":81,\"待核\":825,\"draft\":328}}"
+    },
+    {
+      "name": "05 模型卡=164，总卡=1234",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "06 模型族=86",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "07 方法卡=164，六科全覆盖（物理15张补齐草案已入）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "08 P206=825 全量互链",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "09 题→考点未伪造直链",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "10 客观/主观口径 113/51",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "11 审阅状态统计：draft328/待核825/未标81",
+      "pass": true,
+      "detail": "{\"unknown\":81,\"待核\":825,\"draft\":328}"
+    },
+    {
+      "name": "12 分科计数 SX=19",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "12 分科计数 WL=15",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "12 分科计数 HX=19",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "12 分科计数 SW=22",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "12 分科计数 YY=67",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "12 分科计数 YW=22",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "13 六科方法卡均挂链（物理无缺口）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "14 题目→模型/模型族/题型/复合/方法链接完整",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "15 164 题均覆盖且唯一",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "16 题型/复合/模型/方法/模型族 ID 唯一",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "17 索引字典与数组自洽",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "18 模型/方法/题型/复合反向题号全部有效",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "19 P206 实际源记录 825 且与 meta 一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "20 题目学习卡=164",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "21 164 张学习卡字段完整（回忆4/渐隐3/错因/间隔/交错/校准）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "22 主动回忆单元=1234（题型30/考点825/复合51/真题164/模型164）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "23 每个回忆单元 4 条提示，答案非空",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "24 考点卡 check 语义标注为 pitfall-check",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "25 交错组=35，覆盖164题且组内不连续同族",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "26 学习层不写掌握：自评非掌握声明存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "27 考标审计状态与范围",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "28 六科官方核心素养齐全",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "29 六科素养/四翼代理计数自洽",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "30 官方框架来源与边界声明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "31 缺口账 G-01—G-07 齐全",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "32 职责边界机器可读",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "33 协定与总装提案已落盘",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "34 CLI --stats 正常",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "35 CLI question 查询（物理 WL-07 已挂 M-WL-07）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "36 CLI knowledge 双向（SX-GN-030 ↔ P206-EXAM-0267）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "37 CLI p206 反查 knowledgeCardId",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "38 CLI learning 返回 4 条回忆提示",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "39 CLI 未知题号负例返回失败",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "40 物理15题方法卡草案15张、字段完整、答案与题库逐题一致",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "outputHashes": {
+    "ownership": {
+      "sha256": "9f2c72b28327b9a08cd177e7e9025e45dec1bf2f0b6b7ef03149b64388db3cc0",
+      "bytes": 3523
+    },
+    "interop": {
+      "sha256": "fe7a27b599752100e253ddc1dabc7451f9cea578082527af399d9c05d3f52694",
+      "bytes": 1505484
+    },
+    "learning": {
+      "sha256": "2ae42f43c00f1556b98cdc1c27e26ddce4b10e67ef14a5a77794e86280d64763",
+      "bytes": 3318447
+    },
+    "alignment": {
+      "sha256": "f2372434b196d0eb335e6652096c5ac7ab6490ea81b15ac45ed14b4a3ac38c33",
+      "bytes": 29673
+    }
+  }
+}

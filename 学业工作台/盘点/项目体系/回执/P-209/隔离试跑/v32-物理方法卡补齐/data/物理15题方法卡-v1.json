@@ -1,0 +1,996 @@
+{
+  "schema": "p209/method-card/v0.2",
+  "subjectCode": "WL",
+  "title": "2026 湖北高考物理 A 级 · 15 题方法卡（补齐草案 v0.1）",
+  "baseDate": "2026-12-31",
+  "examDate": "2027-01-25",
+  "derivation": "由 v31 物理 15 题判断卡 v1.0.1 候选按 p209/method-card/v0.2 字段映射补齐；15/15 verifiedAnswer 与题库答案逐题一致；reviewStatus=draft，待逐题审定。",
+  "cards": [
+    {
+      "id": "M-WL-01",
+      "questionId": "GK2026-WL-01",
+      "short": "核反应配平·中子俘获",
+      "firstLook": [
+        "题干核反应：³⁹ᵃY + ¹_bX → ⁹⁰₃₉Y，问 X 是什么、a/b 是多少",
+        "待定：X 的上标 1、下标 b；反应物 Y 的上标 a、下标 39",
+        "出口：分别列质量数守恒与电荷数守恒，先求 b 再判 X"
+      ],
+      "tool": {
+        "name": "质量数/电荷数守恒",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "质量数/电荷数守恒",
+          "correct": true,
+          "feedback": "核反应只做上下标加减：a+1=90，39+b=39"
+        },
+        {
+          "name": "只列电荷数守恒",
+          "correct": false,
+          "feedback": "只能得 b=0，定不了 a，也道不出 X 的质量数 1"
+        },
+        {
+          "name": "把 X 当质子",
+          "correct": false,
+          "feedback": "质子电荷数 +1，与 39+b=39 得 b=0 矛盾"
+        },
+        {
+          "name": "把 X 当电子",
+          "correct": false,
+          "feedback": "电子电荷数 −1，与 b=0 矛盾"
+        }
+      ],
+      "thinking": [
+        "写质量数守恒：a+1=90→a=89",
+        "写电荷数守恒：39+b=39→b=0",
+        "X 质量数 1、电荷数 0→中子，选 D",
+        "验 C：a=89 不是 90；验 A/B：电荷数 0 不是质子/电子"
+      ],
+      "answer": {
+        "form": "选择 D",
+        "check": "a=89；b=0；X 是中子 ¹₀n；不是质子（b=1）也不是电子（b=−1）。"
+      },
+      "pitfalls": [
+        "把 a 算成 1（把未知量绑到 X 上）",
+        "把 X 当质子或电子",
+        "只看电荷数不验质量数"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-01"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-01"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-02",
+      "questionId": "GK2026-WL-02",
+      "short": "太阳能电池·光电效应条件",
+      "firstLook": [
+        "题干：太阳能电池、光子激发电子、持续电动势",
+        "选项出现“任何频率”“全部转化”“方向无关”等绝对化词",
+        "出口：用极限频率、能量守恒、光强投影 I=I₀cosθ 逐项判"
+      ],
+      "tool": {
+        "name": "光电效应条件＋能量转化＋光强投影",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "光电效应条件＋能量转化＋光强投影",
+          "correct": true,
+          "feedback": "ν≥ν₀ 才能发电；效率小于 100%；功率 P∝cosθ"
+        },
+        {
+          "name": "只要光照就能发电",
+          "correct": false,
+          "feedback": "低于极限频率 ν₀ 的光不能激发出光电子"
+        },
+        {
+          "name": "光能可以全部转化为电能",
+          "correct": false,
+          "feedback": "光电转化效率远小于 100%，部分能量转为内能等"
+        },
+        {
+          "name": "发电功率与照射方向无关",
+          "correct": false,
+          "feedback": "电池板接收功率 I=I₀cosθ，方向不同功率不同"
+        }
+      ],
+      "thinking": [
+        "A 错：低于极限频率 ν₀ 无法激发",
+        "B 错：光电转化效率小于 100%",
+        "C 对：多云白天仍有满足频率的光",
+        "D 错：P∝cosθ，照射方向影响功率"
+      ],
+      "answer": {
+        "form": "选择 C",
+        "check": "C 对；A/B/D 各有绝对化错误。"
+      },
+      "pitfalls": [
+        "以为有光就能发电，忽略极限频率",
+        "把“光能”与“电能”当成可 100% 转化",
+        "忽略电池板法线与光方向夹角"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-02"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-02"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-03",
+      "questionId": "GK2026-WL-03",
+      "short": "理想气体状态方程·统计量",
+      "firstLook": [
+        "V 变为一半、p 变为 3 倍，问末态与初态比较",
+        "选项：T 倍数、平均动能、每个分子速率、单位时间单位面积碰撞数",
+        "出口：先写 pV/T 常数求 T；统计量不推个体；碰撞数看数密度与平均速率"
+      ],
+      "tool": {
+        "name": "pV/T=常数＋温度是平均动能标志",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "pV/T=常数＋温度是平均动能标志",
+          "correct": true,
+          "feedback": "T₂/T₁=(p₂V₂)/(p₁V₁)=3×1/2=1.5；T↑平均动能↑"
+        },
+        {
+          "name": "只看压强变 3 倍就判温度变 3 倍",
+          "correct": false,
+          "feedback": "漏了体积变半：T 与 pV 乘积成正比，不是只看 p"
+        },
+        {
+          "name": "温度升高每个分子速率都变大",
+          "correct": false,
+          "feedback": "温度只决定平均动能/速率分布，不保证每个分子都加速"
+        },
+        {
+          "name": "体积变小所以碰撞数更少",
+          "correct": false,
+          "feedback": "数密度变大、温度升高、压强变 3 倍，单位面积碰撞数更大"
+        }
+      ],
+      "thinking": [
+        "写 p₁V₁/T₁=p₂V₂/T₂",
+        "代 p₂=3p₁、V₂=V₁/2 → T₂=1.5T₁",
+        "A 错：不是 3 倍；B 对：T↑平均动能↑",
+        "C 错：统计规律不能推每个分子",
+        "D 错：数密度与平均速率均增，碰撞数更多"
+      ],
+      "answer": {
+        "form": "选择 B",
+        "check": "T₂=1.5T₁；B 对；C/D 都是把统计量或碰撞数判反。"
+      },
+      "pitfalls": [
+        "只看 p 变 3 倍，忘 V 变半",
+        "把“平均动能增大”推成“每个分子速率都增大”",
+        "碰撞数只由体积小就判少"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-03"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-03"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-04",
+      "questionId": "GK2026-WL-04",
+      "short": "电场×v-t图像·场强/电势能",
+      "firstLook": [
+        "v-t 三段折线；t₀→a 点、1.5t₀→b 点、3.5t₀→c 点",
+        "选项问电势、场强、电势能、电场力",
+        "出口：场强→斜率求 a；电势→电场方向；电势能→速度求动能；电场力→加速度比"
+      ],
+      "tool": {
+        "name": "v-t斜率→a→qE；速度→动能→电势能",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "v-t斜率→a→qE；速度→动能→电势能",
+          "correct": true,
+          "feedback": "斜率给加速度，F=ma=qE 给场强；速度相等则动能相等、电势能相等"
+        },
+        {
+          "name": "v-t面积→位移→直接当电场强度",
+          "correct": false,
+          "feedback": "面积是位移，不是场强；场强要由加速度经 F=ma=qE 得到"
+        },
+        {
+          "name": "比较a、b速度大小→判电势高低",
+          "correct": false,
+          "feedback": "电势高低看电场方向（沿电场线电势降低），不是看速度大小"
+        },
+        {
+          "name": "a、c加速度相等→电场力相等",
+          "correct": false,
+          "feedback": "a 点 a₁=v₀/(2t₀)，c 点 a₃=v₀/t₀，加速度不等，电场力不等"
+        }
+      ],
+      "thinking": [
+        "0~2t₀：a₁=v₀/(2t₀)，方向向右；正电荷→E 向右→b 比 a 低（A 错）",
+        "a、b 都在 0~2t₀ 匀加速段→E 相等（B 错）",
+        "a 点 v=v₀/2；c 点 3.5t₀，v=v₀−v₀/t₀·0.5t₀=v₀/2→动能相等→电势能相等（C 对）",
+        "F_a=ma₁=mv₀/(2t₀)，F_c=ma₃=mv₀/t₀，不相等（D 错）"
+      ],
+      "answer": {
+        "form": "选择 C",
+        "check": "C 对；D 的加速度比为 1:2 不是 1:1。"
+      },
+      "pitfalls": [
+        "把 v-t 面积当电场强度",
+        "认为速度大电势高",
+        "把 a、c 两点加速度看相等",
+        "忽略正电荷受力方向与电场方向相同"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-04"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-04"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-05",
+      "questionId": "GK2026-WL-05",
+      "short": "圆环弹簧·三力平衡",
+      "firstLook": [
+        "圆环半径 R、弹簧原长 2√3R、固定点与圆心等高、平衡时与水平成 30°",
+        "问劲度系数 k",
+        "出口：先由几何求平衡时弹簧长 L，再求形变 Δx，最后画三力平衡"
+      ],
+      "tool": {
+        "name": "几何求弹簧长＋三力平衡正交分解",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "几何求弹簧长＋三力平衡正交分解",
+          "correct": true,
+          "feedback": "几何得 L=√3R，Δx=√3R；三力平衡解得 F=mg，k=F/Δx"
+        },
+        {
+          "name": "直接用原长 2√3R 当形变量",
+          "correct": false,
+          "feedback": "形变是原长减平衡时长：2√3R−√3R=√3R"
+        },
+        {
+          "name": "把弹簧力当水平方向",
+          "correct": false,
+          "feedback": "平衡时弹簧与水平成 30°，弹力沿弹簧方向，不是水平"
+        },
+        {
+          "name": "只列重力与弹力平衡，漏支持力",
+          "correct": false,
+          "feedback": "小球还受圆环支持力 N（沿半径），三力才平衡"
+        }
+      ],
+      "thinking": [
+        "几何三角形：L/sin120°=R/sin30°→L=√3R",
+        "形变 Δx=L₀−L=2√3R−√3R=√3R",
+        "受力：重力 mg、环支持力 N、弹簧力 F=kΔx",
+        "正交分解：N cos60°=F cos30°；N sin60°=F sin30°+mg",
+        "解得 F=mg，k=F/Δx=√3mg/(3R)，选 C"
+      ],
+      "answer": {
+        "form": "选择 C",
+        "check": "L=√3R；Δx=√3R；F=mg；k=√3mg/(3R)≈0.577mg/R。"
+      },
+      "pitfalls": [
+        "把原长当弹簧长度算形变",
+        "漏圆环支持力",
+        "把 30° 角用错到弹力与竖直方向",
+        "几何关系不会用正弦定理"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-05"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-05"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-06",
+      "questionId": "GK2026-WL-06",
+      "short": "椭圆卫星·开普勒第三定律",
+      "firstLook": [
+        "近地点引力=地面附近 1/4，远地点=1/16",
+        "地面附近 GMm/R²=mg",
+        "出口：由 F∝1/r² 得 r_p=2R、r_a=4R→半长轴 a=3R；再与半径 R 圆轨道周期比"
+      ],
+      "tool": {
+        "name": "万有引力反平方→半长轴→开普勒第三定律",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "万有引力反平方→半长轴→开普勒第三定律",
+          "correct": true,
+          "feedback": "r_p=2R、r_a=4R→a=3R；T/T₀=(a/R)^(3/2)=3√3"
+        },
+        {
+          "name": "把引力比 1/4、1/16 当半径比",
+          "correct": false,
+          "feedback": "F∝1/r²，引力比是 1/4→r=2R；1/16→r=4R，不是半径比 1:4"
+        },
+        {
+          "name": "把近地点到地面距离当轨道半径",
+          "correct": false,
+          "feedback": "近地点引力已按地心距离算：F=GMm/r²=mg/4→r=2R"
+        },
+        {
+          "name": "直接用圆轨道周期公式代 R 当椭圆半长轴",
+          "correct": false,
+          "feedback": "椭圆用半长轴 a=3R，不能直接代 R"
+        }
+      ],
+      "thinking": [
+        "地面附近 GMm/R²=mg→GM=gR²",
+        "近地点 GMm/r_p²=mg/4→r_p=2R",
+        "远地点 GMm/r_a²=mg/16→r_a=4R",
+        "半长轴 a=(2R+4R)/2=3R",
+        "圆轨道 R：GMm/R²=m(4π²/T₀²)R→T₀=2π√(R/g)",
+        "开普勒 (3R)³/T²=R³/T₀²→T=3√3T₀=6π√(3R/g)，选 B"
+      ],
+      "answer": {
+        "form": "选择 B",
+        "check": "a=3R；T/T₀=3√3；T₀=2π√(R/g)→T=6π√(3R/g)。"
+      },
+      "pitfalls": [
+        "把引力比当半径比",
+        "把近地点高度当地心距离",
+        "忘记将椭圆半长轴与圆轨道半径比较",
+        "开普勒公式指数用反"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-06"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-06"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-07",
+      "questionId": "GK2026-WL-07",
+      "short": "电磁感应·动量定理求位移",
+      "firstLook": [
+        "导体棒初速度 4B²L³/(mR)，过 cd 后 abcd 区磁场变 3B 并保持，求最终静止位置离起点距离",
+        "变力冲量→动量定理；电荷量 q=ΔΦ/(R+2R)",
+        "出口：分段算 ΔΦ=3BL²+BL(x−L)，再代 BLq=mv₀"
+      ],
+      "tool": {
+        "name": "动量定理＋分段磁通量/电荷量求位移",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "动量定理＋分段磁通量/电荷量求位移",
+          "correct": true,
+          "feedback": "变力冲量用动量定理；q=ΔΦ/(3R)；ΔΦ=3BL²+BL(x−L)"
+        },
+        {
+          "name": "全程用同一个 B 算安培力冲量",
+          "correct": false,
+          "feedback": "过 cd 后 abcd 区磁场变 3B，ΔΦ 必须分段算"
+        },
+        {
+          "name": "用动能定理求位移，忽略安培力变力做功",
+          "correct": false,
+          "feedback": "安培力随速度变化，中学不能直接写 F·x；应走动量定理+电荷量"
+        },
+        {
+          "name": "忽略导体棒电阻 2R，电荷量用 ΔΦ/R",
+          "correct": false,
+          "feedback": "回路总电阻 R+2R=3R，q=ΔΦ/(3R)"
+        }
+      ],
+      "thinking": [
+        "设最终位置离起点 x",
+        "分段算磁通量变化：ΔΦ=3BL²+BL(x−L)=2BL²+BLx",
+        "电荷量 q=ΔΦ/(R+2R)=ΔΦ/(3R)",
+        "对棒用动量定理：BLq=mv₀",
+        "代 v₀=4B²L³/(mR)：B²L²(2L+x)/(3R)=4B²L³/R",
+        "解得 x=10L，选 B"
+      ],
+      "answer": {
+        "form": "选择 B",
+        "check": "x=10L；总电阻 3R；ΔΦ 中 3BL² 与 BL(x−L) 均计入。"
+      },
+      "pitfalls": [
+        "全程用 B 算安培力冲量",
+        "漏导体棒电阻 2R",
+        "ΔΦ 漏 3B 区域或面积起点",
+        "用动能定理写安培力做功"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-07"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-07"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-08",
+      "questionId": "GK2026-WL-08",
+      "short": "变压器·多副线圈与有效值",
+      "firstLook": [
+        "u=100√2sin100πt→U₁=100V、f=50Hz",
+        "一个副线圈 220V/10W；另一个单匝副线圈 2V/1W 且两灯正常发光",
+        "出口：单匝→n₃=1，U₁/U₃=n₁/n₃ 求 n₁；输出功率相加；原线圈电流先有效值再乘 √2"
+      ],
+      "tool": {
+        "name": "交流电有效值＋理想变压器电压比与功率守恒",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "交流电有效值＋理想变压器电压比与功率守恒",
+          "correct": true,
+          "feedback": "U₁=100V；单匝 n₃=1→n₁=50；P=11W；I₁=0.11A 有效，最大值 0.11√2 A"
+        },
+        {
+          "name": "忽略单匝副线圈，认为 n₁ 不能求",
+          "correct": false,
+          "feedback": "乙接在单匝副线圈，n₃=1 已知，可求 n₁=50"
+        },
+        {
+          "name": "把角频率 100π 直接当频率 100 Hz",
+          "correct": false,
+          "feedback": "f=ω/(2π)=50 Hz，不是 100 Hz"
+        },
+        {
+          "name": "把原线圈电流有效值 0.11 A 当最大值",
+          "correct": false,
+          "feedback": "最大值是有效值的 √2 倍：0.11√2 A≈0.156 A"
+        }
+      ],
+      "thinking": [
+        "U₁=100√2/√2=100V；ω=100π→f=50Hz（B 错）",
+        "单匝副线圈 U₃=2V、n₃=1：n₁/1=100/2→n₁=50（A 对）",
+        "两灯正常发光：P₁=10+1=11W（C 对）",
+        "I₁=P/U₁=0.11A（有效值）；I_m=√2I₁≈0.156A（D 错）",
+        "选 AC"
+      ],
+      "answer": {
+        "form": "选择 AC",
+        "check": "AC；B 错在频率 50Hz；D 错在把有效值当最大值。"
+      },
+      "pitfalls": [
+        "把 ω 当频率",
+        "忽略单匝条件",
+        "只算一个灯泡功率",
+        "有效值与最大值混用"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-08"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-08"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-09",
+      "questionId": "GK2026-WL-09",
+      "short": "圆环双球·机械能与向心力",
+      "firstLook": [
+        "内壁光滑圆环、甲从最高点以 √(2gR) 向右、乙从最低点向左；甲第一次到最低点时乙恰好第一次到最高点",
+        "出口：先算甲到最低点速度 √(6gR)；由“恰好半圈同时”推乙到最高点速度 √(2gR)，再逆推乙初速；逐项看周期、共线、支持力"
+      ],
+      "tool": {
+        "name": "机械能守恒＋向心力＋半圈时间对称性",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "机械能守恒＋向心力＋半圈时间对称性",
+          "correct": true,
+          "feedback": "甲到最低 √6gR；乙初速 √6gR；半圈同时间→周期等；非匀速→不总过圆心；对环合力恒不为 0"
+        },
+        {
+          "name": "把圆环内运动当匀速圆周运动",
+          "correct": false,
+          "feedback": "重力做功，速率随位置变，不是匀速"
+        },
+        {
+          "name": "半圈时间相同就外推任意时刻连线过圆心",
+          "correct": false,
+          "feedback": "除端点外速率不同、转角不同，连线不总过圆心"
+        },
+        {
+          "name": "任意时刻两球对环作用力等大反向，合力为零",
+          "correct": false,
+          "feedback": "质量不同、支持力不同；不在同一直线时更不可能抵消"
+        }
+      ],
+      "thinking": [
+        "甲最高→最低：½mv₀²+2mgR=½mv₁²→v₁=√(6gR)",
+        "乙最低→最高：½·2m v₀₂²=2mg·2R+½·2m(√(2gR))²→v₀₂=√(6gR)（A 错）",
+        "两球均半圈且同时→周期相同（B 对）",
+        "除端点外速率不同→角位移不同步→连线不总过圆心（C 错）",
+        "端点支持力：甲最低 7mg、最高 mg；乙最高 2mg、最低 14mg，不相同；一般位置不共线→合力恒不为 0（D 对）",
+        "选 BD"
+      ],
+      "answer": {
+        "form": "选择 BD",
+        "check": "BD；A 的 3√gR 错；C 的“任意时刻”错。"
+      },
+      "pitfalls": [
+        "把圆环内运动当匀速",
+        "半圈对称外推到任意时刻",
+        "向心力方程漏重力项",
+        "认为两球对环作用力总等大反向"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-09"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-09"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-10",
+      "questionId": "GK2026-WL-10",
+      "short": "斜抛落圆弧·最小速率",
+      "firstLook": [
+        "从 O 点以 v₀=√(2gR)/2 向圆弧山沟抛物资，要求落到圆弧上速率最小",
+        "速率由机械能：v²=v₀²+2gh，最小 v 等价于最小下落高度 h",
+        "出口：设初速度与水平夹角 θ，写 x=v₀cosθ·t、h=−v₀sinθ·t+½gt²，再用 h²+x²=R² 消 θ"
+      ],
+      "tool": {
+        "name": "抛体分解＋机械能＋圆弧几何＋均值不等式",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "抛体分解＋机械能＋圆弧几何＋均值不等式",
+          "correct": true,
+          "feedback": "把最小 v 转成最小 h；联立圆弧 h²+x²=R² 消 θ；h(t) 用均值不等式取最小"
+        },
+        {
+          "name": "把斜抛当平抛，直接 t=√(2R/g)",
+          "correct": false,
+          "feedback": "初速度方向未知，可能斜上抛；只有取等时才得 t=√(2R/g)，不能先假设平抛"
+        },
+        {
+          "name": "认为最小速率落点在圆弧最低点",
+          "correct": false,
+          "feedback": "机械能 v²=v₀²+2gh；最小 v 对应最小 h，不是最大 h"
+        },
+        {
+          "name": "认为最小速率对应 45° 斜抛",
+          "correct": false,
+          "feedback": "解得 sinθ=1/2→θ=30°，不是 45°"
+        }
+      ],
+      "thinking": [
+        "设初速度与水平夹角 θ：x=v₀cosθ·t，−h=v₀sinθ·t−½gt²",
+        "消 θ：x²+(h−½gt²)²=(v₀t)²，再用 x²+h²=R²",
+        "整理得 h=¼gt²+R²/(gt²)−R/2",
+        "均值不等式：¼gt²=R²/(gt²)→gt²=2R→t=√(2R/g)，h_min=R/2",
+        "v_min=√(v₀²+2gh_min)=√(gR/2+gR)=√(6gR)/2",
+        "代回得 sinθ=1/2→θ=30°",
+        "选 AD"
+      ],
+      "answer": {
+        "form": "选择 AD",
+        "check": "AD；B 错在 45°；C 错在高度差 √2R/2。"
+      },
+      "pitfalls": [
+        "默认平抛",
+        "把最小速率当最大高度",
+        "均值不等式取等条件写错",
+        "45° 抛射角惯性套用"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-10"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-10"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-11",
+      "questionId": "GK2026-WL-11",
+      "short": "测电阻率·读数/图像/误差",
+      "firstLook": [
+        "实验：铅笔芯电阻率，电压表接 B、P 两端，电流表串联，绘 U–IL 图",
+        "出口：d 读固定刻度+可动刻度×0.01；R=U/I；R=ρL/S，S=πd²/4；图像斜率 k=4ρ/(πd²)"
+      ],
+      "tool": {
+        "name": "螺旋测微器读数＋伏安法＋电阻定律＋U–IL 斜率",
+        "family": "实验工具"
+      },
+      "toolChoices": [
+        {
+          "name": "螺旋测微器读数＋伏安法＋电阻定律＋U–IL 斜率",
+          "correct": true,
+          "feedback": "d=0.500mm；ρ=πUd²/(4IL)；k=4ρ/(πd²)→ρ≈6.4×10⁻⁶Ω·m；内阻不影响 U/I"
+        },
+        {
+          "name": "螺旋测微器只读固定刻度，漏可动刻度估读",
+          "correct": false,
+          "feedback": "还要看可动刻度：0.0×0.01mm，且要保留估读位 0.500mm"
+        },
+        {
+          "name": "把直径 d 直接平方当截面积 S，不乘 π/4",
+          "correct": false,
+          "feedback": "S=π(d/2)²=πd²/4，不能漏 π/4"
+        },
+        {
+          "name": "把 U–IL 图线斜率直接当电阻率 ρ",
+          "correct": false,
+          "feedback": "U=(4ρ/(πd²))·IL，斜率 k=4ρ/(πd²)，ρ=πd²k/4"
+        }
+      ],
+      "thinking": [
+        "（1）固定刻度露 0.5mm，可动刻度 0.0×0.01mm→d=0.500mm",
+        "（2）R=U/I=ρL/S，S=πd²/4→ρ=πUd²/(4IL)",
+        "（3）U=(4ρ/(πd²))IL，k=2.3/(70×10⁻³)≈32.9；ρ=3.14×(5.00×10⁻⁴)²×32.9/4≈6.4×10⁻⁶Ω·m",
+        "（4）电池内阻变化只改变电流/电压分配，U/I 仍为该段电阻→无影响"
+      ],
+      "answer": {
+        "form": "（1）0.500（2）πUd²/(4IL)（3）6.4×10⁻⁶（4）无",
+        "check": "d=0.500mm；ρ=πUd²/(4IL)；6.4×10⁻⁶Ω·m；无。"
+      },
+      "pitfalls": [
+        "读数漏估读",
+        "截面积忘 π/4",
+        "图线取点或单位换算错",
+        "把内阻影响判“有”"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-11"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-11"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-12",
+      "questionId": "GK2026-WL-12",
+      "short": "验证牛二·光电门/平衡摩擦",
+      "firstLook": [
+        "验证牛顿第二定律，左右各10个钩码，从左侧取 n 个挂到右侧；光电门1、2遮光时间 t₁、t₂",
+        "出口：步骤ⅱ调导轨使两遮光时间近似相等→平衡摩擦力；整体受力 2nm₀g，总质量 m+20m₀"
+      ],
+      "tool": {
+        "name": "平衡摩擦力＋整体法牛二＋光电门测速",
+        "family": "实验工具"
+      },
+      "toolChoices": [
+        {
+          "name": "平衡摩擦力＋整体法牛二＋光电门测速",
+          "correct": true,
+          "feedback": "两遮光时间近似相等→匀速→平衡摩擦力；整体合外力 2nm₀g；a=(v₂²−v₁²)/(2s)"
+        },
+        {
+          "name": "认为必须满足钩码质量远小于小车质量",
+          "correct": false,
+          "feedback": "本实验对整体列式，钩码质量不必远小于小车质量"
+        },
+        {
+          "name": "把遮光时间 t 直接当速度 v",
+          "correct": false,
+          "feedback": "遮光条宽 d，经过光电门速度 v=d/t"
+        },
+        {
+          "name": "把两光电门时间近似相等当作平衡摩擦力过度",
+          "correct": false,
+          "feedback": "时间近似相等=速度相等=匀速，正是平衡摩擦力"
+        }
+      ],
+      "thinking": [
+        "（1）遮光时间近似相等→速度相等→匀速→平衡摩擦力",
+        "（2）整体：左10−n、右10+n，净拉力 2nm₀g；总质量 m+20m₀→a=2nm₀g/(m+20m₀)",
+        "（3）v₁=d/t₁，v₂=d/t₂；v₂²−v₁²=2as→a=d²/(2s)(1/t₂²−1/t₁²)",
+        "（4）a 与 n 成正比→a 与合外力成正比",
+        "（5）图像不过原点→平衡摩擦力不恰当→B"
+      ],
+      "answer": {
+        "form": "（1）平衡摩擦力（2）2nm₀g/(m+20m₀)（3）d²/(2s)(1/t₂²−1/t₁²)（4）正比（5）B",
+        "check": "整体总质量 m+20m₀；光电门速度 d/t；图像过原点→正比；不过原点→B。"
+      },
+      "pitfalls": [
+        "认为必须钩码质量远小于小车质量",
+        "整体质量漏 20m₀",
+        "把遮光时间当速度",
+        "平衡摩擦目的答偏"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-12"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-12"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-13",
+      "questionId": "GK2026-WL-13",
+      "short": "机械波·波形/传播方向/时间",
+      "firstLook": [
+        "t=0 波形图；x=3m 处 P 振动沿 −y；x=5m、x=11m 均处于平衡位置",
+        "出口：同侧法由 P 向下判波向；相邻同相平衡位置间隔为半波长→λ；λ=vT；平移法找第一次，再加 T/2 找第二次"
+      ],
+      "tool": {
+        "name": "同侧法判波向＋波形图读λ＋平移法/周期求时间",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "同侧法判波向＋波形图读λ＋平移法/周期求时间",
+          "correct": true,
+          "feedback": "P 向下→波沿 −x；λ=2×(11−5)=12m；T=λ/v=6s；第一次 1s+半周期 3s=4s"
+        },
+        {
+          "name": "把质点振动方向直接当波传播方向",
+          "correct": false,
+          "feedback": "P 沿 −y 振动，波沿 −x 传播，方向不同；要用同侧法/上下坡法"
+        },
+        {
+          "name": "把 x=5m 到 11m 当半个波长，λ 算成 6m",
+          "correct": false,
+          "feedback": "x=5m、11m 都处于平衡位置且中间隔一个波谷，是半个波长→λ=12m"
+        },
+        {
+          "name": "P 第二次到平衡位置只算第一次 1s",
+          "correct": false,
+          "feedback": "第一次后还要再经过半个周期 T/2=3s，共 4s"
+        }
+      ],
+      "thinking": [
+        "（1）P 沿 −y 振动，用同侧法得波沿 x 负方向传播",
+        "（2）x=5m 与 x=11m 均平衡位置，间隔半波长：λ=2×(11−5)=12m",
+        "（3）T=λ/v=12/2=6s",
+        "（4）第一次：x=5m 处平衡状态传到 P（3m）：Δt₁=(5−3)/2=1s",
+        "（5）第二次：Δt₂=Δt₁+T/2=1+3=4s"
+      ],
+      "answer": {
+        "form": "（1）沿 x 负方向，λ=12m，T=6s（2）4s",
+        "check": "波向 −x；λ=12m；T=6s；t₂=4s。"
+      },
+      "pitfalls": [
+        "波向判反",
+        "λ 读成 6m",
+        "第二次只算第一次",
+        "把 T/2 写成 T"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-13"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-13"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-14",
+      "questionId": "GK2026-WL-14",
+      "short": "电场加速·有界磁场·对称返回",
+      "firstLook": [
+        "y>0 匀强电场竖直向下，粒子从 M(0,25r/12) 静止释放；y<0 半圆空洞无场，外面磁场向里；第一次从 N(2r,0) 射出",
+        "第一问：qE/m 加速；第二问：入磁场点 (0,−r)、出磁场点 N(2r,0)→轨迹圆与半圆边界几何；第三问：出磁场后进电场做类斜抛，再入磁场对称"
+      ],
+      "tool": {
+        "name": "电场加速＋有界磁场圆周几何＋类斜抛与对称性",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "电场加速＋有界磁场圆周几何＋类斜抛与对称性",
+          "correct": true,
+          "feedback": "v₀=√(25qEr/(6m))；r₀=5r/4→B=√(8mE/(3qr))；出磁场后电场类斜抛，x₀=−4r→第二次出射 (0,−r)"
+        },
+        {
+          "name": "把磁场中轨迹当直线，直接用几何线段",
+          "correct": false,
+          "feedback": "磁场中做圆周运动，必须找圆心/半径 r₀ 的几何三角形"
+        },
+        {
+          "name": "几何关系把 r₀ 写成 r",
+          "correct": false,
+          "feedback": "r₀+√(r₀²−r²)=2r→r₀=5r/4，不是 r"
+        },
+        {
+          "name": "把第二次出磁场点直接当 N 的对称点",
+          "correct": false,
+          "feedback": "要经电场类斜抛求第二次入磁场 (−2r,0)，再由轨迹关于 y 轴对称得 (0,−r)"
+        }
+      ],
+      "thinking": [
+        "（1）qE=ma，y=25r/12；v₀²=2ay→v₀=√(25qEr/(6m))",
+        "（2）第一次入磁场 (0,−r)，出磁场 N(2r,0)；设半径 r₀，几何 r₀+√(r₀²−r²)=2r→r₀=5r/4",
+        "（3）qv₀B=mv₀²/r₀→B=mv₀/(qr₀)=√(8mE/(3qr))",
+        "（4）第一次出磁场：cosθ=r/r₀=4/5，sinθ=3/5；v_x=−4v₀/5，v_y=3v₀/5",
+        "（5）电场类斜抛：t=2v_y/a=6mv₀/(5qE)；x₀=v_xt=−4r；再入磁场 (−2r,0)",
+        "（6）由对称性，第二次出磁场为 (0,−r)"
+      ],
+      "answer": {
+        "form": "（1）√(25qEr/(6m))（2）√(8mE/(3qr))（3）(0,−r)",
+        "check": "三问结果与官方答案一致；第（2）问等价形式 2√6/3·√(Em/(qr)) 也对。"
+      },
+      "pitfalls": [
+        "磁场轨迹当直线",
+        "半径几何漏 √(r₀²−r²)",
+        "速度分量正负号错",
+        "第二次出射直接猜对称点"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-14"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-14"
+        }
+      ]
+    },
+    {
+      "id": "M-WL-15",
+      "questionId": "GK2026-WL-15",
+      "short": "弹性碰撞·斜面往返·多碰撞条件",
+      "firstLook": [
+        "光滑轨道：左右斜面 30°、中间水平；甲从左侧高 h 释放，乙在水平中点，到 A、B 均 h；弹性正碰",
+        "第三问：第二次碰撞前只有一个物块滑上倾斜轨道；求 k 的关系式",
+        "出口：碰后 v甲=(1−k)v₀/(1+k)、v乙=2v₀/(1+k)，v₀=√(2gh)；斜面上 a=g sin30°=g/2；分 0<k<1、k=1、1<k<3、k>3 四段找临界"
+      ],
+      "tool": {
+        "name": "弹性正碰＋斜面往返＋分段临界讨论",
+        "family": "模型工具"
+      },
+      "toolChoices": [
+        {
+          "name": "弹性正碰＋斜面往返＋分段临界讨论",
+          "correct": true,
+          "feedback": "v甲=(1−k)v₀/(1+k)、v乙=2v₀/(1+k)；分 0<k<1、k=1、1<k<3、k>3 四段，按谁滑上斜面/谁先追上列临界不等式"
+        },
+        {
+          "name": "只讨论 0<k<1，漏掉 k>1 的分支",
+          "correct": false,
+          "feedback": "k>1 时甲向左，还分“乙滑右斜面返回追甲”和“甲滑左斜面返回追乙”两段"
+        },
+        {
+          "name": "把斜面上往返时间写成 2v/g，漏 sin30°",
+          "correct": false,
+          "feedback": "斜面上 a=g sin30°=g/2，往返时间 2v/a=4v/g"
+        },
+        {
+          "name": "把“第二次碰撞前只有一个物块滑上倾斜轨道”理解成两个都滑上",
+          "correct": false,
+          "feedback": "题意是“只有一个滑上过”，另一个始终在水平轨道上"
+        }
+      ],
+      "thinking": [
+        "（1）甲下滑：mgh=½mv₀²→v₀=√(2gh)",
+        "（2）弹性正碰：v甲=(1−k)v₀/(1+k)，v乙=2v₀/(1+k)；I=kmv乙=2km√(2gh)/(1+k)",
+        "（3）分情况：①0<k<1：乙先到 B 滑右斜面返回，撞甲前甲未到 B；v甲(h/v乙+2v乙/a)<h，a=g/2→k³+3k²+35k−31>0",
+        "②k=1：v甲=0，甲停中点，乙滑右斜面返回碰撞，符合",
+        "③1<k<3：乙滑右斜面返回追甲，甲未到 A；临界 h/|v甲|=3h/v乙+2v乙/a→3k³+k²+25k−37<0",
+        "④k>3：甲先滑左斜面返回追乙，乙未到 B；3h/|v甲|+2|v甲|/a<h/v乙→k³−21k²+19k−23>0"
+      ],
+      "answer": {
+        "form": "（1）√(2gh)（2）2km√(2gh)/(1+k)（3）0<k≤1：k³+3k²+35k−31>0；1<k<3：3k³+k²+25k−37<0；k>3：k³−21k²+19k−23>0",
+        "check": "三段不等式与官方答案页一致；k=1 含在第一段；数值近似 0.814≤k≤1.209 或 k≥20.1。"
+      },
+      "pitfalls": [
+        "只做 0<k<1",
+        "斜面加速度用 g 而非 g sin30°",
+        "把“只有一个滑上”理解成两个都滑上",
+        "分界点 k=1、k=3 漏检",
+        "时间/位移方程列反"
+      ],
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "kind": "question-bank",
+          "ref": "content/quiz/banks/gk2026-hb-WL.json",
+          "itemId": "GK2026-WL-15"
+        },
+        {
+          "kind": "question-judgment-card",
+          "ref": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+          "id": "GK2026-WL-15"
+        }
+      ]
+    }
+  ]
+}

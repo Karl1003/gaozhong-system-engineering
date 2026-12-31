@@ -8,7 +8,8 @@
   function bottle(S, rid, x, z, extra) {
     var r = K.reagent(rid) || { name: rid, color: 'clear', waste: 'general' };
     var tc = r.ghs && r.ghs.length ? [214, 86, 74] : [80, 140, 130];
-    return K.mk(S, { uid: 'b_' + rid, model: 'reagentBottle', label: r.name, x: x, z: z, data: Object.assign({ color: K.liquidColor(rid), glass: rid === 'agno3' ? 'amber' : null, cap: rid === 'h2so4' || rid === 'naclo' ? [58, 66, 74] : [150, 152, 154], tagColor: tc }, extra || {}) });
+    var amber = rid === 'agno3' || rid === 'hno3' || rid === 'br2' || rid === 'chlorine' || rid === 'iodine';
+    return K.mk(S, { uid: 'b_' + rid, model: 'reagentBottle', label: r.name, x: x, z: z, data: Object.assign({ color: K.liquidColor(rid), glass: amber ? 'amber' : null, level: 0.74, cap: rid === 'h2so4' || rid === 'naclo' ? [58, 66, 74] : [150, 152, 154], tagColor: tc }, extra || {}) });
   }
   function makeMixTask(o) {
     function beaker(S) { return K.obj(S, 'beaker'); }

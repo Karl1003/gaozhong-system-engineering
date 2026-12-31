@@ -60,7 +60,7 @@
       K.mk(S, { uid: 'stand', model: 'titrationStand', label: '滴定台', x: -0.34, z: -0.04, fixed: true, data: {} });
       K.mk(S, { uid: 'burette', model: 'burette', label: '碱式滴定管', x: -0.34, z: -0.04, fixed: true, data: { reading: 0, bubble: true } });
       K.mk(S, { uid: 'flask', model: 'erlenmeyerFlask', label: '锥形瓶（盐酸）', x: 0.10, z: 0.06, data: { level: 0.36, liquidColor: [206, 230, 238], drops: 0 } });
-      K.mk(S, { uid: 'phenol', model: 'dropperBottle', label: '酚酞指示剂', x: 0.42, z: -0.12, data: { color: [240, 226, 220] } });
+      K.mk(S, { uid: 'phenol', model: 'dropperBottle', label: '酚酞指示剂', x: 0.42, z: -0.12, data: { color: [240, 226, 220], glass: 'clear', level: 0.5, tagColor: [208, 72, 74] } });
       S.flags = { checked: false, zeroed: false, indicator: false, v: 0, endpoint: false, placedOnce: false };
     },
     steps: [

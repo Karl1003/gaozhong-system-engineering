@@ -22,8 +22,23 @@
       out.push(it(LIQ_BOT, [0, 0.025, 0], liq, { alpha: 0.86 }));
       out.push(it(pick.mesh, [0, 0.026 + pick.h / 2, 0], liq, { alpha: 0.84 }));
       if (d.turbid) {
-        out.push(it(pick.mesh, [0, 0.027 + pick.h / 2, 0], Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184], { alpha: 0.76 }));
-        for (var ti = 0; ti < 5; ti++) out.push(it(DOT, [Math.sin(ti * 2.1) * 0.008, 0.032 + ti * 0.011, Math.cos(ti * 1.7) * 0.007], [232, 208, 86], { alpha: 0.9 }));
+        var tt = t || 0;
+        var tp = d.turbidAt != null ? Math.max(0, Math.min(1, (tt - d.turbidAt) / (d.turbidDur || 1.7))) : 1;
+        var ease = 1 - (1 - tp) * (1 - tp);
+        var tc = Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184];
+        out.push(it(pick.mesh, [0, 0.027 + pick.h / 2, 0], tc, { alpha: 0.18 + 0.58 * ease }));
+        out.push(it(C.cylinder(0.0175, 0.0175, Math.max(0.002, pick.h * 0.28 * ease), 12, true), [0, 0.027 + pick.h * 0.86, 0], [250, 244, 208], { alpha: 0.1 + 0.34 * ease }));
+        var swirl = (1 - ease) * 0.03;
+        for (var ti = 0; ti < 9; ti++) {
+          var sa = ti * 1.7 + tt * (0.5 + ti * 0.05) * (1 - ease * 0.6);
+          var sr = 0.006 + (ti % 3) * 0.004;
+          var sy = 0.032 + ((ti / 9) * 0.82 + ease * 0.1 * (ti % 3)) * pick.h + (1 - ease) * Math.sin(tt * 2.4 + ti) * 0.006;
+          var sc = ti % 3 === 0 ? [232, 204, 78] : [240, 222, 128];
+          out.push(it(DOT, [Math.cos(sa) * (sr + swirl), Math.min(0.027 + pick.h * 0.94, sy), Math.sin(sa) * (sr + swirl)], sc, { alpha: 0.35 + 0.55 * ease }));
+        }
+        if (ease > 0.72) {
+          for (var sd = 0; sd < 4; sd++) out.push(it(DOT, [Math.cos(sd * 1.9) * 0.008, 0.016 + (sd % 2) * 0.002, Math.sin(sd * 1.9) * 0.007], [226, 196, 72], { alpha: 0.8 }));
+        }
       }
     }
     if (d.precip) {

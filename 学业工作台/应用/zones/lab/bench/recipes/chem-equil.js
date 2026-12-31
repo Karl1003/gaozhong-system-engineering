@@ -18,9 +18,9 @@
       K.mk(S, { uid: 't1', model: 'testTube', label: '①号试管', x: -0.69, z: -0.12, data: { liquidColor: [202, 104, 54], level: 0.42, precip: null, gas: false } });
       K.mk(S, { uid: 't2', model: 'testTube', label: '②号试管', x: -0.60, z: -0.12, data: { liquidColor: [202, 104, 54], level: 0.42, precip: null, gas: false } });
       K.mk(S, { uid: 't3', model: 'testTube', label: '③号试管', x: -0.51, z: -0.12, data: { liquidColor: [202, 104, 54], level: 0.42, precip: null, gas: false } });
-      K.mk(S, { uid: 'b_fecl3', model: 'reagentBottle', label: 'FeCl₃ 溶液', x: -0.22, z: -0.14, data: { color: [198, 122, 58], cap: [182, 126, 48], tagColor: [186, 104, 40] } });
-      K.mk(S, { uid: 'b_kscn', model: 'reagentBottle', label: 'KSCN 溶液', x: 0.04, z: -0.14, data: { color: [214, 232, 238], cap: [96, 128, 170], tagColor: [74, 112, 158] } });
-      K.mk(S, { uid: 'b_naoh', model: 'reagentBottle', label: 'NaOH 溶液', x: 0.30, z: -0.14, data: { color: [214, 232, 238], cap: [80, 150, 124], tagColor: [58, 128, 102] } });
+      K.mk(S, { uid: 'b_fecl3', model: 'reagentBottle', label: 'FeCl₃ 溶液', x: -0.22, z: -0.14, data: { color: [198, 122, 58], glass: 'amber', level: 0.72, cap: [182, 126, 48], tagColor: [186, 104, 40] } });
+      K.mk(S, { uid: 'b_kscn', model: 'reagentBottle', label: 'KSCN 溶液', x: 0.04, z: -0.14, data: { color: [214, 232, 238], level: 0.68, cap: [96, 128, 170], tagColor: [74, 112, 158] } });
+      K.mk(S, { uid: 'b_naoh', model: 'reagentBottle', label: 'NaOH 溶液', x: 0.30, z: -0.14, data: { color: [214, 232, 238], level: 0.76, cap: [80, 150, 124], tagColor: [58, 128, 102] } });
       K.mk(S, { uid: 'wash', model: 'washBottle', label: '蒸馏水洗瓶', x: 0.56, z: 0.10, data: {} });
       S.flags = { feAdded: false, kscnAdded: false, naohAdded: false };
     },

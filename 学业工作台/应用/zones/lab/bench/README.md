@@ -1,4 +1,4 @@
-# 台面操作模式（LabBenchWork）· 第十三—十八轮
+# 台面操作模式（LabBenchWork）· 第十三—十九轮
 
 > 位置：`学业工作台/应用/zones/lab/bench/`。全真实验室纯 3D 页进入工位后，由 `full-lab-fp-stations.js` 委托给本目录接管；旧「右侧表单 + 标签页 + 下拉选试剂」面板已不再用于实验操作。
 
@@ -7,6 +7,11 @@
 | 路径 | 作用 |
 | --- | --- |
 | `bench-models.js` | 物件模型注册表 `LabBenchModels`：`add(id, name, desc, hit, build, anchor)` / `get` / `ids` / `count` / `it` / `rgb` |
+| `bench-geom.js` | 第十九轮新增几何辅助 `LabBenchGeom`：`lathe(profile, n, opt)` 多点旋转成瓶身/瓶肩/瓶盖/胶头、`torus`、`ring`、`faceNormal`，供玻璃器皿建模复用 |
+| `references/lab-references.json` | 第十九轮真实实验资料库（权威数据）：`meta` / 4 个实验解析（现象要点、判据、真实数据表、步骤、易错、来源、媒体）/ 5 类器皿规格（细口瓶、滴瓶、洗瓶、容量瓶、试管烧杯）与建模数据提示 / 11 张本地参考图 / 14 条实验视频链接 / 5 条声音线索 / 来源表 |
+| `references/build-references.cjs` | 资料库生成与校验脚本：校验实验字段非空、素材文件存在，生成浏览器可读的 `lab-references.js`（`window.LabBenchReferences`）；改 JSON 后必须重跑 |
+| `references/lab-references.js` | 由脚本生成的资料库脚本，全真页在 `bench-work.js` 之前加载 |
+| `references/assets/*.jpg` | 11 张本地真实参考图（滴瓶/试剂瓶实拍、反应速率浑浊对比、色素带、滴定终点、过氧化氢酶试管等），均带来源 URL |
 | `models/*.js`（52 个） | 每个物件一个独立文件、一个 `build(data, t, place)`，返回 3D items；本地原点在台面中心，Y 向上、底部 y=0；改模型只改一个文件，可按 `model` id 在任意实验台配方中复用 |
 | `bench-env.js` | 分站环境 `LabBenchEnv`（v1.0.0）：`build(sub, station)` 返回 `{ items, bg, lights, fog }`；12 个工位 × 3 学科 = 36 组场景，含通风柜、超净台、光学暗室、电学洞洞板、力学挂杆、热学窗光、近代物理暗室与各科通用实验室墙面（窗/百叶窗/瓷砖墙/搁板/海报/挂钟/台柜） |
 | `recipes/recipe-kit.js` | 配方工具包 `LabBenchRecipes`：物件创建 `mk / obj / byModel / home / near`、倾倒 `pourBeaker`、试剂与数据查询、幂次与化学式格式化、反应匹配 |
@@ -18,12 +23,12 @@
 | `recipes/chem-titration.js` | 第十七轮新增「酸碱中和滴定（0.1000 mol/L NaOH 滴定盐酸）」：滴定台 + 碱式滴定管 + 锥形瓶 + 酚酞，6 步（放锥形瓶 → 检查润洗 → 装液排气调零 → 滴酚酞 → 逐滴/缓慢/半滴至浅粉红终点 20.04 mL → 记录），c(HCl)=0.1002 mol/L、相对误差 +0.2%；跳步/未加指示剂/未到 20 mL 点半滴均有拦截 |
 | `recipes/bio-prep-catalase.js` | 第十七轮新增「比较过氧化氢在不同条件下的分解」：四孔试管架 4 支 H₂O₂ 试管 + 90℃ 恒温水浴锅 + FeCl₃ 与肝脏研磨液滴瓶，5 步（2 号入水浴 → 1 号常温对照 → 3 号加 FeCl₃ → 4 号加肝脏研磨液 → 记录），气泡速率 4号＞3号＞2号＞1号，说明酶的高效性 |
 | `recipes/chem-rate.js` | 第十八轮新增「探究温度、浓度对化学反应速率的影响（Na₂S₂O₃ 与稀硫酸）」：三孔试管架 3 支试管 + 60℃ 恒温水浴锅（空载，放入 2 号后只显示 1 支）+ 稀硫酸滴瓶 + 秒表，5 步（2 号入 60℃ 水浴预热 → 1 号 25℃ 加酸 8.0 s 浑浊 → 向水浴锅上松手给 2 号加酸 2.5 s 浑浊 → 3 号 0.05 mol/L 加酸 16.0 s 浑浊 → 比较归纳），未预热先给 2 号加酸、跳步加酸均拦截；结论：升温、增大浓度都加快反应速率 |
-| `recipes/bio-prep-pigment.js` | 第十八轮新增「绿叶中色素的提取和分离」：研钵（带研杵与菠菜叶）+ 无水乙醇/CaCO₃/SiO₂ 滴瓶 + 玻璃棒 + 层析液烧杯 + 层析滤纸条，8 步（依次滴加三种试剂 → 充分研磨得深绿色提取液 → 玻璃棒蘸取滤液 → 在滤纸条铅笔细线上画 2–3 次滤液细线 → 把滤纸条放入层析液烧杯 → 观察 4 条色素带：胡萝卜素橙黄/叶黄素黄/叶绿素a蓝绿最宽/叶绿素b黄绿 → 记录）；未研磨、未蘸取、未画线、未层析均拦截 |
+| `recipes/bio-prep-pigment.js` | 第十八轮新增「绿叶中色素的提取和分离」：研钵（带研杵与菠菜叶）+ 无水乙醇滴瓶 + CaCO₃/SiO₂ 广口粉末瓶（第十九轮由滴瓶改为 `wide+powder` 广口瓶、用药匙取粉）+ 玻璃棒 + 层析液烧杯 + 层析滤纸条，8 步（依次加三种试剂 → 充分研磨得深绿色提取液 → 玻璃棒蘸取滤液 → 在滤纸条铅笔细线上画 2–3 次滤液细线 → 把滤纸条放入层析液烧杯 → 观察 4 条色素带：胡萝卜素橙黄/叶黄素黄/叶绿素a蓝绿最宽/叶绿素b黄绿 → 记录）；未研磨、未蘸取、未画线、未层析均拦截 |
 | `bench-notebook.js` | 实验记录本数据层 `LabBenchNotebook`（v1.1.0）：本机 `localStorage` 键 `sz-labbench-notebook-v1`，上限 120 页；`add / get / list / updateNote / remove / clear / count / markdown(entries?) / csv(entries?) / download`，记录字段含目的、步骤完成态、现象、读数、结论、自动操作时间线 `ops[{time,text,tone}]`（含被拦截的失败操作）与可编辑「我的记录」；Markdown 含「### 操作记录」，CSV 增加「操作记录」列；导出可传当前筛选后的页集合 |
 | `bench-notebook-view.js` | 实验记录本视图 `LabBenchNotebookView`（v1.2.0）：纸质本子双页样式（左目录 P.01… + 学科筛选胶囊「全部/化学/生物/物理」 + 关键字搜索框 `#lbwNbSearch`（匹配标题/目的/学科/工位/日期/现象/读数/标签/操作记录/结论/我的记录）；右纸页：日期、学科工位、已记录印章、目的、「同一实验 · 历次记录」历史页互跳条、步骤打勾、操作记录时间线、现象与读数、结论、横线「我的记录」自动保存、删除本页二次确认、按当前筛选/搜索范围导出 Markdown/CSV（文件名带「-筛选」）、Esc 合上本子），移动端目录横排与筛选栏横滚 |
-| `bench-work.js` | 台面操作控制器 `LabBenchWork`：PPE 门禁、实验卡切换、3D 台面（画布 + DOM 标签 + 拾取 + 拖放 + 视角）、按工位加载分站环境、拖动微抬与目标金圈 + 浮字动作提示、源容器倾倒倾斜姿态、拖错目标弹回原位、步骤栏（步骤徽章 + 进度点 + 步骤文字/提示 + 「最近操作」）、顶部「物件归位」「实验记录本 N」、选中物件「放回原位」、右栏物件/读数（含现象行）/结论、现象浮签与成功操作脉冲光环、操作日志 `oplog`（去连续重复、上限 60 条，失败拖放也记入，随记录写入记录本）、滴定管滴落动画 `dripAt`、`dropVerb` 覆盖滴瓶→研钵/玻璃棒→研钵/玻璃棒→滤纸条/滤纸条→烧杯、记录本自动翻开新页、键盘拦截、测试钩子 |
+| `bench-work.js` | 台面操作控制器 `LabBenchWork`：PPE 门禁、实验卡切换、3D 台面（画布 + DOM 标签 + 拾取 + 拖放 + 视角）、按工位加载分站环境、拖动微抬与目标金圈 + 浮字动作提示、源容器倾倒倾斜姿态、拖错目标弹回原位、步骤栏（步骤徽章 + 进度点 + 步骤文字/提示 + 「最近操作」）、顶部「物件归位」「实验记录本 N」「真实资料库」、选中物件「放回原位」、右栏物件/读数（含现象行）/结论、现象浮签与成功操作脉冲光环、操作日志 `oplog`（去连续重复、上限 60 条，失败拖放也记入，随记录写入记录本）、滴定管滴落动画 `dripAt`、`dropVerb` 覆盖滴瓶→研钵/广口瓶用药匙→研钵/玻璃棒→研钵/玻璃棒→滤纸条/滤纸条→烧杯、记录本自动翻开新页、键盘拦截、测试钩子（`objData(uid)` 读取物件数据、`openRefs/closeRefs` 控制资料库）；第十九轮新增资料库弹层（分类页签、跨分类搜索、当前实验自动定位、图片/视频/声音/器皿/数据表渲染，Esc 优先关闭）与全站光照调校（`LIGHTS` 主光/冷补光/顶光/侧光/前补光） |
 | `bench-work.css` | 浅色洁净实验室界面样式；桌面三栏 `262 / 1fr / 278`，≤980 单列（台面在前），≤640 移动端；含 `.lbw-drophint` 拖放浮字提示、`.lbw-hint-l` 进度点与 `.lbw-hint .last` 最近操作、`.lbw-phen-chip` 现象浮签、`.lbw-home` 放回原位、`.lbw-nb*` 纸质记录本 |
-| `bench-test.cjs` | Node 离线回归：52 模型 build 冒烟（915 items / 0 bad）+ 36 组环境场景 + 29 配方初始化 + 29 配方自动通关 + 记录本数据层（含操作时间线与 Markdown/CSV）+ 配方现象 + 负例（含容量瓶/质壁分离/平衡滴错试管/弹簧未记原长与超限拦截/滴定跳步与半滴时机/过氧化氢滴错试管/反应速率未预热入浴拦截与 acid→bath 正例/色素提取未研磨未画线拦截、水浴锅空载与单支试管计数） |
+| `bench-test.cjs` | Node 离线回归：52 模型 build 冒烟（1005 items / 0 bad）+ 8 组瓶型变体（细口/广口粉末/玻璃塞/滴瓶琥珀/洗瓶酒精/洗瓶空/试管浑浊渐进）`prepare` 校验 + 资料库结构/计数/素材校验 + 36 组环境场景 + 29 配方初始化 + 29 配方自动通关 + 记录本数据层（含操作时间线与 Markdown/CSV）+ 配方现象 + 负例（含容量瓶/质壁分离/平衡滴错试管/弹簧未记原长与超限拦截/滴定跳步与半滴时机/过氧化氢滴错试管/反应速率未预热入浴拦截与 acid→bath 正例/色素提取未研磨未画线拦截、水浴锅空载与单支试管计数） |
 
 ## 二、怎么像做实验一样用
 
@@ -49,6 +54,8 @@
 
 第十八轮新增/扩展：独立模型 `stopwatch.js`（倾斜表盘秒表：12 刻度、随 `data.seconds` 旋转的红色指针、两个按钮、侧面表冠与计时绿色 LED）、`mortar.js`（陶瓷研钵 + 研杵 + 菠菜叶，`data.grind` 研磨后出现深绿色提取液）、`chromatography-strip.js`（带夹座层析滤纸条：铅笔细线、`data.origin` 深绿色滤液细线、`data.developed` 四条色素带——胡萝卜素橙黄/叶黄素黄/叶绿素a蓝绿最宽/叶绿素b黄绿）；`test-tube.js` 支持 `data.turbid`（浅黄色浑浊覆盖层与硫颗粒点）、`glass-rod.js` 支持 `data.tipColor`（棒尖蘸取绿色滤液）、`water-bath.js` 支持 `noTubes / tubeCount`（空载不显示试管，放入后只显示实际数量；默认仍 2 支保持旧调用兼容）。
 
+第十九轮新增/扩展：重写 `reagent-bottle.js`（细口瓶 16 段旋转瓶身、圆肩、厚底与内底玻璃环；`wide` 广口短颈大瓶口/宽盖玻璃塞；`powder` 显示粉末层、粉堆与颗粒；琥珀玻璃、塑料螺旋盖防滑筋、环绕纸标签/色带/三条字线/危险菱形标/高光条）、`dropper-bottle.js`（英式滴瓶旋转瓶身、磨口套环与磨砂带、贯穿瓶内细长滴管与膨大部、金棕色胶圈、红色胶头与高光、4 条刻度、纸标签）、`wash-bottle.js`（半透明 PE 瓶身、内置吸管、螺旋盖底环/顶盖/防滑筋、弯形出水管与出水嘴、`data.flow` 水滴、`alcohol` 橙盖橙标易燃标、刻度与标签）；`test-tube.js` 浑浊升级为渐进动画（`turbidAt/turbidDur`：浑浊层由淡到浓、9 颗硫颗粒旋转上浮后沉底、完成时底部硫沉淀）；全真页新增「真实资料库」入口与弹层；全站 `LIGHTS` 调整为主光 + 冷补光 + 顶光/侧光/前补光，让玻璃器皿高光与阴影更接近明亮实验室。其他配方（`chem-rate`、`chem-equil`、`chem-titration`、`bio-prep-catalase`、`bio.js`）的试剂瓶补齐 `glass/level/tagColor` 等瓶型数据。
+
 新增物件：在 `models/` 写 `LabBenchModels.add(id, 名称, 说明, [宽,高,深], build, anchor?)`，并在 `全真实验室.html` 的 bench 脚本区按序加一行 `<script>`；配方里用 `K.mk(S, { uid, model: id, label, x, z, data })` 摆放。
 
 ## 五、29 个实验任务
@@ -59,7 +66,9 @@
 
 ## 六、验收命令
 
-- `node 学业工作台/应用/zones/lab/bench/bench-test.cjs`（应输出 MODELS 52 模型/915 items/0 bad、NOTEBOOK fails []、PHENOMENON fails []、ENV 36 场景 0 失败、RECIPES 29、SOLVE 29/29、NEG 无失败）
+- `node 学业工作台/应用/zones/lab/bench/references/build-references.cjs`（改资料库 JSON 后重建 `lab-references.js`，输出 `REFERENCES {"experiments":4,"vessels":5,"images":11,"videos":14,"sounds":5}`）
+- `node 学业工作台/应用/zones/lab/bench/bench-test.cjs`（应输出 MODELS 52 模型/1005 items/0 bad、MODEL_DETAIL 8 变体/0 失败、REFERENCES 0 失败、NOTEBOOK fails []、PHENOMENON fails []、ENV 36 场景 0 失败、RECIPES 29、SOLVE 29/29、NEG 无失败）
+- `node 学业工作台/盘点/项目体系/回执/P-316/tools/round19-bench-smoke.mjs`（第十九轮真实 Edge 冒烟 13/13、jsError 0；12 张实拍在 `验收证据/round19-bench/`：反应速率初始、资料库当前实验/视频/搜索、浑浊中段与完成、速率完成、色素初始/加试剂/四条色素带、色素资料库、390 宽移动端全屏资料库）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round18-bench-smoke.mjs`（第十八轮真实 Edge 冒烟 30/30、jsError 0；9 张实拍在 `验收证据/round18-bench/`：反应速率初始/2号水浴预热/完成结论、速率记录本页、色素提取初始/层析完成四条色素带、色素记录本页、390 宽移动端搜索与历次记录互跳）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round17-bench-smoke.mjs`（第十七轮冒烟 21/21、jsError 0；8 张实拍在 `验收证据/round17-bench/`）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round16-bench-smoke.mjs`（第十六轮冒烟 20/20、jsError 0；9 张实拍在 `验收证据/round16-bench/`）

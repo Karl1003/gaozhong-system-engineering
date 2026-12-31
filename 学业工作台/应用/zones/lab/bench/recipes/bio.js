@@ -10,9 +10,9 @@
     { key: 'leaf', uid: 'sample_leaf', label: '黑藻叶片', color: [92, 168, 96] }
   ];
   var DROPS = [
-    { id: 'iodine', uid: 'dropper_iodine', label: '碘液滴瓶', color: [184, 134, 54], name: '碘液' },
-    { id: 'mblue', uid: 'dropper_mblue', label: '亚甲基蓝染液', color: [66, 110, 190], name: '亚甲基蓝' },
-    { id: 'water', uid: 'dropper_water', label: '清水滴瓶', color: [204, 230, 238], name: '清水' }
+    { id: 'iodine', uid: 'dropper_iodine', label: '碘液滴瓶', color: [184, 134, 54], name: '碘液', glass: 'amber', tagColor: [168, 108, 36] },
+    { id: 'mblue', uid: 'dropper_mblue', label: '亚甲基蓝染液', color: [66, 110, 190], name: '亚甲基蓝', glass: 'clear', tagColor: [64, 108, 186] },
+    { id: 'water', uid: 'dropper_water', label: '清水滴瓶', color: [204, 230, 238], name: '清水', glass: 'clear', tagColor: [72, 126, 178] }
   ];
   function slideClear(S) {
     var sl = K.obj(S, 'slide');
@@ -25,6 +25,7 @@
     if (sl.data.covered) return msg('已经盖好盖玻片了，如需重做请选中载玻片点“清洗重做”。', 'warn');
     if (sl.data.liquid) return msg('载玻片上已经滴过' + (sl.data.stainName || '液体') + '了，直接取材即可。', 'warn');
     sl.data.liquid = true; sl.data.stainColor = info.color.slice(); sl.data.stainName = info.name; S.flags.stainId = info.id;
+    dropper.data.level = Math.max(0.28, (dropper.data.level == null ? 0.62 : dropper.data.level) - 0.025);
     K.home(dropper);
     return msg('在载玻片中央滴了一滴' + info.name + '。接着用镊子取少量实验材料放入液滴中。', 'ok');
   }
@@ -43,7 +44,7 @@
     safety: ['镊子轻取材料，不要把载玻片对碰；破损玻璃放入锐器盒。', '染液沾到皮肤立即用清水冲洗。'],
     setup: function (S) {
       K.mk(S, { uid: 'slide', model: 'slideKit', label: '载玻片', x: 0.04, z: 0.12, data: { liquid: false, sample: false, flattened: false, covered: false } });
-      DROPS.forEach(function (d, i) { K.mk(S, { uid: d.uid, model: 'dropperBottle', label: d.label, x: -0.72, z: -0.16 + i * 0.16, data: { color: d.color } }); });
+      DROPS.forEach(function (d, i) { K.mk(S, { uid: d.uid, model: 'dropperBottle', label: d.label, x: -0.72, z: -0.16 + i * 0.16, data: { color: d.color, glass: d.glass, tagColor: d.tagColor, level: d.id === 'iodine' ? 0.76 : 0.62 } }); });
       SAMPLES.forEach(function (s, i) { K.mk(S, { uid: s.uid, model: 'sampleDish', label: s.label, x: 0.48, z: -0.2 + i * 0.15, data: { color: s.color } }); });
       S.flags.stainId = null; S.flags.mounted = false;
     },

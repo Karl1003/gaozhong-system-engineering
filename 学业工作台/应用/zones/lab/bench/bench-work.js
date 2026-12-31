@@ -6,9 +6,9 @@
   var DEF_VIEW = { yaw: -Math.PI / 2 + 0.36, pitch: -0.52, zoom: 1 };
   var SHADOW_MESH = C.cylinder(1, 1, 0.002, 22, true);
   var LIGHTS = {
-    ambient: 0.6,
-    dir: [{ dir: C.norm([-0.35, 0.82, 0.5]), i: 0.55 }, { dir: C.norm([0.55, 0.4, 0.45]), i: 0.2 }],
-    point: [{ pos: [0.1, 1.55, 0.55], i: 0.42, k: 1.0 }, { pos: [-0.85, 1.45, 0.35], i: 0.28, k: 1.2 }]
+    ambient: 0.54,
+    dir: [{ dir: C.norm([-0.38, 0.84, 0.46]), i: 0.62 }, { dir: C.norm([0.6, 0.42, 0.5]), i: 0.24 }],
+    point: [{ pos: [0.08, 1.58, 0.55], i: 0.5, k: 0.85 }, { pos: [-0.85, 1.45, 0.35], i: 0.3, k: 1.1 }, { pos: [0.62, 1.08, 0.9], i: 0.18, k: 1.4 }]
   };
   var FOG = { color: [221, 230, 234], near: 20, far: 60 };
   var V = {
@@ -16,7 +16,8 @@
     env: [], envKey: null, scene: null, items: [], objs: [], labelEls: {}, sel: null, dropHover: null,
     cam: null, cssW: 960, cssH: 560, dpr: 1, yaw: DEF_VIEW.yaw, pitch: DEF_VIEW.pitch, zoom: 1, fit: 1.54,
     press: null, drag: null, orbit: null, dirty: true, raf: 0, lastDraw: 0, toastTimer: 0, pose: null,
-    pulse: null, phens: [], phenEls: {}, nbHost: null, resSeen: '', el: null, canvas: null, ctx: null, ro: null, keysBound: false
+    pulse: null, phens: [], phenEls: {}, nbHost: null, resSeen: '', el: null, canvas: null, ctx: null, ro: null, keysBound: false,
+    refsOpen: false, refsTab: 'auto', refsQuery: ''
   };
   function $(id) { return root.document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -112,6 +113,7 @@
         '<div class="lbw-title"><span class="lbw-badge">台面操作模式</span><b class="lbw-station" id="lbwStation"></b><span class="lbw-sub" id="lbwSub"></span></div>' +
         '<div class="lbw-top-actions">' +
           '<button type="button" class="lbw-tbtn lbw-nbbtn" data-lbw="notebook">✎ 实验记录本 <i id="lbwNbCount">0</i></button>' +
+          '<button type="button" class="lbw-tbtn lbw-refbtn" data-lbw="refs">▤ 真实资料库</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="cam-reset">复位视角</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="tidy">物件归位</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="help">操作说明</button>' +
@@ -145,6 +147,11 @@
               '<li><b>离开：</b>按 Esc 或「离开实验台」返回 3D 漫游；台面操作期间不响应 WASD 行走。</li>' +
             '</ul><button type="button" data-lbw="close-help">知道了</button>' +
           '</div></div>' +
+          '<div class="lbw-modal lbw-refs" id="lbwRefs" role="dialog" aria-modal="true" aria-label="真实实验资料库"><div class="lbw-refs-card">' +
+            '<div class="lbw-refs-head"><div><h3>真实实验资料库 <span id="lbwRefsMeta"></span></h3><p id="lbwRefsSub"></p></div><button type="button" class="lbw-refs-close" data-lbw="refs-close" aria-label="关闭资料库">×</button></div>' +
+            '<div class="lbw-refs-bar"><div class="lbw-refs-tabs" id="lbwRefsTabs"></div><input type="search" id="lbwRefsSearch" class="lbw-refs-search" placeholder="搜索实验、现象、试剂、器皿或规格…" autocomplete="off"></div>' +
+            '<div class="lbw-refs-body" id="lbwRefsBody"></div>' +
+          '</div></div>' +
         '</section>' +
         '<aside class="lbw-right">' +
           '<section class="lbw-card"><div class="lbw-ch">选中物件 <span>点台面物件</span></div><div id="lbwSelBody"></div></section>' +
@@ -159,6 +166,7 @@
     mountNotebook();
     updateNbCount();
     o.addEventListener('click', onClick);
+    var rs = $('lbwRefsSearch'); if (rs) rs.addEventListener('input', function () { V.refsQuery = rs.value || ''; renderRefs(); });
     V.canvas.addEventListener('pointerdown', onDown);
     V.canvas.addEventListener('wheel', function (e) { if (!V.open) return; e.preventDefault(); V.zoom = clamp(V.zoom * Math.exp(e.deltaY * 0.0011), 0.55, 1.8); V.dirty = true; }, { passive: false });
     V.canvas.addEventListener('dblclick', function (e) { if (!V.open) return; resetView(); });
@@ -173,7 +181,7 @@
   function onClick(e) {
     if (!V.open) return;
     var b = e.target.closest ? e.target.closest('[data-lbw],[data-task],[data-act],[data-tag]') : null;
-    if (!b) return;
+    if (!b) { if (e.target && e.target.id === 'lbwRefs') closeRefs(); return; }
     if (b.hasAttribute('data-task')) { var d = K.get(b.getAttribute('data-task')); if (d) selectTask(d); return; }
     if (b.hasAttribute('data-act')) { doAction(b.getAttribute('data-act')); return; }
     if (b.hasAttribute('data-tag')) { select(b.getAttribute('data-tag')); return; }
@@ -184,6 +192,9 @@
     else if (cmd === 'home') { var hu = b.getAttribute('data-uid'), ho = hu ? findObj(V.S, hu) : null; if (ho && !ho.fixed) { K.home(ho); toast('已把「' + (ho.label || ho.model) + '」放回原位。', ''); postChange(); } }
     else if (cmd === 'help') $('lbwHelp').classList.add('on');
     else if (cmd === 'close-help') $('lbwHelp').classList.remove('on');
+    else if (cmd === 'refs') openRefs('auto');
+    else if (cmd === 'refs-close') closeRefs();
+    else if (cmd === 'refs-tab') { V.refsTab = b.getAttribute('data-tab') || 'current'; V.refsQuery = ''; var rs = $('lbwRefsSearch'); if (rs) rs.value = ''; renderRefs(); }
     else if (cmd === 'leave' || cmd === 'gate-back') leave();
     else if (cmd === 'gate-ppe') wearMissing();
     else if (cmd === 'record') recordResult();
@@ -223,6 +234,7 @@
   function poseFor(o) {
     if (!V.drag || V.drag.uid !== o.uid || !V.dropHover || V.dropHover === o.uid) return null;
     var tgt = findObj(V.S, V.dropHover); if (!tgt || !TILT_SRC[o.model]) return null;
+    if (o.model === 'reagentBottle' && o.data && o.data.wide) return null;
     var verb = dropVerb(o, tgt); if (!POUR_VERB.test(verb)) return null;
     var dx = tgt.x - o.x, dz = tgt.z - o.z, dl = Math.sqrt(dx * dx + dz * dz) || 1;
     var ang = 21 + 6 * Math.min(1, dl / 0.25);
@@ -439,6 +451,7 @@
     if (m === 'testTubeRack') return s === 'testTube' ? '放回试管架' : '放在试管架旁';
     if (m === 'mortar') {
       if (s === 'dropperBottle') return '滴入研钵';
+      if (s === 'reagentBottle') return '用药匙加入研钵';
       if (s === 'glassRod') return '蘸取滤液';
       if (s === 'testTube') return '倒入研钵';
     }
@@ -544,6 +557,130 @@
     if (!silent) toast('已切换到「' + def.title + '」：' + def.goal, '', false);
   }
   function closeHelp() { var h = $('lbwHelp'); if (h) h.classList.remove('on'); }
+  var REF_TASK_MAP = { 'chem-bench-rate': 'chem-rate', 'chem-bench-titration': 'chem-titration', 'bio-prep-pigment': 'bio-prep-pigment', 'bio-prep-catalase': 'bio-prep-catalase' };
+  var REF_SUBJ = { chem: '化学', bio: '生物', phy: '物理' };
+  function refDB() { var db = root.LabBenchReferences; return db && db.experiments && db.meta ? db : null; }
+  function refCurrent(db) {
+    if (!V.task) return null;
+    var id = REF_TASK_MAP[V.task.id] || V.task.id;
+    for (var i = 0; i < db.experiments.length; i++) if (db.experiments[i].id === id) return db.experiments[i];
+    return null;
+  }
+  function refSafeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : '#'; }
+  function refSource(db, id) {
+    for (var i = 0; i < db.sources.length; i++) if (db.sources[i].id === id) return db.sources[i];
+    return null;
+  }
+  function refHit(obj, q) { if (!q) return true; try { return JSON.stringify(obj).toLowerCase().indexOf(q.toLowerCase()) >= 0; } catch (e) { return false; } }
+  function refMediaHtml(media, db) {
+    var imgs = [], vids = [];
+    (media || []).forEach(function (m) {
+      if (m.type === 'image' && m.asset) imgs.push('<figure class="lbw-ref-fig"><img src="bench/references/' + esc(m.asset) + '" alt="' + esc(m.caption || '') + '"><figcaption>' + esc(m.caption || '') + '</figcaption></figure>');
+      else if (m.type === 'video' && m.url) vids.push('<a class="lbw-ref-vlink" href="' + esc(refSafeUrl(m.url)) + '" target="_blank" rel="noopener">▶ ' + esc(m.caption || '打开视频') + '</a>');
+    });
+    return (imgs.length ? '<div class="lbw-ref-figs">' + imgs.join('') + '</div>' : '') + (vids.length ? '<div class="lbw-ref-vlinks">' + vids.join('') + '</div>' : '');
+  }
+  function refExperimentHtml(e, db, compact) {
+    var rows = (e.realData || []).map(function (x) {
+      var s = refSource(db, x.source);
+      return '<tr><td>' + esc(x.label) + '</td><td>' + esc(x.value) + '</td><td>' + (s ? '<a href="' + esc(refSafeUrl(s.url)) + '" target="_blank" rel="noopener">' + esc(x.source) + '</a>' : esc(x.source || '')) + '</td></tr>';
+    }).join('');
+    var phen = (e.phenomena || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var rules = (e.phenomenonRules || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var steps = (e.procedure || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var caut = (e.precautions || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var media = refMediaHtml(e.media, db);
+    return '<article class="lbw-ref-card lbw-ref-exp">' +
+      '<div class="lbw-ref-hd"><span class="lbw-ref-chip subj-' + esc(e.subject) + '">' + esc(REF_SUBJ[e.subject] || e.subject) + '</span><h4>' + esc(e.title) + '</h4></div>' +
+      '<p class="lbw-ref-sum">' + esc(e.summary) + '</p>' +
+      (e.equation ? '<div class="lbw-ref-eq">' + esc(e.equation) + '</div>' : '') +
+      '<div class="lbw-ref-cols"><div><h5>现象要点</h5><ul>' + phen + '</ul>' + (rules ? '<h5>判据</h5><ul>' + rules + '</ul>' : '') + '</div>' +
+      '<div><h5>真实实验数据</h5><div class="lbw-ref-tablewrap"><table class="lbw-ref-table"><thead><tr><th>条件</th><th>结果</th><th>来源</th></tr></thead><tbody>' + rows + '</tbody></table></div></div></div>' +
+      (compact ? '' : '<details class="lbw-ref-dt"><summary>操作步骤（' + (e.procedure || []).length + ' 步）与注意事项</summary><ol>' + steps + '</ol>' + (caut ? '<h5>注意事项</h5><ul>' + caut + '</ul>' : '') + '</details>') +
+      (media ? '<div class="lbw-ref-media">' + media + '</div>' : '') +
+      '</article>';
+  }
+  function refVesselHtml(v) {
+    var feats = (v.features || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var specs = (v.specNotes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var hints = v.dataHints ? Object.keys(v.dataHints).map(function (k) { return '<code>' + esc(k) + '</code> ' + esc(JSON.stringify(v.dataHints[k])); }).join('　') : '';
+    return '<article class="lbw-ref-card lbw-ref-vessel"><div class="lbw-ref-hd"><span class="lbw-ref-chip">器皿</span><h4>' + esc(v.name) + '</h4><code class="lbw-ref-model">' + esc(v.model) + '</code></div>' +
+      '<p class="lbw-ref-sum">规格：' + esc((v.sizesMl || []).join(' / ')) + ' mL　材质：' + esc(v.material) + '</p>' +
+      '<h5>真实结构</h5><ul>' + feats + '</ul>' +
+      (specs ? '<h5>规格依据</h5><ul>' + specs + '</ul>' : '') +
+      (hints ? '<div class="lbw-ref-hints">建模参数：' + hints + '</div>' : '') +
+      (v.media && v.media.length ? '<div class="lbw-ref-media">' + refMediaHtml(v.media, null) + '</div>' : '') +
+      '</article>';
+  }
+  function refImageGrid(list, db) {
+    return '<div class="lbw-ref-imgs">' + list.map(function (x) {
+      return '<figure class="lbw-ref-imgcard"><img src="bench/references/' + esc(x.file) + '" alt="' + esc(x.title) + '"><figcaption><b>' + esc(x.title) + '</b><span>' + esc(x.caption) + '</span><a href="' + esc(refSafeUrl(x.source)) + '" target="_blank" rel="noopener">查看来源 ↗</a></figcaption></figure>';
+    }).join('') + '</div>';
+  }
+  function refVideoList(list, db) {
+    var expName = {}, expThumb = {};
+    db.experiments.forEach(function (e) {
+      expName[e.id] = e.title;
+      var im = (e.media || []).filter(function (m) { return m.type === 'image' && m.asset; })[0];
+      if (im) expThumb[e.id] = im.asset;
+    });
+    return '<div class="lbw-ref-videos">' + list.map(function (x) {
+      var host = refSafeUrl(x.url).indexOf('bilibili') >= 0 ? 'B 站' : '抖音';
+      var meta = [expName[x.experiment] || '', x.publishTime || '', x.likes ? (x.likes + ' 赞') : ''].filter(Boolean).join(' · ');
+      var thumb = expThumb[x.experiment] ? '<div class="lbw-ref-vthumb"><img src="bench/references/' + esc(expThumb[x.experiment]) + '" alt="' + esc(expName[x.experiment] || '实验参考画面') + '"><span>同类实验参考画面</span></div>' : '';
+      return '<article class="lbw-ref-vcard">' + thumb + '<div class="lbw-ref-hd"><span class="lbw-ref-chip vid">' + host + '</span><h4>' + esc(x.title) + '</h4></div><p class="lbw-ref-vmeta">' + esc(meta) + '</p><p class="lbw-ref-sum">' + esc(x.keyPoints || '') + '</p><a class="lbw-ref-vlink" href="' + esc(refSafeUrl(x.url)) + '" target="_blank" rel="noopener">打开原视频 ↗</a></article>';
+    }).join('') + '</div>';
+  }
+  function refSoundList(list) {
+    return '<div class="lbw-ref-sounds">' + list.map(function (x) {
+      return '<article class="lbw-ref-card lbw-ref-sound"><div class="lbw-ref-hd"><span class="lbw-ref-chip snd">声音</span><h4>' + esc(x.scene) + '</h4></div><p class="lbw-ref-sum">' + esc(x.description) + '</p><p class="lbw-ref-vmeta">用途：' + esc(x.cue) + '</p></article>';
+    }).join('') + '</div>';
+  }
+  function refSearchAll(db, q) {
+    var exps = db.experiments.filter(function (x) { return refHit(x, q); });
+    var ves = db.vessels.filter(function (x) { return refHit(x, q); });
+    var imgs = db.images.filter(function (x) { return refHit(x, q); });
+    var vids = db.videos.filter(function (x) { return refHit(x, q); });
+    var snds = db.sounds.filter(function (x) { return refHit(x, q); });
+    var html = '';
+    if (exps.length) html += '<div class="lbw-ref-group"><h5>实验解析 · ' + exps.length + '</h5>' + exps.map(function (e) { return refExperimentHtml(e, db, false); }).join('') + '</div>';
+    if (ves.length) html += '<div class="lbw-ref-group"><h5>真实器皿 · ' + ves.length + '</h5>' + ves.map(refVesselHtml).join('') + '</div>';
+    if (imgs.length) html += '<div class="lbw-ref-group"><h5>参考图片 · ' + imgs.length + '</h5>' + refImageGrid(imgs, db) + '</div>';
+    if (vids.length) html += '<div class="lbw-ref-group"><h5>真实实验视频 · ' + vids.length + '</h5>' + refVideoList(vids, db) + '</div>';
+    if (snds.length) html += '<div class="lbw-ref-group"><h5>实验声音线索 · ' + snds.length + '</h5>' + refSoundList(snds) + '</div>';
+    return html || '<div class="lbw-ref-empty">没有找到与「' + esc(q) + '」相关的资料，换个关键词试试（如：浑浊、滴瓶、层析、终点、刻度）。</div>';
+  }
+  function renderRefs() {
+    var db = refDB(), body = $('lbwRefsBody'), tabsEl = $('lbwRefsTabs'), metaEl = $('lbwRefsMeta'), subEl = $('lbwRefsSub');
+    if (!db || !body) return;
+    var cur = refCurrent(db), q = (V.refsQuery || '').trim();
+    var counts = { current: cur ? 1 : 0, experiments: db.experiments.length, vessels: db.vessels.length, images: db.images.length, videos: db.videos.length, sounds: db.sounds.length };
+    var labels = [['current', '当前实验'], ['experiments', '实验解析'], ['vessels', '真实器皿'], ['images', '图片'], ['videos', '视频'], ['sounds', '声音']];
+    if (!q && V.refsTab === 'current' && !cur) V.refsTab = 'experiments';
+    tabsEl.innerHTML = labels.map(function (t) {
+      var dis = t[0] === 'current' && !cur && !q;
+      return '<button type="button" class="lbw-ref-tab' + (!q && V.refsTab === t[0] ? ' on' : '') + '" data-lbw="refs-tab" data-tab="' + t[0] + '"' + (dis ? ' disabled' : '') + '>' + t[1] + '<i>' + counts[t[0]] + '</i></button>';
+    }).join('');
+    var total = db.experiments.length + db.vessels.length + db.images.length + db.videos.length + db.sounds.length;
+    metaEl.textContent = 'v' + db.meta.version + ' · ' + total + ' 条';
+    subEl.textContent = cur ? ('已关联当前实验：' + cur.title + '。资料离线可查，视频保留原站链接。') : '真实实验数据、器皿规格、图片与视频资料，全部标注来源；视频保留原站链接。';
+    if (q) { body.innerHTML = refSearchAll(db, q); return; }
+    if (V.refsTab === 'current') body.innerHTML = cur ? refExperimentHtml(cur, db, false) : '';
+    else if (V.refsTab === 'experiments') body.innerHTML = db.experiments.map(function (e) { return refExperimentHtml(e, db, false); }).join('');
+    else if (V.refsTab === 'vessels') body.innerHTML = db.vessels.map(refVesselHtml).join('');
+    else if (V.refsTab === 'images') body.innerHTML = refImageGrid(db.images, db);
+    else if (V.refsTab === 'videos') body.innerHTML = refVideoList(db.videos, db);
+    else if (V.refsTab === 'sounds') body.innerHTML = refSoundList(db.sounds);
+  }
+  function openRefs(tab) {
+    var db = refDB(); if (!db) { toast('真实资料库尚未加载，请刷新页面后再试。', 'warn'); return; }
+    V.refsOpen = true; var m = $('lbwRefs'); if (m) m.classList.add('on');
+    V.refsQuery = ''; var s = $('lbwRefsSearch'); if (s) s.value = '';
+    if (!tab || tab === 'auto') V.refsTab = refCurrent(db) ? 'current' : 'experiments'; else V.refsTab = tab;
+    renderRefs();
+  }
+  function closeRefs() { V.refsOpen = false; var m = $('lbwRefs'); if (m) m.classList.remove('on'); }
+
 
   function renderTasks() {
     var mem = V.api.memory.labBench || {}, html = '';
@@ -743,7 +880,7 @@
     if (V.pulse) return true;
     if (V.S && V.S.flags && V.S.flags.running) return true;
     var sec = (Date.now() % 100000) / 1000, os = (V.S && V.S.objs) || [];
-    for (var i = 0; i < os.length; i++) { var d = os[i].data; if (!d || os[i].hidden) continue; if (d.running || d.gas || d.bubbles || d.steam || d.boiling || d.flow || d.glowing) return true; if (d.dripAt != null && sec - d.dripAt < 1.2) return true; }
+    for (var i = 0; i < os.length; i++) { var d = os[i].data; if (!d || os[i].hidden) continue; if (d.running || d.gas || d.bubbles || d.steam || d.boiling || d.flow || d.glowing) return true; if (d.dripAt != null && sec - d.dripAt < 1.2) return true; if (d.turbid && d.turbidAt != null && sec - d.turbidAt < (d.turbidDur || 1.7) + 0.1) return true; }
     return false;
   }
   function loop(ts) {
@@ -789,7 +926,7 @@
     if (tag === 'TEXTAREA' || tag === 'INPUT') return;
     if (e.code === 'Escape') {
       e.preventDefault(); e.stopImmediatePropagation();
-      if ($('lbwHelp') && $('lbwHelp').classList.contains('on')) closeHelp(); else leave();
+      if (V.refsOpen) closeRefs(); else if ($('lbwHelp') && $('lbwHelp').classList.contains('on')) closeHelp(); else leave();
       return;
     }
     var block = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'Space', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyG', 'KeyH', 'KeyN', 'KeyV', 'KeyL', 'KeyT', 'KeyP', 'KeyM', 'KeyC', 'Digit1', 'Digit2', 'Digit3'];
@@ -848,7 +985,7 @@
     V.press = null; V.drag = null; V.orbit = null; V.dropHover = null; hideDropHint();
     if (V.canvas) V.canvas.classList.remove('grabbing', 'pointing');
     var box = $('lbwInset'); if (box) box.classList.remove('on');
-    closeHelp();
+    closeHelp(); closeRefs();
   }
   function leave() {
     if (root.FullLabFPStations && typeof root.FullLabFPStations.isOpen === 'function' && root.FullLabFPStations.isOpen()) {
@@ -861,19 +998,20 @@
 
   root.LabBenchWork = {
     version: '1.0.0', handles: handles, open: open, close: close, leave: leave, isOpen: function () { return V.open; },
-    select: select, act: function (uid, id) { select(uid); doAction(id); }, record: recordResult, redo: redoTask, resize: function () { if (V.open && V.mainOn) { resize(); updateCam(); V.dirty = true; } },
+    select: select, act: function (uid, id) { select(uid); doAction(id); }, record: recordResult, redo: redoTask, openRefs: openRefs, closeRefs: closeRefs, objData: function (uid) { var e = entry(uid); return e && e.o ? e.o.data : null; }, resize: function () { if (V.open && V.mainOn) { resize(); updateCam(); V.dirty = true; } },
     state: function () {
       return {
         open: V.open, mainOn: V.mainOn, station: V.station ? V.station.id : null, subject: V.api ? V.api.subject : null,
         task: V.task ? V.task.id : null, sel: V.sel, recorded: V.S ? !!V.S.recorded : false,
         tasks: V.tasks.map(function (d) { var s = peekState(d); return { id: d.id, title: d.title, recorded: !!(s && s.recorded) }; }),
-        objects: V.objs.map(function (e) { return { uid: e.o.uid, label: e.o.label, x: +e.o.x.toFixed(3), z: +e.o.z.toFixed(3), fixed: !!e.o.fixed }; }),
+        objects: V.objs.map(function (e) { return { uid: e.o.uid, model: e.o.model, label: e.o.label, x: +e.o.x.toFixed(3), z: +e.o.z.toFixed(3), fixed: !!e.o.fixed }; }),
         steps: V.task && V.S ? V.task.steps.map(function (st, i) { return { i: i, done: !!call(st.done, null, [V.S], false), text: st.text }; }) : [],
         result: V.task && V.S ? call(V.task.result, V.task, [V.S], null) : null,
         geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null, pose: V.pose ? { src: V.pose.src, dst: V.pose.dst, verb: V.pose.verb, deg: V.pose.deg, rx: +V.pose.rx.toFixed(1), rz: +V.pose.rz.toFixed(1) } : null, phenomena: V.phens.map(function (p) { return p.uid + ':' + p.text; }), pulse: V.pulse && (Date.now() - V.pulse.t0 < 800) ? V.pulse.uid : null },
         lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null,
         notebook: { count: nb() ? nb().count() : 0, open: !!(nbv() && nbv().isOpen()), page: nbv() ? nbv().currentId() : null },
-        ops: V.S && V.S.oplog ? V.S.oplog.length : 0
+        ops: V.S && V.S.oplog ? V.S.oplog.length : 0,
+        refs: { open: V.refsOpen, tab: V.refsTab, query: V.refsQuery }
       };
     },
     project: function (uid) {

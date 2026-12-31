@@ -53,9 +53,9 @@
     safety: ['无水乙醇易燃，实验时远离酒精灯等明火，用后立即盖紧瓶塞。', '层析液含石油醚、丙酮等挥发性有机溶剂，有刺激性且有毒性，须在通风处操作并戴护目镜，不要用手直接接触。', '取用 CaCO₃、SiO₂ 粉末时动作轻缓，避免粉尘飞扬吸入。'],
     setup: function (S) {
       K.mk(S, { uid: 'mortar', model: 'mortar', label: '研钵', x: -0.52, z: 0.02, fixed: true, data: { leaf: true, ethanol: false, caco3: false, sio2: false, grind: false } });
-      K.mk(S, { uid: 'ethanol', model: 'dropperBottle', label: '无水乙醇', x: -0.76, z: -0.18, data: { color: [226, 236, 240] } });
-      K.mk(S, { uid: 'caco3', model: 'dropperBottle', label: '碳酸钙', x: -0.58, z: -0.21, data: { color: [240, 240, 234] } });
-      K.mk(S, { uid: 'sio2', model: 'dropperBottle', label: '二氧化硅', x: -0.40, z: -0.21, data: { color: [222, 220, 214] } });
+      K.mk(S, { uid: 'ethanol', model: 'dropperBottle', label: '无水乙醇', x: -0.76, z: -0.18, data: { color: [226, 236, 240], glass: 'clear', level: 0.56, tagColor: [72, 128, 166] } });
+      K.mk(S, { uid: 'caco3', model: 'reagentBottle', label: '碳酸钙（广口瓶）', x: -0.58, z: -0.21, data: { wide: true, powder: true, powderColor: [240, 238, 228], level: 0.5, stopper: 'glass', tagColor: [190, 74, 62] } });
+      K.mk(S, { uid: 'sio2', model: 'reagentBottle', label: '二氧化硅（广口瓶）', x: -0.40, z: -0.21, data: { wide: true, powder: true, powderColor: [220, 220, 214], level: 0.42, stopper: 'glass', tagColor: [108, 118, 128] } });
       K.mk(S, { uid: 'rod', model: 'glassRod', label: '玻璃棒', x: -0.74, z: 0.12, data: { tipColor: null } });
       K.mk(S, { uid: 'beaker', model: 'beaker', label: '烧杯', x: 0.24, z: -0.06, fixed: true, data: { level: 0.24, liquidColor: [232, 238, 214] } });
       K.mk(S, { uid: 'strip', model: 'chromatographyStrip', label: '层析滤纸条', x: 0.56, z: 0.04, data: { origin: false, developed: false } });
@@ -63,8 +63,8 @@
     },
     steps: [
       { text: '向研钵中加入无水乙醇（溶解色素）', hint: '把无水乙醇滴瓶拖到研钵上松手；乙醇作为有机溶剂溶解叶绿素和类胡萝卜素。', target: function (S) { return S.flags.ethanol ? null : 'ethanol'; }, done: function (S) { return !!S.flags.ethanol; } },
-      { text: '向研钵中加入少量碳酸钙', hint: '把碳酸钙滴瓶拖到研钵上松手；CaCO₃ 中和有机酸，防止研磨时叶绿素被破坏。', target: function (S) { return S.flags.ethanol && !S.flags.caco3 ? 'caco3' : null; }, done: function (S) { return !!S.flags.caco3; } },
-      { text: '向研钵中加入少量二氧化硅', hint: '把二氧化硅滴瓶拖到研钵上松手；SiO₂ 增大摩擦，使研磨更充分。', target: function (S) { return S.flags.caco3 && !S.flags.sio2 ? 'sio2' : null; }, done: function (S) { return !!S.flags.sio2; } },
+      { text: '向研钵中加入少量碳酸钙', hint: '把碳酸钙广口瓶拖到研钵上松手（用药匙取少量）；CaCO₃ 中和有机酸，防止研磨时叶绿素被破坏。', target: function (S) { return S.flags.ethanol && !S.flags.caco3 ? 'caco3' : null; }, done: function (S) { return !!S.flags.caco3; } },
+      { text: '向研钵中加入少量二氧化硅', hint: '把二氧化硅广口瓶拖到研钵上松手（用药匙取少量）；SiO₂ 增大摩擦，使研磨更充分。', target: function (S) { return S.flags.caco3 && !S.flags.sio2 ? 'sio2' : null; }, done: function (S) { return !!S.flags.sio2; } },
       { text: '用研杵充分研磨菠菜叶，得到深绿色色素提取液', hint: '选中研钵，点“充分研磨”；研磨液越充分，色素提取越完全。', target: function (S) { return S.flags.sio2 && !S.flags.grind ? 'mortar' : null; }, done: function (S) { return !!S.flags.grind; } },
       { text: '用玻璃棒蘸取滤液，在滤纸条的滤液细线上均匀画 2–3 次', hint: '先把玻璃棒拖到研钵上蘸取滤液，再把玻璃棒拖到层析滤纸条上画线；也可用选中物件后的按钮。', target: function (S) { if (!S.flags.grind || S.flags.origin) return null; return S.flags.wet ? 'strip' : 'rod'; }, done: function (S) { return !!S.flags.origin; } },
       { text: '把滤纸条放入盛有层析液的烧杯中（滤液细线不能浸入层析液）', hint: '把层析滤纸条拖到烧杯上松手；滤纸条下端浸入层析液，滤液细线保持在液面以上。', target: function (S) { return S.flags.origin && !S.flags.soaked ? 'strip' : null; }, done: function (S) { return !!S.flags.soaked; } },
@@ -78,8 +78,8 @@
         return [{ id: 'grind', label: '充分研磨（研杵研磨叶片）', primary: true, hint: '需先加入无水乙醇、碳酸钙和二氧化硅' }];
       }
       if (obj.uid === 'ethanol') return [{ id: 'add', label: '滴入研钵（溶解色素）', primary: !f.ethanol, disabled: !!f.ethanol }];
-      if (obj.uid === 'caco3') return [{ id: 'add', label: '加入研钵（防止叶绿素被破坏）', primary: !f.caco3, disabled: !!f.caco3 }];
-      if (obj.uid === 'sio2') return [{ id: 'add', label: '加入研钵（使研磨充分）', primary: !f.sio2, disabled: !!f.sio2 }];
+      if (obj.uid === 'caco3') return [{ id: 'add', label: '用药匙加入研钵（防止叶绿素被破坏）', primary: !f.caco3, disabled: !!f.caco3 }];
+      if (obj.uid === 'sio2') return [{ id: 'add', label: '用药匙加入研钵（使研磨充分）', primary: !f.sio2, disabled: !!f.sio2 }];
       if (obj.uid === 'rod') {
         if (!f.wet) return [{ id: 'dip', label: '蘸取研钵中的滤液', primary: true, disabled: !f.grind || f.origin }];
         return [{ id: 'draw', label: '在滤纸条细线上画 2–3 次', primary: true }];

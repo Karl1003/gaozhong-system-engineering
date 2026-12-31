@@ -1,0 +1,83 @@
+{
+  "time": "2026-12-31T10:32:06.008Z",
+  "checks": {
+    "页面加载：52 个物件模型 / 29 个配方，几何辅助 lathe 与真实资料库随页加载（4 实验 / 5 器皿 / 11 图 / 14 视频 / 5 声音）": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"work\":true,\"geom\":true,\"refs\":true,\"refCounts\":{\"experiments\":4,\"vessels\":5,\"images\":11,\"videos\":14,\"sounds\":5},\"refVer\":\"1.0.0\",\"models\":52,\"recipes\":29}"
+    },
+    "反应速率初始：秒表、水浴锅、三支试管与稀硫酸滴瓶就位，稀硫酸采用透明玻璃滴瓶且带液位与标签色": {
+      "pass": true,
+      "detail": "{\"objs\":[\"rack\",\"t1\",\"t2\",\"t3\",\"bath\",\"acid\",\"watch\"],\"acid\":{\"color\":[226,234,238],\"glass\":\"clear\",\"level\":0.58,\"tagColor\":[198,76,62]},\"model\":\"dropperBottle\"}"
+    },
+    "资料库弹层：6 个分类页签，开在当前实验“当前实验”页，含真实文献数据（约 45 s / 约 80 s）与本地参考图": {
+      "pass": true,
+      "detail": "{\"meta\":\"v1.0.0 · 39 条\",\"imgs\":3,\"imgOk\":3,\"tabs\":[\"current\",\"experiments\",\"vessels\",\"images\",\"videos\",\"sounds\"]}"
+    },
+    "资料库·视频分类：14 条真实实验视频链接（抖音/B 站），卡片带同类实验参考画面与要点": {
+      "pass": true,
+      "detail": "{\"cards\":14,\"links\":14,\"thumbs\":14,\"thumbOk\":14,\"first\":\"同类实验参考画面\\n抖音\\n探究温度对硫代硫酸钠与稀硫酸反应速率的影响\\n\\n反应速率：硫代硫酸钠与稀硫酸 · 2026-09-\"}"
+    },
+    "资料库跨分类搜索“滴瓶”：同时命中器皿条目、参考图与含滴瓶的视频": {
+      "pass": true,
+      "detail": "{\"imgs\":9,\"imgOk\":9,\"groups\":5,\"hasPic\":true}"
+    },
+    "资料库弹层可关闭": {
+      "pass": true,
+      "detail": ""
+    },
+    "拖稀硫酸到 1 号试管：写入 turbidAt/turbidDur，浑浊由清到乳黄渐进（中段与完成各留 1 张截图），浮签 8.0 s": {
+      "pass": true,
+      "detail": "{\"turbid\":true,\"at\":42.114,\"dur\":1.8,\"chip\":\"✦ 1号（25℃）：8.0 s 出现浑浊\"}"
+    },
+    "反应速率全流程仍通过：三步滴酸后 8.0 / 2.5 / 16.0 s 三枚浮签、秒表 16.0 s、结论含升温与增大浓度": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,false],\"tagW\":\"秒表 · 16.0 s\"}"
+    },
+    "色素提取初始：CaCO₃/SiO₂ 改为广口粉末瓶（wide+powder+玻璃塞），无水乙醇仍为细口瓶/滴瓶，首步提示无水乙醇": {
+      "pass": true,
+      "detail": "{\"caco3\":\"reagentBottle\",\"caco3D\":{\"wide\":true,\"powder\":true,\"powderColor\":[240,238,228],\"level\":0.5,\"stopper\":\"glass\",\"tagColor\":[190,74,62]},\"sio2D\":{\"wide\":true,\"powder\":true,\"powderColor\":[220,220,214],\"level\":0.42,\"stopper\":\"glass\",\"tagColor\":[108,118,128]}}"
+    },
+    "依次拖乙醇、CaCO₃ 广口瓶、SiO₂ 广口瓶到研钵：前三步完成，研钵标签“已加试剂·待研磨”并提示加入少量粉末/乙醇": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,false,false,false,false,false],\"tagM\":\"研钵 · 已加试剂 · 待研磨\",\"last\":\"向研钵中加入少量二氧化硅：使研磨更充分。\"}"
+    },
+    "色素提取分离全流程仍通过：前 7 步完成，出现“4 条色素带”浮签（橙黄→黄→蓝绿→黄绿），结论含胡萝卜素/叶绿素a/叶绿素b 与溶解度原理解释": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,true,true,true,false],\"chips\":[\"✦ 研磨液呈深绿色 · 色素已提取\",\"✦ 4 条色素带：橙黄→黄→蓝绿→黄绿\"],\"strip\":{\"origin\":true,\"developed\":true}}"
+    },
+    "色素实验内打开资料库：自动定位“当前实验”，含步骤（剪两角/距底 1 cm/重复画线）与四条色素带真实图": {
+      "pass": true,
+      "detail": "{\"imgs\":2,\"imgOk\":2,\"head\":\"生物\\n绿叶中色素的提取和分离\\n\\n用无水乙醇提取绿叶中的脂溶性色素；以滤纸条为固定相、层析液为流动相，四种色素因在层析液中溶解度不同而随层析液上升速度不同，最终形\"}"
+    },
+    "390×844 移动端资料库：弹层不超出视口、无横向溢出": {
+      "pass": true,
+      "detail": "{\"w\":374,\"h\":828,\"docW\":390,\"winW\":390,\"bodyOverflow\":false,\"boxOverflow\":false}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "work": true,
+      "geom": true,
+      "refs": true,
+      "refCounts": {
+        "experiments": 4,
+        "vessels": 5,
+        "images": 11,
+        "videos": 14,
+        "sounds": 5
+      },
+      "refVer": "1.0.0",
+      "models": 52,
+      "recipes": 29
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "total": 13,
+    "failed": 0,
+    "errors": 0
+  }
+}

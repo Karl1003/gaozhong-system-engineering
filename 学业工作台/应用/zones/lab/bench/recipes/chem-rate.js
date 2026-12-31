@@ -3,13 +3,14 @@
   'use strict';
   var K = window.LabBenchRecipes;
   function msg(m, t) { return { msg: m, tone: t || '' }; }
+  function nowSec() { return (Date.now() % 100000) / 1000; }
   function acidTo(S, src, dst) {
     var f = S.flags;
     if (dst.uid === 't2' && !f.t2bath) return msg('先把 2 号试管放入 60℃ 恒温水浴锅预热，再滴加稀硫酸；否则无法与 1 号形成温度对照。', 'warn');
     if (dst.uid === 't1') {
       if (f.t1done) return msg('1 号试管已经加入稀硫酸，浅黄色浑浊已出现（8.0 s）。', 'warn');
       f.t1done = true; f.t1t = 8.0;
-      dst.data.level = 0.42; dst.data.liquidColor = [242, 232, 170]; dst.data.turbid = true; dst.data.precip = [236, 214, 92];
+      dst.data.level = 0.42; dst.data.liquidColor = [242, 232, 170]; dst.data.turbid = true; dst.data.precip = [236, 214, 92]; dst.data.turbidAt = nowSec(); dst.data.turbidDur = 1.8;
       S.stopwatch.data.seconds = 8.0; S.stopwatch.data.running = false;
       K.home(src);
       var r = msg('向 1 号试管（0.10 mol/L Na₂S₂O₃，25℃）加入 2 mL 0.10 mol/L 稀硫酸并同时按下秒表：约 8.0 s 后溶液出现浅黄色浑浊（析出硫沉淀）。', 'ok'); r.fxUid = 't1'; return r;
@@ -25,7 +26,7 @@
     if (dst.uid === 't3') {
       if (f.t3done) return msg('3 号试管已经加入稀硫酸，约 16.0 s 才出现浑浊。', 'warn');
       f.t3done = true; f.t3t = 16.0;
-      dst.data.level = 0.42; dst.data.liquidColor = [242, 232, 170]; dst.data.turbid = true; dst.data.precip = [236, 214, 92];
+      dst.data.level = 0.42; dst.data.liquidColor = [242, 232, 170]; dst.data.turbid = true; dst.data.precip = [236, 214, 92]; dst.data.turbidAt = nowSec(); dst.data.turbidDur = 2.2;
       S.stopwatch.data.seconds = 16.0; S.stopwatch.data.running = false;
       K.home(src);
       var r3 = msg('向 3 号试管（0.05 mol/L Na₂S₂O₃，25℃）加入稀硫酸并计时：约 16.0 s 才出现浅黄色浑浊，明显慢于 1 号。', 'ok'); r3.fxUid = 't3'; return r3;
@@ -54,7 +55,7 @@
       K.mk(S, { uid: 't2', model: 'testTube', label: '2号试管', x: -0.58, z: -0.10, data: { level: 0.38, liquidColor: [212, 234, 240], turbid: false } });
       K.mk(S, { uid: 't3', model: 'testTube', label: '3号试管', x: -0.49, z: -0.10, data: { level: 0.38, liquidColor: [212, 234, 240], turbid: false } });
       K.mk(S, { uid: 'bath', model: 'waterBath', label: '水浴锅', x: 0.02, z: -0.08, fixed: true, data: { running: true, temp: 60, tubeColor: [206, 224, 228], bubbles: false, noTubes: true, tubeCount: 0 } });
-      K.mk(S, { uid: 'acid', model: 'dropperBottle', label: '稀硫酸', x: 0.38, z: -0.12, data: { color: [226, 234, 238] } });
+      K.mk(S, { uid: 'acid', model: 'dropperBottle', label: '稀硫酸', x: 0.38, z: -0.12, data: { color: [226, 234, 238], glass: 'clear', level: 0.58, tagColor: [198, 76, 62] } });
       K.mk(S, { uid: 'watch', model: 'stopwatch', label: '秒表', x: 0.58, z: 0.10, data: { seconds: 0, max: 20, running: false } });
       S.stopwatch = S.objs[S.objs.length - 1];
       S.flags = { t2bath: false, t1done: false, t2done: false, t3done: false, t1t: 0, t2t: 0, t3t: 0 };

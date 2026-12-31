@@ -51,8 +51,8 @@
       K.mk(S, { uid: 't3', model: 'testTube', label: '3号试管（加 FeCl₃）', x: -0.515, z: -0.10, data: { level: 0.34, liquidColor: [206, 230, 238], gas: false } });
       K.mk(S, { uid: 't4', model: 'testTube', label: '4号试管（加肝脏研磨液）', x: -0.425, z: -0.10, data: { level: 0.34, liquidColor: [206, 230, 238], gas: false } });
       K.mk(S, { uid: 'bath', model: 'waterBath', label: '恒温水浴锅（90℃）', x: 0.02, z: -0.08, fixed: true, data: { running: false, temp: 90, tubeColor: [206, 230, 238], bubbles: false, noTubes: true, tubeCount: 0 } });
-      K.mk(S, { uid: 'fe', model: 'dropperBottle', label: 'FeCl₃ 溶液', x: 0.38, z: -0.12, data: { color: [198, 122, 58] } });
-      K.mk(S, { uid: 'liver', model: 'dropperBottle', label: '新鲜肝脏研磨液', x: 0.54, z: 0.06, data: { color: [146, 96, 68] } });
+      K.mk(S, { uid: 'fe', model: 'dropperBottle', label: 'FeCl₃ 溶液', x: 0.38, z: -0.12, data: { color: [198, 122, 58], glass: 'amber', level: 0.56, tagColor: [182, 126, 48] } });
+      K.mk(S, { uid: 'liver', model: 'dropperBottle', label: '新鲜肝脏研磨液', x: 0.54, z: 0.06, data: { color: [146, 96, 68], glass: 'clear', level: 0.52, tagColor: [142, 92, 66] } });
       S.flags = { t2bath: false, t2heated: false, t1obs: false, fe: false, liver: false };
     },
     steps: [

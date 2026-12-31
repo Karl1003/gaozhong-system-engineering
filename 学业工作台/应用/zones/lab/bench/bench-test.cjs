@@ -6,16 +6,17 @@ global.window = global;
 global.FullLab3DCore = require(path.join(__dirname, '..', '3d', 'fulllab-3d-core.js'));
 function load(rel) { vm.runInThisContext(fs.readFileSync(path.join(__dirname, rel), 'utf8'), { filename: rel }); }
 load('bench-models.js');
+load('bench-geom.js');
 const dir = path.join(__dirname, 'models');
 const files = fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort();
 for (const f of files) load('models/' + f);
 const M = global.LabBenchModels;
 const samples = {
   beaker: [{ level: 0.5, liquidColor: [120, 180, 230], precip: 'blue', gas: true, bubbles: true, steam: true, glow: true, oil: true }],
-  reagentBottle: [{ color: [120, 180, 230], glass: 'amber', tagColor: [200, 80, 60] }],
+  reagentBottle: [{ color: [120, 180, 230], glass: 'amber', tagColor: [200, 80, 60], level: 0.6 }, { wide: true, powder: true, powderColor: [238, 236, 226], stopper: 'glass', level: 0.4 }, { stopper: 'glass', empty: true }],
   glassRod: [{}, { tipColor: [58, 108, 54] }], alcoholLamp: [{ lit: true }], tripod: [{}], roundFlask: [{ level: 0.5, liquidColor: [220, 200, 150], chips: true, boiling: true, steam: true }],
   deliveryTube: [{ dip: 'in' }], weighPaper: [{ lift: 0.05, powder: true, powderColor: [240, 240, 238] }], sampleDish: [{ color: [230, 230, 230], liquid: true }],
-  dropperBottle: [{ color: [180, 100, 40] }], washBottle: [{ alcohol: true }], balance: [{ leveled: true, display: '2.35' }], phMeter: [{ calibrated: true, display: '7.00' }],
+  dropperBottle: [{ color: [180, 100, 40], glass: 'amber', level: 0.5 }, { glass: 'clear', empty: true }], washBottle: [{ alcohol: true }, { empty: true, flow: true }], balance: [{ leveled: true, display: '2.35' }], phMeter: [{ calibrated: true, display: '7.00' }],
   phElectrode: [{ in: true }], electrodeStrip: [{ metal: 'zn', coated: true, deposit: true, bubbles: true, lead: true }], galvanometer: [{ needle: 30 }],
   powerSupply: [{ on: true }], waterBath: [{ running: true, tubeColor: [150, 170, 240], noTubes: true, tubeCount: 0 }, { running: true, tubeCount: 1 }], slideKit: [{ liquid: true, sample: true, flattened: true, covered: true }],
   microscope: [{ slide: true, objective: 40, light: 1 }], petriDish: [{ colonies: 6, lid: true }], inoculationLoop: [{ sterilized: true, glowing: true, hasSample: true }],
@@ -44,6 +45,47 @@ for (const id of M.ids()) {
   } catch (e) { bad++; console.error('BUILD FAIL', id, e.stack || e.message); }
 }
 console.log('MODELS ' + JSON.stringify({ models: M.count(), files: files.length, totalItems: total, bad }));
+
+const detailFails = [];
+const variants = [
+  ['reagentBottle', { color: [120, 180, 230], glass: 'amber', level: 0.3 }],
+  ['reagentBottle', { wide: true, powder: true, powderColor: [238, 236, 226], stopper: 'glass', level: 0.5 }],
+  ['reagentBottle', { stopper: 'glass', empty: true }],
+  ['dropperBottle', { color: [180, 100, 40], glass: 'amber', level: 0.5 }],
+  ['dropperBottle', { glass: 'clear', empty: true }],
+  ['washBottle', { alcohol: true, flow: true }],
+  ['washBottle', { empty: true }],
+  ['testTube', { level: 0.42, liquidColor: [242, 232, 170], turbid: true, turbidAt: 0.2, turbidDur: 1.8 }]
+];
+for (const [id, data] of variants) {
+  try {
+    const out = M.get(id).build(data, 0.8, true);
+    if (out.length < 12) detailFails.push(id + ' too few items ' + out.length);
+    for (const item of out) {
+      global.FullLab3DCore.prepare(item);
+      if (!item._wv || item._wv.some(p => p.some(v => !Number.isFinite(v)))) detailFails.push(id + ' bad prepared vertex');
+    }
+  } catch (e) { detailFails.push(id + ' threw ' + e.message); }
+}
+console.log('MODEL_DETAIL ' + JSON.stringify({ variants: variants.length, fails: detailFails }));
+
+load('references/lab-references.js');
+const REF = global.LabBenchReferences;
+const refFails = [];
+if (!REF || !REF.meta) refFails.push('missing LabBenchReferences');
+else {
+  const m = REF.meta, c = m.counts || {};
+  if (c.experiments !== REF.experiments.length || c.vessels !== REF.vessels.length || c.images !== REF.images.length || c.videos !== REF.videos.length || c.sounds !== REF.sounds.length) refFails.push('counts mismatch');
+  if (REF.experiments.length < 4 || REF.vessels.length < 5 || REF.images.length < 10 || REF.videos.length < 12 || REF.sounds.length < 5) refFails.push('too few entries');
+  const ids = new Set();
+  for (const e of REF.experiments) { if (!e.id || ids.has(e.id) || !e.realData.length || !e.procedure.length || !e.phenomena.length || !e.media.length) refFails.push('bad experiment ' + e.id); ids.add(e.id); }
+  for (const img of REF.images) { if (!fs.existsSync(path.join(__dirname, 'references', img.file))) refFails.push('missing image ' + img.file); if (!/^https?:\/\//.test(img.source)) refFails.push('bad image source ' + img.id); }
+  for (const v of REF.videos) { if (!/^https?:\/\//.test(v.url) || !v.keyPoints || !ids.has(v.experiment)) refFails.push('bad video ' + v.id); }
+  for (const v of REF.vessels) { if (!v.features.length || !v.specNotes.length || !v.dataHints) refFails.push('bad vessel ' + v.id); }
+  for (const e of REF.experiments) for (const md of e.media) { if (md.type === 'image' && !fs.existsSync(path.join(__dirname, 'references', md.asset))) refFails.push('missing media ' + md.asset); if (md.type === 'video' && !/^https?:\/\//.test(md.url)) refFails.push('bad video media ' + e.id); }
+}
+console.log('REFERENCES ' + JSON.stringify({ entries: REF ? (REF.meta.counts || {}) : null, fails: refFails }));
+if (!detailFails.length && !refFails.length) process.exitCode = bad ? 1 : 0;
 
 load('../full-lab-data.js');
 load('../full-lab-fp-data.js');

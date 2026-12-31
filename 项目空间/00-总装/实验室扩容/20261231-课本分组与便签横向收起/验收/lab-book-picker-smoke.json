@@ -32,7 +32,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 9,
+          "count": 12,
           "on": false
         },
         {
@@ -233,10 +233,34 @@
               "visible": false
             },
             {
+              "key": "mass",
+              "title": "质谱仪 · 带电粒子在匀强磁场中的运动",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 质谱仪与带电粒子偏转",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "selector",
+              "title": "速度选择器 · 带电粒子在组合场中的运动",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 速度选择器与组合场",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "cyclo",
               "title": "回旋加速器 · 洛伦兹力与现代科技",
               "tag": "电磁学",
               "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "sensor",
+              "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+              "tag": "传感器",
+              "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
               "on": false,
               "visible": false
             },
@@ -916,7 +940,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 9,
+          "count": 12,
           "on": false
         },
         {
@@ -1117,10 +1141,34 @@
               "visible": false
             },
             {
+              "key": "mass",
+              "title": "质谱仪 · 带电粒子在匀强磁场中的运动",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 质谱仪与带电粒子偏转",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "selector",
+              "title": "速度选择器 · 带电粒子在组合场中的运动",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 速度选择器与组合场",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "cyclo",
               "title": "回旋加速器 · 洛伦兹力与现代科技",
               "tag": "电磁学",
               "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "sensor",
+              "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+              "tag": "传感器",
+              "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
               "on": false,
               "visible": false
             },
@@ -1245,7 +1293,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 9,
+            "count": 12,
             "on": false
           },
           {
@@ -1446,10 +1494,34 @@
                 "visible": false
               },
               {
+                "key": "mass",
+                "title": "质谱仪 · 带电粒子在匀强磁场中的运动",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 质谱仪与带电粒子偏转",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "selector",
+                "title": "速度选择器 · 带电粒子在组合场中的运动",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 速度选择器与组合场",
+                "on": false,
+                "visible": false
+              },
+              {
                 "key": "cyclo",
                 "title": "回旋加速器 · 洛伦兹力与现代科技",
                 "tag": "电磁学",
                 "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "sensor",
+                "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+                "tag": "传感器",
+                "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
                 "on": false,
                 "visible": false
               },
@@ -1575,7 +1647,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 9,
+            "count": 12,
             "on": true
           },
           {
@@ -1776,10 +1848,34 @@
                 "visible": true
               },
               {
+                "key": "mass",
+                "title": "质谱仪 · 带电粒子在匀强磁场中的运动",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 质谱仪与带电粒子偏转",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "selector",
+                "title": "速度选择器 · 带电粒子在组合场中的运动",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 速度选择器与组合场",
+                "on": false,
+                "visible": true
+              },
+              {
                 "key": "cyclo",
                 "title": "回旋加速器 · 洛伦兹力与现代科技",
                 "tag": "电磁学",
                 "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "sensor",
+                "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+                "tag": "传感器",
+                "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
                 "on": false,
                 "visible": true
               },
@@ -1860,14 +1956,14 @@
             ]
           }
         },
-        "title": "选择性必修二 · 安培力、电磁感应、交变电流与电磁波",
-        "meta": "按课本分组 · 9 个实验 · 点击卡片切换",
+        "title": "选择性必修二 · 安培力与洛伦兹力、电磁感应、交变电流与电磁波",
+        "meta": "按课本分组 · 12 个实验 · 点击卡片切换",
         "activeTabKey": "em",
         "scrollW": 1430,
         "innerW": 1440,
         "barRect": {
           "w": 1170,
-          "h": 321
+          "h": 337
         }
       },
       "panelVisible": true,
@@ -1905,7 +2001,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 9,
+          "count": 12,
           "on": false
         },
         {
@@ -2106,10 +2202,34 @@
               "visible": false
             },
             {
+              "key": "mass",
+              "title": "质谱仪 · 带电粒子在匀强磁场中的运动",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 质谱仪与带电粒子偏转",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "selector",
+              "title": "速度选择器 · 带电粒子在组合场中的运动",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 速度选择器与组合场",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "cyclo",
               "title": "回旋加速器 · 洛伦兹力与现代科技",
               "tag": "电磁学",
               "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "sensor",
+              "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+              "tag": "传感器",
+              "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
               "on": false,
               "visible": false
             },
@@ -2233,7 +2353,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 9,
+            "count": 12,
             "on": false
           },
           {
@@ -2434,10 +2554,34 @@
                 "visible": false
               },
               {
+                "key": "mass",
+                "title": "质谱仪 · 带电粒子在匀强磁场中的运动",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 质谱仪与带电粒子偏转",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "selector",
+                "title": "速度选择器 · 带电粒子在组合场中的运动",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 速度选择器与组合场",
+                "on": false,
+                "visible": false
+              },
+              {
                 "key": "cyclo",
                 "title": "回旋加速器 · 洛伦兹力与现代科技",
                 "tag": "电磁学",
                 "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "sensor",
+                "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+                "tag": "传感器",
+                "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
                 "on": false,
                 "visible": false
               },
@@ -2564,7 +2708,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 9,
+            "count": 12,
             "on": false
           },
           {
@@ -2765,10 +2909,34 @@
                 "visible": false
               },
               {
+                "key": "mass",
+                "title": "质谱仪 · 带电粒子在匀强磁场中的运动",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 质谱仪与带电粒子偏转",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "selector",
+                "title": "速度选择器 · 带电粒子在组合场中的运动",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 速度选择器与组合场",
+                "on": false,
+                "visible": false
+              },
+              {
                 "key": "cyclo",
                 "title": "回旋加速器 · 洛伦兹力与现代科技",
                 "tag": "电磁学",
                 "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "sensor",
+                "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+                "tag": "传感器",
+                "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
                 "on": false,
                 "visible": false
               },
@@ -4205,7 +4373,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 9,
+          "count": 12,
           "on": false
         },
         {
@@ -4406,10 +4574,34 @@
               "visible": false
             },
             {
+              "key": "mass",
+              "title": "质谱仪 · 带电粒子在匀强磁场中的运动",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 质谱仪与带电粒子偏转",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "selector",
+              "title": "速度选择器 · 带电粒子在组合场中的运动",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 速度选择器与组合场",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "cyclo",
               "title": "回旋加速器 · 洛伦兹力与现代科技",
               "tag": "电磁学",
               "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "sensor",
+              "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+              "tag": "传感器",
+              "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
               "on": false,
               "visible": false
             },
@@ -4542,8 +4734,11 @@
   "checks": {
     "phyExists": true,
     "phyBooks": true,
+    "phySensorBooked": true,
     "phyCycloBooked": true,
     "phyAmpereBooked": true,
+    "phyMassBooked": true,
+    "phySelectorBooked": true,
     "phyVisibleP1": true,
     "phyCardMeta": true,
     "phyDynamicInZh": true,

@@ -43,7 +43,8 @@
     "lab-phy-cyclo": "scripts/check-phy-cyclo.cjs",
     "lab-phy-ampere": "scripts/check-phy-ampere.cjs",
     "lab-phy-mass": "scripts/check-phy-mass.cjs",
-    "lab-phy-selector": "scripts/check-phy-selector.cjs"
+    "lab-phy-selector": "scripts/check-phy-selector.cjs",
+    "lab-phy-sensor": "scripts/check-phy-sensor.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2422,6 +2423,39 @@
       "source": "phy-selector.js",
       "style": "phy-selector.css",
       "suite": "lab-phy-selector",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-sensor",
+      "title": "传感器与自动控制交互实验模型（光控路灯光敏电阻、温控散热 NTC、霍尔测速 U_H=kIB 与 f=nN/60、临界光照/温度/磁场与记录本 CSV）",
+      "api": "PhySensorModel",
+      "kind": "support",
+      "source": "phy-sensor.js",
+      "style": "phy-sensor.css",
+      "suite": "lab-phy-sensor",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-sensor-draw",
+      "title": "传感器与自动控制画布绘制层（光控/温控电路与继电器、霍尔磁极转轮与脉冲、U–输入 曲线与阈值临界点、可拖输入轨道）",
+      "api": "PhySensorDraw",
+      "kind": "support",
+      "source": "phy-sensor-draw.js",
+      "suite": "lab-phy-sensor",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-sensor-view",
+      "title": "传感器与自动控制视图（三模式切换、自动扫描、拖轨道、测量表/CSV、记录本与全真电学平台互通）",
+      "api": "PhySensor",
+      "kind": "support",
+      "source": "phy-sensor-view.js",
       "pages": [
         "物理演示.html"
       ]

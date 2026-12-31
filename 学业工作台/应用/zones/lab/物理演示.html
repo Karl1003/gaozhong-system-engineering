@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="phy-ampere.css">
 <link rel="stylesheet" href="phy-mass.css">
 <link rel="stylesheet" href="phy-selector.css">
+<link rel="stylesheet" href="phy-sensor.css">
 <link rel="stylesheet" href="phy-cyclo.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
@@ -80,6 +81,7 @@
         <button class="subtab" data-phy="mass" role="tab" aria-selected="false">质谱仪 · 带电粒子在匀强磁场中的运动</button>
         <button class="subtab" data-phy="selector" role="tab" aria-selected="false">速度选择器 · 带电粒子在组合场中的运动</button>
 <button class="subtab" data-phy="cyclo" role="tab" aria-selected="false">回旋加速器 · 洛伦兹力与现代科技</button>
+        <button class="subtab" data-phy="sensor" role="tab" aria-selected="false">传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
         <button class="subtab" data-phy="graph" role="tab" aria-selected="false">运动与电磁图像</button>
@@ -1256,6 +1258,110 @@
       </div>
       <p class="footer-note">说明：本实验为俯视示意图，速度选择器极板上板带正电、下板带负电，E 竖直向下；B₁ 垂直纸面向里（⊗），正离子受到的电场力向下、洛伦兹力向上，二力平衡时 qE=qvB₁ → v₀=E/B₁，与离子的 m、q 无关；v&gt;v₀ 向上偏转、v&lt;v₀ 向下偏转，均被相应极板截获。通过狭缝的离子以速度 v₀ 垂直进入 B₂（⊙ 垂直纸面向外）做半圆偏转，r=mv/(qB₂)、x=2r、t=T/2=πm/(qB₂)。模型忽略重力、极板边缘效应与相对论效应；¹H⁺/²H⁺/³H⁺/α 的质量按 1/2/3/4 u、电荷按 1/1/1/2 e 教学近似。</p>
     </div>
+    <div id="phy-sensor" style="display:none">
+      <div class="workflow" id="seFlow" aria-label="传感器与自动控制实验流程">
+        <span class="flow-step on" data-se-step="sense"><b>1</b>感知：光敏电阻、NTC 热敏电阻、霍尔元件把光照 / 温度 / 磁场转换为电阻或电压</span>
+        <span class="flow-step" data-se-step="convert"><b>2</b>转换：分压电路 U_o=U₀R_p/(R+R_p)；霍尔元件 U_H=kIB</span>
+        <span class="flow-step" data-se-step="compare"><b>3</b>比较：U_o（或 U_H）与阈值 U_th 比较，越过阈值时开关动作</span>
+        <span class="flow-step" data-se-step="act"><b>4</b>执行：继电器常闭触点控制路灯、常开触点控制风扇；霍尔输出脉冲计数测转速</span>
+        <span class="flow-step" data-se-step="record"><b>5</b>记录：改变输入量、R_p 或 U_th，找临界点并记下动作规律</span>
+      </div>
+      <div class="apparatus-bar" aria-label="传感器与自动控制器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="10" r="4" fill="none"/><path d="M20 2 L20 4 M20 16 L20 18 M12 10 L14 10 M26 10 L28 10 M14 4 L15.5 5.5 M26 16 L24.5 14.5 M26 4 L24.5 5.5 M14 16 L15.5 14.5" fill="none"/></svg><b>光敏电阻</b>·光照↑ R↓</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 L20 15 M18 18 A3 3 0 0 0 22 18 M24 6 L24 13 M28 8 L28 11" fill="none"/></svg><b>NTC 热敏电阻</b>·温度↑ R↓</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="12" y="6" width="16" height="12" rx="2" fill="none"/><path d="M17 12 L23 12 M20 9 L20 15" fill="none"/></svg><b>霍尔元件</b>·U_H=kIB</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M10 6 L18 6 L18 18 L10 18 M18 9 L24 9 L24 15 L18 15 M26 12 L33 12" fill="none"/><circle cx="7" cy="8" r="1.5" fill="none"/><circle cx="7" cy="16" r="1.5" fill="none"/></svg><b>电磁继电器</b>·常闭 / 常开触点</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 4 L24 11 L31 12 L24 14 L20 20 L16 14 L9 12 L16 11 Z" fill="none"/></svg><b>执行器</b>·路灯 / 风扇 / 脉冲计数</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap se-canvas-wrap">
+            <canvas id="seCanvas" width="760" height="390" aria-label="传感器与自动控制交互实验：光控路灯模式下光敏电阻与 R_p 分压，光照增强时 U_o 增大，越过阈值继电器吸合、常闭触点断开、路灯灭；温控散热模式下 NTC 热敏电阻温度升高使 U_o 增大，越过阈值继电器吸合、常开触点闭合、风扇转；霍尔测速模式下 I、B、U_H 与 4 磁极转轮产生脉冲，f=nN/60；可自动扫描、拖动底部输入轨道或滑杆调节参数"></canvas>
+            <div class="legend se-legend">
+              <span><i class="se-key"></i>光控路灯 · 光敏电阻</span>
+              <span><i class="se-key se-key-h"></i>温控散热 · NTC 热敏电阻</span>
+              <span><i class="se-key se-key-c"></i>霍尔测速 · U_H=kIB</span>
+              <span><i class="se-key se-key-t"></i>阈值 U_th / 临界点</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 传感器 → 分压 / 转换 → 阈值比较 → 继电器执行 / 脉冲输出</b><span id="seCaption">—</span></p>
+          <div class="metrics se-metrics">
+            <div class="metric"><span>敏感元件</span><b id="seMSensor">光敏电阻</b></div>
+            <div class="metric"><span>输入量</span><b id="seMInput">50 lx</b></div>
+            <div class="metric"><span>敏感元件读数</span><b id="seMSensorVal">R = 3.81 kΩ</b></div>
+            <div class="metric"><span>输出量</span><b id="seMOut">8.69 V</b></div>
+            <div class="metric"><span>比较阈值</span><b id="seMTh">6.50 V</b></div>
+            <div class="metric"><span>继电器 / 输出</span><b id="seMRelay">吸合</b></div>
+            <div class="metric"><span>执行器 / 动作</span><b id="seMAct">路灯灭</b></div>
+            <div class="metric"><span>临界条件</span><b id="seMCrit">临界光照 13.2 lx</b></div>
+          </div>
+          <div class="se-actions">
+            <button class="btn primary" id="seRun" type="button">▶ 自动扫描</button>
+            <button class="btn" id="seReset" type="button">复位当前模式</button>
+            <button class="btn small" id="seSave" type="button">保存到记录本</button>
+            <a class="btn small" id="seFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="seSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「传感器」· 电学平台工位）。</p>
+          <div class="card soft se-trials">
+            <div class="se-trials-head"><h3>测量记录</h3><span class="pill" id="seCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="se-trial-table">
+                <thead><tr><th>次数</th><th>模式</th><th>输入</th><th>敏感元件</th><th>输出</th><th>比较</th><th>继电器 / 输出</th><th>执行器</th><th>结论</th></tr></thead>
+                <tbody id="seRows"><tr><td colspan="9" class="note">调节输入量并观察输出越过阈值，再点击“记录数据”。可分别记录光控路灯、温控散热、霍尔测速的临界前与临界后两组数据。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="se-actions" style="margin-top:8px">
+              <button class="btn small" id="seRecord" type="button">记录一组数据</button>
+              <button class="btn small" id="seCsv" type="button">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="seState">待观察</span></div>
+          <div class="se-modes" role="group" aria-label="选择传感器模式">
+            <button class="btn on" type="button" data-se-mode="light" aria-pressed="true">路灯 · 光控</button>
+            <button class="btn" type="button" data-se-mode="heat" aria-pressed="false">散热 · 温控</button>
+            <button class="btn" type="button" data-se-mode="hall" aria-pressed="false">测速 · 霍尔</button>
+          </div>
+          <div class="se-controls">
+            <div class="control" id="seLuxRow" data-se-show="light"><label><span>光照强度 E_v（光敏电阻）</span><b id="seLuxVal">50 lx</b></label><input type="range" id="seLux" min="1" max="500" step="1" value="50" aria-label="光照强度"></div>
+            <div class="control" id="seTempRow" data-se-show="heat" style="display:none"><label><span>环境温度 T（NTC 热敏电阻）</span><b id="seTempVal">25 °C</b></label><input type="range" id="seTemp" min="0" max="100" step="1" value="25" aria-label="环境温度"></div>
+            <div class="control" id="seRpRow" data-se-show="opt"><label><span>整定电阻 R_p（分压电阻）</span><b id="seRpVal">10.0 kΩ</b></label><input type="range" id="seRp" min="2" max="30" step="0.5" value="10" aria-label="整定电阻"></div>
+            <div class="control" id="seUthRow" data-se-show="opt"><label><span>阈值电压 U_th（比较器）</span><b id="seUthVal">6.50 V</b></label><input type="range" id="seUth" min="3" max="9" step="0.1" value="6.5" aria-label="阈值电压"></div>
+            <div id="seHallGroup" style="display:none">
+              <div class="control"><label><span>控制电流 I（霍尔元件）</span><b id="seHallIVal">3.0 mA</b></label><input type="range" id="seHallI" min="1" max="10" step="0.5" value="3" aria-label="霍尔元件控制电流"></div>
+              <div class="control"><label><span>磁感应强度 B（磁极处）</span><b id="seHallBVal">0.30 T</b></label><input type="range" id="seHallB" min="0.1" max="0.8" step="0.01" value="0.3" aria-label="磁感应强度"></div>
+              <div class="control"><label><span>阈值电压 U_th（磁控开关）</span><b id="seHallUthVal">12.0 mV</b></label><input type="range" id="seHallUth" min="2" max="30" step="1" value="12" aria-label="霍尔阈值电压"></div>
+              <div class="control"><label><span>转轮转速 n（4 个磁极）</span><b id="seRpmVal">600 r/min</b></label><input type="range" id="seRpm" min="0" max="3000" step="50" value="600" aria-label="转轮转速"></div>
+            </div>
+          </div>
+          <p class="note" id="seWarn" role="status">待观察：选择光控路灯 / 温控散热 / 霍尔测速，调节环境输入、整定电阻或阈值，观察输出越过阈值时继电器与执行器的动作。</p>
+          <div class="card soft se-rule-card">
+            <h3>传感器与自动控制速查（光控 · 温控 · 霍尔 · 分压 · 控制）</h3>
+            <div class="table-wrap">
+              <table class="se-rule-table">
+                <colgroup><col style="width:17%"><col style="width:31%"><col style="width:52%"></colgroup>
+                <thead><tr><th>环节</th><th>规律 / 公式</th><th>结论与操作</th></tr></thead>
+                <tbody>
+                  <tr data-se-row="light"><td>光控路灯</td><td>光照↑ → R↓ → U_o↑；U_o=U₀R_p/(R+R_p)</td><td>光敏电阻阻值随光照增强而减小；U_o≥U_th 时继电器吸合，常闭触点断开、路灯灭；U_o&lt;U_th 时释放，常闭触点闭合、路灯亮。增大 R_p 或降低 U_th，动作光照变小</td></tr>
+                  <tr data-se-row="heat"><td>温控散热</td><td>温度↑ → R↓ → U_o↑（NTC）</td><td>NTC 热敏电阻阻值随温度升高而减小；U_o≥U_th 时继电器吸合，常开触点闭合、散热风扇转；低于阈值释放、风扇停。增大 R_p 或降低 U_th，动作温度降低</td></tr>
+                  <tr data-se-row="hall"><td>霍尔测速</td><td>U_H=kIB；f=nN/60</td><td>霍尔元件把磁信号转换为电压；U_H≥U_th 时输出高电平脉冲。转轮有 N=4 个磁极，每转输出 4 个脉冲，n=60f/N；转速改变脉冲频率，不改变单个脉冲的 U_H</td></tr>
+                  <tr data-se-row="circuit"><td>分压与整定</td><td>U_o=U₀R_p/(R_s+R_p)；R_s*=R_p(U₀/U_th−1)</td><td>传感器电阻与 R_p 串联分压；传感器电阻减小时 U_o 增大。临界电阻 R_s* 再由传感器特性反求临界光照、临界温度或临界磁场</td></tr>
+                  <tr data-se-row="control"><td>继电器与自动控制</td><td>常闭触点 / 常开触点；传感器 + 控制器 + 执行器</td><td>常闭触点：继电器释放时闭合（路灯亮），吸合时断开（路灯灭）；常开触点：吸合时闭合（风扇转），释放时断开（风扇停）。自动控制 = 传感器 + 比较控制电路 + 执行器</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">传感器把非电学量（光照、温度、磁场）转换为电学量（电阻、电压），再由比较电路与继电器实现自动控制；本页三种模式分别对应光控路灯、温控散热与霍尔测速。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note se-formula" id="seFormula" style="margin:0 0 6px">R = 10×(E_v/10)^−0.6 = 3.81 kΩ；U_o = 12×R_p/(R+R_p) = 8.69 V；U_th = 6.50 V → 吸合；临界光照 13.2 lx</p>
+            <p class="note" id="seConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：本实验为传感器与自动控制原理示意图。光控与温控模式统一供电 U₀=12 V，传感器电阻与整定电阻 R_p 串联分压 U_o=U₀R_p/(R_s+R_p)，U_o≥U_th 时比较器驱动继电器吸合；光敏电阻按 R=10 kΩ×(E_v/10 lx)^−0.6 建模（1–500 lx），NTC 热敏电阻按 R=R₂₅·exp[3950(1/T−1/298.15)] 建模（R₂₅=10 kΩ，0–100 °C）。霍尔模式按 U_H=kIB 建模（k=20 mV/(mA·T)，I=1–10 mA，B=0.10–0.80 T），转轮 4 个磁极每转输出 4 个脉冲，f=nN/60；U_H≥U_th 时输出高电平脉冲。继电器触点按理想开关处理，不计回差、触点抖动与传感器响应延迟；霍尔转轮动画为慢放示意，脉冲频率以读数与右侧曲线为准。</p>
+    </div>
     <div id="phy-cyclo" style="display:none">
       <div class="workflow" id="cyFlow" aria-label="回旋加速器实验流程">
         <span class="flow-step on"><b>1</b>认识两个 D 形盒与垂直盒面向里的匀强磁场 B</span>
@@ -1806,6 +1912,9 @@
 <script src="phy-ampere.js"></script>
 <script src="phy-mass.js"></script>
 <script src="phy-selector.js"></script>
+<script src="phy-sensor.js"></script>
+<script src="phy-sensor-draw.js"></script>
+<script src="phy-sensor-view.js"></script>
 <script src="phy-cyclo.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>

@@ -3,7 +3,7 @@
    换产物只换配方，不重写单位库。纯数据 / 规则 API 可在 Node 中 require，浏览器挂 window.LabUnits。 */
 (function(root){
   'use strict';
-  var VERSION = '1.13.0';
+  var VERSION = '1.14.0';
   var SUBJECT_ORDER = ['bio','chem','phy','math'];
 
   function unit(id,name,symbol,color,shape,role,note,extra){
@@ -272,7 +272,12 @@
     unit('phy-ion-source','离子源','+','#34d399','chip','粒子源','在回旋加速器中心产生并注入质子、氘核或 α 粒子等带电粒子。'),
     unit('phy-accelerator-plate','加速电极板','U','#f87171','chip','加速装置','两块带孔平行金属板，间加加速电压 U，使离子从静止加速：qU=½mv²，v=√(2qU/m)。'),
     unit('phy-detector','探测板','D','#fbbf24','square','探测装置','放在磁场偏转区末端，记录离子落点；狭缝到落点的距离 x=2r，用来求半径 r 与比荷 m/q。'),
-    unit('phy-velocity-selector','速度选择器','VS','#14b8a6','chip','筛选装置','上下极板间 E 竖直向下、B₁ 垂直纸面向里；只有 v=E/B₁ 的离子受力平衡沿直线通过狭缝，与 m、q 无关。')
+    unit('phy-velocity-selector','速度选择器','VS','#14b8a6','chip','筛选装置','上下极板间 E 竖直向下、B₁ 垂直纸面向里；只有 v=E/B₁ 的离子受力平衡沿直线通过狭缝，与 m、q 无关。'),
+    unit('phy-ldr','光敏电阻','LDR','#fbbf24','chip','敏感元件','光照越强电阻越小：R=10 kΩ×(E_v/10 lx)^−0.6；与 R_p 分压把光照变化转换为电压变化。'),
+    unit('phy-ntc','NTC 热敏电阻','NTC','#fb7185','chip','敏感元件','温度升高电阻减小：R=R₂₅·exp[3950(1/T−1/298.15)]；与 R_p 分压把温度变化转换为电压变化。'),
+    unit('phy-hall','霍尔元件','H','#22d3ee','chip','敏感元件','U_H=kIB（k=20 mV/(mA·T)），把磁感应强度与控制电流转换为霍尔电压，可做磁控开关与测速。'),
+    unit('phy-relay','电磁继电器','J','#34d399','square','控制元件','由比较电路驱动，吸合或释放带动常闭、常开触点，实现弱电控制强电的自动控制。'),
+    unit('phy-magnet-wheel','磁极转轮','N/S','#f472b6','ring','测速部件','4 个磁极随转轮旋转，每转输出 4 个脉冲，f=nN/60；由脉冲频率反求转速。')
   ];
   var PHY_RECIPES = [
     recipe('phy-series','phy','串联电路','串联电路','I=I₁=I₂, U=U₁+U₂, R=R₁+R₂',
@@ -354,7 +359,12 @@
       '离子先通过正交电磁场组成的速度选择器：只有速度 v=v₀=E/B₁ 的离子受力平衡沿直线穿过狭缝，再进入匀强磁场 B₂ 做半圆偏转，按比荷 m/q 分开。',
       ['离子源产生 ¹H⁺/²H⁺/³H⁺/α 正离子沿束轴射入','上板 + 下板 − 的电场 E 向下、B₁ ⊗ 向里，平衡时 qE=qvB₁ → v₀=E/B₁','v>v₀ 向上偏转被上极板截获，v<v₀ 向下偏转被下极板截获，只有 v=v₀ 通过狭缝','进入 B₂（⊙ 向外）做半圆偏转：r=mv/(qB₂)、x=2r，同一 v₀ 下 r∝m/q（H:D:T=1:2:3，α 与氘核重合）'],
       [['phy-ion-source',1,'离子源'],['phy-velocity-selector',1,'速度选择器'],['phy-magnet',1,'匀强磁场'],['phy-detector',1,'探测板']],'装置组装',
-      '速度选择器只选速度：qE=qvB₁ → v₀=E/B₁，与 m、q 无关；v>v₀ 向上偏转、v<v₀ 向下偏转；分析磁场中 r=mv/(qB₂)、x=2r，同一 v₀、B₂ 下 r∝m/q，¹H⁺:²H⁺:³H⁺=1:2:3，α 与 ²H⁺ 重合。','selector','')
+      '速度选择器只选速度：qE=qvB₁ → v₀=E/B₁，与 m、q 无关；v>v₀ 向上偏转、v<v₀ 向下偏转；分析磁场中 r=mv/(qB₂)、x=2r，同一 v₀、B₂ 下 r∝m/q，¹H⁺:²H⁺:³H⁺=1:2:3，α 与 ²H⁺ 重合。','selector',''),
+    recipe('phy-sensor','phy','传感器与自动控制','传感器','U_o = U₀R_p/(R+R_p)；U_H = kIB；f = nN/60',
+      '光敏电阻、NTC 热敏电阻与霍尔元件把非电学量转换为电学量：前两者经串联分压后与阈值比较，驱动继电器控制路灯或风扇；霍尔元件在阈值以上输出脉冲，由频率测转速。',
+      ['光控路灯：光敏电阻与 R_p 分压，U_o<U_th 时继电器释放、常闭触点闭合点亮路灯','温控散热：NTC 与 R_p 分压，U_o≥U_th 时继电器吸合、常开触点闭合启动风扇','霍尔测速：U_H=kIB 与阈值比较，4 磁极转轮每转输出 4 个脉冲','自动扫描找临界点并记录 CSV 或保存到实验记录本'],
+      [['phy-ldr',1,'光敏电阻'],['phy-ntc',1,'NTC 热敏电阻'],['phy-hall',1,'霍尔元件'],['phy-relay',1,'电磁继电器'],['phy-magnet-wheel',1,'磁极转轮']],'自动控制',
+      '传感器把非电学量转换为电学量；临界电阻 R_s*=R_p(U₀/U_th−1)；常闭触点用于光控路灯（释放亮、吸合灭），常开触点用于温控散热（吸合转、释放停）；霍尔脉冲频率 f=nN/60。','sensor','')
   ];
   var PHY_COMPARES = [
     cmp('phy-cmp-series-parallel','phy','串联 vs 并联',['串联电路','并联电路'],[

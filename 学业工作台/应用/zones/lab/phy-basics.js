@@ -465,6 +465,7 @@
         if($('#phy-ampere')) $('#phy-ampere').style.display=which==='ampere'?'':'none';
         if($('#phy-mass')) $('#phy-mass').style.display=which==='mass'?'':'none';
         if($('#phy-selector')) $('#phy-selector').style.display=which==='selector'?'':'none';
+        if($('#phy-sensor')) $('#phy-sensor').style.display=which==='sensor'?'':'none';
         if($('#phy-ac')) $('#phy-ac').style.display=which==='ac'?'':'none';
         if($('#phy-transformer')) $('#phy-transformer').style.display=which==='transformer'?'':'none';
         if($('#phy-problem')) $('#phy-problem').style.display=which==='problem'?'':'none';
@@ -487,6 +488,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         if(which!=='ampere' && window.PhyAmpere && window.PhyAmpere.onHide) window.PhyAmpere.onHide();
         if(which!=='mass' && window.PhyMass && window.PhyMass.onHide) window.PhyMass.onHide();
         if(which!=='selector' && window.PhySelector && window.PhySelector.onHide) window.PhySelector.onHide();
+        if(which!=='sensor' && window.PhySensor && window.PhySensor.onHide) window.PhySensor.onHide();
         if(which!=='ac' && window.PhyAC && window.PhyAC.onHide) window.PhyAC.onHide();
         if(which!=='transformer' && window.PhyTransformer && window.PhyTransformer.onHide) window.PhyTransformer.onHide();
         if(which==='incline'){ drawPhy(); drawPhyGraph(); drawPhyTape(); }
@@ -504,6 +506,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         else if(which==='ampere' && window.PhyAmpere){ window.PhyAmpere.onShow(); }
         else if(which==='mass' && window.PhyMass){ window.PhyMass.onShow(); }
         else if(which==='selector' && window.PhySelector){ window.PhySelector.onShow(); }
+        else if(which==='sensor' && window.PhySensor){ window.PhySensor.onShow(); }
         else if(which==='ac' && window.PhyAC){ window.PhyAC.onShow(); }
         else if(which==='transformer' && window.PhyTransformer){ window.PhyTransformer.onShow(); }
         else if(which==='problem' && window.PhyProblem){ window.PhyProblem.onShow(); }

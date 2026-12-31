@@ -170,7 +170,15 @@
         {x:64,y:42,side:'left',title:'滤纸条与滤液细线',text:'滤纸条一端剪去两角（防止边缘效应，使层析液同步扩散）；距剪角端约 1 cm 处用铅笔画细线。用毛细吸管沿铅笔线画细、直、齐的滤液细线，干后重复画 2～3 次以积累色素。画线太粗或不直会造成色素带重叠。',tags:['剪两角','滤液细线','细直齐']},
         {x:64,y:78,side:'left',title:'层析液与四条色素带',text:'层析液不能没过滤液细线，否则色素溶解在层析液中，滤纸条上看不到色素带；层析时加盖防止挥发。不同色素在层析液中溶解度不同，扩散速度不同：从上到下胡萝卜素（橙黄，最快最窄）、叶黄素（黄）、叶绿素 a（蓝绿，最宽最多）、叶绿素 b（黄绿，最慢）。',tags:['层析液','溶解度','纸层析']}
       ]
-    }
+    },
+    'phy:em':{name:'电磁感应 · 探究感应电流产生条件',host:'#phy-em .canvas-wrap'},
+    'phy:lenz':{name:'楞次定律 · 动态磁通',host:'#phy-lenz .canvas-wrap'},
+    'phy:ac':{name:'交变电流 · 交流发电机',host:'#phy-ac .canvas-wrap'},
+    'phy:transformer':{name:'变压器与远距离输电',host:'#phy-transformer .canvas-wrap'},
+    'phy:osc':{name:'电磁振荡 · 电磁波',host:'#phy-osc .canvas-wrap'},
+    'phy:comm':{name:'无线电波的发射与接收',host:'#phy-comm .canvas-wrap'},
+    'phy:cyclo':{name:'回旋加速器 · 洛伦兹力与现代科技',host:'#phy-cyclo .canvas-wrap'},
+    'phy:lens':{name:'凸透镜成像 · 探究成像规律',host:'#phy-lens .canvas-wrap'}
   };;
   var PREDICT={
     'phy:incline':{q:'同一斜面上，已平衡摩擦力（或忽略摩擦）后，仅增大小车质量，小车的加速度如何变化？',options:['变大','变小','不变','无法判断'],answer:2,explain:'a = g(sinθ − μcosθ)，质量 m 在分子分母中被约去；同一斜面上质量不同的小车加速度相同。只有改变拉力 F 并保持 m 不变时，才用 a = F/m 讨论加速度与质量的关系。'},

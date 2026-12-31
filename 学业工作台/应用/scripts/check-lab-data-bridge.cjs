@@ -83,7 +83,7 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.13.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.14.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
@@ -317,6 +317,22 @@ test('v1.13 无线电发射与接收记录：source=phy-comm 有中文标签/配
   const html = B.terminalHtml(C, { subject: 'phy', stationId: 'elec' });
   assert(html.includes('data-flterm-back="phy-comm"') && html.includes('href="物理演示.html#comm"'));
   return 'phy-comm label/color/elec station/backlink ok';
+});
+test('v1.14 回旋加速器记录：source=phy-cyclo 有中文标签/配色/电学工位，且终端回跳物理演示 #cyclo', () => {
+  const C = mem();
+  B.record3D({ source: 'phy-cyclo', subject: 'phy', stationId: 'elec', experiment: '回旋加速器 · 洛伦兹力与现代科技（质子 ¹H⁺ · B=1.00 T · R=0.50 m）', summary: '粒子=质子 ¹H⁺；B=1.00 T；R=0.50 m；U=100 kV；f=15.25 MHz；Ekmax=11.96 MeV' }, C);
+  const sn = B.snapshot(C);
+  assert.strictEqual(B.SOURCE_LABELS['phy-cyclo'], '回旋加速器');
+  assert.strictEqual(B.SOURCE_COLORS['phy-cyclo'], '#f472b6');
+  assert.strictEqual(B.sourceLabel('phy-cyclo'), '回旋加速器');
+  assert.strictEqual(sn.records3D, 1); assert.strictEqual(sn.recordsModel, 0); assert.strictEqual(sn.bySource['phy-cyclo'], 1);
+  assert.strictEqual(B.filterRecords(B.records3D(C), { source: 'phy-cyclo', station: 'elec' }).length, 1);
+  const d = B.terminalData(C, { subject: 'phy', stationId: 'elec' });
+  assert.strictEqual(d.recent[0].source, 'phy-cyclo');
+  assert.strictEqual(d.recent[0].href, '物理演示.html#cyclo');
+  const html = B.terminalHtml(C, { subject: 'phy', stationId: 'elec' });
+  assert(html.includes('data-flterm-back="phy-cyclo"') && html.includes('href="物理演示.html#cyclo"'));
+  return 'phy-cyclo label/color/elec station/backlink ok';
 });
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 process.exit(fails ? 1 : 0);

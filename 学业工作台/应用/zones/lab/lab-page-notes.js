@@ -3,7 +3,7 @@
 if(!window.LabLiveNotes||!window.LabMethodData)return;
 var ROOTS=['view-phy','view-chem','view-bio','view-model'];
 var SUBJ={phy:'WL',chem:'HX',bio:'SW',model:'WL'};
-var mounted={};
+var inst=null;
 function visible(el){if(!el)return false;var cs=getComputedStyle(el);return cs.display!=='none'&&cs.visibility!=='hidden'&&el.offsetWidth>0&&el.offsetHeight>0}
 function activeRoot(){for(var i=0;i<ROOTS.length;i++){var r=document.getElementById(ROOTS[i]);if(r&&visible(r))return r}return null}
 function activeSection(root){
@@ -13,7 +13,13 @@ function activeSection(root){
     if(!/^(phy|chem|bio)-[a-z0-9_]+$/.test(id))continue;
     if(id==='phy-exam'||el.querySelector('canvas')){if(visible(el)){if(!best||el.contains(best))best=el}}
   }
-  return best||root;
+  if(best)return best;
+  var kids=root.children;
+  for(var k=0;k<kids.length;k++){
+    var child=kids[k];
+    if(child.id&&/^(phy|chem|bio)-[a-z0-9_]+$/.test(child.id)&&visible(child))return child;
+  }
+  return root;
 }
 function txt(el){return el?String(el.textContent||'').replace(/\s+/g,' ').trim():''}
 function pickRows(sec){
@@ -51,42 +57,31 @@ function pickRows(sec){
   if(!rows.length)rows.push({k:'操作提示',v:'拖动画面手柄或调节控件，读数会同步显示'});
   return rows.slice(0,4);
 }
-function mountFor(sec){
-  var canvas=sec.querySelector('canvas');
-  var firstCard=sec.querySelector('.card');
-  var host=(firstCard&&visible(firstCard))?firstCard:(canvas&&(canvas.closest('.card')||canvas.closest('.canvas-wrap,.apparatus,.exam-stage,.eq-stage')||canvas.parentElement)||sec);
-  if(!host)return null;
-  if(getComputedStyle(host).position==='static')host.style.position='relative';
-  var wrap=host.querySelector(':scope > .canvas-wrap')||host.querySelector('.canvas-wrap');
-  var slot=(wrap&&wrap.parentElement===host)?wrap:null;
-  var id=sec.id||'root';
-  if(mounted[id]){
-    var el=mounted[id].el;
-    if(slot){if(el.previousElementSibling!==slot&&el.parentElement===host)host.insertBefore(el,slot.nextSibling);}
-    else if(el.parentElement!==host)host.appendChild(el);
-    return mounted[id];
-  }
-  var inst=window.LabLiveNotes.mount(host,{float:true,collapsed:false});
-  if(!inst)return null;
-  if(slot&&inst.el.parentElement===host)host.insertBefore(inst.el,slot.nextSibling);
-  mounted[id]=inst;
+function ensure(){
+  if(inst)return inst;
+  var dock=document.getElementById('labLiveNotesDock');
+  if(!dock){dock=document.createElement('div');dock.id='labLiveNotesDock';document.body.appendChild(dock)}
+  inst=window.LabLiveNotes.mount(dock,{float:true,fixed:true,collapsed:true,collapseKey:'labLiveNotesDockCollapsed',posKey:'labLiveNotesDockPos'});
   return inst;
 }
 function sync(){
-  var root=activeRoot();if(!root)return;
+  var root=activeRoot();
+  if(!root){if(inst&&inst.el)inst.el.hidden=true;return}
   var sec=activeSection(root);
+  if(!sec){if(inst&&inst.el)inst.el.hidden=true;return}
   var key=(sec.id||'').replace(/^(phy|chem|bio)-/,'')||'lab';
-  var subject=sec.id.split('-')[0];
+  var subject=sec.id.indexOf('view-')===0?root.id.replace(/^view-/,''):sec.id.split('-')[0];
   if(root.id==='view-model'){
     sec=root;subject='model';
     key=decodeURIComponent((location.hash||'').replace(/^#/,'').split('@')[0])||'model';
   }
-  var inst=mountFor(sec);
-  if(!inst)return;
+  var note=ensure();
+  if(!note)return;
+  note.el.hidden=false;
   var title='实时便签 · '+(subject==='model'?'模型':SUBJ[subject]==='WL'?'物理':SUBJ[subject]==='HX'?'化学':'生物');
   var methods=key==='exam'?window.LabMethodData.forExam(SUBJ[subject],'',txt(sec.querySelector('h2,h3')))
     :window.LabMethodData.forKey(key);
-  inst.update({title:title,rows:pickRows(sec),curve:null,methods:methods});
+  note.update({title:title,rows:pickRows(sec),curve:null,methods:methods});
 }
 var timer=0;
 function schedule(){clearTimeout(timer);timer=setTimeout(sync,80)}
@@ -96,5 +91,5 @@ window.addEventListener('lab-base-change',schedule);
 window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(sync,180)});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){sync();setInterval(sync,800)});
 else{sync();setInterval(sync,800)}
-window.LabPageNotes={version:'1.0.0',sync:sync};
+window.LabPageNotes={version:'1.1.1',sync:sync};
 })();

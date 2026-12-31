@@ -4,7 +4,7 @@
   'use strict';
   var API = root.LabUnits;
   if(!API){ return; }
-  var VERSION = '1.8.0';
+  var VERSION = '1.9.0';
   var LS_PREFIX = 'wb-lab-units-v1:';
   var state = {subject:'bio', recipe:'', counts:{}, compares:{}, quiz:{}, checked:false, bridgeMsg:''};
   var SUBJECT_CODE = {bio:'SW', chem:'HX', phy:'WL', math:'SX'};
@@ -15,7 +15,7 @@
       if(recipe && recipe.linkTab==='incline') return 'mech';
       if(recipe && recipe.linkTab==='spring') return 'mech';
       if(recipe && recipe.kind==='mech') return 'mech';
-      if(recipe && (recipe.linkTab==='circuit'||recipe.linkTab==='em'||recipe.linkTab==='lenz'||recipe.linkTab==='ac'||recipe.linkTab==='transformer'||recipe.linkTab==='osc'||recipe.linkTab==='comm')) return 'elec';
+      if(recipe && (recipe.linkTab==='circuit'||recipe.linkTab==='em'||recipe.linkTab==='lenz'||recipe.linkTab==='ac'||recipe.linkTab==='transformer'||recipe.linkTab==='osc'||recipe.linkTab==='comm'||recipe.linkTab==='cyclo')) return 'elec';
       var sid=recipe && recipe.slots ? recipe.slots.some(function(s){ return /^phy-(incline|cart|ticker|tape|weight|spring)$/.test(s.unit); }) : false;
       return sid?'mech':'elec';
     }

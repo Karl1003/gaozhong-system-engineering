@@ -1,0 +1,4504 @@
+{
+  "pages": {
+    "phy": {
+      "exists": true,
+      "subject": "phy",
+      "activeBook": "p1",
+      "books": [
+        {
+          "id": "p1",
+          "name": "必修一",
+          "count": 6,
+          "on": true
+        },
+        {
+          "id": "p2",
+          "name": "必修二",
+          "count": 2,
+          "on": false
+        },
+        {
+          "id": "p3",
+          "name": "必修三",
+          "count": 2,
+          "on": false
+        },
+        {
+          "id": "x1",
+          "name": "选择性必修一",
+          "count": 3,
+          "on": false
+        },
+        {
+          "id": "x2",
+          "name": "选择性必修二",
+          "count": 8,
+          "on": false
+        },
+        {
+          "id": "x3",
+          "name": "选择性必修三",
+          "count": 1,
+          "on": false
+        },
+        {
+          "id": "zh",
+          "name": "综合",
+          "count": 6,
+          "on": false
+        }
+      ],
+      "groups": {
+        "p1": {
+          "hidden": false,
+          "cards": [
+            {
+              "key": "incline",
+              "title": "斜面小车",
+              "tag": "力学",
+              "meta": "第四章 运动和力的关系 · 探究加速度与力、质量的关系",
+              "on": true,
+              "visible": true
+            },
+            {
+              "key": "spring",
+              "title": "探究弹簧形变",
+              "tag": "力学",
+              "meta": "第三章 相互作用——力 · 探究弹簧弹力与形变量的关系",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "equilibrium",
+              "title": "共点力动态平衡",
+              "tag": "力学",
+              "meta": "第三章 相互作用——力 · 共点力的平衡",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "wl-kinematics",
+              "title": "纸带 · 匀变速",
+              "tag": "运动学 · 切片",
+              "meta": "第一—二章 运动的描述与匀变速直线运动 · 3 个切片",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "wl-b2",
+              "title": "弹簧 · 摩擦力",
+              "tag": "力学 · 切片",
+              "meta": "第三章 相互作用——力 · 2 个切片",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "wl-b3",
+              "title": "力的合成 · 牛顿第二定律 · 超失重",
+              "tag": "力学 · 切片",
+              "meta": "第三—四章 相互作用与运动和力的关系 · 3 个切片",
+              "on": false,
+              "visible": true
+            }
+          ]
+        },
+        "p2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "projectile",
+              "title": "探究平抛运动",
+              "tag": "运动学",
+              "meta": "第五章 抛体运动 · 探究平抛运动的特点",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b4",
+              "title": "平抛 · 向心力 · 机械能",
+              "tag": "力学 · 切片",
+              "meta": "第五、六、八章 平抛、圆周运动与机械能 · 3 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "p3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "circuit",
+              "title": "电路 · 欧姆定律",
+              "tag": "电学",
+              "meta": "第十一章 电路及其应用 · 欧姆定律",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b6",
+              "title": "电容 · 电阻率 · 电表 · 电动势",
+              "tag": "电学 · 切片",
+              "meta": "第十—十二章 静电场中的能量与电路 · 4 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "pendulum",
+              "title": "单摆测重力加速度",
+              "tag": "振动",
+              "meta": "第二章 机械振动 · 用单摆测量重力加速度",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "lens",
+              "title": "凸透镜成像",
+              "tag": "光学",
+              "meta": "第四章 光 · 光学基础",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b5",
+              "title": "动量守恒 · 单摆测 g",
+              "tag": "力学 · 切片",
+              "meta": "第一—二章 动量守恒与机械振动 · 2 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "em",
+              "title": "电磁感应",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "lenz",
+              "title": "楞次定律 · 动态磁通",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "ac",
+              "title": "交变电流 · 交流发电机",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 交流发电机",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "transformer",
+              "title": "变压器与输电",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 变压器与远距离输电",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "osc",
+              "title": "电磁振荡 · 电磁波",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "comm",
+              "title": "无线电波的发射与接收",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "cyclo",
+              "title": "回旋加速器 · 洛伦兹力与现代科技",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b7",
+              "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
+              "tag": "跨册 · 切片",
+              "meta": "跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "wl-b8",
+              "title": "传感器 · 气体定律",
+              "tag": "跨册 · 切片",
+              "meta": "跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "zh": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "problem",
+              "title": "题图转模拟",
+              "tag": "工具",
+              "meta": "把力学题图转成受力与运动模拟",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "phy-exam",
+              "title": "教材核心实验台",
+              "tag": "全册",
+              "meta": "高考高频教材核心实验",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "graph",
+              "title": "运动与电磁图像",
+              "tag": "图像",
+              "meta": "跨册 · 运动图像与电磁图像",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "shuli",
+              "title": "数理深潜 · 函数×运动",
+              "tag": "数理",
+              "meta": "跨科 · 函数动态参数 × 运动图像联动",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "shuli-adv",
+              "title": "数理进阶 · 变换×追及",
+              "tag": "数理",
+              "meta": "跨科 · 函数变换 × 追及相遇",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "phy-tab-units",
+              "title": "最小单位与组装（物理）",
+              "tag": "工具",
+              "meta": "单位量纲与物理量组装",
+              "on": false,
+              "visible": false
+            }
+          ]
+        }
+      },
+      "title": "必修一 · 力学与运动学基础",
+      "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
+      "activeTabKey": "incline",
+      "scrollW": 1430,
+      "innerW": 1440,
+      "barRect": {
+        "w": 1170,
+        "h": 255
+      }
+    },
+    "chem": {
+      "exists": true,
+      "subject": "chem",
+      "activeBook": "h1",
+      "books": [
+        {
+          "id": "h1",
+          "name": "必修一",
+          "count": 4,
+          "on": true
+        },
+        {
+          "id": "hx1",
+          "name": "选择性必修一",
+          "count": 3,
+          "on": false
+        },
+        {
+          "id": "zh",
+          "name": "综合",
+          "count": 3,
+          "on": false
+        }
+      ],
+      "groups": {
+        "h1": {
+          "hidden": false,
+          "cards": [
+            {
+              "key": "bench",
+              "title": "溶液混合演示",
+              "tag": "反应",
+              "meta": "第一章 物质及其变化 · 离子反应与典型反应",
+              "on": true,
+              "visible": true
+            },
+            {
+              "key": "co2",
+              "title": "制取 CO₂",
+              "tag": "气体制备",
+              "meta": "常见气体的实验室制法",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "prep",
+              "title": "配制溶液",
+              "tag": "定量实验",
+              "meta": "第二章 物质的量 · 配制一定物质的量浓度溶液",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "limit",
+              "title": "限量反应演示",
+              "tag": "化学计量",
+              "meta": "物质的量 · 化学方程式计算",
+              "on": false,
+              "visible": true
+            }
+          ]
+        },
+        "hx1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "titration",
+              "title": "中和滴定",
+              "tag": "定量实验",
+              "meta": "第三章 水溶液中的离子反应与平衡 · 酸碱中和滴定",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "electrochem",
+              "title": "原电池与电解池",
+              "tag": "电化学",
+              "meta": "第四章 化学反应与电能 · 原电池与电解池",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "planar",
+              "title": "速率与浓度曲线",
+              "tag": "反应原理",
+              "meta": "第二章 化学反应速率与化学平衡 · 速率与浓度曲线",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "zh": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "balance",
+              "title": "配平天平",
+              "tag": "工具",
+              "meta": "全高中 · 质量守恒与化学方程式配平",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "chem-exam",
+              "title": "教材核心实验台",
+              "tag": "全册",
+              "meta": "教材核心实验台",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "chem-tab-units",
+              "title": "最小单位与组装（化学）",
+              "tag": "工具",
+              "meta": "单位与物质的量组装",
+              "on": false,
+              "visible": false
+            }
+          ]
+        }
+      },
+      "title": "必修一 · 化学基础与定量实验",
+      "meta": "按课本分组 · 4 个实验 · 点击卡片切换",
+      "activeTabKey": "bench",
+      "scrollW": 1430,
+      "innerW": 1440,
+      "barRect": {
+        "w": 1170,
+        "h": 157
+      }
+    },
+    "bio": {
+      "exists": true,
+      "subject": "bio",
+      "activeBook": "s1",
+      "books": [
+        {
+          "id": "s1",
+          "name": "必修1",
+          "count": 6,
+          "on": true
+        },
+        {
+          "id": "sx1",
+          "name": "选择性必修1",
+          "count": 1,
+          "on": false
+        },
+        {
+          "id": "zh",
+          "name": "综合",
+          "count": 2,
+          "on": false
+        }
+      ],
+      "groups": {
+        "s1": {
+          "hidden": false,
+          "cards": [
+            {
+              "key": "microscope",
+              "title": "高倍显微镜",
+              "tag": "显微观察",
+              "meta": "第一章 走近细胞 · 用高倍显微镜观察多种细胞",
+              "on": true,
+              "visible": true
+            },
+            {
+              "key": "plasmolysis",
+              "title": "质壁分离与复原",
+              "tag": "探究·实践",
+              "meta": "第四章 细胞的物质输入和输出 · 探究植物细胞吸水和失水",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "transport",
+              "title": "跨膜运输",
+              "tag": "模型",
+              "meta": "第四章 细胞的物质输入和输出 · 跨膜运输",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "respiration",
+              "title": "酵母菌细胞呼吸",
+              "tag": "探究·实践",
+              "meta": "第五章 细胞的能量供应和利用 · 探究酵母菌细胞呼吸",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "pigments",
+              "title": "色素提取与分离",
+              "tag": "探究·实践",
+              "meta": "第五章 细胞的能量供应和利用 · 绿叶中色素的提取和分离",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "planar",
+              "title": "酶活性曲线",
+              "tag": "曲线",
+              "meta": "第五章 细胞的能量供应和利用 · 酶活性曲线",
+              "on": false,
+              "visible": true
+            }
+          ]
+        },
+        "sx1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "blood",
+              "title": "血型与输血",
+              "tag": "拓展",
+              "meta": "免疫血液学拓展 · ABO/Rh 血型与输血相容性",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "zh": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "units",
+              "title": "单位组装与对比",
+              "tag": "工具",
+              "meta": "单位组装与对比",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "bio-exam",
+              "title": "教材核心实验台",
+              "tag": "全册",
+              "meta": "教材核心实验台",
+              "on": false,
+              "visible": false
+            }
+          ]
+        }
+      },
+      "title": "必修1 · 细胞、代谢与显微实验",
+      "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
+      "activeTabKey": "microscope",
+      "scrollW": 1430,
+      "innerW": 1440,
+      "barRect": {
+        "w": 404,
+        "h": 487
+      }
+    },
+    "math": {
+      "exists": true,
+      "subject": "math",
+      "activeBook": "m1",
+      "books": [
+        {
+          "id": "m1",
+          "name": "必修一",
+          "count": 6,
+          "on": true
+        },
+        {
+          "id": "m2",
+          "name": "必修二",
+          "count": 5,
+          "on": false
+        },
+        {
+          "id": "mx1",
+          "name": "选择性必修一",
+          "count": 3,
+          "on": false
+        },
+        {
+          "id": "mx2",
+          "name": "选择性必修二",
+          "count": 2,
+          "on": false
+        },
+        {
+          "id": "mx3",
+          "name": "选择性必修三",
+          "count": 9,
+          "on": false
+        },
+        {
+          "id": "zh",
+          "name": "综合",
+          "count": 2,
+          "on": false
+        }
+      ],
+      "groups": {
+        "m1": {
+          "hidden": false,
+          "cards": [
+            {
+              "key": "func",
+              "title": "函数图像与变换",
+              "tag": "函数",
+              "meta": "第三章—四章 函数的概念、性质与指数对数函数 · 图像与变换",
+              "on": true,
+              "visible": true
+            },
+            {
+              "key": "mathTabFamily",
+              "title": "函数家族与层级",
+              "tag": "函数",
+              "meta": "第三章—四章 函数家族、性质与层级",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "explog",
+              "title": "指数函数与对数函数",
+              "tag": "函数",
+              "meta": "第四章 指数函数与对数函数",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "zero",
+              "title": "函数零点与二分法",
+              "tag": "函数",
+              "meta": "第四章 函数的应用（二）· 零点与二分法",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "ineq",
+              "title": "基本不等式与均值链",
+              "tag": "不等式",
+              "meta": "第二章 一元二次函数、方程和不等式 · 基本不等式",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "trig",
+              "title": "单位圆与三角函数",
+              "tag": "三角",
+              "meta": "第五章 三角函数 · 单位圆与三角函数",
+              "on": false,
+              "visible": true
+            }
+          ]
+        },
+        "m2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "vector",
+              "title": "平面向量与数量积",
+              "tag": "向量",
+              "meta": "第六章 平面向量及其应用 · 向量的数量积",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "triangle",
+              "title": "解三角形与正余弦定理",
+              "tag": "三角",
+              "meta": "第六章 平面向量及其应用 · 解三角形",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "complex",
+              "title": "复数与复平面",
+              "tag": "复数",
+              "meta": "第七章 复数 · 复平面",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "solid",
+              "title": "立体几何与 2.5D 投影",
+              "tag": "立体几何",
+              "meta": "第八章 立体几何初步 · 2.5D 投影",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "stats",
+              "title": "频率分布直方图与统计",
+              "tag": "统计",
+              "meta": "第九章 统计 · 频率分布直方图",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "mx1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "ellipse",
+              "title": "椭圆定义与离心率",
+              "tag": "解析几何",
+              "meta": "第三章 圆锥曲线的方程 · 椭圆",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "hyper",
+              "title": "双曲线与渐近线",
+              "tag": "解析几何",
+              "meta": "第三章 圆锥曲线的方程 · 双曲线",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "parabola",
+              "title": "抛物线与焦点准线",
+              "tag": "解析几何",
+              "meta": "第三章 圆锥曲线的方程 · 抛物线",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "mx2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "seq",
+              "title": "数列与求和",
+              "tag": "数列",
+              "meta": "第四章 数列 · 数列与求和",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "deriv",
+              "title": "导数与单调性",
+              "tag": "导数",
+              "meta": "第五章 一元函数的导数及其应用 · 单调性",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "mx3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "binomial",
+              "title": "计数原理与二项式定理",
+              "tag": "计数原理",
+              "meta": "第六章 计数原理 · 二项式定理",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "perm",
+              "title": "排列与组合",
+              "tag": "计数原理",
+              "meta": "第六章 计数原理 · 排列与组合",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "prob",
+              "title": "二项分布与概率",
+              "tag": "概率统计",
+              "meta": "第七章 随机变量及其分布 · 二项分布",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "hypergeo",
+              "title": "超几何分布与不放回抽样",
+              "tag": "概率统计",
+              "meta": "第七章 随机变量及其分布 · 超几何分布",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "condprob",
+              "title": "条件概率与事件独立性",
+              "tag": "概率统计",
+              "meta": "第七章 随机变量及其分布 · 条件概率与独立性",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "bayes",
+              "title": "全概率公式与贝叶斯公式",
+              "tag": "概率统计",
+              "meta": "第七章 随机变量及其分布 · 全概率与贝叶斯公式",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "normal",
+              "title": "正态分布与 3σ 原则",
+              "tag": "概率统计",
+              "meta": "第七章 随机变量及其分布 · 正态分布",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "indep",
+              "title": "独立性检验与列联表",
+              "tag": "统计",
+              "meta": "第八章 成对数据的统计分析 · 独立性检验",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "regression",
+              "title": "线性回归与最小二乘",
+              "tag": "统计",
+              "meta": "第八章 成对数据的统计分析 · 线性回归与最小二乘",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "zh": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "mathTabShuli",
+              "title": "数理深潜 · 函数×运动",
+              "tag": "数理",
+              "meta": "跨科 · 函数动态参数 × 运动图像联动",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "mathTabAdv",
+              "title": "数理进阶 · 变换×追及",
+              "tag": "数理",
+              "meta": "跨科 · 函数变换 × 追及相遇",
+              "on": false,
+              "visible": false
+            }
+          ]
+        }
+      },
+      "title": "必修一 · 函数、三角与不等式",
+      "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
+      "activeTabKey": "func",
+      "scrollW": 1430,
+      "innerW": 1440,
+      "barRect": {
+        "w": 1170,
+        "h": 239
+      }
+    }
+  },
+  "actions": {
+    "phyBookP2": 1,
+    "phyAfterP2Book": {
+      "exists": true,
+      "subject": "phy",
+      "activeBook": "p2",
+      "books": [
+        {
+          "id": "p1",
+          "name": "必修一",
+          "count": 6,
+          "on": false
+        },
+        {
+          "id": "p2",
+          "name": "必修二",
+          "count": 2,
+          "on": true
+        },
+        {
+          "id": "p3",
+          "name": "必修三",
+          "count": 2,
+          "on": false
+        },
+        {
+          "id": "x1",
+          "name": "选择性必修一",
+          "count": 3,
+          "on": false
+        },
+        {
+          "id": "x2",
+          "name": "选择性必修二",
+          "count": 8,
+          "on": false
+        },
+        {
+          "id": "x3",
+          "name": "选择性必修三",
+          "count": 1,
+          "on": false
+        },
+        {
+          "id": "zh",
+          "name": "综合",
+          "count": 6,
+          "on": false
+        }
+      ],
+      "groups": {
+        "p1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "incline",
+              "title": "斜面小车",
+              "tag": "力学",
+              "meta": "第四章 运动和力的关系 · 探究加速度与力、质量的关系",
+              "on": true,
+              "visible": false
+            },
+            {
+              "key": "spring",
+              "title": "探究弹簧形变",
+              "tag": "力学",
+              "meta": "第三章 相互作用——力 · 探究弹簧弹力与形变量的关系",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "equilibrium",
+              "title": "共点力动态平衡",
+              "tag": "力学",
+              "meta": "第三章 相互作用——力 · 共点力的平衡",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-kinematics",
+              "title": "纸带 · 匀变速",
+              "tag": "运动学 · 切片",
+              "meta": "第一—二章 运动的描述与匀变速直线运动 · 3 个切片",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b2",
+              "title": "弹簧 · 摩擦力",
+              "tag": "力学 · 切片",
+              "meta": "第三章 相互作用——力 · 2 个切片",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b3",
+              "title": "力的合成 · 牛顿第二定律 · 超失重",
+              "tag": "力学 · 切片",
+              "meta": "第三—四章 相互作用与运动和力的关系 · 3 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "p2": {
+          "hidden": false,
+          "cards": [
+            {
+              "key": "projectile",
+              "title": "探究平抛运动",
+              "tag": "运动学",
+              "meta": "第五章 抛体运动 · 探究平抛运动的特点",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "wl-b4",
+              "title": "平抛 · 向心力 · 机械能",
+              "tag": "力学 · 切片",
+              "meta": "第五、六、八章 平抛、圆周运动与机械能 · 3 个切片",
+              "on": false,
+              "visible": true
+            }
+          ]
+        },
+        "p3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "circuit",
+              "title": "电路 · 欧姆定律",
+              "tag": "电学",
+              "meta": "第十一章 电路及其应用 · 欧姆定律",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b6",
+              "title": "电容 · 电阻率 · 电表 · 电动势",
+              "tag": "电学 · 切片",
+              "meta": "第十—十二章 静电场中的能量与电路 · 4 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "pendulum",
+              "title": "单摆测重力加速度",
+              "tag": "振动",
+              "meta": "第二章 机械振动 · 用单摆测量重力加速度",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "lens",
+              "title": "凸透镜成像",
+              "tag": "光学",
+              "meta": "第四章 光 · 光学基础",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b5",
+              "title": "动量守恒 · 单摆测 g",
+              "tag": "力学 · 切片",
+              "meta": "第一—二章 动量守恒与机械振动 · 2 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "em",
+              "title": "电磁感应",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "lenz",
+              "title": "楞次定律 · 动态磁通",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "ac",
+              "title": "交变电流 · 交流发电机",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 交流发电机",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "transformer",
+              "title": "变压器与输电",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 变压器与远距离输电",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "osc",
+              "title": "电磁振荡 · 电磁波",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "comm",
+              "title": "无线电波的发射与接收",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "cyclo",
+              "title": "回旋加速器 · 洛伦兹力与现代科技",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b7",
+              "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
+              "tag": "跨册 · 切片",
+              "meta": "跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "wl-b8",
+              "title": "传感器 · 气体定律",
+              "tag": "跨册 · 切片",
+              "meta": "跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "zh": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "problem",
+              "title": "题图转模拟",
+              "tag": "工具",
+              "meta": "把力学题图转成受力与运动模拟",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "phy-exam",
+              "title": "教材核心实验台",
+              "tag": "全册",
+              "meta": "高考高频教材核心实验",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "graph",
+              "title": "运动与电磁图像",
+              "tag": "图像",
+              "meta": "跨册 · 运动图像与电磁图像",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "shuli",
+              "title": "数理深潜 · 函数×运动",
+              "tag": "数理",
+              "meta": "跨科 · 函数动态参数 × 运动图像联动",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "shuli-adv",
+              "title": "数理进阶 · 变换×追及",
+              "tag": "数理",
+              "meta": "跨科 · 函数变换 × 追及相遇",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "phy-tab-units",
+              "title": "最小单位与组装（物理）",
+              "tag": "工具",
+              "meta": "单位量纲与物理量组装",
+              "on": false,
+              "visible": false
+            }
+          ]
+        }
+      },
+      "title": "必修二 · 曲线运动与机械能",
+      "meta": "按课本分组 · 2 个实验 · 点击卡片切换",
+      "activeTabKey": "incline",
+      "scrollW": 1430,
+      "innerW": 1440,
+      "barRect": {
+        "w": 1170,
+        "h": 173
+      },
+      "activeExperimentKept": "incline"
+    },
+    "phyProjectile": {
+      "snap": {
+        "exists": true,
+        "subject": "phy",
+        "activeBook": "p2",
+        "books": [
+          {
+            "id": "p1",
+            "name": "必修一",
+            "count": 6,
+            "on": false
+          },
+          {
+            "id": "p2",
+            "name": "必修二",
+            "count": 2,
+            "on": true
+          },
+          {
+            "id": "p3",
+            "name": "必修三",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "x1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": false
+          },
+          {
+            "id": "x2",
+            "name": "选择性必修二",
+            "count": 8,
+            "on": false
+          },
+          {
+            "id": "x3",
+            "name": "选择性必修三",
+            "count": 1,
+            "on": false
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 6,
+            "on": false
+          }
+        ],
+        "groups": {
+          "p1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "incline",
+                "title": "斜面小车",
+                "tag": "力学",
+                "meta": "第四章 运动和力的关系 · 探究加速度与力、质量的关系",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "spring",
+                "title": "探究弹簧形变",
+                "tag": "力学",
+                "meta": "第三章 相互作用——力 · 探究弹簧弹力与形变量的关系",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "equilibrium",
+                "title": "共点力动态平衡",
+                "tag": "力学",
+                "meta": "第三章 相互作用——力 · 共点力的平衡",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-kinematics",
+                "title": "纸带 · 匀变速",
+                "tag": "运动学 · 切片",
+                "meta": "第一—二章 运动的描述与匀变速直线运动 · 3 个切片",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b2",
+                "title": "弹簧 · 摩擦力",
+                "tag": "力学 · 切片",
+                "meta": "第三章 相互作用——力 · 2 个切片",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b3",
+                "title": "力的合成 · 牛顿第二定律 · 超失重",
+                "tag": "力学 · 切片",
+                "meta": "第三—四章 相互作用与运动和力的关系 · 3 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "p2": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "projectile",
+                "title": "探究平抛运动",
+                "tag": "运动学",
+                "meta": "第五章 抛体运动 · 探究平抛运动的特点",
+                "on": true,
+                "visible": true
+              },
+              {
+                "key": "wl-b4",
+                "title": "平抛 · 向心力 · 机械能",
+                "tag": "力学 · 切片",
+                "meta": "第五、六、八章 平抛、圆周运动与机械能 · 3 个切片",
+                "on": false,
+                "visible": true
+              }
+            ]
+          },
+          "p3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "circuit",
+                "title": "电路 · 欧姆定律",
+                "tag": "电学",
+                "meta": "第十一章 电路及其应用 · 欧姆定律",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b6",
+                "title": "电容 · 电阻率 · 电表 · 电动势",
+                "tag": "电学 · 切片",
+                "meta": "第十—十二章 静电场中的能量与电路 · 4 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "pendulum",
+                "title": "单摆测重力加速度",
+                "tag": "振动",
+                "meta": "第二章 机械振动 · 用单摆测量重力加速度",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "lens",
+                "title": "凸透镜成像",
+                "tag": "光学",
+                "meta": "第四章 光 · 光学基础",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b5",
+                "title": "动量守恒 · 单摆测 g",
+                "tag": "力学 · 切片",
+                "meta": "第一—二章 动量守恒与机械振动 · 2 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "em",
+                "title": "电磁感应",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "lenz",
+                "title": "楞次定律 · 动态磁通",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ac",
+                "title": "交变电流 · 交流发电机",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 交流发电机",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "transformer",
+                "title": "变压器与输电",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 变压器与远距离输电",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "osc",
+                "title": "电磁振荡 · 电磁波",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "comm",
+                "title": "无线电波的发射与接收",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "cyclo",
+                "title": "回旋加速器 · 洛伦兹力与现代科技",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b7",
+                "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
+                "tag": "跨册 · 切片",
+                "meta": "跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "wl-b8",
+                "title": "传感器 · 气体定律",
+                "tag": "跨册 · 切片",
+                "meta": "跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "zh": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "problem",
+                "title": "题图转模拟",
+                "tag": "工具",
+                "meta": "把力学题图转成受力与运动模拟",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "phy-exam",
+                "title": "教材核心实验台",
+                "tag": "全册",
+                "meta": "高考高频教材核心实验",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "graph",
+                "title": "运动与电磁图像",
+                "tag": "图像",
+                "meta": "跨册 · 运动图像与电磁图像",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "shuli",
+                "title": "数理深潜 · 函数×运动",
+                "tag": "数理",
+                "meta": "跨科 · 函数动态参数 × 运动图像联动",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "shuli-adv",
+                "title": "数理进阶 · 变换×追及",
+                "tag": "数理",
+                "meta": "跨科 · 函数变换 × 追及相遇",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "phy-tab-units",
+                "title": "最小单位与组装（物理）",
+                "tag": "工具",
+                "meta": "单位量纲与物理量组装",
+                "on": false,
+                "visible": false
+              }
+            ]
+          }
+        },
+        "title": "必修二 · 曲线运动与机械能",
+        "meta": "按课本分组 · 2 个实验 · 点击卡片切换",
+        "activeTabKey": "projectile",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 173
+        }
+      },
+      "panelVisible": true
+    },
+    "phyHiddenEm": {
+      "snap": {
+        "exists": true,
+        "subject": "phy",
+        "activeBook": "x2",
+        "books": [
+          {
+            "id": "p1",
+            "name": "必修一",
+            "count": 6,
+            "on": false
+          },
+          {
+            "id": "p2",
+            "name": "必修二",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "p3",
+            "name": "必修三",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "x1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": false
+          },
+          {
+            "id": "x2",
+            "name": "选择性必修二",
+            "count": 8,
+            "on": true
+          },
+          {
+            "id": "x3",
+            "name": "选择性必修三",
+            "count": 1,
+            "on": false
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 6,
+            "on": false
+          }
+        ],
+        "groups": {
+          "p1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "incline",
+                "title": "斜面小车",
+                "tag": "力学",
+                "meta": "第四章 运动和力的关系 · 探究加速度与力、质量的关系",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "spring",
+                "title": "探究弹簧形变",
+                "tag": "力学",
+                "meta": "第三章 相互作用——力 · 探究弹簧弹力与形变量的关系",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "equilibrium",
+                "title": "共点力动态平衡",
+                "tag": "力学",
+                "meta": "第三章 相互作用——力 · 共点力的平衡",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-kinematics",
+                "title": "纸带 · 匀变速",
+                "tag": "运动学 · 切片",
+                "meta": "第一—二章 运动的描述与匀变速直线运动 · 3 个切片",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b2",
+                "title": "弹簧 · 摩擦力",
+                "tag": "力学 · 切片",
+                "meta": "第三章 相互作用——力 · 2 个切片",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b3",
+                "title": "力的合成 · 牛顿第二定律 · 超失重",
+                "tag": "力学 · 切片",
+                "meta": "第三—四章 相互作用与运动和力的关系 · 3 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "p2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "projectile",
+                "title": "探究平抛运动",
+                "tag": "运动学",
+                "meta": "第五章 抛体运动 · 探究平抛运动的特点",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b4",
+                "title": "平抛 · 向心力 · 机械能",
+                "tag": "力学 · 切片",
+                "meta": "第五、六、八章 平抛、圆周运动与机械能 · 3 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "p3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "circuit",
+                "title": "电路 · 欧姆定律",
+                "tag": "电学",
+                "meta": "第十一章 电路及其应用 · 欧姆定律",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b6",
+                "title": "电容 · 电阻率 · 电表 · 电动势",
+                "tag": "电学 · 切片",
+                "meta": "第十—十二章 静电场中的能量与电路 · 4 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "pendulum",
+                "title": "单摆测重力加速度",
+                "tag": "振动",
+                "meta": "第二章 机械振动 · 用单摆测量重力加速度",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "lens",
+                "title": "凸透镜成像",
+                "tag": "光学",
+                "meta": "第四章 光 · 光学基础",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b5",
+                "title": "动量守恒 · 单摆测 g",
+                "tag": "力学 · 切片",
+                "meta": "第一—二章 动量守恒与机械振动 · 2 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x2": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "em",
+                "title": "电磁感应",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应",
+                "on": true,
+                "visible": true
+              },
+              {
+                "key": "lenz",
+                "title": "楞次定律 · 动态磁通",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "ac",
+                "title": "交变电流 · 交流发电机",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 交流发电机",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "transformer",
+                "title": "变压器与输电",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 变压器与远距离输电",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "osc",
+                "title": "电磁振荡 · 电磁波",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "comm",
+                "title": "无线电波的发射与接收",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "cyclo",
+                "title": "回旋加速器 · 洛伦兹力与现代科技",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "wl-b7",
+                "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
+                "tag": "跨册 · 切片",
+                "meta": "跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片",
+                "on": false,
+                "visible": true
+              }
+            ]
+          },
+          "x3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "wl-b8",
+                "title": "传感器 · 气体定律",
+                "tag": "跨册 · 切片",
+                "meta": "跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "zh": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "problem",
+                "title": "题图转模拟",
+                "tag": "工具",
+                "meta": "把力学题图转成受力与运动模拟",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "phy-exam",
+                "title": "教材核心实验台",
+                "tag": "全册",
+                "meta": "高考高频教材核心实验",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "graph",
+                "title": "运动与电磁图像",
+                "tag": "图像",
+                "meta": "跨册 · 运动图像与电磁图像",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "shuli",
+                "title": "数理深潜 · 函数×运动",
+                "tag": "数理",
+                "meta": "跨科 · 函数动态参数 × 运动图像联动",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "shuli-adv",
+                "title": "数理进阶 · 变换×追及",
+                "tag": "数理",
+                "meta": "跨科 · 函数变换 × 追及相遇",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "phy-tab-units",
+                "title": "最小单位与组装（物理）",
+                "tag": "工具",
+                "meta": "单位量纲与物理量组装",
+                "on": false,
+                "visible": false
+              }
+            ]
+          }
+        },
+        "title": "选择性必修二 · 电磁感应、交变电流与电磁波",
+        "meta": "按课本分组 · 8 个实验 · 点击卡片切换",
+        "activeTabKey": "em",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 255
+        }
+      },
+      "panelVisible": true,
+      "on": true
+    },
+    "phyZh": {
+      "exists": true,
+      "subject": "phy",
+      "activeBook": "zh",
+      "books": [
+        {
+          "id": "p1",
+          "name": "必修一",
+          "count": 6,
+          "on": false
+        },
+        {
+          "id": "p2",
+          "name": "必修二",
+          "count": 2,
+          "on": false
+        },
+        {
+          "id": "p3",
+          "name": "必修三",
+          "count": 2,
+          "on": false
+        },
+        {
+          "id": "x1",
+          "name": "选择性必修一",
+          "count": 3,
+          "on": false
+        },
+        {
+          "id": "x2",
+          "name": "选择性必修二",
+          "count": 8,
+          "on": false
+        },
+        {
+          "id": "x3",
+          "name": "选择性必修三",
+          "count": 1,
+          "on": false
+        },
+        {
+          "id": "zh",
+          "name": "综合",
+          "count": 6,
+          "on": true
+        }
+      ],
+      "groups": {
+        "p1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "incline",
+              "title": "斜面小车",
+              "tag": "力学",
+              "meta": "第四章 运动和力的关系 · 探究加速度与力、质量的关系",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "spring",
+              "title": "探究弹簧形变",
+              "tag": "力学",
+              "meta": "第三章 相互作用——力 · 探究弹簧弹力与形变量的关系",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "equilibrium",
+              "title": "共点力动态平衡",
+              "tag": "力学",
+              "meta": "第三章 相互作用——力 · 共点力的平衡",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-kinematics",
+              "title": "纸带 · 匀变速",
+              "tag": "运动学 · 切片",
+              "meta": "第一—二章 运动的描述与匀变速直线运动 · 3 个切片",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b2",
+              "title": "弹簧 · 摩擦力",
+              "tag": "力学 · 切片",
+              "meta": "第三章 相互作用——力 · 2 个切片",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b3",
+              "title": "力的合成 · 牛顿第二定律 · 超失重",
+              "tag": "力学 · 切片",
+              "meta": "第三—四章 相互作用与运动和力的关系 · 3 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "p2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "projectile",
+              "title": "探究平抛运动",
+              "tag": "运动学",
+              "meta": "第五章 抛体运动 · 探究平抛运动的特点",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b4",
+              "title": "平抛 · 向心力 · 机械能",
+              "tag": "力学 · 切片",
+              "meta": "第五、六、八章 平抛、圆周运动与机械能 · 3 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "p3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "circuit",
+              "title": "电路 · 欧姆定律",
+              "tag": "电学",
+              "meta": "第十一章 电路及其应用 · 欧姆定律",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b6",
+              "title": "电容 · 电阻率 · 电表 · 电动势",
+              "tag": "电学 · 切片",
+              "meta": "第十—十二章 静电场中的能量与电路 · 4 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "pendulum",
+              "title": "单摆测重力加速度",
+              "tag": "振动",
+              "meta": "第二章 机械振动 · 用单摆测量重力加速度",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "lens",
+              "title": "凸透镜成像",
+              "tag": "光学",
+              "meta": "第四章 光 · 光学基础",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b5",
+              "title": "动量守恒 · 单摆测 g",
+              "tag": "力学 · 切片",
+              "meta": "第一—二章 动量守恒与机械振动 · 2 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "em",
+              "title": "电磁感应",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应",
+              "on": true,
+              "visible": false
+            },
+            {
+              "key": "lenz",
+              "title": "楞次定律 · 动态磁通",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "ac",
+              "title": "交变电流 · 交流发电机",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 交流发电机",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "transformer",
+              "title": "变压器与输电",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 变压器与远距离输电",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "osc",
+              "title": "电磁振荡 · 电磁波",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "comm",
+              "title": "无线电波的发射与接收",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "cyclo",
+              "title": "回旋加速器 · 洛伦兹力与现代科技",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b7",
+              "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
+              "tag": "跨册 · 切片",
+              "meta": "跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "wl-b8",
+              "title": "传感器 · 气体定律",
+              "tag": "跨册 · 切片",
+              "meta": "跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "zh": {
+          "hidden": false,
+          "cards": [
+            {
+              "key": "problem",
+              "title": "题图转模拟",
+              "tag": "工具",
+              "meta": "把力学题图转成受力与运动模拟",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "phy-exam",
+              "title": "教材核心实验台",
+              "tag": "全册",
+              "meta": "高考高频教材核心实验",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "graph",
+              "title": "运动与电磁图像",
+              "tag": "图像",
+              "meta": "跨册 · 运动图像与电磁图像",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "shuli",
+              "title": "数理深潜 · 函数×运动",
+              "tag": "数理",
+              "meta": "跨科 · 函数动态参数 × 运动图像联动",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "shuli-adv",
+              "title": "数理进阶 · 变换×追及",
+              "tag": "数理",
+              "meta": "跨科 · 函数变换 × 追及相遇",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "phy-tab-units",
+              "title": "最小单位与组装（物理）",
+              "tag": "工具",
+              "meta": "单位量纲与物理量组装",
+              "on": false,
+              "visible": true
+            }
+          ]
+        }
+      },
+      "title": "综合 · 全册实验台、切片与跨科工具",
+      "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
+      "activeTabKey": "em",
+      "scrollW": 1430,
+      "innerW": 1440,
+      "barRect": {
+        "w": 1170,
+        "h": 243
+      }
+    },
+    "phyUnits": {
+      "snap": {
+        "exists": true,
+        "subject": "phy",
+        "activeBook": "zh",
+        "books": [
+          {
+            "id": "p1",
+            "name": "必修一",
+            "count": 6,
+            "on": false
+          },
+          {
+            "id": "p2",
+            "name": "必修二",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "p3",
+            "name": "必修三",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "x1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": false
+          },
+          {
+            "id": "x2",
+            "name": "选择性必修二",
+            "count": 8,
+            "on": false
+          },
+          {
+            "id": "x3",
+            "name": "选择性必修三",
+            "count": 1,
+            "on": false
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 6,
+            "on": true
+          }
+        ],
+        "groups": {
+          "p1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "incline",
+                "title": "斜面小车",
+                "tag": "力学",
+                "meta": "第四章 运动和力的关系 · 探究加速度与力、质量的关系",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "spring",
+                "title": "探究弹簧形变",
+                "tag": "力学",
+                "meta": "第三章 相互作用——力 · 探究弹簧弹力与形变量的关系",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "equilibrium",
+                "title": "共点力动态平衡",
+                "tag": "力学",
+                "meta": "第三章 相互作用——力 · 共点力的平衡",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-kinematics",
+                "title": "纸带 · 匀变速",
+                "tag": "运动学 · 切片",
+                "meta": "第一—二章 运动的描述与匀变速直线运动 · 3 个切片",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b2",
+                "title": "弹簧 · 摩擦力",
+                "tag": "力学 · 切片",
+                "meta": "第三章 相互作用——力 · 2 个切片",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b3",
+                "title": "力的合成 · 牛顿第二定律 · 超失重",
+                "tag": "力学 · 切片",
+                "meta": "第三—四章 相互作用与运动和力的关系 · 3 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "p2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "projectile",
+                "title": "探究平抛运动",
+                "tag": "运动学",
+                "meta": "第五章 抛体运动 · 探究平抛运动的特点",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b4",
+                "title": "平抛 · 向心力 · 机械能",
+                "tag": "力学 · 切片",
+                "meta": "第五、六、八章 平抛、圆周运动与机械能 · 3 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "p3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "circuit",
+                "title": "电路 · 欧姆定律",
+                "tag": "电学",
+                "meta": "第十一章 电路及其应用 · 欧姆定律",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b6",
+                "title": "电容 · 电阻率 · 电表 · 电动势",
+                "tag": "电学 · 切片",
+                "meta": "第十—十二章 静电场中的能量与电路 · 4 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "pendulum",
+                "title": "单摆测重力加速度",
+                "tag": "振动",
+                "meta": "第二章 机械振动 · 用单摆测量重力加速度",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "lens",
+                "title": "凸透镜成像",
+                "tag": "光学",
+                "meta": "第四章 光 · 光学基础",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b5",
+                "title": "动量守恒 · 单摆测 g",
+                "tag": "力学 · 切片",
+                "meta": "第一—二章 动量守恒与机械振动 · 2 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "em",
+                "title": "电磁感应",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "lenz",
+                "title": "楞次定律 · 动态磁通",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ac",
+                "title": "交变电流 · 交流发电机",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 交流发电机",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "transformer",
+                "title": "变压器与输电",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 变压器与远距离输电",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "osc",
+                "title": "电磁振荡 · 电磁波",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "comm",
+                "title": "无线电波的发射与接收",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "cyclo",
+                "title": "回旋加速器 · 洛伦兹力与现代科技",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b7",
+                "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
+                "tag": "跨册 · 切片",
+                "meta": "跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "wl-b8",
+                "title": "传感器 · 气体定律",
+                "tag": "跨册 · 切片",
+                "meta": "跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "zh": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "problem",
+                "title": "题图转模拟",
+                "tag": "工具",
+                "meta": "把力学题图转成受力与运动模拟",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "phy-exam",
+                "title": "教材核心实验台",
+                "tag": "全册",
+                "meta": "高考高频教材核心实验",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "graph",
+                "title": "运动与电磁图像",
+                "tag": "图像",
+                "meta": "跨册 · 运动图像与电磁图像",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "shuli",
+                "title": "数理深潜 · 函数×运动",
+                "tag": "数理",
+                "meta": "跨科 · 函数动态参数 × 运动图像联动",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "shuli-adv",
+                "title": "数理进阶 · 变换×追及",
+                "tag": "数理",
+                "meta": "跨科 · 函数变换 × 追及相遇",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "phy-tab-units",
+                "title": "最小单位与组装（物理）",
+                "tag": "工具",
+                "meta": "单位量纲与物理量组装",
+                "on": true,
+                "visible": true
+              }
+            ]
+          }
+        },
+        "title": "综合 · 全册实验台、切片与跨科工具",
+        "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
+        "activeTabKey": "phy-tab-units",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 243
+        }
+      },
+      "panelVisible": true,
+      "unitsOn": true
+    },
+    "phyHiddenWlb8": {
+      "snap": {
+        "exists": true,
+        "subject": "phy",
+        "activeBook": "x3",
+        "books": [
+          {
+            "id": "p1",
+            "name": "必修一",
+            "count": 6,
+            "on": false
+          },
+          {
+            "id": "p2",
+            "name": "必修二",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "p3",
+            "name": "必修三",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "x1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": false
+          },
+          {
+            "id": "x2",
+            "name": "选择性必修二",
+            "count": 8,
+            "on": false
+          },
+          {
+            "id": "x3",
+            "name": "选择性必修三",
+            "count": 1,
+            "on": true
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 6,
+            "on": false
+          }
+        ],
+        "groups": {
+          "p1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "incline",
+                "title": "斜面小车",
+                "tag": "力学",
+                "meta": "第四章 运动和力的关系 · 探究加速度与力、质量的关系",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "spring",
+                "title": "探究弹簧形变",
+                "tag": "力学",
+                "meta": "第三章 相互作用——力 · 探究弹簧弹力与形变量的关系",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "equilibrium",
+                "title": "共点力动态平衡",
+                "tag": "力学",
+                "meta": "第三章 相互作用——力 · 共点力的平衡",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-kinematics",
+                "title": "纸带 · 匀变速",
+                "tag": "运动学 · 切片",
+                "meta": "第一—二章 运动的描述与匀变速直线运动 · 3 个切片",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b2",
+                "title": "弹簧 · 摩擦力",
+                "tag": "力学 · 切片",
+                "meta": "第三章 相互作用——力 · 2 个切片",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b3",
+                "title": "力的合成 · 牛顿第二定律 · 超失重",
+                "tag": "力学 · 切片",
+                "meta": "第三—四章 相互作用与运动和力的关系 · 3 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "p2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "projectile",
+                "title": "探究平抛运动",
+                "tag": "运动学",
+                "meta": "第五章 抛体运动 · 探究平抛运动的特点",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b4",
+                "title": "平抛 · 向心力 · 机械能",
+                "tag": "力学 · 切片",
+                "meta": "第五、六、八章 平抛、圆周运动与机械能 · 3 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "p3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "circuit",
+                "title": "电路 · 欧姆定律",
+                "tag": "电学",
+                "meta": "第十一章 电路及其应用 · 欧姆定律",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b6",
+                "title": "电容 · 电阻率 · 电表 · 电动势",
+                "tag": "电学 · 切片",
+                "meta": "第十—十二章 静电场中的能量与电路 · 4 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "pendulum",
+                "title": "单摆测重力加速度",
+                "tag": "振动",
+                "meta": "第二章 机械振动 · 用单摆测量重力加速度",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "lens",
+                "title": "凸透镜成像",
+                "tag": "光学",
+                "meta": "第四章 光 · 光学基础",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b5",
+                "title": "动量守恒 · 单摆测 g",
+                "tag": "力学 · 切片",
+                "meta": "第一—二章 动量守恒与机械振动 · 2 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "em",
+                "title": "电磁感应",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "lenz",
+                "title": "楞次定律 · 动态磁通",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ac",
+                "title": "交变电流 · 交流发电机",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 交流发电机",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "transformer",
+                "title": "变压器与输电",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 变压器与远距离输电",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "osc",
+                "title": "电磁振荡 · 电磁波",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "comm",
+                "title": "无线电波的发射与接收",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "cyclo",
+                "title": "回旋加速器 · 洛伦兹力与现代科技",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "wl-b7",
+                "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
+                "tag": "跨册 · 切片",
+                "meta": "跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "x3": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "wl-b8",
+                "title": "传感器 · 气体定律",
+                "tag": "跨册 · 切片",
+                "meta": "跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片",
+                "on": true,
+                "visible": true
+              }
+            ]
+          },
+          "zh": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "problem",
+                "title": "题图转模拟",
+                "tag": "工具",
+                "meta": "把力学题图转成受力与运动模拟",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "phy-exam",
+                "title": "教材核心实验台",
+                "tag": "全册",
+                "meta": "高考高频教材核心实验",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "graph",
+                "title": "运动与电磁图像",
+                "tag": "图像",
+                "meta": "跨册 · 运动图像与电磁图像",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "shuli",
+                "title": "数理深潜 · 函数×运动",
+                "tag": "数理",
+                "meta": "跨科 · 函数动态参数 × 运动图像联动",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "shuli-adv",
+                "title": "数理进阶 · 变换×追及",
+                "tag": "数理",
+                "meta": "跨科 · 函数变换 × 追及相遇",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "phy-tab-units",
+                "title": "最小单位与组装（物理）",
+                "tag": "工具",
+                "meta": "单位量纲与物理量组装",
+                "on": false,
+                "visible": false
+              }
+            ]
+          }
+        },
+        "title": "选择性必修三 · 热学、原子与核",
+        "meta": "按课本分组 · 1 个实验 · 点击卡片切换",
+        "activeTabKey": "wl-b8",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 173
+        }
+      },
+      "panelVisible": true,
+      "on": true
+    },
+    "chemHiddenTitration": {
+      "snap": {
+        "exists": true,
+        "subject": "chem",
+        "activeBook": "hx1",
+        "books": [
+          {
+            "id": "h1",
+            "name": "必修一",
+            "count": 4,
+            "on": false
+          },
+          {
+            "id": "hx1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": true
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 3,
+            "on": false
+          }
+        ],
+        "groups": {
+          "h1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "bench",
+                "title": "溶液混合演示",
+                "tag": "反应",
+                "meta": "第一章 物质及其变化 · 离子反应与典型反应",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "co2",
+                "title": "制取 CO₂",
+                "tag": "气体制备",
+                "meta": "常见气体的实验室制法",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "prep",
+                "title": "配制溶液",
+                "tag": "定量实验",
+                "meta": "第二章 物质的量 · 配制一定物质的量浓度溶液",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "limit",
+                "title": "限量反应演示",
+                "tag": "化学计量",
+                "meta": "物质的量 · 化学方程式计算",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "hx1": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "titration",
+                "title": "中和滴定",
+                "tag": "定量实验",
+                "meta": "第三章 水溶液中的离子反应与平衡 · 酸碱中和滴定",
+                "on": true,
+                "visible": true
+              },
+              {
+                "key": "electrochem",
+                "title": "原电池与电解池",
+                "tag": "电化学",
+                "meta": "第四章 化学反应与电能 · 原电池与电解池",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "planar",
+                "title": "速率与浓度曲线",
+                "tag": "反应原理",
+                "meta": "第二章 化学反应速率与化学平衡 · 速率与浓度曲线",
+                "on": false,
+                "visible": true
+              }
+            ]
+          },
+          "zh": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "balance",
+                "title": "配平天平",
+                "tag": "工具",
+                "meta": "全高中 · 质量守恒与化学方程式配平",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "chem-exam",
+                "title": "教材核心实验台",
+                "tag": "全册",
+                "meta": "教材核心实验台",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "chem-tab-units",
+                "title": "最小单位与组装（化学）",
+                "tag": "工具",
+                "meta": "单位与物质的量组装",
+                "on": false,
+                "visible": false
+              }
+            ]
+          }
+        },
+        "title": "选择性必修一 · 反应速率、平衡与电化学",
+        "meta": "按课本分组 · 3 个实验 · 点击卡片切换",
+        "activeTabKey": "titration",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 157
+        }
+      },
+      "panelVisible": true,
+      "on": true
+    },
+    "chemUnits": {
+      "snap": {
+        "exists": true,
+        "subject": "chem",
+        "activeBook": "zh",
+        "books": [
+          {
+            "id": "h1",
+            "name": "必修一",
+            "count": 4,
+            "on": false
+          },
+          {
+            "id": "hx1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": false
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 3,
+            "on": true
+          }
+        ],
+        "groups": {
+          "h1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "bench",
+                "title": "溶液混合演示",
+                "tag": "反应",
+                "meta": "第一章 物质及其变化 · 离子反应与典型反应",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "co2",
+                "title": "制取 CO₂",
+                "tag": "气体制备",
+                "meta": "常见气体的实验室制法",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "prep",
+                "title": "配制溶液",
+                "tag": "定量实验",
+                "meta": "第二章 物质的量 · 配制一定物质的量浓度溶液",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "limit",
+                "title": "限量反应演示",
+                "tag": "化学计量",
+                "meta": "物质的量 · 化学方程式计算",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "hx1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "titration",
+                "title": "中和滴定",
+                "tag": "定量实验",
+                "meta": "第三章 水溶液中的离子反应与平衡 · 酸碱中和滴定",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "electrochem",
+                "title": "原电池与电解池",
+                "tag": "电化学",
+                "meta": "第四章 化学反应与电能 · 原电池与电解池",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "planar",
+                "title": "速率与浓度曲线",
+                "tag": "反应原理",
+                "meta": "第二章 化学反应速率与化学平衡 · 速率与浓度曲线",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "zh": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "balance",
+                "title": "配平天平",
+                "tag": "工具",
+                "meta": "全高中 · 质量守恒与化学方程式配平",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "chem-exam",
+                "title": "教材核心实验台",
+                "tag": "全册",
+                "meta": "教材核心实验台",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "chem-tab-units",
+                "title": "最小单位与组装（化学）",
+                "tag": "工具",
+                "meta": "单位与物质的量组装",
+                "on": true,
+                "visible": true
+              }
+            ]
+          }
+        },
+        "title": "综合 · 全册实验台与工具",
+        "meta": "按课本分组 · 3 个实验 · 点击卡片切换",
+        "activeTabKey": "chem-tab-units",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 177
+        }
+      },
+      "panelVisible": true,
+      "unitsOn": true
+    },
+    "bioHiddenExam": {
+      "snap": {
+        "exists": true,
+        "subject": "bio",
+        "activeBook": "zh",
+        "books": [
+          {
+            "id": "s1",
+            "name": "必修1",
+            "count": 6,
+            "on": false
+          },
+          {
+            "id": "sx1",
+            "name": "选择性必修1",
+            "count": 1,
+            "on": false
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 2,
+            "on": true
+          }
+        ],
+        "groups": {
+          "s1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "microscope",
+                "title": "高倍显微镜",
+                "tag": "显微观察",
+                "meta": "第一章 走近细胞 · 用高倍显微镜观察多种细胞",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "plasmolysis",
+                "title": "质壁分离与复原",
+                "tag": "探究·实践",
+                "meta": "第四章 细胞的物质输入和输出 · 探究植物细胞吸水和失水",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "transport",
+                "title": "跨膜运输",
+                "tag": "模型",
+                "meta": "第四章 细胞的物质输入和输出 · 跨膜运输",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "respiration",
+                "title": "酵母菌细胞呼吸",
+                "tag": "探究·实践",
+                "meta": "第五章 细胞的能量供应和利用 · 探究酵母菌细胞呼吸",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "pigments",
+                "title": "色素提取与分离",
+                "tag": "探究·实践",
+                "meta": "第五章 细胞的能量供应和利用 · 绿叶中色素的提取和分离",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "planar",
+                "title": "酶活性曲线",
+                "tag": "曲线",
+                "meta": "第五章 细胞的能量供应和利用 · 酶活性曲线",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "sx1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "blood",
+                "title": "血型与输血",
+                "tag": "拓展",
+                "meta": "免疫血液学拓展 · ABO/Rh 血型与输血相容性",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "zh": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "units",
+                "title": "单位组装与对比",
+                "tag": "工具",
+                "meta": "单位组装与对比",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "bio-exam",
+                "title": "教材核心实验台",
+                "tag": "全册",
+                "meta": "教材核心实验台",
+                "on": true,
+                "visible": true
+              }
+            ]
+          }
+        },
+        "title": "综合 · 全册实验台与工具",
+        "meta": "按课本分组 · 2 个实验 · 点击卡片切换",
+        "activeTabKey": "bio-exam",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 422,
+          "h": 223
+        }
+      },
+      "panelVisible": true,
+      "on": true
+    },
+    "mathFamily": {
+      "snap": {
+        "exists": true,
+        "subject": "math",
+        "activeBook": "m1",
+        "books": [
+          {
+            "id": "m1",
+            "name": "必修一",
+            "count": 6,
+            "on": true
+          },
+          {
+            "id": "m2",
+            "name": "必修二",
+            "count": 5,
+            "on": false
+          },
+          {
+            "id": "mx1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": false
+          },
+          {
+            "id": "mx2",
+            "name": "选择性必修二",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "mx3",
+            "name": "选择性必修三",
+            "count": 9,
+            "on": false
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 2,
+            "on": false
+          }
+        ],
+        "groups": {
+          "m1": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "func",
+                "title": "函数图像与变换",
+                "tag": "函数",
+                "meta": "第三章—四章 函数的概念、性质与指数对数函数 · 图像与变换",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "mathTabFamily",
+                "title": "函数家族与层级",
+                "tag": "函数",
+                "meta": "第三章—四章 函数家族、性质与层级",
+                "on": true,
+                "visible": true
+              },
+              {
+                "key": "explog",
+                "title": "指数函数与对数函数",
+                "tag": "函数",
+                "meta": "第四章 指数函数与对数函数",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "zero",
+                "title": "函数零点与二分法",
+                "tag": "函数",
+                "meta": "第四章 函数的应用（二）· 零点与二分法",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "ineq",
+                "title": "基本不等式与均值链",
+                "tag": "不等式",
+                "meta": "第二章 一元二次函数、方程和不等式 · 基本不等式",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "trig",
+                "title": "单位圆与三角函数",
+                "tag": "三角",
+                "meta": "第五章 三角函数 · 单位圆与三角函数",
+                "on": false,
+                "visible": true
+              }
+            ]
+          },
+          "m2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "vector",
+                "title": "平面向量与数量积",
+                "tag": "向量",
+                "meta": "第六章 平面向量及其应用 · 向量的数量积",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "triangle",
+                "title": "解三角形与正余弦定理",
+                "tag": "三角",
+                "meta": "第六章 平面向量及其应用 · 解三角形",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "complex",
+                "title": "复数与复平面",
+                "tag": "复数",
+                "meta": "第七章 复数 · 复平面",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "solid",
+                "title": "立体几何与 2.5D 投影",
+                "tag": "立体几何",
+                "meta": "第八章 立体几何初步 · 2.5D 投影",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "stats",
+                "title": "频率分布直方图与统计",
+                "tag": "统计",
+                "meta": "第九章 统计 · 频率分布直方图",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "mx1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "ellipse",
+                "title": "椭圆定义与离心率",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 椭圆",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "hyper",
+                "title": "双曲线与渐近线",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 双曲线",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "parabola",
+                "title": "抛物线与焦点准线",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 抛物线",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "mx2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "seq",
+                "title": "数列与求和",
+                "tag": "数列",
+                "meta": "第四章 数列 · 数列与求和",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "deriv",
+                "title": "导数与单调性",
+                "tag": "导数",
+                "meta": "第五章 一元函数的导数及其应用 · 单调性",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "mx3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "binomial",
+                "title": "计数原理与二项式定理",
+                "tag": "计数原理",
+                "meta": "第六章 计数原理 · 二项式定理",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "perm",
+                "title": "排列与组合",
+                "tag": "计数原理",
+                "meta": "第六章 计数原理 · 排列与组合",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "prob",
+                "title": "二项分布与概率",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 二项分布",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "hypergeo",
+                "title": "超几何分布与不放回抽样",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 超几何分布",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "condprob",
+                "title": "条件概率与事件独立性",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 条件概率与独立性",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "bayes",
+                "title": "全概率公式与贝叶斯公式",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 全概率与贝叶斯公式",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "normal",
+                "title": "正态分布与 3σ 原则",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 正态分布",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "indep",
+                "title": "独立性检验与列联表",
+                "tag": "统计",
+                "meta": "第八章 成对数据的统计分析 · 独立性检验",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "regression",
+                "title": "线性回归与最小二乘",
+                "tag": "统计",
+                "meta": "第八章 成对数据的统计分析 · 线性回归与最小二乘",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "zh": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "mathTabShuli",
+                "title": "数理深潜 · 函数×运动",
+                "tag": "数理",
+                "meta": "跨科 · 函数动态参数 × 运动图像联动",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "mathTabAdv",
+                "title": "数理进阶 · 变换×追及",
+                "tag": "数理",
+                "meta": "跨科 · 函数变换 × 追及相遇",
+                "on": false,
+                "visible": false
+              }
+            ]
+          }
+        },
+        "title": "必修一 · 函数、三角与不等式",
+        "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
+        "activeTabKey": "mathTabFamily",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 239
+        }
+      },
+      "familyOn": true,
+      "activeModule": "math-family"
+    },
+    "mathHiddenSeq": {
+      "snap": {
+        "exists": true,
+        "subject": "math",
+        "activeBook": "mx2",
+        "books": [
+          {
+            "id": "m1",
+            "name": "必修一",
+            "count": 6,
+            "on": false
+          },
+          {
+            "id": "m2",
+            "name": "必修二",
+            "count": 5,
+            "on": false
+          },
+          {
+            "id": "mx1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": false
+          },
+          {
+            "id": "mx2",
+            "name": "选择性必修二",
+            "count": 2,
+            "on": true
+          },
+          {
+            "id": "mx3",
+            "name": "选择性必修三",
+            "count": 9,
+            "on": false
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 2,
+            "on": false
+          }
+        ],
+        "groups": {
+          "m1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "func",
+                "title": "函数图像与变换",
+                "tag": "函数",
+                "meta": "第三章—四章 函数的概念、性质与指数对数函数 · 图像与变换",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "mathTabFamily",
+                "title": "函数家族与层级",
+                "tag": "函数",
+                "meta": "第三章—四章 函数家族、性质与层级",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "explog",
+                "title": "指数函数与对数函数",
+                "tag": "函数",
+                "meta": "第四章 指数函数与对数函数",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "zero",
+                "title": "函数零点与二分法",
+                "tag": "函数",
+                "meta": "第四章 函数的应用（二）· 零点与二分法",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ineq",
+                "title": "基本不等式与均值链",
+                "tag": "不等式",
+                "meta": "第二章 一元二次函数、方程和不等式 · 基本不等式",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "trig",
+                "title": "单位圆与三角函数",
+                "tag": "三角",
+                "meta": "第五章 三角函数 · 单位圆与三角函数",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "m2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "vector",
+                "title": "平面向量与数量积",
+                "tag": "向量",
+                "meta": "第六章 平面向量及其应用 · 向量的数量积",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "triangle",
+                "title": "解三角形与正余弦定理",
+                "tag": "三角",
+                "meta": "第六章 平面向量及其应用 · 解三角形",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "complex",
+                "title": "复数与复平面",
+                "tag": "复数",
+                "meta": "第七章 复数 · 复平面",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "solid",
+                "title": "立体几何与 2.5D 投影",
+                "tag": "立体几何",
+                "meta": "第八章 立体几何初步 · 2.5D 投影",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "stats",
+                "title": "频率分布直方图与统计",
+                "tag": "统计",
+                "meta": "第九章 统计 · 频率分布直方图",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "mx1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "ellipse",
+                "title": "椭圆定义与离心率",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 椭圆",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "hyper",
+                "title": "双曲线与渐近线",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 双曲线",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "parabola",
+                "title": "抛物线与焦点准线",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 抛物线",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "mx2": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "seq",
+                "title": "数列与求和",
+                "tag": "数列",
+                "meta": "第四章 数列 · 数列与求和",
+                "on": true,
+                "visible": true
+              },
+              {
+                "key": "deriv",
+                "title": "导数与单调性",
+                "tag": "导数",
+                "meta": "第五章 一元函数的导数及其应用 · 单调性",
+                "on": false,
+                "visible": true
+              }
+            ]
+          },
+          "mx3": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "binomial",
+                "title": "计数原理与二项式定理",
+                "tag": "计数原理",
+                "meta": "第六章 计数原理 · 二项式定理",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "perm",
+                "title": "排列与组合",
+                "tag": "计数原理",
+                "meta": "第六章 计数原理 · 排列与组合",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "prob",
+                "title": "二项分布与概率",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 二项分布",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "hypergeo",
+                "title": "超几何分布与不放回抽样",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 超几何分布",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "condprob",
+                "title": "条件概率与事件独立性",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 条件概率与独立性",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "bayes",
+                "title": "全概率公式与贝叶斯公式",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 全概率与贝叶斯公式",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "normal",
+                "title": "正态分布与 3σ 原则",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 正态分布",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "indep",
+                "title": "独立性检验与列联表",
+                "tag": "统计",
+                "meta": "第八章 成对数据的统计分析 · 独立性检验",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "regression",
+                "title": "线性回归与最小二乘",
+                "tag": "统计",
+                "meta": "第八章 成对数据的统计分析 · 线性回归与最小二乘",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "zh": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "mathTabShuli",
+                "title": "数理深潜 · 函数×运动",
+                "tag": "数理",
+                "meta": "跨科 · 函数动态参数 × 运动图像联动",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "mathTabAdv",
+                "title": "数理进阶 · 变换×追及",
+                "tag": "数理",
+                "meta": "跨科 · 函数变换 × 追及相遇",
+                "on": false,
+                "visible": false
+              }
+            ]
+          }
+        },
+        "title": "选择性必修二 · 数列与导数",
+        "meta": "按课本分组 · 2 个实验 · 点击卡片切换",
+        "activeTabKey": "seq",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 157
+        }
+      },
+      "panelVisible": true,
+      "on": true
+    },
+    "mathHiddenBayes": {
+      "snap": {
+        "exists": true,
+        "subject": "math",
+        "activeBook": "mx3",
+        "books": [
+          {
+            "id": "m1",
+            "name": "必修一",
+            "count": 6,
+            "on": false
+          },
+          {
+            "id": "m2",
+            "name": "必修二",
+            "count": 5,
+            "on": false
+          },
+          {
+            "id": "mx1",
+            "name": "选择性必修一",
+            "count": 3,
+            "on": false
+          },
+          {
+            "id": "mx2",
+            "name": "选择性必修二",
+            "count": 2,
+            "on": false
+          },
+          {
+            "id": "mx3",
+            "name": "选择性必修三",
+            "count": 9,
+            "on": true
+          },
+          {
+            "id": "zh",
+            "name": "综合",
+            "count": 2,
+            "on": false
+          }
+        ],
+        "groups": {
+          "m1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "func",
+                "title": "函数图像与变换",
+                "tag": "函数",
+                "meta": "第三章—四章 函数的概念、性质与指数对数函数 · 图像与变换",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "mathTabFamily",
+                "title": "函数家族与层级",
+                "tag": "函数",
+                "meta": "第三章—四章 函数家族、性质与层级",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "explog",
+                "title": "指数函数与对数函数",
+                "tag": "函数",
+                "meta": "第四章 指数函数与对数函数",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "zero",
+                "title": "函数零点与二分法",
+                "tag": "函数",
+                "meta": "第四章 函数的应用（二）· 零点与二分法",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ineq",
+                "title": "基本不等式与均值链",
+                "tag": "不等式",
+                "meta": "第二章 一元二次函数、方程和不等式 · 基本不等式",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "trig",
+                "title": "单位圆与三角函数",
+                "tag": "三角",
+                "meta": "第五章 三角函数 · 单位圆与三角函数",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "m2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "vector",
+                "title": "平面向量与数量积",
+                "tag": "向量",
+                "meta": "第六章 平面向量及其应用 · 向量的数量积",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "triangle",
+                "title": "解三角形与正余弦定理",
+                "tag": "三角",
+                "meta": "第六章 平面向量及其应用 · 解三角形",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "complex",
+                "title": "复数与复平面",
+                "tag": "复数",
+                "meta": "第七章 复数 · 复平面",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "solid",
+                "title": "立体几何与 2.5D 投影",
+                "tag": "立体几何",
+                "meta": "第八章 立体几何初步 · 2.5D 投影",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "stats",
+                "title": "频率分布直方图与统计",
+                "tag": "统计",
+                "meta": "第九章 统计 · 频率分布直方图",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "mx1": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "ellipse",
+                "title": "椭圆定义与离心率",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 椭圆",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "hyper",
+                "title": "双曲线与渐近线",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 双曲线",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "parabola",
+                "title": "抛物线与焦点准线",
+                "tag": "解析几何",
+                "meta": "第三章 圆锥曲线的方程 · 抛物线",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "mx2": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "seq",
+                "title": "数列与求和",
+                "tag": "数列",
+                "meta": "第四章 数列 · 数列与求和",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "deriv",
+                "title": "导数与单调性",
+                "tag": "导数",
+                "meta": "第五章 一元函数的导数及其应用 · 单调性",
+                "on": false,
+                "visible": false
+              }
+            ]
+          },
+          "mx3": {
+            "hidden": false,
+            "cards": [
+              {
+                "key": "binomial",
+                "title": "计数原理与二项式定理",
+                "tag": "计数原理",
+                "meta": "第六章 计数原理 · 二项式定理",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "perm",
+                "title": "排列与组合",
+                "tag": "计数原理",
+                "meta": "第六章 计数原理 · 排列与组合",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "prob",
+                "title": "二项分布与概率",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 二项分布",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "hypergeo",
+                "title": "超几何分布与不放回抽样",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 超几何分布",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "condprob",
+                "title": "条件概率与事件独立性",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 条件概率与独立性",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "bayes",
+                "title": "全概率公式与贝叶斯公式",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 全概率与贝叶斯公式",
+                "on": true,
+                "visible": true
+              },
+              {
+                "key": "normal",
+                "title": "正态分布与 3σ 原则",
+                "tag": "概率统计",
+                "meta": "第七章 随机变量及其分布 · 正态分布",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "indep",
+                "title": "独立性检验与列联表",
+                "tag": "统计",
+                "meta": "第八章 成对数据的统计分析 · 独立性检验",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "regression",
+                "title": "线性回归与最小二乘",
+                "tag": "统计",
+                "meta": "第八章 成对数据的统计分析 · 线性回归与最小二乘",
+                "on": false,
+                "visible": true
+              }
+            ]
+          },
+          "zh": {
+            "hidden": true,
+            "cards": [
+              {
+                "key": "mathTabShuli",
+                "title": "数理深潜 · 函数×运动",
+                "tag": "数理",
+                "meta": "跨科 · 函数动态参数 × 运动图像联动",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "mathTabAdv",
+                "title": "数理进阶 · 变换×追及",
+                "tag": "数理",
+                "meta": "跨科 · 函数变换 × 追及相遇",
+                "on": false,
+                "visible": false
+              }
+            ]
+          }
+        },
+        "title": "选择性必修三 · 计数原理与概率统计",
+        "meta": "按课本分组 · 9 个实验 · 点击卡片切换",
+        "activeTabKey": "bayes",
+        "scrollW": 1430,
+        "innerW": 1440,
+        "barRect": {
+          "w": 1170,
+          "h": 289
+        }
+      },
+      "panelVisible": true,
+      "on": true
+    }
+  },
+  "responsive": {
+    "phyNarrow": {
+      "exists": true,
+      "subject": "phy",
+      "activeBook": "p1",
+      "books": [
+        {
+          "id": "p1",
+          "name": "必修一",
+          "count": 6,
+          "on": true
+        },
+        {
+          "id": "p2",
+          "name": "必修二",
+          "count": 2,
+          "on": false
+        },
+        {
+          "id": "p3",
+          "name": "必修三",
+          "count": 2,
+          "on": false
+        },
+        {
+          "id": "x1",
+          "name": "选择性必修一",
+          "count": 3,
+          "on": false
+        },
+        {
+          "id": "x2",
+          "name": "选择性必修二",
+          "count": 8,
+          "on": false
+        },
+        {
+          "id": "x3",
+          "name": "选择性必修三",
+          "count": 1,
+          "on": false
+        },
+        {
+          "id": "zh",
+          "name": "综合",
+          "count": 6,
+          "on": false
+        }
+      ],
+      "groups": {
+        "p1": {
+          "hidden": false,
+          "cards": [
+            {
+              "key": "incline",
+              "title": "斜面小车",
+              "tag": "力学",
+              "meta": "第四章 运动和力的关系 · 探究加速度与力、质量的关系",
+              "on": true,
+              "visible": true
+            },
+            {
+              "key": "spring",
+              "title": "探究弹簧形变",
+              "tag": "力学",
+              "meta": "第三章 相互作用——力 · 探究弹簧弹力与形变量的关系",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "equilibrium",
+              "title": "共点力动态平衡",
+              "tag": "力学",
+              "meta": "第三章 相互作用——力 · 共点力的平衡",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "wl-kinematics",
+              "title": "纸带 · 匀变速",
+              "tag": "运动学 · 切片",
+              "meta": "第一—二章 运动的描述与匀变速直线运动 · 3 个切片",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "wl-b2",
+              "title": "弹簧 · 摩擦力",
+              "tag": "力学 · 切片",
+              "meta": "第三章 相互作用——力 · 2 个切片",
+              "on": false,
+              "visible": true
+            },
+            {
+              "key": "wl-b3",
+              "title": "力的合成 · 牛顿第二定律 · 超失重",
+              "tag": "力学 · 切片",
+              "meta": "第三—四章 相互作用与运动和力的关系 · 3 个切片",
+              "on": false,
+              "visible": true
+            }
+          ]
+        },
+        "p2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "projectile",
+              "title": "探究平抛运动",
+              "tag": "运动学",
+              "meta": "第五章 抛体运动 · 探究平抛运动的特点",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b4",
+              "title": "平抛 · 向心力 · 机械能",
+              "tag": "力学 · 切片",
+              "meta": "第五、六、八章 平抛、圆周运动与机械能 · 3 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "p3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "circuit",
+              "title": "电路 · 欧姆定律",
+              "tag": "电学",
+              "meta": "第十一章 电路及其应用 · 欧姆定律",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b6",
+              "title": "电容 · 电阻率 · 电表 · 电动势",
+              "tag": "电学 · 切片",
+              "meta": "第十—十二章 静电场中的能量与电路 · 4 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x1": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "pendulum",
+              "title": "单摆测重力加速度",
+              "tag": "振动",
+              "meta": "第二章 机械振动 · 用单摆测量重力加速度",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "lens",
+              "title": "凸透镜成像",
+              "tag": "光学",
+              "meta": "第四章 光 · 光学基础",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b5",
+              "title": "动量守恒 · 单摆测 g",
+              "tag": "力学 · 切片",
+              "meta": "第一—二章 动量守恒与机械振动 · 2 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x2": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "em",
+              "title": "电磁感应",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "lenz",
+              "title": "楞次定律 · 动态磁通",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "ac",
+              "title": "交变电流 · 交流发电机",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 交流发电机",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "transformer",
+              "title": "变压器与输电",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 变压器与远距离输电",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "osc",
+              "title": "电磁振荡 · 电磁波",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "comm",
+              "title": "无线电波的发射与接收",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "cyclo",
+              "title": "回旋加速器 · 洛伦兹力与现代科技",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "wl-b7",
+              "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
+              "tag": "跨册 · 切片",
+              "meta": "跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "x3": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "wl-b8",
+              "title": "传感器 · 气体定律",
+              "tag": "跨册 · 切片",
+              "meta": "跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片",
+              "on": false,
+              "visible": false
+            }
+          ]
+        },
+        "zh": {
+          "hidden": true,
+          "cards": [
+            {
+              "key": "problem",
+              "title": "题图转模拟",
+              "tag": "工具",
+              "meta": "把力学题图转成受力与运动模拟",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "phy-exam",
+              "title": "教材核心实验台",
+              "tag": "全册",
+              "meta": "高考高频教材核心实验",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "graph",
+              "title": "运动与电磁图像",
+              "tag": "图像",
+              "meta": "跨册 · 运动图像与电磁图像",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "shuli",
+              "title": "数理深潜 · 函数×运动",
+              "tag": "数理",
+              "meta": "跨科 · 函数动态参数 × 运动图像联动",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "shuli-adv",
+              "title": "数理进阶 · 变换×追及",
+              "tag": "数理",
+              "meta": "跨科 · 函数变换 × 追及相遇",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "phy-tab-units",
+              "title": "最小单位与组装（物理）",
+              "tag": "工具",
+              "meta": "单位量纲与物理量组装",
+              "on": false,
+              "visible": false
+            }
+          ]
+        }
+      },
+      "title": "必修一 · 力学与运动学基础",
+      "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
+      "activeTabKey": "incline",
+      "scrollW": 390,
+      "innerW": 390,
+      "barRect": {
+        "w": 324,
+        "h": 596
+      }
+    }
+  },
+  "base": {
+    "coldlight": {
+      "dataBase": "coldlight",
+      "hasLabBase": "object",
+      "bookBg": "color(srgb 0.757569 0.842824 0.846274)",
+      "bookColor": "rgb(14, 36, 43)",
+      "bookRadius": "2px",
+      "cardBg": "color(srgb 0.755182 0.841457 0.844818 / 0.98)",
+      "cardColor": "rgb(14, 36, 43)",
+      "cardRadius": "2px"
+    },
+    "setSovietReturned": "undefined",
+    "soviet": {
+      "dataBase": "soviet",
+      "hasLabBase": "object",
+      "bookBg": "rgb(178, 58, 43)",
+      "bookColor": "rgb(247, 240, 221)",
+      "bookRadius": "0px",
+      "cardBg": "rgb(178, 58, 43)",
+      "cardColor": "rgb(247, 240, 221)",
+      "cardRadius": "0px"
+    },
+    "restored": {
+      "dataBase": "coldlight",
+      "hasLabBase": "object",
+      "bookBg": "color(srgb 0.757569 0.842824 0.846274)",
+      "bookColor": "rgb(14, 36, 43)",
+      "bookRadius": "2px",
+      "cardBg": "color(srgb 0.755182 0.841457 0.844818 / 0.98)",
+      "cardColor": "rgb(14, 36, 43)",
+      "cardRadius": "2px"
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "checks": {
+    "phyExists": true,
+    "phyBooks": true,
+    "phyCycloBooked": true,
+    "phyVisibleP1": true,
+    "phyCardMeta": true,
+    "phyDynamicInZh": true,
+    "phyBookFilterKeepsExperiment": true,
+    "phyProjectileClick": true,
+    "phyHiddenEmAutoSwitchesBook": true,
+    "phyUnitsWorksInZh": true,
+    "phyHiddenWlb8AutoSwitches": true,
+    "baseStylesDiffer": true,
+    "narrowPhyFits": true,
+    "chemBooks": true,
+    "chemHiddenTitration": true,
+    "chemUnitsKeepsBookTab": true,
+    "bioBooks": true,
+    "bioHiddenExam": true,
+    "mathBooks": true,
+    "mathFamily": true,
+    "mathHiddenSeq": true,
+    "mathHiddenBayes": true,
+    "noErrors": true
+  },
+  "pass": true
+}

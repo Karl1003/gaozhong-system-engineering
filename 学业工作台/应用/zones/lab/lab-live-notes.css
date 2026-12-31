@@ -1,8 +1,10 @@
 .lnote{position:relative;display:flex;flex-direction:column;gap:0;min-width:0;font-size:12px;line-height:1.55;color:var(--note-ink);background:linear-gradient(160deg,var(--note-bg) 0%,var(--note-bg2) 100%);border:1px solid var(--note-line);border-left:3px solid var(--note-teal);border-radius:10px;box-shadow:0 8px 20px color-mix(in srgb,var(--note-ink) 16%,transparent),inset 0 1px 0 color-mix(in srgb,var(--note-on) 55%,transparent);overflow:hidden}
+.lnote[hidden]{display:none}
 .lnote::after{content:"";position:absolute;right:0;bottom:0;width:14px;height:14px;background:linear-gradient(135deg,transparent 49%,var(--note-rule) 50%);opacity:.55;pointer-events:none}
 .lnote-head{display:flex;align-items:center;gap:6px;padding:7px 9px 6px;border-bottom:1px dashed var(--note-rule);background:color-mix(in srgb,var(--note-bg2) 72%,var(--note-bg))}
 .lnote-title{font-size:12.5px;letter-spacing:.02em;color:var(--note-ink2);white-space:nowrap}
 .lnote-tag{flex:1;min-width:0;font-size:10px;color:var(--note-ink5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnote-count{flex:none;font:10px Consolas,monospace;color:var(--note-ink6);background:color-mix(in srgb,var(--note-on) 42%,transparent);border:1px solid color-mix(in srgb,var(--note-rule) 70%,transparent);border-radius:999px;padding:0 5px;line-height:1.5}
 .lnote-fold{flex:none;border:1px solid var(--note-rule);background:color-mix(in srgb,var(--note-on) 45%,transparent);color:var(--note-ink4);border-radius:999px;padding:1px 7px;font-size:10.5px;line-height:1.5;cursor:pointer}
 .lnote-fold:hover{background:var(--note-bg);color:var(--note-ink2)}
 .lnote-fold:focus-visible{outline:2px solid var(--note-teal);outline-offset:1px}
@@ -24,6 +26,8 @@
 .lnote-row[data-tone="ok"] b{color:var(--note-teal-text)}
 .lnote-row[data-tone="warn"] b{color:var(--note-rust-text)}
 .lnote-row[data-tone="bad"] b{color:var(--note-rust-text)}
+.lnote-row.lnote-pop b{animation:lnotePop .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes lnotePop{0%{transform:translateY(2px) scale(.94);color:var(--note-teal-text)}100%{transform:none}}
 .lnote-empty{padding:4px 0;color:var(--note-ink5);font-size:11px}
 .lnote-curve{margin-top:6px;padding-top:5px;border-top:1px dotted color-mix(in srgb,var(--note-rule) 60%,transparent)}
 .lnote-curve svg{display:block;width:100%;height:56px;background:color-mix(in srgb,var(--note-on) 32%,transparent);border:1px solid color-mix(in srgb,var(--note-rule) 45%,transparent);border-radius:6px}
@@ -50,3 +54,37 @@
 html[data-base="soviet"] .lnote{border-radius:0;border-width:2px;border-left-width:5px;box-shadow:4px 4px 0 var(--note-ink)}
 html[data-base="soviet"] .lnote-fold,html[data-base="soviet"] .lnote-chip,html[data-base="soviet"] .lnote-curve svg,html[data-base="soviet"] .lnote-method-detail{border-radius:0}
 @media(max-width:640px){.lnote-float{margin-top:8px}.lnote-float .lnote-rows{grid-template-columns:minmax(0,1fr)}.lnote-float .lnote-row:nth-last-child(2){border-bottom:1px dotted color-mix(in srgb,var(--note-rule) 55%,transparent)}}
+
+.lnote-fixed{position:fixed;left:14px;bottom:82px;z-index:57;width:296px;max-width:calc(100vw - 28px);max-height:min(50vh,392px);margin:0;border-left-width:1px;border-radius:14px;transform:rotate(-.55deg);box-shadow:0 16px 38px rgba(0,0,0,.36),inset 0 1px 0 color-mix(in srgb,var(--note-on) 60%,transparent);transition:transform .18s ease,box-shadow .18s ease;animation:lnoteIn .32s cubic-bezier(.2,.8,.2,1)}
+.lnote-fixed:hover{transform:rotate(0deg) translateY(-2px);box-shadow:0 20px 44px rgba(0,0,0,.42),inset 0 1px 0 color-mix(in srgb,var(--note-on) 60%,transparent)}
+.lnote-fixed.dragging{transform:none;box-shadow:0 26px 56px rgba(0,0,0,.52),inset 0 1px 0 color-mix(in srgb,var(--note-on) 60%,transparent);transition:none;cursor:grabbing}
+.lnote-fixed::before{content:"";position:absolute;top:-8px;left:50%;width:62px;height:16px;transform:translateX(-50%) rotate(-2deg);background:color-mix(in srgb,var(--note-on) 58%,var(--note-bg));border-left:1px dashed color-mix(in srgb,var(--note-rule) 80%,transparent);border-right:1px dashed color-mix(in srgb,var(--note-rule) 80%,transparent);box-shadow:0 2px 5px rgba(0,0,0,.16);opacity:.8;pointer-events:none}
+@keyframes lnoteIn{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.lnote-fixed .lnote-head{cursor:grab;user-select:none;touch-action:none;padding:9px 10px 7px}
+.lnote-fixed .lnote-head:active{cursor:grabbing}
+.lnote-fixed .lnote-title{font-size:12.5px}
+.lnote-fixed .lnote-body{flex:1 1 auto;min-height:0;overflow:auto}
+.lnote-fixed .lnote-rows{grid-template-columns:minmax(0,1fr);gap:4px}
+.lnote-fixed .lnote-row:nth-last-child(2){border-bottom:1px dotted color-mix(in srgb,var(--note-rule) 55%,transparent)}
+.lnote-fixed .lnote-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center}
+.lnote-fixed .lnote-row b{max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnote-fixed .lnote-sec{padding:8px 10px 9px}
+.lnote-fixed.collapsed{border-radius:999px;max-height:none;overflow:hidden;transform:rotate(-.55deg)}
+.lnote-fixed.collapsed:hover{transform:rotate(0deg) translateY(-2px)}
+.lnote-fixed.collapsed::before{display:none}
+.lnote-fixed.collapsed .lnote-head{padding:5px 7px 5px 10px;gap:5px;border-bottom:0}
+.lnote-fixed.collapsed .lnote-title{font-size:12px}
+.lnote-fixed.collapsed .lnote-tag{display:none}
+.lnote-fixed.collapsed .lnote-count{font-size:9.5px;padding:0 5px}
+.lnote-fixed.collapsed .lnote-fold{width:18px;height:18px;padding:0;display:grid;place-items:center;line-height:1;font-size:11px;border-radius:50%}
+.lnote-fixed.collapsed .lnote-body{display:none}
+
+@media(max-width:720px){
+  .lnote-fixed{left:10px;right:auto;bottom:138px;width:min(300px,calc(100vw - 20px));max-height:min(52vh,360px);transform:none}
+  .lnote-fixed:hover{transform:none}
+  .lnote-fixed.collapsed{bottom:138px;width:auto;max-width:calc(100vw - 20px);transform:none}
+  .lnote-fixed.collapsed:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .lnote-fixed,.lnote-dot,.lnote-row.lnote-pop b{animation:none;transition:none}
+}

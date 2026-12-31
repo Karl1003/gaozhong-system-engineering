@@ -1,0 +1,223 @@
+{
+  "page": "物理演示.html#cyclo",
+  "checks": {
+    "hasPhyCyclo": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 766,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "回旋加速器 · 洛伦兹力与现代科技",
+      "meta": "第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器",
+      "activeBook": "x2"
+    },
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30,
+      "txt": "📌1/5认识 D 形盒与磁场▸第 1 / 5 步 · 已完成 0 / 5 步认识 D 形盒与磁场标",
+      "collapsed": true
+    },
+    "liveNote": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 162,
+      "h": 32,
+      "left": 14,
+      "bottom": 81,
+      "collapsed": true,
+      "title": "📌 实时 · 物理"
+    },
+    "reset": {
+      "particle": "proton",
+      "B": 1,
+      "R": 0.5,
+      "U": 100,
+      "state": "待启动",
+      "ek": "11.96 MeV",
+      "f": "15.25 MHz",
+      "trials": 2,
+      "saveMsg": "已复位到初始工况（质子 ¹H⁺、B=1.00 T、R=0.50 m、U=100 kV）。",
+      "playing": false,
+      "phase": 0
+    },
+    "csvLines": [
+      "次数,粒子,B/T,R/m,U/kV,f/MHz,T/ns,Ekmax/MeV,加速次数,回旋圈数,结论",
+      "1,质子 ¹H⁺,1.00,0.50,100,15.25,65.6,11.96,119,59.5,Ekmax 由 R、B 决定",
+      "2,α 粒子 ⁴He²⁺,2.00,0.50,100,15.25,65.6,47.84,239,119.5,Ekmax 由 R、B 决定"
+    ],
+    "switchAway": {
+      "cycloDisplay": "none",
+      "commOn": true,
+      "playing": false
+    },
+    "switchBack": {
+      "cycloDisplay": "block",
+      "tabOn": true,
+      "playing": false
+    }
+  },
+  "initial": {
+    "particle": "质子 ¹H⁺",
+    "f": "15.25 MHz",
+    "T": "65.6 ns",
+    "vmax": "4.79×10⁷ m/s",
+    "ek": "11.96 MeV",
+    "mk": "0 次 / 120 次",
+    "ekNow": "0.00 MeV",
+    "r": "0.000 m",
+    "v": "0 m/s",
+    "sync": "f_电 = f_回旋 = 15.25 MHz",
+    "state": "待启动",
+    "warn": "尚未启动：调节磁感应强度 B、D 形盒半径 R、加速电压 U 与粒子种类，点击「开始回旋加速」——粒子在窄缝被电场加速，进入 D 形盒后在匀强磁场中做半圆偏转，每半周再回到窄缝被加速一次。",
+    "formula": "f = qB/(2πm) = 15.25 MHz；T = 2πm/(qB) = 65.6 ns；vmax = qBR/m = 4.79×10⁷ m/s；Ekmax = q²B²R²/(2m) = 11.96 MeV",
+    "caption": "质子 ¹H⁺ · B=1.00 T · R=0.50 m · U=100 kV · f=15.25 MHz · Ekmax=11.96 MeV",
+    "conclusion": "回旋加速器靠窄缝交变电场加速、靠 D 形盒内匀强磁场偏转：粒子每穿过窄缝一次获得 qU 动能，每半周穿过一次；回旋周期 T=2πm/(qB) 与速度、半径无关，所以交变电源频率需等于回旋频率 f=15.25 MHz。质子 ¹H⁺ 在 B=1.00 T、R=0.50 m 时 vmax=4.79×10⁷ m/s，Ekmax=11.96 MeV；增大 U 到 100 kV 不改变 Ekmax（最大动能与加速电压 U 无关），只减少加速次数（本工况约穿过窄缝 120 次、回旋约 59.9 圈）。",
+    "bVal": "1.00 T",
+    "rVal": "0.50 m",
+    "uVal": "100 kV",
+    "pState": "proton",
+    "B": 1,
+    "R": 0.5,
+    "U": 100,
+    "started": false,
+    "playing": false,
+    "particleOn": true
+  },
+  "run": {
+    "playing": true,
+    "started": true,
+    "phase": 0.10052711993888463,
+    "runLabel": "⏸ 暂停回旋演示",
+    "state": "回旋中",
+    "warn": "回旋加速中：质子 ¹H⁺ 的回旋频率 f=qB/(2πm)=15.25 MHz，交变电源频率必须与它相同；每穿过窄缝一次获得 qU=100 keV 动能，半径 r=mv/(qB) 随速度增大，直到达到 D 形盒半径 R=0.50 m；最大动能 Ekmax=11.96 MeV，由 R、B 决定，与 U 无关。",
+    "mk": "12 次 / 120 次",
+    "ekNow": "1.19 MeV",
+    "r": "0.158 m",
+    "v": "1.51×10⁷ m/s"
+  },
+  "drag": {
+    "mid": {
+      "dragging": true,
+      "phase": 0.4989539748953974,
+      "playing": false,
+      "runLabel": "▶ 继续回旋演示"
+    },
+    "moved": {
+      "dragging": true,
+      "phase": 0.4989539748953974,
+      "ekNow": "5.93 MeV",
+      "mk": "59 次 / 120 次",
+      "r": "0.352 m",
+      "v": "3.37×10⁷ m/s",
+      "state": "回旋中"
+    },
+    "after": {
+      "dragging": false,
+      "phase": 0.4989539748953974,
+      "playing": false,
+      "runLabel": "▶ 继续回旋演示"
+    }
+  },
+  "alpha": {
+    "particle": "alpha",
+    "B": 2,
+    "R": 0.5,
+    "U": 100,
+    "particleLabel": "α 粒子 ⁴He²⁺",
+    "f": "15.25 MHz",
+    "T": "65.6 ns",
+    "vmax": "4.79×10⁷ m/s",
+    "ek": "47.84 MeV",
+    "mk": "0 次 / 240 次",
+    "state": "待启动",
+    "formula": "f = qB/(2πm) = 15.25 MHz；T = 2πm/(qB) = 65.6 ns；vmax = qBR/m = 4.79×10⁷ m/s；Ekmax = q²B²R²/(2m) = 47.84 MeV",
+    "caption": "α 粒子 ⁴He²⁺ · B=2.00 T · R=0.50 m · U=100 kV · f=15.25 MHz · Ekmax=47.84 MeV",
+    "conclusion": "回旋加速器靠窄缝交变电场加速、靠 D 形盒内匀强磁场偏转：粒子每穿过窄缝一次获得 qU 动能，每半周穿过一次；回旋周期 T=2πm/(qB) 与速度、半径无关，所以交变电源频率需等于回旋频率 f=15.25 MHz。α 粒子 ⁴He²⁺ 在 B=2.00 T、R=0.50 m 时 vmax=4.79×10⁷ m/s，Ekmax=47.84 MeV；增大 U 到 100 kV 不改变 Ekmax（最大动能与加速电压 U 无关），只减少加速次数（本工况约穿过窄缝 240 次、回旋约 119.8 圈）。",
+    "alphaOn": true,
+    "protonOn": false
+  },
+  "finish": {
+    "playing": false,
+    "started": true,
+    "phase": 1,
+    "state": "已引出",
+    "runLabel": "▶ 重新演示",
+    "warn": "粒子已到达 D 形盒边缘：vmax=4.79×10⁷ m/s，Ekmax=47.84 MeV；增大 B 或 R 可提高最大动能，增大 U 只减少加速次数。",
+    "caption": "α 粒子 ⁴He²⁺ · B=2.00 T · R=0.50 m · U=100 kV · f=15.25 MHz · Ekmax=47.84 MeV"
+  },
+  "trials": {
+    "count": "2 组",
+    "rowCount": 2,
+    "rows": [
+      [
+        "1",
+        "质子 ¹H⁺",
+        "1.00",
+        "0.50",
+        "100",
+        "15.25",
+        "65.6",
+        "11.96",
+        "119",
+        "59.5",
+        "Ekmax 由 R、B 决定"
+      ],
+      [
+        "2",
+        "α 粒子 ⁴He²⁺",
+        "2.00",
+        "0.50",
+        "100",
+        "15.25",
+        "65.6",
+        "47.84",
+        "239",
+        "119.5",
+        "Ekmax 由 R、B 决定"
+      ]
+    ],
+    "stateTrials": 2
+  },
+  "bridge": {
+    "msg": "已保存：粒子=质子 ¹H⁺；B=1.00 T；R=0.50 m；U=100 kV；f=15.25 MHz；T=65.6 ns；vmax=4.79×10⁷ m/s；Ekmax=11.96 MeV；加速次数约 120 次。已写入实验记录本与全真数据桥（来源「回旋加速器」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-cyclo",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "回旋加速器 · 洛伦兹力与现代科技（质子 ¹H⁺ · B=1.00 T · R=0.50 m）",
+      "summary": "粒子=质子 ¹H⁺；B=1.00 T；R=0.50 m；U=100 kV；f=15.25 MHz；T=65.6 ns；vmax=4.79×10⁷ m/s；Ekmax=11.96 MeV；加速次数约 120 次"
+    },
+    "snap": {
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-cyclo": 1
+      }
+    },
+    "nonModelNote": true
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 560,
+    "docW": 390,
+    "innerW": 390
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

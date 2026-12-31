@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="phy-lenz.css">
 <link rel="stylesheet" href="phy-osc.css">
 <link rel="stylesheet" href="phy-comm.css">
+<link rel="stylesheet" href="phy-cyclo.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -72,6 +73,7 @@
         <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
         <button class="subtab" data-phy="osc" role="tab" aria-selected="false">电磁振荡 · 电磁波</button>
 <button class="subtab" data-phy="comm" role="tab" aria-selected="false">无线电波的发射与接收</button>
+        <button class="subtab" data-phy="cyclo" role="tab" aria-selected="false">回旋加速器 · 洛伦兹力与现代科技</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
         <button class="subtab" data-phy="graph" role="tab" aria-selected="false">运动与电磁图像</button>
@@ -938,6 +940,105 @@
       </div>
       <p class="footer-note">说明：AM 已调波 s(t)=A[1+m·sin(2πf_m t)]cos(2πf_c t)，频带宽度 B=2f_m；FM 瞬时频率 f(t)=f_c+Δf·sin(2πf_m t)，近似带宽 B≈2(Δf+f_m)；λ=c/f_c 取真空光速 c=3×10⁸ m/s。为便于观察，画布中的高频载波与调频波形按示意比例压缩，实际调频广播使用 88–108 MHz 频段；调谐偏差在 ±2 kHz 内判为谐振锁定、2–15 kHz 为轻微失谐、超过 15 kHz 为失谐。模型用于理解无线电波的调制、调谐选台与解调原理，不替代真实射频测量。</p>
     </div>
+    <div id="phy-cyclo" style="display:none">
+      <div class="workflow" id="cyFlow" aria-label="回旋加速器实验流程">
+        <span class="flow-step on"><b>1</b>认识两个 D 形盒与垂直盒面向里的匀强磁场 B</span>
+        <span class="flow-step"><b>2</b>窄缝交变电场每半周加速一次，每穿过窄缝一次获得 qU 动能</span>
+        <span class="flow-step"><b>3</b>回旋周期 T=2πm/(qB) 与速度无关，电源频率须等于回旋频率</span>
+        <span class="flow-step"><b>4</b>半径 r=mv/(qB) 随速度增大，最大半径等于 D 形盒半径 R</span>
+        <span class="flow-step"><b>5</b>最大动能 Ekmax=q²B²R²/(2m)，与加速电压 U 无关</span>
+      </div>
+      <div class="apparatus-bar" aria-label="回旋加速器实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 4 A8 8 0 0 1 20 20 Z M20 4 A8 8 0 0 0 20 20 Z M20 2 L20 22" fill="none"/></svg><b>D 形盒</b>·两个半圆金属盒</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M8 8 L14 14 M14 8 L8 14 M26 8 L32 14 M32 8 L26 14 M17 4 L23 4 M17 20 L23 20" fill="none"/></svg><b>匀强磁场 B</b>·垂直盒面向里</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M3 12 C7 4 11 4 14 12 C17 20 21 20 24 12 C27 4 31 4 37 12" fill="none"/></svg><b>高频交变电源</b>·f_电=f_回旋</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="3"/><path d="M20 3 L20 7 M20 17 L20 21 M11 12 L15 12" fill="none"/></svg><b>离子源</b>·中心注入粒子</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M6 5 L12 19 M12 5 L6 19 M16 12 L34 12 M28 8 L34 12 L28 16" fill="none"/></svg><b>引出靶</b>·到达边缘引出</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap cy-canvas-wrap">
+            <canvas id="cyCanvas" aria-label="回旋加速器：两个 D 形盒、垂直盒面向里的匀强磁场、窄缝交变电场；粒子在盒内做半径逐渐增大的半圆运动，每半周在窄缝加速一次；底部进度条可拖动查看轨迹"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:#fbbf24"></i>粒子与当前半圈</span>
+              <span><i class="dot" style="background:#22d3ee"></i>螺旋轨迹 / 磁场 B（×向里）</span>
+              <span><i class="dot" style="background:#a78bfa"></i>D 形盒 1</span>
+              <span><i class="dot" style="background:#38bdf8"></i>D 形盒 2</span>
+              <span><i class="dot" style="background:#34d399"></i>同步锁定与能量进度</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 回旋加速器 D 形盒、窄缝电场与螺旋轨迹</b><span id="cyCaption">—</span></p>
+          <div class="metrics cy-metrics" style="margin-top:12px">
+            <div class="metric"><span>粒子</span><b id="cyMParticle">质子 ¹H⁺</b></div>
+            <div class="metric"><span>回旋频率 f</span><b id="cyMF">15.25 MHz</b></div>
+            <div class="metric"><span>回旋周期 T</span><b id="cyMT">65.6 ns</b></div>
+            <div class="metric"><span>最大速度 vmax</span><b id="cyMVmax">4.79×10⁷ m/s</b></div>
+            <div class="metric"><span>最大动能 Ekmax</span><b id="cyMEk">11.96 MeV</b></div>
+          </div>
+          <div class="metrics cy-metrics cy-metrics-2">
+            <div class="metric"><span>加速进度</span><b id="cyMK">0 次 / 120 次</b></div>
+            <div class="metric"><span>当前动能</span><b id="cyMEkNow">0.00 MeV</b></div>
+            <div class="metric"><span>当前半径 r</span><b id="cyMR">0.000 m</b></div>
+            <div class="metric"><span>当前速度 v</span><b id="cyMV">0 m/s</b></div>
+            <div class="metric"><span>同步状态</span><b id="cyMSync">f_电 = f_回旋 = 15.25 MHz</b></div>
+          </div>
+          <div class="cy-actions">
+            <button class="btn primary" id="cyRun" type="button">▶ 开始回旋加速</button>
+            <button class="btn" id="cyReset" type="button">复位</button>
+            <button class="btn small" id="cySave" type="button">保存到记录本</button>
+            <a class="btn small" id="cyFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="cySaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「回旋加速器」· 电学平台工位）。</p>
+          <div class="card soft cy-trials">
+            <div class="cy-trials-head"><h3>测量记录</h3><span class="pill" id="cyCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="cy-trial-table">
+                <thead><tr><th>次数</th><th>粒子</th><th>B/T</th><th>R/m</th><th>U/kV</th><th>f/MHz</th><th>T/ns</th><th>Ekmax/MeV</th><th>加速次数</th><th>回旋圈数</th><th>结论</th></tr></thead>
+                <tbody id="cyRows"><tr><td colspan="11" class="note">点击“开始回旋加速”观察粒子在 D 形盒中的螺旋轨迹，再点击“记录一组数据”，对比不同粒子、磁感应强度 B、D 形盒半径 R 与加速电压 U 下的回旋频率、最大速度、最大动能与加速次数。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="cy-actions" style="margin-top:8px">
+              <button class="btn small" id="cyRecord" type="button">记录一组数据</button>
+              <button class="btn small" id="cyCsv" type="button">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="cyState">待启动</span></div>
+          <div class="cy-parts" role="group" aria-label="粒子种类">
+            <button type="button" class="btn small on" data-cy-part="proton" aria-pressed="true">质子 ¹H⁺</button>
+            <button type="button" class="btn small" data-cy-part="deuteron" aria-pressed="false">氘核 ²H⁺</button>
+            <button type="button" class="btn small" data-cy-part="alpha" aria-pressed="false">α 粒子 ⁴He²⁺</button>
+          </div>
+          <div class="control"><label><span>磁感应强度 B（垂直盒面向里）</span><b id="cyBVal">1.00 T</b></label><input type="range" id="cyB" min="0.4" max="2" step="0.1" value="1" aria-label="磁感应强度 B"></div>
+          <div class="control"><label><span>D 形盒半径 R</span><b id="cyRVal">0.50 m</b></label><input type="range" id="cyR" min="0.2" max="1" step="0.05" value="0.5" aria-label="D 形盒半径 R"></div>
+          <div class="control"><label><span>加速电压 U（每穿过窄缝一次）</span><b id="cyUVal">100 kV</b></label><input type="range" id="cyU" min="20" max="200" step="10" value="100" aria-label="加速电压 U"></div>
+          <p class="note" id="cyWarn" role="status">尚未启动：调节磁感应强度 B、D 形盒半径 R、加速电压 U 与粒子种类，点击「开始回旋加速」——粒子在窄缝被电场加速，进入 D 形盒后在匀强磁场中做半圆偏转，每半周再回到窄缝被加速一次。</p>
+          <div class="card soft cy-rule-card">
+            <h3>回旋加速器速查（电场加速 · 磁场偏转 · 同步条件）</h3>
+            <div class="table-wrap">
+              <table class="cy-rule-table">
+                <colgroup><col style="width:18%"><col style="width:20%"><col style="width:34%"><col style="width:28%"></colgroup>
+                <thead><tr><th>环节</th><th>发生位置</th><th>物理规律</th><th>结论与提示</th></tr></thead>
+                <tbody>
+                  <tr data-cy-row="accel"><td>电场加速</td><td>两 D 形盒间窄缝</td><td>每穿过窄缝一次获得 qU 动能，每半周穿过一次</td><td>加速电压 U 越高，达到最大动能所需加速次数越少</td></tr>
+                  <tr data-cy-row="magnet"><td>磁场偏转</td><td>D 形盒内部</td><td>洛伦兹力提供向心力：qvB=mv²/r → r=mv/(qB)</td><td>磁场只改变速度方向，不做功、不改变速度大小</td></tr>
+                  <tr data-cy-row="sync"><td>同步条件</td><td>高频交变电源</td><td>f_电 = f_回旋 = qB/(2πm)，T=2πm/(qB)</td><td>周期与速度、半径无关，所以电源频率可保持固定</td></tr>
+                  <tr data-cy-row="energy"><td>最大动能</td><td>圆周半径达到 R</td><td>Ekmax = q²B²R²/(2m) = ½mvmax²</td><td>由 R、B 与粒子比荷决定，与加速电压 U 无关</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">回旋加速器用窄缝交变电场给带电粒子加速、用 D 形盒内匀强磁场使粒子回旋；加速电压 U 决定每次穿过窄缝获得的动能 qU，因而影响加速次数与运动时间，但不改变粒子到达 D 形盒边缘时的最大动能 Ekmax。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note cy-formula" id="cyFormula" style="margin:0 0 6px">f = qB/(2πm)；Ekmax = q²B²R²/(2m)</p>
+            <p class="note" id="cyConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：取元电荷 q=1.6×10⁻¹⁹ C、质子质量 m_p=1.67×10⁻²⁷ kg，氘核与 α 粒子的质量、电荷按质子倍数取值；1 MeV=1.602×10⁻¹³ J；粒子每穿过窄缝一次获得 qU 动能，每半周穿过一次，最大动能 Ekmax=q²B²R²/(2m) 与 U 无关，最大速度 vmax=qBR/m，回旋频率 f=qB/(2πm)、周期 T=1/f。画布中每个半圆的回旋时间相同而半径逐次增大；加速次数超过 180 次时轨迹做抽稀显示，数值仍按实际加速次数计算。本模型为经典非相对论近似（默认质子 vmax≈0.16c），用于理解回旋加速器的加速、偏转与同步原理，不替代真实加速器工程计算。</p>
+    </div>
     <div id="phy-ac" style="display:none">
       <div class="workflow" id="acFlow" aria-label="交变电流 · 交流发电机实验流程">
         <span class="flow-step on"><b>1</b>线圈从中性面开始匀速转动</span>
@@ -1386,6 +1487,7 @@
 <script src="phy-lenz.js"></script>
 <script src="phy-osc.js"></script>
 <script src="phy-comm.js"></script>
+<script src="phy-cyclo.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

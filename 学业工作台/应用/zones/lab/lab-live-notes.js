@@ -2,13 +2,14 @@
 'use strict';
 var METHOD_SRC=window.LabMethodData||{get:function(){return null},list:function(){return []}};
 var COLLAPSE_KEY='labLiveNotesCollapsed';
+var POS_KEY='labLiveNotesPos';
 var seq=0;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function readCollapsed(def){
-  try{var v=localStorage.getItem(COLLAPSE_KEY);if(v==='1')return true;if(v==='0')return false}catch(e){}
+function readCollapsed(def,key){
+  try{var v=localStorage.getItem(key||COLLAPSE_KEY);if(v==='1')return true;if(v==='0')return false}catch(e){}
   return !!def;
 }
-function saveCollapsed(v){try{localStorage.setItem(COLLAPSE_KEY,v?'1':'0')}catch(e){}}
+function saveCollapsed(v,key){try{localStorage.setItem(key||COLLAPSE_KEY,v?'1':'0')}catch(e){}}
 function resolveMethods(list){
   if(!list)return [];
   return list.map(function(m){
@@ -16,41 +17,64 @@ function resolveMethods(list){
     return m;
   }).filter(Boolean);
 }
+function shortTitle(t){return String(t||'实时便签').replace('实时便签','实时')}
 function mount(host,opts){
   opts=opts||{};
   if(!host)return null;
   var id='lnote'+(++seq);
+  var fixed=!!opts.fixed;
+  var collapseKey=opts.collapseKey||COLLAPSE_KEY;
+  var posKey=opts.posKey||POS_KEY;
   var wrap=document.createElement('div');
-  wrap.className='lnote'+(opts.float?' lnote-float':'');
+  wrap.className='lnote'+(opts.float?' lnote-float':'')+(fixed?' lnote-fixed':'');
   wrap.id=id;
   wrap.setAttribute('aria-label','实时便签与思想方法');
-  var collapsed=readCollapsed(opts.collapsed);
-  wrap.classList.toggle('collapsed',collapsed);
-  wrap.innerHTML='<div class="lnote-head"><b class="lnote-title">实时便签</b><span class="lnote-tag">随演示联动</span><button type="button" class="lnote-fold" aria-expanded="'+(collapsed?'false':'true')+'" title="收起 / 展开便签">'+(collapsed?'展开':'收起')+'</button></div>'+
+  var collapsed=readCollapsed(opts.collapsed,collapseKey);
+  wrap.innerHTML='<div class="lnote-head" title="'+(fixed?'拖动移动 · 单击展开/收起':'展开 / 收起便签')+'"><b class="lnote-title">📌 实时便签</b><span class="lnote-tag">随演示联动</span><span class="lnote-count" hidden></span><button type="button" class="lnote-fold" title="收起 / 展开便签">收起</button></div>'+
     '<div class="lnote-body">'+
       '<section class="lnote-sec lnote-live"><div class="lnote-sub"><span>实时读数</span><i class="lnote-dot"></i></div><div class="lnote-rows"></div><div class="lnote-curve" hidden><svg viewBox="0 0 160 62" preserveAspectRatio="none" aria-hidden="true"><path class="lnote-curve-line" d=""></path><circle class="lnote-curve-pt" cx="0" cy="0" r="3.2"></circle></svg><div class="lnote-curve-cap"></div></div></section>'+
-      '<section class="lnote-sec lnote-methods" hidden><div class="lnote-sub"><span>思想方法</span><em class="lnote-count"></em></div><div class="lnote-chips"></div><div class="lnote-method-detail" hidden></div></section>'+
+      '<section class="lnote-sec lnote-methods" hidden><div class="lnote-sub"><span>思想方法</span><em class="lnote-count-methods"></em></div><div class="lnote-chips"></div><div class="lnote-method-detail" hidden></div></section>'+
     '</div>';
   host.appendChild(wrap);
   var q=function(s){return wrap.querySelector(s)};
-  var rowsEl=q('.lnote-rows'),curveEl=q('.lnote-curve'),curvePath=q('.lnote-curve-line'),curvePt=q('.lnote-curve-pt'),curveCap=q('.lnote-curve-cap');
-  var methodsSec=q('.lnote-methods'),chipsEl=q('.lnote-chips'),detailEl=q('.lnote-method-detail'),countEl=q('.lnote-count'),fold=q('.lnote-fold');
-  var sigRows='',sigMethods='',activeMethodId='';
-  fold.addEventListener('click',function(){
-    collapsed=!collapsed;
+  var head=q('.lnote-head'),titleEl=q('.lnote-title'),rowsEl=q('.lnote-rows'),curveEl=q('.lnote-curve'),curvePath=q('.lnote-curve-line'),curvePt=q('.lnote-curve-pt'),curveCap=q('.lnote-curve-cap');
+  var methodsSec=q('.lnote-methods'),chipsEl=q('.lnote-chips'),detailEl=q('.lnote-method-detail'),methodsCountEl=q('.lnote-count-methods'),countEl=q('.lnote-count'),fold=q('.lnote-fold');
+  var titleRaw='实时便签',sigRows='',sigMethods='',activeMethodId='',prevVals={},rowCount=0;
+  function applyTitle(){
+    titleEl.textContent='📌 '+(collapsed?shortTitle(titleRaw):titleRaw);
+    if(fixed)wrap.setAttribute('aria-label',titleRaw+'（'+(collapsed?'已收起':'已展开')+'）');
+  }
+  function setCollapsed(v,save){
+    collapsed=!!v;
     wrap.classList.toggle('collapsed',collapsed);
-    fold.textContent=collapsed?'展开':'收起';
+    wrap.setAttribute('data-open',collapsed?'0':'1');
+    fold.textContent=collapsed?'▸':'收起';
     fold.setAttribute('aria-expanded',collapsed?'false':'true');
-    saveCollapsed(collapsed);
+    fold.setAttribute('aria-label',(collapsed?'展开':'收起')+'实时便签');
+    applyTitle();
+    if(save)saveCollapsed(collapsed,collapseKey);
+    if(fixed){if(collapsed)clamp();else setTimeout(clamp,0)}
+  }
+  setCollapsed(collapsed,false);
+  fold.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    setCollapsed(!collapsed,true);
   });
   function updateRows(rows){
     rows=rows||[];
+    rowCount=rows.length;
+    countEl.textContent=rows.length?rows.length+' 项':'';
+    countEl.hidden=!rows.length;
     var sig=rows.map(function(r){return r.k+'|'+r.v+'|'+(r.tone||'')}).join('~');
     if(sig===sigRows)return;
-    sigRows=sig;
+    var vals={};
+    rows.forEach(function(r){vals[r.k]=r.v});
     rowsEl.innerHTML=rows.length?rows.map(function(r){
-      return '<div class="lnote-row" data-tone="'+esc(r.tone||'')+'"><span>'+esc(r.k)+'</span><b>'+esc(r.v)+'</b></div>';
+      var pop=prevVals[r.k]!==undefined&&prevVals[r.k]!==r.v?' lnote-pop':'';
+      return '<div class="lnote-row'+pop+'" data-tone="'+esc(r.tone||'')+'"><span>'+esc(r.k)+'</span><b>'+esc(r.v)+'</b></div>';
     }).join(''):'<div class="lnote-empty">拖动画面手柄或播放演示，读数会显示在这里</div>';
+    prevVals=vals;
+    sigRows=sig;
   }
   function updateCurve(curve){
     if(!curve||typeof curve.fn!=='function'){curveEl.hidden=true;return}
@@ -94,7 +118,7 @@ function mount(host,opts){
     sigMethods=sig;
     methodsSec.hidden=!arr.length;
     if(!arr.length)return;
-    countEl.textContent=arr.length+' 项';
+    methodsCountEl.textContent=arr.length+' 项';
     chipsEl.innerHTML=arr.map(function(m){
       return '<button type="button" class="lnote-chip" data-method="'+esc(m.id||m.name)+'">'+esc(m.short||m.name)+'</button>';
     }).join('');
@@ -109,18 +133,82 @@ function mount(host,opts){
     if(activeMethodId===id){activeMethodId='';b.classList.remove('on');detailEl.hidden=true;return}
     showMethod(id);
   });
+  function clamp(){
+    if(!fixed)return;
+    if(!wrap.style.left&&!wrap.style.top)return;
+    var w=wrap.offsetWidth||296,h=wrap.offsetHeight||180;
+    var x=parseFloat(wrap.style.left),y=parseFloat(wrap.style.top);
+    if(!isFinite(x))x=window.innerWidth-w-14;
+    if(!isFinite(y))y=window.innerHeight-h-82;
+    wrap.style.left=Math.round(Math.max(8,Math.min(Math.max(8,window.innerWidth-w-8),x)))+'px';
+    wrap.style.top=Math.round(Math.max(8,Math.min(Math.max(8,window.innerHeight-h-8),y)))+'px';
+    wrap.style.right='auto';wrap.style.bottom='auto';
+  }
+  function restorePos(){
+    try{
+      var p=JSON.parse(localStorage.getItem(posKey)||'null');
+      if(p&&isFinite(p.x)&&isFinite(p.y)){
+        wrap.style.left=Math.round(p.x)+'px';wrap.style.top=Math.round(p.y)+'px';
+        wrap.style.right='auto';wrap.style.bottom='auto';
+      }
+    }catch(e){}
+    clamp();
+  }
+  function savePos(){
+    try{
+      if(!wrap.style.left)return;
+      localStorage.setItem(posKey,JSON.stringify({x:parseInt(wrap.style.left,10)||0,y:parseInt(wrap.style.top,10)||0}));
+    }catch(e){}
+  }
+  if(fixed){
+    restorePos();
+    var drag=null;
+    head.addEventListener('pointerdown',function(e){
+      if(e.target.closest('button')||(e.button!==undefined&&e.button!==0))return;
+      var r=wrap.getBoundingClientRect();
+      drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,left:r.left,top:r.top,moved:false};
+      if(head.setPointerCapture){try{head.setPointerCapture(e.pointerId)}catch(err){}}
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      if(!drag.moved){
+        if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)<=4)return;
+        drag.moved=true;
+        wrap.classList.add('dragging');
+        wrap.style.left=Math.round(drag.left)+'px';wrap.style.top=Math.round(drag.top)+'px';
+        wrap.style.right='auto';wrap.style.bottom='auto';
+      }
+      var w=wrap.offsetWidth||296,h=wrap.offsetHeight||180;
+      var x=Math.round(Math.max(8,Math.min(Math.max(8,window.innerWidth-w-8),e.clientX-drag.dx)));
+      var y=Math.round(Math.max(8,Math.min(Math.max(8,window.innerHeight-h-8),e.clientY-drag.dy)));
+      wrap.style.left=x+'px';wrap.style.top=y+'px';
+    });
+    function endDrag(){
+      if(!drag)return;
+      var moved=drag.moved;drag=null;
+      wrap.classList.remove('dragging');
+      if(!moved){setCollapsed(!collapsed,true);return}
+      clamp();savePos();
+    }
+    head.addEventListener('pointerup',endDrag);
+    head.addEventListener('pointercancel',endDrag);
+    window.addEventListener('resize',function(){clamp()});
+  }
   return {
     el:wrap,
     update:function(d){
       d=d||{};
-      if(d.title)q('.lnote-title').textContent=d.title;
+      if(d.title){titleRaw=d.title;applyTitle()}
       updateRows(d.rows);
       updateCurve(d.curve);
       if(typeof d.methods!=='undefined')updateMethods(d.methods);
+      if(fixed&&collapsed)clamp();
     },
-    collapse:function(v){collapsed=typeof v==='undefined'?!collapsed:!!v;wrap.classList.toggle('collapsed',collapsed);fold.textContent=collapsed?'展开':'收起';fold.setAttribute('aria-expanded',collapsed?'false':'true');return collapsed},
-    isCollapsed:function(){return collapsed}
+    collapse:function(v){setCollapsed(typeof v==='undefined'?!collapsed:!!v,true);return collapsed},
+    isCollapsed:function(){return collapsed},
+    rowCount:function(){return rowCount}
   };
 }
-window.LabLiveNotes={version:'1.0.0',mount:mount};
+window.LabLiveNotes={version:'1.1.0',mount:mount};
 })();

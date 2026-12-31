@@ -158,7 +158,8 @@ const countMap = (s) => Object.fromEntries(s.books.map((b) => [b.id, b.count]));
 const keys = (s, id) => s.groups[id].cards.map((c) => c.key);
 const checks = {
   phyExists: report.pages.phy.exists && report.pages.phy.subject === 'phy',
-  phyBooks: books(report.pages.phy) === '必修一:6|必修二:2|必修三:2|选择性必修一:3|选择性必修二:7|选择性必修三:1|综合:6',
+  phyBooks: books(report.pages.phy) === '必修一:6|必修二:2|必修三:2|选择性必修一:3|选择性必修二:8|选择性必修三:1|综合:6',
+  phyCycloBooked: report.pages.phy.groups.x2.cards.some((c) => c.key === 'cyclo' && c.title.includes('回旋加速器') && c.meta.includes('第一章')) && report.actions.phyHiddenEm.snap.groups.x2.cards.some((c) => c.key === 'cyclo' && c.title.includes('回旋加速器') && c.meta.includes('第一章')),
   phyVisibleP1: JSON.stringify(visibleKeys(report.pages.phy)) === JSON.stringify(['incline', 'spring', 'equilibrium', 'wl-kinematics', 'wl-b2', 'wl-b3']),
   phyCardMeta: report.pages.phy.groups.p1.cards.every((c) => c.title && c.tag && c.meta) && report.pages.phy.groups.p1.cards[0].tag === '力学' && report.pages.phy.groups.p1.cards[0].meta.indexOf('第四章') >= 0,
   phyDynamicInZh: ['shuli', 'shuli-adv', 'phy-tab-units', 'problem', 'phy-exam', 'graph'].every((k) => keys(report.pages.phy, 'zh').includes(k)),

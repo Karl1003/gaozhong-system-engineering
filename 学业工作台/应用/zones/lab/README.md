@@ -719,3 +719,11 @@ v3.3.0 全真实验室 v2（专业分区与自由实验台）：参考 `数据�
 ![科学依据抽屉 · 苏维埃波](docs/screenshots/v2210-basis-drawer-soviet.png)
 
 ![生物质壁分离科学依据 · 轨道控制](docs/screenshots/v2210-basis-drawer-bio.png)
+
+## 2026-12-31 接力 18 · 悬浮实时便签修复 + 回旋加速器 · 洛伦兹力与现代科技
+
+- **实时便签改真正悬浮（不再占文档流）**：`lab-page-notes.js` 升 v1.1.1，把实时便签从实验卡片内的文档流卡片改为 body 级单例 `#labLiveNotesDock`，调用 `LabLiveNotes.mount(dock,{float:true,fixed:true,collapsed:true,collapseKey:'labLiveNotesDockCollapsed',posKey:'labLiveNotesDockPos'})`；默认收起为约 162×32 小胶囊、可拖动、展开 298×242 浮层，位置与开合态持久化，物理/化学/生物/模型四页共用；展开前后画布与页面布局坐标不变。顺带修正无 canvas 的化学/生物分区把标题误判为「生物」的问题：活动分节回退到可见直接子分节，学科从 `view-<学科>` 推导。`lab-live-notes.js` 升 v1.1.0 支持 `fixed/posKey/collapseKey`。
+- **实验便签恢复**：`lab-procedures.js` 为新增物理实验补齐 5 步流程（`em/lenz/ac/transformer/osc/comm/lens/cyclo`），`lab-coach-data.js` 的 LABS 补齐对应条目；`#labSticky` 在所有新物理页签恢复为右下 89×30 可拖动胶囊，不再因缺流程数据被隐藏。
+- **新增交互实验 `PhyCyclo v1.0.0`「回旋加速器 · 洛伦兹力与现代科技」**（`phy-cyclo.js` 567 行 + `phy-cyclo.css`，页签 `#cyclo` 位于 `comm` 与 `problem` 之间，归选择性必修二第一章）：质子/氘核/α 粒子；B 0.4–2.0 T、R 0.2–1.0 m、U 20–200 kV；纯函数 `calc` 输出 f=qB/(2πm)、T=1/f、vmax=qBR/m、Ekmax=q²B²R²/(2m)、加速次数与圈数；双 D 形盒 + × 磁场 + 窄缝电场箭头 + 交替半圆螺旋轨迹（nCross>180 抽稀到 180 段）+ 当前半圈高亮/粒子发光/窄缝加速闪光 + 同步电压/粒子回旋双波形 + 可拖进度条 + 4 行速查表实时高亮 + 10 列测量表/CSV + 保存入全真桥（`source:phy-cyclo`、电学工位、终端回跳 `物理演示.html#cyclo`）。默认 → f=15.25 MHz、T=65.6 ns、vmax=4.79×10⁷ m/s、Ekmax=11.96 MeV；B×2→f×2/Ek×4，R×2→Ek×4/f 不变，U×2→Ek 不变/加速次数减半；α+B=2 T 时轨迹 180 段抽稀，Ek=47.84 MeV。
+- **联动**：`lab-data-bridge.js` v1.14.0、`lab-units.js` v1.10.0（新增 `phy-dee`/`phy-hv-ac`/`phy-ion-source` 3 单位与 `phy-cyclo` 配方 4 槽 5 件；物理 36 单位/13 配方/3 对比）、`lab-units-view.js` v1.9.0（`cyclo` 归 `elec`）、`lab-v2.js` `x2` 加 `cyclo`（选择性必修二 7→8 张）、`contracts/lab-modules.json` 增 `support.phy-cyclo` 与 `suite.lab-phy-cyclo`。
+- **验收**：`check-phy-cyclo.cjs` 13/13、`check-lab-data-bridge.cjs` 29/29、`check-lab-units.cjs` 83/0，实验室相关 32 个 `check-*.cjs` 退出码全 0；真实 Edge `smoke-phy-cyclo.mjs` PASS、`smoke-lab-live-notes.mjs` PASS（物理/化学/生物/模型四页悬浮实时便签 + 6 个新物理页签实验便签）、`smoke-lab-book-picker.mjs` 22/22 PASS。注：工作区并行线未提交改动使 `check-lab-contract` 报 `math-lab.js` 与 `lab-coach.js` legacy 4 项，本线未改未暂存这两文件。

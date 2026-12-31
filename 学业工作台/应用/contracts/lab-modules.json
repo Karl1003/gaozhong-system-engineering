@@ -39,7 +39,8 @@
     "lab-phy-ac": "scripts/check-phy-ac.cjs",
     "lab-phy-lenz": "scripts/check-phy-lenz.cjs",
     "lab-phy-osc": "scripts/check-phy-osc.cjs",
-    "lab-phy-comm": "scripts/check-phy-comm.cjs"
+    "lab-phy-comm": "scripts/check-phy-comm.cjs",
+    "lab-phy-cyclo": "scripts/check-phy-cyclo.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2365,6 +2366,18 @@
       "source": "phy-comm.js",
       "style": "phy-comm.css",
       "suite": "lab-phy-comm",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-cyclo",
+      "title": "回旋加速器 · 洛伦兹力与现代科技交互实验（质子/氘核/α 粒子、B/R/U 可调、D 形盒与磁场 B 向里、窄缝电场加速闪烁与螺旋轨迹、拖动进度条、同步频率 f=qB/(2πm) 与最大动能 Ekmax=q²B²R²/(2m) 与 U 无关、记录本与全真电学平台互通）",
+      "api": "PhyCyclo",
+      "kind": "support",
+      "source": "phy-cyclo.js",
+      "style": "phy-cyclo.css",
+      "suite": "lab-phy-cyclo",
       "pages": [
         "物理演示.html"
       ]

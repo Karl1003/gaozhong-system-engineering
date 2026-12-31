@@ -1,0 +1,40 @@
+#phy-cyclo .cy-canvas-wrap canvas{height:390px;touch-action:pan-y;cursor:grab}
+#phy-cyclo .cy-canvas-wrap canvas:active{cursor:grabbing}
+#phy-cyclo .card{min-width:0}
+#phy-cyclo .cy-metrics{grid-template-columns:repeat(5,1fr)}
+#phy-cyclo .cy-metrics .metric b{font-size:16px}
+#phy-cyclo .cy-metrics-2{grid-template-columns:repeat(5,1fr);margin-top:8px}
+#phy-cyclo .cy-metrics-2 .metric b{font-size:14px}
+#phy-cyclo .cy-rule-card .table-wrap{max-height:none;overflow-x:auto;overflow-y:visible}
+#phy-cyclo .sci-figcaption b{margin-right:6px}
+#phy-cyclo .cy-parts{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+#phy-cyclo .cy-parts .btn{flex:1 1 90px;padding:8px 10px;border-radius:8px}
+#phy-cyclo .cy-parts .btn.on{background:#22d3ee;border-color:#22d3ee;color:#08111d;font-weight:700}
+#phy-cyclo .cy-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-cyclo #cySaveMsg{min-height:18px;margin:8px 0 0}
+#phy-cyclo #cyWarn{min-height:18px;margin:0 0 8px;line-height:1.6}
+#phy-cyclo .cy-trials{margin-top:12px}
+#phy-cyclo .cy-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-cyclo .cy-trials-head h3{margin:0}
+#phy-cyclo .cy-trial-table{width:100%;border-collapse:collapse}
+#phy-cyclo .cy-trial-table td,#phy-cyclo .cy-trial-table th{padding:4px 6px;font-size:12px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-cyclo .cy-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-cyclo .cy-trial-table td.note{white-space:normal}
+#phy-cyclo .cy-rule-card{margin-top:8px}
+#phy-cyclo .cy-rule-table{width:100%;border-collapse:collapse;table-layout:fixed}
+#phy-cyclo .cy-rule-table td,#phy-cyclo .cy-rule-table th{padding:4px 5px;font-size:12px;border-bottom:1px solid rgba(139,155,176,.16);text-align:left;vertical-align:top;line-height:1.45;overflow-wrap:anywhere}
+#phy-cyclo .cy-rule-table th{color:#9fb6c9;font-weight:600;white-space:normal;line-height:1.35}
+#phy-cyclo .cy-rule-table tr.on td{background:rgba(34,211,238,.14);color:#effcff;font-weight:600}
+#phy-cyclo .cy-formula{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+@media (max-width:760px){
+  #phy-cyclo .cy-metrics,#phy-cyclo .cy-metrics-2{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  #phy-cyclo .cy-canvas-wrap canvas{height:560px}
+  #phy-cyclo .cy-metrics .metric b{font-size:14px}
+  #phy-cyclo .cy-metrics-2 .metric b{font-size:13px}
+  #phy-cyclo .cy-trial-table td,#phy-cyclo .cy-trial-table th{padding:4px 4px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  #phy-cyclo .cy-canvas-wrap canvas{cursor:default}
+}

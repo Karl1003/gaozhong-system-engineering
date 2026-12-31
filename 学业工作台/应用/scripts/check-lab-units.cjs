@@ -13,11 +13,11 @@ function ok(cond, msg) {
 function nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
 function autoCounts(r) { const c = {}; r.slots.forEach(s => { c[s.unit] = (c[s.unit] || 0) + s.count; }); return c; }
 
-ok(U.version === '1.9.0', '版本 1.9.0');
+ok(U.version === '1.10.0', '版本 1.10.0');
 ok(U.SUBJECT_ORDER.join(',') === 'bio,chem,phy,math', '四科顺序 bio/chem/phy/math');
 ok(U.unitsOf('bio').length === 15 && U.recipesOf('bio').length === 7 && U.comparesOf('bio').length === 11, '生物：15 单位 / 7 配方 / 11 对比');
 ok(U.unitsOf('chem').length === 12 && U.recipesOf('chem').length === 8 && U.comparesOf('chem').length === 4, '化学：12 单位 / 8 配方 / 4 对比');
-ok(U.unitsOf('phy').length === 33 && U.recipesOf('phy').length === 12 && U.comparesOf('phy').length === 3, '物理：33 单位 / 12 配方 / 3 对比');
+ok(U.unitsOf('phy').length === 36 && U.recipesOf('phy').length === 13 && U.comparesOf('phy').length === 3, '物理：36 单位 / 13 配方 / 3 对比');
 ok(U.unitsOf('math').length === 8 && U.recipesOf('math').length === 4 && U.comparesOf('math').length === 3, '数学：8 单位 / 4 配方 / 3 对比');
 
 // 唯一性与字段完整性
@@ -210,7 +210,7 @@ const phyHtml = fs.readFileSync(path.join(lab, '物理演示.html'), 'utf8');
 const bioTabs = fs.readFileSync(path.join(lab, 'bio-tabs.js'), 'utf8');
 ok(view.includes('LabUnitsView') && view.includes('mountLocked') && view.includes('wb-lab-units-v1:'), '视图导出 LabUnitsView、支持锁定学科与本地记忆');
 ok(view.includes('lu-bio-cards') && view.includes('生物对比 · 高度互鉴') && css.includes('.lu-bio-cards'), '生物对比使用独立卡片布局');
-ok(view.includes("VERSION = '1.8.0'") && view.includes("recipe.linkTab==='transformer'") && view.includes("recipe.linkTab==='em'") && view.includes("recipe.linkTab==='lenz'") && view.includes("recipe.linkTab==='ac'") && view.includes("recipe.linkTab==='osc'") && view.includes("recipe.linkTab==='comm'") && view.includes('data-lu-action="quiz"') && view.includes('lu-quiz-on') && css.includes('.lu-quiz-on .lu-b-side'), '对比卡支持遮住答案自测（右列与结论模糊，一键显示），电磁感应、楞次定律、交变电流、变压器与电磁振荡配方归电学工位');
+ok(view.includes("VERSION = '1.9.0'") && view.includes("recipe.linkTab==='transformer'") && view.includes("recipe.linkTab==='em'") && view.includes("recipe.linkTab==='lenz'") && view.includes("recipe.linkTab==='ac'") && view.includes("recipe.linkTab==='osc'") && view.includes("recipe.linkTab==='comm'") && view.includes("recipe.linkTab==='cyclo'") && view.includes('data-lu-action="quiz"') && view.includes('lu-quiz-on') && css.includes('.lu-quiz-on .lu-b-side'), '对比卡支持遮住答案自测（右列与结论模糊，一键显示），电磁感应、楞次定律、交变电流、变压器、电磁振荡与回旋加速器配方归电学工位');
 ok(view.includes('lu-cmp-links') && view.includes('去演示验证') && css.includes('.lu-cmp-links a'), '对比卡渲染演示深链区并带独立样式（自测时不模糊）');
 ok(view.includes('物理演示.html#') && view.indexOf("'phy-circuit'") < 0, '物理配方外链改用真实页签锚点');
 const phyScript = fs.readFileSync(path.join(lab, 'phy-basics.js'), 'utf8');

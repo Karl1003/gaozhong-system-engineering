@@ -1,0 +1,278 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import net from 'node:net';
+import os from 'node:os';
+import crypto from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const EDGE = process.env.P209_EDGE || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const EVIDENCE_DIR = path.join(HERE, 'evidence');
+fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
+const HTML_FILE = path.join(HERE, 'index.html');
+const JSON_FILE = path.join(HERE, 'data/应试判断逻辑库.json');
+const REPORT_FILE = path.join(HERE, 'build-report.json');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const assertions = [];
+let failed = 0;
+function assert(name, cond, detail = '') {
+  const ok = !!cond;
+  const detailText = typeof detail === 'string' ? detail : JSON.stringify(detail);
+  assertions.push({ name, ok, detail: detailText });
+  if (!ok) { failed++; console.error('FAIL ' + name + (detailText ? ' :: ' + detailText : '')); }
+}
+const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+
+class CDP {
+  constructor(wsUrl) { this.wsUrl = wsUrl; this.nextId = 1; this.pending = new Map(); this.events = []; }
+  async connect() {
+    await new Promise((resolve, reject) => {
+      const ws = new WebSocket(this.wsUrl);
+      this.ws = ws;
+      ws.onopen = () => resolve();
+      ws.onerror = (ev) => reject(new Error('WebSocket 连接失败：' + (ev.message || 'error')));
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.id) {
+          const p = this.pending.get(msg.id); if (!p) return;
+          this.pending.delete(msg.id);
+          if (msg.error) p.reject(new Error(msg.error.message || JSON.stringify(msg.error)));
+          else p.resolve(msg.result);
+        } else if (this.onEvent) this.onEvent(msg);
+      };
+    });
+  }
+  send(method, params = {}, sessionId) {
+    const id = this.nextId++;
+    const payload = { id, method, params };
+    if (sessionId) payload.sessionId = sessionId;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify(payload));
+    });
+  }
+  close() { try { this.ws && this.ws.close(); } catch (e) {} }
+}
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.on('error', reject);
+    srv.listen(0, '127.0.0.1', () => { const port = srv.address().port; srv.close(() => resolve(port)); });
+  });
+}
+async function launchEdge() {
+  if (!fs.existsSync(EDGE)) throw new Error('找不到 Edge：' + EDGE);
+  const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p209-v18-logic-cdp-'));
+  const port = await freePort();
+  const proc = spawn(EDGE, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--remote-debugging-port=' + port, '--user-data-dir=' + userDir, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let errBuf = '';
+  proc.stderr.on('data', (c) => { errBuf += c.toString(); });
+  const t0 = Date.now();
+  let wsUrl = null;
+  while (Date.now() - t0 < 20000) {
+    try {
+      const res = await fetch('http://127.0.0.1:' + port + '/json/version');
+      if (res.ok) { const info = await res.json(); if (info.webSocketDebuggerUrl) { wsUrl = info.webSocketDebuggerUrl; break; } }
+    } catch (e) {}
+    await sleep(150);
+  }
+  if (!wsUrl) throw new Error('等待 DevTools 端口超时：' + errBuf.slice(-500));
+  return { proc, userDir, wsUrl };
+}
+
+// 静态校验
+const report = JSON.parse(fs.readFileSync(REPORT_FILE, 'utf8'));
+const html = fs.readFileSync(HTML_FILE, 'utf8');
+const lib = JSON.parse(fs.readFileSync(JSON_FILE, 'utf8'));
+assert('构建报告 ok=true 且 26 项检查全绿', report.ok === true && Object.values(report.checks).every(Boolean) && Object.keys(report.checks).length === 26, report.checks);
+assert('数据计数：825 考法 / 30 题型 / 48 复合 / 149 真题 / 14 物理索引', lib.stats.knowledgeCards === 825 && lib.stats.typeCards === 30 && lib.stats.compositeCards === 48 && lib.stats.questionCards === 149 && lib.stats.physicsIndexed === 14, lib.stats);
+assert('v2 判断链覆盖：825/825 有对比边界，149/149 有工具排除', lib.stats.knowledgeWithContrasts === 825 && lib.stats.knowledgeContrastPairs >= 825 && lib.stats.knowledgeContrastMulti === 110 && lib.stats.questionWithToolExclusions === 149 && lib.stats.questionToolChoiceTotal === 596, { kc: lib.stats.knowledgeWithContrasts, pairs: lib.stats.knowledgeContrastPairs, multi: lib.stats.knowledgeContrastMulti, qex: lib.stats.questionWithToolExclusions, qtc: lib.stats.questionToolChoiceTotal });
+assert('825 考法卡四要素齐全（看到/先想/依据/边界）', lib.knowledgeCards.every((c) => c.see.length && c.think && c.basis && c.boundary), lib.stats.knowledgeMissing);
+assert('825 考法卡三句判据与判定链齐全', lib.knowledgeCards.every((c) => c.sentenceParts.recognize && c.sentenceParts.judge && c.sentenceParts.exclude && c.logic.signal && c.logic.criterion && c.basisParts.contrasts.length > 0), lib.knowledgeCards.filter((c) => !(c.sentenceParts && c.logic && c.basisParts.contrasts.length)).map((c) => c.id).slice(0, 5));
+assert('149 题级卡四要素齐全（看到/先想/依据/作答形态）', lib.questionCards.every((q) => q.see.length && q.think && q.basis && q.answerForm), lib.questionCards.filter((q) => !(q.see.length && q.think && q.basis && q.answerForm)).map((q) => q.id));
+assert('149 题级卡四工具/三错项/三句判据齐全', lib.questionCards.every((q) => q.toolChoices.length === 4 && q.toolExclusions.length === 3 && q.sentenceParts.judge && q.sentenceParts.exclude), lib.questionCards.filter((q) => !(q.toolChoices.length === 4 && q.toolExclusions.length === 3)).map((q) => q.id));
+assert('复合卡覆盖 92/149 真题（引擎按题号映射）', lib.stats.compositeLinkedQuestions === 92 && lib.compositeCards.every((c) => c.questionIds.every((id) => lib.questionCards.some((q) => q.id === id))), lib.stats);
+assert('离线约束：HTML 无 http(s):// / fetch( / XMLHttpRequest', !/https?:\/\//.test(html) && !/\bfetch\s*\(/.test(html) && !/XMLHttpRequest/.test(html));
+assert('单文件内联数据：含 window.__examLogic 与 DATA', html.includes('window.__examLogic') && html.includes('const DATA ='));
+assert('HTML 体积 > 4MB（数据内联）', Buffer.byteLength(html) > 4000000, { bytes: Buffer.byteLength(html) });
+
+// 浏览器运行态验收
+const { proc, userDir, wsUrl } = await launchEdge();
+const cdp = new CDP(wsUrl);
+await cdp.connect();
+const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
+const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+const send = (method, params) => cdp.send(method, params, sessionId);
+await send('Page.enable');
+await send('Runtime.enable');
+await send('Log.enable');
+await send('Network.enable');
+await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false });
+const pageErrors = [];
+const consoleErrors = [];
+const netRequests = [];
+cdp.onEvent = (ev) => {
+  if (ev.method === 'Runtime.exceptionThrown') pageErrors.push(ev.params.exceptionDetails.text + ' ' + (ev.params.exceptionDetails.exception && ev.params.exceptionDetails.exception.description || ''));
+  if (ev.method === 'Log.entryAdded' && ev.params.entry.level === 'error') consoleErrors.push(ev.params.entry.text);
+  if (ev.method === 'Network.requestWillBeSent') netRequests.push(ev.params.request.url);
+};
+async function evalJS(expression) {
+  const res = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (res.exceptionDetails) throw new Error('页面脚本异常：' + (res.exceptionDetails.exception && res.exceptionDetails.exception.description || res.exceptionDetails.text));
+  return res.result.value;
+}
+async function waitFor(expression, timeoutMs = 15000, label = expression) {
+  const t0 = Date.now(); let lastErr = '';
+  while (Date.now() - t0 < timeoutMs) {
+    try { if (await evalJS(expression)) return true; } catch (e) { lastErr = e.message; }
+    await sleep(80);
+  }
+  throw new Error('等待超时：' + label + (lastErr ? '（' + lastErr + '）' : ''));
+}
+async function click(selector) {
+  const ok = await evalJS('(() => { const el = document.querySelector(' + JSON.stringify(selector) + '); if (!el) return false; el.click(); return true; })()');
+  if (ok !== true) throw new Error('点击失败 ' + selector + '：' + ok);
+  await sleep(120);
+}
+async function setSearch(value) {
+  const v = await evalJS('(() => { const el = document.querySelector("#search"); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(el, ' + JSON.stringify(value) + '); el.dispatchEvent(new Event("input", { bubbles: true })); return el.value; })()');
+  if (v !== value) throw new Error('搜索框设置失败');
+  await sleep(180);
+}
+async function clickChip(subject) {
+  const ok = await evalJS('(() => { const el = Array.from(document.querySelectorAll("#subjectChips .chip")).find((x) => x.dataset.subject === ' + JSON.stringify(subject) + '); if (!el) return false; el.click(); return true; })()');
+  if (!ok) throw new Error('找不到学科筛选：' + subject);
+  await sleep(180);
+}
+const shots = [];
+async function screenshot(name) {
+  const res = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+  const file = path.join(EVIDENCE_DIR, name);
+  fs.writeFileSync(file, Buffer.from(res.data, 'base64'));
+  shots.push({ file: 'evidence/' + name, bytes: fs.statSync(file).size });
+}
+async function cardCount() { return evalJS('document.querySelectorAll("#app .card").length'); }
+async function metaText() { return evalJS('document.querySelector("#resultMeta").innerText'); }
+
+const fileUrl = pathToFileURL(HTML_FILE).href;
+await send('Page.navigate', { url: fileUrl });
+await waitFor('document.readyState === "complete" && !!window.__examLogic && document.querySelectorAll("#heroStats .stat").length === 6', 15000, 'v18 页面就绪');
+await sleep(250);
+
+// 1 总纲
+const guideInfo = await evalJS('({title: document.title, stats: window.__examLogic.data.stats, tabs: document.querySelectorAll("#tabs .tab").length, layers: document.querySelectorAll(".layer").length, tpls: document.querySelectorAll(".tpl").length, checks: document.querySelectorAll(".check").length, se: document.querySelectorAll(".se-row").length, usage: document.querySelectorAll(".usage .u").length, failures: document.querySelectorAll(".failure").length, guidePanel: document.querySelectorAll(".panel").length, bodyText: document.body.innerText.length})');
+assert('页面标题与数据同源（v2.0 / 825/30/48/149/14/92）', guideInfo.title.includes('v2.0') && guideInfo.stats.knowledgeCards === 825 && guideInfo.stats.typeCards === 30 && guideInfo.stats.compositeCards === 48 && guideInfo.stats.questionCards === 149 && guideInfo.stats.physicsIndexed === 14 && guideInfo.stats.compositeLinkedQuestions === 92, { title: guideInfo.title, stats: guideInfo.stats });
+assert('总纲页五页签 + 四层 + 四句模板 + 八环节 + 五步 + 四错因', guideInfo.tabs === 5 && guideInfo.layers === 4 && guideInfo.tpls === 4 && guideInfo.checks === 8 && guideInfo.se === 5 && guideInfo.usage === 4 && guideInfo.failures === 4 && guideInfo.guidePanel >= 6, guideInfo);
+const guideText = await evalJS('document.querySelector("#app").innerText');
+assert('总纲含关键口径：看到什么→先想什么 / 发现什么→就是什么 / 排除句 / 判据失守 / 模型提出逻辑验收 / 待核', guideText.includes('看到什么') && guideText.includes('判定句') && guideText.includes('排除句') && guideText.includes('判据失守') && guideText.includes('模型负责提出') && guideText.includes('待核'));
+await screenshot('01-总纲.png');
+
+// 2 题型卡
+await click('#tabs .tab[data-view="types"]');
+await waitFor('document.querySelectorAll("#app .card").length === 30', 8000, '题型卡 30 张');
+const typeInfo = await evalJS('({n: document.querySelectorAll("#app .card").length, first: document.querySelector("#app .card").dataset.id, hasSee: !!document.querySelector("#app .card .block.see"), hasThink: !!document.querySelector("#app .card .block.think"), hasBasis: !!document.querySelector("#app .card .block.basis"), hasSentence: !!document.querySelector("#app .card details")})');
+assert('题型卡页渲染 30 张且首卡为数学 QT-SX-CHOICE', typeInfo.n === 30 && typeInfo.first === 'QT-SX-CHOICE', typeInfo);
+assert('题型卡含“看到什么/先想什么/判断依据/动作链”四块', typeInfo.hasSee && typeInfo.hasThink && typeInfo.hasBasis && typeInfo.hasSentence, typeInfo);
+await screenshot('02-题型卡.png');
+await clickChip('物理');
+await waitFor('document.querySelectorAll("#app .card").length === 4', 5000, '物理题型卡 4 张');
+const physTypeText = await evalJS('document.querySelector("#app").innerText');
+assert('物理题型卡 4 张且标注待核结构', physTypeText.includes('待核') && physTypeText.includes('仅结构登记'), physTypeText.slice(0, 80));
+await clickChip('全部');
+
+// 3 考点考法
+await click('#tabs .tab[data-view="knowledge"]');
+await waitFor('document.querySelectorAll("#app .card").length === 48', 8000, '考点考法首批 48 张');
+let kmeta = await metaText();
+assert('考点页初始显示 48 / 825（分批加载）', kmeta.includes('825') && kmeta.includes('48'), kmeta);
+const kFirst = await evalJS('({id: document.querySelector("#app .card").dataset.id, sentence: document.querySelector("#app .card .sentence").innerText, see: !!document.querySelector("#app .card .block.see"), think: !!document.querySelector("#app .card .block.think"), basis: !!document.querySelector("#app .card .block.basis"), warn: !!document.querySelector("#app .card .block.warn"), kv: document.querySelectorAll("#app .card .kv b").length, details: document.querySelector("#app .card details") ? 1 : 0})');
+assert('考点卡含判定句 + 看到/先想/依据/排除句 + 边界折叠', kFirst.sentence.includes('就判为') && kFirst.see && kFirst.think && kFirst.basis && kFirst.warn && kFirst.kv >= 2 && kFirst.details === 1, kFirst);
+await screenshot('03-考点考法.png');
+await click('#app .load-more[data-more="knowledge"]');
+await waitFor('document.querySelectorAll("#app .card").length === 108', 5000, '加载更多后 108 张');
+assert('“加载更多”后 108 张（48 + 60）', (await cardCount()) === 108);
+await setSearch('交集运算');
+const kSearch = await evalJS('({meta: document.querySelector("#resultMeta").innerText, n: document.querySelectorAll("#app .card").length, text: document.querySelector("#app").innerText})');
+assert('搜索“交集运算”命中考点卡并高亮，排除句指向并集/补集', /筛选后 \d+/.test(kSearch.meta) && kSearch.n >= 1 && kSearch.text.includes('交集运算') && kSearch.text.includes('并集运算') && kSearch.text.includes('排除句') && kSearch.n < 825, { meta: kSearch.meta, n: kSearch.n });
+await screenshot('06-搜索筛选.png');
+await setSearch('');
+await clickChip('数学');
+await waitFor('document.querySelector("#resultMeta").innerText.includes("76")', 5000, '数学考法筛选 76');
+const mathMeta = await metaText();
+assert('学科筛选：数学 76 张', mathMeta.includes('76') && mathMeta.includes('/ 825'), mathMeta);
+await clickChip('全部');
+await setSearch('');
+
+// 4 复合考法
+await click('#tabs .tab[data-view="composites"]');
+await waitFor('document.querySelectorAll("#app .card").length === 48', 8000, '复合卡 48 张');
+const compInfo = await evalJS('({n: document.querySelectorAll("#app .card").length, first: document.querySelector("#app .card").dataset.id, hasInterface: !!document.querySelector("#app .card .interface"), chips: document.querySelectorAll("#app .card .comp-chip").length, text: document.querySelector("#app").innerText})');
+assert('复合卡页 48 张，首卡 CP-SX-01，含接口与组件标签', compInfo.n === 48 && compInfo.first === 'CP-SX-01' && compInfo.hasInterface && compInfo.chips >= 2, compInfo);
+assert('复合卡含“多知识点复合/多线索复合/结构登记待核”三类', compInfo.text.includes('多知识点复合') && compInfo.text.includes('多线索复合') && compInfo.text.includes('结构登记待核'));
+await screenshot('04-复合考法.png');
+await setSearch('CP-HX-03');
+await waitFor('document.querySelectorAll("#app .card").length === 1', 5000, '搜索 CP-HX-03');
+const oneComp = await evalJS('({id: document.querySelector("#app .card").dataset.id, text: document.querySelector("#app .card").innerText})');
+assert('搜索 CP-HX-03 命中且含“电化学 × 氧化还原”与“接口”', oneComp.id === 'CP-HX-03' && oneComp.text.includes('电化学') && oneComp.text.includes('接口'), oneComp.id);
+await setSearch('');
+
+// 5 真题卡
+await click('#tabs .tab[data-view="questions"]');
+await waitFor('document.querySelectorAll("#app .card").length === 36', 8000, '真题首批 36 题');
+let qmeta = await metaText();
+assert('真题页初始 36 / 149', qmeta.includes('149') && qmeta.includes('36'), qmeta);
+const qFirst = await evalJS('({id: document.querySelector("#app .card").dataset.id, sentence: document.querySelector("#app .card .sentence").innerText, text: document.querySelector("#app .card").innerText, warn: !!document.querySelector("#app .card .block.warn"), details: document.querySelector("#app .card details") ? document.querySelector("#app .card details").innerText : ""})');
+assert('真题首卡 GK2026-SX-01 含判定句/排除句/四工具/思考链', qFirst.id === 'GK2026-SX-01' && qFirst.sentence.includes('就选工具') && qFirst.warn && qFirst.text.includes('排除句') && qFirst.text.includes('判断依据') && qFirst.details.includes('四个工具') && qFirst.details.includes('思考链'), qFirst.id);
+assert('真题首卡工具排除列出三个错项', qFirst.text.includes('平均数公式') && qFirst.text.includes('众数统计') && qFirst.text.includes('极差法'), qFirst.text.slice(0, 120));
+await screenshot('05-真题判断卡.png');
+await click('#tabs .tab[data-view="composites"]');
+await waitFor('document.querySelectorAll("#app .card").length === 48', 5000, '回复核页');
+const jumped = await evalJS('(() => { const btn = document.querySelector(".link-btn[data-qid=\\"GK2026-SX-03\\"]"); if (!btn) return "no-btn"; btn.click(); return "clicked"; })()');
+if (jumped !== 'clicked') {
+  // 首屏可能没有该按钮，改用搜索定位再点
+  await setSearch('CP-SX-01');
+  await waitFor('!!document.querySelector(".link-btn[data-qid=\\"GK2026-SX-03\\"]")', 4000, 'CP-SX-01 关联按钮');
+  await evalJS('document.querySelector(".link-btn[data-qid=\\"GK2026-SX-03\\"]").click()');
+}
+await waitFor('window.__examLogic.state.view === "questions" && window.__examLogic.state.q === "GK2026-SX-03"', 5000, '关联题跳转');
+const jumpInfo = await evalJS('({view: window.__examLogic.state.view, q: window.__examLogic.state.q, search: document.querySelector("#search").value, n: document.querySelectorAll("#app .card").length, text: document.querySelector("#app").innerText})');
+assert('复合卡关联题按钮跳转到真题卡并按题号过滤', jumpInfo.view === 'questions' && jumpInfo.search === 'GK2026-SX-03' && jumpInfo.n === 1 && jumpInfo.text.includes('GK2026-SX-03'), { view: jumpInfo.view, q: jumpInfo.q, n: jumpInfo.n });
+await setSearch('');
+await click('#tabs .tab[data-view="questions"]');
+await clickChip('物理');
+await waitFor('document.querySelector("#resultMeta").innerText.includes("0") || document.querySelector("#app .empty")', 4000, '物理真题空态');
+const physEmpty = await evalJS('document.querySelector("#app").innerText');
+assert('物理在真题卡显示待核空态，不混入 149', physEmpty.includes('物理 14 题答案待核'), physEmpty.slice(0, 80));
+await clickChip('全部');
+
+// 6 运行态错误与网络
+assert('页面零 pageerror', pageErrors.length === 0, pageErrors);
+assert('控制台零 error', consoleErrors.length === 0, consoleErrors);
+const remoteReqs = netRequests.filter((u) => /^https?:/i.test(u));
+assert('运行态零远程请求（全离线 file://）', remoteReqs.length === 0, remoteReqs);
+
+// 证据落盘
+const evidence = {
+  schema: 'p209/exam-judgment-library/runtime-evidence/v2',
+  checkedAt: new Date().toISOString(),
+  html: { path: 'index.html', bytes: fs.statSync(HTML_FILE).size, sha256: sha256(fs.readFileSync(HTML_FILE)) },
+  data: { path: 'data/应试判断逻辑库.json', bytes: fs.statSync(JSON_FILE).size, sha256: sha256(fs.readFileSync(JSON_FILE)) },
+  stats: lib.stats,
+  pageTitle: await evalJS('document.title'),
+  netRequests: [...new Set(netRequests)],
+  remoteReqCount: remoteReqs.length,
+  pageErrors,
+  consoleErrors,
+  shots,
+  assertions
+};
+fs.writeFileSync(path.join(EVIDENCE_DIR, 'runtime-evidence.json'), JSON.stringify(evidence, null, 2), 'utf8');
+console.log(`P209_V18_LOGIC_LIBRARY_VERIFY_${failed ? 'FAIL' : 'PASS'} ${assertions.length - failed}/${assertions.length}`);
+if (failed) {
+  for (const a of assertions.filter((x) => !x.ok)) console.error(' - ' + a.name + ' :: ' + a.detail.slice(0, 300));
+}
+cdp.close();
+try { proc.kill(); } catch (e) {}
+try { fs.rmSync(userDir, { recursive: true, force: true }); } catch (e) {}
+process.exit(failed ? 1 : 0);

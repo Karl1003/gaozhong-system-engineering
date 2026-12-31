@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="phy-selector.css">
 <link rel="stylesheet" href="phy-sensor.css">
 <link rel="stylesheet" href="phy-resonance.css">
+<link rel="stylesheet" href="phy-spectrum.css">
 <link rel="stylesheet" href="phy-cyclo.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
@@ -79,6 +80,7 @@
         <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
         <button class="subtab" data-phy="osc" role="tab" aria-selected="false">电磁振荡 · 电磁波</button>
 <button class="subtab" data-phy="comm" role="tab" aria-selected="false">无线电波的发射与接收</button>
+<button class="subtab" data-phy="spectrum" role="tab" aria-selected="false">电磁波谱 · 电磁波的发射、传播与接收</button>
         <button class="subtab" data-phy="ampere" role="tab" aria-selected="false">安培力 · 磁场对通电导线的作用</button>
         <button class="subtab" data-phy="mass" role="tab" aria-selected="false">质谱仪 · 带电粒子在匀强磁场中的运动</button>
         <button class="subtab" data-phy="selector" role="tab" aria-selected="false">速度选择器 · 带电粒子在组合场中的运动</button>
@@ -1765,6 +1767,114 @@
       </div>
       <p class="footer-note">说明：导线电阻忽略不计；电池内阻 r 可调（默认 r = 0，即理想电源，路端电压等于电源电动势）；电流表、电压表视为理想电表；电表量程与读数按高中常见实验室量程简化显示。</p>
     </div>
+    <div id="phy-spectrum" style="display:none">
+      <div class="workflow" id="spFlow" aria-label="电磁波谱实验流程">
+        <span class="flow-step on" data-sp-step="order"><b>1</b>顺序：无线电波 → 红外线 → 可见光 → 紫外线 → X 射线 → γ 射线</span>
+        <span class="flow-step" data-sp-step="relation"><b>2</b>关系：λf = c，E = hf；频率越高，波长越短、光子能量越大</span>
+        <span class="flow-step" data-sp-step="visible"><b>3</b>可见光：380–750 nm，由红到紫波长变短、颜色与能量变化</span>
+        <span class="flow-step" data-sp-step="antenna"><b>4</b>发射与接收：λ/4 天线、中波 / 调频 / Wi-Fi 预置与通信联动</span>
+        <span class="flow-step" data-sp-step="record"><b>5</b>记录：扫频定位、记录测量表、导出 CSV 并保存到全真数据桥</span>
+      </div>
+      <div class="apparatus-bar" aria-label="电磁波谱器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M4 12 Q8 4 12 12 T20 12 T28 12 T36 12" fill="none"/><circle cx="36" cy="12" r="1.8"/></svg><b>电磁波源</b>·可调频率 / 波长</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M8 4 L32 20 M8 4 L32 4" fill="none"/><path d="M15 8 L22 8 M17 11 L25 11 M19 14 L28 14" fill="none"/></svg><b>三棱镜</b>·可见光色散</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="14" y="4" width="14" height="16" rx="2" fill="none"/><path d="M18 8 L24 16 M24 8 L18 16" fill="none"/></svg><b>光屏</b>·接收与显色</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 20 L20 10 M14 10 L26 10 M16 6 L24 6" fill="none"/><circle cx="20" cy="20" r="1.8"/></svg><b>接收天线</b>·λ/4 估算</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap sp-canvas-wrap">
+            <canvas id="spCanvas" width="760" height="390" tabindex="0" aria-label="电磁波谱交互实验：顶部电磁波谱条与可见光彩虹条、中部电磁波波形、底部光子能量对数轴和三张关系卡；可拖动谱条、按左右方向键微调频率或波长、自动扫频、切换全景与可见光模式并记录测量表"></canvas>
+            <div class="legend sp-legend">
+              <span><i class="sp-key"></i>当前工作点</span>
+              <span><i class="sp-key sp-key-wave"></i>电磁波波形（示意，不按比例）</span>
+              <span><i class="sp-key sp-key-band"></i>波段颜色 / 可见光颜色</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 电磁波谱条 → 波形 → 光子能量轴 → 波长 / 频率 / 光子能量 / 天线长度</b><span id="spCaption">—</span></p>
+          <div class="metrics sp-metrics">
+            <div class="metric"><span>频率 f</span><b id="spMFreq">5.45×10¹⁴ Hz</b></div>
+            <div class="metric"><span>波长 λ</span><b id="spMLambda">549.9 nm</b></div>
+            <div class="metric"><span>光子能量 E = hf</span><b id="spMEnergy">2.25 eV</b></div>
+            <div class="metric"><span>波段</span><b id="spMBand">可见光 · 绿光</b></div>
+            <div class="metric"><span>λ/4 天线长度</span><b id="spMAntenna">137.5 nm</b></div>
+            <div class="metric"><span>相对尺度</span><b id="spMScale">纳米级（分子 / 病毒）</b></div>
+          </div>
+          <div class="sp-actions">
+            <button class="btn primary" id="spRun" type="button" aria-pressed="false">▶ 自动扫频</button>
+            <button class="btn" id="spReset" type="button">复位工作点</button>
+            <button class="btn small" id="spcSave" type="button">保存到记录本</button>
+            <a class="btn small" id="spOpenComm" href="物理演示.html#comm">去无线电发射与接收</a>
+            <a class="btn small" id="spFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="spSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「电磁波谱」· 电学平台工位）。</p>
+          <div class="card soft sp-trials">
+            <div class="sp-trials-head"><h3>测量记录</h3><span class="pill" id="spCount">已记录 0 组</span></div>
+            <div class="table-wrap">
+              <table class="sp-trial-table">
+                <thead><tr><th>次数</th><th>模式</th><th>频率 f</th><th>波长 λ</th><th>光子能量 E</th><th>波段</th><th>λ/4 天线</th></tr></thead>
+                <tbody id="spcRows"><tr><td colspan="7" class="sp-empty">调节谱条定位工作点后，点击「记录一组数据」。可对比无线电波、红外线、可见光、紫外线、X 射线与 γ 射线的频率、波长、光子能量和 λ/4 天线长度。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="sp-actions" style="margin-top:8px">
+              <button class="btn small" id="spcRecord" type="button">记录一组数据</button>
+              <button class="btn small" id="spcCsv" type="button">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="spState">待观察</span></div>
+          <div class="sp-modes" role="group" aria-label="选择电磁波谱模式">
+            <button class="btn on" type="button" data-sp-mode="overview" aria-pressed="true">电磁波谱全景</button>
+            <button class="btn" type="button" data-sp-mode="visible" aria-pressed="false">可见光 380–750 nm</button>
+          </div>
+          <div class="sp-band-grid" role="group" aria-label="跳转到波段">
+            <button class="btn" type="button" data-sp-band="radio">无线电波</button>
+            <button class="btn" type="button" data-sp-band="ir">红外线</button>
+            <button class="btn" type="button" data-sp-band="visible">可见光</button>
+            <button class="btn" type="button" data-sp-band="uv">紫外线</button>
+            <button class="btn" type="button" data-sp-band="xray">X 射线</button>
+            <button class="btn" type="button" data-sp-band="gamma">γ 射线</button>
+          </div>
+          <div class="sp-presets" role="group" aria-label="通信与光学预置">
+            <button class="btn small" type="button" data-sp-preset="am">中波 990 kHz · AM</button>
+            <button class="btn small" type="button" data-sp-preset="fm">调频 100 MHz · FM</button>
+            <button class="btn small" type="button" data-sp-preset="wifi">Wi-Fi 2.4 GHz</button>
+            <button class="btn small" type="button" data-sp-preset="green">绿光 550 nm</button>
+          </div>
+          <div class="sp-strip-key"><span>低 f ←</span><span class="sp-strip-fill"></span><span>→ 高 f</span></div>
+          <div class="sp-controls">
+            <div class="control" id="spLogFRow"><label><span>频率（对数刻度 lg f）</span><b id="spLogFVal">f = 5.45×10¹⁴ Hz</b></label><input type="range" id="spLogF" min="4" max="22" step="0.01" value="14.7365" aria-label="频率对数刻度"></div>
+            <div class="control" id="spWlRow" style="display:none"><label><span>可见光波长 λ</span><b id="spWlVal">λ = 550 nm · 绿光</b></label><input type="range" id="spWl" min="380" max="750" step="1" value="550" aria-label="可见光波长"></div>
+          </div>
+          <p class="note" id="spWarn" role="status">待观察：拖动波谱条或滑杆选择频率；点击波段按钮快速跳转；按 ← → 微调。</p>
+          <div class="card soft sp-rule-card">
+            <h3>电磁波谱速查（频率、波长、光子能量与应用）</h3>
+            <div class="table-wrap">
+              <table class="sp-rule-table">
+                <colgroup><col style="width:16%"><col style="width:36%"><col style="width:48%"></colgroup>
+                <thead><tr><th>波段</th><th>频率与波长范围</th><th>主要特性 / 应用 / 实验提示</th></tr></thead>
+                <tbody>
+                  <tr data-sp-row="radio"><td>无线电波</td><td>f 10⁴–3×10¹¹ Hz；λ 1 mm–30 km（长波 / 中波 / 短波 / 超短波 / 微波）</td><td>由振荡电路产生；广播、电视、移动通信、雷达、Wi-Fi；天线尺寸与 λ 可比，λ/4 单极天线常用；中波 990 kHz 与调频 100 MHz 预置可联动 #comm 观察调制与调谐</td></tr>
+                  <tr data-sp-row="ir"><td>红外线</td><td>f 3×10¹¹–3.9×10¹⁴ Hz；λ 770 nm–1 mm</td><td>波长比红光更长，热效应显著；一切有温度的物体都在辐射红外线；用于红外加热、遥控、热成像与遥感</td></tr>
+                  <tr data-sp-row="visible"><td>可见光</td><td>f 3.9×10¹⁴–7.9×10¹⁴ Hz；λ 380–750 nm（人眼可见约 380–770 nm）</td><td>红、橙、黄、绿、青、蓝、紫依次频率升高、波长变短、光子能量变大；三棱镜色散时紫光偏折最大、红光最小；用于照明、视觉、摄影、光纤通信</td></tr>
+                  <tr data-sp-row="uv"><td>紫外线</td><td>f 7.9×10¹⁴–3×10¹⁶ Hz；λ 10–380 nm</td><td>波长比紫光更短，荧光效应与杀菌作用显著；适量照射促进维生素 D 合成，过量照射会伤害皮肤与眼睛；用于杀菌消毒、荧光灯、防伪</td></tr>
+                  <tr data-sp-row="xray"><td>X 射线</td><td>f 3×10¹⁶–3×10¹⁹ Hz；λ 0.01–10 nm</td><td>波长极短、穿透能力强，能使荧光物质发光并使胶片感光；用于医学透视、安检、晶体结构分析与工业探伤；需防护</td></tr>
+                  <tr data-sp-row="gamma"><td>γ 射线</td><td>f 3×10¹⁹–10²³ Hz；λ &lt; 0.01 nm</td><td>频率最高、波长最短、光子能量最大、电离能力最强；来自原子核衰变等过程；用于核医学、放疗与金属探伤，需严格防护</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">本实验用统一对数坐标把 6 个波段放在同一张谱条上；可见光只占 380–750 nm 很窄一段，单列彩虹谱条放大观察。波长、频率、光子能量与 λ/4 天线长度实时联动，可切换模式、跳转波段、拖条或按 ← → 微调后记录。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note sp-formula" id="spFormula" style="margin:0 0 6px">—</p>
+            <p class="note" id="spConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：本实验采用真空（空气）中光速 c = 3.00×10⁸ m/s，波长 λ = c/f，光子能量 E = hf（h = 6.63×10⁻³⁴ J·s，1 eV = 1.60×10⁻¹⁹ J），单四分之一波长天线估算 λ/4；电磁波谱按频率 10⁴–10²² Hz 对数显示，波段分界与可见光颜色区间取高中教学近似值；画布波形仅作示意、不按比例。</p>
+    </div>
     <div id="phy-resonance" style="display:none">
       <div class="workflow" id="rsFlow" aria-label="阻抗与谐振实验流程">
         <span class="flow-step on" data-rs-step="elements"><b>1</b>元件：纯电阻 R / 电感 L / 电容 C 串联接入交流电源</span>
@@ -2022,6 +2132,9 @@
 <script src="phy-resonance.js"></script>
 <script src="phy-resonance-draw.js"></script>
 <script src="phy-resonance-view.js"></script>
+<script src="phy-spectrum.js"></script>
+<script src="phy-spectrum-draw.js"></script>
+<script src="phy-spectrum-view.js"></script>
 <script src="phy-cyclo.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>

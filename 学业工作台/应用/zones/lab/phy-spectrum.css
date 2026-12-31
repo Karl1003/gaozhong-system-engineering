@@ -1,0 +1,56 @@
+#phy-spectrum .sp-canvas-wrap{width:100%;min-width:0;overflow:hidden}
+#phy-spectrum .sci-figcaption b{margin-right:6px}
+#phy-spectrum .sp-canvas-wrap canvas{display:block;width:100%;height:390px;touch-action:none;cursor:grab;border-radius:12px}
+#phy-spectrum .sp-canvas-wrap canvas:active{cursor:grabbing}
+#phy-spectrum .sp-canvas-wrap canvas:focus-visible{outline:2px solid #ec4899;outline-offset:2px}
+#phy-spectrum .card{min-width:0}
+#phy-spectrum .sp-legend{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+#phy-spectrum .sp-key{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ec4899;margin-right:4px;vertical-align:-1px}
+#phy-spectrum .sp-key-wave{background:#38bdf8}
+#phy-spectrum .sp-key-band{background:#22c55e}
+#phy-spectrum .sp-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#phy-spectrum .sp-metrics .metric{min-width:0}
+#phy-spectrum .sp-metrics .metric b{font-size:13px;line-height:1.25;word-break:break-word}
+#phy-spectrum .sp-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+#phy-spectrum .sp-modes .btn{justify-content:center;white-space:normal;line-height:1.25;padding:7px 8px}
+#phy-spectrum .sp-band-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+#phy-spectrum .sp-band-grid .btn{justify-content:center;padding:6px 5px;font-size:11.5px;line-height:1.2;white-space:nowrap}
+#phy-spectrum .sp-presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#phy-spectrum .sp-presets .btn{padding:5px 8px;font-size:11px}
+#phy-spectrum .sp-strip-key{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:11px;color:var(--sci-muted,#8b9bb0)}
+#phy-spectrum .sp-strip-fill{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#38bdf8,#f97316,#22c55e,#a78bfa,#e2e8f0,#f472b6)}
+#phy-spectrum .sp-controls{display:grid;grid-template-columns:1fr;gap:2px}
+#phy-spectrum .sp-controls .control{margin:0 0 8px}
+#phy-spectrum .sp-controls .control label{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#phy-spectrum .sp-controls .control input[type=range]{width:100%}
+#phy-spectrum .sp-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#phy-spectrum .sp-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#phy-spectrum .sp-links .btn{padding:5px 9px;font-size:11.5px}
+#phy-spectrum #spSaveMsg{min-height:18px;margin:8px 0 0}
+#phy-spectrum #spWarn{min-height:18px;margin:0 0 8px}
+#phy-spectrum .sp-trials{margin-top:12px}
+#phy-spectrum .sp-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-spectrum .sp-trials-head h3{margin:0}
+#phy-spectrum .sp-trials .table-wrap{max-width:100%;overflow-x:auto}
+#phy-spectrum .sp-trial-table{width:100%;border-collapse:collapse}
+#phy-spectrum .sp-trial-table td,#phy-spectrum .sp-trial-table th{padding:4px 4px;font-size:11px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-spectrum .sp-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-spectrum .sp-trial-table td.sp-empty{white-space:normal;color:var(--sci-muted,#8b9bb0);line-height:1.5;padding:8px 4px}
+#phy-spectrum .sp-rule-card h3{margin-bottom:6px}
+#phy-spectrum .sp-rule-card .table-wrap{max-height:none;overflow:visible}
+#phy-spectrum .sp-rule-table{width:100%;border-collapse:collapse}
+#phy-spectrum .sp-rule-table td,#phy-spectrum .sp-rule-table th{padding:5px 6px;font-size:11.5px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-spectrum .sp-rule-table th{color:var(--sci-muted,#8b9bb0);font-weight:600}
+#phy-spectrum .sp-rule-table tr.on td{background:rgba(236,72,153,.12);color:var(--text,#e6f0fb)}
+#phy-spectrum .sp-rule-table td:first-child{white-space:nowrap;font-weight:600}
+#phy-spectrum .sp-formula{line-height:1.6}
+@media (max-width:760px){
+  #phy-spectrum .sp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #phy-spectrum .sp-metrics .metric b{font-size:12.5px}
+}
+@media (max-width:640px){
+  #phy-spectrum .sp-canvas-wrap canvas{height:520px}
+  #phy-spectrum .sp-band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #phy-spectrum .sp-trial-table td,#phy-spectrum .sp-trial-table th{font-size:10.5px;padding:4px 3px}
+  #phy-spectrum .sp-rule-table td,#phy-spectrum .sp-rule-table th{font-size:11px;padding:4px 4px}
+}

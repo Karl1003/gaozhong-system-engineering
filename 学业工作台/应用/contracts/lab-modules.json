@@ -45,7 +45,8 @@
     "lab-phy-mass": "scripts/check-phy-mass.cjs",
     "lab-phy-selector": "scripts/check-phy-selector.cjs",
     "lab-phy-sensor": "scripts/check-phy-sensor.cjs",
-    "lab-phy-resonance": "scripts/check-phy-resonance.cjs"
+    "lab-phy-resonance": "scripts/check-phy-resonance.cjs",
+    "lab-phy-spectrum": "scripts/check-phy-spectrum.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2491,6 +2492,40 @@
       "kind": "support",
       "source": "phy-resonance-view.js",
       "suite": "lab-phy-resonance",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-spectrum",
+      "title": "电磁波谱 · 电磁波的发射、传播与接收交互实验模型（全景 log f 电磁波谱与可见光 380–750 nm 双模式、λ=c/f 与 E=hf、λ/4 天线估算、波段跳转、通信预置、测量表 CSV、记录本与全真电学平台互通）",
+      "api": "PhySpectrumModel",
+      "kind": "support",
+      "source": "phy-spectrum.js",
+      "style": "phy-spectrum.css",
+      "suite": "lab-phy-spectrum",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-spectrum-draw",
+      "title": "电磁波谱画布绘制层（全景对数波谱条与可见光彩虹条、可拖当前标记、电磁波波形与粒子动效、光子能量对数轴、波长频率/光子能量/天线三卡）",
+      "api": "PhySpectrumDraw",
+      "kind": "support",
+      "source": "phy-spectrum-draw.js",
+      "suite": "lab-phy-spectrum",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-spectrum-view",
+      "title": "电磁波谱视图（全景/可见光双模式、波段跳转与通信预置、谱条拖动与键盘微调、自动扫频、测量表/CSV、记录本与全真电学平台互通）",
+      "api": "PhySpectrum",
+      "kind": "support",
+      "source": "phy-spectrum-view.js",
+      "suite": "lab-phy-spectrum",
       "pages": [
         "物理演示.html"
       ]

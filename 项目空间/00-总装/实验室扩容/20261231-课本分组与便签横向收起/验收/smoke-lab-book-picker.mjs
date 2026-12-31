@@ -158,9 +158,10 @@ const countMap = (s) => Object.fromEntries(s.books.map((b) => [b.id, b.count]));
 const keys = (s, id) => s.groups[id].cards.map((c) => c.key);
 const checks = {
   phyExists: report.pages.phy.exists && report.pages.phy.subject === 'phy',
-  phyBooks: books(report.pages.phy) === '必修一:6|必修二:2|必修三:2|选择性必修一:3|选择性必修二:13|选择性必修三:1|综合:6',
+  phyBooks: books(report.pages.phy) === '必修一:6|必修二:2|必修三:2|选择性必修一:3|选择性必修二:14|选择性必修三:1|综合:6',
   phySensorBooked: report.pages.phy.groups.x2.cards.some((c) => c.key === 'sensor' && c.title.includes('传感器') && c.meta.includes('第五章')) && report.actions.phyHiddenEm.snap.groups.x2.cards.some((c) => c.key === 'sensor' && c.title.includes('传感器') && c.meta.includes('第五章')),
   phyResonanceBooked: report.pages.phy.groups.x2.cards.some((c) => c.key === 'resonance' && c.title.includes('阻抗与谐振') && c.meta.includes('第三章')) && report.actions.phyHiddenEm.snap.groups.x2.cards.some((c) => c.key === 'resonance' && c.title.includes('阻抗与谐振') && c.meta.includes('第三章')),
+  phySpectrumBooked: report.pages.phy.groups.x2.cards.some((c) => c.key === 'spectrum' && c.title.includes('电磁波谱') && c.meta.includes('第四章')) && report.actions.phyHiddenEm.snap.groups.x2.cards.some((c) => c.key === 'spectrum' && c.title.includes('电磁波谱') && c.meta.includes('第四章')),
   phyCycloBooked: report.pages.phy.groups.x2.cards.some((c) => c.key === 'cyclo' && c.title.includes('回旋加速器') && c.meta.includes('第一章')) && report.actions.phyHiddenEm.snap.groups.x2.cards.some((c) => c.key === 'cyclo' && c.title.includes('回旋加速器') && c.meta.includes('第一章')),
   phyAmpereBooked: report.pages.phy.groups.x2.cards.some((c) => c.key === 'ampere' && c.title.includes('安培力') && c.meta.includes('第一章')) && report.actions.phyHiddenEm.snap.groups.x2.cards.some((c) => c.key === 'ampere' && c.title.includes('安培力') && c.meta.includes('第一章')),
   phyMassBooked: report.pages.phy.groups.x2.cards.some((c) => c.key === 'mass' && c.title.includes('质谱仪') && c.meta.includes('第一章')) && report.actions.phyHiddenEm.snap.groups.x2.cards.some((c) => c.key === 'mass' && c.title.includes('质谱仪') && c.meta.includes('第一章')),

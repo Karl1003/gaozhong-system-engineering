@@ -220,19 +220,19 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(sup && sup.api === 'PhyComm' && sup.source === 'phy-comm.js' && sup.style === 'phy-comm.css' && sup.kind === 'support');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-comm.cjs');
   assert(bridge.includes("'phy-comm': '无线电发射与接收'") && bridge.includes("'phy-comm': '#84cc16'") && bridge.includes('物理演示.html#comm'));
-  assert(bridge.includes("var VERSION = '1.19.0'"));
-  assert.strictEqual(units.version, '1.15.0');
-  assert.strictEqual(units.unitsOf('phy').length, 46);
-  assert.strictEqual(units.recipesOf('phy').length, 18);
+  assert(bridge.includes("var VERSION = '1.20.0'"));
+  assert.strictEqual(units.version, '1.16.0');
+  assert.strictEqual(units.unitsOf('phy').length, 47);
+  assert.strictEqual(units.recipesOf('phy').length, 19);
   ['phy-microphone', 'phy-modulator', 'phy-antenna', 'phy-tuner', 'phy-speaker'].forEach((id) => assert(units.unitById(id), id));
   const recipe = units.recipeById('phy-comm');
   assert(recipe && recipe.linkTab === 'comm' && recipe.name.includes('无线电波'));
   assert.strictEqual(recipe.slots.length, 5);
   assert(units.match('phy-comm', { 'phy-microphone': 1, 'phy-modulator': 1, 'phy-antenna': 2, 'phy-tuner': 1, 'phy-speaker': 1 }).ok);
-  assert(view.includes("VERSION = '1.14.0'") && view.includes("recipe.linkTab==='comm'"));
+  assert(view.includes("VERSION = '1.15.0'") && view.includes("recipe.linkTab==='comm'"));
   const lines = fs.readFileSync(path.join(LAB, 'phy-comm.js'), 'utf8').split(/\r?\n/).length;
   assert(lines <= 800, 'phy-comm.js 行数 ' + lines);
-  return sup.id + ' / ' + sup.suite + ' / 物理 46 单位 18 配方 / ' + lines + ' 行';
+  return sup.id + ' / ' + sup.suite + ' / 物理 47 单位 19 配方 / ' + lines + ' 行';
 });
 
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

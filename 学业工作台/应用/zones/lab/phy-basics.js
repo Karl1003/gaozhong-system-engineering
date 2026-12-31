@@ -468,6 +468,7 @@
         if($('#phy-sensor')) $('#phy-sensor').style.display=which==='sensor'?'':'none';
         if($('#phy-ac')) $('#phy-ac').style.display=which==='ac'?'':'none';
         if($('#phy-resonance')) $('#phy-resonance').style.display=which==='resonance'?'':'none';
+        if($('#phy-spectrum')) $('#phy-spectrum').style.display=which==='spectrum'?'':'none';
         if($('#phy-transformer')) $('#phy-transformer').style.display=which==='transformer'?'':'none';
         if($('#phy-problem')) $('#phy-problem').style.display=which==='problem'?'':'none';
         if($('#phy-exam')) $('#phy-exam').style.display=which==='phy-exam'?'':'none';
@@ -492,6 +493,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         if(which!=='sensor' && window.PhySensor && window.PhySensor.onHide) window.PhySensor.onHide();
         if(which!=='ac' && window.PhyAC && window.PhyAC.onHide) window.PhyAC.onHide();
         if(which!=='resonance' && window.PhyResonance && window.PhyResonance.onHide) window.PhyResonance.onHide();
+        if(which!=='spectrum' && window.PhySpectrum && window.PhySpectrum.onHide) window.PhySpectrum.onHide();
         if(which!=='transformer' && window.PhyTransformer && window.PhyTransformer.onHide) window.PhyTransformer.onHide();
         if(which==='incline'){ drawPhy(); drawPhyGraph(); drawPhyTape(); }
         else if(which==='spring'){ drawSpring(); drawSpringGraph(); }
@@ -511,6 +513,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         else if(which==='sensor' && window.PhySensor){ window.PhySensor.onShow(); }
         else if(which==='ac' && window.PhyAC){ window.PhyAC.onShow(); }
         else if(which==='resonance' && window.PhyResonance){ window.PhyResonance.onShow(); }
+        else if(which==='spectrum' && window.PhySpectrum){ window.PhySpectrum.onShow(); }
         else if(which==='transformer' && window.PhyTransformer){ window.PhyTransformer.onShow(); }
         else if(which==='problem' && window.PhyProblem){ window.PhyProblem.onShow(); }
         else if(which==='phy-exam' && window.PhyExam){ window.PhyExam.onShow(); }

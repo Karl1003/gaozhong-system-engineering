@@ -182,6 +182,7 @@
     'phy:selector':{name:'速度选择器 · 带电粒子在组合场中的运动',host:'#phy-selector .canvas-wrap'},
     'phy:sensor':{name:'传感器 · 光敏电阻、热敏电阻与霍尔元件',host:'#phy-sensor .canvas-wrap'},
     'phy:resonance':{name:'阻抗与谐振 · 电感、电容对交变电流的作用',host:'#phy-resonance .rs-canvas-wrap'},
+    'phy:spectrum':{name:'电磁波谱 · 电磁波的发射、传播与接收',host:'#phy-spectrum .sp-canvas-wrap'},
     'phy:cyclo':{name:'回旋加速器 · 洛伦兹力与现代科技',host:'#phy-cyclo .canvas-wrap'},
     'phy:lens':{name:'凸透镜成像 · 探究成像规律',host:'#phy-lens .canvas-wrap'}
   };;

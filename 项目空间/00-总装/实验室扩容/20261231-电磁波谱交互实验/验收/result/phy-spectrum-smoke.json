@@ -1,0 +1,370 @@
+{
+  "page": "物理演示.html#spectrum",
+  "checks": {
+    "hasPhySpectrum": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 766,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "电磁波谱 · 电磁波的发射、传播与接收",
+      "meta": "第四章 电磁振荡与电磁波 · 电磁波谱与发射接收联动",
+      "activeBook": "x2"
+    },
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30,
+      "txt": "📌1/5认识电磁波谱顺序与波段▸第 1 / 5 步 · 已完成 0 / 5 步认识电磁波谱顺序与波",
+      "collapsed": true
+    },
+    "liveNote": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 162,
+      "h": 32,
+      "left": 14,
+      "bottom": 81,
+      "collapsed": true,
+      "title": "📌 实时 · 物理"
+    },
+    "switchAway": {
+      "spectrumDisplay": "none",
+      "commOn": true,
+      "playing": false,
+      "visible": false
+    },
+    "switchBack": {
+      "spectrumDisplay": "block",
+      "tabOn": true,
+      "playing": false,
+      "visible": true,
+      "mode": "visible",
+      "state": "已定位 · 可见光 · 绿光"
+    }
+  },
+  "initial": {
+    "mode": "overview",
+    "logf": 14.7365,
+    "wl": 550,
+    "modeOn": "overview",
+    "bandOn": "visible",
+    "rowOn": "visible",
+    "state": "待观察",
+    "warn": "拖动波谱条或滑杆选择频率；点击波段按钮快速跳转；按 ← → 微调。",
+    "freq": "5.451×10¹⁴ Hz",
+    "lambda": "549.9 nm",
+    "energy": "2.254 eV",
+    "band": "可见光 · 绿光",
+    "antenna": "137.5 nm",
+    "scale": "纳米级（分子 / 病毒）",
+    "formula": "c = λf = 3.00×10⁸ m/s；E = hf（h = 6.63×10⁻³⁴ J·s，1 eV = 1.60×10⁻¹⁹ J）；λ/4 天线 ≈ 137.5 nm",
+    "conclusion": "电磁波谱按频率由低到高（波长由长到短）分为无线电波、红外线、可见光、紫外线、X 射线和 γ 射线；当前处于「可见光 · 绿光」：λ=549.9 nm，f=5.45×10¹⁴ Hz，光子能量 E=2.25 eV。真空中所有电磁波都以光速 c 传播，λf=c；频率越高、波长越短、光子能量越大；λ/4≈137.5 nm，可用来估量天线长度。",
+    "caption": "可见光 · 绿光 · f=5.45×10¹⁴ Hz · λ=549.9 nm · E=2.25 eV",
+    "saveMsg": "待保存：点「记录一组数据」后再导出或保存到记录本。",
+    "count": "已记录 0 组",
+    "run": "▶ 自动扫频",
+    "logfVal": "f = 5.45×10¹⁴ Hz",
+    "wlVal": "λ = 550 nm · 绿光",
+    "logfRow": "block",
+    "wlRow": "none",
+    "started": false,
+    "playing": false,
+    "trials": 0,
+    "logfInput": "14.74"
+  },
+  "drag": {
+    "mid": {
+      "dragging": true,
+      "playing": false,
+      "started": true
+    },
+    "moved": {
+      "dragging": true,
+      "logf": 8,
+      "freq": "1.000×10⁸ Hz",
+      "lambda": "3.00 m",
+      "energy": "4.136×10⁻⁷ eV",
+      "band": "无线电波 · 超短波",
+      "antenna": "74.9 cm",
+      "scale": "人体 / 课桌尺度",
+      "state": "已定位 · 无线电波 · 超短波",
+      "bandOn": "radio",
+      "rowOn": "radio",
+      "caption": "无线电波 · 超短波 · f=1.00×10⁸ Hz · λ=3.00 m · E=4.14×10⁻⁷ eV",
+      "formula": "c = λf = 3.00×10⁸ m/s；E = hf（h = 6.63×10⁻³⁴ J·s，1 eV = 1.60×10⁻¹⁹ J）；λ/4 天线 ≈ 74.9 cm"
+    },
+    "after": {
+      "dragging": false,
+      "logf": 8,
+      "state": "已定位 · 无线电波 · 超短波",
+      "warn": "拖动波谱条或滑杆选择频率；点击波段按钮快速跳转；按 ← → 微调。",
+      "saveMsg": "已定位：无线电波 · 超短波 · f=1.00×10⁸ Hz · λ=3.00 m · E=4.14×10⁻⁷ eV。可点「记录一组数据」。",
+      "run": "▶ 自动扫频",
+      "band": "无线电波 · 超短波"
+    }
+  },
+  "am": {
+    "logf": 5.99563519459755,
+    "mode": "overview",
+    "presetOn": "am",
+    "freq": "9.900×10⁵ Hz",
+    "lambda": "302.8 m",
+    "energy": "4.094×10⁻⁹ eV",
+    "band": "无线电波 · 中波",
+    "antenna": "75.71 m",
+    "caption": "无线电波 · 中波 · f=9.90×10⁵ Hz · λ=302.8 m · E=4.09×10⁻⁹ eV",
+    "saveMsg": "已切换预置：中波 990 kHz。",
+    "state": "已定位 · 无线电波 · 中波",
+    "bandOn": "radio",
+    "count": "已记录 2 组",
+    "rows": 2
+  },
+  "visible": {
+    "mode": "visible",
+    "wl": 550,
+    "modeOn": "visible",
+    "bandOn": "visible",
+    "rowOn": "visible",
+    "state": "已定位 · 可见光 · 绿光",
+    "warn": "拖动彩虹谱条或滑杆选择波长；观察颜色、频率与光子能量的变化。",
+    "freq": "5.451×10¹⁴ Hz",
+    "lambda": "550.0 nm",
+    "energy": "2.254 eV",
+    "band": "可见光 · 绿光",
+    "antenna": "137.5 nm",
+    "caption": "可见光 · 绿光 · f=5.45×10¹⁴ Hz · λ=550.0 nm · E=2.25 eV",
+    "conclusion": "当前为可见光中的绿光（λ≈550 nm）：频率 f=5.45×10¹⁴ Hz，光子能量 E=2.25 eV，λ/4≈137.5 nm。可见光只占电磁波谱很窄的一段（约 380–750 nm）：紫光波长最短、频率最高、光子能量最大，红光相反。",
+    "logfRow": "none",
+    "wlRow": "block",
+    "wlVal": "λ = 550 nm · 绿光",
+    "saveMsg": "已切换到「可见光」，拖动谱条定位后记录。"
+  },
+  "key": {
+    "wl": 570,
+    "mode": "visible",
+    "band": "可见光 · 黄光",
+    "energy": "2.175 eV",
+    "freq": "5.260×10¹⁴ Hz",
+    "caption": "可见光 · 黄光 · f=5.26×10¹⁴ Hz · λ=570.0 nm · E=2.18 eV",
+    "wlVal": "λ = 570 nm · 黄光",
+    "saveMsg": "已用键盘微调：可见光 · 黄光 · f=5.26×10¹⁴ Hz · λ=570.0 nm · E=2.18 eV。",
+    "started": true
+  },
+  "red": {
+    "wl": 700,
+    "mode": "visible",
+    "band": "可见光 · 红光",
+    "freq": "4.283×10¹⁴ Hz",
+    "energy": "1.771 eV",
+    "antenna": "175.0 nm",
+    "caption": "可见光 · 红光 · f=4.28×10¹⁴ Hz · λ=700.0 nm · E=1.77 eV",
+    "wlVal": "λ = 700 nm · 红光",
+    "conclusion": "当前为可见光中的红光（λ≈700 nm）：频率 f=4.28×10¹⁴ Hz，光子能量 E=1.77 eV，λ/4≈175.0 nm。可见光只占电磁波谱很窄的一段（约 380–750 nm）：紫光波长最短、频率最高、光子能量最大，红光相反。",
+    "rowOn": "visible",
+    "saveMsg": "已定位：可见光 · 红光 · f=4.28×10¹⁴ Hz · λ=700.0 nm · E=1.77 eV。",
+    "count": "已记录 3 组",
+    "rows": 3
+  },
+  "sweep": {
+    "before": {
+      "logf": 8,
+      "mode": "overview",
+      "band": "无线电波 · 超短波",
+      "modeOn": "overview"
+    },
+    "playing": true,
+    "started": true,
+    "logf": 9.51,
+    "state": "自动扫频中",
+    "run": "⏸ 暂停扫频",
+    "warn": "正在自动扫频：可随时点「暂停扫频」，再拖动波谱条精确定位。",
+    "caption": "无线电波 · 微波（厘米波） · f=3.24×10⁹ Hz · λ=9.3 cm · E=1.34×10⁻⁵ eV",
+    "band": "无线电波 · 微波（厘米波）",
+    "saveMsg": "自动扫频中：可随时点「暂停扫频」后记录当前工作点。"
+  },
+  "paused": {
+    "playing": false,
+    "logf": 9.79,
+    "state": "已定位 · 无线电波 · 微波（厘米波）",
+    "run": "▶ 自动扫频",
+    "warn": "拖动波谱条或滑杆选择频率；点击波段按钮快速跳转；按 ← → 微调。",
+    "saveMsg": "已暂停自动扫频：拖动波谱条或滑杆精确定位后记录。",
+    "caption": "无线电波 · 微波（厘米波） · f=6.17×10⁹ Hz · λ=4.9 cm · E=2.55×10⁻⁵ eV"
+  },
+  "gamma": {
+    "mode": "overview",
+    "logf": 20,
+    "modeOn": "overview",
+    "bandOn": "gamma",
+    "rowOn": "gamma",
+    "freq": "1.000×10²⁰ Hz",
+    "lambda": "3.00 pm",
+    "energy": "4.136×10⁵ eV",
+    "band": "γ 射线",
+    "antenna": "0.75 pm",
+    "scale": "原子核尺度",
+    "caption": "γ 射线 · f=1.00×10²⁰ Hz · λ=3.00 pm · E=4.14×10⁵ eV",
+    "conclusion": "电磁波谱按频率由低到高（波长由长到短）分为无线电波、红外线、可见光、紫外线、X 射线和 γ 射线；当前处于「γ 射线」：λ=3.00 pm，f=1.00×10²⁰ Hz，光子能量 E=4.14×10⁵ eV。真空中所有电磁波都以光速 c 传播，λf=c；频率越高、波长越短、光子能量越大；λ/4≈0.75 pm，可用来估量天线长度。",
+    "formula": "c = λf = 3.00×10⁸ m/s；E = hf（h = 6.63×10⁻³⁴ J·s，1 eV = 1.60×10⁻¹⁹ J）；λ/4 天线 ≈ 0.75 pm",
+    "saveMsg": "已跳到波段：γ 射线。",
+    "state": "已定位 · γ 射线"
+  },
+  "reset": {
+    "mode": "overview",
+    "logf": 14.7365,
+    "wl": 550,
+    "modeOn": "overview",
+    "bandOn": "visible",
+    "rowOn": "visible",
+    "state": "待观察",
+    "warn": "拖动波谱条或滑杆选择频率；点击波段按钮快速跳转；按 ← → 微调。",
+    "freq": "5.451×10¹⁴ Hz",
+    "lambda": "549.9 nm",
+    "energy": "2.254 eV",
+    "band": "可见光 · 绿光",
+    "antenna": "137.5 nm",
+    "caption": "可见光 · 绿光 · f=5.45×10¹⁴ Hz · λ=549.9 nm · E=2.25 eV",
+    "saveMsg": "已复位：回到默认工作点（550 nm / 5.45×10¹⁴ Hz），测量表保留 4 组。",
+    "trials": 4,
+    "count": "已记录 4 组",
+    "playing": false,
+    "started": false,
+    "run": "▶ 自动扫频",
+    "logfRow": "block",
+    "wlRow": "none"
+  },
+  "bridge": {
+    "msg": "已保存：f=5.451×10¹⁴ Hz；λ=550.0 nm；E=2.254 eV；可见光 · 绿光；λ/4=137.5 nm。已写入实验记录本与全真数据桥（来源「电磁波谱」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-spectrum",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "电磁波谱 · 可见光（λ=550 nm）",
+      "summary": "f=5.451×10¹⁴ Hz；λ=550.0 nm；E=2.254 eV；可见光 · 绿光；λ/4=137.5 nm"
+    },
+    "snap": {
+      "version": "1.20.0",
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-spectrum": 1
+      }
+    },
+    "label": "电磁波谱",
+    "color": "#ec4899",
+    "chartHas": true,
+    "term": {
+      "source": "phy-spectrum",
+      "sourceLabel": "电磁波谱",
+      "href": "物理演示.html#spectrum"
+    }
+  },
+  "trials": {
+    "count": "已记录 5 组",
+    "rowCount": 5,
+    "rows": [
+      [
+        "1",
+        "电磁波谱",
+        "1.00×10⁸ Hz",
+        "3.00 m",
+        "4.14×10⁻⁷ eV",
+        "无线电波 · 超短波",
+        "74.9 cm"
+      ],
+      [
+        "2",
+        "电磁波谱",
+        "9.90×10⁵ Hz",
+        "302.8 m",
+        "4.09×10⁻⁹ eV",
+        "无线电波 · 中波",
+        "75.71 m"
+      ],
+      [
+        "3",
+        "可见光",
+        "4.28×10¹⁴ Hz",
+        "700.0 nm",
+        "1.77 eV",
+        "可见光 · 红光",
+        "175.0 nm"
+      ],
+      [
+        "4",
+        "电磁波谱",
+        "1.00×10²⁰ Hz",
+        "3.00 pm",
+        "4.14×10⁵ eV",
+        "γ 射线",
+        "0.75 pm"
+      ],
+      [
+        "5",
+        "可见光",
+        "5.45×10¹⁴ Hz",
+        "550.0 nm",
+        "2.25 eV",
+        "可见光 · 绿光",
+        "137.5 nm"
+      ]
+    ],
+    "stateTrials": 5,
+    "csv": [
+      "次数,模式,频率 f/Hz,波长 λ/m,光子能量 E/eV,波段,λ/4 天线/m",
+      "1,电磁波谱,1.000e+8,2.998e+0,4.136e-7,无线电波 · 超短波,7.495e-1",
+      "2,电磁波谱,9.900e+5,3.028e+2,4.094e-9,无线电波 · 中波,7.571e+1",
+      "3,可见光,4.283e+14,7.000e-7,1.771e+0,可见光 · 红光,1.750e-7",
+      "4,电磁波谱,1.000e+20,2.998e-12,4.136e+5,γ 射线,7.495e-13",
+      "5,可见光,5.451e+14,5.500e-7,2.254e+0,可见光 · 绿光,1.375e-7"
+    ],
+    "msgBefore": "已保存：f=5.451×10¹⁴ Hz；λ=550.0 nm；E=2.254 eV；可见光 · 绿光；λ/4=137.5 nm。已写入实验记录本与全真数据桥（来源「电磁波谱」· 学科物理 · 电学平台工位）。",
+    "msgAfter": "已导出「电磁波谱-测量数据.csv」（5 组）。",
+    "tableWrap": {
+      "sw": 732,
+      "cw": 732
+    }
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 520,
+    "docW": 390,
+    "innerW": 390,
+    "state": "待观察",
+    "sticky": {
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "h": 30
+    },
+    "liveNote": {
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 162,
+      "h": 31
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pausedStable": {
+    "playing": false,
+    "logf": 9.79,
+    "state": "已定位 · 无线电波 · 微波（厘米波）"
+  },
+  "pass": true
+}

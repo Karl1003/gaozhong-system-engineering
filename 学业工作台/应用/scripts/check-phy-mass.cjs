@@ -203,7 +203,7 @@ test('物理页接线：页签/容器/控件/速查表/脚本顺序/切换钩子
   return 'tab + canvas + 2 滑杆 + 4 离子按钮 + 10 指标 + 5 行速查 + 深链 + 脚本顺序 + 课本书签 + CSS 作用域';
 });
 
-test('流程拆分与课代表：物理 20 流程、质谱仪 5 步、四页加载顺序、LABS 登记', () => {
+test('流程拆分与课代表：物理 21 流程、质谱仪 5 步、四页加载顺序、LABS 登记', () => {
   const mainFile = fs.readFileSync(path.join(LAB, 'lab-procedures.js'), 'utf8');
   const phyFile = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8');
   const ctx = { window: {} };
@@ -213,7 +213,7 @@ test('流程拆分与课代表：物理 20 流程、质谱仪 5 步、四页加�
   const mainKeys = Object.keys(P).filter((k) => k.indexOf('chem:') === 0 || k.indexOf('bio:') === 0);
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
   assert.strictEqual(mainKeys.length, 12);
-  assert.strictEqual(phyKeys.length, 20);
+  assert.strictEqual(phyKeys.length, 21);
   assert(P['phy:mass'] && P['phy:mass'].steps.length === 5 && P['phy:mass'].source.includes('质谱仪'));
   assert(P['phy:mass'].steps.every((s) => s.t && s.do && s.why && s.trap));
   assert(P['phy:mass'].steps[2].why.includes('qvB=mv²/r') && P['phy:mass'].steps[3].why.includes('α 粒子'));
@@ -226,7 +226,7 @@ test('流程拆分与课代表：物理 20 流程、质谱仪 5 步、四页加�
   });
   const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
   assert(coach.includes("'phy:mass':{name:'质谱仪 · 带电粒子在匀强磁场中的运动',host:'#phy-mass .canvas-wrap'}"));
-  return '化学/生物 12 流程 + 物理 20 流程（质谱仪 5 步）· 四页顺序加载 · LABS 已登记';
+  return '化学/生物 12 流程 + 物理 21 流程（质谱仪 5 步）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800', () => {
@@ -240,10 +240,10 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   const psup = contract.support.find((x) => x.id === 'lab-procedures-phy' || x.source === 'lab-procedures-phy.js');
   assert(psup && psup.source === 'lab-procedures-phy.js');
   assert(bridge.includes("'phy-mass': '质谱仪'") && bridge.includes("'phy-mass': '#60a5fa'") && bridge.includes('物理演示.html#mass'));
-  assert(bridge.includes("var VERSION = '1.19.0'"));
-  assert.strictEqual(units.version, '1.15.0');
-  assert.strictEqual(units.unitsOf('phy').length, 46);
-  assert.strictEqual(units.recipesOf('phy').length, 18);
+  assert(bridge.includes("var VERSION = '1.20.0'"));
+  assert.strictEqual(units.version, '1.16.0');
+  assert.strictEqual(units.unitsOf('phy').length, 47);
+  assert.strictEqual(units.recipesOf('phy').length, 19);
   const u1 = units.unitById('phy-accelerator-plate'), u2 = units.unitById('phy-detector');
   assert(u1 && u1.name === '加速电极板' && u1.note.includes('qU=½mv²'));
   assert(u2 && u2.name === '探测板' && u2.note.includes('x=2r'));
@@ -252,14 +252,14 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(recipe.slots.length, 4);
   assert.strictEqual(recipe.slots.reduce((n, s) => n + s.count, 0), 4);
   assert(units.match('phy-mass', { 'phy-ion-source': 1, 'phy-accelerator-plate': 1, 'phy-detector': 1, 'phy-magnet': 1 }).ok);
-  assert(view.includes("VERSION = '1.14.0'") && view.includes("recipe.linkTab==='mass'"));
+  assert(view.includes("VERSION = '1.15.0'") && view.includes("recipe.linkTab==='mass'"));
   const linesM = fs.readFileSync(path.join(LAB, 'phy-mass.js'), 'utf8').split(/\r?\n/).length;
   const linesP = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8').split(/\r?\n/).length;
   const linesC = fs.readFileSync(path.join(LAB, 'phy-mass.css'), 'utf8').split(/\r?\n/).length;
   const linesCode = fs.readFileSync(path.join(LAB, 'phy-mass.js'), 'utf8');
   assert(linesM <= 800 && linesP <= 800 && linesC <= 120, '行数超限 ' + linesM + '/' + linesP + '/' + linesC);
   assert(!linesCode.includes('//') && !linesCode.includes('/*') && !linesCode.includes('*/'));
-  return sup.id + ' / ' + sup.suite + ' / 物理 46 单位 18 配方 / 行数 ' + linesM + '+' + linesP + '+' + linesC;
+  return sup.id + ' / ' + sup.suite + ' / 物理 47 单位 19 配方 / 行数 ' + linesM + '+' + linesP + '+' + linesC;
 });
 
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

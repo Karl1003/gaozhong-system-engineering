@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.5.8
+version: 0.5.9
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.5.8 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.5.9 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -65,6 +65,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 11. **交变电流 · 交流发电机样板（PhyAC v1.0.0，2026-12-31 接力 14）**：`phy-ac.js`（478 行）+ `phy-ac.css`，页签 `#ac` 插在 `em` 与 `transformer` 之间（教材顺序：电磁感应→交变电流→变压器），归 `BOOK_CFG.phy.tabs` 的 `x2`（「第三章 交变电流 · 交流发电机」）；纯函数 `calc(N,B,S,f,angleDeg)` 以 cm² 输入换 m²，`Em=NBSω`、`Erms=Em/√2`、`T=1/f`、`PhiMax=B·S·1e-4`、`e=Em·sinθ`、`Φ=Φm·cosθ`，`angleDeg` 归一化 0–360，`positionCode` 用 `|sinθ|<1e-9` 判中性面、`||sinθ|-1|<1e-9` 判峰值位置；默认 N=100 / B=0.5 T / S=200 cm² / f=50 Hz / θ=0° → Em≈314.2 V、E≈222.1 V、T=0.020 s、Φm=0.0100 Wb。动画慢放系数 `SLOW=0.012`，rAF 中 `updateUi(true)` 跳过节流后的 `LabPageNotes.sync`（非 quick 时 220 ms debounce）；拖 `acAngle` 滑杆先 `stopRun()` 再改角度、按钮回「▶ 开始转动演示」。Canvas 桌面左俯视图（N/S 磁极 + 磁场线 + 倾斜线圈 + 法线 n + θ 弧 + 中性面/峰值 pill）右双曲线（e–t 正弦/Φ–t 余弦 + 当前点标线）；`W<560` 直接切单列（线圈在上、仅 e–t 图在下、状态文字一行），不强行保留双图。`LabDataBridge` v1.10.0 加 `phy-ac`（交变电流 / `#22d3ee` / 终端 `物理演示.html#ac`）；`LabUnits` v1.6.0 加 2 单位 + `phy-ac` 配方（物理 26/9/3），`LabUnitsView` v1.5.0 把 `ac` 归 `elec`；按课本选择器冒烟 `x2` 计数改 4 并新增 `ac` 卡片断言。
 12. **UI 动效与负载深化样板（PhyAC v1.1.0 + PhyLenz v1.0.0，2026-12-31 接力 15）**：① `PhyAC` 升 v1.1.0：`DEFAULT/RANGE/state/calc/recordOf/trialOf/csvOf` 全链增加负载电阻 `R`（10–100 Ω step 5，默认 20 Ω，非法 R≤0 返回 null），`calc` 兼容旧 5 参调用并返回 `R/Irms/P/iInst/pInst`（`I=E/R`、`P=E²/R`、`p=e²/R`，注意 R 减半时 P 变为 2 倍而不是 4 倍）；画布增加磁场流动光点、线圈光晕随 `|e|/Em` 脉动、电流光点按 `e` 正负换向、底部 `drawPowerStrip` 小灯泡亮度 `(e/Em)^2` 脉动 + `p`/`P` 条；画布 `pointerdown/move/up` 在发电机圆形命中区拖动直接改 `θ`（`atan2(py-cy,px-cx)*180/π-90` 归一化），拖动/滑杆都暂停自动转动；读数卡 9 项排成 **4 列主指标 + 5 列次指标**（`#phy-ac .ac-metrics-2{grid-template-columns:repeat(5,...)}`，≤760px 两列），测量表/CSV 13 列。② `PhyLenz v1.0.0`（`phy-lenz.js` + `phy-lenz.css`，页签 `#lenz` 位于 `em` 与 `ac` 之间，归 `x2`「第二章 电磁感应 · 楞次定律 · 动态磁通」）：纯函数 `fluxMagnitude(x)=Φ₀·e^(−x²/W²)`（Φ₀=0.02 Wb、W=20 cm）、`calc(pole,x,turns,vCmS,closed)` 返回 `phi/phiMag/dPhiDx/dPhiDt/dMagDt/emfSigned/emfAbs/E/trend/trendLabel/indCode/indLabel/pointer/ruleCode`；默认 N 极靠近、N=200、v=12 cm/s、x=−30 cm、闭合 → `|E|≈0.76 V`、逆时针、指针左偏；四向规则 `N-in→ccw / N-out→cw / S-in→cw / S-out→ccw`，`v=0→rest`，`closed=false→open`（有电动势无电流）；支持靠近/远离/往复/静止四模式、磁极/匝数/速度/闭合开关、开始/暂停/复位、画布直接拖动磁铁（`xFromPx` + `dragV` 限幅 ±24，松手归零）、Φ–t 滚动曲线（最多 160 点）、6 行方向速查高亮、测量表 11 列与 CSV、保存入 `LabDataBridge`（`source:'phy-lenz'`）；`ResizeObserver` 监听 canvas 尺寸变化重绘避免抽屉/滚动条出现后画布拉伸发虚。`LabDataBridge` v1.11.0、`LabUnits` v1.7.0（物理 26/10/3，新增 `phy-lenz` 配方）、`LabUnitsView` v1.6.0（`lenz` 归 `elec`）、`BOOK_CFG.phy` 选择性必修二 4→5 张卡片（`em,lenz,ac,transformer,wl-b7`）。
 
+13. **电磁振荡 · 电磁波样板（PhyOsc v1.0.0，2026-12-31 接力 16）**：phy-osc.js（约 615 行）+ phy-osc.css，页签 #osc 插在 	ransformer 与 problem 之间，归 BOOK_CFG.phy.tabs 的 x2（「第四章 电磁振荡与电磁波 · LC 振荡与电磁波」；x2 描述改「电磁感应、交变电流与电磁波」，卡片 5→6）。纯函数 calc(L,C,U0,damp,cycles)：L 以 μH、C 以 pF、U₀ 以 V 输入，内部 Lh=L*1e-6 / Cf=C*1e-12；ω=1/√(LC)、T=2π/ω、=1/T、λ=c/f（C_LIGHT=3e8）、Q₀=C·U₀、Imax=Q₀ω、Zc=√(L/C)、E₀=½CU₀²；N=cycles（0–2 可拖）、α=damp?0.16:0、q=Q₀e^(−αN)cos(2πN)、i=−Imaxe^(−αN)sin(2πN)、E_C=q²/(2C)、E_L=½Li²、E_tot=E_C+E_L=E₀e^(−2αN)；默认 200 μH / 200 pF / 6 V 无阻尼 → T=1.256637 μs、=795.7747 kHz、λ=376.991 m、Q₀=1.2 nC、Imax=6.0 mA、E₀=3.6 nJ、Zc=1000 Ω、中波。相位码 qmax（q 最大 · i=0）/imax（i 最大 · q=0）/xchange（能量互换），q 与 i 恒差 T/4，不要用 q=0 直接判 imax 而对无阻尼初态漏判。频段边界：30k–526.5k 长波、526.5k–1.6065M 中波、2.3M–26.1M 短波，默认中波。画布三面板 + 图上按住拖动改 state.cycles（暂停自动振荡，按钮显示「继续振荡」）；draw 中波形初态提示与  = c 必须避开 E/B 波峰与 λ 胶囊，初态提示居中于 (waveStart+waveEnd)/2、 = c 画在波形之后基线下方。LabDataBridge v1.12.0（phy-osc / #a78bfa / lec / 终端 物理演示.html#osc）、LabUnits v1.8.0 新增 phy-capacitor + phy-inductor 与 phy-osc 配方（物理 28/11/3）、LabUnitsView v1.7.0（osc 归 lec）；check-phy-osc 11 项、check-lab-data-bridge 27 项、check-lab-units 82/0；按课本选择器冒烟同步 x2:6 并新增 osc 断言（22/22）。
 ## 悬浮实验便签与按课本选实验规范（2026-12-31 用户定，所有交互实验共用）
 
 - `lab-coach.js` 的 `#labSticky` 一律为悬浮可拖动浮层，**不得收起后消失**，也**不得只纵向收起、横向仍留长条**：`.lab-sticky.collapsed` 必须可见且纵横都收成约 89×30 px 小胶囊，只显示 `📌`（`#lsHead b`）+ 当前步数 `#lsPos`（`x/y`）+ `#lsToggle` 的 `▸`；`#lsNow` 收起时由 CSS 隐藏，步骤名写入 `#lsHead.title`（`实验便签 · 第 x/y 步 · 步骤名（单击展开/收起 · 拖动移动）`）与 `#lsToggle` 的 `aria-label`（展开实验便签/收起实验便签）；展开态才显示「📌 实验便签」与「收起」。用户 2026-12-31 纠正旧版「收起仍带步骤名」口径已作废。
@@ -131,6 +132,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 给实验面板加宽表格列数后要检查指标卡是否出现「孤卡」：`PhyAC v1.1` 的 9 张读数卡按 4 列会变成 4+4+1，改成主行 4 列 + 次行 5 列（≤760px 两列）避免最后一张「平均功率」独占一行。
 - 功率类公式的倍率关系别凭直觉写测试：`P=E²/R` 中 R 减半时 I 加倍但 P 只变为 2 倍；瞬时功率 `p=e²/R` 在 θ=90° 时是平均功率的 2 倍（`2P`）。
 - 画布 `fitCanvas` 后 CSS 宽度可能随后续布局变化（如滚动条出现）而画布缓冲未重算，出现轻微横向拉伸；在 bind 中加 `ResizeObserver`（仅可见时 `draw()`）比只监听 `window.resize` 稳。
+- 电磁振荡阻尼不要用两套衰减率近似（q∝e^(−αN) 而 i 按另一套）：取 i=−Imaxe^(−αN)sin(2πN) 与 q=Q₀e^(−αN)cos(2πN)，总能量严格等于 E₀e^(−2αN)，方能保证 qmax 时 i=0 与能量单调衰减。 高/低频段边界只给连续分段，不在间隙（1.6065M–2.3M）硬凑短波。PhyOsc.calc 遇到 L/C/U₀≤0、cycles<0 或非数值返回 null。新函数 andOf(fKHz) 单位统一 kHz，避免 Hz/kHz 混判。phy-osc.css 的 #phy-osc .card{min-width:0} 与表格 overflow-x:auto 不可少，否则 390 窄屏被 11 列表撑宽。LabUnits 配方 linkTab:'osc' 必须在 LabUnitsView 的工位映射里归 lec，否则会掉回默认电学之外的误判（虽当前 fallback 为 elec，仍显式登记）。BOOK_CFG x2 描述、卡片断言与 smoke-lab-book-picker.mjs 的 5→6 要同步更新，否则旧冒烟失败。README/SKILL 的 support 计数按实跑 check-lab-contract.mjs 更新为 65（modules 104/runtime 188/legacy 5（新增 phy-osc.js / phy-osc.css 两个运行时文件））。并行线未提交时共享文件（phy-basics.js、lab-data-bridge.js、lab-units.js、lab-units-view.js、lab-v2.js）工作区可能混有去注释改动：提交时从 HEAD 重建并仅叠本线语义 hunk。smoke-phy-osc.mjs 的 390 窄屏截图需把视口高度设 ≈1200 并 ocCanvas.scrollIntoView，否则 900 高度只拍到画布上半截，无法核对底部相位图与图例。
 - 回路断开且磁铁静止时 `E=0`，文案不能写「有感应电动势 |E| = 0.00 V」：`directionText/conclusionText` 在 `!closed` 分支内先按 `emfAbs<0.005` 区分「断开且磁通不变」与「断开且磁通变化」。
 
 ## 硬验收（可机检）
@@ -149,4 +151,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 64 / pages 19 / runtime 186 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 65 / pages 19 / runtime 188 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

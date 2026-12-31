@@ -1,0 +1,220 @@
+{
+  "page": "物理演示.html#osc",
+  "checks": {
+    "hasPhyOsc": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 766,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "电磁振荡 · 电磁波",
+      "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+      "activeBook": "x2"
+    },
+    "csvLines": [
+      "次数,电感L/μH,电容C/pF,初始电压U₀/V,阻尼,周期T/μs,频率f/kHz,真空波长λ/m,最大电流Imax/mA,初始能量E₀/nJ,相位状态",
+      "1,200,200,6,无阻尼,1.257,795.8,377,6.0,3.60,能量互换",
+      "2,500,1000,10,无阻尼,4.443,225.1,1333,14.1,50.00,电荷最大",
+      "3,10,20,6,无阻尼,0.089,11254.0,27,8.5,0.36,电荷最大"
+    ],
+    "switchAway": {
+      "oscDisplay": "none",
+      "transformerOn": true,
+      "playing": false
+    },
+    "switchBack": {
+      "oscDisplay": "block",
+      "tabOn": true,
+      "playing": false,
+      "runLabel": "▶ 继续振荡"
+    }
+  },
+  "initial": {
+    "T": "1.257 μs",
+    "f": "795.8 kHz",
+    "lambda": "377 m",
+    "imax": "6.0 mA",
+    "q": "1.20 nC",
+    "i": "0.00 mA",
+    "ec": "3.60 nJ",
+    "el": "0.00 nJ",
+    "et": "3.60 nJ",
+    "state": "待起振",
+    "warn": "开关断开：电容器已充电 q=1.20 nC，电路中没有电流；点击「开始振荡」闭合开关，电场能开始转化为磁场能。",
+    "formula": "T = 2π√(LC) = 1.257 μs；f = 1/T = 795.8 kHz；λ = c/f = 377.0 m；Q₀ = C·U₀ = 1.20 nC；Imax = Q₀ω = 6.0 mA",
+    "caption": "L=200 μH · C=200 pF · U₀=6 V · 无阻尼（理想 LC） · f=795.8 kHz（无线电波 · 中波）· T=1.257 μs",
+    "conclusion": "LC 回路中，电容器放电时电场能转化为磁场能，充电时磁场能转化为电场能；q 与 i 相位相差 T/4，电场能与磁场能都以 T/2 为周期变化。理想无阻尼时总能量 E₀ = ½CU₀² = 3.60 nJ 保持不变；改变 L 或 C 可改变周期 T=2π√(LC)：本工况 f=795.8 kHz，真空波长 λ=c/f=377.0 m（无线电波 · 中波）；要发射波长更短的电磁波，应减小 L 或 C 以提高频率。",
+    "L": 200,
+    "C": 200,
+    "U0": 6,
+    "damp": false,
+    "started": false,
+    "playing": false,
+    "cycles": 0,
+    "rowOn": "qmax"
+  },
+  "run": {
+    "mid": {
+      "playing": true,
+      "started": true,
+      "cycles": 0.9493000000000005,
+      "runLabel": "⏸ 暂停振荡",
+      "q": "1.14 nC",
+      "i": "1.88 mA",
+      "ec": "3.25 nJ",
+      "el": "0.35 nJ",
+      "et": "3.60 nJ",
+      "state": "能量互换",
+      "warn": "电荷量 q 与电流 i 同时变化：电场能与磁场能正在相互转化，q 与 i 的相位相差 T/4。",
+      "rowOn": "exchange",
+      "energySum": 3.5999999999999996
+    }
+  },
+  "drag": {
+    "mid": {
+      "dragging": true,
+      "playing": false,
+      "cycles": 0.6122190201729109,
+      "q": "-0.91 nC",
+      "i": "3.89 mA",
+      "state": "能量互换",
+      "warn": "电荷量 q 与电流 i 同时变化：电场能与磁场能正在相互转化，q 与 i 的相位相差 T/4。",
+      "rowOn": "exchange",
+      "runLabel": "▶ 继续振荡"
+    },
+    "moved": {
+      "cycles": 0.8108933717579251,
+      "q": "0.45 nC",
+      "i": "5.57 mA",
+      "state": "能量互换",
+      "rowOn": "exchange",
+      "runLabel": "▶ 继续振荡"
+    },
+    "after": {
+      "dragging": false,
+      "cycles": 0.8108933717579251,
+      "playing": false,
+      "runLabel": "▶ 继续振荡"
+    }
+  },
+  "damped": {
+    "playing": true,
+    "damp": true,
+    "cycles": 0.9160000000000004,
+    "et": "2.69 nJ",
+    "ec": "2.00 nJ",
+    "el": "0.68 nJ",
+    "conclusion": "LC 回路中，电容器放电时电场能转化为磁场能，充电时磁场能转化为电场能；q 与 i 相位相差 T/4，电场能与磁场能都以 T/2 为周期变化。有阻尼时振幅逐渐衰减、总能量减小：初始 E₀ = ½CU₀² = 3.60 nJ，当前 E总 = 2.69 nJ；改变 L 或 C 可改变周期 T=2π√(LC)：本工况 f=795.8 kHz，真空波长 λ=c/f=377.0 m（无线电波 · 中波）；要发射波长更短的电磁波，应减小 L 或 C 以提高频率。",
+    "state": "能量互换",
+    "env": 0.8636739103454973,
+    "etNum": 2.6853574442813355
+  },
+  "params": {
+    "lo": {
+      "T": "4.443 μs",
+      "f": "225.1 kHz",
+      "lambda": "1333 m",
+      "imax": "14.1 mA",
+      "ec": "50.00 nJ",
+      "et": "50.00 nJ",
+      "caption": "L=500 μH · C=1000 pF · U₀=10 V · 无阻尼（理想 LC） · f=225.1 kHz（无线电波 · 长波）· T=4.443 μs",
+      "state": "待起振"
+    },
+    "hi": {
+      "T": "0.089 μs",
+      "f": "11254.0 kHz",
+      "lambda": "27 m",
+      "imax": "8.5 mA",
+      "ec": "0.36 nJ",
+      "et": "0.36 nJ",
+      "caption": "L=10 μH · C=20 pF · U₀=6 V · 无阻尼（理想 LC） · f=11254.0 kHz（无线电波 · 短波）· T=0.089 μs",
+      "state": "待起振"
+    }
+  },
+  "trials": {
+    "count": "3 组",
+    "rowCount": 3,
+    "rows": [
+      [
+        "1",
+        "200",
+        "200",
+        "6",
+        "无阻尼",
+        "1.257",
+        "795.8",
+        "377",
+        "6.0",
+        "3.60",
+        "能量互换"
+      ],
+      [
+        "2",
+        "500",
+        "1000",
+        "10",
+        "无阻尼",
+        "4.443",
+        "225.1",
+        "1333",
+        "14.1",
+        "50.00",
+        "电荷最大"
+      ],
+      [
+        "3",
+        "10",
+        "20",
+        "6",
+        "无阻尼",
+        "0.089",
+        "11254.0",
+        "27",
+        "8.5",
+        "0.36",
+        "电荷最大"
+      ]
+    ],
+    "stateTrials": 3
+  },
+  "bridge": {
+    "msg": "已保存：LC 振荡：L=200 μH；C=200 pF；U₀=6 V；无阻尼；T=1.257 μs；f=795.8 kHz；λ=377.0 m；Imax=6.0 mA；E₀=3.60 nJ；电场能与磁场能周期互换。已写入实验记录本与全真数据桥（来源「电磁振荡」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-osc",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "电磁振荡 · 电磁波（f=795.8 kHz）",
+      "summary": "LC 振荡：L=200 μH；C=200 pF；U₀=6 V；无阻尼；T=1.257 μs；f=795.8 kHz；λ=377.0 m；Imax=6.0 mA；E₀=3.60 nJ；电场能与磁场能周期互换"
+    },
+    "snap": {
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-osc": 1
+      }
+    },
+    "nonModelNote": true
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 500,
+    "docW": 390,
+    "innerW": 390
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

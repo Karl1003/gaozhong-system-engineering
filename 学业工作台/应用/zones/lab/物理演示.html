@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="phy-transformer.css">
 <link rel="stylesheet" href="phy-ac.css">
 <link rel="stylesheet" href="phy-lenz.css">
+<link rel="stylesheet" href="phy-osc.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -68,6 +69,7 @@
         <button class="subtab" data-phy="lenz" role="tab" aria-selected="false">楞次定律 · 动态磁通</button>
         <button class="subtab" data-phy="ac" role="tab" aria-selected="false">交变电流 · 交流发电机</button>
         <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
+        <button class="subtab" data-phy="osc" role="tab" aria-selected="false">电磁振荡 · 电磁波</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
         <button class="subtab" data-phy="graph" role="tab" aria-selected="false">运动与电磁图像</button>
@@ -745,7 +747,97 @@
       </div>
       <p class="footer-note">说明：磁通量按 Φ(x)=Φ₀·e^(−x²/W²) 随磁铁相对线圈的位置变化建模（Φ₀=0.02 Wb、W=20 cm），感应电动势 |E|=N·|ΔΦ/Δt|；方向按楞次定律“增反减同/来拒去留”判定（从磁铁侧看线圈）。模型用于理解磁通变化、电动势、感应电流方向与回路通断的关系，不替代真实实验测量。</p>
     </div>
-    <div id="phy-ac" style="display:none">
+    <div id="phy-osc" style="display:none">
+      <div class="workflow" id="oscFlow" aria-label="电磁振荡 · 电磁波实验流程">
+        <span class="flow-step on"><b>1</b>电容器充电，与电感线圈、开关组成 LC 回路</span>
+        <span class="flow-step"><b>2</b>闭合开关，观察电荷、电流与电场能/磁场能相互转换</span>
+        <span class="flow-step"><b>3</b>在 q–t / i–t 图上拖动相位，比较 q 与 i 相差 T/4</span>
+        <span class="flow-step"><b>4</b>改变 L、C、U₀ 与阻尼，验证 T = 2π√(LC) 与 f = 1/T</span>
+        <span class="flow-step"><b>5</b>观察天线辐射的电磁波：λ = c/f 随频率改变</span>
+      </div>
+      <div class="apparatus-bar" aria-label="电磁振荡 · 电磁波实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M14 5 L14 19 M26 5 L26 19 M20 2 L20 22" stroke-dasharray="2 2"/></svg><b>电容器 C</b>·储存电场能</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M8 12 C10 4 14 4 16 12 C18 20 22 20 24 12 C26 4 30 4 32 12"/></svg><b>电感线圈 L</b>·储存磁场能</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="12" cy="12" r="2"/><circle cx="28" cy="12" r="2"/><path d="M14 12 L26 7"/></svg><b>开关 S</b>·起振/断开</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 L20 21 M20 12 C24 8 28 8 31 12 C28 16 24 16 20 12"/></svg><b>天线</b>·辐射电磁波</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap oc-canvas-wrap">
+            <canvas id="ocCanvas" aria-label="LC 振荡电路、电磁波与 q–t / i–t 图，拖动底部图像可拨动相位"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:#fbbf24"></i>电场能 / E</span>
+              <span><i class="dot" style="background:#22d3ee"></i>磁场能 / i、B</span>
+              <span><i class="dot" style="background:#a78bfa"></i>电磁波辐射</span>
+              <span><i class="dot" style="background:#ff9d6b"></i>正电荷</span>
+              <span><i class="dot" style="background:#6ecbff"></i>负电荷</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · LC 振荡回路、电磁波与 q–t / i–t 相位图</b><span id="ocCaption">—</span></p>
+          <div class="metrics oc-metrics" style="margin-top:12px">
+            <div class="metric"><span>振荡周期 T</span><b id="ocMT">1.257 μs</b></div>
+            <div class="metric"><span>频率 f</span><b id="ocMF">795.8 kHz</b></div>
+            <div class="metric"><span>真空波长 λ</span><b id="ocMLambda">377 m</b></div>
+            <div class="metric"><span>最大电流 Imax</span><b id="ocMImax">6.0 mA</b></div>
+          </div>
+          <div class="metrics oc-metrics oc-metrics-2">
+            <div class="metric"><span>电荷量 q</span><b id="ocMQ">1.20 nC</b></div>
+            <div class="metric"><span>电流 i</span><b id="ocMI">0.00 mA</b></div>
+            <div class="metric"><span>电场能 E_C</span><b id="ocMEC">3.60 nJ</b></div>
+            <div class="metric"><span>磁场能 E_L</span><b id="ocMEL">0.00 nJ</b></div>
+            <div class="metric"><span>总能量 E总</span><b id="ocMET">3.60 nJ</b></div>
+          </div>
+          <div class="oc-actions">
+            <button class="btn primary" id="ocRun">▶ 开始振荡</button>
+            <button class="btn" id="ocReset">复位</button>
+            <button class="btn small" id="ocSave">保存到记录本</button>
+            <a class="btn small" id="ocFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="ocSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「电磁振荡」· 电学平台工位）。</p>
+          <div class="card soft oc-trials">
+            <div class="oc-trials-head"><h3>测量记录</h3><span class="pill" id="ocCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="oc-trial-table">
+                <thead><tr><th>次数</th><th>L/μH</th><th>C/pF</th><th>U₀/V</th><th>阻尼</th><th>T/μs</th><th>f/kHz</th><th>λ/m</th><th>Imax/mA</th><th>E₀/nJ</th><th>相位</th></tr></thead>
+                <tbody id="ocRows"><tr><td colspan="11" class="note">点击“开始振荡”或在 q–t / i–t 图上拖动相位，再点击“记录一组数据”，可对比不同 L、C、U₀ 与阻尼下的周期、频率、波长和能量转换。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="oc-actions" style="margin-top:8px">
+              <button class="btn small" id="ocRecord">记录一组数据</button>
+              <button class="btn small" id="ocCsv">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="ocState">待起振</span></div>
+          <div class="control"><label><span>电感线圈 L</span><b id="ocLVal">200 μH</b></label><input type="range" id="ocL" min="10" max="500" step="10" value="200" aria-label="电感线圈 L"></div>
+          <div class="control"><label><span>电容器 C</span><b id="ocCVal">200 pF</b></label><input type="range" id="ocC" min="20" max="1000" step="20" value="200" aria-label="电容器 C"></div>
+          <div class="control"><label><span>初始电压 U₀（电容充电）</span><b id="ocU0Val">6 V</b></label><input type="range" id="ocU0" min="1" max="10" step="1" value="6" aria-label="初始电压 U₀"></div>
+          <div class="control"><label class="oc-check"><input type="checkbox" id="ocDamp"> 有阻尼（振幅与总能量逐渐衰减）</label></div>
+          <p class="note" id="ocWarn" role="status">开关断开：电容器已充电，电路中没有电流；点击「开始振荡」闭合开关。</p>
+          <div class="card soft oc-rule-card">
+            <h3>振荡相位速查（q 与 i 相差 T/4）</h3>
+            <div class="table-wrap">
+              <table class="oc-rule-table">
+                <thead><tr><th>相位</th><th>电荷与电流</th><th>能量状态</th><th>下一阶段</th></tr></thead>
+                <tbody>
+                  <tr data-osc-row="qmax"><td>电荷最大</td><td>q = Q₀，i = 0</td><td>电场能最大，磁场能为 0</td><td>电容器开始放电</td></tr>
+                  <tr data-osc-row="imax"><td>电流最大</td><td>q = 0，i = Imax</td><td>磁场能最大，电场能为 0</td><td>线圈给电容器反向充电</td></tr>
+                  <tr data-osc-row="exchange"><td>能量互换</td><td>q、i 同时变化</td><td>E_C 与 E_L 此消彼长</td><td>向下一峰值过渡</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">LC 回路：电容器放电时电场能转化为磁场能，充电时磁场能转化为电场能；振荡周期 T=2π√(LC)，频率 f=1/T；电场能与磁场能都以 T/2 为周期变化。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note" id="ocFormula" style="margin:0 0 6px">T = 2π√(LC)，f = 1/T，λ = c/f</p>
+            <p class="note" id="ocConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：L 以 μH、C 以 pF 计，Lh=L×10⁻⁶ H、Cf=C×10⁻¹² F；q(t)=Q₀·e^(−αN)·cos(2πN)，无阻尼 α=0，N 为周期数；i=dq/dt；E_C=q²/(2C)，E_L=Li²/2；λ=c/f 取真空光速 c=3×10⁸ m/s。天线辐射的电磁波按 E⊥B⊥传播方向示意，波长与频率成反比；模型用于理解 LC 振荡、相位关系与电磁波谱，不替代真实高频实验测量。</p>
+    </div>    <div id="phy-ac" style="display:none">
       <div class="workflow" id="acFlow" aria-label="交变电流 · 交流发电机实验流程">
         <span class="flow-step on"><b>1</b>线圈从中性面开始匀速转动</span>
         <span class="flow-step"><b>2</b>观察 e–t 按正弦规律变化、Φ–t 按余弦规律变化</span>
@@ -1191,6 +1283,7 @@
 <script src="phy-transformer.js"></script>
 <script src="phy-ac.js"></script>
 <script src="phy-lenz.js"></script>
+<script src="phy-osc.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

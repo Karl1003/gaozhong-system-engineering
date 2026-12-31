@@ -37,7 +37,8 @@
     "lab-phy-em": "scripts/check-phy-em.cjs",
     "lab-phy-transformer": "scripts/check-phy-transformer.cjs",
     "lab-phy-ac": "scripts/check-phy-ac.cjs",
-    "lab-phy-lenz": "scripts/check-phy-lenz.cjs"
+    "lab-phy-lenz": "scripts/check-phy-lenz.cjs",
+    "lab-phy-osc": "scripts/check-phy-osc.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2339,6 +2340,18 @@
       "source": "phy-lenz.js",
       "style": "phy-lenz.css",
       "suite": "lab-phy-lenz",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-osc",
+      "title": "电磁振荡 · 电磁波交互实验（L/C/U₀/阻尼可调、LC 回路与能量条动效、天线辐射 E⊥B 电磁波、q–t/i–t 相位图可拖动拨动相位、T=2π√(LC) 与 λ=c/f、记录本与全真电学平台互通）",
+      "api": "PhyOsc",
+      "kind": "support",
+      "source": "phy-osc.js",
+      "style": "phy-osc.css",
+      "suite": "lab-phy-osc",
       "pages": [
         "物理演示.html"
       ]

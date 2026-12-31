@@ -1,0 +1,33 @@
+#phy-osc .oc-canvas-wrap canvas{height:390px;touch-action:pan-y;cursor:grab}
+#phy-osc .oc-canvas-wrap canvas:active{cursor:grabbing}
+#phy-osc .card{min-width:0}
+#phy-osc .oc-trials .table-wrap{max-width:100%;overflow-x:auto}
+#phy-osc .oc-metrics .metric b{font-size:16px}
+#phy-osc .oc-metrics-2{grid-template-columns:repeat(5,1fr);margin-top:8px}
+#phy-osc .oc-metrics-2 .metric b{font-size:14px}
+#phy-osc .oc-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-osc #ocSaveMsg{min-height:18px;margin:8px 0 0}
+#phy-osc #ocWarn{min-height:18px;margin:0 0 8px;line-height:1.6}
+#phy-osc .oc-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-osc .oc-trials-head h3{margin:0}
+#phy-osc .oc-trials{margin-top:12px}
+#phy-osc .oc-trial-table{width:100%;border-collapse:collapse}
+#phy-osc .oc-trial-table td,#phy-osc .oc-trial-table th{padding:4px 6px;font-size:12px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-osc .oc-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-osc .oc-trial-table td.note{white-space:normal}
+#phy-osc .oc-check{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfe4ff;cursor:pointer;padding:7px 9px;border-radius:8px;border:1px solid rgba(139,155,176,.25);background:rgba(15,32,51,.55)}
+#phy-osc .oc-check input{accent-color:#a78bfa;width:16px;height:16px}
+#phy-osc .oc-rule-card{margin-top:8px}
+#phy-osc .oc-rule-table{width:100%;border-collapse:collapse}
+#phy-osc .oc-rule-table td,#phy-osc .oc-rule-table th{padding:4px 6px;font-size:12px;border-bottom:1px solid rgba(139,155,176,.16);text-align:left}
+#phy-osc .oc-rule-table th{color:#9fb6c9;font-weight:600;white-space:nowrap}
+#phy-osc .oc-rule-table tr.on td{background:rgba(167,139,250,.16);color:#f3efff;font-weight:600}
+@media (max-width:760px){
+  #phy-osc .oc-metrics-2{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  #phy-osc .oc-canvas-wrap canvas{height:500px}
+  #phy-osc .oc-metrics .metric b{font-size:14px}
+  #phy-osc .oc-metrics-2 .metric b{font-size:13px}
+  #phy-osc .oc-trial-table td,#phy-osc .oc-trial-table th{font-size:11px;padding:4px 4px}
+}

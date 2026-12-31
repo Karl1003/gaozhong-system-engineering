@@ -3,7 +3,7 @@
    换产物只换配方，不重写单位库。纯数据 / 规则 API 可在 Node 中 require，浏览器挂 window.LabUnits。 */
 (function(root){
   'use strict';
-  var VERSION = '1.7.0';
+  var VERSION = '1.8.0';
   var SUBJECT_ORDER = ['bio','chem','phy','math'];
 
   function unit(id,name,symbol,color,shape,role,note,extra){
@@ -258,7 +258,9 @@
     unit('phy-transformer','变压器','n','#f59e0b','hex','变压装置','利用电磁感应改变交流电压；理想变压器 U₁/U₂=n₁/n₂、P入=P出，只能改变交流电压。'),
     unit('phy-transmission-line','输电线','R','#f97316','rod','输电线路','远距离输送电能的导线存在电阻 R线；I=P/U₂，线损 P损=I²R线。'),
     unit('phy-ac-generator','交流发电机','~','#22d3ee','ring','电源装置','线圈在匀强磁场中匀速转动产生正弦式交变电动势；峰值 Em=NBSω，有效值 E=Em/√2。'),
-    unit('phy-slip-ring','滑环与电刷','↻','#f0b35a','ring','导电部件','把转动线圈产生的电流引到外电路：滑环随线圈转动、电刷固定，交流电由此输出。')
+    unit('phy-slip-ring','滑环与电刷','↻','#f0b35a','ring','导电部件','把转动线圈产生的电流引到外电路：滑环随线圈转动、电刷固定，交流电由此输出。'),
+    unit('phy-capacitor','电容器','C','#fbbf24','chip','储能元件','储存电荷与电场能；充放电时与电感线圈交换能量，LC 回路周期 T=2π√(LC)。'),
+    unit('phy-inductor','电感线圈','L','#a78bfa','ring','储能元件','通过自感阻碍电流变化，储存磁场能；与电容器组成 LC 振荡回路并向天线辐射电磁波。')
   ];
   var PHY_RECIPES = [
     recipe('phy-series','phy','串联电路','串联电路','I=I₁=I₂, U=U₁+U₂, R=R₁+R₂',
@@ -310,7 +312,12 @@
       '交流电源经升压变压器提高电压，通过输电线送往用户端；提高输电电压可减小输送电流，从而显著减小线损。',
       ['交流电源接入变压器原线圈','设置匝数比实现升压','经输电线输送电能','观测用户端电压、线损与效率'],
       [['phy-power',1,'交流电源'],['phy-transformer',1,'变压器'],['phy-transmission-line',1,'输电线'],['phy-bulb',1,'用户负载']],'电路连接',
-      '理想变压器 P入=P出；变压器不改变恒定直流电压；远距离输电采用高压输电减小 I 和 P损=I²R线。','transformer','')
+      '理想变压器 P入=P出；变压器不改变恒定直流电压；远距离输电采用高压输电减小 I 和 P损=I²R线。','transformer',''),
+    recipe('phy-osc','phy','电磁振荡 · 电磁波','LC 振荡回路','T = 2π√(LC)，f = 1/T，λ = c/f',
+      '电容器与电感线圈组成 LC 回路：闭合开关后电荷与电流按正弦规律周期性变化，电场能与磁场能相互转化，并可由天线向外辐射电磁波。',
+      ['把电容器充电到初始电压 U₀','电容器、电感线圈与开关连成闭合 LC 回路','闭合开关，观察 q、i 与电场能/磁场能相互转化','改变 L、C 比较周期 T=2π√(LC) 与波长 λ=c/f'],
+      [['phy-capacitor',1,'电容器'],['phy-inductor',1,'电感线圈'],['phy-switch',1,'开关'],['phy-wire',2,'导线']],'电路连接',
+      '电容器放电时电场能转化为磁场能，充电时相反；q 与 i 相位相差 T/4；理想无阻尼总能量守恒；T=2π√(LC)，提高频率需减小 L、C，λ=c/f 变短。','osc','')
   ];
   var PHY_COMPARES = [
     cmp('phy-cmp-series-parallel','phy','串联 vs 并联',['串联电路','并联电路'],[

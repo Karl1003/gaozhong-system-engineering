@@ -32,7 +32,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 4,
+          "count": 6,
           "on": false
         },
         {
@@ -185,6 +185,14 @@
               "visible": false
             },
             {
+              "key": "lenz",
+              "title": "楞次定律 · 动态磁通",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "ac",
               "title": "交变电流 · 交流发电机",
               "tag": "交变电流",
@@ -197,6 +205,14 @@
               "title": "变压器与输电",
               "tag": "交变电流",
               "meta": "第三章 交变电流 · 变压器与远距离输电",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "osc",
+              "title": "电磁振荡 · 电磁波",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
               "on": false,
               "visible": false
             },
@@ -876,7 +892,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 4,
+          "count": 6,
           "on": false
         },
         {
@@ -1029,6 +1045,14 @@
               "visible": false
             },
             {
+              "key": "lenz",
+              "title": "楞次定律 · 动态磁通",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "ac",
               "title": "交变电流 · 交流发电机",
               "tag": "交变电流",
@@ -1041,6 +1065,14 @@
               "title": "变压器与输电",
               "tag": "交变电流",
               "meta": "第三章 交变电流 · 变压器与远距离输电",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "osc",
+              "title": "电磁振荡 · 电磁波",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
               "on": false,
               "visible": false
             },
@@ -1165,7 +1197,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 4,
+            "count": 6,
             "on": false
           },
           {
@@ -1318,6 +1350,14 @@
                 "visible": false
               },
               {
+                "key": "lenz",
+                "title": "楞次定律 · 动态磁通",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+                "on": false,
+                "visible": false
+              },
+              {
                 "key": "ac",
                 "title": "交变电流 · 交流发电机",
                 "tag": "交变电流",
@@ -1330,6 +1370,14 @@
                 "title": "变压器与输电",
                 "tag": "交变电流",
                 "meta": "第三章 交变电流 · 变压器与远距离输电",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "osc",
+                "title": "电磁振荡 · 电磁波",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
                 "on": false,
                 "visible": false
               },
@@ -1455,7 +1503,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 4,
+            "count": 6,
             "on": true
           },
           {
@@ -1608,6 +1656,14 @@
                 "visible": true
               },
               {
+                "key": "lenz",
+                "title": "楞次定律 · 动态磁通",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+                "on": false,
+                "visible": true
+              },
+              {
                 "key": "ac",
                 "title": "交变电流 · 交流发电机",
                 "tag": "交变电流",
@@ -1620,6 +1676,14 @@
                 "title": "变压器与输电",
                 "tag": "交变电流",
                 "meta": "第三章 交变电流 · 变压器与远距离输电",
+                "on": false,
+                "visible": true
+              },
+              {
+                "key": "osc",
+                "title": "电磁振荡 · 电磁波",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
                 "on": false,
                 "visible": true
               },
@@ -1700,14 +1764,14 @@
             ]
           }
         },
-        "title": "选择性必修二 · 电磁感应与交变电流",
-        "meta": "按课本分组 · 4 个实验 · 点击卡片切换",
+        "title": "选择性必修二 · 电磁感应、交变电流与电磁波",
+        "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
         "activeTabKey": "em",
         "scrollW": 1430,
         "innerW": 1440,
         "barRect": {
           "w": 1170,
-          "h": 189
+          "h": 255
         }
       },
       "panelVisible": true,
@@ -1745,7 +1809,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 4,
+          "count": 6,
           "on": false
         },
         {
@@ -1898,6 +1962,14 @@
               "visible": false
             },
             {
+              "key": "lenz",
+              "title": "楞次定律 · 动态磁通",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "ac",
               "title": "交变电流 · 交流发电机",
               "tag": "交变电流",
@@ -1910,6 +1982,14 @@
               "title": "变压器与输电",
               "tag": "交变电流",
               "meta": "第三章 交变电流 · 变压器与远距离输电",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "osc",
+              "title": "电磁振荡 · 电磁波",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
               "on": false,
               "visible": false
             },
@@ -2033,7 +2113,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 4,
+            "count": 6,
             "on": false
           },
           {
@@ -2186,6 +2266,14 @@
                 "visible": false
               },
               {
+                "key": "lenz",
+                "title": "楞次定律 · 动态磁通",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+                "on": false,
+                "visible": false
+              },
+              {
                 "key": "ac",
                 "title": "交变电流 · 交流发电机",
                 "tag": "交变电流",
@@ -2198,6 +2286,14 @@
                 "title": "变压器与输电",
                 "tag": "交变电流",
                 "meta": "第三章 交变电流 · 变压器与远距离输电",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "osc",
+                "title": "电磁振荡 · 电磁波",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
                 "on": false,
                 "visible": false
               },
@@ -2324,7 +2420,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 4,
+            "count": 6,
             "on": false
           },
           {
@@ -2477,6 +2573,14 @@
                 "visible": false
               },
               {
+                "key": "lenz",
+                "title": "楞次定律 · 动态磁通",
+                "tag": "电磁学",
+                "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+                "on": false,
+                "visible": false
+              },
+              {
                 "key": "ac",
                 "title": "交变电流 · 交流发电机",
                 "tag": "交变电流",
@@ -2489,6 +2593,14 @@
                 "title": "变压器与输电",
                 "tag": "交变电流",
                 "meta": "第三章 交变电流 · 变压器与远距离输电",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "osc",
+                "title": "电磁振荡 · 电磁波",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
                 "on": false,
                 "visible": false
               },
@@ -3925,7 +4037,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 4,
+          "count": 6,
           "on": false
         },
         {
@@ -4078,6 +4190,14 @@
               "visible": false
             },
             {
+              "key": "lenz",
+              "title": "楞次定律 · 动态磁通",
+              "tag": "电磁学",
+              "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "ac",
               "title": "交变电流 · 交流发电机",
               "tag": "交变电流",
@@ -4090,6 +4210,14 @@
               "title": "变压器与输电",
               "tag": "交变电流",
               "meta": "第三章 交变电流 · 变压器与远距离输电",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "osc",
+              "title": "电磁振荡 · 电磁波",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
               "on": false,
               "visible": false
             },

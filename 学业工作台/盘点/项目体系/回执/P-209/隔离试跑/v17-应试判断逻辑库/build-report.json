@@ -1,0 +1,129 @@
+{
+  "schema": "p209/exam-judgment-library/build-report/v1",
+  "generatedAt": "2026-12-31T04:15:32.455Z",
+  "ok": true,
+  "stats": {
+    "knowledgeCards": 825,
+    "typeCards": 30,
+    "compositeCards": 48,
+    "questionCards": 149,
+    "physicsIndexed": 14,
+    "compositeLinkedQuestions": 92,
+    "compositeCoveragePct": 61.7,
+    "typeQuestionCoveragePct": 100,
+    "knowledgeMissing": {
+      "angles": 0,
+      "steps": 0,
+      "pitfalls": 0,
+      "gate": 0,
+      "keyStep": 13,
+      "boundary": 0
+    },
+    "knowledgeBySubject": {
+      "数学": 76,
+      "化学": 15,
+      "生物": 251,
+      "语文": 46,
+      "英语": 68,
+      "物理": 363,
+      "未分科": 6
+    },
+    "bySubject": {
+      "数学": {
+        "knowledgeCards": 76,
+        "typeCards": 4,
+        "compositeCards": 10,
+        "questionCards": 19,
+        "compositeLinkedQuestions": 10,
+        "physicsIndexed": 0
+      },
+      "化学": {
+        "knowledgeCards": 15,
+        "typeCards": 5,
+        "compositeCards": 8,
+        "questionCards": 19,
+        "compositeLinkedQuestions": 8,
+        "physicsIndexed": 0
+      },
+      "生物": {
+        "knowledgeCards": 251,
+        "typeCards": 3,
+        "compositeCards": 14,
+        "questionCards": 22,
+        "compositeLinkedQuestions": 14,
+        "physicsIndexed": 0
+      },
+      "英语": {
+        "knowledgeCards": 68,
+        "typeCards": 7,
+        "compositeCards": 6,
+        "questionCards": 67,
+        "compositeLinkedQuestions": 39,
+        "physicsIndexed": 0
+      },
+      "语文": {
+        "knowledgeCards": 46,
+        "typeCards": 7,
+        "compositeCards": 6,
+        "questionCards": 22,
+        "compositeLinkedQuestions": 21,
+        "physicsIndexed": 0
+      },
+      "物理": {
+        "knowledgeCards": 363,
+        "typeCards": 4,
+        "compositeCards": 4,
+        "questionCards": 0,
+        "compositeLinkedQuestions": 0,
+        "physicsIndexed": 14
+      },
+      "未分科": {
+        "knowledgeCards": 6,
+        "typeCards": 0,
+        "compositeCards": 0,
+        "questionCards": 0,
+        "compositeLinkedQuestions": 0,
+        "physicsIndexed": 0
+      }
+    }
+  },
+  "checks": {
+    "knowledge825": true,
+    "knowledgeAllHaveAngles": true,
+    "knowledgeAllHaveSteps": true,
+    "knowledgeAllHaveBasis": true,
+    "knowledgeAllHaveBoundary": true,
+    "knowledgeAllHavePitfalls": true,
+    "stepsSupplementUsed13": true,
+    "typeCards30": true,
+    "typeCardsAllUsed": true,
+    "question149": true,
+    "questionAllMapped": true,
+    "questionAllHaveJudgmentFields": true,
+    "compositeAllLinked": true,
+    "compositeQuestionIdsValid": true,
+    "compositePhysicsRefsValid": true,
+    "physics14Indexed": true,
+    "physicsAllMapped": true,
+    "typeCountsMatchCards": true
+  },
+  "artifacts": {
+    "json": {
+      "path": "data/应试判断逻辑库.json",
+      "bytes": 3357981,
+      "sha256": "7b935b400645383ac12e4d9409ceb6154100d31cb8cd7eca0c665a795e9fc747"
+    },
+    "html": {
+      "path": "index.html",
+      "bytes": 2971468,
+      "sha256": "fbe3c30a2e4659922d28ce3016e6a4040ff363d418d1c63173c64f3a3104a46b"
+    }
+  },
+  "sourceSha": {
+    "examStructuredMeta": "65c5cb7630c66079c9684ec2c578ce3d0931f10697b9901c35c159a5336f9f4b",
+    "methodMath": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3",
+    "questionsMath": "a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727",
+    "questionsEnglish": "41768ccdf4dc6bf4786bf15089c94e495bebeb023ecc89f1dc706eac8b34f0f5",
+    "questionsChinese": "ae647e93fd8e0d6b36adbcf6013f8032e7d3d3404da08dc03a0b12c9225c4440"
+  }
+}

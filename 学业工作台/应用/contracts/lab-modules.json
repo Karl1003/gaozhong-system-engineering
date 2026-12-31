@@ -40,7 +40,8 @@
     "lab-phy-lenz": "scripts/check-phy-lenz.cjs",
     "lab-phy-osc": "scripts/check-phy-osc.cjs",
     "lab-phy-comm": "scripts/check-phy-comm.cjs",
-    "lab-phy-cyclo": "scripts/check-phy-cyclo.cjs"
+    "lab-phy-cyclo": "scripts/check-phy-cyclo.cjs",
+    "lab-phy-ampere": "scripts/check-phy-ampere.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -1631,6 +1632,20 @@
       "data": "lab-procedures.js"
     },
     {
+      "id": "lab-procedures-phy",
+      "api": "LabProcedures",
+      "kind": "data-service",
+      "source": "lab-procedures-phy.js",
+      "style": "lab-shell.css",
+      "data": "lab-procedures-phy.js",
+      "pages": [
+        "分步演示.html",
+        "物理演示.html",
+        "化学演示.html",
+        "生物演示.html"
+      ]
+    },
+    {
       "id": "scope",
       "api": "LabScope",
       "kind": "core",
@@ -2366,6 +2381,18 @@
       "source": "phy-comm.js",
       "style": "phy-comm.css",
       "suite": "lab-phy-comm",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-ampere",
+      "title": "安培力 · 磁场对通电导线的作用交互实验（B/I/L/θ 与电流方向可调、左手定则 ⊗/⊙、F=BIL sinθ、拖动导体端点改 θ、扫角演示与电流粒子/脉冲动效、测量表 CSV、记录本与全真电学平台互通）",
+      "api": "PhyAmpere",
+      "kind": "support",
+      "source": "phy-ampere.js",
+      "style": "phy-ampere.css",
+      "suite": "lab-phy-ampere",
       "pages": [
         "物理演示.html"
       ]

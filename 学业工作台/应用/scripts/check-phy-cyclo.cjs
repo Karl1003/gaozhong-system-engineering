@@ -230,20 +230,20 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(sup && sup.api === 'PhyCyclo' && sup.source === 'phy-cyclo.js' && sup.style === 'phy-cyclo.css' && sup.kind === 'support');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-cyclo.cjs');
   assert(bridge.includes("'phy-cyclo': '回旋加速器'") && bridge.includes("'phy-cyclo': '#f472b6'") && bridge.includes('物理演示.html#cyclo'));
-  assert(bridge.includes("var VERSION = '1.14.0'"));
-  assert.strictEqual(units.version, '1.10.0');
-  assert.strictEqual(units.unitsOf('phy').length, 36);
-  assert.strictEqual(units.recipesOf('phy').length, 13);
+  assert(bridge.includes("var VERSION = '1.15.0'"));
+  assert.strictEqual(units.version, '1.11.0');
+  assert.strictEqual(units.unitsOf('phy').length, 37);
+  assert.strictEqual(units.recipesOf('phy').length, 14);
   ['phy-dee', 'phy-hv-ac', 'phy-ion-source'].forEach((id) => assert(units.unitById(id), id));
   const recipe = units.recipeById('phy-cyclo');
   assert(recipe && recipe.linkTab === 'cyclo' && recipe.name.includes('回旋加速器'));
   assert.strictEqual(recipe.slots.length, 4);
   assert.strictEqual(recipe.slots.reduce((n, s) => n + s.count, 0), 5);
   assert(units.match('phy-cyclo', { 'phy-dee': 2, 'phy-hv-ac': 1, 'phy-magnet': 1, 'phy-ion-source': 1 }).ok);
-  assert(view.includes("VERSION = '1.9.0'") && view.includes("recipe.linkTab==='cyclo'"));
+  assert(view.includes("VERSION = '1.10.0'") && view.includes("recipe.linkTab==='cyclo'"));
   const lines = fs.readFileSync(path.join(LAB, 'phy-cyclo.js'), 'utf8').split(/\r?\n/).length;
   assert(lines <= 800, 'phy-cyclo.js 行数 ' + lines);
-  return sup.id + ' / ' + sup.suite + ' / 物理 36 单位 13 配方 / ' + lines + ' 行';
+  return sup.id + ' / ' + sup.suite + ' / 物理 37 单位 14 配方 / ' + lines + ' 行';
 });
 
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

@@ -1,0 +1,48 @@
+#phy-ampere .am-canvas-wrap canvas{width:100%;height:390px;display:block;border-radius:12px;touch-action:none;cursor:grab}
+#phy-ampere .am-canvas-wrap canvas:active{cursor:grabbing}
+#phy-ampere .card{min-width:0}
+#phy-ampere .am-metrics{grid-template-columns:repeat(5,1fr)}
+#phy-ampere .am-metrics .metric b{font-size:16px}
+#phy-ampere .am-metrics-2{grid-template-columns:repeat(5,1fr);margin-top:8px}
+#phy-ampere .am-metrics-2 .metric b{font-size:14px}
+#phy-ampere .am-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px;font-size:12px;color:#9fb6c9;line-height:1.5}
+#phy-ampere .am-legend span{display:inline-flex;align-items:center;gap:5px}
+#phy-ampere .am-key{display:inline-block;width:16px;height:4px;border-radius:2px;background:#22d3ee}
+#phy-ampere .am-key-b{background:rgba(250,204,21,.75)}
+#phy-ampere .am-key-f{width:9px;height:9px;border-radius:50%;background:#0b1a2b;border:2px solid #fb923c}
+#phy-ampere .am-key-i{width:7px;height:7px;border-radius:50%;background:#fde047}
+#phy-ampere .am-rule-card .table-wrap{max-height:none;overflow-x:auto;overflow-y:visible}
+#phy-ampere .am-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-ampere .am-actions .btn.on{background:#fb923c;border-color:#fb923c;color:#0b1a2b;font-weight:700}
+#phy-ampere #amSaveMsg{min-height:18px;margin:8px 0 0}
+#phy-ampere #amWarn{min-height:18px;margin:0 0 8px;line-height:1.6}
+#phy-ampere .am-trials{margin-top:12px}
+#phy-ampere .am-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-ampere .am-trials-head h3{margin:0}
+#phy-ampere .am-trial-table{width:100%;border-collapse:collapse}
+#phy-ampere .am-trial-table td,#phy-ampere .am-trial-table th{padding:4px 6px;font-size:12px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-ampere .am-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-ampere .am-trial-table td.note{white-space:normal}
+#phy-ampere .am-rule-card{margin-top:8px}
+#phy-ampere .am-rule-table{width:100%;border-collapse:collapse;table-layout:fixed}
+#phy-ampere .am-rule-table td,#phy-ampere .am-rule-table th{padding:4px 5px;font-size:12px;border-bottom:1px solid rgba(139,155,176,.16);text-align:left;vertical-align:top;line-height:1.45;overflow-wrap:anywhere}
+#phy-ampere .am-rule-table th{color:#9fb6c9;font-weight:600;white-space:normal;line-height:1.35}
+#phy-ampere .am-rule-table tr.on td{background:rgba(251,146,60,.14);color:#fff7ed;font-weight:600}
+#phy-ampere .am-formula{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+#phy-ampere .am-controls .control-row{margin-bottom:10px}
+#phy-ampere .am-controls label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#b6c5d6;margin-bottom:4px}
+#phy-ampere .am-controls label b{color:#f1f5f9;font-family:ui-monospace,Consolas,monospace}
+#phy-ampere .am-controls input[type="range"]{width:100%}
+#phy-ampere .am-sym{font-family:"Segoe UI Symbol","Microsoft YaHei",sans-serif}
+@media (max-width:760px){
+  #phy-ampere .am-metrics,#phy-ampere .am-metrics-2{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  #phy-ampere .am-canvas-wrap canvas{height:440px}
+  #phy-ampere .am-metrics .metric b{font-size:14px}
+  #phy-ampere .am-metrics-2 .metric b{font-size:13px}
+  #phy-ampere .am-trial-table td,#phy-ampere .am-trial-table th{padding:4px 4px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  #phy-ampere .am-canvas-wrap canvas{cursor:default}
+}

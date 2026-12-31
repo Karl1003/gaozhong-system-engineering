@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="phy-lenz.css">
 <link rel="stylesheet" href="phy-osc.css">
 <link rel="stylesheet" href="phy-comm.css">
+<link rel="stylesheet" href="phy-ampere.css">
 <link rel="stylesheet" href="phy-cyclo.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
@@ -73,7 +74,8 @@
         <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
         <button class="subtab" data-phy="osc" role="tab" aria-selected="false">电磁振荡 · 电磁波</button>
 <button class="subtab" data-phy="comm" role="tab" aria-selected="false">无线电波的发射与接收</button>
-        <button class="subtab" data-phy="cyclo" role="tab" aria-selected="false">回旋加速器 · 洛伦兹力与现代科技</button>
+        <button class="subtab" data-phy="ampere" role="tab" aria-selected="false">安培力 · 磁场对通电导线的作用</button>
+<button class="subtab" data-phy="cyclo" role="tab" aria-selected="false">回旋加速器 · 洛伦兹力与现代科技</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
         <button class="subtab" data-phy="graph" role="tab" aria-selected="false">运动与电磁图像</button>
@@ -940,6 +942,101 @@
       </div>
       <p class="footer-note">说明：AM 已调波 s(t)=A[1+m·sin(2πf_m t)]cos(2πf_c t)，频带宽度 B=2f_m；FM 瞬时频率 f(t)=f_c+Δf·sin(2πf_m t)，近似带宽 B≈2(Δf+f_m)；λ=c/f_c 取真空光速 c=3×10⁸ m/s。为便于观察，画布中的高频载波与调频波形按示意比例压缩，实际调频广播使用 88–108 MHz 频段；调谐偏差在 ±2 kHz 内判为谐振锁定、2–15 kHz 为轻微失谐、超过 15 kHz 为失谐。模型用于理解无线电波的调制、调谐选台与解调原理，不替代真实射频测量。</p>
     </div>
+    <div id="phy-ampere" style="display:none">
+      <div class="workflow" id="amFlow" aria-label="安培力实验流程">
+        <span class="flow-step on"><b>1</b>认识磁场 B（N→S 向右）与通电导体，用左手定则判断安培力方向</span>
+        <span class="flow-step"><b>2</b>切换电流方向，观察 ⊗/⊙ 方向符号翻转而 F 大小不变</span>
+        <span class="flow-step"><b>3</b>拖动导体端点改变夹角 θ，验证 F=BIL sinθ 与 θ=90° 时最大</span>
+        <span class="flow-step"><b>4</b>控制变量比较 B、I、L、θ 对安培力大小的影响并记录数据</span>
+        <span class="flow-step"><b>5</b>导出测量表并将结论保存到实验记录本与全真数据桥</span>
+      </div>
+      <div class="apparatus-bar" aria-label="安培力实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M5 12 L35 12 M28 7 L35 12 L28 17" fill="none"/><path d="M8 5 L8 19" fill="none"/></svg><b>通电导体</b>·可拖端点改 θ</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="5" y="5" width="9" height="14" rx="2" fill="none"/><rect x="26" y="5" width="9" height="14" rx="2" fill="none"/><path d="M15 12 L25 12 M20 8 L25 12 L20 16" fill="none"/></svg><b>磁极 N/S</b>·匀强磁场 B 向右</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M4 12 L10 12 M14 6 L14 18 M18 6 L18 18 M22 12 L28 12 M28 8 L34 12 L28 16" fill="none"/></svg><b>电流 I</b>·方向可反向</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8" fill="none"/><path d="M15 7 L25 17 M25 7 L15 17" fill="none"/></svg><b>安培力 F</b>·垂直纸面 ⊗/⊙</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M5 18 L35 18 M8 18 L8 8 M20 18 L20 11 M32 18 L32 5" fill="none"/></svg><b>测量与记录</b>·B/I/L/θ → F</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap am-canvas-wrap">
+            <canvas id="amCanvas" width="760" height="390" aria-label="安培力俯视图：条形磁铁 N 极在左、S 极在右，磁感线水平向右；通电导体在磁场中，可拖动端点改变电流方向与磁场方向的夹角 θ；中心 ⊗ 表示安培力垂直纸面向里，⊙ 表示向外"></canvas>
+            <div class="legend am-legend">
+              <span><i class="am-key am-key-b"></i>磁场 B（N→S，水平向右）</span>
+              <span><i class="am-key"></i>通电导体（拖动端点手柄）</span>
+              <span><i class="am-key am-key-i"></i>电流 I 与流动粒子</span>
+              <span><i class="am-key am-key-f"></i>安培力 F（⊗ 向里 / ⊙ 向外）</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 安培力俯视图：磁场 B、通电导体、夹角 θ 与垂直纸面的力 F</b><span id="amCaption">—</span></p>
+          <div class="metrics am-metrics" style="margin-top:12px">
+            <div class="metric"><span>安培力 F</span><b id="amMF">0.50 N</b></div>
+            <div class="metric"><span>安培力方向</span><b id="amMDir" class="am-sym">⊗ 垂直纸面向里</b></div>
+            <div class="metric"><span>最大值 BIL</span><b id="amMBIL">0.50 N</b></div>
+            <div class="metric"><span>sinθ</span><b id="amMSin">1.000</b></div>
+            <div class="metric"><span>夹角 θ</span><b id="amMTheta">90°</b></div>
+          </div>
+          <div class="metrics am-metrics-2">
+            <div class="metric"><span>电流 I</span><b id="amMI">5.0 A</b></div>
+            <div class="metric"><span>有效长度 L</span><b id="amML">0.20 m</b></div>
+            <div class="metric"><span>磁感应强度 B</span><b id="amMB">0.50 T</b></div>
+            <div class="metric"><span>F / BIL 占比</span><b id="amMRatio">100 %</b></div>
+            <div class="metric"><span>电流方向</span><b id="amMDir2">正向 →</b></div>
+          </div>
+          <div class="am-actions">
+            <button class="btn primary" id="amRun" type="button">▶ 开始扫角演示</button>
+            <button class="btn" id="amDirToggle" type="button" aria-pressed="false">电流方向：正向 →</button>
+            <button class="btn" id="amReset" type="button">复位</button>
+            <button class="btn small" id="amSave" type="button">保存到记录本</button>
+            <a class="btn small" id="amFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="amSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「安培力」· 电学平台工位）。</p>
+          <div class="card soft am-trials">
+            <div class="am-trials-head"><h3>测量记录</h3><span class="pill" id="amCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="am-trial-table">
+                <thead><tr><th>次数</th><th>B/T</th><th>I/A</th><th>L/m</th><th>θ/°</th><th>sinθ</th><th>F/N</th><th>方向</th><th>结论</th></tr></thead>
+                <tbody id="amRows"><tr><td colspan="9" class="note">点击“开始扫角演示”观察 θ 变化时 F 与方向符号的变化，或拖动导体端点后点击“记录一组数据”，对比不同 B、I、L、θ 与电流方向下的安培力。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="am-actions" style="margin-top:8px">
+              <button class="btn small" id="amRecord" type="button">记录一组数据</button>
+              <button class="btn small" id="amCsv" type="button">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="amState">待演示</span></div>
+          <div class="control"><label><span>磁感应强度 B（水平向右 N→S）</span><b id="amBVal">0.50 T</b></label><input type="range" id="amB" min="0.1" max="1" step="0.1" value="0.5" aria-label="磁感应强度 B"></div>
+          <div class="control"><label><span>电流 I（导体中的电流大小）</span><b id="amIVal">5.0 A</b></label><input type="range" id="amI" min="0" max="10" step="0.5" value="5" aria-label="电流 I"></div>
+          <div class="control"><label><span>有效长度 L（导体在磁场中的长度）</span><b id="amLVal">0.20 m</b></label><input type="range" id="amL" min="0.05" max="0.5" step="0.05" value="0.2" aria-label="有效长度 L"></div>
+          <div class="control"><label><span>电流与磁场夹角 θ（0°～180°）</span><b id="amThetaVal">90°</b></label><input type="range" id="amTheta" min="0" max="180" step="1" value="90" aria-label="电流与磁场夹角 θ"></div>
+          <p class="note" id="amWarn" role="status">待演示：拖动导体端点的圆形手柄或点击「开始扫角演示」，改变电流方向、磁感应强度 B、电流 I、有效长度 L 与夹角 θ，观察 F = BIL sinθ 与方向符号（⊗ 向里 / ⊙ 向外）的变化。</p>
+          <div class="card soft am-rule-card">
+            <h3>安培力速查（左手定则 · 大小公式 · 临界情况）</h3>
+            <div class="table-wrap">
+              <table class="am-rule-table">
+                <colgroup><col style="width:20%"><col style="width:36%"><col style="width:44%"></colgroup>
+                <thead><tr><th>判断项</th><th>规则 / 公式</th><th>结论与提示</th></tr></thead>
+                <tbody>
+                  <tr data-am-row="dir"><td>方向判断</td><td>左手定则：磁感线穿入掌心，四指指电流方向，拇指指安培力方向</td><td>安培力垂直于 B 与 I 决定的平面；俯视图 ⊗ 向里、⊙ 向外</td></tr>
+                  <tr data-am-row="formula"><td>大小公式</td><td>F = BIL sinθ，θ 为电流方向与磁场方向的夹角</td><td>F 与 B、I、L、sinθ 成正比；θ=90° 时 F 最大 = BIL</td></tr>
+                  <tr data-am-row="zero"><td>零安培力</td><td>θ=0° 或 180°（电流与磁场平行），或 I=0 / B=0</td><td>sinθ=0 或 I=0 → F=0，没有安培力方向；磁场与电流仍可存在</td></tr>
+                  <tr data-am-row="reverse"><td>电流反向</td><td>I 反向（dir 由 +1 → −1），B、I、L、θ 不变</td><td>安培力方向反向（⊗↔⊙），大小 F 不变</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">安培力是磁场对放入其中的通电导线的作用力；中学阶段常用 F=BIL sinθ 与左手定则分析通电导体在磁场中的受力与运动（如电流表、电动机、扬声器）。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note am-formula" id="amFormula" style="margin:0 0 6px">F = BIL sinθ</p>
+            <p class="note" id="amConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：本实验为俯视示意图，磁场 B 水平向右（N 极在左、S 极在右），导体位于纸面内；θ 为电流方向与磁场方向的夹角（0°～180°），F=BIL sinθ 中 sinθ 取正值。安培力方向垂直于 B 与 I 决定的平面：俯视图中 ⊗ 表示垂直纸面向里、⊙ 表示垂直纸面向外，由左手定则判断；电流反向时方向反向、大小不变，θ=0°/180° 或 I=0 时 F=0。B、I、L 的变化范围与读数用于教学模拟，不替代真实磁力测量；模型未计入磁极边缘效应与导体自身磁场。</p>
+    </div>
     <div id="phy-cyclo" style="display:none">
       <div class="workflow" id="cyFlow" aria-label="回旋加速器实验流程">
         <span class="flow-step on"><b>1</b>认识两个 D 形盒与垂直盒面向里的匀强磁场 B</span>
@@ -1487,6 +1584,7 @@
 <script src="phy-lenz.js"></script>
 <script src="phy-osc.js"></script>
 <script src="phy-comm.js"></script>
+<script src="phy-ampere.js"></script>
 <script src="phy-cyclo.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
@@ -1512,6 +1610,7 @@
 <script src="lab-basis.js"></script>
 <script src="lab-info.js"></script>
 <script src="lab-procedures.js"></script>
+<script src="lab-procedures-phy.js"></script>
 <script src="lab-coach-data.js"></script>
 <script src="lab-coach.js"></script>
 <script src="lab-method-data.js"></script>

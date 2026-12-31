@@ -1,0 +1,253 @@
+{
+  "page": "物理演示.html#ampere",
+  "checks": {
+    "hasPhyAmpere": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 766,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "安培力 · 磁场对通电导线的作用",
+      "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
+      "activeBook": "x2"
+    },
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30,
+      "txt": "📌1/5认识磁场、电流与安培力▸第 1 / 5 步 · 已完成 0 / 5 步认识磁场、电流与安培",
+      "collapsed": true
+    },
+    "liveNote": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 162,
+      "h": 32,
+      "left": 14,
+      "bottom": 81,
+      "collapsed": true,
+      "title": "📌 实时 · 物理"
+    },
+    "reset": {
+      "B": 0.5,
+      "I": 5,
+      "L": 0.2,
+      "theta": 90,
+      "dir": 1,
+      "F": "0.50 N",
+      "dirText": "⊗ 垂直纸面向里",
+      "state": "待演示",
+      "trials": 3,
+      "saveMsg": "已复位到初始工况（B=0.50 T、I=5.0 A、L=0.20 m、θ=90°、电流正向）。",
+      "playing": false,
+      "runLabel": "▶ 开始扫角演示"
+    },
+    "csvLines": [
+      "次数,B/T,I/A,L/m,θ/°,sinθ,F/N,方向,结论",
+      "1,0.50,5.0,0.20,30,0.500,0.250,⊗ 垂直纸面向里,F = BIL sinθ",
+      "2,0.50,5.0,0.20,30,0.500,0.250,⊙ 垂直纸面向外,F = BIL sinθ",
+      "3,1.00,10.0,0.50,90,1.000,5.000,⊗ 垂直纸面向里,F 最大 = BIL"
+    ],
+    "switchAway": {
+      "ampereDisplay": "none",
+      "commOn": true,
+      "playing": false
+    },
+    "switchBack": {
+      "ampereDisplay": "block",
+      "tabOn": true,
+      "playing": false
+    }
+  },
+  "initial": {
+    "F": "0.50 N",
+    "dirText": "⊗ 垂直纸面向里",
+    "bil": "0.50 N",
+    "sin": "1.000",
+    "thetaText": "90°",
+    "IText": "5.0 A",
+    "LText": "0.20 m",
+    "BText": "0.50 T",
+    "ratio": "100 %",
+    "dir2": "正向 →",
+    "state": "待演示",
+    "warn": "待演示：拖动导体端点的圆形手柄或点击「开始扫角演示」，改变电流方向、磁感应强度 B、电流 I、有效长度 L 与夹角 θ，观察 F = BIL sinθ 与方向符号（⊗ 向里 / ⊙ 向外）的变化。",
+    "formula": "F = BIL sinθ = 0.50 × 5.0 × 0.20 × sin90° = 0.50 N（⊗ 垂直纸面向里）",
+    "caption": "安培力 · B=0.50 T · I=5.0 A · L=0.20 m · θ=90° · F=0.50 N · ⊗ 垂直纸面向里",
+    "conclusion": "在匀强磁场中，安培力大小 F = BIL sinθ，方向垂直于 B 与 I 决定的平面，由左手定则判断（磁感线穿入掌心、四指指电流方向、拇指指安培力方向；俯视图 ⊗ 向里、⊙ 向外）。当前 θ=90° 时 sinθ=1，F 达到最大值 F = BIL = 0.50 N；电流反向时 F 反向、大小不变；增大 B、I 或 L 都会使 F 成正比增大。",
+    "bVal": "0.50 T",
+    "iVal": "5.0 A",
+    "lVal": "0.20 m",
+    "thetaVal": "90°",
+    "dirBtn": "电流方向：正向 →",
+    "quickOn": "formula",
+    "B": 0.5,
+    "I": 5,
+    "L": 0.2,
+    "theta": 90,
+    "dir": 1,
+    "started": false,
+    "playing": false
+  },
+  "run": {
+    "playing": true,
+    "started": true,
+    "theta": 166.60953775667087,
+    "runLabel": "⏸ 暂停扫角演示",
+    "state": "扫角中",
+    "warn": "安培力 F = 0.12 N，方向 ⊗ 垂直纸面向里；F = BIL sinθ 中 sinθ=0.232，θ=90° 时最大 F = BIL = 0.50 N；电流反向时 F 反向、大小不变。",
+    "F": "0.12 N",
+    "thetaLabel": "167°",
+    "slider": "167"
+  },
+  "drag": {
+    "mid": {
+      "dragging": true,
+      "playing": false,
+      "started": true
+    },
+    "moved": {
+      "dragging": true,
+      "theta": 30,
+      "F": "0.25 N",
+      "dir": "⊗ 垂直纸面向里",
+      "thetaLabel": "30°",
+      "state": "已受力",
+      "warn": "安培力 F = 0.25 N，方向 ⊗ 垂直纸面向里；F = BIL sinθ 中 sinθ=0.500，θ=90° 时最大 F = BIL = 0.50 N；电流反向时 F 反向、大小不变。",
+      "slider": "30"
+    },
+    "after": {
+      "dragging": false,
+      "theta": 30,
+      "F": "0.25 N",
+      "warn": "已拖动导体：θ=30°，F=0.25 N，⊗ 垂直纸面向里。",
+      "runLabel": "▶ 继续扫角演示"
+    }
+  },
+  "reverse": {
+    "dir": -1,
+    "dirText": "⊙ 垂直纸面向外",
+    "F": "0.25 N",
+    "dir2": "反向 ←",
+    "btn": "电流方向：反向 ←",
+    "on": true,
+    "pressed": "true",
+    "warn": "已切换为反向电流：保持 B、I、L、θ 不变，观察 ⊗/⊙ 方向符号翻转，F 大小不变。",
+    "conclusion": "在匀强磁场中，安培力大小 F = BIL sinθ，方向垂直于 B 与 I 决定的平面，由左手定则判断（磁感线穿入掌心、四指指电流方向、拇指指安培力方向；俯视图 ⊗ 向里、⊙ 向外）。当前 θ=30°，sinθ=0.500，F = BIL sinθ = 0.25 N（最大值为 BIL = 0.50 N 的 50%）；F 随 B、I、L 和 sinθ 成正比，θ=90° 时最大。"
+  },
+  "zero": {
+    "theta": 0,
+    "thetaLabel": "0°",
+    "F": "0.00 N",
+    "dir": "无安培力方向",
+    "sin": "0.000",
+    "ratio": "0 %",
+    "state": "F=0",
+    "warn": "安培力为零：电流方向与磁场方向平行（θ=0°），安培力为零；F = BIL sinθ = 0 N，导体不受安培力，方向符号消失。",
+    "formula": "F = BIL sinθ = 0.50 × 5.0 × 0.20 × sin0° = 0.00 N（电流方向与磁场方向平行（θ=0°），安培力为零）",
+    "conclusion": "在匀强磁场中，安培力大小 F = BIL sinθ，方向垂直于 B 与 I 决定的平面，由左手定则判断（磁感线穿入掌心、四指指电流方向、拇指指安培力方向；俯视图 ⊗ 向里、⊙ 向外）。当前 电流方向与磁场方向平行（θ=0°），安培力为零；此时导体不受安培力，也没有确定的方向，但电流与磁场仍可同时存在。",
+    "quickOn": "zero",
+    "iZero": {
+      "I": 0,
+      "F": "0.00 N",
+      "dir": "无安培力方向",
+      "warn": "安培力为零：无电流（I=0），安培力为零；F = BIL sinθ = 0 N，导体不受安培力，方向符号消失。",
+      "formula": "F = BIL sinθ = 0.50 × 0.0 × 0.20 × sin90° = 0.00 N（无电流（I=0），安培力为零）"
+    }
+  },
+  "high": {
+    "B": 1,
+    "I": 10,
+    "L": 0.5,
+    "theta": 90,
+    "F": "5.00 N",
+    "bil": "5.00 N",
+    "ratio": "100 %",
+    "formula": "F = BIL sinθ = 1.00 × 10.0 × 0.50 × sin90° = 5.00 N（⊗ 垂直纸面向里）",
+    "caption": "安培力 · B=1.00 T · I=10.0 A · L=0.50 m · θ=90° · F=5.00 N · ⊗ 垂直纸面向里",
+    "quickOn": "formula"
+  },
+  "trials": {
+    "count": "3 组",
+    "rowCount": 3,
+    "rows": [
+      [
+        "1",
+        "0.50",
+        "5.0",
+        "0.20",
+        "30",
+        "0.500",
+        "0.250",
+        "⊗ 垂直纸面向里",
+        "F = BIL sinθ"
+      ],
+      [
+        "2",
+        "0.50",
+        "5.0",
+        "0.20",
+        "30",
+        "0.500",
+        "0.250",
+        "⊙ 垂直纸面向外",
+        "F = BIL sinθ"
+      ],
+      [
+        "3",
+        "1.00",
+        "10.0",
+        "0.50",
+        "90",
+        "1.000",
+        "5.000",
+        "⊗ 垂直纸面向里",
+        "F 最大 = BIL"
+      ]
+    ],
+    "stateTrials": 3
+  },
+  "bridge": {
+    "msg": "已保存：B=0.50 T；I=5.0 A；L=0.20 m；θ=90°；sinθ=1.000；F=0.50 N；方向=⊗ 垂直纸面向里。已写入实验记录本与全真数据桥（来源「安培力」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-ampere",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "安培力 · 磁场对通电导线的作用（B=0.50 T · I=5.0 A · L=0.20 m · θ=90°）",
+      "summary": "B=0.50 T；I=5.0 A；L=0.20 m；θ=90°；sinθ=1.000；F=0.50 N；方向=⊗ 垂直纸面向里"
+    },
+    "snap": {
+      "version": "1.15.0",
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-ampere": 1
+      }
+    },
+    "nonModelNote": true
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 440,
+    "docW": 390,
+    "innerW": 390,
+    "state": "待演示"
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

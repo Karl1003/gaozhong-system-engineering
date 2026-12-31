@@ -32,7 +32,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 8,
+          "count": 9,
           "on": false
         },
         {
@@ -221,6 +221,14 @@
               "title": "无线电波的发射与接收",
               "tag": "电磁波",
               "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "ampere",
+              "title": "安培力 · 磁场对通电导线的作用",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
               "on": false,
               "visible": false
             },
@@ -908,7 +916,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 8,
+          "count": 9,
           "on": false
         },
         {
@@ -1101,6 +1109,14 @@
               "visible": false
             },
             {
+              "key": "ampere",
+              "title": "安培力 · 磁场对通电导线的作用",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "cyclo",
               "title": "回旋加速器 · 洛伦兹力与现代科技",
               "tag": "电磁学",
@@ -1229,7 +1245,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 8,
+            "count": 9,
             "on": false
           },
           {
@@ -1418,6 +1434,14 @@
                 "title": "无线电波的发射与接收",
                 "tag": "电磁波",
                 "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ampere",
+                "title": "安培力 · 磁场对通电导线的作用",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
                 "on": false,
                 "visible": false
               },
@@ -1551,7 +1575,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 8,
+            "count": 9,
             "on": true
           },
           {
@@ -1744,6 +1768,14 @@
                 "visible": true
               },
               {
+                "key": "ampere",
+                "title": "安培力 · 磁场对通电导线的作用",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
+                "on": false,
+                "visible": true
+              },
+              {
                 "key": "cyclo",
                 "title": "回旋加速器 · 洛伦兹力与现代科技",
                 "tag": "电磁学",
@@ -1828,14 +1860,14 @@
             ]
           }
         },
-        "title": "选择性必修二 · 电磁感应、交变电流与电磁波",
-        "meta": "按课本分组 · 8 个实验 · 点击卡片切换",
+        "title": "选择性必修二 · 安培力、电磁感应、交变电流与电磁波",
+        "meta": "按课本分组 · 9 个实验 · 点击卡片切换",
         "activeTabKey": "em",
         "scrollW": 1430,
         "innerW": 1440,
         "barRect": {
           "w": 1170,
-          "h": 255
+          "h": 321
         }
       },
       "panelVisible": true,
@@ -1873,7 +1905,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 8,
+          "count": 9,
           "on": false
         },
         {
@@ -2066,6 +2098,14 @@
               "visible": false
             },
             {
+              "key": "ampere",
+              "title": "安培力 · 磁场对通电导线的作用",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "cyclo",
               "title": "回旋加速器 · 洛伦兹力与现代科技",
               "tag": "电磁学",
@@ -2193,7 +2233,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 8,
+            "count": 9,
             "on": false
           },
           {
@@ -2382,6 +2422,14 @@
                 "title": "无线电波的发射与接收",
                 "tag": "电磁波",
                 "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ampere",
+                "title": "安培力 · 磁场对通电导线的作用",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
                 "on": false,
                 "visible": false
               },
@@ -2516,7 +2564,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 8,
+            "count": 9,
             "on": false
           },
           {
@@ -2705,6 +2753,14 @@
                 "title": "无线电波的发射与接收",
                 "tag": "电磁波",
                 "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ampere",
+                "title": "安培力 · 磁场对通电导线的作用",
+                "tag": "电磁学",
+                "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
                 "on": false,
                 "visible": false
               },
@@ -4149,7 +4205,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 8,
+          "count": 9,
           "on": false
         },
         {
@@ -4342,6 +4398,14 @@
               "visible": false
             },
             {
+              "key": "ampere",
+              "title": "安培力 · 磁场对通电导线的作用",
+              "tag": "电磁学",
+              "meta": "第一章 安培力与洛伦兹力 · 安培力方向与大小",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "cyclo",
               "title": "回旋加速器 · 洛伦兹力与现代科技",
               "tag": "电磁学",
@@ -4479,6 +4543,7 @@
     "phyExists": true,
     "phyBooks": true,
     "phyCycloBooked": true,
+    "phyAmpereBooked": true,
     "phyVisibleP1": true,
     "phyCardMeta": true,
     "phyDynamicInZh": true,

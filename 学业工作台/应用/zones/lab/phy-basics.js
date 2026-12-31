@@ -462,6 +462,7 @@
         if($('#phy-osc')) $('#phy-osc').style.display=which==='osc'?'':'none';
         if($('#phy-comm')) $('#phy-comm').style.display=which==='comm'?'':'none';
         if($('#phy-cyclo')) $('#phy-cyclo').style.display=which==='cyclo'?'':'none';
+        if($('#phy-ampere')) $('#phy-ampere').style.display=which==='ampere'?'':'none';
         if($('#phy-ac')) $('#phy-ac').style.display=which==='ac'?'':'none';
         if($('#phy-transformer')) $('#phy-transformer').style.display=which==='transformer'?'':'none';
         if($('#phy-problem')) $('#phy-problem').style.display=which==='problem'?'':'none';
@@ -481,6 +482,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         if(which!=='osc' && window.PhyOsc && window.PhyOsc.onHide) window.PhyOsc.onHide();
         if(which!=='comm' && window.PhyComm && window.PhyComm.onHide) window.PhyComm.onHide();
         if(which!=='cyclo' && window.PhyCyclo && window.PhyCyclo.onHide) window.PhyCyclo.onHide();
+        if(which!=='ampere' && window.PhyAmpere && window.PhyAmpere.onHide) window.PhyAmpere.onHide();
         if(which!=='ac' && window.PhyAC && window.PhyAC.onHide) window.PhyAC.onHide();
         if(which!=='transformer' && window.PhyTransformer && window.PhyTransformer.onHide) window.PhyTransformer.onHide();
         if(which==='incline'){ drawPhy(); drawPhyGraph(); drawPhyTape(); }
@@ -495,6 +497,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         else if(which==='osc' && window.PhyOsc){ window.PhyOsc.onShow(); }
         else if(which==='comm' && window.PhyComm){ window.PhyComm.onShow(); }
         else if(which==='cyclo' && window.PhyCyclo){ window.PhyCyclo.onShow(); }
+        else if(which==='ampere' && window.PhyAmpere){ window.PhyAmpere.onShow(); }
         else if(which==='ac' && window.PhyAC){ window.PhyAC.onShow(); }
         else if(which==='transformer' && window.PhyTransformer){ window.PhyTransformer.onShow(); }
         else if(which==='problem' && window.PhyProblem){ window.PhyProblem.onShow(); }

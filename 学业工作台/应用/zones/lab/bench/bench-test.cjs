@@ -24,7 +24,7 @@ const samples = {
   resistorBox: [{ r: 10 }], switchBox: [{ closed: true }], meterBox: [{ kind: 'A', angle: 30 }], circuitBoard: [{ wires: [{ pts: [[-0.3, 0], [0.2, 0]] }], flow: true }],
   laser: [{ on: true, lambda: 632.8 }], opticsPlate: [{ type: 'double-slit' }], mirror: [{ kind: 'movable', pos: 0.6 }], screen: [{ fringes: 7, spacing: 0.016, intensity: 1, color: [255, 70, 56] }],
   calorimeter: [{ level: 0.06, temp: 45, liquidColor: [140, 190, 220], lid: true }], lightSource: [{ on: true, lambda: 500 }], phototube: [{ metal: 'zn', lit: true }],
-  opticsRail: [{}]
+  opticsRail: [{}], absorbPaper: [{ used: true }, { used: false }], volumetricFlask: [{ level: 0.42, liquidColor: [162, 208, 228], mixed: false, stopper: true }, { level: 1, liquidColor: [162, 208, 228], mixed: true }]
 };
 let total = 0, bad = 0;
 for (const id of M.ids()) {
@@ -45,9 +45,35 @@ load('../full-lab-fp-data.js');
 try { load('../full-lab-physics.js'); } catch (e) { console.log('physics load skipped: ' + e.message); }
 load('recipes/recipe-kit.js');
 load('recipes/chem.js');
+load('recipes/chem-more.js');
 load('recipes/bio.js');
+load('recipes/bio-more.js');
 load('recipes/phy.js');
+load('bench-env.js');
 const K = global.LabBenchRecipes;
+const ENV = global.LabBenchEnv;
+const envFails = [], envSummary = {};
+if (!ENV || typeof ENV.build !== 'function') envFails.push('LabBenchEnv missing');
+else {
+  for (const sub of ['chem', 'bio', 'phy']) for (const st of ENV.stations) {
+    try {
+      const r = ENV.build(sub, st);
+      if (!r || !Array.isArray(r.items) || r.items.length < 30) throw new Error('too few env items');
+      if (!r.bg || !r.lights || !r.fog || !Array.isArray(r.lights.dir) || !Array.isArray(r.lights.point)) throw new Error('bad scene');
+      for (const it of r.items) {
+        if (!it.mesh || !Array.isArray(it.pos) || !Array.isArray(it.color)) throw new Error('bad env item');
+        if (it.pos.some(Number.isNaN)) throw new Error('NaN env pos');
+      }
+      envSummary[sub + '|' + st] = r.items.length;
+    } catch (e) { envFails.push(sub + '|' + st + ': ' + e.message); }
+  }
+  const hood = ENV.build('chem', 'hood'), bench = ENV.build('chem', 'bench'), optics = ENV.build('phy', 'optics');
+  if (hood.bg === bench.bg || hood.items.length === bench.items.length) envFails.push('chem hood should differ from bench');
+  if (optics.bg !== '#161b22' || optics.fog.near >= bench.fog.near) envFails.push('optics should be dark scene');
+  if (hood.lights === bench.lights) envFails.push('hood should have its own lights');
+}
+console.log('ENV ' + JSON.stringify({ scenes: Object.keys(envSummary).length, fails: envFails, sample: { 'chem|bench': envSummary['chem|bench'], 'chem|hood': envSummary['chem|hood'], 'phy|optics': envSummary['phy|optics'] } }));
+if (envFails.length) process.exitCode = 1;
 function newState(def) {
   const S = { objs: [], flags: {}, recorded: false, seq: 0, api: { memory: {} } };
   def.setup(S);
@@ -89,6 +115,10 @@ const solvers = {
   'chem-hood-ester': (def, S) => { A(def, S, 'b_ethanol', 'add'); A(def, S, 'chips', 'add'); A(def, S, 'b_h2so4', 'add'); A(def, S, 'b_ch3cooh', 'add'); A(def, S, 'delivery', 'up'); A(def, S, 'lamp', 'heat'); rec(def, S); if (!O(S, 'receiver').data.oil) throw new Error('no oil layer'); },
   'chem-instrument-ph': (def, S) => { A(def, S, 'b_hcl', 'pour'); A(def, S, 'electrode', 'toBuffer'); A(def, S, 'meter', 'calibrate'); A(def, S, 'electrode', 'rinse'); A(def, S, 'electrode', 'toSample'); const r = rec(def, S); if (!r.sum.includes('1.00')) throw new Error('ph wrong ' + r.sum); },
   'chem-instrument-balance': (def, S) => { A(def, S, 'bal', 'level'); A(def, S, 'paper', 'put'); A(def, S, 'bal', 'tare'); A(def, S, 'dish_nacl', 'take'); const r = rec(def, S); if (!r.sum.includes('2.35')) throw new Error('mass wrong'); },
+  'chem-instrument-volflask': (def, S) => { A(def, S, 'bal', 'level'); A(def, S, 'paper', 'put'); A(def, S, 'bal', 'tare'); A(def, S, 'nacl', 'take'); D(def, S, 'paper', 'beaker'); A(def, S, 'wash', 'addWater'); A(def, S, 'rod', 'stir'); A(def, S, 'beaker', 'pour'); A(def, S, 'wash', 'washFlask'); A(def, S, 'wash', 'washFlask'); A(def, S, 'dropper', 'drip'); A(def, S, 'flask', 'swirl'); const r = rec(def, S); if (!r.sum.includes('1.00 mol/L') || !r.sum.includes('5.85')) throw new Error('volflask result wrong'); },
+  'bio-micro-plasmolysis': (def, S) => { D(def, S, 'mslide', 'micro'); A(def, S, 'micro', 'light'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'toHigh'); A(def, S, 'micro', 'fineUp'); A(def, S, 'micro', 'fineUp'); D(def, S, 'sucrose', 'micro'); D(def, S, 'absorb', 'micro'); D(def, S, 'water', 'micro'); D(def, S, 'absorb', 'micro'); const r = rec(def, S); if (!r.sum.includes('半透膜') || !r.sum.includes('复原')) throw new Error('plasmolysis result wrong');
+    const grad = { addColorStop() { } }; const ctx = new Proxy({}, { get(t, k) { if (k === 'createRadialGradient' || k === 'createLinearGradient') return () => grad; if (k === 'measureText') return () => ({ width: 10 }); return () => { }; }, set() { return true; } });
+    def.inset(ctx, 320, 210, S); if (!/质壁分离复原/.test(def.insetLabel(S))) throw new Error('plasmolysis inset label wrong'); },
   'bio-prep-slide': (def, S) => { D(def, S, 'dropper_iodine', 'slide'); D(def, S, 'sample_onion', 'slide'); A(def, S, 'slide', 'flatten'); A(def, S, 'slide', 'cover'); rec(def, S); },
   'bio-prep-pcr': (def, S) => { D(def, S, 'ptube', 'pcr'); A(def, S, 'pcr', 'cycles'); A(def, S, 'pcr', 'run', 1000); const t = def.tick(S, 5000); if (!t) throw new Error('pcr tick no finish'); rec(def, S); },
   'bio-prep-gel': (def, S) => { D(def, S, 'gtube_prod', 'gel'); D(def, S, 'gtube_marker', 'gel'); A(def, S, 'gel', 'voltage'); A(def, S, 'gel', 'time'); A(def, S, 'gel', 'run', 1000); const t = def.tick(S, 5000); if (!t) throw new Error('gel tick no finish'); rec(def, S); },
@@ -154,6 +184,24 @@ const negFails = [];
     if (r2 == null) negFails.push('modern Zn 400nm result should exist');
     else if (r2.ok) negFails.push('modern Zn 400nm should not photo');
   } catch (e) { negFails.push('modern negative: ' + e.message); }
+  try {
+    let def = K.get('chem-instrument-volflask'), S = newState(def);
+    const r1 = A(def, S, 'dropper', 'drip');
+    if (!r1 || r1.tone !== 'warn' || S.flags.exact) negFails.push('volflask should reject drip before near line');
+    const r2 = A(def, S, 'beaker', 'pour');
+    if (!r2 || r2.tone !== 'warn' || S.flags.poured) negFails.push('volflask should reject pouring before dissolving');
+    A(def, S, 'bal', 'level'); A(def, S, 'paper', 'put'); A(def, S, 'bal', 'tare'); A(def, S, 'nacl', 'take'); D(def, S, 'paper', 'beaker'); A(def, S, 'wash', 'addWater'); A(def, S, 'rod', 'stir'); A(def, S, 'beaker', 'pour'); A(def, S, 'wash', 'washFlask');
+    if (S.flags.nearLine || !S.flags.washed) negFails.push('volflask single wash should not jump to near line');
+  } catch (e) { negFails.push('volflask negative: ' + e.message); }
+  try {
+    let def = K.get('bio-micro-plasmolysis'), S = newState(def);
+    const r = D(def, S, 'sucrose', 'micro');
+    if (!r || r.tone !== 'warn' || S.flags.sucroseAdded) negFails.push('plasmolysis should reject sucrose before viewing normal cells');
+    D(def, S, 'mslide', 'micro'); A(def, S, 'micro', 'light'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'toHigh'); A(def, S, 'micro', 'fineUp'); A(def, S, 'micro', 'fineUp');
+    D(def, S, 'sucrose', 'micro');
+    const r2 = D(def, S, 'water', 'micro');
+    if (!r2 || r2.tone !== 'warn' || S.flags.waterAdded) negFails.push('plasmolysis should reject water before sucrose draw');
+  } catch (e) { negFails.push('plasmolysis negative: ' + e.message); }
 })();
 console.log('NEG ' + JSON.stringify({ negFails }));
 if (negFails.length) process.exitCode = 1;

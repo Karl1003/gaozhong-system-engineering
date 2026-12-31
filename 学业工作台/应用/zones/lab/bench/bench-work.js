@@ -13,7 +13,7 @@
   var FOG = { color: [221, 230, 234], near: 20, far: 60 };
   var V = {
     open: false, mainOn: false, station: null, api: null, tasks: [], task: null, S: null,
-    env: [], envSub: null, items: [], objs: [], labelEls: {}, sel: null,
+    env: [], envKey: null, scene: null, items: [], objs: [], labelEls: {}, sel: null, dropHover: null,
     cam: null, cssW: 960, cssH: 560, dpr: 1, yaw: DEF_VIEW.yaw, pitch: DEF_VIEW.pitch, zoom: 1, fit: 1.54,
     press: null, drag: null, orbit: null, dirty: true, raf: 0, lastDraw: 0, toastTimer: 0,
     el: null, canvas: null, ctx: null, ro: null, keysBound: false
@@ -51,13 +51,14 @@
             '<div class="lbw-labels" id="lbwLabels"></div>' +
             '<div class="lbw-tip"><b>直接动手</b>：拖物件摆放；拖到另一件上松手（试剂瓶→烧杯、装片→显微镜）；空白拖动转视角，滚轮缩放</div>' +
             '<div class="lbw-toast" id="lbwToast"></div>' +
+            '<div class="lbw-drophint" id="lbwDropHint"></div>' +
             '<div class="lbw-inset" id="lbwInset"><h5>目镜视野 <span id="lbwInsetSub"></span></h5><canvas id="lbwInsetCv" width="320" height="210"></canvas></div>' +
             '<div class="lbw-hint"><span class="num" id="lbwStepNum"></span><div class="txt"><b id="lbwStepText"></b><span id="lbwStepHint"></span></div></div>' +
           '</div>' +
           '<div class="lbw-modal" id="lbwHelp"><div class="lbw-modal-card">' +
             '<h3>台面操作说明</h3><ul>' +
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
-              '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上松手即执行操作（试剂瓶→烧杯倾倒、玻璃棒→烧杯搅拌、电极→烧杯、装片→显微镜、培养皿→培养箱/灭菌锅、烧杯→量热器）。</li>' +
+              '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标会亮起提示环并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯倾倒、玻璃棒→烧杯搅拌、电极→烧杯、装片→显微镜、培养皿→培养箱/灭菌锅、烧杯→量热器）。</li>' +
               '<li><b>点选操作：</b>在台面上单击物件，右栏显示名称、用途与当前可执行的动作；点动作按钮即可调节参数或执行一步操作。固定仪器（导轨、电源、开关、激光器、动镜等）也能点选。</li>' +
               '<li><b>看结果：</b>右栏「读数与现象」实时刷新；完成步骤后出现实验结论，点「记入记录本」保存到实验记录本。</li>' +
               '<li><b>视角：</b>在空白处拖动旋转视角，滚轮缩放，双击空白处或点「复位视角」还原。</li>' +
@@ -120,85 +121,43 @@
   }
   function peekState(def) { var lb = V.api && V.api.memory && V.api.memory.labBench; return lb ? lb[keyFor(def)] : null; }
 
-  function envItems(sub) {
-    var it = M.it, items = [];
-    var accent = sub === 'chem' ? [58, 142, 132] : sub === 'bio' ? [76, 142, 92] : [70, 108, 188];
-    items.push(it(C.box(12, 0.04, 9), [0, -0.02, -0.6], [166, 174, 178], { floor: true, rev: 1 }));
-    items.push(it(C.box(12, 3.0, 0.06), [0, 1.5, -0.62], [214, 223, 228], { floor: true }));
-    items.push(it(C.box(2.26, 0.4, 0.03), [0, 1.05, -0.485], [198, 211, 216], { floor: true }));
-    items.push(it(C.box(2.26, 0.03, 0.034), [0, 1.262, -0.482], accent, { floor: true }));
-    items.push(it(C.box(2.26, 0.012, 0.034), [0, 0.858, -0.482], [236, 240, 242], { floor: true }));
-    items.push(it(C.box(1.36, 0.38, 0.02), [0, 1.56, -0.584], [248, 251, 252], { floor: true, emissive: 1.03 }));
-    items.push(it(C.box(1.44, 0.03, 0.04), [0, 1.762, -0.574], [148, 160, 168], { floor: true }));
-    items.push(it(C.box(1.44, 0.03, 0.04), [0, 1.358, -0.574], [148, 160, 168], { floor: true }));
-    items.push(it(C.box(0.03, 0.42, 0.04), [-0.705, 1.56, -0.574], [148, 160, 168], { floor: true }));
-    items.push(it(C.box(0.03, 0.42, 0.04), [0.705, 1.56, -0.574], [148, 160, 168], { floor: true }));
-    items.push(it(C.box(0.024, 0.36, 0.035), [-0.235, 1.56, -0.572], [162, 174, 181], { floor: true }));
-    items.push(it(C.box(0.024, 0.36, 0.035), [0.235, 1.56, -0.572], [162, 174, 181], { floor: true }));
-    items.push(it(C.box(1.36, 0.022, 0.035), [0, 1.60, -0.572], [162, 174, 181], { floor: true }));
-    items.push(it(C.box(1.86, 0.03, 0.16), [0, 1.355, -0.4], [226, 231, 233], { floor: true, spec: 0.18 }));
-    items.push(it(C.box(0.03, 0.14, 0.14), [-0.72, 1.29, -0.41], [156, 166, 172], { floor: true }));
-    items.push(it(C.box(0.03, 0.14, 0.14), [0.72, 1.29, -0.41], [156, 166, 172], { floor: true }));
-    var shelfTop = 1.37;
-    var glass = [190, 220, 230], amber = [170, 112, 48], white = [238, 240, 238], blue = [96, 156, 216], green = [110, 168, 130];
-    [[-0.78, 0.058, 0.13, glass, 0.55], [-0.66, 0.045, 0.1, [130, 92, 54], 0.85], [-0.56, 0.062, 0.12, glass, 0.55], [-0.43, 0.04, 0.14, blue, 0.72], [-0.33, 0.052, 0.15, glass, 0.55], [-0.22, 0.042, 0.1, white, 0.82], [-0.1, 0.058, 0.13, glass, 0.55], [0.04, 0.048, 0.11, amber, 0.85], [0.16, 0.06, 0.14, glass, 0.55], [0.28, 0.045, 0.1, green, 0.7], [0.4, 0.058, 0.13, glass, 0.55], [0.52, 0.042, 0.12, blue, 0.65], [0.63, 0.056, 0.12, glass, 0.55], [0.76, 0.05, 0.14, amber, 0.8], [0.86, 0.06, 0.11, glass, 0.55]].forEach(function (g, gi) {
-      items.push(it(C.cylinder(g[1], g[1] * 0.94, g[2], 12, true), [g[0], shelfTop + g[2] / 2, -0.4 + (gi % 3) * 0.02 - 0.02], g[3], { floor: true, alpha: g[4], spec: 0.5 }));
-      items.push(it(C.cylinder(g[1] * 0.45, g[1] * 0.42, g[2] * 0.28, 10, true), [g[0], shelfTop + g[2] + g[2] * 0.1, -0.4 + (gi % 3) * 0.02 - 0.02], g[3], { floor: true, alpha: Math.min(0.9, g[4] + 0.15), spec: 0.4 }));
-    });
-    items.push(it(C.cylinder(0.085, 0.085, 0.018, 22, true), [0.86, 1.56, -0.585], [238, 240, 236], { rot: [90, 0, 0], floor: true }));
-    items.push(it(C.cylinder(0.09, 0.09, 0.012, 22, true), [0.86, 1.56, -0.592], [64, 74, 82], { rot: [90, 0, 0], floor: true }));
-    items.push(it(C.box(0.008, 0.06, 0.006), [0.86, 1.585, -0.57], [40, 48, 54], { floor: true }));
-    items.push(it(C.box(0.045, 0.008, 0.006), [0.885, 1.56, -0.57], [40, 48, 54], { floor: true }));
-    items.push(it(C.box(0.26, 0.32, 0.014), [-0.86, 1.55, -0.585], [246, 248, 248], { floor: true, spec: 0.1 }));
-    items.push(it(C.box(0.26, 0.05, 0.018), [-0.86, 1.685, -0.58], accent, { floor: true }));
-    items.push(it(C.box(0.2, 0.03, 0.018), [-0.86, 1.58, -0.578], accent, { floor: true }));
-    items.push(it(C.box(0.2, 0.02, 0.018), [-0.86, 1.52, -0.578], [120, 136, 146], { floor: true }));
-    items.push(it(C.box(0.2, 0.02, 0.018), [-0.86, 1.47, -0.578], [120, 136, 146], { floor: true }));
-    items.push(it(C.box(2.2, 0.055, 0.94), [0, 0.8225, 0.01], [44, 50, 56], { floor: true, spec: 0.34 }));
-    items.push(it(C.box(2.2, 0.012, 0.012), [0, 0.843, 0.475], [90, 100, 108], { floor: true, spec: 0.4 }));
-    items.push(it(C.box(2.08, 0.76, 0.84), [0, 0.41, 0.02], [202, 211, 216], { floor: true, spec: 0.08 }));
-    items.push(it(C.box(2.0, 0.07, 0.78), [0, 0.035, 0.02], [118, 128, 134], { floor: true }));
-    [-0.68, 0, 0.68].forEach(function (x) {
-      items.push(it(C.box(0.64, 0.14, 0.014), [x, 0.755, 0.446], [214, 222, 226], { floor: true, spec: 0.12 }));
-      items.push(it(C.box(0.14, 0.016, 0.02), [x, 0.755, 0.46], [130, 140, 148], { floor: true, spec: 0.6 }));
-      items.push(it(C.box(0.64, 0.54, 0.014), [x, 0.4, 0.446], [216, 224, 228], { floor: true, spec: 0.12 }));
-      items.push(it(C.box(0.16, 0.016, 0.02), [x + 0.2, 0.64, 0.46], [130, 140, 148], { floor: true, spec: 0.6 }));
-    });
-    [-0.78, 0.78].forEach(function (x) {
-      items.push(it(C.box(0.12, 0.075, 0.018), [x, 0.985, -0.464], [238, 240, 240], { floor: true, spec: 0.2 }));
-      items.push(it(C.box(0.022, 0.028, 0.008), [x - 0.025, 0.985, -0.452], [70, 78, 84], { floor: true }));
-      items.push(it(C.box(0.022, 0.028, 0.008), [x + 0.025, 0.985, -0.452], [70, 78, 84], { floor: true }));
-    });
-    items.push({ mesh: SHADOW_MESH, pos: [-0.25, 0.861, 0.0], scale: 1.05, color: [255, 236, 208], soft: true, alpha: 0.12, decal: 1.2 });
-    items.push({ mesh: SHADOW_MESH, pos: [0.75, 0.861, 0.05], scale: 0.62, color: [206, 228, 246], soft: true, alpha: 0.08, decal: 1.2 });
-    items.push({ mesh: SHADOW_MESH, pos: [0.0, 1.34, -0.12], scale: 0.9, color: [255, 244, 224], soft: true, alpha: 0.1, decal: 1.2 });
-    return items;
+  function ensureEnv() {
+    var sub = V.api ? V.api.subject : 'chem', sid = V.station ? V.station.id : '', key = sub + '|' + sid;
+    if (V.envKey === key && V.env && V.env.length) return;
+    var E = root.LabBenchEnv, r = null;
+    if (E && typeof E.build === 'function') r = call(E.build, E, [sub, sid], null);
+    if (r && r.items && r.items.length) {
+      V.env = r.items; V.envKey = key;
+      V.scene = { bg: r.bg || '#dde6ea', fog: r.fog || FOG, lights: r.lights || LIGHTS };
+      return;
+    }
+    V.env = []; V.envKey = key; V.scene = { bg: '#dde6ea', fog: FOG, lights: LIGHTS };
   }
 
   function buildItems() {
     if (!V.task || !V.S) return;
-    var S = V.S, def = V.task, t = (Date.now() % 100000) / 1000;
-    if (V.envSub !== V.api.subject) { V.env = envItems(V.api.subject); V.envSub = V.api.subject; }
+    var S = V.S, def = V.task, t = (Date.now() % 100000) / 1000, dragUid = V.drag ? V.drag.uid : null;
+    ensureEnv();
     var items = V.env.slice(), objs = [];
     for (var i = 0; i < S.objs.length; i++) {
       var o = S.objs[i]; if (o.hidden) continue;
       var md = M.get(o.model); if (!md) continue;
       var parts = call(md.build, null, [o.data || {}, t, true], []) || [];
-      var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+      var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], lift = dragUid === o.uid ? 0.07 : 0;
       for (var j = 0; j < parts.length; j++) {
         var p = parts[j]; if (!p || !p.mesh) continue;
-        p.pos = [o.x + p.pos[0], TABLE_Y + p.pos[1], o.z + p.pos[2]];
+        p.pos = [o.x + p.pos[0], TABLE_Y + lift + p.pos[1], o.z + p.pos[2]];
         p.rev = (p.rev || 0) + 1;
         items.push(p);
         var b = C.itemBounds(p);
         for (var k = 0; k < 3; k++) { if (b.min[k] < mn[k]) mn[k] = b.min[k]; if (b.max[k] > mx[k]) mx[k] = b.max[k]; }
       }
-      if (mn[0] > 1e8) { mn = [o.x - 0.1, TABLE_Y, o.z - 0.1]; mx = [o.x + 0.1, TABLE_Y + 0.2, o.z + 0.1]; }
+      if (mn[0] > 1e8) { mn = [o.x - 0.1, TABLE_Y, o.z - 0.1]; mx = [o.x + 0.1, TABLE_Y + 0.2 + lift, o.z + 0.1]; }
       var rx = (mx[0] - mn[0]) / 2, rz = (mx[2] - mn[2]) / 2;
       var anchor = md.anchor || [0, 0.2, 0];
-      objs.push({ o: o, def: md, min: mn, max: mx, r: Math.max(rx, rz), cx: (mn[0] + mx[0]) / 2, cz: (mn[2] + mx[2]) / 2, anchor: [o.x + anchor[0], TABLE_Y + anchor[1], o.z + anchor[2]] });
-      var sh = Math.max(0.045, Math.max(md.hit[0], md.hit[2]) * 0.72);
-      items.push({ mesh: SHADOW_MESH, pos: [o.x, TABLE_Y + 0.003, o.z], scale: sh, color: [18, 26, 34], soft: true, alpha: 0.22, decal: 2.0, rev: 1 });
+      objs.push({ o: o, def: md, min: mn, max: mx, r: Math.max(rx, rz), cx: (mn[0] + mx[0]) / 2, cz: (mn[2] + mx[2]) / 2, anchor: [o.x + anchor[0], TABLE_Y + lift + anchor[1], o.z + anchor[2]] });
+      var sh = Math.max(0.045, Math.max(md.hit[0], md.hit[2]) * (lift ? 0.86 : 0.72));
+      items.push({ mesh: SHADOW_MESH, pos: [o.x, TABLE_Y + 0.003, o.z], scale: sh, color: [18, 26, 34], soft: true, alpha: lift ? 0.17 : 0.22, decal: 2.0, rev: 1 });
     }
     function ring(uid, color, alpha, decal) {
       for (var q = 0; q < objs.length; q++) if (objs[q].o.uid === uid) {
@@ -210,6 +169,7 @@
     var tg = call(def.target, def, [S], null);
     if (tg) ring(tg, [255, 180, 72], 0.3 + 0.09 * Math.sin(Date.now() / 280), 2.1);
     if (V.sel) ring(V.sel, [86, 190, 244], 0.24, 2.15);
+    if (V.drag && V.dropHover) ring(V.dropHover, [255, 238, 150], 0.46, 2.2);
     V.items = items; V.objs = objs;
   }
 
@@ -275,14 +235,23 @@
       var g = groundAt(e.clientX, e.clientY); if (!g) return;
       var o = findObj(V.S, V.drag.uid); if (!o) return;
       o.x = clamp(g.x + V.drag.ox, -0.88, 0.88); o.z = clamp(g.z + V.drag.oz, -0.30, 0.36);
-      buildItems(); positionLabels(); V.dirty = true; return;
+      var tgt = findDropTarget(o, e.clientX, e.clientY);
+      V.dropHover = tgt ? tgt.o.uid : null;
+      buildItems(); positionLabels(); V.dirty = true;
+      showDropHint(e.clientX, e.clientY, o, tgt ? tgt.o : null);
+      return;
     }
     if (V.press) {
       var dx = e.clientX - V.press.sx, dy = e.clientY - V.press.sy;
       if (dx * dx + dy * dy <= 25) return;
       var p = V.press, po = findObj(V.S, p.uid); V.press = null;
-      if (po && !po.fixed && !po.noPick && p.g) { V.drag = { uid: po.uid, ox: po.x - p.g.x, oz: po.z - p.g.z }; V.canvas.classList.add('grabbing'); }
-      else { V.orbit = { sx: p.sx, sy: p.sy, yaw: V.yaw, pitch: V.pitch }; V.canvas.classList.add('grabbing'); }
+      if (po && !po.fixed && !po.noPick && p.g) {
+        V.drag = { uid: po.uid, ox: po.x - p.g.x, oz: po.z - p.g.z }; V.dropHover = null;
+        V.canvas.classList.add('grabbing');
+        if (V.sel !== po.uid) { V.sel = po.uid; renderSel(); updateLabelDom(); }
+        buildItems();
+        showDropHint(e.clientX, e.clientY, po, findDropTarget(po, e.clientX, e.clientY) ? findDropTarget(po, e.clientX, e.clientY).o : null);
+      } else { V.orbit = { sx: p.sx, sy: p.sy, yaw: V.yaw, pitch: V.pitch }; V.canvas.classList.add('grabbing'); }
     }
     if (V.orbit) {
       var ddx = e.clientX - V.orbit.sx, ddy = e.clientY - V.orbit.sy;
@@ -294,23 +263,68 @@
   }
   function onUp(e) {
     if (!V.open) return;
-    if (V.drag) { var d = V.drag; V.drag = null; V.canvas.classList.remove('grabbing'); finishDrag(d, e ? e.clientX : null, e ? e.clientY : null); return; }
+    if (V.drag) { var d = V.drag; V.drag = null; V.dropHover = null; hideDropHint(); V.canvas.classList.remove('grabbing'); finishDrag(d, e ? e.clientX : null, e ? e.clientY : null); return; }
     if (V.press) { var p = V.press; V.press = null; select(p.uid); return; }
     if (V.orbit) { V.orbit = null; V.canvas.classList.remove('grabbing'); }
   }
+  function findDropTarget(o, cx, cy) {
+    if (cx != null && cy != null) { var tu = pickAt(cx, cy, o.uid); if (tu) return entry(tu); }
+    var bd = 1e9, best = null;
+    for (var i = 0; i < V.objs.length; i++) {
+      var e = V.objs[i]; if (e.o.uid === o.uid) continue;
+      var dist = Math.sqrt((e.cx - o.x) * (e.cx - o.x) + (e.cz - o.z) * (e.cz - o.z));
+      var lim = Math.max(e.r, 0.1) + 0.2;
+      if (dist <= lim && dist < bd) { bd = dist; best = e; }
+    }
+    return best;
+  }
+  function dropVerb(src, dst) {
+    var s = src.model, m = dst.model;
+    if (m === 'microscope') {
+      if (s === 'slideKit') return '装片到载物台';
+      if (s === 'absorbPaper') return '在盖玻片另一侧吸引';
+      if (s === 'reagentBottle') return '滴加到盖玻片一侧';
+      if (s === 'dropperBottle') return '滴加试剂到装片';
+    }
+    if (m === 'beaker') {
+      if (s === 'glassRod') return '插入玻璃棒搅拌';
+      if (s === 'electrodeStrip') return '插入电极';
+      if (s === 'phElectrode') return '插入 pH 电极';
+      if (s === 'dropperBottle') return '向烧杯滴加';
+      if (s === 'reagentBottle' || s === 'washBottle') return '倒入烧杯';
+      if (s === 'sampleDish' || s === 'weighPaper') return '加入烧杯';
+    }
+    if (m === 'volumetricFlask') {
+      if (s === 'glassRod') return '用玻璃棒引流';
+      if (s === 'washBottle') return '洗涤并转移';
+      if (s === 'dropperBottle') return '滴加至刻度线';
+      if (s === 'beaker' || s === 'reagentBottle') return '转移溶液';
+    }
+    if (m === 'roundFlask') return '加入圆底烧瓶';
+    if (m === 'waterBath') return '放入水浴';
+    if (m === 'incubator' && s === 'petriDish') return '放入培养箱';
+    if (m === 'autoclave') return '放入灭菌锅';
+    if (m === 'calorimeter') return '放入量热器';
+    if (m === 'pcrMachine') return '放入 PCR 仪';
+    if (m === 'electrophoresis') return '加入电泳槽';
+    if (m === 'petriDish') return '加入培养皿';
+    if (m === 'sampleDish') return '取样';
+    if (m === 'alcoholLamp' && s === 'inoculationLoop') return '灼烧灭菌';
+    if (m === 'slideKit') return '放到载玻片';
+    return '作用于「' + (dst.label || dst.model) + '」';
+  }
+  function showDropHint(cx, cy, o, tgt) {
+    var h = $('lbwDropHint'), wrap = $('lbwWrap'); if (!h || !wrap) return;
+    var r = wrap.getBoundingClientRect();
+    h.textContent = tgt ? ('松手 · ' + dropVerb(o, tgt)) : '拖到目标物件上方松手（试剂瓶→烧杯、装片→显微镜）';
+    h.className = 'lbw-drophint on' + (tgt ? ' tgt' : '');
+    var x = clamp(cx - r.left + 16, 8, Math.max(8, r.width - h.offsetWidth - 8)), y = clamp(cy - r.top - h.offsetHeight - 10, 8, Math.max(8, r.height - h.offsetHeight - 8));
+    h.style.left = x + 'px'; h.style.top = y + 'px';
+  }
+  function hideDropHint() { var h = $('lbwDropHint'); if (h) h.className = 'lbw-drophint'; }
   function finishDrag(d, cx, cy) {
     var o = findObj(V.S, d.uid), def = V.task; if (!o) return;
-    var best = null;
-    if (cx != null && cy != null) { var tu = pickAt(cx, cy, o.uid); if (tu) best = findObj(V.S, tu); }
-    if (!best) {
-      var bd = 1e9;
-      for (var i = 0; i < V.objs.length; i++) {
-        var e = V.objs[i]; if (e.o.uid === o.uid) continue;
-        var dist = Math.sqrt((e.cx - o.x) * (e.cx - o.x) + (e.cz - o.z) * (e.cz - o.z));
-        var lim = Math.max(e.r, 0.1) + 0.2;
-        if (dist <= lim && dist < bd) { bd = dist; best = e.o; }
-      }
-    }
+    var fe = findDropTarget(o, cx, cy), best = fe ? fe.o : null;
     if (best && typeof def.drop === 'function') {
       var res = call(def.drop, def, [V.S, o, best, Date.now()], null);
       if (res && res.handled) { finish(res); return; }
@@ -442,8 +456,12 @@
     var show = !!(V.task && typeof V.task.inset === 'function' && V.open && V.mainOn);
     box.classList.toggle('on', show);
     if (!show) return;
-    var m = V.S.objs.filter(function (o) { return o.model === 'microscope'; })[0];
-    var sub = $('lbwInsetSub'); if (sub) sub.textContent = m ? ((m.data.objective || 10) + '× 物镜 · ' + (m.data.light ? '对光' : '未对光')) : '';
+    var sub = $('lbwInsetSub');
+    if (sub) {
+      var lab = typeof V.task.insetLabel === 'function' ? call(V.task.insetLabel, V.task, [V.S], '') : '';
+      if (!lab) { var m = V.S.objs.filter(function (o) { return o.model === 'microscope'; })[0]; lab = m ? ((m.data.objective || 10) + '× 物镜 · ' + (m.data.light ? '对光' : '未对光')) : ''; }
+      sub.textContent = lab;
+    }
   }
   function drawInset() {
     if (!V.task || typeof V.task.inset !== 'function') return;
@@ -520,7 +538,8 @@
     updateCam();
     var ctx = V.ctx; if (!ctx || !V.cam) return;
     ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
-    C.render(ctx, V.cam, { bg: '#dde6ea', items: V.items, lights: LIGHTS, fog: FOG, labels: [] });
+    var sc = V.scene || { bg: '#dde6ea', fog: FOG, lights: LIGHTS };
+    C.render(ctx, V.cam, { bg: sc.bg, items: V.items, lights: sc.lights || LIGHTS, fog: sc.fog || FOG, labels: [] });
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     positionLabels();
     if (V.task && typeof V.task.inset === 'function') drawInset();
@@ -574,7 +593,7 @@
     ensureDom();
     if (V.open) close();
     V.station = st; V.api = api; V.tasks = K.byStation(st.id);
-    V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envSub = null; V.objs = []; V.items = [];
+    V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null;
     resetView();
     $('lbwStation').textContent = st.fpName || st.name || '实验台';
     $('lbwSub').textContent = (typeof api.subjectName === 'function' ? call(api.subjectName, api, [], '') : '') + ' · 台面操作模式 · 本工位 ' + V.tasks.length + ' 项实验';
@@ -591,7 +610,7 @@
     unbindKeys(); clearTimeout(V.toastTimer);
     if (V.el) { V.el.classList.remove('on'); V.el.setAttribute('aria-hidden', 'true'); }
     root.document.documentElement.classList.remove('lbw-lock');
-    V.press = null; V.drag = null; V.orbit = null; V.drag = null;
+    V.press = null; V.drag = null; V.orbit = null; V.dropHover = null; hideDropHint();
     if (V.canvas) V.canvas.classList.remove('grabbing', 'pointing');
     var box = $('lbwInset'); if (box) box.classList.remove('on');
     closeHelp();
@@ -616,7 +635,7 @@
         objects: V.objs.map(function (e) { return { uid: e.o.uid, label: e.o.label, x: +e.o.x.toFixed(3), z: +e.o.z.toFixed(3), fixed: !!e.o.fixed }; }),
         steps: V.task && V.S ? V.task.steps.map(function (st, i) { return { i: i, done: !!call(st.done, null, [V.S], false), text: st.text }; }) : [],
         result: V.task && V.S ? call(V.task.result, V.task, [V.S], null) : null,
-        geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envSub },
+        geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null },
         lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null
       };
     },

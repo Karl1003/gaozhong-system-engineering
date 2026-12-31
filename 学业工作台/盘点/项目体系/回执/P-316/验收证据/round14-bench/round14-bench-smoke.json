@@ -1,0 +1,91 @@
+{
+  "time": "2026-12-31T04:52:02.064Z",
+  "checks": {
+    "页面加载 42 个物件模型 / 23 个配方 / 12 个分站环境": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"work\":true,\"models\":42,\"recipes\":23,\"env\":12,\"workVer\":\"1.0.0\"}"
+    },
+    "化学中央实验台：进入台面且环境为 chem|bench（73 件环境物件）": {
+      "pass": true,
+      "detail": "{\"w\":702,\"h\":688,\"cam\":{\"x\":-0.958,\"y\":2.423,\"z\":2.358},\"items\":152,\"subjects\":\"chem|bench\",\"envKey\":\"chem|bench\",\"envItems\":73,\"bg\":\"#dde6ea\"}"
+    },
+    "拖动试剂瓶悬停在烧杯上方：目标提示浮字显示“松手 · 倒入烧杯”": {
+      "pass": true,
+      "detail": "{\"cls\":\"lbw-drophint on tgt\",\"txt\":\"松手 · 倒入烧杯\",\"disp\":\"block\"}"
+    },
+    "松手后提示隐藏、NaOH 倒入烧杯完成第一步": {
+      "pass": true,
+      "detail": "{\"cls\":\"lbw-drophint\",\"disp\":\"none\",\"step0\":true,\"reads\":\"烧杯内试剂\\n氢氧化钠溶液\\n观察现象\\n暂无变化\\n废液类别\\n碱性废液\"}"
+    },
+    "通风柜工位：环境切换为 chem|hood（52 件、独立光照与暖色背景）": {
+      "pass": true,
+      "detail": "{\"task\":\"chem-hood-mix\",\"geom\":{\"w\":702,\"h\":688,\"cam\":{\"x\":-0.958,\"y\":2.423,\"z\":2.358},\"items\":131,\"subjects\":\"chem|hood\",\"envKey\":\"chem|hood\",\"envItems\":52,\"bg\":\"#d7e1e5\"}}"
+    },
+    "仪器分析室：3 张实验卡（pH 计 / 天平 / 容量瓶配制），环境 chem|instrument": {
+      "pass": true,
+      "detail": "{\"tasks\":[\"chem-instrument-ph\",\"chem-instrument-balance\",\"chem-instrument-volflask\"],\"geom\":{\"w\":702,\"h\":688,\"cam\":{\"x\":-0.958,\"y\":2.423,\"z\":2.358},\"items\":215,\"subjects\":\"chem|instrument\",\"envKey\":\"chem|instrument\",\"envItems\":111,\"bg\":\"#dde6ea\"}}"
+    },
+    "容量瓶配制：称量后把称量纸拖到小烧杯，NaCl 转移完成": {
+      "pass": true,
+      "detail": "[{\"i\":3,\"done\":true,\"text\":\"用 NaCl 样品取样，称到 5.85 g\"},{\"i\":4,\"done\":true,\"text\":\"把称好的 NaCl 转入小烧杯\"},{\"i\":5,\"done\":false,\"text\":\"向小烧杯加入约 30 mL 蒸馏水\"}]"
+    },
+    "容量瓶配制：引流转入→洗涤 2–3 次→近刻度→滴管定容→摇匀，给出 100 mL 1.00 mol/L 结论": {
+      "pass": true,
+      "detail": "\"溶液配制完成 · 100 mL 1.00 mol/L NaCl 溶液\""
+    },
+    "生物显微镜站：2 张实验卡（洋葱表皮 / 质壁分离与复原），暗室温光环境 bio|micro": {
+      "pass": true,
+      "detail": "{\"tasks\":[\"bio-micro\",\"bio-micro-plasmolysis\"],\"geom\":{\"w\":702,\"h\":688,\"cam\":{\"x\":-0.958,\"y\":2.423,\"z\":2.358},\"items\":103,\"subjects\":\"bio|micro\",\"envKey\":\"bio|micro\",\"envItems\":75,\"bg\":\"#cfd7d7\"}}"
+    },
+    "质壁分离：装片→低倍找物像→高倍细调，目镜视野显示正常细胞": {
+      "pass": true,
+      "detail": "{\"sub\":\"40× · 正常细胞\",\"steps\":[{\"i\":0,\"done\":true,\"text\":\"把装片拖到显微镜载物台上\"},{\"i\":1,\"done\":true,\"text\":\"打开显微镜光源\"},{\"i\":2,\"done\":true,\"text\":\"低倍镜（10×）调焦找到物像\"},{\"i\":3,\"done\":true,\"text\":\"换 40× 高倍镜并调清晰，观察正常细胞\"}]}"
+    },
+    "质壁分离：滴加 0.3 g/mL 蔗糖溶液并引流后，视野标签变为“质壁分离”": {
+      "pass": true,
+      "detail": "{\"sub\":\"40× · 质壁分离\",\"steps\":[{\"i\":4,\"done\":true,\"text\":\"滴加 0.3 g/mL 蔗糖溶液（盖玻片一侧）\"},{\"i\":5,\"done\":true,\"text\":\"用吸水纸在另一侧吸引，观察质壁分离\"},{\"i\":6,\"done\":false,\"text\":\"在盖玻片一侧滴加清水\"},{\"i\":7,\"done\":false,\"text\":\"再次用吸水纸吸引，观察质壁分离复原\"}]}"
+    },
+    "质壁分离复原：滴加清水并引流后，结论说明原生质层相当于半透膜、伸缩性大于细胞壁": {
+      "pass": true,
+      "detail": "{\"sub\":\"40× · 质壁分离复原\",\"sum\":\"0.3 g/mL 蔗糖溶液使洋葱表皮细胞失水发生质壁分离，滴加清水后细胞吸水复原：原生质层相当于半透膜，其伸缩性大于细胞壁。\"}"
+    },
+    "物理光学平台：暗室环境 phy|optics（深色背景 #161b22、110 件环境物件）": {
+      "pass": true,
+      "detail": "{\"tasks\":3,\"geom\":{\"w\":702,\"h\":688,\"cam\":{\"x\":-0.958,\"y\":2.423,\"z\":2.358},\"items\":161,\"subjects\":\"phy|optics\",\"envKey\":\"phy|optics\",\"envItems\":110,\"bg\":\"#161b22\"}}"
+    },
+    "暗室双缝干涉仍可完成：Δy = λL/d 结论 1.773 mm": {
+      "pass": true,
+      "detail": "\"λ=532.0 nm，d=0.300 mm，L=1.00 m；条纹间距 Δy=1.773 mm。\""
+    },
+    "生物无菌区：超净工作台环境 bio|culture（不锈钢台面/生物危害标识/洁净棚）": {
+      "pass": true,
+      "detail": "{\"task\":\"bio-culture\",\"geom\":{\"w\":702,\"h\":688,\"cam\":{\"x\":-0.958,\"y\":2.423,\"z\":2.358},\"items\":139,\"subjects\":\"bio|culture\",\"envKey\":\"bio|culture\",\"envItems\":72,\"bg\":\"#dfe8e4\"}}"
+    },
+    "物理电学实验室：防静电台垫 + 洞洞板工具墙环境 phy|elec": {
+      "pass": true,
+      "detail": "{\"task\":\"phy-elec\",\"geom\":{\"w\":702,\"h\":688,\"cam\":{\"x\":-0.958,\"y\":2.423,\"z\":2.358},\"items\":727,\"subjects\":\"phy|elec\",\"envKey\":\"phy|elec\",\"envItems\":150,\"bg\":\"#dde6ea\"}}"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "实拍脚本记录 12 张过程截图": {
+      "pass": true,
+      "detail": "01-chem-bench-env.png, 02-drag-hint.png, 03-chem-hood-env.png, 04-volflask-near-line.png, 05-volflask-recorded.png, 06-plasmolysis-normal.png, 07-plasmolysis-sucrose.png, 08-plasmolysis-restored.png, 09-plasmolysis-recorded.png, 10-phy-optics-dark.png, 11-bio-culture-env.png, 12-phy-elec-env.png"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "work": true,
+      "models": 42,
+      "recipes": 23,
+      "env": 12,
+      "workVer": "1.0.0"
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "jsErrorCount": 0,
+  "pass": true
+}

@@ -1,0 +1,14 @@
+relations：112 节 / 250 题型 / 挂题 975（A 800 / B 12 / C 163）/ 准入状态（active 32 / needs-repair 771 / quarantined 12 / unmarked 160）/ unmapped 5 / 节点有卡 247/414
+隔离 quarantined：GUIDE-SX-M01-E01 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E02 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E03 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E04 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M01-E05 | quarantined | 错挂隔离（A-05）：导引方法 01《公式法》为跨章通用方法，E01–E05 例题为三角恒等变换、等比数列、三角求值、圆的最值等非指数内容，因 types.json 中 SX-4-1-T2 配 methodRefs=["01"] 被整组误挂到 4.1 指数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E01 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E02 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E03 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M05-E04 | quarantined | 错挂隔离（A-05）：导引方法 05《定义法》例题为抽象函数奇偶周期性、0-1 周期序列、函数存在性与圆锥曲线面积等，因 SX-4-2-T1 配 methodRefs=["05"] 被整组误挂到 4.2 指数函数；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E01 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E02 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+隔离 quarantined：GUIDE-SX-M09-E03 | quarantined | 错挂隔离（A-05）：导引方法 09《比较法》例题为无理不等式证明、对数比较与含对数方程比较，因 SX-4-2-T3 配 methodRefs=["09"] 被整组误挂到 4.2 指数函数 T3（非本节已核实例题）；保留题源与挂载溯源，隔离不可练、不计 count/证据
+节级缺口（map.json 存在且有实验挂接但未在 types.json 建题型索引，节挂题 0，禁止回退别节）：SW-2-1、SW-2-2、SW-2-5、SW-3-1、SW-3-2、SW-3-3、SW-4-1、SW-5-3、SW-6-1

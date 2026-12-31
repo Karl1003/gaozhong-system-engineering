@@ -246,6 +246,34 @@ const bridgeSummary = (probe, baseline, probeJsonPath, probeMdPath, baselinePath
 });
 const p200V15Bridge = bridgeSummary(p200V15Probe, p200V15Baseline, P200_V15_PROBE_JSON, P200_V15_PROBE_MD, P200_V15_BASELINE_JSON);
 const p200V16Bridge = bridgeSummary(p200V16Probe, p200V16Baseline, P200_V16_PROBE_JSON, P200_V16_PROBE_MD, P200_V16_BASELINE_JSON);
+const P200_P401_MERGE_DIR = '回执/P-200/p401-candidate-merge-pack-isolated';
+const P200_P401_MERGE_REPORT = P200_P401_MERGE_DIR + '/20261231-P401候选合并包隔离试跑报告.json';
+const p200P401MergeReport = readJson(P200_P401_MERGE_REPORT);
+const p200P401MergePack = {
+  status: p200P401MergeReport.status,
+  boundary: p200P401MergeReport.boundary,
+  targetQuestions: p200P401MergeReport.summary.targetQuestions,
+  targetMapped: p200P401MergeReport.summary.targetMapped,
+  targetBySource: p200P401MergeReport.summary.targetBySource,
+  aliasRulesAdded: p200P401MergeReport.summary.aliasRulesAdded,
+  aliasesAddedBySubject: p200P401MergeReport.summary.aliasesAddedBySubject,
+  typesSections: p200P401MergeReport.summary.typesSections,
+  typesTotal: p200P401MergeReport.summary.typesTotal,
+  map: p200P401MergeReport.summary.map,
+  candidateQuestionMap: p200P401MergeReport.summary.candidateQuestionMap,
+  collateralEntries: p200P401MergeReport.summary.collateralEntries.length,
+  changedExistingEntries: p200P401MergeReport.summary.changedExistingEntries.length,
+  projection: {
+    v15: p200P401MergeReport.p209.v15,
+    v16: p200P401MergeReport.p209.v16
+  },
+  reportJson: metaOf(P200_P401_MERGE_REPORT),
+  reportMd: metaOf(P200_P401_MERGE_DIR + '/20261231-P401候选合并包隔离试跑报告.md'),
+  candidateTypesJson: metaOf(P200_P401_MERGE_DIR + '/candidate-types.json'),
+  candidateMapJson: metaOf(P200_P401_MERGE_DIR + '/candidate-map.json'),
+  candidateQuestionMapJson: metaOf(P200_P401_MERGE_DIR + '/candidate-question-map.json'),
+  candidateRelationsJson: metaOf(P200_P401_MERGE_DIR + '/candidate-question-relations-163.json')
+};
 const p209V7Cards = readJson(p209V7Dir + '/data/method-cards-math.json').cards || [];
 const p209V9Data = readJson(p209V9Dir + '/data/method-cards-chem.json');
 const p209V9Cards = p209V9Data.cards || [];
@@ -834,6 +862,7 @@ const p209 = {
     fixtureNotice: p209V8Adapter.fixtureNotice || null,
     sourceFiles: { evidence: metaOf('回执/P-209/隔离试跑/v8-数学19题整卷/evidence/p200-adapter-check.json') }
   },
+  p401CandidateMergePack: p200P401MergePack,
   docs: {
     outlineV02Exists: fs.existsSync(rel('回执/P-209/20261230-做题方法论总纲-v0.2.md')),
     quickCardV03Exists: fs.existsSync(rel('回执/P-209/20261230-做题方法论速查卡-v0.3.md')),
@@ -921,8 +950,8 @@ gaps.push({ topic: 'P-209', scope: 'v11-exam-bridge', text: '22:05 历史 v11 �
 gaps.push({ topic: 'P-209', scope: 'v12-exam-bridge', text: '22:15 v12 化学 19 题整卷闭环（隔离）：P209_V12_CHEM_EXAM_PASS 52/52 断言、15/15 构建检查、15 单选自动判 45 分（42/45、错题 GK2026-HX-01）+ 4 解答逐问自评 55 分（16 partial/17 full/18 unrated/19 partial）、MathJax/mhchem；P-200 提取器可出 15 条客观草约与 4 条主观自评（仅本地）；但无 P-401 正式题关系 → 15/15 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/15 可适配）；passed 回炉任务由适配器 E_REVIEW_STATUS 与提取器 heldReviewTasks 双层守住（held=1/可行动=0）；v12 未合入 v2-split；P-200 安全投影 CLI 实测 live verdict=BLOCKED_ON_P401_RELATIONS' });
 gaps.push({ topic: 'P-209', scope: 'v13-method-bridge', text: '22:25 历史 v13 语文 22 题五步方法卡（隔离）：P209_V13_YW_METHOD_RUNTIME_PASS 36/36 断言、6 步/7 截图、18 项构建检查、22 卡/88 工具选项、review 对象 22/22 但 status=draft；无 P-401 正式题关系 → P-200 方法卡投影桥实测缺关系 E_QUESTION_RELATION、全 passed EMPTY_QUEUE、fixture 单条形状可投影；未接入整卷限时/自动判分、未合入 v2-split' });
 gaps.push({ topic: 'P-209', scope: 'v14-method-bridge', text: '22:48 历史 v14 英语 67 题五步方法卡（隔离）：P209_V14_YY_METHOD_RUNTIME_PASS 41/41 断言、6 步/9 截图、26 项构建检查、67 卡/268 工具选项、review 对象 67/67 但 status=draft；听力 1—20 无音频仅录音原文复盘；无 P-401 正式题关系 → P-200 方法卡投影桥实测缺关系 E_QUESTION_RELATION、全 passed EMPTY_QUEUE、fixture 单条形状可投影；未接入整卷判分、未合入 v2-split' });
-gaps.push({ topic: 'P-209', scope: 'v15-exam-bridge', text: '23:38 v15 英语 67 题整卷闭环（隔离）：P209_V15_EN_EXAM_PASS 62/62 断言、10 步/8 截图、29/29 构建检查；65 客观题自动判 110 分（终态 98.5/110、错题 6：GK2026-YY-01/21/35/40/41/56）+ 2 作文 40 分自评；P-200 通用提取器出 65 条客观草约（choice/fill）+ 2 主观自评（不进 P-203）；无 P-401 正式题关系 → 65/65 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/65 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 65；未做 P-200 适配器正式投影、未合入 v2-split；听力无真实音频、作文无教师评阅' });
-gaps.push({ topic: 'P-209', scope: 'v16-exam-bridge', text: '23:47 v16 语文 22 题整卷闭环（隔离）：P209_V16_YW_EXAM_PASS 64/64 断言、12 步/9 截图、26/26 构建检查；10 客观题（9 单选 27 分 + 第 10 题断句 3 分）自动判 30 分（终态 18/30、错题 4：GK2026-YW-01/10/15/19）+ 12 主观题 120 分自评（已评 3、未评 9）；P-200 通用提取器按 r.auto===true 识别 choice/fill/duanju 出 10 条客观草约 + 12 主观自评（不进 P-203）；无 P-401 正式题关系 → 10/10 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/10 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 10；未做 P-200 适配器正式投影、未合入 v2-split；语文 150 分钟口径待核、主观题无教师评阅' });
+gaps.push({ topic: 'P-209', scope: 'v15-exam-bridge', text: '23:38 v15 英语 67 题整卷闭环（隔离）：P209_V15_EN_EXAM_PASS 62/62 断言、10 步/8 截图、29/29 构建检查；65 客观题自动判 110 分（终态 98.5/110、错题 6：GK2026-YY-01/21/35/40/41/56）+ 2 作文 40 分自评；P-200 通用提取器出 65 条客观草约（choice/fill）+ 2 主观自评（不进 P-203）；无 P-401 正式题关系 → 65/65 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/65 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 65；未做 P-200 适配器正式投影、未合入 v2-split；听力无真实音频、作文无教师评阅；P-200 P-401 候选合并包隔离实跑（checker 61/61）在候选关系下 v15 65/65 可适配（OBJECTIVE_PROJECTION_OK），但 160 题全 unmarked、live active 仍 3/163，候选未落库' });
+gaps.push({ topic: 'P-209', scope: 'v16-exam-bridge', text: '23:47 v16 语文 22 题整卷闭环（隔离）：P209_V16_YW_EXAM_PASS 64/64 断言、12 步/9 截图、26/26 构建检查；10 客观题（9 单选 27 分 + 第 10 题断句 3 分）自动判 30 分（终态 18/30、错题 4：GK2026-YW-01/10/15/19）+ 12 主观题 120 分自评（已评 3、未评 9）；P-200 通用提取器按 r.auto===true 识别 choice/fill/duanju 出 10 条客观草约 + 12 主观自评（不进 P-203）；无 P-401 正式题关系 → 10/10 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/10 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 10；未做 P-200 适配器正式投影、未合入 v2-split；语文 150 分钟口径待核、主观题无教师评阅；P-200 P-401 候选合并包隔离实跑（checker 61/61）在候选关系下 v16 10/10 可适配（OBJECTIVE_PROJECTION_OK），但 160 题全 unmarked、live active 仍 3/163，候选未落库' });
 
 const pkg = {
   schema: SCHEMA,
@@ -1049,6 +1078,7 @@ export function renderMarkdown(p) {
   lines.push(`- 23:38 v15 英语 67 题整卷闭环（隔离）：${p.p209.v15.verdict} ${p.p209.v15.assertionsOk}/${p.p209.v15.assertions} 断言、${p.p209.v15.stepsRun} 步/${p.p209.v15.screenshots} 截图、${p.p209.v15.buildChecks} 项构建检查全 true=${p.p209.v15.buildChecksAllTrue}、页面异常 ${p.p209.v15.pageErrors}/控制台错误 ${p.p209.v15.consoleErrors}；${p.p209.v15.questions} 题（${JSON.stringify(p.p209.v15.kinds)}）/满分 ${p.p209.v15.totalScore}（客观 ${p.p209.v15.objectiveScore}+主观 ${p.p209.v15.subjectiveScore}）/限时 ${p.p209.v15.timeLimitSeconds}s；终态客观 ${p.p209.v15.objectiveGrade}/${p.p209.v15.objectiveMax}、错题 ${p.p209.v15.wrongIds.join('、')}、作文自评 ${JSON.stringify(p.p209.v15.selfEvalSummary)}；回炉 ${p.p209.v15.reviewTask.status}（due ${p.p209.v15.reviewTask.dueDate}，passedAt ${p.p209.v15.reviewTask.passedAt}，nextDue ${p.p209.v15.reviewTask.nextDue}）；方法卡嵌入 ${p.p209.v15.methodCardsEmbedded}/${p.p209.v15.questions}；存储键 ${p.p209.v15.storageKey}；自动判分=${p.p209.v15.autoGradingLoop}、并入 v2-split=${p.p209.v15.mergedIntoSplit}、P-200 投影未做=${p.p209.v15.p200AdapterProjectionDone === false}。`);
   lines.push(`- 23:47 v16 语文 22 题整卷闭环（隔离）：${p.p209.v16.verdict} ${p.p209.v16.assertionsOk}/${p.p209.v16.assertions} 断言、${p.p209.v16.stepsRun} 步/${p.p209.v16.screenshots} 截图、${p.p209.v16.buildChecks} 项构建检查全 true=${p.p209.v16.buildChecksAllTrue}、页面异常 ${p.p209.v16.pageErrors}/控制台错误 ${p.p209.v16.consoleErrors}；${p.p209.v16.questions} 题（${JSON.stringify(p.p209.v16.kinds)}）/满分 ${p.p209.v16.totalScore}（客观 ${p.p209.v16.objectiveScore}+主观 ${p.p209.v16.subjectiveScore}）/限时 ${p.p209.v16.timeLimitSeconds}s；终态客观 ${p.p209.v16.objectiveGrade}/${p.p209.v16.objectiveMax}、错题 ${p.p209.v16.wrongIds.join('、')}、主观自评已评 ${Object.values(p.p209.v16.selfEvalSummary).filter((x) => x !== 'unrated').length}/12；回炉 ${p.p209.v16.reviewTask.status}（due ${p.p209.v16.reviewTask.dueDate}，passedAt ${p.p209.v16.reviewTask.passedAt}，nextDue ${p.p209.v16.reviewTask.nextDue}）；方法卡嵌入 ${p.p209.v16.methodCardsEmbedded}/${p.p209.v16.questions}；存储键 ${p.p209.v16.storageKey}；自动判分=${p.p209.v16.autoGradingLoop}、并入 v2-split=${p.p209.v16.mergedIntoSplit}、P-200 投影未做=${p.p209.v16.p200AdapterProjectionDone === false}。`);
   lines.push(`- P-200 × v15/v16 整卷适配桥（checker PASS 44/44）：\`回执/P-200/p209-v15-v16-exam-bridge/\` 通用提取器按 r.auto===true 识别 choice/fill/duanju 客观题——v15 出 ${p.p209.v15.bridge.objectiveDrafts} 条客观草约（对 ${p.p209.v15.bridge.objectiveCorrect}/错 ${p.p209.v15.bridge.objectiveWrong}）+ ${p.p209.v15.bridge.subjectiveSelfEval} 条作文自评（已评 ${p.p209.v15.bridge.subjectiveRated}）；v16 出 ${p.p209.v16.bridge.objectiveDrafts} 条客观草约（对 ${p.p209.v16.bridge.objectiveCorrect}/错 ${p.p209.v16.bridge.objectiveWrong}）+ ${p.p209.v16.bridge.subjectiveSelfEval} 条主观自评（已评 ${p.p209.v16.bridge.subjectiveRated}，p203Eligible=false）；空关系 ${p.p209.v15.bridge.noRelationsFailed}/${p.p209.v15.bridge.objectiveDrafts} 与 ${p.p209.v16.bridge.noRelationsFailed}/${p.p209.v16.bridge.objectiveDrafts} ${p.p209.v15.bridge.noRelationsCode}，单条 fixture 各 1 条可适配（v15 64 拒 / v16 9 拒，fixture-only）；passed 回炉任务由 ${p.p209.v15.bridge.passedGuardCode} 与提取器 held=1/actionable=0 双层守住，pending 形状模拟可投影 P-204 relearn（v15 ${p.p209.v15.bridge.pendingFixtureMinutes} 分钟 / v16 ${p.p209.v16.bridge.pendingFixtureMinutes} 分钟）+ P-201 R2/dueQueue；安全投影基线 verdict=${p.p209.v15.bridge.safeBaselineVerdict}（v15 0/${p.p209.v15.bridge.safeBaselineAttempted}、v16 0/${p.p209.v16.bridge.safeBaselineAttempted}）；只读演练，不写 P-201/P-203/P-204/P-209。`);
+  lines.push(`- P-401 候选合并包隔离试跑（checker PASS 61/61）：\`回执/P-200/p401-candidate-merge-pack-isolated/\` 将 WP1 5 + WP2 61 + WP3 89 + WP4 5 = 160 题合并为候选 types 112 节/250 题型与 map 41 章/212 节/1034 节点，在 E 盘隔离沙箱实跑正式 \`build-relations.mjs\` exit 0 得 mapped 975/unmapped 5/active 32/needs-repair 771/quarantined 12/unmarked 160（新增 160 题全 unmarked，live 未改）；候选关系下 P-209 v15 65/65、v16 10/10 可适配（${p.p209.p401CandidateMergePack.projection.v15.candidate.verdict} / ${p.p209.p401CandidateMergePack.projection.v16.candidate.verdict}），已 passed 回炉仍 held=1/projected=0；候选包仅供 owner 审定，不是正式题关系，不写 live/P-401/P-301/P-209。`);
   lines.push(`- P-200 × v12 化学整卷适配探针（PASS 31/31）：\`回执/P-200/p209-v12-exam-bridge/\` 提取 15 条客观草约（14 对 1 错，仅 GK2026-HX-01）与 4 条主观自评（仅本地，p203Eligible=false；16 partial/17 full/18 unrated/19 partial）；空关系 15/15 E_QUESTION_RELATION，HX-01 单条 fixture 1/15 可适配（本题 localOnly 0/3，整卷 42/45 留提取器）；passed 回炉任务由适配器 E_REVIEW_STATUS 与提取器 held 双层守住（held=1/可行动=0）；真实产物 \`回执/P-200/p209-v12-exam-bridge/20261230-P200-P209v12整卷闭环适配探针.md\`。`);
   lines.push('- P-200 × 方法卡回顾投影总桥（checker PASS 31/31）：`回执/P-200/p209-method-cards-bridge/` 覆盖 v7/v9/v10/v13/v14 五版共 149 卡/596 工具选项/111 review 对象（全 draft、0 verified；170/170 运行断言）；cardId→questionId 绑定 5/5 一致；真实缺 P-401 关系 5/5 `E_QUESTION_RELATION`，全 passed 5/5 `EMPTY_QUEUE`；fixture 单条关系 5/5 可投影（fixture-only，不是正式关系）；v13 语文 22 卡与 v14 英语 67 卡已纳入只读桥，无正式投影写入；五版 sourceRefs 只指题库/题源，P-206 方法卡引用 0；P-206 名称字面审计仅 1 精确同名（v14「推理判断题」）+5 字面包含候选（v7 3+v10 2），全部 confirmed=false，不得当 P-206 已确认。');
   lines.push(`- v8 P-200 适配器投影（P-209 21:45 自检）：${p.p209.v8Adapter.verdict} ${p.p209.v8Adapter.passed}/${p.p209.v8Adapter.total}；客观题 ${p.p209.v8Adapter.objectiveCount} 题中 fixture 适配 ${p.p209.v8Adapter.adaptedCount}、拒绝 ${p.p209.v8Adapter.rejectedCount}（E_QUESTION_RELATION）；全量错题投影被拒=${p.p209.v8Adapter.fullProjectionRejected}；fixture-only（仅 GK2026-SX-03/04/05，非 P-401 正式关系）；证据 \`${p.p209.v8Adapter.evidencePath}\`。P-200 确认该结果与参考适配器契约一致，不视为 P-209 验收。`);

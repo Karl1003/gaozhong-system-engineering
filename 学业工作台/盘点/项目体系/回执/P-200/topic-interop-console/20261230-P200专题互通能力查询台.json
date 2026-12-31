@@ -1,6 +1,6 @@
 {
   "schema": "shouzhong/p200/topic-interop-console/v1.0",
-  "generatedAt": "2026-12-31T08:28:10+08:00",
+  "generatedAt": "2026-12-31T09:33:23+08:00",
   "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.7，P-209 扫描时 live state 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
@@ -112,8 +112,8 @@
     "gapsTotal": 73,
     "liveStatesMissing": [],
     "liveStateReceiptMissing": [],
-    "p209StateUpdatedAt": "2026-12-31T07:54:00+08:00",
-    "p209ReceiptBytes": 12857
+    "p209StateUpdatedAt": "2026-12-31T09:35:00+08:00",
+    "p209ReceiptBytes": 7357
   },
   "topics": [
     {
@@ -474,10 +474,10 @@
       "ownership": "外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收",
       "role": "外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引",
       "status": "进行中",
-      "stateUpdatedAt": "2026-12-31T07:54:00+08:00",
-      "stateLastReceipt": "回执/P-209/20261231-应试专项冲刺-语文22题整卷闭环.md",
+      "stateUpdatedAt": "2026-12-31T09:35:00+08:00",
+      "stateLastReceipt": "回执/P-209/20261231-应试专项冲刺-v2split最小补丁包隔离实现.md",
       "stateLastReceiptExists": true,
-      "nextActionHead": "下一棒：①v15 英语、v16 语文整卷闭环均已完成（隔离样板），下一步给 v11/v12/v14/v15/v16 补 P-200 适配器投影（fixture-only，不伪造题关系）或先出 v2-split 最小补丁代码；②语文 22/英语 67/化学 19/生物 22 方法卡教师审定，语文 150 分钟、化学 75:00、生物 75:00 待核；③英语听力真实音频与作文教师评阅；④已有题可用化后按用户要求上网检索新题（同转化器、同四",
+      "nextActionHead": "下一棒：①v2-split 最小补丁包已隔离验收（回执/P-209/补丁包-v2split/，P209_V2SPLIT_PATCH_PASS 58/58），下一步请总装/用户口令决定是否合入正式 prototype/v2-split（只落 4 新模块+4 接入点并重跑验收）；②查原 check-preview 存量 4 项失败（源统计 7896 vs 7934、P206-EXAM-0580、Edge 默认统计与 selftest），不混",
       "canonical": [
         {
           "path": "回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
@@ -1470,15 +1470,15 @@
   ],
   "p209": {
     "status": "进行中",
-    "stateUpdatedAt": "2026-12-31T07:54:00+08:00",
-    "lastReceipt": "回执/P-209/20261231-应试专项冲刺-语文22题整卷闭环.md",
+    "stateUpdatedAt": "2026-12-31T09:35:00+08:00",
+    "lastReceipt": "回执/P-209/20261231-应试专项冲刺-v2split最小补丁包隔离实现.md",
     "lastReceiptMeta": {
-      "path": "回执/P-209/20261231-应试专项冲刺-语文22题整卷闭环.md",
+      "path": "回执/P-209/20261231-应试专项冲刺-v2split最小补丁包隔离实现.md",
       "exists": true,
-      "bytes": 12857,
-      "sha256": "4d301f7ed2002ceb56cdf2f446a152636952665eb061cac4d2514ed81384c844"
+      "bytes": 7357,
+      "sha256": "c3b23236bf55194a216474fc705e0dc1035f5b70479f1c90468e8ec32ddaf45c"
     },
-    "lastReceiptTitle": "2026-12-31 应试专项冲刺回执 · 语文 22 题整卷闭环（v16）",
+    "lastReceiptTitle": "2026-12-31 应试专项冲刺 · v2-split 最小补丁包隔离实现（第四十四棒）",
     "q1": "closed",
     "q2": "answered",
     "q3": "answered",
@@ -2742,6 +2742,173 @@
         }
       }
     },
+    "p401CandidateMergePack": {
+      "status": "ISOLATED_VERIFIED",
+      "boundary": "P-200 仅生成候选合并包并在 E 盘隔离沙箱运行 P-401 正式 build-relations；不写 live types/map/question-map、不写 P-401/P-301/P-209、不改 admission-status。候选关系不是 P-401 正式关系；160 题在候选构建中均为 unmarked，正式 active 仍 3/163。",
+      "targetQuestions": 160,
+      "targetMapped": 160,
+      "targetBySource": {
+        "WP1": 5,
+        "WP4": 5,
+        "WP2": 61,
+        "WP3": 89
+      },
+      "aliasRulesAdded": 104,
+      "aliasesAddedBySubject": {
+        "SX": 16,
+        "WL": 14,
+        "HX": 19,
+        "SW": 22,
+        "YW": 22,
+        "YY": 11
+      },
+      "typesSections": {
+        "live": 58,
+        "candidate": 112,
+        "added": 54
+      },
+      "typesTotal": {
+        "live": 173,
+        "candidate": 250,
+        "added": 77
+      },
+      "map": {
+        "live": {
+          "subjects": 6,
+          "chapters": 35,
+          "sections": 158,
+          "nodes": 947
+        },
+        "candidate": {
+          "subjects": 6,
+          "chapters": 41,
+          "sections": 212,
+          "nodes": 1034
+        },
+        "addedChapters": 6,
+        "addedSections": 54,
+        "addedNodes": 87
+      },
+      "candidateQuestionMap": {
+        "mapped": 975,
+        "unmapped": 5,
+        "byLevel": {
+          "A": 800,
+          "B": 12,
+          "C": 163
+        },
+        "byStatus": {
+          "active": 32,
+          "needs-repair": 771,
+          "quarantined": 12,
+          "unmarked": 160
+        }
+      },
+      "collateralEntries": 0,
+      "changedExistingEntries": 0,
+      "projection": {
+        "v15": {
+          "baseline": {
+            "verdict": "BLOCKED_ON_P401_RELATIONS",
+            "objectiveAttempted": 65,
+            "objectiveAdapted": 0,
+            "objectiveRejected": 65,
+            "objectiveRejectedByCode": {
+              "E_QUESTION_RELATION": 65
+            },
+            "reviewHeld": 1
+          },
+          "candidate": {
+            "verdict": "OBJECTIVE_PROJECTION_OK",
+            "objectiveAttempted": 65,
+            "objectiveAdapted": 65,
+            "objectiveRejected": 0,
+            "objectiveRejectedByCode": {},
+            "reviewActionable": 0,
+            "reviewHeld": 1,
+            "reviewHeldReasons": [
+              {
+                "id": "p209-v15-review-2026-12-31",
+                "status": "passed",
+                "heldReason": "passed_review_must_not_requeue"
+              }
+            ],
+            "reviewProjected": 0,
+            "subjectiveSelfEvalCount": 2,
+            "subjectiveP203Eligible": 0
+          },
+          "outputFile": "20261231-P200-P401候选包-v15安全投影.json"
+        },
+        "v16": {
+          "baseline": {
+            "verdict": "BLOCKED_ON_P401_RELATIONS",
+            "objectiveAttempted": 10,
+            "objectiveAdapted": 0,
+            "objectiveRejected": 10,
+            "objectiveRejectedByCode": {
+              "E_QUESTION_RELATION": 10
+            },
+            "reviewHeld": 1
+          },
+          "candidate": {
+            "verdict": "OBJECTIVE_PROJECTION_OK",
+            "objectiveAttempted": 10,
+            "objectiveAdapted": 10,
+            "objectiveRejected": 0,
+            "objectiveRejectedByCode": {},
+            "reviewActionable": 0,
+            "reviewHeld": 1,
+            "reviewHeldReasons": [
+              {
+                "id": "p209-v16-review-2026-12-31",
+                "status": "passed",
+                "heldReason": "passed_review_must_not_requeue"
+              }
+            ],
+            "reviewProjected": 0,
+            "subjectiveSelfEvalCount": 12,
+            "subjectiveP203Eligible": 0
+          },
+          "outputFile": "20261231-P200-P401候选包-v16安全投影.json"
+        }
+      },
+      "reportJson": {
+        "path": "回执/P-200/p401-candidate-merge-pack-isolated/20261231-P401候选合并包隔离试跑报告.json",
+        "exists": true,
+        "bytes": 42798,
+        "sha256": "d0f216d3843f550ae8535ff405917fa500bc338434055057dd08365a790373c3"
+      },
+      "reportMd": {
+        "path": "回执/P-200/p401-candidate-merge-pack-isolated/20261231-P401候选合并包隔离试跑报告.md",
+        "exists": true,
+        "bytes": 3677,
+        "sha256": "0d5e6f3d3d2e6014c5187711fb03609f6aa5bbceb8951ddf1118d211089560ad"
+      },
+      "candidateTypesJson": {
+        "path": "回执/P-200/p401-candidate-merge-pack-isolated/candidate-types.json",
+        "exists": true,
+        "bytes": 209900,
+        "sha256": "7f2602c0e317cd2e0ecd60fb903b2a17051748d5bd4e2124afd712b9b15e47c6"
+      },
+      "candidateMapJson": {
+        "path": "回执/P-200/p401-candidate-merge-pack-isolated/candidate-map.json",
+        "exists": true,
+        "bytes": 308121,
+        "sha256": "e986fa0595a024f2627dc2daf4e80945210a6189f2e05dfe722ca1b32faf2acb"
+      },
+      "candidateQuestionMapJson": {
+        "path": "回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-map.json",
+        "exists": true,
+        "bytes": 661939,
+        "sha256": "bcb1748d361f9958ca23bd387a31441b54382011f0ce9523b3704042e00995de"
+      },
+      "candidateRelationsJson": {
+        "path": "回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json",
+        "exists": true,
+        "bytes": 29226,
+        "sha256": "a7fa2cf5af6732fb03c4d28853901deeef0933a04456bcbce0e06edcf3f1a71b"
+      }
+    },
     "docs": {
       "outlineV02Exists": true,
       "quickCardV03Exists": true,
@@ -3373,12 +3540,12 @@
     {
       "topic": "P-209",
       "scope": "v15-exam-bridge",
-      "text": "23:38 v15 英语 67 题整卷闭环（隔离）：P209_V15_EN_EXAM_PASS 62/62 断言、10 步/8 截图、29/29 构建检查；65 客观题自动判 110 分（终态 98.5/110、错题 6：GK2026-YY-01/21/35/40/41/56）+ 2 作文 40 分自评；P-200 通用提取器出 65 条客观草约（choice/fill）+ 2 主观自评（不进 P-203）；无 P-401 正式题关系 → 65/65 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/65 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 65；未做 P-200 适配器正式投影、未合入 v2-split；听力无真实音频、作文无教师评阅"
+      "text": "23:38 v15 英语 67 题整卷闭环（隔离）：P209_V15_EN_EXAM_PASS 62/62 断言、10 步/8 截图、29/29 构建检查；65 客观题自动判 110 分（终态 98.5/110、错题 6：GK2026-YY-01/21/35/40/41/56）+ 2 作文 40 分自评；P-200 通用提取器出 65 条客观草约（choice/fill）+ 2 主观自评（不进 P-203）；无 P-401 正式题关系 → 65/65 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/65 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 65；未做 P-200 适配器正式投影、未合入 v2-split；听力无真实音频、作文无教师评阅；P-200 P-401 候选合并包隔离实跑（checker 61/61）在候选关系下 v15 65/65 可适配（OBJECTIVE_PROJECTION_OK），但 160 题全 unmarked、live active 仍 3/163，候选未落库"
     },
     {
       "topic": "P-209",
       "scope": "v16-exam-bridge",
-      "text": "23:47 v16 语文 22 题整卷闭环（隔离）：P209_V16_YW_EXAM_PASS 64/64 断言、12 步/9 截图、26/26 构建检查；10 客观题（9 单选 27 分 + 第 10 题断句 3 分）自动判 30 分（终态 18/30、错题 4：GK2026-YW-01/10/15/19）+ 12 主观题 120 分自评（已评 3、未评 9）；P-200 通用提取器按 r.auto===true 识别 choice/fill/duanju 出 10 条客观草约 + 12 主观自评（不进 P-203）；无 P-401 正式题关系 → 10/10 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/10 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 10；未做 P-200 适配器正式投影、未合入 v2-split；语文 150 分钟口径待核、主观题无教师评阅"
+      "text": "23:47 v16 语文 22 题整卷闭环（隔离）：P209_V16_YW_EXAM_PASS 64/64 断言、12 步/9 截图、26/26 构建检查；10 客观题（9 单选 27 分 + 第 10 题断句 3 分）自动判 30 分（终态 18/30、错题 4：GK2026-YW-01/10/15/19）+ 12 主观题 120 分自评（已评 3、未评 9）；P-200 通用提取器按 r.auto===true 识别 choice/fill/duanju 出 10 条客观草约 + 12 主观自评（不进 P-203）；无 P-401 正式题关系 → 10/10 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/10 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 10；未做 P-200 适配器正式投影、未合入 v2-split；语文 150 分钟口径待核、主观题无教师评阅；P-200 P-401 候选合并包隔离实跑（checker 61/61）在候选关系下 v16 10/10 可适配（OBJECTIVE_PROJECTION_OK），但 160 题全 unmarked、live active 仍 3/163，候选未落库"
     }
   ],
   "lookupExamples": [

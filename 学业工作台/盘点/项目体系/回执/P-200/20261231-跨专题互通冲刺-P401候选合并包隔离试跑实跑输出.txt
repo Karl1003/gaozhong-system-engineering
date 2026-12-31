@@ -1,0 +1,119 @@
+== 2026-12-31T09:34:43.6742094+08:00 P-200 P-401 candidate merge pack sprint ==
+PASS 1 报告状态 ISOLATED_VERIFIED
+PASS 2 目标题数 160
+PASS 3 160/160 候选题映射成功且无失败
+PASS 4 新增精确别名规则 104 条
+PASS 5 分学科别名规则数合计 104
+PASS 6 候选 types 节数 112
+PASS 7 候选 types 题型数 250
+PASS 8 live types 节数仍 58
+PASS 9 候选 map 章数 41
+PASS 10 候选 map 节数 212
+PASS 11 候选 map 节点数 1034 且 counts 一致
+PASS 12 候选 map counts 章/节/科一致
+PASS 13 SX-EXAM 候选章存在
+PASS 14 WL-EXAM 候选章存在
+PASS 15 HX-EXAM 候选章存在
+PASS 16 SW-EXAM 候选章存在
+PASS 17 YW-EXAM 提案章存在且节数正确
+PASS 18 YY-EXAM 提案章存在且节数正确
+PASS 19 候选新增 54 节且无与 live 冲突
+PASS 20 候选 question-map mapped=975
+PASS 21 候选 question-map unmapped=5
+PASS 22 候选准入状态分布 32/771/12/160
+PASS 23 候选层级分布 A800/B12/C163
+PASS 24 live 仍仅 3 条 GK2026 关系
+PASS 25 候选 163 条 GK2026 关系齐全
+PASS 26 新增 160 条均 unmarked（无 status）
+PASS 27 既有 815 条关系逐字节语义未变
+PASS 28 无目标题之外的附带挂载
+PASS 29 候选 unmapped 中无 GK2026 残留
+PASS 30 新 unmapped 仅 GK2025-YW-05（YW/YY 首次扫描）
+PASS 31 解决原 unmapped 中 71 条 GK2026
+PASS 32 candidate-question-relations-163 共 163 条
+PASS 33 163 条关系字段完整且 unitId=secId
+PASS 34 HX-4-3 新增 T4/T5 两题型
+PASS 35 SX 原 8 条别名保留在后且新增 16 条在前
+PASS 36 YW 别名按 knowledge 精确锚定
+PASS 37 YY 去重后 11 条语篇/题组规则
+PASS 38 六科别名规则数 16/14/19/22/22/11
+PASS 39 隔离 build-relations exit 0
+PASS 40 隔离构建前后 live 哈希一致
+PASS 41 隔离构建 stdout 命中 112/250/975
+PASS 42 隔离构建 stdout 命中准入 32/771/12/160
+PASS 43 隔离构建 stdout 命中 unmapped 5
+PASS 44 live types.json 未被本包改动
+PASS 45 live map.json 未被本包改动
+PASS 46 live question-map.json 未被本包改动
+PASS 47 live node-card.json 未被本包改动
+PASS 48 live learning-index.js 未被本包改动
+PASS 49 candidate-types.json 哈希与报告一致
+PASS 50 candidate-map.json 哈希与报告一致
+PASS 51 candidate-question-map.json 哈希与报告一致
+PASS 52 candidate-question-relations-163.json 哈希与报告一致
+PASS 53 v15 空关系基线 0 可适配且 BLOCKED_ON_P401_RELATIONS
+PASS 54 v16 空关系基线 0 可适配且 BLOCKED_ON_P401_RELATIONS
+PASS 55 v15 候选关系投影 65/65 且 OBJECTIVE_PROJECTION_OK
+PASS 56 v16 候选关系投影 10/10 且 OBJECTIVE_PROJECTION_OK
+PASS 57 v15 passed 回炉仍 held=1 且不重投
+PASS 58 v16 passed 回炉仍 held=1 且不重投
+PASS 59 主观自评 v15=2 / v16=12 均 p203Eligible=0
+PASS 60 v15 65 条事件均含带 secId/typeId 的 p203 event
+PASS 61 v16 10 条事件均含带 secId/typeId 的 p203 event
+
+SUMMARY pass=61 fail=0
+PASS schema v0.1 + generatedAt ISO
+PASS 边界：只读对照、不改 P-501/专题、提案只是提案
+PASS 源哈希 live 一致（P-501 / 矩阵 / 查询台 v0.3）
+PASS P-501 v0.3 解析 14 条 ICD，编号 ICD-01..ICD-14
+PASS ICD-01/02/03/04 当前消费方均未列 P-210；ICD-01/02/04 明列 P-209
+PASS 13 条路由全来自矩阵，编号 R01..R13
+PASS 覆盖计数 3 covered / 5 partial / 5 missing，端到端 Ready 0/13
+PASS covered 路由 = R01/R03/R05，partial = R02/R04/R06/R10/R11，missing = R07/R08/R09/R12/R13
+PASS covered 路由有 primaryIcds；partial 有 amendment 或 proposedIcd；missing 有 proposedIcd
+PASS 4 条提案 ICD-P1..P4 覆盖关系：P1=R08/R13、P2=R02/R09、P3=R07、P4=R12
+PASS 4 条修订建议：ICD-01/02/03/04 各含 P-210 或 P-300/P-401
+PASS 关键口径：P-203 只接 auto/self 不计掌握/P-401 关系；P-204 due=today；题卡全 proposed；P-200 不验收 P-209
+PASS 偏差提醒含 ICD-04 P-206 live 59/60、ICD-06 未覆盖 v7/v8、ICD-07 外部 P-316-E09
+PASS JSON 提案状态全部 proposed、不改 P-501 总表
+PASS MD 含关键口径「路由 → ICD 对齐表」
+PASS MD 含关键口径「新 ICD 提案」
+PASS MD 含关键口径「既有 ICD 修订建议」
+PASS MD 含关键口径「登记口径与偏差提醒」
+PASS MD 含关键口径「P-501 ICD v0.3 现有 14 条」
+PASS MD 含关键口径「端到端 Ready 仍」
+PASS MD 含关键口径「不是 P-501 正式 ICD」
+PASS MD 含关键口径「也不是任何专题的状态/验收」
+PASS MD 路由行 13 条 + 提案 4 节 + ICD 摘录 14 行
+PASS 矩阵原文件未改：13 路由/8 专题/0 Ready
+PASS 未写 P-501 目录：对齐产物只在 P-200/p501-icd-alignment
+RESULT PASS 25/25
+PASS schema v0.1 + generatedAt ISO
+PASS 边界：只读巡检、不改专题、外部阻塞忠实标注、六科 expected pending
+PASS 总评 OWNED_GREEN_WITH_EXTERNAL_BLOCKERS；owned 26/26、pending 1、externalBlocked 2、externalFixed 0、ownedFail 0
+PASS 29 项顺序/分组/实测/exit 全符合预期
+PASS 所有巡检脚本存在且 sha256 与运行记录 live 一致
+PASS owned 摘要行保留各自 PASS 计数：93/43/8+3/51/25/16/20/17/17/31/13/31/31/46/27/13/15/12/15/10/15/14/63/29/portfolio
+PASS 外部阻塞摘要行保留 P-206 59/60 与矩阵 94/96
+PASS MD 含关键口径「总评：**OWNED_GREEN_WITH_EXTERNAL_BLOCKERS**」
+PASS MD 含关键口径「owned 26/26 PASS」
+PASS MD 含关键口径「external-blocked 2」
+PASS MD 含关键口径「| p209-v15-v16-exam-bridge | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p206-exam-structured | external-blocked | EXTERNAL_BLOCKED | EXTERNAL_BLOCKED | 1 |」
+PASS MD 含关键口径「| p209-p401-relation-coverage | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-schema-gap-triage | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-five-priority-proposal | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-expansion-schema-draft | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-partial-decision-sheet | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-ywyy-schema-design | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-ywyy-option-a-sim | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p401-owner-decision-board | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「| p301-map-exam-sections-proposal | owned | PASS | PASS | 0 |」
+PASS MD 含关键口径「run-p200-interop-health.mjs」
+PASS MD 结果表 29 行
+RESULT PASS 23/23
+check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则
+六科回执: P-211:回执/P-211/20261229-P211首棒-只读样板回执.md | P-212:回执/P-212/20261229-P212首棒-回执.md | P-213:回执/P-213/20261229-P213首棒-只读样板回执.md | P-214:回执/P-214/20261229-P214首棒-回执.md | P-215:回执/P-215/20261229-P215首棒-只读样板回执.md | P-216:回执/P-216/20261229-P216首棒-只读样板回执.md
+P-209 P-401 候选合并包隔离试跑：回执/P-200/p401-candidate-merge-pack-isolated/（checker PASS 61/61；ISOLATED_VERIFIED；目标 160/160 题有候选关系；候选 types 112 节/250 题型、map 41 章/212 节；候选 question-map mapped=975/active=32/unmarked=160；候选关系下 v15 65/65、v16 10/10 可适配，passed 回炉仍 held=1；候选未落库、160 题全 unmarked、live active 仍 3/163）
+提示：项目总表 status 与 状态/*.json 不一致 36 个（总表 status 为立项初始状态，现行状态以状态文件为准；build-mindmap 已按状态文件取）：P-100、P-101、P-102、P-103、P-104、P-200、P-201、P-203 等
+项目体系校验 PASS：项目 50 个（元素 253 个）；对话槽位 47 个（常驻大窗 5 / 按需窗 4 / 临时小窗 38；W0 6 / W1 8 / W2 14 / W3 19）；错误 0。

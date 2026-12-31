@@ -1,0 +1,2770 @@
+{
+  "schema": "shouzhong/p200/p209-v15v16-safe-projection/v0.1",
+  "profile": "v15",
+  "baseDate": "2026-12-30",
+  "today": "2026-12-30",
+  "storageKey": "p209-v15-en-exam-state-v1",
+  "dryRun": true,
+  "boundary": "P-200 只读投影演练：不写 P-203/P-204/P-201，不写 P-209；事件 id 为 dry-run 合成，真实接入须由 append 存储提供 id；fixture 关系不是 P-401 正式题关系。",
+  "verdict": "OBJECTIVE_PROJECTION_OK",
+  "objective": {
+    "attempted": 65,
+    "adapted": 65,
+    "rejected": 0,
+    "rejectedByCode": {},
+    "events": [
+      {
+        "questionId": "GK2026-YY-01",
+        "event": {
+          "id": "p200-p401-candidate-v15-01-GK2026-YY-01",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-01",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 0,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-02",
+        "event": {
+          "id": "p200-p401-candidate-v15-02-GK2026-YY-02",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-02",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-03",
+        "event": {
+          "id": "p200-p401-candidate-v15-03-GK2026-YY-03",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-03",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-04",
+        "event": {
+          "id": "p200-p401-candidate-v15-04-GK2026-YY-04",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-04",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-05",
+        "event": {
+          "id": "p200-p401-candidate-v15-05-GK2026-YY-05",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-05",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-06",
+        "event": {
+          "id": "p200-p401-candidate-v15-06-GK2026-YY-06",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-06",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-07",
+        "event": {
+          "id": "p200-p401-candidate-v15-07-GK2026-YY-07",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-07",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-08",
+        "event": {
+          "id": "p200-p401-candidate-v15-08-GK2026-YY-08",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-08",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-09",
+        "event": {
+          "id": "p200-p401-candidate-v15-09-GK2026-YY-09",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-09",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-10",
+        "event": {
+          "id": "p200-p401-candidate-v15-10-GK2026-YY-10",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-10",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-11",
+        "event": {
+          "id": "p200-p401-candidate-v15-11-GK2026-YY-11",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-11",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-12",
+        "event": {
+          "id": "p200-p401-candidate-v15-12-GK2026-YY-12",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-12",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-13",
+        "event": {
+          "id": "p200-p401-candidate-v15-13-GK2026-YY-13",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-13",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-14",
+        "event": {
+          "id": "p200-p401-candidate-v15-14-GK2026-YY-14",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-14",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-15",
+        "event": {
+          "id": "p200-p401-candidate-v15-15-GK2026-YY-15",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-15",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-16",
+        "event": {
+          "id": "p200-p401-candidate-v15-16-GK2026-YY-16",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-16",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-17",
+        "event": {
+          "id": "p200-p401-candidate-v15-17-GK2026-YY-17",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-17",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-18",
+        "event": {
+          "id": "p200-p401-candidate-v15-18-GK2026-YY-18",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-18",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-19",
+        "event": {
+          "id": "p200-p401-candidate-v15-19-GK2026-YY-19",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-19",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-20",
+        "event": {
+          "id": "p200-p401-candidate-v15-20-GK2026-YY-20",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-20",
+            "subject": "YY",
+            "secId": "YY-EX-1-1",
+            "typeId": "YY-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-21",
+        "event": {
+          "id": "p200-p401-candidate-v15-21-GK2026-YY-21",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-21",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 0,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-22",
+        "event": {
+          "id": "p200-p401-candidate-v15-22-GK2026-YY-22",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-22",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-23",
+        "event": {
+          "id": "p200-p401-candidate-v15-23-GK2026-YY-23",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-23",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-24",
+        "event": {
+          "id": "p200-p401-candidate-v15-24-GK2026-YY-24",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-24",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-25",
+        "event": {
+          "id": "p200-p401-candidate-v15-25-GK2026-YY-25",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-25",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-26",
+        "event": {
+          "id": "p200-p401-candidate-v15-26-GK2026-YY-26",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-26",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-27",
+        "event": {
+          "id": "p200-p401-candidate-v15-27-GK2026-YY-27",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-27",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T2",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-28",
+        "event": {
+          "id": "p200-p401-candidate-v15-28-GK2026-YY-28",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-28",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T3",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-29",
+        "event": {
+          "id": "p200-p401-candidate-v15-29-GK2026-YY-29",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-29",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T3",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-30",
+        "event": {
+          "id": "p200-p401-candidate-v15-30-GK2026-YY-30",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-30",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T3",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-31",
+        "event": {
+          "id": "p200-p401-candidate-v15-31-GK2026-YY-31",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-31",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T3",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-32",
+        "event": {
+          "id": "p200-p401-candidate-v15-32-GK2026-YY-32",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-32",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T4",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-33",
+        "event": {
+          "id": "p200-p401-candidate-v15-33-GK2026-YY-33",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-33",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T4",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-34",
+        "event": {
+          "id": "p200-p401-candidate-v15-34-GK2026-YY-34",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-34",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T4",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-35",
+        "event": {
+          "id": "p200-p401-candidate-v15-35-GK2026-YY-35",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-35",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T4",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 0,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-36",
+        "event": {
+          "id": "p200-p401-candidate-v15-36-GK2026-YY-36",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-36",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T5",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-37",
+        "event": {
+          "id": "p200-p401-candidate-v15-37-GK2026-YY-37",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-37",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T5",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "F"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-38",
+        "event": {
+          "id": "p200-p401-candidate-v15-38-GK2026-YY-38",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-38",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T5",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-39",
+        "event": {
+          "id": "p200-p401-candidate-v15-39-GK2026-YY-39",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-39",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T5",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 2.5,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-40",
+        "event": {
+          "id": "p200-p401-candidate-v15-40-GK2026-YY-40",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-40",
+            "subject": "YY",
+            "secId": "YY-EX-2-1",
+            "typeId": "YY-EX-2-1-T5",
+            "level": "C",
+            "unitId": "YY-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 0,
+          "maxScore": 2.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-41",
+        "event": {
+          "id": "p200-p401-candidate-v15-41-GK2026-YY-41",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-41",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 0,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-42",
+        "event": {
+          "id": "p200-p401-candidate-v15-42-GK2026-YY-42",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-42",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-43",
+        "event": {
+          "id": "p200-p401-candidate-v15-43-GK2026-YY-43",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-43",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-44",
+        "event": {
+          "id": "p200-p401-candidate-v15-44-GK2026-YY-44",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-44",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-45",
+        "event": {
+          "id": "p200-p401-candidate-v15-45-GK2026-YY-45",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-45",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-46",
+        "event": {
+          "id": "p200-p401-candidate-v15-46-GK2026-YY-46",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-46",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-47",
+        "event": {
+          "id": "p200-p401-candidate-v15-47-GK2026-YY-47",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-47",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-48",
+        "event": {
+          "id": "p200-p401-candidate-v15-48-GK2026-YY-48",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-48",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-49",
+        "event": {
+          "id": "p200-p401-candidate-v15-49-GK2026-YY-49",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-49",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-50",
+        "event": {
+          "id": "p200-p401-candidate-v15-50-GK2026-YY-50",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-50",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-51",
+        "event": {
+          "id": "p200-p401-candidate-v15-51-GK2026-YY-51",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-51",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-52",
+        "event": {
+          "id": "p200-p401-candidate-v15-52-GK2026-YY-52",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-52",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-53",
+        "event": {
+          "id": "p200-p401-candidate-v15-53-GK2026-YY-53",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-53",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-54",
+        "event": {
+          "id": "p200-p401-candidate-v15-54-GK2026-YY-54",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-54",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-55",
+        "event": {
+          "id": "p200-p401-candidate-v15-55-GK2026-YY-55",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-55",
+            "subject": "YY",
+            "secId": "YY-EX-3-1",
+            "typeId": "YY-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "B"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1,
+          "maxScore": 1,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-56",
+        "event": {
+          "id": "p200-p401-candidate-v15-56-GK2026-YY-56",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-56",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "response": "to hold"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 0,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-57",
+        "event": {
+          "id": "p200-p401-candidate-v15-57-GK2026-YY-57",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-57",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "frequency"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-58",
+        "event": {
+          "id": "p200-p401-candidate-v15-58-GK2026-YY-58",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-58",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "the"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-59",
+        "event": {
+          "id": "p200-p401-candidate-v15-59-GK2026-YY-59",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-59",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "were"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-60",
+        "event": {
+          "id": "p200-p401-candidate-v15-60-GK2026-YY-60",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-60",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "necessities"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-61",
+        "event": {
+          "id": "p200-p401-candidate-v15-61-GK2026-YY-61",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-61",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "for"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-62",
+        "event": {
+          "id": "p200-p401-candidate-v15-62-GK2026-YY-62",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-62",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "drawn"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-63",
+        "event": {
+          "id": "p200-p401-candidate-v15-63-GK2026-YY-63",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-63",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "which"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-64",
+        "event": {
+          "id": "p200-p401-candidate-v15-64-GK2026-YY-64",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-64",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "heading"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YY-65",
+        "event": {
+          "id": "p200-p401-candidate-v15-65-GK2026-YY-65",
+          "ts": "2026-12-30T23:38:34.773Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YY-65",
+            "subject": "YY",
+            "secId": "YY-EX-4-1",
+            "typeId": "YY-EX-4-1-T1",
+            "level": "C",
+            "unitId": "YY-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "cheaper"
+          },
+          "sessionId": "p200-p401-candidate-v15"
+        },
+        "localOnly": {
+          "examId": "p209-v15-en-exam-20261231",
+          "score": 1.5,
+          "maxScore": 1.5,
+          "at": "2026-12-30T23:38:34.773Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      }
+    ],
+    "rejections": []
+  },
+  "subjectiveSelfEval": {
+    "count": 2,
+    "p203Eligible": 0,
+    "items": [
+      {
+        "questionId": "GK2026-YY-66",
+        "kind": "essay",
+        "knowledge": "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）",
+        "maxScore": 15,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "full",
+        "parts": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "responseCharacters": 266,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YY-67",
+        "kind": "essay",
+        "knowledge": "写作（第二节：读后续写·暴风雪中被陌生人救助）",
+        "maxScore": 25,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "partial",
+        "parts": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "responseCharacters": 336,
+        "localOnly": true,
+        "p203Eligible": false
+      }
+    ]
+  },
+  "review": {
+    "actionable": 0,
+    "held": 1,
+    "heldReasons": [
+      {
+        "id": "p209-v15-review-2026-12-31",
+        "status": "passed",
+        "heldReason": "passed_review_must_not_requeue"
+      }
+    ],
+    "projected": 0,
+    "tasks": [],
+    "rejected": []
+  },
+  "localOnlyAttempt": {
+    "examId": "p209-v15-en-exam-20261231",
+    "submittedAt": "2026-12-30T23:38:34.773Z",
+    "elapsedSeconds": 1,
+    "autoSubmitted": false,
+    "objectiveScore": 98.5,
+    "objectiveMax": 110,
+    "wrongIds": [
+      "GK2026-YY-01",
+      "GK2026-YY-21",
+      "GK2026-YY-35",
+      "GK2026-YY-40",
+      "GK2026-YY-41",
+      "GK2026-YY-56"
+    ],
+    "diagnosis": {
+      "weakestKnowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+      "weakestDetail": "自动判分错题/未答 6 题中失分最高：失 2.5 分（第 21 题）。",
+      "nextQuestionId": "GK2026-YY-21",
+      "nextText": "先重做 GK2026-YY-21 第 21 题（阅读理解），并看本题方法卡"
+    },
+    "errorTypes": {
+      "GK2026-YY-01": "审题偏差",
+      "GK2026-YY-21": "细节定位错"
+    },
+    "reflection": {
+      "prep": "先看了 v14 方法卡，但没有在 120 分钟内完整写完作文。",
+      "errors": "第 21 题把“场馆开放时间”与“周边配套”混在一起，细节定位错；第 35 题没时间做。",
+      "next": "阅读先看题干关键词再回文定位；语法填空先判谓语/非谓语再拼写。"
+    }
+  }
+}

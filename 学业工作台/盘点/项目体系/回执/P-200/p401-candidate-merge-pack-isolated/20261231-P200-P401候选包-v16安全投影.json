@@ -1,0 +1,646 @@
+{
+  "schema": "shouzhong/p200/p209-v15v16-safe-projection/v0.1",
+  "profile": "v16",
+  "baseDate": "2026-12-30",
+  "today": "2026-12-30",
+  "storageKey": "p209-v16-yw-exam-state-v1",
+  "dryRun": true,
+  "boundary": "P-200 只读投影演练：不写 P-203/P-204/P-201，不写 P-209；事件 id 为 dry-run 合成，真实接入须由 append 存储提供 id；fixture 关系不是 P-401 正式题关系。",
+  "verdict": "OBJECTIVE_PROJECTION_OK",
+  "objective": {
+    "attempted": 10,
+    "adapted": 10,
+    "rejected": 0,
+    "rejectedByCode": {},
+    "events": [
+      {
+        "questionId": "GK2026-YW-01",
+        "event": {
+          "id": "p200-p401-candidate-v16-01-GK2026-YW-01",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-01",
+            "subject": "YW",
+            "secId": "YW-EX-1-1",
+            "typeId": "YW-EX-1-1-T1",
+            "level": "C",
+            "unitId": "YW-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 0,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-02",
+        "event": {
+          "id": "p200-p401-candidate-v16-02-GK2026-YW-02",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-02",
+            "subject": "YW",
+            "secId": "YW-EX-1-1",
+            "typeId": "YW-EX-1-1-T2",
+            "level": "C",
+            "unitId": "YW-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 3,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-03",
+        "event": {
+          "id": "p200-p401-candidate-v16-03-GK2026-YW-03",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-03",
+            "subject": "YW",
+            "secId": "YW-EX-1-1",
+            "typeId": "YW-EX-1-1-T3",
+            "level": "C",
+            "unitId": "YW-EX-1-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 3,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-06",
+        "event": {
+          "id": "p200-p401-candidate-v16-04-GK2026-YW-06",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-06",
+            "subject": "YW",
+            "secId": "YW-EX-2-1",
+            "typeId": "YW-EX-2-1-T1",
+            "level": "C",
+            "unitId": "YW-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 3,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-07",
+        "event": {
+          "id": "p200-p401-candidate-v16-05-GK2026-YW-07",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-07",
+            "subject": "YW",
+            "secId": "YW-EX-2-1",
+            "typeId": "YW-EX-2-1-T2",
+            "level": "C",
+            "unitId": "YW-EX-2-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "C"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 3,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-10",
+        "event": {
+          "id": "p200-p401-candidate-v16-06-GK2026-YW-10",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-10",
+            "subject": "YW",
+            "secId": "YW-EX-3-1",
+            "typeId": "YW-EX-3-1-T1",
+            "level": "C",
+            "unitId": "YW-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "response": "BEG"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 0,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-11",
+        "event": {
+          "id": "p200-p401-candidate-v16-07-GK2026-YW-11",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-11",
+            "subject": "YW",
+            "secId": "YW-EX-3-1",
+            "typeId": "YW-EX-3-1-T2",
+            "level": "C",
+            "unitId": "YW-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 3,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-12",
+        "event": {
+          "id": "p200-p401-candidate-v16-08-GK2026-YW-12",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-12",
+            "subject": "YW",
+            "secId": "YW-EX-3-1",
+            "typeId": "YW-EX-3-1-T3",
+            "level": "C",
+            "unitId": "YW-EX-3-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "response": "D"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 3,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-15",
+        "event": {
+          "id": "p200-p401-candidate-v16-09-GK2026-YW-15",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-15",
+            "subject": "YW",
+            "secId": "YW-EX-3-2",
+            "typeId": "YW-EX-3-2-T1",
+            "level": "C",
+            "unitId": "YW-EX-3-2",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 0,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      },
+      {
+        "questionId": "GK2026-YW-19",
+        "event": {
+          "id": "p200-p401-candidate-v16-10-GK2026-YW-19",
+          "ts": "2026-12-30T23:47:05.539Z",
+          "kind": "quiz_attempt",
+          "refs": {
+            "questionId": "GK2026-YW-19",
+            "subject": "YW",
+            "secId": "YW-EX-4-1",
+            "typeId": "YW-EX-4-1-T2",
+            "level": "C",
+            "unitId": "YW-EX-4-1",
+            "evidenceMode": "auto"
+          },
+          "value": {
+            "mode": "exam",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "response": "A"
+          },
+          "sessionId": "p200-p401-candidate-v16"
+        },
+        "localOnly": {
+          "examId": "p209-v16-yw-exam-20261231",
+          "score": 0,
+          "maxScore": 3,
+          "at": "2026-12-30T23:47:05.539Z"
+        },
+        "droppedUnregistered": [
+          "refs.examId",
+          "value.score",
+          "value.maxScore"
+        ],
+        "pendingRegistrationUsed": [
+          "refs.evidenceMode",
+          "value.gradedBy"
+        ]
+      }
+    ],
+    "rejections": []
+  },
+  "subjectiveSelfEval": {
+    "count": 12,
+    "p203Eligible": 0,
+    "items": [
+      {
+        "questionId": "GK2026-YW-04",
+        "kind": "short",
+        "knowledge": "信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）",
+        "maxScore": 4,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "full",
+        "parts": [
+          true,
+          true,
+          true
+        ],
+        "responseCharacters": 65,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-05",
+        "kind": "short",
+        "knowledge": "信息类文本阅读（基于文本提出采访问题并说明理由）",
+        "maxScore": 6,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "partial",
+        "parts": [
+          true,
+          false,
+          false
+        ],
+        "responseCharacters": 67,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-08",
+        "kind": "short",
+        "knowledge": "文学类文本阅读（分析描写真切感的表达方式）",
+        "maxScore": 6,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 0,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-09",
+        "kind": "short",
+        "knowledge": "文学类文本阅读（语境补写：符合人物与情境的文字）",
+        "maxScore": 8,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 46,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-13",
+        "kind": "short",
+        "knowledge": "文言文阅读（句子翻译）",
+        "maxScore": 8,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 0,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-14",
+        "kind": "short",
+        "knowledge": "文言文阅读（多材料比对与观点论证）",
+        "maxScore": 3,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 0,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-16",
+        "kind": "short",
+        "knowledge": "古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）",
+        "maxScore": 6,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 0,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-17",
+        "kind": "short",
+        "knowledge": "名篇名句默写（情境式默写）",
+        "maxScore": 6,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 0,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-18",
+        "kind": "short",
+        "knowledge": "语言文字运用（错别字辨析与改正）",
+        "maxScore": 4,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 0,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-20",
+        "kind": "short",
+        "knowledge": "语言文字运用（病句辨析与修改）",
+        "maxScore": 4,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 0,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-21",
+        "kind": "short",
+        "knowledge": "语言文字运用（词语释义：为热词拟定义项并造句）",
+        "maxScore": 5,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "unrated",
+        "parts": null,
+        "responseCharacters": 0,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YW-22",
+        "kind": "essay",
+        "knowledge": "写作（材料作文：成长过程中对某一词语理解的变化）",
+        "maxScore": 60,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "full",
+        "parts": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "responseCharacters": 73,
+        "localOnly": true,
+        "p203Eligible": false
+      }
+    ]
+  },
+  "review": {
+    "actionable": 0,
+    "held": 1,
+    "heldReasons": [
+      {
+        "id": "p209-v16-review-2026-12-31",
+        "status": "passed",
+        "heldReason": "passed_review_must_not_requeue"
+      }
+    ],
+    "projected": 0,
+    "tasks": [],
+    "rejected": []
+  },
+  "localOnlyAttempt": {
+    "examId": "p209-v16-yw-exam-20261231",
+    "submittedAt": "2026-12-30T23:47:05.539Z",
+    "elapsedSeconds": 2,
+    "autoSubmitted": false,
+    "objectiveScore": 18,
+    "objectiveMax": 30,
+    "wrongIds": [
+      "GK2026-YW-01",
+      "GK2026-YW-10",
+      "GK2026-YW-15",
+      "GK2026-YW-19"
+    ],
+    "diagnosis": {
+      "weakestKnowledge": "信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）",
+      "weakestDetail": "自动判分错题/未答 4 题中失分最高：失 3 分（第 1 题）。",
+      "nextQuestionId": "GK2026-YW-01",
+      "nextText": "先重做第 1 题（信息类文本阅读），并看本题方法卡"
+    },
+    "errorTypes": {
+      "GK2026-YW-01": "信息比对错",
+      "GK2026-YW-10": "文言断句错"
+    },
+    "reflection": {
+      "prep": "先看了 v13 方法卡，但整卷没有按 150 分钟完整限时。",
+      "errors": "第 1 题信息比对没回原文；第 10 题断句把假设分句切错；第 19 题语句复位没看主语衔接。",
+      "next": "现代文先圈题干关键词再回原文比对；文言断句先找主谓和句末语气词；默写每天滚动 10 分钟。"
+    }
+  }
+}

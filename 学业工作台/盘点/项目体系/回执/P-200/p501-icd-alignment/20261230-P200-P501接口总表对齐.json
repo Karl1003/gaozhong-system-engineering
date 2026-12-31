@@ -1,6 +1,6 @@
 {
   "schema": "shouzhong/p200/p501-icd-alignment/v0.1",
-  "generatedAt": "2026-12-31T08:29:36+08:00",
+  "generatedAt": "2026-12-31T09:33:45+08:00",
   "title": "2026-12-30 P-200 专题互通路由 ↔ P-501 ICD 总表对齐（v0.1）",
   "boundary": "只读对照：不改 P-501 ICD 总表、不改任何专题正式状态/回执/产品；4 条新 ICD 与 4 条修订只是提案，供 P-501 v0.4 或总装裁决引用",
   "p501Version": "v0.3",
@@ -20,8 +20,8 @@
     "consoleV03": {
       "path": "回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json",
       "exists": true,
-      "bytes": 117354,
-      "sha256": "2b1e3ea35afda342eef174cdacd551b4ced747b2ee7471e9449dad668ef712af"
+      "bytes": 123211,
+      "sha256": "0f06cb042542eb689305d1acfb3a18f0c60565cc59572eb1c4dc4511f6204dab"
     }
   },
   "definition": {

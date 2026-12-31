@@ -6,7 +6,7 @@ description: 单科实验室极致化方法（P-316 试点：化学）。当要�
 # sz-lab-subject-excellence · 单科实验室极致化与迁移
 
 - 项目号：P-316（守中致通 · 全真实验室）
-- 成熟度：试跑（第二十二轮以化学为首个试点；第二十四轮形成通用现象过渡引擎并覆盖化学 14 配方；同一流程在第二、第三个学科或工程稳定跑通 ≥3 次后升「可交接」）
+- 成熟度：试跑（第二十二轮以化学为首个试点；第二十四轮形成通用现象过渡引擎并覆盖化学 14 配方；第二十五轮形成通用仪器屏显引擎 `M.screen`＋`drawScreens` 与实时屏显放大镜、玻璃棒搅拌、滴定逐滴/半滴细节；同一流程在第二、第三个学科或工程稳定跑通 ≥3 次后升「可交接」）
 - 定位：不要求各科同步完善；先把一门学科做到「对象真实、场景完整、实验可做、现象可见、记录可查、证据可验」，再把过程资产抽象成可迁移接口与清单，供其他学科与其他工程复用。
 
 ## 一、输入
@@ -50,6 +50,8 @@ description: 单科实验室极致化方法（P-316 试点：化学）。当要�
 - 台面对象：`LabBenchModels.add(id, name, desc, size, buildFn, center)`，每物件一个 `bench/models/<kebab>.js`，HTML 按序引入。
 - 台面配方：`LabBenchRecipes.add({ id, station, subject, title, goal, note, safety, setup, steps, actions, act, drop, tag, phenomenon, readouts, result })`，每配方一个 `bench/recipes/<kebab>.js`，HTML 与 `bench-test.cjs` 同步加载并补通关器。
 - 现象过渡（第二十四轮）：模型层 `M.sec(t) / M.prog(d,t,key,dur) / M.ramp(d,t,key,dur) / M.mix / M.fade(d,t,key,fallback,dur)`；配方层 `K.tint(data,key,val,dur)`（`key='liquid'` 自动写 `liquidColor` 与 `liquidColorFrom`）、`K.lvl(data,val,dur)`、`K.grow(data,key,dur)`、`K.tween(data,key,val,dur)`、`K.fx(S,dur)`、`K.clearTw(data,keys)`；数据契约＝目标值 + `From` + `At` + `Dur`；调度层 `needsAnim` 扫描 `S.fxUntil` 与全部 `*At/*Dur`。字段即时终值必须保留，模型负责从 `From` 渐变到目标值。
+- 仪器屏显（第二十五轮）：模型文件调 `M.screen(id, function(data, tSec, obj){ return {pos, text, size, maxW, text, color, alpha, align, glow, tiltX, halo, minPx} | [...] })`；`pos` 为模型局部坐标（`drawScreens` 自动叠加物件的 `o.x/z` 与台面高度）；`bench-work.js` 在 `C.render` 之后统一做屏幕投影绘制，**最小字号默认 7.2px**（避免远处小仪器因像素小于阈值被整段跳过），`halo` 给深色玻璃刻度加白描边；**选中或悬浮任一屏显 ≤3 行的仪器时，画布右上角自动显示「实时屏显」放大镜**（>3 行刻度类不触发）。数据契约：`K.display(d,val,dur)` 写 `display/displayFrom/displayAt/displayDur`，模型用 `M.prog(d,t,'display',dur)` 在 `At..At+Dur` 内滚动；连续电源用 `on/onAt/onDur/voltage/current` 且 `M.prog(d,t,'on',1.15)` 的键必须与数据字段前缀一致。
+- 搅拌与滴定（第二十五轮）：配方调 `K.stirRod(S, rod, beaker, dur)` 把玻璃棒落位到 `beaker.x-0.084, beaker.z` 并写 `stirAt/stirDur` 与杯内 `swirlAt/swirlDur`；`models/glass-rod.js` 绕尖端做 ±0.016 m 圆周摆动，结束回静止。滴定配方 `dropAt(S, mode, count, dur)` 写 `dripAt/dripMode/dripCount/dripDur`：`fast` 6 滴/1.15s、`slow` 5 滴/1.1s、`half` 1 滴/1.3s（尖嘴悬挂→胀大→滑向瓶壁淡出）；`models/burette.js` 用 6 条 `M.screen` 输出 50/40/30/20/10/0 刻度数字，滴液先胀大再加速下落并带短液尾；锥形瓶另有 `place` 按钮动作与拖放双通道。
 - 截图/冒烟：真实无头 Edge CDP 脚本放 `回执/P-316/tools/roundNN-*.mjs`，输出 JSON + PNG 到 `回执/P-316/验收证据/roundNN-*/`。
 
 ## 六、验收命令（应用根：`E:\高中系统工程\学业工作台\应用`）
@@ -60,6 +62,7 @@ node scripts/check-fulllab-3d.cjs
 node zones/lab/bench/bench-test.cjs
 node scripts/check-lab-data-bridge.cjs
 node scripts/check-lab-contract.mjs
+node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\tools\round25-chem-smoke.mjs"
 node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\tools\round24-chem-smoke.mjs"
 node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\tools\round23-chem-smoke.mjs"
 ```
@@ -86,6 +89,11 @@ node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\too
 8. 现象顺序不能跳：状态机 `steps[].done` 与 `target` 必须和实际允许的操作顺序一致；错误前置操作给提示而不是静默。
 9. 时间基准不要用 `Date.now() % 100000 / 1000`（每 100 秒回绕一次）：跨回绕点的 `At` 会让过渡卡在起始帧；统一用 `Date.now()/1000` 单调秒，并让 `buildItems`、`needsAnim`、`K.nowSec`、模型默认 `M.sec` 四处同源。
 10. `needsAnim` 对持续状态（`steam/boiling/lit/on/dripping`）要区分「持续现象」与「有限时长的过渡」：有时长的用 `*At/*Dur` 调度，到时模型必须画回终态（不画任何中间粒子），否则停帧后会留下冻结水珠/粒子。
+11. 屏显投影必须有最小字号保底：1080/1280 宽下台面深度约 2.7 m、像素约 347 px/m，0.0115 m 字高只有 4 px，按 `fs < 4.5 跳过` 会让电源屏与滴定管刻度整段消失；用 `minPx`（默认 7.2）保底并配合 `maxW` 收窄，别用删屏显来「解决」重叠。
+12. `M.prog(d,t,'on',1.15)` 的键必须与数据 `onAt/onDur` 的前缀一致；写错成 `'power'` 时 `prog` 读不到 `powerAt` 会永远停在 0，测试需断言中段读数非终值才能发现。
+13. 屏显数据滚动（`displayFrom→display`）期间，模型取 `M.prog(d,t,'display',dur)` 的 `dur` 要小于或等于配方 `K.display` 写入的 `displayDur`；终点必须回落到目标字符串（`Math.abs(num-v)<0.005` 取 `num`），否则最后一帧会卡在 4.99 之类的邻近值。
+14. 滴定管液滴是**标量网格**（每滴一个 sphere/cylinder），不要给单个 item 传数组 `scale`；`half` 滴必须在 `dripDur` 内走完悬挂→靠壁→淡出三段并回到基线，否则停帧后尖嘴会残留半滴。
+15. 模型测试用 `LabBenchModels.get(id).screen(data, tSec)` 直接断言文本；真机验证还要断言几何/投影落位（例如玻璃棒 `rod.x = beaker.x-0.084`），并检查截图确认放大镜与物理屏显均清晰、无遮挡。
 
 ## 九、来源与许可
 

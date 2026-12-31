@@ -14,6 +14,11 @@
     return def;
   };
   M.get = function (id) { return list[id] || null; };
+  M.screen = function (id, fn) {
+    if (!list[id]) throw new Error('LabBenchModels.screen: unknown model ' + id);
+    list[id].screen = typeof fn === 'function' ? fn : function () { return fn; };
+    return list[id];
+  };
   M.ids = function () { return order.slice(); };
   M.count = function () { return order.length; };
   M.it = function (mesh, pos, color, o) {

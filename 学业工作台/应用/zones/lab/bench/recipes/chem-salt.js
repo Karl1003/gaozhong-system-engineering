@@ -31,8 +31,8 @@
     if (f.stirred) return msg('已经充分搅拌，粗盐基本溶解，杯底只剩不溶性泥沙。', '');
     K.lvl(b.data, 0.52, 0.5); K.tint(b.data, 'liquid', [224, 238, 244], 1.3); b.data.turbid = false;
     b.data.precipFrom = Array.isArray(b.data.precip) ? b.data.precip.slice() : [196, 186, 164]; b.data.precip = [154, 132, 102]; K.grow(b.data, 'precip', 1.5);
-    b.data.swirlAt = K.nowSec(); b.data.swirlDur = 1.6;
-    f.stirred = true; K.home(r); r.data.tipColor = [224, 238, 244]; K.fx(S, 2.0);
+    K.stirRod(S, r, b, 1.6);
+    f.stirred = true; r.data.tipColor = [224, 238, 244];
     return msg('用玻璃棒轻轻搅拌：粗盐逐渐溶解，杯底剩下的黄褐色固体是不溶性泥沙。', 'ok');
   }
   function filter(S) {

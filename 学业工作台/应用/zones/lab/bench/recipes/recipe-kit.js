@@ -130,6 +130,22 @@
     if (!d) return;
     (keys || ['level', 'liquid', 'precip', 'tubeColor', 'oil', 'solid', 'solution', 'lift', 'pressure']).forEach(function (k) { delete d[k + 'At']; delete d[k + 'Dur']; delete d[k + 'From']; });
   };
+  K.display = function (d, val, dur) {
+    if (!d) return val;
+    d.displayFrom = d.display == null ? val : d.display;
+    d.displayAt = K.nowSec();
+    d.displayDur = dur || 0.8;
+    d.display = val;
+    return val;
+  };
+  K.stirRod = function (S, rod, beaker, dur) {
+    if (!rod || !beaker) return;
+    var tm = K.nowSec(), dd = dur || 1.6;
+    rod.x = beaker.x - 0.084; rod.z = beaker.z;
+    rod.data.stirAt = tm; rod.data.stirDur = dd;
+    beaker.data.swirlAt = tm; beaker.data.swirlDur = dd;
+    if (S) K.fx(S, dd + 0.35);
+  };
   K.color = K.liquidColor;
   root.LabBenchRecipes = K;
 })(typeof window !== 'undefined' ? window : globalThis);

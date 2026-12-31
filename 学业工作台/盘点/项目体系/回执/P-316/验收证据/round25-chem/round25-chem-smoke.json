@@ -1,0 +1,193 @@
+{
+  "time": "2026-12-31T12:45:35.618Z",
+  "checks": {
+    "页面启动：54 个台面物件模型 + 31 个配方加载": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"models\":54,\"recipes\":31,\"work\":\"1.0.0\"}"
+    },
+    "打开 pH 计测定实验台（仪器分析室）": {
+      "pass": true,
+      "detail": "chem-instrument-ph"
+    },
+    "pH 计初始屏显：pH --": {
+      "pass": true,
+      "detail": "[\"pH --\"]"
+    },
+    "pH 计校准：屏幕由 -- 切到 4.00，写 displayFrom/At/Dur 过渡字段": {
+      "pass": true,
+      "detail": "{\"display\":\"4.00\",\"displayFrom\":\"--\",\"displayAt\":1798721142.441,\"displayDur\":0.7,\"calibrated\":true}"
+    },
+    "pH 计校准后物理屏显 pH 4.00": {
+      "pass": true,
+      "detail": "[\"pH 4.00\"]"
+    },
+    "pH 计测样：读数由 4.00 向 1.00 滚动过渡（中段非终值）": {
+      "pass": true,
+      "detail": "{\"display\":\"1.00\",\"displayFrom\":\"4.00\",\"displayAt\":1798721143.839,\"displayDur\":0.9,\"text\":\"pH 2.85\"}"
+    },
+    "pH 计读数稳定为 pH 1.00": {
+      "pass": true,
+      "detail": "[\"pH 1.00\"]"
+    },
+    "打开电子天平称量实验台": {
+      "pass": true,
+      "detail": "chem-instrument-balance"
+    },
+    "天平调平后屏显状态 OK": {
+      "pass": true,
+      "detail": "[\"0.00 g\",\"OK\"]"
+    },
+    "天平称量：读数从 0.00 g 向 2.35 g 滚动，屏显中段为过渡值": {
+      "pass": true,
+      "detail": "{\"display\":\"2.35\",\"displayFrom\":\"0.00\",\"displayAt\":1798721149.068,\"displayDur\":1,\"texts\":[\"0.72 g\",\"OK\"]}"
+    },
+    "天平读数稳定为 2.35 g": {
+      "pass": true,
+      "detail": "[\"2.35 g\",\"OK\"]"
+    },
+    "打开电镀铜实验台": {
+      "pass": true,
+      "detail": "chem-bench-plating"
+    },
+    "电源断开屏显：-- V / 0.00 A": {
+      "pass": true,
+      "detail": "[\"-- V\",\"0.00 A\"]"
+    },
+    "直流电源接通：电压 2.50 V，电流由 0 向 0.18 A 渐升（屏显中段非终值）": {
+      "pass": true,
+      "detail": "{\"on\":true,\"voltage\":2.5,\"onAt\":1798721154.74,\"onDur\":1.15,\"texts\":[\"2.50 V\",\"0.04 A\"]}"
+    },
+    "直流电源屏显稳定：2.50 V / 0.18 A": {
+      "pass": true,
+      "detail": "[\"2.50 V\",\"0.18 A\"]"
+    },
+    "打开试剂混合实验台": {
+      "pass": true,
+      "detail": "chem-bench-mix"
+    },
+    "玻璃棒搅拌：落位到烧杯内（x=烧杯x-0.084）、写 stirAt/stirDur 并驱动杯内旋纹": {
+      "pass": true,
+      "detail": "{\"rod\":{\"uid\":\"rod\",\"model\":\"glassRod\",\"label\":\"玻璃棒\",\"x\":0.096,\"z\":0.04,\"fixed\":false},\"beaker\":{\"uid\":\"beaker\",\"model\":\"beaker\",\"label\":\"烧杯（250 mL）\",\"x\":0.18,\"z\":0.04,\"fixed\":false},\"stirAt\":1798721159.793,\"stirDur\":1.5,\"swirlAt\":1798721159.793,\"swirlDur\":1.5}"
+    },
+    "打开酸碱滴定实验台": {
+      "pass": true,
+      "detail": "chem-bench-titration"
+    },
+    "滴定锥形瓶可通过按钮放到滴定台（拖放/按钮双通道）": {
+      "pass": true,
+      "detail": "{\"steps\":[true,false,false,false,false,false],\"objs\":[{\"uid\":\"stand\",\"model\":\"titrationStand\",\"label\":\"滴定台\",\"x\":-0.34,\"z\":-0.04,\"fixed\":true},{\"uid\":\"flask\",\"model\":\"erlenmeyerFlask\",\"label\":\"锥形瓶（盐酸）\",\"x\":-0.34,\"z\":-0.04,\"fixed\":false}]}"
+    },
+    "滴定管数字刻度（50/40/30/20/10/0）由模型屏显函数输出": {
+      "pass": true,
+      "detail": "[\"50\",\"40\",\"30\",\"20\",\"10\",\"0\"]"
+    },
+    "滴定逐滴加入：读数 19.00 mL，连续 6 滴先胀大后加速下落": {
+      "pass": true,
+      "detail": "{\"reading\":19,\"dripAt\":1798721166.312,\"dripMode\":\"fast\",\"dripCount\":6,\"dripDur\":1.15,\"items\":178}"
+    },
+    "缓慢逐滴加入至 20.00 mL：5 滴连发": {
+      "pass": true,
+      "detail": "{\"reading\":20,\"dripAt\":1798721169.307,\"dripMode\":\"slow\",\"dripCount\":5,\"dripDur\":1.1}"
+    },
+    "半滴加入：读数 20.04 mL，尖嘴悬挂半滴后靠壁入瓶（half 模式 1.3 s）": {
+      "pass": true,
+      "detail": "{\"reading\":20.04,\"dripAt\":1798721170.989,\"dripMode\":\"half\",\"dripCount\":1,\"dripDur\":1.3,\"endpoint\":true,\"items\":179}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 54,
+      "recipes": 31,
+      "work": "1.0.0"
+    },
+    "phCal": {
+      "display": "4.00",
+      "displayFrom": "--",
+      "displayAt": 1798721142.441,
+      "displayDur": 0.7,
+      "calibrated": true
+    },
+    "phMid": {
+      "display": "1.00",
+      "displayFrom": "4.00",
+      "displayAt": 1798721143.839,
+      "displayDur": 0.9,
+      "text": "pH 2.85"
+    },
+    "balMid": {
+      "display": "2.35",
+      "displayFrom": "0.00",
+      "displayAt": 1798721149.068,
+      "displayDur": 1,
+      "texts": [
+        "0.72 g",
+        "OK"
+      ]
+    },
+    "pwMid": {
+      "on": true,
+      "voltage": 2.5,
+      "onAt": 1798721154.74,
+      "onDur": 1.15,
+      "texts": [
+        "2.50 V",
+        "0.04 A"
+      ]
+    },
+    "mixStir": {
+      "rod": {
+        "uid": "rod",
+        "model": "glassRod",
+        "label": "玻璃棒",
+        "x": 0.096,
+        "z": 0.04,
+        "fixed": false
+      },
+      "beaker": {
+        "uid": "beaker",
+        "model": "beaker",
+        "label": "烧杯（250 mL）",
+        "x": 0.18,
+        "z": 0.04,
+        "fixed": false
+      },
+      "stirAt": 1798721159.793,
+      "stirDur": 1.5,
+      "swirlAt": 1798721159.793,
+      "swirlDur": 1.5
+    },
+    "tiFast": {
+      "reading": 19,
+      "dripAt": 1798721166.312,
+      "dripMode": "fast",
+      "dripCount": 6,
+      "dripDur": 1.15,
+      "items": 178
+    },
+    "tiSlow": {
+      "reading": 20,
+      "dripAt": 1798721169.307,
+      "dripMode": "slow",
+      "dripCount": 5,
+      "dripDur": 1.1
+    },
+    "tiHalf": {
+      "reading": 20.04,
+      "dripAt": 1798721170.989,
+      "dripMode": "half",
+      "dripCount": 1,
+      "dripDur": 1.3,
+      "endpoint": true,
+      "items": 179
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 23,
+    "total": 23,
+    "jsErrors": 0
+  }
+}

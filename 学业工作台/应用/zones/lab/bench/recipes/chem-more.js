@@ -10,14 +10,14 @@
     if (f.mass) return msg('称量纸上已经有 5.85 g NaCl，下一步把它转入小烧杯。', 'warn');
     if (f.paperOn) return msg('称量纸已经放在托盘上了。', 'warn');
     if (!bal.data.leveled) return msg('先调平天平，再放称量纸。', 'warn');
-    paper.x = bal.x; paper.z = bal.z; K.tween(paper.data, 'lift', 0.143, 0.7); paper.data.powder = false; f.paperOn = true; f.tared = false; f.mass = null; bal.data.display = '0.00'; K.fx(S, 1.0);
+    paper.x = bal.x; paper.z = bal.z; K.tween(paper.data, 'lift', 0.143, 0.7); paper.data.powder = false; f.paperOn = true; f.tared = false; f.mass = null; K.display(bal.data, '0.00', 0.6); K.fx(S, 1.0);
     return msg('称量纸已放在托盘中央。点天平“去皮（TARE）”。', 'ok');
   }
   function tareBal(S) {
     var f = S.flags, bal = K.obj(S, 'bal').data, paper = K.obj(S, 'paper').data;
     if (!bal.leveled) return msg('天平还没调平。', 'warn');
     if (!f.paperOn) return msg('托盘上还没有称量纸，药品不能直接放托盘。', 'warn');
-    f.tared = true; bal.display = '0.00'; paper.powder = false; delete paper.powderAt; delete paper.powderDur; f.mass = null;
+    f.tared = true; K.display(bal, '0.00', 0.5); paper.powder = false; delete paper.powderAt; delete paper.powderDur; f.mass = null;
     return msg('已去皮（TARE），显示屏 0.00 g。现在用 NaCl 样品皿取样。', 'ok');
   }
   function takeNacl(S, dish) {
@@ -30,12 +30,12 @@
     K.tint(paper, 'powderColor', [238, 240, 240], 1.0);
     paper.powder = true; paper.powderAt = tm; paper.powderDur = 1.5;
     dish.data.taken = true; dish.data.takenAt = tm; dish.data.takenDur = 0.9;
-    f.mass = 5.85; f.sample = dish.uid; bal.display = '5.85'; bal.displayAt = tm; K.fx(S, 2.3);
+    f.mass = 5.85; f.sample = dish.uid; K.display(bal, '5.85', 1.1); K.fx(S, 2.3);
     return msg('用药匙逐次取 NaCl 放到称量纸上，读数调到 5.85 g（n = cV = 0.100 mol，m = nM = 5.85 g）。', 'ok');
   }
   function resetBal(S) {
     var f = S.flags, bal = K.obj(S, 'bal'), paper = K.obj(S, 'paper');
-    f.paperOn = false; f.tared = false; f.mass = null; bal.data.leveled = false; bal.data.display = '0.00';
+    f.paperOn = false; f.tared = false; f.mass = null; bal.data.leveled = false; K.display(bal.data, '0.00', 0.5);
     paper.x = paper.homeX; paper.z = paper.homeZ; K.tween(paper.data, 'lift', 0, 0.6); paper.data.powder = false; delete paper.data.powderAt; delete paper.data.powderDur;
     var ds = K.obj(S, 'nacl'); if (ds) { delete ds.data.taken; delete ds.data.takenAt; delete ds.data.takenDur; } K.fx(S, 1.0);
     return msg('天平已复位：称量纸回到台面，重新调平、放纸、去皮。', '');
@@ -44,9 +44,10 @@
     var f = S.flags;
     if (!f.watered) return msg('先把称好的 NaCl 转入烧杯并加入约 30 mL 蒸馏水。', 'warn');
     if (f.dissolved) return msg('NaCl 已经全部溶解。', '');
-    f.dissolved = true; var bk = K.obj(S, 'beaker');
-    K.lvl(bk.data, 0.3, 0.9); K.tint(bk.data, 'liquid', [162, 208, 228], 1.2); bk.data.swirlAt = K.nowSec(); bk.data.swirlDur = 1.5;
-    bk.data.powder = false; delete bk.data.powderAt; delete bk.data.powderDur; delete bk.data.powderColorFrom; delete bk.data.powderColorAt; delete bk.data.powderColorDur; K.fx(S, 1.9);
+    f.dissolved = true; var bk = K.obj(S, 'beaker'), rod = K.obj(S, 'rod');
+    K.lvl(bk.data, 0.3, 0.9); K.tint(bk.data, 'liquid', [162, 208, 228], 1.2);
+    if (rod) K.stirRod(S, rod, bk, 1.6); else { bk.data.swirlAt = K.nowSec(); bk.data.swirlDur = 1.5; K.fx(S, 1.9); }
+    bk.data.powder = false; delete bk.data.powderAt; delete bk.data.powderDur; delete bk.data.powderColorFrom; delete bk.data.powderColorAt; delete bk.data.powderColorDur;
     return msg('用玻璃棒搅拌，NaCl 全部溶解，得到无色澄清溶液。溶解后应冷却至室温再转移。', 'ok');
   }
   function stirRod(S, rod) { var r = dissolve(S); if (r.tone !== 'warn') { rod.data.in = false; } return r; }

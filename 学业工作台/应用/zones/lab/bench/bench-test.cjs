@@ -89,7 +89,11 @@ const animSamples = [
   ['dropperBottle', { color: [180, 100, 40], glass: 'amber', level: 0.5, levelFrom: 0.4, levelAt: 10, levelDur: 0.8, dripAt: 10, dripDur: 0.9 }],
   ['sampleDish', { color: [236, 238, 240], taken: true, takenAt: 10, takenDur: 0.9, liquid: true, liquidAt: 10, liquidDur: 1, liquidColor: [220, 230, 235], liquidColorFrom: [236, 238, 240], liquidColorAt: 10, liquidColorDur: 1 }],
   ['washBottle', { flow: true, flowAt: 10, flowDur: 1.5 }],
-  ['alcoholLamp', { lit: true }]
+  ['alcoholLamp', { lit: true }],
+  ['glassRod', { stirAt: 10, stirDur: 1.6, tipColor: [224, 238, 244] }],
+  ['burette', { reading: 19, dripAt: 10, dripMode: 'slow', dripCount: 5, dripDur: 1.1 }],
+  ['burette', { reading: 20.04, dripAt: 10, dripMode: 'half', dripCount: 1, dripDur: 1.3 }],
+  ['powerSupply', { on: true, voltage: 2.5, current: 0.18, onAt: 10, onDur: 1.15 }]
 ];
 for (const [id, data] of animSamples) {
   for (const t of [10, 10.35, 11.2, 12.6, 16, 30]) {
@@ -106,6 +110,42 @@ for (const [id, data] of animSamples) {
 }
 console.log('ANIM ' + JSON.stringify({ samples: animSamples.length, fails: animFails.slice(0, 8), count: animFails.length }));
 if (animFails.length) process.exitCode = 1;
+
+const screenFails = [];
+(function () {
+  try {
+    const ph = M.get('phMeter').screen, bal = M.get('balance').screen, ps = M.get('powerSupply').screen, bu = M.get('burette').screen;
+    if (typeof ph !== 'function' || typeof bal !== 'function' || typeof ps !== 'function' || typeof bu !== 'function') { screenFails.push('missing screen fn'); return; }
+    const p1 = ph({ calibrated: true, display: '4.00', displayFrom: '--', displayAt: 10, displayDur: 0.7 }, 30);
+    if (!p1 || p1.text !== 'pH 4.00' || !p1.glow || p1.tiltX !== -16) screenFails.push('ph 4.00 label');
+    const p2 = ph({ calibrated: true, display: '1.00', displayFrom: '4.00', displayAt: 10, displayDur: 0.65 }, 10.325);
+    if (!p2 || !/^pH \d\.\d\d$/.test(p2.text) || p2.text === 'pH 4.00' || p2.text === 'pH 1.00') screenFails.push('ph digit tween mid=' + (p2 && p2.text));
+    const b1 = bal({ leveled: false, display: '0.00' }, 30);
+    if (!Array.isArray(b1) || b1[0].text !== '0.00 g' || b1[1].text !== '!!') screenFails.push('balance idle');
+    const b2 = bal({ leveled: true, display: '5.85', displayFrom: '0.00', displayAt: 10, displayDur: 0.9 }, 10.45);
+    if (!Array.isArray(b2) || b2[0].text === '0.00 g' || b2[0].text === '5.85 g' || b2[1].text !== 'OK') screenFails.push('balance count-up mid=' + (b2 && b2[0] && b2[0].text));
+    const b3 = bal({ leveled: true, display: '5.85', displayFrom: '0.00', displayAt: 10, displayDur: 0.9 }, 30);
+    if (!b3 || b3[0].text !== '5.85 g') screenFails.push('balance final');
+    const s0 = ps({ on: false }, 30), s1 = ps({ on: true, voltage: 2.5, current: 0.18, onAt: 10, onDur: 1.15 }, 10), s2 = ps({ on: true, voltage: 2.5, current: 0.18, onAt: 10, onDur: 1.15 }, 30);
+    if (!Array.isArray(s0) || s0[0].text !== '-- V' || s0[1].text !== '0.00 A') screenFails.push('power off');
+    if (!Array.isArray(s1) || s1[0].text !== '2.50 V' || s1[1].text !== '0.00 A') screenFails.push('power on start');
+    if (!Array.isArray(s2) || s2[0].text !== '2.50 V' || s2[1].text !== '0.18 A') screenFails.push('power on final');
+    const bl = bu({}, 30);
+    if (!Array.isArray(bl) || bl.length !== 6 || bl.map(x => x.text).join(',') !== '50,40,30,20,10,0' || bl[0].glow !== false) screenFails.push('burette scale labels');
+    const g0 = M.get('glassRod').build({ stirAt: 10, stirDur: 1.6 }, 12, true), g1 = M.get('glassRod').build({ stirAt: 10, stirDur: 1.6 }, 10.4, true);
+    if (!g0.length || !g1.length || Math.abs(g1[0].pos[0] - g0[0].pos[0]) < 0.004) screenFails.push('glass rod stir motion');
+    if (g0.some(x => x.pos.some(v => !Number.isFinite(v))) || g1.some(x => x.pos.some(v => !Number.isFinite(v)))) screenFails.push('glass rod non-finite');
+    const base = M.get('burette').build({ reading: 19 }, 30, true).length;
+    const slowMid = M.get('burette').build({ reading: 19, dripAt: 10, dripMode: 'slow', dripCount: 5, dripDur: 1.1 }, 10.6, true).length;
+    const slowEnd = M.get('burette').build({ reading: 19, dripAt: 10, dripMode: 'slow', dripCount: 5, dripDur: 1.1 }, 12, true).length;
+    const halfMid = M.get('burette').build({ reading: 20.04, dripAt: 10, dripMode: 'half', dripCount: 1, dripDur: 1.3 }, 10.45, true).length;
+    const halfEnd = M.get('burette').build({ reading: 20.04, dripAt: 10, dripMode: 'half', dripCount: 1, dripDur: 1.3 }, 12, true).length;
+    if (!(slowMid > base && slowEnd === base)) screenFails.push('burette slow drops base=' + base + ' mid=' + slowMid + ' end=' + slowEnd);
+    if (!(halfMid > base && halfEnd === base)) screenFails.push('burette half drop base=' + base + ' mid=' + halfMid + ' end=' + halfEnd);
+  } catch (e) { screenFails.push('exception: ' + e.message); }
+})();
+console.log('SCREENS ' + JSON.stringify({ fails: screenFails }));
+if (screenFails.length) process.exitCode = 1;
 
 load('references/lab-references.js');
 const REF = global.LabBenchReferences;

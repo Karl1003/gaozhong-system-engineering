@@ -20,4 +20,15 @@
     out.push(it(CLIP, [0.094, 0.16, -0.036], [54, 62, 68], { rot: [0, 0, -24] }));
     return out;
   }, [0, 0.22, 0]);
+  M.screen('phMeter', function (d, t) {
+    d = d || {};
+    var raw = d.display == null || d.display === '' ? '--' : String(d.display);
+    var txt = 'pH ' + raw, num = parseFloat(raw), from = parseFloat(d.displayFrom);
+    if (isFinite(num) && isFinite(from) && raw !== String(d.displayFrom)) {
+      var p = M.ease(M.prog(d, t, 'display', 0.65));
+      txt = 'pH ' + (from + (num - from) * p).toFixed(2);
+    }
+    var col = d.calibrated ? [126, 255, 192] : [142, 182, 176];
+    return { pos: [0, 0.0662, 0.0348], tiltX: -16, size: 0.021, maxW: 0.078, text: txt, color: col, align: 'center', glow: true };
+  });
 })();

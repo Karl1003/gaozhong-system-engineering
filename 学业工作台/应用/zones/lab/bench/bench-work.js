@@ -931,6 +931,94 @@
     }
   }
 
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
+  }
+  function drawScreenLoupe(ctx, panels, dpr) {
+    for (var k = 0; k < panels.length; k++) {
+      var pn = panels[k], lines = pn.lines;
+      if (!lines.length) continue;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var big = 17, family = '700 ' + big + 'px Consolas,"Courier New",monospace';
+      ctx.font = family; var textW = 0;
+      for (var i = 0; i < lines.length; i++) textW = Math.max(textW, ctx.measureText(String(lines[i].text)).width);
+      var title = (pn.title || '仪器') + ' · 实时屏显';
+      ctx.font = '600 11px "Microsoft YaHei",system-ui,sans-serif'; var titleW = ctx.measureText(title).width;
+      var w = Math.ceil(Math.max(textW, titleW) + 28), h = 30 + lines.length * 21 + 6;
+      var x = Math.max(12, V.cam.w - w - 14), y = 14;
+      ctx.shadowColor = 'rgba(4,14,12,0.28)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+      roundRectPath(ctx, x, y, w, h, 9); ctx.fillStyle = 'rgba(8,24,21,0.9)'; ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      roundRectPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, 8.5); ctx.strokeStyle = 'rgba(124,232,188,0.46)'; ctx.lineWidth = 1; ctx.stroke();
+      roundRectPath(ctx, x + 1, y + 1, w - 2, 15, 8); ctx.fillStyle = 'rgba(255,255,255,0.055)'; ctx.fill();
+      ctx.fillStyle = 'rgba(134,236,192,0.92)'; ctx.beginPath(); ctx.arc(x + 12, y + 15, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '600 11px "Microsoft YaHei",system-ui,sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(176,226,208,0.92)'; ctx.fillText(title, x + 19, y + 15.5);
+      ctx.beginPath(); ctx.moveTo(x + 10, y + 25.5); ctx.lineTo(x + w - 10, y + 25.5); ctx.strokeStyle = 'rgba(124,232,188,0.16)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.font = family; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      for (var j = 0; j < lines.length; j++) {
+        var lb = lines[j], col = lb.color || [132, 255, 190], ty = y + 40 + j * 21;
+        ctx.shadowColor = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.55)'; ctx.shadowBlur = 6;
+        ctx.fillStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+        ctx.fillText(String(lb.text), x + 13, ty);
+      }
+      ctx.restore();
+    }
+  }
+  function drawScreens(ctx) {
+    if (!V.cam || !V.objs.length) return;
+    var B = C.cameraBasis(V.cam), dpr = V.dpr, now = Date.now() / 1000, DEG = Math.PI / 180, panels = [];
+    for (var i = 0; i < V.objs.length; i++) {
+      var e = V.objs[i], md = e.def, o = e.o;
+      if (!md || !md.screen || o.hidden) continue;
+      var labels = call(md.screen, null, [o.data || {}, now, o], null);
+      if (!labels) continue;
+      if (!Array.isArray(labels)) labels = [labels];
+      if (labels.length <= 3 && (V.hover === o.uid || V.sel === o.uid)) {
+        for (var q = 0; q < labels.length; q++) if (labels[q] && labels[q].text) { panels.push({ title: o.label || '仪器', lines: labels.filter(function (l) { return l && l.text; }) }); break; }
+      }
+      for (var j = 0; j < labels.length; j++) {
+        var lb = labels[j]; if (!lb || !lb.text) continue;
+        var p = lb.pos || [0, 0.1, 0], c = [o.x + p[0], TABLE_Y + p[1], o.z + p[2]];
+        var c2 = C.projectPoint(B, V.cam, c); if (!c2) continue;
+        var tilt = (lb.tiltX || 0) * DEG, ct = Math.cos(tilt), st = Math.sin(tilt);
+        var rP = C.projectPoint(B, V.cam, [c[0] + 0.01, c[1], c[2]]);
+        var uP = C.projectPoint(B, V.cam, [c[0], c[1] + 0.01 * ct, c[2] + 0.01 * st]);
+        if (!rP || !uP) continue;
+        var rvx = (rP.x - c2.x) / 0.01, rvy = (rP.y - c2.y) / 0.01, uvx = (uP.x - c2.x) / 0.01, uvy = (uP.y - c2.y) / 0.01;
+        var rlen = Math.sqrt(rvx * rvx + rvy * rvy), ulen = Math.sqrt(uvx * uvx + uvy * uvy);
+        if (rlen < 1 || ulen < 1) continue;
+        var fs = (lb.size || 0.02) * ulen, minFs = lb.minPx || 7.2;
+        if (fs < minFs) fs = minFs;
+        var col = lb.color || [130, 255, 190], al = lb.alpha == null ? 1 : lb.alpha;
+        ctx.save();
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.transform(rvx / rlen, rvy / rlen, -uvx / ulen, -uvy / ulen, c2.x, c2.y);
+        ctx.font = '700 ' + fs.toFixed(1) + 'px Consolas,"Courier New",monospace';
+        ctx.textAlign = lb.align || 'center'; ctx.textBaseline = 'middle';
+        if (lb.maxW) {
+          var tw = ctx.measureText(String(lb.text)).width, maxPx = lb.maxW * rlen;
+          if (tw > maxPx && tw > 0) { fs *= maxPx / tw; ctx.font = '700 ' + fs.toFixed(1) + 'px Consolas,"Courier New",monospace'; }
+        }
+        if (lb.halo) {
+          ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.8, fs * 0.26);
+          ctx.strokeStyle = typeof lb.halo === 'string' ? lb.halo : 'rgba(246,250,250,0.9)';
+          ctx.strokeText(String(lb.text), 0, 0);
+        }
+        if (lb.glow !== false) { ctx.shadowColor = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.72)'; ctx.shadowBlur = Math.max(2, fs * 0.42); }
+        ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + al + ')';
+        ctx.fillText(String(lb.text), 0, 0);
+        ctx.restore();
+      }
+    }
+    if (panels.length) drawScreenLoupe(ctx, panels, dpr);
+  }
   function needsAnim() {
     if (V.pulse) return true;
     if (V.S && V.S.flags && V.S.flags.running) return true;
@@ -972,6 +1060,7 @@
     ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
     var sc = V.scene || { bg: '#dde6ea', fog: FOG, lights: LIGHTS };
     C.render(ctx, V.cam, { bg: sc.bg, items: V.items, lights: sc.lights || LIGHTS, fog: sc.fog || FOG, labels: [] });
+    drawScreens(ctx);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     positionLabels();
     if (V.task && typeof V.task.inset === 'function') drawInset();

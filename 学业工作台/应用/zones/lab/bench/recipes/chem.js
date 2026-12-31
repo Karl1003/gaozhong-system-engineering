@@ -18,7 +18,7 @@
       var bk = beaker(S), d = bk.data;
       if (!d.contents || !d.contents.length) return msg('烧杯里还没有液体，先倒入试剂。', 'warn');
       S.flags.stirred = true;
-      d.swirlAt = K.nowSec(); d.swirlDur = 1.5; K.fx(S, 1.9);
+      var rod = K.obj(S, 'rod'); if (rod) K.stirRod(S, rod, bk, 1.5); else { d.swirlAt = K.nowSec(); d.swirlDur = 1.5; K.fx(S, 1.9); }
       if (d.bubbles || d.gas) return msg('搅拌后气泡上升更快，观察到：' + (d.obs || '明显现象'), 'ok');
       if (d.warm) return msg('搅拌时手触烧杯外壁感觉微热，溶液' + (d.obs || '有变化') + '。', 'ok');
       return msg(d.reactionName ? '搅拌后观察到：' + d.obs : '用玻璃棒轻轻搅拌，玻璃棒不要碰撞杯壁；暂未观察到明显现象。', d.reactionName ? 'ok' : '');
@@ -282,7 +282,7 @@
       return { ok: true, title: '铁钉表面析出红色铜 · 电镀成功', lines: ['阴极（铁钉）：Cu²⁺ + 2e⁻ = Cu，铁钉表面覆盖一层红色铜。', '阳极（铜片）：Cu − 2e⁻ = Cu²⁺，铜片逐渐溶解。', '电镀液浓度基本不变；电镀液必须含镀层金属离子（CuSO₄），NaCl 溶液不能镀铜。'], exp: '电镀 · 铁钉镀铜', sum: '2–3 V 直流电源，铜片接正极、铁钉接负极，CuSO₄ 电镀液：铁钉表面析出红色铜，铜阳极溶解。' };
     }
   });
-  function resetPlating(S) { S.flags.plated = false; var pw = K.obj(S, 'power'); pw.data.on = false; var nail = K.obj(S, 'el_nail'); nail.data.coated = false; nail.data.deposit = false; nail.data.bubbles = false; delete nail.data.coatedAt; delete nail.data.coatedDur; delete nail.data.depositAt; delete nail.data.depositDur; var cu = K.obj(S, 'el_cu'); cu.data.bubbles = false; cu.data.anodeDissolve = false; delete cu.data.dissolveAt; delete cu.data.dissolveDur; delete cu.data.bubbleAt; delete cu.data.bubbleDur; }
+  function resetPlating(S) { S.flags.plated = false; var pw = K.obj(S, 'power'); pw.data.on = false; delete pw.data.onAt; delete pw.data.onDur; var nail = K.obj(S, 'el_nail'); nail.data.coated = false; nail.data.deposit = false; nail.data.bubbles = false; delete nail.data.coatedAt; delete nail.data.coatedDur; delete nail.data.depositAt; delete nail.data.depositDur; var cu = K.obj(S, 'el_cu'); cu.data.bubbles = false; cu.data.anodeDissolve = false; delete cu.data.dissolveAt; delete cu.data.dissolveDur; delete cu.data.bubbleAt; delete cu.data.bubbleDur; }
   function pourPlating(S, b) {
     var bk = K.obj(S, 'beaker'), d = bk.data, rid = b.uid.slice(2); K.home(b);
     if (d.contents.length) return msg('烧杯里已有溶液；先点烧杯“倒掉溶液并清洗”再换溶液。', 'warn');
@@ -308,7 +308,7 @@
     if (d.contents[0] === 'nacl') return msg('不能电镀：NaCl 溶液中没有 Cu²⁺，阴极不会析出铜。请倒掉 NaCl 溶液，换用 CuSO₄ 溶液。', 'bad');
     if (d.contents[0] !== 'cuso4') return msg('电镀液必须含镀层金属离子（CuSO₄ 溶液）。', 'warn');
     var tm = K.nowSec();
-    pw.data.on = true; S.flags.plated = true; nail.data.coated = true; nail.data.coatedAt = tm; nail.data.coatedDur = 3.0; nail.data.deposit = true; nail.data.depositAt = tm; nail.data.depositDur = 3.0;
+    pw.data.on = true; pw.data.onAt = K.nowSec(); pw.data.onDur = 1.15; S.flags.plated = true; nail.data.coated = true; nail.data.coatedAt = tm; nail.data.coatedDur = 3.0; nail.data.deposit = true; nail.data.depositAt = tm; nail.data.depositDur = 3.0;
     cu.data.anodeDissolve = true; cu.data.dissolveAt = tm; cu.data.dissolveDur = 3.0; K.fx(S, 3.4);
     return msg('接通 2.5 V 直流电：铁钉（阴极）表面逐渐覆盖一层红色铜，铜片（阳极）逐渐溶解。点击“记入记录本”保存结果。', 'ok');
   }
@@ -541,7 +541,7 @@
       return { ok: true, title: name + ' · pH = ' + ph.toFixed(2) + '（' + ac + '）', lines: ['读数：pH = ' + ph.toFixed(2), '酸碱性：' + ac, '解释：' + note, '注意：电极测完一种溶液要冲洗吸干，再测下一种。'], exp: 'pH 计测定 · ' + name, sum: 'pH = ' + ph.toFixed(2) + '（' + ac + '）。' };
     }
   });
-  function resetPhMeasure(S) { S.flags.measured = false; S.flags.ph = null; var m = K.obj(S, 'meter'); m.data.display = S.flags.calibrated ? '4.00' : '--'; }
+  function resetPhMeasure(S) { S.flags.measured = false; S.flags.ph = null; var m = K.obj(S, 'meter'); K.display(m.data, S.flags.calibrated ? '4.00' : '--', 0.5); }
   function pourSample(S, b) {
     var sm = K.obj(S, 'sample'), d = sm.data, rid = b.uid.slice(2); K.home(b);
     if (d.contents.length) return msg('样品杯里已有待测液；先点样品杯“倒掉并清洗”，再换一种待测液。', 'warn');
@@ -559,7 +559,7 @@
     if (!f.calibrated) return msg('电极还没有校准：先把电极浸入 pH 4.00 缓冲液，再点 pH 计“校准”。', 'warn');
     if (!f.rinsed) return msg('校准后电极上残留缓冲液，先用蒸馏水冲洗并用滤纸吸干，再测待测液。', 'warn');
     if (!bk.data.contents.length) return msg('样品杯里还没有待测液，先倒入待测液。', 'warn');
-    el.data.in = 'sample'; el.x = bk.x + 0.03; el.z = bk.z; f.measured = true; f.ph = K.chemPh(bk.data.contents[0]); var m = K.obj(S, 'meter').data; m.display = f.ph.toFixed(2); m.displayAt = K.nowSec(); bk.data.swirlAt = K.nowSec(); bk.data.swirlDur = 1.3; K.fx(S, 1.8);
+    el.data.in = 'sample'; el.x = bk.x + 0.03; el.z = bk.z; f.measured = true; f.ph = K.chemPh(bk.data.contents[0]); var m = K.obj(S, 'meter').data; K.display(m, f.ph.toFixed(2), 0.9); bk.data.swirlAt = K.nowSec(); bk.data.swirlDur = 1.3; K.fx(S, 1.8);
     var ac = f.ph < 6.9 ? '酸性' : (f.ph > 7.1 ? '碱性' : '中性');
     return msg('pH 计读数稳定：' + K.reagentName(bk.data.contents[0]) + ' 的 pH = ' + f.ph.toFixed(2) + '，溶液显' + ac + '。', 'ok');
   }
@@ -573,7 +573,7 @@
   function calibratePh(S) {
     var el = K.obj(S, 'electrode'), m = K.obj(S, 'meter').data;
     if (el.data.in !== 'buffer') return msg('请先把电极浸入 pH 4.00 标准缓冲液，再点“校准 pH 计”。', 'warn');
-    S.flags.calibrated = true; m.calibrated = true; m.display = '4.00'; m.displayAt = K.nowSec(); S.flags.rinsed = false; resetPhMeasure(S); m.display = '4.00'; m.displayAt = K.nowSec(); K.fx(S, 1.4);
+    S.flags.calibrated = true; m.calibrated = true; S.flags.rinsed = false; S.flags.measured = false; S.flags.ph = null; K.display(m, '4.00', 0.7); K.fx(S, 1.4);
     return msg('pH 计已用 pH 4.00 标准缓冲液校准，显示 4.00。取出电极后用蒸馏水冲洗并吸干。', 'ok');
   }
 
@@ -638,14 +638,14 @@
     var f = S.flags, bal = K.obj(S, 'bal'), paper = K.obj(S, 'paper');
     if (f.paperOn) return msg('称量纸已经放在托盘上了。', 'warn');
     if (!bal.data.leveled) return msg('先调平天平，再把称量纸放到托盘上。', 'warn');
-    paper.x = bal.x; paper.z = bal.z; K.tween(paper.data, 'lift', 0.143, 0.7); paper.data.powder = false; f.paperOn = true; f.tared = false; f.sample = null; f.mass = null; bal.data.display = '0.00'; K.fx(S, 1.0);
+    paper.x = bal.x; paper.z = bal.z; K.tween(paper.data, 'lift', 0.143, 0.7); paper.data.powder = false; f.paperOn = true; f.tared = false; f.sample = null; f.mass = null; K.display(bal.data, '0.00', 0.6); K.fx(S, 1.0);
     return msg('称量纸已放在天平托盘中央。点天平“去皮（TARE）”，显示屏归零。', 'ok');
   }
   function tareBal(S) {
     var f = S.flags, bal = K.obj(S, 'bal').data, paper = K.obj(S, 'paper').data;
     if (!bal.leveled) return msg('天平还没调平，先调平再称量。', 'warn');
     if (!f.paperOn) return msg('托盘上还没有称量纸，药品不能直接放托盘。', 'warn');
-    f.tared = true; bal.display = '0.00'; paper.powder = false; delete paper.powderAt; delete paper.powderDur; f.sample = null; f.mass = null;
+    f.tared = true; K.display(bal, '0.00', 0.5); paper.powder = false; delete paper.powderAt; delete paper.powderDur; f.sample = null; f.mass = null;
     return msg('已按去皮键（TARE）：称量纸质量被扣除，显示屏为 0.00 g。现在可以取样称量。', 'ok');
   }
   function takeSample(S, dish) {
@@ -657,12 +657,12 @@
     K.tint(paper, 'powderColor', (dish.data.color || [236, 238, 238]).slice(), 1.0);
     paper.powder = true; paper.powderAt = tm; paper.powderDur = 1.4;
     dish.data.taken = true; dish.data.takenAt = tm; dish.data.takenDur = 0.9;
-    f.sample = dish.uid; f.mass = mass; bal.display = mass.toFixed(2); bal.displayAt = tm; K.fx(S, 2.2);
+    f.sample = dish.uid; f.mass = mass; K.display(bal, mass.toFixed(2), 1.0); K.fx(S, 2.2);
     return msg('用药匙取' + (isN ? ' NaCl' : ' CuSO₄·5H₂O ') + '放到称量纸上：天平读数 ' + mass.toFixed(2) + ' g。', 'ok');
   }
   function resetBal(S) {
     var f = S.flags, bal = K.obj(S, 'bal'), paper = K.obj(S, 'paper');
-    f.paperOn = false; f.tared = false; f.sample = null; f.mass = null; bal.data.leveled = false; bal.data.display = '0.00';
+    f.paperOn = false; f.tared = false; f.sample = null; f.mass = null; bal.data.leveled = false; K.display(bal.data, '0.00', 0.5);
     paper.x = paper.homeX; paper.z = paper.homeZ; K.tween(paper.data, 'lift', 0, 0.6); paper.data.powder = false; delete paper.data.powderAt; delete paper.data.powderDur;
     ['dish_nacl', 'dish_cuso4'].forEach(function (u) { var ds = K.obj(S, u); if (ds) { delete ds.data.taken; delete ds.data.takenAt; delete ds.data.takenDur; } }); K.fx(S, 1.0);
     return msg('天平已归零复位：称量纸回到台面，请重新调平、放称量纸并去皮。', '');

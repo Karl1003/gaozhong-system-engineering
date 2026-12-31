@@ -21,4 +21,18 @@
     out.push(it(RIM, [0, 0.143, 0], [212, 220, 224], { alpha: 0.65, double: true }));
     return out;
   }, [0, 0.19, 0]);
+  M.screen('balance', function (d, t) {
+    d = d || {};
+    var raw = d.display == null || d.display === '' ? '0.00' : String(d.display);
+    var num = parseFloat(raw), from = parseFloat(d.displayFrom), txt = raw;
+    if (isFinite(num) && isFinite(from) && raw !== String(d.displayFrom)) {
+      var p = M.ease(M.prog(d, t, 'display', 0.9));
+      var v = from + (num - from) * p;
+      txt = (Math.abs(num - v) < 0.005 ? num : v).toFixed(2);
+    }
+    return [
+      { pos: [0.02, 0.0525, 0.1148], size: 0.019, maxW: 0.098, text: txt + ' g', color: [128, 255, 188], align: 'center', glow: true },
+      { pos: [-0.012, 0.0525, 0.1148], size: 0.0075, maxW: 0.03, text: d.leveled ? 'OK' : '!!', color: d.leveled ? [128, 255, 188] : [255, 196, 112], align: 'right', glow: true }
+    ];
+  });
 })();

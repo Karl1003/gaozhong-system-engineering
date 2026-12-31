@@ -74,9 +74,22 @@ test('标签优先级 + 安全区剔除 + labelStats：高优先级先占位，�
 test('真实实验室外壳与细节：房间名牌/出口灯/废液桶/门玻璃/化学挡水边+洗瓶/光学面包板孔阵', () => {
   const chem = worlds.chem, phy = worlds.phy, dots = phy.items.filter(it => it.lod === 2 && it.pos[1] > 0.8 && it.pos[1] < 0.9).length;
   assert(chem.labels.some(l => l.room && /化学/.test(l.text)), '房间名牌'); assert(chem.labels.some(l => /废液/.test(l.text)), '危废桶标签'); assert(chem.labels.some(l => /出入口/.test(l.text)), '出入口标签');
-  assert(chem.items.some(it => it.wall && it.color.join() === '64,214,120'), '安全出口灯'); assert(chem.items.some(it => it.color.join() === '58,72,88'), '门扇'); assert(chem.items.some(it => it.wall && it.color.join() === '114,130,142'), '墙体');
+  assert(chem.items.some(it => it.wall && it.color.join() === '64,214,120'), '安全出口灯'); assert(chem.items.some(it => it.color.join() === '116,136,150'), '门扇'); assert(chem.items.some(it => it.wall && it.color.join() === '228,235,238'), '墙体');
   assert(chem.items.some(it => !it.pick && it.color.join() === '150,158,166'), '化学挡水边'); assert(chem.items.some(it => !it.pick && it.color.join() === '212,220,226'), '洗瓶'); assert(dots >= 40, '光学孔阵 ' + dots);
   const wallN = chem.items.filter(it => it.wall || it.ceil).length; assert(wallN > 200, 'wall/ceil ' + wallN); return '墙顶件 ' + wallN + '，孔阵 ' + dots + ' 点';
+});
+test('第十一轮真实房间：三科各 3 间功能实验室 + 大厅吊牌 + 素色整片地坪（不再棋盘格）+ 边台/试剂架/培养箱', () => {
+  let rooms = 0, floorN = 0, props = 0;
+  WD.SUBJECTS.forEach(s => { const d = WD.LABS[s], w = worlds[s], hall = d.hall; assert(d.rooms.length === 3, s + ' 房间数 ' + d.rooms.length); rooms += 3;
+    assert(w.labels.some(l => l.room && l.text.indexOf(hall) === 0), s + ' 缺大厅吊牌 ' + hall);
+    d.rooms.forEach(r => { assert(w.labels.some(l => l.room && l.text.indexOf(r.name) === 0), s + ' 缺房间名牌 ' + r.name); assert(r.rect[0] >= 0 && r.rect[2] <= 15 && r.rect[1] >= 0 && r.rect[3] <= 11, s + ' 房间越界 ' + r.name); });
+    const fl = w.items.filter(it => Math.abs(it.pos[1] + 0.011) < 0.003); floorN += fl.length;
+    assert(fl.length >= 160 && fl.every(it => it.color.join() === d.floor.join()), s + ' 地坪应素色整片');
+    props += w.items.filter(it => it.room).length; });
+  assert(rooms === 9, '房间合计 ' + rooms); assert(floorN >= 480, '地坪片 ' + floorN);
+  assert(worlds.chem.labels.some(l => /试剂库/.test(l.text)) && worlds.bio.labels.some(l => /无菌操作区/.test(l.text)) && worlds.phy.labels.some(l => /近代物理实验区/.test(l.text)), '房间名称未含真实科研场所');
+  assert(props > 80, '房间室内件 ' + props);
+  return '9 间房（3 科×3）· 地坪整片 ' + floorN + ' 片同色 · 室内件 ' + props + ' 件';
 });
 
 /* ---------- 5b. 真实场景选型（第四轮）：命名、便签场景说明、差异化家具 ---------- */

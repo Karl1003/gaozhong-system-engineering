@@ -10,8 +10,8 @@
 })(typeof window !== 'undefined' ? window : this, function (C) {
   'use strict';
   var WALL_H = 3.0, TABLE_H = 0.85, PLAYER_R = 0.30;
-  /* 真实实验室配色参照：化学环氧树脂深色台面、生物浅色耐腐蚀台面、物理深色光学台面；墙体与地砖提亮但不过曝 */
-  var PAL = { metal: [156, 166, 178], dark: [52, 60, 70], glass: [184, 216, 232], white: [196, 204, 212], wood: [168, 132, 92], red: [200, 52, 44], bench: [192, 202, 210], trim: [150, 158, 168], wall: [114, 130, 142], wallTrim: [70, 82, 92], floorA: [106, 118, 126], floorB: [96, 108, 116], ceilA: [62, 74, 84], ceilB: [56, 68, 78], yellow: [208, 172, 62] };
+  /* 真实实验室配色（第十一轮）：白墙 + 素色浅灰环氧/塑胶地面 + 浅色吊顶；深色只留给台面、暗室与设备 */
+  var PAL = { metal: [156, 166, 178], dark: [52, 60, 70], glass: [196, 222, 236], white: [206, 214, 220], wood: [168, 132, 92], red: [200, 52, 44], bench: [192, 202, 210], trim: [150, 158, 168], wall: [228, 235, 238], wallTrim: [158, 170, 178], floorA: [206, 211, 210], floorB: [206, 211, 210], ceilA: [238, 241, 242], ceilB: [238, 241, 242], yellow: [208, 172, 62], door: [116, 136, 150], frame: [146, 158, 168], cab: [218, 224, 228], cabShelf: [174, 184, 192] };
   var BENCH = { chem: { top: [58, 64, 72], edge: [150, 158, 166], leg: [64, 72, 82], mat: [72, 80, 88] }, bio: { top: [138, 148, 158], edge: [146, 154, 162], leg: [72, 82, 92], mat: [168, 176, 184] }, phy: { top: [54, 62, 72], edge: [152, 160, 170], leg: [60, 68, 78], mat: [32, 38, 46] } };
   var SUBJECTS = ['chem', 'bio', 'phy'];
   /* 真实场景选型（第四轮）：场景名/家具类型按真实高校实验教学中心与科研平台的通称选取，不把每个工位都叫「台」。
@@ -39,11 +39,68 @@
   };
   function sceneOf(subject, kind) { return SCENE[subject + ':' + kind] || SCENE[kind] || null; }
 
+  /* 真实实验室建筑气质（第十一轮，参照高校/科研院所实验室实拍）：
+   * 每个学科是一层实验中心，由多间玻璃隔断实验室 + 公共操作大厅组成；各室有独立归属、墙色、灯光与门牌，
+   * 地面只用整片素色浅灰环氧/塑胶地坪（不再拼小块地砖）。房间矩形沿用 15×11 平面坐标，开口全部朝向公共大厅，
+   * 开口宽度覆盖该室工位正面站位，不挡工位拾取与第一人称观察。 */
+  var LABS = {
+    chem: {
+      hall: '基础化学实验教学中心', wall: [228, 235, 238], floor: [206, 211, 210], ceil: [238, 241, 242],
+      sign: [7.5, 2.56, 4.15], tower: [48, 168, 158],
+      rooms: [
+        { id: 'synth', name: '有机合成室', base: '有机合成研究组', rect: [0, 0, 5.2, 2.9], open: [2.3, 4.5], wall: [234, 236, 230], frame: [208, 214, 208], signColor: [34, 78, 74], tint: [48, 168, 158], glass: [188, 214, 208] },
+        { id: 'analysis', name: '定量分析室', base: '公共仪器平台', rect: [9.8, 0, 15, 2.9], open: [10.5, 12.6], wall: [228, 234, 240], frame: [198, 208, 218], signColor: [30, 64, 96], tint: [78, 146, 224], glass: [184, 212, 230] },
+        { id: 'store', name: '试剂库', base: '危化品暂存间', rect: [0, 3.7, 2.9, 6.7], open: [0.9, 2.3], wall: [228, 232, 224], frame: [204, 208, 196], signColor: [92, 74, 30], tint: [206, 170, 64], glass: [214, 214, 196] }
+      ],
+      fixtures: [
+        { x: 3.4, z: 4.0, w: 2.0, d: 0.24, c: [248, 248, 244] }, { x: 11.6, z: 4.0, w: 2.0, d: 0.24, c: [248, 248, 244] },
+        { x: 7.5, z: 7.3, w: 2.4, d: 0.26, c: [248, 248, 244] }, { x: 2.6, z: 1.35, w: 1.4, d: 0.22, c: [246, 248, 242] },
+        { x: 12.4, z: 1.5, w: 1.6, d: 0.22, c: [240, 246, 250] }, { x: 1.45, z: 5.2, w: 0.9, d: 0.2, c: [246, 242, 226] }
+      ],
+      points: [{ x: 7.5, z: 7.3, i: 0.40, k: 0.24 }, { x: 3.2, z: 4.4, i: 0.36, k: 0.26 }, { x: 11.8, z: 4.4, i: 0.36, k: 0.26 }, { x: 2.7, z: 1.6, i: 0.34, k: 0.30 }, { x: 12.4, z: 1.7, i: 0.34, k: 0.30 }]
+    },
+    bio: {
+      hall: '生命科学实验教学中心', wall: [230, 238, 236], floor: [206, 212, 210], ceil: [238, 242, 241],
+      sign: [7.5, 2.56, 4.85], tower: [76, 190, 128],
+      rooms: [
+        { id: 'wash', name: '洗消间', base: '清洗灭菌室', rect: [0, 0, 4.9, 2.9], open: [2.2, 4.4], wall: [224, 234, 236], frame: [190, 208, 212], signColor: [26, 72, 80], tint: [64, 176, 150], glass: [188, 218, 218], win: 'frost' },
+        { id: 'micro', name: '显微镜室', base: '形态学实验室', rect: [5.3, 0, 9.3, 4.3], open: [6.3, 8.7], wall: [188, 196, 204], frame: [150, 162, 174], signColor: [26, 42, 56], tint: [64, 170, 168], glass: [176, 198, 208], win: 'blind' },
+        { id: 'culture', name: '无菌操作区', base: 'BSL-2 无菌室', rect: [9.6, 0, 15, 3.2], open: [10.3, 13.1], wall: [230, 240, 234], frame: [190, 210, 200], signColor: [26, 76, 54], tint: [76, 190, 128], glass: [192, 222, 208], win: 'frost' }
+      ],
+      fixtures: [
+        { x: 3.6, z: 5.2, w: 2.0, d: 0.24, c: [246, 248, 244] }, { x: 11.4, z: 5.2, w: 2.0, d: 0.24, c: [246, 248, 244] },
+        { x: 7.5, z: 7.6, w: 2.4, d: 0.26, c: [246, 248, 244] }, { x: 2.5, z: 1.35, w: 1.3, d: 0.22, c: [236, 246, 244] },
+        { x: 7.3, z: 2.1, w: 1.3, d: 0.2, c: [148, 160, 174] }, { x: 12.4, z: 1.5, w: 1.6, d: 0.22, c: [236, 248, 236] }
+      ],
+      points: [{ x: 7.5, z: 7.0, i: 0.38, k: 0.24 }, { x: 11.6, z: 7.2, i: 0.34, k: 0.26 }, { x: 2.6, z: 1.6, i: 0.32, k: 0.30 }, { x: 7.3, z: 2.4, i: 0.18, k: 0.34 }, { x: 12.4, z: 1.7, i: 0.32, k: 0.30 }]
+    },
+    phy: {
+      hall: '高校物理实验教学中心', wall: [230, 236, 238], floor: [202, 207, 212], ceil: [238, 241, 242],
+      sign: [7.5, 2.56, 4.15], tower: [88, 156, 236],
+      rooms: [
+        { id: 'optics', name: '光学实验室', base: '光电实验中心', rect: [5.4, 0, 9.6, 3.0], open: [6.3, 8.7], wall: [112, 122, 136], frame: [92, 102, 116], signColor: [24, 32, 46], tint: [232, 172, 80], glass: [148, 164, 180], glassAlpha: 0.26, win: 'dark', dark: true },
+        { id: 'elec', name: '电磁学实验室', base: '电工电子实验中心', rect: [9.9, 0, 15, 3.4], open: [10.2, 12.6], wall: [228, 235, 240], frame: [202, 212, 222], signColor: [28, 58, 94], tint: [88, 156, 236], glass: [186, 214, 232] },
+        { id: 'modern', name: '近代物理实验区', base: '应用物理研究所', rect: [10.4, 4.5, 15, 7.3], open: [11.0, 13.4], wall: [92, 98, 112], frame: [78, 86, 100], signColor: [22, 26, 40], tint: [150, 132, 222], glass: [140, 150, 172], glassAlpha: 0.25, win: 'dark', dark: true }
+      ],
+      fixtures: [
+        { x: 3.6, z: 7.0, w: 2.0, d: 0.24, c: [248, 248, 244] }, { x: 7.4, z: 7.4, w: 2.2, d: 0.26, c: [248, 248, 244] },
+        { x: 11.4, z: 6.2, w: 1.8, d: 0.24, c: [248, 248, 244] }, { x: 7.5, z: 1.4, w: 1.2, d: 0.2, c: [104, 120, 148] },
+        { x: 12.5, z: 1.6, w: 1.6, d: 0.22, c: [240, 246, 250] }, { x: 12.6, z: 5.9, w: 1.2, d: 0.2, c: [112, 104, 138] }
+      ],
+      points: [{ x: 7.5, z: 6.8, i: 0.40, k: 0.24 }, { x: 3.4, z: 6.0, i: 0.34, k: 0.26 }, { x: 11.4, z: 7.0, i: 0.34, k: 0.26 }, { x: 12.4, z: 1.7, i: 0.32, k: 0.30 }, { x: 7.2, z: 1.8, i: 0.14, k: 0.34 }]
+    }
+  };
+  function labRoomAt(design, x, z) {
+    for (var i = 0; i < design.rooms.length; i++) { var r = design.rooms[i].rect; if (x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3]) return design.rooms[i]; }
+    return null;
+  }
+
   function build(subject, FD, D, Notes) {
     FD = FD || (typeof window !== 'undefined' && window.FullLabFPData); Notes = Notes || (typeof window !== 'undefined' && window.FullLab3DNotes) || { get: function () { return null; } };
     var def = FD.subjects[subject]; if (!def) return null;
-    var w = { subject: subject, def: def, items: [], colliders: [], labels: [], dyn: {}, stations: [], bounds: { minX: 0.5, maxX: 14.5, minZ: 0.5, maxZ: 10.5 }, fog: { color: [7, 20, 28], near: 5, far: 30 } };
-    w.lights = { ambient: 0.40, dir: [{ dir: C.norm([0.25, 1, 0.35]), i: 0.60 }], point: def.lights.map(function (L) { return { pos: [L.x, 2.8, L.y], i: 0.95, k: 0.16 }; }) };
+    var design = LABS[subject] || LABS.chem;
+    var w = { subject: subject, def: def, design: design, rooms: design.rooms, items: [], colliders: [], labels: [], dyn: {}, stations: [], bounds: { minX: 0.5, maxX: 14.5, minZ: 0.5, maxZ: 10.5 }, fog: { color: [206, 216, 222], near: 10, far: 40 }, bg: '#c9d5dc' };
+    w.lights = { ambient: 0.60, dir: [{ dir: C.norm([0.30, 1, 0.42]), i: 0.34 }], point: design.points.map(function (L) { return { pos: [L.x, 2.72, L.z], i: L.i, k: L.k }; }) };
     buildShell(w, def, subject, FD);
     buildTerminal(w);
     def.stations.forEach(function (st) {
@@ -83,37 +140,44 @@
   function Bx(w, x, y, z, wd, h, d, color, o) { return add(w, C.box(wd, h, d), [x, y, z], color, o); }
   function Cy(w, x, y, z, r1, r2, h, color, o, n) { return add(w, C.cylinder(r1, r2, h, n || 10), [x, y, z], color, o); }
   function buildShell(w, def, subject, FD) {
-    var g = def.walls, x, y, i, col = FD.colors[subject].accent, wStart = w.items.length;
-    for (x = 0; x < 15; x++) { wallCell(w, x + 0.5, 0, g.top[x], 0, col, subject); wallCell(w, x + 0.5, 11, g.bottom[x], 1, col, subject); }
-    for (y = 1; y < 11; y++) { wallCell(w, 0, y + 0.5, g.left[y], 2, col, subject); wallCell(w, 15, y + 0.5, g.right[y], 3, col, subject); }
-    for (i = wStart; i < w.items.length; i++) w.items[i].wall = true;
-    /* 房间主题色腰线（四墙内侧，细线低亮；压在内墙饰面之前） */
-    Bx(w, 7.5, 2.34, 0.215, 14.7, 0.045, 0.02, col, { emissive: 0.38, wall: true });
-    Bx(w, 7.5, 2.34, 10.785, 14.7, 0.045, 0.02, col, { emissive: 0.38, wall: true });
-    Bx(w, 0.215, 2.34, 5.5, 0.02, 0.045, 10.7, col, { emissive: 0.38, wall: true });
-    Bx(w, 14.785, 2.34, 5.5, 0.02, 0.045, 10.7, col, { emissive: 0.38, wall: true });
-    w.colliders.push({ min: [-1, 0, -1], max: [16, WALL_H, 0.12] }, { min: [-1, 0, 10.88], max: [16, WALL_H, 12] }, { min: [-1, 0, -1], max: [0.12, WALL_H, 12] }, { min: [14.88, 0, -1], max: [16, WALL_H, 12] });
-    for (y = 0; y < 11; y++) for (x = 0; x < 15; x++) {
-      var alt = ((x + y) & 1) === 0, base = alt ? PAL.floorA : PAL.floorB, near = nearestStation(def.stations, x + 0.5, y + 0.5), c = base;
-      if (near && near.d < 2.4) { var t = FD.zoneTints[near.i % FD.zoneTints.length], k = 0.18 * (1 - near.d / 2.8); c = [base[0] * (1 - k) + t[0] * k, base[1] * (1 - k) + t[1] * k, base[2] * (1 - k) + t[2] * k]; }
-      Bx(w, x + 0.5, -0.011, y + 0.5, 1.01, 0.02, 1.01, c);
-      Bx(w, x + 0.5, WALL_H + 0.01, y + 0.5, 1.01, 0.02, 1.01, alt ? PAL.ceilA : PAL.ceilB, { lod: 2, ceil: true });
+    var g = def.walls, x, y, i, design = w.design, col = FD.colors[subject].accent, wStart = w.items.length;
+    for (x = 0; x < 15; x++) {
+      wallCell(w, x + 0.5, 0, g.top[x], 0, col, subject, labRoomAt(design, x + 0.5, 0.1), design.wall);
+      wallCell(w, x + 0.5, 11, g.bottom[x], 1, col, subject, null, design.wall);
     }
-    /* 通道安全标线（两条黄色边线，从入口到中央走道）+ 入口地垫 */
-    [6.15, 8.85].forEach(function (ax) { Bx(w, ax, 0.006, 8.45, 0.07, 0.012, 4.4, PAL.yellow); });
-    Bx(w, 7.5, 0.009, 10.15, 1.2, 0.018, 0.72, [70, 78, 88]);
-    /* 墙边废液 / 危废分类桶（右后角，颜色区分） */
+    for (y = 1; y < 11; y++) {
+      var lt = g.left[y], rt = g.right[y]; if (lt === 4 && y > 7.6 && y < 10.6) lt = 1; if (rt === 4 && y > 7.6 && y < 10.6) rt = 1;
+      wallCell(w, 0, y + 0.5, lt, 2, col, subject, labRoomAt(design, 0.1, y + 0.5), design.wall); wallCell(w, 15, y + 0.5, rt, 3, col, subject, labRoomAt(design, 14.9, y + 0.5), design.wall);
+    }
+    for (i = wStart; i < w.items.length; i++) w.items[i].wall = true;
+    w.colliders.push({ min: [-1, 0, -1], max: [16, WALL_H, 0.12] }, { min: [-1, 0, 10.88], max: [16, WALL_H, 12] }, { min: [-1, 0, -1], max: [0.12, WALL_H, 12] }, { min: [14.88, 0, -1], max: [16, WALL_H, 12] });
+    addTrunking(w);
+    /* 地面：整片素色浅灰环氧/塑胶地坪。绘制仍按 1m 网格分块（避免画家算法大面遮挡），但所有块同色无缝，不再棋盘拼花、不按工位染色、无黄色通道线 */
+    for (y = 0; y < 11; y++) for (x = 0; x < 15; x++) {
+      Bx(w, x + 0.5, -0.011, y + 0.5, 1.004, 0.02, 1.004, design.floor, { emissive: 1 });
+      Bx(w, x + 0.5, WALL_H + 0.01, y + 0.5, 1.004, 0.02, 1.004, design.ceil, { lod: 2, ceil: true, emissive: 1 });
+    }
+    /* 入口地垫（唯一地面附着物） */
+    Bx(w, 7.5, 0.009, 10.15, 1.2, 0.018, 0.72, [84, 94, 102]);
+    /* 墙边废液 / 危废分类桶 */
     [[9.55, [208, 168, 48]], [9.98, [66, 116, 186]]].forEach(function (b) { Cy(w, b[0], 0.21, 10.5, 0.14, 0.13, 0.42, b[1], null, 12); Cy(w, b[0], 0.43, 10.5, 0.145, 0.145, 0.03, [46, 54, 62], null, 12); });
     w.labels.push({ p: [9.76, 0.62, 10.42], text: '废液 · 危废分类', size: 10, color: '#d7e6ea', bg: 'rgba(6,18,26,0.6)', maxDist: 6, prio: 0 });
     /* 左墙气瓶（固定架内两只） */
     [[8.25, [122, 132, 142]], [8.58, [86, 124, 148]]].forEach(function (gb) { Cy(w, 0.36, 0.55, gb[0], 0.105, 0.105, 1.1, gb[1], { spec: 0.35 }, 10); Cy(w, 0.36, 1.13, gb[0], 0.04, 0.03, 0.08, PAL.metal, null, 8); });
     Bx(w, 0.22, 0.72, 8.42, 0.04, 0.05, 0.62, [70, 80, 92]);
-    /* 分科真实场景要素（地面减振/防静电垫、标牌色块；不新增文字标签以免俯瞰压叠） */
-    if (subject === 'phy') {
-      Bx(w, 7.5, 0.008, 1.8, 2.25, 0.014, 1.2, [40, 46, 56], { pick: null });
-      Bx(w, 11.3, 0.008, 2.85, 1.7, 0.016, 0.55, [56, 74, 94], { pick: null });
-      Bx(w, 4.4, 0.008, 4.05, 1.6, 0.014, 0.5, [52, 60, 72], { pick: null });
-    }
+    /* 多间玻璃隔断实验室：每室独立墙色、门牌、归属与推拉门 */
+    design.rooms.forEach(function (room) { buildRoom(w, room, design); });
+    /* 主大厅吊牌（实验中心 + 学科实验区，避开原后墙被房间遮挡的位置） */
+    addHallSign(w, design, def);
+    /* 顶灯（线性 LED 灯盘 + 铝边框；暗室只有低亮冷色/紫色灯盘） */
+    design.fixtures.forEach(function (L) {
+      Bx(w, L.x, WALL_H - 0.03, L.z, L.w, 0.05, L.d, L.c, { emissive: 1, ceil: true });
+      Bx(w, L.x, WALL_H - 0.06, L.z, L.w + 0.07, 0.02, L.d + 0.07, [150, 160, 168], { ceil: true });
+    });
+    /* 吊顶明装线槽桥架（主大厅，工业感但克制） */
+    Bx(w, 7.5, 2.9, 6.25, 12.4, 0.05, 0.16, [184, 194, 201], { ceil: true, wall: true });
+    [1.6, 5.0, 8.6, 12.4].forEach(function (hx) { Bx(w, hx, 2.93, 6.25, 0.025, 0.12, 0.025, [150, 160, 168], { ceil: true, wall: true, lod: 1 }); });
+    /* 分科固定设施：BSL-2 标牌 / 化学安全信息牌 / 生物安全柜与通风柜由工位生成 */
     if (subject === 'bio') {
       Bx(w, 10.55, 1.96, 0.26, 0.54, 0.32, 0.03, [224, 190, 60], { wall: true, pick: null });
       Bx(w, 10.55, 2.02, 0.285, 0.36, 0.07, 0.02, [30, 36, 44], { wall: true, pick: null, lod: 1 });
@@ -124,60 +188,216 @@
       Bx(w, 8.66, 1.78, 10.73, 0.42, 0.06, 0.02, [220, 228, 234], { wall: true, pick: null, lod: 1 });
       Bx(w, 8.66, 1.56, 10.73, 0.42, 0.3, 0.02, [176, 198, 210], { wall: true, pick: null, lod: 1 });
     }
-    def.lights.forEach(function (L) {
-      Bx(w, L.x, WALL_H - 0.03, L.y, L.w, 0.06, L.d, [255, 238, 214], { emissive: 1, ceil: true });
-      Bx(w, L.x, WALL_H - 0.065, L.y, L.w + 0.06, 0.02, L.d + 0.06, [128, 138, 148], { ceil: true });
+    addLabProps(w, subject, design);
+  }
+  /* 墙边明装线槽 + 插座面板（实验室真实配电设施，不是装饰腰线） */
+  function addTrunking(w) {
+    var c = [184, 194, 201];
+    Bx(w, 7.5, 1.05, 10.81, 13.4, 0.07, 0.035, c, { wall: true });
+    Bx(w, 0.13, 1.05, 8.85, 0.035, 0.07, 3.2, c, { wall: true });
+    Bx(w, 14.87, 1.05, 9.0, 0.035, 0.07, 3.0, c, { wall: true });
+    [2.0, 4.2, 6.4, 8.6, 10.8, 13.0].forEach(function (sx) {
+      Bx(w, sx, 1.05, 10.785, 0.11, 0.075, 0.02, [236, 240, 240], { wall: true, pick: null }); Bx(w, sx, 1.05, 10.772, 0.045, 0.035, 0.012, [70, 80, 90], { wall: true, pick: null, lod: 1 });
     });
-    /* 房间名牌：吊顶下沿墙灯箱 + 文字（偏右避开中央台读数堆叠） */
-    Bx(w, 11.1, 2.87, 0.22, 4.6, 0.24, 0.04, [18, 32, 42], { emissive: 0.2, wall: true });
-    Bx(w, 11.1, 2.745, 0.22, 4.6, 0.018, 0.05, [170, 180, 190], { wall: true });
-    w.labels.push({ p: [11.1, 2.79, 0.27], text: def.name + ' · ' + def.kicker, size: 14, color: '#d9f3f1', bg: 'rgba(0,0,0,0)', maxDist: 20, prio: 0, room: true });
+    [7.4, 9.4].forEach(function (sz) { Bx(w, 0.108, 1.05, sz, 0.02, 0.075, 0.11, [236, 240, 240], { wall: true, pick: null }); });
+  }
+  function addCollider(w, minx, maxx, minz, maxz) { w.colliders.push({ min: [minx, 0, minz], max: [maxx, WALL_H, maxz] }); }
+  /* 玻璃隔断：下部白色铝/木饰面矮墙 + 通透玻璃 + 铝合金边框与立柱；带碰撞 */
+  function addPart(w, axis, fixed, a, b, room) {
+    if (b - a < 0.08) return;
+    var c = (a + b) / 2, L = b - a, fr = room.frame, th = 0.11, ga = room.glassAlpha != null ? room.glassAlpha : 0.22;
+    if (axis === 'x') {
+      Bx(w, c, 0.47, fixed, L, 0.94, th, fr, { wall: true }); Bx(w, c, 2.71, fixed, L, 0.17, th + 0.03, fr, { wall: true });
+      Bx(w, c, 1.78, fixed, L, 1.62, 0.032, room.glass, { alpha: ga, double: true, spec: 0.35, wall: true }); Bx(w, c, 0.955, fixed, L, 0.04, 0.085, [154, 164, 172], { wall: true });
+      [a + 0.035, b - 0.035].forEach(function (px) { Bx(w, px, 1.36, fixed, 0.07, 2.72, th + 0.035, fr, { wall: true, spec: 0.2 }); });
+      addCollider(w, a, b, fixed - 0.07, fixed + 0.07);
+    } else {
+      Bx(w, fixed, 0.47, c, th, 0.94, L, fr, { wall: true }); Bx(w, fixed, 2.71, c, th + 0.03, 0.17, L, fr, { wall: true });
+      Bx(w, fixed, 1.78, c, 0.032, 1.62, L, room.glass, { alpha: ga, double: true, spec: 0.35, wall: true }); Bx(w, fixed, 0.955, c, 0.085, 0.04, L, [154, 164, 172], { wall: true });
+      [a + 0.035, b - 0.035].forEach(function (pz) { Bx(w, fixed, 1.36, pz, th + 0.035, 2.72, 0.07, fr, { wall: true, spec: 0.2 }); });
+      addCollider(w, fixed - 0.07, fixed + 0.07, a, b);
+    }
+  }
+  function buildRoom(w, room, design) {
+    var r = room.rect, x0 = r[0], z0 = r[1], x1 = r[2], z1 = r[3], op = room.open, cx = (op[0] + op[1]) / 2;
+    if (z0 > 0.2) addPart(w, 'x', z0, x0, x1, room);
+    if (x0 > 0.2) addPart(w, 'z', x0, z0, z1, room);
+    if (x1 < 14.75) addPart(w, 'z', x1, z0, z1, room);
+    if (op[0] - x0 > 0.12) addPart(w, 'x', z1, x0, op[0], room);
+    if (x1 - op[1] > 0.12) addPart(w, 'x', z1, op[1], x1, room);
+    /* 门洞过梁 + 门楣挂牌 */
+    Bx(w, cx, 2.71, z1, op[1] - op[0], 0.17, 0.11, room.frame, { wall: true });
+    var pw = Math.min(op[1] - op[0] - 0.22, 2.65);
+    Bx(w, cx, 2.73, z1 + 0.068, pw, 0.21, 0.06, room.signColor, { wall: true });
+    Bx(w, cx, 2.612, z1 + 0.10, pw, 0.022, 0.012, room.tint, { wall: true, emissive: 0.35 });
+    w.labels.push({ p: [cx, 2.73, z1 + 0.12], text: room.name + ' · ' + room.base, size: 10.5, color: '#eef7f6', bg: 'rgba(8,24,30,0.66)', maxDist: 13, prio: 0, room: true });
+    /* 门洞地面金属压条与停靠在一侧的玻璃推拉门扇 */
+    Bx(w, cx, 0.007, z1, op[1] - op[0] - 0.06, 0.008, 0.06, [168, 178, 186], { pick: null });
+    Bx(w, cx, 2.54, z1 - 0.07, op[1] - op[0], 0.045, 0.055, [158, 168, 178], { wall: true });
+    var dw = Math.min(0.86, Math.max(0.42, op[0] - x0 - 0.08)), dx1 = op[0] - 0.05, dx0 = dx1 - dw;
+    Bx(w, (dx0 + dx1) / 2, 1.28, z1 - 0.07, dw, 2.45, 0.028, room.glass, { alpha: room.glassAlpha != null ? room.glassAlpha : 0.22, double: true, spec: 0.35, wall: true });
+    [dx0 + 0.025, dx1 - 0.025].forEach(function (ex) { Bx(w, ex, 1.28, z1 - 0.07, 0.05, 2.45, 0.045, [164, 174, 182], { wall: true }); });
+    Bx(w, dx1 - 0.11, 1.12, z1 - 0.043, 0.028, 0.24, 0.03, [190, 198, 204], { wall: true, spec: 0.35 });
+  }
+  function addHallSign(w, design, def) {
+    var s = design.sign, x = s[0], y = s[1], z = s[2], hgt = WALL_H - y - 0.17;
+    Bx(w, x, y, z, 3.75, 0.34, 0.06, [28, 44, 54], { wall: true });
+    Bx(w, x, y - 0.157, z + 0.006, 3.75, 0.03, 0.07, design.tower, { wall: true, emissive: 0.3 });
+    [-1.56, 1.56].forEach(function (dx) { Bx(w, x + dx, y + 0.17 + hgt / 2, z, 0.026, hgt, 0.026, [130, 142, 154], { wall: true }); });
+    w.labels.push({ p: [x, y, z + 0.06], text: design.hall + ' · ' + def.name, size: 12.5, color: '#eef7f5', bg: 'rgba(8,24,30,0.68)', maxDist: 19, prio: 0, room: true });
+  }
+  function addStool(w, x, z, seat) {
+    Cy(w, x, 0.46, z, 0.17, 0.15, 0.045, seat || [62, 78, 88], null, 12); Cy(w, x, 0.245, z, 0.022, 0.024, 0.39, [148, 158, 168], { spec: 0.35 }, 8); Cy(w, x, 0.03, z, 0.19, 0.16, 0.035, [76, 86, 96], null, 12);
+  }
+  function addCabinet(w, x, z, wd, dp, h, body, face, o) {
+    o = o || {};
+    Bx(w, x, 0.05, z, wd - 0.04, 0.1, dp - 0.04, [104, 114, 122], { pick: null });
+    Bx(w, x, 0.1 + (h - 0.1) / 2, z, wd, h - 0.1, dp, body, { pick: null }); Bx(w, x, h + 0.015, z, wd + 0.03, 0.03, dp + 0.03, o.top || [162, 172, 180], { pick: null });
+    if (face === 'south') {
+      Bx(w, x, h * 0.55, z + dp / 2 + 0.008, 0.014, h * 0.56, 0.012, [140, 150, 158], { lod: 1, pick: null });
+      [-1, 0, 1].forEach(function (q) { Bx(w, x + q * wd * 0.33, h * 0.86, z + dp / 2 + 0.007, wd * 0.26, 0.014, 0.01, [176, 186, 194], { lod: 1, pick: null }); });
+      [-1, 1].forEach(function (q) { Bx(w, x + q * wd * 0.17, h * 0.58, z + dp / 2 + 0.022, 0.10, 0.018, 0.024, [190, 198, 206], { lod: 1, spec: 0.4, pick: null }); });
+    } else {
+      var sg = face === 'west' ? -1 : 1; Bx(w, x + sg * (wd / 2 + 0.008), h * 0.55, z, 0.012, h * 0.56, 0.014, [140, 150, 158], { lod: 1, pick: null });
+      [-1, 1].forEach(function (q) { Bx(w, x + sg * (wd / 2 + 0.022), h * 0.58, z + q * dp * 0.18, 0.024, 0.018, 0.10, [190, 198, 206], { lod: 1, spec: 0.4, pick: null }); });
+    }
+  }
+  /* 墙上层架与试剂瓶（挂在侧墙，wall 标记随俯瞰隐藏） */
+  function addWallShelfAt(w, cx, z, len, y, dep, bottles, faceSign) {
+    Bx(w, cx, y, z, dep, 0.035, len, [226, 232, 234], { wall: true, pick: null }); Bx(w, cx + faceSign * (dep / 2), y - 0.05, z, 0.035, 0.06, len, [154, 164, 172], { wall: true, lod: 1, pick: null });
+    [z - len / 2 + 0.12, z + len / 2 - 0.12].forEach(function (bz) { Bx(w, cx - faceSign * dep * 0.18, y - 0.1, bz, dep * 0.6, 0.16, 0.035, [146, 156, 166], { wall: true, lod: 1, pick: null }); });
+    bottles.forEach(function (b, i) {
+      var bz = z - len / 2 + 0.15 + i * (len - 0.3) / Math.max(1, bottles.length - 1), br = b[1] || 0.04, bh = b[2] || 0.12;
+      Cy(w, cx + (b[3] || 0), y + 0.018 + bh / 2, bz, br, br, bh, b[0], { wall: true, spec: 0.25, lod: 1, pick: null }, 8);
+      Cy(w, cx + (b[3] || 0), y + 0.018 + bh + 0.018, bz, br * 0.45, br * 0.45, 0.04, [58, 66, 74], { wall: true, lod: 1, pick: null }, 6);
+    });
+  }
+  function addBoard(w, orient, x, y, z, width, height, tint) {
+    if (orient === 'x') {
+      Bx(w, x, y, z, 0.035, height + 0.08, width + 0.08, [146, 158, 168], { wall: true }); Bx(w, x + 0.024, y, z, 0.015, height, width, [242, 245, 243], { wall: true, emissive: 0.22 });
+      [[-0.26, 0.56, [64, 116, 178]], [-0.08, 0.42, [190, 70, 62]], [0.09, 0.5, [64, 142, 110]], [0.25, 0.32, [80, 90, 100]]].forEach(function (ln) { Bx(w, x + 0.036, y + ln[0] * height, z - 0.08, 0.006, 0.018, width * ln[1], ln[2], { wall: true, lod: 1, emissive: 0.18 }); });
+      Bx(w, x + 0.05, y - height * 0.45, z, 0.05, 0.022, width * 0.55, [178, 188, 196], { wall: true, lod: 1 });
+    } else {
+      Bx(w, x, y, z, width + 0.08, height + 0.08, 0.035, [146, 158, 168], { wall: true }); Bx(w, x, y, z - 0.024, width, height, 0.015, [242, 245, 243], { wall: true, emissive: 0.22 });
+      Bx(w, x, y + height * 0.42, z - 0.036, width * 0.9, 0.028, 0.006, tint, { wall: true, lod: 1, emissive: 0.2 });
+      [[-0.16, 0.68], [-0.02, 0.52], [0.12, 0.58], [0.26, 0.36]].forEach(function (ln, i) { Bx(w, x - width * 0.37 + width * ln[1] * 0.5, y + height * ln[0], z - 0.036, width * ln[1], 0.018, 0.006, i % 2 ? [96, 108, 118] : [66, 118, 178], { wall: true, lod: 1, emissive: 0.15 }); });
+      Bx(w, x, y - height * 0.45, z - 0.05, width * 0.55, 0.022, 0.05, [178, 188, 196], { wall: true, lod: 1 });
+    }
+  }
+  /* 墙边实验边台（带水槽/试剂托盘/器材箱），真实实验室沿墙操作面 */
+  function addSideCounter(w, side, z, len, dep, topCol, bodyCol, subject, sinkDz) {
+    var cx = side === 'left' ? 0.16 + dep / 2 : 14.84 - dep / 2, sg = side === 'left' ? 1 : -1;
+    Bx(w, cx - sg * 0.02, 0.045, z, dep - 0.08, 0.09, len - 0.08, [100, 110, 118], { pick: null }); Bx(w, cx, 0.46, z, dep, 0.74, len, bodyCol, { pick: null });
+    Bx(w, cx, 0.86, z, dep + 0.04, 0.05, len + 0.04, topCol, { pick: null });
+    var fx = cx + sg * (dep / 2 + 0.008);
+    [-len * 0.30, 0, len * 0.30].forEach(function (dz) { Bx(w, fx, 0.52, z + dz, 0.012, 0.62, 0.012, [146, 156, 164], { lod: 1, pick: null }); }); [-len * 0.15, len * 0.15].forEach(function (hz) { Bx(w, fx + sg * 0.01, 0.69, z + hz, 0.02, 0.02, 0.12, [192, 200, 208], { lod: 1, spec: 0.4, pick: null }); });
+    if (sinkDz != null) {
+      var sz = z + sinkDz, wx = side === 'left' ? 0.16 : 14.84;
+      Bx(w, cx, 0.889, sz, dep * 0.58, 0.012, 0.46, [178, 188, 196], { pick: null, spec: 0.35 }); Bx(w, cx, 0.897, sz, dep * 0.50, 0.004, 0.36, [92, 104, 114], { pick: null });
+      Cy(w, wx - sg * 0.02, 1.0, sz, 0.014, 0.014, 0.24, [160, 170, 180], { spec: 0.4, pick: null }, 8); Cy(w, wx - sg * 0.02 + sg * 0.11, 1.11, sz, 0.014, 0.012, 0.22, [160, 170, 180], { rot: [0, 0, 90], spec: 0.4, pick: null }, 8);
+    }
+    var tx = cx + sg * 0.02, tz = z - len * 0.26;
+    if (subject === 'chem') {
+      Bx(w, tx, 0.895, tz, dep * 0.55, 0.018, 0.62, [204, 212, 218], { lod: 1, pick: null });
+      [[[176, 124, 64], 0.05, 0.17, -0.18], [[92, 132, 186], 0.042, 0.13, 0.0], [[214, 220, 224], 0.048, 0.16, 0.09], [[206, 186, 110], 0.04, 0.12, 0.19]].forEach(function (b) { Cy(w, tx, 0.904 + b[2] / 2, tz + b[3], b[1], b[1], b[2], b[0], { spec: 0.3, lod: 1, pick: null }, 8); });
+    } else if (subject === 'bio') {
+      Bx(w, tx, 0.895, tz, dep * 0.55, 0.018, 0.62, [226, 232, 232], { lod: 1, pick: null });
+      [[[214, 222, 226], 0.045, 0.17, -0.16], [[170, 126, 72], 0.04, 0.14, -0.02], [[196, 214, 204], 0.036, 0.12, 0.11], [[210, 216, 220], 0.03, 0.15, 0.19]].forEach(function (b) { Cy(w, tx, 0.904 + b[2] / 2, tz + b[3], b[1], b[1], b[2], b[0], { spec: 0.3, lod: 1, pick: null }, 8); });
+      Bx(w, tx, 0.93, tz - 0.02, 0.05, 0.05, 0.34, [120, 184, 164], { alpha: 0.75, double: true, lod: 1, pick: null });
+    } else {
+      Bx(w, tx, 0.925, tz - 0.12, dep * 0.42, 0.11, 0.34, [92, 102, 114], { lod: 1, pick: null, spec: 0.25 }); Bx(w, tx, 0.925, tz + 0.24, dep * 0.36, 0.09, 0.28, [72, 82, 94], { lod: 1, pick: null, spec: 0.25 });
+      Cy(w, tx, 0.918, tz + 0.06, 0.09, 0.09, 0.035, [36, 40, 48], { rot: [90, 0, 0], lod: 1, pick: null }, 10);
+    }
+  }
+  function addIncubator(w, x, z, wd, dp, h) {
+    Bx(w, x, 0.05, z, wd - 0.04, 0.1, dp - 0.04, [100, 110, 118], { pick: null }); Bx(w, x, 0.1 + (h - 0.1) / 2, z, wd, h - 0.1, dp, [224, 230, 232], { pick: null });
+    Bx(w, x, h + 0.012, z, wd + 0.02, 0.025, dp + 0.02, [166, 176, 184], { pick: null }); Bx(w, x, h * 0.61, z + dp / 2 + 0.008, wd * 0.72, h * 0.32, 0.014, [176, 204, 210], { alpha: 0.55, double: true, spec: 0.3, lod: 1, pick: null });
+    Bx(w, x, h * 0.84, z + dp / 2 + 0.012, wd * 0.34, 0.07, 0.012, [38, 62, 54], { emissive: 0.55, lod: 1, pick: null }); Bx(w, x, h * 0.84, z + dp / 2 + 0.019, wd * 0.16, 0.028, 0.006, [112, 224, 172], { emissive: 0.85, lod: 1, pick: null });
+    Bx(w, x + wd * 0.36, h * 0.55, z + dp / 2 + 0.026, 0.025, h * 0.18, 0.03, [186, 194, 202], { lod: 1, spec: 0.4, pick: null });
+  }
+  function addLabProps(w, subject, design) {
+    var n0 = w.items.length;
+    if (subject === 'chem') {
+      addCabinet(w, 0.58, 0.62, 0.66, 0.56, 1.88, [210, 218, 222], 'south'); addCollider(w, 0.25, 0.91, 0.34, 0.90);
+      addCabinet(w, 14.46, 0.62, 0.66, 0.56, 1.88, [216, 222, 226], 'south'); addCollider(w, 14.13, 14.79, 0.34, 0.90);
+      addWallShelfAt(w, 0.42, 1.65, 1.25, 1.52, 0.30, [[[176, 124, 64], 0.045, 0.14], [[196, 204, 212], 0.05, 0.18], [[86, 132, 184], 0.038, 0.12], [[206, 180, 110], 0.04, 0.15]], 1);
+      addWallShelfAt(w, 0.40, 7.42, 1.0, 1.5, 0.28, [[[196, 204, 212], 0.05, 0.16], [[64, 120, 176], 0.035, 0.12], [[176, 124, 64], 0.04, 0.14]], 1);
+      addSideCounter(w, 'right', 9.3, 2.0, 0.62, [58, 64, 72], [226, 232, 235], 'chem', 0.38); addCollider(w, 14.16, 14.88, 8.24, 10.36);
+      addStool(w, 6.85, 5.98, [56, 96, 104]); addStool(w, 8.15, 5.98, [56, 96, 104]);
+      addBoard(w, 'x', 0.135, 1.86, 9.2, 1.15, 0.72, design.tower);
+    } else if (subject === 'bio') {
+      addWallShelfAt(w, 0.42, 4.0, 1.55, 1.66, 0.30, [[[170, 126, 72], 0.045, 0.14], [[204, 212, 218], 0.05, 0.17], [[98, 150, 126], 0.038, 0.12], [[186, 198, 206], 0.04, 0.13]], 1);
+      addWallShelfAt(w, 5.52, 1.55, 1.15, 1.78, 0.24, [[[210, 216, 220], 0.04, 0.10], [[120, 98, 78], 0.035, 0.09], [[160, 180, 196], 0.03, 0.11]], 1);
+      addIncubator(w, 14.35, 0.92, 0.78, 0.72, 1.86); addCollider(w, 13.94, 14.76, 0.54, 1.30);
+      addSideCounter(w, 'right', 9.2, 2.1, 0.62, [158, 168, 178], [228, 234, 234], 'bio', 0.38); addCollider(w, 14.16, 14.88, 8.11, 10.29);
+      addStool(w, 2.22, 4.78, [70, 104, 108]);
+      addBoard(w, 'x', 0.135, 1.9, 6.95, 1.3, 0.78, design.tower);
+    } else {
+      addSideCounter(w, 'left', 9.3, 2.0, 0.62, [54, 62, 72], [222, 228, 232], 'phy', null); addCollider(w, 0.12, 0.82, 8.24, 10.36);
+      addCabinet(w, 14.44, 5.9, 0.62, 1.3, 1.8, [46, 54, 64], 'west'); addCollider(w, 14.10, 14.80, 5.20, 6.60);
+      addBoard(w, 'x', 0.135, 1.86, 4.9, 1.25, 0.75, design.tower);
+      addStool(w, 3.85, 5.55, [86, 98, 112]);
+      Bx(w, 5.455, 2.18, 1.62, 0.03, 0.24, 0.34, [222, 178, 48], { wall: true, emissive: 0.25 });
+      Cy(w, 5.48, 2.18, 1.62, 0.045, 0.045, 0.012, [36, 40, 48], { rot: [0, 0, 90], emissive: 0.1 }, 8);
+    }
+    for (var pi = n0; pi < w.items.length; pi++) w.items[pi].room = true;
   }
   function nearestStation(sts, x, y) { var best = null; sts.forEach(function (s, i) { var d = Math.hypot(s.x - x, s.y - y); if (!best || d < best.d) best = { d: d, i: i }; }); return best; }
-  function wallCell(w, x, z, type, side, accent, subject) {
-    var along = side === 0 || side === 1, sz = along ? [1.0, WALL_H, 0.2] : [0.2, WALL_H, 1.0], rot = along ? [0, 0, 0] : [0, 0, 0];
-    if (type !== 6) Bx(w, x, WALL_H / 2, z, sz[0], sz[1], sz[2], PAL.wall);
+  function wallCell(w, x, z, type, side, accent, subject, room, wallCol) {
+    var along = side === 0 || side === 1, sz = along ? [1.0, WALL_H, 0.2] : [0.2, WALL_H, 1.0], wc = (room && room.wall) || wallCol || PAL.wall;
+    if (type !== 6) Bx(w, x, WALL_H / 2, z, sz[0], sz[1], sz[2], wc);
     var off = side === 0 ? 0.14 : side === 1 ? -0.14 : side === 2 ? 0.14 : -0.14, ix = side >= 2 ? x + off : x, iz = side < 2 ? z + off : z;
-    if (type === 1) { Bx(w, ix, 0.09, iz, along ? 1 : 0.04, 0.18, along ? 0.04 : 1, PAL.wallTrim); }
-    else if (type === 2) {
-      Bx(w, ix, 1.1, iz, along ? 0.9 : 0.3, 2.0, along ? 0.3 : 0.9, [104, 116, 130]);
-      [0.5, 1.0, 1.5].forEach(function (h) { Bx(w, ix, h, iz + (along ? 0.16 : 0), along ? 0.86 : 0.32, 0.03, along ? 0.32 : 0.86, [78, 90, 104]); });
-      [[0xc8b070, 0], [0x70a0c8, 1], [0xc87070, 2]].forEach(function (b, i) { var bx = along ? ix - 0.3 + i * 0.3 : ix, bz = along ? iz + 0.17 : iz - 0.3 + i * 0.3; Cy(w, bx, 1.625, bz, 0.05, 0.05, 0.22, hex(b[0]), { spec: 0.3 }, 6); });
+    if (type === 0 || type === 1) {
+      Bx(w, ix, 0.075, iz, along ? 1 : 0.035, 0.15, along ? 0.035 : 1, type === 1 ? PAL.wallTrim : [176, 186, 193], { pick: null });
+    } else if (type === 2) {
+      Bx(w, ix, 1.1, iz, along ? 0.9 : 0.3, 2.0, along ? 0.3 : 0.9, PAL.cab, { pick: null });
+      [0.5, 1.0, 1.5].forEach(function (h) { Bx(w, ix, h, iz + (along ? 0.16 : 0), along ? 0.86 : 0.32, 0.03, along ? 0.32 : 0.86, PAL.cabShelf, { pick: null, lod: 1 }); });
+      [[0xc8b070, 0], [0x70a0c8, 1], [0xc87070, 2]].forEach(function (b, i) { var bx = along ? ix - 0.3 + i * 0.3 : ix, bz = along ? iz + 0.17 : iz - 0.3 + i * 0.3; Cy(w, bx, 1.625, bz, 0.05, 0.05, 0.22, hex(b[0]), { spec: 0.3, pick: null }, 6); });
+      if (along) Bx(w, ix, 1.1, iz + 0.158, 0.82, 1.82, 0.016, [206, 224, 232], { alpha: 0.28, double: true, spec: 0.35, lod: 1, pick: null });
+      else Bx(w, ix + 0.158, 1.1, iz, 0.016, 1.82, 0.82, [206, 224, 232], { alpha: 0.28, double: true, spec: 0.35, lod: 1, pick: null });
     } else if (type === 3) {
-      Bx(w, ix, 0.45, iz, along ? 1 : 0.1, 0.9, along ? 0.1 : 1, [100, 114, 128]);
-      if (subject === 'phy') {
-        /* 物理光学/近代物理暗室遮光帘：深蓝灰窗帘 + 3 道褶皱，保留窗台与上亮子（不透明） */
-        Bx(w, ix, 1.7, iz, along ? 0.96 : 0.07, 1.72, along ? 0.07 : 0.96, [48, 56, 76]);
+      /* 窗：普通实验室为明亮日光窗；显微/无菌室为磨砂玻璃（可选半拉遮光卷帘）；物理暗室为深色遮光帘 */
+      var win = room && room.win ? room.win : (subject === 'phy' && room && room.dark ? 'dark' : 'day');
+      Bx(w, ix, 0.45, iz, along ? 1 : 0.1, 0.9, along ? 0.1 : 1, [188, 198, 206], { pick: null });
+      if (win === 'dark') {
+        Bx(w, ix, 1.7, iz, along ? 0.96 : 0.07, 1.72, along ? 0.07 : 0.96, [48, 56, 76], { pick: null });
         var ox = side === 2 ? 1 : side === 3 ? -1 : 0, oz = side === 0 ? 1 : side === 1 ? -1 : 0;
         [-0.28, 0, 0.28].forEach(function (k) {
-          if (along) Bx(w, ix + k, 1.7, iz + oz * 0.045, 0.05, 1.7, 0.02, k === 0 ? [58, 66, 88] : [50, 58, 78], { lod: 1 });
-          else Bx(w, ix + ox * 0.045, 1.7, iz + k, 0.02, 1.7, 0.05, k === 0 ? [58, 66, 88] : [50, 58, 78], { lod: 1 });
+          if (along) Bx(w, ix + k, 1.7, iz + oz * 0.045, 0.05, 1.7, 0.02, k === 0 ? [58, 66, 88] : [50, 58, 78], { lod: 1, pick: null });
+          else Bx(w, ix + ox * 0.045, 1.7, iz + k, 0.02, 1.7, 0.05, k === 0 ? [58, 66, 88] : [50, 58, 78], { lod: 1, pick: null });
         });
+      } else if (win === 'blind') {
+        Bx(w, x, 1.7, z, along ? 1.0 : 0.06, 1.6, along ? 0.06 : 1.0, [176, 198, 210], { alpha: 0.5, double: true, spec: 0.4, pick: null });
+        Bx(w, ix, 2.18, iz, along ? 0.92 : 0.08, 0.56, along ? 0.08 : 0.92, [76, 88, 102], { pick: null });
+        if (along) Bx(w, ix, 1.89, iz + (side === 0 ? 0.04 : -0.04), 0.92, 0.03, 0.04, [194, 202, 210], { lod: 1, pick: null });
+        else Bx(w, ix + (side === 2 ? 0.04 : -0.04), 1.89, iz, 0.04, 0.03, 0.92, [194, 202, 210], { lod: 1, pick: null });
+      } else if (win === 'frost') {
+        Bx(w, x, 1.7, z, along ? 1.0 : 0.06, 1.6, along ? 0.06 : 1.0, [214, 234, 234], { alpha: 0.58, double: true, spec: 0.3, pick: null });
+        if (along) Bx(w, x, 1.7, z, 0.035, 1.6, 0.075, [150, 162, 172], { lod: 1, pick: null });
+        else Bx(w, x, 1.7, z, 0.075, 1.6, 0.035, [150, 162, 172], { lod: 1, pick: null });
       } else {
-        Bx(w, x, 1.7, z, along ? 1.0 : 0.06, 1.6, along ? 0.06 : 1.0, PAL.glass, { alpha: 0.32, double: true, lod: 0, spec: 0.5 });
+        Bx(w, x, 1.7, z, along ? 1.0 : 0.06, 1.6, along ? 0.06 : 1.0, [190, 222, 240], { alpha: 0.22, double: true, spec: 0.5, pick: null });
+        if (along) Bx(w, x, 1.7, z, 0.03, 1.6, 0.065, [150, 162, 172], { lod: 1, pick: null });
+        else Bx(w, x, 1.7, z, 0.065, 1.6, 0.03, [150, 162, 172], { lod: 1, pick: null });
       }
-      Bx(w, ix, 0.92, iz, along ? 1 : 0.12, 0.06, along ? 0.12 : 1, [78, 90, 104]); Bx(w, ix, 2.5, iz, along ? 1 : 0.12, 0.06, along ? 0.12 : 1, [78, 90, 104]);
-      Bx(w, ix, 2.78, iz, along ? 1 : 0.1, 0.44, along ? 0.1 : 1, [100, 114, 128]);
+      Bx(w, ix, 0.92, iz, along ? 1 : 0.12, 0.06, along ? 0.12 : 1, [150, 162, 172], { pick: null }); Bx(w, ix, 2.5, iz, along ? 1 : 0.12, 0.06, along ? 0.12 : 1, [150, 162, 172], { pick: null });
+      Bx(w, ix, 2.78, iz, along ? 1 : 0.1, 0.44, along ? 0.1 : 1, wc, { pick: null });
     } else if (type === 4) {
       Bx(w, ix, 1.45, iz, along ? 0.8 : 0.24, 0.9, along ? 0.24 : 0.8, [186, 60, 52]);
       Cy(w, along ? ix - 0.28 : ix + off * 1.3, 1.45, along ? iz + off * 1.3 : iz - 0.28, 0.07, 0.07, 0.5, [216, 66, 54], { spec: 0.35 }, 8);
     } else if (type === 5) {
-      Bx(w, x, 1.5, z, along ? 1.0 : 0.05, 3.0, along ? 0.05 : 1.0, PAL.glass, { alpha: 0.30, double: true, spec: 0.5 });
-      Bx(w, x, 0.05, z, along ? 1.0 : 0.08, 0.1, along ? 0.08 : 1.0, [88, 100, 112]);
+      Bx(w, x, 1.5, z, along ? 1.0 : 0.05, 3.0, along ? 0.05 : 1.0, PAL.glass, { alpha: 0.30, double: true, spec: 0.5 }); Bx(w, x, 0.05, z, along ? 1.0 : 0.08, 0.1, along ? 0.08 : 1.0, [88, 100, 112]);
     } else if (type === 6) {
       var dz0 = side === 1 ? -0.2 : 0.2, dz1 = side === 1 ? 0.03 : -0.03;
-      Bx(w, x, 2.75, z, along ? 1.0 : 0.2, 0.5, along ? 0.2 : 1.0, [100, 114, 128]);
-      Bx(w, x, 1.25, z + dz0, along ? 0.9 : 0.04, 2.5, along ? 0.04 : 0.9, [58, 72, 88]);
-      Bx(w, x, 1.85, z + dz0 + dz1, along ? 0.34 : 0.03, 0.62, along ? 0.03 : 0.34, [150, 190, 210], { alpha: 0.42, spec: 0.45 });
+      Bx(w, x, 2.75, z, along ? 1.0 : 0.2, 0.5, along ? 0.2 : 1.0, [150, 162, 172]); Bx(w, x, 1.25, z + dz0, along ? 0.9 : 0.04, 2.5, along ? 0.04 : 0.9, PAL.door);
+      Bx(w, x, 1.85, z + dz0 + dz1, along ? 0.34 : 0.03, 0.62, along ? 0.03 : 0.34, [150, 190, 210], { alpha: 0.42, spec: 0.45 }); Bx(w, x, 0.18, z + dz0 + dz1, along ? 0.86 : 0.05, 0.16, along ? 0.05 : 0.86, [188, 196, 204], { spec: 0.35, lod: 1 });
       Bx(w, x + (along ? 0.32 : 0), 1.08, z + dz0 + dz1 + (along ? 0 : 0.34 * Math.sign(dz1)), along ? 0.05 : 0.03, 0.16, along ? 0.03 : 0.05, [196, 204, 212], { spec: 0.4 });
-      /* 门旁绿色安全出口灯（真实实验室疏散指示） */
       Bx(w, ix + (along ? 0.56 : 0), 2.22, iz + (along ? 0 : 0.56), along ? 0.28 : 0.05, 0.15, along ? 0.05 : 0.28, [64, 214, 120], { emissive: 0.85, wall: true });
       w.labels.push({ p: [x, 2.2, z + (side === 1 ? -0.3 : 0.3)], text: '出入口', size: 12, color: '#9fc3cf', maxDist: 9, prio: 0 });
     } else if (type === 7) {
-      Bx(w, ix, 1.8, iz, along ? 0.9 : 0.06, 0.9, along ? 0.06 : 0.9, accent, { emissive: 0.85 });
-      w.labels.push({ p: [ix, 1.8, iz + (side === 0 ? 0.08 : side === 1 ? -0.08 : 0)], text: '信息看板', size: 11, color: '#08161c', bg: 'rgba(0,0,0,0)', maxDist: 8, bold: false, prio: 0 });
+      Bx(w, ix, 1.8, iz, along ? 0.9 : 0.06, 0.9, along ? 0.06 : 0.9, [238, 241, 242], { emissive: 0.25 }); Bx(w, ix, 2.2, iz + (along ? 0.024 : 0), along ? 0.86 : 0.06, 0.1, along ? 0.06 : 0.86, accent, { emissive: 0.35, pick: null });
+      w.labels.push({ p: [ix, 1.8, iz + (side === 0 ? 0.08 : side === 1 ? -0.08 : 0)], text: '信息看板', size: 11, color: '#17313c', bg: 'rgba(0,0,0,0)', maxDist: 8, bold: false, prio: 0 });
     }
-    void rot;
   }
   function hex(h) { return [(h >> 16) & 255, (h >> 8) & 255, h & 255]; }
 
@@ -189,8 +409,7 @@
     function Cy2(lx, ly, lz, r1, r2, h, color, o, n) { return A(C.cylinder(r1, r2, h, n || 10), lx, ly, lz, color, o); }
     function table(T) {
       var Bm = BENCH[subject] || BENCH.chem;
-      B(0, T - 0.03, 0, hx * 2, 0.06, hy * 2, Bm.top);
-      B(0, T - 0.065, 0, hx * 2 + 0.06, 0.022, hy * 2 + 0.06, Bm.edge);
+      B(0, T - 0.03, 0, hx * 2, 0.06, hy * 2, Bm.top); B(0, T - 0.065, 0, hx * 2 + 0.06, 0.022, hy * 2 + 0.06, Bm.edge);
       B(0, T - 0.09, 0, hx * 2 - 0.14, 0.05, hy * 2 - 0.14, [88, 98, 108]);
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (s) { B(s[0] * (hx - 0.08), (T - 0.1) / 2, s[1] * (hy - 0.08), 0.07, T - 0.1, 0.07, Bm.leg); });
       B(0, 0.28, 0, hx * 2 - 0.2, 0.03, hy * 2 - 0.3, [84, 94, 104]);
@@ -201,14 +420,12 @@
     }
     /* 光学隔振平台（真实光学平台/面包板）：厚黑色阳极氧化台面 + 铝包边 + 4 条铝型材隔振支腿与脚垫 + 下横撑，不用普通桌柜 */
     function opticsTable(T) {
-      B(0, T - 0.065, 0, hx * 2, 0.13, hy * 2, [30, 36, 44]);
-      B(0, T - 0.136, 0, hx * 2 + 0.05, 0.026, hy * 2 + 0.05, [152, 160, 170]);
+      B(0, T - 0.065, 0, hx * 2, 0.13, hy * 2, [30, 36, 44]); B(0, T - 0.136, 0, hx * 2 + 0.05, 0.026, hy * 2 + 0.05, [152, 160, 170]);
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (s) {
         B(s[0] * (hx - 0.13), (T - 0.15) / 2, s[1] * (hy - 0.13), 0.11, T - 0.15, 0.11, [150, 158, 168]);
         B(s[0] * (hx - 0.13), 0.03, s[1] * (hy - 0.13), 0.15, 0.06, 0.15, [34, 38, 44], { lod: 1 });
       });
-      B(0, 0.17, hy - 0.16, hx * 2 - 0.26, 0.04, 0.05, [120, 128, 138], { lod: 1 });
-      B(0, 0.17, -hy + 0.16, hx * 2 - 0.26, 0.04, 0.05, [120, 128, 138], { lod: 1 });
+      B(0, 0.17, hy - 0.16, hx * 2 - 0.26, 0.04, 0.05, [120, 128, 138], { lod: 1 }); B(0, 0.17, -hy + 0.16, hx * 2 - 0.26, 0.04, 0.05, [120, 128, 138], { lod: 1 });
     }
     function cabinet(h, depth, color, pickId) {
       B(0, h / 2, -hy + depth / 2, hx * 2, h, depth, color, pickId ? { pick: st.id + '.' + pickId } : {});
@@ -217,7 +434,7 @@
     function meter(lx, lz, key, pickId, color) {
       B(lx, TABLE_H + 0.07, lz, 0.18, 0.14, 0.09, PAL.white, { pick: st.id + '.' + pickId });
       Cy2(lx, TABLE_H + 0.075, lz + 0.046, 0.06, 0.06, 0.006, [236, 240, 230], { rot: [90, 0, 0], lod: 1 }, 12);
-      var n = A(C.box(0.006, 0.05, 0.004), [cx + lx, TABLE_H + 0.075, cz + lz + 0.052], [200, 40, 40], { dyn: true, lod: 1 }); n.mesh = needleMesh(0.05); d.needles[key] = n;
+      var n = A(C.box(0.006, 0.05, 0.004), lx, TABLE_H + 0.075, lz + 0.052, [200, 40, 40], { dyn: true, lod: 1 }); n.mesh = needleMesh(0.05); d.needles[key] = n;
       void color;
     }
     function display(lx, ly, lz, key, pickId, text) {
@@ -494,6 +711,11 @@
       Cy2(0.46, T + 0.03, 0, 0.035, 0.035, 0.03, [60, 66, 76], { pick: st.id + '.bench', lod: 1 }, 8);
       Cy2(0.46, T + 0.095, 0, 0.008, 0.008, 0.12, PAL.metal, { pick: st.id + '.bench', spec: 0.5, lod: 1 }, 6);
       Cy2(0.46, T + 0.12, 0, 0.045, 0.045, 0.012, PAL.glass, { rot: [90, 0, 0], alpha: 0.55, double: true, pick: st.id + '.bench', spec: 0.6, lod: 1 }, 12);
+      /* 中央光路立柱：带压圈镜架的光学支杆（拾取 id 复用 .bench；站在台前正中也可拾取） */
+      Cy2(0, T + 0.025, 0.12, 0.045, 0.04, 0.03, [56, 62, 72], { pick: st.id + '.bench', lod: 1 }, 12);
+      Cy2(0, T + 0.15, 0.12, 0.009, 0.009, 0.22, PAL.metal, { pick: st.id + '.bench', spec: 0.5, lod: 1 }, 8);
+      Cy2(0, T + 0.245, 0.12, 0.048, 0.048, 0.014, [54, 60, 72], { rot: [90, 0, 0], pick: st.id + '.bench', lod: 1 }, 12);
+      Cy2(0, T + 0.245, 0.126, 0.034, 0.034, 0.01, PAL.glass, { rot: [90, 0, 0], alpha: 0.55, double: true, pick: st.id + '.bench', spec: 0.6, lod: 1 }, 12);
       /* 第五轮：折射率实验角——量角圆盘 + 玻璃砖 + 大头针；滤光片盒（玻璃折射率/双缝滤光共用；不拾取） */
       DC(-0.34, T + 0.022, 0.285, 0.12, 0.12, 0.014, [226, 228, 220], { lod: 1 }, 18); DB(-0.34, T + 0.032, 0.285, 0.22, 0.003, 0.004, [86, 92, 98], { lod: 1 }); DB(-0.34, T + 0.032, 0.285, 0.004, 0.003, 0.22, [86, 92, 98], { lod: 1 }); DB(-0.34, T + 0.032, 0.285, 0.16, 0.003, 0.003, [86, 92, 98], { rot: [0, 45, 0], lod: 1 });
       DB(-0.34, T + 0.06, 0.285, 0.15, 0.06, 0.08, PAL.glass, { alpha: 0.45, double: true, spec: 0.55, rot: [0, 24, 0], lod: 1 });
@@ -573,5 +795,5 @@
   function hitAny(w, x, z, r) { for (var i = 0; i < w.colliders.length; i++) { var c = w.colliders[i]; if (x + r > c.min[0] && x - r < c.max[0] && z + r > c.min[2] && z - r < c.max[2]) return true; } return false; }
   function inside(w, x, z, r) { return !hitAny(w, x, z, r == null ? 0.001 : r); }
 
-  return { version: '1.3.0', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
+  return { version: '1.4.0', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, LABS: LABS, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
 });

@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-30T23:45:05.915Z",
+  "time": "2026-12-31T00:47:10.136Z",
   "checks": {
     "全真实验室自动进入真 3D 第一人称": {
       "pass": true,
@@ -31,7 +31,7 @@
     },
     "2.5D 第一人称「去全真 3D」跳到全真实验室并自动进入 3D": {
       "pass": true,
-      "detail": "{\"href\":\"http://127.0.0.1:49670/学业工作台/应用/zones/lab/全真实验室.html#chem\",\"open\":true,\"subject\":\"chem\",\"hasFpOverlay\":false}"
+      "detail": "{\"href\":\"http://127.0.0.1:60685/学业工作台/应用/zones/lab/全真实验室.html#chem\",\"open\":true,\"subject\":\"chem\",\"hasFpOverlay\":false}"
     },
     "全程零 JS 错误 / 零未捕获异常": {
       "pass": true,
@@ -72,7 +72,7 @@
       "navDemoOn": true
     },
     "jump": {
-      "href": "http://127.0.0.1:49670/学业工作台/应用/zones/lab/全真实验室.html#chem",
+      "href": "http://127.0.0.1:60685/学业工作台/应用/zones/lab/全真实验室.html#chem",
       "open": true,
       "subject": "chem",
       "hasFpOverlay": false

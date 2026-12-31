@@ -10,7 +10,7 @@
 .f3d-wrap{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;background:#07141c}
 .f3d-wrap:active{cursor:grabbing}
 .f3d-canvas{display:block;width:100%;height:100%}
-.f3d-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(0,0,0,.38),transparent 18%,transparent 80%,rgba(0,0,0,.5))}
+.f3d-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(8,20,26,.30) 100%),linear-gradient(180deg,rgba(8,20,26,.20),transparent 14%,transparent 84%,rgba(8,20,26,.28))}
 .f3d-cross{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);pointer-events:none;opacity:.9}
 .f3d-cross i{position:absolute;background:rgba(235,248,250,.85);box-shadow:0 0 3px rgba(0,0,0,.9)}
 .f3d-cross i:first-child{left:50%;top:0;width:1.5px;height:100%;transform:translateX(-50%)}
@@ -29,8 +29,8 @@
 .f3d-actions button.on,.f3d-chip.on{border-color:var(--f3d-accent,#40c4be);background:color-mix(in srgb,var(--f3d-accent,#40c4be) 24%,#102531);color:#fff}
 .f3d-chip{padding:4px 8px;font-size:11px;line-height:1.25;border-radius:999px;background:rgba(16,37,49,.7)}
 .f3d-ppe{position:absolute;top:124px;left:14px;display:flex;flex-wrap:wrap;gap:5px;max-width:36vw;z-index:7;pointer-events:auto}
-.f3d-ppe-lbl{font-size:11px;color:#9db3ba;align-self:center;margin-right:2px}
-.f3d-status{position:absolute;left:14px;top:100px;display:flex;gap:10px;align-items:center;z-index:6;pointer-events:none;font-size:12px;color:#9db3ba}
+.f3d-ppe-lbl{font-size:11px;color:#d2e2e6;align-self:center;margin-right:2px;padding:3px 8px;border:1px solid rgba(70,110,124,.45);border-radius:999px;background:rgba(9,24,32,.68);backdrop-filter:blur(6px)}
+.f3d-status{position:absolute;left:14px;top:100px;display:flex;gap:10px;align-items:center;z-index:6;pointer-events:none;font-size:12px;color:#d2e2e6;padding:4px 9px;border:1px solid rgba(70,110,124,.45);border-radius:999px;background:rgba(9,24,32,.68);backdrop-filter:blur(6px)}
 .f3d-status span:first-child{color:color-mix(in srgb,var(--f3d-accent,#40c4be) 62%,#e6f1f3)}
 .f3d-status #f3dPerfHud{font-family:var(--mono,Consolas,monospace);color:#ffd27a;font-size:11px}
 .f3d-live{position:absolute;left:14px;top:128px;width:236px;display:none;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid rgba(70,110,124,.6);border-left:3px solid var(--f3d-accent,#40c4be);border-radius:10px;background:rgba(9,24,32,.82);backdrop-filter:blur(8px);font-size:11.5px;line-height:1.5;color:#c8d8dd;z-index:19;pointer-events:none}

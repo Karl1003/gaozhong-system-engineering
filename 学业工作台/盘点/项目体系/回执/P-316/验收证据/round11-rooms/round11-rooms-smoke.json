@@ -1,0 +1,61 @@
+{
+  "time": "2026-12-31T00:44:35.639Z",
+  "checks": {
+    "全真实验室自动进入真 3D 第一人称（化学）": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"subject\":\"chem\",\"stations\":6}"
+    },
+    "三科各 3 间功能实验室 + 3 个真实实验中心大厅名": {
+      "pass": true,
+      "detail": "[\"基础化学实验教学中心\",\"生命科学实验教学中心\",\"高校物理实验教学中心\"]"
+    },
+    "亮色场景顶栏状态条有深色半透明底（保证对比度）": {
+      "pass": true,
+      "detail": "rgba(9, 24, 32, 0.68)"
+    },
+    "三科切换后 3D 场景正常渲染（零 JS 错误、性能代理返回面数）": {
+      "pass": true,
+      "detail": "{\"frames\":40,\"avgMs\":13.35,\"facesPerFrame\":688,\"width\":1280,\"height\":760,\"rafFps\":73.7,\"rafFrameMs\":13.58}"
+    },
+    "实拍脚本记录 8 张截图（三科大厅/房间/边台）": {
+      "pass": true,
+      "detail": "bio-hall-rooms.png, bio-micro-room.png, bio-spawn.png, chem-hall-rooms.png, chem-side-counter.png, chem-spawn.png, phy-hall-rooms.png, phy-optics-room.png, phy-spawn.png"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "subject": "chem",
+      "stations": 6,
+      "rooms": {
+        "chem": 3,
+        "bio": 3,
+        "phy": 3
+      },
+      "halls": [
+        "基础化学实验教学中心",
+        "生命科学实验教学中心",
+        "高校物理实验教学中心"
+      ],
+      "statusBg": "rgba(9, 24, 32, 0.68)",
+      "brandBg": "ok"
+    },
+    "perf": {
+      "frames": 40,
+      "avgMs": 13.35,
+      "facesPerFrame": 688,
+      "width": 1280,
+      "height": 760,
+      "rafFps": 73.7,
+      "rafFrameMs": 13.58
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "jsErrorCount": 0,
+  "pass": true
+}

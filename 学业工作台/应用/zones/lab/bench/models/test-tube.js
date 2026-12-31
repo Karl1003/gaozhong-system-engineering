@@ -21,6 +21,10 @@
       for (var i = 0; i < SEGS.length; i++) if (Math.abs(SEGS[i].h - used) < Math.abs(pick.h - used)) pick = SEGS[i];
       out.push(it(LIQ_BOT, [0, 0.025, 0], liq, { alpha: 0.86 }));
       out.push(it(pick.mesh, [0, 0.026 + pick.h / 2, 0], liq, { alpha: 0.84 }));
+      if (d.turbid) {
+        out.push(it(pick.mesh, [0, 0.027 + pick.h / 2, 0], Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184], { alpha: 0.76 }));
+        for (var ti = 0; ti < 5; ti++) out.push(it(DOT, [Math.sin(ti * 2.1) * 0.008, 0.032 + ti * 0.011, Math.cos(ti * 1.7) * 0.007], [232, 208, 86], { alpha: 0.9 }));
+      }
     }
     if (d.precip) {
       var pc = Array.isArray(d.precip) ? d.precip : [156, 84, 52];

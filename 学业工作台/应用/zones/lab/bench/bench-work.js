@@ -136,7 +136,7 @@
           '<div class="lbw-modal" id="lbwHelp"><div class="lbw-modal-card">' +
             '<h3>台面操作说明</h3><ul>' +
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
-              '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器、锥形瓶→滴定台、滴瓶→锥形瓶/试管、试管→水浴锅）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
+              '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器、锥形瓶→滴定台、滴瓶→锥形瓶/试管/研钵、玻璃棒→研钵/滤纸条、滤纸条→烧杯、试管→水浴锅）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
               '<li><b>反馈不丢：</b>每次操作的结果会留在底部步骤栏「最近操作」一行，直到你切换实验或重做；台面会亮起现象标签（如“暗红色加深”“产生气泡”“生成沉淀”）并闪一圈光，右栏「读数与现象」同步列出；道具放乱可点顶部「物件归位」。</li>' +
               '<li><b>点选操作：</b>在台面上单击物件，右栏显示名称、用途与当前可执行的动作；点动作按钮即可调节参数或执行一步操作。固定仪器（导轨、电源、开关、激光器、动镜等）也能点选。</li>' +
               '<li><b>看结果：</b>右栏「读数与现象」实时刷新；完成步骤后出现实验结论，点「记入记录本」会写进本子并自动翻开新的一页，在「我的记录」里可以补写反思与疑问，自动保存在本机，也可导出 Markdown/CSV。</li>' +
@@ -399,6 +399,7 @@
       if (s === 'dropperBottle') return '滴加试剂到装片';
     }
     if (m === 'beaker') {
+      if (s === 'chromatographyStrip') return '放入层析液';
       if (s === 'glassRod') return '插入玻璃棒搅拌';
       if (s === 'electrodeStrip') return '插入电极';
       if (s === 'phElectrode') return '插入 pH 电极';
@@ -436,6 +437,16 @@
       if (s === 'testTube') return '倒入试管';
     }
     if (m === 'testTubeRack') return s === 'testTube' ? '放回试管架' : '放在试管架旁';
+    if (m === 'mortar') {
+      if (s === 'dropperBottle') return '滴入研钵';
+      if (s === 'glassRod') return '蘸取滤液';
+      if (s === 'testTube') return '倒入研钵';
+    }
+    if (m === 'chromatographyStrip') {
+      if (s === 'glassRod') return '在细线上画滤液细线';
+      if (s === 'dropperBottle') return '滴在滤纸条上';
+      if (s === 'beaker') return '倒层析液';
+    }
     if (m === 'springStand' && s === 'hookWeight') return '挂到弹簧下端';
     return '作用于「' + (dst.label || dst.model) + '」';
   }
@@ -454,7 +465,7 @@
     if (best && typeof def.drop === 'function') {
       var res = call(def.drop, def, [V.S, o, best, Date.now()], null);
       if (res && res.handled) { finish(res, best.uid); return; }
-      if (res && res.msg) toast(res.msg, res.tone || '');
+      if (res && res.msg) { logOp(V.S, res.msg, res.tone || ''); toast(res.msg, res.tone || ''); }
       if (!o.fixed) K.home(o);
       postChange(); return;
     }

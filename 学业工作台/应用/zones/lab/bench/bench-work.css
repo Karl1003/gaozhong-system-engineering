@@ -190,6 +190,9 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
 .lbw-nb-filter button { height: 23px; padding: 0 8px; border: 1px solid #cbb994; border-radius: 12px; background: rgba(255, 253, 244, .55); color: #6b5738; font-size: 11px; font-weight: 600; }
 .lbw-nb-filter button:hover { background: #fffdf4; }
 .lbw-nb-filter button.on { background: #7a4a16; border-color: #7a4a16; color: #fff8e8; }
+.lbw-nb-search { display: block; width: 100%; height: 29px; margin: 0 0 9px; padding: 0 9px; border: 1px solid #cbb994; border-radius: 8px; background: rgba(255, 253, 244, .72); color: #3d301e; font-size: 12px; outline: none; }
+.lbw-nb-search::placeholder { color: #9a8663; font-size: 11px; }
+.lbw-nb-search:focus { border-color: #a47a3c; background: #fffdf4; box-shadow: 0 0 0 2px rgba(164, 122, 60, .16); }
 .lbw-nb-list { display: flex; flex-direction: column; gap: 5px; }
 .lbw-nb-empty-idx { margin: 10px 2px; font-size: 12px; color: #8a7656; }
 .lbw-nb-item { display: flex; align-items: center; gap: 7px; width: 100%; padding: 7px 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #33291a; text-align: left; }
@@ -215,6 +218,11 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
 .lbw-nbp-tagline .s-chem { background: #fdecd2; color: #8a4a08; }
 .lbw-nbp-tagline .s-bio { background: #dcfce7; color: #166534; }
 .lbw-nbp-tagline .s-phy { background: #dbeafe; color: #1e40af; }
+.lbw-nbp-hist { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 7px; padding: 5px 8px; border-radius: 8px; background: #f6efdd; border: 1px dashed #d3bf95; }
+.lbw-nbp-hist b { flex: 0 0 auto; font-size: 11px; color: #7a5a22; letter-spacing: .3px; }
+.lbw-nbp-hist span { display: flex; flex-wrap: wrap; gap: 5px; }
+.lbw-nbp-hist button { height: 23px; padding: 0 8px; border: 1px solid #c9b48a; border-radius: 12px; background: #fffdf4; color: #5a4322; font-size: 11px; font-weight: 600; }
+.lbw-nbp-hist button:hover { border-color: #9a6a2a; background: #ffedc8; color: #6b3a08; }
 .lbw-nbp-title { margin: 8px 0 6px; font-family: "KaiTi", "STKaiti", "Kaiti SC", "FangSong", serif; font-size: 24px; line-height: 1.35; color: #2c2418; letter-spacing: .5px; }
 .lbw-nbp-goal { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #3d3423; }
 .lbw-nbp-goal em { font-style: normal; margin-right: 8px; padding: 1px 7px; border-radius: 4px; background: #f3e8cf; color: #7a5a22; font-size: 11.5px; font-weight: 700; }
@@ -261,6 +269,7 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
   .lbw-nb-index::before { display: none; }
   .lbw-nb-filter { flex-wrap: nowrap; overflow-x: auto; }
   .lbw-nb-filter button { flex: 0 0 auto; }
+  .lbw-nb-search { margin-bottom: 6px; }
   .lbw-nb-list { flex-direction: row; overflow-x: auto; gap: 5px; }
   .lbw-nb-item { flex: 0 0 auto; min-width: 176px; max-width: 210px; }
   .lbw-nb-paper { padding: 14px 16px 16px 30px; }

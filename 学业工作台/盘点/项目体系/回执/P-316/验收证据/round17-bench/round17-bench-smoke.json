@@ -1,13 +1,13 @@
 {
-  "time": "2026-12-31T05:49:21.164Z",
+  "time": "2026-12-31T09:56:02.361Z",
   "checks": {
-    "页面加载：49 个物件模型 / 27 个配方，记录本数据层 v1.1.0": {
+    "页面加载：52 个物件模型 / 29 个配方，记录本数据层 v1.1.0": {
       "pass": true,
-      "detail": "{\"ready\":true,\"work\":true,\"nb\":true,\"nbVer\":\"1.1.0\",\"models\":49,\"recipes\":27}"
+      "detail": "{\"ready\":true,\"work\":true,\"nb\":true,\"nbVer\":\"1.1.0\",\"models\":52,\"recipes\":29}"
     },
-    "化学中央实验台：6 张实验卡含酸碱中和滴定，环境 chem|bench": {
+    "化学中央实验台：7 张实验卡含酸碱中和滴定与反应速率，环境 chem|bench": {
       "pass": true,
-      "detail": "[\"chem-bench-mix\",\"chem-bench-electro\",\"chem-bench-plating\",\"chem-bench-waterbath\",\"chem-bench-equilibrium\",\"chem-bench-titration\"]"
+      "detail": "[\"chem-bench-mix\",\"chem-bench-electro\",\"chem-bench-plating\",\"chem-bench-waterbath\",\"chem-bench-equilibrium\",\"chem-bench-rate\",\"chem-bench-titration\"]"
     },
     "滴定实验初始：滴定台/碱式滴定管/锥形瓶/酚酞就位，6 步首步为“锥形瓶拖到滴定台”": {
       "pass": true,
@@ -49,9 +49,9 @@
       "pass": true,
       "detail": "{\"bio\":{\"items\":0,\"empty\":\"该学科还没有记录\",\"sub\":\"共 1 页 · 筛选 0 页 · 自动保存在本机\"},\"chem\":{\"items\":1,\"on\":\"on\",\"sub\":\"共 1 页 · 筛选 1 页 · 自动保存在本机\"},\"itemsAll\":1}"
     },
-    "生物准备室：4 张实验卡含过氧化氢不同条件分解，环境 bio|prep": {
+    "生物准备室：5 张实验卡含过氧化氢不同条件分解与绿叶色素提取分离，环境 bio|prep": {
       "pass": true,
-      "detail": "[\"bio-prep-slide\",\"bio-prep-pcr\",\"bio-prep-gel\",\"bio-prep-catalase\"]"
+      "detail": "[\"bio-prep-slide\",\"bio-prep-pcr\",\"bio-prep-gel\",\"bio-prep-catalase\",\"bio-prep-pigment\"]"
     },
     "过氧化氢实验初始：四孔试管架 4 支试管、水浴锅、FeCl₃ 与肝脏研磨液滴瓶就位，5 步": {
       "pass": true,
@@ -92,8 +92,8 @@
       "work": true,
       "nb": true,
       "nbVer": "1.1.0",
-      "models": 49,
-      "recipes": 27
+      "models": 52,
+      "recipes": 29
     }
   },
   "errors": [],

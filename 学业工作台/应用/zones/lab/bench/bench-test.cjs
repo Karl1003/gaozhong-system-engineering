@@ -13,21 +13,23 @@ const M = global.LabBenchModels;
 const samples = {
   beaker: [{ level: 0.5, liquidColor: [120, 180, 230], precip: 'blue', gas: true, bubbles: true, steam: true, glow: true, oil: true }],
   reagentBottle: [{ color: [120, 180, 230], glass: 'amber', tagColor: [200, 80, 60] }],
-  glassRod: [{}], alcoholLamp: [{ lit: true }], tripod: [{}], roundFlask: [{ level: 0.5, liquidColor: [220, 200, 150], chips: true, boiling: true, steam: true }],
+  glassRod: [{}, { tipColor: [58, 108, 54] }], alcoholLamp: [{ lit: true }], tripod: [{}], roundFlask: [{ level: 0.5, liquidColor: [220, 200, 150], chips: true, boiling: true, steam: true }],
   deliveryTube: [{ dip: 'in' }], weighPaper: [{ lift: 0.05, powder: true, powderColor: [240, 240, 238] }], sampleDish: [{ color: [230, 230, 230], liquid: true }],
   dropperBottle: [{ color: [180, 100, 40] }], washBottle: [{ alcohol: true }], balance: [{ leveled: true, display: '2.35' }], phMeter: [{ calibrated: true, display: '7.00' }],
   phElectrode: [{ in: true }], electrodeStrip: [{ metal: 'zn', coated: true, deposit: true, bubbles: true, lead: true }], galvanometer: [{ needle: 30 }],
-  powerSupply: [{ on: true }], waterBath: [{ running: true, tubeColor: [150, 170, 240] }], slideKit: [{ liquid: true, sample: true, flattened: true, covered: true }],
+  powerSupply: [{ on: true }], waterBath: [{ running: true, tubeColor: [150, 170, 240], noTubes: true, tubeCount: 0 }, { running: true, tubeCount: 1 }], slideKit: [{ liquid: true, sample: true, flattened: true, covered: true }],
   microscope: [{ slide: true, objective: 40, light: 1 }], petriDish: [{ colonies: 6, lid: true }], inoculationLoop: [{ sterilized: true, glowing: true, hasSample: true }],
   pcrMachine: [{ tubes: true, running: true }], pcrTube: [{ color: [180, 210, 240] }], electrophoresis: [{ loaded: 2, on: true, ran: true }],
   incubator: [{ running: true, plate: true }], autoclave: [{ doorClosed: true, set: true, running: true }], airTrack: [{ leveled: true, running: true, dt: 0.05, gliderPos: 0.5 }],
   resistorBox: [{ r: 10 }], switchBox: [{ closed: true }], meterBox: [{ kind: 'A', angle: 30 }], circuitBoard: [{ wires: [{ pts: [[-0.3, 0], [0.2, 0]] }], flow: true }],
   laser: [{ on: true, lambda: 632.8 }], opticsPlate: [{ type: 'double-slit' }], mirror: [{ kind: 'movable', pos: 0.6 }], screen: [{ fringes: 7, spacing: 0.016, intensity: 1, color: [255, 70, 56] }],
   calorimeter: [{ level: 0.06, temp: 45, liquidColor: [140, 190, 220], lid: true }], lightSource: [{ on: true, lambda: 500 }], phototube: [{ metal: 'zn', lit: true }],
-  opticsRail: [{}], absorbPaper: [{ used: true }, { used: false }], testTube: [{ liquidColor: [150, 44, 22], level: 0.5, precip: [158, 86, 56], gas: true }], testTubeRack: [{}],
+  opticsRail: [{}], absorbPaper: [{ used: true }, { used: false }], testTube: [{ liquidColor: [150, 44, 22], level: 0.5, precip: [158, 86, 56], gas: true }, { level: 0.42, liquidColor: [242, 232, 170], turbid: true }], testTubeRack: [{}],
   springStand: [{ load: 4, k: 24.5 }], hookWeight: [{ count: 3 }], volumetricFlask: [{ level: 0.42, liquidColor: [162, 208, 228], mixed: false, stopper: true }, { level: 1, liquidColor: [162, 208, 228], mixed: true }],
   titrationStand: [{}], burette: [{ reading: 19.5, bubble: false, dripAt: 1 }, { reading: 20.04, liquidColor: [172, 210, 216] }],
-  erlenmeyerFlask: [{ level: 0.44, liquidColor: [242, 184, 198], drops: 2 }], testTubeRack: [{ holes: 4 }]
+  erlenmeyerFlask: [{ level: 0.44, liquidColor: [242, 184, 198], drops: 2 }], testTubeRack: [{ holes: 4 }],
+  stopwatch: [{ seconds: 8, max: 20, running: true }, {}], mortar: [{ leaf: true, ethanol: true, caco3: true, sio2: true, grind: true }, { leaf: true }],
+  chromatographyStrip: [{ origin: true, developed: true }, { origin: false, developed: false }]
 };
 let total = 0, bad = 0;
 for (const id of M.ids()) {
@@ -51,9 +53,11 @@ load('recipes/chem.js');
 load('recipes/chem-more.js');
 load('recipes/chem-equil.js');
 load('recipes/chem-titration.js');
+load('recipes/chem-rate.js');
 load('recipes/bio.js');
 load('recipes/bio-more.js');
 load('recipes/bio-prep-catalase.js');
+load('recipes/bio-prep-pigment.js');
 load('recipes/phy.js');
 load('recipes/phy-more.js');
 load('bench-env.js');
@@ -110,6 +114,21 @@ try {
   if (!cd.phenomenon(S4).some(p => p.uid === 't4' && /大量/.test(p.text))) phenFails.push('catalase liver bubbles phenomenon');
   if (!cd.phenomenon(S4).some(p => p.uid === 'bath' && /少量/.test(p.text))) phenFails.push('catalase bath bubbles phenomenon');
   if (!cd.result(S4) || !cd.result(S4).sum.includes('高效性')) phenFails.push('catalase result');
+  const rtd = K.get('chem-bench-rate'), S5 = newState(rtd);
+  if (rtd.phenomenon(S5).length) phenFails.push('rate should start without phenomena');
+  D(rtd, S5, 't2', 'bath'); D(rtd, S5, 'acid', 't1'); D(rtd, S5, 'acid', 't2'); D(rtd, S5, 'acid', 't3');
+  if (!rtd.phenomenon(S5).some(p => p.uid === 't1' && /8\.0 s/.test(p.text))) phenFails.push('rate t1 8.0s phenomenon');
+  if (!rtd.phenomenon(S5).some(p => p.uid === 'bath' && /2\.5 s/.test(p.text))) phenFails.push('rate bath 2.5s phenomenon');
+  if (!rtd.phenomenon(S5).some(p => p.uid === 't3' && /16\.0 s/.test(p.text))) phenFails.push('rate t3 16.0s phenomenon');
+  const rtr = rtd.result(S5); if (!rtr || !rtr.sum.includes('2.5 s') || !rtr.sum.includes('16.0 s')) phenFails.push('rate result times');
+  if (O(S5, 'watch').data.seconds !== 16) phenFails.push('rate stopwatch should end at 16.0');
+  const pgd = K.get('bio-prep-pigment'), S6 = newState(pgd);
+  if (pgd.phenomenon(S6).length) phenFails.push('pigment should start without phenomena');
+  D(pgd, S6, 'ethanol', 'mortar'); D(pgd, S6, 'caco3', 'mortar'); D(pgd, S6, 'sio2', 'mortar'); A(pgd, S6, 'mortar', 'grind');
+  D(pgd, S6, 'rod', 'mortar'); D(pgd, S6, 'rod', 'strip'); D(pgd, S6, 'strip', 'beaker'); A(pgd, S6, 'strip', 'observe');
+  if (!pgd.phenomenon(S6).some(p => p.uid === 'strip' && /4 条色素带/.test(p.text))) phenFails.push('pigment 4 bands phenomenon');
+  if (!O(S6, 'strip').data.developed || !O(S6, 'mortar').data.grind) phenFails.push('pigment model data not updated');
+  const pgr = pgd.result(S6); if (!pgr || !pgr.sum.includes('叶绿素a') || !pgr.sum.includes('叶绿素b')) phenFails.push('pigment result');
 } catch (err) { phenFails.push('exception: ' + err.message); }
 console.log('PHENOMENON ' + JSON.stringify({ fails: phenFails }));
 if (phenFails.length) process.exitCode = 1;
@@ -198,7 +217,9 @@ const solvers = {
   'chem-bench-equilibrium': (def, S) => { const r1 = D(def, S, 'b_fecl3', 't2'), r2 = D(def, S, 'b_kscn', 't3'), r3 = D(def, S, 'b_naoh', 't1'); if (!r1.handled || !r2.handled || !r3.handled) throw new Error('equil drop not handled'); const r = rec(def, S); if (!r.sum.includes('勒夏特列') || !O(S, 't1').data.precip) throw new Error('equil result wrong'); },
   'phy-mech-spring': (def, S) => { const r0 = A(def, S, 'spring', 'zero'); if (!S.flags.zeroed) throw new Error('zero failed ' + (r0 && r0.msg)); for (let i = 0; i < 4; i++) { const d = D(def, S, 'weights', 'spring'); if (!d || !d.handled) throw new Error('hang ' + i + ' failed'); } if (O(S, 'spring').data.load !== 4) throw new Error('load not 4'); const r = rec(def, S); if (!r.sum.includes('24.5')) throw new Error('spring k wrong ' + r.sum); },
   'chem-bench-titration': (def, S) => { const r0 = D(def, S, 'flask', 'stand'); if (!r0 || !r0.handled) throw new Error('flask place failed'); A(def, S, 'burette', 'check'); A(def, S, 'burette', 'zero'); const r1 = D(def, S, 'phenol', 'flask'); if (!r1 || !r1.handled) throw new Error('phenol drop failed'); A(def, S, 'burette', 'fast'); for (let i = 0; i < 4; i++) A(def, S, 'burette', 'slow'); const rh = A(def, S, 'burette', 'half'); if (!S.flags.endpoint || O(S, 'burette').data.reading !== 20.04) throw new Error('endpoint failed ' + (rh && rh.msg)); const r = rec(def, S); if (!r.sum.includes('0.1002') || !r.sum.includes('+0.2%')) throw new Error('titration result wrong ' + r.sum); },
-  'bio-prep-catalase': (def, S) => { const r0 = D(def, S, 't2', 'bath'); if (!r0 || !r0.handled || !O(S, 't2').hidden || !O(S, 'bath').data.running) throw new Error('t2 bath failed'); A(def, S, 't1', 'observe'); D(def, S, 'fe', 't3'); D(def, S, 'liver', 't4'); if (!O(S, 't3').data.gas || !O(S, 't4').data.gas) throw new Error('catalase gas not set'); const r = rec(def, S); if (!r.sum.includes('高效性')) throw new Error('catalase result wrong ' + r.sum); }
+  'bio-prep-catalase': (def, S) => { const r0 = D(def, S, 't2', 'bath'); if (!r0 || !r0.handled || !O(S, 't2').hidden || !O(S, 'bath').data.running) throw new Error('t2 bath failed'); if (O(S, 'bath').data.noTubes || O(S, 'bath').data.tubeCount !== 1) throw new Error('catalase bath should show exactly 1 tube'); A(def, S, 't1', 'observe'); D(def, S, 'fe', 't3'); D(def, S, 'liver', 't4'); if (!O(S, 't3').data.gas || !O(S, 't4').data.gas) throw new Error('catalase gas not set'); const r = rec(def, S); if (!r.sum.includes('高效性')) throw new Error('catalase result wrong ' + r.sum); },
+  'chem-bench-rate': (def, S) => { const r0 = D(def, S, 't2', 'bath'); if (!r0 || !r0.handled || !O(S, 't2').hidden || !O(S, 'bath').data.running) throw new Error('t2 preheat failed'); if (O(S, 'bath').data.noTubes || O(S, 'bath').data.tubeCount !== 1) throw new Error('rate bath should show exactly 1 tube'); const r1 = D(def, S, 'acid', 't1'); if (!r1 || !r1.handled || !O(S, 't1').data.turbid || O(S, 'watch').data.seconds !== 8) throw new Error('t1 acid drop failed'); const r2 = D(def, S, 'acid', 't2'); if (!r2 || !r2.handled || O(S, 'watch').data.seconds !== 2.5) throw new Error('t2 acid drop failed'); const r3 = D(def, S, 'acid', 't3'); if (!r3 || !r3.handled || !O(S, 't3').data.turbid || O(S, 'watch').data.seconds !== 16) throw new Error('t3 acid drop failed'); const r = rec(def, S); if (!r.sum.includes('2.5 s') || !r.sum.includes('16.0 s') || !r.sum.includes('升温')) throw new Error('rate result wrong ' + r.sum); },
+  'bio-prep-pigment': (def, S) => { if (!D(def, S, 'ethanol', 'mortar').handled) throw new Error('ethanol drop failed'); if (!D(def, S, 'caco3', 'mortar').handled) throw new Error('caco3 drop failed'); if (!D(def, S, 'sio2', 'mortar').handled) throw new Error('sio2 drop failed'); const rg = A(def, S, 'mortar', 'grind'); if (!S.flags.grind) throw new Error('grind failed ' + (rg && rg.msg)); if (!D(def, S, 'rod', 'mortar').handled || !O(S, 'rod').data.tipColor) throw new Error('rod dip failed'); if (!D(def, S, 'rod', 'strip').handled || !O(S, 'strip').data.origin) throw new Error('rod draw failed'); if (!D(def, S, 'strip', 'beaker').handled || !S.flags.soaked) throw new Error('strip soak failed'); A(def, S, 'strip', 'observe'); if (!O(S, 'strip').data.developed) throw new Error('observe failed'); const r = rec(def, S); if (!r.sum.includes('叶绿素a') || !r.sum.includes('叶绿素b')) throw new Error('pigment result wrong ' + r.sum); }
 };
 const solveFails = [];
 for (const def of K.list) {
@@ -306,8 +327,38 @@ const negFails = [];
     if (!r2 || !r2.handled || !S.flags.fe) negFails.push('catalase Fe on tube 3 should work');
     D(def, S, 't2', 'bath');
     const r3 = A(def, S, 'bath', 'takeOut');
-    if (!r3 || O(S, 't2').hidden || O(S, 'bath').data.running || !S.flags.t2heated) negFails.push('catalase takeOut failed ' + (r3 && r3.msg));
+    if (!r3 || O(S, 't2').hidden || O(S, 'bath').data.running || !S.flags.t2heated || !O(S, 'bath').data.noTubes) negFails.push('catalase takeOut failed ' + (r3 && r3.msg));
   } catch (e) { negFails.push('catalase negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-rate'), S = newState(def);
+    const r1 = D(def, S, 'acid', 't2');
+    if (!r1 || r1.tone !== 'warn' || S.flags.t2done) negFails.push('rate should reject acid into t2 before 60C preheat');
+    const r2 = D(def, S, 't1', 'bath');
+    if (!r2 || r2.tone !== 'warn' || S.flags.t2bath) negFails.push('rate should reject tube 1 into water bath');
+    D(def, S, 't2', 'bath');
+    const r3 = D(def, S, 'acid', 't2');
+    if (!r3 || r3.tone !== 'warn' || S.flags.t2done) negFails.push('rate should reject acid into t2 before tube 1 control');
+    const r4 = D(def, S, 'acid', 't1');
+    if (!r4 || !r4.handled) negFails.push('rate acid into t1 failed');
+    const r5 = D(def, S, 'acid', 't1');
+    if (!r5 || r5.tone !== 'warn') negFails.push('rate should reject second acid into t1');
+    const r6 = D(def, S, 'acid', 'bath');
+    if (!r6 || !r6.handled || !S.flags.t2done || O(S, 'bath').data.tubeColor[0] !== 242) negFails.push('rate should accept acid dropped onto bath with t2 inside');
+  } catch (e) { negFails.push('rate negative: ' + e.message); }
+  try {
+    let def = K.get('bio-prep-pigment'), S = newState(def);
+    const r1 = A(def, S, 'mortar', 'grind');
+    if (!r1 || r1.tone !== 'warn' || S.flags.grind) negFails.push('pigment should reject grind before ethanol');
+    D(def, S, 'ethanol', 'mortar');
+    const r2 = A(def, S, 'mortar', 'grind');
+    if (!r2 || r2.tone !== 'warn' || S.flags.grind) negFails.push('pigment should reject grind before caco3');
+    const r3 = D(def, S, 'rod', 'strip');
+    if (!r3 || r3.tone !== 'warn' || S.flags.origin) negFails.push('pigment should reject rod to strip before dipping');
+    const r4 = D(def, S, 'strip', 'beaker');
+    if (!r4 || r4.tone !== 'warn' || S.flags.soaked) negFails.push('pigment should reject strip into beaker before drawing origin');
+    const r5 = D(def, S, 'ethanol', 'beaker');
+    if (!r5 || r5.tone !== 'warn') negFails.push('pigment should reject ethanol into beaker');
+  } catch (e) { negFails.push('pigment negative: ' + e.message); }
 })();
 console.log('NEG ' + JSON.stringify({ negFails }));
 if (negFails.length) process.exitCode = 1;

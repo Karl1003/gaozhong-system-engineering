@@ -69,13 +69,13 @@ await send('Page.navigate', { url: PURE });
 const ready = await waitFor('document.readyState === "complete" && !!(window.FullLabFP3D && FullLabFP3D.state && FullLabFP3D.state().open)');
 await sleep(900);
 report.states.boot = await evaluate(`({ready:${ready}, work: !!window.LabBenchWork, models: LabBenchModels.ids().length, recipes: LabBenchRecipes.ids().length, env: window.LabBenchEnv ? LabBenchEnv.stations.length : 0})`);
-check('页面加载 49 个物件模型 / 27 个配方 / 12 个分站环境', report.states.boot.work && report.states.boot.models === 49 && report.states.boot.recipes === 27 && report.states.boot.env === 12, JSON.stringify(report.states.boot));
+check('页面加载 52 个物件模型 / 29 个配方 / 12 个分站环境', report.states.boot.work && report.states.boot.models === 52 && report.states.boot.recipes === 29 && report.states.boot.env === 12, JSON.stringify(report.states.boot));
 
 /* 1. 化学中央实验台：第五张卡「浓度对化学平衡的影响」 */
 await evaluate(`FullLabFP3D.openStation('bench'); true`); await sleep(900);
 await clickGate();
 let st = await evaluate(`LabBenchWork.state()`);
-check('化学中央实验台：6 张实验卡（含浓度对化学平衡与酸碱中和滴定），环境 chem|bench', st.mainOn && st.tasks.length === 6 && st.tasks.some(t => t.id === 'chem-bench-equilibrium') && st.tasks.some(t => t.id === 'chem-bench-titration') && st.geom.envKey === 'chem|bench', JSON.stringify(st.tasks.map(t => t.id)));
+check('化学中央实验台：7 张实验卡（含浓度对化学平衡、酸碱中和滴定与反应速率），环境 chem|bench', st.mainOn && st.tasks.length === 7 && st.tasks.some(t => t.id === 'chem-bench-equilibrium') && st.tasks.some(t => t.id === 'chem-bench-titration') && st.tasks.some(t => t.id === 'chem-bench-rate') && st.geom.envKey === 'chem|bench', JSON.stringify(st.tasks.map(t => t.id)));
 await evaluate(`document.querySelector('[data-task="chem-bench-equilibrium"]').click(); true`); await sleep(650);
 await shot('01-equil-start');
 

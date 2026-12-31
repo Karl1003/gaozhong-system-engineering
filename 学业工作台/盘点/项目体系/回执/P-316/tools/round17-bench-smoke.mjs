@@ -67,14 +67,14 @@ await send('Page.navigate', { url: PURE });
 const ready = await waitFor('document.readyState === "complete" && !!(window.FullLabFP3D && FullLabFP3D.state && FullLabFP3D.state().open)');
 await sleep(900);
 report.states.boot = await evaluate(`({ready:${ready}, work: !!window.LabBenchWork, nb: !!window.LabBenchNotebook, nbVer: window.LabBenchNotebook && LabBenchNotebook.version, models: LabBenchModels.ids().length, recipes: LabBenchRecipes.ids().length})`);
-check('页面加载：49 个物件模型 / 27 个配方，记录本数据层 v1.1.0', report.states.boot.work && report.states.boot.nb && report.states.boot.nbVer === '1.1.0' && report.states.boot.models === 49 && report.states.boot.recipes === 27, JSON.stringify(report.states.boot));
+check('页面加载：52 个物件模型 / 29 个配方，记录本数据层 v1.1.0', report.states.boot.work && report.states.boot.nb && report.states.boot.nbVer === '1.1.0' && report.states.boot.models === 52 && report.states.boot.recipes === 29, JSON.stringify(report.states.boot));
 await evaluate(`LabBenchNotebook.clear(); true`);
 
 /* 1. 化学滴定实验：进入工位，验证 6 张卡与滴定台物件 */
 await evaluate(`FullLabFP3D.openStation('bench'); true`); await sleep(900);
 await clickGate();
 const bs = await evaluate(`LabBenchWork.state()`);
-check('化学中央实验台：6 张实验卡含酸碱中和滴定，环境 chem|bench', bs.mainOn && bs.tasks.length === 6 && bs.tasks.some(t => t.id === 'chem-bench-titration') && bs.geom.envKey === 'chem|bench', JSON.stringify(bs.tasks.map(t => t.id)));
+check('化学中央实验台：7 张实验卡含酸碱中和滴定与反应速率，环境 chem|bench', bs.mainOn && bs.tasks.length === 7 && bs.tasks.some(t => t.id === 'chem-bench-titration') && bs.tasks.some(t => t.id === 'chem-bench-rate') && bs.geom.envKey === 'chem|bench', JSON.stringify(bs.tasks.map(t => t.id)));
 await evaluate(`document.querySelector('[data-task="chem-bench-titration"]').click(); true`); await sleep(680);
 const ts0 = await evaluate(`(function(){ var s=LabBenchWork.state(); return {task:s.task, objs:s.objects.map(o=>o.uid), reads:document.querySelector('#lbwReads').innerText, hint:document.querySelector('#lbwStepText').textContent, dots:document.querySelectorAll('#lbwDots i').length}; })()`);
 check('滴定实验初始：滴定台/碱式滴定管/锥形瓶/酚酞就位，6 步首步为“锥形瓶拖到滴定台”', ts0.task === 'chem-bench-titration' && ['stand', 'burette', 'flask', 'phenol'].every(u => ts0.objs.includes(u)) && /拖到滴定台/.test(ts0.hint) && ts0.dots === 6 && /未调零/.test(ts0.reads), JSON.stringify(ts0).slice(0, 360));
@@ -130,7 +130,7 @@ await waitFor('FullLabFP3D.state().subject === "bio" && FullLabFP3D.state().open
 await evaluate(`FullLabFP3D.openStation('prep'); true`); await sleep(800);
 await clickGate();
 const bp = await evaluate(`LabBenchWork.state()`);
-check('生物准备室：4 张实验卡含过氧化氢不同条件分解，环境 bio|prep', bp.mainOn && bp.tasks.length === 4 && bp.tasks.some(t => t.id === 'bio-prep-catalase') && bp.geom.envKey === 'bio|prep', JSON.stringify(bp.tasks.map(t => t.id)));
+check('生物准备室：5 张实验卡含过氧化氢不同条件分解与绿叶色素提取分离，环境 bio|prep', bp.mainOn && bp.tasks.length === 5 && bp.tasks.some(t => t.id === 'bio-prep-catalase') && bp.tasks.some(t => t.id === 'bio-prep-pigment') && bp.geom.envKey === 'bio|prep', JSON.stringify(bp.tasks.map(t => t.id)));
 await evaluate(`document.querySelector('[data-task="bio-prep-catalase"]').click(); true`); await sleep(680);
 const cat0 = await evaluate(`(function(){ var s=LabBenchWork.state(); return {objs:s.objects.map(o=>o.uid), hint:document.querySelector('#lbwStepText').textContent, chips:document.querySelectorAll('.lbw-phen-chip').length, dots:document.querySelectorAll('#lbwDots i').length}; })()`);
 check('过氧化氢实验初始：四孔试管架 4 支试管、水浴锅、FeCl₃ 与肝脏研磨液滴瓶就位，5 步', ['rack', 't1', 't2', 't3', 't4', 'bath', 'fe', 'liver'].every(u => cat0.objs.includes(u)) && /2 号试管/.test(cat0.hint) && cat0.chips === 0 && cat0.dots === 5, JSON.stringify(cat0).slice(0, 340));

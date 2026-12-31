@@ -1,0 +1,142 @@
+{
+  "time": "2026-12-31T09:53:59.452Z",
+  "checks": {
+    "页面加载：52 个物件模型 / 29 个配方，含秒表、研钵、层析滤纸条；记录本数据 v1.1.0、视图 v1.2.0": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"work\":true,\"nb\":true,\"nbVer\":\"1.1.0\",\"nbv\":\"1.2.0\",\"models\":52,\"recipes\":29,\"has\":true}"
+    },
+    "化学中央实验台：7 张实验卡含反应速率，环境 chem|bench": {
+      "pass": true,
+      "detail": "[\"chem-bench-mix\",\"chem-bench-electro\",\"chem-bench-plating\",\"chem-bench-waterbath\",\"chem-bench-equilibrium\",\"chem-bench-rate\",\"chem-bench-titration\"]"
+    },
+    "反应速率实验初始：三孔试管架 3 支试管、60℃ 水浴、稀硫酸滴瓶、秒表就位，5 步首步“2 号试管入水浴”": {
+      "pass": true,
+      "detail": "{\"task\":\"chem-bench-rate\",\"objs\":[\"rack\",\"t1\",\"t2\",\"t3\",\"bath\",\"acid\",\"watch\"],\"hint\":\"把 2 号试管放入 60℃ 恒温水浴锅预热\",\"dots\":5,\"reads\":\"1号（0.10 mol/L，25℃）浑浊时间\\n—\\n2号（0.10 mol/L，60℃）浑浊时间\\n—\\n3号（0.05 mol/L，25℃）浑浊时间\\n—\\n温度对速率的影响（1 号 vs 2 号）\\n—\\n浓度对速率的影响（1 号 vs 3 号）\\n—\\n反应原理\\nNa₂S₂O₃ + H₂SO₄ → Na₂SO₄ + SO₂↑ + S↓ + H₂O\",\"chips\":0}"
+    },
+    "跳步拦截：未把 2 号试管放入 60℃ 水浴就加酸，提示先预热并记入操作记录": {
+      "pass": true,
+      "detail": "{\"step1\":false,\"last\":\"先把 2 号试管放入 60℃ 恒温水浴锅预热，再滴加稀硫酸。\",\"ops\":1}"
+    },
+    "拖 2 号试管入 60℃ 水浴：试管收入水浴锅、水浴锅脉冲、状态“60℃ · 2号预热”": {
+      "pass": true,
+      "detail": "{\"steps\":[true,false,false,false,false],\"objs\":[\"rack\",\"t1\",\"t3\",\"bath\",\"acid\",\"watch\"],\"pulse\":\"bath\",\"tag\":[\"水浴锅 · 60℃ · 2号预热\"],\"last\":\"把 2 号试管放入 60℃ 恒温水浴锅预热，使管内 Na₂S₂O₃ 溶液达到 60℃ 后再加酸。\"}"
+    },
+    "拖稀硫酸到 1 号试管（25℃）：浅黄色浑浊 8.0 s、秒表显示 8.0 s、1 号脉冲": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,false,false,false],\"pulse\":\"t1\",\"chips\":[\"✦ 1号（25℃）：8.0 s 出现浑浊\"],\"tag1\":\"1号试管 · 25℃ · 8.0 s 浑浊\",\"tagW\":\"秒表 · 8.0 s\",\"reads\":\"✦\\n1号（25℃）：8.0 s 出现浑浊\\n1号（0.10 mol/L，25℃）浑浊时间\\n8.0 s\\n2号（0.10 mol/L，60℃）浑浊时间\\n—\\n3号（0.05 mol/L，25℃）浑浊时间\\n—\\n温度对速率的影响（1 号 vs 2 号）\\n—\\n浓度对速率的影响（1 号 vs 3 号）\\n—\\n反应原理\\nNa₂S₂O₃ + H₂SO₄ → Na₂SO₄ + SO₂↑ + S↓ + H₂O\"}"
+    },
+    "拖稀硫酸到水浴锅（2 号试管在浴中）：2.5 s 出现浑浊、秒表 2.5 s、水浴锅脉冲": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,false,false],\"pulse\":\"bath\",\"chips\":[\"✦ 1号（25℃）：8.0 s 出现浑浊\",\"✦ 2号（60℃）：2.5 s 出现浑浊 · 最快\"],\"tagW\":\"秒表 · 2.5 s\",\"last\":\"向 2 号试管（已在 60℃ 水浴中预热）加入稀硫酸并计时：仅约 2.5 s 就出现浅黄色浑浊，明显快于 1 号。\"}"
+    },
+    "拖稀硫酸到 3 号试管（0.05 mol/L）：16.0 s 浑浊、秒表 16.0 s，结论给出 2.5＜8.0＜16.0 与升温/增大浓度加快": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,false],\"chips\":[\"✦ 1号（25℃）：8.0 s 出现浑浊\",\"✦ 2号（60℃）：2.5 s 出现浑浊 · 最快\",\"✦ 3号：16.0 s 出现浑浊（最慢）\"],\"ops\":5}"
+    },
+    "反应速率记入记录本：翻开第 1 页，含操作时间线、8.0/2.5/16.0 s 读数与结论、搜索框存在": {
+      "pass": true,
+      "detail": "{\"opsItems\":5,\"title\":\"探究温度、浓度对化学反应速率的影响（Na₂S₂O₃ 与稀硫酸）\",\"badge\":\"1\"}"
+    },
+    "生物准备室：5 张实验卡含绿叶色素提取分离，环境 bio|prep": {
+      "pass": true,
+      "detail": "[\"bio-prep-slide\",\"bio-prep-pcr\",\"bio-prep-gel\",\"bio-prep-catalase\",\"bio-prep-pigment\"]"
+    },
+    "色素提取实验初始：研钵、乙醇/CaCO₃/SiO₂ 滴瓶、玻璃棒、层析液烧杯、滤纸条就位，8 步": {
+      "pass": true,
+      "detail": "{\"task\":\"bio-prep-pigment\",\"objs\":[\"mortar\",\"ethanol\",\"caco3\",\"sio2\",\"rod\",\"beaker\",\"strip\"],\"hint\":\"向研钵中加入无水乙醇（溶解色素）\",\"dots\":8,\"chips\":0}"
+    },
+    "跳步拦截：未蘸取滤液就用玻璃棒画线，提示先蘸取滤液且不推进步骤": {
+      "pass": true,
+      "detail": "{\"step5\":false,\"last\":\"玻璃棒还没蘸取色素提取液：先把玻璃棒拖到研钵上蘸取滤液。\"}"
+    },
+    "依次拖乙醇、CaCO₃、SiO₂ 到研钵：前三步完成，研钵标签“已加试剂·待研磨”": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,false,false,false,false,false],\"tagM\":\"研钵 · 已加试剂 · 待研磨\"}"
+    },
+    "点研钵“充分研磨”：深绿色提取液、现象浮签与研钵脉冲": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,false,false,false,false],\"pulse\":\"mortar\",\"chips\":[\"✦ 研磨液呈深绿色 · 色素已提取\"],\"tagM\":\"研钵 · 深绿色提取液\"}"
+    },
+    "拖玻璃棒到研钵：蘸取深绿色滤液，标签“已蘸取深绿色滤液”，尚未画线": {
+      "pass": true,
+      "detail": "{\"step5\":false,\"tagR\":\"玻璃棒 · 已蘸取深绿色滤液\",\"last\":\"用玻璃棒一端在研钵中蘸取少量深绿色滤液；下一步在滤纸条的滤液细线上均匀画 2–3 次。\"}"
+    },
+    "拖玻璃棒到滤纸条：画 2–3 次深绿色滤液细线、滤纸条脉冲与现象浮签": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,true,false,false,false],\"pulse\":\"strip\",\"chips\":[\"✦ 研磨液呈深绿色 · 色素已提取\",\"✦ 滤液细线细而直 · 深绿色\"],\"tagS\":\"层析滤纸条 · 已画滤液细线\"}"
+    },
+    "拖滤纸条到层析液烧杯：滤纸条移至烧杯内、细线保持液面以上，出现“层析液沿滤纸条上升”浮签": {
+      "pass": true,
+      "detail": "{\"step\":true,\"strip\":{\"uid\":\"strip\",\"label\":\"层析滤纸条\",\"x\":0.24,\"z\":-0.06,\"fixed\":false},\"chips\":[\"✦ 研磨液呈深绿色 · 色素已提取\",\"✦ 滤液细线细而直 · 深绿色\",\"✦ 层析液沿滤纸条上升 · 细线未浸入\"]}"
+    },
+    "点滤纸条“观察色素带”：出现 4 条色素带浮签，结论含胡萝卜素/叶绿素a（最宽）/叶绿素b 与溶解度原理解释": {
+      "pass": true,
+      "detail": "{\"step\":[true,true,true,true,true,true,true,false],\"chips\":[\"✦ 研磨液呈深绿色 · 色素已提取\",\"✦ 4 条色素带：橙黄→黄→蓝绿→黄绿\"],\"ops\":9}"
+    },
+    "色素实验记入记录本：翻开第 2 页，含深绿色提取液、滤液细线、4 条色素带与操作时间线": {
+      "pass": true,
+      "detail": "{\"opsItems\":9,\"title\":\"绿叶中色素的提取和分离\",\"badge\":\"2\"}"
+    },
+    "点“重做实验”：台面复位、步骤清零、记录本已有 2 页保留": {
+      "pass": true,
+      "detail": "{\"steps\":[false,false,false,false,false,false,false,false],\"count\":2,\"recorded\":false}"
+    },
+    "第二次色素实验记入记录本：第 3 页出现“同一实验·历次记录”并指向第 2 页": {
+      "pass": true,
+      "detail": "{\"hist\":1,\"histText\":\"同一实验 · 历次记录\\n第 2 页 · 12-31 17:54\",\"count\":3}"
+    },
+    "点“同一实验·历次记录”跳到上一次色素实验页（第 2 页），标题仍为色素提取分离": {
+      "pass": true,
+      "detail": "{\"page\":\"p1798710889796-780\",\"no\":\"第 2 页\",\"hist\":1,\"title\":\"绿叶中色素的提取和分离\"}"
+    },
+    "搜索“叶绿素”：命中的 2 页色素实验保留、标题与现象/结论可被搜索，副标题显示匹配 2 页": {
+      "pass": true,
+      "detail": "{\"items\":2,\"sub\":\"共 3 页 · 匹配 2 页 · 自动保存在本机\"}"
+    },
+    "搜索“速率”：只保留 1 页速率实验，副标题显示匹配 1 页，导出可用": {
+      "pass": true,
+      "detail": "{\"items\":1,\"title\":\"探究温度、浓度对化学反应速率的影响（Na₂S₂O₃ 与稀硫酸）\",\"sub\":\"共 3 页 · 匹配 1 页 · 自动保存在本机\",\"mdDis\":false}"
+    },
+    "搜索无结果：显示“没有匹配…清空搜索”，匹配 0 页，两个导出按钮禁用": {
+      "pass": true,
+      "detail": "{\"items\":0,\"empty\":\"没有匹配「不存在的关键词xyz」的记录，换个关键词或清空搜索试试。\",\"sub\":\"共 3 页 · 匹配 0 页 · 自动保存在本机\",\"mdDis\":true,\"csvDis\":true}"
+    },
+    "清空搜索后切“化学”筛选：只剩 1 页速率实验，副标题“筛选 1 页”，导出按钮标题注明只导出当前筛选 1 页": {
+      "pass": true,
+      "detail": "{\"items\":1,\"title\":\"探究温度、浓度对化学反应速率的影响（Na₂S₂O₃ 与稀硫酸）\",\"sub\":\"共 3 页 · 筛选 1 页 · 自动保存在本机\",\"mdTitle\":\"仅导出当前筛选的 1 页（不是全部 3 页）\",\"csvTitle\":\"仅导出当前筛选的 1 页（不是全部 3 页）\",\"mdDis\":false}"
+    },
+    "按当前筛选导出：Markdown 与 CSV 文件名带“-筛选”，内容只含 1 页速率实验、不含色素实验，toast 报“当前筛选的 1 页”": {
+      "pass": true,
+      "detail": "{\"names\":[\"全真实验室-实验记录本-2026-12-31-筛选.md\",\"全真实验室-实验记录本-2026-12-31-筛选.csv\"],\"toast\":\"已导出当前筛选的 1 页记录（Markdown）。\",\"len\":[1536,949]}"
+    },
+    "移动端 390×844 记录本：书页不溢出、搜索框在目录内、当前页显示 1 个历史记录按钮": {
+      "pass": true,
+      "detail": "{\"vw\":390,\"bookW\":382,\"left\":4,\"paperOverflow\":0,\"searchW\":352,\"searchVal\":\"\",\"histBtn\":1,\"listDir\":\"row\"}"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "实拍脚本记录 9 张过程截图": {
+      "pass": true,
+      "detail": "01-rate-start.png, 02-rate-preheat.png, 03-rate-done.png, 04-notebook-rate.png, 05-pigment-start.png, 06-pigment-soaked.png, 07-pigment-bands.png, 08-notebook-pigment.png, 09-notebook-mobile-search-history.png"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "work": true,
+      "nb": true,
+      "nbVer": "1.1.0",
+      "nbv": "1.2.0",
+      "models": 52,
+      "recipes": 29,
+      "has": true
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "jsErrorCount": 0,
+  "pass": 30,
+  "total": 30
+}

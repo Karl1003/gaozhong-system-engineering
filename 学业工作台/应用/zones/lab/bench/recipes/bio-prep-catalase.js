@@ -8,6 +8,7 @@
     if (f.t2bath) return msg('2 号试管已经在 90℃ 水浴中，管内液体有少量气泡产生。', '');
     t2.hidden = true; t2.x = bath.x; t2.z = bath.z;
     bath.data.running = true; bath.data.bubbles = true; bath.data.tubeColor = [214, 234, 240];
+    bath.data.noTubes = false; bath.data.tubeCount = 1;
     f.t2bath = true; f.t2heated = true;
     var r = msg('把 2 号试管放入 90℃ 恒温水浴锅加热：受热后管内出现少量气泡（H₂O₂ 受热分解，速率仍较慢）。', 'ok'); r.fxUid = 'bath'; return r;
   }
@@ -15,7 +16,7 @@
     var f = S.flags, t2 = K.obj(S, 't2'), bath = K.obj(S, 'bath');
     if (!f.t2bath) return msg('水浴锅里没有 2 号试管。', 'warn');
     f.t2bath = false; t2.hidden = false; K.home(t2);
-    bath.data.running = false; bath.data.bubbles = false;
+    bath.data.running = false; bath.data.bubbles = false; bath.data.noTubes = true; bath.data.tubeCount = 0;
     return msg('已把 2 号试管从水浴锅中取出放回试管架。', '');
   }
   function observeT1(S) {
@@ -49,7 +50,7 @@
       K.mk(S, { uid: 't2', model: 'testTube', label: '2号试管（90℃水浴）', x: -0.605, z: -0.10, data: { level: 0.34, liquidColor: [206, 230, 238], gas: false } });
       K.mk(S, { uid: 't3', model: 'testTube', label: '3号试管（加 FeCl₃）', x: -0.515, z: -0.10, data: { level: 0.34, liquidColor: [206, 230, 238], gas: false } });
       K.mk(S, { uid: 't4', model: 'testTube', label: '4号试管（加肝脏研磨液）', x: -0.425, z: -0.10, data: { level: 0.34, liquidColor: [206, 230, 238], gas: false } });
-      K.mk(S, { uid: 'bath', model: 'waterBath', label: '恒温水浴锅（90℃）', x: 0.02, z: -0.08, fixed: true, data: { running: false, temp: 90, tubeColor: [206, 230, 238], bubbles: false } });
+      K.mk(S, { uid: 'bath', model: 'waterBath', label: '恒温水浴锅（90℃）', x: 0.02, z: -0.08, fixed: true, data: { running: false, temp: 90, tubeColor: [206, 230, 238], bubbles: false, noTubes: true, tubeCount: 0 } });
       K.mk(S, { uid: 'fe', model: 'dropperBottle', label: 'FeCl₃ 溶液', x: 0.38, z: -0.12, data: { color: [198, 122, 58] } });
       K.mk(S, { uid: 'liver', model: 'dropperBottle', label: '新鲜肝脏研磨液', x: 0.54, z: 0.06, data: { color: [146, 96, 68] } });
       S.flags = { t2bath: false, t2heated: false, t1obs: false, fe: false, liver: false };

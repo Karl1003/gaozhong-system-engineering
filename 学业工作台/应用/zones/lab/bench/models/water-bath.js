@@ -11,7 +11,8 @@
     out.push(it(BASE, [0, 0.047, 0], [228, 230, 226], { spec: 0.3 }));
     out.push(it(DECK, [0, 0.094, 0], [190, 198, 202], { spec: 0.75 }));
     out.push(it(TANK, [-0.025, 0.1015, -0.025], [78, 148, 194], { alpha: 0.9, spec: 0.5 }));
-    for (var i = 0; i < 2; i++) {
+    var nt = d.noTubes ? 0 : Math.max(0, Math.min(2, d.tubeCount == null ? 2 : d.tubeCount));
+    for (var i = 0; i < nt; i++) {
       var tx = -0.075 + i * 0.1, tz = -0.025;
       out.push(it(TUBE, [tx, 0.163, tz], [196, 228, 238], { alpha: 0.34, double: true, spec: 0.8 }));
       out.push(it(C.cylinder(0.013, 0.013, 0.075, 10, true), [tx, 0.137, tz], tc, { alpha: 0.85 }));

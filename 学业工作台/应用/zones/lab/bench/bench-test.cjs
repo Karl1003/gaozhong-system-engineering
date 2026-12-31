@@ -4,6 +4,7 @@ const path = require('path');
 const vm = require('vm');
 global.window = global;
 global.FullLab3DCore = require(path.join(__dirname, '..', '3d', 'fulllab-3d-core.js'));
+global.FullLab3DVessels = require(path.join(__dirname, '..', '3d', 'fulllab-3d-vessels.js'));
 function load(rel) { vm.runInThisContext(fs.readFileSync(path.join(__dirname, rel), 'utf8'), { filename: rel }); }
 load('bench-models.js');
 load('bench-geom.js');

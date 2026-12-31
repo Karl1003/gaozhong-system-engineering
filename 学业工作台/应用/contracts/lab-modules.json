@@ -1569,6 +1569,21 @@
       "suite": "lab-fulllab-3d"
     },
     {
+      "id": "fulllab-3d-vessels",
+      "title": "全真3D内核·真实实验室瓶罐模型（旋转成型/8瓶型/墙架/试剂柜/试剂库/器皿柜）",
+      "api": "FullLab3DVessels",
+      "kind": "model",
+      "subject": "",
+      "page": "全真实验室.html",
+      "hash": "",
+      "compose": false,
+      "source": "3d/fulllab-3d-vessels.js",
+      "pages": [
+        "全真实验室.html"
+      ],
+      "suite": "lab-fulllab-3d"
+    },
+    {
       "id": "fulllab-3d-world",
       "title": "全真3D内核·三科 19 工位世界（碰撞盒/拾取/设备形态同步）",
       "api": "FullLab3DWorld",

@@ -13,7 +13,7 @@ const sb = { window: {} }; sb.window.window = sb.window; vm.createContext(sb);
 ['full-lab-fp-data.js', 'full-lab-data.js', 'full-lab-physics.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(APP, f), 'utf8'), sb, { filename: f }));
 const FD = sb.window.FullLabFPData, D = sb.window.FullLabData;
 assert(FD && D && sb.window.FullLabPhysics, '应用数据未加载：' + APP);
-for (const f of ['fulllab-3d-core.js', 'fulllab-3d-physics.js', 'fulllab-3d-notes.js', 'fulllab-3d-curriculum.js', 'fulllab-3d-world.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sb, { filename: f });
+for (const f of ['fulllab-3d-core.js', 'fulllab-3d-physics.js', 'fulllab-3d-notes.js', 'fulllab-3d-vessels.js', 'fulllab-3d-curriculum.js', 'fulllab-3d-world.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sb, { filename: f });
 const C = sb.window.FullLab3DCore, P = sb.window.FullLab3DPhysics, N = sb.window.FullLab3DNotes, WD = sb.window.FullLab3DWorld, CUR = sb.window.FullLab3DCurriculum;
 
 /* ---------- 1. 内核 ---------- */
@@ -75,7 +75,7 @@ test('真实实验室外壳与细节：房间名牌/出口灯/废液桶/门玻�
   const chem = worlds.chem, phy = worlds.phy, dots = phy.items.filter(it => it.lod === 2 && it.pos[1] > 0.8 && it.pos[1] < 0.9).length;
   assert(chem.labels.some(l => l.room && /化学/.test(l.text)), '房间名牌'); assert(chem.labels.some(l => /废液/.test(l.text)), '危废桶标签'); assert(chem.labels.some(l => /出入口/.test(l.text)), '出入口标签');
   assert(chem.items.some(it => it.wall && it.color.join() === '64,214,120'), '安全出口灯'); assert(chem.items.some(it => it.color.join() === '116,136,150'), '门扇'); assert(chem.items.some(it => it.wall && it.color.join() === '228,235,238'), '墙体');
-  assert(chem.items.some(it => !it.pick && it.color.join() === '150,158,166'), '化学挡水边'); assert(chem.items.some(it => !it.pick && it.color.join() === '212,220,226'), '洗瓶'); assert(dots >= 40, '光学孔阵 ' + dots);
+  assert(chem.items.some(it => !it.pick && it.color.join() === '150,158,166'), '化学挡水边'); assert(chem.items.some(it => it.color.join() === '56,112,188' && Math.abs(it.pos[0] - 7.8) < 0.12 && Math.abs(it.pos[2] - 5.36) < 0.12), '洗瓶'); assert(dots >= 40, '光学孔阵 ' + dots);
   const wallN = chem.items.filter(it => it.wall || it.ceil).length; assert(wallN > 200, 'wall/ceil ' + wallN); return '墙顶件 ' + wallN + '，孔阵 ' + dots + ' 点';
 });
 test('第十一轮真实房间：三科各 3 间功能实验室 + 大厅吊牌 + 素色整片地坪（不再棋盘格）+ 边台/试剂架/培养箱', () => {
@@ -138,11 +138,11 @@ test('第十二轮针对性设计：玻璃隔断分格立柱/门禁读卡器/出
   });
   assert(has('chem', it => it.color.join() === '208,214,208' && it.pos[1] === 1.36 && it.pos[2] === 2.9), '隔断分格立柱');
   assert(hasC('chem', '196,220,234') && hasC('chem', '200,224,234'), '化:沥干架/干燥器');
-  assert(has('chem', it => it.pos[0] > 4.5 && it.pos[0] < 5.0 && it.pos[1] > 0.8 && it.pos[1] < 1.0 && it.color.join() === '176,124,64'), '化:溶剂推车');
+  assert(has('chem', it => it.pos[0] > 4.5 && it.pos[0] < 5.0 && it.pos[1] > 0.8 && it.pos[1] < 1.0 && it.color.join() === '154,96,46'), '化:准备台棕色试剂瓶');
   assert(hasC('bio', '86,94,102') && hasC('bio', '216,184,48'), '生:玻片柜/生物危害桶');
   assert(hasC('phy', '48,56,66') && hasC('phy', '56,64,74'), '物:光学器件柜/电学器材柜');
   WD.SUBJECTS.forEach(s => assert(hasC(s, '226,234,234', it => it.wall) && hasC(s, '150,164,172', it => it.wall), s + ' 边台瓷砖背板'));
-  assert(WD.version === '1.5.0', 'world version ' + WD.version);
+  assert(WD.version === '1.6.0', 'world version ' + WD.version);
   return '门禁×9 / 灭火器×3 / 分格立柱 / 推车/干燥器/玻片柜/生物危害桶/光学柜/电学柜 / 瓷砖背板×3';
 });
 
@@ -198,7 +198,7 @@ test('第五轮通用设施：入口/应急三科共享、湿法操作化生共�
 });
 test('第五轮场景细节：定量分析室/四色柜/生物水浴与层析/显微计数/无菌锥形瓶/沥干架/力学挂板/电磁扩展/光学折射/气体油膜/示波器', () => {
   const chem = worlds.chem, bio = worlds.bio, phy = worlds.phy, has = (w, f) => w.items.some(f), col = c => o => o.color && o.color.join() === c && !o.pick;
-  assert(has(chem, col('30,80,140')) && has(chem, col('56,62,70')), '化学容量瓶/滴定台'); assert(has(chem, col('208,168,48')) && has(chem, col('66,116,186')) && has(chem, col('190,64,52')) && has(chem, col('212,214,208')), '四色柜');
+  assert(has(chem, col('38,84,150')) && has(chem, col('56,62,70')), '化学容量瓶/滴定台'); assert(has(chem, col('208,168,48')) && has(chem, col('66,116,186')) && has(chem, col('190,64,52')) && has(chem, col('212,214,208')), '四色柜');
   assert(has(bio, col('176,186,196')) && has(bio, col('204,208,202')) && has(bio, col('234,236,226')), '水浴锅/研钵/层析缸'); assert(has(bio, col('70,78,90')) && has(bio, col('188,210,224')), '计数器/血细胞计数板'); assert(has(bio, col('126,136,148')), '沥干架');
   assert(has(phy, col('100,110,124')) && has(phy, col('50,58,72')), '力学挂板/打点计时器'); assert(has(phy, col('206,164,52')) && has(phy, col('56,132,92')) && has(phy, col('64,72,84')), '多用电表/传感器板/变压器'); assert(has(phy, col('226,228,220')) && has(phy, col('52,58,70')), '量角盘/滤光片盒'); assert(has(phy, col('128,138,150')) && has(phy, col('112,164,190')), '油膜水盘'); assert(has(phy, col('70,80,94')), '示波器');
   return '化3项/生5项/物7项场景细节均存在';
@@ -270,6 +270,44 @@ test('第七轮 实验器材补齐：原电池/电镀槽/恒温水浴、酯化�
 /* ---------- 6. 性能代理（非帧率声明） ---------- */test('性能代理：960×540 三科各渲染 30 帧，记录可见面数与纯 JS 耗时（真实帧率由 Edge 冒烟测量）', () => { const out = []; WD.SUBJECTS.forEach(s => { const sp = FD.subjects[s].spawn, cam = C.makeCamera({ x: sp.x, y: 1.55, z: sp.y, yaw: sp.ang, w: 960, h: 540 }), w = worlds[s]; w.lights.dir = w.lights.dir; const ctx = mockCtx(() => {}); const t0 = process.hrtime.bigint(); let faces = 0; for (let i = 0; i < 30; i++) { cam.yaw = sp.ang + (i % 30) / 30 * Math.PI * 2; const r = C.render(ctx, cam, w); faces += r.drawn; } const ms = Number(process.hrtime.bigint() - t0) / 1e6 / 30; out.push(s + ' ' + Math.round(faces / 30) + ' 面/帧 ' + ms.toFixed(2) + ' ms/帧(JS)'); }); return out.join('；'); });
 
 function mockCtx(onCall) { const grad = { addColorStop() {} }; return new Proxy({}, { get(t, k) { if (k === 'measureText') return () => ({ width: 40 }); if (k === 'createLinearGradient' || k === 'createRadialGradient') return () => grad; return (...a) => { onCall(...a); }; }, set() { return true; } }); }
+
+
+/* ---------- 21. 真实瓶罐模型（fulllab-3d-vessels） ---------- */
+const VD = sb.window.FullLab3DVessels;
+test('瓶罐模块：8 种真实瓶型均可构建、无 NaN、多部件（瓶身/标签/塞盖/液体）', () => {
+  assert(VD && VD.version === '1.0.0', '瓶罐模块未加载');
+  assert(VD.kinds.length === 8 && VD.kinds.join() === 'narrow,wide,dropper,media,plastic,wash,volumetric,jar', '瓶型 ' + VD.kinds.join());
+  const sizes = { narrow: 500, wide: 250, dropper: 60, media: 500, plastic: 500, wash: 500, volumetric: 100, jar: 250 }, out = [];
+  VD.kinds.forEach(k => { const b = VD.build(k, { size: sizes[k], seg: 8 }); assert(b.parts.length >= 2, k + ' 部件 ' + b.parts.length); let ff = 0; b.parts.forEach(p => { assert(p.mesh.verts.length >= 8 && p.mesh.faces.length >= 4, k + ' 网格过简'); p.mesh.verts.forEach(v => v.forEach(c => assert(isFinite(c), k + ' NaN'))); ff += p.mesh.faces.length; }); assert(b.h > 0.05 && b.r > 0.015, k + ' 尺寸异常'); out.push(k + ' ' + b.parts.length + 'p/' + ff + 'f'); });
+  return out.join(' · ');
+});
+test('真实标准尺寸：JY/T 0452 细口瓶 500 mL=172/Ø83、广口瓶 250 mL=110/Ø70；GB/T 12806 容量瓶 100 mL=180/Ø60', () => {
+  const sp = VD.specs(); assert(VD.standards.reagent === 'JY/T 0452-2011' && VD.standards.volumetric === 'GB/T 12806-2011', '标准名'); assert(sp.narrow[500].h === 0.172 && sp.narrow[500].d === 0.083 && sp.narrow[500].bodyH === 0.160 && sp.narrow[500].mouth === 0.056, '细口瓶 500'); assert(sp.wide[250].h === 0.110 && sp.wide[250].d === 0.070, '广口瓶 250'); assert(sp.volumetric[100].h === 0.180 && sp.volumetric[100].d === 0.060 && sp.volumetric[100].neckD < 0.02, '容量瓶 100'); return 'narrow500 ' + sp.narrow[500].h * 1000 + '/' + sp.narrow[500].d * 1000 + ' mm';
+});
+test('三档细节：full > mid > lite，远景 lite 低于 full 一半（柜内/高密度陈列不拖垮帧率）', () => {
+  const full = VD.build('narrow', { size: 250, seg: 8 }), mid = VD.build('narrow', { size: 250, seg: 6, mid: true }), lite = VD.build('narrow', { size: 250, seg: 6, lite: true, liquid: 0 });
+  const n = b => b.parts.reduce((a, p) => a + p.mesh.faces.length, 0);
+  assert(n(full) > n(mid) && n(mid) > n(lite) && n(lite) * 2 < n(full), [n(full), n(mid), n(lite)].join('/')); return 'full/mid/lite = ' + n(full) + '/' + n(mid) + '/' + n(lite) + ' 面';
+});
+test('试剂柜：真实柜体（背板/侧板/层板/防溢垫/双门玻璃/拉手/层签）+ 9 个真瓶，物理主题放器皿盒', () => {
+  const w = { items: [] }; VD.buildWallCabinet(w, { ix: 1, iz: 1, along: true, fs: 1, theme: 'chem' });
+  const glass = w.items.filter(i => i.alpha && i.double && i.color && i.color.join() === '198,224,236');
+  assert(glass.length === 1 && glass[0].pos[2] > 1.12, '玻璃门'); assert(w.items.length >= 50, '物件 ' + w.items.length);
+  const px = { items: [] }; VD.buildWallCabinet(px, { ix: 1, iz: 1, along: false, fs: -1, theme: 'phy' }); assert(px.items.length > 25 && px.items.some(i => i.color.join() === '142,154,166'), '物理器皿盒'); return '化柜 ' + w.items.length + ' 件 / 物柜 ' + px.items.length + ' 件';
+});
+test('试剂库与墙架：货架每层真瓶成排、墙架带挡杆/立柱/前沿标签条，三科世界无旧占位彩柱', () => {
+  const w = { items: [] }; VD.addStore(w, { cx: 0, T: 0.9, cz: 0, pick: 's1.shelf', theme: 'chem' }); assert(w.items.length >= 45, 'store ' + w.items.length); assert(w.items.some(i => i.pick === 's1.shelf' && i.alpha === 0.74), '琥珀瓶');
+  const sw = { items: [] }; VD.addWallShelf(sw, { cx: 0.42, z: 1.65, len: 1.25, y: 1.52, dep: 0.30, faceSign: 1, theme: 'chem' });
+  assert(sw.items.length >= 20, 'wall shelf ' + sw.items.length); assert(sw.items.some(i => i.color.join() === '178,186,194'), '挡杆/立柱'); assert(sw.items.some(i => i.color.join() === '244,242,230'), '前沿标签条');
+  const oldChem = worlds.chem.items.some(i => i.color && i.color.join() === '212,220,226' && i.pos[1] > 0.8 && i.pos[1] < 1.0); assert(!oldChem, '旧洗瓶圆柱仍在');
+  return '试剂库 ' + w.items.length + ' 件 / 墙架 ' + sw.items.length + ' 件';
+});
+test('三科世界瓶罐面数预算与合法性：chem<17000 / bio<16000 / phy<10000，全物件无 NaN', () => {
+  const faces = s => worlds[s].items.reduce((a, i) => a + i.mesh.faces.length, 0), out = {};
+  WD.SUBJECTS.forEach(s => { assert(worlds[s].items.every(i => i.pos.every(Number.isFinite) && i.color), s + ' 物件非法'); out[s] = faces(s); });
+  assert(out.chem < 17000 && out.chem > 13000, 'chem ' + out.chem); assert(out.bio < 16000 && out.bio > 11000, 'bio ' + out.bio); assert(out.phy < 10000, 'phy ' + out.phy);
+  return 'chem ' + out.chem + ' / bio ' + out.bio + ' / phy ' + out.phy + ' 面';
+});
 
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 fs.writeFileSync(path.join(__dirname, 'test-result.json'), JSON.stringify({ time: new Date().toISOString(), pass: fails === 0, total: results.length, failed: fails, results }, null, 2));

@@ -1,0 +1,94 @@
+{
+  "time": "2026-12-31T11:21:32.793Z",
+  "checks": {
+    "瓶罐模块 v1.0.0 与 3D 世界 v1.6.0 随页加载（8 瓶型）": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"vessels\":true,\"vv\":\"1.0.0\",\"kinds\":[\"narrow\",\"wide\",\"dropper\",\"media\",\"plastic\",\"wash\",\"volumetric\",\"jar\"],\"world\":\"1.6.0\",\"env\":\"1.1.0\"}"
+    },
+    "三科世界重建合法且瓶罐面数在预算内（chem<17000 / bio<16000 / phy<10000，无 NaN）": {
+      "pass": true,
+      "detail": "{\"chem\":{\"items\":1626,\"faces\":15787,\"bad\":0,\"picks\":226,\"amber\":63,\"caps\":20},\"bio\":{\"items\":1524,\"faces\":13646,\"bad\":0,\"picks\":141,\"amber\":40,\"caps\":47},\"phy\":{\"items\":1376,\"faces\":8912,\"bad\":0,\"picks\":162,\"amber\":2,\"caps\":0}}"
+    },
+    "36 组台面环境全部合法，化学实验台货架换成真实瓶罐（物品数≥90、琥珀瓶≥1）": {
+      "pass": true,
+      "detail": "{\"scenes\":36,\"bad\":0,\"min\":52,\"chemBench\":99,\"shelf\":3}"
+    },
+    "台面模式打开并显示含真实瓶罐货架的场景": {
+      "pass": true,
+      "detail": "{\"on\":true,\"title\":\"台面操作模式\\n岛式中央实验台\\n化学实验区 · 台面操作模式 · 本工位 7 项实验\",\"items\":0}"
+    },
+    "真实 Edge 首帧渲染性能：化学试剂库近景 40 帧平均 <40 ms、生物墙架近景 <40 ms": {
+      "pass": true,
+      "detail": "chem 25.98 ms / 2955 面 · bio 4.4 ms / 436 面"
+    },
+    "页面零 JS 异常 / 控制台错误": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "states": {
+    "worlds": {
+      "chem": {
+        "items": 1626,
+        "faces": 15787,
+        "bad": 0,
+        "picks": 226,
+        "amber": 63,
+        "caps": 20
+      },
+      "bio": {
+        "items": 1524,
+        "faces": 13646,
+        "bad": 0,
+        "picks": 141,
+        "amber": 40,
+        "caps": 47
+      },
+      "phy": {
+        "items": 1376,
+        "faces": 8912,
+        "bad": 0,
+        "picks": 162,
+        "amber": 2,
+        "caps": 0
+      }
+    },
+    "envs": {
+      "scenes": 36,
+      "bad": 0,
+      "min": 52,
+      "chemBench": 99,
+      "shelf": 3
+    },
+    "benchOpen": {
+      "on": true,
+      "title": "台面操作模式\n岛式中央实验台\n化学实验区 · 台面操作模式 · 本工位 7 项实验",
+      "items": 0
+    }
+  },
+  "perf": {
+    "chemStore": {
+      "frames": 40,
+      "avgMs": 25.98,
+      "facesPerFrame": 2955,
+      "width": 1280,
+      "height": 760,
+      "rafFps": 54.8,
+      "rafFrameMs": 18.25
+    },
+    "bioShelf": {
+      "frames": 40,
+      "avgMs": 4.4,
+      "facesPerFrame": 436,
+      "width": 1280,
+      "height": 760,
+      "rafFps": 260.9,
+      "rafFrameMs": 3.83
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "total": 6,
+  "failed": 0
+}

@@ -1,4 +1,4 @@
-# 台面操作模式（LabBenchWork）· 第十三—十九轮
+# 台面操作模式（LabBenchWork）· 第十三—二十一轮
 
 > 位置：`学业工作台/应用/zones/lab/bench/`。全真实验室纯 3D 页进入工位后，由 `full-lab-fp-stations.js` 委托给本目录接管；旧「右侧表单 + 标签页 + 下拉选试剂」面板已不再用于实验操作。
 
@@ -13,7 +13,7 @@
 | `references/lab-references.js` | 由脚本生成的资料库脚本，全真页在 `bench-work.js` 之前加载 |
 | `references/assets/*.jpg` `assets/sounds/*.wav` | 30 张本地真实参考图（滴瓶/试剂瓶、平衡/原电池/弹簧/双缝/质壁分离/临时装片/容量瓶实拍等，均带来源 URL）+ 8 条本地程序合成 WAV 音效（`synth-sounds.cjs` 可重复生成，22.05 kHz 单声道，非现场录音） |
 | `models/*.js`（52 个） | 每个物件一个独立文件、一个 `build(data, t, place)`，返回 3D items；本地原点在台面中心，Y 向上、底部 y=0；改模型只改一个文件，可按 `model` id 在任意实验台配方中复用 |
-| `bench-env.js` | 分站环境 `LabBenchEnv`（v1.0.0）：`build(sub, station)` 返回 `{ items, bg, lights, fog }`；12 个工位 × 3 学科 = 36 组场景，含通风柜、超净台、光学暗室、电学洞洞板、力学挂杆、热学窗光、近代物理暗室与各科通用实验室墙面（窗/百叶窗/瓷砖墙/搁板/海报/挂钟/台柜） |
+| `bench-env.js` | 分站环境 `LabBenchEnv`（v1.1.0）：`build(sub, station)` 返回 `{ items, bg, lights, fog }`；12 个工位 × 3 学科 = 36 组场景，含通风柜、超净台、光学暗室、电学洞洞板、力学挂杆、热学窗光、近代物理暗室与各科通用实验室墙面（窗/百叶窗/瓷砖墙/搁板/海报/挂钟/台柜）；挂墙搁板（玻璃器皿 / 容量瓶 / 标本）已换成 `3d/fulllab-3d-vessels.js` 的真实瓶罐（9 个真瓶 / 5 容量瓶+2 瓶+洗瓶 / 4 标本盒+4 标本瓶），带挡杆、立柱与前沿标签条 |
 | `recipes/recipe-kit.js` | 配方工具包 `LabBenchRecipes`：物件创建 `mk / obj / byModel / home / near`、倾倒 `pourBeaker`、试剂与数据查询、幂次与化学式格式化、反应匹配 |
 | `recipes/chem.js` / `bio.js` / `phy.js` | 基础台面实验配方（化学 8 / 生物 6 / 物理 7），每个配方声明 `setup / steps / actions / act / drop / readouts / result / tick / inset / tag`；与下列专项文件合计 29 个 |
 | `recipes/chem-more.js` | 「配制一定物质的量浓度的 NaCl 溶液」（容量瓶、电子天平、称量纸、洗瓶、胶头滴管，13 步） |
@@ -58,6 +58,8 @@
 
 第二十轮扩容与深化：资料库 v1.2.0 扩至 **11 实验 / 11 器皿 / 30 图 / 43 视频 / 8 可试听 WAV / 62 来源**（103 条），新增实验解析 `chem-equilibrium`、`chem-electro`、`chem-volflask`、`phy-spring`、`phy-double`、`bio-plasmolysis`、`bio-slide`；新增器皿 `beaker`、`alcohol-lamp`、`test-tube-rack`、`glass-rod`、`microscope`、`galvanometer`；新增 19 张本地真实参考图与 28 条视频线索；`sounds` 全部配 `assets/sounds/*.wav`（`synth-sounds.cjs` 合成滴液、倾倒、振荡、秒表、玻璃轻碰、通气、燃焰、通风 8 条）并在资料库「声音」页用 `<audio controls>` 离线试听。`REF_TASK_MAP` 扩到 11 个任务自动定位当前实验；选中物件右栏新增「▤ 查看『器皿名』真实器皿资料」直达器皿卡并聚焦。顶栏新增「🔊 音效 / 🔇 静音」按钮（记忆 `labBenchSfx`），`finish()` 按操作文本匹配 `滴液/倾倒/振荡/燃焰/玻璃轻碰/秒表` 触发操作音效，`state()` 增 `sfx/sfxLast/sfxCount`。`build-references.cjs` 增 WAV 头与时长、视频索引校验；`bench-test.cjs` 校验资料库 11/11/30/43/8 与 8 个 WAV。
 
+第二十一轮瓶罐真实化：新增共享瓶罐模型库 `../3d/fulllab-3d-vessels.js`（v1.0.0，UMD，`FullLab3DVessels`；8 种瓶型：细口瓶 / 广口瓶 / 培养基瓶 / 塑料试剂瓶 / 滴瓶 / 洗瓶 / 容量瓶 / 标本瓶；尺寸依据 JY/T 0452—2011、GB/T 11414—2007、GB/T 12806—2011；三档细节 full / mid / lite；旋转成型瓶身、圆肩收颈、磨口塞/螺旋盖、环绕标签与色标、液体/粉末内容物）。`bench-env.js` 顶栏挂 `FullLab3DVessels`，`addShelf` 三类搁板改用真瓶成排陈列并保留防滑挡杆、立柱、前沿标签条与 accent 色条；`bench-test.cjs` 注入 `global.FullLab3DVessels`，15 项环境断言与 36 场景全部通过。
+
 新增物件：在 `models/` 写 `LabBenchModels.add(id, 名称, 说明, [宽,高,深], build, anchor?)`，并在 `全真实验室.html` 的 bench 脚本区按序加一行 `<script>`；配方里用 `K.mk(S, { uid, model: id, label, x, z, data })` 摆放。
 
 ## 五、29 个实验任务
@@ -70,6 +72,7 @@
 
 - `node 学业工作台/应用/zones/lab/bench/references/build-references.cjs`（改资料库 JSON 后重建 `lab-references.js`，输出 `REFERENCES {"experiments":11,"vessels":11,"images":30,"videos":43,"sounds":8,"audioFiles":8}`；如需重新生成 8 条 WAV 先跑 `node references/synth-sounds.cjs`）
 - `node 学业工作台/应用/zones/lab/bench/bench-test.cjs`（应输出 MODELS 52 模型/1005 items/0 bad、MODEL_DETAIL 8 变体/0 失败、REFERENCES 0 失败、NOTEBOOK fails []、PHENOMENON fails []、ENV 36 场景 0 失败、RECIPES 29、SOLVE 29/29、NEG 无失败）
+- `node 学业工作台/盘点/项目体系/回执/P-316/tools/round21-vessels-smoke.mjs`（第二十一轮真实 Edge 冒烟 6/6、jsError 0：模块/版本/8 瓶型、三科世界合法与面数预算、36 组台面环境与化学实验台真瓶货架、台面模式打开、首帧性能 <40ms；6 张实拍在 `验收证据/round21-vessels/`）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round20-bench-smoke.mjs`（第二十轮真实 Edge 冒烟 13/13、jsError 0；13 张实拍在 `验收证据/round20-bench/`：平衡初始与完成、平衡/原电池/弹簧/双缝/质壁分离/临时装片/容量瓶资料库、8 条可试听声音页、物件资料直达、搜索盐桥、390 宽移动端声音页）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round19-bench-smoke.mjs`（第十九轮真实 Edge 冒烟 13/13、jsError 0；计数已同步第二十轮资料库；12 张实拍在 `验收证据/round19-bench/`）
 - `node 学业工作台/盘点/项目体系/回执/P-316/tools/round18-bench-smoke.mjs`（第十八轮真实 Edge 冒烟 30/30、jsError 0；9 张实拍在 `验收证据/round18-bench/`：反应速率初始/2号水浴预热/完成结论、速率记录本页、色素提取初始/层析完成四条色素带、色素记录本页、390 宽移动端搜索与历次记录互跳）

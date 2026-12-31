@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  var M = root.LabBenchModels, C = root.FullLab3DCore;
+  var M = root.LabBenchModels, C = root.FullLab3DCore, V = root.FullLab3DVessels;
   if (!M || !C) return;
   var it = M.it;
   var POOL = C.cylinder(1, 1, 0.002, 22, true);
@@ -62,40 +62,39 @@
     items.push(it(C.box(1.86, 0.03, 0.16), [0, 1.355, -0.4], cfg.shelf || [226, 231, 233], { floor: true, spec: 0.18 }));
     items.push(it(C.box(0.03, 0.14, 0.14), [-0.72, 1.29, -0.41], cfg.bracket || [156, 166, 172], { floor: true }));
     items.push(it(C.box(0.03, 0.14, 0.14), [0.72, 1.29, -0.41], cfg.bracket || [156, 166, 172], { floor: true }));
-    var top = 1.37;
+    var top = 1.37, zs = -0.4;
+    function vput(x, kind, opts, yaw) { if (V) V.place(items, it, x, top, zs, kind, Object.assign({ seg: 8, mid: true }, opts), { floor: true, yaw: yaw || 0 }); }
     if (kind === 'glass') {
-      var pal = cfg.glassPal || [[190, 220, 230, 0.55], [130, 92, 54, 0.85], [190, 220, 230, 0.55], [96, 156, 216, 0.72], [190, 220, 230, 0.55], [238, 240, 238, 0.82], [190, 220, 230, 0.55], [170, 112, 48, 0.85], [190, 220, 230, 0.55], [110, 168, 130, 0.7]];
-      var xs = [-0.78, -0.64, -0.5, -0.34, -0.2, -0.06, 0.08, 0.22, 0.38, 0.52, 0.66, 0.78];
-      for (var i = 0; i < xs.length; i++) {
-        var g = pal[i % pal.length], r = 0.042 + (i % 4) * 0.009, h = 0.1 + (i % 3) * 0.025, zz = -0.4 + (i % 3) * 0.02 - 0.02;
-        items.push(it(C.cylinder(r, r * 0.94, h, 12, true), [xs[i], top + h / 2, zz], g.slice(0, 3), { floor: true, alpha: g[3], spec: 0.5 }));
-        items.push(it(C.cylinder(r * 0.45, r * 0.42, h * 0.25, 10, true), [xs[i], top + h + h * 0.1, zz], g.slice(0, 3), { floor: true, alpha: Math.min(0.9, g[3] + 0.15), spec: 0.4 }));
-      }
+      var gs = [
+        [-0.79, 'narrow', { size: 250, glass: 'amber', liquid: 0.62, liquidColor: [112, 70, 30], tag: [206, 70, 52] }],
+        [-0.5925, 'media', { size: 250, capColor: [46, 104, 186], liquid: 0.66, liquidColor: [190, 222, 232], tag: [54, 108, 186] }],
+        [-0.395, 'narrow', { size: 250, glass: 'clear', liquid: 0.55, liquidColor: [84, 140, 200], tag: [58, 122, 170] }],
+        [-0.1975, 'wide', { size: 250, glass: 'clear', liquid: 0, fillColor: [236, 236, 228], fill: 0.46, tag: [206, 160, 52] }],
+        [0, 'volumetric', { size: 100, stopperColor: [38, 84, 150], liquid: 0.55, liquidColor: [70, 126, 190] }],
+        [0.1975, 'dropper', { size: 60, glass: 'amber', teatColor: [188, 62, 54], liquid: 0.55, tag: [206, 70, 52] }],
+        [0.395, 'wash', { capColor: [56, 112, 188], liquid: 0.52, liquidColor: [198, 226, 238] }],
+        [0.5925, 'media', { size: 500, capColor: [220, 116, 56], liquid: 0.6, liquidColor: [204, 224, 196], tag: [206, 118, 52] }],
+        [0.79, 'narrow', { size: 500, glass: 'amber', liquid: 0.58, liquidColor: [112, 70, 30], tag: [206, 70, 52] }]
+      ];
+      gs.forEach(function (g) { vput(g[0], g[1], g[2], g[1] === 'wash' ? 0 : (g[0] > 0 ? -8 : 8)); });
+      items.push(it(C.box(1.86, 0.012, 0.012), [0, 1.392, -0.315], [172, 182, 190], { floor: true, spec: 0.5 }));
+      items.push(it(C.box(0.014, 0.075, 0.014), [-0.923, 1.36, -0.315], [172, 182, 190], { floor: true, spec: 0.4 }));
+      items.push(it(C.box(0.014, 0.075, 0.014), [0.923, 1.36, -0.315], [172, 182, 190], { floor: true, spec: 0.4 }));
+      items.push(it(C.box(1.86, 0.026, 0.004), [0, 1.348, -0.318], [244, 242, 230], { floor: true, spec: 0.06 }));
+      items.push(it(C.box(0.42, 0.008, 0.006), [-0.62, 1.348, -0.315], cfg.accent || [58, 142, 132], { floor: true }));
     } else if (kind === 'volumetric') {
-      for (var v = 0; v < 7; v++) {
-        var vx = -0.8 + v * 0.22, col = v % 3 === 0 ? [206, 232, 240] : [188, 222, 234];
-        items.push(it(C.sphere(0.05, 14, 8), [vx, top + 0.05, -0.4], col, { floor: true, alpha: 0.34, double: true, spec: 0.8 }));
-        items.push(it(C.cylinder(0.016, 0.016, 0.115, 10, true), [vx, top + 0.155, -0.4], col, { floor: true, alpha: 0.42, double: true, spec: 0.7 }));
-        items.push(it(C.cylinder(0.02, 0.02, 0.018, 10, true), [vx, top + 0.222, -0.4], [82, 140, 156], { floor: true, alpha: 0.85 }));
-        items.push(it(C.box(0.05, 0.008, 0.004), [vx, top + 0.125, -0.383], [240, 244, 244], { floor: true, alpha: 0.7 }));
-      }
-      for (var b = 0; b < 3; b++) {
-        var bx = 0.42 + b * 0.17;
-        items.push(it(C.cylinder(0.042, 0.042, 0.11, 12, true), [bx, top + 0.055, -0.39], b === 1 ? [146, 102, 58] : [194, 222, 230], { floor: true, alpha: 0.6, spec: 0.6 }));
-        items.push(it(C.cylinder(0.026, 0.026, 0.024, 10, true), [bx, top + 0.122, -0.39], [48, 86, 156], { floor: true }));
-      }
+      var vs = [[-0.78, 'volumetric', { size: 50, stopperColor: [58, 116, 190], liquid: 0.6, liquidColor: [70, 126, 190] }], [-0.62, 'volumetric', { size: 100, stopperColor: [172, 96, 42], liquid: 0.6, liquidColor: [206, 138, 62] }], [-0.46, 'volumetric', { size: 50, stopperColor: [172, 96, 42], liquid: 0.6, liquidColor: [206, 138, 62] }], [-0.3, 'volumetric', { size: 100, stopperColor: [58, 116, 190], liquid: 0.6, liquidColor: [70, 126, 190] }], [-0.14, 'volumetric', { size: 50, stopperColor: [58, 116, 190], liquid: 0.6, liquidColor: [70, 126, 190] }], [0.2, 'narrow', { size: 250, glass: 'amber', liquid: 0.58, liquidColor: [112, 70, 30], tag: [206, 70, 52] }], [0.44, 'narrow', { size: 250, glass: 'clear', liquid: 0.55, liquidColor: [84, 140, 200], tag: [58, 122, 170] }], [0.68, 'wash', { capColor: [56, 112, 188], liquid: 0.5, liquidColor: [198, 226, 238] }]];
+      vs.forEach(function (g) { vput(g[0], g[1], g[2], 0); });
+      items.push(it(C.box(1.86, 0.012, 0.012), [0, 1.392, -0.315], [172, 182, 190], { floor: true, spec: 0.5 }));
+      items.push(it(C.box(1.86, 0.026, 0.004), [0, 1.348, -0.318], [240, 244, 242], { floor: true, spec: 0.06 }));
     } else if (kind === 'specimen') {
-      for (var s = 0; s < 5; s++) {
-        var sx = -0.78 + s * 0.25, sc = s % 2 ? [96, 118, 146] : [182, 150, 92];
-        items.push(it(C.box(0.19, 0.06, 0.12), [sx, top + 0.03, -0.4], sc, { floor: true, spec: 0.2 }));
-        items.push(it(C.box(0.15, 0.018, 0.004), [sx, top + 0.035, -0.338], [238, 236, 224], { floor: true }));
+      for (var s = 0; s < 4; s++) {
+        var sx = -0.78 + s * 0.2, sc = s % 2 ? [96, 118, 146] : [182, 150, 92];
+        items.push(it(C.box(0.17, 0.06, 0.12), [sx, top + 0.03, -0.4], sc, { floor: true, spec: 0.2 }));
+        items.push(it(C.box(0.13, 0.018, 0.004), [sx, top + 0.035, -0.338], [238, 236, 224], { floor: true }));
       }
-      for (var j = 0; j < 4; j++) {
-        var jx = 0.26 + j * 0.16, jc = [[214, 226, 232], [206, 150, 150], [180, 210, 170], [226, 214, 180]][j];
-        items.push(it(C.cylinder(0.052, 0.052, 0.11, 12, true), [jx, top + 0.055, -0.39], jc, { floor: true, alpha: 0.58, spec: 0.55 }));
-        items.push(it(C.cylinder(0.052, 0.052, 0.045, 12, true), [jx, top + 0.02, -0.39], [176, 122, 150], { floor: true, alpha: 0.7 }));
-        items.push(it(C.cylinder(0.056, 0.056, 0.02, 12, true), [jx, top + 0.12, -0.39], [64, 72, 80], { floor: true, spec: 0.4 }));
-      }
+      var jars = [[0.10, 250, [214, 226, 232], 0.55, [64, 72, 80]], [0.30, 125, [206, 150, 150], 0.5, [92, 58, 64]], [0.50, 250, [180, 210, 170], 0.55, [52, 78, 62]], [0.70, 125, [226, 214, 180], 0.5, [86, 76, 58]]];
+      jars.forEach(function (j) { vput(j[0], 'jar', { size: j[1], glass: 'clear', contentColor: j[2], fill: Math.max(0.42, j[3]), fill_: 1, capColor: j[4], labelColor: [242, 240, 230], tag: [92, 132, 84] }, 0); });
     } else if (kind === 'tools') {
       var cols = [[72, 98, 134], [88, 102, 114], [176, 128, 72], [86, 126, 104], [118, 92, 140], [150, 156, 160]];
       for (var k = 0; k < 6; k++) {
@@ -304,8 +303,8 @@
     if (station === 'mech') return mechScene();
     if (station === 'thermal') return thermalScene();
     if (station === 'modern') return modernScene();
-    var r = baseScene(sub, station); r.version = '1.0.0';
+    var r = baseScene(sub, station); r.version = '1.1.0';
     return r;
   }
-  root.LabBenchEnv = { version: '1.0.0', build: build, stations: ['bench', 'hood', 'instrument', 'prep', 'micro', 'culture', 'wash', 'mech', 'elec', 'optics', 'thermal', 'modern'], lights: { bright: LIGHTS_BRIGHT, cool: LIGHTS_COOL, warm: LIGHTS_WARM, dim: LIGHTS_DIM, dark: LIGHTS_DARK } };
+  root.LabBenchEnv = { version: '1.1.0', build: build, stations: ['bench', 'hood', 'instrument', 'prep', 'micro', 'culture', 'wash', 'mech', 'elec', 'optics', 'thermal', 'modern'], lights: { bright: LIGHTS_BRIGHT, cool: LIGHTS_COOL, warm: LIGHTS_WARM, dim: LIGHTS_DIM, dark: LIGHTS_DARK } };
 })(typeof window !== 'undefined' ? window : globalThis);

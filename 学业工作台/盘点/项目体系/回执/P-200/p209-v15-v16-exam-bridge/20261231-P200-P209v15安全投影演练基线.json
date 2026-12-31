@@ -1,0 +1,433 @@
+{
+  "schema": "shouzhong/p200/p209-v15v16-safe-projection/v0.1",
+  "profile": "v15",
+  "baseDate": "2026-12-30",
+  "today": "2026-12-30",
+  "storageKey": "p209-v15-en-exam-state-v1",
+  "dryRun": true,
+  "boundary": "P-200 只读投影演练：不写 P-203/P-204/P-201，不写 P-209；事件 id 为 dry-run 合成，真实接入须由 append 存储提供 id；fixture 关系不是 P-401 正式题关系。",
+  "verdict": "BLOCKED_ON_P401_RELATIONS",
+  "objective": {
+    "attempted": 65,
+    "adapted": 0,
+    "rejected": 65,
+    "rejectedByCode": {
+      "E_QUESTION_RELATION": 65
+    },
+    "events": [],
+    "rejections": [
+      {
+        "questionId": "GK2026-YY-01",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-01 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-02",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-02 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-03",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-03 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-04",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-04 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-05",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-05 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-06",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-06 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-07",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-07 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-08",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-08 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-09",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-09 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-10",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-10 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-11",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-11 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-12",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-12 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-13",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-13 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-14",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-14 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-15",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-15 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-16",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-16 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-17",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-17 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-18",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-18 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-19",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-19 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-20",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-20 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-21",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-21 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-22",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-22 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-23",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-23 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-24",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-24 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-25",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-25 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-26",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-26 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-27",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-27 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-28",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-28 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-29",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-29 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-30",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-30 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-31",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-31 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-32",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-32 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-33",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-33 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-34",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-34 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-35",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-35 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-36",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-36 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-37",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-37 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-38",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-38 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-39",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-39 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-40",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-40 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-41",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-41 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-42",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-42 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-43",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-43 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-44",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-44 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-45",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-45 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-46",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-46 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-47",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-47 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-48",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-48 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-49",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-49 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-50",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-50 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-51",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-51 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-52",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-52 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-53",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-53 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-54",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-54 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-55",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-55 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-56",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-56 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-57",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-57 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-58",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-58 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-59",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-59 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-60",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-60 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-61",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-61 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-62",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-62 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-63",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-63 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-64",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-64 的 P-401 题关系映射（subject/secId/typeId）"
+      },
+      {
+        "questionId": "GK2026-YY-65",
+        "code": "E_QUESTION_RELATION",
+        "message": "缺少 GK2026-YY-65 的 P-401 题关系映射（subject/secId/typeId）"
+      }
+    ]
+  },
+  "subjectiveSelfEval": {
+    "count": 2,
+    "p203Eligible": 0,
+    "items": [
+      {
+        "questionId": "GK2026-YY-66",
+        "kind": "essay",
+        "knowledge": "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）",
+        "maxScore": 15,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "full",
+        "parts": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "responseCharacters": 266,
+        "localOnly": true,
+        "p203Eligible": false
+      },
+      {
+        "questionId": "GK2026-YY-67",
+        "kind": "essay",
+        "knowledge": "写作（第二节：读后续写·暴风雪中被陌生人救助）",
+        "maxScore": 25,
+        "evidenceMode": "self",
+        "self": true,
+        "rating": "partial",
+        "parts": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "responseCharacters": 336,
+        "localOnly": true,
+        "p203Eligible": false
+      }
+    ]
+  },
+  "review": {
+    "actionable": 0,
+    "held": 1,
+    "heldReasons": [
+      {
+        "id": "p209-v15-review-2026-12-31",
+        "status": "passed",
+        "heldReason": "passed_review_must_not_requeue"
+      }
+    ],
+    "projected": 0,
+    "tasks": [],
+    "rejected": []
+  },
+  "localOnlyAttempt": {
+    "examId": "p209-v15-en-exam-20261231",
+    "submittedAt": "2026-12-30T23:38:34.773Z",
+    "elapsedSeconds": 1,
+    "autoSubmitted": false,
+    "objectiveScore": 98.5,
+    "objectiveMax": 110,
+    "wrongIds": [
+      "GK2026-YY-01",
+      "GK2026-YY-21",
+      "GK2026-YY-35",
+      "GK2026-YY-40",
+      "GK2026-YY-41",
+      "GK2026-YY-56"
+    ],
+    "diagnosis": {
+      "weakestKnowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+      "weakestDetail": "自动判分错题/未答 6 题中失分最高：失 2.5 分（第 21 题）。",
+      "nextQuestionId": "GK2026-YY-21",
+      "nextText": "先重做 GK2026-YY-21 第 21 题（阅读理解），并看本题方法卡"
+    },
+    "errorTypes": {
+      "GK2026-YY-01": "审题偏差",
+      "GK2026-YY-21": "细节定位错"
+    },
+    "reflection": {
+      "prep": "先看了 v14 方法卡，但没有在 120 分钟内完整写完作文。",
+      "errors": "第 21 题把“场馆开放时间”与“周边配套”混在一起，细节定位错；第 35 题没时间做。",
+      "next": "阅读先看题干关键词再回文定位；语法填空先判谓语/非谓语再拼写。"
+    }
+  }
+}

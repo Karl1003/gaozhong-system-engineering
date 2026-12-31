@@ -1,6 +1,6 @@
 {
   "schema": "shouzhong/p200/topic-interop-console/v1.0",
-  "generatedAt": "2026-12-31T07:48:15+08:00",
+  "generatedAt": "2026-12-31T08:28:10+08:00",
   "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.7，P-209 扫描时 live state 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
@@ -109,11 +109,11 @@
     "sixSubjectsReady": 0,
     "sixSubjectsTotal": 6,
     "sharedKeysTotal": 10,
-    "gapsTotal": 71,
+    "gapsTotal": 73,
     "liveStatesMissing": [],
     "liveStateReceiptMissing": [],
-    "p209StateUpdatedAt": "2026-12-31T07:39:41+08:00",
-    "p209ReceiptBytes": 12018
+    "p209StateUpdatedAt": "2026-12-31T07:54:00+08:00",
+    "p209ReceiptBytes": 12857
   },
   "topics": [
     {
@@ -474,10 +474,10 @@
       "ownership": "外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收",
       "role": "外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引",
       "status": "进行中",
-      "stateUpdatedAt": "2026-12-31T07:39:41+08:00",
-      "stateLastReceipt": "回执/P-209/20261231-应试专项冲刺-英语67题整卷闭环.md",
+      "stateUpdatedAt": "2026-12-31T07:54:00+08:00",
+      "stateLastReceipt": "回执/P-209/20261231-应试专项冲刺-语文22题整卷闭环.md",
       "stateLastReceiptExists": true,
-      "nextActionHead": "下一棒：①英语 v15 整卷闭环已完成（隔离样板），听力 1—20 真实音频、作文 66/67 教师评阅/自动评分、67 张方法卡教师审定仍挂缺口；②语文 v13 接整卷闭环（9 单选 30 分自动判、12 简答 60 分逐问自评、作文 60 分自评/教师评，150 分钟待核；参照 v15 材料组/交卷后三问/回炉/刷新恢复）；③给 v11/v12/v14/v15 补 P-200 适配器投影（fixture-only，不伪造题关系），并",
+      "nextActionHead": "下一棒：①v15 英语、v16 语文整卷闭环均已完成（隔离样板），下一步给 v11/v12/v14/v15/v16 补 P-200 适配器投影（fixture-only，不伪造题关系）或先出 v2-split 最小补丁代码；②语文 22/英语 67/化学 19/生物 22 方法卡教师审定，语文 150 分钟、化学 75:00、生物 75:00 待核；③英语听力真实音频与作文教师评阅；④已有题可用化后按用户要求上网检索新题（同转化器、同四",
       "canonical": [
         {
           "path": "回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
@@ -1470,15 +1470,15 @@
   ],
   "p209": {
     "status": "进行中",
-    "stateUpdatedAt": "2026-12-31T07:39:41+08:00",
-    "lastReceipt": "回执/P-209/20261231-应试专项冲刺-英语67题整卷闭环.md",
+    "stateUpdatedAt": "2026-12-31T07:54:00+08:00",
+    "lastReceipt": "回执/P-209/20261231-应试专项冲刺-语文22题整卷闭环.md",
     "lastReceiptMeta": {
-      "path": "回执/P-209/20261231-应试专项冲刺-英语67题整卷闭环.md",
+      "path": "回执/P-209/20261231-应试专项冲刺-语文22题整卷闭环.md",
       "exists": true,
-      "bytes": 12018,
-      "sha256": "27f213d1d1aa73821bf21ecc66d840cac7689540f7b6aaee4f32936e2f144508"
+      "bytes": 12857,
+      "sha256": "4d301f7ed2002ceb56cdf2f446a152636952665eb061cac4d2514ed81384c844"
     },
-    "lastReceiptTitle": "2026-12-31 应试专项冲刺回执 · 英语 67 题整卷闭环（v15）",
+    "lastReceiptTitle": "2026-12-31 应试专项冲刺回执 · 语文 22 题整卷闭环（v16）",
     "q1": "closed",
     "q2": "answered",
     "q3": "answered",
@@ -2447,6 +2447,280 @@
         }
       }
     },
+    "v15": {
+      "verdict": "P209_V15_EN_EXAM_PASS",
+      "scope": "P-209 隔离试跑 v15 英语 67 题整卷闭环（独立 localStorage 键，自动判分 65 题 110 分 + 2 篇作文 40 分自评，限时 7200 秒）",
+      "questions": 67,
+      "kinds": {
+        "choice": 55,
+        "fill": 10,
+        "essay": 2
+      },
+      "choiceCount": 55,
+      "fillCount": 10,
+      "essayCount": 2,
+      "objectiveScore": 110,
+      "subjectiveScore": 40,
+      "totalScore": 150,
+      "timeLimitSeconds": 7200,
+      "assertions": 62,
+      "assertionsOk": 62,
+      "passed": 62,
+      "failed": 0,
+      "stepsRun": 10,
+      "screenshots": 8,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "buildChecks": 29,
+      "buildChecksAllTrue": true,
+      "objectiveGrade": 98.5,
+      "objectiveMax": 110,
+      "wrongIds": [
+        "GK2026-YY-01",
+        "GK2026-YY-21",
+        "GK2026-YY-35",
+        "GK2026-YY-40",
+        "GK2026-YY-41",
+        "GK2026-YY-56"
+      ],
+      "selfEvalSummary": {
+        "GK2026-YY-66": "full",
+        "GK2026-YY-67": "partial"
+      },
+      "reviewTask": {
+        "status": "passed",
+        "dueDate": "2026-12-31",
+        "passedAt": "2026-12-30",
+        "nextDue": "2027-01-02",
+        "reasonCode": "R2_RELEARN",
+        "source": "p209-v15-en-exam"
+      },
+      "storageKey": "p209-v15-en-exam-state-v1",
+      "methodCardsEmbedded": 67,
+      "autoGradingLoop": "objective-only",
+      "mergedIntoSplit": false,
+      "p200AdapterProjectionDone": false,
+      "bridge": {
+        "verdict": "BLOCKED_ON_P401_RELATIONS_EXTRACTOR_READY_STATUS_GUARD_ENFORCED",
+        "findings": 6,
+        "objectiveDrafts": 65,
+        "objectiveCorrect": 59,
+        "objectiveWrong": 6,
+        "objectiveKinds": [
+          "choice",
+          "fill"
+        ],
+        "subjectiveSelfEval": 2,
+        "subjectiveRated": 2,
+        "actionableReviewTasks": 0,
+        "heldReviewTasks": 1,
+        "noRelationsFailed": 65,
+        "noRelationsCode": "E_QUESTION_RELATION",
+        "fixtureOnly": true,
+        "fixtureOk": 1,
+        "fixtureBlocked": 64,
+        "passedGuardCode": "E_REVIEW_STATUS",
+        "pendingFixtureTasks": 1,
+        "pendingFixtureMinutes": 18,
+        "safeBaselineVerdict": "BLOCKED_ON_P401_RELATIONS",
+        "safeBaselineAttempted": 65,
+        "safeBaselineAdapted": 0,
+        "safeBaselineRejected": 65,
+        "safeBaselineSubjectiveCount": 2,
+        "probeJson": {
+          "path": "回执/P-200/p209-v15-v16-exam-bridge/20261231-P200-P209v15英语整卷适配探针.json",
+          "exists": true,
+          "bytes": 14020,
+          "sha256": "438cfd1f12ecb2b67216ff60876ee1e7164fdc7ef3e0c3b3bb3eff631be872c3"
+        },
+        "probeMd": {
+          "path": "回执/P-200/p209-v15-v16-exam-bridge/20261231-P200-P209v15英语整卷适配探针.md",
+          "exists": true,
+          "bytes": 5100,
+          "sha256": "f0af544548a0623c3e3136a57a1303e3d68f63594cb37fab49137dca73d43cdd"
+        },
+        "safeBaselineJson": {
+          "path": "回执/P-200/p209-v15-v16-exam-bridge/20261231-P200-P209v15安全投影演练基线.json",
+          "exists": true,
+          "bytes": 15356,
+          "sha256": "d76a678f02b58b818af6e64034230553e06b69b98265db89195fd303d3f701a6"
+        }
+      },
+      "sourceFiles": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v15-英语67题整卷闭环/index.html",
+          "exists": true,
+          "bytes": 345417,
+          "sha256": "d4ca9b5a782161f65ae7e59044c96b104c8c2cc41c05d24f0a49f968a0686d12"
+        },
+        "questions": {
+          "path": "回执/P-209/隔离试跑/v15-英语67题整卷闭环/questions.json",
+          "exists": true,
+          "bytes": 402378,
+          "sha256": "41768ccdf4dc6bf4786bf15089c94e495bebeb023ecc89f1dc706eac8b34f0f5"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v15-英语67题整卷闭环/data/method-cards-yy.json",
+          "exists": true,
+          "bytes": 209329,
+          "sha256": "765731c2311dcdaa2c4efdfd12c04888fa25dba368c078eed4675454bc47d4a7"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v15-英语67题整卷闭环/build-report.json",
+          "exists": true,
+          "bytes": 2187,
+          "sha256": "e268dabe858ec633ba28fcdcdaa7cfd725e13bbc3f5b9fc6143e8837a019fd5f"
+        },
+        "runtimeEvidence": {
+          "path": "回执/P-209/隔离试跑/v15-英语67题整卷闭环/evidence/runtime-evidence.json",
+          "exists": true,
+          "bytes": 56059,
+          "sha256": "8b172298d657100a47d6b4980617be898ec6d07240f6d34c416a9d39c88eba3b"
+        }
+      }
+    },
+    "v16": {
+      "verdict": "P209_V16_YW_EXAM_PASS",
+      "scope": "P-209 隔离试跑 v16 语文 22 题整卷闭环（独立 localStorage 键，自动判分 10 题 30 分 + 12 题 120 分自评，限时 9000 秒）",
+      "questions": 22,
+      "kinds": {
+        "choice": 9,
+        "short": 11,
+        "duanju": 1,
+        "essay": 1
+      },
+      "choiceCount": 9,
+      "duanjuCount": 1,
+      "shortCount": 11,
+      "essayCount": 1,
+      "objectiveScore": 30,
+      "subjectiveScore": 120,
+      "totalScore": 150,
+      "timeLimitSeconds": 9000,
+      "assertions": 64,
+      "assertionsOk": 64,
+      "passed": 64,
+      "failed": 0,
+      "stepsRun": 12,
+      "screenshots": 9,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "buildChecks": 26,
+      "buildChecksAllTrue": true,
+      "objectiveGrade": 18,
+      "objectiveMax": 30,
+      "wrongIds": [
+        "GK2026-YW-01",
+        "GK2026-YW-10",
+        "GK2026-YW-15",
+        "GK2026-YW-19"
+      ],
+      "selfEvalSummary": {
+        "GK2026-YW-04": "full",
+        "GK2026-YW-05": "partial",
+        "GK2026-YW-08": "unrated",
+        "GK2026-YW-09": "unrated",
+        "GK2026-YW-13": "unrated",
+        "GK2026-YW-14": "unrated",
+        "GK2026-YW-16": "unrated",
+        "GK2026-YW-17": "unrated",
+        "GK2026-YW-18": "unrated",
+        "GK2026-YW-20": "unrated",
+        "GK2026-YW-21": "unrated",
+        "GK2026-YW-22": "full"
+      },
+      "reviewTask": {
+        "status": "passed",
+        "dueDate": "2026-12-31",
+        "passedAt": "2026-12-30",
+        "nextDue": "2027-01-02",
+        "reasonCode": "R2_RELEARN",
+        "source": "p209-v16-yw-exam"
+      },
+      "storageKey": "p209-v16-yw-exam-state-v1",
+      "methodCardsEmbedded": 22,
+      "autoGradingLoop": "objective-only",
+      "mergedIntoSplit": false,
+      "p200AdapterProjectionDone": false,
+      "bridge": {
+        "verdict": "BLOCKED_ON_P401_RELATIONS_EXTRACTOR_READY_STATUS_GUARD_ENFORCED",
+        "findings": 6,
+        "objectiveDrafts": 10,
+        "objectiveCorrect": 6,
+        "objectiveWrong": 4,
+        "objectiveKinds": [
+          "choice",
+          "duanju"
+        ],
+        "subjectiveSelfEval": 12,
+        "subjectiveRated": 3,
+        "actionableReviewTasks": 0,
+        "heldReviewTasks": 1,
+        "noRelationsFailed": 10,
+        "noRelationsCode": "E_QUESTION_RELATION",
+        "fixtureOnly": true,
+        "fixtureOk": 1,
+        "fixtureBlocked": 9,
+        "passedGuardCode": "E_REVIEW_STATUS",
+        "pendingFixtureTasks": 1,
+        "pendingFixtureMinutes": 12,
+        "safeBaselineVerdict": "BLOCKED_ON_P401_RELATIONS",
+        "safeBaselineAttempted": 10,
+        "safeBaselineAdapted": 0,
+        "safeBaselineRejected": 10,
+        "safeBaselineSubjectiveCount": 12,
+        "probeJson": {
+          "path": "回执/P-200/p209-v15-v16-exam-bridge/20261231-P200-P209v16语文整卷适配探针.json",
+          "exists": true,
+          "bytes": 14202,
+          "sha256": "f6b795b107ce13e1920ab5fcaeaca46a3e8172cd8a61ae4f15e8c7f99dfdca33"
+        },
+        "probeMd": {
+          "path": "回执/P-200/p209-v15-v16-exam-bridge/20261231-P200-P209v16语文整卷适配探针.md",
+          "exists": true,
+          "bytes": 5012,
+          "sha256": "bf57bac71a16138a65f5a61633e5f1a8f45f2ccd4a081f90e89b3a778cb6189e"
+        },
+        "safeBaselineJson": {
+          "path": "回执/P-200/p209-v15-v16-exam-bridge/20261231-P200-P209v16安全投影演练基线.json",
+          "exists": true,
+          "bytes": 8889,
+          "sha256": "cda10a7ff26957708bb5a6d8da570dad64f243fd2847307db273061aa8e52300"
+        }
+      },
+      "sourceFiles": {
+        "index": {
+          "path": "回执/P-209/隔离试跑/v16-语文22题整卷闭环/index.html",
+          "exists": true,
+          "bytes": 226072,
+          "sha256": "dc6c58d3782dc5e29f9ce6e0a2ec59e15fa370bcb253552ccba6e51c4957021e"
+        },
+        "questions": {
+          "path": "回执/P-209/隔离试跑/v16-语文22题整卷闭环/questions.json",
+          "exists": true,
+          "bytes": 236577,
+          "sha256": "ae647e93fd8e0d6b36adbcf6013f8032e7d3d3404da08dc03a0b12c9225c4440"
+        },
+        "cards": {
+          "path": "回执/P-209/隔离试跑/v16-语文22题整卷闭环/data/method-cards-yw.json",
+          "exists": true,
+          "bytes": 72658,
+          "sha256": "58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416"
+        },
+        "report": {
+          "path": "回执/P-209/隔离试跑/v16-语文22题整卷闭环/build-report.json",
+          "exists": true,
+          "bytes": 2135,
+          "sha256": "dcbf976e9f2ba82506396022f16053191ebdc222ee37d09e41233617196e0be4"
+        },
+        "runtimeEvidence": {
+          "path": "回执/P-209/隔离试跑/v16-语文22题整卷闭环/evidence/runtime-evidence.json",
+          "exists": true,
+          "bytes": 56620,
+          "sha256": "b1e5f05c6a7c6b7f56ee239ece6f290928fe9a6ed82bd75abdadd22206e9a363"
+        }
+      }
+    },
     "v8Adapter": {
       "evidencePath": "回执/P-209/隔离试跑/v8-数学19题整卷/evidence/p200-adapter-check.json",
       "schema": "p209/v8-p200-adapter-check/v0.1",
@@ -2515,6 +2789,16 @@
       "v14ToolChoices268": true,
       "v14AudioHonest": true,
       "v14NoP200Projection": true,
+      "v15EnExamReceipt": true,
+      "v15Assertions62": true,
+      "v15BuildChecks29": true,
+      "v15Objective110": true,
+      "v15NoP200Projection": true,
+      "v16YwExamReceipt": true,
+      "v16Assertions64": true,
+      "v16BuildChecks26": true,
+      "v16Objective30": true,
+      "v16NoP200Projection": true,
       "multiPartialFixed": true,
       "multiPartialRule": true,
       "fiveStep": true,
@@ -3085,6 +3369,16 @@
       "topic": "P-209",
       "scope": "v14-method-bridge",
       "text": "22:48 历史 v14 英语 67 题五步方法卡（隔离）：P209_V14_YY_METHOD_RUNTIME_PASS 41/41 断言、6 步/9 截图、26 项构建检查、67 卡/268 工具选项、review 对象 67/67 但 status=draft；听力 1—20 无音频仅录音原文复盘；无 P-401 正式题关系 → P-200 方法卡投影桥实测缺关系 E_QUESTION_RELATION、全 passed EMPTY_QUEUE、fixture 单条形状可投影；未接入整卷判分、未合入 v2-split"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v15-exam-bridge",
+      "text": "23:38 v15 英语 67 题整卷闭环（隔离）：P209_V15_EN_EXAM_PASS 62/62 断言、10 步/8 截图、29/29 构建检查；65 客观题自动判 110 分（终态 98.5/110、错题 6：GK2026-YY-01/21/35/40/41/56）+ 2 作文 40 分自评；P-200 通用提取器出 65 条客观草约（choice/fill）+ 2 主观自评（不进 P-203）；无 P-401 正式题关系 → 65/65 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/65 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 65；未做 P-200 适配器正式投影、未合入 v2-split；听力无真实音频、作文无教师评阅"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v16-exam-bridge",
+      "text": "23:47 v16 语文 22 题整卷闭环（隔离）：P209_V16_YW_EXAM_PASS 64/64 断言、12 步/9 截图、26/26 构建检查；10 客观题（9 单选 27 分 + 第 10 题断句 3 分）自动判 30 分（终态 18/30、错题 4：GK2026-YW-01/10/15/19）+ 12 主观题 120 分自评（已评 3、未评 9）；P-200 通用提取器按 r.auto===true 识别 choice/fill/duanju 出 10 条客观草约 + 12 主观自评（不进 P-203）；无 P-401 正式题关系 → 10/10 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/10 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 10；未做 P-200 适配器正式投影、未合入 v2-split；语文 150 分钟口径待核、主观题无教师评阅"
     }
   ],
   "lookupExamples": [

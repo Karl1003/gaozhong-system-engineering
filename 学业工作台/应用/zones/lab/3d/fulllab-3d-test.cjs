@@ -91,6 +91,60 @@ test('第十一轮真实房间：三科各 3 间功能实验室 + 大厅吊牌 +
   assert(props > 80, '房间室内件 ' + props);
   return '9 间房（3 科×3）· 地坪整片 ' + floorN + ' 片同色 · 室内件 ' + props + ' 件';
 });
+/* ---------- 5a2. 第十二轮：光影分层与真实环境光 ---------- */
+test('第十二轮光照内核：半球环境光（顶亮于立面）+ 高度遮蔽（近地暗、近顶亮）+ 方向光柔和高光', () => {
+  const Lg = { ambient: 1, dir: [], point: [] };
+  const top = C.lightFace([0, 1, 0], [0, 1.5, 0], Lg), side = C.lightFace([0, 0, 1], [0, 1.5, 0], Lg), low = C.lightFace([0, 1, 0], [0, 0, 0], Lg), high = C.lightFace([0, 1, 0], [0, 2.4, 0], Lg);
+  assert(top > side && high > low, [top, side, low, high].join(','));
+  const sp = C.specular([0, 1, 0], [0, 1, 0], [0, 2, 0], { ambient: 0, dir: [{ dir: [0, 1, 0], i: 1 }], point: [] });
+  assert(sp > 0.3, '方向光高光 ' + sp);
+  return 'top/side=' + top.toFixed(2) + '/' + side.toFixed(2) + ' low/high=' + low.toFixed(2) + '/' + high.toFixed(2) + ' spec=' + sp.toFixed(2);
+});
+test('第十二轮渲染分层：地坪(0) → 顶灯光斑(1) → 地面投影/阴影(2) → 墙与家具(3)，软光斑用径向渐变', () => {
+  const seq = [], grad = { addColorStop() {} };
+  const ctx = new Proxy({}, { get(t, k) { if (k === 'measureText') return () => ({ width: 10 }); if (k === 'createRadialGradient') return () => grad; return () => {}; }, set(t, k, v) { if (k === 'fillStyle') seq.push(typeof v === 'string' ? v : 'grad'); return true; } });
+  const cam = C.makeCamera({ x: 0, y: 1.6, z: 0, yaw: Math.PI / 2, w: 640, h: 360 });
+  const scene = { items: [
+    { mesh: C.box(1, 1, 1), pos: [0, 1.2, 6], color: [100, 50, 30], emissive: 1 },
+    { mesh: C.box(2, 0.01, 2), pos: [0, 0.004, 4], color: [40, 40, 40], emissive: 1, alpha: 0.3, decal: 2, soft: true },
+    { mesh: C.box(3, 0.01, 3), pos: [0, 0.0025, 4], color: [250, 245, 230], emissive: 1, alpha: 0.4, decal: 1, soft: true },
+    { mesh: C.box(5, 0.01, 5), pos: [0, -0.011, 4], color: [200, 200, 200], emissive: 1, floor: true }
+  ], lights: { ambient: 1, dir: [], point: [] } };
+  C.render(ctx, cam, scene);
+  const seq2 = seq.filter(v => v !== '#08161e'), boxIdx = seq2.findIndex(v => /^rgb\(/.test(v) && v !== 'rgb(200,200,200)');
+  assert(seq2[0] === 'rgb(200,200,200)' && boxIdx >= 3 && seq2.slice(1, boxIdx).every(v => v === 'grad'), seq2.join('|'));
+  return 'fill 顺序 地坪 → ' + (boxIdx - 1) + ' 层渐变光斑/软影 → 家具 ' + seq2[boxIdx];
+});
+test('第十二轮光影场景：165 片地坪置底 + 顶灯柔光斑 + 柔化投影/接触阴影 + 墙根遮蔽，三科齐备', () => {
+  let pools = 0, softSh = 0, contactSh = 0;
+  WD.SUBJECTS.forEach(s => {
+    const w = worlds[s], fl = w.items.filter(it => it.floor);
+    assert(fl.length === 165 && fl.every(it => it.pos[1] < -0.005 && it.color.join() === w.design.floor.join()), s + ' floor ' + fl.length);
+    const p = w.items.filter(it => it.decal === 1 && it.soft && it.pos[1] < 0.01 && it.alpha > 0.3);
+    const ss = w.items.filter(it => it.decal === 2 && it.soft && it.pos[1] < 0.01 && it.emissive === 1);
+    const cs = w.items.filter(it => it.decal === 2 && !it.soft && it.color.join() === '44,52,58');
+    assert(p.length >= 4 && ss.length >= 10 && cs.length >= 10, s + ' 光斑/柔影/接触影 ' + [p.length, ss.length, cs.length].join('/'));
+    pools += p.length; softSh += ss.length; contactSh += cs.length;
+  });
+  assert(worlds.chem.items.some(it => it.pos[1] < 0.01 && it.decal === 2 && it.color.join() === '44,52,58' && it.pos[0] < 0.4), '墙根遮蔽条');
+  return '光斑 ' + pools + ' / 柔影 ' + softSh + ' / 接触影 ' + contactSh + ' · 地坪 495 片置底';
+});
+test('第十二轮针对性设计：玻璃隔断分格立柱/门禁读卡器/出入口灭火器/边台瓷砖背板/分室专件', () => {
+  const has = (s, f) => worlds[s].items.some(f), hasC = (s, c, f) => has(s, it => it.color && it.color.join() === c && (!f || f(it)));
+  WD.SUBJECTS.forEach(s => {
+    const w = worlds[s];
+    assert(w.items.filter(it => it.pos[1] === 1.345 && it.color.join() === '64,214,120').length >= 3, s + ' 门禁读卡器');
+    assert(has(s, it => it.color.join() === '202,48,42' && Math.abs(it.pos[0] - 11.35) < 0.05), s + ' 灭火器');
+  });
+  assert(has('chem', it => it.color.join() === '208,214,208' && it.pos[1] === 1.36 && it.pos[2] === 2.9), '隔断分格立柱');
+  assert(hasC('chem', '196,220,234') && hasC('chem', '200,224,234'), '化:沥干架/干燥器');
+  assert(has('chem', it => it.pos[0] > 4.5 && it.pos[0] < 5.0 && it.pos[1] > 0.8 && it.pos[1] < 1.0 && it.color.join() === '176,124,64'), '化:溶剂推车');
+  assert(hasC('bio', '86,94,102') && hasC('bio', '216,184,48'), '生:玻片柜/生物危害桶');
+  assert(hasC('phy', '48,56,66') && hasC('phy', '56,64,74'), '物:光学器件柜/电学器材柜');
+  WD.SUBJECTS.forEach(s => assert(hasC(s, '226,234,234', it => it.wall) && hasC(s, '150,164,172', it => it.wall), s + ' 边台瓷砖背板'));
+  assert(WD.version === '1.5.0', 'world version ' + WD.version);
+  return '门禁×9 / 灭火器×3 / 分格立柱 / 推车/干燥器/玻片柜/生物危害桶/光学柜/电学柜 / 瓷砖背板×3';
+});
 
 /* ---------- 5b. 真实场景选型（第四轮）：命名、便签场景说明、差异化家具 ---------- */
 test('真实场景命名：19 站均有场景名/家具类型/场所说明，同科内不重名且 2.5D 共用面板已对齐', () => {

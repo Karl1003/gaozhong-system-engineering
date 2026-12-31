@@ -1,9 +1,5 @@
-/* fulllab-3d-world.js — 全真实验室 3D 内核 · 三科 19 工位世界（P-316 · 工作包 A）
- * 作用：把 FullLabFPData 的平面坐标升成真 3D 场景：墙体（7 类）/ 地砖分区着色 / 吊顶灯 / 19 个工位的台体与设备网格，
- *       产出 items（渲染）、colliders（碰撞 AABB）、pickables（准星拾取）、dyn（设备形态接口：setVisual 由物理模型驱动）。
- * 只读依赖：FullLab3DCore、FullLabFPData（坐标常量沿用）、FullLab3DNotes（设备 id 一一对应）。
- * UMD：window.FullLab3DWorld / require()。
- */
+/* fulllab-3d-world.js — 全真实验室 3D 内核 · 三科 19 工位世界（P-316）
+ * 把 FullLabFPData 平面坐标升成真 3D：7 类墙体 / 玻璃隔断实验室 / 素色地坪与光影分层 / 19 工位台体设备；产出 items/colliders/pickables/dyn。依赖 FullLab3DCore、FullLabFPData、FullLab3DNotes。 */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./fulllab-3d-core.js'));
   else root.FullLab3DWorld = factory(root.FullLab3DCore);
@@ -14,8 +10,7 @@
   var PAL = { metal: [156, 166, 178], dark: [52, 60, 70], glass: [196, 222, 236], white: [206, 214, 220], wood: [168, 132, 92], red: [200, 52, 44], bench: [192, 202, 210], trim: [150, 158, 168], wall: [228, 235, 238], wallTrim: [158, 170, 178], floorA: [206, 211, 210], floorB: [206, 211, 210], ceilA: [238, 241, 242], ceilB: [238, 241, 242], yellow: [208, 172, 62], door: [116, 136, 150], frame: [146, 158, 168], cab: [218, 224, 228], cabShelf: [174, 184, 192] };
   var BENCH = { chem: { top: [58, 64, 72], edge: [150, 158, 166], leg: [64, 72, 82], mat: [72, 80, 88] }, bio: { top: [138, 148, 158], edge: [146, 154, 162], leg: [72, 82, 92], mat: [168, 176, 184] }, phy: { top: [54, 62, 72], edge: [152, 160, 170], leg: [60, 68, 78], mat: [32, 38, 46] } };
   var SUBJECTS = ['chem', 'bio', 'phy'];
-  /* 真实场景选型（第四轮）：场景名/家具类型按真实高校实验教学中心与科研平台的通称选取，不把每个工位都叫「台」。
-   * 坐标与碰撞仍沿用 FullLabFPData；本表只覆盖显示名、标签、家具类别与场景说明，不改物理与便签设备 id。 */
+  /* 真实场景选型（第四轮）：场景名/家具类型按真实高校实验教学中心与科研平台通称选取，坐标与碰撞沿用 FullLabFPData，只覆盖显示名、标签、家具与场景说明。 */
   var SCENE = {
     'chem:ppe': { name: '入口缓冲区', tag: '入口缓冲', furn: '更衣镜 + 防护柜 + 手套盒', venue: '教学实验室入口缓冲区' },
     'chem:bench': { name: '岛式中央实验台', tag: '岛式实验台', furn: '岛式实验台（深色环氧台面 + 挡水边）+ 通用器材角', venue: '高校基础化学实验室 · 岛式中央实验台：深色环氧树脂台面与挡水边，配容量瓶/滴定台/过滤漏斗/球棍模型等通用器材角' },
@@ -38,69 +33,52 @@
     'phy:safety': { name: '用电应急站', tag: '总闸消防', furn: '配电箱总闸/急停 + 应急喷淋 + 灭火器', venue: '物理实验室用电应急站' }
   };
   function sceneOf(subject, kind) { return SCENE[subject + ':' + kind] || SCENE[kind] || null; }
-
-  /* 真实实验室建筑气质（第十一轮，参照高校/科研院所实验室实拍）：
-   * 每个学科是一层实验中心，由多间玻璃隔断实验室 + 公共操作大厅组成；各室有独立归属、墙色、灯光与门牌，
-   * 地面只用整片素色浅灰环氧/塑胶地坪（不再拼小块地砖）。房间矩形沿用 15×11 平面坐标，开口全部朝向公共大厅，
-   * 开口宽度覆盖该室工位正面站位，不挡工位拾取与第一人称观察。 */
+  /* 真实实验室建筑气质（第十一轮）：每科一层实验中心＝多间玻璃隔断实验室 + 公共大厅；各室独立归属/墙色/灯光/门牌，地坪整片素色；房间矩形沿用 15×11 坐标，开口均朝大厅且不挡工位拾取。 */
   var LABS = {
     chem: {
-      hall: '基础化学实验教学中心', wall: [228, 235, 238], floor: [206, 211, 210], ceil: [238, 241, 242],
+      hall: '基础化学实验教学中心', wall: [228, 235, 238], floor: [198, 204, 205], ceil: [238, 241, 242],
       sign: [7.5, 2.56, 4.15], tower: [48, 168, 158],
       rooms: [
         { id: 'synth', name: '有机合成室', base: '有机合成研究组', rect: [0, 0, 5.2, 2.9], open: [2.3, 4.5], wall: [234, 236, 230], frame: [208, 214, 208], signColor: [34, 78, 74], tint: [48, 168, 158], glass: [188, 214, 208] },
         { id: 'analysis', name: '定量分析室', base: '公共仪器平台', rect: [9.8, 0, 15, 2.9], open: [10.5, 12.6], wall: [228, 234, 240], frame: [198, 208, 218], signColor: [30, 64, 96], tint: [78, 146, 224], glass: [184, 212, 230] },
         { id: 'store', name: '试剂库', base: '危化品暂存间', rect: [0, 3.7, 2.9, 6.7], open: [0.9, 2.3], wall: [228, 232, 224], frame: [204, 208, 196], signColor: [92, 74, 30], tint: [206, 170, 64], glass: [214, 214, 196] }
       ],
-      fixtures: [
-        { x: 3.4, z: 4.0, w: 2.0, d: 0.24, c: [248, 248, 244] }, { x: 11.6, z: 4.0, w: 2.0, d: 0.24, c: [248, 248, 244] },
-        { x: 7.5, z: 7.3, w: 2.4, d: 0.26, c: [248, 248, 244] }, { x: 2.6, z: 1.35, w: 1.4, d: 0.22, c: [246, 248, 242] },
-        { x: 12.4, z: 1.5, w: 1.6, d: 0.22, c: [240, 246, 250] }, { x: 1.45, z: 5.2, w: 0.9, d: 0.2, c: [246, 242, 226] }
-      ],
-      points: [{ x: 7.5, z: 7.3, i: 0.40, k: 0.24 }, { x: 3.2, z: 4.4, i: 0.36, k: 0.26 }, { x: 11.8, z: 4.4, i: 0.36, k: 0.26 }, { x: 2.7, z: 1.6, i: 0.34, k: 0.30 }, { x: 12.4, z: 1.7, i: 0.34, k: 0.30 }]
+      fixtures: [{ x: 3.4, z: 4.0, w: 2.0, d: 0.24, c: [248, 248, 244] }, { x: 11.6, z: 4.0, w: 2.0, d: 0.24, c: [248, 248, 244] }, { x: 7.5, z: 7.3, w: 2.4, d: 0.26, c: [248, 248, 244] }, { x: 2.6, z: 1.35, w: 1.4, d: 0.22, c: [246, 248, 242] }, { x: 12.4, z: 1.5, w: 1.6, d: 0.22, c: [240, 246, 250] }, { x: 1.45, z: 5.2, w: 0.9, d: 0.2, c: [246, 242, 226] }],
+      points: [{ x: 7.5, z: 7.3, i: 0.40, k: 0.24 }, { x: 3.2, z: 4.4, i: 0.36, k: 0.26 }, { x: 11.8, z: 4.4, i: 0.36, k: 0.26 }, { x: 2.7, z: 1.6, i: 0.34, k: 0.30 }, { x: 12.4, z: 1.7, i: 0.34, k: 0.30 }, { x: 1.45, z: 5.2, i: 0.30, k: 0.34 }, { x: 13.6, z: 9.2, i: 0.30, k: 0.30 }]
     },
     bio: {
-      hall: '生命科学实验教学中心', wall: [230, 238, 236], floor: [206, 212, 210], ceil: [238, 242, 241],
+      hall: '生命科学实验教学中心', wall: [230, 238, 236], floor: [198, 205, 204], ceil: [238, 242, 241],
       sign: [7.5, 2.56, 4.85], tower: [76, 190, 128],
       rooms: [
         { id: 'wash', name: '洗消间', base: '清洗灭菌室', rect: [0, 0, 4.9, 2.9], open: [2.2, 4.4], wall: [224, 234, 236], frame: [190, 208, 212], signColor: [26, 72, 80], tint: [64, 176, 150], glass: [188, 218, 218], win: 'frost' },
         { id: 'micro', name: '显微镜室', base: '形态学实验室', rect: [5.3, 0, 9.3, 4.3], open: [6.3, 8.7], wall: [188, 196, 204], frame: [150, 162, 174], signColor: [26, 42, 56], tint: [64, 170, 168], glass: [176, 198, 208], win: 'blind' },
         { id: 'culture', name: '无菌操作区', base: 'BSL-2 无菌室', rect: [9.6, 0, 15, 3.2], open: [10.3, 13.1], wall: [230, 240, 234], frame: [190, 210, 200], signColor: [26, 76, 54], tint: [76, 190, 128], glass: [192, 222, 208], win: 'frost' }
       ],
-      fixtures: [
-        { x: 3.6, z: 5.2, w: 2.0, d: 0.24, c: [246, 248, 244] }, { x: 11.4, z: 5.2, w: 2.0, d: 0.24, c: [246, 248, 244] },
-        { x: 7.5, z: 7.6, w: 2.4, d: 0.26, c: [246, 248, 244] }, { x: 2.5, z: 1.35, w: 1.3, d: 0.22, c: [236, 246, 244] },
-        { x: 7.3, z: 2.1, w: 1.3, d: 0.2, c: [148, 160, 174] }, { x: 12.4, z: 1.5, w: 1.6, d: 0.22, c: [236, 248, 236] }
-      ],
-      points: [{ x: 7.5, z: 7.0, i: 0.38, k: 0.24 }, { x: 11.6, z: 7.2, i: 0.34, k: 0.26 }, { x: 2.6, z: 1.6, i: 0.32, k: 0.30 }, { x: 7.3, z: 2.4, i: 0.18, k: 0.34 }, { x: 12.4, z: 1.7, i: 0.32, k: 0.30 }]
+      fixtures: [{ x: 3.6, z: 5.2, w: 2.0, d: 0.24, c: [246, 248, 244] }, { x: 11.4, z: 5.2, w: 2.0, d: 0.24, c: [246, 248, 244] }, { x: 7.5, z: 7.6, w: 2.4, d: 0.26, c: [246, 248, 244] }, { x: 2.5, z: 1.35, w: 1.3, d: 0.22, c: [236, 246, 244] }, { x: 7.3, z: 2.1, w: 1.3, d: 0.2, c: [148, 160, 174] }, { x: 12.4, z: 1.5, w: 1.6, d: 0.22, c: [236, 248, 236] }],
+      points: [{ x: 7.5, z: 7.0, i: 0.38, k: 0.24 }, { x: 11.6, z: 7.2, i: 0.34, k: 0.26 }, { x: 2.6, z: 1.6, i: 0.32, k: 0.30 }, { x: 7.3, z: 2.4, i: 0.18, k: 0.34 }, { x: 12.4, z: 1.7, i: 0.32, k: 0.30 }, { x: 13.6, z: 9.1, i: 0.30, k: 0.30 }]
     },
     phy: {
-      hall: '高校物理实验教学中心', wall: [230, 236, 238], floor: [202, 207, 212], ceil: [238, 241, 242],
+      hall: '高校物理实验教学中心', wall: [230, 236, 238], floor: [196, 202, 207], ceil: [238, 241, 242],
       sign: [7.5, 2.56, 4.15], tower: [88, 156, 236],
       rooms: [
         { id: 'optics', name: '光学实验室', base: '光电实验中心', rect: [5.4, 0, 9.6, 3.0], open: [6.3, 8.7], wall: [112, 122, 136], frame: [92, 102, 116], signColor: [24, 32, 46], tint: [232, 172, 80], glass: [148, 164, 180], glassAlpha: 0.26, win: 'dark', dark: true },
         { id: 'elec', name: '电磁学实验室', base: '电工电子实验中心', rect: [9.9, 0, 15, 3.4], open: [10.2, 12.6], wall: [228, 235, 240], frame: [202, 212, 222], signColor: [28, 58, 94], tint: [88, 156, 236], glass: [186, 214, 232] },
         { id: 'modern', name: '近代物理实验区', base: '应用物理研究所', rect: [10.4, 4.5, 15, 7.3], open: [11.0, 13.4], wall: [92, 98, 112], frame: [78, 86, 100], signColor: [22, 26, 40], tint: [150, 132, 222], glass: [140, 150, 172], glassAlpha: 0.25, win: 'dark', dark: true }
       ],
-      fixtures: [
-        { x: 3.6, z: 7.0, w: 2.0, d: 0.24, c: [248, 248, 244] }, { x: 7.4, z: 7.4, w: 2.2, d: 0.26, c: [248, 248, 244] },
-        { x: 11.4, z: 6.2, w: 1.8, d: 0.24, c: [248, 248, 244] }, { x: 7.5, z: 1.4, w: 1.2, d: 0.2, c: [104, 120, 148] },
-        { x: 12.5, z: 1.6, w: 1.6, d: 0.22, c: [240, 246, 250] }, { x: 12.6, z: 5.9, w: 1.2, d: 0.2, c: [112, 104, 138] }
-      ],
-      points: [{ x: 7.5, z: 6.8, i: 0.40, k: 0.24 }, { x: 3.4, z: 6.0, i: 0.34, k: 0.26 }, { x: 11.4, z: 7.0, i: 0.34, k: 0.26 }, { x: 12.4, z: 1.7, i: 0.32, k: 0.30 }, { x: 7.2, z: 1.8, i: 0.14, k: 0.34 }]
+      fixtures: [{ x: 3.6, z: 7.0, w: 2.0, d: 0.24, c: [248, 248, 244] }, { x: 7.4, z: 7.4, w: 2.2, d: 0.26, c: [248, 248, 244] }, { x: 11.4, z: 6.2, w: 1.8, d: 0.24, c: [248, 248, 244] }, { x: 7.5, z: 1.4, w: 1.2, d: 0.2, c: [104, 120, 148] }, { x: 12.5, z: 1.6, w: 1.6, d: 0.22, c: [240, 246, 250] }, { x: 12.6, z: 5.9, w: 1.2, d: 0.2, c: [112, 104, 138] }],
+      points: [{ x: 7.5, z: 6.8, i: 0.40, k: 0.24 }, { x: 3.4, z: 6.0, i: 0.34, k: 0.26 }, { x: 11.4, z: 7.0, i: 0.34, k: 0.26 }, { x: 12.4, z: 1.7, i: 0.32, k: 0.30 }, { x: 7.2, z: 1.8, i: 0.14, k: 0.34 }, { x: 12.4, z: 5.8, i: 0.20, k: 0.34 }, { x: 1.4, z: 9.2, i: 0.30, k: 0.30 }]
     }
   };
   function labRoomAt(design, x, z) {
     for (var i = 0; i < design.rooms.length; i++) { var r = design.rooms[i].rect; if (x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3]) return design.rooms[i]; }
     return null;
   }
-
   function build(subject, FD, D, Notes) {
     FD = FD || (typeof window !== 'undefined' && window.FullLabFPData); Notes = Notes || (typeof window !== 'undefined' && window.FullLab3DNotes) || { get: function () { return null; } };
     var def = FD.subjects[subject]; if (!def) return null;
     var design = LABS[subject] || LABS.chem;
     var w = { subject: subject, def: def, design: design, rooms: design.rooms, items: [], colliders: [], labels: [], dyn: {}, stations: [], bounds: { minX: 0.5, maxX: 14.5, minZ: 0.5, maxZ: 10.5 }, fog: { color: [206, 216, 222], near: 10, far: 40 }, bg: '#c9d5dc' };
-    w.lights = { ambient: 0.60, dir: [{ dir: C.norm([0.30, 1, 0.42]), i: 0.34 }], point: design.points.map(function (L) { return { pos: [L.x, 2.72, L.z], i: L.i, k: L.k }; }) };
+    w.lights = { ambient: 0.60, dir: [{ dir: C.norm([0.30, 1, 0.42]), i: 0.33 }], point: design.points.map(function (L) { return { pos: [L.x, 2.72, L.z], i: L.i, k: L.k }; }) };
     buildShell(w, def, subject, FD);
     buildTerminal(w);
     def.stations.forEach(function (st) {
@@ -134,11 +112,15 @@
     Bx(w, tx, ty - 0.47, tz - 0.09, 0.76, 0.035, 0.18, [62, 74, 86], { wall: true });
     w.labels.push({ p: [tx, 2.02, tz - 0.08], text: '电子终端 · 实验信息屏', size: 11, color: '#d9f3f1', bg: 'rgba(6,18,26,0.72)', maxDist: 9, prio: 1 });
   }
-
   /* ---------- 外壳：墙 / 地 / 顶 / 灯 ---------- */
-  function add(w, mesh, pos, color, o) { o = o || {}; var it = { mesh: mesh, pos: pos, rot: o.rot || [0, 0, 0], color: color, alpha: o.alpha, emissive: o.emissive, double: o.double, dyn: !!o.dyn, lod: o.lod || 0, visible: o.visible !== false }; if (o.pick) it.pick = o.pick; if (o.spec != null) it.spec = o.spec; if (o.wall) it.wall = true; if (o.ceil) it.ceil = true; w.items.push(it); return it; }
+  function add(w, mesh, pos, color, o) { o = o || {}; var it = { mesh: mesh, pos: pos, rot: o.rot || [0, 0, 0], color: color, alpha: o.alpha, emissive: o.emissive, double: o.double, dyn: !!o.dyn, lod: o.lod || 0, visible: o.visible !== false }; if (o.pick) it.pick = o.pick; if (o.spec != null) it.spec = o.spec; if (o.wall) it.wall = true; if (o.ceil) it.ceil = true; if (o.floor) it.floor = true; if (o.decal) it.decal = o.decal; if (o.soft) it.soft = true; w.items.push(it); return it; }
   function Bx(w, x, y, z, wd, h, d, color, o) { return add(w, C.box(wd, h, d), [x, y, z], color, o); }
   function Cy(w, x, y, z, r1, r2, h, color, o, n) { return add(w, C.cylinder(r1, r2, h, n || 10), [x, y, z], color, o); }
+  /* 光影分层：0=整片地坪（先画） 1=顶灯地面光斑 2=落地投影/接触阴影/地垫 3=其余墙、家具与设备（后画） */
+  function postList(a, b) { var n = Math.max(2, Math.round((b - a) / 1.5) + 1), r = []; for (var i = 0; i < n; i++) r.push(a + 0.035 + (b - a - 0.07) * i / (n - 1)); return r; }
+  function groundShade(w, x, z, wd, dp, a) { return Bx(w, x, 0.0045, z, wd, 0.002, dp, [44, 52, 58], { emissive: 1, alpha: a, decal: 2, pick: null }); }
+  function castShadow(w, x, z, wd, dp) { Bx(w, x, 0.0045, z, wd + 1.0, 0.002, dp + 0.9, [26, 32, 38], { emissive: 1, soft: true, alpha: 0.42, decal: 2, pick: null }); groundShade(w, x, z, wd + 0.05, dp + 0.05, 0.22); }
+  function lightPool(w, x, z, r, c, a) { return Cy(w, x, 0.0025, z, r, r, 0.002, c, { emissive: 1, alpha: a, decal: 1, soft: true, pick: null, wall: true }, 18); }
   function buildShell(w, def, subject, FD) {
     var g = def.walls, x, y, i, design = w.design, col = FD.colors[subject].accent, wStart = w.items.length;
     for (x = 0; x < 15; x++) {
@@ -154,11 +136,13 @@
     addTrunking(w);
     /* 地面：整片素色浅灰环氧/塑胶地坪。绘制仍按 1m 网格分块（避免画家算法大面遮挡），但所有块同色无缝，不再棋盘拼花、不按工位染色、无黄色通道线 */
     for (y = 0; y < 11; y++) for (x = 0; x < 15; x++) {
-      Bx(w, x + 0.5, -0.011, y + 0.5, 1.004, 0.02, 1.004, design.floor, { emissive: 1 });
+      Bx(w, x + 0.5, -0.011, y + 0.5, 1.004, 0.02, 1.004, design.floor, { emissive: 1, floor: true });
       Bx(w, x + 0.5, WALL_H + 0.01, y + 0.5, 1.004, 0.02, 1.004, design.ceil, { lod: 2, ceil: true, emissive: 1 });
     }
+    /* 墙根环境遮蔽暗带（地坪与墙交界处压暗，消除漂浮感） */
+    [[7.5, 0.19, 14.7, 0.16], [7.5, 10.81, 14.7, 0.16], [0.19, 5.5, 0.16, 10.4], [14.81, 5.5, 0.16, 10.4]].forEach(function (a) { groundShade(w, a[0], a[1], a[2], a[3], 0.15); });
     /* 入口地垫（唯一地面附着物） */
-    Bx(w, 7.5, 0.009, 10.15, 1.2, 0.018, 0.72, [84, 94, 102]);
+    Bx(w, 7.5, 0.009, 10.15, 1.2, 0.018, 0.72, [84, 94, 102], { decal: 2 });
     /* 墙边废液 / 危废分类桶 */
     [[9.55, [208, 168, 48]], [9.98, [66, 116, 186]]].forEach(function (b) { Cy(w, b[0], 0.21, 10.5, 0.14, 0.13, 0.42, b[1], null, 12); Cy(w, b[0], 0.43, 10.5, 0.145, 0.145, 0.03, [46, 54, 62], null, 12); });
     w.labels.push({ p: [9.76, 0.62, 10.42], text: '废液 · 危废分类', size: 10, color: '#d7e6ea', bg: 'rgba(6,18,26,0.6)', maxDist: 6, prio: 0 });
@@ -171,24 +155,25 @@
     addHallSign(w, design, def);
     /* 顶灯（线性 LED 灯盘 + 铝边框；暗室只有低亮冷色/紫色灯盘） */
     design.fixtures.forEach(function (L) {
-      Bx(w, L.x, WALL_H - 0.03, L.z, L.w, 0.05, L.d, L.c, { emissive: 1, ceil: true });
+      Bx(w, L.x, WALL_H - 0.045, L.z, L.w + 0.40, 0.01, L.d + 0.52, L.c, { emissive: 1, alpha: 0.20, ceil: true, pick: null }); Bx(w, L.x, WALL_H - 0.03, L.z, L.w, 0.05, L.d, L.c, { emissive: 1, ceil: true });
       Bx(w, L.x, WALL_H - 0.06, L.z, L.w + 0.07, 0.02, L.d + 0.07, [150, 160, 168], { ceil: true });
+      if (L.c[0] > 180) lightPool(w, L.x, L.z, Math.max(0.95, Math.min(1.75, L.w * 0.85)), L.c, 0.42);
     });
     /* 吊顶明装线槽桥架（主大厅，工业感但克制） */
     Bx(w, 7.5, 2.9, 6.25, 12.4, 0.05, 0.16, [184, 194, 201], { ceil: true, wall: true });
     [1.6, 5.0, 8.6, 12.4].forEach(function (hx) { Bx(w, hx, 2.93, 6.25, 0.025, 0.12, 0.025, [150, 160, 168], { ceil: true, wall: true, lod: 1 }); });
     /* 分科固定设施：BSL-2 标牌 / 化学安全信息牌 / 生物安全柜与通风柜由工位生成 */
-    if (subject === 'bio') {
-      Bx(w, 10.55, 1.96, 0.26, 0.54, 0.32, 0.03, [224, 190, 60], { wall: true, pick: null });
-      Bx(w, 10.55, 2.02, 0.285, 0.36, 0.07, 0.02, [30, 36, 44], { wall: true, pick: null, lod: 1 });
-      Bx(w, 10.55, 1.88, 0.285, 0.36, 0.07, 0.02, [30, 36, 44], { wall: true, pick: null, lod: 1 });
-    }
-    if (subject === 'chem') {
-      Bx(w, 8.66, 1.55, 10.76, 0.56, 0.64, 0.04, [30, 64, 86], { wall: true, pick: null });
-      Bx(w, 8.66, 1.78, 10.73, 0.42, 0.06, 0.02, [220, 228, 234], { wall: true, pick: null, lod: 1 });
-      Bx(w, 8.66, 1.56, 10.73, 0.42, 0.3, 0.02, [176, 198, 210], { wall: true, pick: null, lod: 1 });
-    }
+    if (subject === 'bio') { Bx(w, 10.55, 1.96, 0.26, 0.54, 0.32, 0.03, [224, 190, 60], { wall: true, pick: null }); Bx(w, 10.55, 2.02, 0.285, 0.36, 0.07, 0.02, [30, 36, 44], { wall: true, pick: null, lod: 1 }); Bx(w, 10.55, 1.88, 0.285, 0.36, 0.07, 0.02, [30, 36, 44], { wall: true, pick: null, lod: 1 }); }
+    if (subject === 'chem') { Bx(w, 8.66, 1.55, 10.76, 0.56, 0.64, 0.04, [30, 64, 86], { wall: true, pick: null }); Bx(w, 8.66, 1.78, 10.73, 0.42, 0.06, 0.02, [220, 228, 234], { wall: true, pick: null, lod: 1 }); Bx(w, 8.66, 1.56, 10.73, 0.42, 0.3, 0.02, [176, 198, 210], { wall: true, pick: null, lod: 1 }); }
     addLabProps(w, subject, design);
+    addExtinguisher(w, 11.35, 10.89);
+  }
+  /* 出入口旁墙挂灭火器（红瓶 + 压力表/压把 + 喷管 + 墙面指示牌），每科实验室主出口标配 */
+  function addExtinguisher(w, x, zf) {
+    var cz = zf - 0.095;
+    Bx(w, x, 1.54, zf - 0.012, 0.27, 0.32, 0.02, [198, 46, 40], { wall: true, pick: null }); Bx(w, x, 1.58, zf - 0.025, 0.19, 0.055, 0.008, [246, 246, 242], { wall: true, pick: null, lod: 1 });
+    Bx(w, x, 0.88, zf - 0.17, 0.17, 0.032, 0.024, [58, 66, 76], { pick: null, lod: 1 }); Cy(w, x, 0.82, cz, 0.075, 0.075, 0.48, [202, 48, 42], { spec: 0.4, pick: null }, 12);
+    Cy(w, x, 1.09, cz, 0.04, 0.028, 0.09, [50, 58, 66], { pick: null }, 8); Bx(w, x + 0.082, 0.89, cz + 0.01, 0.018, 0.34, 0.018, [36, 42, 50], { pick: null, lod: 1 }); Bx(w, x + 0.04, 1.055, cz, 0.12, 0.022, 0.03, [44, 50, 58], { pick: null, lod: 1 });
   }
   /* 墙边明装线槽 + 插座面板（实验室真实配电设施，不是装饰腰线） */
   function addTrunking(w) {
@@ -209,13 +194,13 @@
     if (axis === 'x') {
       Bx(w, c, 0.47, fixed, L, 0.94, th, fr, { wall: true }); Bx(w, c, 2.71, fixed, L, 0.17, th + 0.03, fr, { wall: true });
       Bx(w, c, 1.78, fixed, L, 1.62, 0.032, room.glass, { alpha: ga, double: true, spec: 0.35, wall: true }); Bx(w, c, 0.955, fixed, L, 0.04, 0.085, [154, 164, 172], { wall: true });
-      [a + 0.035, b - 0.035].forEach(function (px) { Bx(w, px, 1.36, fixed, 0.07, 2.72, th + 0.035, fr, { wall: true, spec: 0.2 }); });
-      addCollider(w, a, b, fixed - 0.07, fixed + 0.07);
+      postList(a, b).forEach(function (px) { Bx(w, px, 1.36, fixed, 0.07, 2.72, th + 0.035, fr, { wall: true, spec: 0.2 }); });
+      groundShade(w, c, fixed, L, 0.28, 0.11); addCollider(w, a, b, fixed - 0.07, fixed + 0.07);
     } else {
       Bx(w, fixed, 0.47, c, th, 0.94, L, fr, { wall: true }); Bx(w, fixed, 2.71, c, th + 0.03, 0.17, L, fr, { wall: true });
       Bx(w, fixed, 1.78, c, 0.032, 1.62, L, room.glass, { alpha: ga, double: true, spec: 0.35, wall: true }); Bx(w, fixed, 0.955, c, 0.085, 0.04, L, [154, 164, 172], { wall: true });
-      [a + 0.035, b - 0.035].forEach(function (pz) { Bx(w, fixed, 1.36, pz, th + 0.035, 2.72, 0.07, fr, { wall: true, spec: 0.2 }); });
-      addCollider(w, fixed - 0.07, fixed + 0.07, a, b);
+      postList(a, b).forEach(function (pz) { Bx(w, fixed, 1.36, pz, th + 0.035, 2.72, 0.07, fr, { wall: true, spec: 0.2 }); });
+      groundShade(w, fixed, c, 0.28, L, 0.11); addCollider(w, fixed - 0.07, fixed + 0.07, a, b);
     }
   }
   function buildRoom(w, room, design) {
@@ -232,12 +217,14 @@
     Bx(w, cx, 2.612, z1 + 0.10, pw, 0.022, 0.012, room.tint, { wall: true, emissive: 0.35 });
     w.labels.push({ p: [cx, 2.73, z1 + 0.12], text: room.name + ' · ' + room.base, size: 10.5, color: '#eef7f6', bg: 'rgba(8,24,30,0.66)', maxDist: 13, prio: 0, room: true });
     /* 门洞地面金属压条与停靠在一侧的玻璃推拉门扇 */
-    Bx(w, cx, 0.007, z1, op[1] - op[0] - 0.06, 0.008, 0.06, [168, 178, 186], { pick: null });
+    Bx(w, cx, 0.007, z1, op[1] - op[0] - 0.06, 0.008, 0.06, [168, 178, 186], { pick: null, decal: 2 });
     Bx(w, cx, 2.54, z1 - 0.07, op[1] - op[0], 0.045, 0.055, [158, 168, 178], { wall: true });
     var dw = Math.min(0.86, Math.max(0.42, op[0] - x0 - 0.08)), dx1 = op[0] - 0.05, dx0 = dx1 - dw;
     Bx(w, (dx0 + dx1) / 2, 1.28, z1 - 0.07, dw, 2.45, 0.028, room.glass, { alpha: room.glassAlpha != null ? room.glassAlpha : 0.22, double: true, spec: 0.35, wall: true });
     [dx0 + 0.025, dx1 - 0.025].forEach(function (ex) { Bx(w, ex, 1.28, z1 - 0.07, 0.05, 2.45, 0.045, [164, 174, 182], { wall: true }); });
     Bx(w, dx1 - 0.11, 1.12, z1 - 0.043, 0.028, 0.24, 0.03, [190, 198, 204], { wall: true, spec: 0.35 });
+    /* 门侧门禁读卡器（真实实验楼层标配：白墙立柱上的深色读卡面板 + 绿色指示灯） */
+    Bx(w, op[0] - 0.035, 1.32, z1 + 0.086, 0.085, 0.125, 0.028, [42, 50, 60], { wall: true, pick: null }); Bx(w, op[0] - 0.035, 1.345, z1 + 0.104, 0.026, 0.026, 0.008, [64, 214, 120], { wall: true, emissive: 0.85, pick: null, lod: 1 });
   }
   function addHallSign(w, design, def) {
     var s = design.sign, x = s[0], y = s[1], z = s[2], hgt = WALL_H - y - 0.17;
@@ -247,10 +234,11 @@
     w.labels.push({ p: [x, y, z + 0.06], text: design.hall + ' · ' + def.name, size: 12.5, color: '#eef7f5', bg: 'rgba(8,24,30,0.68)', maxDist: 19, prio: 0, room: true });
   }
   function addStool(w, x, z, seat) {
+    Cy(w, x - 0.05, 0.0045, z - 0.04, 0.27, 0.27, 0.002, [44, 52, 58], { emissive: 1, alpha: 0.08, decal: 2, pick: null }, 14); Cy(w, x, 0.0048, z, 0.19, 0.19, 0.002, [42, 50, 56], { emissive: 1, alpha: 0.18, decal: 2, pick: null }, 14);
     Cy(w, x, 0.46, z, 0.17, 0.15, 0.045, seat || [62, 78, 88], null, 12); Cy(w, x, 0.245, z, 0.022, 0.024, 0.39, [148, 158, 168], { spec: 0.35 }, 8); Cy(w, x, 0.03, z, 0.19, 0.16, 0.035, [76, 86, 96], null, 12);
   }
   function addCabinet(w, x, z, wd, dp, h, body, face, o) {
-    o = o || {};
+    o = o || {}; castShadow(w, x, z, wd, dp);
     Bx(w, x, 0.05, z, wd - 0.04, 0.1, dp - 0.04, [104, 114, 122], { pick: null });
     Bx(w, x, 0.1 + (h - 0.1) / 2, z, wd, h - 0.1, dp, body, { pick: null }); Bx(w, x, h + 0.015, z, wd + 0.03, 0.03, dp + 0.03, o.top || [162, 172, 180], { pick: null });
     if (face === 'south') {
@@ -286,10 +274,10 @@
   }
   /* 墙边实验边台（带水槽/试剂托盘/器材箱），真实实验室沿墙操作面 */
   function addSideCounter(w, side, z, len, dep, topCol, bodyCol, subject, sinkDz) {
-    var cx = side === 'left' ? 0.16 + dep / 2 : 14.84 - dep / 2, sg = side === 'left' ? 1 : -1;
+    var cx = side === 'left' ? 0.16 + dep / 2 : 14.84 - dep / 2, sg = side === 'left' ? 1 : -1; castShadow(w, cx, z, dep, len);
     Bx(w, cx - sg * 0.02, 0.045, z, dep - 0.08, 0.09, len - 0.08, [100, 110, 118], { pick: null }); Bx(w, cx, 0.46, z, dep, 0.74, len, bodyCol, { pick: null });
-    Bx(w, cx, 0.86, z, dep + 0.04, 0.05, len + 0.04, topCol, { pick: null });
-    var fx = cx + sg * (dep / 2 + 0.008);
+    Bx(w, cx, 0.86, z, dep + 0.04, 0.05, len + 0.04, topCol, { pick: null }); var fx = cx + sg * (dep / 2 + 0.008);
+    var px = side === 'left' ? 0.115 : 14.885, pxf = px + sg * 0.018; Bx(w, px, 1.18, z, 0.03, 0.58, len, [226, 234, 234], { wall: true, pick: null }); for (var tg = z - len / 2 + 0.25; tg < z + len / 2 - 0.08; tg += 0.25) Bx(w, pxf, 1.18, tg, 0.006, 0.55, 0.011, [150, 164, 172], { wall: true, pick: null, lod: 1 }); Bx(w, pxf, 1.18, z, 0.006, 0.011, len, [150, 164, 172], { wall: true, pick: null, lod: 1 }); Bx(w, pxf, 1.442, z, 0.006, 0.011, len, [150, 164, 172], { wall: true, pick: null, lod: 1 }); Bx(w, px + sg * 0.008, 1.486, z, 0.054, 0.028, len + 0.04, [154, 164, 172], { wall: true, pick: null, lod: 1 });
     [-len * 0.30, 0, len * 0.30].forEach(function (dz) { Bx(w, fx, 0.52, z + dz, 0.012, 0.62, 0.012, [146, 156, 164], { lod: 1, pick: null }); }); [-len * 0.15, len * 0.15].forEach(function (hz) { Bx(w, fx + sg * 0.01, 0.69, z + hz, 0.02, 0.02, 0.12, [192, 200, 208], { lod: 1, spec: 0.4, pick: null }); });
     if (sinkDz != null) {
       var sz = z + sinkDz, wx = side === 'left' ? 0.16 : 14.84;
@@ -310,6 +298,7 @@
     }
   }
   function addIncubator(w, x, z, wd, dp, h) {
+    castShadow(w, x, z, wd, dp);
     Bx(w, x, 0.05, z, wd - 0.04, 0.1, dp - 0.04, [100, 110, 118], { pick: null }); Bx(w, x, 0.1 + (h - 0.1) / 2, z, wd, h - 0.1, dp, [224, 230, 232], { pick: null });
     Bx(w, x, h + 0.012, z, wd + 0.02, 0.025, dp + 0.02, [166, 176, 184], { pick: null }); Bx(w, x, h * 0.61, z + dp / 2 + 0.008, wd * 0.72, h * 0.32, 0.014, [176, 204, 210], { alpha: 0.55, double: true, spec: 0.3, lod: 1, pick: null });
     Bx(w, x, h * 0.84, z + dp / 2 + 0.012, wd * 0.34, 0.07, 0.012, [38, 62, 54], { emissive: 0.55, lod: 1, pick: null }); Bx(w, x, h * 0.84, z + dp / 2 + 0.019, wd * 0.16, 0.028, 0.006, [112, 224, 172], { emissive: 0.85, lod: 1, pick: null });
@@ -325,6 +314,15 @@
       addSideCounter(w, 'right', 9.3, 2.0, 0.62, [58, 64, 72], [226, 232, 235], 'chem', 0.38); addCollider(w, 14.16, 14.88, 8.24, 10.36);
       addStool(w, 6.85, 5.98, [56, 96, 104]); addStool(w, 8.15, 5.98, [56, 96, 104]);
       addBoard(w, 'x', 0.135, 1.86, 9.2, 1.15, 0.72, design.tower);
+      /* 有机合成室墙角双层溶剂推车；右墙器皿沥干架；定量分析室干燥柜 + 玻璃干燥器 */
+      castShadow(w, 4.76, 2.42, 0.44, 0.42); Bx(w, 4.76, 0.80, 2.42, 0.42, 0.035, 0.40, [150, 160, 170], { pick: null, spec: 0.25 }); Bx(w, 4.76, 0.36, 2.42, 0.42, 0.03, 0.40, [150, 160, 170], { pick: null });
+      [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]].forEach(function (q) { Bx(w, 4.76 + q[0], 0.39, 2.42 + q[1], 0.028, 0.78, 0.028, [104, 114, 124], { pick: null, lod: 1 }); Cy(w, 4.76 + q[0], 0.065, 2.42 + q[1], 0.036, 0.036, 0.05, [44, 50, 58], { rot: [0, 0, 90], pick: null, lod: 1 }, 8); });
+      [[-0.11, [176, 124, 64], 0], [0, [92, 132, 186], 0], [0.11, [214, 220, 224], 0], [0, [206, 186, 110], 0.08]].forEach(function (q, i) { Cy(w, 4.76 + q[0], 0.9 + (q[2] ? 0.02 : 0), 2.42 + q[2], i === 3 ? 0.04 : 0.048, i === 3 ? 0.04 : 0.048, i === 3 ? 0.15 : 0.17, q[1], { spec: 0.3, pick: null }, 8); });
+      addCollider(w, 4.52, 5.00, 2.19, 2.65);
+      Bx(w, 14.87, 1.62, 9.18, 0.035, 0.56, 1.16, [224, 232, 234], { wall: true, pick: null }); Bx(w, 14.79, 1.35, 9.18, 0.18, 0.035, 1.16, [164, 174, 184], { wall: true, pick: null });
+      [-0.4, -0.2, 0, 0.2, 0.4].forEach(function (dz, i) { Cy(w, 14.80, 1.47, 9.18 + dz, 0.024, 0.062 - (i % 2) * 0.012, 0.18, [196, 220, 234], { wall: true, alpha: 0.5, double: true, spec: 0.45, pick: null, lod: 1 }, 10); Bx(w, 14.76, 1.565, 9.18 + dz, 0.09, 0.015, 0.015, [156, 166, 176], { wall: true, pick: null, lod: 1 }); });
+      addCabinet(w, 14.30, 2.28, 0.60, 0.44, 1.02, [208, 216, 220], 'south'); addCollider(w, 13.98, 14.62, 2.04, 2.52);
+      Bx(w, 14.22, 1.075, 2.28, 0.24, 0.03, 0.24, [236, 240, 242], { pick: null }); Cy(w, 14.22, 1.23, 2.28, 0.13, 0.13, 0.27, [200, 224, 234], { alpha: 0.42, double: true, spec: 0.45, pick: null, lod: 1 }, 12); Cy(w, 14.22, 1.385, 2.28, 0.145, 0.115, 0.045, [210, 232, 240], { alpha: 0.55, double: true, spec: 0.5, pick: null, lod: 1 }, 12);
     } else if (subject === 'bio') {
       addWallShelfAt(w, 0.42, 4.0, 1.55, 1.66, 0.30, [[[170, 126, 72], 0.045, 0.14], [[204, 212, 218], 0.05, 0.17], [[98, 150, 126], 0.038, 0.12], [[186, 198, 206], 0.04, 0.13]], 1);
       addWallShelfAt(w, 5.52, 1.55, 1.15, 1.78, 0.24, [[[210, 216, 220], 0.04, 0.10], [[120, 98, 78], 0.035, 0.09], [[160, 180, 196], 0.03, 0.11]], 1);
@@ -332,6 +330,9 @@
       addSideCounter(w, 'right', 9.2, 2.1, 0.62, [158, 168, 178], [228, 234, 234], 'bio', 0.38); addCollider(w, 14.16, 14.88, 8.11, 10.29);
       addStool(w, 2.22, 4.78, [70, 104, 108]);
       addBoard(w, 'x', 0.135, 1.9, 6.95, 1.3, 0.78, design.tower);
+      /* 显微镜室：左墙玻片柜（带标签盒）；无菌操作区门侧：黄色生物危害废物桶 */
+      addCabinet(w, 5.57, 2.55, 0.44, 0.64, 0.92, [86, 94, 102], 'east'); Bx(w, 5.575, 0.995, 2.55, 0.28, 0.10, 0.34, [58, 66, 74], { pick: null }); Bx(w, 5.725, 1.055, 2.55, 0.008, 0.022, 0.20, [200, 208, 214], { pick: null, lod: 1 }); addCollider(w, 5.35, 5.80, 2.22, 2.88);
+      castShadow(w, 9.96, 2.82, 0.36, 0.36); Cy(w, 9.96, 0.23, 2.82, 0.155, 0.175, 0.42, [216, 184, 48], { spec: 0.25, pick: null }, 12); Cy(w, 9.96, 0.455, 2.82, 0.18, 0.18, 0.035, [54, 60, 66], { pick: null }, 12); Bx(w, 9.96, 0.27, 2.996, 0.11, 0.11, 0.012, [32, 36, 40], { pick: null, lod: 1 }); addCollider(w, 9.78, 10.14, 2.64, 3.00);
     } else {
       addSideCounter(w, 'left', 9.3, 2.0, 0.62, [54, 62, 72], [222, 228, 232], 'phy', null); addCollider(w, 0.12, 0.82, 8.24, 10.36);
       addCabinet(w, 14.44, 5.9, 0.62, 1.3, 1.8, [46, 54, 64], 'west'); addCollider(w, 14.10, 14.80, 5.20, 6.60);
@@ -339,6 +340,9 @@
       addStool(w, 3.85, 5.55, [86, 98, 112]);
       Bx(w, 5.455, 2.18, 1.62, 0.03, 0.24, 0.34, [222, 178, 48], { wall: true, emissive: 0.25 });
       Cy(w, 5.48, 2.18, 1.62, 0.045, 0.045, 0.012, [36, 40, 48], { rot: [0, 0, 90], emissive: 0.1 }, 8);
+      /* 光学实验室右墙光学器件柜；电磁学实验室右墙示波器/探头器材柜 */
+      addCabinet(w, 9.30, 2.45, 0.44, 0.64, 1.12, [48, 56, 66], 'west'); Bx(w, 9.30, 1.20, 2.45, 0.30, 0.10, 0.34, [34, 40, 48], { pick: null }); Bx(w, 9.142, 1.26, 2.45, 0.008, 0.022, 0.16, [80, 190, 190], { emissive: 0.7, lod: 1, pick: null }); addCollider(w, 9.06, 9.54, 2.11, 2.79);
+      addCabinet(w, 14.63, 2.55, 0.46, 0.70, 1.42, [56, 64, 74], 'west'); Bx(w, 14.63, 1.50, 2.55, 0.30, 0.12, 0.30, [64, 72, 82], { pick: null }); Bx(w, 14.472, 1.56, 2.55, 0.008, 0.04, 0.16, [112, 200, 160], { emissive: 0.65, lod: 1, pick: null }); addCollider(w, 14.38, 14.88, 2.18, 2.92);
     }
     for (var pi = n0; pi < w.items.length; pi++) w.items[pi].room = true;
   }
@@ -400,10 +404,9 @@
     }
   }
   function hex(h) { return [(h >> 16) & 255, (h >> 8) & 255, h & 255]; }
-
   /* ---------- 工位：台体 + 设备 ---------- */
   function buildStation(w, st, subject, FD) {
-    var cx = st.x, cz = st.z, hx = st.hx, hy = st.hy, d = w.dyn[st.id], acc = FD.colors[subject].accent;
+    var cx = st.x, cz = st.z, hx = st.hx, hy = st.hy, d = w.dyn[st.id], acc = FD.colors[subject].accent; castShadow(w, cx, cz, hx * 2, hy * 2);
     function A(mesh, lx, ly, lz, color, o) { return add(w, mesh, [cx + lx, ly, cz + lz], color, Object.assign({ pick: st.id }, o)); }
     function B(lx, ly, lz, wd, h, dp, color, o) { return A(C.box(wd, h, dp), lx, ly, lz, color, o); }
     function Cy2(lx, ly, lz, r1, r2, h, color, o, n) { return A(C.cylinder(r1, r2, h, n || 10), lx, ly, lz, color, o); }
@@ -755,7 +758,6 @@
     }
   }
   function needleMesh(h) { return C.box(0.006, h, 0.004); }
-
   /* ---------- 形态同步：物理模型 visual → 网格颜色 / 旋转 / 位置 / 显隐 ---------- */
   function setVisual(w, stId, v) {
     var d = w.dyn[stId]; if (!d || !v) return;
@@ -783,7 +785,6 @@
     if (v.slider != null && d.slider) d.slider.pos[0] = d.st.x - 0.2 + 0.4 * C.clamp(v.slider, 0, 1);
   }
   function now() { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
-
   /* ---------- 碰撞：圆形玩家 vs AABB，分轴滑动 ---------- */
   function move(w, p, dx, dz, r) {
     r = r || PLAYER_R; var b = w.bounds, nx = C.clamp(p.x + dx, b.minX + r, b.maxX - r), nz;
@@ -794,6 +795,5 @@
   }
   function hitAny(w, x, z, r) { for (var i = 0; i < w.colliders.length; i++) { var c = w.colliders[i]; if (x + r > c.min[0] && x - r < c.max[0] && z + r > c.min[2] && z - r < c.max[2]) return true; } return false; }
   function inside(w, x, z, r) { return !hitAny(w, x, z, r == null ? 0.001 : r); }
-
-  return { version: '1.4.0', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, LABS: LABS, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
+  return { version: '1.5.0', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, LABS: LABS, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
 });

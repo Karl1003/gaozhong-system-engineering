@@ -78,34 +78,42 @@
   }
 
   /* ---------- 光照 ---------- */
+  /* 半球环境光（顶面略亮、立面略暗）+ 高度遮蔽（贴近地面的面略暗、近顶面略亮）+ 点光柔化衰减 */
   function lightFace(n, c, L) {
-    var k = L.ambient, i, d, dist2;
+    var k = L.ambient * (0.90 + 0.10 * (n[1] * 0.5 + 0.5)), i, d, dist2, nd;
     for (i = 0; i < L.dir.length; i++) k += Math.max(0, dot(n, L.dir[i].dir)) * L.dir[i].i;
     for (i = 0; i < L.point.length; i++) {
-      d = sub(L.point[i].pos, c); dist2 = dot(d, d);
-      k += Math.max(0, dot(n, norm(d))) * L.point[i].i / (1 + L.point[i].k * dist2);
+      d = sub(L.point[i].pos, c); dist2 = dot(d, d); nd = Math.max(0, dot(n, norm(d)));
+      k += (nd * 0.88 + nd * nd * 0.12) * L.point[i].i / (1 + L.point[i].k * dist2);
     }
-    return k;
+    return k * (0.92 + 0.08 * Math.min(1, Math.max(0, c[1]) / 2.4));
   }
   /* 高光肩部曲线：≤200 保持原值，之上用 tanh 压缩到 255 以内，避免台面/灯面过曝成纯白 */
   function shoulder(v) { return v <= 200 ? v : 200 + 55 * Math.tanh((v - 200) / 55); }
   function specular(n, c, eye, L) {
-    var v = norm(sub(eye, c)), s = 0, i;
+    var v = norm(sub(eye, c)), s = 0, i, ld, nh;
+    for (i = 0; i < L.dir.length; i++) {
+      ld = L.dir[i].dir; if (dot(n, ld) <= 0) continue;
+      var hx0 = ld[0] + v[0], hy0 = ld[1] + v[1], hz0 = ld[2] + v[2], hl0 = Math.sqrt(hx0 * hx0 + hy0 * hy0 + hz0 * hz0) || 1;
+      nh = Math.max(0, (n[0] * hx0 + n[1] * hy0 + n[2] * hz0) / hl0);
+      s += Math.pow(nh, 22) * L.dir[i].i * 0.42;
+    }
     for (i = 0; i < L.point.length; i++) {
-      var d = sub(L.point[i].pos, c), dist = Math.sqrt(dot(d, d)) || 1, ld = [d[0] / dist, d[1] / dist, d[2] / dist], nl = dot(n, ld);
-      if (nl <= 0) continue;
-      var hx = ld[0] + v[0], hy = ld[1] + v[1], hz = ld[2] + v[2], hl = Math.sqrt(hx * hx + hy * hy + hz * hz) || 1, nh = Math.max(0, (n[0] * hx + n[1] * hy + n[2] * hz) / hl);
-      s += Math.pow(nh, 16) * L.point[i].i / (1 + L.point[i].k * dist * dist);
+      var d = sub(L.point[i].pos, c), dist = Math.sqrt(dot(d, d)) || 1; ld = [d[0] / dist, d[1] / dist, d[2] / dist];
+      if (dot(n, ld) <= 0) continue;
+      var hx = ld[0] + v[0], hy = ld[1] + v[1], hz = ld[2] + v[2], hl = Math.sqrt(hx * hx + hy * hy + hz * hz) || 1; nh = Math.max(0, (n[0] * hx + n[1] * hy + n[2] * hz) / hl);
+      s += Math.pow(nh, 20) * L.point[i].i / (1 + L.point[i].k * dist * dist);
     }
     return s;
   }
-  function css(col, k, fog, f, spec) {
+  function shade(col, k, fog, f, spec) {
     var r = col[0] * k, g = col[1] * k, b = col[2] * k;
     if (spec) { var s = spec * 255 * 0.55; r += s; g += s; b += s; }
     r = shoulder(r); g = shoulder(g); b = shoulder(b);
     r = r + (fog[0] - r) * f; g = g + (fog[1] - g) * f; b = b + (fog[2] - b) * f;
-    return 'rgb(' + (r > 255 ? 255 : r | 0) + ',' + (g > 255 ? 255 : g | 0) + ',' + (b > 255 ? 255 : b | 0) + ')';
+    return [r > 255 ? 255 : r | 0, g > 255 ? 255 : g | 0, b > 255 ? 255 : b | 0];
   }
+  function css(col, k, fog, f, spec) { var q = shade(col, k, fog, f, spec); return 'rgb(' + q[0] + ',' + q[1] + ',' + q[2] + ')'; }
 
   /* ---------- 几何缓存 ---------- */
   function prepare(it) {
@@ -162,7 +170,7 @@
         var k = it.emissive ? Math.max(1, it.emissive) : lightFace(n, c, L);
         if (n[1] < -0.5 && !it.emissive) k *= 0.72;
         var spec = (it.spec && !it.emissive) ? specular(n, c, B.eye, L) * it.spec : 0;
-        var warm = it.emissive ? base : [base[0], base[1] * 0.965, base[2] * 0.915];
+        var warm = it.emissive ? base : [base[0], base[1] * 0.98, base[2] * 0.945];
         var fv = clamp((depth - fog.near) / (fog.far - fog.near), 0, 0.93), pts = [], kk, ok = true;
         for (kk = 0; kk < f.length; kk++) {
           var q = sub(it._wv[f[kk]], B.eye), z = dot(q, B.fwd);
@@ -177,18 +185,26 @@
         }
         if (x1 < 0 || y1 < 0 || x0 > W || y0 > H || x1 - x0 < 0.4 && y1 - y0 < 0.4) { stats.culled++; continue; }
         stats.faces++;
-        poly.push({ d: depth, s: scr, col: css(warm, k, fog.color, fv, spec), a: it.alpha == null ? 1 : it.alpha, hl: it.hl, e: !!it.emissive });
+        var layer = it.floor ? 0 : (it.decal || 3);
+        if (it.soft) { poly.push({ d: depth, layer: layer, s: scr, rgb: shade(base, 1, fog.color, fv, 0), soft: true, a: it.alpha == null ? 1 : it.alpha, hl: it.hl }); }
+        else poly.push({ d: depth, layer: layer, s: scr, col: css(warm, k, fog.color, fv, spec), a: it.alpha == null ? 1 : it.alpha, hl: it.hl, e: !!it.emissive });
       }
     }
-    poly.sort(function (a, b) { return b.d - a.d; });
+    poly.sort(function (a, b) { return a.layer !== b.layer ? a.layer - b.layer : b.d - a.d; });
     var alphaOn = false;
     for (i = 0; i < poly.length; i++) {
-      var p = poly[i], sp = p.s;
+      var p = poly[i], sp = p.s, gn = sp.length / 2, k2, gx = 0, gy = 0, gr = 0.01, gd, gdx, gdy;
       if (p.a < 1) { if (!alphaOn) { alphaOn = true; } ctx.globalAlpha = p.a; } else if (alphaOn) { ctx.globalAlpha = 1; alphaOn = false; }
-      ctx.fillStyle = p.col; ctx.strokeStyle = p.col; ctx.lineWidth = 1; ctx.lineJoin = 'round';
+      if (p.soft) {
+        for (k2 = 0; k2 < gn; k2++) { gx += sp[k2 * 2]; gy += sp[k2 * 2 + 1]; } gx /= gn; gy /= gn;
+        for (k2 = 0; k2 < gn; k2++) { gdx = sp[k2 * 2] - gx; gdy = sp[k2 * 2 + 1] - gy; gd = Math.sqrt(gdx * gdx + gdy * gdy); if (gd > gr) gr = gd; }
+        var grd = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr), sc3 = p.rgb;
+        grd.addColorStop(0, 'rgba(' + sc3[0] + ',' + sc3[1] + ',' + sc3[2] + ',1)'); grd.addColorStop(0.55, 'rgba(' + sc3[0] + ',' + sc3[1] + ',' + sc3[2] + ',0.5)'); grd.addColorStop(1, 'rgba(' + sc3[0] + ',' + sc3[1] + ',' + sc3[2] + ',0)');
+        ctx.fillStyle = grd; ctx.strokeStyle = grd;
+      } else { ctx.fillStyle = p.col; ctx.strokeStyle = p.col; ctx.lineWidth = 1; ctx.lineJoin = 'round'; }
       ctx.beginPath(); ctx.moveTo(sp[0], sp[1]);
       for (j = 2; j < sp.length; j += 2) ctx.lineTo(sp[j], sp[j + 1]);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.closePath(); ctx.fill(); if (!p.soft) ctx.stroke();
       if (p.hl) { ctx.strokeStyle = 'rgba(255,214,120,0.95)'; ctx.lineWidth = 2; ctx.stroke(); }
     }
     ctx.globalAlpha = 1;
@@ -265,5 +281,5 @@
     return norm([B.fwd[0] + B.right[0] * xc + B.up[0] * yc, B.fwd[1] + B.right[1] * xc + B.up[1] * yc, B.fwd[2] + B.right[2] * xc + B.up[2] * yc]);
   }
 
-  return { version: '1.0.0', DEG: DEG, clamp: clamp, dot: dot, cross: cross, sub: sub, norm: norm, lerp: lerp, rotMatrix: rotMatrix, applyMat: applyMat, box: box, cylinder: cylinder, sphere: sphere, faceNormal: faceNormal, meshCenter: meshCenter, makeCamera: makeCamera, cameraBasis: cameraBasis, projectPoint: projectPoint, lightFace: lightFace, css: css, prepare: prepare, itemBounds: itemBounds, clipNear: clipNear, render: render, rayAABB: rayAABB, pickRay: pickRay, rayFromScreen: rayFromScreen };
+  return { version: '1.0.0', DEG: DEG, clamp: clamp, dot: dot, cross: cross, sub: sub, norm: norm, lerp: lerp, rotMatrix: rotMatrix, applyMat: applyMat, box: box, cylinder: cylinder, sphere: sphere, faceNormal: faceNormal, meshCenter: meshCenter, makeCamera: makeCamera, cameraBasis: cameraBasis, projectPoint: projectPoint, lightFace: lightFace, specular: specular, css: css, prepare: prepare, itemBounds: itemBounds, clipNear: clipNear, render: render, rayAABB: rayAABB, pickRay: pickRay, rayFromScreen: rayFromScreen };
 });

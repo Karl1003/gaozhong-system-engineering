@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.5.5
+version: 0.5.6
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.5.5 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.5.6 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -62,6 +62,13 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 8. **数理进阶扩展模式（2026-12-30，在既有模块上继续深入而不撑炸视图）**：原模型 `shuli-lab.js` 升 v1.1.0 增纯函数（函数变换工坊 `TRANSFORM_* / normalizeTransform / transformBase / transformEval / transformFormula / transformInfo / transformCurve`、追及相遇 `PURSUIT_* / pursuitState / pursuitSeries / pursuitMeetTimes / pursuitSummary`），既有 7 族与运动 API 保持兼容；新增视图与绘制另起文件 `shuli-lab-adv-draw.js`（`ShuliLabAdvDraw`）+ `shuli-lab-adv.js`（`ShuliLabAdvView`，独立 `#sl-adv-root`、`#mathTabAdv`/`#phyTabAdv`、`#shuli-adv` 深链、`wb-shuli-adv-v1`、source=`shuli-adv`），不往原 795 行视图里加。激活时显式调 `ShuliLabView.deactivate()` 让位，标签互斥；新增套件 `check-shuli-adv.cjs` 并同步把旧套件里的版本断言从 1.0.0 改为 1.1.0；`support` 只登记新视图与绘制两条（模型沿用原 `shuli-lab` 条目），契约数字同步 support 57 / runtime 169。
 9. **交互实验模块样板（PhyLens v1.1.0 / PhyEM v1.0.0，2026-12-30—31）**：独立学科实验演示用「纯函数模型 + 单文件 UI + 独立 CSS + 页面面板」四件套，不改切片内核：① JS 顶部暴露 `window.PhyEM` 且 `module.exports=api`，纯函数（`calc / instantAt / recordOf / csvOf`）= 全部测试点，`if(typeof window==='undefined'||typeof document==='undefined') return;` 之后才是 DOM；② CSS 只作用域 `#phy-em`，canvas 高 390（≤640px 330），不依赖主题文字令牌时显式写深底浅字（`select` 的 `color/background/option` 要写死并加 `color-scheme:dark`，否则浅色主题下黑字压深底）；③ 页面加 subtab、隐藏面板、`<link>`、`<script>` 在 `phy-basics.js` 前，控制器加 display 切换 + onHide/onShow 三行；④ `LabDataBridge` 加 `SOURCE_LABELS/COLORS/TERMINAL_SOURCE_LABELS` 并升版本（不计入 `MODEL_SOURCES`），`LabUnits` 可同时加 3 个单位 + 1 个配方 + `linkTab` 指向新页签；⑤ 套件断言写死页面控件 id/script 顺序/契约条目，真实 Edge 冒烟覆盖初始、运行/暂停、拖拽、四模式、测量表/CSV、保存入全真桥（`source/stationId`）、窄屏无溢出与三空。
 
+## 悬浮实验便签规范（2026-12-31 用户定，所有交互实验共用）
+
+- `lab-coach.js` 的 `#labSticky` 一律为悬浮可拖动浮层，**不得收起后消失**：`.lab-sticky.collapsed` 必须保持可见（圆角胶囊，`display` 不可为 `none`），胶囊内显示当前步骤 `#lsPos` = `(cur+1) / total` 与步骤标题 `#lsNow`；`aria-expanded` 与按钮文案（展开/收起）同步。
+- **不占布局、不影响视觉中心**：展开时浮在内容上，禁止在宽屏用 `body.has-sticky` 加 `padding-right` 为便签让位；实测展开前后正文 `.page-head` 与 `.canvas-wrap` 的 x/宽不变。断点 ≤720px 时展开/收起都停靠右下浮层，不抢占顶部全宽。
+- 交互：点 `#lsToggle` 或胶囊头部（无拖动）展开/收起，`N` 键切换；拖动 `#lsHead` 写入 `localStorage['labStickyPos']` 并在刷新/缩放时夹回视口；拖拽坐标取整，避免 `style.left` 与存储值差亚像素。
+- 验收：`项目空间/00-总装/实验室扩容/20261231-悬浮实验便签/验收/smoke-lab-sticky.mjs` 真实 Edge 冒烟（桌面初始胶囊/展开/换步/收起/键盘/拖动/刷新恢复/点胶囊展开，390 窄屏，化学/生物跨页，三空）；改了 `lab-coach.js` 行数要同步 `contracts/lab-modules.json` 的 `limits.legacy` 棘轮。
+
 ## 坑清单（实测，勿再踩）
 
 - `git apply` 在非仓库根静默无效（exit 0、0 文件）：必须在仓库根 + `--directory="学业工作台/应用"`。
@@ -99,6 +106,8 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 显式写死 `#phy-em .em-select` 的深底色/浅字色与 `option` 配色：不要用 `var(--text)` 赌页面主题，浅色基底（苏维埃波）下该变量是深色，会让深底下拉框文字看不见。
 - 多条接力并行时，`contracts/lab-modules.json`、`lab-data-bridge.js`、`物理演示.html` 常同时含他线改动：不要 `git add` 整文件后直接提交；用 `git show HEAD:<path>` 重建「HEAD + 本线 hunk」写入临时文件再 `git hash-object -w` + `git update-index --cacheinfo` 只提交本线，工作区保留他线改动原样。
 - 给 `LabUnits` 新增物理单位/配方时，同步 `check-lab-units.cjs` 的写死数量（如物理 19/6→22/7）、版本断言和 `LabUnitsView` 的版本字符串；新增 `LabDataBridge` 来源时同步版本断言（如 1.7.0→1.8.0）并断言新来源不计入 `MODEL_SOURCES`。
+- 不要重新引入 `.lab-sticky.collapsed{display:none!important}` 或 `body.has-sticky:not(.sticky-collapsed){padding-right:272px}`：前者让收起态从“常驻提醒”变成消失，后者把悬浮便签变回占位栏，均违背 2026-12-31 用户口径。
+- 改共享宿主 `lab-coach.js` / `lab-scene.css` 后，`lab-coach.js` legacy 行数上限要同步更新并跑 `node scripts/check-lab-contract.mjs`；Edge 冒烟必须包含“展开前后 `.page-head` / `.canvas-wrap` 的 x/宽不变”断言。
 
 ## 硬验收（可机检）
 

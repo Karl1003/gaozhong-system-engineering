@@ -165,7 +165,7 @@
 
   var stickyEl=document.createElement('aside'); stickyEl.className='lab-sticky'; stickyEl.id='labSticky'; stickyEl.setAttribute('aria-label','实验便签');
   stickyEl.innerHTML='<div class="ls-tape" aria-hidden="true"></div>'+
-    '<div class="ls-head" id="lsHead"><b>📌 实验便签</b><span class="ls-pos" id="lsPos"></span><button type="button" class="ls-mini" id="lsToggle" title="展开/收起便签（N）">收起</button></div>'+
+    '<div class="ls-head" id="lsHead" title="拖动移动 · 单击展开/收起"><b>📌 实验便签</b><span class="ls-pos" id="lsPos"></span><span class="ls-now" id="lsNow"></span><button type="button" class="ls-mini" id="lsToggle" title="展开/收起便签（N）" aria-expanded="false" aria-controls="lsBody">收起</button></div>'+
     '<div class="ls-body" id="lsBody"></div>';
   document.body.appendChild(stickyEl);
 
@@ -585,10 +585,37 @@
   }
 
   
-  var stickyOpen=false;
+  var stickyOpen=false, LS_POS_KEY='labStickyPos';
   try{
     stickyOpen=localStorage.getItem('labStickyOpen')==='1';
   }catch(err){ stickyOpen=false; }
+  function stickyClamp(){
+    if(stickyEl.style.display==='none' || (!stickyEl.style.left && !stickyEl.style.top)) return;
+    var w=stickyEl.offsetWidth||280, h=stickyEl.offsetHeight||180;
+    var x=parseFloat(stickyEl.style.left), y=parseFloat(stickyEl.style.top);
+    if(!isFinite(x)) x=window.innerWidth-w-14;
+    if(!isFinite(y)) y=window.innerHeight-h-82;
+    stickyEl.style.left=Math.round(Math.max(8,Math.min(Math.max(8,window.innerWidth-w-8),x)))+'px';
+    stickyEl.style.top=Math.round(Math.max(8,Math.min(Math.max(8,window.innerHeight-h-8),y)))+'px';
+    stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
+  }
+  function stickyRestore(){
+    try{
+      var p=JSON.parse(localStorage.getItem(LS_POS_KEY)||'null');
+      if(p && isFinite(p.x) && isFinite(p.y)){
+        stickyEl.style.left=Math.round(p.x)+'px'; stickyEl.style.top=Math.round(p.y)+'px';
+        stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
+      }
+    }catch(err){}
+    stickyClamp();
+  }
+  function stickySavePos(){
+    try{
+      if(!stickyEl.style.left) return;
+      localStorage.setItem(LS_POS_KEY,JSON.stringify({x:parseInt(stickyEl.style.left,10)||0,y:parseInt(stickyEl.style.top,10)||0}));
+    }catch(err){}
+  }
+  stickyRestore();
   function stickySetOpen(open){
     stickyOpen=!!open;
     try{ localStorage.setItem('labStickyOpen',stickyOpen?'1':'0'); }catch(err){}
@@ -604,17 +631,19 @@
     document.body.classList.add('has-sticky');
     document.body.classList.toggle('sticky-collapsed',!stickyOpen);
     if(q('#coachSticky')) q('#coachSticky').classList.toggle('on',stickyOpen);
-    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌 便签';
     var ps=getProc(key), total=proc.steps.length; if(ps.cur>=total) ps.cur=total-1; if(ps.cur<0) ps.cur=0;
     var cur=ps.cur, st=proc.steps[cur], doneN=proc.steps.filter(function(_,i){return ps.done[i]}).length;
-    q('#lsPos').textContent=doneN+' / '+total;
-    q('#lsToggle').textContent=stickyOpen?'收起':'展开';
+    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌 便签';
+    q('#lsPos').textContent=(cur+1)+' / '+total;
+    var nowEl=q('#lsNow'); if(nowEl) nowEl.textContent=st.t;
+    var togEl=q('#lsToggle'); togEl.textContent=stickyOpen?'收起':'展开'; togEl.setAttribute('aria-expanded',stickyOpen?'true':'false');
+    el.setAttribute('data-open',stickyOpen?'1':'0');
     var P=PREDICT[key], savedP=P?getPred(key):null, predHtml='';
     if(savedP){
       var okP=savedP.choice===P.answer;
       predHtml='<div class="ls-pred'+(savedP.revealed?(okP?' ok':' bad'):'')+'"><b>🎯 我的预测</b><p>'+esc(P.options[savedP.choice])+(savedP.revealed?' · '+(okP?'正确':'与正解不同（'+esc(P.options[P.answer])+'）'):' · 做完后揭晓')+'</p></div>';
     }
-    var bodyHtml=predHtml+'<div class="ls-step">第 '+(cur+1)+' / '+total+' 步 · 当前步骤</div>'+
+    var bodyHtml=predHtml+'<div class="ls-step">第 '+(cur+1)+' / '+total+' 步 · 已完成 '+doneN+' / '+total+' 步</div>'+
       '<h4>'+esc(st.t)+'</h4>'+
       '<div class="ls-row do"><b>标准操作</b><p>'+esc(st.do)+'</p></div>'+
       '<div class="ls-row why"><b>为什么这样做</b><p>'+esc(st.why||'按标准操作完成，减少系统误差与安全隐患。')+'</p></div>'+
@@ -636,25 +665,36 @@
     });
     q('#lsFull').addEventListener('click',function(){ openExam('steps'); });
     if(focusOpen) renderFocusChrome();
+    stickyClamp();
   }
   q('#coachSticky').addEventListener('click',function(){ stickySetOpen(!stickyOpen); setDockOpen(false); });
   q('#lsToggle').addEventListener('click',function(){ stickySetOpen(!stickyOpen); });
   var lsDrag=null;
   q('#lsHead').addEventListener('pointerdown',function(e){
-    if(e.target.closest('button')) return;
+    if(e.target.closest('button') || (e.button!==undefined && e.button!==0)) return;
     var r=stickyEl.getBoundingClientRect();
-    lsDrag={dx:e.clientX-r.left,dy:e.clientY-r.top};
-    stickyEl.classList.add('dragging'); stickyEl.style.left=r.left+'px'; stickyEl.style.top=r.top+'px'; stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
+    lsDrag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,moved:false};
+    stickyEl.classList.add('dragging'); stickyEl.style.left=Math.round(r.left)+'px'; stickyEl.style.top=Math.round(r.top)+'px'; stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
     e.preventDefault();
   });
   document.addEventListener('pointermove',function(e){
     if(!lsDrag) return;
+    if(Math.abs(e.clientX-lsDrag.sx)+Math.abs(e.clientY-lsDrag.sy)>4) lsDrag.moved=true;
+    if(!lsDrag.moved) return;
     var w=stickyEl.offsetWidth||280, h=stickyEl.offsetHeight||180;
-    var x=Math.max(8,Math.min(window.innerWidth-w-8,e.clientX-lsDrag.dx));
-    var y=Math.max(8,Math.min(window.innerHeight-h-8,e.clientY-lsDrag.dy));
+    var x=Math.round(Math.max(8,Math.min(Math.max(8,window.innerWidth-w-8),e.clientX-lsDrag.dx)));
+    var y=Math.round(Math.max(8,Math.min(Math.max(8,window.innerHeight-h-8),e.clientY-lsDrag.dy)));
     stickyEl.style.left=x+'px'; stickyEl.style.top=y+'px';
   });
-  document.addEventListener('pointerup',function(){ if(lsDrag){ lsDrag=null; stickyEl.classList.remove('dragging'); } });
+  function endLsDrag(){
+    if(!lsDrag) return;
+    var moved=lsDrag.moved; lsDrag=null; stickyEl.classList.remove('dragging');
+    if(!moved){ if(!stickyOpen) stickySetOpen(true); return; }
+    stickyClamp(); stickySavePos();
+  }
+  document.addEventListener('pointerup',endLsDrag);
+  document.addEventListener('pointercancel',endLsDrag);
+  window.addEventListener('resize',function(){ stickyClamp(); });
 
   
   var FOCUS_NOTE_DEFS=[

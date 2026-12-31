@@ -1,0 +1,549 @@
+{
+  "page": "物理演示.html#incline",
+  "hashes": {
+    "key": "phy:incline",
+    "total": 5,
+    "first": "安装器材并平衡摩擦力",
+    "second": "连接纸带与小车"
+  },
+  "initialCollapsed": {
+    "exists": true,
+    "display": "flex",
+    "position": "fixed",
+    "collapsed": true,
+    "open": "0",
+    "ariaExpanded": "false",
+    "toggleText": "展开",
+    "title": "📌 便签",
+    "posText": "1 / 5",
+    "nowText": "安装器材并平衡摩擦力",
+    "nowDisplay": "block",
+    "bodyDisplay": "none",
+    "bodyH": 0,
+    "stepText": "第 1 / 5 步 · 已完成 0 / 5 步",
+    "h4": "安装器材并平衡摩擦力",
+    "rect": {
+      "x": 1158,
+      "y": 1134,
+      "w": 253,
+      "h": 34,
+      "right": 1411,
+      "bottom": 1168
+    },
+    "inView": true,
+    "styleLeft": "",
+    "styleTop": "",
+    "vw": 1440,
+    "vh": 1250
+  },
+  "expanded": {
+    "exists": true,
+    "display": "flex",
+    "position": "fixed",
+    "collapsed": false,
+    "open": "1",
+    "ariaExpanded": "true",
+    "toggleText": "收起",
+    "title": "📌 实验便签",
+    "posText": "1 / 5",
+    "nowText": "安装器材并平衡摩擦力",
+    "nowDisplay": "none",
+    "bodyDisplay": "block",
+    "bodyH": 333,
+    "stepText": "第 1 / 5 步 · 已完成 0 / 5 步",
+    "h4": "安装器材并平衡摩擦力",
+    "rect": {
+      "x": 1163,
+      "y": 798,
+      "w": 254,
+      "h": 371,
+      "right": 1417,
+      "bottom": 1169
+    },
+    "inView": true,
+    "styleLeft": "",
+    "styleTop": "",
+    "vw": 1440,
+    "vh": 1250
+  },
+  "layout": {
+    "collapsed": {
+      "bodyPadRight": "0px",
+      "bodyPadLeft": "0px",
+      "canvas": {
+        "x": 130,
+        "w": 768,
+        "h": 399
+      },
+      "head": {
+        "x": 113,
+        "w": 1204,
+        "h": 323
+      },
+      "scrollW": 1430,
+      "innerW": 1440
+    },
+    "expanded": {
+      "bodyPadRight": "0px",
+      "bodyPadLeft": "0px",
+      "canvas": {
+        "x": 130,
+        "w": 768,
+        "h": 399
+      },
+      "head": {
+        "x": 113,
+        "w": 1204,
+        "h": 323
+      },
+      "scrollW": 1430,
+      "innerW": 1440
+    }
+  },
+  "step": {
+    "afterNext": {
+      "exists": true,
+      "display": "flex",
+      "position": "fixed",
+      "collapsed": false,
+      "open": "1",
+      "ariaExpanded": "true",
+      "toggleText": "收起",
+      "title": "📌 实验便签",
+      "posText": "2 / 5",
+      "nowText": "连接纸带与小车",
+      "nowDisplay": "none",
+      "bodyDisplay": "block",
+      "bodyH": 281,
+      "stepText": "第 2 / 5 步 · 已完成 0 / 5 步",
+      "h4": "连接纸带与小车",
+      "rect": {
+        "x": 1163,
+        "y": 850,
+        "w": 254,
+        "h": 319,
+        "right": 1417,
+        "bottom": 1169
+      },
+      "inView": true,
+      "styleLeft": "",
+      "styleTop": "",
+      "vw": 1440,
+      "vh": 1250
+    },
+    "expectedSecond": "连接纸带与小车"
+  },
+  "collapsedAgain": {
+    "exists": true,
+    "display": "flex",
+    "position": "fixed",
+    "collapsed": true,
+    "open": "0",
+    "ariaExpanded": "false",
+    "toggleText": "展开",
+    "title": "📌 便签",
+    "posText": "2 / 5",
+    "nowText": "连接纸带与小车",
+    "nowDisplay": "block",
+    "bodyDisplay": "none",
+    "bodyH": 0,
+    "stepText": "第 2 / 5 步 · 已完成 0 / 5 步",
+    "h4": "连接纸带与小车",
+    "rect": {
+      "x": 1188,
+      "y": 1134,
+      "w": 223,
+      "h": 34,
+      "right": 1411,
+      "bottom": 1168
+    },
+    "inView": true,
+    "styleLeft": "",
+    "styleTop": "",
+    "vw": 1440,
+    "vh": 1250
+  },
+  "keyboard": {
+    "afterN": {
+      "exists": true,
+      "display": "flex",
+      "position": "fixed",
+      "collapsed": false,
+      "open": "1",
+      "ariaExpanded": "true",
+      "toggleText": "收起",
+      "title": "📌 实验便签",
+      "posText": "2 / 5",
+      "nowText": "连接纸带与小车",
+      "nowDisplay": "none",
+      "bodyDisplay": "block",
+      "bodyH": 281,
+      "stepText": "第 2 / 5 步 · 已完成 0 / 5 步",
+      "h4": "连接纸带与小车",
+      "rect": {
+        "x": 1163,
+        "y": 850,
+        "w": 254,
+        "h": 319,
+        "right": 1417,
+        "bottom": 1169
+      },
+      "inView": true,
+      "styleLeft": "",
+      "styleTop": "",
+      "vw": 1440,
+      "vh": 1250
+    },
+    "afterN2": {
+      "exists": true,
+      "display": "flex",
+      "position": "fixed",
+      "collapsed": true,
+      "open": "0",
+      "ariaExpanded": "false",
+      "toggleText": "展开",
+      "title": "📌 便签",
+      "posText": "2 / 5",
+      "nowText": "连接纸带与小车",
+      "nowDisplay": "block",
+      "bodyDisplay": "none",
+      "bodyH": 0,
+      "stepText": "第 2 / 5 步 · 已完成 0 / 5 步",
+      "h4": "连接纸带与小车",
+      "rect": {
+        "x": 1188,
+        "y": 1134,
+        "w": 223,
+        "h": 34,
+        "right": 1411,
+        "bottom": 1168
+      },
+      "inView": true,
+      "styleLeft": "",
+      "styleTop": "",
+      "vw": 1440,
+      "vh": 1250
+    }
+  },
+  "drag": {
+    "before": {
+      "exists": true,
+      "display": "flex",
+      "position": "fixed",
+      "collapsed": true,
+      "open": "0",
+      "ariaExpanded": "false",
+      "toggleText": "展开",
+      "title": "📌 便签",
+      "posText": "2 / 5",
+      "nowText": "连接纸带与小车",
+      "nowDisplay": "block",
+      "bodyDisplay": "none",
+      "bodyH": 0,
+      "stepText": "第 2 / 5 步 · 已完成 0 / 5 步",
+      "h4": "连接纸带与小车",
+      "rect": {
+        "x": 1188,
+        "y": 1134,
+        "w": 223,
+        "h": 34,
+        "right": 1411,
+        "bottom": 1168
+      },
+      "inView": true,
+      "styleLeft": "",
+      "styleTop": "",
+      "vw": 1440,
+      "vh": 1250
+    },
+    "after": {
+      "exists": true,
+      "display": "flex",
+      "position": "fixed",
+      "collapsed": true,
+      "open": "0",
+      "ariaExpanded": "false",
+      "toggleText": "展开",
+      "title": "📌 便签",
+      "posText": "2 / 5",
+      "nowText": "连接纸带与小车",
+      "nowDisplay": "block",
+      "bodyDisplay": "none",
+      "bodyH": 0,
+      "stepText": "第 2 / 5 步 · 已完成 0 / 5 步",
+      "h4": "连接纸带与小车",
+      "rect": {
+        "x": 993,
+        "y": 964,
+        "w": 223,
+        "h": 34,
+        "right": 1216,
+        "bottom": 998
+      },
+      "inView": true,
+      "styleLeft": "988px",
+      "styleTop": "964px",
+      "vw": 1440,
+      "vh": 1250
+    },
+    "stored": {
+      "x": 988,
+      "y": 964
+    }
+  },
+  "reload": {
+    "exists": true,
+    "display": "flex",
+    "position": "fixed",
+    "collapsed": true,
+    "open": "0",
+    "ariaExpanded": "false",
+    "toggleText": "展开",
+    "title": "📌 便签",
+    "posText": "1 / 5",
+    "nowText": "安装器材并平衡摩擦力",
+    "nowDisplay": "block",
+    "bodyDisplay": "none",
+    "bodyH": 0,
+    "stepText": "第 1 / 5 步 · 已完成 0 / 5 步",
+    "h4": "安装器材并平衡摩擦力",
+    "rect": {
+      "x": 993,
+      "y": 964,
+      "w": 253,
+      "h": 34,
+      "right": 1246,
+      "bottom": 998
+    },
+    "inView": true,
+    "styleLeft": "988px",
+    "styleTop": "964px",
+    "vw": 1440,
+    "vh": 1250,
+    "clickPillToExpand": {
+      "exists": true,
+      "display": "flex",
+      "position": "fixed",
+      "collapsed": false,
+      "open": "1",
+      "ariaExpanded": "true",
+      "toggleText": "收起",
+      "title": "📌 实验便签",
+      "posText": "1 / 5",
+      "nowText": "安装器材并平衡摩擦力",
+      "nowDisplay": "none",
+      "bodyDisplay": "block",
+      "bodyH": 333,
+      "stepText": "第 1 / 5 步 · 已完成 0 / 5 步",
+      "h4": "安装器材并平衡摩擦力",
+      "rect": {
+        "x": 992,
+        "y": 876,
+        "w": 254,
+        "h": 371,
+        "right": 1246,
+        "bottom": 1247
+      },
+      "inView": true,
+      "styleLeft": "993px",
+      "styleTop": "877px",
+      "vw": 1440,
+      "vh": 1250
+    }
+  },
+  "narrow": {
+    "collapsed": {
+      "exists": true,
+      "display": "flex",
+      "position": "fixed",
+      "collapsed": true,
+      "open": "0",
+      "ariaExpanded": "false",
+      "toggleText": "展开",
+      "title": "📌 便签",
+      "posText": "1 / 5",
+      "nowText": "安装器材并平衡摩擦力",
+      "nowDisplay": "block",
+      "bodyDisplay": "none",
+      "bodyH": 0,
+      "stepText": "第 1 / 5 步 · 已完成 0 / 5 步",
+      "h4": "安装器材并平衡摩擦力",
+      "rect": {
+        "x": 122,
+        "y": 714,
+        "w": 253,
+        "h": 34,
+        "right": 375,
+        "bottom": 748
+      },
+      "inView": true,
+      "styleLeft": "",
+      "styleTop": "",
+      "vw": 390,
+      "vh": 844
+    },
+    "collapsedLayout": {
+      "bodyPadRight": "0px",
+      "bodyPadLeft": "0px",
+      "canvas": {
+        "x": 35,
+        "w": 320,
+        "h": 339
+      },
+      "head": {
+        "x": 18,
+        "w": 354,
+        "h": 767
+      },
+      "scrollW": 390,
+      "innerW": 390
+    },
+    "expanded": {
+      "exists": true,
+      "display": "flex",
+      "position": "fixed",
+      "collapsed": false,
+      "open": "1",
+      "ariaExpanded": "true",
+      "toggleText": "收起",
+      "title": "📌 实验便签",
+      "posText": "1 / 5",
+      "nowText": "安装器材并平衡摩擦力",
+      "nowDisplay": "none",
+      "bodyDisplay": "block",
+      "bodyH": 322,
+      "stepText": "第 1 / 5 步 · 已完成 0 / 5 步",
+      "h4": "安装器材并平衡摩擦力",
+      "rect": {
+        "x": 80,
+        "y": 388,
+        "w": 300,
+        "h": 360,
+        "right": 380,
+        "bottom": 748
+      },
+      "inView": true,
+      "styleLeft": "",
+      "styleTop": "",
+      "vw": 390,
+      "vh": 844
+    },
+    "expandedLayout": {
+      "bodyPadRight": "0px",
+      "bodyPadLeft": "0px",
+      "canvas": {
+        "x": 35,
+        "w": 320,
+        "h": 339
+      },
+      "head": {
+        "x": 18,
+        "w": 354,
+        "h": 767
+      },
+      "scrollW": 390,
+      "innerW": 390
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "crossPages": {
+    "chem": {
+      "file": "化学演示.html#bench",
+      "hash": {
+        "key": "chem:bench",
+        "total": 5,
+        "first": "检查仪器与试剂标签"
+      },
+      "snap": {
+        "exists": true,
+        "display": "flex",
+        "position": "fixed",
+        "collapsed": true,
+        "open": "0",
+        "ariaExpanded": "false",
+        "toggleText": "展开",
+        "title": "📌 便签",
+        "posText": "1 / 5",
+        "nowText": "检查仪器与试剂标签",
+        "nowDisplay": "block",
+        "bodyDisplay": "none",
+        "bodyH": 0,
+        "stepText": "第 1 / 5 步 · 已完成 0 / 5 步",
+        "h4": "检查仪器与试剂标签",
+        "rect": {
+          "x": 1168,
+          "y": 1134,
+          "w": 243,
+          "h": 34,
+          "right": 1411,
+          "bottom": 1168
+        },
+        "inView": true,
+        "styleLeft": "",
+        "styleTop": "",
+        "vw": 1440,
+        "vh": 1250
+      }
+    },
+    "bio": {
+      "file": "生物演示.html#microscope",
+      "hash": {
+        "key": "bio:microscope",
+        "total": 7,
+        "first": "对光"
+      },
+      "snap": {
+        "exists": true,
+        "display": "flex",
+        "position": "fixed",
+        "collapsed": true,
+        "open": "0",
+        "ariaExpanded": "false",
+        "toggleText": "展开",
+        "title": "📌 便签",
+        "posText": "1 / 7",
+        "nowText": "对光",
+        "nowDisplay": "block",
+        "bodyDisplay": "none",
+        "bodyH": 0,
+        "stepText": "第 1 / 7 步 · 已完成 0 / 7 步",
+        "h4": "对光",
+        "rect": {
+          "x": 1240,
+          "y": 1134,
+          "w": 173,
+          "h": 34,
+          "right": 1413,
+          "bottom": 1168
+        },
+        "inView": true,
+        "styleLeft": "",
+        "styleTop": "",
+        "vw": 1440,
+        "vh": 1250
+      }
+    }
+  },
+  "checks": {
+    "pageHasProcedure": true,
+    "initialCollapsedVisible": true,
+    "initialShowsCurrentStep": true,
+    "expandFloating": true,
+    "noLayoutOccupy": true,
+    "stepFollowsNext": true,
+    "collapseKeepsStepPill": true,
+    "keyboardNToggles": true,
+    "dragMovesAndSaves": true,
+    "reloadRestoresPositionAndCollapse": true,
+    "clickCollapsedPillExpands": true,
+    "narrowCollapsedFits": true,
+    "narrowExpandedFits": true,
+    "crossPages": true,
+    "noErrors": true
+  },
+  "pass": true
+}

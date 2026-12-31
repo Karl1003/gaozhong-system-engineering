@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="phy-equilibrium.css">
 <link rel="stylesheet" href="phy-lens.css">
 <link rel="stylesheet" href="phy-em.css">
+<link rel="stylesheet" href="phy-transformer.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -62,6 +63,7 @@
         <button class="subtab" data-phy="equilibrium" role="tab" aria-selected="false">共点力动态平衡</button>
         <button class="subtab" data-phy="lens" role="tab" aria-selected="false">凸透镜成像</button>
         <button class="subtab" data-phy="em" role="tab" aria-selected="false">电磁感应</button>
+        <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
         <button class="subtab" data-phy="graph" role="tab" aria-selected="false">运动与电磁图像</button>
@@ -647,6 +649,88 @@
       </div>
       <p class="footer-note">说明：磁通量按 Φ = Φ₀e^-(x/W)² 随磁铁位置变化建模；峰值电动势取 N·|dΦ/dx|max·v，方向按楞次定律判断（从磁铁侧看线圈）。用于理解“磁通量变化产生感应电动势”的定性规律与读写练习，不替代真实实验测量。</p>
     </div>
+    <div id="phy-transformer" style="display:none">
+      <div class="workflow" id="tfFlow" aria-label="变压器与远距离输电实验流程">
+        <span class="flow-step on"><b>1</b>交流电源接入理想变压器</span>
+        <span class="flow-step"><b>2</b>设定原副线圈匝数 n₁、n₂</span>
+        <span class="flow-step"><b>3</b>确定输送功率 P 与线阻 R线</span>
+        <span class="flow-step"><b>4</b>观察 U₂、I、P损 与用户端电压</span>
+        <span class="flow-step"><b>5</b>对比高压输电与不升压的线损</span>
+      </div>
+      <div class="apparatus-bar" aria-label="变压器与输电实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8"/><path d="M15 12 C17 8 19 8 20 12 C21 16 23 16 25 12"/></svg><b>交流电源</b>·U₁</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="17" y="4" width="6" height="16" rx="1"/><path d="M11 6 C7 8 7 16 11 18 M29 6 C33 8 33 16 29 18"/></svg><b>变压器</b>·n₁:n₂</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M4 12 L14 12 L18 8 L22 16 L26 8 L30 16 L34 12"/></svg><b>输电线</b>·R线</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="9" y="7" width="22" height="12" rx="2"/><path d="M14 19 L14 21 M26 19 L26 21"/></svg><b>用户负载</b>·U用</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap tf-canvas-wrap">
+            <canvas id="tfCanvas" aria-label="变压器与远距离输电实验装置：交流电源、可调匝数变压器、输电线电阻与用户负载"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:#f2c14e"></i>原线圈</span>
+              <span><i class="dot" style="background:#5fd38d"></i>副线圈 / 高效</span>
+              <span><i class="dot" style="background:#8cc4ff"></i>输送电流</span>
+              <span><i class="dot" style="background:#ef6a6a"></i>线损偏高 / 供电不足</span>
+              <span><i class="dot" style="background:#7fe0d0"></i>用户负载</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 变压器与远距离输电装置</b><span id="tfCaption">—</span></p>
+          <div class="metrics tf-metrics" style="margin-top:12px">
+            <div class="metric"><span>副线圈电压 U₂</span><b id="tfMU2">2200 V</b></div>
+            <div class="metric"><span>输送电流 I</span><b id="tfMI">22.73 A</b></div>
+            <div class="metric"><span>线路损耗 P损</span><b id="tfMLoss">5.17 kW</b></div>
+            <div class="metric"><span>输电效率 η</span><b id="tfMEff">89.7%</b></div>
+          </div>
+          <div class="metrics tf-metrics-2 tf-secondary">
+            <div class="metric"><span>用户端电压 U用</span><b id="tfMUse">1973 V</b></div>
+            <div class="metric"><span>用户端功率 P用</span><b id="tfMPUse">44.83 kW</b></div>
+            <div class="metric"><span>线路电压损失 ΔU</span><b id="tfMDeltaU">227 V</b></div>
+          </div>
+          <div class="tf-actions">
+            <button class="btn primary" id="tfRun">▶ 开始输电演示</button>
+            <button class="btn" id="tfReset">复位</button>
+            <button class="btn small" id="tfSave">保存到记录本</button>
+            <a class="btn small" id="tfFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="tfSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「变压器与输电」· 电学平台工位）。</p>
+          <div class="card soft tf-trials">
+            <div class="tf-trials-head"><h3>测量记录</h3><span class="pill" id="tfCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="tf-trial-table">
+                <thead><tr><th>次数</th><th>n₁</th><th>n₂</th><th>匝数比</th><th>类型</th><th>U₁/V</th><th>U₂/V</th><th>P/kW</th><th>I/A</th><th>P损/kW</th><th>U用/V</th><th>η/%</th></tr></thead>
+                <tbody id="tfRows"><tr><td colspan="12" class="note">调节匝数比、输送功率与线阻后点击“记录一组数据”，可对比不同电压等级下的线损与效率。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="tf-actions" style="margin-top:8px">
+              <button class="btn small" id="tfRecord">记录一组数据</button>
+              <button class="btn small" id="tfCsv">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="tfCase">升压 1:10</span></div>
+          <div class="control"><label><span>原线圈匝数 n₁</span><b id="tfN1Val">100 匝</b></label><input type="range" id="tfN1" min="100" max="1000" step="50" value="100" aria-label="原线圈匝数 n₁"></div>
+          <div class="control"><label><span>副线圈匝数 n₂</span><b id="tfN2Val">1000 匝</b></label><input type="range" id="tfN2" min="100" max="2000" step="50" value="1000" aria-label="副线圈匝数 n₂"></div>
+          <div class="control"><label><span>交流输入电压 U₁</span><b id="tfU1Val">220 V</b></label><input type="range" id="tfU1" min="110" max="220" step="10" value="220" aria-label="交流输入电压 U₁"></div>
+          <div class="control"><label><span>输送功率 P</span><b id="tfPVal">50 kW</b></label><input type="range" id="tfP" min="10" max="100" step="5" value="50" aria-label="输送功率 P"></div>
+          <div class="control"><label><span>输电线总电阻 R线</span><b id="tfRVal">10 Ω</b></label><input type="range" id="tfR" min="1" max="20" step="1" value="10" aria-label="输电线总电阻 R线"></div>
+          <p class="note" id="tfWarn" role="status">调节匝数比、输送功率与线阻，观察 U₂、I、P损 与 η 的变化；高压输电通过减小电流来降低线损。</p>
+          <div class="card soft tf-compare">
+            <h3>为什么高压输电？</h3>
+            <div class="tf-compare-row low"><b>不升压（n₂=n₁）</b><span id="tfCompareLow">—</span></div>
+            <div class="tf-compare-row high"><b>当前设置</b><span id="tfCompareHigh">—</span></div>
+            <p class="note" style="margin:4px 0 0">输送功率一定时，提高输电电压 U₂ 可减小电流 I=P/U₂；线损 P损=I²R线 随电流平方减小。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note" id="tfFormula" style="margin:0 0 6px">U₁/U₂ = n₁/n₂；I = P/U₂；P损 = I²R线；η = P用/P</p>
+            <p class="note" id="tfConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：采用理想变压器模型（无漏磁、无铁损），U₁/U₂ = n₁/n₂、P入=P出；输电线路按集中电阻 R线 建模，I=P/U₂、P损=I²R线、U用=U₂−I·R线。变压器只能改变交流电压，不能改变恒定直流电压；实际输电还需考虑电晕、绝缘与无功等问题。</p>
+    </div>
     <div id="phy-pendulum" style="display:none">
       <div class="workflow" id="pendFlow" aria-label="单摆测量重力加速度实验流程">
         <span class="flow-step on"><b>1</b>组装单摆·测摆长 L</span>
@@ -922,6 +1006,7 @@
 <script src="demo-interact.js"></script>
 <script src="phy-lens.js"></script>
 <script src="phy-em.js"></script>
+<script src="phy-transformer.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

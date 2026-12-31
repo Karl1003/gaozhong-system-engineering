@@ -1,0 +1,27 @@
+#phy-transformer .tf-canvas-wrap canvas{height:390px;touch-action:pan-y}
+#phy-transformer .tf-metrics .metric b{font-size:16px}
+#phy-transformer .tf-metrics-2 .metric b{font-size:14px}
+#phy-transformer .tf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-transformer .tf-select{width:100%;background:#0f2033;color:#e6edf3;border:1px solid #2a425b;border-radius:8px;padding:7px 9px;font:inherit;color-scheme:dark}
+#phy-transformer .tf-select option{background:#0f2033;color:#e6edf3}
+#phy-transformer #tfSaveMsg{min-height:18px;margin:8px 0 0}
+#phy-transformer #tfWarn{min-height:18px;margin:0 0 8px}
+#phy-transformer .tf-secondary{margin-top:8px}
+#phy-transformer .tf-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-transformer .tf-trials-head h3{margin:0}
+#phy-transformer .tf-trials{margin-top:12px}
+#phy-transformer .tf-trials .table-wrap{overflow-x:auto}
+#phy-transformer .tf-trial-table{width:100%;border-collapse:collapse}
+#phy-transformer .tf-trial-table td,#phy-transformer .tf-trial-table th{padding:4px 6px;font-size:12px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-transformer .tf-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-transformer .tf-trial-table td.note{white-space:normal}
+#phy-transformer .tf-compare{margin-top:6px}
+#phy-transformer .tf-compare-row{padding:7px 9px;border-radius:8px;border:1px solid rgba(139,155,176,.25);background:rgba(15,32,51,.55);font-size:12px;line-height:1.5;margin:0 0 6px}
+#phy-transformer .tf-compare-row.low{border-color:rgba(239,106,106,.35);color:#ffc7c7}
+#phy-transformer .tf-compare-row.high{border-color:rgba(95,211,141,.35);color:#b7f2d0}
+#phy-transformer .tf-compare-row b{display:block;font-size:11px;color:#9fb6c9;margin-bottom:2px}
+@media (max-width:640px){
+  #phy-transformer .tf-canvas-wrap canvas{height:330px}
+  #phy-transformer .tf-metrics .metric b{font-size:14px}
+  #phy-transformer .tf-trial-table td,#phy-transformer .tf-trial-table th{font-size:11px;padding:4px 4px}
+}

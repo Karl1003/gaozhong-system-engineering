@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.5.6
+version: 0.5.7
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.5.6 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.5.7 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -60,14 +60,19 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 6. **验收三层**：① `node --check` 全 js；② 套件 `scripts/check-lab-<模块>.cjs` 覆盖数据/反例/自由模式/页面接线字符串（含脚本顺序与脚本引用）；③ 契约机检 PASS；④ 真实 Edge 冒烟覆盖四页打开/切换/组装/对比/记录互通/刷新恢复与三空。
 7. **数理深潜样板（2026-12-30，单文件 800 行上限实测）**：一个跨页模块拆三层——`shuli-lab.js`（纯数据/求值 API，Node `require` + 浏览器 `window.ShuliLab`）、`shuli-lab-draw.js`（画布绘制 `ShuliLabDraw`，只接收 `{root, family, p, pair, progress, hoverX}` / `{root, motion, t, summary}`，不碰 DOM、不读闭包 state）、`shuli-lab-view.js`（状态/DOM/事件/存储/动效，≤800 行）。页面按 `shuli-lab.js → shuli-lab-draw.js → shuli-lab-view.js` 顺序引入；`contracts/lab-modules.json` 的 `support` 三条各挂一个 `source` + 共用 `suite`。跨页记忆用同源 `localStorage`（`wb-shuli-v1`），全真记录写 `LabDataBridge.record3D({source:'shuli-lab', subject, stationId, experiment, summary})`。
 8. **数理进阶扩展模式（2026-12-30，在既有模块上继续深入而不撑炸视图）**：原模型 `shuli-lab.js` 升 v1.1.0 增纯函数（函数变换工坊 `TRANSFORM_* / normalizeTransform / transformBase / transformEval / transformFormula / transformInfo / transformCurve`、追及相遇 `PURSUIT_* / pursuitState / pursuitSeries / pursuitMeetTimes / pursuitSummary`），既有 7 族与运动 API 保持兼容；新增视图与绘制另起文件 `shuli-lab-adv-draw.js`（`ShuliLabAdvDraw`）+ `shuli-lab-adv.js`（`ShuliLabAdvView`，独立 `#sl-adv-root`、`#mathTabAdv`/`#phyTabAdv`、`#shuli-adv` 深链、`wb-shuli-adv-v1`、source=`shuli-adv`），不往原 795 行视图里加。激活时显式调 `ShuliLabView.deactivate()` 让位，标签互斥；新增套件 `check-shuli-adv.cjs` 并同步把旧套件里的版本断言从 1.0.0 改为 1.1.0；`support` 只登记新视图与绘制两条（模型沿用原 `shuli-lab` 条目），契约数字同步 support 57 / runtime 169。
-9. **交互实验模块样板（PhyLens v1.1.0 / PhyEM v1.0.0，2026-12-30—31）**：独立学科实验演示用「纯函数模型 + 单文件 UI + 独立 CSS + 页面面板」四件套，不改切片内核：① JS 顶部暴露 `window.PhyEM` 且 `module.exports=api`，纯函数（`calc / instantAt / recordOf / csvOf`）= 全部测试点，`if(typeof window==='undefined'||typeof document==='undefined') return;` 之后才是 DOM；② CSS 只作用域 `#phy-em`，canvas 高 390（≤640px 330），不依赖主题文字令牌时显式写深底浅字（`select` 的 `color/background/option` 要写死并加 `color-scheme:dark`，否则浅色主题下黑字压深底）；③ 页面加 subtab、隐藏面板、`<link>`、`<script>` 在 `phy-basics.js` 前，控制器加 display 切换 + onHide/onShow 三行；④ `LabDataBridge` 加 `SOURCE_LABELS/COLORS/TERMINAL_SOURCE_LABELS` 并升版本（不计入 `MODEL_SOURCES`），`LabUnits` 可同时加 3 个单位 + 1 个配方 + `linkTab` 指向新页签；⑤ 套件断言写死页面控件 id/script 顺序/契约条目，真实 Edge 冒烟覆盖初始、运行/暂停、拖拽、四模式、测量表/CSV、保存入全真桥（`source/stationId`）、窄屏无溢出与三空。
+9. **交互实验模块样板（PhyLens v1.1.0 / PhyEM v1.0.0 / PhyTransformer v1.0.0，2026-12-30—31）**：独立学科实验演示用「纯函数模型 + 单文件 UI + 独立 CSS + 页面面板」四件套，不改切片内核：① JS 顶部暴露对应 `window.Phy*` 且 `module.exports=api`，纯函数（如 `calc / instantAt / recordOf / csvOf`）= 全部测试点，`if(typeof window==='undefined'||typeof document==='undefined') return;` 之后才是 DOM；② CSS 只作用域本模块根（如 `#phy-em` / `#phy-transformer`），canvas 高 390（≤640px 330），不依赖主题文字令牌时显式写深底浅字（`select` 的 `color/background/option` 要写死并加 `color-scheme:dark`，否则浅色主题下黑字压深底）；③ 页面加 subtab、隐藏面板、`<link>`、`<script>` 在 `phy-basics.js` 前，控制器加 display 切换 + onHide/onShow 三行；④ `LabDataBridge` 加 `SOURCE_LABELS/COLORS/TERMINAL_SOURCE_LABELS` 并升版本（不计入 `MODEL_SOURCES`），`LabUnits` 可同时加 3 个单位 + 1 个配方 + `linkTab` 指向新页签；⑤ 套件断言写死页面控件 id/script 顺序/契约条目，真实 Edge 冒烟覆盖初始、运行/暂停、拖拽、四模式、测量表/CSV、保存入全真桥（`source/stationId`）、窄屏无溢出与三空。
+10. **全真电子终端回跳（2026-12-31 接力 13）**：`lab-data-bridge.js` 的 `TERMINAL_VERSION` 随终端展示升级（0.2.0→0.3.0），新增 `TERMINAL_DEMO_LINKS` 把演示来源映射到页签深链（如 `phy-em→物理演示.html#em`、`phy-transformer→物理演示.html#transformer`、`phy-lens→物理演示.html#lens`、`chem-electrochem→化学演示.html#electrochem`）；`terminalData().recent` 附 `href/backLabel`，`terminalHtml()` 每条记录渲染 `.flterm-rec-back` 回跳链接，样式落 `full-lab-terminal.css`；验收脚本同时断言全真终端展示记录与点回链后目标页签激活。
 
-## 悬浮实验便签规范（2026-12-31 用户定，所有交互实验共用）
+## 悬浮实验便签与按课本选实验规范（2026-12-31 用户定，所有交互实验共用）
 
-- `lab-coach.js` 的 `#labSticky` 一律为悬浮可拖动浮层，**不得收起后消失**：`.lab-sticky.collapsed` 必须保持可见（圆角胶囊，`display` 不可为 `none`），胶囊内显示当前步骤 `#lsPos` = `(cur+1) / total` 与步骤标题 `#lsNow`；`aria-expanded` 与按钮文案（展开/收起）同步。
+- `lab-coach.js` 的 `#labSticky` 一律为悬浮可拖动浮层，**不得收起后消失**，也**不得只纵向收起、横向仍留长条**：`.lab-sticky.collapsed` 必须可见且纵横都收成约 89×30 px 小胶囊，只显示 `📌`（`#lsHead b`）+ 当前步数 `#lsPos`（`x/y`）+ `#lsToggle` 的 `▸`；`#lsNow` 收起时由 CSS 隐藏，步骤名写入 `#lsHead.title`（`实验便签 · 第 x/y 步 · 步骤名（单击展开/收起 · 拖动移动）`）与 `#lsToggle` 的 `aria-label`（展开实验便签/收起实验便签）；展开态才显示「📌 实验便签」与「收起」。用户 2026-12-31 纠正旧版「收起仍带步骤名」口径已作废。
 - **不占布局、不影响视觉中心**：展开时浮在内容上，禁止在宽屏用 `body.has-sticky` 加 `padding-right` 为便签让位；实测展开前后正文 `.page-head` 与 `.canvas-wrap` 的 x/宽不变。断点 ≤720px 时展开/收起都停靠右下浮层，不抢占顶部全宽。
 - 交互：点 `#lsToggle` 或胶囊头部（无拖动）展开/收起，`N` 键切换；拖动 `#lsHead` 写入 `localStorage['labStickyPos']` 并在刷新/缩放时夹回视口；拖拽坐标取整，避免 `style.left` 与存储值差亚像素。
-- 验收：`项目空间/00-总装/实验室扩容/20261231-悬浮实验便签/验收/smoke-lab-sticky.mjs` 真实 Edge 冒烟（桌面初始胶囊/展开/换步/收起/键盘/拖动/刷新恢复/点胶囊展开，390 窄屏，化学/生物跨页，三空）；改了 `lab-coach.js` 行数要同步 `contracts/lab-modules.json` 的 `limits.legacy` 棘轮。
+- **按课本分组选实验**（物理/化学/生物/数学四页共用）：`lab-v2.js` 的 `initBookPicker()` 自动识别 `#view-{phy,chem,bio,math}`，把原 `.subtabs` 增强为 `.lab-book-picker[data-book-picker]`——顶部 `.lbp-books` 课本页签（带数量角标），`.lbp-bar` 当前课本标题与「按课本分组 · N 个实验 · 点击卡片切换」，`.lbp-groups > .lbp-group[data-book]` 内是 `.subtab.lbp-card` 卡片（实验名 + 板块 `.lbp-tag` + 教材章节 `.lbp-card-meta`）；不改四个演示 HTML、不新建 JS/CSS、不加契约条目，`window.LabBookPicker = {version, refresh, getActiveBook}`。
+- 配置在 `lab-v2.js` 的 `BOOK_CFG`（书目录 + `tabs` 的 `[book, 板块标签, 章节元信息, 可选标题]`）：物理 `p1/p2/p3/x1/x2/x3/zh`，化学 `h1/hx1/zh`，生物 `s1/sx1/zh`，数学 `m1/m2/mx1/mx2/mx3/zh`；新 tab 按 `data-<subj>` 归类，`mathTabFamily` 等走 `BOOK_ALIAS`，单位页签（`*-tab-units` / `*TabUnits`）归 `units`，未知键回落「综合」。
+- 交互约定：点 `.lbp-book` 只切换 `.lbp-group` 显隐，**不改变当前实验的 `.on`**；点可见卡片照常由原控制器切实验；脚本点到隐藏组的 `.subtab` 时自动切到它的课本组；`lab-units-embed.js` 的宿主清理只选 `button.subtab`，不能清掉 `.lbp-book.on`。
+- **Observer 纪律**：`MutationObserver` 只在当前活动 `button.subtab.on` 的 `data-lbp-key` 发生变化时调用 `ensureActive()`（`st.lastOnKey`）；绝不能每次 `class` 变更都同步。点课本按钮会切换 `.lbp-book.on` 的 class，如果无条件 `ensureActive()` 会把书签立刻弹回当前实验所属课本。
+- 验收：便签 `20261231-悬浮实验便签/验收/smoke-lab-sticky.mjs`（15 项：桌面收起 89×30/展开 254×371、换步、键盘、拖动、刷新、390、跨化学/生物、三空）+ `20261231-课本分组与便签横向收起/验收/smoke-lab-book-picker.mjs`（22 项：四科书目录与计数、卡片元信息、点课本不改当前实验、隐藏卡片脚本点击自动切组、units 不破坏书签、冷光/苏维埃双基底、390 无溢出、三空）。改了 `lab-coach.js` 行数要同步 `contracts/lab-modules.json` 的 `limits.legacy` 棘轮；`lab-v2.js` 保持 ≤800 行（本轮 643）。
 
 ## 坑清单（实测，勿再踩）
 
@@ -108,6 +113,14 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 给 `LabUnits` 新增物理单位/配方时，同步 `check-lab-units.cjs` 的写死数量（如物理 19/6→22/7）、版本断言和 `LabUnitsView` 的版本字符串；新增 `LabDataBridge` 来源时同步版本断言（如 1.7.0→1.8.0）并断言新来源不计入 `MODEL_SOURCES`。
 - 不要重新引入 `.lab-sticky.collapsed{display:none!important}` 或 `body.has-sticky:not(.sticky-collapsed){padding-right:272px}`：前者让收起态从“常驻提醒”变成消失，后者把悬浮便签变回占位栏，均违背 2026-12-31 用户口径。
 - 改共享宿主 `lab-coach.js` / `lab-scene.css` 后，`lab-coach.js` legacy 行数上限要同步更新并跑 `node scripts/check-lab-contract.mjs`；Edge 冒烟必须包含“展开前后 `.page-head` / `.canvas-wrap` 的 x/宽不变”断言。
+- 便签收起态要「横竖都收」：只删 `display:none` 不够，必须去掉步骤名的宽度来源（`#lsNow` 收起隐藏、`#lsHead b` 只留 `📌`、`#lsPos` 用 `x/y`、`#lsToggle` 用 `▸` 圆形按钮），否则收起后会变成 250px 长条；步骤名放 `#lsHead.title` + `aria-label`，悬停/读屏仍能知道当前步骤。
+- 按课本选择器的 `MutationObserver` 必须用 `lastOnKey` 只在活动 tab 的 `data-lbp-key` 变了才 `ensureActive()`；直接监听 `bar` 的 `class` 变更并在每次回调里校书，会因点课本按钮切换 `.lbp-book.on` 而把选中课本瞬间弹回当前实验的课本（本轮冒烟第一遍因此失败：点「必修二」后 `activeBook` 仍是 `p1`）。
+- 单位组装页签的 `data-lbp-key` 由 id 推导为 `phy-tab-units` / `chem-tab-units`，不是 `units`；冒烟断言按实际键写（或兼容 `units|*-tab-units`）。数学 tab 的 `mathTabFamily` 在 DOM 上键名就是 `mathTabFamily`（`BOOK_ALIAS` 只用于配置查表），可见组断言按 DOM 键写。
+- 冒烟脚本用 `Page.navigate` 对同一路径仅改 `#hash` 不会重载页面，会残留上一次的选中课本/实验；多页/刷新场景每次 `go()` 带不同 query 参数（`?smoke=N&t=...`）。headless Edge 中背景与圆角有 `transition` 时，切 `data-base` 后立即读 `getComputedStyle` 可能读到上一状态；校验双基底样式时先注入 `*{transition:none!important;animation:none!important}`，读完再移除。
+- 按课本选择器的真实 Edge 冒烟入口：`项目空间/00-总装/实验室扩容/20261231-课本分组与便签横向收起/验收/smoke-lab-book-picker.mjs`（四科 + 双基底 + 390 + 三空，22 项）；旧 `smoke-lab-sticky.mjs` 的断言已改为紧凑胶囊口径（收起宽 56–110、高 22–40、`#lsNow` 不可见但 title 保留步骤名）。
+- 变压器输电这类工况要显式带 `feasible`：降压或升压不足时线损可能超过输出功率，`P损>P` 不是数字错误；文案/公式/对比行/表格/CSV 统一给「不可行 / 供电不足 / 不足」而非裸数值，套件与冒烟专门用「10:1 降压不可行」反例断言。
+- 全真终端回跳链接在 DOM 里是 `encodeURIComponent` 后的中文 hash（`#%E7%89%A9...`），冒烟比较前先 `decodeURIComponent` 再断言页签激活，否则误报。
+- 全真电子终端记录区位于 `.flterm-scroll` 面板下方，截图前先滚动到记录区才能拍到 `.flterm-rec-back`；DOM 断言不能只依赖顶部截图。
 
 ## 硬验收（可机检）
 
@@ -125,4 +138,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 58 / pages 18 / runtime 172 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 62 / pages 19 / runtime 182 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

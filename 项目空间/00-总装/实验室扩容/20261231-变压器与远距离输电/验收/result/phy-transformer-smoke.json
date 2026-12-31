@@ -1,0 +1,151 @@
+{
+  "page": "物理演示.html#transformer",
+  "checks": {
+    "hasPhyTransformer": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 725,
+      "bh": 390
+    },
+    "initial": {
+      "caseText": "升压 1:10",
+      "u2": "2200 V",
+      "i": "22.73 A",
+      "loss": "5.17 kW",
+      "eff": "89.7%",
+      "use": "1973 V",
+      "pUse": "44.83 kW",
+      "deltaU": "227 V",
+      "conclusion": "理想变压器 U₁/U₂ = n₁/n₂ = 1:10，副线圈电压 U₂ = 2200.0 V；输送电流 I = P/U₂ = 22.73 A；线损 P损 = I²R线 = 5.17 kW；用户端电压 U用 = U₂ − I·R线 = 1972.7 V；输电效率 η = P用/P = 89.7%。提高输电电压可减小输送电流，从而显著减小线损。",
+      "formula": "U₂ = U₁·n₂/n₁ = 2200.0 V；I = P/U₂ = 22.73 A；P损 = I²R线 = 5.17 kW；η = 1 − P损/P = 89.7%",
+      "compareLow": "不升压（n₂=n₁）：U₂=220 V，I=227.3 A，P损=516.5 kW（超过 50 kW，不可行）",
+      "compareHigh": "当前 升压 1:10：U₂=2200 V，I=22.73 A，P损=5.17 kW，η=89.7%",
+      "warn": "调节匝数比、输送功率与线阻，观察 U₂、I、P损 与 η 的变化；高压输电通过减小电流来降低线损。"
+    },
+    "csvLines": [
+      "次数,原线圈n1,副线圈n2,匝数比,类型,输入U1/V,输出U2/V,输送功率kW,输送电流A,线损kW,用户电压V,效率%",
+      "1,100,1000,1:10,升压,220,2200.0,50,22.73,5.17,1972.7,89.7",
+      "2,1000,100,10:1,降压,110,11.0,10,909.09,4132.23,不足,不足"
+    ],
+    "switchAway": {
+      "tfDisplay": "none",
+      "emOn": true,
+      "playing": false
+    },
+    "switchBack": {
+      "tfDisplay": "block",
+      "tabOn": true,
+      "playing": false
+    }
+  },
+  "run": {
+    "mid": {
+      "playing": true,
+      "phase": 0.29395799999999983,
+      "runLabel": "⏸ 暂停演示"
+    },
+    "paused": {
+      "playing": false,
+      "runLabel": "▶ 继续演示"
+    },
+    "afterReset": {
+      "n1": 100,
+      "n2": 1000,
+      "u1": 220,
+      "p": 50,
+      "r": 10,
+      "phase": 0,
+      "runLabel": "▶ 开始输电演示",
+      "caseText": "升压 1:10"
+    }
+  },
+  "modes": {
+    "downInfeasible": {
+      "caseText": "降压 10:1",
+      "u2": "11 V",
+      "eff": "供电不足",
+      "warn": "线损过大：P损 4132.23 kW 超过输送功率 10 kW，用户端无法正常供电；请增大 n₂/n₁ 或减小线阻。",
+      "conclusion": "当前设置下 P损 = I²R线 = 4132.23 kW，已超过输送功率 10 kW，用户端电压不足，无法正常输电；应提高升压比（提高 U₂）或减小输电线电阻。",
+      "use": "不足",
+      "playing": false
+    },
+    "highPower": {
+      "u2": "4400 V",
+      "i": "22.73 A",
+      "loss": "2.58 kW",
+      "eff": "97.4%",
+      "caseText": "升压 1:20"
+    }
+  },
+  "trials": {
+    "count": "2 组",
+    "rowCount": 2,
+    "rows": [
+      [
+        "1",
+        "100",
+        "1000",
+        "1:10",
+        "升压",
+        "220",
+        "2200.0",
+        "50",
+        "22.73",
+        "5.17",
+        "1972.7",
+        "89.7"
+      ],
+      [
+        "2",
+        "1000",
+        "100",
+        "10:1",
+        "降压",
+        "110",
+        "11.0",
+        "10",
+        "909.09",
+        "4132.23",
+        "不足",
+        "不足"
+      ]
+    ],
+    "stateTrials": 2
+  },
+  "bridge": {
+    "msg": "已保存：n₁:n₂=1:10；U₂=2200.0 V；I=22.73 A；P损=5.17 kW；U用=1972.7 V；η=89.7%。已写入实验记录本与全真数据桥（来源「变压器与输电」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-transformer",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "变压器与输电 · 升压 1:10",
+      "summary": "n₁:n₂=1:10；U₂=2200.0 V；I=22.73 A；P损=5.17 kW；U用=1972.7 V；η=89.7%"
+    },
+    "snap": {
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-transformer": 1
+      }
+    },
+    "nonModelNote": true
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 558,
+    "canvasH": 330,
+    "caseText": "升压 1:10"
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

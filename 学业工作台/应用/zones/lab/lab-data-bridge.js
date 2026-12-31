@@ -8,11 +8,11 @@
   else root.LabDataBridge = factory();
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var VERSION = '1.8.0';
+  var VERSION = '1.9.0';
   var RECORDS_KEY = 'wb-lab-3d-records-v1';
   var MODEL_SOURCES = ['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv'];
-  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'full-lab-fp': '演示实验室 2.5D', 'fulllab': '全真 3D', '3d-core': '3D 内核' };
-  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'chem-electrochem': '#e07a5f', 'phy-lens': '#e879f9', 'phy-em': '#38bdf8', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
+  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-transformer': '变压器与输电', 'full-lab-fp': '演示实验室 2.5D', 'fulllab': '全真 3D', '3d-core': '3D 内核' };
+  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'chem-electrochem': '#e07a5f', 'phy-lens': '#e879f9', 'phy-em': '#38bdf8', 'phy-transformer': '#f59e0b', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
   var SUBJECT_LABELS = { chem: '化学', phy: '物理', bio: '生物', SX: '数学', WL: '物理', HX: '化学', SW: '生物' };
   var MODEL_LINKS = [
     { id: 'model-kit', label: '粒子积木 · 3D 球棍', href: '模型演示.html#kit' },
@@ -378,13 +378,19 @@
     host.querySelector('[data-ldb="refresh"]').addEventListener('click', function () { renderModelBar(storage, host); });
   }
   /* ---------- P1/P2 电子终端：只读快照浮层（不改 3D 结构 / 旧第一人称；不写回切片） ---------- */
-  var TERMINAL_VERSION = '0.2.0';
+  var TERMINAL_VERSION = '0.3.0';
   var TERMINAL_SUBJECTS = ['chem', 'bio', 'phy'];
   var TERMINAL_SUBJECT_LABELS = { chem: '化学', bio: '生物', phy: '物理' };
   var TERMINAL_STATIONS = { phy: ['mech', 'elec', 'optics', 'thermal'], chem: ['bench'], bio: ['micro'] };
   var TERMINAL_DEFAULT_STATION = { phy: 'mech', chem: 'bench', bio: 'micro' };
   var TERMINAL_STATION_LABELS = { mech: '力学实验区', elec: '电磁学实验区', optics: '光学平台', thermal: '热学实验区', bench: '岛式中央实验台', micro: '显微镜室' };
-  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
+  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-transformer': '变压器与输电', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
+  var TERMINAL_DEMO_LINKS = {
+    'phy-em': { href: '物理演示.html#em', label: '物理演示 #em' },
+    'phy-transformer': { href: '物理演示.html#transformer', label: '物理演示 #transformer' },
+    'phy-lens': { href: '物理演示.html#lens', label: '物理演示 #lens' },
+    'chem-electrochem': { href: '化学演示.html#electrochem', label: '化学演示 #electrochem' }
+  };
   var TERMINAL_READOUT_META = {
     mech: { device: '气垫导轨 / 光电门', kind: 'mechanics' },
     elec: { device: '直流电路：电流表 / 电压表', kind: 'elec' },
@@ -473,7 +479,8 @@
     var stationRecs = recs.filter(function (r) { return r.stationId === ctx.stationId; });
     var recSource = stationRecs.length ? stationRecs : recs;
     var recent = recSource.slice(0, 3).map(function (r) {
-      return { time: r.time || '', timeLabel: terminalTime(r.time), source: r.source || '', sourceLabel: TERMINAL_SOURCE_LABELS[r.source] || r.source || '记录', stationId: r.stationId || '', stationLabel: TERMINAL_STATION_LABELS[r.stationId] || r.stationId || '', experiment: r.experiment || '未命名记录', summary: r.summary || '' };
+      var demo = TERMINAL_DEMO_LINKS[r.source] || null;
+      return { time: r.time || '', timeLabel: terminalTime(r.time), source: r.source || '', sourceLabel: TERMINAL_SOURCE_LABELS[r.source] || r.source || '记录', stationId: r.stationId || '', stationLabel: TERMINAL_STATION_LABELS[r.stationId] || r.stationId || '', experiment: r.experiment || '未命名记录', summary: r.summary || '', href: demo ? demo.href : '', backLabel: demo ? demo.label : '' };
     });
     var groups = [], seen = {};
     items.forEach(function (it) { if (it.href && !seen[it.href]) { seen[it.href] = 1; groups.push({ href: it.href, label: it.tabLabel || it.code || '切片' }); } });
@@ -514,7 +521,8 @@
       return '<li class="flterm-slice" data-flterm-slice="' + esc(it.id) + '"><a href="' + esc(it.href) + '"><b>' + esc(it.code) + '</b><span>' + esc(it.title) + '</span></a><span class="flterm-badge ' + v.tone + '">' + esc(v.text) + '</span>' + (it.status === 'done' ? '<small>观测 ' + it.observations + ' 次 · 保存 ' + esc(it.savedAt ? terminalTime(it.savedAt) : '时间未记录') + '</small>' : '') + '</li>';
     }).join('') : '<li class="flterm-empty">当前工位暂无切片数据</li>';
     var recRows = d.recent.length ? d.recent.map(function (r) {
-      return '<li class="flterm-rec" data-flterm-rec="1"><div class="flterm-rec-meta"><span class="flterm-rec-time">' + esc(r.timeLabel) + '</span><span class="flterm-rec-src">' + esc(r.sourceLabel) + '</span>' + (r.stationLabel ? '<span>' + esc(r.stationLabel) + '</span>' : '') + '</div><b>' + esc(r.experiment) + '</b>' + (r.summary ? '<p>' + esc(r.summary) + '</p>' : '') + '</li>';
+      var back = r.href ? '<a class="flterm-rec-back" data-flterm-back="' + esc(r.source) + '" href="' + esc(r.href) + '">回演示复验 · ' + esc(r.backLabel) + ' ↗</a>' : '';
+      return '<li class="flterm-rec" data-flterm-rec="1"><div class="flterm-rec-meta"><span class="flterm-rec-time">' + esc(r.timeLabel) + '</span><span class="flterm-rec-src">' + esc(r.sourceLabel) + '</span>' + (r.stationLabel ? '<span>' + esc(r.stationLabel) + '</span>' : '') + '</div><b>' + esc(r.experiment) + '</b>' + (r.summary ? '<p>' + esc(r.summary) + '</p>' : '') + back + '</li>';
     }).join('') : '<li class="flterm-empty">还没有 3D 工位记录；在 3D 内核或全真面板点「记入记录本」后会出现在这里。</li>';
     var recNote = d.recentScope === 'station' ? '当前工位 · 共 ' + st.records + ' 条' : (d.recentScope === 'all' ? '当前工位暂无 · 全库 ' + t.records3D + ' 条' : '全库 0 条');
     return '<div class="flterm-top">' +

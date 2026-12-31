@@ -34,7 +34,8 @@
     "lab-chem-electrochem": "scripts/check-chem-electrochem.cjs",
     "lab-model-kit-lattice": "scripts/check-model-kit-lattice.cjs",
     "lab-phy-lens": "scripts/check-phy-lens.cjs",
-    "lab-phy-em": "scripts/check-phy-em.cjs"
+    "lab-phy-em": "scripts/check-phy-em.cjs",
+    "lab-phy-transformer": "scripts/check-phy-transformer.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2312,6 +2313,18 @@
       "source": "phy-em.js",
       "style": "phy-em.css",
       "suite": "lab-phy-em",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-transformer",
+      "title": "变压器与远距离输电交互实验（理想变压器匝数比、输送功率与线阻可调、U₂/I/P损/U用/η、高低压对比、记录本与全真电学平台互通）",
+      "api": "PhyTransformer",
+      "kind": "support",
+      "source": "phy-transformer.js",
+      "style": "phy-transformer.css",
+      "suite": "lab-phy-transformer",
       "pages": [
         "物理演示.html"
       ]

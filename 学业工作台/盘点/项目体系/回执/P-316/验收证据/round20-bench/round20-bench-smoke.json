@@ -1,0 +1,66 @@
+{
+  "time": "2026-12-31T10:50:11.680Z",
+  "checks": {
+    "资料库 v1.2.0 随页加载：11 实验 / 11 器皿 / 30 图 / 43 视频 / 8 声音（8 个音频文件），52 模型 / 29 配方": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"refs\":true,\"counts\":{\"experiments\":11,\"vessels\":11,\"images\":30,\"videos\":43,\"sounds\":8,\"audioFiles\":8},\"ver\":\"1.2.0\",\"models\":52,\"recipes\":29,\"sfx\":true}"
+    },
+    "平衡实验打开资料库：自动定位“当前实验”，6 条真实数据、3 张本地图全部载入，6 个页签计数为 1/11/11/30/43/8": {
+      "pass": true,
+      "detail": "{\"active\":\"current\",\"rows\":6,\"imgs\":3,\"imgOk\":3,\"meta\":\"v1.2.0 · 103 条\",\"tabs\":[1,11,11,30,43,8]}"
+    },
+    "声音页可离线试听：8 张声音卡、8 个带 controls 的 audio 控件，8 个 WAV 均为 200 且 RIFF/WAVE，注明程序合成": {
+      "pass": true,
+      "detail": "{\"cards\":8,\"audios\":8,\"controls\":8,\"srcs\":8,\"ok\":8}"
+    },
+    "选中 FeCl₃ 试剂瓶：右栏出现“查看真实器皿资料”按钮，点击后打开真实器皿页并聚焦 reagent-bottle 卡片": {
+      "pass": true,
+      "detail": "{\"sel\":{\"btn\":true,\"txt\":\"▤ 查看「细口试剂瓶」真实器皿资料\"},\"tab\":\"vessels\",\"focus\":true}"
+    },
+    "音效开关：默认开启→点击静音→再点恢复；滴入 FeCl₃ 触发滴液音效（sfxLast=drip），平衡实验三步完成出现三枚现象浮签与勒夏特列结论": {
+      "pass": true,
+      "detail": "{\"sfx0\":{\"on\":true,\"txt\":\"🔊 音效\"},\"sfxOff\":{\"on\":false,\"txt\":\"🔇 静音\"},\"sfxOn\":{\"on\":true,\"last\":\"drip\",\"count\":2},\"steps\":[true,true,true,false],\"chips\":[\"✦ 暗红加深 · Fe(SCN)₃ 增多\",\"✦ 深红加深 · Fe(SCN)₃ 增多\",\"✦ 红褐色 Fe(OH)₃ 沉淀 · 红色变浅\",\"✦ 对照：②③加深 / ①变浅\"]}"
+    },
+    "原电池任务自动定位资料：6 条真实数据含 1.10 V / 1.07 V / 盐桥离子迁移，2 张实拍载入": {
+      "pass": true,
+      "detail": "{\"rows\":6,\"imgs\":2,\"imgOk\":2}"
+    },
+    "弹簧实验自动定位资料：F=kx、50 g 钩码 0.49/0.50 N、典型数据每 50 g 伸长 1.00 cm，3 张图载入": {
+      "pass": true,
+      "detail": "{\"rows\":5,\"imgs\":3,\"imgOk\":3}"
+    },
+    "双缝干涉任务自动定位资料：Δx=Lλ/d、2.310 mm 与 660 nm、3.25 mm 典型参数，2 张实拍载入": {
+      "pass": true,
+      "detail": "{\"imgs\":2,\"imgOk\":2}"
+    },
+    "质壁分离任务自动定位资料：0.3 g/mL 蔗糖、0.5 g/mL 致死、引流操作与 5 条视频线索，3 张显微实拍载入": {
+      "pass": true,
+      "detail": "{\"imgs\":3,\"imgOk\":3,\"vids\":5,\"has\":[true,true,true]}"
+    },
+    "临时装片任务自动定位资料：擦滴撕展盖染吸七步、0.5 cm×0.5 cm、气泡粗黑边，3 张实拍/拼图载入": {
+      "pass": true,
+      "detail": "{\"imgs\":3,\"imgOk\":3}"
+    },
+    "容量瓶配制任务自动定位资料：c=n/V、5.85 g、洗涤 2–3 次、俯视偏高仰视偏低，3 张定容图载入": {
+      "pass": true,
+      "detail": "{\"imgs\":3,\"imgOk\":3}"
+    },
+    "资料库跨分类搜索「盐桥」：命中实验解析（铜锌双液原电池）与视频/图片，实验内 2 张本地图全部载入": {
+      "pass": true,
+      "detail": "{\"groups\":[\"实验解析 · 1\",\"参考图片 · 2\",\"真实实验视频 · 4\"],\"imgs\":8,\"imgOk\":8}"
+    },
+    "390×844 移动端声音页：弹层不超出视口、无横向溢出，8 个 audio 控件都在内容区内": {
+      "pass": true,
+      "detail": "{\"w\":374,\"docW\":390,\"winW\":390,\"bodyOverflow\":false,\"boxOverflow\":false,\"auds\":8,\"audFit\":true}"
+    }
+  },
+  "states": {},
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "total": 13,
+    "failed": 0,
+    "errors": 0
+  }
+}

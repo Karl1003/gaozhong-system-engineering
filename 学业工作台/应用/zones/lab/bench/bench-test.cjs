@@ -76,13 +76,26 @@ if (!REF || !REF.meta) refFails.push('missing LabBenchReferences');
 else {
   const m = REF.meta, c = m.counts || {};
   if (c.experiments !== REF.experiments.length || c.vessels !== REF.vessels.length || c.images !== REF.images.length || c.videos !== REF.videos.length || c.sounds !== REF.sounds.length) refFails.push('counts mismatch');
-  if (REF.experiments.length < 4 || REF.vessels.length < 5 || REF.images.length < 10 || REF.videos.length < 12 || REF.sounds.length < 5) refFails.push('too few entries');
+  if (c.audioFiles !== REF.sounds.filter(x => x.file).length) refFails.push('audioFiles mismatch');
+  if (REF.experiments.length < 11 || REF.vessels.length < 11 || REF.images.length < 30 || REF.videos.length < 40 || REF.sounds.length < 8) refFails.push('too few entries');
   const ids = new Set();
-  for (const e of REF.experiments) { if (!e.id || ids.has(e.id) || !e.realData.length || !e.procedure.length || !e.phenomena.length || !e.media.length) refFails.push('bad experiment ' + e.id); ids.add(e.id); }
+  for (const e of REF.experiments) { if (!e.id || ids.has(e.id) || !e.realData.length || !e.procedure.length || !e.phenomena.length || !e.media.length || !e.phenomenonRules || !e.phenomenonRules.length) refFails.push('bad experiment ' + e.id); ids.add(e.id); for (const r of e.realData) if (!r.label || !r.value || !r.source) refFails.push('bad realData ' + e.id); }
   for (const img of REF.images) { if (!fs.existsSync(path.join(__dirname, 'references', img.file))) refFails.push('missing image ' + img.file); if (!/^https?:\/\//.test(img.source)) refFails.push('bad image source ' + img.id); }
   for (const v of REF.videos) { if (!/^https?:\/\//.test(v.url) || !v.keyPoints || !ids.has(v.experiment)) refFails.push('bad video ' + v.id); }
   for (const v of REF.vessels) { if (!v.features.length || !v.specNotes.length || !v.dataHints) refFails.push('bad vessel ' + v.id); }
-  for (const e of REF.experiments) for (const md of e.media) { if (md.type === 'image' && !fs.existsSync(path.join(__dirname, 'references', md.asset))) refFails.push('missing media ' + md.asset); if (md.type === 'video' && !/^https?:\/\//.test(md.url)) refFails.push('bad video media ' + e.id); }
+  for (const s of REF.sounds) {
+    if (!s.file || !s.credit || !(s.duration > 0.1)) { refFails.push('bad sound ' + s.id); continue; }
+    const fp = path.join(__dirname, 'references', s.file);
+    if (!fs.existsSync(fp)) { refFails.push('missing sound ' + s.file); continue; }
+    const buf = fs.readFileSync(fp);
+    if (buf.length < 44 || buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WAVE') { refFails.push('bad wav ' + s.file); continue; }
+    const dur = buf.readUInt32LE(40) / (buf.readUInt32LE(24) * 2);
+    if (Math.abs(dur - s.duration) > 0.08) refFails.push('wav duration ' + s.id);
+  }
+  for (const e of REF.experiments) for (const md of e.media) { if (md.type === 'image' && !fs.existsSync(path.join(__dirname, 'references', md.asset))) refFails.push('missing media ' + md.asset); if (md.type === 'video' && (!/^https?:\/\//.test(md.url) || !REF.videos.some(v => v.url === md.url))) refFails.push('bad video media ' + e.id); }
+  const need = ['chem-equilibrium', 'chem-electro', 'chem-volflask', 'phy-spring', 'phy-double', 'bio-plasmolysis', 'bio-slide'];
+  for (const n of need) if (!ids.has(n)) refFails.push('missing new experiment ' + n);
+  for (const vid of ['beaker', 'alcohol-lamp', 'test-tube-rack', 'glass-rod', 'microscope', 'galvanometer']) if (!REF.vessels.some(v => v.id === vid)) refFails.push('missing new vessel ' + vid);
 }
 console.log('REFERENCES ' + JSON.stringify({ entries: REF ? (REF.meta.counts || {}) : null, fails: refFails }));
 if (!detailFails.length && !refFails.length) process.exitCode = bad ? 1 : 0;

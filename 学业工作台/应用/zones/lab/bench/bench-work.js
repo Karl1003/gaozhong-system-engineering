@@ -114,6 +114,7 @@
         '<div class="lbw-top-actions">' +
           '<button type="button" class="lbw-tbtn lbw-nbbtn" data-lbw="notebook">✎ 实验记录本 <i id="lbwNbCount">0</i></button>' +
           '<button type="button" class="lbw-tbtn lbw-refbtn" data-lbw="refs">▤ 真实资料库</button>' +
+          '<button type="button" class="lbw-tbtn lbw-sfxbtn" id="lbwSfxBtn" data-lbw="sfx">🔊 音效</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="cam-reset">复位视角</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="tidy">物件归位</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="help">操作说明</button>' +
@@ -195,6 +196,8 @@
     else if (cmd === 'refs') openRefs('auto');
     else if (cmd === 'refs-close') closeRefs();
     else if (cmd === 'refs-tab') { V.refsTab = b.getAttribute('data-tab') || 'current'; V.refsQuery = ''; var rs = $('lbwRefsSearch'); if (rs) rs.value = ''; renderRefs(); }
+    else if (cmd === 'refs-vessel') { var vid = b.getAttribute('data-vessel'); openRefs('vessels'); var vn = document.getElementById('lbwVessel-' + vid); if (vn) { vn.classList.add('focus'); try { vn.scrollIntoView({ block: 'start' }); } catch (e) { } } }
+    else if (cmd === 'sfx') { if (!V.api || !V.api.memory) return; V.api.memory.labBenchSfx = !sfxEnabled(); sfxSync(); toast(sfxEnabled() ? '操作音效已开启：滴加、倾倒、振荡、放置与秒表会有声音反馈。' : '操作音效已静音。', ''); if (sfxEnabled()) playSfx('clink'); }
     else if (cmd === 'leave' || cmd === 'gate-back') leave();
     else if (cmd === 'gate-ppe') wearMissing();
     else if (cmd === 'record') recordResult();
@@ -511,6 +514,7 @@
   }
   function finish(res, pulseUid) {
     if (res && res.msg) { logOp(V.S, res.msg, res.tone || ''); toast(res.msg, res.tone || ''); }
+    if (res && res.msg && res.handled !== false && res.tone !== 'warn' && res.tone !== 'bad') { var sx = sfxForText(res.msg); if (sx) playSfx(sx); }
     if (res && res.tone === 'ok' && res.handled !== false) {
       var pu = res.fxUid || pulseUid;
       if (pu && entry(pu)) V.pulse = { uid: pu, t0: Date.now() };
@@ -557,7 +561,14 @@
     if (!silent) toast('已切换到「' + def.title + '」：' + def.goal, '', false);
   }
   function closeHelp() { var h = $('lbwHelp'); if (h) h.classList.remove('on'); }
-  var REF_TASK_MAP = { 'chem-bench-rate': 'chem-rate', 'chem-bench-titration': 'chem-titration', 'bio-prep-pigment': 'bio-prep-pigment', 'bio-prep-catalase': 'bio-prep-catalase' };
+  var REF_TASK_MAP = { 'chem-bench-rate': 'chem-rate', 'chem-bench-titration': 'chem-titration', 'bio-prep-pigment': 'bio-prep-pigment', 'bio-prep-catalase': 'bio-prep-catalase', 'chem-bench-equilibrium': 'chem-equilibrium', 'chem-bench-electro': 'chem-electro', 'chem-instrument-volflask': 'chem-volflask', 'phy-mech-spring': 'phy-spring', 'phy-optics-double': 'phy-double', 'bio-micro-plasmolysis': 'bio-plasmolysis', 'bio-prep-slide': 'bio-slide' };
+  var REF_MODEL_VESSEL = { reagentBottle: 'reagent-bottle', dropperBottle: 'dropper-bottle', washBottle: 'wash-bottle', volumetricFlask: 'volumetric-flask', testTube: 'test-tube-beaker', beaker: 'beaker', alcoholLamp: 'alcohol-lamp', testTubeRack: 'test-tube-rack', glassRod: 'glass-rod', microscope: 'microscope', galvanometer: 'galvanometer' };
+  function refVesselForModel(model) {
+    var db = refDB(), id = REF_MODEL_VESSEL[model];
+    if (!db || !id) return null;
+    for (var i = 0; i < db.vessels.length; i++) if (db.vessels[i].id === id) return db.vessels[i];
+    return null;
+  }
   var REF_SUBJ = { chem: '化学', bio: '生物', phy: '物理' };
   function refDB() { var db = root.LabBenchReferences; return db && db.experiments && db.meta ? db : null; }
   function refCurrent(db) {
@@ -604,7 +615,7 @@
     var feats = (v.features || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var specs = (v.specNotes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var hints = v.dataHints ? Object.keys(v.dataHints).map(function (k) { return '<code>' + esc(k) + '</code> ' + esc(JSON.stringify(v.dataHints[k])); }).join('　') : '';
-    return '<article class="lbw-ref-card lbw-ref-vessel"><div class="lbw-ref-hd"><span class="lbw-ref-chip">器皿</span><h4>' + esc(v.name) + '</h4><code class="lbw-ref-model">' + esc(v.model) + '</code></div>' +
+    return '<article class="lbw-ref-card lbw-ref-vessel" id="lbwVessel-' + esc(v.id) + '" data-vessel="' + esc(v.id) + '"><div class="lbw-ref-hd"><span class="lbw-ref-chip">器皿</span><h4>' + esc(v.name) + '</h4><code class="lbw-ref-model">' + esc(v.model) + '</code></div>' +
       '<p class="lbw-ref-sum">规格：' + esc((v.sizesMl || []).join(' / ')) + ' mL　材质：' + esc(v.material) + '</p>' +
       '<h5>真实结构</h5><ul>' + feats + '</ul>' +
       (specs ? '<h5>规格依据</h5><ul>' + specs + '</ul>' : '') +
@@ -632,8 +643,10 @@
     }).join('') + '</div>';
   }
   function refSoundList(list) {
-    return '<div class="lbw-ref-sounds">' + list.map(function (x) {
-      return '<article class="lbw-ref-card lbw-ref-sound"><div class="lbw-ref-hd"><span class="lbw-ref-chip snd">声音</span><h4>' + esc(x.scene) + '</h4></div><p class="lbw-ref-sum">' + esc(x.description) + '</p><p class="lbw-ref-vmeta">用途：' + esc(x.cue) + '</p></article>';
+    var note = '<p class="lbw-ref-soundnote">以下 8 段音效由本地程序合成（非现场录音），可离线试听、用于建立操作声音辨识；视频中的现场声音请打开原视频。</p>';
+    return note + '<div class="lbw-ref-sounds">' + list.map(function (x) {
+      var audio = x.file ? '<div class="lbw-ref-audio-row"><audio class="lbw-ref-audio" controls preload="none" src="bench/references/' + esc(x.file) + '"></audio><span class="lbw-ref-dur">' + (Number(x.duration) || 0).toFixed(1) + ' s</span></div>' : '';
+      return '<article class="lbw-ref-card lbw-ref-sound"><div class="lbw-ref-hd"><span class="lbw-ref-chip snd">试听</span><h4>' + esc(x.scene) + '</h4></div><p class="lbw-ref-sum">' + esc(x.description) + '</p>' + audio + '<p class="lbw-ref-vmeta">用途：' + esc(x.cue) + '</p>' + (x.credit ? '<p class="lbw-ref-credit">' + esc(x.credit) + '</p>' : '') + '</article>';
     }).join('') + '</div>';
   }
   function refSearchAll(db, q) {
@@ -663,7 +676,7 @@
     }).join('');
     var total = db.experiments.length + db.vessels.length + db.images.length + db.videos.length + db.sounds.length;
     metaEl.textContent = 'v' + db.meta.version + ' · ' + total + ' 条';
-    subEl.textContent = cur ? ('已关联当前实验：' + cur.title + '。资料离线可查，视频保留原站链接。') : '真实实验数据、器皿规格、图片与视频资料，全部标注来源；视频保留原站链接。';
+    subEl.textContent = cur ? ('已关联当前实验：' + cur.title + '。资料离线可查，音效可离线试听，视频保留原站链接。') : '真实实验数据、器皿规格、图片与视频资料，全部标注来源；音效可离线试听，视频保留原站链接。';
     if (q) { body.innerHTML = refSearchAll(db, q); return; }
     if (V.refsTab === 'current') body.innerHTML = cur ? refExperimentHtml(cur, db, false) : '';
     else if (V.refsTab === 'experiments') body.innerHTML = db.experiments.map(function (e) { return refExperimentHtml(e, db, false); }).join('');
@@ -680,6 +693,30 @@
     renderRefs();
   }
   function closeRefs() { V.refsOpen = false; var m = $('lbwRefs'); if (m) m.classList.remove('on'); }
+  var SFX_FILES = { stopwatch: 'stopwatch.wav', swirl: 'swirl-liquid.wav', drip: 'drip.wav', flame: 'flame-flicker.wav', pour: 'pour.wav', clink: 'glass-clink.wav' };
+  function sfxEnabled() { var mem = V.api && V.api.memory; return !(mem && mem.labBenchSfx === false); }
+  function sfxSync() { var b = $('lbwSfxBtn'); if (!b) return; var on = sfxEnabled(); b.textContent = on ? '🔊 音效' : '🔇 静音'; b.classList.toggle('off', !on); }
+  function playSfx(name) {
+    if (!sfxEnabled() || !SFX_FILES[name] || !root.Audio) return;
+    V.sfxLast = name; V.sfxCount = (V.sfxCount || 0) + 1;
+    try {
+      if (!V.sfxPool) V.sfxPool = {};
+      var a = V.sfxPool[name];
+      if (!a) { a = new root.Audio('bench/references/assets/sounds/' + SFX_FILES[name]); a.preload = 'auto'; a.volume = 0.55; V.sfxPool[name] = a; }
+      try { a.currentTime = 0; } catch (e) { }
+      var p = a.play(); if (p && p.catch) p.catch(function () { });
+    } catch (e) { }
+  }
+  function sfxForText(t) {
+    t = String(t || '');
+    if (/秒表|计时|计时器/.test(t)) return 'stopwatch';
+    if (/振荡|摇匀|摇动|颠倒|摇瓶/.test(t)) return 'swirl';
+    if (/点燃|灼烧|熄灭|酒精灯/.test(t)) return 'flame';
+    if (/滴加|滴入|滴在|滴至|半滴|滴管|碘液/.test(t)) return 'drip';
+    if (/倒入|倾倒|转移溶液|加入烧杯|倒层析液|洗涤并转移|引流/.test(t)) return 'pour';
+    if (/放入|取出|放入水浴|挂到|放回试管架|插入电极|插入玻璃棒|装片到载物台|置于|接入|连入|放到/.test(t)) return 'clink';
+    return '';
+  }
 
 
   function renderTasks() {
@@ -731,6 +768,8 @@
     html += '<div class="lbw-sel-name">' + esc(o.label || md.name) + '</div>';
     html += '<div class="lbw-sel-kind">' + esc(md.name) + (o.fixed ? ' · 固定仪器' : ' · 可拖动') + '</div>';
     html += '<p class="lbw-sel-desc">' + esc(md.desc || '') + '</p>';
+    var rv = refVesselForModel(o.model);
+    if (rv) html += '<button type="button" class="lbw-refsel" data-lbw="refs-vessel" data-vessel="' + esc(rv.id) + '">▤ 查看「' + esc(rv.name) + '」真实器皿资料</button>';
     var tg = call(V.task.tag, V.task, [V.S, o], '');
     if (tg) html += '<p class="lbw-note-line">当前：<b>' + esc(tg) + '</b></p>';
     var acts = call(V.task.actions, V.task, [V.S, o], []) || [];
@@ -963,7 +1002,7 @@
     ensureDom();
     if (V.open) close();
     V.station = st; V.api = api; V.tasks = K.byStation(st.id);
-    V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null; V.pulse = null; V.resSeen = '';
+    V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null; V.pulse = null; V.resSeen = ''; V.sfxLast = null; V.sfxCount = 0; sfxSync();
     resetView();
     $('lbwStation').textContent = st.fpName || st.name || '实验台';
     $('lbwSub').textContent = (typeof api.subjectName === 'function' ? call(api.subjectName, api, [], '') : '') + ' · 台面操作模式 · 本工位 ' + V.tasks.length + ' 项实验';
@@ -1011,7 +1050,8 @@
         lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null,
         notebook: { count: nb() ? nb().count() : 0, open: !!(nbv() && nbv().isOpen()), page: nbv() ? nbv().currentId() : null },
         ops: V.S && V.S.oplog ? V.S.oplog.length : 0,
-        refs: { open: V.refsOpen, tab: V.refsTab, query: V.refsQuery }
+        refs: { open: V.refsOpen, tab: V.refsTab, query: V.refsQuery },
+        sfx: sfxEnabled(), sfxLast: V.sfxLast || null, sfxCount: V.sfxCount || 0
       };
     },
     project: function (uid) {

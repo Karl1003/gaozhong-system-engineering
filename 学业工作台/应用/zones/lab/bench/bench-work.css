@@ -287,6 +287,9 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
 
 .lbw-tbtn.lbw-refbtn { border-color: #c9b373; background: #fffaf0; color: #6f5312; }
 .lbw-tbtn.lbw-refbtn:hover { border-color: #a87d18; color: #8a6210; background: #fff4d8; }
+.lbw-tbtn.lbw-sfxbtn { border-color: #b9d7cf; background: #f2fbf8; color: #1f655b; }
+.lbw-tbtn.lbw-sfxbtn:hover { border-color: #2f8b7c; background: #e4f6f1; }
+.lbw-tbtn.lbw-sfxbtn.off { border-color: #d5dbd7; background: #f3f4f2; color: #788583; }
 .lbw-modal.lbw-refs { padding: 18px; }
 .lbw-refs-card { width: min(1060px, 96%); height: min(88%, 840px); display: flex; flex-direction: column; overflow: hidden; background: #f6f3ea; border-radius: 16px; box-shadow: 0 24px 64px rgba(4, 16, 24, .42); border: 1px solid #cfd8d8; }
 .lbw-refs-head { flex: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 14px 18px 12px; background: linear-gradient(135deg, #143a46, #0e6076); color: #f2fbfd; }
@@ -357,6 +360,14 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
 .lbw-ref-vmeta { margin: 5px 0 0; font-size: 11.2px; color: #6b7f83; }
 .lbw-ref-sounds, .lbw-ref-vessels, .lbw-ref-exps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; align-items: start; }
 .lbw-ref-sound .lbw-ref-sum { margin-top: 5px; }
+.lbw-ref-soundnote { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid #c9952c; border-radius: 0 8px 8px 0; background: #fff9ea; color: #5e4a18; font-size: 12px; line-height: 1.65; }
+.lbw-ref-audio-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.lbw-ref-audio { flex: 1 1 auto; width: 100%; max-width: 280px; height: 34px; }
+.lbw-ref-dur { flex: 0 0 auto; min-width: 42px; text-align: right; color: #6b7f83; font-size: 11.2px; font-variant-numeric: tabular-nums; }
+.lbw-ref-credit { margin: 6px 0 0; color: #8a7a58; font-size: 11px; line-height: 1.55; }
+.lbw-ref-vessel.focus { border-color: #0e7490; box-shadow: 0 0 0 3px rgba(14, 116, 144, .16), 0 2px 6px rgba(20, 40, 44, .08); }
+.lbw-refsel { display: block; width: 100%; margin: 0 0 8px; padding: 7px 9px; border: 1px solid #d8c58d; border-radius: 8px; background: #fffaf0; color: #6f5312; font-size: 12px; font-weight: 600; text-align: left; }
+.lbw-refsel:hover { border-color: #a87d18; background: #fff4d8; color: #8a6210; }
 .lbw-ref-group { margin-bottom: 14px; }
 .lbw-ref-group > h5 { font-size: 13px; padding-bottom: 5px; border-bottom: 1px dashed #cfd9d2; }
 .lbw-ref-empty { padding: 28px 16px; text-align: center; font-size: 13px; color: #5d7278; }

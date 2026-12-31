@@ -546,18 +546,25 @@
     el.onchange=function(e){ if(chFn&&e.target) chFn(e.target,e); };
     drawDynamic();
   }
+  function benchOn(st){ return !!(window.LabBenchWork&&st&&window.LabBenchWork.handles(st)); }
   function open(st,a){
     clearTimers(); cur=st; api=a;
-    var p=$('#fpPanel'); if(!p) return;
+    var p=$('#fpPanel');
+    if(benchOn(st)){
+      if(p){ p.classList.remove('open'); p.setAttribute('aria-hidden','true'); }
+      try{ if(window.LabBenchWork.open(st,a)) return; }catch(err){ if(window.console&&window.console.warn) window.console.warn('[LabBenchWork]',err); }
+    }
+    if(!p) return;
     p.classList.add('open'); p.setAttribute('aria-hidden','false');
     show();
   }
   function close(){
+    if(window.LabBenchWork&&window.LabBenchWork.isOpen&&window.LabBenchWork.isOpen()){ try{ window.LabBenchWork.close(); }catch(err){ } }
     clearTimers(); cur=null; actFn=null; inFn=null; chFn=null;
     var p=$('#fpPanel'); if(p){ p.classList.remove('open'); p.setAttribute('aria-hidden','true'); }
     if(api&&api.onPanelClosed) api.onPanelClosed();
   }
   function isOpen(){ return !!cur; }
-  function refresh(){ if(cur) show(); }
+  function refresh(){ if(cur&&!benchOn(cur)) show(); }
   window.FullLabFPStations={open:open,close:close,isOpen:isOpen,refresh:refresh};
 })();

@@ -1,0 +1,116 @@
+{
+  "time": "2026-12-31T04:36:56.631Z",
+  "checks": {
+    "页面加载 40 个独立物件模型与 21 个台面配方": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"work\":true,\"models\":40,\"recipes\":21,\"version\":\"1.0.0\"}"
+    },
+    "打开化学中央实验台进入台面操作模式；缺防护时先显示 PPE 门禁": {
+      "pass": true,
+      "detail": "{\"open\":true,\"gateOn\":true,\"mainOn\":false}"
+    },
+    "一键穿戴 PPE 后进入台面；本工位 4 张实验卡": {
+      "pass": true,
+      "detail": "{\"mainOn\":true,\"tasks\":[\"chem-bench-mix\",\"chem-bench-electro\",\"chem-bench-plating\",\"chem-bench-waterbath\"],\"task\":\"chem-bench-mix\"}"
+    },
+    "台面物件可投影到屏幕坐标用于真实拖放": {
+      "pass": true,
+      "detail": "{\"naoh\":{\"x\":475.27432529675605,\"y\":416.55377082402373},\"beaker\":{\"x\":714.6152161853984,\"y\":409.837564173533},\"rod\":{\"x\":824.5165205943724,\"y\":419.5124482739286}}"
+    },
+    "鼠标把 NaOH 试剂瓶拖到烧杯后完成倾倒（步骤 1 完成、烧杯有 1 种试剂）": {
+      "pass": true,
+      "detail": "{\"steps\":[{\"i\":0,\"done\":true,\"text\":\"把一瓶试剂拖到烧杯里（或选中试剂瓶点“倒入烧杯”）\"},{\"i\":1,\"done\":false,\"text\":\"再拖入另一种试剂，观察现象\"},{\"i\":2,\"done\":false,\"text\":\"用玻璃棒搅拌烧杯（把玻璃棒拖到烧杯，或选中玻璃棒点“搅拌烧杯”）\"},{\"i\":3,\"done\":false,\"text\":\"核对现象与废液类别，记入记录本\"}],\"objs\":[\"beaker\",\"rod\",\"b_hcl\",\"b_naoh\",\"b_cuso4\",\"b_na2co3\",\"b_agno3\",\"b_nacl\"],\"reads\":\"烧杯内试剂\\n氢氧化钠溶液\\n观察现象\\n暂无变化\\n废液类别\\n碱性废液\"}"
+    },
+    "倒入 HCl 后发生中和反应并显示方程式/废液类别": {
+      "pass": true,
+      "detail": "烧杯内试剂\n氢氧化钠溶液、稀盐酸\n观察现象\n无明显浑浊，溶液温度升高；酚酞由红色褪为无色。\n废液类别\n碱性废液 / 酸性废液"
+    },
+    "拖动玻璃棒到烧杯完成搅拌（步骤 3 完成）": {
+      "pass": true,
+      "detail": "[{\"i\":0,\"done\":true,\"text\":\"把一瓶试剂拖到烧杯里（或选中试剂瓶点“倒入烧杯”）\"},{\"i\":1,\"done\":true,\"text\":\"再拖入另一种试剂，观察现象\"},{\"i\":2,\"done\":true,\"text\":\"用玻璃棒搅拌烧杯（把玻璃棒拖到烧杯，或选中玻璃棒点“搅拌烧杯”）\"},{\"i\":3,\"done\":false,\"text\":\"核对现象与废液类别，记入记录本\"}]"
+    },
+    "记入记录本成功（状态 recorded、lastReaction、3D 完成标记）": {
+      "pass": true,
+      "detail": "{\"recorded\":true,\"last\":\"酸碱中和\",\"done\":[\"bench\"]}"
+    },
+    "台面操作模式拦截 WASD，3D 第一人称位置不变": {
+      "pass": true,
+      "detail": "{\"before\":{\"x\":7.5,\"y\":8.95},\"after\":{\"x\":7.5,\"y\":8.95}}"
+    },
+    "原电池实验：倒稀硫酸→插锌片/铜片→连电流计 得到指针偏转结论": {
+      "pass": true,
+      "detail": "\"电流计指针偏转 · 形成原电池\""
+    },
+    "原电池实验记录完成": {
+      "pass": true,
+      "detail": "[{\"id\":\"chem-bench-mix\",\"title\":\"试剂混合与反应观察\",\"recorded\":true},{\"id\":\"chem-bench-electro\",\"title\":\"原电池（Cu–Zn 原电池）\",\"recorded\":true},{\"id\":\"chem-bench-plating\",\"title\":\"电镀铜（铁钉镀铜）\",\"recorded\":false},{\"id\":\"chem-bench-waterbath\",\"title\":\"温度对唾液淀粉酶活性的影响（水浴）\",\"recorded\":false}]"
+    },
+    "Esc 离开实验台：台面覆盖层关闭、旧面板未打开、3D 漫游继续": {
+      "pass": true,
+      "detail": "{\"bw\":false,\"overlay\":false,\"panel\":false,\"st3\":null,\"open3\":true}"
+    },
+    "生物显微镜站进入台面操作（1 任务 bio-micro）": {
+      "pass": true,
+      "detail": "{\"gate\":true,\"task\":\"bio-micro\",\"tasks\":[\"bio-micro\"]}"
+    },
+    "拖动装片到显微镜载物台完成装片": {
+      "pass": true,
+      "detail": "[{\"i\":0,\"done\":true,\"text\":\"把装片拖到显微镜载物台上\"},{\"i\":1,\"done\":false,\"text\":\"打开显微镜光源\"}]"
+    },
+    "对光并低倍粗调后出现目镜视野且低倍清晰": {
+      "pass": true,
+      "detail": "{\"inset\":true,\"steps\":[{\"i\":0,\"done\":true,\"text\":\"把装片拖到显微镜载物台上\"},{\"i\":1,\"done\":true,\"text\":\"打开显微镜光源\"},{\"i\":2,\"done\":true,\"text\":\"低倍镜（10×）调焦：用粗准焦螺旋找到清晰物像\"},{\"i\":3,\"done\":false,\"text\":\"换 40× 高倍镜\"},{\"i\":4,\"done\":false,\"text\":\"高倍镜下只用细准焦螺旋调至清晰\"},{\"i\":5,\"done\":false,\"text\":\"记录观察结果，记入记录本\"}]}"
+    },
+    "换高倍并细调后得到洋葱表皮细胞观察结论": {
+      "pass": true,
+      "detail": "{\"ok\":true,\"title\":\"显微镜观察 · 洋葱鳞片叶外表皮细胞\",\"lines\":[\"低倍镜 10×：找到清晰物像，细胞呈长方形、排列整齐。\",\"高倍镜 40×：换高倍镜后用细准焦螺旋调焦，可见紫色大液泡、细胞壁和细胞核。\",\"操作要点：先低倍后高倍；低倍用粗准焦螺旋，高倍只用细准焦螺旋；调焦时眼睛从侧面看物镜。\"],\"exp\":\"显微镜观察 · 洋葱表皮细胞\",\"sum\":\"低倍镜 10× 找到物像后换高倍镜 40×，调细准焦螺旋：洋葱鳞片叶外表皮细胞呈长方形、排列整齐，紫色大液泡清晰可见。\"}"
+    },
+    "物理光学平台：3 张实验卡，默认双缝干涉": {
+      "pass": true,
+      "detail": "{\"tasks\":[\"phy-optics-double\",\"phy-optics-malus\",\"phy-optics-michelson\"],\"task\":\"phy-optics-double\"}"
+    },
+    "双缝干涉：调波长/缝距/屏距后给出 Δy = λL/d 结论": {
+      "pass": true,
+      "detail": "\"λ=532.0 nm，d=0.300 mm，L=1.00 m；条纹间距 Δy=1.773 mm。\""
+    },
+    "390 宽移动端：台面操作模式可用且无横向溢出、画布自适应": {
+      "pass": true,
+      "detail": "{\"sw\":390,\"cw\":390,\"canvasW\":362,\"canvasH\":403,\"on\":true,\"task\":\"bio-prep-slide\"}"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "实拍脚本记录 9 张过程截图": {
+      "pass": true,
+      "detail": "01-gate.png, 02-chem-bench-initial.png, 03-chem-bench-mixed.png, 04-chem-bench-recorded.png, 05-chem-electro.png, 06-bio-micro-low.png, 07-bio-micro-high.png, 08-phy-optics-double.png, 09-mobile-bio-prep.png"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "work": true,
+      "models": 40,
+      "recipes": 21,
+      "version": "1.0.0"
+    },
+    "dragPts": {
+      "naoh": {
+        "x": 475.27432529675605,
+        "y": 416.55377082402373
+      },
+      "beaker": {
+        "x": 714.6152161853984,
+        "y": 409.837564173533
+      },
+      "rod": {
+        "x": 824.5165205943724,
+        "y": 419.5124482739286
+      }
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "jsErrorCount": 0,
+  "pass": true
+}

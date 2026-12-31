@@ -1,0 +1,159 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+global.window = global;
+global.FullLab3DCore = require(path.join(__dirname, '..', '3d', 'fulllab-3d-core.js'));
+function load(rel) { vm.runInThisContext(fs.readFileSync(path.join(__dirname, rel), 'utf8'), { filename: rel }); }
+load('bench-models.js');
+const dir = path.join(__dirname, 'models');
+const files = fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort();
+for (const f of files) load('models/' + f);
+const M = global.LabBenchModels;
+const samples = {
+  beaker: [{ level: 0.5, liquidColor: [120, 180, 230], precip: 'blue', gas: true, bubbles: true, steam: true, glow: true, oil: true }],
+  reagentBottle: [{ color: [120, 180, 230], glass: 'amber', tagColor: [200, 80, 60] }],
+  glassRod: [{}], alcoholLamp: [{ lit: true }], tripod: [{}], roundFlask: [{ level: 0.5, liquidColor: [220, 200, 150], chips: true, boiling: true, steam: true }],
+  deliveryTube: [{ dip: 'in' }], weighPaper: [{ lift: 0.05, powder: true, powderColor: [240, 240, 238] }], sampleDish: [{ color: [230, 230, 230], liquid: true }],
+  dropperBottle: [{ color: [180, 100, 40] }], washBottle: [{ alcohol: true }], balance: [{ leveled: true, display: '2.35' }], phMeter: [{ calibrated: true, display: '7.00' }],
+  phElectrode: [{ in: true }], electrodeStrip: [{ metal: 'zn', coated: true, deposit: true, bubbles: true, lead: true }], galvanometer: [{ needle: 30 }],
+  powerSupply: [{ on: true }], waterBath: [{ running: true, tubeColor: [150, 170, 240] }], slideKit: [{ liquid: true, sample: true, flattened: true, covered: true }],
+  microscope: [{ slide: true, objective: 40, light: 1 }], petriDish: [{ colonies: 6, lid: true }], inoculationLoop: [{ sterilized: true, glowing: true, hasSample: true }],
+  pcrMachine: [{ tubes: true, running: true }], pcrTube: [{ color: [180, 210, 240] }], electrophoresis: [{ loaded: 2, on: true, ran: true }],
+  incubator: [{ running: true, plate: true }], autoclave: [{ doorClosed: true, set: true, running: true }], airTrack: [{ leveled: true, running: true, dt: 0.05, gliderPos: 0.5 }],
+  resistorBox: [{ r: 10 }], switchBox: [{ closed: true }], meterBox: [{ kind: 'A', angle: 30 }], circuitBoard: [{ wires: [{ pts: [[-0.3, 0], [0.2, 0]] }], flow: true }],
+  laser: [{ on: true, lambda: 632.8 }], opticsPlate: [{ type: 'double-slit' }], mirror: [{ kind: 'movable', pos: 0.6 }], screen: [{ fringes: 7, spacing: 0.016, intensity: 1, color: [255, 70, 56] }],
+  calorimeter: [{ level: 0.06, temp: 45, liquidColor: [140, 190, 220], lid: true }], lightSource: [{ on: true, lambda: 500 }], phototube: [{ metal: 'zn', lit: true }],
+  opticsRail: [{}]
+};
+let total = 0, bad = 0;
+for (const id of M.ids()) {
+  try {
+    const out = M.get(id).build(samples[id] ? samples[id][0] : {}, 1.2, true);
+    if (!Array.isArray(out) || !out.length) throw new Error('empty items');
+    for (const it of out) {
+      if (!it.mesh || !Array.isArray(it.pos) || !Array.isArray(it.color)) throw new Error('bad item');
+      if (Number.isNaN(it.pos[0]) || Number.isNaN(it.pos[1]) || Number.isNaN(it.pos[2])) throw new Error('NaN pos');
+    }
+    total += out.length;
+  } catch (e) { bad++; console.error('BUILD FAIL', id, e.stack || e.message); }
+}
+console.log('MODELS ' + JSON.stringify({ models: M.count(), files: files.length, totalItems: total, bad }));
+
+load('../full-lab-data.js');
+load('../full-lab-fp-data.js');
+try { load('../full-lab-physics.js'); } catch (e) { console.log('physics load skipped: ' + e.message); }
+load('recipes/recipe-kit.js');
+load('recipes/chem.js');
+load('recipes/bio.js');
+load('recipes/phy.js');
+const K = global.LabBenchRecipes;
+function newState(def) {
+  const S = { objs: [], flags: {}, recorded: false, seq: 0, api: { memory: {} } };
+  def.setup(S);
+  return S;
+}
+const initFails = [];
+for (const def of K.list.slice()) {
+  let S;
+  try {
+    S = newState(def);
+    for (const o of S.objs) {
+      if (!M.get(o.model)) throw new Error('unknown model ' + o.model + ' for ' + o.uid);
+    }
+    if (!Array.isArray(def.steps) || !def.steps.length) throw new Error('no steps');
+    for (const st of def.steps) if (typeof st.done !== 'function' || !st.text) throw new Error('bad step');
+    const tgt = def.target(S);
+    if (tgt && !K.obj(S, tgt)) throw new Error('target uid missing: ' + tgt);
+    def.readouts(S); def.result(S); def.tag(S, S.objs[0]);
+  } catch (e) { initFails.push(def.id + ': ' + e.message); }
+}
+function line(def, ctx) { try { return def[ctx]; } catch (e) { return null; } }
+console.log('RECIPES ' + JSON.stringify({ count: K.list.length, ids: K.ids(), initFails }));
+if (bad || initFails.length) process.exitCode = 1;
+
+function O(S, uid) { return K.obj(S, uid); }
+function A(def, S, uid, id, now) { return def.act(S, O(S, uid), id, now == null ? 1000 : now); }
+function D(def, S, srcUid, dstUid) { return def.drop(S, O(S, srcUid), O(S, dstUid)); }
+function rec(def, S) { const r = def.result(S); if (!r) throw new Error('result null before record'); S.recorded = true; return r; }
+function allDone(def, S) {
+  const nd = def.steps.map((st, i) => st.done(S) ? null : i).filter(x => x !== null);
+  if (nd.length) throw new Error('steps not done: ' + nd.join(','));
+}
+const solvers = {
+  'chem-bench-mix': (def, S) => { A(def, S, 'b_hcl', 'pour'); A(def, S, 'b_naoh', 'pour'); A(def, S, 'rod', 'stir'); const r = rec(def, S); if (!r.exp.includes('中和')) throw new Error('wrong reaction ' + r.exp); },
+  'chem-hood-mix': (def, S) => { A(def, S, 'b_naclo', 'pour'); A(def, S, 'b_hcl', 'pour'); A(def, S, 'rod', 'stir'); const r = rec(def, S); if (!r.exp.includes('次氯酸盐')) throw new Error('wrong reaction ' + r.exp); },
+  'chem-bench-electro': (def, S) => { A(def, S, 'b_h2so4', 'pour'); A(def, S, 'el_zn', 'insert'); A(def, S, 'el_cu', 'insert'); A(def, S, 'galvo', 'connect'); const r = rec(def, S); if (!r.ok) throw new Error('electro should deflect'); },
+  'chem-bench-plating': (def, S) => { A(def, S, 'b_cuso4', 'pour'); A(def, S, 'el_nail', 'insert'); A(def, S, 'el_cu', 'insert'); A(def, S, 'power', 'toggle'); const r = rec(def, S); if (!r.ok) throw new Error('plating should ok'); },
+  'chem-bench-waterbath': (def, S) => { for (let i = 0; i < 5; i++) A(def, S, 'bath', 'temp'); if (O(S, 'bath').data.temp !== 37) throw new Error('temp not 37: ' + O(S, 'bath').data.temp); A(def, S, 'bath', 'run'); D(def, S, 'iodine', 'bath'); const r = rec(def, S); if (!r.ok) throw new Error('37C should not turn blue'); },
+  'chem-hood-ester': (def, S) => { A(def, S, 'b_ethanol', 'add'); A(def, S, 'chips', 'add'); A(def, S, 'b_h2so4', 'add'); A(def, S, 'b_ch3cooh', 'add'); A(def, S, 'delivery', 'up'); A(def, S, 'lamp', 'heat'); rec(def, S); if (!O(S, 'receiver').data.oil) throw new Error('no oil layer'); },
+  'chem-instrument-ph': (def, S) => { A(def, S, 'b_hcl', 'pour'); A(def, S, 'electrode', 'toBuffer'); A(def, S, 'meter', 'calibrate'); A(def, S, 'electrode', 'rinse'); A(def, S, 'electrode', 'toSample'); const r = rec(def, S); if (!r.sum.includes('1.00')) throw new Error('ph wrong ' + r.sum); },
+  'chem-instrument-balance': (def, S) => { A(def, S, 'bal', 'level'); A(def, S, 'paper', 'put'); A(def, S, 'bal', 'tare'); A(def, S, 'dish_nacl', 'take'); const r = rec(def, S); if (!r.sum.includes('2.35')) throw new Error('mass wrong'); },
+  'bio-prep-slide': (def, S) => { D(def, S, 'dropper_iodine', 'slide'); D(def, S, 'sample_onion', 'slide'); A(def, S, 'slide', 'flatten'); A(def, S, 'slide', 'cover'); rec(def, S); },
+  'bio-prep-pcr': (def, S) => { D(def, S, 'ptube', 'pcr'); A(def, S, 'pcr', 'cycles'); A(def, S, 'pcr', 'run', 1000); const t = def.tick(S, 5000); if (!t) throw new Error('pcr tick no finish'); rec(def, S); },
+  'bio-prep-gel': (def, S) => { D(def, S, 'gtube_prod', 'gel'); D(def, S, 'gtube_marker', 'gel'); A(def, S, 'gel', 'voltage'); A(def, S, 'gel', 'time'); A(def, S, 'gel', 'run', 1000); const t = def.tick(S, 5000); if (!t) throw new Error('gel tick no finish'); rec(def, S); },
+  'bio-micro': (def, S) => { D(def, S, 'mslide', 'micro'); A(def, S, 'micro', 'light'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'coarseUp'); A(def, S, 'micro', 'toHigh'); A(def, S, 'micro', 'fineUp'); rec(def, S);
+    const grad = { addColorStop() { } }; const ctx = new Proxy({}, { get(t, k) { if (k === 'createRadialGradient' || k === 'createLinearGradient') return () => grad; if (k === 'measureText') return () => ({ width: 10 }); return () => { }; }, set() { return true; } });
+    def.inset(ctx, 320, 210, S); },
+  'bio-culture': (def, S) => { A(def, S, 'spray', 'spray'); A(def, S, 'lamp', 'ignite'); D(def, S, 'loop', 'lamp'); D(def, S, 'loop', 'broth'); D(def, S, 'loop', 'dish'); D(def, S, 'dish', 'inc'); const r = rec(def, S); if (!r.sum.includes('18')) throw new Error('colony count wrong'); },
+  'bio-wash-autoclave': (def, S) => { D(def, S, 'wdish', 'auto'); A(def, S, 'auto', 'close'); A(def, S, 'auto', 'set'); A(def, S, 'auto', 'start', 1000); const t = def.tick(S, 5000); if (!t) throw new Error('autoclave tick no finish'); A(def, S, 'auto', 'open'); rec(def, S); },
+  'phy-mech': (def, S) => { A(def, S, 'track', 'level'); A(def, S, 'track', 'tilt'); A(def, S, 'track', 'dist'); A(def, S, 'track', 'release', 1000); const t = def.tick(S, 3000); if (!t) throw new Error('mech tick no finish'); rec(def, S); },
+  'phy-elec': (def, S) => { A(def, S, 'ps', 'u'); A(def, S, 'rb', 'r'); A(def, S, 'sw', 'toggle'); const r = rec(def, S); if (!r.sum.includes('0.27')) throw new Error('I wrong ' + r.sum); },
+  'phy-optics-double': (def, S) => { A(def, S, 'laser', 'toggle'); A(def, S, 'laser', 'lambda'); A(def, S, 'slit', 'd'); A(def, S, 'screen', 'L'); const r = rec(def, S); if (!r.sum.includes('1.773')) throw new Error('dy wrong ' + r.sum); },
+  'phy-optics-malus': (def, S) => { A(def, S, 'laser', 'toggle'); A(def, S, 'p2', 'rot'); const r = rec(def, S); if (!r.sum.includes('0.000')) throw new Error('malus wrong ' + r.sum); },
+  'phy-optics-michelson': (def, S) => { A(def, S, 'laser', 'toggle'); A(def, S, 'mmir', 'fine'); A(def, S, 'mmir', 'coarse'); const r = rec(def, S); if (!r.sum.includes('19.0')) throw new Error('N wrong ' + r.sum); },
+  'phy-thermal': (def, S) => { D(def, S, 'cold', 'cal'); D(def, S, 'hot', 'cal'); A(def, S, 'cal', 'stir'); const r = rec(def, S); if (!r.sum.includes('50.0')) throw new Error('T wrong ' + r.sum); },
+  'phy-modern': (def, S) => { A(def, S, 'src', 'toggle'); A(def, S, 'src', 'up'); A(def, S, 'tube', 'metal'); const r = rec(def, S); if (!r.ok || !r.sum.includes('0.66')) throw new Error('modern wrong ' + r.sum); }
+};
+const solveFails = [];
+for (const def of K.list) {
+  try {
+    const S = newState(def);
+    if (!solvers[def.id]) throw new Error('no solver');
+    solvers[def.id](def, S);
+    allDone(def, S);
+    const rd = def.readouts(S); if (!Array.isArray(rd) || !rd.length) throw new Error('no readouts');
+  } catch (e) { solveFails.push(def.id + ': ' + e.message); }
+}
+console.log('SOLVE ' + JSON.stringify({ solved: K.list.length - solveFails.length, total: K.list.length, solveFails }));
+if (solveFails.length) process.exitCode = 1;
+
+const negFails = [];
+(function () {
+  try {
+    let def = K.get('chem-bench-mix'), S = newState(def);
+    A(def, S, 'b_cuso4', 'pour'); A(def, S, 'b_naoh', 'pour'); const r = A(def, S, 'rod', 'stir');
+    if (!r || !O(S, 'beaker').data.reaction) negFails.push('bench mix cuso4+naoh should react'); def = null;
+  } catch (e) { negFails.push('bench mix negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-electro'), S = newState(def);
+    A(def, S, 'b_h2so4', 'pour'); A(def, S, 'el_cu', 'insert'); A(def, S, 'el_cu2', 'insert'); A(def, S, 'galvo', 'connect');
+    if (def.result(S).ok) negFails.push('Cu-Cu should not deflect');
+  } catch (e) { negFails.push('electro negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-plating'), S = newState(def);
+    A(def, S, 'b_nacl', 'pour'); A(def, S, 'el_nail', 'insert'); A(def, S, 'el_cu', 'insert'); const r = A(def, S, 'power', 'toggle');
+    if (r.tone !== 'bad' || O(S, 'power').data.on) negFails.push('plating NaCl should fail');
+  } catch (e) { negFails.push('plating negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-mix'), S = newState(def);
+    A(def, S, 'b_cuso4', 'pour'); A(def, S, 'b_naoh', 'pour');
+    if (!O(S, 'beaker').data.precip) negFails.push('CuSO4+NaOH should give precipitate');
+  } catch (e) { negFails.push('precip negative: ' + e.message); }
+  try {
+    let def = K.get('chem-hood-ester'), S = newState(def);
+    const r = A(def, S, 'chips', 'add'); if (r.tone !== 'warn') negFails.push('ester order should reject chips first');
+  } catch (e) { negFails.push('ester negative: ' + e.message); }
+  try {
+    let def = K.get('phy-modern'), S = newState(def);
+    A(def, S, 'src', 'toggle'); A(def, S, 'src', 'up'); A(def, S, 'tube', 'metal'); // Zn -> Na with 420nm E=2.952 >2.29 photo
+    const r = rec(def, S); if (!r.ok) negFails.push('modern should photo with Na at 420nm');
+    let def2 = K.get('phy-modern'), S2 = newState(def2);
+    A(def2, S2, 'src', 'toggle'); A(def2, S2, 'src', 'up'); A(def2, S2, 'src', 'down'); A(def2, S2, 'tube', 'metal'); A(def2, S2, 'tube', 'metal'); A(def2, S2, 'tube', 'metal'); // 400nm E=3.10 < Zn 3.30
+    const r2 = def2.result(S2);
+    if (r2 == null) negFails.push('modern Zn 400nm result should exist');
+    else if (r2.ok) negFails.push('modern Zn 400nm should not photo');
+  } catch (e) { negFails.push('modern negative: ' + e.message); }
+})();
+console.log('NEG ' + JSON.stringify({ negFails }));
+if (negFails.length) process.exitCode = 1;

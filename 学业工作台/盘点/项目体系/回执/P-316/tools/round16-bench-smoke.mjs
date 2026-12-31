@@ -68,7 +68,7 @@ await send('Page.navigate', { url: PURE });
 const ready = await waitFor('document.readyState === "complete" && !!(window.FullLabFP3D && FullLabFP3D.state && FullLabFP3D.state().open)');
 await sleep(900);
 report.states.boot = await evaluate(`({ready:${ready}, work: !!window.LabBenchWork, nb: !!window.LabBenchNotebook, nbv: !!window.LabBenchNotebookView, models: LabBenchModels.ids().length, recipes: LabBenchRecipes.ids().length})`);
-check('页面加载：记录本数据层与视图已注入，46 模型 / 25 配方不变', report.states.boot.work && report.states.boot.nb && report.states.boot.nbv && report.states.boot.models === 46 && report.states.boot.recipes === 25, JSON.stringify(report.states.boot));
+check('页面加载：记录本数据层与视图已注入，49 模型 / 27 配方', report.states.boot.work && report.states.boot.nb && report.states.boot.nbv && report.states.boot.models === 49 && report.states.boot.recipes === 27, JSON.stringify(report.states.boot));
 await evaluate(`LabBenchNotebook.clear(); true`);
 
 /* 1. 化学中央实验台：检查新布局（无左上角浮层、步骤进度点、记录本入口计数 0） */

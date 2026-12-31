@@ -25,7 +25,9 @@ const samples = {
   laser: [{ on: true, lambda: 632.8 }], opticsPlate: [{ type: 'double-slit' }], mirror: [{ kind: 'movable', pos: 0.6 }], screen: [{ fringes: 7, spacing: 0.016, intensity: 1, color: [255, 70, 56] }],
   calorimeter: [{ level: 0.06, temp: 45, liquidColor: [140, 190, 220], lid: true }], lightSource: [{ on: true, lambda: 500 }], phototube: [{ metal: 'zn', lit: true }],
   opticsRail: [{}], absorbPaper: [{ used: true }, { used: false }], testTube: [{ liquidColor: [150, 44, 22], level: 0.5, precip: [158, 86, 56], gas: true }], testTubeRack: [{}],
-  springStand: [{ load: 4, k: 24.5 }], hookWeight: [{ count: 3 }], volumetricFlask: [{ level: 0.42, liquidColor: [162, 208, 228], mixed: false, stopper: true }, { level: 1, liquidColor: [162, 208, 228], mixed: true }]
+  springStand: [{ load: 4, k: 24.5 }], hookWeight: [{ count: 3 }], volumetricFlask: [{ level: 0.42, liquidColor: [162, 208, 228], mixed: false, stopper: true }, { level: 1, liquidColor: [162, 208, 228], mixed: true }],
+  titrationStand: [{}], burette: [{ reading: 19.5, bubble: false, dripAt: 1 }, { reading: 20.04, liquidColor: [172, 210, 216] }],
+  erlenmeyerFlask: [{ level: 0.44, liquidColor: [242, 184, 198], drops: 2 }], testTubeRack: [{ holes: 4 }]
 };
 let total = 0, bad = 0;
 for (const id of M.ids()) {
@@ -48,8 +50,10 @@ load('recipes/recipe-kit.js');
 load('recipes/chem.js');
 load('recipes/chem-more.js');
 load('recipes/chem-equil.js');
+load('recipes/chem-titration.js');
 load('recipes/bio.js');
 load('recipes/bio-more.js');
+load('recipes/bio-prep-catalase.js');
 load('recipes/phy.js');
 load('recipes/phy-more.js');
 load('bench-env.js');
@@ -65,13 +69,15 @@ else {
   try {
     NB.clear();
     if (NB.count() !== 0) nbFails.push('initial count');
-    const e = NB.add({ subject: 'chem', subjectName: '化学', station: 'bench', stationName: '化学通风实验台', taskId: 't', title: '测试实验', goal: '目的', steps: [{ text: 'a', done: true }, { text: 'b', done: false }], readouts: [{ label: 'x', value: '1' }], phenomena: ['生成沉淀'], conclusion: { title: 'ok', lines: ['l1'] } });
+    const e = NB.add({ subject: 'chem', subjectName: '化学', station: 'bench', stationName: '化学通风实验台', taskId: 't', title: '测试实验', goal: '目的', steps: [{ text: 'a', done: true }, { text: 'b', done: false }], readouts: [{ label: 'x', value: '1' }], phenomena: ['生成沉淀'], ops: [{ time: '13:05:07', text: '半滴加入：到达滴定终点', tone: 'ok' }], conclusion: { title: 'ok', lines: ['l1'] } });
     if (NB.count() !== 1 || !e || !e.id) nbFails.push('add count');
+    if (!e.ops || e.ops.length !== 1 || e.ops[0].time !== '13:05:07') nbFails.push('ops store');
     NB.updateNote(e.id, '我的反思');
     if (NB.get(e.id).note !== '我的反思') nbFails.push('updateNote');
     const md = NB.markdown();
     if (md.indexOf('测试实验') < 0 || md.indexOf('我的反思') < 0 || md.indexOf('[x] a') < 0) nbFails.push('markdown');
-    if (NB.csv().indexOf('测试实验') < 0) nbFails.push('csv');
+    if (md.indexOf('操作记录') < 0 || md.indexOf('13:05:07 半滴加入') < 0) nbFails.push('markdown ops');
+    if (NB.csv().indexOf('测试实验') < 0 || NB.csv().indexOf('操作记录') < 0 || NB.csv().indexOf('半滴加入') < 0) nbFails.push('csv');
     NB.remove(e.id); if (NB.count() !== 0) nbFails.push('remove');
     NB.add({ title: 'A' }); NB.add({ title: 'B' });
     if (NB.list()[0].title !== 'B') nbFails.push('newest first');
@@ -92,6 +98,18 @@ try {
   pd.act(S2, S2.objs.find(o => o.uid === 'spring'), 'zero');
   pd.act(S2, S2.objs.find(o => o.uid === 'spring'), 'add');
   if (!pd.phenomenon(S2).some(p => p.uid === 'spring' && /Δx/.test(p.text))) phenFails.push('spring phenomenon');
+  const td = K.get('chem-bench-titration'), S3 = newState(td); td.setup(S3);
+  if (td.phenomenon(S3).length) phenFails.push('titration should start without phenomena');
+  D(td, S3, 'flask', 'stand'); A(td, S3, 'burette', 'check'); A(td, S3, 'burette', 'zero'); D(td, S3, 'phenol', 'flask');
+  A(td, S3, 'burette', 'fast'); for (let i = 0; i < 4; i++) A(td, S3, 'burette', 'slow'); A(td, S3, 'burette', 'half');
+  if (!td.phenomenon(S3).some(p => p.uid === 'flask' && /浅粉红/.test(p.text))) phenFails.push('titration endpoint pink phenomenon');
+  const tr = td.result(S3); if (!tr || !tr.sum.includes('0.1002')) phenFails.push('titration result 0.1002');
+  const cd = K.get('bio-prep-catalase'), S4 = newState(cd); cd.setup(S4);
+  if (cd.phenomenon(S4).length) phenFails.push('catalase should start without phenomena');
+  D(cd, S4, 't2', 'bath'); A(cd, S4, 't1', 'observe'); D(cd, S4, 'fe', 't3'); D(cd, S4, 'liver', 't4');
+  if (!cd.phenomenon(S4).some(p => p.uid === 't4' && /大量/.test(p.text))) phenFails.push('catalase liver bubbles phenomenon');
+  if (!cd.phenomenon(S4).some(p => p.uid === 'bath' && /少量/.test(p.text))) phenFails.push('catalase bath bubbles phenomenon');
+  if (!cd.result(S4) || !cd.result(S4).sum.includes('高效性')) phenFails.push('catalase result');
 } catch (err) { phenFails.push('exception: ' + err.message); }
 console.log('PHENOMENON ' + JSON.stringify({ fails: phenFails }));
 if (phenFails.length) process.exitCode = 1;
@@ -178,7 +196,9 @@ const solvers = {
   'phy-thermal': (def, S) => { D(def, S, 'cold', 'cal'); D(def, S, 'hot', 'cal'); A(def, S, 'cal', 'stir'); const r = rec(def, S); if (!r.sum.includes('50.0')) throw new Error('T wrong ' + r.sum); },
   'phy-modern': (def, S) => { A(def, S, 'src', 'toggle'); A(def, S, 'src', 'up'); A(def, S, 'tube', 'metal'); const r = rec(def, S); if (!r.ok || !r.sum.includes('0.66')) throw new Error('modern wrong ' + r.sum); },
   'chem-bench-equilibrium': (def, S) => { const r1 = D(def, S, 'b_fecl3', 't2'), r2 = D(def, S, 'b_kscn', 't3'), r3 = D(def, S, 'b_naoh', 't1'); if (!r1.handled || !r2.handled || !r3.handled) throw new Error('equil drop not handled'); const r = rec(def, S); if (!r.sum.includes('勒夏特列') || !O(S, 't1').data.precip) throw new Error('equil result wrong'); },
-  'phy-mech-spring': (def, S) => { const r0 = A(def, S, 'spring', 'zero'); if (!S.flags.zeroed) throw new Error('zero failed ' + (r0 && r0.msg)); for (let i = 0; i < 4; i++) { const d = D(def, S, 'weights', 'spring'); if (!d || !d.handled) throw new Error('hang ' + i + ' failed'); } if (O(S, 'spring').data.load !== 4) throw new Error('load not 4'); const r = rec(def, S); if (!r.sum.includes('24.5')) throw new Error('spring k wrong ' + r.sum); }
+  'phy-mech-spring': (def, S) => { const r0 = A(def, S, 'spring', 'zero'); if (!S.flags.zeroed) throw new Error('zero failed ' + (r0 && r0.msg)); for (let i = 0; i < 4; i++) { const d = D(def, S, 'weights', 'spring'); if (!d || !d.handled) throw new Error('hang ' + i + ' failed'); } if (O(S, 'spring').data.load !== 4) throw new Error('load not 4'); const r = rec(def, S); if (!r.sum.includes('24.5')) throw new Error('spring k wrong ' + r.sum); },
+  'chem-bench-titration': (def, S) => { const r0 = D(def, S, 'flask', 'stand'); if (!r0 || !r0.handled) throw new Error('flask place failed'); A(def, S, 'burette', 'check'); A(def, S, 'burette', 'zero'); const r1 = D(def, S, 'phenol', 'flask'); if (!r1 || !r1.handled) throw new Error('phenol drop failed'); A(def, S, 'burette', 'fast'); for (let i = 0; i < 4; i++) A(def, S, 'burette', 'slow'); const rh = A(def, S, 'burette', 'half'); if (!S.flags.endpoint || O(S, 'burette').data.reading !== 20.04) throw new Error('endpoint failed ' + (rh && rh.msg)); const r = rec(def, S); if (!r.sum.includes('0.1002') || !r.sum.includes('+0.2%')) throw new Error('titration result wrong ' + r.sum); },
+  'bio-prep-catalase': (def, S) => { const r0 = D(def, S, 't2', 'bath'); if (!r0 || !r0.handled || !O(S, 't2').hidden || !O(S, 'bath').data.running) throw new Error('t2 bath failed'); A(def, S, 't1', 'observe'); D(def, S, 'fe', 't3'); D(def, S, 'liver', 't4'); if (!O(S, 't3').data.gas || !O(S, 't4').data.gas) throw new Error('catalase gas not set'); const r = rec(def, S); if (!r.sum.includes('高效性')) throw new Error('catalase result wrong ' + r.sum); }
 };
 const solveFails = [];
 for (const def of K.list) {
@@ -267,6 +287,27 @@ const negFails = [];
     const r3 = A(def, S, 'spring', 'reset');
     if (O(S, 'spring').data.load !== 0) negFails.push('spring reset failed ' + (r3 && r3.msg));
   } catch (e) { negFails.push('spring negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-titration'), S = newState(def);
+    A(def, S, 'burette', 'check'); A(def, S, 'burette', 'zero'); D(def, S, 'phenol', 'flask');
+    const r1 = A(def, S, 'burette', 'fast');
+    if (!r1 || r1.tone !== 'warn' || S.flags.v !== 0) negFails.push('titration should reject drop before flask placed');
+    D(def, S, 'flask', 'stand');
+    const r2 = A(def, S, 'burette', 'half');
+    if (!r2 || r2.tone !== 'warn' || S.flags.endpoint) negFails.push('titration should reject half before 20 mL');
+    A(def, S, 'burette', 'fast');
+    if (S.flags.v !== 19) negFails.push('titration fast should stop at 19.00: ' + S.flags.v);
+  } catch (e) { negFails.push('titration negative: ' + e.message); }
+  try {
+    let def = K.get('bio-prep-catalase'), S = newState(def);
+    const r1 = D(def, S, 'liver', 't3');
+    if (!r1 || r1.tone !== 'warn' || S.flags.liver || O(S, 't3').data.gas) negFails.push('catalase should reject liver on tube 3');
+    const r2 = D(def, S, 'fe', 't3');
+    if (!r2 || !r2.handled || !S.flags.fe) negFails.push('catalase Fe on tube 3 should work');
+    D(def, S, 't2', 'bath');
+    const r3 = A(def, S, 'bath', 'takeOut');
+    if (!r3 || O(S, 't2').hidden || O(S, 'bath').data.running || !S.flags.t2heated) negFails.push('catalase takeOut failed ' + (r3 && r3.msg));
+  } catch (e) { negFails.push('catalase negative: ' + e.message); }
 })();
 console.log('NEG ' + JSON.stringify({ negFails }));
 if (negFails.length) process.exitCode = 1;

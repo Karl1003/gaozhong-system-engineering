@@ -78,6 +78,16 @@
     autoPhenomena(V.S).forEach(function (p) { if (!map[p.uid]) put(p.uid, p.text, p.tone); });
     return list;
   }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function logOp(S, msg, tone) {
+    if (!S || !msg) return;
+    if (!S.oplog) S.oplog = [];
+    var last = S.oplog[S.oplog.length - 1];
+    if (last && last.text === msg) return;
+    var d = new Date();
+    S.oplog.push({ time: pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()), text: String(msg), tone: tone || '' });
+    if (S.oplog.length > 60) S.oplog.shift();
+  }
   function snapshotForNotebook(r) {
     var subjName = V.api && typeof V.api.subjectName === 'function' ? call(V.api.subjectName, V.api, [], '') : '';
     return {
@@ -87,6 +97,7 @@
       steps: (V.task.steps || []).map(function (st) { return { text: st.text, done: !!call(st.done, null, [V.S], false) }; }),
       readouts: (call(V.task.readouts, V.task, [V.S], []) || []).map(function (x) { return { label: x.label, value: x.value }; }),
       phenomena: phenomenonList().map(function (p) { return p.text; }),
+      ops: (V.S.oplog || []).map(function (o) { return { time: o.time, text: o.text, tone: o.tone || '' }; }),
       conclusion: r ? { title: r.title || '', lines: r.lines || [] } : null
     };
   }
@@ -125,7 +136,7 @@
           '<div class="lbw-modal" id="lbwHelp"><div class="lbw-modal-card">' +
             '<h3>台面操作说明</h3><ul>' +
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
-              '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
+              '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器、锥形瓶→滴定台、滴瓶→锥形瓶/试管、试管→水浴锅）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
               '<li><b>反馈不丢：</b>每次操作的结果会留在底部步骤栏「最近操作」一行，直到你切换实验或重做；台面会亮起现象标签（如“暗红色加深”“产生气泡”“生成沉淀”）并闪一圈光，右栏「读数与现象」同步列出；道具放乱可点顶部「物件归位」。</li>' +
               '<li><b>点选操作：</b>在台面上单击物件，右栏显示名称、用途与当前可执行的动作；点动作按钮即可调节参数或执行一步操作。固定仪器（导轨、电源、开关、激光器、动镜等）也能点选。</li>' +
               '<li><b>看结果：</b>右栏「读数与现象」实时刷新；完成步骤后出现实验结论，点「记入记录本」会写进本子并自动翻开新的一页，在「我的记录」里可以补写反思与疑问，自动保存在本机，也可导出 Markdown/CSV。</li>' +
@@ -402,6 +413,12 @@
       if (s === 'beaker' || s === 'reagentBottle') return '转移溶液';
     }
     if (m === 'roundFlask') return '加入圆底烧瓶';
+    if (m === 'titrationStand' || m === 'burette') {
+      if (s === 'erlenmeyerFlask') return '放到滴定管下';
+    }
+    if (m === 'erlenmeyerFlask') {
+      if (s === 'dropperBottle') return '滴加酚酞指示剂';
+    }
     if (m === 'waterBath') return '放入水浴';
     if (m === 'incubator' && s === 'petriDish') return '放入培养箱';
     if (m === 'autoclave') return '放入灭菌锅';
@@ -469,7 +486,7 @@
     finish(res, o.uid);
   }
   function finish(res, pulseUid) {
-    if (res && res.msg) toast(res.msg, res.tone || '');
+    if (res && res.msg) { logOp(V.S, res.msg, res.tone || ''); toast(res.msg, res.tone || ''); }
     if (res && res.tone === 'ok' && res.handled !== false) {
       var pu = res.fxUid || pulseUid;
       if (pu && entry(pu)) V.pulse = { uid: pu, t0: Date.now() };
@@ -714,8 +731,8 @@
   function needsAnim() {
     if (V.pulse) return true;
     if (V.S && V.S.flags && V.S.flags.running) return true;
-    var os = (V.S && V.S.objs) || [];
-    for (var i = 0; i < os.length; i++) { var d = os[i].data; if (!d || os[i].hidden) continue; if (d.running || d.gas || d.bubbles || d.steam || d.boiling || d.flow || d.glowing) return true; }
+    var sec = (Date.now() % 100000) / 1000, os = (V.S && V.S.objs) || [];
+    for (var i = 0; i < os.length; i++) { var d = os[i].data; if (!d || os[i].hidden) continue; if (d.running || d.gas || d.bubbles || d.steam || d.boiling || d.flow || d.glowing) return true; if (d.dripAt != null && sec - d.dripAt < 1.2) return true; }
     return false;
   }
   function loop(ts) {
@@ -844,7 +861,8 @@
         result: V.task && V.S ? call(V.task.result, V.task, [V.S], null) : null,
         geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null, pose: V.pose ? { src: V.pose.src, dst: V.pose.dst, verb: V.pose.verb, deg: V.pose.deg, rx: +V.pose.rx.toFixed(1), rz: +V.pose.rz.toFixed(1) } : null, phenomena: V.phens.map(function (p) { return p.uid + ':' + p.text; }), pulse: V.pulse && (Date.now() - V.pulse.t0 < 800) ? V.pulse.uid : null },
         lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null,
-        notebook: { count: nb() ? nb().count() : 0, open: !!(nbv() && nbv().isOpen()), page: nbv() ? nbv().currentId() : null }
+        notebook: { count: nb() ? nb().count() : 0, open: !!(nbv() && nbv().isOpen()), page: nbv() ? nbv().currentId() : null },
+        ops: V.S && V.S.oplog ? V.S.oplog.length : 0
       };
     },
     project: function (uid) {

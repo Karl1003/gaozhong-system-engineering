@@ -25,6 +25,12 @@
     out.push(it(LED, [0.165, 0.098, 0.08], d.running ? [255, 112, 58] : [90, 48, 40], { emissive: d.running ? 1.5 : 0.4 }));
     if (d.running) {
       for (var s = 0; s < 5; s++) { var fr = ((tt * 0.24) + s * 0.21) % 1; out.push(it(C.sphere(0.018 + fr * 0.016, 8, 4), [-0.1 + s * 0.05, 0.2 + fr * 0.12, -0.02 + (s % 2) * 0.04], [242, 248, 250], { soft: true, alpha: (0.24 * (1 - fr)) })); }
+      if (d.bubbles) {
+        for (var bi = 0; bi < 2; bi++) for (var bj = 0; bj < 4; bj++) {
+          var fb = ((tt * 0.62) + bj * 0.26 + bi * 0.17) % 1;
+          out.push(it(C.sphere(0.0034 + (bj % 2) * 0.001, 6, 4), [-0.075 + bi * 0.1 + (bj - 1.5) * 0.004, 0.108 + fb * 0.07, -0.025], [242, 250, 252], { alpha: 0.78 - fb * 0.18, emissive: 1.05 }));
+        }
+      }
     }
     return out;
   }, [0, 0.25, 0.02]);

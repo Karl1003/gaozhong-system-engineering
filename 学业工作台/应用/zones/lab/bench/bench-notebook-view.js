@@ -3,7 +3,7 @@
   'use strict';
   var NB = root.LabBenchNotebook;
   if (!NB) return;
-  var V = { el: null, open: false, cur: null, armed: null, armedTimer: 0, opts: null };
+  var V = { el: null, open: false, cur: null, armed: null, armedTimer: 0, opts: null, filter: 'all' };
   function $(id) { return root.document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function toast(m, t) { if (V.opts && typeof V.opts.onToast === 'function') V.opts.onToast(m, t || ''); }
@@ -22,7 +22,13 @@
         '</div>' +
       '</div>' +
       '<div class="lbw-nb-book">' +
-        '<aside class="lbw-nb-index"><div class="lbw-nb-idx-h"><b>目录</b><span>新的在上面</span></div><div id="lbwNbList" class="lbw-nb-list"></div></aside>' +
+        '<aside class="lbw-nb-index"><div class="lbw-nb-idx-h"><b>目录</b><span>新的在上面</span></div>' +
+          '<div class="lbw-nb-filter" id="lbwNbFilter">' +
+            '<button type="button" data-nb-filter="all" class="on">全部</button>' +
+            '<button type="button" data-nb-filter="chem">化学</button>' +
+            '<button type="button" data-nb-filter="bio">生物</button>' +
+            '<button type="button" data-nb-filter="phy">物理</button>' +
+          '</div><div id="lbwNbList" class="lbw-nb-list"></div></aside>' +
         '<section class="lbw-nb-paper"><div class="lbw-nb-page" id="lbwNbPage"></div></section>' +
       '</div>';
     host.appendChild(o);
@@ -32,6 +38,8 @@
     return o;
   }
   function onClick(e) {
+    var fb = e.target.closest ? e.target.closest('[data-nb-filter]') : null;
+    if (fb) { V.filter = fb.getAttribute('data-nb-filter') || 'all'; renderList(); return; }
     var t = e.target.closest ? e.target.closest('[data-nb],[data-nb-page]') : null;
     if (!t) return;
     if (t.hasAttribute('data-nb-page')) { select(t.getAttribute('data-nb-page')); return; }
@@ -70,17 +78,22 @@
     V.cur = id; V.armed = null; refresh(); toTop();
   }
   function renderList() {
-    var list = NB.list(), total = list.length, html = '';
-    if (!total) html = '<p class="lbw-nb-empty-idx">还没有记录</p>';
-    list.forEach(function (e, i) {
+    var all = NB.list(), total = all.length, html = '', shown = 0, filter = V.filter || 'all';
+    all.forEach(function (e, i) {
+      if (filter !== 'all' && e.subject !== filter) return;
+      shown++;
       var no = total - i, on = e.id === V.cur;
       html += '<button type="button" class="lbw-nb-item' + (on ? ' on' : '') + '" data-nb-page="' + esc(e.id) + '">' +
         '<span class="no">P.' + (no < 10 ? '0' + no : no) + '</span>' +
         '<span class="mid"><b>' + esc(e.title) + '</b><i>' + esc(e.stationName || e.station) + ' · ' + esc(e.date) + ' ' + esc(e.time) + '</i></span>' +
         '<span class="dot s-' + esc(e.subject || 'x') + '"></span></button>';
     });
+    if (!total) html = '<p class="lbw-nb-empty-idx">还没有记录</p>';
+    else if (!shown) html = '<p class="lbw-nb-empty-idx">该学科还没有记录</p>';
     if ($('lbwNbList')) $('lbwNbList').innerHTML = html;
-    if ($('lbwNbSub')) $('lbwNbSub').textContent = '共 ' + total + ' 页 · 自动保存在本机';
+    var fbtns = V.el ? V.el.querySelectorAll('[data-nb-filter]') : [];
+    for (var fi = 0; fi < fbtns.length; fi++) fbtns[fi].classList.toggle('on', fbtns[fi].getAttribute('data-nb-filter') === filter);
+    if ($('lbwNbSub')) $('lbwNbSub').textContent = '共 ' + total + ' 页' + (filter !== 'all' ? ' · 筛选 ' + shown + ' 页' : '') + ' · 自动保存在本机';
     var dis = total === 0;
     ['export-md', 'export-csv'].forEach(function (k) { var b = V.el.querySelector('[data-nb="' + k + '"]'); if (b) b.disabled = dis; });
   }
@@ -103,6 +116,11 @@
     h += '<div class="lbw-nbp-sec"><h4>实验步骤 <span>' + done + '/' + (e.steps || []).length + ' 步完成</span></h4><ol class="lbw-nbp-steps">';
     (e.steps || []).forEach(function (s) { h += '<li class="' + (s.done ? 'ok' : '') + '"><i>' + (s.done ? '✓' : '') + '</i>' + esc(s.text) + '</li>'; });
     h += '</ol></div>';
+    if (e.ops && e.ops.length) {
+      h += '<div class="lbw-nbp-sec"><h4>操作记录 <span>自动记下的操作与现象变化</span></h4><ol class="lbw-nbp-ops">';
+      e.ops.forEach(function (o) { h += '<li class="' + (o.tone === 'warn' || o.tone === 'bad' ? 'warn' : '') + '"><time>' + esc(o.time || '') + '</time><span>' + esc(o.text) + '</span></li>'; });
+      h += '</ol></div>';
+    }
     h += '<div class="lbw-nbp-sec"><h4>现象与读数</h4>';
     if (e.phenomena && e.phenomena.length) h += '<div class="lbw-nbp-phen">' + e.phenomena.map(function (p) { return '<span>✦ ' + esc(p) + '</span>'; }).join('') + '</div>';
     if (e.readouts && e.readouts.length) h += '<div class="lbw-nbp-reads">' + e.readouts.map(function (r) { return '<div><span>' + esc(r.label) + '</span><b>' + esc(r.value) + '</b></div>'; }).join('') + '</div>';
@@ -137,7 +155,7 @@
     if (V.opts && typeof V.opts.onClose === 'function') V.opts.onClose();
   }
   root.LabBenchNotebookView = {
-    version: '1.0.0', ensure: ensure, open: open, close: close, isOpen: function () { return V.open; },
+    version: '1.1.0', ensure: ensure, open: open, close: close, isOpen: function () { return V.open; },
     currentId: function () { return V.cur; }, select: select, refresh: refresh, el: function () { return V.el; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

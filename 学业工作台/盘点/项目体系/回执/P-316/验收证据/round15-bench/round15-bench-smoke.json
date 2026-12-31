@@ -1,13 +1,13 @@
 {
-  "time": "2026-12-31T05:33:06.421Z",
+  "time": "2026-12-31T05:48:32.226Z",
   "checks": {
-    "页面加载 46 个物件模型 / 25 个配方 / 12 个分站环境": {
+    "页面加载 49 个物件模型 / 27 个配方 / 12 个分站环境": {
       "pass": true,
-      "detail": "{\"ready\":true,\"work\":true,\"models\":46,\"recipes\":25,\"env\":12}"
+      "detail": "{\"ready\":true,\"work\":true,\"models\":49,\"recipes\":27,\"env\":12}"
     },
-    "化学中央实验台：5 张实验卡（新增浓度对化学平衡的影响），环境 chem|bench": {
+    "化学中央实验台：6 张实验卡（含浓度对化学平衡与酸碱中和滴定），环境 chem|bench": {
       "pass": true,
-      "detail": "[\"chem-bench-mix\",\"chem-bench-electro\",\"chem-bench-plating\",\"chem-bench-waterbath\",\"chem-bench-equilibrium\"]"
+      "detail": "[\"chem-bench-mix\",\"chem-bench-electro\",\"chem-bench-plating\",\"chem-bench-waterbath\",\"chem-bench-equilibrium\",\"chem-bench-titration\"]"
     },
     "拖 FeCl₃ 瓶悬停②号试管：浮字“松手 · 滴入试管”，源瓶产生倾斜姿态（rx/rz 非零、pose.dst=t2）": {
       "pass": true,
@@ -82,8 +82,8 @@
     "boot": {
       "ready": true,
       "work": true,
-      "models": 46,
-      "recipes": 25,
+      "models": 49,
+      "recipes": 27,
       "env": 12
     }
   },

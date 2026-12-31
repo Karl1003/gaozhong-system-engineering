@@ -1,0 +1,104 @@
+{
+  "time": "2026-12-31T05:49:21.164Z",
+  "checks": {
+    "页面加载：49 个物件模型 / 27 个配方，记录本数据层 v1.1.0": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"work\":true,\"nb\":true,\"nbVer\":\"1.1.0\",\"models\":49,\"recipes\":27}"
+    },
+    "化学中央实验台：6 张实验卡含酸碱中和滴定，环境 chem|bench": {
+      "pass": true,
+      "detail": "[\"chem-bench-mix\",\"chem-bench-electro\",\"chem-bench-plating\",\"chem-bench-waterbath\",\"chem-bench-equilibrium\",\"chem-bench-titration\"]"
+    },
+    "滴定实验初始：滴定台/碱式滴定管/锥形瓶/酚酞就位，6 步首步为“锥形瓶拖到滴定台”": {
+      "pass": true,
+      "detail": "{\"task\":\"chem-bench-titration\",\"objs\":[\"stand\",\"burette\",\"flask\",\"phenol\"],\"reads\":\"初读数\\n未调零\\n碱式滴定管读数\\n—\\n消耗 NaOH 标准液\\n—\\n锥形瓶溶液颜色\\n无色（未加酚酞）\\nc(HCl)\\n—\\n计算式\\nc(HCl) = c(NaOH)·V(NaOH) / V(HCl)\",\"hint\":\"把锥形瓶拖到滴定台上（滴定管尖嘴下方）\",\"dots\":6}"
+    },
+    "拖锥形瓶到滴定台：锥形瓶吸附到滴定管下方、第 1 步完成、最近操作记录就位提示": {
+      "pass": true,
+      "detail": "{\"flask\":{\"uid\":\"flask\",\"label\":\"锥形瓶（盐酸）\",\"x\":-0.34,\"z\":-0.04,\"fixed\":false},\"steps\":[true,false,false,false,false,false],\"last\":\"把锥形瓶放到滴定台上，瓶口正对碱式滴定管尖嘴下方；底座白瓷板便于观察颜色变化。\",\"chips\":0}"
+    },
+    "跳步拦截：未检查润洗/调零就点滴定，提示先检查并记入操作记录，不推进步骤": {
+      "pass": true,
+      "detail": "{\"step1\":false,\"last\":\"先检查碱式滴定管是否漏液，并用标准液润洗 2–3 次。\",\"toast\":\"先检查碱式滴定管是否漏液，并用标准液润洗 2–3 次。\",\"ops\":2}"
+    },
+    "检查润洗并装液排气调零：初读数 0.00 mL、第 3 步完成": {
+      "pass": true,
+      "detail": "\"初读数\\n0.00 mL\\n碱式滴定管读数\\n0.00 mL\\n消耗 NaOH 标准液\\n0.00 mL\\n锥形瓶溶液颜色\\n无色（未加酚酞）\\nc(HCl)\\n—\\n计算式\\nc(HCl) = c(NaOH)·V(NaOH) / V(HCl)\""
+    },
+    "拖酚酞滴瓶到锥形瓶：滴加 2 滴酚酞，第 4 步完成、溶液仍无色": {
+      "pass": true,
+      "detail": "{\"step3\":true,\"tag\":[\"滴定台 · 锥形瓶已就位\",\"锥形瓶（盐酸） · 已加酚酞 · 无色\",\"酚酞指示剂 · 已滴 2 滴\"],\"reads\":\"初读数\\n0.00 mL\\n碱式滴定管读数\\n0.00 mL\\n消耗 NaOH 标准液\\n0.00 mL\\n锥形瓶溶液颜色\\n无色\\nc(HCl)\\n—\\n计算式\\nc(HCl) = c(NaOH)·V(NaOH) / V(HCl)\"}"
+    },
+    "逐滴加入至 19.00 mL：出现“仍为无色·接近终点”浮签与读数 19.00 mL": {
+      "pass": true,
+      "detail": "{\"chips\":[\"✦ 仍为无色 · 接近终点（19.00 mL）\",\"✦ 读数 19.00 mL\"],\"reads\":\"✦\\n仍为无色 · 接近终点（19.00 mL）\\n✦\\n读数 19.00 mL\\n初读数\\n0.00 mL\\n碱式滴定管读数\\n19.00 mL\\n消耗 NaOH 标准液\\n19.00 mL\\n锥形瓶溶液颜色\\n无色\\nc(HCl)\\n—\\n计算式\\nc(HCl) = c(NaOH)·V(NaOH) / V(HCl)\",\"last\":\"逐滴加入 NaOH 并不断振荡锥形瓶：滴定管读数 19.00 mL，溶液仍为无色。已接近终点，改为缓慢逐滴加入。\"}"
+    },
+    "缓慢逐滴加至 20.00 mL：仍无色、提示改用半滴、尚未到终点": {
+      "pass": true,
+      "detail": "{\"chips\":[\"✦ 仍为无色 · 接近终点（20.00 mL）\",\"✦ 读数 20.00 mL\"],\"last\":\"缓慢逐滴加入至 20.00 mL，溶液仍为无色；改用半滴加入，观察局部浅粉红色是否振荡后褪去。\",\"step4\":false}"
+    },
+    "半滴加入至 20.04 mL：溶液浅粉红、气泡/终点现象浮签、步骤 1–5 全完成、结论给出 c(HCl)=0.1002 mol/L 与 +0.2%": {
+      "pass": true,
+      "detail": "{\"chips\":[\"✦ 溶液变浅粉红色 · 30 s 不褪色（滴定终点）\",\"✦ 尖嘴无气泡 · 终点读数 20.04 mL\"],\"pulse\":\"flask\",\"ops\":11}"
+    },
+    "滴定记入记录本：自动翻开第 1 页，含自动操作时间线（≥6 条、含半滴加入与浅粉红）、4 个学科筛选按钮": {
+      "pass": true,
+      "detail": "{\"opsItems\":11,\"filters\":4,\"badge\":\"1\",\"title\":\"酸碱中和滴定（0.1000 mol/L NaOH 滴定盐酸）\"}"
+    },
+    "学科筛选：切“生物”显示该学科暂无记录，切“化学”只剩 1 条且副标题显示筛选 1 页，切回“全部”恢复": {
+      "pass": true,
+      "detail": "{\"bio\":{\"items\":0,\"empty\":\"该学科还没有记录\",\"sub\":\"共 1 页 · 筛选 0 页 · 自动保存在本机\"},\"chem\":{\"items\":1,\"on\":\"on\",\"sub\":\"共 1 页 · 筛选 1 页 · 自动保存在本机\"},\"itemsAll\":1}"
+    },
+    "生物准备室：4 张实验卡含过氧化氢不同条件分解，环境 bio|prep": {
+      "pass": true,
+      "detail": "[\"bio-prep-slide\",\"bio-prep-pcr\",\"bio-prep-gel\",\"bio-prep-catalase\"]"
+    },
+    "过氧化氢实验初始：四孔试管架 4 支试管、水浴锅、FeCl₃ 与肝脏研磨液滴瓶就位，5 步": {
+      "pass": true,
+      "detail": "{\"objs\":[\"rack\",\"t1\",\"t2\",\"t3\",\"t4\",\"bath\",\"fe\",\"liver\"],\"hint\":\"把 2 号试管放入 90℃ 恒温水浴锅加热\",\"chips\":0,\"dots\":5}"
+    },
+    "拖 2 号试管入 90℃ 水浴：试管收入水浴锅、水浴锅脉冲、出现“2号受热：少量气泡”浮签": {
+      "pass": true,
+      "detail": "{\"steps\":[true,false,false,false,false],\"phen\":[\"bath:2号受热：产生少量气泡\"],\"tag\":[\"恒温水浴锅（90℃） · 90℃ · 2 号在浴\"]}"
+    },
+    "常温对照 + FeCl₃ + 肝脏研磨液：4 支试管与对照共 5 个现象浮签，结论“4号＞3号＞2号＞1号 / 酶具有高效性”": {
+      "pass": true,
+      "detail": "{\"chips\":[\"✦ 2号受热：产生少量气泡\",\"✦ 几乎无气泡（常温对照）\",\"✦ 产生较多气泡 · FeCl₃ 催化\",\"✦ 产生大量气泡 · 酶催化效率更高\",\"✦ 气泡速率：4号＞3号＞2号＞1号\"],\"steps\":[true,true,true,true,false]}"
+    },
+    "过氧化氢实验记入记录本：自动翻开第 2 页（P.02），自动带出 4 分钟操作时间线": {
+      "pass": true,
+      "detail": "{\"count\":2,\"title\":\"比较过氧化氢在不同条件下的分解\",\"badge\":\"2\"}"
+    },
+    "记录本切“生物”筛选：只显示 P.02 过氧化氢实验，页码保持全局编号，副标题显示筛选 1 页": {
+      "pass": true,
+      "detail": "{\"items\":1,\"no\":\"P.02\",\"title\":\"比较过氧化氢在不同条件下的分解\",\"sub\":\"共 2 页 · 筛选 1 页 · 自动保存在本机\",\"bioOn\":true}"
+    },
+    "移动端 390×844 记录本：书页不超出视口、无横向溢出、筛选条与目录横排可见": {
+      "pass": true,
+      "detail": "{\"vw\":390,\"bookW\":382,\"left\":4,\"paperOverflow\":0,\"listDir\":\"row\",\"filterH\":23,\"filterBtn\":4}"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "实拍脚本记录 8 张过程截图": {
+      "pass": true,
+      "detail": "01-titration-start.png, 02-titration-near-endpoint.png, 03-titration-endpoint.png, 04-notebook-titration-page.png, 05-notebook-ops-timeline.png, 06-catalase-start.png, 07-catalase-phenomena.png, 08-notebook-mobile-filter.png"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "work": true,
+      "nb": true,
+      "nbVer": "1.1.0",
+      "models": 49,
+      "recipes": 27
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "jsErrorCount": 0,
+  "pass": 21,
+  "total": 21
+}

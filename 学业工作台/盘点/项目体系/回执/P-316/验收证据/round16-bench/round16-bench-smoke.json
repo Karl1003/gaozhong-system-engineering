@@ -1,9 +1,9 @@
 {
-  "time": "2026-12-31T05:33:54.521Z",
+  "time": "2026-12-31T05:48:04.040Z",
   "checks": {
-    "页面加载：记录本数据层与视图已注入，46 模型 / 25 配方不变": {
+    "页面加载：记录本数据层与视图已注入，49 模型 / 27 配方": {
       "pass": true,
-      "detail": "{\"ready\":true,\"work\":true,\"nb\":true,\"nbv\":true,\"models\":46,\"recipes\":25}"
+      "detail": "{\"ready\":true,\"work\":true,\"nb\":true,\"nbv\":true,\"models\":49,\"recipes\":27}"
     },
     "布局整理：移除左上角浮层，步骤栏出现 4 个进度点（首个为当前步），顶栏出现记录本入口计数 0": {
       "pass": true,
@@ -27,7 +27,7 @@
     },
     "“我的记录”输入后自动保存：数据层与 localStorage 同步写入，状态显示已自动保存": {
       "pass": true,
-      "detail": "{\"saved\":\"已自动保存 13:34\",\"rawHas\":true}"
+      "detail": "{\"saved\":\"已自动保存 13:48\",\"rawHas\":true}"
     },
     "点「合上本子」关闭记录本，返回台面且未离开实验台": {
       "pass": true,
@@ -88,8 +88,8 @@
       "work": true,
       "nb": true,
       "nbv": true,
-      "models": 46,
-      "recipes": 25
+      "models": 49,
+      "recipes": 27
     }
   },
   "errors": [],

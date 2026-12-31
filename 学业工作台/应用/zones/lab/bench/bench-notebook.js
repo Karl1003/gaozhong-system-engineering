@@ -22,6 +22,7 @@
     };
   }
   function normSteps(a) { return (a || []).map(function (s) { return { text: String(s.text || ''), done: !!s.done }; }); }
+  function normOps(a) { return (a || []).map(function (o) { return { time: String(o.time || ''), text: String(o.text || ''), tone: String(o.tone || '') }; }).filter(function (o) { return o.text; }); }
   function add(rec) {
     rec = rec || {};
     var list = read(), now = new Date(), iso = now.toISOString();
@@ -31,7 +32,8 @@
       subject: rec.subject || '', subjectName: rec.subjectName || '', station: rec.station || '', stationName: rec.stationName || '',
       taskId: rec.taskId || '', title: rec.title || '未命名实验', goal: rec.goal || '',
       steps: normSteps(rec.steps), readouts: (rec.readouts || []).map(function (r) { return { label: String(r.label || ''), value: String(r.value == null ? '' : r.value) }; }),
-      phenomena: (rec.phenomena || []).map(String), conclusion: rec.conclusion ? { title: String(rec.conclusion.title || ''), lines: (rec.conclusion.lines || []).map(String) } : null,
+      phenomena: (rec.phenomena || []).map(String), ops: normOps(rec.ops),
+      conclusion: rec.conclusion ? { title: String(rec.conclusion.title || ''), lines: (rec.conclusion.lines || []).map(String) } : null,
       note: rec.note ? String(rec.note) : '', source: rec.source || 'LabBenchWork'
     };
     list.unshift(entry); write(list); return entry;
@@ -59,6 +61,11 @@
         e.steps.forEach(function (s) { out.push('- [' + (s.done ? 'x' : ' ') + '] ' + s.text); });
         out.push('');
       }
+      if (e.ops && e.ops.length) {
+        out.push('### 操作记录');
+        e.ops.forEach(function (o) { out.push('- ' + (o.time ? o.time + ' ' : '') + o.text); });
+        out.push('');
+      }
       if (e.phenomena && e.phenomena.length) {
         out.push('### 现象与读数');
         e.phenomena.forEach(function (p) { out.push('- 现象：' + p); });
@@ -77,11 +84,12 @@
     return out.join('\n');
   }
   function csv(entries) {
-    var list = entries || read(), rows = [['页码', '日期', '时间', '学科', '工位', '实验', '步骤完成', '现象', '结论', '我的记录']];
+    var list = entries || read(), rows = [['页码', '日期', '时间', '学科', '工位', '实验', '步骤完成', '现象', '结论', '操作记录', '我的记录']];
     list.slice().reverse().forEach(function (e, i) {
       var done = (e.steps || []).filter(function (s) { return s.done; }).length;
       rows.push([String(i + 1), e.date, e.time, e.subjectName || e.subject, e.stationName || e.station, e.title, done + '/' + (e.steps || []).length,
-        (e.phenomena || []).join('；'), e.conclusion ? (e.conclusion.title + ' ' + (e.conclusion.lines || []).join(' ')) : '', e.note || '']);
+        (e.phenomena || []).join('；'), e.conclusion ? (e.conclusion.title + ' ' + (e.conclusion.lines || []).join(' ')) : '',
+        (e.ops || []).map(function (o) { return (o.time ? o.time + ' ' : '') + o.text; }).join(' | '), e.note || '']);
     });
     return rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
   }
@@ -95,7 +103,7 @@
     } catch (e) { return false; }
   }
   root.LabBenchNotebook = {
-    version: '1.0.0', key: KEY,
+    version: '1.1.0', key: KEY,
     list: read, get: get, add: add, updateNote: updateNote, remove: remove, clear: clear, count: count,
     markdown: markdown, csv: csv, download: download, fmt: fmt
   };

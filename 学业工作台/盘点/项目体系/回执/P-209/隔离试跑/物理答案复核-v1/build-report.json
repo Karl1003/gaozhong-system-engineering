@@ -1,0 +1,69 @@
+{
+  "schema": "p209-physics-verify-build/v1",
+  "date": "2026-12-31",
+  "originalSha256": "f507f08c7af2a5cf7f271773af7997ebffcef27ee435993aa2b45156c07978a8",
+  "count": 15,
+  "answerKeys": [
+    {
+      "n": 1,
+      "answer": "D"
+    },
+    {
+      "n": 2,
+      "answer": "C"
+    },
+    {
+      "n": 3,
+      "answer": "B"
+    },
+    {
+      "n": 4,
+      "answer": "C"
+    },
+    {
+      "n": 5,
+      "answer": "C"
+    },
+    {
+      "n": 6,
+      "answer": "B"
+    },
+    {
+      "n": 7,
+      "answer": "B"
+    },
+    {
+      "n": 8,
+      "answer": "AC"
+    },
+    {
+      "n": 9,
+      "answer": "BD"
+    },
+    {
+      "n": 10,
+      "answer": "AD"
+    },
+    {
+      "n": 11,
+      "answer": "（1）0.500（2）$\\rho=\\dfrac{\\pi Ud^2}{4IL}$（3）$6.4\\times10^{-6}$（4）无"
+    },
+    {
+      "n": 12,
+      "answer": "（1）平衡摩擦力（补偿阻力，使小车沿导轨下滑时合外力为零）（2）$a=\\dfrac{2nm_0g}{m+20m_0}$（3）$a=\\dfrac{d^2}{2s}\\left(\\dfrac{1}{t_2^2}-\\dfrac{1}{t_1^2}\\right)$（4）正比（5）B"
+    },
+    {
+      "n": 13,
+      "answer": "（1）沿 $x$ 轴负方向传播，$\\lambda=12\\,\\mathrm{m}$，$T=6\\,\\mathrm{s}$（2）4 s"
+    },
+    {
+      "n": 14,
+      "answer": "（1）$\\sqrt{\\dfrac{25Eqr}{6m}}$（2）$\\sqrt{\\dfrac{8Em}{3qr}}$（3）$(0,-r)$"
+    },
+    {
+      "n": 15,
+      "answer": "（1）$\\sqrt{2gh}$（2）$I=\\dfrac{2km\\sqrt{2gh}}{1+k}$，方向水平向右（与甲碰前速度同向）（3）当 $0<k\\le1$ 时 $k^3+3k^2+35k-31>0$；当 $1<k<3$ 时 $3k^3+k^2+25k-37<0$；当 $k>3$ 时 $k^3-21k^2+19k-23>0$"
+    }
+  ],
+  "outputSha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903"
+}

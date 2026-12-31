@@ -5,7 +5,7 @@
   var BODY = C.cylinder(0.025, 0.025, 0.16, 14, true), BOT = C.sphere(0.025, 14, 7), RIM = C.cylinder(0.029, 0.027, 0.008, 14, true);
   var LIQ_BOT = C.sphere(0.02, 12, 6);
   var SEGS = [0.03, 0.06, 0.09, 0.12].map(function (h) { return { h: h, mesh: C.cylinder(0.019, 0.019, h, 12, true) }; });
-  var MARK = C.box(0.014, 0.002, 0.002), GLOSS = C.box(0.006, 0.12, 0.003), DOT = C.sphere(0.005, 6, 4), BUB = C.sphere(0.0035, 6, 4);
+  var MARK = C.box(0.014, 0.002, 0.002), GLOSS = C.box(0.006, 0.12, 0.003), DOT = C.sphere(0.005, 6, 4), BUB = C.sphere(0.0035, 6, 4), SED = C.cylinder(0.0215, 0.0175, 0.016, 12, true);
   M.add('testTube', '试管', '玻璃试管：用于少量试剂的反应与比色（如浓度对化学平衡的影响）。可放在试管架上；加热时须用试管夹并先均匀预热，管口不能对着人。', [0.075, 0.23, 0.075], function (d, t) {
     d = d || {};
     var out = [], glass = [196, 226, 236], lvl = Math.max(0, Math.min(1, d.level == null ? 0.4 : d.level));
@@ -43,9 +43,10 @@
     }
     if (d.precip) {
       var pc = Array.isArray(d.precip) ? d.precip : [156, 84, 52];
-      out.push(it(DOT, [0.006, 0.018, 0.004], pc, {}));
-      out.push(it(DOT, [-0.008, 0.017, -0.003], pc, {}));
-      out.push(it(DOT, [0.002, 0.02, -0.009], pc, {}));
+      out.push(it(SED, [0, 0.014, 0], pc, { alpha: 0.88, spec: 0.12 }));
+      out.push(it(DOT, [0.006, 0.026, 0.004], pc, {}));
+      out.push(it(DOT, [-0.008, 0.025, -0.003], pc, {}));
+      out.push(it(DOT, [0.002, 0.028, -0.009], pc, {}));
     }
     if (d.gas) {
       var tt = t || 0;

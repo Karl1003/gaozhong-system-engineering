@@ -13,7 +13,7 @@ const sb = { window: {} }; sb.window.window = sb.window; vm.createContext(sb);
 ['full-lab-fp-data.js', 'full-lab-data.js', 'full-lab-physics.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(APP, f), 'utf8'), sb, { filename: f }));
 const FD = sb.window.FullLabFPData, D = sb.window.FullLabData;
 assert(FD && D && sb.window.FullLabPhysics, '应用数据未加载：' + APP);
-for (const f of ['fulllab-3d-core.js', 'fulllab-3d-physics.js', 'fulllab-3d-notes.js', 'fulllab-3d-vessels.js', 'fulllab-3d-curriculum.js', 'fulllab-3d-world.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sb, { filename: f });
+for (const f of ['fulllab-3d-core.js', 'fulllab-3d-physics.js', 'fulllab-3d-notes.js', 'fulllab-3d-vessels.js', 'fulllab-3d-chem.js', 'fulllab-3d-curriculum.js', 'fulllab-3d-world.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sb, { filename: f });
 const C = sb.window.FullLab3DCore, P = sb.window.FullLab3DPhysics, N = sb.window.FullLab3DNotes, WD = sb.window.FullLab3DWorld, CUR = sb.window.FullLab3DCurriculum;
 
 /* ---------- 1. 内核 ---------- */
@@ -142,7 +142,7 @@ test('第十二轮针对性设计：玻璃隔断分格立柱/门禁读卡器/出
   assert(hasC('bio', '86,94,102') && hasC('bio', '216,184,48'), '生:玻片柜/生物危害桶');
   assert(hasC('phy', '48,56,66') && hasC('phy', '56,64,74'), '物:光学器件柜/电学器材柜');
   WD.SUBJECTS.forEach(s => assert(hasC(s, '226,234,234', it => it.wall) && hasC(s, '150,164,172', it => it.wall), s + ' 边台瓷砖背板'));
-  assert(WD.version === '1.6.0', 'world version ' + WD.version);
+  assert(WD.version === '1.7.0', 'world version ' + WD.version);
   return '门禁×9 / 灭火器×3 / 分格立柱 / 推车/干燥器/玻片柜/生物危害桶/光学柜/电学柜 / 瓷砖背板×3';
 });
 
@@ -302,11 +302,29 @@ test('试剂库与墙架：货架每层真瓶成排、墙架带挡杆/立柱/前
   const oldChem = worlds.chem.items.some(i => i.color && i.color.join() === '212,220,226' && i.pos[1] > 0.8 && i.pos[1] < 1.0); assert(!oldChem, '旧洗瓶圆柱仍在');
   return '试剂库 ' + w.items.length + ' 件 / 墙架 ' + sw.items.length + ' 件';
 });
-test('三科世界瓶罐面数预算与合法性：chem<17000 / bio<16000 / phy<10000，全物件无 NaN', () => {
+test('三科世界瓶罐与化学器材面数预算与合法性：chem<19000 / bio<16000 / phy<10000，全物件无 NaN', () => {
   const faces = s => worlds[s].items.reduce((a, i) => a + i.mesh.faces.length, 0), out = {};
   WD.SUBJECTS.forEach(s => { assert(worlds[s].items.every(i => i.pos.every(Number.isFinite) && i.color), s + ' 物件非法'); out[s] = faces(s); });
-  assert(out.chem < 17000 && out.chem > 13000, 'chem ' + out.chem); assert(out.bio < 16000 && out.bio > 11000, 'bio ' + out.bio); assert(out.phy < 10000, 'phy ' + out.phy);
+  assert(out.chem < 19000 && out.chem > 13000, 'chem ' + out.chem); assert(out.bio < 16000 && out.bio > 11000, 'bio ' + out.bio); assert(out.phy < 10000, 'phy ' + out.phy);
   return 'chem ' + out.chem + ' / bio ' + out.bio + ' / phy ' + out.phy + ' 面';
+});
+
+/* ---------- 22. 化学专属器材（fulllab-3d-chem） ---------- */
+test('化学专属器材：7 类旋转成型器皿、标准出处与面数合法', () => {
+  const CD = sb.window.FullLab3DChem; assert(CD && CD.version === '1.0.0', '化学器材模块未加载');
+  assert(CD.kinds.length === 7 && CD.kinds.join() === 'beaker,conical,roundFlask,cylinder,testTube,funnel,evapDish', CD.kinds.join());
+  assert(/GB\/T 28211/.test(CD.standards.glassware) && /GB\/T 24464/.test(CD.standards.conical) && /GB\/T 21298/.test(CD.standards.testTube), '标准出处缺失');
+  const obs = [CD.makeBeaker(0.05, 0.112, 0.5, [190, 222, 236], 10), CD.makeConical(0.041, 0.136, 0.45, null, 9), CD.makeRoundFlask(0.039, 0.35, null, 9), CD.makeCylinder(0.015, 0.255, 0.42, null, 9), CD.makeTestTube(0.009, 0.15, 0.45, null, 7), CD.makeFunnel(0.036, 0.105, 9), CD.makeEvapDish(0.046, 0.03, 9)];
+  let faces = 0; obs.forEach((o, i) => { assert(o.parts.length >= 2, 'parts ' + i + ' ' + o.parts.length); o.parts.forEach(p => { assert(p.mesh && p.mesh.faces.length > 0, '空网格 ' + i); p.mesh.verts.forEach(v => assert(v.every(Number.isFinite), 'NaN ' + i)); faces += p.mesh.faces.length; }); });
+  const w = { items: [] }; CD.addBenchSet(w, { cx: 0, T: 0.85, cz: 0, pick: 'bench' }); assert(w.items.length > 80 && w.items.every(i => i.pos.every(Number.isFinite)), 'bench set ' + w.items.length);
+  return '7 类 / ' + faces + ' 面 / 台面套件 ' + w.items.length + ' 件';
+});
+test('化学世界接入：球棍模型、漏斗滤纸、滴定管与烧杯刻度进入化学工位', () => {
+  const CD = sb.window.FullLab3DChem, chem = worlds.chem, bench = chem.stations.find(s => s.kind === 'bench'), hood = chem.stations.find(s => s.kind === 'hood');
+  assert(chem.items.some(i => Math.abs(i.pos[0] - bench.x) < bench.hx && Math.abs(i.pos[2] - bench.z) < bench.hy && i.color.join() === '206,56,48'), '球棍模型氧原子缺失');
+  assert(chem.items.some(i => i.pick === hood.id && i.color.join() === '238,238,230'), '通风柜漏斗滤纸缺失');
+  assert(chem.items.some(i => i.pick === bench.id + '.beakerA' && i.color.join() === '226,238,244'), '化学烧杯刻度/杯口未升级');
+  return '球棍模型/滤纸/烧杯刻度/双管滴定台已接入';
 });
 
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');

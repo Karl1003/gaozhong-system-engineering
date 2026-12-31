@@ -1,9 +1,9 @@
 
 
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./fulllab-3d-core.js'), require('./fulllab-3d-vessels.js'));
-  else root.FullLab3DWorld = factory(root.FullLab3DCore, root.FullLab3DVessels);
-})(typeof window !== 'undefined' ? window : this, function (C, V) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./fulllab-3d-core.js'), require('./fulllab-3d-vessels.js'), require('./fulllab-3d-chem.js'));
+  else root.FullLab3DWorld = factory(root.FullLab3DCore, root.FullLab3DVessels, root.FullLab3DChem);
+})(typeof window !== 'undefined' ? window : this, function (C, V, CH) {
   'use strict';
   var WALL_H = 3.0, TABLE_H = 0.85, PLAYER_R = 0.30;
   
@@ -443,7 +443,8 @@
     function DB(lx, ly, lz, wd, h, dp, color, o) { return Dec(C.box(wd, h, dp), lx, ly, lz, color, o); }
     function DC(lx, ly, lz, r1, r2, h, color, o, n) { return Dec(C.cylinder(r1, r2, h, n || 10), lx, ly, lz, color, o); }
     function beaker(lx, lz, key, pickId, color) {
-      Cy2(lx, TABLE_H + 0.055, lz, 0.05, 0.05, 0.11, PAL.glass, { alpha: 0.42, double: true, pick: st.id + '.' + pickId, lod: 1, spec: 0.5 }, 12);
+      if (CH && subject === 'chem') CH.beakerShell(w, cx + lx, TABLE_H, cz + lz, st.id + '.' + pickId);
+      else Cy2(lx, TABLE_H + 0.055, lz, 0.05, 0.05, 0.11, PAL.glass, { alpha: 0.42, double: true, pick: st.id + '.' + pickId, lod: 1, spec: 0.5 }, 12);
       d.liquids[key] = Cy2(lx, TABLE_H + 0.03, lz, 0.046, 0.046, 0.06, color || [200, 226, 238], { dyn: true, lod: 1 }, 12);
     }
     var k = st.kind, T = TABLE_H;
@@ -462,18 +463,8 @@
       B(0.5, T + 0.05, 0.08, 0.008, 0.22, 0.008, PAL.glass, { rot: [0, 0, 38], pick: st.id + '.rod', lod: 1 });
       Cy2(0.82, T + 0.04, -0.05, 0.04, 0.04, 0.08, [90, 120, 160], { pick: st.id + '.burner' }, 10); Cy2(0.82, T + 0.1, -0.05, 0.016, 0.0, 0.05, [255, 170, 60], { emissive: 1, lod: 1 }, 6);
       
-      B(0.74, T + 0.02, -0.2, 0.2, 0.02, 0.14, [56, 62, 70], { pick: st.id + '.rod' });
-      Cy2(0.74, T + 0.27, -0.2, 0.012, 0.012, 0.48, PAL.metal, { pick: st.id + '.rod', spec: 0.5, lod: 1 }, 8);
-      B(0.65, T + 0.38, -0.2, 0.13, 0.014, 0.014, [62, 68, 78], { pick: st.id + '.rod', lod: 1 });
-      B(-0.36, T + 0.02, 0.27, 0.3, 0.032, 0.11, [112, 88, 62], { pick: st.id + '.beakerB' });
-      [[-0.45, [200, 226, 238]], [-0.36, [214, 226, 236]], [-0.27, [190, 220, 232]]].forEach(function (t) { Cy2(t[0], T + 0.1, 0.27, 0.017, 0.017, 0.14, t[1], { alpha: 0.5, double: true, pick: st.id + '.beakerB', spec: 0.45, lod: 1 }, 8); });
-      
       if (V) V.addStationSet(w, cx, T, cz, 'bench', st.id);
-      DB(0.42, T + 0.008, -0.3, 0.23, 0.016, 0.15, [56, 62, 70], { lod: 1 }); DC(0.51, T + 0.2, -0.3, 0.009, 0.009, 0.4, PAL.metal, { spec: 0.5, lod: 1 }, 8); DB(0.4, T + 0.33, -0.3, 0.19, 0.012, 0.012, [62, 68, 78], { lod: 1 });
-      [[0.33, [70, 122, 196]], [0.39, [176, 96, 36]]].forEach(function (br) { DC(br[0], T + 0.2, -0.3, 0.011, 0.011, 0.34, PAL.glass, { alpha: 0.5, double: true, spec: 0.55, lod: 1 }, 8); DC(br[0], T + 0.04, -0.3, 0.012, 0.012, 0.022, [70, 78, 90], { lod: 1 }, 8); DC(br[0], T + 0.092, -0.3, 0.002, 0.002, 0.045, br[1], { lod: 1 }, 5); });
-      DC(-0.02, T + 0.035, -0.16, 0.06, 0.014, 0.06, PAL.glass, { alpha: 0.35, double: true, spec: 0.45, lod: 1 }, 10); DC(-0.02, T + 0.006, -0.16, 0.05, 0.05, 0.022, PAL.glass, { alpha: 0.3, double: true, lod: 1 }, 10);
-      [[-0.08, 0.02, 0.02, [40, 44, 52]], [-0.02, 0.02, 0.02, [205, 58, 50]], [0.04, 0.02, 0.02, [205, 58, 50]], [-0.02, 0.065, 0.02, [52, 64, 82]], [-0.02, 0.11, 0.02, [228, 230, 232]]].forEach(function (ba) { A(C.sphere(ba[2], 7, 4), ba[0], T + ba[1] + 0.01, 0.27, ba[3], { lod: 1 }); });
-      DB(-0.02, T + 0.04, 0.27, 0.008, 0.07, 0.008, [190, 198, 206], { lod: 1 }); DB(-0.05, T + 0.075, 0.27, 0.06, 0.008, 0.008, [190, 198, 206], { rot: [0, 0, 28], lod: 1 });
+      if (CH) CH.addBenchSet(w, { cx: cx, T: T, cz: cz, pick: st.id });
       
       Cy2(-0.82, T + 0.06, -0.28, 0.058, 0.058, 0.11, PAL.glass, { alpha: 0.42, double: true, pick: st.id + '.electro', lod: 1, spec: 0.5 }, 12);
       Cy2(-0.82, T + 0.034, -0.28, 0.052, 0.052, 0.052, [206, 226, 236], { alpha: 0.72, pick: null, lod: 1 }, 12);
@@ -527,6 +518,7 @@
         DC(0.73, 1.22, -0.08, 0.012, 0.012, 0.42, PAL.glass, { alpha: 0.48, double: true, pick: st.id + '.ester', lod: 1, rot: [0, 0, -35] }, 8);
         DC(0.74, 0.965, 0.02, 0.04, 0.04, 0.09, PAL.glass, { alpha: 0.4, double: true, pick: st.id + '.ester', lod: 1 }, 10);
         DC(0.74, 0.945, 0.02, 0.036, 0.036, 0.045, [206, 226, 236], { alpha: 0.62, pick: null, lod: 1 }, 10);
+        if (CH) CH.addHoodSet(w, { cx: cx, T: 0.92, cz: cz, pick: st.id });
       } else {
         
         B(0, 0.93, hy + 0.008, hx * 2 - 0.2, 0.055, 0.02, [62, 72, 84], { pick: st.id + '.cabinet', lod: 1 });
@@ -779,5 +771,5 @@
   }
   function hitAny(w, x, z, r) { for (var i = 0; i < w.colliders.length; i++) { var c = w.colliders[i]; if (x + r > c.min[0] && x - r < c.max[0] && z + r > c.min[2] && z - r < c.max[2]) return true; } return false; }
   function inside(w, x, z, r) { return !hitAny(w, x, z, r == null ? 0.001 : r); }
-  return { version: '1.6.0', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, LABS: LABS, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
+  return { version: '1.7.0', WALL_H: WALL_H, TABLE_H: TABLE_H, PLAYER_R: PLAYER_R, SUBJECTS: SUBJECTS, SCENE: SCENE, LABS: LABS, TERMINAL: TERMINAL, sceneOf: sceneOf, build: build, setVisual: setVisual, move: move, hitAny: hitAny, inside: inside };
 });

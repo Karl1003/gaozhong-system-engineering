@@ -1,0 +1,129 @@
+{
+  "time": "2026-12-31T11:41:31.763Z",
+  "checks": {
+    "化学器皿模块 v1.0.0（7 类）与 3D 世界 v1.7.0 随页加载，30 配方含铁及其化合物 9 步": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"chem\":true,\"cv\":\"1.0.0\",\"kinds\":[\"beaker\",\"conical\",\"roundFlask\",\"cylinder\",\"testTube\",\"funnel\",\"evapDish\"],\"world\":\"1.7.0\",\"env\":\"1.1.0\",\"models\":52,\"recipes\":30,\"iron\":true,\"steps\":9}"
+    },
+    "三科世界重建合法：化学面数在预算内（17000<chem<19000）、无 NaN，台面球棍红氧原子/漏斗滤纸/烧杯刻度色齐备": {
+      "pass": true,
+      "detail": "{\"chem\":{\"items\":1751,\"faces\":17838,\"bad\":0,\"picks\":361,\"ball\":1,\"paper\":2,\"scale\":65},\"bio\":{\"items\":1524,\"faces\":13646,\"bad\":0,\"picks\":141,\"ball\":0,\"paper\":0,\"scale\":0},\"phy\":{\"items\":1376,\"faces\":8912,\"bad\":0,\"picks\":162,\"ball\":0,\"paper\":0,\"scale\":0}}"
+    },
+    "化学中央台打开铁实验：9 步全未完成、11 个物件（四孔架+4 试管+5 试剂瓶）就位": {
+      "pass": true,
+      "detail": "{\"steps\":[false,false,false,false,false,false,false,false,false],\"objs\":[\"rack\",\"t1\",\"t2\",\"t3\",\"t4\",\"b_fecl3\",\"b_feso4\",\"b_kscn\",\"b_naoh\",\"b_cl2\"],\"sfx\":true}"
+    },
+    "①号试管 FeCl₃ + KSCN → 血红色 [176,28,22]": {
+      "pass": true,
+      "detail": "[176,28,22]"
+    },
+    "②号试管 FeCl₃ + NaOH → 红褐色沉淀 [148,72,44]": {
+      "pass": true,
+      "detail": "[148,72,44]"
+    },
+    "③号试管 FeSO₄ + NaOH → 白色絮状沉淀 [238,242,238]": {
+      "pass": true,
+      "detail": "[238,242,238]"
+    },
+    "③号试管振荡/放置 → 灰绿色 [176,188,162]": {
+      "pass": true,
+      "detail": "[176,188,162]"
+    },
+    "③号试管再次振荡/放置 → 红褐色 [148,72,44]": {
+      "pass": true,
+      "detail": "[148,72,44]"
+    },
+    "④号试管 FeSO₄ + KSCN 不变红（仍浅绿），滴氯水后变血红 [176,28,22]": {
+      "pass": true,
+      "detail": "{\"noRed4\":[164,204,170],\"red4\":[176,28,22]}"
+    },
+    "铁实验前 8 步完成：出现血红色/红褐色/氯水氧化/对照完成浮签，结论含 Fe(OH)₃ 与血红色": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,true,true,true,true,false],\"chips\":[\"✦ 血红色 · Fe(SCN)₃ 生成\",\"✦ 红褐色沉淀 · Fe(OH)₃↓\",\"✦ 红褐色 · 4Fe(OH)₂+O₂+2H₂O→4Fe(OH)₃\",\"✦ 血红色 · 氯水把 Fe²⁺ 氧化为 Fe³⁺\",\"✦ 对照完成：Fe³⁺/Fe²⁺ 特征反应与转化\"]}"
+    },
+    "第 9 步记入记录本：自动翻到新页，标题含铁及其化合物，页内出现操作时间线、Fe(OH)₃ 与血红色": {
+      "pass": true,
+      "detail": "{\"recorded\":true,\"count\":1,\"open\":true,\"title\":\"铁及其化合物的性质（Fe³⁺ / Fe²⁺ 转化与检验）\",\"ops\":11,\"hasFeOH3\":true,\"hasBlood\":true}"
+    },
+    "页面零 JS 异常 / 控制台错误": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "chem": true,
+      "cv": "1.0.0",
+      "kinds": [
+        "beaker",
+        "conical",
+        "roundFlask",
+        "cylinder",
+        "testTube",
+        "funnel",
+        "evapDish"
+      ],
+      "world": "1.7.0",
+      "env": "1.1.0",
+      "models": 52,
+      "recipes": 30,
+      "iron": true,
+      "steps": 9
+    },
+    "worlds": {
+      "chem": {
+        "items": 1751,
+        "faces": 17838,
+        "bad": 0,
+        "picks": 361,
+        "ball": 1,
+        "paper": 2,
+        "scale": 65
+      },
+      "bio": {
+        "items": 1524,
+        "faces": 13646,
+        "bad": 0,
+        "picks": 141,
+        "ball": 0,
+        "paper": 0,
+        "scale": 0
+      },
+      "phy": {
+        "items": 1376,
+        "faces": 8912,
+        "bad": 0,
+        "picks": 162,
+        "ball": 0,
+        "paper": 0,
+        "scale": 0
+      }
+    },
+    "notebook": {
+      "recorded": true,
+      "count": 1,
+      "open": true,
+      "title": "铁及其化合物的性质（Fe³⁺ / Fe²⁺ 转化与检验）",
+      "ops": 11,
+      "hasFeOH3": true,
+      "hasBlood": true
+    }
+  },
+  "perf": {
+    "chemBench": {
+      "frames": 40,
+      "avgMs": 28.38,
+      "facesPerFrame": 3699,
+      "width": 1280,
+      "height": 760,
+      "rafFps": 232.7,
+      "rafFrameMs": 4.3
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "total": 12,
+  "failed": 0
+}

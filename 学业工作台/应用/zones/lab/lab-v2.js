@@ -440,6 +440,147 @@
     var palBtn=document.getElementById('v2PortalPalette');
     if(palBtn) palBtn.addEventListener('click',function(){ if(window.LabPalette&&window.LabPalette.open) window.LabPalette.open(); });
   }
+  var BOOK_CFG={
+    phy:{attr:'phy',books:[
+      ['p1','必修一','必修第一册','力学与运动学基础'],['p2','必修二','必修第二册','曲线运动与机械能'],['p3','必修三','必修第三册','静电场与电路'],
+      ['x1','选择性必修一','选择性必修第一册','动量、机械振动与光'],['x2','选择性必修二','选择性必修第二册','电磁感应与交变电流'],['x3','选择性必修三','选择性必修第三册','热学、原子与核'],['zh','综合','跨册与工具','全册实验台、切片与跨科工具']
+    ],tabs:{
+      incline:['p1','力学','第四章 运动和力的关系 · 探究加速度与力、质量的关系'],spring:['p1','力学','第三章 相互作用——力 · 探究弹簧弹力与形变量的关系'],equilibrium:['p1','力学','第三章 相互作用——力 · 共点力的平衡'],
+      'wl-kinematics':['p1','运动学 · 切片','第一—二章 运动的描述与匀变速直线运动 · 3 个切片','纸带 · 匀变速'],'wl-b2':['p1','力学 · 切片','第三章 相互作用——力 · 2 个切片','弹簧 · 摩擦力'],'wl-b3':['p1','力学 · 切片','第三—四章 相互作用与运动和力的关系 · 3 个切片','力的合成 · 牛顿第二定律 · 超失重'],
+      projectile:['p2','运动学','第五章 抛体运动 · 探究平抛运动的特点'],'wl-b4':['p2','力学 · 切片','第五、六、八章 平抛、圆周运动与机械能 · 3 个切片','平抛 · 向心力 · 机械能'],
+      circuit:['p3','电学','第十一章 电路及其应用 · 欧姆定律'],'wl-b6':['p3','电学 · 切片','第十—十二章 静电场中的能量与电路 · 4 个切片','电容 · 电阻率 · 电表 · 电动势'],
+      pendulum:['x1','振动','第二章 机械振动 · 用单摆测量重力加速度'],lens:['x1','光学','第四章 光 · 光学基础'],'wl-b5':['x1','力学 · 切片','第一—二章 动量守恒与机械振动 · 2 个切片','动量守恒 · 单摆测 g'],
+      em:['x2','电磁学','第二章 电磁感应'],transformer:['x2','交变电流','第三章 交变电流 · 变压器与远距离输电'],'wl-b7':['x2','跨册 · 切片','跨册：选必一第四章光 + 选必二第二、三章 · 4 个切片','折射率 · 双缝干涉 · 电磁感应 · 变压器'],
+      'wl-b8':['x3','跨册 · 切片','跨册：选必二第五章传感器 + 选必三第二章气体定律 · 2 个切片','传感器 · 气体定律'],
+      problem:['zh','工具','把力学题图转成受力与运动模拟'],'phy-exam':['zh','全册','高考高频教材核心实验'],graph:['zh','图像','跨册 · 运动图像与电磁图像'],shuli:['zh','数理','跨科 · 函数动态参数 × 运动图像联动'],'shuli-adv':['zh','数理','跨科 · 函数变换 × 追及相遇'],units:['zh','工具','单位量纲与物理量组装']
+    }},
+    chem:{attr:'chem',books:[
+      ['h1','必修一','必修第一册','化学基础与定量实验'],['hx1','选择性必修一','选择性必修第一册 · 化学反应原理','反应速率、平衡与电化学'],['zh','综合','跨册与工具','全册实验台与工具']
+    ],tabs:{
+      bench:['h1','反应','第一章 物质及其变化 · 离子反应与典型反应'],co2:['h1','气体制备','常见气体的实验室制法'],prep:['h1','定量实验','第二章 物质的量 · 配制一定物质的量浓度溶液'],limit:['h1','化学计量','物质的量 · 化学方程式计算'],
+      titration:['hx1','定量实验','第三章 水溶液中的离子反应与平衡 · 酸碱中和滴定'],electrochem:['hx1','电化学','第四章 化学反应与电能 · 原电池与电解池'],planar:['hx1','反应原理','第二章 化学反应速率与化学平衡 · 速率与浓度曲线'],
+      balance:['zh','工具','全高中 · 质量守恒与化学方程式配平'],'chem-exam':['zh','全册','教材核心实验台'],units:['zh','工具','单位与物质的量组装']
+    }},
+    bio:{attr:'bio',books:[
+      ['s1','必修1','必修1 分子与细胞','细胞、代谢与显微实验'],['sx1','选择性必修1','选择性必修1 稳态与调节','血型与免疫拓展'],['zh','综合','跨册与工具','全册实验台与工具']
+    ],tabs:{
+      microscope:['s1','显微观察','第一章 走近细胞 · 用高倍显微镜观察多种细胞'],plasmolysis:['s1','探究·实践','第四章 细胞的物质输入和输出 · 探究植物细胞吸水和失水'],transport:['s1','模型','第四章 细胞的物质输入和输出 · 跨膜运输'],respiration:['s1','探究·实践','第五章 细胞的能量供应和利用 · 探究酵母菌细胞呼吸'],pigments:['s1','探究·实践','第五章 细胞的能量供应和利用 · 绿叶中色素的提取和分离'],planar:['s1','曲线','第五章 细胞的能量供应和利用 · 酶活性曲线'],
+      blood:['sx1','拓展','免疫血液学拓展 · ABO/Rh 血型与输血相容性'],units:['zh','工具','单位组装与对比'],'bio-exam':['zh','全册','教材核心实验台']
+    }},
+    math:{attr:'math',books:[
+      ['m1','必修一','必修第一册','函数、三角与不等式'],['m2','必修二','必修第二册','向量、复数、立体几何与统计'],['mx1','选择性必修一','选择性必修第一册','圆锥曲线'],['mx2','选择性必修二','选择性必修第二册','数列与导数'],['mx3','选择性必修三','选择性必修第三册','计数原理与概率统计'],['zh','综合','跨科与工具','数理联动与跨科演示']
+    ],tabs:{
+      func:['m1','函数','第三章—四章 函数的概念、性质与指数对数函数 · 图像与变换'],family:['m1','函数','第三章—四章 函数家族、性质与层级'],explog:['m1','函数','第四章 指数函数与对数函数'],zero:['m1','函数','第四章 函数的应用（二）· 零点与二分法'],ineq:['m1','不等式','第二章 一元二次函数、方程和不等式 · 基本不等式'],trig:['m1','三角','第五章 三角函数 · 单位圆与三角函数'],
+      vector:['m2','向量','第六章 平面向量及其应用 · 向量的数量积'],triangle:['m2','三角','第六章 平面向量及其应用 · 解三角形'],complex:['m2','复数','第七章 复数 · 复平面'],solid:['m2','立体几何','第八章 立体几何初步 · 2.5D 投影'],stats:['m2','统计','第九章 统计 · 频率分布直方图'],
+      ellipse:['mx1','解析几何','第三章 圆锥曲线的方程 · 椭圆'],hyper:['mx1','解析几何','第三章 圆锥曲线的方程 · 双曲线'],parabola:['mx1','解析几何','第三章 圆锥曲线的方程 · 抛物线'],
+      seq:['mx2','数列','第四章 数列 · 数列与求和'],deriv:['mx2','导数','第五章 一元函数的导数及其应用 · 单调性'],
+      binomial:['mx3','计数原理','第六章 计数原理 · 二项式定理'],perm:['mx3','计数原理','第六章 计数原理 · 排列与组合'],prob:['mx3','概率统计','第七章 随机变量及其分布 · 二项分布'],hypergeo:['mx3','概率统计','第七章 随机变量及其分布 · 超几何分布'],condprob:['mx3','概率统计','第七章 随机变量及其分布 · 条件概率与独立性'],bayes:['mx3','概率统计','第七章 随机变量及其分布 · 全概率与贝叶斯公式'],normal:['mx3','概率统计','第七章 随机变量及其分布 · 正态分布'],indep:['mx3','统计','第八章 成对数据的统计分析 · 独立性检验'],regression:['mx3','统计','第八章 成对数据的统计分析 · 线性回归与最小二乘'],
+      shuli:['zh','数理','跨科 · 函数动态参数 × 运动图像联动'],'shuli-adv':['zh','数理','跨科 · 函数变换 × 追及相遇']
+    }}
+  };
+  var BOOK_STATES={};
+  var BOOK_ALIAS={mathTabFamily:'family',mathTabShuli:'shuli',mathTabAdv:'shuli-adv',phyTabShuli:'shuli',phyTabAdv:'shuli-adv'};
+  function pickerSubject(){
+    if(document.getElementById('view-phy')) return 'phy';
+    if(document.getElementById('view-chem')) return 'chem';
+    if(document.getElementById('view-bio')) return 'bio';
+    if(document.getElementById('view-math')) return 'math';
+    return '';
+  }
+  function pickerTabKey(btn,cfg){
+    var k=btn.dataset[cfg.attr]||'';
+    if(k) return k;
+    if(btn.id&&BOOK_ALIAS[btn.id]) return BOOK_ALIAS[btn.id];
+    if(btn.id&&btn.id.indexOf('-tab-units')>=0) return 'units';
+    if(btn.id&&btn.id.indexOf('TabUnits')>=0) return 'units';
+    return '';
+  }
+  function pickerText(btn){ return (btn.textContent||'').replace(/\s+/g,' ').trim(); }
+  function initBookPicker(){
+    var subj=pickerSubject(); if(!subj||BOOK_STATES[subj]) return BOOK_STATES[subj]||null;
+    var host=document.getElementById('view-'+subj), cfg=BOOK_CFG[subj]; if(!host||!cfg) return null;
+    var bar=host.querySelector('.subtabs'); if(!bar) return null;
+    var st={subj:subj,cfg:cfg,bar:bar,groups:{},bookBtns:{},activeBook:'',lastOnKey:'',syncing:false};
+    bar.classList.add('lab-book-picker'); bar.setAttribute('data-book-picker',subj);
+    var booksWrap=document.createElement('div'); booksWrap.className='lbp-books'; booksWrap.setAttribute('aria-label','按课本筛选');
+    var head=document.createElement('div'); head.className='lbp-bar';
+    var headTitle=document.createElement('b'), headMeta=document.createElement('span'); head.appendChild(headTitle); head.appendChild(headMeta);
+    var groupsWrap=document.createElement('div'); groupsWrap.className='lbp-groups';
+    var initial=Array.prototype.slice.call(bar.querySelectorAll('button.subtab'));
+    bar.innerHTML=''; bar.appendChild(booksWrap); bar.appendChild(head); bar.appendChild(groupsWrap);
+    st.headTitle=headTitle; st.headMeta=headMeta;
+    cfg.books.forEach(function(b){
+      var g=document.createElement('div'); g.className='lbp-group'; g.setAttribute('data-book',b[0]); g.setAttribute('role','tablist'); g.setAttribute('aria-label',b[2]+' · 实验'); g.hidden=true; groupsWrap.appendChild(g); st.groups[b[0]]=g;
+      var bb=document.createElement('button'); bb.type='button'; bb.className='lbp-book'; bb.setAttribute('data-book',b[0]); bb.setAttribute('aria-pressed','false'); bb.title=b[2]+' · '+b[3];
+      bb.innerHTML='<span>'+esc(b[1])+'</span><small>0</small>';
+      bb.addEventListener('click',function(){ setActiveBook(st,b[0]); });
+      booksWrap.appendChild(bb); st.bookBtns[b[0]]=bb;
+    });
+    function adopt(btn){
+      if(btn.dataset.lbpAdopted==='1') return;
+      var key=pickerTabKey(btn,cfg), rec=cfg.tabs[key]||['zh','扩展','扩展演示'], title=rec[3]||pickerText(btn)||'实验', bk=st.groups[rec[0]]?rec[0]:'zh';
+      btn.dataset.lbpAdopted='1'; btn.dataset.lbpKey=key; btn.dataset.bookKey=bk; btn.classList.add('lbp-card');
+      btn.innerHTML='<span class="lbp-card-top"><span class="lbp-card-title">'+esc(title)+'</span>'+(rec[1]?'<span class="lbp-tag">'+esc(rec[1])+'</span>':'')+'</span><span class="lbp-card-meta">'+esc(rec[2]||'')+'</span>';
+      btn.title=title+(rec[2]?' · '+rec[2]:'');
+      if(!btn.getAttribute('role')) btn.setAttribute('role','tab');
+      st.groups[bk].appendChild(btn);
+    }
+    function sortGroups(){
+      var order={}; Object.keys(cfg.tabs).forEach(function(k,i){ order[k]=i; });
+      Object.keys(st.groups).forEach(function(id){
+        var cards=Array.prototype.slice.call(st.groups[id].querySelectorAll(':scope > button.subtab'));
+        cards.sort(function(a,b){ var ia=order[a.dataset.lbpKey], ib=order[b.dataset.lbpKey]; return (ia==null?999:ia)-(ib==null?999:ib); });
+        cards.forEach(function(c){ st.groups[id].appendChild(c); });
+      });
+    }
+    function updateCounts(){
+      cfg.books.forEach(function(b){
+        var n=st.groups[b[0]].querySelectorAll(':scope > button.subtab').length, bb=st.bookBtns[b[0]];
+        if(bb){ bb.querySelector('small').textContent=String(n); bb.hidden=n===0; }
+      });
+    }
+    function setActiveBook(sel,id){
+      if(!st.groups[id]||!st.groups[id].querySelector(':scope > button.subtab')){
+        id=(cfg.books.filter(function(b){ return st.groups[b[0]]&&st.groups[b[0]].querySelector(':scope > button.subtab'); })[0]||[''])[0];
+      }
+      if(!id) return;
+      st.activeBook=id;
+      Object.keys(st.groups).forEach(function(k){ st.groups[k].hidden=k!==id; });
+      Object.keys(st.bookBtns).forEach(function(k){ var on=k===id; st.bookBtns[k].classList.toggle('on',on); st.bookBtns[k].setAttribute('aria-pressed',on?'true':'false'); });
+      var b=cfg.books.filter(function(x){ return x[0]===id; })[0]||['',id,'',''], n=st.groups[id].querySelectorAll(':scope > button.subtab').length;
+      st.headTitle.textContent=b[1]+' · '+b[3];
+      st.headMeta.textContent='按课本分组 · '+n+' 个实验 · 点击卡片切换';
+    }
+    function ensureActive(){
+      var on=bar.querySelector('button.subtab.on'); if(!on||!on.dataset.bookKey) return;
+      st.lastOnKey=on.dataset.lbpKey||'';
+      if(on.dataset.bookKey!==st.activeBook) setActiveBook(st,on.dataset.bookKey);
+    }
+    initial.forEach(adopt); sortGroups(); updateCounts();
+    var on=bar.querySelector('button.subtab.on'); st.lastOnKey=(on&&on.dataset.lbpKey)||''; setActiveBook(st,(on&&on.dataset.bookKey)||'');
+    bar.addEventListener('click',function(e){
+      var card=e.target.closest?e.target.closest('button.subtab'):null; if(!card||!card.dataset.bookKey) return;
+      if(card.dataset.bookKey!==st.activeBook) setActiveBook(st,card.dataset.bookKey);
+    });
+    window.addEventListener('bio-tab-change',function(){ ensureActive(); });
+    window.addEventListener('hashchange',function(){ setTimeout(ensureActive,40); });
+    if(window.MutationObserver){
+      st.obs=new MutationObserver(function(){
+        if(st.syncing) return;
+        st.syncing=true;
+        try{
+          var loose=Array.prototype.slice.call(bar.querySelectorAll(':scope > button.subtab'));
+          if(loose.length){ loose.forEach(adopt); sortGroups(); updateCounts(); }
+          var cur=bar.querySelector('button.subtab.on'), k=(cur&&cur.dataset.lbpKey)||'';
+          if(k!==st.lastOnKey) ensureActive();
+        }finally{ st.syncing=false; }
+      });
+      st.obs.observe(bar,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    }
+    BOOK_STATES[subj]=st;
+    return st;
+  }
+  window.LabBookPicker={version:'1.0.0',refresh:initBookPicker,getActiveBook:function(){ var st=BOOK_STATES[pickerSubject()]; return st?st.activeBook:''; }};
   function registerV2Commands(){
     if(!window.LabPalette||!window.LabPalette.register) return;
     var cmds=[
@@ -474,6 +615,9 @@
     enhancePageStrip('model');
     enhancePageStrip('demo');
     enhancePageStrip('math');
+    initBookPicker();
+    setTimeout(initBookPicker,160);
+    setTimeout(initBookPicker,520);
     enhancePortal();
     registerV2Commands();
     bindRefresh();

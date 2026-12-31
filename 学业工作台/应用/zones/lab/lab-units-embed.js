@@ -40,7 +40,7 @@
     existingIds.forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display='none'; });
   }
   function setTabState(active){
-    var all=subtabs.querySelectorAll('button');
+    var all=subtabs.querySelectorAll('button.subtab');
     for(var i=0;i<all.length;i++){
       if(all[i]===btn) continue;
       all[i].classList.remove('on');

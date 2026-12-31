@@ -633,10 +633,10 @@
     if(q('#coachSticky')) q('#coachSticky').classList.toggle('on',stickyOpen);
     var ps=getProc(key), total=proc.steps.length; if(ps.cur>=total) ps.cur=total-1; if(ps.cur<0) ps.cur=0;
     var cur=ps.cur, st=proc.steps[cur], doneN=proc.steps.filter(function(_,i){return ps.done[i]}).length;
-    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌 便签';
-    q('#lsPos').textContent=(cur+1)+' / '+total;
+    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌'; q('#lsHead').title='实验便签 · 第 '+(cur+1)+'/'+total+' 步 · '+st.t+'（单击展开/收起 · 拖动移动）';
+    q('#lsPos').textContent=(cur+1)+'/'+total;
     var nowEl=q('#lsNow'); if(nowEl) nowEl.textContent=st.t;
-    var togEl=q('#lsToggle'); togEl.textContent=stickyOpen?'收起':'展开'; togEl.setAttribute('aria-expanded',stickyOpen?'true':'false');
+    var togEl=q('#lsToggle'); togEl.textContent=stickyOpen?'收起':'▸'; togEl.setAttribute('aria-expanded',stickyOpen?'true':'false'); togEl.setAttribute('aria-label',(stickyOpen?'收起':'展开')+'实验便签');
     el.setAttribute('data-open',stickyOpen?'1':'0');
     var P=PREDICT[key], savedP=P?getPred(key):null, predHtml='';
     if(savedP){

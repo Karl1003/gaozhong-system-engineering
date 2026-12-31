@@ -78,6 +78,8 @@ report.checks.terminal = await evaluate(`(function(){
   var backAll=Array.from(document.querySelectorAll('#flTerminal .flterm-rec-back')).map(function(a){ return { href:a.getAttribute('href'), text:a.textContent, source:a.getAttribute('data-flterm-back') }; });
   return { open:open, recCount:rows.length, rows:rows, backAll:backAll, hasStationLabel:document.getElementById('flTerminal').textContent.includes('变压器与输电') && document.getElementById('flTerminal').textContent.includes('电磁感应') };
 })()`);
+await evaluate(`(function(){ var rec=document.querySelector('#flTerminal .flterm-rec'); if(rec) rec.scrollIntoView({block:'center'}); return 1; })()`);
+await sleep(250);
 await shot('terminal-phy-elec-records.png');
 
 await evaluate(`(function(){

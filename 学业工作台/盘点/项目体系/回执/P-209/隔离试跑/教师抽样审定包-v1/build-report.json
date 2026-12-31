@@ -1,0 +1,82 @@
+{
+  "schema": "p209-teacher-sampling-pack/v1",
+  "baseDate": "2026-12-31",
+  "sourceSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+  "total": 60,
+  "bySubject": {
+    "语文": [
+      "knowledge:P206-EXAM-0729",
+      "knowledge:P206-EXAM-0711",
+      "knowledge:P206-EXAM-0721",
+      "knowledge:P206-EXAM-0745",
+      "type:QT-YW-INFO",
+      "type:QT-YW-ESSAY",
+      "composite:CP-YW-01",
+      "composite:CP-YW-06",
+      "question:GK2026-YW-01",
+      "question:GK2026-YW-22"
+    ],
+    "数学": [
+      "knowledge:P206-EXAM-0336",
+      "knowledge:P206-EXAM-0281",
+      "knowledge:P206-EXAM-0267",
+      "knowledge:P206-EXAM-0342",
+      "type:QT-SX-CHOICE",
+      "type:QT-SX-SOLVE",
+      "composite:CP-SX-01",
+      "composite:CP-SX-10",
+      "question:GK2026-SX-01",
+      "question:GK2026-SX-19"
+    ],
+    "英语": [
+      "knowledge:P206-EXAM-0803",
+      "knowledge:P206-EXAM-0772",
+      "knowledge:P206-EXAM-0752",
+      "knowledge:P206-EXAM-0778",
+      "type:QT-YY-LISTENING",
+      "type:QT-YY-CONTINUATION",
+      "composite:CP-YY-01",
+      "composite:CP-YY-06",
+      "question:GK2026-YY-01",
+      "question:GK2026-YY-67"
+    ],
+    "物理": [
+      "knowledge:P206-EXAM-0528",
+      "knowledge:P206-EXAM-0635",
+      "knowledge:P206-EXAM-0644",
+      "knowledge:P206-EXAM-0343",
+      "knowledge:P206-EXAM-0496",
+      "knowledge:P206-EXAM-0460",
+      "type:QT-WL-CHOICE",
+      "type:QT-WL-CALC",
+      "composite:CP-WL-01",
+      "composite:CP-WL-04"
+    ],
+    "化学": [
+      "knowledge:P206-EXAM-0009",
+      "knowledge:P206-EXAM-0015",
+      "knowledge:P206-EXAM-0001",
+      "knowledge:P206-EXAM-0010",
+      "type:QT-HX-CHOICE",
+      "type:QT-HX-PRINCIPLE",
+      "composite:CP-HX-01",
+      "composite:CP-HX-08",
+      "question:GK2026-HX-01",
+      "question:GK2026-HX-19"
+    ],
+    "生物": [
+      "knowledge:P206-EXAM-0246",
+      "knowledge:P206-EXAM-0116",
+      "knowledge:P206-EXAM-0144",
+      "knowledge:P206-EXAM-0196",
+      "type:QT-SW-CHOICE",
+      "type:QT-SW-FILL",
+      "composite:CP-SW-01",
+      "composite:CP-SW-14",
+      "question:GK2026-SW-01",
+      "question:GK2026-SW-22"
+    ]
+  },
+  "htmlSha256": "12ad959a3e6eee68acfd77a71a95eac833e09e60e32d65a6b402661da3e6db58",
+  "htmlBytes": 196486
+}

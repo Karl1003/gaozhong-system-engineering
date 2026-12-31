@@ -1,0 +1,29 @@
+{
+  "schema": "p209-v2split-check-preview-compare/v1",
+  "generatedAt": "2026-12-31T00:59:48.910Z",
+  "baseline": {
+    "exit": 1,
+    "summary": "FAIL（通过 34，失败 5）",
+    "failures": [
+      "源哈希与当前源文件一致（防源改页未重建）",
+      "源统计与 meta 一致：7934 切片 / 1802 模板段 / 最长 118 / 超 120=0 / stepsMissing=13 / examplesMissing=192",
+      "编校修逐条核源：23 条字段回填全部是原卡原文子串（名字修来源 original.value），2 条引号替换后字段零不配平",
+      "Edge 无头 DOM：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」"
+    ]
+  },
+  "sandbox": {
+    "exit": 1,
+    "summary": "FAIL（通过 35，失败 4）",
+    "failures": [
+      "源统计与 meta 一致：7934 切片 / 1802 模板段 / 最长 118 / 超 120=0 / stepsMissing=13 / examplesMissing=192",
+      "编校修逐条核源：23 条字段回填全部是原卡原文子串（名字修来源 original.value），2 条引号替换后字段零不配平",
+      "Edge 无头 DOM：无控制台错误，默认筛选数学=76 可见/749 隐藏，备注「仅看有缺口（204 条）」"
+    ]
+  },
+  "newFailures": [],
+  "fixed": [
+    "源哈希与当前源文件一致（防源改页未重建）"
+  ],
+  "baselineUntouched": true,
+  "verdict": "NO_NEW_FAILURE_VS_BASELINE"
+}

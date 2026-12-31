@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="phy-osc.css">
 <link rel="stylesheet" href="phy-comm.css">
 <link rel="stylesheet" href="phy-ampere.css">
+<link rel="stylesheet" href="phy-mass.css">
 <link rel="stylesheet" href="phy-cyclo.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
@@ -75,6 +76,7 @@
         <button class="subtab" data-phy="osc" role="tab" aria-selected="false">电磁振荡 · 电磁波</button>
 <button class="subtab" data-phy="comm" role="tab" aria-selected="false">无线电波的发射与接收</button>
         <button class="subtab" data-phy="ampere" role="tab" aria-selected="false">安培力 · 磁场对通电导线的作用</button>
+        <button class="subtab" data-phy="mass" role="tab" aria-selected="false">质谱仪 · 带电粒子在匀强磁场中的运动</button>
 <button class="subtab" data-phy="cyclo" role="tab" aria-selected="false">回旋加速器 · 洛伦兹力与现代科技</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
@@ -1037,6 +1039,110 @@
       </div>
       <p class="footer-note">说明：本实验为俯视示意图，磁场 B 水平向右（N 极在左、S 极在右），导体位于纸面内；θ 为电流方向与磁场方向的夹角（0°～180°），F=BIL sinθ 中 sinθ 取正值。安培力方向垂直于 B 与 I 决定的平面：俯视图中 ⊗ 表示垂直纸面向里、⊙ 表示垂直纸面向外，由左手定则判断；电流反向时方向反向、大小不变，θ=0°/180° 或 I=0 时 F=0。B、I、L 的变化范围与读数用于教学模拟，不替代真实磁力测量；模型未计入磁极边缘效应与导体自身磁场。</p>
     </div>
+    <div id="phy-mass" style="display:none">
+      <div class="workflow" id="msFlow" aria-label="质谱仪实验流程">
+        <span class="flow-step on"><b>1</b>认识离子源、加速电场 U、匀强磁场 B（⊙ 向外）与探测板 D</span>
+        <span class="flow-step"><b>2</b>离子经 qU=½mv² 加速后垂直进入磁场，v=√(2qU/m)</span>
+        <span class="flow-step"><b>3</b>洛伦兹力提供向心力 qvB=mv²/r，半径 r=√(2mU/q)/B</span>
+        <span class="flow-step"><b>4</b>半圆偏转后打在探测板 x=2r 处，半圆时间 t=T/2</span>
+        <span class="flow-step"><b>5</b>比较 ¹H⁺/²H⁺/³H⁺/α，由 x 反推比荷 m/q=B²x²/(8U)</span>
+      </div>
+      <div class="apparatus-bar" aria-label="质谱仪实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="4" fill="none"/><path d="M16 12 L24 12 M20 8 L20 16" fill="none"/></svg><b>离子源</b>·初速度≈0 的带电粒子</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M8 4 L8 8 M8 16 L8 20 M32 4 L32 8 M32 16 L32 20 M12 12 L28 12 M23 8 L28 12 L23 16" fill="none"/></svg><b>加速电场 U</b>·qU=½mv²</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8" fill="none"/><circle cx="20" cy="12" r="2.2"/></svg><b>匀强磁场 B</b>·⊙ 垂直纸面向外</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 L20 21 M14 17 A9 9 0 0 1 14 7 M16 11 L14 7 L10 9" fill="none"/></svg><b>探测板 D</b>·落点 x=2r</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M5 18 L35 18 M8 18 L8 8 M20 18 L20 5 M32 18 L32 9" fill="none"/></svg><b>测量与记录</b>·v/r/x/T → m/q</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap ms-canvas-wrap">
+            <canvas id="msCanvas" width="760" height="390" aria-label="质谱仪：离子源经加速电场 U 和狭缝水平进入匀强磁场 B（⊙ 垂直纸面向外），受洛伦兹力做半圆运动，最后打在竖直探测板上，落点到狭缝距离 x=2r；可拖动粒子、底部进度条或调节 U、B 与离子种类"></canvas>
+            <div class="legend ms-legend">
+              <span><i class="ms-key"></i>¹H⁺ 质子（r∝√(m/q)）</span>
+              <span><i class="ms-key ms-key-d"></i>²H⁺ 氘核</span>
+              <span><i class="ms-key ms-key-t"></i>³H⁺ 氚核</span>
+              <span><i class="ms-key ms-key-a"></i>α 粒子（与氘核重合）</span>
+              <span><i class="ms-key ms-key-v"></i>速度 v</span>
+              <span><i class="ms-key ms-key-f"></i>洛伦兹力 F</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 质谱仪：加速电场 U、匀强磁场 B（⊙ 向外）与半圆偏转落点 x=2r</b><span id="msCaption">—</span></p>
+          <div class="metrics ms-metrics" style="margin-top:12px">
+            <div class="metric"><span>离子</span><b id="msMIon">质子 ¹H⁺</b></div>
+            <div class="metric"><span>加速后速度 v</span><b id="msMV">6.19×10⁵ m/s</b></div>
+            <div class="metric"><span>偏转半径 r</span><b id="msMR">1.29 cm</b></div>
+            <div class="metric"><span>探测位置 x=2r</span><b id="msMX">2.58 cm</b></div>
+            <div class="metric"><span>半圆时间 t=T/2</span><b id="msMT">65.6 ns</b></div>
+          </div>
+          <div class="metrics ms-metrics-2">
+            <div class="metric"><span>周期 T</span><b id="msMP">131.1 ns</b></div>
+            <div class="metric"><span>动能 Ek=qU</span><b id="msMEk">2.00 keV</b></div>
+            <div class="metric"><span>质量电荷比 m/q</span><b id="msMMQ">1.00 u/e</b></div>
+            <div class="metric"><span>磁场方向</span><b id="msMField">⊙ 向外</b></div>
+            <div class="metric"><span>半径比 r/r(¹H⁺)</span><b id="msMRatio">1.000</b></div>
+          </div>
+          <div class="ms-actions">
+            <button class="btn primary" id="msRun" type="button">▶ 开始偏转演示</button>
+            <button class="btn" id="msScan" type="button">▶ 扫描 B</button>
+            <button class="btn" id="msReset" type="button">复位</button>
+            <button class="btn small" id="msSave" type="button">保存到记录本</button>
+            <a class="btn small" id="msFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="msSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「质谱仪」· 电学平台工位）。</p>
+          <div class="card soft ms-trials">
+            <div class="ms-trials-head"><h3>测量记录</h3><span class="pill" id="msCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="ms-trial-table">
+                <thead><tr><th>次数</th><th>离子</th><th>m/q (u/e)</th><th>U/V</th><th>B/T</th><th>v/(m/s)</th><th>r/cm</th><th>x=2r/cm</th><th>t半圆/ns</th><th>结论</th></tr></thead>
+                <tbody id="msRows"><tr><td colspan="10" class="note">点击“开始偏转演示”或拖动粒子查看半圆轨迹，再点击“记录一组数据”，对比不同离子、加速电压 U 与磁感应强度 B 下的半径、探测位置与半圆时间。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="ms-actions" style="margin-top:8px">
+              <button class="btn small" id="msRecord" type="button">记录一组数据</button>
+              <button class="btn small" id="msCsv" type="button">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="msState">待演示</span></div>
+          <div class="ms-ions" role="group" aria-label="选择离子">
+            <button class="btn on" type="button" data-ms-ion="h" aria-pressed="true">质子 ¹H⁺</button>
+            <button class="btn" type="button" data-ms-ion="d" aria-pressed="false">氘核 ²H⁺</button>
+            <button class="btn" type="button" data-ms-ion="t" aria-pressed="false">氚核 ³H⁺</button>
+            <button class="btn" type="button" data-ms-ion="alpha" aria-pressed="false">α 粒子 ⁴He²⁺</button>
+          </div>
+          <div class="ms-controls">
+            <div class="control"><label><span>加速电压 U（离子源 → 狭缝加速电场）</span><b id="msUVal">2000 V</b></label><input type="range" id="msU" min="500" max="2500" step="100" value="2000" aria-label="加速电压 U"></div>
+            <div class="control"><label><span>偏转磁场 B（⊙ 垂直纸面向外）</span><b id="msBVal">0.50 T</b></label><input type="range" id="msB" min="0.2" max="1" step="0.05" value="0.5" aria-label="磁感应强度 B"></div>
+          </div>
+          <p class="note" id="msWarn" role="status">待演示：离子从离子源经电压 U 加速后垂直进入匀强磁场 B，洛伦兹力提供向心力做半圆偏转并打在探测板上；调节 U、B 或切换离子，观察半径 r、探测位置 x=2r 与半圆时间 t=T/2 的变化。</p>
+          <div class="card soft ms-rule-card">
+            <h3>质谱仪速查（加速 · 磁偏转 · 周期 · 探测）</h3>
+            <div class="table-wrap">
+              <table class="ms-rule-table">
+                <colgroup><col style="width:20%"><col style="width:36%"><col style="width:44%"></colgroup>
+                <thead><tr><th>阶段</th><th>规律 / 公式</th><th>结论与提示</th></tr></thead>
+                <tbody>
+                  <tr data-ms-row="accel"><td>电场加速</td><td>qU = ½mv² → v = √(2qU/m)</td><td>离子源初速度≈0，加速电压 U 使离子获得动能 Ek=qU；U 越大进入磁场时速度越大</td></tr>
+                  <tr data-ms-row="force"><td>磁场偏转</td><td>qvB = mv²/r → r = mv/(qB) = √(2mU/q)/B</td><td>洛伦兹力始终垂直速度，只改变速度方向、不改变速率；磁场垂直纸面向外（⊙）</td></tr>
+                  <tr data-ms-row="period"><td>周期与时间</td><td>T = 2πm/(qB)，半圆时间 t = T/2 = πm/(qB)</td><td>周期与速度、半径无关，只由比荷 q/m 与磁感应强度 B 决定；半圆轨迹圆心角 180°</td></tr>
+                  <tr data-ms-row="detect"><td>探测位置</td><td>x = 2r；m/q = B²x²/(8U)</td><td>测出狭缝到落点的距离 x 可求 r，进而求比荷或质量；U、B 相同时 r∝√(m/q)</td></tr>
+                  <tr data-ms-row="iso"><td>同位素与 α</td><td>¹H⁺:²H⁺:³H⁺ 半径比 1:√2:√3；α 与 ²H⁺ 的 m/q 相同</td><td>同一 U、B 下质量越大的同位素半径越大；α 粒子（⁴He²⁺）与氘核轨迹及落点重合</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">质谱仪由汤姆孙的学生阿斯顿改进，并用它发现了氖-20 与氖-22、证实同位素存在；质谱仪是测量带电粒子质量和分析同位素的重要工具。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note ms-formula" id="msFormula" style="margin:0 0 6px">r = mv/(qB) = √(2mU/q)/B</p>
+            <p class="note" id="msConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：本实验采用教材中的单级加速+匀强磁场偏转模型：离子从静止经电压 U 加速后垂直进入磁感应强度为 B 的匀强磁场（⊙ 表示垂直纸面向外），做半径 r=√(2mU/q)/B 的半圆运动并打在探测板 D 上，落点距狭缝 x=2r。模型忽略重力、相对论效应与边界场；¹H⁺/²H⁺/³H⁺/α 的质量按 1/2/3/4 u、电荷按 1/1/1/2 e 教学近似。</p>
+    </div>
     <div id="phy-cyclo" style="display:none">
       <div class="workflow" id="cyFlow" aria-label="回旋加速器实验流程">
         <span class="flow-step on"><b>1</b>认识两个 D 形盒与垂直盒面向里的匀强磁场 B</span>
@@ -1585,6 +1691,7 @@
 <script src="phy-osc.js"></script>
 <script src="phy-comm.js"></script>
 <script src="phy-ampere.js"></script>
+<script src="phy-mass.js"></script>
 <script src="phy-cyclo.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>

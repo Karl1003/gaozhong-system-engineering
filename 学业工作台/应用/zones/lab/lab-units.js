@@ -3,7 +3,7 @@
    换产物只换配方，不重写单位库。纯数据 / 规则 API 可在 Node 中 require，浏览器挂 window.LabUnits。 */
 (function(root){
   'use strict';
-  var VERSION = '1.11.0';
+  var VERSION = '1.12.0';
   var SUBJECT_ORDER = ['bio','chem','phy','math'];
 
   function unit(id,name,symbol,color,shape,role,note,extra){
@@ -269,7 +269,9 @@
     unit('phy-speaker','扬声器','声','#fb7185','square','信号输出','把解调得到的音频电流还原成声音；解调器从高频已调波中取出低频音频信号。'),
     unit('phy-dee','D 形盒','D','#38bdf8','hex','加速装置','两个半圆形金属盒，粒子在盒内做半圆运动；最大回旋半径等于 D 形盒半径 R。'),
     unit('phy-hv-ac','高频交变电源','~','#fbbf24','chip','电源装置','频率等于粒子回旋频率 f=qB/(2πm)，使粒子每半周经过窄缝时都被加速。'),
-    unit('phy-ion-source','离子源','+','#34d399','chip','粒子源','在回旋加速器中心产生并注入质子、氘核或 α 粒子等带电粒子。')
+    unit('phy-ion-source','离子源','+','#34d399','chip','粒子源','在回旋加速器中心产生并注入质子、氘核或 α 粒子等带电粒子。'),
+    unit('phy-accelerator-plate','加速电极板','U','#f87171','chip','加速装置','两块带孔平行金属板，间加加速电压 U，使离子从静止加速：qU=½mv²，v=√(2qU/m)。'),
+    unit('phy-detector','探测板','D','#fbbf24','square','探测装置','放在磁场偏转区末端，记录离子落点；狭缝到落点的距离 x=2r，用来求半径 r 与比荷 m/q。')
   ];
   var PHY_RECIPES = [
     recipe('phy-series','phy','串联电路','串联电路','I=I₁=I₂, U=U₁+U₂, R=R₁+R₂',
@@ -341,7 +343,12 @@
       '窄缝交变电场每半周加速一次，D 形盒内匀强磁场使粒子做半圆偏转；电源频率等于粒子回旋频率，最大动能由 R、B 与粒子比荷决定，与 U 无关。',
       ['认识两个 D 形盒与垂直盒面向里的匀强磁场 B','窄缝交变电场每半周加速一次，每穿过窄缝一次获得 qU 动能','比较质子、氘核、α 粒子的回旋频率与最大动能','增大 U 观察加速次数减少而 Ekmax 不变，增大 B 或 R 观察 Ekmax 增大'],
       [['phy-dee',2,'D 形盒'],['phy-hv-ac',1,'高频交变电源'],['phy-magnet',1,'匀强磁场'],['phy-ion-source',1,'离子源']],'装置设计',
-      '电场加速：每穿过窄缝一次获得 qU 动能；磁场偏转：qvB=mv²/r → r=mv/(qB)；同步条件：f_电=f_回旋=qB/(2πm)；最大动能 Ekmax=q²B²R²/(2m)，与 U 无关。','cyclo','')
+      '电场加速：每穿过窄缝一次获得 qU 动能；磁场偏转：qvB=mv²/r → r=mv/(qB)；同步条件：f_电=f_回旋=qB/(2πm)；最大动能 Ekmax=q²B²R²/(2m)，与 U 无关。','cyclo',''),
+    recipe('phy-mass','phy','质谱仪','质谱仪','r = √(2mU/q)/B；x = 2r；m/q = B²x²/(8U)',
+      '离子从离子源经电压 U 加速后垂直进入匀强磁场 B，洛伦兹力提供向心力做半圆偏转，不同 m/q 的离子落在探测板不同位置。',
+      ['离子源产生 ¹H⁺/²H⁺/³H⁺/α 正离子','加速电极板间电压 U 使离子获得动能 qU=½mv²','狭缝后垂直进入匀强磁场 B（⊙ 向外）做半圆偏转','比较探测板落点 x=2r：r∝√(m/q)，由 x 反推 m/q'],
+      [['phy-ion-source',1,'离子源'],['phy-accelerator-plate',1,'加速电极板'],['phy-detector',1,'探测板'],['phy-magnet',1,'匀强磁场']],'装置组装',
+      '先加速后偏转：v=√(2qU/m)，r=mv/(qB)=√(2mU/q)/B，x=2r；T=2πm/(qB) 与速度无关；¹H⁺:²H⁺:³H⁺ 半径比 1:√2:√3，α 与 ²H⁺ m/q 相同轨迹重合。','mass','')
   ];
   var PHY_COMPARES = [
     cmp('phy-cmp-series-parallel','phy','串联 vs 并联',['串联电路','并联电路'],[

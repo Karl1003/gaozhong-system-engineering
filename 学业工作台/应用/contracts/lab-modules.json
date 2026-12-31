@@ -41,7 +41,8 @@
     "lab-phy-osc": "scripts/check-phy-osc.cjs",
     "lab-phy-comm": "scripts/check-phy-comm.cjs",
     "lab-phy-cyclo": "scripts/check-phy-cyclo.cjs",
-    "lab-phy-ampere": "scripts/check-phy-ampere.cjs"
+    "lab-phy-ampere": "scripts/check-phy-ampere.cjs",
+    "lab-phy-mass": "scripts/check-phy-mass.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2381,6 +2382,18 @@
       "source": "phy-comm.js",
       "style": "phy-comm.css",
       "suite": "lab-phy-comm",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-mass",
+      "title": "质谱仪 · 带电粒子在匀强磁场中的运动交互实验（¹H⁺/²H⁺/³H⁺/α、U/B 可调、加速电场与 ⊙ 磁场、半圆轨迹与探测板 x=2r、对比弧线与可拖粒子/进度条、速度与洛伦兹力箭头、扫描 B 动画、测量表 CSV、记录本与全真电学平台互通）",
+      "api": "PhyMass",
+      "kind": "support",
+      "source": "phy-mass.js",
+      "style": "phy-mass.css",
+      "suite": "lab-phy-mass",
       "pages": [
         "物理演示.html"
       ]

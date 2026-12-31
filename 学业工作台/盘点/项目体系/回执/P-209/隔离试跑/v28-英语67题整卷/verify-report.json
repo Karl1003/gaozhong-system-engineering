@@ -1,0 +1,179 @@
+{
+  "schema": "p209-english-v28-verify/v1",
+  "ok": true,
+  "total": 34,
+  "passed": 34,
+  "failed": [],
+  "assertions": [
+    {
+      "name": "pack-schema",
+      "ok": true,
+      "detail": "p209-english-exam-pack/v1"
+    },
+    {
+      "name": "pack-counts",
+      "ok": true,
+      "detail": "67/65/2"
+    },
+    {
+      "name": "pack-scores",
+      "ok": true,
+      "detail": "150=110+40"
+    },
+    {
+      "name": "time-120min",
+      "ok": true,
+      "detail": "7200"
+    },
+    {
+      "name": "id-sequence",
+      "ok": true,
+      "detail": "67"
+    },
+    {
+      "name": "modes",
+      "ok": true,
+      "detail": "55/10/2"
+    },
+    {
+      "name": "sections",
+      "ok": true,
+      "detail": "{\"listening\":[20,30],\"reading\":[15,37.5],\"seven-five\":[5,12.5],\"cloze\":[15,15],\"grammar\":[10,15],\"writing\":[2,40]}"
+    },
+    {
+      "name": "section-modes",
+      "ok": true,
+      "detail": "grammar fill / writing self / others single"
+    },
+    {
+      "name": "answers-ready",
+      "ok": true,
+      "detail": "67 ready"
+    },
+    {
+      "name": "stems-cleaned",
+      "ok": true,
+      "detail": "display stems cleaned"
+    },
+    {
+      "name": "options-ready",
+      "ok": true,
+      "detail": "single options ready"
+    },
+    {
+      "name": "fill-accepted",
+      "ok": true,
+      "detail": "Q56/Q63 acceptedAnswers"
+    },
+    {
+      "name": "material-groups-27",
+      "ok": true,
+      "detail": "27"
+    },
+    {
+      "name": "material-covers-objective",
+      "ok": true,
+      "detail": "objective grouped / essays ungrouped"
+    },
+    {
+      "name": "material-first-27",
+      "ok": true,
+      "detail": "one materialFirst per group"
+    },
+    {
+      "name": "listening-transcripts",
+      "ok": true,
+      "detail": "20 transcripts"
+    },
+    {
+      "name": "reading-group-sizes",
+      "ok": true,
+      "detail": "reading 3,4,4,4 / seven-five 5 / cloze 15 / grammar 10"
+    },
+    {
+      "name": "passage-keywords",
+      "ok": true,
+      "detail": "passage blanks present"
+    },
+    {
+      "name": "rubrics-8",
+      "ok": true,
+      "detail": "2 essays x 4"
+    },
+    {
+      "name": "writing-stems",
+      "ok": true,
+      "detail": "Q66/Q67"
+    },
+    {
+      "name": "method-cards-67",
+      "ok": true,
+      "detail": "67 method cards"
+    },
+    {
+      "name": "no-external-url",
+      "ok": true,
+      "detail": "no http(s) url in pack"
+    },
+    {
+      "name": "report-hash",
+      "ok": true,
+      "detail": "6f86abe58368e395c6cfd1df5f8703778d8c54d1e154403587cde41995b488b2"
+    },
+    {
+      "name": "source-audit",
+      "ok": true,
+      "detail": "audit"
+    },
+    {
+      "name": "judgment-67",
+      "ok": true,
+      "detail": "67"
+    },
+    {
+      "name": "judgment-type-7",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "judgment-composite-6",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "judgment-draft",
+      "ok": true,
+      "detail": "all draft"
+    },
+    {
+      "name": "models-67",
+      "ok": true,
+      "detail": "67"
+    },
+    {
+      "name": "grade-full-objective-110",
+      "ok": true,
+      "detail": "{\"score\":110,\"correct\":65,\"subjectiveMax\":40}"
+    },
+    {
+      "name": "grade-wrong-and-blank",
+      "ok": true,
+      "detail": "{\"score\":107,\"wrong\":[\"GK2026-YY-01\"],\"blank\":[\"GK2026-YY-56\"]}"
+    },
+    {
+      "name": "grade-fill-normalized",
+      "ok": true,
+      "detail": "Q56 normalization"
+    },
+    {
+      "name": "grade-self-eval-no-auto",
+      "ok": true,
+      "detail": "self-eval"
+    },
+    {
+      "name": "storage-roundtrip",
+      "ok": true,
+      "detail": "p209-v28-english-probe"
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.11';
+export const EXAM_VERSION = 'v2split-exam-v1.12';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -60,6 +60,7 @@ function buildFormulaMap(pack) {
     }
   };
   visitStrings(pack.questions || [], add);
+  visitStrings(pack.materialGroups || [], add);
   visitStrings(pack.methodCards || {}, add);
   if (missing.length) throw new Error('公式预渲染失败 ' + missing.length + ' 条：' + missing.slice(0, 3).join(' | '));
   return { map: Object.fromEntries(map), count: map.size };
@@ -159,6 +160,9 @@ const EXAM_CSS = `
 .p2ex-fignote{margin-top:4px;font-size:12px;color:#9db6d6}
 .p2ex-fignote summary{cursor:pointer;color:#7ee3f2}
 .p2ex-fignote ul{margin:4px 0 0 18px;padding:0}
+.p2ex-passage{margin:8px 0 10px;padding:8px 10px;border:1px solid #2a4f78;border-radius:10px;background:#07101e}
+.p2ex-passage summary{cursor:pointer;color:#7ee3f2;font-weight:700;font-size:12.5px}
+.p2ex-passage-body{margin-top:8px;padding:8px 10px;border-left:3px solid #2a4f78;background:#050c18;border-radius:8px;font-size:13.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
 @media (max-width:640px){.p2ex-mask{padding:8px}.p2ex-dialog{border-radius:14px}.p2ex-body{padding:10px}}
 `;
 
@@ -171,6 +175,7 @@ function paperIdOf(pack) {
   if (pack.subject === 'WL' || pack.subjectName === '物理') return 'WL';
   if (pack.subject === 'HX' || pack.subjectName === '化学') return 'HX';
   if (pack.subject === 'SW' || pack.subjectName === '生物') return 'SW';
+  if (pack.subject === 'YY' || pack.subjectName === '英语') return 'YY';
   return 'SX';
 }
 
@@ -220,6 +225,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
   const timeLimit = Number(PACK.timeLimitSeconds) > 0 ? Number(PACK.timeLimitSeconds) : 7200;
   const QUESTIONS = Array.isArray(PACK.questions) ? PACK.questions : [];
   const QUESTION_BY_ID = Object.fromEntries(QUESTIONS.map((item) => [item.id, item]));
+  const MATERIAL_BY_ID = Object.fromEntries((Array.isArray(PACK.materialGroups) ? PACK.materialGroups : []).map((group) => [group.id, group]));
   const JUDGMENT_CARDS = (JUDGMENT && JUDGMENT.cards) || {};
   const JUDGMENT_TYPES = (JUDGMENT && JUDGMENT.types) || {};
   const JUDGMENT_COMPOSITES = (JUDGMENT && JUDGMENT.composites) || {};
@@ -408,6 +414,14 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       : '';
     return '<figure class="p2ex-figure" data-figure-qid="' + esc(item.id) + '"><div class="p2ex-figure-badge">图依赖 · 官方原卷图</div>' + images + notes + '</figure>';
   }
+  function passageHtml(item) {
+    const group = item && item.passageGroup ? MATERIAL_BY_ID[item.passageGroup] : null;
+    if (!group || !group.passage) return '';
+    const transcript = group.kind === 'transcript';
+    const label = transcript ? (group.label || '录音原文') + '（无音频·听后复盘）' : (group.label || '阅读材料');
+    const open = item.materialFirst === true || transcript;
+    return '<details class="p2ex-passage" data-passage-group="' + esc(group.id) + '"' + (open ? ' open' : '') + '><summary>' + esc(label) + '（约 ' + group.passage.length + ' 字符 · 共享材料，可展开）</summary><div class="p2ex-passage-body">' + rich(group.passage) + '</div></details>';
+  }
   function methodCardHtml(item, open) {
     const card = PACK.methodCards && PACK.methodCards[item.id];
     if (!card) return '';
@@ -512,6 +526,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     }
     let html = '<section class="' + cls + '" data-qid="' + esc(item.id) + '" data-mode="' + esc(item.scoringMode) + '">';
     html += questionHead(item, extra);
+    html += passageHtml(item);
     html += '<div class="p2ex-stem">' + rich(item.stem) + '</div>';
     html += figureHtml(item);
     if (!result) html += inputHtml(item, answers, opts.prefix || 'exam');
@@ -791,6 +806,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       examDate: PACK.examDate || '',
       methodCardCount: PACK.methodCardCount || 0,
       methodSha256: PACK.methodSha256 || '',
+      materialGroupCount: PACK.materialGroupCount || 0,
       storageKey: STORAGE_KEY
     }),
     judgment: () => {

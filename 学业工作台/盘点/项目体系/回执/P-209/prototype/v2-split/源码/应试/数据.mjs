@@ -12,6 +12,15 @@ export const CHEMISTRY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离�
 export const EXPECTED_CHEMISTRY_SHA256 = '430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e';
 export const BIOLOGY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v27-生物22题整卷/data/biology-exam-pack.json';
 export const EXPECTED_BIOLOGY_SHA256 = 'b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d';
+export const ENGLISH_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v28-英语67题整卷/data/english-exam-pack.json';
+export const EXPECTED_ENGLISH_SHA256 = '6f86abe58368e395c6cfd1df5f8703778d8c54d1e154403587cde41995b488b2';
+export const EXPECTED_ENGLISH_AUDIT = Object.freeze({
+  questionsSha256: '41768ccdf4dc6bf4786bf15089c94e495bebeb023ecc89f1dc706eac8b34f0f5',
+  sourceHtmlSha256: 'ce02b256602e9cbc4c3c047e9318a25b60a0793573f58211a0ece57b0a7823da',
+  methodSha256: '765731c2311dcdaa2c4efdfd12c04888fa25dba368c078eed4675454bc47d4a7',
+  judgmentSha256: '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783',
+  modelsSha256: '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9'
+});
 export const EXPECTED_BIOLOGY_AUDIT = Object.freeze({
   questionsSha256: '41f52ea2f7b8a199feab2d485f364860e027a1f49c6c19122cf58cbe59f72191',
   methodSha256: '742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975',
@@ -87,6 +96,22 @@ const EXPECTED_BIOLOGY = Object.freeze({
   figureImages: 12,
   rubricCount: 18,
   methodCards: 22
+});
+
+const EXPECTED_ENGLISH = Object.freeze({
+  questions: 67,
+  totalScore: 150,
+  objectiveScore: 110,
+  subjectiveScore: 40,
+  objectiveCount: 65,
+  subjectiveCount: 2,
+  singleCount: 55,
+  fillCount: 10,
+  essayCount: 2,
+  timeLimitSeconds: 7200,
+  materialGroups: 27,
+  methodCards: 67,
+  rubricCount: 8
 });
 
 function readJsonFile(absPath) {
@@ -454,14 +479,125 @@ export function loadBiologyPack(workspace) {
   };
 }
 
+function validateEnglishPack(raw, digest, questions) {
+  const methods = raw && raw.methodCards && typeof raw.methodCards === 'object' && !Array.isArray(raw.methodCards) ? raw.methodCards : {};
+  const cards = Object.values(methods);
+  const groups = raw && Array.isArray(raw.materialGroups) ? raw.materialGroups : [];
+  const objective = questions.filter((item) => item && item.scoringMode !== 'self-eval');
+  const subjective = questions.filter((item) => item && item.scoringMode === 'self-eval');
+  const single = questions.filter((item) => item.scoringMode === 'single-exact');
+  const fill = questions.filter((item) => item.scoringMode === 'fill-normalized');
+  const audit = raw && raw.sourceAudit && typeof raw.sourceAudit === 'object' ? raw.sourceAudit : {};
+  const byN = new Map(questions.map((item) => [item.n, item]));
+  const sectionExpect = { listening: [20, 30], reading: [15, 37.5], 'seven-five': [5, 12.5], cloze: [15, 15], grammar: [10, 15], writing: [2, 40] };
+  const sectionOk = Object.entries(sectionExpect).every(([section, [count, score]]) => {
+    const list = questions.filter((item) => item.section === section);
+    return list.length === count && Math.abs(list.reduce((sum, item) => sum + item.maxScore, 0) - score) < 1e-9;
+  });
+  const groupByQuestion = new Map();
+  let duplicateGroupQuestion = false;
+  for (const group of groups) {
+    for (const id of (Array.isArray(group.questionIds) ? group.questionIds : [])) {
+      if (groupByQuestion.has(id)) duplicateGroupQuestion = true;
+      groupByQuestion.set(id, group);
+    }
+  }
+  const materialOk = groups.length === EXPECTED_ENGLISH.materialGroups && !duplicateGroupQuestion && groups.every((group) => group.id && group.label && String(group.passage || '').length > 20 && Array.isArray(group.questionIds) && group.questionIds.length >= 1) && questions.every((item) => {
+    if (item.scoringMode === 'self-eval') return !item.passageGroup && !item.materialFirst;
+    const group = groupByQuestion.get(item.id);
+    return group && item.passageGroup === group.id && item.sourcePassage === group.passage && Boolean(item.materialFirst) === (group.questionIds[0] === item.id);
+  }) && questions.filter((item) => item.materialFirst).length === EXPECTED_ENGLISH.materialGroups;
+  const transcriptOk = questions.filter((item) => item.section === 'listening').every((item) => item.audioDependent === true && item.passageGroup.startsWith('listening-')) && questions.filter((item) => item.section !== 'listening').every((item) => item.audioDependent === false);
+  const rubricTotal = questions.reduce((sum, item) => sum + (Array.isArray(item.rubric) ? item.rubric.length : 0), 0);
+  const checks = {
+    schema: raw.schema === 'p209-english-exam-pack/v1',
+    questionCount67: questions.length === EXPECTED_ENGLISH.questions && raw.questionCount === EXPECTED_ENGLISH.questions,
+    score150: raw.totalScore === EXPECTED_ENGLISH.totalScore && raw.objectiveScore === EXPECTED_ENGLISH.objectiveScore && raw.subjectiveScore === EXPECTED_ENGLISH.subjectiveScore,
+    objective65: objective.length === EXPECTED_ENGLISH.objectiveCount && raw.objectiveCount === EXPECTED_ENGLISH.objectiveCount,
+    subjective2: subjective.length === EXPECTED_ENGLISH.subjectiveCount && raw.subjectiveCount === EXPECTED_ENGLISH.subjectiveCount,
+    modes: single.length === EXPECTED_ENGLISH.singleCount && fill.length === EXPECTED_ENGLISH.fillCount && subjective.length === EXPECTED_ENGLISH.essayCount && raw.singleCount === EXPECTED_ENGLISH.singleCount && raw.fillCount === EXPECTED_ENGLISH.fillCount && raw.essayCount === EXPECTED_ENGLISH.essayCount && objective.every((item) => item.scoringMode === 'single-exact' || item.scoringMode === 'fill-normalized'),
+    idSequence: questions.every((item, index) => item.id === 'GK2026-YY-' + String(index + 1).padStart(2, '0') && item.n === index + 1),
+    answersReady: questions.every((item) => item.quality !== '待核' && item.hasAnswer === true && item.hasSolution === true && String(item.answer || '').length > 0 && String(item.solution || '').length > 20),
+    timeLimit120: raw.timeLimitSeconds === EXPECTED_ENGLISH.timeLimitSeconds,
+    sections: sectionOk,
+    optionsReady: single.every((item) => Array.isArray(item.options) && item.options.length >= 3 && item.options.every((opt) => opt.key && String(opt.text || '').trim().length > 0)) && byN.get(36).options.length === 7 && byN.get(36).options.map((opt) => opt.key).join('') === 'ABCDEFG',
+    fillAccepted: fill.every((item) => Array.isArray(item.acceptedAnswers) && item.acceptedAnswers.length >= 1 && item.acceptedAnswers.every((value) => typeof value === 'string' && value.length > 0)) && byN.get(63).acceptedAnswers.join(',') === 'that,which',
+    rubrics: subjective.every((item) => Array.isArray(item.rubric) && item.rubric.length === 4 && item.rubric.every((line) => typeof line === 'string' && line.length >= 8)) && objective.every((item) => Array.isArray(item.rubric) && item.rubric.length === 0) && rubricTotal === EXPECTED_ENGLISH.rubricCount,
+    materialGroups: materialOk && raw.materialGroupCount === EXPECTED_ENGLISH.materialGroups,
+    listeningTranscripts: transcriptOk,
+    methodCards67: cards.length === EXPECTED_ENGLISH.methodCards && Object.keys(methods).length === EXPECTED_ENGLISH.methodCards && questions.every((item) => {
+      const card = methods[item.id];
+      return card && card.questionId === item.id && card.id === item.methodCardId && card.reviewStatus === 'draft' && Array.isArray(card.firstLook) && card.firstLook.length >= 2 && Array.isArray(card.toolChoices) && card.toolChoices.length === 4 && card.toolChoices.filter((choice) => choice.correct).length === 1 && Array.isArray(card.thinking) && card.thinking.length >= 3 && Array.isArray(card.pitfalls) && card.pitfalls.length >= 1 && card.answer && card.answer.form && card.answer.check;
+    }),
+    noExternalUrl: !/https?:\/\//.test(JSON.stringify(raw)),
+    sourceHash: digest === EXPECTED_ENGLISH_SHA256,
+    sourceAudit: audit.questionsSha256 === EXPECTED_ENGLISH_AUDIT.questionsSha256 && audit.sourceHtmlSha256 === EXPECTED_ENGLISH_AUDIT.sourceHtmlSha256 && audit.methodSha256 === EXPECTED_ENGLISH_AUDIT.methodSha256 && audit.judgmentSha256 === EXPECTED_ENGLISH_AUDIT.judgmentSha256 && audit.modelsSha256 === EXPECTED_ENGLISH_AUDIT.modelsSha256
+  };
+  return { cards, checks };
+}
+
+export function loadEnglishPack(workspace) {
+  const examFile = readJsonFile(path.join(workspace, ENGLISH_EXAM_REL_PATH));
+  if (!examFile.ok) {
+    const reason = examFile.missing
+      ? 'M1 找不到 v28 英语整卷数据：' + ENGLISH_EXAM_REL_PATH
+      : 'M1 解析 v28 英语整卷数据失败：' + examFile.error.message;
+    return { ok: false, reason, source: ENGLISH_EXAM_REL_PATH };
+  }
+  const raw = examFile.json && typeof examFile.json === 'object' ? examFile.json : {};
+  const questions = Array.isArray(raw.questions) ? raw.questions : [];
+  const digest = sha256(examFile.buffer);
+  const { cards, checks } = validateEnglishPack(raw, digest, questions);
+  const failed = Object.entries(checks).filter(([, value]) => !value).map(([key]) => key);
+  if (failed.length) return { ok: false, reason: 'M1 英语数据闸门未过：' + failed.join('、'), source: ENGLISH_EXAM_REL_PATH, checks };
+  const audit = raw.sourceAudit || {};
+  return {
+    ok: true,
+    source: ENGLISH_EXAM_REL_PATH,
+    methodPath: audit.methodPath || '',
+    schema: raw.schema,
+    subject: raw.subject,
+    subjectName: raw.subjectName,
+    sourceTitle: raw.sourceTitle,
+    baseDate: raw.baseDate,
+    examDate: raw.examDate,
+    reviewDueDate: raw.reviewDueDate,
+    reviewNextDueAfterPass: raw.reviewNextDueAfterPass,
+    timeLimitSeconds: raw.timeLimitSeconds,
+    questionCount: raw.questionCount,
+    objectiveCount: raw.objectiveCount,
+    subjectiveCount: raw.subjectiveCount,
+    totalScore: raw.totalScore,
+    objectiveScore: raw.objectiveScore,
+    subjectiveScore: raw.subjectiveScore,
+    materialGroupCount: raw.materialGroupCount,
+    materialGroups: raw.materialGroups,
+    questions,
+    questionsSha256: digest,
+    methodSha256: audit.methodSha256 || '',
+    methodCardCount: cards.length,
+    methodCards: raw.methodCards,
+    sourceHashes: {
+      questionsSha256: digest,
+      sourceHtmlSha256: audit.sourceHtmlSha256 || '',
+      methodSha256: audit.methodSha256 || '',
+      judgmentSha256: audit.judgmentSha256 || '',
+      modelsSha256: audit.modelsSha256 || ''
+    },
+    checks
+  };
+}
+
 export function loadExamPacks(workspace) {
   const math = loadExamPack(workspace);
-  if (!math.ok) return { ok: false, reason: math.reason, packs: [], math, physics: null, chemistry: null, biology: null };
+  if (!math.ok) return { ok: false, reason: math.reason, packs: [], math, physics: null, chemistry: null, biology: null, english: null };
   const physics = loadPhysicsPack(workspace);
-  if (!physics.ok) return { ok: false, reason: physics.reason, packs: [], math, physics, chemistry: null, biology: null };
+  if (!physics.ok) return { ok: false, reason: physics.reason, packs: [], math, physics, chemistry: null, biology: null, english: null };
   const chemistry = loadChemistryPack(workspace);
-  if (!chemistry.ok) return { ok: false, reason: chemistry.reason, packs: [], math, physics, chemistry, biology: null };
+  if (!chemistry.ok) return { ok: false, reason: chemistry.reason, packs: [], math, physics, chemistry, biology: null, english: null };
   const biology = loadBiologyPack(workspace);
-  if (!biology.ok) return { ok: false, reason: biology.reason, packs: [], math, physics, chemistry, biology };
-  return { ok: true, packs: [math, physics, chemistry, biology], math, physics, chemistry, biology };
+  if (!biology.ok) return { ok: false, reason: biology.reason, packs: [], math, physics, chemistry, biology, english: null };
+  const english = loadEnglishPack(workspace);
+  if (!english.ok) return { ok: false, reason: english.reason, packs: [], math, physics, chemistry, biology, english };
+  return { ok: true, packs: [math, physics, chemistry, biology, english], math, physics, chemistry, biology, english };
 }

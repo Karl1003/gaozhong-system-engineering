@@ -1,0 +1,17 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-YY-05",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0819",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "方法本身可执行（三大主题×五功能建表、替换并核对语境），但howTested/motherQuestions把“写作两节的日常积累”称作“题干”，且无真题母题/题号锚点；积累是备考行为而非考题。",
+   "fix": "改为“适用场景：写作第一、二节的长期素材积累（备考方法卡，无单一真题母题）；可挂Q66应用文（观点排序）与Q67读后续写（情绪/转折/升华功能句）作为替换练习载体”，同步howTested与motherQuestions。"
+  }
+ ]
+}

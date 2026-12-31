@@ -1,0 +1,142 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-YY-04",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0801",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：定立场或经历主线，拟题，引入-展开-收束，末段点题。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0802",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：标题＋问题目的＋两三条可行做法＋号召与署名日期。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0803",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：读人物冲突伏笔，由两段首句反推任务，每段3—4动作节点。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0804",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "think截断且括号未闭：“身体反应（heart racing、tea…」”，应为tears welling up；心理描写三法（独白/身体反应/比喻）与动作交替的判据成立。",
+   "fix": "think补全为“…再用内心独白、身体反应（heart racing、tears welling up）与比喻三种方式各写一句，最后与动作交替」作为入口；题面若更像「动作描写」先改道。”"
+  },
+  {
+   "cardId": "P206-EXAM-0805",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先定环境功能（烘托/困难/时间），两三感官细节不堆砌。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0806",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：两段各留1—2处，用非谓语/with/倒装/强调改写并保表意。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0807",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：按三大主题语境归类，选对应动词与升华句并核对情节。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0808",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：定社交场景，选关系词与礼貌表达，落社会责任或文化理解。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0809",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：定自然场景（遇险/环保/物种），选动作感官词并升华。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0810",
+   "verdict": "需修改",
+   "issues": [
+    "F1"
+   ],
+   "note": "howTested/motherQuestions/sentence称强调句“用于突出谓语或状语”有误：It is/was…that可强调主语、宾语或状语，不能强调谓语动词；强调谓语须用do/does/did＋动词原形（如He did come）。另本卷56—65未考强调句，主要用于写作加分。",
+   "fix": "将“突出谓语或状语”改为“突出主语、宾语或状语”；补“强调谓语动词用do/does/did＋动词原形，不用It is…that”；题号改为“语法填空/写作均可能，2026 HB卷56—65未单独考查，以当卷为准”，同步howTested、motherQuestions、sentenceParts.recognize、see与sentence。"
+  },
+  {
+   "cardId": "P206-EXAM-0811",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：only+状语、否定词前置等触发部分倒装；修饰主语不倒装。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0812",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "pitfalls“结果状语用to do”以偏概全：现在分词可表顺理成章的结果，不定式（常用only to do）表出乎意料的结果；不能把to do一律当作结果状语错误。其余主被动/先后判据正确。",
+   "fix": "改为“顺理成章的结果用现在分词；出乎意料的结果常用only to do（如hurried only to find…），先判结果是自然还是意外再选形式”。"
+  },
+  {
+   "cardId": "P206-EXAM-0813",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：状从有连词与完整主谓；with结构无连词，承载伴随/原因。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0814",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "think截断且括号未闭：“将发生（with sth to…」”，应为with sth to do；with主动/被动/将来/状态四式判据正确。",
+   "fix": "think补全为“…被动（with sth done）、将发生（with sth to do）还是状态（with加名词加形容词、副词或介词短语），再统一成一个短语挂在主句后」作为入口；题面若更像「非谓语结构」先改道。”"
+  },
+  {
+   "cardId": "P206-EXAM-0815",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：拆前后缀与词根定核心义，回语境验证词性，dis-不一律否定。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0816",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：按词性筛义项，逐一代入看搭配（address等）。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0817",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：记介词与宾语类型，完形按搭配排除，写作整块使用。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0818",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：逻辑词/代词回指/语义递进，段首段尾放显性衔接标记。",
+   "fix": ""
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "Q-YY-05",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "GK2026-YY-53",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：look forward to期待，选D，搭配与积极情感一致。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-54",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：grateful for成长经历，experience可数，选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-55",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：trust roots to guide，信赖根脉指引，选B。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-56",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "steps[1]“daji 是被举办，且表将来”中“表将来”不严谨：本句为 It is common for… 的一般经常性表述，不定式被动式的关键是作真正主语且与 them 被动，并非表将来；易误导学生按将来时判断。答案 to be held 及 feedback/answerCheck 均正确。",
+   "fix": "steps[1] 改为“daji（them）与 hold 是被动关系；it 为形式主语，不定式被动式 to be held 作真正主语，表一般经常性动作”，删去“且表将来”。"
+  },
+  {
+   "cardId": "GK2026-YY-57",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：and并列dates作主语需名词，frequency不可数。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-58",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：朝代专名 Han Dynasty 前用定冠词 the。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-59",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：at that time过去时，并列主语复数用were。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-60",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：daily necessities固定搭配，y变ies用复数。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-61",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：trade A for B以物换物，填介词for。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-62",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：they与draw被动，过去分词Drawn作状语。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-63",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：stands指物且在从句作主语，that/which。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-64",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：介词before后接动名词heading，主动。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-65",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：than比较结构，cheaper而非more cheap。",
+   "fix": ""
+  }
+ ]
+}

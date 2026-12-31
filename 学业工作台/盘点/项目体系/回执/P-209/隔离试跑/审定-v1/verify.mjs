@@ -10,10 +10,12 @@ const INDEX = path.join(HERE, '批次/索引.json');
 const REPORT = path.join(HERE, '审定报告.md');
 const VERDICT_DIR = path.join(HERE, '结论');
 const PIN = {
-  v19: '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783',
-  wl: '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2',
+  v19: '049e13db4079bec53df1acec1a84038bc5e86fec4b2e88f768364fccc9c66ca9',
+  wl: 'ec88d65e6a158fa06f3a6816228491509074225c6d464f67cb3ae2efe130b245',
   v26: '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9',
 };
+const V1_BASE = { v19: '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783', wl: '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2' };
+const EXPECT_MACHINE_ERRORS = 0;
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const fails = [];
@@ -25,12 +27,12 @@ const index = read(INDEX);
 ok(ledger.schema === 'p209/audit-ledger/v1', '台账 schema');
 ok(ledger.rows.length === 1234, `台账行数 ${ledger.rows.length} ≠ 1234`);
 ok(new Set(ledger.rows.map((r) => `${r.layer}:${r.cardId}`)).size === 1234, '台账有重复键');
-ok(ledger.superseded.length === 8, `superseded=${ledger.superseded.length}`);
+ok(ledger.superseded.length === 11, `superseded=${ledger.superseded.length}`);
 for (const [layer, n] of [['K', 825], ['T', 30], ['C', 51], ['Q', 164], ['M', 164]]) ok(ledger.summary.byLayer[layer] === n, `${layer} 行数 ${ledger.summary.byLayer[layer]} ≠ ${n}`);
 ok(ledger.sources.v19.sha256 === PIN.v19, 'v19 源哈希漂移');
 ok(ledger.sources.wl.sha256 === PIN.wl, '物理判断卡源哈希漂移');
 ok(ledger.sources.v26.sha256 === PIN.v26, 'v26 源哈希漂移');
-ok(ledger.summary.machineErrors === 14, `机器预检 errors=${ledger.summary.machineErrors}（预期 14：物理 7 张复合 logic 缺 criterion/boundary）`);
+ok(ledger.summary.machineErrors === EXPECT_MACHINE_ERRORS, `机器预检 errors=${ledger.summary.machineErrors}（预期 ${EXPECT_MACHINE_ERRORS}）`);
 
 const batchCards = new Map();
 let sum = 0;
@@ -81,4 +83,4 @@ ok(fs.existsSync(REPORT), '审定报告缺失');
 ok(fs.readFileSync(REPORT, 'utf8').includes(`已审 ${reviewed} / 1234`), '报告已审数与台账不一致');
 
 if (fails.length) { console.log('AUDIT_VERIFY_FAIL ' + fails.length); for (const f of fails.slice(0, 30)) console.log('  × ' + f); process.exit(1); }
-console.log(`AUDIT_VERIFY_PASS rows=1234 batches=${index.batches.length} reviewed=${reviewed} verdicts=${JSON.stringify(dist)} machineErrors=14`);
+console.log(`AUDIT_VERIFY_PASS rows=1234 batches=${index.batches.length} reviewed=${reviewed} verdicts=${JSON.stringify(dist)} machineErrors=${EXPECT_MACHINE_ERRORS}${Object.keys(V1_BASE).filter((k) => V1_BASE[k] !== PIN[k]).length ? ' sourceDrift=v19:75b7389d→049e13db,wl:15769ed8→ec88d65e(v2.1.1/v1.0.1 并行升级)' : ''}`);

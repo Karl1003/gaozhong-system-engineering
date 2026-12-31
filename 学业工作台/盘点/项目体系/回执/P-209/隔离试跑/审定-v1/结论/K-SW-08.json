@@ -1,0 +1,132 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "K-SW-08",
+  "reviewer": "数学真题审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "P206-EXAM-0133",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：自然选择决定适应方向，适应是结果且具相对性。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0134",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：变异先于选择，有利变异逐代积累，适应具相对性。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0135",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：同一区域同种生物全部个体，是进化与繁殖基本单位。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0136",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：连续自交n代杂合子比例为(1/2)^n，纯合子比例趋增。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0137",
+      "verdict": "需修改",
+      "issues": [
+        "F1",
+        "F3"
+      ],
+      "note": "boundary 与 contrasts 称异花传粉花粉「来自另一植株、须人工控制」两处均错：教材定义为「两朵花之间的传粉」，可发生在同一植株不同花（如玉米雌雄花），自然状态经风或昆虫即可完成；人工控制仅指人工杂交实验的去雄套袋授粉。",
+      "fix": "boundary、basisParts.boundary、contrasts[0].text、sentenceParts.judge/exclude、顶层 sentence 对应句改为：「自花传粉是花粉落到同一朵花柱头上的传粉，天然状态下相当于自交；异花传粉是两朵花之间的传粉，花粉可来自同一植株的不同花或不同植株，自然状态下经风、昆虫等完成，并非须人工控制；人工去雄、套袋、授粉仅用于人工杂交实验。」"
+    },
+    {
+      "cardId": "P206-EXAM-0138",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：解旋酶断氢键、耗ATP，不切断磷酸二酯键。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0139",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：同染色体非等位基因连锁，互换使重组率低于50%。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0140",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "卡名「采集患者的生物样本」只是精准诊断流程首步，正文 criterion/steps/boundary 覆盖取样、测序、生信分析、诊断报告全链并与基因检测对比，名实不符，按卡名检索不到「精准诊断」。",
+      "fix": "卡名改为「精准诊断（基因测序与临床诊断流程）」；logic.candidate、sentenceParts.recognize/judge/exclude、顶层 sentence、think 中作为考法名的「采集患者的生物样本」同步替换；howTested、steps、boundary 及与基因检测的对比保留。"
+    },
+    {
+      "cardId": "P206-EXAM-0141",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：杂种F1未表现的性状为隐性，隐性个体通常为纯合子。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0142",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：生境多样化属生态系统多样性，不是独立第四层次。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0143",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：丰富度只数物种数目，多样性还包含均匀度。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0144",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：瘦素是ob基因编码的蛋白质类激素，口服会被消化。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0145",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：释放激素经垂体门脉；抗利尿激素合成于下丘脑、释放于垂体。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0146",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：体液=细胞内液+细胞外液，消化液尿液泪液不属于。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0147",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：浆细胞产生抗体但不识别抗原，抗体与抗原特异结合。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0148",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：体液调节含激素与CO2、H+等，激素调节是主要内容。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0149",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：先天性免疫缺陷由遗传所致，艾滋病属获得性免疫缺陷。",
+      "fix": ""
+    }
+  ]
+}

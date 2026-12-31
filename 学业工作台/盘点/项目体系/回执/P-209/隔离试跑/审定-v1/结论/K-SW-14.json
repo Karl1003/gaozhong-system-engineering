@@ -1,0 +1,137 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "K-SW-14",
+  "reviewer": "数学真题审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "P206-EXAM-0233",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：透明带破裂、胚胎伸展，与着床区分。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0234",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "卡名「应用细胞生物学」是章首导语截断短语、非可检索概念名；正文实为细胞工程的操作水平，名实不符，与K-SW-13第0220卡同型。",
+      "fix": "卡名、logic.candidate、think、sentence及sentenceParts统一改为「细胞工程（细胞/细胞器水平操作）」；basisParts.note保留导语来源说明。"
+    },
+    {
+      "cardId": "P206-EXAM-0235",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：脱分化形成的无定形薄壁细胞团，区别外植体。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0236",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "卡名「按照人们的愿望」是基因工程定义句中的状语片段、非概念名；正文考的是基因工程定向性与诱变育种随机性之别。",
+      "fix": "卡名、logic.candidate、think、sentence及sentenceParts统一改为「基因工程的定向性（与诱变育种随机性区别）」；basisParts.note保留导语来源说明。"
+    },
+    {
+      "cardId": "P206-EXAM-0237",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：实心致密细胞团、无腔无分化，先于囊胚。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0238",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：组织培养微型繁殖、无性保持母本性状。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0239",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：滋养层→胎膜胎盘，内细胞团→胎儿组织。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0240",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：单一个体繁殖、只含一种微生物。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0241",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：贴壁生长条件，区别接触抑制。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0242",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：体细胞重编程、多能性类似胚胎干细胞。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0243",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：允许特定菌生长抑制其他，区别鉴别。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0244",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：桑葚胚或囊胚、内细胞团均等分割。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0245",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：DNA分子水平重组，需工具酶与载体。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0246",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：自/因/无关变量三分，单一变量原则。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0247",
+      "verdict": "需修改",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "note": "关键步骤「把还原氢还原为还原型辅酶」氧化还原方向与对象错误且读不通；教材原文为NAD+（氧化型辅酶Ⅰ）转化为NADH（还原型辅酶Ⅰ），[H]实质即NADH；boundary本身正确。",
+      "fix": "steps[0]、think、logic.criterion、basisParts.keyStep/criterion、sentence及sentenceParts.judge中该句改为：「明确教材所写还原氢[H]的实质是还原型辅酶Ⅰ（NADH）：氧化型辅酶Ⅰ（NAD+）接受氢（和电子）被还原为NADH」。"
+    },
+    {
+      "cardId": "P206-EXAM-0248",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：薄膜分布色素与ATP酶，基粒由其堆叠。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0249",
+      "verdict": "需修改",
+      "issues": [
+        "F5",
+        "F6"
+      ],
+      "note": "think字段在「二氧化碳中的氧来自…」处截断、括号未闭合、内容缺失；steps[1]、criterion、boundary等其余字段完整正确。",
+      "fix": "think截断句按steps[1]补全为「再按产物反推元素去向（水中的氧来自氧气、二氧化碳中的氧来自葡萄糖与水）」，并补上右括号。"
+    }
+  ]
+}

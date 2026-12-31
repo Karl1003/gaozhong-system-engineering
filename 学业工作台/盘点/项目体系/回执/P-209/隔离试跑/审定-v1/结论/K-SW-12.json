@@ -1,0 +1,124 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "K-SW-12",
+  "subject": "生物",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "P206-EXAM-0200",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：四去向属同化量，未固定太阳能在输入外",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0201",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：以光声温湿磁物理载体判物理信息，区分行为化学",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0202",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：物质循环反复利用且全球，对能量单向递减",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "verdict": "需修改",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "note": "把logistic曲线“拐点处的密度K”写错：拐点对应K/2（增长速率最大），K是稳定期平台的环境容纳量；与本卡boundary“K/2是增长速率最快时的种群密度”自相矛盾，steps[1]/criterion/keyStep/think/SP同句均误。",
+      "fix": "统一改为“定位稳定期平台对应的K（环境容纳量）与拐点处的K/2（增长速率最大，常用于确定渔业最适捕捞后剩余量）”，同步steps、logic.criterion、basisParts.keyStep、think、sentenceParts.judge与顶层sentence；pitfalls保留。"
+    },
+    {
+      "cardId": "P206-EXAM-0204",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：尊重/顺应/保护自然对应生态学规律，口径清楚",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0205",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：群落加非生物环境构成生态系统，对生物群落清楚",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0206",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：生态平衡是动态相对稳定，否定绝对静止正确",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0207",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：输入为生产者固定太阳能（人工另加），物质可循环",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0208",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：抵抗力/恢复力区分清楚，冻原二者皆低例外正确",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0209",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：输入传递转化散失四环节，同化量效率口径正确",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0210",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：能量金字塔必正立，数量金字塔可倒置",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0211",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：一定区域、各种群、同时间三限定，对种群清楚",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0212",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：立体农业对应垂直分层与时间结构，关系准确",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0213",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：初生次生看土壤与繁殖体，季节变化不属演替",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0214",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：能量金字塔正立，数量金字塔可倒置（树—昆虫）",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0215",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：负反馈抑制初始环节，排尿分娩为正反馈例",
+      "fix": ""
+    }
+  ]
+}

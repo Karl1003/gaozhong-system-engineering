@@ -1,0 +1,140 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-YY-03",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0784",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "think截断且括号未闭：“in recent years对应现在完…」”，应为“现在完成时”，示例断词；时态判据本身正确。",
+   "fix": "think补全为“…再找时间状语与上下文时态基准（in recent years对应现在完成时），最后按主谓一致定形式」作为入口；题面若更像「非谓语动词形式判定」先改道。”"
+  },
+  {
+   "cardId": "P206-EXAM-0785",
+   "verdict": "需修改",
+   "issues": [
+    "F3",
+    "F6"
+   ],
+   "note": "boundary称“时态定时间、语态定施受、一致定单复数，三者常同时作用于同一个空”，judge/exclude却把语态一致与时态写成互斥（“不是谓语时态判定”“更像时态就改走”）。本卷59 were即同时考一般过去时与复数主谓一致（非被动），可作叠加例证。",
+   "fix": "judge/exclude改为“同一谓语空常叠加时态、语态与一致（如59 were：at that time过去时＋复数主语一致）；本卡主攻施受关系与单复数，时态基准由时态卡协同，不互斥；若主要难点是时间基准，再走时态卡”。"
+  },
+  {
+   "cardId": "P206-EXAM-0786",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先确认谓语已存在，按主被动与先后选-ing/-ed/to do。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0787",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先行词+从句成分定引导词，主宾/状语分流。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0788",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先定从句成分，缺主宾what、不缺that、是否whether。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0789",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "①think截断“让步althou…」”括号未闭（应为although/even if）；②boundary“定语从句必须紧跟名词”绝对化，分隔式定语从句可与先行词隔开（本批0770亦讲分隔式定从）。",
+   "fix": "think补全为“…让步although/even if、结果so…that），最后核对主将从现规则」”；boundary改为“状语从句修饰谓语或整句、不修饰名词；定语从句修饰先行词，通常紧随其后，但也可被谓语或介词短语分隔（分隔式定语从句）”。"
+  },
+  {
+   "cardId": "P206-EXAM-0790",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：看限定词与谓语单复数，判可数性，不可数名词不加-s。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0791",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：修饰名词用形容词、修饰动/形用副词，than/of-in定比较等级。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0792",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "think截断且括号未闭：“两名词之间判介词搭配（in／on／with／by／f…」”，应为for；冠词与介词判据本身正确。",
+   "fix": "think补全为“…两名词之间判介词搭配（in／on／with／by／for），最后用固定搭配核对」作为入口；题面若更像「名词单复数与不可数名词」先改道。”"
+  },
+  {
+   "cardId": "P206-EXAM-0793",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "think截断且括号未闭：“前后缀派生（-ence／-tion／-…」”，应为-ment／-ful／-ly；派生与非谓语的边界正确。",
+   "fix": "think补全为“…再用前后缀派生（-ence／-tion／-ment／-ful／-ly），最后核对拼写与不可数性」作为入口；题面若更像「非谓语动词形式判定」先改道。”"
+  },
+  {
+   "cardId": "P206-EXAM-0794",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：按文体定称呼/标题/落款等格式要素，成文逐项核对。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0795",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：要点编号成提纲、各配具体信息，成文后逐条回勾。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0796",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "think截断且括号未闭：“建议用it…」”，应为it would be helpful if；对象—语气匹配规则本身正确。",
+   "fix": "think补全为“…请求用I would appreciate it if、建议用it would be helpful if），最后删掉中式直译与命令式表达」作为入口；题面若更像「应用文任务点全覆盖」先改道。”"
+  },
+  {
+   "cardId": "P206-EXAM-0797",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：称呼＋正文三段＋结束语署名，首段目的、中段要点。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0798",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：居中Notice，事由＋时间地点内容要求，落款单位日期。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0799",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：称呼问候→背景设问→两三点论点配例→呼吁致谢。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0800",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：标题＋导语（时地事）＋经过细节＋反响，第三人称过去时。",
+   "fix": ""
+  }
+ ]
+}

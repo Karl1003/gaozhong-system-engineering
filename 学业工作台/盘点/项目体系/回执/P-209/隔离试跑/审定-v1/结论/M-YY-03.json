@@ -1,0 +1,207 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "M-YY-03",
+  "subject": "英语",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "MD-YY-41",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"记叙文\",\"离开小镇重新认识故乡\",\"名词辨析\",\"上下文复现\",\"realization\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-42",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"副词辨析\",\"逻辑强调\",\"only\",\"转折反差\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-43",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"名词复现\",\"词汇复现\",\"questions\",\"上下文线索\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-44",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"语境推断\",\"novelty\",\"新奇的人或物\",\"词义推断\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-45",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"情感态度推断\",\"thankful for\",\"感激\",\"形容词\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-46",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"动词搭配\",\"complain about\",\"抱怨\",\"固定搭配\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-47",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"转折逻辑\",\"however\",\"副词\",\"前后语义相反\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-48",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"语境推断\",\"leaving\",\"离开小镇\",\"动词辨析\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-49",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"词义辨析\",\"value\",\"珍视\",\"动词\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-50",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"固定搭配\",\"extension of your family\",\"家庭的延伸\",\"名词\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-51",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"上下文概括\",\"lifestyle\",\"生活方式\",\"this 指代\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-52",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"词义辨析\",\"surroundings\",\"周边环境\",\"名词\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-53",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"动词短语辨析\",\"look forward to\",\"期待\",\"固定短语\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-54",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"词义辨析\",\"experience\",\"经历\",\"可数名词\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-55",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"词义辨析\",\"trust\",\"信赖\",\"trust sb to do\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-56",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 to be held 与题库一致，判据与陷阱成立；两处需改：①steps 第2步“daji 是被举办，且表将来”不严谨——本句为 It is common for… 一般经常性表述，关键是不定式作真正主语且与 them 被动，并非表将来（与同题 Q 卡 GK2026-YY-56 同码 F6）；②aliases 仅1条且整句复制 knowledge 长句，非检索词。",
+      "fix": "①steps[1] 改为“daji（them）与 hold 是被动关系；it 为形式主语，不定式被动式 to be held 作真正主语，表一般经常性动作”，删去“且表将来”；②aliases 改为短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"说明文\",\"农村集市大集\",\"非谓语动词\",\"不定式被动式\",\"to be held\"]。"
+    },
+    {
+      "cardId": "MD-YY-57",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"词性转换\",\"frequent 变名词\",\"frequency\",\"不可数名词\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-58",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"冠词\",\"Han Dynasty\",\"定冠词 the\",\"朝代专名\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-59",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"时态与主谓一致\",\"at that time\",\"一般过去时\",\"were\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-60",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"名词复数\",\"daily necessities\",\"necessity 复数\",\"y变i加es\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-61",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"介词搭配\",\"trade A for B\",\"以物易物\",\"for\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-62",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"非谓语动词\",\"过去分词作状语\",\"Drawn\",\"被动关系\"]；不要用整句 knowledge 充当唯一别名。"
+    }
+  ]
+}

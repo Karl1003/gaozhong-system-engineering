@@ -1,0 +1,50 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "C-YY-01",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "CP-YY-01",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：36总结/37递进指代/39例证/40呼应，接口成立。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-YY-02",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：41—55完形，语境情感搭配交织，接口真实。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-YY-03",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：56—65语法，句法→词形→语境，十题对应。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-YY-04",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：26/27/29/31/34/35推断+25情感，定位比对。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-YY-05",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：66投稿任务点/格式/语域/结构同时满足。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-YY-06",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：67首句衔接→情节→描写主题，线索一致。",
+   "fix": ""
+  }
+ ]
+}

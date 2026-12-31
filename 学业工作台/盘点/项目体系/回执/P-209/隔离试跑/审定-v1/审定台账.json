@@ -4,17 +4,17 @@
  "sources": {
   "v19": {
    "path": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
-   "bytes": 6219641,
-   "sha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+   "bytes": 6231964,
+   "sha256": "049e13db4079bec53df1acec1a84038bc5e86fec4b2e88f768364fccc9c66ca9",
    "schema": "p209/exam-judgment-library/v2.1",
-   "version": "v2.1"
+   "version": "v2.1.1"
   },
   "wl": {
    "path": "隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
-   "bytes": 106124,
-   "sha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2",
+   "bytes": 108286,
+   "sha256": "ec88d65e6a158fa06f3a6816228491509074225c6d464f67cb3ae2efe130b245",
    "schema": "p209-physics-judgment-cards/v1",
-   "version": "v1.0"
+   "version": "v1.0.1"
   },
   "v26": {
    "path": "隔离试跑/v26-统一题目模型层/data/unified-model-cards.json",
@@ -44,14 +44,14 @@
    "物理": 404,
    "未分科": 6
   },
-  "machineErrors": 14,
+  "machineErrors": 0,
   "machineWarnings": 461,
-  "aiReviewed": 715,
+  "aiReviewed": 1234,
   "aiVerdicts": {
-   "通过": 499,
-   "需修改": 216
+   "通过": 850,
+   "需修改": 384
   },
-  "verdictFiles": 52,
+  "verdictFiles": 87,
   "problems": []
  },
  "superseded": [
@@ -99,6 +99,24 @@
   },
   {
    "cardId": "CP-WL-04",
+   "layer": "C",
+   "by": "物理15题判断卡-v1",
+   "reason": "v19 物理复合卡 questionIds 为空，正式 v2-split 读物理15题判断卡-v1 同名卡"
+  },
+  {
+   "cardId": "CP-WL-05",
+   "layer": "C",
+   "by": "物理15题判断卡-v1",
+   "reason": "v19 物理复合卡 questionIds 为空，正式 v2-split 读物理15题判断卡-v1 同名卡"
+  },
+  {
+   "cardId": "CP-WL-06",
+   "layer": "C",
+   "by": "物理15题判断卡-v1",
+   "reason": "v19 物理复合卡 questionIds 为空，正式 v2-split 读物理15题判断卡-v1 同名卡"
+  },
+  {
+   "cardId": "CP-WL-07",
    "layer": "C",
    "by": "物理15题判断卡-v1",
    "reason": "v19 物理复合卡 questionIds 为空，正式 v2-split 读物理15题判断卡-v1 同名卡"
@@ -4367,7 +4385,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：反密码子在tRNA上与密码子互补，A-U、G-C配对。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0101",
@@ -4386,7 +4411,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：由表现型推基因型集合，再用子代比例反推亲本。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0102",
@@ -4400,7 +4432,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：定位碱基改变并按简并性、移码判后果，区分基因重组。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0103",
@@ -4419,7 +4458,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：按模板产物定转录与翻译，场所为细胞核和核糖体。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0104",
@@ -4438,7 +4484,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：基因频率=某基因数除以全部等位基因数，注意性染色体拷贝。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0105",
@@ -4452,7 +4505,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：受精卵发育且含三个以上染色体组，秋水仙素抑制纺锤体形成。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0106",
@@ -4479,7 +4539,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think、sentenceParts.judge、logic.criterion、basisParts.keyStep/criterion 均在「（个别增减、成倍增减」处括号未闭合、内容截断；steps[1] 有完整分类。",
+    "fix": "上述字段中「先看变化发生在染色体整体层面还是碱基层面，再在数目与结构两类中细分（个别增减、成倍增减」统一替换为 steps[1] 完整表述：「看变化发生在染色体整体层面还是碱基层面，再在数目与结构两类中细分（个别增减、成倍增减；缺失、重复、倒位、易位）」；顶层 sentence 的 judge 句同步替换，补全右括号与结构变异四类型。",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0107",
@@ -4498,7 +4568,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：DNA中A-T、G-C配对，双链嘌呤总数等于嘧啶总数。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0108",
@@ -4512,7 +4589,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：突变含基因突变与染色体变异，基因重组排除在外。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0109",
@@ -4531,7 +4615,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：同源染色体相同位置控制相对性状，DD两个D为相同基因。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0110",
@@ -4545,7 +4636,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：核糖体上按密码子翻译，肽键数=氨基酸数减肽链数。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0111",
@@ -4559,7 +4657,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：碱基序列不变而表达与表型可遗传变化，区别于基因突变。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0112",
@@ -4578,7 +4683,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：DNA一条链为模板、核糖核苷酸为原料、RNA聚合酶催化。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0113",
@@ -4597,7 +4709,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：限制酶识别特异序列并切磷酸二酯键，连接酶反向拼接。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0114",
@@ -4620,7 +4739,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：中心法则含复制、转录、翻译及RNA复制、逆转录，病毒为特例。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0115",
@@ -4639,7 +4765,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：重组两时点为减Ⅰ后期自由组合与四分体交叉互换，受精结合不算。",
+    "fix": "",
+    "batchId": "K-SW-06",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0116",
@@ -4653,7 +4786,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：自然状态交配并产生可育后代，骡不育故马驴非同一物种。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0117",
@@ -4667,7 +4807,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：先确认受精卵发育起点，再看体细胞是否含两个染色体组。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0118",
@@ -4686,7 +4833,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "卡名「什么观点」是设问碎片、无概念名，学生无法检索；logic.candidate、sentenceParts.recognize 也把它当考法名。正文实为达尔文进化论核心观点与思想史意义。",
+    "fix": "卡名改为「达尔文进化论的核心观点（共同祖先与自然选择）」；logic.candidate、sentenceParts.recognize、顶层 sentence 首句中的「什么观点」同步替换为该名；howTested 与 steps 内容保留。",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0119",
@@ -4705,7 +4861,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：假说须可检验并作预测，演绎预测测交，实验比对属验证。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0120",
@@ -4719,7 +4882,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：同一核素半衰期固定、不受环境影响，每过一个减半。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0121",
@@ -4738,7 +4908,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：花蕾期对母本去雄，去雄后套袋、授粉后再套袋。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0122",
@@ -4752,7 +4929,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：地理隔离是空间基因交流中断，生殖隔离才标志新物种。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0123",
@@ -4766,7 +4950,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "boundary 无条件称子一代「表现一致」，缺纯合亲本杂交限定；教材原文为纯合亲本杂交 F1 总是高茎，一般杂交 F1 可分离（如 Aa×aa）。",
+    "fix": "boundary、basisParts.boundary、contrasts[0].text、sentenceParts.judge/exclude、顶层 sentence 对应句改为：「在孟德尔纯合亲本杂交实验中，子一代（F1）是亲本杂交产生的第一代、表现一致（均为显性性状），子二代（F2）由 F1 自交产生并出现性状分离；一般杂交中 F1 是否一致取决于亲本基因型，如 Aa×aa 的 F1 即出现 1∶1 分离。」",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0124",
@@ -4785,7 +4978,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "boundary 称子二代「由子一代自交产生」，与同卡 steps[0]「自交（或相互交配）」及动物杂交实际不一致；雌雄异体生物 F2 多由 F1 相互交配产生。",
+    "fix": "boundary、basisParts.boundary、contrasts[0].text、sentenceParts.judge/exclude、顶层 sentence 对应句中「子二代由子一代自交产生」改为「子二代通常由子一代自交产生（动物等雌雄异体生物为 F1 相互交配）」；测交后代对比与比例内容保留。",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0125",
@@ -4804,7 +5006,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：两对基因位于非同源染色体时逐对独立分离、自由组合。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0126",
@@ -4818,7 +5027,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "异花传粉定义窄化为「不同植株的花之间」，与教材原文「两朵花之间的传粉过程叫作异花传粉」不符：同一植株不同花（如玉米雌雄花）之间传粉也属异花传粉；自花传粉教材限定同一朵花，卡写「同一朵花或同一植株」偏宽，混淆传粉方式与遗传上的自交。",
+    "fix": "boundary 改为：「自花传粉是两性花的花粉落到同一朵花的雌蕊柱头上；异花传粉是两朵花之间的传粉（花粉来自另一朵花，可来自同一植株的不同花，如玉米雌雄同株的雄花与雌花，也可来自不同植株），判断看花粉来自同一朵花还是另一朵花，而非是否同一植株；同一植株不同花之间传粉属异花传粉，但遗传上相当于自交。」howTested、steps[0]、logic.criterion、basisParts.criterion/keyStep、think、顶层 sentence 及 sentenceParts.judge/exclude、contrasts[0].text 中「花粉来自另一植株/不同植株」同步改为「花粉来自另一朵花（豌豆人工杂交中另一朵花来自另一植株）」；可注明隔离题库「另一植株」是豌豆杂交语境的简化答题口径，并非教材定义。",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0127",
@@ -4837,7 +5055,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：杂种后代同时出现显隐性状是现象，等位基因分离是基因层面。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0128",
@@ -4851,7 +5076,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：斑驴兽为斑马×驴杂种且不育，是生殖隔离的具体实例。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0129",
@@ -4865,7 +5097,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：F1显现的亲本性状为显性，显性不等于常见或有利。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0130",
@@ -4879,7 +5118,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：杂合子成对遗传因子不同，可用自交或测交后代验证。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0131",
@@ -4898,7 +5144,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "boundary 称「初级卵母细胞是减数第一次分裂开始前的细胞」时期错误：卵原细胞染色体复制后即成为初级卵母细胞，它处于减数第一次分裂（前期至末期），经减Ⅰ不均等分裂形成次级卵母细胞与第一极体（教材原文）。",
+    "fix": "boundary、basisParts.boundary、contrasts[0].text、顶层 sentence 及 sentenceParts.judge/exclude、logic.boundary 改为：「卵原细胞经染色体复制后成为初级卵母细胞，初级卵母细胞处于减数第一次分裂（前期至末期）、含同源染色体；经减数第一次分裂不均等分裂形成较大的次级卵母细胞和较小的第一极体，次级卵母细胞处于减数第二次分裂、无同源染色体。」",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0132",
@@ -4912,7 +5167,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：不能自然交配或后代不育即生殖隔离，是新物种形成标志。",
+    "fix": "",
+    "batchId": "K-SW-07",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0133",
@@ -4931,7 +5193,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：自然选择决定适应方向，适应是结果且具相对性。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0134",
@@ -4954,7 +5223,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：变异先于选择，有利变异逐代积累，适应具相对性。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0135",
@@ -4973,7 +5249,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：同一区域同种生物全部个体，是进化与繁殖基本单位。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0136",
@@ -4987,7 +5270,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：连续自交n代杂合子比例为(1/2)^n，纯合子比例趋增。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0137",
@@ -5001,7 +5291,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1",
+     "F3"
+    ],
+    "note": "boundary 与 contrasts 称异花传粉花粉「来自另一植株、须人工控制」两处均错：教材定义为「两朵花之间的传粉」，可发生在同一植株不同花（如玉米雌雄花），自然状态经风或昆虫即可完成；人工控制仅指人工杂交实验的去雄套袋授粉。",
+    "fix": "boundary、basisParts.boundary、contrasts[0].text、sentenceParts.judge/exclude、顶层 sentence 对应句改为：「自花传粉是花粉落到同一朵花柱头上的传粉，天然状态下相当于自交；异花传粉是两朵花之间的传粉，花粉可来自同一植株的不同花或不同植株，自然状态下经风、昆虫等完成，并非须人工控制；人工去雄、套袋、授粉仅用于人工杂交实验。」",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0138",
@@ -5020,7 +5320,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：解旋酶断氢键、耗ATP，不切断磷酸二酯键。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0139",
@@ -5039,7 +5346,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：同染色体非等位基因连锁，互换使重组率低于50%。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0140",
@@ -5058,7 +5372,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "卡名「采集患者的生物样本」只是精准诊断流程首步，正文 criterion/steps/boundary 覆盖取样、测序、生信分析、诊断报告全链并与基因检测对比，名实不符，按卡名检索不到「精准诊断」。",
+    "fix": "卡名改为「精准诊断（基因测序与临床诊断流程）」；logic.candidate、sentenceParts.recognize/judge/exclude、顶层 sentence、think 中作为考法名的「采集患者的生物样本」同步替换；howTested、steps、boundary 及与基因检测的对比保留。",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0141",
@@ -5072,7 +5395,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：杂种F1未表现的性状为隐性，隐性个体通常为纯合子。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0142",
@@ -5091,7 +5421,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：生境多样化属生态系统多样性，不是独立第四层次。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0143",
@@ -5110,7 +5447,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：丰富度只数物种数目，多样性还包含均匀度。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0144",
@@ -5129,7 +5473,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：瘦素是ob基因编码的蛋白质类激素，口服会被消化。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0145",
@@ -5148,7 +5499,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：释放激素经垂体门脉；抗利尿激素合成于下丘脑、释放于垂体。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0146",
@@ -5162,7 +5520,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：体液=细胞内液+细胞外液，消化液尿液泪液不属于。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0147",
@@ -5176,7 +5541,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：浆细胞产生抗体但不识别抗原，抗体与抗原特异结合。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0148",
@@ -5195,7 +5567,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：体液调节含激素与CO2、H+等，激素调节是主要内容。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0149",
@@ -5209,7 +5588,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：先天性免疫缺陷由遗传所致，艾滋病属获得性免疫缺陷。",
+    "fix": "",
+    "batchId": "K-SW-08",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0150",
@@ -5223,7 +5609,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：无导管、分泌物为激素直接入血；胰腺外分泌部与胰岛分属两类。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0151",
@@ -5242,7 +5635,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：内环境即细胞外液；血浆蛋白属，血红蛋白与呼吸酶不属。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0152",
@@ -5256,7 +5656,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：下丘脑—垂体—靶腺逐层促进，负反馈反向抑制。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0153",
@@ -5270,7 +5677,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：Na+内流形成内正外负，协助扩散不耗ATP，呈全或无。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0154",
@@ -5289,7 +5703,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：兴奋是细胞活跃状态，动作电位是其电生理表现，感觉在大脑皮层形成。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0155",
@@ -5308,7 +5729,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：卡疤是接种卡介苗后的皮肤痕迹，属特异性免疫的预防而非治疗。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0156",
@@ -5327,7 +5755,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：反射需中枢神经系统与完整反射弧，含羞草闭合属应激性。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0157",
@@ -5341,7 +5776,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：系统效果反过来调节自身，负反馈为主，分娩凝血为正反馈。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0158",
@@ -5360,7 +5802,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：感光在尖端、弯曲在尖端下部，背光侧生长素多生长快。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0159",
@@ -5379,7 +5828,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：免疫排斥以细胞免疫为主，配型与免疫抑制剂可降低排斥。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0160",
@@ -5393,7 +5849,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：有导管、分泌物经导管排到体外或消化腔，如汗腺唾液腺。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0161",
@@ -5407,7 +5870,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：赤霉菌产生赤霉素致水稻疯长，病株增高、结实率下降。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0162",
@@ -5426,7 +5896,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：浆细胞产生蛋白质类抗体并特异结合抗原；溶菌酶非特异。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0163",
@@ -5445,7 +5922,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：抗原能引发免疫反应并特异结合，不一定是病原体。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0164",
@@ -5464,7 +5948,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：摄取加工并呈递抗原，树突状细胞、巨噬细胞、B细胞属之。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0165",
@@ -5483,7 +5974,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：持续低温诱导开花，处理时期为种子萌发期或幼苗期。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0166",
@@ -5502,7 +6000,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：铃声等无关刺激经与食物多次结合成为条件刺激，需强化维持。",
+    "fix": "",
+    "batchId": "K-SW-09",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0167",
@@ -5516,7 +6021,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：后天学习形成、需大脑皮层、可消退；缩手膝跳属非条件反射。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0168",
@@ -5530,7 +6042,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：植物体内产生、可运输、微量高效；萘乙酸等人工合成的是调节剂。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0169",
@@ -5544,7 +6063,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：人工合成、性质稳定作用持久，乙烯利催熟、青鲜素抑芽。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0170",
@@ -5563,7 +6089,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：流感病毒为RNA病毒、无细胞结构、专性寄生，抗原变异致疫苗更新。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0171",
@@ -5582,7 +6115,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：激素与CO2等经体液传送调节，激素调节是体液调节主要部分。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0172",
@@ -5596,7 +6136,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：后天获得、针对特定抗原，由第三道防线承担。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0173",
@@ -5610,7 +6157,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：生物电是生命活动电现象总称，动作电位是其具体形式之一。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0174",
@@ -5629,7 +6183,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "卡名「神经」是截断单词，并非一种调节方式；正文与边界实指「神经—体液调节」，且 candidate 与 contrast「神经调节」近形易混，学生无法按名检索。",
+    "fix": "卡名改为「神经—体液调节」；logic.candidate、sentenceParts.recognize/judge/exclude、顶层 sentence、think 中作为考法名的「神经」同步替换为「神经—体液调节」；contrast「神经调节」及「神经启动、激素为最终效应环节」的两段式边界保留。",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0175",
@@ -5643,7 +6206,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：神经末梢是神经纤维末端细小分支，传入末梢在感受器、传出在效应器。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0176",
@@ -5662,7 +6232,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：玉米粒植物学上为颖果，果皮与种皮愈合，农业习称种子。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0177",
@@ -5676,7 +6253,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：内环境成分与理化性质相对稳定，靠神经—体液—免疫网络调节。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0178",
@@ -5695,7 +6279,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：突触小体是轴突末梢膨大、属突触前结构，内含突触小泡。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0179",
@@ -5709,7 +6300,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：细胞毒性T细胞接触并裂解靶细胞，针对胞内病原体与移植器官。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0180",
@@ -5728,7 +6326,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：胚芽鞘是单子叶植物胚芽外保护套，尖端感光产生长素、下部弯曲。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0181",
@@ -5747,7 +6352,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "howTested、motherQuestions、logic.signal、sentenceParts.recognize 称「破坏脊髓后为何仍能完成屈腿反射」，与脊蛙实验相反：脊蛙是去除脑、保留脊髓，去脑后屈腿反射仍可完成；破坏脊髓后反射消失。同卡 boundary、steps、pitfalls 表述正确，卡内自相矛盾。",
+    "fix": "将上述字段中「破坏脊髓后为何仍能完成屈腿反射」改为「去除脑（破坏大脑）保留脊髓后为何仍能完成屈腿反射，而破坏脊髓后屈腿反射为何消失」；steps 中「区分破坏大脑与破坏脊髓两种处理」及 boundary、pitfalls 保留。",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0182",
@@ -5766,7 +6380,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：脑血管阻塞致大脑皮层区损伤、反射弧完好，区别于脊髓损伤。",
+    "fix": "",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0183",
@@ -5785,7 +6406,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "boundary、contrasts[0].text、sentenceParts.judge/exclude、顶层 sentence、logic.boundary/contrast 中「可受意识支配支配」重复「支配」，语句不通，需删去一个。",
+    "fix": "上述各字段中的「可受意识支配支配」统一改为「可受意识支配」；自主神经系统支配内脏血管腺体、不受意识随意支配的其余表述保留。",
+    "batchId": "K-SW-10",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0184",
@@ -5799,7 +6429,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：攻击自身、免疫自稳失调，与过敏边界清楚",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0185",
@@ -5813,7 +6450,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F7"
+    ],
+    "note": "方法正文正确（HIV主要侵染辅助性T细胞、体液与细胞免疫同时受损、后天获得，对先天性），但依据不闭合：basis.note自述所引“清单教材定义句”实为先天性免疫缺陷病（重症联合免疫缺陷病SCID）定义，sourceName却标为获得性免疫缺陷病原文。",
+    "fix": "回源SW-GN-180：把SCID/先天性免疫缺陷病定义句移至“先天性免疫缺陷病”卡；本卡basis.sourceName/note改引选必1第4章第3节“获得性免疫缺陷病（如艾滋病）”及HIV侵染辅助性T细胞原文（教材：先天性如重症联合免疫缺陷病，获得性如艾滋病）；源数据错位转content/P-402 owner，判据与边界正文保留。",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0186",
@@ -5827,7 +6473,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：人工合成且类似植物激素，对植物激素区分准确",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0187",
@@ -5846,7 +6499,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：赤霉素促伸长萌发与果实发育，恶苗病源于赤霉菌",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0188",
@@ -5860,7 +6520,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：过敏原是抗原子集，包含关系正确",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0189",
@@ -5879,7 +6546,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：再次接触、组胺、抗体吸附细胞，过敏机制完整",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0190",
@@ -5893,7 +6567,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：静息K+外流内负外正、动作Na+内流",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0191",
@@ -5907,7 +6588,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：非条件反射生来具有、低级中枢，对条件反射清楚",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0192",
@@ -5921,7 +6609,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：前两道防线非特异；吞噬细胞呈递属特异，pitfall准",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0193",
@@ -5940,7 +6635,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：鸦片海洛因属毒品，吗啡两重属性与教材一致",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0194",
@@ -5959,7 +6661,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：超数排卵用促性腺激素、靶卵巢，对同期发情",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0195",
@@ -5978,7 +6687,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：表3-2水收支（70kg、四去路）与教材一致",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0196",
@@ -6001,7 +6717,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F5"
+    ],
+    "note": "信号“原理—措施”是通用表头碎片、无应用题面信息，过宽且占位（F2/F5）；logic.criterion与think/SP.judge只保留步骤1“读案例明目标”，漏掉核心落点“把做法对到自生/循环/协调/整体四原理”及生态经济社会效益评价（steps[1][2]）；basis.keyStep空、来源仅Wikipedia单源。边界（对生态农业）成立。",
+    "fix": "signal/recognize改为真实情境：“看到桑基鱼塘、矿区或湿地修复、沼气池等生态工程流程图，问遵循的生态学原理或方案合理性”；criterion与keyStep补全为“读流程明确问题目标→把措施对到自生、循环、协调、整体四原理→兼顾生态/经济/社会效益与环境承载力”，同步think、sentenceParts.judge与顶层sentence；source换选必2第4章第3节生态工程（教材表述“整体、协调、循环、自生”）。",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0197",
@@ -6015,7 +6741,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：密度制约含食物、天敌、传染病，例子正确",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0198",
@@ -6029,7 +6762,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：抵抗力与恢复力负相关，冻原二者皆低例外准确",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0199",
@@ -6043,7 +6783,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：抵抗力稳定性定义与自我调节基础，边界清楚",
+    "fix": "",
+    "batchId": "K-SW-11",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0200",
@@ -6062,7 +6809,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：四去向属同化量，未固定太阳能在输入外",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0201",
@@ -6081,7 +6835,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：以光声温湿磁物理载体判物理信息，区分行为化学",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0202",
@@ -6100,7 +6861,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：物质循环反复利用且全球，对能量单向递减",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0203",
@@ -6119,7 +6887,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1",
+     "F6"
+    ],
+    "note": "把logistic曲线“拐点处的密度K”写错：拐点对应K/2（增长速率最大），K是稳定期平台的环境容纳量；与本卡boundary“K/2是增长速率最快时的种群密度”自相矛盾，steps[1]/criterion/keyStep/think/SP同句均误。",
+    "fix": "统一改为“定位稳定期平台对应的K（环境容纳量）与拐点处的K/2（增长速率最大，常用于确定渔业最适捕捞后剩余量）”，同步steps、logic.criterion、basisParts.keyStep、think、sentenceParts.judge与顶层sentence；pitfalls保留。",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0204",
@@ -6138,7 +6916,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：尊重/顺应/保护自然对应生态学规律，口径清楚",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0205",
@@ -6152,7 +6937,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：群落加非生物环境构成生态系统，对生物群落清楚",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0206",
@@ -6171,7 +6963,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：生态平衡是动态相对稳定，否定绝对静止正确",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0207",
@@ -6190,7 +6989,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：输入为生产者固定太阳能（人工另加），物质可循环",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0208",
@@ -6213,7 +7019,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：抵抗力/恢复力区分清楚，冻原二者皆低例外正确",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0209",
@@ -6232,7 +7045,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：输入传递转化散失四环节，同化量效率口径正确",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0210",
@@ -6246,7 +7066,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：能量金字塔必正立，数量金字塔可倒置",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0211",
@@ -6260,7 +7087,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：一定区域、各种群、同时间三限定，对种群清楚",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0212",
@@ -6279,7 +7113,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：立体农业对应垂直分层与时间结构，关系准确",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0213",
@@ -6298,7 +7139,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：初生次生看土壤与繁殖体，季节变化不属演替",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0214",
@@ -6317,7 +7165,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：能量金字塔正立，数量金字塔可倒置（树—昆虫）",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0215",
@@ -6336,7 +7191,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：负反馈抑制初始环节，排尿分娩为正反馈例",
+    "fix": "",
+    "batchId": "K-SW-12",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0216",
@@ -6355,7 +7217,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：分母为种群总数、分子为迁入数，对出生率清楚",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0217",
@@ -6369,7 +7238,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：作用强度是否随密度变化判非密度制约，传染病反例",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0218",
@@ -6392,7 +7268,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：生态位三方面（空间/资源/种间关系）与教材一致",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0219",
@@ -6411,7 +7294,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：持续分裂加多向分化两能力，对癌细胞特征清楚",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0220",
@@ -6430,7 +7320,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名（basis.note亦自述“实指生物技术应用中的伦理关系”），think/sentence反复以其作路由名，学生无法据此检索；内容（伦理法律、不伤害/知情同意/尊严、禁生殖性克隆人）正确。",
+    "fix": "卡名改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，同步think、sentence、sentenceParts中旧名；导语原句保留于basis.note；source锚定选必3第4章第2节“关注生殖性克隆人”。",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0221",
@@ -6449,7 +7348,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：重构胚为供体核加去核卵母细胞，对受精卵正确",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0222",
@@ -6468,7 +7374,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：灭菌杀一切含芽孢孢子，灼烧高压干热分类正确",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0223",
@@ -6487,7 +7400,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：消毒不杀芽孢孢子，与灭菌对比及操作归类正确",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0224",
@@ -6506,7 +7426,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F3"
+    ],
+    "note": "boundary把“化学诱导多能干细胞”与“iPS细胞”当成并列两类，称iPS仅由四种转录因子导入、存在基因整合风险；与教材不符：教材原文“用4种小分子化合物诱导小鼠成纤维细胞转变成iPS细胞（这种细胞又被称为化学诱导多能干细胞）”，即化学诱导多能干细胞是iPS的一种诱导途径/别称；教材把优势表述为避免转录因子诱导可能带来的致癌风险。",
+    "fix": "改写boundary/criterion/think：二者同属诱导多能干细胞（iPS），区别在诱导方式——4种转录因子导入对比4种小分子化合物诱导；化学法可避免转录因子相关的致癌（及整合）风险，不得表述为两个并列细胞类型；source保留选必3第4章第2节（“4种小分子化合物”确有教材依据）。",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0225",
@@ -6525,7 +7454,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：透明带内总体积不变、细胞数增、单个变小",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0226",
@@ -6544,7 +7480,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：分瓶前为原代、分瓶后为传代，判据清楚",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0227",
@@ -6563,7 +7506,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：成分已知严格配制为合成，加血清含天然成分",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0228",
@@ -6577,7 +7527,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：囊胚腔加内细胞团滋养层分化，对桑葚胚准确",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0229",
@@ -6596,7 +7553,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：动物细胞用液体培养基常加血清，定期换液",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0230",
@@ -6615,7 +7579,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：纯培养看是否由单个细胞繁殖，菌落为形态依据",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0231",
@@ -6634,7 +7605,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：工程菌含并表达外源目的基因，风险两面性清楚",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0232",
@@ -6648,7 +7626,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：外植体须离体，脱分化成愈伤组织，激素配比决定",
+    "fix": "",
+    "batchId": "K-SW-13",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0233",
@@ -6667,7 +7652,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：透明带破裂、胚胎伸展，与着床区分。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0234",
@@ -6686,7 +7678,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "卡名「应用细胞生物学」是章首导语截断短语、非可检索概念名；正文实为细胞工程的操作水平，名实不符，与K-SW-13第0220卡同型。",
+    "fix": "卡名、logic.candidate、think、sentence及sentenceParts统一改为「细胞工程（细胞/细胞器水平操作）」；basisParts.note保留导语来源说明。",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0235",
@@ -6700,7 +7701,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：脱分化形成的无定形薄壁细胞团，区别外植体。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0236",
@@ -6719,7 +7727,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "卡名「按照人们的愿望」是基因工程定义句中的状语片段、非概念名；正文考的是基因工程定向性与诱变育种随机性之别。",
+    "fix": "卡名、logic.candidate、think、sentence及sentenceParts统一改为「基因工程的定向性（与诱变育种随机性区别）」；basisParts.note保留导语来源说明。",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0237",
@@ -6733,7 +7750,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：实心致密细胞团、无腔无分化，先于囊胚。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0238",
@@ -6752,7 +7776,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：组织培养微型繁殖、无性保持母本性状。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0239",
@@ -6771,7 +7802,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：滋养层→胎膜胎盘，内细胞团→胎儿组织。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0240",
@@ -6785,7 +7823,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：单一个体繁殖、只含一种微生物。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0241",
@@ -6804,7 +7849,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：贴壁生长条件，区别接触抑制。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0242",
@@ -6823,7 +7875,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：体细胞重编程、多能性类似胚胎干细胞。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0243",
@@ -6842,7 +7901,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：允许特定菌生长抑制其他，区别鉴别。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0244",
@@ -6865,7 +7931,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：桑葚胚或囊胚、内细胞团均等分割。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0245",
@@ -6884,7 +7957,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：DNA分子水平重组，需工具酶与载体。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0246",
@@ -6898,7 +7978,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：自/因/无关变量三分，单一变量原则。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0247",
@@ -6917,7 +8004,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1",
+     "F6"
+    ],
+    "note": "关键步骤「把还原氢还原为还原型辅酶」氧化还原方向与对象错误且读不通；教材原文为NAD+（氧化型辅酶Ⅰ）转化为NADH（还原型辅酶Ⅰ），[H]实质即NADH；boundary本身正确。",
+    "fix": "steps[0]、think、logic.criterion、basisParts.keyStep/criterion、sentence及sentenceParts.judge中该句改为：「明确教材所写还原氢[H]的实质是还原型辅酶Ⅰ（NADH）：氧化型辅酶Ⅰ（NAD+）接受氢（和电子）被还原为NADH」。",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0248",
@@ -6936,7 +8033,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：薄膜分布色素与ATP酶，基粒由其堆叠。",
+    "fix": "",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0249",
@@ -6959,7 +8063,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think字段在「二氧化碳中的氧来自…」处截断、括号未闭合、内容缺失；steps[1]、criterion、boundary等其余字段完整正确。",
+    "fix": "think截断句按steps[1]补全为「再按产物反推元素去向（水中的氧来自氧气、二氧化碳中的氧来自葡萄糖与水）」，并补上右括号。",
+    "batchId": "K-SW-14",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0250",
@@ -6973,7 +8087,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：人为改变的处理因素，一组只设一个。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0251",
@@ -6987,7 +8108,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：葡萄糖→2酒精+2CO2，区别乳酸发酵。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0252",
@@ -7006,7 +8134,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：催化能力，用产物生成或底物消耗表示。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0253",
@@ -7025,7 +8160,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：毕希纳提取液实验，催化可脱离活细胞。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0254",
@@ -7044,7 +8186,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：天然混合菌、不接种纯种，区别发酵工程。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0255",
@@ -7063,7 +8212,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：CO2固定产物，还原需[H]与ATP。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0256",
@@ -7077,7 +8233,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：丙酮酸还原为乳酸、不产生CO2。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0257",
@@ -7091,7 +8254,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：类囊体薄膜，水分解产O2、[H]、ATP。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0258",
@@ -7105,7 +8275,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：复合光色散形成光带，区别吸收光谱。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0259",
@@ -7124,7 +8301,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：狭义发酵=微生物无氧呼吸，醋酸发酵例外已注。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0260",
@@ -7138,7 +8322,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：随自变量变化、被测量的响应量。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0261",
@@ -7152,7 +8343,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：除自变量外影响结果，各组保持相同。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0262",
@@ -7166,7 +8364,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：叶绿体基质，CO2固定与C3还原。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0263",
@@ -7185,7 +8390,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：常态转活跃态所需能量，酶降低该值。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0264",
@@ -7204,7 +8416,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：暗反应现称碳反应，在叶绿体基质进行。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0265",
@@ -7223,7 +8442,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：对照组不作处理，区别自身对照。",
+    "fix": "",
+    "batchId": "K-SW-15",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0266",
@@ -7242,7 +8468,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：细胞内全部化学反应总称，含合成与分解。",
+    "fix": "",
+    "batchId": "K-SW-16",
+    "reviewer": "数学真题审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0706",
@@ -8299,7 +9532,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1",
+     "F6"
+    ],
+    "note": "题号范围“第1—5题与第6—15题”把语音解码限定在1—15，漏16—20（讲座、实验说明独白同样有连读失爆），且该技能贯穿全卷不宜写死；think 另有括号未闭：“（如 not at all…get up 听成 /ɡeˈtʌp/…」”左括号无右括号、末步被省略。",
+    "fix": "howTested/angles 题号改为“全卷听力第1—20题原文朗读均可能出现，题号以当卷为准”；think 补全并闭合：“先想「语音解码」：抓「先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），再回选项比对」作为入口；题面若更像「弱读与同化辨识」先改道。”",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0753",
@@ -8313,7 +9556,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“题型为听力长对话第6—15题”与卷面不符：14—16为古巴比伦讲座独白，并非长对话，且第16题被排除；弱读、同化在6—20长对话与独白中都出现。判据及与0752的边界成立。",
+    "fix": "改为“第二节长对话与独白（2026 HB 卷第6—20题）均可能出现弱读与同化，题号以当卷为准”，同步 howTested 与 angles。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0754",
@@ -8327,7 +9579,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：听前圈类型→缩写速记→按题干顺序核对；6—20与第二节一致，边界清楚。",
+    "fix": "",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0755",
@@ -8341,7 +9600,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "两处与卷面不符：①“选项给四种言外之意”错，高考听力为三选一（2026 HB 卷1—20均为ABC）；②“第2—3题与第10—15题”区间不准，如1身份、5目的、11身份、12态度均需推断，而14、15题库解析归细节。",
+    "fix": "“四种”改为“三选一”；题号改为“短对话与长对话/独白均可能考推断（2026 HB 卷如第1、2、5、11、12题），不写死区间，以当卷为准”，同步 howTested/angles。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0756",
@@ -8355,7 +9623,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“固定为校园、餐馆、医院、车站、邮局五类场景”“题干固定为 where…/what is the man going to do”以偏概全：2026 HB 第1—5题实为入职接待(Who)、餐厅(Where)、评论报纸照片(What talking about)、睡前建议(What suggest)、电话改期(Why call)，仅第2题餐厅与Where吻合。",
+    "fix": "改为“常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Who/What/Why/建议等，以当卷为准（2026 HB 卷1—5：入职、餐厅、读图、睡前建议、电话改期）”；同步 howTested、angles、motherQuestions、sentenceParts.recognize 与 sentence 中同句。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0757",
@@ -8369,7 +9646,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“末段独白…题型为第16—20题”区间错位：2026 HB 第二节独白为14—16古巴比伦讲座与17—20实验安全说明，末段是17—20，第16题属上一段；“播放两遍”正确。",
+    "fix": "改为“末段独白通常为第17—20题（2026 HB 卷；第14—16题为讲座类独白），题号以当卷为准；第二节材料均播放两遍”。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0758",
@@ -8383,7 +9669,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“访谈…第12—15题”与卷面不符：2026 HB 卷 AI 声音访谈为第11—13题（11 What does Jenny do／12 女士感受／13 下一步），14题起为讲座独白。",
+    "fix": "题号改为“2026 HB 卷第11—13题（AI 声音访谈），访谈类题号以当卷为准”，同步 howTested/angles。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0759",
@@ -8402,7 +9697,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "判据、步骤及与“语音解码”的边界成立；但 think 截断且左括号未闭、例词在 altit 处断词：“配对（thirty／thirteen、abroad／aboard、adapt／adopt、altit…」”。",
+    "fix": "think 补全为“先想「发音现象影响下的易混词辨音」：抓「先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude），听时按失爆与同化规则还原音形，再用句意排除」作为入口；题面若更像「语音解码」先改道。”",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0760",
@@ -8416,7 +9720,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“题型…第21—27题”与真实分布不符：26、27题库归推理判断，28、32、33反为细节理解；细节题贯穿21—33（21—25、28、32、33）。“A/B篇为主、C/D次之”仅为泛化频率，可保留但不能配死区间。",
+    "fix": "删去“第21—27题”，改为“细节题在 A—D 篇均可能出现（2026 HB 卷为21—25、28、32、33），题号以当卷为准”，同步 howTested/angles。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0761",
@@ -8430,7 +9743,18 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1",
+     "F2",
+     "F6"
+    ],
+    "note": "①“第28—31题”错：28细节、29推理、30词义猜测、31推理，本卷无独立主旨四选一题（35“主要发现”题库归推理）；②信号把“七选五材料的主旨设问”与四选一并列，七选五是7选5衔接题（36—40，36为段首总结句），不是四选一主旨概括，会错路由；③“选项为四个概括句”与七选五7个选项矛盾。",
+    "fix": "信号限定为“阅读四选一主旨大意题（main idea／mainly discuss）”；七选五仅在段首/段尾总结句时按衔接题处理，并注明“七选五为7选5，非四选一主旨题”；题号改为“2026 HB 卷未单设主旨题，主旨/主要发现常以推理题呈现（如35），以当卷为准”。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0762",
@@ -8444,7 +9768,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“第24—33题”区间与题型不符：24、25为细节，28细节，30词义，32、33细节；实际推理题为26、27、29、31、34、35（34、35还在区间外）。方法及与“词义猜测”边界成立。",
+    "fix": "题号改为“2026 HB 卷推理判断为26、27、29、31、34、35，题号以当卷为准”，或删去写死区间改为“B/C/D 篇均可能设推理题”。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0763",
@@ -8458,7 +9791,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“第29—32题”不准：本卷词义猜测仅第30题（oblivious to），29、31为推理，32为细节。判据及与“语境猜词四线索”的边界成立，近邻卡存在。",
+    "fix": "改为“2026 HB 卷为第30题（oblivious to）；词义猜测题号以当卷为准”，或泛化为“C/D 篇划线词或短语题”。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0764",
@@ -8472,7 +9814,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“第30—35题”与卷面不符：本卷无独立作者态度题（30词义、32/33细节、34/35推理）。方法本身适用于议论文与新闻评论，问题只在写死的题号区间。",
+    "fix": "删去“第30—35题”，改为“态度观点题常见于 C/D 篇议论文与评论，2026 HB 卷未单独设题，题号以当卷为准”。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0765",
@@ -8486,7 +9837,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“第31—35题”与卷面不符：本卷无篇章结构/段落功能题（31推理、32/33细节、34/35推理）。方法可用于同类卷，不应标注为本次卷面题号。",
+    "fix": "删去“第31—35题”，改为“篇章结构题在说明/议论文中考查段落功能与展开顺序，2026 HB 卷未单独设题，题号以当卷为准”。",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0766",
@@ -8500,7 +9860,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：A篇栏位小标题→关键词跳读；21—23为应用文细节，与说明文边界清楚。",
+    "fix": "",
+    "batchId": "K-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0767",
@@ -8514,7 +9881,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "题号“第28—32题”跨体裁且端点不准：C篇28—31为城市植树说明文，D篇32—35为剑桥艺术实验报告；研究链（对象/方法/结论）方法本身成立。",
+    "fix": "howTested/see 改为“2026 HB卷C篇第28—31题为科普说明文、D篇第32—35题为实验研究报告，均按研究链展开；题号以当卷为准”，不再写死28—32。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0768",
@@ -8528,7 +9904,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "“D篇与部分C篇为评论与议论文、第31—35题”与卷面不符：31为C篇推理，32—35为D篇实验报告（艺术审美实验），全卷无典型议论文，也无main argument/agree with设问；方法可用于议论卷。",
+    "fix": "删去本卷议论文与31—35题的绑定，改为“议论文/评论常见于其他卷，本卷未单独设论点态度题（D篇为实验报告）；若遇some argue…but反驳结构再用本卡，题号以当卷为准”，同步howTested、motherQuestions、sentenceParts与sentence。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0769",
@@ -8542,7 +9927,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：按时间情节排序，定位情感转折点，B篇24—27记叙文吻合。",
+    "fix": "",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0770",
@@ -8556,7 +9948,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：先找真谓语，括起插入语/后置定语读主干，再挂回修饰。",
+    "fix": "",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0771",
@@ -8575,7 +9974,18 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F3",
+     "F6"
+    ],
+    "note": "①把“现场猜词四线索”与“词义猜测题”写成互斥改道，但四线索正是Q30这类四选一猜词题（oblivious to=Unaware of）的解法，是方法—题型关系；②boundary“无选项时”不成立，本卷猜词为四选一；③题干示例混入what is the author’s reason（原因题），本卷设问为what does the underlined phrase mean。",
+    "fix": "judge/exclude改为“四线索是词义猜测题的解题流程，二者是方法与题型关系，不互斥；遇划线词/短语题（如Q30）用四线索代入选项验证”；boundary删去“无选项时”，改为“四线索用于猜测生词/划线词含义，词义猜测题是其常见题型”；题干示例改为what does the underlined word/phrase mean。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0772",
@@ -8589,7 +9999,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：空格后this/these等回指，单复数与语义双匹配再选。",
+    "fix": "",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0773",
@@ -8603,7 +10020,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：圈选项核心词，按原词/同义/反义/范畴复现配对并逻辑验证。",
+    "fix": "",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0774",
@@ -8617,7 +10041,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "howTested/motherQuestions称“第36—40空的段中设空”，但36在首段末为段尾总结（In short），37—40才是段中；however/for example等逻辑判据成立。",
+    "fix": "改为“第37—40空多为段中衔接，第36空为段尾总结；按空格前后逻辑关系（递进/举例/转折等）匹配，题号以当卷为准”，同步howTested、motherQuestions、sentence与sentenceParts。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0775",
@@ -8636,7 +10069,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "“题干为位于段首或段尾的空”与本卷不符：仅36为段尾总结，全卷无段首设空（37—40均段中）；段首主题句/段尾结论句的通用规则成立。",
+    "fix": "改为“段首空常为主题句、段尾空常为结论句（通用位置功能）；2026 HB卷仅第36空为段尾总结，37—40为段中，题号以当卷为准”，同步howTested/motherQuestions/sentence。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0776",
@@ -8650,7 +10092,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "“五个空分布在段首、段中与段尾三种位置”对本卷不成立：实际36段尾、37—40段中，无段首空；按位置选线索的方法本身可执行。",
+    "fix": "改为“通用上七选五空可位于段首/段中/段尾；2026 HB卷为36段尾总结、37—40段中衔接，无段首空；先判位置再选结构/逻辑/复现线索”，同步howTested/motherQuestions/sentence。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0777",
@@ -8664,7 +10115,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：先划话题出格项与连接词待定项，逐空匹配后回填验用完。",
+    "fix": "",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0778",
@@ -8678,7 +10136,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F3",
+     "F6"
+    ],
+    "note": "boundary明说“语义复现是其中第三步的具体依据类型”（包含关系），judge/exclude却写“判为四步法（不是语义复现）”“更像语义复现就不是四步法”，把总流程与其中依据写成互斥。",
+    "fix": "judge/exclude改为“四步法是做题总流程，语义复现是第三步筛选项的具体依据之一，二者协同不互斥；若只问某空的上下文复现依据，可再走语义复现卡”。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0779",
@@ -8692,7 +10160,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "pitfalls“忽略however只在句首才提示转折”表述错误且像在肯定该规则：however可位于句中作插入语（…, however, …），并非只在句首；不能只按位置判转折，要看语义方向。",
+    "fix": "改为“误以为however只在句首提示转折（它也可在句中，前后用逗号隔开）；应标位置同时读语义转折，结合but/yet/instead与上下文方向判断”。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0780",
@@ -8706,7 +10183,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：and/also同向、that is举例具体化，代入验证。",
+    "fix": "",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0781",
@@ -8720,7 +10204,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：按搭配词性分组，辨arise/rise/arouse等形近义。",
+    "fix": "",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0782",
@@ -8734,7 +10225,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：圈情绪动作词，箭头连呼应词，选与复现链同侧项。",
+    "fix": "",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0783",
@@ -8748,7 +10246,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F3",
+     "F6"
+    ],
+    "note": "boundary“四步法给流程、情感线给判断依据”表明情感线是四步法内的依据（包含/协同），judge/exclude却写“不是四步法”“更像四步法就不是情感线”，把流程与依据写成互斥。",
+    "fix": "judge/exclude改为“四步法是总流程，情感线是其中通读与筛选时的判断依据，二者配合；若专考褒贬色彩/情绪转向，走情感线卡，不与四步法二选一”。",
+    "batchId": "K-YY-02",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0784",
@@ -8767,7 +10275,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "think截断且括号未闭：“in recent years对应现在完…」”，应为“现在完成时”，示例断词；时态判据本身正确。",
+    "fix": "think补全为“…再找时间状语与上下文时态基准（in recent years对应现在完成时），最后按主谓一致定形式」作为入口；题面若更像「非谓语动词形式判定」先改道。”",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0785",
@@ -8781,7 +10298,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F3",
+     "F6"
+    ],
+    "note": "boundary称“时态定时间、语态定施受、一致定单复数，三者常同时作用于同一个空”，judge/exclude却把语态一致与时态写成互斥（“不是谓语时态判定”“更像时态就改走”）。本卷59 were即同时考一般过去时与复数主谓一致（非被动），可作叠加例证。",
+    "fix": "judge/exclude改为“同一谓语空常叠加时态、语态与一致（如59 were：at that time过去时＋复数主语一致）；本卡主攻施受关系与单复数，时态基准由时态卡协同，不互斥；若主要难点是时间基准，再走时态卡”。",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0786",
@@ -8795,7 +10322,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：先确认谓语已存在，按主被动与先后选-ing/-ed/to do。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0787",
@@ -8809,7 +10343,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：先行词+从句成分定引导词，主宾/状语分流。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0788",
@@ -8823,7 +10364,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：先定从句成分，缺主宾what、不缺that、是否whether。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0789",
@@ -8842,7 +10390,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "①think截断“让步althou…」”括号未闭（应为although/even if）；②boundary“定语从句必须紧跟名词”绝对化，分隔式定语从句可与先行词隔开（本批0770亦讲分隔式定从）。",
+    "fix": "think补全为“…让步although/even if、结果so…that），最后核对主将从现规则」”；boundary改为“状语从句修饰谓语或整句、不修饰名词；定语从句修饰先行词，通常紧随其后，但也可被谓语或介词短语分隔（分隔式定语从句）”。",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0790",
@@ -8861,7 +10418,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：看限定词与谓语单复数，判可数性，不可数名词不加-s。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0791",
@@ -8880,7 +10444,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：修饰名词用形容词、修饰动/形用副词，than/of-in定比较等级。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0792",
@@ -8899,7 +10470,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "think截断且括号未闭：“两名词之间判介词搭配（in／on／with／by／f…」”，应为for；冠词与介词判据本身正确。",
+    "fix": "think补全为“…两名词之间判介词搭配（in／on／with／by／for），最后用固定搭配核对」作为入口；题面若更像「名词单复数与不可数名词」先改道。”",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0793",
@@ -8918,7 +10498,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "think截断且括号未闭：“前后缀派生（-ence／-tion／-…」”，应为-ment／-ful／-ly；派生与非谓语的边界正确。",
+    "fix": "think补全为“…再用前后缀派生（-ence／-tion／-ment／-ful／-ly），最后核对拼写与不可数性」作为入口；题面若更像「非谓语动词形式判定」先改道。”",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0794",
@@ -8932,7 +10521,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：按文体定称呼/标题/落款等格式要素，成文逐项核对。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0795",
@@ -8946,7 +10542,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：要点编号成提纲、各配具体信息，成文后逐条回勾。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0796",
@@ -8965,7 +10568,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "think截断且括号未闭：“建议用it…」”，应为it would be helpful if；对象—语气匹配规则本身正确。",
+    "fix": "think补全为“…请求用I would appreciate it if、建议用it would be helpful if），最后删掉中式直译与命令式表达」作为入口；题面若更像「应用文任务点全覆盖」先改道。”",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0797",
@@ -8979,7 +10591,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：称呼＋正文三段＋结束语署名，首段目的、中段要点。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0798",
@@ -8993,7 +10612,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：居中Notice，事由＋时间地点内容要求，落款单位日期。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0799",
@@ -9007,7 +10633,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：称呼问候→背景设问→两三点论点配例→呼吁致谢。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0800",
@@ -9021,7 +10654,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：标题＋导语（时地事）＋经过细节＋反响，第三人称过去时。",
+    "fix": "",
+    "batchId": "K-YY-03",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0801",
@@ -9035,7 +10675,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：定立场或经历主线，拟题，引入-展开-收束，末段点题。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0802",
@@ -9049,7 +10696,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：标题＋问题目的＋两三条可行做法＋号召与署名日期。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0803",
@@ -9068,7 +10722,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：读人物冲突伏笔，由两段首句反推任务，每段3—4动作节点。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0804",
@@ -9091,7 +10752,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "think截断且括号未闭：“身体反应（heart racing、tea…」”，应为tears welling up；心理描写三法（独白/身体反应/比喻）与动作交替的判据成立。",
+    "fix": "think补全为“…再用内心独白、身体反应（heart racing、tears welling up）与比喻三种方式各写一句，最后与动作交替」作为入口；题面若更像「动作描写」先改道。”",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0805",
@@ -9110,7 +10780,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：先定环境功能（烘托/困难/时间），两三感官细节不堆砌。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0806",
@@ -9124,7 +10801,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：两段各留1—2处，用非谓语/with/倒装/强调改写并保表意。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0807",
@@ -9138,7 +10822,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：按三大主题语境归类，选对应动词与升华句并核对情节。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0808",
@@ -9152,7 +10843,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：定社交场景，选关系词与礼貌表达，落社会责任或文化理解。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0809",
@@ -9166,7 +10864,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：定自然场景（遇险/环保/物种），选动作感官词并升华。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0810",
@@ -9180,7 +10885,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1"
+    ],
+    "note": "howTested/motherQuestions/sentence称强调句“用于突出谓语或状语”有误：It is/was…that可强调主语、宾语或状语，不能强调谓语动词；强调谓语须用do/does/did＋动词原形（如He did come）。另本卷56—65未考强调句，主要用于写作加分。",
+    "fix": "将“突出谓语或状语”改为“突出主语、宾语或状语”；补“强调谓语动词用do/does/did＋动词原形，不用It is…that”；题号改为“语法填空/写作均可能，2026 HB卷56—65未单独考查，以当卷为准”，同步howTested、motherQuestions、sentenceParts.recognize、see与sentence。",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0811",
@@ -9194,7 +10908,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：only+状语、否定词前置等触发部分倒装；修饰主语不倒装。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0812",
@@ -9208,7 +10929,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "pitfalls“结果状语用to do”以偏概全：现在分词可表顺理成章的结果，不定式（常用only to do）表出乎意料的结果；不能把to do一律当作结果状语错误。其余主被动/先后判据正确。",
+    "fix": "改为“顺理成章的结果用现在分词；出乎意料的结果常用only to do（如hurried only to find…），先判结果是自然还是意外再选形式”。",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0813",
@@ -9222,7 +10952,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：状从有连词与完整主谓；with结构无连词，承载伴随/原因。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0814",
@@ -9241,7 +10978,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "think截断且括号未闭：“将发生（with sth to…」”，应为with sth to do；with主动/被动/将来/状态四式判据正确。",
+    "fix": "think补全为“…被动（with sth done）、将发生（with sth to do）还是状态（with加名词加形容词、副词或介词短语），再统一成一个短语挂在主句后」作为入口；题面若更像「非谓语结构」先改道。”",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0815",
@@ -9255,7 +11001,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：拆前后缀与词根定核心义，回语境验证词性，dis-不一律否定。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0816",
@@ -9269,7 +11022,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：按词性筛义项，逐一代入看搭配（address等）。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0817",
@@ -9283,7 +11043,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：记介词与宾语类型，完形按搭配排除，写作整块使用。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0818",
@@ -9302,7 +11069,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：逻辑词/代词回指/语义递进，段首段尾放显性衔接标记。",
+    "fix": "",
+    "batchId": "K-YY-04",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0819",
@@ -9316,7 +11090,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "方法本身可执行（三大主题×五功能建表、替换并核对语境），但howTested/motherQuestions把“写作两节的日常积累”称作“题干”，且无真题母题/题号锚点；积累是备考行为而非考题。",
+    "fix": "改为“适用场景：写作第一、二节的长期素材积累（备考方法卡，无单一真题母题）；可挂Q66应用文（观点排序）与Q67读后续写（情绪/转折/升华功能句）作为替换练习载体”，同步howTested与motherQuestions。",
+    "batchId": "K-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0343",
@@ -13575,7 +15358,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：分子永不停息无规则运动即热运动，布朗运动是微粒的间接证据。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0518",
@@ -13589,7 +15379,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：内能是状态量，ΔU由做功与热传递决定，热力学第一定律是过程规律。状态量与过程规律分工、解题常并用，建议把“不是”软化为“按设问分流”。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0519",
@@ -13603,7 +15400,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：pV=常量是等温过程的定量关系，等温变化是过程本身。定律与过程是“关系—过程”分工，等温计算仍用玻意耳定律，勿写成互斥。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0520",
@@ -13622,7 +15426,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 句尾“故压强不太大、温度不太低…”在引导词“故”后截断，缺“时可近似”的落点，句不成句；criterion/judge 完整为“压强不太大、温度不太低时可近似”，判定与答案不受影响，但 think 若被渲染会显示残句。",
+    "fix": "think 补全为“……（忽略分子体积与分子间作用力的模型），故压强不太大、温度不太低时可近似为理想气体”；并在生成层对 think 长度截断（省略号结尾且“故/为”等引导词无落点）增加检测。",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0521",
@@ -13636,7 +15450,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 自承“状态方程是把三条实验定律统一为 pV/T=常量的普适形式，三条定律分别是某一参量不变的特例”，judge/exclude 却写“判为状态方程（不是气体的等温变化）”“更像等温变化就不是状态方程、改走等温变化”，把一般规律与特例写成互斥，排除句逻辑不成立。",
+    "fix": "改为“质量一定、三参量同时变化时用 pV/T=常量；T 不变的等温变化是其特例，可直接用玻意耳定律 pV=常量；二者是普适形式与特例的关系、不互斥，按参量变化个数选择”。",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0522",
@@ -13650,7 +15474,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 自承“系统的内能”与“物体的内能”是“同一定义在具体物体上的表述”，仅研究对象范围不同（物体本身也是系统）；judge/exclude 却写“不是物体的内能、改走物体的内能”，把同一物理量的范围标签写成互斥考点，排除句不成立。",
+    "fix": "改为“以多物体组成的系统或与外界交换能量为对象时走系统内能，单一物体走物体内能；二者定义、状态量性质与 ΔU=W+Q 计算完全相同，按研究对象范围分流，不互斥”。",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0523",
@@ -13664,7 +15498,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：状态参量p、V、T描述状态，平衡态是参量不再变化的状态。参量是“量”、平衡态是“状态”，按“读参量/判状态”分流即可。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0524",
@@ -13683,7 +15524,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：绝热Q=0靠做功改变内能，等温T不变需与外界换热。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0525",
@@ -13702,7 +15550,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：统计规律是大量随机事件整体的稳定规律，分子热运动是运动本身。方法论与研究对象是两个层面，建议按“研究整体规律/考察单个分子运动”分流，而非“不是”。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0526",
@@ -13721,7 +15576,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：能源是可利用的能量来源，能量耗散是品质退化的过程。资源与过程为因果关联（耗散使可利用品质下降），非互斥类别。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0527",
@@ -13740,7 +15602,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：表面层在液—气界面、分子稀疏引力为主，附着层在液—固界面。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0528",
@@ -13754,7 +15623,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：元电荷e是最小电荷量（标量），电子是带−e的实物粒子。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0529",
@@ -13773,7 +15649,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：U=E−Ir中|斜率|为内阻r，内阻在电源内部、外电阻在外部。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0530",
@@ -13792,7 +15675,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：击穿电压是绝缘失效的极限，额定电压是可长期工作的限值。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0531",
@@ -13811,7 +15701,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：分压输出0~U连续可调，限流不能调到零且调节范围窄。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0532",
@@ -13825,7 +15722,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：分压电阻与表头串联改电压表，R=U/Ig−Rg。exclude括注宜写对侧（并联分流改电流表）特征，现括注仍为本卡串联定义。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0533",
@@ -13839,7 +15743,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：分流电阻与表头并联改电流表，R=IgRg/(I−Ig)。exclude括注宜写对侧（串联分压改电压表）特征。",
+    "fix": "",
+    "batchId": "K-WL-11",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0534",
@@ -13858,7 +15769,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：匀强电场E处处相同，板间U=Ed，粒子分解为匀速与匀加速。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0535",
@@ -13877,7 +15795,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：匀强磁场B处处相同，地磁场随位置变化且有磁偏角。地磁场在小范围可近似匀强，对比时注明尺度即可。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0536",
@@ -13891,7 +15816,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：化石能源短期不可再生（煤石油天然气），可再生能源可循环补充。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0537",
@@ -13905,7 +15837,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：可再生能源可自然再生，化石能源一次性消耗，核能属不可再生。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0538",
@@ -13919,7 +15858,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：Q是场源电荷、q是试探电荷，E由Q决定与q无关。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0539",
@@ -13938,7 +15884,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "卡名“定片”是固定极板这一部件名，howTested 自承“高考不直接考查定片名称”，但 think/judge/criterion/steps 全在讲“动片转动→正对面积S变化→C=εS/(4πkd)”，判据不能识别“定片”，候选名与解题落点错位；全库无独立“动片”卡，对比对象“动片”仅在 boundary 出现。",
+    "fix": "首选把卡名与 candidate 改为“可变电容器（动片转动与电容变化）”，judge 保留 S 变化与电容决定式，定片/动片作为结构对比；若 WL-K 源清单原条目确为“定片”，则补定片识别判据（固定不动的一组极板、作参考电极），把电容增减计算移到可变电容器/电容决定式卡。源条目名待核。",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0540",
@@ -13957,7 +15913,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：U横轴I纵轴时斜率倒数为R，某点U/I为该状态电阻。伏安曲线是欧姆定律的图形表达，读图与列式常配合，勿写成互斥。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0541",
@@ -13976,7 +15939,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：R是整体阻碍（随L、S、温度变），ρ是材料属性（Ω·m）。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0542",
@@ -13995,7 +15965,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：平行板C=εS/(4πkd)，连电源U不变、断开Q不变。孤立导体电容公式不同（如球C=4πε₀R），分流时勿套平行板式。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0543",
@@ -14009,7 +15986,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：F=kQ1Q2/r²、同斥异吸，适用真空静止点电荷。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0544",
@@ -14028,7 +16012,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：库仑扭秤测静电力并验证平方反比，卡文迪许扭秤测G。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0545",
@@ -14047,7 +16038,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "卡名“心脏除颤器的设备”是残缺的情境短语（“的设备”悬空），howTested 自承不考设备名称与操作；实际考点是电容器储能与瞬时大电流放电（P=E/t），卡名不能作为可复用检索词，学生搜“电容器/放电”难以命中。判据、对比（电容瞬时放电 vs 电源持续供电）与物理事实正确。",
+    "fix": "卡名与 candidate 改为“电容器的储能与瞬时放电（心脏除颤器情境）”，think/judge 同步；保留“电容储能、放电瞬时、电源持续供电”的对比，以及功率还受回路电阻影响的易错点。",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0546",
@@ -14066,7 +16066,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：静电场中导体内部E=0，恒定电场由电源维持、导体内部E≠0。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0547",
@@ -14080,7 +16087,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：磁通变化先产生感应电动势，电路闭合才有感应电流。电动势是电流前提，闭合回路二者同时存在，按“是否闭合/问电动势还是电流”分流，勿写成互斥。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0548",
@@ -14099,7 +16113,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：感应起电靠靠近使电荷重新分布、不接触且总量不变。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0549",
@@ -14118,7 +16139,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：扫描电压为锯齿波管水平时间轴，信号电压加竖直偏转极。",
+    "fix": "",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0550",
@@ -14137,7 +16165,18 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F3",
+     "F6"
+    ],
+    "note": "①卡名“放射治疗”属应用层面，但 signal/motherQuestions/criterion/steps 全是“直线加速器靠电场力做功加速（磁场只偏转）”的原理，判据不能识别放疗，应用与原理混锚（F2）；②contrast 名“放疗中的射线”是噪声短语，与 boundary 实际对比的“粒子加速（原理层面）”不是同一对象，不构成真实易混近邻，属硬凑/指错（F3）；③卡名与对比名表述残缺，“射线用于治疗定位”不准确（影像定位、射线用于照射治疗）（F6）。",
+    "fix": "卡名与 candidate 改为“加速器的粒子加速原理（电场做功/磁场偏转）”，criterion 保留“电场力做功使动能增加、磁场只改变方向”，放疗仅作情境载体并补真实放疗母题；contrast 改为“粒子加速（原理层面）”或删除噪声名“放疗中的射线”，应用—原理按“情境/原理”分工而非互斥；“治疗定位”改为“射线能量与穿透深度决定照射范围与剂量”。",
+    "batchId": "K-WL-12",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0551",
@@ -14151,7 +16190,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：新能源汽车按教材分纯电、插混（含增程）、氢燃料三类。车辆是用能载体、可再生能源是供给属性，按设问分流，勿写成互斥。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0552",
@@ -14165,7 +16211,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：满偏电压Ug=IgRg，串联分压求改装电压表电阻。Ug与Ig经Rg关联，按求电压或电流分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0553",
@@ -14179,7 +16232,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：满偏电流Ig是表头最大允许电流，并联分流IgRg=(I−Ig)R。与满偏电压按求电流或电压分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0554",
@@ -14193,7 +16253,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：点电荷是忽略尺寸的理想模型，元电荷e是最小电荷量。点电荷电荷量可取e整数倍，按模型/电量单位分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0555",
@@ -14212,7 +16279,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：热辐射是物体因温度辐射电磁波的现象，升温强度增大、峰值波长变短。现象与电磁波本质是两层，按温度辐射/电磁波一般性质分流，勿说“不是电磁波”。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0556",
@@ -14231,7 +16305,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：纯电阻Q=W=UIt=I²Rt，非纯电阻只能Q=I²Rt。电功是总能量、电热是内能部分，按问总功还是热量分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0557",
@@ -14250,7 +16331,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：εr是无量纲材料参数，C=εrS/(4πkd)，真空εr=1。εr为材料属性、C为器件储荷本领，按材料倍数/电容大小分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0558",
@@ -14264,7 +16352,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电刷固定滑动接触、负责电荷电流引接，电枢是转动载线圈部件。二者常同现于电机，按固定/转动部件识别。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0559",
@@ -14283,7 +16378,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电功率P=UI为总功率，亮度只看实际功率，热功率P=I²R是其内能部分。纯电阻P=P热，非纯电阻P>P热，按总功率/热功率分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0560",
@@ -14302,7 +16404,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "易错点把正确结论“电动势与外电路无关”当成错误列示，且“随电池使用下降（实为内阻与化学状态变化）”把内阻增大与电动势下降混为一谈；主判据E=W非/q、U=E−Ir正确。",
+    "fix": "易错点拆为两条：①电动势由电源本身决定、与外电路无关（此为正确结论，不应列为错误）；②电池用旧后化学状态变化使电动势E略降、内阻r增大，路端电压U=E−Ir下降更明显，不能把路端电压下降全部归因于E。",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0561",
@@ -14321,7 +16432,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：U_AB=φA−φB与零势点无关，电势φ相对零势点。按求两点差值/某点电势分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0562",
@@ -14340,7 +16458,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电势φ=Ep/q是电场点属性，电势能Ep是电荷与电场共有能量。负电荷在电势高处电势能反而小，按场属性/能量分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0563",
@@ -14359,7 +16484,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：E=F/q是矢量、描述力的性质，电势是标量、描述能的性质。E与φ由U=Ed联系，按受力/能量设问分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0564",
@@ -14373,7 +16505,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：两极板带等量异种电荷，板间场强由两板电荷共同激发。极板是部件、电容是储荷本领，按电荷场强/电容变化分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0565",
@@ -14387,7 +16526,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：C=Q/U是量度式，电容由S、d、ε决定，与Q、U无关。εr是材料参数、C是器件属性，按材料倍数/电容大小分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0566",
@@ -14401,7 +16547,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：mA·h是电荷量单位，t=Q/I，电能W=Q·U需再乘电压。容量是电荷、电动势是单位电荷能量，按时间/电能分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0567",
@@ -14415,7 +16568,18 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F3",
+     "F6"
+    ],
+    "note": "卡名“电流做功的功率”与0559“电功率”是同义概念（均P=UI），judge/exclude却写“不是电功率、改走电功率”，属同义词循环改道；boundary又称“电功率在纯电阻才等于热功率”，把电功率误当热功率，真实近邻应是热功率P热=I²R；本卡真正落点是电动机非纯电阻的输入/热/机械功率与效率。",
+    "fix": "卡名改为“非纯电阻电路的功率分配（电动机：输入/热/机械功率与效率）”；判据保留P入=UI、P热=I²R、P机=P入−P热、η=P机/P入；对比改为“热功率”，或注明电功率是总功率、本卡是其在非纯电阻电路的应用（与0559为一般/应用关系而非互斥），删除“不是电功率/改走电功率”的循环排除。",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0568",
@@ -14434,7 +16598,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：B=F/(IL)要求电流元短且I⊥B，F=0未必B=0。IL为定义B的检验乘积、BS为磁通量，按定义场强/算磁通分流。",
+    "fix": "",
+    "batchId": "K-WL-13",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0569",
@@ -14453,7 +16624,18 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1",
+     "F2",
+     "F6"
+    ],
+    "note": "误差方向写反：内接法电流表分压使电压表示数偏大，R测=Rx+RA偏大；外接法电压表分流使电流表示数偏大，R测=Rx∥RV偏小，boundary 却称电流表分压“引起读数偏小”。选接法只写“Rx≫RA则内接、否则外接”，漏电压表内阻RV与相对误差比较，“否则外接”不成立。",
+    "fix": "①误差方向改正：内接 R测=Rx+RA（偏大），适用大电阻；外接 R测=RxRV/(Rx+RV)（偏小），适用小电阻。②选法判据补全：比较相对误差 RA/Rx 与 Rx/RV，当 Rx>√(RA·RV)（大电阻）用内接，Rx<√(RA·RV)（小电阻）用外接；或按“大阻内接、小阻外接”并注明前提。",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0570",
@@ -14472,7 +16654,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电荷量q=It且为e整数倍，电流I=q/t是单位时间通过截面的电荷。按求电荷多少/电流大小分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0571",
@@ -14486,7 +16675,18 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F3",
+     "F6"
+    ],
+    "note": "boundary 自承“电量是电荷量的习惯简称”，judge/exclude 却写“判为电量（不是电荷量）/更像电荷量就改走电荷量”，把同一物理量的简称与规范名做成互斥循环；contrastName 指向同义词“电荷量”而非真实易混近邻，真正需区分的是电荷量（C、mA·h）与电能（J、kW·h）。",
+    "fix": "定位改为“电量（电荷量简称）与电能的区分”：电量/带电量按单位与语境判定，C、mA·h为电荷量（q=It，规范名电荷量），J、kW·h为电能（W=UIt）；“电量”与“电荷量”是同一量的简称与规范名，不互斥、不“改走”；contrast 改为“电能”，删除同义词排除句。",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0572",
@@ -14505,7 +16705,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：磁感线闭合不相交、切线表B方向、疏密表大小。与电场线按磁场/电场设问分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0573",
@@ -14519,7 +16726,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：示波器靠电子束偏转打屏发光，扫描电压是内部锯齿波。整机与内部信号是包含关系，按看波形/扫描周期分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0574",
@@ -14538,7 +16752,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：空气击穿场强约3×10⁶V/m，由E=U/d估最小间距。电离是机制、击穿是绝缘失效阈值，按数值估算/机制分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0575",
@@ -14557,7 +16778,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：磁通量Φ=BS⊥，翻转180°ΔΦ=2BS，多匝磁通量不乘n。Φ是标量总量、B是矢量场强，按算通量/求场强分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0576",
@@ -14576,7 +16804,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：等势面上移动电荷不做功，等势面与电场线垂直、密处E大。等势面表能的性质、电场线表力的性质，二者配合。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0577",
@@ -14595,7 +16830,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：线性元件U-I图为过原点直线、电阻为定值。与非线性元件按图像是否弯曲分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0578",
@@ -14614,7 +16856,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：范德格拉夫机靠传送带输运电荷至球壳外表面，输出电流极小。与电源按高压静电/持续供电分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0579",
@@ -14628,7 +16877,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：试探电荷电量须很小以免改变原场，场源电荷激发电场。按感受/激发电场分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0580",
@@ -14647,7 +16903,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "易错点把“负载增大理解为电阻增大”直接当错误，并称“实际常指用电功率增加、电阻减小”，以生活并联语境一刀切；但本卡 U=E−Ir 分析所用的电路题语境中“负载增大（负载电阻增大）”通常指外电阻R增大、I减小、U增大，两种语境方向相反，按单一规则判错会误导趋势判断。",
+    "fix": "改为按语境分流：①电路题“负载电阻增大”指外电阻R增大，由I=E/(R+r)、U=E−Ir得I减小、路端电压U增大；②生活/并联用电器语境“负载增大（功率增大）”常指并联支路增多、等效R减小、总电流与总功率增大。审题看“负载电阻”还是“负载功率/用电器增多”，按给定R或P方向判断，不把任一解释固定为唯一正确。",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0581",
@@ -14666,7 +16932,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：超导在临界温度下电阻突变为零并具完全抗磁性。超导是相变状态、电阻率是常态参数，按特征/常态电阻分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0582",
@@ -14685,7 +16958,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：闭合电路由电源内电路与外电路串联构成，总阻R+r。部分电路是其一段，按是否含电源与内阻分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0583",
@@ -14704,7 +16984,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：I=E/(R+r)、U=E−Ir，R=r时输出功率最大。闭合式含内阻、部分式I=U/R只管一段，按是否含电源选用。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0584",
@@ -14723,7 +17010,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 与 pitfalls 自承“静电力是电场力的特例”（静电场/点电荷条件），judge/exclude 却写“不是电场力、更像电场力就改走电场力”，把特例与一般写成互斥，排除句不成立。",
+    "fix": "改为包含关系：静电力（库仑力）是电场力在静电场、点电荷条件下的特例；题干限定静止点电荷、用库仑定律时走静电力，泛指电荷在任意电场（含变化/感应电场）中的受力时走电场力；按场的类型与设问选择，不写“不是电场力/改走电场力”的互斥排除。",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0585",
@@ -14742,7 +17039,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：库仑常量k管电荷作用，引力常量G管质量作用。数值单位按库仑/万有引力定律分别记忆，勿混。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0586",
@@ -14761,7 +17065,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：静电感应是电荷重新分布的过程，静电屏蔽是平衡后内部场强为零的应用。按判断电荷分布/屏蔽效果分流。",
+    "fix": "",
+    "batchId": "K-WL-14",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0587",
@@ -14780,7 +17091,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：静电计偏角反映两球间电势差，验电器仅定性检验是否带电。按读U/判有无电荷分流。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0588",
@@ -14794,7 +17112,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电源内非静电力克服静电力搬电荷，W非/q=电动势。与静电力按电源内外/做功主体区分。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0589",
@@ -14808,7 +17133,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：遏止电压对应光电子最大初动能Ek=eUc，与光强无关。与截止频率由光电方程关联，按求动能/判能否发生分流。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0590",
@@ -14827,7 +17159,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：互感是电流变化在另一线圈生电动势，自感在同一线圈。按跨线圈/同线圈区分。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0591",
@@ -14846,7 +17185,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 嵌入的关键步骤在“逐层…”处省略号截断，缺“处理”落点，成残句；steps/criterion 有完整文本“逐层处理”，判定不受影响但 think 若渲染显示残句。",
+    "fix": "think 补全为“…再按中性面、峰值 E_m=NBSω、有效值 E_m/√2（正弦时）逐层处理」作为入口”；并在生成层对省略号结尾、引导词无落点的 think 增加截断检测。",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0592",
@@ -14860,7 +17209,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "易错点“把输入功率当副线圈决定”表述残缺，且字面把正确结论（理想变压器 P入=P出，输入功率由副线圈负载决定）当成错误；与前两条“把副线圈当接电源端/认为电压由负载决定”的错误类型不一致。",
+    "fix": "改为明确易错点：“认为输入功率由原线圈电源单独决定（实际理想变压器 P入=P出，输入功率随副线圈负载功率变化）”；保留“副线圈接负载、电压由匝数比与U₁决定、电流由负载决定”的正确判据。",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0593",
@@ -14874,7 +17232,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：动生电动势由导体运动切割产生E=BLv，能量来自机械能。与感生电动势按导体运动/磁场变化区分。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0594",
@@ -14893,7 +17258,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：压阻效应是应力改变材料电阻率，应变片是其器件应用。机制与器件是两层，按解释机理/识别元件分流。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0595",
@@ -14907,7 +17279,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 在“必须…”处省略号截断，缺“通交流才有互感”落点；steps/criterion 文本完整，think 渲染会显示“必须…”残句。",
+    "fix": "think 补全为“…电流由副线圈负载与功率关系反推（I₁=I₂n₂/n₁），必须通交流才有互感」作为入口”；并对省略号结尾的 think 加截断检测。",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0596",
@@ -14921,7 +17303,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：效率η=P₂/P₁，理想变压器P₁=P₂、η=100%。实际效率与理想模型按算损耗/用理想关系分流。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0597",
@@ -14935,7 +17324,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：周期T与频率f互为倒数，LC振荡T=2π√(LC)。按求时间/求次数分流，勿写成同向变化。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0598",
@@ -14954,7 +17350,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：地线提供回路与参考电位，天线是实际辐射的开放电路。二者配合，按接地作用/辐射主体分流。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0599",
@@ -14968,7 +17371,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：相邻同向最大值（或同向过零）间隔为周期，两次过零间隔为半周期。与频率按读图/换算分流。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0600",
@@ -14982,7 +17392,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 在 LC 频率公式后以“，…”截断，漏掉 keyStep 的“与√(LC)成反比”结论；criterion/steps 完整，think 显示省略号残尾。",
+    "fix": "think 补全为“…对 LC 振荡 f=1/(2π√(LC))，与√(LC)成反比」作为入口”；并对省略号结尾的 think 加截断检测。",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0601",
@@ -14996,7 +17416,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：安培力F=BIL是整段导线的宏观力，洛伦兹力f=qvB是单个电荷的微观力。安培力是洛伦兹力的宏观表现，按研究对象与公式分流，勿写互斥。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0602",
@@ -15015,7 +17442,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：应变式传感器是金属梁加应变片加电桥的完整装置，应变片是敏感元件。整机与核心部件按系统/元件分流。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0603",
@@ -15034,7 +17468,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：开放电路使电磁场散布空间而有效辐射，闭合LC电路能量集中、几乎不辐射。按辐射/储能振荡分流。",
+    "fix": "",
+    "batchId": "K-WL-15",
+    "reviewer": "物理全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0604",
@@ -15053,7 +17494,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：E=nΔΦ/Δt由变化率定，与Φ大小无关；E、Φ量纲不同。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0605",
@@ -15067,7 +17515,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：磁场变化为感生、导体切割为动生，按成因分流可叠加。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0606",
@@ -15086,7 +17541,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：感生电场由变化磁场产生、电场线闭合，非保守无电势。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0607",
@@ -15100,7 +17562,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 已写明“交变电流泛指大小方向周期性变化的电流”，而振荡电流正是 LC 回路中高频、大小方向周期性迅速变化的电流，属交变电流的高频特例；judge 却写“就判为振荡电流（不是交变电流）”，exclude 写“更像交变电流就不是振荡电流”，把特例与泛指写成互斥，与 boundary 自相矛盾（同 K-WL-11 0521 状态方程/等温特例型）。",
+    "fix": "judge/exclude 改为：“题干限定 LC 振荡、高频迅速变化并涉及电场能与磁场能往复转化时判为振荡电流；若只一般讨论大小方向周期性变化（如市电、发电机输出）则走交变电流。振荡电流是交变电流的高频特例，二者不互斥，按设问范围分流。”",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0608",
@@ -15114,7 +17586,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电枢转、磁极固定，低压小功率，经滑环电刷取电。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0609",
@@ -15128,7 +17607,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1",
+     "F6"
+    ],
+    "note": "steps[1]、think、keyStep 写“磁极转动、电枢不动，故可用电刷直接引出高压大电流而避免滑环打火”，装置原理错误：旋转磁极式的电枢（定子绕组）固定，高压大电流由定子绕组直接引出、不经滑环电刷；滑环电刷只给转动的磁极（转子）通入励磁直流、仅通过较小电流。“避免滑环打火”的原因正是大电流不经滑环，而非“用电刷引出高压大电流”。本卡 boundary 与 P206-EXAM-0608 均正确写“无需经滑环输出大电流”，steps 与自身 boundary 矛盾。上游 content/knowledge/exam-structured/WL.json 的 P206-EXAM-0609 gaokao 同句误，建议回源一并修。",
+    "fix": "改为：“磁极转动、电枢（定子）固定，高压大电流由固定的电枢绕组直接引出，不需经滑环电刷，因而避免大电流在滑环处打火，适合大型发电机组；滑环电刷仅向转子磁极输送较小的励磁电流。”",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0610",
@@ -15142,7 +17631,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 自承“正弦式交变电流是按正弦规律变化的那一类交变电流”，即正弦式是交变电流的特例；judge“判为正弦式（不是交变电流）”、exclude 把二者写成互斥，属包含关系假互斥。另 boundary“从安培力角度看可写成 sin 或 cos”归因不当：sin/cos 等价仅源于计时起点（线圈初始位置/相位）不同，与安培力无关。",
+    "fix": "judge/exclude 改为：“题干要求按正弦规律写瞬时值、判断波形或用 E_m/√2 时判为正弦式交变电流；若只泛问交变电流的产生、方向或有效值一般关系，则走交变电流卡。正弦式是交变电流的一类，不互斥，按设问分流。”boundary 末句改为：“sin 与 cos 仅因计时起点（初始相位）不同而可等价表示，并非从安培力角度区分。”",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0611",
@@ -15161,7 +17660,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：法拉第定大小E=nΔΦ/Δt，楞次定方向，同题联用。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0612",
@@ -15180,7 +17686,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 句中截断：“从零起振表示 t=0 时线圈处于中性面，从峰值起振则…”，引导词“则”后缺落点；同卡 steps[2] 与 keyStep 均有完整结论“处于与磁场平行位置”，think 未收全。",
+    "fix": "think 补全为：“……从零起振表示 t=0 时线圈处于中性面，从峰值起振则处于与磁场平行的位置（此时感应电动势最大）。”",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0613",
@@ -15194,7 +17710,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：微观单电荷f=qvB不做功，宏观安培力F=BIL，按对象分流。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0614",
@@ -15208,7 +17731,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 截断：“……也造成铁芯发热损耗，故用叠片…”，“叠片”后缺“铁芯增大电阻以抑制涡流”的落点；steps[3] 与 keyStep 有完整表述。",
+    "fix": "think 补全为：“……也造成铁芯发热损耗，故用相互绝缘的硅钢片叠成铁芯，增大涡流回路电阻以抑制涡流。”",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0615",
@@ -15227,7 +17760,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：金属热电阻PTC升温增阻；半导体热敏多为NTC。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0616",
@@ -15246,7 +17786,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：U/n、P相等；电流反比仅适用单副线圈。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0617",
@@ -15265,7 +17812,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "basisParts.note 写“教材以电压超过10 V时电介质可能被破坏说明击穿”，把特定题设数值写成普遍阈值：击穿电压由电介质材料、厚度、温度、湿度等决定，并无统一“10 V”门槛；同卡 keyStep/boundary 已正确概括为“超过某一限度（击穿电压）”。“10 V”疑为选必二 3.2 练习与应用第2题某电容器的题设值（待核原题），不能作为一般结论。",
+    "fix": "note 改为：“教材以‘电压超过某一限度时电介质可能被破坏’说明击穿；‘10 V’仅为某练习题的具体题设数值（待核原题与出处），击穿电压随材料与厚度而定，不是通用阈值（空气击穿场强约 3×10⁶ V/m，见 P206-EXAM-0574）。”",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0618",
@@ -15284,7 +17840,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电枢是产生感应电动势的线圈绕组，磁极提供磁场。",
+    "fix": "",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0619",
@@ -15303,7 +17866,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 截断：“……则该直流值即为交流的有效值，据此对非正弦波形分…”，“分”后缺“段列热量方程”的落点；steps[3] 与 keyStep 完整。",
+    "fix": "think 补全为：“……则该直流值即为交流的有效值；对非正弦波形，应分段计算各段热量再列总热量方程，求出等效直流值。”",
+    "batchId": "K-WL-16",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0620",
@@ -15317,7 +17890,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：涡流安培力阻碍相对运动，阻尼减速、耗能为热。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0621",
@@ -15331,7 +17911,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 截断：“电磁驱动中导体转速总是略小于磁场转速…”，缺“以维持磁通量变化”的原因落点；steps[2]、keyStep 完整。",
+    "fix": "think 补全为：“……电磁驱动中导体转速总是略小于磁场转速（存在转差），以维持穿过导体的磁通量变化，从而持续产生感应电流。”",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0622",
@@ -15350,7 +17940,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 截断：“故通过调节可变电容 C 使固有频率与目标台频率一致即…”，缺“完成调谐（发生电谐振）”的落点；steps[3]、keyStep 完整。",
+    "fix": "think 补全为：“……故通过调节可变电容 C（或电感 L）使接收电路固有频率与目标台频率一致，即完成调谐、发生电谐振，此时振荡电流最强。”",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0623",
@@ -15364,7 +17964,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：方向不变即直流（含脉动直流），方向周期变化为交流。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0624",
@@ -15383,7 +17990,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：自感电动势E=LΔI/Δt，方向“增反减同”。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0625",
@@ -15397,7 +18011,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：L由线圈结构（匝数/面积/长度/铁芯）决定，与通电无关。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0626",
@@ -15411,7 +18032,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：解调是接收端从已调波还原信号，为调制逆过程。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0627",
@@ -15425,7 +18053,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "howTested、angles[0]、motherQuestions[0]、see[0] 四处中英混杂“为何必须用高 frequency 载波发射”，应统一为“高频载波”（上游 WL.json P206-EXAM-0627 gaokao 同瑕疵）。另 logic.criterion/basisParts.keyStep 仅写“低频不能有效辐射、须借助高频载波”两点，未含“调制即让载波振幅或频率随信号变化”这一核心定义，关键落点不完整（steps 第3条有，但判据字段缺）。",
+    "fix": "四处“高 frequency 载波”均改为“高频载波”；criterion/keyStep 补为：“低频信号不能有效辐射，须借助高频载波；调制就是让载波的振幅（调幅）或频率（调频）随信号变化，从而把信息加载到载波上发射。”",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0628",
@@ -15439,7 +18076,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F1",
+     "F6"
+    ],
+    "note": "boundary/contrasts 写调幅“AM、抗干扰差、频带宽”，与学科事实及同库 P206-EXAM-0630 矛盾：调幅（AM）频带较窄，调频（FM）频带更宽（FM 带宽远大于 AM，且 FM 抗干扰好、音质优）；“频带宽”应属调频一侧。卡的主体（振幅随信号变、频率不变、抗干扰较弱）正确。上游 content/knowledge/exam-structured/WL.json 与 knowledge/boards/WL-B04.json 的 P206-EXAM-0628 value 同句误，建议回源修。",
+    "fix": "调幅括号改为“AM、抗干扰差、频带较窄”；调频一侧保留“FM、抗干扰好、频带宽、音质优”。boundary 改为：“调幅是载波振幅随信号变化、频率不变（AM、抗干扰差、频带较窄），调频是载波频率随信号变化、振幅不变（FM、抗干扰好、频带宽、音质优）。”",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0629",
@@ -15453,7 +18100,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：调谐是选台操作（手段），电谐振是其达到的状态（结果）。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0630",
@@ -15467,7 +18121,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：调频改变频率、振幅不变，噪声主要扰幅故抗干扰强。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0631",
@@ -15486,7 +18147,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：载波是未载信息的等幅高频波，已调波才携带信息。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0632",
@@ -15500,7 +18168,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：金属应变靠l、S几何变化（ρ近似不变），半导体压阻靠ρ。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0633",
@@ -15519,7 +18194,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：降压n₂<n₁、U₂<U₁，单副线圈I₂>I₁。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0634",
@@ -15538,7 +18220,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 截断：“U_H 与 I、B 成正比…”，缺“与厚度 d 成反比”的落点；steps[2]、keyStep 完整（U_H=kIB/d）。另 boundary“需有电流、非闭合回路”表述略含糊：霍尔效应沿电流方向仍是闭合导电回路，仅横向霍尔电压端在平衡时近似开路，建议精确化，避免与“电磁感应需闭合回路”机械对立。",
+    "fix": "think 补全为：“……平衡时 U_H=kIB/d，即 U_H 与 I、B 成正比、与薄片厚度 d 成反比。”boundary 改为：“霍尔效应是载流导体在磁场中因洛伦兹力在横向积累电荷而产生电势差（沿纵向有电流，横向为开路电压，不依赖磁通量变化）；电磁感应是磁通量变化产生电动势，可用法拉第定律。”",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0635",
@@ -15557,7 +18249,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：偏振光仅沿特定方向振动，偏振证明光是横波。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0636",
@@ -15571,7 +18270,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：反射回原介质、折射进第二介质，界面可同时发生。",
+    "fix": "",
+    "batchId": "K-WL-17",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0637",
@@ -15585,7 +18291,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：n=sinθ₁/sinθ₂（空气入介质）、v=c/n，频率不变。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0638",
@@ -15604,7 +18317,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：光纤靠纤芯-包层连续全反射导光，与棱镜按器件分流。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0639",
@@ -15623,7 +18343,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：全反射须光密→光疏且入射角≥临界角，sinC=1/n。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0640",
@@ -15637,7 +18364,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：光谱分析是用特征谱线鉴别物质的方法，二者分层联用。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0641",
@@ -15651,7 +18385,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：吸收光谱是连续谱上的暗线，位置与发射亮线对应。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0642",
@@ -15665,7 +18406,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 自承“夫琅禾费线是太阳光谱中具体的一组被命名的暗线（特定天体的实例与史称），吸收光谱是……这一类现象（一般概念）”，即夫琅禾费线是吸收光谱在太阳光谱中的具体实例（特例）；judge“判为夫琅禾费线（不是吸收光谱）”、exclude 写成“更像吸收光谱就不是夫琅禾费线”，把实例与一般概念写成互斥。",
+    "fix": "judge/exclude 改为：“题干专指太阳光谱中以字母命名的那组暗线、或考其史称与太阳大气成分时判为夫琅禾费线；若泛问连续谱被吸收形成暗线这一类现象，则走吸收光谱。夫琅禾费线属于吸收光谱（太阳光谱中的特例），二者不互斥，按设问是否专名分流。”",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0643",
@@ -15684,7 +18435,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 自承“可见光是电磁波谱中人眼可感知的那一窄段（特定波段），电磁波谱是……全部电磁波（整体序列）”，即可见光是电磁波谱的一部分；judge“判为可见光（不是电磁波谱）”、exclude“更像电磁波谱就不是可见光”把部分与整体写成互斥，且“可见光不是电磁波谱”字面为假。",
+    "fix": "judge/exclude 改为：“题干考可见光波长范围、颜色与红紫外分界时判为可见光；若考整个电磁波谱的排列、各波段频率波长关系，则走电磁波谱。可见光是电磁波谱中可感知的一段，二者是部分与整体关系，不互斥，按设问范围分流。”",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0644",
@@ -15703,7 +18464,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：偶然误差方向随机，多次平均/拟合可减小，不能消除。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0645",
@@ -15722,7 +18490,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F5",
+     "F6"
+    ],
+    "note": "think 截断：“凡须代入公式算出的（速度、加速度、密度、电阻率）均属间…”，“间”后缺“接测量”；keyStep 完整。",
+    "fix": "think 补全为：“……凡须代入公式算出的（速度、加速度、密度、电阻率）均属间接测量。”",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0646",
@@ -15736,7 +18514,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F3",
+     "F6"
+    ],
+    "note": "公式口径正确（教材必修一附录：相对误差＝绝对误差/测量值，无量纲、用百分数；绝对误差为测量值与真实值之差，可正可负）。但 boundary 与 contrasts[0].text 只写了对照项“绝对误差带单位、只反映偏离的绝对大小”，没有相对误差自身的定义；sentence.judge 却写“并且符合边界『绝对误差带单位……』，就判为相对误差”，把对照项性质当成判定候选“相对误差”的条件，边界引用错位，学生无法据该句识别相对误差。",
+    "fix": "boundary 改为双侧：“相对误差＝绝对误差/测量值（教材口径，无量纲、常用百分数，比值越小精度越高）；绝对误差带单位、反映偏离的绝对大小（可为正负）。”judge 改为：“……按教材口径用绝对误差除以测量值得到相对误差、并以比值比较精度，即判为相对误差；若只要求带单位的偏差量，则走绝对误差。”exclude 再引用绝对误差性质。",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0647",
@@ -15755,7 +18543,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：误差不可避免只能减小；错误是可避免的失误。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0648",
@@ -15774,7 +18569,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：直接测量结果只经读数一环，须带估读位与单位。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0649",
@@ -15788,7 +18590,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：教材定义绝对误差=测量值−真实值，可正可负、带单位。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0650",
@@ -15802,7 +18611,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：e/m≈1.76×10¹¹ C/kg；qU=½mv²、r=mv/(qB)。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0651",
@@ -15821,7 +18637,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：金属靠自由电子漂移导电，电流方向与电子运动反向。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0652",
@@ -15835,7 +18658,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：教材口径约10–20倍太阳质量成中子星，中子简并压支撑。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0653",
@@ -15854,7 +18684,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：Δt=Δτ/√(1−v²/c²)，运动钟变慢，区别于长度收缩。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0654",
@@ -15868,7 +18705,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：仅沿运动方向l=l₀√(1−v²/c²)变短，垂直方向不变。",
+    "fix": "",
+    "batchId": "K-WL-18",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0655",
@@ -15882,7 +18726,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：中子不带电、质量近质子，核反应按质量数与电荷数守恒配平。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0656",
@@ -15901,7 +18752,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：E=hν，一个光子与一个电子作用，阈值由频率决定。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0657",
@@ -15915,7 +18773,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：ν>截止频率才逸出，Ek随频率、饱和电流随光强。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0658",
@@ -15934,7 +18799,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：α散射推断核集中几乎全部质量与正电荷，尺度约10⁻¹⁵m。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0659",
@@ -15953,7 +18825,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：Z=质子数=原子序数，配平两侧电荷数相等。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0660",
@@ -15967,7 +18846,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 把衰变定为原子核自发的转变，judge/exclude 却写“判为衰变（不是核反应）”“更像核反应就不是衰变、改走核反应”；衰变本身是核反应的一种（同库0678边界“核反应是过程总称（含自发衰变）”），互斥排除句逻辑不成立。",
+    "fix": "改为按引发方式分流：“判为原子核的衰变（自发，α减4减2、β质量数不变电荷数加1，并用半衰期）；衰变属于核反应，若题干是入射粒子轰击引发的人工核反应，改走‘核反应’卡”；exclude 改为“更像人工轰击引发的核反应方程时改道，自发衰变仍在本卡”，不得写“不是核反应”。",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0661",
@@ -15981,7 +18870,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：每种原子谱线频率确定、位置固定，可作元素身份标识。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0662",
@@ -16000,7 +18896,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写反粒子是“一类粒子的统称”、正电子是电子的反粒子（具体一员），judge/exclude 却把统称与成员写成互斥改道，“判为反粒子（不是正电子）”“更像正电子就不是反粒子”不成立。",
+    "fix": "改为包含关系路由：“判为反粒子（质量、寿命、自旋相同而电荷等相反的统称）；若专问电子的反粒子这一具体成员（正电子），改走‘正电子’卡”；exclude 改为“问具体成员正电子时改道，但正电子属于反粒子”。",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0663",
@@ -16014,7 +18920,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写“基态是能量最低的那一个定态”、定态是含基态与激发态的总称，judge/exclude 却写“判为基态（不是定态）”“更像定态就不是基态”，把特例与总称当互斥。",
+    "fix": "改为：“判为基态（能量最低的特定定态，氢原子n=1、−13.6eV）；若问一切能量确定状态的统称或激发态，改走‘定态’卡”；exclude 不得写“不是定态”。",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0664",
@@ -16028,7 +18944,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：放射性自发、与温压无关；现象/发现史与衰变方程按设问分流。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0665",
@@ -16047,7 +18970,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：云室靠过饱和蒸气以离子为核凝雾显径迹，气泡室用过热液体。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0666",
@@ -16066,7 +18996,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：体积小于临界值中子逃逸过多；临界体积与临界质量按尺度区分。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0667",
@@ -16080,7 +19017,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写定态是“一切能量确定状态的统称（含最低与各激发态）”、基态是其中能量最低的一个，judge/exclude 却写“判为定态（不是基态）”“更像基态就不是定态”，把总称与特例互斥。",
+    "fix": "改为：“判为定态（能量确定的稳定状态统称）；若专问能量最低的基态（n=1），改走‘基态’卡”；exclude 改为“专指基态时改道，基态也是定态”。",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0668",
@@ -16094,7 +19041,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：1/λ=R(1/2²−1/n²)，n=3,4,5…，适用可见光区。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0669",
@@ -16108,7 +19062,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：X射线被电子散射后波长变长，动量守恒、证明光子有动量。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0670",
@@ -16122,7 +19083,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：弱作用约10⁻¹⁸m，引起β衰变等粒子种类转变。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0671",
@@ -16136,7 +19104,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：强作用约10⁻¹⁵m、最强，束缚夸克成核子、核子成核。",
+    "fix": "",
+    "batchId": "K-WL-19",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0672",
@@ -16155,7 +19130,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：λ=h/p，宏观波长极短，微观粒子可显现衍射。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0673",
@@ -16174,7 +19156,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：νc=W₀/h，低于它无论光强多大都无光电流。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0674",
@@ -16193,7 +19182,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：控制棒（镉/硼）吸中子调速率，慢化剂（石墨/重水）减速。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0675",
@@ -16207,7 +19203,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：放射性是自发射线性质、与温压无关；属性与现象按设问分流。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0676",
@@ -16226,7 +19229,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：同位素化学性质相同，靠半衰期与射线匹配作示踪治疗。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0677",
@@ -16240,7 +19250,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：h=6.63×10⁻³⁴J·s，E=hν、p=h/λ。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0678",
@@ -16259,7 +19276,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写核反应是“原子核发生变化的过程总称（含自发衰变与人工引起）”、衰变是其中自发进行的一种，judge/exclude 却写“判为核反应（不是衰变）”“更像衰变就不是核反应”，包含关系被写成互斥。",
+    "fix": "改为：“判为核反应（质量数、电荷数守恒配平）；衰变是其中自发进行的一类，若题干是α/β衰变或半衰期，改走‘原子核的衰变’卡；人工轰击引发的核反应仍在本卡”。",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0679",
@@ -16273,7 +19300,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写核子是质子与中子的统称、质子是其中带正电的一种，judge/exclude 写成“判为核子（不是质子）”，把统称与成员互斥；另 pitfalls 第3条“核子间核力与电荷无关之外无差别”语句残缺、表意不清。",
+    "fix": "路由改为“判为核子（质子、中子统称，质量数即核子数）；专问带正电的质子时改走‘质子’卡，质子也是核子”。pitfalls 第3条改为“核力具有电荷无关性（p-p、p-n、n-n 核力近似相同），但质子与中子是不同核子，不能据此认为二者无差别；对称能使轻核中子数与质子数相近”。",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0680",
@@ -16292,7 +19329,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：轻核结合成较重核，Δm经E=Δmc²放能，需超高温。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0681",
@@ -16306,7 +19350,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：裂变中子再引发新一代；持续需中子数不减少、达临界。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0682",
@@ -16325,7 +19376,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：比结合能=结合能/核子数，曲线中部铁附近最高。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0683",
@@ -16339,7 +19397,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写波动力学是量子力学的“一种等价表述形式”、量子力学是含多种等价形式的整个体系，judge/exclude 却写“判为波动力学（不是量子力学）”“更像量子力学就不是波动力学”，把体系与其中形式互斥。",
+    "fix": "改为：“判为波动力学（薛定谔方程、波函数表述）；它是量子力学的一种等价形式，若问整个量子力学体系或矩阵力学等其他表述，改走‘量子力学’卡”。",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0684",
@@ -16353,7 +19421,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：Ek=hν−W₀，Ek随ν线性、与光强无关，截距−W₀。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0685",
@@ -16372,7 +19447,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写核外电子是“被原子核束缚、在核外空间运动的电子（状态描述）”，即同一电子的束缚态，judge/exclude 却写“判为电子（不是核外电子）”“更像核外电子就不是电子”，同体异名被写成互斥。",
+    "fix": "改为按设问分流：“判为电子（基本粒子、发现与比荷）；若专问原子中被束缚的核外电子排布或运动，改走‘核外电子’相关卡，核外电子仍是电子”。",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0686",
@@ -16386,7 +19471,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：点疏密表概率大小，电子无确定轨道，电子云非实体。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0687",
@@ -16400,7 +19492,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电磁力长程、强度约强力1/137，统一电、磁、光。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0688",
@@ -16414,7 +19513,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电离是电子脱离的过程，电离作用是射线电离本领，按过程/强弱分流。",
+    "fix": "",
+    "batchId": "K-WL-20",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0689",
@@ -16428,7 +19534,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：电离本领α>β>γ，穿透本领γ>β>α，二者反向。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0690",
@@ -16442,7 +19555,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "criterion 与 boundary 均点明矩阵力学与波动力学“等价”、是量子力学的两种表述，judge/exclude 却写“判为矩阵力学（不是波动力学）”“更像波动力学就不是矩阵力学”，把等价形式当互斥。",
+    "fix": "改为：“判为矩阵力学（海森堡、玻恩，矩阵与可观测量表述）；它与波动力学等价，若题干用波函数、薛定谔方程表述，改走‘波动力学’卡，二者结论一致”。",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0691",
@@ -16461,7 +19584,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写粒子是“微观客体统称（含复合粒子与基本粒子）”，基本粒子是其中无内部结构的组分，judge/exclude 却把统称与子集写成互斥改道。",
+    "fix": "改为：“判为粒子（微观客体统称，含复合粒子与基本粒子）；若专问夸克、轻子等无内部结构的基本粒子，改走‘基本粒子’卡，基本粒子属于粒子”。",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0692",
@@ -16480,7 +19613,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写标准模型是含多种理论的完整框架、夸克模型是“其中”关于强子由夸克组成的具体模型，judge/exclude 却写“判为标准模型（不是夸克模型）”，把体系与其中模型互斥。",
+    "fix": "改为：“判为粒子物理标准模型（统一强、电、弱三种相互作用，不含引力）；若专问强子由夸克组成的组分假设，改走‘夸克模型’卡，夸克模型是标准模型内的具体模型”。",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0693",
@@ -16494,7 +19637,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：能级是分立能量值，跃迁吸收/放出能量恰等于能级差。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0694",
@@ -16508,7 +19658,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写谱线是光谱中亮线或暗线的通称、原子的特征谱线是其“特指”的确定位置亮线，judge/exclude 却把通称与特称写成互斥，“判为谱线（不是特征谱线）”不成立。",
+    "fix": "改为：“判为谱线（光谱中亮线/暗线的通称）；若专问某元素固有的身份标识亮线或光谱分析，改走‘原子的特征谱线’卡，特征谱线是谱线的一种”。",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0695",
@@ -16522,7 +19682,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：质子带+e、质量约1.67×10⁻²⁷kg，Z=质子数。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0696",
@@ -16541,7 +19708,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：Δm为质量差，释放能E=Δmc²，与结合能之差一致。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0697",
@@ -16560,7 +19734,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：赖曼系跃迁到n=1，位于紫外区、波长最短。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0698",
@@ -16574,7 +19755,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：光子能量须等于两能级差，hν=|Em−En|。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0699",
@@ -16593,7 +19781,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：连续谱含一切波长（白炽灯、太阳内部）；观测到的太阳光谱是吸收谱。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0700",
@@ -16607,7 +19802,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：R≈1.10×10⁷m⁻¹，1/λ=R(1/m²−1/n²)。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0701",
@@ -16621,7 +19823,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写量子力学是含多种等价表述的整个理论体系、波动力学是“其中一种”以微分方程表述的形式，judge/exclude 却写“判为量子力学（不是波动力学）”“更像波动力学就不是量子力学”，把整体与其中形式互斥。",
+    "fix": "改为：“判为量子力学（描述微观粒子运动规律的整个理论体系）；若题干具体用波函数与薛定谔方程，改走‘波动力学’卡，波动力学是其等价表述之一”。",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0702",
@@ -16635,7 +19847,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：阴极射线是阴极发出的电子流；按现象/实验与电子属性分流，勿写成互斥。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0703",
@@ -16649,7 +19868,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：hν=|Em−En|，吸收光子能量须恰等于能级差。",
+    "fix": "",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0704",
@@ -16668,7 +19894,17 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写“绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）”，二者同义，judge/exclude 却当成两个可互斥改道的考法，“判为黑体（不是绝对黑体）”不成立。",
+    "fix": "删除互斥路由：“黑体又称绝对黑体，是完全吸收入射各种波长电磁波而不反射的理想模型；题干出现任一名称均走本卡”，exclude 不再写“更像绝对黑体就不是黑体”。",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0705",
@@ -16682,7 +19918,17 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F2",
+     "F6"
+    ],
+    "note": "boundary 明写黑体辐射是黑体这一特定理想对象发出的辐射、热辐射是一切物体因温度而辐射电磁波的普遍现象，即黑体辐射是热辐射的特例，judge/exclude 却写成互斥。",
+    "fix": "改为：“判为黑体辐射（理想黑体的辐射规律：温度升高各波长强度增大、峰值向短波移动）；若问一般物体的热辐射现象或概念，改走‘热辐射’卡，黑体辐射属于热辐射”。",
+    "batchId": "K-WL-21",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "P206-EXAM-0820",
@@ -17130,7 +20376,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：20题×1.5=30，短对话5+长对话独白15，缺音频已注明。",
+    "fix": "",
+    "batchId": "T-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "QT-YY-READING",
@@ -17144,7 +20397,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：21—35共15题×2.5=37.5，四篇3/4/4/4。",
+    "fix": "",
+    "batchId": "T-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "QT-YY-SEVENFIVE",
@@ -17158,7 +20418,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：36—40五题×2.5=12.5，A—G七选五。",
+    "fix": "",
+    "batchId": "T-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "QT-YY-CLOZE",
@@ -17172,7 +20439,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：41—55十五题×1=15，记叙文四选一。",
+    "fix": "",
+    "batchId": "T-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "QT-YY-GRAMMAR",
@@ -17186,7 +20460,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：56—65十题×1.5=15，有/无提示词。",
+    "fix": "",
+    "batchId": "T-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "QT-YY-APPWRITE",
@@ -17200,7 +20481,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：66题15分约80词，Opinion投稿非书信。",
+    "fix": "",
+    "batchId": "T-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "QT-YY-CONTINUATION",
@@ -17214,7 +20502,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：67题25分约150词，两段首句续写。",
+    "fix": "",
+    "batchId": "T-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "QT-YW-INFO",
@@ -18208,7 +21503,14 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：36总结/37递进指代/39例证/40呼应，接口成立。",
+    "fix": "",
+    "batchId": "C-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "CP-YY-02",
@@ -18222,7 +21524,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：41—55完形，语境情感搭配交织，接口真实。",
+    "fix": "",
+    "batchId": "C-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "CP-YY-03",
@@ -18236,7 +21545,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：56—65语法，句法→词形→语境，十题对应。",
+    "fix": "",
+    "batchId": "C-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "CP-YY-04",
@@ -18250,7 +21566,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：26/27/29/31/34/35推断+25情感，定位比对。",
+    "fix": "",
+    "batchId": "C-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "CP-YY-05",
@@ -18264,7 +21587,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：66投稿任务点/格式/语域/结构同时满足。",
+    "fix": "",
+    "batchId": "C-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "CP-YY-06",
@@ -18278,7 +21608,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：67首句衔接→情节→描写主题，线索一致。",
+    "fix": "",
+    "batchId": "C-YY-01",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-SX-01",
@@ -20747,7 +24084,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：look forward to期待，选D，搭配与积极情感一致。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-54",
@@ -20761,7 +24105,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：grateful for成长经历，experience可数，选C。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-55",
@@ -20775,7 +24126,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：trust roots to guide，信赖根脉指引，选B。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-56",
@@ -20789,7 +24147,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "steps[1]“daji 是被举办，且表将来”中“表将来”不严谨：本句为 It is common for… 的一般经常性表述，不定式被动式的关键是作真正主语且与 them 被动，并非表将来；易误导学生按将来时判断。答案 to be held 及 feedback/answerCheck 均正确。",
+    "fix": "steps[1] 改为“daji（them）与 hold 是被动关系；it 为形式主语，不定式被动式 to be held 作真正主语，表一般经常性动作”，删去“且表将来”。",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-57",
@@ -20803,7 +24170,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：and并列dates作主语需名词，frequency不可数。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-58",
@@ -20817,7 +24191,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：朝代专名 Han Dynasty 前用定冠词 the。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-59",
@@ -20831,7 +24212,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：at that time过去时，并列主语复数用were。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-60",
@@ -20845,7 +24233,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：daily necessities固定搭配，y变ies用复数。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-61",
@@ -20859,7 +24254,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：trade A for B以物换物，填介词for。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-62",
@@ -20873,7 +24275,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：they与draw被动，过去分词Drawn作状语。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-63",
@@ -20887,7 +24296,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：stands指物且在从句作主语，that/which。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-64",
@@ -20901,7 +24317,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：介词before后接动名词heading，主动。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-65",
@@ -20915,7 +24338,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：than比较结构，cheaper而非more cheap。",
+    "fix": "",
+    "batchId": "Q-YY-05",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-66",
@@ -20929,7 +24359,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：study/sleep/socialize排序同范文，80词投稿非书信。",
+    "fix": "",
+    "batchId": "Q-YY-06",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YY-67",
@@ -20943,7 +24380,14 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "通过",
+    "issues": [],
+    "note": "锚点：衔接两段首句，送站团聚—取车致谢，约150词。",
+    "fix": "",
+    "batchId": "Q-YY-06",
+    "reviewer": "化学全层审定"
+   }
   },
   {
    "cardId": "GK2026-YW-01",
@@ -21506,17 +24950,8 @@
    "subjectCode": "WL",
    "name": "电场 × v-t 图像（场强、电势、电势能）",
    "machine": {
-    "ok": false,
-    "errors": [
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.criterion 为空"
-     },
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.boundary 为空"
-     }
-    ],
+    "ok": true,
+    "errors": [],
     "warnings": []
    },
    "ai": {
@@ -21536,17 +24971,8 @@
    "subjectCode": "WL",
    "name": "抛体运动 × 圆弧约束 × 最小速率",
    "machine": {
-    "ok": false,
-    "errors": [
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.criterion 为空"
-     },
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.boundary 为空"
-     }
-    ],
+    "ok": true,
+    "errors": [],
     "warnings": []
    },
    "ai": {
@@ -21566,17 +24992,8 @@
    "subjectCode": "WL",
    "name": "电场加速 × 有界磁场圆周 × 对称返回",
    "machine": {
-    "ok": false,
-    "errors": [
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.criterion 为空"
-     },
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.boundary 为空"
-     }
-    ],
+    "ok": true,
+    "errors": [],
     "warnings": []
    },
    "ai": {
@@ -21598,17 +25015,8 @@
    "subjectCode": "WL",
    "name": "弹性碰撞 × 斜面往返 × 多次碰撞临界",
    "machine": {
-    "ok": false,
-    "errors": [
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.criterion 为空"
-     },
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.boundary 为空"
-     }
-    ],
+    "ok": true,
+    "errors": [],
     "warnings": []
    },
    "ai": {
@@ -21628,17 +25036,8 @@
    "subjectCode": "WL",
    "name": "电磁感应 × 动量定理（分段磁场/磁通量求位移）",
    "machine": {
-    "ok": false,
-    "errors": [
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.criterion 为空"
-     },
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.boundary 为空"
-     }
-    ],
+    "ok": true,
+    "errors": [],
     "warnings": []
    },
    "ai": {
@@ -21658,17 +25057,8 @@
    "subjectCode": "WL",
    "name": "交流电描述 × 理想变压器多副线圈",
    "machine": {
-    "ok": false,
-    "errors": [
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.criterion 为空"
-     },
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.boundary 为空"
-     }
-    ],
+    "ok": true,
+    "errors": [],
     "warnings": []
    },
    "ai": {
@@ -21688,17 +25078,8 @@
    "subjectCode": "WL",
    "name": "竖直圆环圆周运动 × 机械能守恒 × 向心力",
    "machine": {
-    "ok": false,
-    "errors": [
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.criterion 为空"
-     },
-     {
-      "code": "E_LOGIC",
-      "msg": "logic.boundary 为空"
-     }
-    ],
+    "ok": true,
+    "errors": [],
     "warnings": []
    },
    "ai": {
@@ -24231,7 +27612,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 人物身份判断\",\"Who is the man\",\"入职接待 办门禁卡 参观\",\"听力场景 职业推断\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-02",
@@ -24250,7 +27640,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 地点场景判断\",\"Where does the conversation take place\",\"restaurant 餐厅 roast beef chef\",\"场景词 吃不下\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-03",
@@ -24269,7 +27668,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 主旨大意\",\"What are the speakers talking about\",\"报纸照片 fishermen photographer\",\"共同话题\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-04",
@@ -24288,7 +27696,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 建议推断\",\"What does the woman suggest\",\"almost midnight long drive\",\"go to sleep 睡觉\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-05",
@@ -24307,7 +27724,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 通话目的\",\"Why does Sarah make the call\",\"stuck on highway 改期\",\"postpone meeting 推迟会议\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-06",
@@ -24326,7 +27752,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 比较信息\",\"different from London\",\"relaxing manageable 持续压力\",\"unlike 比较点\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-07",
@@ -24345,7 +27780,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 原因定位\",\"Why did Lisa originally come\",\"three-month project law firm\",\"originally 最初原因\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-08",
@@ -24364,7 +27808,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 数字计算\",\"total budget 总预算\",\"twenty people 30 pounds\",\"20×30=600 乘法\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-09",
@@ -24383,7 +27836,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 细节定位 场合\",\"What occasion\",\"honor a staff member retiring\",\"退休表彰 晚宴\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-10",
@@ -24402,7 +27864,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 行动预测\",\"What is the woman going to do\",\"email detailed menu\",\"I am on it 发菜单\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-11",
@@ -24421,7 +27892,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 职业判断\",\"What does Jenny do\",\"pop star singer 歌声\",\"AI voice 歌手\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-12",
@@ -24440,7 +27920,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 观点态度\",\"How does the woman feel\",\"attractive new business model\",\"positive 积极评价\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-13",
@@ -24459,7 +27948,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 下一步动作\",\"What will the man do next\",\"Now let us play greatest hits\",\"播放歌曲\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-14",
@@ -24478,7 +27976,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 细节定位 发源地\",\"What does Evans say about Babylonia\",\"originated in cooking\",\"食材原产地 蔬菜家畜\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-15",
@@ -24497,7 +28004,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 最初看法\",\"What did people initially think\",\"known since 1920s medical texts\",\"initially thought 医学文献\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-16",
@@ -24516,7 +28032,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 同义转述\",\"What do we know about Bottéro\",\"confirmed about food\",\"prove Hussey correct 证实观点\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-17",
@@ -24535,7 +28060,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 实验规则 着装\",\"What must the students wear\",\"safety glasses at all times\",\"protective glasses 护目镜\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-18",
@@ -24554,7 +28088,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 应急处理\",\"chemical container knocked over\",\"Tell me immediately\",\"报告老师 清理\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-19",
@@ -24573,7 +28116,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 目的推断\",\"Why switch roles\",\"ensure everyone gets practice\",\"轮流练习 交换角色\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-20",
@@ -24592,7 +28144,16 @@
      }
     ]
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+    "fix": "aliases 改为检索短词 [\"听力 实验规则 提前完成\",\"What to do if finish early\",\"do not start new experiment\",\"clean workspace thoroughly 清理工作台\"]；原节名可保留为长尾别名。",
+    "batchId": "M-YY-01",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-21",
@@ -24606,7 +28167,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（应用文：体育场馆活动与周边配套信息获取）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"应用文 表格计数\",\"Which team play the most games\",\"Stadium Events 逐行计数\",\"Rams 三场\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-22",
@@ -24620,7 +28190,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（应用文：体育场馆活动与周边配套信息获取）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"应用文 距离定位\",\"Which hotel is nearest\",\"right across the street\",\"Nearby Hotels 最近\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-23",
@@ -24634,7 +28213,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（应用文：体育场馆活动与周边配套信息获取）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"应用文 停车规则\",\"want to park need to do\",\"parking pass 提前下载\",\"彩色停车券 大门\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-24",
@@ -24648,7 +28236,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"记叙文 细节理解\",\"How does Kevin get the meaning\",\"use phone 手机查词\",\"拒绝纸质词典\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-25",
@@ -24662,7 +28259,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 D 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"记叙文 情感推断\",\"How did Kevin feel\",\"How can there be this many words\",\"astonished 惊讶 神态\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-26",
@@ -24676,7 +28282,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"记叙文 推理判断\",\"first dictionary 词典\",\"pencil marks 做标记\",\"上大学 被偷 推断\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-27",
@@ -24690,7 +28305,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"记叙文 主旨大意\",\"what has the author realized about learning\",\"curiosity appetite 求知欲\",\"not...but 转折\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-28",
@@ -24704,7 +28328,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（说明文：城市植树、异戊二烯与臭氧污染）…”，是考点描述而非学生检索词。另 pitfalls“只看到树木吸收碳就选 B”转述错误：B 项原文是 They absorb less carbon than expected（吸收的碳比预期少），并非“树木吸收碳”，须按 Q-YY-03 订正为“看到 carbon 关键词就选 B，却没核对 B 是‘吸收碳比预期少’，本题问异戊二烯→臭氧→健康的间接因果，应选 C”。",
+    "fix": "aliases 改为检索短词 [\"说明文 因果细节\",\"new study imply oaks sweetgums\",\"isoprene ozone 异戊二烯臭氧\",\"respiratory 呼吸疾病 indirectly\"]；原 knowledge 长句可保留为长尾别名。 pitfalls 改为：“看到 carbon 关键词就选 B，却没核对 B 是‘吸收碳比预期少’；本题问异戊二烯→臭氧→健康的间接因果，应选 C。”",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-29",
@@ -24718,7 +28351,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（说明文：城市植树、异戊二烯与臭氧污染）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"说明文 观点推断\",\"What may Commane suggest\",\"new plantings species\",\"更换树种 而非砍树\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-30",
@@ -24732,7 +28374,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（说明文：城市植树、异戊二烯与臭氧污染）…”，是考点描述而非学生检索词。另 steps 语境解读与原句相悖：原句 The Parks Department is not oblivious to the issue 是“部门并非不知情”（前研究已结论树木释放异戊二烯，只是没大肆宣扬），步骤写成“对这一问题未注意”，漏处理否定词 not；短语本义 Unaware of、答案 B 正确，须按 Q-YY-03 订正。",
+    "fix": "aliases 改为检索短词 [\"说明文 词义猜测\",\"oblivious to 含义\",\"unaware of 未察觉\",\"上下文猜词 not oblivious\"]；原 knowledge 长句可保留为长尾别名。 steps 改为：“oblivious to＝unaware of（未察觉）；原句 not oblivious to 是‘并非不知情’，但题目问短语本身含义，仍选 B Unaware of；不能把 not oblivious 误读成‘未注意’。”",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-31",
@@ -24746,7 +28397,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（说明文：城市植树、异戊二烯与臭氧污染）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"说明文 观点推断\",\"What would Auyeung advocate\",\"rethink car-centric lifestyle\",\"减少汽车使用\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-32",
@@ -24760,7 +28420,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（实验报告：主动评判艺术之美与抽象思维）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"实验报告 步骤定位\",\"beauty group asked to do\",\"actively consider and rate beauty\",\"打分 rating\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-33",
@@ -24774,7 +28443,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（实验报告：主动评判艺术之美与抽象思维）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"实验报告 数据比对\",\"highest score on average\",\"14% 25% 艺术爱好交互\",\"组别×有无爱好\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-34",
@@ -24788,7 +28466,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 D 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（实验报告：主动评判艺术之美与抽象思维）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"实验报告 实验目的\",\"Why measure emotional states\",\"exclude positive feelings 排除干扰\",\"情绪测量\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-35",
@@ -24802,7 +28489,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 D 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（实验报告：主动评判艺术之美与抽象思维）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"实验报告 主旨概括\",\"major finding appreciation of art\",\"abstract cognitive processes\",\"欣赏艺术促进抽象思维\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-36",
@@ -24816,7 +28512,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"七选五 总分总结\",\"空在段末 In short\",\"AI redefining museum\",\"总结上文总起下文\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-37",
@@ -24830,7 +28535,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 F 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。另 recognize/logic.signal 称“空在两段间”有误：37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 与空同段），无段落分隔；指代判据与答案 F 正确，须按 Q-YY-03 改位置描述。",
+    "fix": "aliases 改为检索短词 [\"七选五 指代衔接\",\"These digital assistants\",\"AI-powered virtual guides\",\"段中 指代回指\"]；原 knowledge 长句可保留为长尾别名。 recognize 与 logic.signal 的“空在两段间”改为“空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指）”，其余判据不变。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-38",
@@ -24844,7 +28558,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。",
+    "fix": "aliases 改为检索短词 [\"七选五 递进承接\",\"This capability\",\"timely restoration 及时修复\",\"Moreover 递进\"]；原 knowledge 长句可保留为长尾别名。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-39",
@@ -24858,7 +28581,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 D 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。另 recognize/logic.signal 称“空在段首”有误：39 空在教育价值段第二句（主题句之后、For instance 之前），属段中；总述—例证判据与答案 D 正确，须按 Q-YY-03 订正。",
+    "fix": "aliases 改为检索短词 [\"七选五 例证承接\",\"For instance 举例\",\"tailors learning experiences\",\"段中 总述与例证\"]；原 knowledge 长句可保留为长尾别名。 recognize 与 logic.signal 的“空在段首”改为“空在段中（主题句之后、For instance 例证之前）”，其余判据不变。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-40",
@@ -24872,7 +28604,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。另 recognize/logic.signal 称“空在段末”有误：40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前），其后仍有同段句子；privacy 呼应与答案 B 正确，须按 Q-YY-04 订正。",
+    "fix": "aliases 改为检索短词 [\"七选五 前后呼应\",\"privacy information\",\"protect visitors information\",\"提出问题 制定对策\"]；原 knowledge 长句可保留为长尾别名。 recognize 与 logic.signal 的“空在段末”改为“空在段中两句之间（前文公平算法，后文严格政策保护访客信息）”，其余判据不变。",
+    "batchId": "M-YY-02",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-41",
@@ -24886,7 +28627,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"记叙文\",\"离开小镇重新认识故乡\",\"名词辨析\",\"上下文复现\",\"realization\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-42",
@@ -24900,7 +28650,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"副词辨析\",\"逻辑强调\",\"only\",\"转折反差\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-43",
@@ -24914,7 +28673,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"名词复现\",\"词汇复现\",\"questions\",\"上下文线索\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-44",
@@ -24928,7 +28696,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"语境推断\",\"novelty\",\"新奇的人或物\",\"词义推断\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-45",
@@ -24942,7 +28719,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"情感态度推断\",\"thankful for\",\"感激\",\"形容词\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-46",
@@ -24956,7 +28742,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"动词搭配\",\"complain about\",\"抱怨\",\"固定搭配\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-47",
@@ -24970,7 +28765,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"转折逻辑\",\"however\",\"副词\",\"前后语义相反\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-48",
@@ -24984,7 +28788,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"语境推断\",\"leaving\",\"离开小镇\",\"动词辨析\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-49",
@@ -24998,7 +28811,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"词义辨析\",\"value\",\"珍视\",\"动词\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-50",
@@ -25012,7 +28834,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"固定搭配\",\"extension of your family\",\"家庭的延伸\",\"名词\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-51",
@@ -25026,7 +28857,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"上下文概括\",\"lifestyle\",\"生活方式\",\"this 指代\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-52",
@@ -25040,7 +28880,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"词义辨析\",\"surroundings\",\"周边环境\",\"名词\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-53",
@@ -25054,7 +28903,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"动词短语辨析\",\"look forward to\",\"期待\",\"固定短语\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-54",
@@ -25068,7 +28926,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"词义辨析\",\"experience\",\"经历\",\"可数名词\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-55",
@@ -25082,7 +28949,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"完形填空\",\"词义辨析\",\"trust\",\"信赖\",\"trust sb to do\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-56",
@@ -25096,7 +28972,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 to be held 与题库一致，判据与陷阱成立；两处需改：①steps 第2步“daji 是被举办，且表将来”不严谨——本句为 It is common for… 一般经常性表述，关键是不定式作真正主语且与 them 被动，并非表将来（与同题 Q 卡 GK2026-YY-56 同码 F6）；②aliases 仅1条且整句复制 knowledge 长句，非检索词。",
+    "fix": "①steps[1] 改为“daji（them）与 hold 是被动关系；it 为形式主语，不定式被动式 to be held 作真正主语，表一般经常性动作”，删去“且表将来”；②aliases 改为短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"说明文\",\"农村集市大集\",\"非谓语动词\",\"不定式被动式\",\"to be held\"]。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-57",
@@ -25110,7 +28995,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"词性转换\",\"frequent 变名词\",\"frequency\",\"不可数名词\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-58",
@@ -25124,7 +29018,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"冠词\",\"Han Dynasty\",\"定冠词 the\",\"朝代专名\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-59",
@@ -25138,7 +29041,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"时态与主谓一致\",\"at that time\",\"一般过去时\",\"were\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-60",
@@ -25152,7 +29064,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"名词复数\",\"daily necessities\",\"necessity 复数\",\"y变i加es\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-61",
@@ -25166,7 +29087,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"介词搭配\",\"trade A for B\",\"以物易物\",\"for\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-62",
@@ -25180,7 +29110,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案与题库一致，toolName/knowledge/typeCardId/compositeIds 与同题 Q 卡一致，判据、步骤、陷阱针对本题；唯 aliases 仅 1 条且整句复制 knowledge 长句，是考点描述而非学生检索词。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"非谓语动词\",\"过去分词作状语\",\"Drawn\",\"被动关系\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-03",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-63",
@@ -25194,7 +29133,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 that/which 与题库一致，判据（先行词指物、从句作主语、不能填 where）与陷阱成立；唯 aliases 单条整句复制 knowledge。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"定语从句\",\"关系代词\",\"先行词指物作主语\",\"that which\",\"stands\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-04",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-64",
@@ -25208,7 +29156,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 heading 与题库一致，before+doing 主动式判据成立；唯 aliases 单条整句复制 knowledge。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"非谓语动词\",\"介词后动名词\",\"before doing\",\"heading\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-04",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-65",
@@ -25222,7 +29179,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "答案 cheaper 与题库一致，than 比较级、cheap→cheaper 判据成立；唯 aliases 单条整句复制 knowledge。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"形容词比较级\",\"than\",\"significantly 修饰比较级\",\"cheaper\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-04",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-66",
@@ -25236,7 +29202,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "排序 study/sleep/socialize 与原卷参考范文一致，评分要点（排序明确、理由对应、标题与80词、非书信）成立；开放题不应把该顺序写成唯一答案，answerCheck 已正确保留任选排序。唯 aliases 单条长句复制 knowledge。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"应用文写作\",\"英文报 Opinion 投稿\",\"大学生活三要素排序\",\"Study Socialize Sleep\",\"观点理由对应\",\"80词\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-04",
+    "reviewer": "语文全层审定"
+   }
   },
   {
    "cardId": "MD-YY-67",
@@ -25250,7 +29225,16 @@
     "errors": [],
     "warnings": []
    },
-   "ai": null
+   "ai": {
+    "verdict": "需修改",
+    "issues": [
+     "F6"
+    ],
+    "note": "情节提纲（送站购票团聚／取车拖车致谢感悟）与原卷续写思路一致，两段首句衔接与过去时要求成立；唯 aliases 单条长句复制 knowledge。",
+    "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"读后续写\",\"暴风雪被困\",\"陌生人救助\",\"两段首句衔接\",\"一般过去时\",\"150词\"]；不要用整句 knowledge 充当唯一别名。",
+    "batchId": "M-YY-04",
+    "reviewer": "语文全层审定"
+   }
   }
  ]
 }

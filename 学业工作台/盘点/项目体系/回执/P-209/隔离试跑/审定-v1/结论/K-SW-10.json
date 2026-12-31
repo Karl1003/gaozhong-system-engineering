@@ -1,0 +1,133 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "K-SW-10",
+  "reviewer": "数学真题审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "P206-EXAM-0167",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：后天学习形成、需大脑皮层、可消退；缩手膝跳属非条件反射。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0168",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：植物体内产生、可运输、微量高效；萘乙酸等人工合成的是调节剂。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0169",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：人工合成、性质稳定作用持久，乙烯利催熟、青鲜素抑芽。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0170",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：流感病毒为RNA病毒、无细胞结构、专性寄生，抗原变异致疫苗更新。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0171",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：激素与CO2等经体液传送调节，激素调节是体液调节主要部分。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0172",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：后天获得、针对特定抗原，由第三道防线承担。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0173",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：生物电是生命活动电现象总称，动作电位是其具体形式之一。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0174",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "卡名「神经」是截断单词，并非一种调节方式；正文与边界实指「神经—体液调节」，且 candidate 与 contrast「神经调节」近形易混，学生无法按名检索。",
+      "fix": "卡名改为「神经—体液调节」；logic.candidate、sentenceParts.recognize/judge/exclude、顶层 sentence、think 中作为考法名的「神经」同步替换为「神经—体液调节」；contrast「神经调节」及「神经启动、激素为最终效应环节」的两段式边界保留。"
+    },
+    {
+      "cardId": "P206-EXAM-0175",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：神经末梢是神经纤维末端细小分支，传入末梢在感受器、传出在效应器。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0176",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：玉米粒植物学上为颖果，果皮与种皮愈合，农业习称种子。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0177",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：内环境成分与理化性质相对稳定，靠神经—体液—免疫网络调节。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0178",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：突触小体是轴突末梢膨大、属突触前结构，内含突触小泡。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0179",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：细胞毒性T细胞接触并裂解靶细胞，针对胞内病原体与移植器官。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0180",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：胚芽鞘是单子叶植物胚芽外保护套，尖端感光产生长素、下部弯曲。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0181",
+      "verdict": "需修改",
+      "issues": [
+        "F1"
+      ],
+      "note": "howTested、motherQuestions、logic.signal、sentenceParts.recognize 称「破坏脊髓后为何仍能完成屈腿反射」，与脊蛙实验相反：脊蛙是去除脑、保留脊髓，去脑后屈腿反射仍可完成；破坏脊髓后反射消失。同卡 boundary、steps、pitfalls 表述正确，卡内自相矛盾。",
+      "fix": "将上述字段中「破坏脊髓后为何仍能完成屈腿反射」改为「去除脑（破坏大脑）保留脊髓后为何仍能完成屈腿反射，而破坏脊髓后屈腿反射为何消失」；steps 中「区分破坏大脑与破坏脊髓两种处理」及 boundary、pitfalls 保留。"
+    },
+    {
+      "cardId": "P206-EXAM-0182",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：脑血管阻塞致大脑皮层区损伤、反射弧完好，区别于脊髓损伤。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0183",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "boundary、contrasts[0].text、sentenceParts.judge/exclude、顶层 sentence、logic.boundary/contrast 中「可受意识支配支配」重复「支配」，语句不通，需删去一个。",
+      "fix": "上述各字段中的「可受意识支配支配」统一改为「可受意识支配」；自主神经系统支配内脏血管腺体、不受意识随意支配的其余表述保留。"
+    }
+  ]
+}

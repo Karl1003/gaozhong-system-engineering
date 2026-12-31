@@ -1,0 +1,123 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "K-SW-06",
+  "reviewer": "数学真题审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "P206-EXAM-0100",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：反密码子在tRNA上与密码子互补，A-U、G-C配对。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0101",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：由表现型推基因型集合，再用子代比例反推亲本。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0102",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：定位碱基改变并按简并性、移码判后果，区分基因重组。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0103",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：按模板产物定转录与翻译，场所为细胞核和核糖体。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0104",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：基因频率=某基因数除以全部等位基因数，注意性染色体拷贝。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0105",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：受精卵发育且含三个以上染色体组，秋水仙素抑制纺锤体形成。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0106",
+      "verdict": "需修改",
+      "issues": [
+        "F5",
+        "F6"
+      ],
+      "note": "think、sentenceParts.judge、logic.criterion、basisParts.keyStep/criterion 均在「（个别增减、成倍增减」处括号未闭合、内容截断；steps[1] 有完整分类。",
+      "fix": "上述字段中「先看变化发生在染色体整体层面还是碱基层面，再在数目与结构两类中细分（个别增减、成倍增减」统一替换为 steps[1] 完整表述：「看变化发生在染色体整体层面还是碱基层面，再在数目与结构两类中细分（个别增减、成倍增减；缺失、重复、倒位、易位）」；顶层 sentence 的 judge 句同步替换，补全右括号与结构变异四类型。"
+    },
+    {
+      "cardId": "P206-EXAM-0107",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：DNA中A-T、G-C配对，双链嘌呤总数等于嘧啶总数。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0108",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：突变含基因突变与染色体变异，基因重组排除在外。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0109",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：同源染色体相同位置控制相对性状，DD两个D为相同基因。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0110",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：核糖体上按密码子翻译，肽键数=氨基酸数减肽链数。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0111",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：碱基序列不变而表达与表型可遗传变化，区别于基因突变。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0112",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：DNA一条链为模板、核糖核苷酸为原料、RNA聚合酶催化。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0113",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：限制酶识别特异序列并切磷酸二酯键，连接酶反向拼接。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0114",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：中心法则含复制、转录、翻译及RNA复制、逆转录，病毒为特例。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0115",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：重组两时点为减Ⅰ后期自由组合与四分体交叉互换，受精结合不算。",
+      "fix": ""
+    }
+  ]
+}

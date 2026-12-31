@@ -1,0 +1,149 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-YY-02",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0767",
+   "verdict": "需修改",
+   "issues": [
+    "F1"
+   ],
+   "note": "题号“第28—32题”跨体裁且端点不准：C篇28—31为城市植树说明文，D篇32—35为剑桥艺术实验报告；研究链（对象/方法/结论）方法本身成立。",
+   "fix": "howTested/see 改为“2026 HB卷C篇第28—31题为科普说明文、D篇第32—35题为实验研究报告，均按研究链展开；题号以当卷为准”，不再写死28—32。"
+  },
+  {
+   "cardId": "P206-EXAM-0768",
+   "verdict": "需修改",
+   "issues": [
+    "F1"
+   ],
+   "note": "“D篇与部分C篇为评论与议论文、第31—35题”与卷面不符：31为C篇推理，32—35为D篇实验报告（艺术审美实验），全卷无典型议论文，也无main argument/agree with设问；方法可用于议论卷。",
+   "fix": "删去本卷议论文与31—35题的绑定，改为“议论文/评论常见于其他卷，本卷未单独设论点态度题（D篇为实验报告）；若遇some argue…but反驳结构再用本卡，题号以当卷为准”，同步howTested、motherQuestions、sentenceParts与sentence。"
+  },
+  {
+   "cardId": "P206-EXAM-0769",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：按时间情节排序，定位情感转折点，B篇24—27记叙文吻合。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0770",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先找真谓语，括起插入语/后置定语读主干，再挂回修饰。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "verdict": "需修改",
+   "issues": [
+    "F2",
+    "F3",
+    "F6"
+   ],
+   "note": "①把“现场猜词四线索”与“词义猜测题”写成互斥改道，但四线索正是Q30这类四选一猜词题（oblivious to=Unaware of）的解法，是方法—题型关系；②boundary“无选项时”不成立，本卷猜词为四选一；③题干示例混入what is the author’s reason（原因题），本卷设问为what does the underlined phrase mean。",
+   "fix": "judge/exclude改为“四线索是词义猜测题的解题流程，二者是方法与题型关系，不互斥；遇划线词/短语题（如Q30）用四线索代入选项验证”；boundary删去“无选项时”，改为“四线索用于猜测生词/划线词含义，词义猜测题是其常见题型”；题干示例改为what does the underlined word/phrase mean。"
+  },
+  {
+   "cardId": "P206-EXAM-0772",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：空格后this/these等回指，单复数与语义双匹配再选。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0773",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：圈选项核心词，按原词/同义/反义/范畴复现配对并逻辑验证。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0774",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "howTested/motherQuestions称“第36—40空的段中设空”，但36在首段末为段尾总结（In short），37—40才是段中；however/for example等逻辑判据成立。",
+   "fix": "改为“第37—40空多为段中衔接，第36空为段尾总结；按空格前后逻辑关系（递进/举例/转折等）匹配，题号以当卷为准”，同步howTested、motherQuestions、sentence与sentenceParts。"
+  },
+  {
+   "cardId": "P206-EXAM-0775",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "“题干为位于段首或段尾的空”与本卷不符：仅36为段尾总结，全卷无段首设空（37—40均段中）；段首主题句/段尾结论句的通用规则成立。",
+   "fix": "改为“段首空常为主题句、段尾空常为结论句（通用位置功能）；2026 HB卷仅第36空为段尾总结，37—40为段中，题号以当卷为准”，同步howTested/motherQuestions/sentence。"
+  },
+  {
+   "cardId": "P206-EXAM-0776",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "“五个空分布在段首、段中与段尾三种位置”对本卷不成立：实际36段尾、37—40段中，无段首空；按位置选线索的方法本身可执行。",
+   "fix": "改为“通用上七选五空可位于段首/段中/段尾；2026 HB卷为36段尾总结、37—40段中衔接，无段首空；先判位置再选结构/逻辑/复现线索”，同步howTested/motherQuestions/sentence。"
+  },
+  {
+   "cardId": "P206-EXAM-0777",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先划话题出格项与连接词待定项，逐空匹配后回填验用完。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0778",
+   "verdict": "需修改",
+   "issues": [
+    "F3",
+    "F6"
+   ],
+   "note": "boundary明说“语义复现是其中第三步的具体依据类型”（包含关系），judge/exclude却写“判为四步法（不是语义复现）”“更像语义复现就不是四步法”，把总流程与其中依据写成互斥。",
+   "fix": "judge/exclude改为“四步法是做题总流程，语义复现是第三步筛选项的具体依据之一，二者协同不互斥；若只问某空的上下文复现依据，可再走语义复现卡”。"
+  },
+  {
+   "cardId": "P206-EXAM-0779",
+   "verdict": "需修改",
+   "issues": [
+    "F6"
+   ],
+   "note": "pitfalls“忽略however只在句首才提示转折”表述错误且像在肯定该规则：however可位于句中作插入语（…, however, …），并非只在句首；不能只按位置判转折，要看语义方向。",
+   "fix": "改为“误以为however只在句首提示转折（它也可在句中，前后用逗号隔开）；应标位置同时读语义转折，结合but/yet/instead与上下文方向判断”。"
+  },
+  {
+   "cardId": "P206-EXAM-0780",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：and/also同向、that is举例具体化，代入验证。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0781",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：按搭配词性分组，辨arise/rise/arouse等形近义。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0782",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：圈情绪动作词，箭头连呼应词，选与复现链同侧项。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0783",
+   "verdict": "需修改",
+   "issues": [
+    "F3",
+    "F6"
+   ],
+   "note": "boundary“四步法给流程、情感线给判断依据”表明情感线是四步法内的依据（包含/协同），judge/exclude却写“不是四步法”“更像四步法就不是情感线”，把流程与依据写成互斥。",
+   "fix": "judge/exclude改为“四步法是总流程，情感线是其中通读与筛选时的判断依据，二者配合；若专考褒贬色彩/情绪转向，走情感线卡，不与四步法二选一”。"
+  }
+ ]
+}

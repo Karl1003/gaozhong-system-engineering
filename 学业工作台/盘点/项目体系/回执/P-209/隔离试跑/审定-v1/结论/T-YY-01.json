@@ -1,0 +1,57 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "T-YY-01",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "QT-YY-LISTENING",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：20题×1.5=30，短对话5+长对话独白15，缺音频已注明。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-YY-READING",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：21—35共15题×2.5=37.5，四篇3/4/4/4。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-YY-SEVENFIVE",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：36—40五题×2.5=12.5，A—G七选五。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-YY-CLOZE",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：41—55十五题×1=15，记叙文四选一。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-YY-GRAMMAR",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：56—65十题×1.5=15，有/无提示词。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-YY-APPWRITE",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：66题15分约80词，Opinion投稿非书信。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-YY-CONTINUATION",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：67题25分约150词，两段首句续写。",
+   "fix": ""
+  }
+ ]
+}

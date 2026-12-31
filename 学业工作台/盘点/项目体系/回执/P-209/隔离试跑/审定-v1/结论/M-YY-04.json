@@ -1,0 +1,54 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "M-YY-04",
+  "subject": "英语",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "MD-YY-63",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 that/which 与题库一致，判据（先行词指物、从句作主语、不能填 where）与陷阱成立；唯 aliases 单条整句复制 knowledge。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"定语从句\",\"关系代词\",\"先行词指物作主语\",\"that which\",\"stands\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-64",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 heading 与题库一致，before+doing 主动式判据成立；唯 aliases 单条整句复制 knowledge。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"非谓语动词\",\"介词后动名词\",\"before doing\",\"heading\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-65",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 cheaper 与题库一致，than 比较级、cheap→cheaper 判据成立；唯 aliases 单条整句复制 knowledge。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"语法填空\",\"形容词比较级\",\"than\",\"significantly 修饰比较级\",\"cheaper\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-66",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "排序 study/sleep/socialize 与原卷参考范文一致，评分要点（排序明确、理由对应、标题与80词、非书信）成立；开放题不应把该顺序写成唯一答案，answerCheck 已正确保留任选排序。唯 aliases 单条长句复制 knowledge。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"应用文写作\",\"英文报 Opinion 投稿\",\"大学生活三要素排序\",\"Study Socialize Sleep\",\"观点理由对应\",\"80词\"]；不要用整句 knowledge 充当唯一别名。"
+    },
+    {
+      "cardId": "MD-YY-67",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "情节提纲（送站购票团聚／取车拖车致谢感悟）与原卷续写思路一致，两段首句衔接与过去时要求成立；唯 aliases 单条长句复制 knowledge。",
+      "fix": "aliases 改为 3—6 个学生常用短关键词数组（可保留原长句作长尾）：[\"读后续写\",\"暴风雪被困\",\"陌生人救助\",\"两段首句衔接\",\"一般过去时\",\"150词\"]；不要用整句 knowledge 充当唯一别名。"
+    }
+  ]
+}

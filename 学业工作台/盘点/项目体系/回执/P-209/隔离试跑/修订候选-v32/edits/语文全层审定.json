@@ -1,0 +1,5243 @@
+{
+  "schema": "p209/audit-edit/v1",
+  "owner": "语文全层审定",
+  "edits": [
+    {
+      "cardId": "MD-YW-01",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）"
+      ],
+      "after": [
+        "信息类文本阅读 选非题",
+        "不正确的一项",
+        "筛选整合信息",
+        "选项比对"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-02",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "信息类文本阅读（信息比对与逻辑推断）"
+      ],
+      "after": [
+        "信息类文本 选正确项",
+        "逻辑推断",
+        "过度引申",
+        "偷换时态 扩大范围"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-03",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "信息类文本阅读（新闻作品写作特点分析）"
+      ],
+      "after": [
+        "新闻作品写作特点",
+        "人物通讯 引语作用",
+        "新闻要素",
+        "文体特征分析"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-04",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）"
+      ],
+      "after": [
+        "信息类 概括要点",
+        "分点概括",
+        "原因/表现/对策",
+        "跨段整合"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-05",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "信息类文本阅读（基于文本提出采访问题并说明理由）"
+      ],
+      "after": [
+        "采访问题设计",
+        "情境任务题",
+        "提问题并说明理由",
+        "开放题 采访"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-06",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文学类文本阅读（小说内容与艺术特色分析鉴赏）"
+      ],
+      "after": [
+        "小说 内容与艺术特色 选非",
+        "小说鉴赏选择题",
+        "人物心理 艺术效果"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-07",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文学类文本阅读（画线句理解与分析）"
+      ],
+      "after": [
+        "画线句子含意",
+        "句子理解题",
+        "语境还原",
+        "人物心理分析"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-08",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文学类文本阅读（分析描写真切感的表达方式）"
+      ],
+      "after": [
+        "表达效果分析",
+        "描写手法赏析",
+        "感官描写 细节描写",
+        "真切感 感染力"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-09",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文学类文本阅读（语境补写：符合人物与情境的文字）"
+      ],
+      "after": [
+        "语境补写",
+        "小说补写句子",
+        "举动 心理描写",
+        "衔接自然"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-10",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文言文阅读（断句）"
+      ],
+      "after": [
+        "文言文断句",
+        "断句技巧",
+        "主谓结构 虚词标志",
+        "断句字母"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-11",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文言文阅读（实词与课内文言词义、用法比较）"
+      ],
+      "after": [
+        "文言实词",
+        "一词多义 词类活用",
+        "课内实词比较",
+        "善 药 身 富"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-12",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文言文阅读（内容概述与细节比对）"
+      ],
+      "after": [
+        "文言文内容概述",
+        "概括分析 选非",
+        "细节比对",
+        "罢之 北击"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-13",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文言文阅读（句子翻译）"
+      ],
+      "after": [
+        "文言文翻译",
+        "直译 留换补调",
+        "关键词翻译",
+        "句子翻译"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-14",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "文言文阅读（多材料比对与观点论证）"
+      ],
+      "after": [
+        "多材料论证",
+        "观点与材料",
+        "能否印证 开放题",
+        "西门豹治邺"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-15",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "古代诗歌阅读（内容与表达技巧赏析）"
+      ],
+      "after": [
+        "古代诗歌鉴赏 选非",
+        "诗歌内容与手法",
+        "意象分析",
+        "司马光 风"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-16",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）"
+      ],
+      "after": [
+        "诗歌比较阅读",
+        "与歌词比较 相通之处",
+        "求同比较",
+        "写风手法"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-17",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "名篇名句默写（情境式默写）"
+      ],
+      "after": [
+        "情境式默写",
+        "名篇名句默写",
+        "理解性默写",
+        "易错字"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-18",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语言文字运用（错别字辨析与改正）"
+      ],
+      "after": [
+        "错别字辨析",
+        "改正错别字",
+        "形旁 字义",
+        "竟竞 暮幕 行形 爆曝"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-19",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语言文字运用（语句复位与语序衔接）"
+      ],
+      "after": [
+        "语句排序",
+        "语句复位",
+        "衔接连贯",
+        "语序排列"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-20",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语言文字运用（病句辨析与修改）"
+      ],
+      "after": [
+        "病句辨析与修改",
+        "句式杂糅",
+        "成分残缺",
+        "修改病句"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-21",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语言文字运用（词语释义：为热词拟定义项并造句）"
+      ],
+      "after": [
+        "词语释义",
+        "给热词定义",
+        "义项 例句",
+        "出片"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-22",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "写作（材料作文：成长过程中对某一词语理解的变化）"
+      ],
+      "after": [
+        "材料作文",
+        "词语理解变化",
+        "成长类作文",
+        "青年 时代"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-SW-01",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "生态工程与绿色低碳生产（十五五规划要求）"
+      ],
+      "after": [
+        "绿色低碳",
+        "生态工程 选非题",
+        "不符合绿色生产",
+        "资源循环利用",
+        "桑基鱼塘 物质循环"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-02",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "细胞间信息交流（信号分子与膜受体）"
+      ],
+      "after": [
+        "细胞间信息交流",
+        "信号分子 膜受体",
+        "神经递质 突触后膜",
+        "胰岛素 靶细胞受体",
+        "最相似 模型匹配"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-03",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "类器官（干细胞分化与培养条件）"
+      ],
+      "after": [
+        "类器官 干细胞分化",
+        "动物细胞钾离子浓度",
+        "结构与功能相适应",
+        "新情境选择题",
+        "定向分化 胰岛B细胞"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-04",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "生物固定与光合作用（光反应与暗反应的关系）"
+      ],
+      "after": [
+        "光合作用 光反应暗反应",
+        "ATP NADPH 反馈抑制",
+        "蓝细菌 生产者 碳循环",
+        "生物固碳",
+        "CO2浓度 温度 光合速率"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-05",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "细胞信号传导（线粒体 DNA 与 cGAMP）"
+      ],
+      "after": [
+        "细胞信号传导",
+        "cGAMP 线粒体DNA",
+        "自由扩散 带电分子",
+        "细胞间信息交流",
+        "抗病毒蛋白 基因表达"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-06",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "免疫细胞分化与吞噬作用"
+      ],
+      "after": [
+        "巨噬细胞 胞吞",
+        "溶酶体 水解酶",
+        "细胞凋亡 区别",
+        "内环境 细胞因子 分化",
+        "全能性 浆细胞 抗体"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-07",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "酶活性探究（底物浓度、温度、酶浓度的影响）"
+      ],
+      "after": [
+        "酶活性 底物浓度",
+        "最适温度 37℃",
+        "酶浓度 限制因素",
+        "反应速率 平台期",
+        "表格数据分析 酶促反应"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-08",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "基因表达调控与果实成熟（转录因子与激素）"
+      ],
+      "after": [
+        "基因表达调控",
+        "转录因子 抑制",
+        "乙烯 果实成熟",
+        "ACO1 MYB73 ARF2A",
+        "调控链 负负得正"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-09",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "产前检查（NIPT 与遗传病筛查）"
+      ],
+      "after": [
+        "NIPT 无创产前筛查",
+        "染色体非整倍体 13三体",
+        "遗传病筛查范围",
+        "绝对化词语 选非",
+        "羊水穿刺 有创"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-10",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "群落演替与光合特性（芒萁的光饱和点与净光合速率）"
+      ],
+      "after": [
+        "柱形图 数据分析",
+        "光饱和点 净光合速率",
+        "群落演替 光照",
+        "移栽 生物量积累",
+        "芒萁"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-11",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "细胞衰老与基因改造（FOXO3 与 SRCs）"
+      ],
+      "after": [
+        "细胞衰老 特征",
+        "FOXO3 蛋白稳定性",
+        "基因表达水平",
+        "衰老标志物",
+        "变量区分 选非"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-12",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "免疫治疗（工程菌表达新抗原与特异性免疫）"
+      ],
+      "after": [
+        "肿瘤免疫治疗",
+        "新抗原 工程菌 益生菌",
+        "免疫监视 免疫清除",
+        "树突状细胞 抗原呈递",
+        "辅助性T细胞 特异性免疫"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-13",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "寄生与根际微生物群落（菟丝子—大豆关系）"
+      ],
+      "after": [
+        "种间关系 寄生",
+        "生态位 生态位分化",
+        "根际微生物群落 根瘤菌",
+        "镰刀菌 病原菌",
+        "黄酮 防御反应"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-14",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "染色体结构变异（易位）与细胞分裂"
+      ],
+      "after": [
+        "染色体结构变异 易位",
+        "减数分裂 联会 四分体",
+        "有丝分裂与减数分裂区别",
+        "配子类型 自由组合",
+        "染色体图像识别"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-15",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "植物系统获得性抗性（SAR）与 NHP 信号分子"
+      ],
+      "after": [
+        "嫁接实验 对照",
+        "单一变量 对照组",
+        "NHP 信号分子运输",
+        "系统获得性抗性 SAR",
+        "接穗 砧木 实验推断"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-16",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "脑机接口（BCI）与神经调节、语言中枢"
+      ],
+      "after": [
+        "脑机接口 脑电信号",
+        "大脑皮层言语区 S区 W区",
+        "书写中枢 运动性语言中枢",
+        "神经元 神经胶质细胞",
+        "神经调节 功能定位"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-17",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "遗传规律（基因互作与连锁互换）"
+      ],
+      "after": [
+        "基因自由组合定律",
+        "连锁互换 判别",
+        "分离比 加权计算",
+        "AA Aa aa 1:2:1",
+        "遗传概率 圆粒皱粒"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-18",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "基因工程（PCR 引物设计与限制酶选择）"
+      ],
+      "after": [
+        "PCR引物设计",
+        "限制酶 酶切位点",
+        "启动子 转录方向 正向连接",
+        "质粒 标记基因 AmpR",
+        "基因工程 载体构建"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-19",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "基因定位（人—鼠体细胞杂交与荧光原位杂交）"
+      ],
+      "after": [
+        "基因定位 体细胞杂交",
+        "人鼠融合细胞 电泳",
+        "荧光原位杂交 FISH",
+        "有丝分裂中期 姐妹染色单体",
+        "表观遗传 甲基化"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-20",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "种间关系与生态位（黑背鸥与南露脊鲸）"
+      ],
+      "after": [
+        "生态位 发生改变",
+        "密度制约因素",
+        "捕食的生态学意义",
+        "就地保护 自然保护区",
+        "种间关系 协同进化"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-21",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "泛素连接酶 Ubl 调控玉米低温响应与磷吸收"
+      ],
+      "after": [
+        "实验思路设计",
+        "对照实验 单一变量 观测指标",
+        "泛素连接酶 靶蛋白降解",
+        "负相关 验证实验",
+        "基因通过控制酶控制性状"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-22",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "碱基编辑器（ABE）与基因编辑治疗"
+      ],
+      "after": [
+        "碱基编辑器 ABE",
+        "sgRNA 序列 反向互补",
+        "编辑效率 位点①②",
+        "造血干细胞 镰状细胞贫血",
+        "心肌特异性启动子"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge 考点长句，是考点描述而非学生检索短词；改为可检索关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0710",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「情境化概括与转述」：抓「先锁定题干给出的身份、场合与用途，再从原文提取对应信息并换成该情境需要的表达（推介用短句、定义用「被定义项+本质特征」格式…」作为入口；题面若更像「观点与材料的关系判断」先改道。",
+      "after": "先想「情境化概括与转述」：锁定身份、场合与用途，从原文提取信息并换成情境需要的表达（推介用短句、定义用‘被定义项＋本质特征’格式），再检查是否只用原文信息；题面若更像「观点与材料的关系判断」先改道。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "think 为截断模板句，外层「」与内层括号/引号配对错乱、句子残缺；补成完整可执行的入口提示。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0718",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「叙事视角与结构作用」：抓「判断叙述人称与视角（全知／限知、儿童／成人／亡灵），再说明该视角带来的信息限制与情感效果，涉及插叙、倒叙、线索、伏笔时按「…」作为入口；题面若更像「人物形象」先改道。",
+      "after": "先想「叙事视角与结构作用」：判断叙述人称与视角（全知/限知、儿童/成人/亡灵），说明信息限制与情感效果；涉及插叙、倒叙、线索、伏笔时按情节—人物—主题—效果四层说作用。题面若更像「人物形象」先改道。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "think 为截断模板句，外层「」与内层括号/引号配对错乱、句子残缺；补成完整可执行的入口提示。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0725",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「翻译(留删换调补)」：抓「按「留（人名地名官职年号）—删（发语词、结构助词）—换（单音换双音、古今异义、通假）—调（宾前、定后、介后调序）—补（补主…」作为入口；题面若更像「句式与断句」先改道。",
+      "after": "先想「翻译(留删换调补)」：按留、删、换、调、补五字逐项落实，译完回读检查是否漏主语；题面若更像「句式与断句」先改道。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "think 为截断模板句，外层「」与内层括号/引号配对错乱、句子残缺；补成完整可执行的入口提示。",
+      "fromBatch": "K-YW-02"
+    },
+    {
+      "cardId": "P206-EXAM-0730",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「意境分析」：抓「按「找意象—描画面—点氛围—析情感」四步作答，画面描述要忠实原诗并适度想象，氛围词须与景物色调一致（雄浑壮阔、恬静优美、孤…」作为入口；题面若更像「意象把握」先改道。",
+      "after": "先想「意境分析」：按找意象—描画面—点氛围—析情感四步作答，氛围词须与景物色调一致；题面若更像「意象把握」先改道。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "think 为截断模板句，外层「」与内层括号/引号配对错乱、句子残缺；补成完整可执行的入口提示。",
+      "fromBatch": "K-YW-02"
+    },
+    {
+      "cardId": "P206-EXAM-0748",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「成文思路」：抓「按「开头破题（一句现象+一句问题+一句观点）—主体分层（每段首句放分论点、段中配例证与阐释、段末小结）—结尾收束（回扣观点…」作为入口；题面若更像「列提纲步骤」先改道。",
+      "after": "先想「成文思路」：按开头破题—主体分层—结尾收束推进，动笔前给每段贴功能标签；题面若更像「列提纲步骤」先改道。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "think 为截断模板句，外层「」与内层括号/引号配对错乱、句子残缺；补成完整可执行的入口提示。",
+      "fromBatch": "K-YW-03"
+    },
+    {
+      "cardId": "P206-EXAM-0713",
+      "layer": "K",
+      "path": "logic.signal",
+      "before": "请分析文中景物描写的作用",
+      "after": "景物描写如何寄寓情感／分析情景交融（借景抒情、寓情于景）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "原信号“请分析景物描写的作用”宽于本卡，景物作用还含氛围/情节/人物/结构，易误导学生漏答；收窄到景情结合。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0713",
+      "layer": "K",
+      "path": "logic.boundary",
+      "before": "情景交融辨的是景与情的结合方式，意境分析要概括画面加氛围",
+      "after": "情景交融辨的是景与情的结合方式，意境分析要概括画面加氛围；若题干问景物的氛围营造、情节推动、人物烘托或结构照应，走景物描写作用类考点，本条只答景与情的结合方式。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "原 boundary 仅对比意境分析，未排除氛围/情节/人物/结构等其他景物作用维度；补全近邻边界。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0713",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「请分析文中景物描写的作用」，先想「情景交融」这一考法。",
+      "after": "看到「景物描写如何寄寓情感、分析情景交融（借景抒情、寓情于景）」，先想「情景交融」这一考法；若题干只问氛围营造、情节推动、人物烘托或结构照应，改走景物描写作用类考点。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "识别端与收窄后的 signal 对齐，并给出改道条件。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0713",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「按「找景—析情—辨手法」作答，先圈出景物词与感官词，再指出景中寄寓的情感，最后判定是借景抒情（先情后景、情显）还是寓情于景（通篇写景、情隐）」，并且符合边界「情景交融辨的是景与情的结合方式，意境分析要概括画面加氛围」，就判为「情景交融」（不是「意境分析」）。",
+      "after": "发现关键落点「按「找景—析情—辨手法」作答，先圈出景物词与感官词，再指出景中寄寓的情感，最后判定是借景抒情（先情后景、情显）还是寓情于景（通篇写景、情隐）」，并且符合边界「情景交融辨的是景与情的结合方式，意境分析要概括画面加氛围；若题干问景物的氛围营造、情节推动、人物烘托或结构照应，走景物描写作用类考点，本条只答景与情的结合方式。」，就判为「情景交融」（不是「意境分析」）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "judge 内嵌的 boundary 引文同步为补全后的边界，避免前后口径不一。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0719",
+      "layer": "K",
+      "path": "logic.signal",
+      "before": "下列对文本相关内容和艺术特色的分析鉴赏，不正确的一项是",
+      "after": "选项或设问明确涉及文体特征/体裁判断（如“本文的文体特征”“散文与小说的差异”），或答题角度需先确定文体",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "原信号是文学类通用鉴赏选非 stem，并非文体差异专属，会把普通内容/手法选非误路由；补“明确考查文体”限定。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0719",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「下列对文本相关内容和艺术特色的分析鉴赏，不正确的一项是」，先想「散文／小说／戏剧文体差异」这一考法。",
+      "after": "看到选项或设问明确考查文体特征、体裁差异（如“本文的文体特征”“散文与小说的差异”），先想「散文／小说／戏剧文体差异」这一考法；若只是普通内容与艺术特色选非、选项未涉及文体判断，按内容/艺术特色题处理，不直接走本卡。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "recognize 同步加限定与改道，避免见到通用选非就先想文体。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0723",
+      "layer": "K",
+      "path": "logic.contrast",
+      "before": "翻译（留删换调补）",
+      "after": "翻译(留删换调补)",
+      "kind": "表述修复",
+      "issues": [
+        "F7"
+      ],
+      "reason": "contrast 用全角“翻译（留删换调补）”，与库内标准名半角“翻译(留删换调补)”不一致，精确匹配断链；改为半角。",
+      "fromBatch": "K-YW-02"
+    },
+    {
+      "cardId": "P206-EXAM-0739",
+      "layer": "K",
+      "path": "steps[3]",
+      "before": "改后回读确认只动一处",
+      "after": "每处只改必要成分、不改变原意；按题干要求的处数作答（问一处改一处、问两处改两处），改后回读通读",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "原“改后回读确认只动一处”表述绝对，题干常要求改两处，易让学生改完一处即停；改为按要求处数作答。",
+      "fromBatch": "K-YW-02"
+    },
+    {
+      "cardId": "P206-EXAM-0743",
+      "layer": "K",
+      "path": "logic.signal",
+      "before": "文中画波浪线处使用了什么修辞手法，有什么表达效果",
+      "after": "文中画波浪线处使用了什么修辞手法，有什么表达效果；或要求把长句改写成短句、改写为排比句/整句、调整语序重组句子等句式变换",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "标题/criterion 含句式变换，但 signal 只有修辞效果一类题干，句式变换题识别不到；补入句式变换信号。",
+      "fromBatch": "K-YW-03"
+    },
+    {
+      "cardId": "P206-EXAM-0743",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「文中画波浪线处使用了什么修辞手法，有什么表达效果」，先想「修辞与句式变换」这一考法。",
+      "after": "看到「修辞手法与表达效果」或「长句改短句、改写排比/整句、调整语序重组句子」等句式变换要求，先想「修辞与句式变换」这一考法；变换不得改变原意、须保留全部信息。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "recognize 补句式变换题干与“不改原意、保留全部信息”落点。",
+      "fromBatch": "K-YW-03"
+    },
+    {
+      "cardId": "P206-EXAM-0743",
+      "layer": "K",
+      "path": "motherQuestions",
+      "before": [
+        "文中画波浪线处使用了什么修辞手法，有什么表达效果"
+      ],
+      "after": [
+        "文中画波浪线处使用了什么修辞手法，有什么表达效果",
+        "把长句改写成几个短句",
+        "将画线句改写为排比句/整句",
+        "调整语序、重组句子（保持原意、保留全部信息）"
+      ],
+      "kind": "硬伤修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "motherQuestions 原仅修辞效果一例，补句式变换典型题干，使例证与考法一致。",
+      "fromBatch": "K-YW-03"
+    },
+    {
+      "cardId": "GK2026-YW-10",
+      "layer": "Q",
+      "path": "pitfalls[1]",
+      "before": "把“其实”误当现代汉语连词，在“其”前或“实”后乱断",
+      "after": "误把“其郑国实赖之”中的“其”“实”当成相邻的“其实”而在“其”前或“实”后乱断：二者被“郑国”隔开，并无相邻“其实”；“其郑国实赖之”是完整主谓宾，应在“郑国”与“实”之间（F处）、“实”与“赖之”之间（G处）保持不断，E处“若果行此”之后是正确断点，断后为“其郑国实赖之”，勿在E处前乱断。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F3"
+      ],
+      "reason": "原 pitfall 称句中有“其实”且“在其前乱断”，但“其”“实”被“郑国”隔开，且 E 处正是正确断点，与答案 BEH 冲突；删除“其实”误说并改正断点。",
+      "fromBatch": "Q-YW-01"
+    },
+    {
+      "cardId": "GK2026-YW-17",
+      "layer": "Q",
+      "path": "steps[3]",
+      "before": "检查易错字：烟柳、风帘、瓜洲（不是洲？是“洲”）、大散关、轻飏；不写错别字",
+      "after": "检查易错字：烟柳、风帘、瓜洲（“洲”带三点水，勿写作“瓜州”）、大散关、轻飏；不写错别字",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "原“瓜洲（不是洲？是‘洲’）”括号前后同为“洲”，自相矛盾；改为明确的“洲/州”区分。",
+      "fromBatch": "Q-YW-01"
+    },
+    {
+      "cardId": "GK2026-YW-17",
+      "layer": "Q",
+      "path": "answerCheck",
+      "before": "每空是否对应情境；是否错字、漏字、添字；第（3）题是否出自古代散文且两句写风；第（1）题“风帘翠幕”还是“翠幕风帘”。",
+      "after": "每空是否对应情境；是否错字、漏字、添字；第（3）题是否出自古代散文且两句写风；第（1）题“风帘翠幕”还是“翠幕风帘”；“瓜洲”为地名专用写法，用三点水的“洲”。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "answerCheck 补“瓜洲”专用写法提示，与 steps 订正一致。",
+      "fromBatch": "Q-YW-01"
+    },
+    {
+      "cardId": "MD-YW-10",
+      "layer": "M",
+      "path": "pitfalls[1]",
+      "before": "把“其实”误当现代汉语连词，在“其”前或“实”后乱断",
+      "after": "误把“其郑国实赖之”中的“其”“实”当成相邻的“其实”而在“其”前或“实”后乱断：二者被“郑国”隔开，并无相邻“其实”；“其郑国实赖之”是完整主谓宾，应在“郑国”与“实”之间（F处）、“实”与“赖之”之间（G处）保持不断，E处“若果行此”之后是正确断点，断后为“其郑国实赖之”，勿在E处前乱断。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F3"
+      ],
+      "reason": "模型卡 pitfalls 与 Q-YW-10 同款“其实/其前乱断”硬伤，且与答案 BEH 冲突；同步订正。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YW-17",
+      "layer": "M",
+      "path": "steps[3]",
+      "before": "检查易错字：烟柳、风帘、瓜洲（不是洲？是“洲”）、大散关、轻飏；不写错别字",
+      "after": "检查易错字：烟柳、风帘、瓜洲（“洲”带三点水，勿写作“瓜州”）、大散关、轻飏；不写错别字",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "模型卡 steps 与 Q-YW-17 同款“瓜洲”自相矛盾提示；同步订正。",
+      "fromBatch": "M-YW-01"
+    },
+    {
+      "cardId": "MD-YY-01",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第一节"
+      ],
+      "after": [
+        "听力 人物身份判断",
+        "Who is the man",
+        "入职接待 办门禁卡 参观",
+        "听力场景 职业推断"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-02",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第一节"
+      ],
+      "after": [
+        "听力 地点场景判断",
+        "Where does the conversation take place",
+        "restaurant 餐厅 roast beef chef",
+        "场景词 吃不下"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-03",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第一节"
+      ],
+      "after": [
+        "听力 主旨大意",
+        "What are the speakers talking about",
+        "报纸照片 fishermen photographer",
+        "共同话题"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-04",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第一节"
+      ],
+      "after": [
+        "听力 建议推断",
+        "What does the woman suggest",
+        "almost midnight long drive",
+        "go to sleep 睡觉"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-05",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第一节"
+      ],
+      "after": [
+        "听力 通话目的",
+        "Why does Sarah make the call",
+        "stuck on highway 改期",
+        "postpone meeting 推迟会议"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-06",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 比较信息",
+        "different from London",
+        "relaxing manageable 持续压力",
+        "unlike 比较点"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-07",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 原因定位",
+        "Why did Lisa originally come",
+        "three-month project law firm",
+        "originally 最初原因"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-08",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 数字计算",
+        "total budget 总预算",
+        "twenty people 30 pounds",
+        "20×30=600 乘法"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-09",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 细节定位 场合",
+        "What occasion",
+        "honor a staff member retiring",
+        "退休表彰 晚宴"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-10",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 行动预测",
+        "What is the woman going to do",
+        "email detailed menu",
+        "I am on it 发菜单"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-11",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 职业判断",
+        "What does Jenny do",
+        "pop star singer 歌声",
+        "AI voice 歌手"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-12",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 观点态度",
+        "How does the woman feel",
+        "attractive new business model",
+        "positive 积极评价"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-13",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 下一步动作",
+        "What will the man do next",
+        "Now let us play greatest hits",
+        "播放歌曲"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-14",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 细节定位 发源地",
+        "What does Evans say about Babylonia",
+        "originated in cooking",
+        "食材原产地 蔬菜家畜"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-15",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 最初看法",
+        "What did people initially think",
+        "known since 1920s medical texts",
+        "initially thought 医学文献"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-16",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 同义转述",
+        "What do we know about Bottéro",
+        "confirmed about food",
+        "prove Hussey correct 证实观点"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-17",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 实验规则 着装",
+        "What must the students wear",
+        "safety glasses at all times",
+        "protective glasses 护目镜"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-18",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 应急处理",
+        "chemical container knocked over",
+        "Tell me immediately",
+        "报告老师 清理"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-19",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 目的推断",
+        "Why switch roles",
+        "ensure everyone gets practice",
+        "轮流练习 交换角色"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-20",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "听力理解（第二节"
+      ],
+      "after": [
+        "听力 实验规则 提前完成",
+        "What to do if finish early",
+        "do not start new experiment",
+        "clean workspace thoroughly 清理工作台"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-01"
+    },
+    {
+      "cardId": "MD-YY-21",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（应用文：体育场馆活动与周边配套信息获取）"
+      ],
+      "after": [
+        "应用文 表格计数",
+        "Which team play the most games",
+        "Stadium Events 逐行计数",
+        "Rams 三场"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-22",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（应用文：体育场馆活动与周边配套信息获取）"
+      ],
+      "after": [
+        "应用文 距离定位",
+        "Which hotel is nearest",
+        "right across the street",
+        "Nearby Hotels 最近"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-23",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（应用文：体育场馆活动与周边配套信息获取）"
+      ],
+      "after": [
+        "应用文 停车规则",
+        "want to park need to do",
+        "parking pass 提前下载",
+        "彩色停车券 大门"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-24",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+      ],
+      "after": [
+        "记叙文 细节理解",
+        "How does Kevin get the meaning",
+        "use phone 手机查词",
+        "拒绝纸质词典"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-25",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+      ],
+      "after": [
+        "记叙文 情感推断",
+        "How did Kevin feel",
+        "How can there be this many words",
+        "astonished 惊讶 神态"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-26",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+      ],
+      "after": [
+        "记叙文 推理判断",
+        "first dictionary 词典",
+        "pencil marks 做标记",
+        "上大学 被偷 推断"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-27",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+      ],
+      "after": [
+        "记叙文 主旨大意",
+        "what has the author realized about learning",
+        "curiosity appetite 求知欲",
+        "not...but 转折"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-28",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+      ],
+      "after": [
+        "说明文 因果细节",
+        "new study imply oaks sweetgums",
+        "isoprene ozone 异戊二烯臭氧",
+        "respiratory 呼吸疾病 indirectly"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-29",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+      ],
+      "after": [
+        "说明文 观点推断",
+        "What may Commane suggest",
+        "new plantings species",
+        "更换树种 而非砍树"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-30",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+      ],
+      "after": [
+        "说明文 词义猜测",
+        "oblivious to 含义",
+        "unaware of 未察觉",
+        "上下文猜词 not oblivious"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-31",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+      ],
+      "after": [
+        "说明文 观点推断",
+        "What would Auyeung advocate",
+        "rethink car-centric lifestyle",
+        "减少汽车使用"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-32",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+      ],
+      "after": [
+        "实验报告 步骤定位",
+        "beauty group asked to do",
+        "actively consider and rate beauty",
+        "打分 rating"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-33",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+      ],
+      "after": [
+        "实验报告 数据比对",
+        "highest score on average",
+        "14% 25% 艺术爱好交互",
+        "组别×有无爱好"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-34",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+      ],
+      "after": [
+        "实验报告 实验目的",
+        "Why measure emotional states",
+        "exclude positive feelings 排除干扰",
+        "情绪测量"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-35",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+      ],
+      "after": [
+        "实验报告 主旨概括",
+        "major finding appreciation of art",
+        "abstract cognitive processes",
+        "欣赏艺术促进抽象思维"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-36",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+      ],
+      "after": [
+        "七选五 总分总结",
+        "空在段末 In short",
+        "AI redefining museum",
+        "总结上文总起下文"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-37",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+      ],
+      "after": [
+        "七选五 指代衔接",
+        "These digital assistants",
+        "AI-powered virtual guides",
+        "段中 指代回指"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-38",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+      ],
+      "after": [
+        "七选五 递进承接",
+        "This capability",
+        "timely restoration 及时修复",
+        "Moreover 递进"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-39",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+      ],
+      "after": [
+        "七选五 例证承接",
+        "For instance 举例",
+        "tailors learning experiences",
+        "段中 总述与例证"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-40",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+      ],
+      "after": [
+        "七选五 前后呼应",
+        "privacy information",
+        "protect visitors information",
+        "提出问题 制定对策"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-41",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "记叙文",
+        "离开小镇重新认识故乡",
+        "名词辨析",
+        "上下文复现",
+        "realization"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-42",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "副词辨析",
+        "逻辑强调",
+        "only",
+        "转折反差"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-43",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "名词复现",
+        "词汇复现",
+        "questions",
+        "上下文线索"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-44",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "语境推断",
+        "novelty",
+        "新奇的人或物",
+        "词义推断"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-45",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "情感态度推断",
+        "thankful for",
+        "感激",
+        "形容词"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-46",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "动词搭配",
+        "complain about",
+        "抱怨",
+        "固定搭配"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-47",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "转折逻辑",
+        "however",
+        "副词",
+        "前后语义相反"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-48",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "语境推断",
+        "leaving",
+        "离开小镇",
+        "动词辨析"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-49",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "词义辨析",
+        "value",
+        "珍视",
+        "动词"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-50",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "固定搭配",
+        "extension of your family",
+        "家庭的延伸",
+        "名词"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-51",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "上下文概括",
+        "lifestyle",
+        "生活方式",
+        "this 指代"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-52",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "词义辨析",
+        "surroundings",
+        "周边环境",
+        "名词"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-53",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "动词短语辨析",
+        "look forward to",
+        "期待",
+        "固定短语"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-54",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "词义辨析",
+        "experience",
+        "经历",
+        "可数名词"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-55",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "完形填空（记叙文：离开小镇后重新认识故乡）"
+      ],
+      "after": [
+        "完形填空",
+        "词义辨析",
+        "trust",
+        "信赖",
+        "trust sb to do"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-56",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "说明文",
+        "农村集市大集",
+        "非谓语动词",
+        "不定式被动式",
+        "to be held"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-57",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "词性转换",
+        "frequent 变名词",
+        "frequency",
+        "不可数名词"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-58",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "冠词",
+        "Han Dynasty",
+        "定冠词 the",
+        "朝代专名"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-59",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "时态与主谓一致",
+        "at that time",
+        "一般过去时",
+        "were"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-60",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "名词复数",
+        "daily necessities",
+        "necessity 复数",
+        "y变i加es"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-61",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "介词搭配",
+        "trade A for B",
+        "以物易物",
+        "for"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-62",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "非谓语动词",
+        "过去分词作状语",
+        "Drawn",
+        "被动关系"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-63",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "定语从句",
+        "关系代词",
+        "先行词指物作主语",
+        "that which",
+        "stands"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-04"
+    },
+    {
+      "cardId": "MD-YY-64",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "非谓语动词",
+        "介词后动名词",
+        "before doing",
+        "heading"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-04"
+    },
+    {
+      "cardId": "MD-YY-65",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "语法填空（说明文：中国农村集市“大集”）"
+      ],
+      "after": [
+        "语法填空",
+        "形容词比较级",
+        "than",
+        "significantly 修饰比较级",
+        "cheaper"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-04"
+    },
+    {
+      "cardId": "MD-YY-66",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）"
+      ],
+      "after": [
+        "应用文写作",
+        "英文报 Opinion 投稿",
+        "大学生活三要素排序",
+        "Study Socialize Sleep",
+        "观点理由对应",
+        "80词"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-04"
+    },
+    {
+      "cardId": "MD-YY-67",
+      "layer": "M",
+      "path": "aliases",
+      "before": [
+        "写作（第二节：读后续写·暴风雪中被陌生人救助）"
+      ],
+      "after": [
+        "读后续写",
+        "暴风雪被困",
+        "陌生人救助",
+        "两段首句衔接",
+        "一般过去时",
+        "150词"
+      ],
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "aliases 仅 1 条且整句复制 knowledge/节名长句，是考点路径而非学生检索词；改为 3—6 个可检索短关键词数组，原长句可作长尾别名。",
+      "fromBatch": "M-YY-04"
+    },
+    {
+      "cardId": "MD-YY-28",
+      "layer": "M",
+      "path": "pitfalls[0]",
+      "before": "只看到树木吸收碳就选 B",
+      "after": "看到 carbon 关键词就选 B，却没核对 B 是‘吸收碳比预期少’；本题问异戊二烯→臭氧→健康的间接因果，应选 C。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "pitfalls[0] 转述 B 项错误：B 原文是吸收的碳比预期少（absorb less carbon than expected），并非“树木吸收碳”；按 Q-YY-03 订正为核对 carbon 关键词却误选、本题实为异戊二烯→臭氧→健康的间接因果。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-30",
+      "layer": "M",
+      "path": "steps[1]",
+      "before": "语境在说对这一问题未注意、未当回事",
+      "after": "oblivious to＝unaware of（未察觉）；原句 not oblivious to 是‘并非不知情’，但题目问短语本身含义，仍选 B Unaware of；不能把 not oblivious 误读成‘未注意’。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "steps[1] 把 not oblivious to 误读为“未注意”，漏处理否定词 not；原句意为“并非不知情”，但题目问短语本身含义仍选 Unaware of，按 Q-YY-03 订正。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-56",
+      "layer": "M",
+      "path": "steps[1]",
+      "before": "daji 是被举办，且表将来",
+      "after": "daji（them）与 hold 是被动关系；it 为形式主语，不定式被动式 to be held 作真正主语，表一般经常性动作",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "steps[1] “daji 是被举办，且表将来”不严谨：本句为 It is common for… 一般经常性表述，关键是不定式作真正主语且与 them 被动，并非表将来；与同题 Q 卡 GK2026-YY-56 同码 F6，删去“且表将来”。",
+      "fromBatch": "M-YY-03"
+    },
+    {
+      "cardId": "MD-YY-37",
+      "layer": "M",
+      "path": "see[0]",
+      "before": "空在两段间：上句 recommendation engines，下句 These digital assistants",
+      "after": "空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 同段回指），并非“两段间”；同步 see/basis/recognize/judge/signal/criterion 六处位置描述，指代判据与答案 F 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-37",
+      "layer": "M",
+      "path": "basis",
+      "before": "本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；检查：是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；工具：指代衔接法",
+      "after": "本题用「指代衔接法」。第一步：空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；检查：是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；工具：指代衔接法",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 同段回指），并非“两段间”；同步 see/basis/recognize/judge/signal/criterion 六处位置描述，指代判据与答案 F 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-37",
+      "layer": "M",
+      "path": "sentenceParts.recognize",
+      "before": "看到「空在两段间：上句 recommendation engines，下句 These digital assistants」，先想题目模型「七选五·指代衔接」。",
+      "after": "看到「空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）」，先想题目模型「七选五·指代衔接」。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 同段回指），并非“两段间”；同步 see/basis/recognize/judge/signal/criterion 六处位置描述，指代判据与答案 F 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-37",
+      "layer": "M",
+      "path": "sentenceParts.judge",
+      "before": "发现「本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题」，就选工具「指代衔接法」。",
+      "after": "发现「本题用「指代衔接法」。第一步：空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题」，就选工具「指代衔接法」。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 同段回指），并非“两段间”；同步 see/basis/recognize/judge/signal/criterion 六处位置描述，指代判据与答案 F 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-37",
+      "layer": "M",
+      "path": "logic.signal",
+      "before": "空在两段间：上句 recommendation engines，下句 These digital assistants",
+      "after": "空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 同段回指），并非“两段间”；同步 see/basis/recognize/judge/signal/criterion 六处位置描述，指代判据与答案 F 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-37",
+      "layer": "M",
+      "path": "logic.criterion",
+      "before": "本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题",
+      "after": "本题用「指代衔接法」。第一步：空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 同段回指），并非“两段间”；同步 see/basis/recognize/judge/signal/criterion 六处位置描述，指代判据与答案 F 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-39",
+      "layer": "M",
+      "path": "see[0]",
+      "before": "空在段首：本段讲 AI 提升儿童与家庭的教育价值",
+      "after": "空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "39 空在教育价值段段中（主题句之后、For instance 之前），并非“段首”；同步六处位置描述，总述—例证判据与答案 D 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-39",
+      "layer": "M",
+      "path": "basis",
+      "before": "本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；检查：是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；工具：例证承接法",
+      "after": "本题用「例证承接法」。第一步：空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；检查：是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；工具：例证承接法",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "39 空在教育价值段段中（主题句之后、For instance 之前），并非“段首”；同步六处位置描述，总述—例证判据与答案 D 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-39",
+      "layer": "M",
+      "path": "sentenceParts.recognize",
+      "before": "看到「空在段首：本段讲 AI 提升儿童与家庭的教育价值」，先想题目模型「七选五·例证承接」。",
+      "after": "看到「空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值」，先想题目模型「七选五·例证承接」。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "39 空在教育价值段段中（主题句之后、For instance 之前），并非“段首”；同步六处位置描述，总述—例证判据与答案 D 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-39",
+      "layer": "M",
+      "path": "sentenceParts.judge",
+      "before": "发现「本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点」，就选工具「例证承接法」。",
+      "after": "发现「本题用「例证承接法」。第一步：空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点」，就选工具「例证承接法」。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "39 空在教育价值段段中（主题句之后、For instance 之前），并非“段首”；同步六处位置描述，总述—例证判据与答案 D 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-39",
+      "layer": "M",
+      "path": "logic.signal",
+      "before": "空在段首：本段讲 AI 提升儿童与家庭的教育价值",
+      "after": "空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "39 空在教育价值段段中（主题句之后、For instance 之前），并非“段首”；同步六处位置描述，总述—例证判据与答案 D 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-39",
+      "layer": "M",
+      "path": "logic.criterion",
+      "before": "本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点",
+      "after": "本题用「例证承接法」。第一步：空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "39 空在教育价值段段中（主题句之后、For instance 之前），并非“段首”；同步六处位置描述，总述—例证判据与答案 D 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-40",
+      "layer": "M",
+      "path": "see[0]",
+      "before": "空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
+      "after": "空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前，其后仍有同段句子），并非“段末”；同步六处位置描述，privacy 呼应判据与答案 B 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-40",
+      "layer": "M",
+      "path": "basis",
+      "before": "本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；检查：是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；工具：前后呼应法",
+      "after": "本题用「前后呼应法」。第一步：空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；检查：是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；工具：前后呼应法",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前，其后仍有同段句子），并非“段末”；同步六处位置描述，privacy 呼应判据与答案 B 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-40",
+      "layer": "M",
+      "path": "sentenceParts.recognize",
+      "before": "看到「空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息」，先想题目模型「七选五·前后呼应」。",
+      "after": "看到「空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息」，先想题目模型「七选五·前后呼应」。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前，其后仍有同段句子），并非“段末”；同步六处位置描述，privacy 呼应判据与答案 B 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-40",
+      "layer": "M",
+      "path": "sentenceParts.judge",
+      "before": "发现「本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”」，就选工具「前后呼应法」。",
+      "after": "发现「本题用「前后呼应法」。第一步：空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”」，就选工具「前后呼应法」。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前，其后仍有同段句子），并非“段末”；同步六处位置描述，privacy 呼应判据与答案 B 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-40",
+      "layer": "M",
+      "path": "logic.signal",
+      "before": "空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
+      "after": "空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前，其后仍有同段句子），并非“段末”；同步六处位置描述，privacy 呼应判据与答案 B 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "MD-YY-40",
+      "layer": "M",
+      "path": "logic.criterion",
+      "before": "本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”",
+      "after": "本题用「前后呼应法」。第一步：空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前，其后仍有同段句子），并非“段末”；同步六处位置描述，privacy 呼应判据与答案 B 不变。",
+      "fromBatch": "M-YY-02"
+    },
+    {
+      "cardId": "P206-EXAM-0752",
+      "layer": "K",
+      "path": "howTested",
+      "before": "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一；题型为听力选择题第 1—5 题与第 6—15 题",
+      "after": "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一；题型为听力选择题，全卷第 1—20 题原文朗读均可能出现，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "题号区间“第1—5题与第6—15题”漏 16—20 且该技能贯穿全卷，改为不写死区间；think 截断且左括号未闭、例词断在 /nɒtætɔːl/，补全闭合。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0752",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为听力选择题第 1—5 题与第 6—15 题",
+      "after": "题型为听力选择题，全卷第 1—20 题原文朗读均可能出现，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "题号区间“第1—5题与第6—15题”漏 16—20 且该技能贯穿全卷，改为不写死区间；think 截断且左括号未闭、例词断在 /nɒtætɔːl/，补全闭合。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0752",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为听力选择题第 1—5 题与第 6—15 题",
+      "after": "题型/设问：题型为听力选择题，全卷第 1—20 题原文朗读均可能出现，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "题号区间“第1—5题与第6—15题”漏 16—20 且该技能贯穿全卷，改为不写死区间；think 截断且左括号未闭、例词断在 /nɒtætɔːl/，补全闭合。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0752",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「语音解码」：抓「先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/…」作为入口；题面若更像「弱读与同化辨识」先改道。",
+      "after": "先想「语音解码」：抓「先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），再回选项比对」作为入口；题面若更像「弱读与同化辨识」先改道。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "题号区间“第1—5题与第6—15题”漏 16—20 且该技能贯穿全卷，改为不写死区间；think 截断且左括号未闭、例词断在 /nɒtætɔːl/，补全闭合。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0753",
+      "layer": "K",
+      "path": "howTested",
+      "before": "听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱；题型为听力长对话第 6—15 题",
+      "after": "听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱；题型为听力第二节长对话与独白（2026 HB 卷第 6—20 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“听力长对话第6—15题”与卷面不符：14—16 为古巴比伦讲座独白，弱读同化在 6—20 长对话与独白均出现，改为不写死区间。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0753",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为听力长对话第 6—15 题",
+      "after": "题型为听力第二节长对话与独白（2026 HB 卷第 6—20 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“听力长对话第6—15题”与卷面不符：14—16 为古巴比伦讲座独白，弱读同化在 6—20 长对话与独白均出现，改为不写死区间。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0753",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为听力长对话第 6—15 题",
+      "after": "题型/设问：题型为听力第二节长对话与独白（2026 HB 卷第 6—20 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“听力长对话第6—15题”与卷面不符：14—16 为古巴比伦讲座独白，弱读同化在 6—20 长对话与独白均出现，改为不写死区间。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "howTested",
+      "before": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意；题型为听力第 2—3 题与第 10—15 题",
+      "after": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项为三选一（高考听力均为 ABC）；题型为短对话与长对话/独白均可能考推断（2026 HB 卷如第 1、2、5、11、12 题），不写死区间，以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "angles[0]",
+      "before": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意",
+      "after": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项为三选一（高考听力均为 ABC）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为听力第 2—3 题与第 10—15 题",
+      "after": "题型为短对话与长对话/独白均可能考推断（2026 HB 卷如第 1、2、5、11、12 题），不写死区间，以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "motherQuestions[0]",
+      "before": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意",
+      "after": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项为三选一（高考听力均为 ABC）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "see[0]",
+      "before": "题干信号：听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意",
+      "after": "题干信号：听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项为三选一（高考听力均为 ABC）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为听力第 2—3 题与第 10—15 题",
+      "after": "题型/设问：题型为短对话与长对话/独白均可能考推断（2026 HB 卷如第 1、2、5、11、12 题），不写死区间，以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意」，先想「听力推理判断」这一考法。发现关键落点「先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项」，并且符合边界「本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词」，就判为「听力推理判断」（不是「要点捕捉」）。若题干更像「要点捕捉」（本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词），就不是「听力推理判断」，改走「要点捕捉」。",
+      "after": "看到「听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项为三选一（高考听力均为 ABC）」，先想「听力推理判断」这一考法。发现关键落点「先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项」，并且符合边界「本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词」，就判为「听力推理判断」（不是「要点捕捉」）。若题干更像「要点捕捉」（本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词），就不是「听力推理判断」，改走「要点捕捉」。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意」，先想「听力推理判断」这一考法。",
+      "after": "看到「听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项为三选一（高考听力均为 ABC）」，先想「听力推理判断」这一考法。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0755",
+      "layer": "K",
+      "path": "logic.signal",
+      "before": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意",
+      "after": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项为三选一（高考听力均为 ABC）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①高考听力为三选一（ABC），“选项给四种言外之意”错；②“第2—3题与第10—15题”区间不准，推断题在短对话与独白均有，改为不写死区间并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "howTested",
+      "before": "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一；题型为听力第 1—5 题，每段只播一遍",
+      "after": "听力第一节短对话常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Where／What／Why 及建议等，以当卷为准（2026 HB 卷第 1—5 题依次为入职接待、餐厅、评论报纸照片、睡前建议、电话改期，仅第 2 题餐厅与 Where 吻合），选项为三选一；题型为听力第一节短对话（2026 HB 卷第 1—5 题），每段只播一遍；题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "angles[0]",
+      "before": "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一",
+      "after": "听力第一节短对话常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Where／What／Why 及建议等，以当卷为准（2026 HB 卷第 1—5 题依次为入职接待、餐厅、评论报纸照片、睡前建议、电话改期，仅第 2 题餐厅与 Where 吻合），选项为三选一",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为听力第 1—5 题，每段只播一遍",
+      "after": "题型为听力第一节短对话（2026 HB 卷第 1—5 题），每段只播一遍；题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "motherQuestions[0]",
+      "before": "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一",
+      "after": "听力第一节短对话常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Where／What／Why 及建议等，以当卷为准（2026 HB 卷第 1—5 题依次为入职接待、餐厅、评论报纸照片、睡前建议、电话改期，仅第 2 题餐厅与 Where 吻合），选项为三选一",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "see[0]",
+      "before": "题干信号：听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一",
+      "after": "题干信号：听力第一节短对话常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Where／What／Why 及建议等，以当卷为准（2026 HB 卷第 1—5 题依次为入职接待、餐厅、评论报纸照片、睡前建议、电话改期，仅第 2 题餐厅与 Where 吻合），选项为三选一",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为听力第 1—5 题，每段只播一遍",
+      "after": "题型/设问：题型为听力第一节短对话（2026 HB 卷第 1—5 题），每段只播一遍；题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一」，先想「日常对话场景设问规律」这一考法。发现关键落点「先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定位，再用选项反查」，并且符合边界「本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份」，就判为「日常对话场景设问规律」（不是「独白场景设问规律」）。若题干更像「独白场景设问规律」（本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份），就不是「日常对话场景设问规律」，改走「独白场景设问规律」。",
+      "after": "看到「听力第一节短对话常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Where／What／Why 及建议等，以当卷为准（2026 HB 卷第 1—5 题依次为入职接待、餐厅、评论报纸照片、睡前建议、电话改期，仅第 2 题餐厅与 Where 吻合），选项为三选一」，先想「日常对话场景设问规律」这一考法。发现关键落点「先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定位，再用选项反查」，并且符合边界「本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份」，就判为「日常对话场景设问规律」（不是「独白场景设问规律」）。若题干更像「独白场景设问规律」（本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份），就不是「日常对话场景设问规律」，改走「独白场景设问规律」。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一」，先想「日常对话场景设问规律」这一考法。",
+      "after": "看到「听力第一节短对话常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Where／What／Why 及建议等，以当卷为准（2026 HB 卷第 1—5 题依次为入职接待、餐厅、评论报纸照片、睡前建议、电话改期，仅第 2 题餐厅与 Where 吻合），选项为三选一」，先想「日常对话场景设问规律」这一考法。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0756",
+      "layer": "K",
+      "path": "logic.signal",
+      "before": "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一",
+      "after": "听力第一节短对话常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Where／What／Why 及建议等，以当卷为准（2026 HB 卷第 1—5 题依次为入职接待、餐厅、评论报纸照片、睡前建议、电话改期，仅第 2 题餐厅与 Where 吻合），选项为三选一",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“固定五类场景/固定 where、what is going to do”以偏概全：2026 HB 第1—5题依次为入职、餐厅、读图、建议、改期，仅第2题餐厅与 Where 吻合；改为常见场景不限五类、设问多样并附实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0757",
+      "layer": "K",
+      "path": "howTested",
+      "before": "听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一；题型为听力第 16—20 题，播放两遍",
+      "after": "听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一；题型为听力第二节末段独白通常为第 17—20 题（2026 HB 卷；第 14—16 题为讲座类独白），题号以当卷为准；第二节材料均播放两遍",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“末段独白第16—20题”区间错位：2026 HB 第二节独白为14—16讲座与17—20实验说明，末段是17—20，第16题属上一段；播放两遍正确。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0757",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为听力第 16—20 题，播放两遍",
+      "after": "题型为听力第二节末段独白通常为第 17—20 题（2026 HB 卷；第 14—16 题为讲座类独白），题号以当卷为准；第二节材料均播放两遍",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“末段独白第16—20题”区间错位：2026 HB 第二节独白为14—16讲座与17—20实验说明，末段是17—20，第16题属上一段；播放两遍正确。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0757",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为听力第 16—20 题，播放两遍",
+      "after": "题型/设问：题型为听力第二节末段独白通常为第 17—20 题（2026 HB 卷；第 14—16 题为讲座类独白），题号以当卷为准；第二节材料均播放两遍",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“末段独白第16—20题”区间错位：2026 HB 第二节独白为14—16讲座与17—20实验说明，末段是17—20，第16题属上一段；播放两遍正确。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0758",
+      "layer": "K",
+      "path": "howTested",
+      "before": "听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一；题型为听力长对话第 12—15 题",
+      "after": "听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一；题型为听力访谈（2026 HB 卷 AI 声音访谈为第 11—13 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“访谈第12—15题”与卷面不符：2026 HB AI 声音访谈为第11—13题，14题起为讲座独白；改为实例区间并声明以当卷为准。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0758",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为听力长对话第 12—15 题",
+      "after": "题型为听力访谈（2026 HB 卷 AI 声音访谈为第 11—13 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“访谈第12—15题”与卷面不符：2026 HB AI 声音访谈为第11—13题，14题起为讲座独白；改为实例区间并声明以当卷为准。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0758",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为听力长对话第 12—15 题",
+      "after": "题型/设问：题型为听力访谈（2026 HB 卷 AI 声音访谈为第 11—13 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“访谈第12—15题”与卷面不符：2026 HB AI 声音访谈为第11—13题，14题起为讲座独白；改为实例区间并声明以当卷为准。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0759",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「发音现象影响下的易混词辨音」：抓「先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altit…」作为入口；题面若更像「语音解码」先改道。",
+      "after": "先想「发音现象影响下的易混词辨音」：抓「先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude），听时按失爆与同化规则还原音形，再用句意排除」作为入口；题面若更像「语音解码」先改道。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "think 截断且左括号未闭、例词在 altit 处断词；补全 altitude／attitude 与完整步骤并闭合括号（steps[0]、logic.criterion 本已完整）。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0760",
+      "layer": "K",
+      "path": "howTested",
+      "before": "以阅读理解 A／B 篇为主、C／D 篇次之；题干含 according to the passage、what can we learn about、which of the following is true 及 NOT／EXCEPT 限定；材料多为应用文与说明文；题型为阅读理解四选一第 21—27 题",
+      "after": "以阅读理解 A／B 篇为主、C／D 篇次之；题干含 according to the passage、what can we learn about、which of the following is true 及 NOT／EXCEPT 限定；材料多为应用文与说明文；题型为阅读理解四选一，细节题在 A—D 篇均可能出现（2026 HB 卷为第 21—25、28、32、33 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“细节题第21—27题”与真实分布不符：26、27 为推理，28、32、33 反为细节，细节贯穿21—33；删死区间改为 A—D 篇均可能并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0760",
+      "layer": "K",
+      "path": "angles[3]",
+      "before": "题型为阅读理解四选一第 21—27 题",
+      "after": "题型为阅读理解四选一，细节题在 A—D 篇均可能出现（2026 HB 卷为第 21—25、28、32、33 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“细节题第21—27题”与真实分布不符：26、27 为推理，28、32、33 反为细节，细节贯穿21—33；删死区间改为 A—D 篇均可能并给 2026 实例。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "howTested",
+      "before": "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；题型为阅读理解四选一第 28—31 题",
+      "after": "阅读理解四选一主旨大意题（main idea／mainly discuss），题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；七选五为 7 选 5 衔接题，仅在段首或段尾总结句时按衔接题处理，不与四选一主旨题并列；题型为阅读理解四选一；2026 HB 卷未单设主旨题，主旨/主要发现常以推理题呈现（如第 35 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F1"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "angles[0]",
+      "before": "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句",
+      "after": "阅读理解四选一主旨大意题（main idea／mainly discuss），题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；七选五为 7 选 5 衔接题，仅在段首或段尾总结句时按衔接题处理，不与四选一主旨题并列",
+      "kind": "表述修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为阅读理解四选一第 28—31 题",
+      "after": "题型为阅读理解四选一；2026 HB 卷未单设主旨题，主旨/主要发现常以推理题呈现（如第 35 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "motherQuestions[0]",
+      "before": "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句",
+      "after": "阅读理解四选一主旨大意题（main idea／mainly discuss），题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；七选五为 7 选 5 衔接题，仅在段首或段尾总结句时按衔接题处理，不与四选一主旨题并列",
+      "kind": "表述修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "see[0]",
+      "before": "题干信号：阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句",
+      "after": "题干信号：阅读理解四选一主旨大意题（main idea／mainly discuss），题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；七选五为 7 选 5 衔接题，仅在段首或段尾总结句时按衔接题处理，不与四选一主旨题并列",
+      "kind": "表述修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为阅读理解四选一第 28—31 题",
+      "after": "题型/设问：题型为阅读理解四选一；2026 HB 卷未单设主旨题，主旨/主要发现常以推理题呈现（如第 35 题），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句」，先想「主旨大意题」这一考法。发现关键落点「先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段」，并且符合边界「主旨题的答案要能覆盖全文各段，细节题只需一句对应」，就判为「主旨大意题」（不是「细节理解题」）。若题干更像「细节理解题」（主旨题的答案要能覆盖全文各段，细节题只需一句对应），就不是「主旨大意题」，改走「细节理解题」。",
+      "after": "看到「阅读理解四选一主旨大意题（main idea／mainly discuss），题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；七选五为 7 选 5 衔接题，仅在段首或段尾总结句时按衔接题处理，不与四选一主旨题并列」，先想「主旨大意题」这一考法。发现关键落点「先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段」，并且符合边界「主旨题的答案要能覆盖全文各段，细节题只需一句对应」，就判为「主旨大意题」（不是「细节理解题」）。若题干更像「细节理解题」（主旨题的答案要能覆盖全文各段，细节题只需一句对应），就不是「主旨大意题」，改走「细节理解题」。",
+      "kind": "表述修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句」，先想「主旨大意题」这一考法。",
+      "after": "看到「阅读理解四选一主旨大意题（main idea／mainly discuss），题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；七选五为 7 选 5 衔接题，仅在段首或段尾总结句时按衔接题处理，不与四选一主旨题并列」，先想「主旨大意题」这一考法。",
+      "kind": "表述修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0761",
+      "layer": "K",
+      "path": "logic.signal",
+      "before": "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句",
+      "after": "阅读理解四选一主旨大意题（main idea／mainly discuss），题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；七选五为 7 选 5 衔接题，仅在段首或段尾总结句时按衔接题处理，不与四选一主旨题并列",
+      "kind": "表述修复",
+      "issues": [
+        "F2"
+      ],
+      "reason": "①把七选五主旨设问与四选一主旨并列且称“四个概括句”，七选五为7选5衔接题（36—40），会错路由（F2）；②“第28—31题”错，本卷无独立主旨四选一题（35“主要发现”归推理，F1）。限定为四选一主旨题，七选五仅在段首/段尾总结句按衔接处理。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0762",
+      "layer": "K",
+      "path": "howTested",
+      "before": "阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计；题型为阅读理解四选一第 24—33 题",
+      "after": "阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计；题型为阅读理解四选一；2026 HB 卷推理判断为第 26、27、29、31、34、35 题，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“推理题第24—33题”区间不符：24、25细节，28细节，30词义，32、33细节；实际推理为26、27、29、31、34、35（34、35在区间外），改为准确实例区间。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0762",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为阅读理解四选一第 24—33 题",
+      "after": "题型为阅读理解四选一；2026 HB 卷推理判断为第 26、27、29、31、34、35 题，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“推理题第24—33题”区间不符：24、25细节，28细节，30词义，32、33细节；实际推理为26、27、29、31、34、35（34、35在区间外），改为准确实例区间。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0762",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为阅读理解四选一第 24—33 题",
+      "after": "题型/设问：题型为阅读理解四选一；2026 HB 卷推理判断为第 26、27、29、31、34、35 题，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“推理题第24—33题”区间不符：24、25细节，28细节，30词义，32、33细节；实际推理为26、27、29、31、34、35（34、35在区间外），改为准确实例区间。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0763",
+      "layer": "K",
+      "path": "howTested",
+      "before": "阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义；题型为阅读理解四选一第 29—32 题",
+      "after": "阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义；题型为阅读理解四选一；2026 HB 卷词义猜测为第 30 题（oblivious to），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“词义猜测第29—32题”不准：本卷仅第30题 oblivious to，29、31为推理、32为细节；改为准确实例并声明以当卷为准。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0763",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为阅读理解四选一第 29—32 题",
+      "after": "题型为阅读理解四选一；2026 HB 卷词义猜测为第 30 题（oblivious to），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“词义猜测第29—32题”不准：本卷仅第30题 oblivious to，29、31为推理、32为细节；改为准确实例并声明以当卷为准。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0763",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为阅读理解四选一第 29—32 题",
+      "after": "题型/设问：题型为阅读理解四选一；2026 HB 卷词义猜测为第 30 题（oblivious to），题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“词义猜测第29—32题”不准：本卷仅第30题 oblivious to，29、31为推理、32为细节；改为准确实例并声明以当卷为准。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0764",
+      "layer": "K",
+      "path": "howTested",
+      "before": "阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档；题型为阅读理解四选一第 30—35 题",
+      "after": "阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档；题型为阅读理解四选一；态度观点题常见于 C／D 篇议论文与评论，2026 HB 卷未单独设题，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“态度题第30—35题”与卷面不符：30词义、32/33细节、34/35推理，本卷无独立作者态度题；方法保留，删死区间并说明常见位置。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0764",
+      "layer": "K",
+      "path": "angles[1]",
+      "before": "题型为阅读理解四选一第 30—35 题",
+      "after": "题型为阅读理解四选一；态度观点题常见于 C／D 篇议论文与评论，2026 HB 卷未单独设题，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“态度题第30—35题”与卷面不符：30词义、32/33细节、34/35推理，本卷无独立作者态度题；方法保留，删死区间并说明常见位置。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0764",
+      "layer": "K",
+      "path": "see[1]",
+      "before": "题型/设问：题型为阅读理解四选一第 30—35 题",
+      "after": "题型/设问：题型为阅读理解四选一；态度观点题常见于 C／D 篇议论文与评论，2026 HB 卷未单独设题，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“态度题第30—35题”与卷面不符：30词义、32/33细节、34/35推理，本卷无独立作者态度题；方法保留，删死区间并说明常见位置。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0765",
+      "layer": "K",
+      "path": "howTested",
+      "before": "阅读理解说明文与议论文；题干为 how is the passage organized／what is the function of paragraph 3／what will the author discuss next；选项为结构顺序或段落功能；题型为阅读理解四选一第 31—35 题",
+      "after": "阅读理解说明文与议论文；题干为 how is the passage organized／what is the function of paragraph 3／what will the author discuss next；选项为结构顺序或段落功能；题型为阅读理解四选一；篇章结构题在说明/议论文中考查段落功能与展开顺序，2026 HB 卷未单独设题，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“篇章结构题第31—35题”与卷面不符：31推理、32/33细节、34/35推理，本卷无篇章结构/段落功能题；方法保留，删死区间并说明考查形式。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0765",
+      "layer": "K",
+      "path": "angles[3]",
+      "before": "题型为阅读理解四选一第 31—35 题",
+      "after": "题型为阅读理解四选一；篇章结构题在说明/议论文中考查段落功能与展开顺序，2026 HB 卷未单独设题，题号以当卷为准",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“篇章结构题第31—35题”与卷面不符：31推理、32/33细节、34/35推理，本卷无篇章结构/段落功能题；方法保留，删死区间并说明考查形式。",
+      "fromBatch": "K-YY-01"
+    },
+    {
+      "cardId": "P206-EXAM-0660",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「原子核的衰变」：抓「先按质量数守恒与电荷数守恒写出方程（α衰变减 4 减 2、β衰变质量数不变电荷数加 1），再按半衰期公式处理剩余量」作为入口；题面若更像「核反应」先改道。",
+      "after": "先想「原子核的衰变」：抓「先按质量数守恒与电荷数守恒写出方程（α衰变减 4 减 2、β衰变质量数不变电荷数加 1），再按半衰期公式处理剩余量」作为入口；若专问「核反应」可按设问改道，但二者非互斥（衰变是核反应中自发进行的一类（核反应还包括入射粒子轰击引发的人工核反应））。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「原子核的衰变」与近邻「核反应」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0660",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先按质量数守恒与电荷数守恒写出方程（α衰变减 4 减 2、β衰变质量数不变电荷数加 1），再按半衰期公式处理剩余量」，并且符合边界「衰变是原子核自发进行的转变（不受温度压强影响、单个核随机、大量核有统计规律），核反应通常需入射粒子轰击引发且可人工控制」，就判为「原子核的衰变」（不是「核反应」）。",
+      "after": "发现关键落点「先按质量数守恒与电荷数守恒写出方程（α衰变减 4 减 2、β衰变质量数不变电荷数加 1），再按半衰期公式处理剩余量」，并且符合边界「衰变是原子核自发进行的转变（不受温度压强影响、单个核随机、大量核有统计规律），核反应通常需入射粒子轰击引发且可人工控制」，就判为「原子核的衰变」（衰变是核反应中自发进行的一类（核反应还包括入射粒子轰击引发的人工核反应）；与「核反应」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「原子核的衰变」与近邻「核反应」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0660",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「核反应」（衰变是原子核自发进行的转变（不受温度压强影响、单个核随机、大量核有统计规律），核反应通常需入射粒子轰击引发且可人工控制），就不是「原子核的衰变」，改走「核反应」。",
+      "after": "若题干专问「核反应」（衰变是原子核自发进行的转变（不受温度压强影响、单个核随机、大量核有统计规律），核反应通常需入射粒子轰击引发且可人工控制），若题干专问「核反应」可按设问改走「核反应」卡；但二者并非互斥（衰变是核反应中自发进行的一类（核反应还包括入射粒子轰击引发的人工核反应）），不能写成“就不是「原子核的衰变」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「原子核的衰变」与近邻「核反应」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0660",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「写出α衰变与β衰变方程」，先想「原子核的衰变」这一考法。发现关键落点「先按质量数守恒与电荷数守恒写出方程（α衰变减 4 减 2、β衰变质量数不变电荷数加 1），再按半衰期公式处理剩余量」，并且符合边界「衰变是原子核自发进行的转变（不受温度压强影响、单个核随机、大量核有统计规律），核反应通常需入射粒子轰击引发且可人工控制」，就判为「原子核的衰变」（不是「核反应」）。若题干更像「核反应」（衰变是原子核自发进行的转变（不受温度压强影响、单个核随机、大量核有统计规律），核反应通常需入射粒子轰击引发且可人工控制），就不是「原子核的衰变」，改走「核反应」。",
+      "after": "看到「写出α衰变与β衰变方程」，先想「原子核的衰变」这一考法。发现关键落点「先按质量数守恒与电荷数守恒写出方程（α衰变减 4 减 2、β衰变质量数不变电荷数加 1），再按半衰期公式处理剩余量」，并且符合边界「衰变是原子核自发进行的转变（不受温度压强影响、单个核随机、大量核有统计规律），核反应通常需入射粒子轰击引发且可人工控制」，就判为「原子核的衰变」（衰变是核反应中自发进行的一类（核反应还包括入射粒子轰击引发的人工核反应）；与「核反应」按设问分流，不构成“不是”的互斥关系）。若题干专问「核反应」（衰变是原子核自发进行的转变（不受温度压强影响、单个核随机、大量核有统计规律），核反应通常需入射粒子轰击引发且可人工控制），若题干专问「核反应」可按设问改走「核反应」卡；但二者并非互斥（衰变是核反应中自发进行的一类（核反应还包括入射粒子轰击引发的人工核反应）），不能写成“就不是「原子核的衰变」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「原子核的衰变」与近邻「核反应」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0662",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「反粒子」：抓「抓住反粒子的质量、寿命、自旋与对应粒子相同而电荷等量子数相反这一对比关系，据此判断湮灭与成对产生的守恒」作为入口；题面若更像「正电子」先改道。",
+      "after": "先想「反粒子」：抓「抓住反粒子的质量、寿命、自旋与对应粒子相同而电荷等量子数相反这一对比关系，据此判断湮灭与成对产生的守恒」作为入口；若专问「正电子」可按设问改道，但二者非互斥（反粒子是一类粒子的统称，正电子是电子的反粒子、属其中具体一员）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「反粒子」与近邻「正电子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0662",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「抓住反粒子的质量、寿命、自旋与对应粒子相同而电荷等量子数相反这一对比关系，据此判断湮灭与成对产生的守恒」，并且符合边界「反粒子是与某粒子质量相同而电荷等相反的一类粒子的统称（相对概念、成对存在），正电子是电子的反粒子（具体一员）」，就判为「反粒子」（不是「正电子」）。",
+      "after": "发现关键落点「抓住反粒子的质量、寿命、自旋与对应粒子相同而电荷等量子数相反这一对比关系，据此判断湮灭与成对产生的守恒」，并且符合边界「反粒子是与某粒子质量相同而电荷等相反的一类粒子的统称（相对概念、成对存在），正电子是电子的反粒子（具体一员）」，就判为「反粒子」（反粒子是一类粒子的统称，正电子是电子的反粒子、属其中具体一员；与「正电子」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「反粒子」与近邻「正电子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0662",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「正电子」（反粒子是与某粒子质量相同而电荷等相反的一类粒子的统称（相对概念、成对存在），正电子是电子的反粒子（具体一员）），就不是「反粒子」，改走「正电子」。",
+      "after": "若题干专问「正电子」（反粒子是与某粒子质量相同而电荷等相反的一类粒子的统称（相对概念、成对存在），正电子是电子的反粒子（具体一员）），若题干专问「正电子」可按设问改走「正电子」卡；但二者并非互斥（反粒子是一类粒子的统称，正电子是电子的反粒子、属其中具体一员），不能写成“就不是「反粒子」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「反粒子」与近邻「正电子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0662",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「正电子的发现与电荷质量特征」，先想「反粒子」这一考法。发现关键落点「抓住反粒子的质量、寿命、自旋与对应粒子相同而电荷等量子数相反这一对比关系，据此判断湮灭与成对产生的守恒」，并且符合边界「反粒子是与某粒子质量相同而电荷等相反的一类粒子的统称（相对概念、成对存在），正电子是电子的反粒子（具体一员）」，就判为「反粒子」（不是「正电子」）。若题干更像「正电子」（反粒子是与某粒子质量相同而电荷等相反的一类粒子的统称（相对概念、成对存在），正电子是电子的反粒子（具体一员）），就不是「反粒子」，改走「正电子」。",
+      "after": "看到「正电子的发现与电荷质量特征」，先想「反粒子」这一考法。发现关键落点「抓住反粒子的质量、寿命、自旋与对应粒子相同而电荷等量子数相反这一对比关系，据此判断湮灭与成对产生的守恒」，并且符合边界「反粒子是与某粒子质量相同而电荷等相反的一类粒子的统称（相对概念、成对存在），正电子是电子的反粒子（具体一员）」，就判为「反粒子」（反粒子是一类粒子的统称，正电子是电子的反粒子、属其中具体一员；与「正电子」按设问分流，不构成“不是”的互斥关系）。若题干专问「正电子」（反粒子是与某粒子质量相同而电荷等相反的一类粒子的统称（相对概念、成对存在），正电子是电子的反粒子（具体一员）），若题干专问「正电子」可按设问改走「正电子」卡；但二者并非互斥（反粒子是一类粒子的统称，正电子是电子的反粒子、属其中具体一员），不能写成“就不是「反粒子」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「反粒子」与近邻「正电子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0663",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「基态」：抓「认定基态为能量最低的稳定状态（氢原子取 n=1、能量 −13.6 eV），跃迁能量取两能级之差」作为入口；题面若更像「定态」先改道。",
+      "after": "先想「基态」：抓「认定基态为能量最低的稳定状态（氢原子取 n=1、能量 −13.6 eV），跃迁能量取两能级之差」作为入口；若专问「定态」可按设问改道，但二者非互斥（基态是能量最低的那一个定态，定态是含基态与各激发态的总称）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「基态」与近邻「定态」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0663",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「认定基态为能量最低的稳定状态（氢原子取 n=1、能量 −13.6 eV），跃迁能量取两能级之差」，并且符合边界「基态是能量最低的那一个定态（唯一、最稳定），定态是原子所有具有确定能量的稳定状态的总称（含基态与他态）」，就判为「基态」（不是「定态」）。",
+      "after": "发现关键落点「认定基态为能量最低的稳定状态（氢原子取 n=1、能量 −13.6 eV），跃迁能量取两能级之差」，并且符合边界「基态是能量最低的那一个定态（唯一、最稳定），定态是原子所有具有确定能量的稳定状态的总称（含基态与他态）」，就判为「基态」（基态是能量最低的那一个定态，定态是含基态与各激发态的总称；与「定态」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「基态」与近邻「定态」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0663",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「定态」（基态是能量最低的那一个定态（唯一、最稳定），定态是原子所有具有确定能量的稳定状态的总称（含基态与他态）），就不是「基态」，改走「定态」。",
+      "after": "若题干专问「定态」（基态是能量最低的那一个定态（唯一、最稳定），定态是原子所有具有确定能量的稳定状态的总称（含基态与他态）），若题干专问「定态」可按设问改走「定态」卡；但二者并非互斥（基态是能量最低的那一个定态，定态是含基态与各激发态的总称），不能写成“就不是「基态」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「基态」与近邻「定态」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0663",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「氢原子能级图中最低能级是哪个」，先想「基态」这一考法。发现关键落点「认定基态为能量最低的稳定状态（氢原子取 n=1、能量 −13.6 eV），跃迁能量取两能级之差」，并且符合边界「基态是能量最低的那一个定态（唯一、最稳定），定态是原子所有具有确定能量的稳定状态的总称（含基态与他态）」，就判为「基态」（不是「定态」）。若题干更像「定态」（基态是能量最低的那一个定态（唯一、最稳定），定态是原子所有具有确定能量的稳定状态的总称（含基态与他态）），就不是「基态」，改走「定态」。",
+      "after": "看到「氢原子能级图中最低能级是哪个」，先想「基态」这一考法。发现关键落点「认定基态为能量最低的稳定状态（氢原子取 n=1、能量 −13.6 eV），跃迁能量取两能级之差」，并且符合边界「基态是能量最低的那一个定态（唯一、最稳定），定态是原子所有具有确定能量的稳定状态的总称（含基态与他态）」，就判为「基态」（基态是能量最低的那一个定态，定态是含基态与各激发态的总称；与「定态」按设问分流，不构成“不是”的互斥关系）。若题干专问「定态」（基态是能量最低的那一个定态（唯一、最稳定），定态是原子所有具有确定能量的稳定状态的总称（含基态与他态）），若题干专问「定态」可按设问改走「定态」卡；但二者并非互斥（基态是能量最低的那一个定态，定态是含基态与各激发态的总称），不能写成“就不是「基态」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「基态」与近邻「定态」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0667",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「定态」：抓「先认定原子只能处于能量确定的稳定状态（不辐射电磁波），再按能级差处理跃迁」作为入口；题面若更像「基态」先改道。",
+      "after": "先想「定态」：抓「先认定原子只能处于能量确定的稳定状态（不辐射电磁波），再按能级差处理跃迁」作为入口；若专问「基态」可按设问改道，但二者非互斥（定态是一切能量确定状态的统称，基态是其中能量最低的一个）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「定态」与近邻「基态」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0667",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先认定原子只能处于能量确定的稳定状态（不辐射电磁波），再按能级差处理跃迁」，并且符合边界「定态是原子一切能量确定状态的统称（含最低与各激发态），基态是其中能量最低的那一个定态」，就判为「定态」（不是「基态」）。",
+      "after": "发现关键落点「先认定原子只能处于能量确定的稳定状态（不辐射电磁波），再按能级差处理跃迁」，并且符合边界「定态是原子一切能量确定状态的统称（含最低与各激发态），基态是其中能量最低的那一个定态」，就判为「定态」（定态是一切能量确定状态的统称，基态是其中能量最低的一个；与「基态」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「定态」与近邻「基态」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0667",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「基态」（定态是原子一切能量确定状态的统称（含最低与各激发态），基态是其中能量最低的那一个定态），就不是「定态」，改走「基态」。",
+      "after": "若题干专问「基态」（定态是原子一切能量确定状态的统称（含最低与各激发态），基态是其中能量最低的那一个定态），若题干专问「基态」可按设问改走「基态」卡；但二者并非互斥（定态是一切能量确定状态的统称，基态是其中能量最低的一个），不能写成“就不是「定态」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「定态」与近邻「基态」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0667",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「判断原子处于哪个能级」，先想「定态」这一考法。发现关键落点「先认定原子只能处于能量确定的稳定状态（不辐射电磁波），再按能级差处理跃迁」，并且符合边界「定态是原子一切能量确定状态的统称（含最低与各激发态），基态是其中能量最低的那一个定态」，就判为「定态」（不是「基态」）。若题干更像「基态」（定态是原子一切能量确定状态的统称（含最低与各激发态），基态是其中能量最低的那一个定态），就不是「定态」，改走「基态」。",
+      "after": "看到「判断原子处于哪个能级」，先想「定态」这一考法。发现关键落点「先认定原子只能处于能量确定的稳定状态（不辐射电磁波），再按能级差处理跃迁」，并且符合边界「定态是原子一切能量确定状态的统称（含最低与各激发态），基态是其中能量最低的那一个定态」，就判为「定态」（定态是一切能量确定状态的统称，基态是其中能量最低的一个；与「基态」按设问分流，不构成“不是”的互斥关系）。若题干专问「基态」（定态是原子一切能量确定状态的统称（含最低与各激发态），基态是其中能量最低的那一个定态），若题干专问「基态」可按设问改走「基态」卡；但二者并非互斥（定态是一切能量确定状态的统称，基态是其中能量最低的一个），不能写成“就不是「定态」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「定态」与近邻「基态」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-19"
+    },
+    {
+      "cardId": "P206-EXAM-0678",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「核反应」：抓「先确认反应前后质量数与电荷数分别守恒，再据此补出未知粒子」作为入口；题面若更像「衰变」先改道。",
+      "after": "先想「核反应」：抓「先确认反应前后质量数与电荷数分别守恒，再据此补出未知粒子」作为入口；若专问「衰变」可按设问改道，但二者非互斥（核反应是原子核发生变化的过程总称（含自发衰变与人工引起），衰变是其中自发的一种）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「核反应」与近邻「衰变」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0678",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先确认反应前后质量数与电荷数分别守恒，再据此补出未知粒子」，并且符合边界「核反应是原子核发生变化的过程总称（含自发衰变与人工引起、须配平守恒），衰变是其中自发进行的一种（不受外界条件影响、单个核随机）」，就判为「核反应」（不是「衰变」）。",
+      "after": "发现关键落点「先确认反应前后质量数与电荷数分别守恒，再据此补出未知粒子」，并且符合边界「核反应是原子核发生变化的过程总称（含自发衰变与人工引起、须配平守恒），衰变是其中自发进行的一种（不受外界条件影响、单个核随机）」，就判为「核反应」（核反应是原子核发生变化的过程总称（含自发衰变与人工引起），衰变是其中自发的一种；与「衰变」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「核反应」与近邻「衰变」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0678",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「衰变」（核反应是原子核发生变化的过程总称（含自发衰变与人工引起、须配平守恒），衰变是其中自发进行的一种（不受外界条件影响、单个核随机）），就不是「核反应」，改走「衰变」。",
+      "after": "若题干专问「衰变」（核反应是原子核发生变化的过程总称（含自发衰变与人工引起、须配平守恒），衰变是其中自发进行的一种（不受外界条件影响、单个核随机）），若题干专问「衰变」可按设问改走「衰变」卡；但二者并非互斥（核反应是原子核发生变化的过程总称（含自发衰变与人工引起），衰变是其中自发的一种），不能写成“就不是「核反应」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「核反应」与近邻「衰变」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0678",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「书写核反应方程并按守恒配平」，先想「核反应」这一考法。发现关键落点「先确认反应前后质量数与电荷数分别守恒，再据此补出未知粒子」，并且符合边界「核反应是原子核发生变化的过程总称（含自发衰变与人工引起、须配平守恒），衰变是其中自发进行的一种（不受外界条件影响、单个核随机）」，就判为「核反应」（不是「衰变」）。若题干更像「衰变」（核反应是原子核发生变化的过程总称（含自发衰变与人工引起、须配平守恒），衰变是其中自发进行的一种（不受外界条件影响、单个核随机）），就不是「核反应」，改走「衰变」。",
+      "after": "看到「书写核反应方程并按守恒配平」，先想「核反应」这一考法。发现关键落点「先确认反应前后质量数与电荷数分别守恒，再据此补出未知粒子」，并且符合边界「核反应是原子核发生变化的过程总称（含自发衰变与人工引起、须配平守恒），衰变是其中自发进行的一种（不受外界条件影响、单个核随机）」，就判为「核反应」（核反应是原子核发生变化的过程总称（含自发衰变与人工引起），衰变是其中自发的一种；与「衰变」按设问分流，不构成“不是”的互斥关系）。若题干专问「衰变」（核反应是原子核发生变化的过程总称（含自发衰变与人工引起、须配平守恒），衰变是其中自发进行的一种（不受外界条件影响、单个核随机）），若题干专问「衰变」可按设问改走「衰变」卡；但二者并非互斥（核反应是原子核发生变化的过程总称（含自发衰变与人工引起），衰变是其中自发的一种），不能写成“就不是「核反应」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「核反应」与近邻「衰变」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0679",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「核子」：抓「把质子与中子统称核子（质量数即核子数），再由核子结合时质量亏损求结合能与比结合能」作为入口；题面若更像「质子」先改道。",
+      "after": "先想「核子」：抓「把质子与中子统称核子（质量数即核子数），再由核子结合时质量亏损求结合能与比结合能」作为入口；若专问「质子」可按设问改道，但二者非互斥（核子是质子与中子的统称，质子是其中带正电的一种）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「核子」与近邻「质子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0679",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「把质子与中子统称核子（质量数即核子数），再由核子结合时质量亏损求结合能与比结合能」，并且符合边界「核子是质子与中子的统称（作为组成核的单元、质量数即其个数），质子是带正电的那一种核子（决定电荷数与元素种类）」，就判为「核子」（不是「质子」）。",
+      "after": "发现关键落点「把质子与中子统称核子（质量数即核子数），再由核子结合时质量亏损求结合能与比结合能」，并且符合边界「核子是质子与中子的统称（作为组成核的单元、质量数即其个数），质子是带正电的那一种核子（决定电荷数与元素种类）」，就判为「核子」（核子是质子与中子的统称，质子是其中带正电的一种；与「质子」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「核子」与近邻「质子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0679",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「质子」（核子是质子与中子的统称（作为组成核的单元、质量数即其个数），质子是带正电的那一种核子（决定电荷数与元素种类）），就不是「核子」，改走「质子」。",
+      "after": "若题干专问「质子」（核子是质子与中子的统称（作为组成核的单元、质量数即其个数），质子是带正电的那一种核子（决定电荷数与元素种类）），若题干专问「质子」可按设问改走「质子」卡；但二者并非互斥（核子是质子与中子的统称，质子是其中带正电的一种），不能写成“就不是「核子」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「核子」与近邻「质子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0679",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「核子数与质量数的关系」，先想「核子」这一考法。发现关键落点「把质子与中子统称核子（质量数即核子数），再由核子结合时质量亏损求结合能与比结合能」，并且符合边界「核子是质子与中子的统称（作为组成核的单元、质量数即其个数），质子是带正电的那一种核子（决定电荷数与元素种类）」，就判为「核子」（不是「质子」）。若题干更像「质子」（核子是质子与中子的统称（作为组成核的单元、质量数即其个数），质子是带正电的那一种核子（决定电荷数与元素种类）），就不是「核子」，改走「质子」。",
+      "after": "看到「核子数与质量数的关系」，先想「核子」这一考法。发现关键落点「把质子与中子统称核子（质量数即核子数），再由核子结合时质量亏损求结合能与比结合能」，并且符合边界「核子是质子与中子的统称（作为组成核的单元、质量数即其个数），质子是带正电的那一种核子（决定电荷数与元素种类）」，就判为「核子」（核子是质子与中子的统称，质子是其中带正电的一种；与「质子」按设问分流，不构成“不是”的互斥关系）。若题干专问「质子」（核子是质子与中子的统称（作为组成核的单元、质量数即其个数），质子是带正电的那一种核子（决定电荷数与元素种类）），若题干专问「质子」可按设问改走「质子」卡；但二者并非互斥（核子是质子与中子的统称，质子是其中带正电的一种），不能写成“就不是「核子」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「核子」与近邻「质子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0679",
+      "layer": "K",
+      "path": "pitfalls[2]",
+      "before": "认为核子间核力与电荷无关之外无差别（对称性要求质子中子数相近）",
+      "after": "核力具有电荷无关性（质子—质子、质子—中子、中子—中子间的核力近似相同），但质子与中子是不同核子，不能据此认为二者无差别；对称能使轻核中子数与质子数相近。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "原 pitfall“核子间核力与电荷无关之外无差别”语句残缺、表意不清，易把核力电荷无关性误读为质子中子无差别；改为可执行的正确表述。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0683",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「波动力学」：抓「把波动力学认定为以波函数与薛定谔方程描述微观粒子运动的量子力学形式，能自然给出分立能级而无需额外假设」作为入口；题面若更像「量子力学」先改道。",
+      "after": "先想「波动力学」：抓「把波动力学认定为以波函数与薛定谔方程描述微观粒子运动的量子力学形式，能自然给出分立能级而无需额外假设」作为入口；若专问「量子力学」可按设问改道，但二者非互斥（波动力学是量子力学的一种等价表述形式，量子力学是含多种表述的整个体系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「波动力学」与近邻「量子力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0683",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「把波动力学认定为以波函数与薛定谔方程描述微观粒子运动的量子力学形式，能自然给出分立能级而无需额外假设」，并且符合边界「波动力学是量子力学的一种等价表述形式（以微分方程描述、由薛定谔建立），量子力学是描述微观粒子运动的整个理论体系（含多种等价形式与应用）」，就判为「波动力学」（不是「量子力学」）。",
+      "after": "发现关键落点「把波动力学认定为以波函数与薛定谔方程描述微观粒子运动的量子力学形式，能自然给出分立能级而无需额外假设」，并且符合边界「波动力学是量子力学的一种等价表述形式（以微分方程描述、由薛定谔建立），量子力学是描述微观粒子运动的整个理论体系（含多种等价形式与应用）」，就判为「波动力学」（波动力学是量子力学的一种等价表述形式，量子力学是含多种表述的整个体系；与「量子力学」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「波动力学」与近邻「量子力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0683",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「量子力学」（波动力学是量子力学的一种等价表述形式（以微分方程描述、由薛定谔建立），量子力学是描述微观粒子运动的整个理论体系（含多种等价形式与应用）），就不是「波动力学」，改走「量子力学」。",
+      "after": "若题干专问「量子力学」（波动力学是量子力学的一种等价表述形式（以微分方程描述、由薛定谔建立），量子力学是描述微观粒子运动的整个理论体系（含多种等价形式与应用）），若题干专问「量子力学」可按设问改走「量子力学」卡；但二者并非互斥（波动力学是量子力学的一种等价表述形式，量子力学是含多种表述的整个体系），不能写成“就不是「波动力学」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「波动力学」与近邻「量子力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0683",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「波动力学与矩阵力学的等价性」，先想「波动力学」这一考法。发现关键落点「把波动力学认定为以波函数与薛定谔方程描述微观粒子运动的量子力学形式，能自然给出分立能级而无需额外假设」，并且符合边界「波动力学是量子力学的一种等价表述形式（以微分方程描述、由薛定谔建立），量子力学是描述微观粒子运动的整个理论体系（含多种等价形式与应用）」，就判为「波动力学」（不是「量子力学」）。若题干更像「量子力学」（波动力学是量子力学的一种等价表述形式（以微分方程描述、由薛定谔建立），量子力学是描述微观粒子运动的整个理论体系（含多种等价形式与应用）），就不是「波动力学」，改走「量子力学」。",
+      "after": "看到「波动力学与矩阵力学的等价性」，先想「波动力学」这一考法。发现关键落点「把波动力学认定为以波函数与薛定谔方程描述微观粒子运动的量子力学形式，能自然给出分立能级而无需额外假设」，并且符合边界「波动力学是量子力学的一种等价表述形式（以微分方程描述、由薛定谔建立），量子力学是描述微观粒子运动的整个理论体系（含多种等价形式与应用）」，就判为「波动力学」（波动力学是量子力学的一种等价表述形式，量子力学是含多种表述的整个体系；与「量子力学」按设问分流，不构成“不是”的互斥关系）。若题干专问「量子力学」（波动力学是量子力学的一种等价表述形式（以微分方程描述、由薛定谔建立），量子力学是描述微观粒子运动的整个理论体系（含多种等价形式与应用）），若题干专问「量子力学」可按设问改走「量子力学」卡；但二者并非互斥（波动力学是量子力学的一种等价表述形式，量子力学是含多种表述的整个体系），不能写成“就不是「波动力学」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「波动力学」与近邻「量子力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0685",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「电子」：抓「认定电子是带负电的、质量远小于原子的基本粒子，其发现直接否定原子不可分」作为入口；题面若更像「核外电子」先改道。",
+      "after": "先想「电子」：抓「认定电子是带负电的、质量远小于原子的基本粒子，其发现直接否定原子不可分」作为入口；若专问「核外电子」可按设问改道，但二者非互斥（核外电子是被原子核束缚、在核外运动的电子，与电子是同一粒子的束缚状态，不是两类粒子）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「电子」与近邻「核外电子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0685",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「认定电子是带负电的、质量远小于原子的基本粒子，其发现直接否定原子不可分」，并且符合边界「电子是带负电的基本粒子（可自由存在、也可束缚于原子中），核外电子特指被原子核束缚、在核外空间运动的电子（状态描述）」，就判为「电子」（不是「核外电子」）。",
+      "after": "发现关键落点「认定电子是带负电的、质量远小于原子的基本粒子，其发现直接否定原子不可分」，并且符合边界「电子是带负电的基本粒子（可自由存在、也可束缚于原子中），核外电子特指被原子核束缚、在核外空间运动的电子（状态描述）」，就判为「电子」（核外电子是被原子核束缚、在核外运动的电子，与电子是同一粒子的束缚状态，不是两类粒子；与「核外电子」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「电子」与近邻「核外电子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0685",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「核外电子」（电子是带负电的基本粒子（可自由存在、也可束缚于原子中），核外电子特指被原子核束缚、在核外空间运动的电子（状态描述）），就不是「电子」，改走「核外电子」。",
+      "after": "若题干专问「核外电子」（电子是带负电的基本粒子（可自由存在、也可束缚于原子中），核外电子特指被原子核束缚、在核外空间运动的电子（状态描述）），若题干专问「核外电子」可按设问改走「核外电子」卡；但二者并非互斥（核外电子是被原子核束缚、在核外运动的电子，与电子是同一粒子的束缚状态，不是两类粒子），不能写成“就不是「电子」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「电子」与近邻「核外电子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0685",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「电子的发现（阴极射线）与其电荷质量比」，先想「电子」这一考法。发现关键落点「认定电子是带负电的、质量远小于原子的基本粒子，其发现直接否定原子不可分」，并且符合边界「电子是带负电的基本粒子（可自由存在、也可束缚于原子中），核外电子特指被原子核束缚、在核外空间运动的电子（状态描述）」，就判为「电子」（不是「核外电子」）。若题干更像「核外电子」（电子是带负电的基本粒子（可自由存在、也可束缚于原子中），核外电子特指被原子核束缚、在核外空间运动的电子（状态描述）），就不是「电子」，改走「核外电子」。",
+      "after": "看到「电子的发现（阴极射线）与其电荷质量比」，先想「电子」这一考法。发现关键落点「认定电子是带负电的、质量远小于原子的基本粒子，其发现直接否定原子不可分」，并且符合边界「电子是带负电的基本粒子（可自由存在、也可束缚于原子中），核外电子特指被原子核束缚、在核外空间运动的电子（状态描述）」，就判为「电子」（核外电子是被原子核束缚、在核外运动的电子，与电子是同一粒子的束缚状态，不是两类粒子；与「核外电子」按设问分流，不构成“不是”的互斥关系）。若题干专问「核外电子」（电子是带负电的基本粒子（可自由存在、也可束缚于原子中），核外电子特指被原子核束缚、在核外空间运动的电子（状态描述）），若题干专问「核外电子」可按设问改走「核外电子」卡；但二者并非互斥（核外电子是被原子核束缚、在核外运动的电子，与电子是同一粒子的束缚状态，不是两类粒子），不能写成“就不是「电子」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「电子」与近邻「核外电子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-20"
+    },
+    {
+      "cardId": "P206-EXAM-0690",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「矩阵力学」：抓「把矩阵力学认定为海森堡等以可观测量的矩阵运算建立的量子力学形式（与波动力学等价、同样能给出分立能级）」作为入口；题面若更像「波动力学」先改道。",
+      "after": "先想「矩阵力学」：抓「把矩阵力学认定为海森堡等以可观测量的矩阵运算建立的量子力学形式（与波动力学等价、同样能给出分立能级）」作为入口；若专问「波动力学」可按设问改道，但二者非互斥（矩阵力学与波动力学是量子力学的两种等价表述，结论一致）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「矩阵力学」与近邻「波动力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0690",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「把矩阵力学认定为海森堡等以可观测量的矩阵运算建立的量子力学形式（与波动力学等价、同样能给出分立能级）」，并且符合边界「矩阵力学以代数（矩阵）形式处理可观测量（海森堡、玻恩，1925），波动力学以微分方程与波函数描述（薛定谔，1926）」，就判为「矩阵力学」（不是「波动力学」）。",
+      "after": "发现关键落点「把矩阵力学认定为海森堡等以可观测量的矩阵运算建立的量子力学形式（与波动力学等价、同样能给出分立能级）」，并且符合边界「矩阵力学以代数（矩阵）形式处理可观测量（海森堡、玻恩，1925），波动力学以微分方程与波函数描述（薛定谔，1926）」，就判为「矩阵力学」（矩阵力学与波动力学是量子力学的两种等价表述，结论一致；与「波动力学」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「矩阵力学」与近邻「波动力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0690",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「波动力学」（矩阵力学以代数（矩阵）形式处理可观测量（海森堡、玻恩，1925），波动力学以微分方程与波函数描述（薛定谔，1926）），就不是「矩阵力学」，改走「波动力学」。",
+      "after": "若题干专问「波动力学」（矩阵力学以代数（矩阵）形式处理可观测量（海森堡、玻恩，1925），波动力学以微分方程与波函数描述（薛定谔，1926）），若题干专问「波动力学」可按设问改走「波动力学」卡；但二者并非互斥（矩阵力学与波动力学是量子力学的两种等价表述，结论一致），不能写成“就不是「矩阵力学」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「矩阵力学」与近邻「波动力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0690",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「矩阵力学与波动力学的等价」，先想「矩阵力学」这一考法。发现关键落点「把矩阵力学认定为海森堡等以可观测量的矩阵运算建立的量子力学形式（与波动力学等价、同样能给出分立能级）」，并且符合边界「矩阵力学以代数（矩阵）形式处理可观测量（海森堡、玻恩，1925），波动力学以微分方程与波函数描述（薛定谔，1926）」，就判为「矩阵力学」（不是「波动力学」）。若题干更像「波动力学」（矩阵力学以代数（矩阵）形式处理可观测量（海森堡、玻恩，1925），波动力学以微分方程与波函数描述（薛定谔，1926）），就不是「矩阵力学」，改走「波动力学」。",
+      "after": "看到「矩阵力学与波动力学的等价」，先想「矩阵力学」这一考法。发现关键落点「把矩阵力学认定为海森堡等以可观测量的矩阵运算建立的量子力学形式（与波动力学等价、同样能给出分立能级）」，并且符合边界「矩阵力学以代数（矩阵）形式处理可观测量（海森堡、玻恩，1925），波动力学以微分方程与波函数描述（薛定谔，1926）」，就判为「矩阵力学」（矩阵力学与波动力学是量子力学的两种等价表述，结论一致；与「波动力学」按设问分流，不构成“不是”的互斥关系）。若题干专问「波动力学」（矩阵力学以代数（矩阵）形式处理可观测量（海森堡、玻恩，1925），波动力学以微分方程与波函数描述（薛定谔，1926）），若题干专问「波动力学」可按设问改走「波动力学」卡；但二者并非互斥（矩阵力学与波动力学是量子力学的两种等价表述，结论一致），不能写成“就不是「矩阵力学」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「矩阵力学」与近邻「波动力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0691",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「粒子」：抓「把粒子认定为构成物质与传递相互作用的微观单元，质子中子仍有内部结构（由夸克组成）而非最基本」作为入口；题面若更像「基本粒子」先改道。",
+      "after": "先想「粒子」：抓「把粒子认定为构成物质与传递相互作用的微观单元，质子中子仍有内部结构（由夸克组成）而非最基本」作为入口；若专问「基本粒子」可按设问改道，但二者非互斥（粒子是含复合粒子与基本粒子的统称，基本粒子是其中无内部结构的子集）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「粒子」与近邻「基本粒子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0691",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「把粒子认定为构成物质与传递相互作用的微观单元，质子中子仍有内部结构（由夸克组成）而非最基本」，并且符合边界「粒子是构成物质与传递相互作用的微观客体统称（含复合粒子与基本粒子），基本粒子是无内部结构的组分（如夸克、轻子）」，就判为「粒子」（不是「基本粒子」）。",
+      "after": "发现关键落点「把粒子认定为构成物质与传递相互作用的微观单元，质子中子仍有内部结构（由夸克组成）而非最基本」，并且符合边界「粒子是构成物质与传递相互作用的微观客体统称（含复合粒子与基本粒子），基本粒子是无内部结构的组分（如夸克、轻子）」，就判为「粒子」（粒子是含复合粒子与基本粒子的统称，基本粒子是其中无内部结构的子集；与「基本粒子」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「粒子」与近邻「基本粒子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0691",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「基本粒子」（粒子是构成物质与传递相互作用的微观客体统称（含复合粒子与基本粒子），基本粒子是无内部结构的组分（如夸克、轻子）），就不是「粒子」，改走「基本粒子」。",
+      "after": "若题干专问「基本粒子」（粒子是构成物质与传递相互作用的微观客体统称（含复合粒子与基本粒子），基本粒子是无内部结构的组分（如夸克、轻子）），若题干专问「基本粒子」可按设问改走「基本粒子」卡；但二者并非互斥（粒子是含复合粒子与基本粒子的统称，基本粒子是其中无内部结构的子集），不能写成“就不是「粒子」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「粒子」与近邻「基本粒子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0691",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「基本粒子的分类（强子、轻子、媒介子）」，先想「粒子」这一考法。发现关键落点「把粒子认定为构成物质与传递相互作用的微观单元，质子中子仍有内部结构（由夸克组成）而非最基本」，并且符合边界「粒子是构成物质与传递相互作用的微观客体统称（含复合粒子与基本粒子），基本粒子是无内部结构的组分（如夸克、轻子）」，就判为「粒子」（不是「基本粒子」）。若题干更像「基本粒子」（粒子是构成物质与传递相互作用的微观客体统称（含复合粒子与基本粒子），基本粒子是无内部结构的组分（如夸克、轻子）），就不是「粒子」，改走「基本粒子」。",
+      "after": "看到「基本粒子的分类（强子、轻子、媒介子）」，先想「粒子」这一考法。发现关键落点「把粒子认定为构成物质与传递相互作用的微观单元，质子中子仍有内部结构（由夸克组成）而非最基本」，并且符合边界「粒子是构成物质与传递相互作用的微观客体统称（含复合粒子与基本粒子），基本粒子是无内部结构的组分（如夸克、轻子）」，就判为「粒子」（粒子是含复合粒子与基本粒子的统称，基本粒子是其中无内部结构的子集；与「基本粒子」按设问分流，不构成“不是”的互斥关系）。若题干专问「基本粒子」（粒子是构成物质与传递相互作用的微观客体统称（含复合粒子与基本粒子），基本粒子是无内部结构的组分（如夸克、轻子）），若题干专问「基本粒子」可按设问改走「基本粒子」卡；但二者并非互斥（粒子是含复合粒子与基本粒子的统称，基本粒子是其中无内部结构的子集），不能写成“就不是「粒子」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「粒子」与近邻「基本粒子」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0692",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「粒子物理标准模型」：抓「把标准模型认定为以量子色动力学与电弱统一理论为核心、统一描述强电磁弱三种相互作用与基本粒子的理论体系（不含引力）」作为入口；题面若更像「夸克模型」先改道。",
+      "after": "先想「粒子物理标准模型」：抓「把标准模型认定为以量子色动力学与电弱统一理论为核心、统一描述强电磁弱三种相互作用与基本粒子的理论体系（不含引力）」作为入口；若专问「夸克模型」可按设问改道，但二者非互斥（标准模型是含多种理论的完整框架，夸克模型是其中关于强子由夸克组成的具体模型）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「粒子物理标准模型」与近邻「夸克模型」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0692",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「把标准模型认定为以量子色动力学与电弱统一理论为核心、统一描述强电磁弱三种相互作用与基本粒子的理论体系（不含引力）」，并且符合边界「粒子物理标准模型是描述基本粒子及其三种相互作用的完整理论框架（体系层、含多种理论），夸克模型是其中关于强子由夸克组成的具体模型（组分假设）」，就判为「粒子物理标准模型」（不是「夸克模型」）。",
+      "after": "发现关键落点「把标准模型认定为以量子色动力学与电弱统一理论为核心、统一描述强电磁弱三种相互作用与基本粒子的理论体系（不含引力）」，并且符合边界「粒子物理标准模型是描述基本粒子及其三种相互作用的完整理论框架（体系层、含多种理论），夸克模型是其中关于强子由夸克组成的具体模型（组分假设）」，就判为「粒子物理标准模型」（标准模型是含多种理论的完整框架，夸克模型是其中关于强子由夸克组成的具体模型；与「夸克模型」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「粒子物理标准模型」与近邻「夸克模型」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0692",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「夸克模型」（粒子物理标准模型是描述基本粒子及其三种相互作用的完整理论框架（体系层、含多种理论），夸克模型是其中关于强子由夸克组成的具体模型（组分假设）），就不是「粒子物理标准模型」，改走「夸克模型」。",
+      "after": "若题干专问「夸克模型」（粒子物理标准模型是描述基本粒子及其三种相互作用的完整理论框架（体系层、含多种理论），夸克模型是其中关于强子由夸克组成的具体模型（组分假设）），若题干专问「夸克模型」可按设问改走「夸克模型」卡；但二者并非互斥（标准模型是含多种理论的完整框架，夸克模型是其中关于强子由夸克组成的具体模型），不能写成“就不是「粒子物理标准模型」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「粒子物理标准模型」与近邻「夸克模型」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0692",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「标准模型包含哪些基本粒子与相互作用」，先想「粒子物理标准模型」这一考法。发现关键落点「把标准模型认定为以量子色动力学与电弱统一理论为核心、统一描述强电磁弱三种相互作用与基本粒子的理论体系（不含引力）」，并且符合边界「粒子物理标准模型是描述基本粒子及其三种相互作用的完整理论框架（体系层、含多种理论），夸克模型是其中关于强子由夸克组成的具体模型（组分假设）」，就判为「粒子物理标准模型」（不是「夸克模型」）。若题干更像「夸克模型」（粒子物理标准模型是描述基本粒子及其三种相互作用的完整理论框架（体系层、含多种理论），夸克模型是其中关于强子由夸克组成的具体模型（组分假设）），就不是「粒子物理标准模型」，改走「夸克模型」。",
+      "after": "看到「标准模型包含哪些基本粒子与相互作用」，先想「粒子物理标准模型」这一考法。发现关键落点「把标准模型认定为以量子色动力学与电弱统一理论为核心、统一描述强电磁弱三种相互作用与基本粒子的理论体系（不含引力）」，并且符合边界「粒子物理标准模型是描述基本粒子及其三种相互作用的完整理论框架（体系层、含多种理论），夸克模型是其中关于强子由夸克组成的具体模型（组分假设）」，就判为「粒子物理标准模型」（标准模型是含多种理论的完整框架，夸克模型是其中关于强子由夸克组成的具体模型；与「夸克模型」按设问分流，不构成“不是”的互斥关系）。若题干专问「夸克模型」（粒子物理标准模型是描述基本粒子及其三种相互作用的完整理论框架（体系层、含多种理论），夸克模型是其中关于强子由夸克组成的具体模型（组分假设）），若题干专问「夸克模型」可按设问改走「夸克模型」卡；但二者并非互斥（标准模型是含多种理论的完整框架，夸克模型是其中关于强子由夸克组成的具体模型），不能写成“就不是「粒子物理标准模型」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「粒子物理标准模型」与近邻「夸克模型」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0694",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「谱线」：抓「把握谱线是光谱中强度按波长（频率）分布的亮线或暗线，其位置对应确定波长，同一元素的谱线位置固定」作为入口；题面若更像「原子的特征谱线」先改道。",
+      "after": "先想「谱线」：抓「把握谱线是光谱中强度按波长（频率）分布的亮线或暗线，其位置对应确定波长，同一元素的谱线位置固定」作为入口；若专问「原子的特征谱线」可按设问改道，但二者非互斥（谱线是亮线或暗线的通称，原子的特征谱线是其中由该元素原子发光决定的确定位置亮线）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「谱线」与近邻「原子的特征谱线」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0694",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「把握谱线是光谱中强度按波长（频率）分布的亮线或暗线，其位置对应确定波长，同一元素的谱线位置固定」，并且符合边界「谱线是光谱中亮线或暗线的通称（形态描述、可来自不同机制），原子的特征谱线特指由该元素原子发光决定的确定位置亮线（身份标识）」，就判为「谱线」（不是「原子的特征谱线」）。",
+      "after": "发现关键落点「把握谱线是光谱中强度按波长（频率）分布的亮线或暗线，其位置对应确定波长，同一元素的谱线位置固定」，并且符合边界「谱线是光谱中亮线或暗线的通称（形态描述、可来自不同机制），原子的特征谱线特指由该元素原子发光决定的确定位置亮线（身份标识）」，就判为「谱线」（谱线是亮线或暗线的通称，原子的特征谱线是其中由该元素原子发光决定的确定位置亮线；与「原子的特征谱线」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「谱线」与近邻「原子的特征谱线」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0694",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「原子的特征谱线」（谱线是光谱中亮线或暗线的通称（形态描述、可来自不同机制），原子的特征谱线特指由该元素原子发光决定的确定位置亮线（身份标识）），就不是「谱线」，改走「原子的特征谱线」。",
+      "after": "若题干专问「原子的特征谱线」（谱线是光谱中亮线或暗线的通称（形态描述、可来自不同机制），原子的特征谱线特指由该元素原子发光决定的确定位置亮线（身份标识）），若题干专问「原子的特征谱线」可按设问改走「原子的特征谱线」卡；但二者并非互斥（谱线是亮线或暗线的通称，原子的特征谱线是其中由该元素原子发光决定的确定位置亮线），不能写成“就不是「谱线」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「谱线」与近邻「原子的特征谱线」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0694",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「由光谱图读出谱线位置与波长」，先想「谱线」这一考法。发现关键落点「把握谱线是光谱中强度按波长（频率）分布的亮线或暗线，其位置对应确定波长，同一元素的谱线位置固定」，并且符合边界「谱线是光谱中亮线或暗线的通称（形态描述、可来自不同机制），原子的特征谱线特指由该元素原子发光决定的确定位置亮线（身份标识）」，就判为「谱线」（不是「原子的特征谱线」）。若题干更像「原子的特征谱线」（谱线是光谱中亮线或暗线的通称（形态描述、可来自不同机制），原子的特征谱线特指由该元素原子发光决定的确定位置亮线（身份标识）），就不是「谱线」，改走「原子的特征谱线」。",
+      "after": "看到「由光谱图读出谱线位置与波长」，先想「谱线」这一考法。发现关键落点「把握谱线是光谱中强度按波长（频率）分布的亮线或暗线，其位置对应确定波长，同一元素的谱线位置固定」，并且符合边界「谱线是光谱中亮线或暗线的通称（形态描述、可来自不同机制），原子的特征谱线特指由该元素原子发光决定的确定位置亮线（身份标识）」，就判为「谱线」（谱线是亮线或暗线的通称，原子的特征谱线是其中由该元素原子发光决定的确定位置亮线；与「原子的特征谱线」按设问分流，不构成“不是”的互斥关系）。若题干专问「原子的特征谱线」（谱线是光谱中亮线或暗线的通称（形态描述、可来自不同机制），原子的特征谱线特指由该元素原子发光决定的确定位置亮线（身份标识）），若题干专问「原子的特征谱线」可按设问改走「原子的特征谱线」卡；但二者并非互斥（谱线是亮线或暗线的通称，原子的特征谱线是其中由该元素原子发光决定的确定位置亮线），不能写成“就不是「谱线」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「谱线」与近邻「原子的特征谱线」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0701",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「量子力学」：抓「把量子力学认定为描述微观粒子运动规律的力学体系（以波函数与概率描述、h 起核心作用），宏观可退化为经典力学」作为入口；题面若更像「波动力学」先改道。",
+      "after": "先想「量子力学」：抓「把量子力学认定为描述微观粒子运动规律的力学体系（以波函数与概率描述、h 起核心作用），宏观可退化为经典力学」作为入口；若专问「波动力学」可按设问改道，但二者非互斥（量子力学是整个微观运动的理论体系，波动力学是其中一种等价表述形式）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「量子力学」与近邻「波动力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0701",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「把量子力学认定为描述微观粒子运动规律的力学体系（以波函数与概率描述、h 起核心作用），宏观可退化为经典力学」，并且符合边界「量子力学是整个微观运动的理论体系（含多种等价表述、适用范围最广），波动力学是其中一种以微分方程表述的形式」，就判为「量子力学」（不是「波动力学」）。",
+      "after": "发现关键落点「把量子力学认定为描述微观粒子运动规律的力学体系（以波函数与概率描述、h 起核心作用），宏观可退化为经典力学」，并且符合边界「量子力学是整个微观运动的理论体系（含多种等价表述、适用范围最广），波动力学是其中一种以微分方程表述的形式」，就判为「量子力学」（量子力学是整个微观运动的理论体系，波动力学是其中一种等价表述形式；与「波动力学」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「量子力学」与近邻「波动力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0701",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「波动力学」（量子力学是整个微观运动的理论体系（含多种等价表述、适用范围最广），波动力学是其中一种以微分方程表述的形式），就不是「量子力学」，改走「波动力学」。",
+      "after": "若题干专问「波动力学」（量子力学是整个微观运动的理论体系（含多种等价表述、适用范围最广），波动力学是其中一种以微分方程表述的形式），若题干专问「波动力学」可按设问改走「波动力学」卡；但二者并非互斥（量子力学是整个微观运动的理论体系，波动力学是其中一种等价表述形式），不能写成“就不是「量子力学」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「量子力学」与近邻「波动力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0701",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「量子力学与经典力学的适用界限」，先想「量子力学」这一考法。发现关键落点「把量子力学认定为描述微观粒子运动规律的力学体系（以波函数与概率描述、h 起核心作用），宏观可退化为经典力学」，并且符合边界「量子力学是整个微观运动的理论体系（含多种等价表述、适用范围最广），波动力学是其中一种以微分方程表述的形式」，就判为「量子力学」（不是「波动力学」）。若题干更像「波动力学」（量子力学是整个微观运动的理论体系（含多种等价表述、适用范围最广），波动力学是其中一种以微分方程表述的形式），就不是「量子力学」，改走「波动力学」。",
+      "after": "看到「量子力学与经典力学的适用界限」，先想「量子力学」这一考法。发现关键落点「把量子力学认定为描述微观粒子运动规律的力学体系（以波函数与概率描述、h 起核心作用），宏观可退化为经典力学」，并且符合边界「量子力学是整个微观运动的理论体系（含多种等价表述、适用范围最广），波动力学是其中一种以微分方程表述的形式」，就判为「量子力学」（量子力学是整个微观运动的理论体系，波动力学是其中一种等价表述形式；与「波动力学」按设问分流，不构成“不是”的互斥关系）。若题干专问「波动力学」（量子力学是整个微观运动的理论体系（含多种等价表述、适用范围最广），波动力学是其中一种以微分方程表述的形式），若题干专问「波动力学」可按设问改走「波动力学」卡；但二者并非互斥（量子力学是整个微观运动的理论体系，波动力学是其中一种等价表述形式），不能写成“就不是「量子力学」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「量子力学」与近邻「波动力学」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0704",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「黑体」：抓「把黑体认定为能完全吸收入射各种波长的电磁波而不发生反射的理想物体（黑体本身也可向外辐射，看起来不一定黑）」作为入口；题面若更像「绝对黑体」先改道。",
+      "after": "先想「黑体」：抓「把黑体认定为能完全吸收入射各种波长的电磁波而不发生反射的理想物体（黑体本身也可向外辐射，看起来不一定黑）」作为入口；「绝对黑体」是本卡的同义说法，出现时仍走本卡，勿当互斥改道。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「黑体」与近邻「绝对黑体」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0704",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「把黑体认定为能完全吸收入射各种波长的电磁波而不发生反射的理想物体（黑体本身也可向外辐射，看起来不一定黑）」，并且符合边界「黑体是完全吸收一切入射电磁波的理想物体（物理模型、理想化对象），绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）」，就判为「黑体」（不是「绝对黑体」）。",
+      "after": "发现关键落点「把黑体认定为能完全吸收入射各种波长的电磁波而不发生反射的理想物体（黑体本身也可向外辐射，看起来不一定黑）」，并且符合边界「黑体是完全吸收一切入射电磁波的理想物体（物理模型、理想化对象），绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）」，就判为「黑体」（绝对黑体是黑体这一理想模型在表述上的强调说法，二者无程度差别、指同一模型，题干出现任一名称均走本卡，不另设互斥改道）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「黑体」与近邻「绝对黑体」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0704",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「绝对黑体」（黑体是完全吸收一切入射电磁波的理想物体（物理模型、理想化对象），绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）），就不是「黑体」，改走「绝对黑体」。",
+      "after": "若题干出现「绝对黑体」（黑体是完全吸收一切入射电磁波的理想物体（物理模型、理想化对象），绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）），「绝对黑体」与「黑体」是同一模型的同义说法，题干出现「绝对黑体」仍走本卡，不做“就不是「黑体」”式互斥改道。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「黑体」与近邻「绝对黑体」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0704",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「黑体是否真为黑色」，先想「黑体」这一考法。发现关键落点「把黑体认定为能完全吸收入射各种波长的电磁波而不发生反射的理想物体（黑体本身也可向外辐射，看起来不一定黑）」，并且符合边界「黑体是完全吸收一切入射电磁波的理想物体（物理模型、理想化对象），绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）」，就判为「黑体」（不是「绝对黑体」）。若题干更像「绝对黑体」（黑体是完全吸收一切入射电磁波的理想物体（物理模型、理想化对象），绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）），就不是「黑体」，改走「绝对黑体」。",
+      "after": "看到「黑体是否真为黑色」，先想「黑体」这一考法。发现关键落点「把黑体认定为能完全吸收入射各种波长的电磁波而不发生反射的理想物体（黑体本身也可向外辐射，看起来不一定黑）」，并且符合边界「黑体是完全吸收一切入射电磁波的理想物体（物理模型、理想化对象），绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）」，就判为「黑体」（绝对黑体是黑体这一理想模型在表述上的强调说法，二者无程度差别、指同一模型，题干出现任一名称均走本卡，不另设互斥改道）。若题干出现「绝对黑体」（黑体是完全吸收一切入射电磁波的理想物体（物理模型、理想化对象），绝对黑体是同一模型在表述中的强调说法（无程度差别、强调理想性）），「绝对黑体」与「黑体」是同一模型的同义说法，题干出现「绝对黑体」仍走本卡，不做“就不是「黑体」”式互斥改道。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「黑体」与近邻「绝对黑体」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0705",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「黑体辐射」：抓「读出两条规律：温度升高则各波长辐射强度均增大、峰值向短波方向移动，且该规律无法用经典电磁理论解释」作为入口；题面若更像「热辐射」先改道。",
+      "after": "先想「黑体辐射」：抓「读出两条规律：温度升高则各波长辐射强度均增大、峰值向短波方向移动，且该规律无法用经典电磁理论解释」作为入口；若专问「热辐射」可按设问改道，但二者非互斥（黑体辐射是黑体这一特定理想对象的热辐射，热辐射是一切物体因温度辐射的普遍现象，前者是后者的特例）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「黑体辐射」与近邻「热辐射」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0705",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「读出两条规律：温度升高则各波长辐射强度均增大、峰值向短波方向移动，且该规律无法用经典电磁理论解释」，并且符合边界「黑体辐射是黑体向外发出的电磁辐射（特定理想对象发出的辐射、有确定实验规律），热辐射是一切物体因温度而辐射电磁波的现象（普遍现象）」，就判为「黑体辐射」（不是「热辐射」）。",
+      "after": "发现关键落点「读出两条规律：温度升高则各波长辐射强度均增大、峰值向短波方向移动，且该规律无法用经典电磁理论解释」，并且符合边界「黑体辐射是黑体向外发出的电磁辐射（特定理想对象发出的辐射、有确定实验规律），热辐射是一切物体因温度而辐射电磁波的现象（普遍现象）」，就判为「黑体辐射」（黑体辐射是黑体这一特定理想对象的热辐射，热辐射是一切物体因温度辐射的普遍现象，前者是后者的特例；与「热辐射」按设问分流，不构成“不是”的互斥关系）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「黑体辐射」与近邻「热辐射」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0705",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「热辐射」（黑体辐射是黑体向外发出的电磁辐射（特定理想对象发出的辐射、有确定实验规律），热辐射是一切物体因温度而辐射电磁波的现象（普遍现象）），就不是「黑体辐射」，改走「热辐射」。",
+      "after": "若题干专问「热辐射」（黑体辐射是黑体向外发出的电磁辐射（特定理想对象发出的辐射、有确定实验规律），热辐射是一切物体因温度而辐射电磁波的现象（普遍现象）），若题干专问「热辐射」可按设问改走「热辐射」卡；但二者并非互斥（黑体辐射是黑体这一特定理想对象的热辐射，热辐射是一切物体因温度辐射的普遍现象，前者是后者的特例），不能写成“就不是「黑体辐射」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「黑体辐射」与近邻「热辐射」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0705",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「黑体辐射强度随波长与温度的分布曲线」，先想「黑体辐射」这一考法。发现关键落点「读出两条规律：温度升高则各波长辐射强度均增大、峰值向短波方向移动，且该规律无法用经典电磁理论解释」，并且符合边界「黑体辐射是黑体向外发出的电磁辐射（特定理想对象发出的辐射、有确定实验规律），热辐射是一切物体因温度而辐射电磁波的现象（普遍现象）」，就判为「黑体辐射」（不是「热辐射」）。若题干更像「热辐射」（黑体辐射是黑体向外发出的电磁辐射（特定理想对象发出的辐射、有确定实验规律），热辐射是一切物体因温度而辐射电磁波的现象（普遍现象）），就不是「黑体辐射」，改走「热辐射」。",
+      "after": "看到「黑体辐射强度随波长与温度的分布曲线」，先想「黑体辐射」这一考法。发现关键落点「读出两条规律：温度升高则各波长辐射强度均增大、峰值向短波方向移动，且该规律无法用经典电磁理论解释」，并且符合边界「黑体辐射是黑体向外发出的电磁辐射（特定理想对象发出的辐射、有确定实验规律），热辐射是一切物体因温度而辐射电磁波的现象（普遍现象）」，就判为「黑体辐射」（黑体辐射是黑体这一特定理想对象的热辐射，热辐射是一切物体因温度辐射的普遍现象，前者是后者的特例；与「热辐射」按设问分流，不构成“不是”的互斥关系）。若题干专问「热辐射」（黑体辐射是黑体向外发出的电磁辐射（特定理想对象发出的辐射、有确定实验规律），热辐射是一切物体因温度而辐射电磁波的现象（普遍现象）），若题干专问「热辐射」可按设问改走「热辐射」卡；但二者并非互斥（黑体辐射是黑体这一特定理想对象的热辐射，热辐射是一切物体因温度辐射的普遍现象，前者是后者的特例），不能写成“就不是「黑体辐射」”。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "judge/exclude/think 把「黑体辐射」与近邻「热辐射」的包含/等价（或同义）关系写成“不是…改走”的互斥路由，排除句逻辑不成立；改为按设问分流并保留真实关系。",
+      "fromBatch": "K-WL-21"
+    },
+    {
+      "cardId": "P206-EXAM-0185",
+      "layer": "K",
+      "path": "basisParts.sourceName",
+      "before": "生物学选择性必修1第4章第3节 免疫失调「获得性免疫缺陷病」（清单教材定义句原文）",
+      "after": "生物学选择性必修1第4章第3节 免疫失调「获得性免疫缺陷病（如艾滋病）」及 HIV 侵染辅助性 T 细胞相关原文；清单所附 SCID（重症联合免疫缺陷病）定义句属先天性免疫缺陷病，待归位（content/P-402）",
+      "kind": "表述修复",
+      "issues": [
+        "F7"
+      ],
+      "reason": "basisParts.sourceName 标注的“清单教材定义句原文”实为先天性免疫缺陷病（SCID）定义，与本卡获得性免疫缺陷病错配；改引选必1第4章第3节获得性免疫缺陷病（如艾滋病）及 HIV 侵染辅助性 T 细胞，SCID 句归位转 content/P-402。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0185",
+      "layer": "K",
+      "path": "basisParts.note",
+      "before": "清单定义句实为先天性免疫缺陷病（重症联合免疫缺陷病）的描述，本条按清单概念名归入获得性免疫缺陷病并注明该错位；考法口径对应 SW-K06",
+      "after": "清单所附“定义句”实为先天性免疫缺陷病（重症联合免疫缺陷病，SCID）的描述，并非本卡获得性免疫缺陷病（如艾滋病）的定义，应归位至“先天性免疫缺陷病”卡（源数据错位转 content/P-402）；本卡判据与边界按获得性免疫缺陷病（HIV 侵染辅助性 T 细胞、后天获得）保留；考法口径对应 SW-K06",
+      "kind": "表述修复",
+      "issues": [
+        "F7"
+      ],
+      "reason": "basisParts.sourceName 标注的“清单教材定义句原文”实为先天性免疫缺陷病（SCID）定义，与本卡获得性免疫缺陷病错配；改引选必1第4章第3节获得性免疫缺陷病（如艾滋病）及 HIV 侵染辅助性 T 细胞，SCID 句归位转 content/P-402。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0185",
+      "layer": "K",
+      "path": "basis",
+      "before": "清单定义句实为先天性免疫缺陷病（重症联合免疫缺陷病）的描述，本条按清单概念名归入获得性免疫缺陷病并注明该错位；考法口径对应 SW-K06；关键一步：先看免疫功能是否后天逐渐丧失、再由辅助性 T 细胞数量下降推知细胞免疫与体液免疫同时受损；边界：获得性免疫缺陷病由后天因素（如病毒感染）引起、免疫系统原为正常，先天性免疫缺陷病由遗传因素导致、生来即有",
+      "after": "清单所附“定义句”实为先天性免疫缺陷病（重症联合免疫缺陷病，SCID）的描述，并非本卡获得性免疫缺陷病（如艾滋病）的定义，应归位至“先天性免疫缺陷病”卡（源数据错位转 content/P-402）；本卡判据与边界按获得性免疫缺陷病（HIV 侵染辅助性 T 细胞、后天获得）保留；考法口径对应 SW-K06；关键一步：先看免疫功能是否后天逐渐丧失、再由辅助性 T 细胞数量下降推知细胞免疫与体液免疫同时受损；边界：获得性免疫缺陷病由后天因素（如病毒感染）引起、免疫系统原为正常，先天性免疫缺陷病由遗传因素导致、生来即有",
+      "kind": "表述修复",
+      "issues": [
+        "F7"
+      ],
+      "reason": "basisParts.sourceName 标注的“清单教材定义句原文”实为先天性免疫缺陷病（SCID）定义，与本卡获得性免疫缺陷病错配；改引选必1第4章第3节获得性免疫缺陷病（如艾滋病）及 HIV 侵染辅助性 T 细胞，SCID 句归位转 content/P-402。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "logic.signal",
+      "before": "原理—措施",
+      "after": "看到桑基鱼塘、矿区或湿地修复、沼气池等生态工程流程图，问遵循的生态学原理或评价方案合理性",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「原理—措施」，先想「生态工程」这一考法。",
+      "after": "看到桑基鱼塘、矿区或湿地修复、沼气池等生态工程流程图，问遵循的生态学原理或方案合理性，先想「生态工程」这一考法。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「原理—措施」，先想「生态工程」这一考法。发现关键落点「先读工程案例与流程图，明确要解决的环境或资源问题与目标」，并且符合边界「生态农业是农业领域内以物质循环再生为特征的具体模式（如桑基鱼塘、沼气池配套），生态工程则是覆盖农业、林业、矿区与湿地修复等更广对象的原理体系与技术路径，前者是后者的一个应用场景」，就判为「生态工程」（不是「生态农业」）。若题干更像「生态农业」（生态农业是农业领域内以物质循环再生为特征的具体模式（如桑基鱼塘、沼气池配套），生态工程则是覆盖农业、林业、矿区与湿地修复等更广对象的原理体系与技术路径，前者是后者的一个应用场景），就不是「生态工程」，改走「生态农业」。",
+      "after": "看到桑基鱼塘、矿区或湿地修复、沼气池等生态工程流程图，问遵循的生态学原理或方案合理性，先想「生态工程」这一考法。发现关键落点「先读工程案例与流程图、明确要解决的环境或资源问题与目标，再把各项做法对到自生、循环、协调、整体四原理，最后兼顾生态、经济、社会效益并检查环境承载力」，并且符合边界「生态农业是农业领域内以物质循环再生为特征的具体模式（如桑基鱼塘、沼气池配套），生态工程则是覆盖农业、林业、矿区与湿地修复等更广对象的原理体系与技术路径，前者是后者的一个应用场景」，就判为「生态工程」（不是「生态农业」）。若题干更像「生态农业」（生态农业是农业领域内以物质循环再生为特征的具体模式（如桑基鱼塘、沼气池配套），生态工程则是覆盖农业、林业、矿区与湿地修复等更广对象的原理体系与技术路径，前者是后者的一个应用场景），就不是「生态工程」，改走「生态农业」。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「生态工程」：抓「先读工程案例与流程图，明确要解决的环境或资源问题与目标」作为入口；题面若更像「生态农业」先改道。",
+      "after": "先想「生态工程」：抓「先读工程案例与流程图、明确要解决的环境或资源问题与目标，再把各项做法对到自生、循环、协调、整体四原理，最后兼顾生态、经济、社会效益并检查环境承载力」作为入口；题面若更像「生态农业」先改道。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "basis",
+      "before": "关键一步：先读工程案例与流程图，明确要解决的环境或资源问题与目标；边界：生态农业是农业领域内以物质循环再生为特征的具体模式（如桑基鱼塘、沼气池配套），生态工程则是覆盖农业、林业、矿区与湿地修复等更广对象的原理体系与技术路径，前者是后者的一个应用场景",
+      "after": "关键一步：先读工程案例与流程图、明确要解决的环境或资源问题与目标，再把各项做法对到自生、循环、协调、整体四原理，最后兼顾生态、经济、社会效益并检查环境承载力；边界：生态农业是农业领域内以物质循环再生为特征的具体模式（如桑基鱼塘、沼气池配套），生态工程则是覆盖农业、林业、矿区与湿地修复等更广对象的原理体系与技术路径，前者是后者的一个应用场景",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "basisParts.keyStep",
+      "before": "先读工程案例与流程图，明确要解决的环境或资源问题与目标",
+      "after": "先读工程案例与流程图、明确要解决的环境或资源问题与目标，再把各项做法对到自生、循环、协调、整体四原理，最后兼顾生态、经济、社会效益并检查环境承载力",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "basisParts.criterion",
+      "before": "先读工程案例与流程图，明确要解决的环境或资源问题与目标",
+      "after": "先读工程案例与流程图、明确要解决的环境或资源问题与目标，再把各项做法对到自生、循环、协调、整体四原理，最后兼顾生态、经济、社会效益并检查环境承载力",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先读工程案例与流程图，明确要解决的环境或资源问题与目标」，并且符合边界「生态农业是农业领域内以物质循环再生为特征的具体模式（如桑基鱼塘、沼气池配套），生态工程则是覆盖农业、林业、矿区与湿地修复等更广对象的原理体系与技术路径，前者是后者的一个应用场景」，就判为「生态工程」（不是「生态农业」）。",
+      "after": "发现关键落点「先读工程案例与流程图、明确要解决的环境或资源问题与目标，再把各项做法对到自生、循环、协调、整体四原理，最后兼顾生态、经济、社会效益并检查环境承载力」，并且符合边界「生态农业是农业领域内以物质循环再生为特征的具体模式（如桑基鱼塘、沼气池配套），生态工程则是覆盖农业、林业、矿区与湿地修复等更广对象的原理体系与技术路径，前者是后者的一个应用场景」，就判为「生态工程」（不是「生态农业」）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "logic.criterion",
+      "before": "先读工程案例与流程图，明确要解决的环境或资源问题与目标",
+      "after": "先读工程案例与流程图、明确要解决的环境或资源问题与目标，再把各项做法对到自生、循环、协调、整体四原理，最后兼顾生态、经济、社会效益并检查环境承载力",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "layer": "K",
+      "path": "basisParts.sourceName",
+      "before": "Wikipedia EN: ecological engineering（单源待二次校核）",
+      "after": "生物学选择性必修2《生物与环境》第4章第3节 生态工程（教材表述“整体、协调、循环、自生”）；Wikipedia EN: ecological engineering 仅作补充",
+      "kind": "硬伤修复",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "reason": "logic.signal 仅“原理—措施”通用表头碎片、过宽占位，criterion/keyStep/think/judge 只保留步骤1，漏掉自生/循环/协调/整体四原理与三效益评价；改为真实情境信号并补全三步判据，来源换选必2第4章第3节。",
+      "fromBatch": "K-SW-11"
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "layer": "K",
+      "path": "steps[1]",
+      "before": "定位曲线拐点处的密度 K 与二分之一 K 的取值",
+      "after": "定位稳定期平台对应的 K（环境容纳量）与拐点处的 K/2（增长速率最大，常用于确定渔业最适捕捞后的剩余量）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "把 logistic 曲线“拐点处密度 K”写错：拐点对应 K/2（增长速率最大），K 是稳定期平台的环境容纳量；与本卡 boundary 自相矛盾，统一更正 steps/criterion/keyStep/think/judge/sentence 等重复叶。",
+      "fromBatch": "K-SW-12"
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「环境容纳量」：抓「先确认 K 值由资源和空间条件决定、非固定不变，再定位曲线拐点处的密度 K 与二分之一 K 的取值」作为入口；题面若更像「二分之一 K」先改道。",
+      "after": "先想「环境容纳量」：抓「先确认 K 值由资源和空间条件决定、非固定不变，再定位稳定期平台对应的 K（环境容纳量）与拐点处的 K/2（增长速率最大，常用于确定渔业最适捕捞后的剩余量）」作为入口；题面若更像「二分之一 K」先改道。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "把 logistic 曲线“拐点处密度 K”写错：拐点对应 K/2（增长速率最大），K 是稳定期平台的环境容纳量；与本卡 boundary 自相矛盾，统一更正 steps/criterion/keyStep/think/judge/sentence 等重复叶。",
+      "fromBatch": "K-SW-12"
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "layer": "K",
+      "path": "basis",
+      "before": "考法口径对应 SW-K07；定义句以 K 值表述并强调资源空间限制；关键一步：先确认 K 值由资源和空间条件决定、非固定不变，再定位曲线拐点处的密度 K 与二分之一 K 的取值；边界：环境容纳量是一定条件下可维持的种群最大数量，二分之一 K 是增长速率最快时的种群密度、常用于确定渔业的最适捕捞后剩余量",
+      "after": "考法口径对应 SW-K07；定义句以 K 值表述并强调资源空间限制；关键一步：先确认 K 值由资源和空间条件决定、非固定不变，再定位稳定期平台对应的 K（环境容纳量）与拐点处的 K/2（增长速率最大，常用于确定渔业最适捕捞后的剩余量）；边界：环境容纳量是一定条件下可维持的种群最大数量，二分之一 K 是增长速率最快时的种群密度、常用于确定渔业的最适捕捞后剩余量",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "把 logistic 曲线“拐点处密度 K”写错：拐点对应 K/2（增长速率最大），K 是稳定期平台的环境容纳量；与本卡 boundary 自相矛盾，统一更正 steps/criterion/keyStep/think/judge/sentence 等重复叶。",
+      "fromBatch": "K-SW-12"
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "layer": "K",
+      "path": "basisParts.keyStep",
+      "before": "先确认 K 值由资源和空间条件决定、非固定不变，再定位曲线拐点处的密度 K 与二分之一 K 的取值",
+      "after": "先确认 K 值由资源和空间条件决定、非固定不变，再定位稳定期平台对应的 K（环境容纳量）与拐点处的 K/2（增长速率最大，常用于确定渔业最适捕捞后的剩余量）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "把 logistic 曲线“拐点处密度 K”写错：拐点对应 K/2（增长速率最大），K 是稳定期平台的环境容纳量；与本卡 boundary 自相矛盾，统一更正 steps/criterion/keyStep/think/judge/sentence 等重复叶。",
+      "fromBatch": "K-SW-12"
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "layer": "K",
+      "path": "basisParts.criterion",
+      "before": "先确认 K 值由资源和空间条件决定、非固定不变，再定位曲线拐点处的密度 K 与二分之一 K 的取值",
+      "after": "先确认 K 值由资源和空间条件决定、非固定不变，再定位稳定期平台对应的 K（环境容纳量）与拐点处的 K/2（增长速率最大，常用于确定渔业最适捕捞后的剩余量）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "把 logistic 曲线“拐点处密度 K”写错：拐点对应 K/2（增长速率最大），K 是稳定期平台的环境容纳量；与本卡 boundary 自相矛盾，统一更正 steps/criterion/keyStep/think/judge/sentence 等重复叶。",
+      "fromBatch": "K-SW-12"
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「以种群增长曲线与渔业捕捞情境为载体，常要求据 logistic 曲线判断 K 值大小、说明 K 值随环境改变而变化的原因，或分析中等密度时增长速率最大带来的生产启示」，先想「环境容纳量」这一考法。发现关键落点「先确认 K 值由资源和空间条件决定、非固定不变，再定位曲线拐点处的密度 K 与二分之一 K 的取值」，并且符合边界「环境容纳量是一定条件下可维持的种群最大数量，二分之一 K 是增长速率最快时的种群密度、常用于确定渔业的最适捕捞后剩余量」，就判为「环境容纳量」（不是「二分之一 K」）。若题干更像「二分之一 K」（环境容纳量是一定条件下可维持的种群最大数量，二分之一 K 是增长速率最快时的种群密度、常用于确定渔业的最适捕捞后剩余量），就不是「环境容纳量」，改走「二分之一 K」。",
+      "after": "看到「以种群增长曲线与渔业捕捞情境为载体，常要求据 logistic 曲线判断 K 值大小、说明 K 值随环境改变而变化的原因，或分析中等密度时增长速率最大带来的生产启示」，先想「环境容纳量」这一考法。发现关键落点「先确认 K 值由资源和空间条件决定、非固定不变，再定位稳定期平台对应的 K（环境容纳量）与拐点处的 K/2（增长速率最大，常用于确定渔业最适捕捞后的剩余量）」，并且符合边界「环境容纳量是一定条件下可维持的种群最大数量，二分之一 K 是增长速率最快时的种群密度、常用于确定渔业的最适捕捞后剩余量」，就判为「环境容纳量」（不是「二分之一 K」）。若题干更像「二分之一 K」（环境容纳量是一定条件下可维持的种群最大数量，二分之一 K 是增长速率最快时的种群密度、常用于确定渔业的最适捕捞后剩余量），就不是「环境容纳量」，改走「二分之一 K」。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "把 logistic 曲线“拐点处密度 K”写错：拐点对应 K/2（增长速率最大），K 是稳定期平台的环境容纳量；与本卡 boundary 自相矛盾，统一更正 steps/criterion/keyStep/think/judge/sentence 等重复叶。",
+      "fromBatch": "K-SW-12"
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先确认 K 值由资源和空间条件决定、非固定不变，再定位曲线拐点处的密度 K 与二分之一 K 的取值」，并且符合边界「环境容纳量是一定条件下可维持的种群最大数量，二分之一 K 是增长速率最快时的种群密度、常用于确定渔业的最适捕捞后剩余量」，就判为「环境容纳量」（不是「二分之一 K」）。",
+      "after": "发现关键落点「先确认 K 值由资源和空间条件决定、非固定不变，再定位稳定期平台对应的 K（环境容纳量）与拐点处的 K/2（增长速率最大，常用于确定渔业最适捕捞后的剩余量）」，并且符合边界「环境容纳量是一定条件下可维持的种群最大数量，二分之一 K 是增长速率最快时的种群密度、常用于确定渔业的最适捕捞后剩余量」，就判为「环境容纳量」（不是「二分之一 K」）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "把 logistic 曲线“拐点处密度 K”写错：拐点对应 K/2（增长速率最大），K 是稳定期平台的环境容纳量；与本卡 boundary 自相矛盾，统一更正 steps/criterion/keyStep/think/judge/sentence 等重复叶。",
+      "fromBatch": "K-SW-12"
+    },
+    {
+      "cardId": "P206-EXAM-0203",
+      "layer": "K",
+      "path": "logic.criterion",
+      "before": "先确认 K 值由资源和空间条件决定、非固定不变，再定位曲线拐点处的密度 K 与二分之一 K 的取值",
+      "after": "先确认 K 值由资源和空间条件决定、非固定不变，再定位稳定期平台对应的 K（环境容纳量）与拐点处的 K/2（增长速率最大，常用于确定渔业最适捕捞后的剩余量）",
+      "kind": "硬伤修复",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "把 logistic 曲线“拐点处密度 K”写错：拐点对应 K/2（增长速率最大），K 是稳定期平台的环境容纳量；与本卡 boundary 自相矛盾，统一更正 steps/criterion/keyStep/think/judge/sentence 等重复叶。",
+      "fromBatch": "K-SW-12"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "name",
+      "before": "人与人之间的关系",
+      "after": "生物技术的安全性与伦理（生殖性克隆人、基因编辑等）",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「人与人之间的关系」：抓「先把讨论从技术可行性转向伦理与法律约束，再依据不伤害、知情同意、维护人的尊严等原则表态」作为入口；题面若更像「人与自然的关系」先改道。",
+      "after": "先想「生物技术的安全性与伦理（生殖性克隆人、基因编辑等）」：抓「先把讨论从技术可行性转向伦理与法律约束，再依据不伤害、知情同意、维护人的尊严等原则表态」作为入口；题面若更像「人与自然的关系」先改道。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「以生物技术安全与伦理情境为载体，常要求判断某技术应用是否越出伦理边界、分析禁止生殖性克隆人的理由，或就基因编辑婴儿事件作出评价」，先想「人与人之间的关系」这一考法。发现关键落点「先把讨论从技术可行性转向伦理与法律约束，再依据不伤害、知情同意、维护人的尊严等原则表态」，并且符合边界「本条所指的是生物技术应用中人与人的伦理与权益关系（供体、受试者、后代），人与自然的关系指人类活动对生态环境的影响与可持续利用」，就判为「人与人之间的关系」（不是「人与自然的关系」）。若题干更像「人与自然的关系」（本条所指的是生物技术应用中人与人的伦理与权益关系（供体、受试者、后代），人与自然的关系指人类活动对生态环境的影响与可持续利用），就不是「人与人之间的关系」，改走「人与自然的关系」。",
+      "after": "看到「以生物技术安全与伦理情境为载体，常要求判断某技术应用是否越出伦理边界、分析禁止生殖性克隆人的理由，或就基因编辑婴儿事件作出评价」，先想「生物技术的安全性与伦理（生殖性克隆人、基因编辑等）」这一考法。发现关键落点「先把讨论从技术可行性转向伦理与法律约束，再依据不伤害、知情同意、维护人的尊严等原则表态」，并且符合边界「本条所指的是生物技术应用中人与人的伦理与权益关系（供体、受试者、后代），人与自然的关系指人类活动对生态环境的影响与可持续利用」，就判为「生物技术的安全性与伦理（生殖性克隆人、基因编辑等）」（不是「人与自然的关系」）。若题干更像「人与自然的关系」（本条所指的是生物技术应用中人与人的伦理与权益关系（供体、受试者、后代），人与自然的关系指人类活动对生态环境的影响与可持续利用），就不是「生物技术的安全性与伦理（生殖性克隆人、基因编辑等）」，改走「人与自然的关系」。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「以生物技术安全与伦理情境为载体，常要求判断某技术应用是否越出伦理边界、分析禁止生殖性克隆人的理由，或就基因编辑婴儿事件作出评价」，先想「人与人之间的关系」这一考法。",
+      "after": "看到「以生物技术安全与伦理情境为载体，常要求判断某技术应用是否越出伦理边界、分析禁止生殖性克隆人的理由，或就基因编辑婴儿事件作出评价」，先想「生物技术的安全性与伦理（生殖性克隆人、基因编辑等）」这一考法。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先把讨论从技术可行性转向伦理与法律约束，再依据不伤害、知情同意、维护人的尊严等原则表态」，并且符合边界「本条所指的是生物技术应用中人与人的伦理与权益关系（供体、受试者、后代），人与自然的关系指人类活动对生态环境的影响与可持续利用」，就判为「人与人之间的关系」（不是「人与自然的关系」）。",
+      "after": "发现关键落点「先把讨论从技术可行性转向伦理与法律约束，再依据不伤害、知情同意、维护人的尊严等原则表态」，并且符合边界「本条所指的是生物技术应用中人与人的伦理与权益关系（供体、受试者、后代），人与自然的关系指人类活动对生态环境的影响与可持续利用」，就判为「生物技术的安全性与伦理（生殖性克隆人、基因编辑等）」（不是「人与自然的关系」）。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「人与自然的关系」（本条所指的是生物技术应用中人与人的伦理与权益关系（供体、受试者、后代），人与自然的关系指人类活动对生态环境的影响与可持续利用），就不是「人与人之间的关系」，改走「人与自然的关系」。",
+      "after": "若题干更像「人与自然的关系」（本条所指的是生物技术应用中人与人的伦理与权益关系（供体、受试者、后代），人与自然的关系指人类活动对生态环境的影响与可持续利用），就不是「生物技术的安全性与伦理（生殖性克隆人、基因编辑等）」，改走「人与自然的关系」。",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "logic.candidate",
+      "before": "人与人之间的关系",
+      "after": "生物技术的安全性与伦理（生殖性克隆人、基因编辑等）",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "basisParts.note",
+      "before": "清单概念名为导语抽取片段，实指技术应用中的伦理关系；考法口径对应 SW-K09",
+      "after": "清单章首页导语原句为「人与人之间的关系」，系导语抽取碎片、非可检索概念名，实指生物技术应用中的伦理关系；考法口径对应 SW-K09",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0220",
+      "layer": "K",
+      "path": "basisParts.sourceName",
+      "before": "生物学选择性必修3《生物技术与工程》第4章 生物技术安全性与伦理 章首页导语「人与人之间的关系」（清单教材定义句原文）",
+      "after": "生物学选择性必修3《生物技术与工程》第4章第2节 关注生殖性克隆人（生物技术的安全性与伦理）；卡名“人与人之间的关系”为第4章章首页导语碎片，非教材定义名",
+      "kind": "表述修复",
+      "issues": [
+        "F6"
+      ],
+      "reason": "卡名“人与人之间的关系”是章首页导语抽取碎片、非可检索概念名，think/sentence/judge/exclude/candidate 同步改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，导语原句保留于 basisParts.note，source 锚定选必3第4章第2节。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "basis",
+      "before": "考法口径对应 SW-K09；定义句说明我国科学家用 4 种小分子化合物诱导小鼠成纤维细胞；关键一步：先确认其由小分子化合物诱导体细胞重编程而来、不经导入外源基因；边界：化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险",
+      "after": "考法口径对应 SW-K09；定义句说明我国科学家用 4 种小分子化合物诱导小鼠成纤维细胞；关键一步：先确认化学诱导多能干细胞就是 iPS 细胞的一种（用 4 种小分子化合物诱导体细胞重编程、不经转录因子导入），再与 4 种转录因子导入的经典 iPS 比较诱导方式与风险：化学法可避免转录因子相关的致癌风险；边界：化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "basisParts.contrasts[0].text",
+      "before": "化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险",
+      "after": "化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "basisParts.boundary",
+      "before": "化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险",
+      "after": "化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "boundary",
+      "before": "化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险",
+      "after": "化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "sentence",
+      "before": "看到「以干细胞类型判断与应用前景为载体，常要求区分 iPS 细胞与化学诱导多能干细胞的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力」，先想「化学诱导多能干细胞」这一考法。发现关键落点「先确认其由小分子化合物诱导体细胞重编程而来、不经导入外源基因」，并且符合边界「化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险」，就判为「化学诱导多能干细胞」（不是「iPS 细胞」）。若题干更像「iPS 细胞」（化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险），就不是「化学诱导多能干细胞」，改走「iPS 细胞」。",
+      "after": "看到「以干细胞类型判断与应用前景为载体，常要求比较 iPS 细胞经典转录因子诱导与化学诱导多能干细胞（iPS 的化学诱导途径）的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力」，先想「化学诱导多能干细胞」这一考法。发现关键落点「先确认化学诱导多能干细胞就是 iPS 细胞的一种（用 4 种小分子化合物诱导体细胞重编程、不经转录因子导入），再与 4 种转录因子导入的经典 iPS 比较诱导方式与风险：化学法可避免转录因子相关的致癌风险」，并且符合边界「化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞」，就判为「化学诱导多能干细胞」（它是 iPS 细胞的一种化学诱导途径/别称，与经典转录因子诱导的 iPS 按诱导方式区分，并非并列两类）。若题干问经典转录因子诱导的 iPS 细胞（化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞），可按诱导方式改走经典 iPS 细胞相关考法；但化学诱导多能干细胞本身就是 iPS 细胞，不能写成“不是 iPS 细胞”的互斥两类。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "sentenceParts.judge",
+      "before": "发现关键落点「先确认其由小分子化合物诱导体细胞重编程而来、不经导入外源基因」，并且符合边界「化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险」，就判为「化学诱导多能干细胞」（不是「iPS 细胞」）。",
+      "after": "发现关键落点「先确认化学诱导多能干细胞就是 iPS 细胞的一种（用 4 种小分子化合物诱导体细胞重编程、不经转录因子导入），再与 4 种转录因子导入的经典 iPS 比较诱导方式与风险：化学法可避免转录因子相关的致癌风险」，并且符合边界「化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞」，就判为「化学诱导多能干细胞」（它是 iPS 细胞的一种化学诱导途径/别称，与经典转录因子诱导的 iPS 按诱导方式区分，并非并列两类）。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "sentenceParts.exclude",
+      "before": "若题干更像「iPS 细胞」（化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险），就不是「化学诱导多能干细胞」，改走「iPS 细胞」。",
+      "after": "若题干问经典转录因子诱导的 iPS 细胞（化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞），可按诱导方式改走经典 iPS 细胞相关考法；但化学诱导多能干细胞本身就是 iPS 细胞，不能写成“不是 iPS 细胞”的互斥两类。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "logic.boundary",
+      "before": "化学诱导多能干细胞用四种小分子化合物处理体细胞获得、避开了外源基因整合，iPS 细胞用四种转录因子导入获得、存在基因整合带来的风险",
+      "after": "化学诱导多能干细胞与 iPS 细胞同属诱导多能干细胞（iPS），区别在诱导方式：前者用 4 种小分子化合物诱导小鼠成纤维细胞重编程，后者经典途径用 4 种转录因子导入；化学诱导可避免转录因子导入可能带来的致癌风险（也减少外源基因整合隐患），二者不是并列的两类细胞",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "think",
+      "before": "先想「化学诱导多能干细胞」：抓「先确认其由小分子化合物诱导体细胞重编程而来、不经导入外源基因」作为入口；题面若更像「iPS 细胞」先改道。",
+      "after": "先想「化学诱导多能干细胞」：抓「先确认化学诱导多能干细胞就是 iPS 细胞的一种（用 4 种小分子化合物诱导体细胞重编程、不经转录因子导入），再与 4 种转录因子导入的经典 iPS 比较诱导方式与风险：化学法可避免转录因子相关的致癌风险」作为入口；注意化学诱导多能干细胞是 iPS 细胞的化学诱导途径（别称），按诱导方式分流，勿当并列两类。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "basisParts.keyStep",
+      "before": "先确认其由小分子化合物诱导体细胞重编程而来、不经导入外源基因",
+      "after": "先确认化学诱导多能干细胞就是 iPS 细胞的一种（用 4 种小分子化合物诱导体细胞重编程、不经转录因子导入），再与 4 种转录因子导入的经典 iPS 比较诱导方式与风险：化学法可避免转录因子相关的致癌风险",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "basisParts.criterion",
+      "before": "先确认其由小分子化合物诱导体细胞重编程而来、不经导入外源基因",
+      "after": "先确认化学诱导多能干细胞就是 iPS 细胞的一种（用 4 种小分子化合物诱导体细胞重编程、不经转录因子导入），再与 4 种转录因子导入的经典 iPS 比较诱导方式与风险：化学法可避免转录因子相关的致癌风险",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "logic.criterion",
+      "before": "先确认其由小分子化合物诱导体细胞重编程而来、不经导入外源基因",
+      "after": "先确认化学诱导多能干细胞就是 iPS 细胞的一种（用 4 种小分子化合物诱导体细胞重编程、不经转录因子导入），再与 4 种转录因子导入的经典 iPS 比较诱导方式与风险：化学法可避免转录因子相关的致癌风险",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "howTested",
+      "before": "以干细胞类型判断与应用前景为载体，常要求区分 iPS 细胞与化学诱导多能干细胞的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力；题型为选择题第 1—3 题与材料分析题",
+      "after": "以干细胞类型判断与应用前景为载体，常要求比较 iPS 细胞经典转录因子诱导与化学诱导多能干细胞（iPS 的化学诱导途径）的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力；题型为选择题第 1—3 题与材料分析题",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "angles[0]",
+      "before": "以干细胞类型判断与应用前景为载体，常要求区分 iPS 细胞与化学诱导多能干细胞的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力",
+      "after": "以干细胞类型判断与应用前景为载体，常要求比较 iPS 细胞经典转录因子诱导与化学诱导多能干细胞（iPS 的化学诱导途径）的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "motherQuestions[0]",
+      "before": "以干细胞类型判断与应用前景为载体，常要求区分 iPS 细胞与化学诱导多能干细胞的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力",
+      "after": "以干细胞类型判断与应用前景为载体，常要求比较 iPS 细胞经典转录因子诱导与化学诱导多能干细胞（iPS 的化学诱导途径）的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "see[0]",
+      "before": "题干信号：以干细胞类型判断与应用前景为载体，常要求区分 iPS 细胞与化学诱导多能干细胞的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力",
+      "after": "题干信号：以干细胞类型判断与应用前景为载体，常要求比较 iPS 细胞经典转录因子诱导与化学诱导多能干细胞（iPS 的化学诱导途径）的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "sentenceParts.recognize",
+      "before": "看到「以干细胞类型判断与应用前景为载体，常要求区分 iPS 细胞与化学诱导多能干细胞的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力」，先想「化学诱导多能干细胞」这一考法。",
+      "after": "看到「以干细胞类型判断与应用前景为载体，常要求比较 iPS 细胞经典转录因子诱导与化学诱导多能干细胞（iPS 的化学诱导途径）的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力」，先想「化学诱导多能干细胞」这一考法。",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    },
+    {
+      "cardId": "P206-EXAM-0224",
+      "layer": "K",
+      "path": "logic.signal",
+      "before": "以干细胞类型判断与应用前景为载体，常要求区分 iPS 细胞与化学诱导多能干细胞的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力",
+      "after": "以干细胞类型判断与应用前景为载体，常要求比较 iPS 细胞经典转录因子诱导与化学诱导多能干细胞（iPS 的化学诱导途径）的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力",
+      "kind": "硬伤修复",
+      "issues": [
+        "F3"
+      ],
+      "reason": "boundary 把“化学诱导多能干细胞”与“iPS 细胞”当成并列两类；教材明确化学诱导多能干细胞是用4种小分子化合物诱导得到的 iPS（一种诱导途径/别称），区别只在诱导方式，化学法可避免转录因子相关致癌风险；改写全部 boundary 副本、criterion、think、路由句与情境表述。",
+      "fromBatch": "K-SW-13"
+    }
+  ],
+  "pending": [
+    {
+      "cardId": "CP-SW-01",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01"
+    },
+    {
+      "cardId": "CP-SW-02",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01"
+    },
+    {
+      "cardId": "CP-SW-04",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01"
+    },
+    {
+      "cardId": "CP-SW-06",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01"
+    },
+    {
+      "cardId": "CP-SW-11",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01"
+    },
+    {
+      "cardId": "CP-SW-12",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01"
+    },
+    {
+      "cardId": "CP-SW-14",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01"
+    },
+    {
+      "cardId": "CP-YW-01",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01"
+    },
+    {
+      "cardId": "CP-YW-02",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01"
+    },
+    {
+      "cardId": "CP-YW-03",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01"
+    },
+    {
+      "cardId": "CP-YW-05",
+      "layer": "C",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0716",
+      "layer": "K",
+      "issues": [
+        "F3",
+        "F7"
+      ],
+      "reason": "卡属 YW-B02 文学类板，但 howTested/value 自述信息类综合、论证结构属论述类考点；迁移需同时改 v19 卡 boardId/boardName 与 content/knowledge/boards/YW-B02.json 看板序列并与 0707 建引用，跨源且属板块归属裁定，挂账待人工。",
+      "fromBatch": "K-YW-01"
+    },
+    {
+      "cardId": "P206-EXAM-0738",
+      "layer": "K",
+      "issues": [
+        "F1"
+      ],
+      "reason": "所引“2024 新高考Ⅰ卷四成语选择”与官方真题不符（2024Ⅰ卷为睡眠负债语段、第19题成语填空）；替换为 2024Ⅰ卷真题例证还是标注“模拟题（出处待核）”需先核官方原卷与备考资料出处，改法不唯一，挂账。",
+      "fromBatch": "K-YW-02"
+    },
+    {
+      "cardId": "P206-EXAM-0744",
+      "layer": "K",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“三处推断存在问题”年份卷别误标为 2020/2021 新高考，该题型实为 2017 全国卷Ⅰ/Ⅱ/Ⅲ第21题；年份与卷别需核官方原卷后统一改写，挂账待核。",
+      "fromBatch": "K-YW-03"
+    },
+    {
+      "cardId": "P206-EXAM-0751",
+      "layer": "K",
+      "issues": [
+        "F6"
+      ],
+      "reason": "logic.criterion、basisParts.keyStep/criterion、basis.keyStep、sentenceParts.judge、sentence、basis 多字段截断并丢书信格式与核对步骤；完整句须回源 P206 原文逐字核对回填，不能据残句补写，挂账待源。",
+      "fromBatch": "K-YW-03"
+    },
+    {
+      "cardId": "GK2026-YW-21",
+      "layer": "Q",
+      "issues": [
+        "F1"
+      ],
+      "reason": "卷面与题库 score=5 分，answerForm 评分语合计 6 分；错误源自 content/quiz/banks/gk2026-hb-YW.json 的 solution，属 content 题库另单，不在三源候选范围；官方评分细则待核后再定 5 分拆分。",
+      "fromBatch": "Q-YW-02"
+    },
+    {
+      "cardId": "GK2026-SW-10",
+      "layer": "Q",
+      "issues": [
+        "F2"
+      ],
+      "reason": "左图最大净光合柱序 OCR 自相矛盾且原卷图 03.png 缺失，“马尾松＞常绿阔叶林＞疏灌草丛”仅能确认属右图光饱和点；净光合三群顺序待核原卷图，暂不把未证实柱序写入判据。",
+      "fromBatch": "Q-SW-01"
+    },
+    {
+      "cardId": "GK2026-SW-22",
+      "layer": "Q",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "steps 第(3)步“与 DNA 模板链互补”方向/术语错，且原卷图 09.png 缺失、sgRNA1 结合方向需据原图复核；答案 C 以官方为准，链方向待核原图后再改。",
+      "fromBatch": "Q-SW-02"
+    },
+    {
+      "cardId": "MD-SW-10",
+      "layer": "M",
+      "issues": [
+        "F2"
+      ],
+      "reason": "模型卡 criterion 同款净光合/光饱和点柱序混用，原图 03.png 缺失待核；aliases 已先行修订，判据柱序待核后另改。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-SW-22",
+      "layer": "M",
+      "issues": [
+        "F2"
+      ],
+      "reason": "模型卡 steps[2] 同款“与转录模板链互补”方向错，图 09.png 缺失待核；aliases 已先行修订，序列推导待核原图后另改。",
+      "fromBatch": "M-SW-01"
+    },
+    {
+      "cardId": "MD-YW-21",
+      "layer": "M",
+      "issues": [
+        "F1"
+      ],
+      "reason": "answerForm 评分合计 6 分与卷面/题库 5 分矛盾，根源在 content 题库 solution，属题库另单；官方细则待核，aliases 已先行修订。",
+      "fromBatch": "M-YW-01"
+    }
+  ]
+}

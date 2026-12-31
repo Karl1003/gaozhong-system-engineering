@@ -1,0 +1,189 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "M-YY-02",
+  "subject": "英语",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "MD-YY-21",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（应用文：体育场馆活动与周边配套信息获取）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"应用文 表格计数\",\"Which team play the most games\",\"Stadium Events 逐行计数\",\"Rams 三场\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-22",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（应用文：体育场馆活动与周边配套信息获取）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"应用文 距离定位\",\"Which hotel is nearest\",\"right across the street\",\"Nearby Hotels 最近\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-23",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（应用文：体育场馆活动与周边配套信息获取）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"应用文 停车规则\",\"want to park need to do\",\"parking pass 提前下载\",\"彩色停车券 大门\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-24",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"记叙文 细节理解\",\"How does Kevin get the meaning\",\"use phone 手机查词\",\"拒绝纸质词典\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-25",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 D 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"记叙文 情感推断\",\"How did Kevin feel\",\"How can there be this many words\",\"astonished 惊讶 神态\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-26",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"记叙文 推理判断\",\"first dictionary 词典\",\"pencil marks 做标记\",\"上大学 被偷 推断\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-27",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"记叙文 主旨大意\",\"what has the author realized about learning\",\"curiosity appetite 求知欲\",\"not...but 转折\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-28",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（说明文：城市植树、异戊二烯与臭氧污染）…”，是考点描述而非学生检索词。另 pitfalls“只看到树木吸收碳就选 B”转述错误：B 项原文是 They absorb less carbon than expected（吸收的碳比预期少），并非“树木吸收碳”，须按 Q-YY-03 订正为“看到 carbon 关键词就选 B，却没核对 B 是‘吸收碳比预期少’，本题问异戊二烯→臭氧→健康的间接因果，应选 C”。",
+      "fix": "aliases 改为检索短词 [\"说明文 因果细节\",\"new study imply oaks sweetgums\",\"isoprene ozone 异戊二烯臭氧\",\"respiratory 呼吸疾病 indirectly\"]；原 knowledge 长句可保留为长尾别名。 pitfalls 改为：“看到 carbon 关键词就选 B，却没核对 B 是‘吸收碳比预期少’；本题问异戊二烯→臭氧→健康的间接因果，应选 C。”"
+    },
+    {
+      "cardId": "MD-YY-29",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（说明文：城市植树、异戊二烯与臭氧污染）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"说明文 观点推断\",\"What may Commane suggest\",\"new plantings species\",\"更换树种 而非砍树\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-30",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（说明文：城市植树、异戊二烯与臭氧污染）…”，是考点描述而非学生检索词。另 steps 语境解读与原句相悖：原句 The Parks Department is not oblivious to the issue 是“部门并非不知情”（前研究已结论树木释放异戊二烯，只是没大肆宣扬），步骤写成“对这一问题未注意”，漏处理否定词 not；短语本义 Unaware of、答案 B 正确，须按 Q-YY-03 订正。",
+      "fix": "aliases 改为检索短词 [\"说明文 词义猜测\",\"oblivious to 含义\",\"unaware of 未察觉\",\"上下文猜词 not oblivious\"]；原 knowledge 长句可保留为长尾别名。 steps 改为：“oblivious to＝unaware of（未察觉）；原句 not oblivious to 是‘并非不知情’，但题目问短语本身含义，仍选 B Unaware of；不能把 not oblivious 误读成‘未注意’。”"
+    },
+    {
+      "cardId": "MD-YY-31",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（说明文：城市植树、异戊二烯与臭氧污染）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"说明文 观点推断\",\"What would Auyeung advocate\",\"rethink car-centric lifestyle\",\"减少汽车使用\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-32",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（实验报告：主动评判艺术之美与抽象思维）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"实验报告 步骤定位\",\"beauty group asked to do\",\"actively consider and rate beauty\",\"打分 rating\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-33",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（实验报告：主动评判艺术之美与抽象思维）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"实验报告 数据比对\",\"highest score on average\",\"14% 25% 艺术爱好交互\",\"组别×有无爱好\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-34",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 D 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（实验报告：主动评判艺术之美与抽象思维）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"实验报告 实验目的\",\"Why measure emotional states\",\"exclude positive feelings 排除干扰\",\"情绪测量\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-35",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 D 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（实验报告：主动评判艺术之美与抽象思维）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"实验报告 主旨概括\",\"major finding appreciation of art\",\"abstract cognitive processes\",\"欣赏艺术促进抽象思维\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-36",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"七选五 总分总结\",\"空在段末 In short\",\"AI redefining museum\",\"总结上文总起下文\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-37",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 F 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。另 recognize/logic.signal 称“空在两段间”有误：37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 与空同段），无段落分隔；指代判据与答案 F 正确，须按 Q-YY-03 改位置描述。",
+      "fix": "aliases 改为检索短词 [\"七选五 指代衔接\",\"These digital assistants\",\"AI-powered virtual guides\",\"段中 指代回指\"]；原 knowledge 长句可保留为长尾别名。 recognize 与 logic.signal 的“空在两段间”改为“空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指）”，其余判据不变。"
+    },
+    {
+      "cardId": "MD-YY-38",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。",
+      "fix": "aliases 改为检索短词 [\"七选五 递进承接\",\"This capability\",\"timely restoration 及时修复\",\"Moreover 递进\"]；原 knowledge 长句可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-39",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 D 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。另 recognize/logic.signal 称“空在段首”有误：39 空在教育价值段第二句（主题句之后、For instance 之前），属段中；总述—例证判据与答案 D 正确，须按 Q-YY-03 订正。",
+      "fix": "aliases 改为检索短词 [\"七选五 例证承接\",\"For instance 举例\",\"tailors learning experiences\",\"段中 总述与例证\"]；原 knowledge 长句可保留为长尾别名。 recognize 与 logic.signal 的“空在段首”改为“空在段中（主题句之后、For instance 例证之前）”，其余判据不变。"
+    },
+    {
+      "cardId": "MD-YY-40",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，knowledge/toolName/typeCardId/compositeIds 与同题 Q 卡一致（CP-YY-01/04 引用与题号均对），三句判据成立。但 aliases 仅 1 条且整句复制 knowledge 长句“阅读理解（七选五：说明文语篇衔接与逻辑）…”，是考点描述而非学生检索词。另 recognize/logic.signal 称“空在段末”有误：40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前），其后仍有同段句子；privacy 呼应与答案 B 正确，须按 Q-YY-04 订正。",
+      "fix": "aliases 改为检索短词 [\"七选五 前后呼应\",\"privacy information\",\"protect visitors information\",\"提出问题 制定对策\"]；原 knowledge 长句可保留为长尾别名。 recognize 与 logic.signal 的“空在段末”改为“空在段中两句之间（前文公平算法，后文严格政策保护访客信息）”，其余判据不变。"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "K-SW-07",
+  "reviewer": "数学真题审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "P206-EXAM-0116",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：自然状态交配并产生可育后代，骡不育故马驴非同一物种。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0117",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：先确认受精卵发育起点，再看体细胞是否含两个染色体组。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0118",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "卡名「什么观点」是设问碎片、无概念名，学生无法检索；logic.candidate、sentenceParts.recognize 也把它当考法名。正文实为达尔文进化论核心观点与思想史意义。",
+      "fix": "卡名改为「达尔文进化论的核心观点（共同祖先与自然选择）」；logic.candidate、sentenceParts.recognize、顶层 sentence 首句中的「什么观点」同步替换为该名；howTested 与 steps 内容保留。"
+    },
+    {
+      "cardId": "P206-EXAM-0119",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：假说须可检验并作预测，演绎预测测交，实验比对属验证。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0120",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：同一核素半衰期固定、不受环境影响，每过一个减半。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0121",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：花蕾期对母本去雄，去雄后套袋、授粉后再套袋。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0122",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：地理隔离是空间基因交流中断，生殖隔离才标志新物种。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0123",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "boundary 无条件称子一代「表现一致」，缺纯合亲本杂交限定；教材原文为纯合亲本杂交 F1 总是高茎，一般杂交 F1 可分离（如 Aa×aa）。",
+      "fix": "boundary、basisParts.boundary、contrasts[0].text、sentenceParts.judge/exclude、顶层 sentence 对应句改为：「在孟德尔纯合亲本杂交实验中，子一代（F1）是亲本杂交产生的第一代、表现一致（均为显性性状），子二代（F2）由 F1 自交产生并出现性状分离；一般杂交中 F1 是否一致取决于亲本基因型，如 Aa×aa 的 F1 即出现 1∶1 分离。」"
+    },
+    {
+      "cardId": "P206-EXAM-0124",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "boundary 称子二代「由子一代自交产生」，与同卡 steps[0]「自交（或相互交配）」及动物杂交实际不一致；雌雄异体生物 F2 多由 F1 相互交配产生。",
+      "fix": "boundary、basisParts.boundary、contrasts[0].text、sentenceParts.judge/exclude、顶层 sentence 对应句中「子二代由子一代自交产生」改为「子二代通常由子一代自交产生（动物等雌雄异体生物为 F1 相互交配）」；测交后代对比与比例内容保留。"
+    },
+    {
+      "cardId": "P206-EXAM-0125",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：两对基因位于非同源染色体时逐对独立分离、自由组合。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0126",
+      "verdict": "需修改",
+      "issues": [
+        "F1"
+      ],
+      "note": "异花传粉定义窄化为「不同植株的花之间」，与教材原文「两朵花之间的传粉过程叫作异花传粉」不符：同一植株不同花（如玉米雌雄花）之间传粉也属异花传粉；自花传粉教材限定同一朵花，卡写「同一朵花或同一植株」偏宽，混淆传粉方式与遗传上的自交。",
+      "fix": "boundary 改为：「自花传粉是两性花的花粉落到同一朵花的雌蕊柱头上；异花传粉是两朵花之间的传粉（花粉来自另一朵花，可来自同一植株的不同花，如玉米雌雄同株的雄花与雌花，也可来自不同植株），判断看花粉来自同一朵花还是另一朵花，而非是否同一植株；同一植株不同花之间传粉属异花传粉，但遗传上相当于自交。」howTested、steps[0]、logic.criterion、basisParts.criterion/keyStep、think、顶层 sentence 及 sentenceParts.judge/exclude、contrasts[0].text 中「花粉来自另一植株/不同植株」同步改为「花粉来自另一朵花（豌豆人工杂交中另一朵花来自另一植株）」；可注明隔离题库「另一植株」是豌豆杂交语境的简化答题口径，并非教材定义。"
+    },
+    {
+      "cardId": "P206-EXAM-0127",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：杂种后代同时出现显隐性状是现象，等位基因分离是基因层面。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0128",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：斑驴兽为斑马×驴杂种且不育，是生殖隔离的具体实例。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0129",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：F1显现的亲本性状为显性，显性不等于常见或有利。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0130",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：杂合子成对遗传因子不同，可用自交或测交后代验证。",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0131",
+      "verdict": "需修改",
+      "issues": [
+        "F1"
+      ],
+      "note": "boundary 称「初级卵母细胞是减数第一次分裂开始前的细胞」时期错误：卵原细胞染色体复制后即成为初级卵母细胞，它处于减数第一次分裂（前期至末期），经减Ⅰ不均等分裂形成次级卵母细胞与第一极体（教材原文）。",
+      "fix": "boundary、basisParts.boundary、contrasts[0].text、顶层 sentence 及 sentenceParts.judge/exclude、logic.boundary 改为：「卵原细胞经染色体复制后成为初级卵母细胞，初级卵母细胞处于减数第一次分裂（前期至末期）、含同源染色体；经减数第一次分裂不均等分裂形成较大的次级卵母细胞和较小的第一极体，次级卵母细胞处于减数第二次分裂、无同源染色体。」"
+    },
+    {
+      "cardId": "P206-EXAM-0132",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：不能自然交配或后代不育即生殖隔离，是新物种形成标志。",
+      "fix": ""
+    }
+  ]
+}

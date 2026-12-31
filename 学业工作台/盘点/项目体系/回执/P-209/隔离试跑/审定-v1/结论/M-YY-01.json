@@ -1,0 +1,189 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "M-YY-01",
+  "subject": "英语",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "MD-YY-01",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 人物身份判断\",\"Who is the man\",\"入职接待 办门禁卡 参观\",\"听力场景 职业推断\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-02",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 地点场景判断\",\"Where does the conversation take place\",\"restaurant 餐厅 roast beef chef\",\"场景词 吃不下\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-03",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 主旨大意\",\"What are the speakers talking about\",\"报纸照片 fishermen photographer\",\"共同话题\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-04",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 建议推断\",\"What does the woman suggest\",\"almost midnight long drive\",\"go to sleep 睡觉\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-05",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第一节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 通话目的\",\"Why does Sarah make the call\",\"stuck on highway 改期\",\"postpone meeting 推迟会议\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-06",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 比较信息\",\"different from London\",\"relaxing manageable 持续压力\",\"unlike 比较点\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-07",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 原因定位\",\"Why did Lisa originally come\",\"three-month project law firm\",\"originally 最初原因\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-08",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 数字计算\",\"total budget 总预算\",\"twenty people 30 pounds\",\"20×30=600 乘法\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-09",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 细节定位 场合\",\"What occasion\",\"honor a staff member retiring\",\"退休表彰 晚宴\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-10",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 行动预测\",\"What is the woman going to do\",\"email detailed menu\",\"I am on it 发菜单\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-11",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 职业判断\",\"What does Jenny do\",\"pop star singer 歌声\",\"AI voice 歌手\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-12",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 观点态度\",\"How does the woman feel\",\"attractive new business model\",\"positive 积极评价\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-13",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 下一步动作\",\"What will the man do next\",\"Now let us play greatest hits\",\"播放歌曲\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-14",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 细节定位 发源地\",\"What does Evans say about Babylonia\",\"originated in cooking\",\"食材原产地 蔬菜家畜\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-15",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 最初看法\",\"What did people initially think\",\"known since 1920s medical texts\",\"initially thought 医学文献\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-16",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 同义转述\",\"What do we know about Bottéro\",\"confirmed about food\",\"prove Hussey correct 证实观点\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-17",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 实验规则 着装\",\"What must the students wear\",\"safety glasses at all times\",\"protective glasses 护目镜\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-18",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 A 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 应急处理\",\"chemical container knocked over\",\"Tell me immediately\",\"报告老师 清理\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-19",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 C 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 目的推断\",\"Why switch roles\",\"ensure everyone gets practice\",\"轮流练习 交换角色\"]；原节名可保留为长尾别名。"
+    },
+    {
+      "cardId": "MD-YY-20",
+      "verdict": "需修改",
+      "issues": [
+        "F6"
+      ],
+      "note": "答案 B 与题库一致，toolName/typeCardId 与同题 Q 卡一致，三句判据与排除句成立（排除句为通用工具排除，偏模板但不误导）；M 的 knowledge 已补全右括号，优于 Q 源截断（Q 卡截断已在 Q-YY 挂账）。但 aliases 仅 1 条且为残缺节名“听力理解（第二节”，是考点路径而非学生检索词，缺题型/题干短词。",
+      "fix": "aliases 改为检索短词 [\"听力 实验规则 提前完成\",\"What to do if finish early\",\"do not start new experiment\",\"clean workspace thoroughly 清理工作台\"]；原节名可保留为长尾别名。"
+    }
+  ]
+}

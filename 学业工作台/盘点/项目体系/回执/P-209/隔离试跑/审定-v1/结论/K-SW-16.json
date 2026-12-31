@@ -1,0 +1,15 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "K-SW-16",
+  "reviewer": "数学真题审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "P206-EXAM-0266",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：细胞内全部化学反应总称，含合成与分解。",
+      "fix": ""
+    }
+  ]
+}

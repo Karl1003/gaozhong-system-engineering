@@ -1,0 +1,126 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "K-SW-11",
+  "subject": "生物",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "P206-EXAM-0184",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：攻击自身、免疫自稳失调，与过敏边界清楚",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0185",
+      "verdict": "需修改",
+      "issues": [
+        "F7"
+      ],
+      "note": "方法正文正确（HIV主要侵染辅助性T细胞、体液与细胞免疫同时受损、后天获得，对先天性），但依据不闭合：basis.note自述所引“清单教材定义句”实为先天性免疫缺陷病（重症联合免疫缺陷病SCID）定义，sourceName却标为获得性免疫缺陷病原文。",
+      "fix": "回源SW-GN-180：把SCID/先天性免疫缺陷病定义句移至“先天性免疫缺陷病”卡；本卡basis.sourceName/note改引选必1第4章第3节“获得性免疫缺陷病（如艾滋病）”及HIV侵染辅助性T细胞原文（教材：先天性如重症联合免疫缺陷病，获得性如艾滋病）；源数据错位转content/P-402 owner，判据与边界正文保留。"
+    },
+    {
+      "cardId": "P206-EXAM-0186",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：人工合成且类似植物激素，对植物激素区分准确",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0187",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：赤霉素促伸长萌发与果实发育，恶苗病源于赤霉菌",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0188",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：过敏原是抗原子集，包含关系正确",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0189",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：再次接触、组胺、抗体吸附细胞，过敏机制完整",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0190",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：静息K+外流内负外正、动作Na+内流",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0191",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：非条件反射生来具有、低级中枢，对条件反射清楚",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0192",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：前两道防线非特异；吞噬细胞呈递属特异，pitfall准",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0193",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：鸦片海洛因属毒品，吗啡两重属性与教材一致",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0194",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：超数排卵用促性腺激素、靶卵巢，对同期发情",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0195",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：表3-2水收支（70kg、四去路）与教材一致",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0196",
+      "verdict": "需修改",
+      "issues": [
+        "F2",
+        "F5"
+      ],
+      "note": "信号“原理—措施”是通用表头碎片、无应用题面信息，过宽且占位（F2/F5）；logic.criterion与think/SP.judge只保留步骤1“读案例明目标”，漏掉核心落点“把做法对到自生/循环/协调/整体四原理”及生态经济社会效益评价（steps[1][2]）；basis.keyStep空、来源仅Wikipedia单源。边界（对生态农业）成立。",
+      "fix": "signal/recognize改为真实情境：“看到桑基鱼塘、矿区或湿地修复、沼气池等生态工程流程图，问遵循的生态学原理或方案合理性”；criterion与keyStep补全为“读流程明确问题目标→把措施对到自生、循环、协调、整体四原理→兼顾生态/经济/社会效益与环境承载力”，同步think、sentenceParts.judge与顶层sentence；source换选必2第4章第3节生态工程（教材表述“整体、协调、循环、自生”）。"
+    },
+    {
+      "cardId": "P206-EXAM-0197",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：密度制约含食物、天敌、传染病，例子正确",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0198",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：抵抗力与恢复力负相关，冻原二者皆低例外准确",
+      "fix": ""
+    },
+    {
+      "cardId": "P206-EXAM-0199",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：抵抗力稳定性定义与自我调节基础，边界清楚",
+      "fix": ""
+    }
+  ]
+}

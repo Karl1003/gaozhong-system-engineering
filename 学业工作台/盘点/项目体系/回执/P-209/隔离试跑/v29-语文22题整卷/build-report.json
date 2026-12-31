@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-31",
+  "questions": 22,
+  "objectiveCount": 10,
+  "subjectiveCount": 12,
+  "singleCount": 9,
+  "duanjuCount": 1,
+  "shortCount": 11,
+  "essayCount": 1,
+  "totalScore": 150,
+  "objectiveScore": 30,
+  "subjectiveScore": 120,
+  "materialGroups": 5,
+  "methodCards": 22,
+  "rubricCount": 43,
+  "packBytes": 230748,
+  "packSha256": "4b9d1ea320756d4154dd2f0db9c14c686eb911c58ae9056ac0ae599eda46e209",
+  "sources": {
+    "questionsPath": "盘点/项目体系/回执/P-209/隔离试跑/v16-语文22题整卷闭环/questions.json",
+    "questionsSha256": "ae647e93fd8e0d6b36adbcf6013f8032e7d3d3404da08dc03a0b12c9225c4440",
+    "sourceHtmlSha256": "0d391224013f6860a4b6354ee0b02c4eda5f83fe7f5f0bf991ecf15d5dee156f",
+    "methodPath": "盘点/项目体系/回执/P-209/隔离试跑/v16-语文22题整卷闭环/data/method-cards-yw.json",
+    "methodSha256": "58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416",
+    "judgmentPath": "盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+    "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+    "modelsPath": "盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json",
+    "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+  }
+}

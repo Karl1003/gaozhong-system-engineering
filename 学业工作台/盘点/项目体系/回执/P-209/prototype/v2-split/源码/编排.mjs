@@ -10,7 +10,7 @@ import { renderClientScript } from './浏览器/组合.mjs';
 import { renderDocument } from './模板/文档.mjs';
 import { buildQualityReview, renderQualityReview } from '../quality-review.mjs';
 import { levelOf, summarizeEssence, summarizeLectures, LEVEL_QUIZ } from '../essence.mjs';
-import { loadJudgment, loadPhysicsJudgment, loadChemistryJudgment, loadBiologyJudgment, loadEnglishJudgment } from './应试/判断.mjs';
+import { loadJudgment, loadPhysicsJudgment, loadChemistryJudgment, loadBiologyJudgment, loadEnglishJudgment, loadChineseJudgment } from './应试/判断.mjs';
 
 const EXAM_SOURCE = '盘点/项目体系/回执/P-209/隔离试跑/v8-数学19题整卷/questions.json';
 
@@ -20,6 +20,7 @@ function paperIdOf(pack) {
   if (pack.subject === 'HX' || pack.subjectName === '化学') return 'HX';
   if (pack.subject === 'SW' || pack.subjectName === '生物') return 'SW';
   if (pack.subject === 'YY' || pack.subjectName === '英语') return 'YY';
+  if (pack.subject === 'YW' || pack.subjectName === '语文') return 'YW';
   return 'SX';
 }
 
@@ -155,6 +156,19 @@ async function loadExamModule(workspace) {
         materialGroupCount: loaded[4].materialGroupCount || 0,
         checks: Object.keys(loaded[4].checks || {}).length,
         sourceHashes: loaded[4].sourceHashes || {}
+      } : null,
+      chinese: loaded[5] ? {
+        source: loaded[5].source,
+        questionCount: loaded[5].questionCount,
+        objectiveCount: loaded[5].objectiveCount,
+        subjectiveCount: loaded[5].subjectiveCount,
+        objectiveScore: loaded[5].objectiveScore,
+        subjectiveScore: loaded[5].subjectiveScore,
+        totalScore: loaded[5].totalScore,
+        methodCardCount: loaded[5].methodCardCount || 0,
+        materialGroupCount: loaded[5].materialGroupCount || 0,
+        checks: Object.keys(loaded[5].checks || {}).length,
+        sourceHashes: loaded[5].sourceHashes || {}
       } : null
     };
   };
@@ -195,14 +209,15 @@ async function loadExamModule(workspace) {
     const chemistryJudgment = loadChemistryJudgment(workspace, packs[2]);
     const biologyJudgment = loadBiologyJudgment(workspace, packs[3]);
     const englishJudgment = loadEnglishJudgment(workspace, packs[4]);
-    const judgments = [judgment, physicsJudgment, chemistryJudgment, biologyJudgment, englishJudgment];
+    const chineseJudgment = loadChineseJudgment(workspace, packs[5]);
+    const judgments = [judgment, physicsJudgment, chemistryJudgment, biologyJudgment, englishJudgment, chineseJudgment];
     const clientHtml = renderExamClient({
       packs: packs.map((pack, index) => ({ pack, judgment: judgments[index] || judgment })),
       grade: gradeModule,
       storage: storageModule
     });
     const cardHtml = renderExamCard({ packs });
-    return { enabled: true, ok: true, reason: '', cardHtml, clientHtml, css, judgment, physicsJudgment, chemistryJudgment, biologyJudgment, englishJudgment, report: makeReport(true, '', packs) };
+    return { enabled: true, ok: true, reason: '', cardHtml, clientHtml, css, judgment, physicsJudgment, chemistryJudgment, biologyJudgment, englishJudgment, chineseJudgment, report: makeReport(true, '', packs) };
   } catch (error) {
     return degraded('M4 渲染异常：' + error.message, packs);
   }
@@ -227,6 +242,7 @@ export async function buildPreview(metaUrl) {
   const chemistryJudgmentReport = summarizeJudgment(examPatch.chemistryJudgment);
   const biologyJudgmentReport = summarizeJudgment(examPatch.biologyJudgment);
   const englishJudgmentReport = summarizeJudgment(examPatch.englishJudgment);
+  const chineseJudgmentReport = summarizeJudgment(examPatch.chineseJudgment);
   const cssPage = renderPageStyles() + (examPatch.css || '');
   const js = renderClientScript(LEVEL_QUIZ) + (examPatch.clientHtml || '');
   const context = {
@@ -251,6 +267,7 @@ export async function buildPreview(metaUrl) {
     chemistryJudgmentReport,
     biologyJudgmentReport,
     englishJudgmentReport,
+    chineseJudgmentReport,
     examCardHtml: examPatch.cardHtml || ''
   };
   const html = renderDocument(context);

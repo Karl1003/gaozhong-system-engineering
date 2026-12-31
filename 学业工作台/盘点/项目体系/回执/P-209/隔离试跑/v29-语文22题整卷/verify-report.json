@@ -1,0 +1,169 @@
+{
+  "schema": "p209-chinese-v29-verify/v1",
+  "ok": true,
+  "total": 32,
+  "passed": 32,
+  "failed": [],
+  "assertions": [
+    {
+      "name": "pack-schema",
+      "ok": true,
+      "detail": "p209-chinese-exam-pack/v1"
+    },
+    {
+      "name": "pack-counts",
+      "ok": true,
+      "detail": "22/10/12"
+    },
+    {
+      "name": "pack-scores",
+      "ok": true,
+      "detail": "150=30+120"
+    },
+    {
+      "name": "time-150min",
+      "ok": true,
+      "detail": "9000"
+    },
+    {
+      "name": "id-sequence",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "modes",
+      "ok": true,
+      "detail": "9/1/11/1"
+    },
+    {
+      "name": "sections",
+      "ok": true,
+      "detail": "{\"info-reading\":[5,19],\"literary-reading\":[4,20],\"classical-reading\":[5,20],\"poetry\":[3,15],\"language\":[4,16],\"writing\":[1,60]}"
+    },
+    {
+      "name": "section-modes",
+      "ok": true,
+      "detail": "Q10 multi-exact / Q22 essay"
+    },
+    {
+      "name": "answers-ready",
+      "ok": true,
+      "detail": "22 ready"
+    },
+    {
+      "name": "stems-cleaned",
+      "ok": true,
+      "detail": "display stems cleaned"
+    },
+    {
+      "name": "single-options",
+      "ok": true,
+      "detail": "9 single options"
+    },
+    {
+      "name": "duanju-options",
+      "ok": true,
+      "detail": "Q10 A—H / BEH"
+    },
+    {
+      "name": "material-groups-5",
+      "ok": true,
+      "detail": "信息类文本阅读（第 1—5 题） | 文学类文本阅读（第 6—9 题） | 文言文阅读（第 10—14 题） | 古代诗歌阅读（第 15—17 题） | 语言文字运用（第 18—21 题）"
+    },
+    {
+      "name": "material-covers-21",
+      "ok": true,
+      "detail": "21 grouped / essay ungrouped"
+    },
+    {
+      "name": "material-first-5",
+      "ok": true,
+      "detail": "one materialFirst per group"
+    },
+    {
+      "name": "material-sizes",
+      "ok": true,
+      "detail": "5,4,5,3,4"
+    },
+    {
+      "name": "rubrics-43",
+      "ok": true,
+      "detail": "12 subjective / 43 lines"
+    },
+    {
+      "name": "essay-rubric",
+      "ok": true,
+      "detail": "Q22"
+    },
+    {
+      "name": "method-cards-22",
+      "ok": true,
+      "detail": "22 method cards"
+    },
+    {
+      "name": "no-external-url",
+      "ok": true,
+      "detail": "no http(s) url in pack"
+    },
+    {
+      "name": "report-hash",
+      "ok": true,
+      "detail": "4b9d1ea320756d4154dd2f0db9c14c686eb911c58ae9056ac0ae599eda46e209"
+    },
+    {
+      "name": "source-audit",
+      "ok": true,
+      "detail": "audit"
+    },
+    {
+      "name": "judgment-22",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "judgment-type-7",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "judgment-composite-6",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "judgment-draft",
+      "ok": true,
+      "detail": "all draft"
+    },
+    {
+      "name": "models-22",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "grade-full-objective-30",
+      "ok": true,
+      "detail": "{\"score\":30,\"correct\":10,\"subjectiveMax\":120}"
+    },
+    {
+      "name": "grade-wrong-and-blank",
+      "ok": true,
+      "detail": "{\"score\":18,\"wrong\":[\"GK2026-YW-01\",\"GK2026-YW-10\",\"GK2026-YW-19\"],\"blank\":[\"GK2026-YW-15\"]}"
+    },
+    {
+      "name": "grade-duanju-exact",
+      "ok": true,
+      "detail": "Q10 exact set"
+    },
+    {
+      "name": "grade-self-eval-no-auto",
+      "ok": true,
+      "detail": "self-eval"
+    },
+    {
+      "name": "storage-roundtrip",
+      "ok": true,
+      "detail": "p209-v29-chinese-probe"
+    }
+  ]
+}

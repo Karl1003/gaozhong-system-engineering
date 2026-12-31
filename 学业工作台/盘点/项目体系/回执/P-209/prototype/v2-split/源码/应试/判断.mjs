@@ -55,6 +55,14 @@ const SUBJECTS = Object.freeze({
     types: 7,
     composites: 6,
     requireAllDraft: true
+  },
+  chinese: {
+    code: 'YW',
+    name: '语文',
+    judgment: { relPath: JUDGMENT_REL_PATH, sha: EXPECTED_JUDGMENT_SHA256, schema: EXPECTED_JUDGMENT_SCHEMA, version: EXPECTED_JUDGMENT_VERSION, label: '语文' },
+    types: 7,
+    composites: 6,
+    requireAllDraft: true
   }
 });
 
@@ -356,4 +364,8 @@ export function loadBiologyJudgment(workspace, pack) {
 
 export function loadEnglishJudgment(workspace, pack) {
   return loadSubjectJudgment(workspace, pack, SUBJECTS.english);
+}
+
+export function loadChineseJudgment(workspace, pack) {
+  return loadSubjectJudgment(workspace, pack, SUBJECTS.chinese);
 }

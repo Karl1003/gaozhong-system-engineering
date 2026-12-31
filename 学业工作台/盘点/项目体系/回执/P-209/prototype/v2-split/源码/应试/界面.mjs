@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.12';
+export const EXAM_VERSION = 'v2split-exam-v1.13';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -176,6 +176,7 @@ function paperIdOf(pack) {
   if (pack.subject === 'HX' || pack.subjectName === '化学') return 'HX';
   if (pack.subject === 'SW' || pack.subjectName === '生物') return 'SW';
   if (pack.subject === 'YY' || pack.subjectName === '英语') return 'YY';
+  if (pack.subject === 'YW' || pack.subjectName === '语文') return 'YW';
   return 'SX';
 }
 
@@ -232,6 +233,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
   const JUDGMENT_MODELS = (JUDGMENT && JUDGMENT.models) || {};
   const MODE_LABEL = {
     'single-exact': '单选 · 自动判',
+    'multi-exact': '断句多选 · 全对才得分',
     'multi-partial-v1': '多选 · 部分得分',
     'fill-normalized': '填空 · 归一化匹配',
     'self-eval': '主观 · 只自评'
@@ -357,7 +359,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
   function collectAnswers(scope) {
     const out = {};
     for (const item of QUESTIONS) {
-      if (item.scoringMode === 'single-exact' || item.scoringMode === 'multi-partial-v1') {
+      if (item.scoringMode === 'single-exact' || item.scoringMode === 'multi-exact' || item.scoringMode === 'multi-partial-v1') {
         const picked = qa('input[data-input-qid="' + item.id + '"]:checked', scope).map((el) => el.value).join('');
         out[item.id] = picked;
       } else {
@@ -377,6 +379,14 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       return '<div class="p2ex-opts">' + (item.options || []).map((opt) => {
         const checked = value.toUpperCase() === String(opt.key).toUpperCase() ? ' checked' : '';
         return '<label><input type="radio" name="' + group + '" data-input-qid="' + esc(item.id) + '" value="' + esc(opt.key) + '"' + checked + '><span>' + esc(opt.key) + '. ' + rich(opt.text) + '</span></label>';
+      }).join('') + '</div>';
+    }
+    if (item.scoringMode === 'multi-exact') {
+      const picked = value.toUpperCase();
+      const hint = item.kind === 'duanju' ? '<p class="p2ex-note">从 A—H 中选出三处断句位置；多选、少选、错选均 0 分。</p>' : '';
+      return hint + '<div class="p2ex-opts">' + (item.options || []).map((opt) => {
+        const checked = picked.includes(String(opt.key).toUpperCase()) ? ' checked' : '';
+        return '<label><input type="checkbox" name="' + group + '" data-input-qid="' + esc(item.id) + '" value="' + esc(opt.key) + '"' + checked + '><span>' + esc(opt.key) + ' · ' + rich(opt.text) + '</span></label>';
       }).join('') + '</div>';
     }
     if (item.scoringMode === 'multi-partial-v1') {

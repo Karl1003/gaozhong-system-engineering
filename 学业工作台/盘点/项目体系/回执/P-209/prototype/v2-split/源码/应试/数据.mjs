@@ -14,6 +14,15 @@ export const BIOLOGY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试
 export const EXPECTED_BIOLOGY_SHA256 = 'b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d';
 export const ENGLISH_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v28-英语67题整卷/data/english-exam-pack.json';
 export const EXPECTED_ENGLISH_SHA256 = '6f86abe58368e395c6cfd1df5f8703778d8c54d1e154403587cde41995b488b2';
+export const CHINESE_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v29-语文22题整卷/data/chinese-exam-pack.json';
+export const EXPECTED_CHINESE_SHA256 = '4b9d1ea320756d4154dd2f0db9c14c686eb911c58ae9056ac0ae599eda46e209';
+export const EXPECTED_CHINESE_AUDIT = Object.freeze({
+  questionsSha256: 'ae647e93fd8e0d6b36adbcf6013f8032e7d3d3404da08dc03a0b12c9225c4440',
+  sourceHtmlSha256: '0d391224013f6860a4b6354ee0b02c4eda5f83fe7f5f0bf991ecf15d5dee156f',
+  methodSha256: '58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416',
+  judgmentSha256: '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783',
+  modelsSha256: '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9'
+});
 export const EXPECTED_ENGLISH_AUDIT = Object.freeze({
   questionsSha256: '41768ccdf4dc6bf4786bf15089c94e495bebeb023ecc89f1dc706eac8b34f0f5',
   sourceHtmlSha256: 'ce02b256602e9cbc4c3c047e9318a25b60a0793573f58211a0ece57b0a7823da',
@@ -112,6 +121,23 @@ const EXPECTED_ENGLISH = Object.freeze({
   materialGroups: 27,
   methodCards: 67,
   rubricCount: 8
+});
+
+const EXPECTED_CHINESE = Object.freeze({
+  questions: 22,
+  totalScore: 150,
+  objectiveScore: 30,
+  subjectiveScore: 120,
+  objectiveCount: 10,
+  subjectiveCount: 12,
+  singleCount: 9,
+  duanjuCount: 1,
+  shortCount: 11,
+  essayCount: 1,
+  timeLimitSeconds: 9000,
+  materialGroups: 5,
+  methodCards: 22,
+  rubricCount: 43
 });
 
 function readJsonFile(absPath) {
@@ -588,16 +614,135 @@ export function loadEnglishPack(workspace) {
   };
 }
 
+function validateChinesePack(raw, digest, questions) {
+  const methods = raw && raw.methodCards && typeof raw.methodCards === 'object' && !Array.isArray(raw.methodCards) ? raw.methodCards : {};
+  const cards = Object.values(methods);
+  const groups = raw && Array.isArray(raw.materialGroups) ? raw.materialGroups : [];
+  const objective = questions.filter((item) => item && item.scoringMode !== 'self-eval');
+  const subjective = questions.filter((item) => item && item.scoringMode === 'self-eval');
+  const single = questions.filter((item) => item.scoringMode === 'single-exact');
+  const duanju = questions.filter((item) => item.scoringMode === 'multi-exact');
+  const short = subjective.filter((item) => item.kind === 'short');
+  const essay = subjective.filter((item) => item.kind === 'essay');
+  const audit = raw && raw.sourceAudit && typeof raw.sourceAudit === 'object' ? raw.sourceAudit : {};
+  const byN = new Map(questions.map((item) => [item.n, item]));
+  const sectionExpect = { 'info-reading': [5, 19], 'literary-reading': [4, 20], 'classical-reading': [5, 20], poetry: [3, 15], language: [4, 16], writing: [1, 60] };
+  const sectionOk = Object.entries(sectionExpect).every(([section, [count, score]]) => {
+    const list = questions.filter((item) => item.section === section);
+    return list.length === count && Math.abs(list.reduce((sum, item) => sum + item.maxScore, 0) - score) < 1e-9;
+  });
+  const expectedRubrics = { 'GK2026-YW-04': 3, 'GK2026-YW-05': 3, 'GK2026-YW-08': 3, 'GK2026-YW-09': 4, 'GK2026-YW-13': 4, 'GK2026-YW-14': 3, 'GK2026-YW-16': 3, 'GK2026-YW-17': 4, 'GK2026-YW-18': 4, 'GK2026-YW-20': 4, 'GK2026-YW-21': 4, 'GK2026-YW-22': 4 };
+  const rubricTotal = questions.reduce((sum, item) => sum + (Array.isArray(item.rubric) ? item.rubric.length : 0), 0);
+  const groupByQuestion = new Map();
+  let duplicateGroupQuestion = false;
+  for (const group of groups) {
+    for (const id of (Array.isArray(group.questionIds) ? group.questionIds : [])) {
+      if (groupByQuestion.has(id)) duplicateGroupQuestion = true;
+      groupByQuestion.set(id, group);
+    }
+  }
+  const materialOk = groups.length === EXPECTED_CHINESE.materialGroups && !duplicateGroupQuestion && groups.every((group) => group.id && group.label && String(group.passage || '').length >= 60 && Array.isArray(group.questionIds) && group.questionIds.length >= 1) && questions.filter((item) => item.kind !== 'essay').every((item) => {
+    const group = groupByQuestion.get(item.id);
+    return group && item.passageGroup === group.id && item.sourcePassage === group.passage && Boolean(item.materialFirst) === (group.questionIds[0] === item.id);
+  }) && questions.filter((item) => item.kind === 'essay').every((item) => item.passageGroup === '' && item.materialFirst === false) && questions.filter((item) => item.materialFirst).length === EXPECTED_CHINESE.materialGroups;
+  const checks = {
+    schema: raw.schema === 'p209-chinese-exam-pack/v1',
+    questionCount22: questions.length === EXPECTED_CHINESE.questions && raw.questionCount === EXPECTED_CHINESE.questions,
+    score150: raw.totalScore === EXPECTED_CHINESE.totalScore && raw.objectiveScore === EXPECTED_CHINESE.objectiveScore && raw.subjectiveScore === EXPECTED_CHINESE.subjectiveScore,
+    objective10: objective.length === EXPECTED_CHINESE.objectiveCount && raw.objectiveCount === EXPECTED_CHINESE.objectiveCount,
+    subjective12: subjective.length === EXPECTED_CHINESE.subjectiveCount && raw.subjectiveCount === EXPECTED_CHINESE.subjectiveCount,
+    modes: single.length === EXPECTED_CHINESE.singleCount && duanju.length === EXPECTED_CHINESE.duanjuCount && short.length === EXPECTED_CHINESE.shortCount && essay.length === EXPECTED_CHINESE.essayCount && raw.singleCount === EXPECTED_CHINESE.singleCount && raw.duanjuCount === EXPECTED_CHINESE.duanjuCount && raw.shortCount === EXPECTED_CHINESE.shortCount && raw.essayCount === EXPECTED_CHINESE.essayCount && objective.every((item) => item.scoringMode === 'single-exact' || item.scoringMode === 'multi-exact') && subjective.every((item) => item.scoringMode === 'self-eval'),
+    idSequence: questions.every((item, index) => item.id === 'GK2026-YW-' + String(index + 1).padStart(2, '0') && item.n === index + 1),
+    answersReady: questions.every((item) => item.quality !== '待核' && item.hasAnswer === true && item.hasSolution === true && String(item.answer || '').length > 0 && String(item.solution || '').length > 20),
+    timeLimit150: raw.timeLimitSeconds === EXPECTED_CHINESE.timeLimitSeconds,
+    sections: sectionOk,
+    optionsReady: single.every((item) => Array.isArray(item.options) && item.options.length === 4 && item.options.map((opt) => opt.key).join('') === 'ABCD' && item.options.every((opt) => String(opt.text || '').trim().length > 0)) && byN.get(10).options.length === 8 && byN.get(10).options.map((opt) => opt.key).join('') === 'ABCDEFGH',
+    duanjuSemantics: byN.get(10).kind === 'duanju' && byN.get(10).scoringMode === 'multi-exact' && byN.get(10).answer.replace(/[^A-Z]/g, '') === 'BEH' && (byN.get(10).acceptedLetters || []).join('') === 'BEH',
+    rubrics: subjective.every((item) => Array.isArray(item.rubric) && item.rubric.length >= 2 && item.rubric.every((line) => typeof line === 'string' && line.length >= 8)) && objective.every((item) => Array.isArray(item.rubric) && item.rubric.length === 0) && rubricTotal === EXPECTED_CHINESE.rubricCount && Object.entries(expectedRubrics).every(([id, count]) => {
+      const target = questions.find((item) => item.id === id);
+      return target && target.rubric.length === count;
+    }) && byN.get(22).kind === 'essay',
+    materialGroups: materialOk && raw.materialGroupCount === EXPECTED_CHINESE.materialGroups,
+    methodCards22: cards.length === EXPECTED_CHINESE.methodCards && Object.keys(methods).length === EXPECTED_CHINESE.methodCards && questions.every((item) => {
+      const card = methods[item.id];
+      return card && card.questionId === item.id && card.id === item.methodCardId && card.reviewStatus === 'draft' && Array.isArray(card.firstLook) && card.firstLook.length >= 2 && Array.isArray(card.toolChoices) && card.toolChoices.length === 4 && card.toolChoices.filter((choice) => choice.correct).length === 1 && Array.isArray(card.thinking) && card.thinking.length >= 3 && Array.isArray(card.pitfalls) && card.pitfalls.length >= 1 && card.answer && card.answer.form && card.answer.check;
+    }),
+    noExternalUrl: !/https?:\/\//.test(JSON.stringify(raw)),
+    sourceHash: digest === EXPECTED_CHINESE_SHA256,
+    sourceAudit: audit.questionsSha256 === EXPECTED_CHINESE_AUDIT.questionsSha256 && audit.sourceHtmlSha256 === EXPECTED_CHINESE_AUDIT.sourceHtmlSha256 && audit.methodSha256 === EXPECTED_CHINESE_AUDIT.methodSha256 && audit.judgmentSha256 === EXPECTED_CHINESE_AUDIT.judgmentSha256 && audit.modelsSha256 === EXPECTED_CHINESE_AUDIT.modelsSha256
+  };
+  return { cards, checks };
+}
+
+export function loadChinesePack(workspace) {
+  const examFile = readJsonFile(path.join(workspace, CHINESE_EXAM_REL_PATH));
+  if (!examFile.ok) {
+    const reason = examFile.missing
+      ? 'M1 找不到 v29 语文整卷数据：' + CHINESE_EXAM_REL_PATH
+      : 'M1 解析 v29 语文整卷数据失败：' + examFile.error.message;
+    return { ok: false, reason, source: CHINESE_EXAM_REL_PATH };
+  }
+  const raw = examFile.json && typeof examFile.json === 'object' ? examFile.json : {};
+  const questions = Array.isArray(raw.questions) ? raw.questions : [];
+  const digest = sha256(examFile.buffer);
+  const { cards, checks } = validateChinesePack(raw, digest, questions);
+  const failed = Object.entries(checks).filter(([, value]) => !value).map(([key]) => key);
+  if (failed.length) return { ok: false, reason: 'M1 语文数据闸门未过：' + failed.join('、'), source: CHINESE_EXAM_REL_PATH, checks };
+  const audit = raw.sourceAudit || {};
+  return {
+    ok: true,
+    source: CHINESE_EXAM_REL_PATH,
+    methodPath: audit.methodPath || '',
+    schema: raw.schema,
+    subject: raw.subject,
+    subjectName: raw.subjectName,
+    sourceTitle: raw.sourceTitle,
+    baseDate: raw.baseDate,
+    examDate: raw.examDate,
+    reviewDueDate: raw.reviewDueDate,
+    reviewNextDueAfterPass: raw.reviewNextDueAfterPass,
+    timeLimitSeconds: raw.timeLimitSeconds,
+    questionCount: raw.questionCount,
+    objectiveCount: raw.objectiveCount,
+    subjectiveCount: raw.subjectiveCount,
+    totalScore: raw.totalScore,
+    objectiveScore: raw.objectiveScore,
+    subjectiveScore: raw.subjectiveScore,
+    singleCount: raw.singleCount,
+    duanjuCount: raw.duanjuCount,
+    shortCount: raw.shortCount,
+    essayCount: raw.essayCount,
+    materialGroupCount: raw.materialGroupCount,
+    materialGroups: raw.materialGroups,
+    questions,
+    questionsSha256: digest,
+    methodSha256: audit.methodSha256 || '',
+    methodCardCount: cards.length,
+    methodCards: raw.methodCards,
+    sourceHashes: {
+      questionsSha256: digest,
+      sourceHtmlSha256: audit.sourceHtmlSha256 || '',
+      methodSha256: audit.methodSha256 || '',
+      judgmentSha256: audit.judgmentSha256 || '',
+      modelsSha256: audit.modelsSha256 || ''
+    },
+    checks
+  };
+}
+
 export function loadExamPacks(workspace) {
+  const empty = { math: null, physics: null, chemistry: null, biology: null, english: null, chinese: null };
   const math = loadExamPack(workspace);
-  if (!math.ok) return { ok: false, reason: math.reason, packs: [], math, physics: null, chemistry: null, biology: null, english: null };
+  if (!math.ok) return { ok: false, reason: math.reason, packs: [], ...empty, math };
   const physics = loadPhysicsPack(workspace);
-  if (!physics.ok) return { ok: false, reason: physics.reason, packs: [], math, physics, chemistry: null, biology: null, english: null };
+  if (!physics.ok) return { ok: false, reason: physics.reason, packs: [], ...empty, math, physics };
   const chemistry = loadChemistryPack(workspace);
-  if (!chemistry.ok) return { ok: false, reason: chemistry.reason, packs: [], math, physics, chemistry, biology: null, english: null };
+  if (!chemistry.ok) return { ok: false, reason: chemistry.reason, packs: [], ...empty, math, physics, chemistry };
   const biology = loadBiologyPack(workspace);
-  if (!biology.ok) return { ok: false, reason: biology.reason, packs: [], math, physics, chemistry, biology, english: null };
+  if (!biology.ok) return { ok: false, reason: biology.reason, packs: [], ...empty, math, physics, chemistry, biology };
   const english = loadEnglishPack(workspace);
-  if (!english.ok) return { ok: false, reason: english.reason, packs: [], math, physics, chemistry, biology, english };
-  return { ok: true, packs: [math, physics, chemistry, biology, english], math, physics, chemistry, biology, english };
+  if (!english.ok) return { ok: false, reason: english.reason, packs: [], ...empty, math, physics, chemistry, biology, english };
+  const chinese = loadChinesePack(workspace);
+  if (!chinese.ok) return { ok: false, reason: chinese.reason, packs: [], ...empty, math, physics, chemistry, biology, english, chinese };
+  return { ok: true, packs: [math, physics, chemistry, biology, english, chinese], math, physics, chemistry, biology, english, chinese };
 }

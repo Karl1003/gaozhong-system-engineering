@@ -48,6 +48,19 @@ export function gradeOne(question, rawAnswer) {
       verdict: correct ? 'correct' : (selected ? 'wrong' : 'blank')
     };
   }
+  if (mode === 'multi-exact') {
+    const selected = normalizeLetters(value);
+    const answer = normalizeLetters(question.answer);
+    const correct = Boolean(selected) && selected === answer;
+    return {
+      ...base,
+      selected,
+      answer,
+      correct,
+      score: correct ? max : 0,
+      verdict: correct ? 'correct' : (selected ? 'wrong' : 'blank')
+    };
+  }
   if (mode === 'multi-partial-v1') {
     const selected = normalizeLetters(value);
     const answer = normalizeLetters(question.answer);

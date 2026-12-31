@@ -185,8 +185,8 @@
     }
   ],
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 16130975,
-  "sha256": "e6cbd50191f41aba70b6c1a430b7256714d0d434ed815be34dcecbc045a411f7",
+  "bytes": 16466780,
+  "sha256": "318195eedcc02a3633d7cc2324a5b70895fb7325d39e26097c63620350a72e37",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "daysLeft": 26,
@@ -404,7 +404,7 @@
     "enabled": true,
     "ok": true,
     "reason": "",
-    "version": "v2split-exam-v1.12",
+    "version": "v2split-exam-v1.13",
     "modules": {
       "data": true,
       "grade": true,
@@ -424,7 +424,7 @@
       "sourceHtmlSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
       "methodSha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
     },
-    "paperCount": 5,
+    "paperCount": 6,
     "papers": [
       {
         "id": "SX",
@@ -531,6 +531,27 @@
           "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
           "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
         }
+      },
+      {
+        "id": "YW",
+        "subject": "语文",
+        "source": "盘点/项目体系/回执/P-209/隔离试跑/v29-语文22题整卷/data/chinese-exam-pack.json",
+        "questionCount": 22,
+        "objectiveCount": 10,
+        "subjectiveCount": 12,
+        "objectiveScore": 30,
+        "subjectiveScore": 120,
+        "totalScore": 150,
+        "methodCardCount": 22,
+        "materialGroupCount": 5,
+        "checks": 18,
+        "sourceHashes": {
+          "questionsSha256": "4b9d1ea320756d4154dd2f0db9c14c686eb911c58ae9056ac0ae599eda46e209",
+          "sourceHtmlSha256": "0d391224013f6860a4b6354ee0b02c4eda5f83fe7f5f0bf991ecf15d5dee156f",
+          "methodSha256": "58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416",
+          "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+          "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+        }
       }
     ],
     "physics": {
@@ -608,6 +629,25 @@
         "questionsSha256": "6f86abe58368e395c6cfd1df5f8703778d8c54d1e154403587cde41995b488b2",
         "sourceHtmlSha256": "ce02b256602e9cbc4c3c047e9318a25b60a0793573f58211a0ece57b0a7823da",
         "methodSha256": "765731c2311dcdaa2c4efdfd12c04888fa25dba368c078eed4675454bc47d4a7",
+        "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+        "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+      }
+    },
+    "chinese": {
+      "source": "盘点/项目体系/回执/P-209/隔离试跑/v29-语文22题整卷/data/chinese-exam-pack.json",
+      "questionCount": 22,
+      "objectiveCount": 10,
+      "subjectiveCount": 12,
+      "objectiveScore": 30,
+      "subjectiveScore": 120,
+      "totalScore": 150,
+      "methodCardCount": 22,
+      "materialGroupCount": 5,
+      "checks": 18,
+      "sourceHashes": {
+        "questionsSha256": "4b9d1ea320756d4154dd2f0db9c14c686eb911c58ae9056ac0ae599eda46e209",
+        "sourceHtmlSha256": "0d391224013f6860a4b6354ee0b02c4eda5f83fe7f5f0bf991ecf15d5dee156f",
+        "methodSha256": "58ca1d9c966846ed68e8a84981b8fc86208c3fea00f66808ce58fda878903416",
         "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
         "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
       }
@@ -868,6 +908,51 @@
       "GK2026-YY-65",
       "GK2026-YY-66",
       "GK2026-YY-67"
+    ]
+  },
+  "chineseJudgment": {
+    "enabled": true,
+    "ok": true,
+    "reason": "",
+    "source": "盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+    "sourceSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+    "schema": "p209/exam-judgment-library/v2.1",
+    "version": "v2.1",
+    "count": 22,
+    "typeCount": 7,
+    "compositeCount": 6,
+    "linkedCompositeQuestions": 21,
+    "reviewStatus": "draft",
+    "modelCount": 22,
+    "modelSource": "盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json",
+    "modelSourceSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
+    "modelSchema": "p209/exam-model-card-layer/v2",
+    "modelVersion": "v2.0-unified-164",
+    "modelLayerCount": 164,
+    "modelFamilyCount": 86,
+    "ids": [
+      "GK2026-YW-01",
+      "GK2026-YW-02",
+      "GK2026-YW-03",
+      "GK2026-YW-04",
+      "GK2026-YW-05",
+      "GK2026-YW-06",
+      "GK2026-YW-07",
+      "GK2026-YW-08",
+      "GK2026-YW-09",
+      "GK2026-YW-10",
+      "GK2026-YW-11",
+      "GK2026-YW-12",
+      "GK2026-YW-13",
+      "GK2026-YW-14",
+      "GK2026-YW-15",
+      "GK2026-YW-16",
+      "GK2026-YW-17",
+      "GK2026-YW-18",
+      "GK2026-YW-19",
+      "GK2026-YW-20",
+      "GK2026-YW-21",
+      "GK2026-YW-22"
     ]
   }
 }

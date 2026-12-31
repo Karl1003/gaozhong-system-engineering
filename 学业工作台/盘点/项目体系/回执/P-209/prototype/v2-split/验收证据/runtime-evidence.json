@@ -1,7 +1,7 @@
 {
   "schema": "p209-v2split-exam-evidence/v1",
-  "generatedAt": "2026-12-31T04:14:23.142Z",
-  "startedAt": "2026-12-31T04:14:03.253Z",
+  "generatedAt": "2026-12-31T04:43:34.604Z",
+  "startedAt": "2026-12-31T04:43:08.503Z",
   "examVersion": "v2split-exam-v1.4",
   "source": {
     "pack": "盘点/项目体系/回执/P-209/隔离试跑/v8-数学19题整卷/questions.json",
@@ -10,7 +10,7 @@
     "methodSha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
   },
   "sandbox": {
-    "path": "回执/P-209/补丁包-v2split/沙箱",
+    "path": "回执/P-209/隔离试跑/验收沙箱",
     "indexSha256": "aba7a69197f0f46a522ec09c1b69bd934ea03028948434a0045ef6232a23f529",
     "bytes": 12080000,
     "reportExamPatch": {
@@ -498,7 +498,7 @@
       {
         "name": "一键进入 19 题整卷：8 单选 / 3 多选 / 3 填空 / 5 解答",
         "ok": true,
-        "detail": "{\"q\":19,\"single\":8,\"multi\":3,\"fill\":3,\"self\":5,\"totalMath\":211,\"stemMath\":168,\"optMath\":43,\"mathStemText\":\"已知平面向量 a→、b→ 不共线，且 2a→+yb→=xa→−3b→，则（　　）\",\"timerText\":\"剩余 120:00\",\"timer\":{\"remainingSeconds\":7200,\"startedAt\":1798690454878,\"autoSubmitted\":false},\"answersShownBeforeSubmit\":0,\"title\":\"数学 19 题整卷 · 作答\"}"
+        "detail": "{\"q\":19,\"single\":8,\"multi\":3,\"fill\":3,\"self\":5,\"totalMath\":211,\"stemMath\":168,\"optMath\":43,\"mathStemText\":\"已知平面向量 a→、b→ 不共线，且 2a→+yb→=xa→−3b→，则（　　）\",\"timerText\":\"剩余 120:00\",\"timer\":{\"remainingSeconds\":7200,\"startedAt\":1798692207005,\"autoSubmitted\":false},\"answersShownBeforeSubmit\":0,\"title\":\"数学 19 题整卷 · 作答\"}"
       },
       {
         "name": "作答页公式渲染为 MathML：题干/选项均有公式且 Q2 题干无残美元符",
@@ -508,7 +508,7 @@
       {
         "name": "首次打开即启动 120:00 倒计时并显示剩余时间",
         "ok": true,
-        "detail": "{\"timerText\":\"剩余 120:00\",\"timer\":{\"remainingSeconds\":7200,\"startedAt\":1798690454878,\"autoSubmitted\":false}}"
+        "detail": "{\"timerText\":\"剩余 120:00\",\"timer\":{\"remainingSeconds\":7200,\"startedAt\":1798692207005,\"autoSubmitted\":false}}"
       },
       {
         "name": "作答前不泄露答案/解析",
@@ -518,17 +518,17 @@
       {
         "name": "作答即自动保存：未交卷时 state 与 localStorage 同步写入答案",
         "ok": true,
-        "detail": "{\"submitted\":false,\"submittedAtSave\":false,\"q1\":\"A\",\"q9\":\"AC\",\"q12\":\"\\\\frac{\\\\sqrt{66}}{6}\",\"q15\":\"自评：第(1)问证线面平行，第(2)问建系求距离。\",\"storedQ1\":\"A\",\"storedQ15\":\"自评：第(1)问证线面平行，第(2)问建系求距离。\",\"startedAt\":1798690454878,\"remaining\":7200}"
+        "detail": "{\"submitted\":false,\"submittedAtSave\":false,\"q1\":\"A\",\"q9\":\"AC\",\"q12\":\"\\\\frac{\\\\sqrt{66}}{6}\",\"q15\":\"自评：第(1)问证线面平行，第(2)问建系求距离。\",\"storedQ1\":\"A\",\"storedQ15\":\"自评：第(1)问证线面平行，第(2)问建系求距离。\",\"startedAt\":1798692207005,\"remaining\":7200}"
       },
       {
         "name": "自动保存刷新恢复：作答与倒计时起点保留，状态仍未交卷",
         "ok": true,
-        "detail": "{\"timer\":{\"remainingSeconds\":7199,\"startedAt\":1798690454878,\"autoSubmitted\":false},\"cards\":[\"尚未诊断 · 19 题整卷 · 客观 14 题自动判\",\"尚未诊断 · 19 题整卷 · 客观 14 题自动判\"]}"
+        "detail": "{\"timer\":{\"remainingSeconds\":7199,\"startedAt\":1798692207005,\"autoSubmitted\":false},\"cards\":[\"尚未诊断 · 19 题整卷 · 客观 14 题自动判\",\"尚未诊断 · 19 题整卷 · 客观 14 题自动判\"]}"
       },
       {
         "name": "刷新重开后作答控件回填已保存答案",
         "ok": true,
-        "detail": "{\"q1\":\"A\",\"q9\":\"AC\",\"q12\":\"\\\\frac{\\\\sqrt{66}}{6}\",\"q15\":\"自评：第(1)问证线面平行，第(2)问建系求距离。\",\"timer\":{\"remainingSeconds\":7199,\"startedAt\":1798690454878,\"autoSubmitted\":false},\"startedAt\":1798690454878}"
+        "detail": "{\"q1\":\"A\",\"q9\":\"AC\",\"q12\":\"\\\\frac{\\\\sqrt{66}}{6}\",\"q15\":\"自评：第(1)问证线面平行，第(2)问建系求距离。\",\"timer\":{\"remainingSeconds\":7199,\"startedAt\":1798692207005,\"autoSubmitted\":false},\"startedAt\":1798692207005}"
       },
       {
         "name": "交卷判分：客观 50/73、全对 9/14、错 1 + 部分 1 + 未答 3、回炉 5 题",

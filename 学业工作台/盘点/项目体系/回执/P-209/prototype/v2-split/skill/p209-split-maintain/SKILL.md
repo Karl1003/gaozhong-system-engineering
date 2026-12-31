@@ -17,7 +17,7 @@ description: 维护 P-209 应试板块的 v2-split 多文件生成工程（v5.1 
 - `../v2/index.html` 保留旧冻结基线 SHA-256 `4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5`；合入应试模块后不再与正式 `index.html` 逐字节相等，这是预期分叉。
 - 只能使用 Node 内置模块与 `vendor/temml.cjs`；产物保持离线单文件，运行态无外链、无 `fetch`/`XMLHttpRequest`、无公式库。
 - 不改题号、日期、数据口径、旧主柱 DOM 钩子、ARIA、键盘操作和既有 localStorage 键；应试模块固定使用 `p209-v2split-exam-v1`。
-- 旧 `回执/P-209/补丁包-v2split/` 是 v1.3 历史补丁包，不再作为当前实现或当前验收入口。
+- 旧 `回执/P-209/补丁包-v2split/` 已删除；当前唯一实现、验收入口与维护对象为本目录。
 
 ## 模块导航
 

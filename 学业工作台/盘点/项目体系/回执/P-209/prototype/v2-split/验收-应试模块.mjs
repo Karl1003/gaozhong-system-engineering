@@ -12,8 +12,7 @@ import { EXAM_VERSION } from './源码/应试/界面.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P209_ROOT = path.resolve(HERE, '..', '..');
-const PATCH_DIR = path.join(P209_ROOT, '补丁包-v2split');
-const SANDBOX = path.join(PATCH_DIR, '沙箱');
+const SANDBOX = path.join(P209_ROOT, '隔离试跑', '验收沙箱');
 const WORKSPACE = path.resolve(HERE, '..', '..', '..', '..', '..', '..');
 const EVIDENCE_DIR = path.join(HERE, '验收证据');
 const EDGE = process.env.P209_EDGE || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
@@ -665,7 +664,7 @@ async function main() {
       methodSha256: pack.methodSha256
     },
     sandbox: {
-      path: '回执/P-209/补丁包-v2split/沙箱',
+      path: '回执/P-209/隔离试跑/验收沙箱',
       indexSha256: shaFinal,
       bytes: fs.statSync(path.join(SANDBOX, 'index.html')).size,
       reportExamPatch: rep1.examPatch

@@ -4,8 +4,8 @@
   var M = window.LabBenchModels, C = window.FullLab3DCore, it = M.it;
   var BASE = C.box(0.34, 0.085, 0.23), DECK = C.box(0.34, 0.014, 0.23), TANK = C.box(0.25, 0.004, 0.125);
   var TUBE = C.cylinder(0.016, 0.016, 0.13, 12, false), RIM = C.cylinder(0.018, 0.018, 0.006, 12, false);
-  var PANEL = C.box(0.105, 0.052, 0.004), GLOW = C.box(0.08, 0.028, 0.002), KNOB = C.cylinder(0.018, 0.021, 0.016, 12, true);
-  var LED = C.sphere(0.0065, 8, 5), CURTAIN = C.box(0.255, 0.006, 0.13), BAR = C.box(0.006, 0.016, 0.0025);
+  var PANEL = C.box(0.11, 0.054, 0.004), SCR = C.box(0.07, 0.038, 0.002), GLOW = C.box(0.062, 0.03, 0.0015), KNOB = C.cylinder(0.014, 0.016, 0.014, 12, true), BTN = C.box(0.012, 0.007, 0.004);
+  var LED = C.sphere(0.0065, 8, 5), CURTAIN = C.box(0.255, 0.006, 0.13);
   M.add('waterBath', '恒温水浴锅', '电热恒温水浴锅：先加水到刻度，再设定温度通电。试管中的反应液要浸在水面以下，受热均匀、温度稳定。', [0.37, 0.23, 0.27], function (d, t) {
     d = d || {}; var out = [], tm = M.sec(t), tc = M.fade(d, t, 'tubeColor', [214, 232, 236], 2.0);
     var temp = d.temp == null ? 37 : Number(d.temp);
@@ -23,15 +23,15 @@
       out.push(it(C.cylinder(0.017, 0.017, 0.002, 10, true), [tx, 0.175, tz], [Math.min(255, shown[0] + 20), Math.min(255, shown[1] + 20), Math.min(255, shown[2] + 20)], { alpha: 0.55, double: true }));
     }
     out.push(it(CURTAIN, [-0.025, 0.106, -0.025], [126, 190, 226], { alpha: 0.28, double: true }));
-    out.push(it(PANEL, [0.115, 0.052, 0.114], [18, 28, 34], {}));
+    out.push(it(PANEL, [0.114, 0.052, 0.114], [20, 28, 33], { spec: 0.35 }));
     var hot = temp >= 90, warm = temp >= 55, cold = temp <= 8;
-    var gc = !d.running ? [28, 56, 58] : (hot ? [232, 92, 48] : (warm ? [236, 176, 46] : (cold ? [86, 160, 214] : [46, 188, 122])));
-    out.push(it(GLOW, [0.115, 0.054, 0.117], gc, { emissive: d.running ? 1.2 : 0.5 }));
-    for (var b = 0; b < 5; b++) {
-      var on = d.running && b < Math.max(1, Math.min(5, Math.round((temp - 10) / 18)));
-      out.push(it(BAR, [0.086 + b * 0.0145, 0.054, 0.1195], on ? [236, 248, 250] : [34, 52, 58], { alpha: on ? 0.95 : 0.6, emissive: on ? 1.15 : undefined }));
-    }
-    out.push(it(KNOB, [0.115, 0.042, 0.125], [44, 50, 56], { rot: [90, 0, 0], spec: 0.4 }));
+    var gc = !d.running ? [24, 48, 42] : (hot ? [78, 44, 28] : (warm ? [64, 46, 30] : (cold ? [28, 52, 70] : [28, 62, 50])));
+    out.push(it(SCR, [0.129, 0.055, 0.1165], [10, 16, 20], { spec: 0.55 }));
+    out.push(it(GLOW, [0.129, 0.055, 0.118], gc, { alpha: 0.92, emissive: d.running ? 1.05 : 0.35 }));
+    out.push(it(BTN, [0.102, 0.031, 0.1168], [86, 94, 100], { spec: 0.4 }));
+    out.push(it(BTN, [0.146, 0.031, 0.1168], d.running ? [58, 146, 108] : [98, 86, 78], { spec: 0.4 }));
+    out.push(it(KNOB, [0.0775, 0.049, 0.121], [44, 50, 56], { rot: [90, 0, 0], spec: 0.45 }));
+    out.push(it(C.box(0.0035, 0.014, 0.002), [0.0775, 0.061, 0.129], [226, 232, 234], { alpha: 0.85 }));
     out.push(it(LED, [0.165, 0.098, 0.08], d.running ? [255, 112, 58] : [90, 48, 40], { emissive: d.running ? 1.5 : 0.4 }));
     if (d.running) {
       var th = temp >= 95 ? 1.25 : (temp >= 80 ? 1.0 : (temp >= 55 ? 0.62 : (temp >= 30 ? 0.3 : 0.06)));
@@ -60,4 +60,16 @@
     }
     return out;
   }, [0, 0.25, 0.02]);
+  M.screen('waterBath', function (d, t) {
+    d = d || {};
+    var run = !!d.running, temp = d.temp == null ? 37 : Number(d.temp);
+    var actual = d.actualTemp != null ? Number(d.actualTemp) : (run ? temp : 25);
+    var heat = run ? (actual < temp - 0.2 ? '加热中' : '恒温') : '待机';
+    var hi = run ? (temp >= 80 ? [255, 204, 108] : [132, 255, 190]) : [98, 134, 120];
+    var dim = run ? [136, 198, 170] : [86, 110, 100];
+    return [
+      { pos: [0.129, 0.0605, 0.1189], size: 0.0155, maxW: 0.058, text: actual.toFixed(1) + '℃', color: hi, align: 'center', glow: run },
+      { pos: [0.129, 0.0448, 0.1189], size: 0.007, maxW: 0.058, text: '设定 ' + temp + '℃ ' + heat, color: dim, align: 'center', glow: run }
+    ];
+  });
 })();

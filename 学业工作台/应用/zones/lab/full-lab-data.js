@@ -47,6 +47,7 @@ window.FullLabData={
         {id:'hcl',name:'稀盐酸',formula:'HCl',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'腐蚀',ghs:['corrosive'],waste:'acid',tags:['acid'],note:'强酸，有刺激性，通风操作。'},
         {id:'naoh',name:'氢氧化钠溶液',formula:'NaOH',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'腐蚀',ghs:['corrosive'],waste:'base',tags:['base'],note:'强碱，避免接触皮肤与眼睛。'},
         {id:'cuso4',name:'硫酸铜溶液',formula:'CuSO₄',conc:'0.1 mol·L⁻¹',color:'blue',hazard:'环境危害',ghs:['environment'],waste:'heavy',tags:['cu2+','sulfate'],note:'蓝色溶液，含重金属离子，废液回收。'},
+        {id:'cucl2',name:'氯化铜溶液',formula:'CuCl₂',conc:'0.5 mol·L⁻¹',color:'tealBlue',hazard:'环境危害',ghs:['environment'],waste:'heavy',tags:['cu2+','chloride'],note:'蓝绿色溶液，含重金属离子；电解时阴极析出铜、阳极放出氯气，废液回收。'},
         {id:'na2co3',name:'碳酸钠溶液',formula:'Na₂CO₃',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'',ghs:['irritant'],waste:'general',tags:['carbonate','base'],note:'碳酸盐，遇酸生成二氧化碳。'},
         {id:'nahco3',name:'碳酸氢钠溶液',formula:'NaHCO₃',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'',ghs:[],waste:'general',tags:['bicarbonate','base'],note:'弱碱性，遇强酸放出二氧化碳。'},
         {id:'bacl2',name:'氯化钡溶液',formula:'BaCl₂',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'有毒',ghs:['toxic'],waste:'heavy',tags:['ba2+','chloride'],note:'可溶性钡盐有毒，废液单独回收。'},

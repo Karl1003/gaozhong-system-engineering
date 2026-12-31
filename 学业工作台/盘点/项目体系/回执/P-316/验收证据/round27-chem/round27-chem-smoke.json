@@ -1,0 +1,254 @@
+{
+  "time": "2026-12-31T13:30:59.377Z",
+  "checks": {
+    "页面启动：56 个台面物件模型 + 32 个配方加载": {
+      "pass": true,
+      "detail": "{\"models\":56,\"recipes\":32}"
+    },
+    "目录唯一底账：chem-bench-electrolysis 对接到 HX-LAB-15 完整实现": {
+      "pass": true,
+      "detail": "{\"id\":\"HX-LAB-15\",\"subject\":\"HX\",\"book\":\"选择性必修1 化学反应原理\",\"ch\":\"第四章 化学反应与电能 · 实验4-2\",\"title\":\"电解氯化铜溶液（电解原理）\",\"type\":\"演示实验\",\"relation\":\"exact\",\"note\":\"\"}"
+    },
+    "打开电解氯化铜溶液实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-bench-electrolysis"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-15 · 电解氯化铜溶液（电解原理）· 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-15 · 电解氯化铜溶液（电解原理） · 完整实现"
+    },
+    "初始电源屏显：-- V / 0.00 A": {
+      "pass": true,
+      "detail": "[\"-- V\",\"0.00 A\"]"
+    },
+    "倒入 CuCl₂ 溶液：烧杯内容 cucl2、蓝绿色 [58,142,178]、液位 0.55，步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"contents\":[\"cucl2\"],\"color\":[58,142,178],\"level\":0.55,\"steps\":[true,false,false,false,false]}"
+    },
+    "两根石墨电极插入烧杯：阳极在左（x−0.042，红夹）、阴极在右（x+0.042，黑夹），步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"pos\":{\"x\":-0.042,\"z\":0.05,\"in\":true,\"lead\":[196,62,52]},\"neg\":{\"x\":0.042,\"z\":0.05,\"in\":true,\"lead\":[34,38,42]},\"beaker\":{\"x\":0,\"z\":0.05},\"steps\":[true,true,false,false,false]}"
+    },
+    "接通 6 V 电源：阳极起泡、阴极开始镀铜、溶液向无色浅绿过渡（4.2 s）、电源读数滚动中段": {
+      "pass": true,
+      "detail": "{\"power\":{\"on\":true,\"voltage\":6,\"current\":0.32,\"onAt\":1798723867.098,\"onDur\":1.15},\"anode\":{\"bubbles\":true,\"intensity\":1.55},\"cathode\":{\"coated\":true,\"coatedAt\":1798723867.098,\"coatedDur\":3},\"beaker\":{\"liquidColor\":[198,224,216],\"liquidAt\":1798723867.098,\"liquidDur\":4.2},\"steps\":[true,true,true,false,false],\"pwTexts\":[\"6.00 V\",\"0.08 A\"]}"
+    },
+    "电源屏显稳定为 6.00 V / 0.32 A": {
+      "pass": true,
+      "detail": "[\"6.00 V\",\"0.32 A\"]"
+    },
+    "试纸检验阳极气体：试纸变蓝并移到阳极左侧，步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"wet\":true,\"blue\":true,\"blueAt\":1798723872.506,\"blueDur\":1.6,\"x\":-0.157,\"z\":0.038}"
+    },
+    "现象浮签写入阴极析铜 / 阳极 Cl₂ / 试纸变蓝": {
+      "pass": true,
+      "detail": "el_neg:阴极（接负极）：石墨棒表面析出红色铜（Cu²⁺ + 2e⁻ = Cu） | el_pos:阳极（接正极）：表面产生气泡（2Cl⁻ − 2e⁻ = Cl₂↑） | beaker:溶液蓝色逐渐变浅，阴极析出铜、阳极产生气泡 | paper:湿润淀粉碘化钾试纸变蓝：阳极放出的气体是 Cl₂"
+    },
+    "记入实验记录本：目录卡 HX-LAB-15、结论含电极反应与总反应": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"电解氯化铜溶液（惰性电极 · 阴极析铜 · 阳极放氯气）\",\"catalog\":{\"id\":\"HX-LAB-15\",\"title\":\"电解氯化铜溶液（电解原理）\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"conclusion\":{\"title\":\"电解完成 · 电解氯化铜溶液\",\"lines\":[\"现象：接通 6 V 直流电源后，阴极（接负极）石墨棒表面析出红色铜，阳极（接正极）石墨棒表面产生气泡；蓝绿色 CuCl₂ 溶液的颜色逐渐变浅。\",\"阳极检验：把湿润的淀粉碘化钾试纸放在阳极上方，试纸变蓝，说明阳极放出的气体是 Cl₂（Cl₂ 把 I⁻ 氧化成 I₂，I₂ 遇淀粉变蓝）。\",\"电极反应：阴极 Cu²⁺ + 2e⁻ = Cu（还原反应）；阳极 2Cl⁻ − 2e⁻ = Cl₂↑（氧化反应）。\",\"总反应：CuCl₂ = Cu + Cl₂↑（条件：电解），离子方程式 Cu²⁺ + 2Cl⁻ = Cu + Cl₂↑。结论：电解时阳离子 Cu²⁺ 移向阴极得电子析出铜，阴离子 Cl⁻ 移向阳极失电子生成氯气。\"]},\"phen\":[\"阴极（接负极）：石墨棒表面析出红色铜（Cu²⁺ + 2e⁻ = Cu）\",\"阳极（接正极）：表面产生气泡（2Cl⁻ − 2e⁻ = Cl₂↑）\",\"溶液蓝色逐渐变浅，阴极析出铜、阳极产生气泡\",\"湿润淀粉碘化钾试纸变蓝：阳极放出的气体是 Cl₂\"],\"open\":true}"
+    },
+    "打开水浴实验台": {
+      "pass": true,
+      "detail": "chem-bench-waterbath"
+    },
+    "水浴锅待机屏显：25.0℃ / 设定 37℃ 待机": {
+      "pass": true,
+      "detail": "[\"25.0℃\",\"设定 37℃ 待机\"]"
+    },
+    "水浴锅启动：屏显 37.0℃ / 设定 37℃ 恒温，数据 running=true": {
+      "pass": true,
+      "detail": "{\"texts\":[\"37.0℃\",\"设定 37℃ 恒温\"],\"data\":{\"running\":true,\"temp\":37}}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 56,
+      "recipes": 32,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-15",
+          "subject": "HX",
+          "book": "选择性必修1 化学反应原理",
+          "ch": "第四章 化学反应与电能 · 实验4-2",
+          "title": "电解氯化铜溶液（电解原理）",
+          "type": "演示实验",
+          "relation": "exact",
+          "note": ""
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-15",
+            "subject": "HX",
+            "book": "选择性必修1 化学反应原理",
+            "ch": "第四章 化学反应与电能 · 实验4-2",
+            "title": "电解氯化铜溶液（电解原理）",
+            "type": "演示实验",
+            "relation": "exact",
+            "note": ""
+          }
+        ],
+        "relation": "exact",
+        "note": "",
+        "extension": null
+      }
+    },
+    "badge": "目录卡 HX-LAB-15 · 电解氯化铜溶液（电解原理） · 完整实现",
+    "poured": {
+      "contents": [
+        "cucl2"
+      ],
+      "color": [
+        58,
+        142,
+        178
+      ],
+      "level": 0.55,
+      "steps": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "rods": {
+      "pos": {
+        "x": -0.042,
+        "z": 0.05,
+        "in": true,
+        "lead": [
+          196,
+          62,
+          52
+        ]
+      },
+      "neg": {
+        "x": 0.042,
+        "z": 0.05,
+        "in": true,
+        "lead": [
+          34,
+          38,
+          42
+        ]
+      },
+      "beaker": {
+        "x": 0,
+        "z": 0.05
+      },
+      "steps": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    "runMid": {
+      "power": {
+        "on": true,
+        "voltage": 6,
+        "current": 0.32,
+        "onAt": 1798723867.098,
+        "onDur": 1.15
+      },
+      "anode": {
+        "bubbles": true,
+        "intensity": 1.55
+      },
+      "cathode": {
+        "coated": true,
+        "coatedAt": 1798723867.098,
+        "coatedDur": 3
+      },
+      "beaker": {
+        "liquidColor": [
+          198,
+          224,
+          216
+        ],
+        "liquidAt": 1798723867.098,
+        "liquidDur": 4.2
+      },
+      "steps": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "pwTexts": [
+        "6.00 V",
+        "0.08 A"
+      ]
+    },
+    "gas": {
+      "paper": {
+        "wet": true,
+        "blue": true,
+        "blueAt": 1798723872.506,
+        "blueDur": 1.6,
+        "x": -0.157,
+        "z": 0.038
+      },
+      "posX": -0.042,
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "hasResult": true,
+      "phenText": "el_neg:阴极（接负极）：石墨棒表面析出红色铜（Cu²⁺ + 2e⁻ = Cu） | el_pos:阳极（接正极）：表面产生气泡（2Cl⁻ − 2e⁻ = Cl₂↑） | beaker:溶液蓝色逐渐变浅，阴极析出铜、阳极产生气泡 | paper:湿润淀粉碘化钾试纸变蓝：阳极放出的气体是 Cl₂"
+    },
+    "nb": {
+      "count": 1,
+      "title": "电解氯化铜溶液（惰性电极 · 阴极析铜 · 阳极放氯气）",
+      "catalog": {
+        "id": "HX-LAB-15",
+        "title": "电解氯化铜溶液（电解原理）",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "conclusion": {
+        "title": "电解完成 · 电解氯化铜溶液",
+        "lines": [
+          "现象：接通 6 V 直流电源后，阴极（接负极）石墨棒表面析出红色铜，阳极（接正极）石墨棒表面产生气泡；蓝绿色 CuCl₂ 溶液的颜色逐渐变浅。",
+          "阳极检验：把湿润的淀粉碘化钾试纸放在阳极上方，试纸变蓝，说明阳极放出的气体是 Cl₂（Cl₂ 把 I⁻ 氧化成 I₂，I₂ 遇淀粉变蓝）。",
+          "电极反应：阴极 Cu²⁺ + 2e⁻ = Cu（还原反应）；阳极 2Cl⁻ − 2e⁻ = Cl₂↑（氧化反应）。",
+          "总反应：CuCl₂ = Cu + Cl₂↑（条件：电解），离子方程式 Cu²⁺ + 2Cl⁻ = Cu + Cl₂↑。结论：电解时阳离子 Cu²⁺ 移向阴极得电子析出铜，阴离子 Cl⁻ 移向阳极失电子生成氯气。"
+        ]
+      },
+      "phen": [
+        "阴极（接负极）：石墨棒表面析出红色铜（Cu²⁺ + 2e⁻ = Cu）",
+        "阳极（接正极）：表面产生气泡（2Cl⁻ − 2e⁻ = Cl₂↑）",
+        "溶液蓝色逐渐变浅，阴极析出铜、阳极产生气泡",
+        "湿润淀粉碘化钾试纸变蓝：阳极放出的气体是 Cl₂"
+      ],
+      "open": true
+    },
+    "wbRun": {
+      "texts": [
+        "37.0℃",
+        "设定 37℃ 恒温"
+      ],
+      "data": {
+        "running": true,
+        "temp": 37
+      }
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 15,
+    "total": 15,
+    "jsErrors": 0
+  }
+}

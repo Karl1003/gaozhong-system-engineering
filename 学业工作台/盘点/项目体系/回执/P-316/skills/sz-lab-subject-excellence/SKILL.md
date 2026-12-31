@@ -109,3 +109,13 @@ node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\too
 - 关系不要硬凑：粗盐提纯（物理法）只 elated 化学沉淀法 HX-LAB-4；气垫导轨只 elated WL-02；伏安法测电阻只 partial WL-13；PCR 与电泳分别 partial 同一张 SW-36。差异写进 
 ote，由目录侧裁定，不擅自改目录卡正文。
 - 需要真机验证时跑 回执/P-316/tools/round26-catalog-smoke.mjs（真实 Edge 8 项，断言目录统计、徽标文本、拓展提示、记录本导出）。
+
+## 十一、电解类实验与仪器屏显（第二十七轮）
+
+- 每个新物件仍是一物一文件：`models/carbon-rod.js` 单文件承载石墨电极全部状态（红/黑导线夹与导线、`bubbles/bubbleIntensity`、`coated/coatedAt/coatedDur` 铜层渐进生长）；`models/test-paper.js` 承载湿润淀粉碘化钾试纸（`wet`、`blue/blueAt/blueDur` 随 Cl₂ 变蓝）。新增试剂与颜色统一进 `full-lab-data.js` 与 `recipe-kit.js` 的 `RCOL`，不要写死在配方里。
+- 电解类配方用「状态字段 + At/Dur 过渡」驱动画面：阴极镀层、阳极气泡、溶液颜色由 `[58,142,178]` 渐变到 `[198,224,216]`、试纸变蓝；`result` 必须写出电极反应与总反应，记录本结论里要能检索到 `Cu²⁺ + 2e⁻ = Cu`、`Cu + Cl₂↑`。
+- 反例拦截写进 `act/drop`：NaCl 误倒给「阴极产生 H₂，不是本实验」并拒绝通电；未通电先检验只给 warn；试纸拖到阴极给 warn；烧杯有电极时禁止换液/清洗；取电极复位实验状态。
+- 仪器数字屏统一走 `M.screen(id, fn)` + 模型前面板；水浴锅待机 `25.0℃ / 设定 37℃ 待机`，运行 `37.0℃ / 设定 37℃ 恒温`。注意水浴锅 `act('bath','run')` 前置是 `flags.tempSet`，测试/冒烟必须先点「设定温度」再启动。
+- 现象浮签挂在物件下方并向下避让（`base = p.y + 96`），避免多个浮签盖住烧杯与电极；验证时看截图确认装置本体完整可见。
+- 改完跑 `node 学业工作台/应用/zones/lab/bench/bench-test.cjs`（期望 `MODELS 56 / 1077 items / 0 bad`、`RECIPES 32`、`SOLVE 32/32`、`CATALOG 20 映射 / 32 配方`），再跑 `round27-chem-smoke.mjs`（真实 Edge 15/15）；目录映射改动先跑 `catalog-links-apply.mjs` 幂等重写追加块。
+- 常见坑：`LabBenchWork.state()` 不含 `flags`；记录本条目字段是 `conclusion`（`{title, lines}`），不要在冒烟里取错字段名；`LabBenchWork.record()` 无返回值，需从 `LabBenchNotebook.list()` 回读。

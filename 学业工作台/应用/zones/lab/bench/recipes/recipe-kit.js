@@ -32,7 +32,7 @@
   };
   K.reagentName = function (id) { var r = K.reagent(id); return r ? r.name : id; };
   K.wasteName = function (w) { return (((root.FullLabData || {}).wasteTypes) || {})[w] || w; };
-  K.RCOL = { clear: [204, 228, 236], blue: [62, 146, 222], brown: [182, 128, 52], orange: [236, 150, 54], purple: [138, 74, 178], paleGreen: [160, 206, 166], yellow: [228, 200, 92], black: [40, 44, 48], white: [236, 238, 238] };
+  K.RCOL = { clear: [204, 228, 236], blue: [62, 146, 222], tealBlue: [58, 142, 178], brown: [182, 128, 52], orange: [236, 150, 54], purple: [138, 74, 178], paleGreen: [160, 206, 166], yellow: [228, 200, 92], black: [40, 44, 48], white: [236, 238, 238] };
   K.liquidColor = function (rid) { var r = K.reagent(rid); return (r && K.RCOL[r.color]) ? K.RCOL[r.color].slice() : [204, 228, 236]; };
   K.chemPh = function (rid) { var p = (root.FullLabFPData || {}).chemPh || {}; return p[rid] == null ? 7 : p[rid]; };
   K.g = function () { var P = K.PHY(); return P && P.getG ? P.getG() : 9.8; };

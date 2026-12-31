@@ -918,19 +918,19 @@
         pe.style.maxWidth = Math.max(120, Math.min(238, W * 0.44)) + 'px';
         var pw = pe.offsetWidth || 120, ph = pe.offsetHeight || 22;
         var pl = Math.max(4, Math.min(W - pw - 4, p.x - pw / 2));
-        var pt = active ? top + h + 3 : p.y - ph - 6;
-        if (pt + ph > H - 62) pt = Math.max(4, top - ph - 3);
-        for (var kk = 0; kk < 8; kk++) {
+        var base = active ? top + h + 3 : p.y + 96;
+        var pt = Math.min(H - ph - 66, base);
+        for (var kk = 0; kk < 10; kk++) {
           var hit2 = false;
           for (var jj = 0; jj < placed.length; jj++) {
             var q2 = placed[jj];
             if (pl < q2.x + q2.w + 3 && pl + pw + 3 > q2.x && pt < q2.y + q2.h + 2 && pt + ph + 2 > q2.y) { hit2 = true; break; }
           }
           if (!hit2) break;
-          pt += ph + 3;
-          if (pt + ph > H - 58) { pt = Math.max(4, top - ph - 3 - kk * 4); break; }
+          if (pt + ph + 4 <= H - 64) pt += ph + 4;
+          else { pt = Math.max(4, base - (kk + 1) * (ph + 4)); }
         }
-        pt = Math.max(4, Math.min(H - ph - 58, pt));
+        pt = Math.max(4, Math.min(H - ph - 62, pt));
         pe.style.left = pl + 'px'; pe.style.top = pt + 'px';
         placed.push({ x: pl, y: pt, w: pw, h: ph });
       }

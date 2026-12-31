@@ -22,6 +22,7 @@ const relations = {
 const links = {
   'HX-LAB-11': { recipeIds: ['chem-bench-titration'], relation: 'variant', note: '目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式' },
   'HX-LAB-13': { recipeIds: ['chem-bench-plating'], relation: 'exact', note: '' },
+  'HX-LAB-15': { recipeIds: ['chem-bench-electrolysis'], relation: 'exact', note: '' },
   'HX-LAB-18': { recipeIds: ['chem-hood-ester'], relation: 'partial', note: '3D 台面覆盖乙酸乙酯的制备；目录卡还含酯层水解性质，待补' },
   'HX-LAB-6': { recipeIds: ['chem-bench-electro'], relation: 'partial', note: '3D 台面为 Cu–Zn 原电池；目录卡还含石墨电极与电极组合对比' },
   'HX-LAB-10': { recipeIds: ['chem-bench-equilibrium'], relation: 'partial', note: '3D 台面为 Fe³⁺–SCN⁻ 浓度影响；目录卡还含 K₂Cr₂O₇、CuCl₂ 温度、NO₂/N₂O₄ 温度三组' },

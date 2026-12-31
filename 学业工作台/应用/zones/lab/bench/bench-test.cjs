@@ -31,6 +31,7 @@ const samples = {
   titrationStand: [{}], burette: [{ reading: 19.5, bubble: false, dripAt: 1 }, { reading: 20.04, liquidColor: [172, 210, 216] }],
   erlenmeyerFlask: [{ level: 0.44, liquidColor: [242, 184, 198], drops: 2 }], testTubeRack: [{ holes: 4 }],
   stopwatch: [{ seconds: 8, max: 20, running: true }, {}], mortar: [{ leaf: true, ethanol: true, caco3: true, sio2: true, grind: true }, { leaf: true }],
+  carbonRod: [{ bubbles: true, bubbleIntensity: 1.4, coated: true, lead: [196, 62, 52] }], testPaper: [{ wet: true, blue: true }, {}],
   chromatographyStrip: [{ origin: true, developed: true }, { origin: false, developed: false }]
 };
 let total = 0, bad = 0;
@@ -93,7 +94,9 @@ const animSamples = [
   ['glassRod', { stirAt: 10, stirDur: 1.6, tipColor: [224, 238, 244] }],
   ['burette', { reading: 19, dripAt: 10, dripMode: 'slow', dripCount: 5, dripDur: 1.1 }],
   ['burette', { reading: 20.04, dripAt: 10, dripMode: 'half', dripCount: 1, dripDur: 1.3 }],
-  ['powerSupply', { on: true, voltage: 2.5, current: 0.18, onAt: 10, onDur: 1.15 }]
+  ['powerSupply', { on: true, voltage: 2.5, current: 0.18, onAt: 10, onDur: 1.15 }],
+  ['carbonRod', { bubbles: true, bubbleIntensity: 1.5, coated: true, coatedAt: 10, coatedDur: 2.6 }],
+  ['testPaper', { wet: true, wetAt: 10, wetDur: 0.6, blue: true, blueAt: 10, blueDur: 1.6 }]
 ];
 for (const [id, data] of animSamples) {
   for (const t of [10, 10.35, 11.2, 12.6, 16, 30]) {
@@ -114,8 +117,8 @@ if (animFails.length) process.exitCode = 1;
 const screenFails = [];
 (function () {
   try {
-    const ph = M.get('phMeter').screen, bal = M.get('balance').screen, ps = M.get('powerSupply').screen, bu = M.get('burette').screen;
-    if (typeof ph !== 'function' || typeof bal !== 'function' || typeof ps !== 'function' || typeof bu !== 'function') { screenFails.push('missing screen fn'); return; }
+    const ph = M.get('phMeter').screen, bal = M.get('balance').screen, ps = M.get('powerSupply').screen, bu = M.get('burette').screen, wb = M.get('waterBath').screen;
+    if (typeof ph !== 'function' || typeof bal !== 'function' || typeof ps !== 'function' || typeof bu !== 'function' || typeof wb !== 'function') { screenFails.push('missing screen fn'); return; }
     const p1 = ph({ calibrated: true, display: '4.00', displayFrom: '--', displayAt: 10, displayDur: 0.7 }, 30);
     if (!p1 || p1.text !== 'pH 4.00' || !p1.glow || p1.tiltX !== -16) screenFails.push('ph 4.00 label');
     const p2 = ph({ calibrated: true, display: '1.00', displayFrom: '4.00', displayAt: 10, displayDur: 0.65 }, 10.325);
@@ -142,6 +145,9 @@ const screenFails = [];
     const halfEnd = M.get('burette').build({ reading: 20.04, dripAt: 10, dripMode: 'half', dripCount: 1, dripDur: 1.3 }, 12, true).length;
     if (!(slowMid > base && slowEnd === base)) screenFails.push('burette slow drops base=' + base + ' mid=' + slowMid + ' end=' + slowEnd);
     if (!(halfMid > base && halfEnd === base)) screenFails.push('burette half drop base=' + base + ' mid=' + halfMid + ' end=' + halfEnd);
+    const w0 = wb({ running: false, temp: 37 }, 30), w1 = wb({ running: true, temp: 60 }, 30);
+    if (!Array.isArray(w0) || w0[0].text !== '25.0℃' || w0[1].text !== '设定 37℃ 待机') screenFails.push('waterBath idle=' + JSON.stringify(w0));
+    if (!Array.isArray(w1) || w1[0].text !== '60.0℃' || w1[1].text !== '设定 60℃ 恒温') screenFails.push('waterBath running=' + JSON.stringify(w1));
   } catch (e) { screenFails.push('exception: ' + e.message); }
 })();
 console.log('SCREENS ' + JSON.stringify({ fails: screenFails }));
@@ -184,6 +190,7 @@ try { load('../full-lab-physics.js'); } catch (e) { console.log('physics load sk
 load('recipes/recipe-kit.js');
 load('recipes/chem.js');
 load('recipes/chem-more.js');
+load('recipes/chem-electrolysis.js');
 load('recipes/chem-equil.js');
 load('recipes/chem-titration.js');
 load('recipes/chem-rate.js');
@@ -331,6 +338,7 @@ const solvers = {
   'chem-hood-mix': (def, S) => { A(def, S, 'b_naclo', 'pour'); A(def, S, 'b_hcl', 'pour'); A(def, S, 'rod', 'stir'); const r = rec(def, S); if (!r.exp.includes('次氯酸盐')) throw new Error('wrong reaction ' + r.exp); },
   'chem-bench-electro': (def, S) => { A(def, S, 'b_h2so4', 'pour'); A(def, S, 'el_zn', 'insert'); A(def, S, 'el_cu', 'insert'); A(def, S, 'galvo', 'connect'); const r = rec(def, S); if (!r.ok) throw new Error('electro should deflect'); },
   'chem-bench-plating': (def, S) => { A(def, S, 'b_cuso4', 'pour'); A(def, S, 'el_nail', 'insert'); A(def, S, 'el_cu', 'insert'); A(def, S, 'power', 'toggle'); const r = rec(def, S); if (!r.ok) throw new Error('plating should ok'); },
+  'chem-bench-electrolysis': (def, S) => { A(def, S, 'b_cucl2', 'pour'); const r1 = A(def, S, 'el_pos', 'insert'), r2 = A(def, S, 'el_neg', 'insert'); if (!r1 || r1.tone !== 'ok' || !r2 || r2.tone !== 'ok' || !O(S, 'el_pos').data.in || !O(S, 'el_neg').data.in) throw new Error('electrode insert failed'); if (O(S, 'beaker').data.liquidColor.join() !== '58,142,178') throw new Error('CuCl2 color wrong'); A(def, S, 'power', 'toggle'); if (!O(S, 'power').data.on || !O(S, 'el_pos').data.bubbles || !O(S, 'el_neg').data.coated || O(S, 'beaker').data.liquidColor[0] !== 198) throw new Error('electrolysis power failed'); const rp = D(def, S, 'paper', 'el_pos'); if (!rp || !rp.handled || !O(S, 'paper').data.blue || !S.flags.tested || O(S, 'paper').x >= O(S, 'el_pos').x) throw new Error('test paper failed ' + (rp && rp.msg)); if (!def.phenomenon(S).some(p => p.uid === 'el_pos' && /Cl₂/.test(p.text)) || !def.phenomenon(S).some(p => p.uid === 'paper' && /变蓝/.test(p.text))) throw new Error('Cl2 phenomena missing'); const r = rec(def, S); if (!r.sum.includes('CuCl₂') || !r.sum.includes('Cu + Cl₂↑') || !r.sum.includes('淀粉碘化钾')) throw new Error('electrolysis result wrong ' + r.sum); },
   'chem-bench-waterbath': (def, S) => { for (let i = 0; i < 5; i++) A(def, S, 'bath', 'temp'); if (O(S, 'bath').data.temp !== 37) throw new Error('temp not 37: ' + O(S, 'bath').data.temp); A(def, S, 'bath', 'run'); D(def, S, 'iodine', 'bath'); const r = rec(def, S); if (!r.ok) throw new Error('37C should not turn blue'); },
   'chem-hood-ester': (def, S) => { A(def, S, 'b_ethanol', 'add'); A(def, S, 'chips', 'add'); A(def, S, 'b_h2so4', 'add'); A(def, S, 'b_ch3cooh', 'add'); A(def, S, 'delivery', 'up'); A(def, S, 'lamp', 'heat'); rec(def, S); if (!O(S, 'receiver').data.oil) throw new Error('no oil layer'); },
   'chem-instrument-ph': (def, S) => { A(def, S, 'b_hcl', 'pour'); A(def, S, 'electrode', 'toBuffer'); A(def, S, 'meter', 'calibrate'); A(def, S, 'electrode', 'rinse'); A(def, S, 'electrode', 'toSample'); const r = rec(def, S); if (!r.sum.includes('1.00')) throw new Error('ph wrong ' + r.sum); },
@@ -393,6 +401,24 @@ const negFails = [];
     A(def, S, 'b_nacl', 'pour'); A(def, S, 'el_nail', 'insert'); A(def, S, 'el_cu', 'insert'); const r = A(def, S, 'power', 'toggle');
     if (r.tone !== 'bad' || O(S, 'power').data.on) negFails.push('plating NaCl should fail');
   } catch (e) { negFails.push('plating negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-electrolysis'), S = newState(def);
+    A(def, S, 'b_nacl', 'pour'); A(def, S, 'el_pos', 'insert'); A(def, S, 'el_neg', 'insert');
+    const rp = A(def, S, 'power', 'toggle');
+    if (!rp || rp.tone !== 'bad' || O(S, 'power').data.on) negFails.push('electrolysis should reject NaCl');
+    const rt = D(def, S, 'paper', 'el_pos');
+    if (!rt || rt.tone !== 'warn' || S.flags.tested) negFails.push('electrolysis test before power should warn');
+    const rc = A(def, S, 'beaker', 'clean');
+    if (!rc || rc.tone !== 'warn') negFails.push('electrolysis clean should require taking out rods');
+  } catch (e) { negFails.push('electrolysis negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-electrolysis'), S = newState(def);
+    A(def, S, 'b_cucl2', 'pour'); A(def, S, 'el_pos', 'insert'); A(def, S, 'el_neg', 'insert'); A(def, S, 'power', 'toggle');
+    const r = D(def, S, 'paper', 'el_neg');
+    if (!r || r.tone !== 'warn' || S.flags.tested || O(S, 'paper').data.blue) negFails.push('electrolysis paper on cathode should reject');
+    A(def, S, 'power', 'toggle'); A(def, S, 'el_pos', 'takeOut'); A(def, S, 'el_neg', 'takeOut'); A(def, S, 'beaker', 'clean');
+    if (O(S, 'power').data.on || O(S, 'beaker').data.contents.length) negFails.push('electrolysis reset after taking out');
+  } catch (e) { negFails.push('electrolysis cathode negative: ' + e.message); }
   try {
     let def = K.get('chem-bench-mix'), S = newState(def);
     A(def, S, 'b_cuso4', 'pour'); A(def, S, 'b_naoh', 'pour');
@@ -534,12 +560,12 @@ if (negFails.length) process.exitCode = 1;
   for (const id of allRecipes) if (!mappedRecipes.has(id)) fails.push('unmapped recipe ' + id);
   for (const id of mappedRecipes) if (!allRecipes.has(id)) fails.push('catalog references unknown recipe ' + id);
   for (const id of cardRecipeIds) if (!mappedRecipes.has(id)) fails.push('card recipe not in union ' + id);
-  if (mappedCards !== 19) fails.push('mappedCards expected 19 got ' + mappedCards);
-  if (mappedRecipes.size !== 31) fails.push('mappedRecipes expected 31 got ' + mappedRecipes.size);
+  if (mappedCards !== 20) fails.push('mappedCards expected 20 got ' + mappedCards);
+  if (mappedRecipes.size !== 32) fails.push('mappedRecipes expected 32 got ' + mappedRecipes.size);
   if (ext.length !== 10) fails.push('extensions expected 10 got ' + ext.length);
   if (LC && LC.bench3d && LC.bench3d.mappedCards !== mappedCards) fails.push('ledger mappedCards drift');
   if (LC && LC.bench3d && LC.bench3d.mappedRecipes !== cardRecipeIds.size) fails.push('ledger mappedRecipes drift');
-  for (const [rid, cid, rel] of [['chem-bench-titration', 'HX-LAB-11', 'variant'], ['chem-instrument-volflask', 'HX-LAB-2.10', 'exact'], ['phy-mech-spring', 'WL-04', 'exact'], ['phy-optics-double', 'WL-19', 'exact'], ['bio-prep-pcr', 'SW-36', 'partial'], ['bio-prep-gel', 'SW-36', 'partial'], ['chem-bench-salt', 'HX-LAB-4', 'related']]) {
+  for (const [rid, cid, rel] of [['chem-bench-titration', 'HX-LAB-11', 'variant'], ['chem-bench-electrolysis', 'HX-LAB-15', 'exact'], ['chem-instrument-volflask', 'HX-LAB-2.10', 'exact'], ['phy-mech-spring', 'WL-04', 'exact'], ['phy-optics-double', 'WL-19', 'exact'], ['bio-prep-pcr', 'SW-36', 'partial'], ['bio-prep-gel', 'SW-36', 'partial'], ['chem-bench-salt', 'HX-LAB-4', 'related']]) {
     const i = CAT && CAT.info ? CAT.info(rid) : null;
     if (!i || !i.card || i.card.id !== cid || i.relation !== rel) fails.push('link ' + rid + ' != ' + cid + '/' + rel);
   }
@@ -548,6 +574,7 @@ if (negFails.length) process.exitCode = 1;
   const html = fs.readFileSync(path.join(__dirname, '..', '全真实验室.html'), 'utf8');
   if (html.indexOf('experiments-data.js') < 0) fails.push('全真实验室.html missing experiments-data.js');
   if (html.indexOf('bench/bench-catalog.js') < 0) fails.push('全真实验室.html missing bench-catalog.js');
+  for (const src of ['bench/models/carbon-rod.js', 'bench/models/test-paper.js', 'bench/recipes/chem-electrolysis.js']) if (html.indexOf(src) < 0) fails.push('全真实验室.html missing ' + src);
   const st = CAT && CAT.stats ? CAT.stats() : {};
   console.log('CATALOG ' + JSON.stringify({ cards: (LC && LC.labs || []).length, mappedCards, cardRecipes: cardRecipeIds.size, allRecipes: allRecipes.size, extensions: ext.length, stats: st, fails }));
   if (fails.length) process.exitCode = 1;

@@ -42,7 +42,8 @@
     "lab-phy-comm": "scripts/check-phy-comm.cjs",
     "lab-phy-cyclo": "scripts/check-phy-cyclo.cjs",
     "lab-phy-ampere": "scripts/check-phy-ampere.cjs",
-    "lab-phy-mass": "scripts/check-phy-mass.cjs"
+    "lab-phy-mass": "scripts/check-phy-mass.cjs",
+    "lab-phy-selector": "scripts/check-phy-selector.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2394,6 +2395,18 @@
       "source": "phy-mass.js",
       "style": "phy-mass.css",
       "suite": "lab-phy-mass",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-selector",
+      "title": "速度选择器与组合场 · 带电粒子在组合场中的运动交互实验（¹H⁺/²H⁺/³H⁺/α、E/B₁/v/B₂ 可调、E 向下与 B₁ ⊗ 向里、v=v₀=E/B₁ 平衡选速、v>v₀ 上偏/v<v₀ 下偏被极板截获、通过狭缝进入 B₂ ⊙ 向外做半圆偏转 r=mv/(qB₂) 与 x=2r、对比弧线 H:D:T=1:2:3 与 α/氘核重合、可拖粒子/进度条与受力箭头、测量表 CSV、记录本与全真电学平台互通）",
+      "api": "PhySelector",
+      "kind": "support",
+      "source": "phy-selector.js",
+      "style": "phy-selector.css",
+      "suite": "lab-phy-selector",
       "pages": [
         "物理演示.html"
       ]

@@ -206,7 +206,7 @@ test('流程拆分与课代表：物理流程独立、四页加载顺序、LABS 
   const mainKeys = Object.keys(P).filter((k) => k.indexOf('chem:') === 0 || k.indexOf('bio:') === 0);
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
   assert.strictEqual(mainKeys.length, 12);
-  assert.strictEqual(phyKeys.length, 17);
+  assert.strictEqual(phyKeys.length, 18);
   assert(P['phy:ampere'] && P['phy:ampere'].steps.length === 5 && P['phy:ampere'].source.includes('安培力'));
   assert(P['phy:ampere'].steps.every((s) => s.t && s.do && s.why && s.trap));
   assert(P['chem:bench'] && P['bio:microscope'] && !mainFile.includes('"phy:incline"'));
@@ -219,7 +219,7 @@ test('流程拆分与课代表：物理流程独立、四页加载顺序、LABS 
   });
   const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
   assert(coach.includes("'phy:ampere':{name:'安培力 · 磁场对通电导线的作用',host:'#phy-ampere .canvas-wrap'}"));
-  return '化学/生物 12 流程 + 物理 17 流程（安培力 5 步）· 四页顺序加载 · LABS 已登记';
+  return '化学/生物 12 流程 + 物理 18 流程（安培力 5 步）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800', () => {
@@ -233,10 +233,10 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   const psup = contract.support.find((x) => x.id === 'lab-procedures-phy' || x.source === 'lab-procedures-phy.js');
   assert(psup && psup.source === 'lab-procedures-phy.js');
   assert(bridge.includes("'phy-ampere': '安培力'") && bridge.includes("'phy-ampere': '#fb923c'") && bridge.includes('物理演示.html#ampere'));
-  assert(bridge.includes("var VERSION = '1.16.0'"));
-  assert.strictEqual(units.version, '1.12.0');
-  assert.strictEqual(units.unitsOf('phy').length, 39);
-  assert.strictEqual(units.recipesOf('phy').length, 15);
+  assert(bridge.includes("var VERSION = '1.17.0'"));
+  assert.strictEqual(units.version, '1.13.0');
+  assert.strictEqual(units.unitsOf('phy').length, 40);
+  assert.strictEqual(units.recipesOf('phy').length, 16);
   const u = units.unitById('phy-conductor');
   assert(u && u.name === '通电导体棒' && u.note.includes('F=BIL sinθ'));
   const recipe = units.recipeById('phy-ampere');
@@ -244,12 +244,12 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(recipe.slots.length, 6);
   assert.strictEqual(recipe.slots.reduce((n, s) => n + s.count, 0), 6);
   assert(units.match('phy-ampere', { 'phy-power': 1, 'phy-switch': 1, 'phy-rheostat': 1, 'phy-ammeter': 1, 'phy-conductor': 1, 'phy-magnet': 1 }).ok);
-  assert(view.includes("VERSION = '1.11.0'") && view.includes("recipe.linkTab==='ampere'"));
+  assert(view.includes("VERSION = '1.12.0'") && view.includes("recipe.linkTab==='ampere'"));
   const linesA = fs.readFileSync(path.join(LAB, 'phy-ampere.js'), 'utf8').split(/\r?\n/).length;
   const linesP = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8').split(/\r?\n/).length;
   const linesM = fs.readFileSync(path.join(LAB, 'lab-procedures.js'), 'utf8').split(/\r?\n/).length;
   assert(linesA <= 800 && linesP <= 800 && linesM <= 800, '行数超限 ' + linesA + '/' + linesP + '/' + linesM);
-  return sup.id + ' / ' + sup.suite + ' / 物理 39 单位 15 配方 / 行数 ' + linesA + '+' + linesP + '+' + linesM;
+  return sup.id + ' / ' + sup.suite + ' / 物理 40 单位 16 配方 / 行数 ' + linesA + '+' + linesP + '+' + linesM;
 });
 
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

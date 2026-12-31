@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="phy-comm.css">
 <link rel="stylesheet" href="phy-ampere.css">
 <link rel="stylesheet" href="phy-mass.css">
+<link rel="stylesheet" href="phy-selector.css">
 <link rel="stylesheet" href="phy-cyclo.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
@@ -77,6 +78,7 @@
 <button class="subtab" data-phy="comm" role="tab" aria-selected="false">无线电波的发射与接收</button>
         <button class="subtab" data-phy="ampere" role="tab" aria-selected="false">安培力 · 磁场对通电导线的作用</button>
         <button class="subtab" data-phy="mass" role="tab" aria-selected="false">质谱仪 · 带电粒子在匀强磁场中的运动</button>
+        <button class="subtab" data-phy="selector" role="tab" aria-selected="false">速度选择器 · 带电粒子在组合场中的运动</button>
 <button class="subtab" data-phy="cyclo" role="tab" aria-selected="false">回旋加速器 · 洛伦兹力与现代科技</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
@@ -1143,6 +1145,117 @@
       </div>
       <p class="footer-note">说明：本实验采用教材中的单级加速+匀强磁场偏转模型：离子从静止经电压 U 加速后垂直进入磁感应强度为 B 的匀强磁场（⊙ 表示垂直纸面向外），做半径 r=√(2mU/q)/B 的半圆运动并打在探测板 D 上，落点距狭缝 x=2r。模型忽略重力、相对论效应与边界场；¹H⁺/²H⁺/³H⁺/α 的质量按 1/2/3/4 u、电荷按 1/1/1/2 e 教学近似。</p>
     </div>
+    <div id="phy-selector" style="display:none">
+      <div class="workflow" id="ssFlow" aria-label="速度选择器与组合场实验流程">
+        <span class="flow-step on" data-ss-step="select"><b>1</b>调节 E、B₁ 与 v，寻找平衡条件 v₀=E/B₁</span>
+        <span class="flow-step" data-ss-step="field"><b>2</b>判断受力：qE 向下、qvB₁ 向上，v&gt;v₀ 上偏、v&lt;v₀ 下偏</span>
+        <span class="flow-step" data-ss-step="filter"><b>3</b>速度选择器只选速度，v₀ 与离子的 m、q 无关</span>
+        <span class="flow-step" data-ss-step="analyze"><b>4</b>通过狭缝进入 B₂（⊙ 向外）做半圆偏转，r=mv/(qB₂)，x=2r</span>
+        <span class="flow-step" data-ss-step="iso"><b>5</b>同一 v₀、B₂ 下 r∝m/q；H:D:T 半径比 1:2:3，α 与氘核重合</span>
+      </div>
+      <div class="apparatus-bar" aria-label="速度选择器与组合场器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="4" fill="none"/><path d="M16 12 L24 12 M20 8 L20 16" fill="none"/></svg><b>离子源</b>·H⁺/D⁺/T⁺/α</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M6 5 L34 5 M6 19 L34 19 M14 7 L14 17 M26 7 L26 17" fill="none"/></svg><b>速度选择器</b>·E 向下 + B₁ ⊗ 向里</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8" fill="none"/><circle cx="20" cy="12" r="2" fill="none"/></svg><b>匀强磁场 B₂</b>·⊙ 垂直纸面向外</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 L20 21 M14 17 A9 9 0 0 1 14 7 M16 11 L14 7 L10 9" fill="none"/></svg><b>探测板 D</b>·落点 x=2r</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M5 18 L35 18 M8 18 L8 8 M20 18 L20 5 M32 18 L32 9" fill="none"/></svg><b>测量与记录</b>·v₀/r/x → 判定</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap ss-canvas-wrap">
+            <canvas id="ssCanvas" width="760" height="390" aria-label="速度选择器与组合场：离子从离子源水平进入上板正下板负的速度选择器（E 向下、B₁ 垂直纸面向里），调节 v、E、B₁ 观察电场力与洛伦兹力是否平衡；通过狭缝后进入 B₂（⊙ 向外）做半圆偏转并落在探测板 x=2r 处；可拖动粒子、底部进度条或调节参数"></canvas>
+            <div class="legend ss-legend">
+              <span><i class="ss-key"></i>¹H⁺ 质子（r∝m/q）</span>
+              <span><i class="ss-key ss-key-d"></i>²H⁺ 氘核</span>
+              <span><i class="ss-key ss-key-t"></i>³H⁺ 氚核</span>
+              <span><i class="ss-key ss-key-a"></i>α 粒子（与氘核重合）</span>
+              <span><i class="ss-key ss-key-e"></i>电场力 qE</span>
+              <span><i class="ss-key ss-key-f"></i>洛伦兹力 qvB₁</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 速度选择器（E 向下、B₁ ⊗ 向里）+ 磁偏转分析室（B₂ ⊙ 向外）</b><span id="ssCaption">—</span></p>
+          <div class="metrics ss-metrics" style="margin-top:12px">
+            <div class="metric"><span>离子</span><b id="ssMIon">质子 ¹H⁺</b></div>
+            <div class="metric"><span>判定结果</span><b id="ssMVerdict">恰好通过</b></div>
+            <div class="metric"><span>通过速度 v₀=E/B₁</span><b id="ssMV0">2.00×10⁵ m/s</b></div>
+            <div class="metric"><span>离子速度 v</span><b id="ssMV">2.00×10⁵ m/s</b></div>
+            <div class="metric"><span>半圆半径 r</span><b id="ssMR">2.09 cm</b></div>
+            <div class="metric"><span>落点 x=2r</span><b id="ssMX">4.18 cm</b></div>
+          </div>
+          <div class="metrics ss-metrics-2">
+            <div class="metric"><span>半圆时间 t=T/2</span><b id="ssMTHalf">327.9 ns</b></div>
+            <div class="metric"><span>电场力 qE</span><b id="ssMFe">6.40×10⁻¹⁵ N</b></div>
+            <div class="metric"><span>洛伦兹力 qvB₁</span><b id="ssMFm">6.40×10⁻¹⁵ N</b></div>
+            <div class="metric"><span>速度比 v/v₀</span><b id="ssMRatio">1.000</b></div>
+            <div class="metric"><span>比荷 m/q</span><b id="ssMMQ">1.00 u/e</b></div>
+          </div>
+          <div class="ss-prog-row" id="ssProgRow">
+            <label for="ssProg">轨迹进度</label>
+            <input type="range" id="ssProg" min="0" max="1000" step="1" value="0" aria-label="轨迹进度">
+            <b id="ssProgVal">0%</b>
+          </div>
+          <div class="ss-actions">
+            <button class="btn primary" id="ssRun" type="button">▶ 开始演示</button>
+            <button class="btn" id="ssReset" type="button">复位</button>
+            <button class="btn small" id="ssSave" type="button">保存到记录本</button>
+            <a class="btn small" id="ssFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="ssSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「速度选择器」· 电学平台工位）。</p>
+          <div class="card soft ss-trials">
+            <div class="ss-trials-head"><h3>测量记录</h3><span class="pill" id="ssCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="ss-trial-table">
+                <thead><tr><th>次数</th><th>离子</th><th>E/(kV/m)</th><th>B₁/T</th><th>v/(10⁵m/s)</th><th>v₀/(10⁵m/s)</th><th>判定</th><th>r/cm</th><th>x=2r/cm</th><th>结论</th></tr></thead>
+                <tbody id="ssRows"><tr><td colspan="10" class="note">点击“开始演示”或拖动粒子查看轨迹，再点击“记录一组数据”，对比不同离子、速度 v、电场 E、选择磁场 B₁ 与分析磁场 B₂ 下的判定、半径与落点。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="ss-actions" style="margin-top:8px">
+              <button class="btn small" id="ssRecord" type="button">记录一组数据</button>
+              <button class="btn small" id="ssCsv" type="button">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="ssState">待验证</span></div>
+          <div class="ss-ions" role="group" aria-label="选择离子">
+            <button class="btn on" type="button" data-ss-ion="h" aria-pressed="true">质子 ¹H⁺</button>
+            <button class="btn" type="button" data-ss-ion="d" aria-pressed="false">氘核 ²H⁺</button>
+            <button class="btn" type="button" data-ss-ion="t" aria-pressed="false">氚核 ³H⁺</button>
+            <button class="btn" type="button" data-ss-ion="alpha" aria-pressed="false">α 粒子 ⁴He²⁺</button>
+          </div>
+          <div class="ss-controls">
+            <div class="control"><label><span>电场强度 E（上板 +、下板 −，竖直向下）</span><b id="ssEVal">40 kV/m</b></label><input type="range" id="ssE" min="20" max="80" step="4" value="40" aria-label="电场强度 E"></div>
+            <div class="control"><label><span>选择磁场 B₁（⊗ 垂直纸面向里）</span><b id="ssB1Val">0.20 T</b></label><input type="range" id="ssB1" min="0.1" max="0.4" step="0.02" value="0.2" aria-label="选择磁场 B1"></div>
+            <div class="control"><label><span>离子速度 v（沿束轴向右）</span><b id="ssVVal">2.00×10⁵ m/s</b></label><input type="range" id="ssV" min="0.5" max="5" step="0.05" value="2" aria-label="离子速度 v"></div>
+            <div class="control"><label><span>分析磁场 B₂（⊙ 垂直纸面向外）</span><b id="ssB2Val">0.10 T</b></label><input type="range" id="ssB2" min="0.05" max="0.15" step="0.01" value="0.1" aria-label="分析磁场 B2"></div>
+          </div>
+          <p class="note" id="ssWarn" role="status">待验证：调节 E、B₁、v 与 B₂，观察离子能否沿直线通过速度选择器；只有 v=v₀=E/B₁ 时电场力与洛伦兹力平衡。</p>
+          <div class="card soft ss-rule-card">
+            <h3>速度选择器与组合场速查（选速 · 偏转 · 筛选 · 分析 · 分离）</h3>
+            <div class="table-wrap">
+              <table class="ss-rule-table">
+                <colgroup><col style="width:19%"><col style="width:31%"><col style="width:50%"></colgroup>
+                <thead><tr><th>环节</th><th>规律 / 公式</th><th>结论与提示</th></tr></thead>
+                <tbody>
+                  <tr data-ss-row="select"><td>平衡条件</td><td>qE = qvB₁ → v₀ = E/B₁</td><td>电场力向下、洛伦兹力向上；二力平衡时离子沿直线通过狭缝。v₀ 只由 E、B₁ 决定，与离子的质量 m、电荷量 q 无关</td></tr>
+                  <tr data-ss-row="field"><td>场方向与偏转</td><td>E 竖直向下（上板 +、下板 −）；B₁ ⊗ 向里</td><td>v&gt;v₀：qvB₁&gt;qE，合力向上，向上偏转被上极板截获；v&lt;v₀：电场力偏大，向下偏转被下极板截获</td></tr>
+                  <tr data-ss-row="filter"><td>正、负电荷与筛选</td><td>平衡条件 v₀ = E/B₁ 不变</td><td>负离子的电场力与洛伦兹力同时反向，仍须 v=E/B₁ 才能通过；速度选择器只选速度，不选质量或电荷量</td></tr>
+                  <tr data-ss-row="analyze"><td>分析磁场与落点</td><td>qvB₂ = mv²/r → r = mv/(qB₂)，x = 2r</td><td>通过狭缝的离子速度都等于 v₀，垂直进入 B₂（⊙ 向外）做半圆偏转，落点距狭缝 x=2r；半圆时间 t=T/2=πm/(qB₂)</td></tr>
+                  <tr data-ss-row="iso"><td>分离不同离子</td><td>同一 v₀、B₂：r ∝ m/q</td><td>¹H⁺:²H⁺:³H⁺ 半径比 1:2:3（对比质谱仪的 1:√2:√3）；α（⁴He²⁺）与氘核 m/q 相同，轨迹与落点重合</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">速度选择器是质谱仪等装置的前置选速部件：只有速度满足 v₀=E/B₁ 的离子才能沿直线穿过狭缝进入后续分析磁场，再按比荷 m/q 分开。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note ss-formula" id="ssFormula" style="margin:0 0 6px">v₀ = E/B₁ = 40 kV/m ÷ 0.20 T = 2.00×10⁵ m/s；qE = qvB₁；r = mv/(qB₂) = 2.09 cm；x = 2r = 4.18 cm</p>
+            <p class="note" id="ssConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：本实验为俯视示意图，速度选择器极板上板带正电、下板带负电，E 竖直向下；B₁ 垂直纸面向里（⊗），正离子受到的电场力向下、洛伦兹力向上，二力平衡时 qE=qvB₁ → v₀=E/B₁，与离子的 m、q 无关；v&gt;v₀ 向上偏转、v&lt;v₀ 向下偏转，均被相应极板截获。通过狭缝的离子以速度 v₀ 垂直进入 B₂（⊙ 垂直纸面向外）做半圆偏转，r=mv/(qB₂)、x=2r、t=T/2=πm/(qB₂)。模型忽略重力、极板边缘效应与相对论效应；¹H⁺/²H⁺/³H⁺/α 的质量按 1/2/3/4 u、电荷按 1/1/1/2 e 教学近似。</p>
+    </div>
     <div id="phy-cyclo" style="display:none">
       <div class="workflow" id="cyFlow" aria-label="回旋加速器实验流程">
         <span class="flow-step on"><b>1</b>认识两个 D 形盒与垂直盒面向里的匀强磁场 B</span>
@@ -1692,6 +1805,7 @@
 <script src="phy-comm.js"></script>
 <script src="phy-ampere.js"></script>
 <script src="phy-mass.js"></script>
+<script src="phy-selector.js"></script>
 <script src="phy-cyclo.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>

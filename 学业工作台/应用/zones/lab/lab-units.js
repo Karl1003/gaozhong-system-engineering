@@ -3,7 +3,7 @@
    换产物只换配方，不重写单位库。纯数据 / 规则 API 可在 Node 中 require，浏览器挂 window.LabUnits。 */
 (function(root){
   'use strict';
-  var VERSION = '1.12.0';
+  var VERSION = '1.13.0';
   var SUBJECT_ORDER = ['bio','chem','phy','math'];
 
   function unit(id,name,symbol,color,shape,role,note,extra){
@@ -271,7 +271,8 @@
     unit('phy-hv-ac','高频交变电源','~','#fbbf24','chip','电源装置','频率等于粒子回旋频率 f=qB/(2πm)，使粒子每半周经过窄缝时都被加速。'),
     unit('phy-ion-source','离子源','+','#34d399','chip','粒子源','在回旋加速器中心产生并注入质子、氘核或 α 粒子等带电粒子。'),
     unit('phy-accelerator-plate','加速电极板','U','#f87171','chip','加速装置','两块带孔平行金属板，间加加速电压 U，使离子从静止加速：qU=½mv²，v=√(2qU/m)。'),
-    unit('phy-detector','探测板','D','#fbbf24','square','探测装置','放在磁场偏转区末端，记录离子落点；狭缝到落点的距离 x=2r，用来求半径 r 与比荷 m/q。')
+    unit('phy-detector','探测板','D','#fbbf24','square','探测装置','放在磁场偏转区末端，记录离子落点；狭缝到落点的距离 x=2r，用来求半径 r 与比荷 m/q。'),
+    unit('phy-velocity-selector','速度选择器','VS','#14b8a6','chip','筛选装置','上下极板间 E 竖直向下、B₁ 垂直纸面向里；只有 v=E/B₁ 的离子受力平衡沿直线通过狭缝，与 m、q 无关。')
   ];
   var PHY_RECIPES = [
     recipe('phy-series','phy','串联电路','串联电路','I=I₁=I₂, U=U₁+U₂, R=R₁+R₂',
@@ -348,7 +349,12 @@
       '离子从离子源经电压 U 加速后垂直进入匀强磁场 B，洛伦兹力提供向心力做半圆偏转，不同 m/q 的离子落在探测板不同位置。',
       ['离子源产生 ¹H⁺/²H⁺/³H⁺/α 正离子','加速电极板间电压 U 使离子获得动能 qU=½mv²','狭缝后垂直进入匀强磁场 B（⊙ 向外）做半圆偏转','比较探测板落点 x=2r：r∝√(m/q)，由 x 反推 m/q'],
       [['phy-ion-source',1,'离子源'],['phy-accelerator-plate',1,'加速电极板'],['phy-detector',1,'探测板'],['phy-magnet',1,'匀强磁场']],'装置组装',
-      '先加速后偏转：v=√(2qU/m)，r=mv/(qB)=√(2mU/q)/B，x=2r；T=2πm/(qB) 与速度无关；¹H⁺:²H⁺:³H⁺ 半径比 1:√2:√3，α 与 ²H⁺ m/q 相同轨迹重合。','mass','')
+      '先加速后偏转：v=√(2qU/m)，r=mv/(qB)=√(2mU/q)/B，x=2r；T=2πm/(qB) 与速度无关；¹H⁺:²H⁺:³H⁺ 半径比 1:√2:√3，α 与 ²H⁺ m/q 相同轨迹重合。','mass',''),
+    recipe('phy-selector','phy','速度选择器与组合场','速度选择器','qE = qvB₁ → v₀ = E/B₁；qvB₂ = mv²/r → r = mv/(qB₂)，x = 2r',
+      '离子先通过正交电磁场组成的速度选择器：只有速度 v=v₀=E/B₁ 的离子受力平衡沿直线穿过狭缝，再进入匀强磁场 B₂ 做半圆偏转，按比荷 m/q 分开。',
+      ['离子源产生 ¹H⁺/²H⁺/³H⁺/α 正离子沿束轴射入','上板 + 下板 − 的电场 E 向下、B₁ ⊗ 向里，平衡时 qE=qvB₁ → v₀=E/B₁','v>v₀ 向上偏转被上极板截获，v<v₀ 向下偏转被下极板截获，只有 v=v₀ 通过狭缝','进入 B₂（⊙ 向外）做半圆偏转：r=mv/(qB₂)、x=2r，同一 v₀ 下 r∝m/q（H:D:T=1:2:3，α 与氘核重合）'],
+      [['phy-ion-source',1,'离子源'],['phy-velocity-selector',1,'速度选择器'],['phy-magnet',1,'匀强磁场'],['phy-detector',1,'探测板']],'装置组装',
+      '速度选择器只选速度：qE=qvB₁ → v₀=E/B₁，与 m、q 无关；v>v₀ 向上偏转、v<v₀ 向下偏转；分析磁场中 r=mv/(qB₂)、x=2r，同一 v₀、B₂ 下 r∝m/q，¹H⁺:²H⁺:³H⁺=1:2:3，α 与 ²H⁺ 重合。','selector','')
   ];
   var PHY_COMPARES = [
     cmp('phy-cmp-series-parallel','phy','串联 vs 并联',['串联电路','并联电路'],[

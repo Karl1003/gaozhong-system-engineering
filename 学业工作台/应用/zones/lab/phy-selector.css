@@ -1,0 +1,54 @@
+#phy-selector .ss-canvas-wrap canvas{width:100%;height:390px;display:block;border-radius:12px;touch-action:none;cursor:grab}
+#phy-selector .ss-canvas-wrap canvas:active{cursor:grabbing}
+#phy-selector .card{min-width:0}
+#phy-selector .ss-metrics{grid-template-columns:repeat(6,1fr)}
+#phy-selector .ss-metrics .metric b{font-size:13px}
+#phy-selector .ss-metrics-2{grid-template-columns:repeat(5,1fr);margin-top:8px}
+#phy-selector .ss-metrics-2 .metric b{font-size:13px}
+#phy-selector .ss-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px;font-size:12px;color:var(--muted,#536476);line-height:1.5}
+#phy-selector .ss-legend span{display:inline-flex;align-items:center;gap:5px}
+#phy-selector .ss-key{display:inline-block;width:14px;height:4px;border-radius:2px;background:#22d3ee}
+#phy-selector .ss-key-d{background:#fbbf24}
+#phy-selector .ss-key-t{background:#a78bfa}
+#phy-selector .ss-key-a{background:#f472b6}
+#phy-selector .ss-key-e{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid #f87171}
+#phy-selector .ss-key-f{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #34d399}
+#phy-selector .ss-prog-row{display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:12px;color:var(--muted,#536476)}
+#phy-selector .ss-prog-row input[type="range"]{flex:1;min-width:0}
+#phy-selector .ss-prog-row b{color:var(--text,#15212b);font-family:ui-monospace,Consolas,monospace;min-width:38px;text-align:right}
+#phy-selector .ss-ions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#phy-selector .ss-ions .btn{flex:1 1 96px;padding:8px 10px;border-radius:8px}
+#phy-selector .ss-ions .btn.on{background:#14b8a6;border-color:#14b8a6;color:#041513;font-weight:700}
+#phy-selector .ss-controls .control{margin-bottom:10px}
+#phy-selector .ss-controls label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted,#536476);margin-bottom:4px}
+#phy-selector .ss-controls label b{color:var(--text,#15212b);font-family:ui-monospace,Consolas,monospace}
+#phy-selector .ss-controls input[type="range"]{width:100%}
+#phy-selector .ss-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-selector #ssSaveMsg{min-height:18px;margin:8px 0 0}
+#phy-selector #ssWarn{min-height:18px;margin:0 0 8px;line-height:1.6}
+#phy-selector .ss-trials{margin-top:12px}
+#phy-selector .ss-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-selector .ss-trials-head h3{margin:0}
+#phy-selector .ss-trial-table{width:100%;border-collapse:collapse}
+#phy-selector .ss-trial-table td,#phy-selector .ss-trial-table th{padding:4px 6px;font-size:12px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-selector .ss-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-selector .ss-trial-table td.note{white-space:normal}
+#phy-selector .ss-rule-card{margin-top:8px}
+#phy-selector .ss-rule-card .table-wrap{max-height:none;overflow-x:auto;overflow-y:visible}
+#phy-selector .ss-rule-table{width:100%;border-collapse:collapse;table-layout:fixed}
+#phy-selector .ss-rule-table td,#phy-selector .ss-rule-table th{padding:4px 5px;font-size:12px;border-bottom:1px solid rgba(139,155,176,.16);text-align:left;vertical-align:top;line-height:1.45;overflow-wrap:anywhere}
+#phy-selector .ss-rule-table th{color:var(--sci-muted,#536476);font-weight:600;white-space:normal;line-height:1.35}
+#phy-selector .ss-rule-table tr.on td{background:rgba(20,184,166,.18);color:var(--text,#0f2a33);font-weight:700}
+#phy-selector .ss-formula{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+@media (max-width:760px){
+  #phy-selector .ss-metrics,#phy-selector .ss-metrics-2{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  #phy-selector .ss-canvas-wrap canvas{height:480px}
+  #phy-selector .ss-metrics .metric b{font-size:13px}
+  #phy-selector .ss-metrics-2 .metric b{font-size:12px}
+  #phy-selector .ss-trial-table td,#phy-selector .ss-trial-table th{padding:4px 4px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  #phy-selector .ss-canvas-wrap canvas{cursor:default}
+}

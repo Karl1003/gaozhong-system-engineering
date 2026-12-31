@@ -179,6 +179,7 @@
     'phy:comm':{name:'无线电波的发射与接收',host:'#phy-comm .canvas-wrap'},
     'phy:ampere':{name:'安培力 · 磁场对通电导线的作用',host:'#phy-ampere .canvas-wrap'},
     'phy:mass':{name:'质谱仪 · 带电粒子在匀强磁场中的运动',host:'#phy-mass .canvas-wrap'},
+    'phy:selector':{name:'速度选择器 · 带电粒子在组合场中的运动',host:'#phy-selector .canvas-wrap'},
     'phy:cyclo':{name:'回旋加速器 · 洛伦兹力与现代科技',host:'#phy-cyclo .canvas-wrap'},
     'phy:lens':{name:'凸透镜成像 · 探究成像规律',host:'#phy-lens .canvas-wrap'}
   };;

@@ -1,0 +1,106 @@
+{
+  "time": "2026-12-31T13:09:13.916Z",
+  "checks": {
+    "页面启动：目录 103 卡 + 通道 2D/2.5D 与 3D 并存": {
+      "pass": true,
+      "detail": "{\"cards\":103,\"mappedCards\":19,\"extensions\":10,\"demoDimension\":\"2D/2.5D\",\"bench3dDimension\":\"3D\"}"
+    },
+    "目录卡映射：19 张已映射、10 个拓展/仪器配方": {
+      "pass": true,
+      "detail": "{\"cards\":103,\"mappedCards\":19,\"extensions\":10,\"demoDimension\":\"2D/2.5D\",\"bench3dDimension\":\"3D\"}"
+    },
+    "滴定映射：chem-bench-titration → HX-LAB-11 · 变式实现": {
+      "pass": true,
+      "detail": "{\"mapped\":true,\"card\":{\"id\":\"HX-LAB-11\",\"subject\":\"HX\",\"book\":\"选择性必修1 化学反应原理\",\"ch\":\"第三章 水溶液中的离子反应与平衡 · 实验活动2\",\"title\":\"强酸与强碱的中和滴定\",\"type\":\"实验活动\",\"relation\":\"variant\",\"note\":\"目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式\"},\"cards\":[{\"id\":\"HX-LAB-11\",\"subject\":\"HX\",\"book\":\"选择性必修1 化学反应原理\",\"ch\":\"第三章 水溶液中的离子反应与平衡 · 实验活动2\",\"title\":\"强酸与强碱的中和滴定\",\"type\":\"实验活动\",\"relation\":\"variant\",\"note\":\"目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式\"}],\"relation\":\"variant\",\"note\":\"目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式\",\"extension\":null}"
+    },
+    "pH 计为拓展仪器：无目录卡对应": {
+      "pass": true,
+      "detail": "{\"recipeId\":\"chem-instrument-ph\",\"title\":\"用 pH 计测定溶液的 pH\",\"kind\":\"instrument\",\"note\":\"基础仪器操作，服务于多张化学与生物目录卡，无独立目录卡\"}"
+    },
+    "物理/生物映射标签：WL-04 完整实现、SW-08 完整实现": {
+      "pass": true,
+      "detail": "WL-04 · 实验：探究弹簧弹力与形变量的关系 · 完整实现 | SW-08 · 探究植物细胞的吸水和失水 · 完整实现"
+    },
+    "开台面：右侧实验目的下显示目录卡徽标（编号、卡名、变式、差异说明）": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-11 · 强酸与强碱的中和滴定 · 变式实现\n目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式"
+    },
+    "拓展仪器：右侧显示「拓展实验 · 目录暂无对应卡」": {
+      "pass": true,
+      "detail": "拓展实验 · 目录暂无对应卡：基础仪器操作，服务于多张化学与生物目录卡，无独立目录卡"
+    },
+    "实验记录本：Markdown 与 CSV 导出带目录卡号": {
+      "pass": true,
+      "detail": "{\"md\":true,\"csv\":true}"
+    }
+  },
+  "states": {
+    "stats": {
+      "ready": true,
+      "stats": {
+        "cards": 103,
+        "mappedCards": 19,
+        "extensions": 10,
+        "demoDimension": "2D/2.5D",
+        "bench3dDimension": "3D"
+      },
+      "card": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-11",
+          "subject": "HX",
+          "book": "选择性必修1 化学反应原理",
+          "ch": "第三章 水溶液中的离子反应与平衡 · 实验活动2",
+          "title": "强酸与强碱的中和滴定",
+          "type": "实验活动",
+          "relation": "variant",
+          "note": "目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-11",
+            "subject": "HX",
+            "book": "选择性必修1 化学反应原理",
+            "ch": "第三章 水溶液中的离子反应与平衡 · 实验活动2",
+            "title": "强酸与强碱的中和滴定",
+            "type": "实验活动",
+            "relation": "variant",
+            "note": "目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式"
+          }
+        ],
+        "relation": "variant",
+        "note": "目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式",
+        "extension": null
+      },
+      "ext": {
+        "mapped": false,
+        "card": null,
+        "cards": [],
+        "relation": "",
+        "note": "基础仪器操作，服务于多张化学与生物目录卡，无独立目录卡",
+        "extension": {
+          "recipeId": "chem-instrument-ph",
+          "title": "用 pH 计测定溶液的 pH",
+          "kind": "instrument",
+          "note": "基础仪器操作，服务于多张化学与生物目录卡，无独立目录卡"
+        }
+      },
+      "phy": "WL-04 · 实验：探究弹簧弹力与形变量的关系 · 完整实现",
+      "bio": "SW-08 · 探究植物细胞的吸水和失水 · 完整实现"
+    },
+    "badge": "目录卡 HX-LAB-11 · 强酸与强碱的中和滴定 · 变式实现\n目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式",
+    "extBadge": "拓展实验 · 目录暂无对应卡：基础仪器操作，服务于多张化学与生物目录卡，无独立目录卡",
+    "notebook": {
+      "md": true,
+      "csv": true
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 8,
+    "total": 8,
+    "jsErrors": 0
+  }
+}

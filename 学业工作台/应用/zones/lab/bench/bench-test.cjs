@@ -195,6 +195,8 @@ load('recipes/bio-prep-catalase.js');
 load('recipes/bio-prep-pigment.js');
 load('recipes/phy.js');
 load('recipes/phy-more.js');
+load('../experiments-data.js');
+load('bench-catalog.js');
 load('bench-env.js');
 const K = global.LabBenchRecipes;
 const ENV = global.LabBenchEnv;
@@ -208,15 +210,18 @@ else {
   try {
     NB.clear();
     if (NB.count() !== 0) nbFails.push('initial count');
-    const e = NB.add({ subject: 'chem', subjectName: '化学', station: 'bench', stationName: '化学通风实验台', taskId: 't', title: '测试实验', goal: '目的', steps: [{ text: 'a', done: true }, { text: 'b', done: false }], readouts: [{ label: 'x', value: '1' }], phenomena: ['生成沉淀'], ops: [{ time: '13:05:07', text: '半滴加入：到达滴定终点', tone: 'ok' }], conclusion: { title: 'ok', lines: ['l1'] } });
+    const e = NB.add({ subject: 'chem', subjectName: '化学', station: 'bench', stationName: '化学通风实验台', taskId: 't', title: '测试实验', goal: '目的', catalog: { id: 'HX-LAB-11', title: '强酸与强碱的中和滴定', relation: 'variant', relationLabel: '变式实现' }, steps: [{ text: 'a', done: true }, { text: 'b', done: false }], readouts: [{ label: 'x', value: '1' }], phenomena: ['生成沉淀'], ops: [{ time: '13:05:07', text: '半滴加入：到达滴定终点', tone: 'ok' }], conclusion: { title: 'ok', lines: ['l1'] } });
     if (NB.count() !== 1 || !e || !e.id) nbFails.push('add count');
     if (!e.ops || e.ops.length !== 1 || e.ops[0].time !== '13:05:07') nbFails.push('ops store');
+    if (!e.catalog || e.catalog.id !== 'HX-LAB-11') nbFails.push('catalog store');
     NB.updateNote(e.id, '我的反思');
     if (NB.get(e.id).note !== '我的反思') nbFails.push('updateNote');
     const md = NB.markdown();
     if (md.indexOf('测试实验') < 0 || md.indexOf('我的反思') < 0 || md.indexOf('[x] a') < 0) nbFails.push('markdown');
     if (md.indexOf('操作记录') < 0 || md.indexOf('13:05:07 半滴加入') < 0) nbFails.push('markdown ops');
+    if (md.indexOf('实验目录卡：HX-LAB-11') < 0) nbFails.push('markdown catalog');
     if (NB.csv().indexOf('测试实验') < 0 || NB.csv().indexOf('操作记录') < 0 || NB.csv().indexOf('半滴加入') < 0) nbFails.push('csv');
+    if (NB.csv().indexOf('目录卡') < 0 || NB.csv().indexOf('HX-LAB-11') < 0) nbFails.push('csv catalog');
     NB.remove(e.id); if (NB.count() !== 0) nbFails.push('remove');
     NB.add({ title: 'A' }); NB.add({ title: 'B' });
     if (NB.list()[0].title !== 'B') nbFails.push('newest first');
@@ -499,3 +504,51 @@ const negFails = [];
 })();
 console.log('NEG ' + JSON.stringify({ negFails }));
 if (negFails.length) process.exitCode = 1;
+
+(function () {
+  const fails = [];
+  const LC = global.LAB_CATALOG, CAT = global.LabBenchCatalog;
+  const relOk = ['exact', 'variant', 'partial', 'related'];
+  if (!LC || !Array.isArray(LC.labs) || LC.labs.length !== 103) fails.push('catalog labs must be 103');
+  if (!CAT || typeof CAT.info !== 'function') fails.push('LabBenchCatalog missing');
+  if (!LC || !LC.channels || !LC.channels.demo || !LC.channels.bench3d) fails.push('channels missing');
+  else {
+    if (LC.channels.demo.dimension !== '2D/2.5D') fails.push('demo channel dimension');
+    if (LC.channels.bench3d.dimension !== '3D') fails.push('bench3d channel dimension');
+  }
+  const cardIds = new Set((LC && LC.labs || []).map(x => x.id));
+  if (cardIds.size !== 103) fails.push('catalog ids unique');
+  const mappedRecipes = new Set(), cardRecipeIds = new Set();
+  let mappedCards = 0;
+  for (const x of (LC && LC.labs || [])) {
+    const b = x.bench3d;
+    if (!b) continue;
+    mappedCards += 1;
+    if (relOk.indexOf(b.relation) < 0) fails.push('bad relation ' + x.id + ' ' + b.relation);
+    if (!Array.isArray(b.recipeIds) || !b.recipeIds.length) fails.push('empty recipeIds ' + x.id);
+    for (const rid of b.recipeIds || []) { mappedRecipes.add(rid); cardRecipeIds.add(rid); }
+  }
+  const ext = (LC && LC.bench3d && LC.bench3d.extensions) || [];
+  for (const e of ext) { if (!e.recipeId) fails.push('extension missing recipeId'); else mappedRecipes.add(e.recipeId); }
+  const allRecipes = new Set(K.ids());
+  for (const id of allRecipes) if (!mappedRecipes.has(id)) fails.push('unmapped recipe ' + id);
+  for (const id of mappedRecipes) if (!allRecipes.has(id)) fails.push('catalog references unknown recipe ' + id);
+  for (const id of cardRecipeIds) if (!mappedRecipes.has(id)) fails.push('card recipe not in union ' + id);
+  if (mappedCards !== 19) fails.push('mappedCards expected 19 got ' + mappedCards);
+  if (mappedRecipes.size !== 31) fails.push('mappedRecipes expected 31 got ' + mappedRecipes.size);
+  if (ext.length !== 10) fails.push('extensions expected 10 got ' + ext.length);
+  if (LC && LC.bench3d && LC.bench3d.mappedCards !== mappedCards) fails.push('ledger mappedCards drift');
+  if (LC && LC.bench3d && LC.bench3d.mappedRecipes !== cardRecipeIds.size) fails.push('ledger mappedRecipes drift');
+  for (const [rid, cid, rel] of [['chem-bench-titration', 'HX-LAB-11', 'variant'], ['chem-instrument-volflask', 'HX-LAB-2.10', 'exact'], ['phy-mech-spring', 'WL-04', 'exact'], ['phy-optics-double', 'WL-19', 'exact'], ['bio-prep-pcr', 'SW-36', 'partial'], ['bio-prep-gel', 'SW-36', 'partial'], ['chem-bench-salt', 'HX-LAB-4', 'related']]) {
+    const i = CAT && CAT.info ? CAT.info(rid) : null;
+    if (!i || !i.card || i.card.id !== cid || i.relation !== rel) fails.push('link ' + rid + ' != ' + cid + '/' + rel);
+  }
+  const extInfo = CAT && CAT.info ? CAT.info('phy-modern') : null;
+  if (!extInfo || extInfo.mapped || !extInfo.extension || extInfo.extension.kind !== 'extension') fails.push('extension info phy-modern');
+  const html = fs.readFileSync(path.join(__dirname, '..', '全真实验室.html'), 'utf8');
+  if (html.indexOf('experiments-data.js') < 0) fails.push('全真实验室.html missing experiments-data.js');
+  if (html.indexOf('bench/bench-catalog.js') < 0) fails.push('全真实验室.html missing bench-catalog.js');
+  const st = CAT && CAT.stats ? CAT.stats() : {};
+  console.log('CATALOG ' + JSON.stringify({ cards: (LC && LC.labs || []).length, mappedCards, cardRecipes: cardRecipeIds.size, allRecipes: allRecipes.size, extensions: ext.length, stats: st, fails }));
+  if (fails.length) process.exitCode = 1;
+})();

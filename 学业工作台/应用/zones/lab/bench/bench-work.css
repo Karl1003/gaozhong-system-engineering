@@ -31,6 +31,10 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
 .lbw-task.done .tb { background: #dcfce7; color: #166534; }
 .lbw-task.on .tb { background: #ccebf2; color: #0a5568; }
 .lbw-goal { margin: 0 0 8px; font-size: 12.5px; color: #21343f; line-height: 1.65; }
+.lbw-cat { margin: -2px 0 8px; padding: 3px 7px; border-left: 2px solid #0e7490; border-radius: 3px; background: #eef8fa; font-size: 11px; line-height: 1.5; color: #35515d; }
+.lbw-cat b { color: #0a5568; font-weight: 700; }
+.lbw-cat span { display: block; margin-top: 2px; color: #6b7f89; }
+.lbw-cat.ext { border-left-color: #9aa9b1; background: #f4f6f7; color: #667780; }
 .lbw-note-h { margin: 9px 0 4px; font-size: 11.5px; font-weight: 700; color: #0e7490; letter-spacing: .3px; }
 .lbw-note-h.safe { color: #b45309; }
 .lbw-list { margin: 0; padding: 0 0 0 16px; }
@@ -227,6 +231,8 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
 .lbw-nbp-title { margin: 8px 0 6px; font-family: "KaiTi", "STKaiti", "Kaiti SC", "FangSong", serif; font-size: 24px; line-height: 1.35; color: #2c2418; letter-spacing: .5px; }
 .lbw-nbp-goal { margin: 0 0 10px; font-size: 13.5px; line-height: 1.75; color: #3d3423; }
 .lbw-nbp-goal em { font-style: normal; margin-right: 8px; padding: 1px 7px; border-radius: 4px; background: #f3e8cf; color: #7a5a22; font-size: 11.5px; font-weight: 700; }
+.lbw-nbp-cat { margin: -4px 0 10px; font-size: 11.5px; line-height: 1.5; color: #6d5f45; }
+.lbw-nbp-cat b { color: #0e7490; }
 .lbw-nbp-sec { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed #d8cba9; }
 .lbw-nbp-sec h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 5px; font-size: 12.5px; font-weight: 700; color: #7a4a16; letter-spacing: 1px; }
 .lbw-nbp-sec h4 span { font-size: 11px; font-weight: 500; color: #8d7a59; letter-spacing: 0; }

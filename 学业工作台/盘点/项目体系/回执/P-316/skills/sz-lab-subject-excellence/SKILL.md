@@ -100,3 +100,12 @@ node "E:\高中系统工程\学业工作台\盘点\项目体系\回执\P-316\too
 - 本 Skill 为本工程自建方法资产，无外部代码拷贝。
 - 真实尺寸与器材参照：GB/T 28211-2011（烧杯）、GB/T 24464-2009（锥形瓶）、GB/T 21298-2007（试管）、QB/T 1457-2006（漏斗）、JY/T 0452-2011（试剂瓶）、GB/T 11414-2007（广口/细口瓶）、GB/T 12806-2011（容量瓶）。
 - 学科现象依据高中化学教材（必修第一册铁及其化合物、选择性必修化学平衡与滴定）通用表述。
+## 十、实验目录唯一底账与 3D 分层互通（第二十六轮）
+
+- 唯一底账是 zones/lab/experiments-data.js 的 LAB_CATALOG（103 卡）；不要另建第二份实验清单。演示侧读卡内 isual（2D/2.5D），全真侧读追加的 ench3d（3D），顶层 channels 记录两种维度。
+- ench3d 只追加不改原卡：C.labs[].bench3d = { recipeIds, relation, note }；关系用 xact / variant / partial / related 四类；无法对应的通用/仪器/拓展配方放 C.bench3d.extensions，保证每个 LabBenchRecipes.ids() 都有归属。
+- 改映射后跑 回执/P-316/tools/catalog-links-apply.mjs 幂等重写追加块（脚本尾部有 MARK，会先裁掉旧块），再跑 ench-test.cjs 的 CATALOG 段核对：103 卡、mappedCards 19、卡内配方 21、总配方 31、extensions 10、抽检映射与页面脚本加载。
+- 全真页要加载 xperiments-data.js 与 ench/bench-catalog.js；ench-work.js 右侧实验便签显示目录卡徽标（编号·卡名·关系·差异说明），记录本保存并导出 catalog（Markdown 行 / CSV「目录卡」列 / 纸页）。
+- 关系不要硬凑：粗盐提纯（物理法）只 elated 化学沉淀法 HX-LAB-4；气垫导轨只 elated WL-02；伏安法测电阻只 partial WL-13；PCR 与电泳分别 partial 同一张 SW-36。差异写进 
+ote，由目录侧裁定，不擅自改目录卡正文。
+- 需要真机验证时跑 回执/P-316/tools/round26-catalog-smoke.mjs（真实 Edge 8 项，断言目录统计、徽标文本、拓展提示、记录本导出）。

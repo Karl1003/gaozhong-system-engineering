@@ -28,6 +28,7 @@
   function keyFor(def) { return V.station.id + ':' + def.id; }
   function nb() { return root.LabBenchNotebook || null; }
   function nbv() { return root.LabBenchNotebookView || null; }
+  function catInfo(recipeId) { var B = root.LabBenchCatalog; return B && typeof B.info === 'function' ? B.info(recipeId) : null; }
   function mountNotebook() {
     if (!V.el || V.nbHost || !nb() || !nbv()) return;
     V.nbHost = call(nbv().ensure, nbv(), [V.el, {
@@ -98,10 +99,12 @@
   }
   function snapshotForNotebook(r) {
     var subjName = V.api && typeof V.api.subjectName === 'function' ? call(V.api.subjectName, V.api, [], '') : '';
+    var ci = catInfo(V.task.id);
+    var catalog = ci && ci.card ? { id: ci.card.id, title: ci.card.title, relation: ci.relation, relationLabel: root.LabBenchCatalog.relationLabel(ci.relation) } : null;
     return {
       subject: V.api ? V.api.subject : '', subjectName: subjName,
       station: V.station.id, stationName: V.station.fpName || V.station.name || '',
-      taskId: V.task.id, title: V.task.title, goal: V.task.goal || '',
+      taskId: V.task.id, title: V.task.title, goal: V.task.goal || '', catalog: catalog,
       steps: (V.task.steps || []).map(function (st) { return { text: st.text, done: !!call(st.done, null, [V.S], false) }; }),
       readouts: (call(V.task.readouts, V.task, [V.S], []) || []).map(function (x) { return { label: x.label, value: x.value }; }),
       phenomena: phenomenonList().map(function (p) { return p.text; }),
@@ -740,6 +743,9 @@
     var def = V.task, S = V.S;
     $('lbwNoteBadge').hidden = !S.recorded;
     var html = '<p class="lbw-goal">' + esc(def.goal || '') + '</p>';
+    var ci = catInfo(def.id), B = root.LabBenchCatalog;
+    if (ci && ci.card) html += '<p class="lbw-cat"><b>目录卡 ' + esc(ci.card.id) + '</b> · ' + esc(ci.card.title) + ' · ' + esc(B.relationLabel(ci.relation)) + (ci.note ? '<span>' + esc(ci.note) + '</span>' : '') + '</p>';
+    else if (ci && ci.extension) html += '<p class="lbw-cat ext"><b>拓展实验</b> · 目录暂无对应卡' + (ci.note ? '：' + esc(ci.note) : '') + '</p>';
     var notes = def.note || [], safety = def.safety || [];
     if (notes.length) html += '<div class="lbw-note-h">操作要点</div><ul class="lbw-list">' + notes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     if (safety.length) html += '<div class="lbw-note-h safe">安全提示</div><ul class="lbw-list safe">' + safety.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';

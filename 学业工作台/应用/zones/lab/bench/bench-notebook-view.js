@@ -9,6 +9,7 @@
   function toast(m, t) { if (V.opts && typeof V.opts.onToast === 'function') V.opts.onToast(m, t || ''); }
   function textOf(e) {
     var parts = [e.title, e.goal, e.subjectName, e.stationName, e.date, e.time, e.note];
+    if (e.catalog && e.catalog.id) parts.push(e.catalog.id, e.catalog.title || '');
     if (e.phenomena) parts = parts.concat(e.phenomena);
     if (e.readouts) (e.readouts).forEach(function (r) { parts.push(r.label, r.value); });
     if (e.ops) (e.ops).forEach(function (o) { parts.push(o.text); });
@@ -161,6 +162,7 @@
     }
     h += '<h3 class="lbw-nbp-title">' + esc(e.title) + '</h3>';
     if (e.goal) h += '<p class="lbw-nbp-goal"><em>实验目的</em>' + esc(e.goal) + '</p>';
+    if (e.catalog && e.catalog.id) h += '<p class="lbw-nbp-cat"><b>实验目录卡 ' + esc(e.catalog.id) + '</b> · ' + esc(e.catalog.title || '') + (e.catalog.relationLabel ? ' · ' + esc(e.catalog.relationLabel) : '') + '</p>';
     h += '<div class="lbw-nbp-sec"><h4>实验步骤 <span>' + done + '/' + (e.steps || []).length + ' 步完成</span></h4><ol class="lbw-nbp-steps">';
     (e.steps || []).forEach(function (s) { h += '<li class="' + (s.done ? 'ok' : '') + '"><i>' + (s.done ? '✓' : '') + '</i>' + esc(s.text) + '</li>'; });
     h += '</ol></div>';

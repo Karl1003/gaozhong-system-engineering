@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '../../../..');
 const REPO = path.resolve(PROJECT, '../../..');
-const SRC = path.join(PROJECT, '回执', 'P-209', '隔离试跑', 'v31-判断逻辑库-v19.1优先队列候选', 'data', '物理15题判断卡-v1.json');
+const SRC = path.join(PROJECT, '回执', 'P-209', '隔离试跑', '物理15题判断卡-v1', 'data', '物理15题判断卡-v1.json');
 const BANK = path.join(REPO, '学业工作台', 'content', 'quiz', 'banks', 'gk2026-hb-WL.json');
 const OUT = path.join(HERE, 'data', '物理15题方法卡-v1.json');
 const REPORT = path.join(HERE, 'reports', 'build-report.json');
@@ -37,7 +37,7 @@ for (const q of [...src.questionCards].sort((a, b) => a.n - b.n)) {
     reviewStatus: 'draft',
     sourceRefs: [
       { kind: 'question-bank', ref: 'content/quiz/banks/gk2026-hb-WL.json', itemId: q.id },
-      { kind: 'question-judgment-card', ref: '学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json', id: q.id },
+      { kind: 'question-judgment-card', ref: '学业工作台/盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json', id: q.id },
     ],
   });
 }
@@ -45,10 +45,10 @@ if (cards.length !== 15) throw new Error(`expected 15 cards, got ${cards.length}
 const out = {
   schema: 'p209/method-card/v0.2',
   subjectCode: 'WL',
-  title: '2026 湖北高考物理 A 级 · 15 题方法卡（补齐草案 v0.1）',
+  title: '2026 湖北高考物理 A 级 · 15 题方法卡（正式 v1.0 · 规则草案）',
   baseDate: '2026-12-31',
   examDate: '2027-01-25',
-  derivation: '由 v31 物理 15 题判断卡 v1.0.1 候选按 p209/method-card/v0.2 字段映射补齐；15/15 verifiedAnswer 与题库答案逐题一致；reviewStatus=draft，待逐题审定。',
+  derivation: '由正式「物理15题判断卡-v1」v1.0.1 按 p209/method-card/v0.2 字段映射派生；15/15 verifiedAnswer 与题库答案逐题一致；reviewStatus=draft，待逐题审定。',
   cards,
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
@@ -56,7 +56,7 @@ fs.mkdirSync(path.dirname(REPORT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
 const report = {
   schema: 'p209/physics-method-build-report/v1',
-  generatedAt: '2026-12-31T20:45:00+08:00',
+  generatedAt: '2026-12-31T21:15:00+08:00',
   sources: [
     { path: rel(SRC), sha256: sha256(SRC) },
     { path: rel(BANK), sha256: sha256(BANK) },

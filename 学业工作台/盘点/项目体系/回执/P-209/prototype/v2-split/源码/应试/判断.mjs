@@ -3,13 +3,13 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 export const JUDGMENT_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json';
-export const EXPECTED_JUDGMENT_SHA256 = '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783';
+export const EXPECTED_JUDGMENT_SHA256 = '049e13db4079bec53df1acec1a84038bc5e86fec4b2e88f768364fccc9c66ca9';
 export const EXPECTED_JUDGMENT_SCHEMA = 'p209/exam-judgment-library/v2.1';
-export const EXPECTED_JUDGMENT_VERSION = 'v2.1';
+export const EXPECTED_JUDGMENT_VERSION = 'v2.1.1';
 export const PHYSICS_JUDGMENT_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json';
-export const EXPECTED_PHYSICS_JUDGMENT_SHA256 = '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2';
+export const EXPECTED_PHYSICS_JUDGMENT_SHA256 = 'ec88d65e6a158fa06f3a6816228491509074225c6d464f67cb3ae2efe130b245';
 export const EXPECTED_PHYSICS_JUDGMENT_SCHEMA = 'p209-physics-judgment-cards/v1';
-export const EXPECTED_PHYSICS_JUDGMENT_VERSION = 'v1.0';
+export const EXPECTED_PHYSICS_JUDGMENT_VERSION = 'v1.0.1';
 export const MODEL_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json';
 export const EXPECTED_MODEL_SHA256 = '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9';
 export const EXPECTED_MODEL_SCHEMA = 'p209/exam-model-card-layer/v2';
@@ -285,7 +285,7 @@ function loadSubjectJudgment(workspace, pack, spec) {
     const logic = card.logic || {};
     const valid = card.id && card.name && card.boundary && Array.isArray(card.components) && card.components.length >= 2
       && card.interface && sentenceGate(card.sentenceParts)
-      && logic.signal && logic.candidate && Array.isArray(logic.components) && logic.interface && logic.check;
+      && logic.signal && logic.candidate && Array.isArray(logic.components) && logic.criterion && logic.interface && logic.boundary && logic.check;
     if (!valid) return fail(spec.name + '复合考法卡未过闸门：' + (card.id || 'unknown'));
     composites[card.id] = compactComposite(card);
   }

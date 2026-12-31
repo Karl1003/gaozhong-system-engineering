@@ -1,23 +1,23 @@
 {
   "schema": "p209/interop-build-report/v1",
   "version": "1.0.0",
-  "generatedAt": "2026-12-31T20:45:00+08:00",
+  "generatedAt": "2026-12-31T21:21:10+08:00",
   "packageId": "p209-interop-v1",
   "sourceLedger": [
     {
-      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/应试判断逻辑库.json",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
       "exists": true,
-      "bytes": 6222884,
-      "sha256": "6a31bd168e804038ccc1499915cfa0ed3f41794cb0cff6213e70cf16d15ec678"
+      "bytes": 6231964,
+      "sha256": "049e13db4079bec53df1acec1a84038bc5e86fec4b2e88f768364fccc9c66ca9"
     },
     {
-      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
       "exists": true,
-      "bytes": 108654,
-      "sha256": "9383be4a9b45f34e55fabc044c8b0928a986861be910bebacdc20be01c93e68e"
+      "bytes": 108286,
+      "sha256": "ec88d65e6a158fa06f3a6816228491509074225c6d464f67cb3ae2efe130b245"
     },
     {
-      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/unified-model-cards.json",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json",
       "exists": true,
       "bytes": 659051,
       "sha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
@@ -55,8 +55,8 @@
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json",
       "exists": true,
-      "bytes": 40028,
-      "sha256": "58ac5a8290de0f9e764c43f8d2fdd4001a5593aa45b1b755d1ab12ee88f0f203"
+      "bytes": 39739,
+      "sha256": "5be62bc6ae34c15caf8a92dca67912b6b606c118c7b83e4d6c96a6c47c097086"
     },
     {
       "path": "学业工作台/content/quiz/banks/gk2026-hb-SX.json",
@@ -210,23 +210,23 @@
   "outputs": {
     "ownership": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/职责边界-v1.json",
-      "bytes": 3523,
-      "sha256": "9f2c72b28327b9a08cd177e7e9025e45dec1bf2f0b6b7ef03149b64388db3cc0"
+      "bytes": 3532,
+      "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
     },
     "interop": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
-      "bytes": 1505484,
-      "sha256": "fe7a27b599752100e253ddc1dabc7451f9cea578082527af399d9c05d3f52694"
+      "bytes": 1501021,
+      "sha256": "59db568f6becde436e1055e45641133533d7098332e2a44133763e0993b81981"
     },
     "learning": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
-      "bytes": 3318447,
-      "sha256": "2ae42f43c00f1556b98cdc1c27e26ddce4b10e67ef14a5a77794e86280d64763"
+      "bytes": 3318482,
+      "sha256": "3ae87883837deedf9f9ca10727c2ed918c59fbaf1b323972311543d3ac7401e3"
     },
     "alignment": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/考标对齐审计.json",
       "bytes": 29673,
-      "sha256": "f2372434b196d0eb335e6652096c5ac7ab6490ea81b15ac45ed14b4a3ac38c33"
+      "sha256": "8e7a0fd9c885531a37ca6bb86daf080f1035164dc659e05411a5c117c8dbc1c9"
     }
   }
 }

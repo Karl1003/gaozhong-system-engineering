@@ -1,13 +1,13 @@
 {
   "schema": "p209/exam-judgment-library/build-report/v2.1",
-  "generatedAt": "2026-12-31T14:00:00+08:00",
+  "generatedAt": "2026-12-31T21:06:16+08:00",
   "ok": true,
   "stats": {
     "knowledgeCards": 825,
     "typeCards": 30,
-    "compositeCards": 48,
+    "compositeCards": 51,
     "questionCards": 149,
-    "physicsIndexed": 14,
+    "physicsIndexed": 15,
     "compositeLinkedQuestions": 92,
     "compositeCoveragePct": 61.7,
     "typeQuestionCoveragePct": 100,
@@ -17,11 +17,11 @@
     "questionToolChoiceTotal": 596,
     "questionWithToolExclusions": 149,
     "typeWithSentenceParts": 30,
-    "compositeWithSentenceParts": 48,
+    "compositeWithSentenceParts": 51,
     "judgmentCoverage": {
-      "totalCards": 1052,
-      "withSentenceParts": 1052,
-      "withLogic": 1052,
+      "totalCards": 1055,
+      "withSentenceParts": 1055,
+      "withLogic": 1055,
       "layers": {
         "type": {
           "total": 30,
@@ -34,9 +34,9 @@
           "logic": 825
         },
         "composite": {
-          "total": 48,
-          "sentenceParts": 48,
-          "logic": 48
+          "total": 51,
+          "sentenceParts": 51,
+          "logic": 51
         },
         "question": {
           "total": 149,
@@ -50,7 +50,7 @@
       "steps": 0,
       "pitfalls": 0,
       "gate": 0,
-      "keyStep": 13,
+      "keyStep": 0,
       "boundary": 0,
       "contrast": 0
     },
@@ -107,10 +107,10 @@
       "物理": {
         "knowledgeCards": 363,
         "typeCards": 4,
-        "compositeCards": 4,
+        "compositeCards": 7,
         "questionCards": 0,
         "compositeLinkedQuestions": 0,
-        "physicsIndexed": 14
+        "physicsIndexed": 15
       },
       "未分科": {
         "knowledgeCards": 6,
@@ -138,7 +138,7 @@
     "compositeAllLinked": true,
     "compositeQuestionIdsValid": true,
     "compositePhysicsRefsValid": true,
-    "physics14Indexed": true,
+    "physics15Indexed": true,
     "physicsAllMapped": true,
     "typeCountsMatchCards": true,
     "knowledgeAllHaveContrasts": true,
@@ -155,16 +155,22 @@
     "compositeAllHaveLogic": true,
     "judgmentCoverageComplete": true
   },
+  "priorityPatch": {
+    "knowledgeReplacements": 153,
+    "replacedCards": 18,
+    "keyStepFilled": 13,
+    "keyStepRemaining": 0
+  },
   "artifacts": {
     "json": {
       "path": "data/应试判断逻辑库.json",
-      "bytes": 6219641,
-      "sha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      "bytes": 6231964,
+      "sha256": "049e13db4079bec53df1acec1a84038bc5e86fec4b2e88f768364fccc9c66ca9"
     },
     "html": {
       "path": "index.html",
-      "bytes": 5551869,
-      "sha256": "60a0a3f5b9584a7b60e666d8a9b87677d155c38cb693822e56ed17776cf20e27"
+      "bytes": 5563008,
+      "sha256": "baf52a0a8e94d0e19f940e86f6f57fdb2ca0cd957277ca633b744ae2d366456d"
     }
   },
   "sourceSha": {

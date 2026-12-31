@@ -2,7 +2,7 @@
   "schema": "p209/interop-verify/v1",
   "packageId": "p209-interop-v1",
   "version": "1.0.0",
-  "generatedAt": "2026-12-31T20:45:00+08:00",
+  "generatedAt": "2026-12-31T21:21:10+08:00",
   "passed": 49,
   "failed": 0,
   "total": 49,
@@ -16,22 +16,22 @@
     {
       "name": "01 输出哈希一致:ownership",
       "pass": true,
-      "detail": "9f2c72b28327b9a08cd177e7e9025e45dec1bf2f0b6b7ef03149b64388db3cc0"
+      "detail": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
     },
     {
       "name": "01 输出哈希一致:interop",
       "pass": true,
-      "detail": "fe7a27b599752100e253ddc1dabc7451f9cea578082527af399d9c05d3f52694"
+      "detail": "59db568f6becde436e1055e45641133533d7098332e2a44133763e0993b81981"
     },
     {
       "name": "01 输出哈希一致:learning",
       "pass": true,
-      "detail": "2ae42f43c00f1556b98cdc1c27e26ddce4b10e67ef14a5a77794e86280d64763"
+      "detail": "3ae87883837deedf9f9ca10727c2ed918c59fbaf1b323972311543d3ac7401e3"
     },
     {
       "name": "01 输出哈希一致:alignment",
       "pass": true,
-      "detail": "f2372434b196d0eb335e6652096c5ac7ab6490ea81b15ac45ed14b4a3ac38c33"
+      "detail": "8e7a0fd9c885531a37ca6bb86daf080f1035164dc659e05411a5c117c8dbc1c9"
     },
     {
       "name": "02 源文件台账全部存在且哈希一致",
@@ -256,19 +256,19 @@
   ],
   "outputHashes": {
     "ownership": {
-      "sha256": "9f2c72b28327b9a08cd177e7e9025e45dec1bf2f0b6b7ef03149b64388db3cc0",
-      "bytes": 3523
+      "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab",
+      "bytes": 3532
     },
     "interop": {
-      "sha256": "fe7a27b599752100e253ddc1dabc7451f9cea578082527af399d9c05d3f52694",
-      "bytes": 1505484
+      "sha256": "59db568f6becde436e1055e45641133533d7098332e2a44133763e0993b81981",
+      "bytes": 1501021
     },
     "learning": {
-      "sha256": "2ae42f43c00f1556b98cdc1c27e26ddce4b10e67ef14a5a77794e86280d64763",
-      "bytes": 3318447
+      "sha256": "3ae87883837deedf9f9ca10727c2ed918c59fbaf1b323972311543d3ac7401e3",
+      "bytes": 3318482
     },
     "alignment": {
-      "sha256": "f2372434b196d0eb335e6652096c5ac7ab6490ea81b15ac45ed14b4a3ac38c33",
+      "sha256": "8e7a0fd9c885531a37ca6bb86daf080f1035164dc659e05411a5c117c8dbc1c9",
       "bytes": 29673
     }
   }

@@ -113,6 +113,7 @@ async function loadExamModule(workspace) {
         objectiveScore: loaded[1].objectiveScore,
         subjectiveScore: loaded[1].subjectiveScore,
         totalScore: loaded[1].totalScore,
+        methodCardCount: loaded[1].methodCardCount || 0,
         checks: Object.keys(loaded[1].checks || {}).length,
         sourceHashes: loaded[1].sourceHashes || {}
       } : null,

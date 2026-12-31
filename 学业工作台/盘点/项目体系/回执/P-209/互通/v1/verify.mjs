@@ -193,7 +193,7 @@ const runCli = (...args) => spawnSync(process.execPath, [cli, ...args], { encodi
 {
   const wlMethodPath = path.join(PROJECT, '回执', 'P-209', '隔离试跑', 'v32-物理方法卡补齐', 'data', '物理15题方法卡-v1.json');
   const wlMethods = readJson(wlMethodPath);
-  const wlJudgment = readJson(path.join(PROJECT, '回执', 'P-209', '隔离试跑', 'v31-判断逻辑库-v19.1优先队列候选', 'data', '物理15题判断卡-v1.json'));
+  const wlJudgment = readJson(path.join(PROJECT, '回执', 'P-209', '隔离试跑', '物理15题判断卡-v1', 'data', '物理15题判断卡-v1.json'));
   const wlBank = readJson(path.join(REPO, '学业工作台', 'content', 'quiz', 'banks', 'gk2026-hb-WL.json'));
   const bankById = new Map(wlBank.items.map((x) => [x.id, x]));
   const wlQById = new Map(wlJudgment.questionCards.map((q) => [q.id, q]));
@@ -211,7 +211,7 @@ const report = {
   schema: 'p209/interop-verify/v1',
   packageId: 'p209-interop-v1',
   version: interop.version,
-  generatedAt: '2026-12-31T20:45:00+08:00',
+  generatedAt: '2026-12-31T21:21:10+08:00',
   passed,
   failed,
   total: checks.length,

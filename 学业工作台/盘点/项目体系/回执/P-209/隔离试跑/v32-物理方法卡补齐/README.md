@@ -1,7 +1,7 @@
-# v32 物理 15 题方法卡补齐草案（M-WL-01—15）
+# v32 物理 15 题方法卡正式源（M-WL-01—15）
 
-- 目的：补齐六科方法卡最后缺口（原五科 149 张＋物理 15 张＝164 张），并接入 `回执/P-209/互通/v1/` 索引、学习吸收层与考标审计。
-- 输入（只读）：`v31-判断逻辑库-v19.1优先队列候选/data/物理15题判断卡-v1.json`（`v1.0.1-priority-candidate`）＋`学业工作台/content/quiz/banks/gk2026-hb-WL.json`。
+- 目的：补齐六科方法卡最后缺口（五科 149 张＋物理 15 张＝164 张），并供 `回执/P-209/互通/v1/` 与 `prototype/v2-split` 接入。
+- 输入（只读）：正式 `物理15题判断卡-v1/data/物理15题判断卡-v1.json`（v1.0.1，SHA-256 `ec88d65e6a158fa06f3a6816228491509074225c6d464f67cb3ae2efe130b245`）＋`学业工作台/content/quiz/banks/gk2026-hb-WL.json`。
 - 派生规则（逐题一致）：
   - `id` = `M-WL-01…15`（按题号 n 排序）
   - `short` ← `question.short`
@@ -12,13 +12,13 @@
   - `answer` ← `{form: question.answerForm, check: question.answerCheck}`
   - `pitfalls` ← `question.pitfalls`
   - `reviewStatus` = `draft`
-  - `sourceRefs` = 题库 itemId ＋ v31 物理判断卡 id
+  - `sourceRefs` = 题库 itemId ＋ 正式物理判断卡 id
 - 一致性闸门（构建时强制）：
   - 15 张齐全；字段非空；
   - 15/15 `verifiedAnswer === 题库 answer`（逐题一致才生成）。
 - 产物：
-  - `data/物理15题方法卡-v1.json`（schema `p209/method-card/v0.2`，`cards=15`）
+  - `data/物理15题方法卡-v1.json`（schema `p209/method-card/v0.2`，`cards=15`，39,739 B，SHA-256 `5be62bc6ae34c15caf8a92dca67912b6b606c118c7b83e4d6c96a6c47c097086`）
   - `reports/build-report.json`
 - 重跑：`node 回执/P-209/隔离试跑/v32-物理方法卡补齐/build.mjs`
-- 验收：`node 回执/P-209/互通/v1/build.mjs && node 回执/P-209/互通/v1/verify.mjs`（含第 40 项物理方法卡一致性断言）
-- 边界：草案未回写正式方法卡源件/v19/物理判断卡/v2-split；待用户或审定人逐题审定后由 P-209 按正式流程回写。
+- 验收：`node 回执/P-209/互通/v1/build.mjs && node 回执/P-209/互通/v1/verify.mjs`（含物理方法卡一致性断言）
+- 边界：本文件为 P-209 正式物理方法卡源（`reviewStatus=draft`，待逐题审定）；v32 文件已接入 `prototype/v2-split` 的物理卷方法卡显示，不再引用 v31 候选。

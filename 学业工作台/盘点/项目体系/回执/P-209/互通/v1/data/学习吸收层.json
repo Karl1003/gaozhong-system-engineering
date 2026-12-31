@@ -1,8 +1,8 @@
 {
   "schema": "p209/learning-absorption/v1",
   "version": "1.0.0",
-  "generatedAt": "2026-12-31T20:45:00+08:00",
-  "sourceBaseline": "v31 判断逻辑库候选 + 物理判断卡 v1.0.1 候选 + v32 物理方法卡补齐草案 + v26 模型层 + 六科整卷（v1.13）",
+  "generatedAt": "2026-12-31T21:21:10+08:00",
+  "sourceBaseline": "v19 应试判断逻辑库 v2.1.1 正式 + 物理判断卡 v1.0.1 正式 + v32 物理方法卡 v1.0 正式源（15 张 draft） + v26 模型层 + 六科整卷（v1.13）",
   "design": {
     "coreLoop": [
       "判读（识别信号）",

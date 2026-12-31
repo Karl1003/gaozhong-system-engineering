@@ -86,8 +86,8 @@ const report = JSON.parse(fs.readFileSync(REPORT_FILE, 'utf8'));
 const html = fs.readFileSync(HTML_FILE, 'utf8');
 const lib = JSON.parse(fs.readFileSync(JSON_FILE, 'utf8'));
 assert('构建报告 ok=true 且 31 项检查全绿', report.ok === true && Object.values(report.checks).every(Boolean) && Object.keys(report.checks).length === 31, report.checks);
-assert('数据计数：825 考法 / 30 题型 / 48 复合 / 149 真题 / 14 物理索引', lib.stats.knowledgeCards === 825 && lib.stats.typeCards === 30 && lib.stats.compositeCards === 48 && lib.stats.questionCards === 149 && lib.stats.physicsIndexed === 14, lib.stats);
-assert('v2.1 判断链四层全覆盖：1052/1052 张三句判据 + 判定链', lib.stats.judgmentCoverage.totalCards === 1052 && lib.stats.judgmentCoverage.withSentenceParts === 1052 && lib.stats.judgmentCoverage.withLogic === 1052 && lib.stats.judgmentCoverage.layers.type.sentenceParts === 30 && lib.stats.judgmentCoverage.layers.knowledge.sentenceParts === 825 && lib.stats.judgmentCoverage.layers.composite.sentenceParts === 48 && lib.stats.judgmentCoverage.layers.question.sentenceParts === 149, lib.stats.judgmentCoverage);
+assert('数据计数：825 考法 / 30 题型 / 51 复合 / 149 真题 / 15 物理索引', lib.stats.knowledgeCards === 825 && lib.stats.typeCards === 30 && lib.stats.compositeCards === 51 && lib.stats.questionCards === 149 && lib.stats.physicsIndexed === 15, lib.stats);
+assert('v2.1.1 判断链四层全覆盖：1055/1055 张三句判据 + 判定链', lib.stats.judgmentCoverage.totalCards === 1055 && lib.stats.judgmentCoverage.withSentenceParts === 1055 && lib.stats.judgmentCoverage.withLogic === 1055 && lib.stats.judgmentCoverage.layers.type.sentenceParts === 30 && lib.stats.judgmentCoverage.layers.knowledge.sentenceParts === 825 && lib.stats.judgmentCoverage.layers.composite.sentenceParts === 51 && lib.stats.judgmentCoverage.layers.question.sentenceParts === 149, lib.stats.judgmentCoverage);
 assert('v2 判断链覆盖：825/825 有对比边界，149/149 有工具排除', lib.stats.knowledgeWithContrasts === 825 && lib.stats.knowledgeContrastPairs >= 825 && lib.stats.knowledgeContrastMulti === 110 && lib.stats.questionWithToolExclusions === 149 && lib.stats.questionToolChoiceTotal === 596, { kc: lib.stats.knowledgeWithContrasts, pairs: lib.stats.knowledgeContrastPairs, multi: lib.stats.knowledgeContrastMulti, qex: lib.stats.questionWithToolExclusions, qtc: lib.stats.questionToolChoiceTotal });
 assert('825 考法卡四要素齐全（看到/先想/依据/边界）', lib.knowledgeCards.every((c) => c.see.length && c.think && c.basis && c.boundary), lib.stats.knowledgeMissing);
 assert('825 考法卡三句判据与判定链齐全', lib.knowledgeCards.every((c) => c.sentenceParts.recognize && c.sentenceParts.judge && c.sentenceParts.exclude && c.logic.signal && c.logic.criterion && c.basisParts.contrasts.length > 0), lib.knowledgeCards.filter((c) => !(c.sentenceParts && c.logic && c.basisParts.contrasts.length)).map((c) => c.id).slice(0, 5));
@@ -163,12 +163,12 @@ await sleep(250);
 
 // 1 总纲
 const guideInfo = await evalJS('({title: document.title, stats: window.__examLogic.data.stats, tabs: document.querySelectorAll("#tabs .tab").length, layers: document.querySelectorAll(".layer").length, tpls: document.querySelectorAll(".tpl").length, checks: document.querySelectorAll(".check").length, se: document.querySelectorAll(".se-row").length, usage: document.querySelectorAll(".usage .u").length, failures: document.querySelectorAll(".failure").length, guidePanel: document.querySelectorAll(".panel").length, bodyText: document.body.innerText.length})');
-assert('页面标题与数据同源（v2.1 / 825/30/48/149/14/92）', guideInfo.title.includes('v2.1') && guideInfo.stats.knowledgeCards === 825 && guideInfo.stats.typeCards === 30 && guideInfo.stats.compositeCards === 48 && guideInfo.stats.questionCards === 149 && guideInfo.stats.physicsIndexed === 14 && guideInfo.stats.compositeLinkedQuestions === 92, { title: guideInfo.title, stats: guideInfo.stats });
+assert('页面标题与数据同源（v2.1.1 / 825/30/51/149/15/92）', guideInfo.title.includes('v2.1.1') && guideInfo.stats.knowledgeCards === 825 && guideInfo.stats.typeCards === 30 && guideInfo.stats.compositeCards === 51 && guideInfo.stats.questionCards === 149 && guideInfo.stats.physicsIndexed === 15 && guideInfo.stats.compositeLinkedQuestions === 92, { title: guideInfo.title, stats: guideInfo.stats });
 assert('总纲页五页签 + 四层 + 四句模板 + 八环节 + 五步 + 四错因', guideInfo.tabs === 5 && guideInfo.layers === 4 && guideInfo.tpls === 4 && guideInfo.checks === 8 && guideInfo.se === 5 && guideInfo.usage === 4 && guideInfo.failures === 4 && guideInfo.guidePanel >= 6, guideInfo);
 const guideText = await evalJS('document.querySelector("#app").innerText');
-assert('总纲含关键口径：v2.1 四层 1052 张 / 识别句判定句排除句 / 判据失守 / 模型提出逻辑验收 / 待核', guideText.includes('v2.1') && guideText.includes('1052') && guideText.includes('识别句') && guideText.includes('判定句') && guideText.includes('排除句') && guideText.includes('判据失守') && guideText.includes('模型负责提出') && guideText.includes('待核'));
+assert('总纲含关键口径：v2.1.1 四层 1055 张 / 识别句判定句排除句 / 判据失守 / 模型提出逻辑验收 / 优先队列', guideText.includes('v2.1.1') && guideText.includes('1055') && guideText.includes('识别句') && guideText.includes('判定句') && guideText.includes('排除句') && guideText.includes('判据失守') && guideText.includes('模型负责提出') && guideText.includes('优先队列'));
 const headerText = await evalJS('document.querySelector(".eyebrow").innerText');
-assert('页头标注 v19 / v2.1，不带旧版 v18 / v2.0', headerText.includes('v19') && headerText.includes('v2.1') && !headerText.includes('v18') && !headerText.includes('v2.0'), headerText);
+assert('页头标注 v19 / v2.1.1，不带旧版 v18 / v2.0', headerText.includes('v19') && headerText.includes('v2.1.1') && !headerText.includes('v18') && !headerText.includes('v2.0'), headerText);
 await screenshot('01-总纲.png');
 
 // 2 题型卡
@@ -181,7 +181,7 @@ await screenshot('02-题型卡.png');
 await clickChip('物理');
 await waitFor('document.querySelectorAll("#app .card").length === 4', 5000, '物理题型卡 4 张');
 const physTypeText = await evalJS('document.querySelector("#app").innerText');
-assert('物理题型卡 4 张且标注待核结构', physTypeText.includes('待核') && physTypeText.includes('仅结构登记'), physTypeText.slice(0, 80));
+assert('物理题型卡 4 张且同源正式物理判断卡', physTypeText.includes('单选题（物理）') && physTypeText.includes('物理卷单项选择题') && !physTypeText.includes('待核'), physTypeText.slice(0, 120));
 await clickChip('全部');
 
 // 3 考点考法
@@ -209,10 +209,10 @@ await setSearch('');
 
 // 4 复合考法
 await click('#tabs .tab[data-view="composites"]');
-await waitFor('document.querySelectorAll("#app .card").length === 48', 8000, '复合卡 48 张');
+await waitFor('document.querySelectorAll("#app .card").length === 51', 8000, '复合卡 51 张');
 const compInfo = await evalJS('({n: document.querySelectorAll("#app .card").length, first: document.querySelector("#app .card").dataset.id, hasInterface: !!document.querySelector("#app .card .interface"), chips: document.querySelectorAll("#app .card .comp-chip").length, hasJudge: !!document.querySelector("#app .card .sentence"), hasWarn: !!document.querySelector("#app .card .block.warn"), text: document.querySelector("#app").innerText, firstText: document.querySelector("#app .card").innerText})');
-assert('复合卡页 48 张，首卡 CP-SX-01，含接口与组件标签', compInfo.n === 48 && compInfo.first === 'CP-SX-01' && compInfo.hasInterface && compInfo.chips >= 2, { n: compInfo.n, first: compInfo.first, chips: compInfo.chips });
-assert('复合卡含“多知识点复合/多线索复合/结构登记待核”三类', compInfo.text.includes('多知识点复合') && compInfo.text.includes('多线索复合') && compInfo.text.includes('结构登记待核'));
+assert('复合卡页 51 张，首卡 CP-SX-01，含接口与组件标签', compInfo.n === 51 && compInfo.first === 'CP-SX-01' && compInfo.hasInterface && compInfo.chips >= 2, { n: compInfo.n, first: compInfo.first, chips: compInfo.chips });
+assert('复合卡含“多知识点复合/多线索复合/物理复合”三类', compInfo.text.includes('多知识点复合') && compInfo.text.includes('多线索复合') && compInfo.text.includes('CP-WL-01'));
 assert('复合卡含识别句/判定句/排除句/接口', compInfo.hasJudge && compInfo.hasWarn && compInfo.firstText.includes('就判为') && compInfo.firstText.includes('排除句') && compInfo.firstText.includes('接口'), { hasJudge: compInfo.hasJudge, hasWarn: compInfo.hasWarn });
 await screenshot('04-复合考法.png');
 await setSearch('CP-HX-03');
@@ -231,7 +231,7 @@ assert('真题首卡 GK2026-SX-01 含判定句/排除句/四工具/思考链', q
 assert('真题首卡工具排除列出三个错项', qFirst.text.includes('平均数公式') && qFirst.text.includes('众数统计') && qFirst.text.includes('极差法'), qFirst.text.slice(0, 120));
 await screenshot('05-真题判断卡.png');
 await click('#tabs .tab[data-view="composites"]');
-await waitFor('document.querySelectorAll("#app .card").length === 48', 5000, '回复核页');
+await waitFor('document.querySelectorAll("#app .card").length === 51', 5000, '回复核页');
 const jumped = await evalJS('(() => { const btn = document.querySelector(".link-btn[data-qid=\\"GK2026-SX-03\\"]"); if (!btn) return "no-btn"; btn.click(); return "clicked"; })()');
 if (jumped !== 'clicked') {
   // 首屏可能没有该按钮，改用搜索定位再点
@@ -247,7 +247,7 @@ await click('#tabs .tab[data-view="questions"]');
 await clickChip('物理');
 await waitFor('document.querySelector("#resultMeta").innerText.includes("0") || document.querySelector("#app .empty")', 4000, '物理真题空态');
 const physEmpty = await evalJS('document.querySelector("#app").innerText');
-assert('物理在真题卡显示待核空态，不混入 149', physEmpty.includes('物理 14 题答案待核'), physEmpty.slice(0, 80));
+assert('物理在真题卡显示空态并指向正式物理判断卡，不混入 149', physEmpty.includes('物理 15 题题级判断卡见正式'), physEmpty.slice(0, 100));
 await clickChip('全部');
 
 // 6 运行态错误与网络
@@ -258,7 +258,7 @@ assert('运行态零远程请求（全离线 file://）', remoteReqs.length === 
 
 // 证据落盘
 const evidence = {
-  schema: 'p209/exam-judgment-library/runtime-evidence/v2.1',
+  schema: 'p209/exam-judgment-library/runtime-evidence/v2.1.1',
   checkedAt: new Date().toISOString(),
   html: { path: 'index.html', bytes: fs.statSync(HTML_FILE).size, sha256: sha256(fs.readFileSync(HTML_FILE)) },
   data: { path: 'data/应试判断逻辑库.json', bytes: fs.statSync(JSON_FILE).size, sha256: sha256(fs.readFileSync(JSON_FILE)) },

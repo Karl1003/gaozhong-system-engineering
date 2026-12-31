@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { applyPriorityPatch, PACKAGE_VERSION } from './priority-patch.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const RUNS_DIR = path.dirname(HERE);
@@ -10,6 +11,7 @@ const ROOT = path.resolve(HERE, '../../../../../../..');
 const EXAM_DIR = path.join(ROOT, '学业工作台/content/knowledge/exam-structured');
 const BOARDS_DIR = path.join(ROOT, '学业工作台/content/knowledge/boards');
 const QUIZ_BANK_WL = path.join(ROOT, '学业工作台/content/quiz/banks/gk2026-hb-WL.json');
+const PHYSICS_JUDGMENT_FILE = path.join(RUNS_DIR, '物理15题判断卡-v1/data/物理15题判断卡-v1.json');
 const DATA_DIR = path.join(HERE, 'data');
 const SUPP_DIR = path.join(DATA_DIR, '补编');
 const OUT_JSON = path.join(DATA_DIR, '应试判断逻辑库.json');
@@ -19,7 +21,7 @@ const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const uniq = (arr) => [...new Set(arr.filter(Boolean))];
-const BASE_DATE = process.env.P209_BUILD_DATE || '2026-12-31T14:00:00+08:00';
+const BASE_DATE = process.env.P209_BUILD_DATE || '2026-12-31T21:06:16+08:00';
 const clip = (s, n) => { const t = clean(s); return t.length > n ? t.slice(0, Math.max(1, n - 1)).trim() + '…' : t; };
 const plain = (s) => clean(s).replace(/[，。；、！？：:「」“”"'（）()\s]/g, '');
 const overlaps = (a, b) => {
@@ -341,7 +343,7 @@ const physicsIndex = wlItems.map((q) => {
     knowledge: clean(q.knowledge),
     stemExcerpt: clean(q.stem).slice(0, 80),
     typeCardId,
-    status: '答案待核：仅结构索引，不入 149 题级方法卡、不自动判分'
+    status: '结构索引：题级判断与答案见正式物理15题判断卡-v1.0.1'
   };
 });
 const physicsMap = new Map(physicsIndex.map((x) => [x.id, x]));
@@ -380,7 +382,14 @@ const TYPE_BOUNDARY = {
   'QT-WL-EXPLAB': '若设问是计算题而非实验原理/数据处理，不是实验题，改走计算题；答案待核。',
   'QT-WL-CALC': '若设问是实验操作/读数/误差分析，不是计算题，改走实验题；答案待核。'
 };
+const physicsJudgmentSource = readJson(PHYSICS_JUDGMENT_FILE);
+const physicsTypeMap = new Map((physicsJudgmentSource.typeCards || []).map((c) => [c.id, c]));
 const typeCards = (typeSource.cards || []).map((c) => {
+  if (c.subject === '物理') {
+    const formal = physicsTypeMap.get(c.id);
+    if (!formal) throw new Error('正式物理判断卡缺少题型卡：' + c.id);
+    return { ...formal, boundary: formal.boundary, sentenceParts: formal.sentenceParts, logic: formal.logic, questionIds: [], physicsRefs: [] };
+  }
   const boundary = TYPE_BOUNDARY[c.id] || `若作答方式与「${c.scope}」不符，就不是「${c.name}」，改走对应题型卡。`;
   const sentenceParts = {
     recognize: `拿到题面，${c.see[0] || '先看设问与作答要求'}；先想「${c.name}」：${c.think}`,
@@ -402,15 +411,12 @@ for (const p of physicsIndex) typeMap.get(p.typeCardId).physicsRefs.push(p.id);
 
 // 6. 复合考法卡：三句判据 + 接口边界 + 判定链 + 题号映射
 const qMap = new Map(questionCards.map((q) => [q.id, q]));
-const compositeCards = (compositeSource.cards || []).map((c) => {
+const fiveSubjectCompositeCards = (compositeSource.cards || []).filter((c) => c.subject !== '物理').map((c) => {
   const components = c.components || [];
   const isMultiClue = c.kind === '多线索复合';
-  const isPhysics = c.subject === '物理';
-  const boundary = isPhysics
-    ? '当前仅结构登记、答案待核；若要把本条当判分依据，须先完成原卷答案核验，不能直接当结论。'
-    : isMultiClue
-      ? `若只看一条线索就能定答案、不需要同时满足「${components.join('、')}」，就不是多线索复合，改走对应题型卡。`
-      : `若题干只考「${components[0]}」而无需通过「${c.interface}」进入后续步骤，就不是本复合，改走单点考法卡。`;
+  const boundary = isMultiClue
+    ? `若只看一条线索就能定答案、不需要同时满足「${components.join('、')}」，就不是多线索复合，改走对应题型卡。`
+    : `若题干只考「${components[0]}」而无需通过「${c.interface}」进入后续步骤，就不是本复合，改走单点考法卡。`;
   const rawSignal = (c.see && c.see[0]) || c.name;
   const signal = clean(rawSignal).replace(/^看到[，,：:]?\s*/, '');
   const sentenceParts = {
@@ -427,8 +433,15 @@ const compositeCards = (compositeSource.cards || []).map((c) => {
     boundary,
     check: (c.traps && c.traps[0]) || (c.order && c.order[c.order.length - 1]) || ''
   };
-  return { ...c, boundary, sentenceParts, logic, questionIds: c.questionIds || [], physicsRefs: c.physicsRefs || [] };
+  return { ...c, boundary, sentenceParts, logic, questionIds: c.questionIds || [], physicsRefs: [] };
 });
+const physicsCompositeCards = (physicsJudgmentSource.compositeCards || []).map((c) => ({
+  ...c,
+  kind: '多知识点复合',
+  questionIds: [],
+  physicsRefs: (c.questionIds || []).slice()
+}));
+const compositeCards = [...fiveSubjectCompositeCards, ...physicsCompositeCards];
 const compMap = new Map(compositeCards.map((c) => [c.id, c]));
 for (const c of compositeCards) {
   const ids = [...c.questionIds, ...c.physicsRefs];
@@ -444,15 +457,18 @@ for (const c of compositeCards) {
 }
 for (const q of questionCards) q.compositeIds = uniq(q.compositeIds);
 
+// 6.5 优先队列修订（v2.1.1：确认边界、keyStep 回填、绝对化措辞改写）
+const priorityPatchStats = applyPriorityPatch(knowledgeCards, knowledgeMissing);
+
 // 7. 总纲 / 判据模板
 const PRINCIPLES = {
   schema: 'p209/exam-judgment-principles/v3',
   oneLine: '模型负责提出，逻辑负责验收；看到信号只负责“想到候选”，判据和边界负责“确认或排除”。',
   layers: [
-    { id: 'type', name: '题型层', question: '这道题长什么样、怎么设问、怎么作答？', output: '题型判断卡（30 张）', covers: '2026 湖北新高考 I 卷五科 149 题 + 物理 14 题结构' },
+    { id: 'type', name: '题型层', question: '这道题长什么样、怎么设问、怎么作答？', output: '题型判断卡（30 张）', covers: '2026 湖北新高考 I 卷五科 149 题 + 物理 15 题结构索引' },
     { id: 'knowledge', name: '知识点考法层', question: '这个知识点在高考里怎么考？看到什么信号想到它？判据和边界是什么？', output: '考点考法卡（825 张）', covers: '数学 76 / 化学 15 / 生物 251 / 语文 46 / 英语 68 / 物理 363 / 未分科 6' },
-    { id: 'composite', name: '复合考法层', question: '两个以上知识点通过什么接口耦合？先做什么后做什么？', output: '复合考法卡（48 张）', covers: '五科 149 题中成组耦合的题型 + 物理 4 组结构待核' },
-    { id: 'question', name: '真题实例层', question: '这一道真题具体怎么判、怎么走、怎么验？', output: '题级判断卡（149 张）', covers: '数学 19 / 化学 19 / 生物 22 / 英语 67 / 语文 22；物理 14 题仅索引待核' }
+    { id: 'composite', name: '复合考法层', question: '两个以上知识点通过什么接口耦合？先做什么后做什么？', output: '复合考法卡（51 张）', covers: '五科 149 题中成组耦合的题型 44 张 + 物理 7 张复合判断卡（来自正式物理判断卡 v1.0.1）' },
+    { id: 'question', name: '真题实例层', question: '这一道真题具体怎么判、怎么走、怎么验？', output: '题级判断卡（149 张）', covers: '数学 19 / 化学 19 / 生物 22 / 英语 67 / 语文 22；物理 15 题题级判断卡与方法卡见正式源' }
   ],
   sentenceTemplates: [
     { id: 'recognize', label: '识别句 · 看到什么就想什么', formula: '看到【题干信号/设问/图形/限定词】，先想【考法或模型】【名称】。', example: '看到题面把集合元素设成特殊角的三角函数值，且问 A∩B，先想「集合运算 × 三角函数求值」复合考法。', note: '这一步是启发式检索：只负责提出候选，不等于已判定。' },
@@ -490,11 +506,12 @@ const PRINCIPLES = {
     { title: '建新卡时', steps: ['一卡一主考法，命名用“知识点 + 设问/动作”', '四句必须齐全：看到什么、先想什么、依据什么、边界/易错', '复合卡必须写接口与顺序，不能只把两个知识点并排', '标明来源、状态（草稿/试跑/待教师审定），不把草案冒充定稿'] }
   ],
   gaps: [
-    'v2.1 已把“识别句 / 判定句 / 排除句”推进到四层全部卡片：30 张题型卡、825 张考点卡、48 张复合卡、149 张真题卡共 1,052 张；但四层句式仍是规则抽取与改写草案，语义需六科教师逐条审定，不能当定稿。',
+    'v2.1.1 在 v2.1 四层全覆盖基础上完成优先队列修订并并入物理正式判断卡 v1.0.1：本库 1,055 张卡（30 题型 + 825 考点 + 51 复合 + 149 真题）；考点层 13 张卡回填关键一步、18 张卡改写 153 处绝对化措辞；物理 4 张题型卡与 7 张复合卡改由正式物理判断卡同源。',
+    '四层句式由规则抽取与改写而来，语义仍需六科教师逐条审定，不能当定稿。',
     '825 条考法卡已从原卡 value 解析出对比例（825/825 有对比边界；其中 110 条有两组对比），并去掉生成时的截断省略号；原卡自身的「……」填空保留原样。',
-    '物理 14 题（缺第 7 题）答案均待核，只登记题型结构与 4 组复合结构，不做题级方法卡、不自动判分；物理题型卡/复合卡的三句判据只作结构说明，不作结论。',
+    'v19 判断库物理索引 15 题（含第 7 题，以正式「物理15题判断卡-v1」v1.0.1 为源）；物理 15 题题级判断卡与方法卡见该正式源与 v32 正式方法卡源，不混入五科 149 张真题卡。',
     '英语听力 20 题缺真实音频，当前仅用题库所附录音原文做听后复盘，不冒充真实听力训练。',
-    '五科 149 张方法卡均为 draft（数学 19 来自 v7，化学 19、生物 22、英语 67、语文 22 来自 v9/v10/v13/v14）；v2.1 已补齐每题四个工具选项与三错项排除，仍需教师审定后才宜写“已过关”。',
+    '五科 149 张方法卡均为 draft（数学 19 来自 v7，化学 19、生物 22、英语 67、语文 22 来自 v9/v10/v13/v14），物理 15 张方法卡为独立正式源 v32（draft）；v2.1 已补齐每题四个工具选项与三错项排除，仍需教师审定后才宜写“已过关”。',
     '825 条按科目分布为数学 76、化学 15、生物 251、语文 46、英语 68、物理 363、未分科 6，不代表六科高考覆盖均衡；化学等条目少是现有资产现状，不等于只考这些。'
   ]
 };
@@ -569,7 +586,7 @@ const stats = {
 
 const library = {
   schema: 'p209/exam-judgment-library/v2.1',
-  version: 'v2.1',
+  version: PACKAGE_VERSION,
   title: '应试判断逻辑库',
   generatedAt: BASE_DATE,
   purpose: '把每一种题型、每一个知识点考法、每一类多知识点复合考法的“怎么考、看到什么、先想什么、判断依据、怎么走、易错/边界”写到可检索、可复用、可审定。',
@@ -599,7 +616,7 @@ const checks = {
   compositeAllLinked: compositeCards.every((c) => c.questionIds.length + c.physicsRefs.length > 0),
   compositeQuestionIdsValid: compositeCards.every((c) => c.questionIds.every((id) => qMap.has(id))),
   compositePhysicsRefsValid: compositeCards.every((c) => c.physicsRefs.every((id) => physicsMap.has(id))),
-  physics14Indexed: physicsIndex.length === 14,
+  physics15Indexed: physicsIndex.length === 15,
   physicsAllMapped: physicsIndex.every((p) => typeMap.has(p.typeCardId)),
   typeCountsMatchCards: typeCards.every((c) => {
     const expected = questionCards.filter((q) => q.typeCardId === c.id).length;
@@ -608,7 +625,7 @@ const checks = {
   knowledgeAllHaveContrasts: knowledgeCards.every((c) => c.basisParts.contrasts.length > 0),
   knowledgeAllHaveSentenceParts: knowledgeCards.every((c) => !!(c.sentenceParts.recognize && c.sentenceParts.judge && c.sentenceParts.exclude)),
   knowledgeSeeAtMost3: knowledgeCards.every((c) => c.see.length >= 1 && c.see.length <= 3),
-  knowledgeAllHaveLogic: knowledgeCards.every((c) => !!(c.logic.signal && c.logic.candidate && c.logic.criterion && c.logic.contrast && c.logic.check)),
+  knowledgeAllHaveLogic: knowledgeCards.every((c) => !!(c.logic.signal && c.logic.candidate && c.logic.criterion && c.logic.contrast && c.logic.check && c.basisParts.keyStep)),
   questionAllHaveToolChoices: questionCards.every((q) => q.toolChoices.length === 4 && q.toolChoices.filter((x) => x.correct).length === 1 && q.toolChoices.every((x) => x.feedback)),
   questionAllHaveExclusions: questionCards.every((q) => q.toolExclusions.length === 3),
   questionAllHaveSentenceParts: questionCards.every((q) => !!(q.sentenceParts.recognize && q.sentenceParts.judge && q.sentenceParts.exclude)),
@@ -616,7 +633,7 @@ const checks = {
   typeAllHaveSentenceParts: typeCards.every((c) => !!(c.sentenceParts.recognize && c.sentenceParts.judge && c.sentenceParts.exclude)),
   typeAllHaveLogic: typeCards.every((c) => !!(c.logic.signal && c.logic.candidate && c.logic.criterion && c.logic.boundary && c.logic.check)),
   compositeAllHaveSentenceParts: compositeCards.every((c) => !!(c.sentenceParts.recognize && c.sentenceParts.judge && c.sentenceParts.exclude)),
-  compositeAllHaveLogic: compositeCards.every((c) => !!(c.logic.signal && c.logic.candidate && c.logic.criterion && c.logic.interface && c.logic.check)),
+  compositeAllHaveLogic: compositeCards.every((c) => !!(c.logic.signal && c.logic.candidate && c.logic.criterion && c.logic.interface && c.logic.boundary && c.logic.check)),
   judgmentCoverageComplete: judgmentCoverage.withSentenceParts === judgmentCoverage.totalCards && judgmentCoverage.withLogic === judgmentCoverage.totalCards
 };
 const failedChecks = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
@@ -636,6 +653,7 @@ const report = {
   ok: true,
   stats,
   checks,
+  priorityPatch: priorityPatchStats,
   artifacts: {
     json: { path: path.relative(HERE, OUT_JSON).replace(/\\/g, '/'), bytes: fs.statSync(OUT_JSON).size, sha256: sha256(fs.readFileSync(OUT_JSON)) },
     html: { path: 'index.html', bytes: fs.statSync(OUT_HTML).size, sha256: sha256(fs.readFileSync(OUT_HTML)) }
@@ -658,7 +676,7 @@ function buildHtml(dataJson) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>应试判断逻辑库 v2.1 · P-209</title>
+<title>应试判断逻辑库 v2.1.1 · P-209</title>
 <style>
 :root{--paper:#f6f3ec;--card:#fffdf8;--ink:#1b2533;--muted:#596579;--line:#ded6c7;--accent:#0f766e;--accent2:#b45309;--shadow:0 8px 24px rgba(27,37,51,.08);--radius:14px}
 *{box-sizing:border-box}
@@ -780,7 +798,7 @@ mark{background:#fde68a;padding:0 2px;border-radius:2px}
 <body>
 <header class="hero">
   <div class="hero-inner">
-    <div class="eyebrow">守中致通 · P-209 应试专项 · 隔离试跑 v19 · 判断逻辑库 v2.1</div>
+    <div class="eyebrow">守中致通 · P-209 应试专项 · 隔离试跑 v19 · 判断逻辑库 v2.1.1</div>
     <h1>应试判断逻辑库</h1>
     <p>把每一种题型、每一个知识点考法、每一类多知识点复合考法写清：<b>怎么考 → 看到什么 → 先想什么 → 判定句 / 排除句 → 判断依据 → 怎么走</b>。看到信号只负责想到候选，判据和边界负责确认或排除；逻辑验收，系统工程拆清。</p>
     <div class="stats" id="heroStats"></div>
@@ -845,7 +863,7 @@ function renderChrome() {
   ].map(([n, l]) => '<div class="stat"><b>' + esc(n) + '</b><span>' + esc(l) + '</span></div>').join('');
   $('#filters').style.display = state.view === 'guide' ? 'none' : 'flex';
   $('#subjectChips').innerHTML = ['全部', ...SUBJECTS].map((s) => '<button class="chip ' + (state.subject === s ? 'active' : '') + '" data-subject="' + esc(s) + '">' + esc(s) + '</button>').join('');
-  $('#foot').textContent = '离线单文件 · v2.1 判断链全覆盖：四层 1,052 张卡（30 题型 + 825 考法 + 48 复合 + 149 真题）均含三句判据与判定链 · 物理 14 题待核索引 · 生成于 ' + DATA.generatedAt.replace('T', ' ').slice(0, 16);
+  $('#foot').textContent = '离线单文件 · v2.1.1 判断链全覆盖：四层 ' + DATA.stats.judgmentCoverage.totalCards.toLocaleString('en-US') + ' 张卡（' + DATA.stats.typeCards + ' 题型 + ' + DATA.stats.knowledgeCards + ' 考法 + ' + DATA.stats.compositeCards + ' 复合 + ' + DATA.stats.questionCards + ' 真题）均含三句判据与判定链 · 物理 15 题题级卡与方法卡见正式源 · 生成于 ' + DATA.generatedAt.replace('T', ' ').slice(0, 16);
 }
 function setView(v) { state.view = v; state.limitK = 48; state.limitQ = 36; renderChrome(); render(); window.scrollTo({top: 0, behavior:'smooth'}); }
 function setQuery(q) { state.q = q; state.limitK = 48; state.limitQ = 36; render(); }
@@ -862,11 +880,11 @@ function renderGuide() {
   const failures = (p.failureModes || []).map((x) => '<div class="failure"><b>' + esc(x.code + ' · ' + x.name) + '</b>' + esc(x.examRule) + '</div>').join('');
   const gaps = p.gaps.map((g) => '<li>' + esc(g) + '</li>').join('');
   const rows = SUBJECTS.map((s) => { const b = DATA.stats.bySubject[s] || {}; return '<tr><td>' + esc(s) + '</td><td>' + (b.knowledgeCards||0) + '</td><td>' + (b.typeCards||0) + '</td><td>' + (b.compositeCards||0) + '</td><td>' + (b.questionCards||0) + '</td><td>' + (b.compositeLinkedQuestions||0) + '</td><td>' + (b.physicsIndexed||0) + '</td></tr>'; }).join('');
-  $('#resultMeta').innerHTML = '<span>先看总纲与四句判据模板，再按“题型→考点→复合→真题”查卡。</span><span>所有卡片均标注状态：待核 / draft / 待核结构。</span>';
+  $('#resultMeta').innerHTML = '<span>先看总纲与四句判据模板，再按“题型→考点→复合→真题”查卡。</span><span>所有卡片均标注状态：draft / 待教师审定。</span>';
   $('#app').innerHTML = '<div class="guide">' +
     '<section class="panel"><h2>一句话总纲</h2><div class="one-line">' + esc(p.oneLine) + '</div>' +
     '<p style="margin-top:12px">“看到什么就想什么”不是背口诀，而是<b>可证伪的做题判断链</b>：信号触发候选，判据确认或排除，边界与反例防止用错，复合卡写清接口与先后顺序。</p>' +
-    '<p><b>v2.1 深化：</b>三句判据（识别句 → 判定句 → 排除句）与判定链已覆盖四层 <b>' + DATA.stats.judgmentCoverage.totalCards + '</b> 张卡：30 张题型卡 + 825 张考点卡 + 48 张复合卡 + 149 张真题卡；题型卡与复合卡补齐“题型/接口边界”，并去掉生成时的截断省略号。</p>' +
+    '<p><b>v2.1.1 深化：</b>三句判据（识别句 → 判定句 → 排除句）与判定链已覆盖四层 <b>' + DATA.stats.judgmentCoverage.totalCards + '</b> 张卡：30 张题型卡 + 825 张考点卡 + ' + DATA.stats.compositeCards + ' 张复合卡 + 149 张真题卡；题型卡与复合卡补齐“题型/接口边界”，并去掉生成时的截断省略号；本版完成优先队列修订：13 张考点卡回填关键一步、18 张卡改写 153 处绝对化措辞；物理 4 张题型卡与 7 张复合卡同源于正式「物理15题判断卡-v1」v1.0.1。</p>' +
     '<p><b>v2.0 基础：</b>825 张考点卡解析出 ' + DATA.stats.knowledgeWithContrasts + ' 张卡的 ' + DATA.stats.knowledgeContrastPairs + ' 组对比边界；149 张真题卡补齐每题 4 个工具选项与 3 条错项排除。</p>' +
     '<h3>四层结构：每层只回答一个问题</h3><div class="layer-grid">' + layers + '</div></section>' +
     '<section class="panel"><h2>四句判据模板</h2><p>所有题型卡、考点卡、复合卡、真题卡都按这四句展开；缺“依据”或“边界”的句子不算判据。</p><div class="tpl-grid">' + tpls + '</div></section>' +
@@ -874,13 +892,13 @@ function renderGuide() {
     '<section class="panel"><h2>系统工程：五步三刀落在做题上</h2><div class="se">' + se + '</div></section>' +
     '<section class="panel"><h2>怎么用</h2><div class="usage">' + usage + '</div></section>' +
     '<section class="panel"><h2>判据失守 · 错因回查</h2><p>做错不要只写“粗心”。先定位失守的是哪一道闸门，再回到对应卡片的那一句。</p><div class="failure-grid">' + failures + '</div></section>' +
-    '<section class="panel"><h2>覆盖盘点（诚实口径）</h2><table class="coverage-table"><thead><tr><th>科目</th><th>考法卡</th><th>题型卡</th><th>复合卡</th><th>真题卡</th><th>挂复合/多线索</th><th>物理待核索引</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<p style="font-size:12.5px;color:#596579;margin-top:8px">说明：真题卡 149 = 数学 19 + 化学 19 + 生物 22 + 英语 67 + 语文 22；物理 14 题仅登记结构（缺第 7 题、答案待核），不混入 149。考点考法卡 825 来自 <code>content/knowledge/exam-structured</code> 原卡，本库只做判据化改写与补全，不改写原卡。</p>' +
-    '<h3>待核与缺口</h3><ul class="gaps">' + gaps + '</ul></section></div>';
+    '<section class="panel"><h2>覆盖盘点（诚实口径）</h2><table class="coverage-table"><thead><tr><th>科目</th><th>考法卡</th><th>题型卡</th><th>复合卡</th><th>真题卡</th><th>挂复合/多线索</th><th>物理结构索引</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<p style="font-size:12.5px;color:#596579;margin-top:8px">说明：真题卡 149 = 数学 19 + 化学 19 + 生物 22 + 英语 67 + 语文 22；物理 15 题结构索引、4 张题型卡与 7 张复合判断卡已并入本库，题级判断卡与方法卡见正式「物理15题判断卡-v1」v1.0.1，不混入五科 149。考点考法卡 825 来自 <code>content/knowledge/exam-structured</code> 原卡，本库只做判据化改写与补全，不改写原卡。</p>' +
+    '<h3>口径与缺口</h3><ul class="gaps">' + gaps + '</ul></section></div>';
 }
 function renderTypes() {
   let items = DATA.typeCards.filter((x) => matchSubject(x) && matchText(x));
-  $('#resultMeta').innerHTML = '<span>题型判断卡：筛选后 <b>' + items.length + '</b> / ' + DATA.typeCards.length + ' 张</span><span>每张：识别句 → 判定句 → 排除句 · 题型边界；物理 4 张仅结构登记。</span>';
+  $('#resultMeta').innerHTML = '<span>题型判断卡：筛选后 <b>' + items.length + '</b> / ' + DATA.typeCards.length + ' 张</span><span>每张：识别句 → 判定句 → 排除句 · 题型边界；物理 4 张题型卡同源于正式「物理15题判断卡-v1」v1.0.1。</span>';
   if (!items.length) { $('#app').innerHTML = '<div class="empty">当前筛选下没有题型卡。</div>'; return; }
   $('#app').innerHTML = '<div class="grid">' + items.map((c) => '<article class="card" data-id="' + esc(c.id) + '"><div class="card-head"><div><h3>' + highlight(c.name, state.q) + '</h3><div class="meta">' + subjTag(c.subject) + '<code>' + esc(c.id) + '</code><span>' + esc(c.status || '') + '</span></div></div></div>' +
     '<div class="meta">' + esc(c.scope) + '</div>' +
@@ -918,7 +936,7 @@ function renderKnowledge() {
 }
 function renderComposites() {
   let items = DATA.compositeCards.filter((x) => matchSubject(x) && matchText(x));
-  $('#resultMeta').innerHTML = '<span>复合考法卡：筛选后 <b>' + items.length + '</b> / ' + DATA.compositeCards.length + ' 张</span><span>每张：识别句 → 判定句 → 排除句 · 接口边界；英语“多线索复合”看同时满足的线索；物理 4 张仅结构待核。</span>';
+  $('#resultMeta').innerHTML = '<span>复合考法卡：筛选后 <b>' + items.length + '</b> / ' + DATA.compositeCards.length + ' 张</span><span>每张：识别句 → 判定句 → 排除句 · 接口边界；英语“多线索复合”看同时满足的线索；物理 7 张复合卡同源于正式「物理15题判断卡-v1」v1.0.1。</span>';
   if (!items.length) { $('#app').innerHTML = '<div class="empty">当前筛选下没有复合考法卡。</div>'; return; }
   $('#app').innerHTML = '<div class="grid">' + items.map((c) => '<article class="card" data-id="' + esc(c.id) + '"><div class="card-head"><div><h3>' + highlight(c.name, state.q) + '</h3><div class="meta">' + subjTag(c.subject) + '<span class="tag" style="background:#fff7ed;color:#9a3412">' + esc(c.kind) + '</span><code>' + esc(c.id) + '</code></div></div></div>' +
     '<div class="comp-chips">' + c.components.map((x) => '<span class="comp-chip">' + highlight(x, state.q) + '</span>').join('') + '</div>' +
@@ -934,8 +952,8 @@ function renderComposites() {
 function renderQuestions() {
   const all = DATA.questionCards.filter((x) => matchSubject(x) && matchText(x));
   const shown = all.slice(0, state.limitQ);
-  $('#resultMeta').innerHTML = '<span>真题判断卡：筛选后 <b>' + all.length + '</b> / ' + DATA.questionCards.length + ' 张，当前显示 ' + shown.length + ' 张</span><span>五科 149 题（物理 14 题待核，只登记结构）</span>';
-  if (!all.length) { $('#app').innerHTML = '<div class="empty">当前筛选下没有真题判断卡。' + (state.subject === '物理' ? '物理 14 题答案待核，本库只登记题型/复合结构，见总纲缺口。' : '') + '</div>'; return; }
+  $('#resultMeta').innerHTML = '<span>真题判断卡：筛选后 <b>' + all.length + '</b> / ' + DATA.questionCards.length + ' 张，当前显示 ' + shown.length + ' 张</span><span>五科 149 题（物理 15 题题级判断卡见正式「物理15题判断卡-v1」v1.0.1）</span>';
+  if (!all.length) { $('#app').innerHTML = '<div class="empty">当前筛选下没有真题判断卡。' + (state.subject === '物理' ? '物理 15 题题级判断卡见正式「物理15题判断卡-v1」v1.0.1，本库保留题型/复合结构与索引。' : '') + '</div>'; return; }
   $('#app').innerHTML = '<div class="grid">' + shown.map((q) => {
     const exclusions = q.toolExclusions.map((x) => '<li><b>' + esc(x.name) + '：</b>' + highlight(x.feedback, state.q) + '</li>').join('');
     const choices = q.toolChoices.map((x) => '<li>' + (x.correct ? '✓ ' : '✗ ') + '<b>' + esc(x.name) + '</b>：' + highlight(x.feedback, state.q) + '</li>').join('');

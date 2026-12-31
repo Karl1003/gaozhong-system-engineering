@@ -8,6 +8,8 @@ export const EXPECTED_SOURCE_HTML_SHA256 = 'a2cc2077e5c4f4a03336d8cc12383198c69c
 export const EXPECTED_METHOD_SHA256 = '8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3';
 export const PHYSICS_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v23-物理15题整卷/data/physics-exam-pack.json';
 export const EXPECTED_PHYSICS_SHA256 = '688aeca7ba7135311c946a0c5e69d5172b25a929527ca074c52f12c98e3342e8';
+export const PHYSICS_METHOD_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json';
+export const EXPECTED_PHYSICS_METHOD_SHA256 = '5be62bc6ae34c15caf8a92dca67912b6b606c118c7b83e4d6c96a6c47c097086';
 export const CHEMISTRY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v25-化学19题整卷/data/chemistry-exam-pack.json';
 export const EXPECTED_CHEMISTRY_SHA256 = '430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e';
 export const BIOLOGY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v27-生物22题整卷/data/biology-exam-pack.json';
@@ -74,7 +76,9 @@ const EXPECTED_PHYSICS = Object.freeze({
   timeLimitSeconds: 4500,
   figureDependent: 11,
   figureImages: 12,
-  rubricCount: 17
+  rubricCount: 17,
+  methodCards: 15,
+  methodSchema: 'p209/method-card/v0.2'
 });
 
 const EXPECTED_CHEMISTRY = Object.freeze({
@@ -233,7 +237,7 @@ export function loadExamPack(workspace) {
   };
 }
 
-function validatePhysicsPack(raw, digest, questions) {
+function validatePhysicsPack(raw, digest, questions, methodDoc, methodSha256, methodCards, methodById) {
   const objective = questions.filter((item) => item && item.scoringMode !== 'self-eval');
   const subjective = questions.filter((item) => item && item.scoringMode === 'self-eval');
   const single = questions.filter((item) => item.scoringMode === 'single-exact');
@@ -254,6 +258,10 @@ function validatePhysicsPack(raw, digest, questions) {
     figures: dependent.length === EXPECTED_PHYSICS.figureDependent && figureItems.length === EXPECTED_PHYSICS.figureImages && questions.filter((item) => !item.figure || item.figure.dependent !== true).every((item) => !item.figure || (item.figure.items || []).length === 0) && figureDataOk,
     rubrics: subjective.every((item) => Array.isArray(item.rubric) && item.rubric.length >= 2) && objective.every((item) => !item.rubric || item.rubric.length === 0) && questions.reduce((sum, item) => sum + (Array.isArray(item.rubric) ? item.rubric.length : 0), 0) === EXPECTED_PHYSICS.rubricCount,
     sourceAudit: audit.verifiedSha256 === EXPECTED_PHYSICS_AUDIT.verifiedSha256 && audit.judgmentSha256 === EXPECTED_PHYSICS_AUDIT.judgmentSha256 && audit.modelsSha256 === EXPECTED_PHYSICS_AUDIT.modelsSha256 && audit.pdfSha256 === EXPECTED_PHYSICS_AUDIT.pdfSha256,
+    methodSchema: methodDoc && methodDoc.schema === EXPECTED_PHYSICS.methodSchema && methodDoc.subjectCode === 'WL',
+    methodCards15: methodCards.length === EXPECTED_PHYSICS.methodCards && Object.keys(methodById).length === EXPECTED_PHYSICS.methodCards && questions.every((item) => Boolean(methodById[item.id])),
+    methodCardsShape: methodCards.every((card) => card && card.id === 'M-WL-' + String(Number(String(card.questionId).slice(-2))).padStart(2, '0') && card.reviewStatus === 'draft' && Array.isArray(card.firstLook) && card.firstLook.length >= 2 && Array.isArray(card.toolChoices) && card.toolChoices.length === 4 && card.toolChoices.filter((choice) => choice.correct).length === 1 && Array.isArray(card.thinking) && card.thinking.length >= 3 && Array.isArray(card.pitfalls) && card.pitfalls.length >= 1 && card.answer && card.answer.form && card.answer.check),
+    methodSha: methodSha256 === EXPECTED_PHYSICS_METHOD_SHA256,
     sourceHash: digest === EXPECTED_PHYSICS_SHA256
   };
   return { objective, subjective, checks };
@@ -267,16 +275,27 @@ export function loadPhysicsPack(workspace) {
       : 'M1 解析 v23 物理整卷数据失败：' + examFile.error.message;
     return { ok: false, reason, source: PHYSICS_EXAM_REL_PATH };
   }
+  const methodFile = readJsonFile(path.join(workspace, PHYSICS_METHOD_REL_PATH));
+  if (!methodFile.ok) {
+    const reason = methodFile.missing
+      ? 'M1 找不到 v32 物理方法卡数据：' + PHYSICS_METHOD_REL_PATH
+      : 'M1 解析 v32 物理方法卡失败：' + methodFile.error.message;
+    return { ok: false, reason, source: PHYSICS_EXAM_REL_PATH };
+  }
   const raw = examFile.json && typeof examFile.json === 'object' ? examFile.json : {};
   const questions = Array.isArray(raw.questions) ? raw.questions : [];
+  const methodDoc = methodFile.json && typeof methodFile.json === 'object' ? methodFile.json : {};
+  const methodCards = Array.isArray(methodDoc.cards) ? methodDoc.cards : [];
+  const methodById = buildMethodIndex(methodCards);
+  const methodSha256 = sha256(methodFile.buffer);
   const digest = sha256(examFile.buffer);
-  const { checks } = validatePhysicsPack(raw, digest, questions);
+  const { checks } = validatePhysicsPack(raw, digest, questions, methodDoc, methodSha256, methodCards, methodById);
   const failed = Object.entries(checks).filter(([, value]) => !value).map(([key]) => key);
   if (failed.length) return { ok: false, reason: 'M1 物理数据闸门未过：' + failed.join('、'), source: PHYSICS_EXAM_REL_PATH, checks };
   return {
     ok: true,
     source: PHYSICS_EXAM_REL_PATH,
-    methodPath: '',
+    methodPath: PHYSICS_METHOD_REL_PATH,
     schema: raw.schema,
     subjectName: raw.subjectName,
     sourceTitle: raw.sourceTitle,
@@ -293,13 +312,13 @@ export function loadPhysicsPack(workspace) {
     subjectiveScore: raw.subjectiveScore,
     questions,
     questionsSha256: digest,
-    methodSha256: '',
-    methodCardCount: 0,
-    methodCards: {},
+    methodSha256,
+    methodCardCount: methodCards.length,
+    methodCards: methodById,
     sourceHashes: {
       questionsSha256: digest,
       sourceHtmlSha256: '',
-      methodSha256: '',
+      methodSha256,
       verifiedSha256: raw.sourceAudit.verifiedSha256,
       judgmentSha256: raw.sourceAudit.judgmentSha256,
       modelsSha256: raw.sourceAudit.modelsSha256,

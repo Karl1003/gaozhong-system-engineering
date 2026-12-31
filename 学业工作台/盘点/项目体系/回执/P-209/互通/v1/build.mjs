@@ -7,11 +7,13 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '../../../..');
 const REPO = path.resolve(PROJECT, '../../..');
 const P209 = path.join(PROJECT, '回执', 'P-209');
-const V31 = path.join(P209, '隔离试跑', 'v31-判断逻辑库-v19.1优先队列候选', 'data');
+const LIB_PATH = path.join(P209, '隔离试跑', 'v19-应试判断逻辑库-v2.1', 'data', '应试判断逻辑库.json');
+const PHYS_PATH = path.join(P209, '隔离试跑', '物理15题判断卡-v1', 'data', '物理15题判断卡-v1.json');
+const MODELS_PATH = path.join(P209, '隔离试跑', 'v26-统一题目模型层', 'data', 'unified-model-cards.json');
 const TRIAL = path.join(P209, '隔离试跑');
 const DATA_OUT = path.join(HERE, 'data');
 const REPORT_OUT = path.join(HERE, 'reports');
-const GENERATED_AT = '2026-12-31T20:45:00+08:00';
+const GENERATED_AT = '2026-12-31T21:21:10+08:00';
 const VERSION = '1.0.0';
 
 fs.mkdirSync(DATA_OUT, { recursive: true });
@@ -40,9 +42,9 @@ function track(p) {
 }
 
 // ---------- 源数据 ----------
-const libPath = path.join(V31, '应试判断逻辑库.json');
-const physPath = path.join(V31, '物理15题判断卡-v1.json');
-const modelsPath = path.join(V31, 'unified-model-cards.json');
+const libPath = LIB_PATH;
+const physPath = PHYS_PATH;
+const modelsPath = MODELS_PATH;
 track(libPath);
 track(physPath);
 track(modelsPath);
@@ -322,7 +324,7 @@ const ownershipBoundary = {
     '六科整卷与题目源数据（164 题，六卷）',
     '题目模型层与模型族（164 张模型卡，86 族）',
     '判断逻辑库（题型 30／考点 825／复合 51／真题 164 张判断卡）',
-    '做题方法卡（M-*，164 张；物理 15 张补齐草案 v32 已入互通索引，待审定）',
+    '做题方法卡（M-*，164 张；物理 15 张 v32 正式源已入互通索引，规则草案待审定）',
     '考标对齐审计、学习吸收层、应试数据导出（互通/v1）',
   ],
   p200Owns: [
@@ -396,7 +398,9 @@ for (const q of questionCards) {
       compositeIds: q.compositeIds || [],
     },
     links: {
-      judgmentCard: `回执/P-209/隔离试跑/v31-判断逻辑库-v19.1优先队列候选/data/${q.subjectCode === 'WL' ? '物理15题判断卡-v1.json' : '应试判断逻辑库.json'}#${q.id}`,
+      judgmentCard: q.subjectCode === 'WL'
+        ? `回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json#${q.id}`
+        : `回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#${q.id}`,
       modelCardIds: mods.map((m) => m.id),
       methodCardId: mtd?.id || null,
       p206KnowledgeCards: [],
@@ -480,11 +484,11 @@ const interopCatalog = {
   generatedAt: GENERATED_AT,
   packageId: 'p209-interop-v1',
   status: 'available-for-consumption',
-  candidateBaseline: true,
+  candidateBaseline: false,
   ownership: ownershipBoundary,
   baseline: {
-    note: '基于 v31 判断逻辑库 v19.1 优先队列候选 + 物理 15 题判断卡 v1.0.1 候选 + v32 物理 15 题方法卡补齐草案 + v26 统一模型层 + 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。',
-    v32PhysicsMethodCardPack: '隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json（draft；15/15 与题库答案逐题一致）',
+    note: '基于正式 v19 应试判断逻辑库 v2.1.1（v2.1.1，1,055 卡）+ 正式物理 15 题判断卡 v1.0.1 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层 + 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。',
+    v32PhysicsMethodCardPack: '隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json（正式源；15 张 draft；15/15 与题库答案逐题一致）',
     sourceFiles: sourceLedger,
   },
   summary: {
@@ -705,7 +709,7 @@ const learningAbsorption = {
   schema: 'p209/learning-absorption/v1',
   version: VERSION,
   generatedAt: GENERATED_AT,
-  sourceBaseline: 'v31 判断逻辑库候选 + 物理判断卡 v1.0.1 候选 + v32 物理方法卡补齐草案 + v26 模型层 + 六科整卷（v1.13）',
+  sourceBaseline: 'v19 应试判断逻辑库 v2.1.1 正式 + 物理判断卡 v1.0.1 正式 + v32 物理方法卡 v1.0 正式源（15 张 draft） + v26 模型层 + 六科整卷（v1.13）',
   design: {
     coreLoop: ['判读（识别信号）', '选路（工具与排除）', '执行（步骤）', '作答与检查', '回顾（错因→间隔→再测）'],
     principles: [

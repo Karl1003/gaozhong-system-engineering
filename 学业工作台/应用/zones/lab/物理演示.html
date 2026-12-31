@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="phy-em.css">
 <link rel="stylesheet" href="phy-transformer.css">
 <link rel="stylesheet" href="phy-ac.css">
+<link rel="stylesheet" href="phy-lenz.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -64,6 +65,7 @@
         <button class="subtab" data-phy="equilibrium" role="tab" aria-selected="false">共点力动态平衡</button>
         <button class="subtab" data-phy="lens" role="tab" aria-selected="false">凸透镜成像</button>
         <button class="subtab" data-phy="em" role="tab" aria-selected="false">电磁感应</button>
+        <button class="subtab" data-phy="lenz" role="tab" aria-selected="false">楞次定律 · 动态磁通</button>
         <button class="subtab" data-phy="ac" role="tab" aria-selected="false">交变电流 · 交流发电机</button>
         <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
@@ -651,6 +653,98 @@
       </div>
       <p class="footer-note">说明：磁通量按 Φ = Φ₀e^-(x/W)² 随磁铁位置变化建模；峰值电动势取 N·|dΦ/dx|max·v，方向按楞次定律判断（从磁铁侧看线圈）。用于理解“磁通量变化产生感应电动势”的定性规律与读写练习，不替代真实实验测量。</p>
     </div>
+    <div id="phy-lenz" style="display:none">
+      <div class="workflow" id="lenzFlow" aria-label="楞次定律 · 动态磁通实验流程">
+        <span class="flow-step on"><b>1</b>条形磁铁、螺线管与灵敏电流计连成回路</span>
+        <span class="flow-step"><b>2</b>观察磁铁靠近/远离时磁通量如何变化</span>
+        <span class="flow-step"><b>3</b>用“增反减同、来拒去留”判断感应电流方向</span>
+        <span class="flow-step"><b>4</b>对比闭合与断开：有电动势不一定有电流</span>
+        <span class="flow-step"><b>5</b>改变匝数 N 与速度 v，记录 |E| = N·|ΔΦ/Δt|</span>
+      </div>
+      <div class="apparatus-bar" aria-label="楞次定律 · 动态磁通实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="5" y="6" width="12" height="12" rx="1"/><rect x="17" y="6" width="12" height="12" rx="1"/><path d="M23 3 L23 21" stroke-dasharray="2 2"/></svg><b>条形磁铁</b>·N/S 极可切换</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M14 4 C9 8 9 16 14 20 M18 4 C13 8 13 16 18 20 M22 4 C17 8 17 16 22 20 M26 4 C21 8 21 16 26 20" fill="none"/></svg><b>螺线管</b>·N 匝</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="7"/><path d="M20 12 L24 7"/></svg><b>灵敏电流计</b>·指针偏转</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M5 12 L14 12 M26 12 L35 12 M14 12 L20 7 M20 7 L26 12"/></svg><b>开关与导线</b>·闭合/断开</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap lz-canvas-wrap">
+            <canvas id="lzCanvas" aria-label="楞次定律实验装置：条形磁铁、螺线管、灵敏电流计与 Φ–t 图像，可拖动磁铁"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:#ff8a8a"></i>N 极</span>
+              <span><i class="dot" style="background:#8cc4ff"></i>S 极 / 磁感线</span>
+              <span><i class="dot" style="background:#f2c14e"></i>螺线管</span>
+              <span><i class="dot" style="background:#22d3ee"></i>感应电流方向</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 楞次定律动态磁通实验装置与 Φ–t 图像</b><span id="lzCaption">—</span></p>
+          <div class="metrics lz-metrics" style="margin-top:12px">
+            <div class="metric"><span>感应电动势 |E|</span><b id="lzMEmf">0.00 V</b></div>
+            <div class="metric"><span>磁通量 Φ</span><b id="lzMPhi">0.0069 Wb</b></div>
+            <div class="metric"><span>磁通变化率 ΔΦ/Δt</span><b id="lzMDPhi">0.00000 Wb/s</b></div>
+            <div class="metric"><span>感应电流方向</span><b id="lzMDir">无电流</b></div>
+          </div>
+          <div class="metrics lz-metrics lz-metrics-2 lz-secondary">
+            <div class="metric"><span>磁通变化</span><b id="lzMTrend">磁通量不变</b></div>
+            <div class="metric"><span>回路状态</span><b id="lzMCircuit">闭合</b></div>
+            <div class="metric"><span>电流计指针</span><b id="lzMPointer">不偏转</b></div>
+          </div>
+          <div class="lz-actions">
+            <button class="btn primary" id="lzRun">▶ 开始演示</button>
+            <button class="btn" id="lzReset">复位</button>
+            <button class="btn small" id="lzSave">保存到记录本</button>
+            <a class="btn small" id="lzFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="lzSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「楞次定律」· 电学平台工位）。</p>
+          <div class="card soft lz-trials">
+            <div class="lz-trials-head"><h3>测量记录</h3><span class="pill" id="lzCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="lz-trial-table">
+                <thead><tr><th>次数</th><th>磁极</th><th>磁通变化</th><th>N/匝</th><th>x/cm</th><th>v/(cm/s)</th><th>Φ/Wb</th><th>ΔΦ/Δt</th><th>|E|/V</th><th>电流方向</th><th>回路</th></tr></thead>
+                <tbody id="lzRows"><tr><td colspan="11" class="note">点击“开始演示”或直接在图上拖动条形磁铁，再点击“记录一组数据”，可对比磁极、运动方向、匝数、速度与开关通断对感应电流方向的影响。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="lz-actions" style="margin-top:8px">
+              <button class="btn small" id="lzRecord">记录一组数据</button>
+              <button class="btn small" id="lzCsv">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="lzState">N 极 · 靠近线圈</span></div>
+          <div class="control"><label><span>磁极朝向（面对线圈的一端）</span></label><select id="lzPole" class="em-select" aria-label="磁极朝向"><option value="N">N 极朝向线圈</option><option value="S">S 极朝向线圈</option></select></div>
+          <div class="control"><label><span>磁铁运动方式</span></label><select id="lzMode" class="em-select" aria-label="磁铁运动方式"><option value="approach">靠近线圈（磁通量增大）</option><option value="recede">远离线圈（磁通量减小）</option><option value="osc">往复运动（磁通量交替增减）</option><option value="rest">静止（磁通量不变）</option></select></div>
+          <div class="control"><label><span>线圈匝数 N</span><b id="lzTurnsVal">200 匝</b></label><input type="range" id="lzTurns" min="50" max="300" step="25" value="200" aria-label="线圈匝数 N"></div>
+          <div class="control"><label><span>磁铁速度 v</span><b id="lzSpeedVal">12 cm/s</b></label><input type="range" id="lzSpeed" min="6" max="18" step="2" value="12" aria-label="磁铁速度 v"></div>
+          <div class="control"><label class="lz-check"><input type="checkbox" id="lzClosed" checked> 闭合回路（取消勾选即断开开关）</label></div>
+          <p class="note" id="lzWarn" role="status">磁通量不变：穿过线圈的磁通量不随位置或时间变化，感应电动势为零，没有感应电流，指针不偏转。</p>
+          <div class="card soft lz-rule-card">
+            <h3>楞次定律方向速查（增反减同 · 来拒去留）</h3>
+            <div class="table-wrap">
+              <table class="lz-rule-table">
+                <thead><tr><th>磁极/运动</th><th>磁通</th><th>感应电流（磁铁侧）</th><th>指针</th></tr></thead>
+                <tbody>
+                  <tr data-lenz-row="N-in"><td>N 极靠近</td><td>增大</td><td>逆时针（排斥磁铁）</td><td>左偏</td></tr>
+                  <tr data-lenz-row="N-out"><td>N 极远离</td><td>减小</td><td>顺时针（吸引磁铁）</td><td>右偏</td></tr>
+                  <tr data-lenz-row="S-in"><td>S 极靠近</td><td>增大</td><td>顺时针（排斥磁铁）</td><td>右偏</td></tr>
+                  <tr data-lenz-row="S-out"><td>S 极远离</td><td>减小</td><td>逆时针（吸引磁铁）</td><td>左偏</td></tr>
+                  <tr data-lenz-row="rest"><td>磁铁静止</td><td>不变</td><td>无感应电流</td><td>不偏转</td></tr>
+                  <tr data-lenz-row="open"><td>回路断开</td><td>可变化</td><td>无电流（仍有电动势）</td><td>不偏转</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">口诀：增反减同——磁通量增大时感应电流的磁场反向，减小时同向；来拒去留——靠近时排斥、远离时吸引，本质是能量守恒。翻转磁极或改变运动方向，感应电流方向随之反向。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note" id="lzFormula" style="margin:0 0 6px">E = N·|ΔΦ/Δt|，楞次定律：感应电流的磁场总要阻碍原磁通量的变化</p>
+            <p class="note" id="lzConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：磁通量按 Φ(x)=Φ₀·e^(−x²/W²) 随磁铁相对线圈的位置变化建模（Φ₀=0.02 Wb、W=20 cm），感应电动势 |E|=N·|ΔΦ/Δt|；方向按楞次定律“增反减同/来拒去留”判定（从磁铁侧看线圈）。模型用于理解磁通变化、电动势、感应电流方向与回路通断的关系，不替代真实实验测量。</p>
+    </div>
     <div id="phy-ac" style="display:none">
       <div class="workflow" id="acFlow" aria-label="交变电流 · 交流发电机实验流程">
         <span class="flow-step on"><b>1</b>线圈从中性面开始匀速转动</span>
@@ -688,6 +782,8 @@
             <div class="metric"><span>周期 T</span><b id="acMT">0.020 s</b></div>
             <div class="metric"><span>频率 f</span><b id="acMF">50 Hz</b></div>
             <div class="metric"><span>磁通峰值 Φm</span><b id="acMPhiMax">0.0100 Wb</b></div>
+            <div class="metric"><span>有效电流 I = E/R</span><b id="acMI">11.1 A</b></div>
+            <div class="metric"><span>平均功率 P = E²/R</span><b id="acMP">2467.4 W</b></div>
           </div>
           <div class="ac-actions">
             <button class="btn primary" id="acRun">▶ 开始转动演示</button>
@@ -700,8 +796,8 @@
             <div class="ac-trials-head"><h3>测量记录</h3><span class="pill" id="acCount">0 组</span></div>
             <div class="table-wrap">
               <table class="ac-trial-table">
-                <thead><tr><th>次数</th><th>N/匝</th><th>B/T</th><th>S/cm²</th><th>f/Hz</th><th>θ/°</th><th>Em/V</th><th>E/V</th><th>e/V</th><th>Φ/Wb</th></tr></thead>
-                <tbody id="acRows"><tr><td colspan="10" class="note">转动线圈或拖动“转角 θ”，点击“记录一组数据”，可对比不同 N、B、S、f 下的峰值电动势与瞬时值。</td></tr></tbody>
+                <thead><tr><th>次数</th><th>N/匝</th><th>B/T</th><th>S/cm²</th><th>f/Hz</th><th>θ/°</th><th>Em/V</th><th>E/V</th><th>e/V</th><th>Φ/Wb</th><th>R/Ω</th><th>I/A</th><th>P/W</th></tr></thead>
+                <tbody id="acRows"><tr><td colspan="13" class="note">转动线圈、拖动“转角 θ”或在画布上直接拖动线圈，点击“记录一组数据”，可对比不同 N、B、S、f、R 下的峰值电动势、有效值与功率。</td></tr></tbody>
               </table>
             </div>
             <div class="ac-actions" style="margin-top:8px">
@@ -716,22 +812,24 @@
           <div class="control"><label><span>磁感应强度 B</span><b id="acBVal">0.5 T</b></label><input type="range" id="acB" min="0.1" max="1" step="0.1" value="0.5" aria-label="磁感应强度 B"></div>
           <div class="control"><label><span>线圈面积 S</span><b id="acSVal">200 cm²</b></label><input type="range" id="acS" min="50" max="400" step="50" value="200" aria-label="线圈面积 S"></div>
           <div class="control"><label><span>转动频率 f（ω = 2πf）</span><b id="acFVal">50 Hz</b></label><input type="range" id="acF" min="10" max="60" step="5" value="50" aria-label="转动频率 f"></div>
+          <div class="control"><label><span>负载电阻 R（外电路小灯泡）</span><b id="acRVal">20 Ω</b></label><input type="range" id="acR" min="10" max="100" step="5" value="20" aria-label="负载电阻 R"></div>
           <div class="control"><label><span>从中性面起转过的转角 θ</span><b id="acAngleVal">0°</b></label><input type="range" id="acAngle" min="0" max="360" step="5" value="0" aria-label="转角 θ"></div>
           <p class="note" id="acWarn" role="status">中性面：线圈平面与磁场垂直，Φ 最大 = 0.0100 Wb，e = 0；线圈每经过一次中性面，电流方向改变一次。</p>
           <div class="card soft ac-compare">
-            <h3>峰值 vs 有效值</h3>
+            <h3>峰值 vs 有效值 vs 功率</h3>
             <div class="ac-compare-row peak"><b>峰值 Em = NBSω</b><span id="acCmpPeak">—</span></div>
             <div class="ac-compare-row rms"><b>有效值 E = Em/√2</b><span id="acCmpRms">—</span></div>
-            <p class="note" style="margin:4px 0 0">有效值按电流热效应定义：E = Em/√2 ≈ 0.707Em；电表读数、用电器铭牌一般指有效值。</p>
+            <div class="ac-compare-row rms"><b>功率 P = E²/R</b><span id="acCmpPower">—</span></div>
+            <p class="note" style="margin:4px 0 0">有效值按电流热效应定义：E = Em/√2 ≈ 0.707Em；电表读数、用电器铭牌一般指有效值。小灯泡亮度随 |e| 脉动，瞬时功率 p=e²/R 以 2 倍频率脉动，而平均功率用有效值 P=E²/R 计算。</p>
           </div>
           <div class="card soft" style="margin-top:10px">
             <h3>规律与考点</h3>
-            <p class="note" id="acFormula" style="margin:0 0 6px">e = Em·sin(ωt)，Em = NBSω，E = Em/√2，T = 2π/ω = 1/f</p>
+            <p class="note" id="acFormula" style="margin:0 0 6px">e = Em·sin(ωt)，Em = NBSω，E = Em/√2，T = 1/f，I = E/R，P = E²/R</p>
             <p class="note" id="acConclusion" style="margin:0">—</p>
           </div>
         </div>
       </div>
-      <p class="footer-note">说明：采用匀强磁场中匀速转动的矩形线圈模型（N 匝、面积 S、角速度 ω=2πf），从中性面开始计时 e = NBSω·sin(ωt)、Φ = BS·cos(ωt)；不计线圈电阻与自感，动画为慢放演示，读数按实际频率计算。</p>
+      <p class="footer-note">说明：采用匀强磁场中匀速转动的矩形线圈模型（N 匝、面积 S、角速度 ω=2πf），从中性面开始计时 e = NBSω·sin(ωt)、Φ = BS·cos(ωt)；接入负载电阻 R 后 I=E/R、P=E²/R，瞬时功率 p=e²/R 随小灯泡亮度脉动。不计线圈电阻与自感，动画为慢放演示，读数按实际频率计算；可直接在画布上拖动线圈改变转角 θ。</p>
     </div>
     <div id="phy-transformer" style="display:none">
       <div class="workflow" id="tfFlow" aria-label="变压器与远距离输电实验流程">
@@ -1092,6 +1190,7 @@
 <script src="phy-em.js"></script>
 <script src="phy-transformer.js"></script>
 <script src="phy-ac.js"></script>
+<script src="phy-lenz.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

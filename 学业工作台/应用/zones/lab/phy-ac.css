@@ -1,7 +1,9 @@
-#phy-ac .ac-canvas-wrap canvas{height:390px;touch-action:pan-y}
+#phy-ac .ac-canvas-wrap canvas{height:390px;touch-action:pan-y;cursor:grab}
+#phy-ac .ac-canvas-wrap canvas:active{cursor:grabbing}
 #phy-ac .card{min-width:0}
 #phy-ac .ac-trials .table-wrap{max-width:100%;overflow-x:auto}
 #phy-ac .ac-metrics .metric b{font-size:16px}
+#phy-ac .ac-metrics-2{grid-template-columns:repeat(5,minmax(0,1fr))}
 #phy-ac .ac-metrics-2 .metric b{font-size:14px}
 #phy-ac .ac-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 #phy-ac #acSaveMsg{min-height:18px;margin:8px 0 0}
@@ -20,6 +22,9 @@
 #phy-ac .ac-compare-row.peak{border-color:rgba(127,224,208,.35);color:#c5f5ec}
 #phy-ac .ac-compare-row.rms{border-color:rgba(140,196,255,.35);color:#cfe4ff}
 #phy-ac .ac-compare-row b{display:block;font-size:11px;color:#9fb6c9;margin-bottom:2px}
+@media (max-width:760px){
+  #phy-ac .ac-metrics-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:640px){
   #phy-ac .ac-canvas-wrap canvas{height:330px}
   #phy-ac .ac-metrics .metric b{font-size:14px}

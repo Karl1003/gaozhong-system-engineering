@@ -8,11 +8,11 @@
   else root.LabDataBridge = factory();
 })(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
-  var VERSION = '1.10.0';
+  var VERSION = '1.11.0';
   var RECORDS_KEY = 'wb-lab-3d-records-v1';
   var MODEL_SOURCES = ['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv'];
-  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-ac': '交变电流', 'phy-transformer': '变压器与输电', 'full-lab-fp': '演示实验室 2.5D', 'fulllab': '全真 3D', '3d-core': '3D 内核' };
-  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'chem-electrochem': '#e07a5f', 'phy-lens': '#e879f9', 'phy-em': '#38bdf8', 'phy-ac': '#22d3ee', 'phy-transformer': '#f59e0b', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
+  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-lenz': '楞次定律', 'phy-ac': '交变电流', 'phy-transformer': '变压器与输电', 'full-lab-fp': '演示实验室 2.5D', 'fulllab': '全真 3D', '3d-core': '3D 内核' };
+  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'chem-electrochem': '#e07a5f', 'phy-lens': '#e879f9', 'phy-em': '#38bdf8', 'phy-lenz': '#f472b6', 'phy-ac': '#22d3ee', 'phy-transformer': '#f59e0b', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
   var SUBJECT_LABELS = { chem: '化学', phy: '物理', bio: '生物', SX: '数学', WL: '物理', HX: '化学', SW: '生物' };
   var MODEL_LINKS = [
     { id: 'model-kit', label: '粒子积木 · 3D 球棍', href: '模型演示.html#kit' },
@@ -384,9 +384,10 @@
   var TERMINAL_STATIONS = { phy: ['mech', 'elec', 'optics', 'thermal'], chem: ['bench'], bio: ['micro'] };
   var TERMINAL_DEFAULT_STATION = { phy: 'mech', chem: 'bench', bio: 'micro' };
   var TERMINAL_STATION_LABELS = { mech: '力学实验区', elec: '电磁学实验区', optics: '光学平台', thermal: '热学实验区', bench: '岛式中央实验台', micro: '显微镜室' };
-  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-ac': '交变电流', 'phy-transformer': '变压器与输电', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
+  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-lenz': '楞次定律', 'phy-ac': '交变电流', 'phy-transformer': '变压器与输电', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
   var TERMINAL_DEMO_LINKS = {
     'phy-em': { href: '物理演示.html#em', label: '物理演示 #em' },
+    'phy-lenz': { href: '物理演示.html#lenz', label: '物理演示 #lenz' },
     'phy-ac': { href: '物理演示.html#ac', label: '物理演示 #ac' },
     'phy-transformer': { href: '物理演示.html#transformer', label: '物理演示 #transformer' },
     'phy-lens': { href: '物理演示.html#lens', label: '物理演示 #lens' },

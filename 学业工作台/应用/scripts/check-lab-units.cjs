@@ -13,11 +13,11 @@ function ok(cond, msg) {
 function nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
 function autoCounts(r) { const c = {}; r.slots.forEach(s => { c[s.unit] = (c[s.unit] || 0) + s.count; }); return c; }
 
-ok(U.version === '1.6.0', '版本 1.6.0');
+ok(U.version === '1.7.0', '版本 1.7.0');
 ok(U.SUBJECT_ORDER.join(',') === 'bio,chem,phy,math', '四科顺序 bio/chem/phy/math');
 ok(U.unitsOf('bio').length === 15 && U.recipesOf('bio').length === 7 && U.comparesOf('bio').length === 11, '生物：15 单位 / 7 配方 / 11 对比');
 ok(U.unitsOf('chem').length === 12 && U.recipesOf('chem').length === 8 && U.comparesOf('chem').length === 4, '化学：12 单位 / 8 配方 / 4 对比');
-ok(U.unitsOf('phy').length === 26 && U.recipesOf('phy').length === 9 && U.comparesOf('phy').length === 3, '物理：26 单位 / 9 配方 / 3 对比');
+ok(U.unitsOf('phy').length === 26 && U.recipesOf('phy').length === 10 && U.comparesOf('phy').length === 3, '物理：26 单位 / 10 配方 / 3 对比');
 ok(U.unitsOf('math').length === 8 && U.recipesOf('math').length === 4 && U.comparesOf('math').length === 3, '数学：8 单位 / 4 配方 / 3 对比');
 
 // 唯一性与字段完整性
@@ -120,6 +120,7 @@ ok(U.match('phy-ohm-law', { 'phy-power': 1, 'phy-switch': 1, 'phy-resistor': 1, 
 ok(U.recipeById('phy-series').linkTab === 'circuit' && U.recipeById('phy-incline').linkTab === 'incline' && U.recipeById('phy-spring').linkTab === 'spring', '物理配方带物理演示标签跳转');
 ok(U.recipeById('phy-lens').linkTab === 'lens' && U.recipeById('phy-lens').formula.includes('u>2f'), '凸透镜成像配方跳转物理演示 #lens 并写明成像规律');
 ok(U.recipeById('phy-induction').linkTab === 'em' && U.recipeById('phy-induction').formula.includes('N·|ΔΦ/Δt|') && U.match('phy-induction', { 'phy-magnet': 1, 'phy-coil': 1, 'phy-galvanometer': 1, 'phy-wire': 2 }).ok, '电磁感应配方跳转物理演示 #em，磁铁+螺线管+灵敏电流计+导线组装成立');
+ok(U.recipeById('phy-lenz').linkTab === 'lenz' && U.recipeById('phy-lenz').formula.includes('N·|ΔΦ/Δt|') && U.match('phy-lenz', { 'phy-magnet': 1, 'phy-coil': 1, 'phy-galvanometer': 1, 'phy-switch': 1, 'phy-wire': 3 }).ok, '楞次定律配方跳转物理演示 #lenz，磁铁+螺线管+灵敏电流计+开关+导线组装成立');
 ok(U.recipeById('phy-ac').linkTab === 'ac' && U.recipeById('phy-ac').formula.includes('Em = NBSω') && U.match('phy-ac', { 'phy-ac-generator': 1, 'phy-slip-ring': 1, 'phy-bulb': 1, 'phy-wire': 2 }).ok, '交变电流配方跳转物理演示 #ac，交流发电机+滑环与电刷+小灯泡+导线组装成立');
 ok(U.recipeById('phy-transmission').linkTab === 'transformer' && U.recipeById('phy-transmission').formula.includes('P损=I²R线') && U.match('phy-transmission', { 'phy-power': 1, 'phy-transformer': 1, 'phy-transmission-line': 1, 'phy-bulb': 1 }).ok, '变压器与远距离输电配方跳转物理演示 #transformer，电源+变压器+输电线+用户负载组装成立');
 ok(U.comparesOf('phy').some(c => c.title.includes('串联 vs 并联')) && U.comparesOf('phy').some(c => c.title.includes('电流表 vs 电压表')), '物理对比含串并联、电表接法');
@@ -207,7 +208,7 @@ const phyHtml = fs.readFileSync(path.join(lab, '物理演示.html'), 'utf8');
 const bioTabs = fs.readFileSync(path.join(lab, 'bio-tabs.js'), 'utf8');
 ok(view.includes('LabUnitsView') && view.includes('mountLocked') && view.includes('wb-lab-units-v1:'), '视图导出 LabUnitsView、支持锁定学科与本地记忆');
 ok(view.includes('lu-bio-cards') && view.includes('生物对比 · 高度互鉴') && css.includes('.lu-bio-cards'), '生物对比使用独立卡片布局');
-ok(view.includes("VERSION = '1.5.0'") && view.includes("recipe.linkTab==='transformer'") && view.includes("recipe.linkTab==='em'") && view.includes("recipe.linkTab==='ac'") && view.includes('data-lu-action="quiz"') && view.includes('lu-quiz-on') && css.includes('.lu-quiz-on .lu-b-side'), '对比卡支持遮住答案自测（右列与结论模糊，一键显示），电磁感应、交变电流与变压器配方归电学工位');
+ok(view.includes("VERSION = '1.6.0'") && view.includes("recipe.linkTab==='transformer'") && view.includes("recipe.linkTab==='em'") && view.includes("recipe.linkTab==='lenz'") && view.includes("recipe.linkTab==='ac'") && view.includes('data-lu-action="quiz"') && view.includes('lu-quiz-on') && css.includes('.lu-quiz-on .lu-b-side'), '对比卡支持遮住答案自测（右列与结论模糊，一键显示），电磁感应、楞次定律、交变电流与变压器配方归电学工位');
 ok(view.includes('lu-cmp-links') && view.includes('去演示验证') && css.includes('.lu-cmp-links a'), '对比卡渲染演示深链区并带独立样式（自测时不模糊）');
 ok(view.includes('物理演示.html#') && view.indexOf("'phy-circuit'") < 0, '物理配方外链改用真实页签锚点');
 const phyScript = fs.readFileSync(path.join(lab, 'phy-basics.js'), 'utf8');

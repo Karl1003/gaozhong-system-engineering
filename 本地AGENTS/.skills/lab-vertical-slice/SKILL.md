@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.5.7
+version: 0.5.8
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.5.7 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.5.8 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -63,6 +63,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 9. **交互实验模块样板（PhyLens v1.1.0 / PhyEM v1.0.0 / PhyTransformer v1.0.0，2026-12-30—31）**：独立学科实验演示用「纯函数模型 + 单文件 UI + 独立 CSS + 页面面板」四件套，不改切片内核：① JS 顶部暴露对应 `window.Phy*` 且 `module.exports=api`，纯函数（如 `calc / instantAt / recordOf / csvOf`）= 全部测试点，`if(typeof window==='undefined'||typeof document==='undefined') return;` 之后才是 DOM；② CSS 只作用域本模块根（如 `#phy-em` / `#phy-transformer`），canvas 高 390（≤640px 330），不依赖主题文字令牌时显式写深底浅字（`select` 的 `color/background/option` 要写死并加 `color-scheme:dark`，否则浅色主题下黑字压深底）；③ 页面加 subtab、隐藏面板、`<link>`、`<script>` 在 `phy-basics.js` 前，控制器加 display 切换 + onHide/onShow 三行；④ `LabDataBridge` 加 `SOURCE_LABELS/COLORS/TERMINAL_SOURCE_LABELS` 并升版本（不计入 `MODEL_SOURCES`），`LabUnits` 可同时加 3 个单位 + 1 个配方 + `linkTab` 指向新页签；⑤ 套件断言写死页面控件 id/script 顺序/契约条目，真实 Edge 冒烟覆盖初始、运行/暂停、拖拽、四模式、测量表/CSV、保存入全真桥（`source/stationId`）、窄屏无溢出与三空。
 10. **全真电子终端回跳（2026-12-31 接力 13）**：`lab-data-bridge.js` 的 `TERMINAL_VERSION` 随终端展示升级（0.2.0→0.3.0），新增 `TERMINAL_DEMO_LINKS` 把演示来源映射到页签深链（如 `phy-em→物理演示.html#em`、`phy-transformer→物理演示.html#transformer`、`phy-lens→物理演示.html#lens`、`chem-electrochem→化学演示.html#electrochem`）；`terminalData().recent` 附 `href/backLabel`，`terminalHtml()` 每条记录渲染 `.flterm-rec-back` 回跳链接，样式落 `full-lab-terminal.css`；验收脚本同时断言全真终端展示记录与点回链后目标页签激活。
 11. **交变电流 · 交流发电机样板（PhyAC v1.0.0，2026-12-31 接力 14）**：`phy-ac.js`（478 行）+ `phy-ac.css`，页签 `#ac` 插在 `em` 与 `transformer` 之间（教材顺序：电磁感应→交变电流→变压器），归 `BOOK_CFG.phy.tabs` 的 `x2`（「第三章 交变电流 · 交流发电机」）；纯函数 `calc(N,B,S,f,angleDeg)` 以 cm² 输入换 m²，`Em=NBSω`、`Erms=Em/√2`、`T=1/f`、`PhiMax=B·S·1e-4`、`e=Em·sinθ`、`Φ=Φm·cosθ`，`angleDeg` 归一化 0–360，`positionCode` 用 `|sinθ|<1e-9` 判中性面、`||sinθ|-1|<1e-9` 判峰值位置；默认 N=100 / B=0.5 T / S=200 cm² / f=50 Hz / θ=0° → Em≈314.2 V、E≈222.1 V、T=0.020 s、Φm=0.0100 Wb。动画慢放系数 `SLOW=0.012`，rAF 中 `updateUi(true)` 跳过节流后的 `LabPageNotes.sync`（非 quick 时 220 ms debounce）；拖 `acAngle` 滑杆先 `stopRun()` 再改角度、按钮回「▶ 开始转动演示」。Canvas 桌面左俯视图（N/S 磁极 + 磁场线 + 倾斜线圈 + 法线 n + θ 弧 + 中性面/峰值 pill）右双曲线（e–t 正弦/Φ–t 余弦 + 当前点标线）；`W<560` 直接切单列（线圈在上、仅 e–t 图在下、状态文字一行），不强行保留双图。`LabDataBridge` v1.10.0 加 `phy-ac`（交变电流 / `#22d3ee` / 终端 `物理演示.html#ac`）；`LabUnits` v1.6.0 加 2 单位 + `phy-ac` 配方（物理 26/9/3），`LabUnitsView` v1.5.0 把 `ac` 归 `elec`；按课本选择器冒烟 `x2` 计数改 4 并新增 `ac` 卡片断言。
+12. **UI 动效与负载深化样板（PhyAC v1.1.0 + PhyLenz v1.0.0，2026-12-31 接力 15）**：① `PhyAC` 升 v1.1.0：`DEFAULT/RANGE/state/calc/recordOf/trialOf/csvOf` 全链增加负载电阻 `R`（10–100 Ω step 5，默认 20 Ω，非法 R≤0 返回 null），`calc` 兼容旧 5 参调用并返回 `R/Irms/P/iInst/pInst`（`I=E/R`、`P=E²/R`、`p=e²/R`，注意 R 减半时 P 变为 2 倍而不是 4 倍）；画布增加磁场流动光点、线圈光晕随 `|e|/Em` 脉动、电流光点按 `e` 正负换向、底部 `drawPowerStrip` 小灯泡亮度 `(e/Em)^2` 脉动 + `p`/`P` 条；画布 `pointerdown/move/up` 在发电机圆形命中区拖动直接改 `θ`（`atan2(py-cy,px-cx)*180/π-90` 归一化），拖动/滑杆都暂停自动转动；读数卡 9 项排成 **4 列主指标 + 5 列次指标**（`#phy-ac .ac-metrics-2{grid-template-columns:repeat(5,...)}`，≤760px 两列），测量表/CSV 13 列。② `PhyLenz v1.0.0`（`phy-lenz.js` + `phy-lenz.css`，页签 `#lenz` 位于 `em` 与 `ac` 之间，归 `x2`「第二章 电磁感应 · 楞次定律 · 动态磁通」）：纯函数 `fluxMagnitude(x)=Φ₀·e^(−x²/W²)`（Φ₀=0.02 Wb、W=20 cm）、`calc(pole,x,turns,vCmS,closed)` 返回 `phi/phiMag/dPhiDx/dPhiDt/dMagDt/emfSigned/emfAbs/E/trend/trendLabel/indCode/indLabel/pointer/ruleCode`；默认 N 极靠近、N=200、v=12 cm/s、x=−30 cm、闭合 → `|E|≈0.76 V`、逆时针、指针左偏；四向规则 `N-in→ccw / N-out→cw / S-in→cw / S-out→ccw`，`v=0→rest`，`closed=false→open`（有电动势无电流）；支持靠近/远离/往复/静止四模式、磁极/匝数/速度/闭合开关、开始/暂停/复位、画布直接拖动磁铁（`xFromPx` + `dragV` 限幅 ±24，松手归零）、Φ–t 滚动曲线（最多 160 点）、6 行方向速查高亮、测量表 11 列与 CSV、保存入 `LabDataBridge`（`source:'phy-lenz'`）；`ResizeObserver` 监听 canvas 尺寸变化重绘避免抽屉/滚动条出现后画布拉伸发虚。`LabDataBridge` v1.11.0、`LabUnits` v1.7.0（物理 26/10/3，新增 `phy-lenz` 配方）、`LabUnitsView` v1.6.0（`lenz` 归 `elec`）、`BOOK_CFG.phy` 选择性必修二 4→5 张卡片（`em,lenz,ac,transformer,wl-b7`）。
 
 ## 悬浮实验便签与按课本选实验规范（2026-12-31 用户定，所有交互实验共用）
 
@@ -125,6 +126,12 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 新交互实验页面窄屏（390/360）「面板级横向溢出」多半来自内部 `table-wrap` 的长表在 grid 卡片里把 min-content 撑开：给模块 CSS 加 `#phy-xxx .card{min-width:0}` 且 `#phy-xxx .trials .table-wrap{max-width:100%;overflow-x:auto}`（参照 `phy-ac.css`）；冒烟同时断言 `panel.scrollWidth<=clientWidth+1` 与 `document.scrollWidth<=innerWidth+1`，不要只测 640 px。
 - 交变电流角度/数值断言注意：`S=400 cm²` 时 `PhiMax=B·S/10000=0.04 Wb`、`θ=45°` 时 `Φ≈0.028284 Wb`；`N` 或 `f` 加倍 Em 加倍，`E=Em/√2`，`T=1/f`；角度 360° 归一化为 0°、-30° 归一化为 330°。
 - 冒烟 `evaluate` 取回的是数组（如表格行 `rows[0]`）时用 `.join(',')` 再 `includes`，不要直接 `Array.includes('90')`；冒烟 PASS 合取式条件过多时，可按 `&&` 拆分逐条评估定位假值，别只看 pass=false。
+- 画布物体超出面板高度就会被后绘制的相邻图表底色盖住：窄屏 `PhyLenz` 的电流计标签曾因 `meter.y + r + 11 > app.y1` 被 Φ–t 图裁掉，布局要给标签底部预留 ≥12 px（`meter.y = min(ay1 - (r + 14), ...)`）并在 390 截图逐像素检查。
+- 共享 `.table-wrap{max-height:230px;overflow:auto}` 会把 6 行方向速查表压出内部竖向滚动条并藏掉最后两行；只读速查表要显式覆盖 `max-height:none;overflow:visible`，大测量表才保留 `overflow-x:auto`。
+- 给实验面板加宽表格列数后要检查指标卡是否出现「孤卡」：`PhyAC v1.1` 的 9 张读数卡按 4 列会变成 4+4+1，改成主行 4 列 + 次行 5 列（≤760px 两列）避免最后一张「平均功率」独占一行。
+- 功率类公式的倍率关系别凭直觉写测试：`P=E²/R` 中 R 减半时 I 加倍但 P 只变为 2 倍；瞬时功率 `p=e²/R` 在 θ=90° 时是平均功率的 2 倍（`2P`）。
+- 画布 `fitCanvas` 后 CSS 宽度可能随后续布局变化（如滚动条出现）而画布缓冲未重算，出现轻微横向拉伸；在 bind 中加 `ResizeObserver`（仅可见时 `draw()`）比只监听 `window.resize` 稳。
+- 回路断开且磁铁静止时 `E=0`，文案不能写「有感应电动势 |E| = 0.00 V」：`directionText/conclusionText` 在 `!closed` 分支内先按 `emfAbs<0.005` 区分「断开且磁通不变」与「断开且磁通变化」。
 
 ## 硬验收（可机检）
 
@@ -142,4 +149,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 63 / pages 19 / runtime 184 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 64 / pages 19 / runtime 186 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

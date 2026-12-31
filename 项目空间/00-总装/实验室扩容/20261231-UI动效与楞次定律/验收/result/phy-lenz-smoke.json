@@ -1,0 +1,190 @@
+{
+  "page": "物理演示.html#lenz",
+  "checks": {
+    "hasPhyLenz": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 766,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "楞次定律 · 动态磁通",
+      "meta": "第二章 电磁感应 · 楞次定律 · 动态磁通",
+      "activeBook": "x2"
+    },
+    "initial": {
+      "emf": "0.00 V",
+      "phi": "0.0021 Wb",
+      "dphi": "0.00000 Wb/s",
+      "dir": "无电流",
+      "trend": "磁通量不变",
+      "circuit": "闭合",
+      "pointer": "不偏转",
+      "state": "N 极 · 靠近线圈",
+      "warn": "磁通量不变：穿过线圈的磁通量不随位置或时间变化，感应电动势为零，没有感应电流，指针不偏转（磁铁静止时再强也不产生感应电流）。",
+      "formula": "E = N·|ΔΦ/Δt| = 200 × 0.00000 = 0.00 V；楞次定律：增反减同、来拒去留",
+      "caption": "N 极 · x=-30 cm · 匝数 N=200 · 设定速度 v=0 cm/s · Φ=0.0021 Wb · ΔΦ/Δt=0.00000 Wb/s · 闭合回路",
+      "x": -30,
+      "playing": false
+    },
+    "csvLines": [
+      "次数,磁极,磁通变化,匝数N,位置x/cm,速度v/(cm/s),磁通Φ/Wb,ΔΦ/Δt/(Wb/s),感应电动势|E|/V,电流方向,回路",
+      "1,N,磁通量增大,200,-19,12,0.0081,0.00924,1.85,逆时针,闭合",
+      "2,N,磁通量不变,200,-24,0,0.0049,0.00000,0.00,无电流,闭合"
+    ],
+    "switchAway": {
+      "lenzDisplay": "none",
+      "emOn": true,
+      "playing": false
+    },
+    "switchBack": {
+      "lenzDisplay": "block",
+      "tabOn": true,
+      "playing": false
+    }
+  },
+  "run": {
+    "mid": {
+      "playing": true,
+      "x": -21.00720000000002,
+      "v": 12,
+      "runLabel": "⏸ 暂停演示",
+      "emf": "1.67 V",
+      "dphi": "0.00836 Wb/s",
+      "trend": "磁通量增大",
+      "dir": "逆时针",
+      "pointer": "左偏",
+      "rowOn": "N-in",
+      "history": 16,
+      "warn": "N 极靠近线圈（磁通量增大）：感应电流的磁场方向与原磁场相反（增反）；从磁铁侧看线圈，感应电流为逆时针；线圈靠近磁铁的一侧呈同名磁极，排斥磁铁（来拒）。"
+    },
+    "paused": {
+      "playing": false,
+      "runLabel": "▶ 继续演示",
+      "dir": "无电流"
+    }
+  },
+  "rules": {
+    "recede": {
+      "x": -22.598880000000026,
+      "v": -12,
+      "trend": "磁通量减小",
+      "dir": "顺时针",
+      "pointer": "右偏",
+      "rowOn": "N-out",
+      "emf": "1.51 V"
+    },
+    "southIn": {
+      "trend": "磁通量增大",
+      "dir": "顺时针",
+      "pointer": "右偏",
+      "rowOn": "S-in",
+      "emf": "1.39 V"
+    },
+    "rest": {
+      "playing": false,
+      "emf": "0.00 V",
+      "dir": "无电流",
+      "warn": "当前为静止模式：磁铁静止时磁通量不变，不产生感应电流；请切换为靠近、远离或往复运动。",
+      "rowOn": "rest"
+    }
+  },
+  "open": {
+    "playing": true,
+    "emf": "1.39 V",
+    "dir": "无电流",
+    "pointer": "不偏转（断开）",
+    "circuit": "断开",
+    "rowOn": "open",
+    "warn": "回路断开：穿过线圈的磁通量仍在变化，有感应电动势 |E| = 1.39 V，但回路中没有感应电流，灵敏电流计指针不偏转；闭合开关后才出现感应电流。"
+  },
+  "drag": {
+    "x": -30,
+    "mid": {
+      "dragging": true,
+      "x": -23.6698590472028,
+      "dragV": 24,
+      "emf": "2.80 V",
+      "dir": "逆时针",
+      "history": 3
+    },
+    "after": {
+      "dragging": false,
+      "x": -23.6698590472028,
+      "emf": "0.00 V",
+      "dir": "无电流"
+    }
+  },
+  "trials": {
+    "count": "2 组",
+    "rowCount": 2,
+    "rows": [
+      [
+        "1",
+        "N",
+        "磁通量增大",
+        "200",
+        "-19",
+        "12",
+        "0.0081",
+        "0.00924",
+        "1.85",
+        "逆时针",
+        "闭合"
+      ],
+      [
+        "2",
+        "N",
+        "磁通量不变",
+        "200",
+        "-24",
+        "0",
+        "0.0049",
+        "0.00000",
+        "0.00",
+        "无电流",
+        "闭合"
+      ]
+    ],
+    "stateTrials": 2
+  },
+  "bridge": {
+    "msg": "已保存：N 极；磁通增大；N=200 匝；v=12 cm/s；Φ=0.0046 Wb；ΔΦ/Δt=0.00671 Wb/s；|E|=1.34 V；闭合回路；感应电流方向：逆时针。已写入实验记录本与全真数据桥（来源「楞次定律」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-lenz",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "楞次定律 · 动态磁通（N 极 · 磁通增大）",
+      "summary": "N 极；磁通增大；N=200 匝；v=12 cm/s；Φ=0.0046 Wb；ΔΦ/Δt=0.00671 Wb/s；|E|=1.34 V；闭合回路；感应电流方向：逆时针"
+    },
+    "snap": {
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-lenz": 1
+      }
+    },
+    "nonModelNote": true
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 330,
+    "docW": 390,
+    "innerW": 390
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

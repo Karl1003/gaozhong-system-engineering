@@ -15,7 +15,7 @@
     open: false, mainOn: false, station: null, api: null, tasks: [], task: null, S: null,
     env: [], envKey: null, scene: null, items: [], objs: [], labelEls: {}, sel: null, dropHover: null,
     cam: null, cssW: 960, cssH: 560, dpr: 1, yaw: DEF_VIEW.yaw, pitch: DEF_VIEW.pitch, zoom: 1, fit: 1.54,
-    press: null, drag: null, orbit: null, dirty: true, raf: 0, lastDraw: 0, toastTimer: 0,
+    press: null, drag: null, orbit: null, dirty: true, raf: 0, lastDraw: 0, toastTimer: 0, pose: null,
     el: null, canvas: null, ctx: null, ro: null, keysBound: false
   };
   function $(id) { return root.document.getElementById(id); }
@@ -36,6 +36,7 @@
         '<div class="lbw-title"><span class="lbw-badge">台面操作模式</span><b class="lbw-station" id="lbwStation"></b><span class="lbw-sub" id="lbwSub"></span></div>' +
         '<div class="lbw-top-actions">' +
           '<button type="button" class="lbw-tbtn" data-lbw="cam-reset">复位视角</button>' +
+          '<button type="button" class="lbw-tbtn" data-lbw="tidy">物件归位</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="help">操作说明</button>' +
           '<button type="button" class="lbw-tbtn lbw-leave" data-lbw="leave">离开实验台 · Esc</button>' +
         '</div>' +
@@ -49,16 +50,17 @@
           '<div class="lbw-wrap" id="lbwWrap">' +
             '<canvas class="lbw-canvas" id="lbwCanvas" tabindex="0"></canvas>' +
             '<div class="lbw-labels" id="lbwLabels"></div>' +
-            '<div class="lbw-tip"><b>直接动手</b>：拖物件摆放；拖到另一件上松手（试剂瓶→烧杯、装片→显微镜）；空白拖动转视角，滚轮缩放</div>' +
+            '<div class="lbw-tip"><b>直接动手</b>：拖物件摆放；拖到另一件上方出现亮环和「松手·动作」时松手；空白拖动转视角，滚轮缩放</div>' +
             '<div class="lbw-toast" id="lbwToast"></div>' +
             '<div class="lbw-drophint" id="lbwDropHint"></div>' +
             '<div class="lbw-inset" id="lbwInset"><h5>目镜视野 <span id="lbwInsetSub"></span></h5><canvas id="lbwInsetCv" width="320" height="210"></canvas></div>' +
-            '<div class="lbw-hint"><span class="num" id="lbwStepNum"></span><div class="txt"><b id="lbwStepText"></b><span id="lbwStepHint"></span></div></div>' +
+            '<div class="lbw-hint"><span class="num" id="lbwStepNum"></span><div class="txt"><b id="lbwStepText"></b><span id="lbwStepHint"></span><span class="last" id="lbwLast"></span></div></div>' +
           '</div>' +
           '<div class="lbw-modal" id="lbwHelp"><div class="lbw-modal-card">' +
             '<h3>台面操作说明</h3><ul>' +
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
-              '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标会亮起提示环并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯倾倒、玻璃棒→烧杯搅拌、电极→烧杯、装片→显微镜、培养皿→培养箱/灭菌锅、烧杯→量热器）。</li>' +
+              '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
+              '<li><b>反馈不丢：</b>每次操作的结果会留在底部步骤栏「最近操作」一行，直到你切换实验或重做；道具放乱可点顶部「物件归位」。</li>' +
               '<li><b>点选操作：</b>在台面上单击物件，右栏显示名称、用途与当前可执行的动作；点动作按钮即可调节参数或执行一步操作。固定仪器（导轨、电源、开关、激光器、动镜等）也能点选。</li>' +
               '<li><b>看结果：</b>右栏「读数与现象」实时刷新；完成步骤后出现实验结论，点「记入记录本」保存到实验记录本。</li>' +
               '<li><b>视角：</b>在空白处拖动旋转视角，滚轮缩放，双击空白处或点「复位视角」还原。</li>' +
@@ -98,6 +100,8 @@
     if (b.hasAttribute('data-tag')) { select(b.getAttribute('data-tag')); return; }
     var cmd = b.getAttribute('data-lbw');
     if (cmd === 'cam-reset') resetView();
+    else if (cmd === 'tidy') tidyBench();
+    else if (cmd === 'home') { var hu = b.getAttribute('data-uid'), ho = hu ? findObj(V.S, hu) : null; if (ho && !ho.fixed) { K.home(ho); toast('已把「' + (ho.label || ho.model) + '」放回原位。', ''); postChange(); } }
     else if (cmd === 'help') $('lbwHelp').classList.add('on');
     else if (cmd === 'close-help') $('lbwHelp').classList.remove('on');
     else if (cmd === 'leave' || cmd === 'gate-back') leave();
@@ -134,19 +138,39 @@
     V.env = []; V.envKey = key; V.scene = { bg: '#dde6ea', fog: FOG, lights: LIGHTS };
   }
 
+  var TILT_SRC = { reagentBottle: 1, dropperBottle: 1, washBottle: 1, beaker: 1, testTube: 1, volumetricFlask: 1 };
+  var POUR_VERB = /倒|滴|引流|转移|加入|洗涤/;
+  function poseFor(o) {
+    if (!V.drag || V.drag.uid !== o.uid || !V.dropHover || V.dropHover === o.uid) return null;
+    var tgt = findObj(V.S, V.dropHover); if (!tgt || !TILT_SRC[o.model]) return null;
+    var verb = dropVerb(o, tgt); if (!POUR_VERB.test(verb)) return null;
+    var dx = tgt.x - o.x, dz = tgt.z - o.z, dl = Math.sqrt(dx * dx + dz * dz) || 1;
+    var ang = 21 + 6 * Math.min(1, dl / 0.25);
+    return { rx: dz / dl * ang, rz: -dx / dl * ang, deg: Math.round(ang), verb: verb, src: o.uid, dst: tgt.uid };
+  }
   function buildItems() {
     if (!V.task || !V.S) return;
     var S = V.S, def = V.task, t = (Date.now() % 100000) / 1000, dragUid = V.drag ? V.drag.uid : null;
     ensureEnv();
-    var items = V.env.slice(), objs = [];
+    var items = V.env.slice(), objs = [], poseNow = null;
     for (var i = 0; i < S.objs.length; i++) {
       var o = S.objs[i]; if (o.hidden) continue;
       var md = M.get(o.model); if (!md) continue;
       var parts = call(md.build, null, [o.data || {}, t, true], []) || [];
       var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], lift = dragUid === o.uid ? 0.07 : 0;
+      var pose = dragUid === o.uid ? poseFor(o) : null;
+      if (pose) poseNow = pose;
       for (var j = 0; j < parts.length; j++) {
         var p = parts[j]; if (!p || !p.mesh) continue;
-        p.pos = [o.x + p.pos[0], TABLE_Y + lift + p.pos[1], o.z + p.pos[2]];
+        var px = p.pos[0], py = p.pos[1], pz = p.pos[2];
+        if (pose) {
+          var a = pose.rz * Math.PI / 180, b = pose.rx * Math.PI / 180, py0 = py - 0.02;
+          var x1 = px * Math.cos(a) - py0 * Math.sin(a), y1 = px * Math.sin(a) + py0 * Math.cos(a);
+          var y2 = y1 * Math.cos(b) - pz * Math.sin(b), z2 = y1 * Math.sin(b) + pz * Math.cos(b);
+          px = x1; py = y2 + 0.02; pz = z2;
+          var r0 = p.rot || [0, 0, 0]; p.rot = [r0[0] + pose.rx, r0[1] || 0, r0[2] + pose.rz];
+        }
+        p.pos = [o.x + px, TABLE_Y + lift + py, o.z + pz];
         p.rev = (p.rev || 0) + 1;
         items.push(p);
         var b = C.itemBounds(p);
@@ -170,7 +194,7 @@
     if (tg) ring(tg, [255, 180, 72], 0.3 + 0.09 * Math.sin(Date.now() / 280), 2.1);
     if (V.sel) ring(V.sel, [86, 190, 244], 0.24, 2.15);
     if (V.drag && V.dropHover) ring(V.dropHover, [255, 238, 150], 0.46, 2.2);
-    V.items = items; V.objs = objs;
+    V.items = items; V.objs = objs; V.pose = poseNow;
   }
 
   function updateCam() {
@@ -311,6 +335,14 @@
     if (m === 'sampleDish') return '取样';
     if (m === 'alcoholLamp' && s === 'inoculationLoop') return '灼烧灭菌';
     if (m === 'slideKit') return '放到载玻片';
+    if (m === 'testTube') {
+      if (s === 'reagentBottle') return '滴入试管';
+      if (s === 'dropperBottle') return '滴加试剂';
+      if (s === 'washBottle') return '滴加蒸馏水';
+      if (s === 'testTube') return '倒入试管';
+    }
+    if (m === 'testTubeRack') return s === 'testTube' ? '放回试管架' : '放在试管架旁';
+    if (m === 'springStand' && s === 'hookWeight') return '挂到弹簧下端';
     return '作用于「' + (dst.label || dst.model) + '」';
   }
   function showDropHint(cx, cy, o, tgt) {
@@ -329,7 +361,21 @@
       var res = call(def.drop, def, [V.S, o, best, Date.now()], null);
       if (res && res.handled) { finish(res); return; }
       if (res && res.msg) toast(res.msg, res.tone || '');
+      if (!o.fixed) K.home(o);
+      postChange(); return;
     }
+    if (o && !o.fixed && V.sel === o.uid) renderSel();
+    postChange();
+  }
+  function tidyBench() {
+    if (!V.S) return;
+    var n = 0;
+    for (var i = 0; i < V.S.objs.length; i++) {
+      var o = V.S.objs[i]; if (o.fixed || o.hidden) continue;
+      if (Math.abs(o.x - o.homeX) > 1e-3 || Math.abs(o.z - o.homeZ) > 1e-3) n++;
+      K.home(o);
+    }
+    toast(n ? ('已将 ' + n + ' 件移位的物件放回原位，化学/生物/物理状态保持不变。') : '台面物件都在原位，无需归位。', '');
     postChange();
   }
   function resetView() { V.yaw = DEF_VIEW.yaw; V.pitch = DEF_VIEW.pitch; V.zoom = DEF_VIEW.zoom; V.dirty = true; }
@@ -379,8 +425,9 @@
     var tgt = call(def.target, def, [V.S], null);
     V.sel = tgt && findObj(V.S, tgt) && !findObj(V.S, tgt).hidden ? tgt : null;
     V.press = null; V.drag = null; V.orbit = null;
+    setLast('', '');
     postChange();
-    if (!silent) toast('已切换到「' + def.title + '」：' + def.goal, '');
+    if (!silent) toast('已切换到「' + def.title + '」：' + def.goal, '', false);
   }
   function closeHelp() { var h = $('lbwHelp'); if (h) h.classList.remove('on'); }
 
@@ -431,7 +478,10 @@
       html += '<button type="button" class="lbw-act' + (a.primary && !a.disabled ? ' primary' : '') + '" data-act="' + esc(a.id) + '"' + (a.disabled ? ' disabled' : '') + '><span>' + esc(a.label) + (a.hint ? '<span class="hintline">' + esc(a.hint) + '</span>' : '') + '</span><span class="go">' + (a.disabled ? '不可用' : '点击 ▸') + '</span></button>';
     });
     if (!acts.length) html += '<p class="lbw-note-line">这个物件此刻没有单独的动作。可以把它拖到别的物件上试试（如装片→显微镜、培养皿→培养箱），或先点选其他物件。</p>';
-    if (!o.fixed) html += '<p class="lbw-note-line">按住它在台面上拖动摆放；拖到目标物件上松手松开会触发倾倒、插入、放入等操作。</p>';
+    if (!o.fixed) {
+      html += '<p class="lbw-note-line">按住它在台面上拖动摆放；拖到目标物件上方出现亮环和「松手·动作」时松手，拖错目标会弹回原位。</p>';
+      if (Math.abs(o.x - o.homeX) > 1e-3 || Math.abs(o.z - o.homeZ) > 1e-3) html += '<button type="button" class="lbw-home" data-lbw="home" data-uid="' + esc(o.uid) + '">放回原位</button>';
+    }
     el.innerHTML = html;
   }
   function renderReads() {
@@ -546,9 +596,14 @@
   }
   function startLoop() { if (!V.raf) V.raf = root.requestAnimationFrame(loop); }
 
-  function toast(msg, tone) {
+  function setLast(msg, tone) {
+    var el = $('lbwLast'); if (!el) return;
+    el.textContent = msg || ''; el.className = 'last' + (msg && tone ? ' ' + tone : '');
+  }
+  function toast(msg, tone, keep) {
     var t = $('lbwToast'); if (!t) return;
     t.textContent = msg; t.className = 'lbw-toast on' + (tone ? ' tone-' + tone : '');
+    if (keep !== false) setLast(msg, tone);
     clearTimeout(V.toastTimer);
     V.toastTimer = setTimeout(function () { t.className = 'lbw-toast'; }, 5200);
   }
@@ -585,7 +640,7 @@
     for (var i = 0; i < V.tasks.length; i++) { var s = peekState(V.tasks[i]); if (!s || !s.recorded) { first = V.tasks[i]; break; } }
     if (!V.task || V.tasks.indexOf(V.task) < 0) selectTask(first, true); else postChange();
     resize(); updateCam(); startLoop();
-    toast('已进入台面操作模式：直接拖动台面物件做实验，点选物件看它能做什么；Esc 离开。', 'ok');
+    toast('已进入台面操作模式：直接拖动台面物件做实验，点选物件看它能做什么；Esc 离开。', 'ok', false);
   }
 
   function open(st, api) {
@@ -635,7 +690,7 @@
         objects: V.objs.map(function (e) { return { uid: e.o.uid, label: e.o.label, x: +e.o.x.toFixed(3), z: +e.o.z.toFixed(3), fixed: !!e.o.fixed }; }),
         steps: V.task && V.S ? V.task.steps.map(function (st, i) { return { i: i, done: !!call(st.done, null, [V.S], false), text: st.text }; }) : [],
         result: V.task && V.S ? call(V.task.result, V.task, [V.S], null) : null,
-        geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null },
+        geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null, pose: V.pose ? { src: V.pose.src, dst: V.pose.dst, verb: V.pose.verb, deg: V.pose.deg, rx: +V.pose.rx.toFixed(1), rz: +V.pose.rz.toFixed(1) } : null },
         lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null
       };
     },

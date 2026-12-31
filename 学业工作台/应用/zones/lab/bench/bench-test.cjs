@@ -24,7 +24,8 @@ const samples = {
   resistorBox: [{ r: 10 }], switchBox: [{ closed: true }], meterBox: [{ kind: 'A', angle: 30 }], circuitBoard: [{ wires: [{ pts: [[-0.3, 0], [0.2, 0]] }], flow: true }],
   laser: [{ on: true, lambda: 632.8 }], opticsPlate: [{ type: 'double-slit' }], mirror: [{ kind: 'movable', pos: 0.6 }], screen: [{ fringes: 7, spacing: 0.016, intensity: 1, color: [255, 70, 56] }],
   calorimeter: [{ level: 0.06, temp: 45, liquidColor: [140, 190, 220], lid: true }], lightSource: [{ on: true, lambda: 500 }], phototube: [{ metal: 'zn', lit: true }],
-  opticsRail: [{}], absorbPaper: [{ used: true }, { used: false }], volumetricFlask: [{ level: 0.42, liquidColor: [162, 208, 228], mixed: false, stopper: true }, { level: 1, liquidColor: [162, 208, 228], mixed: true }]
+  opticsRail: [{}], absorbPaper: [{ used: true }, { used: false }], testTube: [{ liquidColor: [150, 44, 22], level: 0.5, precip: [158, 86, 56], gas: true }], testTubeRack: [{}],
+  springStand: [{ load: 4, k: 24.5 }], hookWeight: [{ count: 3 }], volumetricFlask: [{ level: 0.42, liquidColor: [162, 208, 228], mixed: false, stopper: true }, { level: 1, liquidColor: [162, 208, 228], mixed: true }]
 };
 let total = 0, bad = 0;
 for (const id of M.ids()) {
@@ -46,9 +47,11 @@ try { load('../full-lab-physics.js'); } catch (e) { console.log('physics load sk
 load('recipes/recipe-kit.js');
 load('recipes/chem.js');
 load('recipes/chem-more.js');
+load('recipes/chem-equil.js');
 load('recipes/bio.js');
 load('recipes/bio-more.js');
 load('recipes/phy.js');
+load('recipes/phy-more.js');
 load('bench-env.js');
 const K = global.LabBenchRecipes;
 const ENV = global.LabBenchEnv;
@@ -133,7 +136,9 @@ const solvers = {
   'phy-optics-malus': (def, S) => { A(def, S, 'laser', 'toggle'); A(def, S, 'p2', 'rot'); const r = rec(def, S); if (!r.sum.includes('0.000')) throw new Error('malus wrong ' + r.sum); },
   'phy-optics-michelson': (def, S) => { A(def, S, 'laser', 'toggle'); A(def, S, 'mmir', 'fine'); A(def, S, 'mmir', 'coarse'); const r = rec(def, S); if (!r.sum.includes('19.0')) throw new Error('N wrong ' + r.sum); },
   'phy-thermal': (def, S) => { D(def, S, 'cold', 'cal'); D(def, S, 'hot', 'cal'); A(def, S, 'cal', 'stir'); const r = rec(def, S); if (!r.sum.includes('50.0')) throw new Error('T wrong ' + r.sum); },
-  'phy-modern': (def, S) => { A(def, S, 'src', 'toggle'); A(def, S, 'src', 'up'); A(def, S, 'tube', 'metal'); const r = rec(def, S); if (!r.ok || !r.sum.includes('0.66')) throw new Error('modern wrong ' + r.sum); }
+  'phy-modern': (def, S) => { A(def, S, 'src', 'toggle'); A(def, S, 'src', 'up'); A(def, S, 'tube', 'metal'); const r = rec(def, S); if (!r.ok || !r.sum.includes('0.66')) throw new Error('modern wrong ' + r.sum); },
+  'chem-bench-equilibrium': (def, S) => { const r1 = D(def, S, 'b_fecl3', 't2'), r2 = D(def, S, 'b_kscn', 't3'), r3 = D(def, S, 'b_naoh', 't1'); if (!r1.handled || !r2.handled || !r3.handled) throw new Error('equil drop not handled'); const r = rec(def, S); if (!r.sum.includes('勒夏特列') || !O(S, 't1').data.precip) throw new Error('equil result wrong'); },
+  'phy-mech-spring': (def, S) => { const r0 = A(def, S, 'spring', 'zero'); if (!S.flags.zeroed) throw new Error('zero failed ' + (r0 && r0.msg)); for (let i = 0; i < 4; i++) { const d = D(def, S, 'weights', 'spring'); if (!d || !d.handled) throw new Error('hang ' + i + ' failed'); } if (O(S, 'spring').data.load !== 4) throw new Error('load not 4'); const r = rec(def, S); if (!r.sum.includes('24.5')) throw new Error('spring k wrong ' + r.sum); }
 };
 const solveFails = [];
 for (const def of K.list) {
@@ -202,6 +207,26 @@ const negFails = [];
     const r2 = D(def, S, 'water', 'micro');
     if (!r2 || r2.tone !== 'warn' || S.flags.waterAdded) negFails.push('plasmolysis should reject water before sucrose draw');
   } catch (e) { negFails.push('plasmolysis negative: ' + e.message); }
+  try {
+    let def = K.get('chem-bench-equilibrium'), S = newState(def);
+    const r1 = D(def, S, 'b_fecl3', 't1');
+    if (!r1 || r1.tone !== 'warn' || S.flags.feAdded || O(S, 't1').data.liquidColor[0] !== 202) negFails.push('equil should reject FeCl3 onto tube 1');
+    const r2 = D(def, S, 'wash', 't2');
+    if (!r2 || r2.tone !== 'warn') negFails.push('equil should reject water into tube');
+    const r3 = D(def, S, 't2', 'rack');
+    if (!r3 || !r3.handled || Math.abs(O(S, 't2').x - O(S, 't2').homeX) > 1e-6) negFails.push('test tube should return to rack');
+  } catch (e) { negFails.push('equil negative: ' + e.message); }
+  try {
+    let def = K.get('phy-mech-spring'), S = newState(def);
+    const r1 = D(def, S, 'weights', 'spring');
+    if (!r1 || r1.tone !== 'warn' || O(S, 'spring').data.load !== 0) negFails.push('spring should reject hanging before zero');
+    A(def, S, 'spring', 'zero');
+    for (let i = 0; i < 4; i++) D(def, S, 'weights', 'spring');
+    const r2 = D(def, S, 'weights', 'spring');
+    if (!r2 || r2.tone !== 'warn' || O(S, 'spring').data.load !== 4) negFails.push('spring should reject 5th weight');
+    const r3 = A(def, S, 'spring', 'reset');
+    if (O(S, 'spring').data.load !== 0) negFails.push('spring reset failed ' + (r3 && r3.msg));
+  } catch (e) { negFails.push('spring negative: ' + e.message); }
 })();
 console.log('NEG ' + JSON.stringify({ negFails }));
 if (negFails.length) process.exitCode = 1;

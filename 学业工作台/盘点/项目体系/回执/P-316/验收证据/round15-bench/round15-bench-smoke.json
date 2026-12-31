@@ -1,0 +1,94 @@
+{
+  "time": "2026-12-31T05:17:35.078Z",
+  "checks": {
+    "页面加载 46 个物件模型 / 25 个配方 / 12 个分站环境": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"work\":true,\"models\":46,\"recipes\":25,\"env\":12}"
+    },
+    "化学中央实验台：5 张实验卡（新增浓度对化学平衡的影响），环境 chem|bench": {
+      "pass": true,
+      "detail": "[\"chem-bench-mix\",\"chem-bench-electro\",\"chem-bench-plating\",\"chem-bench-waterbath\",\"chem-bench-equilibrium\"]"
+    },
+    "拖 FeCl₃ 瓶悬停②号试管：浮字“松手 · 滴入试管”，源瓶产生倾斜姿态（rx/rz 非零、pose.dst=t2）": {
+      "pass": true,
+      "detail": "{\"cls\":\"lbw-drophint on tgt\",\"txt\":\"松手 · 滴入试管\",\"pose\":{\"src\":\"b_fecl3\",\"dst\":\"t2\",\"verb\":\"滴入试管\",\"deg\":21,\"rx\":9.5,\"rz\":-19.2}}"
+    },
+    "松手后：②号加 FeCl₃ 完成步骤 1、倾斜姿态清除、最近操作保留在步骤栏、暗红色读数出现": {
+      "pass": true,
+      "detail": "{\"step0\":true,\"pose\":null,\"last\":\"滴入 FeCl₃ 溶液：②号中 Fe³⁺ 浓度增大，平衡向正反应方向移动，Fe(SCN)₃ 增多，溶液颜色明显加深（暗红）。\",\"lastCls\":\"last ok\",\"toastOn\":true,\"hintOn\":false,\"feHome\":-0.22,\"reads\":\"①号试管（加 NaOH）\\n橙红色（对照）\\n②号试管（加 FeCl₃）\\n暗红色（颜色明显加深）\\n③号试管（加 KSCN）\\n橙红色（待加 KSCN）\\n②③ 平衡移动方向\\n增大反应物浓度 → 向正反应方向移动\\n① 平衡移动方向\\n—\"}"
+    },
+    "KSCN 拖错到①号试管：拒绝并提示，试剂瓶弹回原位，步骤 2 未完成": {
+      "pass": true,
+      "detail": "{\"x\":0.04,\"z\":-0.14,\"step1\":false,\"last\":\"KSCN 溶液应滴入③号试管：与①号对照，观察增大 SCN⁻ 浓度后的颜色变化。\",\"lastCls\":\"last warn\",\"t1\":\"①号试管（加 NaOH）\\n橙红色（对照）\\n②号试管（加 FeCl₃）\\n暗红色（颜色明显加深）\\n③号试管（加 KSCN）\\n\"}"
+    },
+    "三步加样完成：①变浅黄并出现红褐色沉淀、②③加深，结论含勒夏特列原理与平衡移动方向": {
+      "pass": true,
+      "detail": "{\"sum\":\"Fe³⁺+3SCN⁻⇌Fe(SCN)₃；加 FeCl₃、KSCN 颜色加深（平衡正向移动），加 NaOH 生成红褐色沉淀、红色变浅（平衡逆向移动），符合勒夏特列原理。\",\"last\":\"滴入 NaOH 溶液：OH⁻ 与 Fe³⁺ 结合生成红褐色 Fe(OH)₃ 沉淀，Fe³⁺ 浓度减小，平衡向逆反应方向移动，红色变浅并出现红褐色沉淀。\"}"
+    },
+    "平衡实验记入记录本：全部 4 步完成并显示已记录": {
+      "pass": true,
+      "detail": "{\"st\":{\"open\":true,\"mainOn\":true,\"station\":\"bench\",\"subject\":\"chem\",\"task\":\"chem-bench-equilibrium\",\"sel\":\"b_naoh\",\"recorded\":true,\"tasks\":[{\"id\":\"chem-bench-mi"
+    },
+    "试管拖到空白台面可摆放，选中后右栏出现“放回原位”按钮": {
+      "pass": true,
+      "detail": "{\"before\":{\"x\":-0.51,\"z\":-0.12},\"moved\":{\"x\":-0.215,\"z\":0.36},\"homeBtn\":\"放回原位\"}"
+    },
+    "点“放回原位”后③号试管回到试管架孔位（与 home 坐标一致）": {
+      "pass": true,
+      "detail": "{\"before\":{\"x\":-0.51,\"z\":-0.12},\"back\":{\"x\":-0.51,\"z\":-0.12}}"
+    },
+    "洗瓶拖到试管：安全/科学性拦截（稀释不能作增大浓度对照），洗瓶弹回原位": {
+      "pass": true,
+      "detail": "{\"x\":0.56,\"z\":0.1,\"last\":\"不要向试管加蒸馏水：稀释虽使平衡正向移动，但颜色变浅，不能与增大浓度对照。\"}"
+    },
+    "拖走 FeCl₃ 瓶后点顶部“物件归位”：移位物件全部回到原位，状态不丢": {
+      "pass": true,
+      "detail": "{\"mvp\":{\"x\":-0.22,\"z\":-0.14},\"movedB\":{\"x\":-0.087,\"z\":0.36},\"tidyB\":{\"x\":-0.22,\"z\":-0.14},\"tidyLast\":\"已将 1 件移位的物件放回原位，化学/生物/物理状态保持不变。\"}"
+    },
+    "物理力学工位：2 张实验卡（新增探究弹簧弹力与形变量的关系），环境 phy|mech": {
+      "pass": true,
+      "detail": "[\"phy-mech\",\"phy-mech-spring\"]"
+    },
+    "未记录原长先挂码：提示先记原长 x₀，钩码不挂上（拉力仍 0 N）": {
+      "pass": true,
+      "detail": "{\"last\":\"先把未挂钩码时指针所指的刻度记为原长 x₀，再挂钩码。\",\"step1\":false,\"reads\":\"原长记录 x₀\\n未记录\\n钩码数量 / 总质量\\n0 个 / 0 g\\n弹簧拉力 F = mg\\n0 N\\n指针读数与伸长量 Δx\\n0.00 cm\\n劲度系数 k = F/Δx\\n—\"}"
+    },
+    "记录原长后拖钩码到弹簧架：挂上 1 个 50 g 钩码，F=0.49 N、Δx=2.00 cm": {
+      "pass": true,
+      "detail": "{\"step1\":true,\"reads\":\"原长记录 x₀\\n0.00 cm（已记录）\\n钩码数量 / 总质量\\n1 个 / 50 g\\n弹簧拉力 F = mg\\n0.49 N\\n指针读数与伸长量 Δx\\n0.02 cm / Δx = 2.00 cm\\n劲度系数 k = F/Δx\\n24.5 N/m\",\"last\":\"挂上第 1 个 50 g 钩码：拉力 F = 1×0.05×9.80 = 0.49 N，指针下移 Δx = 2.00 cm。\"}"
+    },
+    "挂满 4 个钩码：F=1.96 N、Δx=8.00 cm、k=24.5 N/m，结论含胡克定律 F=kΔx": {
+      "pass": true,
+      "detail": "{\"sum\":\"F = kΔx（弹性限度内）；4 个 50 g 钩码时 F = 1.96 N、Δx = 8.00 cm，k = 24.5 N/m。\"}"
+    },
+    "第 5 次加挂：弹性限度提示拦截，钩码数量保持 4 个（1.96 N 不变）": {
+      "pass": true,
+      "detail": "\"已经挂满 4 个 50 g 钩码，再挂就超过弹簧的弹性限度了。请核对数据并记入记录本。\""
+    },
+    "弹簧实验记入记录本：全部 4 步完成并已记录": {
+      "pass": true,
+      "detail": "{\"recorded\":true,\"steps\":[true,true,true,true]}"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "实拍脚本记录 10 张过程截图": {
+      "pass": true,
+      "detail": "01-equil-start.png, 02-equil-drag-tilt.png, 03-equil-wrong-bounce.png, 04-equil-done.png, 05-equil-recorded.png, 06-home-button.png, 07-equil-tidy.png, 08-spring-start.png, 09-spring-4weights.png, 10-spring-recorded.png"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "work": true,
+      "models": 46,
+      "recipes": 25,
+      "env": 12
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "jsErrorCount": 0,
+  "pass": true
+}

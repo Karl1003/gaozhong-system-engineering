@@ -61,7 +61,14 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
 .lbw-hint .txt { min-width: 0; flex: 1 1 auto; }
 .lbw-hint .txt b { display: block; font-size: 12.8px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lbw-hint .txt span { display: block; font-size: 11.5px; color: #c4d6dd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lbw-inset { position: absolute; right: 12px; bottom: 68px; width: 300px; padding: 6px; border-radius: 10px; background: rgba(8, 20, 27, .94); border: 1px solid rgba(120, 150, 164, .5); box-shadow: 0 6px 18px rgba(4, 14, 20, .35); z-index: 5; display: none; }
+.lbw-hint .txt span.last { margin-top: 3px; padding-top: 3px; border-top: 1px dashed rgba(164, 190, 202, .35); color: #ffd98a; font-weight: 600; }
+.lbw-hint .txt span.last:empty { display: none; }
+.lbw-hint .txt span.last.ok { color: #8ef0bd; }
+.lbw-hint .txt span.last.warn { color: #ffc772; }
+.lbw-hint .txt span.last.bad { color: #ff9c9c; }
+.lbw-home { width: 100%; margin-top: 6px; height: 30px; border: 1px dashed #c4d5de; border-radius: 4px; background: #fff; color: #2f5466; font-size: 12px; font-weight: 600; }
+.lbw-home:hover { border-color: #0e7490; color: #0e7490; background: #f2fafb; }
+.lbw-inset { position: absolute; right: 12px; bottom: 88px; width: 300px; padding: 6px; border-radius: 10px; background: rgba(8, 20, 27, .94); border: 1px solid rgba(120, 150, 164, .5); box-shadow: 0 6px 18px rgba(4, 14, 20, .35); z-index: 5; display: none; }
 .lbw-inset.on { display: block; }
 .lbw-inset h5 { margin: 0 2px 5px; font-size: 11.5px; font-weight: 700; color: #d7e8ee; display: flex; justify-content: space-between; }
 .lbw-inset h5 span { font-weight: 500; color: #8fb0bd; }
@@ -123,7 +130,7 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
   .lbw-main { grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 8px; padding: 8px 8px 8px; }
   .lbw-left, .lbw-right { gap: 8px; }
   .lbw-card { padding: 9px; }
-  .lbw-inset { width: 252px; bottom: 64px; }
+  .lbw-inset { width: 252px; bottom: 84px; }
   .lbw-inset canvas { width: 238px; height: 156px; }
 }
 @media (max-width: 980px) {
@@ -138,9 +145,9 @@ html.lbw-lock, html.lbw-lock body { overflow: hidden !important; }
   .lbw-station { font-size: 13.5px; }
   .lbw-sub { display: none; }
   .lbw-tbtn { padding: 0 8px; font-size: 12px; }
-  .lbw-inset { width: 200px; bottom: 66px; }
+  .lbw-inset { width: 200px; bottom: 86px; }
   .lbw-inset canvas { width: 186px; height: 122px; }
-  .lbw-hint .txt span { display: none; }
+  .lbw-hint .txt span:not(.last) { display: none; }
   .lbw-tip { display: none; }
 }
 

@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-209 判断卡逐条审定工作台 v1</title>
+<style>
+:root{
+  --bg:#edf1f6; --panel:#fff; --ink:#18212b; --muted:#5b6776; --line:#d6dce4;
+  --slate:#17212b; --slate2:#223140; --blue:#1f63cc; --blue-bg:#e9f1fe;
+  --green:#13733a; --green-bg:#e6f6ec; --amber:#925400; --amber-bg:#fff3d9;
+  --red:#b3261e; --red-bg:#fdecea; --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;line-height:1.65;font-size:14px}
+button,select,input,textarea{font-family:inherit}
+button{cursor:pointer}
+.top{background:var(--slate);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.top-inner{max-width:1200px;margin:0 auto;padding:14px 20px 10px;display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.eyebrow{font-size:11px;letter-spacing:.12em;color:#9fb3c8;margin-bottom:2px}
+.top h1{margin:0;font-size:21px;letter-spacing:.02em}
+.top .sub{margin:2px 0 0;color:#b8c7d8;font-size:12.5px}
+.progress-box{flex:1 1 360px;max-width:520px;min-width:300px}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#d7e2ee;margin-bottom:5px}
+.progress-head b{font-size:18px;color:#fff}
+.bar{height:8px;background:#314356;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#42a5f5,#66d38a);border-radius:99px;transition:width .2s}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.pill{border-radius:99px;padding:1px 9px;font-size:12px;border:1px solid transparent;background:#2b3d50;color:#dbe6f2}
+.pill.pass{background:#17452b;color:#9be3b4;border-color:#2c6b45}
+.pill.revise{background:#4a3714;color:#ffd483;border-color:#725421}
+.pill.reject{background:#53201e;color:#ffb3ad;border-color:#7c312d}
+.pill.unreviewed{background:#29394b;color:#b8c8da}
+.pill.flag{background:#3b2b4d;color:#d6b8ff;border-color:#5e4380}
+.top-actions{max-width:1200px;margin:0 auto;padding:0 20px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.top-actions button{background:var(--slate2);color:#e8f0f9;border:1px solid #4a6076;border-radius:8px;padding:6px 12px;font-size:12.5px}
+.top-actions button:hover{background:#2e4358}
+.top-actions button.ghost{background:transparent;color:#aebfd2}
+.top-actions button.danger{color:#ffc9c5;border-color:#7a3c39}
+.wrap{max-width:1200px;margin:0 auto;padding:16px 20px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(20,30,45,.04)}
+.filters{padding:12px 14px;margin-bottom:12px}
+.filter-row{display:flex;align-items:flex-start;gap:10px;margin:6px 0;flex-wrap:wrap}
+.flabel{flex:0 0 42px;color:var(--muted);font-size:12.5px;padding-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 500px}
+.chip{border:1px solid var(--line);background:#f8fafc;color:var(--ink);border-radius:99px;padding:3px 10px;font-size:12.5px;line-height:1.5}
+.chip small{color:var(--muted);font-size:11px;margin-left:3px}
+.chip:hover{border-color:#a9bdd6}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.on small{color:#d9e8ff}
+.chip.on.flagchip{background:#5a3c86;border-color:#5a3c86}
+.mini-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1 1 560px}
+.mini-controls select{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;background:#fff;color:var(--ink)}
+.check-inline{font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.searchbox{flex:1 1 220px;min-width:200px}
+.searchbox input{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;background:#fff}
+.queuebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 2px 10px;font-size:12.5px;color:var(--muted)}
+.queuebar .pos b{color:var(--ink)}
+.queuebar .nav{display:flex;gap:7px;flex-wrap:wrap}
+.queuebar button{border:1px solid #b6c3d2;background:#fff;color:var(--ink);border-radius:8px;padding:5px 12px;font-size:12.5px}
+.queuebar button:hover{border-color:var(--blue);color:var(--blue)}
+.card{padding:18px 20px 16px}
+.card-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px;flex-wrap:wrap}
+.card-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.badge{font-size:11.5px;border-radius:5px;padding:2px 7px;border:1px solid transparent;line-height:1.55}
+.b-layer{background:var(--blue-bg);color:#154b9e;border-color:#c7dafb}
+.b-sub{background:#eef2f6;color:#3f4e60;border-color:#d9e1e9}
+.b-origin{background:#f3efe4;color:#68521e;border-color:#e4d8ba}
+.b-status-draft{background:var(--amber-bg);color:var(--amber);border-color:#eed7a0}
+.b-auto-ok{background:var(--green-bg);color:var(--green);border-color:#b8dfc5}
+.b-auto-flag{background:var(--red-bg);color:var(--red);border-color:#f2c0bc}
+.card h2{margin:0;font-size:20px;line-height:1.35}
+.card .cid{font-family:Consolas,"SFMono-Regular",monospace;color:var(--muted);font-size:12px;margin-top:2px}
+.verdict-badge{font-size:12px;border-radius:99px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap;color:var(--muted);background:#f7f9fb}
+.verdict-badge.pass{background:var(--green-bg);color:var(--green);border-color:#a9d6b9}
+.verdict-badge.revise{background:var(--amber-bg);color:var(--amber);border-color:#e8cc8f}
+.verdict-badge.reject{background:var(--red-bg);color:var(--red);border-color:#eeb7b2}
+.alert{border-radius:9px;padding:9px 12px;margin:8px 0 12px;font-size:13px;border:1px solid transparent}
+.alert.flag{background:var(--red-bg);border-color:#f0bcb8;color:#7c1d18}
+.alert.flag h4{margin:0 0 3px;font-size:13px;color:#8f1f19}
+.alert.note{background:#fbf8ee;border-color:#e7dec5;color:#5b4b25}
+.alert.note summary{cursor:pointer;font-weight:600;color:#6a551f}
+.alert ul{margin:4px 0 0 18px;padding:0}
+.alert li{margin:2px 0}
+.two-col{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:12px;margin-bottom:12px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.block{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fcfdfe}
+.block h3{margin:0 0 8px;font-size:13px;color:#354354;letter-spacing:.02em;display:flex;align-items:center;gap:6px}
+.block h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--blue);display:inline-block}
+.tri{display:grid;gap:7px}
+.line{display:flex;gap:9px;border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.7}
+.line .tag{flex:0 0 auto;font-weight:700;font-size:12px;border-radius:5px;padding:1px 6px;height:fit-content;margin-top:2px}
+.line.recognize{background:var(--green-bg)}
+.line.recognize .tag{background:#c7e8d2;color:#0e5c2d}
+.line.judge{background:var(--amber-bg)}
+.line.judge .tag{background:#f4dda4;color:#704000}
+.line.exclude{background:var(--red-bg)}
+.line.exclude .tag{background:#f5c6c1;color:#7f1d17}
+.logic-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.logic-table th,.logic-table td{border:1px solid #e0e6ed;padding:5px 7px;vertical-align:top;text-align:left}
+.logic-table th{width:76px;background:#f2f5f9;color:#4e5c6d;font-weight:600;white-space:nowrap}
+.kv-grid{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 10px;font-size:13px}
+.kv-grid dt{color:var(--muted);font-size:12px;margin:0;padding-top:2px}
+.kv-grid dd{margin:0}
+.see-list{margin:0;padding-left:18px;font-size:13px}
+.see-list li{margin:2px 0}
+.block p{margin:4px 0;font-size:13px}
+.block ol,.block ul{margin:4px 0;padding-left:20px;font-size:13px}
+.block li{margin:2px 0}
+.boundary{background:#f2f5f8;border-left:3px solid #8b9aab;padding:7px 9px;border-radius:0 6px 6px 0;font-size:13px;margin-top:8px}
+details.sub{margin-top:8px;border-top:1px dashed #dde3ea;padding-top:6px}
+details.sub summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:12.5px;outline:none}
+.tool-list{list-style:none;padding-left:0!important}
+.tool-list li{border-radius:7px;padding:5px 8px;margin:4px 0;border:1px solid var(--line);background:#fff}
+.tool-list li.ok{border-color:#a9d6b9;background:#f2fbf5}
+.tool-list li.no{background:#fcfbfb;color:#53606e}
+.tool-list b{color:var(--ink)}
+.tag-ok{color:var(--green);font-weight:700}
+.tag-no{color:#778292;font-weight:700}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.linkbtn{border:1px solid #b8cbe5;background:#f2f7fe;color:#174b94;border-radius:7px;padding:3px 8px;font-size:12px}
+.linkbtn:hover{background:#e3effe}
+.linkbtn.missing{border-color:#e6b6b2;background:#fdf0ef;color:#8d211b;cursor:not-allowed}
+.audit-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.audit-table td{border-bottom:1px solid #edf0f4;padding:4px 6px;vertical-align:top}
+.audit-table td:first-child{width:24px;text-align:center}
+.audit-ok{color:var(--green);font-weight:700}
+.audit-no{color:var(--red);font-weight:700}
+.audit-note{color:#806111}
+.gates{margin-top:12px;border:1px solid #cfd9e5;border-radius:10px;padding:11px 13px;background:#f8fafd}
+.gates-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.gates-head h3{margin:0;font-size:13.5px}
+.gates-count{font-size:12px;color:var(--muted)}
+.gates-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}
+@media(max-width:760px){.gates-grid{grid-template-columns:1fr}}
+.gate{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;line-height:1.6;cursor:pointer;padding:2px 0}
+.gate input{margin:3px 0 0}
+.gate b{font-weight:600}
+.gate i{font-style:normal;color:var(--muted);font-size:12px}
+.gates-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.gates-actions button{border:1px solid #9fb4cd;background:#fff;border-radius:8px;padding:5px 10px;font-size:12.5px}
+.gates-actions button.primary{background:var(--green);border-color:var(--green);color:#fff}
+.gates-actions button:hover{filter:brightness(.97)}
+.review{margin-top:12px;border:1px solid #b9c6d5;border-radius:12px;padding:12px 14px;background:#fff;box-shadow:0 3px 10px rgba(25,40,60,.05)}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.review-head h3{margin:0;font-size:14px}
+.review-saved{font-size:12px;color:var(--muted)}
+.verdicts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.vbtn{border:1.5px solid var(--line);background:#fbfcfd;color:var(--ink);border-radius:9px;padding:7px 16px;font-size:13.5px;font-weight:600}
+.vbtn:hover{border-color:#9bb1ca}
+.vbtn.pass.on{background:var(--green);border-color:var(--green);color:#fff}
+.vbtn.revise.on{background:#d08a10;border-color:#d08a10;color:#fff}
+.vbtn.reject.on{background:var(--red);border-color:var(--red);color:#fff}
+.note-wrap textarea{width:100%;min-height:66px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.6;resize:vertical;background:#fff;color:var(--ink)}
+.note-wrap textarea.warn{border-color:var(--red);background:#fff9f8}
+.note-hint{font-size:12px;color:var(--red);margin:4px 0 0;display:none}
+.note-hint.show{display:block}
+.review-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.review-foot .tip{font-size:12px;color:var(--muted)}
+.review-foot .btnrow{display:flex;gap:7px;flex-wrap:wrap}
+.review-foot button{border:1px solid #adc0d5;background:#fff;border-radius:8px;padding:5px 11px;font-size:12.5px}
+.review-foot button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+.foot{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.foot details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.foot summary{cursor:pointer;font-weight:600;color:#33465a}
+.foot ul{margin:6px 0 0 18px;padding:0}
+.foot .shortcuts{margin:8px 2px 0}
+#toast{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.toast{background:#1e2b3a;color:#fff;border-radius:8px;padding:8px 13px;font-size:12.5px;box-shadow:0 4px 16px rgba(0,0,0,.18);opacity:0;transform:translateY(6px);transition:all .18s;max-width:340px}
+.toast.show{opacity:1;transform:none}
+.toast.bad{background:#7a211c}
+@media print{.top{position:static}.filters,.queuebar,.top-actions,.foot,#toast{display:none}.wrap{max-width:none;padding:0}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="eyebrow">P-209 应试专项 · 隔离试跑 v30</div>
+      <h1>判断卡逐条审定工作台</h1>
+      <p class="sub">判断逻辑库 v2.1 + 物理 15 题判断卡 + 统一题目模型层 v2.0 · 六科 1,234 张 · 逐条八闸审定</p>
+    </div>
+    <div class="progress-box">
+      <div class="progress-head"><span id="reviewedText">已审 0 / 1,234</span><b id="pct">0%</b></div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="pills" id="pills"></div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btnExport" type="button">导出审定记录 JSON</button>
+    <button id="btnImport" type="button">导入审定记录 JSON</button>
+    <button id="btnExportMd" type="button">导出审定简报 MD</button>
+    <button id="btnClear" type="button" class="ghost danger">清空本机记录</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="filters panel" aria-label="筛选">
+    <div class="filter-row"><span class="flabel">学科</span><div class="chips" id="subjectChips"></div></div>
+    <div class="filter-row"><span class="flabel">层级</span><div class="chips" id="layerChips"></div></div>
+    <div class="filter-row"><span class="flabel">状态</span>
+      <div class="mini-controls">
+        <select id="statusFilter" aria-label="状态筛选">
+          <option value="全部">全部状态</option>
+          <option value="待审">待审</option>
+          <option value="通过">通过</option>
+          <option value="需修改">需修改</option>
+          <option value="退回">退回</option>
+          <option value="需补意见">需修改/退回但未写意见</option>
+        </select>
+        <label class="check-inline"><input type="checkbox" id="onlyFlagged"> 只看机器疑点</label>
+        <div class="searchbox"><input id="search" type="search" placeholder="搜索：卡号 / 名称 / 考法 / 关键词 / 句段"></div>
+      </div>
+    </div>
+  </section>
+  <section class="queuebar">
+    <div class="pos" id="queueInfo"></div>
+    <div class="nav">
+      <button id="btnRandom" type="button">随机一张待审</button>
+      <button id="btnPrev" type="button">← 上一张</button>
+      <button id="btnNext" type="button">下一张 →</button>
+    </div>
+  </section>
+  <section id="cardView" class="panel card"></section>
+  <footer class="foot">
+    <details>
+      <summary>审定尺：逻辑与思维（八环节）× 系统工程（五步三刀）</summary>
+      <ul>
+        <li><b>概念</b>：考法名/概念有明确内涵与外延，不与相邻概念混同。</li>
+        <li><b>判断</b>：识别句回答“看到什么→先想什么”，判定句回答“发现什么→就是什么”，排除句回答“若……就不是它，改走……”。</li>
+        <li><b>推理</b>：信号→考法/工具→判据→下一步，链条有效、不跳步、不循环。</li>
+        <li><b>依据</b>：依据来自课标/教材/真题/官方解析，或可追溯的题库原卡；不是空话。</li>
+        <li><b>边界</b>：写出不适用条件与易混项；反例、对比项或改走路径至少有一个。</li>
+        <li><b>想全</b>：多问、多解、多线索穷尽；复合卡不漏组件，问题卡不漏错项。</li>
+        <li><b>拆清</b>：步骤可执行、顺序明确；复合卡接口写清“传什么→变成什么”。</li>
+        <li><b>系统</b>：层级归属正确，真题↔题型↔复合↔模型互指闭合；工具权衡与检查点成立。</li>
+      </ul>
+        <p>五步三刀对照：定边界（适用范围/不适用）→ 拆结构（题型→考法→复合→真题→模型）→ 找接口（复合卡输入输出、互指闭合）→ 看反馈（检查点/错项排除）→ 算权衡（主工具优于干扰工具）。</p>
+    </details>
+    <p class="shortcuts">快捷键：← / → 翻卡；1 通过；2 需修改；3 退回；/ 聚焦搜索（输入框内不触发）。记录自动保存在本机浏览器，可随时导出 JSON。</p>
+  </footer>
+</main>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<div id="toast"></div>
+<script>
+(function(){
+  var DATA = __P209_PAYLOAD__;
+  var CARDS = DATA.cards;
+  var BY_KEY = new Map(CARDS.map(function(c){ return [c.key, c]; }));
+  var STORE_KEY = 'p209-judgment-review-v30';
+  var GATES = [
+    ['concept', '概念', '名称有内涵外延，不混同邻近概念'],
+    ['judgment', '判断', '看到什么→想什么；发现什么→就是什么'],
+    ['inference', '推理', '信号→考法/工具→判据→下一步不跳步'],
+    ['evidence', '依据', '来自课标/教材/真题/原卡，可追溯'],
+    ['boundary', '边界', '写出排除条件或改走路径'],
+    ['complete', '想全', '多问多解不漏，复合不漏组件'],
+    ['decompose', '拆清', '步骤可执行，接口有输入→输出'],
+    ['system', '系统', '层级归属、互指、权衡、检查点成立']
+  ];
+  var GATE_KEYS = GATES.map(function(g){ return g[0]; });
+  var VERDICTS = ['通过', '需修改', '退回'];
+  var LAYERS = ['type', 'knowledge', 'composite', 'question', 'model'];
+  var SUBJECTS = ['全部', '语文', '数学', '英语', '物理', '化学', '生物', '未分科'];
+  var LAYER_NAMES = { all: '全部层级', type: '题型判断卡', knowledge: '考点考法卡', composite: '复合考法卡', question: '真题判断卡', model: '题目模型卡' };
+  var RECORD_SCHEMA = 'p209-judgment-review/v1';
+  var store = {};
+  var view = { subject: '全部', layer: '全部', status: '全部', q: '', onlyFlagged: false };
+  var queueKeys = [];
+  var currentKey = null;
+
+  function loadStore(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return {};
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.rows && typeof parsed.rows === 'object') return parsed.rows;
+      if (parsed && typeof parsed === 'object') return parsed;
+    } catch (e) {}
+    return {};
+  }
+  function persist(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ schema: RECORD_SCHEMA, updatedAt: new Date().toISOString(), rows: store })); } catch (e) {}
+  }
+  function recOf(key){
+    var r = store[key];
+    if (!r) return { verdict: '', note: '', gates: {}, updatedAt: '' };
+    return { verdict: r.verdict || '', note: r.note || '', gates: r.gates || {}, updatedAt: r.updatedAt || '' };
+  }
+  function setRec(key, rec){
+    rec.updatedAt = new Date().toISOString();
+    store[key] = rec;
+    persist();
+  }
+  function esc(v){
+    return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function textOf(v){
+    if (Array.isArray(v)) return v.map(textOf).filter(Boolean).join('；');
+    if (v && typeof v === 'object') return Object.entries(v).map(function(kv){ return kv[0] + '：' + textOf(kv[1]); }).join('；');
+    return String(v == null ? '' : v);
+  }
+  function listOf(v){
+    if (Array.isArray(v)) return v.map(textOf).filter(Boolean);
+    if (v == null) return [];
+    var s = String(v).trim();
+    return s ? [s] : [];
+  }
+  function fmtTime(iso){
+    if (!iso) return '';
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleString('zh-CN', { hour12: false });
+    } catch (e) { return ''; }
+  }
+  function toast(msg, bad){
+    var box = document.getElementById('toast');
+    var el = document.createElement('div');
+    el.className = 'toast' + (bad ? ' bad' : '');
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(function(){ el.classList.add('show'); }, 10);
+    setTimeout(function(){ el.classList.remove('show'); setTimeout(function(){ el.remove(); }, 220); }, 2600);
+  }
+  function searchBlob(c){
+    if (c._search) return c._search;
+    var x = c.card || {};
+    var sp = x.sentenceParts || {};
+    var parts = [c.key, c.id, c.subject, c.title, c.name, x.boardName, x.cardId, x.knowledge, x.short, x.type, x.familyName, x.toolName, textOf(x.see), textOf(x.think), textOf(x.basis), sp.recognize, sp.judge, sp.exclude];
+    c._search = parts.filter(Boolean).join(' ').toLowerCase();
+    return c._search;
+  }
+  function matchesBase(c){
+    if (view.subject !== '全部' && c.subject !== view.subject) return false;
+    if (view.layer !== '全部' && c.layer !== view.layer) return false;
+    if (view.onlyFlagged && !(c.audit && c.audit.flags && c.audit.flags.length)) return false;
+    var q = view.q.trim().toLowerCase();
+    if (q) {
+      var terms = q.split(/\s+/);
+      var blob = searchBlob(c);
+      for (var i = 0; i < terms.length; i++) if (!blob.includes(terms[i])) return false;
+    }
+    return true;
+  }
+  function matchesStatus(c){
+    var rec = recOf(c.key);
+    var v = rec.verdict || '';
+    if (view.status === '全部') return true;
+    if (view.status === '待审') return !v;
+    if (view.status === '需补意见') return (v === '需修改' || v === '退回') && !rec.note.trim();
+    return v === view.status;
+  }
+  function matchesView(c){ return matchesBase(c) && matchesStatus(c); }
+  function buildQueue(){
+    queueKeys = CARDS.filter(matchesView).map(function(c){ return c.key; });
+  }
+  function allStats(){
+    var s = { total: CARDS.length, reviewed: 0, pass: 0, revise: 0, reject: 0, unreviewed: 0, missingNote: 0, flagged: 0 };
+    var bySubject = {}, byLayer = {};
+    SUBJECTS.forEach(function(x){ if (x !== '全部') bySubject[x] = { total: CARDS.filter(function(c){ return c.subject === x; }).length, reviewed: 0 }; });
+    LAYERS.forEach(function(x){ byLayer[x] = { total: CARDS.filter(function(c){ return c.layer === x; }).length, reviewed: 0 }; });
+    CARDS.forEach(function(c){
+      var r = recOf(c.key);
+      var v = r.verdict || '';
+      var isReviewed = !!v;
+      if (isReviewed) {
+        s.reviewed += 1;
+        bySubject[c.subject].reviewed += 1;
+        byLayer[c.layer].reviewed += 1;
+      }
+      if (v === '通过') s.pass += 1;
+      else if (v === '需修改') s.revise += 1;
+      else if (v === '退回') s.reject += 1;
+      else s.unreviewed += 1;
+      if ((v === '需修改' || v === '退回') && !r.note.trim()) s.missingNote += 1;
+      if (c.audit && c.audit.flags && c.audit.flags.length) s.flagged += 1;
+    });
+    s.bySubject = bySubject;
+    s.byLayer = byLayer;
+    return s;
+  }
+  function renderProgress(){
+    var s = allStats();
+    var pct = s.total ? (s.reviewed === 0 ? 0 : Math.max(1, Math.round(s.reviewed / s.total * 100))) : 0;
+    if (s.total && s.reviewed === s.total) pct = 100;
+    document.getElementById('pct').textContent = pct + '%';
+    document.getElementById('reviewedText').textContent = '已审 ' + s.reviewed.toLocaleString('zh-CN') + ' / ' + s.total.toLocaleString('zh-CN');
+    document.getElementById('barFill').style.width = pct + '%';
+    var pills = [
+      ['pass', '通过 ' + s.pass],
+      ['revise', '需修改 ' + s.revise],
+      ['reject', '退回 ' + s.reject],
+      ['unreviewed', '待审 ' + s.unreviewed]
+    ];
+    if (s.missingNote) pills.push(['revise', '缺意见 ' + s.missingNote]);
+    pills.push(['flag', '机器疑点 ' + s.flagged]);
+    document.getElementById('pills').innerHTML = pills.map(function(p){ return '<span class="pill ' + p[0] + '">' + esc(p[1]) + '</span>'; }).join('');
+  }
+  function renderChips(){
+    var s = allStats();
+    var sh = SUBJECTS.map(function(x){
+      var total = x === '全部' ? s.total : s.bySubject[x].total;
+      var reviewed = x === '全部' ? s.reviewed : s.bySubject[x].reviewed;
+      var on = view.subject === x ? ' on' : '';
+      return '<button type="button" class="chip' + on + '" data-subject="' + esc(x) + '">' + esc(x) + '<small>' + reviewed + '/' + total + '</small></button>';
+    }).join('');
+    document.getElementById('subjectChips').innerHTML = sh;
+    var lh = '<button type="button" class="chip' + (view.layer === '全部' ? ' on' : '') + '" data-layer="全部">全部层级<small>' + s.reviewed + '/' + s.total + '</small></button>' +
+      LAYERS.map(function(x){
+        var on = view.layer === x ? ' on' : '';
+        return '<button type="button" class="chip' + on + '" data-layer="' + x + '">' + esc(LAYER_NAMES[x]) + '<small>' + s.byLayer[x].reviewed + '/' + s.byLayer[x].total + '</small></button>';
+      }).join('');
+    document.getElementById('layerChips').innerHTML = lh;
+    document.querySelectorAll('#subjectChips .chip').forEach(function(b){ b.addEventListener('click', function(){ view.subject = b.dataset.subject; rebuildForFilter(); }); });
+    document.querySelectorAll('#layerChips .chip').forEach(function(b){ b.addEventListener('click', function(){ view.layer = b.dataset.layer; rebuildForFilter(); }); });
+  }
+  function renderQueueBar(){
+    var q = queueKeys;
+    var pos = q.indexOf(currentKey);
+    var s = allStats();
+    var filterBits = [];
+    if (view.subject !== '全部') filterBits.push(view.subject);
+    if (view.layer !== '全部') filterBits.push(LAYER_NAMES[view.layer]);
+    if (view.status !== '全部') filterBits.push(view.status);
+    if (view.onlyFlagged) filterBits.push('仅机器疑点');
+    if (view.q.trim()) filterBits.push('搜“' + view.q.trim() + '”');
+    var scope = filterBits.length ? filterBits.join(' · ') : '全库';
+    document.getElementById('queueInfo').innerHTML = '<span class="pos">筛选结果 <b>' + q.length.toLocaleString('zh-CN') + '</b> 张 · 当前第 <b>' + (pos >= 0 ? pos + 1 : 0) + '</b> / ' + q.length.toLocaleString('zh-CN') + ' · ' + esc(scope) + '</span>';
+  }
+  function rebuildForFilter(preferKey){
+    buildQueue();
+    if (preferKey && queueKeys.includes(preferKey)) currentKey = preferKey;
+    else if (!queueKeys.includes(currentKey)) currentKey = queueKeys.length ? queueKeys[0] : null;
+    renderChips();
+    renderProgress();
+    renderQueueBar();
+    renderCard();
+  }
+  function gateChip(label){
+    return '<span class="badge b-sub">' + esc(label) + '</span>';
+  }
+  function verdictBadge(rec){
+    var v = rec.verdict || '';
+    var cls = v === '通过' ? 'pass' : v === '需修改' ? 'revise' : v === '退回' ? 'reject' : '';
+    return '<span class="verdict-badge ' + cls + '" id="verdictBadge">' + (v ? esc(v) : '未审') + '</span>';
+  }
+  function triBlock(c){
+    var sp = c.card.sentenceParts || {};
+    return '<div class="tri">' +
+      '<div class="line recognize"><span class="tag">识别</span><span>' + esc(sp.recognize || '（缺）') + '</span></div>' +
+      '<div class="line judge"><span class="tag">判定</span><span>' + esc(sp.judge || '（缺）') + '</span></div>' +
+      '<div class="line exclude"><span class="tag">排除</span><span>' + esc(sp.exclude || '（缺）') + '</span></div>' +
+      '</div>';
+  }
+  function logicRows(c){
+    var lg = c.card.logic || {};
+    var labels = { signal: '信号', candidate: '候选', criterion: '判据', boundary: '边界', check: c.layer === 'knowledge' ? '易错/提醒' : '检查', contrast: '对比项', components: '组件', interface: '接口', tool: '工具', model: '模型' };
+    var order = c.layer === 'type' ? ['signal','candidate','criterion','boundary','check'] :
+      c.layer === 'knowledge' ? ['signal','candidate','criterion','contrast','boundary','check'] :
+      c.layer === 'composite' ? ['signal','candidate','components','criterion','interface','boundary','check'] :
+      c.layer === 'question' ? ['signal','candidate','tool','criterion','check'] :
+      ['signal','model','tool','criterion','boundary','check'];
+    var rows = '';
+    var seen = {};
+    order.concat(Object.keys(lg)).forEach(function(k){
+      if (seen[k]) return; seen[k] = 1;
+      var val = lg[k];
+      if (val == null || val === '' || (Array.isArray(val) && !val.length)) {
+        if (order.indexOf(k) >= 0) rows += '<tr><td colspan="2" style="color:#b3261e">' + esc(labels[k] || k) + '：缺</td></tr>';
+        return;
+      }
+      rows += '<tr><th>' + esc(labels[k] || k) + '</th><td>' + esc(textOf(val)) + '</td></tr>';
+    });
+    return '<table class="logic-table"><tbody>' + rows + '</tbody></table>';
+  }
+  function seeThinkBasis(c){
+    var x = c.card;
+    var see = listOf(x.see);
+    return '<dl class="kv-grid">' +
+      '<dt>看到什么</dt><dd>' + (see.length ? '<ul class="see-list">' + see.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '（缺）') + '</dd>' +
+      '<dt>先想什么</dt><dd>' + esc(textOf(x.think) || '（缺）') + '</dd>' +
+      '<dt>依据什么</dt><dd>' + esc(textOf(x.basis) || '（缺）') + '</dd>' +
+      '</dl>';
+  }
+  function linkButton(layer, id, label){
+    var key = layer + ':' + id;
+    if (id && BY_KEY.has(key)) return '<button type="button" class="linkbtn" data-goto="' + esc(key) + '">' + esc(label || id) + '</button>';
+    return '<span class="linkbtn missing" title="未在当前卡库找到">' + esc((label || '') + ' · 未找到') + '</span>';
+  }
+  function linksBlock(c){
+    var x = c.card;
+    var bits = [];
+    if (c.layer === 'question') {
+      if (x.typeCardId) bits.push('<span>题型：</span>' + linkButton('type', x.typeCardId, x.typeCardId));
+      (x.compositeIds || []).forEach(function(id){ bits.push(linkButton('composite', id, id)); });
+      if (!x.typeCardId && !(x.compositeIds || []).length) bits.push('<span>（无关联卡）</span>');
+    } else if (c.layer === 'type') {
+      (x.questionIds || []).forEach(function(id){ bits.push(linkButton('question', id, id)); });
+      if (!(x.questionIds || []).length) bits.push('<span>（无挂接真题）</span>');
+    } else if (c.layer === 'composite') {
+      (x.questionIds || []).forEach(function(id){ bits.push(linkButton('question', id, id)); });
+      if (!(x.questionIds || []).length) bits.push('<span>（无挂接真题）</span>');
+    } else if (c.layer === 'model') {
+      if (x.typeCardId) bits.push('<span>题型：</span>' + linkButton('type', x.typeCardId, x.typeCardId));
+      (x.compositeIds || []).forEach(function(id){ bits.push(linkButton('composite', id, id)); });
+      (x.questionIds || []).forEach(function(id){ bits.push(linkButton('question', id, id)); });
+      if (x.familyId) bits.push('<span>模型族：' + esc(x.familyName || x.familyId) + '</span>');
+    } else if (c.layer === 'knowledge') {
+      var refs = x.sourceRefs || [];
+      bits.push('<span>原卡：' + esc(x.cardId || x.id) + '</span>');
+      refs.forEach(function(r){ bits.push('<span class="badge b-sub">' + esc(r.file || '') + ' · ' + esc(r.id || '') + '</span>'); });
+    }
+    return '<div class="links">' + bits.join('') + '</div>';
+  }
+  function sourceBlock(c){
+    var x = c.card;
+    var out = [];
+    if (x.sourceRefs) out = x.sourceRefs;
+    else if (x.source) out = [x.source];
+    else if (x.sourceFile) out = [{ file: x.sourceFile }];
+    if (x.basisParts && x.basisParts.sourceName) out = out.concat([{ sourceName: x.basisParts.sourceName }]);
+    if (!out.length) return '<p>（该层无独立出处字段，依据见上方）</p>';
+    return '<pre style="white-space:pre-wrap;word-break:break-all;font-size:12px;background:#f5f7fa;border:1px solid #e1e6ec;border-radius:7px;padding:7px 9px;margin:4px 0;font-family:Consolas,monospace">' + esc(JSON.stringify(out, null, 2)) + '</pre>';
+  }
+  function blockDetails(title, inner, open){
+    return '<details class="sub"' + (open ? ' open' : '') + '><summary>' + esc(title) + '</summary>' + inner + '</details>';
+  }
+  function stepsList(c){
+    var x = c.card;
+    var steps = (c.layer === 'composite' ? (x.order || []) : (x.steps || []));
+    if (!steps.length) return '<p>（无步骤）</p>';
+    return '<ol>' + steps.map(function(s){ return '<li>' + esc(textOf(s)) + '</li>'; }).join('') + '</ol>';
+  }
+  function trapsList(c){
+    var x = c.card;
+    var arr = x.pitfalls || x.traps || [];
+    if (!arr.length) return '<p>（无易错项）</p>';
+    return '<ul>' + arr.map(function(s){ return '<li>' + esc(textOf(s)) + '</li>'; }).join('') + '</ul>';
+  }
+  function layerSpecific(c){
+    var x = c.card;
+    if (c.layer === 'type') {
+      return '<div class="block"><h3>题型说明</h3>' +
+        '<dl class="kv-grid"><dt>考查范围</dt><dd>' + esc(textOf(x.scope) || '未填') + '</dd>' +
+        '<dt>怎么考</dt><dd>' + esc(textOf(x.howTested) || '未填') + '</dd>' +
+        '<dt>作答形态</dt><dd>' + esc(textOf(x.answerForm) || '未填') + '</dd></dl>' +
+        blockDetails('步骤（' + (x.steps || []).length + '）', stepsList(c), false) +
+        blockDetails('易混/陷阱（' + ((x.traps || []).length) + '）', trapsList(c), false) +
+        '<div class="boundary"><b>题型边界：</b>' + esc(textOf(x.boundary) || '（缺）') + '</div></div>';
+    }
+    if (c.layer === 'knowledge') {
+      var contrasts = (x.basisParts && x.basisParts.contrasts) || [];
+      var cHtml = contrasts.length ? '<ul style="margin:4px 0 0 18px;padding:0">' + contrasts.map(function(k){ return '<li><b>' + esc(k.name || '') + '</b>：' + esc(textOf(k.text || '')) + '</li>'; }).join('') + '</ul>' : '<p>（无对比项）</p>';
+      return '<div class="block"><h3>考法说明</h3>' +
+        '<dl class="kv-grid"><dt>所属板块</dt><dd>' + esc((x.boardName || '未分板块') + ' · 原卡 ' + (x.cardId || x.id)) + '</dd>' +
+        '<dt>怎么考</dt><dd>' + esc(textOf(x.howTested) || '未填') + '</dd></dl>' +
+        blockDetails('角度（' + ((x.angles || []).length) + '）', '<ul>' + (x.angles || []).map(function(a){ return '<li>' + esc(textOf(a)) + '</li>'; }).join('') + '</ul>', false) +
+        blockDetails('步骤（' + ((x.steps || []).length) + '）', stepsList(c), false) +
+        blockDetails('易错点（' + ((x.pitfalls || []).length) + '）', trapsList(c), false) +
+        blockDetails('对比边界', cHtml, false) +
+        '<div class="boundary"><b>对比边界：</b>' + esc(textOf(x.boundary) || '（缺）') + '</div></div>';
+    }
+    if (c.layer === 'composite') {
+      var comps = x.components || [];
+      return '<div class="block"><h3>复合结构</h3>' +
+        '<dl class="kv-grid"><dt>组件（' + comps.length + '）</dt><dd><ol style="margin:0;padding-left:18px">' + comps.map(function(s){ return '<li>' + esc(textOf(s)) + '</li>'; }).join('') + '</ol></dd>' +
+        '<dt>接口</dt><dd>' + esc(textOf(x.interface) || '未填') + '</dd>' +
+        '<dt>怎么接</dt><dd>' + esc(textOf(x.howCombine) || '未填') + '</dd></dl>' +
+        blockDetails('顺序（' + ((x.order || []).length) + '）', stepsList(c), false) +
+        blockDetails('易错/陷阱（' + ((x.traps || []).length) + '）', trapsList(c), false) +
+        '<div class="boundary"><b>接口边界：</b>' + esc(textOf(x.boundary) || '（缺）') + '</div></div>';
+    }
+    if (c.layer === 'question') {
+      var tools = (x.toolChoices || []).map(function(t){
+        return '<li class="' + (t.correct ? 'ok' : 'no') + '"><span class="' + (t.correct ? 'tag-ok' : 'tag-no') + '">' + (t.correct ? '✓ 正解工具' : '✗ 干扰') + '</span> <b>' + esc(t.name || '') + '</b>：' + esc(textOf(t.feedback || '')) + '</li>';
+      }).join('');
+      var ex = (x.toolExclusions || []).map(function(t){ return '<li>' + esc(textOf(t.name || t)) + '：' + esc(textOf(t.reason || t.feedback || '')) + '</li>'; }).join('');
+      return '<div class="block"><h3>题目与工具</h3>' +
+        '<dl class="kv-grid"><dt>题型/考法</dt><dd>' + esc((x.type || '') + ' · ' + (x.knowledge || x.short || '')) + '</dd>' +
+        '<dt>主考工具</dt><dd>' + esc(x.toolName || '（缺）') + '</dd>' +
+        '<dt>作答形态</dt><dd>' + esc(x.answerForm || '（缺）') + '</dd>' +
+        '<dt>答案核对</dt><dd>' + esc(x.answerCheck || (x.logic || {}).check || '（缺）') + '</dd></dl>' +
+        '<ul class="tool-list">' + tools + '</ul>' +
+        blockDetails('三错项排除（' + ((x.toolExclusions || []).length) + '）', '<ul>' + ex + '</ul>', false) +
+        blockDetails('步骤（' + ((x.steps || []).length) + '）', stepsList(c), false) +
+        blockDetails('易错点（' + ((x.pitfalls || []).length) + '）', trapsList(c), false) +
+        (x.boundary ? '<div class="boundary"><b>边界：</b>' + esc(textOf(x.boundary)) + '</div>' : '') + '</div>';
+    }
+    if (c.layer === 'model') {
+      return '<div class="block"><h3>模型结构</h3>' +
+        '<dl class="kv-grid"><dt>模型族</dt><dd>' + esc((x.familyName || '') + ' · ' + (x.familyId || '')) + '</dd>' +
+        '<dt>考法</dt><dd>' + esc((x.knowledge || '') + ' · ' + (x.short || '')) + '</dd>' +
+        '<dt>工具</dt><dd>' + esc(x.toolName || '（缺）') + '</dd>' +
+        '<dt>作答形态</dt><dd>' + esc(x.answerForm || '（缺）') + '</dd>' +
+        '<dt>答案核对</dt><dd>' + esc(x.answerCheck || (x.logic || {}).check || '（缺）') + '</dd></dl>' +
+        blockDetails('步骤（' + ((x.steps || []).length) + '）', stepsList(c), false) +
+        blockDetails('易错点（' + ((x.pitfalls || []).length) + '）', trapsList(c), false) +
+        '<div class="boundary"><b>模型边界：</b>' + esc(textOf((x.logic || {}).boundary || x.boundary) || '（缺）') + '</div></div>';
+    }
+    return '';
+  }
+  function auditBlock(c){
+    var a = c.audit || { flags: [], notes: [], pass: [], ok: true };
+    var flagHtml = '';
+    if (a.flags.length) {
+      flagHtml = '<div class="alert flag"><h4>机器预审发现 ' + a.flags.length + ' 个形式疑点（需人工判断是否修改）</h4><ul>' + a.flags.map(function(f){ return '<li><b>' + esc(f.label) + '</b>：' + esc(f.detail) + '</li>'; }).join('') + '</ul></div>';
+    }
+    var noteHtml = '';
+    if (a.notes.length) {
+      noteHtml = '<div class="alert note"><details' + (a.flags.length ? ' open' : '') + '><summary>机器注记 ' + a.notes.length + ' 条（不阻断审定）</summary><ul>' + a.notes.map(function(n){ return '<li>' + esc(n.label) + '</li>'; }).join('') + '</ul></details></div>';
+    }
+    var passRows = a.pass.map(function(p){ return '<tr><td><span class="audit-ok">✓</span></td><td>' + esc(p.label) + '</td><td></td></tr>'; }).join('');
+    var failRows = a.flags.map(function(f){ return '<tr><td><span class="audit-no">!</span></td><td>' + esc(f.label) + '</td><td>' + esc(f.detail) + '</td></tr>'; }).join('');
+    return flagHtml + noteHtml + '<details class="sub"' + (a.flags.length ? ' open' : '') + '><summary>机器预审明细：通过 ' + a.pass.length + ' 项 · 疑点 ' + a.flags.length + ' 项</summary><table class="audit-table"><tbody>' + flagHtmlRows(failRows) + passRows + '</tbody></table></details>';
+  }
+  function flagHtmlRows(html){ return html; }
+  function gatesBlock(rec){
+    var checked = GATE_KEYS.filter(function(k){ return rec.gates && rec.gates[k]; }).length;
+    var checks = GATES.map(function(g){
+      var on = rec.gates && rec.gates[g[0]] ? ' checked' : '';
+      return '<label class="gate"><input type="checkbox" data-gate="' + g[0] + '"' + on + '><span><b>' + esc(g[1]) + '</b>：<i>' + esc(g[2]) + '</i></span></label>';
+    }).join('');
+    return '<section class="gates" aria-label="审定八闸">' +
+      '<div class="gates-head"><h3>审定八闸 <span class="gates-count" id="gateCount">已勾 ' + checked + '/8</span></h3>' +
+      '<div class="gates-actions"><button type="button" id="btnPassAll" class="primary">八闸全过并判通过</button><button type="button" id="btnClearGates">清空八闸</button></div></div>' +
+      '<div class="gates-grid">' + checks + '</div></section>';
+  }
+  function reviewBlock(rec){
+    var v = rec.verdict || '';
+    var btns = VERDICTS.map(function(x){
+      var cls = x === '通过' ? 'pass' : x === '需修改' ? 'revise' : 'reject';
+      return '<button type="button" class="vbtn ' + cls + (v === x ? ' on' : '') + '" data-verdict="' + x + '">' + (x === '通过' ? '✓ 通过' : x === '需修改' ? '✎ 需修改' : '✕ 退回') + '</button>';
+    }).join('');
+    var needNote = (v === '需修改' || v === '退回') && !rec.note.trim();
+    return '<section class="review" aria-label="审阅结论">' +
+      '<div class="review-head"><h3>审阅结论</h3><span class="review-saved" id="savedText">' + (rec.updatedAt ? '最近保存：' + esc(fmtTime(rec.updatedAt)) : '尚未保存本卡结论') + '</span></div>' +
+      '<div class="verdicts" id="verdictButtons">' + btns + '</div>' +
+      '<div class="note-wrap"><textarea id="noteInput" class="' + (needNote ? 'warn' : '') + '" placeholder="修改意见（需修改/退回时写：哪一句错、应改成什么；通过时可留空）">' + esc(rec.note) + '</textarea>' +
+      '<p class="note-hint' + (needNote ? ' show' : '') + '" id="noteHint">需修改或退回时请写明哪一句错、应改成什么，否则无法回改。</p></div>' +
+      '<div class="review-foot"><span class="tip">自动保存到本机浏览器 · 可导出 JSON 交给主线回改</span><div class="btnrow"><button type="button" id="btnPrev2">← 上一张</button><button type="button" id="btnNext2" class="primary">下一张 →</button></div></div>' +
+      '</section>';
+  }
+  function renderCard(){
+    var box = document.getElementById('cardView');
+    if (!currentKey || !BY_KEY.has(currentKey)) {
+      box.innerHTML = '<div class="empty"><b>当前筛选下没有卡片</b>请更换学科 / 层级 / 状态筛选，或清空搜索词。</div>';
+      renderQueueBar();
+      return;
+    }
+    var c = BY_KEY.get(currentKey);
+    var rec = recOf(currentKey);
+    var a = c.audit || { flags: [], notes: [], pass: [], ok: true };
+    var autoBadge = a.flags.length
+      ? '<span class="badge b-auto-flag">机器预审：疑点 ' + a.flags.length + '</span>'
+      : '<span class="badge b-auto-ok">机器预审：' + a.pass.length + '/' + a.pass.length + ' 项通过</span>';
+    var srcStatus = c.card.reviewStatus || c.card.status || 'draft';
+    var html = '<div class="card-head"><div>' +
+      '<div class="card-badges"><span class="badge b-layer">' + esc(c.layerLabel) + '</span><span class="badge b-sub">' + esc(c.subject) + '</span><span class="badge b-origin">' + esc(c.origin) + '</span><span class="badge b-status-draft">源状态：' + esc(srcStatus) + '</span>' + autoBadge + '</div>' +
+      '<h2>' + esc(c.title) + '</h2><div class="cid">' + esc(c.key) + (c.n ? ' · 第 ' + c.n + ' 题' : '') + '</div></div>' +
+      verdictBadge(rec) +
+      '</div>' +
+      auditBlock(c) +
+      '<div class="two-col">' +
+      '<div class="block"><h3>三句判据：识别 / 判定 / 排除</h3>' + triBlock(c) + '</div>' +
+      '<div class="block"><h3>判定链</h3>' + logicRows(c) + '</div>' +
+      '</div>' +
+      '<div class="two-col">' +
+      '<div class="block"><h3>看到什么 · 先想什么 · 依据什么</h3>' + seeThinkBasis(c) + '</div>' +
+      layerSpecific(c) +
+      '</div>' +
+      '<div class="two-col">' +
+      '<div class="block"><h3>层级互指与来源</h3>' + linksBlock(c) + blockDetails('出处与来源字段', sourceBlock(c), false) + '</div>' +
+      '<div class="block"><h3>说明</h3><p>对应链路：' + esc(chainText(c)) + '</p><p>本卡在 <b>' + esc(c.origin) + '</b> 中为「' + esc(srcStatus) + '」。机器预审只查形式与互指，语义对错由审定八闸判定。</p><p>抽查建议：先读三句判据能否在真实题面前判对；再看边界是否排除邻近考法；最后核对依据/出处与工具权衡。</p></div>' +
+      '</div>' +
+      gatesBlock(rec) +
+      reviewBlock(rec);
+    box.innerHTML = html;
+    bindCardEvents(c);
+  }
+  function chainText(c){
+    if (c.layer === 'type') return '题型卡 → 真题卡（按题型挂接）';
+    if (c.layer === 'knowledge') return '考点考法卡 → 题型/复合考法（按考点归属与对比项）';
+    if (c.layer === 'composite') return '复合考法卡 → 真题卡（挂接 ' + ((c.card.questionIds || []).length) + ' 题）';
+    if (c.layer === 'question') return '真题卡 → 题型卡 ' + (c.card.typeCardId || '—') + ' + 复合卡 ' + ((c.card.compositeIds || []).join('、') || '—') + ' → 题目模型卡';
+    return '题目模型卡 → 真题卡 + 题型卡 + 复合卡 + 模型族';
+  }
+  function bindCardEvents(c){
+    var key = c.key;
+    document.querySelectorAll('[data-goto]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var target = b.dataset.goto;
+        if (!BY_KEY.has(target)) return;
+        if (!matchesView(BY_KEY.get(target))) {
+          view = { subject: BY_KEY.get(target).subject, layer: BY_KEY.get(target).layer, status: '全部', q: '', onlyFlagged: false };
+          syncFilterControls();
+          buildQueue();
+        }
+        currentKey = target;
+        renderChips();
+        renderProgress();
+        renderQueueBar();
+        renderCard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    document.querySelectorAll('#verdictButtons .vbtn').forEach(function(b){
+      b.addEventListener('click', function(){ setVerdict(b.dataset.verdict); });
+    });
+    var note = document.getElementById('noteInput');
+    note.addEventListener('input', function(){
+      var rec = recOf(key);
+      rec.note = note.value;
+      setRec(key, rec);
+      updateNoteState(rec);
+      document.getElementById('savedText').textContent = '最近保存：' + fmtTime(store[key].updatedAt);
+    });
+    document.querySelectorAll('[data-gate]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var rec = recOf(key);
+        rec.gates = rec.gates || {};
+        rec.gates[cb.dataset.gate] = cb.checked;
+        setRec(key, rec);
+        updateGateCount(rec);
+      });
+    });
+    var passAll = document.getElementById('btnPassAll');
+    if (passAll) passAll.addEventListener('click', function(){
+      var rec = recOf(key);
+      rec.gates = rec.gates || {};
+      GATE_KEYS.forEach(function(k){ rec.gates[k] = true; });
+      rec.verdict = '通过';
+      setRec(key, rec);
+      renderChips(); renderProgress(); renderQueueBar(); renderCard();
+      toast('八闸全过，已判「通过」');
+    });
+    var clearGates = document.getElementById('btnClearGates');
+    if (clearGates) clearGates.addEventListener('click', function(){
+      var rec = recOf(key);
+      rec.gates = {};
+      setRec(key, rec);
+      renderCard();
+      toast('已清空本卡八闸勾选');
+    });
+    ['btnPrev2'].forEach(function(id){ var b = document.getElementById(id); if (b) b.addEventListener('click', function(){ goStep(-1); }); });
+    ['btnNext2'].forEach(function(id){ var b = document.getElementById(id); if (b) b.addEventListener('click', function(){ goStep(1); }); });
+  }
+  function updateGateCount(rec){
+    var checked = GATE_KEYS.filter(function(k){ return rec.gates && rec.gates[k]; }).length;
+    var el = document.getElementById('gateCount');
+    if (el) el.textContent = '已勾 ' + checked + '/8';
+  }
+  function updateNoteState(rec){
+    var v = rec.verdict || '';
+    var need = (v === '需修改' || v === '退回') && !rec.note.trim();
+    var note = document.getElementById('noteInput');
+    var hint = document.getElementById('noteHint');
+    if (note) note.classList.toggle('warn', need);
+    if (hint) hint.classList.toggle('show', need);
+  }
+  function setVerdict(v){
+    var rec = recOf(currentKey);
+    rec.verdict = v;
+    setRec(currentKey, rec);
+    renderChips();
+    renderProgress();
+    renderQueueBar();
+    renderCard();
+    if ((v === '需修改' || v === '退回') && !rec.note.trim()) {
+      toast('已判「' + v + '」，请在意见框写明哪一句错、应改成什么', true);
+      var n = document.getElementById('noteInput');
+      if (n) n.focus();
+    } else {
+      toast('已保存：' + v);
+    }
+  }
+  function goStep(dir){
+    if (!queueKeys.length) return;
+    var idx = queueKeys.indexOf(currentKey);
+    var nextKey;
+    if (idx < 0) nextKey = dir > 0 ? queueKeys[0] : queueKeys[queueKeys.length - 1];
+    else {
+      nextKey = queueKeys[idx + dir];
+      if (!nextKey) nextKey = dir > 0 ? queueKeys[0] : queueKeys[queueKeys.length - 1];
+    }
+    currentKey = nextKey;
+    buildQueue();
+    if (!queueKeys.includes(currentKey)) {
+      if (queueKeys.length) currentKey = dir > 0 ? queueKeys[0] : queueKeys[queueKeys.length - 1];
+    }
+    renderChips(); renderProgress(); renderQueueBar(); renderCard();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function selectKey(key){
+    if (!BY_KEY.has(key)) return false;
+    currentKey = key;
+    buildQueue();
+    if (!queueKeys.includes(key)) {
+      view = { subject: '全部', layer: '全部', status: '全部', q: '', onlyFlagged: false };
+      syncFilterControls();
+      buildQueue();
+    }
+    renderChips(); renderProgress(); renderQueueBar(); renderCard();
+    return true;
+  }
+  function syncFilterControls(){
+    document.getElementById('statusFilter').value = view.status;
+    document.getElementById('onlyFlagged').checked = view.onlyFlagged;
+    document.getElementById('search').value = view.q;
+  }
+  function buildExport(){
+    var rows = CARDS.map(function(c){
+      var r = recOf(c.key);
+      return {
+        key: c.key, id: c.id, layer: c.layer, layerLabel: c.layerLabel, subject: c.subject, name: c.title,
+        verdict: r.verdict || '', note: r.note || '', gates: r.gates || {}, updatedAt: r.updatedAt || '',
+        noteMissing: (r.verdict === '需修改' || r.verdict === '退回') && !r.note.trim(),
+        autoFlagged: Boolean(c.audit && c.audit.flags && c.audit.flags.length)
+      };
+    });
+    return {
+      schema: RECORD_SCHEMA,
+      exportedAt: new Date().toISOString(),
+      source: { judgment: DATA.meta.sourceHashes.judgment, physics: DATA.meta.sourceHashes.physics, models: DATA.meta.sourceHashes.models },
+      total: CARDS.length,
+      summary: allStats(),
+      rows: rows
+    };
+  }
+  function importPayload(payload){
+    if (!payload || payload.schema !== RECORD_SCHEMA || !Array.isArray(payload.rows)) throw new Error('不是 v30 审定记录 JSON（需 schema=' + RECORD_SCHEMA + ' 且含 rows）');
+    var next = {};
+    payload.rows.forEach(function(row){
+      if (!row || !BY_KEY.has(row.key)) return;
+      var gates = {};
+      GATE_KEYS.forEach(function(k){ if (row.gates && row.gates[k]) gates[k] = true; });
+      next[row.key] = { verdict: VERDICTS.includes(row.verdict) ? row.verdict : '', note: String(row.note || ''), gates: gates, updatedAt: row.updatedAt || new Date().toISOString() };
+    });
+    store = next;
+    persist();
+    renderChips(); renderProgress(); renderQueueBar(); renderCard();
+    return Object.keys(next).length;
+  }
+  function clearAll(){
+    if (!confirm('清空本机所有审定记录？此操作不可恢复，建议先导出 JSON。')) return;
+    store = {};
+    persist();
+    renderChips(); renderProgress(); renderQueueBar(); renderCard();
+    toast('已清空本机审定记录');
+  }
+  function download(name, content, mime){
+    var blob = new Blob([content], { type: mime || 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function stamp(){
+    var d = new Date();
+    function p(n){ return String(n).padStart(2, '0'); }
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+  function exportMd(){
+    var s = allStats();
+    var lines = [];
+    lines.push('# P-209 判断卡逐条审定简报（v30 工作台本机导出版）');
+    lines.push('');
+    lines.push('- 导出时间：' + new Date().toLocaleString('zh-CN', { hour12: false }));
+    lines.push('- 数据源：判断逻辑库 v2.1 `' + DATA.meta.sourceHashes.judgment.slice(0, 12) + '`、物理 15 题 `' + DATA.meta.sourceHashes.physics.slice(0, 12) + '`、统一模型层 `' + DATA.meta.sourceHashes.models.slice(0, 12) + '`');
+    lines.push('- 进度：已审 ' + s.reviewed + ' / ' + s.total + '；通过 ' + s.pass + '；需修改 ' + s.revise + '；退回 ' + s.reject + '；待审 ' + s.unreviewed + '；需补意见 ' + s.missingNote + '；机器疑点 ' + s.flagged);
+    lines.push('');
+    lines.push('## 分科进度');
+    lines.push('| 学科 | 已审 / 总数 |');
+    lines.push('| --- | --- |');
+    SUBJECTS.slice(1).forEach(function(x){ lines.push('| ' + x + ' | ' + s.bySubject[x].reviewed + ' / ' + s.bySubject[x].total + ' |'); });
+    lines.push('');
+    lines.push('## 分层进度');
+    lines.push('| 层级 | 已审 / 总数 |');
+    lines.push('| --- | --- |');
+    LAYERS.forEach(function(x){ lines.push('| ' + LAYER_NAMES[x] + ' | ' + s.byLayer[x].reviewed + ' / ' + s.byLayer[x].total + ' |'); });
+    lines.push('');
+    var flagged = CARDS.filter(function(c){ return c.audit && c.audit.flags && c.audit.flags.length; });
+    lines.push('## 机器疑点（' + flagged.length + '）');
+    flagged.forEach(function(c){ lines.push('- `' + c.key + '` ' + c.title + '：' + c.audit.flags.map(function(f){ return f.label + '（' + f.detail + '）'; }).join('；')); });
+    lines.push('');
+    lines.push('## 需修改（' + s.revise + '）');
+    CARDS.forEach(function(c){
+      var r = recOf(c.key);
+      if (r.verdict === '需修改') lines.push('- `' + c.key + '` ' + c.title + '：' + (r.note.trim() || '（未写意见）'));
+    });
+    lines.push('');
+    lines.push('## 退回（' + s.reject + '）');
+    CARDS.forEach(function(c){
+      var r = recOf(c.key);
+      if (r.verdict === '退回') lines.push('- `' + c.key + '` ' + c.title + '：' + (r.note.trim() || '（未写意见）'));
+    });
+    lines.push('');
+    return lines.join('\n') + '\n';
+  }
+  function init(){
+    store = loadStore();
+    document.getElementById('statusFilter').addEventListener('change', function(e){ view.status = e.target.value; rebuildForFilter(); });
+    document.getElementById('onlyFlagged').addEventListener('change', function(e){ view.onlyFlagged = e.target.checked; rebuildForFilter(); });
+    var searchTimer = null;
+    document.getElementById('search').addEventListener('input', function(e){
+      clearTimeout(searchTimer);
+      var val = e.target.value;
+      searchTimer = setTimeout(function(){ view.q = val; rebuildForFilter(); }, 120);
+    });
+    document.getElementById('btnPrev').addEventListener('click', function(){ goStep(-1); });
+    document.getElementById('btnNext').addEventListener('click', function(){ goStep(1); });
+    document.getElementById('btnRandom').addEventListener('click', function(){
+      var pend = CARDS.filter(function(c){ return matchesBase(c) && !(recOf(c.key).verdict || ''); });
+      if (!pend.length) { toast('当前筛选下没有待审卡片'); return; }
+      var pick = pend[Math.floor(Math.random() * pend.length)];
+      selectKey(pick.key);
+      toast('随机跳到待审：' + pick.title);
+    });
+    document.getElementById('btnExport').addEventListener('click', function(){
+      download('p209-判断卡审定记录-' + stamp() + '.json', JSON.stringify(buildExport(), null, 2), 'application/json');
+      toast('已导出审定记录 JSON');
+    });
+    document.getElementById('btnExportMd').addEventListener('click', function(){
+      download('p209-判断卡审定简报-' + stamp() + '.md', exportMd(), 'text/markdown');
+      toast('已导出审定简报 MD');
+    });
+    document.getElementById('btnImport').addEventListener('click', function(){ document.getElementById('importFile').click(); });
+    document.getElementById('importFile').addEventListener('change', function(e){
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        try {
+          var payload = JSON.parse(String(reader.result || ''));
+          if (!confirm('导入将覆盖本机现有审定记录，继续？')) return;
+          var n = importPayload(payload);
+          toast('已导入 ' + n + ' 张卡的审定记录');
+        } catch (err) { toast('导入失败：' + err.message, true); }
+        e.target.value = '';
+      };
+      reader.readAsText(f, 'utf-8');
+    });
+    document.getElementById('btnClear').addEventListener('click', clearAll);
+    document.addEventListener('keydown', function(e){
+      var tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); goStep(1); }
+      else if (e.key === '1') { e.preventDefault(); setVerdict('通过'); }
+      else if (e.key === '2') { e.preventDefault(); setVerdict('需修改'); }
+      else if (e.key === '3') { e.preventDefault(); setVerdict('退回'); }
+      else if (e.key === '/') { e.preventDefault(); document.getElementById('search').focus(); }
+    });
+    rebuildForFilter();
+  }
+  window.__P209_REVIEW__ = {
+    ready: true,
+    total: function(){ return CARDS.length; },
+    stats: function(){ return allStats(); },
+    current: function(){ return currentKey; },
+    currentCard: function(){ return currentKey ? BY_KEY.get(currentKey) : null; },
+    queueLength: function(){ return queueKeys.length; },
+    filters: function(){ return Object.assign({}, view); },
+    setFilter: function(patch){ Object.assign(view, patch || {}); syncFilterControls(); rebuildForFilter(); return Object.assign({}, view); },
+    openByKey: function(key){
+      if (!BY_KEY.has(key)) return false;
+      view = { subject: '全部', layer: '全部', status: '全部', q: '', onlyFlagged: false };
+      syncFilterControls();
+      return selectKey(key);
+    },
+    setVerdict: function(v, note){
+      if (!currentKey) return false;
+      var rec = recOf(currentKey);
+      if (v !== undefined) rec.verdict = v;
+      if (note !== undefined) rec.note = String(note);
+      setRec(currentKey, rec);
+      renderChips(); renderProgress(); renderQueueBar(); renderCard();
+      return recOf(currentKey);
+    },
+    setGates: function(gates){
+      if (!currentKey) return false;
+      var rec = recOf(currentKey);
+      rec.gates = {};
+      GATE_KEYS.forEach(function(k){ if (gates && gates[k]) rec.gates[k] = true; });
+      setRec(currentKey, rec);
+      renderCard();
+      return recOf(currentKey);
+    },
+    step: function(dir){ goStep(dir); return currentKey; },
+    exportPayload: buildExport,
+    importPayload: function(payload){ return importPayload(payload); },
+    clearAll: function(){ store = {}; persist(); renderChips(); renderProgress(); renderQueueBar(); renderCard(); return true; },
+    renderMd: exportMd,
+    schema: RECORD_SCHEMA
+  };
+  init();
+})();
+</script>
+</body>
+</html>

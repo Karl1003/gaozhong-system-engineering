@@ -1,0 +1,226 @@
+{
+  "schema": "p209/judgment-audit-workbench/verify-report/v1",
+  "checkedAt": "2026-12-31",
+  "passed": 38,
+  "total": 38,
+  "failed": 0,
+  "data": {
+    "total": 1234,
+    "htmlSha256": "70a3b2e4da6361ecb747269c63cc0d8175640618bddf3c4e259ee5acde66abdf",
+    "ledgerSha256": "c61bd8bb710804de89f2f83f342fc68e2fcc5c44d3ce9cee2bb187f96cb5935c"
+  },
+  "screenshots": [
+    {
+      "file": "evidence/01-首卡总览.png",
+      "bytes": 211325
+    },
+    {
+      "file": "evidence/02-机器疑点-物理复合.png",
+      "bytes": 151502
+    },
+    {
+      "file": "evidence/03-八闸全过通过.png",
+      "bytes": 228071
+    },
+    {
+      "file": "evidence/04-需修改填写意见.png",
+      "bytes": 190008
+    },
+    {
+      "file": "evidence/05-真题四工具与关联.png",
+      "bytes": 174170
+    }
+  ],
+  "checks": [
+    {
+      "name": "构建报告 ok=true 且 23 项构建检查全绿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "规模：1234 张 = 题型30 + 考点825 + 复合51 + 真题164 + 模型164",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分科：语文103 数学128 英语215 物理404 化学66 生物312 未分科6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "机器预审：7 张硬疑点均为物理复合卡缺 criterion/boundary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "机器注记：check 语义 825 / 绝对化措辞 53 / keyStep 缺失 13",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "三次源数据 SHA 锁定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "连续两次构建逐字节同哈希（确定性）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "磁盘产物与当前构建一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "离线单文件：无 http(s):// / fetch() / XMLHttpRequest / @import",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HTML 内联数据：payload 赋值与工作台 API",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HTML 体积 > 7MB（1234 张全量内联）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "账本 schema/total 与报告一致且 7 条疑点落账",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1234 张三句判据与逻辑链结构全量入账",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首屏就绪：标题/总量 1234/队列 1234/首卡为排序第一张",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首卡渲染：三句判据 + 八闸 + 三结论按钮 + 看到/先想/依据",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "初始进度：已审 0/1234，pills 含机器疑点 7",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "物理复合筛选 7 张，CP-WL-01 标出机器疑点 criterion、boundary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "只看机器疑点：队列 7 张且当前卡有硬疑点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "搜索：命中英语考点卡 P206-EXAM-0800 且队列收敛",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "考点卡显示 logic.check 语义提醒与「易错/提醒」标签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "单闸勾选：计数 1/8 且本机即时保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "八闸全过→判通过：状态/8 闸/保存时间/localStorage 同步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新后本机记录保留：已审 1 / 通过 1 / 待审 1233",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新后重开该卡：通过徽章与 8 闸勾选恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "需修改但无意见：提示出现、计 1 条缺意见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "需补意见筛选：只出 1 张未写意见的需修改卡",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "填写意见后缺意见清零且落盘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "退回无意见计缺意见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "退回意见补齐后缺意见清零",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "真题卡渲染 4 工具（1 正 3 错）+ 可跳转层级关联",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "点击关联按钮可跳到题型/复合卡",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "快捷键 → 翻到下一张",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导出 JSON：schema/1234 行/已审 3（通过1 需修改1 退回1）/无缺意见/八闸与意见齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导出 Markdown 简报：含机器疑点 7、需修改 1、退回 1 与 CP-WL-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "清空后导入回环：已审 3 / 通过1 需修改1 退回1 / 无缺意见恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行态 0 页面异常 / 0 控制台 error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行态 0 远程请求（离线）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "证据截图 5 张落盘",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

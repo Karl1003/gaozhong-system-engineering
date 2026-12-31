@@ -1,0 +1,349 @@
+{
+  "schema": "p209/exam-judgment-library/runtime-evidence/v2.1",
+  "checkedAt": "2026-12-31T05:13:40.380Z",
+  "html": {
+    "path": "index.html",
+    "bytes": 5551869,
+    "sha256": "60a0a3f5b9584a7b60e666d8a9b87677d155c38cb693822e56ed17776cf20e27"
+  },
+  "data": {
+    "path": "data/应试判断逻辑库.json",
+    "bytes": 6219641,
+    "sha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+  },
+  "stats": {
+    "knowledgeCards": 825,
+    "typeCards": 30,
+    "compositeCards": 48,
+    "questionCards": 149,
+    "physicsIndexed": 14,
+    "compositeLinkedQuestions": 92,
+    "compositeCoveragePct": 61.7,
+    "typeQuestionCoveragePct": 100,
+    "knowledgeWithContrasts": 825,
+    "knowledgeContrastPairs": 935,
+    "knowledgeContrastMulti": 110,
+    "questionToolChoiceTotal": 596,
+    "questionWithToolExclusions": 149,
+    "typeWithSentenceParts": 30,
+    "compositeWithSentenceParts": 48,
+    "judgmentCoverage": {
+      "totalCards": 1052,
+      "withSentenceParts": 1052,
+      "withLogic": 1052,
+      "layers": {
+        "type": {
+          "total": 30,
+          "sentenceParts": 30,
+          "logic": 30
+        },
+        "knowledge": {
+          "total": 825,
+          "sentenceParts": 825,
+          "logic": 825
+        },
+        "composite": {
+          "total": 48,
+          "sentenceParts": 48,
+          "logic": 48
+        },
+        "question": {
+          "total": 149,
+          "sentenceParts": 149,
+          "logic": 149
+        }
+      }
+    },
+    "knowledgeMissing": {
+      "angles": 0,
+      "steps": 0,
+      "pitfalls": 0,
+      "gate": 0,
+      "keyStep": 13,
+      "boundary": 0,
+      "contrast": 0
+    },
+    "knowledgeBySubject": {
+      "数学": 76,
+      "化学": 15,
+      "生物": 251,
+      "语文": 46,
+      "英语": 68,
+      "物理": 363,
+      "未分科": 6
+    },
+    "bySubject": {
+      "数学": {
+        "knowledgeCards": 76,
+        "typeCards": 4,
+        "compositeCards": 10,
+        "questionCards": 19,
+        "compositeLinkedQuestions": 10,
+        "physicsIndexed": 0
+      },
+      "化学": {
+        "knowledgeCards": 15,
+        "typeCards": 5,
+        "compositeCards": 8,
+        "questionCards": 19,
+        "compositeLinkedQuestions": 8,
+        "physicsIndexed": 0
+      },
+      "生物": {
+        "knowledgeCards": 251,
+        "typeCards": 3,
+        "compositeCards": 14,
+        "questionCards": 22,
+        "compositeLinkedQuestions": 14,
+        "physicsIndexed": 0
+      },
+      "英语": {
+        "knowledgeCards": 68,
+        "typeCards": 7,
+        "compositeCards": 6,
+        "questionCards": 67,
+        "compositeLinkedQuestions": 39,
+        "physicsIndexed": 0
+      },
+      "语文": {
+        "knowledgeCards": 46,
+        "typeCards": 7,
+        "compositeCards": 6,
+        "questionCards": 22,
+        "compositeLinkedQuestions": 21,
+        "physicsIndexed": 0
+      },
+      "物理": {
+        "knowledgeCards": 363,
+        "typeCards": 4,
+        "compositeCards": 4,
+        "questionCards": 0,
+        "compositeLinkedQuestions": 0,
+        "physicsIndexed": 14
+      },
+      "未分科": {
+        "knowledgeCards": 6,
+        "typeCards": 0,
+        "compositeCards": 0,
+        "questionCards": 0,
+        "compositeLinkedQuestions": 0,
+        "physicsIndexed": 0
+      }
+    }
+  },
+  "pageTitle": "应试判断逻辑库 v2.1 · P-209",
+  "netRequests": [
+    "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v19-%E5%BA%94%E8%AF%95%E5%88%A4%E6%96%AD%E9%80%BB%E8%BE%91%E5%BA%93-v2.1/index.html"
+  ],
+  "remoteReqCount": 0,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "shots": [
+    {
+      "file": "evidence/01-总纲.png",
+      "bytes": 326273
+    },
+    {
+      "file": "evidence/02-题型卡.png",
+      "bytes": 371871
+    },
+    {
+      "file": "evidence/03-考点考法.png",
+      "bytes": 377917
+    },
+    {
+      "file": "evidence/06-搜索筛选.png",
+      "bytes": 321961
+    },
+    {
+      "file": "evidence/04-复合考法.png",
+      "bytes": 362539
+    },
+    {
+      "file": "evidence/05-真题判断卡.png",
+      "bytes": 343543
+    }
+  ],
+  "assertions": [
+    {
+      "name": "构建报告 ok=true 且 31 项检查全绿",
+      "ok": true,
+      "detail": "{\"knowledge825\":true,\"knowledgeAllHaveAngles\":true,\"knowledgeAllHaveSteps\":true,\"knowledgeAllHaveBasis\":true,\"knowledgeAllHaveBoundary\":true,\"knowledgeAllHavePitfalls\":true,\"stepsSupplementUsed13\":true,\"typeCards30\":true,\"typeCardsAllUsed\":true,\"question149\":true,\"questionAllMapped\":true,\"questionAllHaveJudgmentFields\":true,\"compositeAllLinked\":true,\"compositeQuestionIdsValid\":true,\"compositePhysicsRefsValid\":true,\"physics14Indexed\":true,\"physicsAllMapped\":true,\"typeCountsMatchCards\":true,\"knowledgeAllHaveContrasts\":true,\"knowledgeAllHaveSentenceParts\":true,\"knowledgeSeeAtMost3\":true,\"knowledgeAllHaveLogic\":true,\"questionAllHaveToolChoices\":true,\"questionAllHaveExclusions\":true,\"questionAllHaveSentenceParts\":true,\"questionAllHaveLogic\":true,\"typeAllHaveSentenceParts\":true,\"typeAllHaveLogic\":true,\"compositeAllHaveSentenceParts\":true,\"compositeAllHaveLogic\":true,\"judgmentCoverageComplete\":true}"
+    },
+    {
+      "name": "数据计数：825 考法 / 30 题型 / 48 复合 / 149 真题 / 14 物理索引",
+      "ok": true,
+      "detail": "{\"knowledgeCards\":825,\"typeCards\":30,\"compositeCards\":48,\"questionCards\":149,\"physicsIndexed\":14,\"compositeLinkedQuestions\":92,\"compositeCoveragePct\":61.7,\"typeQuestionCoveragePct\":100,\"knowledgeWithContrasts\":825,\"knowledgeContrastPairs\":935,\"knowledgeContrastMulti\":110,\"questionToolChoiceTotal\":596,\"questionWithToolExclusions\":149,\"typeWithSentenceParts\":30,\"compositeWithSentenceParts\":48,\"judgmentCoverage\":{\"totalCards\":1052,\"withSentenceParts\":1052,\"withLogic\":1052,\"layers\":{\"type\":{\"total\":30,\"sentenceParts\":30,\"logic\":30},\"knowledge\":{\"total\":825,\"sentenceParts\":825,\"logic\":825},\"composite\":{\"total\":48,\"sentenceParts\":48,\"logic\":48},\"question\":{\"total\":149,\"sentenceParts\":149,\"logic\":149}}},\"knowledgeMissing\":{\"angles\":0,\"steps\":0,\"pitfalls\":0,\"gate\":0,\"keyStep\":13,\"boundary\":0,\"contrast\":0},\"knowledgeBySubject\":{\"数学\":76,\"化学\":15,\"生物\":251,\"语文\":46,\"英语\":68,\"物理\":363,\"未分科\":6},\"bySubject\":{\"数学\":{\"knowledgeCards\":76,\"typeCards\":4,\"compositeCards\":10,\"questionCards\":19,\"compositeLinkedQuestions\":10,\"physicsIndexed\":0},\"化学\":{\"knowledgeCards\":15,\"typeCards\":5,\"compositeCards\":8,\"questionCards\":19,\"compositeLinkedQuestions\":8,\"physicsIndexed\":0},\"生物\":{\"knowledgeCards\":251,\"typeCards\":3,\"compositeCards\":14,\"questionCards\":22,\"compositeLinkedQuestions\":14,\"physicsIndexed\":0},\"英语\":{\"knowledgeCards\":68,\"typeCards\":7,\"compositeCards\":6,\"questionCards\":67,\"compositeLinkedQuestions\":39,\"physicsIndexed\":0},\"语文\":{\"knowledgeCards\":46,\"typeCards\":7,\"compositeCards\":6,\"questionCards\":22,\"compositeLinkedQuestions\":21,\"physicsIndexed\":0},\"物理\":{\"knowledgeCards\":363,\"typeCards\":4,\"compositeCards\":4,\"questionCards\":0,\"compositeLinkedQuestions\":0,\"physicsIndexed\":14},\"未分科\":{\"knowledgeCards\":6,\"typeCards\":0,\"compositeCards\":0,\"questionCards\":0,\"compositeLinkedQuestions\":0,\"physicsIndexed\":0}}}"
+    },
+    {
+      "name": "v2.1 判断链四层全覆盖：1052/1052 张三句判据 + 判定链",
+      "ok": true,
+      "detail": "{\"totalCards\":1052,\"withSentenceParts\":1052,\"withLogic\":1052,\"layers\":{\"type\":{\"total\":30,\"sentenceParts\":30,\"logic\":30},\"knowledge\":{\"total\":825,\"sentenceParts\":825,\"logic\":825},\"composite\":{\"total\":48,\"sentenceParts\":48,\"logic\":48},\"question\":{\"total\":149,\"sentenceParts\":149,\"logic\":149}}}"
+    },
+    {
+      "name": "v2 判断链覆盖：825/825 有对比边界，149/149 有工具排除",
+      "ok": true,
+      "detail": "{\"kc\":825,\"pairs\":935,\"multi\":110,\"qex\":149,\"qtc\":596}"
+    },
+    {
+      "name": "825 考法卡四要素齐全（看到/先想/依据/边界）",
+      "ok": true,
+      "detail": "{\"angles\":0,\"steps\":0,\"pitfalls\":0,\"gate\":0,\"keyStep\":13,\"boundary\":0,\"contrast\":0}"
+    },
+    {
+      "name": "825 考法卡三句判据与判定链齐全",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "149 题级卡四要素齐全（看到/先想/依据/作答形态）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "149 题级卡四工具/三错项/三句判据齐全",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "复合卡覆盖 92/149 真题（引擎按题号映射）",
+      "ok": true,
+      "detail": "{\"knowledgeCards\":825,\"typeCards\":30,\"compositeCards\":48,\"questionCards\":149,\"physicsIndexed\":14,\"compositeLinkedQuestions\":92,\"compositeCoveragePct\":61.7,\"typeQuestionCoveragePct\":100,\"knowledgeWithContrasts\":825,\"knowledgeContrastPairs\":935,\"knowledgeContrastMulti\":110,\"questionToolChoiceTotal\":596,\"questionWithToolExclusions\":149,\"typeWithSentenceParts\":30,\"compositeWithSentenceParts\":48,\"judgmentCoverage\":{\"totalCards\":1052,\"withSentenceParts\":1052,\"withLogic\":1052,\"layers\":{\"type\":{\"total\":30,\"sentenceParts\":30,\"logic\":30},\"knowledge\":{\"total\":825,\"sentenceParts\":825,\"logic\":825},\"composite\":{\"total\":48,\"sentenceParts\":48,\"logic\":48},\"question\":{\"total\":149,\"sentenceParts\":149,\"logic\":149}}},\"knowledgeMissing\":{\"angles\":0,\"steps\":0,\"pitfalls\":0,\"gate\":0,\"keyStep\":13,\"boundary\":0,\"contrast\":0},\"knowledgeBySubject\":{\"数学\":76,\"化学\":15,\"生物\":251,\"语文\":46,\"英语\":68,\"物理\":363,\"未分科\":6},\"bySubject\":{\"数学\":{\"knowledgeCards\":76,\"typeCards\":4,\"compositeCards\":10,\"questionCards\":19,\"compositeLinkedQuestions\":10,\"physicsIndexed\":0},\"化学\":{\"knowledgeCards\":15,\"typeCards\":5,\"compositeCards\":8,\"questionCards\":19,\"compositeLinkedQuestions\":8,\"physicsIndexed\":0},\"生物\":{\"knowledgeCards\":251,\"typeCards\":3,\"compositeCards\":14,\"questionCards\":22,\"compositeLinkedQuestions\":14,\"physicsIndexed\":0},\"英语\":{\"knowledgeCards\":68,\"typeCards\":7,\"compositeCards\":6,\"questionCards\":67,\"compositeLinkedQuestions\":39,\"physicsIndexed\":0},\"语文\":{\"knowledgeCards\":46,\"typeCards\":7,\"compositeCards\":6,\"questionCards\":22,\"compositeLinkedQuestions\":21,\"physicsIndexed\":0},\"物理\":{\"knowledgeCards\":363,\"typeCards\":4,\"compositeCards\":4,\"questionCards\":0,\"compositeLinkedQuestions\":0,\"physicsIndexed\":14},\"未分科\":{\"knowledgeCards\":6,\"typeCards\":0,\"compositeCards\":0,\"questionCards\":0,\"compositeLinkedQuestions\":0,\"physicsIndexed\":0}}}"
+    },
+    {
+      "name": "离线约束：HTML 无 http(s):// / fetch( / XMLHttpRequest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "单文件内联数据：含 window.__examLogic 与 DATA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HTML 体积 > 4MB（数据内联）",
+      "ok": true,
+      "detail": "{\"bytes\":5551869}"
+    },
+    {
+      "name": "页面标题与数据同源（v2.1 / 825/30/48/149/14/92）",
+      "ok": true,
+      "detail": "{\"title\":\"应试判断逻辑库 v2.1 · P-209\",\"stats\":{\"knowledgeCards\":825,\"typeCards\":30,\"compositeCards\":48,\"questionCards\":149,\"physicsIndexed\":14,\"compositeLinkedQuestions\":92,\"compositeCoveragePct\":61.7,\"typeQuestionCoveragePct\":100,\"knowledgeWithContrasts\":825,\"knowledgeContrastPairs\":935,\"knowledgeContrastMulti\":110,\"questionToolChoiceTotal\":596,\"questionWithToolExclusions\":149,\"typeWithSentenceParts\":30,\"compositeWithSentenceParts\":48,\"judgmentCoverage\":{\"totalCards\":1052,\"withSentenceParts\":1052,\"withLogic\":1052,\"layers\":{\"type\":{\"total\":30,\"sentenceParts\":30,\"logic\":30},\"knowledge\":{\"total\":825,\"sentenceParts\":825,\"logic\":825},\"composite\":{\"total\":48,\"sentenceParts\":48,\"logic\":48},\"question\":{\"total\":149,\"sentenceParts\":149,\"logic\":149}}},\"knowledgeMissing\":{\"angles\":0,\"steps\":0,\"pitfalls\":0,\"gate\":0,\"keyStep\":13,\"boundary\":0,\"contrast\":0},\"knowledgeBySubject\":{\"数学\":76,\"化学\":15,\"生物\":251,\"语文\":46,\"英语\":68,\"物理\":363,\"未分科\":6},\"bySubject\":{\"数学\":{\"knowledgeCards\":76,\"typeCards\":4,\"compositeCards\":10,\"questionCards\":19,\"compositeLinkedQuestions\":10,\"physicsIndexed\":0},\"化学\":{\"knowledgeCards\":15,\"typeCards\":5,\"compositeCards\":8,\"questionCards\":19,\"compositeLinkedQuestions\":8,\"physicsIndexed\":0},\"生物\":{\"knowledgeCards\":251,\"typeCards\":3,\"compositeCards\":14,\"questionCards\":22,\"compositeLinkedQuestions\":14,\"physicsIndexed\":0},\"英语\":{\"knowledgeCards\":68,\"typeCards\":7,\"compositeCards\":6,\"questionCards\":67,\"compositeLinkedQuestions\":39,\"physicsIndexed\":0},\"语文\":{\"knowledgeCards\":46,\"typeCards\":7,\"compositeCards\":6,\"questionCards\":22,\"compositeLinkedQuestions\":21,\"physicsIndexed\":0},\"物理\":{\"knowledgeCards\":363,\"typeCards\":4,\"compositeCards\":4,\"questionCards\":0,\"compositeLinkedQuestions\":0,\"physicsIndexed\":14},\"未分科\":{\"knowledgeCards\":6,\"typeCards\":0,\"compositeCards\":0,\"questionCards\":0,\"compositeLinkedQuestions\":0,\"physicsIndexed\":0}}}}"
+    },
+    {
+      "name": "总纲页五页签 + 四层 + 四句模板 + 八环节 + 五步 + 四错因",
+      "ok": true,
+      "detail": "{\"title\":\"应试判断逻辑库 v2.1 · P-209\",\"stats\":{\"knowledgeCards\":825,\"typeCards\":30,\"compositeCards\":48,\"questionCards\":149,\"physicsIndexed\":14,\"compositeLinkedQuestions\":92,\"compositeCoveragePct\":61.7,\"typeQuestionCoveragePct\":100,\"knowledgeWithContrasts\":825,\"knowledgeContrastPairs\":935,\"knowledgeContrastMulti\":110,\"questionToolChoiceTotal\":596,\"questionWithToolExclusions\":149,\"typeWithSentenceParts\":30,\"compositeWithSentenceParts\":48,\"judgmentCoverage\":{\"totalCards\":1052,\"withSentenceParts\":1052,\"withLogic\":1052,\"layers\":{\"type\":{\"total\":30,\"sentenceParts\":30,\"logic\":30},\"knowledge\":{\"total\":825,\"sentenceParts\":825,\"logic\":825},\"composite\":{\"total\":48,\"sentenceParts\":48,\"logic\":48},\"question\":{\"total\":149,\"sentenceParts\":149,\"logic\":149}}},\"knowledgeMissing\":{\"angles\":0,\"steps\":0,\"pitfalls\":0,\"gate\":0,\"keyStep\":13,\"boundary\":0,\"contrast\":0},\"knowledgeBySubject\":{\"数学\":76,\"化学\":15,\"生物\":251,\"语文\":46,\"英语\":68,\"物理\":363,\"未分科\":6},\"bySubject\":{\"数学\":{\"knowledgeCards\":76,\"typeCards\":4,\"compositeCards\":10,\"questionCards\":19,\"compositeLinkedQuestions\":10,\"physicsIndexed\":0},\"化学\":{\"knowledgeCards\":15,\"typeCards\":5,\"compositeCards\":8,\"questionCards\":19,\"compositeLinkedQuestions\":8,\"physicsIndexed\":0},\"生物\":{\"knowledgeCards\":251,\"typeCards\":3,\"compositeCards\":14,\"questionCards\":22,\"compositeLinkedQuestions\":14,\"physicsIndexed\":0},\"英语\":{\"knowledgeCards\":68,\"typeCards\":7,\"compositeCards\":6,\"questionCards\":67,\"compositeLinkedQuestions\":39,\"physicsIndexed\":0},\"语文\":{\"knowledgeCards\":46,\"typeCards\":7,\"compositeCards\":6,\"questionCards\":22,\"compositeLinkedQuestions\":21,\"physicsIndexed\":0},\"物理\":{\"knowledgeCards\":363,\"typeCards\":4,\"compositeCards\":4,\"questionCards\":0,\"compositeLinkedQuestions\":0,\"physicsIndexed\":14},\"未分科\":{\"knowledgeCards\":6,\"typeCards\":0,\"compositeCards\":0,\"questionCards\":0,\"compositeLinkedQuestions\":0,\"physicsIndexed\":0}}},\"tabs\":5,\"layers\":4,\"tpls\":4,\"checks\":8,\"se\":5,\"usage\":4,\"failures\":4,\"guidePanel\":7,\"bodyText\":4020}"
+    },
+    {
+      "name": "总纲含关键口径：v2.1 四层 1052 张 / 识别句判定句排除句 / 判据失守 / 模型提出逻辑验收 / 待核",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "页头标注 v19 / v2.1，不带旧版 v18 / v2.0",
+      "ok": true,
+      "detail": "守中致通 · P-209 应试专项 · 隔离试跑 v19 · 判断逻辑库 v2.1"
+    },
+    {
+      "name": "题型卡页渲染 30 张且首卡为数学 QT-SX-CHOICE",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "题型卡含“识别句/判定句/排除句/判断依据/动作链”五块",
+      "ok": true,
+      "detail": "{\"hasSee\":true,\"hasThink\":true,\"hasBasis\":true,\"hasWarn\":true,\"hasJudge\":true,\"hasSentence\":true}"
+    },
+    {
+      "name": "物理题型卡 4 张且标注待核结构",
+      "ok": true,
+      "detail": "单选题（结构登记，待核）\n物理\nQT-WL-CHOICE\n待核-仅结构登记\n物理题库现有 6 道单选题（第 1—6 题）；第 7 题缺失，答案均待核。\n怎么考\n"
+    },
+    {
+      "name": "考点页初始显示 48 / 825（分批加载）",
+      "ok": true,
+      "detail": "考点考法卡：筛选后 825 / 825 张，当前显示 48 张\n每张：怎么考 · 识别句 · 先想什么 · 判定句 · 排除句 · 判断依据 · 步骤/易错"
+    },
+    {
+      "name": "考点卡含判定句 + 看到/先想/依据/排除句 + 边界折叠",
+      "ok": true,
+      "detail": "{\"id\":\"P206-EXAM-0267\",\"sentence\":\"发现关键落点「先把各集合化成最简区间（解不等式），再在数轴上取公共部分并写成集合或区间形式」，并且符合边界「交集取公共元素、并集取全部元素，A∩B=A 与 A∪B=A 给出的包含关系方向相反」，就判为「交集运算」（不是「并集运算」）。\",\"see\":true,\"think\":true,\"basis\":true,\"warn\":true,\"kv\":144,\"details\":1}"
+    },
+    {
+      "name": "“加载更多”后 108 张（48 + 60）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "搜索“交集运算”命中考点卡并高亮，排除句指向并集/补集",
+      "ok": true,
+      "detail": "{\"meta\":\"考点考法卡：筛选后 1 / 825 张，当前显示 1 张\\n每张：怎么考 · 识别句 · 先想什么 · 判定句 · 排除句 · 判断依据 · 步骤/易错\",\"n\":1}"
+    },
+    {
+      "name": "学科筛选：数学 76 张",
+      "ok": true,
+      "detail": "考点考法卡：筛选后 76 / 825 张，当前显示 48 张\n每张：怎么考 · 识别句 · 先想什么 · 判定句 · 排除句 · 判断依据 · 步骤/易错"
+    },
+    {
+      "name": "复合卡页 48 张，首卡 CP-SX-01，含接口与组件标签",
+      "ok": true,
+      "detail": "{\"n\":48,\"first\":\"CP-SX-01\",\"chips\":188}"
+    },
+    {
+      "name": "复合卡含“多知识点复合/多线索复合/结构登记待核”三类",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "复合卡含识别句/判定句/排除句/接口",
+      "ok": true,
+      "detail": "{\"hasJudge\":true,\"hasWarn\":true}"
+    },
+    {
+      "name": "搜索 CP-HX-03 命中且含“电化学 × 氧化还原”与“接口”",
+      "ok": true,
+      "detail": "CP-HX-03"
+    },
+    {
+      "name": "真题页初始 36 / 149",
+      "ok": true,
+      "detail": "真题判断卡：筛选后 149 / 149 张，当前显示 36 张\n五科 149 题（物理 14 题待核，只登记结构）"
+    },
+    {
+      "name": "真题首卡 GK2026-SX-01 含判定句/排除句/四工具/思考链",
+      "ok": true,
+      "detail": "GK2026-SX-01"
+    },
+    {
+      "name": "真题首卡工具排除列出三个错项",
+      "ok": true,
+      "detail": "数学 第 1 题 · 统计·中位数\n数学\n单选题\nGK2026-SX-01\ndraft\n知识点标注：\n统计（中位数）\n看到什么\n设问：求「中位数」，不是平均数、不是众数\n数据个数：5 个（奇数个）\n出口：先从小到大排序，取正中间第 3 个\n"
+    },
+    {
+      "name": "复合卡关联题按钮跳转到真题卡并按题号过滤",
+      "ok": true,
+      "detail": "{\"view\":\"questions\",\"q\":\"GK2026-SX-03\",\"n\":1}"
+    },
+    {
+      "name": "物理在真题卡显示待核空态，不混入 149",
+      "ok": true,
+      "detail": "当前筛选下没有真题判断卡。物理 14 题答案待核，本库只登记题型/复合结构，见总纲缺口。"
+    },
+    {
+      "name": "页面零 pageerror",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "控制台零 error",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "运行态零远程请求（全离线 file://）",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

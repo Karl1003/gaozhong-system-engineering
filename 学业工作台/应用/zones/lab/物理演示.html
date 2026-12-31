@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="phy-mass.css">
 <link rel="stylesheet" href="phy-selector.css">
 <link rel="stylesheet" href="phy-sensor.css">
+<link rel="stylesheet" href="phy-resonance.css">
 <link rel="stylesheet" href="phy-cyclo.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
@@ -74,6 +75,7 @@
         <button class="subtab" data-phy="em" role="tab" aria-selected="false">电磁感应</button>
         <button class="subtab" data-phy="lenz" role="tab" aria-selected="false">楞次定律 · 动态磁通</button>
         <button class="subtab" data-phy="ac" role="tab" aria-selected="false">交变电流 · 交流发电机</button>
+        <button class="subtab" data-phy="resonance" role="tab" aria-selected="false">阻抗与谐振 · 电感、电容对交变电流的作用</button>
         <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
         <button class="subtab" data-phy="osc" role="tab" aria-selected="false">电磁振荡 · 电磁波</button>
 <button class="subtab" data-phy="comm" role="tab" aria-selected="false">无线电波的发射与接收</button>
@@ -1763,6 +1765,108 @@
       </div>
       <p class="footer-note">说明：导线电阻忽略不计；电池内阻 r 可调（默认 r = 0，即理想电源，路端电压等于电源电动势）；电流表、电压表视为理想电表；电表量程与读数按高中常见实验室量程简化显示。</p>
     </div>
+    <div id="phy-resonance" style="display:none">
+      <div class="workflow" id="rsFlow" aria-label="阻抗与谐振实验流程">
+        <span class="flow-step on" data-rs-step="elements"><b>1</b>元件：纯电阻 R / 电感 L / 电容 C 串联接入交流电源</span>
+        <span class="flow-step" data-rs-step="react"><b>2</b>电抗：感抗 X_L=2πfL，容抗 X_C=1/(2πfC)</span>
+        <span class="flow-step" data-rs-step="impedance"><b>3</b>阻抗：X=X_L−X_C，Z=√(R²+X²)，I=U/Z</span>
+        <span class="flow-step" data-rs-step="resonance"><b>4</b>谐振：f=f₀ 时 X=0、Z=R、I 最大、u 与 i 同相</span>
+        <span class="flow-step" data-rs-step="record"><b>5</b>记录：比较四模式、自动扫频，记录测量表并导出 CSV</span>
+      </div>
+      <div class="apparatus-bar" aria-label="阻抗与谐振器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M4 12 L10 12 L12 6 L16 18 L20 6 L24 18 L28 6 L30 12 L36 12" fill="none"/></svg><b>电阻 R</b>·阻抗实部</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M4 12 L10 12 M10 12 A4 4 0 0 1 18 12 A4 4 0 0 1 26 12 A4 4 0 0 1 34 12 L36 12" fill="none"/></svg><b>电感 L</b>·X_L=2πfL</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M4 12 L17 12 M17 6 L17 18 M23 6 L23 18 M23 12 L36 12" fill="none"/></svg><b>电容 C</b>·X_C=1/(2πfC)</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8" fill="none"/><path d="M13 12 Q16.5 5 20 12 T27 12" fill="none"/></svg><b>交流电源</b>·u=U_m sin ωt</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8" fill="none"/><path d="M16 15 L20 8 L24 15 M16 15 L24 15" fill="none"/></svg><b>电流表</b>·有效值 I</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap rs-canvas-wrap">
+            <canvas id="rsCanvas" width="760" height="390" tabindex="0" aria-label="阻抗与谐振交互实验：串联电路、阻抗三角形与电流有效值随频率变化曲线；纯电阻、RL、RC、RLC 四模式，可拖动底部频率轨道、按左右方向键微调频率、自动扫频、调谐到谐振频率 f₀，并记录测量表与 CSV"></canvas>
+            <div class="legend rs-legend">
+              <span><i class="rs-key rs-key-r"></i>纯电阻 R</span>
+              <span><i class="rs-key rs-key-rl"></i>电阻 + 电感 RL</span>
+              <span><i class="rs-key rs-key-rc"></i>电阻 + 电容 RC</span>
+              <span><i class="rs-key"></i>RLC 串联谐振</span>
+              <span><i class="rs-key rs-key-f0"></i>谐振频率 f₀</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 串联电路 → 电抗与阻抗 → 电流 / 相位 → I–f 响应曲线</b><span id="rsCaption">—</span></p>
+          <div class="metrics rs-metrics">
+            <div class="metric"><span>电路性质</span><b id="rsMPhase">容性 · u 滞后 i</b></div>
+            <div class="metric"><span>感抗 / 容抗</span><b id="rsMReact">XL 157.1 Ω · XC 159.2 Ω</b></div>
+            <div class="metric"><span>阻抗 Z</span><b id="rsMZ">20.1 Ω</b></div>
+            <div class="metric"><span>电流 I（有效值）</span><b id="rsMI">0.497 A</b></div>
+            <div class="metric"><span>相位 φ</span><b id="rsMPhi">-5.9°</b></div>
+            <div class="metric"><span>分压 UR / UL / UC</span><b id="rsMU">UR 9.9 · UL 78.1 · UC 79.2 V</b></div>
+            <div class="metric"><span>谐振频率 f₀</span><b id="rsMF0">50.3 Hz</b></div>
+            <div class="metric"><span>品质因数 Q</span><b id="rsMQ">7.91</b></div>
+          </div>
+          <div class="rs-actions">
+            <button class="btn primary" id="rsRun" type="button">▶ 自动扫频</button>
+            <button class="btn" id="rsTune" type="button">调谐到 f₀</button>
+            <button class="btn" id="rsReset" type="button">复位当前模式</button>
+            <button class="btn small" id="rsSave" type="button">保存到记录本</button>
+            <a class="btn small" id="rsFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="rsSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「阻抗与谐振」· 电学平台工位）。</p>
+          <div class="card soft rs-trials">
+            <div class="rs-trials-head"><h3>测量记录</h3><span class="pill" id="rsCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="rs-trial-table">
+                <thead><tr><th>次数</th><th>模式</th><th>频率</th><th>感抗 XL</th><th>容抗 XC</th><th>阻抗 Z</th><th>电流 I</th><th>相位</th><th>结论</th></tr></thead>
+                <tbody id="rsRows"><tr><td colspan="9" class="note">调节频率与元件参数，再点击“记录一组数据”。可对比纯电阻、RL、RC 与 RLC 串联的感抗、容抗、阻抗、电流与相位；RLC 模式可点“调谐到 f₀”观察谐振。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="rs-actions" style="margin-top:8px">
+              <button class="btn small" id="rsRecord" type="button">记录一组数据</button>
+              <button class="btn small" id="rsCsv" type="button">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="rsState">待观察</span></div>
+          <div class="rs-modes" role="group" aria-label="选择阻抗与谐振模式">
+            <button class="btn" type="button" data-rs-mode="r" aria-pressed="false">纯电阻 R</button>
+            <button class="btn" type="button" data-rs-mode="rl" aria-pressed="false">电阻 + 电感 RL</button>
+            <button class="btn" type="button" data-rs-mode="rc" aria-pressed="false">电阻 + 电容 RC</button>
+            <button class="btn on" type="button" data-rs-mode="rlc" aria-pressed="true">RLC 串联谐振</button>
+          </div>
+          <div class="rs-controls">
+            <div class="control"><label><span>频率 f（调节电源频率）</span><b id="rsFVal">50.0 Hz</b></label><input type="range" id="rsF" min="5" max="250" step="0.1" value="50" aria-label="交流频率"></div>
+            <div class="control"><label><span>电阻 R（串联电阻）</span><b id="rsRVal">20.0 Ω</b></label><input type="range" id="rsR" min="5" max="100" step="5" value="20" aria-label="电阻"></div>
+            <div class="control" id="rsLRow"><label><span>电感 L（线圈自感）</span><b id="rsLVal">0.50 H</b></label><input type="range" id="rsL" min="0.1" max="1" step="0.05" value="0.5" aria-label="电感"></div>
+            <div class="control" id="rsCRow"><label><span>电容 C（电容器电容）</span><b id="rsCVal">20 μF</b></label><input type="range" id="rsC" min="5" max="50" step="1" value="20" aria-label="电容"></div>
+            <div class="control"><label><span>电源电压 U（有效值）</span><b id="rsUVal">10.0 V</b></label><input type="range" id="rsU" min="5" max="24" step="1" value="10" aria-label="电源电压有效值"></div>
+          </div>
+          <p class="note" id="rsWarn" role="status">待观察：选择纯电阻 / RL / RC / RLC 串联模式，调节频率 f、R、L、C，观察感抗 XL、容抗 XC、阻抗 Z、电流 I 与相位 φ 的变化。</p>
+          <div class="card soft rs-rule-card">
+            <h3>阻抗与谐振速查（电阻 · 电感 · 电容 · 串联谐振）</h3>
+            <div class="table-wrap">
+              <table class="rs-rule-table">
+                <colgroup><col style="width:17%"><col style="width:34%"><col style="width:49%"></colgroup>
+                <thead><tr><th>模式 / 环节</th><th>规律 / 公式</th><th>结论与操作</th></tr></thead>
+                <tbody>
+                  <tr data-rs-row="r"><td>纯电阻 R</td><td>X_L=X_C=0；Z=R；I=U/R；φ=0°</td><td>电阻对交流的阻碍作用不随频率变化；改变 f 时电流表读数不变，u 与 i 同相</td></tr>
+                  <tr data-rs-row="rl"><td>电阻 + 电感 RL</td><td>X_L=2πfL；Z=√(R²+X_L²)；φ=arctan(X_L/R)</td><td>自感越大、频率越高，感抗越大；电感“通直流、阻交流，通低频、阻高频”；u 超前 i，f 或 L 增大时 I 减小</td></tr>
+                  <tr data-rs-row="rc"><td>电阻 + 电容 RC</td><td>X_C=1/(2πfC)；Z=√(R²+X_C²)；φ=−arctan(X_C/R)</td><td>电容越大、频率越高，容抗越小；电容器“隔直流、通交流，通高频、阻低频”；u 滞后 i，f 或 C 增大时 I 增大</td></tr>
+                  <tr data-rs-row="rlc"><td>RLC 串联谐振</td><td>X=X_L−X_C；Z=√(R²+X²)；f₀=1/(2π√(LC))；Q=(1/R)√(L/C)</td><td>f&lt;f₀ 呈容性（u 滞后 i），f&gt;f₀ 呈感性（u 超前 i）；f=f₀ 时 X=0、Z=R 最小、I=U/R 最大且 u 与 i 同相；U_L=U_C=Q·U 可能高于电源电压</td></tr>
+                  <tr data-rs-row="formula"><td>相位与功率</td><td>tanφ=X/R；cosφ=R/Z；P=UI cosφ</td><td>φ&gt;0 为感性（u 超前 i），φ&lt;0 为容性（u 滞后 i），φ=0 为同相；纯电阻 cosφ=1，纯电感/纯电容理想时 cosφ=0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">本实验按理想元件与上表公式实时计算：电感线圈不计直流电阻，电容器不漏电，电流表、电压表视为理想电表，读数均为有效值；RLC 模式下改变 L 或 C 会移动谐振频率 f₀，可点“调谐到 f₀”直接观察 X≈0、I 达最大与相位反转。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note rs-formula" id="rsFormula" style="margin:0 0 6px">—</p>
+            <p class="note" id="rsConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：本实验为理想 RLC 串联交流电路模型。电源电压有效值 U 可调 5–24 V，频率 f 可调 5–250 Hz，电阻 R 为 5–100 Ω，电感 L 为 0.10–1.00 H，电容 C 为 5–50 μF；感抗 X_L=2πfL、容抗 X_C=1/(2πfC)、阻抗 Z=√(R²+(X_L−X_C)²)、电流有效值 I=U/Z、相位 φ=arctan((X_L−X_C)/R)。谐振频率 f₀=1/(2π√(LC))、品质因数 Q=(1/R)√(L/C)；谐振时 U_L=U_C=Q·U 可能高于电源电压。画布中电流粒子运动速度与亮度按 R/Z 归一化示意，串联谐振曲线由 121 个频率采样点实时计算；未计入线圈电阻、电容漏电、温度漂移与电表内阻。</p>
+    </div>
     <div id="phy-problem" style="display:none">
       <div class="workflow" id="probFlow" aria-label="题图转模拟流程">
         <span class="flow-step on"><b>1</b>导入题图或题文</span>
@@ -1915,6 +2019,9 @@
 <script src="phy-sensor.js"></script>
 <script src="phy-sensor-draw.js"></script>
 <script src="phy-sensor-view.js"></script>
+<script src="phy-resonance.js"></script>
+<script src="phy-resonance-draw.js"></script>
+<script src="phy-resonance-view.js"></script>
 <script src="phy-cyclo.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>

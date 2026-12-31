@@ -1,0 +1,47 @@
+#phy-resonance .rs-canvas-wrap canvas{height:390px;touch-action:none;cursor:pointer;border-radius:12px}
+#phy-resonance .rs-canvas-wrap canvas:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+#phy-resonance .card{min-width:0}
+#phy-resonance .rs-legend{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+#phy-resonance .rs-key{display:inline-block;width:10px;height:10px;border-radius:50%;background:#a78bfa;margin-right:4px;vertical-align:-1px}
+#phy-resonance .rs-key-r{background:#94a3b8}
+#phy-resonance .rs-key-rl{background:#38bdf8}
+#phy-resonance .rs-key-rc{background:#fbbf24}
+#phy-resonance .rs-key-f0{background:#fde68a;border-radius:2px;width:3px;height:11px}
+#phy-resonance .rs-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+#phy-resonance .rs-metrics .metric b{font-size:14px;line-height:1.25}
+#phy-resonance .rs-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+#phy-resonance .rs-modes .btn{justify-content:center;white-space:normal;line-height:1.25;padding:7px 8px}
+#phy-resonance .rs-controls{display:grid;grid-template-columns:1fr;gap:2px 14px}
+#phy-resonance .rs-controls .control{margin:0}
+#phy-resonance .rs-controls .control.rs-disabled{opacity:.42}
+#phy-resonance .rs-controls .control.rs-disabled input{pointer-events:none}
+#phy-resonance .rs-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-resonance .rs-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
+#phy-resonance #rsSaveMsg{min-height:18px;margin:8px 0 0}
+#phy-resonance #rsWarn{min-height:18px;margin:0 0 8px}
+#phy-resonance .rs-trials{margin-top:12px}
+#phy-resonance .rs-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-resonance .rs-trials-head h3{margin:0}
+#phy-resonance .rs-trials .table-wrap{max-width:100%;overflow-x:auto}
+#phy-resonance .rs-trial-table{width:100%;border-collapse:collapse}
+#phy-resonance .rs-trial-table td,#phy-resonance .rs-trial-table th{padding:4px 4px;font-size:11.5px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-resonance .rs-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-resonance .rs-trial-table td.note{white-space:normal;min-width:110px}
+#phy-resonance .rs-trial-table td:nth-child(8),#phy-resonance .rs-trial-table th:nth-child(8){white-space:normal;min-width:88px}
+#phy-resonance .rs-rule-card h3{margin-bottom:6px}
+#phy-resonance .rs-rule-card .table-wrap{max-height:none;overflow:visible}
+#phy-resonance .rs-rule-table{width:100%;border-collapse:collapse}
+#phy-resonance .rs-rule-table td,#phy-resonance .rs-rule-table th{padding:5px 6px;font-size:12px;line-height:1.45;text-align:left;vertical-align:top;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-resonance .rs-rule-table th{color:var(--sci-muted,#8b9bb0);font-weight:600}
+#phy-resonance .rs-rule-table tr.on td{background:rgba(167,139,250,.12);color:var(--text,#e6f0fb)}
+#phy-resonance .rs-formula{line-height:1.6}
+@media (max-width:760px){
+  #phy-resonance .rs-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #phy-resonance .rs-controls{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  #phy-resonance .rs-canvas-wrap canvas{height:520px}
+  #phy-resonance .rs-metrics .metric b{font-size:13px}
+  #phy-resonance .rs-trial-table td,#phy-resonance .rs-trial-table th{font-size:11px;padding:4px 4px}
+  #phy-resonance .rs-rule-table td,#phy-resonance .rs-rule-table th{font-size:11px;padding:4px 4px}
+}

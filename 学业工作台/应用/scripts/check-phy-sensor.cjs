@@ -238,7 +238,7 @@ test('物理页接线：页签/面板/控件/指标/速查/深链/脚本顺序/C
   return 'tab + canvas + 3 模式 + 8 滑杆 + 8 指标 + 5 步流程 + 5 行速查 + 深链 + 课本书签 + CSS 作用域';
 });
 
-test('流程拆分与课代表：物理 19 流程、传感器 5 步、四页加载顺序、LABS 登记', () => {
+test('流程拆分与课代表：物理 20 流程、传感器 5 步、四页加载顺序、LABS 登记', () => {
   const mainFile = fs.readFileSync(path.join(LAB, 'lab-procedures.js'), 'utf8');
   const phyFile = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8');
   const ctx = { window: {} };
@@ -246,7 +246,7 @@ test('流程拆分与课代表：物理 19 流程、传感器 5 步、四页加�
   vm.runInNewContext(phyFile, ctx);
   const P = ctx.window.LabProcedures;
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
-  assert.strictEqual(phyKeys.length, 19);
+  assert.strictEqual(phyKeys.length, 20);
   const s = P['phy:sensor'];
   assert(s && s.steps.length === 5 && s.source.includes('传感器'));
   assert(s.steps.every((x) => x.t && x.do && x.why && x.trap));
@@ -263,7 +263,7 @@ test('流程拆分与课代表：物理 19 流程、传感器 5 步、四页加�
   });
   const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
   assert(coach.includes("'phy:sensor':{name:'传感器 · 光敏电阻、热敏电阻与霍尔元件',host:'#phy-sensor .canvas-wrap'}"));
-  return '化学/生物 12 流程 + 物理 19 流程（传感器 5 步）· 四页顺序加载 · LABS 已登记';
+  return '化学/生物 12 流程 + 物理 20 流程（传感器 5 步）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800 与零注释', () => {
@@ -280,10 +280,10 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(sup.suite, 'lab-phy-sensor'); assert.strictEqual(supD.suite, 'lab-phy-sensor');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-sensor.cjs');
   assert(bridge.includes("'phy-sensor': '传感器'") && bridge.includes("'phy-sensor': '#facc15'") && bridge.includes('物理演示.html#sensor'));
-  assert(bridge.includes("var VERSION = '1.18.0'"));
-  assert.strictEqual(units.version, '1.14.0');
-  assert.strictEqual(units.unitsOf('phy').length, 45);
-  assert.strictEqual(units.recipesOf('phy').length, 17);
+  assert(bridge.includes("var VERSION = '1.19.0'"));
+  assert.strictEqual(units.version, '1.15.0');
+  assert.strictEqual(units.unitsOf('phy').length, 46);
+  assert.strictEqual(units.recipesOf('phy').length, 18);
   const u1 = units.unitById('phy-ldr'), u2 = units.unitById('phy-ntc'), u3 = units.unitById('phy-hall'), u4 = units.unitById('phy-relay'), u5 = units.unitById('phy-magnet-wheel');
   assert(u1 && u2 && u3 && u4 && u5);
   assert(u1.name === '光敏电阻' && u2.name === 'NTC 热敏电阻' && u3.name === '霍尔元件' && u4.name === '电磁继电器' && u5.name === '磁极转轮');
@@ -293,7 +293,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(recipe.slots.length, 5);
   assert.strictEqual(recipe.slots.reduce((n, s) => n + s.count, 0), 5);
   assert(units.match('phy-sensor', { 'phy-ldr': 1, 'phy-ntc': 1, 'phy-hall': 1, 'phy-relay': 1, 'phy-magnet-wheel': 1 }).ok);
-  assert(view.includes("VERSION = '1.13.0'") && view.includes("recipe.linkTab==='sensor'"));
+  assert(view.includes("VERSION = '1.14.0'") && view.includes("recipe.linkTab==='sensor'"));
   const files = ['phy-sensor.js', 'phy-sensor-draw.js', 'phy-sensor-view.js'];
   files.forEach((f) => {
     const src = fs.readFileSync(path.join(LAB, f), 'utf8');
@@ -306,7 +306,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(css.split(/\r?\n/).length <= 120 && !css.includes('//') && !css.includes('/*') && !css.includes('!important'));
   const linesP = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8').split(/\r?\n/).length;
   assert(linesP <= 800, 'lab-procedures-phy.js 行数 ' + linesP);
-  return sup.id + ' + ' + supD.id + ' + ' + supV.id + ' / ' + sup.suite + ' / 物理 45 单位 17 配方 / 流程文件 ' + linesP + ' 行';
+  return sup.id + ' + ' + supD.id + ' + ' + supV.id + ' / ' + sup.suite + ' / 物理 46 单位 18 配方 / 流程文件 ' + linesP + ' 行';
 });
 
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

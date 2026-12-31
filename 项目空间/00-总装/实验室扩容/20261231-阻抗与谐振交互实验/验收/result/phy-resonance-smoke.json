@@ -1,0 +1,399 @@
+{
+  "page": "物理演示.html#resonance",
+  "checks": {
+    "hasPhyResonance": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 766,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "阻抗与谐振 · 电感、电容对交变电流的作用",
+      "meta": "第三章 交变电流 · 电感和电容对交变电流的作用与串联谐振",
+      "activeBook": "x2"
+    },
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30,
+      "txt": "📌1/5认识四类串联电路与元件作用▸第 1 / 5 步 · 已完成 0 / 5 步认识四类串联电路",
+      "collapsed": true
+    },
+    "liveNote": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 162,
+      "h": 32,
+      "left": 14,
+      "bottom": 81,
+      "collapsed": true,
+      "title": "📌 实时 · 物理"
+    },
+    "switchAway": {
+      "resonanceDisplay": "none",
+      "transformerOn": true,
+      "playing": false,
+      "visible": false
+    },
+    "switchBack": {
+      "resonanceDisplay": "block",
+      "tabOn": true,
+      "playing": false,
+      "visible": true,
+      "mode": "r",
+      "state": "纯电阻 · 同相"
+    }
+  },
+  "initial": {
+    "mode": "rlc",
+    "modeOn": "rlc",
+    "state": "待观察",
+    "warn": "待观察：选择纯电阻 / RL / RC / RLC 串联模式，调节频率 f、R、L、C，观察感抗 XL、容抗 XC、阻抗 Z、电流 I 与相位 φ 的变化。",
+    "phase": "容性 · u 滞后 i",
+    "react": "XL 157.1 Ω · XC 159.2 Ω",
+    "z": "20.1 Ω",
+    "i": "0.497 A",
+    "phi": "-5.9°",
+    "u": "UR 9.9 · UL 78.1 · UC 79.2 V",
+    "f0": "50.3 Hz",
+    "q": "7.91",
+    "formula": "X_L = 2πfL = 157.1 Ω；X_C = 1/(2πfC) = 159.2 Ω；X = X_L−X_C = -2.1 Ω；Z = √(R²+X²) = 20.1 Ω；I = U/Z = 0.497 A；f₀ = 1/(2π√(LC)) = 50.3 Hz；Q = (1/R)√(L/C) = 7.91",
+    "conclusion": "RLC 串联：X_L=2πfL，X_C=1/(2πfC)，X=X_L−X_C，Z=√(R²+X²)。f<f₀ 时 X_C 占优呈容性（u 滞后 i）；f>f₀ 时 X_L 占优呈感性（u 超前 i）；f=f₀=1/(2π√(LC)) 时 X_L=X_C、X=0、Z=R 最小、I=U/R 最大且 u 与 i 同相，这就是串联谐振。品质因数 Q=(1/R)√(L/C)，谐振时 U_L=U_C=Q·U，可能高于电源电压；实际线圈有电阻时 Q 值受限。",
+    "caption": "RLC 串联谐振 · f=50.0 Hz · X_L=157.1 Ω · X_C=159.2 Ω · Z=20.1 Ω · I=0.497 A · 容性 · u 滞后 i",
+    "saveMsg": "保存后记录同时写入实验记录本与全真数据桥（来源「阻抗与谐振」· 电学平台工位）。",
+    "count": "0 组",
+    "rowOn": "rlc",
+    "run": "▶ 自动扫频",
+    "tuneDisabled": false,
+    "lDisabled": false,
+    "cDisabled": false,
+    "started": false,
+    "playing": false,
+    "trials": 0,
+    "f": 50
+  },
+  "drag": {
+    "mid": {
+      "dragging": true,
+      "playing": false,
+      "started": true
+    },
+    "moved": {
+      "dragging": true,
+      "f": 100,
+      "state": "感性 · 超前",
+      "phase": "感性 · u 超前 i",
+      "z": "235.4 Ω",
+      "i": "0.042 A",
+      "phi": "85.1°",
+      "warn": "正在拖动：RLC 串联谐振 · f=100.0 Hz · X_L=314.2 Ω · X_C=79.6 Ω · Z=235.4 Ω · I=0.042 A · 感性 · u 超前 i。",
+      "caption": "RLC 串联谐振 · f=100.0 Hz · X_L=314.2 Ω · X_C=79.6 Ω · Z=235.4 Ω · I=0.042 A · 感性 · u 超前 i",
+      "formula": "X_L = 2πfL = 314.2 Ω；X_C = 1/(2πfC) = 79.6 Ω；X = X_L−X_C = 234.6 Ω；Z = √(R²+X²) = 235.4 Ω；I = U/Z = 0.042 A；f₀ = 1/(2π√(LC)) = 50.3 Hz；Q = (1/R)√(L/C) = 7.91"
+    },
+    "after": {
+      "dragging": false,
+      "f": 100,
+      "state": "感性 · 超前",
+      "phase": "感性 · u 超前 i",
+      "warn": "RLC 串联呈感性：XL=314.2 Ω > XC=79.6 Ω，X=234.6 Ω，Z=235.4 Ω，I=0.042 A，u 超前 i 85.1°；当前 f=100.0 Hz 高于 f₀=50.3 Hz，增大 L 或 C 可使 f₀ 降低。",
+      "formula": "X_L = 2πfL = 314.2 Ω；X_C = 1/(2πfC) = 79.6 Ω；X = X_L−X_C = 234.6 Ω；Z = √(R²+X²) = 235.4 Ω；I = U/Z = 0.042 A；f₀ = 1/(2π√(LC)) = 50.3 Hz；Q = (1/R)√(L/C) = 7.91",
+      "caption": "RLC 串联谐振 · f=100.0 Hz · X_L=314.2 Ω · X_C=79.6 Ω · Z=235.4 Ω · I=0.042 A · 感性 · u 超前 i",
+      "run": "▶ 自动扫频"
+    }
+  },
+  "tuned": {
+    "f": 50.3,
+    "state": "谐振 · 同相",
+    "phase": "谐振 · u 与 i 同相",
+    "react": "XL 158.0 Ω · XC 158.2 Ω",
+    "z": "20.0 Ω",
+    "i": "0.500 A",
+    "phi": "-0.5°",
+    "u": "UR 10.0 · UL 79.0 · UC 79.1 V",
+    "f0": "50.3 Hz",
+    "q": "7.91",
+    "warn": "RLC 串联达到谐振：XL=158.0 Ω ≈ XC=158.2 Ω，X≈0，Z≈R=20.0 Ω，I=0.500 A 达到最大，u 与 i 同相；Q=7.91，UL=UC=Q·U=79.0 V，可能高于电源电压 10.0 V。",
+    "formula": "X_L = 2πfL = 158.0 Ω；X_C = 1/(2πfC) = 158.2 Ω；X = X_L−X_C = -0.2 Ω；Z = √(R²+X²) = 20.0 Ω；I = U/Z = 0.500 A；f₀ = 1/(2π√(LC)) = 50.3 Hz；Q = (1/R)√(L/C) = 7.91；谐振：X≈0，I≈U/R",
+    "caption": "RLC 串联谐振 · f=50.3 Hz · X_L=158.0 Ω · X_C=158.2 Ω · Z=20.0 Ω · I=0.500 A · 谐振 · u 与 i 同相",
+    "saveMsg": "已调谐到 f₀≈50.3 Hz：XL≈XC，X≈0，Z≈R，电流达到最大。",
+    "trials": 1,
+    "started": true
+  },
+  "sweep": {
+    "playing": true,
+    "started": true,
+    "f": 85.3,
+    "state": "自动扫频中",
+    "phase": "感性 · u 超前 i",
+    "z": "175.8 Ω",
+    "i": "0.057 A",
+    "phi": "83.5°",
+    "warn": "RLC 串联呈感性：XL=268.0 Ω > XC=93.3 Ω，X=174.7 Ω，Z=175.8 Ω，I=0.057 A，u 超前 i 83.5°；当前 f=85.3 Hz 高于 f₀=50.3 Hz，增大 L 或 C 可使 f₀ 降低。",
+    "run": "⏸ 暂停扫频",
+    "formula": "X_L = 2πfL = 268.0 Ω；X_C = 1/(2πfC) = 93.3 Ω；X = X_L−X_C = 174.7 Ω；Z = √(R²+X²) = 175.8 Ω；I = U/Z = 0.057 A；f₀ = 1/(2π√(LC)) = 50.3 Hz；Q = (1/R)√(L/C) = 7.91",
+    "caption": "RLC 串联谐振 · f=85.3 Hz · X_L=268.0 Ω · X_C=93.3 Ω · Z=175.8 Ω · I=0.057 A · 感性 · u 超前 i"
+  },
+  "paused": {
+    "playing": false,
+    "f": 90.3,
+    "state": "感性 · 超前",
+    "phase": "感性 · u 超前 i",
+    "warn": "已暂停自动扫频：RLC 串联谐振 · f=90.3 Hz · X_L=283.7 Ω · X_C=88.1 Ω · Z=196.6 Ω · I=0.051 A · 感性 · u 超前 i。可拖动底部频率轨道、按 ← → 微调或继续调滑杆。",
+    "run": "▶ 自动扫频",
+    "formula": "X_L = 2πfL = 283.7 Ω；X_C = 1/(2πfC) = 88.1 Ω；X = X_L−X_C = 195.6 Ω；Z = √(R²+X²) = 196.6 Ω；I = U/Z = 0.051 A；f₀ = 1/(2π√(LC)) = 50.3 Hz；Q = (1/R)√(L/C) = 7.91"
+  },
+  "reset": {
+    "mode": "rlc",
+    "f": 50,
+    "R": 20,
+    "L": 0.5,
+    "C": 20,
+    "U": 10,
+    "state": "待观察",
+    "phase": "容性 · u 滞后 i",
+    "z": "20.1 Ω",
+    "i": "0.497 A",
+    "warn": "待观察：选择纯电阻 / RL / RC / RLC 串联模式，调节频率 f、R、L、C，观察感抗 XL、容抗 XC、阻抗 Z、电流 I 与相位 φ 的变化。",
+    "saveMsg": "已复位「RLC 串联谐振」到初始工况。",
+    "trials": 3,
+    "playing": false,
+    "started": false,
+    "run": "▶ 自动扫频",
+    "rowOn": "rlc"
+  },
+  "rl": {
+    "mode": "rl",
+    "modeOn": "rl",
+    "state": "感性 · 超前",
+    "phase": "感性 · u 超前 i",
+    "react": "XL 157.1 Ω · XC —",
+    "z": "158.3 Ω",
+    "i": "0.063 A",
+    "phi": "82.7°",
+    "warn": "RL 串联：f=50.0 Hz 时 XL=2πfL=157.1 Ω，Z=√(R²+XL²)=158.3 Ω，I=0.063 A，u 超前 i 82.7°；频率越高或自感 L 越大，感抗越大、电流越小。",
+    "formula": "X_L = 2πfL = 2π×50.0×0.50 = 157.1 Ω；Z = √(R²+X_L²) = 158.3 Ω；I = U/Z = 0.063 A；φ = arctan(X_L/R) = 82.7°",
+    "caption": "电阻 + 电感 RL · f=50.0 Hz · X_L=157.1 Ω · X_C=0.0 Ω · Z=158.3 Ω · I=0.063 A · 感性 · u 超前 i",
+    "saveMsg": "已切换到「电阻 + 电感 RL」模式：接入电感，观察感抗随频率增大。",
+    "rowOn": "rl",
+    "tuneDisabled": true,
+    "lDisabled": false,
+    "cDisabled": true,
+    "lRowDis": false,
+    "cRowDis": true,
+    "pressed": "true",
+    "started": true
+  },
+  "key": {
+    "f": 60,
+    "state": "感性 · 超前",
+    "phase": "感性 · u 超前 i",
+    "react": "XL 188.5 Ω · XC —",
+    "z": "189.6 Ω",
+    "i": "0.053 A",
+    "phi": "83.9°",
+    "warn": "已用键盘微调：电阻 + 电感 RL · f=60.0 Hz · X_L=188.5 Ω · X_C=0.0 Ω · Z=189.6 Ω · I=0.053 A · 感性 · u 超前 i。",
+    "formula": "X_L = 2πfL = 2π×60.0×0.50 = 188.5 Ω；Z = √(R²+X_L²) = 189.6 Ω；I = U/Z = 0.053 A；φ = arctan(X_L/R) = 83.9°",
+    "caption": "电阻 + 电感 RL · f=60.0 Hz · X_L=188.5 Ω · X_C=0.0 Ω · Z=189.6 Ω · I=0.053 A · 感性 · u 超前 i",
+    "fVal": "60.0 Hz"
+  },
+  "rc": {
+    "mode": "rc",
+    "modeOn": "rc",
+    "f": 60,
+    "state": "容性 · 滞后",
+    "phase": "容性 · u 滞后 i",
+    "react": "XL — · XC 132.6 Ω",
+    "z": "134.1 Ω",
+    "i": "0.075 A",
+    "phi": "-81.4°",
+    "warn": "RC 串联：f=60.0 Hz 时 XC=1/(2πfC)=132.6 Ω，Z=√(R²+XC²)=134.1 Ω，I=0.075 A，u 滞后 i 81.4°；频率越高或电容 C 越大，容抗越小、电流越大。",
+    "formula": "X_C = 1/(2πfC) = 1/(2π×60.0×20 μF) = 132.6 Ω；Z = √(R²+X_C²) = 134.1 Ω；I = U/Z = 0.075 A；φ = −arctan(X_C/R) = -81.4°",
+    "caption": "电阻 + 电容 RC · f=60.0 Hz · X_L=0.0 Ω · X_C=132.6 Ω · Z=134.1 Ω · I=0.075 A · 容性 · u 滞后 i",
+    "saveMsg": "已切换到「电阻 + 电容 RC」模式：接入电容，观察容抗随频率减小。",
+    "rowOn": "rc",
+    "tuneDisabled": true,
+    "lDisabled": true,
+    "cDisabled": false,
+    "lRowDis": true,
+    "cRowDis": false,
+    "pressed": "true"
+  },
+  "r": {
+    "mode": "r",
+    "modeOn": "r",
+    "f": 60,
+    "state": "纯电阻 · 同相",
+    "phase": "纯电阻 · 同相",
+    "react": "XL — · XC —",
+    "z": "20.0 Ω",
+    "i": "0.500 A",
+    "phi": "0.0°",
+    "u": "UR 10.0 · UL 0.0 · UC 0.0 V",
+    "warn": "纯电阻电路：频率改变时感抗与容抗均为 0，阻抗 Z=R=20.0 Ω 不变，电流 I=U/R=0.500 A，u 与 i 同相（φ=0°）。",
+    "formula": "X_L = X_C = 0；Z = R = 20.0 Ω；I = U/Z = 10.0/20.0 = 0.500 A；φ = 0°（u 与 i 同相）",
+    "conclusion": "纯电阻电路中，电阻对交变电流的阻碍作用不随频率变化：X_L=X_C=0，Z=R，u 与 i 同相，电流有效值 I=U/R；改变频率时电流表读数不变。",
+    "caption": "纯电阻 R · f=60.0 Hz · X_L=0.0 Ω · X_C=0.0 Ω · Z=20.0 Ω · I=0.500 A · 纯电阻 · 同相",
+    "saveMsg": "已切换到「纯电阻 R」模式：纯电阻电路，XL=XC=0。",
+    "rowOn": "r",
+    "tuneDisabled": true,
+    "lDisabled": true,
+    "cDisabled": true,
+    "lRowDis": true,
+    "cRowDis": true,
+    "pressed": "true"
+  },
+  "bridge": {
+    "msg": "已保存：纯电阻 R｜f=60.0 Hz｜R=20.0 Ω｜L=0.50 H｜C=20 μF｜X_L=0.0 Ω｜X_C=0.0 Ω｜Z=20.0 Ω｜I=0.500 A｜φ=0.0°｜纯电阻 · 同相。已写入实验记录本与全真数据桥（来源「阻抗与谐振」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-resonance",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "阻抗与谐振 · 纯电阻 R",
+      "summary": "纯电阻 R｜f=60.0 Hz｜R=20.0 Ω｜L=0.50 H｜C=20 μF｜X_L=0.0 Ω｜X_C=0.0 Ω｜Z=20.0 Ω｜I=0.500 A｜φ=0.0°｜纯电阻 · 同相"
+    },
+    "snap": {
+      "version": "1.19.0",
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-resonance": 1
+      }
+    },
+    "label": "阻抗与谐振",
+    "color": "#a78bfa",
+    "chartHas": true,
+    "term": {
+      "source": "phy-resonance",
+      "sourceLabel": "阻抗与谐振",
+      "href": "物理演示.html#resonance"
+    }
+  },
+  "trials": {
+    "count": "6 组",
+    "rowCount": 6,
+    "rows": [
+      [
+        "1",
+        "RLC 串联谐振",
+        "100.0 Hz",
+        "314.2 Ω",
+        "79.6 Ω",
+        "235.4 Ω",
+        "0.042 A",
+        "感性 · u 超前 i（φ=85.1°）",
+        "RLC 串联呈感性：XL>XC，X=234.6 Ω，Z=235.4 Ω，I=0.042 A，u 超前 i 85.1°"
+      ],
+      [
+        "2",
+        "RLC 串联谐振",
+        "50.3 Hz",
+        "158.0 Ω",
+        "158.2 Ω",
+        "20.0 Ω",
+        "0.500 A",
+        "谐振 · u 与 i 同相（φ=-0.5°）",
+        "RLC 谐振：XL≈XC=158.0 Ω，X≈0，Z≈R=20.0 Ω，I=0.500 A 达最大，u 与 i 同相"
+      ],
+      [
+        "3",
+        "RLC 串联谐振",
+        "90.3 Hz",
+        "283.7 Ω",
+        "88.1 Ω",
+        "196.6 Ω",
+        "0.051 A",
+        "感性 · u 超前 i（φ=84.2°）",
+        "RLC 串联呈感性：XL>XC，X=195.6 Ω，Z=196.6 Ω，I=0.051 A，u 超前 i 84.2°"
+      ],
+      [
+        "4",
+        "电阻 + 电感 RL",
+        "50.0 Hz",
+        "157.1 Ω",
+        "—",
+        "158.3 Ω",
+        "0.063 A",
+        "感性 · u 超前 i（φ=82.7°）",
+        "RL 串联：XL=157.1 Ω>0，Z=158.3 Ω，I=0.063 A，u 超前 i 82.7°"
+      ],
+      [
+        "5",
+        "电阻 + 电容 RC",
+        "60.0 Hz",
+        "—",
+        "132.6 Ω",
+        "134.1 Ω",
+        "0.075 A",
+        "容性 · u 滞后 i（φ=-81.4°）",
+        "RC 串联：XC=132.6 Ω>0，Z=134.1 Ω，I=0.075 A，u 滞后 i 81.4°"
+      ],
+      [
+        "6",
+        "纯电阻 R",
+        "60.0 Hz",
+        "—",
+        "—",
+        "20.0 Ω",
+        "0.500 A",
+        "纯电阻 · 同相（φ=0.0°）",
+        "纯电阻 R：X=0，Z=R=20.0 Ω，I=0.500 A，u 与 i 同相"
+      ]
+    ],
+    "stateTrials": 6,
+    "csv": [
+      "次数,模式,频率,感抗 XL,容抗 XC,阻抗 Z,电流 I,相位,结论",
+      "1,RLC 串联谐振,100.0 Hz,314.2 Ω,79.6 Ω,235.4 Ω,0.042 A,感性 · u 超前 i（φ=85.1°）,RLC 串联呈感性：XL>XC，X=234.6 Ω，Z=235.4 Ω，I=0.042 A，u 超前 i 85.1°",
+      "2,RLC 串联谐振,50.3 Hz,158.0 Ω,158.2 Ω,20.0 Ω,0.500 A,谐振 · u 与 i 同相（φ=-0.5°）,RLC 谐振：XL≈XC=158.0 Ω，X≈0，Z≈R=20.0 Ω，I=0.500 A 达最大，u 与 i 同相",
+      "3,RLC 串联谐振,90.3 Hz,283.7 Ω,88.1 Ω,196.6 Ω,0.051 A,感性 · u 超前 i（φ=84.2°）,RLC 串联呈感性：XL>XC，X=195.6 Ω，Z=196.6 Ω，I=0.051 A，u 超前 i 84.2°",
+      "4,电阻 + 电感 RL,50.0 Hz,157.1 Ω,—,158.3 Ω,0.063 A,感性 · u 超前 i（φ=82.7°）,RL 串联：XL=157.1 Ω>0，Z=158.3 Ω，I=0.063 A，u 超前 i 82.7°",
+      "5,电阻 + 电容 RC,60.0 Hz,—,132.6 Ω,134.1 Ω,0.075 A,容性 · u 滞后 i（φ=-81.4°）,RC 串联：XC=132.6 Ω>0，Z=134.1 Ω，I=0.075 A，u 滞后 i 81.4°",
+      "6,纯电阻 R,60.0 Hz,—,—,20.0 Ω,0.500 A,纯电阻 · 同相（φ=0.0°）,纯电阻 R：X=0，Z=R=20.0 Ω，I=0.500 A，u 与 i 同相"
+    ],
+    "msgBefore": "已保存：纯电阻 R｜f=60.0 Hz｜R=20.0 Ω｜L=0.50 H｜C=20 μF｜X_L=0.0 Ω｜X_C=0.0 Ω｜Z=20.0 Ω｜I=0.500 A｜φ=0.0°｜纯电阻 · 同相。已写入实验记录本与全真数据桥（来源「阻抗与谐振」· 学科物理 · 电学平台工位）。",
+    "msgAfter": "已导出「阻抗与谐振-测量数据.csv」（6 组）。",
+    "tableWrap": {
+      "sw": 722,
+      "cw": 722
+    }
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 520,
+    "docW": 390,
+    "innerW": 390,
+    "state": "纯电阻 · 同相",
+    "sticky": {
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "h": 30
+    },
+    "liveNote": {
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 162,
+      "h": 31
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pausedStable": {
+    "playing": false,
+    "f": 90.3,
+    "state": "感性 · 超前"
+  },
+  "pass": true
+}

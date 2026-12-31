@@ -83,7 +83,7 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.18.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.19.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
@@ -367,6 +367,23 @@ test('v1.16 质谱仪记录：source=phy-mass 有中文标签/配色/电学工�
   const html = B.terminalHtml(C, { subject: 'phy', stationId: 'elec' });
   assert(html.includes('data-flterm-back="phy-mass"') && html.includes('href="物理演示.html#mass"'));
   return 'phy-mass label/color/elec station/backlink ok';
+});
+test('v1.17 阻抗与谐振记录：source=phy-resonance 有中文标签/配色/电学工位，且终端回跳物理演示 #resonance', () => {
+  const C = mem();
+  B.record3D({ source: 'phy-resonance', subject: 'phy', stationId: 'elec', experiment: '阻抗与谐振 · RLC 串联（f=50.3 Hz · R=20 Ω · L=0.50 H · C=20 μF）', summary: 'f=50.33 Hz；X=0.00 Ω；Z=20.0 Ω；I=0.500 A；φ=0.0°；状态=谐振' }, C);
+  const sn = B.snapshot(C);
+  assert.strictEqual(B.SOURCE_LABELS['phy-resonance'], '阻抗与谐振');
+  assert.strictEqual(B.SOURCE_COLORS['phy-resonance'], '#a78bfa');
+  assert.strictEqual(B.sourceLabel('phy-resonance'), '阻抗与谐振');
+  assert.strictEqual(sn.records3D, 1); assert.strictEqual(sn.recordsModel, 0); assert.strictEqual(sn.bySource['phy-resonance'], 1);
+  assert.strictEqual(B.filterRecords(B.records3D(C), { source: 'phy-resonance', station: 'elec' }).length, 1);
+  const d = B.terminalData(C, { subject: 'phy', stationId: 'elec' });
+  assert.strictEqual(d.recent[0].source, 'phy-resonance');
+  assert.strictEqual(d.recent[0].sourceLabel, '阻抗与谐振');
+  assert.strictEqual(d.recent[0].href, '物理演示.html#resonance');
+  const html = B.terminalHtml(C, { subject: 'phy', stationId: 'elec' });
+  assert(html.includes('data-flterm-back="phy-resonance"') && html.includes('href="物理演示.html#resonance"'));
+  return 'phy-resonance label/color/elec station/backlink ok';
 });
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 process.exit(fails ? 1 : 0);

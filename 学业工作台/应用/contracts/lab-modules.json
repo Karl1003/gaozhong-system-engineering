@@ -44,7 +44,8 @@
     "lab-phy-ampere": "scripts/check-phy-ampere.cjs",
     "lab-phy-mass": "scripts/check-phy-mass.cjs",
     "lab-phy-selector": "scripts/check-phy-selector.cjs",
-    "lab-phy-sensor": "scripts/check-phy-sensor.cjs"
+    "lab-phy-sensor": "scripts/check-phy-sensor.cjs",
+    "lab-phy-resonance": "scripts/check-phy-resonance.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2456,6 +2457,40 @@
       "api": "PhySensor",
       "kind": "support",
       "source": "phy-sensor-view.js",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-resonance",
+      "title": "阻抗与谐振 · 电感、电容对交变电流的作用交互实验模型（纯电阻 / RL / RC / RLC 串联四模式、XL=2πfL 与 XC=1/(2πfC)、Z=√(R²+X²)、I=U/Z、相位 φ、f₀=1/(2π√(LC)) 与 Q=(1/R)√(L/C)、测量表 CSV、记录本与全真电学平台互通）",
+      "api": "PhyResonanceModel",
+      "kind": "support",
+      "source": "phy-resonance.js",
+      "style": "phy-resonance.css",
+      "suite": "lab-phy-resonance",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-resonance-draw",
+      "title": "阻抗与谐振画布绘制层（串联电路与电流粒子动效、阻抗三角形与相位角、I–f 响应曲线与 f₀ 标记、可拖频率轨道）",
+      "api": "PhyResonanceDraw",
+      "kind": "support",
+      "source": "phy-resonance-draw.js",
+      "suite": "lab-phy-resonance",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-resonance-view",
+      "title": "阻抗与谐振视图（四模式切换、滑杆与轨道拖动、键盘微调、自动扫频、调谐到 f₀、测量表/CSV、记录本与全真电学平台互通）",
+      "api": "PhyResonance",
+      "kind": "support",
+      "source": "phy-resonance-view.js",
+      "suite": "lab-phy-resonance",
       "pages": [
         "物理演示.html"
       ]

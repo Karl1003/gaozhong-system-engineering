@@ -185,8 +185,8 @@
     }
   ],
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 12190282,
-  "sha256": "2e3c3085e07963d766a43b1ed99957170e2f15f3cf7b4288e612619103ab73b5",
+  "bytes": 12841904,
+  "sha256": "f042359ebed08799ba7d036b305f8d9813209b54c4a3a379b1656ee5a0fc1c25",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "daysLeft": 26,
@@ -404,7 +404,7 @@
     "enabled": true,
     "ok": true,
     "reason": "",
-    "version": "v2split-exam-v1.6",
+    "version": "v2split-exam-v1.7",
     "modules": {
       "data": true,
       "grade": true,
@@ -423,6 +423,68 @@
       "questionsSha256": "a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727",
       "sourceHtmlSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
       "methodSha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
+    },
+    "paperCount": 2,
+    "papers": [
+      {
+        "id": "SX",
+        "subject": "数学",
+        "source": "盘点/项目体系/回执/P-209/隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCount": 19,
+        "objectiveCount": 14,
+        "subjectiveCount": 5,
+        "objectiveScore": 73,
+        "subjectiveScore": 77,
+        "totalScore": 150,
+        "methodCardCount": 19,
+        "checks": 10,
+        "sourceHashes": {
+          "questionsSha256": "a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727",
+          "sourceHtmlSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
+          "methodSha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
+        }
+      },
+      {
+        "id": "WL",
+        "subject": "物理",
+        "source": "盘点/项目体系/回执/P-209/隔离试跑/v23-物理15题整卷/data/physics-exam-pack.json",
+        "questionCount": 15,
+        "objectiveCount": 10,
+        "subjectiveCount": 5,
+        "objectiveScore": 40,
+        "subjectiveScore": 60,
+        "totalScore": 100,
+        "methodCardCount": 0,
+        "checks": 12,
+        "sourceHashes": {
+          "questionsSha256": "c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22",
+          "sourceHtmlSha256": "",
+          "methodSha256": "",
+          "verifiedSha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903",
+          "judgmentSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2",
+          "modelsSha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648",
+          "pdfSha256": "22674a86ce1a120e8a9554de7a115228ce5b46ada1fb31cabb01db14a1dae80d"
+        }
+      }
+    ],
+    "physics": {
+      "source": "盘点/项目体系/回执/P-209/隔离试跑/v23-物理15题整卷/data/physics-exam-pack.json",
+      "questionCount": 15,
+      "objectiveCount": 10,
+      "subjectiveCount": 5,
+      "objectiveScore": 40,
+      "subjectiveScore": 60,
+      "totalScore": 100,
+      "checks": 12,
+      "sourceHashes": {
+        "questionsSha256": "c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22",
+        "sourceHtmlSha256": "",
+        "methodSha256": "",
+        "verifiedSha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903",
+        "judgmentSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2",
+        "modelsSha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648",
+        "pdfSha256": "22674a86ce1a120e8a9554de7a115228ce5b46ada1fb31cabb01db14a1dae80d"
+      }
     }
   },
   "judgment": {
@@ -461,6 +523,40 @@
       "GK2026-SX-17",
       "GK2026-SX-18",
       "GK2026-SX-19"
+    ]
+  },
+  "physicsJudgment": {
+    "enabled": true,
+    "ok": true,
+    "reason": "",
+    "source": "盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
+    "sourceSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2",
+    "schema": "p209-physics-judgment-cards/v1",
+    "version": "v1.0",
+    "count": 15,
+    "typeCount": 4,
+    "compositeCount": 7,
+    "linkedCompositeQuestions": 7,
+    "reviewStatus": "draft",
+    "modelCount": 15,
+    "modelSource": "盘点/项目体系/回执/P-209/隔离试跑/v22-题目模型卡-v1/data/题目模型卡-v1.json",
+    "modelSourceSha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648",
+    "ids": [
+      "GK2026-WL-01",
+      "GK2026-WL-02",
+      "GK2026-WL-03",
+      "GK2026-WL-04",
+      "GK2026-WL-05",
+      "GK2026-WL-06",
+      "GK2026-WL-07",
+      "GK2026-WL-08",
+      "GK2026-WL-09",
+      "GK2026-WL-10",
+      "GK2026-WL-11",
+      "GK2026-WL-12",
+      "GK2026-WL-13",
+      "GK2026-WL-14",
+      "GK2026-WL-15"
     ]
   }
 }

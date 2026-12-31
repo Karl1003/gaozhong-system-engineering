@@ -10,7 +10,7 @@ import { renderClientScript } from './浏览器/组合.mjs';
 import { renderDocument } from './模板/文档.mjs';
 import { buildQualityReview, renderQualityReview } from '../quality-review.mjs';
 import { levelOf, summarizeEssence, summarizeLectures, LEVEL_QUIZ } from '../essence.mjs';
-import { loadJudgment } from './应试/判断.mjs';
+import { loadJudgment, loadPhysicsJudgment } from './应试/判断.mjs';
 
 const EXAM_SOURCE = '盘点/项目体系/回执/P-209/隔离试跑/v8-数学19题整卷/questions.json';
 
@@ -57,8 +57,9 @@ async function loadExamModule(workspace) {
     storage: Boolean(storageModule),
     interface: Boolean(viewModule)
   };
-  const makeReport = (ok, reason, pack) => {
-    const loaded = pack && pack.ok ? pack : null;
+  const makeReport = (ok, reason, packs) => {
+    const loaded = Array.isArray(packs) ? packs.filter((item) => item && item.ok) : [];
+    const primary = loaded[0] || null;
     return {
       enabled: modules.interface,
       ok: Boolean(ok),
@@ -66,49 +67,85 @@ async function loadExamModule(workspace) {
       version: viewModule && viewModule.EXAM_VERSION ? viewModule.EXAM_VERSION : '',
       modules,
       source: EXAM_SOURCE,
-      questionCount: loaded ? loaded.questionCount : 0,
-      objectiveCount: loaded ? loaded.objectiveCount : 0,
-      subjectiveCount: loaded ? loaded.subjectiveCount : 0,
-      objectiveScore: loaded ? loaded.objectiveScore : 0,
-      subjectiveScore: loaded ? loaded.subjectiveScore : 0,
-      totalScore: loaded ? loaded.totalScore : 0,
-      methodCardCount: loaded ? loaded.methodCardCount : 0,
-      sourceHashes: loaded ? loaded.sourceHashes : {}
+      paperCount: loaded.length,
+      papers: loaded.map((pack) => ({
+        id: pack.subjectName === '物理' ? 'WL' : 'SX',
+        subject: pack.subjectName || '',
+        source: pack.source,
+        questionCount: pack.questionCount,
+        objectiveCount: pack.objectiveCount,
+        subjectiveCount: pack.subjectiveCount,
+        objectiveScore: pack.objectiveScore,
+        subjectiveScore: pack.subjectiveScore,
+        totalScore: pack.totalScore,
+        methodCardCount: pack.methodCardCount || 0,
+        checks: Object.keys(pack.checks || {}).length,
+        sourceHashes: pack.sourceHashes || {}
+      })),
+      questionCount: primary ? primary.questionCount : 0,
+      objectiveCount: primary ? primary.objectiveCount : 0,
+      subjectiveCount: primary ? primary.subjectiveCount : 0,
+      objectiveScore: primary ? primary.objectiveScore : 0,
+      subjectiveScore: primary ? primary.subjectiveScore : 0,
+      totalScore: primary ? primary.totalScore : 0,
+      methodCardCount: primary ? primary.methodCardCount : 0,
+      sourceHashes: primary ? primary.sourceHashes : {},
+      physics: loaded[1] ? {
+        source: loaded[1].source,
+        questionCount: loaded[1].questionCount,
+        objectiveCount: loaded[1].objectiveCount,
+        subjectiveCount: loaded[1].subjectiveCount,
+        objectiveScore: loaded[1].objectiveScore,
+        subjectiveScore: loaded[1].subjectiveScore,
+        totalScore: loaded[1].totalScore,
+        checks: Object.keys(loaded[1].checks || {}).length,
+        sourceHashes: loaded[1].sourceHashes || {}
+      } : null
     };
   };
   if (!viewModule) {
-    return { enabled: false, ok: false, reason: 'M4 界面模块未接入', cardHtml: '', clientHtml: '', css: '', report: makeReport(false, 'M4 界面模块未接入', null) };
+    return { enabled: false, ok: false, reason: 'M4 界面模块未接入', cardHtml: '', clientHtml: '', css: '', report: makeReport(false, 'M4 界面模块未接入', []) };
   }
   const { renderExamCard, renderExamClient, renderExamStyles } = viewModule;
   const css = typeof renderExamStyles === 'function' ? renderExamStyles() : '';
-  const degraded = (reason, pack) => ({
+  const degraded = (reason, packs) => ({
     enabled: true,
     ok: false,
     reason,
-    cardHtml: renderExamCard({ pack: { ok: false, reason } }),
+    cardHtml: renderExamCard({ packs: [{ ok: false, reason }] }),
     clientHtml: '',
     css,
-    report: makeReport(false, reason, pack || null)
+    report: makeReport(false, reason, packs || [])
   });
   if (!dataModule) return degraded('M1 数据模块未接入');
-  let pack;
+  let loadedPacks;
   try {
-    pack = dataModule.loadExamPack(workspace);
+    loadedPacks = typeof dataModule.loadExamPacks === 'function'
+      ? dataModule.loadExamPacks(workspace)
+      : { ok: false, reason: 'M1 数据模块缺少多卷加载入口', packs: [] };
   } catch (error) {
-    pack = { ok: false, reason: 'M1 读数据异常：' + error.message };
+    loadedPacks = { ok: false, reason: 'M1 读数据异常：' + error.message, packs: [] };
   }
-  if (!pack || !pack.ok) return degraded(pack && pack.reason ? pack.reason : 'M1 数据闸门未过');
+  if (!loadedPacks || !loadedPacks.ok) {
+    return degraded(loadedPacks && loadedPacks.reason ? loadedPacks.reason : 'M1 数据闸门未过', loadedPacks && loadedPacks.packs ? loadedPacks.packs : []);
+  }
+  const packs = loadedPacks.packs;
   const missing = [];
   if (!gradeModule) missing.push('判分');
   if (!storageModule) missing.push('存储');
-  if (missing.length) return degraded('缺少模块：' + missing.join('、'), pack);
+  if (missing.length) return degraded('缺少模块：' + missing.join('、'), packs);
   try {
-    const judgment = loadJudgment(workspace, pack);
-    const clientHtml = renderExamClient({ pack, grade: gradeModule, storage: storageModule, judgment });
-    const cardHtml = renderExamCard({ pack });
-    return { enabled: true, ok: true, reason: '', cardHtml, clientHtml, css, judgment, report: makeReport(true, '', pack) };
+    const judgment = loadJudgment(workspace, packs[0]);
+    const physicsJudgment = loadPhysicsJudgment(workspace, packs[1]);
+    const clientHtml = renderExamClient({
+      packs: packs.map((pack, index) => ({ pack, judgment: index === 0 ? judgment : physicsJudgment })),
+      grade: gradeModule,
+      storage: storageModule
+    });
+    const cardHtml = renderExamCard({ packs });
+    return { enabled: true, ok: true, reason: '', cardHtml, clientHtml, css, judgment, physicsJudgment, report: makeReport(true, '', packs) };
   } catch (error) {
-    return degraded('M4 渲染异常：' + error.message, pack);
+    return degraded('M4 渲染异常：' + error.message, packs);
   }
 }
 
@@ -127,6 +164,7 @@ export async function buildPreview(metaUrl) {
   const coverageHtml = renderCoverage({ coverageStats, qualityStats, qualityReview });
   const examPatch = await loadExamModule(paths.workspace);
   const judgmentReport = summarizeJudgment(examPatch.judgment);
+  const physicsJudgmentReport = summarizeJudgment(examPatch.physicsJudgment);
   const cssPage = renderPageStyles() + (examPatch.css || '');
   const js = renderClientScript(LEVEL_QUIZ) + (examPatch.clientHtml || '');
   const context = {
@@ -147,6 +185,7 @@ export async function buildPreview(metaUrl) {
     LEVEL_QUIZ,
     examPatch,
     judgmentReport,
+    physicsJudgmentReport,
     examCardHtml: examPatch.cardHtml || ''
   };
   const html = renderDocument(context);

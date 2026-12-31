@@ -1,6 +1,6 @@
 ---
 name: p209-split-maintain
-description: 维护 P-209 应试板块的 v2-split 多文件生成工程（v5.1 主柱 + v2split-exam-v1.6 应试模块 + 数学 19 题四层判断逻辑卡草案：题目模型/真题/题型/复合）；修改数据读取、内容渲染、页面模板、浏览器交互、应试模块或报告后，重建并跑 51 项内部检查、应试模块 92 项验收与已知基线对比。
+description: 维护 P-209 应试板块的 v2-split 多文件生成工程（v5.1 主柱 + v2split-exam-v1.7 双卷应试模块：数学 19 题 + 物理 15 题整卷，含数学/物理四层判断逻辑卡草案：题目模型/真题/题型/复合与原卷图内嵌）；修改数据读取、内容渲染、页面模板、浏览器交互、应试模块或报告后，重建并跑 54 项内部检查、应试模块 123 项验收与已知基线对比。
 ---
 
 # P-209 拆分工程维护
@@ -13,11 +13,13 @@ description: 维护 P-209 应试板块的 v2-split 多文件生成工程（v5.1 
 
 - 只写 `v2-split/`；原始数据、示例、P-206 渲染器、v2 与既有 skills 均只读。
 - `check-preview-v2.mjs`、`essence.mjs`、`curation.mjs`、`quality-review.mjs` 必须保持与 `../v2/` 逐字节一致。
-- `index.html` 固定为 `12190282` 字节，SHA-256 固定为 `2e3c3085e07963d766a43b1ed99957170e2f15f3cf7b4288e612619103ab73b5`；`report.json` 的 `examPatch.version` 固定为 `v2split-exam-v1.6`，`judgment` 摘要固定为 19 真题卡 + 4 题型卡 + 10 复合卡（10 题挂复合、9 题单点）+ 19 题目模型卡（v22 `595df7b9…3a648`）、`reviewStatus='draft'`、v19 v2.1 数据哈希 `75b7389d…57783`。
-- 四层判断逻辑卡随默认构建启用（`P209_JUDGMENT_OFF=1` 可关闭，关闭态 12,086,777 B / `832b9c4b…ce4d16`）；只读取 v19 v2.1 判断库与 v22 题目模型卡层，不修改数据源；结果页默认折叠、作答页不渲染，卡片显著标注「规则草案 · 未审定」，按题目模型 / 真题判断 / 题型判断 / 复合判断四段呈现。
+- `index.html` 固定为 `12841904` 字节，SHA-256 固定为 `f042359ebed08799ba7d036b305f8d9813209b54c4a3a379b1656ee5a0fc1c25`；`report.json` 的 `examPatch.version` 固定为 `v2split-exam-v1.7`，`paperCount=2`，数学主字段保持 19 题 / 150 分 / 73+77 / 19 方法卡，`physics` 摘要为 15 题 / 100 分 / 40+60 / 12 项数据闸门。
+- 数学 `judgment` 摘要固定为 19 真题卡 + 4 题型卡 + 10 复合卡（10 题挂复合、9 题单点）+ 19 题目模型卡（v22 `595df7b9…3a648`）、`reviewStatus='draft'`、v19 v2.1 数据哈希 `75b7389d…57783`；物理 `physicsJudgment` 摘要固定为 15 真题卡 + 4 题型卡 + 7 复合卡（7 题挂复合、8 题单点）+ 15 题目模型卡、`schema='p209-physics-judgment-cards/v1'`、`version='v1.0'`、`reviewStatus='draft'`、物理判断卡数据哈希 `15769ed8…19f2`、共享 v22 模型卡哈希 `595df7b9…3a648`。
+- 四层判断逻辑卡随默认构建启用（`P209_JUDGMENT_OFF=1` 可关闭，关闭态 `12665160` B / `d89f778cd9b6625a9c97ea6a8a5b428c783457821ce9991c86c8a09a0c1f1b92`）；只读取 v19 v2.1 判断库、物理 15 题判断卡与 v22 题目模型卡层，不修改数据源；结果页默认折叠、作答页不渲染，卡片显著标注「规则草案 · 未审定」，按题目模型 / 真题判断 / 题型判断 / 复合判断四段呈现。
+- 物理第二卷数据来自 `隔离试跑/v23-物理15题整卷/data/physics-exam-pack.json`（SHA `c984f5d1…f1e22`），12 项数据闸门含 15 题/100 分/10+5/模式/答案/4500 秒/11 题 12 图 dataURI SHA 重建/17 条自评细则/sourceAudit；11 题 12 张官方原卷图以 JPEG dataURI 内嵌，题干不再含 `（见图：…）` 图注括号，图注文字收进折叠 `<details class="p2ex-fignote">`。
 - `../v2/index.html` 保留旧冻结基线 SHA-256 `4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5`；合入应试模块后不再与正式 `index.html` 逐字节相等，这是预期分叉。
 - 只能使用 Node 内置模块与 `vendor/temml.cjs`；产物保持离线单文件，运行态无外链、无 `fetch`/`XMLHttpRequest`、无公式库。
-- 不改题号、日期、数据口径、旧主柱 DOM 钩子、ARIA、键盘操作和既有 localStorage 键；应试模块固定使用 `p209-v2split-exam-v1`。
+- 不改题号、日期、数据口径、旧主柱 DOM 钩子、ARIA、键盘操作和既有 localStorage 键；数学固定 `p209-v2split-exam-v1`（root `p2-exam-root`，卷号 `SX`），物理固定 `p209-v2split-exam-v1-WL`（root `p2-exam-root-WL`，卷号 `WL`），默认活动卷为数学。
 - 旧 `回执/P-209/补丁包-v2split/` 已删除；当前唯一实现、验收入口与维护对象为本目录。
 
 ## 模块导航
@@ -30,10 +32,10 @@ description: 维护 P-209 应试板块的 v2-split 多文件生成工程（v5.1 
 | 页面 CSS | `源码/样式/页面.mjs` |
 | 嵌入 HTML 的浏览器端行为 | `源码/浏览器/`，组装顺序见 `组合.mjs` |
 | HTML 骨架、五区、弹层 | `源码/模板/` |
-| report、审校 JSON、内部 51 项检查、写盘 | `源码/报告/` |
-| 应试模块 M1—M4 | `源码/应试/{数据,判分,存储,界面}.mjs` |
-| 判断逻辑卡（数学 19 题四层：题目模型/真题/题型/复合，规则草案） | `源码/应试/判断.mjs`，只读 v19 v2.1 判断库与 v22 题目模型卡层 |
-| 官方应试验收 | 根 `验收-应试模块.mjs`（92 断言，含 Edge 无头运行态与 Q1/Q3 模型+三层判断卡展开） |
+| report、审校 JSON、内部 54 项检查、写盘 | `源码/报告/` |
+| 应试模块 M1—M4（双卷） | `源码/应试/{数据,判分,存储,界面}.mjs` |
+| 判断逻辑卡（数学 19 题 + 物理 15 题四层，规则草案） | `源码/应试/判断.mjs`，只读 v19 v2.1 判断库、物理 15 题判断卡与 v22 题目模型卡层 |
+| 官方应试验收 | 根 `验收-应试模块.mjs`（123 断言，含 Edge 无头双卷运行态、原卷图与 Q4/Q11 判断卡展开，12 张截图） |
 | 调用顺序 | `源码/编排.mjs` 与根 `build-preview-v2.mjs` |
 
 原行号到新模块的完整对应见工程根 `拆分映射表.md`。
@@ -46,6 +48,6 @@ description: 维护 P-209 应试板块的 v2-split 多文件生成工程（v5.1 
 node "prototype/v2-split/skill/p209-split-maintain/scripts/重建并校验.mjs"
 ```
 
-脚本依次运行构建（51 项内部检查全绿）、字节/SHA 核对、`judgment` 摘要与四层草案标注核对、`验收-应试模块.mjs`（92/92）、`check-preview-v2.mjs`（只允许 3 项已知存量失败：源统计 meta、编校修 P206-EXAM-0580、Edge selftest；否则报错）、四个冻结模块比对与原 v2 基线保留核对。成功末行必须是 `P209_SPLIT_GATE_OK ... checks=51 exam=92/92`。
+脚本依次运行构建（54 项内部检查全绿）、字节/SHA 核对、`examPatch/judgment/physicsJudgment` 摘要与双卷运行态核对、关闭判断卡基线核对（54 项全绿 + `12665160` B / `d89f778c…1b92`）并恢复默认构建、`验收-应试模块.mjs`（123/123）、`check-preview-v2.mjs`（只允许 3 项已知存量失败：源统计 meta、编校修 P206-EXAM-0580、Edge selftest；否则报错）、四个冻结模块比对与原 v2 基线保留核对。成功末行必须是 `P209_SPLIT_GATE_OK ... checks=54 exam=123/123`。
 
 详细修改流程见 `workflow.md`，高风险细节见 `pitfalls.md`。

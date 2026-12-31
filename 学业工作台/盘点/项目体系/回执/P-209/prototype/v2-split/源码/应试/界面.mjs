@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.6';
+export const EXAM_VERSION = 'v2split-exam-v1.7';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -150,6 +150,14 @@ const EXAM_CSS = `
 .p2ex-msg{padding:8px 10px;border-radius:10px;border:1px solid #7a6330;background:#1c1a0e;color:#f0c37e;font-size:13px;margin-bottom:10px}
 .p2ex-msg--ok{border-color:#2e6b4d;background:#0c1f17;color:#7ef0b2}
 .p2ex-root button:focus-visible,.p2ex-root input:focus-visible,.p2ex-root textarea:focus-visible,.p2ex-root summary:focus-visible{outline:2px solid #5ad1e6;outline-offset:2px}
+.p2-exam-paper{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed #1e3558}
+.p2-exam-paper .p2-exam-status{margin:0;flex:1 1 240px}
+.p2ex-figure{margin:8px 0 10px;padding:8px;border:1px solid #2a4f78;border-radius:10px;background:#07101e}
+.p2ex-figure-badge{display:inline-block;margin-bottom:6px;padding:1px 8px;border-radius:999px;font-size:12px;color:#f0c37e;background:#1b190e;border:1px solid #7a6330}
+.p2ex-figure-img{display:block;max-width:100%;height:auto;margin:6px 0;padding:4px;border-radius:8px;background:#fff}
+.p2ex-fignote{margin-top:4px;font-size:12px;color:#9db6d6}
+.p2ex-fignote summary{cursor:pointer;color:#7ee3f2}
+.p2ex-fignote ul{margin:4px 0 0 18px;padding:0}
 @media (max-width:640px){.p2ex-mask{padding:8px}.p2ex-dialog{border-radius:14px}.p2ex-body{padding:10px}}
 `;
 
@@ -157,31 +165,48 @@ export function renderExamStyles() {
   return EXAM_CSS;
 }
 
-export function renderExamCard({ pack }) {
-  if (!pack || !pack.ok) {
-    const reason = pack && pack.reason ? pack.reason : '数据模块未接入';
+function paperIdOf(pack) {
+  return pack && (pack.subject === 'WL' || pack.subjectName === '物理') ? 'WL' : 'SX';
+}
+
+export function renderExamCard({ packs, pack }) {
+  const list = Array.isArray(packs) && packs.length ? packs : (pack ? [pack] : []);
+  const ready = list.filter((item) => item && item.ok);
+  if (!ready.length) {
+    const first = list[0] || pack;
+    const reason = first && first.reason ? first.reason : '数据模块未接入';
     return `<div class="p2-ovcard p2-exam-card p2-exam-card--degraded" data-exam-card="degraded">
   <div class="p2-ovcard-head"><h3>今日应试 · 整卷闭环</h3><span class="p2-ovskey">降级占位</span></div>
   <p class="p2-ovnote">应试模块暂不可用：${esc(reason)}。主工作台五区、考法与回炉不受影响。</p>
 </div>`;
   }
-  const subject = pack.subjectName || '数学';
-  const title = pack.sourceTitle || '高考数学';
-  const days = daysBetween(pack.baseDate, pack.examDate);
-  const countdown = formatClock(pack.timeLimitSeconds || 7200);
-  const dateLine = days === null ? '' : `距 ${esc(pack.examDate)} · ${days} 天（基准 ${esc(pack.baseDate)}）`;
-  return `<div class="p2-ovcard p2-exam-card" data-exam-card="ready" data-exam-source="${esc(pack.source)}">
-  <div class="p2-ovcard-head"><h3>今日应试 · ${esc(subject)} ${pack.questionCount} 题整卷</h3><span class="p2-ovskey">v2-split 应试 · 离线</span></div>
-  <p class="p2-ovnote">${esc(title)} · ${pack.questionCount} 题 / ${pack.totalScore} 分。客观 ${pack.objectiveCount} 题 ${pack.objectiveScore} 分自动判，主观 ${pack.subjectiveCount} 题 ${pack.subjectiveScore} 分只自评；提交后错题进回炉，回炉通过排下次复测。</p>
-  <div class="p2-exam-meta"><span>${dateLine}</span><span>限时 ${countdown} · 到时自动交卷</span></div>
-  <p class="p2-exam-status" data-exam-status>尚未诊断 · ${pack.questionCount} 题整卷 · 客观 ${pack.objectiveCount} 题自动判</p>
-  <button type="button" class="p2-btn p2-btn--primary p2-exam-open" data-exam-open="1">开始 ${pack.questionCount} 题整卷</button>
+  const primary = ready[0];
+  const title = primary.sourceTitle || '高考数学';
+  const days = daysBetween(primary.baseDate, primary.examDate);
+  const dateLine = days === null ? '' : `距 ${esc(primary.examDate)} · ${days} 天（基准 ${esc(primary.baseDate)}）`;
+  const subjectTitle = ready.length > 1
+    ? ready.map((item) => `${item.subjectName} ${item.questionCount} 题`).join(' + ')
+    : `${primary.subjectName} ${primary.questionCount} 题`;
+  const notes = ready.map((item) => `${item.subjectName} ${item.questionCount} 题 / ${item.totalScore} 分（客观 ${item.objectiveCount} 题 ${item.objectiveScore} 分自动判，主观 ${item.subjectiveCount} 题 ${item.subjectiveScore} 分只自评）`).join('；');
+  const limits = ready.map((item) => `<span>${esc(item.subjectName)} 限时 ${formatClock(item.timeLimitSeconds || 7200)}</span>`).join('');
+  const papers = ready.map((item) => {
+    const id = paperIdOf(item);
+    return `<div class="p2-exam-paper" data-exam-paper="${id}">
+    <p class="p2-exam-status" data-exam-status="${id}">尚未诊断 · ${esc(item.subjectName)} ${item.questionCount} 题整卷 · 客观 ${item.objectiveCount} 题自动判</p>
+    <button type="button" class="p2-btn${id === 'SX' ? ' p2-btn--primary' : ''} p2-exam-open" data-exam-open="${id}">开始 ${esc(item.subjectName)} ${item.questionCount} 题整卷</button>
+  </div>`;
+  }).join('\n  ');
+  return `<div class="p2-ovcard p2-exam-card" data-exam-card="ready" data-exam-source="${esc(primary.source)}" data-exam-paper-count="${ready.length}">
+  <div class="p2-ovcard-head"><h3>今日应试 · ${esc(subjectTitle)}整卷</h3><span class="p2-ovskey">v2-split 应试 · 离线</span></div>
+  <p class="p2-ovnote">${esc(title)} · ${esc(notes)}。提交后错题进回炉，回炉通过排下次复测。</p>
+  <div class="p2-exam-meta"><span>${dateLine}</span>${limits}</div>
+  ${papers}
 </div>`;
 }
 
-function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, createExamStore, EXAM_STORAGE_KEY, VERSION, JUDGMENT) {
+function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, createExamStore, STORAGE_KEY, VERSION, JUDGMENT, ROOT_ID, PAPER_ID, onActivate) {
   'use strict';
-  const STORE = createExamStore(window.localStorage, EXAM_STORAGE_KEY);
+  const STORE = createExamStore(window.localStorage, STORAGE_KEY);
   let state = STORE.load();
   let mode = 'exam';
   let reviewFeedback = '';
@@ -244,7 +269,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     return gradeAll(PACK, state.answers);
   }
   function statusText() {
-    if (!state.submitted) return '尚未诊断 · ' + PACK.questionCount + ' 题整卷 · 客观 ' + PACK.objectiveCount + ' 题自动判';
+    if (!state.submitted) return '尚未诊断 · ' + (PACK.subjectName || '') + ' ' + PACK.questionCount + ' 题整卷 · 客观 ' + PACK.objectiveCount + ' 题自动判';
     const result = getResult();
     if (state.review && state.review.status === 'passed') {
       return '已通过回炉 · 客观 ' + result.autoScore + '/' + result.objectiveMax + ' · 下次 ' + (state.review.nextDue || PACK.reviewNextDueAfterPass);
@@ -253,9 +278,9 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     return '已判分 · 客观 ' + result.autoScore + '/' + result.objectiveMax + ' · 全对 ' + result.correctCount + '/' + result.objectiveCount + ' · 待回炉 ' + left + ' 题';
   }
   function updateCards() {
-    qa('[data-exam-status]').forEach((el) => { el.textContent = statusText(); });
-    qa('[data-exam-open]').forEach((el) => {
-      el.textContent = state.submitted ? '继续：结果 / 回炉' : '开始 ' + PACK.questionCount + ' 题整卷';
+    qa('[data-exam-status="' + PAPER_ID + '"]').forEach((el) => { el.textContent = statusText(); });
+    qa('[data-exam-open="' + PAPER_ID + '"]').forEach((el) => {
+      el.textContent = state.submitted ? '继续：结果 / 回炉' : '开始 ' + (PACK.subjectName || '') + ' ' + PACK.questionCount + ' 题整卷';
     });
   }
   function remainingSeconds() {
@@ -270,7 +295,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     return String(minutes).padStart(2, '0') + ':' + String(rest).padStart(2, '0');
   }
   function updateTimerUI() {
-    const el = document.getElementById('p2ex-timer');
+    const el = q('#p2ex-timer', ensureRoot());
     if (!el) return;
     const left = remainingSeconds();
     el.textContent = '剩余 ' + formatClock(left);
@@ -308,10 +333,10 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     timerHandle = setInterval(tickTimer, 1000);
   }
   function ensureRoot() {
-    let el = document.getElementById('p2-exam-root');
+    let el = document.getElementById(ROOT_ID);
     if (!el) {
       el = document.createElement('div');
-      el.id = 'p2-exam-root';
+      el.id = ROOT_ID;
       el.className = 'p2ex-root';
       el.hidden = true;
       document.body.appendChild(el);
@@ -363,6 +388,18 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     }
     const score = rubrics.length ? Math.round(item.maxScore * done / rubrics.length * 10) / 10 : 0;
     return '自评参考分：' + score + ' / ' + item.maxScore + '（勾选 ' + done + '/' + rubrics.length + ' 条；自评，不计入客观分）';
+  }
+  function figureHtml(item) {
+    const figure = item.figure;
+    if (!figure || !figure.dependent) return '';
+    const images = (figure.items || []).map((entry, index) => {
+      const label = '第 ' + item.n + ' 题图' + (figure.items.length > 1 ? '（' + (index + 1) + '）' : '');
+      return '<img class="p2ex-figure-img" loading="lazy" alt="' + esc(label) + '" src="' + esc(entry.dataUri) + '">';
+    }).join('');
+    const notes = (figure.notes || []).length
+      ? '<details class="p2ex-fignote"><summary>图注文字（辅助转写，非原图）</summary><ul>' + figure.notes.map((line) => '<li>' + rich(line) + '</li>').join('') + '</ul></details>'
+      : '';
+    return '<figure class="p2ex-figure" data-figure-qid="' + esc(item.id) + '"><div class="p2ex-figure-badge">图依赖 · 官方原卷图</div>' + images + notes + '</figure>';
   }
   function methodCardHtml(item, open) {
     const card = PACK.methodCards && PACK.methodCards[item.id];
@@ -469,6 +506,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     let html = '<section class="' + cls + '" data-qid="' + esc(item.id) + '" data-mode="' + esc(item.scoringMode) + '">';
     html += questionHead(item, extra);
     html += '<div class="p2ex-stem">' + rich(item.stem) + '</div>';
+    html += figureHtml(item);
     if (!result) html += inputHtml(item, answers, opts.prefix || 'exam');
     if (result) {
       const userAns = answers ? answers[item.id] : '';
@@ -479,7 +517,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
         html += '<div>你的作答：<b>' + esc(String(userAns || '').slice(0, 160) || '（未写）') + '</b></div>';
         const checkedRubric = state.selfEval[item.id] || [];
         const rubrics = item.rubric || [];
-        html += '<div class="p2ex-note">自评细则（勾选你已做到的点，只算自评参考分，不计入 73 分客观分）：</div>';
+        html += '<div class="p2ex-note">自评细则（勾选你已做到的点，只算自评参考分，不计入 ' + PACK.objectiveScore + ' 分客观分）：</div>';
         html += rubrics.map((line, index) => {
           return '<label class="p2ex-rubric"><input type="checkbox" class="p2ex-rubric-box" data-rubric-qid="' + esc(item.id) + '" data-idx="' + index + '"' + (checkedRubric[index] ? ' checked' : '') + '><span>' + rich(line) + '</span></label>';
         }).join('');
@@ -507,7 +545,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       const reviewCount = state.review && Array.isArray(state.review.wrongIds) ? state.review.wrongIds.length : result.reviewIds.length;
       html += '<button type="button" class="p2-btn p2-btn--primary" id="p2ex-open-review" data-exam-open-review="1">回炉错题（' + reviewCount + ' 题）</button>';
     }
-    html += '<span class="p2ex-note">回炉：只重做未全对题，全部全对才通过；通过后按 v8 口径排下次 ' + esc(PACK.reviewNextDueAfterPass || '2027-01-02') + '。</span></div>';
+    html += '<span class="p2ex-note">回炉：只重做未全对题，全部全对才通过；通过后按本卷口径排下次 ' + esc(PACK.reviewNextDueAfterPass || '2027-01-02') + '。</span></div>';
     const resultById = Object.fromEntries(result.items.map((item) => [item.id, item]));
     html += QUESTIONS.map((item) => {
       const itemResult = resultById[item.id];
@@ -541,7 +579,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     } else if (state.submitted) {
       body = resultSheetHtml();
     } else {
-      body = '<div class="p2ex-summary"><b>' + esc(PACK.sourceTitle || '2026 湖北高考数学') + '</b><span>' + PACK.questionCount + ' 题 / ' + PACK.totalScore + ' 分</span><span>客观 ' + PACK.objectiveCount + ' 题 ' + PACK.objectiveScore + ' 分自动判</span><span>主观 ' + PACK.subjectiveCount + ' 题 ' + PACK.subjectiveScore + ' 分只自评</span><span>基准 ' + esc(PACK.baseDate) + ' · 考试 ' + esc(PACK.examDate) + '</span></div>';
+      body = '<div class="p2ex-summary"><b>' + esc(PACK.sourceTitle || '2026 湖北高考') + '</b><span>' + PACK.questionCount + ' 题 / ' + PACK.totalScore + ' 分</span><span>客观 ' + PACK.objectiveCount + ' 题 ' + PACK.objectiveScore + ' 分自动判</span><span>主观 ' + PACK.subjectiveCount + ' 题 ' + PACK.subjectiveScore + ' 分只自评</span><span>基准 ' + esc(PACK.baseDate) + ' · 考试 ' + esc(PACK.examDate) + '</span></div>';
       body += examSheetHtml();
       body += '<div class="p2ex-actions"><button type="button" class="p2-btn p2-btn--primary" id="p2ex-submit" data-exam-submit="1">交卷并判分（客观 ' + PACK.objectiveCount + ' 题自动判）</button><span class="p2ex-note">作答自动保存在本机 localStorage；刷新后可继续。主观题不自动判分。</span></div>';
     }
@@ -564,6 +602,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     mode = nextMode === 'review' ? 'review' : 'exam';
     reviewFeedback = '';
     opened = true;
+    if (typeof onActivate === 'function') onActivate(PAPER_ID);
     if (!state.submitted) {
       ensureTimerStarted();
       if (!timerHandle) startTimerLoop();
@@ -713,19 +752,24 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
   root.addEventListener('change', handleDraftEvent);
   document.addEventListener('click', (event) => {
     const target = event.target;
-    if (target && typeof target.closest === 'function' && target.closest('[data-exam-open]')) openModal('exam');
+    if (!target || typeof target.closest !== 'function') return;
+    const trigger = target.closest('[data-exam-open]');
+    if (trigger && trigger.getAttribute('data-exam-open') === PAPER_ID) openModal('exam');
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && opened) closeModal();
   });
-  window.__p209ExamPatch = {
-    version: VERSION,
+  return {
+    paperId: PAPER_ID,
     open: () => openModal('exam'),
     close: closeModal,
     state: () => JSON.parse(JSON.stringify(state)),
     result: () => getResult(),
     timer: () => ({ remainingSeconds: remainingSeconds(), startedAt: state.timer ? state.timer.startedAt : null, autoSubmitted: Boolean(state.timer && state.timer.autoSubmitted) }),
     pack: () => ({
+      paperId: PAPER_ID,
+      subjectName: PACK.subjectName || '',
+      timeLimitSeconds: timeLimit,
       questionCount: PACK.questionCount,
       objectiveCount: PACK.objectiveCount,
       subjectiveCount: PACK.subjectiveCount,
@@ -738,9 +782,15 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       formulaCount: FORMULA_COUNT,
       formulaMissing: 0,
       methodCardCount: PACK.methodCardCount || 0,
-      methodSha256: PACK.methodSha256 || ''
+      methodSha256: PACK.methodSha256 || '',
+      storageKey: STORAGE_KEY
     }),
-    judgment: () => ({ count: Object.keys(JUDGMENT_CARDS).length, ids: Object.keys(JUDGMENT_CARDS), typeCount: Object.keys(JUDGMENT_TYPES).length, compositeCount: Object.keys(JUDGMENT_COMPOSITES).length, modelCount: Object.keys(JUDGMENT_MODELS).length }),
+    judgment: () => {
+      var ids = Object.keys(JUDGMENT_CARDS);
+      var linked = ids.filter(function(id){ var card = JUDGMENT_CARDS[id]; return !!(card && card.compositeIds && card.compositeIds.length); }).length;
+      var drafts = ids.filter(function(id){ return JUDGMENT_CARDS[id] && JUDGMENT_CARDS[id].reviewStatus === 'draft'; }).length;
+      return { count: ids.length, ids: ids, typeCount: Object.keys(JUDGMENT_TYPES).length, compositeCount: Object.keys(JUDGMENT_COMPOSITES).length, linkedCompositeQuestions: linked, modelCount: Object.keys(JUDGMENT_MODELS).length, reviewStatus: ids.length && drafts === ids.length ? 'draft' : (drafts === 0 ? 'reviewed' : 'mixed') };
+    },
     reset: () => {
       state = STORE.clear();
       reviewFeedback = '';
@@ -751,8 +801,26 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
   };
 }
 
-export function renderExamClient({ pack, grade, storage, judgment }) {
-  const formula = buildFormulaMap(pack);
+export function renderExamClient({ packs, grade, storage }) {
+  const list = Array.isArray(packs) ? packs : [];
+  const baseKey = storage && storage.EXAM_STORAGE_KEY ? storage.EXAM_STORAGE_KEY : 'p209-v2split-exam-v1';
+  const entries = list.map((entry) => {
+    const pack = entry.pack;
+    const judgment = entry.judgment;
+    const paperId = paperIdOf(pack);
+    const formula = buildFormulaMap(pack);
+    return {
+      id: paperId,
+      storageKey: paperId === 'SX' ? baseKey : baseKey + '-' + paperId,
+      rootId: paperId === 'SX' ? 'p2-exam-root' : 'p2-exam-root-' + paperId,
+      pack,
+      formula: formula.map,
+      formulaCount: formula.count,
+      judgment: judgment && judgment.ok
+        ? { cards: judgment.cards || {}, types: judgment.types || {}, composites: judgment.composites || {}, models: judgment.models || {} }
+        : { cards: {}, types: {}, composites: {}, models: {} }
+    };
+  });
   const safeJson = (value) => JSON.stringify(value)
     .replace(/</g, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
@@ -762,11 +830,30 @@ export function renderExamClient({ pack, grade, storage, judgment }) {
     "  'use strict';",
     grade.clientGradeSource(),
     storage.clientStorageSource(),
-    '  var PACK = ' + safeJson(pack) + ';',
-    '  var FORMULA = ' + safeJson(formula.map) + ';',
-    '  var FORMULA_COUNT = ' + formula.count + ';',
-    '  var JUDGMENT = ' + safeJson(judgment && judgment.ok ? { cards: judgment.cards || {}, types: judgment.types || {}, composites: judgment.composites || {}, models: judgment.models || {} } : { cards: {}, types: {}, composites: {}, models: {} }) + ';',
-    '  (' + examClientRuntime.toString() + ')(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, createExamStore, EXAM_STORAGE_KEY, ' + JSON.stringify(EXAM_VERSION) + ', JUDGMENT);',
+    '  var PAPERS = ' + safeJson(entries) + ';',
+    '  var RUNTIMES = {};',
+    '  var ACTIVE_ID = PAPERS[0].id;',
+    '  function setActivePaper(id) { if (RUNTIMES[id]) ACTIVE_ID = id; }',
+    '  PAPERS.forEach(function(item){',
+    '    var runtime = (' + examClientRuntime.toString() + ')(item.pack, item.formula, item.formulaCount, gradeOne, gradeAll, createExamStore, item.storageKey, ' + JSON.stringify(EXAM_VERSION) + ', item.judgment, item.rootId, item.id, setActivePaper);',
+    '    RUNTIMES[item.id] = runtime;',
+    '  });',
+    '  function activeRuntime() { return RUNTIMES[ACTIVE_ID] || RUNTIMES[PAPERS[0].id]; }',
+    '  window.__p209ExamPatch = {',
+    '    version: ' + JSON.stringify(EXAM_VERSION) + ',',
+    '    papers: function(){ return PAPERS.map(function(item){ var api = RUNTIMES[item.id]; return { id: item.id, subjectName: item.pack.subjectName || "", questionCount: item.pack.questionCount, totalScore: item.pack.totalScore, storageKey: item.storageKey, rootId: item.rootId, pack: api.pack(), judgment: api.judgment() }; }); },',
+    '    activePaper: function(){ return ACTIVE_ID; },',
+    '    setActivePaper: function(id){ if (!RUNTIMES[id]) return false; ACTIVE_ID = id; return true; },',
+    '    open: function(){ activeRuntime().open(); },',
+    '    openPaper: function(id){ if (!RUNTIMES[id]) return false; ACTIVE_ID = id; RUNTIMES[id].open(); return true; },',
+    '    close: function(){ activeRuntime().close(); },',
+    '    state: function(){ return activeRuntime().state(); },',
+    '    result: function(){ return activeRuntime().result(); },',
+    '    timer: function(){ return activeRuntime().timer(); },',
+    '    pack: function(){ return activeRuntime().pack(); },',
+    '    judgment: function(){ return activeRuntime().judgment(); },',
+    '    reset: function(){ activeRuntime().reset(); }',
+    '  };',
     '})();'
   ].join('\n');
 }

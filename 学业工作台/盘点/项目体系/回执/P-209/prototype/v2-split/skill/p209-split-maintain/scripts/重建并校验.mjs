@@ -5,8 +5,10 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const expectedBytes = 12190282;
-const expectedSha256 = '2e3c3085e07963d766a43b1ed99957170e2f15f3cf7b4288e612619103ab73b5';
+const expectedBytes = 12841904;
+const expectedSha256 = 'f042359ebed08799ba7d036b305f8d9813209b54c4a3a379b1656ee5a0fc1c25';
+const closedBytes = 12665160;
+const closedSha256 = 'd89f778cd9b6625a9c97ea6a8a5b428c783457821ce9991c86c8a09a0c1f1b92';
 const oldIndexSha256 = '4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5';
 const knownPreviewFailures = ['源统计与 meta 一致', '编校修逐条核源', 'Edge 无头自测模式'];
 
@@ -25,14 +27,21 @@ function sha256(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 
+function parseChecks(out) {
+  const match = out.match(/checks (\{.*\})\n/);
+  if (!match) throw new Error('build 输出缺少 checks');
+  return JSON.parse(match[1]);
+}
+
+function assertAllChecks(checks, label) {
+  if (Object.keys(checks).length !== 54 || !Object.values(checks).every(Boolean)) {
+    throw new Error(label + '内部检查未全绿：' + JSON.stringify(Object.entries(checks).filter(([, value]) => !value)));
+  }
+}
+
 const build = run('build-preview-v2.mjs');
 if (build.status !== 0) throw new Error('build exited ' + build.status + '\n' + build.out.slice(-1200));
-const checkMatch = build.out.match(/checks (\{.*\})\n/);
-if (!checkMatch) throw new Error('build 输出缺少 checks');
-const checks = JSON.parse(checkMatch[1]);
-if (Object.keys(checks).length !== 51 || !Object.values(checks).every(Boolean)) {
-  throw new Error('内部检查未全绿：' + JSON.stringify(Object.entries(checks).filter(([, value]) => !value)));
-}
+assertAllChecks(parseChecks(build.out), '');
 
 const indexFile = path.join(root, 'index.html');
 const bytes = fs.statSync(indexFile).size;
@@ -42,16 +51,43 @@ if (bytes !== expectedBytes || digest !== expectedSha256) {
 }
 
 const report = JSON.parse(fs.readFileSync(path.join(root, 'report.json'), 'utf8'));
+if (!(report.examPatch && report.examPatch.ok === true && report.examPatch.enabled === true && report.examPatch.version === 'v2split-exam-v1.7' && report.examPatch.paperCount === 2 && Array.isArray(report.examPatch.papers) && report.examPatch.papers.length === 2 && report.examPatch.questionCount === 19 && report.examPatch.totalScore === 150 && report.examPatch.objectiveScore === 73 && report.examPatch.subjectiveScore === 77 && report.examPatch.methodCardCount === 19 && report.examPatch.physics && report.examPatch.physics.questionCount === 15 && report.examPatch.physics.totalScore === 100 && report.examPatch.physics.objectiveScore === 40 && report.examPatch.physics.subjectiveScore === 60 && report.examPatch.physics.checks === 12)) {
+  throw new Error('examPatch 报告摘要不匹配：' + JSON.stringify(report.examPatch));
+}
 if (!(report.judgment && report.judgment.enabled === true && report.judgment.ok === true && report.judgment.count === 19 && report.judgment.typeCount === 4 && report.judgment.compositeCount === 10 && report.judgment.linkedCompositeQuestions === 10 && report.judgment.reviewStatus === 'draft' && report.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.judgment.modelCount === 19 && report.judgment.modelSource && report.judgment.modelSource.includes('v22-题目模型卡-v1') && report.judgment.modelSourceSha256 === '595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648')) {
   throw new Error('judgment 报告摘要不匹配：' + JSON.stringify(report.judgment));
 }
+if (!(report.physicsJudgment && report.physicsJudgment.enabled === true && report.physicsJudgment.ok === true && report.physicsJudgment.count === 15 && report.physicsJudgment.typeCount === 4 && report.physicsJudgment.compositeCount === 7 && report.physicsJudgment.linkedCompositeQuestions === 7 && report.physicsJudgment.reviewStatus === 'draft' && report.physicsJudgment.schema === 'p209-physics-judgment-cards/v1' && report.physicsJudgment.version === 'v1.0' && report.physicsJudgment.sourceSha256 === '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2' && report.physicsJudgment.modelCount === 15 && report.physicsJudgment.modelSource && report.physicsJudgment.modelSource.includes('v22-题目模型卡-v1') && report.physicsJudgment.modelSourceSha256 === '595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648')) {
+  throw new Error('physicsJudgment 报告摘要不匹配：' + JSON.stringify(report.physicsJudgment));
+}
 const indexHtml = fs.readFileSync(indexFile, 'utf8');
-if (!indexHtml.includes('var JUDGMENT = {') || !indexHtml.includes('data-judgment-qid=') || !indexHtml.includes('data-type-card=') || !indexHtml.includes('data-composite-id=') || !indexHtml.includes('data-model-card=') || !indexHtml.includes('p2ex-jmodel') || !indexHtml.includes('JUDGMENT_MODELS') || !indexHtml.includes('四层判读：模型 / 真题 / 题型 / 复合') || !indexHtml.includes('规则草案 · 未审定')) {
+if (!indexHtml.includes('"judgment":{') || !indexHtml.includes('data-judgment-qid=') || !indexHtml.includes('data-type-card=') || !indexHtml.includes('data-composite-id=') || !indexHtml.includes('data-model-card=') || !indexHtml.includes('p2ex-jmodel') || !indexHtml.includes('JUDGMENT_MODELS') || !indexHtml.includes('四层判读：模型 / 真题 / 题型 / 复合') || !indexHtml.includes('规则草案 · 未审定')) {
   throw new Error('index 缺少四层判断逻辑卡运行态或草案标注');
+}
+if (!indexHtml.includes('data-exam-open="WL"') || !indexHtml.includes('p2-exam-root-WL') || !indexHtml.includes('p2ex-figure-img') || !indexHtml.includes('data-figure-qid=') || !indexHtml.includes('图依赖 · 官方原卷图') || (indexHtml.match(/data:image\/jpeg;base64,/g) || []).length !== 12) {
+  throw new Error('index 缺少物理第二卷运行态或 12 张内嵌原卷图');
+}
+
+const closed = run('build-preview-v2.mjs', { env: { P209_JUDGMENT_OFF: '1' } });
+if (closed.status !== 0) throw new Error('judgment-off build exited ' + closed.status + '\n' + closed.out.slice(-1200));
+assertAllChecks(parseChecks(closed.out), '关闭判断逻辑卡时');
+const closedReport = JSON.parse(fs.readFileSync(path.join(root, 'report.json'), 'utf8'));
+if (!(closedReport.judgment && closedReport.judgment.enabled === false && closedReport.judgment.ok === true && closedReport.judgment.count === 0 && closedReport.judgment.modelCount === 0 && closedReport.judgment.sourceSha256 === '' && closedReport.judgment.modelSourceSha256 === '' && closedReport.physicsJudgment && closedReport.physicsJudgment.enabled === false && closedReport.physicsJudgment.ok === true && closedReport.physicsJudgment.count === 0 && closedReport.physicsJudgment.modelCount === 0 && closedReport.physicsJudgment.sourceSha256 === '' && closedReport.physicsJudgment.modelSourceSha256 === '')) {
+  throw new Error('关闭态判断摘要不匹配：' + JSON.stringify({ judgment: closedReport.judgment, physicsJudgment: closedReport.physicsJudgment }));
+}
+if (fs.statSync(indexFile).size !== closedBytes || sha256(indexFile) !== closedSha256) {
+  throw new Error('关闭态 index 不匹配：bytes=' + fs.statSync(indexFile).size + ' sha256=' + sha256(indexFile));
+}
+console.log('JUDGMENT_OFF_BASELINE_OK bytes=' + closedBytes + ' sha256=' + closedSha256);
+const restore = run('build-preview-v2.mjs');
+if (restore.status !== 0) throw new Error('restore build exited ' + restore.status + '\n' + restore.out.slice(-1200));
+assertAllChecks(parseChecks(restore.out), '恢复默认构建时');
+if (fs.statSync(indexFile).size !== expectedBytes || sha256(indexFile) !== expectedSha256) {
+  throw new Error('恢复默认构建后 index 不匹配');
 }
 
 const acceptance = run('验收-应试模块.mjs');
-if (acceptance.status !== 0 || !/P209_V2SPLIT_EXAM_PASS 92\/92/.test(acceptance.out)) {
+if (acceptance.status !== 0 || !/P209_V2SPLIT_EXAM_PASS 123\/123/.test(acceptance.out)) {
   throw new Error('应试模块验收未通过：exit=' + acceptance.status + '\n' + acceptance.out.slice(-2000));
 }
 
@@ -97,4 +133,4 @@ if (fs.existsSync(hashList)) {
   console.log('ORIGINAL_HASH_AUDIT files=' + rows.length + ' mismatches=0');
 }
 
-console.log('P209_SPLIT_GATE_OK bytes=' + bytes + ' sha256=' + digest + ' checks=51 exam=92/92');
+console.log('P209_SPLIT_GATE_OK bytes=' + bytes + ' sha256=' + digest + ' checks=54 exam=123/123');

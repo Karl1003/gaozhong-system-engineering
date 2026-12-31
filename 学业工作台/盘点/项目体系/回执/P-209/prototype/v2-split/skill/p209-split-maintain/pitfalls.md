@@ -5,7 +5,7 @@
 - 主柱模板字符串的初始换行、末尾换行、模块拼接顺序都进入最终 HTML；移动代码后若只差少量字节，先检查拼接处，不要改原校验。
 - `源码/浏览器/组合.mjs` 的首个 `'\n'` 对应原 `const js = \`` 后的换行；各浏览器模块末尾换行对应原行边界。
 - `源码/样式/页面.mjs` 和三个 HTML 模板同样是精确模板，不是可随意格式化的片段。
-- 合入应试模块与四层判断逻辑卡后正式 `index.html` = 12190282 B / `2e3c3085…3ab73b5`；`../v2/index.html` 仍为旧冻结 11617712 B / `4ebb62bf…9cb5`，两者不再逐字节相等。旧 `v2-split` 冻结契约文档的历史字节数不要拿来当当前 gate。
+- 合入双卷应试模块与四层判断逻辑卡后正式 `index.html` = `12841904` B / `f042359e…c1c25`；关闭判断卡态 `12665160` B / `d89f778c…1b92`；`../v2/index.html` 仍为旧冻结 11617712 B / `4ebb62bf…9cb5`，两者不再逐字节相等。旧 `v2-split` 冻结契约文档的历史字节数不要拿来当当前 gate。
 
 ## 浏览器共享闭包与应试运行态
 
@@ -13,16 +13,20 @@
 - 不要把分件直接当独立浏览器 ES module 执行；它们故意共享闭包，以避免改变全局名、DOM 行为与最终字节。
 - `LEVEL_QUIZ` 只在 `筛选.mjs` 的构建参数中序列化；不要复制第二份层级 rubric 数据。
 - 应试运行态由 `examClientRuntime.toString()`、`grade.clientGradeSource()`、`storage.clientStorageSource()` 拼接注入；这三个函数内只能使用浏览器环境可用语法，不能引用 Node 全局或模块作用域变量。
+- 双卷结构：数学 `SX`（storage `p209-v2split-exam-v1`、root `p2-exam-root`、120:00、下次 2027-01-02）与物理 `WL`（storage `p209-v2split-exam-v1-WL`、root `p2-exam-root-WL`、75:00、下次 2027-01-03）。`examClientRuntime` 以 `ROOT_ID/PAPER_ID/STORAGE_KEY` 参数化；任何 DOM 查询都必须限定在 `ROOT_ID` 内，禁止用全局 `document.getElementById('p2ex-timer')` 或未限定的 `#p2-exam-root`（物理会串到数学 root）。
 - 运行态输入即保存：root 委托 `input`/`change`，答题写入 `state.answers`，回炉草稿写入 `state.review.answers`；结果页不再渲染 `[data-input-qid]`，关闭弹层时不能把答案清空。
-- `loadExamModule()` 动态 import 四个模块；`P209_EXAM_ALLOW_DEGRADED=1` 时才允许降级构建（旧环境变量 `P209_PATCH_ALLOW_DEGRADED` 兼容）。正常构建必须 4 模块全在、51 项检查全绿。
-- 四层判断逻辑卡 `判断.mjs` 只读 v19 v2.1 数据（SHA `75b7389d…57783`，schema `p209/exam-judgment-library/v2.1`），取 19 真题卡 + 4 题型卡 + 10 复合卡；并只读 v22 题目模型卡层（SHA `595df7b9…3a648`，schema `p209/exam-model-card-layer/v1`）的数学 19 张题目模型卡，按题号一一挂接；`P209_JUDGMENT_OFF=1` 关闭时仍保留 CSS/运行态但 `JUDGMENT = {"cards":{},"types":{},"composites":{},"models":{}}`、`count=0,modelCount=0`。默认启用，卡片必须默认折叠且摘要带「规则草案 · 未审定」；审查数据后若改 `reviewStatus`，同步 UI 的 `data-judgment-status` 与内部检查。
+- `renderExamCard` 每个座位仍是一个 `.p2-ovcard.p2-exam-card`，内含数学/物理两行 `.p2-exam-paper`，先数学后物理；`[data-exam-open]` 第一个命中数学，数学卡状态用 `[data-exam-status="SX"]`，物理用 `[data-exam-status="WL"]`。测试不要把所有 `[data-exam-status]` 当数学。
+- `loadExamModule()` 动态 import 四个模块；`P209_EXAM_ALLOW_DEGRADED=1` 时才允许降级构建（旧环境变量 `P209_PATCH_ALLOW_DEGRADED` 兼容）。正常构建必须 4 模块全在、54 项检查全绿；任一模块缺失时 `cardHtml` 都渲染降级占位（即使数据包已读入），但 `report` 仍保留已读入包的元数据。
+- 四层判断逻辑卡 `判断.mjs` 只读 v19 v2.1 数据（SHA `75b7389d…57783`，schema `p209/exam-judgment-library/v2.1`）取数学 19 真题卡 + 4 题型卡 + 10 复合卡，读物理 15 题判断卡（SHA `15769ed8…19f2`，schema `p209-physics-judgment-cards/v1`，version `v1.0`）取物理 15 真题卡 + 4 题型卡 + 7 复合卡；并从 v22 题目模型卡层（SHA `595df7b9…3a648`，schema `p209/exam-model-card-layer/v1`）按 `subjectCode` 取数学 19 / 物理 15 张题目模型卡。`P209_JUDGMENT_OFF=1` 关闭时两套 `PAPERS` 内嵌 `judgment` 都是空对象、`count=0,modelCount=0`。默认启用，卡片必须默认折叠且摘要带「规则草案 · 未审定」；审查数据后若改 `reviewStatus`，同步 UI 的 `data-judgment-status` 与内部检查。
+- 物理原卷图：`figureHtml()` 在题干和解析中渲染 `<figure class="p2ex-figure" data-figure-qid="…">`，图依赖题共 11 题 12 图；Q11 是 1 个 figure 含 2 张原图，不要按「每题单图」断言。题干不再含 `（见图：…）`，图注文字收进折叠 `details.p2ex-fignote`。注意数学讲义正文本来就有 `（见图：…）`，不要用「整页 HTML 不含 `（见图：`」做检查。
 - CSS 由 `renderExamStyles()` 并入 `cssPage` 放进 `<head>` 一次；卡片渲染函数不得再输出 `<style id="p2ex-style">`。
 
 ## 路径与报告口径
 
 - 从 `v2-split/` 到 `学业工作台/` 的相对深度必须保持 `../../../../../..`。移动目录会同时破坏数据加载、一键脚本和沙箱验收。
-- `report.json` 中 `file` 与 `examMethods.qualityReview.file` 仍指向 `回执/P-209/prototype/v2/...`，这是 v5.1 冻结报告口径，不是漏改路径；实际产物写在本目录。`examPatch` 是新增字段，版本 `v2split-exam-v1.6`；`judgment` 是判断逻辑卡摘要字段，含 `modelCount/modelSource/modelSourceSha256`。
-- `BASE_DATE='2026-12-30'`、考试日、旧主柱版本号与 825/36 等口径均不可借重构更新。
+- `report.json` 中 `file` 与 `examMethods.qualityReview.file` 仍指向 `回执/P-209/prototype/v2/...`，这是 v5.1 冻结报告口径，不是漏改路径；实际产物写在本目录。`examPatch` 是新增字段，版本 `v2split-exam-v1.7`、`paperCount=2`、含 `papers[]` 与 `physics` 摘要；`judgment` 是数学判断摘要，`physicsJudgment` 是物理判断摘要，均含 `modelCount/modelSource/modelSourceSha256`。
+- 物理包哈希：`隔离试跑/v23-物理15题整卷/data/physics-exam-pack.json` = `c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22`；`数据.mjs` 的 `EXPECTED_PHYSICS_SHA256` 与内部检查/验收都锁死它，改包必须同步重跑 v23 verify 与正式验收。
+- `BASE_DATE='2026-12-30'`、考试日、旧主柱版本号与 825/36 等口径均不可借重构更新；物理 baseDate `2026-12-31` 只来自 v23 数据包本身。
 
 ## 冻结文件与校验
 

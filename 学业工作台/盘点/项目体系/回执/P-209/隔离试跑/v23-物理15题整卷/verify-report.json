@@ -1,0 +1,144 @@
+{
+  "schema": "p209-physics-v23-verify/v1",
+  "ok": true,
+  "total": 27,
+  "passed": 27,
+  "failed": [],
+  "assertions": [
+    {
+      "name": "pack-schema",
+      "ok": true,
+      "detail": "p209-physics-exam-pack/v1"
+    },
+    {
+      "name": "pack-counts",
+      "ok": true,
+      "detail": "15/10/5"
+    },
+    {
+      "name": "pack-scores",
+      "ok": true,
+      "detail": "100=40+60"
+    },
+    {
+      "name": "time-75min",
+      "ok": true,
+      "detail": "4500"
+    },
+    {
+      "name": "question-sequence",
+      "ok": true,
+      "detail": "GK2026-WL-01,GK2026-WL-02,GK2026-WL-03,GK2026-WL-04,GK2026-WL-05,GK2026-WL-06,GK2026-WL-07,GK2026-WL-08,GK2026-WL-09,GK2026-WL-10,GK2026-WL-11,GK2026-WL-12,GK2026-WL-13,GK2026-WL-14,GK2026-WL-15"
+    },
+    {
+      "name": "modes",
+      "ok": true,
+      "detail": "single/multi/self-eval"
+    },
+    {
+      "name": "objective-scores",
+      "ok": true,
+      "detail": "10x4"
+    },
+    {
+      "name": "subjective-scores",
+      "ok": true,
+      "detail": "8,9,9,16,18"
+    },
+    {
+      "name": "objective-answers",
+      "ok": true,
+      "detail": "{\"1\":\"D\",\"2\":\"C\",\"3\":\"B\",\"4\":\"C\",\"5\":\"C\",\"6\":\"B\",\"7\":\"B\",\"8\":\"AC\",\"9\":\"BD\",\"10\":\"AD\"}"
+    },
+    {
+      "name": "subjective-answers-nonempty",
+      "ok": true,
+      "detail": "11-15"
+    },
+    {
+      "name": "figure-dependent-11",
+      "ok": true,
+      "detail": "4,5,7,8,9,10,11,12,13,14,15"
+    },
+    {
+      "name": "figure-textless-4",
+      "ok": true,
+      "detail": "1,2,3,6"
+    },
+    {
+      "name": "figure-images-12",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "name": "figure-embedded-integrity",
+      "ok": true,
+      "detail": "sha256"
+    },
+    {
+      "name": "figure-notes-preserved",
+      "ok": true,
+      "detail": "notes"
+    },
+    {
+      "name": "figure-stem-cleaned",
+      "ok": true,
+      "detail": "no figure bracket in stem"
+    },
+    {
+      "name": "rubrics",
+      "ok": true,
+      "detail": "17"
+    },
+    {
+      "name": "report-hash",
+      "ok": true,
+      "detail": "c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22"
+    },
+    {
+      "name": "judgment-15",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "judgment-type-4",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "judgment-composite-7",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "models-15",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "grade-full-objective-40",
+      "ok": true,
+      "detail": "{\"score\":40,\"correct\":10,\"subjectiveMax\":60}"
+    },
+    {
+      "name": "grade-multi-partial",
+      "ok": true,
+      "detail": "{\"q8\":2,\"q9\":0}"
+    },
+    {
+      "name": "grade-partial-total",
+      "ok": true,
+      "detail": "{\"score\":30,\"review\":[\"GK2026-WL-01\",\"GK2026-WL-08\",\"GK2026-WL-09\"]}"
+    },
+    {
+      "name": "grade-self-eval-no-auto",
+      "ok": true,
+      "detail": "self-eval"
+    },
+    {
+      "name": "storage-roundtrip",
+      "ok": true,
+      "detail": "p209-v23-physics-probe"
+    }
+  ]
+}

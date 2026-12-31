@@ -1,0 +1,290 @@
+{
+  "schema": "p209/priority-patch-verify/v1",
+  "packageId": "v19.1-priority-candidate",
+  "at": "2026-12-31T12:29:36.011Z",
+  "passed": 50,
+  "total": 50,
+  "failed": 0,
+  "assertions": [
+    {
+      "name": "构建报告 packageId 与会话一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "候选判据库 SHA 与报告一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "候选物理判断卡 SHA 与报告一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模型层随包未改（SHA 与 v26 基线一致）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "规模仍为 1234 张且分层不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分科计数不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重审后硬疑点 0（原 7）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重审后绝对化提示 0（naive 53 → v2 17 → 0）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重审后 keyStep 缺失 0（原 13）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "check_semantics 备注仍为 825（不改 825 张考点卡 logic.check 语义）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1234 张结构全过（ok=true）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "825 张考点卡 keyStep 全部非空且等于 criterion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "13 张原缺 keyStep 卡的 basis 已含「关键一步：」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "7 张物理复合卡 logic 的 7 键齐全且 criterion/boundary 非空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "7 张物理复合卡 logic 补键与 patch-spec 逐字一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CP-WL-03 think 已去掉「一定画圆心」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "基线三源 SHA 未变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模型层内容与 v26 完全相同",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v19 未列入 31 张修订卡的 794 张考点卡逐字节未变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v19 其它三层（题型/复合/真题）与顶层非版本字段未变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v19 候选版本与 candidateMeta 就位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "物理题卡/题型卡未动，仅 7 张复合卡 logic 与 CP-WL-03 think 变化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "物理候选版本与 candidateMeta 就位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "修订清单 38 条 = 18 条 v19 措辞/概念 + 13 条 keyStep + 7 条物理复合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "53 条绝对化复核全部有归因：19 已改写 / 34 误报排除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "所有已改写条目都有非空字段级 before/after 记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "7 张物理硬疑点全部列入 hardFixes 并含 criterion/boundary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "13 条 keyStep 修订均记录 basisParts.keyStep 与 basis",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "所有候选卡 reviewStatus 仍为待审/草案，不冒充已审定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "绝对化检测 v2 正例全部命中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "绝对化检测 v2 反例全部不误报",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "候选数据中绝对化残留为 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "审阅页单文件离线：无 http(s):// / fetch() / XMLHttpRequest / @import",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "审阅页含工作台 API 与内联数据载荷",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "审阅页大小合理（>100KB 且 <2MB）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首屏：默认硬疑点页签，KPI 与摘要一致（硬疑点0 / 53复核=19+34 / keyStep0 / 动过38 / 全过1234 / 模型0）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "① 硬疑点：7 张物理复合卡各示 criterion/boundary 两条补键与字段 diff；CP-WL-03 think 已改",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "② 绝对化初始：53 条全列，计数注记与学科筛选就位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "② 已改写筛选：19 条，全为已改写且每条有字段级 diff 与 after 文本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "② 误报排除筛选：34 条，不改原文（无 diff 折叠）且各有理由/命中上下文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "② 搜索 CP-WL-03：只命中 1 条物理复合已改写卡",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "② 搜索无命中：0 条且注记为 0 / 53",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "② 学科筛选物理：所有可见条目均为物理且计数联动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "② 组合筛选：物理+已改写 ≥1，物理改写+数学为 0（更严），+无效搜索为 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "③ keyStep：13 张卡各示非空关键一步与 before/after diff（keyStep + basis）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "④ 变更边界：8 行前后账、改/未改各 4 条、含 825/1,227/1,234 与模型层 SHA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "快捷键 1 切回硬疑点页签",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行态 0 页面异常 / 0 控制台 error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行态 0 远程请求（离线单文件）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "证据截图 5 张落盘（均 >20KB）",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "evidence/01-总览-硬疑点.png",
+      "bytes": 314019
+    },
+    {
+      "file": "evidence/02-绝对化-已改写19.png",
+      "bytes": 192759
+    },
+    {
+      "file": "evidence/03-绝对化-误报排除34.png",
+      "bytes": 206426
+    },
+    {
+      "file": "evidence/04-keyStep13张.png",
+      "bytes": 151066
+    },
+    {
+      "file": "evidence/05-变更边界.png",
+      "bytes": 289760
+    }
+  ],
+  "runtimeError": null,
+  "hashes": {
+    "judgment": "6a31bd168e804038ccc1499915cfa0ed3f41794cb0cff6213e70cf16d15ec678",
+    "physics": "9383be4a9b45f34e55fabc044c8b0928a986861be910bebacdc20be01c93e68e",
+    "models": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
+    "changes": "521656abbf4ed9edd6c396befff2302d5cef29a59f8de3e3c244441564f2bad8",
+    "review": "02a1ef6dbd17901de57ec5e884442b11df02bd3fa58bd6d443bdc395c0eaf2de"
+  }
+}

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v19.1 优先队列修订候选 · 审阅清单</title>
+<style>
+:root {
+  --bg: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #1d2733;
+  --muted: #5c6775;
+  --line: #d9d2c5;
+  --blue: #1f5f8b;
+  --blue-soft: #e9f1f7;
+  --green: #1f6d4b;
+  --green-soft: #e7f3ec;
+  --amber: #9a5b11;
+  --amber-soft: #fbf0dc;
+  --red: #9d2f2f;
+  --red-soft: #fae8e6;
+  --purple: #5a4685;
+  --purple-soft: #efeafb;
+  --shadow: 0 8px 24px rgba(32, 35, 40, .08);
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+a { color: var(--blue); }
+button { font: inherit; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 26px 24px 56px; }
+.hero {
+  background: linear-gradient(135deg, #15394f 0%, #1f5f8b 58%, #2f7b94 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 28px 30px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute; right: -70px; top: -90px;
+  width: 280px; height: 280px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: 0 0 0 28px rgba(255,255,255,.06), 0 0 0 56px rgba(255,255,255,.04);
+}
+.hero .kicker { font-size: 12px; letter-spacing: .16em; color: #c6e4f4; margin-bottom: 8px; }
+.hero h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.3; font-weight: 700; }
+.hero p { margin: 0; max-width: 900px; color: #dceef8; font-size: 14px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 999px; padding: 3px 10px;
+  font-size: 12px; font-weight: 600; line-height: 1.5;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.badge.candidate { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.25); }
+.badge.ok { background: var(--green-soft); color: var(--green); border-color: #bcdccb; }
+.badge.warn { background: var(--amber-soft); color: var(--amber); border-color: #ecd2a8; }
+.badge.danger { background: var(--red-soft); color: var(--red); border-color: #ecc0bb; }
+.badge.info { background: var(--blue-soft); color: var(--blue); border-color: #bfd7e7; }
+.badge.neutral { background: #eef0f2; color: #46505c; border-color: #d8dde3; }
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; }
+.kpi {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 15px 12px; box-shadow: 0 3px 10px rgba(30,35,40,.04);
+}
+.kpi .label { color: var(--muted); font-size: 12px; }
+.kpi .value { font-size: 26px; font-weight: 800; line-height: 1.25; margin: 2px 0 2px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi .sub { font-size: 12px; color: var(--muted); }
+.kpi.good .value { color: var(--green); }
+.kpi.warn .value { color: var(--amber); }
+.kpi.info .value { color: var(--blue); }
+.callout {
+  margin-top: 16px; background: #fff8e9; border: 1px solid #e9d2a8; color: #5c3d12;
+  border-radius: var(--radius); padding: 12px 15px; font-size: 13px;
+}
+.callout strong { color: #7b4b0b; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.tab {
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 13px;
+}
+.tab:hover { border-color: #a9bccd; }
+.tab[aria-selected="true"] { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 3px 10px rgba(31,95,139,.24); }
+.panel { margin-top: 16px; }
+.panel[hidden] { display: none; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 4px 0 12px; }
+.section-head h2 { margin: 0; font-size: 20px; line-height: 1.35; }
+.section-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+.search {
+  flex: 1 1 260px; max-width: 420px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper); padding: 8px 12px; color: var(--ink); font: inherit;
+}
+.search:focus { outline: 2px solid #b9d6e8; border-color: var(--blue); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--line); background: var(--paper); color: #3f4b59; border-radius: 999px;
+  padding: 5px 11px; cursor: pointer; font-size: 12px; font-weight: 600;
+}
+.chip[aria-pressed="true"] { background: #e4eef5; border-color: #a8c7dc; color: var(--blue); }
+.count-note { color: var(--muted); font-size: 12px; margin-left: auto; }
+.cards { display: grid; gap: 12px; }
+.item {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 3px 10px rgba(30,35,40,.04); overflow: hidden;
+}
+.item[hidden] { display: none; }
+.item-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 13px 16px 10px; }
+.item-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--blue); background: var(--blue-soft); border-radius: 6px; padding: 2px 7px; }
+.item-name { font-weight: 700; font-size: 15px; }
+.item-meta { color: var(--muted); font-size: 12px; }
+.item-body { padding: 0 16px 14px; }
+.kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 12px; margin: 8px 0 0; }
+.kv .k { color: var(--muted); font-size: 12px; padding-top: 2px; }
+.kv .v { font-size: 13px; overflow-wrap: anywhere; }
+.quote {
+  background: #f8f6f0; border-left: 3px solid #b7c6d3; border-radius: 0 8px 8px 0;
+  padding: 8px 11px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.quote.after { border-left-color: #69a784; background: #f2f8f3; }
+.quote.before { border-left-color: #c98a84; background: #fcf4f2; }
+.diff-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; table-layout: fixed; }
+.diff-table th, .diff-table td { border: 1px solid #e0dacd; padding: 6px 8px; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+.diff-table th { background: #f3efe6; color: #505b67; font-weight: 600; }
+.diff-table td.path { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; }
+.diff-table td.before { background: #fff9f7; color: #6a3530; }
+.diff-table td.after { background: #f7fcf8; color: #1f583f; }
+.diff-scroll { max-height: 210px; overflow: auto; border-radius: 8px; }
+details.fold { margin-top: 8px; }
+details.fold summary { cursor: pointer; color: var(--blue); font-size: 12px; font-weight: 600; user-select: none; }
+details.fold summary:hover { text-decoration: underline; }
+.cue-list { margin: 6px 0 0; padding-left: 18px; color: #4b5562; font-size: 12px; }
+.cue-list li { margin: 2px 0; overflow-wrap: anywhere; }
+.reason { color: #34404d; font-size: 13px; }
+.note-box { background: #f2f6f9; border: 1px solid #cbdfe9; color: #2e4e63; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin: 10px 0 0; }
+.matrix { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 13px; }
+.matrix th, .matrix td { border-bottom: 1px solid #e4ded1; padding: 10px 12px; text-align: left; }
+.matrix th { background: #f0ebe1; color: #46515d; font-weight: 600; }
+.matrix tr:last-child td { border-bottom: 0; }
+.matrix .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+.matrix .ok { color: var(--green); }
+.matrix .warn { color: var(--amber); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.box h3 { margin: 0 0 6px; font-size: 15px; }
+.box ul { margin: 6px 0 0; padding-left: 18px; }
+.box li { margin: 3px 0; }
+.footer { color: var(--muted); font-size: 12px; margin-top: 18px; line-height: 1.8; }
+.footer code { background: #e8e3d8; border-radius: 5px; padding: 1px 5px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 1020px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 14px 12px 40px; }
+  .hero { padding: 20px 18px 18px; border-radius: 16px; }
+  .hero h1 { font-size: 22px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .kv .k { padding-top: 6px; }
+  .diff-table { table-layout: auto; }
+  .diff-table thead { display: none; }
+  .diff-table, .diff-table tbody, .diff-table tr, .diff-table td { display: block; width: 100%; }
+  .diff-table tr { border: 1px solid #e0dacd; margin: 8px 0; border-radius: 8px; overflow: hidden; }
+  .diff-table td { border: 0; border-bottom: 1px solid #eee8db; }
+  .diff-table td:last-child { border-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">P-209 应试专项 · 优先队列候选修订 · 只读审阅</div>
+    <h1>v19.1 判断逻辑库优先队列修订候选</h1>
+    <p>把 v30 机器预审指出的 7 张硬疑点、53 条绝对化措辞提示、13 条 keyStep 缺失一次清到可复核对；不改正式源件，不代终判。</p>
+    <div class="badges">
+      <span class="badge candidate">候选包 · 待用户/教研裁定</span>
+      <span class="badge info">1,234 张全量重审</span>
+      <span class="badge ok">硬疑点 0</span>
+      <span class="badge ok">绝对化残留 0</span>
+      <span class="badge ok">keyStep 缺失 0</span>
+      <span class="badge neutral">源数据未覆盖</span>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="修订摘要">
+    <div class="kpi good">
+      <div class="label">硬疑点（原 7）</div>
+      <div class="value" id="kpi-hard">0</div>
+      <div class="sub">物理复合卡 logic 补 criterion/boundary</div>
+    </div>
+    <div class="kpi info">
+      <div class="label">绝对化复核（原 53）</div>
+      <div class="value" id="kpi-abs">53</div>
+      <div class="sub"><span id="kpi-abs-reworded">19</span> 条改写 · <span id="kpi-abs-fp">34</span> 条误报</div>
+    </div>
+    <div class="kpi good">
+      <div class="label">keyStep 缺失（原 13）</div>
+      <div class="value" id="kpi-keystep">0</div>
+      <div class="sub">basisParts.keyStep 与 criterion 对齐</div>
+    </div>
+    <div class="kpi">
+      <div class="label">实际动过的卡</div>
+      <div class="value" id="kpi-touched">38</div>
+      <div class="sub">v19 18 + 物理 7 + keyStep 13</div>
+    </div>
+    <div class="kpi good">
+      <div class="label">重审后形式全过</div>
+      <div class="value" id="kpi-pass">1,234</div>
+      <div class="sub">互指闭合 · 0 断链</div>
+    </div>
+    <div class="kpi neutral">
+      <div class="label">模型层 v26 改动</div>
+      <div class="value" id="kpi-model">0</div>
+      <div class="sub">随包原样，SHA 不变</div>
+    </div>
+  </section>
+
+  <div class="callout">
+    <strong>边界先说清：</strong>本次只清优先队列并产出候选包。正式 <code>v19</code>、<code>物理15题判断卡-v1</code>、<code>v26 统一题目模型层</code>、<code>prototype/v2-split</code> 均未改；候选卡仍保持“待审/草案”，本页只供审阅比对，不代替用户或教研终判。825 张考点卡的 <code>logic.check</code> 存的是易错提醒（<code>check_semantics</code> 备注 825 条）本轮保留不动。
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="审阅分区">
+    <button class="tab" role="tab" id="tab-hard" aria-controls="panel-hard" aria-selected="true" data-tab="hard">① 硬疑点 7 张</button>
+    <button class="tab" role="tab" id="tab-abs" aria-controls="panel-abs" aria-selected="false" data-tab="abs">② 绝对化复核 53 条</button>
+    <button class="tab" role="tab" id="tab-keystep" aria-controls="panel-keystep" aria-selected="false" data-tab="keystep">③ keyStep 13 张</button>
+    <button class="tab" role="tab" id="tab-boundary" aria-controls="panel-boundary" aria-selected="false" data-tab="boundary">④ 变更边界与重审账</button>
+  </nav>
+
+  <section class="panel" id="panel-hard" role="tabpanel" aria-labelledby="tab-hard">
+    <div class="section-head">
+      <div>
+        <h2>① 7 张物理复合卡：logic 补 criterion / boundary</h2>
+        <p>原卡已有 boundary 与三句判据，但 logic 对象缺两个必填键；本包只补键，不改题卡结论与答案口径。</p>
+      </div>
+    </div>
+    <div class="cards" id="hard-list"></div>
+  </section>
+
+  <section class="panel" id="panel-abs" role="tabpanel" aria-labelledby="tab-abs" hidden>
+    <div class="section-head">
+      <div>
+        <h2>② 53 条“绝对化措辞”逐条复核</h2>
+        <p>原检测按字串命中 <code>绝对 / 一定 / 永远 / 所有都</code>；复核后 19 条改写（含跨词连写/术语误伤），34 条属术语、专名、固定搭配、元语言或让步设问，不改原文。</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input class="search" id="abs-search" type="search" placeholder="搜索卡号、名称、命中上下文或改写理由…" aria-label="搜索绝对化复核条目">
+      <div class="chips" id="abs-cls-chips" aria-label="按复核结论筛选">
+        <button class="chip" data-cls="all" aria-pressed="true">全部 53</button>
+        <button class="chip" data-cls="已改写" aria-pressed="false">已改写 19</button>
+        <button class="chip" data-cls="误报排除" aria-pressed="false">误报排除 34</button>
+      </div>
+      <span class="count-note" id="abs-count-note">显示 53 / 53</span>
+    </div>
+    <div class="chips" id="abs-subj-chips" aria-label="按学科筛选" style="margin-bottom:12px;"></div>
+    <div class="cards" id="abs-list"></div>
+  </section>
+
+  <section class="panel" id="panel-keystep" role="tabpanel" aria-labelledby="tab-keystep" hidden>
+    <div class="section-head">
+      <div>
+        <h2>③ 13 张考点卡：补齐 keyStep</h2>
+        <p>全库 812 张既有卡的 keyStep 均等于 basisParts.criterion；13 张缺失卡按同一口径补 keyStep，并在 basis 前加“关键一步：…”回填。</p>
+      </div>
+    </div>
+    <div class="cards" id="keystep-list"></div>
+  </section>
+
+  <section class="panel" id="panel-boundary" role="tabpanel" aria-labelledby="tab-boundary" hidden>
+    <div class="section-head">
+      <div>
+        <h2>④ 变更边界与重审账</h2>
+        <p>同一套 v2 口径下，before/after 只差本包修订；检测口径修正（识别术语/专名/固定搭配）单独说明，不拿“改规则”冒充数据修改。</p>
+      </div>
+    </div>
+    <table class="matrix" aria-label="修订前后对照">
+      <thead><tr><th>指标</th><th>修订前（v19 / 物理 v1 / v26）</th><th>修订后（v19.1 候选）</th><th>说明</th></tr></thead>
+      <tbody id="boundary-matrix"></tbody>
+    </table>
+    <div class="two-col" style="margin-top:12px;">
+      <div class="box">
+        <h3>本包实际改了哪里</h3>
+        <ul id="changed-scope"></ul>
+      </div>
+      <div class="box">
+        <h3>本包明确没改哪里</h3>
+        <ul id="untouched-scope"></ul>
+      </div>
+    </div>
+    <div class="note-box" id="boundary-note"></div>
+  </section>
+
+  <footer class="footer">
+    复核入口：字段级 before/after 全量在 <code>changes.json</code>；修订前后审计账在 <code>reports/priority-before-after.json</code>；复现命令 <code>node build.mjs &amp;&amp; node verify.mjs</code>。本页为离线单文件，无外部请求、无远端字体、无追踪脚本。
+  </footer>
+</div>
+
+<script>
+var DATA = __P19_1_PAYLOAD__;
+
+(function () {
+  var S = DATA.summary;
+  var state = { tab: 'hard', absCls: 'all', absSubject: 'all', absQ: '' };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  };
+  var el = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Number(n || 0).toLocaleString('zh-CN'); };
+
+  function setKpis() {
+    el('kpi-hard').textContent = fmt(S.hardFix.hardFlagsAfter);
+    el('kpi-abs').textContent = fmt(S.absolute.naiveFlaggedCards);
+    el('kpi-abs-reworded').textContent = fmt(S.absolute.rewordedCards);
+    el('kpi-abs-fp').textContent = fmt(S.absolute.falsePositiveCards);
+    el('kpi-keystep').textContent = fmt(S.keyStep.afterMissing);
+    el('kpi-touched').textContent = fmt(S.touchedCards);
+    el('kpi-pass').textContent = fmt(S.totalCards);
+    el('kpi-model').textContent = '0';
+  }
+
+  function diffTable(diffs, opts) {
+    if (!diffs || !diffs.length) return '';
+    opts = opts || {};
+    var rows = diffs.map(function (d) {
+      var before = d.before === null || d.before === undefined ? '（原缺）' : d.before;
+      var after = d.after === null || d.after === undefined ? '（删除）' : d.after;
+      return '<tr><td class="path">' + esc(d.path) + '</td><td class="before">' + esc(before) + '</td><td class="after">' + esc(after) + '</td></tr>';
+    }).join('');
+    var table = '<div class="diff-scroll"><table class="diff-table"><thead><tr><th style="width:170px;">字段路径</th><th>修订前</th><th>修订后</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    if (opts.fold) return '<details class="fold"><summary>展开字段级 before / after（' + diffs.length + ' 项）</summary>' + table + '</details>';
+    return table;
+  }
+
+  function renderHard() {
+    el('hard-list').innerHTML = DATA.hardFixes.map(function (x) {
+      return '<article class="item">' +
+        '<div class="item-head">' +
+          '<span class="item-id">' + esc(x.id) + '</span>' +
+          '<span class="item-name">' + esc(x.name) + '</span>' +
+          '<span class="badge info">物理复合</span>' +
+          '<span class="badge ok">已补 2 键</span>' +
+          '<span class="item-meta">' + esc(x.subject) + ' · logic 7 键齐全</span>' +
+        '</div>' +
+        '<div class="item-body">' +
+          '<div class="kv"><div class="k">logic.criterion</div><div class="v quote after">' + esc(x.addedLogic.criterion) + '</div></div>' +
+          '<div class="kv"><div class="k">logic.boundary</div><div class="v quote after">' + esc(x.addedLogic.boundary) + '</div></div>' +
+          diffTable(x.fieldDiffs, { fold: true }) +
+        '</div></article>';
+    }).join('');
+  }
+
+  function renderKeystep() {
+    el('keystep-list').innerHTML = DATA.keyStepChanges.map(function (x) {
+      return '<article class="item">' +
+        '<div class="item-head">' +
+          '<span class="item-id">' + esc(x.id) + '</span>' +
+          '<span class="item-name">' + esc(x.name) + '</span>' +
+          '<span class="badge info">' + esc(x.subject) + '</span>' +
+          '<span class="badge ok">keyStep 已补</span>' +
+          '<span class="item-meta">取 basisParts.criterion 并回填 basis</span>' +
+        '</div>' +
+        '<div class="item-body">' +
+          '<div class="kv"><div class="k">keyStep</div><div class="v quote after">' + esc(x.criterion) + '</div></div>' +
+          diffTable(x.fieldDiffs, { fold: true }) +
+        '</div></article>';
+    }).join('');
+  }
+
+  function absText(x) {
+    return [x.key, x.id, x.name, x.subject, x.category, x.reason, (x.reasons || []).join(' '), (x.cueSamples || []).join(' ')].join(' ').toLowerCase();
+  }
+
+  function renderAbs() {
+    var subjects = ['all'].concat(DATA.absSubjects || []);
+    el('abs-subj-chips').innerHTML = subjects.map(function (s) {
+      var label = s === 'all' ? '全部学科' : s;
+      return '<button class="chip" data-subj="' + esc(s) + '" aria-pressed="' + (state.absSubject === s ? 'true' : 'false') + '">' + esc(label) + '</button>';
+    }).join('');
+    var listEl = el('abs-list');
+    var items = DATA.triage;
+    var q = state.absQ.trim().toLowerCase();
+    var shown = 0;
+    var html = items.map(function (x, idx) {
+      var ok = (state.absCls === 'all' || x.classification === state.absCls) &&
+        (state.absSubject === 'all' || x.subject === state.absSubject) &&
+        (!q || absText(x).indexOf(q) >= 0);
+      if (ok) shown++;
+      var clsBadge = x.classification === '已改写'
+        ? '<span class="badge warn">已改写</span>'
+        : '<span class="badge neutral">误报排除 · 不改原文</span>';
+      var subjBadge = '<span class="badge info">' + esc(x.subject) + '</span>';
+      var cues = (x.cueSamples || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+      var reasonList = (x.reasons || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('');
+      return '<article class="item abs-item" data-idx="' + idx + '" data-classification="' + esc(x.classification) + '" data-subject="' + esc(x.subject) + '"' + (ok ? '' : ' hidden') + '>' +
+        '<div class="item-head">' +
+          '<span class="item-id">' + esc(x.id) + '</span>' +
+          '<span class="item-name">' + esc(x.name) + '</span>' +
+          subjBadge + clsBadge +
+          '<span class="item-meta">' + esc(x.category) + '</span>' +
+        '</div>' +
+        '<div class="item-body">' +
+          '<div class="reason">' + esc(x.reason) + '</div>' +
+          (reasonList ? '<ul class="cue-list">' + reasonList + '</ul>' : '') +
+          '<div class="kv"><div class="k">原命中上下文</div><div class="v"><ul class="cue-list" style="margin-top:0;">' + cues + '</ul></div></div>' +
+          (x.fieldDiffs && x.fieldDiffs.length ? diffTable(x.fieldDiffs, { fold: true }) : '') +
+        '</div></article>';
+    }).join('');
+    listEl.innerHTML = html;
+    el('abs-count-note').textContent = '显示 ' + shown + ' / ' + items.length;
+    Array.prototype.forEach.call(el('abs-cls-chips').querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cls') === state.absCls ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(el('abs-subj-chips').querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-subj') === state.absSubject ? 'true' : 'false');
+    });
+    return shown;
+  }
+
+  function renderBoundary() {
+    var b = DATA.before, a = DATA.after;
+    var rows = [
+      ['硬疑点（flags）', fmt(b.flagged), fmt(a.flagged), '7 → 0；物理复合卡 logic 补 criterion/boundary'],
+      ['形式全过（ok）', fmt(DATA.formPassBefore), fmt(DATA.formPassAfter), '1,227 → 1,234；其余 1,227 张原本全过'],
+      ['绝对化提示（v2 口径）', fmt(b.notesByCode.absolute_words || 0), fmt(a.notesByCode.absolute_words || 0), '同口径 before 17 → after 0；原 naive 53 条逐条复核'],
+      ['keyStep 缺失', fmt(b.notesByCode.key_step_missing || 0), fmt(a.notesByCode.key_step_missing || 0), '13 → 0；812 张既有口径为 keyStep = criterion'],
+      ['check_semantics 备注', fmt(b.notesByCode.check_semantics || 0), fmt(a.notesByCode.check_semantics || 0), '825 张考点卡 logic.check 是易错提醒；本轮明示保留不改'],
+      ['卡片总数', fmt(b.total), fmt(a.total), '30 题型 + 825 考点 + 51 复合 + 164 真题 + 164 模型'],
+      ['互指 / 结构', '闭合', '闭合', '0 重复键、0 断链；1234 张全部 ok=true'],
+      ['模型层 v26 改动', '—', '0', '随包复制，SHA 与 v26 基线一致']
+    ];
+    el('boundary-matrix').innerHTML = rows.map(function (r) {
+      return '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num ok">' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>';
+    }).join('');
+    document.getElementById('changed-scope').innerHTML =
+      '<li>v19 判断逻辑库：18 张考点卡做措辞/概念/条件/文字修订，全部在字段级留 before/after。</li>' +
+      '<li>物理 15 题判断卡：7 张复合卡补 logic.criterion 与 logic.boundary；CP-WL-03 的 think 另去“一定画圆心”。</li>' +
+      '<li>13 张考点卡补 basisParts.keyStep（取 criterion），并在 basis 前回填“关键一步：…”。</li>' +
+      '<li>随包附 changes.json（38 条修订、53 条复核）、priority-before-after.json 与验收报告。</li>';
+    document.getElementById('untouched-scope').innerHTML =
+      '<li>正式源件：v19 判断逻辑库 v2.1、物理15题判断卡-v1、v26 模型层、v2-split v1.13 六卷 164 题基线均未改。</li>' +
+      '<li>模型层 164 张随包逐字节原样，SHA 仍为 2b254237…48b9。</li>' +
+      '<li>825 张考点卡的 logic.check 语义与 825 条 check_semantics 备注未动。</li>' +
+      '<li>34 条绝对化误报不改原文；所有卡保持“待审/草案”，未写已审定。</li>';
+    el('boundary-note').textContent = '复核口径：v2 检测器把“绝对值、绝对误差、绝对零度、绝对黑体、第一定律、不一定、有一定、是否一定、一定区域/条件/次序/天数/时、绝对化（元语言）”等安全用法剔除后再查“绝对/一定/永远/所有都”；正反例自测在 verify.mjs。原 naive 53 条仍逐条列在 ②，不藏账。';
+  }
+
+  function setTab(tab) {
+    state.tab = tab;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['hard', 'abs', 'keystep', 'boundary'].forEach(function (name) {
+      el('panel-' + name).hidden = name !== tab;
+    });
+    return tab;
+  }
+
+  function setAbsCls(cls) { state.absCls = cls; renderAbs(); return cls; }
+  function setAbsSubject(subj) { state.absSubject = subj; renderAbs(); return subj; }
+  function setAbsQuery(q) { state.absQ = String(q || ''); renderAbs(); return state.absQ; }
+
+  document.querySelectorAll('.tab').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+  });
+  el('abs-cls-chips').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-cls]');
+    if (b) setAbsCls(b.getAttribute('data-cls'));
+  });
+  el('abs-subj-chips').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-subj]');
+    if (b) setAbsSubject(b.getAttribute('data-subj'));
+  });
+  el('abs-search').addEventListener('input', function (ev) { setAbsQuery(ev.target.value); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key >= '1' && ev.key <= '4' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      setTab(['hard', 'abs', 'keystep', 'boundary'][Number(ev.key) - 1]);
+    }
+  });
+
+  setKpis();
+  renderHard();
+  renderKeystep();
+  renderAbs();
+  renderBoundary();
+
+  window.__P19_1_REVIEW__ = {
+    data: DATA,
+    summary: S,
+    setTab: setTab,
+    setAbsCls: setAbsCls,
+    setAbsSubject: setAbsSubject,
+    setAbsQuery: setAbsQuery,
+    getAbsVisibleCount: function () { return document.querySelectorAll('#abs-list .abs-item:not([hidden])').length; },
+    getState: function () { return { tab: state.tab, absCls: state.absCls, absSubject: state.absSubject, absQ: state.absQ }; }
+  };
+})();
+</script>
+</body>
+</html>

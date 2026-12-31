@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="phy-ac.css">
 <link rel="stylesheet" href="phy-lenz.css">
 <link rel="stylesheet" href="phy-osc.css">
+<link rel="stylesheet" href="phy-comm.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -70,6 +71,7 @@
         <button class="subtab" data-phy="ac" role="tab" aria-selected="false">交变电流 · 交流发电机</button>
         <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
         <button class="subtab" data-phy="osc" role="tab" aria-selected="false">电磁振荡 · 电磁波</button>
+<button class="subtab" data-phy="comm" role="tab" aria-selected="false">无线电波的发射与接收</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
         <button class="subtab" data-phy="graph" role="tab" aria-selected="false">运动与电磁图像</button>
@@ -837,7 +839,106 @@
         </div>
       </div>
       <p class="footer-note">说明：L 以 μH、C 以 pF 计，Lh=L×10⁻⁶ H、Cf=C×10⁻¹² F；q(t)=Q₀·e^(−αN)·cos(2πN)，无阻尼 α=0，N 为周期数；i=dq/dt；E_C=q²/(2C)，E_L=Li²/2；λ=c/f 取真空光速 c=3×10⁸ m/s。天线辐射的电磁波按 E⊥B⊥传播方向示意，波长与频率成反比；模型用于理解 LC 振荡、相位关系与电磁波谱，不替代真实高频实验测量。</p>
-    </div>    <div id="phy-ac" style="display:none">
+    </div>
+    <div id="phy-comm" style="display:none">
+      <div class="workflow" id="commFlow" aria-label="无线电波的发射与接收实验流程">
+        <span class="flow-step on"><b>1</b>话筒把声音转成音频信号，观察低频正弦波形</span>
+        <span class="flow-step"><b>2</b>选择调幅 AM 或调频 FM，把音频信号加载到高频载波上</span>
+        <span class="flow-step"><b>3</b>发射天线辐射无线电波，载波频率越高波长越短 λ = c/f_c</span>
+        <span class="flow-step"><b>4</b>拖动接收端调谐游标，使调谐回路发生电谐振选台（f_t≈f_c）</span>
+        <span class="flow-step"><b>5</b>解调器取出音频信号，对比谐振锁定与失谐时的输出差异</span>
+      </div>
+      <div class="apparatus-bar" aria-label="无线电波的发射与接收实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="16" y="3" width="8" height="12" rx="4"/><path d="M12 12 C12 20 28 20 28 12 M20 18 L20 22 M15 22 L25 22"/></svg><b>话筒</b>·声→音频信号</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M4 12 C8 4 12 4 14 12 C16 20 18 20 20 12 M20 12 C22 4 26 4 28 12 C30 20 34 20 36 12"/></svg><b>调制器</b>·AM 调幅 / FM 调频</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M20 3 L20 21 M14 21 L26 21 M20 6 C28 8 28 14 20 14"/></svg><b>发射天线</b>·辐射无线电波</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M10 4 L10 20 M6 20 L14 20"/><circle cx="26" cy="12" r="7"/><path d="M26 12 L30 8"/></svg><b>调谐回路</b>·LC 电谐振选台</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="5" y="8" width="7" height="8" rx="2"/><path d="M12 10 L20 5 L20 19 L12 14 Z M25 8 C29 10 29 14 25 16 M29 5 C35 9 35 15 29 19" fill="none"/></svg><b>解调与扬声器</b>·取出音频</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap cm-canvas-wrap">
+            <canvas id="cmCanvas" aria-label="无线电波的发射与接收：话筒音频、调制器、发射与接收天线、调谐旋钮和示波器波形，可拖动调谐标尺选台"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:#34d399"></i>音频信号 / 解调输出</span>
+              <span><i class="dot" style="background:#fbbf24"></i>调幅 AM / 载波</span>
+              <span><i class="dot" style="background:#fb7185"></i>调频 FM</span>
+              <span><i class="dot" style="background:#22d3ee"></i>调谐回路</span>
+              <span><i class="dot" style="background:#c4b5fd"></i>波长与频段</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 无线电波发射、调谐接收与解调示波器</b><span id="cmCaption">—</span></p>
+          <div class="metrics cm-metrics" style="margin-top:12px">
+            <div class="metric"><span>载波频率 f_c</span><b id="cmMFc">990 kHz</b></div>
+            <div class="metric"><span>真空波长 λ</span><b id="cmMLambda">303 m</b></div>
+            <div class="metric"><span>音频频率 f_m</span><b id="cmMFm">1.00 kHz</b></div>
+            <div class="metric"><span>调制深度 / 频偏</span><b id="cmMDepth">m=60%</b></div>
+          </div>
+          <div class="metrics cm-metrics cm-metrics-2">
+            <div class="metric"><span>载波周期 T_c</span><b id="cmMTc">1.010 μs</b></div>
+            <div class="metric"><span>频偏 Δf</span><b id="cmMDeltaF">0.0 kHz</b></div>
+            <div class="metric"><span>占用带宽 B</span><b id="cmMBw">2.0 kHz</b></div>
+            <div class="metric"><span>调谐偏差 f_t−f_c</span><b id="cmMTune">0.0 kHz</b></div>
+            <div class="metric"><span>接收质量</span><b id="cmMQuality">100%</b></div>
+          </div>
+          <div class="cm-actions">
+            <button class="btn primary" id="cmRun" type="button">▶ 开始发射演示</button>
+            <button class="btn" id="cmReset" type="button">复位</button>
+            <button class="btn small" id="cmSave" type="button">保存到记录本</button>
+            <a class="btn small" id="cmFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="cmSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「无线电发射与接收」· 电学平台工位）。</p>
+          <div class="card soft cm-trials">
+            <div class="cm-trials-head"><h3>测量记录</h3><span class="pill" id="cmCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="cm-trial-table">
+                <thead><tr><th>次数</th><th>调制</th><th>f_c/kHz</th><th>λ/m</th><th>f_m/Hz</th><th>深度/%</th><th>Δf/kHz</th><th>带宽/kHz</th><th>f_t/kHz</th><th>偏差/kHz</th><th>状态</th></tr></thead>
+                <tbody id="cmRows"><tr><td colspan="11" class="note">点击“开始发射演示”，再拖动接收端调谐游标（或调谐滑杆）使 f_t≈f_c，然后点击“记录一组数据”，可对比 AM/FM、不同载波频率、音频频率与失谐程度下的波长、带宽和接收状态。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="cm-actions" style="margin-top:8px">
+              <button class="btn small" id="cmRecord" type="button">记录一组数据</button>
+              <button class="btn small" id="cmCsv" type="button">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="cmState">待发射</span></div>
+          <div class="cm-modes" role="group" aria-label="调制方式">
+            <button type="button" class="btn small on" id="cmAm" aria-pressed="true">调幅 AM</button>
+            <button type="button" class="btn small" id="cmFmMode" aria-pressed="false">调频 FM</button>
+          </div>
+          <div class="control"><label><span>载波频率 f_c（中波频段）</span><b id="cmFcVal">990 kHz</b></label><input type="range" id="cmFc" min="500" max="1600" step="10" value="990" aria-label="载波频率 fc"></div>
+          <div class="control"><label><span>音频频率 f_m（话筒信号）</span><b id="cmFmVal">1000 Hz</b></label><input type="range" id="cmFm" min="200" max="4000" step="100" value="1000" aria-label="音频频率 fm"></div>
+          <div class="control"><label><span>调制深度（AM 调幅度 / FM 频偏）</span><b id="cmDepthVal">60%（m=0.60）</b></label><input type="range" id="cmDepth" min="10" max="100" step="5" value="60" aria-label="调制深度"></div>
+          <div class="control"><label><span>接收调谐频率 f_t（LC 回路）</span><b id="cmFtVal">990 kHz</b></label><input type="range" id="cmFt" min="500" max="1600" step="5" value="990" aria-label="接收调谐频率 ft"></div>
+          <div class="cm-actions" style="margin-top:6px"><button class="btn small" id="cmTuneAuto" type="button">自动调谐到载波</button></div>
+          <p class="note" id="cmWarn" role="status">尚未发射：选择调制方式（AM 调幅 / FM 调频），点击「开始发射演示」——话筒把声音转成音频信号，调制器再把它加载到高频载波上。</p>
+          <div class="card soft cm-rule-card">
+            <h3>调谐与解调速查（f_t 与 f_c 比较）</h3>
+            <div class="table-wrap">
+              <table class="cm-rule-table">
+                <colgroup><col style="width:22%"><col style="width:24%"><col style="width:34%"><col style="width:20%"></colgroup>
+                <thead><tr><th>接收状态</th><th>频率偏差 |f_t−f_c|</th><th>调谐回路与解调</th><th>操作提示</th></tr></thead>
+                <tbody>
+                  <tr data-cm-row="exact"><td>谐振锁定</td><td>≤ 2 kHz</td><td>发生电谐振，解调输出最大</td><td>扬声器还原音频</td></tr>
+                  <tr data-cm-row="near"><td>轻微失谐</td><td>2 ~ 15 kHz</td><td>部分接收，输出减弱失真</td><td>拖动游标微调</td></tr>
+                  <tr data-cm-row="far"><td>失谐</td><td>&gt; 15 kHz</td><td>未发生电谐振，输出接近噪声</td><td>拖到 f_c 或自动调谐</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" style="margin:8px 0 0">调幅（AM）改变高频载波的振幅；调频（FM）改变高频载波的频率。接收端用可调 LC 回路选台：当回路固有频率 f_t 与接收电磁波频率 f_c 相等时发生电谐振，再经解调（检波）取出音频信号。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note" id="cmFormula" style="margin:0 0 6px">λ = c/f_c，f_t≈f_c 时电谐振解调输出音频</p>
+            <p class="note" id="cmConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：AM 已调波 s(t)=A[1+m·sin(2πf_m t)]cos(2πf_c t)，频带宽度 B=2f_m；FM 瞬时频率 f(t)=f_c+Δf·sin(2πf_m t)，近似带宽 B≈2(Δf+f_m)；λ=c/f_c 取真空光速 c=3×10⁸ m/s。为便于观察，画布中的高频载波与调频波形按示意比例压缩，实际调频广播使用 88–108 MHz 频段；调谐偏差在 ±2 kHz 内判为谐振锁定、2–15 kHz 为轻微失谐、超过 15 kHz 为失谐。模型用于理解无线电波的调制、调谐选台与解调原理，不替代真实射频测量。</p>
+    </div>
+    <div id="phy-ac" style="display:none">
       <div class="workflow" id="acFlow" aria-label="交变电流 · 交流发电机实验流程">
         <span class="flow-step on"><b>1</b>线圈从中性面开始匀速转动</span>
         <span class="flow-step"><b>2</b>观察 e–t 按正弦规律变化、Φ–t 按余弦规律变化</span>
@@ -1284,6 +1385,7 @@
 <script src="phy-ac.js"></script>
 <script src="phy-lenz.js"></script>
 <script src="phy-osc.js"></script>
+<script src="phy-comm.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

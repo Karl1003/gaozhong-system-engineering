@@ -83,7 +83,7 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.12.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.13.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
@@ -301,6 +301,22 @@ test('v1.11 楞次定律记录：source=phy-lenz 有中文标签/配色/电学�
   const html = B.terminalHtml(C, { subject: 'phy', stationId: 'elec' });
   assert(html.includes('data-flterm-back="phy-osc"') && html.includes('href="物理演示.html#osc"'));
   return 'phy-osc label/color/elec station/backlink ok';
+});
+test('v1.13 无线电发射与接收记录：source=phy-comm 有中文标签/配色/电学工位，且终端回跳物理演示 #comm', () => {
+  const C = mem();
+  B.record3D({ source: 'phy-comm', subject: 'phy', stationId: 'elec', experiment: '无线电波的发射与接收（调幅(AM) · 990 kHz）', summary: 'fc=990 kHz；λ=303.0 m；fm=1000 Hz；m=60%；B=2.0 kHz；谐振锁定' }, C);
+  const sn = B.snapshot(C);
+  assert.strictEqual(B.SOURCE_LABELS['phy-comm'], '无线电发射与接收');
+  assert.strictEqual(B.SOURCE_COLORS['phy-comm'], '#84cc16');
+  assert.strictEqual(B.sourceLabel('phy-comm'), '无线电发射与接收');
+  assert.strictEqual(sn.records3D, 1); assert.strictEqual(sn.recordsModel, 0); assert.strictEqual(sn.bySource['phy-comm'], 1);
+  assert.strictEqual(B.filterRecords(B.records3D(C), { source: 'phy-comm', station: 'elec' }).length, 1);
+  const d = B.terminalData(C, { subject: 'phy', stationId: 'elec' });
+  assert.strictEqual(d.recent[0].source, 'phy-comm');
+  assert.strictEqual(d.recent[0].href, '物理演示.html#comm');
+  const html = B.terminalHtml(C, { subject: 'phy', stationId: 'elec' });
+  assert(html.includes('data-flterm-back="phy-comm"') && html.includes('href="物理演示.html#comm"'));
+  return 'phy-comm label/color/elec station/backlink ok';
 });
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 process.exit(fails ? 1 : 0);

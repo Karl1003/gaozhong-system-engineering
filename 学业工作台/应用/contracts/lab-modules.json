@@ -38,7 +38,8 @@
     "lab-phy-transformer": "scripts/check-phy-transformer.cjs",
     "lab-phy-ac": "scripts/check-phy-ac.cjs",
     "lab-phy-lenz": "scripts/check-phy-lenz.cjs",
-    "lab-phy-osc": "scripts/check-phy-osc.cjs"
+    "lab-phy-osc": "scripts/check-phy-osc.cjs",
+    "lab-phy-comm": "scripts/check-phy-comm.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2352,6 +2353,18 @@
       "source": "phy-osc.js",
       "style": "phy-osc.css",
       "suite": "lab-phy-osc",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-comm",
+      "title": "无线电波的发射与接收交互实验（AM/FM 调制方式、fc/fm/调制深度/接收调谐可调、画布拖动调谐标尺或旋钮选台、电谐振与解调动效、示波器三波形与自动调谐、记录本与全真电学平台互通）",
+      "api": "PhyComm",
+      "kind": "support",
+      "source": "phy-comm.js",
+      "style": "phy-comm.css",
+      "suite": "lab-phy-comm",
       "pages": [
         "物理演示.html"
       ]

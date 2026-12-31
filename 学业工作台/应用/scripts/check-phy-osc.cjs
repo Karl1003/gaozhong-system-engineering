@@ -189,19 +189,19 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(sup && sup.api === 'PhyOsc' && sup.source === 'phy-osc.js' && sup.style === 'phy-osc.css' && sup.kind === 'support');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-osc.cjs');
   assert(bridge.includes("'phy-osc': '电磁振荡'") && bridge.includes("'phy-osc': '#a78bfa'") && bridge.includes('物理演示.html#osc'));
-  assert(bridge.includes("var VERSION = '1.12.0'"));
-  assert.strictEqual(units.version, '1.8.0');
-  assert.strictEqual(units.unitsOf('phy').length, 28);
-  assert.strictEqual(units.recipesOf('phy').length, 11);
+  assert(bridge.includes("var VERSION = '1.13.0'"));
+  assert.strictEqual(units.version, '1.9.0');
+  assert.strictEqual(units.unitsOf('phy').length, 33);
+  assert.strictEqual(units.recipesOf('phy').length, 12);
   assert(units.unitById('phy-capacitor') && units.unitById('phy-inductor'));
   const recipe = units.recipeById('phy-osc');
   assert(recipe && recipe.linkTab === 'osc' && recipe.name.includes('电磁振荡'));
   assert.strictEqual(recipe.slots.length, 4);
   assert(units.match('phy-osc', { 'phy-capacitor': 1, 'phy-inductor': 1, 'phy-switch': 1, 'phy-wire': 2 }).ok);
-  assert(view.includes("VERSION = '1.7.0'") && view.includes("recipe.linkTab==='osc'"));
+  assert(view.includes("VERSION = '1.8.0'") && view.includes("recipe.linkTab==='osc'"));
   const lines = fs.readFileSync(path.join(LAB, 'phy-osc.js'), 'utf8').split(/\r?\n/).length;
   assert(lines <= 800, 'phy-osc.js 行数 ' + lines);
-  return sup.id + ' / ' + sup.suite + ' / 物理 28 单位 11 配方 / ' + lines + ' 行';
+  return sup.id + ' / ' + sup.suite + ' / 物理 33 单位 12 配方 / ' + lines + ' 行';
 });
 
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

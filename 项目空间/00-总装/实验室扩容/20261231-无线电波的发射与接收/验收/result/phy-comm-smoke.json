@@ -1,0 +1,289 @@
+{
+  "page": "物理演示.html#comm",
+  "checks": {
+    "hasPhyComm": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 766,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "无线电波的发射与接收",
+      "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+      "activeBook": "x2"
+    },
+    "reset": {
+      "mode": "am",
+      "fc": 990,
+      "fm": 1000,
+      "depth": 60,
+      "ft": 990,
+      "state": "待发射",
+      "quality": "100%",
+      "trials": 5,
+      "saveMsg": "已复位到初始工况（调幅 AM、fc=990 kHz、fm=1000 Hz、调制深度 60%、ft=990 kHz 谐振锁定）。",
+      "playing": false
+    },
+    "csvLines": [
+      "次数,调制方式,载波频率fc/kHz,真空波长λ/m,音频频率fm/Hz,调制深度/%,频偏Δf/kHz,占用带宽/kHz,调谐频率ft/kHz,调谐偏差/kHz,接收状态",
+      "1,调幅(AM),990,303,1000,60,0,2.0,990,0,谐振锁定",
+      "2,调频(FM),990,303,1000,60,12.0,26.0,990,0,谐振锁定",
+      "3,调频(FM),990,303,1000,60,12.0,26.0,1040,50,失谐",
+      "4,调频(FM),990,303,1000,60,12.0,26.0,990,0,谐振锁定",
+      "5,调频(FM),1600,188,2000,100,20.0,44.0,1600,0,谐振锁定"
+    ],
+    "switchAway": {
+      "commDisplay": "none",
+      "lenzOn": true,
+      "playing": false
+    },
+    "switchBack": {
+      "commDisplay": "block",
+      "tabOn": true,
+      "playing": false,
+      "runLabel": "▶ 继续发射演示"
+    }
+  },
+  "initial": {
+    "fc": "990 kHz",
+    "lambda": "303 m",
+    "fm": "1.00 kHz",
+    "depth": "m=60%",
+    "tc": "1.010 μs",
+    "df": "0.0 kHz",
+    "bw": "2.0 kHz",
+    "tune": "0.0 kHz",
+    "quality": "100%",
+    "state": "待发射",
+    "warn": "尚未发射：选择调制方式（AM 调幅 / FM 调频），点击「开始发射演示」——话筒把声音转成音频信号，调制器再把它加载到高频载波上。",
+    "formula": "λ = c/f_c = 303.0 m；T_载 = 1/f_c = 1.010 μs；AM：s(t) = A[1 + m·sin(2πf_m t)]·cos(2πf_c t)，m = 0.60，频带宽度 B = 2f_m = 2.0 kHz",
+    "caption": "调制方式=调幅(AM) · 载波 fc=990 kHz（λ=303 m，中波广播）· 音频 fm=1000 Hz · 调幅深度 m=60% · 调谐 ft=990 kHz（谐振锁定）",
+    "conclusion": "发射端：话筒把声音转成音频信号，调制器使高频载波的振幅随音频信号变化（调幅 AM），再通过开放电路（天线）向外辐射电磁波；接收端：接收天线与 LC 调谐回路在 f_t≈f_c 时发生电谐振完成选台，解调器从高频已调波中取出音频信号，扬声器发声。电磁波在真空中的速度 c=3×10⁸ m/s，λ=c/f_c；本工况 fc=990 kHz → λ=303.0 m（中波广播），fm=1000 Hz，谐振锁定（偏差 0.0 kHz）。",
+    "fcVal": "990 kHz",
+    "fmVal": "1000 Hz",
+    "depthVal": "60%（m=0.60）",
+    "ftVal": "990 kHz",
+    "mode": "am",
+    "fcK": 990,
+    "fmHz": 1000,
+    "depthPct": 60,
+    "ftK": 990,
+    "started": false,
+    "playing": false,
+    "amOn": true,
+    "fmOn": false,
+    "rowOn": "exact"
+  },
+  "run": {
+    "mid": {
+      "playing": true,
+      "started": true,
+      "phase": 0.2704520000000002,
+      "runLabel": "⏸ 暂停发射演示",
+      "state": "谐振锁定",
+      "warn": "接收端调谐频率 ft=990 kHz 与载波频率 fc=990 kHz 一致：调谐回路发生电谐振，解调器取出调幅波的包络，扬声器还原 1000 Hz 音频。",
+      "fc": "990 kHz",
+      "lambda": "303 m",
+      "quality": "100%",
+      "rowOn": "exact"
+    }
+  },
+  "fm": {
+    "mode": "fm",
+    "fmOn": true,
+    "amOn": false,
+    "depth": "Δf=12.0 kHz",
+    "df": "12.0 kHz",
+    "bw": "26.0 kHz",
+    "fmVal": "1000 Hz",
+    "formula": "λ = c/f_c = 303.0 m；T_载 = 1/f_c = 1.010 μs；FM：f(t) = f_c + Δf·sin(2πf_m t)，Δf = 12.0 kHz，β = Δf/f_m = 12.0，近似带宽 B ≈ 2(Δf + f_m) = 26.0 kHz",
+    "conclusion": "发射端：话筒把声音转成音频信号，调制器使高频载波的频率随音频信号变化（调频 FM），再通过开放电路（天线）向外辐射电磁波；接收端：接收天线与 LC 调谐回路在 f_t≈f_c 时发生电谐振完成选台，解调器从高频已调波中取出音频信号，扬声器发声。电磁波在真空中的速度 c=3×10⁸ m/s，λ=c/f_c；本工况 fc=990 kHz → λ=303.0 m（中波广播），fm=1000 Hz，谐振锁定（偏差 0.0 kHz）。",
+    "caption": "调制方式=调频(FM) · 载波 fc=990 kHz（λ=303 m，中波广播）· 音频 fm=1000 Hz · 频偏 Δf=12.0 kHz · 调谐 ft=990 kHz（谐振锁定）",
+    "state": "谐振锁定",
+    "quality": "100%",
+    "rowOn": "exact",
+    "playing": true,
+    "phase": 0.4944520000000003
+  },
+  "detuned": {
+    "ftK": 1040,
+    "ftVal": "1040 kHz",
+    "tune": "+50.0 kHz",
+    "quality": "1%",
+    "state": "失谐",
+    "warn": "失谐：ft 与 fc 相差 50.0 kHz，未发生电谐振，接收天线感应信号很弱，解调输出接近噪声；把调谐游标拖到 990 kHz 刻度或点击「自动调谐」。",
+    "caption": "调制方式=调频(FM) · 载波 fc=990 kHz（λ=303 m，中波广播）· 音频 fm=1000 Hz · 频偏 Δf=12.0 kHz · 调谐 ft=1040 kHz（失谐）",
+    "rowOn": "far",
+    "warnHasAuto": true
+  },
+  "drag": {
+    "mid": {
+      "dragging": true,
+      "ft": 990,
+      "playing": true
+    },
+    "moved": {
+      "dragging": true,
+      "ft": 990,
+      "tune": "0.0 kHz",
+      "quality": "100%",
+      "state": "谐振锁定",
+      "rowOn": "exact",
+      "ftVal": "990 kHz"
+    },
+    "after": {
+      "dragging": false,
+      "ft": 990,
+      "state": "谐振锁定",
+      "quality": "100%",
+      "playing": true
+    }
+  },
+  "autotune": {
+    "ftK": 990,
+    "ftVal": "990 kHz",
+    "tune": "0.0 kHz",
+    "quality": "100%",
+    "state": "谐振锁定",
+    "warn": "已自动调谐：接收回路 ft=fc=990 kHz，发生电谐振。",
+    "rowOn": "exact"
+  },
+  "high": {
+    "fm": {
+      "mode": "fm",
+      "lambda": "188 m",
+      "fm": "2.00 kHz",
+      "depth": "Δf=20.0 kHz",
+      "tc": "0.625 μs",
+      "df": "20.0 kHz",
+      "bw": "44.0 kHz",
+      "tune": "0.0 kHz",
+      "quality": "100%",
+      "formula": "λ = c/f_c = 187.5 m；T_载 = 1/f_c = 0.625 μs；FM：f(t) = f_c + Δf·sin(2πf_m t)，Δf = 20.0 kHz，β = Δf/f_m = 10.0，近似带宽 B ≈ 2(Δf + f_m) = 44.0 kHz",
+      "caption": "调制方式=调频(FM) · 载波 fc=1600 kHz（λ=188 m，中波广播）· 音频 fm=2000 Hz · 频偏 Δf=20.0 kHz · 调谐 ft=1600 kHz（谐振锁定）",
+      "conclusion": "发射端：话筒把声音转成音频信号，调制器使高频载波的频率随音频信号变化（调频 FM），再通过开放电路（天线）向外辐射电磁波；接收端：接收天线与 LC 调谐回路在 f_t≈f_c 时发生电谐振完成选台，解调器从高频已调波中取出音频信号，扬声器发声。电磁波在真空中的速度 c=3×10⁸ m/s，λ=c/f_c；本工况 fc=1600 kHz → λ=187.5 m（中波广播），fm=2000 Hz，谐振锁定（偏差 0.0 kHz）。"
+    },
+    "am": {
+      "mode": "am",
+      "lambda": "188 m",
+      "fm": "2.00 kHz",
+      "depth": "m=100%",
+      "df": "0.0 kHz",
+      "bw": "4.0 kHz",
+      "tune": "0.0 kHz",
+      "quality": "100%",
+      "caption": "调制方式=调幅(AM) · 载波 fc=1600 kHz（λ=188 m，中波广播）· 音频 fm=2000 Hz · 调幅深度 m=100% · 调谐 ft=1600 kHz（谐振锁定）"
+    }
+  },
+  "trials": {
+    "count": "5 组",
+    "rowCount": 5,
+    "rows": [
+      [
+        "1",
+        "调幅(AM)",
+        "990",
+        "303",
+        "1000",
+        "60",
+        "0",
+        "2.0",
+        "990",
+        "0",
+        "谐振锁定"
+      ],
+      [
+        "2",
+        "调频(FM)",
+        "990",
+        "303",
+        "1000",
+        "60",
+        "12.0",
+        "26.0",
+        "990",
+        "0",
+        "谐振锁定"
+      ],
+      [
+        "3",
+        "调频(FM)",
+        "990",
+        "303",
+        "1000",
+        "60",
+        "12.0",
+        "26.0",
+        "1040",
+        "50",
+        "失谐"
+      ],
+      [
+        "4",
+        "调频(FM)",
+        "990",
+        "303",
+        "1000",
+        "60",
+        "12.0",
+        "26.0",
+        "990",
+        "0",
+        "谐振锁定"
+      ],
+      [
+        "5",
+        "调频(FM)",
+        "1600",
+        "188",
+        "2000",
+        "100",
+        "20.0",
+        "44.0",
+        "1600",
+        "0",
+        "谐振锁定"
+      ]
+    ],
+    "stateTrials": 5
+  },
+  "bridge": {
+    "msg": "已保存：调制方式=调幅(AM)；fc=990 kHz；λ=303.0 m；fm=1000 Hz；m=60%；B=2.0 kHz；ft=990 kHz；谐振锁定（偏差 0.0 kHz）。已写入实验记录本与全真数据桥（来源「无线电发射与接收」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-comm",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "无线电波的发射与接收（调幅(AM) · 990 kHz）",
+      "summary": "调制方式=调幅(AM)；fc=990 kHz；λ=303.0 m；fm=1000 Hz；m=60%；B=2.0 kHz；ft=990 kHz；谐振锁定（偏差 0.0 kHz）"
+    },
+    "snap": {
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-comm": 1
+      }
+    },
+    "nonModelNote": true
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 560,
+    "docW": 390,
+    "innerW": 390
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

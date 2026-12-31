@@ -1,0 +1,34 @@
+#phy-comm .cm-canvas-wrap canvas{height:390px;touch-action:pan-y;cursor:grab}
+#phy-comm .cm-canvas-wrap canvas:active{cursor:grabbing}
+#phy-comm .card{min-width:0}
+#phy-comm .cm-trials .table-wrap{max-width:100%;overflow-x:auto}
+#phy-comm .cm-metrics .metric b{font-size:16px}
+#phy-comm .cm-metrics-2{grid-template-columns:repeat(5,1fr);margin-top:8px}
+#phy-comm .cm-metrics-2 .metric b{font-size:14px}
+#phy-comm .cm-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#phy-comm #cmSaveMsg{min-height:18px;margin:8px 0 0}
+#phy-comm #cmWarn{min-height:18px;margin:0 0 8px;line-height:1.6}
+#phy-comm .cm-modes{display:flex;gap:8px;margin:0 0 10px}
+#phy-comm .cm-modes .btn{flex:1;padding:8px 10px;border-radius:8px}
+#phy-comm .cm-modes .btn.on{background:#fbbf24;border-color:#fbbf24;color:#08111d;font-weight:700}
+#phy-comm .cm-trials-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}
+#phy-comm .cm-trials-head h3{margin:0}
+#phy-comm .cm-trials{margin-top:12px}
+#phy-comm .cm-trial-table{width:100%;border-collapse:collapse}
+#phy-comm .cm-trial-table td,#phy-comm .cm-trial-table th{padding:4px 6px;font-size:12px;white-space:nowrap;border-bottom:1px solid rgba(139,155,176,.18)}
+#phy-comm .cm-trial-table th{color:var(--sci-muted,#8b9bb0);font-weight:600;text-align:left}
+#phy-comm .cm-trial-table td.note{white-space:normal}
+#phy-comm .cm-rule-card{margin-top:8px}
+#phy-comm .cm-rule-table{width:100%;border-collapse:collapse;table-layout:fixed}
+#phy-comm .cm-rule-table td,#phy-comm .cm-rule-table th{padding:4px 5px;font-size:12px;border-bottom:1px solid rgba(139,155,176,.16);text-align:left;vertical-align:top;line-height:1.45;overflow-wrap:anywhere}
+#phy-comm .cm-rule-table th{color:#9fb6c9;font-weight:600;white-space:normal;line-height:1.35}
+#phy-comm .cm-rule-table tr.on td{background:rgba(52,211,153,.16);color:#effff8;font-weight:600}
+@media (max-width:760px){
+  #phy-comm .cm-metrics-2{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  #phy-comm .cm-canvas-wrap canvas{height:560px}
+  #phy-comm .cm-metrics .metric b{font-size:14px}
+  #phy-comm .cm-metrics-2 .metric b{font-size:13px}
+  #phy-comm .cm-trial-table td,#phy-comm .cm-trial-table th{font-size:11px;padding:4px 4px}
+}

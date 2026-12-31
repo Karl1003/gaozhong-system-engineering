@@ -460,6 +460,7 @@
         if($('#phy-em')) $('#phy-em').style.display=which==='em'?'':'none';
         if($('#phy-lenz')) $('#phy-lenz').style.display=which==='lenz'?'':'none';
         if($('#phy-osc')) $('#phy-osc').style.display=which==='osc'?'':'none';
+        if($('#phy-comm')) $('#phy-comm').style.display=which==='comm'?'':'none';
         if($('#phy-ac')) $('#phy-ac').style.display=which==='ac'?'':'none';
         if($('#phy-transformer')) $('#phy-transformer').style.display=which==='transformer'?'':'none';
         if($('#phy-problem')) $('#phy-problem').style.display=which==='problem'?'':'none';
@@ -477,6 +478,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         if(which!=='em' && window.PhyEM && window.PhyEM.onHide) window.PhyEM.onHide();
         if(which!=='lenz' && window.PhyLenz && window.PhyLenz.onHide) window.PhyLenz.onHide();
         if(which!=='osc' && window.PhyOsc && window.PhyOsc.onHide) window.PhyOsc.onHide();
+        if(which!=='comm' && window.PhyComm && window.PhyComm.onHide) window.PhyComm.onHide();
         if(which!=='ac' && window.PhyAC && window.PhyAC.onHide) window.PhyAC.onHide();
         if(which!=='transformer' && window.PhyTransformer && window.PhyTransformer.onHide) window.PhyTransformer.onHide();
         if(which==='incline'){ drawPhy(); drawPhyGraph(); drawPhyTape(); }
@@ -489,6 +491,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         else if(which==='em' && window.PhyEM){ window.PhyEM.onShow(); }
         else if(which==='lenz' && window.PhyLenz){ window.PhyLenz.onShow(); }
         else if(which==='osc' && window.PhyOsc){ window.PhyOsc.onShow(); }
+        else if(which==='comm' && window.PhyComm){ window.PhyComm.onShow(); }
         else if(which==='ac' && window.PhyAC){ window.PhyAC.onShow(); }
         else if(which==='transformer' && window.PhyTransformer){ window.PhyTransformer.onShow(); }
         else if(which==='problem' && window.PhyProblem){ window.PhyProblem.onShow(); }

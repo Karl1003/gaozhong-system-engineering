@@ -32,7 +32,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 6,
+          "count": 7,
           "on": false
         },
         {
@@ -213,6 +213,14 @@
               "title": "电磁振荡 · 电磁波",
               "tag": "电磁波",
               "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "comm",
+              "title": "无线电波的发射与接收",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
               "on": false,
               "visible": false
             },
@@ -892,7 +900,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 6,
+          "count": 7,
           "on": false
         },
         {
@@ -1077,6 +1085,14 @@
               "visible": false
             },
             {
+              "key": "comm",
+              "title": "无线电波的发射与接收",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "wl-b7",
               "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
               "tag": "跨册 · 切片",
@@ -1197,7 +1213,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 6,
+            "count": 7,
             "on": false
           },
           {
@@ -1378,6 +1394,14 @@
                 "title": "电磁振荡 · 电磁波",
                 "tag": "电磁波",
                 "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "comm",
+                "title": "无线电波的发射与接收",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
                 "on": false,
                 "visible": false
               },
@@ -1503,7 +1527,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 6,
+            "count": 7,
             "on": true
           },
           {
@@ -1688,6 +1712,14 @@
                 "visible": true
               },
               {
+                "key": "comm",
+                "title": "无线电波的发射与接收",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+                "on": false,
+                "visible": true
+              },
+              {
                 "key": "wl-b7",
                 "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
                 "tag": "跨册 · 切片",
@@ -1765,7 +1797,7 @@
           }
         },
         "title": "选择性必修二 · 电磁感应、交变电流与电磁波",
-        "meta": "按课本分组 · 6 个实验 · 点击卡片切换",
+        "meta": "按课本分组 · 7 个实验 · 点击卡片切换",
         "activeTabKey": "em",
         "scrollW": 1430,
         "innerW": 1440,
@@ -1809,7 +1841,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 6,
+          "count": 7,
           "on": false
         },
         {
@@ -1994,6 +2026,14 @@
               "visible": false
             },
             {
+              "key": "comm",
+              "title": "无线电波的发射与接收",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "wl-b7",
               "title": "折射率 · 双缝干涉 · 电磁感应 · 变压器",
               "tag": "跨册 · 切片",
@@ -2113,7 +2153,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 6,
+            "count": 7,
             "on": false
           },
           {
@@ -2294,6 +2334,14 @@
                 "title": "电磁振荡 · 电磁波",
                 "tag": "电磁波",
                 "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "comm",
+                "title": "无线电波的发射与接收",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
                 "on": false,
                 "visible": false
               },
@@ -2420,7 +2468,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 6,
+            "count": 7,
             "on": false
           },
           {
@@ -2601,6 +2649,14 @@
                 "title": "电磁振荡 · 电磁波",
                 "tag": "电磁波",
                 "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "comm",
+                "title": "无线电波的发射与接收",
+                "tag": "电磁波",
+                "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
                 "on": false,
                 "visible": false
               },
@@ -4037,7 +4093,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 6,
+          "count": 7,
           "on": false
         },
         {
@@ -4218,6 +4274,14 @@
               "title": "电磁振荡 · 电磁波",
               "tag": "电磁波",
               "meta": "第四章 电磁振荡与电磁波 · LC 振荡与电磁波",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "comm",
+              "title": "无线电波的发射与接收",
+              "tag": "电磁波",
+              "meta": "第四章 电磁振荡与电磁波 · 无线电波的发射与接收",
               "on": false,
               "visible": false
             },

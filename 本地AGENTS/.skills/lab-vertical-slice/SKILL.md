@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.5.9
+version: 0.6.0
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.5.9 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.6.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -135,6 +135,8 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 电磁振荡阻尼不要用两套衰减率近似（q∝e^(−αN) 而 i 按另一套）：取 i=−Imaxe^(−αN)sin(2πN) 与 q=Q₀e^(−αN)cos(2πN)，总能量严格等于 E₀e^(−2αN)，方能保证 qmax 时 i=0 与能量单调衰减。 高/低频段边界只给连续分段，不在间隙（1.6065M–2.3M）硬凑短波。PhyOsc.calc 遇到 L/C/U₀≤0、cycles<0 或非数值返回 null。新函数 andOf(fKHz) 单位统一 kHz，避免 Hz/kHz 混判。phy-osc.css 的 #phy-osc .card{min-width:0} 与表格 overflow-x:auto 不可少，否则 390 窄屏被 11 列表撑宽。LabUnits 配方 linkTab:'osc' 必须在 LabUnitsView 的工位映射里归 lec，否则会掉回默认电学之外的误判（虽当前 fallback 为 elec，仍显式登记）。BOOK_CFG x2 描述、卡片断言与 smoke-lab-book-picker.mjs 的 5→6 要同步更新，否则旧冒烟失败。README/SKILL 的 support 计数按实跑 check-lab-contract.mjs 更新为 65（modules 104/runtime 188/legacy 5（新增 phy-osc.js / phy-osc.css 两个运行时文件））。并行线未提交时共享文件（phy-basics.js、lab-data-bridge.js、lab-units.js、lab-units-view.js、lab-v2.js）工作区可能混有去注释改动：提交时从 HEAD 重建并仅叠本线语义 hunk。smoke-phy-osc.mjs 的 390 窄屏截图需把视口高度设 ≈1200 并 ocCanvas.scrollIntoView，否则 900 高度只拍到画布上半截，无法核对底部相位图与图例。
 - 回路断开且磁铁静止时 `E=0`，文案不能写「有感应电动势 |E| = 0.00 V」：`directionText/conclusionText` 在 `!closed` 分支内先按 `emfAbs<0.005` 区分「断开且磁通不变」与「断开且磁通变化」。
 
+- `PhyComm v1.0.0`（无线电波的发射与接收，`phy-comm.js` 641 行 + `phy-comm.css`，页签 `#comm`、`x2` 第四章）：纯函数 `calc(mode,fcKHz,fmHz,depthPct,ftKHz,phase)` 统一出 AM/FM 两套模型——AM `s(t)=A[1+m·sin(2πf_m t)]cos(2πf_c t)`、`B=2f_m`；FM `Δf=depth×20 kHz`、`β=Δf/f_m`、`B≈2(Δf+f_m)`；调谐三态按 `|ft−fc|` 的 2 kHz / 15 kHz 阈值判 exact/near/far，`lockFactor=1/(1+(err/6)²)` 同时驱动解调输出与接收质量。Canvas 三面板（发射端 / 接收端 / 三通道示波器）桌面 766×390、≤640 窄屏 318×560；发射端画话筒声波 + AM 包络/FM 等幅波形 + 天线辐射弧，接收端画可拖调谐旋钮与调谐标尺 + 解调器 + 扬声器声波，示波器同轴三通道并带移动光标；4 滑杆（fc 500–1600 kHz、fm 200–4000 Hz、深度 10–100%、ft 500–1600 kHz）+ AM/FM 按钮 + 运行/暂停 + 自动调谐 + 3 行调谐速查高亮 + 11 列测量表/CSV + 保存入全真桥（`source: phy-comm`、`subject: phy`、`stationId: elec`）与终端回跳 `物理演示.html#comm`。配套：`lab-data-bridge.js` v1.13.0、`lab-units.js` v1.9.0（新增话筒/调制器/天线/调谐回路/扬声器 5 单位 + `phy-comm` 配方，物理 33/12/3）、`lab-units-view.js` v1.8.0（`comm` 归 `elec`）、`lab-v2.js` `BOOK_CFG.phy` 的 `x2` 加 `comm` 卡片；`check-phy-comm.cjs` 13/13、`smoke-phy-comm.mjs` 真实 Edge PASS（初始/运行/切 FM/失谐 50 kHz→1%/拖标尺回 990 kHz/自动调谐/高参数 AM 与 FM/5 组表与 6 行 CSV/保存桥/切走切回/390 无溢出/三空）。坑：① 示波器左侧标签与副标题要留足左边距（桌面 `R.x0+84`、窄屏 `R.x0+66`）并把主/副标签基线拉开（`mid−5` / `mid+11`），否则「已调波 s(t)」与「AM · m=0.60」会上下叠字；② 右侧 4 列调谐速查表必须 `table-layout:fixed` + `<colgroup>` 定列宽并允许表头换行（`th{white-space:normal}`），只加 `white-space:nowrap` 会把最后一列挤成单字竖排并溢出右栏；③ 模式按钮 id 是 `cmFmMode`，滑杆 id 是 `cmFm`，不要写混；④ 冒烟拖调谐标尺的像素移动会直接映射成 kHz（每 1 px≈3.35 kHz），pointermove 若比 pointerdown 多 1 px 就从 exact 990 落到 near 995；要精确锁定就传同一 `clientX`，断言按实际值写而不是想当然；⑤ CSV 行数组含表头，第 3 组数据在 `csvLines[3]` 不是 `[2]`；⑥ 新增 `phy-comm.js` / `phy-comm.css` 两运行时文件，契约计数以实跑为准：modules 104 / support 66 / pages 19 / runtime 190 / legacy 5。
+
 ## 硬验收（可机检）
 
 - `node scripts/check-lab-<suite>.cjs` → `fail: 0`、exit 0（本轮 lab-mechanics 76/76）。
@@ -151,4 +153,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 65 / pages 19 / runtime 188 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 66 / pages 19 / runtime 190 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

@@ -66,6 +66,14 @@ export function applyPatch(sandbox = SANDBOX) {
     fs.copyFileSync(src, dst);
     applied['源码/应试/' + name] = sha256File(dst);
   }
+  const vendorTarget = path.join(sandbox, 'vendor');
+  fs.mkdirSync(vendorTarget, { recursive: true });
+  for (const name of ['temml.cjs', 'temml-LICENSE.txt']) {
+    const src = path.join(PATCH_DIR, 'vendor', name);
+    const dst = path.join(vendorTarget, name);
+    fs.copyFileSync(src, dst);
+    applied['vendor/' + name] = sha256File(dst);
+  }
 
   const planFile = path.join(sandbox, '源码/编排.mjs');
   let plan = fs.readFileSync(planFile, 'utf8');
@@ -102,6 +110,7 @@ async function loadExamPatch(workspace) {
     objectiveScore: pack && pack.ok ? pack.objectiveScore : 0,
     subjectiveScore: pack && pack.ok ? pack.subjectiveScore : 0,
     totalScore: pack && pack.ok ? pack.totalScore : 0,
+    methodCardCount: pack && pack.ok ? pack.methodCardCount : 0,
     sourceHashes: pack && pack.ok ? pack.sourceHashes : {}
   });
   if (!mIf) return { enabled: false, ok: false, reason: 'M4 界面模块未接入', cardHtml: '', clientHtml: '', report: makeReport(false, 'M4 界面模块未接入', null) };

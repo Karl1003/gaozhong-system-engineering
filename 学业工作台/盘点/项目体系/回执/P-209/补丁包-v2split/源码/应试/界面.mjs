@@ -1,5 +1,39 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const temml = require('../../vendor/temml.cjs');
+
 function esc(value) {
   return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function buildFormulaMap(pack) {
+  const map = {};
+  const missing = [];
+  const addText = (text) => {
+    const raw = String(text == null ? '' : text);
+    const re = /\$([^$]+)\$/g;
+    let m;
+    while ((m = re.exec(raw))) {
+      const tex = m[1];
+      if (Object.prototype.hasOwnProperty.call(map, tex)) continue;
+      try {
+        const html = temml.renderToString(tex, { displayMode: false, throwOnError: true, xml: false });
+        if (/https?:\/\//i.test(html) || /<\/script/i.test(html)) throw new Error('公式输出含禁用串');
+        map[tex] = html;
+      } catch (err) {
+        missing.push(tex + ' :: ' + err.message);
+      }
+    }
+  };
+  for (const item of pack.questions || []) {
+    addText(item.stem);
+    addText(item.answer);
+    addText(item.solution);
+    for (const opt of item.options || []) addText(typeof opt === 'string' ? opt : opt.text);
+    for (const line of item.rubric || []) addText(typeof line === 'string' ? line : line.text);
+  }
+  if (missing.length) throw new Error('公式预渲染失败 ' + missing.length + ' 条：' + missing.slice(0, 3).join(' | '));
+  return { map, count: Object.keys(map).length };
 }
 
 const EXAM_CSS = `<style id="p2ex-style">
@@ -11,6 +45,9 @@ const EXAM_CSS = `<style id="p2ex-style">
 .p2ex-mask{position:fixed;inset:0;z-index:260;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,8,16,.78)}
 .p2ex-dialog{width:min(980px,100%);max-height:92vh;display:flex;flex-direction:column;background:#0b1628;border:1px solid #2a4f78;border-radius:20px;box-shadow:0 18px 60px rgba(0,0,0,.55);color:#e7f1ff;overflow:hidden}
 .p2ex-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #1e3558;background:#0f1a2d}
+.p2ex-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.p2ex-timer{font-variant-numeric:tabular-nums;font-size:13px;color:#f0c37e;border:1px solid #7a6330;border-radius:999px;padding:4px 9px;background:#1c1a0e;white-space:nowrap}
+.p2ex-timer.is-urgent{color:#ff9d9d;border-color:#7a3a3a}
 .p2ex-head h3{margin:0;font-size:18px;color:#5ad1e6}
 .p2ex-head p{margin:4px 0 0;font-size:12px;color:#9db6d6}
 .p2ex-x{border:1px solid #2a4f78;background:#0f1a2d;color:#e7f1ff;border-radius:10px;padding:6px 10px;cursor:pointer}
@@ -24,6 +61,12 @@ const EXAM_CSS = `<style id="p2ex-style">
 .p2ex-qhead{font-size:13px;color:#5ad1e6;font-weight:700;margin-bottom:6px}
 .p2ex-qhead span{color:#9db6d6;font-weight:400;margin-left:6px}
 .p2ex-stem{font-size:14px;line-height:1.75;margin-bottom:8px;white-space:pre-wrap;word-break:break-word}
+.p2ex-math{display:inline-block;vertical-align:-0.18em;line-height:1.15;margin:0 .08em;color:#eef6ff}
+.p2ex-math math{font-family:"Cambria Math","STIX Two Math","Noto Sans Math","Times New Roman",serif;font-size:1.06em;font-style:normal;font-weight:normal;line-height:normal;font-size-adjust:none;text-indent:0;letter-spacing:normal;direction:ltr;display:inline-flex;flex-wrap:wrap;align-items:baseline}
+.p2ex-math math > mrow{padding:.45ex 0}
+.p2ex-math mfrac > :nth-child(2),.p2ex-math msqrt,.p2ex-math mover > :first-child{math-shift:compact}
+.p2ex-math .tml-sml-pad{padding-left:.05em}.p2ex-math .tml-med-pad{padding-left:.10em}.p2ex-math .tml-lrg-pad{padding-left:.15em}
+.p2ex-math .tml-left{text-align:left}.p2ex-math .tml-right{text-align:right}
 .p2ex-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px}
 .p2ex-opts label{display:flex;gap:6px;align-items:flex-start;font-size:13px;line-height:1.6;cursor:pointer}
 .p2ex-fill,.p2ex-text{width:100%;box-sizing:border-box;background:#07101e;border:1px solid #2a4f78;border-radius:10px;color:#e7f1ff;padding:8px 10px;font-size:14px;font-family:inherit}
@@ -32,6 +75,12 @@ const EXAM_CSS = `<style id="p2ex-style">
 .p2ex-selfscore{font-size:12px;color:#f0c37e;margin-top:4px}
 .p2ex-answer{margin-top:8px;padding:8px 10px;border-radius:10px;background:#07101e;border:1px solid #1e3558;font-size:13px;line-height:1.65}
 .p2ex-answer details{margin-top:6px}.p2ex-answer summary{cursor:pointer;color:#5ad1e6}
+.p2ex-method{margin-top:8px;border:1px solid #2a4f78;border-radius:10px;padding:8px 10px;background:#0b1830;font-size:12.5px;line-height:1.65}
+.p2ex-method summary{cursor:pointer;color:#7ee3f2;font-weight:700}
+.p2ex-method-sec{margin-top:7px}.p2ex-method-sec b{color:#f0c37e;font-weight:600}
+.p2ex-method ul,.p2ex-method ol{margin:3px 0 0 18px;padding:0}.p2ex-method li{margin:2px 0}
+.p2ex-method .is-ok{color:#7ef0b2}.p2ex-method .is-no{color:#ff9d9d}
+.p2ex-method-tag{display:inline-block;border:1px solid #2a4f78;border-radius:999px;padding:0 6px;margin-left:6px;font-size:11px;color:#9db6d6}
 .p2ex-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .p2ex-note{font-size:12px;color:#9db6d6}
 .p2ex-msg{padding:8px 10px;border-radius:10px;border:1px solid #7a6330;background:#1c1a0e;color:#f0c37e;font-size:13px;margin-bottom:10px}
@@ -52,20 +101,25 @@ export function renderExamCard({ pack }) {
 <div class="p2-ovcard p2-exam-card" data-exam-card="ready" data-exam-source="${esc(pack.source)}">
   <div class="p2-ovcard-head"><h3>今日应试 · 数学 19 题整卷</h3><span class="p2-ovskey">v2-split 最小补丁 · 离线</span></div>
   <p class="p2-ovnote">2026 湖北新高考 I 卷 · 19 题 / 150 分。客观 14 题 73 分自动判，主观 5 题 77 分只自评；提交后错题进回炉，回炉通过排下次复测。</p>
-  <div class="p2-exam-meta"><span>距 2027-01-25 · 26 天（基准 2026-12-30）</span><span>限时 120:00（补丁包 v1 为作答判分回炉最小闭环，不含倒计时）</span></div>
+  <div class="p2-exam-meta"><span>距 2027-01-25 · 26 天（基准 2026-12-30）</span><span>限时 120:00 · 到时自动交卷</span></div>
   <p class="p2-exam-status" data-exam-status>尚未诊断 · 19 题整卷</p>
   <button type="button" class="p2-btn p2-btn--primary p2-exam-open" data-exam-open="1">开始 19 题整卷</button>
 </div>`;
 }
 
 export function renderExamClient({ pack, grade, storage }) {
-  const dataJson = JSON.stringify(pack)
+  const formula = buildFormulaMap(pack);
+  const safeJson = (value) => JSON.stringify(value)
     .replace(/</g, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
+  const dataJson = safeJson(pack);
+  const formulaJson = safeJson(formula.map);
   return `
 (function(){
   var PACK = ${dataJson};
+  var FORMULA = ${formulaJson};
+  var FORMULA_COUNT = ${formula.count};
   ${grade.clientGradeSource()}
   ${storage.clientStorageSource()}
   var STORE = createExamStore(window.localStorage, EXAM_STORAGE_KEY);
@@ -74,10 +128,26 @@ export function renderExamClient({ pack, grade, storage }) {
   var reviewDraft = {};
   var reviewFeedback = '';
   var opened = false;
+  var timerHandle = null;
+  var timeLimit = Number(PACK.timeLimitSeconds) > 0 ? Number(PACK.timeLimitSeconds) : 7200;
 
   function q(sel, scope) { return (scope || document).querySelector(sel); }
   function qa(sel, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(sel)); }
   function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function rich(v) {
+    var s = String(v == null ? '' : v);
+    if (s.indexOf('$') < 0) return esc(s);
+    var out = '', last = 0, re = /\\$([^$]+)\\$/g, m;
+    while ((m = re.exec(s))) {
+      out += esc(s.slice(last, m.index));
+      var tex = m[1];
+      if (Object.prototype.hasOwnProperty.call(FORMULA, tex)) out += '<span class="p2ex-math">' + FORMULA[tex] + '</span>';
+      else out += esc(m[0]);
+      last = m.index + m[0].length;
+    }
+    out += esc(s.slice(last));
+    return out;
+  }
   function todayStr() {
     var d = new Date();
     var m = String(d.getMonth() + 1); if (m.length < 2) m = '0' + m;
@@ -97,6 +167,60 @@ export function renderExamClient({ pack, grade, storage }) {
     qa('[data-exam-open]').forEach(function (el) {
       el.textContent = state.submitted ? '继续：结果 / 回炉' : '开始 19 题整卷';
     });
+  }
+  function remainingSeconds() {
+    if (state.submitted) return 0;
+    if (!state.timer || !state.timer.startedAt) return timeLimit;
+    return Math.max(0, timeLimit - Math.floor((Date.now() - state.timer.startedAt) / 1000));
+  }
+  function formatClock(sec) {
+    var s = Math.max(0, Math.floor(sec));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function updateTimerUI() {
+    var el = document.getElementById('p2ex-timer');
+    if (!el) return;
+    var left = remainingSeconds();
+    el.textContent = '剩余 ' + formatClock(left);
+    if (left <= 300) el.className = 'p2ex-timer is-urgent';
+  }
+  function ensureTimerStarted() {
+    if (state.submitted) return;
+    if (!state.timer) state.timer = { startedAt: null, autoSubmitted: false };
+    if (!state.timer.startedAt) {
+      state.timer.startedAt = Date.now();
+      state.timer.autoSubmitted = false;
+      state = STORE.save(state);
+    }
+    updateTimerUI();
+  }
+  function tickTimer() {
+    if (state.submitted) { stopTimerLoop(); return; }
+    var left = remainingSeconds();
+    if (left <= 0) {
+      autoSubmitOnTimeout();
+      return;
+    }
+    updateTimerUI();
+  }
+  function startTimerLoop() {
+    if (timerHandle) clearInterval(timerHandle);
+    timerHandle = setInterval(tickTimer, 1000);
+  }
+  function stopTimerLoop() {
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  }
+  function autoSubmitOnTimeout() {
+    if (state.submitted) return;
+    var root = ensureRoot();
+    if (opened && mode === 'exam') {
+      var scope = q('#p2ex-body', root);
+      if (scope && qa('.p2ex-q', scope).length) state.answers = collectAnswers(scope);
+    }
+    finishSubmit(true);
+    stopTimerLoop();
   }
 
   function ensureRoot() {
@@ -142,14 +266,14 @@ export function renderExamClient({ pack, grade, storage }) {
     if (item.scoringMode === 'single-exact') {
       return '<div class="p2ex-opts">' + (item.options || []).map(function (opt) {
         var checked = String(value).toUpperCase() === String(opt.key).toUpperCase() ? ' checked' : '';
-        return '<label><input type="radio" name="' + group + '" data-input-qid="' + item.id + '" value="' + esc(opt.key) + '"' + checked + '><span>' + esc(opt.key) + '. ' + esc(opt.text) + '</span></label>';
+        return '<label><input type="radio" name="' + group + '" data-input-qid="' + item.id + '" value="' + esc(opt.key) + '"' + checked + '><span>' + esc(opt.key) + '. ' + rich(opt.text) + '</span></label>';
       }).join('') + '</div>';
     }
     if (item.scoringMode === 'multi-partial-v1') {
       var picked = String(value).toUpperCase();
       return '<div class="p2ex-opts">' + (item.options || []).map(function (opt) {
         var checked = picked.indexOf(String(opt.key).toUpperCase()) >= 0 ? ' checked' : '';
-        return '<label><input type="checkbox" name="' + group + '" data-input-qid="' + item.id + '" value="' + esc(opt.key) + '"' + checked + '><span>' + esc(opt.key) + '. ' + esc(opt.text) + '</span></label>';
+        return '<label><input type="checkbox" name="' + group + '" data-input-qid="' + item.id + '" value="' + esc(opt.key) + '"' + checked + '><span>' + esc(opt.key) + '. ' + rich(opt.text) + '</span></label>';
       }).join('') + '</div>';
     }
     if (item.scoringMode === 'fill-normalized') {
@@ -173,28 +297,48 @@ export function renderExamClient({ pack, grade, storage }) {
     }
     var html = '<section class="' + cls + '" data-qid="' + item.id + '" data-mode="' + item.scoringMode + '">';
     html += questionHead(item, extra);
-    html += '<div class="p2ex-stem">' + esc(item.stem) + '</div>';
+    html += '<div class="p2ex-stem">' + rich(item.stem) + '</div>';
     html += inputHtml(item, answers, opts.prefix || 'exam');
     if (opts.result) {
       var r = opts.result;
       var userAns = answers ? answers[item.id] : '';
       html += '<div class="p2ex-answer">';
       if (r.auto) {
-        html += '<div>你的答案：<b>' + esc(userAns || '（未答）') + '</b>　标准答案：<b>' + esc(r.answer) + '</b>　得分：<b>' + r.score + ' / ' + r.max + '</b></div>';
+        html += '<div>你的答案：<b>' + esc(userAns || '（未答）') + '</b>　标准答案：<b>' + rich(r.answer) + '</b>　得分：<b>' + r.score + ' / ' + r.max + '</b></div>';
       } else {
         html += '<div>你的作答：<b>' + esc(String(userAns || '').slice(0, 160) || '（未写）') + '</b></div>';
         var checkedRubric = state.selfEval[item.id] || [];
         var rubrics = item.rubric || [];
         html += '<div class="p2ex-note">自评细则（勾选你已做到的点，只算自评参考分，不计入 73 分客观分）：</div>';
         html += rubrics.map(function (line, idx) {
-          return '<label class="p2ex-rubric"><input type="checkbox" class="p2ex-rubric-box" data-rubric-qid="' + item.id + '" data-idx="' + idx + '"' + (checkedRubric[idx] ? ' checked' : '') + '><span>' + esc(line) + '</span></label>';
+          return '<label class="p2ex-rubric"><input type="checkbox" class="p2ex-rubric-box" data-rubric-qid="' + item.id + '" data-idx="' + idx + '"' + (checkedRubric[idx] ? ' checked' : '') + '><span>' + rich(line) + '</span></label>';
         }).join('');
         html += '<div class="p2ex-selfscore" data-selfscore="' + item.id + '">' + selfScoreText(item, checkedRubric) + '</div>';
       }
-      html += '<details' + (opts.openSolution ? ' open' : '') + '><summary>标准答案与解析（折叠）</summary><div>标准答案：' + esc(item.answer) + '</div><div style="white-space:pre-wrap;margin-top:6px">' + esc(item.solution) + '</div></details>';
+      html += '<details' + (opts.openSolution ? ' open' : '') + '><summary>标准答案与解析（折叠）</summary><div>标准答案：' + rich(item.answer) + '</div><div style="white-space:pre-wrap;margin-top:6px">' + rich(item.solution) + '</div></details>';
+      html += methodCardHtml(item, !!opts.openMethod);
       html += '</div>';
     }
     html += '</section>';
+    return html;
+  }
+
+  function methodCardHtml(item, open) {
+    var mc = PACK.methodCards && PACK.methodCards[item.id];
+    if (!mc) return '';
+    var html = '<details class="p2ex-method"' + (open ? ' open' : '') + '><summary>做题方法卡 · ' + esc(mc.short || item.knowledge || '') + '<span class="p2ex-method-tag">五步：首看 / 选工具 / 思考链 / 作答 / 易错</span></summary>';
+    var first = mc.firstLook || [];
+    if (first.length) html += '<div class="p2ex-method-sec p2ex-method-first"><b>① 首看判据</b><ul>' + first.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul></div>';
+    var choices = mc.toolChoices || [];
+    if (choices.length) html += '<div class="p2ex-method-sec p2ex-method-tools"><b>② 选工具（四选一）</b><ul>' + choices.map(function (c) {
+      return '<li class="' + (c.correct ? 'is-ok' : 'is-no') + '">' + (c.correct ? '✓ ' : '× ') + rich(c.name) + '：' + rich(c.feedback || '') + '</li>';
+    }).join('') + '</ul></div>';
+    var thinking = mc.thinking || [];
+    if (thinking.length) html += '<div class="p2ex-method-sec p2ex-method-thinking"><b>③ 思考链</b><ol>' + thinking.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ol></div>';
+    if (mc.answer) html += '<div class="p2ex-method-sec p2ex-method-answer"><b>④ 作答与检查</b>：' + rich(mc.answer.form || '') + '；检查：' + rich(mc.answer.check || '') + '</div>';
+    var pitfalls = mc.pitfalls || [];
+    if (pitfalls.length) html += '<div class="p2ex-method-sec p2ex-method-pitfalls"><b>⑤ 易错点</b><ul>' + pitfalls.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul></div>';
+    html += '</details>';
     return html;
   }
 
@@ -216,6 +360,7 @@ export function renderExamClient({ pack, grade, storage }) {
     var r = getResult();
     var passed = state.review && state.review.status === 'passed';
     var html = '';
+    if (state.timer && state.timer.autoSubmitted) html += '<div class="p2ex-msg">时间到已自动交卷（客观分按当前作答计算）。</div>';
     if (passed) html += '<div class="p2ex-msg p2ex-msg--ok">回炉已通过：下次复测 ' + esc(state.review.nextDue || PACK.reviewNextDueAfterPass) + '（状态：passed）</div>';
     html += '<div class="p2ex-summary" id="p2ex-result-summary"><b>客观得分 ' + r.autoScore + ' / ' + r.objectiveMax + '</b><span>全对 ' + r.correctCount + ' / ' + r.objectiveCount + '</span><span>错题 ' + r.wrongIds.length + ' · 部分 ' + r.partialIds.length + ' · 未答 ' + r.blankIds.length + '</span><span>主观 ' + PACK.subjectiveCount + ' 题只自评（满分 ' + r.subjectiveMax + '）</span>' + (r.weakList.length ? '<span>最弱：' + esc(r.weakList[0].knowledge) + '（丢 ' + r.weakList[0].lost + ' 分）</span>' : '') + '</div>';
     html += '<div class="p2ex-actions">';
@@ -229,7 +374,7 @@ export function renderExamClient({ pack, grade, storage }) {
     (state.review && state.review.wrongIds ? state.review.wrongIds : []).forEach(function (id) { wrongSet[id] = true; });
     html += PACK.questions.map(function (item) {
       var res = resultById[item.id];
-      return questionHtml(item, state.answers, { prefix: 'result', result: res, openSolution: res.auto && (!res.correct), noInput: true });
+      return questionHtml(item, state.answers, { prefix: 'result', result: res, openSolution: res.auto && (!res.correct), openMethod: res.auto && (!res.correct), noInput: true });
     }).join('');
     return html;
   }
@@ -260,7 +405,7 @@ export function renderExamClient({ pack, grade, storage }) {
       body += '<div class="p2ex-actions"><button type="button" class="p2-btn p2-btn--primary" id="p2ex-submit" data-exam-submit="1">交卷并判分（客观 14 题自动判）</button><span class="p2ex-note">作答自动保存在本机 localStorage；刷新后可继续。主观题不自动判分。</span></div>';
     }
     return '<div class="p2ex-mask" data-exam-mask="1"><div class="p2ex-dialog" role="dialog" aria-modal="true" aria-labelledby="p2ex-title">' +
-      '<div class="p2ex-head"><div><h3 id="p2ex-title">' + title + '</h3><p>' + statusText() + ' · 主观 5 题只自评，不计入客观分</p></div><button type="button" class="p2ex-x" id="p2ex-close" data-exam-close="1">关闭</button></div>' +
+      '<div class="p2ex-head"><div><h3 id="p2ex-title">' + title + '</h3><p>' + statusText() + ' · 主观 5 题只自评，不计入客观分</p></div><div class="p2ex-head-right">' + (!state.submitted ? '<span class="p2ex-timer' + (remainingSeconds() <= 300 ? ' is-urgent' : '') + '" id="p2ex-timer" aria-live="off">剩余 ' + formatClock(remainingSeconds()) + '</span>' : '') + '<button type="button" class="p2ex-x" id="p2ex-close" data-exam-close="1">关闭</button></div></div>' +
       '<div class="p2ex-body" id="p2ex-body">' + body + '</div></div></div>';
   }
 
@@ -309,6 +454,10 @@ export function renderExamClient({ pack, grade, storage }) {
     reviewFeedback = '';
     reviewDraft = {};
     opened = true;
+    if (!state.submitted) {
+      ensureTimerStarted();
+      if (!timerHandle) startTimerLoop();
+    }
     renderModal();
   }
 
@@ -319,11 +468,10 @@ export function renderExamClient({ pack, grade, storage }) {
     opened = false;
   }
 
-  function submitExam() {
-    var root = ensureRoot();
-    var scope = q('#p2ex-body', root);
-    state.answers = collectAnswers(scope);
+  function finishSubmit(auto) {
     state.submitted = true;
+    if (!state.timer) state.timer = { startedAt: null, autoSubmitted: false };
+    state.timer.autoSubmitted = !!auto;
     var r = getResult();
     var ids = r.reviewIds.slice();
     if (ids.length) {
@@ -333,8 +481,15 @@ export function renderExamClient({ pack, grade, storage }) {
     }
     state = STORE.save(state);
     mode = 'exam';
+    stopTimerLoop();
     updateCards();
-    renderModal();
+    if (opened) renderModal();
+  }
+  function submitExam() {
+    var root = ensureRoot();
+    var scope = q('#p2ex-body', root);
+    if (scope && qa('.p2ex-q', scope).length) state.answers = collectAnswers(scope);
+    finishSubmit(false);
   }
 
   function submitReview() {
@@ -372,6 +527,10 @@ export function renderExamClient({ pack, grade, storage }) {
 
   ensureRoot();
   updateCards();
+  if (!state.submitted && state.timer && state.timer.startedAt) {
+    startTimerLoop();
+    tickTimer();
+  }
   qa('[data-exam-open]').forEach(function (el) {
     el.addEventListener('click', function () { openModal('exam'); });
   });
@@ -380,13 +539,14 @@ export function renderExamClient({ pack, grade, storage }) {
   });
 
   window.__p209ExamPatch = {
-    version: 'v2split-patch-v1',
+    version: 'v2split-patch-v1.3',
     open: function () { openModal('exam'); },
     close: closeModal,
     state: function () { return JSON.parse(JSON.stringify(state)); },
     result: function () { return getResult(); },
+    timer: function () { return { remainingSeconds: remainingSeconds(), startedAt: state.timer ? state.timer.startedAt : null, autoSubmitted: !!(state.timer && state.timer.autoSubmitted) }; },
     pack: function () {
-      return { questionCount: PACK.questionCount, objectiveCount: PACK.objectiveCount, subjectiveCount: PACK.subjectiveCount, objectiveScore: PACK.objectiveScore, subjectiveScore: PACK.subjectiveScore, totalScore: PACK.totalScore, source: PACK.source, questionsSha256: PACK.questionsSha256, sourceHashes: PACK.sourceHashes };
+      return { questionCount: PACK.questionCount, objectiveCount: PACK.objectiveCount, subjectiveCount: PACK.subjectiveCount, objectiveScore: PACK.objectiveScore, subjectiveScore: PACK.subjectiveScore, totalScore: PACK.totalScore, source: PACK.source, questionsSha256: PACK.questionsSha256, sourceHashes: PACK.sourceHashes, formulaCount: FORMULA_COUNT, formulaMissing: 0, methodCardCount: PACK.methodCardCount || 0, methodSha256: PACK.methodSha256 || '' };
     },
     reset: function () { state = STORE.clear(); reviewDraft = {}; reviewFeedback = ''; updateCards(); if (opened) renderModal(); }
   };

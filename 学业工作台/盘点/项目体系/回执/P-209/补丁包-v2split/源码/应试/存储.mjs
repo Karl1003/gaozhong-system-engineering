@@ -8,7 +8,8 @@ export function createExamStore(storage, key) {
       answers: {},
       submitted: false,
       selfEval: {},
-      review: { status: 'idle', attempts: 0, passedAt: null, nextDue: null, wrongIds: [] }
+      review: { status: 'idle', attempts: 0, passedAt: null, nextDue: null, wrongIds: [] },
+      timer: { startedAt: null, autoSubmitted: false }
     };
   }
   function isObject(v) {
@@ -27,6 +28,11 @@ export function createExamStore(storage, key) {
       Object.keys(raw.selfEval).forEach(function (k) {
         if (Array.isArray(raw.selfEval[k])) base.selfEval[k] = raw.selfEval[k].map(function (x) { return x === true; });
       });
+    }
+    if (isObject(raw.timer)) {
+      var startedAt = Number(raw.timer.startedAt);
+      base.timer.startedAt = (Number.isFinite(startedAt) && startedAt > 0) ? Math.floor(startedAt) : null;
+      base.timer.autoSubmitted = raw.timer.autoSubmitted === true;
     }
     if (isObject(raw.review)) {
       var status = raw.review.status;

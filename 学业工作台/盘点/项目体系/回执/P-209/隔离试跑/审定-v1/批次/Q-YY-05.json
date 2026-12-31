@@ -1,0 +1,1320 @@
+{
+ "schema": "p209/audit-batch/v1",
+ "batchId": "Q-YY-05",
+ "layer": "Q",
+ "layerName": "真题判断卡",
+ "subject": "英语",
+ "subjectCode": "YY",
+ "count": 13,
+ "rubric": {
+  "verdicts": [
+   "通过",
+   "需修改",
+   "退回"
+  ],
+  "issueCodes": {
+   "F1": "事实错误（答案/解析/公式/学科事实与官方或教材不符）",
+   "F2": "判据不成立（识别/判定/排除三句抓错考法或逻辑不成立）",
+   "F3": "边界或对比错（boundary 或近邻对比对象不成立、易混点引错）",
+   "F4": "工具选项错（四选一正确项不对，或错项反馈本身有错/无区分度）",
+   "F5": "模板化空洞（套话、无题面信息、机械拼接、占位、截断）",
+   "F6": "表述不清（学生读不懂、术语错、语句残缺、答非所问）",
+   "F7": "引用断链（题型/复合/考点/题号引用不存在或对不上）"
+  },
+  "rule": "通过＝判据成立且不误导学生；需修改＝方向对但依据/边界/例证/工具反馈需改；退回＝抓错考法或判据不成立。需修改/退回必须给 issues 与具体改法。"
+ },
+ "cards": [
+  {
+   "cardId": "GK2026-YY-53",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-53",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 53,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·动词短语",
+    "toolName": "动词短语辨析法",
+    "toolChoices": [
+     {
+      "name": "动词短语辨析法",
+      "correct": true,
+      "feedback": "本题用「动词短语辨析法」。第一步：空 53：As I move through my college years, I ___ the visits to my little hometown；再look forward to 期待。是否 to 后接名词 visits，且情感方向为积极期待"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词短语辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词短语辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词短语辨析法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词短语辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词短语辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词短语辨析法」"
+     }
+    ],
+    "see": [
+     "空 53：As I move through my college years, I ___ the visits to my little hometown",
+     "look forward to 期待",
+     "与珍视故乡的情感一致"
+    ],
+    "think": "先判题型与考法「完形·动词短语」，再选工具「动词短语辨析法」",
+    "basis": "本题用「动词短语辨析法」。第一步：空 53：As I move through my college years, I ___ the visits to my little hometown；再look forward to 期待。是否 to 后接名词 visits，且情感方向为积极期待；检查：是否 to 后接名词 visits，且情感方向为积极期待；工具：动词短语辨析法",
+    "basisParts": {
+     "correctFeedback": "本题用「动词短语辨析法」。第一步：空 53：As I move through my college years, I ___ the visits to my little hometown；再look forward to 期待。是否 to 后接名词 visits，且情感方向为积极期待",
+     "answerCheck": "是否 to 后接名词 visits，且情感方向为积极期待。",
+     "toolName": "动词短语辨析法"
+    },
+    "sentence": "看到「空 53：As I move through my college years, I ___ the visits to my little hometown」，先判题型「单选题·完形填空」，锁定考法「完形·动词短语」。发现「本题用「动词短语辨析法」。第一步：空 53：As I move through my college years, I ___ the visits to my little hometown；再look forward to 期待。是否 to 后接名词 visits，且情感方向为积极期待」，就选工具「动词短语辨析法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词短语辨析法」",
+    "sentenceParts": {
+     "recognize": "看到「空 53：As I move through my college years, I ___ the visits to my little hometown」，先判题型「单选题·完形填空」，锁定考法「完形·动词短语」。",
+     "judge": "发现「本题用「动词短语辨析法」。第一步：空 53：As I move through my college years, I ___ the visits to my little hometown；再look forward to 期待。是否 to 后接名词 visits，且情感方向为积极期待」，就选工具「动词短语辨析法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词短语辨析法」"
+    },
+    "logic": {
+     "signal": "空 53：As I move through my college years, I ___ the visits to my little hometown",
+     "candidate": "完形·动词短语",
+     "tool": "动词短语辨析法",
+     "criterion": "本题用「动词短语辨析法」。第一步：空 53：As I move through my college years, I ___ the visits to my little hometown；再look forward to 期待。是否 to 后接名词 visits，且情感方向为积极期待",
+     "check": "是否 to 后接名词 visits，且情感方向为积极期待。"
+    },
+    "steps": [
+     "大学期间我期待回乡探访",
+     "look forward to＝期待",
+     "选 D"
+    ],
+    "answerForm": "选择 D（look forward to）",
+    "answerCheck": "是否 to 后接名词 visits，且情感方向为积极期待。",
+    "pitfalls": [
+     "give up 放弃 / put off 推迟 / face up to 面对，均不合“期待回乡”",
+     "把 look forward to 的 to 当不定式，未接名词 visits"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-54",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-54",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 54,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·词义辨析",
+    "toolName": "词义辨析法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "词义辨析法",
+      "correct": true,
+      "feedback": "本题用「词义辨析法」。第一步：空 54：grateful for the ___ I had growing up；再experience 经历。是否与 growing up 对应，且 experience 在这里是可数“经历”"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     }
+    ],
+    "see": [
+     "空 54：grateful for the ___ I had growing up",
+     "experience 经历",
+     "与 growing up 搭配"
+    ],
+    "think": "先判题型与考法「完形·词义辨析」，再选工具「词义辨析法」",
+    "basis": "本题用「词义辨析法」。第一步：空 54：grateful for the ___ I had growing up；再experience 经历。是否与 growing up 对应，且 experience 在这里是可数“经历”；检查：是否与 growing up 对应，且 experience 在这里是可数“经历”；工具：词义辨析法",
+    "basisParts": {
+     "correctFeedback": "本题用「词义辨析法」。第一步：空 54：grateful for the ___ I had growing up；再experience 经历。是否与 growing up 对应，且 experience 在这里是可数“经历”",
+     "answerCheck": "是否与 growing up 对应，且 experience 在这里是可数“经历”。",
+     "toolName": "词义辨析法"
+    },
+    "sentence": "看到「空 54：grateful for the ___ I had growing up」，先判题型「单选题·完形填空」，锁定考法「完形·词义辨析」。发现「本题用「词义辨析法」。第一步：空 54：grateful for the ___ I had growing up；再experience 经历。是否与 growing up 对应，且 experience 在这里是可数“经历”」，就选工具「词义辨析法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」",
+    "sentenceParts": {
+     "recognize": "看到「空 54：grateful for the ___ I had growing up」，先判题型「单选题·完形填空」，锁定考法「完形·词义辨析」。",
+     "judge": "发现「本题用「词义辨析法」。第一步：空 54：grateful for the ___ I had growing up；再experience 经历。是否与 growing up 对应，且 experience 在这里是可数“经历”」，就选工具「词义辨析法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+    },
+    "logic": {
+     "signal": "空 54：grateful for the ___ I had growing up",
+     "candidate": "完形·词义辨析",
+     "tool": "词义辨析法",
+     "criterion": "本题用「词义辨析法」。第一步：空 54：grateful for the ___ I had growing up；再experience 经历。是否与 growing up 对应，且 experience 在这里是可数“经历”",
+     "check": "是否与 growing up 对应，且 experience 在这里是可数“经历”。"
+    },
+    "steps": [
+     "感激成长过程中的种种经历",
+     "experience 作可数名词表经历",
+     "选 C"
+    ],
+    "answerForm": "选择 C（experience）",
+    "answerCheck": "是否与 growing up 对应，且 experience 在这里是可数“经历”。",
+    "pitfalls": [
+     "confidence 信心 / reputation 名声 / opportunity 机会，均不直接对应“成长过程”",
+     "把 experience 只当不可数“经验”，此处是可数“经历”"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-55",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-55",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 55,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·词义辨析",
+    "toolName": "词义辨析法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "词义辨析法",
+      "correct": true,
+      "feedback": "本题用「词义辨析法」。第一步：空 55：I can ___ my small town roots to guide me in the right direction；再trust 信任/依靠。是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     }
+    ],
+    "see": [
+     "空 55：I can ___ my small town roots to guide me in the right direction",
+     "trust 信任/依靠",
+     "roots guide me 方向"
+    ],
+    "think": "先判题型与考法「完形·词义辨析」，再选工具「词义辨析法」",
+    "basis": "本题用「词义辨析法」。第一步：空 55：I can ___ my small town roots to guide me in the right direction；再trust 信任/依靠。是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义；检查：是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义；工具：词义辨析法",
+    "basisParts": {
+     "correctFeedback": "本题用「词义辨析法」。第一步：空 55：I can ___ my small town roots to guide me in the right direction；再trust 信任/依靠。是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义",
+     "answerCheck": "是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义。",
+     "toolName": "词义辨析法"
+    },
+    "sentence": "看到「空 55：I can ___ my small town roots to guide me in the right direction」，先判题型「单选题·完形填空」，锁定考法「完形·词义辨析」。发现「本题用「词义辨析法」。第一步：空 55：I can ___ my small town roots to guide me in the right direction；再trust 信任/依靠。是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义」，就选工具「词义辨析法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」",
+    "sentenceParts": {
+     "recognize": "看到「空 55：I can ___ my small town roots to guide me in the right direction」，先判题型「单选题·完形填空」，锁定考法「完形·词义辨析」。",
+     "judge": "发现「本题用「词义辨析法」。第一步：空 55：I can ___ my small town roots to guide me in the right direction；再trust 信任/依靠。是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义」，就选工具「词义辨析法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+    },
+    "logic": {
+     "signal": "空 55：I can ___ my small town roots to guide me in the right direction",
+     "candidate": "完形·词义辨析",
+     "tool": "词义辨析法",
+     "criterion": "本题用「词义辨析法」。第一步：空 55：I can ___ my small town roots to guide me in the right direction；再trust 信任/依靠。是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义",
+     "check": "是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义。"
+    },
+    "steps": [
+     "无论下一段人生旅程把我带向何方",
+     "我都能信赖小镇根脉指引方向",
+     "trust...to do...",
+     "选 B"
+    ],
+    "answerForm": "选择 B（trust）",
+    "answerCheck": "是否构成 trust + 宾语 + to do，并符合“根脉指引方向”的语义。",
+    "pitfalls": [
+     "inspire 激励 / remind 提醒 / challenge 挑战，均不构成“信赖……指引”",
+     "把 trust 与 inspire 混淆，忽略 roots 指引导向"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-56",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-56",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 56,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·非谓语",
+    "toolName": "非谓语判断法",
+    "toolChoices": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "非谓语判断法",
+      "correct": true,
+      "feedback": "本题用「非谓语判断法」。第一步：空 56：It is also common for them ___ (hold) during traditional Chinese holidays；再It is + adj. + for sb./sth. + to do 句型。是否满足 for…to do 句型，且 hold 与 them 被动、带 to"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     }
+    ],
+    "see": [
+     "空 56：It is also common for them ___ (hold) during traditional Chinese holidays",
+     "It is + adj. + for sb./sth. + to do 句型",
+     "them＝daji 与 hold 是被动关系"
+    ],
+    "think": "先判题型与考法「语法·非谓语」，再选工具「非谓语判断法」",
+    "basis": "本题用「非谓语判断法」。第一步：空 56：It is also common for them ___ (hold) during traditional Chinese holidays；再It is + adj. + for sb./sth. + to do 句型。是否满足 for…to do 句型，且 hold 与 them 被动、带 to；检查：是否满足 for…to do 句型，且 hold 与 them 被动、带 to；工具：非谓语判断法",
+    "basisParts": {
+     "correctFeedback": "本题用「非谓语判断法」。第一步：空 56：It is also common for them ___ (hold) during traditional Chinese holidays；再It is + adj. + for sb./sth. + to do 句型。是否满足 for…to do 句型，且 hold 与 them 被动、带 to",
+     "answerCheck": "是否满足 for…to do 句型，且 hold 与 them 被动、带 to。",
+     "toolName": "非谓语判断法"
+    },
+    "sentence": "看到「空 56：It is also common for them ___ (hold) during traditional Chinese holidays」，先判题型「填空题·语法填空」，锁定考法「语法·非谓语」。发现「本题用「非谓语判断法」。第一步：空 56：It is also common for them ___ (hold) during traditional Chinese holidays；再It is + adj. + for sb./sth. + to do 句型。是否满足 for…to do 句型，且 hold 与 them 被动、带 to」，就选工具「非谓语判断法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」",
+    "sentenceParts": {
+     "recognize": "看到「空 56：It is also common for them ___ (hold) during traditional Chinese holidays」，先判题型「填空题·语法填空」，锁定考法「语法·非谓语」。",
+     "judge": "发现「本题用「非谓语判断法」。第一步：空 56：It is also common for them ___ (hold) during traditional Chinese holidays；再It is + adj. + for sb./sth. + to do 句型。是否满足 for…to do 句型，且 hold 与 them 被动、带 to」，就选工具「非谓语判断法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+    },
+    "logic": {
+     "signal": "空 56：It is also common for them ___ (hold) during traditional Chinese holidays",
+     "candidate": "语法·非谓语",
+     "tool": "非谓语判断法",
+     "criterion": "本题用「非谓语判断法」。第一步：空 56：It is also common for them ___ (hold) during traditional Chinese holidays；再It is + adj. + for sb./sth. + to do 句型。是否满足 for…to do 句型，且 hold 与 them 被动、带 to",
+     "check": "是否满足 for…to do 句型，且 hold 与 them 被动、带 to。"
+    },
+    "steps": [
+     "形式主语 it，真正主语用不定式",
+     "daji 是被举办，且表将来",
+     "用不定式被动式 to be held",
+     "填 to be held"
+    ],
+    "answerForm": "填空：to be held",
+    "answerCheck": "是否满足 for…to do 句型，且 hold 与 them 被动、带 to。",
+    "pitfalls": [
+     "填 holding，忽略 for…to do 句型",
+     "填 held，漏掉不定式 to be"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-57",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-57",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 57,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·词性转换",
+    "toolName": "词性转换法",
+    "toolChoices": [
+     {
+      "name": "词性转换法",
+      "correct": true,
+      "feedback": "本题用「词性转换法」。第一步：空 57：The exact dates and ___ (frequent) of daji vary from region to region；再and 并列 dates 作主语，需名词。是否名词形式、拼写正确，且不加复数 s"
+     },
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「词性转换法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「词性转换法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「词性转换法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「词性转换法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「词性转换法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「词性转换法」"
+     }
+    ],
+    "see": [
+     "空 57：The exact dates and ___ (frequent) of daji vary from region to region",
+     "and 并列 dates 作主语，需名词",
+     "frequency 频率，不可数"
+    ],
+    "think": "先判题型与考法「语法·词性转换」，再选工具「词性转换法」",
+    "basis": "本题用「词性转换法」。第一步：空 57：The exact dates and ___ (frequent) of daji vary from region to region；再and 并列 dates 作主语，需名词。是否名词形式、拼写正确，且不加复数 s；检查：是否名词形式、拼写正确，且不加复数 s；工具：词性转换法",
+    "basisParts": {
+     "correctFeedback": "本题用「词性转换法」。第一步：空 57：The exact dates and ___ (frequent) of daji vary from region to region；再and 并列 dates 作主语，需名词。是否名词形式、拼写正确，且不加复数 s",
+     "answerCheck": "是否名词形式、拼写正确，且不加复数 s。",
+     "toolName": "词性转换法"
+    },
+    "sentence": "看到「空 57：The exact dates and ___ (frequent) of daji vary from region to region」，先判题型「填空题·语法填空」，锁定考法「语法·词性转换」。发现「本题用「词性转换法」。第一步：空 57：The exact dates and ___ (frequent) of daji vary from region to region；再and 并列 dates 作主语，需名词。是否名词形式、拼写正确，且不加复数 s」，就选工具「词性转换法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「词性转换法」",
+    "sentenceParts": {
+     "recognize": "看到「空 57：The exact dates and ___ (frequent) of daji vary from region to region」，先判题型「填空题·语法填空」，锁定考法「语法·词性转换」。",
+     "judge": "发现「本题用「词性转换法」。第一步：空 57：The exact dates and ___ (frequent) of daji vary from region to region；再and 并列 dates 作主语，需名词。是否名词形式、拼写正确，且不加复数 s」，就选工具「词性转换法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「词性转换法」"
+    },
+    "logic": {
+     "signal": "空 57：The exact dates and ___ (frequent) of daji vary from region to region",
+     "candidate": "语法·词性转换",
+     "tool": "词性转换法",
+     "criterion": "本题用「词性转换法」。第一步：空 57：The exact dates and ___ (frequent) of daji vary from region to region；再and 并列 dates 作主语，需名词。是否名词形式、拼写正确，且不加复数 s",
+     "check": "是否名词形式、拼写正确，且不加复数 s。"
+    },
+    "steps": [
+     "dates 与空并列作主语，需名词",
+     "frequent 的名词形式是 frequency",
+     "不可数，不加 s",
+     "填 frequency"
+    ],
+    "answerForm": "填空：frequency",
+    "answerCheck": "是否名词形式、拼写正确，且不加复数 s。",
+    "pitfalls": [
+     "填 frequent（形容词）",
+     "填 frequences（错误拼写/复数）"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-58",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-58",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 58,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·冠词",
+    "toolName": "冠词判断法",
+    "toolChoices": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「冠词判断法」"
+     },
+     {
+      "name": "冠词判断法",
+      "correct": true,
+      "feedback": "本题用「冠词判断法」。第一步：空 58：dates back to ___ Han Dynasty；再朝代专有名词前用定冠词 the。是否朝代专名前的固定定冠词，不是 a/an 或零冠词"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「冠词判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「冠词判断法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「冠词判断法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「冠词判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「冠词判断法」"
+     }
+    ],
+    "see": [
+     "空 58：dates back to ___ Han Dynasty",
+     "朝代专有名词前用定冠词 the",
+     "特指汉朝"
+    ],
+    "think": "先判题型与考法「语法·冠词」，再选工具「冠词判断法」",
+    "basis": "本题用「冠词判断法」。第一步：空 58：dates back to ___ Han Dynasty；再朝代专有名词前用定冠词 the。是否朝代专名前的固定定冠词，不是 a/an 或零冠词；检查：是否朝代专名前的固定定冠词，不是 a/an 或零冠词；工具：冠词判断法",
+    "basisParts": {
+     "correctFeedback": "本题用「冠词判断法」。第一步：空 58：dates back to ___ Han Dynasty；再朝代专有名词前用定冠词 the。是否朝代专名前的固定定冠词，不是 a/an 或零冠词",
+     "answerCheck": "是否朝代专名前的固定定冠词，不是 a/an 或零冠词。",
+     "toolName": "冠词判断法"
+    },
+    "sentence": "看到「空 58：dates back to ___ Han Dynasty」，先判题型「填空题·语法填空」，锁定考法「语法·冠词」。发现「本题用「冠词判断法」。第一步：空 58：dates back to ___ Han Dynasty；再朝代专有名词前用定冠词 the。是否朝代专名前的固定定冠词，不是 a/an 或零冠词」，就选工具「冠词判断法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「冠词判断法」",
+    "sentenceParts": {
+     "recognize": "看到「空 58：dates back to ___ Han Dynasty」，先判题型「填空题·语法填空」，锁定考法「语法·冠词」。",
+     "judge": "发现「本题用「冠词判断法」。第一步：空 58：dates back to ___ Han Dynasty；再朝代专有名词前用定冠词 the。是否朝代专名前的固定定冠词，不是 a/an 或零冠词」，就选工具「冠词判断法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「冠词判断法」"
+    },
+    "logic": {
+     "signal": "空 58：dates back to ___ Han Dynasty",
+     "candidate": "语法·冠词",
+     "tool": "冠词判断法",
+     "criterion": "本题用「冠词判断法」。第一步：空 58：dates back to ___ Han Dynasty；再朝代专有名词前用定冠词 the。是否朝代专名前的固定定冠词，不是 a/an 或零冠词",
+     "check": "是否朝代专名前的固定定冠词，不是 a/an 或零冠词。"
+    },
+    "steps": [
+     "Han Dynasty 是朝代专名",
+     "需定冠词 the 限定",
+     "填 the"
+    ],
+    "answerForm": "填空：the",
+    "answerCheck": "是否朝代专名前的固定定冠词，不是 a/an 或零冠词。",
+    "pitfalls": [
+     "填 a / an",
+     "漏冠词不填"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-59",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-59",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 59,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·时态一致",
+    "toolName": "时态主谓一致法",
+    "toolChoices": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「时态主谓一致法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「时态主谓一致法」"
+     },
+     {
+      "name": "时态主谓一致法",
+      "correct": true,
+      "feedback": "本题用「时态主谓一致法」。第一步：空 59：As transportation and communication ___ (be) underdeveloped at that time；再at that time 提示一般过去时。是否同时满足过去时和复数主谓一致"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「时态主谓一致法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「时态主谓一致法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「时态主谓一致法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「时态主谓一致法」"
+     }
+    ],
+    "see": [
+     "空 59：As transportation and communication ___ (be) underdeveloped at that time",
+     "at that time 提示一般过去时",
+     "and 并列两个主语，谓语用复数"
+    ],
+    "think": "先判题型与考法「语法·时态一致」，再选工具「时态主谓一致法」",
+    "basis": "本题用「时态主谓一致法」。第一步：空 59：As transportation and communication ___ (be) underdeveloped at that time；再at that time 提示一般过去时。是否同时满足过去时和复数主谓一致；检查：是否同时满足过去时和复数主谓一致；工具：时态主谓一致法",
+    "basisParts": {
+     "correctFeedback": "本题用「时态主谓一致法」。第一步：空 59：As transportation and communication ___ (be) underdeveloped at that time；再at that time 提示一般过去时。是否同时满足过去时和复数主谓一致",
+     "answerCheck": "是否同时满足过去时和复数主谓一致。",
+     "toolName": "时态主谓一致法"
+    },
+    "sentence": "看到「空 59：As transportation and communication ___ (be) underdeveloped at that time」，先判题型「填空题·语法填空」，锁定考法「语法·时态一致」。发现「本题用「时态主谓一致法」。第一步：空 59：As transportation and communication ___ (be) underdeveloped at that time；再at that time 提示一般过去时。是否同时满足过去时和复数主谓一致」，就选工具「时态主谓一致法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「时态主谓一致法」",
+    "sentenceParts": {
+     "recognize": "看到「空 59：As transportation and communication ___ (be) underdeveloped at that time」，先判题型「填空题·语法填空」，锁定考法「语法·时态一致」。",
+     "judge": "发现「本题用「时态主谓一致法」。第一步：空 59：As transportation and communication ___ (be) underdeveloped at that time；再at that time 提示一般过去时。是否同时满足过去时和复数主谓一致」，就选工具「时态主谓一致法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「时态主谓一致法」"
+    },
+    "logic": {
+     "signal": "空 59：As transportation and communication ___ (be) underdeveloped at that time",
+     "candidate": "语法·时态一致",
+     "tool": "时态主谓一致法",
+     "criterion": "本题用「时态主谓一致法」。第一步：空 59：As transportation and communication ___ (be) underdeveloped at that time；再at that time 提示一般过去时。是否同时满足过去时和复数主谓一致",
+     "check": "是否同时满足过去时和复数主谓一致。"
+    },
+    "steps": [
+     "时间状语 at that time 指过去",
+     "主语 transportation and communication 是并列复数概念",
+     "be 动词用 were",
+     "填 were"
+    ],
+    "answerForm": "填空：were",
+    "answerCheck": "是否同时满足过去时和复数主谓一致。",
+    "pitfalls": [
+     "填 was，忽略并列主语",
+     "填 are，忽略 at that time"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-60",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-60",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 60,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·名词复数",
+    "toolName": "名词单复数法",
+    "toolChoices": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「名词单复数法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「名词单复数法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「名词单复数法」"
+     },
+     {
+      "name": "名词单复数法",
+      "correct": true,
+      "feedback": "本题用「名词单复数法」。第一步：空 60：obtain daily ___ (necessity)；再daily necessities 日常必需品。是否复数拼写 y→ies，且符合 daily necessities 搭配"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「名词单复数法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「名词单复数法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「名词单复数法」"
+     }
+    ],
+    "see": [
+     "空 60：obtain daily ___ (necessity)",
+     "daily necessities 日常必需品",
+     "necessity 作可数名词需复数"
+    ],
+    "think": "先判题型与考法「语法·名词复数」，再选工具「名词单复数法」",
+    "basis": "本题用「名词单复数法」。第一步：空 60：obtain daily ___ (necessity)；再daily necessities 日常必需品。是否复数拼写 y→ies，且符合 daily necessities 搭配；检查：是否复数拼写 y→ies，且符合 daily necessities 搭配；工具：名词单复数法",
+    "basisParts": {
+     "correctFeedback": "本题用「名词单复数法」。第一步：空 60：obtain daily ___ (necessity)；再daily necessities 日常必需品。是否复数拼写 y→ies，且符合 daily necessities 搭配",
+     "answerCheck": "是否复数拼写 y→ies，且符合 daily necessities 搭配。",
+     "toolName": "名词单复数法"
+    },
+    "sentence": "看到「空 60：obtain daily ___ (necessity)」，先判题型「填空题·语法填空」，锁定考法「语法·名词复数」。发现「本题用「名词单复数法」。第一步：空 60：obtain daily ___ (necessity)；再daily necessities 日常必需品。是否复数拼写 y→ies，且符合 daily necessities 搭配」，就选工具「名词单复数法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「名词单复数法」",
+    "sentenceParts": {
+     "recognize": "看到「空 60：obtain daily ___ (necessity)」，先判题型「填空题·语法填空」，锁定考法「语法·名词复数」。",
+     "judge": "发现「本题用「名词单复数法」。第一步：空 60：obtain daily ___ (necessity)；再daily necessities 日常必需品。是否复数拼写 y→ies，且符合 daily necessities 搭配」，就选工具「名词单复数法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「名词单复数法」"
+    },
+    "logic": {
+     "signal": "空 60：obtain daily ___ (necessity)",
+     "candidate": "语法·名词复数",
+     "tool": "名词单复数法",
+     "criterion": "本题用「名词单复数法」。第一步：空 60：obtain daily ___ (necessity)；再daily necessities 日常必需品。是否复数拼写 y→ies，且符合 daily necessities 搭配",
+     "check": "是否复数拼写 y→ies，且符合 daily necessities 搭配。"
+    },
+    "steps": [
+     "daily necessities 是固定表达“日常必需品”",
+     "necessity → necessities（y 变 i 加 es）",
+     "填 necessities"
+    ],
+    "answerForm": "填空：necessities",
+    "answerCheck": "是否复数拼写 y→ies，且符合 daily necessities 搭配。",
+    "pitfalls": [
+     "填 necessity 单数",
+     "填 necessites 漏 i"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-61",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-61",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 61,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·介词搭配",
+    "toolName": "介词搭配法",
+    "toolChoices": [
+     {
+      "name": "介词搭配法",
+      "correct": true,
+      "feedback": "本题用「介词搭配法」。第一步：空 61：trade their surplus items ___ what they needed；再trade A for B：以 A 换取 B。是否构成 trade A for B 的“交换”关系"
+     },
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「介词搭配法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「介词搭配法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「介词搭配法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「介词搭配法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「介词搭配法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「介词搭配法」"
+     }
+    ],
+    "see": [
+     "空 61：trade their surplus items ___ what they needed",
+     "trade A for B：以 A 换取 B",
+     "for 表示交换"
+    ],
+    "think": "先判题型与考法「语法·介词搭配」，再选工具「介词搭配法」",
+    "basis": "本题用「介词搭配法」。第一步：空 61：trade their surplus items ___ what they needed；再trade A for B：以 A 换取 B。是否构成 trade A for B 的“交换”关系；检查：是否构成 trade A for B 的“交换”关系；工具：介词搭配法",
+    "basisParts": {
+     "correctFeedback": "本题用「介词搭配法」。第一步：空 61：trade their surplus items ___ what they needed；再trade A for B：以 A 换取 B。是否构成 trade A for B 的“交换”关系",
+     "answerCheck": "是否构成 trade A for B 的“交换”关系。",
+     "toolName": "介词搭配法"
+    },
+    "sentence": "看到「空 61：trade their surplus items ___ what they needed」，先判题型「填空题·语法填空」，锁定考法「语法·介词搭配」。发现「本题用「介词搭配法」。第一步：空 61：trade their surplus items ___ what they needed；再trade A for B：以 A 换取 B。是否构成 trade A for B 的“交换”关系」，就选工具「介词搭配法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「介词搭配法」",
+    "sentenceParts": {
+     "recognize": "看到「空 61：trade their surplus items ___ what they needed」，先判题型「填空题·语法填空」，锁定考法「语法·介词搭配」。",
+     "judge": "发现「本题用「介词搭配法」。第一步：空 61：trade their surplus items ___ what they needed；再trade A for B：以 A 换取 B。是否构成 trade A for B 的“交换”关系」，就选工具「介词搭配法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「介词搭配法」"
+    },
+    "logic": {
+     "signal": "空 61：trade their surplus items ___ what they needed",
+     "candidate": "语法·介词搭配",
+     "tool": "介词搭配法",
+     "criterion": "本题用「介词搭配法」。第一步：空 61：trade their surplus items ___ what they needed；再trade A for B：以 A 换取 B。是否构成 trade A for B 的“交换”关系",
+     "check": "是否构成 trade A for B 的“交换”关系。"
+    },
+    "steps": [
+     "用剩余物品换所需之物",
+     "trade…for… 是固定搭配",
+     "填 for"
+    ],
+    "answerForm": "填空：for",
+    "answerCheck": "是否构成 trade A for B 的“交换”关系。",
+    "pitfalls": [
+     "填 with 或 to，搭配不成立",
+     "把 trade for 与 trade with 混淆（with 接交易对象）"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-62",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-62",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 62,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·非谓语",
+    "toolName": "非谓语判断法",
+    "toolChoices": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "非谓语判断法",
+      "correct": true,
+      "feedback": "本题用「非谓语判断法」。第一步：空 62：___ (draw) by the aroma of street food, they line up in front of stands；再句子已有谓语 line up，draw 作状语。是否用过去分词表被动，且句首 D 大写"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     }
+    ],
+    "see": [
+     "空 62：___ (draw) by the aroma of street food, they line up in front of stands",
+     "句子已有谓语 line up，draw 作状语",
+     "they 与 draw 是被动关系"
+    ],
+    "think": "先判题型与考法「语法·非谓语」，再选工具「非谓语判断法」",
+    "basis": "本题用「非谓语判断法」。第一步：空 62：___ (draw) by the aroma of street food, they line up in front of stands；再句子已有谓语 line up，draw 作状语。是否用过去分词表被动，且句首 D 大写；检查：是否用过去分词表被动，且句首 D 大写；工具：非谓语判断法",
+    "basisParts": {
+     "correctFeedback": "本题用「非谓语判断法」。第一步：空 62：___ (draw) by the aroma of street food, they line up in front of stands；再句子已有谓语 line up，draw 作状语。是否用过去分词表被动，且句首 D 大写",
+     "answerCheck": "是否用过去分词表被动，且句首 D 大写。",
+     "toolName": "非谓语判断法"
+    },
+    "sentence": "看到「空 62：___ (draw) by the aroma of street food, they line up in front of stands」，先判题型「填空题·语法填空」，锁定考法「语法·非谓语」。发现「本题用「非谓语判断法」。第一步：空 62：___ (draw) by the aroma of street food, they line up in front of stands；再句子已有谓语 line up，draw 作状语。是否用过去分词表被动，且句首 D 大写」，就选工具「非谓语判断法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」",
+    "sentenceParts": {
+     "recognize": "看到「空 62：___ (draw) by the aroma of street food, they line up in front of stands」，先判题型「填空题·语法填空」，锁定考法「语法·非谓语」。",
+     "judge": "发现「本题用「非谓语判断法」。第一步：空 62：___ (draw) by the aroma of street food, they line up in front of stands；再句子已有谓语 line up，draw 作状语。是否用过去分词表被动，且句首 D 大写」，就选工具「非谓语判断法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+    },
+    "logic": {
+     "signal": "空 62：___ (draw) by the aroma of street food, they line up in front of stands",
+     "candidate": "语法·非谓语",
+     "tool": "非谓语判断法",
+     "criterion": "本题用「非谓语判断法」。第一步：空 62：___ (draw) by the aroma of street food, they line up in front of stands；再句子已有谓语 line up，draw 作状语。是否用过去分词表被动，且句首 D 大写",
+     "check": "是否用过去分词表被动，且句首 D 大写。"
+    },
+    "steps": [
+     "人们被街头小吃的香味吸引",
+     "过去分词作原因状语，句首大写",
+     "填 Drawn"
+    ],
+    "answerForm": "填空：Drawn",
+    "answerCheck": "是否用过去分词表被动，且句首 D 大写。",
+    "pitfalls": [
+     "填 Drawing，误作主动",
+     "填 Draw，把非谓语当谓语"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-63",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-63",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 63,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·定语从句",
+    "toolName": "定语从句关系词法",
+    "toolChoices": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」"
+     },
+     {
+      "name": "定语从句关系词法",
+      "correct": true,
+      "feedback": "本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」"
+     }
+    ],
+    "see": [
+     "空 63：stands ___ serve steaming dumplings and hot noodle soup",
+     "先行词 stands 指物",
+     "从句缺主语，用 that/which"
+    ],
+    "think": "先判题型与考法「语法·定语从句」，再选工具「定语从句关系词法」",
+    "basis": "本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where；检查：是否指物且在从句作主语，不能填 where；工具：定语从句关系词法",
+    "basisParts": {
+     "correctFeedback": "本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where",
+     "answerCheck": "是否指物且在从句作主语，不能填 where。",
+     "toolName": "定语从句关系词法"
+    },
+    "sentence": "看到「空 63：stands ___ serve steaming dumplings and hot noodle soup」，先判题型「填空题·语法填空」，锁定考法「语法·定语从句」。发现「本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where」，就选工具「定语从句关系词法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」",
+    "sentenceParts": {
+     "recognize": "看到「空 63：stands ___ serve steaming dumplings and hot noodle soup」，先判题型「填空题·语法填空」，锁定考法「语法·定语从句」。",
+     "judge": "发现「本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where」，就选工具「定语从句关系词法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」"
+    },
+    "logic": {
+     "signal": "空 63：stands ___ serve steaming dumplings and hot noodle soup",
+     "candidate": "语法·定语从句",
+     "tool": "定语从句关系词法",
+     "criterion": "本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where",
+     "check": "是否指物且在从句作主语，不能填 where。"
+    },
+    "steps": [
+     "先行词 stands（摊位）指物",
+     "关系词在从句中作 serve 的主语",
+     "用 that 或 which",
+     "填 that/which"
+    ],
+    "answerForm": "填空：that / which（答案 that##which）",
+    "answerCheck": "是否指物且在从句作主语，不能填 where。",
+    "pitfalls": [
+     "填 where，忽略从句缺主语",
+     "填 who，误把先行词当人"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-64",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-64",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 64,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·非谓语",
+    "toolName": "非谓语判断法",
+    "toolChoices": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "非谓语判断法",
+      "correct": true,
+      "feedback": "本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+     }
+    ],
+    "see": [
+     "空 64：Before ___ (head) home",
+     "before 后接动名词",
+     "they 与 head 是主动关系"
+    ],
+    "think": "先判题型与考法「语法·非谓语」，再选工具「非谓语判断法」",
+    "basis": "本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式；检查：是否 before + doing，且用主动形式；工具：非谓语判断法",
+    "basisParts": {
+     "correctFeedback": "本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式",
+     "answerCheck": "是否 before + doing，且用主动形式。",
+     "toolName": "非谓语判断法"
+    },
+    "sentence": "看到「空 64：Before ___ (head) home」，先判题型「填空题·语法填空」，锁定考法「语法·非谓语」。发现「本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式」，就选工具「非谓语判断法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」",
+    "sentenceParts": {
+     "recognize": "看到「空 64：Before ___ (head) home」，先判题型「填空题·语法填空」，锁定考法「语法·非谓语」。",
+     "judge": "发现「本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式」，就选工具「非谓语判断法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+    },
+    "logic": {
+     "signal": "空 64：Before ___ (head) home",
+     "candidate": "语法·非谓语",
+     "tool": "非谓语判断法",
+     "criterion": "本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式",
+     "check": "是否 before + doing，且用主动形式。"
+    },
+    "steps": [
+     "before heading home＝回家前",
+     "介词后接动名词，主动式",
+     "填 heading"
+    ],
+    "answerForm": "填空：heading",
+    "answerCheck": "是否 before + doing，且用主动形式。",
+    "pitfalls": [
+     "填 headed 过去式",
+     "填 to head 不定式"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-65",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-65",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 65,
+    "type": "填空题",
+    "section": "grammar",
+    "sectionName": "语法填空",
+    "maxScore": 1.5,
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·比较级",
+    "toolName": "比较级判断法",
+    "toolChoices": [
+     {
+      "name": "比较级判断法",
+      "correct": true,
+      "feedback": "本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap"
+     },
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力场景推断法",
+      "correct": false,
+      "feedback": "「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」"
+     },
+     {
+      "name": "阅读主旨概括法",
+      "correct": false,
+      "feedback": "「阅读主旨概括法」主要用于概括全文主旨与写作目的，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」"
+     }
+    ],
+    "see": [
+     "空 65：at prices significantly ___ (cheap) than those found in supermarkets",
+     "than 提示比较级",
+     "significantly 修饰比较级"
+    ],
+    "think": "先判题型与考法「语法·比较级」，再选工具「比较级判断法」",
+    "basis": "本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap；检查：是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap；工具：比较级判断法",
+    "basisParts": {
+     "correctFeedback": "本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap",
+     "answerCheck": "是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap。",
+     "toolName": "比较级判断法"
+    },
+    "sentence": "看到「空 65：at prices significantly ___ (cheap) than those found in supermarkets」，先判题型「填空题·语法填空」，锁定考法「语法·比较级」。发现「本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap」，就选工具「比较级判断法」。若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」",
+    "sentenceParts": {
+     "recognize": "看到「空 65：at prices significantly ___ (cheap) than those found in supermarkets」，先判题型「填空题·语法填空」，锁定考法「语法·比较级」。",
+     "judge": "发现「本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap」，就选工具「比较级判断法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」"
+    },
+    "logic": {
+     "signal": "空 65：at prices significantly ___ (cheap) than those found in supermarkets",
+     "candidate": "语法·比较级",
+     "tool": "比较级判断法",
+     "criterion": "本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap",
+     "check": "是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap。"
+    },
+    "steps": [
+     "把集市价格与超市价格比较",
+     "cheap 的比较级 cheaper",
+     "填 cheaper"
+    ],
+    "answerForm": "填空：cheaper",
+    "answerCheck": "是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap。",
+    "pitfalls": [
+     "填 cheap 原级",
+     "填 more cheap，比较级形式错误"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  }
+ ]
+}

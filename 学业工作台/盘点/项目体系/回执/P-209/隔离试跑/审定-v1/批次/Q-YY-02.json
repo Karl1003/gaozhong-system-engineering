@@ -1,0 +1,1307 @@
+{
+ "schema": "p209/audit-batch/v1",
+ "batchId": "Q-YY-02",
+ "layer": "Q",
+ "layerName": "真题判断卡",
+ "subject": "英语",
+ "subjectCode": "YY",
+ "count": 13,
+ "rubric": {
+  "verdicts": [
+   "通过",
+   "需修改",
+   "退回"
+  ],
+  "issueCodes": {
+   "F1": "事实错误（答案/解析/公式/学科事实与官方或教材不符）",
+   "F2": "判据不成立（识别/判定/排除三句抓错考法或逻辑不成立）",
+   "F3": "边界或对比错（boundary 或近邻对比对象不成立、易混点引错）",
+   "F4": "工具选项错（四选一正确项不对，或错项反馈本身有错/无区分度）",
+   "F5": "模板化空洞（套话、无题面信息、机械拼接、占位、截断）",
+   "F6": "表述不清（学生读不懂、术语错、语句残缺、答非所问）",
+   "F7": "引用断链（题型/复合/考点/题号引用不存在或对不上）"
+  },
+  "rule": "通过＝判据成立且不误导学生；需修改＝方向对但依据/边界/例证/工具反馈需改；退回＝抓错考法或判据不成立。需修改/退回必须给 issues 与具体改法。"
+ },
+ "cards": [
+  {
+   "cardId": "GK2026-YY-14",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-14",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 14,
+    "type": "单选题",
+    "section": "listening",
+    "sectionName": "听力理解",
+    "maxScore": 1.5,
+    "knowledge": "听力理解（第二节",
+    "short": "听力·细节定位",
+    "toolName": "细节定位法",
+    "toolChoices": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "细节定位法",
+      "correct": true,
+      "feedback": "本题用「细节定位法」。第一步：问 What does Evans say about ancient Babylonia；再圈 home to many things we use in cooking、vegetables or animals originated。是否对应 originated in this area 的食材，而不是“能源资源丰富”"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "see": [
+     "问 What does Evans say about ancient Babylonia",
+     "圈 home to many things we use in cooking、vegetables or animals originated",
+     "区分能源、语言、食物原产地"
+    ],
+    "think": "先判题型与考法「听力·细节定位」，再选工具「细节定位法」",
+    "basis": "本题用「细节定位法」。第一步：问 What does Evans say about ancient Babylonia；再圈 home to many things we use in cooking、vegetables or animals originated。是否对应 originated in this area 的食材，而不是“能源资源丰富”；检查：是否对应 originated in this area 的食材，而不是“能源资源丰富”；工具：细节定位法",
+    "basisParts": {
+     "correctFeedback": "本题用「细节定位法」。第一步：问 What does Evans say about ancient Babylonia；再圈 home to many things we use in cooking、vegetables or animals originated。是否对应 originated in this area 的食材，而不是“能源资源丰富”",
+     "answerCheck": "是否对应 originated in this area 的食材，而不是“能源资源丰富”。",
+     "toolName": "细节定位法"
+    },
+    "sentence": "看到「问 What does Evans say about ancient Babylonia」，先判题型「单选题·听力理解」，锁定考法「听力·细节定位」。发现「本题用「细节定位法」。第一步：问 What does Evans say about ancient Babylonia；再圈 home to many things we use in cooking、vegetables or animals originated。是否对应 originated in this area 的食材，而不是“能源资源丰富”」，就选工具「细节定位法」。若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What does Evans say about ancient Babylonia」，先判题型「单选题·听力理解」，锁定考法「听力·细节定位」。",
+     "judge": "发现「本题用「细节定位法」。第一步：问 What does Evans say about ancient Babylonia；再圈 home to many things we use in cooking、vegetables or animals originated。是否对应 originated in this area 的食材，而不是“能源资源丰富”」，就选工具「细节定位法」。",
+     "exclude": "若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+    },
+    "logic": {
+     "signal": "问 What does Evans say about ancient Babylonia",
+     "candidate": "听力·细节定位",
+     "tool": "细节定位法",
+     "criterion": "本题用「细节定位法」。第一步：问 What does Evans say about ancient Babylonia；再圈 home to many things we use in cooking、vegetables or animals originated。是否对应 originated in this area 的食材，而不是“能源资源丰富”",
+     "check": "是否对应 originated in this area 的食材，而不是“能源资源丰富”。"
+    },
+    "steps": [
+     "Evans 说古巴比伦是今天烹饪许多食材的原产地",
+     "约 50% 能量来自起源于此的蔬菜或动物",
+     "古巴比伦是许多食物的发源地",
+     "选 C"
+    ],
+    "answerForm": "选择 C（It is the birthplace of many foods）",
+    "answerCheck": "是否对应 originated in this area 的食材，而不是“能源资源丰富”。",
+    "pitfalls": [
+     "听到 energy 就选 rich in energy resources",
+     "把 texts / languages 混为一谈"
+    ],
+    "typeCardId": "QT-YY-LISTENING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-15",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-15",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 15,
+    "type": "单选题",
+    "section": "listening",
+    "sectionName": "听力理解",
+    "maxScore": 1.5,
+    "knowledge": "听力理解（第二节",
+    "short": "听力·时间对比",
+    "toolName": "细节定位法",
+    "toolChoices": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "细节定位法",
+      "correct": true,
+      "feedback": "本题用「细节定位法」。第一步：问 What did people initially think：最初看法；再圈 known since the 1920s、thought to be medical texts。是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "see": [
+     "问 What did people initially think：最初看法",
+     "圈 known since the 1920s、thought to be medical texts",
+     "区分最初误解（medicine）与后来证实（food）"
+    ],
+    "think": "先判题型与考法「听力·时间对比」，再选工具「细节定位法」",
+    "basis": "本题用「细节定位法」。第一步：问 What did people initially think：最初看法；再圈 known since the 1920s、thought to be medical texts。是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery；检查：是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery；工具：细节定位法",
+    "basisParts": {
+     "correctFeedback": "本题用「细节定位法」。第一步：问 What did people initially think：最初看法；再圈 known since the 1920s、thought to be medical texts。是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery",
+     "answerCheck": "是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery。",
+     "toolName": "细节定位法"
+    },
+    "sentence": "看到「问 What did people initially think：最初看法」，先判题型「单选题·听力理解」，锁定考法「听力·时间对比」。发现「本题用「细节定位法」。第一步：问 What did people initially think：最初看法；再圈 known since the 1920s、thought to be medical texts。是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery」，就选工具「细节定位法」。若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What did people initially think：最初看法」，先判题型「单选题·听力理解」，锁定考法「听力·时间对比」。",
+     "judge": "发现「本题用「细节定位法」。第一步：问 What did people initially think：最初看法；再圈 known since the 1920s、thought to be medical texts。是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery」，就选工具「细节定位法」。",
+     "exclude": "若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+    },
+    "logic": {
+     "signal": "问 What did people initially think：最初看法",
+     "candidate": "听力·时间对比",
+     "tool": "细节定位法",
+     "criterion": "本题用「细节定位法」。第一步：问 What did people initially think：最初看法；再圈 known since the 1920s、thought to be medical texts。是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery",
+     "check": "是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery。"
+    },
+    "steps": [
+     "Evans 说这些文献 1920 年代已知",
+     "最初被认为是 medical texts",
+     "后来 Bottéro 才证实是关于 food",
+     "选 B"
+    ],
+    "answerForm": "选择 B（Medicine）",
+    "answerCheck": "是否锁定 initially / thought to be 对应 medicine，而不是后来真相 cookery。",
+    "pitfalls": [
+     "把后来证实的 food 当作 initially thought",
+     "听到 texts 就选 education"
+    ],
+    "typeCardId": "QT-YY-LISTENING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-16",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-16",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 16,
+    "type": "单选题",
+    "section": "listening",
+    "sectionName": "听力理解",
+    "maxScore": 1.5,
+    "knowledge": "听力理解（第二节",
+    "short": "听力·同义转述",
+    "toolName": "同义转述法",
+    "toolChoices": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「同义转述法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「同义转述法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「同义转述法」"
+     },
+     {
+      "name": "同义转述法",
+      "correct": true,
+      "feedback": "本题用「同义转述法」。第一步：问 What do we know about Jean Bottéro；再圈 1940s Mary Hussey suggested、people didn't believe、1980s Bottéro、indeed about food。是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「同义转述法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「同义转述法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「同义转述法」"
+     }
+    ],
+    "see": [
+     "问 What do we know about Jean Bottéro",
+     "圈 1940s Mary Hussey suggested、people didn't believe、1980s Bottéro、indeed about food",
+     "把 proved Mary Hussey right 与“证实 food”对应"
+    ],
+    "think": "先判题型与考法「听力·同义转述」，再选工具「同义转述法」",
+    "basis": "本题用「同义转述法」。第一步：问 What do we know about Jean Bottéro；再圈 1940s Mary Hussey suggested、people didn't believe、1980s Bottéro、indeed about food。是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译；检查：是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译；工具：同义转述法",
+    "basisParts": {
+     "correctFeedback": "本题用「同义转述法」。第一步：问 What do we know about Jean Bottéro；再圈 1940s Mary Hussey suggested、people didn't believe、1980s Bottéro、indeed about food。是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译",
+     "answerCheck": "是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译。",
+     "toolName": "同义转述法"
+    },
+    "sentence": "看到「问 What do we know about Jean Bottéro」，先判题型「单选题·听力理解」，锁定考法「听力·同义转述」。发现「本题用「同义转述法」。第一步：问 What do we know about Jean Bottéro；再圈 1940s Mary Hussey suggested、people didn't believe、1980s Bottéro、indeed about food。是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译」，就选工具「同义转述法」。若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「同义转述法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What do we know about Jean Bottéro」，先判题型「单选题·听力理解」，锁定考法「听力·同义转述」。",
+     "judge": "发现「本题用「同义转述法」。第一步：问 What do we know about Jean Bottéro；再圈 1940s Mary Hussey suggested、people didn't believe、1980s Bottéro、indeed about food。是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译」，就选工具「同义转述法」。",
+     "exclude": "若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「同义转述法」"
+    },
+    "logic": {
+     "signal": "问 What do we know about Jean Bottéro",
+     "candidate": "听力·同义转述",
+     "tool": "同义转述法",
+     "criterion": "本题用「同义转述法」。第一步：问 What do we know about Jean Bottéro；再圈 1940s Mary Hussey suggested、people didn't believe、1980s Bottéro、indeed about food。是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译",
+     "check": "是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译。"
+    },
+    "steps": [
+     "Mary Hussey 在 1940 年代提出文献可能关于食物，但当时没人信",
+     "1980 年代 Bottéro 受托写文章，去 Yale 查证发现 indeed about food",
+     "Bottéro 证实了 Hussey 的观点",
+     "选 A"
+    ],
+    "answerForm": "选择 A（He proved Mary Hussey right）",
+    "answerCheck": "是否把“证实关于 food”转述为“证明 Hussey 正确”，而不是在 Yale 教书或首次翻译。",
+    "pitfalls": [
+     "Hussey 是 American scholar，把 Yale 当成 Bottéro 教书",
+     "C 项 first to translate 无原文依据"
+    ],
+    "typeCardId": "QT-YY-LISTENING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-17",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-17",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 17,
+    "type": "单选题",
+    "section": "listening",
+    "sectionName": "听力理解",
+    "maxScore": 1.5,
+    "knowledge": "听力理解（第二节",
+    "short": "听力·细节定位",
+    "toolName": "细节定位法",
+    "toolChoices": [
+     {
+      "name": "细节定位法",
+      "correct": true,
+      "feedback": "本题用「细节定位法」。第一步：问 What must the students wear：实验着装要求；再圈 safety glasses、at all times、even if you're only watching。是否把 safety glasses 同义对应到 protective glasses"
+     },
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "see": [
+     "问 What must the students wear：实验着装要求",
+     "圈 safety glasses、at all times、even if you're only watching",
+     "在 loose clothes、protective glasses、waterproof caps 中选"
+    ],
+    "think": "先判题型与考法「听力·细节定位」，再选工具「细节定位法」",
+    "basis": "本题用「细节定位法」。第一步：问 What must the students wear：实验着装要求；再圈 safety glasses、at all times、even if you're only watching。是否把 safety glasses 同义对应到 protective glasses；检查：是否把 safety glasses 同义对应到 protective glasses；工具：细节定位法",
+    "basisParts": {
+     "correctFeedback": "本题用「细节定位法」。第一步：问 What must the students wear：实验着装要求；再圈 safety glasses、at all times、even if you're only watching。是否把 safety glasses 同义对应到 protective glasses",
+     "answerCheck": "是否把 safety glasses 同义对应到 protective glasses。",
+     "toolName": "细节定位法"
+    },
+    "sentence": "看到「问 What must the students wear：实验着装要求」，先判题型「单选题·听力理解」，锁定考法「听力·细节定位」。发现「本题用「细节定位法」。第一步：问 What must the students wear：实验着装要求；再圈 safety glasses、at all times、even if you're only watching。是否把 safety glasses 同义对应到 protective glasses」，就选工具「细节定位法」。若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What must the students wear：实验着装要求」，先判题型「单选题·听力理解」，锁定考法「听力·细节定位」。",
+     "judge": "发现「本题用「细节定位法」。第一步：问 What must the students wear：实验着装要求；再圈 safety glasses、at all times、even if you're only watching。是否把 safety glasses 同义对应到 protective glasses」，就选工具「细节定位法」。",
+     "exclude": "若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+    },
+    "logic": {
+     "signal": "问 What must the students wear：实验着装要求",
+     "candidate": "听力·细节定位",
+     "tool": "细节定位法",
+     "criterion": "本题用「细节定位法」。第一步：问 What must the students wear：实验着装要求；再圈 safety glasses、at all times、even if you're only watching。是否把 safety glasses 同义对应到 protective glasses",
+     "check": "是否把 safety glasses 同义对应到 protective glasses。"
+    },
+    "steps": [
+     "规则第一条：safety glasses must be worn at all times",
+     "即使只旁观也要戴",
+     "对应 protective glasses",
+     "选 B"
+    ],
+    "answerForm": "选择 B（Protective glasses）",
+    "answerCheck": "是否把 safety glasses 同义对应到 protective glasses。",
+    "pitfalls": [
+     "只听到 clothes 就选 loose clothes",
+     "把 glasses 误当 caps"
+    ],
+    "typeCardId": "QT-YY-LISTENING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-18",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-18",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 18,
+    "type": "单选题",
+    "section": "listening",
+    "sectionName": "听力理解",
+    "maxScore": 1.5,
+    "knowledge": "听力理解（第二节",
+    "short": "听力·应急规则",
+    "toolName": "细节定位法",
+    "toolChoices": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "细节定位法",
+      "correct": true,
+      "feedback": "本题用「细节定位法」。第一步：问 if a chemical container is knocked over：应急处理；再圈 DON'T PANIC、Tell me immediately、I'll handle the cleanup。是否抓住 Tell me immediately，而不是学生自己清理"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "see": [
+     "问 if a chemical container is knocked over：应急处理",
+     "圈 DON'T PANIC、Tell me immediately、I'll handle the cleanup",
+     "区分报告老师、自己清理、查说明"
+    ],
+    "think": "先判题型与考法「听力·应急规则」，再选工具「细节定位法」",
+    "basis": "本题用「细节定位法」。第一步：问 if a chemical container is knocked over：应急处理；再圈 DON'T PANIC、Tell me immediately、I'll handle the cleanup。是否抓住 Tell me immediately，而不是学生自己清理；检查：是否抓住 Tell me immediately，而不是学生自己清理；工具：细节定位法",
+    "basisParts": {
+     "correctFeedback": "本题用「细节定位法」。第一步：问 if a chemical container is knocked over：应急处理；再圈 DON'T PANIC、Tell me immediately、I'll handle the cleanup。是否抓住 Tell me immediately，而不是学生自己清理",
+     "answerCheck": "是否抓住 Tell me immediately，而不是学生自己清理。",
+     "toolName": "细节定位法"
+    },
+    "sentence": "看到「问 if a chemical container is knocked over：应急处理」，先判题型「单选题·听力理解」，锁定考法「听力·应急规则」。发现「本题用「细节定位法」。第一步：问 if a chemical container is knocked over：应急处理；再圈 DON'T PANIC、Tell me immediately、I'll handle the cleanup。是否抓住 Tell me immediately，而不是学生自己清理」，就选工具「细节定位法」。若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」",
+    "sentenceParts": {
+     "recognize": "看到「问 if a chemical container is knocked over：应急处理」，先判题型「单选题·听力理解」，锁定考法「听力·应急规则」。",
+     "judge": "发现「本题用「细节定位法」。第一步：问 if a chemical container is knocked over：应急处理；再圈 DON'T PANIC、Tell me immediately、I'll handle the cleanup。是否抓住 Tell me immediately，而不是学生自己清理」，就选工具「细节定位法」。",
+     "exclude": "若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+    },
+    "logic": {
+     "signal": "问 if a chemical container is knocked over：应急处理",
+     "candidate": "听力·应急规则",
+     "tool": "细节定位法",
+     "criterion": "本题用「细节定位法」。第一步：问 if a chemical container is knocked over：应急处理；再圈 DON'T PANIC、Tell me immediately、I'll handle the cleanup。是否抓住 Tell me immediately，而不是学生自己清理",
+     "check": "是否抓住 Tell me immediately，而不是学生自己清理。"
+    },
+    "steps": [
+     "容器打翻不要慌",
+     "立即告诉老师，由老师处理清理",
+     "学生要做的是报告老师",
+     "选 A"
+    ],
+    "answerForm": "选择 A（Report to the teacher）",
+    "answerCheck": "是否抓住 Tell me immediately，而不是学生自己清理。",
+    "pitfalls": [
+     "按常识选 clear up the mess",
+     "忽略老师说的 I'll handle the cleanup"
+    ],
+    "typeCardId": "QT-YY-LISTENING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-19",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-19",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 19,
+    "type": "单选题",
+    "section": "listening",
+    "sectionName": "听力理解",
+    "maxScore": 1.5,
+    "knowledge": "听力理解（第二节",
+    "short": "听力·目的推断",
+    "toolName": "因果推断法",
+    "toolChoices": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「因果推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「因果推断法」"
+     },
+     {
+      "name": "因果推断法",
+      "correct": true,
+      "feedback": "本题用「因果推断法」。第一步：问 Why should the students switch roles：交换角色的目的；再圈 after every three trials、ensure everyone gets practice。是否对应 get practice 的目的，而不是加速或复核结果"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「因果推断法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「因果推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「因果推断法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「因果推断法」"
+     }
+    ],
+    "see": [
+     "问 Why should the students switch roles：交换角色的目的",
+     "圈 after every three trials、ensure everyone gets practice",
+     "把 get practice 与 equal chance 对应"
+    ],
+    "think": "先判题型与考法「听力·目的推断」，再选工具「因果推断法」",
+    "basis": "本题用「因果推断法」。第一步：问 Why should the students switch roles：交换角色的目的；再圈 after every three trials、ensure everyone gets practice。是否对应 get practice 的目的，而不是加速或复核结果；检查：是否对应 get practice 的目的，而不是加速或复核结果；工具：因果推断法",
+    "basisParts": {
+     "correctFeedback": "本题用「因果推断法」。第一步：问 Why should the students switch roles：交换角色的目的；再圈 after every three trials、ensure everyone gets practice。是否对应 get practice 的目的，而不是加速或复核结果",
+     "answerCheck": "是否对应 get practice 的目的，而不是加速或复核结果。",
+     "toolName": "因果推断法"
+    },
+    "sentence": "看到「问 Why should the students switch roles：交换角色的目的」，先判题型「单选题·听力理解」，锁定考法「听力·目的推断」。发现「本题用「因果推断法」。第一步：问 Why should the students switch roles：交换角色的目的；再圈 after every three trials、ensure everyone gets practice。是否对应 get practice 的目的，而不是加速或复核结果」，就选工具「因果推断法」。若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「因果推断法」",
+    "sentenceParts": {
+     "recognize": "看到「问 Why should the students switch roles：交换角色的目的」，先判题型「单选题·听力理解」，锁定考法「听力·目的推断」。",
+     "judge": "发现「本题用「因果推断法」。第一步：问 Why should the students switch roles：交换角色的目的；再圈 after every three trials、ensure everyone gets practice。是否对应 get practice 的目的，而不是加速或复核结果」，就选工具「因果推断法」。",
+     "exclude": "若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「因果推断法」"
+    },
+    "logic": {
+     "signal": "问 Why should the students switch roles：交换角色的目的",
+     "candidate": "听力·目的推断",
+     "tool": "因果推断法",
+     "criterion": "本题用「因果推断法」。第一步：问 Why should the students switch roles：交换角色的目的；再圈 after every three trials、ensure everyone gets practice。是否对应 get practice 的目的，而不是加速或复核结果",
+     "check": "是否对应 get practice 的目的，而不是加速或复核结果。"
+    },
+    "steps": [
+     "每三次试验后交换角色",
+     "ensure everyone gets practice：每个人都有练习机会",
+     "对应 equal chance to practice",
+     "选 C"
+    ],
+    "answerForm": "选择 C（To get an equal chance to practice）",
+    "answerCheck": "是否对应 get practice 的目的，而不是加速或复核结果。",
+    "pitfalls": [
+     "听到 trials 就猜 double-check the final results",
+     "把 switch roles 当成 speed up the experiment"
+    ],
+    "typeCardId": "QT-YY-LISTENING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-20",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-20",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 20,
+    "type": "单选题",
+    "section": "listening",
+    "sectionName": "听力理解",
+    "maxScore": 1.5,
+    "knowledge": "听力理解（第二节",
+    "short": "听力·规则细节",
+    "toolName": "细节定位法",
+    "toolChoices": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "细节定位法",
+      "correct": true,
+      "feedback": "本题用「细节定位法」。第一步：问 What should the students do if they finish early：提前完成的安排；再圈 do not start a new experiment、clean your workspace thoroughly。是否抓住 do not…Instead… 的对比规则"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "词义猜测法",
+      "correct": false,
+      "feedback": "「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+     }
+    ],
+    "see": [
+     "问 What should the students do if they finish early：提前完成的安排",
+     "圈 do not start a new experiment、clean your workspace thoroughly",
+     "区分分析数据、清理工作台、开始新实验"
+    ],
+    "think": "先判题型与考法「听力·规则细节」，再选工具「细节定位法」",
+    "basis": "本题用「细节定位法」。第一步：问 What should the students do if they finish early：提前完成的安排；再圈 do not start a new experiment、clean your workspace thoroughly。是否抓住 do not…Instead… 的对比规则；检查：是否抓住 do not…Instead… 的对比规则；工具：细节定位法",
+    "basisParts": {
+     "correctFeedback": "本题用「细节定位法」。第一步：问 What should the students do if they finish early：提前完成的安排；再圈 do not start a new experiment、clean your workspace thoroughly。是否抓住 do not…Instead… 的对比规则",
+     "answerCheck": "是否抓住 do not…Instead… 的对比规则。",
+     "toolName": "细节定位法"
+    },
+    "sentence": "看到「问 What should the students do if they finish early：提前完成的安排」，先判题型「单选题·听力理解」，锁定考法「听力·规则细节」。发现「本题用「细节定位法」。第一步：问 What should the students do if they finish early：提前完成的安排；再圈 do not start a new experiment、clean your workspace thoroughly。是否抓住 do not…Instead… 的对比规则」，就选工具「细节定位法」。若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What should the students do if they finish early：提前完成的安排」，先判题型「单选题·听力理解」，锁定考法「听力·规则细节」。",
+     "judge": "发现「本题用「细节定位法」。第一步：问 What should the students do if they finish early：提前完成的安排；再圈 do not start a new experiment、clean your workspace thoroughly。是否抓住 do not…Instead… 的对比规则」，就选工具「细节定位法」。",
+     "exclude": "若第一反应是「词义猜测法」，就不是本题工具：「词义猜测法」主要用于根据上下文猜词义，但本题是听力理解，要从录音原文/题干抓身份、场景、数字或同义转述；先换「细节定位法」"
+    },
+    "logic": {
+     "signal": "问 What should the students do if they finish early：提前完成的安排",
+     "candidate": "听力·规则细节",
+     "tool": "细节定位法",
+     "criterion": "本题用「细节定位法」。第一步：问 What should the students do if they finish early：提前完成的安排；再圈 do not start a new experiment、clean your workspace thoroughly。是否抓住 do not…Instead… 的对比规则",
+     "check": "是否抓住 do not…Instead… 的对比规则。"
+    },
+    "steps": [
+     "提前完成不要开始新实验",
+     "Instead 之后说 clean your workspace thoroughly",
+     "应彻底清理工作台",
+     "选 B"
+    ],
+    "answerForm": "选择 B（Clean their workspace）",
+    "answerCheck": "是否抓住 do not…Instead… 的对比规则。",
+    "pitfalls": [
+     "按实验课惯性选 analyze the data",
+     "忽略 Instead 后面的 clean"
+    ],
+    "typeCardId": "QT-YY-LISTENING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-21",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-21",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 21,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+    "short": "应用文·表格计数",
+    "toolName": "表格定位法",
+    "toolChoices": [
+     {
+      "name": "表格定位法",
+      "correct": true,
+      "feedback": "本题用「表格定位法」。第一步：问 Which team will play the most games：回表格数场次；再定位 Stadium Events 表中各队出现的行。是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     }
+    ],
+    "see": [
+     "问 Which team will play the most games：回表格数场次",
+     "定位 Stadium Events 表中各队出现的行",
+     "只算本月、该体育场，主客队都要计入"
+    ],
+    "think": "先判题型与考法「应用文·表格计数」，再选工具「表格定位法」",
+    "basis": "本题用「表格定位法」。第一步：问 Which team will play the most games：回表格数场次；再定位 Stadium Events 表中各队出现的行。是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场；检查：是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场；工具：表格定位法",
+    "basisParts": {
+     "correctFeedback": "本题用「表格定位法」。第一步：问 Which team will play the most games：回表格数场次；再定位 Stadium Events 表中各队出现的行。是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场",
+     "answerCheck": "是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场。",
+     "toolName": "表格定位法"
+    },
+    "sentence": "看到「问 Which team will play the most games：回表格数场次」，先判题型「单选题·阅读理解」，锁定考法「应用文·表格计数」。发现「本题用「表格定位法」。第一步：问 Which team will play the most games：回表格数场次；再定位 Stadium Events 表中各队出现的行。是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场」，就选工具「表格定位法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」",
+    "sentenceParts": {
+     "recognize": "看到「问 Which team will play the most games：回表格数场次」，先判题型「单选题·阅读理解」，锁定考法「应用文·表格计数」。",
+     "judge": "发现「本题用「表格定位法」。第一步：问 Which team will play the most games：回表格数场次；再定位 Stadium Events 表中各队出现的行。是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场」，就选工具「表格定位法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+    },
+    "logic": {
+     "signal": "问 Which team will play the most games：回表格数场次",
+     "candidate": "应用文·表格计数",
+     "tool": "表格定位法",
+     "criterion": "本题用「表格定位法」。第一步：问 Which team will play the most games：回表格数场次；再定位 Stadium Events 表中各队出现的行。是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场",
+     "check": "是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场。"
+    },
+    "steps": [
+     "Los Angeles Rams 出现三场：8 月 9 日对 Dallas Cowboys、8 月 16 日对 Los Angeles Chargers、8 月 24 日对 Houston Texans",
+     "其他球队出现次数少于三场",
+     "参赛最多的是 Los Angeles Rams",
+     "选 B"
+    ],
+    "answerForm": "选择 B（Los Angeles Rams）",
+    "answerCheck": "是否逐行计数并确认是“参赛场次”而非只当主队；Rams 共三场。",
+    "pitfalls": [
+     "只看到第一场 Cowboys 就选 A",
+     "把对手当主队计数，漏算 Rams 的客场或另一行"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-22",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-22",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 22,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+    "short": "应用文·距离定位",
+    "toolName": "表格定位法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     },
+     {
+      "name": "表格定位法",
+      "correct": true,
+      "feedback": "本题用「表格定位法」。第一步：问 Which hotel is nearest：找距离最近；再定位 Nearby Hotels 部分的方位与距离表达。是否用距离词 right across the street 判断，而不是按价格或星级猜"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+     }
+    ],
+    "see": [
+     "问 Which hotel is nearest：找距离最近",
+     "定位 Nearby Hotels 部分的方位与距离表达",
+     "圈 Right across the street"
+    ],
+    "think": "先判题型与考法「应用文·距离定位」，再选工具「表格定位法」",
+    "basis": "本题用「表格定位法」。第一步：问 Which hotel is nearest：找距离最近；再定位 Nearby Hotels 部分的方位与距离表达。是否用距离词 right across the street 判断，而不是按价格或星级猜；检查：是否用距离词 right across the street 判断，而不是按价格或星级猜；工具：表格定位法",
+    "basisParts": {
+     "correctFeedback": "本题用「表格定位法」。第一步：问 Which hotel is nearest：找距离最近；再定位 Nearby Hotels 部分的方位与距离表达。是否用距离词 right across the street 判断，而不是按价格或星级猜",
+     "answerCheck": "是否用距离词 right across the street 判断，而不是按价格或星级猜。",
+     "toolName": "表格定位法"
+    },
+    "sentence": "看到「问 Which hotel is nearest：找距离最近」，先判题型「单选题·阅读理解」，锁定考法「应用文·距离定位」。发现「本题用「表格定位法」。第一步：问 Which hotel is nearest：找距离最近；再定位 Nearby Hotels 部分的方位与距离表达。是否用距离词 right across the street 判断，而不是按价格或星级猜」，就选工具「表格定位法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」",
+    "sentenceParts": {
+     "recognize": "看到「问 Which hotel is nearest：找距离最近」，先判题型「单选题·阅读理解」，锁定考法「应用文·距离定位」。",
+     "judge": "发现「本题用「表格定位法」。第一步：问 Which hotel is nearest：找距离最近；再定位 Nearby Hotels 部分的方位与距离表达。是否用距离词 right across the street 判断，而不是按价格或星级猜」，就选工具「表格定位法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「表格定位法」"
+    },
+    "logic": {
+     "signal": "问 Which hotel is nearest：找距离最近",
+     "candidate": "应用文·距离定位",
+     "tool": "表格定位法",
+     "criterion": "本题用「表格定位法」。第一步：问 Which hotel is nearest：找距离最近；再定位 Nearby Hotels 部分的方位与距离表达。是否用距离词 right across the street 判断，而不是按价格或星级猜",
+     "check": "是否用距离词 right across the street 判断，而不是按价格或星级猜。"
+    },
+    "steps": [
+     "Sonder Lüm Hotel 就在马路对面（right across the street）",
+     "其他酒店没有“街对面”的距离表述",
+     "最近的是 Sonder Lüm Hotel",
+     "选 A"
+    ],
+    "answerForm": "选择 A（Sonder Lüm Hotel）",
+    "answerCheck": "是否用距离词 right across the street 判断，而不是按价格或星级猜。",
+    "pitfalls": [
+     "按品牌名气选 The Ritz-Carlton",
+     "忽略 across the street，只比较名字长短"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-23",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-23",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 23,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（应用文：体育场馆活动与周边配套信息获取）",
+    "short": "应用文·规则定位",
+    "toolName": "细节比对法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "细节比对法",
+      "correct": true,
+      "feedback": "本题用「细节比对法」。第一步：问 want to park at the stadium need to do：停车条件；再定位 Parking 规则段。是否对应“提前下载/取得停车券”，不是“预付停车费”"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     }
+    ],
+    "see": [
+     "问 want to park at the stadium need to do：停车条件",
+     "定位 Parking 规则段",
+     "圈 parking pass、download before arrival、colored numbered pass"
+    ],
+    "think": "先判题型与考法「应用文·规则定位」，再选工具「细节比对法」",
+    "basis": "本题用「细节比对法」。第一步：问 want to park at the stadium need to do：停车条件；再定位 Parking 规则段。是否对应“提前下载/取得停车券”，不是“预付停车费”；检查：是否对应“提前下载/取得停车券”，不是“预付停车费”；工具：细节比对法",
+    "basisParts": {
+     "correctFeedback": "本题用「细节比对法」。第一步：问 want to park at the stadium need to do：停车条件；再定位 Parking 规则段。是否对应“提前下载/取得停车券”，不是“预付停车费”",
+     "answerCheck": "是否对应“提前下载/取得停车券”，不是“预付停车费”。",
+     "toolName": "细节比对法"
+    },
+    "sentence": "看到「问 want to park at the stadium need to do：停车条件」，先判题型「单选题·阅读理解」，锁定考法「应用文·规则定位」。发现「本题用「细节比对法」。第一步：问 want to park at the stadium need to do：停车条件；再定位 Parking 规则段。是否对应“提前下载/取得停车券”，不是“预付停车费”」，就选工具「细节比对法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」",
+    "sentenceParts": {
+     "recognize": "看到「问 want to park at the stadium need to do：停车条件」，先判题型「单选题·阅读理解」，锁定考法「应用文·规则定位」。",
+     "judge": "发现「本题用「细节比对法」。第一步：问 want to park at the stadium need to do：停车条件；再定位 Parking 规则段。是否对应“提前下载/取得停车券”，不是“预付停车费”」，就选工具「细节比对法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+    },
+    "logic": {
+     "signal": "问 want to park at the stadium need to do：停车条件",
+     "candidate": "应用文·规则定位",
+     "tool": "细节比对法",
+     "criterion": "本题用「细节比对法」。第一步：问 want to park at the stadium need to do：停车条件；再定位 Parking 规则段。是否对应“提前下载/取得停车券”，不是“预付停车费”",
+     "check": "是否对应“提前下载/取得停车券”，不是“预付停车费”。"
+    },
+    "steps": [
+     "车辆必须停在指定区域，凭彩色数字停车券标注的大门入场",
+     "停车券须在抵达前下载到手机",
+     "需要提前取得 parking pass",
+     "选 C"
+    ],
+    "answerForm": "选择 C（Obtain a parking pass）",
+    "answerCheck": "是否对应“提前下载/取得停车券”，不是“预付停车费”。",
+    "pitfalls": [
+     "看到 parking fee 就选 prepay",
+     "把 call the parking staff 当成必要步骤"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-24",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-24",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 24,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+    "short": "记叙文·细节定位",
+    "toolName": "细节定位法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节定位法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节定位法」"
+     },
+     {
+      "name": "细节定位法",
+      "correct": true,
+      "feedback": "本题用「细节定位法」。第一步：问 What does Kevin usually do to get the meaning of a word；再定位 Kevin 与母亲关于查词的对话。是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节定位法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节定位法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节定位法」"
+     }
+    ],
+    "see": [
+     "问 What does Kevin usually do to get the meaning of a word",
+     "定位 Kevin 与母亲关于查词的对话",
+     "圈 Can't you just use your phone、screen time used up"
+    ],
+    "think": "先判题型与考法「记叙文·细节定位」，再选工具「细节定位法」",
+    "basis": "本题用「细节定位法」。第一步：问 What does Kevin usually do to get the meaning of a word；再定位 Kevin 与母亲关于查词的对话。是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上；检查：是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上；工具：细节定位法",
+    "basisParts": {
+     "correctFeedback": "本题用「细节定位法」。第一步：问 What does Kevin usually do to get the meaning of a word；再定位 Kevin 与母亲关于查词的对话。是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上",
+     "answerCheck": "是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上。",
+     "toolName": "细节定位法"
+    },
+    "sentence": "看到「问 What does Kevin usually do to get the meaning of a word」，先判题型「单选题·阅读理解」，锁定考法「记叙文·细节定位」。发现「本题用「细节定位法」。第一步：问 What does Kevin usually do to get the meaning of a word；再定位 Kevin 与母亲关于查词的对话。是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上」，就选工具「细节定位法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节定位法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What does Kevin usually do to get the meaning of a word」，先判题型「单选题·阅读理解」，锁定考法「记叙文·细节定位」。",
+     "judge": "发现「本题用「细节定位法」。第一步：问 What does Kevin usually do to get the meaning of a word；再定位 Kevin 与母亲关于查词的对话。是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上」，就选工具「细节定位法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节定位法」"
+    },
+    "logic": {
+     "signal": "问 What does Kevin usually do to get the meaning of a word",
+     "candidate": "记叙文·细节定位",
+     "tool": "细节定位法",
+     "criterion": "本题用「细节定位法」。第一步：问 What does Kevin usually do to get the meaning of a word；再定位 Kevin 与母亲关于查词的对话。是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上",
+     "check": "是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上。"
+    },
+    "steps": [
+     "Kevin 反问“你就不能用手机查吗”",
+     "他又以屏幕使用时间用完为由拒绝查纸质词典",
+     "平时用电子设备查词",
+     "选 A"
+    ],
+    "answerForm": "选择 A（Use electronic devices）",
+    "answerCheck": "是否区分 Kevin 与母亲各自的查词习惯，不要把母亲的纸质词典套到 Kevin 身上。",
+    "pitfalls": [
+     "看到 dictionary 就选 consult a paper dictionary",
+     "把母亲的习惯误当成 Kevin 的习惯"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-25",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-25",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 25,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+    "short": "记叙文·情感推断",
+    "toolName": "情感推断法",
+    "toolChoices": [
+     {
+      "name": "情感推断法",
+      "correct": true,
+      "feedback": "本题用「情感推断法」。第一步：问 How did Kevin feel while looking up the word in the dictionary；再定位翻词典时的神态和语言。情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「情感推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「情感推断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「情感推断法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「情感推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「情感推断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「情感推断法」"
+     }
+    ],
+    "see": [
+     "问 How did Kevin feel while looking up the word in the dictionary",
+     "定位翻词典时的神态和语言",
+     "圈 wide-eyed、How can there be this many words"
+    ],
+    "think": "先判题型与考法「记叙文·情感推断」，再选工具「情感推断法」",
+    "basis": "本题用「情感推断法」。第一步：问 How did Kevin feel while looking up the word in the dictionary；再定位翻词典时的神态和语言。情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”；检查：情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”；工具：情感推断法",
+    "basisParts": {
+     "correctFeedback": "本题用「情感推断法」。第一步：问 How did Kevin feel while looking up the word in the dictionary；再定位翻词典时的神态和语言。情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”",
+     "answerCheck": "情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”。",
+     "toolName": "情感推断法"
+    },
+    "sentence": "看到「问 How did Kevin feel while looking up the word in the dictionary」，先判题型「单选题·阅读理解」，锁定考法「记叙文·情感推断」。发现「本题用「情感推断法」。第一步：问 How did Kevin feel while looking up the word in the dictionary；再定位翻词典时的神态和语言。情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”」，就选工具「情感推断法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「情感推断法」",
+    "sentenceParts": {
+     "recognize": "看到「问 How did Kevin feel while looking up the word in the dictionary」，先判题型「单选题·阅读理解」，锁定考法「记叙文·情感推断」。",
+     "judge": "发现「本题用「情感推断法」。第一步：问 How did Kevin feel while looking up the word in the dictionary；再定位翻词典时的神态和语言。情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”」，就选工具「情感推断法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「情感推断法」"
+    },
+    "logic": {
+     "signal": "问 How did Kevin feel while looking up the word in the dictionary",
+     "candidate": "记叙文·情感推断",
+     "tool": "情感推断法",
+     "criterion": "本题用「情感推断法」。第一步：问 How did Kevin feel while looking up the word in the dictionary；再定位翻词典时的神态和语言。情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”",
+     "check": "情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”。"
+    },
+    "steps": [
+     "Kevin 翻词典时睁大眼睛",
+     "感叹“怎么会有这么多词”",
+     "情绪是惊讶",
+     "选 D（Astonished）"
+    ],
+    "answerForm": "选择 D（Astonished）",
+    "answerCheck": "情感判断是否有原文神态/感叹词支撑，而不是凭情节猜“烦恼”或“失望”。",
+    "pitfalls": [
+     "把“怎么会有这么多词”误读成 annoyed",
+     "把查词典费力误读成 disappointed"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [
+     "CP-YY-04"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-26",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-26",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 26,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+    "short": "记叙文·推理判断",
+    "toolName": "推理判断题",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "推理判断题",
+      "correct": true,
+      "feedback": "本题用「推理判断题」。第一步：问 What can we learn about the author's first dictionary；再定位 13 岁生日得到、用铅笔做标记、上大学装进行李、大一末被偷。是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     }
+    ],
+    "see": [
+     "问 What can we learn about the author's first dictionary",
+     "定位 13 岁生日得到、用铅笔做标记、上大学装进行李、大一末被偷",
+     "逐项核对时间与事件，排除“帮她读完大学”"
+    ],
+    "think": "先判题型与考法「记叙文·推理判断」，再选工具「推理判断题」",
+    "basis": "本题用「推理判断题」。第一步：问 What can we learn about the author's first dictionary；再定位 13 岁生日得到、用铅笔做标记、上大学装进行李、大一末被偷。是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”；检查：是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”；工具：推理判断题",
+    "basisParts": {
+     "correctFeedback": "本题用「推理判断题」。第一步：问 What can we learn about the author's first dictionary；再定位 13 岁生日得到、用铅笔做标记、上大学装进行李、大一末被偷。是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”",
+     "answerCheck": "是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”。",
+     "toolName": "推理判断题"
+    },
+    "sentence": "看到「问 What can we learn about the author's first dictionary」，先判题型「单选题·阅读理解」，锁定考法「记叙文·推理判断」。发现「本题用「推理判断题」。第一步：问 What can we learn about the author's first dictionary；再定位 13 岁生日得到、用铅笔做标记、上大学装进行李、大一末被偷。是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”」，就选工具「推理判断题」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」",
+    "sentenceParts": {
+     "recognize": "看到「问 What can we learn about the author's first dictionary」，先判题型「单选题·阅读理解」，锁定考法「记叙文·推理判断」。",
+     "judge": "发现「本题用「推理判断题」。第一步：问 What can we learn about the author's first dictionary；再定位 13 岁生日得到、用铅笔做标记、上大学装进行李、大一末被偷。是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”」，就选工具「推理判断题」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+    },
+    "logic": {
+     "signal": "问 What can we learn about the author's first dictionary",
+     "candidate": "记叙文·推理判断",
+     "tool": "推理判断题",
+     "criterion": "本题用「推理判断题」。第一步：问 What can we learn about the author's first dictionary；再定位 13 岁生日得到、用铅笔做标记、上大学装进行李、大一末被偷。是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”",
+     "check": "是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”。"
+    },
+    "steps": [
+     "作者 13 岁生日得到第一本词典，此后多年在查过的词条旁做标记衡量进步",
+     "上大学时她还把词典装进行李",
+     "词典见证了她上大学前的努力",
+     "大一末词典被偷，不能说“帮她读完大学”，A 错",
+     "选 C"
+    ],
+    "answerForm": "选择 C（It bore witness to her efforts）",
+    "answerCheck": "是否核对“被偷”发生在大学期间，避免把“带进大学”偷换成“帮读完大学”。",
+    "pitfalls": [
+     "看到 college 就选 A",
+     "把“第一本词典”误当限量版选 D"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [
+     "CP-YY-04"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "C-HX-01",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "CP-HX-01",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：结构特征锁元素后接位构性判断，接口真实，指HX-05。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-HX-02",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：同一晶胞输出均摊、配位、距离、密度，接口成立。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-HX-03",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：电极反应→电子守恒→H⁺迁移→右室质量变化，指HX-14。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-HX-04",
+   "verdict": "需修改",
+   "issues": ["F2"],
+   "note": "components 第4项与 sentenceParts.judge 列“电荷守恒/消元”，但 HX-15 的 D 项官方解析只用总L、总Zn两条物料守恒联立消元，全程未用电荷守恒；组件名与识别句多列一个本题未发生的方法，且与本卡 howCombine/order 自述“两条物料守恒相减”不一致。",
+   "fix": "components 第4项改为“双物料守恒联立消元（总L守恒、总Zn守恒）”；sentenceParts.judge 与 logic 中“物料守恒、电荷守恒/消元”改为“物料守恒联立消元”。若要保留电荷守恒，须注明“电荷守恒为同类题备选，本题D项未使用”，不得写成题干同时出现。"
+  },
+  {
+   "cardId": "CP-HX-05",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：流程去向→Ksp/滤液→Fe∶P比判Fe₂O₃，指HX-16。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-HX-06",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：条件推结构→产率连乘评价路线，接口真实，指HX-17。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-HX-07",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：装置链→限量试剂→理论产量→产率90.1%，指HX-18。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-HX-08",
+   "verdict": "需修改",
+   "issues": ["F2"],
+   "note": "components 与 judge 句把“Qc/K 与平衡移动”列为题干同时出现的组件，但 HX-19 只要求写浓度商 Qc，未给平衡常数 K、未考平衡移动；识别句让学生去找不存在的 K/平衡移动信号，属于组件过度枚举。其余盖斯、速率单位、能垒解释与接口均正确。",
+   "fix": "组件改为“浓度商 Qc 表达式（本题未考 K 与平衡移动）”；sentenceParts.judge 同步删去“K 与平衡移动”，或改写为“Qc/K 为同族考点，本题仅考 Qc”，避免把未出现的设问当作识别信号。"
+  }
+ ]
+}

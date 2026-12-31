@@ -1,0 +1,30 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "Q-SW-02",
+  "subject": "生物",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "GK2026-SW-20",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：密度制约、生态位含行为与种间关系、就地保护；四问答案对齐。",
+      "fix": ""
+    },
+    {
+      "cardId": "GK2026-SW-21",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：ubl 不降解 T 致磷升高；J 与耐寒负相关，三组对照思路完整。",
+      "fix": ""
+    },
+    {
+      "cardId": "GK2026-SW-22",
+      "verdict": "需修改",
+      "issues": ["F2", "F6"],
+      "note": "答案 C 与题库一致，(1)(2)(4)(5) 及选 sgRNA6 理由均正确；但 steps 第(3)步写“sgRNA 与 DNA 模板链互补”方向与术语错误。题干明确 3'-CGAAGGTACTACGTGTCTGTC-5' 为转录模板链，而选项 C（5'-GUCUGUGCAUCAUGGAAGC-3'）是“向导 RNA 结合的 DNA 序列”5'-GCTTCCATGATGCACAGAC-3' 的反向互补 RNA；若按“与转录模板链互补”推导会得到 5'-GCUUCCAUGAUGCACAGAC-3'，不在选项中，学生会被带偏。",
+      "fix": "第(3)步改为：“sgRNA 与向导结合的靶 DNA 链（5'-GCTTCCATGATGCACAGAC-3'）反向互补，且 RNA 以 U 代 T，得 5'-GUCUGUGCAUCAUGGAAGC-3'，选 C；不要写成‘与转录模板链互补’。”另：原卷图 09.png 缺失，sgRNA1 结合方向建议据原图复核，但答案 C 以官方答案为准。"
+    }
+  ]
+}

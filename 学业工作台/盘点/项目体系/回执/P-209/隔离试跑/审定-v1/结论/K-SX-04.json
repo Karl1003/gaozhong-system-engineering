@@ -1,0 +1,127 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-SX-04",
+ "reviewer": "数学真题审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0318",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：相位取 0、π/2、π、3π/2、2π，y 值 0、A、0、−A、0。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0319",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：偶函化负角再同区间比较；递增区间 [(2k−1)π,2kπ]。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0320",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：cosx=sin(x+π/2) 左移 π/2；含 ω 先提系数。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0321",
+   "verdict": "需修改",
+   "issues": ["F1"],
+   "note": "pitfalls“把 φ 与平移量 ω·φ 混淆”公式错：y=Asin(ωx+φ)=Asin[ω(x+φ/ω)]，相对 y=Asinωx 的水平平移量（向左为正）是 φ/ω，既不是 φ 也不是 ωφ。另 criterion 只写“相位=π/2+2kπ 一类”，而母例“图象关于 y 轴对称”时 φ=π/2+kπ（k∈Z），仅取 2kπ 一支会漏 φ=3π/2+2kπ。",
+   "fix": "pitfalls 第三条替换为：“把初相 φ 与水平平移量混淆：相对 y=Asinωx，平移量（向左为正）为 φ/ω；先伸缩后平移时必须除以 ω，不是 φ，更不是 ωφ。”criterion 第二步补全为：“用整体相位等于 π/2+2kπ（最高点）或 3π/2+2kπ（最低点）解 φ；若图象关于 y 轴对称，则 x=0 是对称轴、φ=π/2+kπ（k∈Z），再按题给范围筛选唯一值。”steps[1]、logic.criterion、basisParts.criterion/keyStep、sentenceParts.judge 同步替换。"
+  },
+  {
+   "cardId": "P206-EXAM-0322",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：单位圆 P(x,y) 读 cosα=x、sinα=y，正切看有向线段。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0323",
+   "verdict": "需修改",
+   "issues": ["F1", "F3"],
+   "note": "boundary 与 exclude 称诱导公式联系“不同角的同名函数”，以“偶不变”概括全部：k 为奇数时 sin↔cos 换名（如 sin(π/2+α)=cosα），并非同名函数；对比句易让学生误以为诱导公式不换函数名。",
+   "fix": "boundary、basisParts.boundary、contrasts 中“诱导公式”条及 sentenceParts.exclude 统一改为：“基本关系式联系同一个角的不同三角函数（sin²α+cos²α=1、tanα=sinα/cosα）；诱导公式把 kπ/2±α 化为 α 的三角函数，k 为偶数时函数名不变、k 为奇数时正弦与余弦互换，二者结构与用途不同。”"
+  },
+  {
+   "cardId": "P206-EXAM-0324",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：弧度制 l=αr、S=½lr，公式中 α 必须为弧度。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0325",
+   "verdict": "需修改",
+   "issues": ["F5", "F6"],
+   "note": "think 字段在“有则最大值为 |A|+k 而振…”处真实截断（“振幅”只剩“振”，引号括号未闭合），属机器 W_TRUNC 属实的抄写截断；steps、criterion、boundary、contrasts 等其余字段完整且正确（|A|、T=2π/|ω|、纵向平移后振幅仍为 |A| 均对），仅需补 think。",
+   "fix": "think 整体替换为：“先想「振幅」：抓「先从解析式读出 |A| 作为振幅、由 T=2π/|ω| 求周期，再核对函数是否带有纵向平移（有则最大值为 |A|+k 而振幅仍为 |A|）」作为入口；题面若更像「初相」先改道。”"
+  },
+  {
+   "cardId": "P206-EXAM-0326",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：正切定义域有挖点、周期 π、值域 R，仅每个区间递增。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0327",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：对称中心 (kπ/2,0)，渐近线 x=π/2+kπ，无对称轴。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0328",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：化到 [0,2π] 求解再 2kπ 推广；对称轴 x=π/2+kπ。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0329",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：高低点定 A、k，间距定 ω，代特殊点定 φ，共四参数。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0330",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：整体相位取五点反解 x，光滑连线，曲线过原点。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0331",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：α/2 随 k 奇偶分属第一、三象限，勿只取 k=0。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0332",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：度数乘 π/180 化弧度；30′=0.5°，勿当 0.3°。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0333",
+   "verdict": "需修改",
+   "issues": ["F1", "F3", "F6"],
+   "note": "boundary 与 exclude 称诱导公式“函数值绝对值不变”，仅 k 偶同名时成立；k 奇换名后绝对值一般不等（sin(π/2+α)=cosα）。另 motherQuestion“已知 sinα=3/5 求 cos(π+α)”未给象限，cosα=±4/5、答案不唯一，例子条件不全。",
+   "fix": "boundary、contrasts、exclude 统一改为：“诱导公式把 kπ/2±α 化为 α 的三角函数：奇变偶不变（k 奇则 sin↔cos，k 偶则同名），符号看象限；仅 k 偶同名时绝对值与原式相同，k 奇换名后绝对值一般不再相等，如 sin(π/2+α)=cosα。”motherQuestions 例子补全条件为“已知 sinα=3/5 且 α 为第二象限角，求 cos(π+α)”：此时 cosα=-4/5，cos(π+α)=-cosα=4/5；若原题未给象限，应注明 cosα=±4/5、结果为 ±4/5，不能唯一确定。"
+  },
+  {
+   "cardId": "P206-EXAM-0334",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：零角未旋转、终边在 x 正半轴，不属任何象限。",
+   "fix": ""
+  }
+ ]
+}

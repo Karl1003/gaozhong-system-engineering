@@ -1,0 +1,127 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-SW-01",
+ "reviewer": "数学真题审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0016",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：二糖水解产两分子单糖；蔗糖=葡萄糖+果糖，乳糖含半乳糖。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0017",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：蛋白质/核酸/多糖单体分别为氨基酸/核苷酸/单糖。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0018",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：单糖均为还原糖；麦芽糖、果糖还原，蔗糖不还原。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0019",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：固醇仅胆固醇、性激素、维生素D；磷脂含磷酸。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0020",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：壳多糖即几丁质，单体 N-乙酰葡萄糖胺，属结构多糖。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0021",
+   "verdict": "需修改",
+   "issues": ["F1", "F3"],
+   "note": "boundary/exclude 称“多糖由许多葡萄糖单位聚合”，以淀粉、糖原、纤维素概括全部多糖，与同批 0020 壳多糖矛盾：几丁质（壳多糖）的单体是 N-乙酰葡萄糖胺而非葡萄糖。另 criterion“回到单体是否同为葡萄糖”只在比较淀粉/糖原/纤维素时成立，未加范围限定。",
+   "fix": "boundary、basisParts.boundary、contrasts[0].text、sentenceParts.judge/exclude 中“多糖由许多葡萄糖单位聚合、水解产物数量成百上千”改为“多糖由许多单糖单位脱水缩合而成（淀粉、糖原、纤维素的单体是葡萄糖；壳多糖的单体是 N-乙酰葡萄糖胺），水解产物数量成百上千”。criterion 与 steps[3] 改为“在比较淀粉、糖原、纤维素时回到单体是否同为葡萄糖（三者单体都是葡萄糖，差别在连接方式）”，避免把该判据外推到壳多糖。"
+  },
+  {
+   "cardId": "P206-EXAM-0022",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：链状肽键数=氨基酸数−肽链数；环状肽等于氨基酸数。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0023",
+   "verdict": "需修改",
+   "issues": ["F1"],
+   "note": "pitfalls 第三条“把含量最多的元素 C 与含量最多的化合物水混为一谈”把 C 说成含量最多的元素，缺鲜重/干重限定：鲜重下含量最多的元素是 O（C 是干重最多），鲜重最多的化合物是水；学生按此句会记错元素排序。另 steps“以鲜重万分之一为界”教材表述为占生物总重量万分之一以上（通常按鲜重计）。",
+   "fix": "pitfalls 第三条替换为：“把元素含量排序与化合物混淆：鲜重下含量最多的元素是 O、干重下是 C，而鲜重含量最多的化合物是水；不要把干重最多的 C 说成鲜重最多，也不要把元素与化合物两类‘最多’混为一谈。”steps[1] 改为“按含量占生物总重量（通常按鲜重计）万分之一以上划档，锁定 C、H、O、N、P、S、K、Ca、Mg 九种”；think、logic.criterion、basisParts.criterion/keyStep、sentenceParts.judge 中同一表述同步替换。"
+  },
+  {
+   "cardId": "P206-EXAM-0024",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：能否自身合成是唯一标准；成人8种、婴儿9种。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0025",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：氢键非共价键；A—T 两个、G—C 三个。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0026",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：单体聚合且分子量大、以碳链为骨架；脂肪不是大分子。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0027",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：磷脂亲水头部、疏水尾部，构成磷脂双分子层。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0028",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：晾晒失自由水、烘干失结合水；比值高代谢旺盛。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0029",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：结构蛋白支撑（肌纤维、蛛丝）；抗体、胰岛素是功能蛋白。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0030",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先数链数，肽键=氨基酸数−链数；二硫键形成脱2H。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0031",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：肽键 —CO—NH—；双缩脲试剂遇肽键显紫色。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0032",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：脂肪仅 C/H/O，苏丹Ⅲ橘黄色，50%酒精洗浮色。",
+   "fix": ""
+  }
+ ]
+}

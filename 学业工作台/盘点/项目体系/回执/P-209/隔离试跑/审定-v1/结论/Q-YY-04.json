@@ -1,0 +1,99 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "Q-YY-04",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "GK2026-YY-40",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "recognize 称“空在段末”，实际 40 空在末段段中（fair algorithms 之后、末句 Strict policies should be established 之前），其后仍有同段句子；privacy 与 protect visitors' information 的呼应、B 项与答案均正确。",
+   "fix": "“空在段末”改为“空在段中两句之间（前文公平算法，后文严格政策保护访客信息）”，其余判据不变。"
+  },
+  {
+   "cardId": "GK2026-YY-41",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：of how little解释realization，选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-42",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：Though反差中only表仅三小时半，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-43",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：两个问句复现questions，选B。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-44",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：another world推novelty新奇，选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-45",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：thankful for搭配与积极情感，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-46",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：complain about抱怨，选D。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-47",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：前后语义转折用however，选B。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-48",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：离开小镇才懂珍惜，leaving选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-49",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：value作动词珍视联结，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-50",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：an extension of family固定搭配，选D。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-51",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：this概括上段生活方式lifestyle，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-52",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：mindful of surroundings呼应户外，选B。",
+   "fix": ""
+  }
+ ]
+}

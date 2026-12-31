@@ -1,0 +1,141 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "Q-HX-01",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "GK2026-HX-01",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：选非先圈“不符合”，分类核查营养常识，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-02",
+   "verdict": "需修改",
+   "issues": ["F2", "F6"],
+   "note": "recognize 句与 answerCheck 用“是否以碳骨架为主体/有机物看碳骨架”作识别判据，但本题答案聚二甲基硅氧烷主链是 Si—O—Si（有机硅聚合物），并无碳碳主链，按该判据会被误归无机物，判据对本题答案不成立且易误导；其余答案C、工具反馈、错项均正确。",
+   "fix": "把 see 与 answerCheck 的“碳骨架为主体/有机物看碳骨架”改为：“有机物以含碳化合物为主（CO、CO₂、碳酸盐等除外）；有机硅聚合物虽主链为 Si—O—Si，因含 C—Si 键仍属有机高分子，不能见 Si 就判无机物。”"
+  },
+  {
+   "cardId": "GK2026-HX-03",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：四类化学用语分类核查，BaCl₂电子式须写离子，选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-04",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：按操作程序排除溶解、电解、滴定管三错项，D正确。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-05",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：Y=S、M=O、X=Na、Z=Cl，位构性逐项判，选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-06",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "pitfalls 写“pm 换算成 cm 忘记立方（10⁻²⁷ 之类）”，其中 10⁻²⁷ 无换算来源：1 pm=10⁻¹⁰ cm，体积立方应为 10⁻³⁰ cm³，作为错例数字本身错误，易让学生记混指数；其余均摊数4、配位数6、距离√2a/2、密度式与答案B一致。",
+   "fix": "改为：“pm 换算成 cm 后忘记对长度指数立方，误把体积指数写成 10⁻¹⁰ 或 10⁻²⁰；正确为 (a×10⁻¹⁰)³=a³×10⁻³⁰ cm³。”"
+  },
+  {
+   "cardId": "GK2026-HX-07",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：两主体均无N/O/F—H，不满足氢键，选B。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-08",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：顺式二氯乙烯偶极不抵消，为极性分子，D错。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-09",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：机械力断碳碳σ键，其余三项均错，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-10",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：过量浓氨水生成[Cu(NH₃)₄]²⁺，不能替代NaOH，选B。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-11",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：催化剂不改平衡产率，过程b清O*恢复活性位，选B。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-12",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：74%与20%对照变量为甲醇，控制变量法选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-13",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：氨基酸水溶性须并提氨基与羧基，A不相符。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-14",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：右室O₂64g加H⁺8g共减72g，B项64g错。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-15",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：双物料守恒消元得HL+L⁻=2Zn²⁺，否定D。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-16",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：排布3d⁶4s²、Ksp=2.80×10⁻³、滤液三盐、杂质Fe₂O₃。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-17",
+   "verdict": "需修改",
+   "issues": ["F1"],
+   "note": "steps(6)与answerForm采“H为G脱HCl成环结构”说，但题库answer字段写H为“—CH₂Cl中Cl被—OH取代，即N上连—CH₂—CH(OH)—CH₂OH，保留—COOCH₃”；同库solution又写“氯原子与连—COOCH₃碳上的氢结合生成HCl”成环，answer与solution自相矛盾，卡与answer字段不一致，需以官方原卷答案图核定，不能直接判通过。",
+   "fix": "待核2026湖北卷原卷第17(6)答案图：若官方为二醇取代物，steps(6)/answerForm改为“Cl水解为OH，H=N—CH₂—CH(OH)—CH₂OH（保留—COOCH₃）”；若官方为脱HCl环化物则保留现表述并注明以原卷图为准。核对前该卡维持需修改。"
+  },
+  {
+   "cardId": "GK2026-HX-18",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：限量MgCl₂算理论6.44g，产率90.1%，沉淀AgCl。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-HX-19",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：ΔH=−559.6、v=2/V、Qc式与球磨降活化能均对。",
+   "fix": ""
+  }
+ ]
+}

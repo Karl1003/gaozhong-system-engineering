@@ -1,0 +1,36 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "T-SX-01",
+ "reviewer": "数学真题审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "QT-SX-CHOICE",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：8 单选×5=40 分，唯一答案，排除法可提速。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-SX-MULTI",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：3 多选×6=18 分，全对满分、漏选按项给分、错选0。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-SX-FILL",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：3 填空×5=15 分，结果最简，无过程分。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-SX-SOLVE",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：5 解答共77分，按问给分，写清依据与结论。",
+   "fix": ""
+  }
+ ]
+}

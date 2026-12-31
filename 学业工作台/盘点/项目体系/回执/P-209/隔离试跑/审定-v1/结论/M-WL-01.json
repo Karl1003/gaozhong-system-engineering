@@ -1,0 +1,113 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "M-WL-01",
+ "reviewer": "物理全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "MD-WL-01",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "与 Q-WL-01 同码（F6），位置不同：M 卡无 toolChoices，问题在 see 第2条“待定：X 的上标 1、下标 b；反应物 Y 的上标 a、下标 39”，把题干已给的 X 质量数 1 与未知量 a、b 并列为“待定”，而 sentenceParts.judge 又写“发现 X 上标为 1”，前后矛盾，易让学生误以为质量数 1 待求。basis/steps 的 a+1=90、39+b=39 与答案 D（中子）正确，模型名与 FAM-WL-ATOM 归属成立。",
+   "fix": "see 第2条改为：“待定：X 的下标 b、反应物 Y 的上标 a（X 的质量数 1 为题面已给，不是未知量）。”其余字段不动。"
+  },
+  {
+   "cardId": "MD-WL-02",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：ν≥ν₀才发电、η<100%、P∝cosθ逐项排除。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-03",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：pV/T常数得T=1.5T₁，统计量不推个体。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-04",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：斜率→a→qE，等速则动能等、电势能等。卡内按 a、b 同处 0~2t₀ 加速段判 E 相等正确，未沿用题库解析“b 在匀速段”的笔误。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-05",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：几何求L=√3R，三力平衡得F=mg。支持力按 Ncos60=Fcos30 分解正确。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-06",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：反平方求r_p=2R、r_a=4R，开三求T。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-07",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：q=ΔΦ/3R、BLq=mv₀，分段得x=10L。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-08",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：单匝求n₁=50，功率11W，有效值乘√2。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-09",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "与 Q-WL-09 同码 F6：steps 第2步直接把乙最高点速度 √(2gR) 代入机械能守恒，see 仅以“由‘恰好半圈同时’推”带过，未给推导，judge 也只写“用机械能守恒和端点速度”。关键的左右镜像半圆弧＋时间反演（光滑轨道速率只由高度决定、上下半圈等时）缺失，学生无法照步骤复现；答案 BD、端点支持力 7mg/2mg/14mg、周期与共线判断均正确，模型名与 FAM-WL-MECH 归属成立。",
+   "fix": "在 steps 现第2步前补一步：“甲、乙沿关于竖直轴镜像的两个半圆弧运动；光滑轨道上速率只由高度决定，两段半圈用时相同，由时间反演（结合左右镜像），乙在最高点的速率等于甲在最高点的初速率 √(2gR)，乙在最低点的初速率等于甲到最低点的 √(6gR)。”sentenceParts.judge 同步补“由半圈同时＋镜像/时间反演定乙的端点速度”。"
+  },
+  {
+   "cardId": "MD-WL-10",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：最小v转最小h，消θ用均值不等式取等。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-11",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "卡内 name/see/judge/criterion/toolName/steps 均为 U–IL 图、斜率 k=4ρ/(πd²)，但 aliases 含“U-I图像”、logic.boundary 写“适用于螺旋测微器+伏安法+U-I 图像求 ρ”，与本题横轴 IL 不一致。普通 U-I 图斜率是电阻 R=ρL/S，U–IL 图斜率才是 k=4ρ/(πd²)，混用会把斜率误当 R 或直接当 ρ。读数 0.500mm、ρ=πUd²/(4IL)、6.4×10⁻⁶Ω·m、内阻无影响均与题库一致；Q-WL-11 的“估读位”反馈问题在本模型卡无对应文本，不照搬。",
+   "fix": "aliases 把“U-I图像”改为“U-IL图像”，并增“U–IL斜率”“伏安特性曲线”（若保留“U-I图像”作学生检索词，须在其后标注“普通 U-I 斜率为 R，本题为 U–IL”）；logic.boundary 改为“适用于螺旋测微器+伏安法+U–IL（横轴为 IL，非普通 U-I）图像求 ρ；若测电源电动势/内阻或电表改装，改走对应电学实验模型。”"
+  },
+  {
+   "cardId": "MD-WL-12",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：等时即匀速=平衡摩擦，整体法与光电门测速。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-13",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：同侧法判−x，λ=12m，第二次4s。steps 把“6m 是半波长”表述正确，无 Q-WL-13 错项名称自相矛盾问题（M 卡无 toolChoices）。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-14",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：加速求v₀、几何求B，类斜抛后对称定坐标。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-WL-15",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "与 Q-WL-15 同码 F6：answerCheck 写“数值近似 0.814≤k≤1.209 或 k≥20.1”，在临界根处用闭区间含等号；而 answerForm 与官方结论为严格不等式（0<k≤1 段多项式>0、1<k<3 段<0、k>3 段>0，k=1 含在第一段），pitfalls 又强调“临界取等号”，易把临界值误当满足条件。数值根 0.8136/1.2093/20.1122 已核算无误，三段多项式、冲量式 I=2km√(2gh)/(1+k) 与答案一致。",
+   "fix": "answerCheck 改为：“数值近似（临界根）：0.8136<k<1.2093（k=1 属第一段，多项式>0）或 k>20.1122；临界根取等号时严格不等式不成立，端点归属以 answerForm 的分段不等式为准。”"
+  }
+ ]
+}

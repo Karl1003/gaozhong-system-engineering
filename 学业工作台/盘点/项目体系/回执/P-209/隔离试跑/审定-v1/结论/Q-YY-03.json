@@ -1,0 +1,99 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "Q-YY-03",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "GK2026-YY-27",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：not…but…重心在curiosity，选B动机。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-28",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "pitfalls 称“只看到树木吸收碳就选 B”，但 B 项原文是“They absorb less carbon than expected”（吸收的碳比预期少），并非“树木吸收碳”；碳关键词诱饵方向成立，选项转述须修正。答案C、因果链步骤与工具均正确。",
+   "fix": "改为：“看到 carbon 关键词就选 B，却没核对 B 是‘吸收碳比预期少’，且本题问异戊二烯→臭氧→健康的间接因果，应选 C。”"
+  },
+  {
+   "cardId": "GK2026-YY-29",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：new plantings+species推更换树种，选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-30",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "steps 称“语境在说对这一问题未注意”，但原句是“The Parks Department is not oblivious to the issue”（部门并非不知情：前研究已结论树木释放异戊二烯，只是没大肆宣扬）；否定词 not 未处理，语境解读与原句相悖。短语本义 Unaware of、答案B 正确。",
+   "fix": "改为：“oblivious to＝unaware of（未察觉）；原句 not oblivious to 是‘并非不知情’，但题目问短语本身含义，仍选 B Unaware of；不能把 not oblivious 误读成‘未注意’。”"
+  },
+  {
+   "cardId": "GK2026-YY-31",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：car-centric前提推减少驾车，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-32",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：rate对应给每件作品打分，选B。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-33",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：组别×爱好两维，美感组+爱好最高，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-34",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：测情绪为排除干扰变量，选D。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-35",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：数据加结论句指向促进抽象思维，选D。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-36",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：In short总括并统领下文三分点，选C。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-37",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "recognize 称“空在两段间”，实际 37 空在 AI 互动段段中（上句 recommendation engines，下句 These digital assistants 与空同段），并无段落分隔；These 回指 F 项 virtual guides 的指代判据、F 项与答案均正确。",
+   "fix": "“空在两段间”改为“空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指）”，其余判据不变。"
+  },
+  {
+   "cardId": "GK2026-YY-38",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：This capability承接识别力，递进修复，选A。",
+   "fix": ""
+  },
+  {
+   "cardId": "GK2026-YY-39",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "recognize 称“空在段首”，实际 39 空在教育价值段第二句（主题句“提升儿童与家庭教育价值”之后、For instance 之前），属段中；总述—例证判据、D 项与答案均正确。",
+   "fix": "“空在段首”改为“空在段中（主题句之后、For instance 例证之前）”，其余判据不变。"
+  }
+ ]
+}

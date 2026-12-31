@@ -1,0 +1,1204 @@
+{
+ "schema": "p209/audit-batch/v1",
+ "batchId": "K-YY-01",
+ "layer": "K",
+ "layerName": "考点考法卡",
+ "subject": "英语",
+ "subjectCode": "YY",
+ "count": 15,
+ "rubric": {
+  "verdicts": [
+   "通过",
+   "需修改",
+   "退回"
+  ],
+  "issueCodes": {
+   "F1": "事实错误（答案/解析/公式/学科事实与官方或教材不符）",
+   "F2": "判据不成立（识别/判定/排除三句抓错考法或逻辑不成立）",
+   "F3": "边界或对比错（boundary 或近邻对比对象不成立、易混点引错）",
+   "F4": "工具选项错（四选一正确项不对，或错项反馈本身有错/无区分度）",
+   "F5": "模板化空洞（套话、无题面信息、机械拼接、占位、截断）",
+   "F6": "表述不清（学生读不懂、术语错、语句残缺、答非所问）",
+   "F7": "引用断链（题型/复合/考点/题号引用不存在或对不上）"
+  },
+  "rule": "通过＝判据成立且不误导学生；需修改＝方向对但依据/边界/例证/工具反馈需改；退回＝抓错考法或判据不成立。需修改/退回必须给 issues 与具体改法。"
+ },
+ "cards": [
+  {
+   "cardId": "P206-EXAM-0752",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0752",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B01",
+    "boardName": "听力",
+    "cardId": "YY-B01-01",
+    "name": "语音解码",
+    "howTested": "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一；题型为听力选择题第 1—5 题与第 6—15 题",
+    "angles": [
+     "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一",
+     "题型为听力选择题第 1—5 题与第 6—15 题"
+    ],
+    "steps": [
+     "按题干预判可能出现的关键词",
+     "听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/）",
+     "回选项比对"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把连读后的音节当成新词",
+     "把失去爆破的 /t/／/d/ 当成漏读而丢掉动词时态",
+     "听到 like a 误记成 liker"
+    ],
+    "motherQuestions": [
+     "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一"
+    ],
+    "see": [
+     "题干信号：在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一",
+     "题型/设问：题型为听力选择题第 1—5 题与第 6—15 题"
+    ],
+    "think": "先想「语音解码」：抓「先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/…」作为入口；题面若更像「弱读与同化辨识」先改道。",
+    "basis": "关键一步：先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），再回选项比对；边界：本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），再回选项比对",
+     "criterion": "先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），再回选项比对",
+     "contrastName": "弱读与同化辨识",
+     "contrasts": [
+      {
+       "name": "弱读与同化辨识",
+       "text": "本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变"
+      }
+     ],
+     "boundary": "本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变",
+     "sourceName": "微信公众号《6组英语音标连读失爆弱读核心规则精讲》规则一「辅音+元音连读」及 not at all、get up 例"
+    },
+    "boundary": "本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变",
+    "sentence": "看到「在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一」，先想「语音解码」这一考法。发现关键落点「先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），再回选项比对」，并且符合边界「本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变」，就判为「语音解码」（不是「弱读与同化辨识」）。若题干更像「弱读与同化辨识」（本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变），就不是「语音解码」，改走「弱读与同化辨识」。",
+    "sentenceParts": {
+     "recognize": "看到「在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一」，先想「语音解码」这一考法。",
+     "judge": "发现关键落点「先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），再回选项比对」，并且符合边界「本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变」，就判为「语音解码」（不是「弱读与同化辨识」）。",
+     "exclude": "若题干更像「弱读与同化辨识」（本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变），就不是「语音解码」，改走「弱读与同化辨识」。"
+    },
+    "logic": {
+     "signal": "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一",
+     "candidate": "语音解码",
+     "criterion": "先按题干预判可能出现的关键词，听时把辅音尾与后词元音当整体音节链抓取（如 not at all 听成 /nɒtætɔːl/、get up 听成 /ɡeˈtʌp/），再回选项比对",
+     "boundary": "本条处理词与词交界处的辅音元音拼合与爆破消失，弱读与同化处理虚词自身的元音弱化以及相邻音相互影响后的音色改变",
+     "contrast": "弱读与同化辨识",
+     "check": "把连读后的音节当成新词"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0752",
+      "cardId": "YY-B01-01"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0753",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0753",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B01",
+    "boardName": "听力",
+    "cardId": "YY-B01-02",
+    "name": "弱读与同化辨识",
+    "howTested": "听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱；题型为听力长对话第 6—15 题",
+    "angles": [
+     "听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱",
+     "题型为听力长对话第 6—15 题"
+    ],
+    "steps": [
+     "记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/）",
+     "听时按语法位置把被弱化的虚词补回来",
+     "判断同化后的词形"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把弱读的 have 听成 of",
+     "把 would you 记成 would Jew 类怪词",
+     "把同化音当成生词而放弃整句"
+    ],
+    "motherQuestions": [
+     "听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱"
+    ],
+    "see": [
+     "题干信号：听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱",
+     "题型/设问：题型为听力长对话第 6—15 题"
+    ],
+    "think": "先想「弱读与同化辨识」：抓「先记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/），听时按语法位置把被弱化的虚词补回来，…」作为入口；题面若更像「语音解码」先改道。",
+    "basis": "关键一步：先记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/），听时按语法位置把被弱化的虚词补回来，再判断同化后的词形；边界：语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/），听时按语法位置把被弱化的虚词补回来，再判断同化后的词形",
+     "criterion": "先记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/），听时按语法位置把被弱化的虚词补回来，再判断同化后的词形",
+     "contrastName": "语音解码",
+     "contrasts": [
+      {
+       "name": "语音解码",
+       "text": "语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变"
+      }
+     ],
+     "boundary": "语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变",
+     "sourceName": "知乎专栏《英语常见语流现象：连读、加音、爆破、同化、省音、弱读、浊化》弱读与同化段"
+    },
+    "boundary": "语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变",
+    "sentence": "看到「听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱」，先想「弱读与同化辨识」这一考法。发现关键落点「先记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/），听时按语法位置把被弱化的虚词补回来，再判断同化后的词形」，并且符合边界「语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变」，就判为「弱读与同化辨识」（不是「语音解码」）。若题干更像「语音解码」（语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变），就不是「弱读与同化辨识」，改走「语音解码」。",
+    "sentenceParts": {
+     "recognize": "看到「听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱」，先想「弱读与同化辨识」这一考法。",
+     "judge": "发现关键落点「先记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/），听时按语法位置把被弱化的虚词补回来，再判断同化后的词形」，并且符合边界「语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变」，就判为「弱读与同化辨识」（不是「语音解码」）。",
+     "exclude": "若题干更像「语音解码」（语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变），就不是「弱读与同化辨识」，改走「语音解码」。"
+    },
+    "logic": {
+     "signal": "听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱",
+     "candidate": "弱读与同化辨识",
+     "criterion": "先记住高频虚词的弱读形式（of 读 /əv/、a 读 /ə/、and 读 /ən/），听时按语法位置把被弱化的虚词补回来，再判断同化后的词形",
+     "boundary": "语音解码管词与词交界处的拼合与爆破消失，本条管虚词元音弱化与相邻音同化后的音色改变",
+     "contrast": "语音解码",
+     "check": "把弱读的 have 听成 of"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0753",
+      "cardId": "YY-B01-02"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0754",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0754",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B01",
+    "boardName": "听力",
+    "cardId": "YY-B01-03",
+    "name": "要点捕捉",
+    "howTested": "听力第二节长对话与独白里数字、时间、地点、人物关系、事件顺序密集出现，题干多为 when／where／how much／what is the relationship 类细节设问，选项为三选一；题型为听力第 6—20 题",
+    "angles": [
+     "听力第二节长对话与独白里数字、时间、地点、人物关系、事件顺序密集出现，题干多为 when／where／how much／what is the relationship 类细节设问，选项为三选一",
+     "题型为听力第 6—20 题"
+    ],
+    "steps": [
+     "听前先扫题干圈出待捕信息类型",
+     "听时用缩写与箭头速记（↑up、Ex 代 expensive）只记与题干相关的点",
+     "听完立即按题干顺序核对"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "逐词记笔记而漏掉后面的转折句",
+     "把第一次出现的数字当答案却忽略改口（ten o'clock 后改 ten twenty）",
+     "把人物关系听成职业身份"
+    ],
+    "motherQuestions": [
+     "听力第二节长对话与独白里数字、时间、地点、人物关系、事件顺序密集出现，题干多为 when／where／how much／what is the relationship 类细节设问，选项为三选一"
+    ],
+    "see": [
+     "题干信号：听力第二节长对话与独白里数字、时间、地点、人物关系、事件顺序密集出现，题干多为 when／where／how much／what is the relationship 类细节设问，选项为三选一",
+     "题型/设问：题型为听力第 6—20 题"
+    ],
+    "think": "先想「要点捕捉」：抓「听前先扫题干圈出待捕信息类型，听时用缩写与箭头速记（↑up、Ex 代 expensive）只记与题干相关的点，听完立即按题…」作为入口；题面若更像「听力推理判断」先改道。",
+    "basis": "关键一步：听前先扫题干圈出待捕信息类型，听时用缩写与箭头速记（↑up、Ex 代 expensive）只记与题干相关的点，听完立即按题干顺序核对；边界：要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出",
+    "basisParts": {
+     "note": "",
+     "keyStep": "听前先扫题干圈出待捕信息类型，听时用缩写与箭头速记（↑up、Ex 代 expensive）只记与题干相关的点，听完立即按题干顺序核对",
+     "criterion": "听前先扫题干圈出待捕信息类型，听时用缩写与箭头速记（↑up、Ex 代 expensive）只记与题干相关的点，听完立即按题干顺序核对",
+     "contrastName": "听力推理判断",
+     "contrasts": [
+      {
+       "name": "听力推理判断",
+       "text": "要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出"
+      }
+     ],
+     "boundary": "要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出",
+     "sourceName": "学信网《充分利用每一分钟 高考听力必备应试技巧》第二节「对话预测」wh-问题清单与关键词识别身份段"
+    },
+    "boundary": "要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出",
+    "sentence": "看到「听力第二节长对话与独白里数字、时间、地点、人物关系、事件顺序密集出现，题干多为 when／where／how much／what is the relationship 类细节设问，选项为三选一」，先想「要点捕捉」这一考法。发现关键落点「听前先扫题干圈出待捕信息类型，听时用缩写与箭头速记（↑up、Ex 代 expensive）只记与题干相关的点，听完立即按题干顺序核对」，并且符合边界「要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出」，就判为「要点捕捉」（不是「听力推理判断」）。若题干更像「听力推理判断」（要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出），就不是「要点捕捉」，改走「听力推理判断」。",
+    "sentenceParts": {
+     "recognize": "看到「听力第二节长对话与独白里数字、时间、地点、人物关系、事件顺序密集出现，题干多为 when／where／how much／what is the relationship 类细节设问，选项为三选一」，先想「要点捕捉」这一考法。",
+     "judge": "发现关键落点「听前先扫题干圈出待捕信息类型，听时用缩写与箭头速记（↑up、Ex 代 expensive）只记与题干相关的点，听完立即按题干顺序核对」，并且符合边界「要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出」，就判为「要点捕捉」（不是「听力推理判断」）。",
+     "exclude": "若题干更像「听力推理判断」（要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出），就不是「要点捕捉」，改走「听力推理判断」。"
+    },
+    "logic": {
+     "signal": "听力第二节长对话与独白里数字、时间、地点、人物关系、事件顺序密集出现，题干多为 when／where／how much／what is the relationship 类细节设问，选项为三选一",
+     "candidate": "要点捕捉",
+     "criterion": "听前先扫题干圈出待捕信息类型，听时用缩写与箭头速记（↑up、Ex 代 expensive）只记与题干相关的点，听完立即按题干顺序核对",
+     "boundary": "要点捕捉的答案在原文有直接说法，推理判断的答案要由语气、转折与言外之意推出",
+     "contrast": "听力推理判断",
+     "check": "逐词记笔记而漏掉后面的转折句"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0754",
+      "cardId": "YY-B01-03"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0755",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0755",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B01",
+    "boardName": "听力",
+    "cardId": "YY-B01-04",
+    "name": "听力推理判断",
+    "howTested": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意；题型为听力第 2—3 题与第 10—15 题",
+    "angles": [
+     "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意",
+     "题型为听力第 2—3 题与第 10—15 题"
+    ],
+    "steps": [
+     "锁定 but 或语气词之后的半句",
+     "按说话人身份与场景补出未说出的结论",
+     "排除只复述前句字面的选项"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "听到什么选什么",
+     "把委婉拒绝听成同意",
+     "把男方的话当女方观点",
+     "忽略反问句的否定含义"
+    ],
+    "motherQuestions": [
+     "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意"
+    ],
+    "see": [
+     "题干信号：听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意",
+     "题型/设问：题型为听力第 2—3 题与第 10—15 题"
+    ],
+    "think": "先想「听力推理判断」：抓「先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项」作为入口；题面若更像「要点捕捉」先改道。",
+    "basis": "关键一步：先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项；边界：本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项",
+     "criterion": "先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项",
+     "contrastName": "要点捕捉",
+     "contrasts": [
+      {
+       "name": "要点捕捉",
+       "text": "本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词"
+      }
+     ],
+     "boundary": "本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词",
+     "sourceName": "微信公众号《英语技巧|听力考试做题技巧!》短对话「推理原则」与 but 后藏答案段"
+    },
+    "boundary": "本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词",
+    "sentence": "看到「听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意」，先想「听力推理判断」这一考法。发现关键落点「先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项」，并且符合边界「本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词」，就判为「听力推理判断」（不是「要点捕捉」）。若题干更像「要点捕捉」（本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词），就不是「听力推理判断」，改走「要点捕捉」。",
+    "sentenceParts": {
+     "recognize": "看到「听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意」，先想「听力推理判断」这一考法。",
+     "judge": "发现关键落点「先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项」，并且符合边界「本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词」，就判为「听力推理判断」（不是「要点捕捉」）。",
+     "exclude": "若题干更像「要点捕捉」（本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词），就不是「听力推理判断」，改走「要点捕捉」。"
+    },
+    "logic": {
+     "signal": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意",
+     "candidate": "听力推理判断",
+     "criterion": "先锁定 but 或语气词之后的半句，再按说话人身份与场景补出未说出的结论，最后排除只复述前句字面的选项",
+     "boundary": "本条答案在原文没有直接对应句，需要一步语用延伸，要点捕捉的答案能听出原词",
+     "contrast": "要点捕捉",
+     "check": "听到什么选什么"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0755",
+      "cardId": "YY-B01-04"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0756",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0756",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B01",
+    "boardName": "听力",
+    "cardId": "YY-B01-05",
+    "name": "日常对话场景设问规律",
+    "howTested": "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一；题型为听力第 1—5 题，每段只播一遍",
+    "angles": [
+     "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一",
+     "题型为听力第 1—5 题，每段只播一遍"
+    ],
+    "steps": [
+     "由题干里的场景词预判场所词库（menu／bill／prescription／postage）",
+     "听时抓一个场景标志词即可定位",
+     "用选项反查"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "等听完整段才判断而错过只播一遍的信息",
+     "把 registration 与 scholarship 类校园词混到别的场景",
+     "只记一方的话而不分男女分工"
+    ],
+    "motherQuestions": [
+     "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一"
+    ],
+    "see": [
+     "题干信号：听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一",
+     "题型/设问：题型为听力第 1—5 题，每段只播一遍"
+    ],
+    "think": "先想「日常对话场景设问规律」：抓「先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定…」作为入口；题面若更像「独白场景设问规律」先改道。",
+    "basis": "关键一步：先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定位，再用选项反查；边界：本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定位，再用选项反查",
+     "criterion": "先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定位，再用选项反查",
+     "contrastName": "独白场景设问规律",
+     "contrasts": [
+      {
+       "name": "独白场景设问规律",
+       "text": "本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份"
+      }
+     ],
+     "boundary": "本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份",
+     "sourceName": "百家号《高考英语听力试题应答技巧,高考必备》Where-question 与 When-question 场景词表段"
+    },
+    "boundary": "本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份",
+    "sentence": "看到「听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一」，先想「日常对话场景设问规律」这一考法。发现关键落点「先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定位，再用选项反查」，并且符合边界「本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份」，就判为「日常对话场景设问规律」（不是「独白场景设问规律」）。若题干更像「独白场景设问规律」（本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份），就不是「日常对话场景设问规律」，改走「独白场景设问规律」。",
+    "sentenceParts": {
+     "recognize": "看到「听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一」，先想「日常对话场景设问规律」这一考法。",
+     "judge": "发现关键落点「先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定位，再用选项反查」，并且符合边界「本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份」，就判为「日常对话场景设问规律」（不是「独白场景设问规律」）。",
+     "exclude": "若题干更像「独白场景设问规律」（本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份），就不是「日常对话场景设问规律」，改走「独白场景设问规律」。"
+    },
+    "logic": {
+     "signal": "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一",
+     "candidate": "日常对话场景设问规律",
+     "criterion": "先由题干里的场景词预判场所词库（menu／bill／prescription／postage），听时抓一个场景标志词即可定位，再用选项反查",
+     "boundary": "本条材料是双人短对话、设问落在场所与即时行动，独白是单人长材料、设问落在主旨与说话人身份",
+     "contrast": "独白场景设问规律",
+     "check": "等听完整段才判断而错过只播一遍的信息"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0756",
+      "cardId": "YY-B01-05"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0757",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0757",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B01",
+    "boardName": "听力",
+    "cardId": "YY-B01-06",
+    "name": "独白场景设问规律",
+    "howTested": "听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一；题型为听力第 16—20 题，播放两遍",
+    "angles": [
+     "听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一",
+     "题型为听力第 16—20 题，播放两遍"
+    ],
+    "steps": [
+     "读题干判断要主旨还是身份",
+     "听时抓首句与末句的主题句（短文独白首末为主旨句）",
+     "用 5W1H 补全",
+     "第二遍只核对未定的两题"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把细节当主旨",
+     "把首句当唯一主旨而忽略末句的总结",
+     "身份题只看职业词不看介绍性从句"
+    ],
+    "motherQuestions": [
+     "听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一"
+    ],
+    "see": [
+     "题干信号：听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一",
+     "题型/设问：题型为听力第 16—20 题，播放两遍"
+    ],
+    "think": "先想「独白场景设问规律」：抓「先读题干判断要主旨还是身份，听时抓首句与末句的主题句（短文独白首末为主旨句），再用 5W1H 补全，第二遍只核对未定的两题」作为入口；题面若更像「日常对话场景设问规律」先改道。",
+    "basis": "关键一步：先读题干判断要主旨还是身份，听时抓首句与末句的主题句（短文独白首末为主旨句），再用 5W1H 补全，第二遍只核对未定的两题；边界：独白的设问问主旨、身份与结论，短对话问场所与即时行动",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先读题干判断要主旨还是身份，听时抓首句与末句的主题句（短文独白首末为主旨句），再用 5W1H 补全，第二遍只核对未定的两题",
+     "criterion": "先读题干判断要主旨还是身份，听时抓首句与末句的主题句（短文独白首末为主旨句），再用 5W1H 补全，第二遍只核对未定的两题",
+     "contrastName": "日常对话场景设问规律",
+     "contrasts": [
+      {
+       "name": "日常对话场景设问规律",
+       "text": "独白的设问问主旨、身份与结论，短对话问场所与即时行动"
+      }
+     ],
+     "boundary": "独白的设问问主旨、身份与结论，短对话问场所与即时行动",
+     "sourceName": "微信公众号《高考英语各题型答题技巧大全!你要的都在这里了!》听中「短文独白首末为主旨句、注意 5W1H」段"
+    },
+    "boundary": "独白的设问问主旨、身份与结论，短对话问场所与即时行动",
+    "sentence": "看到「听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一」，先想「独白场景设问规律」这一考法。发现关键落点「先读题干判断要主旨还是身份，听时抓首句与末句的主题句（短文独白首末为主旨句），再用 5W1H 补全，第二遍只核对未定的两题」，并且符合边界「独白的设问问主旨、身份与结论，短对话问场所与即时行动」，就判为「独白场景设问规律」（不是「日常对话场景设问规律」）。若题干更像「日常对话场景设问规律」（独白的设问问主旨、身份与结论，短对话问场所与即时行动），就不是「独白场景设问规律」，改走「日常对话场景设问规律」。",
+    "sentenceParts": {
+     "recognize": "看到「听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一」，先想「独白场景设问规律」这一考法。",
+     "judge": "发现关键落点「先读题干判断要主旨还是身份，听时抓首句与末句的主题句（短文独白首末为主旨句），再用 5W1H 补全，第二遍只核对未定的两题」，并且符合边界「独白的设问问主旨、身份与结论，短对话问场所与即时行动」，就判为「独白场景设问规律」（不是「日常对话场景设问规律」）。",
+     "exclude": "若题干更像「日常对话场景设问规律」（独白的设问问主旨、身份与结论，短对话问场所与即时行动），就不是「独白场景设问规律」，改走「日常对话场景设问规律」。"
+    },
+    "logic": {
+     "signal": "听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一",
+     "candidate": "独白场景设问规律",
+     "criterion": "先读题干判断要主旨还是身份，听时抓首句与末句的主题句（短文独白首末为主旨句），再用 5W1H 补全，第二遍只核对未定的两题",
+     "boundary": "独白的设问问主旨、身份与结论，短对话问场所与即时行动",
+     "contrast": "日常对话场景设问规律",
+     "check": "把细节当主旨"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0757",
+      "cardId": "YY-B01-06"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0758",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0758",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B01",
+    "boardName": "听力",
+    "cardId": "YY-B01-07",
+    "name": "访谈场景设问规律",
+    "howTested": "听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一；题型为听力长对话第 12—15 题",
+    "angles": [
+     "听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一",
+     "题型为听力长对话第 12—15 题"
+    ],
+    "steps": [
+     "按主持人问句划出问题链（背景—做法—看法）",
+     "听时只记受访者回答的第一句与转折句",
+     "按问题链定位答案"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "跟着主持人的话找答案（答案在受访者口中）",
+     "把受访者的举例当观点",
+     "忽略受访者的自我修正（I mean／rather）"
+    ],
+    "motherQuestions": [
+     "听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一"
+    ],
+    "see": [
+     "题干信号：听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一",
+     "题型/设问：题型为听力长对话第 12—15 题"
+    ],
+    "think": "先想「访谈场景设问规律」：抓「先按主持人问句划出问题链（背景—做法—看法），听时只记受访者回答的第一句与转折句，再按问题链定位答案」作为入口；题面若更像「独白场景设问规律」先改道。",
+    "basis": "关键一步：先按主持人问句划出问题链（背景—做法—看法），听时只记受访者回答的第一句与转折句，再按问题链定位答案；边界：访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先按主持人问句划出问题链（背景—做法—看法），听时只记受访者回答的第一句与转折句，再按问题链定位答案",
+     "criterion": "先按主持人问句划出问题链（背景—做法—看法），听时只记受访者回答的第一句与转折句，再按问题链定位答案",
+     "contrastName": "独白场景设问规律",
+     "contrasts": [
+      {
+       "name": "独白场景设问规律",
+       "text": "访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块"
+      }
+     ],
+     "boundary": "访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块",
+     "sourceName": "京考资讯网《2024年北京高考英语听说考备考技巧——选择题答题》长对话与独白题量、读题答题时间说明"
+    },
+    "boundary": "访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块",
+    "sentence": "看到「听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一」，先想「访谈场景设问规律」这一考法。发现关键落点「先按主持人问句划出问题链（背景—做法—看法），听时只记受访者回答的第一句与转折句，再按问题链定位答案」，并且符合边界「访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块」，就判为「访谈场景设问规律」（不是「独白场景设问规律」）。若题干更像「独白场景设问规律」（访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块），就不是「访谈场景设问规律」，改走「独白场景设问规律」。",
+    "sentenceParts": {
+     "recognize": "看到「听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一」，先想「访谈场景设问规律」这一考法。",
+     "judge": "发现关键落点「先按主持人问句划出问题链（背景—做法—看法），听时只记受访者回答的第一句与转折句，再按问题链定位答案」，并且符合边界「访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块」，就判为「访谈场景设问规律」（不是「独白场景设问规律」）。",
+     "exclude": "若题干更像「独白场景设问规律」（访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块），就不是「访谈场景设问规律」，改走「独白场景设问规律」。"
+    },
+    "logic": {
+     "signal": "听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一",
+     "candidate": "访谈场景设问规律",
+     "criterion": "先按主持人问句划出问题链（背景—做法—看法），听时只记受访者回答的第一句与转折句，再按问题链定位答案",
+     "boundary": "访谈有明确问答边界、可按问题链切块，独白是连续陈述、只能按段落功能切块",
+     "contrast": "独白场景设问规律",
+     "check": "跟着主持人的话找答案（答案在受访者口中）"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0758",
+      "cardId": "YY-B01-07"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0759",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0759",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B01",
+    "boardName": "听力",
+    "cardId": "YY-B01-08",
+    "name": "发音现象影响下的易混词辨音",
+    "howTested": "听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词；题型为听力第一节与第二节的细节题",
+    "angles": [
+     "听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词",
+     "题型为听力第一节与第二节的细节题"
+    ],
+    "steps": [
+     "把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude）",
+     "听时按失爆与同化规则还原音形",
+     "用句意排除"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把失爆的 /t/ 当成没有这个音从而漏掉否定",
+     "把 thirteen 听成 thirty 导致数字题全错",
+     "把同化后的 /dʒ/ 当新词而放弃"
+    ],
+    "motherQuestions": [
+     "听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词"
+    ],
+    "see": [
+     "题干信号：听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词",
+     "题型/设问：题型为听力第一节与第二节的细节题"
+    ],
+    "think": "先想「发音现象影响下的易混词辨音」：抓「先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altit…」作为入口；题面若更像「语音解码」先改道。",
+    "basis": "关键一步：先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude），听时按失爆与同化规则还原音形，再用句意排除；边界：语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude），听时按失爆与同化规则还原音形，再用句意排除",
+     "criterion": "先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude），听时按失爆与同化规则还原音形，再用句意排除",
+     "contrastName": "语音解码",
+     "contrasts": [
+      {
+       "name": "语音解码",
+       "text": "语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流"
+      }
+     ],
+     "boundary": "语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流",
+     "sourceName": "CSDN《英语发音现象》失爆 sit down／good job／black cat 与同化 would you／this year 例"
+    },
+    "boundary": "语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流",
+    "sentence": "看到「听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词」，先想「发音现象影响下的易混词辨音」这一考法。发现关键落点「先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude），听时按失爆与同化规则还原音形，再用句意排除」，并且符合边界「语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流」，就判为「发音现象影响下的易混词辨音」（不是「语音解码」）。若题干更像「语音解码」（语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流），就不是「发音现象影响下的易混词辨音」，改走「语音解码」。",
+    "sentenceParts": {
+     "recognize": "看到「听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词」，先想「发音现象影响下的易混词辨音」这一考法。",
+     "judge": "发现关键落点「先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude），听时按失爆与同化规则还原音形，再用句意排除」，并且符合边界「语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流」，就判为「发音现象影响下的易混词辨音」（不是「语音解码」）。",
+     "exclude": "若题干更像「语音解码」（语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流），就不是「发音现象影响下的易混词辨音」，改走「语音解码」。"
+    },
+    "logic": {
+     "signal": "听力原文里 sit down／good job／black cat 类失爆与 would you／this year 类同化会让选项里的近音词集体走形，题干为 what did the man say 类信息确认设问，选项给出形近音近词",
+     "candidate": "发音现象影响下的易混词辨音",
+     "criterion": "先把选项中形近音近的词配对（thirty／thirteen、abroad／aboard、adapt／adopt、altitude／attitude），听时按失爆与同化规则还原音形，再用句意排除",
+     "boundary": "语音解码解决连得上、听得清，本条解决听得清之后到底是哪个词，落点在词形而非语流",
+     "contrast": "语音解码",
+     "check": "把失爆的 /t/ 当成没有这个音从而漏掉否定"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0759",
+      "cardId": "YY-B01-08"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0760",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0760",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B02",
+    "boardName": "阅读理解",
+    "cardId": "YY-B02-01",
+    "name": "细节理解题",
+    "howTested": "以阅读理解 A／B 篇为主、C／D 篇次之；题干含 according to the passage、what can we learn about、which of the following is true 及 NOT／EXCEPT 限定；材料多为应用文与说明文；题型为阅读理解四选一第 21—27 题",
+    "angles": [
+     "以阅读理解 A／B 篇为主、C／D 篇次之",
+     "题干含 according to the passage、what can we learn about、which of the following is true 及 NOT／EXCEPT 限定",
+     "材料多为应用文与说明文",
+     "题型为阅读理解四选一第 21—27 题"
+    ],
+    "steps": [
+     "在题干里圈出人名、数字、专有名词与动词短语",
+     "回原文定位到那一句",
+     "用同义替换比对四个选项"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把原文原词直接出现的选项当正解",
+     "不看题干里的 NOT 而照字面选",
+     "把两处细节拼成一个选项",
+     "定位到句却拆不动长难句而凭印象选"
+    ],
+    "motherQuestions": [
+     "以阅读理解 A／B 篇为主、C／D 篇次之",
+     "题干含 according to the passage、what can we learn about、which of the following is true 及 NOT／EXCEPT 限定",
+     "材料多为应用文与说明文"
+    ],
+    "see": [
+     "题干信号：以阅读理解 A／B 篇为主、C／D 篇次之",
+     "题型/设问：题干含 according to the passage、what can we learn about、which of the following is true 及 NOT／EXCEPT 限定"
+    ],
+    "think": "先想「细节理解题」：抓「先在题干里圈出人名、数字、专有名词与动词短语，回原文定位到那一句，再用同义替换比对四个选项」作为入口；题面若更像「推理判断题」先改道。",
+    "basis": "关键一步：先在题干里圈出人名、数字、专有名词与动词短语，回原文定位到那一句，再用同义替换比对四个选项；边界：细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先在题干里圈出人名、数字、专有名词与动词短语，回原文定位到那一句，再用同义替换比对四个选项",
+     "criterion": "先在题干里圈出人名、数字、专有名词与动词短语，回原文定位到那一句，再用同义替换比对四个选项",
+     "contrastName": "推理判断题",
+     "contrasts": [
+      {
+       "name": "推理判断题",
+       "text": "细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸"
+      }
+     ],
+     "boundary": "细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸",
+     "sourceName": "微信公众号《高考英语阅读理解四大题型命题特点及教学建议（2021—2024 年真题分析）》细节理解题占比四成至五成与 2024 全国 I 卷 A 篇 21—23 题"
+    },
+    "boundary": "细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸",
+    "sentence": "看到「以阅读理解 A／B 篇为主、C／D 篇次之」，先想「细节理解题」这一考法。发现关键落点「先在题干里圈出人名、数字、专有名词与动词短语，回原文定位到那一句，再用同义替换比对四个选项」，并且符合边界「细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸」，就判为「细节理解题」（不是「推理判断题」）。若题干更像「推理判断题」（细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸），就不是「细节理解题」，改走「推理判断题」。",
+    "sentenceParts": {
+     "recognize": "看到「以阅读理解 A／B 篇为主、C／D 篇次之」，先想「细节理解题」这一考法。",
+     "judge": "发现关键落点「先在题干里圈出人名、数字、专有名词与动词短语，回原文定位到那一句，再用同义替换比对四个选项」，并且符合边界「细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸」，就判为「细节理解题」（不是「推理判断题」）。",
+     "exclude": "若题干更像「推理判断题」（细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸），就不是「细节理解题」，改走「推理判断题」。"
+    },
+    "logic": {
+     "signal": "以阅读理解 A／B 篇为主、C／D 篇次之",
+     "candidate": "细节理解题",
+     "criterion": "先在题干里圈出人名、数字、专有名词与动词短语，回原文定位到那一句，再用同义替换比对四个选项",
+     "boundary": "细节题的答案能在原文找到直接对应表述，推理题必须基于原文作一步逻辑延伸",
+     "contrast": "推理判断题",
+     "check": "把原文原词直接出现的选项当正解"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0760",
+      "cardId": "YY-B02-01"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0761",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0761",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B02",
+    "boardName": "阅读理解",
+    "cardId": "YY-B02-02",
+    "name": "主旨大意题",
+    "howTested": "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；题型为阅读理解四选一第 28—31 题",
+    "angles": [
+     "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句",
+     "题型为阅读理解四选一第 28—31 题"
+    ],
+    "steps": [
+     "读首段末句与各段首句串成全文骨架",
+     "用一句话概括主线",
+     "拿选项比对是否覆盖全文而非某一段"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把某段细节当主旨",
+     "选范围过宽的选项（把某校做法选成 education reform）",
+     "选只覆盖前半篇的选项",
+     "被首段的引子句带偏"
+    ],
+    "motherQuestions": [
+     "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句"
+    ],
+    "see": [
+     "题干信号：阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句",
+     "题型/设问：题型为阅读理解四选一第 28—31 题"
+    ],
+    "think": "先想「主旨大意题」：抓「先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段」作为入口；题面若更像「细节理解题」先改道。",
+    "basis": "关键一步：先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段；边界：主旨题的答案要能覆盖全文各段，细节题只需一句对应",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段",
+     "criterion": "先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段",
+     "contrastName": "细节理解题",
+     "contrasts": [
+      {
+       "name": "细节理解题",
+       "text": "主旨题的答案要能覆盖全文各段，细节题只需一句对应"
+      }
+     ],
+     "boundary": "主旨题的答案要能覆盖全文各段，细节题只需一句对应",
+     "sourceName": "微信公众号《高考英语“阅读理解”5类常见题型及解题方法》主旨大意题提问方式与首尾段定位段"
+    },
+    "boundary": "主旨题的答案要能覆盖全文各段，细节题只需一句对应",
+    "sentence": "看到「阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句」，先想「主旨大意题」这一考法。发现关键落点「先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段」，并且符合边界「主旨题的答案要能覆盖全文各段，细节题只需一句对应」，就判为「主旨大意题」（不是「细节理解题」）。若题干更像「细节理解题」（主旨题的答案要能覆盖全文各段，细节题只需一句对应），就不是「主旨大意题」，改走「细节理解题」。",
+    "sentenceParts": {
+     "recognize": "看到「阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句」，先想「主旨大意题」这一考法。",
+     "judge": "发现关键落点「先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段」，并且符合边界「主旨题的答案要能覆盖全文各段，细节题只需一句对应」，就判为「主旨大意题」（不是「细节理解题」）。",
+     "exclude": "若题干更像「细节理解题」（主旨题的答案要能覆盖全文各段，细节题只需一句对应），就不是「主旨大意题」，改走「细节理解题」。"
+    },
+    "logic": {
+     "signal": "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句",
+     "candidate": "主旨大意题",
+     "criterion": "先读首段末句与各段首句串成全文骨架，再用一句话概括主线，最后拿选项比对是否覆盖全文而非某一段",
+     "boundary": "主旨题的答案要能覆盖全文各段，细节题只需一句对应",
+     "contrast": "细节理解题",
+     "check": "把某段细节当主旨"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0761",
+      "cardId": "YY-B02-02"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0762",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0762",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B02",
+    "boardName": "阅读理解",
+    "cardId": "YY-B02-03",
+    "name": "推理判断题",
+    "howTested": "阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计；题型为阅读理解四选一第 24—33 题",
+    "angles": [
+     "阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计",
+     "题型为阅读理解四选一第 24—33 题"
+    ],
+    "steps": [
+     "定位到相关段落找出原文事实句",
+     "作一步逻辑延伸（因果、目的、态度）",
+     "排除原文有原句的选项（那是细节不是推断）"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把原文原句当推断答案",
+     "作两步以上延伸导致过度推断",
+     "把生活常识当文本推断",
+     "忽略选项里的限定词（some／all／always）"
+    ],
+    "motherQuestions": [
+     "阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计"
+    ],
+    "see": [
+     "题干信号：阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计",
+     "题型/设问：题型为阅读理解四选一第 24—33 题"
+    ],
+    "think": "先想「推理判断题」：抓「先定位到相关段落找出原文事实句，再作一步逻辑延伸（因果、目的、态度），最后排除原文有原句的选项（那是细节不是推断）」作为入口；题面若更像「词义猜测题」先改道。",
+    "basis": "关键一步：先定位到相关段落找出原文事实句，再作一步逻辑延伸（因果、目的、态度），最后排除原文有原句的选项（那是细节不是推断）；边界：推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先定位到相关段落找出原文事实句，再作一步逻辑延伸（因果、目的、态度），最后排除原文有原句的选项（那是细节不是推断）",
+     "criterion": "先定位到相关段落找出原文事实句，再作一步逻辑延伸（因果、目的、态度），最后排除原文有原句的选项（那是细节不是推断）",
+     "contrastName": "词义猜测题",
+     "contrasts": [
+      {
+       "name": "词义猜测题",
+       "text": "推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义"
+      }
+     ],
+     "boundary": "推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义",
+     "sourceName": "百家号《高中英语阅读理解高频考点—推理判断题（公开课+PPT讲解+练习）》推理题五种分类与得分率说明"
+    },
+    "boundary": "推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义",
+    "sentence": "看到「阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计」，先想「推理判断题」这一考法。发现关键落点「先定位到相关段落找出原文事实句，再作一步逻辑延伸（因果、目的、态度），最后排除原文有原句的选项（那是细节不是推断）」，并且符合边界「推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义」，就判为「推理判断题」（不是「词义猜测题」）。若题干更像「词义猜测题」（推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义），就不是「推理判断题」，改走「词义猜测题」。",
+    "sentenceParts": {
+     "recognize": "看到「阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计」，先想「推理判断题」这一考法。",
+     "judge": "发现关键落点「先定位到相关段落找出原文事实句，再作一步逻辑延伸（因果、目的、态度），最后排除原文有原句的选项（那是细节不是推断）」，并且符合边界「推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义」，就判为「推理判断题」（不是「词义猜测题」）。",
+     "exclude": "若题干更像「词义猜测题」（推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义），就不是「推理判断题」，改走「词义猜测题」。"
+    },
+    "logic": {
+     "signal": "阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计",
+     "candidate": "推理判断题",
+     "criterion": "先定位到相关段落找出原文事实句，再作一步逻辑延伸（因果、目的、态度），最后排除原文有原句的选项（那是细节不是推断）",
+     "boundary": "推理题的落点是句间逻辑与作者立场，词义猜测的落点是单个词在语境中的含义",
+     "contrast": "词义猜测题",
+     "check": "把原文原句当推断答案"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0762",
+      "cardId": "YY-B02-03"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0763",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0763",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B02",
+    "boardName": "阅读理解",
+    "cardId": "YY-B02-04",
+    "name": "词义猜测题",
+    "howTested": "阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义；题型为阅读理解四选一第 29—32 题",
+    "angles": [
+     "阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义",
+     "题型为阅读理解四选一第 29—32 题"
+    ],
+    "steps": [
+     "回到该词所在句",
+     "找定义、同位、破折号解释、转折或并列线索",
+     "用代入法把候选义放回原句检验通顺与否"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "选该词的常见义而忽略语境义",
+     "只看上一句不看下一句",
+     "把词性搞错（名词义答成动词义）",
+     "不检验代入后的句子"
+    ],
+    "motherQuestions": [
+     "阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义"
+    ],
+    "see": [
+     "题干信号：阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义",
+     "题型/设问：题型为阅读理解四选一第 29—32 题"
+    ],
+    "think": "先想「词义猜测题」：抓「先回到该词所在句，找定义、同位、破折号解释、转折或并列线索，再用代入法把候选义放回原句检验通顺与否」作为入口；题面若更像「语境猜词四线索」先改道。",
+    "basis": "关键一步：先回到该词所在句，找定义、同位、破折号解释、转折或并列线索，再用代入法把候选义放回原句检验通顺与否；边界：词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先回到该词所在句，找定义、同位、破折号解释、转折或并列线索，再用代入法把候选义放回原句检验通顺与否",
+     "criterion": "先回到该词所在句，找定义、同位、破折号解释、转折或并列线索，再用代入法把候选义放回原句检验通顺与否",
+     "contrastName": "语境猜词四线索",
+     "contrasts": [
+      {
+       "name": "语境猜词四线索",
+       "text": "词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程"
+      }
+     ],
+     "boundary": "词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程",
+     "sourceName": "微信公众号《阅读技巧:词义猜测题解题方法》定义、同位、对比、因果四类线索及 2019 浙江卷 B dominant 例"
+    },
+    "boundary": "词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程",
+    "sentence": "看到「阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义」，先想「词义猜测题」这一考法。发现关键落点「先回到该词所在句，找定义、同位、破折号解释、转折或并列线索，再用代入法把候选义放回原句检验通顺与否」，并且符合边界「词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程」，就判为「词义猜测题」（不是「语境猜词四线索」）。若题干更像「语境猜词四线索」（词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程），就不是「词义猜测题」，改走「语境猜词四线索」。",
+    "sentenceParts": {
+     "recognize": "看到「阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义」，先想「词义猜测题」这一考法。",
+     "judge": "发现关键落点「先回到该词所在句，找定义、同位、破折号解释、转折或并列线索，再用代入法把候选义放回原句检验通顺与否」，并且符合边界「词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程」，就判为「词义猜测题」（不是「语境猜词四线索」）。",
+     "exclude": "若题干更像「语境猜词四线索」（词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程），就不是「词义猜测题」，改走「语境猜词四线索」。"
+    },
+    "logic": {
+     "signal": "阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义",
+     "candidate": "词义猜测题",
+     "criterion": "先回到该词所在句，找定义、同位、破折号解释、转折或并列线索，再用代入法把候选义放回原句检验通顺与否",
+     "boundary": "词义猜测题是考试题型、有四个选项可比对，四线索是现场阅读无选项时的猜词流程",
+     "contrast": "语境猜词四线索",
+     "check": "选该词的常见义而忽略语境义"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0763",
+      "cardId": "YY-B02-04"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0764",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0764",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B02",
+    "boardName": "阅读理解",
+    "cardId": "YY-B02-05",
+    "name": "态度观点题",
+    "howTested": "阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档；题型为阅读理解四选一第 30—35 题",
+    "angles": [
+     "阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档",
+     "题型为阅读理解四选一第 30—35 题"
+    ],
+    "steps": [
+     "区分作者引述的他人观点与作者本人评价",
+     "抓评价性形容词、副词与转折句（but／yet／hardly）",
+     "按褒贬中三档定调"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把文中人物的态度当作者态度",
+     "把客观陈述当支持",
+     "选语气过强的选项（strongly support 对应 merely positive）",
+     "忽略否定前缀"
+    ],
+    "motherQuestions": [
+     "阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档"
+    ],
+    "see": [
+     "题干信号：阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档",
+     "题型/设问：题型为阅读理解四选一第 30—35 题"
+    ],
+    "think": "先想「态度观点题」：抓「先区分作者引述的他人观点与作者本人评价，再抓评价性形容词、副词与转折句（but／yet／hardly），最后按褒贬中三档定调」作为入口；题面若更像「推理判断题」先改道。",
+    "basis": "关键一步：先区分作者引述的他人观点与作者本人评价，再抓评价性形容词、副词与转折句（but／yet／hardly），最后按褒贬中三档定调；边界：态度题只判褒贬与倾向，推理题要推出具体结论或后续事实",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先区分作者引述的他人观点与作者本人评价，再抓评价性形容词、副词与转折句（but／yet／hardly），最后按褒贬中三档定调",
+     "criterion": "先区分作者引述的他人观点与作者本人评价，再抓评价性形容词、副词与转折句（but／yet／hardly），最后按褒贬中三档定调",
+     "contrastName": "推理判断题",
+     "contrasts": [
+      {
+       "name": "推理判断题",
+       "text": "态度题只判褒贬与倾向，推理题要推出具体结论或后续事实"
+      }
+     ],
+     "boundary": "态度题只判褒贬与倾向，推理题要推出具体结论或后续事实",
+     "sourceName": "新东方网《近五年英语真题暗藏信号，看懂少走弯路》阅读「干扰项设计」与作者立场梳理段"
+    },
+    "boundary": "态度题只判褒贬与倾向，推理题要推出具体结论或后续事实",
+    "sentence": "看到「阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档」，先想「态度观点题」这一考法。发现关键落点「先区分作者引述的他人观点与作者本人评价，再抓评价性形容词、副词与转折句（but／yet／hardly），最后按褒贬中三档定调」，并且符合边界「态度题只判褒贬与倾向，推理题要推出具体结论或后续事实」，就判为「态度观点题」（不是「推理判断题」）。若题干更像「推理判断题」（态度题只判褒贬与倾向，推理题要推出具体结论或后续事实），就不是「态度观点题」，改走「推理判断题」。",
+    "sentenceParts": {
+     "recognize": "看到「阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档」，先想「态度观点题」这一考法。",
+     "judge": "发现关键落点「先区分作者引述的他人观点与作者本人评价，再抓评价性形容词、副词与转折句（but／yet／hardly），最后按褒贬中三档定调」，并且符合边界「态度题只判褒贬与倾向，推理题要推出具体结论或后续事实」，就判为「态度观点题」（不是「推理判断题」）。",
+     "exclude": "若题干更像「推理判断题」（态度题只判褒贬与倾向，推理题要推出具体结论或后续事实），就不是「态度观点题」，改走「推理判断题」。"
+    },
+    "logic": {
+     "signal": "阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档",
+     "candidate": "态度观点题",
+     "criterion": "先区分作者引述的他人观点与作者本人评价，再抓评价性形容词、副词与转折句（but／yet／hardly），最后按褒贬中三档定调",
+     "boundary": "态度题只判褒贬与倾向，推理题要推出具体结论或后续事实",
+     "contrast": "推理判断题",
+     "check": "把文中人物的态度当作者态度"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0764",
+      "cardId": "YY-B02-05"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0765",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0765",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B02",
+    "boardName": "阅读理解",
+    "cardId": "YY-B02-06",
+    "name": "篇章结构题",
+    "howTested": "阅读理解说明文与议论文；题干为 how is the passage organized／what is the function of paragraph 3／what will the author discuss next；选项为结构顺序或段落功能；题型为阅读理解四选一第 31—35 题",
+    "angles": [
+     "阅读理解说明文与议论文",
+     "题干为 how is the passage organized／what is the function of paragraph 3／what will the author discuss next",
+     "选项为结构顺序或段落功能",
+     "题型为阅读理解四选一第 31—35 题"
+    ],
+    "steps": [
+     "给每段标一个功能（提出现象／给原因／举证据／作结论）",
+     "把段落功能串成结构图",
+     "比对选项的展开顺序"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "把段落主题当段落功能",
+     "混淆总分与总分总",
+     "忽略末段 however 引出的新问题",
+     "把举例段当论点段"
+    ],
+    "motherQuestions": [
+     "阅读理解说明文与议论文",
+     "题干为 how is the passage organized／what is the function of paragraph 3／what will the author discuss next",
+     "选项为结构顺序或段落功能"
+    ],
+    "see": [
+     "题干信号：阅读理解说明文与议论文",
+     "题型/设问：题干为 how is the passage organized／what is the function of paragraph 3／what will the author discuss next"
+    ],
+    "think": "先想「篇章结构题」：抓「先给每段标一个功能（提出现象／给原因／举证据／作结论），再把段落功能串成结构图，最后比对选项的展开顺序」作为入口；题面若更像「主旨大意题」先改道。",
+    "basis": "关键一步：先给每段标一个功能（提出现象／给原因／举证据／作结论），再把段落功能串成结构图，最后比对选项的展开顺序；边界：主旨题问全文说什么，结构题问各段怎么排、各承担什么功能",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先给每段标一个功能（提出现象／给原因／举证据／作结论），再把段落功能串成结构图，最后比对选项的展开顺序",
+     "criterion": "先给每段标一个功能（提出现象／给原因／举证据／作结论），再把段落功能串成结构图，最后比对选项的展开顺序",
+     "contrastName": "主旨大意题",
+     "contrasts": [
+      {
+       "name": "主旨大意题",
+       "text": "主旨题问全文说什么，结构题问各段怎么排、各承担什么功能"
+      }
+     ],
+     "boundary": "主旨题问全文说什么，结构题问各段怎么排、各承担什么功能",
+     "sourceName": "微信公众号《阅读理解 四大题型完美解析（附例题详解）》「理解文章的基本结构」考查项与题型归类"
+    },
+    "boundary": "主旨题问全文说什么，结构题问各段怎么排、各承担什么功能",
+    "sentence": "看到「阅读理解说明文与议论文」，先想「篇章结构题」这一考法。发现关键落点「先给每段标一个功能（提出现象／给原因／举证据／作结论），再把段落功能串成结构图，最后比对选项的展开顺序」，并且符合边界「主旨题问全文说什么，结构题问各段怎么排、各承担什么功能」，就判为「篇章结构题」（不是「主旨大意题」）。若题干更像「主旨大意题」（主旨题问全文说什么，结构题问各段怎么排、各承担什么功能），就不是「篇章结构题」，改走「主旨大意题」。",
+    "sentenceParts": {
+     "recognize": "看到「阅读理解说明文与议论文」，先想「篇章结构题」这一考法。",
+     "judge": "发现关键落点「先给每段标一个功能（提出现象／给原因／举证据／作结论），再把段落功能串成结构图，最后比对选项的展开顺序」，并且符合边界「主旨题问全文说什么，结构题问各段怎么排、各承担什么功能」，就判为「篇章结构题」（不是「主旨大意题」）。",
+     "exclude": "若题干更像「主旨大意题」（主旨题问全文说什么，结构题问各段怎么排、各承担什么功能），就不是「篇章结构题」，改走「主旨大意题」。"
+    },
+    "logic": {
+     "signal": "阅读理解说明文与议论文",
+     "candidate": "篇章结构题",
+     "criterion": "先给每段标一个功能（提出现象／给原因／举证据／作结论），再把段落功能串成结构图，最后比对选项的展开顺序",
+     "boundary": "主旨题问全文说什么，结构题问各段怎么排、各承担什么功能",
+     "contrast": "主旨大意题",
+     "check": "把段落主题当段落功能"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0765",
+      "cardId": "YY-B02-06"
+     }
+    ]
+   }
+  },
+  {
+   "cardId": "P206-EXAM-0766",
+   "layer": "K",
+   "subject": "英语",
+   "card": {
+    "id": "P206-EXAM-0766",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "boardId": "YY-B02",
+    "boardName": "阅读理解",
+    "cardId": "YY-B02-07",
+    "name": "应用文语篇特点",
+    "howTested": "阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息）；题干多为 what is the price／when does the activity start／which of the following is required；材料以栏位与小标题分区；题型为阅读理解四选一第 21—23 题",
+    "angles": [
+     "阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息）",
+     "题干多为 what is the price／when does the activity start／which of the following is required",
+     "材料以栏位与小标题分区",
+     "题型为阅读理解四选一第 21—23 题"
+    ],
+    "steps": [
+     "看标题与分段小标题建立信息栏位",
+     "按题干关键词直跳到对应栏位取信息",
+     "不逐行通读叙述"
+    ],
+    "stepsSource": "original-fields",
+    "pitfalls": [
+     "逐行通读浪费时间",
+     "把不同栏位的信息混配",
+     "忽略括号内的条件（free for students only）",
+     "被排版里的装饰信息干扰"
+    ],
+    "motherQuestions": [
+     "阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息）",
+     "题干多为 what is the price／when does the activity start／which of the following is required",
+     "材料以栏位与小标题分区"
+    ],
+    "see": [
+     "题干信号：阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息）",
+     "题型/设问：题干多为 what is the price／when does the activity start／which of the following is required"
+    ],
+    "think": "先想「应用文语篇特点」：抓「先看标题与分段小标题建立信息栏位，再按题干关键词直跳到对应栏位取信息，不逐行通读叙述」作为入口；题面若更像「说明文语篇特点」先改道。",
+    "basis": "关键一步：先看标题与分段小标题建立信息栏位，再按题干关键词直跳到对应栏位取信息，不逐行通读叙述；边界：应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证",
+    "basisParts": {
+     "note": "",
+     "keyStep": "先看标题与分段小标题建立信息栏位，再按题干关键词直跳到对应栏位取信息，不逐行通读叙述",
+     "criterion": "先看标题与分段小标题建立信息栏位，再按题干关键词直跳到对应栏位取信息，不逐行通读叙述",
+     "contrastName": "说明文语篇特点",
+     "contrasts": [
+      {
+       "name": "说明文语篇特点",
+       "text": "应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证"
+      }
+     ],
+     "boundary": "应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证",
+     "sourceName": "百度百科「英语作文」词条·常见题型分类（议论文、应用文含书信与求职信）段"
+    },
+    "boundary": "应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证",
+    "sentence": "看到「阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息）」，先想「应用文语篇特点」这一考法。发现关键落点「先看标题与分段小标题建立信息栏位，再按题干关键词直跳到对应栏位取信息，不逐行通读叙述」，并且符合边界「应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证」，就判为「应用文语篇特点」（不是「说明文语篇特点」）。若题干更像「说明文语篇特点」（应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证），就不是「应用文语篇特点」，改走「说明文语篇特点」。",
+    "sentenceParts": {
+     "recognize": "看到「阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息）」，先想「应用文语篇特点」这一考法。",
+     "judge": "发现关键落点「先看标题与分段小标题建立信息栏位，再按题干关键词直跳到对应栏位取信息，不逐行通读叙述」，并且符合边界「应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证」，就判为「应用文语篇特点」（不是「说明文语篇特点」）。",
+     "exclude": "若题干更像「说明文语篇特点」（应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证），就不是「应用文语篇特点」，改走「说明文语篇特点」。"
+    },
+    "logic": {
+     "signal": "阅读理解 A 篇固定为应用文（活动通知、课程介绍、招聘启事、票务信息）",
+     "candidate": "应用文语篇特点",
+     "criterion": "先看标题与分段小标题建立信息栏位，再按题干关键词直跳到对应栏位取信息，不逐行通读叙述",
+     "boundary": "应用文以栏位与条目组织、信息点并列无因果，说明文以段落推进、信息之间有因果与例证",
+     "contrast": "说明文语篇特点",
+     "check": "逐行通读浪费时间"
+    },
+    "reviewStatus": "待核",
+    "derivation": "原卡字段抽取，待教师审定",
+    "sourceRefs": [
+     {
+      "file": "content/knowledge/exam-structured/YY.json",
+      "id": "P206-EXAM-0766",
+      "cardId": "YY-B02-07"
+     }
+    ]
+   }
+  }
+ ]
+}

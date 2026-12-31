@@ -1,0 +1,134 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-SX-03",
+ "reviewer": "数学真题审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0300",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：问点答点、问数答数；候选点须单调性确认。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0301",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：恒成立转上界最小值，须验等号，分清任意与存在。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0302",
+   "verdict": "需修改",
+   "issues": ["F1", "F2"],
+   "note": "steps[0] 称“端点开区间且函数单调时只能写下确界而不存在最小值”以偏概全：若单调方向使最值落在闭端点（如 f(x)=1/x 在 (0,1] 递减，最小值 f(1)=1 可取得），开区间端只对应另一方向的确界；能否取到取决于单调方向与哪一端点开放。机器 W_TRUNC 系区间记号 (0,1] 的括号误判，逐字段核对正文完整无截断；W_CONTRAST“下界”为真实近邻、仅无同名卡，不判错。",
+   "fix": "steps[0] 改为：“先判断最值能否取到：结合单调方向看开放端点——若函数在该端单调趋向的正是最小（大）值，则该端取不到、只能写下（上）确界；若最值在闭端点或区间内极值点取得则照写最小值，再比较端点值与极值点的函数值。”logic.criterion、basisParts.criterion/keyStep、sentenceParts.judge 中同一括号句同步替换；pitfalls 第一条改为“在开放端点本应是下确界且该端取不到时，仍写‘最小值为 f(0)’”。"
+  },
+  {
+   "cardId": "P206-EXAM-0303",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：极小值点须再比全区间，分段分界点防混。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0304",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：C=C0+aY 模型内消费为因变量，a=ΔC/ΔY。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0305",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：MPC=ΔC/ΔY，线性模型下为常数并译文字结论。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0306",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：零点是数不是点；即 f(x)=0 实根，注意定义域。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0307",
+   "verdict": "需修改",
+   "issues": ["F2", "F3"],
+   "note": "contrast 与 exclude 把“取整函数”当不同近邻，但卡内 boundary 已注明二者是同一对象、称呼均可；exclude 却称“就不是高斯取整函数，改走取整函数”，构成同义循环改道（与 0276 同类）。真正易混近邻“四舍五入”已在 contrasts[1]，应提为正式对比。",
+   "fix": "logic.contrast 与 basisParts.contrastName 改为“四舍五入”；contrasts[0] 改为别名说明：name“取整函数（别名）”，text“即本卡同一对象，不另设考法，学生用任一名称检索都进入本卡”；contrasts[1] 四舍五入提为正式对比。boundary 改为“[x] 是向负无穷取整（向下取整），不是四舍五入：如 [-1.2]=-2、[1.2]=1；定义域为 R，值域为整数集 Z，图象为右连续阶梯”。sentenceParts.judge 中“符合边界「两个名称指同一对象……」”替换为该 boundary；exclude 改为“若题干考四舍五入（按小数部分是否满 0.5 进位，负数规则不同），就不是向下取整，改走「四舍五入」；「取整函数」是本卡别名，不另改道。”sentence 字段同步替换。"
+  },
+  {
+   "cardId": "P206-EXAM-0308",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先求定义域，解 f′>0/<0，区间分开不并集。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0309",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：定义域只针对自变量；复合定义域译内层范围。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0310",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：周期 T=2π/ω（约定ω>0），相邻对称轴距为半周期。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0311",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：lg 底为 10，lg2+lg5=1，真数须大于 0。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0312",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：自变量在底数、α 为常数；按 α 正负与分母奇偶判域。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0313",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：按底数 (0,1)/(1,+∞) 定增减；定义域 R、值域 (0,+∞)。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0314",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：b>1 才是指数增长，增量按比例、图象下凸。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0315",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：log_ab=lg b/lg a，换底不改真数，注意底数条件。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0316",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：根式化分数指数幂；偶次根 ⁿ√(aⁿ)=|a|。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0317",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：ln 底为 e≈2.718，ln e=1，真数大于 0。",
+   "fix": ""
+  }
+ ]
+}

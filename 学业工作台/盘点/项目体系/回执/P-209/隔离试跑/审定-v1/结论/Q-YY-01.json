@@ -1,0 +1,99 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "Q-YY-01",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "GK2026-YY-01",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第一节」，节名与右括号残缺、考点路径不完整；答案C、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第一节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-02",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第一节」，节名与右括号残缺、考点路径不完整；答案B、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第一节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-03",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第一节」，节名与右括号残缺、考点路径不完整；答案A、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第一节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-04",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第一节」，节名与右括号残缺、考点路径不完整；答案A、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第一节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-05",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第一节」，节名与右括号残缺、考点路径不完整；答案C、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第一节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-06",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第二节」，节名与右括号残缺、考点路径不完整；答案A、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第二节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-07",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第二节」，节名与右括号残缺、考点路径不完整；答案B、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第二节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-08",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第二节」，节名与右括号残缺、考点路径不完整；答案C（20×30=600英镑）、工具四选一、steps 与题库一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第二节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-09",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第二节」，节名与右括号残缺、考点路径不完整；答案A、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第二节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-10",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第二节」，节名与右括号残缺、考点路径不完整；答案C、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第二节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-11",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第二节」，节名与右括号残缺、考点路径不完整；答案B、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第二节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-12",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第二节」，节名与右括号残缺、考点路径不完整；答案C、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第二节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  },
+  {
+   "cardId": "GK2026-YY-13",
+   "verdict": "需修改",
+   "issues": ["F6", "F7"],
+   "note": "已挂账（v19记录在案）：knowledge 为截断括号「听力理解（第二节」，节名与右括号残缺、考点路径不完整；答案A、工具四选一、steps 与题库均一致，非卡片生成错误。",
+   "fix": "源数据（题库 gk2026-hb-YY.json 与 v19）将 knowledge 补全为「听力理解（第二节）」并补齐右括号，卡片随源同步；卡内答案、toolChoices、steps 不动。"
+  }
+ ]
+}

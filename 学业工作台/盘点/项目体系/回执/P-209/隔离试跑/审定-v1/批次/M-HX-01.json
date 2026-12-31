@@ -1,0 +1,1370 @@
+{
+ "schema": "p209/audit-batch/v1",
+ "batchId": "M-HX-01",
+ "layer": "M",
+ "layerName": "题目模型卡",
+ "subject": "化学",
+ "subjectCode": "HX",
+ "count": 19,
+ "rubric": {
+  "verdicts": [
+   "通过",
+   "需修改",
+   "退回"
+  ],
+  "issueCodes": {
+   "F1": "事实错误（答案/解析/公式/学科事实与官方或教材不符）",
+   "F2": "判据不成立（识别/判定/排除三句抓错考法或逻辑不成立）",
+   "F3": "边界或对比错（boundary 或近邻对比对象不成立、易混点引错）",
+   "F4": "工具选项错（四选一正确项不对，或错项反馈本身有错/无区分度）",
+   "F5": "模板化空洞（套话、无题面信息、机械拼接、占位、截断）",
+   "F6": "表述不清（学生读不懂、术语错、语句残缺、答非所问）",
+   "F7": "引用断链（题型/复合/考点/题号引用不存在或对不上）"
+  },
+  "rule": "通过＝判据成立且不误导学生；需修改＝方向对但依据/边界/例证/工具反馈需改；退回＝抓错考法或判据不成立。需修改/退回必须给 issues 与具体改法。"
+ },
+ "cards": [
+  {
+   "cardId": "MD-HX-01",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-01",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-01",
+    "name": "化学与生活·选非",
+    "familyId": "hx-化学与生活",
+    "familyName": "化学与生活",
+    "questionIds": [
+     "GK2026-HX-01"
+    ],
+    "questionNums": [
+     1
+    ],
+    "knowledge": "化学与生活（合理饮食与营养物质）",
+    "short": "化学与生活·选非",
+    "toolName": "分类研究法",
+    "aliases": [
+     "化学与生活（合理饮食与营养物质）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "设问：选“不符合该观点”的，也就是错误项",
+     "四选项都是生活营养常识：先判断说法是否绝对化",
+     "出口：单选 A—D，选错方向会全反"
+    ],
+    "think": "先判题型与考法「化学与生活·选非」，再选工具「分类研究法」",
+    "basis": "把每个说法按“正确营养常识 / 绝对化误说”分类，再对照设问挑不符合项；检查：先确认设问是“不符合”而非“符合”；A 的“完全替代、长期饮用”是否明显绝对化；工具：分类研究法",
+    "sentenceParts": {
+     "recognize": "看到「设问：选“不符合该观点”的，也就是错误项」，先想题目模型「化学与生活·选非」。",
+     "judge": "发现「把每个说法按“正确营养常识 / 绝对化误说”分类，再对照设问挑不符合项」，就选工具「分类研究法」。",
+     "exclude": "若第一反应是「键角比较法」，就不是本题工具：本题没有分子空间结构或键角比较，是营养与生活常识辨析"
+    },
+    "logic": {
+     "signal": "设问：选“不符合该观点”的，也就是错误项",
+     "model": "化学与生活·选非",
+     "tool": "分类研究法",
+     "criterion": "把每个说法按“正确营养常识 / 绝对化误说”分类，再对照设问挑不符合项",
+     "boundary": "若第一反应是「键角比较法」，就不是本题工具：本题没有分子空间结构或键角比较，是营养与生活常识辨析",
+     "check": "先确认设问是“不符合”而非“符合”；A 的“完全替代、长期饮用”是否明显绝对化。"
+    },
+    "steps": [
+     "A 高糖饮料“完全替代”日常饮用水且“长期饮用”→绝对化，实际会增肥胖、龋齿、血糖异常风险，错",
+     "B 蔬菜膳食纤维不能被人体消化吸收，但促进肠道蠕动，对",
+     "C 必需氨基酸人体不能合成，必须从食物获取，对",
+     "D 亚油酸是人体必需脂肪酸，可由天然油脂摄取，对",
+     "题干要“不符合”，所以选 A"
+    ],
+    "answerForm": "选择 A（不符合观点项）",
+    "answerCheck": "先确认设问是“不符合”而非“符合”；A 的“完全替代、长期饮用”是否明显绝对化。",
+    "pitfalls": [
+     "没看清“不符合”而误选 B/C/D",
+     "把膳食纤维误当成可被人体消化吸收的营养素",
+     "把亚油酸误当成人体能自行合成的脂肪酸"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-01",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-02",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-02",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-02",
+    "name": "无机/有机物辨析",
+    "familyId": "hx-无机/有机物辨析",
+    "familyName": "无机/有机物辨析",
+    "questionIds": [
+     "GK2026-HX-02"
+    ],
+    "questionNums": [
+     2
+    ],
+    "knowledge": "物质的分类（无机物与有机物辨析）",
+    "short": "无机/有机物辨析",
+    "toolName": "结构分析法",
+    "aliases": [
+     "物质的分类（无机物与有机物辨析）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "设问：主要成分“不属于无机物”的是",
+     "先找有机物标志：是否以碳骨架为主体（CO、CO₂、碳酸盐等除外）",
+     "出口：逐项判类别，选有机物项"
+    ],
+    "think": "先判题型与考法「无机/有机物辨析」，再选工具「结构分析法」",
+    "basis": "从主要成分的结构判断——聚二甲基硅氧烷是含硅有机高分子，其余为金属或无机非金属材料；检查：检查是否把“含 Si 元素”误当无机物；有机物看碳骨架（有机硅仍属有机物）；工具：结构分析法",
+    "sentenceParts": {
+     "recognize": "看到「设问：主要成分“不属于无机物”的是」，先想题目模型「无机/有机物辨析」。",
+     "judge": "发现「从主要成分的结构判断——聚二甲基硅氧烷是含硅有机高分子，其余为金属或无机非金属材料」，就选工具「结构分析法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞结构，不需要均摊计数"
+    },
+    "logic": {
+     "signal": "设问：主要成分“不属于无机物”的是",
+     "model": "无机/有机物辨析",
+     "tool": "结构分析法",
+     "criterion": "从主要成分的结构判断——聚二甲基硅氧烷是含硅有机高分子，其余为金属或无机非金属材料",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞结构，不需要均摊计数",
+     "check": "检查是否把“含 Si 元素”误当无机物；有机物看碳骨架（有机硅仍属有机物）。"
+    },
+    "steps": [
+     "A 月壤铁镍金属微粒→金属单质，无机物",
+     "B 高熵陶瓷涂层→无机非金属材料，无机物",
+     "C 聚二甲基硅氧烷→有机高分子聚合物，属于有机物，符合设问",
+     "D 硼硅玻璃→硅酸盐/二氧化硅类无机非金属材料，无机物",
+     "选 C"
+    ],
+    "answerForm": "选择 C",
+    "answerCheck": "检查是否把“含 Si 元素”误当无机物；有机物看碳骨架（有机硅仍属有机物）。",
+    "pitfalls": [
+     "见含 Si 就判无机物，忽略有机硅聚合物的有机属性",
+     "把陶瓷、玻璃误当有机物",
+     "忽略题干“主要成分”限定"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-02",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-03",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-03",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-03",
+    "name": "化学用语·辨错",
+    "familyId": "hx-化学用语",
+    "familyName": "化学用语",
+    "questionIds": [
+     "GK2026-HX-03"
+    ],
+    "questionNums": [
+     3
+    ],
+    "knowledge": "化学用语（核素符号、加聚方程式、电子式、离子方程式）",
+    "short": "化学用语·辨错",
+    "toolName": "分类研究法",
+    "aliases": [
+     "化学用语（核素符号、加聚方程式、电子式、离子方程式）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "设问：化学用语表达错误的",
+     "四类用语逐一过：核素符号、加聚方程式、电子式、离子方程式",
+     "抓每个用语的“身份”：离子化合物电子式必须写离子"
+    ],
+    "think": "先判题型与考法「化学用语·辨错」，再选工具「分类研究法」",
+    "basis": "先分核素、加聚、电子式、离子方程式四类，各按该类规则核查，BaCl₂ 属离子化合物；检查：质量数=质子数+中子数；离子化合物电子式要出现阴阳离子，不写共价式；工具：分类研究法",
+    "sentenceParts": {
+     "recognize": "看到「设问：化学用语表达错误的」，先想题目模型「化学用语·辨错」。",
+     "judge": "发现「先分核素、加聚、电子式、离子方程式四类，各按该类规则核查，BaCl₂ 属离子化合物」，就选工具「分类研究法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞结构，均摊法无关"
+    },
+    "logic": {
+     "signal": "设问：化学用语表达错误的",
+     "model": "化学用语·辨错",
+     "tool": "分类研究法",
+     "criterion": "先分核素、加聚、电子式、离子方程式四类，各按该类规则核查，BaCl₂ 属离子化合物",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞结构，均摊法无关",
+     "check": "质量数=质子数+中子数；离子化合物电子式要出现阴阳离子，不写共价式。"
+    },
+    "steps": [
+     "A 质子数 115、中子数 173→质量数 288，写作 ²⁸⁸₁₁₅Mc，对",
+     "B 丙烯加聚生成聚丙烯，方程式与产物结构对",
+     "C BaCl₂ 是离子化合物，电子式产物应写 Ba²⁺ 与两个 [Cl]⁻，不能写成共用电子对形式，错",
+     "D 常温 Cl₂ 与 NaOH：Cl₂+2OH⁻=Cl⁻+ClO⁻+H₂O，对",
+     "选 C"
+    ],
+    "answerForm": "选择 C",
+    "answerCheck": "质量数=质子数+中子数；离子化合物电子式要出现阴阳离子，不写共价式。",
+    "pitfalls": [
+     "把质量数当质子数或中子数",
+     "离子化合物电子式写成共用电子对",
+     "忽略 Cl₂ 与 NaOH 反应是歧化"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-03",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-04",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-04",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-04",
+    "name": "实验装置·评价",
+    "familyId": "hx-实验装置",
+    "familyName": "实验装置",
+    "questionIds": [
+     "GK2026-HX-04"
+    ],
+    "questionNums": [
+     4
+    ],
+    "knowledge": "化学实验基本操作与装置评价",
+    "short": "实验装置·评价",
+    "toolName": "程序选择法",
+    "aliases": [
+     "化学实验基本操作与装置评价"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "设问：实验示意图正确的",
+     "每项按“目的—仪器—操作—尾气/安全”四查",
+     "高频坑：容量瓶不能溶解、电解产物看离子放电顺序、酸式/碱式滴定管"
+    ],
+    "think": "先判题型与考法「实验装置·评价」，再选工具「程序选择法」",
+    "basis": "按制备/配液/滴定/气体制备的操作程序逐项检查，哪一步程序错就排除哪项；检查：检查装置是否有尾气吸收；滴定管类型与所盛酸/碱匹配；电解法治活泼金属用熔融盐；工具：程序选择法",
+    "sentenceParts": {
+     "recognize": "看到「设问：实验示意图正确的」，先想题目模型「实验装置·评价」。",
+     "judge": "发现「按制备/配液/滴定/气体制备的操作程序逐项检查，哪一步程序错就排除哪项」，就选工具「程序选择法」。",
+     "exclude": "若第一反应是「三段式法」，就不是本题工具：没有平衡浓度计算，三段式用不上"
+    },
+    "logic": {
+     "signal": "设问：实验示意图正确的",
+     "model": "实验装置·评价",
+     "tool": "程序选择法",
+     "criterion": "按制备/配液/滴定/气体制备的操作程序逐项检查，哪一步程序错就排除哪项",
+     "boundary": "若第一反应是「三段式法」，就不是本题工具：没有平衡浓度计算，三段式用不上",
+     "check": "检查装置是否有尾气吸收；滴定管类型与所盛酸/碱匹配；电解法治活泼金属用熔融盐。"
+    },
+    "steps": [
+     "A 容量瓶是定容仪器，不能直接加固体溶解；应先烧杯溶解、冷却后转移，错",
+     "B 电解 MgSO₄ 溶液阴极得 H₂，不能得 Mg；制 Mg 应电解熔融 MgCl₂，错",
+     "C 标准 HCl 应盛酸式滴定管，不能放碱式滴定管（会腐蚀橡胶），错",
+     "D Cu 与浓 H₂SO₄ 加热生成 SO₂，品红褪色验证；NaOH 棉花吸收尾气，装置正确",
+     "选 D"
+    ],
+    "answerForm": "选择 D",
+    "answerCheck": "检查装置是否有尾气吸收；滴定管类型与所盛酸/碱匹配；电解法治活泼金属用熔融盐。",
+    "pitfalls": [
+     "容量瓶直接溶解固体",
+     "电解 MgSO₄ 溶液误以为可制 Mg",
+     "酸式滴定管与碱式滴定管用反"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-04",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-05",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-05",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-05",
+    "name": "元素推断·位构性",
+    "familyId": "hx-元素推断",
+    "familyName": "元素推断",
+    "questionIds": [
+     "GK2026-HX-05"
+    ],
+    "questionNums": [
+     5
+    ],
+    "knowledge": "元素周期律与元素推断（短周期主族元素）",
+    "short": "元素推断·位构性",
+    "toolName": "递变分析法",
+    "aliases": [
+     "元素周期律与元素推断（短周期主族元素）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [
+     "CP-HX-01"
+    ],
+    "see": [
+     "四人：M、X、Y、Z 原子序数依次增大，短周期主族",
+     "三条信息：X 为同周期金属性最强；M 与 Y 同主族；Y 最外层=最内层×3",
+     "入口：先锁定 Y 与 M，再放 X、Z"
+    ],
+    "think": "先判题型与考法「元素推断·位构性」，再选工具「递变分析法」",
+    "basis": "先由电子层结构推出 Y=S、M=O，再用同周期/同主族递变比较电负性、电离能；检查：电负性：O>Cl>S；第一电离能：O>S>Na；SO₃ 非极性；Na₂SO₄ 离子化合物；工具：递变分析法",
+    "sentenceParts": {
+     "recognize": "看到「四人：M、X、Y、Z 原子序数依次增大，短周期主族」，先想题目模型「元素推断·位构性」。",
+     "judge": "发现「先由电子层结构推出 Y=S、M=O，再用同周期/同主族递变比较电负性、电离能」，就选工具「递变分析法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞，均摊法无关"
+    },
+    "logic": {
+     "signal": "四人：M、X、Y、Z 原子序数依次增大，短周期主族",
+     "model": "元素推断·位构性",
+     "tool": "递变分析法",
+     "criterion": "先由电子层结构推出 Y=S、M=O，再用同周期/同主族递变比较电负性、电离能",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞，均摊法无关",
+     "check": "电负性：O>Cl>S；第一电离能：O>S>Na；SO₃ 非极性；Na₂SO₄ 离子化合物。"
+    },
+    "steps": [
+     "Y 最外层=最内层×3；短周期若内层 2，则最外层 6，Y=S；若 Y=O，则同主族更小的 M 不存在，故舍去",
+     "M 与 Y 同主族且原子序数更小：M=O",
+     "X 原子序数在 O(8) 与 S(16) 之间，且为所在周期金属性最强：X=Na(11)",
+     "Z 原子序数大于 S：Z=Cl(17)",
+     "A 电负性 O>Cl>S，即 M>Z>Y，错；B SO₃ 平面正三角，非极性，错；C 第一电离能 O>S>Na，即 M>Y>X，对；D Na₂SO₄ 是离子化合物，错",
+     "选 C"
+    ],
+    "answerForm": "选择 C",
+    "answerCheck": "电负性：O>Cl>S；第一电离能：O>S>Na；SO₃ 非极性；Na₂SO₄ 离子化合物。",
+    "pitfalls": [
+     "Y 误判为 O，导致 M 无解仍在硬推",
+     "电负性只按同周期或同主族单向比较",
+     "把 Na₂SO₄ 当共价化合物"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-05",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-06",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-06",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-06",
+    "name": "晶胞·KPF₆",
+    "familyId": "hx-晶胞",
+    "familyName": "晶胞",
+    "questionIds": [
+     "GK2026-HX-06"
+    ],
+    "questionNums": [
+     6
+    ],
+    "knowledge": "晶体结构与性质（晶胞计算）",
+    "short": "晶胞·KPF₆",
+    "toolName": "均摊法",
+    "aliases": [
+     "晶体结构与性质（晶胞计算）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [
+     "CP-HX-02"
+    ],
+    "see": [
+     "立方晶胞，棱长 a pm；PF₆⁻ 在顶点+面心，K⁺ 在棱心+体心",
+     "设问：说法错误的",
+     "四问：粒子数、配位数、最短距离、密度表达式"
+    ],
+    "think": "先判题型与考法「晶胞·KPF₆」，再选工具「均摊法」",
+    "basis": "顶点 1/8、面心 1/2、棱心 1/4、体心 1，先算粒子数，再验配位数与密度；检查：均摊数 4 个 KPF₆；配位数 6 不是 12；pm→cm 为 10⁻¹⁰，体积为 10⁻³⁰ cm³；工具：均摊法",
+    "sentenceParts": {
+     "recognize": "看到「立方晶胞，棱长 a pm；PF₆⁻ 在顶点+面心，K⁺ 在棱心+体心」，先想题目模型「晶胞·KPF₆」。",
+     "judge": "发现「顶点 1/8、面心 1/2、棱心 1/4、体心 1，先算粒子数，再验配位数与密度」，就选工具「均摊法」。",
+     "exclude": "若第一反应是「三段式法」，就不是本题工具：没有化学平衡计算"
+    },
+    "logic": {
+     "signal": "立方晶胞，棱长 a pm；PF₆⁻ 在顶点+面心，K⁺ 在棱心+体心",
+     "model": "晶胞·KPF₆",
+     "tool": "均摊法",
+     "criterion": "顶点 1/8、面心 1/2、棱心 1/4、体心 1，先算粒子数，再验配位数与密度",
+     "boundary": "若第一反应是「三段式法」，就不是本题工具：没有化学平衡计算",
+     "check": "均摊数 4 个 KPF₆；配位数 6 不是 12；pm→cm 为 10⁻¹⁰，体积为 10⁻³⁰ cm³。"
+    },
+    "steps": [
+     "A PF₆⁻：8×1/8+6×1/2=4，对",
+     "B 以面心 PF₆⁻ 看，紧邻 K⁺ 为 6 个，不是 12 个，错",
+     "C K⁺ 位于棱心/体心，最短距离为面对角线一半：√2a/2，对",
+     "D 晶胞含 4 个 KPF₆，M=184，质量 4×184/N_A=736/N_A g；体积 a³×10⁻³⁰ cm³，密度=736/(N_A·a³·10⁻³⁰)，对",
+     "选 B"
+    ],
+    "answerForm": "选择 B",
+    "answerCheck": "均摊数 4 个 KPF₆；配位数 6 不是 12；pm→cm 为 10⁻¹⁰，体积为 10⁻³⁰ cm³。",
+    "pitfalls": [
+     "把面心/顶点配位数误当 12",
+     "pm 换算成 cm 忘记立方（10⁻²⁷ 之类）",
+     "密度公式漏乘晶胞内化学式数 4"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-06",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-07",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-07",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-07",
+    "name": "超分子·作用力",
+    "familyId": "hx-超分子",
+    "familyName": "超分子",
+    "questionIds": [
+     "GK2026-HX-07"
+    ],
+    "questionNums": [
+     7
+    ],
+    "knowledge": "超分子与分子间作用力",
+    "short": "超分子·作用力",
+    "toolName": "氢键模型法",
+    "aliases": [
+     "超分子与分子间作用力"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "对象：[20]胶原烯腰带状空腔 + C₆₀/C₇₀",
+     "设问：说法错误的",
+     "核心判据：分子间是什么作用？有没有氢键供体/受体？"
+    ],
+    "think": "先判题型与考法「超分子·作用力」，再选工具「氢键模型法」",
+    "basis": "先查 N/O/F—H 给体/受体；[20]胶原烯与 C₆₀/C₇₀ 都不含，故不是氢键；检查：氢键三要素：N/O/F、H、孤对电子；C₆₀/C₇₀ 只有碳，没有氢键给体/受体；工具：氢键模型法",
+    "sentenceParts": {
+     "recognize": "看到「对象：[20]胶原烯腰带状空腔 + C₆₀/C₇₀」，先想题目模型「超分子·作用力」。",
+     "judge": "发现「先查 N/O/F—H 给体/受体；[20]胶原烯与 C₆₀/C₇₀ 都不含，故不是氢键」，就选工具「氢键模型法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞，均摊法无关"
+    },
+    "logic": {
+     "signal": "对象：[20]胶原烯腰带状空腔 + C₆₀/C₇₀",
+     "model": "超分子·作用力",
+     "tool": "氢键模型法",
+     "criterion": "先查 N/O/F—H 给体/受体；[20]胶原烯与 C₆₀/C₇₀ 都不含，故不是氢键",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞，均摊法无关",
+     "check": "氢键三要素：N/O/F、H、孤对电子；C₆₀/C₇₀ 只有碳，没有氢键给体/受体。"
+    },
+    "steps": [
+     "A 结构信息：苯环 10 个、甲基 20 个，数量比 1∶2，对",
+     "B 形成氢键需 N/O/F 与 H 直接相连；[20]胶原烯和 C₆₀/C₇₀ 均无，作用为范德华/π-π 等非共价作用，错",
+     "C 超分子靠弱相互作用，条件改变可破坏并释放 C₆₀/C₇₀，对",
+     "D 空腔具适应性，尺寸匹配的衍生物可被结合，对",
+     "选 B"
+    ],
+    "answerForm": "选择 B",
+    "answerCheck": "氢键三要素：N/O/F、H、孤对电子；C₆₀/C₇₀ 只有碳，没有氢键给体/受体。",
+    "pitfalls": [
+     "见“超分子”就默认氢键",
+     "把 π-π 堆积/范德华力当氢键",
+     "忽略超分子结合的可逆释放"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-07",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-08",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-08",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-08",
+    "name": "结构·键角极性",
+    "familyId": "hx-结构",
+    "familyName": "结构",
+    "questionIds": [
+     "GK2026-HX-08"
+    ],
+    "questionNums": [
+     8
+    ],
+    "knowledge": "分子结构与性质（空间结构、杂化、键角、极性）",
+    "short": "结构·键角极性",
+    "toolName": "极性分析法",
+    "aliases": [
+     "分子结构与性质（空间结构、杂化、键角、极性）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "设问：说法错误的",
+     "四选项覆盖 VSEPR、空间结构、键角、极性",
+     "锁定 D：乙烯 vs 顺-1,2-二氯乙烯 的极性"
+    ],
+    "think": "先判题型与考法「结构·键角极性」，再选工具「极性分析法」",
+    "basis": "看正负电荷中心是否重合；顺式二氯乙烯两个 Cl 同侧，键偶极不抵消，为极性分子；检查：VSEPR 模型≠分子空间结构；键角看杂化+孤对+电负性；极性看正负电荷中心是否重合；工具：极性分析法",
+    "sentenceParts": {
+     "recognize": "看到「设问：说法错误的」，先想题目模型「结构·键角极性」。",
+     "judge": "发现「看正负电荷中心是否重合；顺式二氯乙烯两个 Cl 同侧，键偶极不抵消，为极性分子」，就选工具「极性分析法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞计数"
+    },
+    "logic": {
+     "signal": "设问：说法错误的",
+     "model": "结构·键角极性",
+     "tool": "极性分析法",
+     "criterion": "看正负电荷中心是否重合；顺式二氯乙烯两个 Cl 同侧，键偶极不抵消，为极性分子",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞计数",
+     "check": "VSEPR 模型≠分子空间结构；键角看杂化+孤对+电负性；极性看正负电荷中心是否重合。"
+    },
+    "steps": [
+     "A PCl₃：3 成键+1 孤对，三角锥；H₃O⁺：3 成键+1 孤对，三角锥，对",
+     "B O₃、SO₂ 中心均为 3 电子对含 1 孤对→VSEPR 平面三角形，分子 V 形，对",
+     "C F 电负性大于 Cl，S—F 成键电子对偏离 S 更远，斥力更小，∠F-S-F＜∠Cl-S-Cl，对",
+     "D 乙烯对称非极性；顺-1,2-二氯乙烯两个 Cl 同侧，正负电荷中心不重合，是极性分子，错",
+     "选 D"
+    ],
+    "answerForm": "选择 D",
+    "answerCheck": "VSEPR 模型≠分子空间结构；键角看杂化+孤对+电负性；极性看正负电荷中心是否重合。",
+    "pitfalls": [
+     "把 VSEPR 平面三角形当分子空间结构（忽略孤对）",
+     "键角只按杂化判断，不比较电负性",
+     "顺式二氯乙烯误判为非极性"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-08",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-09",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-09",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-09",
+    "name": "力致变色·断键",
+    "familyId": "hx-力致变色",
+    "familyName": "力致变色",
+    "questionIds": [
+     "GK2026-HX-09"
+    ],
+    "questionNums": [
+     9
+    ],
+    "knowledge": "有机化合物结构与性质（力致变色、四元环开环、酰胺键）",
+    "short": "力致变色·断键",
+    "toolName": "结构分析法",
+    "aliases": [
+     "有机化合物结构与性质（力致变色、四元环开环、酰胺键）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "读流程：I（四元环）—机械力→2 分子 II（含 C=C、酰胺）",
+     "设问：说法正确的",
+     "四查：断什么键、环上碳是否共面、是否平衡、酰胺能否水解"
+    ],
+    "think": "先判题型与考法「力致变色·断键」，再选工具「结构分析法」",
+    "basis": "从四元环开环和 II 的官能团出发，逐项检查 σ 键、sp³ 平面、平衡条件、酰胺水解；检查：环烷烃碳 sp³ 不共面；平衡要求同条件正逆同时进行；酰胺酸/碱均可水解；工具：结构分析法",
+    "sentenceParts": {
+     "recognize": "看到「读流程：I（四元环）—机械力→2 分子 II（含 C=C、酰胺）」，先想题目模型「力致变色·断键」。",
+     "judge": "发现「从四元环开环和 II 的官能团出发，逐项检查 σ 键、sp³ 平面、平衡条件、酰胺水解」，就选工具「结构分析法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "读流程：I（四元环）—机械力→2 分子 II（含 C=C、酰胺）",
+     "model": "力致变色·断键",
+     "tool": "结构分析法",
+     "criterion": "从四元环开环和 II 的官能团出发，逐项检查 σ 键、sp³ 平面、平衡条件、酰胺水解",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "环烷烃碳 sp³ 不共面；平衡要求同条件正逆同时进行；酰胺酸/碱均可水解。"
+    },
+    "steps": [
+     "A 四元环开环生成链状 II，断的是碳碳 σ 键，对",
+     "B 环丁烷碳为 sp³ 杂化，四元环碳原子不可能共面，错",
+     "C 正向靠机械力、逆向靠特定波长光，条件不同，不构成同一条件下的化学平衡，错",
+     "D II 含酰胺键，酸性条件下可水解为羧酸和铵盐，错",
+     "选 A"
+    ],
+    "answerForm": "选择 A",
+    "answerCheck": "环烷烃碳 sp³ 不共面；平衡要求同条件正逆同时进行；酰胺酸/碱均可水解。",
+    "pitfalls": [
+     "把不同条件驱动的正逆过程当可逆平衡",
+     "认为酰胺在酸性条件不水解",
+     "忽略四元环碳的 sp³ 杂化"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-09",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-10",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-10",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-10",
+    "name": "铜转化·试剂替代",
+    "familyId": "hx-铜转化",
+    "familyName": "铜转化",
+    "questionIds": [
+     "GK2026-HX-10"
+    ],
+    "questionNums": [
+     10
+    ],
+    "knowledge": "无机物转化（铜及其化合物、配合物、ds 区元素）",
+    "short": "铜转化·试剂替代",
+    "toolName": "终始态分析法",
+    "aliases": [
+     "无机物转化（铜及其化合物、配合物、ds 区元素）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "先定 M：ds 区 + 碱式碳酸盐 + 转化链 → Cu",
+     "设问：说法错误的",
+     "高风险项：NaOH 能否用过量浓氨水代替（会生成配离子）"
+    ],
+    "think": "先判题型与考法「铜转化·试剂替代」，再选工具「终始态分析法」",
+    "basis": "逐步看终态物种——加过量浓氨水最终得可溶 [Cu(NH₃)₄]²⁺，得不到 Cu(OH)₂ 沉淀；检查：Cu(OH)₂ 遇过量浓氨水溶解成[Cu(NH₃)₄]²⁺；新制 Cu(OH)₂ 氧化乙醛需碱性加热；工具：终始态分析法",
+    "sentenceParts": {
+     "recognize": "看到「先定 M：ds 区 + 碱式碳酸盐 + 转化链 → Cu」，先想题目模型「铜转化·试剂替代」。",
+     "judge": "发现「逐步看终态物种——加过量浓氨水最终得可溶 [Cu(NH₃)₄]²⁺，得不到 Cu(OH)₂ 沉淀」，就选工具「终始态分析法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "先定 M：ds 区 + 碱式碳酸盐 + 转化链 → Cu",
+     "model": "铜转化·试剂替代",
+     "tool": "终始态分析法",
+     "criterion": "逐步看终态物种——加过量浓氨水最终得可溶 [Cu(NH₃)₄]²⁺，得不到 Cu(OH)₂ 沉淀",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "Cu(OH)₂ 遇过量浓氨水溶解成[Cu(NH₃)₄]²⁺；新制 Cu(OH)₂ 氧化乙醛需碱性加热。"
+    },
+    "steps": [
+     "A Cu₂(OH)₂CO₃ 含 OH⁻、CO₃²⁻，可与强酸反应，对",
+     "B CuSO₄ 加过量浓氨水会生成可溶 [Cu(NH₃)₄]²⁺，不能得 Cu(OH)₂ 沉淀，错",
+     "C 新制 Cu(OH)₂ 弱氧化性，加热可氧化乙醛为 Cu₂O，对",
+     "D [Cu(NH₃)₂]⁺ 中 Cu 为 +1，有还原性，易被 O₂ 氧化为 +2，对",
+     "选 B"
+    ],
+    "answerForm": "选择 B",
+    "answerCheck": "Cu(OH)₂ 遇过量浓氨水溶解成[Cu(NH₃)₄]²⁺；新制 Cu(OH)₂ 氧化乙醛需碱性加热。",
+    "pitfalls": [
+     "忽略过量浓氨水会溶解 Cu(OH)₂ 形成配离子",
+     "混淆 Cu(OH)₂ 悬浊液与铜氨溶液",
+     "忘记 Cu(I) 易被氧气氧化"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-10",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-11",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-11",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-11",
+    "name": "催化机理·平衡",
+    "familyId": "hx-催化机理",
+    "familyName": "催化机理",
+    "questionIds": [
+     "GK2026-HX-11"
+    ],
+    "questionNums": [
+     11
+    ],
+    "knowledge": "化学平衡与催化剂（反应机理分析）",
+    "short": "催化机理·平衡",
+    "toolName": "催化分析法",
+    "aliases": [
+     "化学平衡与催化剂（反应机理分析）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "体系：N₂ + H₂O + CO 在 Au/α-MoC 催化下合成 NH₃",
+     "读图：过程 a 产 NH₃，过程 b CO*+O*→CO₂ 离开",
+     "设问：说法错误的；先盯“催化剂与平衡产率”"
+    ],
+    "think": "先判题型与考法「催化机理·平衡」，再选工具「催化分析法」",
+    "basis": "催化剂只改变活化能与速率，不改变平衡；过程 b 清除表面 O*，恢复活性位；检查：催化剂不改变 ΔH、K、平衡转化率；过程 b 的作用是除去表面 O*、恢复活性位；工具：催化分析法",
+    "sentenceParts": {
+     "recognize": "看到「体系：N₂ + H₂O + CO 在 Au/α-MoC 催化下合成 NH₃」，先想题目模型「催化机理·平衡」。",
+     "judge": "发现「催化剂只改变活化能与速率，不改变平衡；过程 b 清除表面 O*，恢复活性位」，就选工具「催化分析法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "体系：N₂ + H₂O + CO 在 Au/α-MoC 催化下合成 NH₃",
+     "model": "催化机理·平衡",
+     "tool": "催化分析法",
+     "criterion": "催化剂只改变活化能与速率，不改变平衡；过程 b 清除表面 O*，恢复活性位",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "催化剂不改变 ΔH、K、平衡转化率；过程 b 的作用是除去表面 O*、恢复活性位。"
+    },
+    "steps": [
+     "A 总反应：N₂+3H₂O+3CO→2NH₃+3CO₂，原子守恒，对",
+     "B 增大催化剂表面积只加快反应速率，不改变平衡，NH₃ 平衡产率不变，错",
+     "C 若反应放热或高温使催化剂失活，升温不一定有利，对",
+     "D 过程 b 中 CO*+O*→CO₂ 脱附，释放活性位，对",
+     "选 B"
+    ],
+    "answerForm": "选择 B",
+    "answerCheck": "催化剂不改变 ΔH、K、平衡转化率；过程 b 的作用是除去表面 O*、恢复活性位。",
+    "pitfalls": [
+     "误认为催化剂能提高平衡产率",
+     "把过程 b 当作主反应产 NH₃",
+     "忽略高温可能使催化剂失活"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-11",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-12",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-12",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-12",
+    "name": "有机实验·产率",
+    "familyId": "hx-有机实验",
+    "familyName": "有机实验",
+    "questionIds": [
+     "GK2026-HX-12"
+    ],
+    "questionNums": [
+     12
+    ],
+    "knowledge": "有机实验（黄酮醇制备：装置、氛围、产率分析）",
+    "short": "有机实验·产率",
+    "toolName": "控制变量法",
+    "aliases": [
+     "有机实验（黄酮醇制备：装置、氛围、产率分析）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "路线：邻羟基苯乙酮+苯甲醛→I；I+H₂O₂/NaOH→II",
+     "关键数据：不分离 I 产率 74%；分离 I 后仅 20%",
+     "设问：说法正确的；对比数据是题眼"
+    ],
+    "think": "先判题型与考法「有机实验·产率」，再选工具「控制变量法」",
+    "basis": "对比“不分离 I”与“分离 I 后再反应”的产率，唯一大变化是甲醇被除去，说明甲醇影响显著；检查：冷凝水“下进上出”；N₂ 防氧化；产率差异要能对应到被除去的物质（甲醇）；工具：控制变量法",
+    "sentenceParts": {
+     "recognize": "看到「路线：邻羟基苯乙酮+苯甲醛→I；I+H₂O₂/NaOH→II」，先想题目模型「有机实验·产率」。",
+     "judge": "发现「对比“不分离 I”与“分离 I 后再反应”的产率，唯一大变化是甲醇被除去，说明甲醇影响显著」，就选工具「控制变量法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "路线：邻羟基苯乙酮+苯甲醛→I；I+H₂O₂/NaOH→II",
+     "model": "有机实验·产率",
+     "tool": "控制变量法",
+     "criterion": "对比“不分离 I”与“分离 I 后再反应”的产率，唯一大变化是甲醇被除去，说明甲醇影响显著",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "冷凝水“下进上出”；N₂ 防氧化；产率差异要能对应到被除去的物质（甲醇）。"
+    },
+    "steps": [
+     "A 球形冷凝水下进上出：1 为进水口、2 为出水口，错",
+     "B N₂ 主要防酚/醛被 O₂ 氧化；干燥管才防外界水蒸气，错",
+     "C 不分离 I 产率 74%，分离 I 后 20%，分离除去了甲醇→甲醇显著影响产率，对",
+     "D II 的羟基氧来自 H₂O₂，NaOH 只提供碱性环境，错",
+     "选 C"
+    ],
+    "answerForm": "选择 C",
+    "answerCheck": "冷凝水“下进上出”；N₂ 防氧化；产率差异要能对应到被除去的物质（甲醇）。",
+    "pitfalls": [
+     "冷凝水进出口记反",
+     "把 N₂ 作用只答成防水蒸气",
+     "看到 74%/20% 不比较、不找变量"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-12",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-13",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-13",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-13",
+    "name": "事实—结构配对",
+    "familyId": "hx-事实—结构配对",
+    "familyName": "事实—结构配对",
+    "questionIds": [
+     "GK2026-HX-13"
+    ],
+    "questionNums": [
+     13
+    ],
+    "knowledge": "物质结构与性质（事实与结构因素对应）",
+    "short": "事实—结构配对",
+    "toolName": "结构分析法",
+    "aliases": [
+     "物质结构与性质（事实与结构因素对应）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [],
+    "see": [
+     "设问：事实与结构因素“不相符”的",
+     "四组配对逐项查因果是否完整",
+     "高风险：氨基酸水溶性只归因于氨基，漏了羧基"
+    ],
+    "think": "先判题型与考法「事实—结构配对」，再选工具「结构分析法」",
+    "basis": "逐项检查结构因素与事实的因果是否完整对应；氨基酸是氨基+羧基两性共同决定水溶性；检查：配对题检查“事实—因素”是否一一因果；氨基酸两性：氨基碱性 + 羧基酸性；工具：结构分析法",
+    "sentenceParts": {
+     "recognize": "看到「设问：事实与结构因素“不相符”的」，先想题目模型「事实—结构配对」。",
+     "judge": "发现「逐项检查结构因素与事实的因果是否完整对应；氨基酸是氨基+羧基两性共同决定水溶性」，就选工具「结构分析法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "设问：事实与结构因素“不相符”的",
+     "model": "事实—结构配对",
+     "tool": "结构分析法",
+     "criterion": "逐项检查结构因素与事实的因果是否完整对应；氨基酸是氨基+羧基两性共同决定水溶性",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "配对题检查“事实—因素”是否一一因果；氨基酸两性：氨基碱性 + 羧基酸性。"
+    },
+    "steps": [
+     "A 氨基酸水溶性与 pH 有关，因含碱性氨基和酸性羧基，两者解离共同影响；只写氨基不完整，不相符",
+     "B NH₃ 分子间氢键→沸点较高、易液化，相符",
+     "C Fe³⁺ 高电荷、小半径→极化能力强、易水解，相符",
+     "D BF₄⁻ 半径大于 Cl⁻→离子晶体晶格能更小→熔点更低，相符",
+     "选 A"
+    ],
+    "answerForm": "选择 A",
+    "answerCheck": "配对题检查“事实—因素”是否一一因果；氨基酸两性：氨基碱性 + 羧基酸性。",
+    "pitfalls": [
+     "只看氨基漏羧基",
+     "忽略两性基团随 pH 解离对溶解性的共同影响",
+     "离子半径比较与晶格能关系记反"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-13",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-14",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-14",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-14",
+    "name": "电化学·质子膜",
+    "familyId": "hx-电化学",
+    "familyName": "电化学",
+    "questionIds": [
+     "GK2026-HX-14"
+    ],
+    "questionNums": [
+     14
+    ],
+    "knowledge": "电化学（光电化学还原硝酸根制铵、脉冲偏压）",
+    "short": "电化学·质子膜",
+    "toolName": "电子守恒法",
+    "aliases": [
+     "电化学（光电化学还原硝酸根制铵、脉冲偏压）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [
+     "CP-HX-03"
+    ],
+    "see": [
+     "装置：左室光电板 NO₃⁻→NH₄⁺；右室对电极 H₂O→O₂；中间质子交换膜",
+     "脉冲偏压：−0.2 V 还原，+1.0 V 正偏压",
+     "设问：说法错误的；质量变化题要同时算气体逸出和 H⁺ 迁移"
+    ],
+    "think": "先判题型与考法「电化学·质子膜」，再选工具「电子守恒法」",
+    "basis": "1 mol NH₄⁺ 转移 8 mol e⁻；右室生成 2 mol O₂ 且 8 mol H⁺ 迁出，故减 64+8=72 g；检查：右室质量减少=O₂ 逸出 64 g + H⁺ 迁出 8 g=72 g；电极反应与质子膜迁移方向一致；工具：电子守恒法",
+    "sentenceParts": {
+     "recognize": "看到「装置：左室光电板 NO₃⁻→NH₄⁺；右室对电极 H₂O→O₂；中间质子交换膜」，先想题目模型「电化学·质子膜」。",
+     "judge": "发现「1 mol NH₄⁺ 转移 8 mol e⁻；右室生成 2 mol O₂ 且 8 mol H⁺ 迁出，故减 64+8=72 g」，就选工具「电子守恒法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "装置：左室光电板 NO₃⁻→NH₄⁺；右室对电极 H₂O→O₂；中间质子交换膜",
+     "model": "电化学·质子膜",
+     "tool": "电子守恒法",
+     "criterion": "1 mol NH₄⁺ 转移 8 mol e⁻；右室生成 2 mol O₂ 且 8 mol H⁺ 迁出，故减 64+8=72 g",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "右室质量减少=O₂ 逸出 64 g + H⁺ 迁出 8 g=72 g；电极反应与质子膜迁移方向一致。"
+    },
+    "steps": [
+     "A −0.2 V 还原：NO₃⁻+8e⁻+10H⁺=NH₄⁺+3H₂O，对",
+     "B 18 g NH₄⁺=1 mol，转移 8 mol e⁻；右室 2H₂O−4e⁻=O₂↑+4H⁺，生成 2 mol O₂（64 g），同时 8 mol H⁺ 经质子膜进左室（8 g），右室减 72 g，错",
+     "C +1.0 V 时电极带正电，排斥 NH₄⁺ 清洁表面，对",
+     "D 脉冲偏压交替还原/排斥，刷新电极表面，提高效率，对",
+     "选 B"
+    ],
+    "answerForm": "选择 B",
+    "answerCheck": "右室质量减少=O₂ 逸出 64 g + H⁺ 迁出 8 g=72 g；电极反应与质子膜迁移方向一致。",
+    "pitfalls": [
+     "只算 O₂ 逸出 64 g，漏算 H⁺ 迁移 8 g",
+     "左右室电极反应搞反",
+     "NH₄⁺ 的摩尔质量 18 g/mol 算成其他值"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-14",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-15",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-15",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-15",
+    "name": "分布系数·守恒",
+    "familyId": "hx-分布系数",
+    "familyName": "分布系数",
+    "questionIds": [
+     "GK2026-HX-15"
+    ],
+    "questionNums": [
+     15
+    ],
+    "knowledge": "水溶液中的离子平衡（分布系数图、电离常数、物料守恒）",
+    "short": "分布系数·守恒",
+    "toolName": "物料守恒法",
+    "aliases": [
+     "水溶液中的离子平衡（分布系数图、电离常数、物料守恒）"
+    ],
+    "typeCardId": "QT-HX-CHOICE",
+    "compositeIds": [
+     "CP-HX-04"
+    ],
+    "see": [
+     "初始：Zn²⁺ 2.5×10⁻³ M，HL 5.0×10⁻³ M；δ(x)=c(x)/(5.0×10⁻³)",
+     "图：HL、Zn²⁺、ZnL₂ 三条曲线；b 点 pH=3.25、δ=0.50；lgK_a=−9.32，lg2.5=0.40",
+     "设问：说法错误的；D 项先用物料守恒消元"
+    ],
+    "think": "先判题型与考法「分布系数·守恒」，再选工具「物料守恒法」",
+    "basis": "总 L=HL+L⁻+2ZnL₂，总 Zn=Zn²⁺+ZnL₂；消元得 HL+L⁻=2Zn²⁺，再代入 c 点条件判断 D；检查：注意 δ 的分母是总配体 5.0×10⁻³；物料守恒中 ZnL₂ 含 2 个 L，必须乘 2；工具：物料守恒法",
+    "sentenceParts": {
+     "recognize": "看到「初始：Zn²⁺ 2.5×10⁻³ M，HL 5.0×10⁻³ M；δ(x)=c(x)/(5.0×10⁻³)」，先想题目模型「分布系数·守恒」。",
+     "judge": "发现「总 L=HL+L⁻+2ZnL₂，总 Zn=Zn²⁺+ZnL₂；消元得 HL+L⁻=2Zn²⁺，再代入 c 点条件判断 D」，就选工具「物料守恒法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞计数"
+    },
+    "logic": {
+     "signal": "初始：Zn²⁺ 2.5×10⁻³ M，HL 5.0×10⁻³ M；δ(x)=c(x)/(5.0×10⁻³)",
+     "model": "分布系数·守恒",
+     "tool": "物料守恒法",
+     "criterion": "总 L=HL+L⁻+2ZnL₂，总 Zn=Zn²⁺+ZnL₂；消元得 HL+L⁻=2Zn²⁺，再代入 c 点条件判断 D",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞计数",
+     "check": "注意 δ 的分母是总配体 5.0×10⁻³；物料守恒中 ZnL₂ 含 2 个 L，必须乘 2。"
+    },
+    "steps": [
+     "A 图上 pH=2.10 后 ZnL₂ 曲线离开横轴（δ>0），已有 ZnL₂ 生成，对",
+     "B pH=3.25：δ(HL)=0.50→c(HL)=2.5×10⁻³；生成 ZnL₂ 消耗等量 HL 的一半→c(ZnL₂)=1.25×10⁻³；c(L⁻)=K_a·c(HL)/c(H⁺)=2.5×10⁻⁹·⁰⁷，远小于 ZnL₂，故 HL>ZnL₂>L⁻，对",
+     "C pH=3.25 时图中 Zn²⁺ 与 ZnL₂ 浓度相等，K=1/c²(L⁻)，lgc(L⁻)=0.40−9.07=−8.67，lgK=17.34，对",
+     "D 物料守恒：c(HL)+c(L⁻)+2c(ZnL₂)=5.0×10⁻³；2[c(Zn²⁺)+c(ZnL₂)]=5.0×10⁻³；相减得 c(HL)+c(L⁻)=2c(Zn²⁺)；c 点 c(HL)=c(ZnL₂)→c(ZnL₂)+c(L⁻)=2c(Zn²⁺)，不是 c(ZnL₂)=2c(Zn²⁺)+c(L⁻)，错",
+     "选 D"
+    ],
+    "answerForm": "选择 D",
+    "answerCheck": "注意 δ 的分母是总配体 5.0×10⁻³；物料守恒中 ZnL₂ 含 2 个 L，必须乘 2。",
+    "pitfalls": [
+     "分布系数分母用错（用总 Zn 而非总 L）",
+     "物料守恒漏掉 ZnL₂ 的系数 2",
+     "K 表达式漏写 c²(L⁻)",
+     "把 c 点条件 c(HL)=c(ZnL₂) 直接代入而不消元"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-15",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-16",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-16",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-16",
+    "name": "化工流程·磷酸铁",
+    "familyId": "hx-化工流程",
+    "familyName": "化工流程",
+    "questionIds": [
+     "GK2026-HX-16"
+    ],
+    "questionNums": [
+     16
+    ],
+    "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）",
+    "short": "化工流程·磷酸铁",
+    "toolName": "终始态分析法",
+    "aliases": [
+     "化工流程（赤铁矿制备电池级磷酸铁）"
+    ],
+    "typeCardId": "QT-HX-INDUSTRY",
+    "compositeIds": [
+     "CP-HX-05"
+    ],
+    "see": [
+     "工艺：赤铁矿（Fe₂O₃ 含 Si/Al/Mg）→碳活化→HCl-H₃PO₄ 酸浸→H₂O₂ 氧化→氨水沉淀→煅烧 FePO₄",
+     "六问：价电子排布、速率原因、盐酸作用、离子方程式、Ksp 与滤液、杂质",
+     "凡流程题先写“每步进什么、出什么、去哪了”"
+    ],
+    "think": "先判题型与考法「化工流程·磷酸铁」，再选工具「终始态分析法」",
+    "basis": "按每步物质流向与终态写方程式、算 Ksp、判滤液成分和含铁杂质；检查：离子方程式查 Fe、Cl、H、O 守恒；Ksp 用 c³(OH⁻)；滤液含 NH₄Cl、MgCl₂、AlCl₃；Fe∶P>1 判 Fe 过量；工具：终始态分析法",
+    "sentenceParts": {
+     "recognize": "看到「工艺：赤铁矿（Fe₂O₃ 含 Si/Al/Mg）→碳活化→HCl-H₃PO₄ 酸浸→H₂O₂ 氧化→氨水沉淀→煅烧 FePO₄」，先想题目模型「化工流程·磷酸铁」。",
+     "judge": "发现「按每步物质流向与终态写方程式、算 Ksp、判滤液成分和含铁杂质」，就选工具「终始态分析法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：本题没有晶胞计算"
+    },
+    "logic": {
+     "signal": "工艺：赤铁矿（Fe₂O₃ 含 Si/Al/Mg）→碳活化→HCl-H₃PO₄ 酸浸→H₂O₂ 氧化→氨水沉淀→煅烧 FePO₄",
+     "model": "化工流程·磷酸铁",
+     "tool": "终始态分析法",
+     "criterion": "按每步物质流向与终态写方程式、算 Ksp、判滤液成分和含铁杂质",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：本题没有晶胞计算",
+     "check": "离子方程式查 Fe、Cl、H、O 守恒；Ksp 用 c³(OH⁻)；滤液含 NH₄Cl、MgCl₂、AlCl₃；Fe∶P>1 判 Fe 过量。"
+    },
+    "steps": [
+     "(1) Fe 26 号：价层电子排布 3d⁶4s²",
+     "(2) 晶格畸变→微裂纹/孔隙增多→固液接触面积增大→酸液更易渗入→浸出速率加快",
+     "(3) HCl：H⁺ 增强酸性促溶解；Cl⁻ 与 Fe³⁺ 形成 [FeCl₄]⁻ 促浸出；Cl⁻ 不引入杂质（任答两条）",
+     "(4) 2Fe²⁺+H₂O₂+8Cl⁻+2H⁺=2[FeCl₄]⁻+2H₂O",
+     "(5) pH=2→c(H⁺)=10⁻²、c(OH⁻)=10⁻¹²；c(Fe³⁺)≤Ksp/c³(OH⁻)=2.80×10⁻³ M；滤液主要 NH₄Cl、MgCl₂、AlCl₃",
+     "(6) 目标 FePO₄ 中 Fe∶P=1∶1；煅烧后 Fe∶P=1.02∶1，Fe 过量、杂质不含 P，含铁杂质为 Fe₂O₃",
+     "答完回查：电子排布、电荷守恒、滤液三种盐一个不少"
+    ],
+    "answerForm": "(1) 3d⁶4s²；(2) 产生微裂纹/孔隙，增大接触面积，加快浸出；(3) 提供 H⁺ 促溶解、Cl⁻ 形成 [FeCl₄]⁻ 促浸出、不引入杂质（任两条）；(4) 2Fe²⁺+H₂O₂+8Cl⁻+2H⁺=2[FeCl₄]⁻+2H₂O；(5) ①2.80×10⁻³ ②NH₄Cl、MgCl₂、AlCl₃；(6) Fe₂O₃",
+    "answerCheck": "离子方程式查 Fe、Cl、H、O 守恒；Ksp 用 c³(OH⁻)；滤液含 NH₄Cl、MgCl₂、AlCl₃；Fe∶P>1 判 Fe 过量。",
+    "pitfalls": [
+     "价层电子排布写成 4s²3d⁶或漏 3d⁶",
+     "pH=2 把 H⁺ 浓度当 OH⁻ 代入 Ksp",
+     "离子方程式漏配位 Cl⁻ 或 H⁺",
+     "滤液漏写 AlCl₃/MgCl₂",
+     "Fe∶P=1.02∶1 误判为缺铁"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-16",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-17",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-17",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-17",
+    "name": "有机合成·路线",
+    "familyId": "hx-有机合成",
+    "familyName": "有机合成",
+    "questionIds": [
+     "GK2026-HX-17"
+    ],
+    "questionNums": [
+     17
+    ],
+    "knowledge": "有机合成推断（某类激酶抑制剂的合成中间体 E）",
+    "short": "有机合成·路线",
+    "toolName": "逆合成推断法",
+    "aliases": [
+     "有机合成推断（某类激酶抑制剂的合成中间体 E）"
+    ],
+    "typeCardId": "QT-HX-ORGANIC",
+    "compositeIds": [
+     "CP-HX-06"
+    ],
+    "see": [
+     "路线 a：A→B→C（O₃/Me₂S）→D（NaBH₄）→E",
+     "路线 b：F+环氧氯丙烷→G→H→I→E；两路线产率对比",
+     "设问：官能团、反应类型、手性碳、质谱推结构、NaBH₄、方程式、路线优势"
+    ],
+    "think": "先判题型与考法「有机合成·路线」，再选工具「逆合成推断法」",
+    "basis": "从目标 E 倒推各步官能团变化；质谱差 2 锁定 =CH₂→C=O，路线优势用产率连乘比较；检查：手性碳 1 个；NaBH₄ 只还原酮羰基不还原酯基；路线 b 总产率 63%>11%；结构简式保留 —COOCH₃；工具：逆合成推断法",
+    "sentenceParts": {
+     "recognize": "看到「路线 a：A→B→C（O₃/Me₂S）→D（NaBH₄）→E」，先想题目模型「有机合成·路线」。",
+     "judge": "发现「从目标 E 倒推各步官能团变化；质谱差 2 锁定 =CH₂→C=O，路线优势用产率连乘比较」，就选工具「逆合成推断法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "路线 a：A→B→C（O₃/Me₂S）→D（NaBH₄）→E",
+     "model": "有机合成·路线",
+     "tool": "逆合成推断法",
+     "criterion": "从目标 E 倒推各步官能团变化；质谱差 2 锁定 =CH₂→C=O，路线优势用产率连乘比较",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "手性碳 1 个；NaBH₄ 只还原酮羰基不还原酯基；路线 b 总产率 63%>11%；结构简式保留 —COOCH₃。"
+    },
+    "steps": [
+     "(1) —COOCH₃ 为酯基",
+     "(2) A 与卤代烃成 B：取代反应；B 中连 4 个不同基团的饱和碳 1 个",
+     "(3) B 质谱 195、C 197，差 2；环外 =CH₂ 臭氧化成 C=O，质量增加 16−14=2，C 为双环内酰胺酮",
+     "(4) NaBH₄ 温和还原酮羰基为羟基（不还原酯基）",
+     "(5) F 与环氧氯丙烷反应：N 上引入 —CH₂—CH(OH)—CH₂Cl，得 G",
+     "(6) G 与等物质的量碱→H，H+HCl 返 G；H 为 G 脱 HCl 成环结构，碱水解酯基、酸化得 I",
+     "(7) 路线 b：90%×70%=63%，远高于路线 a 的 11%，且步骤更少",
+     "答完检查：手性碳、化学方程式是否配平、路线优势要写产率或步骤"
+    ],
+    "answerForm": "(1) 酯基；(2) ①取代反应 ②1；(3) C 为 B 的环外 =CH₂ 断键成酮的双环内酰胺（见原图）；(4) 还原酮羰基为羟基；(5) F+环氧氯丙烷→G（N 连 —CH₂CH(OH)CH₂Cl）；(6) H 为 G 脱 HCl 形成的环状结构（原图）；(7) 总产率更高/步骤更短",
+    "answerCheck": "手性碳 1 个；NaBH₄ 只还原酮羰基不还原酯基；路线 b 总产率 63%>11%；结构简式保留 —COOCH₃。",
+    "pitfalls": [
+     "手性碳漏数或把非手性碳算入",
+     "NaBH₄ 误写为还原酯基",
+     "质谱差 2 不会反推 =CH₂→C=O",
+     "路线优势只写“环保”不写产率/步骤"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-17",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-18",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-18",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-18",
+    "name": "制备实验·产率",
+    "familyId": "hx-制备实验",
+    "familyName": "制备实验",
+    "questionIds": [
+     "GK2026-HX-18"
+    ],
+    "questionNums": [
+     18
+    ],
+    "knowledge": "实验制备（无水三氟甲磺酸镁的制备与产率计算）",
+    "short": "制备实验·产率",
+    "toolName": "分离模型法",
+    "aliases": [
+     "实验制备（无水三氟甲磺酸镁的制备与产率计算）"
+    ],
+    "typeCardId": "QT-HX-EXPLAB",
+    "compositeIds": [
+     "CP-HX-07"
+    ],
+    "see": [
+     "制备：MgCl₂ + CF₃SO₃H → Mg(CF₃SO₃)₂；Mr 产物 322，MgCl₂ 取 0.02 mol，酸 0.113 mol（过量）",
+     "装置链：A 反应瓶→B 浓 H₂SO₄→C 蒸馏水吸收尾气；乙醚析出，氯仿煮沸提纯",
+     "六问：仪器名、现象、沉淀、方程式、防过热、煮沸目的、产率"
+    ],
+    "think": "先判题型与考法「制备实验·产率」，再选工具「分离模型法」",
+    "basis": "按气体流向、尾气吸收、析出与煮沸提纯的分离链路逐问作答；产率按限量试剂 MgCl₂ 算；检查：产率用限量 MgCl₂ 0.02 mol 算理论 6.44 g；HCl 尾气用蒸馏水吸收，AgCl 不溶于硝酸；工具：分离模型法",
+    "sentenceParts": {
+     "recognize": "看到「制备：MgCl₂ + CF₃SO₃H → Mg(CF₃SO₃)₂；Mr 产物 322，MgCl₂ 取 0.02 mol，酸 0.113 mol（过量）」，先想题目模型「制备实验·产率」。",
+     "judge": "发现「按气体流向、尾气吸收、析出与煮沸提纯的分离链路逐问作答；产率按限量试剂 MgCl₂ 算」，就选工具「分离模型法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "制备：MgCl₂ + CF₃SO₃H → Mg(CF₃SO₃)₂；Mr 产物 322，MgCl₂ 取 0.02 mol，酸 0.113 mol（过量）",
+     "model": "制备实验·产率",
+     "tool": "分离模型法",
+     "criterion": "按气体流向、尾气吸收、析出与煮沸提纯的分离链路逐问作答；产率按限量试剂 MgCl₂ 算",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "产率用限量 MgCl₂ 0.02 mol 算理论 6.44 g；HCl 尾气用蒸馏水吸收，AgCl 不溶于硝酸。"
+    },
+    "steps": [
+     "(1) 仪器 a：恒压滴液漏斗（恒压分液漏斗）",
+     "(2) A 中生成 HCl，经 B 时气泡增多；C 吸收 HCl，加 HNO₃ 酸化 AgNO₃ 生成 AgCl 白色沉淀",
+     "(3) MgCl₂+2CF₃SO₃H→Mg(CF₃SO₃)₂+2HCl↑（60℃）",
+     "(4) 乙醚与酸混放热：冰水浴冷却/缓慢滴加/不断搅拌（任一条）",
+     "(5) 煮沸使乙醚合盐杂质分解、乙醚挥发除去，CF₃SO₃H 溶于氯仿",
+     "(6) MgCl₂ 0.02 mol 限量→理论产物 0.02×322=6.44 g；产率=5.8/6.44×100%≈90.1%",
+     "回查：产率用限量试剂，不是过量酸"
+    ],
+    "answerForm": "(1) 恒压滴液漏斗；(2) ①气泡增多 ②AgCl；(3) MgCl₂+2CF₃SO₃H→Mg(CF₃SO₃)₂+2HCl↑；(4) 冰水浴/缓慢滴加/搅拌；(5) 杂质分解、乙醚挥发除去、酸溶于氯仿；(6) 90.1",
+    "answerCheck": "产率用限量 MgCl₂ 0.02 mol 算理论 6.44 g；HCl 尾气用蒸馏水吸收，AgCl 不溶于硝酸。",
+    "pitfalls": [
+     "B 现象写成褪色或沉淀",
+     "沉淀写 Ag₂CO₃ 或 Ag₂O",
+     "产率按过量 CF₃SO₃H 计算",
+     "煮沸目的只写“除乙醚”，漏“杂质分解、酸溶于氯仿”"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-18",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-HX-19",
+   "layer": "M",
+   "subject": "化学",
+   "card": {
+    "id": "MD-HX-19",
+    "subject": "化学",
+    "subjectCode": "HX",
+    "modelKey": "hx-model-19",
+    "name": "反应热·球磨平衡",
+    "familyId": "hx-反应热",
+    "familyName": "反应热",
+    "questionIds": [
+     "GK2026-HX-19"
+    ],
+    "questionNums": [
+     19
+    ],
+    "knowledge": "反应热与化学平衡（球磨反应制高纯度氢气）",
+    "short": "反应热·球磨平衡",
+    "toolName": "三段式法",
+    "aliases": [
+     "反应热与化学平衡（球磨反应制高纯度氢气）"
+    ],
+    "typeCardId": "QT-HX-PRINCIPLE",
+    "compositeIds": [
+     "CP-HX-08"
+    ],
+    "see": [
+     "体系：NH₃ + Si 球磨制 H₂；给反应 I 目标、反应 II/III 热化学",
+     "四问：盖斯定律+熵、转速优势、速率与 Qc、活化能与优点",
+     "单位陷阱：V mL、mmol，平均速率单位 mmol/(mL·min)；Qc 只计气体"
+    ],
+    "think": "先判题型与考法「反应热·球磨平衡」，再选工具「三段式法」",
+    "basis": "按 4NH₃+3Si=6H₂+Si₃N₄ 做物质的量三段变化，再算速率与 Qc；ΔH 用盖斯定律另算；检查：盖斯定律系数 2 倍；Qc 只写气体分压/浓度项；H₂ 24 mmol、余 NH₃ 4 mmol；平均速率 24/(12V)=2/V；工具：三段式法",
+    "sentenceParts": {
+     "recognize": "看到「体系：NH₃ + Si 球磨制 H₂；给反应 I 目标、反应 II/III 热化学」，先想题目模型「反应热·球磨平衡」。",
+     "judge": "发现「按 4NH₃+3Si=6H₂+Si₃N₄ 做物质的量三段变化，再算速率与 Qc；ΔH 用盖斯定律另算」，就选工具「三段式法」。",
+     "exclude": "若第一反应是「均摊法」，就不是本题工具：没有晶胞"
+    },
+    "logic": {
+     "signal": "体系：NH₃ + Si 球磨制 H₂；给反应 I 目标、反应 II/III 热化学",
+     "model": "反应热·球磨平衡",
+     "tool": "三段式法",
+     "criterion": "按 4NH₃+3Si=6H₂+Si₃N₄ 做物质的量三段变化，再算速率与 Qc；ΔH 用盖斯定律另算",
+     "boundary": "若第一反应是「均摊法」，就不是本题工具：没有晶胞",
+     "check": "盖斯定律系数 2 倍；Qc 只写气体分压/浓度项；H₂ 24 mmol、余 NH₃ 4 mmol；平均速率 24/(12V)=2/V。"
+    },
+    "steps": [
+     "(1) 反应 I=2×II+III：ΔH₁=2×92.0+(−743.6)=−559.6 kJ/mol；气体 4→6，熵增",
+     "(2)① 总转数 6500 固定：650 r/min 用时 10 min，400 r/min 用时 16.25 min；且 650 r/min 产量更高→时间短、产量高",
+     "(2)② NH₃ 反应 20×80%=16 mmol→H₂=16×6/4=24 mmol；v=24/(V×12)=2/V mmol/(mL·min)；余 NH₃=4 mmol；Qc=(24/V)^6/(4/V)^4",
+     "(3) 图 2：球磨过渡态能量更低→活化能降低；机械作用削弱/破坏反应物化学键，更易断键",
+     "(4) 产物只有 H₂ 一种气体，Si₃N₄ 为固体，固气易分离，直接得高纯 H₂",
+     "回查：Qc 不带固体 Si/Si₃N₄；平均速率单位与 V 对应"
+    ],
+    "answerForm": "(1) ①−559.6 ②熵增；(2) ①缩短反应时间且提高 H₂ 产量 ②2/V ③(24/V)^6/(4/V)^4；(3) ①降低 ②球磨机械作用削弱/破坏反应物化学键，易断键；(4) 产物只有一种气体，固气易分离，直接得高纯 H₂",
+    "answerCheck": "盖斯定律系数 2 倍；Qc 只写气体分压/浓度项；H₂ 24 mmol、余 NH₃ 4 mmol；平均速率 24/(12V)=2/V。",
+    "pitfalls": [
+     "盖斯定律漏乘反应 II 的系数 2 或符号写反",
+     "Qc 表达式把固体 Si/Si₃N₄ 写进去",
+     "转化率 80% 直接当 H₂ 产量",
+     "球磨降低活化能的原因答成“升温”或“催化剂”"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-HX-19",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "T-SW-01",
+  "subject": "生物",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "QT-SW-CHOICE",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：18 题×2 分=36 分，题号 1—18 与题库一致，陷阱对位。",
+      "fix": ""
+    },
+    {
+      "cardId": "QT-SW-EXPLAB",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：19/21/22 共48分，加20题16分=64，实验思路要素齐。",
+      "fix": ""
+    },
+    {
+      "cardId": "QT-SW-FILL",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：仅第 20 题 16 分按空给分，边界把实验设计改走实验题，正确。",
+      "fix": ""
+    }
+  ]
+}

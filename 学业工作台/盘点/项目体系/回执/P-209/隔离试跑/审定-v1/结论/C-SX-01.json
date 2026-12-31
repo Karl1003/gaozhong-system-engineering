@@ -1,0 +1,78 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "C-SX-01",
+ "reviewer": "数学真题审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "CP-SX-01",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：特殊角求值→集合元素→交集，接口为元素传递。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-02",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：最值1转恒成立 a≥gmax，再校验等号可取。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-03",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：总数约束→分组等差→奇偶排除，接口为组和。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-04",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：对称配对求总和，删点修正后除以63。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-05",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：块和2n→等比块比→按起点mod3分类。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-06",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：中位线证平行→建系定参→点面距，接口为 DE∥面。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-07",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：余弦定理求边→坐标化平行垂直→算 CE。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-08",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：停止事件→分布列→包含关系下条件概率。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-09",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：中心对称化面积→韦达消元→斜率夹角最值。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-SX-10",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：新定义 D→分段包含分类→反证构造。",
+   "fix": ""
+  }
+ ]
+}

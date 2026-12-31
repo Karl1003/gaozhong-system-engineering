@@ -1,0 +1,374 @@
+{
+ "schema": "p209/audit-batch/v1",
+ "batchId": "M-YY-04",
+ "layer": "M",
+ "layerName": "题目模型卡",
+ "subject": "英语",
+ "subjectCode": "YY",
+ "count": 5,
+ "rubric": {
+  "verdicts": [
+   "通过",
+   "需修改",
+   "退回"
+  ],
+  "issueCodes": {
+   "F1": "事实错误（答案/解析/公式/学科事实与官方或教材不符）",
+   "F2": "判据不成立（识别/判定/排除三句抓错考法或逻辑不成立）",
+   "F3": "边界或对比错（boundary 或近邻对比对象不成立、易混点引错）",
+   "F4": "工具选项错（四选一正确项不对，或错项反馈本身有错/无区分度）",
+   "F5": "模板化空洞（套话、无题面信息、机械拼接、占位、截断）",
+   "F6": "表述不清（学生读不懂、术语错、语句残缺、答非所问）",
+   "F7": "引用断链（题型/复合/考点/题号引用不存在或对不上）"
+  },
+  "rule": "通过＝判据成立且不误导学生；需修改＝方向对但依据/边界/例证/工具反馈需改；退回＝抓错考法或判据不成立。需修改/退回必须给 issues 与具体改法。"
+ },
+ "cards": [
+  {
+   "cardId": "MD-YY-63",
+   "layer": "M",
+   "subject": "英语",
+   "card": {
+    "id": "MD-YY-63",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "modelKey": "yy-model-63",
+    "name": "语法·定语从句",
+    "familyId": "yy-语法",
+    "familyName": "语法",
+    "questionIds": [
+     "GK2026-YY-63"
+    ],
+    "questionNums": [
+     63
+    ],
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·定语从句",
+    "toolName": "定语从句关系词法",
+    "aliases": [
+     "语法填空（说明文：中国农村集市“大集”）"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "see": [
+     "空 63：stands ___ serve steaming dumplings and hot noodle soup",
+     "先行词 stands 指物",
+     "从句缺主语，用 that/which"
+    ],
+    "think": "先判题型与考法「语法·定语从句」，再选工具「定语从句关系词法」",
+    "basis": "本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where；检查：是否指物且在从句作主语，不能填 where；工具：定语从句关系词法",
+    "sentenceParts": {
+     "recognize": "看到「空 63：stands ___ serve steaming dumplings and hot noodle soup」，先想题目模型「语法·定语从句」。",
+     "judge": "发现「本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where」，就选工具「定语从句关系词法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」"
+    },
+    "logic": {
+     "signal": "空 63：stands ___ serve steaming dumplings and hot noodle soup",
+     "model": "语法·定语从句",
+     "tool": "定语从句关系词法",
+     "criterion": "本题用「定语从句关系词法」。第一步：空 63：stands ___ serve steaming dumplings and hot noodle soup；再先行词 stands 指物。是否指物且在从句作主语，不能填 where",
+     "boundary": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「定语从句关系词法」",
+     "check": "是否指物且在从句作主语，不能填 where。"
+    },
+    "steps": [
+     "先行词 stands（摊位）指物",
+     "关系词在从句中作 serve 的主语",
+     "用 that 或 which",
+     "填 that/which"
+    ],
+    "answerForm": "填空：that / which（答案 that##which）",
+    "answerCheck": "是否指物且在从句作主语，不能填 where。",
+    "pitfalls": [
+     "填 where，忽略从句缺主语",
+     "填 who，误把先行词当人"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-YY-63",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-YY-64",
+   "layer": "M",
+   "subject": "英语",
+   "card": {
+    "id": "MD-YY-64",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "modelKey": "yy-model-64",
+    "name": "语法·非谓语",
+    "familyId": "yy-语法",
+    "familyName": "语法",
+    "questionIds": [
+     "GK2026-YY-64"
+    ],
+    "questionNums": [
+     64
+    ],
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·非谓语",
+    "toolName": "非谓语判断法",
+    "aliases": [
+     "语法填空（说明文：中国农村集市“大集”）"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "see": [
+     "空 64：Before ___ (head) home",
+     "before 后接动名词",
+     "they 与 head 是主动关系"
+    ],
+    "think": "先判题型与考法「语法·非谓语」，再选工具「非谓语判断法」",
+    "basis": "本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式；检查：是否 before + doing，且用主动形式；工具：非谓语判断法",
+    "sentenceParts": {
+     "recognize": "看到「空 64：Before ___ (head) home」，先想题目模型「语法·非谓语」。",
+     "judge": "发现「本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式」，就选工具「非谓语判断法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」"
+    },
+    "logic": {
+     "signal": "空 64：Before ___ (head) home",
+     "model": "语法·非谓语",
+     "tool": "非谓语判断法",
+     "criterion": "本题用「非谓语判断法」。第一步：空 64：Before ___ (head) home；再before 后接动名词。是否 before + doing，且用主动形式",
+     "boundary": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「非谓语判断法」",
+     "check": "是否 before + doing，且用主动形式。"
+    },
+    "steps": [
+     "before heading home＝回家前",
+     "介词后接动名词，主动式",
+     "填 heading"
+    ],
+    "answerForm": "填空：heading",
+    "answerCheck": "是否 before + doing，且用主动形式。",
+    "pitfalls": [
+     "填 headed 过去式",
+     "填 to head 不定式"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-YY-64",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-YY-65",
+   "layer": "M",
+   "subject": "英语",
+   "card": {
+    "id": "MD-YY-65",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "modelKey": "yy-model-65",
+    "name": "语法·比较级",
+    "familyId": "yy-语法",
+    "familyName": "语法",
+    "questionIds": [
+     "GK2026-YY-65"
+    ],
+    "questionNums": [
+     65
+    ],
+    "knowledge": "语法填空（说明文：中国农村集市“大集”）",
+    "short": "语法·比较级",
+    "toolName": "比较级判断法",
+    "aliases": [
+     "语法填空（说明文：中国农村集市“大集”）"
+    ],
+    "typeCardId": "QT-YY-GRAMMAR",
+    "compositeIds": [
+     "CP-YY-03"
+    ],
+    "see": [
+     "空 65：at prices significantly ___ (cheap) than those found in supermarkets",
+     "than 提示比较级",
+     "significantly 修饰比较级"
+    ],
+    "think": "先判题型与考法「语法·比较级」，再选工具「比较级判断法」",
+    "basis": "本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap；检查：是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap；工具：比较级判断法",
+    "sentenceParts": {
+     "recognize": "看到「空 65：at prices significantly ___ (cheap) than those found in supermarkets」，先想题目模型「语法·比较级」。",
+     "judge": "发现「本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap」，就选工具「比较级判断法」。",
+     "exclude": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」"
+    },
+    "logic": {
+     "signal": "空 65：at prices significantly ___ (cheap) than those found in supermarkets",
+     "model": "语法·比较级",
+     "tool": "比较级判断法",
+     "criterion": "本题用「比较级判断法」。第一步：空 65：at prices significantly ___ (cheap) than those found in supermarkets；再than 提示比较级。是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap",
+     "boundary": "若第一反应是「听力场景推断法」，就不是本题工具：「听力场景推断法」主要用于根据对话判断场景与身份，但本题是语法填空，要判断句子成分、时态语态与词形变化；先换「比较级判断法」",
+     "check": "是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap。"
+    },
+    "steps": [
+     "把集市价格与超市价格比较",
+     "cheap 的比较级 cheaper",
+     "填 cheaper"
+    ],
+    "answerForm": "填空：cheaper",
+    "answerCheck": "是否有 than 比较结构，且 cheap 用 cheaper 而非 more cheap。",
+    "pitfalls": [
+     "填 cheap 原级",
+     "填 more cheap，比较级形式错误"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-YY-65",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-YY-66",
+   "layer": "M",
+   "subject": "英语",
+   "card": {
+    "id": "MD-YY-66",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "modelKey": "yy-model-66",
+    "name": "作文·应用文排序",
+    "familyId": "yy-作文",
+    "familyName": "作文",
+    "questionIds": [
+     "GK2026-YY-66"
+    ],
+    "questionNums": [
+     66
+    ],
+    "knowledge": "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）",
+    "short": "作文·应用文排序",
+    "toolName": "应用文结构法",
+    "aliases": [
+     "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）"
+    ],
+    "typeCardId": "QT-YY-APPWRITE",
+    "compositeIds": [
+     "CP-YY-05"
+    ],
+    "see": [
+     "文体：英文报 Opinion 栏目投稿，标题 Ranking My College Life Essentials",
+     "任务：对 Study、Socialize、Sleep 按重要性排序并说明理由",
+     "80 词左右，建议三段：观点—理由—总结"
+    ],
+    "think": "先判题型与考法「作文·应用文排序」，再选工具「应用文结构法」",
+    "basis": "本题用「应用文结构法」。第一步：文体：英文报 Opinion 栏目投稿，标题 Ranking My College Life Essentials；再任务：对 Study、Socialize、Sleep 按重要性排序并说明理由。是否排序明确且理由与排序一一对应，词数约 80，标题与投稿格式正确，没有写成书信；检查：是否排序明确且理由与排序一一对应，词数约 80，标题与投稿格式正确，没有写成书信；工具：应用文结构法",
+    "sentenceParts": {
+     "recognize": "看到「文体：英文报 Opinion 栏目投稿，标题 Ranking My College Life Essentials」，先想题目模型「作文·应用文排序」。",
+     "judge": "发现「本题用「应用文结构法」。第一步：文体：英文报 Opinion 栏目投稿，标题 Ranking My College Life Essentials；再任务：对 Study、Socialize、Sleep 按重要性排序并说明理由。是否排序明确且理由与排序一一对应，词数约 80，标题与投稿格式正确，没有写成书信」，就选工具「应用文结构法」。",
+     "exclude": "若第一反应是「听力细节定位法」，就不是本题工具：「听力细节定位法」主要用于听录音定位具体信息，但本题是写作，要按写作任务要求组织内容、结构与理由；先换「应用文结构法」"
+    },
+    "logic": {
+     "signal": "文体：英文报 Opinion 栏目投稿，标题 Ranking My College Life Essentials",
+     "model": "作文·应用文排序",
+     "tool": "应用文结构法",
+     "criterion": "本题用「应用文结构法」。第一步：文体：英文报 Opinion 栏目投稿，标题 Ranking My College Life Essentials；再任务：对 Study、Socialize、Sleep 按重要性排序并说明理由。是否排序明确且理由与排序一一对应，词数约 80，标题与投稿格式正确，没有写成书信",
+     "boundary": "若第一反应是「听力细节定位法」，就不是本题工具：「听力细节定位法」主要用于听录音定位具体信息，但本题是写作，要按写作任务要求组织内容、结构与理由；先换「应用文结构法」",
+     "check": "是否排序明确且理由与排序一一对应，词数约 80，标题与投稿格式正确，没有写成书信。"
+    },
+    "steps": [
+     "开头明确排序：study first, sleep second, socialize third",
+     "理由：study 是大学核心平台；sleep 保障健康与精力；socialize 丰富生活但属补充",
+     "结尾可用 only by balancing… 收束",
+     "时态以一般现在时为主，第一人称，语域正式"
+    ],
+    "answerForm": "提纲：①标题＋排序句；②study 理由；③sleep 理由；④socialize 让步；⑤总结（80 词左右）",
+    "answerCheck": "是否排序明确且理由与排序一一对应，词数约 80，标题与投稿格式正确，没有写成书信。",
+    "pitfalls": [
+     "只列三个词，不明确排序",
+     "把 socialize 排第三却花大半篇幅写社交，理由与排序矛盾",
+     "写成 Dear Editor 的书信格式"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-YY-66",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  },
+  {
+   "cardId": "MD-YY-67",
+   "layer": "M",
+   "subject": "英语",
+   "card": {
+    "id": "MD-YY-67",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "modelKey": "yy-model-67",
+    "name": "作文·读后续写",
+    "familyId": "yy-作文",
+    "familyName": "作文",
+    "questionIds": [
+     "GK2026-YY-67"
+    ],
+    "questionNums": [
+     67
+    ],
+    "knowledge": "写作（第二节：读后续写·暴风雪中被陌生人救助）",
+    "short": "作文·读后续写",
+    "toolName": "读后续写情节推断法",
+    "aliases": [
+     "写作（第二节：读后续写·暴风雪中被陌生人救助）"
+    ],
+    "typeCardId": "QT-YY-CONTINUATION",
+    "compositeIds": [
+     "CP-YY-06"
+    ],
+    "see": [
+     "读原文线索：12 月 23 日去 Toronto 会男友、暴风雪、车滑入沟、Daniel 与 Rachel 救助、咖啡馆",
+     "两段首句：①建议改乘火车；②三天后回来取车",
+     "续写要衔接首句并收束：团聚—取车—致谢—感悟"
+    ],
+    "think": "先判题型与考法「作文·读后续写」，再选工具「读后续写情节推断法」",
+    "basis": "本题用「读后续写情节推断法」。第一步：读原文线索：12 月 23 日去 Toronto 会男友、暴风雪、车滑入沟、Daniel 与 Rachel 救助、咖啡馆；再两段首句：①建议改乘火车；②三天后回来取车。是否与两段首句衔接，人物与线索（暴风雪/夫妇/咖啡馆/车）一致，时态过去，词数约 150，两段篇幅均衡；检查：是否与两段首句衔接，人物与线索（暴风雪/夫妇/咖啡馆/车）一致，时态过去，词数约 150，两段篇幅均衡；工具：读后续写情节推断法",
+    "sentenceParts": {
+     "recognize": "看到「读原文线索：12 月 23 日去 Toronto 会男友、暴风雪、车滑入沟、Daniel 与 Rachel 救助、咖啡馆」，先想题目模型「作文·读后续写」。",
+     "judge": "发现「本题用「读后续写情节推断法」。第一步：读原文线索：12 月 23 日去 Toronto 会男友、暴风雪、车滑入沟、Daniel 与 Rachel 救助、咖啡馆；再两段首句：①建议改乘火车；②三天后回来取车。是否与两段首句衔接，人物与线索（暴风雪/夫妇/咖啡馆/车）一致，时态过去，词数约 150，两段篇幅均衡」，就选工具「读后续写情节推断法」。",
+     "exclude": "若第一反应是「听力细节定位法」，就不是本题工具：「听力细节定位法」主要用于听录音定位具体信息，但本题是写作，要按写作任务要求组织内容、结构与理由；先换「读后续写情节推断法」"
+    },
+    "logic": {
+     "signal": "读原文线索：12 月 23 日去 Toronto 会男友、暴风雪、车滑入沟、Daniel 与 Rachel 救助、咖啡馆",
+     "model": "作文·读后续写",
+     "tool": "读后续写情节推断法",
+     "criterion": "本题用「读后续写情节推断法」。第一步：读原文线索：12 月 23 日去 Toronto 会男友、暴风雪、车滑入沟、Daniel 与 Rachel 救助、咖啡馆；再两段首句：①建议改乘火车；②三天后回来取车。是否与两段首句衔接，人物与线索（暴风雪/夫妇/咖啡馆/车）一致，时态过去，词数约 150，两段篇幅均衡",
+     "boundary": "若第一反应是「听力细节定位法」，就不是本题工具：「听力细节定位法」主要用于听录音定位具体信息，但本题是写作，要按写作任务要求组织内容、结构与理由；先换「读后续写情节推断法」",
+     "check": "是否与两段首句衔接，人物与线索（暴风雪/夫妇/咖啡馆/车）一致，时态过去，词数约 150，两段篇幅均衡。"
+    },
+    "steps": [
+     "第一段：接受建议→夫妇送站、协助买票→火车到 Toronto→男友拥抱、讲述经历",
+     "第二段：三天后返回→警察/拖车协助拉出车→登门致谢→感悟陌生人善意",
+     "语言：一般过去时，动作＋心理＋对话，两段约 150 词",
+     "结尾点题但不喊口号"
+    ],
+    "answerForm": "提纲：P1 接受建议—送站购票—顺利团聚；P2 返回取车—拖车协助—登门致谢—感悟",
+    "answerCheck": "是否与两段首句衔接，人物与线索（暴风雪/夫妇/咖啡馆/车）一致，时态过去，词数约 150，两段篇幅均衡。",
+    "pitfalls": [
+     "第一段直接到 Toronto，漏掉夫妇送站购票",
+     "第二段忘记“取车”或“致谢”",
+     "加入无关人物或超自然情节",
+     "时态混用一般现在时"
+    ],
+    "reviewStatus": "draft",
+    "source": {
+     "questionCardId": "GK2026-YY-67",
+     "sourceKind": "v19-question-card",
+     "sourceFile": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+     "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    }
+   }
+  }
+ ]
+}

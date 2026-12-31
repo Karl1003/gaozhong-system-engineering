@@ -1,0 +1,43 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "T-HX-01",
+ "reviewer": "化学全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "QT-HX-CHOICE",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：15道单选×3=45分，题号01—15，边界指16—19题。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-HX-INDUSTRY",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：第16题14分，六问与题库流程题答案对应。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-HX-ORGANIC",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：第17题14分，官能团/手性碳/质谱/路线评价对应。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-HX-EXPLAB",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：第18题13分，装置、AgCl、产率90.1%对应。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-HX-PRINCIPLE",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：第19题14分，ΔH、速率、Qc与能垒解释对应。",
+   "fix": ""
+  }
+ ]
+}

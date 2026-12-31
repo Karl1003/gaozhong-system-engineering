@@ -1,0 +1,58 @@
+{
+  "schema": "p209/audit-verdict/v1",
+  "batchId": "T-YW-01",
+  "subject": "语文",
+  "reviewer": "语文全层审定",
+  "reviewedAt": "2026-12-31",
+  "items": [
+    {
+      "cardId": "QT-YW-INFO",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：scope覆盖1—5题（3单选+2简答，19分），题号题型与卷面一致。",
+      "fix": ""
+    },
+    {
+      "cardId": "QT-YW-LIT",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：6—9题（2单选+2简答，20分），考点与小说文本相符。",
+      "fix": ""
+    },
+    {
+      "cardId": "QT-YW-CLASSICAL",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：10—14题含断句、实词、概述、翻译、论证（20分），断句写字母准确。",
+      "fix": ""
+    },
+    {
+      "cardId": "QT-YW-POETRY",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：15—16题（1单选+1简答，9分），比较求同题型定位正确。",
+      "fix": ""
+    },
+    {
+      "cardId": "QT-YW-DICTATION",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：第17题情境默写3小题6分，按空给分、错字不得分，与卷面一致。",
+      "fix": ""
+    },
+    {
+      "cardId": "QT-YW-LANGUAGE",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：18—21题（1单选+3简答，16分），四类语用任务覆盖准确。",
+      "fix": ""
+    },
+    {
+      "cardId": "QT-YW-ESSAY",
+      "verdict": "通过",
+      "issues": [],
+      "note": "锚点：第22题材料作文60分、不少于800字，scope与卷面一致。",
+      "fix": ""
+    }
+  ]
+}

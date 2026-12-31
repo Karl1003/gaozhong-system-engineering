@@ -1,0 +1,1320 @@
+{
+ "schema": "p209/audit-batch/v1",
+ "batchId": "Q-YY-04",
+ "layer": "Q",
+ "layerName": "真题判断卡",
+ "subject": "英语",
+ "subjectCode": "YY",
+ "count": 13,
+ "rubric": {
+  "verdicts": [
+   "通过",
+   "需修改",
+   "退回"
+  ],
+  "issueCodes": {
+   "F1": "事实错误（答案/解析/公式/学科事实与官方或教材不符）",
+   "F2": "判据不成立（识别/判定/排除三句抓错考法或逻辑不成立）",
+   "F3": "边界或对比错（boundary 或近邻对比对象不成立、易混点引错）",
+   "F4": "工具选项错（四选一正确项不对，或错项反馈本身有错/无区分度）",
+   "F5": "模板化空洞（套话、无题面信息、机械拼接、占位、截断）",
+   "F6": "表述不清（学生读不懂、术语错、语句残缺、答非所问）",
+   "F7": "引用断链（题型/复合/考点/题号引用不存在或对不上）"
+  },
+  "rule": "通过＝判据成立且不误导学生；需修改＝方向对但依据/边界/例证/工具反馈需改；退回＝抓错考法或判据不成立。需修改/退回必须给 issues 与具体改法。"
+ },
+ "cards": [
+  {
+   "cardId": "GK2026-YY-40",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-40",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 40,
+    "type": "填空题",
+    "section": "seven-five",
+    "sectionName": "七选五",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+    "short": "七选五·前后呼应",
+    "toolName": "前后呼应法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」"
+     },
+     {
+      "name": "前后呼应法",
+      "correct": true,
+      "feedback": "本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」"
+     }
+    ],
+    "see": [
+     "空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
+     "找选项含 privacy / information，与后文 protect visitors' information 呼应",
+     "B 项 visitor data collection raises privacy issues"
+    ],
+    "think": "先判题型与考法「七选五·前后呼应」，再选工具「前后呼应法」",
+    "basis": "本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；检查：是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；工具：前后呼应法",
+    "basisParts": {
+     "correctFeedback": "本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”",
+     "answerCheck": "是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”。",
+     "toolName": "前后呼应法"
+    },
+    "sentence": "看到「空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息」，先判题型「填空题·七选五」，锁定考法「七选五·前后呼应」。发现「本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”」，就选工具「前后呼应法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」",
+    "sentenceParts": {
+     "recognize": "看到「空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息」，先判题型「填空题·七选五」，锁定考法「七选五·前后呼应」。",
+     "judge": "发现「本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”」，就选工具「前后呼应法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」"
+    },
+    "logic": {
+     "signal": "空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
+     "candidate": "七选五·前后呼应",
+     "tool": "前后呼应法",
+     "criterion": "本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”",
+     "check": "是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”。"
+    },
+    "steps": [
+     "本段讲 AI 伦理挑战",
+     "B 项“访客数据收集引发隐私问题”承接前文",
+     "后文 Strict policies should be established to protect visitors' information 直接承接",
+     "选 B"
+    ],
+    "answerForm": "选择 B",
+    "answerCheck": "是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”。",
+    "pitfalls": [
+     "选 E 学习空间，与伦理无关",
+     "选 G 图像识别，与隐私无关"
+    ],
+    "typeCardId": "QT-YY-SEVENFIVE",
+    "compositeIds": [
+     "CP-YY-01"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-41",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-41",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 41,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·名词辨析",
+    "toolName": "上下文复现法",
+    "toolChoices": [
+     {
+      "name": "上下文复现法",
+      "correct": true,
+      "feedback": "本题用「上下文复现法」。第一步：空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania；再下文同学把 Ohio 当“a whole different world”。空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文复现法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文复现法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文复现法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文复现法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文复现法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文复现法」"
+     }
+    ],
+    "see": [
+     "空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania",
+     "下文同学把 Ohio 当“a whole different world”",
+     "选与“意识到”匹配的名词"
+    ],
+    "think": "先判题型与考法「完形·名词辨析」，再选工具「上下文复现法」",
+    "basis": "本题用「上下文复现法」。第一步：空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania；再下文同学把 Ohio 当“a whole different world”。空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应；检查：空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应；工具：上下文复现法",
+    "basisParts": {
+     "correctFeedback": "本题用「上下文复现法」。第一步：空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania；再下文同学把 Ohio 当“a whole different world”。空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应",
+     "answerCheck": "空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应。",
+     "toolName": "上下文复现法"
+    },
+    "sentence": "看到「空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania」，先判题型「单选题·完形填空」，锁定考法「完形·名词辨析」。发现「本题用「上下文复现法」。第一步：空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania；再下文同学把 Ohio 当“a whole different world”。空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应」，就选工具「上下文复现法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文复现法」",
+    "sentenceParts": {
+     "recognize": "看到「空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania」，先判题型「单选题·完形填空」，锁定考法「完形·名词辨析」。",
+     "judge": "发现「本题用「上下文复现法」。第一步：空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania；再下文同学把 Ohio 当“a whole different world”。空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应」，就选工具「上下文复现法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文复现法」"
+    },
+    "logic": {
+     "signal": "空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania",
+     "candidate": "完形·名词辨析",
+     "tool": "上下文复现法",
+     "criterion": "本题用「上下文复现法」。第一步：空 41：The ___ of how little people knew about Ohio came quickly after I went to school in central Pennsylvania；再下文同学把 Ohio 当“a whole different world”。空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应",
+     "check": "空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应。"
+    },
+    "steps": [
+     "去宾州中部上学后，我很快意识到同学对俄亥俄了解之少",
+     "后文一连串提问正是这一“认识”的由来",
+     "realization＝认识、领悟",
+     "选 C"
+    ],
+    "answerForm": "选择 C（realization）",
+    "answerCheck": "空后 of how little people knew 是否解释了“意识到”的内容，与后文同学提问对应。",
+    "pitfalls": [
+     "fantasy 幻想 / prejudice 偏见 / expectation 期待，均与后文“发现”不符",
+     "只看空格前文，忽略后文对 realization 的解释"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-42",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-42",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 42,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·副词逻辑",
+    "toolName": "逻辑强调法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「逻辑强调法」"
+     },
+     {
+      "name": "逻辑强调法",
+      "correct": true,
+      "feedback": "本题用「逻辑强调法」。第一步：空 42：Though I lived ___ three and a half hours away；再与后文“以为要坐飞机回家”形成反差。是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「逻辑强调法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「逻辑强调法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「逻辑强调法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「逻辑强调法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「逻辑强调法」"
+     }
+    ],
+    "see": [
+     "空 42：Though I lived ___ three and a half hours away",
+     "与后文“以为要坐飞机回家”形成反差",
+     "only 强调“仅仅”"
+    ],
+    "think": "先判题型与考法「完形·副词逻辑」，再选工具「逻辑强调法」",
+    "basis": "本题用「逻辑强调法」。第一步：空 42：Though I lived ___ three and a half hours away；再与后文“以为要坐飞机回家”形成反差。是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差；检查：是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差；工具：逻辑强调法",
+    "basisParts": {
+     "correctFeedback": "本题用「逻辑强调法」。第一步：空 42：Though I lived ___ three and a half hours away；再与后文“以为要坐飞机回家”形成反差。是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差",
+     "answerCheck": "是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差。",
+     "toolName": "逻辑强调法"
+    },
+    "sentence": "看到「空 42：Though I lived ___ three and a half hours away」，先判题型「单选题·完形填空」，锁定考法「完形·副词逻辑」。发现「本题用「逻辑强调法」。第一步：空 42：Though I lived ___ three and a half hours away；再与后文“以为要坐飞机回家”形成反差。是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差」，就选工具「逻辑强调法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「逻辑强调法」",
+    "sentenceParts": {
+     "recognize": "看到「空 42：Though I lived ___ three and a half hours away」，先判题型「单选题·完形填空」，锁定考法「完形·副词逻辑」。",
+     "judge": "发现「本题用「逻辑强调法」。第一步：空 42：Though I lived ___ three and a half hours away；再与后文“以为要坐飞机回家”形成反差。是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差」，就选工具「逻辑强调法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「逻辑强调法」"
+    },
+    "logic": {
+     "signal": "空 42：Though I lived ___ three and a half hours away",
+     "candidate": "完形·副词逻辑",
+     "tool": "逻辑强调法",
+     "criterion": "本题用「逻辑强调法」。第一步：空 42：Though I lived ___ three and a half hours away；再与后文“以为要坐飞机回家”形成反差。是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差",
+     "check": "是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差。"
+    },
+    "steps": [
+     "虽然我住的地方只有三个半小时车程",
+     "同学却觉得是另一个世界，甚至问要不要坐飞机",
+     "only 强调距离近",
+     "选 A"
+    ],
+    "answerForm": "选择 A（only）",
+    "answerCheck": "是否在 Though 转折中读出“仅三小时半”与“以为要坐飞机”的反差。",
+    "pitfalls": [
+     "even 甚至 / indeed 确实 / still 仍然，均不能表达“仅仅”",
+     "把三小时半当成“甚至远”选 even，忽略 Though 的反差"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-43",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-43",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 43,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·名词复现",
+    "toolName": "词汇复现法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词汇复现法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词汇复现法」"
+     },
+     {
+      "name": "词汇复现法",
+      "correct": true,
+      "feedback": "本题用「词汇复现法」。第一步：空 43：The ___ were never-ending；再上文同学连问 Do you have to fly home? Do you live on a farm?。是否用前文两个问句复现出 questions"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词汇复现法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词汇复现法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词汇复现法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词汇复现法」"
+     }
+    ],
+    "see": [
+     "空 43：The ___ were never-ending",
+     "上文同学连问 Do you have to fly home? Do you live on a farm?",
+     "questions 回指前文问句"
+    ],
+    "think": "先判题型与考法「完形·名词复现」，再选工具「词汇复现法」",
+    "basis": "本题用「词汇复现法」。第一步：空 43：The ___ were never-ending；再上文同学连问 Do you have to fly home? Do you live on a farm?。是否用前文两个问句复现出 questions；检查：是否用前文两个问句复现出 questions；工具：词汇复现法",
+    "basisParts": {
+     "correctFeedback": "本题用「词汇复现法」。第一步：空 43：The ___ were never-ending；再上文同学连问 Do you have to fly home? Do you live on a farm?。是否用前文两个问句复现出 questions",
+     "answerCheck": "是否用前文两个问句复现出 questions。",
+     "toolName": "词汇复现法"
+    },
+    "sentence": "看到「空 43：The ___ were never-ending」，先判题型「单选题·完形填空」，锁定考法「完形·名词复现」。发现「本题用「词汇复现法」。第一步：空 43：The ___ were never-ending；再上文同学连问 Do you have to fly home? Do you live on a farm?。是否用前文两个问句复现出 questions」，就选工具「词汇复现法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词汇复现法」",
+    "sentenceParts": {
+     "recognize": "看到「空 43：The ___ were never-ending」，先判题型「单选题·完形填空」，锁定考法「完形·名词复现」。",
+     "judge": "发现「本题用「词汇复现法」。第一步：空 43：The ___ were never-ending；再上文同学连问 Do you have to fly home? Do you live on a farm?。是否用前文两个问句复现出 questions」，就选工具「词汇复现法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词汇复现法」"
+    },
+    "logic": {
+     "signal": "空 43：The ___ were never-ending",
+     "candidate": "完形·名词复现",
+     "tool": "词汇复现法",
+     "criterion": "本题用「词汇复现法」。第一步：空 43：The ___ were never-ending；再上文同学连问 Do you have to fly home? Do you live on a farm?。是否用前文两个问句复现出 questions",
+     "check": "是否用前文两个问句复现出 questions。"
+    },
+    "steps": [
+     "前文全是同学提出的问题",
+     "questions were never-ending：问题没完没了",
+     "选 B"
+    ],
+    "answerForm": "选择 B（questions）",
+    "answerCheck": "是否用前文两个问句复现出 questions。",
+    "pitfalls": [
+     "tests / games / debates 均无前文依据",
+     "看到后面的 were 就选 tests，忽略问句复现"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-44",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-44",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 44,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·语境推断",
+    "toolName": "语境推断法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "语境推断法",
+      "correct": true,
+      "feedback": "本题用「语境推断法」。第一步：空 44：I was a ___ in their eyes；再后文 they thought of Ohio as a whole different world。是否由“另一个世界”推出“新奇、稀罕”的含义"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     }
+    ],
+    "see": [
+     "空 44：I was a ___ in their eyes",
+     "后文 they thought of Ohio as a whole different world",
+     "在同学眼中“我”是稀罕/新奇的人"
+    ],
+    "think": "先判题型与考法「完形·语境推断」，再选工具「语境推断法」",
+    "basis": "本题用「语境推断法」。第一步：空 44：I was a ___ in their eyes；再后文 they thought of Ohio as a whole different world。是否由“另一个世界”推出“新奇、稀罕”的含义；检查：是否由“另一个世界”推出“新奇、稀罕”的含义；工具：语境推断法",
+    "basisParts": {
+     "correctFeedback": "本题用「语境推断法」。第一步：空 44：I was a ___ in their eyes；再后文 they thought of Ohio as a whole different world。是否由“另一个世界”推出“新奇、稀罕”的含义",
+     "answerCheck": "是否由“另一个世界”推出“新奇、稀罕”的含义。",
+     "toolName": "语境推断法"
+    },
+    "sentence": "看到「空 44：I was a ___ in their eyes」，先判题型「单选题·完形填空」，锁定考法「完形·语境推断」。发现「本题用「语境推断法」。第一步：空 44：I was a ___ in their eyes；再后文 they thought of Ohio as a whole different world。是否由“另一个世界”推出“新奇、稀罕”的含义」，就选工具「语境推断法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」",
+    "sentenceParts": {
+     "recognize": "看到「空 44：I was a ___ in their eyes」，先判题型「单选题·完形填空」，锁定考法「完形·语境推断」。",
+     "judge": "发现「本题用「语境推断法」。第一步：空 44：I was a ___ in their eyes；再后文 they thought of Ohio as a whole different world。是否由“另一个世界”推出“新奇、稀罕”的含义」，就选工具「语境推断法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+    },
+    "logic": {
+     "signal": "空 44：I was a ___ in their eyes",
+     "candidate": "完形·语境推断",
+     "tool": "语境推断法",
+     "criterion": "本题用「语境推断法」。第一步：空 44：I was a ___ in their eyes；再后文 they thought of Ohio as a whole different world。是否由“另一个世界”推出“新奇、稀罕”的含义",
+     "check": "是否由“另一个世界”推出“新奇、稀罕”的含义。"
+    },
+    "steps": [
+     "我来自同学想象中的“另一个世界”",
+     "在他们眼里我是个 novelty：新奇的人/物",
+     "选 C"
+    ],
+    "answerForm": "选择 C（novelty）",
+    "answerCheck": "是否由“另一个世界”推出“新奇、稀罕”的含义。",
+    "pitfalls": [
+     "victim 受害者 / problem 问题，原文没有负面遭遇",
+     "把 novelty 只理解成“新颖性”，忽略此处指人"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-45",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-45",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 45,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·情感态度",
+    "toolName": "情感态度推断法",
+    "toolChoices": [
+     {
+      "name": "情感态度推断法",
+      "correct": true,
+      "feedback": "本题用「情感态度推断法」。第一步：空 45：more and more ___ for my small town roots；再for 搭配提示感激；后文讲小镇美好。是否与 for 搭配并符合全文积极情感走向"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「情感态度推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「情感态度推断法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「情感态度推断法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「情感态度推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「情感态度推断法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「情感态度推断法」"
+     }
+    ],
+    "see": [
+     "空 45：more and more ___ for my small town roots",
+     "for 搭配提示感激；后文讲小镇美好",
+     "thankful for 感激"
+    ],
+    "think": "先判题型与考法「完形·情感态度」，再选工具「情感态度推断法」",
+    "basis": "本题用「情感态度推断法」。第一步：空 45：more and more ___ for my small town roots；再for 搭配提示感激；后文讲小镇美好。是否与 for 搭配并符合全文积极情感走向；检查：是否与 for 搭配并符合全文积极情感走向；工具：情感态度推断法",
+    "basisParts": {
+     "correctFeedback": "本题用「情感态度推断法」。第一步：空 45：more and more ___ for my small town roots；再for 搭配提示感激；后文讲小镇美好。是否与 for 搭配并符合全文积极情感走向",
+     "answerCheck": "是否与 for 搭配并符合全文积极情感走向。",
+     "toolName": "情感态度推断法"
+    },
+    "sentence": "看到「空 45：more and more ___ for my small town roots」，先判题型「单选题·完形填空」，锁定考法「完形·情感态度」。发现「本题用「情感态度推断法」。第一步：空 45：more and more ___ for my small town roots；再for 搭配提示感激；后文讲小镇美好。是否与 for 搭配并符合全文积极情感走向」，就选工具「情感态度推断法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「情感态度推断法」",
+    "sentenceParts": {
+     "recognize": "看到「空 45：more and more ___ for my small town roots」，先判题型「单选题·完形填空」，锁定考法「完形·情感态度」。",
+     "judge": "发现「本题用「情感态度推断法」。第一步：空 45：more and more ___ for my small town roots；再for 搭配提示感激；后文讲小镇美好。是否与 for 搭配并符合全文积极情感走向」，就选工具「情感态度推断法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「情感态度推断法」"
+    },
+    "logic": {
+     "signal": "空 45：more and more ___ for my small town roots",
+     "candidate": "完形·情感态度",
+     "tool": "情感态度推断法",
+     "criterion": "本题用「情感态度推断法」。第一步：空 45：more and more ___ for my small town roots；再for 搭配提示感激；后文讲小镇美好。是否与 for 搭配并符合全文积极情感走向",
+     "check": "是否与 for 搭配并符合全文积极情感走向。"
+    },
+    "steps": [
+     "年龄增长，我越来越感激自己的小镇根脉",
+     "thankful for＝对……心存感激",
+     "选 A"
+    ],
+    "answerForm": "选择 A（thankful）",
+    "answerCheck": "是否与 for 搭配并符合全文积极情感走向。",
+    "pitfalls": [
+     "hopeful / suitable / reliable 都不与 thankful for 的感激语义相等",
+     "只按形容词词性选，不看 for 的固定搭配"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-46",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-46",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 46,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·动词搭配",
+    "toolName": "动词搭配法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词搭配法」"
+     },
+     {
+      "name": "动词搭配法",
+      "correct": true,
+      "feedback": "本题用「动词搭配法」。第一步：空 46：loved to ___ about how bored we were in the middle of nowhere；再complain about 抱怨。是否 about 后接 bored 的抱怨内容，语义通顺"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词搭配法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词搭配法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词搭配法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词搭配法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词搭配法」"
+     }
+    ],
+    "see": [
+     "空 46：loved to ___ about how bored we were in the middle of nowhere",
+     "complain about 抱怨",
+     "与过去觉得无聊对应"
+    ],
+    "think": "先判题型与考法「完形·动词搭配」，再选工具「动词搭配法」",
+    "basis": "本题用「动词搭配法」。第一步：空 46：loved to ___ about how bored we were in the middle of nowhere；再complain about 抱怨。是否 about 后接 bored 的抱怨内容，语义通顺；检查：是否 about 后接 bored 的抱怨内容，语义通顺；工具：动词搭配法",
+    "basisParts": {
+     "correctFeedback": "本题用「动词搭配法」。第一步：空 46：loved to ___ about how bored we were in the middle of nowhere；再complain about 抱怨。是否 about 后接 bored 的抱怨内容，语义通顺",
+     "answerCheck": "是否 about 后接 bored 的抱怨内容，语义通顺。",
+     "toolName": "动词搭配法"
+    },
+    "sentence": "看到「空 46：loved to ___ about how bored we were in the middle of nowhere」，先判题型「单选题·完形填空」，锁定考法「完形·动词搭配」。发现「本题用「动词搭配法」。第一步：空 46：loved to ___ about how bored we were in the middle of nowhere；再complain about 抱怨。是否 about 后接 bored 的抱怨内容，语义通顺」，就选工具「动词搭配法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词搭配法」",
+    "sentenceParts": {
+     "recognize": "看到「空 46：loved to ___ about how bored we were in the middle of nowhere」，先判题型「单选题·完形填空」，锁定考法「完形·动词搭配」。",
+     "judge": "发现「本题用「动词搭配法」。第一步：空 46：loved to ___ about how bored we were in the middle of nowhere；再complain about 抱怨。是否 about 后接 bored 的抱怨内容，语义通顺」，就选工具「动词搭配法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「动词搭配法」"
+    },
+    "logic": {
+     "signal": "空 46：loved to ___ about how bored we were in the middle of nowhere",
+     "candidate": "完形·动词搭配",
+     "tool": "动词搭配法",
+     "criterion": "本题用「动词搭配法」。第一步：空 46：loved to ___ about how bored we were in the middle of nowhere；再complain about 抱怨。是否 about 后接 bored 的抱怨内容，语义通顺",
+     "check": "是否 about 后接 bored 的抱怨内容，语义通顺。"
+    },
+    "steps": [
+     "我和朋友过去常抱怨身处荒僻之地有多无聊",
+     "complain about＝抱怨某事",
+     "选 D"
+    ],
+    "answerForm": "选择 D（complain）",
+    "answerCheck": "是否 about 后接 bored 的抱怨内容，语义通顺。",
+    "pitfalls": [
+     "dream about 梦见 / hear about 听说 / lie about 说谎，均不合“无聊”语境",
+     "把 complain 当不及物动词，漏掉 about"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-47",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-47",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 47,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·转折逻辑",
+    "toolName": "转折逻辑法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「转折逻辑法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「转折逻辑法」"
+     },
+     {
+      "name": "转折逻辑法",
+      "correct": true,
+      "feedback": "本题用「转折逻辑法」。第一步：空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇；再前后语义相反，选转折副词。是否前后语义相反；若填 therefore 会变成因果，逻辑不通"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「转折逻辑法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「转折逻辑法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「转折逻辑法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「转折逻辑法」"
+     }
+    ],
+    "see": [
+     "空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇",
+     "前后语义相反，选转折副词",
+     "however 位于分句间"
+    ],
+    "think": "先判题型与考法「完形·转折逻辑」，再选工具「转折逻辑法」",
+    "basis": "本题用「转折逻辑法」。第一步：空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇；再前后语义相反，选转折副词。是否前后语义相反；若填 therefore 会变成因果，逻辑不通；检查：是否前后语义相反；若填 therefore 会变成因果，逻辑不通；工具：转折逻辑法",
+    "basisParts": {
+     "correctFeedback": "本题用「转折逻辑法」。第一步：空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇；再前后语义相反，选转折副词。是否前后语义相反；若填 therefore 会变成因果，逻辑不通",
+     "answerCheck": "是否前后语义相反；若填 therefore 会变成因果，逻辑不通。",
+     "toolName": "转折逻辑法"
+    },
+    "sentence": "看到「空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇」，先判题型「单选题·完形填空」，锁定考法「完形·转折逻辑」。发现「本题用「转折逻辑法」。第一步：空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇；再前后语义相反，选转折副词。是否前后语义相反；若填 therefore 会变成因果，逻辑不通」，就选工具「转折逻辑法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「转折逻辑法」",
+    "sentenceParts": {
+     "recognize": "看到「空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇」，先判题型「单选题·完形填空」，锁定考法「完形·转折逻辑」。",
+     "judge": "发现「本题用「转折逻辑法」。第一步：空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇；再前后语义相反，选转折副词。是否前后语义相反；若填 therefore 会变成因果，逻辑不通」，就选工具「转折逻辑法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「转折逻辑法」"
+    },
+    "logic": {
+     "signal": "空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇",
+     "candidate": "完形·转折逻辑",
+     "tool": "转折逻辑法",
+     "criterion": "本题用「转折逻辑法」。第一步：空 47：过去常抱怨，___ 现在快读完大三却确信自己爱小镇；再前后语义相反，选转折副词。是否前后语义相反；若填 therefore 会变成因果，逻辑不通",
+     "check": "是否前后语义相反；若填 therefore 会变成因果，逻辑不通。"
+    },
+    "steps": [
+     "Sure 句承认过去爱抱怨",
+     "however 表转折，引出如今的反省和确信",
+     "选 B"
+    ],
+    "answerForm": "选择 B（however）",
+    "answerCheck": "是否前后语义相反；若填 therefore 会变成因果，逻辑不通。",
+    "pitfalls": [
+     "therefore 因果 / instead 替代 / otherwise 否则，均不合转折",
+     "看到 sure 就顺推因果，误选 therefore"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-48",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-48",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 48,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·语境推断",
+    "toolName": "语境推断法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "语境推断法",
+      "correct": true,
+      "feedback": "本题用「语境推断法」。第一步：空 48：it took ___ our small town to realize how much we actually loved it；再leaving 离开后才意识到爱。是否与后文“大学期间期待回乡探访”的时间线一致"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+     }
+    ],
+    "see": [
+     "空 48：it took ___ our small town to realize how much we actually loved it",
+     "leaving 离开后才意识到爱",
+     "与后文 college years、visits 呼应"
+    ],
+    "think": "先判题型与考法「完形·语境推断」，再选工具「语境推断法」",
+    "basis": "本题用「语境推断法」。第一步：空 48：it took ___ our small town to realize how much we actually loved it；再leaving 离开后才意识到爱。是否与后文“大学期间期待回乡探访”的时间线一致；检查：是否与后文“大学期间期待回乡探访”的时间线一致；工具：语境推断法",
+    "basisParts": {
+     "correctFeedback": "本题用「语境推断法」。第一步：空 48：it took ___ our small town to realize how much we actually loved it；再leaving 离开后才意识到爱。是否与后文“大学期间期待回乡探访”的时间线一致",
+     "answerCheck": "是否与后文“大学期间期待回乡探访”的时间线一致。",
+     "toolName": "语境推断法"
+    },
+    "sentence": "看到「空 48：it took ___ our small town to realize how much we actually loved it」，先判题型「单选题·完形填空」，锁定考法「完形·语境推断」。发现「本题用「语境推断法」。第一步：空 48：it took ___ our small town to realize how much we actually loved it；再leaving 离开后才意识到爱。是否与后文“大学期间期待回乡探访”的时间线一致」，就选工具「语境推断法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」",
+    "sentenceParts": {
+     "recognize": "看到「空 48：it took ___ our small town to realize how much we actually loved it」，先判题型「单选题·完形填空」，锁定考法「完形·语境推断」。",
+     "judge": "发现「本题用「语境推断法」。第一步：空 48：it took ___ our small town to realize how much we actually loved it；再leaving 离开后才意识到爱。是否与后文“大学期间期待回乡探访”的时间线一致」，就选工具「语境推断法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「语境推断法」"
+    },
+    "logic": {
+     "signal": "空 48：it took ___ our small town to realize how much we actually loved it",
+     "candidate": "完形·语境推断",
+     "tool": "语境推断法",
+     "criterion": "本题用「语境推断法」。第一步：空 48：it took ___ our small town to realize how much we actually loved it；再leaving 离开后才意识到爱。是否与后文“大学期间期待回乡探访”的时间线一致",
+     "check": "是否与后文“大学期间期待回乡探访”的时间线一致。"
+    },
+    "steps": [
+     "离开小镇去上大学后，才明白自己有多爱它",
+     "leaving our small town 是“意识到爱”的前提",
+     "选 C"
+    ],
+    "answerForm": "选择 C（leaving）",
+    "answerCheck": "是否与后文“大学期间期待回乡探访”的时间线一致。",
+    "pitfalls": [
+     "touring 游览 / changing 改变 / protecting 保护，均不合“离开后才懂珍惜”",
+     "按“保护小镇”的正面情绪选 protecting"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-49",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-49",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 49,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·词义辨析",
+    "toolName": "词义辨析法",
+    "toolChoices": [
+     {
+      "name": "词义辨析法",
+      "correct": true,
+      "feedback": "本题用「词义辨析法」。第一步：空 49：people ___ connecting to each other；再与 slow pace、邻居如家人对应。是否与后文“邻居是家庭的延伸”这种积极关系一致"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     }
+    ],
+    "see": [
+     "空 49：people ___ connecting to each other",
+     "与 slow pace、邻居如家人对应",
+     "value 珍视"
+    ],
+    "think": "先判题型与考法「完形·词义辨析」，再选工具「词义辨析法」",
+    "basis": "本题用「词义辨析法」。第一步：空 49：people ___ connecting to each other；再与 slow pace、邻居如家人对应。是否与后文“邻居是家庭的延伸”这种积极关系一致；检查：是否与后文“邻居是家庭的延伸”这种积极关系一致；工具：词义辨析法",
+    "basisParts": {
+     "correctFeedback": "本题用「词义辨析法」。第一步：空 49：people ___ connecting to each other；再与 slow pace、邻居如家人对应。是否与后文“邻居是家庭的延伸”这种积极关系一致",
+     "answerCheck": "是否与后文“邻居是家庭的延伸”这种积极关系一致。",
+     "toolName": "词义辨析法"
+    },
+    "sentence": "看到「空 49：people ___ connecting to each other」，先判题型「单选题·完形填空」，锁定考法「完形·词义辨析」。发现「本题用「词义辨析法」。第一步：空 49：people ___ connecting to each other；再与 slow pace、邻居如家人对应。是否与后文“邻居是家庭的延伸”这种积极关系一致」，就选工具「词义辨析法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」",
+    "sentenceParts": {
+     "recognize": "看到「空 49：people ___ connecting to each other」，先判题型「单选题·完形填空」，锁定考法「完形·词义辨析」。",
+     "judge": "发现「本题用「词义辨析法」。第一步：空 49：people ___ connecting to each other；再与 slow pace、邻居如家人对应。是否与后文“邻居是家庭的延伸”这种积极关系一致」，就选工具「词义辨析法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+    },
+    "logic": {
+     "signal": "空 49：people ___ connecting to each other",
+     "candidate": "完形·词义辨析",
+     "tool": "词义辨析法",
+     "criterion": "本题用「词义辨析法」。第一步：空 49：people ___ connecting to each other；再与 slow pace、邻居如家人对应。是否与后文“邻居是家庭的延伸”这种积极关系一致",
+     "check": "是否与后文“邻居是家庭的延伸”这种积极关系一致。"
+    },
+    "steps": [
+     "生活节奏慢，人们看重彼此之间的联结",
+     "value 作动词＝珍视",
+     "选 A"
+    ],
+    "answerForm": "选择 A（value）",
+    "answerCheck": "是否与后文“邻居是家庭的延伸”这种积极关系一致。",
+    "pitfalls": [
+     "admit 承认 / fear 害怕 / remember 记得，均不合积极关系语境",
+     "把 value 只当名词，不知道可作动词“珍视”"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-50",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-50",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 50,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·固定搭配",
+    "toolName": "固定搭配法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「固定搭配法」"
+     },
+     {
+      "name": "固定搭配法",
+      "correct": true,
+      "feedback": "本题用「固定搭配法」。第一步：空 50：they're truly an ___ of your family；再extension of family 家庭的延伸。是否 extension of 搭配成立且 an 与元音开头一致"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「固定搭配法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「固定搭配法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「固定搭配法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「固定搭配法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「固定搭配法」"
+     }
+    ],
+    "see": [
+     "空 50：they're truly an ___ of your family",
+     "extension of family 家庭的延伸",
+     "an 提示元音开头"
+    ],
+    "think": "先判题型与考法「完形·固定搭配」，再选工具「固定搭配法」",
+    "basis": "本题用「固定搭配法」。第一步：空 50：they're truly an ___ of your family；再extension of family 家庭的延伸。是否 extension of 搭配成立且 an 与元音开头一致；检查：是否 extension of 搭配成立且 an 与元音开头一致；工具：固定搭配法",
+    "basisParts": {
+     "correctFeedback": "本题用「固定搭配法」。第一步：空 50：they're truly an ___ of your family；再extension of family 家庭的延伸。是否 extension of 搭配成立且 an 与元音开头一致",
+     "answerCheck": "是否 extension of 搭配成立且 an 与元音开头一致。",
+     "toolName": "固定搭配法"
+    },
+    "sentence": "看到「空 50：they're truly an ___ of your family」，先判题型「单选题·完形填空」，锁定考法「完形·固定搭配」。发现「本题用「固定搭配法」。第一步：空 50：they're truly an ___ of your family；再extension of family 家庭的延伸。是否 extension of 搭配成立且 an 与元音开头一致」，就选工具「固定搭配法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「固定搭配法」",
+    "sentenceParts": {
+     "recognize": "看到「空 50：they're truly an ___ of your family」，先判题型「单选题·完形填空」，锁定考法「完形·固定搭配」。",
+     "judge": "发现「本题用「固定搭配法」。第一步：空 50：they're truly an ___ of your family；再extension of family 家庭的延伸。是否 extension of 搭配成立且 an 与元音开头一致」，就选工具「固定搭配法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「固定搭配法」"
+    },
+    "logic": {
+     "signal": "空 50：they're truly an ___ of your family",
+     "candidate": "完形·固定搭配",
+     "tool": "固定搭配法",
+     "criterion": "本题用「固定搭配法」。第一步：空 50：they're truly an ___ of your family；再extension of family 家庭的延伸。是否 extension of 搭配成立且 an 与元音开头一致",
+     "check": "是否 extension of 搭配成立且 an 与元音开头一致。"
+    },
+    "steps": [
+     "邻居不只是聊天对象",
+     "很多情况下他们是家庭的延伸",
+     "an extension of your family",
+     "选 D"
+    ],
+    "answerForm": "选择 D（extension）",
+    "answerCheck": "是否 extension of 搭配成立且 an 与元音开头一致。",
+    "pitfalls": [
+     "advantage / example / honor 均不能表达“家庭的延伸”",
+     "把 extension 只理解成“延长”，忽略“延伸成员”"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-51",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-51",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 51,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·上下文概括",
+    "toolName": "上下文概括法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文概括法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文概括法」"
+     },
+     {
+      "name": "上下文概括法",
+      "correct": true,
+      "feedback": "本题用「上下文概括法」。第一步：空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town；再this 回指上段生活节奏、邻里关系。this 是否回指上段整体生活方式，而非某一具体景物或程序"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文概括法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文概括法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文概括法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文概括法」"
+     }
+    ],
+    "see": [
+     "空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town",
+     "this 回指上段生活节奏、邻里关系",
+     "lifestyle 生活方式"
+    ],
+    "think": "先判题型与考法「完形·上下文概括」，再选工具「上下文概括法」",
+    "basis": "本题用「上下文概括法」。第一步：空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town；再this 回指上段生活节奏、邻里关系。this 是否回指上段整体生活方式，而非某一具体景物或程序；检查：this 是否回指上段整体生活方式，而非某一具体景物或程序；工具：上下文概括法",
+    "basisParts": {
+     "correctFeedback": "本题用「上下文概括法」。第一步：空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town；再this 回指上段生活节奏、邻里关系。this 是否回指上段整体生活方式，而非某一具体景物或程序",
+     "answerCheck": "this 是否回指上段整体生活方式，而非某一具体景物或程序。",
+     "toolName": "上下文概括法"
+    },
+    "sentence": "看到「空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town」，先判题型「单选题·完形填空」，锁定考法「完形·上下文概括」。发现「本题用「上下文概括法」。第一步：空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town；再this 回指上段生活节奏、邻里关系。this 是否回指上段整体生活方式，而非某一具体景物或程序」，就选工具「上下文概括法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文概括法」",
+    "sentenceParts": {
+     "recognize": "看到「空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town」，先判题型「单选题·完形填空」，锁定考法「完形·上下文概括」。",
+     "judge": "发现「本题用「上下文概括法」。第一步：空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town；再this 回指上段生活节奏、邻里关系。this 是否回指上段整体生活方式，而非某一具体景物或程序」，就选工具「上下文概括法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「上下文概括法」"
+    },
+    "logic": {
+     "signal": "空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town",
+     "candidate": "完形·上下文概括",
+     "tool": "上下文概括法",
+     "criterion": "本题用「上下文概括法」。第一步：空 51：Much of this ___ centers around being outside and knowing the ins and outs of the town；再this 回指上段生活节奏、邻里关系。this 是否回指上段整体生活方式，而非某一具体景物或程序",
+     "check": "this 是否回指上段整体生活方式，而非某一具体景物或程序。"
+    },
+    "steps": [
+     "上段讲慢节奏、邻里如家人",
+     "这种生活方式围绕户外活动与熟悉小镇展开",
+     "lifestyle 概括最全面",
+     "选 A"
+    ],
+    "answerForm": "选择 A（lifestyle）",
+    "answerCheck": "this 是否回指上段整体生活方式，而非某一具体景物或程序。",
+    "pitfalls": [
+     "landscape 风景 / procedure 程序 / personality 个性，均不能概括上文",
+     "被上一句的 outside 带偏选 landscape，忽略 this 概括全段"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-52",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-52",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 52,
+    "type": "单选题",
+    "section": "cloze",
+    "sectionName": "完形填空",
+    "maxScore": 1,
+    "knowledge": "完形填空（记叙文：离开小镇后重新认识故乡）",
+    "short": "完形·词义辨析",
+    "toolName": "词义辨析法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "词义辨析法",
+      "correct": true,
+      "feedback": "本题用「词义辨析法」。第一步：空 52：being present and mindful of your ___；再与 being outside、knowing the ins and outs of the town 并列。是否与“户外”“熟悉小镇角角落落”形成语义呼应"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     },
+     {
+      "name": "七选五衔接法",
+      "correct": false,
+      "feedback": "「七选五衔接法」主要用于看空格前后句的指代与逻辑，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+     }
+    ],
+    "see": [
+     "空 52：being present and mindful of your ___",
+     "与 being outside、knowing the ins and outs of the town 并列",
+     "surroundings 周围环境"
+    ],
+    "think": "先判题型与考法「完形·词义辨析」，再选工具「词义辨析法」",
+    "basis": "本题用「词义辨析法」。第一步：空 52：being present and mindful of your ___；再与 being outside、knowing the ins and outs of the town 并列。是否与“户外”“熟悉小镇角角落落”形成语义呼应；检查：是否与“户外”“熟悉小镇角角落落”形成语义呼应；工具：词义辨析法",
+    "basisParts": {
+     "correctFeedback": "本题用「词义辨析法」。第一步：空 52：being present and mindful of your ___；再与 being outside、knowing the ins and outs of the town 并列。是否与“户外”“熟悉小镇角角落落”形成语义呼应",
+     "answerCheck": "是否与“户外”“熟悉小镇角角落落”形成语义呼应。",
+     "toolName": "词义辨析法"
+    },
+    "sentence": "看到「空 52：being present and mindful of your ___」，先判题型「单选题·完形填空」，锁定考法「完形·词义辨析」。发现「本题用「词义辨析法」。第一步：空 52：being present and mindful of your ___；再与 being outside、knowing the ins and outs of the town 并列。是否与“户外”“熟悉小镇角角落落”形成语义呼应」，就选工具「词义辨析法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」",
+    "sentenceParts": {
+     "recognize": "看到「空 52：being present and mindful of your ___」，先判题型「单选题·完形填空」，锁定考法「完形·词义辨析」。",
+     "judge": "发现「本题用「词义辨析法」。第一步：空 52：being present and mindful of your ___；再与 being outside、knowing the ins and outs of the town 并列。是否与“户外”“熟悉小镇角角落落”形成语义呼应」，就选工具「词义辨析法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是完形填空，要结合上下文语义、复现和搭配补空；先换「词义辨析法」"
+    },
+    "logic": {
+     "signal": "空 52：being present and mindful of your ___",
+     "candidate": "完形·词义辨析",
+     "tool": "词义辨析法",
+     "criterion": "本题用「词义辨析法」。第一步：空 52：being present and mindful of your ___；再与 being outside、knowing the ins and outs of the town 并列。是否与“户外”“熟悉小镇角角落落”形成语义呼应",
+     "check": "是否与“户外”“熟悉小镇角角落落”形成语义呼应。"
+    },
+    "steps": [
+     "留心周围环境是小镇文化的重要部分",
+     "surroundings＝周边环境",
+     "选 B"
+    ],
+    "answerForm": "选择 B（surroundings）",
+    "answerCheck": "是否与“户外”“熟悉小镇角角落落”形成语义呼应。",
+    "pitfalls": [
+     "findings 发现 / belongings 财物 / greetings 问候，均不合“留心周边”",
+     "把 surroundings 与 belongings 形近混淆"
+    ],
+    "typeCardId": "QT-YY-CLOZE",
+    "compositeIds": [
+     "CP-YY-02"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "C-WL-01",
+ "reviewer": "物理全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "CP-WL-01",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：斜率→a→qE定E，等速→等Ek→等Ep，接口真实。题指WL-04。结构同构提示（不影响学生使用）：logic 缺 criterion、boundary 两键（机器预检 E_LOGIC×2，与五科不同构）；已核 v2-split 复合卡闸门（判断.mjs:286-288）不查此两键、界面（界面.mjs:500-509）不渲染 logic.criterion 且边界取顶层 boundary 兜底，学生端无空白。建议补 logic.criterion=“斜率给a，F=ma=qE定E；速度相等则Ek相等，仅电场力做功时Ep相等”，logic.boundary 复制顶层 boundary 原文。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-WL-02",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：最小v转最小h，圆弧消θ，均值不等式取等。题指WL-10。另：see 首条“问最小速率或最远/最近”把“最远/最近”列为信号，但本卡方法只解最小速率（sentenceParts.exclude 已排除无速率最值情形，学生端不渲染 see），建议后续把触发词收窄为“最小速率”，最远/最近另挂包络极值卡。结构同构提示：logic 缺 criterion、boundary 两键，学生端不读不阻（同 CP-WL-01 核查）；建议补 criterion=“v²=v₀²+2gh把最小速率转最小h；h²+x²=R²与抛体方程消θ得h(t)，均值不等式取等”，boundary 复制顶层原文。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-WL-03",
+   "verdict": "需修改",
+   "issues": ["F1"],
+   "note": "components、howCombine、order 与题 WL-14 答案均正确（v₀=√(25qEr/6m)、r₀=5r/4、B=√(8mE/3qr)、类斜抛x₀=−4r后对称得(0,−r)），接口 v₀→r₀→B→vx/vy→坐标为真实条件传递；但 basis 第一条写成“v₀²=2ays”，多出字母 s，公式量纲错误（components 内正确写为 v₀²=2ay），学生照抄会得到错误表达式。另 logic 缺 criterion、boundary 两键（机器预检 E_LOGIC×2），经核学生端不渲染 criterion、边界由顶层 boundary 兜底，不影响使用，仅需同构补键。",
+   "fix": "basis 第一条“v₀²=2ays”改为“v₀²=2ay（y=25r/12）”。并补 logic.criterion=“v₀²=2ay求加速末速；r₀+√(r₀²−r²)=2r求轨迹半径，qvB=mv²/r求B；出磁场速度分解进电场类斜抛，再由对称性定第二次出射点”，logic.boundary 复制顶层 boundary 原文（电场加速×有界磁场圆周×再次进入电场；无磁场或非圆周不走此卡）。"
+  },
+  {
+   "cardId": "CP-WL-04",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：碰后速度作斜面初速，按k分段比时间、临界取等。题指WL-15，三段不等式与官方答案一致。结构同构提示：logic 缺 criterion、boundary 两键，学生端不读不阻（同 CP-WL-01 核查）；建议补 criterion=“v甲=(1−k)v₀/(1+k)、v乙=2v₀/(1+k)，a=g/2；按k=1、k=3分界分段比较到斜面/往返/追上时间，临界取等号列不等式”，boundary 复制顶层原文。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-WL-05",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：变力冲量走BLq=mv₀，q=ΔΦ/3R，分段算Φ。题指WL-07。结构同构提示：logic 缺 criterion、boundary 两键，学生端不读不阻（同 CP-WL-01 核查）；建议补 criterion=“变力冲量用动量定理BLq=mv₀；q=ΔΦ/R总，分段磁场/面积算ΔΦ=3BL²+BL(x−L)”，boundary 复制顶层原文。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-WL-06",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：交流量→匝比求n₁，功率相加，有效值乘√2。题指WL-08。结构同构提示：logic 缺 criterion、boundary 两键，学生端不读不阻（同 CP-WL-01 核查）；建议补 criterion=“U有=Um/√2、f=ω/(2π)；n₃=1用U₁/U₃=n₁/n₃求n₁；P入=P₂+P₃，I有=P/U₁，I_m=√2I有”，boundary 复制顶层原文。",
+   "fix": ""
+  },
+  {
+   "cardId": "CP-WL-07",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "components、basis、interface 与题 WL-09 答案BD一致（机械能求端点速度、F_N∓mg=mv²/R、半圈同时定周期、非匀速不总共线）；但 think 括号“半圈时间相同≠任意时刻位置对称（只有端点等速时才对）”表述错误且费解：两球在同一时刻速率并不相等（t=0 分别为√2gR、√6gR，半圈后互换），“端点等速”不是连线过圆心的条件；任意时刻连线过圆心要求两球角速度全程相同，本题两球初始能量不同、速率随高度变化不同步，故不成立。另 logic 缺 criterion、boundary 两键（机器预检 E_LOGIC×2），经核学生端不渲染 criterion、边界由顶层 boundary 兜底，不影响使用，仅需同构补键。",
+   "fix": "think 改为：“圆环内光滑动能+势能守恒；向心力总是指向圆心；半圈用时相同只能推出周期相同；两球初始能量不同、速率随高度变化不同步，除端点外角位移不对应，连线不总过圆心——不能由端点位置对称外推到任意时刻。”并补 logic.criterion=“机械能守恒求端点速度；F_N∓mg=mv²/R求支持力；半圈同时只定周期，非匀速下角速度不同步故不总共线”，logic.boundary 复制顶层 boundary 原文（竖直光滑圆环内壁、机械能守恒+向心力；非光滑/非圆轨道不走此卡）。"
+  }
+ ]
+}

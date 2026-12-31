@@ -1,0 +1,64 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-SX-05",
+ "reviewer": "数学真题审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0335",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：平方造 sinαcosα，倍角与降幂互逆，开方需讨论。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0336",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：作差后配方/因式分解/通分判号；作商须为正。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0337",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：执果索因“要证只需证”，检验可逆性后反向成文。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0338",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：先写准结论否定（至少一个↔一个也没有），再推矛盾。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0339",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：实根看 Δ≥0；实数解是值、解集是集合。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0340",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：定根后按二次项系数符号与根大小画抛物线定解集。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0341",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：几何意义译距离范围；b≤0 先判空集或全实数。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0342",
+   "verdict": "需修改",
+   "issues": ["F1", "F2"],
+   "note": "①steps/criterion/boundary 仅写“a<1 时派生放大现象”，缺 0<a 前提：a 为边际消费倾向时现实取值是 0<a<1，此时投资乘数 1/(1−a)>1；若 a≤0 不存在放大，仅凭 a<1 推不出乘数效应（与 K-SX-01 的 0281 同一问题）。②howTested/recognize/signal 混入“可能涉及最佳出售时间一类的最优化设问”：该句源自教材同一建模活动《决定苹果的最佳出售时间点》的并列任务（一次函数最值），并非凯恩斯 C=C₀+aY 模型的考法，写在本卡识别信号里会让学生把出售时间优化套进乘数题。",
+   "fix": "howTested、sentenceParts.recognize、logic.signal 中“可能涉及最佳出售时间一类的最优化设问”替换为“（教材同一建模活动《决定苹果的最佳出售时间点》另含一次函数最值任务，与本模型的消费—收入关系不是同一设问，勿把出售时间优化套入乘数讨论）”。steps[1]、logic.criterion、basisParts.criterion/keyStep、think、sentenceParts.judge 中“由 a<1 的现实约束讨论乘数效应”统一改为“由 0<a<1（边际消费倾向的现实取值）讨论乘数效应：投资乘数 k=1/(1−a)>1；若 a≤0 则无放大效应，不能仅凭 a<1 谈乘数”。boundary、basisParts.boundary、contrasts[0].text 改为：“凯恩斯静态模型是整套关系式（Y=C+I、C=C₀+aY）的名称；乘数效应是其中 0<a<1 时投资变动引起收入倍数变动的派生现象（k=1/(1−a)），一个是模型、一个是现象。”"
+  }
+ ]
+}

@@ -1,0 +1,1320 @@
+{
+ "schema": "p209/audit-batch/v1",
+ "batchId": "Q-YY-03",
+ "layer": "Q",
+ "layerName": "真题判断卡",
+ "subject": "英语",
+ "subjectCode": "YY",
+ "count": 13,
+ "rubric": {
+  "verdicts": [
+   "通过",
+   "需修改",
+   "退回"
+  ],
+  "issueCodes": {
+   "F1": "事实错误（答案/解析/公式/学科事实与官方或教材不符）",
+   "F2": "判据不成立（识别/判定/排除三句抓错考法或逻辑不成立）",
+   "F3": "边界或对比错（boundary 或近邻对比对象不成立、易混点引错）",
+   "F4": "工具选项错（四选一正确项不对，或错项反馈本身有错/无区分度）",
+   "F5": "模板化空洞（套话、无题面信息、机械拼接、占位、截断）",
+   "F6": "表述不清（学生读不懂、术语错、语句残缺、答非所问）",
+   "F7": "引用断链（题型/复合/考点/题号引用不存在或对不上）"
+  },
+  "rule": "通过＝判据成立且不误导学生；需修改＝方向对但依据/边界/例证/工具反馈需改；退回＝抓错考法或判据不成立。需修改/退回必须给 issues 与具体改法。"
+ },
+ "cards": [
+  {
+   "cardId": "GK2026-YY-27",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-27",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 27,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）",
+    "short": "记叙文·主旨推断",
+    "toolName": "主旨概括法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     },
+     {
+      "name": "主旨概括法",
+      "correct": true,
+      "feedback": "本题用「主旨概括法」。第一步：问 What has the author come to realize about learning；再定位末段 not about…but… 的转折。是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     }
+    ],
+    "see": [
+     "问 What has the author come to realize about learning",
+     "定位末段 not about…but… 的转折",
+     "圈 wanting to know them、curiosity、appetite"
+    ],
+    "think": "先判题型与考法「记叙文·主旨推断」，再选工具「主旨概括法」",
+    "basis": "本题用「主旨概括法」。第一步：问 What has the author come to realize about learning；再定位末段 not about…but… 的转折。是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身；检查：是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身；工具：主旨概括法",
+    "basisParts": {
+     "correctFeedback": "本题用「主旨概括法」。第一步：问 What has the author come to realize about learning；再定位末段 not about…but… 的转折。是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身",
+     "answerCheck": "是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身。",
+     "toolName": "主旨概括法"
+    },
+    "sentence": "看到「问 What has the author come to realize about learning」，先判题型「单选题·阅读理解」，锁定考法「记叙文·主旨推断」。发现「本题用「主旨概括法」。第一步：问 What has the author come to realize about learning；再定位末段 not about…but… 的转折。是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身」，就选工具「主旨概括法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What has the author come to realize about learning」，先判题型「单选题·阅读理解」，锁定考法「记叙文·主旨推断」。",
+     "judge": "发现「本题用「主旨概括法」。第一步：问 What has the author come to realize about learning；再定位末段 not about…but… 的转折。是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身」，就选工具「主旨概括法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+    },
+    "logic": {
+     "signal": "问 What has the author come to realize about learning",
+     "candidate": "记叙文·主旨推断",
+     "tool": "主旨概括法",
+     "criterion": "本题用「主旨概括法」。第一步：问 What has the author come to realize about learning；再定位末段 not about…but… 的转折。是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身",
+     "check": "是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身。"
+    },
+    "steps": [
+     "末段说学习的关键不在词本身或怎么学",
+     "而在于想认识词的渴望、好奇心和胃口",
+     "即求知欲/动机最重要",
+     "选 B（Motivation is what really matters）"
+    ],
+    "answerForm": "选择 B（Motivation is what really matters）",
+    "answerCheck": "是否抓住 not…but… 的重心在 curiosity / appetite，而非工具本身。",
+    "pitfalls": [
+     "选 D（词典仍有用）只是文中局部，不是主旨",
+     "把 curiosity 误当 role models（C）"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [
+     "CP-YY-04"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-28",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-28",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 28,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+    "short": "说明文·因果细节",
+    "toolName": "因果链分析法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「因果链分析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「因果链分析法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「因果链分析法」"
+     },
+     {
+      "name": "因果链分析法",
+      "correct": true,
+      "feedback": "本题用「因果链分析法」。第一步：问 What does the new study imply regarding oaks and sweetgums；再定位 isoprene / ozone / respiratory problems。是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「因果链分析法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「因果链分析法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「因果链分析法」"
+     }
+    ],
+    "see": [
+     "问 What does the new study imply regarding oaks and sweetgums",
+     "定位 isoprene / ozone / respiratory problems",
+     "注意 indirectly：不是直接伤害，而是经臭氧间接危害"
+    ],
+    "think": "先判题型与考法「说明文·因果细节」，再选工具「因果链分析法」",
+    "basis": "本题用「因果链分析法」。第一步：问 What does the new study imply regarding oaks and sweetgums；再定位 isoprene / ozone / respiratory problems。是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly；检查：是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly；工具：因果链分析法",
+    "basisParts": {
+     "correctFeedback": "本题用「因果链分析法」。第一步：问 What does the new study imply regarding oaks and sweetgums；再定位 isoprene / ozone / respiratory problems。是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly",
+     "answerCheck": "是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly。",
+     "toolName": "因果链分析法"
+    },
+    "sentence": "看到「问 What does the new study imply regarding oaks and sweetgums」，先判题型「单选题·阅读理解」，锁定考法「说明文·因果细节」。发现「本题用「因果链分析法」。第一步：问 What does the new study imply regarding oaks and sweetgums；再定位 isoprene / ozone / respiratory problems。是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly」，就选工具「因果链分析法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「因果链分析法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What does the new study imply regarding oaks and sweetgums」，先判题型「单选题·阅读理解」，锁定考法「说明文·因果细节」。",
+     "judge": "发现「本题用「因果链分析法」。第一步：问 What does the new study imply regarding oaks and sweetgums；再定位 isoprene / ozone / respiratory problems。是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly」，就选工具「因果链分析法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「因果链分析法」"
+    },
+    "logic": {
+     "signal": "问 What does the new study imply regarding oaks and sweetgums",
+     "candidate": "说明文·因果细节",
+     "tool": "因果链分析法",
+     "criterion": "本题用「因果链分析法」。第一步：问 What does the new study imply regarding oaks and sweetgums；再定位 isoprene / ozone / respiratory problems。是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly",
+     "check": "是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly。"
+    },
+    "steps": [
+     "橡树与枫香树释放大量异戊二烯",
+     "异戊二烯与氮氧化物反应生成地面臭氧，臭氧是呼吸系统疾病主要诱因",
+     "所以这两种树间接危害人体健康",
+     "选 C"
+    ],
+    "answerForm": "选择 C（They harm people's health indirectly）",
+    "answerCheck": "是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly。",
+    "pitfalls": [
+     "只看到树木吸收碳就选 B",
+     "把间接影响误当直接影响树木生长（A）"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-29",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-29",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 29,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+    "short": "说明文·观点推断",
+    "toolName": "推理判断题",
+    "toolChoices": [
+     {
+      "name": "推理判断题",
+      "correct": true,
+      "feedback": "本题用「推理判断题」。第一步：问 Which may Commane suggest based on their study；再定位 Commane 的引语：继续同样树种模式、isoprene 与 ozone 上升、air quality 变差。是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     }
+    ],
+    "see": [
+     "问 Which may Commane suggest based on their study",
+     "定位 Commane 的引语：继续同样树种模式、isoprene 与 ozone 上升、air quality 变差",
+     "区分砍树、停种、换新栽树种"
+    ],
+    "think": "先判题型与考法「说明文·观点推断」，再选工具「推理判断题」",
+    "basis": "本题用「推理判断题」。第一步：问 Which may Commane suggest based on their study；再定位 Commane 的引语：继续同样树种模式、isoprene 与 ozone 上升、air quality 变差。是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”；检查：是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”；工具：推理判断题",
+    "basisParts": {
+     "correctFeedback": "本题用「推理判断题」。第一步：问 Which may Commane suggest based on their study；再定位 Commane 的引语：继续同样树种模式、isoprene 与 ozone 上升、air quality 变差。是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”",
+     "answerCheck": "是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”。",
+     "toolName": "推理判断题"
+    },
+    "sentence": "看到「问 Which may Commane suggest based on their study」，先判题型「单选题·阅读理解」，锁定考法「说明文·观点推断」。发现「本题用「推理判断题」。第一步：问 Which may Commane suggest based on their study；再定位 Commane 的引语：继续同样树种模式、isoprene 与 ozone 上升、air quality 变差。是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”」，就选工具「推理判断题」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」",
+    "sentenceParts": {
+     "recognize": "看到「问 Which may Commane suggest based on their study」，先判题型「单选题·阅读理解」，锁定考法「说明文·观点推断」。",
+     "judge": "发现「本题用「推理判断题」。第一步：问 Which may Commane suggest based on their study；再定位 Commane 的引语：继续同样树种模式、isoprene 与 ozone 上升、air quality 变差。是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”」，就选工具「推理判断题」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+    },
+    "logic": {
+     "signal": "问 Which may Commane suggest based on their study",
+     "candidate": "说明文·观点推断",
+     "tool": "推理判断题",
+     "criterion": "本题用「推理判断题」。第一步：问 Which may Commane suggest based on their study；再定位 Commane 的引语：继续同样树种模式、isoprene 与 ozone 上升、air quality 变差。是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”",
+     "check": "是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”。"
+    },
+    "steps": [
+     "Commane 说若新栽植沿用旧树种模式，未来异戊二烯与臭氧会明显上升",
+     "不谨慎会让空气质量更差",
+     "可推知她建议新栽植时更换树种",
+     "选 C"
+    ],
+    "answerForm": "选择 C（Changing the species of trees in new plantings）",
+    "answerCheck": "是否抓住 new plantings 与 species，而不是“砍树”或“停止种树”。",
+    "pitfalls": [
+     "过度推断选 stopping tree-planting（B）",
+     "把 change species 误读成 remove existing trees（D）"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [
+     "CP-YY-04"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-30",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-30",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 30,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+    "short": "说明文·词义猜测",
+    "toolName": "词义猜测法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「词义猜测法」"
+     },
+     {
+      "name": "词义猜测法",
+      "correct": true,
+      "feedback": "本题用「词义猜测法」。第一步：问 underlined phrase oblivious to 的含义；再回第 5 段看上下文：该部门此前研究已涉及异戊二烯，却说 didn't make a big deal of that。是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「词义猜测法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「词义猜测法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「词义猜测法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「词义猜测法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「词义猜测法」"
+     }
+    ],
+    "see": [
+     "问 underlined phrase oblivious to 的含义",
+     "回第 5 段看上下文：该部门此前研究已涉及异戊二烯，却说 didn't make a big deal of that",
+     "把词义候选放回句中，看“未察觉/未重视”是否通顺"
+    ],
+    "think": "先判题型与考法「说明文·词义猜测」，再选工具「词义猜测法」",
+    "basis": "本题用「词义猜测法」。第一步：问 underlined phrase oblivious to 的含义；再回第 5 段看上下文：该部门此前研究已涉及异戊二烯，却说 didn't make a big deal of that。是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜；检查：是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜；工具：词义猜测法",
+    "basisParts": {
+     "correctFeedback": "本题用「词义猜测法」。第一步：问 underlined phrase oblivious to 的含义；再回第 5 段看上下文：该部门此前研究已涉及异戊二烯，却说 didn't make a big deal of that。是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜",
+     "answerCheck": "是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜。",
+     "toolName": "词义猜测法"
+    },
+    "sentence": "看到「问 underlined phrase oblivious to 的含义」，先判题型「单选题·阅读理解」，锁定考法「说明文·词义猜测」。发现「本题用「词义猜测法」。第一步：问 underlined phrase oblivious to 的含义；再回第 5 段看上下文：该部门此前研究已涉及异戊二烯，却说 didn't make a big deal of that。是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜」，就选工具「词义猜测法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「词义猜测法」",
+    "sentenceParts": {
+     "recognize": "看到「问 underlined phrase oblivious to 的含义」，先判题型「单选题·阅读理解」，锁定考法「说明文·词义猜测」。",
+     "judge": "发现「本题用「词义猜测法」。第一步：问 underlined phrase oblivious to 的含义；再回第 5 段看上下文：该部门此前研究已涉及异戊二烯，却说 didn't make a big deal of that。是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜」，就选工具「词义猜测法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「词义猜测法」"
+    },
+    "logic": {
+     "signal": "问 underlined phrase oblivious to 的含义",
+     "candidate": "说明文·词义猜测",
+     "tool": "词义猜测法",
+     "criterion": "本题用「词义猜测法」。第一步：问 underlined phrase oblivious to 的含义；再回第 5 段看上下文：该部门此前研究已涉及异戊二烯，却说 didn't make a big deal of that。是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜",
+     "check": "是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜。"
+    },
+    "steps": [
+     "oblivious to 后接问题或风险类对象",
+     "语境在说对这一问题未注意、未当回事",
+     "四个选项中 Unaware of 表示“未察觉”，与语境最贴",
+     "Honest about / Related to / Optimistic about 均不合",
+     "选 B"
+    ],
+    "answerForm": "选择 B（Unaware of）",
+    "answerCheck": "是否用“代入原句＋上下文逻辑”验证词义，而不是按形近或常识猜。",
+    "pitfalls": [
+     "看到 optimistic 选 D",
+     "把 Related to 当成 oblivious to"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-31",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-31",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 31,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）",
+    "short": "说明文·观点推断",
+    "toolName": "推理判断题",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "推理判断题",
+      "correct": true,
+      "feedback": "本题用「推理判断题」。第一步：问 What would Auyeung probably advocate；再定位 Auyeung 引语：plant any trees…if we just rethink our car-centric lifestyle。是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+     }
+    ],
+    "see": [
+     "问 What would Auyeung probably advocate",
+     "定位 Auyeung 引语：plant any trees…if we just rethink our car-centric lifestyle",
+     "把 rethink car-centric lifestyle 转述为减少汽车使用"
+    ],
+    "think": "先判题型与考法「说明文·观点推断」，再选工具「推理判断题」",
+    "basis": "本题用「推理判断题」。第一步：问 What would Auyeung probably advocate；再定位 Auyeung 引语：plant any trees…if we just rethink our car-centric lifestyle。是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”；检查：是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”；工具：推理判断题",
+    "basisParts": {
+     "correctFeedback": "本题用「推理判断题」。第一步：问 What would Auyeung probably advocate；再定位 Auyeung 引语：plant any trees…if we just rethink our car-centric lifestyle。是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”",
+     "answerCheck": "是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”。",
+     "toolName": "推理判断题"
+    },
+    "sentence": "看到「问 What would Auyeung probably advocate」，先判题型「单选题·阅读理解」，锁定考法「说明文·观点推断」。发现「本题用「推理判断题」。第一步：问 What would Auyeung probably advocate；再定位 Auyeung 引语：plant any trees…if we just rethink our car-centric lifestyle。是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”」，就选工具「推理判断题」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」",
+    "sentenceParts": {
+     "recognize": "看到「问 What would Auyeung probably advocate」，先判题型「单选题·阅读理解」，锁定考法「说明文·观点推断」。",
+     "judge": "发现「本题用「推理判断题」。第一步：问 What would Auyeung probably advocate；再定位 Auyeung 引语：plant any trees…if we just rethink our car-centric lifestyle。是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”」，就选工具「推理判断题」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「推理判断题」"
+    },
+    "logic": {
+     "signal": "问 What would Auyeung probably advocate",
+     "candidate": "说明文·观点推断",
+     "tool": "推理判断题",
+     "criterion": "本题用「推理判断题」。第一步：问 What would Auyeung probably advocate；再定位 Auyeung 引语：plant any trees…if we just rethink our car-centric lifestyle。是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”",
+     "check": "是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”。"
+    },
+    "steps": [
+     "Auyeung 说只要反思以汽车为中心的生活方式，就可以想种什么树就种什么树",
+     "前提是改变 car-centric lifestyle",
+     "她最可能提倡减少日常汽车使用",
+     "选 A"
+    ],
+    "answerForm": "选择 A（Reducing car use in daily life）",
+    "answerCheck": "是否对应 car-centric lifestyle 的转述，而不是“多做研究”或“提供动物栖息地”。",
+    "pitfalls": [
+     "选 D 更多研究，原文无依据",
+     "只看到种树，忽略 if 条件从句"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [
+     "CP-YY-04"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-32",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-32",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 32,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+    "short": "实验·步骤定位",
+    "toolName": "细节比对法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "细节比对法",
+      "correct": true,
+      "feedback": "本题用「细节比对法」。第一步：问 What was the beauty group asked to do with the clay objects；再定位 beauty group 的实验步骤。是否对应 rate 的动作，而不是画轮廓、比价格或复制"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+     }
+    ],
+    "see": [
+     "问 What was the beauty group asked to do with the clay objects",
+     "定位 beauty group 的实验步骤",
+     "圈 actively consider and then rate the beauty of each object"
+    ],
+    "think": "先判题型与考法「实验·步骤定位」，再选工具「细节比对法」",
+    "basis": "本题用「细节比对法」。第一步：问 What was the beauty group asked to do with the clay objects；再定位 beauty group 的实验步骤。是否对应 rate 的动作，而不是画轮廓、比价格或复制；检查：是否对应 rate 的动作，而不是画轮廓、比价格或复制；工具：细节比对法",
+    "basisParts": {
+     "correctFeedback": "本题用「细节比对法」。第一步：问 What was the beauty group asked to do with the clay objects；再定位 beauty group 的实验步骤。是否对应 rate 的动作，而不是画轮廓、比价格或复制",
+     "answerCheck": "是否对应 rate 的动作，而不是画轮廓、比价格或复制。",
+     "toolName": "细节比对法"
+    },
+    "sentence": "看到「问 What was the beauty group asked to do with the clay objects」，先判题型「单选题·阅读理解」，锁定考法「实验·步骤定位」。发现「本题用「细节比对法」。第一步：问 What was the beauty group asked to do with the clay objects；再定位 beauty group 的实验步骤。是否对应 rate 的动作，而不是画轮廓、比价格或复制」，就选工具「细节比对法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」",
+    "sentenceParts": {
+     "recognize": "看到「问 What was the beauty group asked to do with the clay objects」，先判题型「单选题·阅读理解」，锁定考法「实验·步骤定位」。",
+     "judge": "发现「本题用「细节比对法」。第一步：问 What was the beauty group asked to do with the clay objects；再定位 beauty group 的实验步骤。是否对应 rate 的动作，而不是画轮廓、比价格或复制」，就选工具「细节比对法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「细节比对法」"
+    },
+    "logic": {
+     "signal": "问 What was the beauty group asked to do with the clay objects",
+     "candidate": "实验·步骤定位",
+     "tool": "细节比对法",
+     "criterion": "本题用「细节比对法」。第一步：问 What was the beauty group asked to do with the clay objects；再定位 beauty group 的实验步骤。是否对应 rate 的动作，而不是画轮廓、比价格或复制",
+     "check": "是否对应 rate 的动作，而不是画轮廓、比价格或复制。"
+    },
+    "steps": [
+     "美感组被要求主动考虑并评价每件作品的美感",
+     "rate 对应 give each piece a rating",
+     "选 B"
+    ],
+    "answerForm": "选择 B（Give each piece a rating）",
+    "answerCheck": "是否对应 rate 的动作，而不是画轮廓、比价格或复制。",
+    "pitfalls": [
+     "把 consider 误当 draw outlines（A）",
+     "看到 clay objects 就猜 make a copy（D）"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-33",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-33",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 33,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+    "short": "实验·数据比对",
+    "toolName": "数据比对法",
+    "toolChoices": [
+     {
+      "name": "数据比对法",
+      "correct": true,
+      "feedback": "本题用「数据比对法」。第一步：问 Which participants got the highest score on average；再找“组别×有无艺术爱好”四组数据。是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「数据比对法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「数据比对法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「数据比对法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「数据比对法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「数据比对法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「数据比对法」"
+     }
+    ],
+    "see": [
+     "问 Which participants got the highest score on average",
+     "找“组别×有无艺术爱好”四组数据",
+     "圈 beauty group with artistic hobby、25% 以上"
+    ],
+    "think": "先判题型与考法「实验·数据比对」，再选工具「数据比对法」",
+    "basis": "本题用「数据比对法」。第一步：问 Which participants got the highest score on average；再找“组别×有无艺术爱好”四组数据。是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应；检查：是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应；工具：数据比对法",
+    "basisParts": {
+     "correctFeedback": "本题用「数据比对法」。第一步：问 Which participants got the highest score on average；再找“组别×有无艺术爱好”四组数据。是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应",
+     "answerCheck": "是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应。",
+     "toolName": "数据比对法"
+    },
+    "sentence": "看到「问 Which participants got the highest score on average」，先判题型「单选题·阅读理解」，锁定考法「实验·数据比对」。发现「本题用「数据比对法」。第一步：问 Which participants got the highest score on average；再找“组别×有无艺术爱好”四组数据。是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应」，就选工具「数据比对法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「数据比对法」",
+    "sentenceParts": {
+     "recognize": "看到「问 Which participants got the highest score on average」，先判题型「单选题·阅读理解」，锁定考法「实验·数据比对」。",
+     "judge": "发现「本题用「数据比对法」。第一步：问 Which participants got the highest score on average；再找“组别×有无艺术爱好”四组数据。是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应」，就选工具「数据比对法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「数据比对法」"
+    },
+    "logic": {
+     "signal": "问 Which participants got the highest score on average",
+     "candidate": "实验·数据比对",
+     "tool": "数据比对法",
+     "criterion": "本题用「数据比对法」。第一步：问 Which participants got the highest score on average；再找“组别×有无艺术爱好”四组数据。是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应",
+     "check": "是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应。"
+    },
+    "steps": [
+     "美感组整体比对照组高约 14%",
+     "有艺术爱好的美感组成员比有艺术爱好的对照组成员高 25% 以上",
+     "最高的是“美感组＋有艺术爱好”",
+     "选 A"
+    ],
+    "answerForm": "选择 A（Beauty group, with an artistic hobby）",
+    "answerCheck": "是否同时看“组别”和“有无艺术爱好”两个维度，不能只看主效应。",
+    "pitfalls": [
+     "只看整体 14%，忽略爱好交互",
+     "把对照组和美感组方向弄反"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-34",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-34",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 34,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+    "short": "实验·目的推断",
+    "toolName": "目的推断法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「目的推断法」"
+     },
+     {
+      "name": "目的推断法",
+      "correct": true,
+      "feedback": "本题用「目的推断法」。第一步：问 Why were participants' emotional states measured；再定位情绪测量结果：美感组转变感/自我超越高 23%，但不比对照组更快乐。是否从“测量结果用来排除干扰变量”理解实验目的"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「目的推断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「目的推断法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「目的推断法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「目的推断法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「目的推断法」"
+     }
+    ],
+    "see": [
+     "问 Why were participants' emotional states measured",
+     "定位情绪测量结果：美感组转变感/自我超越高 23%，但不比对照组更快乐",
+     "推断测量是为了排除或确认影响因素"
+    ],
+    "think": "先判题型与考法「实验·目的推断」，再选工具「目的推断法」",
+    "basis": "本题用「目的推断法」。第一步：问 Why were participants' emotional states measured；再定位情绪测量结果：美感组转变感/自我超越高 23%，但不比对照组更快乐。是否从“测量结果用来排除干扰变量”理解实验目的；检查：是否从“测量结果用来排除干扰变量”理解实验目的；工具：目的推断法",
+    "basisParts": {
+     "correctFeedback": "本题用「目的推断法」。第一步：问 Why were participants' emotional states measured；再定位情绪测量结果：美感组转变感/自我超越高 23%，但不比对照组更快乐。是否从“测量结果用来排除干扰变量”理解实验目的",
+     "answerCheck": "是否从“测量结果用来排除干扰变量”理解实验目的。",
+     "toolName": "目的推断法"
+    },
+    "sentence": "看到「问 Why were participants' emotional states measured」，先判题型「单选题·阅读理解」，锁定考法「实验·目的推断」。发现「本题用「目的推断法」。第一步：问 Why were participants' emotional states measured；再定位情绪测量结果：美感组转变感/自我超越高 23%，但不比对照组更快乐。是否从“测量结果用来排除干扰变量”理解实验目的」，就选工具「目的推断法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「目的推断法」",
+    "sentenceParts": {
+     "recognize": "看到「问 Why were participants' emotional states measured」，先判题型「单选题·阅读理解」，锁定考法「实验·目的推断」。",
+     "judge": "发现「本题用「目的推断法」。第一步：问 Why were participants' emotional states measured；再定位情绪测量结果：美感组转变感/自我超越高 23%，但不比对照组更快乐。是否从“测量结果用来排除干扰变量”理解实验目的」，就选工具「目的推断法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「目的推断法」"
+    },
+    "logic": {
+     "signal": "问 Why were participants' emotional states measured",
+     "candidate": "实验·目的推断",
+     "tool": "目的推断法",
+     "criterion": "本题用「目的推断法」。第一步：问 Why were participants' emotional states measured；再定位情绪测量结果：美感组转变感/自我超越高 23%，但不比对照组更快乐。是否从“测量结果用来排除干扰变量”理解实验目的",
+     "check": "是否从“测量结果用来排除干扰变量”理解实验目的。"
+    },
+    "steps": [
+     "研究者测情绪，发现美感组并不更快乐",
+     "由此排除“整体积极情绪”是抽象思维提升的原因，确认是“对美的投入”本身",
+     "测情绪是为确定结果背后的因素",
+     "选 D"
+    ],
+    "answerForm": "选择 D（To determine factors behind the test results）",
+    "answerCheck": "是否从“测量结果用来排除干扰变量”理解实验目的。",
+    "pitfalls": [
+     "把测情绪当成发现艺术态度（A）",
+     "把 identify thinking patterns（B）当成研究问题"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [
+     "CP-YY-04"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-35",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-35",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 35,
+    "type": "单选题",
+    "section": "reading",
+    "sectionName": "阅读理解",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（实验报告：主动评判艺术之美与抽象思维）",
+    "short": "实验·主旨概括",
+    "toolName": "主旨概括法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     },
+     {
+      "name": "主旨概括法",
+      "correct": true,
+      "feedback": "本题用「主旨概括法」。第一步：问 major finding of the study regarding appreciation of art；再综合全文数据：抽象思维分别高约 14% 与 25%。是否综合数据与结论句，而不是被局部情绪描述带偏"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+     }
+    ],
+    "see": [
+     "问 major finding of the study regarding appreciation of art",
+     "综合全文数据：抽象思维分别高约 14% 与 25%",
+     "看末段 Admiring the beauty of art may be the ideal way to initiate the abstract cognitive processes"
+    ],
+    "think": "先判题型与考法「实验·主旨概括」，再选工具「主旨概括法」",
+    "basis": "本题用「主旨概括法」。第一步：问 major finding of the study regarding appreciation of art；再综合全文数据：抽象思维分别高约 14% 与 25%。是否综合数据与结论句，而不是被局部情绪描述带偏；检查：是否综合数据与结论句，而不是被局部情绪描述带偏；工具：主旨概括法",
+    "basisParts": {
+     "correctFeedback": "本题用「主旨概括法」。第一步：问 major finding of the study regarding appreciation of art；再综合全文数据：抽象思维分别高约 14% 与 25%。是否综合数据与结论句，而不是被局部情绪描述带偏",
+     "answerCheck": "是否综合数据与结论句，而不是被局部情绪描述带偏。",
+     "toolName": "主旨概括法"
+    },
+    "sentence": "看到「问 major finding of the study regarding appreciation of art」，先判题型「单选题·阅读理解」，锁定考法「实验·主旨概括」。发现「本题用「主旨概括法」。第一步：问 major finding of the study regarding appreciation of art；再综合全文数据：抽象思维分别高约 14% 与 25%。是否综合数据与结论句，而不是被局部情绪描述带偏」，就选工具「主旨概括法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」",
+    "sentenceParts": {
+     "recognize": "看到「问 major finding of the study regarding appreciation of art」，先判题型「单选题·阅读理解」，锁定考法「实验·主旨概括」。",
+     "judge": "发现「本题用「主旨概括法」。第一步：问 major finding of the study regarding appreciation of art；再综合全文数据：抽象思维分别高约 14% 与 25%。是否综合数据与结论句，而不是被局部情绪描述带偏」，就选工具「主旨概括法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「主旨概括法」"
+    },
+    "logic": {
+     "signal": "问 major finding of the study regarding appreciation of art",
+     "candidate": "实验·主旨概括",
+     "tool": "主旨概括法",
+     "criterion": "本题用「主旨概括法」。第一步：问 major finding of the study regarding appreciation of art；再综合全文数据：抽象思维分别高约 14% 与 25%。是否综合数据与结论句，而不是被局部情绪描述带偏",
+     "check": "是否综合数据与结论句，而不是被局部情绪描述带偏。"
+    },
+    "steps": [
+     "数据都指向抽象思维提升",
+     "结论句说欣赏艺术之美能启动抽象认知过程",
+     "主要发现是欣赏艺术促进抽象思维",
+     "选 D"
+    ],
+    "answerForm": "选择 D（It encourages abstract thinking）",
+    "answerCheck": "是否综合数据与结论句，而不是被局部情绪描述带偏。",
+    "pitfalls": [
+     "被 C（positive feelings）干扰，文中说美感组并不更快乐",
+     "选 B（critical thinking），文中未提"
+    ],
+    "typeCardId": "QT-YY-READING",
+    "compositeIds": [
+     "CP-YY-04"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-36",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-36",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 36,
+    "type": "填空题",
+    "section": "seven-five",
+    "sectionName": "七选五",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+    "short": "七选五·总分总结",
+    "toolName": "总分总结法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「总分总结法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「总分总结法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「总分总结法」"
+     },
+     {
+      "name": "总分总结法",
+      "correct": true,
+      "feedback": "本题用「总分总结法」。第一步：空在首段末：既要总结上文，又要总起下文；再上文列举 AI 三种作用：个性化参观、保护藏品、揭示故事。是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「总分总结法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「总分总结法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「总分总结法」"
+     }
+    ],
+    "see": [
+     "空在首段末：既要总结上文，又要总起下文",
+     "上文列举 AI 三种作用：个性化参观、保护藏品、揭示故事",
+     "找含 In short / all respects 等总结信号的选项"
+    ],
+    "think": "先判题型与考法「七选五·总分总结」，再选工具「总分总结法」",
+    "basis": "本题用「总分总结法」。第一步：空在首段末：既要总结上文，又要总起下文；再上文列举 AI 三种作用：个性化参观、保护藏品、揭示故事。是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点；检查：是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点；工具：总分总结法",
+    "basisParts": {
+     "correctFeedback": "本题用「总分总结法」。第一步：空在首段末：既要总结上文，又要总起下文；再上文列举 AI 三种作用：个性化参观、保护藏品、揭示故事。是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点",
+     "answerCheck": "是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点。",
+     "toolName": "总分总结法"
+    },
+    "sentence": "看到「空在首段末：既要总结上文，又要总起下文」，先判题型「填空题·七选五」，锁定考法「七选五·总分总结」。发现「本题用「总分总结法」。第一步：空在首段末：既要总结上文，又要总起下文；再上文列举 AI 三种作用：个性化参观、保护藏品、揭示故事。是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点」，就选工具「总分总结法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「总分总结法」",
+    "sentenceParts": {
+     "recognize": "看到「空在首段末：既要总结上文，又要总起下文」，先判题型「填空题·七选五」，锁定考法「七选五·总分总结」。",
+     "judge": "发现「本题用「总分总结法」。第一步：空在首段末：既要总结上文，又要总起下文；再上文列举 AI 三种作用：个性化参观、保护藏品、揭示故事。是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点」，就选工具「总分总结法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「总分总结法」"
+    },
+    "logic": {
+     "signal": "空在首段末：既要总结上文，又要总起下文",
+     "candidate": "七选五·总分总结",
+     "tool": "总分总结法",
+     "criterion": "本题用「总分总结法」。第一步：空在首段末：既要总结上文，又要总起下文；再上文列举 AI 三种作用：个性化参观、保护藏品、揭示故事。是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点",
+     "check": "是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点。"
+    },
+    "steps": [
+     "首段说博物馆因 AI 出现个性化导览、保护藏品、挖掘故事",
+     "下文分别展开 visitor interaction / preserving artworks / educational value",
+     "C 项 In short, AI is redefining the museum in all respects 总结并总起",
+     "选 C"
+    ],
+    "answerForm": "选择 C",
+    "answerCheck": "是否用 In short 的总结功能并覆盖 all respects，且能统领下文三个分论点。",
+    "pitfalls": [
+     "选 E 泛谈博物馆功能，未扣 AI",
+     "选 F 只接下一段，不能总起全文"
+    ],
+    "typeCardId": "QT-YY-SEVENFIVE",
+    "compositeIds": [
+     "CP-YY-01"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-37",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-37",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 37,
+    "type": "填空题",
+    "section": "seven-five",
+    "sectionName": "七选五",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+    "short": "七选五·指代衔接",
+    "toolName": "指代衔接法",
+    "toolChoices": [
+     {
+      "name": "指代衔接法",
+      "correct": true,
+      "feedback": "本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题"
+     },
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」"
+     }
+    ],
+    "see": [
+     "空在两段间：上句 recommendation engines，下句 These digital assistants",
+     "找选项含 AI-powered virtual guides，可与 These digital assistants 对应",
+     "注意 F 项 Furthermore 的递进关系"
+    ],
+    "think": "先判题型与考法「七选五·指代衔接」，再选工具「指代衔接法」",
+    "basis": "本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；检查：是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；工具：指代衔接法",
+    "basisParts": {
+     "correctFeedback": "本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题",
+     "answerCheck": "是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题。",
+     "toolName": "指代衔接法"
+    },
+    "sentence": "看到「空在两段间：上句 recommendation engines，下句 These digital assistants」，先判题型「填空题·七选五」，锁定考法「七选五·指代衔接」。发现「本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题」，就选工具「指代衔接法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」",
+    "sentenceParts": {
+     "recognize": "看到「空在两段间：上句 recommendation engines，下句 These digital assistants」，先判题型「填空题·七选五」，锁定考法「七选五·指代衔接」。",
+     "judge": "发现「本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题」，就选工具「指代衔接法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」"
+    },
+    "logic": {
+     "signal": "空在两段间：上句 recommendation engines，下句 These digital assistants",
+     "candidate": "七选五·指代衔接",
+     "tool": "指代衔接法",
+     "criterion": "本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题",
+     "check": "是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题。"
+    },
+    "steps": [
+     "上文说智能推荐引擎分析数据、推荐展品",
+     "下文 These digital assistants 指数字化助手",
+     "F 项说 AI 虚拟导览员正在替代传统导游，下文 these 正好回指",
+     "选 F"
+    ],
+    "answerForm": "选择 F",
+    "answerCheck": "是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题。",
+    "pitfalls": [
+     "选 G 讲图像识别保护藏品，与访客互动无关",
+     "选 B 隐私问题不在本段"
+    ],
+    "typeCardId": "QT-YY-SEVENFIVE",
+    "compositeIds": [
+     "CP-YY-01"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-38",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-38",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 38,
+    "type": "填空题",
+    "section": "seven-five",
+    "sectionName": "七选五",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+    "short": "七选五·递进承接",
+    "toolName": "递进承接法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「递进承接法」"
+     },
+     {
+      "name": "递进承接法",
+      "correct": true,
+      "feedback": "本题用「递进承接法」。第一步：空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败；再找选项含 This capability，承接前句能力并引出修复。是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「递进承接法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「递进承接法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「递进承接法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「递进承接法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「递进承接法」"
+     }
+    ],
+    "see": [
+     "空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败",
+     "找选项含 This capability，承接前句能力并引出修复",
+     "注意与下文 Moreover 的递进顺序"
+    ],
+    "think": "先判题型与考法「七选五·递进承接」，再选工具「递进承接法」",
+    "basis": "本题用「递进承接法」。第一步：空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败；再找选项含 This capability，承接前句能力并引出修复。是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进；检查：是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进；工具：递进承接法",
+    "basisParts": {
+     "correctFeedback": "本题用「递进承接法」。第一步：空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败；再找选项含 This capability，承接前句能力并引出修复。是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进",
+     "answerCheck": "是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进。",
+     "toolName": "递进承接法"
+    },
+    "sentence": "看到「空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败」，先判题型「填空题·七选五」，锁定考法「七选五·递进承接」。发现「本题用「递进承接法」。第一步：空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败；再找选项含 This capability，承接前句能力并引出修复。是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进」，就选工具「递进承接法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「递进承接法」",
+    "sentenceParts": {
+     "recognize": "看到「空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败」，先判题型「填空题·七选五」，锁定考法「七选五·递进承接」。",
+     "judge": "发现「本题用「递进承接法」。第一步：空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败；再找选项含 This capability，承接前句能力并引出修复。是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进」，就选工具「递进承接法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「递进承接法」"
+    },
+    "logic": {
+     "signal": "空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败",
+     "candidate": "七选五·递进承接",
+     "tool": "递进承接法",
+     "criterion": "本题用「递进承接法」。第一步：空在段中：上文 AI 识别细微损坏迹象，下文 Moreover 预测衰败；再找选项含 This capability，承接前句能力并引出修复。是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进",
+     "check": "是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进。"
+    },
+    "steps": [
+     "上文说 AI 能发现裂缝、变色等细微损坏",
+     "A 项“这种能力使及时修复成为可能”承接",
+     "下文 Moreover 再进一步说预测衰败模式、采取预防措施",
+     "选 A"
+    ],
+    "answerForm": "选择 A",
+    "answerCheck": "是否 This capability 指代前句识别能力，且 timely restoration 与后文 preventive measures 构成递进。",
+    "pitfalls": [
+     "选 G 重复 AI 图像识别，与下文 Moreover 不搭",
+     "选 E 泛谈学习空间"
+    ],
+    "typeCardId": "QT-YY-SEVENFIVE",
+    "compositeIds": [
+     "CP-YY-01"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  },
+  {
+   "cardId": "GK2026-YY-39",
+   "layer": "Q",
+   "subject": "英语",
+   "card": {
+    "id": "GK2026-YY-39",
+    "subject": "英语",
+    "subjectCode": "YY",
+    "n": 39,
+    "type": "填空题",
+    "section": "seven-five",
+    "sectionName": "七选五",
+    "maxScore": 2.5,
+    "knowledge": "阅读理解（七选五：说明文语篇衔接与逻辑）",
+    "short": "七选五·例证承接",
+    "toolName": "例证承接法",
+    "toolChoices": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」"
+     },
+     {
+      "name": "例证承接法",
+      "correct": true,
+      "feedback": "本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」"
+     }
+    ],
+    "toolExclusions": [
+     {
+      "name": "听力数字计算法",
+      "correct": false,
+      "feedback": "「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」"
+     },
+     {
+      "name": "语法填空法",
+      "correct": false,
+      "feedback": "「语法填空法」主要用于判断句子成分并填词形，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」"
+     },
+     {
+      "name": "完形词义辨析法",
+      "correct": false,
+      "feedback": "「完形词义辨析法」主要用于在语篇中辨析近义词，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」"
+     }
+    ],
+    "see": [
+     "空在段首：本段讲 AI 提升儿童与家庭的教育价值",
+     "下文 For instance 举例互动展品按偏好调整内容难度",
+     "找能概括“按年龄/学习风格定制”的总述句"
+    ],
+    "think": "先判题型与考法「七选五·例证承接」，再选工具「例证承接法」",
+    "basis": "本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；检查：是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；工具：例证承接法",
+    "basisParts": {
+     "correctFeedback": "本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点",
+     "answerCheck": "是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点。",
+     "toolName": "例证承接法"
+    },
+    "sentence": "看到「空在段首：本段讲 AI 提升儿童与家庭的教育价值」，先判题型「填空题·七选五」，锁定考法「七选五·例证承接」。发现「本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点」，就选工具「例证承接法」。若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」",
+    "sentenceParts": {
+     "recognize": "看到「空在段首：本段讲 AI 提升儿童与家庭的教育价值」，先判题型「填空题·七选五」，锁定考法「七选五·例证承接」。",
+     "judge": "发现「本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点」，就选工具「例证承接法」。",
+     "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」"
+    },
+    "logic": {
+     "signal": "空在段首：本段讲 AI 提升儿童与家庭的教育价值",
+     "candidate": "七选五·例证承接",
+     "tool": "例证承接法",
+     "criterion": "本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点",
+     "check": "是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点。"
+    },
+    "steps": [
+     "上文主题是教育价值",
+     "D 项“按不同年龄段与学习风格定制学习体验”是概括",
+     "下文 For instance 用互动展品举例具体说明",
+     "选 D"
+    ],
+    "answerForm": "选择 D",
+    "answerCheck": "是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点。",
+    "pitfalls": [
+     "选 E 泛泛说博物馆是学习场所，未扣 AI",
+     "选 C 总结全文，位置不对"
+    ],
+    "typeCardId": "QT-YY-SEVENFIVE",
+    "compositeIds": [
+     "CP-YY-01"
+    ],
+    "reviewStatus": "draft",
+    "sourceFile": "隔离试跑/v15-英语67题整卷闭环/questions.json"
+   }
+  }
+ ]
+}

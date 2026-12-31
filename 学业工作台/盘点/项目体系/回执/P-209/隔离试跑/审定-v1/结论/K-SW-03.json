@@ -1,0 +1,127 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "K-SW-03",
+ "reviewer": "数学真题审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "P206-EXAM-0050",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "卡名“彼此间相互作用”是系统定义句的碎片短语，不是考点名，学生不会这样检索；logic.candidate、sentenceParts.recognize 也把它当考法名（“先想『彼此间相互作用』这一考法”）。正文实际考“系统（生命系统的结构层次）”，判据三要素与器官对比均成立。",
+   "fix": "卡名改为“系统（生命系统的结构层次）”；logic.candidate、sentenceParts.recognize 中的“彼此间相互作用”同步替换为“系统”；howTested 中“相互作用、相互依赖、有规律结合三要素”保留为判定依据，logic.signal 可保留原设问。"
+  },
+  {
+   "cardId": "P206-EXAM-0051",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：Fe/Mn/Zn/Cu/B/Mo 六种；含量少但必需。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0052",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：细胞液在液泡内；区别细胞质基质，浓度差定吸水失水。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0053",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：稳定性差异；遗传物质不变，基因选择性表达。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0054",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：按膜层数分类；核糖体无膜，中心体亦见于低等植物。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0055",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：数量增加靠分裂；限制因素为相对表面积与核质比。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0056",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：脱氧核糖+磷酸+碱基；DNA 含 T、RNA 含 U。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0057",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "boundary 与 exclude 称脱水缩合和水解“计量互为倒数”，属术语误用：二者是逆过程，每形成/断裂一个肽键分别脱去/消耗一分子水，水量与肽键数是 1∶1 对应，并非数学上的倒数关系，学生可能误算脱水量。",
+   "fix": "boundary、basisParts.boundary、contrasts[0].text、sentenceParts.judge/exclude 中“二者方向相反、计量互为倒数”改为“二者方向相反；每形成一个肽键脱去一分子水、每水解一个肽键消耗一分子水，脱水量（耗水量）与肽键数相等，蛋白质相对分子质量减少量等于脱去水的总质量”。"
+  },
+  {
+   "cardId": "P206-EXAM-0058",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：含未配对电子、高活性，攻击磷脂、DNA 与蛋白质。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0059",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：原核无叶绿体，靠叶绿素和藻蓝素光合；水华在淡水。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0060",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：转运蛋白含通道与载体；通道不结合、载体需变构。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0061",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：同形态染色体有几条即几个组；组内无同源染色体。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0062",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：减一有同源联会分离、减二无；连续两次分裂产四个子细胞。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0063",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：形态一般相同、一父一母；区别于姐妹染色单体。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0064",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：联会的一对同源=1四分体=2染色体=4条染色单体。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0065",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：同源两两配对成四分体，随后非姐妹单体交叉互换。",
+   "fix": ""
+  },
+  {
+   "cardId": "P206-EXAM-0066",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：形态学上端到下端、与重力无关；横向运输在尖端。",
+   "fix": ""
+  }
+ ]
+}

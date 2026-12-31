@@ -1,0 +1,141 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "M-SX-01",
+ "reviewer": "数学真题审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "MD-SX-01",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：排序后取第3个=6，平均数7是混淆项。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-02",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：不共线基底系数唯一，x=2、y=-3。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-03",
+   "verdict": "需修改",
+   "issues": ["F1", "F6"],
+   "note": "steps 末行写 B={-√3/2,1/2,1} 却称公共元素只有 -1/2、1；按所抄 B，A∩B={1/2,1}，无对应选项，自相矛盾。官方答案 C={-1/2,1} 要求 B 含 -1/2，疑源卷 B 中 1/2 漏负号（A 级打印版 HTML 题干与解析同误，待核纸质原卷）。模型名、族属（FAM-SX-SETTRIG）、判据与排除法均成立，问题在 steps 交集计算及未标注源数据疑误，与 Q-SX-03 同码。",
+   "fix": "steps 末行改为：“B 应为 {-√3/2,-1/2,1}（若题面确作 1/2，则交集为 {1/2,1} 无选项，与答案 C 矛盾，系源数据转录疑误，待核原卷）；A={-1/2,1/2,1}，故 A∩B={-1/2,1}→C。”logic.check 可保留排除法并补：“A 不含 -√3/2，含该元素的 A、B、D 直接排除，仅剩 C，再代回特殊角核验。”"
+  },
+  {
+   "cardId": "MD-SX-04",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：切点处导数即斜率，k=13，点斜式得 D。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-05",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：p1=8、p2=1，两焦点距 √65/2。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-06",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：a≥1 且 x=0 取等，故 a=1。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-07",
+   "verdict": "需修改",
+   "issues": ["F1", "F6"],
+   "note": "与 Q-SX-07 同码两处硬伤：①see 第3条与 steps 第2条称“6 组和构成首项 6 的等差/首项 6”，但 steps 又设未知 b1 并由 6b1+15d=108 解出 b1=8，自相矛盾；若首项真为 6，则 d=24/5 无选项，疑题干“首项为 6”系“首项为 b1”转录错误（A 级打印版 HTML 同误），待核原卷。②basis、logic.check、answerCheck 均写“6×(6+28)/2=108”，算术错误（6×34/2=102）；正确为构造序列 8,12,16,20,24,28 的和 6×(8+28)/2=108。模型、族属 FAM-SX-SEQ、奇偶排除判据与答案 B 正确。",
+   "fix": "see 第3条改为：“6 组和 b1…b6 构成首项 b1、公差 d>0 的等差（题面‘首项为 6’疑为 b1 转录误，待核原卷）。”steps 第2条改为：“6 组和 b1…b6 成等差，6b1+15d=108，即 b1=18-5d/2。”basis/logic.check/answerCheck 中“6×(6+28)/2=108”统一改为“6×(8+28)/2=108”，并保留“每组两奇数之和为偶数，d 为正偶数”。"
+  },
+  {
+   "cardId": "MD-SX-08",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：64 点和为0，删 P 后 -3，除63。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-09",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：共轭/模√13/z²=5+12i/D=2，选 ACD。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-10",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：降维截面 △CEG，CG=√3，BC 对。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-11",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：弦长化距离，B3条、C四解、D 2√21/3。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-12",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：a²=1/5、b²=1/6，e=√66/6。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-13",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：偶函定 θ=3π/2，f(2π/3)=1。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-14",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：块和2n，按 mod3 得 q³≤3/2。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-15",
+   "verdict": "需修改",
+   "issues": ["F1"],
+   "note": "与 Q-SX-15 同码：steps 末条称“平面 BCC1B1 是 x=0”坐标标反。按本卡所设（CB 为 x 轴、CA 为 y 轴、CC1 为 z 轴），BCC1B1 为 y=0，x=0 是平面 ACC1A1（卡内求线面角时已用其法向量 (1,0,0)）；距离应取 D 的 y 坐标 |y_D|=1。因 t=1 时 x_D=y_D=1，数值答案 1 不变。basis、logic.check、answerCheck 中“距离是 D 的 x 坐标 1”同样错误，官方解析“x_D=1”为坐标记号笔误。模型名、族属 FAM-SX-SOLID、中位线判据与线面角定参均正确。",
+   "fix": "steps 末条改为：“DE∥平面 BCC1B1，线到面距离等于点 D 到该面距离；平面 BCC1B1 为 y=0（x=0 是平面 ACC1A1），D(1,1,0) 到 y=0 的距离为 |y_D|=1。”basis/logic.check/answerCheck 中“距离是 D 的 x 坐标 1”统一改为“距离是 D 到 y=0 的距离 |y_D|=1（t=1 时与 x_D 数值相同），不是 ED 长度 √2”。"
+  },
+  {
+   "cardId": "MD-SX-16",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：AC=3、cosA=1/3，建系得 CE=3√5。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-17",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：X=4=8/27，条件概率化简 (1-p)^m。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-18",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：面积比定 k=√5/2，夹角最小 4√3。",
+   "fix": ""
+  },
+  {
+   "cardId": "MD-SX-19",
+   "verdict": "需修改",
+   "issues": ["F6"],
+   "note": "与 Q-SX-19 同码：steps 第5条 (3)(ii) 仅写“取 x2<x3<0 构造位移 d=x0-x3 推出 (0,1) 内存在 u”，未定义 u、未给 f(u)>0 的包含链；且 d=x0-x3>1，本身不是 (0,1) 内的 u，学生无法复现，易把位移 d 与结论点 u 混淆；pitfalls 已自承“没有说清”。其余各问、族属 FAM-SX-FUNC、工具与边界均正确。",
+   "fix": "把 steps 第5条中“再取 x₂<x₃<0 构造位移 d=x₀−x₃ 推出 (0,1) 内存在 u 使 f(u)>0，与②矛盾”替换为：“再取 x₂<x₃<0，使间隔 g=x₃−x₂ 满足 x₀−1<g<x₀（x₂、x₃ 可整体移到 0 附近，任意正间隔都能取到）；令 d=x₀−x₃，则 x₃+d=x₀。由 f(x₂)<f(x₃)<f(x₀) 与条件①得 D(x₃)⊆D(x₂)；又 f(x₃+d)=f(x₀)>f(x₃)，故 d∈D(x₃)⊆D(x₂)，于是 f(x₂+d)=f(x₀−g)>f(x₂)>0。令 u=x₀−g∈(0,1)，则 f(u)>0；但前面已证 x>0 且 f(x)>0 必有 x≥1，与 u∈(0,1) 矛盾，故 x>0 时 f(x)≤0。”answerCheck 补：“u=x₀−(x₃−x₂)∈(0,1)，不是位移 d 本身；d=x₀−x₃>1。”"
+  }
+ ]
+}

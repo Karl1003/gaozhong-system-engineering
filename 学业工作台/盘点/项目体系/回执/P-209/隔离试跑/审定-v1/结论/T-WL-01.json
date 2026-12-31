@@ -1,0 +1,36 @@
+{
+ "schema": "p209/audit-verdict/v1",
+ "batchId": "T-WL-01",
+ "reviewer": "物理全层审定",
+ "reviewedAt": "2026-12-31",
+ "items": [
+  {
+   "cardId": "QT-WL-CHOICE",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：1—7题四选一，逐项排除留唯一。边界正确指向8—10多选、11—12实验、13—15计算；questionIds=01—07与题库一致。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-WL-MULTI",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：8—10题逐项独立判，全对4分、不全2分、错选0分。边界正确指1—7单选；questionIds=08—10一致。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-WL-EXPLAB",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：11—12题按原理式→读数/图像/误差作答。含12(5)内嵌单选，answerForm已覆盖；边界指13—15计算，题号分值一致。",
+   "fix": ""
+  },
+  {
+   "cardId": "QT-WL-CALC",
+   "verdict": "通过",
+   "issues": [],
+   "note": "锚点：13—15题分段选规律，段间接口连续。边界指选择与实验；questionIds=13—15一致。",
+   "fix": ""
+  }
+ ]
+}

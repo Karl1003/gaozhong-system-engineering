@@ -1,0 +1,167 @@
+{
+  "page": "物理演示.html#ac",
+  "checks": {
+    "hasPhyAC": true,
+    "version": "1.0.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 725,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "交变电流 · 交流发电机",
+      "meta": "第三章 交变电流 · 交流发电机",
+      "activeBook": "x2"
+    },
+    "initial": {
+      "pos": "中性面",
+      "em": "314.2 V",
+      "erms": "222.1 V",
+      "e": "0.0 V",
+      "phi": "0.0100 Wb",
+      "T": "0.020 s",
+      "f": "50 Hz",
+      "phimax": "0.0100 Wb",
+      "angleVal": "0°",
+      "conclusion": "线圈在匀强磁场中匀速转动产生正弦式交变电动势：峰值 Em = NBSω = 314.2 V，有效值 E = Em/√2 = 222.1 V，周期 T = 0.020 s；中性面：线圈平面与磁场垂直，Φ 最大 = 0.0100 Wb，e = 0；线圈每经过一次中性面，电流方向改变一次。",
+      "formula": "Em = NBSω = 314.2 V；E = Em/√2 = 222.1 V；T = 1/f = 0.020 s；θ = 0° 时 e = Em·sin θ = 0.0 V",
+      "warn": "中性面：线圈平面与磁场垂直，Φ 最大 = 0.0100 Wb，e = 0；线圈每经过一次中性面，电流方向改变一次。",
+      "cmpPeak": "Em = NBSω = 314.2 V（与 N、B、S、f 成正比；f 加倍则 Em 加倍）",
+      "cmpRms": "E = Em/√2 = 222.1 V ≈ 0.707 × 314.2 V（电表读数与铭牌一般指有效值）",
+      "caption": "N=100 匝 · B=0.5 T · S=200 cm² · f=50 Hz（ω=314.2 rad/s）· 转角 θ=0°（中性面）"
+    },
+    "csvLines": [
+      "次数,匝数N,磁感应强度B/T,面积S/cm²,频率f/Hz,转角θ/°,峰值Em/V,有效值E/V,瞬时电动势e/V,磁通Φ/Wb",
+      "1,100,0.5,200,50,212,314.2,222.1,-168.3,-0.0084",
+      "2,100,0.5,200,50,90,314.2,222.1,314.2,0.0000"
+    ],
+    "switchAway": {
+      "acDisplay": "none",
+      "emOn": true,
+      "playing": false
+    },
+    "switchBack": {
+      "acDisplay": "block",
+      "tabOn": true,
+      "playing": false
+    }
+  },
+  "run": {
+    "mid": {
+      "playing": true,
+      "angle": 176.364,
+      "runLabel": "⏸ 暂停转动演示",
+      "angleSlider": "175"
+    },
+    "paused": {
+      "playing": false,
+      "runLabel": "▶ 继续转动演示"
+    }
+  },
+  "angle": {
+    "peak": {
+      "pos": "峰值位置",
+      "e": "314.2 V",
+      "phi": "0.0000 Wb",
+      "angleVal": "90°",
+      "warn": "峰值位置：线圈平面与磁场平行，Φ = 0，e 达到峰值 Em = 314.2 V。",
+      "playing": false,
+      "runLabel": "▶ 开始转动演示"
+    }
+  },
+  "reset": {
+    "N": 100,
+    "B": 0.5,
+    "S": 200,
+    "f": 50,
+    "angle": 0,
+    "runLabel": "▶ 开始转动演示",
+    "pos": "中性面",
+    "angleVal": "0°"
+  },
+  "modes": {
+    "high": {
+      "pos": "一般位置",
+      "em": "3015.9 V",
+      "erms": "2132.6 V",
+      "e": "2132.6 V",
+      "phi": "0.0283 Wb",
+      "T": "0.017 s",
+      "f": "60 Hz",
+      "angleVal": "45°",
+      "Em": 3015.928947446201,
+      "eVal": 2132.5838103160154,
+      "phiVal": 0.028284271247461905,
+      "playing": false
+    }
+  },
+  "trials": {
+    "count": "2 组",
+    "rowCount": 2,
+    "rows": [
+      [
+        "1",
+        "100",
+        "0.5",
+        "200",
+        "50",
+        "212",
+        "314.2",
+        "222.1",
+        "-168.3",
+        "-0.0084"
+      ],
+      [
+        "2",
+        "100",
+        "0.5",
+        "200",
+        "50",
+        "90",
+        "314.2",
+        "222.1",
+        "314.2",
+        "0.0000"
+      ]
+    ],
+    "stateTrials": 2
+  },
+  "bridge": {
+    "msg": "已保存：N=100 匝；B=0.5 T；S=200 cm²；f=50 Hz；Em=314.2 V；E=222.1 V；θ=0° 时 e=0.0 V、Φ=0.0100 Wb。已写入实验记录本与全真数据桥（来源「交变电流」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-ac",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "交变电流 · 交流发电机（f=50 Hz）",
+      "summary": "N=100 匝；B=0.5 T；S=200 cm²；f=50 Hz；Em=314.2 V；E=222.1 V；θ=0° 时 e=0.0 V、Φ=0.0100 Wb"
+    },
+    "snap": {
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-ac": 1
+      }
+    },
+    "nonModelNote": true
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 330,
+    "docW": 390,
+    "innerW": 390
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

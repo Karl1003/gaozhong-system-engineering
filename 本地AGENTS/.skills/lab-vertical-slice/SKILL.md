@@ -62,6 +62,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 8. **数理进阶扩展模式（2026-12-30，在既有模块上继续深入而不撑炸视图）**：原模型 `shuli-lab.js` 升 v1.1.0 增纯函数（函数变换工坊 `TRANSFORM_* / normalizeTransform / transformBase / transformEval / transformFormula / transformInfo / transformCurve`、追及相遇 `PURSUIT_* / pursuitState / pursuitSeries / pursuitMeetTimes / pursuitSummary`），既有 7 族与运动 API 保持兼容；新增视图与绘制另起文件 `shuli-lab-adv-draw.js`（`ShuliLabAdvDraw`）+ `shuli-lab-adv.js`（`ShuliLabAdvView`，独立 `#sl-adv-root`、`#mathTabAdv`/`#phyTabAdv`、`#shuli-adv` 深链、`wb-shuli-adv-v1`、source=`shuli-adv`），不往原 795 行视图里加。激活时显式调 `ShuliLabView.deactivate()` 让位，标签互斥；新增套件 `check-shuli-adv.cjs` 并同步把旧套件里的版本断言从 1.0.0 改为 1.1.0；`support` 只登记新视图与绘制两条（模型沿用原 `shuli-lab` 条目），契约数字同步 support 57 / runtime 169。
 9. **交互实验模块样板（PhyLens v1.1.0 / PhyEM v1.0.0 / PhyTransformer v1.0.0，2026-12-30—31）**：独立学科实验演示用「纯函数模型 + 单文件 UI + 独立 CSS + 页面面板」四件套，不改切片内核：① JS 顶部暴露对应 `window.Phy*` 且 `module.exports=api`，纯函数（如 `calc / instantAt / recordOf / csvOf`）= 全部测试点，`if(typeof window==='undefined'||typeof document==='undefined') return;` 之后才是 DOM；② CSS 只作用域本模块根（如 `#phy-em` / `#phy-transformer`），canvas 高 390（≤640px 330），不依赖主题文字令牌时显式写深底浅字（`select` 的 `color/background/option` 要写死并加 `color-scheme:dark`，否则浅色主题下黑字压深底）；③ 页面加 subtab、隐藏面板、`<link>`、`<script>` 在 `phy-basics.js` 前，控制器加 display 切换 + onHide/onShow 三行；④ `LabDataBridge` 加 `SOURCE_LABELS/COLORS/TERMINAL_SOURCE_LABELS` 并升版本（不计入 `MODEL_SOURCES`），`LabUnits` 可同时加 3 个单位 + 1 个配方 + `linkTab` 指向新页签；⑤ 套件断言写死页面控件 id/script 顺序/契约条目，真实 Edge 冒烟覆盖初始、运行/暂停、拖拽、四模式、测量表/CSV、保存入全真桥（`source/stationId`）、窄屏无溢出与三空。
 10. **全真电子终端回跳（2026-12-31 接力 13）**：`lab-data-bridge.js` 的 `TERMINAL_VERSION` 随终端展示升级（0.2.0→0.3.0），新增 `TERMINAL_DEMO_LINKS` 把演示来源映射到页签深链（如 `phy-em→物理演示.html#em`、`phy-transformer→物理演示.html#transformer`、`phy-lens→物理演示.html#lens`、`chem-electrochem→化学演示.html#electrochem`）；`terminalData().recent` 附 `href/backLabel`，`terminalHtml()` 每条记录渲染 `.flterm-rec-back` 回跳链接，样式落 `full-lab-terminal.css`；验收脚本同时断言全真终端展示记录与点回链后目标页签激活。
+11. **交变电流 · 交流发电机样板（PhyAC v1.0.0，2026-12-31 接力 14）**：`phy-ac.js`（478 行）+ `phy-ac.css`，页签 `#ac` 插在 `em` 与 `transformer` 之间（教材顺序：电磁感应→交变电流→变压器），归 `BOOK_CFG.phy.tabs` 的 `x2`（「第三章 交变电流 · 交流发电机」）；纯函数 `calc(N,B,S,f,angleDeg)` 以 cm² 输入换 m²，`Em=NBSω`、`Erms=Em/√2`、`T=1/f`、`PhiMax=B·S·1e-4`、`e=Em·sinθ`、`Φ=Φm·cosθ`，`angleDeg` 归一化 0–360，`positionCode` 用 `|sinθ|<1e-9` 判中性面、`||sinθ|-1|<1e-9` 判峰值位置；默认 N=100 / B=0.5 T / S=200 cm² / f=50 Hz / θ=0° → Em≈314.2 V、E≈222.1 V、T=0.020 s、Φm=0.0100 Wb。动画慢放系数 `SLOW=0.012`，rAF 中 `updateUi(true)` 跳过节流后的 `LabPageNotes.sync`（非 quick 时 220 ms debounce）；拖 `acAngle` 滑杆先 `stopRun()` 再改角度、按钮回「▶ 开始转动演示」。Canvas 桌面左俯视图（N/S 磁极 + 磁场线 + 倾斜线圈 + 法线 n + θ 弧 + 中性面/峰值 pill）右双曲线（e–t 正弦/Φ–t 余弦 + 当前点标线）；`W<560` 直接切单列（线圈在上、仅 e–t 图在下、状态文字一行），不强行保留双图。`LabDataBridge` v1.10.0 加 `phy-ac`（交变电流 / `#22d3ee` / 终端 `物理演示.html#ac`）；`LabUnits` v1.6.0 加 2 单位 + `phy-ac` 配方（物理 26/9/3），`LabUnitsView` v1.5.0 把 `ac` 归 `elec`；按课本选择器冒烟 `x2` 计数改 4 并新增 `ac` 卡片断言。
 
 ## 悬浮实验便签与按课本选实验规范（2026-12-31 用户定，所有交互实验共用）
 
@@ -121,6 +122,9 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 变压器输电这类工况要显式带 `feasible`：降压或升压不足时线损可能超过输出功率，`P损>P` 不是数字错误；文案/公式/对比行/表格/CSV 统一给「不可行 / 供电不足 / 不足」而非裸数值，套件与冒烟专门用「10:1 降压不可行」反例断言。
 - 全真终端回跳链接在 DOM 里是 `encodeURIComponent` 后的中文 hash（`#%E7%89%A9...`），冒烟比较前先 `decodeURIComponent` 再断言页签激活，否则误报。
 - 全真电子终端记录区位于 `.flterm-scroll` 面板下方，截图前先滚动到记录区才能拍到 `.flterm-rec-back`；DOM 断言不能只依赖顶部截图。
+- 新交互实验页面窄屏（390/360）「面板级横向溢出」多半来自内部 `table-wrap` 的长表在 grid 卡片里把 min-content 撑开：给模块 CSS 加 `#phy-xxx .card{min-width:0}` 且 `#phy-xxx .trials .table-wrap{max-width:100%;overflow-x:auto}`（参照 `phy-ac.css`）；冒烟同时断言 `panel.scrollWidth<=clientWidth+1` 与 `document.scrollWidth<=innerWidth+1`，不要只测 640 px。
+- 交变电流角度/数值断言注意：`S=400 cm²` 时 `PhiMax=B·S/10000=0.04 Wb`、`θ=45°` 时 `Φ≈0.028284 Wb`；`N` 或 `f` 加倍 Em 加倍，`E=Em/√2`，`T=1/f`；角度 360° 归一化为 0°、-30° 归一化为 330°。
+- 冒烟 `evaluate` 取回的是数组（如表格行 `rows[0]`）时用 `.join(',')` 再 `includes`，不要直接 `Array.includes('90')`；冒烟 PASS 合取式条件过多时，可按 `&&` 拆分逐条评估定位假值，别只看 pass=false。
 
 ## 硬验收（可机检）
 
@@ -138,4 +142,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 62 / pages 19 / runtime 182 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 104 / support 63 / pages 19 / runtime 184 / legacy 5（以 `check-lab-contract` 实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

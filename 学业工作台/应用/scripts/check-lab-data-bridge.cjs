@@ -83,7 +83,7 @@ test('v1.2 模型记录：modelRecords 只统计模型来源，snapshot 增加 r
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子 · 甲烷', summary: '成功拼出 CH₄' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜 · 指数函数', summary: 'A=2' }, M);
   const sn = B.snapshot(M);
-  assert.strictEqual(sn.version, '1.9.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
+  assert.strictEqual(sn.version, '1.10.0'); assert.strictEqual(sn.records3D, 4); assert.strictEqual(sn.recordsModel, 3);
   assert.deepStrictEqual(sn.recordsBySubject, { phy: 1, chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.modelBySubject, { chem: 2, SX: 1 });
   assert.deepStrictEqual(sn.bySource, { '3d-core': 1, 'model-kit': 1, 'model-builder': 1, 'shuli-lab': 1 });
@@ -254,6 +254,22 @@ test('v0.3 电子终端记录回跳：phy-em 与 phy-transformer 记录带物理
   const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'zones', 'lab', 'full-lab-terminal.css'), 'utf8');
   assert(css.includes('.flterm-rec-back'));
   return 'terminal backlinks phy-transformer + phy-em';
+});
+test('v1.10 交变电流记录：source=phy-ac 有中文标签/配色/电学工位，且终端回跳物理演示 #ac', () => {
+  const C = mem();
+  B.record3D({ source: 'phy-ac', subject: 'phy', stationId: 'elec', experiment: '交变电流 · 交流发电机（f=50 Hz）', summary: 'Em=314.2 V；E=222.1 V；e=0.0 V；Φ=0.0100 Wb' }, C);
+  const sn = B.snapshot(C);
+  assert.strictEqual(B.SOURCE_LABELS['phy-ac'], '交变电流');
+  assert.strictEqual(B.SOURCE_COLORS['phy-ac'], '#22d3ee');
+  assert.strictEqual(B.sourceLabel('phy-ac'), '交变电流');
+  assert.strictEqual(sn.records3D, 1); assert.strictEqual(sn.recordsModel, 0); assert.strictEqual(sn.bySource['phy-ac'], 1);
+  assert.strictEqual(B.filterRecords(B.records3D(C), { source: 'phy-ac', station: 'elec' }).length, 1);
+  const d = B.terminalData(C, { subject: 'phy', stationId: 'elec' });
+  assert.strictEqual(d.recent[0].source, 'phy-ac');
+  assert.strictEqual(d.recent[0].href, '物理演示.html#ac');
+  const html = B.terminalHtml(C, { subject: 'phy', stationId: 'elec' });
+  assert(html.includes('data-flterm-back="phy-ac"') && html.includes('href="物理演示.html#ac"'));
+  return 'phy-ac label/color/elec station/backlink ok';
 });
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 process.exit(fails ? 1 : 0);

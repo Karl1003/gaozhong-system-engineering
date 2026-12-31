@@ -35,7 +35,8 @@
     "lab-model-kit-lattice": "scripts/check-model-kit-lattice.cjs",
     "lab-phy-lens": "scripts/check-phy-lens.cjs",
     "lab-phy-em": "scripts/check-phy-em.cjs",
-    "lab-phy-transformer": "scripts/check-phy-transformer.cjs"
+    "lab-phy-transformer": "scripts/check-phy-transformer.cjs",
+    "lab-phy-ac": "scripts/check-phy-ac.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2325,6 +2326,18 @@
       "source": "phy-transformer.js",
       "style": "phy-transformer.css",
       "suite": "lab-phy-transformer",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "phy-ac",
+      "title": "交变电流 · 交流发电机交互实验（N/B/S/f 与转角 θ 可调、e–t 与 Φ–t 图像、峰值 Em=NBSω 与有效值 E=Em/√2、记录本与全真电学平台互通）",
+      "api": "PhyAC",
+      "kind": "support",
+      "source": "phy-ac.js",
+      "style": "phy-ac.css",
+      "suite": "lab-phy-ac",
       "pages": [
         "物理演示.html"
       ]

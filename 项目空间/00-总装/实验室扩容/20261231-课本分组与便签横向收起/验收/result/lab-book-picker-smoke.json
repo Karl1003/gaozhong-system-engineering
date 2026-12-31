@@ -32,7 +32,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 3,
+          "count": 4,
           "on": false
         },
         {
@@ -181,6 +181,14 @@
               "title": "电磁感应",
               "tag": "电磁学",
               "meta": "第二章 电磁感应",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "ac",
+              "title": "交变电流 · 交流发电机",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 交流发电机",
               "on": false,
               "visible": false
             },
@@ -868,7 +876,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 3,
+          "count": 4,
           "on": false
         },
         {
@@ -1021,6 +1029,14 @@
               "visible": false
             },
             {
+              "key": "ac",
+              "title": "交变电流 · 交流发电机",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 交流发电机",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "transformer",
               "title": "变压器与输电",
               "tag": "交变电流",
@@ -1149,7 +1165,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 3,
+            "count": 4,
             "on": false
           },
           {
@@ -1298,6 +1314,14 @@
                 "title": "电磁感应",
                 "tag": "电磁学",
                 "meta": "第二章 电磁感应",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ac",
+                "title": "交变电流 · 交流发电机",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 交流发电机",
                 "on": false,
                 "visible": false
               },
@@ -1431,7 +1455,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 3,
+            "count": 4,
             "on": true
           },
           {
@@ -1584,6 +1608,14 @@
                 "visible": true
               },
               {
+                "key": "ac",
+                "title": "交变电流 · 交流发电机",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 交流发电机",
+                "on": false,
+                "visible": true
+              },
+              {
                 "key": "transformer",
                 "title": "变压器与输电",
                 "tag": "交变电流",
@@ -1669,7 +1701,7 @@
           }
         },
         "title": "选择性必修二 · 电磁感应与交变电流",
-        "meta": "按课本分组 · 3 个实验 · 点击卡片切换",
+        "meta": "按课本分组 · 4 个实验 · 点击卡片切换",
         "activeTabKey": "em",
         "scrollW": 1430,
         "innerW": 1440,
@@ -1713,7 +1745,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 3,
+          "count": 4,
           "on": false
         },
         {
@@ -1866,6 +1898,14 @@
               "visible": false
             },
             {
+              "key": "ac",
+              "title": "交变电流 · 交流发电机",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 交流发电机",
+              "on": false,
+              "visible": false
+            },
+            {
               "key": "transformer",
               "title": "变压器与输电",
               "tag": "交变电流",
@@ -1993,7 +2033,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 3,
+            "count": 4,
             "on": false
           },
           {
@@ -2142,6 +2182,14 @@
                 "title": "电磁感应",
                 "tag": "电磁学",
                 "meta": "第二章 电磁感应",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ac",
+                "title": "交变电流 · 交流发电机",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 交流发电机",
                 "on": false,
                 "visible": false
               },
@@ -2276,7 +2324,7 @@
           {
             "id": "x2",
             "name": "选择性必修二",
-            "count": 3,
+            "count": 4,
             "on": false
           },
           {
@@ -2425,6 +2473,14 @@
                 "title": "电磁感应",
                 "tag": "电磁学",
                 "meta": "第二章 电磁感应",
+                "on": false,
+                "visible": false
+              },
+              {
+                "key": "ac",
+                "title": "交变电流 · 交流发电机",
+                "tag": "交变电流",
+                "meta": "第三章 交变电流 · 交流发电机",
                 "on": false,
                 "visible": false
               },
@@ -3869,7 +3925,7 @@
         {
           "id": "x2",
           "name": "选择性必修二",
-          "count": 3,
+          "count": 4,
           "on": false
         },
         {
@@ -4018,6 +4074,14 @@
               "title": "电磁感应",
               "tag": "电磁学",
               "meta": "第二章 电磁感应",
+              "on": false,
+              "visible": false
+            },
+            {
+              "key": "ac",
+              "title": "交变电流 · 交流发电机",
+              "tag": "交变电流",
+              "meta": "第三章 交变电流 · 交流发电机",
               "on": false,
               "visible": false
             },

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="phy-lens.css">
 <link rel="stylesheet" href="phy-em.css">
 <link rel="stylesheet" href="phy-transformer.css">
+<link rel="stylesheet" href="phy-ac.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -63,6 +64,7 @@
         <button class="subtab" data-phy="equilibrium" role="tab" aria-selected="false">共点力动态平衡</button>
         <button class="subtab" data-phy="lens" role="tab" aria-selected="false">凸透镜成像</button>
         <button class="subtab" data-phy="em" role="tab" aria-selected="false">电磁感应</button>
+        <button class="subtab" data-phy="ac" role="tab" aria-selected="false">交变电流 · 交流发电机</button>
         <button class="subtab" data-phy="transformer" role="tab" aria-selected="false">变压器与输电</button>
         <button class="subtab" data-phy="problem" role="tab" aria-selected="false">题图转模拟</button>
         <button class="subtab" data-phy="phy-exam" role="tab" aria-selected="false">教材核心实验台</button>
@@ -649,6 +651,88 @@
       </div>
       <p class="footer-note">说明：磁通量按 Φ = Φ₀e^-(x/W)² 随磁铁位置变化建模；峰值电动势取 N·|dΦ/dx|max·v，方向按楞次定律判断（从磁铁侧看线圈）。用于理解“磁通量变化产生感应电动势”的定性规律与读写练习，不替代真实实验测量。</p>
     </div>
+    <div id="phy-ac" style="display:none">
+      <div class="workflow" id="acFlow" aria-label="交变电流 · 交流发电机实验流程">
+        <span class="flow-step on"><b>1</b>线圈从中性面开始匀速转动</span>
+        <span class="flow-step"><b>2</b>观察 e–t 按正弦规律变化、Φ–t 按余弦规律变化</span>
+        <span class="flow-step"><b>3</b>调节 N、B、S、f 看峰值 Em=NBSω</span>
+        <span class="flow-step"><b>4</b>对比峰值 Em 与有效值 E=Em/√2</span>
+        <span class="flow-step"><b>5</b>记录转角 θ 对应的 e 与 Φ</span>
+      </div>
+      <div class="apparatus-bar" aria-label="交变电流 · 交流发电机实验器材">
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="4" y="5" width="8" height="14" rx="1"/><rect x="28" y="5" width="8" height="14" rx="1"/><path d="M14 12 L26 12 M18 9 L22 12 L18 15" fill="none"/></svg><b>磁极 N·S</b>·匀强磁场 B</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><rect x="12" y="5" width="16" height="14" rx="2"/><path d="M20 3 L20 21 M16 9 L24 15"/></svg><b>矩形线圈</b>·N 匝</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="14" cy="16" r="4"/><circle cx="26" cy="16" r="4"/><path d="M20 4 L20 12 M10 18 L4 22 M30 18 L36 22"/></svg><b>滑环与电刷</b>·输出</span>
+        <span class="apparatus-chip"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="6"/><path d="M17 9 C19 7 21 7 20 11 C19 15 23 15 24 11"/></svg><b>外电路</b>·小灯泡</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="canvas-wrap ac-canvas-wrap">
+            <canvas id="acCanvas" aria-label="交变电流交流发电机实验装置：匀强磁场中匀速转动的矩形线圈与 e–t、Φ–t 图像"></canvas>
+            <div class="legend">
+              <span><i class="dot" style="background:#f2c14e"></i>矩形线圈</span>
+              <span><i class="dot" style="background:#7fe0d0"></i>e–t 电动势（法线方向 n）</span>
+              <span><i class="dot" style="background:#8cc4ff"></i>Φ–t 磁通量</span>
+              <span><i class="dot" style="background:#ff8a8a"></i>N 极</span>
+              <span><i class="dot" style="background:#8cc4ff"></i>S 极 / 磁场线</span>
+            </div>
+          </div>
+          <p class="sci-figcaption"><b>图 1 · 交流发电机与 e–t / Φ–t 图像</b><span id="acCaption">—</span></p>
+          <div class="metrics ac-metrics" style="margin-top:12px">
+            <div class="metric"><span>峰值电动势 Em</span><b id="acMEm">314.2 V</b></div>
+            <div class="metric"><span>有效值 E = Em/√2</span><b id="acMErms">222.1 V</b></div>
+            <div class="metric"><span>此刻电动势 e</span><b id="acME">0.0 V</b></div>
+            <div class="metric"><span>此刻磁通 Φ</span><b id="acMPhi">0.0100 Wb</b></div>
+          </div>
+          <div class="metrics ac-metrics ac-metrics-2 ac-secondary">
+            <div class="metric"><span>周期 T</span><b id="acMT">0.020 s</b></div>
+            <div class="metric"><span>频率 f</span><b id="acMF">50 Hz</b></div>
+            <div class="metric"><span>磁通峰值 Φm</span><b id="acMPhiMax">0.0100 Wb</b></div>
+          </div>
+          <div class="ac-actions">
+            <button class="btn primary" id="acRun">▶ 开始转动演示</button>
+            <button class="btn" id="acReset">复位</button>
+            <button class="btn small" id="acSave">保存到记录本</button>
+            <a class="btn small" id="acFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
+          </div>
+          <p class="note" id="acSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「交变电流」· 电学平台工位）。</p>
+          <div class="card soft ac-trials">
+            <div class="ac-trials-head"><h3>测量记录</h3><span class="pill" id="acCount">0 组</span></div>
+            <div class="table-wrap">
+              <table class="ac-trial-table">
+                <thead><tr><th>次数</th><th>N/匝</th><th>B/T</th><th>S/cm²</th><th>f/Hz</th><th>θ/°</th><th>Em/V</th><th>E/V</th><th>e/V</th><th>Φ/Wb</th></tr></thead>
+                <tbody id="acRows"><tr><td colspan="10" class="note">转动线圈或拖动“转角 θ”，点击“记录一组数据”，可对比不同 N、B、S、f 下的峰值电动势与瞬时值。</td></tr></tbody>
+              </table>
+            </div>
+            <div class="ac-actions" style="margin-top:8px">
+              <button class="btn small" id="acRecord">记录一组数据</button>
+              <button class="btn small" id="acCsv">导出 CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>实验条件</h2><span class="pill" id="acPos">中性面</span></div>
+          <div class="control"><label><span>线圈匝数 N</span><b id="acNVal">100 匝</b></label><input type="range" id="acN" min="50" max="200" step="10" value="100" aria-label="线圈匝数 N"></div>
+          <div class="control"><label><span>磁感应强度 B</span><b id="acBVal">0.5 T</b></label><input type="range" id="acB" min="0.1" max="1" step="0.1" value="0.5" aria-label="磁感应强度 B"></div>
+          <div class="control"><label><span>线圈面积 S</span><b id="acSVal">200 cm²</b></label><input type="range" id="acS" min="50" max="400" step="50" value="200" aria-label="线圈面积 S"></div>
+          <div class="control"><label><span>转动频率 f（ω = 2πf）</span><b id="acFVal">50 Hz</b></label><input type="range" id="acF" min="10" max="60" step="5" value="50" aria-label="转动频率 f"></div>
+          <div class="control"><label><span>从中性面起转过的转角 θ</span><b id="acAngleVal">0°</b></label><input type="range" id="acAngle" min="0" max="360" step="5" value="0" aria-label="转角 θ"></div>
+          <p class="note" id="acWarn" role="status">中性面：线圈平面与磁场垂直，Φ 最大 = 0.0100 Wb，e = 0；线圈每经过一次中性面，电流方向改变一次。</p>
+          <div class="card soft ac-compare">
+            <h3>峰值 vs 有效值</h3>
+            <div class="ac-compare-row peak"><b>峰值 Em = NBSω</b><span id="acCmpPeak">—</span></div>
+            <div class="ac-compare-row rms"><b>有效值 E = Em/√2</b><span id="acCmpRms">—</span></div>
+            <p class="note" style="margin:4px 0 0">有效值按电流热效应定义：E = Em/√2 ≈ 0.707Em；电表读数、用电器铭牌一般指有效值。</p>
+          </div>
+          <div class="card soft" style="margin-top:10px">
+            <h3>规律与考点</h3>
+            <p class="note" id="acFormula" style="margin:0 0 6px">e = Em·sin(ωt)，Em = NBSω，E = Em/√2，T = 2π/ω = 1/f</p>
+            <p class="note" id="acConclusion" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">说明：采用匀强磁场中匀速转动的矩形线圈模型（N 匝、面积 S、角速度 ω=2πf），从中性面开始计时 e = NBSω·sin(ωt)、Φ = BS·cos(ωt)；不计线圈电阻与自感，动画为慢放演示，读数按实际频率计算。</p>
+    </div>
     <div id="phy-transformer" style="display:none">
       <div class="workflow" id="tfFlow" aria-label="变压器与远距离输电实验流程">
         <span class="flow-step on"><b>1</b>交流电源接入理想变压器</span>
@@ -1007,6 +1091,7 @@
 <script src="phy-lens.js"></script>
 <script src="phy-em.js"></script>
 <script src="phy-transformer.js"></script>
+<script src="phy-ac.js"></script>
 <script src="phy-basics.js"></script>
 <script src="lab-boot.js"></script>
 <script src="phy-projectile.js"></script>

@@ -458,6 +458,7 @@
         if($('#phy-equilibrium')) $('#phy-equilibrium').style.display=which==='equilibrium'?'':'none';
         if($('#phy-lens')) $('#phy-lens').style.display=which==='lens'?'':'none';
         if($('#phy-em')) $('#phy-em').style.display=which==='em'?'':'none';
+        if($('#phy-ac')) $('#phy-ac').style.display=which==='ac'?'':'none';
         if($('#phy-transformer')) $('#phy-transformer').style.display=which==='transformer'?'':'none';
         if($('#phy-problem')) $('#phy-problem').style.display=which==='problem'?'':'none';
         if($('#phy-exam')) $('#phy-exam').style.display=which==='phy-exam'?'':'none';
@@ -472,6 +473,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         if(which!=='problem' && window.PhyProblem && window.PhyProblem.onHide) window.PhyProblem.onHide();
         if(which!=='lens' && window.PhyLens && window.PhyLens.onHide) window.PhyLens.onHide();
         if(which!=='em' && window.PhyEM && window.PhyEM.onHide) window.PhyEM.onHide();
+        if(which!=='ac' && window.PhyAC && window.PhyAC.onHide) window.PhyAC.onHide();
         if(which!=='transformer' && window.PhyTransformer && window.PhyTransformer.onHide) window.PhyTransformer.onHide();
         if(which==='incline'){ drawPhy(); drawPhyGraph(); drawPhyTape(); }
         else if(which==='spring'){ drawSpring(); drawSpringGraph(); }
@@ -481,6 +483,7 @@ if($('#phy-wl-b4')) $('#phy-wl-b4').style.display=which==='wl-b4'?'':'none';
         else if(which==='equilibrium' && window.PhyEquilibrium){ window.PhyEquilibrium.onShow(); }
         else if(which==='lens' && window.PhyLens){ window.PhyLens.onShow(); }
         else if(which==='em' && window.PhyEM){ window.PhyEM.onShow(); }
+        else if(which==='ac' && window.PhyAC){ window.PhyAC.onShow(); }
         else if(which==='transformer' && window.PhyTransformer){ window.PhyTransformer.onShow(); }
         else if(which==='problem' && window.PhyProblem){ window.PhyProblem.onShow(); }
         else if(which==='phy-exam' && window.PhyExam){ window.PhyExam.onShow(); }

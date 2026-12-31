@@ -154,7 +154,7 @@
       mFc:$('#cmMFc'),mLambda:$('#cmMLambda'),mFm:$('#cmMFm'),mDepth:$('#cmMDepth'),
       mTc:$('#cmMTc'),mDeltaF:$('#cmMDeltaF'),mBw:$('#cmMBw'),mTune:$('#cmMTune'),mQuality:$('#cmMQuality'),
       caption:$('#cmCaption'),formula:$('#cmFormula'),conclusion:$('#cmConclusion'),warn:$('#cmWarn'),
-      run:$('#cmRun'),reset:$('#cmReset'),auto:$('#cmTuneAuto'),save:$('#cmSave'),full:$('#cmFullLink'),
+      run:$('#cmRun'),reset:$('#cmReset'),auto:$('#cmTuneAuto'),save:$('#cmSave'),full:$('#cmFullLink'),toSpectrum:$('#cmToSpectrum'),
       saveMsg:$('#cmSaveMsg'),record:$('#cmRecord'),csv:$('#cmCsv'),rows:$('#cmRows'),count:$('#cmCount'),
       ruleRows:Array.prototype.slice.call(document.querySelectorAll('#phy-comm [data-cm-row]'))
     };
@@ -268,6 +268,25 @@
   function autoTune(){
     state.ft=state.fc; state.msg='已自动调谐：接收回路 ft=fc='+fmt(state.fc,0)+' kHz，发生电谐振。';
     syncFromState(); updateUi();
+  }
+  function consumeIncoming(){
+    var WL=window.LabWaveLink; if(!WL) return;
+    var p=WL.take('comm'); if(!p) return;
+    var plan=WL.planComm(p.f); if(!plan) return;
+    state.fc=plan.fc; state.ft=plan.fc; state.playing=false; state.started=true; state.dragging=false;
+    state.msg='已从「'+(WL.SOURCE_LABELS[p.from]||p.from)+'」带入 f='+WL.fmtFreq(p.f)+'：'+plan.note+'。';
+    syncFromState(); updateUi();
+    if(WL.pulse) WL.pulse(els.statePill);
+  }
+  function sendToSpectrum(){
+    var WL=window.LabWaveLink, f=state.fc*1000;
+    if(!WL){ location.href='物理演示.html#spectrum'; return; }
+    var p=WL.make('comm','spectrum',f); if(!p) return;
+    WL.store(p);
+    state.msg='已发送载波 fc='+fmt(state.fc,0)+' kHz → 电磁波谱。';
+    updateUi();
+    var b=document.querySelector('.subtab[data-phy="spectrum"]');
+    if(b) b.click(); else location.href='物理演示.html#spectrum';
   }
   function startRun(){
     state.started=true; state.msg=''; state.playing=true; lastTs=0;
@@ -588,6 +607,7 @@
     if(els.reset) els.reset.addEventListener('click',resetAll);
     if(els.auto) els.auto.addEventListener('click',autoTune);
     if(els.save) els.save.addEventListener('click',saveRecord);
+    if(els.toSpectrum) els.toSpectrum.addEventListener('click',function(e){ if(e&&e.preventDefault) e.preventDefault(); sendToSpectrum(); });
     if(els.record) els.record.addEventListener('click',addTrial);
     if(els.csv) els.csv.addEventListener('click',exportCsv);
     var drag=null;
@@ -631,8 +651,9 @@
     syncFromState(); renderTrials(); updateUi(true);
   }
 
-  api.onShow=function(){ state.visible=true; api.state.visible=true; updateUi(); };
+  api.onShow=function(){ state.visible=true; api.state.visible=true; updateUi(); consumeIncoming(); };
   api.onHide=function(){ state.visible=false; api.state.visible=false; if(state.playing) stopRun(true); state.msg=''; updateUi(); };
+  api.consumeIncoming=consumeIncoming; api.sendToSpectrum=sendToSpectrum;
   api.draw=draw; api.startRun=startRun; api.stopRun=stopRun; api.toggleRun=toggleRun; api.resetAll=resetAll; api.setMode=setMode; api.autoTune=autoTune;
   api.addTrial=addTrial; api.exportCsv=exportCsv; api.saveRecord=saveRecord; api.isVisible=isVisible; api.tuneFromPx=tuneFromPx; api.dialFromPoint=dialFromPoint;
   window.PhyComm=api;

@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="phy-sensor.css">
 <link rel="stylesheet" href="phy-resonance.css">
 <link rel="stylesheet" href="phy-spectrum.css">
+<link rel="stylesheet" href="lab-wave-link.css">
 <link rel="stylesheet" href="phy-cyclo.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
@@ -807,6 +808,7 @@
             <button class="btn primary" id="ocRun">▶ 开始振荡</button>
             <button class="btn" id="ocReset">复位</button>
             <button class="btn small" id="ocSave">保存到记录本</button>
+<a class="btn small wave-link-btn" id="ocToSpectrum" href="物理演示.html#spectrum">联调：在波谱中查看 →</a>
             <a class="btn small" id="ocFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
           </div>
           <p class="note" id="ocSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「电磁振荡」· 电学平台工位）。</p>
@@ -899,6 +901,7 @@
             <button class="btn primary" id="cmRun" type="button">▶ 开始发射演示</button>
             <button class="btn" id="cmReset" type="button">复位</button>
             <button class="btn small" id="cmSave" type="button">保存到记录本</button>
+<a class="btn small wave-link-btn" id="cmToSpectrum" href="物理演示.html#spectrum">联调：在波谱中查看 →</a>
             <a class="btn small" id="cmFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
           </div>
           <p class="note" id="cmSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「无线电发射与接收」· 电学平台工位）。</p>
@@ -1804,7 +1807,8 @@
             <button class="btn primary" id="spRun" type="button" aria-pressed="false">▶ 自动扫频</button>
             <button class="btn" id="spReset" type="button">复位工作点</button>
             <button class="btn small" id="spcSave" type="button">保存到记录本</button>
-            <a class="btn small" id="spOpenComm" href="物理演示.html#comm">去无线电发射与接收</a>
+            <a class="btn small wave-link-btn" id="spOpenComm" href="物理演示.html#comm">联调：送入发射与接收 →</a>
+<a class="btn small wave-link-btn" id="spOpenOsc" href="物理演示.html#osc">联调：送入 LC 振荡 →</a>
             <a class="btn small" id="spFullLink" href="全真实验室.html#station-elec">去全真实验室看记录</a>
           </div>
           <p class="note" id="spSaveMsg" role="status">保存后记录同时写入实验记录本与全真数据桥（来源「电磁波谱」· 电学平台工位）。</p>
@@ -2121,6 +2125,7 @@
 <script src="phy-transformer.js"></script>
 <script src="phy-ac.js"></script>
 <script src="phy-lenz.js"></script>
+<script src="lab-wave-link.js"></script>
 <script src="phy-osc.js"></script>
 <script src="phy-comm.js"></script>
 <script src="phy-ampere.js"></script>

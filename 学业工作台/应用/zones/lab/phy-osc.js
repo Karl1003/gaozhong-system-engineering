@@ -118,7 +118,7 @@
       mT:$('#ocMT'),mF:$('#ocMF'),mLambda:$('#ocMLambda'),mImax:$('#ocMImax'),
       mQ:$('#ocMQ'),mI:$('#ocMI'),mEC:$('#ocMEC'),mEL:$('#ocMEL'),mET:$('#ocMET'),
       caption:$('#ocCaption'),formula:$('#ocFormula'),conclusion:$('#ocConclusion'),warn:$('#ocWarn'),
-      run:$('#ocRun'),reset:$('#ocReset'),save:$('#ocSave'),full:$('#ocFullLink'),
+      run:$('#ocRun'),reset:$('#ocReset'),save:$('#ocSave'),full:$('#ocFullLink'),toSpectrum:$('#ocToSpectrum'),
       saveMsg:$('#ocSaveMsg'),record:$('#ocRecord'),csv:$('#ocCsv'),rows:$('#ocRows'),count:$('#ocCount'),
       ruleRows:Array.prototype.slice.call(document.querySelectorAll('#phy-osc [data-osc-row]'))
     };
@@ -206,6 +206,27 @@
     try{ if(window.LabDataBridge&&window.LabDataBridge.record3D){ window.LabDataBridge.record3D(rec.bridge); bridgeOk=true; } }catch(e){ bridgeOk=false; }
     if(els.saveMsg) els.saveMsg.textContent='已保存：'+rec.summary+'。'+(bridgeOk?'已写入实验记录本与全真数据桥（来源「电磁振荡」· 学科物理 · 电学平台工位）。':'已写入实验记录本。');
     return {record:rec,bridgeOk:bridgeOk};
+  }
+  function consumeIncoming(){
+    var WL=window.LabWaveLink; if(!WL) return;
+    var p=WL.take('osc'); if(!p) return;
+    var plan=WL.planOsc(p.f); if(!plan) return;
+    state.L=plan.L; state.C=plan.C; state.playing=false; state.started=true; state.dragging=false;
+    state.cycles=0; state.phase=0;
+    state.msg='已从「'+(WL.SOURCE_LABELS[p.from]||p.from)+'」带入 f='+WL.fmtFreq(p.f)+'：'+plan.note+'。';
+    syncFromState(); updateUi();
+    if(WL.pulse) WL.pulse(els.statePill);
+  }
+  function sendToSpectrum(){
+    var r=calc(state.L,state.C,state.U0,state.damp,state.cycles); if(!r) return;
+    var WL=window.LabWaveLink, f=r.fKHz*1000;
+    if(!WL){ location.href='物理演示.html#spectrum'; return; }
+    var p=WL.make('osc','spectrum',f); if(!p) return;
+    WL.store(p);
+    state.msg='已发送振荡频率 f='+fmt(r.fKHz,1)+' kHz → 电磁波谱。';
+    updateUi();
+    var b=document.querySelector('.subtab[data-phy="spectrum"]');
+    if(b) b.click(); else location.href='物理演示.html#spectrum';
   }
   function resetAll(){
     stopRun(false);
@@ -565,6 +586,7 @@
     if(els.run) els.run.addEventListener('click',toggleRun);
     if(els.reset) els.reset.addEventListener('click',resetAll);
     if(els.save) els.save.addEventListener('click',saveRecord);
+    if(els.toSpectrum) els.toSpectrum.addEventListener('click',function(e){ if(e&&e.preventDefault) e.preventDefault(); sendToSpectrum(); });
     if(els.record) els.record.addEventListener('click',addTrial);
     if(els.csv) els.csv.addEventListener('click',exportCsv);
 
@@ -607,8 +629,9 @@
     syncFromState(); renderTrials(); updateUi(true);
   }
 
-  api.onShow=function(){ state.visible=true; api.state.visible=true; updateUi(); };
+  api.onShow=function(){ state.visible=true; api.state.visible=true; updateUi(); consumeIncoming(); };
   api.onHide=function(){ state.visible=false; api.state.visible=false; if(state.playing) stopRun(true); state.msg=''; updateUi(); };
+  api.consumeIncoming=consumeIncoming; api.sendToSpectrum=sendToSpectrum;
   api.draw=draw; api.startRun=startRun; api.stopRun=stopRun; api.toggleRun=toggleRun; api.resetAll=resetAll;
   api.addTrial=addTrial; api.exportCsv=exportCsv; api.saveRecord=saveRecord; api.isVisible=isVisible; api.uFromPx=uFromPx;
   window.PhyOsc=api;

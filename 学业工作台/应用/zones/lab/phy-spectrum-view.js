@@ -233,6 +233,28 @@ function onPreset(id){
   state.saveMsg='已切换预置：'+p.label+'。';
   syncUI(); drawCanvas();
 }
+function linkTo(target){
+  var r=currentResult(); if(!r) return;
+  var WL=window.LabWaveLink;
+  if(!WL){ location.href='物理演示.html#'+target; return; }
+  var p=WL.make('spectrum',target,r.f); if(!p) return;
+  WL.store(p);
+  state.playing=false;
+  var plan=target==='comm'?WL.planComm(r.f):WL.planOsc(r.f);
+  state.saveMsg='已发送工作点 f='+WL.fmtFreq(r.f)+' → '+(target==='comm'?'发射与接收':'LC 振荡')+'：'+(plan?plan.note:'')+'。';
+  syncUI();
+  var b=document.querySelector('.subtab[data-phy="'+target+'"]');
+  if(b) b.click(); else location.href='物理演示.html#'+target;
+}
+function consumeIncoming(){
+  var WL=window.LabWaveLink; if(!WL) return;
+  var p=WL.take('spectrum'); if(!p) return;
+  var plan=WL.planSpectrum(p.f); if(!plan) return;
+  state.playing=false; state.dragging=false; state.mode='overview'; state.logf=plan.logf; state.started=true; state.sweepDir=1;
+  state.saveMsg='已从「'+(WL.SOURCE_LABELS[p.from]||p.from)+'」带入 f='+WL.fmtFreq(p.f)+'：'+plan.note+'。';
+  syncUI(); drawCanvas();
+  if(WL.pulse) WL.pulse($('spState'));
+}
 function bind(){
   if(bound) return;
   root=$('phy-spectrum'); if(!root) return;
@@ -270,6 +292,10 @@ function bind(){
   var rc=$('spcRecord'); if(rc) rc.addEventListener('click',addTrial);
   var cs=$('spcCsv'); if(cs) cs.addEventListener('click',exportCsv);
   var sv=$('spcSave'); if(sv) sv.addEventListener('click',saveRecord);
+  [['spOpenComm','comm'],['spOpenOsc','osc']].forEach(function(pair){
+    var el=$(pair[0]); if(!el) return;
+    el.addEventListener('click',function(e){ if(e&&e.preventDefault) e.preventDefault(); linkTo(pair[1]); });
+  });
   canvas.addEventListener('pointerdown',onDown);
   canvas.addEventListener('pointermove',onMove);
   canvas.addEventListener('pointerup',onUp);
@@ -288,6 +314,7 @@ function onShow(){
   syncUI();
   drawCanvas();
   ensureLoop();
+  consumeIncoming();
 }
 function onHide(){
   state.visible=false; state.playing=false; state.dragging=false;

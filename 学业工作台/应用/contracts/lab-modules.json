@@ -2,7 +2,7 @@
   "schema": "workbench/lab-module-contract/v3",
   "version": "1.0.0",
   "owner": "main线（单写者）",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "status": "active",
   "versionSource": "zones/lab/plugin.json",
   "acceptance": "scripts/check-lab-contract.mjs",
@@ -46,7 +46,8 @@
     "lab-phy-selector": "scripts/check-phy-selector.cjs",
     "lab-phy-sensor": "scripts/check-phy-sensor.cjs",
     "lab-phy-resonance": "scripts/check-phy-resonance.cjs",
-    "lab-phy-spectrum": "scripts/check-phy-spectrum.cjs"
+    "lab-phy-spectrum": "scripts/check-phy-spectrum.cjs",
+    "lab-phy-wave-link": "scripts/check-lab-wave-link.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2562,6 +2563,18 @@
       "source": "phy-ac.js",
       "style": "phy-ac.css",
       "suite": "lab-phy-ac",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "lab-wave-link",
+      "title": "电磁链路跨实验联调模型（波谱/发射接收/LC 振荡三向频率互通、中波载波钳制与 LC 参数最近解算、sessionStorage 单次传递与到达脉冲动效）",
+      "api": "LabWaveLink",
+      "kind": "support",
+      "source": "lab-wave-link.js",
+      "style": "lab-wave-link.css",
+      "suite": "lab-phy-wave-link",
       "pages": [
         "物理演示.html"
       ]

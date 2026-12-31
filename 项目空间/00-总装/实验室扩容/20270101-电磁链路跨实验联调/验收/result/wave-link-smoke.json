@@ -1,0 +1,171 @@
+{
+  "page": "物理演示.html#spectrum",
+  "checks": {
+    "hasAll": true,
+    "tab": "spectrum",
+    "panel": "block",
+    "buttons": {
+      "spOpenComm": {
+        "text": "联调：送入发射与接收 →",
+        "w": 158,
+        "h": 31,
+        "shown": true
+      },
+      "spOpenOsc": {
+        "text": "联调：送入 LC 振荡 →",
+        "w": 142,
+        "h": 31,
+        "shown": true
+      },
+      "cmToSpectrum": {
+        "text": "联调：在波谱中查看 →",
+        "w": 0,
+        "h": 0,
+        "shown": true
+      },
+      "ocToSpectrum": {
+        "text": "联调：在波谱中查看 →",
+        "w": 0,
+        "h": 0,
+        "shown": true
+      }
+    },
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30
+    },
+    "note": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 162,
+      "h": 32
+    }
+  },
+  "spectrumToComm": {
+    "before": {
+      "logf": 5.99563519459755,
+      "freq": "9.900×10⁵ Hz"
+    },
+    "tab": "comm",
+    "panel": "block",
+    "fc": 990,
+    "ft": 990,
+    "state": "谐振锁定",
+    "warn": "已从「电磁波谱」带入 f=990 kHz：已带入载波 fc=990 kHz，接收调谐 ft 同步锁定到 990 kHz。",
+    "mFc": "990 kHz",
+    "wavelength": "303 m",
+    "saveMsg": "已发送工作点 f=990 kHz → 发射与接收：已带入载波 fc=990 kHz，接收调谐 ft 同步锁定到 990 kHz。",
+    "flash": true
+  },
+  "commToSpectrum": {
+    "before": {
+      "fc": 1200,
+      "mFc": "1200 kHz",
+      "wavelength": "250 m"
+    },
+    "tab": "spectrum",
+    "panel": "block",
+    "mode": "overview",
+    "logf": 6.079181246047624,
+    "wantLogf": 6.079181246047625,
+    "freq": "1.200×10⁶ Hz",
+    "band": "无线电波 · 中波",
+    "state": "已定位 · 无线电波 · 中波",
+    "saveMsg": "已从「无线电发射与接收」带入 f=1.2 MHz：已在电磁波谱中定位 f=1.2 MHz。",
+    "flash": true
+  },
+  "spectrumToOsc": {
+    "before": {
+      "logf": 6.079181246047624,
+      "freq": "1.200×10⁶ Hz"
+    },
+    "tab": "osc",
+    "panel": "block",
+    "L": 110,
+    "C": 160,
+    "fKHz": 1199.6755221958706,
+    "freqKHz": 1199.6755221958706,
+    "state": "q 最大 · i=0",
+    "warn": "已从「电磁波谱」带入 f=1.2 MHz：已带入 LC 参数 L=110 μH、C=160 pF → f≈1.1997 MHz（与目标相差 0.03%）。",
+    "saveMsg": "已发送工作点 f=1.2 MHz → LC 振荡：已带入 LC 参数 L=110 μH、C=160 pF → f≈1.1997 MHz（与目标相差 0.03%）。",
+    "lVal": "110 μH",
+    "cVal": "160 pF",
+    "flash": true
+  },
+  "oscToSpectrum": {
+    "before": {
+      "fKHz": 1199.6755221958706,
+      "L": 110,
+      "C": 160
+    },
+    "tab": "spectrum",
+    "panel": "block",
+    "logf": 6.079063797734809,
+    "wantLogf": 6.07906379773481,
+    "freq": "1.200×10⁶ Hz",
+    "band": "无线电波 · 中波",
+    "saveMsg": "已从「LC 电磁振荡」带入 f=1.1997 MHz：已在电磁波谱中定位 f=1.1997 MHz。",
+    "flash": true
+  },
+  "clamp": {
+    "before": {
+      "logf": 8,
+      "freq": "1.000×10⁸ Hz"
+    },
+    "tab": "comm",
+    "fc": 1600,
+    "ft": 1600,
+    "warn": "已从「电磁波谱」带入 f=100 MHz：目标 f=100 MHz 超出中波接收范围 500–1600 kHz，已钳制到 fc=1600 kHz。",
+    "mFc": "1600 kHz"
+  },
+  "narrow": {
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "tabOn": true,
+    "button": {
+      "left": 35,
+      "right": 181,
+      "top": 1543,
+      "w": 146,
+      "h": 31,
+      "inside": true
+    },
+    "canvas": {
+      "w": 318,
+      "h": 500
+    },
+    "sticky": {
+      "w": 89,
+      "h": 30,
+      "pos": "fixed",
+      "shown": true
+    },
+    "note": {
+      "w": 162,
+      "h": 31,
+      "pos": "fixed",
+      "shown": true
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "assertions": {
+    "hasAll": true,
+    "buttonsExist": true,
+    "spectrumButtonsShown": true,
+    "stickyFixed": true,
+    "spectrumToComm": true,
+    "commToSpectrum": true,
+    "spectrumToOsc": true,
+    "oscToSpectrum": true,
+    "clampFm": true,
+    "narrowOk": true,
+    "noErrors": true
+  },
+  "pass": true
+}

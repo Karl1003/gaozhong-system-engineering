@@ -14,6 +14,9 @@ export const PHYSICS_JUDGMENT_REL_PATH = '盘点/项目体系/回执/P-209/隔�
 export const EXPECTED_PHYSICS_JUDGMENT_SHA256 = '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2';
 export const EXPECTED_PHYSICS_JUDGMENT_SCHEMA = 'p209-physics-judgment-cards/v1';
 export const EXPECTED_PHYSICS_JUDGMENT_VERSION = 'v1.0';
+export const EXT_MODEL_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v24-题目模型卡-四科扩展/data/题目模型卡四科扩展-v1.json';
+export const EXPECTED_EXT_MODEL_SHA256 = '5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89';
+export const EXPECTED_EXT_MODEL_VERSION = 'v1.1-extended-4subjects';
 
 const EMPTY = {
   enabled: false,
@@ -39,10 +42,19 @@ const EMPTY = {
 };
 
 const EMPTY_PHYSICS = { ...EMPTY, source: PHYSICS_JUDGMENT_REL_PATH };
+const EMPTY_CHEMISTRY = { ...EMPTY, source: JUDGMENT_REL_PATH, modelSource: EXT_MODEL_REL_PATH };
 
 const MODEL_SUBJECTS = Object.freeze({
   math: { code: 'SX', name: '数学', label: '数学' },
-  physics: { code: 'WL', name: '物理', label: '物理' }
+  physics: { code: 'WL', name: '物理', label: '物理' },
+  chemistry: { code: 'HX', name: '化学', label: '化学' }
+});
+
+const EXT_MODEL_OPTIONS = Object.freeze({
+  relPath: EXT_MODEL_REL_PATH,
+  expectedSha: EXPECTED_EXT_MODEL_SHA256,
+  expectedSchema: EXPECTED_MODEL_SCHEMA,
+  expectedVersion: EXPECTED_EXT_MODEL_VERSION
 });
 
 function compactQuestion(card) {
@@ -108,9 +120,13 @@ function sentenceGate(parts) {
   return Boolean(parts && parts.recognize && parts.judge && parts.exclude);
 }
 
-function loadModelCards(workspace, expectedIds, subject) {
-  const file = path.join(workspace, MODEL_REL_PATH);
-  if (!fs.existsSync(file)) return { ok: false, reason: '题目模型卡不存在：' + MODEL_REL_PATH };
+function loadModelCards(workspace, expectedIds, subject, options = {}) {
+  const relPath = options.relPath || MODEL_REL_PATH;
+  const expectedSha = options.expectedSha || EXPECTED_MODEL_SHA256;
+  const expectedSchema = options.expectedSchema || EXPECTED_MODEL_SCHEMA;
+  const expectedVersion = options.expectedVersion || EXPECTED_MODEL_VERSION;
+  const file = path.join(workspace, relPath);
+  if (!fs.existsSync(file)) return { ok: false, reason: '题目模型卡不存在：' + relPath };
   let raw;
   try {
     raw = fs.readFileSync(file, 'utf8');
@@ -124,8 +140,8 @@ function loadModelCards(workspace, expectedIds, subject) {
     return { ok: false, reason: '解析题目模型卡失败：' + error.message };
   }
   const modelSourceSha256 = crypto.createHash('sha256').update(Buffer.from(raw, 'utf8')).digest('hex');
-  if (modelSourceSha256 !== EXPECTED_MODEL_SHA256) return { ok: false, reason: '题目模型卡哈希不匹配：' + modelSourceSha256 };
-  if (parsed.schema !== EXPECTED_MODEL_SCHEMA || parsed.version !== EXPECTED_MODEL_VERSION) return { ok: false, reason: '题目模型卡版本不匹配：' + parsed.schema + ' / ' + parsed.version };
+  if (modelSourceSha256 !== expectedSha) return { ok: false, reason: '题目模型卡哈希不匹配：' + modelSourceSha256 };
+  if (parsed.schema !== expectedSchema || parsed.version !== expectedVersion) return { ok: false, reason: '题目模型卡版本不匹配：' + parsed.schema + ' / ' + parsed.version };
   const sourceModels = Array.isArray(parsed.modelCards) ? parsed.modelCards : [];
   const subjectModels = sourceModels.filter((card) => card.subjectCode === subject.code || card.subject === subject.name);
   if (subjectModels.length !== expectedIds.length) return { ok: false, reason: subject.label + '题目模型卡数量不匹配：' + subjectModels.length + ' vs ' + expectedIds.length };
@@ -326,6 +342,89 @@ export function loadPhysicsJudgment(workspace, pack) {
     reviewStatus: draftCount === physicsQuestions.length ? 'draft' : (draftCount === 0 ? 'reviewed' : 'mixed'),
     modelCount: modelLayer.modelCount,
     modelSource: MODEL_REL_PATH,
+    modelSourceSha256: modelLayer.modelSourceSha256,
+    ids: expectedIds.slice(),
+    cards,
+    types,
+    composites,
+    models: modelLayer.models
+  };
+}
+
+export function loadChemistryJudgment(workspace, pack) {
+  if (process.env.P209_JUDGMENT_OFF === '1') return { ...EMPTY_CHEMISTRY };
+  const fail = (reason) => ({ ...EMPTY_CHEMISTRY, enabled: true, ok: false, reason });
+  if (!pack || !pack.ok) return fail('化学考试数据未通过，判断逻辑卡不加载');
+  const source = readJudgmentSource(workspace, JUDGMENT_REL_PATH, EXPECTED_JUDGMENT_SHA256, EXPECTED_JUDGMENT_SCHEMA, EXPECTED_JUDGMENT_VERSION, '化学');
+  if (!source.ok) return fail(source.reason);
+  const parsed = source.parsed;
+  const chemistryQuestions = (Array.isArray(parsed.questionCards) ? parsed.questionCards : []).filter((card) => card.subject === '化学' || card.subjectCode === 'HX');
+  const chemistryTypes = (Array.isArray(parsed.typeCards) ? parsed.typeCards : []).filter((card) => card.subject === '化学');
+  const chemistryComposites = (Array.isArray(parsed.compositeCards) ? parsed.compositeCards : []).filter((card) => card.subject === '化学');
+  const expectedIds = pack.questions.map((question) => question.id);
+  if (chemistryQuestions.length !== expectedIds.length) return fail('化学真题判断卡数量不匹配：' + chemistryQuestions.length + ' vs ' + expectedIds.length);
+  if (chemistryTypes.length !== 5) return fail('化学题型判断卡数量不匹配：' + chemistryTypes.length + ' vs 5');
+  if (chemistryComposites.length !== 8) return fail('化学复合考法卡数量不匹配：' + chemistryComposites.length + ' vs 8');
+  const types = {};
+  for (const card of chemistryTypes) {
+    const logic = card.logic || {};
+    const valid = card.id && card.name && card.boundary && sentenceGate(card.sentenceParts)
+      && logic.signal && logic.candidate && logic.criterion && logic.boundary && logic.check;
+    if (!valid) return fail('化学题型判断卡未过闸门：' + (card.id || 'unknown'));
+    types[card.id] = compactType(card);
+  }
+  const composites = {};
+  for (const card of chemistryComposites) {
+    const logic = card.logic || {};
+    const valid = card.id && card.name && card.boundary && Array.isArray(card.components) && card.components.length >= 2
+      && card.interface && sentenceGate(card.sentenceParts)
+      && logic.signal && logic.candidate && Array.isArray(logic.components) && logic.interface && logic.check;
+    if (!valid) return fail('化学复合考法卡未过闸门：' + (card.id || 'unknown'));
+    composites[card.id] = compactComposite(card);
+  }
+  const byId = new Map(chemistryQuestions.map((card) => [card.id, card]));
+  if (byId.size !== expectedIds.length) return fail('化学真题判断卡存在重复 id');
+  const cards = {};
+  let linkedCompositeQuestions = 0;
+  let draftCount = 0;
+  for (const id of expectedIds) {
+    const card = byId.get(id);
+    const logic = card && card.logic ? card.logic : {};
+    const choices = card && Array.isArray(card.toolChoices) ? card.toolChoices : [];
+    const compositeIds = card && Array.isArray(card.compositeIds) ? card.compositeIds : [];
+    const valid = Boolean(card)
+      && sentenceGate(card.sentenceParts)
+      && logic.signal && logic.candidate && logic.tool && logic.criterion && logic.check
+      && choices.length === 4 && choices.filter((item) => item.correct).length === 1
+      && card.typeCardId && types[card.typeCardId]
+      && compositeIds.every((compositeId) => composites[compositeId]);
+    if (!valid) return fail('化学真题判断卡未过闸门：' + id);
+    for (const compositeId of compositeIds) {
+      if (!composites[compositeId].questionIds.includes(id)) return fail('化学复合卡未回指真题：' + compositeId + ' / ' + id);
+    }
+    if (compositeIds.length) linkedCompositeQuestions += 1;
+    const compact = compactQuestion(card);
+    if (compact.reviewStatus === 'draft') draftCount += 1;
+    cards[id] = compact;
+  }
+  const modelLayer = loadModelCards(workspace, expectedIds, MODEL_SUBJECTS.chemistry, EXT_MODEL_OPTIONS);
+  if (!modelLayer.ok) return fail(modelLayer.reason);
+  if (draftCount !== chemistryQuestions.length) return fail('化学真题判断卡存在非草案状态：' + draftCount + ' / ' + chemistryQuestions.length);
+  return {
+    enabled: true,
+    ok: true,
+    reason: '',
+    source: JUDGMENT_REL_PATH,
+    sourceSha256: source.sourceSha256,
+    schema: parsed.schema,
+    version: parsed.version,
+    count: chemistryQuestions.length,
+    typeCount: chemistryTypes.length,
+    compositeCount: chemistryComposites.length,
+    linkedCompositeQuestions,
+    reviewStatus: 'draft',
+    modelCount: modelLayer.modelCount,
+    modelSource: EXT_MODEL_REL_PATH,
     modelSourceSha256: modelLayer.modelSourceSha256,
     ids: expectedIds.slice(),
     cards,

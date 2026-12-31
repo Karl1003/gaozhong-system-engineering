@@ -1,0 +1,184 @@
+{
+  "schema": "p209-chemistry-v25-verify/v1",
+  "ok": true,
+  "total": 35,
+  "passed": 35,
+  "failed": [],
+  "assertions": [
+    {
+      "name": "pack-schema",
+      "ok": true,
+      "detail": "p209-chemistry-exam-pack/v1"
+    },
+    {
+      "name": "pack-counts",
+      "ok": true,
+      "detail": "19/15/4"
+    },
+    {
+      "name": "pack-scores",
+      "ok": true,
+      "detail": "100=45+55"
+    },
+    {
+      "name": "time-75min",
+      "ok": true,
+      "detail": "4500"
+    },
+    {
+      "name": "question-sequence",
+      "ok": true,
+      "detail": "GK2026-HX-01,GK2026-HX-02,GK2026-HX-03,GK2026-HX-04,GK2026-HX-05,GK2026-HX-06,GK2026-HX-07,GK2026-HX-08,GK2026-HX-09,GK2026-HX-10,GK2026-HX-11,GK2026-HX-12,GK2026-HX-13,GK2026-HX-14,GK2026-HX-15,GK2026-HX-16,GK2026-HX-17,GK2026-HX-18,GK2026-HX-19"
+    },
+    {
+      "name": "modes",
+      "ok": true,
+      "detail": "single/self-eval"
+    },
+    {
+      "name": "objective-scores",
+      "ok": true,
+      "detail": "15x3"
+    },
+    {
+      "name": "subjective-scores",
+      "ok": true,
+      "detail": "14,14,13,14"
+    },
+    {
+      "name": "objective-answers",
+      "ok": true,
+      "detail": "{\"1\":\"A\",\"2\":\"C\",\"3\":\"C\",\"4\":\"D\",\"5\":\"C\",\"6\":\"B\",\"7\":\"B\",\"8\":\"D\",\"9\":\"A\",\"10\":\"B\",\"11\":\"B\",\"12\":\"C\",\"13\":\"A\",\"14\":\"B\",\"15\":\"D\"}"
+    },
+    {
+      "name": "answers-ready",
+      "ok": true,
+      "detail": "19 ready"
+    },
+    {
+      "name": "figure-dependent-14",
+      "ok": true,
+      "detail": "4,6,7,9,10,11,12,13,14,15,16,17,18,19"
+    },
+    {
+      "name": "figure-flag-sync",
+      "ok": true,
+      "detail": "e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681"
+    },
+    {
+      "name": "figure-images-19",
+      "ok": true,
+      "detail": "19"
+    },
+    {
+      "name": "figure-embedded-integrity",
+      "ok": true,
+      "detail": "sha256"
+    },
+    {
+      "name": "figure-labels",
+      "ok": true,
+      "detail": "labels unique in multi-image questions"
+    },
+    {
+      "name": "figure-notes-preserved",
+      "ok": true,
+      "detail": "notes"
+    },
+    {
+      "name": "figure-notes-balanced",
+      "ok": true,
+      "detail": "no trailing bracket debris"
+    },
+    {
+      "name": "stem-cleaned",
+      "ok": true,
+      "detail": "no figure bracket or table residue in stem"
+    },
+    {
+      "name": "options-cleaned",
+      "ok": true,
+      "detail": "no figure bracket or table residue in options"
+    },
+    {
+      "name": "table-questions",
+      "ok": true,
+      "detail": "Q4/Q13"
+    },
+    {
+      "name": "q17-inline-figure",
+      "ok": true,
+      "detail": "Q17"
+    },
+    {
+      "name": "rubrics",
+      "ok": true,
+      "detail": "23"
+    },
+    {
+      "name": "method-cards",
+      "ok": true,
+      "detail": "19 method cards"
+    },
+    {
+      "name": "formula-temml",
+      "ok": true,
+      "detail": "unique=167 failed=0"
+    },
+    {
+      "name": "report-hash",
+      "ok": true,
+      "detail": "c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9"
+    },
+    {
+      "name": "source-audit",
+      "ok": true,
+      "detail": "audit"
+    },
+    {
+      "name": "judgment-19",
+      "ok": true,
+      "detail": "19"
+    },
+    {
+      "name": "judgment-type-5",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "judgment-composite-8",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "judgment-draft",
+      "ok": true,
+      "detail": "all draft"
+    },
+    {
+      "name": "models-19",
+      "ok": true,
+      "detail": "19"
+    },
+    {
+      "name": "grade-full-objective-45",
+      "ok": true,
+      "detail": "{\"score\":45,\"correct\":15,\"subjectiveMax\":55}"
+    },
+    {
+      "name": "grade-wrong-and-blank",
+      "ok": true,
+      "detail": "{\"score\":36,\"wrong\":[\"GK2026-HX-04\",\"GK2026-HX-13\",\"GK2026-HX-15\"]}"
+    },
+    {
+      "name": "grade-self-eval-no-auto",
+      "ok": true,
+      "detail": "self-eval"
+    },
+    {
+      "name": "storage-roundtrip",
+      "ok": true,
+      "detail": "p209-v25-chemistry-probe"
+    }
+  ]
+}

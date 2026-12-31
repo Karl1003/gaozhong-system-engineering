@@ -5,10 +5,10 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const expectedBytes = 12841904;
-const expectedSha256 = 'f042359ebed08799ba7d036b305f8d9813209b54c4a3a379b1656ee5a0fc1c25';
-const closedBytes = 12665160;
-const closedSha256 = 'd89f778cd9b6625a9c97ea6a8a5b428c783457821ce9991c86c8a09a0c1f1b92';
+const expectedBytes = 14542031;
+const expectedSha256 = 'c618bee498a3c073cbad2500c429fd5b4fa5f92424ef8f78091253937beadc0a';
+const closedBytes = 14269435;
+const closedSha256 = '77a1e1990f59a0f2c8a38ac8f0fa4c24bea586b9369ae82c7ad6c9d5bb62a690';
 const oldIndexSha256 = '4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5';
 const knownPreviewFailures = ['源统计与 meta 一致', '编校修逐条核源', 'Edge 无头自测模式'];
 
@@ -34,7 +34,7 @@ function parseChecks(out) {
 }
 
 function assertAllChecks(checks, label) {
-  if (Object.keys(checks).length !== 54 || !Object.values(checks).every(Boolean)) {
+  if (Object.keys(checks).length !== 57 || !Object.values(checks).every(Boolean)) {
     throw new Error(label + '内部检查未全绿：' + JSON.stringify(Object.entries(checks).filter(([, value]) => !value)));
   }
 }
@@ -51,7 +51,7 @@ if (bytes !== expectedBytes || digest !== expectedSha256) {
 }
 
 const report = JSON.parse(fs.readFileSync(path.join(root, 'report.json'), 'utf8'));
-if (!(report.examPatch && report.examPatch.ok === true && report.examPatch.enabled === true && report.examPatch.version === 'v2split-exam-v1.7' && report.examPatch.paperCount === 2 && Array.isArray(report.examPatch.papers) && report.examPatch.papers.length === 2 && report.examPatch.questionCount === 19 && report.examPatch.totalScore === 150 && report.examPatch.objectiveScore === 73 && report.examPatch.subjectiveScore === 77 && report.examPatch.methodCardCount === 19 && report.examPatch.physics && report.examPatch.physics.questionCount === 15 && report.examPatch.physics.totalScore === 100 && report.examPatch.physics.objectiveScore === 40 && report.examPatch.physics.subjectiveScore === 60 && report.examPatch.physics.checks === 12)) {
+if (!(report.examPatch && report.examPatch.ok === true && report.examPatch.enabled === true && report.examPatch.version === 'v2split-exam-v1.8' && report.examPatch.paperCount === 3 && Array.isArray(report.examPatch.papers) && report.examPatch.papers.length === 3 && report.examPatch.papers.map((item) => item.id).join(',') === 'SX,WL,HX' && report.examPatch.questionCount === 19 && report.examPatch.totalScore === 150 && report.examPatch.objectiveScore === 73 && report.examPatch.subjectiveScore === 77 && report.examPatch.methodCardCount === 19 && report.examPatch.physics && report.examPatch.physics.questionCount === 15 && report.examPatch.physics.totalScore === 100 && report.examPatch.physics.objectiveScore === 40 && report.examPatch.physics.subjectiveScore === 60 && report.examPatch.physics.checks === 12 && report.examPatch.chemistry && report.examPatch.chemistry.questionCount === 19 && report.examPatch.chemistry.totalScore === 100 && report.examPatch.chemistry.objectiveCount === 15 && report.examPatch.chemistry.subjectiveCount === 4 && report.examPatch.chemistry.objectiveScore === 45 && report.examPatch.chemistry.subjectiveScore === 55 && report.examPatch.chemistry.methodCardCount === 19 && report.examPatch.chemistry.figureDependentCount === 14 && report.examPatch.chemistry.figureImageCount === 19 && report.examPatch.chemistry.checks === 16 && report.examPatch.chemistry.sourceHashes.questionsSha256 === 'c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9' && report.examPatch.chemistry.sourceHashes.methodSha256 === 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5' && report.examPatch.chemistry.sourceHashes.pdfSha256 === 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681')) {
   throw new Error('examPatch 报告摘要不匹配：' + JSON.stringify(report.examPatch));
 }
 if (!(report.judgment && report.judgment.enabled === true && report.judgment.ok === true && report.judgment.count === 19 && report.judgment.typeCount === 4 && report.judgment.compositeCount === 10 && report.judgment.linkedCompositeQuestions === 10 && report.judgment.reviewStatus === 'draft' && report.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.judgment.modelCount === 19 && report.judgment.modelSource && report.judgment.modelSource.includes('v22-题目模型卡-v1') && report.judgment.modelSourceSha256 === '595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648')) {
@@ -60,20 +60,23 @@ if (!(report.judgment && report.judgment.enabled === true && report.judgment.ok 
 if (!(report.physicsJudgment && report.physicsJudgment.enabled === true && report.physicsJudgment.ok === true && report.physicsJudgment.count === 15 && report.physicsJudgment.typeCount === 4 && report.physicsJudgment.compositeCount === 7 && report.physicsJudgment.linkedCompositeQuestions === 7 && report.physicsJudgment.reviewStatus === 'draft' && report.physicsJudgment.schema === 'p209-physics-judgment-cards/v1' && report.physicsJudgment.version === 'v1.0' && report.physicsJudgment.sourceSha256 === '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2' && report.physicsJudgment.modelCount === 15 && report.physicsJudgment.modelSource && report.physicsJudgment.modelSource.includes('v22-题目模型卡-v1') && report.physicsJudgment.modelSourceSha256 === '595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648')) {
   throw new Error('physicsJudgment 报告摘要不匹配：' + JSON.stringify(report.physicsJudgment));
 }
+if (!(report.chemistryJudgment && report.chemistryJudgment.enabled === true && report.chemistryJudgment.ok === true && report.chemistryJudgment.count === 19 && report.chemistryJudgment.typeCount === 5 && report.chemistryJudgment.compositeCount === 8 && report.chemistryJudgment.linkedCompositeQuestions === 8 && report.chemistryJudgment.reviewStatus === 'draft' && report.chemistryJudgment.schema === 'p209/exam-judgment-library/v2.1' && report.chemistryJudgment.version === 'v2.1' && report.chemistryJudgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.chemistryJudgment.modelCount === 19 && report.chemistryJudgment.modelSource && report.chemistryJudgment.modelSource.includes('v24-题目模型卡-四科扩展') && report.chemistryJudgment.modelSourceSha256 === '5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89')) {
+  throw new Error('chemistryJudgment 报告摘要不匹配：' + JSON.stringify(report.chemistryJudgment));
+}
 const indexHtml = fs.readFileSync(indexFile, 'utf8');
 if (!indexHtml.includes('"judgment":{') || !indexHtml.includes('data-judgment-qid=') || !indexHtml.includes('data-type-card=') || !indexHtml.includes('data-composite-id=') || !indexHtml.includes('data-model-card=') || !indexHtml.includes('p2ex-jmodel') || !indexHtml.includes('JUDGMENT_MODELS') || !indexHtml.includes('四层判读：模型 / 真题 / 题型 / 复合') || !indexHtml.includes('规则草案 · 未审定')) {
   throw new Error('index 缺少四层判断逻辑卡运行态或草案标注');
 }
-if (!indexHtml.includes('data-exam-open="WL"') || !indexHtml.includes('p2-exam-root-WL') || !indexHtml.includes('p2ex-figure-img') || !indexHtml.includes('data-figure-qid=') || !indexHtml.includes('图依赖 · 官方原卷图') || (indexHtml.match(/data:image\/jpeg;base64,/g) || []).length !== 12) {
-  throw new Error('index 缺少物理第二卷运行态或 12 张内嵌原卷图');
+if (!indexHtml.includes('data-exam-open="WL"') || !indexHtml.includes('p2-exam-root-WL') || !indexHtml.includes('data-exam-open="HX"') || !indexHtml.includes('p2-exam-root-HX') || !indexHtml.includes('p2ex-figure-img') || !indexHtml.includes('data-figure-qid=') || !indexHtml.includes('图依赖 · 官方原卷图') || !indexHtml.includes('p2ex-figcap') || !indexHtml.includes('实验表格（A—D 四项）') || !indexHtml.includes('图 2（反应历程能量变化）') || (indexHtml.match(/data:image\/jpeg;base64,/g) || []).length !== 31) {
+  throw new Error('index 缺少物理第二卷/化学第三卷运行态或 31 张内嵌原卷图');
 }
 
 const closed = run('build-preview-v2.mjs', { env: { P209_JUDGMENT_OFF: '1' } });
 if (closed.status !== 0) throw new Error('judgment-off build exited ' + closed.status + '\n' + closed.out.slice(-1200));
 assertAllChecks(parseChecks(closed.out), '关闭判断逻辑卡时');
 const closedReport = JSON.parse(fs.readFileSync(path.join(root, 'report.json'), 'utf8'));
-if (!(closedReport.judgment && closedReport.judgment.enabled === false && closedReport.judgment.ok === true && closedReport.judgment.count === 0 && closedReport.judgment.modelCount === 0 && closedReport.judgment.sourceSha256 === '' && closedReport.judgment.modelSourceSha256 === '' && closedReport.physicsJudgment && closedReport.physicsJudgment.enabled === false && closedReport.physicsJudgment.ok === true && closedReport.physicsJudgment.count === 0 && closedReport.physicsJudgment.modelCount === 0 && closedReport.physicsJudgment.sourceSha256 === '' && closedReport.physicsJudgment.modelSourceSha256 === '')) {
-  throw new Error('关闭态判断摘要不匹配：' + JSON.stringify({ judgment: closedReport.judgment, physicsJudgment: closedReport.physicsJudgment }));
+if (!(closedReport.judgment && closedReport.judgment.enabled === false && closedReport.judgment.ok === true && closedReport.judgment.count === 0 && closedReport.judgment.modelCount === 0 && closedReport.judgment.sourceSha256 === '' && closedReport.judgment.modelSourceSha256 === '' && closedReport.physicsJudgment && closedReport.physicsJudgment.enabled === false && closedReport.physicsJudgment.ok === true && closedReport.physicsJudgment.count === 0 && closedReport.physicsJudgment.modelCount === 0 && closedReport.physicsJudgment.sourceSha256 === '' && closedReport.physicsJudgment.modelSourceSha256 === '' && closedReport.chemistryJudgment && closedReport.chemistryJudgment.enabled === false && closedReport.chemistryJudgment.ok === true && closedReport.chemistryJudgment.count === 0 && closedReport.chemistryJudgment.modelCount === 0 && closedReport.chemistryJudgment.sourceSha256 === '' && closedReport.chemistryJudgment.modelSourceSha256 === '')) {
+  throw new Error('关闭态判断摘要不匹配：' + JSON.stringify({ judgment: closedReport.judgment, physicsJudgment: closedReport.physicsJudgment, chemistryJudgment: closedReport.chemistryJudgment }));
 }
 if (fs.statSync(indexFile).size !== closedBytes || sha256(indexFile) !== closedSha256) {
   throw new Error('关闭态 index 不匹配：bytes=' + fs.statSync(indexFile).size + ' sha256=' + sha256(indexFile));
@@ -87,7 +90,7 @@ if (fs.statSync(indexFile).size !== expectedBytes || sha256(indexFile) !== expec
 }
 
 const acceptance = run('验收-应试模块.mjs');
-if (acceptance.status !== 0 || !/P209_V2SPLIT_EXAM_PASS 123\/123/.test(acceptance.out)) {
+if (acceptance.status !== 0 || !/P209_V2SPLIT_EXAM_PASS 152\/152/.test(acceptance.out)) {
   throw new Error('应试模块验收未通过：exit=' + acceptance.status + '\n' + acceptance.out.slice(-2000));
 }
 
@@ -133,4 +136,4 @@ if (fs.existsSync(hashList)) {
   console.log('ORIGINAL_HASH_AUDIT files=' + rows.length + ' mismatches=0');
 }
 
-console.log('P209_SPLIT_GATE_OK bytes=' + bytes + ' sha256=' + digest + ' checks=54 exam=123/123');
+console.log('P209_SPLIT_GATE_OK bytes=' + bytes + ' sha256=' + digest + ' checks=57 exam=152/152');

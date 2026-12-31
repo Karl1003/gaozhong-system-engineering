@@ -87,6 +87,7 @@ export function createReport(context) {
   sourceHashes,
   examPatch: examReportOf(context),
   judgment: context.judgmentReport || { enabled: false, ok: true, reason: 'unavailable', source: '', sourceSha256: '', schema: '', version: '', count: 0, typeCount: 0, compositeCount: 0, linkedCompositeQuestions: 0, reviewStatus: '', modelCount: 0, modelSource: '', modelSourceSha256: '', ids: [] },
-  physicsJudgment: context.physicsJudgmentReport || { enabled: false, ok: true, reason: 'unavailable', source: '', sourceSha256: '', schema: '', version: '', count: 0, typeCount: 0, compositeCount: 0, linkedCompositeQuestions: 0, reviewStatus: '', modelCount: 0, modelSource: '', modelSourceSha256: '', ids: [] }
+  physicsJudgment: context.physicsJudgmentReport || { enabled: false, ok: true, reason: 'unavailable', source: '', sourceSha256: '', schema: '', version: '', count: 0, typeCount: 0, compositeCount: 0, linkedCompositeQuestions: 0, reviewStatus: '', modelCount: 0, modelSource: '', modelSourceSha256: '', ids: [] },
+  chemistryJudgment: context.chemistryJudgmentReport || { enabled: false, ok: true, reason: 'unavailable', source: '', sourceSha256: '', schema: '', version: '', count: 0, typeCount: 0, compositeCount: 0, linkedCompositeQuestions: 0, reviewStatus: '', modelCount: 0, modelSource: '', modelSourceSha256: '', ids: [] }
   };
 }

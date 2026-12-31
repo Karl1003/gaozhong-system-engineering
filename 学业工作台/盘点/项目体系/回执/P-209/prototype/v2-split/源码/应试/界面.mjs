@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.7';
+export const EXAM_VERSION = 'v2split-exam-v1.8';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -154,7 +154,8 @@ const EXAM_CSS = `
 .p2-exam-paper .p2-exam-status{margin:0;flex:1 1 240px}
 .p2ex-figure{margin:8px 0 10px;padding:8px;border:1px solid #2a4f78;border-radius:10px;background:#07101e}
 .p2ex-figure-badge{display:inline-block;margin-bottom:6px;padding:1px 8px;border-radius:999px;font-size:12px;color:#f0c37e;background:#1b190e;border:1px solid #7a6330}
-.p2ex-figure-img{display:block;max-width:100%;height:auto;margin:6px 0;padding:4px;border-radius:8px;background:#fff}
+.p2ex-figure-img{display:block;max-width:100%;height:auto;margin:6px 0 2px;padding:4px;border-radius:8px;background:#fff}
+.p2ex-figcap{font-size:12px;color:#9db6d6;margin:0 0 8px;text-align:center}
 .p2ex-fignote{margin-top:4px;font-size:12px;color:#9db6d6}
 .p2ex-fignote summary{cursor:pointer;color:#7ee3f2}
 .p2ex-fignote ul{margin:4px 0 0 18px;padding:0}
@@ -166,7 +167,10 @@ export function renderExamStyles() {
 }
 
 function paperIdOf(pack) {
-  return pack && (pack.subject === 'WL' || pack.subjectName === '物理') ? 'WL' : 'SX';
+  if (!pack) return 'SX';
+  if (pack.subject === 'WL' || pack.subjectName === '物理') return 'WL';
+  if (pack.subject === 'HX' || pack.subjectName === '化学') return 'HX';
+  return 'SX';
 }
 
 export function renderExamCard({ packs, pack }) {
@@ -393,8 +397,10 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     const figure = item.figure;
     if (!figure || !figure.dependent) return '';
     const images = (figure.items || []).map((entry, index) => {
-      const label = '第 ' + item.n + ' 题图' + (figure.items.length > 1 ? '（' + (index + 1) + '）' : '');
-      return '<img class="p2ex-figure-img" loading="lazy" alt="' + esc(label) + '" src="' + esc(entry.dataUri) + '">';
+      const fallback = '第 ' + item.n + ' 题图' + (figure.items.length > 1 ? '（' + (index + 1) + '）' : '');
+      const label = entry.label || fallback;
+      const caption = entry.label ? '<div class="p2ex-figcap">' + esc(entry.label) + ' · 官方原卷图</div>' : '';
+      return '<img class="p2ex-figure-img" loading="lazy" alt="' + esc(label) + '" src="' + esc(entry.dataUri) + '">' + caption;
     }).join('');
     const notes = (figure.notes || []).length
       ? '<details class="p2ex-fignote"><summary>图注文字（辅助转写，非原图）</summary><ul>' + figure.notes.map((line) => '<li>' + rich(line) + '</li>').join('') + '</ul></details>'

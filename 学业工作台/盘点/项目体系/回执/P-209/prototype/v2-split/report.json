@@ -185,8 +185,8 @@
     }
   ],
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 12165882,
-  "sha256": "a87bb67f5096c97cd4d49938a4a0af9ad929b0f1f78dcbbe322296785d388be7",
+  "bytes": 12190282,
+  "sha256": "2e3c3085e07963d766a43b1ed99957170e2f15f3cf7b4288e612619103ab73b5",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "daysLeft": 26,
@@ -404,7 +404,7 @@
     "enabled": true,
     "ok": true,
     "reason": "",
-    "version": "v2split-exam-v1.5",
+    "version": "v2split-exam-v1.6",
     "modules": {
       "data": true,
       "grade": true,
@@ -438,6 +438,9 @@
     "compositeCount": 10,
     "linkedCompositeQuestions": 10,
     "reviewStatus": "draft",
+    "modelCount": 19,
+    "modelSource": "盘点/项目体系/回执/P-209/隔离试跑/v22-题目模型卡-v1/data/题目模型卡-v1.json",
+    "modelSourceSha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648",
     "ids": [
       "GK2026-SX-01",
       "GK2026-SX-02",

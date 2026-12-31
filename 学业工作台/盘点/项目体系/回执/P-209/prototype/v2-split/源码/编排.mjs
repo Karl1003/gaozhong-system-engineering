@@ -29,6 +29,9 @@ function summarizeJudgment(judgment) {
     compositeCount: value.compositeCount || 0,
     linkedCompositeQuestions: value.linkedCompositeQuestions || 0,
     reviewStatus: value.reviewStatus || '',
+    modelCount: value.modelCount || 0,
+    modelSource: value.modelSource || '',
+    modelSourceSha256: value.modelSourceSha256 || '',
     ids: Array.isArray(value.ids) ? value.ids : []
   };
 }

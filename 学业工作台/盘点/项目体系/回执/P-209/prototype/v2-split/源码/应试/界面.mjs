@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.5';
+export const EXAM_VERSION = 'v2split-exam-v1.6';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -137,6 +137,8 @@ const EXAM_CSS = `
 .p2ex-judgment .is-ok{color:#7ef0b2}
 .p2ex-judgment .is-no{color:#ff9d9d}
 .p2ex-judgment-q{margin-top:4px}
+.p2ex-jmodel{border-bottom:1px dashed #2a4f78;padding-bottom:8px}
+.p2ex-jmodel b{color:#5ad1e6}
 .p2ex-judgment-type{margin-top:10px;padding-top:8px;border-top:1px dashed #2a4f78}
 .p2ex-judgment-comp{margin-top:10px;padding-top:8px;border-top:1px dashed #2a4f78}
 .p2ex-jcomp{margin:5px 0;padding:6px 8px;border:1px dashed #2a4f78;border-radius:8px}
@@ -191,6 +193,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
   const JUDGMENT_CARDS = (JUDGMENT && JUDGMENT.cards) || {};
   const JUDGMENT_TYPES = (JUDGMENT && JUDGMENT.types) || {};
   const JUDGMENT_COMPOSITES = (JUDGMENT && JUDGMENT.composites) || {};
+  const JUDGMENT_MODELS = (JUDGMENT && JUDGMENT.models) || {};
   const MODE_LABEL = {
     'single-exact': '单选 · 自动判',
     'multi-partial-v1': '多选 · 部分得分',
@@ -399,6 +402,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
     const logic = card.logic || {};
     const typeCard = card.typeCardId ? JUDGMENT_TYPES[card.typeCardId] : null;
     const compositeCards = (card.compositeIds || []).map((id) => JUDGMENT_COMPOSITES[id]).filter(Boolean);
+    const modelCard = JUDGMENT_MODELS[item.id];
     const draft = (card.reviewStatus || 'draft') !== 'reviewed';
     const chain = judgmentChain([
       ['信号', logic.signal],
@@ -407,8 +411,14 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       ['判据', logic.criterion],
       ['检查', logic.check]
     ]);
-    let html = '<details class="p2ex-judgment" data-judgment-qid="' + esc(item.id) + '" data-judgment-status="' + esc(draft ? 'draft' : 'reviewed') + '" data-type-card="' + esc(card.typeCardId || '') + '" data-composite-count="' + compositeCards.length + '"><summary>判断逻辑卡 · ' + esc(card.short || item.knowledge || '') + '<span class="p2ex-method-tag">三层判读：真题 / 题型 / 复合</span><span class="p2ex-method-tag">' + (draft ? '规则草案 · 未审定' : '已审定') + '</span></summary>';
+    let html = '<details class="p2ex-judgment" data-judgment-qid="' + esc(item.id) + '" data-judgment-status="' + esc(draft ? 'draft' : 'reviewed') + '" data-model-card="' + esc(modelCard ? modelCard.id : '') + '" data-type-card="' + esc(card.typeCardId || '') + '" data-composite-count="' + compositeCards.length + '"><summary>判断逻辑卡 · ' + esc(card.short || item.knowledge || '') + '<span class="p2ex-method-tag">四层判读：模型 / 真题 / 题型 / 复合</span><span class="p2ex-method-tag">' + (draft ? '规则草案 · 未审定' : '已审定') + '</span></summary>';
     if (draft) html += '<div class="p2ex-jdraft">规则草案 · 未审定：仅作做题思路提示，以教材、评分标准与教师意见为准。</div>';
+    if (modelCard) {
+      const ml = modelCard.logic || {};
+      html += '<div class="p2ex-judgment-sec p2ex-jmodel" data-model-card="' + esc(modelCard.id) + '"><b>题目模型 · ' + esc(modelCard.name) + '</b>' + judgmentLines(modelCard.sentenceParts)
+        + judgmentChain([['信号', ml.signal], ['模型', ml.model], ['工具', ml.tool], ['判据', ml.criterion], ['边界', ml.boundary], ['检查', ml.check]])
+        + '</div>';
+    }
     html += '<div class="p2ex-judgment-sec p2ex-judgment-q"><b>① 真题判断 · ' + esc(card.type || '') + '</b>' + judgmentLines(card.sentenceParts) + chain;
     const choices = card.toolChoices || [];
     if (choices.length) html += '<div class="p2ex-judgment-sec"><b>四工具辨析</b><ul>' + choices.map((choice) => '<li class="' + (choice.correct ? 'is-ok' : 'is-no') + '">' + (choice.correct ? '✓ ' : '× ') + rich(choice.name) + '：' + rich(choice.feedback || '') + '</li>').join('') + '</ul></div>';
@@ -730,7 +740,7 @@ function examClientRuntime(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, cre
       methodCardCount: PACK.methodCardCount || 0,
       methodSha256: PACK.methodSha256 || ''
     }),
-    judgment: () => ({ count: Object.keys(JUDGMENT_CARDS).length, ids: Object.keys(JUDGMENT_CARDS), typeCount: Object.keys(JUDGMENT_TYPES).length, compositeCount: Object.keys(JUDGMENT_COMPOSITES).length }),
+    judgment: () => ({ count: Object.keys(JUDGMENT_CARDS).length, ids: Object.keys(JUDGMENT_CARDS), typeCount: Object.keys(JUDGMENT_TYPES).length, compositeCount: Object.keys(JUDGMENT_COMPOSITES).length, modelCount: Object.keys(JUDGMENT_MODELS).length }),
     reset: () => {
       state = STORE.clear();
       reviewFeedback = '';
@@ -755,7 +765,7 @@ export function renderExamClient({ pack, grade, storage, judgment }) {
     '  var PACK = ' + safeJson(pack) + ';',
     '  var FORMULA = ' + safeJson(formula.map) + ';',
     '  var FORMULA_COUNT = ' + formula.count + ';',
-    '  var JUDGMENT = ' + safeJson(judgment && judgment.ok ? { cards: judgment.cards || {}, types: judgment.types || {}, composites: judgment.composites || {} } : { cards: {}, types: {}, composites: {} }) + ';',
+    '  var JUDGMENT = ' + safeJson(judgment && judgment.ok ? { cards: judgment.cards || {}, types: judgment.types || {}, composites: judgment.composites || {}, models: judgment.models || {} } : { cards: {}, types: {}, composites: {}, models: {} }) + ';',
     '  (' + examClientRuntime.toString() + ')(PACK, FORMULA, FORMULA_COUNT, gradeOne, gradeAll, createExamStore, EXAM_STORAGE_KEY, ' + JSON.stringify(EXAM_VERSION) + ', JUDGMENT);',
     '})();'
   ].join('\n');

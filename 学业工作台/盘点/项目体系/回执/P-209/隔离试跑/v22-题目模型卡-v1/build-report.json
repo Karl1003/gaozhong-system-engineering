@@ -1,0 +1,83 @@
+{
+  "schema": "p209-model-cards-build/v1",
+  "date": "2026-12-31",
+  "ok": true,
+  "checks": {
+    "catalogCount": true,
+    "subjectsCovered": true,
+    "questionsExactOnce": true,
+    "familiesComplete": true,
+    "fieldsComplete": true,
+    "sentencesPattern": true,
+    "linksValid": true,
+    "reviewStatusDraft": true,
+    "noPendingMark": true,
+    "sourceShasLocked": true
+  },
+  "stats": {
+    "modelCards": 34,
+    "subjects": {
+      "SX": {
+        "name": "数学",
+        "count": 19
+      },
+      "WL": {
+        "name": "物理",
+        "count": 15
+      }
+    },
+    "families": 15,
+    "compositeLinkedQuestions": 17,
+    "singlePointModels": 17,
+    "linkedTypeCards": 8,
+    "linkedCompositeCards": 17,
+    "sourceQuestions": 34
+  },
+  "outputSha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648",
+  "sources": {
+    "math": {
+      "path": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+      "sha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    },
+    "physics": {
+      "path": "隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
+      "sha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+    }
+  },
+  "ids": [
+    "MD-SX-01",
+    "MD-SX-02",
+    "MD-SX-03",
+    "MD-SX-04",
+    "MD-SX-05",
+    "MD-SX-06",
+    "MD-SX-07",
+    "MD-SX-08",
+    "MD-SX-09",
+    "MD-SX-10",
+    "MD-SX-11",
+    "MD-SX-12",
+    "MD-SX-13",
+    "MD-SX-14",
+    "MD-SX-15",
+    "MD-SX-16",
+    "MD-SX-17",
+    "MD-SX-18",
+    "MD-SX-19",
+    "MD-WL-01",
+    "MD-WL-02",
+    "MD-WL-03",
+    "MD-WL-04",
+    "MD-WL-05",
+    "MD-WL-06",
+    "MD-WL-07",
+    "MD-WL-08",
+    "MD-WL-09",
+    "MD-WL-10",
+    "MD-WL-11",
+    "MD-WL-12",
+    "MD-WL-13",
+    "MD-WL-14",
+    "MD-WL-15"
+  ]
+}

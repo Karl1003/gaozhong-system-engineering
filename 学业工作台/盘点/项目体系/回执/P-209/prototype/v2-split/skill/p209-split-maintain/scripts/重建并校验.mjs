@@ -5,8 +5,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const expectedBytes = 12165882;
-const expectedSha256 = 'a87bb67f5096c97cd4d49938a4a0af9ad929b0f1f78dcbbe322296785d388be7';
+const expectedBytes = 12190282;
+const expectedSha256 = '2e3c3085e07963d766a43b1ed99957170e2f15f3cf7b4288e612619103ab73b5';
 const oldIndexSha256 = '4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5';
 const knownPreviewFailures = ['源统计与 meta 一致', '编校修逐条核源', 'Edge 无头自测模式'];
 
@@ -42,12 +42,12 @@ if (bytes !== expectedBytes || digest !== expectedSha256) {
 }
 
 const report = JSON.parse(fs.readFileSync(path.join(root, 'report.json'), 'utf8'));
-if (!(report.judgment && report.judgment.enabled === true && report.judgment.ok === true && report.judgment.count === 19 && report.judgment.typeCount === 4 && report.judgment.compositeCount === 10 && report.judgment.linkedCompositeQuestions === 10 && report.judgment.reviewStatus === 'draft' && report.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783')) {
+if (!(report.judgment && report.judgment.enabled === true && report.judgment.ok === true && report.judgment.count === 19 && report.judgment.typeCount === 4 && report.judgment.compositeCount === 10 && report.judgment.linkedCompositeQuestions === 10 && report.judgment.reviewStatus === 'draft' && report.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.judgment.modelCount === 19 && report.judgment.modelSource && report.judgment.modelSource.includes('v22-题目模型卡-v1') && report.judgment.modelSourceSha256 === '595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648')) {
   throw new Error('judgment 报告摘要不匹配：' + JSON.stringify(report.judgment));
 }
 const indexHtml = fs.readFileSync(indexFile, 'utf8');
-if (!indexHtml.includes('var JUDGMENT = {') || !indexHtml.includes('data-judgment-qid=') || !indexHtml.includes('data-type-card=') || !indexHtml.includes('data-composite-id=') || !indexHtml.includes('规则草案 · 未审定')) {
-  throw new Error('index 缺少三层判断逻辑卡运行态或草案标注');
+if (!indexHtml.includes('var JUDGMENT = {') || !indexHtml.includes('data-judgment-qid=') || !indexHtml.includes('data-type-card=') || !indexHtml.includes('data-composite-id=') || !indexHtml.includes('data-model-card=') || !indexHtml.includes('p2ex-jmodel') || !indexHtml.includes('JUDGMENT_MODELS') || !indexHtml.includes('四层判读：模型 / 真题 / 题型 / 复合') || !indexHtml.includes('规则草案 · 未审定')) {
+  throw new Error('index 缺少四层判断逻辑卡运行态或草案标注');
 }
 
 const acceptance = run('验收-应试模块.mjs');

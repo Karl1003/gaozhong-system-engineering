@@ -6,6 +6,10 @@ export const JUDGMENT_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/
 export const EXPECTED_JUDGMENT_SHA256 = '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783';
 export const EXPECTED_JUDGMENT_SCHEMA = 'p209/exam-judgment-library/v2.1';
 export const EXPECTED_JUDGMENT_VERSION = 'v2.1';
+export const MODEL_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v22-题目模型卡-v1/data/题目模型卡-v1.json';
+export const EXPECTED_MODEL_SHA256 = '595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648';
+export const EXPECTED_MODEL_SCHEMA = 'p209/exam-model-card-layer/v1';
+export const EXPECTED_MODEL_VERSION = 'v1.0';
 
 const EMPTY = {
   enabled: false,
@@ -20,10 +24,14 @@ const EMPTY = {
   compositeCount: 0,
   linkedCompositeQuestions: 0,
   reviewStatus: '',
+  modelCount: 0,
+  modelSource: MODEL_REL_PATH,
+  modelSourceSha256: '',
   ids: [],
   cards: {},
   types: {},
-  composites: {}
+  composites: {},
+  models: {}
 };
 
 function compactQuestion(card) {
@@ -70,6 +78,58 @@ function compactComposite(card) {
     logic: card.logic || {},
     questionIds: card.questionIds || []
   };
+}
+
+function compactModel(card) {
+  return {
+    id: card.id,
+    modelKey: card.modelKey || '',
+    name: card.name || '',
+    familyName: card.familyName || '',
+    questionIds: card.questionIds || [],
+    sentenceParts: card.sentenceParts || {},
+    logic: card.logic || {},
+    reviewStatus: card.reviewStatus || 'draft'
+  };
+}
+
+function loadModelCards(workspace, expectedIds) {
+  const file = path.join(workspace, MODEL_REL_PATH);
+  if (!fs.existsSync(file)) return { ok: false, reason: '题目模型卡不存在：' + MODEL_REL_PATH };
+  let raw;
+  try {
+    raw = fs.readFileSync(file, 'utf8');
+  } catch (error) {
+    return { ok: false, reason: '读取题目模型卡失败：' + error.message };
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw.replace(/^\uFEFF/, ''));
+  } catch (error) {
+    return { ok: false, reason: '解析题目模型卡失败：' + error.message };
+  }
+  const modelSourceSha256 = crypto.createHash('sha256').update(Buffer.from(raw, 'utf8')).digest('hex');
+  if (modelSourceSha256 !== EXPECTED_MODEL_SHA256) return { ok: false, reason: '题目模型卡哈希不匹配：' + modelSourceSha256 };
+  if (parsed.schema !== EXPECTED_MODEL_SCHEMA || parsed.version !== EXPECTED_MODEL_VERSION) return { ok: false, reason: '题目模型卡版本不匹配：' + parsed.schema + ' / ' + parsed.version };
+  const sourceModels = Array.isArray(parsed.modelCards) ? parsed.modelCards : [];
+  const mathModels = sourceModels.filter((card) => card.subjectCode === 'SX' || card.subject === '数学');
+  if (mathModels.length !== expectedIds.length) return { ok: false, reason: '数学题目模型卡数量不匹配：' + mathModels.length + ' vs ' + expectedIds.length };
+  const models = {};
+  const covered = new Set();
+  for (const card of mathModels) {
+    const logic = card.logic || {};
+    const valid = card.id && card.modelKey && card.name && card.familyName && sentenceGate(card.sentenceParts)
+      && logic.signal && logic.model && logic.tool && logic.criterion && logic.boundary && logic.check
+      && Array.isArray(card.questionIds) && card.questionIds.length === 1
+      && (card.reviewStatus || 'draft') === 'draft';
+    if (!valid) return { ok: false, reason: '数学题目模型卡未过闸门：' + (card.id || 'unknown') };
+    const questionId = card.questionIds[0];
+    if (!expectedIds.includes(questionId) || covered.has(questionId) || models[questionId]) return { ok: false, reason: '数学题目模型卡题号未对齐：' + card.id + ' / ' + questionId };
+    covered.add(questionId);
+    models[questionId] = compactModel(card);
+  }
+  if (expectedIds.some((id) => !covered.has(id))) return { ok: false, reason: '数学题目模型卡未覆盖全部 19 题' };
+  return { ok: true, modelCount: mathModels.length, modelSourceSha256, models };
 }
 
 function sentenceGate(parts) {
@@ -149,6 +209,8 @@ export function loadJudgment(workspace, pack) {
     if (compact.reviewStatus === 'draft') draftCount += 1;
     cards[id] = compact;
   }
+  const modelLayer = loadModelCards(workspace, expectedIds);
+  if (!modelLayer.ok) return fail(modelLayer.reason);
   return {
     enabled: true,
     ok: true,
@@ -162,9 +224,13 @@ export function loadJudgment(workspace, pack) {
     compositeCount: mathComposites.length,
     linkedCompositeQuestions,
     reviewStatus: draftCount === mathQuestions.length ? 'draft' : (draftCount === 0 ? 'reviewed' : 'mixed'),
+    modelCount: modelLayer.modelCount,
+    modelSource: MODEL_REL_PATH,
+    modelSourceSha256: modelLayer.modelSourceSha256,
     ids: expectedIds.slice(),
     cards,
     types,
-    composites
+    composites,
+    models: modelLayer.models
   };
 }

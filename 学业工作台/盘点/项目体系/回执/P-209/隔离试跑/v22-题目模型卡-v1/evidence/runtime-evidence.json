@@ -1,0 +1,161 @@
+{
+  "schema": "p209/exam-model-card-layer/runtime-evidence/v1.0",
+  "checkedAt": "2026-12-31T05:59:58.009Z",
+  "html": {
+    "path": "index.html",
+    "bytes": 117415,
+    "sha256": "71d2043000ba7ed05241b731a9de67a1ad6ad50af463a366cbb5f56d5d564b5e"
+  },
+  "data": {
+    "path": "data/题目模型卡-v1.json",
+    "bytes": 128331,
+    "sha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648"
+  },
+  "stats": {
+    "modelCards": 34,
+    "subjects": {
+      "SX": {
+        "name": "数学",
+        "count": 19
+      },
+      "WL": {
+        "name": "物理",
+        "count": 15
+      }
+    },
+    "families": 15,
+    "compositeLinkedQuestions": 17,
+    "singlePointModels": 17,
+    "linkedTypeCards": 8,
+    "linkedCompositeCards": 17,
+    "sourceQuestions": 34
+  },
+  "pageTitle": "2026 湖北高考数学19题+物理15题 题目模型卡层（隔离草案 v1）",
+  "netRequests": [
+    "file:///E:/%E9%AB%98%E4%B8%AD%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E7%9B%98%E7%82%B9/%E9%A1%B9%E7%9B%AE%E4%BD%93%E7%B3%BB/%E5%9B%9E%E6%89%A7/P-209/%E9%9A%94%E7%A6%BB%E8%AF%95%E8%B7%91/v22-%E9%A2%98%E7%9B%AE%E6%A8%A1%E5%9E%8B%E5%8D%A1-v1/index.html"
+  ],
+  "remoteReqCount": 0,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "shots": [
+    {
+      "file": "evidence/01-all.png",
+      "bytes": 193060
+    },
+    {
+      "file": "evidence/02-math.png",
+      "bytes": 193060
+    },
+    {
+      "file": "evidence/03-search-median.png",
+      "bytes": 165513
+    }
+  ],
+  "assertions": [
+    {
+      "name": "HTML SHA 与 html 报告一致",
+      "ok": true,
+      "detail": "71d2043000ba"
+    },
+    {
+      "name": "HTML 体积与 html 报告一致",
+      "ok": true,
+      "detail": "117415"
+    },
+    {
+      "name": "HTML 数据 SHA 与构建报告一致",
+      "ok": true,
+      "detail": "595df7b99307"
+    },
+    {
+      "name": "离线约束：无 http(s)://、无 @import",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无 fetch / XMLHttpRequest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "单文件内联 DATA 与 window.__modelCards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "34 张模型卡 id 全部在页内",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "三句话样式类与模型族选择器存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "数据规模 34 / 15 族 / 17 复合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "页面标题含题目模型卡层",
+      "ok": true,
+      "detail": "2026 湖北高考数学19题+物理15题 题目模型卡层（隔离草案 v1）"
+    },
+    {
+      "name": "默认渲染 34 张模型卡，首卡 MD-SX-01",
+      "ok": true,
+      "detail": "{\"title\":\"2026 湖北高考数学19题+物理15题 题目模型卡层（隔离草案 v1）\",\"stats\":{\"m\":\"34\",\"sub\":\"2\",\"f\":\"15\",\"c\":\"17\"},\"shown\":\"34\",\"cards\":34,\"firstId\":\"MD-SX-01\",\"firstText\":\"MD-SX-01\\n数学\\n统计与概率\\n统计·中位数定义\\n第 1 题\\n单点模型\\n题目：GK2026-SX-01　知识点：统计（中位数）　工具：定义法（中位数定义）　题型卡：QT-SX-CHOICE\\n作答形态：选择 B\\n判后核对：检查数据是否排序；奇数个取第 (n+1)/2 个。\\n模型三句\\n看到设问：求「中位数」，不是平均数、不是众数，先想题目模型「统计·中位数定义」。\\n发现「中位数的定义就是排序后取中\"}"
+    },
+    {
+      "name": "统计卡显示 34 / 2 / 15 / 17",
+      "ok": true,
+      "detail": "{\"m\":\"34\",\"sub\":\"2\",\"f\":\"15\",\"c\":\"17\"}"
+    },
+    {
+      "name": "筛选数学：19 张且 MD-SX-01..19 连续",
+      "ok": true,
+      "detail": "{\"n\":19,\"shown\":\"19\",\"first\":\"MD-SX-01\",\"last\":\"MD-SX-19\",\"bad\":false}"
+    },
+    {
+      "name": "筛选物理：15 张且含 MD-WL-07",
+      "ok": true,
+      "detail": "{\"n\":15,\"first\":\"MD-WL-01\",\"last\":\"MD-WL-15\",\"hasWL7\":true}"
+    },
+    {
+      "name": "搜索“中位数”命中 MD-SX-01",
+      "ok": true,
+      "detail": "MD-SX-01"
+    },
+    {
+      "name": "模型族筛选函数与导数：3 张（MD-SX-04/06/19）",
+      "ok": true,
+      "detail": "{\"n\":3,\"ids\":[\"MD-SX-04\",\"MD-SX-06\",\"MD-SX-19\"]}"
+    },
+    {
+      "name": "搜索“电磁感应”命中 MD-WL-07",
+      "ok": true,
+      "detail": "MD-WL-07"
+    },
+    {
+      "name": "卡片详情可展开且含看到/步骤/易错/来源",
+      "ok": true,
+      "detail": "{\"before\":false,\"after\":true,\"hasSee\":true,\"hasSteps\":true,\"hasPitfalls\":true,\"hasSource\":true}"
+    },
+    {
+      "name": "页面零 pageerror",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "控制台零 error",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "运行态零远程请求（全离线 file://）",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

@@ -1,0 +1,2548 @@
+{
+  "schema": "p209/exam-model-card-layer/v1",
+  "version": "v1.0",
+  "title": "2026 湖北高考数学19题+物理15题 题目模型卡层（隔离草案）",
+  "generatedAt": "2026-12-31",
+  "reviewStatus": "draft",
+  "note": "全部为从2026湖北卷真题反推的题目模型卡草案·未教师审定；模型卡不替代题型卡、复合卡、考点卡与真题卡。",
+  "sources": {
+    "math": {
+      "path": "隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+      "sha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    },
+    "physics": {
+      "path": "隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
+      "sha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+    }
+  },
+  "stats": {
+    "modelCards": 34,
+    "subjects": {
+      "SX": {
+        "name": "数学",
+        "count": 19
+      },
+      "WL": {
+        "name": "物理",
+        "count": 15
+      }
+    },
+    "families": 15,
+    "compositeLinkedQuestions": 17,
+    "singlePointModels": 17,
+    "linkedTypeCards": 8,
+    "linkedCompositeCards": 17,
+    "sourceQuestions": 34
+  },
+  "families": [
+    {
+      "id": "FAM-SX-STAT",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "统计与概率",
+      "count": 3,
+      "cardIds": [
+        "MD-SX-01",
+        "MD-SX-08",
+        "MD-SX-17"
+      ]
+    },
+    {
+      "id": "FAM-SX-VEC",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "平面向量",
+      "count": 1,
+      "cardIds": [
+        "MD-SX-02"
+      ]
+    },
+    {
+      "id": "FAM-SX-SETTRIG",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "集合与三角函数",
+      "count": 2,
+      "cardIds": [
+        "MD-SX-03",
+        "MD-SX-13"
+      ]
+    },
+    {
+      "id": "FAM-SX-FUNC",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "函数与导数",
+      "count": 3,
+      "cardIds": [
+        "MD-SX-04",
+        "MD-SX-06",
+        "MD-SX-19"
+      ]
+    },
+    {
+      "id": "FAM-SX-SEQ",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "数列",
+      "count": 2,
+      "cardIds": [
+        "MD-SX-07",
+        "MD-SX-14"
+      ]
+    },
+    {
+      "id": "FAM-SX-COMPLEX",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "复数",
+      "count": 1,
+      "cardIds": [
+        "MD-SX-09"
+      ]
+    },
+    {
+      "id": "FAM-SX-SOLID",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "立体几何",
+      "count": 2,
+      "cardIds": [
+        "MD-SX-10",
+        "MD-SX-15"
+      ]
+    },
+    {
+      "id": "FAM-SX-ANALYTIC",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "解析几何",
+      "count": 4,
+      "cardIds": [
+        "MD-SX-05",
+        "MD-SX-11",
+        "MD-SX-12",
+        "MD-SX-18"
+      ]
+    },
+    {
+      "id": "FAM-SX-TRI",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "name": "解三角形",
+      "count": 1,
+      "cardIds": [
+        "MD-SX-16"
+      ]
+    },
+    {
+      "id": "FAM-WL-ATOM",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "name": "原子与光电",
+      "count": 2,
+      "cardIds": [
+        "MD-WL-01",
+        "MD-WL-02"
+      ]
+    },
+    {
+      "id": "FAM-WL-THERMO",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "name": "热学",
+      "count": 1,
+      "cardIds": [
+        "MD-WL-03"
+      ]
+    },
+    {
+      "id": "FAM-WL-MECH",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "name": "力学",
+      "count": 5,
+      "cardIds": [
+        "MD-WL-05",
+        "MD-WL-06",
+        "MD-WL-09",
+        "MD-WL-10",
+        "MD-WL-15"
+      ]
+    },
+    {
+      "id": "FAM-WL-EM",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "name": "电磁学",
+      "count": 4,
+      "cardIds": [
+        "MD-WL-04",
+        "MD-WL-07",
+        "MD-WL-08",
+        "MD-WL-14"
+      ]
+    },
+    {
+      "id": "FAM-WL-LAB",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "name": "实验",
+      "count": 2,
+      "cardIds": [
+        "MD-WL-11",
+        "MD-WL-12"
+      ]
+    },
+    {
+      "id": "FAM-WL-WAVE",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "name": "机械波",
+      "count": 1,
+      "cardIds": [
+        "MD-WL-13"
+      ]
+    }
+  ],
+  "modelCards": [
+    {
+      "id": "MD-SX-01",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-statistics-median",
+      "name": "统计·中位数定义",
+      "familyId": "FAM-SX-STAT",
+      "familyName": "统计与概率",
+      "questionIds": [
+        "GK2026-SX-01"
+      ],
+      "questionNums": [
+        1
+      ],
+      "knowledge": "统计（中位数）",
+      "short": "统计·中位数",
+      "toolName": "定义法（中位数定义）",
+      "aliases": [
+        "中位数",
+        "数据排序",
+        "统计量"
+      ],
+      "typeCardId": "QT-SX-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "设问：求「中位数」，不是平均数、不是众数",
+        "数据个数：5 个（奇数个）",
+        "出口：先从小到大排序，取正中间第 3 个",
+        "选项都是整数，算完直接对选项"
+      ],
+      "think": "先判题型与考法「统计·中位数」，再选工具「定义法（中位数定义）」",
+      "basis": "中位数的定义就是排序后取中间位置，5 个数据取第 3 个；检查：检查数据是否排序；奇数个取第 (n+1)/2 个；工具：定义法（中位数定义）",
+      "sentenceParts": {
+        "recognize": "看到设问：求「中位数」，不是平均数、不是众数，先想题目模型「统计·中位数定义」。",
+        "judge": "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+        "exclude": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+      },
+      "logic": {
+        "signal": "设问：求「中位数」，不是平均数、不是众数",
+        "model": "统计·中位数定义",
+        "tool": "定义法（中位数定义）",
+        "criterion": "中位数的定义就是排序后取中间位置，5 个数据取第 3 个",
+        "boundary": "只适用于求中位数或直接用中位数定义；若问平均数、众数、方差，改走对应统计量模型。",
+        "check": "检查数据是否排序；奇数个取第 (n+1)/2 个。"
+      },
+      "steps": [
+        "把 5 个数据从小到大排：4, 5, 6, 8, 12",
+        "5 个数正中间是第 3 个：6",
+        "对照选项：B 为 6，确定选 B"
+      ],
+      "answerForm": "选择 B",
+      "answerCheck": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+      "pitfalls": [
+        "不排序直接取原顺序中间",
+        "把中位数当平均数（7）",
+        "选项看串行"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-01",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-02",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-vector-basis",
+      "name": "平面向量·基底表示与系数对应",
+      "familyId": "FAM-SX-VEC",
+      "familyName": "平面向量",
+      "questionIds": [
+        "GK2026-SX-02"
+      ],
+      "questionNums": [
+        2
+      ],
+      "knowledge": "平面向量基本定理",
+      "short": "向量·基本定理",
+      "toolName": "基向量对应系数法",
+      "aliases": [
+        "平面向量基本定理",
+        "基底",
+        "系数对应"
+      ],
+      "typeCardId": "QT-SX-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "条件：a、b「不共线」→ 可作基底，表示唯一",
+        "等式：2a + y b = x a - 3b",
+        "设问：求 x、y 的值，出口是数对选项",
+        "先想：同一个向量用同一组基底表示，系数必须对应相等"
+      ],
+      "think": "先判题型与考法「向量·基本定理」，再选工具「基向量对应系数法」",
+      "basis": "不共线向量作基底，表示唯一，直接比 a、b 的系数；检查：代回：2a - 3b = 2a - 3b 恒成立；注意移项符号；工具：基向量对应系数法",
+      "sentenceParts": {
+        "recognize": "看到条件：a、b「不共线」→ 可作基底，表示唯一，先想题目模型「平面向量·基底表示与系数对应」。",
+        "judge": "发现「不共线向量作基底，表示唯一，直接比 a、b 的系数」，就选工具「基向量对应系数法」。",
+        "exclude": "若第一反应是「坐标法」，就不是本题工具：题目没给坐标；先设坐标再算反而绕远"
+      },
+      "logic": {
+        "signal": "条件：a、b「不共线」→ 可作基底，表示唯一",
+        "model": "平面向量·基底表示与系数对应",
+        "tool": "基向量对应系数法",
+        "criterion": "不共线向量作基底，表示唯一，直接比 a、b 的系数",
+        "boundary": "限同一组不共线基底表示同一向量；若要求数量积、模长或夹角，改走向量数量积模型。",
+        "check": "代回：2a - 3b = 2a - 3b 恒成立；注意移项符号。"
+      },
+      "steps": [
+        "把等式看成 a、b 的线性组合：左边 a 系数 2、b 系数 y；右边 a 系数 x、b 系数 -3",
+        "系数对应：x = 2，y = -3",
+        "对照选项：A 为 (2,-3)，确认选 A"
+      ],
+      "answerForm": "选择 A",
+      "answerCheck": "代回：2a - 3b = 2a - 3b 恒成立；注意移项符号。",
+      "pitfalls": [
+        "移项符号错，得 x=-2、y=3",
+        "忽略「不共线」这个基底前提",
+        "两边乱点乘破坏等式"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-02",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-03",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-set-intersection-trig",
+      "name": "集合·交集运算（含三角函数求值）",
+      "familyId": "FAM-SX-SETTRIG",
+      "familyName": "集合与三角函数",
+      "questionIds": [
+        "GK2026-SX-03"
+      ],
+      "questionNums": [
+        3
+      ],
+      "knowledge": "集合运算与三角函数求值",
+      "short": "集合·三角函数值",
+      "toolName": "特殊角求值 + 集合定义",
+      "aliases": [
+        "交集",
+        "特殊角三角函数值",
+        "集合元素"
+      ],
+      "typeCardId": "QT-SX-CHOICE",
+      "compositeIds": [
+        "CP-SX-01"
+      ],
+      "see": [
+        "集合 A 是三个三角函数值，B 是三个实数；求 A∩B",
+        "三个角：7π/6、5π/3、5π/4 都是特殊角",
+        "出口：先求值、再找公共元素，结果是集合选项",
+        "注意选项里含 -√3/2、-1/2、1，先看 A 有没有 -√3/2"
+      ],
+      "think": "先判题型与考法「集合·三角函数值」，再选工具「特殊角求值 + 集合定义」",
+      "basis": "先把 A 中每个元素算出来，再按交集定义找公共元素；检查：A 中没有 -√3/2，可直接排除含 -√3/2 的 A、B、D；工具：特殊角求值 + 集合定义",
+      "sentenceParts": {
+        "recognize": "看到集合 A 是三个三角函数值，B 是三个实数；求 A∩B，先想题目模型「集合·交集运算（含三角函数求值）」。",
+        "judge": "发现「先把 A 中每个元素算出来，再按交集定义找公共元素」，就选工具「特殊角求值 + 集合定义」。",
+        "exclude": "若第一反应是「导数法」，就不是本题工具：没有函数单调性或切线问题，导数是干扰"
+      },
+      "logic": {
+        "signal": "集合 A 是三个三角函数值，B 是三个实数；求 A∩B",
+        "model": "集合·交集运算（含三角函数求值）",
+        "tool": "特殊角求值 + 集合定义",
+        "criterion": "先把 A 中每个元素算出来，再按交集定义找公共元素",
+        "boundary": "先求元素值再按交集定义找公共元素；若考并集、补集或解不等式，改走对应集合运算模型。",
+        "check": "A 中没有 -√3/2，可直接排除含 -√3/2 的 A、B、D。"
+      },
+      "steps": [
+        "sin(7π/6)=sin(π+π/6)=-1/2",
+        "cos(5π/3)=cos(2π-π/3)=1/2",
+        "tan(5π/4)=tan(π+π/4)=1；所以 A={-1/2, 1/2, 1}",
+        "B={-√3/2, 1/2, 1}；公共元素只有 -1/2、1 → C"
+      ],
+      "answerForm": "选择 C",
+      "answerCheck": "A 中没有 -√3/2，可直接排除含 -√3/2 的 A、B、D。",
+      "pitfalls": [
+        "cos(5π/3) 误算为 -1/2",
+        "tan(5π/4) 误算为 -1",
+        "忘记 A 是集合，重复元素只算一次（本题无重复）"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-03",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-04",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-derivative-tangent",
+      "name": "导数·曲线在点处的切线方程",
+      "familyId": "FAM-SX-FUNC",
+      "familyName": "函数与导数",
+      "questionIds": [
+        "GK2026-SX-04"
+      ],
+      "questionNums": [
+        4
+      ],
+      "knowledge": "导数的几何意义（切线方程）",
+      "short": "导数·切线方程",
+      "toolName": "导数法（切线斜率）",
+      "aliases": [
+        "切线",
+        "导数几何意义",
+        "点斜式"
+      ],
+      "typeCardId": "QT-SX-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "曲线 y=5x+8lnx，切点 (1,5)：先验 x=1 时 y=5，点在曲线上",
+        "设问：切线方程 → 斜率 = 导数在 x=1 的值",
+        "出口：直线方程选项，斜率应等于 13",
+        "定义域 x>0，x=1 在定义域内"
+      ],
+      "think": "先判题型与考法「导数·切线方程」，再选工具「导数法（切线斜率）」",
+      "basis": "已知切点求切线，先求导得斜率，再用点斜式；检查：斜率 13，过 (1,5)：13×1-8=5 ✓；工具：导数法（切线斜率）",
+      "sentenceParts": {
+        "recognize": "看到曲线 y=5x+8lnx，切点 (1,5)：先验 x=1 时 y=5，点在曲线上，先想题目模型「导数·曲线在点处的切线方程」。",
+        "judge": "发现「已知切点求切线，先求导得斜率，再用点斜式」，就选工具「导数法（切线斜率）」。",
+        "exclude": "若第一反应是「判别式法」，就不是本题工具：判别式只适用于二次曲线，对数曲线不能直接用"
+      },
+      "logic": {
+        "signal": "曲线 y=5x+8lnx，切点 (1,5)：先验 x=1 时 y=5，点在曲线上",
+        "model": "导数·曲线在点处的切线方程",
+        "tool": "导数法（切线斜率）",
+        "criterion": "已知切点求切线，先求导得斜率，再用点斜式",
+        "boundary": "适用于已知切点求切线；若切点未知或题干为“过某点的切线”，改走设切点求切线模型。",
+        "check": "斜率 13，过 (1,5)：13×1-8=5 ✓。"
+      },
+      "steps": [
+        "求导：y' = 5 + 8/x",
+        "x=1 时斜率 k = 5+8 = 13",
+        "点斜式：y - 5 = 13(x - 1) → y = 13x - 8",
+        "对照选项：D 为 y=13x-8，选 D"
+      ],
+      "answerForm": "选择 D",
+      "answerCheck": "斜率 13，过 (1,5)：13×1-8=5 ✓。",
+      "pitfalls": [
+        "lnx 求导写成 8x 或 8lnx",
+        "点斜式移项整理错",
+        "忘记先验证切点在曲线上"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-04",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-05",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-parabola-focus-distance",
+      "name": "抛物线·待定系数与焦点距离",
+      "familyId": "FAM-SX-ANALYTIC",
+      "familyName": "解析几何",
+      "questionIds": [
+        "GK2026-SX-05"
+      ],
+      "questionNums": [
+        5
+      ],
+      "knowledge": "抛物线的焦点与两点间距离",
+      "short": "抛物线·焦点距离",
+      "toolName": "待定系数法 + 焦点坐标公式",
+      "aliases": [
+        "抛物线",
+        "焦点坐标",
+        "两点间距离"
+      ],
+      "typeCardId": "QT-SX-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "两抛物线 C1: y²=2p1x、C2: x²=2p2y，都过点 (4,8)",
+        "设问：两焦点之间的距离",
+        "出口：含根式选项；先求 p1、p2，再写焦点坐标",
+        "注意 C1 焦点在 x 轴，C2 焦点在 y 轴"
+      ],
+      "think": "先判题型与考法「抛物线·焦点距离」，再选工具「待定系数法 + 焦点坐标公式」",
+      "basis": "点已知，代入求 p；再用焦点公式和两点距离；检查：F1、F2 轴别写反；距离平方 65/4，开方 √65/2；工具：待定系数法 + 焦点坐标公式",
+      "sentenceParts": {
+        "recognize": "看到两抛物线 C1: y²=2p1x、C2: x²=2p2y，都过点 (4,8)，先想题目模型「抛物线·待定系数与焦点距离」。",
+        "judge": "发现「点已知，代入求 p；再用焦点公式和两点距离」，就选工具「待定系数法 + 焦点坐标公式」。",
+        "exclude": "若第一反应是「焦半径定义法」，就不是本题工具：焦半径用于抛物线上的点到焦点距离，本题求两焦点之间距离，先求焦点更直接"
+      },
+      "logic": {
+        "signal": "两抛物线 C1: y²=2p1x、C2: x²=2p2y，都过点 (4,8)",
+        "model": "抛物线·待定系数与焦点距离",
+        "tool": "待定系数法 + 焦点坐标公式",
+        "criterion": "点已知，代入求 p；再用焦点公式和两点距离",
+        "boundary": "适用于两条抛物线过同一点求焦点距离；若考焦半径、准线或直线与抛物线相交，改走对应圆锥曲线模型。",
+        "check": "F1、F2 轴别写反；距离平方 65/4，开方 √65/2。"
+      },
+      "steps": [
+        "C1 过 (4,8)：8² = 2p1·4 → 64=8p1 → p1=8 → 焦点 F1(4,0)",
+        "C2 过 (4,8)：4² = 2p2·8 → 16=16p2 → p2=1 → 焦点 F2(0,1/2)",
+        "距离 = √[(4-0)² + (0-1/2)²] = √(16+1/4) = √65/2",
+        "对照选项：D"
+      ],
+      "answerForm": "选择 D",
+      "answerCheck": "F1、F2 轴别写反；距离平方 65/4，开方 √65/2。",
+      "pitfalls": [
+        "C2 焦点误写成 (p2/2,0)",
+        "p/2 与 p 混用",
+        "漏平方或开方"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-05",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-06",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-param-max-hengcheng",
+      "name": "函数·含参分式最值与恒成立",
+      "familyId": "FAM-SX-FUNC",
+      "familyName": "函数与导数",
+      "questionIds": [
+        "GK2026-SX-06"
+      ],
+      "questionNums": [
+        6
+      ],
+      "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+      "short": "函数最值·含参",
+      "toolName": "分类讨论 + 导数/恒成立转化",
+      "aliases": [
+        "含参函数",
+        "最大值",
+        "恒成立",
+        "分类讨论"
+      ],
+      "typeCardId": "QT-SX-CHOICE",
+      "compositeIds": [
+        "CP-SX-02"
+      ],
+      "see": [
+        "f(x)=(x+2)/(e^x+a) 最大值为 1，求 a",
+        "分母含 e^x+a：a<0 时可能有瑕点，先分类",
+        "设问给的是「最大值恰为 1」，既要上界≤1，也要能取到等号",
+        "出口：a 的单值选项"
+      ],
+      "think": "先判题型与考法「函数最值·含参」，再选工具「分类讨论 + 导数/恒成立转化」",
+      "basis": "先按 a≥0 / a<0 处理定义域，再把最大值 1 转成恒成立 + 取等；检查：a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项；工具：分类讨论 + 导数/恒成立转化",
+      "sentenceParts": {
+        "recognize": "看到f(x)=(x+2)/(e^x+a) 最大值为 1，求 a，先想题目模型「函数·含参分式最值与恒成立」。",
+        "judge": "发现「先按 a≥0 / a<0 处理定义域，再把最大值 1 转成恒成立 + 取等」，就选工具「分类讨论 + 导数/恒成立转化」。",
+        "exclude": "若第一反应是「特殊值代入」，就不是本题工具：代入可排除选项，但不能证明最大值恰为 1，只能验算"
+      },
+      "logic": {
+        "signal": "f(x)=(x+2)/(e^x+a) 最大值为 1，求 a",
+        "model": "函数·含参分式最值与恒成立",
+        "tool": "分类讨论 + 导数/恒成立转化",
+        "criterion": "先按 a≥0 / a<0 处理定义域，再把最大值 1 转成恒成立 + 取等",
+        "boundary": "先按参数分类定义域，再把最大值转恒成立并校验取等；若不含参或只求单调区间，改走导数单调性/极值模型。",
+        "check": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。"
+      },
+      "steps": [
+        "a<0：分母可能为 0；在瑕点附近会出现 f→+∞ 或 f(0)>2 等情况，最大值不可能为 1，舍去",
+        "a≥0：定义域 R，f(x)≤1 ⇔ x+2 ≤ e^x+a 恒成立 ⇔ a ≥ x+2-e^x 恒成立",
+        "设 g(x)=x+2-e^x，g'(x)=1-e^x；x<0 增、x>0 减，g 最大在 x=0，g(0)=1 → a≥1",
+        "还要等号可取：x=0 时 f(0)=2/(1+a)=1 → a=1；选 B"
+      ],
+      "answerForm": "选择 B",
+      "answerCheck": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。",
+      "pitfalls": [
+        "只做恒成立得 a≥1 就停，忘取等",
+        "忽略 a<0 时定义域瑕点",
+        "求导后不判单调区间"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-06",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-07",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-sequence-grouping-parity",
+      "name": "数列·分组求和与奇偶约束（实际建模）",
+      "familyId": "FAM-SX-SEQ",
+      "familyName": "数列",
+      "questionIds": [
+        "GK2026-SX-07"
+      ],
+      "questionNums": [
+        7
+      ],
+      "knowledge": "等差数列与数列分组（实际问题建模）",
+      "short": "数列·分组与奇偶",
+      "toolName": "等差数列求和＋奇偶排除＋选项代入",
+      "aliases": [
+        "等差数列",
+        "分组求和",
+        "奇偶性",
+        "实际背景"
+      ],
+      "typeCardId": "QT-SX-CHOICE",
+      "compositeIds": [
+        "CP-SX-03"
+      ],
+      "see": [
+        "背景：108 座塔分 12 行，先把 a1…a12 写出并核对总和 108",
+        "前 5 项 1,3,3,5,5，后 7 项是首项 7、公差 2 的等差 → 7,9,11,13,15,17,19",
+        "分组：12 个数两两一组，6 组和构成首项 6、公差 d>0 的等差",
+        "奇偶：全是奇数 → 每组两数之和为偶数 → d 必为偶数，可用选项排除"
+      ],
+      "think": "先判题型与考法「数列·分组与奇偶」，再选工具「等差数列求和＋奇偶排除＋选项代入」",
+      "basis": "6 组和的总和等于 108，算出 b1 与 d 的关系，再用奇偶与选项逐一排除；检查：六项和 6×(6+28)/2=108 与总塔数一致；每组两奇数和为偶数，d=4 为偶数；工具：等差数列求和＋奇偶排除＋选项代入",
+      "sentenceParts": {
+        "recognize": "看到背景：108 座塔分 12 行，先把 a1…a12 写出并核对总和 108，先想题目模型「数列·分组求和与奇偶约束（实际建模）」。",
+        "judge": "发现「6 组和的总和等于 108，算出 b1 与 d 的关系，再用奇偶与选项逐一排除」，就选工具「等差数列求和＋奇偶排除＋选项代入」。",
+        "exclude": "若第一反应是「穷举 12 个数的所有两两分组」，就不是本题工具：分组方式极多，没有先利用「6 组和成等差」的整体结构"
+      },
+      "logic": {
+        "signal": "背景：108 座塔分 12 行，先把 a1…a12 写出并核对总和 108",
+        "model": "数列·分组求和与奇偶约束（实际建模）",
+        "tool": "等差数列求和＋奇偶排除＋选项代入",
+        "criterion": "6 组和的总和等于 108，算出 b1 与 d 的关系，再用奇偶与选项逐一排除",
+        "boundary": "适用于先列项再分组的等差求和；若通项直接给出或需错位相减，改走对应数列求和模型。",
+        "check": "六项和 6×(6+28)/2=108 与总塔数一致；每组两奇数和为偶数，d=4 为偶数。"
+      },
+      "steps": [
+        "写全 12 项：1,3,3,5,5,7,9,11,13,15,17,19，总和 17+91=108",
+        "6 组和 b1…b6 成等差，首项 6：6b1+15d=108 → b1=18−2.5d",
+        "d 为偶数：d=2 时 b1=13（奇数，矛盾）；d=6 时 b1=3（奇数，矛盾）；d=8 时 b1=−2（不可能）",
+        "d=4 时 b1=8，可构造 8,12,16,20,24,28，六项和 108，符合 → 选 B"
+      ],
+      "answerForm": "选择 B（d=4）",
+      "answerCheck": "六项和 6×(6+28)/2=108 与总塔数一致；每组两奇数和为偶数，d=4 为偶数。",
+      "pitfalls": [
+        "忘记总和 108 这个总约束",
+        "把 d 当任意整数，忽略两奇数之和为偶数",
+        "后 7 项项数数错（误当 6 项或 8 项）"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-07",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-08",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-expectation-symmetry",
+      "name": "概率统计·对称配对求离散型期望",
+      "familyId": "FAM-SX-STAT",
+      "familyName": "统计与概率",
+      "questionIds": [
+        "GK2026-SX-08"
+      ],
+      "questionNums": [
+        8
+      ],
+      "knowledge": "离散型随机变量的期望（古典概型与对称性）",
+      "short": "期望·对称配对",
+      "toolName": "对称配对求整体坐标和",
+      "aliases": [
+        "数学期望",
+        "对称配对",
+        "古典概型",
+        "删点修正"
+      ],
+      "typeCardId": "QT-SX-CHOICE",
+      "compositeIds": [
+        "CP-SX-04"
+      ],
+      "see": [
+        "U 有 4×4×4=64 个点；Ω=∁_U{P}，样本点 63 个，等可能",
+        "X(A)=x1+x2+x3，求期望",
+        "U 关于原点成对：A 与 −A 都在 U，X(−A)=−X(A)",
+        "只删了 P(1,1,1)，它的相反点 (−1,−1,−1) 还在 → 剩下一对中的单个点贡献 −3"
+      ],
+      "think": "先判题型与考法「期望·对称配对」，再选工具「对称配对求整体坐标和」",
+      "basis": "全部点的坐标和本来为 0，删掉 P 后只剩 −3，再除以 63；检查：分母是 63 不是 64；被删点贡献 +3，所以剩余总和是 −3 不是 +3；工具：对称配对求整体坐标和",
+      "sentenceParts": {
+        "recognize": "看到U 有 4×4×4=64 个点；Ω=∁_U{P}，样本点 63 个，等可能，先想题目模型「概率统计·对称配对求离散型期望」。",
+        "judge": "发现「全部点的坐标和本来为 0，删掉 P 后只剩 −3，再除以 63」，就选工具「对称配对求整体坐标和」。",
+        "exclude": "若第一反应是「逐个列出 X 的 13 个取值算概率」，就不是本题工具：能算但计算量大、易漏，先看对称性能一步到位"
+      },
+      "logic": {
+        "signal": "U 有 4×4×4=64 个点；Ω=∁_U{P}，样本点 63 个，等可能",
+        "model": "概率统计·对称配对求离散型期望",
+        "tool": "对称配对求整体坐标和",
+        "criterion": "全部点的坐标和本来为 0，删掉 P 后只剩 −3，再除以 63",
+        "boundary": "适用于样本点关于原点成对且等可能；若分布列不对称或需逐项列分布，改走分布列建模模型。",
+        "check": "分母是 63 不是 64；被删点贡献 +3，所以剩余总和是 −3 不是 +3。"
+      },
+      "steps": [
+        "对任意 A∈U 都有 −A∈U，且 X(A)+X(−A)=0，所以 U 全部点的 X 总和为 0",
+        "Ω=U 去掉 P(1,1,1)，X(P)=3，故 Ω 中 X 总和 = 0−3 = −3",
+        "Ω 有 63 个等可能点，E(X)=−3/63=−1/21",
+        "对照选项选 A"
+      ],
+      "answerForm": "选择 A（−1/21）",
+      "answerCheck": "分母是 63 不是 64；被删点贡献 +3，所以剩余总和是 −3 不是 +3。",
+      "pitfalls": [
+        "把 P 的 X=3 错加进剩余总和",
+        "忘记去掉 P 仍按 64 个点算",
+        "看到对称就直接答 0，忽略删点破坏平衡"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-08",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-09",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-complex-multi-verify",
+      "name": "复数·共轭/模/运算逐项判定",
+      "familyId": "FAM-SX-COMPLEX",
+      "familyName": "复数",
+      "questionIds": [
+        "GK2026-SX-09"
+      ],
+      "questionNums": [
+        9
+      ],
+      "knowledge": "复数（共轭、模、运算、实数判定）",
+      "short": "复数·多选逐项",
+      "toolName": "定义逐项验证 + 复数运算",
+      "aliases": [
+        "复数",
+        "共轭复数",
+        "复数的模",
+        "多选逐项"
+      ],
+      "typeCardId": "QT-SX-MULTI",
+      "compositeIds": [],
+      "see": [
+        "z=3+2i；多选，逐项判断；全对 6 分，漏选无错按项给分，错选 0 分",
+        "四个选项分别考：共轭、模、平方、分式实数判定",
+        "出口：确定项选全，不确定不蒙；有错选整题 0 分",
+        "先看每个选项对应哪个定义/运算，不要整体硬想"
+      ],
+      "think": "先判题型与考法「复数·多选逐项」，再选工具「定义逐项验证 + 复数运算」",
+      "basis": "四个选项是四类独立考点，逐项按定义算最稳；检查：模是 √13 不是 5；D 要算到底。多选题全对才满分，确定项之外不要乱蒙（错选 0 分，漏选按项给分）；工具：定义逐项验证 + 复数运算",
+      "sentenceParts": {
+        "recognize": "看到z=3+2i；多选，逐项判断；全对 6 分，漏选无错按项给分，错选 0 分，先想题目模型「复数·共轭/模/运算逐项判定」。",
+        "judge": "发现「四个选项是四类独立考点，逐项按定义算最稳」，就选工具「定义逐项验证 + 复数运算」。",
+        "exclude": "若第一反应是「数形结合（单位圆）」，就不是本题工具：单位圆可辅助看模，但选项 C、D 仍要代数运算"
+      },
+      "logic": {
+        "signal": "z=3+2i；多选，逐项判断；全对 6 分，漏选无错按项给分，错选 0 分",
+        "model": "复数·共轭/模/运算逐项判定",
+        "tool": "定义逐项验证 + 复数运算",
+        "criterion": "四个选项是四类独立考点，逐项按定义算最稳",
+        "boundary": "多选逐项按定义验证；若考复数几何意义或轨迹方程，改走复数几何模型。",
+        "check": "模是 √13 不是 5；D 要算到底。多选题全对才满分，确定项之外不要乱蒙（错选 0 分，漏选按项给分）。"
+      },
+      "steps": [
+        "A：共轭 z̄=3-2i ✓",
+        "B：|z|=√(3²+2²)=√13≠5 ✗（5 是常见误算）",
+        "C：z²=9+12i+4i²=5+12i ✓",
+        "D：z+3=6+2i，z-i=3+i；分子分母乘 3-i 得 (6+2i)(3-i)/(9+1)=20/10=2∈R ✓；选 ACD"
+      ],
+      "answerForm": "选择 ACD",
+      "answerCheck": "模是 √13 不是 5；D 要算到底。多选题全对才满分，确定项之外不要乱蒙（错选 0 分，漏选按项给分）。",
+      "pitfalls": [
+        "把 |z| 写成 3+2=5 或 a²+b²=13",
+        "D 分母实数化漏乘共轭",
+        "漏选只拿部分分（3 对项：选 1 得 2、选 2 得 4）；乱蒙错选 0 分"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-09",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-10",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-solid-dihedral-reduction",
+      "name": "立体几何·二面角降维与动态位置判定",
+      "familyId": "FAM-SX-SOLID",
+      "familyName": "立体几何",
+      "questionIds": [
+        "GK2026-SX-10"
+      ],
+      "questionNums": [
+        10
+      ],
+      "knowledge": "空间点线面的位置关系（二面角与距离）",
+      "short": "空间·二面角降维",
+      "toolName": "作垂线降维＋截面余弦定理",
+      "aliases": [
+        "二面角",
+        "点到直线距离",
+        "空间位置关系",
+        "动态几何"
+      ],
+      "typeCardId": "QT-SX-MULTI",
+      "compositeIds": [],
+      "see": [
+        "A、B 是定点；C 到 AB 距离 2，D 到 AB 距离 1",
+        "二面角 C–AB–D 为 60° → 把它化为垂直于 AB 的平面内的夹角",
+        "A、B 只定直线 AB，C、D 的垂足 E、F 在 AB 上的位置可相距任意远（动态）",
+        "出口：判断 A/B/C/D 四个几何结论，多选逐项找反例或证明"
+      ],
+      "think": "先判题型与考法「空间·二面角降维」，再选工具「作垂线降维＋截面余弦定理」",
+      "basis": "过 C、D 向 AB 作垂线，把二面角接到同一截面三角形里求 CG；检查：B 的最小值来自 CG=√3；C 的推理要写「AB⊥CG 与 AB⊥CD 迫使 D=G」；A、D 用极限/反例排除；工具：作垂线降维＋截面余弦定理",
+      "sentenceParts": {
+        "recognize": "看到A、B 是定点；C 到 AB 距离 2，D 到 AB 距离 1，先想题目模型「立体几何·二面角降维与动态位置判定」。",
+        "judge": "发现「过 C、D 向 AB 作垂线，把二面角接到同一截面三角形里求 CG」，就选工具「作垂线降维＋截面余弦定理」。",
+        "exclude": "若第一反应是「建空间坐标系硬算所有点」，就不是本题工具：E、F 在 AB 上的距离未定，坐标参数过多，不如先降维"
+      },
+      "logic": {
+        "signal": "A、B 是定点；C 到 AB 距离 2，D 到 AB 距离 1",
+        "model": "立体几何·二面角降维与动态位置判定",
+        "tool": "作垂线降维＋截面余弦定理",
+        "criterion": "过 C、D 向 AB 作垂线，把二面角接到同一截面三角形里求 CG",
+        "boundary": "适用于两点到定直线距离固定、垂足位置可变的判定；若给出完整坐标求角或距离，改走空间向量建系模型。",
+        "check": "B 的最小值来自 CG=√3；C 的推理要写「AB⊥CG 与 AB⊥CD 迫使 D=G」；A、D 用极限/反例排除。"
+      },
+      "steps": [
+        "作 CE⊥AB 于 E、DF⊥AB 于 F，则 CE=2、DF=1；作 EG∥FD 且 EG=1，∠CEG=60°",
+        "△CEG 中由余弦定理：CG²=2²+1²−2×2×1×cos60°=3，故 CG=√3；而 CD≥CG=√3 → B 对",
+        "C：AB⊥CE 且 AB⊥EG ⇒ AB⊥平面 CEG ⇒ AB⊥CG；若又有 AB⊥CD，则 AB 同时垂直于相交于 C 的 CG、CD，迫使 D 与 G 重合，CG⊥平面 ABD，即 CD⊥平面 ABD → C 对",
+        "A：当 A 与 E 距离趋于无穷，CA、AD 都趋于平行 AB，∠CAD→0°，A 错",
+        "D：若 AB⊥平面 ACD，则平面 CEG 与平面 ACD 重合，A 与 E 重合、D 与 G 重合，∠CAD=∠CEG=60°≠90°，D 错"
+      ],
+      "answerForm": "多选 BC",
+      "answerCheck": "B 的最小值来自 CG=√3；C 的推理要写「AB⊥CG 与 AB⊥CD 迫使 D=G」；A、D 用极限/反例排除。",
+      "pitfalls": [
+        "把二面角误认成 ∠CED 或 ∠CDE",
+        "忽略 E、F 可相距任意远而误判 A",
+        "证 C 时漏写 CG 与 CD 相交于 C"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-10",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-11",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-circle-chord-extremum",
+      "name": "直线与圆·弦长公式与最值（三圆）",
+      "familyId": "FAM-SX-ANALYTIC",
+      "familyName": "解析几何",
+      "questionIds": [
+        "GK2026-SX-11"
+      ],
+      "questionNums": [
+        11
+      ],
+      "knowledge": "直线与圆的位置关系（弦长公式与最值）",
+      "short": "圆·弦长与最值",
+      "toolName": "弦长公式化归＋点到直线距离",
+      "aliases": [
+        "直线与圆",
+        "弦长",
+        "点到直线距离",
+        "最值"
+      ],
+      "typeCardId": "QT-SX-MULTI",
+      "compositeIds": [],
+      "see": [
+        "三个等圆半径都是 1，圆心 C1(−1,0)、C2(1,0)、C3(0,√3)",
+        "直线与三圆都相交于两点 ⇒ 三个圆心到直线距离 d1,d2,d3 都 <1",
+        "弦长 s_i=2√(1−d_i²) → 比较弦长等价于比较圆心到直线距离",
+        "选项含参数 k 范围、直线条数、弦长和最大 → 逐项独立验证"
+      ],
+      "think": "先判题型与考法「圆·弦长与最值」，再选工具「弦长公式化归＋点到直线距离」",
+      "basis": "先把弦长关系变成 d1、d2、d3 的关系，再逐项处理；检查：弦长公式 2√(1−d²) 不要漏系数 2；求出 k 后要回验 d1,d2,d3 都 <1；最值题写清 t 范围 t>0；工具：弦长公式化归＋点到直线距离",
+      "sentenceParts": {
+        "recognize": "看到三个等圆半径都是 1，圆心 C1(−1,0)、C2(1,0)、C3(0,√3)，先想题目模型「直线与圆·弦长公式与最值（三圆）」。",
+        "judge": "发现「先把弦长关系变成 d1、d2、d3 的关系，再逐项处理」，就选工具「弦长公式化归＋点到直线距离」。",
+        "exclude": "若第一反应是「联立圆与直线求交点坐标」，就不是本题工具：三个圆分别联立计算爆炸，且最值不需要交点坐标"
+      },
+      "logic": {
+        "signal": "三个等圆半径都是 1，圆心 C1(−1,0)、C2(1,0)、C3(0,√3)",
+        "model": "直线与圆·弦长公式与最值（三圆）",
+        "tool": "弦长公式化归＋点到直线距离",
+        "criterion": "先把弦长关系变成 d1、d2、d3 的关系，再逐项处理",
+        "boundary": "适用于圆心到直线距离与弦长互化；若直线与圆相切或过定点求切线，改走位置关系/切线模型。",
+        "check": "弦长公式 2√(1−d²) 不要漏系数 2；求出 k 后要回验 d1,d2,d3 都 <1；最值题写清 t 范围 t>0。"
+      },
+      "steps": [
+        "d1=|b−k|/√(1+k²)，d2=|b+k|/√(1+k²)，d3=|b−√3|/√(1+k²)，s_i=2√(1−d_i²)",
+        "B：s1=s2=s3 ⇒ d1=d2=d3；d1=d2 得 k=0 或 b=0。k=0 得 b=√3/2（1 条）；b=0 得 k=±√3（2 条）→ 共 3 条，B 对",
+        "A：三个圆都要相交需 b 同时落入三个开区间；k≥√3/3 时前两圆的 b 区间与第三圆的不相交 → k 不能任意，A 错",
+        "C：取 b=0 时 t=√(k²−2)>0，s1+s2+s3=2(t+2)/√(t²+3)；令等于 3 得 5t²−16t+11=0，t=1 或 11/5，对应 4 条直线 → C 对",
+        "D：b=0 时 f(t)=(t+2)/√(t²+3)，f′(t)=(3−2t)/(t²+3)^(3/2)，t=3/2 取最大 √21/3，弦长和最大 2√21/3 → D 对"
+      ],
+      "answerForm": "多选 BCD",
+      "answerCheck": "弦长公式 2√(1−d²) 不要漏系数 2；求出 k 后要回验 d1,d2,d3 都 <1；最值题写清 t 范围 t>0。",
+      "pitfalls": [
+        "漏掉「与三圆均有两个交点」即 d_i<1 的限定",
+        "解出 k=±√3 后忘记验证其它距离也 <1",
+        "把多选当单选，找到一个正确项就停（漏选只拿部分分）"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-11",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-12",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-hyperbola-eccentricity",
+      "name": "双曲线·化标准方程求离心率",
+      "familyId": "FAM-SX-ANALYTIC",
+      "familyName": "解析几何",
+      "questionIds": [
+        "GK2026-SX-12"
+      ],
+      "questionNums": [
+        12
+      ],
+      "knowledge": "双曲线的离心率",
+      "short": "双曲线·离心率",
+      "toolName": "化标准方程 + 基本量法",
+      "aliases": [
+        "双曲线",
+        "离心率",
+        "标准方程",
+        "基本量"
+      ],
+      "typeCardId": "QT-SX-FILL",
+      "compositeIds": [],
+      "see": [
+        "方程 5x²-6y²=1 不是标准形式，先化标准",
+        "设问：离心率 e=c/a",
+        "双曲线：a² 是 x² 下分母，b² 是 y² 下分母，c²=a²+b²",
+        "出口：根式，需有理化"
+      ],
+      "think": "先判题型与考法「双曲线·离心率」，再选工具「化标准方程 + 基本量法」",
+      "basis": "先化 x²/(1/5)-y²/(1/6)=1，读出 a²、b²，再用 c²=a²+b²；检查：e>1（≈1.354）合理；答案最简根式，也可写 \\frac{\\sqrt{66}}{6}；工具：化标准方程 + 基本量法",
+      "sentenceParts": {
+        "recognize": "看到方程 5x²-6y²=1 不是标准形式，先化标准，先想题目模型「双曲线·化标准方程求离心率」。",
+        "judge": "发现「先化 x²/(1/5)-y²/(1/6)=1，读出 a²、b²，再用 c²=a²+b²」，就选工具「化标准方程 + 基本量法」。",
+        "exclude": "若第一反应是「椭圆关系 c²=a²-b²」，就不是本题工具：这是双曲线；c²=a²+b²，用椭圆关系会算错"
+      },
+      "logic": {
+        "signal": "方程 5x²-6y²=1 不是标准形式，先化标准",
+        "model": "双曲线·化标准方程求离心率",
+        "tool": "化标准方程 + 基本量法",
+        "criterion": "先化 x²/(1/5)-y²/(1/6)=1，读出 a²、b²，再用 c²=a²+b²",
+        "boundary": "双曲线用 c²=a²+b²；若方程已标准或考渐近线、焦点三角形，改走对应双曲线模型。",
+        "check": "e>1（≈1.354）合理；答案最简根式，也可写 \\frac{\\sqrt{66}}{6}。"
+      },
+      "steps": [
+        "两边除以 1：x²/(1/5) - y²/(1/6) = 1",
+        "a²=1/5，b²=1/6",
+        "c²=a²+b²=1/5+1/6=11/30",
+        "e²=c²/a²=(11/30)/(1/5)=11/6 → e=√(11/6)=√66/6"
+      ],
+      "answerForm": "填空 √66/6",
+      "answerCheck": "e>1（≈1.354）合理；答案最简根式，也可写 \\frac{\\sqrt{66}}{6}。",
+      "pitfalls": [
+        "把双曲线当椭圆用 c²=a²-b²",
+        "a² 误读为 5 或 6",
+        "分母有理化错"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-12",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-13",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-trig-parity-monotonic",
+      "name": "三角函数·偶函数与单调性含参求值",
+      "familyId": "FAM-SX-SETTRIG",
+      "familyName": "集合与三角函数",
+      "questionIds": [
+        "GK2026-SX-13"
+      ],
+      "questionNums": [
+        13
+      ],
+      "knowledge": "三角函数的奇偶性与单调性（含参求值）",
+      "short": "三角·偶函数单调",
+      "toolName": "偶函数条件定候选＋单调性筛选",
+      "aliases": [
+        "三角函数",
+        "偶函数",
+        "单调性",
+        "含参求值"
+      ],
+      "typeCardId": "QT-SX-FILL",
+      "compositeIds": [],
+      "see": [
+        "f(x)=2sin(ax+θ)，a∈Z，0≤θ<2π",
+        "偶函数 ⇒ 对称轴是 x=0 ⇒ θ=π/2 或 3π/2（在给定范围内）",
+        "在 (0,π/2) 单调递增 + 半周期约束得 |a|≤2，a≠0 ⇒ |a|=1 或 2",
+        "两个空：先定 θ，再算 f(2π/3)"
+      ],
+      "think": "先判题型与考法「三角·偶函数单调」，再选工具「偶函数条件定候选＋单调性筛选」",
+      "basis": "先用偶函数把 θ 缩到两个，再用单调性排除一个，最后代入求值；检查：回代 |a|=1 和 |a|=2 都验证单调递增；cos(2π/3)=−1/2、cos(4π/3)=−1/2，别弄错符号；工具：偶函数条件定候选＋单调性筛选",
+      "sentenceParts": {
+        "recognize": "看到f(x)=2sin(ax+θ)，a∈Z，0≤θ<2π，先想题目模型「三角函数·偶函数与单调性含参求值」。",
+        "judge": "发现「先用偶函数把 θ 缩到两个，再用单调性排除一个，最后代入求值」，就选工具「偶函数条件定候选＋单调性筛选」。",
+        "exclude": "若第一反应是「求导后积分还原」，就不是本题工具：求导可用来判单调，但无需积分，直接把 θ 代入检验更快"
+      },
+      "logic": {
+        "signal": "f(x)=2sin(ax+θ)，a∈Z，0≤θ<2π",
+        "model": "三角函数·偶函数与单调性含参求值",
+        "tool": "偶函数条件定候选＋单调性筛选",
+        "criterion": "先用偶函数把 θ 缩到两个，再用单调性排除一个，最后代入求值",
+        "boundary": "适用于 f(x)=A sin(ax+θ) 含参且限定单调区间；若求周期、对称中心或图象变换，改走三角函数图象模型。",
+        "check": "回代 |a|=1 和 |a|=2 都验证单调递增；cos(2π/3)=−1/2、cos(4π/3)=−1/2，别弄错符号。"
+      },
+      "steps": [
+        "f 为偶函数 ⇒ f(−x)=f(x)；x=0 处 sinθ=±1 ⇒ θ=π/2 或 3π/2",
+        "θ=π/2：f=2cos(ax)=2cos(|a|x)，在 (0,π/2) 单调递减，不合",
+        "θ=3π/2：f=−2cos(ax)=−2cos(|a|x)；由单调增区间长度要求 |a|≤2，|a|=1,2 时在 (0,π/2) 均递增，合",
+        "f(2π/3)=−2cos(2|a|π/3)：|a|=1 时 −2cos(2π/3)=1；|a|=2 时 −2cos(4π/3)=1 → 两空为 3π/2 与 1"
+      ],
+      "answerForm": "① 3π/2；② 1",
+      "answerCheck": "回代 |a|=1 和 |a|=2 都验证单调递增；cos(2π/3)=−1/2、cos(4π/3)=−1/2，别弄错符号。",
+      "pitfalls": [
+        "只记得 θ=π/2，漏掉 3π/2",
+        "忽视 |a|≤2 或漏掉 a≠0",
+        "cos(4π/3) 符号算错导致第二空得 −1"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-13",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-14",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-sequence-block-ratio",
+      "name": "数列·三项分块与等比存在性最值",
+      "familyId": "FAM-SX-SEQ",
+      "familyName": "数列",
+      "questionIds": [
+        "GK2026-SX-14"
+      ],
+      "questionNums": [
+        14
+      ],
+      "knowledge": "数列与等比数列（存在性探究与最值）",
+      "short": "数列·三项分块",
+      "toolName": "三项分块＋按起点模 3 分类",
+      "aliases": [
+        "数列",
+        "三项分块",
+        "等比数列",
+        "存在性",
+        "最值"
+      ],
+      "typeCardId": "QT-SX-FILL",
+      "compositeIds": [
+        "CP-SX-05"
+      ],
+      "see": [
+        "条件：对任意 n∈N*，a1+…+a_{3n}=n²+n",
+        "先做差：每连续三项块和 T_n=2n",
+        "存在连续 9 项成等比，公比 q，求 q 最大值",
+        "9 项起点 k 按除以 3 的余数分三类，只有完整三项块的和能直接用"
+      ],
+      "think": "先判题型与考法「数列·三项分块」，再选工具「三项分块＋按起点模 3 分类」",
+      "basis": "块和 T_n=2n 是唯一硬条件，9 项跨块情况取决于起点 mod 3；检查：空填化简根式；q³≤3/2 的等号在 m=0（k=2）或 m=1（k=3）可取；q 最大要开立方；工具：三项分块＋按起点模 3 分类",
+      "sentenceParts": {
+        "recognize": "看到条件：对任意 n∈N*，a1+…+a_{3n}=n²+n，先想题目模型「数列·三项分块与等比存在性最值」。",
+        "judge": "发现「块和 T_n=2n 是唯一硬条件，9 项跨块情况取决于起点 mod 3」，就选工具「三项分块＋按起点模 3 分类」。",
+        "exclude": "若第一反应是「先求通项 a_n 再解方程」，就不是本题工具：题目只给每三项的和，通项不唯一，求不出具体 a_n"
+      },
+      "logic": {
+        "signal": "条件：对任意 n∈N*，a1+…+a_{3n}=n²+n",
+        "model": "数列·三项分块与等比存在性最值",
+        "tool": "三项分块＋按起点模 3 分类",
+        "criterion": "块和 T_n=2n 是唯一硬条件，9 项跨块情况取决于起点 mod 3",
+        "boundary": "适用于只给每连续三项块和的条件；若给出通项或递推关系，改走通项/递推模型。",
+        "check": "空填化简根式；q³≤3/2 的等号在 m=0（k=2）或 m=1（k=3）可取；q 最大要开立方。"
+      },
+      "steps": [
+        "T_n=(n²+n)−[(n−1)²+(n−1)]=2n，即第 n 个三项块和为 2n",
+        "设 9 项为 x,xq,…,xq⁸，C=1+q+q²>0",
+        "k=3m+1：含三个完整块 → xC=2(m+1)，xq³C=2(m+2)，xq⁶C=2(m+3)，前两式给 q³=(m+2)/(m+1)，后两式给 q³=(m+3)/(m+2)，矛盾 → 无解",
+        "k=3m+2：两个完整块 → q³=(m+3)/(m+2)≤3/2（m≥0）",
+        "k=3m：两个完整块 → q³=(m+2)/(m+1)≤3/2（m≥1）；综上 q³≤3/2，q≤∛(3/2)=∛12/2"
+      ],
+      "answerForm": "∛12/2（即 (3/2)^(1/3)）",
+      "answerCheck": "空填化简根式；q³≤3/2 的等号在 m=0（k=2）或 m=1（k=3）可取；q 最大要开立方。",
+      "pitfalls": [
+        "忘记按起点 mod 3 分三类",
+        "只算整块起点 k=3m+1 发现矛盾就以为无解",
+        "把 q³≤3/2 直接当成 q≤3/2"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-14",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-15",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-prism-parallel-distance",
+      "name": "立体几何·直三棱柱线面平行与点面距离（线面角定参）",
+      "familyId": "FAM-SX-SOLID",
+      "familyName": "立体几何",
+      "questionIds": [
+        "GK2026-SX-15"
+      ],
+      "questionNums": [
+        15
+      ],
+      "knowledge": "立体几何（线面平行证明与点到平面距离）",
+      "short": "立几·线面角",
+      "toolName": "中位线定理＋建系算线面角",
+      "aliases": [
+        "直三棱柱",
+        "线面平行",
+        "线面角",
+        "点面距",
+        "中位线"
+      ],
+      "typeCardId": "QT-SX-SOLVE",
+      "compositeIds": [
+        "CP-SX-06"
+      ],
+      "see": [
+        "直三棱柱：侧棱 CC₁⊥底面，∠ACB=90° ⇒ CA、CB、CC₁ 两两垂直",
+        "D、E 分别是 AB、AC₁ 的中点 → 看到两个中点先想中位线",
+        "(1) 要证线面平行：在平面 BCC₁B₁ 内找与 DE 平行的直线（连 BC₁）",
+        "(2) 已知 CC₁=2、线面角 45° → 先设 AC=BC=2t 定出边长，再求点到平面距离"
+      ],
+      "think": "先判题型与考法「立几·线面角」，再选工具「中位线定理＋建系算线面角」",
+      "basis": "第(1)问用中位线找平行线，第(2)问建系、用线面角公式定 t；检查：线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 x 坐标 1，不是 ED 长度 √2；工具：中位线定理＋建系算线面角",
+      "sentenceParts": {
+        "recognize": "看到直三棱柱：侧棱 CC₁⊥底面，∠ACB=90° ⇒ CA、CB、CC₁ 两两垂直，先想题目模型「立体几何·直三棱柱线面平行与点面距离（线面角定参）」。",
+        "judge": "发现「第(1)问用中位线找平行线，第(2)问建系、用线面角公式定 t」，就选工具「中位线定理＋建系算线面角」。",
+        "exclude": "若第一反应是「等体积法直接求距离」，就不是本题工具：求的是线到面的距离，且要先由线面角定出边长 2t，等体积法不能先做"
+      },
+      "logic": {
+        "signal": "直三棱柱：侧棱 CC₁⊥底面，∠ACB=90° ⇒ CA、CB、CC₁ 两两垂直",
+        "model": "立体几何·直三棱柱线面平行与点面距离（线面角定参）",
+        "tool": "中位线定理＋建系算线面角",
+        "criterion": "第(1)问用中位线找平行线，第(2)问建系、用线面角公式定 t",
+        "boundary": "适用于直三棱柱中中位线证平行、建系由线面角定参；若求二面角或外接球，改走对应空间角/球模型。",
+        "check": "线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 x 坐标 1，不是 ED 长度 √2。"
+      },
+      "steps": [
+        "(1) 连接 BC₁，在 △ABC₁ 中 D、E 分别为 AB、AC₁ 的中点 ⇒ DE∥BC₁；DE⊄平面 BCC₁B₁，BC₁⊂平面 BCC₁B₁ ⇒ DE∥平面 BCC₁B₁",
+        "(2) 设 AC=BC=2t；以 C 为原点、CB 为 x 轴、CA 为 y 轴、CC₁ 为 z 轴：D(t,t,0)，E(0,t,1)，ED=(t,0,−1)",
+        "平面 ACC₁A₁ 的法向量 n=(1,0,0)；线面角 45° ⇒ |ED·n|/(|ED||n|)=sin45° ⇒ t/√(t²+1)=√2/2 ⇒ t=1",
+        "DE∥平面 BCC₁B₁，线到面距离等于点 D 到面距离；平面 BCC₁B₁ 是 x=0，D(1,1,0) 到其距离为 1"
+      ],
+      "answerForm": "(1) 证明见解析；(2) 1",
+      "answerCheck": "线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 x 坐标 1，不是 ED 长度 √2。",
+      "pitfalls": [
+        "证线面平行漏写「DE 不在平面内」",
+        "线面角公式把 sin 写成 cos",
+        "设 AC=BC=2t 后忘记回代 t=1"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-15",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-16",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-triangle-cosine-coordinate",
+      "name": "解三角形·余弦定理与建系向量求线段",
+      "familyId": "FAM-SX-TRI",
+      "familyName": "解三角形",
+      "questionIds": [
+        "GK2026-SX-16"
+      ],
+      "questionNums": [
+        16
+      ],
+      "knowledge": "解三角形（余弦定理）与坐标法求线段长",
+      "short": "解三角形·建系",
+      "toolName": "余弦定理＋建系用向量平行垂直",
+      "aliases": [
+        "解三角形",
+        "余弦定理",
+        "建系",
+        "向量垂直",
+        "线段长"
+      ],
+      "typeCardId": "QT-SX-SOLVE",
+      "compositeIds": [
+        "CP-SX-07"
+      ],
+      "see": [
+        "(1) AB=3，BC=2√3，cosB=√3/3 → 两边夹一角，余弦定理求 AC，再用余弦定理求 cosA",
+        "(2) D 在 BA 延长线上、DE∥BC、AE⊥AC、DE=√6 → 多组平行垂直，适合建坐标系",
+        "设 AD=t>0，D 坐标含 t；E 由 DE=λ·BC 表示；AE⊥AC 给 λ 与 t 的关系",
+        "出口：CE 线段长"
+      ],
+      "think": "先判题型与考法「解三角形·建系」，再选工具「余弦定理＋建系用向量平行垂直」",
+      "basis": "第(1)问两用余弦定理，第(2)问把平行和垂直翻译成向量方程；检查：(1) AC=3 与 BC=2√3 满足三角形；cosA=1/3∈(0,1)；(2) λ>0、t>0；CE² 交叉项抵消得 45；工具：余弦定理＋建系用向量平行垂直",
+      "sentenceParts": {
+        "recognize": "看到(1) AB=3，BC=2√3，cosB=√3/3 → 两边夹一角，余弦定理求 AC，再用余弦定理求 cosA，先想题目模型「解三角形·余弦定理与建系向量求线段」。",
+        "judge": "发现「第(1)问两用余弦定理，第(2)问把平行和垂直翻译成向量方程」，就选工具「余弦定理＋建系用向量平行垂直」。",
+        "exclude": "若第一反应是「只用正弦定理做角度合成」，就不是本题工具：第(2)问核心是平行与垂直的长度关系，纯角度合成条件不够"
+      },
+      "logic": {
+        "signal": "(1) AB=3，BC=2√3，cosB=√3/3 → 两边夹一角，余弦定理求 AC，再用余弦定理求 cosA",
+        "model": "解三角形·余弦定理与建系向量求线段",
+        "tool": "余弦定理＋建系用向量平行垂直",
+        "criterion": "第(1)问两用余弦定理，第(2)问把平行和垂直翻译成向量方程",
+        "boundary": "第(1)问两边夹一角用余弦定理；第(2)问平行垂直条件多时建系；若纯边长角度关系，优先正余弦定理。",
+        "check": "(1) AC=3 与 BC=2√3 满足三角形；cosA=1/3∈(0,1)；(2) λ>0、t>0；CE² 交叉项抵消得 45。"
+      },
+      "steps": [
+        "(1) AC²=3²+(2√3)²−2×3×2√3×(√3/3)=9+12−12=9 ⇒ AC=3",
+        "cosA=(AB²+AC²−BC²)/(2·AB·AC)=(9+9−12)/18=1/3",
+        "(2) 以 A 为原点、AB 为 x 轴：B(3,0)，C(1,2√2)；设 D(−t,0)，t>0",
+        "BC=(−2,2√2)，令 DE=λ(−2,2√2) ⇒ E(−t−2λ, 2√2λ)",
+        "AE⊥AC：AE·AC=(−t−2λ)+8λ=−t+6λ=0 ⇒ λ=t/6",
+        "DE=|λ|·|BC|=(t/6)·2√3=√6 ⇒ t=3√2，λ=√2/2 ⇒ E(−4√2,2)",
+        "CE²=(1+4√2)²+(2√2−2)²=(33+8√2)+(12−8√2)=45 ⇒ CE=3√5"
+      ],
+      "answerForm": "(1) 1/3；(2) 3√5",
+      "answerCheck": "(1) AC=3 与 BC=2√3 满足三角形；cosA=1/3∈(0,1)；(2) λ>0、t>0；CE² 交叉项抵消得 45。",
+      "pitfalls": [
+        "余弦定理写成加号或漏掉 2·AB·BC",
+        "D 在 BA 延长线方向设成 +t 而不是 −t",
+        "AE⊥AC 误用 AB 或 BC 去点乘"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-16",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-17",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-distribution-stopping",
+      "name": "概率·停止规则下的分布列与条件概率",
+      "familyId": "FAM-SX-STAT",
+      "familyName": "统计与概率",
+      "questionIds": [
+        "GK2026-SX-17"
+      ],
+      "questionNums": [
+        17
+      ],
+      "knowledge": "概率与分布列、条件概率",
+      "short": "概率·投球分布列",
+      "toolName": "随机变量建模 + 独立事件概率 + 条件概率定义",
+      "aliases": [
+        "分布列",
+        "条件概率",
+        "独立事件",
+        "停止规则"
+      ],
+      "typeCardId": "QT-SX-SOLVE",
+      "compositeIds": [
+        "CP-SX-08"
+      ],
+      "see": [
+        "投篮至多 N 次；停止条件：投中 1 次，或 N 次全未中；X=停止时投篮次数",
+        "第 (1) 问 N=4,p=1/3 求分布列；第 (2) 问一般 k,m 证明",
+        "出口：分布列表格、P(X>k) 表达式、条件概率等式证明",
+        "先写清『X=i 代表什么事件』，再套独立事件乘法"
+      ],
+      "think": "先判题型与考法「概率·投球分布列」，再选工具「随机变量建模 + 独立事件概率 + 条件概率定义」",
+      "basis": "先把 X=i 的事件翻译成前 i-1 次全未中、第 i 次中（或 N 次全未中），再算概率；检查：(1) 概率和=1/3+2/9+4/27+8/27=1；X=4 别漏『4 次全未中』；(2) 写明包含关系与 1-p>0；工具：随机变量建模 + 独立事件概率 + 条件概率定义",
+      "sentenceParts": {
+        "recognize": "看到投篮至多 N 次；停止条件：投中 1 次，或 N 次全未中；X=停止时投篮次数，先想题目模型「概率·停止规则下的分布列与条件概率」。",
+        "judge": "发现「先把 X=i 的事件翻译成前 i-1 次全未中、第 i 次中（或 N 次全未中），再算概率」，就选工具「随机变量建模 + 独立事件概率 + 条件概率定义」。",
+        "exclude": "若第一反应是「二项分布直接套」，就不是本题工具：试验次数不是固定 n 次，停止规则是『中 1 次即停』，不能直接套二项分布"
+      },
+      "logic": {
+        "signal": "投篮至多 N 次；停止条件：投中 1 次，或 N 次全未中；X=停止时投篮次数",
+        "model": "概率·停止规则下的分布列与条件概率",
+        "tool": "随机变量建模 + 独立事件概率 + 条件概率定义",
+        "criterion": "先把 X=i 的事件翻译成前 i-1 次全未中、第 i 次中（或 N 次全未中），再算概率",
+        "boundary": "先明确 X=i 的事件再乘独立事件概率；若每次结果互斥且无停止规则，改走二项/超几何分布模型。",
+        "check": "(1) 概率和=1/3+2/9+4/27+8/27=1；X=4 别漏『4 次全未中』；(2) 写明包含关系与 1-p>0。"
+      },
+      "steps": [
+        "(1) X=1: 1/3；X=2: (2/3)(1/3)=2/9；X=3: (2/3)²(1/3)=4/27；X=4: 前 3 次未中且第 4 次中，或 4 次全未中 = (2/3)³(1/3)+(2/3)⁴ = 8/81+16/81=8/27",
+        "(2)(i) k≤N-1 时，X>k 等价于前 k 次都未中（一旦中 1 次就停），所以 P(X>k)=(1-p)^k",
+        "(ii) 由条件概率定义：P(X>k+m|X>k)=P(X>k+m)/P(X>k)，因为 {X>k+m}⊂{X>k}",
+        "代入 (i)：=(1-p)^(k+m)/(1-p)^k=(1-p)^m=P(X>m)，得证"
+      ],
+      "answerForm": "分布列表格 + 公式 + 证明",
+      "answerCheck": "(1) 概率和=1/3+2/9+4/27+8/27=1；X=4 别漏『4 次全未中』；(2) 写明包含关系与 1-p>0。",
+      "pitfalls": [
+        "X=4 只算第 4 次中、漏全未中",
+        "P(X>k) 误当二项分布公式",
+        "条件概率分子分母事件写反",
+        "忽略 k+m≤N-1 条件"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-17",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-18",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-ellipse-vieta-extremum",
+      "name": "椭圆·直线联立韦达与面积/夹角最值",
+      "familyId": "FAM-SX-ANALYTIC",
+      "familyName": "解析几何",
+      "questionIds": [
+        "GK2026-SX-18"
+      ],
+      "questionNums": [
+        18
+      ],
+      "knowledge": "椭圆（方程、直线与椭圆、三角形面积与夹角最值）",
+      "short": "椭圆·面积比夹角",
+      "toolName": "联立韦达＋面积坐标化＋斜率夹角公式",
+      "aliases": [
+        "椭圆",
+        "韦达定理",
+        "面积比",
+        "夹角最值",
+        "中心对称"
+      ],
+      "typeCardId": "QT-SX-SOLVE",
+      "compositeIds": [
+        "CP-SX-09"
+      ],
+      "see": [
+        "左焦点 F(−1,0) + 离心率 1/2 ⇒ c=1,a=2,b²=3（第(1)问直接出）",
+        "过 F 的动直线 l 斜率 k>0，与椭圆交 P、Q，Q 在第三象限",
+        "PO 与椭圆另一交点 R ⇒ 由中心对称，R 与 P 关于原点对称，O 是 PR 中点",
+        "(i) 面积比 3 倍 → 把面积化成 |OF| 与纵坐标差/高；(ii) 求 tan∠PQR 最小 → 两条直线斜率夹角公式＋基本不等式"
+      ],
+      "think": "先判题型与考法「椭圆·面积比夹角」，再选工具「联立韦达＋面积坐标化＋斜率夹角公式」",
+      "basis": "设 y=k(x+1) 联立，用韦达和 R 的对称性化面积，最后用夹角公式求最值；检查：S△PQR=2S△PQO，面积比 3 要先化成 S△PQO 与 S△PFO 的 3/2 关系；k=√5/2>0；取等 k=√3/2 在 k>0 内；工具：联立韦达＋面积坐标化＋斜率夹角公式",
+      "sentenceParts": {
+        "recognize": "看到左焦点 F(−1,0) + 离心率 1/2 ⇒ c=1,a=2,b²=3（第(1)问直接出），先想题目模型「椭圆·直线联立韦达与面积/夹角最值」。",
+        "judge": "发现「设 y=k(x+1) 联立，用韦达和 R 的对称性化面积，最后用夹角公式求最值」，就选工具「联立韦达＋面积坐标化＋斜率夹角公式」。",
+        "exclude": "若第一反应是「只用焦半径公式算面积」，就不是本题工具：焦半径可求边长，但面积比仍要落到坐标（纵坐标差），不能一步出"
+      },
+      "logic": {
+        "signal": "左焦点 F(−1,0) + 离心率 1/2 ⇒ c=1,a=2,b²=3（第(1)问直接出）",
+        "model": "椭圆·直线联立韦达与面积/夹角最值",
+        "tool": "联立韦达＋面积坐标化＋斜率夹角公式",
+        "criterion": "设 y=k(x+1) 联立，用韦达和 R 的对称性化面积，最后用夹角公式求最值",
+        "boundary": "适用于过焦点直线与椭圆交于两点、借中心对称与韦达消元；若焦点在 y 轴或考中点弦，改走对应椭圆模型。",
+        "check": "S△PQR=2S△PQO，面积比 3 要先化成 S△PQO 与 S△PFO 的 3/2 关系；k=√5/2>0；取等 k=√3/2 在 k>0 内。"
+      },
+      "steps": [
+        "(1) c=1，e=c/a=1/2 ⇒ a=2，b²=a²−c²=3 ⇒ C: x²/4+y²/3=1",
+        "(2) 设 l: y=k(x+1)（k>0），联立得 (3+4k²)x²+8k²x+4k²−12=0；x₁+x₂=−8k²/(3+4k²)，x₁x₂=(4k²−12)/(3+4k²)",
+        "R(−x₁,−y₁)，O 为 PR 中点 ⇒ S△PQR=2S△PQO=|y₁−y₂|=k(x₁−x₂)；S△PFO=y₁/2；面积比 3 得 x₁+2x₂=−3",
+        "用韦达消元得 k²=5/4，k=√5/2 ⇒ l: y=√5/2(x+1)",
+        "(ii) 直线 QR 斜率 k_QR=(−y₁−y₂)/(−x₁−x₂)=−3/(4k)；tan∠PQR=|(k−k_QR)/(1+k·k_QR)|=4k+3/k≥4√3，k=√3/2 取等"
+      ],
+      "answerForm": "(1) x²/4+y²/3=1；(2)(i) y=√5/2(x+1)；(ii) 4√3",
+      "answerCheck": "S△PQR=2S△PQO，面积比 3 要先化成 S△PQO 与 S△PFO 的 3/2 关系；k=√5/2>0；取等 k=√3/2 在 k>0 内。",
+      "pitfalls": [
+        "忘记 R 与 P 关于原点对称，把 R 当成独立点",
+        "面积比直接写 S△PQO=3S△PFO（漏掉 2 倍）",
+        "夹角公式分母 1+k·k_QR 为负时忘记取绝对值"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-18",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-SX-19",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelKey": "sx-function-set-contrapositive",
+      "name": "函数·新定义集合 D(x₀) 与奇偶单调反证",
+      "familyId": "FAM-SX-FUNC",
+      "familyName": "函数与导数",
+      "questionIds": [
+        "GK2026-SX-19"
+      ],
+      "questionNums": [
+        19
+      ],
+      "knowledge": "函数综合（集合定义、奇偶性、单调性与抽象函数证明）",
+      "short": "函数·集合反证",
+      "toolName": "分段代入＋集合包含分类＋反证构造",
+      "aliases": [
+        "新定义集合",
+        "奇偶性",
+        "单调性",
+        "反证法",
+        "抽象函数"
+      ],
+      "typeCardId": "QT-SX-SOLVE",
+      "compositeIds": [
+        "CP-SX-10"
+      ],
+      "see": [
+        "f(x) 分段：x<0 时 f(x)=2^x（递增，值域 (0,1)）；x≥0 由各问分别给出",
+        "D(x₀)={d | f(x₀+d)>f(x₀)}：D 是「从 x₀ 平移 d 后函数值变大」的所有位移 d",
+        "(1) 直接代入 f(−1)=1/2，解 f(−1+d)>1/2，注意按 −1+d 是否小于 0 分段",
+        "(2) 奇函数先定 x≥0 表达式，写出 D(x) 的分段形式，再按 f(x₁)≤f(x₂) 的符号分三种情况验证包含",
+        "(3) 条件①是「f 值越大 D 越小」的包含关系；条件②限制 (0,1) 内函数值低于 f(0) → 反证＋构造位移"
+      ],
+      "think": "先判题型与考法「函数·集合反证」，再选工具「分段代入＋集合包含分类＋反证构造」",
+      "basis": "(1)(2) 都是分段代入与分类，(3) 用反证并构造满足条件的 t 与 d 推出矛盾；检查：D 的定义是严格大于 f(x₀)，不是 ≥；分段区间端点要开闭写对；反证构造 d₀=−t/2 要落在 (0,1/2) 内；工具：分段代入＋集合包含分类＋反证构造",
+      "sentenceParts": {
+        "recognize": "看到f(x) 分段：x<0 时 f(x)=2^x（递增，值域 (0,1)）；x≥0 由各问分别给出，先想题目模型「函数·新定义集合 D(x₀) 与奇偶单调反证」。",
+        "judge": "发现「(1)(2) 都是分段代入与分类，(3) 用反证并构造满足条件的 t 与 d 推出矛盾」，就选工具「分段代入＋集合包含分类＋反证构造」。",
+        "exclude": "若第一反应是「直接对 f 求导判断单调」，就不是本题工具：x≥0 的 f 表达式未知、未必可导，只能靠定义与条件推导"
+      },
+      "logic": {
+        "signal": "f(x) 分段：x<0 时 f(x)=2^x（递增，值域 (0,1)）；x≥0 由各问分别给出",
+        "model": "函数·新定义集合 D(x₀) 与奇偶单调反证",
+        "tool": "分段代入＋集合包含分类＋反证构造",
+        "criterion": "(1)(2) 都是分段代入与分类，(3) 用反证并构造满足条件的 t 与 d 推出矛盾",
+        "boundary": "按新定义集合的严格大于与包含方向逐问分段；若只是常规奇偶/单调判断，改走函数性质模型。",
+        "check": "D 的定义是严格大于 f(x₀)，不是 ≥；分段区间端点要开闭写对；反证构造 d₀=−t/2 要落在 (0,1/2) 内。"
+      },
+      "steps": [
+        "(1) f(−1)=1/2；d 分 −1+d<0 与 ≥0：2^(−1+d)>1/2 ⇒ d>0；1−(−1+d)>1/2 ⇒ d<3/2 ⇒ D(−1)=(0,3/2)",
+        "(2) 奇函数 ⇒ f(0)=0，x>0 时 f(x)=−2^(−x)；分段得 x<0 时 D(x)=(0,−x)，x=0 时 D(x)=(−∞,0)，x>0 时 D(x)=(−∞,−x]∪(0,+∞)",
+        "因 x₁x₂≠0 故 f(x₁),f(x₂)≠0；f(x₁)≤f(x₂) 分三类：都负（0<x₁≤x₂）、一负一正（x₂<0<x₁）、都正（x₁≤x₂<0），逐一代入 D 区间验证 D(x₂)⊆D(x₁)",
+        "(3)(i) 反证 f(0)<1：取 t∈(−1,0) 使 f(t)≥f(0)，由① D(t)⊆D(0)；取 d₀=−t/2∈(0,1/2)，因 t/2>t 且 x<0 时 2^x 递增，d₀∈D(t)⊆D(0)；但 0<d₀<1，由② f(d₀)<f(0)，即 d₀∉D(0)，矛盾 ⇒ f(0)≥1",
+        "(3)(ii) 先证 x>0 时 f(x)≤0：假设 f(x₀)>0，取 x₁<0 使 f(x₁)≤f(x₀)，由① D(x₀)⊆D(x₁)⊆[0,+∞)，从而 −x₀∉D(x₀) ⇒ f(0)≤f(x₀)，结合②得 x₀≥1；再取 x₂<x₃<0 构造位移 d=x₀−x₃ 推出 (0,1) 内存在 u 使 f(u)>0，与②矛盾",
+        "再证递增：∀x₀>0,d>0，取 x₄<−d，则 f(x₄)>0≥f(x₀) ⇒ D(x₄)⊆D(x₀)；x₄+d>x₄ 且均在 x<0 段 ⇒ f(x₄+d)>f(x₄) ⇒ d∈D(x₄)⊆D(x₀)，即 f(x₀+d)>f(x₀)，故 f 在 (0,+∞) 单调递增"
+      ],
+      "answerForm": "(1) (0,3/2)；(2)(3) 证明见解析",
+      "answerCheck": "D 的定义是严格大于 f(x₀)，不是 ≥；分段区间端点要开闭写对；反证构造 d₀=−t/2 要落在 (0,1/2) 内。",
+      "pitfalls": [
+        "把包含方向弄反（f 值越大 D 越小）",
+        "奇函数 x>0 时表达式负号写反",
+        "证 f(x)≤0 时构造的 u∈(0,1) 与「u≥1」矛盾没有说清"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-SX-19",
+        "sourceKind": "math",
+        "sourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+        "questionCardSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+      }
+    },
+    {
+      "id": "MD-WL-01",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-nuclear-conservation",
+      "name": "核反应方程·质量数电荷数守恒配平",
+      "familyId": "FAM-WL-ATOM",
+      "familyName": "原子与光电",
+      "questionIds": [
+        "GK2026-WL-01"
+      ],
+      "questionNums": [
+        1
+      ],
+      "knowledge": "原子核/核反应方程的配平（中子俘获）",
+      "short": "核反应配平·中子俘获",
+      "toolName": "质量数/电荷数守恒",
+      "aliases": [
+        "核反应",
+        "质量数守恒",
+        "电荷数守恒",
+        "中子"
+      ],
+      "typeCardId": "QT-WL-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "题干核反应：³⁹ᵃY + ¹_bX → ⁹⁰₃₉Y，问 X 是什么、a/b 是多少",
+        "待定：X 的上标 1、下标 b；反应物 Y 的上标 a、下标 39",
+        "出口：分别列质量数守恒与电荷数守恒，先求 b 再判 X"
+      ],
+      "think": "先判题型「核反应方程配平」，锁定考法「质量数/电荷数守恒」",
+      "basis": "质量数守恒：a+1=90→a=89；电荷数守恒：39+b=39→b=0；X 质量数 1、电荷数 0，是中子 ¹₀n，D 对。",
+      "sentenceParts": {
+        "recognize": "看到核反应方程中有待定上下标 a、b 与未知粒子 X，先想题目模型「核反应方程·质量数电荷数守恒配平」。",
+        "judge": "发现 X 上标为 1、下标为 b，且反应前后质量数与电荷数分别守恒，就列 a+1=90、39+b=39，判 X 为中子、b=0。",
+        "exclude": "若想把 X 当质子或电子，先用电荷数 39+b=39 排除：b=0，不是 +1 也不是 −1，改走守恒配平。"
+      },
+      "logic": {
+        "signal": "核反应方程中有待定上下标 a、b 与未知粒子 X",
+        "model": "核反应方程·质量数电荷数守恒配平",
+        "tool": "质量数/电荷数守恒",
+        "criterion": "上标（质量数）与下标（电荷数）反应前后分别相等",
+        "boundary": "适用于核反应未知粒子或上下标配平；若考半衰期、结合能或质能方程，改走对应原子核模型。",
+        "check": "a+1=90、39+b=39；X 为中子 ¹₀n"
+      },
+      "steps": [
+        "写质量数守恒：a+1=90→a=89",
+        "写电荷数守恒：39+b=39→b=0",
+        "X 质量数 1、电荷数 0→中子，选 D",
+        "验 C：a=89 不是 90；验 A/B：电荷数 0 不是质子/电子"
+      ],
+      "answerForm": "选择 D",
+      "answerCheck": "a=89；b=0；X 是中子 ¹₀n；不是质子（b=1）也不是电子（b=−1）。",
+      "pitfalls": [
+        "把 a 算成 1（把未知量绑到 X 上）",
+        "把 X 当质子或电子",
+        "只看电荷数不验质量数"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-01",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-02",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-photoelectric-cell",
+      "name": "光电效应·太阳能电池频率/效率/光强投影",
+      "familyId": "FAM-WL-ATOM",
+      "familyName": "原子与光电",
+      "questionIds": [
+        "GK2026-WL-02"
+      ],
+      "questionNums": [
+        2
+      ],
+      "knowledge": "光电效应/太阳能电池的发电条件与功率",
+      "short": "太阳能电池·光电效应条件",
+      "toolName": "光电效应条件＋能量转化＋光强投影",
+      "aliases": [
+        "光电效应",
+        "太阳能电池",
+        "极限频率",
+        "光强投影"
+      ],
+      "typeCardId": "QT-WL-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "题干：太阳能电池、光子激发电子、持续电动势",
+        "选项出现“任何频率”“全部转化”“方向无关”等绝对化词",
+        "出口：用极限频率、能量守恒、光强投影 I=I₀cosθ 逐项判"
+      ],
+      "think": "先判题型「单选题（物理）」，锁定考法「光电效应/太阳能电池的发电条件与功率」",
+      "basis": "A 错：ν<ν₀ 不能激发；B 错：效率<100%；C 对：多云白天仍有满足频率的光；D 错：P=I₀S cosθ·η，方向有关。答案 C。",
+      "sentenceParts": {
+        "recognize": "看到太阳能电池＋光子激发电子＋绝对化选项，先想题目模型「光电效应·太阳能电池频率/效率/光强投影」。",
+        "judge": "发现选项分别考“频率是否有限制、能量是否全转化、功率是否随方向变”，就用 ν≥ν₀、效率<100%、P∝cosθ 逐项判。",
+        "exclude": "若选项出现“任何频率”“全部转化”“与方向无关”这类绝对化表述，分别被极限频率、能量守恒、投影面积排除。"
+      },
+      "logic": {
+        "signal": "太阳能电池＋光子激发电子＋绝对化选项",
+        "model": "光电效应·太阳能电池频率/效率/光强投影",
+        "tool": "光电效应条件＋能量转化＋光强投影",
+        "criterion": "ν≥ν₀ 才能发电；η<100%；P∝cosθ",
+        "boundary": "适用于光子激发与电池功率方向判断；若考光电管遏止电压或光电效应方程计算，改走光电方程模型。",
+        "check": "逐项反例：低频光、效率、斜射投影"
+      },
+      "steps": [
+        "A 错：低于极限频率 ν₀ 无法激发",
+        "B 错：光电转化效率小于 100%",
+        "C 对：多云白天仍有满足频率的光",
+        "D 错：P∝cosθ，照射方向影响功率"
+      ],
+      "answerForm": "选择 C",
+      "answerCheck": "C 对；A/B/D 各有绝对化错误。",
+      "pitfalls": [
+        "以为有光就能发电，忽略极限频率",
+        "把“光能”与“电能”当成可 100% 转化",
+        "忽略电池板法线与光方向夹角"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-02",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-03",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-ideal-gas-stats",
+      "name": "理想气体·状态方程与分子平均动能统计",
+      "familyId": "FAM-WL-THERMO",
+      "familyName": "热学",
+      "questionIds": [
+        "GK2026-WL-03"
+      ],
+      "questionNums": [
+        3
+      ],
+      "knowledge": "理想气体状态方程/温度与分子平均动能、碰撞频率",
+      "short": "理想气体状态方程·统计量",
+      "toolName": "pV/T=常数＋温度是平均动能标志",
+      "aliases": [
+        "理想气体",
+        "状态方程",
+        "平均动能",
+        "碰撞频率"
+      ],
+      "typeCardId": "QT-WL-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "V 变为一半、p 变为 3 倍，问末态与初态比较",
+        "选项：T 倍数、平均动能、每个分子速率、单位时间单位面积碰撞数",
+        "出口：先写 pV/T 常数求 T；统计量不推个体；碰撞数看数密度与平均速率"
+      ],
+      "think": "先判题型「单选题（物理）」，锁定考法「理想气体状态方程/温度与分子平均动能」",
+      "basis": "T₂/T₁=(3p₀·V₀/2)/(p₀V₀)=1.5，A 错；T 升高→分子平均动能更大，B 对；平均动能是统计规律，不保证每个分子速率都更大，C 错；体积减半、温度升高、压强增至 3 倍，单位时间单位面积碰撞数更多，D 错。",
+      "sentenceParts": {
+        "recognize": "看到V 变半、p 变 3 倍＋理想气体，先想题目模型「理想气体·状态方程与分子平均动能统计」。",
+        "judge": "发现问末态与初态比，就先写 pV/T=常数，得 T₂=1.5T₁；发现比较平均动能，就看 T 升降；发现“每个分子”，就判统计量不能推个体。",
+        "exclude": "若选项由 p 变 3 倍直接推 T 变 3 倍，忽略 V 变半，排除；若说碰撞数更少，与 p 增大、数密度增大矛盾，排除。"
+      },
+      "logic": {
+        "signal": "V 变半、p 变 3 倍＋理想气体",
+        "model": "理想气体·状态方程与分子平均动能统计",
+        "tool": "pV/T=常数",
+        "criterion": "T₂/T₁=(p₂V₂)/(p₁V₁)=1.5",
+        "boundary": "适用于 V/p 变化比与温度、平均动能、碰撞频率判断；若考热力学第一定律或气体做功，改走热力学过程模型。",
+        "check": "A 错；B 对；C 统计非个体；D 碰撞数更多"
+      },
+      "steps": [
+        "写 p₁V₁/T₁=p₂V₂/T₂",
+        "代 p₂=3p₁、V₂=V₁/2 → T₂=1.5T₁",
+        "A 错：不是 3 倍；B 对：T↑平均动能↑",
+        "C 错：统计规律不能推每个分子",
+        "D 错：数密度与平均速率均增，碰撞数更多"
+      ],
+      "answerForm": "选择 B",
+      "answerCheck": "T₂=1.5T₁；B 对；C/D 都是把统计量或碰撞数判反。",
+      "pitfalls": [
+        "只看 p 变 3 倍，忘 V 变半",
+        "把“平均动能增大”推成“每个分子速率都增大”",
+        "碰撞数只由体积小就判少"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-03",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-04",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-e-field-vt",
+      "name": "电场·v-t 图像斜率与电势能",
+      "familyId": "FAM-WL-EM",
+      "familyName": "电磁学",
+      "questionIds": [
+        "GK2026-WL-04"
+      ],
+      "questionNums": [
+        4
+      ],
+      "knowledge": "电场/由 v-t 图像分析场强与电势、电势能",
+      "short": "电场×v-t图像·场强/电势能",
+      "toolName": "v-t斜率→a→qE；速度→动能→电势能",
+      "aliases": [
+        "电场",
+        "v-t图像",
+        "场强",
+        "电势能",
+        "斜率"
+      ],
+      "typeCardId": "QT-WL-CHOICE",
+      "compositeIds": [
+        "CP-WL-01"
+      ],
+      "see": [
+        "v-t 三段折线；t₀→a 点、1.5t₀→b 点、3.5t₀→c 点",
+        "选项问电势、场强、电势能、电场力",
+        "出口：场强→斜率求 a；电势→电场方向；电势能→速度求动能；电场力→加速度比"
+      ],
+      "think": "先判题型「单选题（物理）」，锁定考法「电场×v-t图像」",
+      "basis": "0~2t₀ 匀加速 a₁=v₀/(2t₀)，a、b 同段→E 相等，B 错；正电荷向右加速→电场向右，沿电场线电势降低→b 比 a 低，A 错；a 点 v=v₀/2；c 点 3~4t₀ 匀减速 a₃=−v₀/t₀，3.5t₀ 时 v_c=v₀−v₀/t₀·0.5t₀=v₀/2→动能相等→电势能相等，C 对；F_a=m·v₀/(2t₀)，F_c=m·v₀/t₀，不相等，D 错。",
+      "sentenceParts": {
+        "recognize": "看到v-t 折线图＋电场/电势/电势能选项，先想题目模型「电场·v-t 图像斜率与电势能」。",
+        "judge": "发现问场强就用斜率求 a 再 F=ma=qE；发现问电势能就比速度大小（动能）；发现问电势就由正电荷受力方向判电场方向。",
+        "exclude": "若选项用 v-t 面积求位移后直接当电场强度，排除（面积不是场强）；若把速度大小当电势高低，排除。"
+      },
+      "logic": {
+        "signal": "v-t 折线图＋电场/电势/电势能选项",
+        "model": "电场·v-t 图像斜率与电势能",
+        "tool": "斜率→a→F=qE；速度→Ek→Ep",
+        "criterion": "a=Δv/Δt；F=ma=qE；ΔEk+ΔEp=0",
+        "boundary": "v-t 斜率给 a 再连 qE，速度大小连动能/电势能；若给 φ-x 或 E-x 图像，改走对应图象模型。",
+        "check": "A 方向错；B 同段 E 等；C 速度等；D 加速度比 1:2"
+      },
+      "steps": [
+        "0~2t₀：a₁=v₀/(2t₀)，方向向右；正电荷→E 向右→b 比 a 低（A 错）",
+        "a、b 都在 0~2t₀ 匀加速段→E 相等（B 错）",
+        "a 点 v=v₀/2；c 点 3.5t₀，v=v₀−v₀/t₀·0.5t₀=v₀/2→动能相等→电势能相等（C 对）",
+        "F_a=ma₁=mv₀/(2t₀)，F_c=ma₃=mv₀/t₀，不相等（D 错）"
+      ],
+      "answerForm": "选择 C",
+      "answerCheck": "C 对；D 的加速度比为 1:2 不是 1:1。",
+      "pitfalls": [
+        "把 v-t 面积当电场强度",
+        "认为速度大电势高",
+        "把 a、c 两点加速度看相等",
+        "忽略正电荷受力方向与电场方向相同"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-04",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-05",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-spring-ring-balance",
+      "name": "共点力平衡·圆环弹簧几何与正交分解",
+      "familyId": "FAM-WL-MECH",
+      "familyName": "力学",
+      "questionIds": [
+        "GK2026-WL-05"
+      ],
+      "questionNums": [
+        5
+      ],
+      "knowledge": "共点力平衡/弹簧弹力与几何关系（圆环上套球）",
+      "short": "圆环弹簧·三力平衡",
+      "toolName": "几何求弹簧长＋三力平衡正交分解",
+      "aliases": [
+        "共点力平衡",
+        "弹簧弹力",
+        "圆环",
+        "正交分解"
+      ],
+      "typeCardId": "QT-WL-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "圆环半径 R、弹簧原长 2√3R、固定点与圆心等高、平衡时与水平成 30°",
+        "问劲度系数 k",
+        "出口：先由几何求平衡时弹簧长 L，再求形变 Δx，最后画三力平衡"
+      ],
+      "think": "先判题型「单选题（物理）」，锁定考法「共点力平衡/弹簧弹力与几何关系」",
+      "basis": "几何得 L=√3R，Δx=2√3R−√3R=√3R；球受重力 mg、环支持力 N、弹簧弹力 F=kΔx；正交分解 N cos60°=F cos30°，N sin60°=F sin30°+mg，解得 F=mg，k=F/Δx=√3mg/(3R)，C 对。",
+      "sentenceParts": {
+        "recognize": "看到圆环+弹簧+30°+求 k，先想题目模型「共点力平衡·圆环弹簧几何与正交分解」。",
+        "judge": "发现弹簧原长 2√3R、半径 R、夹角 30°，就先用几何求 L=√3R 与 Δx=√3R，再对球列重力、支持力、弹力三力平衡。",
+        "exclude": "若把原长当形变，排除（Δx=L₀−L）；若只列重力与弹力平衡漏圆环支持力 N，排除。"
+      },
+      "logic": {
+        "signal": "圆环+弹簧+30°+求 k",
+        "model": "共点力平衡·圆环弹簧几何与正交分解",
+        "tool": "几何求 L＋三力平衡",
+        "criterion": "L=√3R，Δx=√3R；N cos60°=F cos30°，N sin60°=F sin30°+mg",
+        "boundary": "适用于三力共点且含几何长度或角度；若含加速度或摩擦，改走牛顿定律/功能关系模型。",
+        "check": "F=mg；k=√3mg/(3R)"
+      },
+      "steps": [
+        "几何三角形：L/sin120°=R/sin30°→L=√3R",
+        "形变 Δx=L₀−L=2√3R−√3R=√3R",
+        "受力：重力 mg、环支持力 N、弹簧力 F=kΔx",
+        "正交分解：N cos60°=F cos30°；N sin60°=F sin30°+mg",
+        "解得 F=mg，k=F/Δx=√3mg/(3R)，选 C"
+      ],
+      "answerForm": "选择 C",
+      "answerCheck": "L=√3R；Δx=√3R；F=mg；k=√3mg/(3R)≈0.577mg/R。",
+      "pitfalls": [
+        "把原长当弹簧长度算形变",
+        "漏圆环支持力",
+        "把 30° 角用错到弹力与竖直方向",
+        "几何关系不会用正弦定理"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-05",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-06",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-kepler-ellipse",
+      "name": "万有引力·椭圆轨道半长轴与开普勒第三定律",
+      "familyId": "FAM-WL-MECH",
+      "familyName": "力学",
+      "questionIds": [
+        "GK2026-WL-06"
+      ],
+      "questionNums": [
+        6
+      ],
+      "knowledge": "万有引力/椭圆轨道半长轴与周期（开普勒第三定律）",
+      "short": "椭圆卫星·开普勒第三定律",
+      "toolName": "万有引力反平方→半长轴→开普勒第三定律",
+      "aliases": [
+        "万有引力",
+        "椭圆轨道",
+        "半长轴",
+        "开普勒第三定律"
+      ],
+      "typeCardId": "QT-WL-CHOICE",
+      "compositeIds": [],
+      "see": [
+        "近地点引力=地面附近 1/4，远地点=1/16",
+        "地面附近 GMm/R²=mg",
+        "出口：由 F∝1/r² 得 r_p=2R、r_a=4R→半长轴 a=3R；再与半径 R 圆轨道周期比"
+      ],
+      "think": "先判题型「单选题（物理）」，锁定考法「万有引力/椭圆轨道半长轴与周期」",
+      "basis": "F=GMm/r²，近地点 F=mg/4→r_p=2R；远地点 F=mg/16→r_a=4R；半长轴 a=(2R+4R)/2=3R；半径 R 圆轨道 T₀=2π√(R/g)；开普勒 (a/R)³=(T/T₀)²→T=3√3T₀=6π√(3R/g)，B 对。",
+      "sentenceParts": {
+        "recognize": "看到椭圆卫星+近/远地点引力比+求周期，先想题目模型「万有引力·椭圆轨道半长轴与开普勒第三定律」。",
+        "judge": "发现引力比对应反平方半径，就先求 r_p=2R、r_a=4R，再求半长轴 a=3R，最后用开普勒第三定律与圆轨道 R 的周期比较。",
+        "exclude": "若把 1/4、1/16 直接当半径比或把近地点到地面距离当轨道半径，排除；若把 R 直接当半长轴，排除。"
+      },
+      "logic": {
+        "signal": "椭圆卫星+近/远地点引力比+求周期",
+        "model": "万有引力·椭圆轨道半长轴与开普勒第三定律",
+        "tool": "F∝1/r²→r；a=(r_p+r_a)/2；T²∝a³",
+        "criterion": "r_p=2R，r_a=4R，a=3R；T=6π√(3R/g)",
+        "boundary": "椭圆轨道用半长轴 a；若圆轨道卫星或变轨，改走圆轨道/变轨模型。",
+        "check": "T₀=2π√(R/g)；比值 3√3"
+      },
+      "steps": [
+        "地面附近 GMm/R²=mg→GM=gR²",
+        "近地点 GMm/r_p²=mg/4→r_p=2R",
+        "远地点 GMm/r_a²=mg/16→r_a=4R",
+        "半长轴 a=(2R+4R)/2=3R",
+        "圆轨道 R：GMm/R²=m(4π²/T₀²)R→T₀=2π√(R/g)",
+        "开普勒 (3R)³/T²=R³/T₀²→T=3√3T₀=6π√(3R/g)，选 B"
+      ],
+      "answerForm": "选择 B",
+      "answerCheck": "a=3R；T/T₀=3√3；T₀=2π√(R/g)→T=6π√(3R/g)。",
+      "pitfalls": [
+        "把引力比当半径比",
+        "把近地点高度当地心距离",
+        "忘记将椭圆半长轴与圆轨道半径比较",
+        "开普勒公式指数用反"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-06",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-07",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-induction-momentum",
+      "name": "电磁感应·动量定理与分段磁通量求位移",
+      "familyId": "FAM-WL-EM",
+      "familyName": "电磁学",
+      "questionIds": [
+        "GK2026-WL-07"
+      ],
+      "questionNums": [
+        7
+      ],
+      "knowledge": "电磁感应/导体棒切割磁感线（动量定理求位移）",
+      "short": "电磁感应·动量定理求位移",
+      "toolName": "动量定理＋分段磁通量/电荷量求位移",
+      "aliases": [
+        "电磁感应",
+        "动量定理",
+        "磁通量",
+        "电荷量",
+        "位移"
+      ],
+      "typeCardId": "QT-WL-CHOICE",
+      "compositeIds": [
+        "CP-WL-05"
+      ],
+      "see": [
+        "导体棒初速度 4B²L³/(mR)，过 cd 后 abcd 区磁场变 3B 并保持，求最终静止位置离起点距离",
+        "变力冲量→动量定理；电荷量 q=ΔΦ/(R+2R)",
+        "出口：分段算 ΔΦ=3BL²+BL(x−L)，再代 BLq=mv₀"
+      ],
+      "think": "先判复合考法「电磁感应×动量定理」",
+      "basis": "q=IΔt=ΔΦ/(3R)，ΔΦ=3BL²+BL(x−L)=2BL²+BLx；安培力冲量大小 BLq=mv₀；代 v₀=4B²L³/(mR) 得 BL·(2BL²+BLx)/(3R)=4B²L³/R→2L+x=12L→x=10L，B 对。",
+      "sentenceParts": {
+        "recognize": "看到导体棒+分段磁场+求静止位置，先想题目模型「电磁感应·动量定理与分段磁通量求位移」。",
+        "judge": "发现安培力随速度变化、求位移，就用动量定理 BLq=mv₀，并用 q=ΔΦ/(3R) 与分段磁通量 ΔΦ=3BL²+BL(x−L) 联立。",
+        "exclude": "若全程用同一个 B、漏导体棒 2R 写成 ΔΦ/R、或用动能定理处理变力做功，均排除，改走动量定理+电荷量。"
+      },
+      "logic": {
+        "signal": "导体棒+分段磁场+求静止位置",
+        "model": "电磁感应·动量定理与分段磁通量求位移",
+        "tool": "动量定理+电荷量",
+        "criterion": "q=ΔΦ/(3R)，ΔΦ=3BL²+BL(x−L)，BLq=mv₀",
+        "boundary": "适用于安培力随速度变化且求位移或电荷量；若恒力做功或求热量，改走动能定理/能量守恒模型。",
+        "check": "总电阻 3R；解得 x=10L"
+      },
+      "steps": [
+        "设最终位置离起点 x",
+        "分段算磁通量变化：ΔΦ=3BL²+BL(x−L)=2BL²+BLx",
+        "电荷量 q=ΔΦ/(R+2R)=ΔΦ/(3R)",
+        "对棒用动量定理：BLq=mv₀",
+        "代 v₀=4B²L³/(mR)：B²L²(2L+x)/(3R)=4B²L³/R",
+        "解得 x=10L，选 B"
+      ],
+      "answerForm": "选择 B",
+      "answerCheck": "x=10L；总电阻 3R；ΔΦ 中 3BL² 与 BL(x−L) 均计入。",
+      "pitfalls": [
+        "全程用 B 算安培力冲量",
+        "漏导体棒电阻 2R",
+        "ΔΦ 漏 3B 区域或面积起点",
+        "用动能定理写安培力做功"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-07",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-08",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-transformer-multi",
+      "name": "理想变压器·多副线圈与交流有效值",
+      "familyId": "FAM-WL-EM",
+      "familyName": "电磁学",
+      "questionIds": [
+        "GK2026-WL-08"
+      ],
+      "questionNums": [
+        8
+      ],
+      "knowledge": "理想变压器/多副线圈、功率与电流有效值最大值",
+      "short": "变压器·多副线圈与有效值",
+      "toolName": "交流电有效值＋理想变压器电压比与功率守恒",
+      "aliases": [
+        "理想变压器",
+        "多副线圈",
+        "有效值",
+        "功率守恒"
+      ],
+      "typeCardId": "QT-WL-MULTI",
+      "compositeIds": [
+        "CP-WL-06"
+      ],
+      "see": [
+        "u=100√2sin100πt→U₁=100V、f=50Hz",
+        "一个副线圈 220V/10W；另一个单匝副线圈 2V/1W 且两灯正常发光",
+        "出口：单匝→n₃=1，U₁/U₃=n₁/n₃ 求 n₁；输出功率相加；原线圈电流先有效值再乘 √2"
+      ],
+      "think": "先判题型「多选题（物理）」，锁定复合考法「交流电描述×理想变压器多副线圈」",
+      "basis": "U₁=100V，f=ω/(2π)=50Hz，B 错；n₁/1=100/2→n₁=50，A 对；P₁=P₂+P₃=10+1=11W，C 对；I₁=P/U₁=0.11A（有效值），I_m=0.11√2A≈0.156A，D 错。答案 AC。",
+      "sentenceParts": {
+        "recognize": "看到交流表达式+多副线圈+单匝+灯泡额定值，先想题目模型「理想变压器·多副线圈与交流有效值」。",
+        "judge": "发现求原线圈匝数就用单匝 n₃=1 和 U₁/U₃=n₁/n₃；发现求输入功率就两灯额定功率相加；发现求最大电流就先求有效值 I₁=P/U₁ 再乘 √2。",
+        "exclude": "若说 n₁ 不能求，忽略“单匝”条件，排除；若把频率写成 100Hz 或把 0.11A 当最大值，排除。"
+      },
+      "logic": {
+        "signal": "交流表达式+多副线圈+单匝+灯泡额定值",
+        "model": "理想变压器·多副线圈与交流有效值",
+        "tool": "有效值/频率+匝比+功率守恒",
+        "criterion": "U₁=100V，f=50Hz，n₁=50，P=11W，I_m=0.11√2A",
+        "boundary": "适用于理想变压器多副线圈功率分配与有效值/最大值换算；若考远距离输电，改走输电损失模型。",
+        "check": "A/C 对；B/D 错"
+      },
+      "steps": [
+        "U₁=100√2/√2=100V；ω=100π→f=50Hz（B 错）",
+        "单匝副线圈 U₃=2V、n₃=1：n₁/1=100/2→n₁=50（A 对）",
+        "两灯正常发光：P₁=10+1=11W（C 对）",
+        "I₁=P/U₁=0.11A（有效值）；I_m=√2I₁≈0.156A（D 错）",
+        "选 AC"
+      ],
+      "answerForm": "选择 AC",
+      "answerCheck": "AC；B 错在频率 50Hz；D 错在把有效值当最大值。",
+      "pitfalls": [
+        "把 ω 当频率",
+        "忽略单匝条件",
+        "只算一个灯泡功率",
+        "有效值与最大值混用"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-08",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-09",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-ring-two-balls",
+      "name": "竖直圆环·机械能守恒与向心力对称性",
+      "familyId": "FAM-WL-MECH",
+      "familyName": "力学",
+      "questionIds": [
+        "GK2026-WL-09"
+      ],
+      "questionNums": [
+        9
+      ],
+      "knowledge": "竖直圆环内圆周运动/机械能与对称性、向心力与支持力",
+      "short": "圆环双球·机械能与向心力",
+      "toolName": "机械能守恒＋向心力＋半圈时间对称性",
+      "aliases": [
+        "竖直圆环",
+        "机械能守恒",
+        "向心力",
+        "圆周运动",
+        "对称性"
+      ],
+      "typeCardId": "QT-WL-MULTI",
+      "compositeIds": [
+        "CP-WL-07"
+      ],
+      "see": [
+        "内壁光滑圆环、甲从最高点以 √(2gR) 向右、乙从最低点向左；甲第一次到最低点时乙恰好第一次到最高点",
+        "出口：先算甲到最低点速度 √(6gR)；由“恰好半圈同时”推乙到最高点速度 √(2gR)，再逆推乙初速；逐项看周期、共线、支持力"
+      ],
+      "think": "先判题型「多选题（物理）」，锁定复合考法「竖直圆环圆周运动×机械能守恒×向心力」",
+      "basis": "甲：½mv₀²+2mgR=½mv₁²→v₁=√(6gR)；乙：½·2m v₀₂²=2mg·2R+½·2m(√(2gR))²→v₀₂=√(6gR)，A 错；半圈时间相同→周期相同，B 对；除端点外速率不同→转角不同→连线不总过圆心，C 错；端点支持力 7mg/2mg/14mg 不等，其他位置不共线→合力恒不为 0，D 对。答案 BD。",
+      "sentenceParts": {
+        "recognize": "看到光滑竖直圆环+两球端点出发+半圈同时，先想题目模型「竖直圆环·机械能守恒与向心力对称性」。",
+        "judge": "发现求乙初速就用机械能守恒和端点速度；发现判断周期就用半圈时间相同；发现判断任意时刻共线/对环合力，就检查速率与支持力是否随位置同步。",
+        "exclude": "若把圆环内运动当匀速圆周，排除；若由半圈时间相同直接外推任意时刻连线过圆心，排除；若说对环合力恒为零，与质量不同/不共线矛盾，排除。"
+      },
+      "logic": {
+        "signal": "光滑竖直圆环+两球端点出发+半圈同时",
+        "model": "竖直圆环·机械能守恒与向心力对称性",
+        "tool": "机械能守恒+向心力+对称性",
+        "criterion": "v甲底=√6gR；v乙初=√6gR；半圈同时间→T等；非匀速→不总共线；支持力端点不等",
+        "boundary": "适用于光滑圆环约束下两球运动与半圈时间对称；若轻杆或轻绳约束，改走杆/绳模型。",
+        "check": "BD 对；A/C 错"
+      },
+      "steps": [
+        "甲最高→最低：½mv₀²+2mgR=½mv₁²→v₁=√(6gR)",
+        "乙最低→最高：½·2m v₀₂²=2mg·2R+½·2m(√(2gR))²→v₀₂=√(6gR)（A 错）",
+        "两球均半圈且同时→周期相同（B 对）",
+        "除端点外速率不同→角位移不同步→连线不总过圆心（C 错）",
+        "端点支持力：甲最低 7mg、最高 mg；乙最高 2mg、最低 14mg，不相同；一般位置不共线→合力恒不为 0（D 对）",
+        "选 BD"
+      ],
+      "answerForm": "选择 BD",
+      "answerCheck": "BD；A 的 3√gR 错；C 的“任意时刻”错。",
+      "pitfalls": [
+        "把圆环内运动当匀速",
+        "半圈对称外推到任意时刻",
+        "向心力方程漏重力项",
+        "认为两球对环作用力总等大反向"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-09",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-10",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-projectile-arc-min",
+      "name": "抛体·圆弧约束与最小速率",
+      "familyId": "FAM-WL-MECH",
+      "familyName": "力学",
+      "questionIds": [
+        "GK2026-WL-10"
+      ],
+      "questionNums": [
+        10
+      ],
+      "knowledge": "平抛/斜抛运动的包络（安全抛物线）与落到圆弧的最小速率",
+      "short": "斜抛落圆弧·最小速率",
+      "toolName": "抛体分解＋机械能＋圆弧几何＋均值不等式",
+      "aliases": [
+        "抛体运动",
+        "圆弧约束",
+        "最小速率",
+        "均值不等式"
+      ],
+      "typeCardId": "QT-WL-MULTI",
+      "compositeIds": [
+        "CP-WL-02"
+      ],
+      "see": [
+        "从 O 点以 v₀=√(2gR)/2 向圆弧山沟抛物资，要求落到圆弧上速率最小",
+        "速率由机械能：v²=v₀²+2gh，最小 v 等价于最小下落高度 h",
+        "出口：设初速度与水平夹角 θ，写 x=v₀cosθ·t、h=−v₀sinθ·t+½gt²，再用 h²+x²=R² 消 θ"
+      ],
+      "think": "先判题型「多选题（物理）」，锁定复合考法「抛体运动×圆弧约束×最小速率」",
+      "basis": "消元得 h=¼gt²+R²/(gt²)−R/2；均值不等式 gt²=2R⇒t=√(2R/g)、h_min=R/2；v_min=√(v₀²+2gh_min)=√(gR/2+gR)=√(6gR)/2；代入得 sinθ=1/2→θ=30°。AD 对，BC 错。",
+      "sentenceParts": {
+        "recognize": "看到抛体+圆弧落点+最小速率，先想题目模型「抛体·圆弧约束与最小速率」。",
+        "judge": "发现 v²=v₀²+2gh，就把“最小速率”转成“最小下落高度 h”；发现落点在圆弧上，就写 h²+x²=R²，与抛体参数方程联立消 θ。",
+        "exclude": "若一开始把斜抛当平抛，排除（初速度方向未知）；若认为最小速率在圆弧最低点，与 v²随 h 增大矛盾，排除；若说 θ=45°，与解出 θ=30°矛盾，排除。"
+      },
+      "logic": {
+        "signal": "抛体+圆弧落点+最小速率",
+        "model": "抛体·圆弧约束与最小速率",
+        "tool": "抛体分解+机械能+均值不等式",
+        "criterion": "h=¼gt²+R²/(gt²)−R/2；gt²=2R→h_min=R/2；v_min=√(6gR)/2；θ=30°",
+        "boundary": "适用于落点在圆弧上的抛体极值，先消元成单变量；若落点在斜面或平面，改走斜面落点模型。",
+        "check": "AD 对；B/C 错"
+      },
+      "steps": [
+        "设初速度与水平夹角 θ：x=v₀cosθ·t，−h=v₀sinθ·t−½gt²",
+        "消 θ：x²+(h−½gt²)²=(v₀t)²，再用 x²+h²=R²",
+        "整理得 h=¼gt²+R²/(gt²)−R/2",
+        "均值不等式：¼gt²=R²/(gt²)→gt²=2R→t=√(2R/g)，h_min=R/2",
+        "v_min=√(v₀²+2gh_min)=√(gR/2+gR)=√(6gR)/2",
+        "代回得 sinθ=1/2→θ=30°",
+        "选 AD"
+      ],
+      "answerForm": "选择 AD",
+      "answerCheck": "AD；B 错在 45°；C 错在高度差 √2R/2。",
+      "pitfalls": [
+        "默认平抛",
+        "把最小速率当最大高度",
+        "均值不等式取等条件写错",
+        "45° 抛射角惯性套用"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-10",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-11",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-resistivity-lab",
+      "name": "实验·测电阻率（读数/电路/图像/误差）",
+      "familyId": "FAM-WL-LAB",
+      "familyName": "实验",
+      "questionIds": [
+        "GK2026-WL-11"
+      ],
+      "questionNums": [
+        11
+      ],
+      "knowledge": "实验：测量铅笔芯电阻率（螺旋测微器读数、ρ 表达式、图像求值、误差分析）",
+      "short": "测电阻率·读数/图像/误差",
+      "toolName": "螺旋测微器读数＋伏安法＋电阻定律＋U–IL 斜率",
+      "aliases": [
+        "测电阻率",
+        "螺旋测微器",
+        "伏安法",
+        "U-I图像",
+        "误差"
+      ],
+      "typeCardId": "QT-WL-EXPLAB",
+      "compositeIds": [],
+      "see": [
+        "实验：铅笔芯电阻率，电压表接 B、P 两端，电流表串联，绘 U–IL 图",
+        "出口：d 读固定刻度+可动刻度×0.01；R=U/I；R=ρL/S，S=πd²/4；图像斜率 k=4ρ/(πd²)"
+      ],
+      "think": "先判题型「实验题（物理）」，锁定考法「测量铅笔芯电阻率」",
+      "basis": "（1）d=0.5mm+0.0×0.01mm=0.500mm；（2）ρ=πUd²/(4IL)；（3）图线取 (70×10⁻³,2.3)，k≈32.9Ω·m，ρ=πd²k/4≈6.4×10⁻⁶Ω·m；（4）电池内阻变化不影响 U/I 测电阻，填“无”。",
+      "sentenceParts": {
+        "recognize": "看到电阻率实验+螺旋测微器+U–IL图，先想题目模型「实验·测电阻率（读数/电路/图像/误差）」。",
+        "judge": "发现读数就用固定刻度+可动刻度×0.01；发现求 ρ 表达式就用 R=U/I 与 R=ρL/S 联立；发现图像求值就取点算斜率 k 再用 ρ=πd²k/4。",
+        "exclude": "若读数漏估读位、截面积漏 π/4、把 U–IL 斜率直接当 ρ，均排除，回到原理式重列。"
+      },
+      "logic": {
+        "signal": "电阻率实验+螺旋测微器+U–IL图",
+        "model": "实验·测电阻率（读数/电路/图像/误差）",
+        "tool": "读数+电阻定律+图像斜率",
+        "criterion": "d=0.500mm；ρ=πUd²/(4IL)；k=4ρ/(πd²)",
+        "boundary": "适用于螺旋测微器+伏安法+U-I 图像求 ρ；若测电源电动势/内阻或电表改装，改走对应电学实验模型。",
+        "check": "估读位、π/4、斜率取点、误差结论"
+      },
+      "steps": [
+        "（1）固定刻度露 0.5mm，可动刻度 0.0×0.01mm→d=0.500mm",
+        "（2）R=U/I=ρL/S，S=πd²/4→ρ=πUd²/(4IL)",
+        "（3）U=(4ρ/(πd²))IL，k=2.3/(70×10⁻³)≈32.9；ρ=3.14×(5.00×10⁻⁴)²×32.9/4≈6.4×10⁻⁶Ω·m",
+        "（4）电池内阻变化只改变电流/电压分配，U/I 仍为该段电阻→无影响"
+      ],
+      "answerForm": "（1）0.500（2）πUd²/(4IL)（3）6.4×10⁻⁶（4）无",
+      "answerCheck": "d=0.500mm；ρ=πUd²/(4IL)；6.4×10⁻⁶Ω·m；无。",
+      "pitfalls": [
+        "读数漏估读",
+        "截面积忘 π/4",
+        "图线取点或单位换算错",
+        "把内阻影响判“有”"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-11",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-12",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-newton2-lab",
+      "name": "实验·验证牛顿第二定律（光电门/整体法）",
+      "familyId": "FAM-WL-LAB",
+      "familyName": "实验",
+      "questionIds": [
+        "GK2026-WL-12"
+      ],
+      "questionNums": [
+        12
+      ],
+      "knowledge": "实验：验证牛顿第二定律（光电门测加速度、平衡摩擦、图像分析）",
+      "short": "验证牛二·光电门/平衡摩擦",
+      "toolName": "平衡摩擦力＋整体法牛二＋光电门测速",
+      "aliases": [
+        "验证牛顿第二定律",
+        "光电门",
+        "平衡摩擦力",
+        "整体法"
+      ],
+      "typeCardId": "QT-WL-EXPLAB",
+      "compositeIds": [],
+      "see": [
+        "验证牛顿第二定律，左右各10个钩码，从左侧取 n 个挂到右侧；光电门1、2遮光时间 t₁、t₂",
+        "出口：步骤ⅱ调导轨使两遮光时间近似相等→平衡摩擦力；整体受力 2nm₀g，总质量 m+20m₀"
+      ],
+      "think": "先判题型「实验题（物理）」，锁定考法「验证牛顿第二定律」",
+      "basis": "（1）两遮光时间近似相等→匀速→平衡摩擦力；（2）整体法：2nm₀g=(m+20m₀)a→a=2nm₀g/(m+20m₀)；（3）v₁=d/t₁、v₂=d/t₂，v₂²−v₁²=2as→a=d²/(2s)(1/t₂²−1/t₁²)；（4）a–n 过原点→正比；（5）不过原点→平衡摩擦力不恰当，选 B。",
+      "sentenceParts": {
+        "recognize": "看到光电门+左右各10钩码+取n个移动+a–n图，先想题目模型「实验·验证牛顿第二定律（光电门/整体法）」。",
+        "judge": "发现步骤ⅱ两遮光时间近似相等，就判“匀速→平衡摩擦力”；发现取 n 个钩码从左移到右，就用整体法：合外力 2nm₀g、总质量 m+20m₀；发现 a–n 图像不过原点，就查平衡摩擦力。",
+        "exclude": "若认为钩码质量必须远小于小车质量，排除（整体法不要求）；若把遮光时间当速度，排除（v=d/t）。"
+      },
+      "logic": {
+        "signal": "光电门+左右各10钩码+取n个移动+a–n图",
+        "model": "实验·验证牛顿第二定律（光电门/整体法）",
+        "tool": "平衡摩擦+整体法+光电门测速",
+        "criterion": "a=2nm₀g/(m+20m₀)；a=d²/(2s)(1/t₂²−1/t₁²)",
+        "boundary": "适用于光电门测速、整体法列牛二与 a–n 图像；若验证机械能守恒或测动摩擦因数，改走对应力学实验模型。",
+        "check": "时间近似相等→平衡摩擦；过原点→正比；不过原点→B"
+      },
+      "steps": [
+        "（1）遮光时间近似相等→速度相等→匀速→平衡摩擦力",
+        "（2）整体：左10−n、右10+n，净拉力 2nm₀g；总质量 m+20m₀→a=2nm₀g/(m+20m₀)",
+        "（3）v₁=d/t₁，v₂=d/t₂；v₂²−v₁²=2as→a=d²/(2s)(1/t₂²−1/t₁²)",
+        "（4）a 与 n 成正比→a 与合外力成正比",
+        "（5）图像不过原点→平衡摩擦力不恰当→B"
+      ],
+      "answerForm": "（1）平衡摩擦力（2）2nm₀g/(m+20m₀)（3）d²/(2s)(1/t₂²−1/t₁²)（4）正比（5）B",
+      "answerCheck": "整体总质量 m+20m₀；光电门速度 d/t；图像过原点→正比；不过原点→B。",
+      "pitfalls": [
+        "认为必须钩码质量远小于小车质量",
+        "整体质量漏 20m₀",
+        "把遮光时间当速度",
+        "平衡摩擦目的答偏"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-12",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-13",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-wave-direction-time",
+      "name": "机械波·波形图判波向与周期/传播时间",
+      "familyId": "FAM-WL-WAVE",
+      "familyName": "机械波",
+      "questionIds": [
+        "GK2026-WL-13"
+      ],
+      "questionNums": [
+        13
+      ],
+      "knowledge": "机械波/波形图判断传播方向、波长周期与质点振动时间",
+      "short": "机械波·波形/传播方向/时间",
+      "toolName": "同侧法判波向＋波形图读λ＋平移法/周期求时间",
+      "aliases": [
+        "机械波",
+        "波形图",
+        "同侧法",
+        "波长",
+        "周期"
+      ],
+      "typeCardId": "QT-WL-CALC",
+      "compositeIds": [],
+      "see": [
+        "t=0 波形图；x=3m 处 P 振动沿 −y；x=5m、x=11m 均处于平衡位置",
+        "出口：同侧法由 P 向下判波向；相邻同相平衡位置间隔为半波长→λ；λ=vT；平移法找第一次，再加 T/2 找第二次"
+      ],
+      "think": "先判题型「计算题（物理）」，锁定考法「机械波/波形图判断传播方向、波长周期与质点振动时间」",
+      "basis": "P 向下→波沿 x 负方向；λ=2×(11−5)=12m；T=λ/v=12/2=6s；x=5m 平衡状态传到 x=3m 需 Δx/v=2/2=1s（第一次），第二次再加 T/2=3s→4s。",
+      "sentenceParts": {
+        "recognize": "看到波形图+质点振动方向+第二次到平衡位置，先想题目模型「机械波·波形图判波向与周期/传播时间」。",
+        "judge": "发现给质点振动方向就先用同侧法判波向；发现给两个平衡位置就由间距读半波长求 λ，再由 v=λ/T 求 T；发现“第二次”就先平移找第一次再加 T/2。",
+        "exclude": "若把质点振动方向当波传播方向，排除；若把第二次直接当第一次，排除。"
+      },
+      "logic": {
+        "signal": "波形图+质点振动方向+第二次到平衡位置",
+        "model": "机械波·波形图判波向与周期/传播时间",
+        "tool": "同侧法+λ=vT+平移法",
+        "criterion": "P 向下→波沿 −x；λ=2×(11−5)=12m；T=6s；t₂=1+T/2=4s",
+        "boundary": "由质点振动方向用同侧法判波向；若考双波源干涉或波的多解，改走干涉/多解模型。",
+        "check": "方向、λ、T、第二次时间"
+      },
+      "steps": [
+        "（1）P 沿 −y 振动，用同侧法得波沿 x 负方向传播",
+        "（2）x=5m 与 x=11m 均平衡位置，间隔半波长：λ=2×(11−5)=12m",
+        "（3）T=λ/v=12/2=6s",
+        "（4）第一次：x=5m 处平衡状态传到 P（3m）：Δt₁=(5−3)/2=1s",
+        "（5）第二次：Δt₂=Δt₁+T/2=1+3=4s"
+      ],
+      "answerForm": "（1）沿 x 负方向，λ=12m，T=6s（2）4s",
+      "answerCheck": "波向 −x；λ=12m；T=6s；t₂=4s。",
+      "pitfalls": [
+        "波向判反",
+        "λ 读成 6m",
+        "第二次只算第一次",
+        "把 T/2 写成 T"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-13",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-14",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-charged-e-b-return",
+      "name": "带电粒子·电场加速与有界磁场对称返回",
+      "familyId": "FAM-WL-EM",
+      "familyName": "电磁学",
+      "questionIds": [
+        "GK2026-WL-14"
+      ],
+      "questionNums": [
+        14
+      ],
+      "knowledge": "带电粒子在电场中的加速与有界磁场中的圆周运动/几何关系",
+      "short": "电场加速·有界磁场·对称返回",
+      "toolName": "电场加速＋有界磁场圆周几何＋类斜抛与对称性",
+      "aliases": [
+        "带电粒子",
+        "电场加速",
+        "有界磁场",
+        "圆周运动",
+        "对称返回"
+      ],
+      "typeCardId": "QT-WL-CALC",
+      "compositeIds": [
+        "CP-WL-03"
+      ],
+      "see": [
+        "y>0 匀强电场竖直向下，粒子从 M(0,25r/12) 静止释放；y<0 半圆空洞无场，外面磁场向里；第一次从 N(2r,0) 射出",
+        "第一问：qE/m 加速；第二问：入磁场点 (0,−r)、出磁场点 N(2r,0)→轨迹圆与半圆边界几何；第三问：出磁场后进电场做类斜抛，再入磁场对称"
+      ],
+      "think": "先判题型「计算题（物理）」，锁定复合考法「电场加速×有界磁场圆周×对称返回」",
+      "basis": "（1）a=qE/m，y=25r/12，v₀²=2ay→v₀=√(25qEr/(6m))；（2）r₀+√(r₀²−r²)=2r→r₀=5r/4；B=mv₀/(qr₀)=√(8mE/(3qr))；（3）出磁场速度分量 v_x=−4v₀/5、v_y=3v₀/5；电场时间 t=2v_y/(qE/m)=6mv₀/(5qE)，x₀=v_xt=−4r；第二次入磁场 (−2r,0)，轨迹关于 y 轴对称→第二次出磁场 (0,−r)。",
+      "sentenceParts": {
+        "recognize": "看到电场加速+有界磁场圆周+第二次出射坐标，先想题目模型「带电粒子·电场加速与有界磁场对称返回」。",
+        "judge": "发现求第一次入磁场速度就用 qE=ma 与 v₀²=2ay；发现求 B 就用入/出磁场两点和半圆边界列 r₀ 的几何关系；发现求第二次出射坐标就先求电场类斜抛的水平位移，再用轨迹关于 y 轴对称。",
+        "exclude": "若把磁场中轨迹当直线、把 r₀ 写成 r、或直接把 N 的对称点当第二次出射点，均排除，回到分段物理规律。"
+      },
+      "logic": {
+        "signal": "电场加速+有界磁场圆周+第二次出射坐标",
+        "model": "带电粒子·电场加速与有界磁场对称返回",
+        "tool": "匀加速+圆周几何+类斜抛对称",
+        "criterion": "v₀²=2ay；r₀=5r/4；B=√(8mE/(3qr))；x₀=−4r；对称 (0,−r)",
+        "boundary": "适用于电场加速后进有界磁场做圆周运动并对称返回；若磁场无界或只求磁偏转半径，改走对应磁场圆周模型。",
+        "check": "半圆半径 r 与轨迹半径 r₀ 几何；坐标正负；轨迹关于 y 轴对称"
+      },
+      "steps": [
+        "（1）qE=ma，y=25r/12；v₀²=2ay→v₀=√(25qEr/(6m))",
+        "（2）第一次入磁场 (0,−r)，出磁场 N(2r,0)；设半径 r₀，几何 r₀+√(r₀²−r²)=2r→r₀=5r/4",
+        "（3）qv₀B=mv₀²/r₀→B=mv₀/(qr₀)=√(8mE/(3qr))",
+        "（4）第一次出磁场：cosθ=r/r₀=4/5，sinθ=3/5；v_x=−4v₀/5，v_y=3v₀/5",
+        "（5）电场类斜抛：t=2v_y/a=6mv₀/(5qE)；x₀=v_xt=−4r；再入磁场 (−2r,0)",
+        "（6）由对称性，第二次出磁场为 (0,−r)"
+      ],
+      "answerForm": "（1）√(25qEr/(6m))（2）√(8mE/(3qr))（3）(0,−r)",
+      "answerCheck": "三问结果与官方答案一致；第（2）问等价形式 2√6/3·√(Em/(qr)) 也对。",
+      "pitfalls": [
+        "磁场轨迹当直线",
+        "半径几何漏 √(r₀²−r²)",
+        "速度分量正负号错",
+        "第二次出射直接猜对称点"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-14",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    },
+    {
+      "id": "MD-WL-15",
+      "subject": "物理",
+      "subjectCode": "WL",
+      "modelKey": "wl-collision-incline",
+      "name": "弹性碰撞·斜面往返与多碰撞临界",
+      "familyId": "FAM-WL-MECH",
+      "familyName": "力学",
+      "questionIds": [
+        "GK2026-WL-15"
+      ],
+      "questionNums": [
+        15
+      ],
+      "knowledge": "机械能与动量/弹性正碰、斜面往返与多次碰撞的条件分析",
+      "short": "弹性碰撞·斜面往返·多碰撞条件",
+      "toolName": "弹性正碰＋斜面往返＋分段临界讨论",
+      "aliases": [
+        "弹性碰撞",
+        "斜面往返",
+        "多次碰撞",
+        "临界条件"
+      ],
+      "typeCardId": "QT-WL-CALC",
+      "compositeIds": [
+        "CP-WL-04"
+      ],
+      "see": [
+        "光滑轨道：左右斜面 30°、中间水平；甲从左侧高 h 释放，乙在水平中点，到 A、B 均 h；弹性正碰",
+        "第三问：第二次碰撞前只有一个物块滑上倾斜轨道；求 k 的关系式",
+        "出口：碰后 v甲=(1−k)v₀/(1+k)、v乙=2v₀/(1+k)，v₀=√(2gh)；斜面上 a=g sin30°=g/2；分 0<k<1、k=1、1<k<3、k>3 四段找临界"
+      ],
+      "think": "先判题型「计算题（物理）」，锁定复合考法「弹性碰撞×斜面往返×多次碰撞临界」",
+      "basis": "（1）v₀=√(2gh)；（2）I=kmv乙=2km√(2gh)/(1+k)；（3）0<k<1：乙先滑右斜面返回，撞甲前甲未到 B→k³+3k²+35k−31>0；k=1 符合；1<k<3：乙滑右斜面返回追上甲且甲未到 A→3k³+k²+25k−37<0；k>3：甲先滑左斜面返回追上乙且乙未到 B→k³−21k²+19k−23>0。",
+      "sentenceParts": {
+        "recognize": "看到弹性正碰+两端斜面+第二次碰撞前只有一个滑上斜面，先想题目模型「弹性碰撞·斜面往返与多碰撞临界」。",
+        "judge": "发现碰后 v甲=(1−k)v₀/(1+k) 会随 k 变号，就按 k 分段；发现“只有一个物块滑上斜面”，就分别判乙滑右斜面返回追甲、甲滑左斜面返回追乙两类，比较时间/位移取临界等号。",
+        "exclude": "若只讨论 0<k<1，漏 k>1 分支，排除；若把斜面上往返时间写成 2v/g（漏 sin30°），排除；若把“只有一个”理解成两个都滑上，排除。"
+      },
+      "logic": {
+        "signal": "弹性正碰+两端斜面+第二次碰撞前只有一个滑上斜面",
+        "model": "弹性碰撞·斜面往返与多碰撞临界",
+        "tool": "弹性正碰公式+斜面往返时间+分段临界",
+        "criterion": "v甲=(1−k)v₀/(1+k)，v乙=2v₀/(1+k)，a=g/2，分四段列不等式",
+        "boundary": "适用于弹性正碰后沿光滑斜面往返再碰撞的分段临界；若完全非弹性碰撞或含摩擦，改走对应碰撞/功能模型。",
+        "check": "0<k<1：k³+3k²+35k−31>0；k=1；1<k<3：3k³+k²+25k−37<0；k>3：k³−21k²+19k−23>0"
+      },
+      "steps": [
+        "（1）甲下滑：mgh=½mv₀²→v₀=√(2gh)",
+        "（2）弹性正碰：v甲=(1−k)v₀/(1+k)，v乙=2v₀/(1+k)；I=kmv乙=2km√(2gh)/(1+k)",
+        "（3）分情况：①0<k<1：乙先到 B 滑右斜面返回，撞甲前甲未到 B；v甲(h/v乙+2v乙/a)<h，a=g/2→k³+3k²+35k−31>0",
+        "②k=1：v甲=0，甲停中点，乙滑右斜面返回碰撞，符合",
+        "③1<k<3：乙滑右斜面返回追甲，甲未到 A；临界 h/|v甲|=3h/v乙+2v乙/a→3k³+k²+25k−37<0",
+        "④k>3：甲先滑左斜面返回追乙，乙未到 B；3h/|v甲|+2|v甲|/a<h/v乙→k³−21k²+19k−23>0"
+      ],
+      "answerForm": "（1）√(2gh)（2）2km√(2gh)/(1+k)（3）0<k≤1：k³+3k²+35k−31>0；1<k<3：3k³+k²+25k−37<0；k>3：k³−21k²+19k−23>0",
+      "answerCheck": "三段不等式与官方答案页一致；k=1 含在第一段；数值近似 0.814≤k≤1.209 或 k≥20.1。",
+      "pitfalls": [
+        "只做 0<k<1",
+        "斜面加速度用 g 而非 g sin30°",
+        "把“只有一个滑上”理解成两个都滑上",
+        "分界点 k=1、k=3 漏检",
+        "时间/位移方程列反"
+      ],
+      "reviewStatus": "draft",
+      "source": {
+        "questionCardId": "GK2026-WL-15",
+        "sourceKind": "physics",
+        "sourceFile": "物理答案复核-v1/data/gk2026-hb-WL.verified.json",
+        "questionCardSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2"
+      }
+    }
+  ]
+}

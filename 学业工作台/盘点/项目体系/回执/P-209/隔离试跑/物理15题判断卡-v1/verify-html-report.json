@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-31",
+  "pass": 11,
+  "fail": 0,
+  "htmlSha256": "4cb2702a31b5fbec9883c2e12923446867f4046e5311b4ca8f9c2f6e1ac6fa9b",
+  "results": [
+    "PASS HTML SHA 与报告一致 :: 4cb2702a31b5",
+    "PASS HTML 体积与报告一致 :: 99824",
+    "PASS 无外链脚本/样式/字体",
+    "PASS 无 fetch/XHR",
+    "PASS 离线单文件内联 DATA",
+    "PASS 15 张真题卡 id 全部在页内",
+    "PASS 7 张复合卡 id 全部在页内",
+    "PASS 4 张题型卡 id 全部在页内",
+    "PASS 三句话样式类存在",
+    "PASS 页内脚本语法未含未转义模板占位",
+    "PASS data 规模标记 15/4/7"
+  ]
+}

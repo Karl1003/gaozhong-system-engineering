@@ -60,14 +60,14 @@
     const quick = tools.map(function (t) {
       return `<button type="button" class="lab-quick" data-action="open-tool" data-id="${esc(t.id)}" title="${esc(DESC[t.id] || t.desc || '工作台内直接打开')}">${esc(t.title)}</button>`;
     }).join('');
-    const help = tools.map(function (t) { return `${t.title}：${DESC[t.id] || t.desc || '工作台内直接打开'}`; }).join('；') + '。每个入口可在这里打开，也可点旁边 ↗ 单独开新窗口；欧姆定律闭环：先预测再运行与记录三组观测，只发 B 类模拟活动证据、不计掌握；全真实验室：三科各 5 功能区（PPE / 危废 / 引导任务），支持第一人称漫游与仪器操作；数理深潜：7 族函数动态参数与运动 x–t / v–t 同屏联动，斜率、面积与函数类型实时互译；数理进阶：A·f(B(x−h))+k 函数变换工坊与 Δx–t 追及相遇实验室';
+    const help = tools.map(function (t) { return `${t.title}：${DESC[t.id] || t.desc || '工作台内直接打开'}`; }).join('；') + '。每个入口可在这里打开，也可点旁边 ↗ 单独开新窗口；欧姆定律闭环：先预测再运行与记录三组观测，只发 B 类模拟活动证据、不计掌握；全真实验室：纯 3D 第一人称，三科 19 站真实实验室场景，安全引导、电子终端与器材实操闭环；演示实验室：2.5D 演示用自由台面与 2.5D 第一人称；数理深潜：7 族函数动态参数与运动 x–t / v–t 同屏联动，斜率、面积与函数类型实时互译；数理进阶：A·f(B(x−h))+k 函数变换工坊与 Δx–t 追及相遇实验室';
     const subj = d.bySubject;
     const modes = d.examModes;
-    const detail = `${d.experiments} 张实验卡（物理 ${subj.WL || 0} · 化学 ${subj.HX || 0} · 生物 ${subj.SW || 0}），${tools.length + 2} 个入口；欧姆定律闭环按“预测→运行→观测→解释”走通单实验会话，结果可恢复且只记活动回执；物理、化学、生物演示含交互实验台与教材核心实验台（${modes.phy || 0} / ${modes.chem || 0} / ${modes.bio || 0} 模式）；全真实验室提供三科各 5 个功能分区、PPE 穿戴拦截、危废分类、引导任务与自由器材/试剂，并支持第一人称漫游与 19 个站点仪器操作；模型演示含化学 / 物理 / 生物模型、拼分子、反应组合、元素周期表与多维对比。`;
+    const detail = `${d.experiments} 张实验卡（物理 ${subj.WL || 0} · 化学 ${subj.HX || 0} · 生物 ${subj.SW || 0}），${tools.length + 2} 个入口；欧姆定律闭环按“预测→运行→观测→解释”走通单实验会话，结果可恢复且只记活动回执；物理、化学、生物演示含交互实验台与教材核心实验台（${modes.phy || 0} / ${modes.chem || 0} / ${modes.bio || 0} 模式）；全真实验室提供纯 3D 第一人称（三科 19 站真实实验室场景、PPE 穿戴拦截、危废分类、安全引导与器材实操）；演示实验室保留 2.5D 演示用自由台面与 2.5D 第一人称；模型演示含化学 / 物理 / 生物模型、拼分子、反应组合、元素周期表与多维对比。`;
     return `<section class="page labkit-page">
       <div class="card labkit-bar">
         <div class="labkit-bar-lead"><span class="pill teal">${tools.length + 3} 个入口 · ${d.experiments} 张实验卡</span><b>实验目录与交互台</b><span class="labkit-sub" data-ex id="labkitNow">点入口直达单个演示台；也可按实验名速查。</span></div>
-        <div class="labkit-quick-row">${quick}<button type="button" class="lab-quick" id="labkitOhmBtn" title="欧姆定律闭环：预测→运行→三组观测→解释，只记 B 类模拟证据">欧姆定律闭环</button><button type="button" class="lab-quick" id="labkitFullBtn" title="全真实验室：三科 5 分区 + 第一人称漫游">全真实验室</button><button type="button" class="lab-quick" id="labkitShuliBtn" title="数理深潜：7 族函数动态参数 + 运动 x–t / v–t 同屏联动">数理深潜</button><button type="button" class="lab-quick" id="labkitShuliAdvBtn" title="数理进阶：函数变换工坊 + 追及相遇实验室">数理进阶</button><a class="lab-quick" href="zones/lab/三科实验室-3D样板.html" target="_blank" rel="noopener" title="三科 3D 实验室房间样板：WASD 走动，点设备标签进演示">三科 3D 实验室 ↗</a></div>
+        <div class="labkit-quick-row">${quick}<button type="button" class="lab-quick" id="labkitOhmBtn" title="欧姆定律闭环：预测→运行→三组观测→解释，只记 B 类模拟证据">欧姆定律闭环</button><button type="button" class="lab-quick" id="labkitFullBtn" title="全真实验室：纯 3D 第一人称 · 三科 19 站真实实验室场景">全真实验室（3D）</button><a class="lab-quick" href="zones/lab/演示实验室.html?embed=1" target="_blank" rel="noopener" title="演示实验室（2.5D）：演示用自由台面与 2.5D 第一人称">演示实验室（2.5D）↗</a><button type="button" class="lab-quick" id="labkitShuliBtn" title="数理深潜：7 族函数动态参数 + 运动 x–t / v–t 同屏联动">数理深潜</button><button type="button" class="lab-quick" id="labkitShuliAdvBtn" title="数理进阶：函数变换工坊 + 追及相遇实验室">数理进阶</button><a class="lab-quick" href="zones/lab/三科实验室-3D样板.html" target="_blank" rel="noopener" title="三科 3D 实验室房间样板：WASD 走动，点设备标签进演示">三科 3D 实验室 ↗</a></div>
         <div class="labkit-search"><input id="labkitSearch" type="search" placeholder="按实验名 / 器材 / 考点直达…" aria-label="按实验名、器材或考点搜索实验" aria-controls="labkitResults" autocomplete="off" spellcheck="false"></div>
         <div class="labkit-bar-acts"><button type="button" class="btn ghost small" id="labkitHome" hidden>回到总台</button><a class="btn ghost small" href="zones/lab/实验索引.html" target="_blank" rel="noopener" title="按册 / 章 / 节查 103 个实验，点看卡片或去演示">实验索引（按册章节）↗</a><a class="btn ghost small" href="#toolbox">← 巧传成范</a><a class="btn ghost small" id="labkitOpen" href="${PORTAL}" target="_blank" rel="noopener" title="在当前选择的单个实验台/总台上单独开新窗口">新窗口 ↗</a></div>
       </div>
@@ -111,12 +111,12 @@
     items.push({
       id: 'full-lab',
       s: '',
-      title: '全真实验室 · 专业分区与第一人称漫游',
-      sub: '化学 / 生物 / 物理各 5 功能区 · PPE / 危废 / 引导任务 · 第一人称 19 站点',
+      title: '全真实验室 · 3D 第一人称',
+      sub: '化学 / 生物 / 物理 19 站真 3D 实验室 · 按真实实验室场景布置 · 安全引导 / 电子终端 / 器材实操',
       kind: 'full',
       full: true,
       href: FULL_LAB,
-      hay: '全真实验室 自由实验台 模拟器 虚拟实验室 第一人称 漫游 专业分区 PPE 危废 化学 生物 物理 器材 试剂 台面 拖拽 反应 镜检 读数'
+      hay: '全真实验室 3D 第一人称 模拟器 虚拟实验室 真实场景 实验室 化学 生物 物理 器材 安全 终端 便签 批注 读数'
     });
     items.push({
       id: 'shuli-math',
@@ -312,7 +312,7 @@
     });
     const fullBtn = root.querySelector('#labkitFullBtn');
     if (fullBtn) fullBtn.addEventListener('click', function () {
-      select({ id: 'full-lab', s: '', title: '全真实验室 · 自由实验台', kind: 'full', full: true, href: FULL_LAB });
+      select({ id: 'full-lab', s: '', title: '全真实验室 · 3D 第一人称', kind: 'full', full: true, href: FULL_LAB });
     });
     const ohmBtn = root.querySelector('#labkitOhmBtn');
     if (ohmBtn) ohmBtn.addEventListener('click', function () {

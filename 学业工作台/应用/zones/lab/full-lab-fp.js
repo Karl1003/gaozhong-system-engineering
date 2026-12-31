@@ -116,7 +116,7 @@
       hasPpe:function(id){ return !!ppeState()[id]; },
       missingPpe:missingPpe, togglePpe:togglePpe,
       isDone:function(id){ return !!S.session.done[id]; },
-      record:function(st,exp,sum){ S.session.done[st.id]=true; if(window.LabNotebook) window.LabNotebook.add({lab:'全真实验室 · 第一人称',experiment:exp,summary:sum}); if(window.LabDataBridge&&window.LabDataBridge.record3D) window.LabDataBridge.record3D({source:'full-lab-fp',subject:S.subject,stationId:st.id,experiment:exp,summary:sum}); showToast('已记入实验记录本：'+exp,'ok'); updateHud(); },
+      record:function(st,exp,sum){ S.session.done[st.id]=true; if(window.LabNotebook) window.LabNotebook.add({lab:'演示实验室 · 2.5D 第一人称',experiment:exp,summary:sum}); if(window.LabDataBridge&&window.LabDataBridge.record3D) window.LabDataBridge.record3D({source:'full-lab-fp',subject:S.subject,stationId:st.id,experiment:exp,summary:sum}); showToast('已记入实验记录本：'+exp,'ok'); updateHud(); },
       toast:showToast,
       subjectName:function(){ return FD.colors[S.subject].label; },
       solutionName:function(id){ if(id==='neutral') return '中和后的溶液'; var rs=D.subjects.chem.reagents; for(var i=0;i<rs.length;i++) if(rs[i].id===id) return rs[i].name; return id; },
@@ -477,7 +477,7 @@
     if(els.act) els.act.addEventListener('click',function(){ interact(); });
     if(els.panelClose) els.panelClose.addEventListener('click',function(){ closePanel(); });
     if(els.openBtn) els.openBtn.addEventListener('click',function(){ var cur='chem'; try{ if(window.FullLab&&window.FullLab.state()) cur=window.FullLab.state().subject; }catch(e){} openFp(cur); });
-    if(els.to3d) els.to3d.addEventListener('click',function(){ var sub=S.subject; closeFp(true); if(window.FullLabFP3D) window.FullLabFP3D.open(sub); });
+    if(els.to3d) els.to3d.addEventListener('click',function(){ var sub=S.subject; closeFp(true); if(window.FullLabFP3D) window.FullLabFP3D.open(sub); else location.href='全真实验室.html#'+sub; });
     window.addEventListener('resize',function(){ if(S.open) resizeCanvas(); });
     window.addEventListener('hashchange',function(){ if(!S.open) return; var h=(location.hash||'').replace(/^#/,''); if(FD.subjects[h]&&h!==S.subject) switchSubject(h); });
   }

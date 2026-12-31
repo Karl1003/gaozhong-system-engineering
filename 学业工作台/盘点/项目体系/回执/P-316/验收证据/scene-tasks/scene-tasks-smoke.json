@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-30T15:11:17.111Z",
-  "page": "http://127.0.0.1:58342/学业工作台/应用/zones/lab/全真实验室.html",
+  "time": "2026-12-30T23:47:50.822Z",
+  "page": "http://127.0.0.1:63658/学业工作台/应用/zones/lab/全真实验室.html",
   "checks": {
     "全真 3D 漫游打开（化学）· 安全引导入口在场": {
       "pass": true,
@@ -36,7 +36,7 @@
     },
     "引导第 1 步跳转到入口缓冲区（ppe 站）：面板打开并显示防护穿戴": {
       "pass": true,
-      "detail": "{\"open\":\"ppe\",\"title\":\"入口缓冲区\",\"panelOpen\":true,\"body\":\"点击切换个人防护装备；穿戴状态与本页 2.5D 台面同步，进入各功能区会自动核验。 护目镜 · 未穿戴 实验服 · 未穿戴 手套 · 未穿戴 进入实验区前先穿实验服、戴护目镜与手套；离开前按医疗废物/普通垃圾桶分类脱下。\"}"
+      "detail": "{\"open\":\"ppe\",\"title\":\"入口缓冲区\",\"panelOpen\":true,\"body\":\"点击切换个人防护装备；穿戴状态与当前实验区门禁同步，进入各功能区会自动核验。 护目镜 · 未穿戴 实验服 · 未穿戴 手套 · 未穿戴 进入实验区前先穿实验服、戴护目镜与手套；离开前按医疗废物/普通垃圾桶分类脱下。\"}"
     },
     "穿戴前：PPE 步骤未完成，提示缺少所需防护": {
       "pass": true,
@@ -483,7 +483,7 @@
         "kind": "ppe",
         "name": "入口缓冲区",
         "title": "入口缓冲区",
-        "bodyLen": 110,
+        "bodyLen": 107,
         "panelOpen": true,
         "controls": 3,
         "liveControls": 3
@@ -549,7 +549,7 @@
         "kind": "ppe",
         "name": "入口缓冲区",
         "title": "入口缓冲区",
-        "bodyLen": 110,
+        "bodyLen": 107,
         "panelOpen": true,
         "controls": 3,
         "liveControls": 3
@@ -615,7 +615,7 @@
         "kind": "ppe",
         "name": "入口缓冲区",
         "title": "入口缓冲区",
-        "bodyLen": 101,
+        "bodyLen": 98,
         "panelOpen": true,
         "controls": 2,
         "liveControls": 2
@@ -748,14 +748,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 112.1,
-        "frameMs": 8.92,
-        "renderMs": 4.7,
+        "fps": 63.4,
+        "frameMs": 15.78,
+        "renderMs": 4.8,
         "faces": 754,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 440,
+        "frames": 550,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -818,14 +818,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 182.8,
-        "frameMs": 5.47,
-        "renderMs": 4.3,
+        "fps": 100.9,
+        "frameMs": 9.92,
+        "renderMs": 4.1,
         "faces": 599,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 477,
+        "frames": 588,
         "stations": 6,
         "labelStats": {
           "total": 1,
@@ -888,14 +888,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 249.5,
-        "frameMs": 4.01,
-        "renderMs": 1.9,
+        "fps": 134.2,
+        "frameMs": 7.45,
+        "renderMs": 2.1,
         "faces": 254,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 513,
+        "frames": 626,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -958,14 +958,14 @@
           "coat": true,
           "gloves": true
         },
-        "fps": 266.4,
-        "frameMs": 3.75,
-        "renderMs": 2.4,
+        "fps": 142.1,
+        "frameMs": 7.04,
+        "renderMs": 1.9,
         "faces": 438,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 548,
+        "frames": 660,
         "stations": 6,
         "labelStats": {
           "total": 0,
@@ -1012,14 +1012,14 @@
         "perfHud": false,
         "touch": false,
         "ppe": {},
-        "fps": 149.7,
-        "frameMs": 6.68,
-        "renderMs": 4.6,
+        "fps": 110.8,
+        "frameMs": 9.02,
+        "renderMs": 3.2,
         "faces": 518,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 583,
+        "frames": 697,
         "stations": 6,
         "labelStats": {
           "total": 2,
@@ -1066,14 +1066,14 @@
         "perfHud": false,
         "touch": false,
         "ppe": {},
-        "fps": 222,
-        "frameMs": 4.51,
-        "renderMs": 2.7,
+        "fps": 125.1,
+        "frameMs": 8,
+        "renderMs": 3.4,
         "faces": 501,
         "width": 1280,
         "height": 760,
         "scale": 1,
-        "frames": 619,
+        "frames": 734,
         "stations": 6,
         "labelStats": {
           "total": 2,

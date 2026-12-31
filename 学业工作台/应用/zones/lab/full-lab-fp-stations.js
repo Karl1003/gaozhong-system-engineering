@@ -27,7 +27,7 @@
   }
   function bPpe(st){
     var all=api.ppeList();
-    var html='<div class="fp-sec"><p class="fp-lead">点击切换个人防护装备；穿戴状态与本页 2.5D 台面同步，进入各功能区会自动核验。</p><div class="fp-ppe-row">'+all.map(function(p){ var on=api.hasPpe(p.id); return '<button type="button" class="fp-chip'+(on?' on':'')+'" data-fp-act="ppe-toggle" data-ppe="'+esc(p.id)+'">'+esc(p.name)+(on?' · 已穿戴':' · 未穿戴')+'</button>'; }).join('')+'</div>';
+    var html='<div class="fp-sec"><p class="fp-lead">点击切换个人防护装备；穿戴状态与当前实验区门禁同步，进入各功能区会自动核验。</p><div class="fp-ppe-row">'+all.map(function(p){ var on=api.hasPpe(p.id); return '<button type="button" class="fp-chip'+(on?' on':'')+'" data-fp-act="ppe-toggle" data-ppe="'+esc(p.id)+'">'+esc(p.name)+(on?' · 已穿戴':' · 未穿戴')+'</button>'; }).join('')+'</div>';
     html+=note('进入实验区前先穿实验服、戴护目镜与手套；离开前按医疗废物/普通垃圾桶分类脱下。','')+'</div>';
     return {html:html};
   }

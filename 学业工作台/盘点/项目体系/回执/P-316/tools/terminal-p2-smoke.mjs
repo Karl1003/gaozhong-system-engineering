@@ -56,7 +56,7 @@ await send('Runtime.enable'); await send('Log.enable'); await send('Network.enab
 const PAGE = BASE + '/学业工作台/应用/zones/lab/全真实验室.html';
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 760, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: PAGE });
-await waitFor('document.readyState === "complete" && !!(window.LabDataBridge && window.FullLab && window.FullLabFP3D && document.getElementById("fl3dOpen") && document.getElementById("flTerminalOpen"))');
+await waitFor('document.readyState === "complete" && !!(window.LabDataBridge && window.FullLabFP3D && document.getElementById("fl3dOpen") && document.getElementById("flTerminalOpen"))');
 await sleep(900);
 await evaluate(`(function(){ var bs=document.querySelectorAll('button'); for (var i=0;i<bs.length;i++) { if ((bs[i].textContent||'').trim()==='跳过') { bs[i].click(); return true; } } return false; })()`);
 await evaluate(`(function(){
@@ -66,7 +66,7 @@ await evaluate(`(function(){
   return true;
 })()`);
 await send('Page.reload', { ignoreCache: true });
-await waitFor('document.readyState === "complete" && !!(window.LabDataBridge && window.FullLab && window.FullLabFP3D && document.getElementById("fl3dOpen"))');
+await waitFor('document.readyState === "complete" && !!(window.LabDataBridge && window.FullLabFP3D && document.getElementById("fl3dOpen"))');
 await sleep(900);
 await evaluate(`(function(){ var bs=document.querySelectorAll('button'); for (var i=0;i<bs.length;i++) { if ((bs[i].textContent||'').trim()==='跳过') { bs[i].click(); return true; } } return false; })()`);
 
@@ -74,7 +74,7 @@ const report = { time: new Date().toISOString(), page: PAGE, checks: {}, states:
 const fail = [];
 function check(name, cond, detail) { report.checks[name] = { pass: !!cond, detail: detail == null ? '' : detail }; if (!cond) fail.push(name); }
 
-await evaluate(`(function(){ if (window.FullLab && FullLab.state().subject !== 'chem') FullLab.switch('chem'); document.getElementById('fl3dOpen').click(); return true; })()`);
+await evaluate(`(function(){ if (FullLabFP3D.state().subject !== 'chem') FullLabFP3D.switch('chem'); if (!FullLabFP3D.state().open) document.getElementById('fl3dOpen').click(); return true; })()`);
 const opened = await waitFor('window.FullLabFP3D && FullLabFP3D.state().open === true && document.querySelector("#f3dOverlay.open")', 120);
 check('全真漫游可打开（化学）', opened, await evaluate(`JSON.stringify(FullLabFP3D.state())`));
 

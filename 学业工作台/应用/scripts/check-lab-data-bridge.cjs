@@ -168,7 +168,7 @@ test('v1.3 筛选与来源标签：filterRecords 支持全量/模型来源/精�
   B.record3D({ source: 'model-builder', subject: 'chem', stationId: 'bench', experiment: '拼分子', summary: 'c' }, M);
   B.record3D({ source: 'shuli-lab', subject: 'SX', stationId: '', experiment: '数理深潜', summary: 'd' }, M);
   const recs = B.records3D(M);
-  assert.strictEqual(B.sourceLabel('model-kit'), '粒子积木'); assert.strictEqual(B.sourceLabel('full-lab-fp'), '全真第一人称');
+  assert.strictEqual(B.sourceLabel('model-kit'), '粒子积木'); assert.strictEqual(B.sourceLabel('full-lab-fp'), '演示实验室 2.5D');
   assert.strictEqual(B.filterRecords(recs, { source: 'model' }).length, 3);
   assert.strictEqual(B.filterRecords(recs, { source: 'all', station: 'bench' }).length, 2);
   assert.strictEqual(B.filterRecords(recs, { source: 'model', station: 'bench' }).length, 2);

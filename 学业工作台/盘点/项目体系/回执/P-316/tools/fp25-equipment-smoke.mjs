@@ -54,7 +54,7 @@ const panel = () => evaluate(`(function(){ var b=document.getElementById('fpPane
 
 await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 760, deviceScaleFactor: 1, mobile: false });
-await send('Page.navigate', { url: BASE + '/学业工作台/应用/zones/lab/全真实验室.html' });
+await send('Page.navigate', { url: BASE + '/学业工作台/应用/zones/lab/演示实验室.html' });
 await waitFor('document.readyState === "complete" && !!(window.FullLab && window.FullLabFP && window.FullLabFPStations)');
 await sleep(900);
 await evaluate(`(function(){ var bs=document.querySelectorAll('button'); for (var i=0;i<bs.length;i++) { if ((bs[i].textContent||'').trim()==='跳过') { bs[i].click(); return true; } } return false; })()`);

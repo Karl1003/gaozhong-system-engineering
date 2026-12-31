@@ -3,7 +3,7 @@
   "name": "高中虚拟演示",
   "version": "3.3.9",
   "type": "offline-web-plugin",
-  "description": "高中物理 / 化学 / 生物 / 数学离线交互演示（V3 v3.3.9）：103 张实验卡目录、全量分步演示（7 个场景支持画布内直接拖拽调参）、24 个模型、三科教材核心实验台 69 模式（物理 15 / 化学 26 / 生物 28）、数学 24 模块、实验设计学习单、实验记录本与全真实验室三区自由实验台（化学 / 生物 / 物理）；虚拟演示新增悬浮实时便签与思想方法卡（受力分析、正交分解、等效替代、等效重力、拉密定理、辅助圆、晾衣绳模型、数形结合等），便签随演示与拖拽联动并显示曲线；全真实验室 v2.3.0 保持固定教材常量与半独立真实体验，按当前操作对应实验卡并请求工作台打开图像模型；模型演示原核细胞支持细菌 / 蓝细菌 / 支原体切换；多维对比支持分组表头、判定分区、结构化概念关系图谱（从属层级树 / 组成 / 并列 / 流程 / 条件 / 易混 / 跨主题）、考场模板与术语缩写表，新增光合作用与细胞呼吸、有氧呼吸与无氧呼吸两个对比主题，真核 / 原核对比补清生物层级与结构示意；支持离线运行、实验信息模块、科学依据与模型边界。 新增精确数值引擎：根号、分数与特殊角三角函数保留精确表达，非特殊角保留 sin/cos/tan 符号；拖拽步长按人的计算习惯分档。",
+  "description": "高中物理 / 化学 / 生物 / 数学离线交互演示（V3 v3.3.9）：103 张实验卡目录、全量分步演示（7 个场景支持画布内直接拖拽调参）、24 个模型、三科教材核心实验台 69 模式（物理 15 / 化学 26 / 生物 28）、数学 24 模块、实验设计学习单、实验记录本、全真实验室（纯 3D 第一人称 · 化学 / 生物 / 物理 19 站真实实验室场景）与演示实验室（2.5D 演示用自由台面）；虚拟演示新增悬浮实时便签与思想方法卡（受力分析、正交分解、等效替代、等效重力、拉密定理、辅助圆、晾衣绳模型、数形结合等），便签随演示与拖拽联动并显示曲线；全真实验室 v2.3.0 保持固定教材常量与半独立真实体验，按当前操作对应实验卡并请求工作台打开图像模型；模型演示原核细胞支持细菌 / 蓝细菌 / 支原体切换；多维对比支持分组表头、判定分区、结构化概念关系图谱（从属层级树 / 组成 / 并列 / 流程 / 条件 / 易混 / 跨主题）、考场模板与术语缩写表，新增光合作用与细胞呼吸、有氧呼吸与无氧呼吸两个对比主题，真核 / 原核对比补清生物层级与结构示意；支持离线运行、实验信息模块、科学依据与模型边界。 新增精确数值引擎：根号、分数与特殊角三角函数保留精确表达，非特殊角保留 sin/cos/tan 符号；拖拽步长按人的计算习惯分档。",
   "entry": "演示总台.html",
   "pages": {
     "portal": "演示总台.html",
@@ -14,7 +14,8 @@
     "biology": "生物演示.html",
     "math": "数学演示.html",
     "models": "模型演示.html",
-    "fulllab": "全真实验室.html"
+    "fulllab": "全真实验室.html",
+    "demolab": "演示实验室.html"
   },
   "hashRoutes": {
     "分步演示.html": [
@@ -194,6 +195,11 @@
       "#exp-HX-LAB-1"
     ],
     "全真实验室.html": [
+      "#chem",
+      "#bio",
+      "#phy"
+    ],
+    "演示实验室.html": [
       "#chem",
       "#bio",
       "#phy"
@@ -1471,7 +1477,7 @@
     "api": "FullLab",
     "moduleId": "fulllab",
     "version": "2.3.0",
-    "entry": "全真实验室.html",
+    "entry": "演示实验室.html",
     "data": "full-lab-data.js",
     "source": "full-lab.js",
     "style": "full-lab.css",
@@ -1495,12 +1501,12 @@
       "bio",
       "phy"
     ],
-    "design": "professional-zones",
+    "design": "demo-2.5d-freebench",
     "firstPerson": {
       "api": "FullLabFP",
       "moduleId": "full-lab-fp",
       "version": "1.4.0",
-      "entry": "全真实验室.html",
+      "entry": "演示实验室.html",
       "data": "full-lab-fp-data.js",
       "source": "full-lab-fp.js",
       "style": "full-lab-fp.css",
@@ -1510,8 +1516,27 @@
         "full-lab-fp-views.js",
         "full-lab-fp-stations.js"
       ],
-      "acceptance": "check-full-lab-fp.mjs",
+      "acceptance": "fp25-equipment-smoke.mjs",
       "engine": "canvas2d-raycaster-2.5d"
     }
+  },
+  "labFull3D": {
+    "api": "FullLabFP3D",
+    "moduleId": "fulllab-3d-fp",
+    "entry": "全真实验室.html",
+    "version": "1.3.0",
+    "source": "3d/fulllab-3d-fp.js",
+    "style": "3d/fulllab-3d-fp.css",
+    "modules": [
+      "3d/fulllab-3d-core.js",
+      "3d/fulllab-3d-physics.js",
+      "3d/fulllab-3d-notes.js",
+      "3d/fulllab-3d-world.js",
+      "3d/fulllab-3d-curriculum.js",
+      "3d/fulllab-3d-fp.js"
+    ],
+    "stations": 19,
+    "engine": "software-3d-first-person",
+    "acceptance": "check-fulllab-3d.cjs"
   }
 }

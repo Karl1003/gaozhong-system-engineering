@@ -12,6 +12,7 @@
   var DEFAULT_CAM = { yaw: -28, pitch: 24, dist: 5.6 };
   var S = { open: false, kind: null, device: 'incline', params: {}, cam: { yaw: DEFAULT_CAM.yaw, pitch: DEFAULT_CAM.pitch, dist: DEFAULT_CAM.dist }, drag: null, lastDrawn: 0 };
   var el = {};
+  var bound = false;
   function $(id) { return document.getElementById(id); }
   function cam() { return C.makeCamera({ yaw: S.cam.yaw, pitch: S.cam.pitch, dist: S.cam.dist, target: [0, 0.75, 0], fov: 42, w: el.canvas.width, h: el.canvas.height }); }
   function sizeCanvas() {
@@ -59,6 +60,8 @@
   }
   function open(st) {
     if (!st || !MAP[st.kind]) { close(); return false; }
+    if (!el.root || !el.canvas) init();
+    if (!el.root || !el.canvas) return false;
     S.kind = st.kind; S.open = true;
     var def = MAP[S.kind];
     if (def.devices.indexOf(S.device) < 0) { S.device = def.devices[0]; S.params = M.defaultParams(S.device); }
@@ -91,9 +94,10 @@
     window.addEventListener('resize', function () { if (S.open) { sizeCanvas(); draw(); } });
   }
   function init() {
+    if (el.root && el.canvas && document.body.contains(el.root)) return;
     el = { root: $('fpBench'), kicker: $('fpBenchKicker'), title: $('fpBenchTitle'), tabs: $('fpBenchTabs'), stage: $('fpBenchStage'), canvas: $('fpBenchCanvas'), note: $('fpBenchNote'), readout: $('fpBenchReadout'), link: $('fpBenchLink'), closeBtn: $('fpBenchClose') };
     if (!el.root || !el.canvas) return;
-    bind();
+    if (!bound) { bind(); bound = true; }
   }
   window.FullLabFPBench = {
     open: open, close: close, setDevice: setDevice, setParam: setParam,

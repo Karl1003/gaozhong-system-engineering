@@ -1,0 +1,85 @@
+{
+  "time": "2026-12-30T23:45:05.915Z",
+  "checks": {
+    "全真实验室自动进入真 3D 第一人称": {
+      "pass": true,
+      "detail": "{\"open\":true,\"subject\":\"chem\",\"stations\":6}"
+    },
+    "全真页不加载 2.5D 内核 / 无 2.5D DOM / 页面正文无 2.5D": {
+      "pass": true,
+      "detail": "{\"hasFullLab\":false,\"hasFP25\":false,\"hasFpOverlay\":false,\"hasOldGrid\":false,\"bodyHas25D\":false}"
+    },
+    "全真页有落地卡片、3D 入口在终端之前、导航可去演示实验室": {
+      "pass": true,
+      "detail": "{\"hasLanding\":true,\"buttonBeforeTerminal\":true,\"navDemoLink\":true}"
+    },
+    "全真页数据互通桥自动挂载在落地卡片内": {
+      "pass": true,
+      "detail": "切片 ↔ 全真实验室 · 数据互通 数据互通：切片已做 0/25（闭环通过 0）· 累计观测 0 · 全真 3D 实验记录 0 条 刷新 去物理演示·切片 力学实验区（气垫导轨）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片 电磁学实验区（直流电路）：对应切片已做 0/"
+    },
+    "退出 3D 回到纯 3D 落地卡片、无横向溢出": {
+      "pass": true,
+      "detail": "{\"h1\":\"全真实验室 · 3D 第一人称\",\"scrollW\":1270,\"clientW\":1270}"
+    },
+    "演示实验室加载 2.5D 自由台面与第一人称、无 3D 内核": {
+      "pass": true,
+      "detail": "{\"title\":\"演示实验室 · 2.5D 自由实验台\",\"subject\":\"chem\",\"subjectTitle\":\"化学演示实验室（2.5D）\",\"hasFullLab\":true,\"hasFP25\":true,\"has3D\":false,\"hasOldGrid\":true,\"hasFpBtn\":true,\"bodyHas25D\":true,\"navDemoOn\":true}"
+    },
+    "演示实验室 2.5D 第一人称可打开且标识明确": {
+      "pass": true,
+      "detail": "{\"open\":true,\"subject\":\"chem\",\"brand\":\"演示实验室 · 2.5D 第一人称\"}"
+    },
+    "2.5D 第一人称「去全真 3D」跳到全真实验室并自动进入 3D": {
+      "pass": true,
+      "detail": "{\"href\":\"http://127.0.0.1:49670/学业工作台/应用/zones/lab/全真实验室.html#chem\",\"open\":true,\"subject\":\"chem\",\"hasFpOverlay\":false}"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    }
+  },
+  "states": {
+    "pure": {
+      "title": "全真实验室 · 真 3D 第一人称",
+      "open": true,
+      "subject": "chem",
+      "stations": 6,
+      "hasFullLab": false,
+      "hasFP25": false,
+      "has3D": true,
+      "hasFpOverlay": false,
+      "has3DOverlay": true,
+      "hasOldGrid": false,
+      "pageTextWithout3D": "全真实验室 · 真 3D 内核 全真实验室 · 3D 第一人称 按真实高校与科研院所实验室场景布置的化学、生物、物理三科真 3D 实验环境。进入后直接在 3D 空间走动、穿戴个人防护、靠近工位操作器材与读取实验数据；通用设施按真实实验室共享，安全引导、电子终端与实验记录本与实验区状态同源。 进入 3D 实验室 电子终端 实验记录本 演示实验室 实验目录 化学 · 18 项 岛式中央实验台、通风柜、定量分析室与试剂库，危化分类与危废处置按真实规则拦截。 生物 · 40 项 生物准备室、显微镜室、无菌操作区与洗消间，制片、接种、镜检与灭菌按规范推进。 物理 · 21 项 力学、电磁学、光学平台、热学与近代物理实验区，器材近景与读数由物理模型驱动。 通用设施共享 入口缓冲区、应急冲淋站、用电应急站、试剂库与洗消间三科按需复用。 切片 ↔ 全真实验室 · 数据互通 数据互通：切片已做 0/25（闭环通过 0）· 累计观测 0 · 全真 3D 实验记录 0 条 刷新 去物理演示·切片 力学实验区（气垫导轨）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片 电磁学实验区（直流电路）：对应切片已做 0/7（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片 光学平台（双缝/干涉/偏振）：对应切片已做 0/2（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片 热学实验区（量热器）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片 岛式中央实验台（化学混合）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片 显微镜室（镜检）：对应切片已做 0/1（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片 全部切片清单（0/25 已做，点条目直达） 全真 3D 工位记录（0 条）",
+      "bodyHas25D": false,
+      "hasLanding": true,
+      "buttonBeforeTerminal": true,
+      "hostMounted": true,
+      "barMounted": true,
+      "barText": "切片 ↔ 全真实验室 · 数据互通 数据互通：切片已做 0/25（闭环通过 0）· 累计观测 0 · 全真 3D 实验记录 0 条 刷新 去物理演示·切片 力学实验区（气垫导轨）：对应切片已做 0/13（通过 0） · 未做 · 3D 实验记录 0 条进 3D 工位对应切片 电磁学实验区（直流电路）：对应切片已做 0/",
+      "navDemoLink": true
+    },
+    "demo": {
+      "title": "演示实验室 · 2.5D 自由实验台",
+      "subject": "chem",
+      "subjectTitle": "化学演示实验室（2.5D）",
+      "hasFullLab": true,
+      "hasFP25": true,
+      "has3D": false,
+      "hasOldGrid": true,
+      "hasFpBtn": true,
+      "bodyHas25D": true,
+      "navDemoOn": true
+    },
+    "jump": {
+      "href": "http://127.0.0.1:49670/学业工作台/应用/zones/lab/全真实验室.html#chem",
+      "open": true,
+      "subject": "chem",
+      "hasFpOverlay": false
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "jsErrorCount": 0,
+  "pass": true
+}

@@ -176,7 +176,7 @@
       ['bio-exam','教材核心实验台·生物','BioExam'],
       ['math-lab','数学演示','MathLab'],
       ['demo-player','全量分步演示','DemoPlayer'],
-      ['fulllab','全真实验室 · 自由实验台','FullLab']
+      ['fulllab','演示实验室 · 2.5D 自由实验台','FullLab']
     ];
   function discoverModules(){
     MODULE_DEFS.forEach(function(d,i){ if(window[d[2]] && !modules[d[0]]) registerModule(d[0],{title:d[1],api:window[d[2]],order:i+1}); });

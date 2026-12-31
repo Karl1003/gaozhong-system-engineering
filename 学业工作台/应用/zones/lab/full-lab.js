@@ -494,7 +494,7 @@
   }
   function recordCurrent(){
     var r=room(), res=r.result, s=subject();
-    var exp=s.short+' · 全真实验室';
+    var exp=s.short+' · 演示实验室';
     var summary='';
     if(res) summary=res.title+'：'+res.obs;
     else {
@@ -502,7 +502,7 @@
       summary='分区：'+zoneDef().name+'；台面器材：'+(names.length?names.join('、'):'空');
     }
     if(window.LabNotebook && window.LabNotebook.add){
-      window.LabNotebook.add({lab:'全真实验室',experiment:exp,summary:summary.slice(0,220)});
+      window.LabNotebook.add({lab:'演示实验室 · 2.5D',experiment:exp,summary:summary.slice(0,220)});
       msg('已保存到实验记录本','ok');
       addLog('保存实验记录到记录本');
     } else msg('记录本组件未加载，未能保存','warn');

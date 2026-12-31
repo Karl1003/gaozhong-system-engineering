@@ -1,10 +1,10 @@
 {
-  "time": "2026-12-30T13:54:56.135Z",
-  "pageUrl": "http://127.0.0.1:53648/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/index.html#labkit/full-lab",
+  "time": "2026-12-30T23:50:35.607Z",
+  "pageUrl": "http://127.0.0.1:58362/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/index.html#labkit/full-lab",
   "frame": {
     "exists": true,
     "src": "zones/lab/全真实验室.html?embed=1",
-    "resolved": "http://127.0.0.1:53648/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E5%85%A8%E7%9C%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4.html?embed=1",
+    "resolved": "http://127.0.0.1:58362/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E5%85%A8%E7%9C%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4.html?embed=1",
     "hash": "#labkit/full-lab",
     "ready": true
   },
@@ -141,17 +141,17 @@
   ],
   "netFailures": [
     {
-      "url": "http://127.0.0.1:53648/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
+      "url": "http://127.0.0.1:58362/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
       "error": "net::ERR_ABORTED",
       "blocked": ""
     },
     {
-      "url": "http://127.0.0.1:53648/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E5%85%A8%E7%9C%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4.html?embed=1",
+      "url": "http://127.0.0.1:58362/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E5%85%A8%E7%9C%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4.html?embed=1",
       "error": "net::ERR_ABORTED",
       "blocked": ""
     },
     {
-      "url": "http://127.0.0.1:53648/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
+      "url": "http://127.0.0.1:58362/%E5%AD%A6%E4%B8%9A%E5%B7%A5%E4%BD%9C%E5%8F%B0/%E5%BA%94%E7%94%A8/zones/lab/%E6%BC%94%E7%A4%BA%E6%80%BB%E5%8F%B0.html?embed=1&labProtocol=1",
       "error": "net::ERR_ABORTED",
       "blocked": ""
     },

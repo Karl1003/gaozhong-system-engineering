@@ -11,7 +11,7 @@ const APP = path.join(ROOT, '学业工作台', '应用');
 const LAB = path.join(APP, 'zones', 'lab');
 const BRIDGE = path.join(LAB, 'lab-data-bridge.js');
 const HTML = path.join(LAB, '全真实验室.html');
-const CSS = path.join(LAB, 'full-lab.css');
+const CSS = path.join(LAB, 'full-lab-terminal.css');
 const B = require(BRIDGE);
 
 const results = [];
@@ -228,6 +228,9 @@ test('静态接入：HTML 有入口按钮、CSS 有浮层/窄屏/减弱动效、
   const bridge = fs.readFileSync(BRIDGE, 'utf8');
   assert(html.includes('id="flTerminalOpen"') && html.includes('电子终端'));
   assert(html.indexOf('id="fl3dOpen"') < html.indexOf('id="flTerminalOpen"'));
+  assert(html.includes('full-lab-terminal.css') && !html.includes('full-lab.css') && !html.includes('2.5D'));
+  const demoHtml = fs.readFileSync(path.join(LAB, '演示实验室.html'), 'utf8');
+  assert(demoHtml.includes('full-lab-terminal.css') && demoHtml.includes('演示实验室 · 2.5D'));
   assert(bridge.includes('mountTerminal(document, st)'));
   ['.flterm-shell', '.flterm-shell.open', '.flterm-shell.top', '.flterm-panel', '.flterm-models', '.flterm-readouts', '.flterm-readout-warn', '@media (max-width:560px)', 'prefers-reduced-motion:reduce'].forEach((s) => assert(css.includes(s), s));
   assert(!/--r\s*:|--bw\s*:|--font-body\s*:/.test(css));

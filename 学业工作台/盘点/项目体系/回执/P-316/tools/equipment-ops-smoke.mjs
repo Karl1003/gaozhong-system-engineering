@@ -58,14 +58,14 @@ await send('Runtime.enable'); await send('Log.enable'); await send('Page.enable'
 const PAGE = BASE + '/学业工作台/应用/zones/lab/全真实验室.html';
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 760, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: PAGE });
-await waitFor('document.readyState === "complete" && !!(window.FullLab && window.FullLabFP3D && window.FullLabFP3D.state)');
+await waitFor('document.readyState === "complete" && !!(window.FullLabFP3D && window.FullLabFP3D.state)');
 await sleep(900);
 await evaluate(`(function(){ var bs=document.querySelectorAll('button'); for (var i=0;i<bs.length;i++) { if ((bs[i].textContent||'').trim()==='跳过') { bs[i].click(); return true; } } return false; })()`);
 const report = { time: new Date().toISOString(), page: PAGE, checks: {}, states: {}, errors: [], fail: [] };
 const fail = [];
 function check(name, cond, detail) { report.checks[name] = { pass: !!cond, detail: detail == null ? '' : detail }; if (!cond) fail.push(name); }
 
-await evaluate(`(function(){ if (FullLab.state().subject !== 'chem') FullLab.switch('chem'); document.getElementById('fl3dOpen').click(); return true; })()`);
+await evaluate(`(function(){ if (FullLabFP3D.state().subject !== 'chem') FullLabFP3D.switch('chem'); if (!FullLabFP3D.state().open) document.getElementById('fl3dOpen').click(); return true; })()`);
 const opened = await waitFor('window.FullLabFP3D && FullLabFP3D.state().open === true && document.querySelector("#f3dOverlay.open")', 120);
 await sleep(700);
 await evaluate(`(function(){ ['goggles','coat','gloves'].forEach(function(id){ var b=document.querySelector('#f3dPpe [data-ppe="'+id+'"]'); if(b && !b.classList.contains('on')) b.click(); }); return true; })()`);

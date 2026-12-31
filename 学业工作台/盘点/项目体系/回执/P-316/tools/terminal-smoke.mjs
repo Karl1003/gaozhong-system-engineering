@@ -56,7 +56,7 @@ await send('Runtime.enable'); await send('Log.enable'); await send('Network.enab
 const PAGE = BASE + '/学业工作台/应用/zones/lab/全真实验室.html';
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 760, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: PAGE });
-await waitFor('document.readyState === "complete" && !!(window.LabDataBridge && window.FullLab && document.getElementById("flTerminalOpen"))');
+await waitFor('document.readyState === "complete" && !!(window.LabDataBridge && window.FullLabFP3D && document.getElementById("flTerminalOpen"))');
 await sleep(900);
 await evaluate(`(function(){ var bs=document.querySelectorAll('button'); for (var i=0;i<bs.length;i++) { if ((bs[i].textContent||'').trim()==='跳过') { bs[i].click(); return true; } } return false; })()`);
 
@@ -76,10 +76,10 @@ await evaluate(`(function(){
   return true;
 })()`);
 await send('Page.reload', { ignoreCache: true });
-await waitFor('document.readyState === "complete" && !!(window.LabDataBridge && window.FullLab && document.getElementById("flTerminalOpen"))');
+await waitFor('document.readyState === "complete" && !!(window.LabDataBridge && window.FullLabFP3D && document.getElementById("flTerminalOpen"))');
 await sleep(1000);
 await evaluate(`(function(){ var bs=document.querySelectorAll('button'); for (var i=0;i<bs.length;i++) { if ((bs[i].textContent||'').trim()==='跳过') { bs[i].click(); return true; } } return false; })()`);
-await evaluate(`(function(){ if (window.FullLab && FullLab.state().subject !== 'chem') FullLab.switch('chem'); document.getElementById('flTerminalOpen').click(); return true; })()`);
+await evaluate(`(function(){ if (window.FullLabFP3D && FullLabFP3D.state().open) FullLabFP3D.close(); document.getElementById('flTerminalOpen').click(); return true; })()`);
 await sleep(350);
 
 const collectExpr = `(function(){
@@ -196,7 +196,7 @@ check('刷新按钮保持打开且数据不变', await evaluate(`document.getEle
 await evaluate(`document.querySelector('#flTerminal [data-flterm-action="close"]').click(); true`);
 await sleep(120);
 
-await evaluate(`(function(){ if (FullLab.state().subject !== 'bio') FullLab.switch('bio'); document.getElementById('flTerminalOpen').click(); return true; })()`);
+await evaluate(`(function(){ if (FullLabFP3D.state().subject !== 'bio') FullLabFP3D.switch('bio'); document.getElementById('flTerminalOpen').click(); return true; })()`);
 await sleep(250);
 const bio = await collect();
 report.states.bio = bio;

@@ -11,7 +11,7 @@
   var VERSION = '1.8.0';
   var RECORDS_KEY = 'wb-lab-3d-records-v1';
   var MODEL_SOURCES = ['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv'];
-  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'full-lab-fp': '全真第一人称', 'fulllab': '全真3D', '3d-core': '3D 内核' };
+  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'full-lab-fp': '演示实验室 2.5D', 'fulllab': '全真 3D', '3d-core': '3D 内核' };
   var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'chem-electrochem': '#e07a5f', 'phy-lens': '#e879f9', 'phy-em': '#38bdf8', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
   var SUBJECT_LABELS = { chem: '化学', phy: '物理', bio: '生物', SX: '数学', WL: '物理', HX: '化学', SW: '生物' };
   var MODEL_LINKS = [
@@ -568,7 +568,7 @@
     TERM.station = '';
     var stationId = opts.stationId || (opts.from3d ? '' : cur.station);
     if (stationId) TERM.station = terminalContext({ subject: TERM.subject, stationId: stationId, state3d: opts.from3d ? null : cur.state3d }).stationId;
-    TERM.top = !!(opts.from3d || opts.onTop);
+    TERM.top = !!(opts.from3d || opts.onTop || (cur.state3d && cur.state3d.open));
     TERM.shell.classList.toggle('top', TERM.top);
     renderTerminal();
     TERM.lastFocus = TERM.doc.activeElement;
@@ -633,10 +633,15 @@
       setInterval(render, 2000);
       return host;
     }
-    if (/全真实验室\.html$/.test(page) && !document.querySelector('[data-ldb="host-fulllab"]')) {
-      var grid = document.querySelector('.fl-grid') || document.querySelector('.fl-main') || document.body;
-      var host2 = document.createElement('div'); host2.setAttribute('data-ldb', 'host-fulllab');
-      grid.parentNode.insertBefore(host2, grid);
+    if (/全真实验室\.html$/.test(page)) {
+      var host2 = document.querySelector('[data-ldb="host-fulllab"]');
+      if (host2 && host2.__ldbMounted) return host2;
+      if (!host2) {
+        var grid = document.querySelector('.fl-grid') || document.querySelector('.fl-main') || document.body;
+        host2 = document.createElement('div'); host2.setAttribute('data-ldb', 'host-fulllab');
+        if (grid === document.body) grid.appendChild(host2); else grid.parentNode.insertBefore(host2, grid);
+      }
+      host2.__ldbMounted = true;
       var render2 = function () { renderFullLabBar(st, host2); }; render2();
       window.addEventListener('ldb:changed', function () { try { render2(); } catch (e) { /* ignore */ } });
       setInterval(render2, 2000);

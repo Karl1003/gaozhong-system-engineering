@@ -49,7 +49,7 @@
       "math-lab.js": 3992,
       "phy-problem.js": 3053,
       "lab-app.js": 2248,
-      "lab-coach.js": 1273,
+      "lab-coach.js": 1313,
       "full-lab.js": 876
     }
   },
@@ -96,7 +96,12 @@
     },
     {
       "file": "全真实验室.html",
-      "title": "全真实验室",
+      "title": "全真实验室 · 3D 第一人称",
+      "subject": ""
+    },
+    {
+      "file": "演示实验室.html",
+      "title": "演示实验室 · 2.5D 自由实验台",
       "subject": ""
     },
     {
@@ -538,7 +543,8 @@
       "compose": false,
       "source": "3d/lab-3d-core.js",
       "pages": [
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ],
       "suite": "lab-3d"
     },
@@ -553,7 +559,8 @@
       "compose": false,
       "source": "3d/lab-3d-mechanics.js",
       "pages": [
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ],
       "suite": "lab-3d"
     },
@@ -568,7 +575,8 @@
       "compose": false,
       "source": "3d/lab-3d-slice-link.js",
       "pages": [
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ],
       "suite": "lab-3d"
     },
@@ -1031,11 +1039,11 @@
     },
     {
       "id": "fulllab",
-      "title": "全真实验室 · 自由实验台",
+      "title": "演示实验室 · 2.5D 自由实验台",
       "api": "FullLab",
       "kind": "tool",
       "subject": "",
-      "page": "全真实验室.html",
+      "page": "演示实验室.html",
       "hash": "#chem",
       "compose": false,
       "source": "full-lab.js",
@@ -1684,6 +1692,7 @@
         "演示总台.html",
         "实验目录.html",
         "全真实验室.html",
+        "演示实验室.html",
         "分步演示.html"
       ]
     },
@@ -1728,7 +1737,8 @@
       "style": "full-lab.css",
       "data": "full-lab-data.js",
       "pages": [
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ]
     },
     {
@@ -1739,7 +1749,7 @@
       "style": "full-lab.css",
       "data": "full-lab-data.js",
       "pages": [
-        "全真实验室.html"
+        "演示实验室.html"
       ]
     },
     {
@@ -1750,7 +1760,7 @@
       "style": "full-lab.css",
       "data": "full-lab-data.js",
       "pages": [
-        "全真实验室.html"
+        "演示实验室.html"
       ]
     },
     {
@@ -1761,7 +1771,7 @@
       "style": "full-lab.css",
       "data": "full-lab-data.js",
       "pages": [
-        "全真实验室.html"
+        "演示实验室.html"
       ]
     },
     {
@@ -1772,7 +1782,7 @@
       "style": "full-lab.css",
       "data": "full-lab-data.js",
       "pages": [
-        "全真实验室.html"
+        "演示实验室.html"
       ]
     },
     {
@@ -1783,7 +1793,7 @@
       "style": "full-lab-fp.css",
       "data": "full-lab-fp-data.js",
       "pages": [
-        "全真实验室.html"
+        "演示实验室.html"
       ]
     },
     {
@@ -1794,7 +1804,8 @@
       "style": "full-lab-fp.css",
       "data": "full-lab-fp-data.js",
       "pages": [
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ]
     },
     {
@@ -1805,7 +1816,7 @@
       "style": "full-lab-fp.css",
       "data": "full-lab-fp-data.js",
       "pages": [
-        "全真实验室.html"
+        "演示实验室.html"
       ]
     },
     {
@@ -1816,7 +1827,8 @@
       "style": "full-lab-fp.css",
       "data": "full-lab-fp-data.js",
       "pages": [
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ]
     },
     {
@@ -1827,7 +1839,8 @@
       "style": "full-lab-fp.css",
       "data": "full-lab-fp-data.js",
       "pages": [
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ]
     },
     {
@@ -1838,7 +1851,8 @@
       "style": "full-lab-fp-bench.css",
       "data": "3d/lab-3d-mechanics.js",
       "pages": [
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ]
     },
     {
@@ -1849,7 +1863,7 @@
       "style": "full-lab.css",
       "data": "experiments-data.js",
       "pages": [
-        "全真实验室.html"
+        "演示实验室.html"
       ]
     },
     {
@@ -2136,10 +2150,12 @@
       "api": "LabDataBridge",
       "kind": "support",
       "source": "lab-data-bridge.js",
+      "style": "full-lab-terminal.css",
       "suite": "lab-data-bridge",
       "pages": [
         "物理演示.html",
-        "全真实验室.html"
+        "全真实验室.html",
+        "演示实验室.html"
       ]
     },
     {

@@ -1,0 +1,305 @@
+{
+  "schema": "shouzhong/p200/p209-v2split-isolated-patch-review/v0.1",
+  "generatedAt": "2026-12-31T11:48:36+08:00",
+  "title": "2026-12-31 P-200 对 P-209 v2-split 隔离补丁包 v1 的只读复核（非验收；按运行态证据 v1.3 快照）",
+  "boundary": "只读复核：只读候选包、证据与正式 v2-split 哈希；不运行候选脚本、不写候选/P-209/正式 v2-split/应用/content；P-200 不做 P-209 验收，不是合入许可",
+  "candidate": {
+    "relative": "回执/P-209/补丁包-v2split",
+    "path": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\补丁包-v2split",
+    "files": 69,
+    "readme": {
+      "path": "回执/P-209/补丁包-v2split/README.md",
+      "bytes": 12622,
+      "sha256": "042d4d641d957b4628933606f1eec8e83ed10f16e8487ae5876177c56a6130ec"
+    },
+    "readmeDeclaresPass": true,
+    "readmeDeclaresNoMerge": true,
+    "readmeDeclaresNewFailures": true,
+    "readmeDeclaresScope": true,
+    "readmeStaleAgainstEvidence": false,
+    "readmeMatchesAssertionCount": true,
+    "readmeMatchesSandboxHash": true,
+    "readmeMatchesSandboxBytes": true,
+    "evidencePatchVersion": "v2split-patch-v1.3",
+    "evidenceGeneratedAt": "2026-12-31T03:44:18.979Z"
+  },
+  "summary": {
+    "requiredTotal": 8,
+    "directFixed": 5,
+    "boundaryDeferred": 3,
+    "openRequired": 0,
+    "advisoryTotal": 3,
+    "advisoryFixed": 3,
+    "extraFindingsTotal": 0,
+    "extraFindingsOpen": 0,
+    "readmeStaleAgainstEvidence": false,
+    "evidenceConsistent": true,
+    "baselineOk": true,
+    "verdict": "PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED"
+  },
+  "checks": [
+    {
+      "id": "F-PATH-01",
+      "originalSeverity": "required-fix-before-patch",
+      "outcome": "fixed",
+      "title": "M1 v8 路径含盘点/项目体系前缀并校验 sourceHtmlSha256，缺文件/闸门不过返回 ok:false",
+      "evidence": {
+        "dataPath": "yes",
+        "dataHashGate": "yes"
+      }
+    },
+    {
+      "id": "F-V8-02",
+      "originalSeverity": "required-fix-before-patch",
+      "outcome": "fixed",
+      "title": "v8 5 道主观 self-eval 永远 auto:false，不计入客观分/错题/回炉",
+      "evidence": {
+        "selfEvalAutoFalse": "yes",
+        "modes": "single-exact/multi-partial-v1/fill-normalized/self-eval"
+      }
+    },
+    {
+      "id": "F-ADAPTER-02",
+      "originalSeverity": "required-fix-before-patch",
+      "outcome": "boundary-deferred",
+      "title": "v1 不生成 P-203 自动事件、不伪造题关系（边界推迟）；下一轮发事件前必须接 P-200 adapter 与 E_QUESTION_RELATION",
+      "evidence": {
+        "hasRelationsInExam": "no",
+        "hasP203InExam": "no",
+        "readmeDeclaresScope": "yes"
+      }
+    },
+    {
+      "id": "F-ACCEPT-01",
+      "originalSeverity": "required-fix-before-patch",
+      "outcome": "fixed",
+      "title": "补丁包内含可复跑 验收-补丁包.mjs 并输出 P209_V2SPLIT_PATCH_PASS",
+      "evidence": {
+        "acceptsHashes": "yes",
+        "evidencePassed": "yes",
+        "assertionPassed": 68
+      }
+    },
+    {
+      "id": "F-RENDER-02",
+      "originalSeverity": "required-fix-before-patch",
+      "outcome": "fixed",
+      "title": "renderWorkbench 解构 examCardHtml 默认空串，总览/今日各插一次",
+      "evidence": {
+        "renderWorkbenchDefault": "yes",
+        "slotOverviewCount": 1,
+        "slotTodayCount": 1,
+        "examCardHtmlOccurrences": 3
+      }
+    },
+    {
+      "id": "F-ROOT-03",
+      "originalSeverity": "required-fix-before-patch",
+      "outcome": "fixed",
+      "title": "M4 动态创建 #p2-exam-root 且初始 hidden，拿掉 M4 不塌",
+      "evidence": {
+        "rootCreatedDynamic": "yes",
+        "knockoutsOk": "yes"
+      }
+    },
+    {
+      "id": "F-EVENT-06",
+      "originalSeverity": "required-fix-before-patch",
+      "outcome": "boundary-deferred",
+      "title": "v1 未产生事件信封/sessionId/evidenceMode，边界推迟；下一轮发 P-203 事件前必须补本地 id/sessionId/带时区 ts 与 refs.evidenceMode=auto",
+      "evidence": {
+        "hasEventEnvelopeInExam": "no",
+        "hasP203InExam": "no",
+        "readmeDeclaresScope": "yes"
+      }
+    },
+    {
+      "id": "F-DUE-07",
+      "originalSeverity": "required-fix-before-patch",
+      "outcome": "boundary-deferred",
+      "title": "v1 回炉/due 只存本机 localStorage localOnly，不写 P-204/P-201；下一轮投影必须 due=context.today、source=relearn、R2/dueQueue",
+      "evidence": {
+        "hasDueFieldsInExam": "no",
+        "hasP204InExam": "no",
+        "hasP201InExam": "no",
+        "storeKey": "yes",
+        "readmeDeclaresScope": "yes"
+      }
+    },
+    {
+      "id": "F-REPORT-04",
+      "originalSeverity": "subagent-advisory",
+      "outcome": "advisory-fixed",
+      "title": "报告链新增 examPatch，内部检查保留原 43 键并增补 5 项 = 48 项",
+      "evidence": {
+        "reportHasExamPatch": "yes",
+        "internalChecks48": "yes",
+        "examPatchCheckKeys": "examPatchCardTwice,examPatchData19,examPatchRoot,examPatchReport,examPatchRuntime"
+      }
+    },
+    {
+      "id": "F-V8FIELDS-05",
+      "originalSeverity": "subagent-advisory",
+      "outcome": "advisory-fixed",
+      "title": "M1 用 v8 顶层字段与每题 sourceHtmlSha256 校验组装元数据，不假设 meta 已存在",
+      "evidence": {
+        "dataHashGate": "yes",
+        "reportOk": "yes"
+      }
+    },
+    {
+      "id": "F-QTYPE-08",
+      "originalSeverity": "subagent-advisory",
+      "outcome": "advisory-fixed",
+      "title": "按真实题型分流 single-exact(8)/multi-partial-v1(3)/fill-normalized(3)/self-eval(5)",
+      "evidence": {
+        "modes": "single-exact/multi-partial-v1/fill-normalized/self-eval",
+        "buildChecks48": "yes"
+      }
+    }
+  ],
+  "extraFindings": [],
+  "evidence": {
+    "assertionTotal": 68,
+    "assertionPassed": 68,
+    "assertionFailed": 0,
+    "assertionsAllOk": true,
+    "runtimeClean": true,
+    "runtimeSteps": 10,
+    "runtimeScreenshots": 6,
+    "shotsOk": true,
+    "shotsChecked": [
+      {
+        "file": "证据/01-overview-card.png",
+        "bytes": 163343,
+        "exists": true,
+        "actualBytes": 163343
+      },
+      {
+        "file": "证据/02-today-card.png",
+        "bytes": 131498,
+        "exists": true,
+        "actualBytes": 131498
+      },
+      {
+        "file": "证据/03-exam-modal.png",
+        "bytes": 149641,
+        "exists": true,
+        "actualBytes": 149641
+      },
+      {
+        "file": "证据/04-result.png",
+        "bytes": 169388,
+        "exists": true,
+        "actualBytes": 169388
+      },
+      {
+        "file": "证据/05-review-modal.png",
+        "bytes": 158753,
+        "exists": true,
+        "actualBytes": 158753
+      },
+      {
+        "file": "证据/06-review-passed.png",
+        "bytes": 167516,
+        "exists": true,
+        "actualBytes": 167516
+      }
+    ],
+    "buildChecks48": true,
+    "knockoutLength": 4,
+    "knockoutsOk": true,
+    "sandboxHashMatches": true,
+    "sandboxIndex": {
+      "path": "回执/P-209/补丁包-v2split/沙箱/index.html",
+      "bytes": 12083109,
+      "sha256": "9b984cfff02f46f5bf301c1b06239e71422ce0aa765f2b8b2d9808349f54764f"
+    },
+    "reportOk": true,
+    "compare": {
+      "verdict": "NO_NEW_FAILURE_VS_BASELINE",
+      "newFailures": [],
+      "baselineFailures": 4,
+      "sandboxFailures": 3,
+      "baselineDetailStrings": 4,
+      "sandboxDetailStrings": 3,
+      "fixedItems": [
+        "源哈希与当前源文件一致（防源改页未重建）"
+      ],
+      "baselineSummary": "check-preview-v2: FAIL（通过 35，失败 4）",
+      "sandboxSummary": "check-preview-v2: FAIL（通过 36，失败 3）",
+      "baselineUntouched": true
+    },
+    "files": {
+      "runtimeEvidence": {
+        "path": "回执/P-209/补丁包-v2split/证据/runtime-evidence.json",
+        "bytes": 87369,
+        "sha256": "6db925564a01a730b0ec68af7b5cccc3662134082882702e354f40ac646924a5"
+      },
+      "checkPreviewCompare": {
+        "path": "回执/P-209/补丁包-v2split/证据/check-preview对比.json",
+        "bytes": 1748,
+        "sha256": "c65e30e40f764fcd61ef4804b2976a4143d4a1c25aefe5c7864da8858f5e48ec"
+      },
+      "acceptanceScript": {
+        "path": "回执/P-209/补丁包-v2split/验收-补丁包.mjs",
+        "bytes": 37668,
+        "sha256": "21680f68498a5cb2030622806bfec5f0493853afc3dfa8f3ac4141e7f61eee39"
+      }
+    }
+  },
+  "formalBaseline": {
+    "relative": "回执/P-209/prototype/v2-split",
+    "files": 45,
+    "noExamDirOrAcceptScript": true,
+    "insertionHashesMatch": true,
+    "insertions": [
+      {
+        "file": "源码/数据/读取.mjs",
+        "priorSha256": "c7ae94613d9081b680d1051cb0cf6e0473836ea970a6eaf6eb5f4eb0a3f9ce22",
+        "liveSha256": "c7ae94613d9081b680d1051cb0cf6e0473836ea970a6eaf6eb5f4eb0a3f9ce22",
+        "match": true
+      },
+      {
+        "file": "源码/编排.mjs",
+        "priorSha256": "da2c791ba09ee238ba10d2bf974c82be794ae0a288997cc694e2edb49c6f0b1d",
+        "liveSha256": "da2c791ba09ee238ba10d2bf974c82be794ae0a288997cc694e2edb49c6f0b1d",
+        "match": true
+      },
+      {
+        "file": "源码/模板/作战台.mjs",
+        "priorSha256": "72ef968718bb7976d0d290aefc747b144f1b849be677a8f3f5e28d442daec238",
+        "liveSha256": "72ef968718bb7976d0d290aefc747b144f1b849be677a8f3f5e28d442daec238",
+        "match": true
+      },
+      {
+        "file": "源码/浏览器/组合.mjs",
+        "priorSha256": "97b8f243cc9e84f36442a3f309526e3837ca45357d9c646b964acf505e0c4e31",
+        "liveSha256": "97b8f243cc9e84f36442a3f309526e3837ca45357d9c646b964acf505e0c4e31",
+        "match": true
+      }
+    ],
+    "priorReview": {
+      "path": "回执/P-200/p209-patch-review/20261230-P200-P209最小补丁包接入审查.json",
+      "bytes": 43346,
+      "sha256": "b7d1eee16df919b67bae90eb473c9825e8182e4f6f4621ce4f672c0c30e61704"
+    }
+  },
+  "boundaryFacts": {
+    "hasFetchInExam": false,
+    "hasXhrInExam": false,
+    "hasP203InExam": false,
+    "hasP204InExam": false,
+    "hasP201InExam": false,
+    "hasRelationsInExam": false,
+    "hasEventEnvelopeInExam": false,
+    "hasDueFieldsInExam": false
+  },
+  "nextRoundRequirements": [
+    "P-209 若进入 P-203/P-204/P-201 投影轮：只走 P-200 p209-interface-adapter 契约，不按 knowledge 猜关系",
+    "缺 P-401 正式关系时对象级原子拒绝 E_QUESTION_RELATION（可复用 v15/v16 安全投影与候选合并包结论）",
+    "事件必须六键信封 + 本地 id/sessionId + 带时区 ts；refs.evidenceMode=auto；value.self=false；主观 self-eval 不送 P-203",
+    "回炉投影 due=context.today、source=relearn、reasonCode=R2、source=dueQueue；本地 due/nextDue/status 仅 localOnly",
+    "正式合入与否由总装/用户口令决定；P-200 不验收不代批"
+  ]
+}

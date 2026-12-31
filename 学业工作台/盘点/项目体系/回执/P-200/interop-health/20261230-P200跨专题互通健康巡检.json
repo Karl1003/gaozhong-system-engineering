@@ -1,6 +1,6 @@
 {
   "schema": "shouzhong/p200/interop-health/v0.1",
-  "generatedAt": "2026-12-31T09:34:11+08:00",
+  "generatedAt": "2026-12-31T11:49:49+08:00",
   "title": "2026-12-30 P-200 跨专题互通健康巡检（单命令）",
   "boundary": "只读巡检：只运行检查脚本/自测；不改各专题正式状态/回执/产品；P-206 与矩阵为外部阻塞如实标 EXTERNAL_BLOCKED，不算 P-200 失败；六科验收为 EXPECTED_NOT_READY（0/6 待落卡）",
   "summary": {
@@ -23,7 +23,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 290,
+      "ms": 137,
       "lastLine": "RESULT PASS 93/93",
       "summaryLine": "RESULT PASS 93/93",
       "scriptSha256": "6cd28f479480f28355b5a850e6a86d47f5764eefcc59cd96d2a0ac89e5cb55f3"
@@ -37,7 +37,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 317,
+      "ms": 112,
       "lastLine": "RESULT PASS 43/43",
       "summaryLine": "RESULT PASS 43/43",
       "scriptSha256": "8a77fdc2fe89d27033a1d1706b42845f71c2d52f7f75e1ec6b918f1e8922b6fc"
@@ -53,7 +53,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 301,
+      "ms": 130,
       "lastLine": "SELFTEST READY_FOR_REVIEW required=8/8 advisory=3/3",
       "summaryLine": "SELFTEST READY_FOR_REVIEW required=8/8 advisory=3/3",
       "scriptSha256": "a2f7d0e379d7ff733544edd45823c803f4ec8addabe31a6ca916c99eee95217a"
@@ -67,10 +67,10 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 4366,
-      "lastLine": "RESULT PASS 53/53",
-      "summaryLine": "RESULT PASS 53/53",
-      "scriptSha256": "5de71c151ece68e32dac897e22a86b6df8120cf32ede0b5ffd6291801459a8e5"
+      "ms": 2297,
+      "lastLine": "RESULT PASS 54/54",
+      "summaryLine": "RESULT PASS 54/54",
+      "scriptSha256": "6074a24fcb4e98f25f05d5ded21f85aa25ff95b7932ff3968b2b7e3609e14506"
     },
     {
       "id": "p209-v15-v16-exam-bridge",
@@ -81,7 +81,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 265,
+      "ms": 186,
       "lastLine": "RESULT PASS 44/44",
       "summaryLine": "RESULT PASS 44/44",
       "scriptSha256": "0ece60757ef9c94fb7a5fb2f0086a465b585fadc5f7b904614abf91657ea38d0"
@@ -95,7 +95,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 250,
+      "ms": 143,
       "lastLine": "RESULT PASS 25/25",
       "summaryLine": "RESULT PASS 25/25",
       "scriptSha256": "9b4e0ab572e2040f2b5fcc25300e725d48cda20d79c8f72174fdafbc6450c090"
@@ -109,7 +109,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 238,
+      "ms": 134,
       "lastLine": "RESULT PASS 16/16",
       "summaryLine": "RESULT PASS 16/16",
       "scriptSha256": "9fcbe78635f72620f2350da087e9caef835662acd1ddf751bfdbac1853b520a5"
@@ -123,7 +123,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 256,
+      "ms": 128,
       "lastLine": "RESULT PASS 20/20",
       "summaryLine": "RESULT PASS 20/20",
       "scriptSha256": "062d9f9d6ad691f8ba3d573f7234f253fffc13935f8afbfe2c69a964d0bc0154"
@@ -137,7 +137,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 244,
+      "ms": 182,
       "lastLine": "RESULT PASS 17/17",
       "summaryLine": "RESULT PASS 17/17",
       "scriptSha256": "0bff7a6cd4aff1d00093e5ad29a079c39635b9b64da2cb33387729052f2fdb93"
@@ -151,7 +151,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 272,
+      "ms": 146,
       "lastLine": "RESULT PASS 17/17",
       "summaryLine": "RESULT PASS 17/17",
       "scriptSha256": "96cf0df9f7f81bea58560dc49f1a44d3e83c3d3286fa876d15a918aabf4ded9e"
@@ -165,7 +165,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 271,
+      "ms": 156,
       "lastLine": "RESULT PASS 31/31",
       "summaryLine": "RESULT PASS 31/31",
       "scriptSha256": "17dcce5dbc35cd21ffddcba367cd24c9af1069f56dce110000f5dc37c26918a6"
@@ -179,7 +179,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 526,
+      "ms": 343,
       "lastLine": "RESULT PASS 13/13",
       "summaryLine": "RESULT PASS 13/13",
       "scriptSha256": "70e0c6a8066c1a86408485cc7d7b5b4300e8c7160fd217d07e8532af5de9361d"
@@ -193,7 +193,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 242,
+      "ms": 152,
       "lastLine": "RESULT PASS 31/31",
       "summaryLine": "RESULT PASS 31/31",
       "scriptSha256": "f2212caad63967bc20a7377a603457f375cfc75c4addb001d50c278ff1d6efab"
@@ -207,7 +207,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 303,
+      "ms": 211,
       "lastLine": "RESULT PASS 31/31",
       "summaryLine": "RESULT PASS 31/31",
       "scriptSha256": "530103f62608c03daddeebb95f2e5a4a607180b34559f7ded4de17574a71cb94"
@@ -221,7 +221,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 1697,
+      "ms": 976,
       "lastLine": "RESULT PASS 46/46",
       "summaryLine": "RESULT PASS 46/46",
       "scriptSha256": "f22c373a71a9641e5907a390172a7fc6365fde4e8b18eedc6be63f454566df2c"
@@ -235,7 +235,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 625,
+      "ms": 267,
       "lastLine": "RESULT PASS 27/27",
       "summaryLine": "RESULT PASS 27/27",
       "scriptSha256": "96176d686f26fa9d408dca48828940a3ee0372afc7650b20a1e8301f276b3667"
@@ -249,7 +249,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 412,
+      "ms": 122,
       "lastLine": "RESULT PASS 13/13",
       "summaryLine": "RESULT PASS 13/13",
       "scriptSha256": "f4040d3b6aafaf015ddf9a44fd18494f0c2cad1c34880ee58ba1729e6a8b74f5"
@@ -263,7 +263,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 236,
+      "ms": 122,
       "lastLine": "RESULT PASS 15/15",
       "summaryLine": "RESULT PASS 15/15",
       "scriptSha256": "e8d1b93b51f475aba4f3af26fe41361037ca7966f73a73b99a09c93ef187ea69"
@@ -277,7 +277,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 244,
+      "ms": 118,
       "lastLine": "RESULT PASS 12/12",
       "summaryLine": "RESULT PASS 12/12",
       "scriptSha256": "3cf692bf0376eff6b600087dfea6dadf4309fb9221937f5a13bf6d588b92f7fe"
@@ -291,7 +291,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 238,
+      "ms": 126,
       "lastLine": "CHECK PASS 15/15",
       "summaryLine": "CHECK PASS 15/15",
       "scriptSha256": "4ad24ccdd44cb5d3da92bb18d88cefcf51cb4244fe22bd4a3f8803ba73cd8751"
@@ -305,7 +305,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 236,
+      "ms": 120,
       "lastLine": "CHECK PASS 10/10",
       "summaryLine": "CHECK PASS 10/10",
       "scriptSha256": "d11b13d947f67498999cfd6dfd07eefe0e51cebbeb77bbd24bb9e5286de5f263"
@@ -319,7 +319,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 266,
+      "ms": 144,
       "lastLine": "CHECK PASS 15/15",
       "summaryLine": "CHECK PASS 15/15",
       "scriptSha256": "fc7d122afda8ab55e111a9c3e6a4e8b2a9e3e6b438278b34008b5619a26bb9b8"
@@ -333,7 +333,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 244,
+      "ms": 130,
       "lastLine": "RESULT PASS 14/14",
       "summaryLine": "RESULT PASS 14/14",
       "scriptSha256": "b596d6ed139891864caab08251b0014b636ad6e4d9a78490a1b25a4c07cff505"
@@ -347,7 +347,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 222,
+      "ms": 122,
       "lastLine": "check-p210-release-board: PASS 63/63",
       "summaryLine": "check-p210-release-board: PASS 63/63",
       "scriptSha256": "db84b0fb662db0eb187e0033b67eba1fd2a29f09cd9bceb4960ec8d6809f93e6"
@@ -361,7 +361,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 245,
+      "ms": 116,
       "lastLine": "RESULT PASS 29/29",
       "summaryLine": "RESULT PASS 29/29",
       "scriptSha256": "246a8f203425fcc8c0e92ee3c1c9c0dd4f073a36462db5443aba01ad68040613"
@@ -375,7 +375,7 @@
       "observed": "PASS",
       "exit": 0,
       "ok": true,
-      "ms": 294,
+      "ms": 170,
       "lastLine": "六科回执: P-211:回执/P-211/20261229-P211首棒-只读样板回执.md | P-212:回执/P-212/20261229-P212首棒-回执.md | P-213:回执/P-213/20261229-P213首棒-只读样板回执.md | P-214:回执/P-214/20261229-P214首棒-回执.md | P-215:回执/P-215/20261229-P215首棒-只读样板回执.md | P-216:回执/P-216/20261229-P216首棒-只读样板回执.md",
       "summaryLine": "check-p200-portfolio: PASS 六节52（21/17/1/13）·九面52/2·六科样板6/6·E01—E05五行·P-206草案29条·P-206源级方案20处/4规则",
       "scriptSha256": "462c4a89eda30182fdda67570f96a0a726a2cd287def273bbda1b30c9478470e"
@@ -389,7 +389,7 @@
       "observed": "EXPECTED_NOT_READY",
       "exit": 2,
       "ok": true,
-      "ms": 302,
+      "ms": 164,
       "lastLine": " - 只读哈希前后未变=true",
       "summaryLine": " - 只读哈希前后未变=true",
       "scriptSha256": "378b7e7e96e87a425cbc91b4a6e26577955460d1091783aec8dd2e9e3bedd887"
@@ -403,7 +403,7 @@
       "observed": "EXTERNAL_BLOCKED",
       "exit": 1,
       "ok": true,
-      "ms": 1133,
+      "ms": 650,
       "lastLine": "- 源哈希 44 文件与 meta 完全一致 :: 44",
       "summaryLine": "check-exam-structured: FAIL（通过 59 / 共 60，失败 1）",
       "scriptSha256": "a22cc1fd64db3690a7ca38a99e68ff77d3d2a89a450e6c7aee8b71f44a6af8e2"
@@ -417,7 +417,7 @@
       "observed": "EXTERNAL_BLOCKED",
       "exit": 1,
       "ok": true,
-      "ms": 2442,
+      "ms": 1244,
       "lastLine": "FAILED: 探针 P-206-check live exit 0 且已登记 ; 探针 P-206 文本块=40293",
       "summaryLine": "check-p200-topic-interop-matrix: FAIL 94/96",
       "scriptSha256": "bc5e033e15173574acf162c6865bd5a52de8b13e3bf26c9345e31d24fe2eecef"

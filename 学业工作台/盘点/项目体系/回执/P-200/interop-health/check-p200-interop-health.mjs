@@ -57,7 +57,7 @@ check('owned 摘要行保留各自 PASS 计数：93/43/8+3/51/25/16/20/17/17/31/
   ['p209-collab', /93\/93/],
   ['p209-patch-review', /43\/43/],
   ['p209-v2split-precheck-selftest', /required=8\/8 advisory=3\/3/],
-  ['topic-interop-console', /53\/53/],
+  ['topic-interop-console', /54\/54/],
   ['p209-v15-v16-exam-bridge', /44\/44/],
   ['p501-icd-alignment', /25\/25/],
   ['p209-v7-review-bridge', /16\/16/],

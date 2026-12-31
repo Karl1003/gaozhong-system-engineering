@@ -16,7 +16,7 @@ const items = [
   { id: 'p209-collab', group: 'owned', script: BASE + '/P-200/p209-collab/check-p200-p209-collab.mjs', expected: 'PASS', re: /RESULT PASS 93\/93/ },
   { id: 'p209-patch-review', group: 'owned', script: BASE + '/P-200/p209-patch-review/check-p200-p209-v2split-patch-review.mjs', expected: 'PASS', re: /RESULT PASS 43\/43/ },
   { id: 'p209-v2split-precheck-selftest', group: 'owned', script: BASE + '/P-200/p209-patch-review/precheck-p200-p209-v2split-patch.mjs', args: ['--selftest'], expected: 'PASS', re: /SELFTEST READY_FOR_REVIEW required=8\/8 advisory=3\/3/ },
-  { id: 'topic-interop-console', group: 'owned', script: BASE + '/P-200/topic-interop-console/check-p200-topic-interop-console.mjs', expected: 'PASS', re: /RESULT PASS 53\/53/ },
+  { id: 'topic-interop-console', group: 'owned', script: BASE + '/P-200/topic-interop-console/check-p200-topic-interop-console.mjs', expected: 'PASS', re: /RESULT PASS 54\/54/ },
   { id: 'p209-v15-v16-exam-bridge', group: 'owned', script: BASE + '/P-200/p209-v15-v16-exam-bridge/check-p200-p209-v15-v16-exam.mjs', expected: 'PASS', re: /RESULT PASS 44\/44/ },
   { id: 'p501-icd-alignment', group: 'owned', script: BASE + '/P-200/p501-icd-alignment/check-p200-p501-icd-alignment.mjs', expected: 'PASS', re: /RESULT PASS 25\/25/ },
   { id: 'p209-v7-review-bridge', group: 'owned', script: BASE + '/P-200/p209-v7-review-bridge/check-p200-p209-v7-review.mjs', expected: 'PASS', re: /RESULT PASS 16\/16/ },

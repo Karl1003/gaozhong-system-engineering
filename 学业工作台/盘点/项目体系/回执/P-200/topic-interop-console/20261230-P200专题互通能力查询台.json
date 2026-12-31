@@ -1,6 +1,6 @@
 {
   "schema": "shouzhong/p200/topic-interop-console/v1.0",
-  "generatedAt": "2026-12-31T09:33:23+08:00",
+  "generatedAt": "2026-12-31T11:49:08+08:00",
   "title": "2026-12-30 P-200 专题数据信息能力互通能力查询台（v0.7，P-209 扫描时 live state 快照）",
   "boundary": "只读汇总：不写 P-201—P-210 正式状态/回执/产品/content/应用；P-209 为独立应试专项只读协作",
   "baseMatrix": {
@@ -109,11 +109,11 @@
     "sixSubjectsReady": 0,
     "sixSubjectsTotal": 6,
     "sharedKeysTotal": 10,
-    "gapsTotal": 73,
+    "gapsTotal": 74,
     "liveStatesMissing": [],
     "liveStateReceiptMissing": [],
-    "p209StateUpdatedAt": "2026-12-31T09:35:00+08:00",
-    "p209ReceiptBytes": 7357
+    "p209StateUpdatedAt": "2026-12-31T11:50:00+08:00",
+    "p209ReceiptBytes": 10279
   },
   "topics": [
     {
@@ -474,10 +474,10 @@
       "ownership": "外部专题：2026-12-30 19:40 总装插记后由独立「应试专项」统筹；P-200 不写不验收",
       "role": "外部承接方；P-200 仅保留 P-201/P-204/P-206/P-208 接口协作与只读索引",
       "status": "进行中",
-      "stateUpdatedAt": "2026-12-31T09:35:00+08:00",
-      "stateLastReceipt": "回执/P-209/20261231-应试专项冲刺-v2split最小补丁包隔离实现.md",
+      "stateUpdatedAt": "2026-12-31T11:50:00+08:00",
+      "stateLastReceipt": "回执/P-209/20261231-应试专项冲刺-v2split公式方法卡与倒计时-v1.3.md",
       "stateLastReceiptExists": true,
-      "nextActionHead": "下一棒：①v2-split 最小补丁包已隔离验收（回执/P-209/补丁包-v2split/，P209_V2SPLIT_PATCH_PASS 58/58），下一步请总装/用户口令决定是否合入正式 prototype/v2-split（只落 4 新模块+4 接入点并重跑验收）；②查原 check-preview 存量 4 项失败（源统计 7896 vs 7934、P206-EXAM-0580、Edge 默认统计与 selftest），不混",
+      "nextActionHead": "下一棒：①v2-split 最小补丁包已升 v1.3 并隔离验收（回执/P-209/补丁包-v2split/，P209_V2SPLIT_PATCH_PASS 68/68；含构建期 Temml→MathML 757 公式、19 题五步方法卡、120:00 倒计时+超时自动交卷），下一步请总装/用户口令决定是否合入正式 prototype/v2-split（落 4 新模块+4 接入点+vendor temml 与 LICENSE 并重跑验收",
       "canonical": [
         {
           "path": "回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
@@ -1470,15 +1470,15 @@
   ],
   "p209": {
     "status": "进行中",
-    "stateUpdatedAt": "2026-12-31T09:35:00+08:00",
-    "lastReceipt": "回执/P-209/20261231-应试专项冲刺-v2split最小补丁包隔离实现.md",
+    "stateUpdatedAt": "2026-12-31T11:50:00+08:00",
+    "lastReceipt": "回执/P-209/20261231-应试专项冲刺-v2split公式方法卡与倒计时-v1.3.md",
     "lastReceiptMeta": {
-      "path": "回执/P-209/20261231-应试专项冲刺-v2split最小补丁包隔离实现.md",
+      "path": "回执/P-209/20261231-应试专项冲刺-v2split公式方法卡与倒计时-v1.3.md",
       "exists": true,
-      "bytes": 7357,
-      "sha256": "c3b23236bf55194a216474fc705e0dc1035f5b70479f1c90468e8ec32ddaf45c"
+      "bytes": 10279,
+      "sha256": "f8a006ef6bc81dc21d93a5a02d61809f73de6bf04590c9498398ba9ef14275a5"
     },
-    "lastReceiptTitle": "2026-12-31 应试专项冲刺 · v2-split 最小补丁包隔离实现（第四十四棒）",
+    "lastReceiptTitle": "2026-12-31 应试专项冲刺 · v2-split 补丁包公式排版、做题方法卡与 120:00 倒计时（第四十五棒）",
     "q1": "closed",
     "q2": "answered",
     "q3": "answered",
@@ -2909,6 +2909,161 @@
         "sha256": "a7fa2cf5af6732fb03c4d28853901deeef0933a04456bcbce0e06edcf3f1a71b"
       }
     },
+    "patchPackageReview": {
+      "verdict": "PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED",
+      "boundary": "只读复核：只读候选包、证据与正式 v2-split 哈希；不运行候选脚本、不写候选/P-209/正式 v2-split/应用/content；P-200 不做 P-209 验收，不是合入许可",
+      "candidate": {
+        "relative": "回执/P-209/补丁包-v2split",
+        "files": 69,
+        "readme": {
+          "path": "回执/P-209/补丁包-v2split/README.md",
+          "bytes": 12622,
+          "sha256": "042d4d641d957b4628933606f1eec8e83ed10f16e8487ae5876177c56a6130ec"
+        },
+        "readmeDeclaresPass": true,
+        "readmeDeclaresNoMerge": true,
+        "readmeStaleAgainstEvidence": false,
+        "readmeMatchesAssertionCount": true,
+        "readmeMatchesSandboxHash": true,
+        "readmeMatchesSandboxBytes": true,
+        "evidencePatchVersion": "v2split-patch-v1.3",
+        "evidenceGeneratedAt": "2026-12-31T03:44:18.979Z"
+      },
+      "requiredTotal": 8,
+      "directFixed": 5,
+      "boundaryDeferred": 3,
+      "openRequired": 0,
+      "advisoryTotal": 3,
+      "advisoryFixed": 3,
+      "extraFindingsTotal": 0,
+      "extraFindingsOpen": 0,
+      "readmeStaleAgainstEvidence": false,
+      "evidenceConsistent": true,
+      "baselineOk": true,
+      "checks": [
+        {
+          "id": "F-PATH-01",
+          "originalSeverity": "required-fix-before-patch",
+          "outcome": "fixed"
+        },
+        {
+          "id": "F-V8-02",
+          "originalSeverity": "required-fix-before-patch",
+          "outcome": "fixed"
+        },
+        {
+          "id": "F-ADAPTER-02",
+          "originalSeverity": "required-fix-before-patch",
+          "outcome": "boundary-deferred"
+        },
+        {
+          "id": "F-ACCEPT-01",
+          "originalSeverity": "required-fix-before-patch",
+          "outcome": "fixed"
+        },
+        {
+          "id": "F-RENDER-02",
+          "originalSeverity": "required-fix-before-patch",
+          "outcome": "fixed"
+        },
+        {
+          "id": "F-ROOT-03",
+          "originalSeverity": "required-fix-before-patch",
+          "outcome": "fixed"
+        },
+        {
+          "id": "F-EVENT-06",
+          "originalSeverity": "required-fix-before-patch",
+          "outcome": "boundary-deferred"
+        },
+        {
+          "id": "F-DUE-07",
+          "originalSeverity": "required-fix-before-patch",
+          "outcome": "boundary-deferred"
+        },
+        {
+          "id": "F-REPORT-04",
+          "originalSeverity": "subagent-advisory",
+          "outcome": "advisory-fixed"
+        },
+        {
+          "id": "F-V8FIELDS-05",
+          "originalSeverity": "subagent-advisory",
+          "outcome": "advisory-fixed"
+        },
+        {
+          "id": "F-QTYPE-08",
+          "originalSeverity": "subagent-advisory",
+          "outcome": "advisory-fixed"
+        }
+      ],
+      "extraFindings": [],
+      "evidence": {
+        "assertionTotal": 68,
+        "assertionPassed": 68,
+        "assertionFailed": 0,
+        "runtimeClean": true,
+        "runtimeSteps": 10,
+        "runtimeScreenshots": 6,
+        "buildChecks48": true,
+        "knockoutsOk": true,
+        "sandboxHashMatches": true,
+        "sandboxIndex": {
+          "path": "回执/P-209/补丁包-v2split/沙箱/index.html",
+          "bytes": 12083109,
+          "sha256": "9b984cfff02f46f5bf301c1b06239e71422ce0aa765f2b8b2d9808349f54764f"
+        },
+        "reportOk": true,
+        "compare": {
+          "verdict": "NO_NEW_FAILURE_VS_BASELINE",
+          "newFailures": [],
+          "baselineFailures": 4,
+          "sandboxFailures": 3,
+          "baselineDetailStrings": 4,
+          "sandboxDetailStrings": 3,
+          "fixedItems": [
+            "源哈希与当前源文件一致（防源改页未重建）"
+          ],
+          "baselineSummary": "check-preview-v2: FAIL（通过 35，失败 4）",
+          "sandboxSummary": "check-preview-v2: FAIL（通过 36，失败 3）",
+          "baselineUntouched": true
+        }
+      },
+      "formalBaseline": {
+        "files": 45,
+        "noExamDirOrAcceptScript": true,
+        "insertionHashesMatch": true
+      },
+      "boundaryFacts": {
+        "hasFetchInExam": false,
+        "hasXhrInExam": false,
+        "hasP203InExam": false,
+        "hasP204InExam": false,
+        "hasP201InExam": false,
+        "hasRelationsInExam": false,
+        "hasEventEnvelopeInExam": false,
+        "hasDueFieldsInExam": false
+      },
+      "nextRoundRequirements": [
+        "P-209 若进入 P-203/P-204/P-201 投影轮：只走 P-200 p209-interface-adapter 契约，不按 knowledge 猜关系",
+        "缺 P-401 正式关系时对象级原子拒绝 E_QUESTION_RELATION（可复用 v15/v16 安全投影与候选合并包结论）",
+        "事件必须六键信封 + 本地 id/sessionId + 带时区 ts；refs.evidenceMode=auto；value.self=false；主观 self-eval 不送 P-203",
+        "回炉投影 due=context.today、source=relearn、reasonCode=R2、source=dueQueue；本地 due/nextDue/status 仅 localOnly",
+        "正式合入与否由总装/用户口令决定；P-200 不验收不代批"
+      ],
+      "reviewJson": {
+        "path": "回执/P-200/p209-v2split-patch-isolated-review/20261231-P200-P209v2split隔离补丁包只读复核.json",
+        "exists": true,
+        "bytes": 10885,
+        "sha256": "07b2fa1d068edbd80dfd04215f66ade00902afef94214b0d9c5e899a9c87fb30"
+      },
+      "reviewMd": {
+        "path": "回执/P-200/p209-v2split-patch-isolated-review/20261231-P200-P209v2split隔离补丁包只读复核.md",
+        "exists": true,
+        "bytes": 5853,
+        "sha256": "1b12c65c5e12a823bcc1c7742f7f3b609b7ba58a6e2a24ad763f074344b0d481"
+      }
+    },
     "docs": {
       "outlineV02Exists": true,
       "quickCardV03Exists": true,
@@ -3546,6 +3701,11 @@
       "topic": "P-209",
       "scope": "v16-exam-bridge",
       "text": "23:47 v16 语文 22 题整卷闭环（隔离）：P209_V16_YW_EXAM_PASS 64/64 断言、12 步/9 截图、26/26 构建检查；10 客观题（9 单选 27 分 + 第 10 题断句 3 分）自动判 30 分（终态 18/30、错题 4：GK2026-YW-01/10/15/19）+ 12 主观题 120 分自评（已评 3、未评 9）；P-200 通用提取器按 r.auto===true 识别 choice/fill/duanju 出 10 条客观草约 + 12 主观自评（不进 P-203）；无 P-401 正式题关系 → 10/10 客观草约 E_QUESTION_RELATION（fixture 单条仅 1/10 可适配）；passed 回炉任务由 E_REVIEW_STATUS 与提取器 held=1/actionable=0 双层守住；安全投影基线 adapted 0/rejected 10；未做 P-200 适配器正式投影、未合入 v2-split；语文 150 分钟口径待核、主观题无教师评阅；P-200 P-401 候选合并包隔离实跑（checker 61/61）在候选关系下 v16 10/10 可适配（OBJECTIVE_PROJECTION_OK），但 160 题全 unmarked、live active 仍 3/163，候选未落库"
+    },
+    {
+      "topic": "P-209",
+      "scope": "v2split-patch-v1-review",
+      "text": "P-209 v2-split 最小补丁包隔离实现已更新至 v1.3（运行态证据生成 11:44，README 11:46 同步：69 文件、68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块构建均 exit 0、沙箱 index 12,083,109 B sha256 9b984cff…4764f）；P-200 只读复核（checker PASS 29/29）结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：原 8 项 required-fix 中 5 项已直接关闭（F-PATH-01/F-V8-02/F-ACCEPT-01/F-RENDER-02/F-ROOT-03），3 项为 v1 边界推迟（F-ADAPTER-02/F-EVENT-06/F-DUE-07：不发 P-203 事件、不写 P-204/P-201、不伪造题关系，回炉/due 仅本机 localStorage localOnly），3 项 advisory 已处理；README 已与 v1.3 证据一致；正式 v2-split 45 文件 4 个接入文件哈希未改、未合入，本包不是正式题关系、不是验收/不是合入许可，下一轮接 P-203/P-204/P-201 前须走 P-200 adapter 契约（E_QUESTION_RELATION、六键信封、evidenceMode=auto、due=context.today/source=relearn/R2/dueQueue）；是否合入正式 v2-split 由总装/用户口令决定"
     }
   ],
   "lookupExamples": [

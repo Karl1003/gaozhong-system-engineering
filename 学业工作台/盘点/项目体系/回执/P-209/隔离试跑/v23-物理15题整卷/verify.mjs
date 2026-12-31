@@ -10,7 +10,7 @@ const P209 = path.resolve(HERE, '../..');
 const PACK_FILE = path.join(HERE, 'data/physics-exam-pack.json');
 const REPORT_FILE = path.join(HERE, 'build-report.json');
 const JUDGMENT_FILE = path.join(P209, '隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json');
-const MODELS_FILE = path.join(P209, '隔离试跑/v22-题目模型卡-v1/data/题目模型卡-v1.json');
+const MODELS_FILE = path.join(P209, '隔离试跑/v26-统一题目模型层/data/unified-model-cards.json');
 
 const assertions = [];
 function check(name, condition, detail) {

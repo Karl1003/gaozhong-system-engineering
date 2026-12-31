@@ -1,0 +1,189 @@
+{
+  "schema": "p209-biology-v27-verify/v1",
+  "ok": true,
+  "total": 36,
+  "passed": 36,
+  "failed": [],
+  "assertions": [
+    {
+      "name": "pack-schema",
+      "ok": true,
+      "detail": "p209-biology-exam-pack/v1"
+    },
+    {
+      "name": "pack-counts",
+      "ok": true,
+      "detail": "22/18/4"
+    },
+    {
+      "name": "pack-scores",
+      "ok": true,
+      "detail": "100=36+64"
+    },
+    {
+      "name": "time-75min",
+      "ok": true,
+      "detail": "4500"
+    },
+    {
+      "name": "question-sequence",
+      "ok": true,
+      "detail": "GK2026-SW-01,GK2026-SW-02,GK2026-SW-03,GK2026-SW-04,GK2026-SW-05,GK2026-SW-06,GK2026-SW-07,GK2026-SW-08,GK2026-SW-09,GK2026-SW-10,GK2026-SW-11,GK2026-SW-12,GK2026-SW-13,GK2026-SW-14,GK2026-SW-15,GK2026-SW-16,GK2026-SW-17,GK2026-SW-18,GK2026-SW-19,GK2026-SW-20,GK2026-SW-21,GK2026-SW-22"
+    },
+    {
+      "name": "modes",
+      "ok": true,
+      "detail": "18 single + 4 self-eval"
+    },
+    {
+      "name": "objective-scores",
+      "ok": true,
+      "detail": "18x2"
+    },
+    {
+      "name": "subjective-scores",
+      "ok": true,
+      "detail": "16,16,16,16"
+    },
+    {
+      "name": "objective-answers",
+      "ok": true,
+      "detail": "{\"1\":\"A\",\"2\":\"C\",\"3\":\"A\",\"4\":\"A\",\"5\":\"D\",\"6\":\"B\",\"7\":\"D\",\"8\":\"B\",\"9\":\"B\",\"10\":\"D\",\"11\":\"A\",\"12\":\"C\",\"13\":\"D\",\"14\":\"C\",\"15\":\"D\",\"16\":\"C\",\"17\":\"C\",\"18\":\"B\"}"
+    },
+    {
+      "name": "answers-ready",
+      "ok": true,
+      "detail": "22 ready"
+    },
+    {
+      "name": "figure-dependent-9",
+      "ok": true,
+      "detail": "7,10,14,15,17,18,19,21,22"
+    },
+    {
+      "name": "figure-flag-sync",
+      "ok": true,
+      "detail": "1390a3931b05d38a37546f819f1e51b1a7c1b1212dfd7b0faf3ee97cd04d9583"
+    },
+    {
+      "name": "figure-images-12",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "name": "figure-embedded-integrity",
+      "ok": true,
+      "detail": "sha256"
+    },
+    {
+      "name": "figure-labels",
+      "ok": true,
+      "detail": "labels unique in multi-image questions"
+    },
+    {
+      "name": "figure-mapping",
+      "ok": true,
+      "detail": "file mapping"
+    },
+    {
+      "name": "stem-cleaned",
+      "ok": true,
+      "detail": "no figure bracket or table residue in stem"
+    },
+    {
+      "name": "options-cleaned",
+      "ok": true,
+      "detail": "no figure bracket or table residue in options"
+    },
+    {
+      "name": "table-questions",
+      "ok": true,
+      "detail": "Q7/Q15/Q17"
+    },
+    {
+      "name": "q10-note-in-figure",
+      "ok": true,
+      "detail": "Q10 note only in image"
+    },
+    {
+      "name": "q19-figures-in-stem",
+      "ok": true,
+      "detail": "Q19 3 figures"
+    },
+    {
+      "name": "q22-figures-in-stem",
+      "ok": true,
+      "detail": "Q22 2 figures"
+    },
+    {
+      "name": "rubrics",
+      "ok": true,
+      "detail": "18"
+    },
+    {
+      "name": "method-cards",
+      "ok": true,
+      "detail": "22 method cards"
+    },
+    {
+      "name": "formula-temml",
+      "ok": true,
+      "detail": "unique=0 failed=0"
+    },
+    {
+      "name": "report-hash",
+      "ok": true,
+      "detail": "b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d"
+    },
+    {
+      "name": "source-audit",
+      "ok": true,
+      "detail": "audit"
+    },
+    {
+      "name": "judgment-22",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "judgment-type-3",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "judgment-composite-14",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "judgment-draft",
+      "ok": true,
+      "detail": "all draft"
+    },
+    {
+      "name": "models-22",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "grade-full-objective-36",
+      "ok": true,
+      "detail": "{\"score\":36,\"correct\":18,\"subjectiveMax\":64}"
+    },
+    {
+      "name": "grade-wrong-and-blank",
+      "ok": true,
+      "detail": "{\"score\":32,\"wrong\":[\"GK2026-SW-01\"],\"blank\":[\"GK2026-SW-18\"]}"
+    },
+    {
+      "name": "grade-self-eval-no-auto",
+      "ok": true,
+      "detail": "self-eval"
+    },
+    {
+      "name": "storage-roundtrip",
+      "ok": true,
+      "detail": "p209-v27-biology-probe"
+    }
+  ]
+}

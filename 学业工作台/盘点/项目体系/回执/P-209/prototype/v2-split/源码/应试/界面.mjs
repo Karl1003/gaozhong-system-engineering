@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const temml = require('../../vendor/temml.cjs');
 
-export const EXAM_VERSION = 'v2split-exam-v1.9';
+export const EXAM_VERSION = 'v2split-exam-v1.11';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -170,6 +170,7 @@ function paperIdOf(pack) {
   if (!pack) return 'SX';
   if (pack.subject === 'WL' || pack.subjectName === '物理') return 'WL';
   if (pack.subject === 'HX' || pack.subjectName === '化学') return 'HX';
+  if (pack.subject === 'SW' || pack.subjectName === '生物') return 'SW';
   return 'SX';
 }
 

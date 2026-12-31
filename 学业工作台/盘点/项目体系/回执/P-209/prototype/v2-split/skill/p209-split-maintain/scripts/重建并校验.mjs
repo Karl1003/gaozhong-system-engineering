@@ -5,10 +5,10 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const expectedBytes = 14543022;
-const expectedSha256 = '425d175261bddbf3258294255399bee991c5acd21078f64af76a9680bd4e7f10';
-const closedBytes = 14270426;
-const closedSha256 = 'e57f975fe9ca5d51cb001dceca5abc95b2f45bf6aa0d5e58b93b280f4e9f6c7d';
+const expectedBytes = 15410656;
+const expectedSha256 = '74a36ef859697d8654279cffee88d932764676abdc5d0539ecf6b29e7d874060';
+const closedBytes = 15015321;
+const closedSha256 = '4e343bff3fde65e8ce49e6e9f57f3cc628755e97834b9f3197b947ec52baa1a6';
 const oldIndexSha256 = '4ebb62bf85dbea36c49f950fafa64f9c49d5e2431dd051c9e39e8f9d367e9cb5';
 const knownPreviewFailures = ['源统计与 meta 一致', '编校修逐条核源', 'Edge 无头自测模式'];
 
@@ -34,7 +34,7 @@ function parseChecks(out) {
 }
 
 function assertAllChecks(checks, label) {
-  if (Object.keys(checks).length !== 57 || !Object.values(checks).every(Boolean)) {
+  if (Object.keys(checks).length !== 60 || !Object.values(checks).every(Boolean)) {
     throw new Error(label + '内部检查未全绿：' + JSON.stringify(Object.entries(checks).filter(([, value]) => !value)));
   }
 }
@@ -57,17 +57,31 @@ if (bytes !== expectedBytes || digest !== expectedSha256) {
 }
 
 const report = JSON.parse(fs.readFileSync(path.join(root, 'report.json'), 'utf8'));
-if (!(report.examPatch && report.examPatch.ok === true && report.examPatch.enabled === true && report.examPatch.version === 'v2split-exam-v1.9' && report.examPatch.paperCount === 3 && Array.isArray(report.examPatch.papers) && report.examPatch.papers.length === 3 && report.examPatch.papers.map((item) => item.id).join(',') === 'SX,WL,HX' && report.examPatch.questionCount === 19 && report.examPatch.totalScore === 150 && report.examPatch.objectiveScore === 73 && report.examPatch.subjectiveScore === 77 && report.examPatch.methodCardCount === 19 && report.examPatch.physics && report.examPatch.physics.questionCount === 15 && report.examPatch.physics.totalScore === 100 && report.examPatch.physics.objectiveScore === 40 && report.examPatch.physics.subjectiveScore === 60 && report.examPatch.physics.checks === 12 && report.examPatch.chemistry && report.examPatch.chemistry.questionCount === 19 && report.examPatch.chemistry.totalScore === 100 && report.examPatch.chemistry.objectiveCount === 15 && report.examPatch.chemistry.subjectiveCount === 4 && report.examPatch.chemistry.objectiveScore === 45 && report.examPatch.chemistry.subjectiveScore === 55 && report.examPatch.chemistry.methodCardCount === 19 && report.examPatch.chemistry.figureDependentCount === 14 && report.examPatch.chemistry.figureImageCount === 19 && report.examPatch.chemistry.checks === 16 && report.examPatch.chemistry.sourceHashes.questionsSha256 === 'c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9' && report.examPatch.chemistry.sourceHashes.methodSha256 === 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5' && report.examPatch.chemistry.sourceHashes.pdfSha256 === 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681')) {
-  throw new Error('examPatch 报告摘要不匹配：' + JSON.stringify(report.examPatch));
+const exam = report.examPatch;
+const modelsHash = '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9';
+if (!(exam && exam.ok === true && exam.enabled === true && exam.version === 'v2split-exam-v1.11' && exam.paperCount === 4 && Array.isArray(exam.papers) && exam.papers.length === 4 && exam.papers.map((item) => item.id).join(',') === 'SX,WL,HX,SW' && exam.questionCount === 19 && exam.totalScore === 150 && exam.objectiveScore === 73 && exam.subjectiveScore === 77 && exam.methodCardCount === 19)) {
+  throw new Error('examPatch 主卷摘要不匹配：' + JSON.stringify({ version: exam && exam.version, paperCount: exam && exam.paperCount, papers: exam && exam.papers && exam.papers.map((item) => item.id) }));
 }
-if (!(report.judgment && report.judgment.enabled === true && report.judgment.ok === true && report.judgment.count === 19 && report.judgment.typeCount === 4 && report.judgment.compositeCount === 10 && report.judgment.linkedCompositeQuestions === 10 && report.judgment.reviewStatus === 'draft' && report.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.judgment.modelCount === 19 && report.judgment.modelSource && report.judgment.modelSource.includes('v26-统一题目模型层') && report.judgment.modelSourceSha256 === '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9' && report.judgment.modelSchema === 'p209/exam-model-card-layer/v2' && report.judgment.modelVersion === 'v2.0-unified-164' && report.judgment.modelLayerCount === 164 && report.judgment.modelFamilyCount === 86)) {
+if (!(exam.physics && exam.physics.questionCount === 15 && exam.physics.totalScore === 100 && exam.physics.objectiveScore === 40 && exam.physics.subjectiveScore === 60 && exam.physics.checks === 12)) {
+  throw new Error('examPatch 物理摘要不匹配：' + JSON.stringify(exam.physics));
+}
+if (!(exam.chemistry && exam.chemistry.questionCount === 19 && exam.chemistry.totalScore === 100 && exam.chemistry.objectiveCount === 15 && exam.chemistry.subjectiveCount === 4 && exam.chemistry.objectiveScore === 45 && exam.chemistry.subjectiveScore === 55 && exam.chemistry.methodCardCount === 19 && exam.chemistry.figureDependentCount === 14 && exam.chemistry.figureImageCount === 19 && exam.chemistry.checks === 16 && exam.chemistry.sourceHashes.questionsSha256 === '430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e' && exam.chemistry.sourceHashes.methodSha256 === 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5' && exam.chemistry.sourceHashes.pdfSha256 === 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681')) {
+  throw new Error('examPatch 化学摘要不匹配：' + JSON.stringify(exam.chemistry));
+}
+if (!(exam.biology && exam.biology.questionCount === 22 && exam.biology.totalScore === 100 && exam.biology.objectiveCount === 18 && exam.biology.subjectiveCount === 4 && exam.biology.objectiveScore === 36 && exam.biology.subjectiveScore === 64 && exam.biology.methodCardCount === 22 && exam.biology.figureDependentCount === 9 && exam.biology.figureImageCount === 12 && exam.biology.checks === 18 && exam.biology.sourceHashes.questionsSha256 === 'b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d' && exam.biology.sourceHashes.methodSha256 === '742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975' && exam.biology.sourceHashes.pdfSha256 === '1390a3931b05d38a37546f819f1e51b1a7c1b1212dfd7b0faf3ee97cd04d9583' && exam.biology.sourceHashes.figureManifestSha256 === '9259051a2e9de9597c8210e3a0dd36a1a5dc58d1978fbe7dd5ab50e5aed3f7b7')) {
+  throw new Error('examPatch 生物摘要不匹配：' + JSON.stringify(exam.biology));
+}
+if (!(report.judgment && report.judgment.enabled === true && report.judgment.ok === true && report.judgment.count === 19 && report.judgment.typeCount === 4 && report.judgment.compositeCount === 10 && report.judgment.linkedCompositeQuestions === 10 && report.judgment.reviewStatus === 'draft' && report.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.judgment.modelCount === 19 && report.judgment.modelSource && report.judgment.modelSource.includes('v26-统一题目模型层') && report.judgment.modelSourceSha256 === modelsHash && report.judgment.modelSchema === 'p209/exam-model-card-layer/v2' && report.judgment.modelVersion === 'v2.0-unified-164' && report.judgment.modelLayerCount === 164 && report.judgment.modelFamilyCount === 86)) {
   throw new Error('judgment 报告摘要不匹配：' + JSON.stringify(report.judgment));
 }
-if (!(report.physicsJudgment && report.physicsJudgment.enabled === true && report.physicsJudgment.ok === true && report.physicsJudgment.count === 15 && report.physicsJudgment.typeCount === 4 && report.physicsJudgment.compositeCount === 7 && report.physicsJudgment.linkedCompositeQuestions === 7 && report.physicsJudgment.reviewStatus === 'draft' && report.physicsJudgment.schema === 'p209-physics-judgment-cards/v1' && report.physicsJudgment.version === 'v1.0' && report.physicsJudgment.sourceSha256 === '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2' && report.physicsJudgment.modelCount === 15 && report.physicsJudgment.modelSource && report.physicsJudgment.modelSource.includes('v26-统一题目模型层') && report.physicsJudgment.modelSourceSha256 === '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9' && report.physicsJudgment.modelSchema === 'p209/exam-model-card-layer/v2' && report.physicsJudgment.modelVersion === 'v2.0-unified-164' && report.physicsJudgment.modelLayerCount === 164 && report.physicsJudgment.modelFamilyCount === 86)) {
+if (!(report.physicsJudgment && report.physicsJudgment.enabled === true && report.physicsJudgment.ok === true && report.physicsJudgment.count === 15 && report.physicsJudgment.typeCount === 4 && report.physicsJudgment.compositeCount === 7 && report.physicsJudgment.linkedCompositeQuestions === 7 && report.physicsJudgment.reviewStatus === 'draft' && report.physicsJudgment.schema === 'p209-physics-judgment-cards/v1' && report.physicsJudgment.version === 'v1.0' && report.physicsJudgment.sourceSha256 === '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2' && report.physicsJudgment.modelCount === 15 && report.physicsJudgment.modelSource && report.physicsJudgment.modelSource.includes('v26-统一题目模型层') && report.physicsJudgment.modelSourceSha256 === modelsHash && report.physicsJudgment.modelSchema === 'p209/exam-model-card-layer/v2' && report.physicsJudgment.modelVersion === 'v2.0-unified-164' && report.physicsJudgment.modelLayerCount === 164 && report.physicsJudgment.modelFamilyCount === 86)) {
   throw new Error('physicsJudgment 报告摘要不匹配：' + JSON.stringify(report.physicsJudgment));
 }
-if (!(report.chemistryJudgment && report.chemistryJudgment.enabled === true && report.chemistryJudgment.ok === true && report.chemistryJudgment.count === 19 && report.chemistryJudgment.typeCount === 5 && report.chemistryJudgment.compositeCount === 8 && report.chemistryJudgment.linkedCompositeQuestions === 8 && report.chemistryJudgment.reviewStatus === 'draft' && report.chemistryJudgment.schema === 'p209/exam-judgment-library/v2.1' && report.chemistryJudgment.version === 'v2.1' && report.chemistryJudgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.chemistryJudgment.modelCount === 19 && report.chemistryJudgment.modelSource && report.chemistryJudgment.modelSource.includes('v26-统一题目模型层') && report.chemistryJudgment.modelSourceSha256 === '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9' && report.chemistryJudgment.modelSchema === 'p209/exam-model-card-layer/v2' && report.chemistryJudgment.modelVersion === 'v2.0-unified-164' && report.chemistryJudgment.modelLayerCount === 164 && report.chemistryJudgment.modelFamilyCount === 86)) {
+if (!(report.chemistryJudgment && report.chemistryJudgment.enabled === true && report.chemistryJudgment.ok === true && report.chemistryJudgment.count === 19 && report.chemistryJudgment.typeCount === 5 && report.chemistryJudgment.compositeCount === 8 && report.chemistryJudgment.linkedCompositeQuestions === 8 && report.chemistryJudgment.reviewStatus === 'draft' && report.chemistryJudgment.schema === 'p209/exam-judgment-library/v2.1' && report.chemistryJudgment.version === 'v2.1' && report.chemistryJudgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.chemistryJudgment.modelCount === 19 && report.chemistryJudgment.modelSource && report.chemistryJudgment.modelSource.includes('v26-统一题目模型层') && report.chemistryJudgment.modelSourceSha256 === modelsHash && report.chemistryJudgment.modelSchema === 'p209/exam-model-card-layer/v2' && report.chemistryJudgment.modelVersion === 'v2.0-unified-164' && report.chemistryJudgment.modelLayerCount === 164 && report.chemistryJudgment.modelFamilyCount === 86)) {
   throw new Error('chemistryJudgment 报告摘要不匹配：' + JSON.stringify(report.chemistryJudgment));
+}
+if (!(report.biologyJudgment && report.biologyJudgment.enabled === true && report.biologyJudgment.ok === true && report.biologyJudgment.count === 22 && report.biologyJudgment.typeCount === 3 && report.biologyJudgment.compositeCount === 14 && report.biologyJudgment.linkedCompositeQuestions === 14 && report.biologyJudgment.reviewStatus === 'draft' && report.biologyJudgment.schema === 'p209/exam-judgment-library/v2.1' && report.biologyJudgment.version === 'v2.1' && report.biologyJudgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && report.biologyJudgment.modelCount === 22 && report.biologyJudgment.modelSource && report.biologyJudgment.modelSource.includes('v26-统一题目模型层') && report.biologyJudgment.modelSourceSha256 === modelsHash && report.biologyJudgment.modelSchema === 'p209/exam-model-card-layer/v2' && report.biologyJudgment.modelVersion === 'v2.0-unified-164' && report.biologyJudgment.modelLayerCount === 164 && report.biologyJudgment.modelFamilyCount === 86)) {
+  throw new Error('biologyJudgment 报告摘要不匹配：' + JSON.stringify(report.biologyJudgment));
 }
 const indexHtml = fs.readFileSync(indexFile, 'utf8');
 if (!indexHtml.includes('"judgment":{') || !indexHtml.includes('data-judgment-qid=') || !indexHtml.includes('data-type-card=') || !indexHtml.includes('data-composite-id=') || !indexHtml.includes('data-model-card=') || !indexHtml.includes('p2ex-jmodel') || !indexHtml.includes('JUDGMENT_MODELS') || !indexHtml.includes('四层判读：模型 / 真题 / 题型 / 复合') || !indexHtml.includes('规则草案 · 未审定')) {
@@ -76,16 +90,17 @@ if (!indexHtml.includes('"judgment":{') || !indexHtml.includes('data-judgment-qi
 if (!indexHtml.includes('data-exam-countdown="2027-01-25"') || !indexHtml.includes('function updateExamCountdown')) {
   throw new Error('index 缺少按天动态刷新的考试倒计时');
 }
-if (!indexHtml.includes('data-exam-open="WL"') || !indexHtml.includes('p2-exam-root-WL') || !indexHtml.includes('data-exam-open="HX"') || !indexHtml.includes('p2-exam-root-HX') || !indexHtml.includes('p2ex-figure-img') || !indexHtml.includes('data-figure-qid=') || !indexHtml.includes('图依赖 · 官方原卷图') || !indexHtml.includes('p2ex-figcap') || !indexHtml.includes('实验表格（A—D 四项）') || !indexHtml.includes('图 2（反应历程能量变化）') || (indexHtml.match(/data:image\/jpeg;base64,/g) || []).length !== 31) {
-  throw new Error('index 缺少物理第二卷/化学第三卷运行态或 31 张内嵌原卷图');
+if (!indexHtml.includes('data-exam-open="WL"') || !indexHtml.includes('p2-exam-root-WL') || !indexHtml.includes('data-exam-open="HX"') || !indexHtml.includes('p2-exam-root-HX') || !indexHtml.includes('data-exam-open="SW"') || !indexHtml.includes('p2-exam-root-SW') || !indexHtml.includes('生物 22 题 / 100 分') || !indexHtml.includes('p2ex-figure-img') || !indexHtml.includes('data-figure-qid=') || !indexHtml.includes('图依赖 · 官方原卷图') || !indexHtml.includes('p2ex-figcap') || !indexHtml.includes('实验表格（A—D 四项）') || !indexHtml.includes('图 2（反应历程能量变化）') || (indexHtml.match(/data:image\/jpeg;base64,/g) || []).length !== 43) {
+  throw new Error('index 缺少物理/化学/生物整卷运行态或 43 张内嵌原卷图');
 }
 
 const closed = run('build-preview-v2.mjs', { env: { P209_JUDGMENT_OFF: '1' } });
 if (closed.status !== 0) throw new Error('judgment-off build exited ' + closed.status + '\n' + closed.out.slice(-1200));
 assertAllChecks(parseChecks(closed.out), '关闭判断逻辑卡时');
 const closedReport = JSON.parse(fs.readFileSync(path.join(root, 'report.json'), 'utf8'));
-if (!(closedReport.judgment && closedReport.judgment.enabled === false && closedReport.judgment.ok === true && closedReport.judgment.count === 0 && closedReport.judgment.modelCount === 0 && closedReport.judgment.sourceSha256 === '' && closedReport.judgment.modelSourceSha256 === '' && closedReport.physicsJudgment && closedReport.physicsJudgment.enabled === false && closedReport.physicsJudgment.ok === true && closedReport.physicsJudgment.count === 0 && closedReport.physicsJudgment.modelCount === 0 && closedReport.physicsJudgment.sourceSha256 === '' && closedReport.physicsJudgment.modelSourceSha256 === '' && closedReport.chemistryJudgment && closedReport.chemistryJudgment.enabled === false && closedReport.chemistryJudgment.ok === true && closedReport.chemistryJudgment.count === 0 && closedReport.chemistryJudgment.modelCount === 0 && closedReport.chemistryJudgment.sourceSha256 === '' && closedReport.chemistryJudgment.modelSourceSha256 === '')) {
-  throw new Error('关闭态判断摘要不匹配：' + JSON.stringify({ judgment: closedReport.judgment, physicsJudgment: closedReport.physicsJudgment, chemistryJudgment: closedReport.chemistryJudgment }));
+const offOk = (item) => item && item.enabled === false && item.ok === true && item.count === 0 && item.modelCount === 0 && item.sourceSha256 === '' && item.modelSourceSha256 === '';
+if (!(offOk(closedReport.judgment) && offOk(closedReport.physicsJudgment) && offOk(closedReport.chemistryJudgment) && offOk(closedReport.biologyJudgment))) {
+  throw new Error('关闭态判断摘要不匹配：' + JSON.stringify({ judgment: closedReport.judgment, physicsJudgment: closedReport.physicsJudgment, chemistryJudgment: closedReport.chemistryJudgment, biologyJudgment: closedReport.biologyJudgment }));
 }
 if (fs.statSync(indexFile).size !== closedBytes || sha256(indexFile) !== closedSha256) {
   throw new Error('关闭态 index 不匹配：bytes=' + fs.statSync(indexFile).size + ' sha256=' + sha256(indexFile));
@@ -99,7 +114,7 @@ if (fs.statSync(indexFile).size !== expectedBytes || sha256(indexFile) !== expec
 }
 
 const acceptance = run('验收-应试模块.mjs');
-if (acceptance.status !== 0 || !/P209_V2SPLIT_EXAM_PASS 154\/154/.test(acceptance.out)) {
+if (acceptance.status !== 0 || !/P209_V2SPLIT_EXAM_PASS 183\/183/.test(acceptance.out)) {
   throw new Error('应试模块验收未通过：exit=' + acceptance.status + '\n' + acceptance.out.slice(-2000));
 }
 
@@ -145,4 +160,4 @@ if (fs.existsSync(hashList)) {
   console.log('ORIGINAL_HASH_AUDIT files=' + rows.length + ' mismatches=0');
 }
 
-console.log('P209_SPLIT_GATE_OK bytes=' + bytes + ' sha256=' + digest + ' checks=57 exam=154/154');
+console.log('P209_SPLIT_GATE_OK bytes=' + bytes + ' sha256=' + digest + ' checks=60 exam=183/183');

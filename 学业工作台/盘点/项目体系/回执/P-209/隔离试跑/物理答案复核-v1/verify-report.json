@@ -4,7 +4,7 @@
   "fail": 0,
   "outSha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903",
   "results": [
-    "PASS 原题库未被修改 :: f507f08c7af2",
+    "PASS content 题库已合入且与复核数据逐字节一致 :: 53ef3eb00ce2",
     "PASS 题目总数 15 :: count=15",
     "PASS 题号 1—15 连续且齐全 :: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15",
     "PASS 每题有 id/答案/解析",

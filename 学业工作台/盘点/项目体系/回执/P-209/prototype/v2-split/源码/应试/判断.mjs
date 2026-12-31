@@ -39,6 +39,14 @@ const SUBJECTS = Object.freeze({
     types: 5,
     composites: 8,
     requireAllDraft: true
+  },
+  biology: {
+    code: 'SW',
+    name: '生物',
+    judgment: { relPath: JUDGMENT_REL_PATH, sha: EXPECTED_JUDGMENT_SHA256, schema: EXPECTED_JUDGMENT_SCHEMA, version: EXPECTED_JUDGMENT_VERSION, label: '生物' },
+    types: 3,
+    composites: 14,
+    requireAllDraft: true
   }
 });
 
@@ -332,4 +340,8 @@ export function loadPhysicsJudgment(workspace, pack) {
 
 export function loadChemistryJudgment(workspace, pack) {
   return loadSubjectJudgment(workspace, pack, SUBJECTS.chemistry);
+}
+
+export function loadBiologyJudgment(workspace, pack) {
+  return loadSubjectJudgment(workspace, pack, SUBJECTS.biology);
 }

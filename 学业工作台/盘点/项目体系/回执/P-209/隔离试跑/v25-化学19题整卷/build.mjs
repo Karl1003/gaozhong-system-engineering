@@ -8,7 +8,7 @@ const P209 = path.resolve(HERE, '../..');
 const QUESTIONS = path.join(P209, '隔离试跑/v12-化学19题整卷闭环/questions.json');
 const METHODS = path.join(P209, '隔离试跑/v9-化学19题方法卡/data/method-cards-chem.json');
 const JUDGMENT = path.join(P209, '隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json');
-const MODELS = path.join(P209, '隔离试跑/v24-题目模型卡-四科扩展/data/题目模型卡四科扩展-v1.json');
+const MODELS = path.join(P209, '隔离试跑/v26-统一题目模型层/data/unified-model-cards.json');
 const PDF = path.join(HERE, 'source/gk2026-hb-HX.pdf');
 const OUT_DATA = path.join(HERE, 'data/chemistry-exam-pack.json');
 const OUT_REPORT = path.join(HERE, 'build-report.json');
@@ -17,7 +17,7 @@ const LOCKED = {
   questionsSha256: 'f5ac13609497596d69404db00ab2aa5b4ee4353380b783e251b0a323e9325c5f',
   methodsSha256: 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5',
   judgmentSha256: '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783',
-  modelsSha256: '5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89',
+  modelsSha256: '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9',
   pdfSha256: 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681'
 };
 
@@ -254,7 +254,7 @@ function main() {
       methodSha256: methods.digest,
       judgmentPath: '盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json',
       judgmentSha256: judgment.digest,
-      modelsPath: '盘点/项目体系/回执/P-209/隔离试跑/v24-题目模型卡-四科扩展/data/题目模型卡四科扩展-v1.json',
+      modelsPath: '盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json',
       modelsSha256: models.digest,
       pdfUrl: PDF_URL,
       pdfSha256: LOCKED.pdfSha256

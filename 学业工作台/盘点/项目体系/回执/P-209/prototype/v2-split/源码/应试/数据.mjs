@@ -7,20 +7,29 @@ export const METHOD_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v7
 export const EXPECTED_SOURCE_HTML_SHA256 = 'a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b';
 export const EXPECTED_METHOD_SHA256 = '8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3';
 export const PHYSICS_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v23-物理15题整卷/data/physics-exam-pack.json';
-export const EXPECTED_PHYSICS_SHA256 = 'c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22';
+export const EXPECTED_PHYSICS_SHA256 = '688aeca7ba7135311c946a0c5e69d5172b25a929527ca074c52f12c98e3342e8';
 export const CHEMISTRY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v25-化学19题整卷/data/chemistry-exam-pack.json';
-export const EXPECTED_CHEMISTRY_SHA256 = 'c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9';
+export const EXPECTED_CHEMISTRY_SHA256 = '430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e';
+export const BIOLOGY_EXAM_REL_PATH = '盘点/项目体系/回执/P-209/隔离试跑/v27-生物22题整卷/data/biology-exam-pack.json';
+export const EXPECTED_BIOLOGY_SHA256 = 'b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d';
+export const EXPECTED_BIOLOGY_AUDIT = Object.freeze({
+  questionsSha256: '41f52ea2f7b8a199feab2d485f364860e027a1f49c6c19122cf58cbe59f72191',
+  methodSha256: '742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975',
+  judgmentSha256: '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783',
+  modelsSha256: '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9',
+  pdfSha256: '1390a3931b05d38a37546f819f1e51b1a7c1b1212dfd7b0faf3ee97cd04d9583'
+});
 export const EXPECTED_CHEMISTRY_AUDIT = Object.freeze({
   questionsSha256: 'f5ac13609497596d69404db00ab2aa5b4ee4353380b783e251b0a323e9325c5f',
   methodSha256: 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5',
   judgmentSha256: '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783',
-  modelsSha256: '5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89',
+  modelsSha256: '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9',
   pdfSha256: 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681'
 });
 export const EXPECTED_PHYSICS_AUDIT = Object.freeze({
   verifiedSha256: '53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903',
   judgmentSha256: '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2',
-  modelsSha256: '595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648',
+  modelsSha256: '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9',
   pdfSha256: '22674a86ce1a120e8a9554de7a115228ce5b46ada1fb31cabb01db14a1dae80d'
 });
 
@@ -63,6 +72,21 @@ const EXPECTED_CHEMISTRY = Object.freeze({
   figureImages: 19,
   rubricCount: 23,
   methodCards: 19
+});
+
+const EXPECTED_BIOLOGY = Object.freeze({
+  questions: 22,
+  totalScore: 100,
+  objectiveScore: 36,
+  subjectiveScore: 64,
+  objectiveCount: 18,
+  subjectiveCount: 4,
+  singleCount: 18,
+  timeLimitSeconds: 4500,
+  figureDependent: 9,
+  figureImages: 12,
+  rubricCount: 18,
+  methodCards: 22
 });
 
 function readJsonFile(absPath) {
@@ -328,12 +352,116 @@ export function loadChemistryPack(workspace) {
   };
 }
 
+function validateBiologyPack(raw, digest, questions) {
+  const methods = raw && raw.methodCards && typeof raw.methodCards === 'object' && !Array.isArray(raw.methodCards) ? raw.methodCards : {};
+  const cards = Object.values(methods);
+  const objective = questions.filter((item) => item && item.scoringMode !== 'self-eval');
+  const subjective = questions.filter((item) => item && item.scoringMode === 'self-eval');
+  const single = questions.filter((item) => item.scoringMode === 'single-exact');
+  const figureItems = questions.flatMap((item) => (item && item.figure && Array.isArray(item.figure.items) ? item.figure.items : []));
+  const rubricTotal = questions.reduce((sum, item) => sum + (Array.isArray(item.rubric) ? item.rubric.length : 0), 0);
+  const expectedRubrics = { 'GK2026-SW-19': 5, 'GK2026-SW-20': 4, 'GK2026-SW-21': 4, 'GK2026-SW-22': 5 };
+  const audit = raw && raw.sourceAudit && typeof raw.sourceAudit === 'object' ? raw.sourceAudit : {};
+  const byN = new Map(questions.map((item) => [item.n, item]));
+  const tableFigures = [7, 15, 17].every((n) => {
+    const item = byN.get(n);
+    return item && item.figure && item.figure.dependent === true && Array.isArray(item.figure.items) && item.figure.items.length === 1 && !item.stem.includes('|') && item.options.every((opt) => !String(opt.text).includes('|'));
+  });
+  const checks = {
+    schema: raw.schema === 'p209-biology-exam-pack/v1',
+    questionCount22: questions.length === EXPECTED_BIOLOGY.questions && raw.questionCount === EXPECTED_BIOLOGY.questions,
+    score100: raw.totalScore === EXPECTED_BIOLOGY.totalScore && raw.objectiveScore === EXPECTED_BIOLOGY.objectiveScore && raw.subjectiveScore === EXPECTED_BIOLOGY.subjectiveScore,
+    objective18: objective.length === EXPECTED_BIOLOGY.objectiveCount && raw.objectiveCount === EXPECTED_BIOLOGY.objectiveCount,
+    subjective4: subjective.length === EXPECTED_BIOLOGY.subjectiveCount && raw.subjectiveCount === EXPECTED_BIOLOGY.subjectiveCount,
+    modes: single.length === EXPECTED_BIOLOGY.singleCount && objective.every((item) => item.scoringMode === 'single-exact') && subjective.every((item) => item.scoringMode === 'self-eval'),
+    idSequence: questions.every((item, index) => item.id === 'GK2026-SW-' + String(index + 1).padStart(2, '0') && item.n === index + 1),
+    answersReady: questions.every((item) => item.quality !== '待核' && item.hasAnswer === true && item.hasSolution === true && String(item.answer || '').length > 0 && String(item.solution || '').length > 20),
+    timeLimit75: raw.timeLimitSeconds === EXPECTED_BIOLOGY.timeLimitSeconds,
+    rubrics: subjective.every((item) => Array.isArray(item.rubric) && item.rubric.length >= 2 && item.rubric.every((line) => typeof line === 'string' && line.length >= 1)) && objective.every((item) => Array.isArray(item.rubric) && item.rubric.length === 0) && rubricTotal === EXPECTED_BIOLOGY.rubricCount && Object.entries(expectedRubrics).every(([id, count]) => {
+      const target = questions.find((item) => item.id === id);
+      return target && target.rubric.length === count;
+    }),
+    methodCards22: cards.length === EXPECTED_BIOLOGY.methodCards && Object.keys(methods).length === EXPECTED_BIOLOGY.methodCards && questions.every((item) => {
+      const card = methods[item.id];
+      return card && card.questionId === item.id && card.id === item.methodCardId && card.reviewStatus === 'draft' && Array.isArray(card.firstLook) && card.firstLook.length >= 3 && Array.isArray(card.toolChoices) && card.toolChoices.length === 4 && card.toolChoices.filter((choice) => choice.correct).length === 1 && Array.isArray(card.thinking) && card.thinking.length >= 3 && Array.isArray(card.pitfalls) && card.pitfalls.length >= 1 && card.answer && card.answer.form && card.answer.check;
+    }),
+    figures9x12: raw.figureDependentCount === EXPECTED_BIOLOGY.figureDependent && raw.figureImageCount === EXPECTED_BIOLOGY.figureImages && questions.filter((item) => item.figure && item.figure.dependent).length === EXPECTED_BIOLOGY.figureDependent && figureItems.length === EXPECTED_BIOLOGY.figureImages && questions.every((item) => item.figureDependent === item.figure.dependent),
+    figuresEmbedded: figureItems.every((item) => typeof item.dataUri === 'string' && item.dataUri.startsWith('data:image/jpeg;base64,') && item.bytes > 1000 && item.label && sha256(Buffer.from(item.dataUri.split(',')[1], 'base64')) === item.sha256) && questions.every((item) => item.figure.pdfSha256 === EXPECTED_BIOLOGY_AUDIT.pdfSha256),
+    textCleaned: questions.every((item) => !/（见图|见图：/.test(item.stem) && !item.stem.includes('|') && Array.isArray(item.options) && item.options.every((opt) => !/（见图|见图：/.test(String(opt.text)) && !String(opt.text).includes('|'))) && !byN.get(10).stem.includes('净光合速率') && /图\s*1/.test(byN.get(19).stem) && /图\s*2/.test(byN.get(19).stem) && /图\s*3/.test(byN.get(19).stem) && /图\s*1/.test(byN.get(22).stem) && /图\s*2/.test(byN.get(22).stem),
+    tableFigures,
+    sourceHash: digest === EXPECTED_BIOLOGY_SHA256,
+    sourceAudit: audit.questionsSha256 === EXPECTED_BIOLOGY_AUDIT.questionsSha256 && audit.methodSha256 === EXPECTED_BIOLOGY_AUDIT.methodSha256 && audit.judgmentSha256 === EXPECTED_BIOLOGY_AUDIT.judgmentSha256 && audit.modelsSha256 === EXPECTED_BIOLOGY_AUDIT.modelsSha256 && audit.pdfSha256 === EXPECTED_BIOLOGY_AUDIT.pdfSha256,
+    figureManifest: audit.figureManifestSha256 === '9259051a2e9de9597c8210e3a0dd36a1a5dc58d1978fbe7dd5ab50e5aed3f7b7'
+  };
+  return { cards, checks };
+}
+
+export function loadBiologyPack(workspace) {
+  const examFile = readJsonFile(path.join(workspace, BIOLOGY_EXAM_REL_PATH));
+  if (!examFile.ok) {
+    const reason = examFile.missing
+      ? 'M1 找不到 v27 生物整卷数据：' + BIOLOGY_EXAM_REL_PATH
+      : 'M1 解析 v27 生物整卷数据失败：' + examFile.error.message;
+    return { ok: false, reason, source: BIOLOGY_EXAM_REL_PATH };
+  }
+  const raw = examFile.json && typeof examFile.json === 'object' ? examFile.json : {};
+  const questions = Array.isArray(raw.questions) ? raw.questions : [];
+  const digest = sha256(examFile.buffer);
+  const { cards, checks } = validateBiologyPack(raw, digest, questions);
+  const failed = Object.entries(checks).filter(([, value]) => !value).map(([key]) => key);
+  if (failed.length) return { ok: false, reason: 'M1 生物数据闸门未过：' + failed.join('、'), source: BIOLOGY_EXAM_REL_PATH, checks };
+  const audit = raw.sourceAudit || {};
+  const cleanQuestions = questions.map((item) => {
+    if (!item || !item.figure || typeof item.figure !== 'object') return item;
+    const { pdfUrl, ...figure } = item.figure;
+    return { ...item, figure };
+  });
+  return {
+    ok: true,
+    source: BIOLOGY_EXAM_REL_PATH,
+    methodPath: audit.methodPath || '',
+    schema: raw.schema,
+    subject: raw.subject,
+    subjectName: raw.subjectName,
+    sourceTitle: raw.sourceTitle,
+    baseDate: raw.baseDate,
+    examDate: raw.examDate,
+    reviewDueDate: raw.reviewDueDate,
+    reviewNextDueAfterPass: raw.reviewNextDueAfterPass,
+    timeLimitSeconds: raw.timeLimitSeconds,
+    questionCount: raw.questionCount,
+    objectiveCount: raw.objectiveCount,
+    subjectiveCount: raw.subjectiveCount,
+    totalScore: raw.totalScore,
+    objectiveScore: raw.objectiveScore,
+    subjectiveScore: raw.subjectiveScore,
+    figureDependentCount: raw.figureDependentCount,
+    figureImageCount: raw.figureImageCount,
+    questions: cleanQuestions,
+    questionsSha256: digest,
+    methodSha256: audit.methodSha256 || '',
+    methodCardCount: cards.length,
+    methodCards: raw.methodCards,
+    sourceHashes: {
+      questionsSha256: digest,
+      methodSha256: audit.methodSha256 || '',
+      pdfSha256: audit.pdfSha256 || '',
+      judgmentSha256: audit.judgmentSha256 || '',
+      modelsSha256: audit.modelsSha256 || '',
+      figureManifestSha256: audit.figureManifestSha256 || ''
+    },
+    checks
+  };
+}
+
 export function loadExamPacks(workspace) {
   const math = loadExamPack(workspace);
-  if (!math.ok) return { ok: false, reason: math.reason, packs: [], math, physics: null, chemistry: null };
+  if (!math.ok) return { ok: false, reason: math.reason, packs: [], math, physics: null, chemistry: null, biology: null };
   const physics = loadPhysicsPack(workspace);
-  if (!physics.ok) return { ok: false, reason: physics.reason, packs: [], math, physics, chemistry: null };
+  if (!physics.ok) return { ok: false, reason: physics.reason, packs: [], math, physics, chemistry: null, biology: null };
   const chemistry = loadChemistryPack(workspace);
-  if (!chemistry.ok) return { ok: false, reason: chemistry.reason, packs: [], math, physics, chemistry };
-  return { ok: true, packs: [math, physics, chemistry], math, physics, chemistry };
+  if (!chemistry.ok) return { ok: false, reason: chemistry.reason, packs: [], math, physics, chemistry, biology: null };
+  const biology = loadBiologyPack(workspace);
+  if (!biology.ok) return { ok: false, reason: biology.reason, packs: [], math, physics, chemistry, biology };
+  return { ok: true, packs: [math, physics, chemistry, biology], math, physics, chemistry, biology };
 }

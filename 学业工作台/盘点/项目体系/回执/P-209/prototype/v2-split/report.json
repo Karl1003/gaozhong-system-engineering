@@ -185,8 +185,8 @@
     }
   ],
   "file": "回执/P-209/prototype/v2/index.html",
-  "bytes": 14543022,
-  "sha256": "425d175261bddbf3258294255399bee991c5acd21078f64af76a9680bd4e7f10",
+  "bytes": 15410656,
+  "sha256": "74a36ef859697d8654279cffee88d932764676abdc5d0539ecf6b29e7d874060",
   "baseDate": "2026-12-30",
   "examDate": "2027-01-25",
   "daysLeft": 26,
@@ -404,7 +404,7 @@
     "enabled": true,
     "ok": true,
     "reason": "",
-    "version": "v2split-exam-v1.9",
+    "version": "v2split-exam-v1.11",
     "modules": {
       "data": true,
       "grade": true,
@@ -424,7 +424,7 @@
       "sourceHtmlSha256": "a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b",
       "methodSha256": "8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3"
     },
-    "paperCount": 3,
+    "paperCount": 4,
     "papers": [
       {
         "id": "SX",
@@ -457,12 +457,12 @@
         "methodCardCount": 0,
         "checks": 12,
         "sourceHashes": {
-          "questionsSha256": "c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22",
+          "questionsSha256": "688aeca7ba7135311c946a0c5e69d5172b25a929527ca074c52f12c98e3342e8",
           "sourceHtmlSha256": "",
           "methodSha256": "",
           "verifiedSha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903",
           "judgmentSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2",
-          "modelsSha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648",
+          "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
           "pdfSha256": "22674a86ce1a120e8a9554de7a115228ce5b46ada1fb31cabb01db14a1dae80d"
         }
       },
@@ -479,11 +479,32 @@
         "methodCardCount": 19,
         "checks": 16,
         "sourceHashes": {
-          "questionsSha256": "c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9",
+          "questionsSha256": "430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e",
           "methodSha256": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5",
           "pdfSha256": "e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681",
           "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
-          "modelsSha256": "5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89"
+          "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+        }
+      },
+      {
+        "id": "SW",
+        "subject": "生物",
+        "source": "盘点/项目体系/回执/P-209/隔离试跑/v27-生物22题整卷/data/biology-exam-pack.json",
+        "questionCount": 22,
+        "objectiveCount": 18,
+        "subjectiveCount": 4,
+        "objectiveScore": 36,
+        "subjectiveScore": 64,
+        "totalScore": 100,
+        "methodCardCount": 22,
+        "checks": 18,
+        "sourceHashes": {
+          "questionsSha256": "b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d",
+          "methodSha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975",
+          "pdfSha256": "1390a3931b05d38a37546f819f1e51b1a7c1b1212dfd7b0faf3ee97cd04d9583",
+          "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+          "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
+          "figureManifestSha256": "9259051a2e9de9597c8210e3a0dd36a1a5dc58d1978fbe7dd5ab50e5aed3f7b7"
         }
       }
     ],
@@ -497,12 +518,12 @@
       "totalScore": 100,
       "checks": 12,
       "sourceHashes": {
-        "questionsSha256": "c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22",
+        "questionsSha256": "688aeca7ba7135311c946a0c5e69d5172b25a929527ca074c52f12c98e3342e8",
         "sourceHtmlSha256": "",
         "methodSha256": "",
         "verifiedSha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903",
         "judgmentSha256": "15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2",
-        "modelsSha256": "595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648",
+        "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
         "pdfSha256": "22674a86ce1a120e8a9554de7a115228ce5b46ada1fb31cabb01db14a1dae80d"
       }
     },
@@ -519,11 +540,32 @@
       "figureImageCount": 19,
       "checks": 16,
       "sourceHashes": {
-        "questionsSha256": "c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9",
+        "questionsSha256": "430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e",
         "methodSha256": "fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5",
         "pdfSha256": "e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681",
         "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
-        "modelsSha256": "5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89"
+        "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+      }
+    },
+    "biology": {
+      "source": "盘点/项目体系/回执/P-209/隔离试跑/v27-生物22题整卷/data/biology-exam-pack.json",
+      "questionCount": 22,
+      "objectiveCount": 18,
+      "subjectiveCount": 4,
+      "objectiveScore": 36,
+      "subjectiveScore": 64,
+      "totalScore": 100,
+      "methodCardCount": 22,
+      "figureDependentCount": 9,
+      "figureImageCount": 12,
+      "checks": 18,
+      "sourceHashes": {
+        "questionsSha256": "b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d",
+        "methodSha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975",
+        "pdfSha256": "1390a3931b05d38a37546f819f1e51b1a7c1b1212dfd7b0faf3ee97cd04d9583",
+        "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+        "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
+        "figureManifestSha256": "9259051a2e9de9597c8210e3a0dd36a1a5dc58d1978fbe7dd5ab50e5aed3f7b7"
       }
     }
   },
@@ -647,6 +689,51 @@
       "GK2026-HX-17",
       "GK2026-HX-18",
       "GK2026-HX-19"
+    ]
+  },
+  "biologyJudgment": {
+    "enabled": true,
+    "ok": true,
+    "reason": "",
+    "source": "盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+    "sourceSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+    "schema": "p209/exam-judgment-library/v2.1",
+    "version": "v2.1",
+    "count": 22,
+    "typeCount": 3,
+    "compositeCount": 14,
+    "linkedCompositeQuestions": 14,
+    "reviewStatus": "draft",
+    "modelCount": 22,
+    "modelSource": "盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json",
+    "modelSourceSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
+    "modelSchema": "p209/exam-model-card-layer/v2",
+    "modelVersion": "v2.0-unified-164",
+    "modelLayerCount": 164,
+    "modelFamilyCount": 86,
+    "ids": [
+      "GK2026-SW-01",
+      "GK2026-SW-02",
+      "GK2026-SW-03",
+      "GK2026-SW-04",
+      "GK2026-SW-05",
+      "GK2026-SW-06",
+      "GK2026-SW-07",
+      "GK2026-SW-08",
+      "GK2026-SW-09",
+      "GK2026-SW-10",
+      "GK2026-SW-11",
+      "GK2026-SW-12",
+      "GK2026-SW-13",
+      "GK2026-SW-14",
+      "GK2026-SW-15",
+      "GK2026-SW-16",
+      "GK2026-SW-17",
+      "GK2026-SW-18",
+      "GK2026-SW-19",
+      "GK2026-SW-20",
+      "GK2026-SW-21",
+      "GK2026-SW-22"
     ]
   }
 }

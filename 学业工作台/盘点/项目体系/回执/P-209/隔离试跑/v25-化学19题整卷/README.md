@@ -11,7 +11,7 @@ P-209 应试专项隔离包：2026 湖北高考化学 19 题整卷，供正式 `
 - 图依赖：14 题 19 张官方原卷图（data URI 内嵌，逐图带 SHA-256 与图名）；Q4、Q13 由 Markdown 表格改为整张原卷表格图。
 - 自评细则：23 条（Q16 6、Q17 7、Q18 6、Q19 4）。
 - 方法卡：v9 化学 19 张（全 `draft`），按 `questionId` 挂入 `methodCards`。
-- 判断卡/模型卡来源：v19 化学 19 真题卡 + 5 题型卡 + 8 复合卡；v24 化学 19 模型卡；均为 `draft`，不冒充审定。
+- 判断卡/模型卡来源：v19 化学 19 真题卡 + 5 题型卡 + 8 复合卡；v26 统一题目模型层化学 19 模型卡；均为 `draft`，不冒充审定。
 
 ## 源与锚
 
@@ -20,7 +20,7 @@ P-209 应试专项隔离包：2026 湖北高考化学 19 题整卷，供正式 `
 | 题面/答案/解析/细则 | `回执/P-209/隔离试跑/v12-化学19题整卷闭环/questions.json` | `f5ac13609497596d69404db00ab2aa5b4ee4353380b783e251b0a323e9325c5f` |
 | 方法卡 | `回执/P-209/隔离试跑/v9-化学19题方法卡/data/method-cards-chem.json` | `fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5` |
 | 判断逻辑库 | `回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json` | `75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783` |
-| 四科模型卡 | `回执/P-209/隔离试跑/v24-题目模型卡-四科扩展/data/题目模型卡四科扩展-v1.json` | `5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89` |
+| 四科模型卡 | `回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json` | `2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9` |
 | 官方 PDF | `回执/P-209/隔离试跑/v25-化学19题整卷/source/gk2026-hb-HX.pdf` | `e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681` |
 
 官方 PDF：`https://static-gkcx.gaokao.cn/upload/zhenti/20260812/1786526710_5422.pdf`。
@@ -57,8 +57,8 @@ node verify.mjs
 
 ## 当前结果（2026-12-31）
 
-- `data/chemistry-exam-pack.json`：1,478,456 B，SHA-256 `c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9`。
-- `build.mjs`：`CHEMISTRY_EXAM_PACK_BUILD_PASS questions=19 objective=15 subjective=4 score=100 figures=19 sha=c2e97e7a6b61`。
+- `data/chemistry-exam-pack.json`：1,478,438 B，SHA-256 `430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e`。
+- `build.mjs`：`CHEMISTRY_EXAM_PACK_BUILD_PASS questions=19 objective=15 subjective=4 score=100 figures=19 sha=430d28c38463`。
 - `verify.mjs`：`CHEMISTRY_EXAM_VERIFY_PASS 35/35 temml=167`。
 - 所有方法卡、判断卡、模型卡仍为 `draft`；正式接入仅展示并标注「规则草案 · 未审定」。
 - 正式接入：`prototype/v2-split` `v2split-exam-v1.8` 直接读取本包（`CHEMISTRY_EXAM_REL_PATH` 指向 `data/chemistry-exam-pack.json`，16 项闸门），三卷 index 14,542,031 B / SHA-256 `c618bee4…dc0a`，验收 152/152。

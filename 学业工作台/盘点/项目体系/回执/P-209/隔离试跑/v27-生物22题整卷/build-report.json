@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-31",
+  "questions": 22,
+  "objectiveCount": 18,
+  "subjectiveCount": 4,
+  "totalScore": 100,
+  "objectiveScore": 36,
+  "subjectiveScore": 64,
+  "objectiveModes": [
+    "single-exact"
+  ],
+  "figureDependent": 9,
+  "figureImages": 12,
+  "rubricCount": 18,
+  "methodCards": 22,
+  "packBytes": 768484,
+  "packSha256": "b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d",
+  "sources": {
+    "questionsPath": "盘点/项目体系/回执/P-209/隔离试跑/v11-生物22题整卷闭环/questions.json",
+    "questionsSha256": "41f52ea2f7b8a199feab2d485f364860e027a1f49c6c19122cf58cbe59f72191",
+    "methodPath": "盘点/项目体系/回执/P-209/隔离试跑/v10-生物22题方法卡/data/method-cards-bio.json",
+    "methodSha256": "742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975",
+    "judgmentPath": "盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
+    "judgmentSha256": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783",
+    "modelsPath": "盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json",
+    "modelsSha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9",
+    "pdfUrl": "https://img.gaokaozhitongche.com/resource/pdf/paper/202609/20260911095130_0VL28S.pdf",
+    "pdfPage": "https://app.gaokaozhitongche.com/newsexam/h/aDBvqV5D",
+    "pdfSha256": "1390a3931b05d38a37546f819f1e51b1a7c1b1212dfd7b0faf3ee97cd04d9583",
+    "figureManifestSha256": "9259051a2e9de9597c8210e3a0dd36a1a5dc58d1978fbe7dd5ab50e5aed3f7b7"
+  }
+}

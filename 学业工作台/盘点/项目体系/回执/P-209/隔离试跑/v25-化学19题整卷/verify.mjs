@@ -13,7 +13,7 @@ const P209 = path.resolve(HERE, '../..');
 const PACK_FILE = path.join(HERE, 'data/chemistry-exam-pack.json');
 const REPORT_FILE = path.join(HERE, 'build-report.json');
 const JUDGMENT_FILE = path.join(P209, '隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json');
-const MODELS_FILE = path.join(P209, '隔离试跑/v24-题目模型卡-四科扩展/data/题目模型卡四科扩展-v1.json');
+const MODELS_FILE = path.join(P209, '隔离试跑/v26-统一题目模型层/data/unified-model-cards.json');
 const PDF_FILE = path.join(HERE, 'source/gk2026-hb-HX.pdf');
 
 const assertions = [];

@@ -19,7 +19,7 @@ function check(name, cond, detail = '') {
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const srcSha = sha(fs.readFileSync(SRC));
-check('原题库未被修改', srcSha === REPORT.originalSha256, srcSha.slice(0, 12));
+check('content 题库已合入且与复核数据逐字节一致', srcSha === REPORT.outputSha256, srcSha.slice(0, 12));
 check('题目总数 15', verified.count === 15 && verified.items.length === 15, 'count=' + verified.count);
 const ns = verified.items.map((x) => x.n).join(',');
 check('题号 1—15 连续且齐全', ns === Array.from({ length: 15 }, (_, i) => i + 1).join(','), ns);

@@ -7,7 +7,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const P209 = path.resolve(HERE, '../..');
 const VERIFIED = path.join(P209, '隔离试跑/物理答案复核-v1/data/gk2026-hb-WL.verified.json');
 const JUDGMENT = path.join(P209, '隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json');
-const MODELS = path.join(P209, '隔离试跑/v22-题目模型卡-v1/data/题目模型卡-v1.json');
+const MODELS = path.join(P209, '隔离试跑/v26-统一题目模型层/data/unified-model-cards.json');
 const PDF = path.join(HERE, 'source/gk2026-hb-WL.pdf');
 const OUT_DATA = path.join(HERE, 'data/physics-exam-pack.json');
 const OUT_REPORT = path.join(HERE, 'build-report.json');
@@ -15,7 +15,7 @@ const OUT_REPORT = path.join(HERE, 'build-report.json');
 const LOCKED = {
   verifiedSha256: '53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903',
   judgmentSha256: '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2',
-  modelsSha256: '595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648',
+  modelsSha256: '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9',
   pdfSha256: '22674a86ce1a120e8a9554de7a115228ce5b46ada1fb31cabb01db14a1dae80d'
 };
 
@@ -181,7 +181,7 @@ function main() {
       pdfSha256: LOCKED.pdfSha256,
       judgmentPath: '盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json',
       judgmentSha256: judgment.digest,
-      modelsPath: '盘点/项目体系/回执/P-209/隔离试跑/v22-题目模型卡-v1/data/题目模型卡-v1.json',
+      modelsPath: '盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json',
       modelsSha256: models.digest
     },
     timeLimitSeconds: 4500,

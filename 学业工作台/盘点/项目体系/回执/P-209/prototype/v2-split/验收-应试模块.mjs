@@ -5,7 +5,7 @@ import net from 'node:net';
 import os from 'node:os';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadExamPack, loadPhysicsPack, loadChemistryPack, loadExamPacks, EXAM_REL_PATH, PHYSICS_EXAM_REL_PATH, CHEMISTRY_EXAM_REL_PATH } from './源码/应试/数据.mjs';
+import { loadExamPack, loadPhysicsPack, loadChemistryPack, loadBiologyPack, loadExamPacks, EXAM_REL_PATH, PHYSICS_EXAM_REL_PATH, CHEMISTRY_EXAM_REL_PATH, BIOLOGY_EXAM_REL_PATH } from './源码/应试/数据.mjs';
 import { gradeOne, gradeAll } from './源码/应试/判分.mjs';
 import { createExamStore, EXAM_STORAGE_KEY } from './源码/应试/存储.mjs';
 import { EXAM_VERSION } from './源码/应试/界面.mjs';
@@ -19,6 +19,7 @@ const EDGE = process.env.P209_EDGE || 'C:\\Program Files (x86)\\Microsoft\\Edge\
 const STORAGE_KEY = EXAM_STORAGE_KEY;
 const PHYSICS_STORAGE_KEY = EXAM_STORAGE_KEY + '-WL';
 const CHEMISTRY_STORAGE_KEY = EXAM_STORAGE_KEY + '-HX';
+const BIOLOGY_STORAGE_KEY = EXAM_STORAGE_KEY + '-SW';
 const BUILD_FILES = ['build-preview-v2.mjs', 'check-preview-v2.mjs', 'curation.mjs', 'essence.mjs', 'quality-review.mjs', 'quality-review-v48.json'];
 const FORMAL_HASH_FILES = ['源码/编排.mjs', '源码/模板/作战台.mjs', '源码/报告/报告.mjs', '源码/报告/内部检查.mjs', '源码/应试/数据.mjs', '源码/应试/判分.mjs', '源码/应试/存储.mjs', '源码/应试/界面.mjs', '源码/应试/判断.mjs', 'index.html', 'report.json'];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -208,12 +209,12 @@ async function main() {
 
   const physicsPack = loadPhysicsPack(WORKSPACE);
   assert('M1 读取 v23 物理整卷：15 题 / 100 分 / 客观 40 / 主观 60 / 75 分钟', physicsPack.ok && physicsPack.questionCount === 15 && physicsPack.objectiveCount === 10 && physicsPack.subjectiveCount === 5 && physicsPack.totalScore === 100 && physicsPack.objectiveScore === 40 && physicsPack.subjectiveScore === 60 && physicsPack.timeLimitSeconds === 4500, physicsPack.reason || physicsPack.questionsSha256);
-  assert('M1 物理数据闸门 12/12 全过且哈希锁定', physicsPack.ok && physicsPack.checks && Object.keys(physicsPack.checks).length === 12 && Object.values(physicsPack.checks).every(Boolean) && physicsPack.questionsSha256 === 'c984f5d1badb3ee552a0687f225d626b770b638482074d71fd8a39c24bdf1e22' && physicsPack.checks.figureDependent === undefined && physicsPack.sourceHashes.verifiedSha256 === '53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903' && physicsPack.sourceHashes.pdfSha256 === '22674a86ce1a120e8a9554de7a115228ce5b46ada1fb31cabb01db14a1dae80d', physicsPack.checks);
+  assert('M1 物理数据闸门 12/12 全过且哈希锁定', physicsPack.ok && physicsPack.checks && Object.keys(physicsPack.checks).length === 12 && Object.values(physicsPack.checks).every(Boolean) && physicsPack.questionsSha256 === '688aeca7ba7135311c946a0c5e69d5172b25a929527ca074c52f12c98e3342e8' && physicsPack.checks.figureDependent === undefined && physicsPack.sourceHashes.verifiedSha256 === '53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903' && physicsPack.sourceHashes.pdfSha256 === '22674a86ce1a120e8a9554de7a115228ce5b46ada1fb31cabb01db14a1dae80d', physicsPack.checks);
   assert('M1 物理题型 7 单选 + 3 多选 + 5 主观、11 题图依赖 12 张内嵌原图、17 条自评细则', physicsPack.questions.filter((q) => q.scoringMode === 'single-exact').length === 7 && physicsPack.questions.filter((q) => q.scoringMode === 'multi-partial-v1').length === 3 && physicsPack.questions.filter((q) => q.scoringMode === 'self-eval').length === 5 && physicsPack.questions.filter((q) => q.figure && q.figure.dependent).length === 11 && physicsPack.questions.reduce((sum, q) => sum + ((q.figure && q.figure.items) || []).length, 0) === 12 && physicsPack.questions.reduce((sum, q) => sum + (q.rubric || []).length, 0) === 17);
-  assert('M1 多卷加载器返回数学 19 + 物理 15 + 化学 19 三套整卷', (() => { const all = loadExamPacks(WORKSPACE); return all.ok && all.packs.length === 3 && all.packs[0].subjectName === '数学' && all.packs[1].subjectName === '物理' && all.packs[2].subjectName === '化学'; })());
+  assert('M1 多卷加载器返回数学 19 + 物理 15 + 化学 19 + 生物 22 四套整卷', (() => { const all = loadExamPacks(WORKSPACE); return all.ok && all.packs.length === 4 && all.packs[0].subjectName === '数学' && all.packs[1].subjectName === '物理' && all.packs[2].subjectName === '化学' && all.packs[3].subjectName === '生物'; })());
   const chemistryPack = loadChemistryPack(WORKSPACE);
   assert('M1 读取 v25 化学整卷：19 题 / 100 分 / 客观 45 / 主观 55 / 75 分钟', chemistryPack.ok && chemistryPack.questionCount === 19 && chemistryPack.objectiveCount === 15 && chemistryPack.subjectiveCount === 4 && chemistryPack.totalScore === 100 && chemistryPack.objectiveScore === 45 && chemistryPack.subjectiveScore === 55 && chemistryPack.timeLimitSeconds === 4500 && chemistryPack.source.includes('v25-化学19题整卷'), chemistryPack.reason || chemistryPack.questionsSha256);
-  assert('M1 化学数据闸门 16/16 全过且哈希锁定', chemistryPack.ok && chemistryPack.checks && Object.keys(chemistryPack.checks).length === 16 && Object.values(chemistryPack.checks).every(Boolean) && chemistryPack.questionsSha256 === 'c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9' && chemistryPack.sourceHashes.methodSha256 === 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5' && chemistryPack.sourceHashes.pdfSha256 === 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681', chemistryPack.checks);
+  assert('M1 化学数据闸门 16/16 全过且哈希锁定', chemistryPack.ok && chemistryPack.checks && Object.keys(chemistryPack.checks).length === 16 && Object.values(chemistryPack.checks).every(Boolean) && chemistryPack.questionsSha256 === '430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e' && chemistryPack.sourceHashes.methodSha256 === 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5' && chemistryPack.sourceHashes.pdfSha256 === 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681', chemistryPack.checks);
   assert('M1 化学 14 题图依赖 / 19 张官方原卷图内嵌、逐图标名、Q4/Q13 表格题清洗', chemistryPack.figureDependentCount === 14 && chemistryPack.figureImageCount === 19 && chemistryPack.questions.filter((q) => q.figure && q.figure.dependent).length === 14 && chemistryPack.questions.reduce((sum, q) => sum + q.figure.items.length, 0) === 19 && chemistryPack.questions.flatMap((q) => q.figure.items).every((item) => item.dataUri.startsWith('data:image/jpeg;base64,') && item.label.length > 0) && chemistryPack.questions[3].stem === '根据实验目的进行实验，下列实验示意图正确的是' && chemistryPack.questions[3].options.every((opt) => opt.text === opt.key) && chemistryPack.questions[12].stem === '物质的性质与其结构密切相关。下列事实与结构因素不相符的是' && chemistryPack.questions[12].options.every((opt) => opt.text === opt.key) && chemistryPack.questions.every((q) => !/（见图|见图：/.test(q.stem) && q.options.every((opt) => !/（见图|见图：/.test(opt.text) && !opt.text.includes('|'))));
   assert('M1 化学题型 15 单选 + 4 主观自评、23 条自评细则、19 张方法卡一一对应', chemistryPack.questions.filter((q) => q.scoringMode === 'single-exact').length === 15 && chemistryPack.questions.filter((q) => q.scoringMode === 'self-eval').length === 4 && chemistryPack.questions.reduce((sum, q) => sum + (q.rubric || []).length, 0) === 23 && chemistryPack.questions.slice(15).map((q) => q.rubric.length).join(',') === '6,7,6,4' && chemistryPack.methodCardCount === 19 && Object.keys(chemistryPack.methodCards).length === 19 && chemistryPack.questions.every((q) => Boolean(chemistryPack.methodCards[q.id]) && typeof q.rubric !== 'undefined' && Array.isArray(q.rubric)));
   const badChemistryWorkspace = fs.mkdtempSync(path.join(os.tmpdir(), 'p209-bad-chemistry-'));
@@ -233,6 +234,21 @@ async function main() {
     assert('M1 区分物理缺文件与解析失败：坏 JSON 报解析错误', bad.ok === false && bad.reason.includes('解析 v23 物理整卷数据失败'), bad.reason);
   } finally {
     fs.rmSync(badPhysicsWorkspace, { recursive: true, force: true });
+  }
+
+  const biologyPack = loadBiologyPack(WORKSPACE);
+  assert('M1 读取 v27 生物整卷：22 题 / 100 分 / 客观 36 / 主观 64 / 75 分钟', biologyPack.ok && biologyPack.questionCount === 22 && biologyPack.objectiveCount === 18 && biologyPack.subjectiveCount === 4 && biologyPack.totalScore === 100 && biologyPack.objectiveScore === 36 && biologyPack.subjectiveScore === 64 && biologyPack.timeLimitSeconds === 4500 && biologyPack.source.includes('v27-生物22题整卷'), biologyPack.reason || biologyPack.questionsSha256);
+  assert('M1 生物数据闸门 18/18 全过且哈希锁定', biologyPack.ok && biologyPack.checks && Object.keys(biologyPack.checks).length === 18 && Object.values(biologyPack.checks).every(Boolean) && biologyPack.questionsSha256 === 'b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d' && biologyPack.sourceHashes.methodSha256 === '742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975' && biologyPack.sourceHashes.pdfSha256 === '1390a3931b05d38a37546f819f1e51b1a7c1b1212dfd7b0faf3ee97cd04d9583' && biologyPack.sourceHashes.figureManifestSha256 === '9259051a2e9de9597c8210e3a0dd36a1a5dc58d1978fbe7dd5ab50e5aed3f7b7', biologyPack.checks);
+  assert('M1 生物 9 题图依赖 / 12 张原卷图内嵌、逐图标名、表格题 Q7/Q15/Q17 与多图题 Q19(3)/Q22(2) 清洗', biologyPack.figureDependentCount === 9 && biologyPack.figureImageCount === 12 && biologyPack.questions.filter((q) => q.figure && q.figure.dependent).length === 9 && biologyPack.questions.reduce((sum, q) => sum + ((q.figure && q.figure.items) || []).length, 0) === 12 && biologyPack.questions.flatMap((q) => q.figure.items).every((item) => item.dataUri.startsWith('data:image/jpeg;base64,') && item.label.length > 0) && [7, 15, 17].every((n) => biologyPack.questions[n - 1].figure.dependent === true && biologyPack.questions[n - 1].figure.items.length === 1) && biologyPack.questions[18].figure.items.length === 3 && biologyPack.questions[21].figure.items.length === 2 && !biologyPack.questions[9].stem.includes('净光合速率') && biologyPack.questions.every((q) => !/（见图|见图：/.test(q.stem) && !q.stem.includes('|') && q.options.every((opt) => !/（见图|见图：/.test(opt.text) && !opt.text.includes('|'))));
+  assert('M1 生物题型 18 单选 + 4 主观自评、18 条自评细则、22 张方法卡一一对应', biologyPack.questions.filter((q) => q.scoringMode === 'single-exact').length === 18 && biologyPack.questions.filter((q) => q.scoringMode === 'self-eval').length === 4 && biologyPack.questions.reduce((sum, q) => sum + (q.rubric || []).length, 0) === 18 && biologyPack.questions.slice(18).map((q) => q.rubric.length).join(',') === '5,4,4,5' && biologyPack.methodCardCount === 22 && Object.keys(biologyPack.methodCards).length === 22 && biologyPack.questions.every((q) => Boolean(biologyPack.methodCards[q.id]) && Array.isArray(q.rubric)));
+  const badBiologyWorkspace = fs.mkdtempSync(path.join(os.tmpdir(), 'p209-bad-biology-'));
+  try {
+    fs.mkdirSync(path.join(badBiologyWorkspace, path.dirname(BIOLOGY_EXAM_REL_PATH)), { recursive: true });
+    fs.writeFileSync(path.join(badBiologyWorkspace, BIOLOGY_EXAM_REL_PATH), '{broken', 'utf8');
+    const bad = loadBiologyPack(badBiologyWorkspace);
+    assert('M1 区分生物缺文件与解析失败：坏 JSON 报解析错误', bad.ok === false && bad.reason.includes('解析 v27 生物整卷数据失败'), bad.reason);
+  } finally {
+    fs.rmSync(badBiologyWorkspace, { recursive: true, force: true });
   }
 
   const gEmpty = gradeAll(pack, {});
@@ -289,6 +305,18 @@ async function main() {
   assert('M2 化学混合：Q1 错 0 分、Q15 未答 0 分，客观 39/45、全对 13/15、回炉 2 题', chPartial.autoScore === 39 && chPartial.correctCount === 13 && chPartial.wrongIds.length === 1 && chPartial.partialIds.length === 0 && chPartial.blankIds.length === 1 && chPartial.reviewIds.length === 2 && chPartial.reviewIds.join(',') === 'GK2026-HX-01,GK2026-HX-15', { auto: chPartial.autoScore, correct: chPartial.correctCount, wrong: chPartial.wrongIds, blank: chPartial.blankIds });
   const chSelf = gradeOne(chemistryPack.questions[18], '自评');
   assert('M2 化学主观题只标自评，14 分不自动计入', chSelf.auto === false && chSelf.score === 0 && chSelf.max === 14 && chSelf.verdict === 'self-eval');
+  const swEmpty = gradeAll(biologyPack, {});
+  assert('M2 生物空卷：客观 0/36、18 题全进回炉、主观上限 64', swEmpty.autoScore === 0 && swEmpty.objectiveMax === 36 && swEmpty.correctCount === 0 && swEmpty.reviewIds.length === 18 && swEmpty.subjectiveMax === 64);
+  const swFullAns = {};
+  for (const q of biologyPack.questions) if (q.scoringMode !== 'self-eval') swFullAns[q.id] = q.answer;
+  const swFull = gradeAll(biologyPack, swFullAns);
+  assert('M2 生物全对：客观 36/36、全对 18/18、无回炉', swFull.autoScore === 36 && swFull.objectiveMax === 36 && swFull.correctCount === 18 && swFull.reviewIds.length === 0);
+  const swWrong = biologyPack.questions[0].answer === 'A' ? 'B' : 'A';
+  const swPartial = gradeAll(biologyPack, { ...swFullAns, 'GK2026-SW-01': swWrong, 'GK2026-SW-18': '' });
+  assert('M2 生物混合：Q1 错 0 分、Q18 未答 0 分，客观 32/36、全对 16/18、回炉 2 题', swPartial.autoScore === 32 && swPartial.correctCount === 16 && swPartial.wrongIds.length === 1 && swPartial.partialIds.length === 0 && swPartial.blankIds.length === 1 && swPartial.reviewIds.length === 2 && swPartial.reviewIds.join(',') === 'GK2026-SW-01,GK2026-SW-18', { auto: swPartial.autoScore, correct: swPartial.correctCount, wrong: swPartial.wrongIds, blank: swPartial.blankIds });
+  const swSelf = gradeOne(biologyPack.questions[18], '自评');
+  assert('M2 生物主观题只标自评，16 分不自动计入', swSelf.auto === false && swSelf.score === 0 && swSelf.max === 16 && swSelf.verdict === 'self-eval');
+  assert('M3 生物独立存储键（-SW）不与数学/物理/化学键串写', (() => { const mem4 = memStorage(); const ms = createExamStore(mem4, STORAGE_KEY); const ps = createExamStore(mem4, PHYSICS_STORAGE_KEY); const cs = createExamStore(mem4, CHEMISTRY_STORAGE_KEY); const bs = createExamStore(mem4, BIOLOGY_STORAGE_KEY); ms.save({ version: 1, answers: { math: 'A' }, submitted: true }); ps.save({ version: 1, answers: { phys: 'B' }, submitted: false }); cs.save({ version: 1, answers: { chem: 'C' }, submitted: true }); bs.save({ version: 1, answers: { bio: 'D' }, submitted: false }); return ms.load().answers.math === 'A' && ps.load().answers.phys === 'B' && cs.load().answers.chem === 'C' && bs.load().answers.bio === 'D' && bs.load().submitted === false && Object.keys(bs.load().answers).length === 1; })());
   assert('M3 化学独立存储键（-HX）不与数学/物理键串写', (() => { const mem3 = memStorage(); const ms = createExamStore(mem3, STORAGE_KEY); const ps = createExamStore(mem3, PHYSICS_STORAGE_KEY); const cs = createExamStore(mem3, CHEMISTRY_STORAGE_KEY); ms.save({ version: 1, answers: { math: 'A' }, submitted: true }); ps.save({ version: 1, answers: { phys: 'B' }, submitted: false }); cs.save({ version: 1, answers: { chem: 'C' }, submitted: true }); return ms.load().answers.math === 'A' && ps.load().answers.phys === 'B' && cs.load().answers.chem === 'C' && cs.load().submitted === true && ps.load().submitted === false && Object.keys(cs.load().answers).length === 1; })());
   assert('M3 物理独立存储键（-WL）不与数学键串写', (() => { const mem2 = memStorage(); const ms = createExamStore(mem2, STORAGE_KEY); const ps = createExamStore(mem2, PHYSICS_STORAGE_KEY); ms.save({ version: 1, answers: { math: 'A' }, submitted: true }); ps.save({ version: 1, answers: { phys: 'B' }, submitted: false }); return ms.load().answers.math === 'A' && ps.load().answers.phys === 'B' && ms.load().submitted === true && ps.load().submitted === false && Object.keys(ps.load().answers).length === 1; })());
 
@@ -319,28 +347,28 @@ async function main() {
 
   copySandbox();
   const build1 = runBuild(SANDBOX);
-  assert('正式源码构建通过（exit 0）且 57 项检查全绿', build1.exit === 0 && build1.checks && Object.keys(build1.checks).length === 57 && Object.values(build1.checks).every(Boolean), build1.stderr || '');
+  assert('正式源码构建通过（exit 0）且 60 项检查全绿', build1.exit === 0 && build1.checks && Object.keys(build1.checks).length === 60 && Object.values(build1.checks).every(Boolean), build1.stderr || '');
   const checkKeys = build1.checks ? Object.keys(build1.checks) : [];
-  assert('内部检查保留原 51 键并增补物理 3 项 + 化学 3 项 = 57 项', checkKeys.length === 57 && ['examPatchCardTwice', 'examPatchData19', 'examPatchRoot', 'examPatchReport', 'examPatchRuntime', 'judgmentGate', 'judgmentRuntime', 'judgmentClosedByDefault', 'physicsJudgmentGate', 'physicsJudgmentRuntime', 'physicsFigureRuntime', 'chemistryJudgmentGate', 'chemistryJudgmentRuntime', 'chemistryFigureRuntime'].every((key) => key in build1.checks));
+  assert('内部检查保留原 51 键并增补物理 3 项 + 化学 3 项 + 生物 3 项 = 60 项', checkKeys.length === 60 && ['examPatchCardTwice', 'examPatchData19', 'examPatchRoot', 'examPatchReport', 'examPatchRuntime', 'judgmentGate', 'judgmentRuntime', 'judgmentClosedByDefault', 'physicsJudgmentGate', 'physicsJudgmentRuntime', 'physicsFigureRuntime', 'chemistryJudgmentGate', 'chemistryJudgmentRuntime', 'chemistryFigureRuntime', 'biologyJudgmentGate', 'biologyJudgmentRuntime', 'biologyFigureRuntime'].every((key) => key in build1.checks));
   const rep1 = build1.report;
-  assert('report.json 新增 examPatch 且版本/字段/哈希完整（数学 19 题原契约 + 物理 15 题第二卷 + 化学 19 题第三卷）', rep1 && rep1.version === 'v5.1' && rep1.schema === 'p209-exam-fusion/v5.1' && rep1.examPatch && rep1.examPatch.ok === true && rep1.examPatch.enabled === true && rep1.examPatch.version === 'v2split-exam-v1.9' && rep1.examPatch.paperCount === 3 && Array.isArray(rep1.examPatch.papers) && rep1.examPatch.papers.map((item) => item.id).join(',') === 'SX,WL,HX' && rep1.examPatch.questionCount === 19 && rep1.examPatch.objectiveCount === 14 && rep1.examPatch.subjectiveCount === 5 && rep1.examPatch.objectiveScore === 73 && rep1.examPatch.subjectiveScore === 77 && rep1.examPatch.totalScore === 150 && rep1.examPatch.methodCardCount === 19 && rep1.examPatch.physics && rep1.examPatch.physics.questionCount === 15 && rep1.examPatch.physics.totalScore === 100 && rep1.examPatch.physics.objectiveScore === 40 && rep1.examPatch.physics.subjectiveScore === 60 && rep1.examPatch.physics.checks === 12 && rep1.examPatch.chemistry && rep1.examPatch.chemistry.questionCount === 19 && rep1.examPatch.chemistry.totalScore === 100 && rep1.examPatch.chemistry.objectiveCount === 15 && rep1.examPatch.chemistry.subjectiveCount === 4 && rep1.examPatch.chemistry.objectiveScore === 45 && rep1.examPatch.chemistry.subjectiveScore === 55 && rep1.examPatch.chemistry.methodCardCount === 19 && rep1.examPatch.chemistry.figureDependentCount === 14 && rep1.examPatch.chemistry.figureImageCount === 19 && rep1.examPatch.chemistry.checks === 16 && rep1.examPatch.chemistry.sourceHashes.questionsSha256 === 'c2e97e7a6b615d76bac2186a79bad8ecc7e381fdc3c4dfb8a5e31759b7ccaef9' && rep1.examPatch.chemistry.sourceHashes.methodSha256 === 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5' && rep1.examPatch.chemistry.sourceHashes.pdfSha256 === 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681' && Object.values(rep1.examPatch.modules).every(Boolean) && rep1.examPatch.sourceHashes && rep1.examPatch.sourceHashes.questionsSha256 === 'a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727' && rep1.examPatch.sourceHashes.sourceHtmlSha256 === 'a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b' && rep1.examPatch.sourceHashes.methodSha256 === '8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3', rep1 && rep1.examPatch);
+  assert('report.json 新增 examPatch 且版本/字段/哈希完整（数学 19 题原契约 + 物理 15 题第二卷 + 化学 19 题第三卷 + 生物 22 题第四卷）', rep1 && rep1.version === 'v5.1' && rep1.schema === 'p209-exam-fusion/v5.1' && rep1.examPatch && rep1.examPatch.ok === true && rep1.examPatch.enabled === true && rep1.examPatch.version === 'v2split-exam-v1.11' && rep1.examPatch.paperCount === 4 && Array.isArray(rep1.examPatch.papers) && rep1.examPatch.papers.map((item) => item.id).join(',') === 'SX,WL,HX,SW' && rep1.examPatch.questionCount === 19 && rep1.examPatch.objectiveCount === 14 && rep1.examPatch.subjectiveCount === 5 && rep1.examPatch.objectiveScore === 73 && rep1.examPatch.subjectiveScore === 77 && rep1.examPatch.totalScore === 150 && rep1.examPatch.methodCardCount === 19 && rep1.examPatch.physics && rep1.examPatch.physics.questionCount === 15 && rep1.examPatch.physics.totalScore === 100 && rep1.examPatch.physics.objectiveScore === 40 && rep1.examPatch.physics.subjectiveScore === 60 && rep1.examPatch.physics.checks === 12 && rep1.examPatch.chemistry && rep1.examPatch.chemistry.questionCount === 19 && rep1.examPatch.chemistry.totalScore === 100 && rep1.examPatch.chemistry.objectiveCount === 15 && rep1.examPatch.chemistry.subjectiveCount === 4 && rep1.examPatch.chemistry.objectiveScore === 45 && rep1.examPatch.chemistry.subjectiveScore === 55 && rep1.examPatch.chemistry.methodCardCount === 19 && rep1.examPatch.chemistry.figureDependentCount === 14 && rep1.examPatch.chemistry.figureImageCount === 19 && rep1.examPatch.chemistry.checks === 16 && rep1.examPatch.chemistry.sourceHashes.questionsSha256 === '430d28c38463a12ad37fa278333971051d774dde8dbf2de2bbdd652e1f7de53e' && rep1.examPatch.chemistry.sourceHashes.methodSha256 === 'fd4b2014dc96c086614c639bda485ef7cb99e01b44fa3891caf2a7878ff061d5' && rep1.examPatch.chemistry.sourceHashes.pdfSha256 === 'e7ec049214094c425d3fafbdbe75b998da7743b0692d441bd437b73cb8118681' && rep1.examPatch.biology && rep1.examPatch.biology.questionCount === 22 && rep1.examPatch.biology.totalScore === 100 && rep1.examPatch.biology.objectiveCount === 18 && rep1.examPatch.biology.subjectiveCount === 4 && rep1.examPatch.biology.objectiveScore === 36 && rep1.examPatch.biology.subjectiveScore === 64 && rep1.examPatch.biology.methodCardCount === 22 && rep1.examPatch.biology.figureDependentCount === 9 && rep1.examPatch.biology.figureImageCount === 12 && rep1.examPatch.biology.checks === 18 && rep1.examPatch.biology.sourceHashes.questionsSha256 === 'b201d32d81cf244542e821cfc10b28d921687c68d2379964c1d9a36640f93b3d' && rep1.examPatch.biology.sourceHashes.methodSha256 === '742fcf1bf12868e355eadc3b58e0fde1061b3d029677b88b20113584a4fb4975' && rep1.examPatch.biology.sourceHashes.pdfSha256 === '1390a3931b05d38a37546f819f1e51b1a7c1b1212dfd7b0faf3ee97cd04d9583' && Object.values(rep1.examPatch.modules).every(Boolean) && rep1.examPatch.sourceHashes && rep1.examPatch.sourceHashes.questionsSha256 === 'a78003864ada0b15850c4594c4eb10b7edfcad9a582ca7c8a68e27ef032b8727' && rep1.examPatch.sourceHashes.sourceHtmlSha256 === 'a2cc2077e5c4f4a03336d8cc12383198c69cf01549bbed04834550f7c39e049b' && rep1.examPatch.sourceHashes.methodSha256 === '8b4a3b04f7becf41c2b1b951b7e8ee712a55adf035d0c65f94a388cf936623e3', rep1 && rep1.examPatch);
   assert('report.json 判断逻辑摘要：19 真题卡 + 4 题型卡 + 10 复合卡 + 19 统一模型卡、v19 与 v26 哈希锁定、状态草案', rep1 && rep1.judgment && rep1.judgment.enabled === true && rep1.judgment.ok === true && rep1.judgment.reason === '' && rep1.judgment.count === 19 && rep1.judgment.typeCount === 4 && rep1.judgment.compositeCount === 10 && rep1.judgment.linkedCompositeQuestions === 10 && rep1.judgment.schema === 'p209/exam-judgment-library/v2.1' && rep1.judgment.version === 'v2.1' && rep1.judgment.reviewStatus === 'draft' && rep1.judgment.modelCount === 19 && rep1.judgment.modelSource && rep1.judgment.modelSource.includes('v26-统一题目模型层') && rep1.judgment.modelSourceSha256 === '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9' && rep1.judgment.modelSchema === 'p209/exam-model-card-layer/v2' && rep1.judgment.modelVersion === 'v2.0-unified-164' && rep1.judgment.modelLayerCount === 164 && rep1.judgment.modelFamilyCount === 86 && rep1.judgment.ids.length === 19 && rep1.judgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && rep1.judgment.source.includes('v19-应试判断逻辑库-v2.1'), rep1 && rep1.judgment);
   assert('report.json 物理判断摘要：15 真题卡 + 4 题型卡 + 7 复合卡（7 题挂复合）+ 15 统一模型卡、物理判断卡与 v26 哈希锁定、状态草案', rep1 && rep1.physicsJudgment && rep1.physicsJudgment.enabled === true && rep1.physicsJudgment.ok === true && rep1.physicsJudgment.reason === '' && rep1.physicsJudgment.count === 15 && rep1.physicsJudgment.typeCount === 4 && rep1.physicsJudgment.compositeCount === 7 && rep1.physicsJudgment.linkedCompositeQuestions === 7 && rep1.physicsJudgment.schema === 'p209-physics-judgment-cards/v1' && rep1.physicsJudgment.version === 'v1.0' && rep1.physicsJudgment.reviewStatus === 'draft' && rep1.physicsJudgment.modelCount === 15 && rep1.physicsJudgment.modelSource && rep1.physicsJudgment.modelSource.includes('v26-统一题目模型层') && rep1.physicsJudgment.modelSourceSha256 === '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9' && rep1.physicsJudgment.modelSchema === 'p209/exam-model-card-layer/v2' && rep1.physicsJudgment.modelVersion === 'v2.0-unified-164' && rep1.physicsJudgment.modelLayerCount === 164 && rep1.physicsJudgment.modelFamilyCount === 86 && rep1.physicsJudgment.ids.length === 15 && rep1.physicsJudgment.sourceSha256 === '15769ed89f457fa0fa703597b0fcfc449e3b0671733beda49443061d05e919f2' && rep1.physicsJudgment.source.includes('物理15题判断卡-v1'), rep1 && rep1.physicsJudgment);
   assert('report.json 化学判断摘要：19 真题卡 + 5 题型卡 + 8 复合卡（8 题挂复合）+ 19 统一模型卡、v19 与 v26 哈希锁定、状态草案', rep1 && rep1.chemistryJudgment && rep1.chemistryJudgment.enabled === true && rep1.chemistryJudgment.ok === true && rep1.chemistryJudgment.reason === '' && rep1.chemistryJudgment.count === 19 && rep1.chemistryJudgment.typeCount === 5 && rep1.chemistryJudgment.compositeCount === 8 && rep1.chemistryJudgment.linkedCompositeQuestions === 8 && rep1.chemistryJudgment.schema === 'p209/exam-judgment-library/v2.1' && rep1.chemistryJudgment.version === 'v2.1' && rep1.chemistryJudgment.reviewStatus === 'draft' && rep1.chemistryJudgment.modelCount === 19 && rep1.chemistryJudgment.modelSource && rep1.chemistryJudgment.modelSource.includes('v26-统一题目模型层') && rep1.chemistryJudgment.modelSourceSha256 === '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9' && rep1.chemistryJudgment.modelSchema === 'p209/exam-model-card-layer/v2' && rep1.chemistryJudgment.modelVersion === 'v2.0-unified-164' && rep1.chemistryJudgment.modelLayerCount === 164 && rep1.chemistryJudgment.modelFamilyCount === 86 && rep1.chemistryJudgment.ids.length === 19 && rep1.chemistryJudgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && rep1.chemistryJudgment.source.includes('v19-应试判断逻辑库-v2.1'), rep1 && rep1.chemistryJudgment);
-  const unifiedLayer = JSON.parse(fs.readFileSync(path.join(WORKSPACE, '盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json'), 'utf8'));
-  assert('v26 统一题目模型层：164 卡 / 86 族 / 六科 / 20 条括号修复 / 130 条族错链已归一 / 全 draft', unifiedLayer.schema === 'p209/exam-model-card-layer/v2' && unifiedLayer.version === 'v2.0-unified-164' && unifiedLayer.modelCards.length === 164 && unifiedLayer.families.length === 86 && unifiedLayer.modelCards.every((card) => card.reviewStatus === 'draft') && unifiedLayer.repairs.length === 20 && unifiedLayer.stats.subjectStats.map((row) => row.subjectCode + ':' + row.count).join(',') === 'SX:19,WL:15,HX:19,SW:22,YW:22,YY:67' && unifiedLayer.modelCards.every((card) => unifiedLayer.families.some((family) => family.id === card.familyId && family.cardIds.includes(card.id) && family.name === card.familyName)), unifiedLayer.stats);
+  assert('report.json 生物判断摘要：22 真题卡 + 3 题型卡 + 14 复合卡（14 题挂复合）+ 22 统一模型卡、v19 与 v26 哈希锁定、状态草案', rep1 && rep1.biologyJudgment && rep1.biologyJudgment.enabled === true && rep1.biologyJudgment.ok === true && rep1.biologyJudgment.reason === '' && rep1.biologyJudgment.count === 22 && rep1.biologyJudgment.typeCount === 3 && rep1.biologyJudgment.compositeCount === 14 && rep1.biologyJudgment.linkedCompositeQuestions === 14 && rep1.biologyJudgment.schema === 'p209/exam-judgment-library/v2.1' && rep1.biologyJudgment.version === 'v2.1' && rep1.biologyJudgment.reviewStatus === 'draft' && rep1.biologyJudgment.modelCount === 22 && rep1.biologyJudgment.modelSource && rep1.biologyJudgment.modelSource.includes('v26-统一题目模型层') && rep1.biologyJudgment.modelSourceSha256 === '2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9' && rep1.biologyJudgment.modelSchema === 'p209/exam-model-card-layer/v2' && rep1.biologyJudgment.modelVersion === 'v2.0-unified-164' && rep1.biologyJudgment.modelLayerCount === 164 && rep1.biologyJudgment.modelFamilyCount === 86 && rep1.biologyJudgment.ids.length === 22 && rep1.biologyJudgment.ids[0] === 'GK2026-SW-01' && rep1.biologyJudgment.ids[21] === 'GK2026-SW-22' && rep1.biologyJudgment.sourceSha256 === '75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783' && rep1.biologyJudgment.source.includes('v19-应试判断逻辑库-v2.1'), rep1 && rep1.biologyJudgment);
+  const unifiedLayer = JSON.parse(fs.readFileSync(path.join(WORKSPACE, '盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json'), 'utf8'));  assert('v26 统一题目模型层：164 卡 / 86 族 / 六科 / 20 条括号修复 / 130 条族错链已归一 / 全 draft', unifiedLayer.schema === 'p209/exam-model-card-layer/v2' && unifiedLayer.version === 'v2.0-unified-164' && unifiedLayer.modelCards.length === 164 && unifiedLayer.families.length === 86 && unifiedLayer.modelCards.every((card) => card.reviewStatus === 'draft') && unifiedLayer.repairs.length === 20 && unifiedLayer.stats.subjectStats.map((row) => row.subjectCode + ':' + row.count).join(',') === 'SX:19,WL:15,HX:19,SW:22,YW:22,YY:67' && unifiedLayer.modelCards.every((card) => unifiedLayer.families.some((family) => family.id === card.familyId && family.cardIds.includes(card.id) && family.name === card.familyName)), unifiedLayer.stats);
   const html1 = build1.html;
   assert('总览与今日各注入 1 张同源应试卡（2 卡 / 5 区 tab 未增）', (html1.match(/class="p2-ovcard p2-exam-card"/g) || []).length === 2 && html1.includes('id="p2-ov-exam-slot"') && html1.includes('id="p2-today-exam-slot"') && (html1.match(/id="p2-ztab-/g) || []).length === 5);
   assert('应试样式只在 head 注入一份，不再出现第二套 style#p2ex-style', !html1.includes('<style id="p2ex-style">') && html1.split('</head>')[0].includes('.p2ex-mask{position:fixed') && html1.split('</head>')[0].includes('.p2ex-dialog{width:min(980px,100%)') && (html1.match(/\.p2ex-mask\{position:fixed/g) || []).length === 1);
-  assert('应试卡文案由 pack 动态生成：数学/物理/化学三卷、静态回退倒计时与动态倒计时脚本、不写死最小补丁', html1.includes('data-exam-countdown="2027-01-25"') && html1.includes('距 2027-01-25 · 26 天（基准 2026-12-30）') && html1.includes('function updateExamCountdown') && html1.includes('限时 120:00') && html1.includes('限时 75:00') && html1.includes('19 题 / 150 分') && html1.includes('15 题 / 100 分') && html1.includes('化学 19 题 / 100 分') && html1.includes('data-exam-open="WL"') && html1.includes('data-exam-status="WL"') && html1.includes('p2-exam-root-WL') && html1.includes('data-exam-open="HX"') && html1.includes('data-exam-status="HX"') && html1.includes('p2-exam-root-HX') && !html1.includes('最小补丁') && html1.includes('v2split-exam-v1.9') && !html1.includes('v2split-patch-v1.3') && html1.includes('规则草案 · 未审定'));
-  assert('公式预渲染仍离线自包含：无 http(s) / fetch / XHR，MathML 已静默嵌入，物理 12 张 + 化学 19 张原图内嵌 dataURI', !/https?:\/\//.test(html1) && !/\bfetch\s*\(/.test(html1) && !/XMLHttpRequest/.test(html1) && html1.includes('p2ex-math') && html1.includes('p2ex-method') && (html1.match(/data:image\/jpeg;base64,/g) || []).length === 31 && html1.includes('图依赖 · 官方原卷图') && html1.includes('p2ex-figcap') && html1.includes('实验表格（A—D 四项）') && html1.includes('图 2（反应历程能量变化）'));
+  assert('应试卡文案由 pack 动态生成：数学/物理/化学/生物四卷、静态回退倒计时与动态倒计时脚本、不写死最小补丁', html1.includes('data-exam-countdown="2027-01-25"') && html1.includes('距 2027-01-25 · 26 天（基准 2026-12-30）') && html1.includes('function updateExamCountdown') && html1.includes('限时 120:00') && html1.includes('限时 75:00') && html1.includes('19 题 / 150 分') && html1.includes('15 题 / 100 分') && html1.includes('化学 19 题 / 100 分') && html1.includes('生物 22 题 / 100 分') && html1.includes('data-exam-open="WL"') && html1.includes('data-exam-status="WL"') && html1.includes('p2-exam-root-WL') && html1.includes('data-exam-open="HX"') && html1.includes('data-exam-status="HX"') && html1.includes('p2-exam-root-HX') && html1.includes('data-exam-open="SW"') && html1.includes('data-exam-status="SW"') && html1.includes('p2-exam-root-SW') && !html1.includes('最小补丁') && html1.includes('v2split-exam-v1.11') && !html1.includes('v2split-patch-v1.3') && html1.includes('规则草案 · 未审定'));
+  assert('公式预渲染仍离线自包含：无 http(s) / fetch / XHR，MathML 已静默嵌入，物理 12 张 + 化学 19 张 + 生物 12 张原图内嵌 dataURI', !/https?:\/\//.test(html1) && !/\bfetch\s*\(/.test(html1) && !/XMLHttpRequest/.test(html1) && html1.includes('p2ex-math') && html1.includes('p2ex-method') && (html1.match(/data:image\/jpeg;base64,/g) || []).length === 43 && html1.includes('图依赖 · 官方原卷图') && html1.includes('p2ex-figcap') && html1.includes('实验表格（A—D 四项）') && html1.includes('图 2（反应历程能量变化）') && html1.includes('酶活性实验数据表') && html1.includes('图 1 sgRNA 与靶 DNA 配对'));
   const sha1 = sha256File(path.join(SANDBOX, 'index.html'));
   const build2 = runBuild(SANDBOX);
   const sha2 = sha256File(path.join(SANDBOX, 'index.html'));
   assert('构建确定性：连续两次构建 index.html 同哈希', build2.exit === 0 && sha1 === sha2, { sha1, sha2 });
   assert('正式 index.html 与正式源码重建结果一致', sha1 === sha256File(path.join(HERE, 'index.html')));
   const formalReport = JSON.parse(fs.readFileSync(path.join(HERE, 'report.json'), 'utf8'));
-  assert('正式 report.json 的 examPatch 与源码一致（v1.9 三卷）', formalReport.examPatch && formalReport.examPatch.ok === true && formalReport.examPatch.version === 'v2split-exam-v1.9' && formalReport.examPatch.questionCount === 19 && formalReport.examPatch.paperCount === 3 && formalReport.examPatch.physics && formalReport.examPatch.physics.questionCount === 15 && formalReport.examPatch.chemistry && formalReport.examPatch.chemistry.questionCount === 19);
+  assert('正式 report.json 的 examPatch 与源码一致（v1.10 四卷）', formalReport.examPatch && formalReport.examPatch.ok === true && formalReport.examPatch.version === 'v2split-exam-v1.11' && formalReport.examPatch.questionCount === 19 && formalReport.examPatch.paperCount === 4 && formalReport.examPatch.physics && formalReport.examPatch.physics.questionCount === 15 && formalReport.examPatch.chemistry && formalReport.examPatch.chemistry.questionCount === 19 && formalReport.examPatch.biology && formalReport.examPatch.biology.questionCount === 22);
 
   const knockouts = [];
   const koMap = [['数据.mjs', 'data'], ['判分.mjs', 'grade'], ['存储.mjs', 'storage'], ['界面.mjs', 'interface']];
@@ -463,7 +491,7 @@ async function main() {
     const indexUrl = pathToFileURL(path.join(SANDBOX, 'index.html')).href;
     await send('Page.navigate', { url: indexUrl });
     await waitFor('document.readyState === "complete" && !!window.__p209ExamPatch', 20000, '页面加载与应试脚本就绪');
-    await evalJS('localStorage.removeItem(' + JSON.stringify(STORAGE_KEY) + '); localStorage.removeItem(' + JSON.stringify(PHYSICS_STORAGE_KEY) + '); localStorage.removeItem(' + JSON.stringify(CHEMISTRY_STORAGE_KEY) + '); true');
+    await evalJS('localStorage.removeItem(' + JSON.stringify(STORAGE_KEY) + '); localStorage.removeItem(' + JSON.stringify(PHYSICS_STORAGE_KEY) + '); localStorage.removeItem(' + JSON.stringify(CHEMISTRY_STORAGE_KEY) + '); localStorage.removeItem(' + JSON.stringify(BIOLOGY_STORAGE_KEY) + '); true');
     await sleep(200);
     await reloadAndWait();
 
@@ -475,6 +503,7 @@ async function main() {
       rootHidden: document.getElementById('p2-exam-root').hidden,
       rootWlHidden: document.getElementById('p2-exam-root-WL').hidden,
       rootHxHidden: document.getElementById('p2-exam-root-HX').hidden,
+      rootSwHidden: document.getElementById('p2-exam-root-SW').hidden,
       version: window.__p209ExamPatch.version,
       papers: window.__p209ExamPatch.papers(),
       active: window.__p209ExamPatch.activePaper(),
@@ -485,12 +514,12 @@ async function main() {
     }))()`);
     assert('运行态：五区 tab 仍为 5 个', initInfo.tabs === 5, initInfo.tabs);
     assert('运行态：总览与今日两处均渲染可用应试卡', initInfo.readyCards === 2 && initInfo.slots === 2);
-    assert('运行态：M4 动态创建数学/物理/化学三 root 且初始隐藏，默认活动卷为数学', initInfo.rootExists === true && initInfo.rootHidden === true && initInfo.rootWlHidden === true && initInfo.rootHxHidden === true && initInfo.active === 'SX');
-    assert('运行态：应试 API 版本与 pack 摘要正确（v1.9 / 数学 757 公式）', initInfo.version === 'v2split-exam-v1.9' && initInfo.pack.questionCount === 19 && initInfo.pack.objectiveScore === 73 && initInfo.pack.subjectiveScore === 77 && initInfo.pack.totalScore === 150 && initInfo.pack.formulaCount === 757 && initInfo.pack.formulaMissing === 0 && initInfo.pack.methodCardCount === 19, initInfo.pack);
-    assert('运行态：多卷门面列出数学 19 题 + 物理 15 题 + 化学 19 题三套试卷', Array.isArray(initInfo.papers) && initInfo.papers.length === 3 && initInfo.papers[0].id === 'SX' && initInfo.papers[0].questionCount === 19 && initInfo.papers[0].totalScore === 150 && initInfo.papers[1].id === 'WL' && initInfo.papers[1].questionCount === 15 && initInfo.papers[1].totalScore === 100 && initInfo.papers[1].pack.timeLimitSeconds === 4500 && initInfo.papers[2].id === 'HX' && initInfo.papers[2].questionCount === 19 && initInfo.papers[2].totalScore === 100 && initInfo.papers[2].pack.timeLimitSeconds === 4500 && initInfo.papers[2].judgment.count === 19 && initInfo.papers[2].judgment.typeCount === 5 && initInfo.papers[2].judgment.compositeCount === 8 && initInfo.papers[2].judgment.modelCount === 19, initInfo.papers);
+    assert('运行态：M4 动态创建数学/物理/化学/生物四 root 且初始隐藏，默认活动卷为数学', initInfo.rootExists === true && initInfo.rootHidden === true && initInfo.rootWlHidden === true && initInfo.rootHxHidden === true && initInfo.rootSwHidden === true && initInfo.active === 'SX');
+    assert('运行态：应试 API 版本与 pack 摘要正确（v1.10 / 数学 757 公式）', initInfo.version === 'v2split-exam-v1.11' && initInfo.pack.questionCount === 19 && initInfo.pack.objectiveScore === 73 && initInfo.pack.subjectiveScore === 77 && initInfo.pack.totalScore === 150 && initInfo.pack.formulaCount === 757 && initInfo.pack.formulaMissing === 0 && initInfo.pack.methodCardCount === 19, initInfo.pack);
+    assert('运行态：多卷门面列出数学 19 + 物理 15 + 化学 19 + 生物 22 四套试卷', Array.isArray(initInfo.papers) && initInfo.papers.length === 4 && initInfo.papers[0].id === 'SX' && initInfo.papers[0].questionCount === 19 && initInfo.papers[0].totalScore === 150 && initInfo.papers[1].id === 'WL' && initInfo.papers[1].questionCount === 15 && initInfo.papers[1].totalScore === 100 && initInfo.papers[1].pack.timeLimitSeconds === 4500 && initInfo.papers[2].id === 'HX' && initInfo.papers[2].questionCount === 19 && initInfo.papers[2].totalScore === 100 && initInfo.papers[2].pack.timeLimitSeconds === 4500 && initInfo.papers[2].judgment.count === 19 && initInfo.papers[2].judgment.typeCount === 5 && initInfo.papers[2].judgment.compositeCount === 8 && initInfo.papers[2].judgment.modelCount === 19 && initInfo.papers[3].id === 'SW' && initInfo.papers[3].questionCount === 22 && initInfo.papers[3].totalScore === 100 && initInfo.papers[3].pack.timeLimitSeconds === 4500 && initInfo.papers[3].judgment.count === 22 && initInfo.papers[3].judgment.typeCount === 3 && initInfo.papers[3].judgment.compositeCount === 14 && initInfo.papers[3].judgment.modelCount === 22, initInfo.papers);
     assert('运行态：判断逻辑 API 挂载 19 真题卡 + 4 题型卡 + 10 复合卡 + 19 题目模型卡', initInfo.judgment.count === 19 && initInfo.judgment.ids.length === 19 && initInfo.judgment.ids[0] === 'GK2026-SX-01' && initInfo.judgment.ids[18] === 'GK2026-SX-19' && initInfo.judgment.typeCount === 4 && initInfo.judgment.compositeCount === 10 && initInfo.judgment.modelCount === 19, initInfo.judgment);
     assert('运行态：初始无本机存储记录', initInfo.state.submitted === false && initInfo.state.review.status === 'idle');
-    assert('运行态：卡片文案动态显示三卷题量、数学 120:00 / 物理与化学 75:00 限时', initInfo.cardText.includes('120:00') && initInfo.cardText.includes('75:00') && initInfo.cardText.includes('19 题') && initInfo.cardText.includes('15 题') && initInfo.cardText.includes('化学 19 题'), initInfo.cardText);
+    assert('运行态：卡片文案动态显示四卷题量、数学 120:00 / 物理化学与生物 75:00 限时', initInfo.cardText.includes('120:00') && initInfo.cardText.includes('75:00') && initInfo.cardText.includes('19 题') && initInfo.cardText.includes('15 题') && initInfo.cardText.includes('化学 19 题') && initInfo.cardText.includes('生物 22 题'), initInfo.cardText);
     const nowLocal = new Date();
     const daysToExam = Math.round((Date.UTC(2027, 0, 25) - Date.UTC(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate())) / 86400000);
     const countdownInfo = await evalJS(`(() => { const els = Array.from(document.querySelectorAll('[data-exam-countdown]')); return { count: els.length, texts: els.map((el) => el.textContent) }; })()`);
@@ -1197,6 +1226,209 @@ async function main() {
     await waitFor('window.__p209ExamPatch.activePaper() === "HX" && window.__p209ExamPatch.state().review.status === "passed"', 8000, '化学回炉通过');
     const chPass = await evalJS(`(() => { const st = window.__p209ExamPatch.state(); const r = window.__p209ExamPatch.result(); return { status: st.review.status, attempts: st.review.attempts, nextDue: st.review.nextDue, auto: r.autoScore, wrongIds: st.review.wrongIds.length, hxCards: Array.from(document.querySelectorAll('[data-exam-status="HX"]')).map((el) => el.textContent), sxCards: Array.from(document.querySelectorAll('[data-exam-status="SX"]')).map((el) => el.textContent), wlCards: Array.from(document.querySelectorAll('[data-exam-status="WL"]')).map((el) => el.textContent), body: document.getElementById('p2ex-body').textContent }; })()`);
     assert('化学回炉订正通过：下次按化学包日期、原 39 分不变、三卷状态互不串写', chPass.status === 'passed' && chPass.attempts === 1 && chPass.nextDue === chemistryPack.reviewNextDueAfterPass && chPass.auto === 39 && chPass.wrongIds === 0 && chPass.body.includes('回炉已通过') && chPass.hxCards.every((text) => text.includes('已通过回炉') && text.includes(chemistryPack.reviewNextDueAfterPass)) && chPass.sxCards.every((text) => text.includes('已通过回炉') && text.includes('2027-01-02')) && chPass.wlCards.every((text) => text.includes('已通过回炉') && text.includes('2027-01-03')), chPass);
+    await evalJS('localStorage.removeItem(' + JSON.stringify(BIOLOGY_STORAGE_KEY) + '); true');
+    await reloadAndWait();
+    const beforeBio = await evalJS(`(() => ({
+      active: window.__p209ExamPatch.activePaper(),
+      swCards: Array.from(document.querySelectorAll('[data-exam-status="SW"]')).map((el) => el.textContent),
+      swRootExists: !!document.getElementById('p2-exam-root-SW'),
+      swHidden: document.getElementById('p2-exam-root-SW').hidden,
+      sxCards: Array.from(document.querySelectorAll('[data-exam-status="SX"]')).map((el) => el.textContent),
+      wlCards: Array.from(document.querySelectorAll('[data-exam-status="WL"]')).map((el) => el.textContent),
+      hxCards: Array.from(document.querySelectorAll('[data-exam-status="HX"]')).map((el) => el.textContent)
+    }))()`);
+    assert('生物卷初始独立：默认仍回数学，生物两张卡显示未诊断且生物 root 隐藏，三卷状态不被改写', beforeBio.active === 'SX' && beforeBio.swRootExists === true && beforeBio.swHidden === true && beforeBio.swCards.length === 2 && beforeBio.swCards.every((text) => text.includes('尚未诊断') && text.includes('生物 22 题')) && beforeBio.sxCards.every((text) => text.includes('已通过回炉') && text.includes('2027-01-02')) && beforeBio.wlCards.every((text) => text.includes('已通过回炉') && text.includes('2027-01-03')) && beforeBio.hxCards.every((text) => text.includes('已通过回炉') && text.includes(chemistryPack.reviewNextDueAfterPass)), beforeBio);
+
+    await click('#p2-ov-exam-slot [data-exam-open="SW"]');
+    await waitFor('!document.getElementById("p2-exam-root-SW").hidden && document.querySelectorAll("#p2-exam-root-SW .p2ex-q").length === 22', 8000, '生物整卷弹层打开');
+    const bioExamInfo = await evalJS(`(() => {
+      const root = document.getElementById('p2-exam-root-SW');
+      const pack = window.__p209ExamPatch.pack();
+      const j = window.__p209ExamPatch.judgment();
+      const mathRaw = JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)}) || 'null');
+      const wlRaw = JSON.parse(localStorage.getItem(${JSON.stringify(PHYSICS_STORAGE_KEY)}) || 'null');
+      const hxRaw = JSON.parse(localStorage.getItem(${JSON.stringify(CHEMISTRY_STORAGE_KEY)}) || 'null');
+      return {
+        active: window.__p209ExamPatch.activePaper(),
+        q: root.querySelectorAll('.p2ex-q').length,
+        single: root.querySelectorAll('.p2ex-q[data-mode="single-exact"]').length,
+        multi: root.querySelectorAll('.p2ex-q[data-mode="multi-partial-v1"]').length,
+        fill: root.querySelectorAll('.p2ex-q[data-mode="fill-normalized"]').length,
+        self: root.querySelectorAll('.p2ex-q[data-mode="self-eval"]').length,
+        timerText: root.querySelector('#p2ex-timer') ? root.querySelector('#p2ex-timer').textContent : '',
+        timer: window.__p209ExamPatch.timer(),
+        pack: { questionCount: pack.questionCount, totalScore: pack.totalScore, objectiveCount: pack.objectiveCount, objectiveScore: pack.objectiveScore, subjectiveCount: pack.subjectiveCount, subjectiveScore: pack.subjectiveScore, timeLimitSeconds: pack.timeLimitSeconds, formulaCount: pack.formulaCount, formulaMissing: pack.formulaMissing, methodCardCount: pack.methodCardCount, paperId: pack.paperId, storageKey: pack.storageKey },
+        judgment: { count: j.count, typeCount: j.typeCount, compositeCount: j.compositeCount, linkedCompositeQuestions: j.linkedCompositeQuestions, modelCount: j.modelCount, reviewStatus: j.reviewStatus, ids: j.ids },
+        answersShownBeforeSubmit: root.querySelectorAll('.p2ex-answer').length,
+        judgmentCardsBeforeSubmit: root.querySelectorAll('.p2ex-judgment').length,
+        figures: root.querySelectorAll('.p2ex-figure').length,
+        imgs: root.querySelectorAll('.p2ex-figure-img').length,
+        imgsDataUri: Array.from(root.querySelectorAll('.p2ex-figure-img')).filter((el) => el.getAttribute('src').startsWith('data:image/jpeg;base64,')).length,
+        figcaps: root.querySelectorAll('.p2ex-figcap').length,
+        figureCounts: Array.from({ length: 22 }, (_, i) => root.querySelectorAll('.p2ex-q[data-qid="GK2026-SW-' + String(i + 1).padStart(2, '0') + '"] .p2ex-figure-img').length).join(','),
+        captions: Array.from(root.querySelectorAll('.p2ex-figcap')).map((el) => el.textContent),
+        title: root.querySelector('#p2ex-title') ? root.querySelector('#p2ex-title').textContent : '',
+        slotSw: Array.from(document.querySelectorAll('[data-exam-status="SW"]')).map((el) => el.textContent),
+        mathPassed: mathRaw && mathRaw.submitted === true && mathRaw.review && mathRaw.review.status === 'passed' && mathRaw.review.nextDue === '2027-01-02',
+        wlPassed: wlRaw && wlRaw.submitted === true && wlRaw.review && wlRaw.review.status === 'passed' && wlRaw.review.nextDue === '2027-01-03',
+        hxPassed: hxRaw && hxRaw.submitted === true && hxRaw.review && hxRaw.review.status === 'passed' && hxRaw.review.nextDue === ${JSON.stringify(chemistryPack.reviewNextDueAfterPass)}
+      };
+    })()`);
+    assert('一键进入生物 22 题整卷：18 单选 / 4 自评 / 0 多选 / 0 填空，活动卷切到 SW', bioExamInfo.active === 'SW' && bioExamInfo.q === 22 && bioExamInfo.single === 18 && bioExamInfo.multi === 0 && bioExamInfo.fill === 0 && bioExamInfo.self === 4 && bioExamInfo.title.includes('生物 22 题整卷'), bioExamInfo);
+    assert('生物包展示契约：22 题 / 100 分 / 客观 36 / 主观 64 / 75 分钟 / 22 张方法卡 / 独立 -SW 键', bioExamInfo.pack.questionCount === 22 && bioExamInfo.pack.totalScore === 100 && bioExamInfo.pack.objectiveCount === 18 && bioExamInfo.pack.objectiveScore === 36 && bioExamInfo.pack.subjectiveCount === 4 && bioExamInfo.pack.subjectiveScore === 64 && bioExamInfo.pack.timeLimitSeconds === 4500 && bioExamInfo.pack.methodCardCount === 22 && bioExamInfo.pack.paperId === 'SW' && bioExamInfo.pack.storageKey === BIOLOGY_STORAGE_KEY && bioExamInfo.pack.formulaMissing === 0, bioExamInfo.pack);
+    assert('生物作答页 9 题图依赖 / 12 张原卷图全部内嵌渲染，Q7/Q15/Q17 表格图与 Q19 三图、Q22 两图齐全', bioExamInfo.figures === 9 && bioExamInfo.imgs === 12 && bioExamInfo.imgsDataUri === 12 && bioExamInfo.figcaps === 12 && bioExamInfo.figureCounts === '0,0,0,0,0,0,1,0,0,1,0,0,0,1,1,0,1,1,3,0,1,2', bioExamInfo.figureCounts);
+    assert('生物题注齐全：表格数据表、芒萁柱图含图注、sgRNA 配对图，且无「见图」残留', bioExamInfo.captions.every((text) => !text.includes('见图') && text.includes('原卷图')) && bioExamInfo.captions.some((text) => text.includes('酶活性实验数据表')) && bioExamInfo.captions.some((text) => text.includes('芒萁光合特性双柱图（含图注）')) && bioExamInfo.captions.some((text) => text.includes('图 1 sgRNA 与靶 DNA 配对')), bioExamInfo.captions);
+    assert('生物判断 API 挂载 22 真题卡 + 3 题型卡 + 14 复合卡（14 题挂复合）+ 22 题目模型卡、全草案', bioExamInfo.judgment.count === 22 && bioExamInfo.judgment.typeCount === 3 && bioExamInfo.judgment.compositeCount === 14 && bioExamInfo.judgment.linkedCompositeQuestions === 14 && bioExamInfo.judgment.modelCount === 22 && bioExamInfo.judgment.reviewStatus === 'draft' && bioExamInfo.judgment.ids.length === 22 && bioExamInfo.judgment.ids[0] === 'GK2026-SW-01' && bioExamInfo.judgment.ids[21] === 'GK2026-SW-22', bioExamInfo.judgment);
+    assert('生物首次打开启动 75:00 倒计时，作答前不泄露答案/判断卡，数学/物理/化学存储不被改写', bioExamInfo.timer.startedAt > 0 && bioExamInfo.timer.remainingSeconds >= 4480 && bioExamInfo.timer.remainingSeconds <= 4500 && /^剩余 (75:00|74:\d\d)$/.test(bioExamInfo.timerText) && bioExamInfo.answersShownBeforeSubmit === 0 && bioExamInfo.judgmentCardsBeforeSubmit === 0 && bioExamInfo.slotSw.every((text) => text.includes('尚未诊断') || text.includes('进行中') || text.includes('答题中')) && bioExamInfo.mathPassed === true && bioExamInfo.wlPassed === true && bioExamInfo.hxPassed === true, { timerText: bioExamInfo.timerText, timer: bioExamInfo.timer, slotSw: bioExamInfo.slotSw });
+    await screenshot('16-biology-exam.png');
+
+    const swWrong = biologyPack.questions[0].answer === 'A' ? 'B' : 'A';
+    const swAnswers = {};
+    for (const q of biologyPack.questions) {
+      if (q.scoringMode === 'self-eval') swAnswers[q.id] = '自评：第' + q.n + '题写出关键步骤与结果要点。';
+      else if (q.id === 'GK2026-SW-01') swAnswers[q.id] = swWrong;
+      else if (q.id === 'GK2026-SW-18') swAnswers[q.id] = '';
+      else swAnswers[q.id] = q.answer;
+    }
+    await setInputs(swAnswers, 'p2-exam-root-SW');
+    const swDraftInfo = await evalJS(`(() => {
+      const st = window.__p209ExamPatch.state();
+      const raw = JSON.parse(localStorage.getItem(${JSON.stringify(BIOLOGY_STORAGE_KEY)}) || 'null');
+      const mathRaw = JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)}) || 'null');
+      const wlRaw = JSON.parse(localStorage.getItem(${JSON.stringify(PHYSICS_STORAGE_KEY)}) || 'null');
+      const hxRaw = JSON.parse(localStorage.getItem(${JSON.stringify(CHEMISTRY_STORAGE_KEY)}) || 'null');
+      return {
+        submitted: st.submitted,
+        q1: st.answers['GK2026-SW-01'],
+        q18: st.answers['GK2026-SW-18'],
+        q19: st.answers['GK2026-SW-19'],
+        storedQ1: raw && raw.answers ? raw.answers['GK2026-SW-01'] : null,
+        storedQ19: raw && raw.answers ? raw.answers['GK2026-SW-19'] : null,
+        mathPassed: mathRaw && mathRaw.review && mathRaw.review.status === 'passed' && mathRaw.review.nextDue === '2027-01-02',
+        wlPassed: wlRaw && wlRaw.review && wlRaw.review.status === 'passed' && wlRaw.review.nextDue === '2027-01-03',
+        hxPassed: hxRaw && hxRaw.review && hxRaw.review.status === 'passed' && hxRaw.review.nextDue === ${JSON.stringify(chemistryPack.reviewNextDueAfterPass)}
+      };
+    })()`);
+    assert('生物作答自动保存到独立 -SW 键，数学/物理/化学键原样不被串写', swDraftInfo.submitted === false && swDraftInfo.q1 === swWrong && !swDraftInfo.q18 && swDraftInfo.q19.includes('第19题') && swDraftInfo.storedQ1 === swWrong && swDraftInfo.storedQ19 === swDraftInfo.q19 && swDraftInfo.mathPassed === true && swDraftInfo.wlPassed === true && swDraftInfo.hxPassed === true, swDraftInfo);
+
+    await click('#p2-exam-root-SW #p2ex-submit');
+    await waitFor('!!document.querySelector("#p2-exam-root-SW #p2ex-result-summary")', 8000, '生物判分结果出现');
+    const swResult = await evalJS(`(() => {
+      const root = document.getElementById('p2-exam-root-SW');
+      const st = window.__p209ExamPatch.state();
+      const r = window.__p209ExamPatch.result();
+      return {
+        auto: r.autoScore,
+        max: r.objectiveMax,
+        correct: r.correctCount,
+        objectiveCount: r.objectiveCount,
+        wrong: r.wrongIds.length,
+        partial: r.partialIds.length,
+        blank: r.blankIds.length,
+        review: r.reviewIds.length,
+        subjectiveMax: r.subjectiveMax,
+        submitted: st.submitted,
+        reviewStatus: st.review.status,
+        reviewWrong: st.review.wrongIds.length,
+        summary: root.querySelector('#p2ex-result-summary') ? root.querySelector('#p2ex-result-summary').textContent : '',
+        answersShown: root.querySelectorAll('.p2ex-answer').length,
+        editableInputs: root.querySelectorAll('[data-input-qid]').length,
+        editableTexts: root.querySelectorAll('.p2ex-fill, .p2ex-text').length,
+        rubricBoxes: root.querySelectorAll('.p2ex-rubric-box').length,
+        selfScores: root.querySelectorAll('[data-selfscore]').length,
+        methodCards: root.querySelectorAll('.p2ex-method').length,
+        figures: root.querySelectorAll('.p2ex-figure').length,
+        imgs: root.querySelectorAll('.p2ex-figure-img').length,
+        figcaps: root.querySelectorAll('.p2ex-figcap').length,
+        judgmentCards: root.querySelectorAll('.p2ex-judgment').length,
+        judgmentOpen: root.querySelectorAll('.p2ex-judgment[open]').length,
+        judgmentDraft: root.querySelectorAll('.p2ex-judgment[data-judgment-status="draft"]').length,
+        judgmentModels: root.querySelectorAll('.p2ex-jmodel').length,
+        judgmentTypes: root.querySelectorAll('.p2ex-judgment-type').length,
+        judgmentCompositeSections: root.querySelectorAll('.p2ex-judgment-comp').length,
+        judgmentCompositeCards: root.querySelectorAll('.p2ex-jcomp').length,
+        judgmentSingleNotes: root.querySelectorAll('.p2ex-judgment-single').length,
+        timerShown: !!root.querySelector('#p2ex-timer'),
+        stored: !!localStorage.getItem(${JSON.stringify(BIOLOGY_STORAGE_KEY)})
+      };
+    })()`);
+    assert('生物交卷判分：客观 32/36、全对 16/18、错 1（Q1）+ 未答 1（Q18）、回炉 2 题', swResult.auto === 32 && swResult.max === 36 && swResult.correct === 16 && swResult.objectiveCount === 18 && swResult.wrong === 1 && swResult.partial === 0 && swResult.blank === 1 && swResult.review === 2 && swResult.subjectiveMax === 64, swResult);
+    assert('生物交卷后状态进入 due、落盘独立键、倒计时停止，结果页摘要按生物口径显示', swResult.submitted === true && swResult.reviewStatus === 'due' && swResult.reviewWrong === 2 && swResult.stored === true && swResult.timerShown === false && swResult.summary.includes('客观得分 32 / 36') && swResult.summary.includes('全对 16 / 18') && swResult.summary.includes('错题 1 · 部分 0 · 未答 1') && swResult.summary.includes('主观 4 题只自评（满分 64）'), swResult.summary);
+    assert('生物结果页 22 题解析 + 18 条自评细则 + 4 个自评框 + 22 张方法卡，不再有输入框', swResult.answersShown === 22 && swResult.editableInputs === 0 && swResult.editableTexts === 0 && swResult.rubricBoxes === 18 && swResult.selfScores === 4 && swResult.methodCards === 22, { answersShown: swResult.answersShown, rubricBoxes: swResult.rubricBoxes, selfScores: swResult.selfScores, methodCards: swResult.methodCards });
+    assert('生物结果页保留 9 题 12 张原卷图与 12 条图名题注', swResult.figures === 9 && swResult.imgs === 12 && swResult.figcaps === 12, { figures: swResult.figures, imgs: swResult.imgs, figcaps: swResult.figcaps });
+    assert('生物结果页 22 题均挂四层判断卡：默认折叠、全草案标注、22 模型 + 22 题型段 + 14 复合段 + 8 单点提示', swResult.judgmentCards === 22 && swResult.judgmentOpen === 0 && swResult.judgmentDraft === 22 && swResult.judgmentModels === 22 && swResult.judgmentTypes === 22 && swResult.judgmentCompositeSections === 14 && swResult.judgmentCompositeCards === 14 && swResult.judgmentSingleNotes === 8, swResult);
+    await screenshot('17-biology-result.png');
+
+    const swJudgmentQ4 = await evalJS(`(() => {
+      const root = document.getElementById('p2-exam-root-SW');
+      const el = root.querySelector('.p2ex-judgment[data-judgment-qid="GK2026-SW-04"]');
+      if (!el) return null;
+      el.querySelector('summary').click();
+      el.scrollIntoView({ block: 'center' });
+      const q = el.querySelector('.p2ex-judgment-q');
+      const type = el.querySelector('.p2ex-judgment-type');
+      const model = el.querySelector('.p2ex-jmodel');
+      const comp = el.querySelector('.p2ex-jcomp');
+      const text = el.textContent;
+      return {
+        open: el.open,
+        modelId: model ? model.getAttribute('data-model-card') : '',
+        modelName: model && model.querySelector('b') ? model.querySelector('b').textContent : '',
+        modelLines: model ? model.querySelectorAll('.p2ex-jline').length : 0,
+        modelChainRows: model ? model.querySelectorAll('.p2ex-jchain-row').length : 0,
+        qLines: q ? q.querySelectorAll('.p2ex-jline').length : 0,
+        qChoices: q ? q.querySelectorAll('li').length : 0,
+        qOkChoices: q ? q.querySelectorAll('li.is-ok').length : 0,
+        qNoChoices: q ? q.querySelectorAll('li.is-no').length : 0,
+        qChainRows: q ? q.querySelectorAll('.p2ex-jchain-row').length : 0,
+        typeName: type && type.querySelector('b') ? type.querySelector('b').textContent : '',
+        typeLines: type ? type.querySelectorAll('.p2ex-jline').length : 0,
+        compositeCount: el.getAttribute('data-composite-count'),
+        compId: comp ? comp.getAttribute('data-composite-id') : '',
+        compHead: comp ? comp.querySelector('.p2ex-jcomp-head').textContent : '',
+        compMeta: comp ? comp.querySelector('.p2ex-jcomp-meta').textContent : '',
+        compLines: comp ? comp.querySelectorAll('.p2ex-jline').length : 0,
+        compChainRows: comp ? comp.querySelectorAll('.p2ex-jchain-row').length : 0,
+        draftLabel: text.includes('规则草案 · 未审定')
+      };
+    })()`);
+    assert('展开生物 Q4 四层判断卡：模型 MD-SW-04（光合固碳·选非）+ 真题三句/四工具 + 题型段 + 复合 CP-SW-01（光合作用×生物固碳）', swJudgmentQ4 && swJudgmentQ4.open && swJudgmentQ4.modelId === 'MD-SW-04' && swJudgmentQ4.modelName.includes('光合固碳') && swJudgmentQ4.modelLines === 3 && swJudgmentQ4.modelChainRows === 6 && swJudgmentQ4.qLines === 3 && swJudgmentQ4.qChoices === 4 && swJudgmentQ4.qOkChoices === 1 && swJudgmentQ4.qNoChoices === 3 && swJudgmentQ4.qChainRows >= 4 && swJudgmentQ4.typeName.includes('题型判断') && swJudgmentQ4.typeLines === 3 && swJudgmentQ4.compositeCount === '1' && swJudgmentQ4.compId === 'CP-SW-01' && swJudgmentQ4.compHead.includes('光合作用') && swJudgmentQ4.compHead.includes('生物固碳') && swJudgmentQ4.compMeta.includes('组件：') && swJudgmentQ4.compMeta.includes('接口：') && swJudgmentQ4.compLines === 3 && swJudgmentQ4.compChainRows >= 2 && swJudgmentQ4.draftLabel, swJudgmentQ4);
+    await screenshot('18-biology-judgment-q4.png');
+    const swJudgmentQ1 = await evalJS(`(() => {
+      const root = document.getElementById('p2-exam-root-SW');
+      const el = root.querySelector('.p2ex-judgment[data-judgment-qid="GK2026-SW-01"]');
+      if (!el) return null;
+      const model = el.querySelector('.p2ex-jmodel');
+      const single = el.querySelector('.p2ex-judgment-single');
+      return { modelId: model ? model.getAttribute('data-model-card') : '', compositeCount: el.getAttribute('data-composite-count'), compSections: el.querySelectorAll('.p2ex-judgment-comp').length, typeSections: el.querySelectorAll('.p2ex-judgment-type').length, singleNote: !!single && single.textContent.includes('未挂复合考法卡') };
+    })()`);
+    assert('生物单点题 Q1：模型 MD-SW-01 + 1 题型段 + 0 复合段 + 单点提示', swJudgmentQ1 && swJudgmentQ1.modelId === 'MD-SW-01' && swJudgmentQ1.compositeCount === '0' && swJudgmentQ1.compSections === 0 && swJudgmentQ1.typeSections === 1 && swJudgmentQ1.singleNote === true, swJudgmentQ1);
+
+    await reloadAndWait();
+    const swAfterReload = await evalJS(`(() => {
+      const active = window.__p209ExamPatch.activePaper();
+      const swCards = Array.from(document.querySelectorAll('[data-exam-status="SW"]')).map((el) => el.textContent);
+      const sxCards = Array.from(document.querySelectorAll('[data-exam-status="SX"]')).map((el) => el.textContent);
+      const wlCards = Array.from(document.querySelectorAll('[data-exam-status="WL"]')).map((el) => el.textContent);
+      const hxCards = Array.from(document.querySelectorAll('[data-exam-status="HX"]')).map((el) => el.textContent);
+      const swRaw = JSON.parse(localStorage.getItem(${JSON.stringify(BIOLOGY_STORAGE_KEY)}) || 'null');
+      return { active, swCards, sxCards, wlCards, hxCards, swSubmitted: swRaw && swRaw.submitted, swWrong: swRaw && swRaw.review ? swRaw.review.wrongIds.length : -1 };
+    })()`);
+    assert('刷新后四卷状态各自独立恢复：默认活动数学，生物卡显示已判分/待回炉 2 题，数学/物理/化学日期不串', swAfterReload.active === 'SX' && swAfterReload.swCards.length === 2 && swAfterReload.swCards.every((text) => text.includes('已判分') && text.includes('待回炉 2 题')) && swAfterReload.sxCards.every((text) => text.includes('已通过回炉') && text.includes('2027-01-02')) && swAfterReload.wlCards.every((text) => text.includes('已通过回炉') && text.includes('2027-01-03')) && swAfterReload.hxCards.every((text) => text.includes('已通过回炉') && text.includes(chemistryPack.reviewNextDueAfterPass)) && swAfterReload.swSubmitted === true && swAfterReload.swWrong === 2, swAfterReload);
+    await evalJS('window.__p209ExamPatch.openPaper("SW"); true');
+    await waitFor('!!document.querySelector("#p2-exam-root-SW #p2ex-result-summary")', 8000, '生物刷新后结果页恢复');
+    const swReloadedResult = await evalJS(`(() => { const root = document.getElementById('p2-exam-root-SW'); const r = window.__p209ExamPatch.result(); return { active: window.__p209ExamPatch.activePaper(), auto: r.autoScore, cards: root.querySelectorAll('.p2ex-judgment').length, open: root.querySelectorAll('.p2ex-judgment[open]').length, draft: root.querySelectorAll('.p2ex-judgment[data-judgment-status="draft"]').length, models: root.querySelectorAll('.p2ex-jmodel').length, types: root.querySelectorAll('.p2ex-judgment-type').length, comps: root.querySelectorAll('.p2ex-judgment-comp').length, selfScores: root.querySelectorAll('[data-selfscore]').length, rubricBoxes: root.querySelectorAll('.p2ex-rubric-box').length, reviewBtn: root.querySelector('#p2ex-open-review') ? root.querySelector('#p2ex-open-review').textContent : '' }; })()`);
+    assert('生物刷新恢复结果页：32 分、22 张判断卡默认折叠/草案、22 模型 + 22 题型 + 14 复合、4 自评框 + 18 细则、回炉按钮 2 题', swReloadedResult.active === 'SW' && swReloadedResult.auto === 32 && swReloadedResult.cards === 22 && swReloadedResult.open === 0 && swReloadedResult.draft === 22 && swReloadedResult.models === 22 && swReloadedResult.types === 22 && swReloadedResult.comps === 14 && swReloadedResult.selfScores === 4 && swReloadedResult.rubricBoxes === 18 && swReloadedResult.reviewBtn.includes('回炉错题（2 题）'), swReloadedResult);
+    await click('#p2-exam-root-SW #p2ex-open-review');
+    await waitFor('document.querySelectorAll("#p2-exam-root-SW .p2ex-q").length === 2', 8000, '生物回炉 2 题打开');
+    const swReviewFill = {};
+    swReviewFill['GK2026-SW-01'] = biologyPack.questions[0].answer;
+    swReviewFill['GK2026-SW-18'] = biologyPack.questions[17].answer;
+    await setInputs(swReviewFill, 'p2-exam-root-SW');
+    await click('#p2-exam-root-SW #p2ex-review-submit');
+    await waitFor('window.__p209ExamPatch.activePaper() === "SW" && window.__p209ExamPatch.state().review.status === "passed"', 8000, '生物回炉通过');
+    const swPass = await evalJS(`(() => { const st = window.__p209ExamPatch.state(); const r = window.__p209ExamPatch.result(); return { status: st.review.status, attempts: st.review.attempts, nextDue: st.review.nextDue, auto: r.autoScore, wrongIds: st.review.wrongIds.length, swCards: Array.from(document.querySelectorAll('[data-exam-status="SW"]')).map((el) => el.textContent), sxCards: Array.from(document.querySelectorAll('[data-exam-status="SX"]')).map((el) => el.textContent), wlCards: Array.from(document.querySelectorAll('[data-exam-status="WL"]')).map((el) => el.textContent), hxCards: Array.from(document.querySelectorAll('[data-exam-status="HX"]')).map((el) => el.textContent), body: document.getElementById('p2ex-body').textContent }; })()`);
+    assert('生物回炉订正通过：下次按生物包日期、原 32 分不变、四卷状态互不串写', swPass.status === 'passed' && swPass.attempts === 1 && swPass.nextDue === biologyPack.reviewNextDueAfterPass && swPass.auto === 32 && swPass.wrongIds === 0 && swPass.body.includes('回炉已通过') && swPass.swCards.every((text) => text.includes('已通过回炉') && text.includes(biologyPack.reviewNextDueAfterPass)) && swPass.sxCards.every((text) => text.includes('已通过回炉') && text.includes('2027-01-02')) && swPass.wlCards.every((text) => text.includes('已通过回炉') && text.includes('2027-01-03')) && swPass.hxCards.every((text) => text.includes('已通过回炉') && text.includes(chemistryPack.reviewNextDueAfterPass)), swPass);
     assert('运行态：全程无页面异常', pageErrors.length === 0, pageErrors.slice(0, 3));
     assert('运行态：全程无控制台 error', consoleErrors.length === 0, consoleErrors.slice(0, 3));
   } finally {
@@ -1240,7 +1472,7 @@ async function main() {
     build: { checks: buildFinal.checks, checkCount: Object.keys(buildFinal.checks).length, deterministic: sha1 === sha2, formalIndexMatchesBuild: sha1 === sha256File(path.join(HERE, 'index.html')), judgment: formalReport.judgment, physicsJudgment: formalReport.physicsJudgment, examPatchVersion: formalReport.examPatch.version, paperCount: formalReport.examPatch.paperCount },
     knockouts,
     runtime: {
-      steps: ['初始化', '总览卡', '今日卡', '数学整卷 19 题', '作答自动保存', '刷新恢复并回填控件', '数学作答判分 50/73', '结果页无输入框', '数学四层判断逻辑卡 19+19+10 默认折叠与草案标注', '展开数学 Q1 模型/真题/题型/单点提示', '展开数学 Q3 模型/复合判断', '数学主观自评', '刷新恢复', '数学回炉首轮失败保留草稿', '失败刷新恢复草稿', '数学订正通过', '二次刷新', '数学超时自动交卷', '恢复数学已通过状态', '物理整卷入口 15 题与 75:00', '物理 11 题 12 张原卷图与图注', '物理作答自动保存 -WL 独立键', '物理交卷判分 34/40', '物理结果页 17 自评条与 15 四层判断卡', '展开物理 Q4 模型/真题/题型/复合 CP-WL-01', '物理单点题 Q11 提示', '物理主观自评', '刷新后两卷独立恢复', '物理回炉 2 题订正通过', '物理超时自动交卷', '恢复物理已通过状态'],
+      steps: ['初始化', '总览卡', '今日卡', '数学整卷 19 题', '作答自动保存', '刷新恢复并回填控件', '数学作答判分 50/73', '结果页无输入框', '数学四层判断逻辑卡 19+19+10 默认折叠与草案标注', '展开数学 Q1 模型/真题/题型/单点提示', '展开数学 Q3 模型/复合判断', '数学主观自评', '刷新恢复', '数学回炉首轮失败保留草稿', '失败刷新恢复草稿', '数学订正通过', '二次刷新', '数学超时自动交卷', '恢复数学已通过状态', '物理整卷入口 15 题与 75:00', '物理 11 题 12 张原卷图与图注', '物理作答自动保存 -WL 独立键', '物理交卷判分 34/40', '物理结果页 17 自评条与 15 四层判断卡', '展开物理 Q4 模型/真题/题型/复合 CP-WL-01', '物理单点题 Q11 提示', '物理主观自评', '刷新后两卷独立恢复', '物理回炉 2 题订正通过', '物理超时自动交卷', '恢复物理已通过状态', '化学整卷入口 19 题与 75:00', '化学 14 题 19 张原卷图与表格图清洗', '化学作答自动保存 -HX 独立键', '化学交卷判分 39/45', '化学结果页 23 自评条与 19 四层判断卡', '展开化学 Q5 模型/真题/题型/复合 CP-HX-01', '化学单点题 Q1 提示', '刷新后三卷独立恢复', '化学回炉 2 题订正通过', '生物整卷入口 22 题与 75:00', '生物 9 题 12 张原卷图与图注', '生物作答自动保存 -SW 独立键', '生物交卷判分 34/36', '生物结果页 18 自评条与 22 四层判断卡', '展开生物 Q4 模型/真题/题型/复合 CP-SW-01', '生物单点题 Q1 提示', '刷新后四卷独立恢复', '生物回炉 2 题订正通过'],
       screenshots: shots,
       pageErrors,
       consoleErrors

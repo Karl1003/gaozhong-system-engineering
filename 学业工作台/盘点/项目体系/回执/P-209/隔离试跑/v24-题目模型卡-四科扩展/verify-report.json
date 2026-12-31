@@ -1,0 +1,158 @@
+{
+  "schema": "p209-model-card-v24-verify/v1",
+  "ok": true,
+  "total": 24,
+  "passed": 24,
+  "failed": [],
+  "assertions": [
+    {
+      "name": "schema",
+      "ok": true,
+      "detail": "p209/exam-model-card-layer/v1"
+    },
+    {
+      "name": "version",
+      "ok": true,
+      "detail": "v1.1-extended-4subjects"
+    },
+    {
+      "name": "source-sha",
+      "ok": true,
+      "detail": "75b7389d3cc8c574083f27912f84abf3d482d5c53be5fb5e8577f7230ab57783"
+    },
+    {
+      "name": "data-sha",
+      "ok": true,
+      "detail": "5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89"
+    },
+    {
+      "name": "report-ok",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "count-130",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "questions-130",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "coverage-exact",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "subject-counts",
+      "ok": true,
+      "detail": [
+        {
+          "subject": "化学",
+          "subjectCode": "HX",
+          "questionCount": 19,
+          "modelCount": 19,
+          "familyCount": 19
+        },
+        {
+          "subject": "生物",
+          "subjectCode": "SW",
+          "questionCount": 22,
+          "modelCount": 22,
+          "familyCount": 22
+        },
+        {
+          "subject": "语文",
+          "subjectCode": "YW",
+          "questionCount": 22,
+          "modelCount": 22,
+          "familyCount": 21
+        },
+        {
+          "subject": "英语",
+          "subjectCode": "YY",
+          "questionCount": 67,
+          "modelCount": 67,
+          "familyCount": 9
+        }
+      ]
+    },
+    {
+      "name": "unique-ids",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "unique-keys",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "one-question-per-card",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "draft-only",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "no-pending",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "sentence-pattern",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "logic-complete",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "model-name",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "steps-pitfalls-see",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "source-card-link",
+      "ok": true,
+      "detail": 130
+    },
+    {
+      "name": "families-71",
+      "ok": true,
+      "detail": 71
+    },
+    {
+      "name": "english-duplicate-names",
+      "ok": true,
+      "detail": 56
+    },
+    {
+      "name": "composite-linked-82",
+      "ok": true,
+      "detail": 82
+    },
+    {
+      "name": "family-refs",
+      "ok": true,
+      "detail": 71
+    },
+    {
+      "name": "size",
+      "ok": true,
+      "detail": 517495
+    }
+  ]
+}

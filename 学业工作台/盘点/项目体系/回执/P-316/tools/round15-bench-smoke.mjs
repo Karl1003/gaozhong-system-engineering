@@ -103,6 +103,7 @@ const eq2 = await evaluate(`(function(){ var s=LabBenchWork.state(); return {st:
 check('三步加样完成：①变浅黄并出现红褐色沉淀、②③加深，结论含勒夏特列原理与平衡移动方向', !!(eq2.st.result && eq2.st.result.ok) && /勒夏特列/.test(eq2.res) && /红褐色沉淀/.test(eq2.reads) && /逆反应/.test(eq2.res) && /正反应/.test(eq2.res) && eq2.st.steps.slice(0, 3).every(x => x.done) && !eq2.st.steps[3].done, JSON.stringify({ sum: eq2.st.result && eq2.st.result.sum, last: eq2.last }));
 await shot('04-equil-done');
 await evaluate(`document.querySelector('[data-lbw="record"]').click(); true`); await sleep(520);
+await evaluate(`(window.LabBenchNotebookView && LabBenchNotebookView.isOpen()) ? (LabBenchNotebookView.close(), true) : true`); await sleep(260);
 const eqRec = await evaluate(`(function(){ var s=LabBenchWork.state(); return {st:s, recorded:s.recorded, res:document.querySelector('#lbwResult').innerText}; })()`);
 check('平衡实验记入记录本：全部 4 步完成并显示已记录', eqRec.recorded && eqRec.st.steps.every(x => x.done), JSON.stringify(eqRec).slice(0, 160));
 await shot('05-equil-recorded');
@@ -164,6 +165,7 @@ check('第 5 次加挂：弹性限度提示拦截，钩码数量保持 4 个（1
 await evaluate(`document.querySelector('[data-lbw="record"]').click(); true`); await sleep(500);
 const sRec = await evaluate(`LabBenchWork.state()`);
 check('弹簧实验记入记录本：全部 4 步完成并已记录', sRec.recorded && sRec.steps.every(x => x.done), JSON.stringify({ recorded: sRec.recorded, steps: sRec.steps.map(x => x.done) }));
+await evaluate(`(window.LabBenchNotebookView && LabBenchNotebookView.isOpen()) ? (LabBenchNotebookView.close(), true) : true`); await sleep(260);
 await shot('10-spring-recorded');
 await evaluate(`LabBenchWork.leave(); true`); await sleep(450);
 

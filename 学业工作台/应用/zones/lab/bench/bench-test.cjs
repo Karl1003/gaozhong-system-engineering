@@ -55,6 +55,46 @@ load('recipes/phy-more.js');
 load('bench-env.js');
 const K = global.LabBenchRecipes;
 const ENV = global.LabBenchEnv;
+let nbMem = {};
+global.localStorage = { getItem: k => (k in nbMem ? nbMem[k] : null), setItem: (k, v) => { nbMem[k] = String(v); }, removeItem: k => { delete nbMem[k]; } };
+load('bench-notebook.js');
+const NB = global.LabBenchNotebook;
+const nbFails = [];
+if (!NB) nbFails.push('LabBenchNotebook missing');
+else {
+  try {
+    NB.clear();
+    if (NB.count() !== 0) nbFails.push('initial count');
+    const e = NB.add({ subject: 'chem', subjectName: '化学', station: 'bench', stationName: '化学通风实验台', taskId: 't', title: '测试实验', goal: '目的', steps: [{ text: 'a', done: true }, { text: 'b', done: false }], readouts: [{ label: 'x', value: '1' }], phenomena: ['生成沉淀'], conclusion: { title: 'ok', lines: ['l1'] } });
+    if (NB.count() !== 1 || !e || !e.id) nbFails.push('add count');
+    NB.updateNote(e.id, '我的反思');
+    if (NB.get(e.id).note !== '我的反思') nbFails.push('updateNote');
+    const md = NB.markdown();
+    if (md.indexOf('测试实验') < 0 || md.indexOf('我的反思') < 0 || md.indexOf('[x] a') < 0) nbFails.push('markdown');
+    if (NB.csv().indexOf('测试实验') < 0) nbFails.push('csv');
+    NB.remove(e.id); if (NB.count() !== 0) nbFails.push('remove');
+    NB.add({ title: 'A' }); NB.add({ title: 'B' });
+    if (NB.list()[0].title !== 'B') nbFails.push('newest first');
+    NB.clear();
+  } catch (err) { nbFails.push('exception: ' + err.message); }
+}
+console.log('NOTEBOOK ' + JSON.stringify({ fails: nbFails }));
+if (nbFails.length) process.exitCode = 1;
+const phenFails = [];
+try {
+  const def = K.get('chem-bench-equilibrium'), S = { objs: [], flags: {}, seq: 0 }; def.setup(S);
+  if (def.phenomenon(S).length) phenFails.push('equil should start without phenomena');
+  def.act(S, S.objs.find(o => o.uid === 'b_fecl3'), 'dropT2');
+  if (!def.phenomenon(S).some(p => p.uid === 't2' && /暗红/.test(p.text))) phenFails.push('equil t2 phenomenon');
+  def.act(S, S.objs.find(o => o.uid === 'b_naoh'), 'dropT1');
+  if (!def.phenomenon(S).some(p => p.uid === 't1' && /沉淀/.test(p.text))) phenFails.push('equil t1 phenomenon');
+  const pd = K.get('phy-mech-spring'), S2 = { objs: [], flags: {}, seq: 0 }; pd.setup(S2);
+  pd.act(S2, S2.objs.find(o => o.uid === 'spring'), 'zero');
+  pd.act(S2, S2.objs.find(o => o.uid === 'spring'), 'add');
+  if (!pd.phenomenon(S2).some(p => p.uid === 'spring' && /Δx/.test(p.text))) phenFails.push('spring phenomenon');
+} catch (err) { phenFails.push('exception: ' + err.message); }
+console.log('PHENOMENON ' + JSON.stringify({ fails: phenFails }));
+if (phenFails.length) process.exitCode = 1;
 const envFails = [], envSummary = {};
 if (!ENV || typeof ENV.build !== 'function') envFails.push('LabBenchEnv missing');
 else {

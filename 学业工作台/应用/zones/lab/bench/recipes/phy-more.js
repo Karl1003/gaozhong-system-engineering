@@ -65,6 +65,14 @@
       if (obj.uid === 'weights') return '50 g × 3 备用';
       return '';
     },
+    phenomenon: function (S) {
+      var d = K.obj(S, 'spring').data, f = S.flags, out = [];
+      if (!d.load) { if (f.zeroed) out.push({ uid: 'spring', text: '原长 x₀ = 0.00 cm', tone: '' }); return out; }
+      var dx = d.load * M0 * K.g() / K_SPRING * 100;
+      if (d.load >= MAXN) out.push({ uid: 'spring', text: '指针下移 Δx = ' + dx.toFixed(2) + ' cm · k = ' + K_SPRING.toFixed(1) + ' N/m', tone: 'ok' });
+      else out.push({ uid: 'spring', text: '指针下移 Δx = ' + dx.toFixed(2) + ' cm', tone: 'ok' });
+      return out;
+    },
     readouts: function (S) {
       var d = K.obj(S, 'spring').data, f = S.flags, g = K.g();
       var F = d.load * M0 * g, dx = F / K_SPRING * 100;

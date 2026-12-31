@@ -1,0 +1,99 @@
+{
+  "time": "2026-12-31T05:33:54.521Z",
+  "checks": {
+    "页面加载：记录本数据层与视图已注入，46 模型 / 25 配方不变": {
+      "pass": true,
+      "detail": "{\"ready\":true,\"work\":true,\"nb\":true,\"nbv\":true,\"models\":46,\"recipes\":25}"
+    },
+    "布局整理：移除左上角浮层，步骤栏出现 4 个进度点（首个为当前步），顶栏出现记录本入口计数 0": {
+      "pass": true,
+      "detail": "{\"open\":true,\"mainOn\":true,\"tip\":false,\"dots\":[\"cur\",\"\",\"\",\"\"],\"nbBtn\":true,\"nbCount\":\"0\",\"hint\":\"向②号试管滴入 FeCl₃ 溶液（增大 Fe³⁺ 浓度）\",\"inset\":true,\"phen\":0}"
+    },
+    "通用现象扫描：试剂混合生成 Cu(OH)₂ 蓝色沉淀时，烧杯自动出现“生成沉淀”浮签并写入右栏现象": {
+      "pass": true,
+      "detail": "{\"phen\":[\"beaker:生成沉淀\"],\"chips\":[\"✦ 生成沉淀\"],\"reads\":\"✦\\n生成沉淀\\n烧杯内试剂\\n硫酸铜溶液、氢氧化钠溶液\\n观察现象\\n生成蓝色絮状沉淀，静置后沉降。\\n废液类别\\n含重金属废液 / 碱性废液\"}"
+    },
+    "加 FeCl₃ 后：②号试管出现“暗红加深”现象标签（紫色浮签）与右栏现象行，台面闪绿色脉冲，步骤点 2 变当前": {
+      "pass": true,
+      "detail": "{\"pulse\":\"t2\",\"phen\":[\"t2:暗红加深 · Fe(SCN)₃ 增多\"],\"chips\":[{\"t\":\"✦ 暗红加深 · Fe(SCN)₃ 增多\",\"l\":\"74.3453px\",\"top\":\"382.724px\",\"d\":\"block\"}],\"row\":\"✦\\n暗红加深 · Fe(SCN)₃ 增多\",\"dots\":[\"done\",\"cur\",\"\",\"\"]}"
+    },
+    "三支试管操作完成：出现暗红/深红/红褐色沉淀/对照 4 个现象标签，右栏现象与结论完整": {
+      "pass": true,
+      "detail": "{\"chips\":[\"✦ 暗红加深 · Fe(SCN)₃ 增多\",\"✦ 深红加深 · Fe(SCN)₃ 增多\",\"✦ 红褐色 Fe(OH)₃ 沉淀 · 红色变浅\",\"✦ 对照：②③加深 / ①变浅\"],\"steps\":[true,true,true,false]}"
+    },
+    "记入记录本后本子自动翻开第 1 页：标题/目的/4 步打勾/现象/读数/结论/已记录印章齐全": {
+      "pass": true,
+      "detail": "{\"title\":\"浓度对化学平衡的影响（Fe³⁺–SCN⁻）\",\"idx\":1,\"okSteps\":4,\"badge\":\"1\",\"sub\":\"共 1 页 · 自动保存在本机\"}"
+    },
+    "“我的记录”输入后自动保存：数据层与 localStorage 同步写入，状态显示已自动保存": {
+      "pass": true,
+      "detail": "{\"saved\":\"已自动保存 13:34\",\"rawHas\":true}"
+    },
+    "点「合上本子」关闭记录本，返回台面且未离开实验台": {
+      "pass": true,
+      "detail": "{\"open\":false,\"st\":false,\"bench\":true}"
+    },
+    "从顶栏重开记录本：仍显示第 1 页，反思文字与 Markdown/CSV 导出内容完整": {
+      "pass": true,
+      "detail": "{\"open\":true,\"valLen\":62}"
+    },
+    "本子打开时按 Esc：只合上本子，实验台保持打开": {
+      "pass": true,
+      "detail": "{\"open\":false,\"bench\":true,\"nb\":false}"
+    },
+    "弹簧实验记录原长：弹簧架出现“原长 x₀ = 0.00 cm”现象标签": {
+      "pass": true,
+      "detail": "{\"phen\":[\"spring:原长 x₀ = 0.00 cm\"],\"chips\":[\"✦ 原长 x₀ = 0.00 cm\"]}"
+    },
+    "挂 1 个钩码：脉冲落在弹簧架，出现“指针下移 Δx = 2.00 cm”标签，步骤进度点变为 1 完成 1 当前": {
+      "pass": true,
+      "detail": "{\"pulse\":\"spring\",\"phen\":[\"spring:指针下移 Δx = 2.00 cm\"],\"chips\":[\"✦ 指针下移 Δx = 2.00 cm\"],\"dots\":[\"done\",\"done\",\"cur\",\"\"]}"
+    },
+    "挂满 4 个钩码：弹簧架现象标签显示“Δx = 8.00 cm · k = 24.5 N/m”，结论含胡克定律": {
+      "pass": true,
+      "detail": "[\"✦ 指针下移 Δx = 8.00 cm · k = 24.5 N/m\"]"
+    },
+    "弹簧实验记入记录本：本子自动翻开第 2 页（P.02），目录两条且第 2 页为当前页": {
+      "pass": true,
+      "detail": "{\"items\":[{\"no\":\"P.02\",\"title\":\"探究弹簧弹力与形变量的关系\",\"on\":true},{\"no\":\"P.01\",\"title\":\"浓度对化学平衡的影响（Fe³⁺–SCN⁻）\",\"on\":false}],\"title\":\"探究弹簧弹力与形变量的关系\",\"badge\":\"2\"}"
+    },
+    "点目录切回第 1 页：显示平衡实验标题与反思原文，页码“第 1 页”，页面无横向溢出": {
+      "pass": true,
+      "detail": "{\"title\":\"浓度对化学平衡的影响（Fe³⁺–SCN⁻）\",\"no\":\"第 1 页\",\"scrollW\":761,\"clientW\":760}"
+    },
+    "删除本页需二次确认：第一次点击按钮转为“确认删除”且页数不变": {
+      "pass": true,
+      "detail": "{\"text\":\"再点一次确认删除本页\",\"cls\":\"lbw-nbp-del armed\",\"count\":2}"
+    },
+    "再次点击删除本页：第 2 页被撕掉，剩 1 页并自动切回平衡实验页，目录与计数同步": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"浓度对化学平衡的影响（Fe³⁺–SCN⁻）\",\"badge\":\"1\",\"idx\":1}"
+    },
+    "移动端 390×844 记录本：书页不超出视口、目录横排、页面无横向溢出": {
+      "pass": true,
+      "detail": "{\"vw\":390,\"bookW\":382,\"left\":4,\"paperOverflow\":0,\"barH\":45,\"listDir\":\"row\",\"idxCount\":1}"
+    },
+    "全程零 JS 错误 / 零未捕获异常": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "实拍脚本记录 9 张过程截图": {
+      "pass": true,
+      "detail": "01-layout-equil-start.png, 02-phenomenon-chip-pulse.png, 03-phenomenon-all.png, 04-notebook-first-page.png, 05-notebook-note.png, 06-spring-phenomenon.png, 07-notebook-two-pages.png, 08-notebook-page1.png, 09-notebook-mobile.png"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "work": true,
+      "nb": true,
+      "nbv": true,
+      "models": 46,
+      "recipes": 25
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "jsErrorCount": 0,
+  "pass": true
+}

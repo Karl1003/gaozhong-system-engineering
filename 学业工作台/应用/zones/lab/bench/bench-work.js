@@ -16,7 +16,7 @@
     env: [], envKey: null, scene: null, items: [], objs: [], labelEls: {}, sel: null, dropHover: null,
     cam: null, cssW: 960, cssH: 560, dpr: 1, yaw: DEF_VIEW.yaw, pitch: DEF_VIEW.pitch, zoom: 1, fit: 1.54,
     press: null, drag: null, orbit: null, dirty: true, raf: 0, lastDraw: 0, toastTimer: 0, pose: null,
-    el: null, canvas: null, ctx: null, ro: null, keysBound: false
+    pulse: null, phens: [], phenEls: {}, nbHost: null, resSeen: '', el: null, canvas: null, ctx: null, ro: null, keysBound: false
   };
   function $(id) { return root.document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -25,6 +25,71 @@
   function findObj(S, uid) { if (!S || !S.objs) return null; for (var i = 0; i < S.objs.length; i++) if (S.objs[i].uid === uid) return S.objs[i]; return null; }
   function entry(uid) { for (var i = 0; i < V.objs.length; i++) if (V.objs[i].o.uid === uid) return V.objs[i]; return null; }
   function keyFor(def) { return V.station.id + ':' + def.id; }
+  function nb() { return root.LabBenchNotebook || null; }
+  function nbv() { return root.LabBenchNotebookView || null; }
+  function mountNotebook() {
+    if (!V.el || V.nbHost || !nb() || !nbv()) return;
+    V.nbHost = call(nbv().ensure, nbv(), [V.el, {
+      onClose: function () { if (V.el) V.el.classList.remove('nb-open'); if (V.open && V.mainOn) V.dirty = true; },
+      onToast: function (m, t) { toast(m, t, false); },
+      onChange: function () { updateNbCount(); }
+    }], null);
+  }
+  function updateNbCount() { var el = $('lbwNbCount'); if (el) el.textContent = nb() ? nb().count() : 0; }
+  function showNotebook(id) {
+    mountNotebook();
+    if (!nb() || !nbv()) return false;
+    V.el.classList.add('nb-open');
+    call(nbv().open, nbv(), [id || null], null);
+    updateNbCount();
+    return true;
+  }
+  function closeNotebook() { if (nbv() && nbv().isOpen()) call(nbv().close, nbv(), [], null); }
+  function autoPhenomena(S) {
+    var out = [], os = (S && S.objs) || [];
+    for (var i = 0; i < os.length; i++) {
+      var o = os[i], d = o && o.data; if (!o || o.hidden || !d) continue;
+      var tags = [];
+      if (d.gas || d.bubbles) tags.push('产生气泡');
+      if (d.precip) tags.push('生成沉淀');
+      if (d.steam) tags.push('逸出水蒸气');
+      if (d.boiling) tags.push('液体沸腾');
+      if (d.glow) tags.push('发出亮光');
+      if (d.used) tags.push('吸水纸已渗湿');
+      if (tags.length) out.push({ uid: o.uid, text: tags.join('、'), tone: 'ok' });
+    }
+    return out;
+  }
+  function phenomenonList() {
+    if (!V.task || !V.S) return [];
+    var list = [], map = {};
+    function put(uid, text, tone) {
+      if (!uid || !text) return;
+      if (map[uid]) {
+        if (map[uid].text.indexOf(text) < 0) map[uid].text += ' · ' + text;
+        if (tone === 'warn') map[uid].tone = 'warn';
+        return;
+      }
+      var p = { uid: uid, text: text, tone: tone || 'ok' };
+      map[uid] = p; list.push(p);
+    }
+    var spec = call(V.task.phenomenon, V.task, [V.S], []) || [];
+    spec.forEach(function (p) { if (p) put(p.uid, p.text, p.tone || 'ok'); });
+    autoPhenomena(V.S).forEach(function (p) { if (!map[p.uid]) put(p.uid, p.text, p.tone); });
+    return list;
+  }
+  function snapshotForNotebook(r) {
+    var subjName = V.api && typeof V.api.subjectName === 'function' ? call(V.api.subjectName, V.api, [], '') : '';
+    return {
+      subject: V.api ? V.api.subject : '', subjectName: subjName,
+      station: V.station.id, stationName: V.station.fpName || V.station.name || '',
+      taskId: V.task.id, title: V.task.title, goal: V.task.goal || '',
+      steps: (V.task.steps || []).map(function (st) { return { text: st.text, done: !!call(st.done, null, [V.S], false) }; }),
+      readouts: (call(V.task.readouts, V.task, [V.S], []) || []).map(function (x) { return { label: x.label, value: x.value }; }),
+      phenomena: phenomenonList().map(function (p) { return p.text; }),
+      conclusion: r ? { title: r.title || '', lines: r.lines || [] } : null
+    };
+  }
 
   function handles(st) { return !!(st && K.byStation(st.id).length > 0 && M.count() > 0); }
 
@@ -35,6 +100,7 @@
       '<div class="lbw-top">' +
         '<div class="lbw-title"><span class="lbw-badge">台面操作模式</span><b class="lbw-station" id="lbwStation"></b><span class="lbw-sub" id="lbwSub"></span></div>' +
         '<div class="lbw-top-actions">' +
+          '<button type="button" class="lbw-tbtn lbw-nbbtn" data-lbw="notebook">✎ 实验记录本 <i id="lbwNbCount">0</i></button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="cam-reset">复位视角</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="tidy">物件归位</button>' +
           '<button type="button" class="lbw-tbtn" data-lbw="help">操作说明</button>' +
@@ -49,20 +115,20 @@
         '<section class="lbw-stage" id="lbwStage">' +
           '<div class="lbw-wrap" id="lbwWrap">' +
             '<canvas class="lbw-canvas" id="lbwCanvas" tabindex="0"></canvas>' +
+            '<div class="lbw-phen" id="lbwPhen"></div>' +
             '<div class="lbw-labels" id="lbwLabels"></div>' +
-            '<div class="lbw-tip"><b>直接动手</b>：拖物件摆放；拖到另一件上方出现亮环和「松手·动作」时松手；空白拖动转视角，滚轮缩放</div>' +
             '<div class="lbw-toast" id="lbwToast"></div>' +
             '<div class="lbw-drophint" id="lbwDropHint"></div>' +
             '<div class="lbw-inset" id="lbwInset"><h5>目镜视野 <span id="lbwInsetSub"></span></h5><canvas id="lbwInsetCv" width="320" height="210"></canvas></div>' +
-            '<div class="lbw-hint"><span class="num" id="lbwStepNum"></span><div class="txt"><b id="lbwStepText"></b><span id="lbwStepHint"></span><span class="last" id="lbwLast"></span></div></div>' +
+            '<div class="lbw-hint"><div class="lbw-hint-l"><span class="num" id="lbwStepNum"></span><span class="dots" id="lbwDots"></span></div><div class="txt"><b id="lbwStepText"></b><span id="lbwStepHint"></span><span class="last" id="lbwLast"></span></div></div>' +
           '</div>' +
           '<div class="lbw-modal" id="lbwHelp"><div class="lbw-modal-card">' +
             '<h3>台面操作说明</h3><ul>' +
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
               '<li><b>直接拖：</b>按住台面上可移动的物件拖动摆放；拖到另一件上方时目标亮起暖金命中环、源物件倾斜并显示“松手·动作”，松手即执行操作（试剂瓶→烧杯/试管、玻璃棒→烧杯、电极→烧杯、装片→显微镜、吸水纸→显微镜、称量纸→烧杯、钩码→弹簧架、培养皿→培养箱/灭菌锅、烧杯→量热器）。拖错目标物件会弹回原位，拖到空白桌面可重新摆放。</li>' +
-              '<li><b>反馈不丢：</b>每次操作的结果会留在底部步骤栏「最近操作」一行，直到你切换实验或重做；道具放乱可点顶部「物件归位」。</li>' +
+              '<li><b>反馈不丢：</b>每次操作的结果会留在底部步骤栏「最近操作」一行，直到你切换实验或重做；台面会亮起现象标签（如“暗红色加深”“产生气泡”“生成沉淀”）并闪一圈光，右栏「读数与现象」同步列出；道具放乱可点顶部「物件归位」。</li>' +
               '<li><b>点选操作：</b>在台面上单击物件，右栏显示名称、用途与当前可执行的动作；点动作按钮即可调节参数或执行一步操作。固定仪器（导轨、电源、开关、激光器、动镜等）也能点选。</li>' +
-              '<li><b>看结果：</b>右栏「读数与现象」实时刷新；完成步骤后出现实验结论，点「记入记录本」保存到实验记录本。</li>' +
+              '<li><b>看结果：</b>右栏「读数与现象」实时刷新；完成步骤后出现实验结论，点「记入记录本」会写进本子并自动翻开新的一页，在「我的记录」里可以补写反思与疑问，自动保存在本机，也可导出 Markdown/CSV。</li>' +
               '<li><b>视角：</b>在空白处拖动旋转视角，滚轮缩放，双击空白处或点「复位视角」还原。</li>' +
               '<li><b>生物显微镜：</b>装片、对光后，右下角出现「目镜视野」，旋转准焦螺旋时清晰度实时变化。</li>' +
               '<li><b>离开：</b>按 Esc 或「离开实验台」返回 3D 漫游；台面操作期间不响应 WASD 行走。</li>' +
@@ -79,6 +145,8 @@
     root.document.body.appendChild(o);
     V.el = o;
     V.canvas = $('lbwCanvas'); V.ctx = V.canvas.getContext('2d');
+    mountNotebook();
+    updateNbCount();
     o.addEventListener('click', onClick);
     V.canvas.addEventListener('pointerdown', onDown);
     V.canvas.addEventListener('wheel', function (e) { if (!V.open) return; e.preventDefault(); V.zoom = clamp(V.zoom * Math.exp(e.deltaY * 0.0011), 0.55, 1.8); V.dirty = true; }, { passive: false });
@@ -99,7 +167,8 @@
     if (b.hasAttribute('data-act')) { doAction(b.getAttribute('data-act')); return; }
     if (b.hasAttribute('data-tag')) { select(b.getAttribute('data-tag')); return; }
     var cmd = b.getAttribute('data-lbw');
-    if (cmd === 'cam-reset') resetView();
+    if (cmd === 'notebook') showNotebook();
+    else if (cmd === 'cam-reset') resetView();
     else if (cmd === 'tidy') tidyBench();
     else if (cmd === 'home') { var hu = b.getAttribute('data-uid'), ho = hu ? findObj(V.S, hu) : null; if (ho && !ho.fixed) { K.home(ho); toast('已把「' + (ho.label || ho.model) + '」放回原位。', ''); postChange(); } }
     else if (cmd === 'help') $('lbwHelp').classList.add('on');
@@ -194,6 +263,14 @@
     if (tg) ring(tg, [255, 180, 72], 0.3 + 0.09 * Math.sin(Date.now() / 280), 2.1);
     if (V.sel) ring(V.sel, [86, 190, 244], 0.24, 2.15);
     if (V.drag && V.dropHover) ring(V.dropHover, [255, 238, 150], 0.46, 2.2);
+    if (V.pulse) {
+      var pe = entry(V.pulse.uid), age = Date.now() - V.pulse.t0;
+      if (pe && age <= 760) {
+        var pp = age / 760, baseR = Math.max(pe.def.hit[0], pe.def.hit[2]) * 1.12 + 0.03;
+        items.push({ mesh: SHADOW_MESH, pos: [pe.o.x, TABLE_Y + 0.006, pe.o.z], scale: baseR * (1 + 0.9 * pp), color: [110, 236, 168], soft: true, alpha: 0.6 * (1 - pp), decal: 2.25, rev: 1 });
+        items.push({ mesh: SHADOW_MESH, pos: [pe.o.x, TABLE_Y + 0.007, pe.o.z], scale: baseR, color: [255, 240, 190], soft: true, alpha: 0.5 * (1 - pp * 0.75), decal: 2.3, rev: 1 });
+      } else if (age > 760) { V.pulse = null; }
+    }
     V.items = items; V.objs = objs; V.pose = poseNow;
   }
 
@@ -359,7 +436,7 @@
     var fe = findDropTarget(o, cx, cy), best = fe ? fe.o : null;
     if (best && typeof def.drop === 'function') {
       var res = call(def.drop, def, [V.S, o, best, Date.now()], null);
-      if (res && res.handled) { finish(res); return; }
+      if (res && res.handled) { finish(res, best.uid); return; }
       if (res && res.msg) toast(res.msg, res.tone || '');
       if (!o.fixed) K.home(o);
       postChange(); return;
@@ -389,10 +466,14 @@
     if (!V.task || !V.S || !V.sel) return;
     var o = findObj(V.S, V.sel); if (!o) return;
     var res = call(V.task.act, V.task, [V.S, o, id, Date.now()], null);
-    finish(res);
+    finish(res, o.uid);
   }
-  function finish(res) {
+  function finish(res, pulseUid) {
     if (res && res.msg) toast(res.msg, res.tone || '');
+    if (res && res.tone === 'ok' && res.handled !== false) {
+      var pu = res.fxUid || pulseUid;
+      if (pu && entry(pu)) V.pulse = { uid: pu, t0: Date.now() };
+    }
     postChange();
   }
   function postChange() {
@@ -405,8 +486,12 @@
     var r = call(V.task.result, V.task, [V.S], null); if (!r) return;
     V.S.recorded = true;
     if (V.api && typeof V.api.record === 'function') call(V.api.record, V.api, [V.station, r.exp, r.sum]);
-    toast('已记入实验记录本：' + r.exp, 'ok');
+    var page = null;
+    if (nb()) { try { page = nb().add(snapshotForNotebook(r)); if (page) V.S.nbId = page.id; } catch (e) { } }
+    var n = nb() ? nb().count() : 0;
+    toast('已记入实验记录本' + (page ? '第 ' + n + ' 页' : '') + '：' + r.exp, 'ok');
     postChange();
+    if (page) showNotebook(page.id);
   }
   function redoTask() {
     if (!V.task || !V.api || !V.api.memory) return;
@@ -425,6 +510,7 @@
     var tgt = call(def.target, def, [V.S], null);
     V.sel = tgt && findObj(V.S, tgt) && !findObj(V.S, tgt).hidden ? tgt : null;
     V.press = null; V.drag = null; V.orbit = null;
+    V.resSeen = ''; V.pulse = null; V.phens = [];
     setLast('', '');
     postChange();
     if (!silent) toast('已切换到「' + def.title + '」：' + def.goal, '', false);
@@ -460,6 +546,15 @@
       num.textContent = '步骤 ' + (idx + 1) + '/' + steps.length; num.classList.remove('all');
       tx.textContent = steps[idx].text; hi.textContent = steps[idx].hint || '';
     }
+    var dots = $('lbwDots');
+    if (dots) {
+      var dh = '';
+      for (var di = 0; di < steps.length; di++) {
+        var doneI = !!call(steps[di].done, null, [S], false);
+        dh += '<i class="' + (doneI ? 'done' : (di === idx ? 'cur' : '')) + '"></i>';
+      }
+      dots.innerHTML = dh;
+    }
   }
   function renderSel() {
     var el = $('lbwSelBody'), e = V.sel ? entry(V.sel) : null;
@@ -485,21 +580,31 @@
     el.innerHTML = html;
   }
   function renderReads() {
-    var rd = call(V.task.readouts, V.task, [V.S], []) || [], html = '';
-    if (!rd.length) html = '<p class="lbw-note-line">暂无读数。</p>';
-    rd.forEach(function (x) { html += '<div class="lbw-read"><span>' + esc(x.label) + '</span><b>' + esc(x.value) + '</b></div>'; });
+    var rd = call(V.task.readouts, V.task, [V.S], []) || [], phens = phenomenonList(), html = '';
+    if (phens.length) html += '<div class="lbw-phen-list">' + phens.map(function (p) { return '<div class="lbw-phen-row' + (p.tone === 'warn' ? ' warn' : '') + '"><i>✦</i><span>' + esc(p.text) + '</span></div>'; }).join('') + '</div>';
+    if (!rd.length) { if (!phens.length) html += '<p class="lbw-note-line">暂无读数。</p>'; }
+    else rd.forEach(function (x) { html += '<div class="lbw-read"><span>' + esc(x.label) + '</span><b>' + esc(x.value) + '</b></div>'; });
     $('lbwReads').innerHTML = html;
   }
   function renderResult() {
     var el = $('lbwResult'), r = call(V.task.result, V.task, [V.S], null), html = '';
     if (!r) {
-      html = '<p class="lbw-note-line">按左侧步骤完成操作后，这里会出现实验结论；确认无误后点「记入记录本」。</p>';
+      V.resSeen = '';
+      html = '<p class="lbw-note-line">按左侧步骤完成操作后，这里会出现实验结论；确认无误后点「记入记录本」，本子会自动翻开新的一页。</p>';
     } else {
       html += '<div class="lbw-res' + (r.ok ? '' : ' bad') + '"><h4>' + esc(r.title) + '</h4><ul>' + (r.lines || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
       if (!V.S.recorded) html += '<button type="button" class="lbw-rec" data-lbw="record">记入记录本</button>';
       else html += '<button type="button" class="lbw-rec again" disabled>✓ 已记入实验记录本</button>';
     }
     el.innerHTML = html;
+    if (r) {
+      var sig = V.task.id + '|' + r.title;
+      if (sig !== V.resSeen) {
+        V.resSeen = sig;
+        var card = el.closest ? el.closest('.lbw-card') : null;
+        if (card) setTimeout(function () { try { if (V.open && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' }); } catch (e) { } }, 50);
+      }
+    }
   }
   function updateInset() {
     var box = $('lbwInset'); if (!box) return;
@@ -519,7 +624,22 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
     try { ctx.save(); V.task.inset(ctx, cv.width, cv.height, V.S); ctx.restore(); } catch (e) { ctx.restore(); }
   }
-  function updateAll() { renderTasks(); renderNote(); renderHint(); renderSel(); renderReads(); renderResult(); updateInset(); }
+  function updateAll() { renderTasks(); renderNote(); renderHint(); renderSel(); renderReads(); renderResult(); renderPhens(); updateInset(); updateNbCount(); }
+  function renderPhens() {
+    var box = $('lbwPhen'); if (!box) { V.phens = phenomenonList(); return; }
+    var list = phenomenonList(), keep = {};
+    V.phens = list;
+    list.forEach(function (p) {
+      keep[p.uid] = 1;
+      var el = V.phenEls[p.uid];
+      if (!el) { el = root.document.createElement('div'); el.className = 'lbw-phen-chip'; box.appendChild(el); V.phenEls[p.uid] = el; }
+      el.className = 'lbw-phen-chip' + (p.tone === 'warn' ? ' warn' : '');
+      el.textContent = '✦ ' + p.text;
+    });
+    Object.keys(V.phenEls).forEach(function (uid) {
+      if (!keep[uid]) { var el = V.phenEls[uid]; if (el && el.parentNode) el.parentNode.removeChild(el); delete V.phenEls[uid]; }
+    });
+  }
   function updateLabelDom() {
     var wrap = $('lbwLabels'); if (!wrap) return;
     wrap.innerHTML = ''; V.labelEls = {};
@@ -532,7 +652,8 @@
   function positionLabels() {
     if (!V.cam) return;
     var B = C.cameraBasis(V.cam), tg = call(V.task && V.task.target, V.task, [V.S], null);
-    var order = [], i, e, el, p;
+    var order = [], i, e, el, p, uid;
+    for (uid in V.phenEls) { if (V.phenEls[uid]) V.phenEls[uid].style.display = 'none'; }
     for (i = 0; i < V.objs.length; i++) {
       e = V.objs[i]; el = V.labelEls[e.o.uid]; if (el) order.push(e);
     }
@@ -565,10 +686,33 @@
       el.style.left = left + 'px'; el.style.top = top + 'px'; el.style.transform = 'none';
       el.classList.toggle('sel', V.sel === e.o.uid);
       el.classList.toggle('tgt', tg === e.o.uid);
+      var pe = V.phenEls[e.o.uid];
+      if (pe) {
+        pe.style.display = 'block';
+        pe.style.maxWidth = Math.max(120, Math.min(238, W * 0.44)) + 'px';
+        var pw = pe.offsetWidth || 120, ph = pe.offsetHeight || 22;
+        var pl = Math.max(4, Math.min(W - pw - 4, p.x - pw / 2));
+        var pt = top + h + 3;
+        if (pt + ph > H - 62) pt = Math.max(4, top - ph - 3);
+        for (var kk = 0; kk < 8; kk++) {
+          var hit2 = false;
+          for (var jj = 0; jj < placed.length; jj++) {
+            var q2 = placed[jj];
+            if (pl < q2.x + q2.w + 3 && pl + pw + 3 > q2.x && pt < q2.y + q2.h + 2 && pt + ph + 2 > q2.y) { hit2 = true; break; }
+          }
+          if (!hit2) break;
+          pt += ph + 3;
+          if (pt + ph > H - 58) { pt = Math.max(4, top - ph - 3 - kk * 4); break; }
+        }
+        pt = Math.max(4, Math.min(H - ph - 58, pt));
+        pe.style.left = pl + 'px'; pe.style.top = pt + 'px';
+        placed.push({ x: pl, y: pt, w: pw, h: ph });
+      }
     }
   }
 
   function needsAnim() {
+    if (V.pulse) return true;
     if (V.S && V.S.flags && V.S.flags.running) return true;
     var os = (V.S && V.S.objs) || [];
     for (var i = 0; i < os.length; i++) { var d = os[i].data; if (!d || os[i].hidden) continue; if (d.running || d.gas || d.bubbles || d.steam || d.boiling || d.flow || d.glowing) return true; }
@@ -579,7 +723,7 @@
     V.raf = root.requestAnimationFrame(loop);
     if (V.task && typeof V.task.tick === 'function') {
       var r = call(V.task.tick, V.task, [V.S, Date.now()], null);
-      if (r) { toast(r.msg, r.tone || ''); postChange(); }
+      if (r) finish(r, r.fxUid || null);
     }
     var anim = needsAnim();
     if (!V.dirty && !(anim && ts - V.lastDraw >= 32)) return;
@@ -609,6 +753,12 @@
   }
   function onKey(e) {
     if (!V.open) return;
+    if (nbv() && nbv().isOpen()) {
+      if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeNotebook(); }
+      return;
+    }
+    var tag = e.target && e.target.tagName;
+    if (tag === 'TEXTAREA' || tag === 'INPUT') return;
     if (e.code === 'Escape') {
       e.preventDefault(); e.stopImmediatePropagation();
       if ($('lbwHelp') && $('lbwHelp').classList.contains('on')) closeHelp(); else leave();
@@ -648,7 +798,7 @@
     ensureDom();
     if (V.open) close();
     V.station = st; V.api = api; V.tasks = K.byStation(st.id);
-    V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null;
+    V.open = true; V.mainOn = false; V.task = null; V.S = null; V.sel = null; V.press = null; V.drag = null; V.orbit = null; V.env = []; V.envKey = null; V.scene = null; V.objs = []; V.items = []; V.dropHover = null; V.pulse = null; V.resSeen = '';
     resetView();
     $('lbwStation').textContent = st.fpName || st.name || '实验台';
     $('lbwSub').textContent = (typeof api.subjectName === 'function' ? call(api.subjectName, api, [], '') : '') + ' · 台面操作模式 · 本工位 ' + V.tasks.length + ' 项实验';
@@ -661,6 +811,8 @@
   function close() {
     if (!V.open) return;
     V.open = false; V.mainOn = false;
+    if (nbv() && nbv().isOpen()) call(nbv().close, nbv(), [], null);
+    V.el && V.el.classList.remove('nb-open');
     if (V.raf) root.cancelAnimationFrame(V.raf); V.raf = 0;
     unbindKeys(); clearTimeout(V.toastTimer);
     if (V.el) { V.el.classList.remove('on'); V.el.setAttribute('aria-hidden', 'true'); }
@@ -690,8 +842,9 @@
         objects: V.objs.map(function (e) { return { uid: e.o.uid, label: e.o.label, x: +e.o.x.toFixed(3), z: +e.o.z.toFixed(3), fixed: !!e.o.fixed }; }),
         steps: V.task && V.S ? V.task.steps.map(function (st, i) { return { i: i, done: !!call(st.done, null, [V.S], false), text: st.text }; }) : [],
         result: V.task && V.S ? call(V.task.result, V.task, [V.S], null) : null,
-        geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null, pose: V.pose ? { src: V.pose.src, dst: V.pose.dst, verb: V.pose.verb, deg: V.pose.deg, rx: +V.pose.rx.toFixed(1), rz: +V.pose.rz.toFixed(1) } : null },
-        lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null
+        geom: { w: V.cssW, h: V.cssH, cam: V.cam ? { x: +V.cam.x.toFixed(3), y: +V.cam.y.toFixed(3), z: +V.cam.z.toFixed(3) } : null, items: V.items.length, subjects: V.envKey || V.envSub, envKey: V.envKey, envItems: V.env.length, bg: V.scene ? V.scene.bg : null, pose: V.pose ? { src: V.pose.src, dst: V.pose.dst, verb: V.pose.verb, deg: V.pose.deg, rx: +V.pose.rx.toFixed(1), rz: +V.pose.rz.toFixed(1) } : null, phenomena: V.phens.map(function (p) { return p.uid + ':' + p.text; }), pulse: V.pulse && (Date.now() - V.pulse.t0 < 800) ? V.pulse.uid : null },
+        lastReaction: V.api && V.api.memory ? V.api.memory.lastReaction || null : null,
+        notebook: { count: nb() ? nb().count() : 0, open: !!(nbv() && nbv().isOpen()), page: nbv() ? nbv().currentId() : null }
       };
     },
     project: function (uid) {

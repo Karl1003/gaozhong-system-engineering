@@ -1,0 +1,143 @@
+
+(function (root) {
+  'use strict';
+  var NB = root.LabBenchNotebook;
+  if (!NB) return;
+  var V = { el: null, open: false, cur: null, armed: null, armedTimer: 0, opts: null };
+  function $(id) { return root.document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(m, t) { if (V.opts && typeof V.opts.onToast === 'function') V.opts.onToast(m, t || ''); }
+  function ensure(host, opts) {
+    if (V.el) { if (opts) V.opts = opts; return V.el; }
+    V.opts = opts || {};
+    var o = root.document.createElement('div');
+    o.id = 'lbwNb'; o.className = 'lbw-nb'; o.setAttribute('aria-hidden', 'true'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', '实验记录本');
+    o.innerHTML =
+      '<div class="lbw-nb-bar">' +
+        '<div class="lbw-nb-title"><span class="lbw-nb-ico">✎</span><b>实验记录本</b><span id="lbwNbSub">共 0 页</span></div>' +
+        '<div class="lbw-nb-tools">' +
+          '<button type="button" class="lbw-nbt" data-nb="export-md">导出 Markdown</button>' +
+          '<button type="button" class="lbw-nbt" data-nb="export-csv">导出 CSV</button>' +
+          '<button type="button" class="lbw-nbt primary" data-nb="close">合上本子 · Esc</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="lbw-nb-book">' +
+        '<aside class="lbw-nb-index"><div class="lbw-nb-idx-h"><b>目录</b><span>新的在上面</span></div><div id="lbwNbList" class="lbw-nb-list"></div></aside>' +
+        '<section class="lbw-nb-paper"><div class="lbw-nb-page" id="lbwNbPage"></div></section>' +
+      '</div>';
+    host.appendChild(o);
+    V.el = o;
+    o.addEventListener('click', onClick);
+    o.addEventListener('input', onInput);
+    return o;
+  }
+  function onClick(e) {
+    var t = e.target.closest ? e.target.closest('[data-nb],[data-nb-page]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-nb-page')) { select(t.getAttribute('data-nb-page')); return; }
+    var cmd = t.getAttribute('data-nb');
+    if (cmd === 'close') close();
+    else if (cmd === 'export-md') { if (!NB.count()) { toast('记录本还是空的，先完成一个实验并记入记录本。', 'warn'); return; } NB.download('全真实验室-实验记录本-' + NB.fmt(new Date().toISOString()).date + '.md', NB.markdown(), 'text/markdown;charset=utf-8'); toast('已导出记录本 Markdown（含全部页面与我的记录）。', 'ok'); }
+    else if (cmd === 'export-csv') { if (!NB.count()) { toast('记录本还是空的，先完成一个实验并记入记录本。', 'warn'); return; } NB.download('全真实验室-实验记录本-' + NB.fmt(new Date().toISOString()).date + '.csv', NB.csv(), 'text/csv;charset=utf-8'); toast('已导出记录本 CSV（可用表格软件打开）。', 'ok'); }
+    else if (cmd === 'del') { onDelete(t); }
+  }
+  function onInput(e) {
+    if (!e.target || e.target.id !== 'lbwNbNote' || !V.cur) return;
+    NB.updateNote(V.cur, e.target.value);
+    var s = $('lbwNbSaved'); if (s) { var d = new Date(); s.textContent = '已自动保存 ' + NB.fmt(d.toISOString()).time; }
+  }
+  function toTop() {
+    var p = V.el && V.el.querySelector('.lbw-nb-paper');
+    if (p) p.scrollTop = 0;
+  }
+  function onDelete(btn) {
+    if (!V.cur) return;
+    if (V.armed !== V.cur) {
+      V.armed = V.cur; btn.classList.add('armed'); btn.textContent = '再点一次确认删除本页';
+      clearTimeout(V.armedTimer); V.armedTimer = setTimeout(function () { V.armed = null; var b = V.el && V.el.querySelector('[data-nb="del"]'); if (b) { b.classList.remove('armed'); b.textContent = '删除本页'; } }, 3200);
+      return;
+    }
+    clearTimeout(V.armedTimer); V.armed = null;
+    NB.remove(V.cur);
+    var list = NB.list();
+    V.cur = list.length ? list[0].id : null;
+    refresh(); toast('已撕掉这一页记录。', '');
+    toTop();
+    if (V.opts && typeof V.opts.onChange === 'function') V.opts.onChange();
+  }
+  function select(id) {
+    if (!NB.get(id)) return;
+    V.cur = id; V.armed = null; refresh(); toTop();
+  }
+  function renderList() {
+    var list = NB.list(), total = list.length, html = '';
+    if (!total) html = '<p class="lbw-nb-empty-idx">还没有记录</p>';
+    list.forEach(function (e, i) {
+      var no = total - i, on = e.id === V.cur;
+      html += '<button type="button" class="lbw-nb-item' + (on ? ' on' : '') + '" data-nb-page="' + esc(e.id) + '">' +
+        '<span class="no">P.' + (no < 10 ? '0' + no : no) + '</span>' +
+        '<span class="mid"><b>' + esc(e.title) + '</b><i>' + esc(e.stationName || e.station) + ' · ' + esc(e.date) + ' ' + esc(e.time) + '</i></span>' +
+        '<span class="dot s-' + esc(e.subject || 'x') + '"></span></button>';
+    });
+    if ($('lbwNbList')) $('lbwNbList').innerHTML = html;
+    if ($('lbwNbSub')) $('lbwNbSub').textContent = '共 ' + total + ' 页 · 自动保存在本机';
+    var dis = total === 0;
+    ['export-md', 'export-csv'].forEach(function (k) { var b = V.el.querySelector('[data-nb="' + k + '"]'); if (b) b.disabled = dis; });
+  }
+  function renderPage() {
+    var el = $('lbwNbPage'); if (!el) return;
+    var e = V.cur ? NB.get(V.cur) : null;
+    if (!e) {
+      el.innerHTML = '<div class="lbw-nbp-blank"><div class="big">✎</div><h3>本子还没有写下第一页</h3><p>完成一个台面实验、点右栏「记入记录本」后，本子会自动写上一页：实验目的、步骤、现象与读数、结论都在上面，你还可以在「我的记录」里补写反思、误差分析或疑问。</p><p class="tip">页数会一直保留在本机；做新实验再记一次，就会多一页。</p></div>';
+      return;
+    }
+    var list = NB.list(), idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === e.id) idx = i;
+    var pageNo = list.length - idx, ft = NB.fmt(e.createdAt);
+    var done = (e.steps || []).filter(function (s) { return s.done; }).length;
+    var h = '';
+    h += '<div class="lbw-nbp-head"><div class="lbw-nbp-no">第 <b>' + pageNo + '</b> 页</div><div class="lbw-nbp-meta">' + esc(e.date) + ' ' + esc(e.time) + ' · ' + esc(ft.week) + '</div><div class="lbw-nbp-stamp">已记录</div></div>';
+    h += '<div class="lbw-nbp-tagline"><span class="s-' + esc(e.subject || 'x') + '">' + esc(e.subjectName || e.subject) + '</span><span>' + esc(e.stationName || e.station) + '</span></div>';
+    h += '<h3 class="lbw-nbp-title">' + esc(e.title) + '</h3>';
+    if (e.goal) h += '<p class="lbw-nbp-goal"><em>实验目的</em>' + esc(e.goal) + '</p>';
+    h += '<div class="lbw-nbp-sec"><h4>实验步骤 <span>' + done + '/' + (e.steps || []).length + ' 步完成</span></h4><ol class="lbw-nbp-steps">';
+    (e.steps || []).forEach(function (s) { h += '<li class="' + (s.done ? 'ok' : '') + '"><i>' + (s.done ? '✓' : '') + '</i>' + esc(s.text) + '</li>'; });
+    h += '</ol></div>';
+    h += '<div class="lbw-nbp-sec"><h4>现象与读数</h4>';
+    if (e.phenomena && e.phenomena.length) h += '<div class="lbw-nbp-phen">' + e.phenomena.map(function (p) { return '<span>✦ ' + esc(p) + '</span>'; }).join('') + '</div>';
+    if (e.readouts && e.readouts.length) h += '<div class="lbw-nbp-reads">' + e.readouts.map(function (r) { return '<div><span>' + esc(r.label) + '</span><b>' + esc(r.value) + '</b></div>'; }).join('') + '</div>';
+    if (!(e.phenomena || []).length && !(e.readouts || []).length) h += '<p class="lbw-nbp-none">本实验没有数值读数，以操作步骤与结论为准。</p>';
+    h += '</div>';
+    if (e.conclusion) {
+      h += '<div class="lbw-nbp-sec"><h4>实验结论</h4><div class="lbw-nbp-res"><b>' + esc(e.conclusion.title) + '</b><ul>' + (e.conclusion.lines || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div></div>';
+    }
+    h += '<div class="lbw-nbp-sec lbw-nbp-note"><h4>我的记录 · 反思与疑问 <span id="lbwNbSaved">' + (e.note ? '已保存' : '输入后自动保存') + '</span></h4>' +
+      '<textarea id="lbwNbNote" data-nb-note rows="3" placeholder="写下今天的操作体会、误差分析、易错点或还想追问的问题……">' + esc(e.note || '') + '</textarea></div>';
+    h += '<div class="lbw-nbp-foot"><span>全真实验室 · 台面操作实验记录 · 第 ' + pageNo + ' 页</span><button type="button" class="lbw-nbp-del" data-nb="del">删除本页</button></div>';
+    el.innerHTML = h;
+  }
+  function refresh() {
+    if (!V.el) return;
+    var list = NB.list();
+    if (V.cur && !NB.get(V.cur)) V.cur = list.length ? list[0].id : null;
+    if (!V.cur && list.length && V.open) V.cur = list[0].id;
+    renderList(); renderPage();
+  }
+  function open(id) {
+    if (!V.el) return;
+    V.open = true; V.el.classList.add('on'); V.el.setAttribute('aria-hidden', 'false');
+    if (id && NB.get(id)) V.cur = id;
+    else if (!V.cur || !NB.get(V.cur)) { var l = NB.list(); V.cur = l.length ? l[0].id : null; }
+    V.armed = null; refresh(); toTop();
+  }
+  function close() {
+    if (!V.el) return;
+    V.open = false; V.el.classList.remove('on'); V.el.setAttribute('aria-hidden', 'true');
+    clearTimeout(V.armedTimer); V.armed = null;
+    if (V.opts && typeof V.opts.onClose === 'function') V.opts.onClose();
+  }
+  root.LabBenchNotebookView = {
+    version: '1.0.0', ensure: ensure, open: open, close: close, isOpen: function () { return V.open; },
+    currentId: function () { return V.cur; }, select: select, refresh: refresh, el: function () { return V.el; }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

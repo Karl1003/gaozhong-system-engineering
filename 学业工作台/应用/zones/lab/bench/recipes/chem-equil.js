@@ -66,6 +66,14 @@
       if (obj.uid === 'rack') return '3 支试管';
       return '';
     },
+    phenomenon: function (S) {
+      var f = S.flags, out = [];
+      if (f.feAdded) out.push({ uid: 't2', text: '暗红加深 · Fe(SCN)₃ 增多', tone: 'ok' });
+      if (f.kscnAdded) out.push({ uid: 't3', text: '深红加深 · Fe(SCN)₃ 增多', tone: 'ok' });
+      if (f.naohAdded) out.push({ uid: 't1', text: '红褐色 Fe(OH)₃ 沉淀 · 红色变浅', tone: 'warn' });
+      if (f.feAdded && f.kscnAdded && f.naohAdded) out.push({ uid: 'rack', text: '对照：②③加深 / ①变浅', tone: '' });
+      return out;
+    },
     readouts: function (S) {
       var f = S.flags;
       function col(uid, done, txt) { return { label: uid, value: (f[done] ? txt : '橙红色（未加试剂）') }; }

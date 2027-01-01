@@ -1,0 +1,719 @@
+{
+  "schema": "p209/question-sample-verify/v1",
+  "generatedAt": "2027-01-01",
+  "result": "PASS",
+  "passed": 83,
+  "failed": 0,
+  "total": 83,
+  "summary": {
+    "questions": 19,
+    "images": 325,
+    "imagesByQuestion": {
+      "Q1": 2,
+      "Q2": 2,
+      "Q3": 3,
+      "Q4": 10,
+      "Q5": 4,
+      "Q6": 9,
+      "Q7": 15,
+      "Q8": 4,
+      "Q9": 5,
+      "Q10": 7,
+      "Q11": 16,
+      "Q12": 15,
+      "Q13": 36,
+      "Q14": 37,
+      "Q15": 2,
+      "Q16": 28,
+      "Q17": 54,
+      "Q18": 68,
+      "Q19": 8
+    },
+    "countsByQuestion": {
+      "Q1": {
+        "stem": 0,
+        "options": 1,
+        "answer": 0,
+        "analysis": 1,
+        "total": 2
+      },
+      "Q2": {
+        "stem": 0,
+        "options": 0,
+        "answer": 0,
+        "analysis": 2,
+        "total": 2
+      },
+      "Q3": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 0,
+        "total": 3
+      },
+      "Q4": {
+        "stem": 0,
+        "options": 8,
+        "answer": 0,
+        "analysis": 2,
+        "total": 10
+      },
+      "Q5": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 1,
+        "total": 4
+      },
+      "Q6": {
+        "stem": 1,
+        "options": 2,
+        "answer": 0,
+        "analysis": 6,
+        "total": 9
+      },
+      "Q7": {
+        "stem": 2,
+        "options": 1,
+        "answer": 0,
+        "analysis": 12,
+        "total": 15
+      },
+      "Q8": {
+        "stem": 0,
+        "options": 1,
+        "answer": 0,
+        "analysis": 3,
+        "total": 4
+      },
+      "Q9": {
+        "stem": 1,
+        "options": 4,
+        "answer": 0,
+        "analysis": 0,
+        "total": 5
+      },
+      "Q10": {
+        "stem": 2,
+        "options": 3,
+        "answer": 0,
+        "analysis": 2,
+        "total": 7
+      },
+      "Q11": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 8,
+        "total": 16
+      },
+      "Q12": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 7,
+        "total": 15
+      },
+      "Q13": {
+        "stem": 8,
+        "options": 9,
+        "answer": 0,
+        "analysis": 19,
+        "total": 36
+      },
+      "Q14": {
+        "stem": 12,
+        "options": 5,
+        "answer": 0,
+        "analysis": 20,
+        "total": 37
+      },
+      "Q15": {
+        "stem": 2,
+        "options": 0,
+        "answer": 0,
+        "analysis": 0,
+        "total": 2
+      },
+      "Q16": {
+        "stem": 14,
+        "options": 0,
+        "answer": 3,
+        "analysis": 11,
+        "total": 28
+      },
+      "Q17": {
+        "stem": 24,
+        "options": 0,
+        "answer": 8,
+        "analysis": 22,
+        "total": 54
+      },
+      "Q18": {
+        "stem": 25,
+        "options": 0,
+        "answer": 19,
+        "analysis": 24,
+        "total": 68
+      },
+      "Q19": {
+        "stem": 4,
+        "options": 0,
+        "answer": 2,
+        "analysis": 2,
+        "total": 8
+      }
+    },
+    "assetsTotalBytes": 706475,
+    "textBlocks": 482,
+    "textChars": 8383,
+    "textCharsByQuestion": {
+      "1": 275,
+      "2": 356,
+      "3": 322,
+      "4": 289,
+      "5": 391,
+      "6": 320,
+      "7": 233,
+      "8": 439,
+      "9": 489,
+      "10": 370,
+      "11": 404,
+      "12": 258,
+      "13": 246,
+      "14": 428,
+      "15": 430,
+      "16": 776,
+      "17": 801,
+      "18": 813,
+      "19": 743
+    },
+    "paperSections": [
+      {
+        "id": "section-choice",
+        "title": "单选题",
+        "srcLine": 28,
+        "srcOffset": 660
+      },
+      {
+        "id": "section-free",
+        "title": "简答题（综合题）",
+        "srcLine": 89,
+        "srcOffset": 12768
+      }
+    ],
+    "defects": {
+      "total": 93,
+      "sourceLevel": 1,
+      "questionLevel": 92,
+      "perQuestion": {
+        "Q1": 3,
+        "Q2": 3,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 3,
+        "Q6": 5,
+        "Q7": 3,
+        "Q8": 4,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 4,
+        "Q13": 6,
+        "Q14": 8,
+        "Q15": 7,
+        "Q16": 6,
+        "Q17": 7,
+        "Q18": 7,
+        "Q19": 7
+      }
+    },
+    "needsHumanReview": {
+      "entries": 47,
+      "singleImages": 31,
+      "groupEntries": 16,
+      "groupFiles": 286,
+      "coveredImages": 317,
+      "uncoveredImages": [
+        "001.jpg",
+        "318.jpg",
+        "319.jpg",
+        "320.jpg",
+        "321.gif",
+        "322.jpg",
+        "323.jpg",
+        "325.jpg"
+      ]
+    },
+    "roleCounts": {
+      "options-table": 3,
+      "analysis-reaction": 1,
+      "analysis-formula": 129,
+      "option-formula": 44,
+      "option-figure": 1,
+      "stem-figure": 17,
+      "analysis-figure": 2,
+      "stem-formula": 80,
+      "analysis-structure": 6,
+      "option-equation": 2,
+      "analysis-equation": 2,
+      "answer-orbital": 1,
+      "answer-formula": 29,
+      "analysis-orbital": 1,
+      "stem-route-map": 1,
+      "subquestion-example": 1,
+      "subquestion-structure": 1,
+      "subquestion-formula": 1,
+      "answer-equation": 1,
+      "answer-structure": 1,
+      "analysis-pathway": 1
+    },
+    "dataBytes": 401532,
+    "htmlBytes": 176601,
+    "dataSha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b",
+    "htmlSha256": "330c30a448bafa27d4cf35da8a91d8247097ee41c4540c498766607f3ddc116d"
+  },
+  "checks": [
+    {
+      "name": "01 五个来源小样 data 均冻结：bytes/sha256 与预期及 mergeSources 一致（只读未改）",
+      "pass": true,
+      "detail": "v35-化学2024小样:5e91b277/22093 v35-化学2024Q2Q12:bd426be1/140421 v35-化学2024高图题:4e4b1528/78520 v35-化学2024Q15Q16:11050b5b/44181 v35-化学2024简答高图题:582ef4d0/118784"
+    },
+    {
+      "name": "02 源 MD 冻结：sha256/bytes 与 source 元数据及预期一致",
+      "pass": true,
+      "detail": "54a4b5af5e956eb1 38135 B"
+    },
+    {
+      "name": "03 schema=p209/question-sample/v1 · version=v1-fullpaper · generatedAt 固定 · 标题含 19 题 325 图",
+      "pass": true,
+      "detail": "p209/question-sample/v1 / v1-fullpaper / 2027-01-01"
+    },
+    {
+      "name": "04 卷面元数据：HB-016 化学 2024 湖北 · 19 题（15 单选 + 4 简答）· 100 分 · 75 分钟备注",
+      "pass": true,
+      "detail": "choice=15 free=4 score=100 duration=75"
+    },
+    {
+      "name": "05 questions 恰 19 题且题号 1—19 连续唯一",
+      "pass": true,
+      "detail": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+    },
+    {
+      "name": "Q01 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024小样 · Q1"
+    },
+    {
+      "name": "Q02 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q2"
+    },
+    {
+      "name": "Q03 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q3"
+    },
+    {
+      "name": "Q04 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q4"
+    },
+    {
+      "name": "Q05 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q5"
+    },
+    {
+      "name": "Q06 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q6"
+    },
+    {
+      "name": "Q07 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q7"
+    },
+    {
+      "name": "Q08 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q8"
+    },
+    {
+      "name": "Q09 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q9"
+    },
+    {
+      "name": "Q10 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q10"
+    },
+    {
+      "name": "Q11 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q11"
+    },
+    {
+      "name": "Q12 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q2Q12 · Q12"
+    },
+    {
+      "name": "Q13 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024高图题 · Q13"
+    },
+    {
+      "name": "Q14 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024高图题 · Q14"
+    },
+    {
+      "name": "Q15 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q15Q16 · Q15"
+    },
+    {
+      "name": "Q16 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024Q15Q16 · Q16"
+    },
+    {
+      "name": "Q17 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024简答高图题 · Q17"
+    },
+    {
+      "name": "Q18 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024简答高图题 · Q18"
+    },
+    {
+      "name": "Q19 合并题对象与来源小样深度相等（不改写）",
+      "pass": true,
+      "detail": "v35-化学2024小样 · Q19"
+    },
+    {
+      "name": "06 题型分值：15 单选×3=45 分；Q16—Q19 简答 13/14/14/14=55 分；合计 100 分",
+      "pass": true,
+      "detail": "choice=15/45 free=4/55 Q16:13,Q17:14,Q18:14,Q19:14"
+    },
+    {
+      "name": "07 15 道单选答案序列与 selectedChoice 一致：C/D/B/B/A/B/A/B/D/C/C/D/C/B/B",
+      "pass": true,
+      "detail": "C D B B A B A B D C C D C B B"
+    },
+    {
+      "name": "08 4 道简答题 answer=null，均以 answerBlocks 承载参考答案且有 analysisBlocks",
+      "pass": true,
+      "detail": "Q16 ansBlocks=10 anaBlocks=26 Q17 ansBlocks=17 anaBlocks=45 Q18 ansBlocks=40 anaBlocks=50 Q19 ansBlocks=8 anaBlocks=7"
+    },
+    {
+      "name": "09 解析缺口如实保留：Q18 analysisGapNote 声明缺（3）；Q19 missingAnalysisItems=[1,4]",
+      "pass": true,
+      "detail": "Q18=源解析只给（1）（2）（4），缺（3）的解析；此… Q19=[1,4]"
+    },
+    {
+      "name": "10 小题结构双形态兼容：Q16/Q17/Q18 的 subquestions 标签 6/3/4 个；Q19 subQuestions 6 个对象且 no=1—6；Q1 subQuestions=[]",
+      "pass": true,
+      "detail": "Q16=（1）,（2）,（3）,（4）,（5）,（6） Q17=（1）,（2）,（3） Q18=（1）,（2）,（3）,（4） Q19 subQuestions=123456"
+    },
+    {
+      "name": "11 选项模型：12 道 inline-options（各 4 项 A—D 且首块以字母开头）+ 3 道 image-table（001/033/046.jpg，占位噪声 AA BB CC DD）",
+      "pass": true,
+      "detail": "inline=12 table=3 [001.jpg,033.jpg,046.jpg]"
+    },
+    {
+      "name": "12 325 图清单：数量 325、唯一 325、文件序列 001—325（323 jpg + 292.gif + 321.gif）",
+      "pass": true,
+      "detail": "325 unique=325"
+    },
+    {
+      "name": "13 清单按题号单调排列，题号均在 1—19 内",
+      "pass": true,
+      "detail": "first=1/001.jpg last=19/325.jpg"
+    },
+    {
+      "name": "IMG-Q01 本题清单图数=2 且文件连续、与块计数 total=2 一致",
+      "pass": true,
+      "detail": "001.jpg—002.jpg (2) counts={\"stem\":0,\"options\":1,\"answer\":0,\"analysis\":1,\"total\":2}"
+    },
+    {
+      "name": "IMG-Q02 本题清单图数=2 且文件连续、与块计数 total=2 一致",
+      "pass": true,
+      "detail": "003.jpg—004.jpg (2) counts={\"stem\":0,\"options\":0,\"answer\":0,\"analysis\":2,\"total\":2}"
+    },
+    {
+      "name": "IMG-Q03 本题清单图数=3 且文件连续、与块计数 total=3 一致",
+      "pass": true,
+      "detail": "005.jpg—007.jpg (3) counts={\"stem\":0,\"options\":3,\"answer\":0,\"analysis\":0,\"total\":3}"
+    },
+    {
+      "name": "IMG-Q04 本题清单图数=10 且文件连续、与块计数 total=10 一致",
+      "pass": true,
+      "detail": "008.jpg—017.jpg (10) counts={\"stem\":0,\"options\":8,\"answer\":0,\"analysis\":2,\"total\":10}"
+    },
+    {
+      "name": "IMG-Q05 本题清单图数=4 且文件连续、与块计数 total=4 一致",
+      "pass": true,
+      "detail": "018.jpg—021.jpg (4) counts={\"stem\":0,\"options\":3,\"answer\":0,\"analysis\":1,\"total\":4}"
+    },
+    {
+      "name": "IMG-Q06 本题清单图数=9 且文件连续、与块计数 total=9 一致",
+      "pass": true,
+      "detail": "022.jpg—030.jpg (9) counts={\"stem\":1,\"options\":2,\"answer\":0,\"analysis\":6,\"total\":9}"
+    },
+    {
+      "name": "IMG-Q07 本题清单图数=15 且文件连续、与块计数 total=15 一致",
+      "pass": true,
+      "detail": "031.jpg—045.jpg (15) counts={\"stem\":2,\"options\":1,\"answer\":0,\"analysis\":12,\"total\":15}"
+    },
+    {
+      "name": "IMG-Q08 本题清单图数=4 且文件连续、与块计数 total=4 一致",
+      "pass": true,
+      "detail": "046.jpg—049.jpg (4) counts={\"stem\":0,\"options\":1,\"answer\":0,\"analysis\":3,\"total\":4}"
+    },
+    {
+      "name": "IMG-Q09 本题清单图数=5 且文件连续、与块计数 total=5 一致",
+      "pass": true,
+      "detail": "050.jpg—054.jpg (5) counts={\"stem\":1,\"options\":4,\"answer\":0,\"analysis\":0,\"total\":5}"
+    },
+    {
+      "name": "IMG-Q10 本题清单图数=7 且文件连续、与块计数 total=7 一致",
+      "pass": true,
+      "detail": "055.jpg—061.jpg (7) counts={\"stem\":2,\"options\":3,\"answer\":0,\"analysis\":2,\"total\":7}"
+    },
+    {
+      "name": "IMG-Q11 本题清单图数=16 且文件连续、与块计数 total=16 一致",
+      "pass": true,
+      "detail": "062.jpg—077.jpg (16) counts={\"stem\":3,\"options\":5,\"answer\":0,\"analysis\":8,\"total\":16}"
+    },
+    {
+      "name": "IMG-Q12 本题清单图数=15 且文件连续、与块计数 total=15 一致",
+      "pass": true,
+      "detail": "078.jpg—092.jpg (15) counts={\"stem\":3,\"options\":5,\"answer\":0,\"analysis\":7,\"total\":15}"
+    },
+    {
+      "name": "IMG-Q13 本题清单图数=36 且文件连续、与块计数 total=36 一致",
+      "pass": true,
+      "detail": "093.jpg—128.jpg (36) counts={\"stem\":8,\"options\":9,\"answer\":0,\"analysis\":19,\"total\":36}"
+    },
+    {
+      "name": "IMG-Q14 本题清单图数=37 且文件连续、与块计数 total=37 一致",
+      "pass": true,
+      "detail": "129.jpg—165.jpg (37) counts={\"stem\":12,\"options\":5,\"answer\":0,\"analysis\":20,\"total\":37}"
+    },
+    {
+      "name": "IMG-Q15 本题清单图数=2 且文件连续、与块计数 total=2 一致",
+      "pass": true,
+      "detail": "166.jpg—167.jpg (2) counts={\"stem\":2,\"options\":0,\"answer\":0,\"analysis\":0,\"total\":2}"
+    },
+    {
+      "name": "IMG-Q16 本题清单图数=28 且文件连续、与块计数 total=28 一致",
+      "pass": true,
+      "detail": "168.jpg—195.jpg (28) counts={\"stem\":14,\"options\":0,\"answer\":3,\"analysis\":11,\"total\":28}"
+    },
+    {
+      "name": "IMG-Q17 本题清单图数=54 且文件连续、与块计数 total=54 一致",
+      "pass": true,
+      "detail": "196.jpg—249.jpg (54) counts={\"stem\":24,\"options\":0,\"answer\":8,\"analysis\":22,\"total\":54}"
+    },
+    {
+      "name": "IMG-Q18 本题清单图数=68 且文件连续、与块计数 total=68 一致",
+      "pass": true,
+      "detail": "250.jpg—317.jpg (68) counts={\"stem\":25,\"options\":0,\"answer\":19,\"analysis\":24,\"total\":68}"
+    },
+    {
+      "name": "IMG-Q19 本题清单图数=8 且文件连续、与块计数 total=8 一致",
+      "pass": true,
+      "detail": "318.jpg—325.jpg (8) counts={\"stem\":4,\"options\":0,\"answer\":2,\"analysis\":2,\"total\":8}"
+    },
+    {
+      "name": "14 assets/ 恰为 325 张原图（无多余/无缺图、文件名与清单一致）",
+      "pass": true,
+      "detail": "count=325"
+    },
+    {
+      "name": "15 assets 与清单逐字节一致：sha256 + 字节数 325/325",
+      "pass": true,
+      "detail": "325/325 bad=无"
+    },
+    {
+      "name": "16 清单与原始图库 HB-016/ext 逐字节一致：sha256 + 字节数 325/325",
+      "pass": true,
+      "detail": "325/325 bad=无"
+    },
+    {
+      "name": "17 清单宽高独立重测一致：325/325",
+      "pass": true,
+      "detail": "325/325 bad=无"
+    },
+    {
+      "name": "18 assets 总字节 = 清单合计 = 706,475 B；jpg 323 + gif 2",
+      "pass": true,
+      "detail": "706475 B jpg=323 gif=2"
+    },
+    {
+      "name": "19 数据块级文档顺序引图 = 325 张、无重无漏，顺序 001—325 与清单完全一致",
+      "pass": true,
+      "detail": "refs=325 unique=325 first=001.jpg last=325.jpg"
+    },
+    {
+      "name": "20 全部 325 个图引用块字段与清单一致（width/height/alt/role/srcLine 正整数）",
+      "pass": true,
+      "detail": "325/325 bad=无"
+    },
+    {
+      "name": "21 清单 role 分布与 stats.roleCounts 一致（21 类角色）",
+      "pass": true,
+      "detail": "analysis-equation=2 analysis-figure=2 analysis-formula=129 analysis-orbital=1 analysis-pathway=1 analysis-reaction=1 analysis-structure=6 answer-equation=1 answer-formula=29 answer-orbital=1 answer-structure=1 option-equation=2 option-figure=1 option-formula=44 options-table=3 stem-figure=17 stem-formula=80 stem-route-map=1 subquestion-example=1 subquestion-formula=1 subquestion-structure=1"
+    },
+    {
+      "name": "22 文本块合计：482 块 / 8,383 字（squash），与 5 源小样逐项合计一致，且等于 stats",
+      "pass": true,
+      "detail": "merged={\"blocks\":482,\"chars\":8383} source={\"blocks\":482,\"chars\":8383}"
+    },
+    {
+      "name": "23 源缺陷：卷级 4 条重复 D0 去重为 1 条 + 题目级 92 条 = 93 条，id 唯一，逐题条数 3/3/3/3/3/5/3/4/5/4/4/4/6/8/7/6/7/7/7",
+      "pass": true,
+      "detail": "paper=1 q=92 uniqueIds=93 perQ=3,3,3,3,3,5,3,4,5,4,4,4,6,8,7,6,7,7,7"
+    },
+    {
+      "name": "24 19 题题目级 sourceDefects 与来源小样逐项深度相等（只登记不改源）",
+      "pass": true,
+      "detail": "checked=19"
+    },
+    {
+      "name": "25 待人工复核：47 项 = 31 单图 + 16 组 286 图；并集 317/325，未列 8 张=001/318/319/320/321/322/323/325；Q1 两条单图按源无 kind 字段原样保留",
+      "pass": true,
+      "detail": "entries=47 singles=31 groups=16 groupFiles=286 covered=317 missingKindSingles=2 uncovered=001.jpg,318.jpg,319.jpg,320.jpg,321.gif,322.jpg,323.jpg,325.jpg"
+    },
+    {
+      "name": "26 stats 汇总字段与独立重算一致",
+      "pass": true,
+      "detail": "{\"images\":325,\"bytes\":706475,\"defects\":93,\"review\":47,\"covered\":317}"
+    },
+    {
+      "name": "27 paperSections 2 条：单选题（L28/660）与简答题（综合题）（L89/12768）；源偏移/行号精确；section-free 与 Q15Q16 小样一致",
+      "pass": true,
+      "detail": "section-choice:单选题@660/L28 | section-free:简答题（综合题）@12768/L89"
+    },
+    {
+      "name": "28 mergeSources 5 个来源：题号并集 1—19 不重不漏、图数合计 325、来源目录与冻结表一致",
+      "pass": true,
+      "detail": "v35-化学2024小样:Q1/19:10图 | v35-化学2024Q2Q12:Q2/3/4/5/6/7/8/9/10/11/12:90图 | v35-化学2024高图题:Q13/14:73图 | v35-化学2024Q15Q16:Q15/16:30图 | v35-化学2024简答高图题:Q17/18:122图"
+    },
+    {
+      "name": "29 mergeNotes 6 条（schema 差异 / 缺陷去重 / 复核覆盖 / 答案口径 / 行锚点 / generatedAt），id 连续且文本非空",
+      "pass": true,
+      "detail": "MN-01,MN-02,MN-03,MN-04,MN-05,MN-06"
+    },
+    {
+      "name": "30 index.html 恰 19 个题卡（id/data-q = q1—q19，data-source-sample 与来源一致）",
+      "pass": true,
+      "detail": "cards=19"
+    },
+    {
+      "name": "31 页面导航：全部 + Q1—Q19 共 20 个筛选链接，href/data-q 对应正确",
+      "pass": true,
+      "detail": "links=20"
+    },
+    {
+      "name": "32 HTML 恰 325 个 <img>，全部为 assets/ 相对路径，图序 001—325 与清单一致",
+      "pass": true,
+      "detail": "img=325 first=001.jpg last=325.jpg"
+    },
+    {
+      "name": "33 HTML 325 张图的 width/height/alt 与清单逐项一致（alt 经 HTML 转义比对）",
+      "pass": true,
+      "detail": "325/325 bad=无"
+    },
+    {
+      "name": "34 HTML 325 个 figcaption = 「file · W×H · 角色中文名」，与清单 role 映射一致",
+      "pass": true,
+      "detail": "figcaptions=325"
+    },
+    {
+      "name": "35 大题导语 2 条位于正确位置：section-choice 在 Q1 前，section-free 在 Q15 后 Q16 前（DOM 顺序）",
+      "pass": true,
+      "detail": "idx choice=7648 q1=7784 q15=72474 free=75837 q16=75958"
+    },
+    {
+      "name": "36 Q19 结构化小问渲染：恰 6 个 subq（no=1—6），其他题不产生 subq 容器",
+      "pass": true,
+      "detail": "subq=1,2,3,4,5,6"
+    },
+    {
+      "name": "37 页面解析缺口提示 2 条：Q18 缺（3）原样 + Q19 缺（1）（4）生成提示，均声明未臆补",
+      "pass": true,
+      "detail": "源解析只给（1）（2）（4），缺（3）的解析；此处只显示源文已有解析，未臆补。 | 源解析缺（1）（4）的解析；此处只显示源文已有解析，未臆补。"
+    },
+    {
+      "name": "38 双态开关：默认 body.answers-hidden；CSS 隐藏 .solution；只看题面/显示答案与解析按钮与 aria-pressed 齐全",
+      "pass": true,
+      "detail": "defaultHidden=true css=true"
+    },
+    {
+      "name": "39 hash 路由：QIDS 19 个、#all/#qN 与 -a 答案态、hashchange 监听、单题时同步显隐导语",
+      "pass": true,
+      "detail": "qids=19 all-a=true -a=true"
+    },
+    {
+      "name": "40 离线单文件：无 http(s) 外链、无 <link>/外链 script/@import/url()/协议相对链接/base64 内嵌图",
+      "pass": true,
+      "detail": "len=122408"
+    },
+    {
+      "name": "41 解答区结构：19 个 solution；15 条单选题「正确答案 + 故选」行；4 个「参考答案」标题；19 个「解析」标题",
+      "pass": true,
+      "detail": "solution=19 ansline=15 refAns=4 analysis=19"
+    },
+    {
+      "name": "42 端题渲染要点：Q1 选项表 001.jpg 且不把占位噪声当选项文本；Q19 六个小问 + 318/321/323/325 图均在卡内",
+      "pass": true,
+      "detail": "q1=true q19=true"
+    },
+    {
+      "name": "43 页面来源署名：19 张题卡按 5 个来源小样分布 2/11/2/2/2",
+      "pass": true,
+      "detail": "v35-化学2024小样=2 v35-化学2024Q2Q12=11 v35-化学2024高图题=2 v35-化学2024Q15Q16=2 v35-化学2024简答高图题=2"
+    },
+    {
+      "name": "44 页头/页脚口径：19 题 325 图、100 分、706,475 B、源缺陷 93、复核 317/325 均有明示",
+      "pass": true,
+      "detail": "header/footer stats"
+    },
+    {
+      "name": "45 确定性：连续两次重建 data / index.html / assets(325) 联合哈希一致",
+      "pass": true,
+      "detail": "digest=e5319e5ba0d43b50"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "E1 Q1 题面态（单选题导语 + 选项表 001.jpg）",
+      "file": "edge-q1.png",
+      "pass": true,
+      "detail": "1100×1072 · 266545 B"
+    },
+    {
+      "name": "E1 Q16 题面态（简答题导语 + 长题干）",
+      "file": "edge-q16.png",
+      "pass": true,
+      "detail": "1100×2964 · 442606 B"
+    },
+    {
+      "name": "E1 Q19 答案态（6 小问 + 参考答案/解析 + 缺口提示）",
+      "file": "edge-q19-answers.png",
+      "pass": true,
+      "detail": "1100×3740 · 559320 B"
+    },
+    {
+      "name": "E1 全部视图顶部（整卷导航 + 导语 + Q1）",
+      "file": "edge-all-top.png",
+      "pass": true,
+      "detail": "1100×1800 · 322809 B"
+    }
+  ]
+}

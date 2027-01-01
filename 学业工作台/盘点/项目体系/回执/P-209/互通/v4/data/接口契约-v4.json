@@ -2,7 +2,7 @@
   "schema": "p209/interop-contract/v4",
   "version": "4.0.0",
   "packageId": "p209-interop-v4",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "status": "available-for-consumption",
   "owner": "P-209 应试专项（互通 v4 并行通道）",
   "purpose": "P-209 互通 v4 的统一入口契约：一个索引、一个 CLI、一个解析器、四种键（questionId / unitId / knowledgeId / modelId）取合并视图；v2/v3 的桥文件仍可单独消费，但新消费方只记 v4 入口。",
@@ -78,11 +78,17 @@
     "R2 不伪造：题→考点（knowledge 层）与 题→P-206 考法无正式外键，一律 null 并在 note 说明",
     "R3 不重复：不重算关系/考法/证据/回炉，直接引用 v2/v3 结果；v2/v3 桥文件继续可单独消费",
     "R4 不写上游：只落 v4/；其他项目只出草案（drafts/）与提案（data/提案-其他项目-v4.json）",
-    "R5 基线钉死：verify 对 channels/_基线-pins-v4.json 重算 SHA-256，任一漂移 FAIL",
+    "R5 基线双锁：_基线-pins-v4.json 对 P-209 互通自有层（v1/v2/v3 数据 + v4 规范/通道/草案）逐字节 SHA-256 严格锁，失配即 FAIL；对其他项目上游活文件（状态/回执/content/应用等）只记快照并锁存在，快照后漂移记入 verify-report.upstreamDrift，不计 FAIL，但漂移即表示应重跑刷新链（build-channel → _make-pins → build）",
     "R6 fixtureOnly：samples/*.fixture.json 带 fixtureOnly:true，不入任何正式写入路径",
     "R7 与应试专项正式源不重合：不读不写 v33 回写、pending62、复合卡裁定、v19 判断库、物理判断卡、v26 题模层、v2-split",
     "R8 草案只提案：drafts/<id>/check.mjs 当前应 PENDING；目标采纳后 check 转 PASS/PARTIAL，由目标项目窗或 P-209 重跑 v4 build 刷新索引"
   ],
+  "locks": {
+    "model": "dual-lock",
+    "frozen": "P-209 互通自有层（回执/P-209/互通/ 下的 v1/v2/v3 数据 + v4 规范/通道/草案/脚本）：verify 逐字节 SHA-256 严格锁，失配即 FAIL",
+    "upstream": "其他项目活文件（状态/回执/content/应用/料 等）：只锁存在，快照 SHA-256 记入 _基线-pins-v4.json，快照后漂移记入 reports/verify-report.json#upstreamDrift，不计 FAIL；漂移即应重跑刷新链",
+    "refresh": "node channels/proposal-adoption/build-channel.mjs && node channels/content-resource/build-channel.mjs && node channels/_make-pins-v4.mjs && node build.mjs && node make-samples.mjs && node verify.mjs"
+  },
   "adoptionAccount": {
     "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/提案采纳账-v4.json",
     "total": 46,
@@ -90,7 +96,18 @@
       "no-active-window": 26,
       "not-adopted": 19,
       "partial": 1
-    }
+    },
+    "summaryKeys": [
+      "total",
+      "byAdoption",
+      "byTo（展示串计数）",
+      "byToId（归一后的 P-### id 计数）",
+      "needsFieldDraft",
+      "withDraft",
+      "byDraftId（按 draftRef 聚合的草案挂接条数）",
+      "byDraftState（草案 check 状态计数，取自采用草案索引 summary.byState）"
+    ],
+    "filterNote": "lookup adoption --to X 按 entries[].toIds 包含 X 过滤（复合目标如 \"P-402/P-401\"、\"P-211…P-216\" 均已展开为 id 数组）"
   },
   "drafts": {
     "index": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/采用草案索引-v4.json",
@@ -99,11 +116,22 @@
       "p201-todayplan-questionids",
       "p208-stage-question-pointer",
       "p210-six-card-hooks",
-      "p300-param-direct"
+      "p300-param-direct",
+      "p402-resource-section-remap",
+      "p207-types-section-registry",
+      "p202-section-labs-coverage"
     ],
     "states": {
-      "PENDING": 5
-    }
+      "PENDING": 8
+    },
+    "checkNote": "check.passed/total 是 check.mjs 全部断言的通过数（含基线/形状/确定性等运维断言）；counts.acceptance 才是采纳验收项数。check.exit 约定 PENDING/PASS→0、PARTIAL/DRIFT→2（stateExitOk 为构建时实测校验）"
+  },
+  "exitCodes": {
+    "ok": 0,
+    "notFound": 2,
+    "shapeOrKind": 3,
+    "usage": 64,
+    "note": "lookup-v4.mjs 与 adapters/unified-resolver.mjs 共用 lib/interop-v4.mjs#EXIT/exitOf；E_KIND/E_SHAPE→3，E_USAGE（含缺参）→64，未知 id/E_INDEX→2"
   },
   "proposals": {
     "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/提案-其他项目-v4.json"

@@ -2,34 +2,34 @@
   "schema": "p209/interop-v4/build-report",
   "version": "4.0.0",
   "packageId": "p209-interop-v4",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
-  "at": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
+  "at": "2027-01-01T12:00:00+08:00",
   "outputs": 6,
   "files": [
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json",
-      "bytes": 3402689,
-      "sha256": "4a7be9911dc5173ebce9948e320b1ae2f523477d0951b57e3c9c01d13dbbb509"
+      "bytes": 3403134,
+      "sha256": "60dfa5750c1500b26f60ef47fdf146fd44200729fa92eb17211fa80605799040"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/采用草案索引-v4.json",
-      "bytes": 13935,
-      "sha256": "6269c70c0252745288b9963a7d628e907993024eacf944a1320c4cf43519f32a"
+      "bytes": 20831,
+      "sha256": "2856438d9c7fbb55dcabca31a82f4e2f71d0fbebaea8e56e7132fdca4683299b"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/提案采纳账-v4.json",
-      "bytes": 117286,
-      "sha256": "af880c6e3956c0f12674e2fa67f37f0ef63a62b2197a45d3097dae47e44d18e3"
+      "bytes": 121985,
+      "sha256": "641b2afa0f9334c66fc6a01469124ad97873c9f781c451c2a7d1451fc9304771"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/提案-其他项目-v4.json",
-      "bytes": 9140,
-      "sha256": "0865c3ab19bde0aed253c8b6cfcd735cdc315788878b50b4dadeeb5a56f1ee90"
+      "bytes": 14698,
+      "sha256": "55d572aed83fa7fede5f7547531d88033816905f6c761aa4be6be1565e1009f8"
     },
     {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/接口契约-v4.json",
-      "bytes": 4710,
-      "sha256": "078e1d352d3c168bd1d4d0a362a0375fcbbd276c5bc75f96e6d9a25a4cc33c17"
+      "bytes": 6864,
+      "sha256": "84ffc158f3398dd8d4765401b718b9d6391ec1a63dc16387009a55907dd3eacc"
     }
   ],
   "problems": [],
@@ -124,16 +124,19 @@
       }
     },
     "drafts": {
-      "total": 5,
+      "total": 8,
       "byState": {
-        "PENDING": 5
+        "PENDING": 8
       },
       "targets": [
         "P-401",
         "P-201",
         "P-208",
         "P-210",
-        "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）"
+        "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）",
+        "P-402 六科内容包生产（资源地图源）；P-207 知识卡与导航（节登记接口协作）",
+        "P-207 知识卡与书→单元→节导航（节登记/生成器）；P-402 六科内容包生产（题型填充）",
+        "P-205 学习节数据互联与深链 / P-202 学习节与跟课学（实验准入 P-300；节登记 P-207/P-402）"
       ]
     },
     "adoption": {
@@ -161,14 +164,44 @@
         "P-318/P-312": 1,
         "P-302": 1
       },
+      "byToId": {
+        "P-204": 6,
+        "P-401": 10,
+        "P-201": 3,
+        "P-203": 4,
+        "P-206": 2,
+        "P-200": 5,
+        "P-205": 3,
+        "P-210": 3,
+        "P-301": 2,
+        "P-402": 2,
+        "P-208": 3,
+        "P-211": 1,
+        "P-212": 1,
+        "P-213": 1,
+        "P-214": 1,
+        "P-215": 1,
+        "P-216": 1,
+        "P-300": 1,
+        "P-318": 1,
+        "P-312": 1,
+        "P-302": 1
+      },
       "needsFieldDraft": 16,
       "withDraft": 16,
-      "byDraft": {
-        "PENDING": 5
+      "byDraftId": {
+        "p401-question-knowledge": 5,
+        "p201-todayplan-questionids": 2,
+        "p210-six-card-hooks": 3,
+        "p300-param-direct": 4,
+        "p208-stage-question-pointer": 2
+      },
+      "byDraftState": {
+        "PENDING": 8
       }
     },
     "proposals": {
-      "total": 16,
+      "total": 21,
       "byTo": {
         "P-401": 2,
         "P-201": 2,
@@ -181,23 +214,43 @@
         "P-402 内容包 / P-207 知识卡与导航": 1,
         "P-206 考法结构化": 1,
         "P-205 学习节数据互联 / P-209 应试专项": 1,
-        "P300/P-301": 1
+        "P-402 六科内容包 / P-207 知识卡与导航": 1,
+        "P-205 学习节数据互联 / P-202 学习节": 1,
+        "P-300": 1,
+        "P-402": 1,
+        "P-207": 1,
+        "P-202": 1
+      },
+      "byToId": {
+        "P-401": 4,
+        "P-201": 2,
+        "P-208": 2,
+        "P-210": 2,
+        "P-301": 1,
+        "P-300": 2,
+        "P-200": 1,
+        "P-402": 4,
+        "P-206": 2,
+        "P-207": 3,
+        "P-205": 2,
+        "P-209": 1,
+        "P-202": 2
       },
       "byPriority": {
-        "P0": 3,
-        "P1": 10,
-        "P2": 3
+        "P0": 5,
+        "P1": 11,
+        "P2": 5
       },
       "byFrom": {
         "proposal-adoption": 6,
-        "content-resource": 5,
-        "adoption-draft": 5
+        "content-resource": 7,
+        "adoption-draft": 8
       },
       "channelProposals": {
         "proposal-adoption": 6,
-        "content-resource": 5
+        "content-resource": 7
       },
-      "draftAdoptionProposals": 5
+      "draftAdoptionProposals": 8
     }
   }
 }

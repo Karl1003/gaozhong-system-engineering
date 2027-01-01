@@ -1,0 +1,19 @@
+P209_V4_DRAFT_OK p210-six-card-hooks fields=5 ops=12 acceptance=6 state=PENDING
+[PASS] C0 — draft.json fields=5 ops=12 acceptance=6 fromProposals=P-C3-01/P-209-V3-C1-P03/P-C3-04/P-210-V3-01
+[PASS] C1 — 冻结 §4 与 schema 常量存在
+[PASS] C2 — 六张派工卡结构同构：YW-1-1=9H2+evidence；YY-0-2=9H2+evidence；SX-4-4=9H2+evidence；WL-3-4=9H2+evidence；HX-1-2=9H2+evidence；SW-1-2=9H2+evidence
+[PASS] C3 — land-six-subject.mjs 字节复制+回读+自测三处锚点存在（无需改 land）
+[PASS] C4 — check-run-cards.mjs exit 0：check-run-cards: PASS 运行卡 6/6（六科草案/落盘同构校验）
+[PASS] C5 — check-dispatch-pack.mjs exit 0：check-dispatch-pack: PASS 六科派工包 6/6
+[PASS] C6 — 索引基线：questions=164 withUnit=3 命中六节=0；YW-1-1:0 YY-0-2:0 SX-4-4:0 WL-3-4:0 HX-1-2:0 SW-1-2:0（与 2027-01-01 空集基线一致）
+[PENDING] A1 — 冻结 §4 尚未增 p209Refs/practiceRefs
+[PENDING] A2 — YW-1-1（P-211）：派工源与正式目标均无 p209Refs 块
+[PENDING] A3 — YY-0-2（P-213）：派工源与正式目标均无 p209Refs 块
+[PENDING] A4 — SX-4-4（P-212）：派工源与正式目标均无 p209Refs 块
+[PENDING] A5 — WL-3-4（P-214）：派工源与正式目标均无 p209Refs 块
+[PENDING] A6 — HX-1-2（P-215）：派工源与正式目标均无 p209Refs 块
+[PENDING] A7 — SW-1-2（P-216）：派工源与正式目标均无 p209Refs 块
+[PENDING] A8 — 模板已含 p209Refs 节形状说明
+[PENDING] A9 — check-run-cards.mjs 尚未收紧可选 p209Refs 校验
+[PENDING] A10 — check-dispatch-pack.mjs 已含可选 p209Refs 形状校验
+P209_V4_DRAFT p210-six-card-hooks PENDING 7/17 checks

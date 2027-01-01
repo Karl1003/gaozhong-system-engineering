@@ -1,6 +1,6 @@
 {
   "sampleOf": "提案采纳账-v4.json#summary",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "summary": {
     "total": 46,
     "byAdoption": {
@@ -26,10 +26,40 @@
       "P-318/P-312": 1,
       "P-302": 1
     },
+    "byToId": {
+      "P-204": 6,
+      "P-401": 10,
+      "P-201": 3,
+      "P-203": 4,
+      "P-206": 2,
+      "P-200": 5,
+      "P-205": 3,
+      "P-210": 3,
+      "P-301": 2,
+      "P-402": 2,
+      "P-208": 3,
+      "P-211": 1,
+      "P-212": 1,
+      "P-213": 1,
+      "P-214": 1,
+      "P-215": 1,
+      "P-216": 1,
+      "P-300": 1,
+      "P-318": 1,
+      "P-312": 1,
+      "P-302": 1
+    },
     "needsFieldDraft": 16,
     "withDraft": 16,
-    "byDraft": {
-      "PENDING": 5
+    "byDraftId": {
+      "p401-question-knowledge": 5,
+      "p201-todayplan-questionids": 2,
+      "p210-six-card-hooks": 3,
+      "p300-param-direct": 4,
+      "p208-stage-question-pointer": 2
+    },
+    "byDraftState": {
+      "PENDING": 8
     }
   },
   "needsFieldDraft": [

@@ -2,14 +2,16 @@
   "schema": "p209/interop-v4/verify-report",
   "version": "4.0.0",
   "packageId": "p209-interop-v4",
-  "at": "2027-01-01T11:00:00+08:00",
-  "total": 89,
-  "passed": 89,
+  "at": "2027-01-01T12:00:00+08:00",
+  "total": 97,
+  "passed": 97,
   "failed": 0,
   "failures": [],
-  "volatile": {
-    "note": "状态/P-*.json 为并行窗活文件：只锁存在，快照时点后漂移记录在此，不计 FAIL",
-    "count": 100,
+  "upstreamDrift": {
+    "note": "基线双锁：lock=frozen（回执/P-209/互通/ 下 P-209 自有层）逐字节严锁、失配即 FAIL；lock=upstream（其他项目活文件，含 状态/P-*.json、应用/、content/、料/、其他回执）只锁存在，快照时点后漂移记录在此，不计 FAIL；漂移即应重跑刷新链",
+    "lock": "upstream",
+    "snapshotChecks": 223,
+    "count": 0,
     "drifted": []
   },
   "checks": [
@@ -18,15 +20,17 @@
       "name": "基线 pins 可解析、schema 正确、条目≥30",
       "pass": true,
       "detail": {
-        "count": 146
+        "count": 148
       }
     },
     {
       "id": "0.2",
-      "name": "pins 源 bytes+sha256 现算一致（状态/P-*.json 为活文件只锁存在）",
+      "name": "pins 冻结层（P-209 互通自有）bytes+sha256 现算一致；上游活文件只锁存在（漂移记 upstreamDrift，不计 FAIL）",
       "pass": true,
       "detail": {
-        "n": 146,
+        "n": 148,
+        "frozen": 25,
+        "upstream": 123,
         "bad": []
       }
     },
@@ -56,7 +60,7 @@
     },
     {
       "id": "0.7",
-      "name": "pins 含 C0 通道 channel.json 与其 sources",
+      "name": "pins 含 C0 通道 channel.json 且含 状态/P-*.json（upstream，≥1）",
       "pass": true,
       "detail": 50
     },
@@ -67,6 +71,18 @@
       "detail": 14
     },
     {
+      "id": "0.9",
+      "name": "pins 每条带 lock 且与路径归属一致（互通/ 下 → frozen，其余 → upstream）；summary 计数与条目一致",
+      "pass": true,
+      "detail": {
+        "badLock": [],
+        "summary": {
+          "frozen": 25,
+          "upstream": 123
+        }
+      }
+    },
+    {
       "id": "1.1",
       "name": "C0 通道 channel.json 存在且 schema/channelId/generatedAt 正确",
       "pass": true,
@@ -74,10 +90,12 @@
     },
     {
       "id": "1.2",
-      "name": "C0 sources 现场重算一致",
+      "name": "C0 sources：冻结层现场重算一致，上游活文件只锁存在（漂移记 upstreamDrift）",
       "pass": true,
       "detail": {
         "n": 76,
+        "frozen": 7,
+        "upstream": 69,
         "bad": []
       }
     },
@@ -123,7 +141,7 @@
     },
     {
       "id": "1.7",
-      "name": "C0 draftRef 只指向 5 份草案、needsFieldDraft≥5、withDraft 与 summary 一致",
+      "name": "C0 draftRef 只指向已登记草案（DRAFT_IDS）、needsFieldDraft≥5、withDraft 与 summary 一致",
       "pass": true,
       "detail": {
         "needs": 16,
@@ -151,11 +169,13 @@
     },
     {
       "id": "1.11",
-      "name": "C5 sources 现场一致且全在 pins",
+      "name": "C5 sources 冻结层现场一致 + 上游只锁存在，且全在 pins",
       "pass": true,
       "detail": {
-        "n": 31,
-        "bad5": [],
+        "n": 33,
+        "frozen": 2,
+        "upstream": 31,
+        "bad": [],
         "notInPins5": []
       }
     },
@@ -170,6 +190,26 @@
       "name": "C5 channel.json 无绝对路径",
       "pass": true,
       "detail": null
+    },
+    {
+      "id": "1.14",
+      "name": "C5 summary.audits 由现盘实时计算（资源↔节对照 / types 登记覆盖 / 实验绑定 / unassigned 源）",
+      "pass": true,
+      "detail": {
+        "res": {
+          "total": 211,
+          "wrong": 16
+        },
+        "reg": {
+          "registered": 58,
+          "missing": 100
+        },
+        "labs": {
+          "links": 46,
+          "unboundUnits": 7,
+          "unindexed": 9
+        }
+      }
     },
     {
       "id": "3.1",
@@ -388,9 +428,22 @@
     },
     {
       "id": "4.26",
-      "name": "统一索引无绝对路径",
+      "name": "统一索引全文（全量 JSON，非片段）无盘符绝对路径",
       "pass": true,
       "detail": null
+    },
+    {
+      "id": "4.27",
+      "name": "stage 指针不外泄：inScope=false 的节 stageId=null 且 stageIds/tiers 空；inScope=true 的 stageId ∈ stageIds（inScope 节数=3）",
+      "pass": true,
+      "detail": {
+        "badStage": [],
+        "inScope": [
+          "SX-4-4:g1-final-2027",
+          "SX-4-5:g1-final-2027",
+          "WL-3-4:g1-final-2027"
+        ]
+      }
     },
     {
       "id": "5.1",
@@ -418,7 +471,7 @@
     },
     {
       "id": "5.5",
-      "name": "采纳账 needsFieldDraft≥5、withDraft≥5、draftRef ⊆ 5 草案、与 summary 一致",
+      "name": "采纳账 needsFieldDraft≥5、withDraft≥5、draftRef ⊆ DRAFT_IDS（8 份）、与 summary 一致",
       "pass": true,
       "detail": {
         "needs": 16,
@@ -455,38 +508,60 @@
       }
     },
     {
-      "id": "6.1",
-      "name": "草案索引 schema 正确、drafts=5",
+      "id": "5.8",
+      "name": "采纳账每条 toIds 为非空 P-### 数组；summary.byToId/byDraftId 与重算一致、与展示串 byTo 分开",
       "pass": true,
-      "detail": null
+      "detail": {
+        "toIds": 21,
+        "byTo": 16,
+        "byDraftId": {
+          "p401-question-knowledge": 5,
+          "p201-todayplan-questionids": 2,
+          "p210-six-card-hooks": 3,
+          "p300-param-direct": 4,
+          "p208-stage-question-pointer": 2
+        }
+      }
+    },
+    {
+      "id": "6.1",
+      "name": "草案索引 schema 正确、drafts=8 且顺序=DRAFT_IDS",
+      "pass": true,
+      "detail": 8
     },
     {
       "id": "6.2",
-      "name": "5 份草案 check 当前状态全 PENDING（目标尚未采纳）",
+      "name": "8 份草案 check 当前状态全 PENDING（目标尚未采纳）",
       "pass": true,
       "detail": [
         "p401-question-knowledge:PENDING",
         "p201-todayplan-questionids:PENDING",
         "p208-stage-question-pointer:PENDING",
         "p210-six-card-hooks:PENDING",
-        "p300-param-direct:PENDING"
+        "p300-param-direct:PENDING",
+        "p402-resource-section-remap:PENDING",
+        "p207-types-section-registry:PENDING",
+        "p202-section-labs-coverage:PENDING"
       ]
     },
     {
       "id": "6.3",
-      "name": "5 份草案 check：passed≤total 且 total≥3、deterministic=true、exit=0（PENDING 允许 0/total）",
+      "name": "8 份草案 check：passed≤total 且 total≥3、deterministic=true、stateExitOk=true（PENDING/PASS→0，PARTIAL/DRIFT→2）、当前 exit=0",
       "pass": true,
       "detail": [
-        "0/5 det=true exit=0",
-        "0/5 det=true exit=0",
-        "7/14 det=true exit=0",
-        "7/17 det=true exit=0",
-        "7/22 det=true exit=0"
+        "0/5 det=true exitOk=true exit=0",
+        "0/5 det=true exitOk=true exit=0",
+        "7/14 det=true exitOk=true exit=0",
+        "7/17 det=true exitOk=true exit=0",
+        "7/22 det=true exitOk=true exit=0",
+        "5/10 det=true exitOk=true exit=0",
+        "6/12 det=true exitOk=true exit=0",
+        "5/11 det=true exitOk=true exit=0"
       ]
     },
     {
       "id": "6.4",
-      "name": "5 份草案 fields≥2 / ops≥2 / acceptance≥3 / fromProposals 非空",
+      "name": "8 份草案 fields≥2 / ops≥2 / acceptance≥3 / fromProposals 非空",
       "pass": true,
       "detail": [
         {
@@ -513,37 +588,66 @@
           "fields": 8,
           "ops": 15,
           "acceptance": 7
+        },
+        {
+          "fields": 3,
+          "ops": 33,
+          "acceptance": 6
+        },
+        {
+          "fields": 4,
+          "ops": 107,
+          "acceptance": 6
+        },
+        {
+          "fields": 4,
+          "ops": 5,
+          "acceptance": 6
         }
       ]
     },
     {
       "id": "6.5",
-      "name": "5 份草案 draft.json 与 check.mjs 哈希与盘一致、README 存在",
+      "name": "8 份草案 draft.json 与 check.mjs 哈希与盘一致、README 存在",
       "pass": true,
       "detail": null
     },
     {
       "id": "6.6",
-      "name": "5 份 draft.json schema 正确、target.project 非空、generatedAt 合法 ISO、无绝对路径",
+      "name": "8 份 draft.json schema 正确、target.project 非空、generatedAt 合法 ISO、无绝对路径",
       "pass": true,
       "detail": {
         "dd": [
-          "P-401@2027-01-01T11:00:00+08:00",
+          "P-401@2027-01-01T12:00:00+08:00",
           "P-201@2027-01-01T11:00:00+08:00",
           "P-208@2027-01-01T11:00:00+08:00",
           "P-210@2027-01-01T11:00:00+08:00",
-          "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）@2027-01-01T11:00:00+08:00"
+          "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）@2027-01-01T12:00:00+08:00",
+          "P-402 六科内容包生产（资源地图源）；P-207 知识卡与导航（节登记接口协作）@2027-01-01T12:00:00+08:00",
+          "P-207 知识卡与书→单元→节导航（节登记/生成器）；P-402 六科内容包生产（题型填充）@2027-01-01T12:00:00+08:00",
+          "P-205 学习节数据互联与深链 / P-202 学习节与跟课学（实验准入 P-300；节登记 P-207/P-402）@2027-01-01T12:00:00+08:00"
         ],
         "abs": []
       }
     },
     {
-      "id": "7.1",
-      "name": "v4 提案数 = 通道提案数 + 5 份草案采纳提案",
+      "id": "6.7",
+      "name": "采纳账 summary.byDraftState = 草案索引 summary.byState，且不再使用名实不符的 byDraft 键",
       "pass": true,
       "detail": {
-        "total": 16,
-        "chProps": 11
+        "byDraftState": {
+          "PENDING": 8
+        }
+      }
+    },
+    {
+      "id": "7.1",
+      "name": "v4 提案数 = 通道提案数 + 草案采纳提案数（8）",
+      "pass": true,
+      "detail": {
+        "total": 21,
+        "chProps": 13,
+        "nd": 8
       }
     },
     {
@@ -560,13 +664,13 @@
     },
     {
       "id": "7.4",
-      "name": "契约 v4：schema/lookupKeys 4 键/rules 8 条/entry 存在",
+      "name": "契约 v4：schema/lookupKeys 4 键/rules 8 条/entry 存在/locks=dual-lock",
       "pass": true,
       "detail": null
     },
     {
       "id": "7.5",
-      "name": "契约 v4：adoptionAccount.total=46、drafts.ids=5、proposals 文件存在",
+      "name": "契约 v4：adoptionAccount.total=46、drafts.ids=DRAFT_IDS（8）、proposals 文件存在",
       "pass": true,
       "detail": null
     },
@@ -614,13 +718,15 @@
     },
     {
       "id": "8.8",
-      "name": "lookup adoption --to P-401 条数 = 采纳账 byTo.P-401",
+      "name": "lookup adoption --to P-401 条数 = 采纳账 toIds 含 P-401 的条数（复合目标也命中）",
       "pass": true,
-      "detail": null
+      "detail": {
+        "total": 10
+      }
     },
     {
       "id": "8.9",
-      "name": "lookup drafts exit 0 且 5 份、全 PENDING",
+      "name": "lookup drafts exit 0 且 8 份、全 PENDING",
       "pass": true,
       "detail": null
     },
@@ -632,7 +738,7 @@
     },
     {
       "id": "8.11",
-      "name": "lookup q 未知题号 exit 2",
+      "name": "lookup q 未知题号（形状合法）exit 2",
       "pass": true,
       "detail": 2
     },
@@ -641,6 +747,21 @@
       "name": "lookup 未知命令 exit 64",
       "pass": true,
       "detail": 64
+    },
+    {
+      "id": "8.17",
+      "name": "lookup q 畸形 id exit 3（E_SHAPE，与 resolver 同码）",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "id": "8.18",
+      "name": "lookup adoption --to P-402 条数 = toIds 含 P-402 条数（含 P-402/P-401 复合目标）",
+      "pass": true,
+      "detail": {
+        "total": 2,
+        "byToExact": 1
+      }
     },
     {
       "id": "8.13",
@@ -667,6 +788,12 @@
       "detail": null
     },
     {
+      "id": "8.19",
+      "name": "resolver 缺参 exit 64（E_USAGE，与 lookup 同码）",
+      "pass": true,
+      "detail": 64
+    },
+    {
       "id": "9.1",
       "name": "samples ≥ 9 个 JSON 文件",
       "pass": true,
@@ -686,7 +813,7 @@
     },
     {
       "id": "9.4",
-      "name": "question-GK2026-SX-06 样例与统一索引一致",
+      "name": "question-GK2026-SX-06 样例（去 sampleOf 后）与统一索引 question 视图逐字段全等",
       "pass": true,
       "detail": null
     }

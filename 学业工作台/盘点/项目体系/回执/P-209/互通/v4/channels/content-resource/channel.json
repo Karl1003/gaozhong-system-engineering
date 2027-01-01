@@ -4,7 +4,7 @@
   "channelId": "content-resource",
   "title": "内容/资源族指针通道：11 节绑定、164 真题、825 考法记录与 211 资源键",
   "owner": "P-209 应试专项（互通 v4 并行通道）",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "status": "available-for-consumption",
   "purpose": "只读汇总 content/learning、content/quiz/banks、content/knowledge/exam-structured 与应用资源键的文件级指针，供 P-205/P-209 按 unitId/questionId/knowledgeId 定位，不复制正文、不代表准入或运行态可达。",
   "sources": [
@@ -22,6 +22,16 @@
       "path": "学业工作台/content/learning/section-labs.json",
       "bytes": 8188,
       "sha256": "5cbde81ca2daebe317283858b915f21cf7aa6503558b91289f597476f698798f"
+    },
+    {
+      "path": "学业工作台/content/knowledge/map.json",
+      "bytes": 217859,
+      "sha256": "57a77d89c903b7fb72234e604f60530956ef7d7bfced03ec29c75ef44b9f24bd"
+    },
+    {
+      "path": "学业工作台/料/外部资源/资源地图.json",
+      "bytes": 174712,
+      "sha256": "8f85680246c0efd134080ca2def69b060fe499cf3df3be9c2e875440a1282bb3"
     },
     {
       "path": "学业工作台/content/quiz/banks/gk2025-hb-SW.json",
@@ -230,9 +240,16 @@
       "gk2026Items": 164
     },
     "questionMap": {
-      "entries": 815,
+      "entryCount": 815,
       "unmapped": 76,
-      "mapped": 815
+      "mappedCount": 815,
+      "byStatus": {
+        "active": 32,
+        "needs-repair": 771,
+        "quarantined": 12,
+        "unmarked": 0
+      },
+      "note": "question-map 的 counts.mapped 是教材题 entries 总数（含 active/needs-repair/quarantined），不是 GK2026 真题 active 数；v2 的 liveState.active=3 指 164 道 gk2026 题里题关系 active 的条数，两者同名不同义"
     },
     "sectionLabs": {
       "links": 46,
@@ -245,9 +262,1062 @@
       "resource": 211
     },
     "entriesTotal": 1211,
-    "sources": 31,
-    "gapCount": 7,
-    "proposalCount": 5
+    "sources": 33,
+    "audits": {
+      "note": "全部数字都是本次构建从现盘实时计算（读 types.json / map.json / section-labs.json / 资源地图.json / resources.js / unassigned.json），不手抄、可随上游修复自动归零。",
+      "resourceSection": {
+        "total": 211,
+        "resourcesJsCount": 211,
+        "resourcesJsMirrorDiff": [],
+        "bySubject": {
+          "数学": 45,
+          "物理": 27,
+          "化学": 16,
+          "生物": 30,
+          "语文": 55,
+          "英语": 38
+        },
+        "matchedByTitle": 172,
+        "ambiguousTitleCount": 38,
+        "ambiguousTitleNote": "同题节多名（英语各单元板块重名，如 Listening and Speaking），标题不能唯一对表；按 sectionId 形态与 chapter 未判错挂，逐条列在 ambiguousTitle",
+        "ambiguousTitle": [
+          {
+            "no": 151,
+            "index": 145,
+            "subject": "英语",
+            "section": "Listening and Speaking",
+            "current": "YY-1-1",
+            "candidates": [
+              "YY-0-1",
+              "YY-1-1",
+              "YY-2-1",
+              "YY-3-1",
+              "YY-4-1",
+              "YY-5-1"
+            ]
+          },
+          {
+            "no": 11,
+            "index": 146,
+            "subject": "英语",
+            "section": "Reading and Thinking",
+            "current": "YY-1-2",
+            "candidates": [
+              "YY-0-2",
+              "YY-1-2",
+              "YY-2-2",
+              "YY-3-2",
+              "YY-4-2",
+              "YY-5-2"
+            ]
+          },
+          {
+            "no": 14,
+            "index": 147,
+            "subject": "英语",
+            "section": "Discovering Useful Structures",
+            "current": "YY-1-3",
+            "candidates": [
+              "YY-0-3",
+              "YY-1-3",
+              "YY-2-3",
+              "YY-3-3",
+              "YY-4-3",
+              "YY-5-3"
+            ]
+          },
+          {
+            "no": 152,
+            "index": 148,
+            "subject": "英语",
+            "section": "Discovering Useful Structures",
+            "current": "YY-1-3",
+            "candidates": [
+              "YY-0-3",
+              "YY-1-3",
+              "YY-2-3",
+              "YY-3-3",
+              "YY-4-3",
+              "YY-5-3"
+            ]
+          },
+          {
+            "no": 153,
+            "index": 149,
+            "subject": "英语",
+            "section": "Reading for Writing",
+            "current": "YY-1-4",
+            "candidates": [
+              "YY-0-5",
+              "YY-1-4",
+              "YY-2-4",
+              "YY-3-4",
+              "YY-4-4",
+              "YY-5-4"
+            ]
+          },
+          {
+            "no": 154,
+            "index": 150,
+            "subject": "英语",
+            "section": "Assessing Your Progress",
+            "current": "YY-1-5",
+            "candidates": [
+              "YY-1-5",
+              "YY-2-5",
+              "YY-3-5",
+              "YY-4-5",
+              "YY-5-5"
+            ]
+          },
+          {
+            "no": 155,
+            "index": 151,
+            "subject": "英语",
+            "section": "Project",
+            "current": "YY-1-6",
+            "candidates": [
+              "YY-1-6",
+              "YY-2-6",
+              "YY-3-6",
+              "YY-4-6",
+              "YY-5-6"
+            ]
+          },
+          {
+            "no": 156,
+            "index": 152,
+            "subject": "英语",
+            "section": "Video Time",
+            "current": "YY-1-7",
+            "candidates": [
+              "YY-1-7",
+              "YY-2-7",
+              "YY-3-7",
+              "YY-4-7",
+              "YY-5-7"
+            ]
+          },
+          {
+            "no": 157,
+            "index": 153,
+            "subject": "英语",
+            "section": "Listening and Speaking",
+            "current": "YY-2-1",
+            "candidates": [
+              "YY-0-1",
+              "YY-1-1",
+              "YY-2-1",
+              "YY-3-1",
+              "YY-4-1",
+              "YY-5-1"
+            ]
+          },
+          {
+            "no": 12,
+            "index": 154,
+            "subject": "英语",
+            "section": "Reading and Thinking",
+            "current": "YY-2-2",
+            "candidates": [
+              "YY-0-2",
+              "YY-1-2",
+              "YY-2-2",
+              "YY-3-2",
+              "YY-4-2",
+              "YY-5-2"
+            ]
+          },
+          {
+            "no": 158,
+            "index": 155,
+            "subject": "英语",
+            "section": "Discovering Useful Structures",
+            "current": "YY-2-3",
+            "candidates": [
+              "YY-0-3",
+              "YY-1-3",
+              "YY-2-3",
+              "YY-3-3",
+              "YY-4-3",
+              "YY-5-3"
+            ]
+          },
+          {
+            "no": 159,
+            "index": 156,
+            "subject": "英语",
+            "section": "Discovering Useful Structures",
+            "current": "YY-2-3",
+            "candidates": [
+              "YY-0-3",
+              "YY-1-3",
+              "YY-2-3",
+              "YY-3-3",
+              "YY-4-3",
+              "YY-5-3"
+            ]
+          },
+          {
+            "no": 160,
+            "index": 157,
+            "subject": "英语",
+            "section": "Reading for Writing",
+            "current": "YY-2-4",
+            "candidates": [
+              "YY-0-5",
+              "YY-1-4",
+              "YY-2-4",
+              "YY-3-4",
+              "YY-4-4",
+              "YY-5-4"
+            ]
+          },
+          {
+            "no": 161,
+            "index": 158,
+            "subject": "英语",
+            "section": "Assessing Your Progress",
+            "current": "YY-2-5",
+            "candidates": [
+              "YY-1-5",
+              "YY-2-5",
+              "YY-3-5",
+              "YY-4-5",
+              "YY-5-5"
+            ]
+          },
+          {
+            "no": 162,
+            "index": 159,
+            "subject": "英语",
+            "section": "Project",
+            "current": "YY-2-6",
+            "candidates": [
+              "YY-1-6",
+              "YY-2-6",
+              "YY-3-6",
+              "YY-4-6",
+              "YY-5-6"
+            ]
+          },
+          {
+            "no": 163,
+            "index": 160,
+            "subject": "英语",
+            "section": "Video Time",
+            "current": "YY-2-7",
+            "candidates": [
+              "YY-1-7",
+              "YY-2-7",
+              "YY-3-7",
+              "YY-4-7",
+              "YY-5-7"
+            ]
+          },
+          {
+            "no": 164,
+            "index": 161,
+            "subject": "英语",
+            "section": "Listening and Speaking",
+            "current": "YY-3-1",
+            "candidates": [
+              "YY-0-1",
+              "YY-1-1",
+              "YY-2-1",
+              "YY-3-1",
+              "YY-4-1",
+              "YY-5-1"
+            ]
+          },
+          {
+            "no": 13,
+            "index": 162,
+            "subject": "英语",
+            "section": "Reading and Thinking",
+            "current": "YY-3-2",
+            "candidates": [
+              "YY-0-2",
+              "YY-1-2",
+              "YY-2-2",
+              "YY-3-2",
+              "YY-4-2",
+              "YY-5-2"
+            ]
+          },
+          {
+            "no": 165,
+            "index": 163,
+            "subject": "英语",
+            "section": "Discovering Useful Structures",
+            "current": "YY-3-3",
+            "candidates": [
+              "YY-0-3",
+              "YY-1-3",
+              "YY-2-3",
+              "YY-3-3",
+              "YY-4-3",
+              "YY-5-3"
+            ]
+          },
+          {
+            "no": 166,
+            "index": 164,
+            "subject": "英语",
+            "section": "Discovering Useful Structures",
+            "current": "YY-3-3",
+            "candidates": [
+              "YY-0-3",
+              "YY-1-3",
+              "YY-2-3",
+              "YY-3-3",
+              "YY-4-3",
+              "YY-5-3"
+            ]
+          },
+          {
+            "no": 167,
+            "index": 165,
+            "subject": "英语",
+            "section": "Reading for Writing",
+            "current": "YY-3-4",
+            "candidates": [
+              "YY-0-5",
+              "YY-1-4",
+              "YY-2-4",
+              "YY-3-4",
+              "YY-4-4",
+              "YY-5-4"
+            ]
+          },
+          {
+            "no": 168,
+            "index": 166,
+            "subject": "英语",
+            "section": "Assessing Your Progress",
+            "current": "YY-3-5",
+            "candidates": [
+              "YY-1-5",
+              "YY-2-5",
+              "YY-3-5",
+              "YY-4-5",
+              "YY-5-5"
+            ]
+          },
+          {
+            "no": 169,
+            "index": 167,
+            "subject": "英语",
+            "section": "Project",
+            "current": "YY-3-6",
+            "candidates": [
+              "YY-1-6",
+              "YY-2-6",
+              "YY-3-6",
+              "YY-4-6",
+              "YY-5-6"
+            ]
+          },
+          {
+            "no": 170,
+            "index": 168,
+            "subject": "英语",
+            "section": "Video Time",
+            "current": "YY-3-7",
+            "candidates": [
+              "YY-1-7",
+              "YY-2-7",
+              "YY-3-7",
+              "YY-4-7",
+              "YY-5-7"
+            ]
+          },
+          {
+            "no": 171,
+            "index": 169,
+            "subject": "英语",
+            "section": "Listening and Speaking",
+            "current": "YY-4-1",
+            "candidates": [
+              "YY-0-1",
+              "YY-1-1",
+              "YY-2-1",
+              "YY-3-1",
+              "YY-4-1",
+              "YY-5-1"
+            ]
+          },
+          {
+            "no": 15,
+            "index": 170,
+            "subject": "英语",
+            "section": "Reading and Thinking",
+            "current": "YY-4-2",
+            "candidates": [
+              "YY-0-2",
+              "YY-1-2",
+              "YY-2-2",
+              "YY-3-2",
+              "YY-4-2",
+              "YY-5-2"
+            ]
+          },
+          {
+            "no": 172,
+            "index": 171,
+            "subject": "英语",
+            "section": "Discovering Useful Structures",
+            "current": "YY-4-3",
+            "candidates": [
+              "YY-0-3",
+              "YY-1-3",
+              "YY-2-3",
+              "YY-3-3",
+              "YY-4-3",
+              "YY-5-3"
+            ]
+          },
+          {
+            "no": 173,
+            "index": 172,
+            "subject": "英语",
+            "section": "Reading for Writing",
+            "current": "YY-4-4",
+            "candidates": [
+              "YY-0-5",
+              "YY-1-4",
+              "YY-2-4",
+              "YY-3-4",
+              "YY-4-4",
+              "YY-5-4"
+            ]
+          },
+          {
+            "no": 174,
+            "index": 173,
+            "subject": "英语",
+            "section": "Assessing Your Progress",
+            "current": "YY-4-5",
+            "candidates": [
+              "YY-1-5",
+              "YY-2-5",
+              "YY-3-5",
+              "YY-4-5",
+              "YY-5-5"
+            ]
+          },
+          {
+            "no": 175,
+            "index": 174,
+            "subject": "英语",
+            "section": "Project",
+            "current": "YY-4-6",
+            "candidates": [
+              "YY-1-6",
+              "YY-2-6",
+              "YY-3-6",
+              "YY-4-6",
+              "YY-5-6"
+            ]
+          },
+          {
+            "no": 176,
+            "index": 175,
+            "subject": "英语",
+            "section": "Video Time",
+            "current": "YY-4-7",
+            "candidates": [
+              "YY-1-7",
+              "YY-2-7",
+              "YY-3-7",
+              "YY-4-7",
+              "YY-5-7"
+            ]
+          },
+          {
+            "no": 177,
+            "index": 176,
+            "subject": "英语",
+            "section": "Listening and Speaking",
+            "current": "YY-5-1",
+            "candidates": [
+              "YY-0-1",
+              "YY-1-1",
+              "YY-2-1",
+              "YY-3-1",
+              "YY-4-1",
+              "YY-5-1"
+            ]
+          },
+          {
+            "no": 178,
+            "index": 177,
+            "subject": "英语",
+            "section": "Reading and Thinking",
+            "current": "YY-5-2",
+            "candidates": [
+              "YY-0-2",
+              "YY-1-2",
+              "YY-2-2",
+              "YY-3-2",
+              "YY-4-2",
+              "YY-5-2"
+            ]
+          },
+          {
+            "no": 179,
+            "index": 178,
+            "subject": "英语",
+            "section": "Discovering Useful Structures",
+            "current": "YY-5-3",
+            "candidates": [
+              "YY-0-3",
+              "YY-1-3",
+              "YY-2-3",
+              "YY-3-3",
+              "YY-4-3",
+              "YY-5-3"
+            ]
+          },
+          {
+            "no": 180,
+            "index": 179,
+            "subject": "英语",
+            "section": "Reading for Writing",
+            "current": "YY-5-4",
+            "candidates": [
+              "YY-0-5",
+              "YY-1-4",
+              "YY-2-4",
+              "YY-3-4",
+              "YY-4-4",
+              "YY-5-4"
+            ]
+          },
+          {
+            "no": 181,
+            "index": 180,
+            "subject": "英语",
+            "section": "Assessing Your Progress",
+            "current": "YY-5-5",
+            "candidates": [
+              "YY-1-5",
+              "YY-2-5",
+              "YY-3-5",
+              "YY-4-5",
+              "YY-5-5"
+            ]
+          },
+          {
+            "no": 182,
+            "index": 181,
+            "subject": "英语",
+            "section": "Project",
+            "current": "YY-5-6",
+            "candidates": [
+              "YY-1-6",
+              "YY-2-6",
+              "YY-3-6",
+              "YY-4-6",
+              "YY-5-6"
+            ]
+          },
+          {
+            "no": 183,
+            "index": 182,
+            "subject": "英语",
+            "section": "Video Time",
+            "current": "YY-5-7",
+            "candidates": [
+              "YY-1-7",
+              "YY-2-7",
+              "YY-3-7",
+              "YY-4-7",
+              "YY-5-7"
+            ]
+          }
+        ],
+        "noTitleMatchCount": 1,
+        "noTitleMatch": [
+          {
+            "no": 117,
+            "index": 111,
+            "subject": "语文",
+            "section": "探界者”钟扬",
+            "current": "YW-2-3"
+          }
+        ],
+        "wrongSectionCount": 16,
+        "wrongSection": [
+          {
+            "resourceKey": "19",
+            "index": 42,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "1 重力与弹力",
+            "title": "3.1 重力与弹力（站内检索：重力与弹力 人教版）",
+            "current": "WL-2-1",
+            "expected": "WL-3-1"
+          },
+          {
+            "resourceKey": "66",
+            "index": 43,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "1 重力与弹力",
+            "title": "重力与弹力 · 胡克定律（弹力与形变量的定量关系）",
+            "current": "WL-2-1",
+            "expected": "WL-3-1"
+          },
+          {
+            "resourceKey": "67",
+            "index": 44,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "1 重力与弹力",
+            "title": "重力与弹力 · 质量和弹簧（弹性势能与能量守恒）",
+            "current": "WL-2-1",
+            "expected": "WL-3-1"
+          },
+          {
+            "resourceKey": "68",
+            "index": 45,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "2 摩擦力",
+            "title": "摩擦力 · 摩擦力（摩擦生热与能量转化）",
+            "current": "WL-2-2",
+            "expected": "WL-3-2"
+          },
+          {
+            "resourceKey": "69",
+            "index": 46,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "2 摩擦力",
+            "title": "摩擦力 · 摩擦力（一）：静摩擦与滑动摩擦的方向判定",
+            "current": "WL-2-2",
+            "expected": "WL-3-2"
+          },
+          {
+            "resourceKey": "70",
+            "index": 47,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "3 牛顿第三定律",
+            "title": "牛顿第三定律 · 万有引力实验（一对相互作用力与牛顿第三定律）",
+            "current": "WL-2-3",
+            "expected": "WL-3-3"
+          },
+          {
+            "resourceKey": "71",
+            "index": 48,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "4 力的合成和分解",
+            "title": "力的合成和分解 · 斜面受力图（重力、支持力、摩擦力矢量）",
+            "current": "WL-2-4",
+            "expected": "WL-3-4"
+          },
+          {
+            "resourceKey": "72",
+            "index": 49,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "5 共点力的平衡",
+            "title": "共点力的平衡 · 临界角：最大静摩擦与下滑分力相等（Impending Motion）",
+            "current": "WL-2-5",
+            "expected": "WL-3-5"
+          },
+          {
+            "resourceKey": "73",
+            "index": 50,
+            "subject": "物理",
+            "chapter": "第三章 相互作用——力",
+            "section": "5 共点力的平衡",
+            "title": "共点力的平衡 · 力和运动：基础（合力与加速度）",
+            "current": "WL-2-5",
+            "expected": "WL-3-5"
+          },
+          {
+            "resourceKey": "74",
+            "index": 51,
+            "subject": "物理",
+            "chapter": "第二章 匀变速直线运动的研究",
+            "section": "1 实验：探究小车速度随时间变化的规律",
+            "title": "1 实验：探究小车速度随时间变化的规律（站内检索：实验：探究小车速度随时间变化的规律 匀变速直线运动的研究）",
+            "current": "WL-3-1",
+            "expected": "WL-2-1"
+          },
+          {
+            "resourceKey": "18",
+            "index": 52,
+            "subject": "物理",
+            "chapter": "第二章 匀变速直线运动的研究",
+            "section": "2 匀变速直线运动的速度与时间的关系",
+            "title": "匀变速直线运动的速度与时间的关系 · 力与运动：基础（推车看速度与加速度）",
+            "current": "WL-3-2",
+            "expected": "WL-2-2"
+          },
+          {
+            "resourceKey": "75",
+            "index": 53,
+            "subject": "物理",
+            "chapter": "第二章 匀变速直线运动的研究",
+            "section": "2 匀变速直线运动的速度与时间的关系",
+            "title": "匀变速直线运动的速度与时间的关系 · 运动图像（x-t、v-t、a-t 三图联动）",
+            "current": "WL-3-2",
+            "expected": "WL-2-2"
+          },
+          {
+            "resourceKey": "76",
+            "index": 54,
+            "subject": "物理",
+            "chapter": "第二章 匀变速直线运动的研究",
+            "section": "3 匀变速直线运动的位移与时间的关系",
+            "title": "匀变速直线运动的位移与时间的关系 · 运动图像（x-t、v-t、a-t 三图联动）",
+            "current": "WL-3-3",
+            "expected": "WL-2-3"
+          },
+          {
+            "resourceKey": "77",
+            "index": 55,
+            "subject": "物理",
+            "chapter": "第二章 匀变速直线运动的研究",
+            "section": "4 自由落体运动",
+            "title": "4 自由落体运动（站内检索：自由落体运动 匀变速直线运动的研究）",
+            "current": "WL-3-4",
+            "expected": "WL-2-4"
+          },
+          {
+            "resourceKey": "204",
+            "index": 203,
+            "subject": "物理",
+            "chapter": "第二章 匀变速直线运动的研究",
+            "section": "1 实验：探究小车速度随时间变化的规律",
+            "title": "实验：探究小车速度随时间变化的规律 · 运动图像（x-t、v-t、a-t 三图联动）",
+            "current": "WL-3-1",
+            "expected": "WL-2-1"
+          },
+          {
+            "resourceKey": "205",
+            "index": 204,
+            "subject": "物理",
+            "chapter": "第二章 匀变速直线运动的研究",
+            "section": "4 自由落体运动",
+            "title": "自由落体运动 · 斜抛运动（初速度设 0 即可做自由落体实验）",
+            "current": "WL-3-4",
+            "expected": "WL-2-4"
+          }
+        ]
+      },
+      "typesRegistry": {
+        "registeredCount": 58,
+        "registeredBySubject": {
+          "HX": 11,
+          "SW": 3,
+          "SX": 25,
+          "WL": 19
+        },
+        "mapSectionCount": 158,
+        "mapBySubject": {
+          "HX": 11,
+          "SW": 19,
+          "SX": 25,
+          "WL": 19,
+          "YW": 43,
+          "YY": 41
+        },
+        "missingCount": 100,
+        "missingBySubject": {
+          "SW": 16,
+          "YW": 43,
+          "YY": 41
+        },
+        "missingInTypes": [
+          "SW-1-1",
+          "SW-2-1",
+          "SW-2-2",
+          "SW-2-3",
+          "SW-2-4",
+          "SW-2-5",
+          "SW-3-1",
+          "SW-3-2",
+          "SW-3-3",
+          "SW-4-1",
+          "SW-4-2",
+          "SW-5-2",
+          "SW-5-3",
+          "SW-6-1",
+          "SW-6-2",
+          "SW-6-3",
+          "YW-1-1",
+          "YW-1-2",
+          "YW-1-3",
+          "YW-1-4",
+          "YW-1-5",
+          "YW-1-6",
+          "YW-1-7",
+          "YW-2-1",
+          "YW-2-2",
+          "YW-2-3",
+          "YW-2-4",
+          "YW-2-5",
+          "YW-2-6",
+          "YW-3-1",
+          "YW-3-2",
+          "YW-3-3",
+          "YW-3-4",
+          "YW-3-5",
+          "YW-3-6",
+          "YW-3-7",
+          "YW-3-8",
+          "YW-4-1",
+          "YW-4-2",
+          "YW-4-3",
+          "YW-5-1",
+          "YW-6-1",
+          "YW-6-2",
+          "YW-6-3",
+          "YW-6-4",
+          "YW-6-5",
+          "YW-6-6",
+          "YW-7-1",
+          "YW-7-2",
+          "YW-7-3",
+          "YW-7-4",
+          "YW-7-5",
+          "YW-8-1",
+          "YW-8-2",
+          "YW-8-3",
+          "YW-9-1",
+          "YW-9-2",
+          "YW-9-3",
+          "YW-9-4",
+          "YY-0-1",
+          "YY-0-2",
+          "YY-0-3",
+          "YY-0-4",
+          "YY-0-5",
+          "YY-0-6",
+          "YY-1-1",
+          "YY-1-2",
+          "YY-1-3",
+          "YY-1-4",
+          "YY-1-5",
+          "YY-1-6",
+          "YY-1-7",
+          "YY-2-1",
+          "YY-2-2",
+          "YY-2-3",
+          "YY-2-4",
+          "YY-2-5",
+          "YY-2-6",
+          "YY-2-7",
+          "YY-3-1",
+          "YY-3-2",
+          "YY-3-3",
+          "YY-3-4",
+          "YY-3-5",
+          "YY-3-6",
+          "YY-3-7",
+          "YY-4-1",
+          "YY-4-2",
+          "YY-4-3",
+          "YY-4-4",
+          "YY-4-5",
+          "YY-4-6",
+          "YY-4-7",
+          "YY-5-1",
+          "YY-5-2",
+          "YY-5-3",
+          "YY-5-4",
+          "YY-5-5",
+          "YY-5-6",
+          "YY-5-7"
+        ],
+        "typesWithoutMapSection": [],
+        "resourceNotInTypesCount": 120,
+        "resourceNotInTypesByPrefix": {
+          "WL": 2,
+          "SW": 25,
+          "YW": 55,
+          "YY": 38
+        },
+        "resourceDistinctNotInTypes": [
+          "SW-1-1",
+          "SW-2-1",
+          "SW-2-2",
+          "SW-2-3",
+          "SW-2-4",
+          "SW-2-5",
+          "SW-3-1",
+          "SW-3-2",
+          "SW-3-3",
+          "SW-4-1",
+          "SW-4-2",
+          "SW-5-2",
+          "SW-5-3",
+          "SW-6-1",
+          "SW-6-2",
+          "SW-6-3",
+          "WL-2-5",
+          "YW-1-1",
+          "YW-1-2",
+          "YW-1-3",
+          "YW-1-4",
+          "YW-1-5",
+          "YW-1-6",
+          "YW-1-7",
+          "YW-2-1",
+          "YW-2-2",
+          "YW-2-3",
+          "YW-2-4",
+          "YW-2-5",
+          "YW-2-6",
+          "YW-3-1",
+          "YW-3-2",
+          "YW-3-3",
+          "YW-3-4",
+          "YW-3-5",
+          "YW-3-6",
+          "YW-3-7",
+          "YW-3-8",
+          "YW-4-1",
+          "YW-4-2",
+          "YW-4-3",
+          "YW-5-1",
+          "YW-6-1",
+          "YW-6-2",
+          "YW-6-3",
+          "YW-6-4",
+          "YW-6-5",
+          "YW-6-6",
+          "YW-7-1",
+          "YW-7-2",
+          "YW-7-3",
+          "YW-7-4",
+          "YW-7-5",
+          "YW-8-1",
+          "YW-8-2",
+          "YW-8-3",
+          "YW-9-1",
+          "YW-9-2",
+          "YW-9-3",
+          "YW-9-4",
+          "YY-1-1",
+          "YY-1-2",
+          "YY-1-3",
+          "YY-1-4",
+          "YY-1-5",
+          "YY-1-6",
+          "YY-1-7",
+          "YY-2-1",
+          "YY-2-2",
+          "YY-2-3",
+          "YY-2-4",
+          "YY-2-5",
+          "YY-2-6",
+          "YY-2-7",
+          "YY-3-1",
+          "YY-3-2",
+          "YY-3-3",
+          "YY-3-4",
+          "YY-3-5",
+          "YY-3-6",
+          "YY-3-7",
+          "YY-4-1",
+          "YY-4-2",
+          "YY-4-3",
+          "YY-4-4",
+          "YY-4-5",
+          "YY-4-6",
+          "YY-4-7",
+          "YY-5-1",
+          "YY-5-2",
+          "YY-5-3",
+          "YY-5-4",
+          "YY-5-5",
+          "YY-5-6",
+          "YY-5-7"
+        ]
+      },
+      "sectionLabs": {
+        "links": 46,
+        "distinctSecIds": [
+          "HX-1-1",
+          "HX-1-2",
+          "HX-2-1",
+          "HX-2-2",
+          "HX-2-3",
+          "HX-3-1",
+          "HX-3-2",
+          "HX-4-1",
+          "HX-4-2",
+          "SW-1-2",
+          "SW-2-1",
+          "SW-2-2",
+          "SW-2-5",
+          "SW-3-1",
+          "SW-3-2",
+          "SW-3-3",
+          "SW-4-1",
+          "SW-5-1",
+          "SW-5-3",
+          "SW-5-4",
+          "SW-6-1",
+          "WL-1-3",
+          "WL-2-1",
+          "WL-2-4",
+          "WL-3-1",
+          "WL-3-2",
+          "WL-3-4",
+          "WL-4-2",
+          "WL-4-6"
+        ],
+        "byPrefix": {
+          "HX": 9,
+          "SW": 12,
+          "WL": 8
+        },
+        "unindexedSecIds": [
+          "SW-2-1",
+          "SW-2-2",
+          "SW-2-5",
+          "SW-3-1",
+          "SW-3-2",
+          "SW-3-3",
+          "SW-4-1",
+          "SW-5-3",
+          "SW-6-1"
+        ],
+        "boundUnits": [
+          "HX-1-2",
+          "SW-1-2",
+          "WL-3-1",
+          "WL-3-4"
+        ],
+        "unboundUnits": [
+          "SX-3-2",
+          "SX-4-2",
+          "SX-4-4",
+          "SX-4-5",
+          "SX-5-4",
+          "YW-1-1",
+          "YY-0-2"
+        ]
+      },
+      "unassigned": {
+        "recordCount": 6,
+        "declaredSourceFiles": [
+          "content/knowledge/unassigned.json"
+        ],
+        "actualFile": "content/knowledge/exam-structured/unassigned.json",
+        "staleSourceFileCount": 6
+      }
+    },
+    "gapCount": 8,
+    "proposalCount": 7
   },
   "entries": [
     {
@@ -21163,24 +22233,28 @@
     },
     {
       "id": "p209-v4-c5-g3",
-      "title": "resources.js 4 个资源键错挂节，且 YW/YY 节在 types.sections 缺登记",
-      "detail": "资源 #19/#66/#67 标题为“3.1 重力与弹力”但 sectionId=WL-2-1（教材节为 WL-3-1），#71 标题“力的合成和分解”但 sectionId=WL-2-4（应为 WL-3-4），与 v3 p300-c4-g3 一致且仍未修。YW-1-1 已有资源键 #1、YY-1-1 有 #151 等，但 types.sections 58 个节无 YW/YY 前缀；在册 YY-0-2 既无 types 节也无资源键。",
-      "owner": "P-402 内容包（源：原料/外部资源/资源地图.json，经 build-card-brief.mjs 生成 resources.js）/ P-207 书→单元→节导航",
+      "title": "资源地图物理必修一第二/三章 sectionId 系统性互换：16 条（v4 首轮只列了 4 条）",
+      "detail": "按 content/knowledge/map.json 的节标题逐条对表：资源地图 211 条里有 16 条的 (学科, 节, chapter) 与 sectionId 不符，全部落在物理必修一——第二章条目写成 WL-3-x、第三章条目写成 WL-2-x、共点力的平衡写成不存在的 WL-2-5；resources.js 只是照抄源（源/生成物差异 0 条），修源后重跑 build-card-brief.mjs 即同步。逐条清单见 summary.audits.resourceSection.wrongSection；字段级草案 drafts/p402-resource-section-remap 给出 16 条 /items/<index>/sectionId replace op。",
+      "owner": "P-402 内容包（源：料/外部资源/资源地图.json，经 应用/scripts/build-card-brief.mjs 生成 应用/data/resources.js）/ P-207 书→单元→节导航",
       "evidence": [
         {
-          "path": "学业工作台/应用/data/resources.js",
-          "locator": "window.WB_RESOURCES[19]/[66]/[67]/[71]"
+          "path": "学业工作台/料/外部资源/资源地图.json",
+          "locator": "/items[*]/sectionId（16 条与同条 chapter+section 不符）"
         },
         {
-          "path": "学业工作台/content/learning/types.json",
-          "locator": "/sections（无 YW-*、YY-* 键；共 58 键）"
+          "path": "学业工作台/content/knowledge/map.json",
+          "locator": "/subjects[code=WL]/chapters[*]/sections[*]/title（权威节名）"
+        },
+        {
+          "path": "学业工作台/应用/data/resources.js",
+          "locator": "window.WB_RESOURCES[*]/sectionId（与源一致，共 211 键）"
         }
       ]
     },
     {
       "id": "p209-v4-c5-g4",
-      "title": "unassigned.json 6 条考法记录 source.file 自指历史路径",
-      "detail": "unassigned.json 内 6 条记录的 source.file 写 content/knowledge/unassigned.json，现盘实际路径为 content/knowledge/exam-structured/unassigned.json；记录 subject=未分科、boardId=unassigned，归属学科分片待 P-206 确认。",
+      "title": "content/knowledge/exam-structured/unassigned.json 6 条考法记录 source.file 自指历史路径 content/knowledge/unassigned.json（同名异义文件另为 16 张知识卡）",
+      "detail": "content/knowledge/exam-structured/unassigned.json 内 6 条记录的 source.file 写 content/knowledge/unassigned.json，现盘实际路径为 content/knowledge/exam-structured/unassigned.json；注意 content/knowledge/unassigned.json 是另一套 16 张知识卡产物，同名异义。记录 subject=未分科、boardId=unassigned，归属学科分片待 P-206 确认。",
       "owner": "P-206 考法结构化",
       "evidence": [
         {
@@ -21191,20 +22265,24 @@
     },
     {
       "id": "p209-v4-c5-g5",
-      "title": "section-labs 46 条绑定只覆盖 WL/HX/SW，11 个在册单元中 7 个无实验绑定",
-      "detail": "section-labs.json 46 links 覆盖 29 个 secId（仅 WL/HX/SW）。v3 索引 11 个在册单元里，HX-1-2(2)、SW-1-2(1)、WL-3-1(1)、WL-3-4(1) 有绑定，SX-3-2/SX-4-2/SX-4-4/SX-4-5/SX-5-4 五个数学节与 YW-1-1、YY-0-2 无绑定；数学节只能走工具/资源通道，与 P-300 lab-math 待接一致。",
+      "title": "section-labs 绑定只覆盖 29 节（WL/HX/SW），11 个在册单元里 7 个无实验绑定；9 个 SW 绑定节未在 types 登记",
+      "detail": "section-labs.json 46 links → 29 个 secId（WL 8 / HX 9 / SW 12）。在册单元有绑定的是 HX-1-2、SW-1-2、WL-3-1、WL-3-4，无绑定的是 SX-3-2、SX-4-2、SX-4-4、SX-4-5、SX-5-4、YW-1-1、YY-0-2；另有 9 个绑定节不在 types.sections（SW-2-1、SW-2-2、SW-2-5、SW-3-1、SW-3-2、SW-3-3、SW-4-1、SW-5-3、SW-6-1），build-relations 把它们算作节级缺口。数学节只能走工具/资源通道，与 P-300 lab-math 待接一致；是否给数学/语文/英语补绑由 P-205/P-202 依真实实验条目裁决，不得硬绑。",
       "owner": "P-205 学习节数据互联 / P-202 学习节（绑定维护）",
       "evidence": [
         {
           "path": "学业工作台/content/learning/section-labs.json",
-          "locator": "/links（按 secId 分组）"
+          "locator": "/links（按 secId 分组：29 个）"
+        },
+        {
+          "path": "学业工作台/content/learning/types.json",
+          "locator": "/sections（未登记绑定节 9 个）"
         }
       ]
     },
     {
       "id": "p209-v4-c5-g6",
       "title": "question-map 76 条 unmapped，且其口径不含高考真题",
-      "detail": "question-map.json counts.unmapped=76、mapped=815；unmapped 与 entries 均为教材题口径（TEXTBOOK-*），不能作为 164 道 gk2026 真题的节映射，也不能替代题库文件本身的题目定位。",
+      "detail": "question-map.json counts.unmapped=76、mapped=815（mapped 是 entries 总数，含 active/needs-repair/quarantined，与 v2 liveState 的 GK 题 active=3 同名不同义）；unmapped 与 entries 均为教材题口径（TEXTBOOK-*），不能作为 164 道 gk2026 真题的节映射，也不能替代题库文件本身的题目定位。",
       "owner": "P-401 内容关系 / P-402 内容包准入",
       "evidence": [
         {
@@ -21222,6 +22300,26 @@
         {
           "path": "学业工作台/应用/data/resources.js",
           "locator": "window.WB_RESOURCES（外链字段 url/platform）"
+        }
+      ]
+    },
+    {
+      "id": "p209-v4-c5-g8",
+      "title": "types.sections 只登记 58/158 节：缺 100 节（SW/YW/YY），资源侧 120 条引用未登记节",
+      "detail": "content/knowledge/map.json 六科共 158 节（{\"HX\":11,\"SW\":19,\"SX\":25,\"WL\":19,\"YW\":43,\"YY\":41}），types.sections 只有 58 节（{\"HX\":11,\"SW\":3,\"SX\":25,\"WL\":19}），缺 100 节（{\"SW\":16,\"YW\":43,\"YY\":41}）。资源地图里有 120 条引用的节不在 types 登记（按前缀 {\"WL\":2,\"SW\":25,\"YW\":55,\"YY\":38}），共 95 个不同节 id。build-relations.mjs 要求 types 节必须在 map.json 存在且每节 ≥1 个 type（nodeIds ⊆ map 节 nodes），不能只补空壳；逐节清单见 summary.audits.typesRegistry.missingInTypes，字段级草案见 drafts/p207-types-section-registry。",
+      "owner": "P-402 六科内容包 / P-207 知识卡与导航（content/learning/types.json 节级题型索引）",
+      "evidence": [
+        {
+          "path": "学业工作台/content/learning/types.json",
+          "locator": "/sections（58 键）"
+        },
+        {
+          "path": "学业工作台/content/knowledge/map.json",
+          "locator": "/subjects[*]/chapters[*]/sections（158 节）"
+        },
+        {
+          "path": "学业工作台/料/外部资源/资源地图.json",
+          "locator": "/items[*]/sectionId（未登记引用 120 条）"
         }
       ]
     }
@@ -21243,7 +22341,11 @@
           "locator": "/summary/questions"
         }
       ],
-      "status": "proposed"
+      "status": "proposed",
+      "toIds": [
+        "P-401",
+        "P-402"
+      ]
     },
     {
       "id": "p209-v4-c5-p2",
@@ -21261,25 +22363,33 @@
           "locator": "/items/0/id"
         }
       ],
-      "status": "proposed"
+      "status": "proposed",
+      "toIds": [
+        "P-206",
+        "P-401"
+      ]
     },
     {
       "id": "p209-v4-c5-p3",
       "to": "P-402 内容包 / P-207 知识卡与导航",
-      "priority": "P1",
-      "title": "修复资源 #19/#66/#67/#71 错挂并裁决 YW/YY 节登记",
-      "detail": "改源 原料/外部资源/资源地图.json 后重新生成 应用/data/resources.js（#19/#66/#67→WL-3-1，#71→WL-3-4，需以教材目录复核）；同时在 types.sections 为 YW/YY 建节或在 sectionAliases 给别名，使 YW-1-1（资源 #1）等不再悬挂。",
+      "priority": "P0",
+      "title": "修资源地图物理必修一第二/三章 16 条 sectionId 互换并重生成 resources.js",
+      "detail": "按 content/knowledge/map.json 的节标题对表，把 16 条 /items/<index>/sectionId 改到正确节（第二章条目→WL-2-x、第三章条目→WL-3-x、共点力平衡 WL-2-5→WL-3-5），再跑 应用/scripts/build-card-brief.mjs 重生成 resources.js 并 --check 自检；逐条 ops 见 drafts/p402-resource-section-remap。",
       "evidence": [
         {
-          "path": "学业工作台/应用/data/resources.js",
-          "locator": "window.WB_RESOURCES[19]"
+          "path": "学业工作台/料/外部资源/资源地图.json",
+          "locator": "/items[*]/sectionId"
         },
         {
-          "path": "学业工作台/content/learning/types.json",
-          "locator": "/sectionAliases"
+          "path": "学业工作台/content/knowledge/map.json",
+          "locator": "/subjects[code=WL]/chapters[*]/sections[*]/title"
         }
       ],
-      "status": "proposed"
+      "status": "proposed",
+      "toIds": [
+        "P-402",
+        "P-207"
+      ]
     },
     {
       "id": "p209-v4-c5-p4",
@@ -21293,7 +22403,10 @@
           "locator": "/records/0/source"
         }
       ],
-      "status": "proposed"
+      "status": "proposed",
+      "toIds": [
+        "P-206"
+      ]
     },
     {
       "id": "p209-v4-c5-p5",
@@ -21307,7 +22420,55 @@
           "locator": "/entries"
         }
       ],
-      "status": "proposed"
+      "status": "proposed",
+      "toIds": [
+        "P-205",
+        "P-209"
+      ]
+    },
+    {
+      "id": "p209-v4-c5-p6",
+      "to": "P-402 六科内容包 / P-207 知识卡与导航",
+      "priority": "P1",
+      "title": "types.sections 补登记 100 节（{\"SW\":16,\"YW\":43,\"YY\":41}）并配套题型定义",
+      "detail": "按 content/knowledge/map.json 的 100 个未登记节逐科建节（每节 ≥1 个 type，type.nodeIds 必须 ⊆ map 节 nodes），题型名/关键词/questionRule 由内容线出；不允许只补空壳或伪造题型。字段级方案与清单见 drafts/p207-types-section-registry。",
+      "evidence": [
+        {
+          "path": "学业工作台/content/learning/types.json",
+          "locator": "/sections（58 键）"
+        },
+        {
+          "path": "学业工作台/content/knowledge/map.json",
+          "locator": "/subjects[*]/chapters[*]/sections（158 节）"
+        }
+      ],
+      "status": "proposed",
+      "toIds": [
+        "P-402",
+        "P-207"
+      ]
+    },
+    {
+      "id": "p209-v4-c5-p7",
+      "to": "P-205 学习节数据互联 / P-202 学习节",
+      "priority": "P2",
+      "title": "section-labs 覆盖裁决：7 个在册单元无实验绑定、9 个绑定节未在 types 登记",
+      "detail": "先裁 9 个不在 types.sections 的 SW 绑定节（SW-2-1、SW-2-2、SW-2-5、SW-3-1、SW-3-2、SW-3-3、SW-4-1、SW-5-3、SW-6-1）——登记节题型或撤/改绑定；再裁无绑定的在册单元（SX-3-2、SX-4-2、SX-4-4、SX-4-5、SX-5-4、YW-1-1、YY-0-2）是否有真实实验/演示条目可绑：有则补 link，无则维持空并明示，不得硬绑。字段级草案见 drafts/p202-section-labs-coverage。",
+      "evidence": [
+        {
+          "path": "学业工作台/content/learning/section-labs.json",
+          "locator": "/links"
+        },
+        {
+          "path": "学业工作台/content/learning/types.json",
+          "locator": "/sections"
+        }
+      ],
+      "status": "proposed",
+      "toIds": [
+        "P-205",
+        "P-202"
+      ]
     }
   ],
   "boundary": "本通道只做现盘内容/资源文件的字节哈希、计数与 repo-relative 指针；不复制题干、答案、解析、考法正文，不改 content/ 与 应用/data 任何文件，不做外链可达性与前端渲染实测，不替代 P-401/P-402 内容准入、P-206 考法结构化与 P-205 链接验收；不 git、不部署、不打包。"

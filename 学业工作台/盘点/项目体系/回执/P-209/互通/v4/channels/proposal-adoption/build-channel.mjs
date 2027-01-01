@@ -1,29 +1,16 @@
 // P-209 互通 v4 · C0 提案采纳扫描通道构建器
-// 确定性：只实读仓库现盘文件（提案/状态/总表/被引证据/5 份草案），不使用当前时间与随机数。
+// 确定性：只实读仓库现盘文件（提案/状态/总表/被引证据/草案注册表），不使用当前时间与随机数；常量与工具来自 lib/interop-v4.mjs 单源。
 // 重跑：node build-channel.mjs （在本目录或任意 cwd 均可；只写本目录 channel.json）
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { GENERATED_AT, OWNER, DRAFT_IDS as ALL_DRAFT_IDS, ROOT, abs as absOf, sha256, targetIds } from '../../lib/interop-v4.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-function findRoot(dir) {
-  let d = dir;
-  for (let i = 0; i < 14; i += 1) {
-    if (fs.existsSync(path.join(d, '学业工作台', '盘点', '项目体系'))) return d;
-    const p = path.dirname(d);
-    if (p === d) break;
-    d = p;
-  }
-  throw new Error('未找到仓库根（学业工作台/盘点/项目体系）');
-}
-const ROOT = findRoot(__dirname);
-const rel = (abs) => path.relative(ROOT, abs).split(path.sep).join('/');
-const absOf = (r) => path.join(ROOT, ...r.split('/'));
+const rel = (absPath) => path.relative(ROOT, absPath).split(path.sep).join('/');
 const readText = (r) => fs.readFileSync(absOf(r), 'utf8');
 const readBuf = (r) => fs.readFileSync(absOf(r));
-const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
 const SYS = '学业工作台/盘点/项目体系';
 const V4 = `${SYS}/回执/P-209/互通/v4`;
@@ -465,8 +452,8 @@ const boundaryLines = [
   '本通道为只读采纳扫描：仅读取项目体系状态/总表/回执、目标项目现盘（content/应用/回执）与 v4 草案，不修改任何被扫文件，不 git、不部署、不打包。',
   'P-209 自身回执（含 v2/v3/v4 提案与本通道）不作为「被其他项目采纳」的证据；采纳只认目标项目现盘字段、正式契约或目标项目回执中的明确落地。',
   'no-active-window 表示目标项目待命/已完成/待启动且状态文字写明不再排活/归档/待父级调度，不代表候选级实质不存在；候选文件证据已在 evidence/evidenceNote 标注。',
-  '5 份字段级草案（p401/p201/p208/p210/p300）是待采用提案而非已采纳；draftRef 仅表示该条进入对应解锁链草案，不表示落地。',
-  '全部路径为仓库相对正斜杠；generatedAt 固定为 2027-01-01T11:00:00+08:00，构建不读取系统时钟。',
+  `字段级草案（${V4}/drafts/ 下 v4.1 共 ${ALL_DRAFT_IDS.length} 份；本通道 draftRef 只挂前 5 份解锁链草案 p401/p201/p208/p210/p300）是待采用提案而非已采纳；draftRef 仅表示该条进入对应解锁链草案，不表示落地。`,
+  `全部路径为仓库相对正斜杠；generatedAt 固定为 ${GENERATED_AT}（来自 lib/interop-v4.mjs 单源），构建不读取系统时钟。`,
 ];
 const GAP_OWNER = {
   'G-C0-01': 'P-401（父级调度开窗；P-206/P-300 主线配合）',
@@ -476,13 +463,16 @@ const GAP_OWNER = {
   'G-C0-05': '父级调度；P-203/P-204/P-205/P-206/P-402 owner 或主线',
 };
 
+const byTargetId = {};
+for (const e of entries) for (const id of targetIds(e.to)) byTargetId[id] = (byTargetId[id] || 0) + 1;
+
 const channel = {
   schema: 'p209/interop-v4/channel-v1',
   version: '1.0.0',
   channelId: 'proposal-adoption',
   title: 'P-209 互通 v4 · C0 提案采纳扫描（v2/v3 共 46 条）',
-  owner: 'P-209 应试专项（互通 v4 并行通道）',
-  generatedAt: '2027-01-01T11:00:00+08:00',
+  owner: OWNER,
+  generatedAt: GENERATED_AT,
   status: 'available-for-consumption',
   purpose: '对 v2/v3 共 46 条 P-209 提案逐条核验是否已被目标项目现盘采纳，输出 adoption、现盘证据、字段草案映射与缺口/认领提案，供 v4 主窗汇总。',
   sources,
@@ -491,12 +481,13 @@ const channel = {
     byFrom,
     byAdoption,
     byTarget: byTargetSorted,
+    byTargetId,
     needsFieldDraft: needs,
     withDraft,
   },
-  entries,
+  entries: entries.map((e) => ({ ...e, toIds: targetIds(e.to) })),
   gaps: gaps.map((g) => ({ id: g.id, title: g.title, detail: g.detail, owner: GAP_OWNER[g.id] })),
-  proposals: proposalItems.map(({ evidence, ...rest }) => rest),
+  proposals: proposalItems.map(({ evidence, ...rest }) => ({ ...rest, toIds: targetIds(rest.to) })),
   boundary: boundaryLines.join(' '),
 };
 

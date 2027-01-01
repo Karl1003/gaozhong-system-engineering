@@ -1,38 +1,32 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { buildAll } from './build.mjs';
+import {
+  V1, V2, V3, V4, GENERATED_AT as AT, PACKAGE_ID, DRAFT_IDS, LOCK_FROZEN, LOCK_UPSTREAM,
+  abs, sha256, readJsonAbs, readJson, exists, lockOf, norm
+} from './lib/interop-v4.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '../../../../../../..');
-const V1 = '学业工作台/盘点/项目体系/回执/P-209/互通/v1/';
-const V2 = '学业工作台/盘点/项目体系/回执/P-209/互通/v2/';
-const V3 = '学业工作台/盘点/项目体系/回执/P-209/互通/v3/';
-const V4 = '学业工作台/盘点/项目体系/回执/P-209/互通/v4/';
-const AT = '2027-01-01T11:00:00+08:00';
-const DRAFT_IDS = ['p401-question-knowledge', 'p201-todayplan-questionids', 'p208-stage-question-pointer', 'p210-six-card-hooks', 'p300-param-direct'];
-
-const abs = (rel) => path.join(ROOT, ...rel.split('/'));
-const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
-const readJsonAbs = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const readJson = (rel) => readJsonAbs(abs(rel));
-const exists = (rel) => fs.existsSync(abs(rel));
+const __dirname = abs(V4);
 const eqSet = (a, b) => a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|');
 const ABS_RE = /(?:^|[^A-Za-z0-9_])[A-Za-z]:[\\/]/;
-const VOLATILE_RE = /^学业工作台\/盘点\/项目体系\/状态\/P-\d+\.json$/;
-const volatile = { count: 0, drifted: [] };
+const upstreamDrift = { count: 0, drifted: [] };
+// 基线双锁：lock=frozen（P-209 互通自有层）逐字节严锁；lock=upstream（其他项目活文件）只锁存在，漂移记 upstreamDrift。
 function verifyPins(list, label) {
   const bad = [];
+  let frozen = 0, upstream = 0;
   for (const f of list) {
-    const p = String(f.path).replace(/\\/g, '/');
+    const p = norm(f.path);
     let b;
     try { b = fs.readFileSync(abs(p)); } catch (e) { bad.push(p + ':missing'); continue; }
-    if (VOLATILE_RE.test(p)) { volatile.count++; if (b.length !== f.bytes || sha256(b) !== f.sha256) volatile.drifted.push({ path: p, label }); continue; }
-    if (b.length !== f.bytes || sha256(b) !== f.sha256) bad.push(p);
+    const lock = f.lock || lockOf(p);
+    if (lock === LOCK_FROZEN) { frozen++; if (b.length !== f.bytes || sha256(b) !== f.sha256) bad.push(p); }
+    else {
+      upstream++; upstreamDrift.count++;
+      if (b.length !== f.bytes || sha256(b) !== f.sha256) upstreamDrift.drifted.push({ path: p, label, snapshot: { bytes: f.bytes, sha256: f.sha256 }, disk: { bytes: b.length, sha256: sha256(b) } });
+    }
   }
-  return bad;
+  return { bad, frozen, upstream };
 }
 
 const checks = [];
@@ -52,16 +46,18 @@ let pins = null;
 try { pins = readJsonAbs(pinsPath); } catch (e) { pins = null; }
 ck('0.1', '基线 pins 可解析、schema 正确、条目≥30', !!pins && pins.schema === 'p209/interop-v4/baseline-pins' && pins.count >= 30 && pins.files.length === pins.count, pins ? { count: pins.count } : null);
 if (pins) {
-  const bad = verifyPins(pins.files, 'pins');
-  ck('0.2', 'pins 源 bytes+sha256 现算一致（状态/P-*.json 为活文件只锁存在）', bad.length === 0, { n: pins.files.length, bad });
+  const vp = verifyPins(pins.files, 'pins');
+  ck('0.2', 'pins 冻结层（P-209 互通自有）bytes+sha256 现算一致；上游活文件只锁存在（漂移记 upstreamDrift，不计 FAIL）', vp.bad.length === 0 && vp.frozen + vp.upstream === pins.files.length, { n: pins.files.length, frozen: vp.frozen, upstream: vp.upstream, bad: vp.bad });
   const has = (p) => pins.files.some((f) => f.path === p);
   ck('0.3', 'pins 含 v1 两主数据', has(V1 + 'data/数据互通索引.json') && has(V1 + 'data/学习吸收层.json'));
   ck('0.4', 'pins 含 v2 六文件（索引/回炉/证据/考法/契约/提案）', ['互通扩展索引-v2.json', '回炉接口桥-v2.json', '证据接口桥-v2.json', '考法接口桥-v2.json', '接口契约-v2.json', '提案-其他项目-v2.json'].every((f) => has(V2 + 'data/' + f)));
   ck('0.5', 'pins 含 v3 七数据文件', ['互通扩展索引-v3.json', '深链接口桥-v3.json', '阶段包接口桥-v3.json', '六科运行桥-v3.json', '工具实验桥-v3.json', '接口契约-v3.json', '提案-其他项目-v3.json'].every((f) => has(V3 + 'data/' + f)));
   ck('0.6', 'pins 含 v4 口径 + 通道规范 + 草案规范', has(V4 + '口径-互通扩展-v4.md') && has(V4 + 'channels/_通道输出规范-v4.md') && has(V4 + 'drafts/_采用草案规范-v4.md'));
-  ck('0.7', 'pins 含 C0 通道 channel.json 与其 sources', has(V4 + 'channels/proposal-adoption/channel.json') && pins.files.filter((f) => f.path.startsWith('学业工作台/盘点/项目体系/状态/')).length >= 1, pins.files.filter((f) => f.path.startsWith('学业工作台/盘点/项目体系/状态/')).length);
+  ck('0.7', 'pins 含 C0 通道 channel.json 且含 状态/P-*.json（upstream，≥1）', has(V4 + 'channels/proposal-adoption/channel.json') && pins.files.filter((f) => f.path.startsWith('学业工作台/盘点/项目体系/状态/')).length >= 1, pins.files.filter((f) => f.path.startsWith('学业工作台/盘点/项目体系/状态/')).length);
   const targetPins = pins.files.filter((f) => f.path.includes('P-201') || f.path.includes('P-208') || f.path.includes('question-map') || f.path.includes('stage-pack') || f.path.includes('toolbox') || f.path.includes('plugin.json'));
   ck('0.8', 'pins 含草案 target 文件（≥3）', targetPins.length >= 3, targetPins.length);
+  const badLock = pins.files.filter((f) => (f.lock !== LOCK_FROZEN && f.lock !== LOCK_UPSTREAM) || f.lock !== lockOf(f.path)).map((f) => f.path);
+  ck('0.9', 'pins 每条带 lock 且与路径归属一致（互通/ 下 → frozen，其余 → upstream）；summary 计数与条目一致', badLock.length === 0 && pins.summary && pins.summary.frozen === pins.files.filter((f) => f.lock === LOCK_FROZEN).length && pins.summary.upstream === pins.files.filter((f) => f.lock === LOCK_UPSTREAM).length && pins.summary.frozen + pins.summary.upstream === pins.count, { badLock: badLock.slice(0, 6), summary: pins.summary || null });
 }
 
 /* ---------- 1. 通道 ---------- */
@@ -76,8 +72,8 @@ function verifySources(srcList, label) {
   return verifyPins(srcList || [], label || 'sources');
 }
 if (c0) {
-  const bad = verifySources(c0.sources);
-  ck('1.2', 'C0 sources 现场重算一致', bad.length === 0 && (c0.sources || []).length >= 5, { n: (c0.sources || []).length, bad });
+  const vp0 = verifySources(c0.sources, 'C0 sources');
+  ck('1.2', 'C0 sources：冻结层现场重算一致，上游活文件只锁存在（漂移记 upstreamDrift）', vp0.bad.length === 0 && (c0.sources || []).length >= 5, { n: (c0.sources || []).length, frozen: vp0.frozen, upstream: vp0.upstream, bad: vp0.bad });
   const pinSet = new Set(((pins && pins.files) || []).map((f) => f.path));
   const notInPins = (c0.sources || []).map((s) => String(s.path).replace(/\\/g, '/')).filter((p) => !pinSet.has(p));
   ck('1.3', 'C0 sources 全在 pins', notInPins.length === 0, { notInPins });
@@ -99,19 +95,26 @@ if (c0) {
   const badDraftRef = c0.entries.filter((e) => e.draftRef !== null && !draftSet.has(e.draftRef));
   const withDraft = c0.entries.filter((e) => e.draftRef).length;
   const needs = c0.entries.filter((e) => e.needsFieldDraft).length;
-  ck('1.7', 'C0 draftRef 只指向 5 份草案、needsFieldDraft≥5、withDraft 与 summary 一致', badDraftRef.length === 0 && needs >= 5 && withDraft === c0.summary.withDraft && withDraft >= 5, { needs, withDraft, badDraftRef: badDraftRef.map((e) => e.proposalId) });
+  ck('1.7', 'C0 draftRef 只指向已登记草案（DRAFT_IDS）、needsFieldDraft≥5、withDraft 与 summary 一致', badDraftRef.length === 0 && needs >= 5 && withDraft === c0.summary.withDraft && withDraft >= 5, { needs, withDraft, badDraftRef: badDraftRef.map((e) => e.proposalId) });
   const c0p = c0.proposals || [];
   ck('1.8', 'C0 gaps≥2、proposals≥2 且 id 以 p209-v4-c0- 开头', (c0.gaps || []).length >= 2 && c0p.length >= 2 && c0p.every((p) => String(p.id).startsWith('p209-v4-c0-')));
   ck('1.9', 'C0 channel.json 无绝对路径', !ABS_RE.test(JSON.stringify(c0)), null);
 }
 if (c5) {
   ck('1.10', 'C5 content-resource：schema/channelId/generatedAt 正确', c5.schema === 'p209/interop-v4/channel-v1' && c5.channelId === 'content-resource' && c5.generatedAt === AT);
-  const bad5 = verifySources(c5.sources);
+  const vp5 = verifySources(c5.sources, 'C5 sources');
   const pinSet = new Set(((pins && pins.files) || []).map((f) => f.path));
-  const notInPins5 = (c5.sources || []).map((s) => String(s.path).replace(/\\/g, '/')).filter((p) => !pinSet.has(p));
-  ck('1.11', 'C5 sources 现场一致且全在 pins', bad5.length === 0 && notInPins5.length === 0 && (c5.sources || []).length >= 3, { n: (c5.sources || []).length, bad5, notInPins5 });
+  const notInPins5 = (c5.sources || []).map((s) => norm(s.path)).filter((p) => !pinSet.has(p));
+  ck('1.11', 'C5 sources 冻结层现场一致 + 上游只锁存在，且全在 pins', vp5.bad.length === 0 && notInPins5.length === 0 && (c5.sources || []).length >= 3, { n: (c5.sources || []).length, frozen: vp5.frozen, upstream: vp5.upstream, bad: vp5.bad, notInPins5 });
   ck('1.12', 'C5 entries≥20、gaps≥1、proposals≥1（p209-v4-c5-*）', (c5.entries || []).length >= 20 && (c5.gaps || []).length >= 1 && (c5.proposals || []).length >= 1 && c5.proposals.every((p) => String(p.id).startsWith('p209-v4-c5-')));
   ck('1.13', 'C5 channel.json 无绝对路径', !ABS_RE.test(JSON.stringify(c5)), null);
+  const au = c5.summary && c5.summary.audits;
+  const auRes = au && au.resourceSection, auReg = au && au.typesRegistry, auLab = au && au.sectionLabs, auUn = au && au.unassigned;
+  const auOk = !!auRes && typeof auRes.total === 'number' && Array.isArray(auRes.wrongSection) && auRes.wrongSection.length === auRes.wrongSectionCount
+    && !!auReg && Array.isArray(auReg.missingInTypes) && auReg.missingInTypes.length === auReg.missingCount && auReg.registeredCount + auReg.missingCount === auReg.mapSectionCount
+    && !!auLab && typeof auLab.links === 'number' && Array.isArray(auLab.unboundUnits) && Array.isArray(auLab.unindexedSecIds)
+    && !!auUn && typeof auUn.recordCount === 'number' && typeof auUn.staleSourceFileCount === 'number';
+  ck('1.14', 'C5 summary.audits 由现盘实时计算（资源↔节对照 / types 登记覆盖 / 实验绑定 / unassigned 源）', auOk, au ? { res: auRes && { total: auRes.total, wrong: auRes.wrongSectionCount }, reg: auReg && { registered: auReg.registeredCount, missing: auReg.missingCount }, labs: auLab && { links: auLab.links, unboundUnits: auLab.unboundUnits.length, unindexed: auLab.unindexedSecIds.length } } : null);
 } else {
   ck('1.10', 'C5 content-resource 未建（按口径记 notConnectable / 证据不足）', true, 'not-built');
 }
@@ -188,7 +191,17 @@ const rc = {
 ck('4.24', 'summary.questionCoverage 与视图重算一致', rc.withUnit === u.summary.questionCoverage.withUnit && rc.relearnEligible === u.summary.questionCoverage.relearnEligible && rc.evidenceEligible === u.summary.questionCoverage.evidenceEligible && rc.withRecallUnits === u.summary.questionCoverage.withRecallUnits && rc.relationActive === u.summary.questionCoverage.relationActive && rc.examLinked === 0, rc);
 const badSrc = (u.sources || []).filter((s) => !exists(s.path) || sha256(fs.readFileSync(abs(s.path))) !== s.sha256);
 ck('4.25', '统一索引 sources 11 条哈希与盘一致', (u.sources || []).length === 11 && badSrc.length === 0, badSrc.map((s) => s.path));
-ck('4.26', '统一索引无绝对路径', !ABS_RE.test(JSON.stringify(u).slice(0, 5000)) && !/(E:\\\\|E:\/)/.test(JSON.stringify(u.sources)), null);
+ck('4.26', '统一索引全文（全量 JSON，非片段）无盘符绝对路径', !ABS_RE.test(JSON.stringify(u)) && !/(E:\\\\|E:\/)/.test(JSON.stringify(u.sources)), null);
+const badStage = [];
+for (const [uid, v] of Object.entries(u.byUnitId)) {
+  const s = v.stage;
+  if (!s || typeof s.inScope !== 'boolean' || !Array.isArray(s.stageIds) || !Array.isArray(s.tiers)) { badStage.push(uid + ':shape'); continue; }
+  if (!s.inScope && (s.stageId !== null || s.stageIds.length || s.tiers.length)) badStage.push(uid + ':scope-out-with-stage');
+  if (s.inScope && (s.stageId === null ? s.stageIds.length !== 1 : !s.stageIds.includes(s.stageId))) badStage.push(uid + ':scope-in-bad-id');
+  if (s.stageId !== null && !s.stageIds.includes(s.stageId)) badStage.push(uid + ':stageId-not-in-stageIds');
+}
+const inScopeUnits = Object.values(u.byUnitId).filter((v) => v.stage.inScope);
+ck('4.27', 'stage 指针不外泄：inScope=false 的节 stageId=null 且 stageIds/tiers 空；inScope=true 的 stageId ∈ stageIds（inScope 节数=3）', badStage.length === 0 && inScopeUnits.length === 3 && inScopeUnits.every((v) => v.stage.stageId && v.stage.stageIds.includes(v.stage.stageId)), { badStage: badStage.slice(0, 6), inScope: inScopeUnits.map((v) => v.unitId + ':' + v.stage.stageId) });
 
 /* ---------- 5. 提案采纳账 ---------- */
 const acc = readJson(V4 + 'data/提案采纳账-v4.json');
@@ -201,31 +214,40 @@ for (const e of acc.entries) accCnt[e.adoption] = (accCnt[e.adoption] || 0) + 1;
 ck('5.3', '采纳账 byAdoption 合计 46 且与重算一致；byTo 合计 46', Object.values(acc.summary.byAdoption).reduce((a, b) => a + b, 0) === 46 && JSON.stringify(Object.fromEntries(Object.entries(accCnt).sort())) === JSON.stringify(Object.fromEntries(Object.entries(acc.summary.byAdoption).sort())) && Object.values(acc.summary.byTo).reduce((a, b) => a + b, 0) === 46);
 ck('5.4', '采纳账每条有 evidence 数组与 evidenceNote、adoption 枚举合法', acc.entries.every((e) => Array.isArray(e.evidence) && typeof e.evidenceNote === 'string' && e.evidenceNote.length > 0 && ['adopted', 'partial', 'not-adopted', 'no-active-window'].includes(e.adoption)));
 const accWithDraft = acc.entries.filter((e) => e.draftRef).length;
-ck('5.5', '采纳账 needsFieldDraft≥5、withDraft≥5、draftRef ⊆ 5 草案、与 summary 一致', acc.summary.needsFieldDraft >= 5 && accWithDraft >= 5 && accWithDraft === acc.summary.withDraft && acc.entries.every((e) => e.draftRef === null || DRAFT_IDS.includes(e.draftRef)), { needs: acc.summary.needsFieldDraft, withDraft: accWithDraft });
+ck('5.5', '采纳账 needsFieldDraft≥5、withDraft≥5、draftRef ⊆ DRAFT_IDS（' + DRAFT_IDS.length + ' 份）、与 summary 一致', acc.summary.needsFieldDraft >= 5 && accWithDraft >= 5 && accWithDraft === acc.summary.withDraft && acc.entries.every((e) => e.draftRef === null || DRAFT_IDS.includes(e.draftRef)), { needs: acc.summary.needsFieldDraft, withDraft: accWithDraft });
 ck('5.6', '采纳账 source.file 哈希 = 盘上 C0 channel.json', acc.source && acc.source.file && sha256(fs.readFileSync(abs(acc.source.file.path))) === acc.source.file.sha256);
 ck('5.7', '采纳账 byTo 含 P-401/P-205/P-210/P-208/P-200/P-301 等目标', ['P-401', 'P-205', 'P-210', 'P-208', 'P-200', 'P-301'].every((t) => (acc.summary.byTo[t] || 0) >= 1), acc.summary.byTo);
+const toIdRe = {};
+const draftIdRe = {};
+for (const e of acc.entries) {
+  for (const id of (e.toIds || [])) toIdRe[id] = (toIdRe[id] || 0) + 1;
+  if (e.draftRef) draftIdRe[e.draftRef] = (draftIdRe[e.draftRef] || 0) + 1;
+}
+ck('5.8', '采纳账每条 toIds 为非空 P-### 数组；summary.byToId/byDraftId 与重算一致、与展示串 byTo 分开', acc.entries.every((e) => Array.isArray(e.toIds) && e.toIds.length >= 1 && e.toIds.every((x) => /^P-\d{3}$/.test(x))) && JSON.stringify(Object.fromEntries(Object.entries(toIdRe).sort())) === JSON.stringify(Object.fromEntries(Object.entries(acc.summary.byToId).sort())) && JSON.stringify(Object.fromEntries(Object.entries(draftIdRe).sort())) === JSON.stringify(Object.fromEntries(Object.entries(acc.summary.byDraftId).sort())) && Object.keys(toIdRe).length > Object.keys(acc.summary.byTo).length, { toIds: Object.keys(toIdRe).length, byTo: Object.keys(acc.summary.byTo).length, byDraftId: acc.summary.byDraftId });
 
 /* ---------- 6. 采用草案索引 ---------- */
 const di = readJson(V4 + 'data/采用草案索引-v4.json');
-ck('6.1', '草案索引 schema 正确、drafts=5', di.schema === 'p209/interop-v4/adoption-drafts-index' && di.drafts.length === 5 && di.drafts.map((d) => d.draftId).join('|') === DRAFT_IDS.join('|'));
-ck('6.2', '5 份草案 check 当前状态全 PENDING（目标尚未采纳）', di.drafts.every((d) => d.check.state === 'PENDING'), di.drafts.map((d) => d.draftId + ':' + d.check.state));
-ck('6.3', '5 份草案 check：passed≤total 且 total≥3、deterministic=true、exit=0（PENDING 允许 0/total）', di.drafts.every((d) => d.check.passed <= d.check.total && d.check.total >= 3 && d.check.deterministic === true && d.check.exit === 0), di.drafts.map((d) => d.check.passed + '/' + d.check.total + ' det=' + d.check.deterministic + ' exit=' + d.check.exit));
-ck('6.4', '5 份草案 fields≥2 / ops≥2 / acceptance≥3 / fromProposals 非空', di.drafts.every((d) => d.counts.fields >= 2 && d.counts.ops >= 2 && d.counts.acceptance >= 3 && d.fromProposals.length >= 1), di.drafts.map((d) => d.counts));
-ck('6.5', '5 份草案 draft.json 与 check.mjs 哈希与盘一致、README 存在', di.drafts.every((d) => exists(d.paths.readme) && sha256(fs.readFileSync(abs(d.paths.draftJson))) === d.hashes.draftJson.sha256 && sha256(fs.readFileSync(abs(d.paths.checkMjs))) === d.hashes.checkMjs.sha256));
+const ND = DRAFT_IDS.length;
+ck('6.1', '草案索引 schema 正确、drafts=' + ND + ' 且顺序=DRAFT_IDS', di.schema === 'p209/interop-v4/adoption-drafts-index' && di.drafts.length === ND && di.drafts.map((d) => d.draftId).join('|') === DRAFT_IDS.join('|'), di.drafts.length);
+ck('6.2', ND + ' 份草案 check 当前状态全 PENDING（目标尚未采纳）', di.drafts.every((d) => d.check.state === 'PENDING'), di.drafts.map((d) => d.draftId + ':' + d.check.state));
+ck('6.3', ND + ' 份草案 check：passed≤total 且 total≥3、deterministic=true、stateExitOk=true（PENDING/PASS→0，PARTIAL/DRIFT→2）、当前 exit=0', di.drafts.every((d) => d.check.passed <= d.check.total && d.check.total >= 3 && d.check.deterministic === true && d.check.stateExitOk === true && d.check.exit === 0), di.drafts.map((d) => d.check.passed + '/' + d.check.total + ' det=' + d.check.deterministic + ' exitOk=' + d.check.stateExitOk + ' exit=' + d.check.exit));
+ck('6.4', ND + ' 份草案 fields≥2 / ops≥2 / acceptance≥3 / fromProposals 非空', di.drafts.every((d) => d.counts.fields >= 2 && d.counts.ops >= 2 && d.counts.acceptance >= 3 && d.fromProposals.length >= 1), di.drafts.map((d) => d.counts));
+ck('6.5', ND + ' 份草案 draft.json 与 check.mjs 哈希与盘一致、README 存在', di.drafts.every((d) => exists(d.paths.readme) && sha256(fs.readFileSync(abs(d.paths.draftJson))) === d.hashes.draftJson.sha256 && sha256(fs.readFileSync(abs(d.paths.checkMjs))) === d.hashes.checkMjs.sha256));
 const dd = di.drafts.map((d) => readJsonAbs(abs(d.paths.draftJson)));
 const ddDetail = dd.map((d) => String(d.target && d.target.project) + '@' + d.generatedAt);
 const ddAbs = dd.filter((d) => ABS_RE.test(JSON.stringify(d)));
-ck('6.6', '5 份 draft.json schema 正确、target.project 非空、generatedAt 合法 ISO、无绝对路径', dd.every((d) => d.schema === 'p209/interop-v4/adoption-draft-v1' && d.status === 'adoption-draft' && d.target && d.target.project && typeof d.generatedAt === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(d.generatedAt)) && ddAbs.length === 0, { dd: ddDetail, abs: ddAbs.map((d) => d.draftId) });
+ck('6.6', ND + ' 份 draft.json schema 正确、target.project 非空、generatedAt 合法 ISO、无绝对路径', dd.every((d) => d.schema === 'p209/interop-v4/adoption-draft-v1' && d.status === 'adoption-draft' && d.target && d.target.project && typeof d.generatedAt === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(d.generatedAt)) && ddAbs.length === 0, { dd: ddDetail, abs: ddAbs.map((d) => d.draftId) });
+ck('6.7', '采纳账 summary.byDraftState = 草案索引 summary.byState，且不再使用名实不符的 byDraft 键', JSON.stringify(acc.summary.byDraftState) === JSON.stringify(di.summary.byState) && !('byDraft' in acc.summary), { byDraftState: acc.summary.byDraftState });
 
 /* ---------- 7. v4 提案与契约 ---------- */
 const pv4 = readJson(V4 + 'data/提案-其他项目-v4.json');
 const chProps = (c0 ? (c0.proposals || []).length : 0) + (c5 ? (c5.proposals || []).length : 0);
-ck('7.1', 'v4 提案数 = 通道提案数 + 5 份草案采纳提案', pv4.proposals.length === chProps + 5 && pv4.summary.total === pv4.proposals.length, { total: pv4.proposals.length, chProps });
+ck('7.1', 'v4 提案数 = 通道提案数 + 草案采纳提案数（' + ND + '）', pv4.proposals.length === chProps + ND && pv4.summary.total === pv4.proposals.length, { total: pv4.proposals.length, chProps, nd: ND });
 ck('7.2', 'v4 提案 id 唯一、前缀规范（p209-v4-c0-/c5-/d-）', new Set(pv4.proposals.map((p) => p.id)).size === pv4.proposals.length && pv4.proposals.every((p) => /^p209-v4-(c0|c5|d)-/.test(p.id)));
 ck('7.3', 'v4 提案 byTo/byPriority/byFrom 合计=total', Object.values(pv4.summary.byTo).reduce((a, b) => a + b, 0) === pv4.proposals.length && Object.values(pv4.summary.byPriority).reduce((a, b) => a + b, 0) === pv4.proposals.length && Object.values(pv4.summary.byFrom).reduce((a, b) => a + b, 0) === pv4.proposals.length);
 const ct = readJson(V4 + 'data/接口契约-v4.json');
-ck('7.4', '契约 v4：schema/lookupKeys 4 键/rules 8 条/entry 存在', ct.schema === 'p209/interop-contract/v4' && ct.lookupKeys.length === 4 && ct.rules.length === 8 && exists(ct.entry.index.split('学业工作台/')[1] ? ct.entry.index : ''));
-ck('7.5', '契约 v4：adoptionAccount.total=46、drafts.ids=5、proposals 文件存在', ct.adoptionAccount.total === 46 && ct.drafts.ids.join('|') === DRAFT_IDS.join('|') && exists(ct.proposals.file));
+ck('7.4', '契约 v4：schema/lookupKeys 4 键/rules 8 条/entry 存在/locks=dual-lock', ct.schema === 'p209/interop-contract/v4' && ct.lookupKeys.length === 4 && ct.rules.length === 8 && exists(ct.entry.index.split('学业工作台/')[1] ? ct.entry.index : '') && !!ct.locks && ct.locks.model === 'dual-lock');
+ck('7.5', '契约 v4：adoptionAccount.total=46、drafts.ids=DRAFT_IDS（' + ND + '）、proposals 文件存在', ct.adoptionAccount.total === 46 && ct.drafts.ids.join('|') === DRAFT_IDS.join('|') && exists(ct.proposals.file));
 
 /* ---------- 8. CLI 与解析器 ---------- */
 const r8 = (args) => run([path.join(__dirname, 'lookup-v4.mjs'), ...args]);
@@ -245,15 +267,19 @@ ck('8.6', 'lookup m MD-SX-01 exit 0', x.code === 0 && j && j.modelId === 'MD-SX-
 x = r8(['adoption']); j = null; try { j = JSON.parse(x.stdout); } catch (e) {}
 ck('8.7', 'lookup adoption exit 0 且 total=46', x.code === 0 && j && j.total === 46);
 x = r8(['adoption', '--to', 'P-401']); j = null; try { j = JSON.parse(x.stdout); } catch (e) {}
-ck('8.8', 'lookup adoption --to P-401 条数 = 采纳账 byTo.P-401', x.code === 0 && j && j.total === acc.summary.byTo['P-401']);
+ck('8.8', 'lookup adoption --to P-401 条数 = 采纳账 toIds 含 P-401 的条数（复合目标也命中）', x.code === 0 && j && j.total === acc.entries.filter((e) => (e.toIds || []).includes('P-401')).length && j.total >= acc.summary.byTo['P-401'], { total: j ? j.total : null });
 x = r8(['drafts']); j = null; try { j = JSON.parse(x.stdout); } catch (e) {}
-ck('8.9', 'lookup drafts exit 0 且 5 份、全 PENDING', x.code === 0 && j && j.summary.total === 5 && j.drafts.every((d) => d.check.state === 'PENDING'));
+ck('8.9', 'lookup drafts exit 0 且 ' + ND + ' 份、全 PENDING', x.code === 0 && j && j.summary.total === ND && j.drafts.every((d) => d.check.state === 'PENDING'));
 x = r8(['proposals', '--to', 'P-401']); j = null; try { j = JSON.parse(x.stdout); } catch (e) {}
 ck('8.10', 'lookup proposals --to P-401 exit 0 且 >0', x.code === 0 && j && j.total >= 1);
 x = r8(['q', 'GK2026-SX-99']);
-ck('8.11', 'lookup q 未知题号 exit 2', x.code === 2 && /E_UNKNOWN_QUESTION/.test(x.stderr), x.code);
+ck('8.11', 'lookup q 未知题号（形状合法）exit 2', x.code === 2 && /E_UNKNOWN_QUESTION/.test(x.stderr), x.code);
 x = r8(['nope']);
 ck('8.12', 'lookup 未知命令 exit 64', x.code === 64 && /E_USAGE/.test(x.stderr), x.code);
+x = r8(['q', 'GARBAGE']);
+ck('8.17', 'lookup q 畸形 id exit 3（E_SHAPE，与 resolver 同码）', x.code === 3 && /E_SHAPE/.test(x.stderr), x.code);
+x = r8(['adoption', '--to', 'P-402']); j = null; try { j = JSON.parse(x.stdout); } catch (e) {}
+ck('8.18', 'lookup adoption --to P-402 条数 = toIds 含 P-402 条数（含 P-402/P-401 复合目标）', x.code === 0 && j && j.total === acc.summary.byToId['P-402'] && j.total > (acc.summary.byTo['P-402'] || 0), { total: j ? j.total : null, byToExact: acc.summary.byTo['P-402'] || 0 });
 const rz = (args) => run([path.join(__dirname, 'adapters', 'unified-resolver.mjs'), ...args]);
 x = rz(['question', 'GK2026-SX-06']); j = null; try { j = JSON.parse(x.stdout); } catch (e) {}
 ck('8.13', 'resolver question GK2026-SX-06 ok=true exit 0', x.code === 0 && j && j.ok === true && j.view.questionId === 'GK2026-SX-06');
@@ -261,6 +287,8 @@ x = rz(['bogus', 'x']); ck('8.14', 'resolver 非法 kind exit 3（E_KIND）', x.
 x = rz(['question', 'GK2026-SX-99']); ck('8.15', 'resolver 未知题号 exit 2（E_UNKNOWN_QUESTION）', x.code === 2 && /E_UNKNOWN_QUESTION/.test(x.stderr), x.code);
 x = rz(['knowledge', 'P206-EXAM-0267']); j = null; try { j = JSON.parse(x.stdout); } catch (e) {}
 ck('8.16', 'resolver knowledge 别名解析 ok=true 且 resolvedVia=alias:p206RecordId', x.code === 0 && j && j.ok === true && j.resolvedVia === 'alias:p206RecordId' && j.view.knowledgeId === 'SX-GN-030');
+x = rz([]);
+ck('8.19', 'resolver 缺参 exit 64（E_USAGE，与 lookup 同码）', x.code === 64 && /E_USAGE/.test(x.stderr), x.code);
 
 /* ---------- 9. 样例 ---------- */
 const sdir = abs(V4 + 'samples');
@@ -273,21 +301,30 @@ let fx = null;
 try { fx = readJsonAbs(path.join(sdir, 'fixture-unified-request.fixture.json')); } catch (e) {}
 ck('9.3', 'fixture 带 fixtureOnly:true 且有 5 条 requests', !!fx && fx.fixtureOnly === true && Array.isArray(fx.requests) && fx.requests.length === 5);
 const sq = readJsonAbs(path.join(sdir, 'question-GK2026-SX-06.json'));
-ck('9.4', 'question-GK2026-SX-06 样例与统一索引一致', sq.questionId === sx06.questionId && sq.unitId === sx06.unitId && JSON.stringify(sq.union === undefined ? sq.relation : sq.relation) === JSON.stringify(sx06.relation));
+const sqRest = { ...sq }; delete sqRest.sampleOf;
+ck('9.4', 'question-GK2026-SX-06 样例（去 sampleOf 后）与统一索引 question 视图逐字段全等', JSON.stringify(sqRest) === JSON.stringify(sx06));
 
 /* ---------- 汇总 ---------- */
 const passed = checks.filter((c) => c.pass).length;
 const failed = checks.length - passed;
+const seenDrift = new Set();
+const driftDedup = upstreamDrift.drifted.filter((d) => { if (seenDrift.has(d.path)) return false; seenDrift.add(d.path); return true; });
 const report = {
   schema: 'p209/interop-v4/verify-report',
   version: '4.0.0',
-  packageId: 'p209-interop-v4',
+  packageId: PACKAGE_ID,
   at: AT,
   total: checks.length,
   passed,
   failed,
   failures: checks.filter((c) => !c.pass).map((c) => ({ id: c.id, name: c.name, detail: c.detail })),
-  volatile: { note: '状态/P-*.json 为并行窗活文件：只锁存在，快照时点后漂移记录在此，不计 FAIL', count: volatile.count, drifted: volatile.drifted },
+  upstreamDrift: {
+    note: '基线双锁：lock=frozen（回执/P-209/互通/ 下 P-209 自有层）逐字节严锁、失配即 FAIL；lock=upstream（其他项目活文件，含 状态/P-*.json、应用/、content/、料/、其他回执）只锁存在，快照时点后漂移记录在此，不计 FAIL；漂移即应重跑刷新链',
+    lock: LOCK_UPSTREAM,
+    snapshotChecks: upstreamDrift.count,
+    count: driftDedup.length,
+    drifted: driftDedup
+  },
   checks
 };
 fs.writeFileSync(abs(V4 + 'reports/verify-report.json'), JSON.stringify(report, null, 2) + '\n');

@@ -1,0 +1,24 @@
+P209_V4_DRAFT_OK p300-param-direct fields=8 ops=15 acceptance=7 state=PENDING
+[OP]  O1 add     PENDING 未采纳，缺标记: "state.toolHash", "opts.hash"（学业工作台/应用/src/app.js）
+[OP]  O2 replace PENDING toolEmbedUrl 函数体未含: "preset"
+[OP]  O3 replace PENDING graphViewQuery 函数体未含: "preset"
+[OP]  O4 replace PENDING 未采纳，缺标记: "data.preset", "data.hash"（学业工作台/应用/src/modules/tool-bridge.js）
+[OP]  O5 add     PENDING 4/4 文件未采纳：app.js 缺 applyToolboxDeepLink; app.js 缺 applyToolboxDeepLink; app.js 缺 applyToolboxDeepLink; app.js 缺 applyToolboxDeepLink
+[OP]  O6 replace PENDING 当前 3 键，缺: #WL-04, #WL-06, #HX-LAB-1.2, #HX-LAB-1.3, #SW-01
+[OP]  O7 add     PENDING /links 共 64 条，无任一条含字段 idNamespace
+[OP]  O8 add     PENDING /links 共 64 条，无任一条含字段 landingStatus
+[OP]  O9 replace PENDING 未采纳，缺标记: "工具包装深链状态"（学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md）
+[OP]  T1 test    PASS    4 个候选/证据文件均存在
+[OP]  T2 test    PASS    rows=25 statuses={"待修":16,"无配套":9} keys={"hash":11,"view":3,"preset":3,"q":2}
+[OP]  T3 test    PASS    数学演示.html OK；math-lab.js OK
+[OP]  T4 test    PASS    分步演示.html OK；demo-player.js OK
+[OP]  T5 test    PASS    数学演示.html=27 键；模型演示.html=55 键
+[OP]  T6 test    PASS    3 个文件全部命中：app.js OK; app.js OK; app.js OK
+[ACC] A1 PENDING refs=O1 — 宿主 openTool 接受并保存 hash/from（O1），旧 view 调用不变。
+[ACC] A2 PENDING refs=O2 — toolEmbedUrl/toolWindowUrl 把 hash 放 fragment、preset/q/from 放 query（O2），编码正确且 embed=1 保留。
+[ACC] A3 PENDING refs=O3,O4 — tool-bridge query 序列化支持 preset/q（O3），wb-open-tool 转发 hash/preset/q/from（O4），来源校验与 toolId 白名单不放松。
+[ACC] A4 PENDING refs=O5 — 四份 toolbox 副本均可消费 ?graphView/?preset/?q（O5，候选 0020 合入），非法值回落且不写回用户视图偏好。
+[ACC] A5 PENDING refs=O6,O9 — 分步 5 锚点经运行态复验后登记 plugin.json（O6），P-301 契约状态标注/回写（O9）；复验前 P-205 不得标 runtime-verified。
+[ACC] A6 PENDING refs=O7,O8 — P-205 links 全量补 idNamespace 与 landingStatus（O7/O8），model 行使用 p300-model-hash 与 P-209 MD-* 隔离，clickable 由 landingStatus 派生。
+[ACC] A7 PASS    refs=T1,T2,T3,T4,T5,T6 — 现盘前置事实与不变量成立：候选区产物在、P-205 params 分布基线不变、数学两层 hash 事实、分步两层 hash 事实、plugin 数学/模型计数、三宿主 openTool 形状（T1-T6）。
+P209_V4_DRAFT p300-param-direct PENDING 7/22 checks

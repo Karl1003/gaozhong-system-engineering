@@ -2,7 +2,7 @@
   "schema": "p209/interop-v4/proposal-adoption-account",
   "version": "4.0.0",
   "packageId": "p209-interop-v4",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "status": "available-for-consumption",
   "owner": "P-209 应试专项（互通 v4 并行通道）",
   "note": "v2 21 条 + v3 25 条 = 46 条提案的现盘采纳账（来自 channels/proposal-adoption）。adoption 只以现盘证据为准；draftRef 指向 v4 字段级采用草案（drafts/<id>/）。",
@@ -10,8 +10,8 @@
     "channel": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/channels/proposal-adoption/channel.json",
     "file": {
       "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/channels/proposal-adoption/channel.json",
-      "bytes": 138542,
-      "sha256": "b977712e78a2193cd97a115ead44dc6318be15fc20b2a40f47e9a12768bf0881"
+      "bytes": 143479,
+      "sha256": "729bd0133537fc0d8361307016ce2b8790cc544f59ce654e1676c5cba0e7108c"
     }
   },
   "summary": {
@@ -39,10 +39,40 @@
       "P-318/P-312": 1,
       "P-302": 1
     },
+    "byToId": {
+      "P-204": 6,
+      "P-401": 10,
+      "P-201": 3,
+      "P-203": 4,
+      "P-206": 2,
+      "P-200": 5,
+      "P-205": 3,
+      "P-210": 3,
+      "P-301": 2,
+      "P-402": 2,
+      "P-208": 3,
+      "P-211": 1,
+      "P-212": 1,
+      "P-213": 1,
+      "P-214": 1,
+      "P-215": 1,
+      "P-216": 1,
+      "P-300": 1,
+      "P-318": 1,
+      "P-312": 1,
+      "P-302": 1
+    },
     "needsFieldDraft": 16,
     "withDraft": 16,
-    "byDraft": {
-      "PENDING": 5
+    "byDraftId": {
+      "p401-question-knowledge": 5,
+      "p201-todayplan-questionids": 2,
+      "p210-six-card-hooks": 3,
+      "p300-param-direct": 4,
+      "p208-stage-question-pointer": 2
+    },
+    "byDraftState": {
+      "PENDING": 8
     }
   },
   "entries": [
@@ -79,7 +109,10 @@
       "evidenceNote": "P-204 待命且状态写明不再排活。候选 relearn-path.mjs 保留 pendingQuestionIds 投影（L251/L355），但 L1 声明「草案，未并入产品」，无正式字段/回执落地；no-active-window，候选级实质存在但未采纳。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-204 已归档待命、不排活；pendingQuestionIds 仅存于未合入候选，字段草案无 owner 窗口可接，待父级调度或主线合入后再写。"
+      "draftWhy": "P-204 已归档待命、不排活；pendingQuestionIds 仅存于未合入候选，字段草案无 owner 窗口可接，待父级调度或主线合入后再写。",
+      "toIds": [
+        "P-204"
+      ]
     },
     {
       "proposalId": "PR-P401-01",
@@ -88,9 +121,9 @@
       "priority": "P0",
       "title": "优先把 P-209 整卷客观题关系从候选转 active（先 v15/v16 错题，再全量 160）",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -98,7 +131,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -109,7 +142,10 @@
       "evidenceNote": "P-401 待启动、待父级调度。question-map.json 实读 815 条 entries，GK2026 仅 3 条 active（GK2026-SX-06->SX-4-2、GK2026-SX-13->SX-5-4、GK2026-SX-19->SX-3-2），题→考点外键与 160 道候选准入未发生；p401 字段草案已备，无采纳。",
       "needsFieldDraft": true,
       "draftRef": "p401-question-knowledge",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "PR-P201-01",
@@ -144,7 +180,10 @@
       "evidenceNote": "P-201 进行中，v0.4 仅定义 emptyState；构建时对 v0.3/v0.4 实读检索 questionIds/relearnTaskId/p204ReasonCode 命中文件数=0。五科采用工具 --check 仍 PENDING 0/2（ADOPT-TOOL L16/L30）。未采纳；p201 草案已备。",
       "needsFieldDraft": true,
       "draftRef": "p201-todayplan-questionids",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p201-todayplan-questionids）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p201-todayplan-questionids）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-201"
+      ]
     },
     {
       "proposalId": "PR-P203-01",
@@ -174,7 +213,10 @@
       "evidenceNote": "P-203 待命、按用户归档决定不再排活。正式契约 learning-evidence.json（merged 2026-12-27）quiz_attempt 仅 objectiveObserved/selfLegacyObserved/selfWrite 三形状，无 gradedBy/answerRuleVersion/response 登记；候选 objective-attempt 未合入。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-203 已按用户归档决定不再排活，未合入证据字段归 P-401/主线；C0 不代归档项目立草案，待主线认领。"
+      "draftWhy": "P-203 已按用户归档决定不再排活，未合入证据字段归 P-401/主线；C0 不代归档项目立草案，待主线认领。",
+      "toIds": [
+        "P-203"
+      ]
     },
     {
       "proposalId": "PR-P206-01",
@@ -204,7 +246,10 @@
       "evidenceNote": "P-206 已完成，状态写明题级映射与 content/manifest 登记归 P-300/P-401 主线、不再在本项目排活；P-200 健康巡检 2026-12-30 仍记 p206-exam-structured FAIL 59/60（external-blocked）。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-206 已完成，题级映射归 P-300/P-401 主线；本提案为考法结构化排期，不属 5 份字段草案链，待主线 owner 认领。"
+      "draftWhy": "P-206 已完成，题级映射归 P-300/P-401 主线；本提案为考法结构化排期，不属 5 份字段草案链，待主线 owner 认领。",
+      "toIds": [
+        "P-206"
+      ]
     },
     {
       "proposalId": "PR-P200-01",
@@ -234,7 +279,10 @@
       "evidenceNote": "P-200 进行中，但 P-200→P-209 接口协作索引 generatedAt 停在 2026-12-30T19:56:00+08:00（L3），其后无重跑回执；索引未按提案刷新，未采纳。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "接口索引刷新是 P-200 例行构建/文档治理，非字段级采用，不写字段草案；由 P-200 owner 重跑索引 build。"
+      "draftWhy": "接口索引刷新是 P-200 例行构建/文档治理，非字段级采用，不写字段草案；由 P-200 owner 重跑索引 build。",
+      "toIds": [
+        "P-200"
+      ]
     },
     {
       "proposalId": "P-P204-01-CONTENT-BRIDGE",
@@ -264,7 +312,10 @@
       "evidenceNote": "P-204 归档不排活。relearn-path.mjs L1-L6 头注边界为只读 P-203 证据事件 + P-208 阶段包，未出现 P-209 contentBridge/题关系消费；候选未并入产品。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-204 归档；内容桥接消费依赖 P-203 证据与 P-401 关系先落地，上游未解锁，暂不写草案。"
+      "draftWhy": "P-204 归档；内容桥接消费依赖 P-203 证据与 P-401 关系先落地，上游未解锁，暂不写草案。",
+      "toIds": [
+        "P-204"
+      ]
     },
     {
       "proposalId": "P-P201-01-OPTIONAL-QUESTIONIDS",
@@ -299,7 +350,10 @@
       "evidenceNote": "v0.4 未增可选 questionIds（L17 其余字段同 v0.3）；ADOPT-TOOL L18/L30 记正式采用 0/2，5 份 todayPlan.<节>.example.json 未新增。p201 草案已备。",
       "needsFieldDraft": true,
       "draftRef": "p201-todayplan-questionids",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p201-todayplan-questionids）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p201-todayplan-questionids）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-201"
+      ]
     },
     {
       "proposalId": "P-P204-02-SPACING-30D",
@@ -334,7 +388,10 @@
       "evidenceNote": "P-204 归档；候选 INTERVALS 仍为 [1,3,7,14]（L8），30 天间隔与漂移校正未落地。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-204 归档；30 天间隔属回炉算法参数调整，候选未合入且无活跃窗口，待父级调度。"
+      "draftWhy": "P-204 归档；30 天间隔属回炉算法参数调整，候选未合入且无活跃窗口，待父级调度。",
+      "toIds": [
+        "P-204"
+      ]
     },
     {
       "proposalId": "P-P204-03-MERGE-DRIFT",
@@ -364,7 +421,10 @@
       "evidenceNote": "P-204 归档；候选模块头注「未并入产品」，合并漂移校正无正式合入回执。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-204 归档；合并漂移校正依赖主线合入流程，非单一字段草案可覆盖，待主线。"
+      "draftWhy": "P-204 归档；合并漂移校正依赖主线合入流程，非单一字段草案可覆盖，待主线。",
+      "toIds": [
+        "P-204"
+      ]
     },
     {
       "proposalId": "P-P401-01-ID-MAPPING",
@@ -373,9 +433,9 @@
       "priority": "P1",
       "title": "推进正式 questionId↔unitId 关系及 P-203 候选题号→GK2026 题号映射",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -383,7 +443,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -394,7 +454,10 @@
       "evidenceNote": "P-401 待启动。question-map 现有 GK 3 条仅带 secId/typeId 与 knowledge 名称串（如 L6621-6629），题↔unitId 全量映射与 160 候选未建；本条为题→节/unitId 映射，与 p401 草案聚焦的题→考点外键不同，不重复挂草案。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "题↔unitId 全量映射属 P-401 准入/内容治理，p401 草案聚焦题→考点外键（knowledgePointId）；待 P-401 开窗与 160 候选裁定后另立映射草案。"
+      "draftWhy": "题↔unitId 全量映射属 P-401 准入/内容治理，p401 草案聚焦题→考点外键（knowledgePointId）；待 P-401 开窗与 160 候选裁定后另立映射草案。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "P-P203-EV-01",
@@ -424,7 +487,10 @@
       "evidenceNote": "P-203 归档。正式契约 eventEnvelope.refs 常用键（L359）与 quiz_attempt.refs.optional（L424）均无 p209LearningUnit；未登记。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-203 归档；p209LearningUnit 引用字段待正式契约 learning-evidence.json 版本演进，当前无 owner 窗口，不代写。"
+      "draftWhy": "P-203 归档；p209LearningUnit 引用字段待正式契约 learning-evidence.json 版本演进，当前无 owner 窗口，不代写。",
+      "toIds": [
+        "P-203"
+      ]
     },
     {
       "proposalId": "P-P203-EV-02",
@@ -459,7 +525,10 @@
       "evidenceNote": "P-203 归档。构建时对 learning-evidence.json 实读检索 evidenceMode/gradedBy/answerRuleVersion/response 为 0 命中；evidenceMode 闸门仅存在于未合入的 relearn-path.mjs 候选（L66-75）。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "同 P-P203-EV-01：evidenceMode 等四字段需正式契约版本升级，P-203 已归档，归主线/P-401。"
+      "draftWhy": "同 P-P203-EV-01：evidenceMode 等四字段需正式契约版本升级，P-203 已归档，归主线/P-401。",
+      "toIds": [
+        "P-203"
+      ]
     },
     {
       "proposalId": "P-P204-EV-03",
@@ -494,7 +563,10 @@
       "evidenceNote": "P-204 归档。候选 relearn-path.mjs L66-75 已实现 evidenceMode=\"auto\" 闸门（读 value/refs/事件三处 mode），但 L1 声明草案未并入产品，且 P-203 契约侧无对应字段；候选级实质、未采纳。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-204 归档；evidenceMode 闸门候选已在 relearn-path.mjs 但未合入，字段草案随主线合入时再定，避免与候选漂移。"
+      "draftWhy": "P-204 归档；evidenceMode 闸门候选已在 relearn-path.mjs 但未合入，字段草案随主线合入时再定，避免与候选漂移。",
+      "toIds": [
+        "P-204"
+      ]
     },
     {
       "proposalId": "P-P401-EV-04",
@@ -503,9 +575,9 @@
       "priority": "P1",
       "title": "正式题关系就位时区分 P-401 节内题型码与 v1 QT-* 题型卡，并补齐题→考点关系",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -513,7 +585,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -524,7 +596,10 @@
       "evidenceNote": "P-401 待启动；question-map 共 815 条、GK active 仅 3 条，题→考点外键（knowledgePointId 类）无字段（构建时全表检测 knowledgePointId/kpId/knowledgePointRef=false），现仅 knowledge 名称串。p401 草案覆盖。",
       "needsFieldDraft": true,
       "draftRef": "p401-question-knowledge",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "P-P200-EV-05",
@@ -554,7 +629,10 @@
       "evidenceNote": "P-200 进行中。适配器仅经 context.questionRelations[questionId] 取关系（adapter L62）；构建时扫描 p209-interface-adapter 目录 QT-SX-CHOICE 命中文件数=0，未新增「v1 内容归因不得进 refs.typeId」的显式校验与反例自检；未采纳。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "适配器 QT 反例属 P-200 自检/校验规则补充，可并入既有 p209-interface-adapter 自检，非 5 条解锁链字段，不另立草案。"
+      "draftWhy": "适配器 QT 反例属 P-200 自检/校验规则补充，可并入既有 p209-interface-adapter 自检，非 5 条解锁链字段，不另立草案。",
+      "toIds": [
+        "P-200"
+      ]
     },
     {
       "proposalId": "P-D-01",
@@ -563,9 +641,9 @@
       "priority": "P0",
       "title": "请裁定 P-200 隔离包 160 条候选-only 题关系（先补命名空间与题型定义再合入）",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -573,7 +651,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -584,7 +662,10 @@
       "evidenceNote": "P-401 待启动；题→考点关系表/外键未建，p401 草案已备字段级 ops，无采纳。",
       "needsFieldDraft": true,
       "draftRef": "p401-question-knowledge",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "P-D-02",
@@ -593,9 +674,9 @@
       "priority": "P1",
       "title": "请与 P-206 共同定义「题→考点/recordId」正式外键契约（P-209 不制造）",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -603,7 +684,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -614,7 +695,10 @@
       "evidenceNote": "P-401 待启动；question-map 条目无 knowledgePointId 外键，knowledge 仅为名称字符串（L6628），未引用 P-206 考点记录。p401 草案覆盖。",
       "needsFieldDraft": true,
       "draftRef": "p401-question-knowledge",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "P-D-03",
@@ -623,9 +707,9 @@
       "priority": "P1",
       "title": "请核对 GK2026-WL-07 漏候选与 72 条 unmapped 别名命中",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -633,7 +717,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -644,7 +728,10 @@
       "evidenceNote": "P-401 待启动；160 道高考题准入与考点裁定未开窗，无新增 active 题关系（现 GK active 3 条）。p401 草案覆盖。",
       "needsFieldDraft": true,
       "draftRef": "p401-question-knowledge",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "P-D-04",
@@ -674,7 +761,10 @@
       "evidenceNote": "P-206 已完成不排活；健康巡检 2026-12-30 p206-exam-structured 仍 FAIL 59/60（L36），题级映射归 P-300/P-401 主线。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-206 已完成；题级映射与 manifest 登记归 P-300/P-401，待主线。"
+      "draftWhy": "P-206 已完成；题级映射与 manifest 登记归 P-300/P-401，待主线。",
+      "toIds": [
+        "P-206"
+      ]
     },
     {
       "proposalId": "P-D-05",
@@ -704,7 +794,10 @@
       "evidenceNote": "P-203 归档；正式契约 quiz_attempt 自评形状仍为 selfLegacyObserved/selfWrite（L426-428），SX-13/SX-19 主观题证据口径未见 P-203 落地。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-203 归档；主观题证据口径（SX-13/19）归 P-401/主线内容与契约治理，不代立草案。"
+      "draftWhy": "P-203 归档；主观题证据口径（SX-13/19）归 P-401/主线内容与契约治理，不代立草案。",
+      "toIds": [
+        "P-203"
+      ]
     },
     {
       "proposalId": "P-209-V3-C1-P01",
@@ -713,9 +806,9 @@
       "priority": "P1",
       "title": "GK2026 题关系转 active / 补映射时优先覆盖已有 P-205 深链的 5 个真实节",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -723,7 +816,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -734,7 +827,10 @@
       "evidenceNote": "P-401 待启动；GK2026-SX-06/13/19 仅 3 条 active 且为教材题映射，题→考点关系未建；与 PR-P401-01/P-D-01 同链，p401 草案已覆盖字段，本条为排期/范围确认，不另挂草案。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "排期/范围确认类提案，字段需求与 PR-P401-01/P-D-01 同链并由 p401-question-knowledge 草案覆盖；不重复写。"
+      "draftWhy": "排期/范围确认类提案，字段需求与 PR-P401-01/P-D-01 同链并由 p401-question-knowledge 草案覆盖；不重复写。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "P-209-V3-C1-P02",
@@ -764,7 +860,10 @@
       "evidenceNote": "P-205 待命不再排活。unitId-targetId-map.v1.1.json（2026-12-29，7 节 64 条）构建时检索 idNamespace/landingStatus=false、SX-4-2/SX-5-4/SX-3-2=false；深链命名空间与落地状态未建。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-205 待命不排活；idNamespace/landingStatus 属深链命名空间治理，待 P-205 重启或 P-300/P-200 主线承接后再写。"
+      "draftWhy": "P-205 待命不排活；idNamespace/landingStatus 属深链命名空间治理，待 P-205 重启或 P-300/P-200 主线承接后再写。",
+      "toIds": [
+        "P-205"
+      ]
     },
     {
       "proposalId": "P-209-V3-C1-P03",
@@ -799,7 +898,10 @@
       "evidenceNote": "P-210 进行中但正式落卡 0/6：live-acceptance summary accepted=0/pending=6、verdict=PENDING（L5-11），6 行 PENDING_LANDING/PENDING_CARD；边界冻结 v1.1（2026-12-28）无 p209Refs。p210 草案已备。",
       "needsFieldDraft": true,
       "draftRef": "p210-six-card-hooks",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-210"
+      ]
     },
     {
       "proposalId": "P-209-V3-C1-P04",
@@ -829,7 +931,10 @@
       "evidenceNote": "P-301 进行中，状态写明 R-01/02/07 仍归主线、candidate-patch-merge 方案待总装；P-300 第十六棒回执 L3 记 0004–0020 共 17 步仍未合入真实应用。P-301 侧 hash 透传/参数直达未采纳；p300 草案覆盖。",
       "needsFieldDraft": true,
       "draftRef": "p300-param-direct",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-301"
+      ]
     },
     {
       "proposalId": "P-209-V3-C1-P05",
@@ -859,7 +964,10 @@
       "evidenceNote": "P-200 进行中；未见 P-401/P-205 节奏统筹与候选隔离的新回执，接口索引仍停 2026-12-30T19:56:00+08:00；未采纳。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-200 统筹节奏/候选隔离属调度治理，非字段落地；待 P-401/P-205 窗口恢复后由 P-200 统筹，不写字段草案。"
+      "draftWhy": "P-200 统筹节奏/候选隔离属调度治理，非字段落地；待 P-401/P-205 窗口恢复后由 P-200 统筹，不写字段草案。",
+      "toIds": [
+        "P-200"
+      ]
     },
     {
       "proposalId": "P-209-V3-C1-P06",
@@ -868,9 +976,9 @@
       "priority": "P2",
       "title": "合入资源改挂变更 C-01/C-04/C-05 与 WL-3-1 整章互换，rebuild 后复评 8 个资源 id",
       "targetState": {
-        "projectStatus": "待命",
-        "updatedAt": "2026-12-28",
-        "updatedBy": "v0.4.0 六科学习运行项目群",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
       },
       "adoption": "no-active-window",
@@ -878,7 +986,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-402.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待命；updatedAt=2026-12-28；updatedBy=v0.4.0 六科学习运行项目群；nextAction=待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
         },
         {
           "path": "学业工作台/应用/data/resources.js",
@@ -889,7 +997,10 @@
       "evidenceNote": "P-402 待命等父级调度。resources.js 中 #71 仍为 sectionId=WL-2-4（力的合成和分解，GeoGebra myxfH8tW），资源挂节修正与 P-209 考法锚点未落地；内容治理归 P-402。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "资源挂节修正属 P-402 内容治理（待命等父级调度），C0 不代改 content/资源字段，待 P-402 开窗。"
+      "draftWhy": "资源挂节修正属 P-402 内容治理（待命等父级调度），C0 不代改 content/资源字段，待 P-402 开窗。",
+      "toIds": [
+        "P-402"
+      ]
     },
     {
       "proposalId": "P-208-V3-01",
@@ -929,7 +1040,10 @@
       "evidenceNote": "P-208 进行中。schema v0.1 新增 slice/units/nextUnit（更新回执 L8-13），但构建时对 schema/接口字段表/更新回执检索 p209Refs|practiceRefs|questionIds|recallUnitIds 命中文件数=0；passLine 仍仅 required:[\"section\"]（schema L131-136）。题/练习指针未采纳。p208 草案已备。",
       "needsFieldDraft": true,
       "draftRef": "p208-stage-question-pointer",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p208-stage-question-pointer）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p208-stage-question-pointer）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-208"
+      ]
     },
     {
       "proposalId": "P-208-V3-02",
@@ -974,7 +1088,10 @@
       "evidenceNote": "P-208 进行中。schema 标题仍为「阶段包 schema v0」（L4），passLine 无四键约束（L131-136），接口字段表仍为 v0（L1/L13）；examDate 条件约束、weekPlan 覆盖校验、tripwires 枚举与字段表 v0.1 升版均未见落地。p208 草案已备。",
       "needsFieldDraft": true,
       "draftRef": "p208-stage-question-pointer",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p208-stage-question-pointer）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p208-stage-question-pointer）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-208"
+      ]
     },
     {
       "proposalId": "P-204-V3-01",
@@ -1014,7 +1131,10 @@
       "evidenceNote": "P-204 归档。候选 relearn-path.mjs L318-332 已实现 R4 消费 pack.nextUnit 并注明不写回阶段包/不进 dueQueue，但 L1 声明未并入产品；P-208 更新回执 L21 亦载 H 段断言待 P-401/主线合入后再加。候选级实质、未采纳。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-204 归档；R4 nextUnit 消费为候选实现，H 段断言按 P-208 回执归主线合入后补，不另立草案。"
+      "draftWhy": "P-204 归档；R4 nextUnit 消费为候选实现，H 段断言按 P-208 回执归主线合入后补，不另立草案。",
+      "toIds": [
+        "P-204"
+      ]
     },
     {
       "proposalId": "P-401-V3-01",
@@ -1023,9 +1143,9 @@
       "priority": "P1",
       "title": "题关系转 active 时优先覆盖阶段包当前 scope 节（SX-4-4/WL-3-4/SX-4-5）",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -1033,7 +1153,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -1044,7 +1164,10 @@
       "evidenceNote": "P-401 待启动；question-map 仅 3 条 GK active，考法/题关系与阶段包 scope 的准入对齐未发生；等 P-401 开窗，不另立草案（p401 草案覆盖外键链）。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-401 待启动；考法-题-阶段 scope 对齐依赖题关系准入，p401 草案覆盖外键链，范围类提案不重复立。"
+      "draftWhy": "P-401 待启动；考法-题-阶段 scope 对齐依赖题关系准入，p401 草案覆盖外键链，范围类提案不重复立。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "P-210-V3-01",
@@ -1079,7 +1202,10 @@
       "evidenceNote": "P-210 进行中但 0/6 落卡（live-acceptance PENDING 0/6），运行卡对阶段包 scope/nextUnit 的回指无从落盘；p210-six-card-hooks/draft.json 的 fromProposals 已把本条并入，C0 解锁链映射不重复挂 ref；采纳仍未发生。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "p210-six-card-hooks/draft.json 已把本条并入 fromProposals（运行卡回指阶段包）；C0 解锁链映射以 P-C3-01/P-209-V3-C1-P03/P-C3-04 为准，不重复挂 ref；待六科落卡时随草案落地。"
+      "draftWhy": "p210-six-card-hooks/draft.json 已把本条并入 fromProposals（运行卡回指阶段包）；C0 解锁链映射以 P-C3-01/P-209-V3-C1-P03/P-C3-04 为准，不重复挂 ref；待六科落卡时随草案落地。",
+      "toIds": [
+        "P-210"
+      ]
     },
     {
       "proposalId": "P-200-V3-01",
@@ -1109,7 +1235,10 @@
       "evidenceNote": "P-200 进行中。getStagePack 目前仅见于 P-208 接口字段表 L3 的接口定义；构建时递归检索 应用/src 命中文件数=0（无），应用层迁移按 P-208 更新回执 L20-21 归主线；未采纳。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "getStagePack 应用层迁移按 P-208 更新回执归主线；P-200 不代改应用，待主线合入后再评估字段草案。"
+      "draftWhy": "getStagePack 应用层迁移按 P-208 更新回执归主线；P-200 不代改应用，待主线合入后再评估字段草案。",
+      "toIds": [
+        "P-200"
+      ]
     },
     {
       "proposalId": "P-201-V3-01",
@@ -1144,7 +1273,10 @@
       "evidenceNote": "P-201 进行中。v0.4 只新增 emptyState（L5/L11-15），未消费阶段包 source{id,version}/窗口降级；ADOPT-TOOL 五科补丁正式采用 0/2（L30）。等 P-208 应用迁移与 owner 采用，暂不另写草案。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-201 阶段包消费依赖 P-208 应用迁移与五科补丁采用（当前 0/2）；p201 草案聚焦 questionIds，阶段包 source/窗口降级待上游落地后另写。"
+      "draftWhy": "P-201 阶段包消费依赖 P-208 应用迁移与五科补丁采用（当前 0/2）；p201 草案聚焦 questionIds，阶段包 source/窗口降级待上游落地后另写。",
+      "toIds": [
+        "P-201"
+      ]
     },
     {
       "proposalId": "P-C3-01",
@@ -1179,7 +1311,10 @@
       "evidenceNote": "P-210 进行中但六卡未盘：边界与接口冻结.md（2026-12-28 v1.1）构建时检索 p209Refs|practiceRefs|questionIds|recallUnitIds=false；live-acceptance 6 行 PENDING。p210 草案已备。",
       "needsFieldDraft": true,
       "draftRef": "p210-six-card-hooks",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-210"
+      ]
     },
     {
       "proposalId": "P-C3-02",
@@ -1188,9 +1323,9 @@
       "priority": "P0",
       "title": "六卡 6 节优先题关系准入/修复，并评估 YW-1-1、YY-0-2 建节",
       "targetState": {
-        "projectStatus": "待启动",
-        "updatedAt": "2026-12-27",
-        "updatedBy": "init",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
       },
       "adoption": "no-active-window",
@@ -1198,7 +1333,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-401.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
         },
         {
           "path": "学业工作台/content/learning/question-map.json",
@@ -1209,7 +1344,10 @@
       "evidenceNote": "P-401 待启动；题→考点/考法关系与 P-206 映射的内容治理未开窗，question-map 仍只有 knowledge 名称串；与 p401 解锁链同目标，排期类不另挂草案。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-401 内容/关系治理未开窗，p401 草案覆盖题→考点外键，本条为考法对齐排期，不另立。"
+      "draftWhy": "P-401 内容/关系治理未开窗，p401 草案覆盖题→考点外键，本条为考法对齐排期，不另立。",
+      "toIds": [
+        "P-401"
+      ]
     },
     {
       "proposalId": "P-C3-03",
@@ -1244,7 +1382,10 @@
       "evidenceNote": "P-205 待命不排活；v1.1 映射仍为 7 节 64 条（L7），无 idNamespace/landingStatus（构建实检 false），资源 #71 仍挂 WL-2-4（resources.js）；运行态点击/截图缺口未补。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-205 归档；资源挂节与运行态点击证据属内容治理 + P-205 重启，待父级调度，不写草案。"
+      "draftWhy": "P-205 归档；资源挂节与运行态点击证据属内容治理 + P-205 重启，待父级调度，不写草案。",
+      "toIds": [
+        "P-205"
+      ]
     },
     {
       "proposalId": "P-C3-04",
@@ -1274,7 +1415,15 @@
       "evidenceNote": "主目标 P-211（P-212—P-216 同态：进行中 2026-12-29、首棒只读样板已交、外部缺口待 P-402/P-401/P-205/P-208、暂无可做项）。live-acceptance 六科均 PENDING_LANDING/PENDING_CARD、正式落卡 0/6。p210 草案已备。",
       "needsFieldDraft": true,
       "draftRef": "p210-six-card-hooks",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-211",
+        "P-212",
+        "P-213",
+        "P-214",
+        "P-215",
+        "P-216"
+      ]
     },
     {
       "proposalId": "P-C3-05",
@@ -1304,7 +1453,10 @@
       "evidenceNote": "P-200 进行中。p210-landing-gates/HANDOFF.md L42 记官方回执目录仍只有 12-29 首棒文件、无 6 张运行卡，L49 明确「未采信 header 口径、按真实文件判 PENDING」，构成状态权威声明的实质缓解；但声明位于 HANDOFF 中段而非 DISPATCH.md/HANDOFF 顶部，派工卡预写措辞未逐字修正，故 partial（部分落地）。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-C3-05 是派工文案/状态权威声明治理，可由 p210 落卡闸门与 P-200 文档 owner 直接修订，非结构化字段采用，不属 5 份字段草案。"
+      "draftWhy": "P-C3-05 是派工文案/状态权威声明治理，可由 p210 落卡闸门与 P-200 文档 owner 直接修订，非结构化字段采用，不属 5 份字段草案。",
+      "toIds": [
+        "P-200"
+      ]
     },
     {
       "proposalId": "P-C3-06",
@@ -1339,7 +1491,10 @@
       "evidenceNote": "P-208 进行中。schema v0.1 无 p209Refs（构建检索 0 命中），题/练习指针与 scope 扩展未落地；p208-stage-question-pointer/draft.json 的 fromProposals 已并入本条，按 C0 解锁链映射不重复挂 draftRef，采纳仍未发生。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "p208-stage-question-pointer/draft.json 的 fromProposals 已并入本条（scope 扩展与指针同草案）；C0 映射不重复挂 draftRef，字段方案复用该草案。"
+      "draftWhy": "p208-stage-question-pointer/draft.json 的 fromProposals 已并入本条（scope 扩展与指针同草案）；C0 映射不重复挂 draftRef，字段方案复用该草案。",
+      "toIds": [
+        "P-208"
+      ]
     },
     {
       "proposalId": "p300-c4-p1",
@@ -1349,16 +1504,16 @@
       "title": "出一份机器可读的工具/实验/模型/公式/资源 id 总表（含 hash 与 params schema）",
       "targetState": {
         "projectStatus": "进行中",
-        "updatedAt": "2027-01-01T10:30:04+08:00",
-        "updatedBy": "巧传成范-大项目（商汤小浣熊·接力第十七棒）",
-        "nextActionHead": "接力第十七棒已交（2027-01-01 09:43–10:34，用户「接力」）：① 候选 0021「公式库检索同义关键词」（zones/toolbox/app.js：formulaFiltered 拼接串末尾加 formulaSearchAlias(item)，18 个公式 id 同义扩展词；不改条目数据/匹配字段/排序，结果只增不减）已入包 → apply-all 17 → 18 步（TB 链 …→0012→0020→0021；bas"
+        "updatedAt": "2027-01-01T11:33:04+08:00",
+        "updatedBy": "巧传成范-大项目（商汤小浣熊·接力第十八棒）",
+        "nextActionHead": "接力第十八棒已交（2027-01-01 10:45–11:30，用户「继续」）：① 候选 0023「公式库目录缺口补条目」（moju-formulas.js：末尾追加 7 条带 expr 条目 x260 冲量 / x261 机械效率 / x262 闭合电路欧姆定律 / x263 电功 / x264 相对密度（气体）/ x265 燃烧热放热 / x266 分子式确定（最简式法），各带默认变量、单位、cond/trap；既有 260 条逐条"
       },
       "adoption": "not-adopted",
       "evidence": [
         {
           "path": "学业工作台/盘点/项目体系/状态/P-300.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=进行中；updatedAt=2027-01-01T10:30:04+08:00；updatedBy=巧传成范-大项目（商汤小浣熊·接力第十七棒）；nextAction=接力第十七棒已交（2027-01-01 09:43–10:34，用户「接力」）：① 候选 0021「公式库检索同义关键词」（zones/toolbox/app.js：formulaFiltered 拼接串末尾加 formulaSearchAlias(item)，18 个公式 id 同义扩展词；不改条目数据/匹配字段/排序，结果只增不减）已入包 → apply-all 17 → 18 步（TB 链 …→0012→0020→0021；base c5fcaaa9 → 53fa3a1"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:33:04+08:00；updatedBy=巧传成范-大项目（商汤小浣熊·接力第十八棒）；nextAction=接力第十八棒已交（2027-01-01 10:45–11:30，用户「继续」）：① 候选 0023「公式库目录缺口补条目」（moju-formulas.js：末尾追加 7 条带 expr 条目 x260 冲量 / x261 机械效率 / x262 闭合电路欧姆定律 / x263 电功 / x264 相对密度（气体）/ x265 燃烧热放热 / x266 分子式确定（最简式法），各带默认变量、单位、cond/trap；既有 260 条逐条不变）已入包 → MJ 链 4 → 5 "
         },
         {
           "path": "学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md",
@@ -1369,7 +1524,10 @@
       "evidenceNote": "P-300 进行中（2027-01-01 第十六棒）。0020 棒回执 L3 明确 0004–0020 共 17 步仍未合入真实应用；本次按 *master*/*id总表*/*id-map*/*hash-routes* 检索 P-300 回执未见工具/参数 id 总表，参数直达与 id 映射未落地。p300 草案覆盖。",
       "needsFieldDraft": true,
       "draftRef": "p300-param-direct",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-300"
+      ]
     },
     {
       "proposalId": "p300-c4-p2",
@@ -1399,7 +1557,10 @@
       "evidenceNote": "P-301 进行中，R-01/02/07 归主线待总装；0020 候选仅在 P-300 合并包/隔离副本验证（0020 回执 L3/L28：生产 tool-bridge.js 仅拼 graphView，preset/q 产出侧为后续小步），未进入真实应用或 P-301 合入件。p300 草案覆盖。",
       "needsFieldDraft": true,
       "draftRef": "p300-param-direct",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。",
+      "toIds": [
+        "P-301"
+      ]
     },
     {
       "proposalId": "p300-c4-p3",
@@ -1429,7 +1590,10 @@
       "evidenceNote": "P-205 待命不排活；v1.1 映射无 idNamespace/landingStatus（构建实检 false），参数→深链落点的命名空间与落地状态字段未建。虽目标归档，按 hint 解锁链仍挂 p300-param-direct 草案，字段方案可在主线重启时复用。",
       "needsFieldDraft": true,
       "draftRef": "p300-param-direct",
-      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。",
+      "toIds": [
+        "P-205"
+      ]
     },
     {
       "proposalId": "p300-c4-p4",
@@ -1438,9 +1602,9 @@
       "priority": "P1",
       "title": "裁定 WB_RESOURCES 资源键 owner（内容治理 P-402 vs 教材资源 P-401）并收口 #19/#66/#67/#71 挂载节不一致",
       "targetState": {
-        "projectStatus": "待命",
-        "updatedAt": "2026-12-28",
-        "updatedBy": "v0.4.0 六科学习运行项目群",
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T11:37:02.000000+08:00",
+        "updatedBy": "P-400 法依程式 接力（状态同步回写：首棒交付物已存在）",
         "nextActionHead": "待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
       },
       "adoption": "no-active-window",
@@ -1448,7 +1612,7 @@
         {
           "path": "学业工作台/盘点/项目体系/状态/P-402.json",
           "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
-          "quote": "status=待命；updatedAt=2026-12-28；updatedBy=v0.4.0 六科学习运行项目群；nextAction=待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
+          "quote": "status=进行中；updatedAt=2027-01-01T11:37:02.000000+08:00；updatedBy=P-400 法依程式 接力（状态同步回写：首棒交付物已存在）；nextAction=待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
         },
         {
           "path": "学业工作台/应用/data/resources.js",
@@ -1459,7 +1623,11 @@
       "evidenceNote": "主目标 P-402（P-401 同待父级调度）。P-402 待命等父级调度首棒；resources #71 仍 WL-2-4，内容侧资源挂节/参数元数据治理未开始；属 P-402 内容治理 owner，C0 不代写字段草案。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-402 待命，资源参数/挂节属内容生产治理且另有 owner；P-401 同待调度，C0 不代写字段草案。"
+      "draftWhy": "P-402 待命，资源参数/挂节属内容生产治理且另有 owner；P-401 同待调度，C0 不代写字段草案。",
+      "toIds": [
+        "P-402",
+        "P-401"
+      ]
     },
     {
       "proposalId": "p300-c4-p5",
@@ -1484,7 +1652,11 @@
       "evidenceNote": "主目标 P-312；P-318 在项目总表=false、状态文件=false（均不存在，未立项）。P-312 进行中，第一棒为物理演示只读样板，状态自述 R-01/02/07 归主线合入；P-318 运行时 hash 证据无窗口可产，未见合入。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-318 未立项、P-312 仅首棒样板且 R-01/02/07 归主线；运行时 hash 证据与合入决策未发生，待立项/合入后再写。"
+      "draftWhy": "P-318 未立项、P-312 仅首棒样板且 R-01/02/07 归主线；运行时 hash 证据与合入决策未发生，待立项/合入后再写。",
+      "toIds": [
+        "P-318",
+        "P-312"
+      ]
     },
     {
       "proposalId": "p300-c4-p6",
@@ -1514,7 +1686,10 @@
       "evidenceNote": "P-302 进行中。推荐规则-v3.md（2026-12-28 20:12）已含 params 允许键 view/preset/hash/q（L50）与 PARAM_HASH/PRESET_UNSUPPORTED、RESOURCE_MOUNT_PENDING 码（L106-109），但构建实检含 0014/0020=false、引用 0017 resource 跳转形态=false：早于 0020 棒（2027-01-01），提案要求的最新候选隔离状态与 resource 同页外链结论回写未落地。",
       "needsFieldDraft": false,
       "draftRef": null,
-      "draftWhy": "P-302 进行中但推荐规则 v3 早于 0020；待 17 步合入与 P-304 字段对齐后出 v4，属 P-302 规则迭代，非 5 条解锁链，不代立草案。"
+      "draftWhy": "P-302 进行中但推荐规则 v3 早于 0020；待 17 步合入与 P-304 字段对齐后出 v4，属 P-302 规则迭代，非 5 条解锁链，不代立草案。",
+      "toIds": [
+        "P-302"
+      ]
     }
   ]
 }

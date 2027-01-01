@@ -1,21 +1,14 @@
 #!/usr/bin/env node
 // C5 content-resource 通道构建器（只读源文件，只写本目录 channel.json）
-// 确定性：固定生成时间、固定源顺序、无 mtime/随机数；可重复运行，两遍逐字节一致。
+// 确定性：生成时点/路径/哈希工具来自 ../../lib/interop-v4.mjs 单源；无 mtime/随机数，两遍逐字节一致。
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
-import { dirname, resolve, join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createHash } from 'node:crypto';
 import vm from 'node:vm';
+import { GENERATED_AT, OWNER, abs, sha256, norm as R, targetIds } from '../../lib/interop-v4.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const wbRoot = resolve(here, '..', '..', '..', '..', '..', '..', '..', '..'); // 学业工作台（8 级）
-const repoRoot = dirname(wbRoot); // 仓库根
 const OUT = join(here, 'channel.json');
-const GENERATED_AT = '2027-01-01T11:00:00+08:00';
-
-const R = (p) => p.replaceAll('\\', '/');
-const abs = (rel) => join(repoRoot, ...R(rel).split('/'));
-const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 
 // ---------- 1. 显式声明全部读过的正式源（顺序固定） ----------
 const bankFiles = [
@@ -31,6 +24,8 @@ const SOURCE_RELS = [
   '学业工作台/content/learning/types.json',
   '学业工作台/content/learning/question-map.json',
   '学业工作台/content/learning/section-labs.json',
+  '学业工作台/content/knowledge/map.json',
+  '学业工作台/料/外部资源/资源地图.json',
   ...bankFiles.map((f) => '学业工作台/content/quiz/banks/' + f),
   ...examFiles.map((f) => '学业工作台/content/knowledge/exam-structured/' + f),
   '学业工作台/应用/data/resources.js',
@@ -237,7 +232,13 @@ const summary = {
   },
   resources: { total: resourceEntries.length, withSectionId: resourceEntries.filter((r) => r.sectionId).length },
   banks: { files: bankFiles.length, itemsTotal: bankItemsTotal, gk2026Items: gkQuestions.length },
-  questionMap: { entries: (qmap.entries || []).length, unmapped: (qmap.unmapped || []).length, mapped: qmap.counts ? qmap.counts.mapped : null },
+  questionMap: {
+    entryCount: (qmap.entries || []).length,
+    unmapped: (qmap.unmapped || []).length,
+    mappedCount: qmap.counts ? qmap.counts.mapped : null,
+    byStatus: (qmap.counts && qmap.counts.byStatus) || null,
+    note: 'question-map 的 counts.mapped 是教材题 entries 总数（含 active/needs-repair/quarantined），不是 GK2026 真题 active 数；v2 的 liveState.active=3 指 164 道 gk2026 题里题关系 active 的条数，两者同名不同义'
+  },
   sectionLabs: { links: (secLabs.links || []).length, distinctSecIds: new Set((secLabs.links || []).map((l) => l.secId)).size },
   entriesByKind: {
     unit: unitEntries.length,
@@ -248,6 +249,124 @@ const summary = {
   entriesTotal: unitEntries.length + questionEntries.length + knowledgeEntries.length + resourceEntries.length,
   sources: sources.length
 };
+
+// ---------- 4b. 现盘审计（实时计算：资源↔节对照 / types 登记覆盖 / 实验绑定 / unassigned 源） ----------
+const MAP_REL = '学业工作台/content/knowledge/map.json';
+const RESMAP_REL = '学业工作台/料/外部资源/资源地图.json';
+const mapDoc = json(MAP_REL);
+const resMapDoc = json(RESMAP_REL);
+
+const mapSections = {};
+const codeByName = {};
+for (const sub of mapDoc.subjects || []) {
+  if (sub.name) codeByName[sub.name] = sub.code;
+  for (const ch of sub.chapters || []) {
+    for (const sec of ch.sections || []) {
+      if (!sec || !sec.id) continue;
+      mapSections[sec.id] = { title: sec.title || '', subjectCode: sub.code, chapter: ch.title || ch.name || '', nodeCount: (sec.nodes || []).length };
+    }
+  }
+}
+const normTitle = (s) => String(s || '').replace(/^\d+(\.\d+)?\s*/, '').replace(/\s+/g, '').trim();
+const titleIdx = {};
+for (const [id, v] of Object.entries(mapSections)) {
+  const k = v.subjectCode + '|' + normTitle(v.title);
+  (titleIdx[k] = titleIdx[k] || []).push(id);
+}
+
+const resItems = resMapDoc.items || [];
+const resJsKeys = new Set(resourceKeys);
+const resJsMirrorDiff = resItems.filter((it) => {
+  const ent = resources[String(it.no)];
+  return !ent || ent.sectionId !== it.sectionId;
+}).map((it) => it.no);
+const wrongSection = [];
+const ambiguousTitle = [];
+const noTitleMatch = [];
+const notInTypesByPrefix = {};
+const distinctNotInTypes = new Set();
+let resNotInTypes = 0;
+const resBySubject = {};
+for (let i = 0; i < resItems.length; i++) {
+  const it = resItems[i];
+  resBySubject[it.subject] = (resBySubject[it.subject] || 0) + 1;
+  const code = codeByName[it.subject] || '';
+  const cands = titleIdx[code + '|' + normTitle(it.section)] || [];
+  const expected = cands.length === 1 ? cands[0] : null;
+  if (cands.length > 1) ambiguousTitle.push({ no: it.no, index: i, subject: it.subject, section: it.section, current: it.sectionId, candidates: cands });
+  else if (!expected) noTitleMatch.push({ no: it.no, index: i, subject: it.subject, section: it.section, current: it.sectionId });
+  else if (expected !== it.sectionId) {
+    wrongSection.push({ resourceKey: String(it.no), index: i, subject: it.subject, chapter: it.chapter, section: it.section, title: it.title || '', current: it.sectionId, expected });
+  }
+  if (!typeSections[it.sectionId]) {
+    resNotInTypes++;
+    const p = String(it.sectionId).split('-')[0];
+    notInTypesByPrefix[p] = (notInTypesByPrefix[p] || 0) + 1;
+    distinctNotInTypes.add(it.sectionId);
+  }
+}
+
+const mapIds = Object.keys(mapSections).sort();
+const registeredIds = mapIds.filter((id) => typeSections[id]);
+const missingIds = mapIds.filter((id) => !typeSections[id]);
+const cntBy = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
+const typesExtra = sectionKeys.filter((id) => !mapSections[id]).sort();
+
+const linkSecIds = [...new Set((secLabs.links || []).map((l) => l.secId))].sort();
+const unboundUnits = unitIds.filter((u) => !(labBySec.get(u) || []).length);
+const boundUnits = unitIds.filter((u) => (labBySec.get(u) || []).length > 0);
+
+const unassignedDoc = json(examRel('unassigned.json'));
+const unRecs = unassignedDoc.records || [];
+const declaredSourceFiles = [...new Set(unRecs.map((r) => (r.source && r.source.file) || ''))].sort();
+const ACTUAL_UNASSIGNED_FILE = 'content/knowledge/exam-structured/unassigned.json';
+const staleSourceFileCount = unRecs.filter((r) => ((r.source && r.source.file) || '') !== ACTUAL_UNASSIGNED_FILE).length;
+
+const audits = {
+  note: '全部数字都是本次构建从现盘实时计算（读 types.json / map.json / section-labs.json / 资源地图.json / resources.js / unassigned.json），不手抄、可随上游修复自动归零。',
+  resourceSection: {
+    total: resItems.length,
+    resourcesJsCount: resourceKeys.length,
+    resourcesJsMirrorDiff: resJsMirrorDiff,
+    bySubject: resBySubject,
+    matchedByTitle: resItems.length - ambiguousTitle.length - noTitleMatch.length,
+    ambiguousTitleCount: ambiguousTitle.length,
+    ambiguousTitleNote: '同题节多名（英语各单元板块重名，如 Listening and Speaking），标题不能唯一对表；按 sectionId 形态与 chapter 未判错挂，逐条列在 ambiguousTitle',
+    ambiguousTitle,
+    noTitleMatchCount: noTitleMatch.length,
+    noTitleMatch,
+    wrongSectionCount: wrongSection.length,
+    wrongSection
+  },
+  typesRegistry: {
+    registeredCount: registeredIds.length,
+    registeredBySubject: cntBy(registeredIds, (id) => typeSections[id].subject),
+    mapSectionCount: mapIds.length,
+    mapBySubject: cntBy(mapIds, (id) => mapSections[id].subjectCode),
+    missingCount: missingIds.length,
+    missingBySubject: cntBy(missingIds, (id) => mapSections[id].subjectCode),
+    missingInTypes: missingIds,
+    typesWithoutMapSection: typesExtra,
+    resourceNotInTypesCount: resNotInTypes,
+    resourceNotInTypesByPrefix: notInTypesByPrefix,
+    resourceDistinctNotInTypes: [...distinctNotInTypes].sort()
+  },
+  sectionLabs: {
+    links: (secLabs.links || []).length,
+    distinctSecIds: linkSecIds,
+    byPrefix: cntBy(linkSecIds, (s) => s.split('-')[0]),
+    unindexedSecIds: linkSecIds.filter((s) => !typeSections[s]),
+    boundUnits,
+    unboundUnits
+  },
+  unassigned: {
+    recordCount: unRecs.length,
+    declaredSourceFiles,
+    actualFile: ACTUAL_UNASSIGNED_FILE,
+    staleSourceFileCount
+  }
+};
+summary.audits = audits;
 
 // ---------- 5. gaps / proposals ----------
 const gaps = [
@@ -274,32 +393,33 @@ const gaps = [
   },
   {
     id: 'p209-v4-c5-g3',
-    title: 'resources.js 4 个资源键错挂节，且 YW/YY 节在 types.sections 缺登记',
-    detail: '资源 #19/#66/#67 标题为“3.1 重力与弹力”但 sectionId=WL-2-1（教材节为 WL-3-1），#71 标题“力的合成和分解”但 sectionId=WL-2-4（应为 WL-3-4），与 v3 p300-c4-g3 一致且仍未修。YW-1-1 已有资源键 #1、YY-1-1 有 #151 等，但 types.sections 58 个节无 YW/YY 前缀；在册 YY-0-2 既无 types 节也无资源键。',
-    owner: 'P-402 内容包（源：原料/外部资源/资源地图.json，经 build-card-brief.mjs 生成 resources.js）/ P-207 书→单元→节导航',
+    title: '资源地图物理必修一第二/三章 sectionId 系统性互换：' + wrongSection.length + ' 条（v4 首轮只列了 4 条）',
+    detail: '按 content/knowledge/map.json 的节标题逐条对表：资源地图 ' + resItems.length + ' 条里有 ' + wrongSection.length + ' 条的 (学科, 节, chapter) 与 sectionId 不符，全部落在物理必修一——第二章条目写成 WL-3-x、第三章条目写成 WL-2-x、共点力的平衡写成不存在的 WL-2-5；resources.js 只是照抄源（源/生成物差异 ' + resJsMirrorDiff.length + ' 条），修源后重跑 build-card-brief.mjs 即同步。逐条清单见 summary.audits.resourceSection.wrongSection；字段级草案 drafts/p402-resource-section-remap 给出 ' + wrongSection.length + ' 条 /items/<index>/sectionId replace op。',
+    owner: 'P-402 内容包（源：料/外部资源/资源地图.json，经 应用/scripts/build-card-brief.mjs 生成 应用/data/resources.js）/ P-207 书→单元→节导航',
     evidence: [
-      { path: R(RES_REL), locator: 'window.WB_RESOURCES[19]/[66]/[67]/[71]' },
-      { path: R(TYPES_REL), locator: '/sections（无 YW-*、YY-* 键；共 58 键）' }
+      { path: R(RESMAP_REL), locator: '/items[*]/sectionId（' + wrongSection.length + ' 条与同条 chapter+section 不符）' },
+      { path: R(MAP_REL), locator: '/subjects[code=WL]/chapters[*]/sections[*]/title（权威节名）' },
+      { path: R(RES_REL), locator: 'window.WB_RESOURCES[*]/sectionId（与源一致，共 ' + resourceKeys.length + ' 键）' }
     ]
   },
   {
     id: 'p209-v4-c5-g4',
-    title: 'unassigned.json 6 条考法记录 source.file 自指历史路径',
-    detail: 'unassigned.json 内 6 条记录的 source.file 写 content/knowledge/unassigned.json，现盘实际路径为 content/knowledge/exam-structured/unassigned.json；记录 subject=未分科、boardId=unassigned，归属学科分片待 P-206 确认。',
+    title: 'content/knowledge/exam-structured/unassigned.json 6 条考法记录 source.file 自指历史路径 content/knowledge/unassigned.json（同名异义文件另为 16 张知识卡）',
+    detail: 'content/knowledge/exam-structured/unassigned.json 内 6 条记录的 source.file 写 content/knowledge/unassigned.json，现盘实际路径为 content/knowledge/exam-structured/unassigned.json；注意 content/knowledge/unassigned.json 是另一套 16 张知识卡产物，同名异义。记录 subject=未分科、boardId=unassigned，归属学科分片待 P-206 确认。',
     owner: 'P-206 考法结构化',
     evidence: [{ path: R(examRel('unassigned.json')), locator: '/records/0/source/file' }]
   },
   {
     id: 'p209-v4-c5-g5',
-    title: 'section-labs 46 条绑定只覆盖 WL/HX/SW，11 个在册单元中 7 个无实验绑定',
-    detail: 'section-labs.json 46 links 覆盖 29 个 secId（仅 WL/HX/SW）。v3 索引 11 个在册单元里，HX-1-2(2)、SW-1-2(1)、WL-3-1(1)、WL-3-4(1) 有绑定，SX-3-2/SX-4-2/SX-4-4/SX-4-5/SX-5-4 五个数学节与 YW-1-1、YY-0-2 无绑定；数学节只能走工具/资源通道，与 P-300 lab-math 待接一致。',
+    title: 'section-labs 绑定只覆盖 ' + linkSecIds.length + ' 节（WL/HX/SW），' + unitIds.length + ' 个在册单元里 ' + unboundUnits.length + ' 个无实验绑定；' + audits.sectionLabs.unindexedSecIds.length + ' 个 SW 绑定节未在 types 登记',
+    detail: 'section-labs.json ' + (secLabs.links || []).length + ' links → ' + linkSecIds.length + ' 个 secId（WL ' + (audits.sectionLabs.byPrefix.WL || 0) + ' / HX ' + (audits.sectionLabs.byPrefix.HX || 0) + ' / SW ' + (audits.sectionLabs.byPrefix.SW || 0) + '）。在册单元有绑定的是 ' + boundUnits.join('、') + '，无绑定的是 ' + unboundUnits.join('、') + '；另有 ' + audits.sectionLabs.unindexedSecIds.length + ' 个绑定节不在 types.sections（' + audits.sectionLabs.unindexedSecIds.join('、') + '），build-relations 把它们算作节级缺口。数学节只能走工具/资源通道，与 P-300 lab-math 待接一致；是否给数学/语文/英语补绑由 P-205/P-202 依真实实验条目裁决，不得硬绑。',
     owner: 'P-205 学习节数据互联 / P-202 学习节（绑定维护）',
-    evidence: [{ path: R(SECLAB_REL), locator: '/links（按 secId 分组）' }]
+    evidence: [{ path: R(SECLAB_REL), locator: '/links（按 secId 分组：' + linkSecIds.length + ' 个）' }, { path: R(TYPES_REL), locator: '/sections（未登记绑定节 ' + audits.sectionLabs.unindexedSecIds.length + ' 个）' }]
   },
   {
     id: 'p209-v4-c5-g6',
     title: 'question-map 76 条 unmapped，且其口径不含高考真题',
-    detail: 'question-map.json counts.unmapped=76、mapped=815；unmapped 与 entries 均为教材题口径（TEXTBOOK-*），不能作为 164 道 gk2026 真题的节映射，也不能替代题库文件本身的题目定位。',
+    detail: 'question-map.json counts.unmapped=76、mapped=815（mapped 是 entries 总数，含 active/needs-repair/quarantined，与 v2 liveState 的 GK 题 active=3 同名不同义）；unmapped 与 entries 均为教材题口径（TEXTBOOK-*），不能作为 164 道 gk2026 真题的节映射，也不能替代题库文件本身的题目定位。',
     owner: 'P-401 内容关系 / P-402 内容包准入',
     evidence: [{ path: R(QMAP_REL), locator: '/counts 与 /unmapped' }]
   },
@@ -309,6 +429,17 @@ const gaps = [
     detail: '未请求任何外链、未打开题库/考法卡前端；211 个资源键的 URL 可达性、164 题答案解析在答题台的渲染、825 考法记录在 P-206/P-209 界面的消费均未运行态实测。hasAnswer/hasSolution=true 仅为题库文件字段。',
     owner: 'P-209 应试专项（运行态验收）/ P-402 内容准入',
     evidence: [{ path: R(RES_REL), locator: 'window.WB_RESOURCES（外链字段 url/platform）' }]
+  },
+  {
+    id: 'p209-v4-c5-g8',
+    title: 'types.sections 只登记 ' + registeredIds.length + '/' + mapIds.length + ' 节：缺 ' + missingIds.length + ' 节（SW/YW/YY），资源侧 ' + resNotInTypes + ' 条引用未登记节',
+    detail: 'content/knowledge/map.json 六科共 ' + mapIds.length + ' 节（' + JSON.stringify(audits.typesRegistry.mapBySubject) + '），types.sections 只有 ' + registeredIds.length + ' 节（' + JSON.stringify(audits.typesRegistry.registeredBySubject) + '），缺 ' + audits.typesRegistry.missingCount + ' 节（' + JSON.stringify(audits.typesRegistry.missingBySubject) + '）。资源地图里有 ' + resNotInTypes + ' 条引用的节不在 types 登记（按前缀 ' + JSON.stringify(notInTypesByPrefix) + '），共 ' + distinctNotInTypes.size + ' 个不同节 id。build-relations.mjs 要求 types 节必须在 map.json 存在且每节 ≥1 个 type（nodeIds ⊆ map 节 nodes），不能只补空壳；逐节清单见 summary.audits.typesRegistry.missingInTypes，字段级草案见 drafts/p207-types-section-registry。',
+    owner: 'P-402 六科内容包 / P-207 知识卡与导航（content/learning/types.json 节级题型索引）',
+    evidence: [
+      { path: R(TYPES_REL), locator: '/sections（' + registeredIds.length + ' 键）' },
+      { path: R(MAP_REL), locator: '/subjects[*]/chapters[*]/sections（' + mapIds.length + ' 节）' },
+      { path: R(RESMAP_REL), locator: '/items[*]/sectionId（未登记引用 ' + resNotInTypes + ' 条）' }
+    ]
   }
 ];
 
@@ -334,10 +465,10 @@ const proposals = [
   {
     id: 'p209-v4-c5-p3',
     to: 'P-402 内容包 / P-207 知识卡与导航',
-    priority: 'P1',
-    title: '修复资源 #19/#66/#67/#71 错挂并裁决 YW/YY 节登记',
-    detail: '改源 原料/外部资源/资源地图.json 后重新生成 应用/data/resources.js（#19/#66/#67→WL-3-1，#71→WL-3-4，需以教材目录复核）；同时在 types.sections 为 YW/YY 建节或在 sectionAliases 给别名，使 YW-1-1（资源 #1）等不再悬挂。',
-    evidence: [{ path: R(RES_REL), locator: 'window.WB_RESOURCES[19]' }, { path: R(TYPES_REL), locator: '/sectionAliases' }],
+    priority: 'P0',
+    title: '修资源地图物理必修一第二/三章 ' + wrongSection.length + ' 条 sectionId 互换并重生成 resources.js',
+    detail: '按 content/knowledge/map.json 的节标题对表，把 ' + wrongSection.length + ' 条 /items/<index>/sectionId 改到正确节（第二章条目→WL-2-x、第三章条目→WL-3-x、共点力平衡 WL-2-5→WL-3-5），再跑 应用/scripts/build-card-brief.mjs 重生成 resources.js 并 --check 自检；逐条 ops 见 drafts/p402-resource-section-remap。',
+    evidence: [{ path: R(RESMAP_REL), locator: '/items[*]/sectionId' }, { path: R(MAP_REL), locator: '/subjects[code=WL]/chapters[*]/sections[*]/title' }],
     status: 'proposed'
   },
   {
@@ -357,6 +488,24 @@ const proposals = [
     detail: 'P-205 links 与 P-209 通道消费可直接引用本通道 unit/question/knowledge/resource 条目的 repo-relative path+pointer；question/knowledge 外键补齐前，禁止把自由文本 knowledge 当稳定 join 键。',
     evidence: [{ path: '学业工作台/盘点/项目体系/回执/P-209/互通/v4/channels/content-resource/channel.json', locator: '/entries' }],
     status: 'proposed'
+  },
+  {
+    id: 'p209-v4-c5-p6',
+    to: 'P-402 六科内容包 / P-207 知识卡与导航',
+    priority: 'P1',
+    title: 'types.sections 补登记 ' + missingIds.length + ' 节（' + JSON.stringify(audits.typesRegistry.missingBySubject) + '）并配套题型定义',
+    detail: '按 content/knowledge/map.json 的 ' + missingIds.length + ' 个未登记节逐科建节（每节 ≥1 个 type，type.nodeIds 必须 ⊆ map 节 nodes），题型名/关键词/questionRule 由内容线出；不允许只补空壳或伪造题型。字段级方案与清单见 drafts/p207-types-section-registry。',
+    evidence: [{ path: R(TYPES_REL), locator: '/sections（' + registeredIds.length + ' 键）' }, { path: R(MAP_REL), locator: '/subjects[*]/chapters[*]/sections（' + mapIds.length + ' 节）' }],
+    status: 'proposed'
+  },
+  {
+    id: 'p209-v4-c5-p7',
+    to: 'P-205 学习节数据互联 / P-202 学习节',
+    priority: 'P2',
+    title: 'section-labs 覆盖裁决：' + unboundUnits.length + ' 个在册单元无实验绑定、' + audits.sectionLabs.unindexedSecIds.length + ' 个绑定节未在 types 登记',
+    detail: '先裁 ' + audits.sectionLabs.unindexedSecIds.length + ' 个不在 types.sections 的 SW 绑定节（' + audits.sectionLabs.unindexedSecIds.join('、') + '）——登记节题型或撤/改绑定；再裁无绑定的在册单元（' + unboundUnits.join('、') + '）是否有真实实验/演示条目可绑：有则补 link，无则维持空并明示，不得硬绑。字段级草案见 drafts/p202-section-labs-coverage。',
+    evidence: [{ path: R(SECLAB_REL), locator: '/links' }, { path: R(TYPES_REL), locator: '/sections' }],
+    status: 'proposed'
   }
 ];
 
@@ -369,7 +518,7 @@ const channel = {
   version: '1.0.0',
   channelId: 'content-resource',
   title: '内容/资源族指针通道：11 节绑定、164 真题、825 考法记录与 211 资源键',
-  owner: 'P-209 应试专项（互通 v4 并行通道）',
+  owner: OWNER,
   generatedAt: GENERATED_AT,
   status: 'available-for-consumption',
   purpose: '只读汇总 content/learning、content/quiz/banks、content/knowledge/exam-structured 与应用资源键的文件级指针，供 P-205/P-209 按 unitId/questionId/knowledgeId 定位，不复制正文、不代表准入或运行态可达。',
@@ -377,7 +526,7 @@ const channel = {
   summary,
   entries: [...unitEntries, ...questionEntries, ...knowledgeEntries, ...resourceEntries],
   gaps,
-  proposals,
+  proposals: proposals.map((p) => ({ ...p, toIds: targetIds(p.to) })),
   boundary: '本通道只做现盘内容/资源文件的字节哈希、计数与 repo-relative 指针；不复制题干、答案、解析、考法正文，不改 content/ 与 应用/data 任何文件，不做外链可达性与前端渲染实测，不替代 P-401/P-402 内容准入、P-206 考法结构化与 P-205 链接验收；不 git、不部署、不打包。'
 };
 

@@ -2,7 +2,7 @@
   "schema": "p209/interop-v4/adoption-drafts-index",
   "version": "4.0.0",
   "packageId": "p209-interop-v4",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "status": "available-for-consumption",
   "owner": "P-209 应试专项（互通 v4 并行通道）",
   "note": "字段级采用草案索引：只提案不代改；check.state=PENDING 表示目标项目尚未采纳（当前应全 PENDING），PASS 表示已采纳且通过验收。",
@@ -37,6 +37,7 @@
         "passed": 0,
         "total": 5,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p401-question-knowledge PENDING 0/5 checks"
       },
@@ -48,8 +49,8 @@
       "hashes": {
         "draftJson": {
           "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/draft.json",
-          "bytes": 17240,
-          "sha256": "01859a7fad44f938f765fe2c069de9271fe9a64c8f5bc6a276ad2efbb0d1ed2d"
+          "bytes": 17472,
+          "sha256": "ee0c6d44e169c17047fd922fac1d4f77f09cfa7906f6888480c28b7a06c76459"
         },
         "checkMjs": {
           "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/check.mjs",
@@ -86,6 +87,7 @@
         "passed": 0,
         "total": 5,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p201-todayplan-questionids PENDING 0/5 checks"
       },
@@ -135,6 +137,7 @@
         "passed": 7,
         "total": 14,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p208-stage-question-pointer PENDING 7/14 checks"
       },
@@ -198,6 +201,7 @@
         "passed": 7,
         "total": 17,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p210-six-card-hooks PENDING 7/17 checks"
       },
@@ -257,6 +261,7 @@
         "passed": 7,
         "total": 22,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p300-param-direct PENDING 7/22 checks"
       },
@@ -268,8 +273,8 @@
       "hashes": {
         "draftJson": {
           "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/draft.json",
-          "bytes": 33883,
-          "sha256": "619170d715b101378fc46b746f601b49c8716a6fb549d32317e8a7c9251e3cd8"
+          "bytes": 34763,
+          "sha256": "a4ea5eb97ba692d782018b07701a2337b321cb685ca0490a87dea38ee89fe160"
         },
         "checkMjs": {
           "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/check.mjs",
@@ -277,19 +282,163 @@
           "sha256": "ca5825aed98d596b2cc43994d8b40eda99537f216d74a67b80a8376fab53b3b9"
         }
       }
+    },
+    {
+      "draftId": "p402-resource-section-remap",
+      "title": "P-402 外部资源地图物理必修一第二/三章节 sectionId 系统性互换修正（16 条精确 replace）+ resources.js 确定性重生成",
+      "status": "adoption-draft",
+      "fromProposals": [
+        "p209-v4-c5-p3"
+      ],
+      "target": {
+        "project": "P-402 六科内容包生产（资源地图源）；P-207 知识卡与导航（节登记接口协作）",
+        "name": "料/外部资源/资源地图.json 16 条物理 sectionId 修正，并重跑 应用/scripts/build-card-brief.mjs 同步 应用/data/resources.js",
+        "files": [
+          "学业工作台/料/外部资源/资源地图.json",
+          "学业工作台/应用/data/resources.js"
+        ]
+      },
+      "counts": {
+        "fields": 3,
+        "ops": 33,
+        "acceptance": 6
+      },
+      "check": {
+        "state": "PENDING",
+        "passed": 5,
+        "total": 10,
+        "exit": 0,
+        "stateExitOk": true,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p402-resource-section-remap PENDING 5/10 checks"
+      },
+      "paths": {
+        "readme": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p402-resource-section-remap/README.md",
+        "draftJson": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p402-resource-section-remap/draft.json",
+        "checkMjs": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p402-resource-section-remap/check.mjs"
+      },
+      "hashes": {
+        "draftJson": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p402-resource-section-remap/draft.json",
+          "bytes": 22762,
+          "sha256": "30aae5568e952ad4965f53d49fd83ede4f4c36c7e47768c78f5361fcab84a301"
+        },
+        "checkMjs": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p402-resource-section-remap/check.mjs",
+          "bytes": 14049,
+          "sha256": "f90220b9769450d20fb82710e57e3a47998c315571b0671e7247277b7831ce48"
+        }
+      }
+    },
+    {
+      "draftId": "p207-types-section-registry",
+      "title": "P-207/P-402 types.sections 补登记 100 节（SW16/YW43/YY41）：map.json 骨架登记 + 生成器 skeleton 守卫 + 内容线题型填充契约（禁止伪造题型）",
+      "status": "adoption-draft",
+      "fromProposals": [
+        "p209-v4-c5-p6"
+      ],
+      "target": {
+        "project": "P-207 知识卡与书→单元→节导航（节登记/生成器）；P-402 六科内容包生产（题型填充）",
+        "name": "content/learning/types.json#sections 增加 100 个 skeleton 节；配套 build-relations.mjs 三处 skeleton 守卫；题型由 P-402 内容线补齐",
+        "files": [
+          "学业工作台/content/learning/types.json",
+          "学业工作台/应用/scripts/build-relations.mjs"
+        ]
+      },
+      "counts": {
+        "fields": 4,
+        "ops": 107,
+        "acceptance": 6
+      },
+      "check": {
+        "state": "PENDING",
+        "passed": 6,
+        "total": 12,
+        "exit": 0,
+        "stateExitOk": true,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p207-types-section-registry PENDING 6/12 checks"
+      },
+      "paths": {
+        "readme": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p207-types-section-registry/README.md",
+        "draftJson": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p207-types-section-registry/draft.json",
+        "checkMjs": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p207-types-section-registry/check.mjs"
+      },
+      "hashes": {
+        "draftJson": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p207-types-section-registry/draft.json",
+          "bytes": 122250,
+          "sha256": "8583f12a2e4e940254999510c560d5056f931a8557e4bbdf7bae61a4e42c84b9"
+        },
+        "checkMjs": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p207-types-section-registry/check.mjs",
+          "bytes": 16824,
+          "sha256": "ae8c5f03454da9ca88fb9096de5f69fd5f2df8fa4810a7b82dc42e4570c8713e"
+        }
+      }
+    },
+    {
+      "draftId": "p202-section-labs-coverage",
+      "title": "P-205/P-202 section-labs 覆盖裁决：7 个在册单元不硬绑＋缺口登记（5 个数学演示仅候选），9 个 SW 未登记绑定节交 p207",
+      "status": "adoption-draft",
+      "fromProposals": [
+        "p209-v4-c5-p7"
+      ],
+      "target": {
+        "project": "P-205 学习节数据互联与深链 / P-202 学习节与跟课学（实验准入 P-300；节登记 P-207/P-402）",
+        "name": "新增 content/learning/section-lab-gaps.v1.json 缺口登记；section-labs.json 增加可选 gapRegistryRef 指针；零新增 link",
+        "files": [
+          "学业工作台/content/learning/section-lab-gaps.v1.json（新增）",
+          "学业工作台/content/learning/section-labs.json"
+        ]
+      },
+      "counts": {
+        "fields": 4,
+        "ops": 5,
+        "acceptance": 6
+      },
+      "check": {
+        "state": "PENDING",
+        "passed": 5,
+        "total": 11,
+        "exit": 0,
+        "stateExitOk": true,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p202-section-labs-coverage PENDING 5/11 checks"
+      },
+      "paths": {
+        "readme": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p202-section-labs-coverage/README.md",
+        "draftJson": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p202-section-labs-coverage/draft.json",
+        "checkMjs": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p202-section-labs-coverage/check.mjs"
+      },
+      "hashes": {
+        "draftJson": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p202-section-labs-coverage/draft.json",
+          "bytes": 36477,
+          "sha256": "62ef77cccddc1e90901be94e62f7fcda7c90d37ebc273a2f751808196e744b4f"
+        },
+        "checkMjs": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p202-section-labs-coverage/check.mjs",
+          "bytes": 16980,
+          "sha256": "08168fc6064d937e82da010d474b8199068388a5ac6402ebf78d758e48c5deb3"
+        }
+      }
     }
   ],
   "summary": {
-    "total": 5,
+    "total": 8,
     "byState": {
-      "PENDING": 5
+      "PENDING": 8
     },
     "targets": [
       "P-401",
       "P-201",
       "P-208",
       "P-210",
-      "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）"
+      "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）",
+      "P-402 六科内容包生产（资源地图源）；P-207 知识卡与导航（节登记接口协作）",
+      "P-207 知识卡与书→单元→节导航（节登记/生成器）；P-402 六科内容包生产（题型填充）",
+      "P-205 学习节数据互联与深链 / P-202 学习节与跟课学（实验准入 P-300；节登记 P-207/P-402）"
     ]
   }
 }

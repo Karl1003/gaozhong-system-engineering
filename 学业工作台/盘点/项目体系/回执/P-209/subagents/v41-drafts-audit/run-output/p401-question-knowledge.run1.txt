@@ -1,0 +1,13 @@
+P209_V4_DRAFT_OK p401-question-knowledge fields=4 ops=5 acceptance=5 state=PENDING
+[BASELINE] question-map.json schema=learning/question-map/v1 entries=815 unmapped=76 GK-active=3 GK-unmapped=72（现盘基线 815/76/3/72）
+[BASELINE] v1数据互通索引 summary.directQuestionKnowledgeLinks=0 pendingP401=true（基线 0/true）
+[BASELINE] v1学习吸收层 knowledge单元=825 带题号外键=0（基线 825/0；id=P206-EXAM-*，字段 knowledgeCardId/p206RecordId）
+[BASELINE] P-200候选包=163键 样例字段=[questionId,subject,secId,typeId,level,unitId] 含knowledge/exam字段=false（一律 candidate-not-official，标记由 v2 索引赋予）
+[BASELINE] v2索引 summary.relation active=3 unmapped=72 absent=89 candidateNotOfficial=163 candidateOnly=160 blockedOnP401=161
+[BASELINE] 生成器 build-relations.mjs questionMapOut 起始行=L331；含 questionKnowledgeRef=false
+[A1] PENDING 新增映射文件尚未创建：学业工作台/content/learning/question-knowledge-map.v1.json（op add 未应用）
+[A2] PENDING 映射文件不存在，无边可核（待 P-401 填值）
+[A3] PENDING 映射文件不存在，双向索引与计数待核
+[A4] PENDING question-map.json#/questionKnowledgeRef 不存在，生成器也未同步（L331 questionMapOut）
+[A5] PENDING 尚无采纳信号；现状基线已在 BASELINE 记录（815/76，GK active 3），采纳后复核增量不破坏
+P209_V4_DRAFT p401-question-knowledge PENDING 0/5 checks

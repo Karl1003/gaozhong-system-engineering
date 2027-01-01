@@ -1,0 +1,302 @@
+{
+  "schema": "p209/interop-v4/adoption-draft-v1",
+  "version": "1.0.0",
+  "draftId": "p402-resource-section-remap",
+  "title": "P-402 外部资源地图物理必修一第二/三章节 sectionId 系统性互换修正（16 条精确 replace）+ resources.js 确定性重生成",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
+  "status": "adoption-draft",
+  "fromProposals": [
+    "p209-v4-c5-p3"
+  ],
+  "target": {
+    "project": "P-402 六科内容包生产（资源地图源）；P-207 知识卡与导航（节登记接口协作）",
+    "name": "料/外部资源/资源地图.json 16 条物理 sectionId 修正，并重跑 应用/scripts/build-card-brief.mjs 同步 应用/data/resources.js",
+    "files": [
+      "学业工作台/料/外部资源/资源地图.json",
+      "学业工作台/应用/data/resources.js"
+    ],
+    "ownerNote": "只提案不代改：P-209 不写资源源文件与生成物；修正值由 types.json#sections 权威标题逐条推导并与 C5 通道 audits.resourceSection.wrongSection 16 条一致。resources.js 为生成物，禁止手改，必须由 P-402 执行生成器重生成。"
+  },
+  "currentState": {
+    "summary": "资源地图 211 条中物理 27 条；第三章 9 条被错挂为 WL-2-x（含不存在的 WL-2-5 共点力平衡 2 条），第二章 7 条被错挂为 WL-3-x；共 16 条，数组下标 42-55 与 203-204。生成器 build-card-brief.mjs 不校验资源 sectionId 是否在 map.json（仅校验 card-brief.secId），故此前 --check 仍 exit 0；生成物 resources.js 以 no 为字符串键镜像源文件 211 条，当前与源一致（audits.resourcesJsMirrorDiff=[]）。",
+    "facts": {
+      "resourceMap": "学业工作台/料/外部资源/资源地图.json：items=211，counts.bySubject={数学:45,物理:27,化学:16,生物:30,语文:55,英语:38}；顶层 schema/created/updated/note/rules/counts/rejected/items。",
+      "wrong16": "16 条 = 第三章 9 条（下标 42/43/44 no=19/66/67：WL-2-1→WL-3-1；45/46 no=68/69：WL-2-2→WL-3-2；47 no=70：WL-2-3→WL-3-3；48 no=71：WL-2-4→WL-3-4；49/50 no=72/73：WL-2-5→WL-3-5）+ 第二章 7 条（51 no=74、203 no=204：WL-3-1→WL-2-1；52 no=18、53 no=75：WL-3-2→WL-2-2；54 no=76：WL-3-3→WL-2-3；55 no=77、204 no=205：WL-3-4→WL-2-4）。",
+      "authoritativeTitles": "权威来源 types.json#sections 的 WL 节标题：WL-2-1「1 实验：探究小车速度随时间变化的规律」、WL-2-2「2 匀变速直线运动的速度与时间的关系」、WL-2-3「3 匀变速直线运动的位移与时间的关系」、WL-2-4「4 自由落体运动」；WL-3-1「1 重力与弹力」、WL-3-2「2 摩擦力」、WL-3-3「3 牛顿第三定律」、WL-3-4「4 力的合成和分解」、WL-3-5「5 共点力的平衡」。资源条目 section 字段与上述标题逐条精确相等（trim 后）。",
+      "wl25Nonexistent": "WL-2-5 在 types.json#sections 与 content/knowledge/map.json 均不存在（第二章仅 WL-2-1..2-4；共点力平衡为 WL-3-5）；no=72/73 两条当前指向悬空节 id。",
+      "generatedResourcesJs": "学业工作台/应用/data/resources.js：window.WB_RESOURCES 为以资源 no（字符串）为键的对象，211 键；由 学业工作台/应用/scripts/build-card-brief.mjs L74-L97 从 res.items 顺序生成 resOut[it.no]，字段仅 title/platform/url/duration/startEnd/usage/license/sectionId/depth；文件头标注「生成物，勿手改」。",
+      "generatorBaseline": "采纳前只读运行 node scripts/build-card-brief.mjs --check：卡 35 条、资源 211 条、问题 0、提醒 1（HX-C-0765/HX-C-0767 无 secId，与本草案无关），exit 0；即源与 resources.js 当前字节一致，错挂是内容错误而非生成漂移。",
+      "channelAudit": "v4 channels/content-resource/channel.json#summary.audits.resourceSection：wrongSectionCount=16 且 wrongSection 逐条给出 resourceKey/index/current/expected；resourcesJsCount=211、resourcesJsMirrorDiff=[]。",
+      "excludedAmbiguous": "同审计：ambiguousTitleCount=38（英语各单元板块重名，如 Listening and Speaking，标题不能唯一对表，按 sectionId 形态与 chapter 未判错挂）+ noTitleMatchCount=1（no=117/index=111 语文「探界者”钟扬」引号标点不一致，current=YW-2-3）。这 39 条均未判错挂，本草案不动，也不声称总计 39 条错挂。",
+      "proposalTextCorrection": "p209-v4-c5-p3 正文曾示例「#19/#66/#67/#71→WL-3-1，#71→WL-3-4」，其中 no=71 实为「4 力的合成和分解」应→WL-3-4；本草案以 types 标题逐条推导与通道 wrongSection 清单为准（no=71→WL-3-4）。"
+    }
+  },
+  "fields": [
+    {
+      "field": "items[<index>].sectionId（16 条物理资源，逐条 replace）",
+      "location": "学业工作台/料/外部资源/资源地图.json#/items/42/sectionId 等 16 个 JSON Pointer（完整路径见 ops；下标 42-55、203-204）",
+      "current": "第三章 9 条误写 WL-2-x（42-44=WL-2-1、45-46=WL-2-2、47=WL-2-3、48=WL-2-4、49-50=WL-2-5）；第二章 7 条误写 WL-3-x（51/203=WL-3-1、52-53=WL-3-2、54=WL-3-3、55/204=WL-3-4），其中 WL-2-5 不存在。",
+      "proposed": "按同条 chapter/section 与 types.json#sections 权威标题改为：42/43/44→WL-3-1，45/46→WL-3-2，47→WL-3-3，48→WL-3-4，49/50→WL-3-5；51/203→WL-2-1，52/53→WL-2-2，54→WL-2-3，55/204→WL-2-4。仅改 sectionId 一个字段，其余字段与顺序不动。",
+      "why": "消除第二/三章节系统性互换与悬空 WL-2-5，使资源地图按节导航/深链（P-207、P-205）不再把第三章资源挂到第二章、把共点力平衡挂到不存在的节。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "window.WB_RESOURCES[<no>].sectionId（生成物镜像，必须重生成）",
+      "location": "学业工作台/应用/data/resources.js#/19/sectionId 等 16 个字符串键（键为资源 no；完整镜像 211 键）",
+      "current": "resources.js 由 build-card-brief.mjs 确定性生成，当前 211 键与源一致，但 16 个键镜像了错误 sectionId（如 \"19\".sectionId=WL-2-1、\"72\".sectionId=WL-2-5、\"74\".sectionId=WL-3-1）。",
+      "proposed": "P-402 改完源后在 学业工作台/应用 执行 node scripts/build-card-brief.mjs（不带 --check 即写盘），重生成 data/resources.js（同时刷新 data/card-brief.js，内容应无变化）；不得手工编辑 resources.js。",
+      "why": "前端资源卡与按节筛选消费 resources.js；只改 JSON 不重生成会造成源/生成物漂移，且 --check 会以「与源不一致」exit 1。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "build-card-brief.mjs 生成契约（无需改代码，仅约束执行顺序与校验）",
+      "location": "学业工作台/应用/scripts/build-card-brief.mjs#L74-L97（resOut 映射与 resJs 模板）、#L103-L112（--check 字节比对）",
+      "current": "生成器逐字复制 it.sectionId 到 resOut[no].sectionId，不做节存在性校验；--check 对 card-brief.js/resources.js 做整文件字节比对。",
+      "proposed": "本草案不修改生成器；P-402 采纳后必须跑一次生成并以 node scripts/build-card-brief.mjs --check 退出码 0 作为验收。若后续要防复发，可另立 P-402 提案为资源 sectionId 增加 map.json 存在性校验（不在本草案范围）。",
+      "why": "明确「改源→重生成→--check」闭环，避免只改源导致前端仍旧数据，或误以为生成器会自动纠错。",
+      "compat": "backward-compatible"
+    }
+  ],
+  "ops": [
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/42/sectionId",
+      "value": "WL-2-1",
+      "why": "修前现状钉住：no=19（/items/42）当前为 WL-2-1；第三章 相互作用——力「1 重力与弹力」权威节 id 应为 WL-3-1（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/43/sectionId",
+      "value": "WL-2-1",
+      "why": "修前现状钉住：no=66（/items/43）当前为 WL-2-1；第三章 相互作用——力「1 重力与弹力」权威节 id 应为 WL-3-1（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/44/sectionId",
+      "value": "WL-2-1",
+      "why": "修前现状钉住：no=67（/items/44）当前为 WL-2-1；第三章 相互作用——力「1 重力与弹力」权威节 id 应为 WL-3-1（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/45/sectionId",
+      "value": "WL-2-2",
+      "why": "修前现状钉住：no=68（/items/45）当前为 WL-2-2；第三章 相互作用——力「2 摩擦力」权威节 id 应为 WL-3-2（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/46/sectionId",
+      "value": "WL-2-2",
+      "why": "修前现状钉住：no=69（/items/46）当前为 WL-2-2；第三章 相互作用——力「2 摩擦力」权威节 id 应为 WL-3-2（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/47/sectionId",
+      "value": "WL-2-3",
+      "why": "修前现状钉住：no=70（/items/47）当前为 WL-2-3；第三章 相互作用——力「3 牛顿第三定律」权威节 id 应为 WL-3-3（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/48/sectionId",
+      "value": "WL-2-4",
+      "why": "修前现状钉住：no=71（/items/48）当前为 WL-2-4；第三章 相互作用——力「4 力的合成和分解」权威节 id 应为 WL-3-4（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/49/sectionId",
+      "value": "WL-2-5",
+      "why": "修前现状钉住：no=72（/items/49）当前为 WL-2-5；第三章 相互作用——力「5 共点力的平衡」权威节 id 应为 WL-3-5（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/50/sectionId",
+      "value": "WL-2-5",
+      "why": "修前现状钉住：no=73（/items/50）当前为 WL-2-5；第三章 相互作用——力「5 共点力的平衡」权威节 id 应为 WL-3-5（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/51/sectionId",
+      "value": "WL-3-1",
+      "why": "修前现状钉住：no=74（/items/51）当前为 WL-3-1；第二章 匀变速直线运动的研究「1 实验：探究小车速度随时间变化的规律」权威节 id 应为 WL-2-1（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/52/sectionId",
+      "value": "WL-3-2",
+      "why": "修前现状钉住：no=18（/items/52）当前为 WL-3-2；第二章 匀变速直线运动的研究「2 匀变速直线运动的速度与时间的关系」权威节 id 应为 WL-2-2（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/53/sectionId",
+      "value": "WL-3-2",
+      "why": "修前现状钉住：no=75（/items/53）当前为 WL-3-2；第二章 匀变速直线运动的研究「2 匀变速直线运动的速度与时间的关系」权威节 id 应为 WL-2-2（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/54/sectionId",
+      "value": "WL-3-3",
+      "why": "修前现状钉住：no=76（/items/54）当前为 WL-3-3；第二章 匀变速直线运动的研究「3 匀变速直线运动的位移与时间的关系」权威节 id 应为 WL-2-3（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/55/sectionId",
+      "value": "WL-3-4",
+      "why": "修前现状钉住：no=77（/items/55）当前为 WL-3-4；第二章 匀变速直线运动的研究「4 自由落体运动」权威节 id 应为 WL-2-4（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/203/sectionId",
+      "value": "WL-3-1",
+      "why": "修前现状钉住：no=204（/items/203）当前为 WL-3-1；第二章 匀变速直线运动的研究「1 实验：探究小车速度随时间变化的规律」权威节 id 应为 WL-2-1（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/204/sectionId",
+      "value": "WL-3-4",
+      "why": "修前现状钉住：no=205（/items/204）当前为 WL-3-4；第二章 匀变速直线运动的研究「4 自由落体运动」权威节 id 应为 WL-2-4（types.json#sections 标题推导）。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/42/sectionId",
+      "value": "WL-3-1",
+      "why": "字段级修正：no=19（/items/42）WL-2-1 → WL-3-1；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/43/sectionId",
+      "value": "WL-3-1",
+      "why": "字段级修正：no=66（/items/43）WL-2-1 → WL-3-1；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/44/sectionId",
+      "value": "WL-3-1",
+      "why": "字段级修正：no=67（/items/44）WL-2-1 → WL-3-1；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/45/sectionId",
+      "value": "WL-3-2",
+      "why": "字段级修正：no=68（/items/45）WL-2-2 → WL-3-2；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/46/sectionId",
+      "value": "WL-3-2",
+      "why": "字段级修正：no=69（/items/46）WL-2-2 → WL-3-2；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/47/sectionId",
+      "value": "WL-3-3",
+      "why": "字段级修正：no=70（/items/47）WL-2-3 → WL-3-3；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/48/sectionId",
+      "value": "WL-3-4",
+      "why": "字段级修正：no=71（/items/48）WL-2-4 → WL-3-4；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/49/sectionId",
+      "value": "WL-3-5",
+      "why": "字段级修正：no=72（/items/49）WL-2-5 → WL-3-5；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/50/sectionId",
+      "value": "WL-3-5",
+      "why": "字段级修正：no=73（/items/50）WL-2-5 → WL-3-5；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/51/sectionId",
+      "value": "WL-2-1",
+      "why": "字段级修正：no=74（/items/51）WL-3-1 → WL-2-1；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/52/sectionId",
+      "value": "WL-2-2",
+      "why": "字段级修正：no=18（/items/52）WL-3-2 → WL-2-2；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/53/sectionId",
+      "value": "WL-2-2",
+      "why": "字段级修正：no=75（/items/53）WL-3-2 → WL-2-2；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/54/sectionId",
+      "value": "WL-2-3",
+      "why": "字段级修正：no=76（/items/54）WL-3-3 → WL-2-3；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/55/sectionId",
+      "value": "WL-2-4",
+      "why": "字段级修正：no=77（/items/55）WL-3-4 → WL-2-4；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/203/sectionId",
+      "value": "WL-2-1",
+      "why": "字段级修正：no=204（/items/203）WL-3-1 → WL-2-1；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/料/外部资源/资源地图.json#/items/204/sectionId",
+      "value": "WL-2-4",
+      "why": "字段级修正：no=205（/items/204）WL-3-4 → WL-2-4；与同条 chapter/section 及 types.json 节标题一致。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/应用/data/resources.js#/19/sectionId",
+      "value": "WL-2-1",
+      "why": "修前生成物现状钉住：resources.js 键 \"19\"（no=19，源 /items/42）当前镜像错误值 WL-2-1；重生成后应为 WL-3-1。其余 15 键由 check.mjs 全量比对，不在 ops 中逐条展开。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "description": "16 条源条目逐条命中期望值，JSON Pointer 精确到 /items/<index>/sectionId（42-55、203-204），无遗漏、无越界改其他下标。",
+      "how": "check.mjs 读取资源地图.json，对 draft.json 的 16 条 replace op 逐条比对当前值==value；并独立用 types.json WL 节标题对全部 27 条物理资源推导，结果与 op 期望集合一致。"
+    },
+    {
+      "id": "A2",
+      "description": "无残余错挂：全部物理资源 sectionId 与同条 section 标题一致；WL-2-5 悬空 id 在资源地图中归零；不把 38 条英语重名节与 no=117 标点不一致条目判为错挂。",
+      "how": "check.mjs 仅对 subject=物理 的条目做标题精确/归一化匹配；采纳后 mismatch=0 且全表无 WL-2-5；英语/语文条目不在本项判定范围（保留在通道 ambiguousTitle/noTitleMatch 清单）。"
+    },
+    {
+      "id": "A3",
+      "description": "生成物与源一致：resources.js 211 个 no 键的 sectionId 与资源地图逐条相同，16 个变更键同步为新值；文件头生成物注释保留。",
+      "how": "check.mjs 用括号配平提取 window.WB_RESOURCES 对象并 JSON.parse，逐键比对 sectionId（并比对生成器字段集合）；源已改而 resources.js 仍旧值时判 FAIL/PARTIAL。"
+    },
+    {
+      "id": "A4",
+      "description": "生成器可复现：P-402 执行 node scripts/build-card-brief.mjs 后，node scripts/build-card-brief.mjs --check 退出码 0（check.mjs 不代跑目标脚本，只做只读字节级复刻比对）。",
+      "how": "check.mjs 按 build-card-brief.mjs L77-L95 的字段顺序与 JSON.stringify 无空格序列化规则，在内存复刻 resources.js 文本并与现盘文件比较；P-402 侧以官方 --check 为准。"
+    },
+    {
+      "id": "A5",
+      "description": "改动范围最小：items 仍为 211 条、no 唯一，除 16 个 sectionId 指针外无其他字段/条目变化；resources.js 仅 16 个键的 sectionId 变化（card-brief.js 应无变化）。",
+      "how": "check.mjs 校验 items.length=211、no 无重复、draft.json replace 路径集合恰为 16 个且全部指向 /items/<i>/sectionId；采纳后 git diff 应只见 资源地图.json 16 行与 resources.js 对应 16 键（由 P-402 用 git diff 复核，check.mjs 不执行 git）。"
+    },
+    {
+      "id": "A6",
+      "description": "交接与边界：P-402 完成源修正与重生成；P-207 负责 YW/YY/SW 未登记节（100 节）与资源引用收敛，本草案不代做节登记；不处理 38+1 条标题不可唯一对表条目。",
+      "how": "check.mjs 在 BASELINE 打印 types 登记 58/158、资源未登记 120 条（含 WL-2-5 2 条）作为跨草案背景；本草案不修改 types.json/map.json，相关验收归 p207-types-section-registry。"
+    }
+  ],
+  "risk": "标题推导仅对物理 WL 生效且要求资源 section 与 types.title 精确（trim）匹配；英语 38 条板块重名、语文 no=117 引号差异不能按标题唯一对表，若误扩范围会改错。资源地图是 P-402 内容包源，P-209 只提案；若 P-402 教材版本/节次调整（如 B 版），需人工复核期望值。resources.js 为生成文件，手改会在下次 build-card-brief 被覆盖；生成器当前不校验资源 sectionId 存在性，错挂不会让 --check 失败，需靠本草案/check.mjs 与后续 P-402 校验补强。",
+  "rollback": "本草案仅新增 v4/drafts/p402-resource-section-remap/ 三个文件，未改任何目标文件。采纳后回滚：将 16 个 /items/<i>/sectionId 按 draft.json 的 test op value 改回旧值，重跑 node scripts/build-card-brief.mjs 即恢复 resources.js；card-brief.js 不受影响。不涉及 types/map/其他草案与 v1-v3 冻结源。",
+  "nonGoals": [
+    "不修改 38 条英语同名板块节与 no=117 语文标点不一致条目的 sectionId（标题不能唯一对表，待 P-402/P-207 人工裁决）",
+    "不处理 YW43/YY41/SW16 共 100 个 map 有而 types 未登记的节（见 p207-types-section-registry）",
+    "不处理 section-labs 实验绑定覆盖（见 p202-section-labs-coverage）",
+    "不修改 build-card-brief.mjs 生成逻辑、不手工编辑 resources.js、不替换资源 URL/标题/核验信息",
+    "不执行 git 提交、不部署、不打包、不运行目标项目写盘脚本（重生成由 P-402 owner 执行）"
+  ]
+}

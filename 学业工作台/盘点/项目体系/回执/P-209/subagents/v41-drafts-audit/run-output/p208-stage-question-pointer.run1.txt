@@ -1,0 +1,16 @@
+P209_V4_DRAFT_OK p208-stage-question-pointer fields=4 ops=8 acceptance=6 state=PENDING
+[PASS] C0 — draft.json fields=4 ops=8 acceptance=6 fromProposals=P-208-V3-01/P-208-V3-02/P-C3-06
+[PASS] C1 — schema 可解析，$id=workbench/stage-pack/v0.1
+[PASS] C2 — $id 保持 workbench/stage-pack/v0.1
+[PASS] C3 — required=13（含 schema 常量；业务 12），properties=16，额外键=[无]
+[PASS] C4 — 顶层 additionalProperties=未声明(默认允许)；passLine.additionalProperties=未声明(默认允许)
+[PASS] C5 — 既有 checker exit 0：PASS stage-pack v0.1：slice=SX-4-4，units=2，nextUnit=SX-4-5（firstTask=SX-4-5-read），v0 旧例兼容
+[PASS] C6 — v4 索引可读：questions=164，有 unitId=3，unitId 命中阶段包 scope=0（基线 3/0）
+[PENDING] D1 — schema 尚未定义顶层 p209Refs
+[PENDING] D2 — passLine 未定义 section.questionRefs（passLine.required=["section"]）
+[PENDING] D3 — units[].p209Refs 尚未定义
+[PENDING] D4 — 示例尚未加顶层 p209Refs
+[PENDING] D5 — 示例 passLine.section.questionRefs 尚未添加
+[PENDING] D6 — 示例 units[0].p209Refs 尚未添加
+[PENDING] D7 — 示例尚无指针块；id 跨核（byQuestionId/unitId 相容）待采纳后执行
+P209_V4_DRAFT p208-stage-question-pointer PENDING 7/14 checks

@@ -1,0 +1,2055 @@
+{
+  "schema": "p209/interop-v4/adoption-draft-v1",
+  "version": "1.0.0",
+  "draftId": "p207-types-section-registry",
+  "title": "P-207/P-402 types.sections 补登记 100 节（SW16/YW43/YY41）：map.json 骨架登记 + 生成器 skeleton 守卫 + 内容线题型填充契约（禁止伪造题型）",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
+  "status": "adoption-draft",
+  "fromProposals": [
+    "p209-v4-c5-p6"
+  ],
+  "target": {
+    "project": "P-207 知识卡与书→单元→节导航（节登记/生成器）；P-402 六科内容包生产（题型填充）",
+    "name": "content/learning/types.json#sections 增加 100 个 skeleton 节；配套 build-relations.mjs 三处 skeleton 守卫；题型由 P-402 内容线补齐",
+    "files": [
+      "学业工作台/content/learning/types.json",
+      "学业工作台/应用/scripts/build-relations.mjs"
+    ],
+    "ownerNote": "只提案不代改：P-209 不写 types.json/build-relations.mjs，也不伪造任何 type。骨架标题/学科/指针全部取自 content/knowledge/map.json；题型 id/name/nodeIds/questionRule/keywords 必须由 P-402 内容线按真实教材与 map 节点填写。"
+  },
+  "currentState": {
+    "summary": "types.sections 仅 58 节（SX25/WL19/HX11/SW3），map.json 有 158 节（SX25/WL19/HX11/SW19/YW43/YY41），缺 100 节（SW16/YW43/YY41）。现有 58 节均 ≥1 type、type.nodeIds 全部 ⊆ map 节 nodes、学科码一致；sectionAliases/itemOverrides 目标无悬空。资源地图有 120 条引用落在未登记节（SW25/YW55/YY38/WL2，其中 WL2 为 p402 待修的 WL-2-5），涉及 95 个不同 secId。",
+    "facts": {
+      "registered": "types.json#sections=58：SX25、WL19、HX11、SW3（SW-1-2/SW-5-1/SW-5-4）；每节 types 非空（zeroType=0），nodeIds 越界=0，学科不符=0。",
+      "mapSections": "knowledge/map.json#subjects[*].chapters[*].sections=158：SX25/WL19/HX11/SW19/YW43/YY41；节节点为 nodes[].k 对象数组（如 SX-1-1 有 8 个节点），map.counts.sections=158、nodes=947。",
+      "missing100": "缺失 100：SW16=[SW-1-1,SW-2-1,SW-2-2,SW-2-3,SW-2-4,SW-2-5,SW-3-1,SW-3-2,SW-3-3,SW-4-1,SW-4-2,SW-5-2,SW-5-3,SW-6-1,SW-6-2,SW-6-3]；YW43=[YW-1-1,YW-1-2,YW-1-3,YW-1-4,YW-1-5,YW-1-6,YW-1-7,YW-2-1,YW-2-2,YW-2-3,YW-2-4,YW-2-5,YW-2-6,YW-3-1,YW-3-2,YW-3-3,YW-3-4,YW-3-5,YW-3-6,YW-3-7,YW-3-8,YW-4-1,YW-4-2,YW-4-3,YW-5-1,YW-6-1,YW-6-2,YW-6-3,YW-6-4,YW-6-5,YW-6-6,YW-7-1,YW-7-2,YW-7-3,YW-7-4,YW-7-5,YW-8-1,YW-8-2,YW-8-3,YW-9-1,YW-9-2,YW-9-3,YW-9-4]；YY41=[YY-0-1,YY-0-2,YY-0-3,YY-0-4,YY-0-5,YY-0-6,YY-1-1,YY-1-2,YY-1-3,YY-1-4,YY-1-5,YY-1-6,YY-1-7,YY-2-1,YY-2-2,YY-2-3,YY-2-4,YY-2-5,YY-2-6,YY-2-7,YY-3-1,YY-3-2,YY-3-3,YY-3-4,YY-3-5,YY-3-6,YY-3-7,YY-4-1,YY-4-2,YY-4-3,YY-4-4,YY-4-5,YY-4-6,YY-4-7,YY-5-1,YY-5-2,YY-5-3,YY-5-4,YY-5-5,YY-5-6,YY-5-7]。完整逐条 map 指针见 draft.json 的 100 条 add ops。",
+      "typesWithoutMap": "types 有而 map 无的节=0（typesWithoutMapSection=[]）；即不存在反向悬空，补登记是单向缺口。",
+      "generatorRules": "build-relations.mjs：L57 types 节必须存在于 map（否则 fail）；L58 subject 必须等于 map 学科码；L60-61 每节 types 必须 ≥1（否则 fail「没有题型定义」）；L63-67 type id 唯一且 nodeIds ⊆ map 该节 nodes[].k；L73-81 sectionAliases 目标必须在 sections；L83-87 itemOverrides.secId/typeId 必须合法；L182 题目管线按 subjectCodes（=已登记节学科）逐科处理；L412-413 对「map 存在、有实验挂接但未在 types 登记」的节仅打印节级缺口（不 fail）。",
+      "resourceRefs": "通道 audits.typesRegistry：resourceNotInTypesCount=120，byPrefix={\"WL\":2,\"SW\":25,\"YW\":55,\"YY\":38}，resourceDistinctNotInTypes=95 个（SW16/WL1/YW43/YY35；WL1=WL-2-5，其 2 条资源由 p402-resource-section-remap 修复）。注意 YY 资源引用 35 个节，map 有 41 节（YY-0-1..0-6 等未被资源地图引用）。",
+      "quizYwYy": "quiz/banks/gk2026-hb-YW.json=22 题、gk2026-hb-YY.json=67 题，items 均无 secId 字段（合计 89，对应 v2 索引 absent=89）；当前因 YW/YY 未登记，subjectCodes 不含这两科，题目管线不处理其 bank。骨架注册会扩大 subjectCodes，必须用配套守卫把「纯骨架学科」挡在题目管线外，避免 89 题涌入 unmapped 改变 question-map 计数。",
+      "labCross": "section-labs.json 有 9 个 SW 绑定节（SW-2-1/SW-2-2/SW-2-5/SW-3-1/SW-3-2/SW-3-3/SW-4-1/SW-5-3/SW-6-1）在 map 存在但不在 types.sections；本草案骨架登记后它们不再是「未登记节」，但题型仍缺，与 p202-section-labs-coverage 的处置衔接。",
+      "proposal": "p209-v4-c5-p6 要求按 map 100 节逐科建节且每节 ≥1 type、nodeIds⊆map 节点，不允许只补空壳或伪造题型。本草案把「骨架登记（结构）」与「题型填充（内容）」拆成两个阶段：骨架是显式标注的中间态且生成器同步豁免，完成态仍以每节真实 type 为准。"
+    }
+  },
+  "fields": [
+    {
+      "field": "types.sections.<missingId>（新增 100 个骨架节键）",
+      "location": "学业工作台/content/learning/types.json#/sections/<SW|YW|YY>-...（100 个 JSON Pointer，完整见 ops）",
+      "current": "100 个节键不存在；map.json 已有同名节（subject/title/nodes），资源地图 120 条引用与 section-labs 9 个 SW 节因此在 types 侧悬空。",
+      "proposed": "每个新键值为对象：subject、title、registrationStatus 取「skeleton」、types 为空数组、skeletonSource 含 file=map.json 与 JSON Pointer（/subjects/<si>/chapters/<ci>/sections/<ki>）及 mapId/mapTitle，另加 note。学科/标题/指针全部来自 map.json，不复制 nodes（nodes 仍以 map 为唯一源），types 必须为空数组。",
+      "why": "先让节身份可被导航/别名/资源引用解析，消除「map 有、types 无」的登记缺口；显式 skeleton 标记防止空 types 被误当成已完成题型登记。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "build-relations.mjs 骨架豁免与题目管线过滤（配套生成器改动，3 处锚点）",
+      "location": "学业工作台/应用/scripts/build-relations.mjs#L60-L71（零题型 fail 豁免）、#L182（纯骨架学科不进题目管线）、#L412-L413（骨架缺口日志）",
+      "current": "L61 对 types 为空的节直接 fail 并 exit 1；L182 按已登记学科跑题库，注册 YW/YY 后会处理其 89 道无 secId 题（gk 路径落入 unmapped）；L412 只打印实验节级缺口，不区分骨架。",
+      "proposed": "① registrationStatus=\"skeleton\" 且 types=[] 的节跳过 L61 题型校验（仍写 sectionByAlias）；② 新增 activeSubjectCodes，仅当学科存在非骨架节时才跑题目管线（SW 混合学科保留）；③ 日志单列 skeletonSecIds 计数。",
+      "why": "没有生成器配套，骨架 add 后首次重跑 build-relations 即失败或静默改变 question-map.unmapped（76→165）等生成物计数；配套后骨架只影响节导航/分片骨架，不产生假题型与假挂题。",
+      "compat": "requires-minor"
+    },
+    {
+      "field": "骨架节 Phase B 题型填充契约（P-402 内容线，不在本草案代填）",
+      "location": "学业工作台/content/learning/types.json#/sections/<id>.types[] 与 registrationStatus",
+      "current": "100 节无题型；p6 要求每节 ≥1 个 type 且 nodeIds⊆map 节 nodes，不能伪造。",
+      "proposed": "P-402 按真实教材与 map 节点为每节补 types（字段对齐现盘 173 个题型：id/name/nodeIds/methodRefs/questionRule/keywords）：id=<secId>-T<n>（节内唯一、全局唯一）、name 非空、nodeIds 必须是该节 map nodes[].k 的子集、questionRule 与 keywords 基于真实考法；建议另加 evidenceRef/sourceRef 记录教材或内容包来源（现盘尚无此字段，不做硬必填）；补齐后 registrationStatus 由 skeleton 改为 registered，matchOrder 同步引用新 type id。骨架未填满前不得把该节计入「已建题型节」。",
+      "why": "题型是题目挂载（build-relations L128/L216）与学习节运行的前提；只补空壳会被 L61 拦截，伪造 nodeIds/题型会污染 question-map 与学习分片。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "资源/实验引用收敛（消费侧，不改资源与实验源）",
+      "location": "学业工作台/料/外部资源/资源地图.json#/items（120 条未登记引用）；学业工作台/content/learning/section-labs.json#/links（9 个 SW 节）",
+      "current": "资源地图 SW25/YW55/YY38/WL2 条目的 secId 不在 types；section-labs 9 个 SW 绑定节未登记。",
+      "proposed": "骨架登记后按 secId 键可解析（资源导航/实验分片不再因缺键丢失）；WL-2-5 的 2 条随 p402 修正为 WL-3-5；9 个 SW 实验节的题型由 Phase B 补齐，或由 P-205/P-202 按 p202 草案撤改绑定。",
+      "why": "登记是引用收敛的前置；但「可解析节身份」不等于「有题型/有实验」，计数与完成态必须分开报告。",
+      "compat": "backward-compatible"
+    }
+  ],
+  "ops": [
+    {
+      "op": "test",
+      "path": "学业工作台/content/learning/types.json#/sections/SX-1-1/subject",
+      "value": "SX",
+      "why": "修前现状钉住：既有 58 节结构与学科码不变。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/content/learning/types.json#/sections/WL-3-5/title",
+      "value": "5 共点力的平衡",
+      "why": "修前现状钉住：WL-3-5 标题为共点力平衡（p402 资源修正的权威标题来源）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-1-2/subject",
+      "value": "SW",
+      "why": "修前现状钉住：SW 仅登记 3 节（SW-1-2/SW-5-1/SW-5-4）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/content/learning/types.json#/sectionAliases/textbook/质点参考系/secId",
+      "value": "WL-1-1",
+      "why": "修前现状钉住：sectionAliases 目标均指向已登记节；骨架登记不得破坏别名。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-1-1",
+      "value": {
+        "subject": "SW",
+        "title": "第1节 细胞是生命活动的基本单位",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/0/sections/0",
+          "mapId": "SW-1-1",
+          "mapTitle": "第1节 细胞是生命活动的基本单位",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-1-1（第1节 细胞是生命活动的基本单位）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-2-1",
+      "value": {
+        "subject": "SW",
+        "title": "第1节 细胞中的元素和化合物",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/1/sections/0",
+          "mapId": "SW-2-1",
+          "mapTitle": "第1节 细胞中的元素和化合物",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-2-1（第1节 细胞中的元素和化合物）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-2-2",
+      "value": {
+        "subject": "SW",
+        "title": "第2节 细胞中的无机物",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/1/sections/1",
+          "mapId": "SW-2-2",
+          "mapTitle": "第2节 细胞中的无机物",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-2-2（第2节 细胞中的无机物）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-2-3",
+      "value": {
+        "subject": "SW",
+        "title": "第3节 细胞中的糖类和脂质",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/1/sections/2",
+          "mapId": "SW-2-3",
+          "mapTitle": "第3节 细胞中的糖类和脂质",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-2-3（第3节 细胞中的糖类和脂质）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-2-4",
+      "value": {
+        "subject": "SW",
+        "title": "第4节 蛋白质是生命活动的主要承担者",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/1/sections/3",
+          "mapId": "SW-2-4",
+          "mapTitle": "第4节 蛋白质是生命活动的主要承担者",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-2-4（第4节 蛋白质是生命活动的主要承担者）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-2-5",
+      "value": {
+        "subject": "SW",
+        "title": "第5节 核酸是遗传信息的携带者",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/1/sections/4",
+          "mapId": "SW-2-5",
+          "mapTitle": "第5节 核酸是遗传信息的携带者",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-2-5（第5节 核酸是遗传信息的携带者）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-3-1",
+      "value": {
+        "subject": "SW",
+        "title": "第1节 细胞膜的结构和功能",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/2/sections/0",
+          "mapId": "SW-3-1",
+          "mapTitle": "第1节 细胞膜的结构和功能",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-3-1（第1节 细胞膜的结构和功能）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-3-2",
+      "value": {
+        "subject": "SW",
+        "title": "第2节 细胞器之间的分工合作",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/2/sections/1",
+          "mapId": "SW-3-2",
+          "mapTitle": "第2节 细胞器之间的分工合作",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-3-2（第2节 细胞器之间的分工合作）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-3-3",
+      "value": {
+        "subject": "SW",
+        "title": "第3节 细胞核的结构和功能",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/2/sections/2",
+          "mapId": "SW-3-3",
+          "mapTitle": "第3节 细胞核的结构和功能",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-3-3（第3节 细胞核的结构和功能）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-4-1",
+      "value": {
+        "subject": "SW",
+        "title": "第1节 被动运输",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/3/sections/0",
+          "mapId": "SW-4-1",
+          "mapTitle": "第1节 被动运输",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-4-1（第1节 被动运输）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-4-2",
+      "value": {
+        "subject": "SW",
+        "title": "第2节 主动运输与胞吞、胞吐",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/3/sections/1",
+          "mapId": "SW-4-2",
+          "mapTitle": "第2节 主动运输与胞吞、胞吐",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-4-2（第2节 主动运输与胞吞、胞吐）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-5-2",
+      "value": {
+        "subject": "SW",
+        "title": "第2节 细胞的能量“货币”ATP",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/4/sections/1",
+          "mapId": "SW-5-2",
+          "mapTitle": "第2节 细胞的能量“货币”ATP",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-5-2（第2节 细胞的能量“货币”ATP）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-5-3",
+      "value": {
+        "subject": "SW",
+        "title": "第3节 细胞呼吸的原理和应用",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/4/sections/2",
+          "mapId": "SW-5-3",
+          "mapTitle": "第3节 细胞呼吸的原理和应用",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-5-3（第3节 细胞呼吸的原理和应用）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-6-1",
+      "value": {
+        "subject": "SW",
+        "title": "第1节 细胞的增殖",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/5/sections/0",
+          "mapId": "SW-6-1",
+          "mapTitle": "第1节 细胞的增殖",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-6-1（第1节 细胞的增殖）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-6-2",
+      "value": {
+        "subject": "SW",
+        "title": "第2节 细胞的分化",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/5/sections/1",
+          "mapId": "SW-6-2",
+          "mapTitle": "第2节 细胞的分化",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-6-2（第2节 细胞的分化）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/SW-6-3",
+      "value": {
+        "subject": "SW",
+        "title": "第3节 细胞的衰老和死亡",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/3/chapters/5/sections/2",
+          "mapId": "SW-6-3",
+          "mapTitle": "第3节 细胞的衰老和死亡",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 SW-6-3（第3节 细胞的衰老和死亡）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-1-1",
+      "value": {
+        "subject": "YW",
+        "title": "沁园春·长沙",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/0/sections/0",
+          "mapId": "YW-1-1",
+          "mapTitle": "沁园春·长沙",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-1-1（沁园春·长沙）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-1-2",
+      "value": {
+        "subject": "YW",
+        "title": "立在地球边上放号",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/0/sections/1",
+          "mapId": "YW-1-2",
+          "mapTitle": "立在地球边上放号",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-1-2（立在地球边上放号）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-1-3",
+      "value": {
+        "subject": "YW",
+        "title": "红烛",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/0/sections/2",
+          "mapId": "YW-1-3",
+          "mapTitle": "红烛",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-1-3（红烛）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-1-4",
+      "value": {
+        "subject": "YW",
+        "title": "峨日朵雪峰之侧",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/0/sections/3",
+          "mapId": "YW-1-4",
+          "mapTitle": "峨日朵雪峰之侧",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-1-4（峨日朵雪峰之侧）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-1-5",
+      "value": {
+        "subject": "YW",
+        "title": "致云雀",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/0/sections/4",
+          "mapId": "YW-1-5",
+          "mapTitle": "致云雀",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-1-5（致云雀）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-1-6",
+      "value": {
+        "subject": "YW",
+        "title": "百合花",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/0/sections/5",
+          "mapId": "YW-1-6",
+          "mapTitle": "百合花",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-1-6（百合花）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-1-7",
+      "value": {
+        "subject": "YW",
+        "title": "哦，香雪",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/0/sections/6",
+          "mapId": "YW-1-7",
+          "mapTitle": "哦，香雪",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-1-7（哦，香雪）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-2-1",
+      "value": {
+        "subject": "YW",
+        "title": "喜看稻菽千重浪——记首届国家最高科技奖获得者袁隆平",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/1/sections/0",
+          "mapId": "YW-2-1",
+          "mapTitle": "喜看稻菽千重浪——记首届国家最高科技奖获得者袁隆平",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-2-1（喜看稻菽千重浪——记首届国家最高科技奖获得者袁隆平）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-2-2",
+      "value": {
+        "subject": "YW",
+        "title": "心有一团火，温暖众人心",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/1/sections/1",
+          "mapId": "YW-2-2",
+          "mapTitle": "心有一团火，温暖众人心",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-2-2（心有一团火，温暖众人心）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-2-3",
+      "value": {
+        "subject": "YW",
+        "title": "“探界者”钟扬",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/1/sections/2",
+          "mapId": "YW-2-3",
+          "mapTitle": "“探界者”钟扬",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-2-3（“探界者”钟扬）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-2-4",
+      "value": {
+        "subject": "YW",
+        "title": "以工匠精神雕琢时代品质",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/1/sections/3",
+          "mapId": "YW-2-4",
+          "mapTitle": "以工匠精神雕琢时代品质",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-2-4（以工匠精神雕琢时代品质）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-2-5",
+      "value": {
+        "subject": "YW",
+        "title": "芣苢",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/1/sections/4",
+          "mapId": "YW-2-5",
+          "mapTitle": "芣苢",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-2-5（芣苢）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-2-6",
+      "value": {
+        "subject": "YW",
+        "title": "插秧歌",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/1/sections/5",
+          "mapId": "YW-2-6",
+          "mapTitle": "插秧歌",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-2-6（插秧歌）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-3-1",
+      "value": {
+        "subject": "YW",
+        "title": "短歌行",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/2/sections/0",
+          "mapId": "YW-3-1",
+          "mapTitle": "短歌行",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-3-1（短歌行）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-3-2",
+      "value": {
+        "subject": "YW",
+        "title": "归园田居（其一）",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/2/sections/1",
+          "mapId": "YW-3-2",
+          "mapTitle": "归园田居（其一）",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-3-2（归园田居（其一））；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-3-3",
+      "value": {
+        "subject": "YW",
+        "title": "梦游天姥吟留别",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/2/sections/2",
+          "mapId": "YW-3-3",
+          "mapTitle": "梦游天姥吟留别",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-3-3（梦游天姥吟留别）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-3-4",
+      "value": {
+        "subject": "YW",
+        "title": "登高",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/2/sections/3",
+          "mapId": "YW-3-4",
+          "mapTitle": "登高",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-3-4（登高）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-3-5",
+      "value": {
+        "subject": "YW",
+        "title": "琵琶行并序",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/2/sections/4",
+          "mapId": "YW-3-5",
+          "mapTitle": "琵琶行并序",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-3-5（琵琶行并序）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-3-6",
+      "value": {
+        "subject": "YW",
+        "title": "念奴娇·赤壁怀古",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/2/sections/5",
+          "mapId": "YW-3-6",
+          "mapTitle": "念奴娇·赤壁怀古",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-3-6（念奴娇·赤壁怀古）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-3-7",
+      "value": {
+        "subject": "YW",
+        "title": "永遇乐·京口北固亭怀古",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/2/sections/6",
+          "mapId": "YW-3-7",
+          "mapTitle": "永遇乐·京口北固亭怀古",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-3-7（永遇乐·京口北固亭怀古）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-3-8",
+      "value": {
+        "subject": "YW",
+        "title": "声声慢（寻寻觅觅）",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/2/sections/7",
+          "mapId": "YW-3-8",
+          "mapTitle": "声声慢（寻寻觅觅）",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-3-8（声声慢（寻寻觅觅））；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-4-1",
+      "value": {
+        "subject": "YW",
+        "title": "记录家乡的人和物",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/3/sections/0",
+          "mapId": "YW-4-1",
+          "mapTitle": "记录家乡的人和物",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-4-1（记录家乡的人和物）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-4-2",
+      "value": {
+        "subject": "YW",
+        "title": "家乡文化生活现状调查",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/3/sections/1",
+          "mapId": "YW-4-2",
+          "mapTitle": "家乡文化生活现状调查",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-4-2（家乡文化生活现状调查）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-4-3",
+      "value": {
+        "subject": "YW",
+        "title": "参与家乡文化建设",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/3/sections/2",
+          "mapId": "YW-4-3",
+          "mapTitle": "参与家乡文化建设",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-4-3（参与家乡文化建设）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-5-1",
+      "value": {
+        "subject": "YW",
+        "title": "《乡土中国》",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/4/sections/0",
+          "mapId": "YW-5-1",
+          "mapTitle": "《乡土中国》",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-5-1（《乡土中国》）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-6-1",
+      "value": {
+        "subject": "YW",
+        "title": "劝学",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/5/sections/0",
+          "mapId": "YW-6-1",
+          "mapTitle": "劝学",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-6-1（劝学）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-6-2",
+      "value": {
+        "subject": "YW",
+        "title": "师说",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/5/sections/1",
+          "mapId": "YW-6-2",
+          "mapTitle": "师说",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-6-2（师说）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-6-3",
+      "value": {
+        "subject": "YW",
+        "title": "反对党八股（节选）",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/5/sections/2",
+          "mapId": "YW-6-3",
+          "mapTitle": "反对党八股（节选）",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-6-3（反对党八股（节选））；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-6-4",
+      "value": {
+        "subject": "YW",
+        "title": "拿来主义",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/5/sections/3",
+          "mapId": "YW-6-4",
+          "mapTitle": "拿来主义",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-6-4（拿来主义）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-6-5",
+      "value": {
+        "subject": "YW",
+        "title": "读书：目的和前提",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/5/sections/4",
+          "mapId": "YW-6-5",
+          "mapTitle": "读书：目的和前提",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-6-5（读书：目的和前提）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-6-6",
+      "value": {
+        "subject": "YW",
+        "title": "上图书馆",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/5/sections/5",
+          "mapId": "YW-6-6",
+          "mapTitle": "上图书馆",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-6-6（上图书馆）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-7-1",
+      "value": {
+        "subject": "YW",
+        "title": "故都的秋",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/6/sections/0",
+          "mapId": "YW-7-1",
+          "mapTitle": "故都的秋",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-7-1（故都的秋）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-7-2",
+      "value": {
+        "subject": "YW",
+        "title": "荷塘月色",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/6/sections/1",
+          "mapId": "YW-7-2",
+          "mapTitle": "荷塘月色",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-7-2（荷塘月色）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-7-3",
+      "value": {
+        "subject": "YW",
+        "title": "我与地坛（节选）",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/6/sections/2",
+          "mapId": "YW-7-3",
+          "mapTitle": "我与地坛（节选）",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-7-3（我与地坛（节选））；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-7-4",
+      "value": {
+        "subject": "YW",
+        "title": "赤壁赋",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/6/sections/3",
+          "mapId": "YW-7-4",
+          "mapTitle": "赤壁赋",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-7-4（赤壁赋）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-7-5",
+      "value": {
+        "subject": "YW",
+        "title": "登泰山记",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/6/sections/4",
+          "mapId": "YW-7-5",
+          "mapTitle": "登泰山记",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-7-5（登泰山记）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-8-1",
+      "value": {
+        "subject": "YW",
+        "title": "丰富词语积累",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/7/sections/0",
+          "mapId": "YW-8-1",
+          "mapTitle": "丰富词语积累",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-8-1（丰富词语积累）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-8-2",
+      "value": {
+        "subject": "YW",
+        "title": "把握古今词义的联系与区别",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/7/sections/1",
+          "mapId": "YW-8-2",
+          "mapTitle": "把握古今词义的联系与区别",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-8-2（把握古今词义的联系与区别）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-8-3",
+      "value": {
+        "subject": "YW",
+        "title": "词义的辨析和词语的使用",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/7/sections/2",
+          "mapId": "YW-8-3",
+          "mapTitle": "词义的辨析和词语的使用",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-8-3（词义的辨析和词语的使用）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-9-1",
+      "value": {
+        "subject": "YW",
+        "title": "静女",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/8/sections/0",
+          "mapId": "YW-9-1",
+          "mapTitle": "静女",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-9-1（静女）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-9-2",
+      "value": {
+        "subject": "YW",
+        "title": "涉江采芙蓉",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/8/sections/1",
+          "mapId": "YW-9-2",
+          "mapTitle": "涉江采芙蓉",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-9-2（涉江采芙蓉）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-9-3",
+      "value": {
+        "subject": "YW",
+        "title": "虞美人（春花秋月何时了）",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/8/sections/2",
+          "mapId": "YW-9-3",
+          "mapTitle": "虞美人（春花秋月何时了）",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-9-3（虞美人（春花秋月何时了））；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YW-9-4",
+      "value": {
+        "subject": "YW",
+        "title": "鹊桥仙（纤云弄巧）",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/4/chapters/8/sections/3",
+          "mapId": "YW-9-4",
+          "mapTitle": "鹊桥仙（纤云弄巧）",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YW-9-4（鹊桥仙（纤云弄巧））；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-0-1",
+      "value": {
+        "subject": "YY",
+        "title": "Listening and Speaking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/0/sections/0",
+          "mapId": "YY-0-1",
+          "mapTitle": "Listening and Speaking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-0-1（Listening and Speaking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-0-2",
+      "value": {
+        "subject": "YY",
+        "title": "Reading and Thinking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/0/sections/1",
+          "mapId": "YY-0-2",
+          "mapTitle": "Reading and Thinking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-0-2（Reading and Thinking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-0-3",
+      "value": {
+        "subject": "YY",
+        "title": "Discovering Useful Structures",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/0/sections/2",
+          "mapId": "YY-0-3",
+          "mapTitle": "Discovering Useful Structures",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-0-3（Discovering Useful Structures）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-0-4",
+      "value": {
+        "subject": "YY",
+        "title": "Listening and Talking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/0/sections/3",
+          "mapId": "YY-0-4",
+          "mapTitle": "Listening and Talking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-0-4（Listening and Talking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-0-5",
+      "value": {
+        "subject": "YY",
+        "title": "Reading for Writing",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/0/sections/4",
+          "mapId": "YY-0-5",
+          "mapTitle": "Reading for Writing",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-0-5（Reading for Writing）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-0-6",
+      "value": {
+        "subject": "YY",
+        "title": "Building Up Your Vocabulary",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/0/sections/5",
+          "mapId": "YY-0-6",
+          "mapTitle": "Building Up Your Vocabulary",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-0-6（Building Up Your Vocabulary）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-1-1",
+      "value": {
+        "subject": "YY",
+        "title": "Listening and Speaking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/1/sections/0",
+          "mapId": "YY-1-1",
+          "mapTitle": "Listening and Speaking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-1-1（Listening and Speaking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-1-2",
+      "value": {
+        "subject": "YY",
+        "title": "Reading and Thinking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/1/sections/1",
+          "mapId": "YY-1-2",
+          "mapTitle": "Reading and Thinking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-1-2（Reading and Thinking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-1-3",
+      "value": {
+        "subject": "YY",
+        "title": "Discovering Useful Structures",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/1/sections/2",
+          "mapId": "YY-1-3",
+          "mapTitle": "Discovering Useful Structures",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-1-3（Discovering Useful Structures）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-1-4",
+      "value": {
+        "subject": "YY",
+        "title": "Reading for Writing",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/1/sections/3",
+          "mapId": "YY-1-4",
+          "mapTitle": "Reading for Writing",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-1-4（Reading for Writing）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-1-5",
+      "value": {
+        "subject": "YY",
+        "title": "Assessing Your Progress",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/1/sections/4",
+          "mapId": "YY-1-5",
+          "mapTitle": "Assessing Your Progress",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-1-5（Assessing Your Progress）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-1-6",
+      "value": {
+        "subject": "YY",
+        "title": "Project",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/1/sections/5",
+          "mapId": "YY-1-6",
+          "mapTitle": "Project",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-1-6（Project）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-1-7",
+      "value": {
+        "subject": "YY",
+        "title": "Video Time",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/1/sections/6",
+          "mapId": "YY-1-7",
+          "mapTitle": "Video Time",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-1-7（Video Time）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-2-1",
+      "value": {
+        "subject": "YY",
+        "title": "Listening and Speaking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/2/sections/0",
+          "mapId": "YY-2-1",
+          "mapTitle": "Listening and Speaking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-2-1（Listening and Speaking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-2-2",
+      "value": {
+        "subject": "YY",
+        "title": "Reading and Thinking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/2/sections/1",
+          "mapId": "YY-2-2",
+          "mapTitle": "Reading and Thinking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-2-2（Reading and Thinking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-2-3",
+      "value": {
+        "subject": "YY",
+        "title": "Discovering Useful Structures",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/2/sections/2",
+          "mapId": "YY-2-3",
+          "mapTitle": "Discovering Useful Structures",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-2-3（Discovering Useful Structures）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-2-4",
+      "value": {
+        "subject": "YY",
+        "title": "Reading for Writing",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/2/sections/3",
+          "mapId": "YY-2-4",
+          "mapTitle": "Reading for Writing",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-2-4（Reading for Writing）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-2-5",
+      "value": {
+        "subject": "YY",
+        "title": "Assessing Your Progress",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/2/sections/4",
+          "mapId": "YY-2-5",
+          "mapTitle": "Assessing Your Progress",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-2-5（Assessing Your Progress）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-2-6",
+      "value": {
+        "subject": "YY",
+        "title": "Project",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/2/sections/5",
+          "mapId": "YY-2-6",
+          "mapTitle": "Project",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-2-6（Project）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-2-7",
+      "value": {
+        "subject": "YY",
+        "title": "Video Time",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/2/sections/6",
+          "mapId": "YY-2-7",
+          "mapTitle": "Video Time",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-2-7（Video Time）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-3-1",
+      "value": {
+        "subject": "YY",
+        "title": "Listening and Speaking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/3/sections/0",
+          "mapId": "YY-3-1",
+          "mapTitle": "Listening and Speaking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-3-1（Listening and Speaking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-3-2",
+      "value": {
+        "subject": "YY",
+        "title": "Reading and Thinking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/3/sections/1",
+          "mapId": "YY-3-2",
+          "mapTitle": "Reading and Thinking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-3-2（Reading and Thinking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-3-3",
+      "value": {
+        "subject": "YY",
+        "title": "Discovering Useful Structures",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/3/sections/2",
+          "mapId": "YY-3-3",
+          "mapTitle": "Discovering Useful Structures",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-3-3（Discovering Useful Structures）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-3-4",
+      "value": {
+        "subject": "YY",
+        "title": "Reading for Writing",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/3/sections/3",
+          "mapId": "YY-3-4",
+          "mapTitle": "Reading for Writing",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-3-4（Reading for Writing）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-3-5",
+      "value": {
+        "subject": "YY",
+        "title": "Assessing Your Progress",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/3/sections/4",
+          "mapId": "YY-3-5",
+          "mapTitle": "Assessing Your Progress",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-3-5（Assessing Your Progress）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-3-6",
+      "value": {
+        "subject": "YY",
+        "title": "Project",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/3/sections/5",
+          "mapId": "YY-3-6",
+          "mapTitle": "Project",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-3-6（Project）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-3-7",
+      "value": {
+        "subject": "YY",
+        "title": "Video Time",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/3/sections/6",
+          "mapId": "YY-3-7",
+          "mapTitle": "Video Time",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-3-7（Video Time）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-4-1",
+      "value": {
+        "subject": "YY",
+        "title": "Listening and Speaking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/4/sections/0",
+          "mapId": "YY-4-1",
+          "mapTitle": "Listening and Speaking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-4-1（Listening and Speaking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-4-2",
+      "value": {
+        "subject": "YY",
+        "title": "Reading and Thinking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/4/sections/1",
+          "mapId": "YY-4-2",
+          "mapTitle": "Reading and Thinking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-4-2（Reading and Thinking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-4-3",
+      "value": {
+        "subject": "YY",
+        "title": "Discovering Useful Structures",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/4/sections/2",
+          "mapId": "YY-4-3",
+          "mapTitle": "Discovering Useful Structures",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-4-3（Discovering Useful Structures）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-4-4",
+      "value": {
+        "subject": "YY",
+        "title": "Reading for Writing",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/4/sections/3",
+          "mapId": "YY-4-4",
+          "mapTitle": "Reading for Writing",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-4-4（Reading for Writing）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-4-5",
+      "value": {
+        "subject": "YY",
+        "title": "Assessing Your Progress",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/4/sections/4",
+          "mapId": "YY-4-5",
+          "mapTitle": "Assessing Your Progress",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-4-5（Assessing Your Progress）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-4-6",
+      "value": {
+        "subject": "YY",
+        "title": "Project",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/4/sections/5",
+          "mapId": "YY-4-6",
+          "mapTitle": "Project",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-4-6（Project）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-4-7",
+      "value": {
+        "subject": "YY",
+        "title": "Video Time",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/4/sections/6",
+          "mapId": "YY-4-7",
+          "mapTitle": "Video Time",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-4-7（Video Time）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-5-1",
+      "value": {
+        "subject": "YY",
+        "title": "Listening and Speaking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/5/sections/0",
+          "mapId": "YY-5-1",
+          "mapTitle": "Listening and Speaking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-5-1（Listening and Speaking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-5-2",
+      "value": {
+        "subject": "YY",
+        "title": "Reading and Thinking",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/5/sections/1",
+          "mapId": "YY-5-2",
+          "mapTitle": "Reading and Thinking",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-5-2（Reading and Thinking）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-5-3",
+      "value": {
+        "subject": "YY",
+        "title": "Discovering Useful Structures",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/5/sections/2",
+          "mapId": "YY-5-3",
+          "mapTitle": "Discovering Useful Structures",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-5-3（Discovering Useful Structures）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-5-4",
+      "value": {
+        "subject": "YY",
+        "title": "Reading for Writing",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/5/sections/3",
+          "mapId": "YY-5-4",
+          "mapTitle": "Reading for Writing",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-5-4（Reading for Writing）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-5-5",
+      "value": {
+        "subject": "YY",
+        "title": "Assessing Your Progress",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/5/sections/4",
+          "mapId": "YY-5-5",
+          "mapTitle": "Assessing Your Progress",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-5-5（Assessing Your Progress）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-5-6",
+      "value": {
+        "subject": "YY",
+        "title": "Project",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/5/sections/5",
+          "mapId": "YY-5-6",
+          "mapTitle": "Project",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-5-6（Project）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/types.json#/sections/YY-5-7",
+      "value": {
+        "subject": "YY",
+        "title": "Video Time",
+        "registrationStatus": "skeleton",
+        "types": [],
+        "skeletonSource": {
+          "file": "学业工作台/content/knowledge/map.json",
+          "pointer": "/subjects/5/chapters/5/sections/6",
+          "mapId": "YY-5-7",
+          "mapTitle": "Video Time",
+          "note": "学科与标题只读自 knowledge/map.json；节点定义仍以 map.json 为唯一源，本骨架不复制 nodes。"
+        },
+        "note": "结构骨架（registrationStatus=skeleton）：仅登记节身份，types 为空且不参与题型校验/挂题统计；P-402 内容线补齐 ≥1 个真实 type 后改为 registrationStatus=registered。禁止伪造题型。"
+      },
+      "why": "补登记 map.json 有而 types.sections 缺失的节 YY-5-7（Video Time）；骨架值全部来自 map.json 现盘，不编造题型。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/应用/scripts/build-relations.mjs#L60-L71",
+      "value": "把「const list = toArray(def.types); if (!list.length) fail(`节 ${secId} 没有题型定义`);」改为识别骨架：\nconst list = toArray(def.types);\nconst isSkeleton = def.registrationStatus === 'skeleton' && list.length === 0;\nif (!list.length && !isSkeleton) fail(`节 ${secId} 没有题型定义`);\nif (isSkeleton) { sectionByAlias[secId] = def; continue; }\n// 以下既有 seenTypeIds/typeById/nodeIds 校验循环仅对非骨架节执行（骨架 types=[] 自然跳过，但 continue 确保不访问题型）。",
+      "why": "build-relations.mjs L61 对每节强制 ≥1 type，直接 add 空 types 骨架会让生成器 exit 1；必须先让骨架成为显式合法的中间态（只登记身份，不伪造题型）。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/应用/scripts/build-relations.mjs#L182",
+      "value": "把「for (const subCode of subjectCodes) {」改为仅对存在已登记（非 skeleton）节的学科跑题目管线，避免 YW/YY 骨架使 subjectCodes 扩科后把 gk2026-hb-YW/YY 共 89 道无 secId 题卷入 unmapped 而改变 question-map 计数：\nconst activeSubjectCodes = subjectCodes.filter((code) => Object.values(sections).some((d) => d.subject === code && d.registrationStatus !== 'skeleton'));\nfor (const subCode of activeSubjectCodes) {",
+      "why": "骨架只解决节身份/导航；题目挂载与题型匹配仍由 P-402 题型填充后启用。SW 为混合学科（3 已登记+16 骨架），过滤条件保留其题目管线，不受影响。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/应用/scripts/build-relations.mjs#L412-L413",
+      "value": "在现有 unindexedLabSecIds 缺口打印之外，增加骨架节计数行，例如：\nconst skeletonSecIds = Object.keys(sections).filter((id) => sections[id].registrationStatus === 'skeleton');\nconsole.log(`骨架节（已登记身份、待 P-402 补题型，禁止挂题）：${skeletonSecIds.length} 节：${skeletonSecIds.join('、') || '无'}`);",
+      "why": "让「骨架待补题型」在生成日志显式可见，避免骨架被误当成已完成题型登记；L412 既有实验缺口打印保留。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "description": "登记数量与清单精确：types.sections 键数 58→158，100 个缺失 id（SW16/YW43/YY41）全部存在，subject/title 与 map.json 逐条一致，skeletonSource 指针可定位。",
+      "how": "check.mjs 读 types/map：缺失集合=100 且与通道 audits.typesRegistry.missingInTypes 一致；逐个核对新键 subject/title 与 map 节相同、skeletonSource.pointer 指向同一节。"
+    },
+    {
+      "id": "A2",
+      "description": "不得伪造题型：骨架节 types 必须为 [] 且带 registrationStatus=skeleton；任何已填 type 必须 id 前缀=<secId>-T、name 非空、questionRule 非空、keywords 为非空数组、nodeIds⊆该节 map nodes（字段对齐现盘 schema；evidenceRef 为建议来源字段）；禁止把资源标题/关键词直接当 type。",
+      "how": "check.mjs 遍历 100 个新键：骨架态校验空 types 与来源指针；registered 态逐条做结构与节点子集校验，任一不符判 FAIL。"
+    },
+    {
+      "id": "A3",
+      "description": "生成器兼容：build-relations.mjs 含 skeleton 零题型豁免与纯骨架学科题目管线过滤；P-207 重跑 node scripts/build-relations.mjs 必须 exit 0，且骨架学科不产生假挂题、question-map 既有 815 entries 不被骨架稀释（YW/YY 89 题仍按未处理/未映射口径，不新增 typeId 错误）。",
+      "how": "check.mjs 静态核对三处锚点标记；官方 exit 0 与生成物 diff 由 P-207 执行并在回执附 build-relations 输出（check.mjs 不运行目标脚本、不写盘）。"
+    },
+    {
+      "id": "A4",
+      "description": "既有 58 节零回归：原 58 键仍在且 subject/title/types 数量与节点子集校验通过；sectionAliases/itemOverrides 目标仍全部存在；map 侧 158 节不变。",
+      "how": "check.mjs 对原 58 键重跑 L54-L87 同规则（≥1 type、id 唯一、nodeIds⊆nodes、学科一致、别名/覆盖目标存在）。"
+    },
+    {
+      "id": "A5",
+      "description": "资源引用收敛可量化：资源地图未登记 secId 条目由 120（SW25/YW55/YY38/WL2）下降；仅完成本草案（不含 p402）时剩余应为 WL-2-5 的 2 条，p402 也采纳后为 0；38 条英语重名与 no=117 标点条目不在本项误判。",
+      "how": "check.mjs 实时统计资源 items 的 secId 不在 types 的数量与前缀分布；剩余 id 集合必须是 WL-2-5 子集，否则 FAIL。"
+    },
+    {
+      "id": "A6",
+      "description": "Phase B 完成态：100 节全部 registrationStatus=registered、每节 ≥1 个真实 type 且 nodeIds 合法，skeleton 计数=0，学习分片生成 YW/YY 且题型计数与 types 一致；未完成前总态不得报 PASS。",
+      "how": "check.mjs 统计 skeleton/registered 数；存在骨架时 D6 保持 PENDING（中间态），结构非法才 FAIL；最终以 P-402 内容准入与 build-relations exit 0 为准。"
+    }
+  ],
+  "risk": "骨架是显式中间态而非题型完成：若只 add 空 types 而不改生成器，build-relations L61 立即 fail；若不加题目管线过滤，YW/YY 注册会扩大 subjectCodes，使 89 道无 secId 题进入 unmapped（question-map.unmapped 76→165）并新生成 YW/YY 分片，需 P-207 评审生成物 diff。题型填充依赖 P-402 内容准入，P-209 不代填；nodeIds 必须取自 map 节点名，跨节复制会被 L67 拦截。资源侧 120 条引用中 WL-2-5 两条属 p402 修正，不能靠本草案登记一个假 WL-2-5 来「清零」。",
+  "rollback": "本草案仅新增 v4/drafts/p207-types-section-registry/ 三个文件，未改任何目标文件。采纳后回滚：删除 types.json#sections 下 100 个新增键、还原 build-relations.mjs 三处锚点，重跑 build-relations.mjs 恢复 question-map/node-card/learning-index 生成物；map.json、资源地图、section-labs 不受影响。",
+  "nonGoals": [
+    "不伪造任何题型 id/name/nodeIds/questionRule/keywords（Phase B 归 P-402）",
+    "不修改 content/knowledge/map.json（158 节与 947 节点为只读权威源）",
+    "不代 P-207 执行 build-relations.mjs、不提交生成物、不 git/部署",
+    "不处理 p402 的 16 条物理资源错挂与 WL-2-5 悬空（仅做引用收敛衔接）",
+    "不处理 section-labs 实验绑定撤改（见 p202-section-labs-coverage）",
+    "不把 38 条英语同名板块节与 no=117 标点差异当作节缺失或错挂"
+  ]
+}

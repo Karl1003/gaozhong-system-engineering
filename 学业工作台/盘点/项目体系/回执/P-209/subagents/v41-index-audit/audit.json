@@ -1,0 +1,183 @@
+{
+  "schema": "p209/v41-index-audit",
+  "audit": "P-209 互通 v1/v2/v3/v4 生成数据与脚本只读审计",
+  "readWindow": {
+    "start": "2027-01-01T11:30:00+08:00",
+    "end": "2027-01-01T11:55:00+08:00",
+    "note": "审计期间主窗正在对 v4 做 v4.1 重构（lib 单源、双锁、草案 5→8、提案 16→21、verify 89→92），v4 文件在 11:31-11:51 多次被写。结论以 11:54 快照 snapshot-1154 与各条注明的读取时刻为准；v1/v2/v3 冻结未改。"
+  },
+  "snapshots": [
+    "snapshot-1139/（11:38:53 复制，160 文件）",
+    "snapshot-1144/（11:44 复制）",
+    "snapshot-1154/（11:54 复制，最终复核）"
+  ],
+  "scope": {
+    "readOnly": true,
+    "changedFiles": "仅写入本审计目录；未改 v1/v2/v3/v4 任何文件，未 git，未运行 build/verify（verify 会覆写报告）",
+    "scanner": "scan/scan-audit.cjs（可复跑：$env:SNAP='<snapshot目录>'; node scan/scan-audit.cjs），结果 scan/results-snapshot.json"
+  },
+  "summary": { "P0": 0, "P1": 4, "P2": 14, "INFO": 2, "total": 20 },
+  "items": [
+    {
+      "id": "V4-P1-01-BYDRAFT-SHAPE",
+      "severity": "P1",
+      "kind": "caliber-mislabeled-field",
+      "where": "v4/data/提案采纳账-v4.json#summary.byDraft；生成处 v4/build.mjs L407；人读契约 v4/契约-跨项目互通-v4.md L81",
+      "fact": "字段名 byDraft 暗示『按草案 id 计数』，实际值是草案 check 状态计数：11:39 数据为 {\"PENDING\":5}（与 采用草案索引-v4.json#summary.byState 完全相同；v4.1 重建后将变成 {\"PENDING\":8}）。build.mjs L407 原文 `byDraft: draftsIndex.summary.byState`。契约 md L81 只列 `byDraft` 键名、未定义形状；机器契约 data/接口契约-v4.json#adoptionAccount 根本不含该字段。verify 5.3（verify.mjs L214）只校验 byAdoption/byTo，不校验 byDraft。",
+      "suggestion": "二选一：①更名 byDraftState 并在契约写明=check.state 计数；②改为真正的按草案计数 byDraftId:{draftId: proposalCount}（C0 46 条 entries 的 draftRef 聚合）。同时补 verify 断言与机器契约字段。"
+    },
+    {
+      "id": "V4-P1-02-README-STALE",
+      "severity": "P1",
+      "kind": "stale-documentation",
+      "where": "v4/README.md（mtime 2027-01-01 10:31:58，审计全程未更新）L3/L4/L8/L15/L35/L36/L39/L40/L52-L55",
+      "fact": "README 仍写：generatedAt 固定 2027-01-01T11:00（L3，现 lib/interop-v4.mjs L21 与 data 为 12:00 标签）；『5 份字段级采用草案』（L4/L8/L35/L40/L52-55，现 lib DRAFT_IDS=8，口径 v4.1 L34/L81/L84 已写 8 份）；『89 项验收』（L15，现 verify.mjs 共 92 项，11:42 报告 total=92）；『v4 新提案 16 条（C0 6+C5 5+草案采纳 5）』（L36，现通道 C0=6/C5=7、草案 8，口径 L86 写 21 条=6+7+8；11:39 data 为迁移中间态 18 条）；C5『31 sources』（L39，现 channels/content-resource/channel.json sources=33、gaps=8、proposals=7，口径 L80 已更新）；L53 仅列 5 份草案 check 7/14 等旧计数。",
+      "suggestion": "v4.1 收尾重跑刷新链后整体更新 README 数字与草案表（补 p402/p207/p202 三行），或在 README 顶部加『v4.1 重构中，数字以口径 L8/L80/L86 与 data 为准』。"
+    },
+    {
+      "id": "V4-P1-03-VERIFY-RED-MIGRATION",
+      "severity": "P1",
+      "kind": "verify-failure-in-flight",
+      "where": "v4/reports/verify-report.json（mtime 11:42:40，at 标签 12:00）；v4/data/*（mtime 11:39:20）；v4/drafts/",
+      "fact": "11:42 报告 87/92 PASS、5 FAIL：0.2 冻结层 pins 漂移 3 个文件（channels/_通道输出规范-v4.md、drafts/_采用草案规范-v4.md、口径-互通扩展-v4.md，均在 pins 11:33 之后被改）；6.1 草案索引 drafts=5 ≠ DRAFT_IDS 8；7.1 提案 total=18 ≠ chProps13+nd8=21；7.5 机器契约 drafts.ids 仍为 5；8.9 lookup drafts 非 8。11:54 复核现盘：data 五文件仍停在 11:39（5 草案/18 提案）；drafts/p202-section-labs-coverage 为空目录（draft.json/check.mjs/README 均无），p207-types-section-registry 11:51 才补齐三件，p401/p300 的 draft.json 在 11:50 被改、与 11:39 索引哈希不一致（扫描 DRAFT-HASH-DRAFT p401/p300）。但统一索引/采纳账/草案索引/契约 status 字段均为 available-for-consumption。【11:58 复核】8 个草案目录（含 p202/p207/p402）均已补齐 3 件，但 data/* 仍为 11:39:20、verify-report 仍为 11:42:40 的 87/92 五 FAIL：草案文件已齐而刷新链尚未重跑，红态/旧数据在审计结束时未解除；draft.json 哈希漂移预计重建后消失，以重跑结果为准。",
+      "suggestion": "完成 3 份新草案并按 口径 L98 刷新链重跑（build-channel×2→_make-pins→build→make-samples→verify）至 92/92；在 verify 转绿前把 data 的 status 改为 in-progress 或在 README/报告顶部标注『v4.1 迁移中』，避免消费方把红态数据当可用。"
+    },
+    {
+      "id": "V4-P1-04-EXITCODE-CONTRACT-MISMATCH",
+      "severity": "P1",
+      "kind": "contract-implementation-mismatch",
+      "where": "v4/契约-跨项目互通-v4.md L17；v4/lookup-v4.mjs L7/L28/L35/L47/L54；v4/adapters/unified-resolver.mjs L22-28/L68",
+      "fact": "契约 L17 写『退出码（CLI 与解析器一致）：0；2 未知 id/E_INDEX；3 形状不符 E_SHAPE 或 kind 非法 E_KIND；64 用法错 E_USAGE，仅 CLI』。实际 lookup-v4.mjs L7 `die = (code,msg)=>{...process.exit(code==='E_USAGE'?64:2)}`，除 E_USAGE 外所有错误（含 E_KIND/E_SHAPE）都退 2；且 lookup 不做 id 形状校验，`node lookup-v4.mjs q GARBAGE` 走 E_UNKNOWN_QUESTION 退 2，永远不会产生 3。E_SHAPE/E_KIND=3 只在 unified-resolver.mjs 实现（L24/L27/L68）。verify 8.11（verify.mjs L267-268）只测合法形状但不存在的 id，未覆盖畸形 id。",
+      "suggestion": "契约改为『lookup CLI：0/2/64；resolver：0/2/3（E_KIND/E_SHAPE）』，或给 lookup 增加与 resolver 一致的形状校验并退 3；补畸形 id 的 CLI 测试。"
+    },
+    {
+      "id": "V4-P2-01-BUILD-ROBUSTNESS",
+      "severity": "P2",
+      "kind": "ineffective-sanitizer-and-silent-skip",
+      "where": "v4/build.mjs L388（draftRef 清洗）、L337（缺 draft.json 跳过）、L508（problems 仅覆盖 adoption channel）",
+      "fact": "①L388 `e.draftRef && draftIds.has(e.draftRef) ? e.draftRef : (e.draftRef || null)`：当 draftRef 是非空但不在 draftIds 的悬空值时，else 分支 `e.draftRef || null` 仍返回原悬空值，清洗无效（当前 C0 46 条 draftRef 均合法，未触发；verify 1.7 直接校验 channel.json，绕过此清洗）。②buildDrafts L337 对缺 draft.json 的 DRAFT_IDS 条目直接 `continue` 静默跳过，buildAll.problems 不记录（审计时 p202 正是空目录），要等 verify 6.1 才发现 drafts=5≠8。",
+      "suggestion": "①else 分支改为 `: null`；②缺 draft.json/check.mjs 时 push 到 problems 或直接抛错，使 build 报告与 verify 同步失败。"
+    },
+    {
+      "id": "V4-P2-02-UNUSED-SRC-AND-GENERIC-STAGE-REF",
+      "severity": "P2",
+      "kind": "dead-constant-and-weak-source-pointer",
+      "where": "v4/build.mjs L20-21/L27-28（SRC.v2Contract/v2Proposals/v3Contract/v3Proposals 零引用）、L195（unit sourceRefs 固定指向 #example.scopeUnits）、L282（inputList 不含 v3Stage 之外的上述四键）",
+      "fact": "①SRC.v2Contract、v2Proposals、v3Contract、v3Proposals 全文 0 次引用（grep `SRC.<key>` 计数=0），为死常量。②11 个 byUnitId[*].sourceRefs 都含同一条 `阶段包接口桥-v3.json#example.scopeUnits`，不按 unit 定位；阶段包桥只有 example（scopeUnits 3 节）无 byUnitId，build 也未用 example.scopeUnits 反向校验 p208.inScope（冻结 v3 数据中二者恰好一致：3 in-scope）。v3Stage 仅用于该 sourceRef 与 sources 哈希，不提供任何视图字段。",
+      "suggestion": "删除 4 个未用 SRC 键；阶段来源改为 `#byUnitId[<uid>].p208`（v3 索引）或在阶段桥补 byUnitId 后逐节定位；保留 example 指针仅作为 schema 示例来源。"
+    },
+    {
+      "id": "V4-P2-03-STAGE-OUTSCOPE-COUNT-DOC",
+      "severity": "P2",
+      "kind": "documentation-count-error",
+      "where": "v4/口径-互通扩展-v4.md L108（L3 遗留表）；证据 v3/data/互通扩展索引-v3.json#byUnitId.*.p208.inScope",
+      "fact": "口径 L108 称旧 stageId 硬塞『连 inScope=false 的 9 个节也有』。冻结 v3 数据 11 节中 p208.inScope=true 仅 3 节（SX-4-4、SX-4-5、WL-3-4），false 为 8 节：HX-1-2、SW-1-2、SX-3-2、SX-4-2、SX-5-4、WL-3-1、YW-1-1、YY-0-2。旧 build.mjs L204 对全部 11 节塞 example stageId，scope 外错误数应为 8（3 个 in-scope 节的 stageId 恰好等于 g1-final-2027，属巧合正确）。",
+      "suggestion": "将『9 个节』改为『8 个节』，并注明 11 节中 3 节在 scope 内。"
+    },
+    {
+      "id": "V4-P2-04-VERIFY-QUALITY",
+      "severity": "P2",
+      "kind": "weak-assertion-dead-branch-stale-label",
+      "where": "v4/verify.mjs L194（4.26）、L290（9.4）、L217（5.5 名称）、L56（0.7）",
+      "fact": "①4.26 绝对路径检查仅 `JSON.stringify(u).slice(0,5000)`：统一索引 3.4MB，前 5000 字符只有 schema/meta/lookupKeys/aliases 开头，视图正文与 sourceRefs 中的盘符路径扫不到；第二个正则只覆盖 u.sources。②9.4 L290 `JSON.stringify(sq.union === undefined ? sq.relation : sq.relation)` 两分支完全相同（死三元），且断言名『样例与统一索引一致』实际只深比 relation 一个字段。③5.5 检查名仍写『draftRef ⊆ 5 草案』，代码已用 DRAFT_IDS（8）（L217），6.1 名称已动态化而 5.5 漏改。④0.7 名称为『pins 含 C0 通道 channel.json 与其 sources』，断言（L56）只查 channel.json 存在 + 状态/ 前缀 pins≥1，并未查 C0 sources（sources 由 1.2/1.3 覆盖）。",
+      "suggestion": "①对全部 sourceRefs/字符串字段做相对路径断言或全量正则；②9.4 改为整对象深比或把名称改为『relation 一致』；③5.5 名称改 8/ND；④0.7 更名或补 C0 sources 断言。"
+    },
+    {
+      "id": "V4-P2-05-EXIT-MAPPING-AND-RESOLVER-CLI",
+      "severity": "P2",
+      "kind": "unenforced-contract-and-cli-inconsistency",
+      "where": "v4/契约-跨项目互通-v4.md L82；v4/build.mjs L313-330（runCheck L320 exit=99）；v4/adapters/unified-resolver.mjs L56/L61-64",
+      "fact": "①契约 L82 规定 check.state∈PENDING/PARTIAL/PASS/DRIFT 且『PENDING/PASS→exit 0，PARTIAL/DRIFT→exit 2』，但 build.runCheck 只解析末行，不校验 exit 与 state 映射；verify 6.3（L226）仅在全 PENDING 时断言 exit=0，未来 PARTIAL/DRIFT 退 0 不会被抓。②spawn 失败时 runCheck 置 exit=99（L320），99 不在契约 {0,2} 内，state 会落 DRIFT。③resolver 缺参数时 L61-64 直接 `process.exit(3)` 且只打印 usage、无 E_USAGE 错误码；lookup 缺参走 E_USAGE→64（lookup L13 等）。契约 L17『64 仅 CLI』措辞含糊（resolver 本身也是 CLI）。④`export function listKinds()`（L56）全仓无引用（verify/lookup 均未 import），死导出。",
+      "suggestion": "①build/verify 增加 state↔exit 一致性断言，spawn 失败统一映射为契约内退出码并在 lastLine 标注；②明确 resolver 用法错误退出码（建议与 lookup 统一 64 或在契约写明 3）；③删除或在 verify 中覆盖 listKinds。"
+    },
+    {
+      "id": "V4-P2-06-C0BUILDER-DUP-CONST",
+      "severity": "P2",
+      "kind": "duplicate-constants-vs-single-source-claim",
+      "where": "v4/lib/interop-v4.mjs L1-L3 注释；v4/channels/proposal-adoption/build-channel.mjs L12/L22/L27；对照 v4/channels/content-resource/build-channel.mjs（已 import lib）",
+      "fact": "lib 头注释声称『build.mjs、verify.mjs、lookup-v4.mjs、make-samples.mjs、adapters、channels/*/build-channel.mjs、_make-pins-v4.mjs 全部从这里取常量与工具，禁止各自再写一份』。实际 proposal-adoption/build-channel.mjs 仍自定义 findRoot（L12）、ROOT（L22）、sha256（L27）；content-resource/build-channel.mjs 与 _make-pins-v4.mjs 已改为 import lib（_make-pins L5-6 导入 abs/sha256/norm/lockOf）。",
+      "suggestion": "c0 builder 改为从 lib 导入 ROOT/sha256（注意其 findRoot 向上查找算法与 lib 的固定层数 ROOT 等价性需先核对），或把 lib 注释的覆盖范围改为『主脚本与 C5/pins 生成器』。"
+    },
+    {
+      "id": "V4-P2-07-TARGET-ID-NAMING",
+      "severity": "P2",
+      "kind": "unification-id-naming",
+      "where": "v4/lib/interop-v4.mjs L57（DRAFT_META p300 to=\"P300/P-301\"）；v4/data/提案-其他项目-v4.json#proposals[].to（同时存在 \"P-301/P-300\" 与 \"P300/P-301\"）；v4/channels/proposal-adoption/channel.json#summary.byTarget（组合键 \"P-211…P-216\"、\"P-318/P-312\"、\"P-402/P-401\"）",
+      "fact": "同一 P-300 在提案目标里有 P300 与 P-300 两种写法，组合目标用斜杠字符串且顺序不一（P-301/P-300 vs P300/P-301）；C0 采纳账 byTarget 还把多项目压成单个组合键。lookup `adoption --to P-300`（lookup L61 精确匹配 e.to）匹配不到 \"P300/P-301\" 或 \"P-301/P-300\"，按目标聚合/过滤会漏。",
+      "suggestion": "目标项目用规范 id 数组（如 toProjectIds:['P-300','P-301']）+ 展示用 to 字符串；至少统一 P300→P-300 与分隔符顺序；lookup 过滤支持数组包含。"
+    },
+    {
+      "id": "V4-P2-08-DRAFT-COUNT-SEMANTICS",
+      "severity": "P2",
+      "kind": "count-semantics-undeclared",
+      "where": "v4/data/采用草案索引-v4.json#drafts[].check.total 与 counts.acceptance；v4/README.md L53；v4/契约-跨项目互通-v4.md L82",
+      "fact": "3 份旧草案 check.total 与 counts.acceptance 不等：p208-stage-question-pointer total=14/acceptance=6（passed=7）、p210-six-card-hooks 17/6（passed=7）、p300-param-direct 22/7（passed=7）；p401/p201 为 5/5。check.total 含形状/哈希/确定性等运维断言，acceptance 是验收项数，但契约 L82 只说『passed 为已通过的采纳验收项数』，README L53 直接用 check 7/14 口径，消费方易把 7/14 误读为验收通过率（实际 acceptance 6 项中 passed 数未单独给出）。",
+      "suggestion": "契约写明 check.total=脚本全部断言数、counts.acceptance=草案验收项数；草案索引增补 acceptancePassed/acceptanceTotal 字段，或 README 同时列两个口径。"
+    },
+    {
+      "id": "V4-P2-09-FIXED-FUTURE-TIMESTAMP",
+      "severity": "P2",
+      "kind": "traceability-timestamp",
+      "where": "v4/lib/interop-v4.mjs L21；v4/build.mjs L288/L524-525；v4/verify.mjs L6/L301",
+      "fact": "GENERATED_AT 固定为 2027-01-01T12:00:00+08:00，而审计实际读取时刻为北京时间 11:30-11:54（11:54 时标签仍领先约 6 分钟，11:39 数据生成时领先约 21 分钟）；data 五文件、build-report.at、verify-report.at 全部写死该值。固定标签有利于逐字节复现，但『生成时间』语义失真，且 verify-report mtime（11:42:40）与 at（12:00）不一致。",
+      "suggestion": "保留固定 snapshotLabel 用于复现，另加 runtimeAt 记录真实运行时间；或在 12:00 后再执行刷新链。"
+    },
+    {
+      "id": "V4-P2-10-EVIDENCE-LOG-STALE",
+      "severity": "P2",
+      "kind": "stale-evidence-log",
+      "where": "v4/evidence/verify.log（mtime 11:02:21，438B）；同目录 build.log/samples.log 同为 11:02 轮次",
+      "fact": "evidence/verify.log 内容为 `P209_INTEROP_V4_VERIFY PASS 89/89`（11:02 首版），与 11:42 verify-report 的 87/92 FAIL、92 项检查及 v4.1 双锁/8 草案现状均不一致；口径 L89 仍把 evidence/ 列为『实跑日志』。",
+      "suggestion": "v4.1 刷新链收尾时重跑并覆盖 evidence/{build,samples,verify,cli}.log，使日志与 reports 一致；或在日志顶部标注轮次。"
+    },
+    {
+      "id": "V4-P2-11-CLI-HELP-MISSING-CONTRACT",
+      "severity": "P2",
+      "kind": "doc-string-omission",
+      "where": "v4/build.mjs L300（consumption.cli 字符串）；对照 v4/lookup-v4.mjs L9/L75（contract 子命令已实现）、契约 md L13",
+      "fact": "build 写入统一索引 consumption.cli 的帮助串为 `... adoption [--to X] [--status S] | drafts | proposals [--to X]`，漏了已实现的 `contract` 子命令（lookup L75-76），契约 md L13 与 lookup USAGE L9 均含 contract。",
+      "suggestion": "在 L300 帮助串末尾补 `| contract`，或直接由 lookup USAGE 单一来源生成该字符串。"
+    },
+    {
+      "id": "V4-P2-12-KOUJING-NUMBERS-WORDING",
+      "severity": "P2",
+      "kind": "unreproducible-count-and-wording",
+      "where": "v4/口径-互通扩展-v4.md L14（mapped 163）、L16（30 份 nextAction）、L18（六科落卡 0/6）",
+      "fact": "①L14『v1 knownSnapshot（mapped 163 / unmapped 71）』措辞不准：v1 实际路径 data/数据互通索引.json#externalProjects.P401.knownSnapshot = {date:'2026-12-30', active:3, unmapped:71, absent:89, total:163}，163 是评估总数 total，active 仅 3，不存在 mapped=163。②L16『状态/*.json（50 份）…30 份有 nextAction』：现盘 50/50 个状态文件顶层 nextAction 均为非空字符串（抽查 P-203/P-204/P-205/P-207 为归档/待命说明）；若『有 nextAction』指可执行动作，需给排除归档/待命的判定规则，否则 30 不可复算。③L18『P-210 进行中（六科落卡 0/6）』与 v4 索引 sixCards=6 且 6 张卡现盘 bytes/sha256/行数全一致（文件 mtime 2026-12-30 15:14）字面冲突；『落卡』若指正式状态补丁采纳（24 块），应与『样板卡文件 6/6 在盘』区分表述。",
+      "suggestion": "①改为 total 163（active 3/unmapped 71/absent 89）；②写明 nextAction 统计口径或改为现盘可复算值；③改为『样板卡 6/6 已在盘并哈希锁定；P-210 正式补丁采纳 0/6』。"
+    },
+    {
+      "id": "V4-P2-13-QUESTIONMAP-MAPPED-CALIBER",
+      "severity": "P2",
+      "kind": "same-name-different-caliber",
+      "where": "content/learning/question-map.json#counts.mapped（=815）与 #counts.byStatus（active 32 / needs-repair 771 / quarantined 12）；v4/channels/content-resource/channel.json#summary.questionMap.mapped=815；对照 v2/data/互通扩展索引-v2.json#summary.relation.active=3（仅 GK2026-* 且 status=active）",
+      "fact": "question-map 的 mapped=815 等于 entries 总数，其中仅 32 条 status=active（771 needs-repair、12 quarantined）；C5 通道沿用 mapped=815 口径。v2/v4 的 relation.liveState.active 是另一口径：164 道 GK2026 高考题中仅 3 条 active（GK2026-SX-06/SX-13/SX-19），其余 72 unmapped、89 absent。同名 mapped/active 在跨通道消费时易被当成同一计数。",
+      "suggestion": "C5 字段更名 entryCount（或同时输出 activeCount=32、gkActiveCount=3），并在通道 README 注明与 v2 liveState 的区别；不改冻结的 question-map 与 v2 数据。"
+    },
+    {
+      "id": "V4-P2-14-FROZEN-V2V3-DOCS-AND-DUP",
+      "severity": "P2",
+      "kind": "stale-readme-and-duplicate-utils-frozen",
+      "where": "v3/README.md L46（『现场 6 卡均未落盘、24 块状态补丁待应用』）；v2/README.md L67（并行窗正在改 v1 的时点注记）；重复工具函数见 v1/build.mjs L18/L24-25、v1/verify.mjs L13-14、v2/build.mjs L12/L18/L22-24、v2/verify.mjs L16/L22/L24、v2/make-samples.mjs L16-17、v2/lookup-v2.mjs L22、v2/adapters/{relearn,evidence,exam}-resolver.mjs readJson、v3/build.mjs L7-8/L33/L37/L41、v3/verify.mjs L10/L12/L15-17、v3/channels/_make-pins-v3.mjs L7/L9-10 及 4 个 channel builder",
+      "fact": "①v3 README L46 称『现场 6 卡均未落盘』，与现盘矛盾：六科运行桥-v3.json 6 张卡 cardPath 全部存在，bytes 合计 68,248、698 行，sha256 与现盘逐一一致（mtime 2026-12-30 15:14），v3 verify 116/116（11:24 报告）含磁盘哈希校验；『未落盘』疑为『状态补丁未落』之误。v3 冻结不改，仅记录。②v2 README L67『另一窗正在互通/v1 内改…（未提交）』是 09:00 时点的隔离说明，v1 数据 mtime 08:54 已冻结，作为现状描述过时（历史记录可保留，建议加『当时』）。③v1/v2/v3 各自重复 ROOT 解析（7+ 种层数算法/findRepoRoot）、sha256、readJson、stable/jstr、固定 AT/GENERATED_AT；v4 已用 lib/interop-v4.mjs 收敛主脚本，v1-v3 冻结不建议动。",
+      "suggestion": "v2/v3 README 仅在未来解冻时修订（v3 L46 改为『6 卡已落盘并哈希锁定；24 块状态补丁待 P-210 应用』）；跨版本重复工具建议在 v5 或解冻时抽 interop-common 单文件，当前只登记。v4 的 5 份 drafts/*/check.mjs 内联 ROOT/readJson 属有意自包含（草案需可独立拷贝到目标项目），建议在 drafts/_采用草案规范-v4.md 写明豁免，不必收敛。"
+    },
+    {
+      "id": "V4-INFO-01-STAGE-BUG-CONFIRMED-FIXED",
+      "severity": "INFO",
+      "kind": "known-defect-confirmation-and-fix",
+      "where": "改动前 v4/build.mjs L204（审计 11:31 读取）；修复后 v4/build.mjs L31-37 stageView、L192；v4/verify.mjs L195-204（4.27）；snapshot-1154 data/统一查询索引-v4.json#byUnitId.*.stage",
+      "fact": "主窗已知缺陷确认：11:31 读到的 build.mjs L204 为 `stage: { stageId: st.example.stageId, ...e.p208 }`，把 P-208 示例 stageId=g1-final-2027 硬塞进全部 11 节（scope 外 8 节也带 stageId；hint 所称 9 节与冻结 v3 数据不符，见 V4-P2-03）。11:31:50 版改为 stageView(p208)：仅 inScope 且 stageIds 恰 1 个时取 stageId，否则 null；11:39 重生成数据中 8 个 scope 外节 stageId=null、stageIds=[]、tiers=[]，3 个 scope 内节为 g1-final-2027；verify 4.27 有防回归断言。审计期间该问题已由主窗修复。",
+      "suggestion": "无需再改；建议 v4.1 刷新链跑完后确认 4.27 在 92 项全绿中。"
+    },
+    {
+      "id": "V4-INFO-02-CLEAN-CHECKS",
+      "severity": "INFO",
+      "kind": "verified-clean",
+      "where": "扫描器 scan/scan-audit.cjs 全量结果 scan/results-snapshot.json（snapshot-1154）",
+      "fact": "以下检查未发现问题：①四键计数 164/11/825/164 且键集与 v1/v3 完全一致；aliases 825 条双向双射、无重复 judgmentCardId 折叠。②summary.questionCoverage/unitCoverage/knowledge/model 全部计数与视图重算一致；availability 七/五项标志与实体字段一致。③题视图 ids.modelCardId/methodCardId/typeCardId/compositeIds、recallUnitPointers（1234 层内、inLayer 标志、pointer 格式）、model.questions、unit targets（45 对工具桥 targetType+targetId，p300Resolved 与工具桥 resolved 一致，无 false-resolved）、sixCard、liveQuestions、bank.links、sourceRefs 文件存在性均无悬空/空指针。④6 张六科卡 cardPath 现盘 bytes/sha256/lineCount 与 v3/v4 一致；采纳账 46 条 evidence 路径文件均存在；采纳账 byAdoption 26/19/1、needsFieldDraft=withDraft=16 与 C0 一致；提案 byPriority/byTo/byFrom 合计自洽。⑤v2 byQuestionId liveState=active3/unmapped72/absent89 与现盘 content/learning/question-map.json（602048B，sha256 e7189242…，mtime 11:05:58 为确定性重写、哈希与 9:07 pins 相同）按 v2 build.mjs L62/L84-88 口径重算完全一致；v1 externalProjects.P401.knownSnapshot 的 3/71/89/total163 是 2026-12-30 早于 GK2026-WL-07 加入的历史快照（v4 口径 L14/L114 已说明），非现行冲突。⑥C5 summary.audits 自洽：资源错挂 16=wrongSection 长度、types 58+100=158 且 missingInTypes=100、sectionLabs links46/unbound7/unindexed9、unassigned 6。⑦状态目录 50 个 JSON、项目总表 projects=50；v2 verify 报告 107/107、v3 116/116（11:24 复跑，冻结未改）。",
+      "suggestion": "无需处理；以上可作为 v4 指针完整性的回归基线（扫描器可在刷新后复跑）。"
+    }
+  ],
+  "crossVersionNote": "v1/v2/v3 为冻结只读层：其问题（含 V4-P2-14）只报告不提议修改；v4 层可纠正的读取方式建议：v4 消费 v2 liveState 时直接以 v2 索引为准并在文档注明 question-map 哈希，不自行重算（R3）。"
+}

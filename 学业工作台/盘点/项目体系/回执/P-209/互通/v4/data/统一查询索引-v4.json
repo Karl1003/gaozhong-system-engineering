@@ -2,7 +2,7 @@
   "schema": "p209/interop-unified-index/v4",
   "version": "4.0.0",
   "packageId": "p209-interop-v4",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "status": "available-for-consumption",
   "owner": "P-209 应试专项（互通 v4 并行通道）",
   "purpose": "P-209 互通 v4 统一查询入口：按 questionId / unitId / knowledgeId / modelId 一次取合并视图（题库/回忆单元/回炉/证据/考法/题关系/深链/阶段包/六科卡/工具实验）。只读拼装，正文只在 v1 与各原项目文件。",
@@ -67,12 +67,12 @@
     "rules": [
       "R1 只读拼装：正文只在 v1 学习吸收层与各原项目文件，v4 只放指针与已算好的字段",
       "R2 不伪造：题→考点（knowledge 层）与 题→P-206 考法无正式外键，一律 null 并在 note 说明",
-      "R3 不重复：不重算关系/考法/证据/回炉，直接引用 v2/v3 结果；消费方只记 v4 一个入口",
-      "R4 不写上游：只落 v4/；其他项目只出草案与提案",
-      "R5 基线钉死：verify 对 pins 重算 SHA-256，漂移 FAIL",
-      "R6 fixtureOnly：samples/*.fixture.json 带 fixtureOnly:true，不入正式写入路径",
-      "R7 与应试专项正式源不重合：不读不写 v33/pending62/复合卡/正式三源/v2-split",
-      "R8 草案只提案：drafts/*/check.mjs 当前应 PENDING；目标采纳后 check 转 PASS，届时重出本索引"
+      "R3 不重复：不重算关系/考法/证据/回炉，直接引用 v2/v3 结果；v2/v3 桥文件继续可单独消费",
+      "R4 不写上游：只落 v4/；其他项目只出草案（drafts/）与提案（data/提案-其他项目-v4.json）",
+      "R5 基线双锁：_基线-pins-v4.json 对 P-209 互通自有层（v1/v2/v3 数据 + v4 规范/通道/草案）逐字节 SHA-256 严格锁，失配即 FAIL；对其他项目上游活文件（状态/回执/content/应用等）只记快照并锁存在，快照后漂移记入 verify-report.upstreamDrift，不计 FAIL，但漂移即表示应重跑刷新链（build-channel → _make-pins → build）",
+      "R6 fixtureOnly：samples/*.fixture.json 带 fixtureOnly:true，不入任何正式写入路径",
+      "R7 与应试专项正式源不重合：不读不写 v33 回写、pending62、复合卡裁定、v19 判断库、物理判断卡、v26 题模层、v2-split",
+      "R8 草案只提案：drafts/<id>/check.mjs 当前应 PENDING；目标采纳后 check 转 PASS/PARTIAL，由目标项目窗或 P-209 重跑 v4 build 刷新索引"
     ]
   },
   "aliases": {
@@ -33696,10 +33696,10 @@
         "p205LinkCount": 16
       },
       "stage": {
-        "stageId": "g1-final-2027",
+        "stageId": null,
         "inScope": false,
-        "tiers": [],
-        "stageIds": []
+        "stageIds": [],
+        "tiers": []
       },
       "targets": [
         {
@@ -33863,9 +33863,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[HX-1-2]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[HX-1-2].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[HX-1-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[HX-1-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[HX-1-2]"
       ]
     },
     "SW-1-2": {
@@ -34104,10 +34104,10 @@
         "p205LinkCount": 13
       },
       "stage": {
-        "stageId": "g1-final-2027",
+        "stageId": null,
         "inScope": false,
-        "tiers": [],
-        "stageIds": []
+        "stageIds": [],
+        "tiers": []
       },
       "targets": [
         {
@@ -34240,9 +34240,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SW-1-2]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SW-1-2].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SW-1-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SW-1-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SW-1-2]"
       ]
     },
     "SX-3-2": {
@@ -34282,10 +34282,10 @@
       "deepLinks": null,
       "sixCard": null,
       "stage": {
-        "stageId": "g1-final-2027",
+        "stageId": null,
         "inScope": false,
-        "tiers": [],
-        "stageIds": []
+        "stageIds": [],
+        "tiers": []
       },
       "targets": [],
       "availability": {
@@ -34297,9 +34297,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-3-2]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-3-2].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SX-3-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-3-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-3-2]"
       ]
     },
     "SX-4-2": {
@@ -34339,10 +34339,10 @@
       "deepLinks": null,
       "sixCard": null,
       "stage": {
-        "stageId": "g1-final-2027",
+        "stageId": null,
         "inScope": false,
-        "tiers": [],
-        "stageIds": []
+        "stageIds": [],
+        "tiers": []
       },
       "targets": [],
       "availability": {
@@ -34354,9 +34354,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-2]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-2].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SX-4-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-2]"
       ]
     },
     "SX-4-4": {
@@ -34515,14 +34515,14 @@
       "stage": {
         "stageId": "g1-final-2027",
         "inScope": true,
+        "stageIds": [
+          "g1-final-2027"
+        ],
         "tiers": [
           {
             "stageId": "g1-final-2027",
             "tier": "core"
           }
-        ],
-        "stageIds": [
-          "g1-final-2027"
         ]
       },
       "targets": [
@@ -34583,9 +34583,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-4]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-4].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SX-4-4]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-4]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-4]"
       ]
     },
     "SX-4-5": {
@@ -34632,14 +34632,14 @@
       "stage": {
         "stageId": "g1-final-2027",
         "inScope": true,
+        "stageIds": [
+          "g1-final-2027"
+        ],
         "tiers": [
           {
             "stageId": "g1-final-2027",
             "tier": "safe"
           }
-        ],
-        "stageIds": [
-          "g1-final-2027"
         ]
       },
       "targets": [],
@@ -34652,9 +34652,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-5]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-5].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SX-4-5]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-5]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-5]"
       ]
     },
     "SX-5-4": {
@@ -34694,10 +34694,10 @@
       "deepLinks": null,
       "sixCard": null,
       "stage": {
-        "stageId": "g1-final-2027",
+        "stageId": null,
         "inScope": false,
-        "tiers": [],
-        "stageIds": []
+        "stageIds": [],
+        "tiers": []
       },
       "targets": [],
       "availability": {
@@ -34709,9 +34709,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-5-4]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-5-4].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SX-5-4]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-5-4]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-5-4]"
       ]
     },
     "WL-3-1": {
@@ -34937,10 +34937,10 @@
       },
       "sixCard": null,
       "stage": {
-        "stageId": "g1-final-2027",
+        "stageId": null,
         "inScope": false,
-        "tiers": [],
-        "stageIds": []
+        "stageIds": [],
+        "tiers": []
       },
       "targets": [
         {
@@ -35064,9 +35064,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[WL-3-1]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[WL-3-1].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[WL-3-1]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[WL-3-1]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[WL-3-1]"
       ]
     },
     "WL-3-4": {
@@ -35288,14 +35288,14 @@
       "stage": {
         "stageId": "g1-final-2027",
         "inScope": true,
+        "stageIds": [
+          "g1-final-2027"
+        ],
         "tiers": [
           {
             "stageId": "g1-final-2027",
             "tier": "core"
           }
-        ],
-        "stageIds": [
-          "g1-final-2027"
         ]
       },
       "targets": [
@@ -35399,9 +35399,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[WL-3-4]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[WL-3-4].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[WL-3-4]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[WL-3-4]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[WL-3-4]"
       ]
     },
     "YW-1-1": {
@@ -35524,10 +35524,10 @@
         "p205LinkCount": 4
       },
       "stage": {
-        "stageId": "g1-final-2027",
+        "stageId": null,
         "inScope": false,
-        "tiers": [],
-        "stageIds": []
+        "stageIds": [],
+        "tiers": []
       },
       "targets": [
         {
@@ -35572,9 +35572,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[YW-1-1]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[YW-1-1].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[YW-1-1]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[YW-1-1]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[YW-1-1]"
       ]
     },
     "YY-0-2": {
@@ -35695,10 +35695,10 @@
         "p205LinkCount": 4
       },
       "stage": {
-        "stageId": "g1-final-2027",
+        "stageId": null,
         "inScope": false,
-        "tiers": [],
-        "stageIds": []
+        "stageIds": [],
+        "tiers": []
       },
       "targets": [
         {
@@ -35743,9 +35743,9 @@
       },
       "sourceRefs": [
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[YY-0-2]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[YY-0-2].p208",
         "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[YY-0-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[YY-0-2]",
-        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[YY-0-2]"
       ]
     }
   },

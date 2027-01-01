@@ -1,0 +1,12 @@
+P209_V4_DRAFT_OK p201-todayplan-questionids fields=4 ops=5 acceptance=5 state=PENDING
+[BASELINE] v0.4 契约存在（3329B）；items 定义沿用 v0.3 行=L17；全文 questionIds 命中=0
+[BASELINE] todayPlan.example.json schema=workbench/today-plan/v0 items=2 item键=[unitId,taskId,title,reasonCode,minutes] 含questionIds=false
+[BASELINE] check-today-plan.mjs 8039B；item必填键=[unitId,taskId,title,reasonCode,minutes]；实跑 exit=0 首行=PASS todayPlan 三处同数：items=2 minutes=30/30（v0.1示例）；phasePack 示例 items=1 minutes=10/25（R4/phasePack）；全顺延日示例 items=0 deferred=1（R4/CAPACITY，无 overflow）；空窗日示例 item…
+[BASELINE] P-204 relearn-path.mjs L168 任务层携带 questionIds；L383 toTodayPlanItems 投影=out.push({ unitId: it.unitId || '', taskId: it.taskId, title: it.title || '', reasonCode, minutes: it.minutes, source });；投影含questionIds=false
+[BASELINE] 接口字段表.md 1417B 含 questionIds=false（op replace L6 P-204 行）
+[A1] PENDING v0.5 契约尚未创建：学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.5.md（op add 未应用）
+[A2] PENDING 校验脚本尚未加入 questionIds 校验（op replace 未应用）；现有脚本仍按 v0.4 运行
+[A3] PENDING R2 示例尚未创建：学业工作台/盘点/项目体系/回执/P-201/todayPlan.example-r2-questionids.json
+[A4] PENDING 尚无采纳信号；旧示例基线已在 BASELINE（2 items/五必填键，checker exit 0），采纳后复核
+[A5] PENDING v0.5 契约未创建，官方回查路径与 P-204 透传依赖待文档化
+P209_V4_DRAFT p201-todayplan-questionids PENDING 0/5 checks

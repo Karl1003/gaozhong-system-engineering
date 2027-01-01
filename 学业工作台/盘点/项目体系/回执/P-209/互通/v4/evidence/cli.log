@@ -1,10 +1,10 @@
-# v4 CLI 实跑证据（2027-01-01 10:33:28）
+﻿# v4 CLI 实跑证据（2027-01-01 12:00 轮，v4.1：退出码单源 EXIT，形状校验 E_SHAPE→3，--to 按 toIds）
 
-== node lookup-v4.mjs stats (head) ==
+== node lookup-v4.mjs stats  [exit 0] ==
 {
   "schema": "p209/interop-unified-index/v4",
   "version": "4.0.0",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "lookupKeys": {
     "questionId": {
       "view": "byQuestionId",
@@ -15,8 +15,18 @@
       "view": "byUnitId",
       "count": 11,
       "example": "SX-4-4"
+    },
+    "knowledgeId": {
+      "view": "byKnowledgeId",
+      "count": 825,
+      "example": "SX-GN-030",
+      "alias": "p206RecordId（P206-EXAM-*）经 aliases.p206RecordIdToKnowledgeId"
+    },
+    "modelId": {
+      "view": "byModelId",
+      "count": 164,
 
-== node lookup-v4.mjs q GK2026-SX-06 (head) ==
+== node lookup-v4.mjs q GK2026-SX-06  [exit 0] ==
 {
   "questionId": "GK2026-SX-06",
   "subject": "数学",
@@ -29,34 +39,167 @@
   "knowledge": "函数最值与恒成立（含参指数型分式函数）",
   "short": "函数最值·含参",
   "toolName": "分类讨论 + 导数/恒成立转化",
+  "reviewStatus": "draft",
+  "ids": {
+    "modelFamilyId": "FAM-SX-FUNC",
+    "modelCardId": "MD-SX-06",
+    "methodCardId": "M-SX-06",
+    "methodCardMissing": false,
+    "typeCardId": "QT-SX-CHOICE",
+    "compositeIds": [
+      "CP-SX-02"
+    ],
+    "judgmentCardId": "GK2026-SX-06"
+  },
 
-== node lookup-v4.mjs k P206-EXAM-0267 (head) ==
+== node lookup-v4.mjs u SX-4-4  [exit 0] ==
+{
+  "unitId": "SX-4-4",
+  "subject": "SX",
+  "section": {
+    "existsInP401Sections": true,
+    "title": "4.4 对数函数",
+    "typeCount": 5
+  },
+  "p205": {
+    "covered": true,
+    "linkCount": 5,
+    "clickable": 2,
+    "pairingState": "has_clickable",
+    "byStatus": {
+      "可用": 2,
+      "待修": 2,
+      "待接": 1
+    },
+    "byTargetType": {
+      "lab-anchor": 1,
+      "resource": 2,
+      "tool": 2
+    },
+    "gapCount": 3
+
+== node lookup-v4.mjs k P206-EXAM-0267  [exit 0] ==
 {
   "resolvedVia": "alias:p206RecordId",
   "knowledgeId": "SX-GN-030",
   "p206RecordId": "P206-EXAM-0267",
   "subject": "数学",
   "subjectCode": "SX",
+  "boardId": "SX-B01",
+  "boardName": "集合、逻辑与数系",
+  "name": "交集运算",
+  "howTested": "以「设 A={x|x²−x−2≤0}，B={x|x>1}，求 A∩B」的运算题为载体，高考第 1 题常考，也常与函数定义域、值域或不等式解集结合；题型为选择题第 1–2 题",
+  "reviewStatus": "待核",
+  "recallUnit": {
+    "id": "P206-EXAM-0267",
+    "layer": "knowledge",
+    "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=P206-EXAM-0267](knowledge)",
+    "present": true,
+    "promptKinds": [
+      "recognize",
+      "judge",
+      "exclude",
+      "pitfall-check"
+    ]
+  },
+  "exam": {
 
-== node lookup-v4.mjs adoption --to P-401 (summary) ==
-total=9 byAdoption={"no-active-window":9} needsFieldDraft=5
+== node lookup-v4.mjs m MD-SX-01  [exit 0] ==
+{
+  "modelId": "MD-SX-01",
+  "subject": "数学",
+  "subjectCode": "SX",
+  "name": "统计·中位数定义",
+  "familyId": "FAM-SX-STAT",
+  "familyName": "统计与概率",
+  "knowledge": "统计（中位数）",
+  "toolName": "定义法（中位数定义）",
+  "typeCardId": "QT-SX-CHOICE",
+  "compositeIds": [],
+  "reviewStatus": "draft",
+  "recallUnit": {
+    "id": "MD-SX-01",
+    "layer": "model",
+    "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=MD-SX-01](model)",
+    "present": true,
+    "promptKinds": [
+      "recognize",
+      "judge",
+      "exclude",
+      "check"
+    ]
+  },
 
-== node lookup-v4.mjs drafts ==
-p401-question-knowledge | target=P-401 | state=PENDING | 0/5 | exit=0 | det=True
-p201-todayplan-questionids | target=P-201 | state=PENDING | 0/5 | exit=0 | det=True
-p208-stage-question-pointer | target=P-208 | state=PENDING | 7/14 | exit=0 | det=True
-p210-six-card-hooks | target=P-210 | state=PENDING | 7/17 | exit=0 | det=True
-p300-param-direct | target=P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命） | state=PENDING | 7/22 | exit=0 | det=True
+== node lookup-v4.mjs adoption --to P-402  [exit 0] ==
+{
+  "schema": "p209/interop-v4/proposal-adoption-account",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
+  "filter": {
+    "to": "P-402",
+    "status": null
+  },
+  "total": 2,
+  "byAdoption": {
+    "no-active-window": 2
+  },
+  "byTo": {
+    "P-402": 1,
+    "P-402/P-401": 1
+  },
+  "needsFieldDraft": 0,
+  "entries": [
+    {
+      "proposalId": "P-209-V3-C1-P06",
+      "fromVersion": "v3",
+      "to": "P-402",
+      "priority": "P2",
+      "title": "合入资源改挂变更 C-01/C-04/C-05 与 WL-3-1 整章互换，rebuild 后复评 8 个资源 id",
+      "targetState": {
 
-== node lookup-v4.mjs proposals --to P-401 ==
-total=2
-  p209-v4-c0-01 | P0 | 父级调度 P-401 开窗：按 p401-question-knowledge 草案落题→考点外键并裁定 160 道候选
-  p209-v4-d-p401-question-knowledge | P0 | 采用字段级草案：题→考点（knowledge 层）外键表：新增可读映射 + question-map 指针
+== node lookup-v4.mjs drafts  [exit 0] ==
+{
+  "schema": "p209/interop-v4/adoption-drafts-index",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
+  "summary": {
+    "total": 8,
+    "byState": {
+      "PENDING": 8
+    },
+    "targets": [
+      "P-401",
+      "P-201",
+      "P-208",
+      "P-210",
+      "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）",
+      "P-402 六科内容包生产（资源地图源）；P-207 知识卡与导航（节登记接口协作）",
+      "P-207 知识卡与书→单元→节导航（节登记/生成器）；P-402 六科内容包生产（题型填充）",
+      "P-205 学习节数据互联与深链 / P-202 学习节与跟课学（实验准入 P-300；节登记 P-207/P-402）"
+    ]
+  },
+  "drafts": [
+    {
+      "draftId": "p401-question-knowledge",
+      "title": "P-401 题→考点（knowledge 层 / P206-EXAM 记录）正式外键：新增独立只读映射表 + question-map 顶层指针",
+      "target": "P-401",
 
-== error exits ==
-lookup q unknown -> exit 2
-lookup unknown cmd -> exit 64
-resolver bad kind -> exit 3
-resolver unknown question -> exit 2
-resolver question GK2026-SX-06 -> exit 0
-resolver knowledge alias -> exit 0 ok=True resolvedVia=alias:p206RecordId knowledgeId=SX-GN-030
+== node lookup-v4.mjs q GARBAGE  [exit 3] ==
+E_SHAPE: GARBAGE 形状不符合 question 命名空间（^GK2026-[A-Z]{2}-\d{2}$）
+
+
+== node lookup-v4.mjs nope  [exit 64] ==
+E_USAGE: unknown command "nope"; usage: node lookup-v4.mjs stats | q <questionId> | u <unitId> | k <knowledgeId> | m <modelId> | adoption [--to X] [--status S] | drafts | proposals [--to X] | contract
+
+
+== node adapters/unified-resolver.mjs question GK2026-SX-06 ==
+{
+  "ok": true,
+  "kind": "question",
+  "id": "GK2026-SX-06",
+  "resolvedVia": "questionId",
+  "view": {
+    "questionId": "GK2026-SX-06",
+    "subject": "数学",
+    "subjectCode": "SX",
+    "n": 6,
+    "type": "单选题",
+    "kind": "choice",

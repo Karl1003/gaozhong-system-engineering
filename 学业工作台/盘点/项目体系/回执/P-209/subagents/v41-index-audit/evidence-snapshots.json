@@ -1,0 +1,2455 @@
+{
+  "schema": "p209/v41-index-audit/snapshot-manifests",
+  "note": "审计冻结副本于 12:10 由 v4.1 Organizer 折叠为文件清单+sha256（原目录共 486 文件约 44.5 MB，只作审计时点证据，内容与各时点盘上互通目录相同，不入库以免重复体积）；如需复核可按清单对当时提交 5756f65f 的同路径文件校验。",
+  "generatedAt": "2027-01-01T12:12:00+08:00",
+  "snapshots": {
+    "snapshot-1139": {
+      "files": 160,
+      "bytes": 14650854,
+      "entries": [
+        {
+          "path": "snapshot-1139/content-learning/question-map.json",
+          "bytes": 602048,
+          "sha256": "e71892425f7fd316d1e6a6a6789a7e5be8379892b56d147bf44f1dcedae40895"
+        },
+        {
+          "path": "snapshot-1139/content-learning/types.json",
+          "bytes": 141159,
+          "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/build.mjs",
+          "bytes": 55110,
+          "sha256": "d67465f74572326743211925cd1847826c943969ac0580646e10555ee73469c0"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/data/学习吸收层.json",
+          "bytes": 3334267,
+          "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/data/数据互通索引.json",
+          "bytes": 1504122,
+          "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/data/考标对齐审计.json",
+          "bytes": 52144,
+          "sha256": "baae24897d4fcf2b7c14b3d5d5cd0b0dd69b7b880c3f255a1eb68cfe925bbcef"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/data/职责边界-v1.json",
+          "bytes": 3532,
+          "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/lookup.mjs",
+          "bytes": 4969,
+          "sha256": "c31732c6fa8dff527ca794e9496b88568014b507ef0de3e13d03e6fdbabc9774"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/README.md",
+          "bytes": 11809,
+          "sha256": "0a7e4531a67fd1d11a30b40340bf7910957e12769767d136d96b4d9c9f6038c0"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/reports/build-report.json",
+          "bytes": 9057,
+          "sha256": "380fd73dc3619b244c74b6bb8851a95e4e0f00d1dc75a46030c7483a5bba32cc"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/reports/verify-report.json",
+          "bytes": 8122,
+          "sha256": "a15153615df5637408d0366c9346db4b75d35190a487227b1164df2a48ea0799"
+        },
+        {
+          "path": "snapshot-1139/互通/v1/verify.mjs",
+          "bytes": 19959,
+          "sha256": "7346b8d0bc5f6a8f318885f5268f09abed6d23813071eb50fe4d05a0233b2005"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/adapters/evidence-resolver.mjs",
+          "bytes": 5147,
+          "sha256": "87b430032042da951b0a90803720675bb22662d84d0f97b2f95e4e89f469ea6e"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/adapters/exam-resolver.mjs",
+          "bytes": 2437,
+          "sha256": "a124bae76ffb4337b0adb4aa5dddca0c4925894d7f5bc875073ebe80e1fe1511"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/adapters/relearn-resolver.mjs",
+          "bytes": 3950,
+          "sha256": "20d96a3e6cdc068184ec19035b0f1e1602be72d970fbd3a46ccd296a961090a4"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/build.mjs",
+          "bytes": 23988,
+          "sha256": "48fc034c6b1a58b9cd63b1a84f41319888ae152eb7cc89069669610254672824"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p200-p201/build-channel.mjs",
+          "bytes": 65675,
+          "sha256": "5c92f490be4177d604192186e63763d1407f4e2d73e92fcfca0f486c9450419f"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p200-p201/channel.json",
+          "bytes": 69616,
+          "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p200-p201/README.md",
+          "bytes": 5896,
+          "sha256": "2db68633b34854492d5cbcf975c0051f42b607abcac98cd9f511797dad45520b"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p203-evidence/build-channel.mjs",
+          "bytes": 55257,
+          "sha256": "3fbe684041b9e0d1506a87c0c136d190c5508e058e489724794fcc184cbedb93"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p203-evidence/channel.json",
+          "bytes": 52902,
+          "sha256": "259549afb40295f2353c5dd233b2814011a8cb81fca73bc24f87898fd90afb0b"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p203-evidence/README.md",
+          "bytes": 5012,
+          "sha256": "ab853c1d7b564264caa993ffa520723c8462c91d8d4106f587fc706cd22c31d2"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p204-relearn/build-channel.mjs",
+          "bytes": 45097,
+          "sha256": "ce0f6b2edea3c455a926c4a53338dc747a093eec33954add4cb640ee4ea06f0d"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p204-relearn/channel.json",
+          "bytes": 52003,
+          "sha256": "650de99c88acdddaa97caec6ca8fc121e609fe9620c6d3aa6984e4efbadb4b0d"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p204-relearn/README.md",
+          "bytes": 6410,
+          "sha256": "7d13d1e7d458dc884e850303aeb75224df9ccb139150c9111f5e1dc37d45b31b"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p206-p401/build-channel.mjs",
+          "bytes": 30055,
+          "sha256": "c11294571ae0127eaa8c669cbafae36fb7b5b8fb207fd13d69368668c62c45b0"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p206-p401/channel.json",
+          "bytes": 775345,
+          "sha256": "7112a393ffcb4308d407924378846a62eb1231ac4d73f1da9dd20e2c0af456f6"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/p206-p401/README.md",
+          "bytes": 6881,
+          "sha256": "56151f0a507325006e14804f2f623881cfb6fa4120588f8b5b7b74e4dd3d7d29"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/_基线-pins.json",
+          "bytes": 7797,
+          "sha256": "cfab90daa694c2f9d493c5528a6193b800cb8be4b522fd092e0789b13df17625"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/channels/_通道输出规范.md",
+          "bytes": 4577,
+          "sha256": "97238a5581b2da138dcd60950c0ca2f9c5bc618f640af99d5d31384d87542d24"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/data/互通扩展索引-v2.json",
+          "bytes": 457803,
+          "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/data/回炉接口桥-v2.json",
+          "bytes": 207626,
+          "sha256": "9b32c6198e97940d271de98225ff6eebfc855d732d1d4c9272b1a0bff4b3114a"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/data/接口契约-v2.json",
+          "bytes": 47599,
+          "sha256": "5a4817885552e07c731e1f70ddb86ae87bfd957f1fba3426d194ed91d2bcec1d"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/data/提案-其他项目-v2.json",
+          "bytes": 26901,
+          "sha256": "69181eb6ee2e75adaeda8ecfc271687da8a28111b5abb47559d6addc999256a4"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/data/考法接口桥-v2.json",
+          "bytes": 776040,
+          "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/data/证据接口桥-v2.json",
+          "bytes": 158464,
+          "sha256": "2342d1a5de20a4feae1ccf59b12ef1aaf4b3e8a13220269ab26db24898a72afe"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/evidence/build.log",
+          "bytes": 744,
+          "sha256": "8b888dd649a4fcea3a26a9cf04a385fd35dec61790d2747288b169a46dfaad80"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/evidence/cli.log",
+          "bytes": 69183,
+          "sha256": "732b0b8d24ecb95e583816fd072357092d881fdb95d4980d174dd9962ffd820c"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/evidence/samples.log",
+          "bytes": 389,
+          "sha256": "1e937d78bba19db3a443fafdda8440fc2e911c569c75e68140ff96b6b68062a8"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/evidence/verify.log",
+          "bytes": 40,
+          "sha256": "c597d4e430bc5b98f5d0c345987f7c42e66e9df98542b9fdf2e0c0898a8dd7fe"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/lookup-v2.mjs",
+          "bytes": 3532,
+          "sha256": "50af34028390a555101240d7da8e62933bb8851d15abd154a6086263cd847bca"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/make-samples.mjs",
+          "bytes": 4760,
+          "sha256": "e9fa3c48e622e3c1d99884a4bcb87789470e550344eeae4b3e8b0891258c5769"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/README.md",
+          "bytes": 5758,
+          "sha256": "9b016eae660710837885e1c8d1247c60a132820d3b7a9cecf9a8d289e8a69e00"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/reports/build-report.json",
+          "bytes": 3637,
+          "sha256": "5f8adc8c7f221611f73f9df81839a8c7be778415b2bc8e7f5ee75b955f33ec63"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/reports/verify-report.json",
+          "bytes": 10966,
+          "sha256": "070dc29beed6436a39e12620a37e8476d60d1dbe78f4fbd941c4c112a61259f0"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/quiz_attempt-self.fixture.json",
+          "bytes": 444,
+          "sha256": "9fe6fdf89c1d12a6a9f9567b74a7d044750f653b442b19e47b54331c90690844"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/quiz_attempt.fixture.json",
+          "bytes": 541,
+          "sha256": "94d8c1866f6c4f1ec3a3632f34ca89e7d5cb1a1f0325b4b9c5e586cd7f9a7ced"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/relearn-task.fixture.json",
+          "bytes": 1429,
+          "sha256": "817ca5e1e0af931f1921b41ac4953ec428f9ac472a882e6298536091fa778ab9"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/回炉解析-展开样例.fixture.json",
+          "bytes": 2580,
+          "sha256": "b0a882aec56531cd41b44a883b5f703db832e2104e0a965e03a3c76d6d86264c"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/回炉解析-样例.fixture.json",
+          "bytes": 2533,
+          "sha256": "dfd648f361e7e98cd0fa8491e670d234f8eb6532242c489d66d970753cedfd47"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/示例-考法-P206-EXAM-0267.json",
+          "bytes": 1443,
+          "sha256": "d968759de4c4bf649bfffbca426824f9f3610cda7c118576ca9cb3e1cb6d84f7"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/示例-题级-GK2026-SX-01-被关系阻塞.json",
+          "bytes": 2284,
+          "sha256": "409d0d8767492825c7167fe29464b9c78c7b1ab5dcaa3ac59cee55db1977025c"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/示例-题级-GK2026-SX-06.json",
+          "bytes": 2449,
+          "sha256": "b4d9df30c72a229068d31657f9d34fd9e8924ee46cef29510f76888a6ce670e7"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/证据解析-self样例.fixture.json",
+          "bytes": 170,
+          "sha256": "1d9330b641a936f16dd34ff72505d8c3083732e03c9570d1f14eb300944c7ff3"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/samples/证据解析-样例.fixture.json",
+          "bytes": 962,
+          "sha256": "2306553ee8570b30ac1adb0c055dd41750f697a92a2a5a7b77b83b2c6799f9c6"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/verify.mjs",
+          "bytes": 31783,
+          "sha256": "a45049488f508a907afa20bbc7f09f7c428b426ab4fb9244053c79ef87416052"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/口径-互通扩展-v2.md",
+          "bytes": 13912,
+          "sha256": "a4e944700b93de590898ced80c37c3d15f8a7217a6006c689f2cd9fcd7dc392e"
+        },
+        {
+          "path": "snapshot-1139/互通/v2/契约-跨项目互通-v2.md",
+          "bytes": 11354,
+          "sha256": "2d6b2c0172b986e970fa59b062e1fb1de115bf500835fafcf6fd00bc4af81c0c"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/adapters/unit-resolver.mjs",
+          "bytes": 2340,
+          "sha256": "55c1e1b61ca502c38d1d490a8f7ec930cb240724c2da222fdb8c856c5f0c9625"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/build.mjs",
+          "bytes": 35492,
+          "sha256": "fc2023481165bdf60ceea8edc93966d23e2dcde9880d347d557339a560da0b22"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p205-deeplink/build-channel.mjs",
+          "bytes": 38378,
+          "sha256": "a7b19fe867a87207a5da484b7a4644da71daab9044550408196ede7d65577aa2"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p205-deeplink/channel.json",
+          "bytes": 51354,
+          "sha256": "23bf9578b483e83dd185df2591c3d4463739e8e2e1cb49ba40494d076b438849"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p205-deeplink/README.md",
+          "bytes": 4503,
+          "sha256": "aaddcc82c35700e5a7a4af79723bd949d1b22d17deacf8f13e4c27a37d96a884"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p208-stage/build-channel.mjs",
+          "bytes": 44584,
+          "sha256": "43bc78c721c8ff9c1bdbd0ec6067940e3c351e96370f386d705ccb2db616fdbd"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p208-stage/channel.json",
+          "bytes": 58217,
+          "sha256": "2b21984b8e0a6ead3b487c986270fd439ec88e1b06673dd212b838c5914d83b5"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p208-stage/README.md",
+          "bytes": 4109,
+          "sha256": "cabc1e737abae94822ad4d5f320d16b330ef34426f2989be5270d458248c4d33"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p210-six-subject/build-channel.mjs",
+          "bytes": 34122,
+          "sha256": "a6bc2295a8df872a3dc545c554aae3de01ff457170b31e4652627582daa6b616"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p210-six-subject/channel.json",
+          "bytes": 45672,
+          "sha256": "efedf9c5ff82635c1e5d4be1789c1e6e6e8f2c515ff417e1658d5f06144a5840"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p210-six-subject/README.md",
+          "bytes": 8135,
+          "sha256": "1edc8ed14c869045630ea39454d4268b6bcfb142397456663bc07787880cccd6"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p300-tools-labs/build-channel.mjs",
+          "bytes": 56933,
+          "sha256": "723e38f40282bc71231bdc749e63f72cde2e71a9aae4db6f4b66fa717c345f24"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p300-tools-labs/channel.json",
+          "bytes": 116565,
+          "sha256": "d05eedf8a8c2be0838637215e7a19154434900ddd93761f1eae3676bc0c5cd2b"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/p300-tools-labs/README.md",
+          "bytes": 6200,
+          "sha256": "5d19524e58eb3e0b92668f7c3545dcd0f667bec5cfe2b67ee97c88b1584a6789"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/_make-pins-v3.mjs",
+          "bytes": 2953,
+          "sha256": "4728a306d7065b5c9e280e9ac446a1c55dc3f396bbea6d342f49eb142b67c815"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/_基线-pins-v3.json",
+          "bytes": 19719,
+          "sha256": "d5622085d2a7a669cc9f8280a8fee51a752b9494bfc7f5e905f1cf243ec2bac9"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/channels/_通道输出规范-v3.md",
+          "bytes": 6462,
+          "sha256": "5b4b4b93b7a0a3c22b24d77872a1758dc13f6624caf02ede0479f3264c2ff65e"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/data/互通扩展索引-v3.json",
+          "bytes": 126919,
+          "sha256": "9de24ef469d2fdc73cf91ba82dacb22b522c5aa9e473c25d7db1a282b3757a4c"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/data/六科运行桥-v3.json",
+          "bytes": 8073,
+          "sha256": "6362befcb21f669b2d995a5f999b8bf65c9b77aad8532266ef001f32d22291c9"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/data/工具实验桥-v3.json",
+          "bytes": 46001,
+          "sha256": "10e070a8f7d76380298d9ac06db94a7ad15e019cac876255f09a2f9b2bc9fe47"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/data/接口契约-v3.json",
+          "bytes": 4985,
+          "sha256": "41926db034d870b96f407a6b1e556c892af98edc5647f635c9f0241b5c6b14e6"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/data/提案-其他项目-v3.json",
+          "bytes": 28332,
+          "sha256": "5e29575d5cd611ec07ad0902b96031a6033754c44e0b1c70a2143836a541f1a5"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/data/深链接口桥-v3.json",
+          "bytes": 32553,
+          "sha256": "88e65073b0d1a75c9723fca4d8edb84958a617a4b635f7347c17788477c2f39e"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/data/阶段包接口桥-v3.json",
+          "bytes": 7662,
+          "sha256": "8ef9875cbce9c7643b4917231808c0bfdeca903e9426b71955a8a6051da9fbf9"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/evidence/build.log",
+          "bytes": 963,
+          "sha256": "19dad8ee5e1cde5bf07dec175237a90a76928eccd8982d45f3e4e3a768b256c2"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/evidence/cli.log",
+          "bytes": 42834,
+          "sha256": "ff2762fa3983aae9f65f6ceab4da597e072c6276caa935ff88c6f2bb99a8b079"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/evidence/samples.log",
+          "bytes": 254,
+          "sha256": "728d94cf8e6605d5814ea5f20fd7e29ad0d3ff538945e16e92203939e268b38f"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/evidence/verify.log",
+          "bytes": 37,
+          "sha256": "06d6cb9ddc10d6e52774fed0d0de52cc44d1adf6290f77c8e3427104411945bc"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/lookup-v3.mjs",
+          "bytes": 3444,
+          "sha256": "119b2e5b3012b3da8b3d1fd6e97e99f7620ed411d0a5b02a9d498db69f3493f2"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/make-samples.mjs",
+          "bytes": 2002,
+          "sha256": "2301adcabae62885c4ba2fadb3b56cf69325edcdfff55e93d9cd2f98b4f5064b"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/README.md",
+          "bytes": 7606,
+          "sha256": "22e3a3426c1d22dbfd0f51f8353d983143f22b2604c15cd49b62b3b45712606c"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/reports/build-report.json",
+          "bytes": 10133,
+          "sha256": "f90ac651318bdbc0fcde930b78c468d4506d68848081cbc11c6b6b240c5d54a8"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/reports/verify-report.json",
+          "bytes": 16949,
+          "sha256": "506127d575fa52dc3ff5c7341ffb869f840ae0900e0abd42c79653477d6d6e8b"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/fixture-unit-request.fixture.json",
+          "bytes": 3580,
+          "sha256": "69f344177ff8d582cd3559375fbcc10d7dfa5c634d96a006758c142b8f50cf35"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/question-GK2026-SX-01.json",
+          "bytes": 305,
+          "sha256": "626d7f34ca28cf21c757e70b67f3285c83d80580f351ee24c81dfb3c8452ced1"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/question-GK2026-SX-06.json",
+          "bytes": 1185,
+          "sha256": "e6214a13aa90ac1c10da0e369bd23db446feceb03a1b0a5e0b54e765bc136262"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/six-card-SX-4-4.json",
+          "bytes": 701,
+          "sha256": "d252d39d02976a13aaa783240076ef0b50656db78504048764d013a7295b256e"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/stage-pack-scope.json",
+          "bytes": 2140,
+          "sha256": "f3d70ecd356948cb20f86a81d2f35861fa617c8a0801e4b16097f703851a647d"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/target-lab-HX-LAB-1.2.json",
+          "bytes": 615,
+          "sha256": "7d5ed43e040d8f3713cde61dc87aff3d57c2ec1cbb08d19c14577dc78f42be8e"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/unit-SX-4-2.json",
+          "bytes": 1618,
+          "sha256": "e019ee0023bcdd2f7f983de7f8b0f881953bbe7bdbc814a044f5a34a53635462"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/unit-SX-4-4.json",
+          "bytes": 3144,
+          "sha256": "0c0c6765799108a833e70227044c602dd0bc658f2ff6465c0ec5efa4bbb892a0"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/samples/unit-WL-3-4.json",
+          "bytes": 4221,
+          "sha256": "10231418f6a8b6421565e428d2eb7aef8b74b8cf5fd365932eab664786d97a8b"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/verify.mjs",
+          "bytes": 26395,
+          "sha256": "81242240d35fe9d82957d18e66a8cdfe3887a604d03d9f8d174fd1ebf7d55fd5"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/口径-互通扩展-v3.md",
+          "bytes": 12769,
+          "sha256": "026de51c51a75b6d78af2acf9edc0679cca440e461f4cd3f4292a52ffe9f2318"
+        },
+        {
+          "path": "snapshot-1139/互通/v3/契约-跨项目互通-v3.md",
+          "bytes": 14980,
+          "sha256": "e0f159e1dbe987b96b3e7843c6c36edb001b19a6445d99c5c9291ac0cc96cf1c"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/adapters/unified-resolver.mjs",
+          "bytes": 2884,
+          "sha256": "93547a894e8e1a49ce617558b7f86ac45d6b14035a7d7723b4b5e55b87d569fe"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/build.mjs",
+          "bytes": 28169,
+          "sha256": "64b0ad68023f532abb6522a8e902073dc767b459f6b8b15e2fc5eb3685dcdb83"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/content-resource/build-channel.mjs",
+          "bytes": 29453,
+          "sha256": "2be90d399bf4f9c81233d5a70c4f4f1b06df90925ca4fb788dcaaad6be4546ce"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/content-resource/channel.json",
+          "bytes": 658767,
+          "sha256": "18d5a6a55831df3d2dbe5a2c8b59f455264f749b1884021a85c2a2d9f67edb47"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/content-resource/README.md",
+          "bytes": 3582,
+          "sha256": "d3dfbb75dccabd8cf50ddab975bd87971e068a5183066de07257462429a9620f"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/proposal-adoption/build-channel.mjs",
+          "bytes": 46588,
+          "sha256": "7fa8b69f6e3386a59b8ba922f1f3a94a10b39579863858d2efb973dd1144d485"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/proposal-adoption/channel.json",
+          "bytes": 140754,
+          "sha256": "3ba1d2e24bb6156bd1e79cd86068eb80b839d0a62da4d677fc6313821f3fcc46"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/proposal-adoption/README.md",
+          "bytes": 4116,
+          "sha256": "1cb9939e30c14a628b12ee0f6ab37202c19ea3d882f7fb4988e560d69f3d6355"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/_make-pins-v4.mjs",
+          "bytes": 3095,
+          "sha256": "523665c076725e062b543a562479f946904a08d7ec10493a5f4f566f85f22b61"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/_基线-pins-v4.json",
+          "bytes": 34728,
+          "sha256": "2a8aaf92a1889f2646b19bc5064cb3638b74a75444a11bd190a09a2d171eb85f"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/channels/_通道输出规范-v4.md",
+          "bytes": 3965,
+          "sha256": "4b0b2ad09fefed5e32899ef53f099fdeb384e80c428bc80966ab30f2691b767f"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/data/接口契约-v4.json",
+          "bytes": 5702,
+          "sha256": "a6d6c7cc20b479bd854775613b9961938fc14a8b9c2f4efbeae29a97b2d37e73"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/data/提案-其他项目-v4.json",
+          "bytes": 9179,
+          "sha256": "5f10748a6b862ed93a083930a6868563edaa120acbca06d26127ed9436a6b8c5"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/data/提案采纳账-v4.json",
+          "bytes": 117286,
+          "sha256": "7bd5eab44b7ce4bfc6138a450d970bf089f4606d6f22595ee2ff044e5d42d23c"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/data/统一查询索引-v4.json",
+          "bytes": 3403101,
+          "sha256": "455ce1aa32ba6c95e93f449ac6b977682aba5d1e800a5cec56b7f20f8517797d"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/data/采用草案索引-v4.json",
+          "bytes": 13935,
+          "sha256": "06527542831c14e1f21e0a2f6efef1aa6fc120a5fe245d698e33994ec66cfdf2"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p201-todayplan-questionids/check.mjs",
+          "bytes": 12310,
+          "sha256": "adb0801c58027702fb4ff58a1e438cfc8da433d9e7f376934b365fd37ed4bf03"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p201-todayplan-questionids/draft.json",
+          "bytes": 19383,
+          "sha256": "75858769268de07b8cd8e807ee455625f91ef86e8818c10a8bb3d103a999fa20"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p201-todayplan-questionids/README.md",
+          "bytes": 6567,
+          "sha256": "a6d32ec2c9c99dd26846aa32b0a7ab690322a612f2394096cff3759981485282"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p208-stage-question-pointer/check.mjs",
+          "bytes": 14948,
+          "sha256": "9b784bc872eea55e26abd78c2af242eea3284f71b1aec7d47bde4ce6e3f9cb60"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p208-stage-question-pointer/draft.json",
+          "bytes": 17041,
+          "sha256": "bafabb6f0a11babad9785d03f06d29fcb405b0da04b9bff350741f6f51db970b"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p208-stage-question-pointer/README.md",
+          "bytes": 3691,
+          "sha256": "c8a04c87640ce58c8ea6583424799e88902b9ddc779a7f2665f41ae2cb4d2498"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p210-six-card-hooks/check.mjs",
+          "bytes": 17930,
+          "sha256": "3a673e2550b8ed5f2991d45c08d341f69212c18d809cdca9058740ffded669f7"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p210-six-card-hooks/draft.json",
+          "bytes": 33919,
+          "sha256": "19b7afbfa2f9aa65859f6b5296a92f623fbeadffa4231b51a69daf4b579a942c"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p210-six-card-hooks/README.md",
+          "bytes": 4171,
+          "sha256": "dcd6aba308e8c316df2e6fa253d3abaeca1d695b67960a2377439d792bf691b0"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p300-param-direct/check.mjs",
+          "bytes": 13457,
+          "sha256": "ca5825aed98d596b2cc43994d8b40eda99537f216d74a67b80a8376fab53b3b9"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p300-param-direct/draft.json",
+          "bytes": 33883,
+          "sha256": "619170d715b101378fc46b746f601b49c8716a6fb549d32317e8a7c9251e3cd8"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p300-param-direct/README.md",
+          "bytes": 5008,
+          "sha256": "a78fe891402d934f6c3a92ccb54181a9b0b7333e2f0c16c219fb6929c7159b6f"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p401-question-knowledge/check.mjs",
+          "bytes": 16247,
+          "sha256": "c73631968a59eaca0ec1e5010201d812cddd08d592f29ecdbd9d48b7f74f19e6"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p401-question-knowledge/draft.json",
+          "bytes": 17240,
+          "sha256": "01859a7fad44f938f765fe2c069de9271fe9a64c8f5bc6a276ad2efbb0d1ed2d"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/p401-question-knowledge/README.md",
+          "bytes": 6418,
+          "sha256": "7711b4245ea64c8e6383729b44b3cee4a3f5ca2168baa2151cd4747d78d92df7"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/drafts/_采用草案规范-v4.md",
+          "bytes": 3736,
+          "sha256": "64da41e434e9a00b02670db06b032f2e50f7678c1e52dc02baee6213489ca7f7"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/evidence/build.log",
+          "bytes": 625,
+          "sha256": "42c6e5300da2d525ac1f560df38ca92caceb65d1f96ac4dfaeb8d797beb45cd0"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/evidence/cli.log",
+          "bytes": 2351,
+          "sha256": "811cd7413af74fa0a66b4fdaa0fcbb01199f2007a32941ec47257b2f7a45b562"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/evidence/samples.log",
+          "bytes": 255,
+          "sha256": "bf24cae979c60329bfb28adbf32a760a1855106a8ffe8dfbeae45c82745d5f9a"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/evidence/verify.log",
+          "bytes": 438,
+          "sha256": "d841af6fa441dfc7e03877f6fca798c16c790b4be58f20ce904fd34b1e0685c3"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/lib/interop-v4.mjs",
+          "bytes": 4903,
+          "sha256": "98df40a4a67d745d9b742fc4cfc848b67af6e6cdc38e19cc8119c2a47fb63094"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/lookup-v4.mjs",
+          "bytes": 4089,
+          "sha256": "227ca09dfd630052c70bebfeab2257cb2f6db3772880a7c6327f0d8a5f4e13ff"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/make-samples.mjs",
+          "bytes": 2770,
+          "sha256": "d8b1f74a23063bb02290724cc2289602c7e1bb4dedab73362c1e846645e7f271"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/README.md",
+          "bytes": 5174,
+          "sha256": "64baaa22b7002e94e4dfcc1dd0422d9ab2232e25e24a2f95531606bca2a6e854"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/reports/build-report.json",
+          "bytes": 6430,
+          "sha256": "3315e95cb250da308dadf6e41071439fe9b67b5451c1fd692afe2557741c6cd0"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/reports/verify-report.json",
+          "bytes": 17673,
+          "sha256": "686ceaf4ed3d93d1add988e4ba04b96916f399b88a3ef524bf1050611c91009e"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/reports/_probe-resource.mjs",
+          "bytes": 2316,
+          "sha256": "22f394dde80f9b311228ded0ce4daa4e69e14add090cf361e7d3b90e983b5561"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/reports/_probe-resource.txt",
+          "bytes": 26009,
+          "sha256": "f9a20cee366d2a33d095ea6df965dc45ac45efa61fdc0d72e748539289a4583e"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/reports/_probe-resource2.mjs",
+          "bytes": 2610,
+          "sha256": "b30a3de90ec4b2eb6d12c95fb6dd60d675fb38379a7a0eb236cdce33a101bfab"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/adoption-summary.json",
+          "bytes": 5282,
+          "sha256": "797f3d8843af7284ab25d2871419fe734168426bdb772ca2daf227867300d569"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/drafts-state.json",
+          "bytes": 2655,
+          "sha256": "b4a12e40de5e760044fb701aa1e835548cca84b0a747e6910f5e36a36835bb96"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/fixture-unified-request.fixture.json",
+          "bytes": 1008,
+          "sha256": "621d5715ca8887fe7001034de4363cd465c22a273f5d76f46766b1faffa08fdd"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/knowledge-SX-GN-030.json",
+          "bytes": 2053,
+          "sha256": "e18b1bfc69602ba94d3fcffe017b2e5185887beb01b3de29b469632ba9d6298f"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/model-MD-SX-01.json",
+          "bytes": 1289,
+          "sha256": "b67e256a910de9027e1dfd633291d22b14e6b12165c411f0e81c0d8ae05b921d"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/question-GK2026-SX-01.json",
+          "bytes": 6010,
+          "sha256": "bb8da9b1d280a1ccd397c03c2af2ff13efff7623cf5362d61fd3d6a3560af4c0"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/question-GK2026-SX-06.json",
+          "bytes": 6999,
+          "sha256": "6fb9a9231db0288fe41a4bf0fce1ec1b2824bbb14f6b07007b396d9ac012d333"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/unit-SX-4-2.json",
+          "bytes": 1432,
+          "sha256": "a435b2ef450c07050d71b144c8f7c6ce93ed8fcab70630463b5ad0d97b9caa37"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/samples/unit-SX-4-4.json",
+          "bytes": 5920,
+          "sha256": "ad6ef0aaa02dc4dfe70c8f254b02ced917dff24e7e6b6bd59ea2e6c0d2f8f46f"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/verify.mjs",
+          "bytes": 32770,
+          "sha256": "cc046c91842fdc0ee1176732d3ee40e9fc9fecbe3312c5b7362221286119ff06"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/口径-互通扩展-v4.md",
+          "bytes": 11543,
+          "sha256": "079e859da3b47bdaafad6adba226076e6f9aac25ab1b4e3ec6b2f7efad0a039f"
+        },
+        {
+          "path": "snapshot-1139/互通/v4/契约-跨项目互通-v4.md",
+          "bytes": 11190,
+          "sha256": "bf9431e3522d87e98d84d579584f1bafa87bc86aafb6935b5b9aa48bb0846d27"
+        }
+      ]
+    },
+    "snapshot-1144": {
+      "files": 160,
+      "bytes": 14661383,
+      "entries": [
+        {
+          "path": "snapshot-1144/content-learning/question-map.json",
+          "bytes": 602048,
+          "sha256": "e71892425f7fd316d1e6a6a6789a7e5be8379892b56d147bf44f1dcedae40895"
+        },
+        {
+          "path": "snapshot-1144/content-learning/types.json",
+          "bytes": 141159,
+          "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/build.mjs",
+          "bytes": 55110,
+          "sha256": "d67465f74572326743211925cd1847826c943969ac0580646e10555ee73469c0"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/data/学习吸收层.json",
+          "bytes": 3334267,
+          "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/data/数据互通索引.json",
+          "bytes": 1504122,
+          "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/data/考标对齐审计.json",
+          "bytes": 52144,
+          "sha256": "baae24897d4fcf2b7c14b3d5d5cd0b0dd69b7b880c3f255a1eb68cfe925bbcef"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/data/职责边界-v1.json",
+          "bytes": 3532,
+          "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/lookup.mjs",
+          "bytes": 4969,
+          "sha256": "c31732c6fa8dff527ca794e9496b88568014b507ef0de3e13d03e6fdbabc9774"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/README.md",
+          "bytes": 11809,
+          "sha256": "0a7e4531a67fd1d11a30b40340bf7910957e12769767d136d96b4d9c9f6038c0"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/reports/build-report.json",
+          "bytes": 9057,
+          "sha256": "380fd73dc3619b244c74b6bb8851a95e4e0f00d1dc75a46030c7483a5bba32cc"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/reports/verify-report.json",
+          "bytes": 8122,
+          "sha256": "a15153615df5637408d0366c9346db4b75d35190a487227b1164df2a48ea0799"
+        },
+        {
+          "path": "snapshot-1144/互通/v1/verify.mjs",
+          "bytes": 19959,
+          "sha256": "7346b8d0bc5f6a8f318885f5268f09abed6d23813071eb50fe4d05a0233b2005"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/adapters/evidence-resolver.mjs",
+          "bytes": 5147,
+          "sha256": "87b430032042da951b0a90803720675bb22662d84d0f97b2f95e4e89f469ea6e"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/adapters/exam-resolver.mjs",
+          "bytes": 2437,
+          "sha256": "a124bae76ffb4337b0adb4aa5dddca0c4925894d7f5bc875073ebe80e1fe1511"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/adapters/relearn-resolver.mjs",
+          "bytes": 3950,
+          "sha256": "20d96a3e6cdc068184ec19035b0f1e1602be72d970fbd3a46ccd296a961090a4"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/build.mjs",
+          "bytes": 23988,
+          "sha256": "48fc034c6b1a58b9cd63b1a84f41319888ae152eb7cc89069669610254672824"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p200-p201/build-channel.mjs",
+          "bytes": 65675,
+          "sha256": "5c92f490be4177d604192186e63763d1407f4e2d73e92fcfca0f486c9450419f"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p200-p201/channel.json",
+          "bytes": 69616,
+          "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p200-p201/README.md",
+          "bytes": 5896,
+          "sha256": "2db68633b34854492d5cbcf975c0051f42b607abcac98cd9f511797dad45520b"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p203-evidence/build-channel.mjs",
+          "bytes": 55257,
+          "sha256": "3fbe684041b9e0d1506a87c0c136d190c5508e058e489724794fcc184cbedb93"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p203-evidence/channel.json",
+          "bytes": 52902,
+          "sha256": "259549afb40295f2353c5dd233b2814011a8cb81fca73bc24f87898fd90afb0b"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p203-evidence/README.md",
+          "bytes": 5012,
+          "sha256": "ab853c1d7b564264caa993ffa520723c8462c91d8d4106f587fc706cd22c31d2"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p204-relearn/build-channel.mjs",
+          "bytes": 45097,
+          "sha256": "ce0f6b2edea3c455a926c4a53338dc747a093eec33954add4cb640ee4ea06f0d"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p204-relearn/channel.json",
+          "bytes": 52003,
+          "sha256": "650de99c88acdddaa97caec6ca8fc121e609fe9620c6d3aa6984e4efbadb4b0d"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p204-relearn/README.md",
+          "bytes": 6410,
+          "sha256": "7d13d1e7d458dc884e850303aeb75224df9ccb139150c9111f5e1dc37d45b31b"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p206-p401/build-channel.mjs",
+          "bytes": 30055,
+          "sha256": "c11294571ae0127eaa8c669cbafae36fb7b5b8fb207fd13d69368668c62c45b0"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p206-p401/channel.json",
+          "bytes": 775345,
+          "sha256": "7112a393ffcb4308d407924378846a62eb1231ac4d73f1da9dd20e2c0af456f6"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/p206-p401/README.md",
+          "bytes": 6881,
+          "sha256": "56151f0a507325006e14804f2f623881cfb6fa4120588f8b5b7b74e4dd3d7d29"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/_基线-pins.json",
+          "bytes": 7797,
+          "sha256": "cfab90daa694c2f9d493c5528a6193b800cb8be4b522fd092e0789b13df17625"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/channels/_通道输出规范.md",
+          "bytes": 4577,
+          "sha256": "97238a5581b2da138dcd60950c0ca2f9c5bc618f640af99d5d31384d87542d24"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/data/互通扩展索引-v2.json",
+          "bytes": 457803,
+          "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/data/回炉接口桥-v2.json",
+          "bytes": 207626,
+          "sha256": "9b32c6198e97940d271de98225ff6eebfc855d732d1d4c9272b1a0bff4b3114a"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/data/接口契约-v2.json",
+          "bytes": 47599,
+          "sha256": "5a4817885552e07c731e1f70ddb86ae87bfd957f1fba3426d194ed91d2bcec1d"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/data/提案-其他项目-v2.json",
+          "bytes": 26901,
+          "sha256": "69181eb6ee2e75adaeda8ecfc271687da8a28111b5abb47559d6addc999256a4"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/data/考法接口桥-v2.json",
+          "bytes": 776040,
+          "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/data/证据接口桥-v2.json",
+          "bytes": 158464,
+          "sha256": "2342d1a5de20a4feae1ccf59b12ef1aaf4b3e8a13220269ab26db24898a72afe"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/evidence/build.log",
+          "bytes": 744,
+          "sha256": "8b888dd649a4fcea3a26a9cf04a385fd35dec61790d2747288b169a46dfaad80"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/evidence/cli.log",
+          "bytes": 69183,
+          "sha256": "732b0b8d24ecb95e583816fd072357092d881fdb95d4980d174dd9962ffd820c"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/evidence/samples.log",
+          "bytes": 389,
+          "sha256": "1e937d78bba19db3a443fafdda8440fc2e911c569c75e68140ff96b6b68062a8"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/evidence/verify.log",
+          "bytes": 40,
+          "sha256": "c597d4e430bc5b98f5d0c345987f7c42e66e9df98542b9fdf2e0c0898a8dd7fe"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/lookup-v2.mjs",
+          "bytes": 3532,
+          "sha256": "50af34028390a555101240d7da8e62933bb8851d15abd154a6086263cd847bca"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/make-samples.mjs",
+          "bytes": 4760,
+          "sha256": "e9fa3c48e622e3c1d99884a4bcb87789470e550344eeae4b3e8b0891258c5769"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/README.md",
+          "bytes": 5758,
+          "sha256": "9b016eae660710837885e1c8d1247c60a132820d3b7a9cecf9a8d289e8a69e00"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/reports/build-report.json",
+          "bytes": 3637,
+          "sha256": "5f8adc8c7f221611f73f9df81839a8c7be778415b2bc8e7f5ee75b955f33ec63"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/reports/verify-report.json",
+          "bytes": 10966,
+          "sha256": "070dc29beed6436a39e12620a37e8476d60d1dbe78f4fbd941c4c112a61259f0"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/quiz_attempt-self.fixture.json",
+          "bytes": 444,
+          "sha256": "9fe6fdf89c1d12a6a9f9567b74a7d044750f653b442b19e47b54331c90690844"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/quiz_attempt.fixture.json",
+          "bytes": 541,
+          "sha256": "94d8c1866f6c4f1ec3a3632f34ca89e7d5cb1a1f0325b4b9c5e586cd7f9a7ced"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/relearn-task.fixture.json",
+          "bytes": 1429,
+          "sha256": "817ca5e1e0af931f1921b41ac4953ec428f9ac472a882e6298536091fa778ab9"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/回炉解析-展开样例.fixture.json",
+          "bytes": 2580,
+          "sha256": "b0a882aec56531cd41b44a883b5f703db832e2104e0a965e03a3c76d6d86264c"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/回炉解析-样例.fixture.json",
+          "bytes": 2533,
+          "sha256": "dfd648f361e7e98cd0fa8491e670d234f8eb6532242c489d66d970753cedfd47"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/示例-考法-P206-EXAM-0267.json",
+          "bytes": 1443,
+          "sha256": "d968759de4c4bf649bfffbca426824f9f3610cda7c118576ca9cb3e1cb6d84f7"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/示例-题级-GK2026-SX-01-被关系阻塞.json",
+          "bytes": 2284,
+          "sha256": "409d0d8767492825c7167fe29464b9c78c7b1ab5dcaa3ac59cee55db1977025c"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/示例-题级-GK2026-SX-06.json",
+          "bytes": 2449,
+          "sha256": "b4d9df30c72a229068d31657f9d34fd9e8924ee46cef29510f76888a6ce670e7"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/证据解析-self样例.fixture.json",
+          "bytes": 170,
+          "sha256": "1d9330b641a936f16dd34ff72505d8c3083732e03c9570d1f14eb300944c7ff3"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/samples/证据解析-样例.fixture.json",
+          "bytes": 962,
+          "sha256": "2306553ee8570b30ac1adb0c055dd41750f697a92a2a5a7b77b83b2c6799f9c6"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/verify.mjs",
+          "bytes": 31783,
+          "sha256": "a45049488f508a907afa20bbc7f09f7c428b426ab4fb9244053c79ef87416052"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/口径-互通扩展-v2.md",
+          "bytes": 13912,
+          "sha256": "a4e944700b93de590898ced80c37c3d15f8a7217a6006c689f2cd9fcd7dc392e"
+        },
+        {
+          "path": "snapshot-1144/互通/v2/契约-跨项目互通-v2.md",
+          "bytes": 11354,
+          "sha256": "2d6b2c0172b986e970fa59b062e1fb1de115bf500835fafcf6fd00bc4af81c0c"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/adapters/unit-resolver.mjs",
+          "bytes": 2340,
+          "sha256": "55c1e1b61ca502c38d1d490a8f7ec930cb240724c2da222fdb8c856c5f0c9625"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/build.mjs",
+          "bytes": 35492,
+          "sha256": "fc2023481165bdf60ceea8edc93966d23e2dcde9880d347d557339a560da0b22"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p205-deeplink/build-channel.mjs",
+          "bytes": 38378,
+          "sha256": "a7b19fe867a87207a5da484b7a4644da71daab9044550408196ede7d65577aa2"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p205-deeplink/channel.json",
+          "bytes": 51354,
+          "sha256": "23bf9578b483e83dd185df2591c3d4463739e8e2e1cb49ba40494d076b438849"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p205-deeplink/README.md",
+          "bytes": 4503,
+          "sha256": "aaddcc82c35700e5a7a4af79723bd949d1b22d17deacf8f13e4c27a37d96a884"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p208-stage/build-channel.mjs",
+          "bytes": 44584,
+          "sha256": "43bc78c721c8ff9c1bdbd0ec6067940e3c351e96370f386d705ccb2db616fdbd"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p208-stage/channel.json",
+          "bytes": 58217,
+          "sha256": "2b21984b8e0a6ead3b487c986270fd439ec88e1b06673dd212b838c5914d83b5"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p208-stage/README.md",
+          "bytes": 4109,
+          "sha256": "cabc1e737abae94822ad4d5f320d16b330ef34426f2989be5270d458248c4d33"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p210-six-subject/build-channel.mjs",
+          "bytes": 34122,
+          "sha256": "a6bc2295a8df872a3dc545c554aae3de01ff457170b31e4652627582daa6b616"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p210-six-subject/channel.json",
+          "bytes": 45672,
+          "sha256": "efedf9c5ff82635c1e5d4be1789c1e6e6e8f2c515ff417e1658d5f06144a5840"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p210-six-subject/README.md",
+          "bytes": 8135,
+          "sha256": "1edc8ed14c869045630ea39454d4268b6bcfb142397456663bc07787880cccd6"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p300-tools-labs/build-channel.mjs",
+          "bytes": 56933,
+          "sha256": "723e38f40282bc71231bdc749e63f72cde2e71a9aae4db6f4b66fa717c345f24"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p300-tools-labs/channel.json",
+          "bytes": 116565,
+          "sha256": "d05eedf8a8c2be0838637215e7a19154434900ddd93761f1eae3676bc0c5cd2b"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/p300-tools-labs/README.md",
+          "bytes": 6200,
+          "sha256": "5d19524e58eb3e0b92668f7c3545dcd0f667bec5cfe2b67ee97c88b1584a6789"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/_make-pins-v3.mjs",
+          "bytes": 2953,
+          "sha256": "4728a306d7065b5c9e280e9ac446a1c55dc3f396bbea6d342f49eb142b67c815"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/_基线-pins-v3.json",
+          "bytes": 19719,
+          "sha256": "d5622085d2a7a669cc9f8280a8fee51a752b9494bfc7f5e905f1cf243ec2bac9"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/channels/_通道输出规范-v3.md",
+          "bytes": 6462,
+          "sha256": "5b4b4b93b7a0a3c22b24d77872a1758dc13f6624caf02ede0479f3264c2ff65e"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/data/互通扩展索引-v3.json",
+          "bytes": 126919,
+          "sha256": "9de24ef469d2fdc73cf91ba82dacb22b522c5aa9e473c25d7db1a282b3757a4c"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/data/六科运行桥-v3.json",
+          "bytes": 8073,
+          "sha256": "6362befcb21f669b2d995a5f999b8bf65c9b77aad8532266ef001f32d22291c9"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/data/工具实验桥-v3.json",
+          "bytes": 46001,
+          "sha256": "10e070a8f7d76380298d9ac06db94a7ad15e019cac876255f09a2f9b2bc9fe47"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/data/接口契约-v3.json",
+          "bytes": 4985,
+          "sha256": "41926db034d870b96f407a6b1e556c892af98edc5647f635c9f0241b5c6b14e6"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/data/提案-其他项目-v3.json",
+          "bytes": 28332,
+          "sha256": "5e29575d5cd611ec07ad0902b96031a6033754c44e0b1c70a2143836a541f1a5"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/data/深链接口桥-v3.json",
+          "bytes": 32553,
+          "sha256": "88e65073b0d1a75c9723fca4d8edb84958a617a4b635f7347c17788477c2f39e"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/data/阶段包接口桥-v3.json",
+          "bytes": 7662,
+          "sha256": "8ef9875cbce9c7643b4917231808c0bfdeca903e9426b71955a8a6051da9fbf9"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/evidence/build.log",
+          "bytes": 963,
+          "sha256": "19dad8ee5e1cde5bf07dec175237a90a76928eccd8982d45f3e4e3a768b256c2"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/evidence/cli.log",
+          "bytes": 42834,
+          "sha256": "ff2762fa3983aae9f65f6ceab4da597e072c6276caa935ff88c6f2bb99a8b079"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/evidence/samples.log",
+          "bytes": 254,
+          "sha256": "728d94cf8e6605d5814ea5f20fd7e29ad0d3ff538945e16e92203939e268b38f"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/evidence/verify.log",
+          "bytes": 37,
+          "sha256": "06d6cb9ddc10d6e52774fed0d0de52cc44d1adf6290f77c8e3427104411945bc"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/lookup-v3.mjs",
+          "bytes": 3444,
+          "sha256": "119b2e5b3012b3da8b3d1fd6e97e99f7620ed411d0a5b02a9d498db69f3493f2"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/make-samples.mjs",
+          "bytes": 2002,
+          "sha256": "2301adcabae62885c4ba2fadb3b56cf69325edcdfff55e93d9cd2f98b4f5064b"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/README.md",
+          "bytes": 7606,
+          "sha256": "22e3a3426c1d22dbfd0f51f8353d983143f22b2604c15cd49b62b3b45712606c"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/reports/build-report.json",
+          "bytes": 10133,
+          "sha256": "f90ac651318bdbc0fcde930b78c468d4506d68848081cbc11c6b6b240c5d54a8"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/reports/verify-report.json",
+          "bytes": 16949,
+          "sha256": "506127d575fa52dc3ff5c7341ffb869f840ae0900e0abd42c79653477d6d6e8b"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/fixture-unit-request.fixture.json",
+          "bytes": 3580,
+          "sha256": "69f344177ff8d582cd3559375fbcc10d7dfa5c634d96a006758c142b8f50cf35"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/question-GK2026-SX-01.json",
+          "bytes": 305,
+          "sha256": "626d7f34ca28cf21c757e70b67f3285c83d80580f351ee24c81dfb3c8452ced1"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/question-GK2026-SX-06.json",
+          "bytes": 1185,
+          "sha256": "e6214a13aa90ac1c10da0e369bd23db446feceb03a1b0a5e0b54e765bc136262"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/six-card-SX-4-4.json",
+          "bytes": 701,
+          "sha256": "d252d39d02976a13aaa783240076ef0b50656db78504048764d013a7295b256e"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/stage-pack-scope.json",
+          "bytes": 2140,
+          "sha256": "f3d70ecd356948cb20f86a81d2f35861fa617c8a0801e4b16097f703851a647d"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/target-lab-HX-LAB-1.2.json",
+          "bytes": 615,
+          "sha256": "7d5ed43e040d8f3713cde61dc87aff3d57c2ec1cbb08d19c14577dc78f42be8e"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/unit-SX-4-2.json",
+          "bytes": 1618,
+          "sha256": "e019ee0023bcdd2f7f983de7f8b0f881953bbe7bdbc814a044f5a34a53635462"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/unit-SX-4-4.json",
+          "bytes": 3144,
+          "sha256": "0c0c6765799108a833e70227044c602dd0bc658f2ff6465c0ec5efa4bbb892a0"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/samples/unit-WL-3-4.json",
+          "bytes": 4221,
+          "sha256": "10231418f6a8b6421565e428d2eb7aef8b74b8cf5fd365932eab664786d97a8b"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/verify.mjs",
+          "bytes": 26395,
+          "sha256": "81242240d35fe9d82957d18e66a8cdfe3887a604d03d9f8d174fd1ebf7d55fd5"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/口径-互通扩展-v3.md",
+          "bytes": 12769,
+          "sha256": "026de51c51a75b6d78af2acf9edc0679cca440e461f4cd3f4292a52ffe9f2318"
+        },
+        {
+          "path": "snapshot-1144/互通/v3/契约-跨项目互通-v3.md",
+          "bytes": 14980,
+          "sha256": "e0f159e1dbe987b96b3e7843c6c36edb001b19a6445d99c5c9291ac0cc96cf1c"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/adapters/unified-resolver.mjs",
+          "bytes": 2884,
+          "sha256": "93547a894e8e1a49ce617558b7f86ac45d6b14035a7d7723b4b5e55b87d569fe"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/build.mjs",
+          "bytes": 28169,
+          "sha256": "64b0ad68023f532abb6522a8e902073dc767b459f6b8b15e2fc5eb3685dcdb83"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/content-resource/build-channel.mjs",
+          "bytes": 29453,
+          "sha256": "2be90d399bf4f9c81233d5a70c4f4f1b06df90925ca4fb788dcaaad6be4546ce"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/content-resource/channel.json",
+          "bytes": 658767,
+          "sha256": "18d5a6a55831df3d2dbe5a2c8b59f455264f749b1884021a85c2a2d9f67edb47"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/content-resource/README.md",
+          "bytes": 3582,
+          "sha256": "d3dfbb75dccabd8cf50ddab975bd87971e068a5183066de07257462429a9620f"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/proposal-adoption/build-channel.mjs",
+          "bytes": 46588,
+          "sha256": "7fa8b69f6e3386a59b8ba922f1f3a94a10b39579863858d2efb973dd1144d485"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/proposal-adoption/channel.json",
+          "bytes": 140754,
+          "sha256": "3ba1d2e24bb6156bd1e79cd86068eb80b839d0a62da4d677fc6313821f3fcc46"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/proposal-adoption/README.md",
+          "bytes": 4116,
+          "sha256": "1cb9939e30c14a628b12ee0f6ab37202c19ea3d882f7fb4988e560d69f3d6355"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/_make-pins-v4.mjs",
+          "bytes": 3095,
+          "sha256": "523665c076725e062b543a562479f946904a08d7ec10493a5f4f566f85f22b61"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/_基线-pins-v4.json",
+          "bytes": 34728,
+          "sha256": "2a8aaf92a1889f2646b19bc5064cb3638b74a75444a11bd190a09a2d171eb85f"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/channels/_通道输出规范-v4.md",
+          "bytes": 5243,
+          "sha256": "1ce07234003ec85db2ff5a15a5eee32469bebcdf355a8bfc398d9f41a4d5f8c8"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/data/接口契约-v4.json",
+          "bytes": 5702,
+          "sha256": "a6d6c7cc20b479bd854775613b9961938fc14a8b9c2f4efbeae29a97b2d37e73"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/data/提案-其他项目-v4.json",
+          "bytes": 10696,
+          "sha256": "08f5c25a6d9fbd2fda70b44b6c8542fee97fb2d245b69c2f27bb3ae3b93de020"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/data/提案采纳账-v4.json",
+          "bytes": 119326,
+          "sha256": "e21f0124cb200ff43928b5d6b77fb5406b77c773685e980da00776391586a155"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/data/统一查询索引-v4.json",
+          "bytes": 3403101,
+          "sha256": "455ce1aa32ba6c95e93f449ac6b977682aba5d1e800a5cec56b7f20f8517797d"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/data/采用草案索引-v4.json",
+          "bytes": 13935,
+          "sha256": "06527542831c14e1f21e0a2f6efef1aa6fc120a5fe245d698e33994ec66cfdf2"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p201-todayplan-questionids/check.mjs",
+          "bytes": 12310,
+          "sha256": "adb0801c58027702fb4ff58a1e438cfc8da433d9e7f376934b365fd37ed4bf03"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p201-todayplan-questionids/draft.json",
+          "bytes": 19383,
+          "sha256": "75858769268de07b8cd8e807ee455625f91ef86e8818c10a8bb3d103a999fa20"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p201-todayplan-questionids/README.md",
+          "bytes": 6567,
+          "sha256": "a6d32ec2c9c99dd26846aa32b0a7ab690322a612f2394096cff3759981485282"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p208-stage-question-pointer/check.mjs",
+          "bytes": 14948,
+          "sha256": "9b784bc872eea55e26abd78c2af242eea3284f71b1aec7d47bde4ce6e3f9cb60"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p208-stage-question-pointer/draft.json",
+          "bytes": 17041,
+          "sha256": "bafabb6f0a11babad9785d03f06d29fcb405b0da04b9bff350741f6f51db970b"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p208-stage-question-pointer/README.md",
+          "bytes": 3691,
+          "sha256": "c8a04c87640ce58c8ea6583424799e88902b9ddc779a7f2665f41ae2cb4d2498"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p210-six-card-hooks/check.mjs",
+          "bytes": 17930,
+          "sha256": "3a673e2550b8ed5f2991d45c08d341f69212c18d809cdca9058740ffded669f7"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p210-six-card-hooks/draft.json",
+          "bytes": 33919,
+          "sha256": "19b7afbfa2f9aa65859f6b5296a92f623fbeadffa4231b51a69daf4b579a942c"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p210-six-card-hooks/README.md",
+          "bytes": 4171,
+          "sha256": "dcd6aba308e8c316df2e6fa253d3abaeca1d695b67960a2377439d792bf691b0"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p300-param-direct/check.mjs",
+          "bytes": 13457,
+          "sha256": "ca5825aed98d596b2cc43994d8b40eda99537f216d74a67b80a8376fab53b3b9"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p300-param-direct/draft.json",
+          "bytes": 33883,
+          "sha256": "619170d715b101378fc46b746f601b49c8716a6fb549d32317e8a7c9251e3cd8"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p300-param-direct/README.md",
+          "bytes": 5008,
+          "sha256": "a78fe891402d934f6c3a92ccb54181a9b0b7333e2f0c16c219fb6929c7159b6f"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p401-question-knowledge/check.mjs",
+          "bytes": 16247,
+          "sha256": "c73631968a59eaca0ec1e5010201d812cddd08d592f29ecdbd9d48b7f74f19e6"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p401-question-knowledge/draft.json",
+          "bytes": 17240,
+          "sha256": "01859a7fad44f938f765fe2c069de9271fe9a64c8f5bc6a276ad2efbb0d1ed2d"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/p401-question-knowledge/README.md",
+          "bytes": 6418,
+          "sha256": "7711b4245ea64c8e6383729b44b3cee4a3f5ca2168baa2151cd4747d78d92df7"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/drafts/_采用草案规范-v4.md",
+          "bytes": 3944,
+          "sha256": "c6919d37ae5c28fee9a3eb3ed36bf64bf7b860745981d82b1672ff400a934718"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/evidence/build.log",
+          "bytes": 625,
+          "sha256": "42c6e5300da2d525ac1f560df38ca92caceb65d1f96ac4dfaeb8d797beb45cd0"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/evidence/cli.log",
+          "bytes": 2351,
+          "sha256": "811cd7413af74fa0a66b4fdaa0fcbb01199f2007a32941ec47257b2f7a45b562"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/evidence/samples.log",
+          "bytes": 255,
+          "sha256": "bf24cae979c60329bfb28adbf32a760a1855106a8ffe8dfbeae45c82745d5f9a"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/evidence/verify.log",
+          "bytes": 438,
+          "sha256": "d841af6fa441dfc7e03877f6fca798c16c790b4be58f20ce904fd34b1e0685c3"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/lib/interop-v4.mjs",
+          "bytes": 4903,
+          "sha256": "98df40a4a67d745d9b742fc4cfc848b67af6e6cdc38e19cc8119c2a47fb63094"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/lookup-v4.mjs",
+          "bytes": 4089,
+          "sha256": "227ca09dfd630052c70bebfeab2257cb2f6db3772880a7c6327f0d8a5f4e13ff"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/make-samples.mjs",
+          "bytes": 2770,
+          "sha256": "d8b1f74a23063bb02290724cc2289602c7e1bb4dedab73362c1e846645e7f271"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/README.md",
+          "bytes": 5174,
+          "sha256": "64baaa22b7002e94e4dfcc1dd0422d9ab2232e25e24a2f95531606bca2a6e854"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/reports/build-report.json",
+          "bytes": 6554,
+          "sha256": "1959ca167d3a5db712cba85bae4bbe97413e1143a5f61a28a0bef0303a3b46d8"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/reports/verify-report.json",
+          "bytes": 20616,
+          "sha256": "59e4ec94426d4579112ac8da90b2ed39ce1d3663c16133f3a2e4f92cc452d5e9"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/reports/_probe-resource.mjs",
+          "bytes": 2316,
+          "sha256": "22f394dde80f9b311228ded0ce4daa4e69e14add090cf361e7d3b90e983b5561"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/reports/_probe-resource.txt",
+          "bytes": 26009,
+          "sha256": "f9a20cee366d2a33d095ea6df965dc45ac45efa61fdc0d72e748539289a4583e"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/reports/_probe-resource2.mjs",
+          "bytes": 2610,
+          "sha256": "b30a3de90ec4b2eb6d12c95fb6dd60d675fb38379a7a0eb236cdce33a101bfab"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/adoption-summary.json",
+          "bytes": 5282,
+          "sha256": "6fa2ef8c0ceed32bcb66bf9cfbb3d27e79a00d6ef9cfe4032d12244f1d936a84"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/drafts-state.json",
+          "bytes": 2655,
+          "sha256": "6f9bb62ecc31bff45b82cf11ca30d9f1e93bd6fe0ef73b368659027754f6f770"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/fixture-unified-request.fixture.json",
+          "bytes": 1008,
+          "sha256": "621d5715ca8887fe7001034de4363cd465c22a273f5d76f46766b1faffa08fdd"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/knowledge-SX-GN-030.json",
+          "bytes": 2053,
+          "sha256": "e18b1bfc69602ba94d3fcffe017b2e5185887beb01b3de29b469632ba9d6298f"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/model-MD-SX-01.json",
+          "bytes": 1289,
+          "sha256": "b67e256a910de9027e1dfd633291d22b14e6b12165c411f0e81c0d8ae05b921d"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/question-GK2026-SX-01.json",
+          "bytes": 6010,
+          "sha256": "bb8da9b1d280a1ccd397c03c2af2ff13efff7623cf5362d61fd3d6a3560af4c0"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/question-GK2026-SX-06.json",
+          "bytes": 6999,
+          "sha256": "6fb9a9231db0288fe41a4bf0fce1ec1b2824bbb14f6b07007b396d9ac012d333"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/unit-SX-4-2.json",
+          "bytes": 1421,
+          "sha256": "55b37dde5fc5f5f587fa0bb69467398faa5c344aa6a2469c5a61cdcab056ead1"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/samples/unit-SX-4-4.json",
+          "bytes": 5920,
+          "sha256": "59d4d01ddadb353b77d9aa4807dc3a16841c1827278f26c42850bc69ee470879"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/verify.mjs",
+          "bytes": 32885,
+          "sha256": "2887e71febb1cfed76100747f759eb9a87fa679d6bacfa334761b0a4f48c7c64"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/口径-互通扩展-v4.md",
+          "bytes": 13858,
+          "sha256": "00b7fbfe259af1f242664aecc0765354125a2c159c63c01ceab19f47d5ab761e"
+        },
+        {
+          "path": "snapshot-1144/互通/v4/契约-跨项目互通-v4.md",
+          "bytes": 11190,
+          "sha256": "bf9431e3522d87e98d84d579584f1bafa87bc86aafb6935b5b9aa48bb0846d27"
+        }
+      ]
+    },
+    "snapshot-1154": {
+      "files": 166,
+      "bytes": 14846014,
+      "entries": [
+        {
+          "path": "snapshot-1154/content-learning/question-map.json",
+          "bytes": 602048,
+          "sha256": "e71892425f7fd316d1e6a6a6789a7e5be8379892b56d147bf44f1dcedae40895"
+        },
+        {
+          "path": "snapshot-1154/content-learning/types.json",
+          "bytes": 141159,
+          "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/build.mjs",
+          "bytes": 55110,
+          "sha256": "d67465f74572326743211925cd1847826c943969ac0580646e10555ee73469c0"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/data/学习吸收层.json",
+          "bytes": 3334267,
+          "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/data/数据互通索引.json",
+          "bytes": 1504122,
+          "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/data/考标对齐审计.json",
+          "bytes": 52144,
+          "sha256": "baae24897d4fcf2b7c14b3d5d5cd0b0dd69b7b880c3f255a1eb68cfe925bbcef"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/data/职责边界-v1.json",
+          "bytes": 3532,
+          "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/lookup.mjs",
+          "bytes": 4969,
+          "sha256": "c31732c6fa8dff527ca794e9496b88568014b507ef0de3e13d03e6fdbabc9774"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/README.md",
+          "bytes": 11809,
+          "sha256": "0a7e4531a67fd1d11a30b40340bf7910957e12769767d136d96b4d9c9f6038c0"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/reports/build-report.json",
+          "bytes": 9057,
+          "sha256": "380fd73dc3619b244c74b6bb8851a95e4e0f00d1dc75a46030c7483a5bba32cc"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/reports/verify-report.json",
+          "bytes": 8122,
+          "sha256": "a15153615df5637408d0366c9346db4b75d35190a487227b1164df2a48ea0799"
+        },
+        {
+          "path": "snapshot-1154/互通/v1/verify.mjs",
+          "bytes": 19959,
+          "sha256": "7346b8d0bc5f6a8f318885f5268f09abed6d23813071eb50fe4d05a0233b2005"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/adapters/evidence-resolver.mjs",
+          "bytes": 5147,
+          "sha256": "87b430032042da951b0a90803720675bb22662d84d0f97b2f95e4e89f469ea6e"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/adapters/exam-resolver.mjs",
+          "bytes": 2437,
+          "sha256": "a124bae76ffb4337b0adb4aa5dddca0c4925894d7f5bc875073ebe80e1fe1511"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/adapters/relearn-resolver.mjs",
+          "bytes": 3950,
+          "sha256": "20d96a3e6cdc068184ec19035b0f1e1602be72d970fbd3a46ccd296a961090a4"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/build.mjs",
+          "bytes": 23988,
+          "sha256": "48fc034c6b1a58b9cd63b1a84f41319888ae152eb7cc89069669610254672824"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p200-p201/build-channel.mjs",
+          "bytes": 65675,
+          "sha256": "5c92f490be4177d604192186e63763d1407f4e2d73e92fcfca0f486c9450419f"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p200-p201/channel.json",
+          "bytes": 69616,
+          "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p200-p201/README.md",
+          "bytes": 5896,
+          "sha256": "2db68633b34854492d5cbcf975c0051f42b607abcac98cd9f511797dad45520b"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p203-evidence/build-channel.mjs",
+          "bytes": 55257,
+          "sha256": "3fbe684041b9e0d1506a87c0c136d190c5508e058e489724794fcc184cbedb93"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p203-evidence/channel.json",
+          "bytes": 52902,
+          "sha256": "259549afb40295f2353c5dd233b2814011a8cb81fca73bc24f87898fd90afb0b"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p203-evidence/README.md",
+          "bytes": 5012,
+          "sha256": "ab853c1d7b564264caa993ffa520723c8462c91d8d4106f587fc706cd22c31d2"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p204-relearn/build-channel.mjs",
+          "bytes": 45097,
+          "sha256": "ce0f6b2edea3c455a926c4a53338dc747a093eec33954add4cb640ee4ea06f0d"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p204-relearn/channel.json",
+          "bytes": 52003,
+          "sha256": "650de99c88acdddaa97caec6ca8fc121e609fe9620c6d3aa6984e4efbadb4b0d"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p204-relearn/README.md",
+          "bytes": 6410,
+          "sha256": "7d13d1e7d458dc884e850303aeb75224df9ccb139150c9111f5e1dc37d45b31b"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p206-p401/build-channel.mjs",
+          "bytes": 30055,
+          "sha256": "c11294571ae0127eaa8c669cbafae36fb7b5b8fb207fd13d69368668c62c45b0"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p206-p401/channel.json",
+          "bytes": 775345,
+          "sha256": "7112a393ffcb4308d407924378846a62eb1231ac4d73f1da9dd20e2c0af456f6"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/p206-p401/README.md",
+          "bytes": 6881,
+          "sha256": "56151f0a507325006e14804f2f623881cfb6fa4120588f8b5b7b74e4dd3d7d29"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/_基线-pins.json",
+          "bytes": 7797,
+          "sha256": "cfab90daa694c2f9d493c5528a6193b800cb8be4b522fd092e0789b13df17625"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/channels/_通道输出规范.md",
+          "bytes": 4577,
+          "sha256": "97238a5581b2da138dcd60950c0ca2f9c5bc618f640af99d5d31384d87542d24"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/data/互通扩展索引-v2.json",
+          "bytes": 457803,
+          "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/data/回炉接口桥-v2.json",
+          "bytes": 207626,
+          "sha256": "9b32c6198e97940d271de98225ff6eebfc855d732d1d4c9272b1a0bff4b3114a"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/data/接口契约-v2.json",
+          "bytes": 47599,
+          "sha256": "5a4817885552e07c731e1f70ddb86ae87bfd957f1fba3426d194ed91d2bcec1d"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/data/提案-其他项目-v2.json",
+          "bytes": 26901,
+          "sha256": "69181eb6ee2e75adaeda8ecfc271687da8a28111b5abb47559d6addc999256a4"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/data/考法接口桥-v2.json",
+          "bytes": 776040,
+          "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/data/证据接口桥-v2.json",
+          "bytes": 158464,
+          "sha256": "2342d1a5de20a4feae1ccf59b12ef1aaf4b3e8a13220269ab26db24898a72afe"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/evidence/build.log",
+          "bytes": 744,
+          "sha256": "8b888dd649a4fcea3a26a9cf04a385fd35dec61790d2747288b169a46dfaad80"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/evidence/cli.log",
+          "bytes": 69183,
+          "sha256": "732b0b8d24ecb95e583816fd072357092d881fdb95d4980d174dd9962ffd820c"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/evidence/samples.log",
+          "bytes": 389,
+          "sha256": "1e937d78bba19db3a443fafdda8440fc2e911c569c75e68140ff96b6b68062a8"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/evidence/verify.log",
+          "bytes": 40,
+          "sha256": "c597d4e430bc5b98f5d0c345987f7c42e66e9df98542b9fdf2e0c0898a8dd7fe"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/lookup-v2.mjs",
+          "bytes": 3532,
+          "sha256": "50af34028390a555101240d7da8e62933bb8851d15abd154a6086263cd847bca"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/make-samples.mjs",
+          "bytes": 4760,
+          "sha256": "e9fa3c48e622e3c1d99884a4bcb87789470e550344eeae4b3e8b0891258c5769"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/README.md",
+          "bytes": 5758,
+          "sha256": "9b016eae660710837885e1c8d1247c60a132820d3b7a9cecf9a8d289e8a69e00"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/reports/build-report.json",
+          "bytes": 3637,
+          "sha256": "5f8adc8c7f221611f73f9df81839a8c7be778415b2bc8e7f5ee75b955f33ec63"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/reports/verify-report.json",
+          "bytes": 10966,
+          "sha256": "070dc29beed6436a39e12620a37e8476d60d1dbe78f4fbd941c4c112a61259f0"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/quiz_attempt-self.fixture.json",
+          "bytes": 444,
+          "sha256": "9fe6fdf89c1d12a6a9f9567b74a7d044750f653b442b19e47b54331c90690844"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/quiz_attempt.fixture.json",
+          "bytes": 541,
+          "sha256": "94d8c1866f6c4f1ec3a3632f34ca89e7d5cb1a1f0325b4b9c5e586cd7f9a7ced"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/relearn-task.fixture.json",
+          "bytes": 1429,
+          "sha256": "817ca5e1e0af931f1921b41ac4953ec428f9ac472a882e6298536091fa778ab9"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/回炉解析-展开样例.fixture.json",
+          "bytes": 2580,
+          "sha256": "b0a882aec56531cd41b44a883b5f703db832e2104e0a965e03a3c76d6d86264c"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/回炉解析-样例.fixture.json",
+          "bytes": 2533,
+          "sha256": "dfd648f361e7e98cd0fa8491e670d234f8eb6532242c489d66d970753cedfd47"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/示例-考法-P206-EXAM-0267.json",
+          "bytes": 1443,
+          "sha256": "d968759de4c4bf649bfffbca426824f9f3610cda7c118576ca9cb3e1cb6d84f7"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/示例-题级-GK2026-SX-01-被关系阻塞.json",
+          "bytes": 2284,
+          "sha256": "409d0d8767492825c7167fe29464b9c78c7b1ab5dcaa3ac59cee55db1977025c"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/示例-题级-GK2026-SX-06.json",
+          "bytes": 2449,
+          "sha256": "b4d9df30c72a229068d31657f9d34fd9e8924ee46cef29510f76888a6ce670e7"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/证据解析-self样例.fixture.json",
+          "bytes": 170,
+          "sha256": "1d9330b641a936f16dd34ff72505d8c3083732e03c9570d1f14eb300944c7ff3"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/samples/证据解析-样例.fixture.json",
+          "bytes": 962,
+          "sha256": "2306553ee8570b30ac1adb0c055dd41750f697a92a2a5a7b77b83b2c6799f9c6"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/verify.mjs",
+          "bytes": 31783,
+          "sha256": "a45049488f508a907afa20bbc7f09f7c428b426ab4fb9244053c79ef87416052"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/口径-互通扩展-v2.md",
+          "bytes": 13912,
+          "sha256": "a4e944700b93de590898ced80c37c3d15f8a7217a6006c689f2cd9fcd7dc392e"
+        },
+        {
+          "path": "snapshot-1154/互通/v2/契约-跨项目互通-v2.md",
+          "bytes": 11354,
+          "sha256": "2d6b2c0172b986e970fa59b062e1fb1de115bf500835fafcf6fd00bc4af81c0c"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/adapters/unit-resolver.mjs",
+          "bytes": 2340,
+          "sha256": "55c1e1b61ca502c38d1d490a8f7ec930cb240724c2da222fdb8c856c5f0c9625"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/build.mjs",
+          "bytes": 35492,
+          "sha256": "fc2023481165bdf60ceea8edc93966d23e2dcde9880d347d557339a560da0b22"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p205-deeplink/build-channel.mjs",
+          "bytes": 38378,
+          "sha256": "a7b19fe867a87207a5da484b7a4644da71daab9044550408196ede7d65577aa2"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p205-deeplink/channel.json",
+          "bytes": 51354,
+          "sha256": "23bf9578b483e83dd185df2591c3d4463739e8e2e1cb49ba40494d076b438849"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p205-deeplink/README.md",
+          "bytes": 4503,
+          "sha256": "aaddcc82c35700e5a7a4af79723bd949d1b22d17deacf8f13e4c27a37d96a884"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p208-stage/build-channel.mjs",
+          "bytes": 44584,
+          "sha256": "43bc78c721c8ff9c1bdbd0ec6067940e3c351e96370f386d705ccb2db616fdbd"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p208-stage/channel.json",
+          "bytes": 58217,
+          "sha256": "2b21984b8e0a6ead3b487c986270fd439ec88e1b06673dd212b838c5914d83b5"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p208-stage/README.md",
+          "bytes": 4109,
+          "sha256": "cabc1e737abae94822ad4d5f320d16b330ef34426f2989be5270d458248c4d33"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p210-six-subject/build-channel.mjs",
+          "bytes": 34122,
+          "sha256": "a6bc2295a8df872a3dc545c554aae3de01ff457170b31e4652627582daa6b616"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p210-six-subject/channel.json",
+          "bytes": 45672,
+          "sha256": "efedf9c5ff82635c1e5d4be1789c1e6e6e8f2c515ff417e1658d5f06144a5840"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p210-six-subject/README.md",
+          "bytes": 8135,
+          "sha256": "1edc8ed14c869045630ea39454d4268b6bcfb142397456663bc07787880cccd6"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p300-tools-labs/build-channel.mjs",
+          "bytes": 56933,
+          "sha256": "723e38f40282bc71231bdc749e63f72cde2e71a9aae4db6f4b66fa717c345f24"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p300-tools-labs/channel.json",
+          "bytes": 116565,
+          "sha256": "d05eedf8a8c2be0838637215e7a19154434900ddd93761f1eae3676bc0c5cd2b"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/p300-tools-labs/README.md",
+          "bytes": 6200,
+          "sha256": "5d19524e58eb3e0b92668f7c3545dcd0f667bec5cfe2b67ee97c88b1584a6789"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/_make-pins-v3.mjs",
+          "bytes": 2953,
+          "sha256": "4728a306d7065b5c9e280e9ac446a1c55dc3f396bbea6d342f49eb142b67c815"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/_基线-pins-v3.json",
+          "bytes": 19719,
+          "sha256": "d5622085d2a7a669cc9f8280a8fee51a752b9494bfc7f5e905f1cf243ec2bac9"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/channels/_通道输出规范-v3.md",
+          "bytes": 6462,
+          "sha256": "5b4b4b93b7a0a3c22b24d77872a1758dc13f6624caf02ede0479f3264c2ff65e"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/data/互通扩展索引-v3.json",
+          "bytes": 126919,
+          "sha256": "9de24ef469d2fdc73cf91ba82dacb22b522c5aa9e473c25d7db1a282b3757a4c"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/data/六科运行桥-v3.json",
+          "bytes": 8073,
+          "sha256": "6362befcb21f669b2d995a5f999b8bf65c9b77aad8532266ef001f32d22291c9"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/data/工具实验桥-v3.json",
+          "bytes": 46001,
+          "sha256": "10e070a8f7d76380298d9ac06db94a7ad15e019cac876255f09a2f9b2bc9fe47"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/data/接口契约-v3.json",
+          "bytes": 4985,
+          "sha256": "41926db034d870b96f407a6b1e556c892af98edc5647f635c9f0241b5c6b14e6"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/data/提案-其他项目-v3.json",
+          "bytes": 28332,
+          "sha256": "5e29575d5cd611ec07ad0902b96031a6033754c44e0b1c70a2143836a541f1a5"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/data/深链接口桥-v3.json",
+          "bytes": 32553,
+          "sha256": "88e65073b0d1a75c9723fca4d8edb84958a617a4b635f7347c17788477c2f39e"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/data/阶段包接口桥-v3.json",
+          "bytes": 7662,
+          "sha256": "8ef9875cbce9c7643b4917231808c0bfdeca903e9426b71955a8a6051da9fbf9"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/evidence/build.log",
+          "bytes": 963,
+          "sha256": "19dad8ee5e1cde5bf07dec175237a90a76928eccd8982d45f3e4e3a768b256c2"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/evidence/cli.log",
+          "bytes": 42834,
+          "sha256": "ff2762fa3983aae9f65f6ceab4da597e072c6276caa935ff88c6f2bb99a8b079"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/evidence/samples.log",
+          "bytes": 254,
+          "sha256": "728d94cf8e6605d5814ea5f20fd7e29ad0d3ff538945e16e92203939e268b38f"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/evidence/verify.log",
+          "bytes": 37,
+          "sha256": "06d6cb9ddc10d6e52774fed0d0de52cc44d1adf6290f77c8e3427104411945bc"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/lookup-v3.mjs",
+          "bytes": 3444,
+          "sha256": "119b2e5b3012b3da8b3d1fd6e97e99f7620ed411d0a5b02a9d498db69f3493f2"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/make-samples.mjs",
+          "bytes": 2002,
+          "sha256": "2301adcabae62885c4ba2fadb3b56cf69325edcdfff55e93d9cd2f98b4f5064b"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/README.md",
+          "bytes": 7606,
+          "sha256": "22e3a3426c1d22dbfd0f51f8353d983143f22b2604c15cd49b62b3b45712606c"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/reports/build-report.json",
+          "bytes": 10133,
+          "sha256": "f90ac651318bdbc0fcde930b78c468d4506d68848081cbc11c6b6b240c5d54a8"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/reports/verify-report.json",
+          "bytes": 16949,
+          "sha256": "506127d575fa52dc3ff5c7341ffb869f840ae0900e0abd42c79653477d6d6e8b"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/fixture-unit-request.fixture.json",
+          "bytes": 3580,
+          "sha256": "69f344177ff8d582cd3559375fbcc10d7dfa5c634d96a006758c142b8f50cf35"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/question-GK2026-SX-01.json",
+          "bytes": 305,
+          "sha256": "626d7f34ca28cf21c757e70b67f3285c83d80580f351ee24c81dfb3c8452ced1"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/question-GK2026-SX-06.json",
+          "bytes": 1185,
+          "sha256": "e6214a13aa90ac1c10da0e369bd23db446feceb03a1b0a5e0b54e765bc136262"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/six-card-SX-4-4.json",
+          "bytes": 701,
+          "sha256": "d252d39d02976a13aaa783240076ef0b50656db78504048764d013a7295b256e"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/stage-pack-scope.json",
+          "bytes": 2140,
+          "sha256": "f3d70ecd356948cb20f86a81d2f35861fa617c8a0801e4b16097f703851a647d"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/target-lab-HX-LAB-1.2.json",
+          "bytes": 615,
+          "sha256": "7d5ed43e040d8f3713cde61dc87aff3d57c2ec1cbb08d19c14577dc78f42be8e"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/unit-SX-4-2.json",
+          "bytes": 1618,
+          "sha256": "e019ee0023bcdd2f7f983de7f8b0f881953bbe7bdbc814a044f5a34a53635462"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/unit-SX-4-4.json",
+          "bytes": 3144,
+          "sha256": "0c0c6765799108a833e70227044c602dd0bc658f2ff6465c0ec5efa4bbb892a0"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/samples/unit-WL-3-4.json",
+          "bytes": 4221,
+          "sha256": "10231418f6a8b6421565e428d2eb7aef8b74b8cf5fd365932eab664786d97a8b"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/verify.mjs",
+          "bytes": 26395,
+          "sha256": "81242240d35fe9d82957d18e66a8cdfe3887a604d03d9f8d174fd1ebf7d55fd5"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/口径-互通扩展-v3.md",
+          "bytes": 12769,
+          "sha256": "026de51c51a75b6d78af2acf9edc0679cca440e461f4cd3f4292a52ffe9f2318"
+        },
+        {
+          "path": "snapshot-1154/互通/v3/契约-跨项目互通-v3.md",
+          "bytes": 14980,
+          "sha256": "e0f159e1dbe987b96b3e7843c6c36edb001b19a6445d99c5c9291ac0cc96cf1c"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/adapters/unified-resolver.mjs",
+          "bytes": 2884,
+          "sha256": "93547a894e8e1a49ce617558b7f86ac45d6b14035a7d7723b4b5e55b87d569fe"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/build.mjs",
+          "bytes": 28169,
+          "sha256": "64b0ad68023f532abb6522a8e902073dc767b459f6b8b15e2fc5eb3685dcdb83"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/content-resource/build-channel.mjs",
+          "bytes": 29453,
+          "sha256": "2be90d399bf4f9c81233d5a70c4f4f1b06df90925ca4fb788dcaaad6be4546ce"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/content-resource/channel.json",
+          "bytes": 658767,
+          "sha256": "18d5a6a55831df3d2dbe5a2c8b59f455264f749b1884021a85c2a2d9f67edb47"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/content-resource/README.md",
+          "bytes": 3582,
+          "sha256": "d3dfbb75dccabd8cf50ddab975bd87971e068a5183066de07257462429a9620f"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/proposal-adoption/build-channel.mjs",
+          "bytes": 46588,
+          "sha256": "7fa8b69f6e3386a59b8ba922f1f3a94a10b39579863858d2efb973dd1144d485"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/proposal-adoption/channel.json",
+          "bytes": 140754,
+          "sha256": "3ba1d2e24bb6156bd1e79cd86068eb80b839d0a62da4d677fc6313821f3fcc46"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/proposal-adoption/README.md",
+          "bytes": 4116,
+          "sha256": "1cb9939e30c14a628b12ee0f6ab37202c19ea3d882f7fb4988e560d69f3d6355"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/_make-pins-v4.mjs",
+          "bytes": 3095,
+          "sha256": "523665c076725e062b543a562479f946904a08d7ec10493a5f4f566f85f22b61"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/_基线-pins-v4.json",
+          "bytes": 34728,
+          "sha256": "2a8aaf92a1889f2646b19bc5064cb3638b74a75444a11bd190a09a2d171eb85f"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/channels/_通道输出规范-v4.md",
+          "bytes": 5243,
+          "sha256": "1ce07234003ec85db2ff5a15a5eee32469bebcdf355a8bfc398d9f41a4d5f8c8"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/data/接口契约-v4.json",
+          "bytes": 5702,
+          "sha256": "a6d6c7cc20b479bd854775613b9961938fc14a8b9c2f4efbeae29a97b2d37e73"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/data/提案-其他项目-v4.json",
+          "bytes": 10696,
+          "sha256": "08f5c25a6d9fbd2fda70b44b6c8542fee97fb2d245b69c2f27bb3ae3b93de020"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/data/提案采纳账-v4.json",
+          "bytes": 119326,
+          "sha256": "e21f0124cb200ff43928b5d6b77fb5406b77c773685e980da00776391586a155"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/data/统一查询索引-v4.json",
+          "bytes": 3403101,
+          "sha256": "455ce1aa32ba6c95e93f449ac6b977682aba5d1e800a5cec56b7f20f8517797d"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/data/采用草案索引-v4.json",
+          "bytes": 13935,
+          "sha256": "06527542831c14e1f21e0a2f6efef1aa6fc120a5fe245d698e33994ec66cfdf2"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p201-todayplan-questionids/check.mjs",
+          "bytes": 12310,
+          "sha256": "adb0801c58027702fb4ff58a1e438cfc8da433d9e7f376934b365fd37ed4bf03"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p201-todayplan-questionids/draft.json",
+          "bytes": 19383,
+          "sha256": "75858769268de07b8cd8e807ee455625f91ef86e8818c10a8bb3d103a999fa20"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p201-todayplan-questionids/README.md",
+          "bytes": 6567,
+          "sha256": "a6d32ec2c9c99dd26846aa32b0a7ab690322a612f2394096cff3759981485282"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p207-types-section-registry/check.mjs",
+          "bytes": 16824,
+          "sha256": "ae8c5f03454da9ca88fb9096de5f69fd5f2df8fa4810a7b82dc42e4570c8713e"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p207-types-section-registry/draft.json",
+          "bytes": 122200,
+          "sha256": "09da58e3e5dabebf134a0806567d32acf9aecd5a6e99ab2e788ff1cf4dbf8a52"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p207-types-section-registry/README.md",
+          "bytes": 2930,
+          "sha256": "e81c34eb9ec45be47c40a78daf4f72d31c292e8df6933559d602cff78d9dfd29"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p208-stage-question-pointer/check.mjs",
+          "bytes": 14948,
+          "sha256": "9b784bc872eea55e26abd78c2af242eea3284f71b1aec7d47bde4ce6e3f9cb60"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p208-stage-question-pointer/draft.json",
+          "bytes": 17041,
+          "sha256": "bafabb6f0a11babad9785d03f06d29fcb405b0da04b9bff350741f6f51db970b"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p208-stage-question-pointer/README.md",
+          "bytes": 3691,
+          "sha256": "c8a04c87640ce58c8ea6583424799e88902b9ddc779a7f2665f41ae2cb4d2498"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p210-six-card-hooks/check.mjs",
+          "bytes": 17930,
+          "sha256": "3a673e2550b8ed5f2991d45c08d341f69212c18d809cdca9058740ffded669f7"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p210-six-card-hooks/draft.json",
+          "bytes": 33919,
+          "sha256": "19b7afbfa2f9aa65859f6b5296a92f623fbeadffa4231b51a69daf4b579a942c"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p210-six-card-hooks/README.md",
+          "bytes": 4171,
+          "sha256": "dcd6aba308e8c316df2e6fa253d3abaeca1d695b67960a2377439d792bf691b0"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p300-param-direct/check.mjs",
+          "bytes": 13457,
+          "sha256": "ca5825aed98d596b2cc43994d8b40eda99537f216d74a67b80a8376fab53b3b9"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p300-param-direct/draft.json",
+          "bytes": 34763,
+          "sha256": "a4ea5eb97ba692d782018b07701a2337b321cb685ca0490a87dea38ee89fe160"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p300-param-direct/README.md",
+          "bytes": 5590,
+          "sha256": "770c4c77dd3371486e22a3019b8232fee9f041d695b9631ff5a540c191a8b689"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p401-question-knowledge/check.mjs",
+          "bytes": 16247,
+          "sha256": "c73631968a59eaca0ec1e5010201d812cddd08d592f29ecdbd9d48b7f74f19e6"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p401-question-knowledge/draft.json",
+          "bytes": 17472,
+          "sha256": "ee0c6d44e169c17047fd922fac1d4f77f09cfa7906f6888480c28b7a06c76459"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p401-question-knowledge/README.md",
+          "bytes": 6418,
+          "sha256": "7711b4245ea64c8e6383729b44b3cee4a3f5ca2168baa2151cd4747d78d92df7"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p402-resource-section-remap/check.mjs",
+          "bytes": 14049,
+          "sha256": "f90220b9769450d20fb82710e57e3a47998c315571b0671e7247277b7831ce48"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p402-resource-section-remap/draft.json",
+          "bytes": 22762,
+          "sha256": "30aae5568e952ad4965f53d49fd83ede4f4c36c7e47768c78f5361fcab84a301"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/p402-resource-section-remap/README.md",
+          "bytes": 3704,
+          "sha256": "06773e07b8b1ffcf9fc56543510443afbe3376c6cc2e21c6e762a93072ae4db2"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/drafts/_采用草案规范-v4.md",
+          "bytes": 3944,
+          "sha256": "c6919d37ae5c28fee9a3eb3ed36bf64bf7b860745981d82b1672ff400a934718"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/evidence/build.log",
+          "bytes": 625,
+          "sha256": "42c6e5300da2d525ac1f560df38ca92caceb65d1f96ac4dfaeb8d797beb45cd0"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/evidence/cli.log",
+          "bytes": 2351,
+          "sha256": "811cd7413af74fa0a66b4fdaa0fcbb01199f2007a32941ec47257b2f7a45b562"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/evidence/samples.log",
+          "bytes": 255,
+          "sha256": "bf24cae979c60329bfb28adbf32a760a1855106a8ffe8dfbeae45c82745d5f9a"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/evidence/verify.log",
+          "bytes": 438,
+          "sha256": "d841af6fa441dfc7e03877f6fca798c16c790b4be58f20ce904fd34b1e0685c3"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/lib/interop-v4.mjs",
+          "bytes": 5371,
+          "sha256": "f80c49cdfd9f0030d8fba993b8edb24419b0a6ba6afa3690fa66d53e4c3c7ea1"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/lookup-v4.mjs",
+          "bytes": 4089,
+          "sha256": "227ca09dfd630052c70bebfeab2257cb2f6db3772880a7c6327f0d8a5f4e13ff"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/make-samples.mjs",
+          "bytes": 2770,
+          "sha256": "d8b1f74a23063bb02290724cc2289602c7e1bb4dedab73362c1e846645e7f271"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/README.md",
+          "bytes": 5174,
+          "sha256": "64baaa22b7002e94e4dfcc1dd0422d9ab2232e25e24a2f95531606bca2a6e854"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/reports/build-report.json",
+          "bytes": 6554,
+          "sha256": "1959ca167d3a5db712cba85bae4bbe97413e1143a5f61a28a0bef0303a3b46d8"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/reports/verify-report.json",
+          "bytes": 20616,
+          "sha256": "59e4ec94426d4579112ac8da90b2ed39ce1d3663c16133f3a2e4f92cc452d5e9"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/reports/_probe-resource.mjs",
+          "bytes": 2316,
+          "sha256": "22f394dde80f9b311228ded0ce4daa4e69e14add090cf361e7d3b90e983b5561"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/reports/_probe-resource.txt",
+          "bytes": 26009,
+          "sha256": "f9a20cee366d2a33d095ea6df965dc45ac45efa61fdc0d72e748539289a4583e"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/reports/_probe-resource2.mjs",
+          "bytes": 2610,
+          "sha256": "b30a3de90ec4b2eb6d12c95fb6dd60d675fb38379a7a0eb236cdce33a101bfab"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/adoption-summary.json",
+          "bytes": 5282,
+          "sha256": "6fa2ef8c0ceed32bcb66bf9cfbb3d27e79a00d6ef9cfe4032d12244f1d936a84"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/drafts-state.json",
+          "bytes": 2655,
+          "sha256": "6f9bb62ecc31bff45b82cf11ca30d9f1e93bd6fe0ef73b368659027754f6f770"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/fixture-unified-request.fixture.json",
+          "bytes": 1008,
+          "sha256": "621d5715ca8887fe7001034de4363cd465c22a273f5d76f46766b1faffa08fdd"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/knowledge-SX-GN-030.json",
+          "bytes": 2053,
+          "sha256": "e18b1bfc69602ba94d3fcffe017b2e5185887beb01b3de29b469632ba9d6298f"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/model-MD-SX-01.json",
+          "bytes": 1289,
+          "sha256": "b67e256a910de9027e1dfd633291d22b14e6b12165c411f0e81c0d8ae05b921d"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/question-GK2026-SX-01.json",
+          "bytes": 6010,
+          "sha256": "bb8da9b1d280a1ccd397c03c2af2ff13efff7623cf5362d61fd3d6a3560af4c0"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/question-GK2026-SX-06.json",
+          "bytes": 6999,
+          "sha256": "6fb9a9231db0288fe41a4bf0fce1ec1b2824bbb14f6b07007b396d9ac012d333"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/unit-SX-4-2.json",
+          "bytes": 1421,
+          "sha256": "55b37dde5fc5f5f587fa0bb69467398faa5c344aa6a2469c5a61cdcab056ead1"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/samples/unit-SX-4-4.json",
+          "bytes": 5920,
+          "sha256": "59d4d01ddadb353b77d9aa4807dc3a16841c1827278f26c42850bc69ee470879"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/verify.mjs",
+          "bytes": 32885,
+          "sha256": "2887e71febb1cfed76100747f759eb9a87fa679d6bacfa334761b0a4f48c7c64"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/口径-互通扩展-v4.md",
+          "bytes": 13858,
+          "sha256": "00b7fbfe259af1f242664aecc0765354125a2c159c63c01ceab19f47d5ab761e"
+        },
+        {
+          "path": "snapshot-1154/互通/v4/契约-跨项目互通-v4.md",
+          "bytes": 11190,
+          "sha256": "bf9431e3522d87e98d84d579584f1bafa87bc86aafb6935b5b9aa48bb0846d27"
+        }
+      ]
+    }
+  }
+}

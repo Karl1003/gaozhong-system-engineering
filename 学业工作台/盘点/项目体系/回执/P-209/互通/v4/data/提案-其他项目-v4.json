@@ -2,12 +2,12 @@
   "schema": "p209/interop-v4/proposals",
   "version": "4.0.0",
   "packageId": "p209-interop-v4",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "status": "available-for-consumption",
   "owner": "P-209 应试专项（互通 v4 并行通道）",
-  "note": "v4 新提案（只提案不代改）：通道提案 + 5 份字段级采用草案的采纳提案。",
+  "note": "v4 新提案（只提案不代改）：通道提案 + 字段级采用草案的采纳提案（每份草案一条 p209-v4-d-<draftId>）。to 是展示串，toIds 是归一后的目标项目 id 数组（lookup --to X 按 toIds 过滤；byTo 按展示串计，byToId 按 id 计）。",
   "summary": {
-    "total": 16,
+    "total": 21,
     "byTo": {
       "P-401": 2,
       "P-201": 2,
@@ -20,29 +20,52 @@
       "P-402 内容包 / P-207 知识卡与导航": 1,
       "P-206 考法结构化": 1,
       "P-205 学习节数据互联 / P-209 应试专项": 1,
-      "P300/P-301": 1
+      "P-402 六科内容包 / P-207 知识卡与导航": 1,
+      "P-205 学习节数据互联 / P-202 学习节": 1,
+      "P-300": 1,
+      "P-402": 1,
+      "P-207": 1,
+      "P-202": 1
+    },
+    "byToId": {
+      "P-401": 4,
+      "P-201": 2,
+      "P-208": 2,
+      "P-210": 2,
+      "P-301": 1,
+      "P-300": 2,
+      "P-200": 1,
+      "P-402": 4,
+      "P-206": 2,
+      "P-207": 3,
+      "P-205": 2,
+      "P-209": 1,
+      "P-202": 2
     },
     "byPriority": {
-      "P0": 3,
-      "P1": 10,
-      "P2": 3
+      "P0": 5,
+      "P1": 11,
+      "P2": 5
     },
     "byFrom": {
       "proposal-adoption": 6,
-      "content-resource": 5,
-      "adoption-draft": 5
+      "content-resource": 7,
+      "adoption-draft": 8
     },
     "channelProposals": {
       "proposal-adoption": 6,
-      "content-resource": 5
+      "content-resource": 7
     },
-    "draftAdoptionProposals": 5
+    "draftAdoptionProposals": 8
   },
   "proposals": [
     {
       "id": "p209-v4-c0-01",
       "from": "proposal-adoption",
       "to": "P-401",
+      "toIds": [
+        "P-401"
+      ],
       "priority": "P0",
       "title": "父级调度 P-401 开窗：按 p401-question-knowledge 草案落题→考点外键并裁定 160 道候选",
       "detail": "P-401 待启动且 nextAction 要求先出一本账清单；先落 knowledgePointId 外键与 50 高频题准入，再处理 160 道 candidate-not-official。解锁 PR-P401-01/P-D-01/P-D-02/P-D-03/P-P401-EV-04 等 7 条。"
@@ -51,6 +74,9 @@
       "id": "p209-v4-c0-02",
       "from": "proposal-adoption",
       "to": "P-201",
+      "toIds": [
+        "P-201"
+      ],
       "priority": "P1",
       "title": "P-201 owner 执行五科补丁 --apply 并采用 p201-todayplan-questionids 草案",
       "detail": "当前 adopt-five-subject-patch.mjs --check 为 PENDING 0/2（exit 2）；owner 在本窗 --apply --owner=p201 后补 5 份 todayPlan 样例与 questionIds 可选字段，再写采纳回执。"
@@ -59,6 +85,9 @@
       "id": "p209-v4-c0-03",
       "from": "proposal-adoption",
       "to": "P-208",
+      "toIds": [
+        "P-208"
+      ],
       "priority": "P1",
       "title": "P-208 采用 p208-stage-question-pointer 草案：schema v0.2 增 p209Refs/practiceRefs 与 passLine.source",
       "detail": "schema v0.1 已落 slice/units/nextUnit 但无题指针；按草案补字段约束、同步接口字段表 v0.2，并由 owner 执行 --apply --owner=p208；P-C3-06 的 scope 扩展并入同一草案评估。"
@@ -67,6 +96,9 @@
       "id": "p209-v4-c0-04",
       "from": "proposal-adoption",
       "to": "P-210",
+      "toIds": [
+        "P-210"
+      ],
       "priority": "P0",
       "title": "六科窗口落卡 6/6 并随卡挂 p209Refs（p210-six-card-hooks 草案）",
       "detail": "live-acceptance 0/6 PENDING；P-210/P-211—P-216 按派工包 land-six-subject --apply 落真实运行卡与回执，落卡后重跑验收闸门；P-C3-01/P-C3-04/P-209-V3-C1-P03/P-210-V3-01 一并收口。"
@@ -75,6 +107,10 @@
       "id": "p209-v4-c0-05",
       "from": "proposal-adoption",
       "to": "P-301/P-300",
+      "toIds": [
+        "P-301",
+        "P-300"
+      ],
       "priority": "P1",
       "title": "总装主导主线合入 0014/0020 等 17 步候选，验收 R-01/02/07 并落地 p300-param-direct",
       "detail": "17 步仍未合入真实应用、P-301 合并方案 A/B 待总装；合入后由 P-302 把推荐规则-v3 升版（补 0014/0020 候选状态与 0017 resource 跳转形态引用），P-205 归档侧 idNamespace/landingStatus 随主线复用。"
@@ -83,6 +119,9 @@
       "id": "p209-v4-c0-06",
       "from": "proposal-adoption",
       "to": "P-200",
+      "toIds": [
+        "P-200"
+      ],
       "priority": "P2",
       "title": "刷新 P-200→P-209 接口协作索引，并把 P-C3-05 状态权威声明提到派工/HANDOFF 顶部",
       "detail": "索引停在 2026-12-30T19:56:00+08:00；HANDOFF L49 的「未采信 header、按真实文件判 PENDING」声明应前置到 DISPATCH.md/HANDOFF 顶部，避免后续窗误读六卡 header；同时补 P-P200-EV-05 的 QT-SX-CHOICE 反例自检。"
@@ -91,6 +130,10 @@
       "id": "p209-v4-c5-p1",
       "from": "content-resource",
       "to": "P-401 内容关系 / P-402 六科内容包生产",
+      "toIds": [
+        "P-401",
+        "P-402"
+      ],
       "priority": "P1",
       "title": "为 gk2026-hb 164 题补 unitId/secId 外键或独立题目-节映射文件",
       "detail": "在题库条目增可选 unitIds/secId（或新增 content/learning 映射文件），优先覆盖 v3 11 个在册单元；现有 questionsWithUnit=3 条关系需给出可复核 sourceRefs。P-209 不写答案、不替 P-402 做准入。"
@@ -99,6 +142,10 @@
       "id": "p209-v4-c5-p2",
       "from": "content-resource",
       "to": "P-206 考法结构化 / P-401 内容关系",
+      "toIds": [
+        "P-206",
+        "P-401"
+      ],
       "priority": "P1",
       "title": "建立 825 考法记录与 164 真题的双向键",
       "detail": "优先在 gk2026 题目上增 knowledgeIds（cardId 形态，如 SX-GN-030），或在 exam-structured 记录增 questionIds；键值必须来自现盘 id/cardId，不得新造。"
@@ -107,14 +154,21 @@
       "id": "p209-v4-c5-p3",
       "from": "content-resource",
       "to": "P-402 内容包 / P-207 知识卡与导航",
-      "priority": "P1",
-      "title": "修复资源 #19/#66/#67/#71 错挂并裁决 YW/YY 节登记",
-      "detail": "改源 原料/外部资源/资源地图.json 后重新生成 应用/data/resources.js（#19/#66/#67→WL-3-1，#71→WL-3-4，需以教材目录复核）；同时在 types.sections 为 YW/YY 建节或在 sectionAliases 给别名，使 YW-1-1（资源 #1）等不再悬挂。"
+      "toIds": [
+        "P-402",
+        "P-207"
+      ],
+      "priority": "P0",
+      "title": "修资源地图物理必修一第二/三章 16 条 sectionId 互换并重生成 resources.js",
+      "detail": "按 content/knowledge/map.json 的节标题对表，把 16 条 /items/<index>/sectionId 改到正确节（第二章条目→WL-2-x、第三章条目→WL-3-x、共点力平衡 WL-2-5→WL-3-5），再跑 应用/scripts/build-card-brief.mjs 重生成 resources.js 并 --check 自检；逐条 ops 见 drafts/p402-resource-section-remap。"
     },
     {
       "id": "p209-v4-c5-p4",
       "from": "content-resource",
       "to": "P-206 考法结构化",
+      "toIds": [
+        "P-206"
+      ],
       "priority": "P2",
       "title": "修正 unassigned 6 条 source.file 历史路径并确认分片",
       "detail": "将 source.file 对齐为 content/knowledge/exam-structured/unassigned.json，或在 schema 中保留历史路径并加 currentPath 字段；6 条记录的学科归属（示例 SW-GN-018）确认后并入对应学科分片。"
@@ -123,54 +177,133 @@
       "id": "p209-v4-c5-p5",
       "from": "content-resource",
       "to": "P-205 学习节数据互联 / P-209 应试专项",
+      "toIds": [
+        "P-205",
+        "P-209"
+      ],
       "priority": "P2",
       "title": "消费方以 sourceRefs 文件指针接入，不复制正文",
       "detail": "P-205 links 与 P-209 通道消费可直接引用本通道 unit/question/knowledge/resource 条目的 repo-relative path+pointer；question/knowledge 外键补齐前，禁止把自由文本 knowledge 当稳定 join 键。"
     },
     {
+      "id": "p209-v4-c5-p6",
+      "from": "content-resource",
+      "to": "P-402 六科内容包 / P-207 知识卡与导航",
+      "toIds": [
+        "P-402",
+        "P-207"
+      ],
+      "priority": "P1",
+      "title": "types.sections 补登记 100 节（{\"SW\":16,\"YW\":43,\"YY\":41}）并配套题型定义",
+      "detail": "按 content/knowledge/map.json 的 100 个未登记节逐科建节（每节 ≥1 个 type，type.nodeIds 必须 ⊆ map 节 nodes），题型名/关键词/questionRule 由内容线出；不允许只补空壳或伪造题型。字段级方案与清单见 drafts/p207-types-section-registry。"
+    },
+    {
+      "id": "p209-v4-c5-p7",
+      "from": "content-resource",
+      "to": "P-205 学习节数据互联 / P-202 学习节",
+      "toIds": [
+        "P-205",
+        "P-202"
+      ],
+      "priority": "P2",
+      "title": "section-labs 覆盖裁决：7 个在册单元无实验绑定、9 个绑定节未在 types 登记",
+      "detail": "先裁 9 个不在 types.sections 的 SW 绑定节（SW-2-1、SW-2-2、SW-2-5、SW-3-1、SW-3-2、SW-3-3、SW-4-1、SW-5-3、SW-6-1）——登记节题型或撤/改绑定；再裁无绑定的在册单元（SX-3-2、SX-4-2、SX-4-4、SX-4-5、SX-5-4、YW-1-1、YY-0-2）是否有真实实验/演示条目可绑：有则补 link，无则维持空并明示，不得硬绑。字段级草案见 drafts/p202-section-labs-coverage。"
+    },
+    {
       "id": "p209-v4-d-p401-question-knowledge",
       "from": "adoption-draft",
       "to": "P-401",
+      "toIds": [
+        "P-401"
+      ],
       "priority": "P0",
-      "title": "采用字段级草案：题→考点（knowledge 层）外键表：新增可读映射 + question-map 指针",
-      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/（check 当前 PENDING 0/5）；来源提案 P-D-02 / P-D-01 / P-D-03 / PR-P401-01 / P-P401-EV-04",
+      "title": "采用字段级草案：题→考点（knowledge 层 / P206-EXAM 记录）正式外键：独立只读映射表 + question-map 顶层指针",
+      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/（check 当前 PENDING 0/5；check.total 含基线/形状断言，采纳验收项数见 counts.acceptance）；来源提案 P-D-02 / P-D-01 / P-D-03 / PR-P401-01 / P-P401-EV-04",
       "draftRef": "p401-question-knowledge"
     },
     {
       "id": "p209-v4-d-p201-todayplan-questionids",
       "from": "adoption-draft",
       "to": "P-201",
+      "toIds": [
+        "P-201"
+      ],
       "priority": "P1",
-      "title": "采用字段级草案：todayPlan item 透传 questionIds（可选字段，向后兼容）",
-      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/（check 当前 PENDING 0/5）；来源提案 P-P201-01-OPTIONAL-QUESTIONIDS / PR-P201-01",
+      "title": "采用字段级草案：todayPlan item 可选透传 questionIds（+p204ReasonCode）：v0.5 契约 minor 与校验/示例同步",
+      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/（check 当前 PENDING 0/5；check.total 含基线/形状断言，采纳验收项数见 counts.acceptance）；来源提案 P-P201-01-OPTIONAL-QUESTIONIDS / PR-P201-01",
       "draftRef": "p201-todayplan-questionids"
     },
     {
       "id": "p209-v4-d-p208-stage-question-pointer",
       "from": "adoption-draft",
       "to": "P-208",
+      "toIds": [
+        "P-208"
+      ],
       "priority": "P1",
-      "title": "采用字段级草案：阶段包 schema 增可选题号/回忆单元指针 p209Refs",
-      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/（check 当前 PENDING 7/14）；来源提案 P-208-V3-01 / P-208-V3-02 / P-C3-06",
+      "title": "采用字段级草案：阶段包 schema 增可选题号/回忆单元/模型卡指针（只放 id，不复制题面）",
+      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/（check 当前 PENDING 7/14；check.total 含基线/形状断言，采纳验收项数见 counts.acceptance）；来源提案 P-208-V3-01 / P-208-V3-02 / P-C3-06",
       "draftRef": "p208-stage-question-pointer"
     },
     {
       "id": "p209-v4-d-p210-six-card-hooks",
       "from": "adoption-draft",
       "to": "P-210",
+      "toIds": [
+        "P-210"
+      ],
       "priority": "P1",
-      "title": "采用字段级草案：六科学习节运行卡 v1.1 增可读挂接字段 p209Refs（真题/模型卡）",
-      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/（check 当前 PENDING 7/17）；来源提案 P-C3-01 / P-209-V3-C1-P03 / P-C3-04 / P-210-V3-01",
+      "title": "采用字段级草案：六科学习节运行卡挂接 P-209 真题/模型卡指针（可选第 10 节 p209Refs，空数组起步，不伪造映射）",
+      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/（check 当前 PENDING 7/17；check.total 含基线/形状断言，采纳验收项数见 counts.acceptance）；来源提案 P-C3-01 / P-209-V3-C1-P03 / P-C3-04 / P-210-V3-01",
       "draftRef": "p210-six-card-hooks"
     },
     {
       "id": "p209-v4-d-p300-param-direct",
       "from": "adoption-draft",
-      "to": "P300/P-301",
+      "to": "P-300",
+      "toIds": [
+        "P-300"
+      ],
       "priority": "P1",
-      "title": "采用字段级草案：openTool 参数直达（hash/q/preset）与 links 的 landingStatus",
-      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/（check 当前 PENDING 7/22）；来源提案 p300-c4-p1 / p300-c4-p2 / p300-c4-p3 / P-209-V3-C1-P04",
+      "title": "采用字段级草案：openTool 参数直达（hash/q/preset/from）与 toolbox 消费、P-205 landingStatus/idNamespace",
+      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/（check 当前 PENDING 7/22；check.total 含基线/形状断言，采纳验收项数见 counts.acceptance）；来源提案 p300-c4-p1 / p300-c4-p2 / p300-c4-p3 / P-209-V3-C1-P04",
       "draftRef": "p300-param-direct"
+    },
+    {
+      "id": "p209-v4-d-p402-resource-section-remap",
+      "from": "adoption-draft",
+      "to": "P-402",
+      "toIds": [
+        "P-402"
+      ],
+      "priority": "P0",
+      "title": "采用字段级草案：外部资源地图物理必修一第二/三章 sectionId 系统性互换修正（16 条 replace）+ resources.js 确定性重生成",
+      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p402-resource-section-remap/（check 当前 PENDING 5/10；check.total 含基线/形状断言，采纳验收项数见 counts.acceptance）；来源提案 p209-v4-c5-p3",
+      "draftRef": "p402-resource-section-remap"
+    },
+    {
+      "id": "p209-v4-d-p207-types-section-registry",
+      "from": "adoption-draft",
+      "to": "P-207",
+      "toIds": [
+        "P-207"
+      ],
+      "priority": "P1",
+      "title": "采用字段级草案：types.sections 补登记 100 节（SW16/YW43/YY41）：map.json 骨架登记 + 生成器守卫 + 内容线题型填充（禁止伪造题型）",
+      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p207-types-section-registry/（check 当前 PENDING 6/12；check.total 含基线/形状断言，采纳验收项数见 counts.acceptance）；来源提案 p209-v4-c5-p6",
+      "draftRef": "p207-types-section-registry"
+    },
+    {
+      "id": "p209-v4-d-p202-section-labs-coverage",
+      "from": "adoption-draft",
+      "to": "P-202",
+      "toIds": [
+        "P-202"
+      ],
+      "priority": "P2",
+      "title": "采用字段级草案：section-labs 节级绑定覆盖裁决（11 个在册单元仅 4 个有绑定；无真实条目则登记缺口不硬绑）",
+      "detail": "字段级采用草案 + 只读验收脚本：学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p202-section-labs-coverage/（check 当前 PENDING 5/11；check.total 含基线/形状断言，采纳验收项数见 counts.acceptance）；来源提案 p209-v4-c5-p7",
+      "draftRef": "p202-section-labs-coverage"
     }
   ]
 }

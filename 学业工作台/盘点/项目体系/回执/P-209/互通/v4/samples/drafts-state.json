@@ -1,17 +1,20 @@
 {
   "sampleOf": "采用草案索引-v4.json",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "summary": {
-    "total": 5,
+    "total": 8,
     "byState": {
-      "PENDING": 5
+      "PENDING": 8
     },
     "targets": [
       "P-401",
       "P-201",
       "P-208",
       "P-210",
-      "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）"
+      "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）",
+      "P-402 六科内容包生产（资源地图源）；P-207 知识卡与导航（节登记接口协作）",
+      "P-207 知识卡与书→单元→节导航（节登记/生成器）；P-402 六科内容包生产（题型填充）",
+      "P-205 学习节数据互联与深链 / P-202 学习节与跟课学（实验准入 P-300；节登记 P-207/P-402）"
     ]
   },
   "drafts": [
@@ -30,6 +33,7 @@
         "passed": 0,
         "total": 5,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p401-question-knowledge PENDING 0/5 checks"
       }
@@ -46,6 +50,7 @@
         "passed": 0,
         "total": 5,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p201-todayplan-questionids PENDING 0/5 checks"
       }
@@ -63,6 +68,7 @@
         "passed": 7,
         "total": 14,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p208-stage-question-pointer PENDING 7/14 checks"
       }
@@ -81,6 +87,7 @@
         "passed": 7,
         "total": 17,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p210-six-card-hooks PENDING 7/17 checks"
       }
@@ -99,8 +106,57 @@
         "passed": 7,
         "total": 22,
         "exit": 0,
+        "stateExitOk": true,
         "deterministic": true,
         "lastLine": "P209_V4_DRAFT p300-param-direct PENDING 7/22 checks"
+      }
+    },
+    {
+      "draftId": "p402-resource-section-remap",
+      "target": "P-402 六科内容包生产（资源地图源）；P-207 知识卡与导航（节登记接口协作）",
+      "fromProposals": [
+        "p209-v4-c5-p3"
+      ],
+      "check": {
+        "state": "PENDING",
+        "passed": 5,
+        "total": 10,
+        "exit": 0,
+        "stateExitOk": true,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p402-resource-section-remap PENDING 5/10 checks"
+      }
+    },
+    {
+      "draftId": "p207-types-section-registry",
+      "target": "P-207 知识卡与书→单元→节导航（节登记/生成器）；P-402 六科内容包生产（题型填充）",
+      "fromProposals": [
+        "p209-v4-c5-p6"
+      ],
+      "check": {
+        "state": "PENDING",
+        "passed": 6,
+        "total": 12,
+        "exit": 0,
+        "stateExitOk": true,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p207-types-section-registry PENDING 6/12 checks"
+      }
+    },
+    {
+      "draftId": "p202-section-labs-coverage",
+      "target": "P-205 学习节数据互联与深链 / P-202 学习节与跟课学（实验准入 P-300；节登记 P-207/P-402）",
+      "fromProposals": [
+        "p209-v4-c5-p7"
+      ],
+      "check": {
+        "state": "PENDING",
+        "passed": 5,
+        "total": 11,
+        "exit": 0,
+        "stateExitOk": true,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p202-section-labs-coverage PENDING 5/11 checks"
       }
     }
   ]

@@ -4,7 +4,7 @@
   "draftId": "p401-question-knowledge",
   "title": "P-401 题→考点（knowledge 层 / P206-EXAM 记录）正式外键：新增独立只读映射表 + question-map 顶层指针",
   "owner": "P-209 应试专项（互通 v4 并行通道）",
-  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
   "status": "adoption-draft",
   "fromProposals": [
     "P-D-02",
@@ -21,7 +21,7 @@
       "学业工作台/content/learning/question-map.json",
       "学业工作台/应用/scripts/build-relations.mjs"
     ],
-    "ownerNote": "只提案不代改：P-401 未开窗（2027-01-01 状态待启动 init），本草案不写任何目标文件；映射值一律由 P-401 裁定后填写，P-209 不伪造任何题→考点边。"
+    "ownerNote": "只提案不代改：P-401 状态已于 2027-01-01 11:37 转「进行中（待父级调度）」，当前 nextAction 为一本账+50 题准入、题图未排期（v4.1 落地条件审计把本草案判 readyToAdopt：26/26 锚点成立、零内容漂移）；本草案不写任何目标文件；映射值一律由 P-401 裁定后填写，P-209 不伪造任何题→考点边。"
   },
   "newFiles": [
     "学业工作台/content/learning/question-knowledge-map.v1.json"
@@ -181,7 +181,7 @@
       "how": "check.mjs 在检测到采纳信号（指针或新文件存在）后复核：schema/note/counts/entries/unmapped 五键仍在，entries/unmapped 为数组，每条 entry 含 id/secId/typeId，counts.mapped===entries.length、counts.unmapped===unmapped.length；无采纳信号时本项 PENDING 并在 BASELINE 打印 815/76/3 基线"
     }
   ],
-  "risk": "P-401 未开窗且 160 条候选存在 secId/typeId 悬空（150 个 secId、2 个 typeId 不可解析，见 v2 P-D-01），若越过正式裁定直接把候选填进映射文件会制造悬空外键；question-map.json 为生成文件，只改 JSON 会被重生成覆盖；knowledge 名称字符串与 id 两套口径可能被误 join。",
+  "risk": "P-401 现下一棒为一本账+50 题准入、题图未排期，且 160 条候选存在 secId/typeId 悬空（150 个 secId、2 个 typeId 不可解析，见 v2 P-D-01），若越过正式裁定直接把候选填进映射文件会制造悬空外键；question-map.json 为生成文件，只改 JSON 会被重生成覆盖；knowledge 名称字符串与 id 两套口径可能被误 join。",
   "rollback": "本草案只新增 v4/drafts/p401-question-knowledge/ 三个文件，未改任何目标文件；采纳后回滚=删除新增的 question-knowledge-map.v1.json、移除 question-map.json#/questionKnowledgeRef 与 build-relations.mjs 中对应输出片段，重跑 build-relations.mjs 即回到现状；v1/v2/v3 与 P-209 正式源不受影响。",
   "nonGoals": [
     "不代 P-401 裁定 160 条 candidate-only 候选，不把候选包写入正式映射",

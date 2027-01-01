@@ -1,0 +1,124 @@
+{
+  "readAt": "2027-01-01T03:54:01.158Z",
+  "mtimes": {
+    "readAt": "2027-01-01T03:54:01.158Z",
+    "snapshot": "E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\subagents\\v41-index-audit\\snapshot-1154",
+    "v4/data/统一查询索引-v4.json": "2027-01-01T03:39:20.788Z",
+    "v4/build.mjs": "2027-01-01T03:31:50.890Z",
+    "v4/verify.mjs": "2027-01-01T03:40:14.870Z",
+    "v4/reports/verify-report.json": "2027-01-01T03:42:40.135Z",
+    "v4/channels/_基线-pins-v4.json": "2027-01-01T03:38:49.939Z",
+    "v4/channels/content-resource/channel.json": "2027-01-01T03:38:48.184Z",
+    "v4/channels/proposal-adoption/channel.json": "2027-01-01T03:38:49.144Z",
+    "content/learning/question-map.json": "2027-01-01T03:44:33.654Z",
+    "v2/data/互通扩展索引-v2.json": "2027-01-01T01:11:28.527Z",
+    "v3/data/互通扩展索引-v3.json": "2027-01-01T01:50:46.218Z"
+  },
+  "truthCnt": {
+    "active": 3,
+    "unmapped": 72,
+    "absent": 89,
+    "total": 164
+  },
+  "v2Cnt": {
+    "active": 3,
+    "unmapped": 72,
+    "absent": 89
+  },
+  "bySev": {
+    "P0": 0,
+    "P1": 4,
+    "P2": 6,
+    "INFO": 1
+  },
+  "results": [
+    {
+      "id": "V2-LIVESTATE-MATCH",
+      "severity": "INFO",
+      "kind": "caliber",
+      "where": "v2 vs question-map 现盘",
+      "fact": "3/72/89=164 与现盘一致；v1 knownSnapshot 3/71/89/total163 为 2026-12-30 旧快照（build.mjs L291-298 注明早于 GK2026-WL-07），非冲突但引用时须带日期",
+      "suggestion": null
+    },
+    {
+      "id": "QM-MAPPED-CALIBER",
+      "severity": "P2",
+      "kind": "caliber",
+      "where": "question-map.json#counts.mapped",
+      "fact": "mapped=815=entries 总数，但 byStatus.active=32（needs-repair 771 / quarantined 12）；C5 通道 summary.questionMap.mapped=815 沿用「在 entries」口径，与 v2「live active」口径同名不同义",
+      "suggestion": null
+    },
+    {
+      "id": "ACC-BYDRAFT-SHAPE",
+      "severity": "P1",
+      "kind": "mislabeled-field",
+      "where": "提案采纳账-v4.json#summary.byDraft",
+      "fact": "字段名 byDraft 暗示「按草案 id 计数」，实际值是草案 check 状态计数 {\"PENDING\":5}（与 采用草案索引.summary.byState 相同）；契约 md L80 未说明此形状。build.mjs L428 `byDraft: draftsIndex.summary.byState`",
+      "suggestion": "改为 byDraftId:{p401…:n} 或更名 byDraftState 并在契约写明"
+    },
+    {
+      "id": "PV4-TOTAL",
+      "severity": "P1",
+      "kind": "count",
+      "where": "提案-其他项目-v4.json",
+      "fact": "18/18",
+      "suggestion": null
+    },
+    {
+      "id": "PV4-TO-NAMING",
+      "severity": "P2",
+      "kind": "unification",
+      "where": "提案-其他项目-v4.json#proposals[].to",
+      "fact": "同一 P-300 出现多种写法：P-301/P-300 ｜ P300/P-301",
+      "suggestion": "统一为项目总表 id（P-300），组合目标用固定分隔符；build.mjs L21 DRAFT_META p300 to=\"P300/P-301\" 与通道 \"P-301/P-300\" 不一致"
+    },
+    {
+      "id": "DRAFT-HASH-DRAFT-p401-question-knowledge",
+      "severity": "P1",
+      "kind": "stale-hash",
+      "where": "hashes.draftJson",
+      "fact": "draft.json 与索引哈希不一致",
+      "suggestion": null
+    },
+    {
+      "id": "DRAFT-TOTAL-ACCEPT-p208-stage-question-pointer",
+      "severity": "P2",
+      "kind": "count-semantics",
+      "where": "drafts[p208-stage-question-pointer]",
+      "fact": "check.total=14 但 counts.acceptance=6（passed=7）；README L53 用 check 7/14 口径，契约未解释二者关系，易误读为验收项数不一致",
+      "suggestion": null
+    },
+    {
+      "id": "DRAFT-TOTAL-ACCEPT-p210-six-card-hooks",
+      "severity": "P2",
+      "kind": "count-semantics",
+      "where": "drafts[p210-six-card-hooks]",
+      "fact": "check.total=17 但 counts.acceptance=6（passed=7）；README L53 用 check 7/14 口径，契约未解释二者关系，易误读为验收项数不一致",
+      "suggestion": null
+    },
+    {
+      "id": "DRAFT-HASH-DRAFT-p300-param-direct",
+      "severity": "P1",
+      "kind": "stale-hash",
+      "where": "hashes.draftJson",
+      "fact": "draft.json 与索引哈希不一致",
+      "suggestion": null
+    },
+    {
+      "id": "DRAFT-TOTAL-ACCEPT-p300-param-direct",
+      "severity": "P2",
+      "kind": "count-semantics",
+      "where": "drafts[p300-param-direct]",
+      "fact": "check.total=22 但 counts.acceptance=7（passed=7）；README L53 用 check 7/14 口径，契约未解释二者关系，易误读为验收项数不一致",
+      "suggestion": null
+    },
+    {
+      "id": "V4-STAGE-REF-GENERIC",
+      "severity": "P2",
+      "kind": "weak-source-ref",
+      "where": "byUnitId[*].sourceRefs",
+      "fact": "11 节的阶段包来源都指向同一个 #example.scopeUnits，未按 unit 定位（阶段桥本身无 byUnitId，v4 也未使用 example.scopeUnits 做逐节校验）",
+      "suggestion": null
+    }
+  ]
+}

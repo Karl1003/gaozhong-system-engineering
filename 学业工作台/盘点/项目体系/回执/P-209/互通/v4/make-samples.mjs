@@ -1,13 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { V4_DIR, readJsonAbs, stable } from './lib/interop-v4.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const V4 = __dirname + path.sep;
-const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, 'data', f), 'utf8'));
-const outDir = path.join(__dirname, 'samples');
+const read = (f) => readJsonAbs(path.join(V4_DIR, 'data', f));
+const outDir = path.join(V4_DIR, 'samples');
 fs.mkdirSync(outDir, { recursive: true });
-const w = (name, obj) => { fs.writeFileSync(path.join(outDir, name), JSON.stringify(obj, null, 2) + '\n', 'utf8'); return name; };
+const w = (name, obj) => { fs.writeFileSync(path.join(outDir, name), stable(obj), 'utf8'); return name; };
 
 const idx = read('统一查询索引-v4.json');
 const acc = read('提案采纳账-v4.json');

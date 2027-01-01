@@ -1,0 +1,15 @@
+const fs=require('fs');
+const p="E:/高中系统工程/学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json";
+const u=JSON.parse(fs.readFileSync(p,'utf8'));
+console.log("top keys:",Object.keys(u));
+console.log("schema",u.schema,"gen",u.generatedAt);
+console.log("counts",Object.keys(u.byQuestionId).length,Object.keys(u.byUnitId).length,Object.keys(u.byKnowledgeId).length,Object.keys(u.byModelId).length);
+console.log("aliases",Object.keys(u.aliases.p206RecordIdToKnowledgeId).length,Object.keys(u.aliases.knowledgeIdToP206RecordId).length);
+console.log("summary",JSON.stringify(u.summary,null,1));
+const u44=u.byUnitId["SX-4-4"];
+console.log("UNIT SX-4-4 keys:",Object.keys(u44));
+console.log("stage:",JSON.stringify(u44.stage));
+console.log("p208:",JSON.stringify(u44.p208));
+console.log("availability:",JSON.stringify(u44.availability));
+console.log("targets[0]:",JSON.stringify(u44.targets[0]));
+console.log("sixCard:",JSON.stringify(u44.sixCard));

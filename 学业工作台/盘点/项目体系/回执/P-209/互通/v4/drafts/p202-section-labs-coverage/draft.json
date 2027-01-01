@@ -1,0 +1,571 @@
+{
+  "schema": "p209/interop-v4/adoption-draft-v1",
+  "version": "1.0.0",
+  "draftId": "p202-section-labs-coverage",
+  "title": "P-205/P-202 section-labs 覆盖裁决：7 个在册单元不硬绑＋缺口登记（5 个数学演示仅候选），9 个 SW 未登记绑定节交 p207",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T12:00:00+08:00",
+  "status": "adoption-draft",
+  "fromProposals": [
+    "p209-v4-c5-p7"
+  ],
+  "target": {
+    "project": "P-205 学习节数据互联与深链 / P-202 学习节与跟课学（实验准入 P-300；节登记 P-207/P-402）",
+    "name": "新增 content/learning/section-lab-gaps.v1.json 缺口登记；section-labs.json 增加可选 gapRegistryRef 指针；零新增 link",
+    "files": [
+      "学业工作台/content/learning/section-lab-gaps.v1.json（新增）",
+      "学业工作台/content/learning/section-labs.json"
+    ],
+    "ownerNote": "只提案不代改：P-209 不写 section-labs.json 的 links、不改实验清单与 math-lab；数学演示模块在裁决前不得成为 labId，语文/英语无证据不硬绑。"
+  },
+  "currentState": {
+    "summary": "section-labs.json 46 links / 29 secId（WL8/HX9/SW12），labId 全部在 103 项 LAB_CATALOG、secId 全部在 map.json、nodeIds 全部合法。v3 在册 11 单元仅 4 个有可点真实实验绑定（HX-1-2、SW-1-2、WL-3-1、WL-3-4）；7 个未绑：SX-3-2/SX-4-2/SX-4-4/SX-4-5/SX-5-4、YW-1-1、YY-0-2。另有 9 个 SW 绑定节在 map 但不在 types.sections（交 p207 骨架登记）。",
+    "facts": {
+      "links": "46 条 link、29 个不同 secId（HX9/SW12/WL8）；每条 {secId,labId,nodeIds,note}；labId 全在 experiments-data.js 的 LAB_CATALOG.labs（103：WL24/HX40/SW39），secId 全在 knowledge/map.json 158 节，nodeIds⊆该节 nodes[].k（bad=0）。",
+      "units11": "v3 互通扩展索引 byUnitId 共 11 个在册单元；可点 targetType=lab 且 targetId 非空的绑定为 HX-1-2、SW-1-2、WL-3-1、WL-3-4；未绑 SX-3-2、SX-4-2、SX-4-4、SX-4-5、SX-5-4、YW-1-1、YY-0-2。SX-4-4 有 1 条 lab-anchor「数学演示.html#explog」状态待接/不可点（p300Resolved=true），另有 graph(preset=log)、formula(q=对数函数) 两个待修工具目标，均非已接通实验。",
+      "mathCandidates": "zones/lab/plugin.json#labMath 登记 math-lab.js 的 24 个交互模块（func/trig/vector/ellipse/seq/deriv/prob/solid/stats/hyper/parabola/normal/regression/indep/triangle/binomial/perm/hypergeo/condprob/bayes/explog/complex/zero/ineq），routes 为 #<id>；math-lab.js META 有中文标题（func=函数图像与变换、explog=指数函数与对数函数、zero=函数零点与二分法、trig=单位圆与三角函数等）。但这些模块不在 LAB_CATALOG，且 math-lab.js/plugin.json/数学演示.html 均无 SX/YW/YY 节 id 或 secId 映射，不能直接写进 links.labId。",
+      "ywYy": "YW-1-1（沁园春·长沙）与 YY-0-2（WELCOME UNIT Reading and Thinking）在 v3 的 lab/model/tool 目标均 targetId=null、status=无配套、clickable=false；YW-1-1 仅 resource no=1 可用，YY-0-2 连 resource 也为空。zones/lab/语文保底.html、英语保底.html 是期末练习页（无实验/演示/模拟交互）；content/toolbox/registry.json 21 个工具无语文/英语实验类（words=词句镜、text=文本处理）。",
+      "swUnindexed": "9 个 SW 绑定节在 map 但不在 types.sections：SW-2-1(SW-02)、SW-2-2(SW-04)、SW-2-5(SW-03)、SW-3-1(SW-05)、SW-3-2(SW-06)、SW-3-3(SW-07)、SW-4-1(SW-08)、SW-5-3(SW-10)、SW-6-1(SW-12)。它们 labId/secId/nodeIds 均合法，问题在题型/节登记，归 p207-types-section-registry（其 SW16 骨架含全部 9 节），本草案不撤绑。",
+      "channelAudit": "通道 audits.sectionLabs 与上述一致：links=46、byPrefix={HX:9,SW:12,WL:8}、unindexedSecIds=9、boundUnits=4、unboundUnits=7；p209-v4-c5-p7 要求「有则补 link，无则维持空并明示，不得硬绑」。"
+    }
+  },
+  "fields": [
+    {
+      "field": "section-lab-gaps.v1.json（新增缺口登记文件，units[7] + unindexedLabSections[9] + contractRules[6]）",
+      "location": "学业工作台/content/learning/section-lab-gaps.v1.json（新文件，与 section-labs.json 同目录）",
+      "current": "无缺口登记文件；7 个未绑单元与 9 个未登记 SW 节只散落在 v3 索引/通道审计，P-205/P-202 无字段级处置口径。",
+      "proposed": "新增 schema=learning/section-lab-gaps/v1 的提案文件：7 个单元逐条给 disposition、boundLinkCount、v3Evidence、candidateTargets、nextAction；5 个数学单元各挂 1 个 bindable=false 的 title-semantic 候选（SX-3-2→func/low、SX-4-2→explog/medium、SX-4-4→explog/high 并附 v3 待接锚点、SX-4-5→zero/high、SX-5-4→trig/medium）；YW/YY candidates=[] 并写无配套证据；9 个 SW 节给 keep-existing-link-pending-types-registration 处置与 crossDraft=p207；附 6 条准入契约与统计。",
+      "why": "把「不能硬绑」与「候选但未裁决」显式登记，避免后续把数学演示模块误当 LAB_CATALOG 实验、或给语文/英语伪造实验绑定；缺口可被 check 与 P-205/P-202 复核。",
+      "compat": "additive-new-file"
+    },
+    {
+      "field": "section-labs.json#/gapRegistryRef（可选指针，新增 1 个键）",
+      "location": "学业工作台/content/learning/section-labs.json#/gapRegistryRef",
+      "current": "顶层仅 schema/note/links 三个键，无缺口文件引用。",
+      "proposed": "新增字符串键 gapRegistryRef=\"section-lab-gaps.v1.json\"（同目录相对文件名）；不改动 links 数组任何元素。",
+      "why": "让实验挂接数据的消费方与生成器能发现缺口登记；纯增量可选字段，旧读取方忽略即可。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "实验/演示准入契约（写入 gap 文件 contractRules，作为补绑前置条件）",
+      "location": "section-lab-gaps.v1.json#/contractRules",
+      "current": "section-labs.json 仅 note 说明实验源头为 LAB_CATALOG，未把数学演示模块、nodeIds 子集、无证据学科的禁止项写成可校验规则。",
+      "proposed": "六条规则：labId∈103 catalog；secId∈map 且 nodeIds⊆nodes；24 个 math module 不是实验、转正前禁止入 links.labId；候选只能在 gap 文件且 bindable=false，转正需 catalog/demo 契约+secId 映射+P-205/P-202/P-300 裁决+锚点接通；YW/YY 无证据 candidates 必须为空、禁止跨学科冒充；本草案零 link 增删改。",
+      "why": "把 p7「不得硬绑」落成 check.mjs 可执行的判据，判据只写一处（gap 文件），避免各消费方重复解释。",
+      "compat": "documentation-only"
+    },
+    {
+      "field": "与 p207/P-300 的衔接字段（crossDraft / bindBlockers / nextAction）",
+      "location": "gap 文件 units[].nextAction、unindexedLabSections[].crossDraft、candidateTargets[].bindBlockers",
+      "current": "9 个 SW 节未登记 types 与 7 单元无实验是两类问题，通道里并列但无互相引用。",
+      "proposed": "9 个 SW 节 crossDraft=p207-types-section-registry（骨架登记后仍需 P-402 题型，不影响实验 link 合法性）；数学候选的阻塞项明确指向 P-300 实验清单与 secId 映射；YW/YY 缺口待内容线生产真实实验。",
+      "why": "防止把「题型未登记」误判成「实验绑错」而撤掉合法 link，也防止把「演示模块」误升级为实验。",
+      "compat": "documentation-only"
+    }
+  ],
+  "ops": [
+    {
+      "op": "test",
+      "path": "学业工作台/content/learning/section-labs.json#/schema",
+      "value": "learning/section-labs/v1",
+      "why": "修前现状钉住：section-labs.json schema 未变。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/content/learning/section-labs.json#/links/0/secId",
+      "value": "WL-1-3",
+      "why": "修前现状钉住：links[0].secId=WL-1-3（首条 link 顺序，防止整文件被替换后误判为已采纳）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/content/learning/section-labs.json#/links/0/labId",
+      "value": "WL-01",
+      "why": "修前现状钉住：links[0].labId=WL-01（属于 LAB_CATALOG）。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/section-lab-gaps.v1.json",
+      "value": {
+        "schema": "learning/section-lab-gaps/v1",
+        "version": "1.0.0",
+        "status": "proposed",
+        "generatedAt": "2027-01-01T12:00:00+08:00",
+        "owner": "P-209 应试专项（互通 v4 并行通道）",
+        "adoptionOwner": "P-205 学习节数据互联 / P-202 学习节与跟课学（实验清单与实验准入：P-300；题型/节登记：P-402/P-207）",
+        "sourceEvidence": {
+          "sectionLabs": "学业工作台/content/learning/section-labs.json",
+          "knowledgeMap": "学业工作台/content/knowledge/map.json",
+          "typesRegistry": "学业工作台/content/learning/types.json",
+          "labCatalog": "学业工作台/应用/zones/lab/experiments-data.js",
+          "labPlugin": "学业工作台/应用/zones/lab/plugin.json",
+          "mathLab": "学业工作台/应用/zones/lab/math-lab.js",
+          "v3Index": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json",
+          "channelAudit": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/channels/content-resource/channel.json#summary.audits.sectionLabs"
+        },
+        "contractRules": [
+          "section-labs.json#/links[*].labId 必须属于 experiments-data.js 的 window.LAB_CATALOG.labs[].id（基线 103：WL24/HX40/SW39）。",
+          "links[*].secId 必须存在于 knowledge/map.json 的 158 节；links[*].nodeIds 必须是该节 nodes[].k 的子集。",
+          "plugin.json#labMath.modules 的 24 个数学演示模块（func/trig/vector/ellipse/seq/deriv/prob/solid/stats/hyper/parabola/normal/regression/indep/triangle/binomial/perm/hypergeo/condprob/bayes/explog/complex/zero/ineq）是交互演示模块，不是 LAB_CATALOG 实验；在 P-300 建立实验条目或显式 demo 契约并补齐 secId 映射前，禁止写入 links.labId。",
+          "候选演示只能登记在本文件 units[].candidateTargets 且 bindable=false；转正必须同时满足：catalog 条目或 demo 契约、secId→target 映射、P-205/P-202 与 P-300 裁决、v3 锚点接通可点。",
+          "YW-1-1、YY-0-2 在取得真实实验/演示证据前 candidateTargets 必须为空数组，禁止用数学/物理/化学/生物模块或普通工具冒充。",
+          "本缺口登记不新增、不删除、不修改任何 section-labs.json link（基线 46 条保持不变）；section-labs.json 仅允许增加可选的 /gapRegistryRef 指针。"
+        ],
+        "statistics": {
+          "sectionLabsLinks": 46,
+          "distinctSecIds": 29,
+          "byPrefix": {
+            "HX": 9,
+            "SW": 12,
+            "WL": 8
+          },
+          "catalogLabs": 103,
+          "catalogBySubject": {
+            "WL": 24,
+            "HX": 40,
+            "SW": 39
+          },
+          "inRegisterUnits": 11,
+          "boundUnits": 4,
+          "unboundUnits": 7,
+          "unindexedSwSections": 9,
+          "mathDemoModules": 24,
+          "gapUnits": 7,
+          "candidateUnits": 5,
+          "emptyCandidateUnits": 2
+        },
+        "boundUnits": [
+          "HX-1-2",
+          "SW-1-2",
+          "WL-3-1",
+          "WL-3-4"
+        ],
+        "unboundUnits": [
+          "SX-3-2",
+          "SX-4-2",
+          "SX-4-4",
+          "SX-4-5",
+          "SX-5-4",
+          "YW-1-1",
+          "YY-0-2"
+        ],
+        "units": [
+          {
+            "unitId": "SX-3-2",
+            "title": "3.2 函数的基本性质",
+            "chapter": "第三章 函数的概念与性质",
+            "disposition": "candidate-demo-registered-not-bindable",
+            "boundLinkCount": 0,
+            "v3Evidence": {
+              "p205Covered": false,
+              "p205LinkCount": 0,
+              "labTargets": [],
+              "nullSupportTargets": []
+            },
+            "candidateTargets": [
+              {
+                "kind": "math-demo-module",
+                "targetId": "func",
+                "hash": "#func",
+                "entryFile": "学业工作台/应用/zones/lab/数学演示.html",
+                "moduleFile": "学业工作台/应用/zones/lab/math-lab.js",
+                "title": "函数图像与变换",
+                "matchBasis": "title-semantic-only-unverified",
+                "confidence": "low",
+                "semanticNote": "节标题「函数的基本性质」；func 模块为函数图像与变换，仅可作图像表征候选，不覆盖单调性/奇偶性/最值的实验探究，语义匹配弱。",
+                "bindable": false,
+                "bindBlockers": [
+                  "不在 experiments-data.js 的 LAB_CATALOG（现 103 项仅 WL24/HX40/SW39，无数学）",
+                  "math-lab.js/plugin.json/数学演示.html 全仓无 SX/YW/YY 节 id，缺少 secId→演示模块映射",
+                  "未经 P-205/P-202（实验清单 owner P-300）裁决为可挂实验；v3 锚点状态为待接/不可点"
+                ]
+              }
+            ],
+            "nextAction": "P-205/P-202 会同 P-300 核验该数学演示是否可作为该节实验/演示：若转正，须先在 LAB_CATALOG 建立条目（或显式 demo 契约）并补 secId→模块映射、接通 v3 待接锚点，再由 P-202 提 section-labs link 增补 op；裁决前 bindable=false，禁止写入 links.labId。"
+          },
+          {
+            "unitId": "SX-4-2",
+            "title": "4.2 指数函数",
+            "chapter": "第四章 指数函数与对数函数",
+            "disposition": "candidate-demo-registered-not-bindable",
+            "boundLinkCount": 0,
+            "v3Evidence": {
+              "p205Covered": false,
+              "p205LinkCount": 0,
+              "labTargets": [],
+              "nullSupportTargets": []
+            },
+            "candidateTargets": [
+              {
+                "kind": "math-demo-module",
+                "targetId": "explog",
+                "hash": "#explog",
+                "entryFile": "学业工作台/应用/zones/lab/数学演示.html",
+                "moduleFile": "学业工作台/应用/zones/lab/math-lab.js",
+                "title": "指数函数与对数函数",
+                "matchBasis": "title-semantic-only-unverified",
+                "confidence": "medium",
+                "semanticNote": "节标题「指数函数」；explog 模块为指数函数与对数函数，主题直接相关，但仍是交互式演示而非 LAB_CATALOG 学生实验。",
+                "bindable": false,
+                "bindBlockers": [
+                  "不在 experiments-data.js 的 LAB_CATALOG（现 103 项仅 WL24/HX40/SW39，无数学）",
+                  "math-lab.js/plugin.json/数学演示.html 全仓无 SX/YW/YY 节 id，缺少 secId→演示模块映射",
+                  "未经 P-205/P-202（实验清单 owner P-300）裁决为可挂实验；v3 锚点状态为待接/不可点"
+                ]
+              }
+            ],
+            "nextAction": "P-205/P-202 会同 P-300 核验该数学演示是否可作为该节实验/演示：若转正，须先在 LAB_CATALOG 建立条目（或显式 demo 契约）并补 secId→模块映射、接通 v3 待接锚点，再由 P-202 提 section-labs link 增补 op；裁决前 bindable=false，禁止写入 links.labId。"
+          },
+          {
+            "unitId": "SX-4-4",
+            "title": "4.4 对数函数",
+            "chapter": "第四章 指数函数与对数函数",
+            "disposition": "candidate-demo-registered-not-bindable",
+            "boundLinkCount": 0,
+            "v3Evidence": {
+              "p205Covered": true,
+              "p205LinkCount": 5,
+              "labTargets": [
+                {
+                  "targetType": "lab-anchor",
+                  "targetId": "数学演示.html#explog",
+                  "status": "待接",
+                  "clickable": false,
+                  "p300Resolved": true,
+                  "params": {
+                    "hash": "#explog"
+                  }
+                }
+              ],
+              "nullSupportTargets": []
+            },
+            "candidateTargets": [
+              {
+                "kind": "math-demo-module",
+                "targetId": "explog",
+                "hash": "#explog",
+                "entryFile": "学业工作台/应用/zones/lab/数学演示.html",
+                "moduleFile": "学业工作台/应用/zones/lab/math-lab.js",
+                "title": "指数函数与对数函数",
+                "matchBasis": "title-semantic-only-unverified",
+                "confidence": "high",
+                "semanticNote": "节标题「对数函数」；explog 模块覆盖对数函数。v3 byUnitId[SX-4-4] 已存在待接锚点 数学演示.html#explog（status=待接、clickable=false、p300Resolved=true），另有 graph(preset=log)、formula(q=对数函数) 两个待修工具目标。",
+                "bindable": false,
+                "bindBlockers": [
+                  "不在 experiments-data.js 的 LAB_CATALOG（现 103 项仅 WL24/HX40/SW39，无数学）",
+                  "math-lab.js/plugin.json/数学演示.html 全仓无 SX/YW/YY 节 id，缺少 secId→演示模块映射",
+                  "未经 P-205/P-202（实验清单 owner P-300）裁决为可挂实验；v3 锚点状态为待接/不可点"
+                ]
+              }
+            ],
+            "nextAction": "P-205/P-202 会同 P-300 核验该数学演示是否可作为该节实验/演示：若转正，须先在 LAB_CATALOG 建立条目（或显式 demo 契约）并补 secId→模块映射、接通 v3 待接锚点，再由 P-202 提 section-labs link 增补 op；裁决前 bindable=false，禁止写入 links.labId。"
+          },
+          {
+            "unitId": "SX-4-5",
+            "title": "4.5 函数的应用（二）",
+            "chapter": "第四章 指数函数与对数函数",
+            "disposition": "candidate-demo-registered-not-bindable",
+            "boundLinkCount": 0,
+            "v3Evidence": {
+              "p205Covered": false,
+              "p205LinkCount": 0,
+              "labTargets": [],
+              "nullSupportTargets": []
+            },
+            "candidateTargets": [
+              {
+                "kind": "math-demo-module",
+                "targetId": "zero",
+                "hash": "#zero",
+                "entryFile": "学业工作台/应用/zones/lab/数学演示.html",
+                "moduleFile": "学业工作台/应用/zones/lab/math-lab.js",
+                "title": "函数零点与二分法",
+                "matchBasis": "title-semantic-only-unverified",
+                "confidence": "high",
+                "semanticNote": "节标题「函数的应用（二）」，核心为零点存在定理与二分法；zero 模块即「函数零点与二分法」，主题对应强。",
+                "bindable": false,
+                "bindBlockers": [
+                  "不在 experiments-data.js 的 LAB_CATALOG（现 103 项仅 WL24/HX40/SW39，无数学）",
+                  "math-lab.js/plugin.json/数学演示.html 全仓无 SX/YW/YY 节 id，缺少 secId→演示模块映射",
+                  "未经 P-205/P-202（实验清单 owner P-300）裁决为可挂实验；v3 锚点状态为待接/不可点"
+                ]
+              }
+            ],
+            "nextAction": "P-205/P-202 会同 P-300 核验该数学演示是否可作为该节实验/演示：若转正，须先在 LAB_CATALOG 建立条目（或显式 demo 契约）并补 secId→模块映射、接通 v3 待接锚点，再由 P-202 提 section-labs link 增补 op；裁决前 bindable=false，禁止写入 links.labId。"
+          },
+          {
+            "unitId": "SX-5-4",
+            "title": "5.4 三角函数的图象与性质",
+            "chapter": "第五章 三角函数",
+            "disposition": "candidate-demo-registered-not-bindable",
+            "boundLinkCount": 0,
+            "v3Evidence": {
+              "p205Covered": false,
+              "p205LinkCount": 0,
+              "labTargets": [],
+              "nullSupportTargets": []
+            },
+            "candidateTargets": [
+              {
+                "kind": "math-demo-module",
+                "targetId": "trig",
+                "hash": "#trig",
+                "entryFile": "学业工作台/应用/zones/lab/数学演示.html",
+                "moduleFile": "学业工作台/应用/zones/lab/math-lab.js",
+                "title": "单位圆与三角函数",
+                "matchBasis": "title-semantic-only-unverified",
+                "confidence": "medium",
+                "semanticNote": "节标题「三角函数的图象与性质」；trig 模块为单位圆与三角函数，可作图像/单位圆演示候选，但是否构成实验需 P-300 裁决。",
+                "bindable": false,
+                "bindBlockers": [
+                  "不在 experiments-data.js 的 LAB_CATALOG（现 103 项仅 WL24/HX40/SW39，无数学）",
+                  "math-lab.js/plugin.json/数学演示.html 全仓无 SX/YW/YY 节 id，缺少 secId→演示模块映射",
+                  "未经 P-205/P-202（实验清单 owner P-300）裁决为可挂实验；v3 锚点状态为待接/不可点"
+                ]
+              }
+            ],
+            "nextAction": "P-205/P-202 会同 P-300 核验该数学演示是否可作为该节实验/演示：若转正，须先在 LAB_CATALOG 建立条目（或显式 demo 契约）并补 secId→模块映射、接通 v3 待接锚点，再由 P-202 提 section-labs link 增补 op；裁决前 bindable=false，禁止写入 links.labId。"
+          },
+          {
+            "unitId": "YW-1-1",
+            "title": "沁园春·长沙",
+            "chapter": "第一单元",
+            "disposition": "no-bindable-lab-gap-registered",
+            "boundLinkCount": 0,
+            "v3Evidence": {
+              "p205Covered": true,
+              "p205LinkCount": 4,
+              "labTargets": [
+                {
+                  "targetType": "lab",
+                  "targetId": null,
+                  "status": "无配套",
+                  "clickable": false,
+                  "p300Resolved": false,
+                  "params": {}
+                }
+              ],
+              "nullSupportTargets": [
+                {
+                  "targetType": "lab",
+                  "status": "无配套"
+                },
+                {
+                  "targetType": "model",
+                  "status": "无配套"
+                },
+                {
+                  "targetType": "tool",
+                  "status": "无配套"
+                }
+              ]
+            },
+            "candidateTargets": [],
+            "nextAction": "P-205/P-202 登记为「无配套实验/演示」缺口：不硬绑其他学科实验或工具；若后续内容线生产真实实验，按同一准入（labId∈LAB_CATALOG、secId∈map、nodeIds⊆map）补 link。",
+            "noBindingReason": "v3 byUnitId 中 lab/model/tool 目标 targetId=null、status=无配套、clickable=false（YW-1-1 另有 resource no=1 可用；YY-0-2 的 resource 亦为 null）。zones/lab 下语文保底.html、英语保底.html 为期末练习页（不含实验/演示/模拟交互）；content/toolbox/registry.json 21 个工具中无语文/英语实验类（words=词句镜、text=文本处理，均非实验）。无真实可绑条目，按「不硬绑＋缺口登记」处理。"
+          },
+          {
+            "unitId": "YY-0-2",
+            "title": "Reading and Thinking",
+            "chapter": "WELCOME UNIT",
+            "disposition": "no-bindable-lab-gap-registered",
+            "boundLinkCount": 0,
+            "v3Evidence": {
+              "p205Covered": true,
+              "p205LinkCount": 4,
+              "labTargets": [
+                {
+                  "targetType": "lab",
+                  "targetId": null,
+                  "status": "无配套",
+                  "clickable": false,
+                  "p300Resolved": false,
+                  "params": {}
+                }
+              ],
+              "nullSupportTargets": [
+                {
+                  "targetType": "lab",
+                  "status": "无配套"
+                },
+                {
+                  "targetType": "model",
+                  "status": "无配套"
+                },
+                {
+                  "targetType": "tool",
+                  "status": "无配套"
+                },
+                {
+                  "targetType": "resource",
+                  "status": "无配套"
+                }
+              ]
+            },
+            "candidateTargets": [],
+            "nextAction": "P-205/P-202 登记为「无配套实验/演示」缺口：不硬绑其他学科实验或工具；若后续内容线生产真实实验，按同一准入（labId∈LAB_CATALOG、secId∈map、nodeIds⊆map）补 link。",
+            "noBindingReason": "v3 byUnitId 中 lab/model/tool 目标 targetId=null、status=无配套、clickable=false（YW-1-1 另有 resource no=1 可用；YY-0-2 的 resource 亦为 null）。zones/lab 下语文保底.html、英语保底.html 为期末练习页（不含实验/演示/模拟交互）；content/toolbox/registry.json 21 个工具中无语文/英语实验类（words=词句镜、text=文本处理，均非实验）。无真实可绑条目，按「不硬绑＋缺口登记」处理。"
+          }
+        ],
+        "unindexedLabSections": [
+          {
+            "secId": "SW-2-1",
+            "labIds": [
+              "SW-02"
+            ],
+            "labTitles": [
+              "检测生物组织中的糖类、脂肪和蛋白质"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          },
+          {
+            "secId": "SW-2-2",
+            "labIds": [
+              "SW-04"
+            ],
+            "labTitles": [
+              "检测细胞中的无机盐与水分（拓展）"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          },
+          {
+            "secId": "SW-2-5",
+            "labIds": [
+              "SW-03"
+            ],
+            "labTitles": [
+              "观察 DNA 和 RNA 在细胞中的分布（旧教材拓展）"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          },
+          {
+            "secId": "SW-3-1",
+            "labIds": [
+              "SW-05"
+            ],
+            "labTitles": [
+              "体验制备细胞膜的方法（旧教材拓展）"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          },
+          {
+            "secId": "SW-3-2",
+            "labIds": [
+              "SW-06"
+            ],
+            "labTitles": [
+              "用高倍显微镜观察叶绿体和细胞质的流动"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          },
+          {
+            "secId": "SW-3-3",
+            "labIds": [
+              "SW-07"
+            ],
+            "labTitles": [
+              "尝试制作真核细胞的三维结构模型"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          },
+          {
+            "secId": "SW-4-1",
+            "labIds": [
+              "SW-08"
+            ],
+            "labTitles": [
+              "探究植物细胞的吸水和失水"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          },
+          {
+            "secId": "SW-5-3",
+            "labIds": [
+              "SW-10"
+            ],
+            "labTitles": [
+              "探究酵母菌细胞呼吸的方式"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          },
+          {
+            "secId": "SW-6-1",
+            "labIds": [
+              "SW-12"
+            ],
+            "labTitles": [
+              "观察根尖分生区组织细胞的有丝分裂"
+            ],
+            "disposition": "keep-existing-link-pending-types-registration",
+            "crossDraft": "p207-types-section-registry",
+            "reason": "labId 全部在 LAB_CATALOG、secId 在 map.json、nodeIds 合法；缺口是 types.sections 未登记该节（p207 Phase A 的 SW16 骨架覆盖此 9 节），不是实验绑定错误。不撤绑、不伪造题型；若 P-205/P-202 复核认为教学匹配不当，另案提 link 修改 op。"
+          }
+        ]
+      },
+      "why": "新增缺口登记文件（提案态）：7 单元不硬绑/候选登记 + 9 SW 未登记节处置 + 准入契约；不触碰任何现有 link。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/section-labs.json#/gapRegistryRef",
+      "value": "section-lab-gaps.v1.json",
+      "why": "可选指针：同目录相对文件名；纯增量，不改变 links。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "description": "现有 46 条 link 全部合法且本草案零增删改：labId∈LAB_CATALOG（103）、secId∈map.json（158）、nodeIds⊆该节 nodes；采纳后 links 仍为 46 条且 labId 多重集不变。",
+      "how": "check.mjs 实时解析 catalog/map/section-labs 并比对采纳前后计数与首条锚点；任何 catalog 外 id（含 24 个 math module）或 map 外 secId 判 FAIL。"
+    },
+    {
+      "id": "A2",
+      "description": "7 个未绑单元逐条登记且口径正确：SX-3-2/SX-4-2/SX-4-4/SX-4-5/SX-5-4 各有 1 个 bindable=false 候选，targetId∈labMath.modules 且 hash=routes[id]，matchBasis=title-semantic-only-unverified；YW-1-1/YY-0-2 candidateTargets=[] 且记录 v3 三目标 null「无配套」证据。",
+      "how": "check.mjs 读 gap 文件，逐单元核对 id 集合、候选合法性与空数组；YW/YY 出现任何候选即 FAIL（禁止数学/跨学科冒充）。"
+    },
+    {
+      "id": "A3",
+      "description": "9 个未登记 SW 节处置可追溯：gap.unindexedLabSections 的 secId/labIds 与 section-labs.json 现有 link 完全一致，disposition=keep-existing-link-pending-types-registration、crossDraft=p207-types-section-registry；不得借本草案撤绑或新增题型。",
+      "how": "check.mjs 用当前 links 重算 9 节并与 gap 逐条比对。"
+    },
+    {
+      "id": "A4",
+      "description": "候选不得进入实验绑定：section-labs.json#/links[*].labId 不得出现 func/trig/explog/zero/ineq 等 24 个 math module id，也不得出现「数学演示.html#」锚点；除非 P-300 已先把该目标纳入 LAB_CATALOG 或显式 demo 契约并补 secId 映射（另案，不在本草案）。",
+      "how": "check.mjs 对全部 link.labId 做 module 集合差集；命中即 FAIL。"
+    },
+    {
+      "id": "A5",
+      "description": "指针与文件一致：section-labs.json#/gapRegistryRef=\"section-lab-gaps.v1.json\" 且同目录文件可 JSON.parse、schema=learning/section-lab-gaps/v1；gap.statistics 与现盘重算（46/29、103、11/4/7、9、24）一致。",
+      "how": "check.mjs 解析指针目标并复算全部统计字段。"
+    },
+    {
+      "id": "A6",
+      "description": "覆盖口径与上游一致：11 个在册单元 bound=4/unbound=7 与 v3 byUnitId、通道 audits.sectionLabs 完全一致；P-205/P-202 后续补绑必须走同一准入（catalog/demo 契约+secId 映射+裁决），补绑后 gap 对应单元 disposition 转为 bound 并保留裁决证据，check 同步更新。",
+      "how": "check.mjs 交叉比对 v3 索引与 channel.json audits；gap 与两者不一致判 FAIL；补绑完成态由 owner 回执与 check 新版本确认。"
+    }
+  ],
+  "risk": "数学 24 个演示模块与高中数学主题高度相关，最容易被误当成「可直接补绑的实验」写入 links.labId，但它们不在 LAB_CATALOG、无 secId 映射、v3 锚点尚未接通；一旦硬绑，会出现 labId 无法在实验目录解析、nodeIds 无对应节点、点击不可用的假接通。YW/YY 无任何实验/演示证据，硬绑其他学科实验属于错配。9 个 SW 节的问题是 types 未登记（p207），撤实验绑定会误删合法 link。",
+  "rollback": "本草案仅新增 v4/drafts/p202-section-labs-coverage/ 三个文件，未改目标文件。采纳后回滚：删除 学业工作台/content/learning/section-lab-gaps.v1.json 与 section-labs.json#/gapRegistryRef 键即可；links 数组从未被修改，无需恢复数据。",
+  "nonGoals": [
+    "不新增/删除/修改 section-labs.json 的任何 link（46 条保持不变）",
+    "不把 24 个 math-lab 模块写入 links.labId 或 nodeIds（转正另案归 P-300/P-205）",
+    "不为 YW-1-1/YY-0-2 编造实验、演示或工具绑定",
+    "不替 P-207 补 types 题型、不替 P-402 生产内容",
+    "不改 experiments-data.js、lab-manifest.js、plugin.json、math-lab.js、toolbox/registry.json",
+    "不执行目标项目脚本、不 git、不部署"
+  ]
+}

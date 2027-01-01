@@ -1,0 +1,1841 @@
+{
+  "total": 223,
+  "pass": 223,
+  "fail": 0,
+  "liveMutations": [
+    {
+      "draft": "p210-six-card-hooks",
+      "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json",
+      "snapshotBytes": 3402689,
+      "nowBytes": 3403101,
+      "snapshotSha16": "4a7be9911dc5173e",
+      "nowSha16": "455ce1aa32ba6c95",
+      "mtime": "2027-01-01T03:32:25.852Z",
+      "note": "v4 生成产物在审计窗口内被主窗重建（mtime 11:32:25+08）；questions/withUnit/六节计数事实仍成立（见下）；草案 sourceSnapshot 本就要求回填时重算哈希，不构成锚点失效"
+    }
+  ],
+  "checks": [
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "question-map.json bytes=602048",
+      "pass": true,
+      "expected": 602048,
+      "actual": 602048,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "question-map 顶层键",
+      "pass": true,
+      "expected": "schema,note,counts,entries,unmapped",
+      "actual": [
+        "schema",
+        "note",
+        "counts",
+        "entries",
+        "unmapped"
+      ],
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "entries=815",
+      "pass": true,
+      "expected": 815,
+      "actual": 815,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "unmapped=76",
+      "pass": true,
+      "expected": 76,
+      "actual": 76,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "schema",
+      "pass": true,
+      "expected": "learning/question-map/v1",
+      "actual": "learning/question-map/v1",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "/questionKnowledgeRef 不存在",
+      "pass": true,
+      "expected": "undefined",
+      "actual": null,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "/entries/386.id=GK2026-SX-06",
+      "pass": true,
+      "expected": "GK2026-SX-06",
+      "actual": "GK2026-SX-06",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "/entries/386.knowledge 字符串",
+      "pass": true,
+      "expected": "含函数最值的字符串",
+      "actual": "函数最值与恒成立（含参指数型分式函数）",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "/entries/631.id=GK2026-SX-13",
+      "pass": true,
+      "expected": "GK2026-SX-13",
+      "actual": "GK2026-SX-13",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "/entries/291.id=GK2026-SX-19",
+      "pass": true,
+      "expected": "GK2026-SX-19",
+      "actual": "GK2026-SX-19",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "GK active=3",
+      "pass": true,
+      "expected": 3,
+      "actual": 3,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "学业工作台/应用/scripts/build-relations.mjs#L331 含「questionMapOut」",
+      "pass": true,
+      "expected": "L331 includes \"questionMapOut\"",
+      "actual": "const questionMapOut = {",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "学业工作台/应用/scripts/build-relations.mjs#L331-348 含「unmapped」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "L331-348 无 questionKnowledgeRef",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "L136 为 entry 白名单 clean 对象（addEntry 函数体内）",
+      "pass": true,
+      "expected": "const clean 白名单",
+      "actual": "const clean = { id: entry.id, source: entry.source, subject: entry.subject, secId: entry.secId, typeId: entry.typeId, level: entry.level, reason: entry.reason };",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "L136 所属函数为 addEntry",
+      "pass": true,
+      "expected": "addEntry 定义于 L136 之前",
+      "actual": "L126: function addEntry(entry) {",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "admission-status GK2026-SX-06 active",
+      "pass": true,
+      "expected": "active",
+      "actual": "active",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "admission statusUpdatedAt=2026-12-25",
+      "pass": true,
+      "expected": "2026-12-25*",
+      "actual": "2026-12-25",
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "候选包 163 键",
+      "pass": true,
+      "expected": 163,
+      "actual": 163,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "候选样例六字段",
+      "pass": true,
+      "expected": "6 fields",
+      "actual": [
+        "questionId",
+        "subject",
+        "secId",
+        "typeId",
+        "level",
+        "unitId"
+      ],
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "候选无 knowledge/exam 字段",
+      "pass": true,
+      "expected": "absent",
+      "actual": [
+        "questionId",
+        "subject",
+        "secId",
+        "typeId",
+        "level",
+        "unitId"
+      ],
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "v1 directQuestionKnowledgeLinks=0",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "v1 pendingP401=true",
+      "pass": true,
+      "expected": true,
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "v1 学习吸收层单元 1234",
+      "pass": true,
+      "expected": 1234,
+      "actual": 1234,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "v1 knowledge 单元 825",
+      "pass": true,
+      "expected": 825,
+      "actual": 825,
+      "evidence": null
+    },
+    {
+      "draft": "p401-question-knowledge",
+      "anchor": "knowledge 单元带题号外键=0",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "v0.4 契约 3329B",
+      "pass": true,
+      "expected": 3329,
+      "actual": 3329,
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md#L17 含「v0.3」",
+      "pass": true,
+      "expected": "L17 includes \"v0.3\"",
+      "actual": "其余顶层字段、`items[]`、`deferred[]`、`reasonCode` 定义同 v0.3。",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.3.md#L25 含「items」",
+      "pass": true,
+      "expected": "L25 includes \"items\"",
+      "actual": "## `items[]` 字段",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.3.md#L34 含「source」",
+      "pass": true,
+      "expected": "L34 includes \"source\"",
+      "actual": "| `source` | enum | 否 | `dueQueue`（P-204 回炉到期）/ `slice`（当前节）/ `stage`（旧阶段保底，兼容保留）/ `self`（自主加练）/ `phasePack`（阶段包下一单元起步等）；缺省视为 `slice` |",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.3.md#L35 含「overflow」",
+      "pass": true,
+      "expected": "L35 includes \"overflow\"",
+      "actual": "| `overflow` | boolean | 否 | 仅单件 R1 超容例外时为 `true`；其他任务不得带 |",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "todayPlan.example.json 642B",
+      "pass": true,
+      "expected": 642,
+      "actual": 642,
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "example schema",
+      "pass": true,
+      "expected": "workbench/today-plan/v0",
+      "actual": "workbench/today-plan/v0",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "example items=2",
+      "pass": true,
+      "expected": 2,
+      "actual": 2,
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "example item 五键",
+      "pass": true,
+      "expected": "unitId,taskId,title,reasonCode,minutes",
+      "actual": [
+        "unitId|taskId|title|reasonCode|minutes",
+        "unitId|taskId|title|reasonCode|minutes"
+      ],
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "example 无 questionIds",
+      "pass": true,
+      "expected": "absent",
+      "actual": "present?",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "checker 8039B",
+      "pass": true,
+      "expected": 8039,
+      "actual": 8039,
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-201/check-today-plan.mjs#L15 含「const req」",
+      "pass": true,
+      "expected": "L15 includes \"const req\"",
+      "actual": "const req = ['date', 'capacityMin', 'subjectName', 'sliceTitle', 'items', 'deferred', 'source'];",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "L15 顶层必填 7 键",
+      "pass": true,
+      "expected": 7,
+      "actual": "const req = ['date', 'capacityMin', 'subjectName', 'sliceTitle', 'items', 'deferred', 'source'];",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-201/check-today-plan.mjs#L44 含「reasonCode」",
+      "pass": true,
+      "expected": "L44 includes \"reasonCode\"",
+      "actual": "for (const k of ['unitId', 'taskId', 'title', 'reasonCode', 'minutes']) if (it[k] === undefined) errs.push(`item 缺 ${k}`);",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-201/check-today-plan.mjs#L43 含「for」",
+      "pass": true,
+      "expected": "L43 includes \"for\"",
+      "actual": "for (const it of plan.items || []) {",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "L44 必填数组恰五键",
+      "pass": true,
+      "expected": "five keys no questionIds",
+      "actual": "for (const k of ['unitId', 'taskId', 'title', 'reasonCode', 'minutes']) if (it[k] === undefined) errs.push(`item 缺 ${k}`);",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L168 含「questionIds」",
+      "pass": true,
+      "expected": "L168 includes \"questionIds\"",
+      "actual": "questionIds: pending.slice(),",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L383 含「out.push」",
+      "pass": true,
+      "expected": "L383 includes \"out.push\"",
+      "actual": "out.push({ unitId: it.unitId || '', taskId: it.taskId, title: it.title || '', reasonCode, minutes: it.minutes, source });",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L378-382 含「R2」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "L383 投影六键无 questionIds",
+      "pass": true,
+      "expected": "six keys",
+      "actual": "out.push({ unitId: it.unitId || '', taskId: it.taskId, title: it.title || '', reasonCode, minutes: it.minutes, source });",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "接口字段表 1417B",
+      "pass": true,
+      "expected": 1417,
+      "actual": 1417,
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-201/接口字段表.md#L6 含「P-204」",
+      "pass": true,
+      "expected": "L6 includes \"P-204\"",
+      "actual": "| P-204 回炉 | 到期队列条目 → `items` 的 `{taskId, unitId, title, reasonCode:\"R1\", minutes}`、`source:\"dueQueue\"` | `deferred` 中顺延任务、当天已排回炉项 | 回炉只影响明天排程；不改当天已定 `items`，不写回阶段包 |",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "v2 契约 todayPlan.contractVersion=v0.4",
+      "pass": true,
+      "expected": "v0.4",
+      "actual": "v0.4",
+      "evidence": null
+    },
+    {
+      "draft": "p201-todayplan-questionids",
+      "anchor": "v2 carriesQuestionIds=false",
+      "pass": true,
+      "expected": false,
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "schema 6579B",
+      "pass": true,
+      "expected": 6579,
+      "actual": 6579,
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "schema sha16 fdd38317f0dbcf6a",
+      "pass": true,
+      "expected": "fdd38317f0dbcf6a",
+      "actual": "fdd38317f0dbcf6a",
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "$id",
+      "pass": true,
+      "expected": "workbench/stage-pack/v0.1",
+      "actual": "workbench/stage-pack/v0.1",
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "required=13",
+      "pass": true,
+      "expected": 13,
+      "actual": 13,
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "properties=16",
+      "pass": true,
+      "expected": 16,
+      "actual": 16,
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "顶层未声明 additionalProperties:false",
+      "pass": true,
+      "expected": "not false",
+      "actual": null,
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "passLine.required=[section]",
+      "pass": true,
+      "expected": "[\"section\"]",
+      "actual": "[\"section\"]",
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "passLine 无 properties",
+      "pass": true,
+      "expected": "undefined",
+      "actual": null,
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "passLine 键",
+      "pass": true,
+      "expected": "type,required",
+      "actual": [
+        "type",
+        "required"
+      ],
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "units[].properties 四键",
+      "pass": true,
+      "expected": "unitId,state,title,order",
+      "actual": [
+        "unitId",
+        "state",
+        "title",
+        "order"
+      ],
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "example 3721B",
+      "pass": true,
+      "expected": 3721,
+      "actual": 3721,
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "example sha16 3000e3e71832e24e",
+      "pass": true,
+      "expected": "3000e3e71832e24e",
+      "actual": "3000e3e71832e24e",
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "example 无 p209Refs",
+      "pass": true,
+      "expected": "undefined",
+      "actual": null,
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "example 无 questionId 字段",
+      "pass": true,
+      "expected": "absent",
+      "actual": "contains questionId?",
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "examDate.status=estimating",
+      "pass": true,
+      "expected": "estimating",
+      "actual": "estimating",
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "scope 含 SX-4-4/WL-3-4/SX-4-5",
+      "pass": true,
+      "expected": "3 units",
+      "actual": "{\"sections\":{\"SX\":{\"core\":[\"SX-4-4\"],\"safe\":[\"SX-4-5\"]},\"WL\":{\"core\":[\"WL-3-4\"],\"safe\":[]},\"HX\":{\"core\":[],\"safe\":[]},\"SW\":{\"core\":[],\"safe\":[]}}}",
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "units[0].unitId=SX-4-4",
+      "pass": true,
+      "expected": "SX-4-4",
+      "actual": "SX-4-4",
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "passLine.section 既有子键 minAttempts 等",
+      "pass": true,
+      "expected": "4 keys present",
+      "actual": [
+        "minAttempts",
+        "minRatio",
+        "requireRelearnPass",
+        "relearnWindowHours",
+        "objectiveOnly",
+        "text"
+      ],
+      "evidence": null
+    },
+    {
+      "draft": "p208-stage-question-pointer",
+      "anchor": "既有 checker 存在",
+      "pass": true,
+      "expected": "exists",
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "冻结 10871B",
+      "pass": true,
+      "expected": 10871,
+      "actual": 10871,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "冻结 sha16 f0aa0ccc2a8e8361",
+      "pass": true,
+      "expected": "f0aa0ccc2a8e8361",
+      "actual": "f0aa0ccc2a8e8361",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "冻结 schema 常量",
+      "pass": true,
+      "expected": "present",
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md#L56 含「```json」",
+      "pass": true,
+      "expected": "L56 includes \"```json\"",
+      "actual": "```json",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "冻结 JSON 示例花括号在 L57（围栏 L56）",
+      "pass": true,
+      "expected": "{",
+      "actual": "{",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md#L78 含「sourceRefs」",
+      "pass": true,
+      "expected": "L78 includes \"sourceRefs\"",
+      "actual": "\"sourceRefs\": [\"…\"]",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md#L71-79 含「sourceRefs」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md#L94 含「变更」",
+      "pass": true,
+      "expected": "L94 includes \"变更\"",
+      "actual": "## 6. 变更记录",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md#L94-97 含「v1.」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "冻结无 p209Refs",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "模板 3098B",
+      "pass": true,
+      "expected": 3098,
+      "actual": 3098,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "模板 sha16 8099a66c9dc1a3e3",
+      "pass": true,
+      "expected": "8099a66c9dc1a3e3",
+      "actual": "8099a66c9dc1a3e3",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/_模板-学习节运行卡v1.md#L44 含「固定 8 节」",
+      "pass": true,
+      "expected": "L44 includes \"固定 8 节\"",
+      "actual": "每张卡固定 8 节 + 待补清单：`标识`（schema/subject/sectionId/title/book/unit/runner/cardStatus）、`nodes`、`types`、`links`、`evidence`、`gaps`、`运行路径`、`sourceRefs`、`待补清单`。",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "deep checker 14639B",
+      "pass": true,
+      "expected": 14639,
+      "actual": 14639,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "deep sha16 daad43085fd70b21",
+      "pass": true,
+      "expected": "daad43085fd70b21",
+      "actual": "daad43085fd70b21",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs#L27 含「REQUIRED_SECTIONS」",
+      "pass": true,
+      "expected": "L27 includes \"REQUIRED_SECTIONS\"",
+      "actual": "const REQUIRED_SECTIONS = ['标识', 'nodes', 'types', 'links', 'evidence', 'gaps', '运行路径', 'sourceRefs', '待补清单'];",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs#L86 含「REQUIRED_SECTIONS」",
+      "pass": true,
+      "expected": "L86 includes \"REQUIRED_SECTIONS\"",
+      "actual": "for (const s of REQUIRED_SECTIONS) if (!sec[s]) errors.push(`${secId} 缺节 ## ${s}`);",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs#L178-185 含「evidence」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "pack checker 13989B",
+      "pass": true,
+      "expected": 13989,
+      "actual": 13989,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "pack sha16 974274856b5074ff",
+      "pass": true,
+      "expected": "974274856b5074ff",
+      "actual": "974274856b5074ff",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "pack checker L98 为 9 节内联必需循环",
+      "pass": true,
+      "expected": "inline 9-section loop",
+      "actual": "for (const s of ['标识', 'nodes', 'types', 'links', 'evidence', 'gaps', '运行路径', 'sourceRefs', '待补清单']) must(!!sections[s], `${sec} 缺节 ## ${s}`);",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "land 37612B",
+      "pass": true,
+      "expected": 37612,
+      "actual": 37612,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "land sha16 a4ca627cb3135564",
+      "pass": true,
+      "expected": "a4ca627cb3135564",
+      "actual": "a4ca627cb3135564",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/land-six-subject.mjs#L486 含「writeFileSync」",
+      "pass": true,
+      "expected": "L486 includes \"writeFileSync\"",
+      "actual": "fs.writeFileSync(target.targetAbs, sourceBuf);",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/land-six-subject.mjs#L489 含「sha」",
+      "pass": true,
+      "expected": "L489 includes \"sha\"",
+      "actual": "if (sha256(readBack) !== sourceSha) throw new ToolError('VERIFY', '目标卡写后 SHA-256 与派工卡不一致');",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/land-six-subject.mjs#L623 含「sha」",
+      "pass": true,
+      "expected": "L623 includes \"sha\"",
+      "actual": "ok(sha256(cardBuf) === sha256(srcBuf), `${t.projectId} 目标卡 SHA 应等于派工卡`);",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/land-six-subject.mjs#L123-131 含「sha」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "派工卡 YW-1-1 存在",
+      "pass": true,
+      "expected": true,
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YW-1-1 bytes=9109",
+      "pass": true,
+      "expected": 9109,
+      "actual": 9109,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YW-1-1 sha16=39d33b32db03f920",
+      "pass": true,
+      "expected": "39d33b32db03f920",
+      "actual": "39d33b32db03f920",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YW-1-1 lines=109",
+      "pass": true,
+      "expected": 109,
+      "actual": 109,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YW-1-1 H2=9",
+      "pass": true,
+      "expected": 9,
+      "actual": 9,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YW-1-1 无 p209Refs",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YW-1-1 links 表数据行=4",
+      "pass": true,
+      "expected": 4,
+      "actual": 4,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YW-1-1 无 objective sampleIds 非空",
+      "pass": true,
+      "expected": "all empty",
+      "actual": "regex",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "正式目标 P-211/YW-1-1 尚不存在（0/6 落盘）",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "派工卡 YY-0-2 存在",
+      "pass": true,
+      "expected": true,
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YY-0-2 bytes=8935",
+      "pass": true,
+      "expected": 8935,
+      "actual": 8935,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YY-0-2 sha16=90687b857fab61d5",
+      "pass": true,
+      "expected": "90687b857fab61d5",
+      "actual": "90687b857fab61d5",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YY-0-2 lines=109",
+      "pass": true,
+      "expected": 109,
+      "actual": 109,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YY-0-2 H2=9",
+      "pass": true,
+      "expected": 9,
+      "actual": 9,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YY-0-2 无 p209Refs",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YY-0-2 links 表数据行=4",
+      "pass": true,
+      "expected": 4,
+      "actual": 4,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "YY-0-2 无 objective sampleIds 非空",
+      "pass": true,
+      "expected": "all empty",
+      "actual": "regex",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "正式目标 P-213/YY-0-2 尚不存在（0/6 落盘）",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "派工卡 SX-4-4 存在",
+      "pass": true,
+      "expected": true,
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SX-4-4 bytes=9613",
+      "pass": true,
+      "expected": 9613,
+      "actual": 9613,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SX-4-4 sha16=a5fd7ec5bfec5a96",
+      "pass": true,
+      "expected": "a5fd7ec5bfec5a96",
+      "actual": "a5fd7ec5bfec5a96",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SX-4-4 lines=116",
+      "pass": true,
+      "expected": 116,
+      "actual": 116,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SX-4-4 H2=9",
+      "pass": true,
+      "expected": 9,
+      "actual": 9,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SX-4-4 无 p209Refs",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SX-4-4 links 表数据行=5",
+      "pass": true,
+      "expected": 5,
+      "actual": 5,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SX-4-4 无 objective sampleIds 非空",
+      "pass": true,
+      "expected": "all empty",
+      "actual": "regex",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "正式目标 P-212/SX-4-4 尚不存在（0/6 落盘）",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "派工卡 WL-3-4 存在",
+      "pass": true,
+      "expected": true,
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "WL-3-4 bytes=12044",
+      "pass": true,
+      "expected": 12044,
+      "actual": 12044,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "WL-3-4 sha16=678ed5f85fb61487",
+      "pass": true,
+      "expected": "678ed5f85fb61487",
+      "actual": "678ed5f85fb61487",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "WL-3-4 lines=117",
+      "pass": true,
+      "expected": 117,
+      "actual": 117,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "WL-3-4 H2=9",
+      "pass": true,
+      "expected": 9,
+      "actual": 9,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "WL-3-4 无 p209Refs",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "WL-3-4 links 表数据行=10",
+      "pass": true,
+      "expected": 10,
+      "actual": 10,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "WL-3-4 无 objective sampleIds 非空",
+      "pass": true,
+      "expected": "all empty",
+      "actual": "regex",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "正式目标 P-214/WL-3-4 尚不存在（0/6 落盘）",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "派工卡 HX-1-2 存在",
+      "pass": true,
+      "expected": true,
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "HX-1-2 bytes=14924",
+      "pass": true,
+      "expected": 14924,
+      "actual": 14924,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "HX-1-2 sha16=fe17e7892a491f2f",
+      "pass": true,
+      "expected": "fe17e7892a491f2f",
+      "actual": "fe17e7892a491f2f",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "HX-1-2 lines=128",
+      "pass": true,
+      "expected": 128,
+      "actual": 128,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "HX-1-2 H2=9",
+      "pass": true,
+      "expected": 9,
+      "actual": 9,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "HX-1-2 无 p209Refs",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "HX-1-2 links 表数据行=16",
+      "pass": true,
+      "expected": 16,
+      "actual": 16,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "HX-1-2 无 objective sampleIds 非空",
+      "pass": true,
+      "expected": "all empty",
+      "actual": "regex",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "正式目标 P-215/HX-1-2 尚不存在（0/6 落盘）",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "派工卡 SW-1-2 存在",
+      "pass": true,
+      "expected": true,
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SW-1-2 bytes=13623",
+      "pass": true,
+      "expected": 13623,
+      "actual": 13623,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SW-1-2 sha16=d44edc567732d021",
+      "pass": true,
+      "expected": "d44edc567732d021",
+      "actual": "d44edc567732d021",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SW-1-2 lines=119",
+      "pass": true,
+      "expected": 119,
+      "actual": 119,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SW-1-2 H2=9",
+      "pass": true,
+      "expected": 9,
+      "actual": 9,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SW-1-2 无 p209Refs",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SW-1-2 links 表数据行=13",
+      "pass": true,
+      "expected": 13,
+      "actual": 13,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "SW-1-2 无 objective sampleIds 非空",
+      "pass": true,
+      "expected": "all empty",
+      "actual": "regex",
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "正式目标 P-216/SW-1-2 尚不存在（0/6 落盘）",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "六卡总字节 68248",
+      "pass": true,
+      "expected": 68248,
+      "actual": 68248,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "六卡总行数 698",
+      "pass": true,
+      "expected": 698,
+      "actual": 698,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "六卡 links 52",
+      "pass": true,
+      "expected": 52,
+      "actual": 52,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "索引 questions=164",
+      "pass": true,
+      "expected": 164,
+      "actual": 164,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "索引有 unitId 题=3",
+      "pass": true,
+      "expected": 3,
+      "actual": 3,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "byUnitId[YW-1-1].p209.liveQuestionCount=0",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "byUnitId[YY-0-2].p209.liveQuestionCount=0",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "byUnitId[SX-4-4].p209.liveQuestionCount=0",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "byUnitId[WL-3-4].p209.liveQuestionCount=0",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "byUnitId[HX-1-2].p209.liveQuestionCount=0",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "evidence": null
+    },
+    {
+      "draft": "p210-six-card-hooks",
+      "anchor": "byUnitId[SW-1-2].p209.liveQuestionCount=0",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "app.js toolEmbedUrl 现 L991（草案 L990，+1）",
+      "pass": true,
+      "expected": 991,
+      "actual": 991,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "app.js toolWindowUrl 现 L992（草案 L991，+1）",
+      "pass": true,
+      "expected": 992,
+      "actual": 992,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "app.js openTool 现 L994（草案 L993，+1）",
+      "pass": true,
+      "expected": 994,
+      "actual": 994,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "app.js view 归一化现 L997（草案 L996，+1）",
+      "pass": true,
+      "expected": 997,
+      "actual": 997,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "app.js 固定 hash 现 L999（草案 L998，+1）",
+      "pass": true,
+      "expected": 999,
+      "actual": 999,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "openTool 函数体仍仅 view（无 hash/preset/from）",
+      "pass": true,
+      "expected": "view-only",
+      "actual": "function openTool(id, opts){ const t = toolById(id); if (!t) return toast('未找到该工具'); closeDrawer(); state.toolInline = id; state.toolGraphView = window.WB.graphView.normalize(id, opts && opts.view); if (state.view !== 'toolbox') state.view = 'toolbox'; location.hash = 'toolbox'; render(); setTimeout",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "toolEmbedUrl 仍单参且无 preset",
+      "pass": true,
+      "expected": "single-arg, no preset",
+      "actual": "function toolEmbedUrl(id){ const t = toolById(id); if (!t) return ''; const q = window.WB.graphView.query(id, state.toolGraphView); return t.embed ? t.embed + (q ? '?' + q + '&' : '?') + 'embed=1' : toolboxBase().replace(/\\?.*$/, '') + '?embed=1' + (q ? '&' + ",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "app.js 无 state.toolHash 标记",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "app.js 无 opts.hash 标记",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "app.js bytes=89833（pins 89750，+83）",
+      "pass": true,
+      "expected": 89833,
+      "actual": 89833,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/workbench/src/app.js openTool×1 + view 行",
+      "pass": true,
+      "expected": "1+view",
+      "actual": "openTool=1, bytes=91868, sha16=cfd333dd0d96c57a",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/workbench/src/app.js bytes=91868（草案 91868）",
+      "pass": true,
+      "expected": 91868,
+      "actual": 91868,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/desktop/build/web-runtime/src/app.js openTool×1 + view 行",
+      "pass": true,
+      "expected": "1+view",
+      "actual": "openTool=1, bytes=91868, sha16=cfd333dd0d96c57a",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/desktop/build/web-runtime/src/app.js bytes=91868（草案 91868）",
+      "pass": true,
+      "expected": 91868,
+      "actual": 91868,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/src/modules/tool-bridge.js#L196 含「function graphViewQuery」",
+      "pass": true,
+      "expected": "L196 includes \"function graphViewQuery\"",
+      "actual": "function graphViewQuery(id, view) {",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/src/modules/tool-bridge.js#L190-199 含「normalizeGraphView」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "graphViewQuery 导出在 L201（草案写 L200-201；L200 为 WB 初始化）",
+      "pass": true,
+      "expected": "L201 export",
+      "actual": "window.WB.graphView = { normalize: normalizeGraphView, query: graphViewQuery };",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/src/modules/tool-bridge.js#L249 含「wb-open-tool」",
+      "pass": true,
+      "expected": "L249 includes \"wb-open-tool\"",
+      "actual": "if (data.type === 'wb-open-tool') {",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/src/modules/tool-bridge.js#L249-255 含「data.view」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "tool-bridge 无 data.preset/data.hash",
+      "pass": true,
+      "expected": "absent",
+      "actual": "preset=false",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/workbench/zones/toolbox/app.js 724467B",
+      "pass": true,
+      "expected": 724467,
+      "actual": 724467,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/workbench/zones/toolbox/app.js sha16=E5620F29*",
+      "pass": true,
+      "expected": "E5620F29*",
+      "actual": "E5620F298353F25D",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/workbench/zones/toolbox/app.js 无 applyToolboxDeepLink",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/desktop/build/web-runtime/zones/toolbox/app.js 724467B",
+      "pass": true,
+      "expected": 724467,
+      "actual": 724467,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/desktop/build/web-runtime/zones/toolbox/app.js sha16=E5620F29*",
+      "pass": true,
+      "expected": "E5620F29*",
+      "actual": "E5620F298353F25D",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/desktop/build/web-runtime/zones/toolbox/app.js 无 applyToolboxDeepLink",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/tools/app.js 724467B",
+      "pass": true,
+      "expected": 724467,
+      "actual": 724467,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/tools/app.js sha16=E5620F29*",
+      "pass": true,
+      "expected": "E5620F29*",
+      "actual": "E5620F298353F25D",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/tools/app.js 无 applyToolboxDeepLink",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/工具链/巧传成范/site/app.js 724467B",
+      "pass": true,
+      "expected": 724467,
+      "actual": 724467,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/工具链/巧传成范/site/app.js sha16=E5620F29*",
+      "pass": true,
+      "expected": "E5620F29*",
+      "actual": "E5620F298353F25D",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/工具链/巧传成范/site/app.js 无 applyToolboxDeepLink",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/workbench/zones/toolbox/app.js#L16269 含「applyDeepLink」",
+      "pass": true,
+      "expected": "L16269 includes \"applyDeepLink\"",
+      "actual": "function applyDeepLink() {",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/网页版/workbench/zones/toolbox/app.js#L16269-16273 含「applyHash」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "返程条 IIFE 起于 L16279，from/return 在 L16282-16283",
+      "pass": true,
+      "expected": "IIFE L16279 + from L16282",
+      "actual": "(function initWorkbenchReturnBar() { | if (params.get('from') !== 'workbench') return;",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "hashRoutes['数学演示.html']=27 含 #explog",
+      "pass": true,
+      "expected": "27+explog",
+      "actual": 27,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "hashRoutes['模型演示.html']=55",
+      "pass": true,
+      "expected": 55,
+      "actual": 55,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "hashRoutes['分步演示.html']=3 且为 WL-01/HX-LAB-1/SW-36",
+      "pass": true,
+      "expected": "3 keys",
+      "actual": "[\"#WL-01\",\"#HX-LAB-1\",\"#SW-36\"]",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "hashRoutes['实验目录.html']=2",
+      "pass": true,
+      "expected": 2,
+      "actual": 2,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "P-205 links=64",
+      "pass": true,
+      "expected": 64,
+      "actual": 64,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "P-205 tool 行=25",
+      "pass": true,
+      "expected": 25,
+      "actual": 25,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "tool 状态 待修16/无配套9",
+      "pass": true,
+      "expected": "待修16/无配套9",
+      "actual": "{\"待修\":16,\"无配套\":9}",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "params 键 hash11/preset3/q2/view3",
+      "pass": true,
+      "expected": "11/3/2/3",
+      "actual": "{\"hash\":11,\"view\":3,\"preset\":3,\"q\":2}",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "全文 idNamespace=0",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "全文 landingStatus=0",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "tool 行 clickable 全 false",
+      "pass": true,
+      "expected": "all false",
+      "actual": "0 non-false",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "数学 HTML L1397 读 location.hash",
+      "pass": true,
+      "expected": "L1397",
+      "actual": "if(!location.hash||location.hash==='#func'){ openPanel(false); }",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "数学 HTML location.hash 计数=2",
+      "pass": true,
+      "expected": 2,
+      "actual": 2,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "数学 HTML 无 hashchange",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "math-lab.js 含 explog",
+      "pass": true,
+      "expected": "present",
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "math-lab.js 含 hashchange",
+      "pass": true,
+      "expected": "present",
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "分步 HTML 无 location.hash",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "分步 HTML 无 hashchange",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/zones/lab/demo-player.js#L316 含「pushState」",
+      "pass": true,
+      "expected": "L316 includes \"pushState\"",
+      "actual": "if(!(opt&&opt.fromHash)){var h='#'+l.id;if(location.hash!==h){try{history.pushState(null,'',h)}catch(e){try{location.hash=l.id}catch(e2){}}}}",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/zones/lab/demo-player.js#L366-368 含「WL|HX|SW」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/zones/lab/demo-player.js#L505 含「hashchange」",
+      "pass": true,
+      "expected": "L505 includes \"hashchange\"",
+      "actual": "window.addEventListener('hashchange',syncHash);",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "学业工作台/应用/zones/lab/demo-player.js#L510-513 含「labs」",
+      "pass": true,
+      "expected": "range contains",
+      "actual": "yes",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "demo-player 含前缀正则",
+      "pass": true,
+      "expected": "present",
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "P-301 含 §5.2/§5.3/§5.6",
+      "pass": true,
+      "expected": "sections",
+      "actual": "5.2:true,5.3:true,5.6:true",
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "P-301 含 R-01 openTool 契约",
+      "pass": true,
+      "expected": "R-01",
+      "actual": true,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "P-301 无「工具包装深链状态」标注（O9 未采纳）",
+      "pass": true,
+      "expected": "absent",
+      "actual": false,
+      "evidence": null
+    },
+    {
+      "draft": "p300-param-direct",
+      "anchor": "P-302 含 §7.4",
+      "pass": true,
+      "expected": "present",
+      "actual": true,
+      "evidence": null
+    }
+  ]
+}

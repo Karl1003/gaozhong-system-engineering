@@ -1,6 +1,6 @@
 # 草案 p300-param-direct：P-300 工具/实验参数直达字段级采用
 
-> schema `p209/interop-v4/adoption-draft-v1` ｜ 生成时点 2027-01-01T11:00:00+08:00 ｜ 状态 `adoption-draft`（只提案，不代改）
+> schema `p209/interop-v4/adoption-draft-v1` ｜ 生成时点 2027-01-01T12:00:00+08:00（v4.1 按现盘刷新：行号 +1、锚点对齐 89833B/690d8aa0） ｜ 状态 `adoption-draft`（只提案，不代改）
 > 来源提案：`p300-c4-p1`、`p300-c4-p2`、`p300-c4-p3`、`P-209-V3-C1-P04`
 
 ## 一句话
@@ -9,9 +9,9 @@
 
 ## 现状（2027-01-01 现盘实测）
 
-- 宿主 `应用/src/app.js` L993-1004 `openTool(id,opts)` 只读 `opts.view`；`toolEmbedUrl` L990 / `toolWindowUrl` L991 仅拼 `graphView`，无 hash/preset/q/from。`网页版/workbench/src/app.js`、`应用/desktop/build/web-runtime/src/app.js` 同形（三份已漂移：89750B vs 91868B）。
-- `应用/src/modules/tool-bridge.js` L196-199 `graphViewQuery` 只出 `graphView=`；L249-255 `wb-open-tool` 只转发 `{view}`。
-- 候选 **0014**（state.toolHash/opts.hash/from、`sz.tool.usage.v1`、WBToolUsage）与 **0020**（toolbox `?graphView/?preset/?q` 消费）在正式三宿主、四 toolbox 副本标记均为 0；仅存于 `回执/P-300/合并交付包/patches/`、`交付/工具改进/out-0014|out-0020`、隔离试跑副本；`候选补丁清单-待主线合入.md` 第 21/27 行仍「未合入（候选）」，P-300 状态第十六棒（09:27）记 17 步未合入。
+- 宿主 `应用/src/app.js` L994-1005 `openTool(id,opts)` 只读 `opts.view`（L997 归一化、L999 固定 `location.hash='toolbox'`）；`toolEmbedUrl` L991 / `toolWindowUrl` L992 仅拼 `graphView`，无 hash/preset/q/from。`网页版/workbench/src/app.js`、`应用/desktop/build/web-runtime/src/app.js` 同形（三份已漂移：应用/src 89833B/690d8aa0，11:18 被改、行号整体 +1、函数体未变；另两份 91868B/cfd333dd）。
+- `应用/src/modules/tool-bridge.js` L196-199 `graphViewQuery` 只出 `graphView=`（导出在 L201）；L249-255 `wb-open-tool` 只转发 `{view}`。
+- 候选 **0014**（state.toolHash/opts.hash/from、`sz.tool.usage.v1`、WBToolUsage）与 **0020**（toolbox `?graphView/?preset/?q` 消费）在正式三宿主、四 toolbox 副本标记均为 0；仅存于 `回执/P-300/合并交付包/patches/`、`交付/工具改进/out-0014|out-0020`、隔离试跑副本；`候选补丁清单-待主线合入.md` 第 21/27 行仍「未合入（候选）」，P-300 状态第十六棒（09:27）记 17 步未合入，**第十八棒（11:33）更新为 0004–0023 共 20 步未合入、三副本仍不一致**。→ 本草案采纳前须先看 P-300 合入结论：若 0014/0020 已合入，本草案转「核验+补缺」（op 由 add 改 verify），不得重复实现。
 - toolbox 活动副本四份同哈希（724467B）：`网页版/workbench/zones/toolbox/app.js`、`应用/desktop/build/web-runtime/zones/toolbox/app.js`、`网页版/tools/app.js`、`工具链/巧传成范/site/app.js`；`应用/zones/toolbox/` 不存在（口述路径已失效）。现 `applyDeepLink`（L16269）只委托 `MOJ_QUICK.applyHash()`。
 - P-205 `unitId-targetId-map.v1.1.json`：64 links，tool 25（待修 16/无配套 9，clickable 全 false）；params 键分布 **hash=11、preset=3、q=2、view=3**；`idNamespace`/`landingStatus` 全文 0 命中。
 - 数学：`数学演示.html` 内联仅 L1397 判 `#func` 开面板、无 hashchange；但所加载 `math-lab.js` 路由 KEYS 含 `explog` 且有 init/hashchange（v3「页面不消费 #explog」需按两层修正）。
@@ -46,4 +46,4 @@
 
 ## 给目标项目窗的一句话
 
-P-300 主线请裁决 0014/0020 合入与三宿主副本同步，P-205 下一棒请评估 `idNamespace`+`landingStatus` 双字段与分步/explog 运行态复验；P-209 仅提供本草案与只读 check，不代改产品代码。
+P-300 主线请裁决 0014/0020 合入与三宿主副本同步（20 步包结论出来前本草案 O1–O5 不直接落地，若已合入则改「核验+补缺」），P-205 字段（O7/O8）须恢复排活授权，O6 须 P-312/P-317 运行态复验；P-209 仅提供本草案与只读 check，不代改产品代码。

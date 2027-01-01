@@ -36,10 +36,10 @@
   "deepLinks": null,
   "sixCard": null,
   "stage": {
-    "stageId": "g1-final-2027",
+    "stageId": null,
     "inScope": false,
-    "tiers": [],
-    "stageIds": []
+    "stageIds": [],
+    "tiers": []
   },
   "targets": [],
   "availability": {
@@ -51,8 +51,8 @@
   },
   "sourceRefs": [
     "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-2]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-2].p208",
     "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SX-4-2]",
-    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-2]",
-    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-2]"
   ]
 }

@@ -615,9 +615,16 @@
       localStorage.setItem(LS_POS_KEY,JSON.stringify({x:parseInt(stickyEl.style.left,10)||0,y:parseInt(stickyEl.style.top,10)||0}));
     }catch(err){}
   }
+  function narrowNotes(){ return window.innerWidth<=720; }
+  function collapseLiveNoteForNarrow(){
+    if(!narrowNotes()) return;
+    var b=q('#labLiveNotesDock .lnote-fixed:not(.collapsed) .lnote-fold');
+    if(b) b.click();
+  }
   stickyRestore();
   function stickySetOpen(open){
     stickyOpen=!!open;
+    if(stickyOpen) collapseLiveNoteForNarrow();
     try{ localStorage.setItem('labStickyOpen',stickyOpen?'1':'0'); }catch(err){}
     renderSticky();
   }
@@ -665,6 +672,7 @@
     });
     q('#lsFull').addEventListener('click',function(){ openExam('steps'); });
     if(focusOpen) renderFocusChrome();
+    if(stickyOpen) collapseLiveNoteForNarrow();
     stickyClamp();
   }
   q('#coachSticky').addEventListener('click',function(){ stickySetOpen(!stickyOpen); setDockOpen(false); });
@@ -694,7 +702,7 @@
   }
   document.addEventListener('pointerup',endLsDrag);
   document.addEventListener('pointercancel',endLsDrag);
-  window.addEventListener('resize',function(){ stickyClamp(); });
+  window.addEventListener('resize',function(){ if(stickyOpen) collapseLiveNoteForNarrow(); stickyClamp(); });
 
   
   var FOCUS_NOTE_DEFS=[
@@ -1260,6 +1268,7 @@
   
   document.addEventListener('keydown',function(e){
     if(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if(e.ctrlKey||e.metaKey||e.altKey) return;
     var k=e.key.toLowerCase();
     if(lens.classList.contains('open')){
       if(e.key==='Escape'){ closeLens(); return; }

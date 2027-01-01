@@ -22,7 +22,7 @@
     function updatePhyUI(){
       var a=phyAccel(), th=phy.theta*Math.PI/180, E=window.LabExact, iv=(window.DemoInteract&&window.DemoInteract.inclineVals)?window.DemoInteract.inclineVals({theta:phy.theta,mu:phy.mu}):null;
       $('#lbl-angle').textContent=phy.theta+'°';
-      $('#lbl-mu').textContent=E?E.format(E.fracOf(phy.mu)):phy.mu.toFixed(2);
+      $('#lbl-mu').textContent=E?E.fracOf(phy.mu):phy.mu.toFixed(2);
       $('#lbl-mass').textContent=phy.mass.toFixed(1);
       $('#m-a').textContent=iv?iv.aStr:a.toFixed(2);
       $('#m-v').textContent=phy.v.toFixed(2);

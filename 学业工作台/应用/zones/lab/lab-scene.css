@@ -303,6 +303,7 @@ body{padding-bottom:76px}
   .cd-btn{padding:6px 9px;font-size:11.5px}
   body{padding-bottom:96px}
   .lab-sticky{left:auto;right:10px;top:auto;bottom:96px;width:min(300px,calc(100vw - 20px));max-height:min(46vh,360px);transform:none}
+  .lab-sticky:not(.collapsed){bottom:184px}
   .lab-sticky.collapsed{left:auto;right:10px;top:auto;bottom:96px;width:auto;max-width:calc(100vw - 20px);max-height:none;border-radius:999px}
   .lab-lens{padding:8px}
   .ll-card{max-height:96vh}

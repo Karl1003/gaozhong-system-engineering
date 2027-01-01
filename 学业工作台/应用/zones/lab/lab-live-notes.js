@@ -18,6 +18,17 @@ function resolveMethods(list){
   }).filter(Boolean);
 }
 function shortTitle(t){return String(t||'实时便签').replace('实时便签','实时')}
+function stickyOpenForNarrow(){
+  if(window.innerWidth>720)return null;
+  var s=document.getElementById('labSticky');
+  if(!s||s.style.display==='none'||s.classList.contains('collapsed'))return null;
+  return s;
+}
+function collapseStickyForNarrow(){
+  if(!stickyOpenForNarrow())return;
+  var b=document.getElementById('lsToggle');
+  if(b)b.click();
+}
 function mount(host,opts){
   opts=opts||{};
   if(!host)return null;
@@ -44,7 +55,7 @@ function mount(host,opts){
     titleEl.textContent='📌 '+(collapsed?shortTitle(titleRaw):titleRaw);
     if(fixed)wrap.setAttribute('aria-label',titleRaw+'（'+(collapsed?'已收起':'已展开')+'）');
   }
-  function setCollapsed(v,save){
+  function setCollapsed(v,save,skipExclusive){
     collapsed=!!v;
     wrap.classList.toggle('collapsed',collapsed);
     wrap.setAttribute('data-open',collapsed?'0':'1');
@@ -53,9 +64,11 @@ function mount(host,opts){
     fold.setAttribute('aria-label',(collapsed?'展开':'收起')+'实时便签');
     applyTitle();
     if(save)saveCollapsed(collapsed,collapseKey);
+    if(fixed&&!collapsed&&!skipExclusive)collapseStickyForNarrow();
     if(fixed){if(collapsed)clamp();else setTimeout(clamp,0)}
   }
-  setCollapsed(collapsed,false);
+  setCollapsed(collapsed,false,true);
+  if(fixed&&!collapsed&&stickyOpenForNarrow())setCollapsed(true,false);
   fold.addEventListener('click',function(ev){
     ev.stopPropagation();
     setCollapsed(!collapsed,true);
@@ -193,7 +206,7 @@ function mount(host,opts){
     }
     head.addEventListener('pointerup',endDrag);
     head.addEventListener('pointercancel',endDrag);
-    window.addEventListener('resize',function(){clamp()});
+    window.addEventListener('resize',function(){if(fixed&&!collapsed&&stickyOpenForNarrow())setCollapsed(true,true);clamp()});
   }
   return {
     el:wrap,

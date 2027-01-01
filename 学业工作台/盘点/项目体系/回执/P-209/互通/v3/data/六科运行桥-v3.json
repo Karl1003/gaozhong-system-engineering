@@ -1,0 +1,229 @@
+{
+  "schema": "p209/interop-six-subject-bridge/v3",
+  "version": "3.0.0",
+  "packageId": "p209-interop-v3",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道）",
+  "purpose": "P-210 六科学习节运行卡（派工包 6 张）按 unitId 的只读索引：卡文件哈希 + 标题结构 + 与 P-205 links / P-401 sections / P-209 live active 题的对齐。卡正文不复制。",
+  "sources": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "bytes": 14924,
+      "sha256": "fe17e7892a491f2fbd2e7ea401456b60cb87bbb6d9e372ffcad977eddb476e24"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "bytes": 13623,
+      "sha256": "d44edc567732d021dfaed43c68c615fe3a8381038a81b7f4123f1b0c94f12941"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "bytes": 9613,
+      "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "bytes": 12044,
+      "sha256": "678ed5f85fb61487ee2ace58735e625b24dc9e18d1d49e8f7a53299dfc4984cd"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "bytes": 9109,
+      "sha256": "39d33b32db03f92033939024b72d2f2897262f9620c6a704117f4e5ca72cdea9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "bytes": 8935,
+      "sha256": "90687b857fab61d53dba3c87519f2ea93d149572d4c995aa637c2f116603fecd"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "bytes": 67715,
+      "sha256": "57c6c8a88044cfc2d843c9e88cffe325f054bee0ff47d6ac4331bef08221e925"
+    },
+    {
+      "path": "学业工作台/content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+    }
+  ],
+  "byUnitId": {
+    "HX-1-2": {
+      "unitId": "HX-1-2",
+      "subject": "化学",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "bytes": 14924,
+      "sha256": "fe17e7892a491f2fbd2e7ea401456b60cb87bbb6d9e372ffcad977eddb476e24",
+      "lineCount": 128,
+      "title": "学习节运行卡 v1.0 · 化学 HX-1-2「第二节 离子反应」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "inP401Sections": true,
+      "p205LinkCount": 16,
+      "p209LiveQuestions": []
+    },
+    "SW-1-2": {
+      "unitId": "SW-1-2",
+      "subject": "生物",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "bytes": 13623,
+      "sha256": "d44edc567732d021dfaed43c68c615fe3a8381038a81b7f4123f1b0c94f12941",
+      "lineCount": 119,
+      "title": "学习节运行卡 v1.0 · 生物 SW-1-2「第2节 细胞的多样性和统一性」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "inP401Sections": true,
+      "p205LinkCount": 13,
+      "p209LiveQuestions": []
+    },
+    "SX-4-4": {
+      "unitId": "SX-4-4",
+      "subject": "数学",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "bytes": 9613,
+      "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6",
+      "lineCount": 116,
+      "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "inP401Sections": true,
+      "p205LinkCount": 5,
+      "p209LiveQuestions": []
+    },
+    "WL-3-4": {
+      "unitId": "WL-3-4",
+      "subject": "物理",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "bytes": 12044,
+      "sha256": "678ed5f85fb61487ee2ace58735e625b24dc9e18d1d49e8f7a53299dfc4984cd",
+      "lineCount": 117,
+      "title": "学习节运行卡 v1.0 · 物理 WL-3-4「4 力的合成和分解」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "inP401Sections": true,
+      "p205LinkCount": 10,
+      "p209LiveQuestions": []
+    },
+    "YW-1-1": {
+      "unitId": "YW-1-1",
+      "subject": "语文",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "bytes": 9109,
+      "sha256": "39d33b32db03f92033939024b72d2f2897262f9620c6a704117f4e5ca72cdea9",
+      "lineCount": 109,
+      "title": "学习节运行卡 v1.0 · 语文 YW-1-1「沁园春·长沙」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "inP401Sections": false,
+      "p205LinkCount": 4,
+      "p209LiveQuestions": []
+    },
+    "YY-0-2": {
+      "unitId": "YY-0-2",
+      "subject": "英语",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "bytes": 8935,
+      "sha256": "90687b857fab61d53dba3c87519f2ea93d149572d4c995aa637c2f116603fecd",
+      "lineCount": 109,
+      "title": "学习节运行卡 v1.0 · 英语 YY-0-2「Reading and Thinking」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "inP401Sections": false,
+      "p205LinkCount": 4,
+      "p209LiveQuestions": []
+    }
+  },
+  "summary": {
+    "cardCount": 6,
+    "units": [
+      "HX-1-2",
+      "SW-1-2",
+      "SX-4-4",
+      "WL-3-4",
+      "YW-1-1",
+      "YY-0-2"
+    ],
+    "bySubject": {
+      "化学": 1,
+      "生物": 1,
+      "数学": 1,
+      "物理": 1,
+      "语文": 1,
+      "英语": 1
+    },
+    "totalBytes": 68248,
+    "totalLines": 698,
+    "cardsWithLinksSection": 6,
+    "mentionsP209Count": 6,
+    "cardsInP205Covered": 6,
+    "cardsInP401Sections": 4,
+    "p209LiveActiveUnitsOnCards": []
+  }
+}

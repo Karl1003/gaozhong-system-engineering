@@ -1,0 +1,308 @@
+{
+  "schema": "p209/interop-stage-bridge/v3",
+  "version": "3.0.0",
+  "packageId": "p209-interop-v3",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道）",
+  "purpose": "P-208 阶段包 v0.1 的只读字段契约与 scope 学习节索引：schema 顶层字段表 + 示例 scope（core/safe 学习节）+ passLine 判据（objectiveOnly）对齐 + slice/units/nextUnit。",
+  "sources": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+      "bytes": 6579,
+      "sha256": "fdd38317f0dbcf6a17a3ce1e4e9b84f1c009de84f595e0c80717b81984a11b9b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+      "bytes": 3721,
+      "sha256": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf"
+    },
+    {
+      "path": "学业工作台/content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+    }
+  ],
+  "schemaInfo": {
+    "id": "workbench/stage-pack/v0.1",
+    "title": "守中致通阶段包 schema v0",
+    "required": [
+      "schema",
+      "id",
+      "name",
+      "phase",
+      "version",
+      "updatedAt",
+      "window",
+      "examDate",
+      "scope",
+      "passLine",
+      "budget",
+      "weekPlan",
+      "tripwires"
+    ],
+    "propertyCount": 16,
+    "fields": [
+      {
+        "kind": "schemaField",
+        "name": "schema",
+        "type": "const",
+        "required": true,
+        "constraint": "const=workbench/stage-pack/v0.1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "constraint": "minLength=1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "constraint": "minLength=1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "phase",
+        "type": "string",
+        "required": true,
+        "constraint": "minLength=1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "constraint": "minLength=1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "updatedAt",
+        "type": "string",
+        "required": true,
+        "constraint": "pattern=^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      {
+        "kind": "schemaField",
+        "name": "window",
+        "type": "object",
+        "required": true,
+        "constraint": "required=start,end"
+      },
+      {
+        "kind": "schemaField",
+        "name": "examDate",
+        "type": "object",
+        "required": true,
+        "constraint": "required=date,status,estimated"
+      },
+      {
+        "kind": "schemaField",
+        "name": "scope",
+        "type": "object",
+        "required": true,
+        "constraint": "required=sections"
+      },
+      {
+        "kind": "schemaField",
+        "name": "passLine",
+        "type": "object",
+        "required": true,
+        "constraint": "required=section"
+      },
+      {
+        "kind": "schemaField",
+        "name": "budget",
+        "type": "object",
+        "required": true,
+        "constraint": "required=capacityMinPerDay"
+      },
+      {
+        "kind": "schemaField",
+        "name": "weekPlan",
+        "type": "array",
+        "required": true,
+        "constraint": ""
+      },
+      {
+        "kind": "schemaField",
+        "name": "tripwires",
+        "type": "array",
+        "required": true,
+        "constraint": "items object 4.."
+      },
+      {
+        "kind": "schemaField",
+        "name": "slice",
+        "type": "object",
+        "required": false,
+        "constraint": "required=unitId,title"
+      },
+      {
+        "kind": "schemaField",
+        "name": "units",
+        "type": "array",
+        "required": false,
+        "constraint": ""
+      },
+      {
+        "kind": "schemaField",
+        "name": "nextUnit",
+        "type": "object",
+        "required": false,
+        "constraint": "required=unitId,title,firstTask"
+      }
+    ]
+  },
+  "example": {
+    "stageId": "g1-final-2027",
+    "name": "高一上期末",
+    "phase": "高一上期末",
+    "version": "2026-12-29.0",
+    "updatedAt": "2026-12-29",
+    "window": {
+      "start": "2026-12-27",
+      "end": "2027-01-29"
+    },
+    "examDate": {
+      "date": "2027-01-25",
+      "status": "estimating",
+      "estimated": true,
+      "expectedRange": [
+        "2027-01-19",
+        "2027-01-29"
+      ],
+      "note": "估算 · 待学校通知（官方只公布 01-30 放寒假）"
+    },
+    "scopeUnits": [
+      {
+        "unitId": "SX-4-4",
+        "subject": "数学",
+        "tier": "core",
+        "inP401Sections": true,
+        "weekPlanWeek": 1
+      },
+      {
+        "unitId": "SX-4-5",
+        "subject": "数学",
+        "tier": "safe",
+        "inP401Sections": true,
+        "weekPlanWeek": null
+      },
+      {
+        "unitId": "WL-3-4",
+        "subject": "物理",
+        "tier": "core",
+        "inP401Sections": true,
+        "weekPlanWeek": null
+      }
+    ],
+    "passLine": [
+      {
+        "key": "section",
+        "objectiveOnly": true,
+        "minAttempts": 20,
+        "minRatio": 0.8,
+        "requireRelearnPass": true,
+        "relearnWindowHours": 48,
+        "text": "20 道基础题 ≥16（正确率 ≥80%）且错题回炉通过；自评不计"
+      },
+      {
+        "key": "questionType",
+        "objectiveOnly": true,
+        "requireRetell": true,
+        "requireTemplateRecite": true,
+        "text": "能复述思考角度 + 模板默出；自评不计"
+      },
+      {
+        "key": "recitation",
+        "objectiveOnly": true,
+        "maxWrongChars": 0,
+        "text": "默写零错字"
+      },
+      {
+        "key": "wordlist",
+        "objectiveOnly": true,
+        "allCorrect": true,
+        "modes": [
+          "listen",
+          "read",
+          "write"
+        ],
+        "text": "听 / 读 / 写全对"
+      }
+    ],
+    "weekPlan": [
+      {
+        "week": 1,
+        "start": "2026-12-27",
+        "end": "2027-01-02",
+        "units": [
+          "SX-4-4"
+        ],
+        "goal": "4.4 对数函数达到过关线"
+      }
+    ],
+    "tripwireCount": 4,
+    "slice": {
+      "unitId": "SX-4-4",
+      "review": {
+        "title": "到期复习：4.4 对数函数",
+        "id": "SX-4-4-review",
+        "minutes": 5
+      },
+      "title": "4.4 对数函数",
+      "href": "#/lesson/SX-4-4"
+    },
+    "units": [
+      {
+        "unitId": "SX-4-4",
+        "state": "当前",
+        "title": "4.4 对数函数",
+        "order": 1
+      },
+      {
+        "unitId": "SX-4-5",
+        "state": "下一节",
+        "title": "4.5 函数的应用（二）",
+        "order": 2
+      }
+    ],
+    "nextUnit": {
+      "unitId": "SX-4-5",
+      "title": "4.5 函数的应用（二）",
+      "href": "#/lesson/SX-4-5",
+      "firstTask": {
+        "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）",
+        "taskId": "SX-4-5-read",
+        "minutes": 10
+      }
+    }
+  },
+  "summary": {
+    "schemaId": "workbench/stage-pack/v0.1",
+    "requiredCount": 13,
+    "propertyCount": 16,
+    "fieldRows": 16,
+    "scopeUnitCount": 3,
+    "scopeCore": [
+      "SX-4-4",
+      "WL-3-4"
+    ],
+    "scopeSafe": [
+      "SX-4-5"
+    ],
+    "scopeUnitsInP401Sections": 3,
+    "passLineKeys": [
+      "section",
+      "questionType",
+      "recitation",
+      "wordlist"
+    ],
+    "objectiveOnlyAllTrue": true,
+    "weekPlanWeeks": 1
+  }
+}

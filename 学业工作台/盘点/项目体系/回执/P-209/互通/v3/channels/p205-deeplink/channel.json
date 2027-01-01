@@ -1,0 +1,1286 @@
+{
+  "schema": "p209/interop-v3/channel-v1",
+  "channel": "p205-deeplink",
+  "title": "P-205 学习节数据互联与深链只读通道：7 节 64 条 links / 29 gaps 按 unitId 投影，与 P-401 sections、v2 考法桥 live active 题关系对账",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "ready-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道）",
+  "v1Baseline": {
+    "数据互通索引": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+    },
+    "学习吸收层": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+    }
+  },
+  "v2Baseline": {
+    "互通扩展索引": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "bytes": 457803,
+      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+    },
+    "考法接口桥": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "bytes": 776040,
+      "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+    }
+  },
+  "sources": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "bytes": 88680,
+      "sha256": "a12edbd44d692feb36c17411d54129d51fa1929a9267314f53f03cb4ba386297",
+      "role": "P-205 主数据：unitId→targetId 映射正式 v1.1（links 64 / gaps 29 / scope / resourcePolicy / answersForP302 / mergedChecks）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "bytes": 67715,
+      "sha256": "57c6c8a88044cfc2d843c9e88cffe325f054bee0ff47d6ac4331bef08221e925",
+      "role": "P-205 正式导出：学习节运行卡 links v1.1（cards 7 / consumeRules / degradeCopy / contract）"
+    },
+    {
+      "path": "学业工作台/content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe",
+      "role": "P-401 节—题型定义：sections 为对象、键即 unitId 命名空间（58 节）；本通道只读核对存在性"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "bytes": 776040,
+      "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e",
+      "role": "v2 考法接口桥：p401.readiness[] 164 题 live/candidate 就绪度；题→unit 只取 live.state=active 的 live.secId；v1/v2 基线文件现场哈希复核（规范 §3，v2 考法接口桥）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/20261229-第七棒-正式v1.1落盘回执.md",
+      "bytes": 20116,
+      "sha256": "9a48ec41db8eb8fef4c270a32d2cb6e1139d55f194d4fbd55a235968700f145b",
+      "role": "P-205 第七棒回执（抽读）：正式 v1.1 两件落盘哈希、校验 exit 0、运行态点击/截图未做"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/20261229-第五棒-合并版v1.1回执.md",
+      "bytes": 27831,
+      "sha256": "b1a4c2723c8f268433ea44411308c972adf1e5e03ec5f562779b3ff7900d01eb",
+      "role": "P-205 第五棒回执（抽读）：v1.1 合并口径、64 条分节分布、29 gaps 分节计数"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/20261229-第六棒-复核提示收口回执.md",
+      "bytes": 25186,
+      "sha256": "5d9b751b6db2420315feb24c0eb5ce81976944ad9130eaf98ed5bb8a0d2f77da",
+      "role": "P-205 第六棒回执（抽读）：resourcePolicy 四类情形、25 待修+1 待接复评分桶、静态校验边界"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d",
+      "role": "v1/v2 基线文件现场哈希复核（规范 §3，v1 数据互通索引）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d",
+      "role": "v1/v2 基线文件现场哈希复核（规范 §3，v1 学习吸收层）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "bytes": 457803,
+      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2",
+      "role": "v1/v2 基线文件现场哈希复核（规范 §3，v2 互通扩展索引）"
+    }
+  ],
+  "summary": {
+    "unitCount": 7,
+    "entryCount": 7,
+    "linkCount": 64,
+    "byTargetType": {
+      "lab": 7,
+      "lab-anchor": 15,
+      "tool": 25,
+      "resource": 12,
+      "model": 5
+    },
+    "byStatus": {
+      "可用": 24,
+      "待修": 25,
+      "无配套": 14,
+      "待接": 1
+    },
+    "clickableCount": 24,
+    "gapsCount": 29,
+    "gapsByUnit": {
+      "WL-3-4": 6,
+      "SX-4-4": 3,
+      "WL-3-1": 8,
+      "YW-1-1": 1,
+      "YY-0-2": 1,
+      "HX-1-2": 5,
+      "SW-1-2": 5
+    },
+    "gapOwnerProjectDistribution": {
+      "P-301": 21,
+      "P-312": 5,
+      "P-303": 11,
+      "P-402": 5,
+      "P-315": 1,
+      "P-317": 3,
+      "P-313": 3,
+      "P-314": 3
+    },
+    "gapOwnerRawDistribution": {
+      "P-301 工具布局 / P-312 物理演示": 2,
+      "P-301 工具布局": 7,
+      "P-312 物理演示（演示）/ P-303 图像数形（图形）": 1,
+      "P-402 内容治理 / 主线合入": 3,
+      "P-303 图像数形 / P-301 工具布局": 7,
+      "P-301 工具布局 / P-315 数学演示": 1,
+      "P-312 物理演示（如需新增）/ P-303 图像数形": 1,
+      "P-402 内容治理 / P-317 外部拓展与实验目录 / P-303 图像数形": 1,
+      "P-402 内容治理 / P-303 图像数形 / P-301 工具布局": 1,
+      "P-301 工具布局 / P-313 化学实验演示": 1,
+      "P-313 化学实验演示 / P-317 外部拓展与实验目录": 1,
+      "P-301 工具布局 / P-314 生物实验演示": 1,
+      "P-314 生物实验演示（补相关入口）/ P-301 工具布局": 1,
+      "P-317 外部拓展与实验目录 / P-312/P-313/P-314": 1
+    },
+    "coveredUnits": [
+      "WL-3-4",
+      "SX-4-4",
+      "WL-3-1",
+      "YW-1-1",
+      "YY-0-2",
+      "HX-1-2",
+      "SW-1-2"
+    ],
+    "p401SectionsTotal": 58,
+    "p401SectionsBySubject": {
+      "SX": 25,
+      "WL": 19,
+      "HX": 11,
+      "SW": 3
+    },
+    "p401SectionsMatched": 5,
+    "p401SectionsMatchedUnits": [
+      "WL-3-4",
+      "SX-4-4",
+      "WL-3-1",
+      "HX-1-2",
+      "SW-1-2"
+    ],
+    "p401SectionsMissingFromCovered": [
+      "YW-1-1",
+      "YY-0-2"
+    ],
+    "p401UncoveredSectionCountBy58Minus7Caliber": 51,
+    "p401UncoveredSectionCountBy58MinusMatchedCaliber": 53,
+    "p209ReadinessTotal": 164,
+    "p209LiveActiveCount": 3,
+    "p209LiveActiveUnits": [
+      "SX-4-2",
+      "SX-5-4",
+      "SX-3-2"
+    ],
+    "p209LiveActiveQuestions": [
+      {
+        "questionId": "GK2026-SX-06",
+        "secId": "SX-4-2",
+        "unitId": "SX-4-2",
+        "typeId": "SX-4-2-T2",
+        "level": "C",
+        "scoringMode": "objective-auto",
+        "kind": "choice",
+        "effective": "evidence-ready"
+      },
+      {
+        "questionId": "GK2026-SX-13",
+        "secId": "SX-5-4",
+        "unitId": "SX-5-4",
+        "typeId": "SX-5-4-T2",
+        "level": "C",
+        "scoringMode": "subjective-self-or-teacher",
+        "kind": "fill",
+        "effective": "evidence-ready"
+      },
+      {
+        "questionId": "GK2026-SX-19",
+        "secId": "SX-3-2",
+        "unitId": "SX-3-2",
+        "typeId": "SX-3-2-T1",
+        "level": "C",
+        "scoringMode": "subjective-self-or-teacher",
+        "kind": "subjective",
+        "effective": "evidence-ready"
+      }
+    ],
+    "p209LiveActiveUnitsInP205": [],
+    "p209LiveActiveQuestionsWithLinks": 0,
+    "unknownTargetTypes": [],
+    "crossChecks": {
+      "mapMergedChecksTotalsMatch": true,
+      "mapMergedChecksByUnitMatch": true,
+      "exportCardsCountMatch": true,
+      "exportCardsLinksMatch": true,
+      "exportCardsSummaryMatch": true,
+      "mismatches": []
+    },
+    "baselineDrift": [],
+    "fixtureOnly": false,
+    "deterministic": true,
+    "sourceCount": 10
+  },
+  "entries": [
+    {
+      "unitId": "WL-3-4",
+      "subject": "WL",
+      "inP401Sections": true,
+      "linkCount": 10,
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 3,
+        "tool": 5,
+        "resource": 1,
+        "model": 0
+      },
+      "byStatus": {
+        "可用": 3,
+        "待修": 4,
+        "无配套": 3,
+        "待接": 0
+      },
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": "WL-06",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "物理演示.html#equilibrium",
+          "params": {
+            "hash": "#equilibrium"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#WL-06",
+          "params": {
+            "hash": "#WL-06"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-WL-06",
+          "params": {
+            "hash": "#exp-WL-06"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-phy",
+          "params": {
+            "hash": "#equilibrium"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-WL-06"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "71",
+          "params": {},
+          "status": "待修",
+          "clickable": false
+        }
+      ],
+      "gaps": [
+        {
+          "id": "P205-MAP-GAP-01",
+          "title": "lab-phy 无法带 #equilibrium 深链",
+          "owner": "P-301 工具布局 / P-312 物理演示",
+          "nextCheck": "openTool 支持 hash/from 后复跑 check-link-targets.mjs（R-01/R-02）"
+        },
+        {
+          "id": "P205-MAP-GAP-02",
+          "title": "lab-catalog 无法带 #exp-WL-06 深链",
+          "owner": "P-301 工具布局",
+          "nextCheck": "同上（R-01/R-02）"
+        },
+        {
+          "id": "P205-MAP-GAP-03",
+          "title": "无「力的合成/平行四边形」本体演示或模型",
+          "owner": "P-312 物理演示（演示）/ P-303 图像数形（图形）",
+          "nextCheck": "P-312/P-303 回执"
+        },
+        {
+          "id": "P205-MAP-GAP-04",
+          "title": "资源 #71 仍挂 WL-2-4（待合入变更清单 C-01）",
+          "owner": "P-402 内容治理 / 主线合入",
+          "nextCheck": "合入后 rebuild 并复跑校验"
+        },
+        {
+          "id": "P205-MAP-GAP-08",
+          "title": "工具页/实验卡页未带来源学习节，无法一键返回（返回来源学习节缺口）",
+          "owner": "P-301 工具布局",
+          "nextCheck": "R-01/R-07 落地（from=<unitId> 与 #lesson/<unitId> 路由）后复跑 check-e05-e06.mjs"
+        },
+        {
+          "id": "P205-MAP-GAP-29",
+          "title": "错挂资源未立行：#77《4 自由落体运动（站内检索）》、#205《自由落体运动 · 斜抛运动》现 sectionId=WL-3-4（实为 WL-2-4 第二章第 4 节，候选 C-04/C-05）",
+          "owner": "P-402 内容治理 / 主线合入",
+          "nextCheck": "主线合入 变更清单 C-01（#71→WL-3-4）与 C-04/C-05（#77/#205→WL-2-4）并 rebuild 后复跑 check-merged-v1.1.mjs / check-link-targets.mjs"
+        }
+      ],
+      "p209LiveQuestions": []
+    },
+    {
+      "unitId": "SX-4-4",
+      "subject": "SX",
+      "inP401Sections": true,
+      "linkCount": 5,
+      "byTargetType": {
+        "lab": 0,
+        "lab-anchor": 1,
+        "tool": 2,
+        "resource": 2,
+        "model": 0
+      },
+      "byStatus": {
+        "可用": 2,
+        "待修": 2,
+        "无配套": 0,
+        "待接": 1
+      },
+      "links": [
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "math",
+            "preset": "log"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "formula",
+          "params": {
+            "q": "对数函数"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "数学演示.html#explog",
+          "params": {
+            "hash": "#explog"
+          },
+          "status": "待接",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "51",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "199",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        }
+      ],
+      "gaps": [
+        {
+          "id": "P205-MAP-GAP-05",
+          "title": "graph 不能预设「对数」（且 tool-index status=reference、无 embed）",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "nextCheck": "graph 支持 preset 并处理 reference/无 embed 后复跑校验（R-05）"
+        },
+        {
+          "id": "P205-MAP-GAP-06",
+          "title": "formula 不能带检索词「对数函数」",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "nextCheck": "formula 支持 q 后复跑校验（R-05）"
+        },
+        {
+          "id": "P205-MAP-GAP-07",
+          "title": "数学演示页没有工具条目（tool-index 无）",
+          "owner": "P-301 工具布局 / P-315 数学演示",
+          "nextCheck": "lab-math 登记或 labkit 开数学入口后复跑校验（R-06）"
+        }
+      ],
+      "p209LiveQuestions": []
+    },
+    {
+      "unitId": "WL-3-1",
+      "subject": "WL",
+      "inP401Sections": true,
+      "linkCount": 12,
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 3,
+        "tool": 5,
+        "resource": 3,
+        "model": 0
+      },
+      "byStatus": {
+        "可用": 3,
+        "待修": 8,
+        "无配套": 1,
+        "待接": 0
+      },
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": "WL-04",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "物理演示.html#spring",
+          "params": {
+            "hash": "#spring"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#WL-04",
+          "params": {
+            "hash": "#WL-04"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-WL-04",
+          "params": {
+            "hash": "#exp-WL-04"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-phy",
+          "params": {
+            "hash": "#spring"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-WL-04"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "physics",
+            "preset": "fx"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "formula",
+          "params": {
+            "q": "重力"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "19",
+          "params": {},
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "66",
+          "params": {},
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "67",
+          "params": {},
+          "status": "待修",
+          "clickable": false
+        }
+      ],
+      "gaps": [
+        {
+          "id": "P205-MAP-GAP-09",
+          "title": "物理演示 #spring 作为学习节直点不可用（R-01/R-02 未落地）",
+          "owner": "P-301 工具布局 / P-312 物理演示",
+          "nextCheck": "openTool 支持 hash/from 后复跑 check-link-targets.mjs（R-01/R-02）"
+        },
+        {
+          "id": "P205-MAP-GAP-10",
+          "title": "lab-phy 无法带 #spring 深链",
+          "owner": "P-301 工具布局",
+          "nextCheck": "R-01/R-02 落地后复跑校验"
+        },
+        {
+          "id": "P205-MAP-GAP-11",
+          "title": "lab-catalog 无法带 #exp-WL-04 深链",
+          "owner": "P-301 工具布局",
+          "nextCheck": "R-01/R-02 落地后复跑校验"
+        },
+        {
+          "id": "P205-MAP-GAP-12",
+          "title": "graph 不能预设 physics/fx（且 tool-index status=reference、无 embed）",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "nextCheck": "graph 支持 physics 预设并处理 reference/无 embed 后复跑校验（R-05）"
+        },
+        {
+          "id": "P205-MAP-GAP-13",
+          "title": "formula 不能带检索词「重力」；且公式库无「胡克定律 F=kx」条目",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "nextCheck": "formula 支持 q 后复跑校验（R-05）；P-303 评估补录胡克定律"
+        },
+        {
+          "id": "P205-MAP-GAP-14",
+          "title": "无「重力/弹力/弹簧」模型（模型演示物理模型仅 4 个电学/微观）",
+          "owner": "P-312 物理演示（如需新增）/ P-303 图像数形",
+          "nextCheck": "P-312 回执；新增后另立新行"
+        },
+        {
+          "id": "P205-MAP-GAP-15",
+          "title": "资源整章互换：#19/#66/#67 现挂 WL-2-1（应 WL-3-1）；#74/#204 现挂 WL-3-1（应 WL-2-1）",
+          "owner": "P-402 内容治理 / 主线合入",
+          "nextCheck": "合入 变更清单.md §三 同源发现第1条 并 rebuild 后复跑校验"
+        },
+        {
+          "id": "P205-MAP-GAP-16",
+          "title": "工具页/实验卡页未带来源学习节，无法一键返回（返回来源学习节缺口）",
+          "owner": "P-301 工具布局",
+          "nextCheck": "R-01/R-07 落地（from=<unitId> 与 #lesson/<unitId> 路由）后复跑 check-e05-e06.mjs"
+        }
+      ],
+      "p209LiveQuestions": []
+    },
+    {
+      "unitId": "YW-1-1",
+      "subject": "YW",
+      "inP401Sections": false,
+      "linkCount": 4,
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 0,
+        "tool": 1,
+        "resource": 1,
+        "model": 1
+      },
+      "byStatus": {
+        "可用": 1,
+        "待修": 0,
+        "无配套": 3,
+        "待接": 0
+      },
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "model",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "1",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        }
+      ],
+      "gaps": [
+        {
+          "id": "P205-MAP-GAP-17",
+          "title": "语文无实验卡、无学科工具、无模型（仅 1 条站内检索外链资源可用）",
+          "owner": "P-402 内容治理 / P-317 外部拓展与实验目录 / P-303 图像数形",
+          "nextCheck": "P-303/P-317 增语文条目或 words 支持 ?q= 后复评"
+        }
+      ],
+      "p209LiveQuestions": []
+    },
+    {
+      "unitId": "YY-0-2",
+      "subject": "YY",
+      "inP401Sections": false,
+      "linkCount": 4,
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 0,
+        "tool": 1,
+        "resource": 1,
+        "model": 1
+      },
+      "byStatus": {
+        "可用": 0,
+        "待修": 0,
+        "无配套": 4,
+        "待接": 0
+      },
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "model",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        }
+      ],
+      "gaps": [
+        {
+          "id": "P205-MAP-GAP-18",
+          "title": "英语无实验卡、无学科工具、无模型、无资源（全无配套）",
+          "owner": "P-402 内容治理 / P-303 图像数形 / P-301 工具布局",
+          "nextCheck": "words 支持 ?q= 或补 resources sectionId=YY-0-2 后复评"
+        }
+      ],
+      "p209LiveQuestions": []
+    },
+    {
+      "unitId": "HX-1-2",
+      "subject": "HX",
+      "inP401Sections": true,
+      "linkCount": 16,
+      "byTargetType": {
+        "lab": 2,
+        "lab-anchor": 5,
+        "tool": 6,
+        "resource": 2,
+        "model": 1
+      },
+      "byStatus": {
+        "可用": 9,
+        "待修": 6,
+        "无配套": 1,
+        "待接": 0
+      },
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": "HX-LAB-1.2",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab",
+          "targetId": "HX-LAB-1.3",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "化学演示.html#chem-exam@hxion",
+          "params": {
+            "hash": "#chem-exam@hxion"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#HX-LAB-1.2",
+          "params": {
+            "hash": "#HX-LAB-1.2"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#HX-LAB-1.3",
+          "params": {
+            "hash": "#HX-LAB-1.3"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-HX-LAB-1.2",
+          "params": {
+            "hash": "#exp-HX-LAB-1.2"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-HX-LAB-1.3",
+          "params": {
+            "hash": "#exp-HX-LAB-1.3"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "nacl",
+          "params": {
+            "hash": "#nacl"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-chem",
+          "params": {
+            "hash": "#chem-exam@hxion"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-HX-LAB-1.2"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-HX-LAB-1.3"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-model",
+          "params": {
+            "hash": "#nacl"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "chemistry",
+            "preset": "ionic"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "22",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "84",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        }
+      ],
+      "gaps": [
+        {
+          "id": "P205-MAP-GAP-19",
+          "title": "化学演示 #chem-exam@hxion 作为学习节直点不可用（R-01/R-02 未落地）",
+          "owner": "P-301 工具布局 / P-313 化学实验演示",
+          "nextCheck": "openTool 支持 hash/from 后复跑 check-four-subjects-links.mjs（R-01/R-02）"
+        },
+        {
+          "id": "P205-MAP-GAP-20",
+          "title": "lab-chem / lab-catalog / lab-model 无法带 #chem-exam@hxion / #exp-HX-LAB-1.2 / #exp-HX-LAB-1.3 / #nacl 深链",
+          "owner": "P-301 工具布局",
+          "nextCheck": "R-01/R-02 落地后复跑校验"
+        },
+        {
+          "id": "P205-MAP-GAP-21",
+          "title": "graph 不能预设 chemistry/ionic（且 tool-index status=reference、无 embed）",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "nextCheck": "graph 支持 graphView=chemistry&preset=ionic 并处理 reference/无 embed 后复跑校验（R-05）"
+        },
+        {
+          "id": "P205-MAP-GAP-22",
+          "title": "formula 无本节条目（化学 41 条无离子反应/电解质/电离）",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "nextCheck": "公式库补录后复评并另立新行"
+        },
+        {
+          "id": "P205-MAP-GAP-23",
+          "title": "HX-LAB-1.3 相关入口 #periodic-Ba / #periodic-S 未登记 plugin.json hashRoutes",
+          "owner": "P-313 化学实验演示 / P-317 外部拓展与实验目录",
+          "nextCheck": "P-313 补登记 hashRoutes 后复评是否立行"
+        }
+      ],
+      "p209LiveQuestions": []
+    },
+    {
+      "unitId": "SW-1-2",
+      "subject": "SW",
+      "inP401Sections": true,
+      "linkCount": 13,
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 3,
+        "tool": 5,
+        "resource": 2,
+        "model": 2
+      },
+      "byStatus": {
+        "可用": 6,
+        "待修": 5,
+        "无配套": 2,
+        "待接": 0
+      },
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": "SW-01",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "生物演示.html#microscope",
+          "params": {
+            "hash": "#microscope"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#SW-01",
+          "params": {
+            "hash": "#SW-01"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-SW-01",
+          "params": {
+            "hash": "#exp-SW-01"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "compare-cell",
+          "params": {
+            "hash": "#compare-cell"
+          },
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "prokcell",
+          "params": {
+            "hash": "#prokcell"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-bio",
+          "params": {
+            "hash": "#microscope"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-SW-01"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-model",
+          "params": {
+            "hash": "#compare-cell"
+          },
+          "status": "待修",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "27",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "95",
+          "params": {},
+          "status": "可用",
+          "clickable": true
+        }
+      ],
+      "gaps": [
+        {
+          "id": "P205-MAP-GAP-24",
+          "title": "生物演示 #microscope 作为学习节直点不可用（R-01/R-02 未落地）",
+          "owner": "P-301 工具布局 / P-314 生物实验演示",
+          "nextCheck": "openTool 支持 hash/from 后复跑 check-four-subjects-links.mjs（R-01/R-02）"
+        },
+        {
+          "id": "P205-MAP-GAP-25",
+          "title": "lab-bio / lab-catalog / lab-model 无法带 #microscope / #exp-SW-01 / #compare-cell 深链",
+          "owner": "P-301 工具布局",
+          "nextCheck": "R-01/R-02 落地后复跑校验"
+        },
+        {
+          "id": "P205-MAP-GAP-26",
+          "title": "模型 #prokcell 未挂 SW-01.lab.related（related 仅 #compare-cell）",
+          "owner": "P-314 生物实验演示（补相关入口）/ P-301 工具布局",
+          "nextCheck": "P-314 补 related 后复跑校验"
+        },
+        {
+          "id": "P205-MAP-GAP-27",
+          "title": "graph 生物视图无细胞主题；formula 无生物条目",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "nextCheck": "P-303 回执；新增后另立新行"
+        },
+        {
+          "id": "P205-MAP-GAP-28",
+          "title": "分步演示/实验目录 hashRoutes 样本登记缺口（#HX-LAB-1.2/#HX-LAB-1.3/#SW-01/#exp-* 未登记）",
+          "owner": "P-317 外部拓展与实验目录 / P-312/P-313/P-314",
+          "nextCheck": "P-317 补登记（本棒不改产品）"
+        }
+      ],
+      "p209LiveQuestions": []
+    }
+  ],
+  "howToConsume": {
+    "lookupKeys": [
+      "unitId"
+    ],
+    "pointerTo": [
+      {
+        "file": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+        "jsonPath": "$.links[]（字段 unitId/targetType/targetId/params/status/clickable；evidence/clickCondition/note 长文在原文件）；$.gaps[]；$.scope.coveredUnits；$.mergedChecks；$.resourcePolicy；$.answersForP302",
+        "role": "P-205 深链主数据（64 行/29 gap），本通道只投影短字段，正文与证据回原文件"
+      },
+      {
+        "file": "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+        "jsonPath": "$.cards[].links[]、$.cards[].summary、$.consumeRules[]、$.degradeCopy、$.contract",
+        "role": "P-205 给学习节运行卡的正式导出与渲染/降级规则"
+      },
+      {
+        "file": "学业工作台/content/learning/types.json",
+        "jsonPath": "$.sections（对象，键为节 id；58 个；另有 sectionAliases/aliases/nodeCardOverrides/itemOverrides 不是节命名空间）",
+        "role": "unitId 命名空间核对源；注意 sections 是对象不是数组"
+      },
+      {
+        "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+        "jsonPath": "$.p401.readiness[].live{state,secId,unitId,typeId,level}；$.p401.readiness[].candidate（candidate-not-official，禁止当正式关系）",
+        "role": "P-209 题→unit 唯一正式来源（仅 live.state=active 3 题）"
+      },
+      {
+        "file": "学业工作台/盘点/项目体系/回执/P-205/20261229-第七棒-正式v1.1落盘回执.md",
+        "jsonPath": "§1.2 正式件哈希；§1.3 校验与「运行态点击未做」声明；§4 P-302 消费交接",
+        "role": "P-205 v1.1 正式落盘与验收边界回执（抽读）"
+      }
+    ],
+    "examples": [
+      "查 SX-4-4：entries 中 unitId=SX-4-4 一行，linkCount=5（byTargetType={\"lab\":0,\"lab-anchor\":1,\"tool\":2,\"resource\":2,\"model\":0}），byStatus=可用2/待修2/无配套0/待接1，clickable=2（两条可用均为 resource #51/#199），gaps=3 条（id/title/owner/nextCheck），p209LiveQuestions=[]。注意 P-209 live active 数学题 GK2026-SX-06 在 SX-4-2，不是 SX-4-4，不得因同章误 join。",
+      "查 WL-3-4：unitId=WL-3-4 一行，linkCount=10（byTargetType={\"lab\":1,\"lab-anchor\":3,\"tool\":5,\"resource\":1,\"model\":0}），byStatus=可用3/待修4/无配套3/待接0，clickable=3（lab WL-06、分步演示 #WL-06、实验目录 #exp-WL-06），gaps=6 条；其中 lab-phy/lab-catalog 锚点为待修（hash 透传缺口），消费方按 consumeRules 渲染「即将直达」而非可点链接。",
+      "按 questionId 反查 unit：先读 v2 考法桥 $.p401.readiness 取 live.state=active 的 live.secId（仅 GK2026-SX-06→SX-4-2、GK2026-SX-13→SX-5-4、GK2026-SX-19→SX-3-2），再以该 secId 为 unitId 查本通道 entries；当前三节无 entry（交集 0）。其余 161 题 live 非 active，禁止用 candidate.secId（candidate-not-official）join。",
+      "无配套节读法：YY-0-2 linkCount=4 且 byStatus.无配套=4、clickable=0、targetId 全为 null；消费方不渲染入口，按 给-合并版-links.json $.degradeCopy.noPairing 显示「本节暂无配套工具/实验」；源 links 行的 suggestedTargets 仅作记录、不得当入口（本通道按字段投影约定未搬该字段，需要时回 给-合并版-links.json / map v1.1 原文件读取）。"
+    ]
+  },
+  "boundary": {
+    "reads": [
+      "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "学业工作台/content/learning/types.json",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "学业工作台/盘点/项目体系/回执/P-205/20261229-第五棒-合并版v1.1回执.md",
+      "学业工作台/盘点/项目体系/回执/P-205/20261229-第六棒-复核提示收口回执.md",
+      "学业工作台/盘点/项目体系/回执/P-205/20261229-第七棒-正式v1.1落盘回执.md",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json"
+    ],
+    "doesNotDo": [
+      "不改 P-205/P-210/P-300/P-401/P-200/P-301/P-303/P-402 等任何上游文件，不写 v1/v2 与 v3 其他通道目录",
+      "不重算 P-401 题关系、不重算考法/证据/回炉/调度；题→unit 只消费 v2 考法桥 live active",
+      "不把 candidate-not-official 候选 secId 当 unitId，不臆造 unitId/targetId/题关系",
+      "不复制 links 的 evidence/clickCondition/note 长文本与 map.gaps 的 impact 正文（只保留短字段与指针）",
+      "不执行/不实测深链与 iframe 渲染，不做浏览器点击与截图",
+      "不 git、不联网、不部署、不打包；本通道仅写 channels/p205-deeplink/ 下三个文件"
+    ]
+  },
+  "gaps": [
+    {
+      "id": "C1-G01",
+      "title": "P-205 深链仅覆盖 7 个学习节：按 P-205 自报口径 58 个 P-401 节中 51 节无深链；按 types.sections 实测仅 5 个覆盖 unitId 在册（YW-1-1/YY-0-2 不在 58 节内）",
+      "detail": "map.scope.coveredUnits=7（WL-3-4/SX-4-4/WL-3-1/YW-1-1/YY-0-2/HX-1-2/SW-1-2），map.links=64。types.json#sections 实测 58 个键（学科分布 {\"SX\":25,\"WL\":19,\"HX\":11,\"SW\":3}）；7 个覆盖 unitId 中仅 5 个在册（WL-3-4、SX-4-4、WL-3-1、HX-1-2、SW-1-2），YW-1-1、YY-0-2 零匹配。两种口径差（51=58-7 与 53=58-5）源于 2 个语文/英语覆盖节尚未进入 P-401 types 命名空间，需 P-205/P-401 对齐，本通道不替改。",
+      "severity": "P1"
+    },
+    {
+      "id": "C1-G02",
+      "title": "P-209 live active 3 题所在 SX-4-2/SX-5-4/SX-3-2 均不在 P-205 覆盖内，题→深链交集为 0",
+      "detail": "v2 考法桥 p401.readiness[] 164 题中 live.state=active 仅 3 题：GK2026-SX-06→SX-4-2、GK2026-SX-13→SX-5-4、GK2026-SX-19→SX-3-2；三节与 P-205 coveredUnits 交集=[]，p209LiveActiveQuestionsWithLinks=0。即当前 P-209 唯一正式可 join 的题关系无法落到任何一条 P-205 深链；其余 161 题 live 非 active（unmapped/absent），不得用 candidate.secId 补位。",
+      "severity": "P1"
+    },
+    {
+      "id": "C1-G03",
+      "title": "64 条 links 中 40 条不可点：待修 25 + 无配套 14 + 待接 1；仅 24 条 clickable（=status 可用）",
+      "detail": "现场重算 byStatus={\"可用\":24,\"待修\":25,\"无配套\":14,\"待接\":1}，clickable=24。主因（据 map.gaps 与第六棒回执）：R-01/R-02 工具入口 hash/from 透传未落地（P-301，多条 lab-phy/lab-catalog/lab-bio/lab-chem/lab-model 与演示锚点待修）；R-05 graph preset 与 formula q 不支持（P-303）；P-402 资源改挂未合入（#19/#66/#67/#71 等待修资源行）；R-06 数学演示无工具条目，SX-4-4 1 条待接。无配套 14 条 targetId=null（含 YY-0-2 全空 4 条），按 consumeRules 不渲染入口。",
+      "severity": "P1"
+    },
+    {
+      "id": "C1-G04",
+      "title": "29 条 map.gaps 跨 10+ owner，P-205 自身不闭环；owner 分布需 P-200 统筹跟进",
+      "detail": "29 条 gaps 的 owner 项目号出现次数（一条可挂多个 P 号）：{\"P-301\":21,\"P-312\":5,\"P-303\":11,\"P-402\":5,\"P-315\":1,\"P-317\":3,\"P-313\":3,\"P-314\":3}；原始 owner 字符串分布：{\"P-301 工具布局 / P-312 物理演示\":2,\"P-301 工具布局\":7,\"P-312 物理演示（演示）/ P-303 图像数形（图形）\":1,\"P-402 内容治理 / 主线合入\":3,\"P-303 图像数形 / P-301 工具布局\":7,\"P-301 工具布局 / P-315 数学演示\":1,\"P-312 物理演示（如需新增）/ P-303 图像数形\":1,\"P-402 内容治理 / P-317 外部拓展与实验目录 / P-303 图像数形\":1,\"P-402 内容治理 / P-303 图像数形 / P-301 工具布局\":1,\"P-301 工具布局 / P-313 化学实验演示\":1,\"P-313 化学实验演示 / P-317 外部拓展与实验目录\":1,\"P-301 工具布局 / P-314 生物实验演示\":1,\"P-314 生物实验演示（补相关入口）/ P-301 工具布局\":1,\"P-317 外部拓展与实验目录 / P-312/P-313/P-314\":1}。主要依赖 P-301（hash/from/返回路由）、P-303（graph/formula）、P-402（资源改挂与内容治理）、P-312/P-313/P-314（理化生演示）、P-317（实验目录/hashRoutes 登记）、P-315（数学演示）。本通道只透传 owner 与 nextCheck，不代派工、不代改。",
+      "severity": "P2"
+    },
+    {
+      "id": "C1-G05",
+      "title": "P-200 候选关系 163 条中 150 个 secId 不在 types.sections（含 YW/YY 89 个 EX 节、61 个 EX-B 考试板 id），candidate-not-official 不得当 unit join",
+      "detail": "v2 桥 sources.p401.types 记录 candidateSecIdsUnresolved=150、candidateTypeIdsUndefined=2（GK2026-HX-03→HX-4-3-T4、GK2026-HX-07→HX-4-3-T5）；候选包 163 条仅 3 条与 live active 重合（SX-06/13/19），其余 160 条 blocked-on-p401。本通道 entries 只按 unitId 索引 P-205 links，p209LiveQuestions 只取 live active；候选 secId 一律不写入 join 结果。",
+      "severity": "P1"
+    },
+    {
+      "id": "C1-G06",
+      "title": "YW-1-1、YY-0-2 两个 P-205 覆盖 unitId 在 P-401 types.json 零匹配，unitId 同命名空间声明存在口径缺口",
+      "detail": "P-205 answersForP302 称 unitId=map.js sections[].id=section-labs.json links[].secId 同源；但现场在 types.json 全文检索 YW-1-1/YY-0-2 为 0 命中，且 sections 对象无任何 YW-/YY- 前缀键（p401SectionsBySubject={\"SX\":25,\"WL\":19,\"HX\":11,\"SW\":3}）。可能是 P-401 题型定义仅试点理综四科、语文英语节尚未建，也可能是两套 id；需 P-401 与 P-205 确认。在确认前，v3 合并器对这两节只能按 P-205 自有 id 挂 links，不能声称与 P-401 题关系互通。",
+      "severity": "P1"
+    },
+    {
+      "id": "C1-G07",
+      "title": "资源错挂/整章互换 8 个资源 id 待 P-402 改挂合入：#71、#19/#66/#67 待修；#77/#205、#74/#204 错挂不立行仅入 gap",
+      "detail": "据 map.resourcePolicy 四类口径与 gaps：WL-3-4 #71 现挂 WL-2-4（候选 C-01），#77/#205 现挂 WL-3-4 实为 WL-2-4 自由落体（C-04/C-05）；WL-3-1 #19/#66/#67 现挂 WL-2-1（应 WL-3-1），#74/#204 现挂 WL-3-1 实为 WL-2-1 小车实验。合入变更清单并 rebuild 后，#71/#19/#66/#67 才可由待修转可用，4 条错挂 gap 关闭；本通道不改 resources.js、不改挂载。",
+      "severity": "P2"
+    },
+    {
+      "id": "C1-G08",
+      "title": "24 条 clickable 仅通过静态校验，运行态点击与截图未做（P-205 第七棒回执如实声明）",
+      "detail": "P-205 第七棒回执 §1.3：check-merged-v1.1.mjs 与 check-e05-e06-merged.mjs 均 exit 0（静态目标存在性/词表/分节回算），但「运行态点击：未做（静态脚本无浏览器/产品运行态）；截图：未做（不伪造）」。本通道同样不执行深链、不验证 iframe/embed 实际渲染；消费者不得把 clickable=true 理解为端到端点击已验收。",
+      "severity": "P2"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "P-209-V3-C1-P01",
+      "to": "P-401",
+      "title": "GK2026 题关系转 active / 补映射时优先覆盖已有 P-205 深链的 5 个真实节",
+      "ask": "在不改变 P-401 准入判据的前提下，后续 question-map 补映射与 needs-repair 修复排期，优先 WL-3-4、SX-4-4、WL-3-1、HX-1-2、SW-1-2（types.sections 在册且 P-205 有 clickable 深链）；若新增 YW/YY 题关系，先解决 YW-1-1/YY-0-2 未入 types.sections 的命名空间问题。",
+      "why": "这些节一旦有 live active 题关系，P-209 题卡即可经 unitId 直接 join 24 条可用深链中的对应目标，形成「题→学习节→工具/实验/资源」闭环；当前 3 条 active 题所在三节交集为 0，链路在数据层断裂。",
+      "evidence": [
+        "v2 考法桥 p401.readiness live.active=3：GK2026-SX-06→SX-4-2、GK2026-SX-13→SX-5-4、GK2026-SX-19→SX-3-2",
+        "本通道 summary.p209LiveActiveUnitsInP205=[]、p209LiveActiveQuestionsWithLinks=0",
+        "P-205 map v1.1 7 节 64 links，可用 24；其中 types 在册 5 节"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-209-V3-C1-P02",
+      "to": "P-205",
+      "title": "补 SX-4-2 / SX-5-4 / SX-3-2 三节深链，对齐 P-209 仅有的 3 条 live active 题",
+      "ask": "按 v1.1 既有口径（目标存在性+status 四词+clickable 仅可用）为 SX-4-2、SX-5-4、SX-3-2 增补 links 与 gaps；SX-4-2 与已覆盖 SX-4-4 同属数学章，可优先复用 graph 视图/preset、formula q、resource sectionId 过滤的既有核查方法。补齐前 P-209 题卡不得宣称可直达工具/实验。",
+      "why": "这三节是当前 P-209 164 题中唯一被 P-401 live active 正式指向的学习节；P-205 覆盖扩展若优先这三节，v3 byUnitId 查表可立刻产生真实可消费的题→链关系，而非扩大无 live 题关系的覆盖。",
+      "evidence": [
+        "考法接口桥-v2.json $.p401.readiness[].live（state=active）",
+        "SX-4-4 已有 5 条 links（可用 2/待修 2/待接 1）可作同章模板",
+        "types.json 三节均存在（SX-4-2 L661、SX-3-2 L820、SX-5-4 L1491）"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-209-V3-C1-P03",
+      "to": "P-210",
+      "title": "六科学习节运行卡按 unitId 对接 P-205 links，降级文案与 suggestedTargets 渲染口径照 consumeRules",
+      "ask": "6 张运行卡（HX-1-2/SW-1-2/WL-3-4/SX-4-4/YW-1-1/YY-0-2）落卡时按 unitId 左连本通道 entries；仅 clickable=true 渲染可点深链，待修/待接走「即将直达」降级态，无配套不出现入口，YY-0-2 按 degradeCopy.noPairing 显示「本节暂无配套工具/实验」；suggestedTargets 仅记录不得渲染为入口。",
+      "why": "P-210 六科卡与 P-205 同 unitId 命名空间，且 6 卡恰为 P-205 7 节去掉 WL-3-1；按统一规则对接可避免六科各自复制 links 正文与降级文案。",
+      "evidence": [
+        "给-合并版-links.json $.consumeRules（6 条）、$.degradeCopy",
+        "P-205 mergedChecks：YY-0-2 pairingState=no_pairing，其余 6 节 has_clickable",
+        "本通道 entries 每节含 byStatus/links/gaps，可直接 join"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "P-209-V3-C1-P04",
+      "to": "P-301",
+      "title": "落地 R-01/R-02 hash+from 透传与 R-07 #lesson/<unitId> 回跳，优先解锁 P-205 待修链",
+      "ask": "openTool/toolEmbedUrl 支持 {hash,from}、学习节 chips 带 data-hash、工具页/实验卡页按 from 提供一键返回；同期请 P-303 支持 graph preset（math/physics/chemistry ionic）与 formula q 检索词（R-05）。落地后由 P-205 复跑 check-link-targets.mjs / check-four-subjects-links.mjs 转状态，P-209 不代改产品代码。",
+      "why": "25 条待修中多数阻塞在同一入口参数缺口（lab-phy/lab-catalog/lab-bio/lab-chem/lab-model 与各演示锚点），一处透传可批量解锁；from 回跳也是学习节运行卡闭环的一部分。",
+      "evidence": [
+        "map.gaps 中 P-301 相关条目（R-01/R-02/R-07）与 P-303 相关条目（R-05）",
+        "第六棒回执 §4：25 待修+1 待接按 R-01/R-02 16 条、R-05 5 条、P-402 改挂 4 条、P-314/P-317 1 条、R-06 待接 1 条分桶"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-209-V3-C1-P05",
+      "to": "P-200",
+      "title": "统筹 P-401 active 转写节奏与 P-205 覆盖扩展；候选 163 条保持隔离，裁决 YW/YY 命名空间缺口",
+      "ask": "在 P-200 层面约定：v3 合并器 byUnitId 只接受 live active secId 与 P-205 真实 unitId 的连接，candidate-not-official 一律进隔离区不进 join；协调 P-401/P-205 确认 YW-1-1/YY-0-2 是否应补入 types.sections（或登记为独立命名空间别名），并决定后续 active 题关系与深链补节的先后。",
+      "why": "当前两条供给线（题关系、深链）各自扩展但交集为 0，若不排优先级，v3 索引会长期只有空交集；候选关系若被误当正式 unit，会制造伪互通。",
+      "evidence": [
+        "本通道 summary：p209LiveActiveUnitsInP205=[]、p209LiveActiveQuestionsWithLinks=0",
+        "v2 桥 candidate 163 条仅 3 条与 live active 重合，其余 blocked-on-p401",
+        "types.json 无 YW-/YY- 节键，而 P-205 已覆盖 YW-1-1/YY-0-2"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "P-209-V3-C1-P06",
+      "to": "P-402",
+      "title": "合入资源改挂变更 C-01/C-04/C-05 与 WL-3-1 整章互换，rebuild 后复评 8 个资源 id",
+      "ask": "按 P-205 变更清单处理：#71→WL-3-4（C-01）、#77/#205→WL-2-4（C-04/C-05）、#19/#66/#67 与 #74/#204 的 WL-2-1↔WL-3-1 整章互换；合入并 rebuild resources.js/knowledge 索引后，由 P-205 复跑 check-merged-v1.1.mjs 与资源反扫，将 #71/#19/#66/#67 由待修转可用、关闭 4 条错挂 gap。",
+      "why": "资源行是 P-205 24 条可用深链的重要组成（含 SX-4-4 增补 #51/#199 口径）；错挂导致学习节资源区显示错误章节内容，且正确资源在相邻节不可达。",
+      "evidence": [
+        "map.resourcePolicy.rule 四类情形与 appliedInMerge",
+        "map.gaps：WL-3-4 #71/#77/#205、WL-3-1 #19/#66/#67/#74/#204",
+        "第七棒回执：正式 v1.1 两件 sha256 与校验 exit 0"
+      ],
+      "priority": "P2"
+    }
+  ]
+}

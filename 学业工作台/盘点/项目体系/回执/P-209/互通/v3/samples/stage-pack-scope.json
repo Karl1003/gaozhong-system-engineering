@@ -1,0 +1,96 @@
+{
+  "stageId": "g1-final-2027",
+  "version": "2026-12-29.0",
+  "scopeUnits": [
+    {
+      "unitId": "SX-4-4",
+      "subject": "数学",
+      "tier": "core",
+      "inP401Sections": true,
+      "weekPlanWeek": 1
+    },
+    {
+      "unitId": "SX-4-5",
+      "subject": "数学",
+      "tier": "safe",
+      "inP401Sections": true,
+      "weekPlanWeek": null
+    },
+    {
+      "unitId": "WL-3-4",
+      "subject": "物理",
+      "tier": "core",
+      "inP401Sections": true,
+      "weekPlanWeek": null
+    }
+  ],
+  "passLine": [
+    {
+      "key": "section",
+      "objectiveOnly": true,
+      "minAttempts": 20,
+      "minRatio": 0.8,
+      "requireRelearnPass": true,
+      "relearnWindowHours": 48,
+      "text": "20 道基础题 ≥16（正确率 ≥80%）且错题回炉通过；自评不计"
+    },
+    {
+      "key": "questionType",
+      "objectiveOnly": true,
+      "requireRetell": true,
+      "requireTemplateRecite": true,
+      "text": "能复述思考角度 + 模板默出；自评不计"
+    },
+    {
+      "key": "recitation",
+      "objectiveOnly": true,
+      "maxWrongChars": 0,
+      "text": "默写零错字"
+    },
+    {
+      "key": "wordlist",
+      "objectiveOnly": true,
+      "allCorrect": true,
+      "modes": [
+        "listen",
+        "read",
+        "write"
+      ],
+      "text": "听 / 读 / 写全对"
+    }
+  ],
+  "slice": {
+    "unitId": "SX-4-4",
+    "review": {
+      "title": "到期复习：4.4 对数函数",
+      "id": "SX-4-4-review",
+      "minutes": 5
+    },
+    "title": "4.4 对数函数",
+    "href": "#/lesson/SX-4-4"
+  },
+  "units": [
+    {
+      "unitId": "SX-4-4",
+      "state": "当前",
+      "title": "4.4 对数函数",
+      "order": 1
+    },
+    {
+      "unitId": "SX-4-5",
+      "state": "下一节",
+      "title": "4.5 函数的应用（二）",
+      "order": 2
+    }
+  ],
+  "nextUnit": {
+    "unitId": "SX-4-5",
+    "title": "4.5 函数的应用（二）",
+    "href": "#/lesson/SX-4-5",
+    "firstTask": {
+      "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）",
+      "taskId": "SX-4-5-read",
+      "minutes": 10
+    }
+  }
+}

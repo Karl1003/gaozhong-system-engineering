@@ -1,0 +1,128 @@
+{
+  "fixtureOnly": true,
+  "note": "只读解析器单元测试样例：输入 unitId 只能来自索引 byUnitId；不写任何上游",
+  "request": {
+    "unitId": "SX-4-4"
+  },
+  "response": {
+    "ok": true,
+    "unitId": "SX-4-4",
+    "unit": {
+      "unitId": "SX-4-4",
+      "subject": "SX",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "4.4 对数函数",
+        "typeCount": 5
+      },
+      "p205": {
+        "covered": true,
+        "linkCount": 5,
+        "clickable": 2,
+        "pairingState": "has_clickable",
+        "byStatus": {
+          "可用": 2,
+          "待修": 2,
+          "待接": 1
+        },
+        "byTargetType": {
+          "lab-anchor": 1,
+          "resource": 2,
+          "tool": 2
+        },
+        "gapCount": 3
+      },
+      "p210": {
+        "hasCard": true,
+        "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+        "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+        "bytes": 9613
+      },
+      "p208": {
+        "inScope": true,
+        "tiers": [
+          {
+            "stageId": "g1-final-2027",
+            "tier": "core"
+          }
+        ],
+        "stageIds": [
+          "g1-final-2027"
+        ]
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "math",
+            "preset": "log"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "formula",
+          "params": {
+            "q": "对数函数"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "数学演示.html#explog",
+          "params": {
+            "hash": "#explog"
+          },
+          "status": "待接",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "51",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "199",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "availability": {
+        "hasDeepLinks": true,
+        "deepLinkClickable": 2,
+        "hasCard": true,
+        "inStagePack": true,
+        "hasP209LiveQuestions": false
+      }
+    },
+    "availability": {
+      "hasDeepLinks": true,
+      "deepLinkClickable": 2,
+      "hasCard": true,
+      "inStagePack": true,
+      "hasP209LiveQuestions": false
+    },
+    "pointers": {
+      "deeplinkBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[\"SX-4-4\"]",
+      "stageBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits",
+      "sixBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[\"SX-4-4\"]",
+      "index": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[\"SX-4-4\"]"
+    }
+  }
+}

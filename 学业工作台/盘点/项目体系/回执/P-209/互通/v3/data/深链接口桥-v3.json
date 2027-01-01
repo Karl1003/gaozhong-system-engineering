@@ -1,0 +1,976 @@
+{
+  "schema": "p209/interop-deeplink-bridge/v3",
+  "version": "3.0.0",
+  "packageId": "p209-interop-v3",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道）",
+  "purpose": "P-205 学习节 links v1.1 按 unitId 的只读深链桥：每节 links（targetType/targetId/params/status/clickable）+ 降级文案 + 每节 gaps + P-300 targetId 解析标记。只放指针，不复制 P-205 证据长文。",
+  "sources": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "bytes": 88680,
+      "sha256": "a12edbd44d692feb36c17411d54129d51fa1929a9267314f53f03cb4ba386297"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "bytes": 67715,
+      "sha256": "57c6c8a88044cfc2d843c9e88cffe325f054bee0ff47d6ac4331bef08221e925"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p300-tools-labs/channel.json",
+      "bytes": 116565,
+      "sha256": "d05eedf8a8c2be0838637215e7a19154434900ddd93761f1eae3676bc0c5cd2b"
+    }
+  ],
+  "degradeCopy": {
+    "noPairing": "本节暂无配套工具/实验",
+    "pending": "即将直达",
+    "detail": "回执/P-205/E05-E06-判据与降级规则.md"
+  },
+  "consumeRules": [
+    "消费方把对应 card.links 原样贴入本节学习节运行卡 v1 的 links（允许保留附加字段）；status 词表 可用/待修/待接/无配套 与运行卡 v1 一致，本导出无 待核 行",
+    "仅 clickable=true（=status=可用，共 24 条）的行渲染为可点深链；status=待修/待接 不跳转，按 E05 降级文案显示（「即将直达」+ clickCondition 说明）；status=无配套 不显示入口（targetId=null，suggestedTargets 仅记录）",
+    "unit 级：该 unitId 可用=0 且 待修=0 时显示「本节暂无配套工具/实验」（判定归 P-205、展示文案归 P-302）；YY-0-2 满足（可用 0、待修 0）→ pairingState=no_pairing；其余 6 节 clickable>0 → has_clickable（含 SX-4-4：v1.1 增补 resource #51/#199 后可用 2，pairingState 由 v1 的 pending 转 has_clickable）",
+    "资源行口径（P-200 2026-12-29 裁定「匹配即列」，四类情形，第六棒补全）：① 与本节真匹配的 resources.js 条目（sectionId=unitId 且内容一致）立 resource 行并标 可用；② 内容与本 section 一致但 sectionId 挂错节 → 沿 v1 记待修（不标可用），改挂正确节后再转可用；③ 错挂（sectionId 对但内容不符）不立行只在 gaps 声明；④ 无匹配不立行；现行 v1 不改",
+    "params.preset：math → data-graph-preset；physics → data-physics-type；chemistry → <select id=graphChemModel> option value（ionic=离子反应）；from=<unitId> 由跳转层统一追加，不写进各行 params；返回来源学习节路由以 #lesson/<unitId> 为准",
+    "本文件是正式 v1.1 的学习节运行卡 links 导出（sourceMap=回执/P-205/unitId-targetId-map.v1.1.json）；现行 v1 两份正式导出（给-P212-P214-学习节links.json、给-WL-3-1-links.json）并存保留作回退；消费方只读、不改副本"
+  ],
+  "byUnitId": {
+    "WL-3-4": {
+      "covered": true,
+      "linkCount": 10,
+      "byStatus": {
+        "可用": 3,
+        "待修": 4,
+        "无配套": 3
+      },
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 3,
+        "resource": 1,
+        "tool": 5
+      },
+      "clickable": 3,
+      "pairingState": "has_clickable",
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": "WL-06",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "物理演示.html#equilibrium",
+          "params": {
+            "hash": "#equilibrium"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#WL-06",
+          "params": {
+            "hash": "#WL-06"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-WL-06",
+          "params": {
+            "hash": "#exp-WL-06"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-phy",
+          "params": {
+            "hash": "#equilibrium"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-WL-06"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "71",
+          "params": {},
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        }
+      ],
+      "gaps": [
+        {
+          "item": "lab-phy 无法带 #equilibrium 深链",
+          "owner": "P-301 工具布局 / P-312 物理演示",
+          "impact": "点 lab-phy 只到物理演示首页",
+          "nextCheck": "openTool 支持 hash/from 后复跑 check-link-targets.mjs（R-01/R-02）"
+        },
+        {
+          "item": "lab-catalog 无法带 #exp-WL-06 深链",
+          "owner": "P-301 工具布局",
+          "impact": "点实验目录只到目录首页",
+          "nextCheck": "同上（R-01/R-02）"
+        },
+        {
+          "item": "无「力的合成/平行四边形」本体演示或模型",
+          "owner": "P-312 物理演示（演示）/ P-303 图像数形（图形）",
+          "impact": "本节只能借「共点力动态平衡（拓展）」，无本体矢量演示",
+          "nextCheck": "P-312/P-303 回执"
+        },
+        {
+          "item": "资源 #71 仍挂 WL-2-4（待合入变更清单 C-01）",
+          "owner": "P-402 内容治理 / 主线合入",
+          "impact": "本节外部资源区暂无力的合成资源",
+          "nextCheck": "合入后 rebuild 并复跑校验"
+        },
+        {
+          "item": "工具页/实验卡页未带来源学习节，无法一键返回（返回来源学习节缺口）",
+          "owner": "P-301 工具布局",
+          "impact": "从学习节进工具/实验卡后不能一键回 WL-3-4（返回按浏览器后退）",
+          "nextCheck": "R-01/R-07 落地（from=<unitId> 与 #lesson/<unitId> 路由）后复跑 check-e05-e06.mjs"
+        },
+        {
+          "item": "错挂资源未立行：#77《4 自由落体运动（站内检索）》、#205《自由落体运动 · 斜抛运动》现 sectionId=WL-3-4（实为 WL-2-4 第二章第 4 节，候选 C-04/C-05）",
+          "owner": "P-402 内容治理 / 主线合入",
+          "impact": "按 v1.1 资源口径（错挂不立行）不写资源行；WL-3-4 资源区现显示自由落体资源（错挂），本节正确资源 #71 仍挂 WL-2-4（本表 #71 行 待修）；合入 C-01/C-04/C-05 后 #77/#205 离开 WL-3-4、#71 转 可用",
+          "nextCheck": "主线合入 变更清单 C-01（#71→WL-3-4）与 C-04/C-05（#77/#205→WL-2-4）并 rebuild 后复跑 check-merged-v1.1.mjs / check-link-targets.mjs"
+        }
+      ]
+    },
+    "SX-4-4": {
+      "covered": true,
+      "linkCount": 5,
+      "byStatus": {
+        "可用": 2,
+        "待修": 2,
+        "待接": 1
+      },
+      "byTargetType": {
+        "lab-anchor": 1,
+        "resource": 2,
+        "tool": 2
+      },
+      "clickable": 2,
+      "pairingState": "has_clickable",
+      "links": [
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "math",
+            "preset": "log"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "formula",
+          "params": {
+            "q": "对数函数"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "数学演示.html#explog",
+          "params": {
+            "hash": "#explog"
+          },
+          "status": "待接",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "51",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "199",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "gaps": [
+        {
+          "item": "graph 不能预设「对数」（且 tool-index status=reference、无 embed）",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "impact": "进入图像模型后需手动点「对数」；且 graph 处于参考态无嵌入页",
+          "nextCheck": "graph 支持 preset 并处理 reference/无 embed 后复跑校验（R-05）"
+        },
+        {
+          "item": "formula 不能带检索词「对数函数」",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "impact": "进入公式库后需手动找",
+          "nextCheck": "formula 支持 q 后复跑校验（R-05）"
+        },
+        {
+          "item": "数学演示页没有工具条目（tool-index 无）",
+          "owner": "P-301 工具布局 / P-315 数学演示",
+          "impact": "SX 无实验卡/演示入口，只有泛工具",
+          "nextCheck": "lab-math 登记或 labkit 开数学入口后复跑校验（R-06）"
+        }
+      ]
+    },
+    "WL-3-1": {
+      "covered": true,
+      "linkCount": 12,
+      "byStatus": {
+        "可用": 3,
+        "待修": 8,
+        "无配套": 1
+      },
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 3,
+        "resource": 3,
+        "tool": 5
+      },
+      "clickable": 3,
+      "pairingState": "has_clickable",
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": "WL-04",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "物理演示.html#spring",
+          "params": {
+            "hash": "#spring"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#WL-04",
+          "params": {
+            "hash": "#WL-04"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-WL-04",
+          "params": {
+            "hash": "#exp-WL-04"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-phy",
+          "params": {
+            "hash": "#spring"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-WL-04"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "physics",
+            "preset": "fx"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "formula",
+          "params": {
+            "q": "重力"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "19",
+          "params": {},
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "66",
+          "params": {},
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "67",
+          "params": {},
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        }
+      ],
+      "gaps": [
+        {
+          "item": "物理演示 #spring 作为学习节直点不可用（R-01/R-02 未落地）",
+          "owner": "P-301 工具布局 / P-312 物理演示",
+          "impact": "学习节直点只到物理演示首页；现只能经实验卡 WL-04「在实验台看：弹簧形变演示」按钮进入",
+          "nextCheck": "openTool 支持 hash/from 后复跑 check-link-targets.mjs（R-01/R-02）"
+        },
+        {
+          "item": "lab-phy 无法带 #spring 深链",
+          "owner": "P-301 工具布局",
+          "impact": "点 lab-phy 只到物理演示首页（非弹簧页签）",
+          "nextCheck": "R-01/R-02 落地后复跑校验"
+        },
+        {
+          "item": "lab-catalog 无法带 #exp-WL-04 深链",
+          "owner": "P-301 工具布局",
+          "impact": "点实验目录只到目录首页",
+          "nextCheck": "R-01/R-02 落地后复跑校验"
+        },
+        {
+          "item": "graph 不能预设 physics/fx（且 tool-index status=reference、无 embed）",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "impact": "进入图像模型后需手动切「物理图像 → 力—位移 F-x」；且 graph 处于参考态无嵌入页",
+          "nextCheck": "graph 支持 physics 预设并处理 reference/无 embed 后复跑校验（R-05）"
+        },
+        {
+          "item": "formula 不能带检索词「重力」；且公式库无「胡克定律 F=kx」条目",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "impact": "进入公式库后需手动找「重力 G=mg」；胡克定律无公式条",
+          "nextCheck": "formula 支持 q 后复跑校验（R-05）；P-303 评估补录胡克定律"
+        },
+        {
+          "item": "无「重力/弹力/弹簧」模型（模型演示物理模型仅 4 个电学/微观）",
+          "owner": "P-312 物理演示（如需新增）/ P-303 图像数形",
+          "impact": "模型演示无本节模型，本表记无配套（targetId=null，suggestedTargets=[\"lab-model\"]）",
+          "nextCheck": "P-312 回执；新增后另立新行"
+        },
+        {
+          "item": "资源整章互换：#19/#66/#67 现挂 WL-2-1（应 WL-3-1）；#74/#204 现挂 WL-3-1（应 WL-2-1）",
+          "owner": "P-402 内容治理 / 主线合入",
+          "impact": "WL-3-1 资源区现显示小车实验（错挂），真正的重力与弹力 3 条资源挂在 WL-2-1",
+          "nextCheck": "合入 变更清单.md §三 同源发现第1条 并 rebuild 后复跑校验"
+        },
+        {
+          "item": "工具页/实验卡页未带来源学习节，无法一键返回（返回来源学习节缺口）",
+          "owner": "P-301 工具布局",
+          "impact": "从学习节进工具/实验卡后不能一键回 WL-3-1（返回按浏览器后退）",
+          "nextCheck": "R-01/R-07 落地（from=<unitId> 与 #lesson/<unitId> 路由）后复跑 check-e05-e06.mjs"
+        }
+      ]
+    },
+    "YW-1-1": {
+      "covered": true,
+      "linkCount": 4,
+      "byStatus": {
+        "可用": 1,
+        "无配套": 3
+      },
+      "byTargetType": {
+        "lab": 1,
+        "model": 1,
+        "resource": 1,
+        "tool": 1
+      },
+      "clickable": 1,
+      "pairingState": "has_clickable",
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "model",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "1",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "gaps": [
+        {
+          "item": "语文无实验卡、无学科工具、无模型（仅 1 条站内检索外链资源可用）",
+          "owner": "P-402 内容治理 / P-317 外部拓展与实验目录 / P-303 图像数形",
+          "impact": "YW-1-1 不进「无配套」unit 级降级（可用 1），但可用目标只有 1 条外链资源；工具/实验/模型三类均无配套",
+          "nextCheck": "P-303/P-317 增语文条目或 words 支持 ?q= 后复评"
+        }
+      ]
+    },
+    "YY-0-2": {
+      "covered": true,
+      "linkCount": 4,
+      "byStatus": {
+        "无配套": 4
+      },
+      "byTargetType": {
+        "lab": 1,
+        "model": 1,
+        "resource": 1,
+        "tool": 1
+      },
+      "clickable": 0,
+      "pairingState": "no_pairing",
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "model",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        }
+      ],
+      "gaps": [
+        {
+          "item": "英语无实验卡、无学科工具、无模型、无资源（全无配套）",
+          "owner": "P-402 内容治理 / P-303 图像数形 / P-301 工具布局",
+          "impact": "YY-0-2 满足 unit 级「无配套」判定（可用=0 且 待修=0），P-302 显示「本节暂无配套工具/实验」",
+          "nextCheck": "words 支持 ?q= 或补 resources sectionId=YY-0-2 后复评"
+        }
+      ]
+    },
+    "HX-1-2": {
+      "covered": true,
+      "linkCount": 16,
+      "byStatus": {
+        "可用": 9,
+        "待修": 6,
+        "无配套": 1
+      },
+      "byTargetType": {
+        "lab": 2,
+        "lab-anchor": 5,
+        "model": 1,
+        "resource": 2,
+        "tool": 6
+      },
+      "clickable": 9,
+      "pairingState": "has_clickable",
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": "HX-LAB-1.2",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab",
+          "targetId": "HX-LAB-1.3",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "化学演示.html#chem-exam@hxion",
+          "params": {
+            "hash": "#chem-exam@hxion"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#HX-LAB-1.2",
+          "params": {
+            "hash": "#HX-LAB-1.2"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#HX-LAB-1.3",
+          "params": {
+            "hash": "#HX-LAB-1.3"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-HX-LAB-1.2",
+          "params": {
+            "hash": "#exp-HX-LAB-1.2"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-HX-LAB-1.3",
+          "params": {
+            "hash": "#exp-HX-LAB-1.3"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "nacl",
+          "params": {
+            "hash": "#nacl"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-chem",
+          "params": {
+            "hash": "#chem-exam@hxion"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-HX-LAB-1.2"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-HX-LAB-1.3"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-model",
+          "params": {
+            "hash": "#nacl"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "chemistry",
+            "preset": "ionic"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "22",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "84",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "gaps": [
+        {
+          "item": "化学演示 #chem-exam@hxion 作为学习节直点不可用（R-01/R-02 未落地）",
+          "owner": "P-301 工具布局 / P-313 化学实验演示",
+          "impact": "学习节直点只到化学演示首页；现只能经实验卡 HX-LAB-1.2 / HX-LAB-1.3「在实验台看：电解质溶液的导电性与离子反应」按钮进入",
+          "nextCheck": "openTool 支持 hash/from 后复跑 check-four-subjects-links.mjs（R-01/R-02）"
+        },
+        {
+          "item": "lab-chem / lab-catalog / lab-model 无法带 #chem-exam@hxion / #exp-HX-LAB-1.2 / #exp-HX-LAB-1.3 / #nacl 深链",
+          "owner": "P-301 工具布局",
+          "impact": "点工具入口只到工具首页（实验目录首页/模型演示默认模型）",
+          "nextCheck": "R-01/R-02 落地后复跑校验"
+        },
+        {
+          "item": "graph 不能预设 chemistry/ionic（且 tool-index status=reference、无 embed）",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "impact": "进入图像模型后需手动切「化学微观 → 离子反应」；且 graph 处于参考态无嵌入页",
+          "nextCheck": "graph 支持 graphView=chemistry&preset=ionic 并处理 reference/无 embed 后复跑校验（R-05）"
+        },
+        {
+          "item": "formula 无本节条目（化学 41 条无离子反应/电解质/电离）",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "impact": "本表记无配套（targetId=null，suggestedTargets=[\"formula\"]），不渲染假入口",
+          "nextCheck": "公式库补录后复评并另立新行"
+        },
+        {
+          "item": "HX-LAB-1.3 相关入口 #periodic-Ba / #periodic-S 未登记 plugin.json hashRoutes",
+          "owner": "P-313 化学实验演示 / P-317 外部拓展与实验目录",
+          "impact": "元素周期表模型锚点经 model-builder.js:274-277 通用解析可达，但 hashRoutes 声明缺口（本表不单列映射行，只在 HX-LAB-1.3 note 记录）",
+          "nextCheck": "P-313 补登记 hashRoutes 后复评是否立行"
+        }
+      ]
+    },
+    "SW-1-2": {
+      "covered": true,
+      "linkCount": 13,
+      "byStatus": {
+        "可用": 6,
+        "待修": 5,
+        "无配套": 2
+      },
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 3,
+        "model": 2,
+        "resource": 2,
+        "tool": 5
+      },
+      "clickable": 6,
+      "pairingState": "has_clickable",
+      "links": [
+        {
+          "targetType": "lab",
+          "targetId": "SW-01",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "生物演示.html#microscope",
+          "params": {
+            "hash": "#microscope"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#SW-01",
+          "params": {
+            "hash": "#SW-01"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-SW-01",
+          "params": {
+            "hash": "#exp-SW-01"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "compare-cell",
+          "params": {
+            "hash": "#compare-cell"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "prokcell",
+          "params": {
+            "hash": "#prokcell"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-bio",
+          "params": {
+            "hash": "#microscope"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-SW-01"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-model",
+          "params": {
+            "hash": "#compare-cell"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "27",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "95",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "gaps": [
+        {
+          "item": "生物演示 #microscope 作为学习节直点不可用（R-01/R-02 未落地）",
+          "owner": "P-301 工具布局 / P-314 生物实验演示",
+          "impact": "学习节直点只到生物演示首页；现只能经实验卡 SW-01「在实验台看：高倍显微镜演示」按钮进入",
+          "nextCheck": "openTool 支持 hash/from 后复跑 check-four-subjects-links.mjs（R-01/R-02）"
+        },
+        {
+          "item": "lab-bio / lab-catalog / lab-model 无法带 #microscope / #exp-SW-01 / #compare-cell 深链",
+          "owner": "P-301 工具布局",
+          "impact": "点工具入口只到工具首页（实验目录首页/模型演示默认模型）",
+          "nextCheck": "R-01/R-02 落地后复跑校验"
+        },
+        {
+          "item": "模型 #prokcell 未挂 SW-01.lab.related（related 仅 #compare-cell）",
+          "owner": "P-314 生物实验演示（补相关入口）/ P-301 工具布局",
+          "impact": "原核细胞模型现无实验卡/学习节入口（学习节直点亦需 hash 透传）",
+          "nextCheck": "P-314 补 related 后复跑校验"
+        },
+        {
+          "item": "graph 生物视图无细胞主题；formula 无生物条目",
+          "owner": "P-303 图像数形 / P-301 工具布局",
+          "impact": "两工具行记无配套（targetId=null）；graph 显式标注 status=reference、无 embed",
+          "nextCheck": "P-303 回执；新增后另立新行"
+        },
+        {
+          "item": "分步演示/实验目录 hashRoutes 样本登记缺口（#HX-LAB-1.2/#HX-LAB-1.3/#SW-01/#exp-* 未登记）",
+          "owner": "P-317 外部拓展与实验目录 / P-312/P-313/P-314",
+          "impact": "功能可解析（demo-player.js/catalog.js 通用解析）故标 可用；但 plugin.json 声明登记不全",
+          "nextCheck": "P-317 补登记（本棒不改产品）"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "unitCount": 7,
+    "linkCount": 64,
+    "byStatus": {
+      "可用": 24,
+      "待修": 25,
+      "待接": 1,
+      "无配套": 14
+    },
+    "byTargetType": {
+      "lab": 7,
+      "lab-anchor": 15,
+      "model": 5,
+      "resource": 12,
+      "tool": 25
+    },
+    "clickableCount": 24,
+    "gapCount": 29,
+    "gapsAttachedToUnits": 29,
+    "pairingStateByUnit": {
+      "has_clickable": 6,
+      "no_pairing": 1
+    },
+    "coveredUnits": [
+      "HX-1-2",
+      "SW-1-2",
+      "SX-4-4",
+      "WL-3-1",
+      "WL-3-4",
+      "YW-1-1",
+      "YY-0-2"
+    ]
+  }
+}

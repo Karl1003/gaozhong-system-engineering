@@ -1,0 +1,14 @@
+{
+  "target": {
+    "targetType": "lab",
+    "targetId": "HX-LAB-1.2",
+    "resolved": true,
+    "resolvedTo": "HX-LAB-1.2《电解质溶液的导电性》",
+    "p205RefCount": 1,
+    "units": [
+      "HX-1-2"
+    ],
+    "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"HX-LAB-1.2\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"HX-LAB-1.2\"]；学业工作台/content/learning/section-labs.json#links[labId=HX-LAB-1.2→HX-1-2]",
+    "note": "实验卡主入口；section-labs 绑定 HX-1-2。"
+  }
+}

@@ -1,0 +1,896 @@
+{
+  "schema": "p209/interop-tools-bridge/v3",
+  "version": "3.0.0",
+  "packageId": "p209-interop-v3",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道）",
+  "purpose": "P-205 深链 targetId（lab/lab-anchor/tool/resource/model）向 P-300 工具/实验/公式的只读解析表（来自通道 C4 实核）。resolved=false 即未找到 P-300 侧证据，不臆造。",
+  "fromChannel": {
+    "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p300-tools-labs/channel.json",
+    "bytes": 116565,
+    "sha256": "d05eedf8a8c2be0838637215e7a19154434900ddd93761f1eae3676bc0c5cd2b"
+  },
+  "targets": [
+    {
+      "targetType": "lab",
+      "targetId": null,
+      "resolved": false,
+      "resolvedTo": null,
+      "p205RefCount": 2,
+      "units": [
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[27,31]；学业工作台/content/learning/section-labs.json（仅 46 条 secId→labId 绑定，无该节即无实验配套）",
+      "note": "无配套行：P-205 不硬塞泛工具（P-302 §4.1 F2）。"
+    },
+    {
+      "targetType": "lab",
+      "targetId": "HX-LAB-1.2",
+      "resolved": true,
+      "resolvedTo": "HX-LAB-1.2《电解质溶液的导电性》",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"HX-LAB-1.2\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"HX-LAB-1.2\"]；学业工作台/content/learning/section-labs.json#links[labId=HX-LAB-1.2→HX-1-2]",
+      "note": "实验卡主入口；section-labs 绑定 HX-1-2。"
+    },
+    {
+      "targetType": "lab",
+      "targetId": "HX-LAB-1.3",
+      "resolved": true,
+      "resolvedTo": "HX-LAB-1.3《硫酸钠与氯化钡的离子反应》",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"HX-LAB-1.3\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"HX-LAB-1.3\"]；学业工作台/content/learning/section-labs.json#links[labId=HX-LAB-1.3→HX-1-2]",
+      "note": "实验卡主入口；section-labs 绑定 HX-1-2。"
+    },
+    {
+      "targetType": "lab",
+      "targetId": "SW-01",
+      "resolved": true,
+      "resolvedTo": "SW-01《使用高倍显微镜观察几种细胞》",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"SW-01\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"SW-01\"]；学业工作台/content/learning/section-labs.json#links[labId=SW-01→SW-1-2]",
+      "note": "id 一致但标题漂移：索引「使用高倍显微镜观察几种细胞」/labs.js「用高倍显微镜观察多种细胞」，待 P-317/P-402 统一。"
+    },
+    {
+      "targetType": "lab",
+      "targetId": "WL-04",
+      "resolved": true,
+      "resolvedTo": "WL-04《实验：探究弹簧弹力与形变量的关系》",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"WL-04\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"WL-04\"]；学业工作台/content/learning/section-labs.json#links[labId=WL-04→WL-3-1]",
+      "note": "id 一致但标题漂移：索引「实验：探究弹簧弹力与形变量的关系」/labs.js「探究弹簧弹力与形变量的关系」，待 P-317/P-402 统一。"
+    },
+    {
+      "targetType": "lab",
+      "targetId": "WL-06",
+      "resolved": true,
+      "resolvedTo": "WL-06《实验：探究两个互成角度的力的合成规律》",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"WL-06\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"WL-06\"]；学业工作台/content/learning/section-labs.json#links[labId=WL-06→WL-3-4]",
+      "note": "id 一致但标题漂移：索引「实验：探究两个互成角度的力的合成规律」/labs.js「验证力的平行四边形定则」，待 P-317/P-402 统一。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#HX-LAB-1.2",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#HX-LAB-1.2",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/应用/data/labs.js#HX-LAB-1.2←zones/lab/分步演示.html#HX-LAB-1.2；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8",
+      "note": "身份在册（labs.js demo.href），但独立页 hash 消费候选未合入，需 P-312/P-317 实测裁定。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#HX-LAB-1.3",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#HX-LAB-1.3",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/应用/data/labs.js#HX-LAB-1.3←zones/lab/分步演示.html#HX-LAB-1.3；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8",
+      "note": "身份在册（labs.js demo.href），但独立页 hash 消费候选未合入，需 P-312/P-317 实测裁定。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#SW-01",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#SW-01",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/应用/data/labs.js#SW-01←zones/lab/分步演示.html#SW-01；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8",
+      "note": "身份在册（labs.js demo.href），但独立页 hash 消费候选未合入，需 P-312/P-317 实测裁定。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#WL-04",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#WL-04",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/应用/data/labs.js#WL-04←zones/lab/分步演示.html#WL-04；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8",
+      "note": "身份在册（labs.js demo.href），但独立页 hash 消费候选未合入，需 P-312/P-317 实测裁定。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#WL-06",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#WL-06",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"WL-06\"].href；学业工作台/应用/data/labs.js#WL-06←zones/lab/分步演示.html#WL-06；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8",
+      "note": "身份在册（labs.js demo.href），但独立页 hash 消费候选未合入，需 P-312/P-317 实测裁定。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "化学演示.html#chem-exam@hxion",
+      "resolved": true,
+      "resolvedTo": "化学演示.html#chem-exam@hxion",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"化学演示.html\"]（含 #chem-exam@hxion）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"HX-LAB-1.2\"].href；学业工作台/应用/data/labs.js#HX-LAB-1.2←zones/lab/化学演示.html#chem-exam@hxion；HX-LAB-1.3←zones/lab/化学演示.html#chem-exam@hxion；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L207",
+      "note": "直链有合同/出厂href/文档证据，未做运行态复验；tool 包装 hash 未合入（见 tool 行）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "生物演示.html#microscope",
+      "resolved": true,
+      "resolvedTo": "生物演示.html#microscope",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"生物演示.html\"]（含 #microscope）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"SW-01\"].href；学业工作台/应用/data/labs.js#SW-01←zones/lab/生物演示.html#microscope；SW-06←zones/lab/生物演示.html#microscope；SW-12←zones/lab/生物演示.html#microscope；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L207",
+      "note": "直链有合同/出厂href/文档证据，未做运行态复验；tool 包装 hash 未合入（见 tool 行）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-HX-LAB-1.2",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-HX-LAB-1.2",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"HX-LAB-1.2\"].card；学业工作台/应用/data/labs.js#HX-LAB-1.2←zones/lab/实验目录.html#exp-HX-LAB-1.2；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4",
+      "note": "catalog.js 通用解析 #exp-，P-300 复验 103/103；hashRoutes 合同登记候选未合入（coverage）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-HX-LAB-1.3",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-HX-LAB-1.3",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"HX-LAB-1.3\"].card；学业工作台/应用/data/labs.js#HX-LAB-1.3←zones/lab/实验目录.html#exp-HX-LAB-1.3；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4",
+      "note": "catalog.js 通用解析 #exp-，P-300 复验 103/103；hashRoutes 合同登记候选未合入（coverage）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-SW-01",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-SW-01",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"SW-01\"].card；学业工作台/应用/data/labs.js#SW-01←zones/lab/实验目录.html#exp-SW-01；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4",
+      "note": "catalog.js 通用解析 #exp-，P-300 复验 103/103；hashRoutes 合同登记候选未合入（coverage）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-WL-04",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-WL-04",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"WL-04\"].card；学业工作台/应用/data/labs.js#WL-04←zones/lab/实验目录.html#exp-WL-04；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4",
+      "note": "catalog.js 通用解析 #exp-，P-300 复验 103/103；hashRoutes 合同登记候选未合入（coverage）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-WL-06",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-WL-06",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"WL-06\"].card；学业工作台/应用/data/labs.js#WL-06←zones/lab/实验目录.html#exp-WL-06；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4",
+      "note": "catalog.js 通用解析 #exp-，P-300 复验 103/103；hashRoutes 合同登记候选未合入（coverage）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "数学演示.html#explog",
+      "resolved": true,
+      "resolvedTo": "数学演示.html#explog",
+      "p205RefCount": 1,
+      "units": [
+        "SX-4-4"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"数学演示.html\"]（含 #explog）；学业工作台/盘点/项目体系/回执/P-300/交付/数学演示-hash深链/check-math-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/数学演示-hash深链/candidate-patch-math-hash.json#L4；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L2",
+      "note": "合同路由在册但页面不消费、无工具入口（R-06 待接）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "物理演示.html#equilibrium",
+      "resolved": true,
+      "resolvedTo": "物理演示.html#equilibrium",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"物理演示.html\"]（含 #equilibrium）；学业工作台/应用/data/labs.js#WL-06←zones/lab/物理演示.html#equilibrium；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L207",
+      "note": "直链有合同/出厂href/文档证据，未做运行态复验；tool 包装 hash 未合入（见 tool 行）。"
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "物理演示.html#spring",
+      "resolved": true,
+      "resolvedTo": "物理演示.html#spring",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"物理演示.html\"]（含 #spring）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"WL-04\"].href；学业工作台/应用/data/labs.js#WL-04←zones/lab/物理演示.html#spring；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L207",
+      "note": "直链有合同/出厂href/文档证据，未做运行态复验；tool 包装 hash 未合入（见 tool 行）。"
+    },
+    {
+      "targetType": "tool",
+      "targetId": null,
+      "resolved": false,
+      "resolvedTo": null,
+      "p205RefCount": 9,
+      "units": [
+        "HX-1-2",
+        "SW-1-2",
+        "WL-3-1",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[6,7,8,21,29,33,48,60,61]；学业工作台/content/learning/section-labs.json（仅 46 条 secId→labId 绑定，无该节即无实验配套）",
+      "note": "无配套行：P-205 不硬塞泛工具（P-302 §4.1 F2）。"
+    },
+    {
+      "targetType": "tool",
+      "targetId": "formula",
+      "resolved": true,
+      "resolvedTo": "formula｜公式库",
+      "p205RefCount": 2,
+      "units": [
+        "SX-4-4",
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"formula\"]（status=active, embed=无）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L6；学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/R05-数形公式深链参数/evidence/0020-深链参数运行态.md#L12；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L203",
+      "note": "工具存在；q 参数消费仅 0020 候选（未合入），当前不自动定位。"
+    },
+    {
+      "targetType": "tool",
+      "targetId": "graph",
+      "resolved": true,
+      "resolvedTo": "graph｜图像模型",
+      "p205RefCount": 3,
+      "units": [
+        "HX-1-2",
+        "SX-4-4",
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"graph\"]（status=reference, embed=无）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L7；学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/R05-数形公式深链参数/evidence/0020-深链参数运行态.md#L12；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L203",
+      "note": "工具存在；preset/view 参数消费仅 0020 候选（未合入），当前不自动定位。"
+    },
+    {
+      "targetType": "tool",
+      "targetId": "lab-bio",
+      "resolved": true,
+      "resolvedTo": "lab-bio｜生物演示",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-bio\"]（status=active, embed=zones/lab/生物演示.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L21；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23",
+      "note": "工具存在；hash 透传候选 0014 未合入，当前不能按 #锚点 直达。"
+    },
+    {
+      "targetType": "tool",
+      "targetId": "lab-catalog",
+      "resolved": true,
+      "resolvedTo": "lab-catalog｜实验目录",
+      "p205RefCount": 5,
+      "units": [
+        "HX-1-2",
+        "SW-1-2",
+        "WL-3-1",
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-catalog\"]（status=active, embed=zones/lab/实验目录.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L18；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23",
+      "note": "工具存在；hash 透传候选 0014 未合入，当前不能按 #锚点 直达。"
+    },
+    {
+      "targetType": "tool",
+      "targetId": "lab-chem",
+      "resolved": true,
+      "resolvedTo": "lab-chem｜化学演示",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-chem\"]（status=active, embed=zones/lab/化学演示.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L20；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23",
+      "note": "工具存在；hash 透传候选 0014 未合入，当前不能按 #锚点 直达。"
+    },
+    {
+      "targetType": "tool",
+      "targetId": "lab-model",
+      "resolved": true,
+      "resolvedTo": "lab-model｜模型演示",
+      "p205RefCount": 2,
+      "units": [
+        "HX-1-2",
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-model\"]（status=active, embed=zones/lab/模型演示.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L22；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23",
+      "note": "工具存在；hash 透传候选 0014 未合入，当前不能按 #锚点 直达。"
+    },
+    {
+      "targetType": "tool",
+      "targetId": "lab-phy",
+      "resolved": true,
+      "resolvedTo": "lab-phy｜物理演示",
+      "p205RefCount": 2,
+      "units": [
+        "WL-3-1",
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-phy\"]（status=active, embed=zones/lab/物理演示.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L19；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23",
+      "note": "工具存在；hash 透传候选 0014 未合入，当前不能按 #锚点 直达。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": null,
+      "resolved": false,
+      "resolvedTo": null,
+      "p205RefCount": 1,
+      "units": [
+        "YY-0-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[34]；学业工作台/content/learning/section-labs.json（仅 46 条 secId→labId 绑定，无该节即无实验配套）",
+      "note": "无配套行：P-205 不硬塞泛工具（P-302 §4.1 F2）。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "1",
+      "resolved": true,
+      "resolvedTo": "#1 沁园春·长沙（站内检索：沁园春 长沙 毛泽东）",
+      "p205RefCount": 1,
+      "units": [
+        "YW-1-1"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"1\"]（platform=国家中小学智慧教育平台, sectionId=YW-1-1, url=https://basic.smartedu.cn/syncClassroom…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链资源真实存在且 sectionId=YW-1-1 与 P-205 挂载节一致；归属 P-402/主线，非 P-300 目录。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "19",
+      "resolved": true,
+      "resolvedTo": "#19 3.1 重力与弹力（站内检索：重力与弹力 人教版）",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"19\"]（platform=国家中小学智慧教育平台, sectionId=WL-2-1, url=https://basic.smartedu.cn/syncClassroom…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链真实存在；现挂 WL-2-1 与 P-205 节 WL-3-1 不一致，属内容治理/变更清单。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "199",
+      "resolved": true,
+      "resolvedTo": "#199 对数函数 · 对数函数参考（定义域、渐近线与单调性）",
+      "p205RefCount": 1,
+      "units": [
+        "SX-4-4"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"199\"]（platform=数学乐（MathsIsFun 中文版）, sectionId=SX-4-4, url=https://www.shuxuele.com/sets/function-logarithm…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链资源真实存在且 sectionId=SX-4-4 与 P-205 挂载节一致；归属 P-402/主线，非 P-300 目录。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "22",
+      "resolved": true,
+      "resolvedTo": "#22 离子反应 · 反应物与生成物（守恒与配平）",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"22\"]（platform=PhET 互动仿真（科罗拉多大学，CC BY 4.0）, sectionId=HX-1-2, url=https://phet.colorado.edu/zh_CN/simulations/reac…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链资源真实存在且 sectionId=HX-1-2 与 P-205 挂载节一致；归属 P-402/主线，非 P-300 目录。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "27",
+      "resolved": true,
+      "resolvedTo": "#27 1.2 细胞的多样性和统一性（站内检索：细胞的多样性和统一性）",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"27\"]（platform=国家中小学智慧教育平台, sectionId=SW-1-2, url=https://basic.smartedu.cn/syncClassroom…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链资源真实存在且 sectionId=SW-1-2 与 P-205 挂载节一致；归属 P-402/主线，非 P-300 目录。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "51",
+      "resolved": true,
+      "resolvedTo": "#51 4.4 对数函数（站内检索：对数函数 指数函数与对数函数）",
+      "p205RefCount": 1,
+      "units": [
+        "SX-4-4"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"51\"]（platform=国家中小学智慧教育平台, sectionId=SX-4-4, url=https://basic.smartedu.cn/syncClassroom…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链资源真实存在且 sectionId=SX-4-4 与 P-205 挂载节一致；归属 P-402/主线，非 P-300 目录。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "66",
+      "resolved": true,
+      "resolvedTo": "#66 重力与弹力 · 胡克定律（弹力与形变量的定量关系）",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"66\"]（platform=PhET 互动仿真（科罗拉多大学，CC BY 4.0）, sectionId=WL-2-1, url=https://phet.colorado.edu/zh_CN/simulations/hook…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链真实存在；现挂 WL-2-1 与 P-205 节 WL-3-1 不一致，属内容治理/变更清单。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "67",
+      "resolved": true,
+      "resolvedTo": "#67 重力与弹力 · 质量和弹簧（弹性势能与能量守恒）",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"67\"]（platform=PhET 互动仿真（科罗拉多大学，CC BY 4.0）, sectionId=WL-2-1, url=https://phet.colorado.edu/zh_CN/simulations/mass…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链真实存在；现挂 WL-2-1 与 P-205 节 WL-3-1 不一致，属内容治理/变更清单。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "71",
+      "resolved": true,
+      "resolvedTo": "#71 力的合成和分解 · 斜面受力图（重力、支持力、摩擦力矢量）",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"71\"]（platform=GeoGebra, sectionId=WL-2-4, url=https://www.geogebra.org/m/myxfH8tW…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链真实存在；现挂 WL-2-4 与 P-205 节 WL-3-4 不一致，属内容治理/变更清单。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "84",
+      "resolved": true,
+      "resolvedTo": "#84 离子反应 · 糖和盐溶液（电解质电离与导电）",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"84\"]（platform=PhET 互动仿真（科罗拉多大学，CC BY 4.0）, sectionId=HX-1-2, url=https://phet.colorado.edu/zh_CN/simulations/suga…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链资源真实存在且 sectionId=HX-1-2 与 P-205 挂载节一致；归属 P-402/主线，非 P-300 目录。"
+    },
+    {
+      "targetType": "resource",
+      "targetId": "95",
+      "resolved": true,
+      "resolvedTo": "#95 细胞的多样性和统一性 · Cell Size and Scale（细胞与分子的尺度对照）",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"95\"]（platform=Learn.Genetics（犹他大学）, sectionId=SW-1-2, url=https://learn.genetics.utah.edu/content/cells/sc…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8",
+      "note": "外链资源真实存在且 sectionId=SW-1-2 与 P-205 挂载节一致；归属 P-402/主线，非 P-300 目录。"
+    },
+    {
+      "targetType": "model",
+      "targetId": null,
+      "resolved": false,
+      "resolvedTo": null,
+      "p205RefCount": 2,
+      "units": [
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[28,32]；学业工作台/content/learning/section-labs.json（仅 46 条 secId→labId 绑定，无该节即无实验配套）",
+      "note": "无配套行：P-205 不硬塞泛工具（P-302 §4.1 F2）。"
+    },
+    {
+      "targetType": "model",
+      "targetId": "compare-cell",
+      "resolved": true,
+      "resolvedTo": "模型演示.html#compare-cell",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"模型演示.html\"]（含 #compare-cell）；学业工作台/盘点/项目体系/回执/P-300/20261229-第十一次接力-四首棒与待核核销.md#L26；学业工作台/盘点/项目体系/回执/P-300/20261229-P-318模型演示立项申请.md#L44；学业工作台/应用/data/labs.js#SW-01←zones/lab/模型演示.html#compare-cell；SW-07←zones/lab/模型演示.html#compare-cell",
+      "note": "模型 hash 合同在册；P-318 在途，无 P-300 深链运行态复验；tool/lab-model 包装透传同 0014 未合入。"
+    },
+    {
+      "targetType": "model",
+      "targetId": "nacl",
+      "resolved": true,
+      "resolvedTo": "模型演示.html#nacl",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"模型演示.html\"]（含 #nacl）；学业工作台/盘点/项目体系/回执/P-300/20261229-第十一次接力-四首棒与待核核销.md#L26；学业工作台/盘点/项目体系/回执/P-300/20261229-P-318模型演示立项申请.md#L45；学业工作台/应用/data/labs.js#HX-LAB-1.2←zones/lab/模型演示.html#nacl",
+      "note": "模型 hash 合同在册；P-318 在途，无 P-300 深链运行态复验；tool/lab-model 包装透传同 0014 未合入。"
+    },
+    {
+      "targetType": "model",
+      "targetId": "prokcell",
+      "resolved": true,
+      "resolvedTo": "模型演示.html#prokcell",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"模型演示.html\"]（含 #prokcell）；学业工作台/盘点/项目体系/回执/P-300/20261229-第十一次接力-四首棒与待核核销.md#L26；学业工作台/盘点/项目体系/回执/P-300/20261229-P-318模型演示立项申请.md#L44",
+      "note": "模型 hash 合同在册；P-318 在途，无 P-300 深链运行态复验；tool/lab-model 包装透传同 0014 未合入。"
+    }
+  ],
+  "catalogs": [
+    {
+      "catalog": "tools",
+      "id": "lab-catalog",
+      "name": "实验目录",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "lab-phy",
+      "name": "物理演示",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "lab-chem",
+      "name": "化学演示",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "lab-bio",
+      "name": "生物演示",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "lab-model",
+      "name": "模型演示",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "todo",
+      "name": "待办清单",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "pomodoro",
+      "name": "番茄钟",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "calc",
+      "name": "计算器",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "unit",
+      "name": "单位换算",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "formula",
+      "name": "公式库",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "graph",
+      "name": "图像模型",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "solve",
+      "name": "解题台",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "words",
+      "name": "词句镜",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "chem",
+      "name": "反应类型",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "password",
+      "name": "密码生成",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "text",
+      "name": "文本处理",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "ledger",
+      "name": "记账本",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "convert",
+      "name": "格式处理",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "matrix",
+      "name": "权衡矩阵",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "ai",
+      "name": "AI 工坊",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "tools",
+      "id": "guide",
+      "name": "使用说明",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json",
+      "count": 21
+    },
+    {
+      "catalog": "labs",
+      "id": "HX-LAB-1.2",
+      "name": "电解质溶液的导电性",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html",
+      "count": 103
+    },
+    {
+      "catalog": "labs",
+      "id": "HX-LAB-1.3",
+      "name": "硫酸钠与氯化钡的离子反应",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html",
+      "count": 103
+    },
+    {
+      "catalog": "labs",
+      "id": "SW-01",
+      "name": "使用高倍显微镜观察几种细胞",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html",
+      "count": 103
+    },
+    {
+      "catalog": "labs",
+      "id": "WL-04",
+      "name": "实验：探究弹簧弹力与形变量的关系",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html",
+      "count": 103
+    },
+    {
+      "catalog": "labs",
+      "id": "WL-06",
+      "name": "实验：探究两个互成角度的力的合成规律",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html",
+      "count": 103
+    },
+    {
+      "catalog": "formulas",
+      "id": "r138",
+      "name": "对数函数",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/公式库-补expr/out/all-expr-items-B1B2.json#id=r138；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/公式库-补expr/README.md（合入态总数 260）",
+      "count": 260
+    },
+    {
+      "catalog": "formulas",
+      "id": "x9",
+      "name": "换底公式",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/公式库-补expr/out/all-expr-items-B1B2.json#id=x9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/公式库-补expr/README.md（合入态总数 260）",
+      "count": 260
+    },
+    {
+      "catalog": "formulas",
+      "id": "x10",
+      "name": "对数运算法则",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/公式库-补expr/out/all-expr-items-B1B2.json#id=x10；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/公式库-补expr/README.md（合入态总数 260）",
+      "count": 260
+    },
+    {
+      "catalog": "formulas",
+      "id": "x78",
+      "name": "重力",
+      "source": "学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/公式库-补expr/out/all-expr-items-B1B2.json#id=x78；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/公式库-补expr/README.md（合入态总数 260）",
+      "count": 260
+    },
+    {
+      "catalog": "resources",
+      "id": "1",
+      "name": "沁园春·长沙（站内检索：沁园春 长沙 毛泽东）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "19",
+      "name": "3.1 重力与弹力（站内检索：重力与弹力 人教版）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "22",
+      "name": "离子反应 · 反应物与生成物（守恒与配平）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "27",
+      "name": "1.2 细胞的多样性和统一性（站内检索：细胞的多样性和统一性）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "51",
+      "name": "4.4 对数函数（站内检索：对数函数 指数函数与对数函数）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "66",
+      "name": "重力与弹力 · 胡克定律（弹力与形变量的定量关系）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "67",
+      "name": "重力与弹力 · 质量和弹簧（弹性势能与能量守恒）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "71",
+      "name": "力的合成和分解 · 斜面受力图（重力、支持力、摩擦力矢量）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "84",
+      "name": "离子反应 · 糖和盐溶液（电解质电离与导电）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "95",
+      "name": "细胞的多样性和统一性 · Cell Size and Scale（细胞与分子的尺度对照）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    },
+    {
+      "catalog": "resources",
+      "id": "199",
+      "name": "对数函数 · 对数函数参考（定义域、渐近线与单调性）",
+      "source": "学业工作台/应用/data/resources.js",
+      "count": 211
+    }
+  ],
+  "summary": {
+    "linksTotal": 64,
+    "uniqueTargetPairs": 45,
+    "resolvedTotal": 41,
+    "unresolvedTotal": 4,
+    "byTargetType": {
+      "lab": 6,
+      "lab-anchor": 15,
+      "tool": 8,
+      "resource": 12,
+      "model": 4
+    },
+    "resolvedByType": {
+      "lab": {
+        "resolved": 5,
+        "total": 6
+      },
+      "lab-anchor": {
+        "resolved": 15,
+        "total": 15
+      },
+      "tool": {
+        "resolved": 7,
+        "total": 8
+      },
+      "resource": {
+        "resolved": 11,
+        "total": 12
+      },
+      "model": {
+        "resolved": 3,
+        "total": 4
+      }
+    },
+    "catalogRows": 41
+  }
+}

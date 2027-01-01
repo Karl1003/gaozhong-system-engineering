@@ -1,0 +1,56 @@
+{
+  "questionId": "GK2026-SX-06",
+  "subjectCode": "SX",
+  "kind": "choice",
+  "scoringMode": "objective-auto",
+  "unitId": "SX-4-2",
+  "unitSource": "p401-live-active",
+  "unitInP401Sections": true,
+  "unitInP205Covered": false,
+  "unitHasP210Card": false,
+  "unitInP208Scope": false,
+  "deepLinkUsable": 0,
+  "unit": {
+    "unitId": "SX-4-2",
+    "subject": "SX",
+    "section": {
+      "existsInP401Sections": true,
+      "title": "4.2 指数函数",
+      "typeCount": 4
+    },
+    "p205": {
+      "covered": false,
+      "linkCount": 0,
+      "clickable": 0,
+      "pairingState": "not-covered",
+      "byStatus": {},
+      "byTargetType": {},
+      "gapCount": 0
+    },
+    "p210": {
+      "hasCard": false,
+      "cardPath": null,
+      "title": null,
+      "bytes": null
+    },
+    "p208": {
+      "inScope": false,
+      "tiers": [],
+      "stageIds": []
+    },
+    "p209": {
+      "liveQuestions": [
+        "GK2026-SX-06"
+      ],
+      "liveQuestionCount": 1
+    },
+    "deepLinkTargets": [],
+    "availability": {
+      "hasDeepLinks": false,
+      "deepLinkClickable": 0,
+      "hasCard": false,
+      "inStagePack": false,
+      "hasP209LiveQuestions": true
+    }
+  }
+}

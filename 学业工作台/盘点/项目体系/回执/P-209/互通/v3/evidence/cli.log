@@ -1,0 +1,1461 @@
+=== lookup-v3.mjs stats
+{
+  "packageId": "p209-interop-v3",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "joinKey": "unitId（学习节 id，与 P-401 types.sections 同命名空间）",
+  "summary": {
+    "questions": 164,
+    "questionsWithUnit": 3,
+    "questionsWithUnitInP205Covered": 0,
+    "questionsWithUnitOnP210Cards": 0,
+    "questionsWithUnitInP208Scope": 0,
+    "units": {
+      "total": 11,
+      "inP401Sections": 9,
+      "p205Covered": 7,
+      "p210Cards": 6,
+      "p208Scope": 3,
+      "p209ActiveUnits": 3,
+      "intersection": {
+        "p205_and_p210": 6,
+        "p205_and_p208": 2,
+        "p210_and_p208": 2,
+        "p209Active_and_p205": [],
+        "p209Active_and_p210": [],
+        "p209Active_and_p208": []
+      }
+    },
+    "p205": {
+      "unitCount": 7,
+      "linkCount": 64,
+      "byStatus": {
+        "可用": 24,
+        "待修": 25,
+        "待接": 1,
+        "无配套": 14
+      },
+      "byTargetType": {
+        "lab": 7,
+        "lab-anchor": 15,
+        "model": 5,
+        "resource": 12,
+        "tool": 25
+      },
+      "clickableCount": 24,
+      "gapCount": 29,
+      "gapsAttachedToUnits": 29,
+      "pairingStateByUnit": {
+        "has_clickable": 6,
+        "no_pairing": 1
+      },
+      "coveredUnits": [
+        "HX-1-2",
+        "SW-1-2",
+        "SX-4-4",
+        "WL-3-1",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2"
+      ]
+    },
+    "p208": {
+      "schemaId": "workbench/stage-pack/v0.1",
+      "requiredCount": 13,
+      "propertyCount": 16,
+      "fieldRows": 16,
+      "scopeUnitCount": 3,
+      "scopeCore": [
+        "SX-4-4",
+        "WL-3-4"
+      ],
+      "scopeSafe": [
+        "SX-4-5"
+      ],
+      "scopeUnitsInP401Sections": 3,
+      "passLineKeys": [
+        "section",
+        "questionType",
+        "recitation",
+        "wordlist"
+      ],
+      "objectiveOnlyAllTrue": true,
+      "weekPlanWeeks": 1
+    },
+    "p210": {
+      "cardCount": 6,
+      "units": [
+        "HX-1-2",
+        "SW-1-2",
+        "SX-4-4",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "bySubject": {
+        "化学": 1,
+        "生物": 1,
+        "数学": 1,
+        "物理": 1,
+        "语文": 1,
+        "英语": 1
+      },
+      "totalBytes": 68248,
+      "totalLines": 698,
+      "cardsWithLinksSection": 6,
+      "mentionsP209Count": 6,
+      "cardsInP205Covered": 6,
+      "cardsInP401Sections": 4,
+      "p209LiveActiveUnitsOnCards": []
+    },
+    "targets": {
+      "linksTotal": 64,
+      "uniqueTargetPairs": 45,
+      "resolvedTotal": 41,
+      "unresolvedTotal": 4,
+      "byTargetType": {
+        "lab": 6,
+        "lab-anchor": 15,
+        "tool": 8,
+        "resource": 12,
+        "model": 4
+      },
+      "resolvedByType": {
+        "lab": {
+          "resolved": 5,
+          "total": 6
+        },
+        "lab-anchor": {
+          "resolved": 15,
+          "total": 15
+        },
+        "tool": {
+          "resolved": 7,
+          "total": 8
+        },
+        "resource": {
+          "resolved": 11,
+          "total": 12
+        },
+        "model": {
+          "resolved": 3,
+          "total": 4
+        }
+      },
+      "catalogRows": 41
+    },
+    "channels": [
+      "p205-deeplink",
+      "p208-stage",
+      "p210-six-subject",
+      "p300-tools-labs"
+    ]
+  },
+  "notConnectable": [
+    {
+      "projectId": "P-202",
+      "name": "学习节与跟课学",
+      "statusFromState": "待启动（init）",
+      "hasReceiptDir": false,
+      "reason": "回执/P-202 目录不存在、状态为 init 待启动、无任何产出文件可读 → 暂无可消费接口；待 P-202 开窗产出后再设通道"
+    },
+    {
+      "projectId": "P-207",
+      "name": "知识卡与书→单元→节导航",
+      "statusFromState": "待命（init）",
+      "hasReceiptDir": false,
+      "reason": "回执/P-207 目录不存在、状态待命未开窗、无任何产出文件可读 → 暂无可消费接口；P-209 知识卡指针已在 v1 学习吸收层"
+    }
+  ]
+}
+
+=== lookup-v3.mjs unit SX-4-4
+{
+  "unitId": "SX-4-4",
+  "subject": "SX",
+  "section": {
+    "existsInP401Sections": true,
+    "title": "4.4 对数函数",
+    "typeCount": 5
+  },
+  "p205": {
+    "covered": true,
+    "linkCount": 5,
+    "clickable": 2,
+    "pairingState": "has_clickable",
+    "byStatus": {
+      "可用": 2,
+      "待修": 2,
+      "待接": 1
+    },
+    "byTargetType": {
+      "lab-anchor": 1,
+      "resource": 2,
+      "tool": 2
+    },
+    "gapCount": 3
+  },
+  "p210": {
+    "hasCard": true,
+    "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+    "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+    "bytes": 9613
+  },
+  "p208": {
+    "inScope": true,
+    "tiers": [
+      {
+        "stageId": "g1-final-2027",
+        "tier": "core"
+      }
+    ],
+    "stageIds": [
+      "g1-final-2027"
+    ]
+  },
+  "p209": {
+    "liveQuestions": [],
+    "liveQuestionCount": 0
+  },
+  "deepLinkTargets": [
+    {
+      "targetType": "tool",
+      "targetId": "graph",
+      "params": {
+        "view": "math",
+        "preset": "log"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "tool",
+      "targetId": "formula",
+      "params": {
+        "q": "对数函数"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "数学演示.html#explog",
+      "params": {
+        "hash": "#explog"
+      },
+      "status": "待接",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "resource",
+      "targetId": "51",
+      "params": {},
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "resource",
+      "targetId": "199",
+      "params": {},
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    }
+  ],
+  "availability": {
+    "hasDeepLinks": true,
+    "deepLinkClickable": 2,
+    "hasCard": true,
+    "inStagePack": true,
+    "hasP209LiveQuestions": false
+  }
+}
+
+=== lookup-v3.mjs unit SX-4-2
+{
+  "unitId": "SX-4-2",
+  "subject": "SX",
+  "section": {
+    "existsInP401Sections": true,
+    "title": "4.2 指数函数",
+    "typeCount": 4
+  },
+  "p205": {
+    "covered": false,
+    "linkCount": 0,
+    "clickable": 0,
+    "pairingState": "not-covered",
+    "byStatus": {},
+    "byTargetType": {},
+    "gapCount": 0
+  },
+  "p210": {
+    "hasCard": false,
+    "cardPath": null,
+    "title": null,
+    "bytes": null
+  },
+  "p208": {
+    "inScope": false,
+    "tiers": [],
+    "stageIds": []
+  },
+  "p209": {
+    "liveQuestions": [
+      "GK2026-SX-06"
+    ],
+    "liveQuestionCount": 1
+  },
+  "deepLinkTargets": [],
+  "availability": {
+    "hasDeepLinks": false,
+    "deepLinkClickable": 0,
+    "hasCard": false,
+    "inStagePack": false,
+    "hasP209LiveQuestions": true
+  }
+}
+
+=== lookup-v3.mjs unit WL-3-4
+{
+  "unitId": "WL-3-4",
+  "subject": "WL",
+  "section": {
+    "existsInP401Sections": true,
+    "title": "4 力的合成和分解",
+    "typeCount": 3
+  },
+  "p205": {
+    "covered": true,
+    "linkCount": 10,
+    "clickable": 3,
+    "pairingState": "has_clickable",
+    "byStatus": {
+      "可用": 3,
+      "待修": 4,
+      "无配套": 3
+    },
+    "byTargetType": {
+      "lab": 1,
+      "lab-anchor": 3,
+      "resource": 1,
+      "tool": 5
+    },
+    "gapCount": 6
+  },
+  "p210": {
+    "hasCard": true,
+    "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+    "title": "学习节运行卡 v1.0 · 物理 WL-3-4「4 力的合成和分解」",
+    "bytes": 12044
+  },
+  "p208": {
+    "inScope": true,
+    "tiers": [
+      {
+        "stageId": "g1-final-2027",
+        "tier": "core"
+      }
+    ],
+    "stageIds": [
+      "g1-final-2027"
+    ]
+  },
+  "p209": {
+    "liveQuestions": [],
+    "liveQuestionCount": 0
+  },
+  "deepLinkTargets": [
+    {
+      "targetType": "lab",
+      "targetId": "WL-06",
+      "params": {},
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "物理演示.html#equilibrium",
+      "params": {
+        "hash": "#equilibrium"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#WL-06",
+      "params": {
+        "hash": "#WL-06"
+      },
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-WL-06",
+      "params": {
+        "hash": "#exp-WL-06"
+      },
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "tool",
+      "targetId": "lab-phy",
+      "params": {
+        "hash": "#equilibrium"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "tool",
+      "targetId": "lab-catalog",
+      "params": {
+        "hash": "#exp-WL-06"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "tool",
+      "targetId": null,
+      "params": {},
+      "status": "无配套",
+      "clickable": false,
+      "p300Resolved": false
+    },
+    {
+      "targetType": "tool",
+      "targetId": null,
+      "params": {},
+      "status": "无配套",
+      "clickable": false,
+      "p300Resolved": false
+    },
+    {
+      "targetType": "tool",
+      "targetId": null,
+      "params": {},
+      "status": "无配套",
+      "clickable": false,
+      "p300Resolved": false
+    },
+    {
+      "targetType": "resource",
+      "targetId": "71",
+      "params": {},
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    }
+  ],
+  "availability": {
+    "hasDeepLinks": true,
+    "deepLinkClickable": 3,
+    "hasCard": true,
+    "inStagePack": true,
+    "hasP209LiveQuestions": false
+  }
+}
+
+=== lookup-v3.mjs question GK2026-SX-06
+{
+  "questionId": "GK2026-SX-06",
+  "subjectCode": "SX",
+  "kind": "choice",
+  "scoringMode": "objective-auto",
+  "unitId": "SX-4-2",
+  "unitSource": "p401-live-active",
+  "unitInP401Sections": true,
+  "unitInP205Covered": false,
+  "unitHasP210Card": false,
+  "unitInP208Scope": false,
+  "deepLinkUsable": 0,
+  "unit": {
+    "unitId": "SX-4-2",
+    "subject": "SX",
+    "section": {
+      "existsInP401Sections": true,
+      "title": "4.2 指数函数",
+      "typeCount": 4
+    },
+    "p205": {
+      "covered": false,
+      "linkCount": 0,
+      "clickable": 0,
+      "pairingState": "not-covered",
+      "byStatus": {},
+      "byTargetType": {},
+      "gapCount": 0
+    },
+    "p210": {
+      "hasCard": false,
+      "cardPath": null,
+      "title": null,
+      "bytes": null
+    },
+    "p208": {
+      "inScope": false,
+      "tiers": [],
+      "stageIds": []
+    },
+    "p209": {
+      "liveQuestions": [
+        "GK2026-SX-06"
+      ],
+      "liveQuestionCount": 1
+    },
+    "deepLinkTargets": [],
+    "availability": {
+      "hasDeepLinks": false,
+      "deepLinkClickable": 0,
+      "hasCard": false,
+      "inStagePack": false,
+      "hasP209LiveQuestions": true
+    }
+  }
+}
+
+=== lookup-v3.mjs question GK2026-SX-01
+{
+  "questionId": "GK2026-SX-01",
+  "subjectCode": "SX",
+  "kind": "choice",
+  "scoringMode": "objective-auto",
+  "unitId": null,
+  "unitSource": null,
+  "unitInP401Sections": null,
+  "unitInP205Covered": null,
+  "unitHasP210Card": null,
+  "unitInP208Scope": null,
+  "deepLinkUsable": 0,
+  "unit": null
+}
+
+=== lookup-v3.mjs deeplink SX-4-4
+{
+  "unitId": "SX-4-4",
+  "covered": true,
+  "linkCount": 5,
+  "byStatus": {
+    "可用": 2,
+    "待修": 2,
+    "待接": 1
+  },
+  "byTargetType": {
+    "lab-anchor": 1,
+    "resource": 2,
+    "tool": 2
+  },
+  "clickable": 2,
+  "pairingState": "has_clickable",
+  "links": [
+    {
+      "targetType": "tool",
+      "targetId": "graph",
+      "params": {
+        "view": "math",
+        "preset": "log"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "tool",
+      "targetId": "formula",
+      "params": {
+        "q": "对数函数"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "数学演示.html#explog",
+      "params": {
+        "hash": "#explog"
+      },
+      "status": "待接",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "resource",
+      "targetId": "51",
+      "params": {},
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "resource",
+      "targetId": "199",
+      "params": {},
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    }
+  ],
+  "gaps": [
+    {
+      "item": "graph 不能预设「对数」（且 tool-index status=reference、无 embed）",
+      "owner": "P-303 图像数形 / P-301 工具布局",
+      "impact": "进入图像模型后需手动点「对数」；且 graph 处于参考态无嵌入页",
+      "nextCheck": "graph 支持 preset 并处理 reference/无 embed 后复跑校验（R-05）"
+    },
+    {
+      "item": "formula 不能带检索词「对数函数」",
+      "owner": "P-303 图像数形 / P-301 工具布局",
+      "impact": "进入公式库后需手动找",
+      "nextCheck": "formula 支持 q 后复跑校验（R-05）"
+    },
+    {
+      "item": "数学演示页没有工具条目（tool-index 无）",
+      "owner": "P-301 工具布局 / P-315 数学演示",
+      "impact": "SX 无实验卡/演示入口，只有泛工具",
+      "nextCheck": "lab-math 登记或 labkit 开数学入口后复跑校验（R-06）"
+    }
+  ],
+  "degradeCopy": {
+    "noPairing": "本节暂无配套工具/实验",
+    "pending": "即将直达",
+    "detail": "回执/P-205/E05-E06-判据与降级规则.md"
+  },
+  "consumeRules": [
+    "消费方把对应 card.links 原样贴入本节学习节运行卡 v1 的 links（允许保留附加字段）；status 词表 可用/待修/待接/无配套 与运行卡 v1 一致，本导出无 待核 行",
+    "仅 clickable=true（=status=可用，共 24 条）的行渲染为可点深链；status=待修/待接 不跳转，按 E05 降级文案显示（「即将直达」+ clickCondition 说明）；status=无配套 不显示入口（targetId=null，suggestedTargets 仅记录）",
+    "unit 级：该 unitId 可用=0 且 待修=0 时显示「本节暂无配套工具/实验」（判定归 P-205、展示文案归 P-302）；YY-0-2 满足（可用 0、待修 0）→ pairingState=no_pairing；其余 6 节 clickable>0 → has_clickable（含 SX-4-4：v1.1 增补 resource #51/#199 后可用 2，pairingState 由 v1 的 pending 转 has_clickable）",
+    "资源行口径（P-200 2026-12-29 裁定「匹配即列」，四类情形，第六棒补全）：① 与本节真匹配的 resources.js 条目（sectionId=unitId 且内容一致）立 resource 行并标 可用；② 内容与本 section 一致但 sectionId 挂错节 → 沿 v1 记待修（不标可用），改挂正确节后再转可用；③ 错挂（sectionId 对但内容不符）不立行只在 gaps 声明；④ 无匹配不立行；现行 v1 不改",
+    "params.preset：math → data-graph-preset；physics → data-physics-type；chemistry → <select id=graphChemModel> option value（ionic=离子反应）；from=<unitId> 由跳转层统一追加，不写进各行 params；返回来源学习节路由以 #lesson/<unitId> 为准",
+    "本文件是正式 v1.1 的学习节运行卡 links 导出（sourceMap=回执/P-205/unitId-targetId-map.v1.1.json）；现行 v1 两份正式导出（给-P212-P214-学习节links.json、给-WL-3-1-links.json）并存保留作回退；消费方只读、不改副本"
+  ]
+}
+
+=== lookup-v3.mjs stage
+{
+  "schemaInfo": {
+    "id": "workbench/stage-pack/v0.1",
+    "title": "守中致通阶段包 schema v0",
+    "required": [
+      "schema",
+      "id",
+      "name",
+      "phase",
+      "version",
+      "updatedAt",
+      "window",
+      "examDate",
+      "scope",
+      "passLine",
+      "budget",
+      "weekPlan",
+      "tripwires"
+    ],
+    "propertyCount": 16,
+    "fields": [
+      {
+        "kind": "schemaField",
+        "name": "schema",
+        "type": "const",
+        "required": true,
+        "constraint": "const=workbench/stage-pack/v0.1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "constraint": "minLength=1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "constraint": "minLength=1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "phase",
+        "type": "string",
+        "required": true,
+        "constraint": "minLength=1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "version",
+        "type": "string",
+        "required": true,
+        "constraint": "minLength=1"
+      },
+      {
+        "kind": "schemaField",
+        "name": "updatedAt",
+        "type": "string",
+        "required": true,
+        "constraint": "pattern=^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      {
+        "kind": "schemaField",
+        "name": "window",
+        "type": "object",
+        "required": true,
+        "constraint": "required=start,end"
+      },
+      {
+        "kind": "schemaField",
+        "name": "examDate",
+        "type": "object",
+        "required": true,
+        "constraint": "required=date,status,estimated"
+      },
+      {
+        "kind": "schemaField",
+        "name": "scope",
+        "type": "object",
+        "required": true,
+        "constraint": "required=sections"
+      },
+      {
+        "kind": "schemaField",
+        "name": "passLine",
+        "type": "object",
+        "required": true,
+        "constraint": "required=section"
+      },
+      {
+        "kind": "schemaField",
+        "name": "budget",
+        "type": "object",
+        "required": true,
+        "constraint": "required=capacityMinPerDay"
+      },
+      {
+        "kind": "schemaField",
+        "name": "weekPlan",
+        "type": "array",
+        "required": true,
+        "constraint": ""
+      },
+      {
+        "kind": "schemaField",
+        "name": "tripwires",
+        "type": "array",
+        "required": true,
+        "constraint": "items object 4.."
+      },
+      {
+        "kind": "schemaField",
+        "name": "slice",
+        "type": "object",
+        "required": false,
+        "constraint": "required=unitId,title"
+      },
+      {
+        "kind": "schemaField",
+        "name": "units",
+        "type": "array",
+        "required": false,
+        "constraint": ""
+      },
+      {
+        "kind": "schemaField",
+        "name": "nextUnit",
+        "type": "object",
+        "required": false,
+        "constraint": "required=unitId,title,firstTask"
+      }
+    ]
+  },
+  "example": {
+    "stageId": "g1-final-2027",
+    "name": "高一上期末",
+    "version": "2026-12-29.0",
+    "window": {
+      "start": "2026-12-27",
+      "end": "2027-01-29"
+    },
+    "examDate": {
+      "date": "2027-01-25",
+      "status": "estimating",
+      "estimated": true,
+      "expectedRange": [
+        "2027-01-19",
+        "2027-01-29"
+      ],
+      "note": "估算 · 待学校通知（官方只公布 01-30 放寒假）"
+    },
+    "scopeUnits": [
+      {
+        "unitId": "SX-4-4",
+        "subject": "数学",
+        "tier": "core",
+        "inP401Sections": true,
+        "weekPlanWeek": 1
+      },
+      {
+        "unitId": "SX-4-5",
+        "subject": "数学",
+        "tier": "safe",
+        "inP401Sections": true,
+        "weekPlanWeek": null
+      },
+      {
+        "unitId": "WL-3-4",
+        "subject": "物理",
+        "tier": "core",
+        "inP401Sections": true,
+        "weekPlanWeek": null
+      }
+    ],
+    "passLine": [
+      {
+        "key": "section",
+        "objectiveOnly": true,
+        "minAttempts": 20,
+        "minRatio": 0.8,
+        "requireRelearnPass": true,
+        "relearnWindowHours": 48,
+        "text": "20 道基础题 ≥16（正确率 ≥80%）且错题回炉通过；自评不计"
+      },
+      {
+        "key": "questionType",
+        "objectiveOnly": true,
+        "requireRetell": true,
+        "requireTemplateRecite": true,
+        "text": "能复述思考角度 + 模板默出；自评不计"
+      },
+      {
+        "key": "recitation",
+        "objectiveOnly": true,
+        "maxWrongChars": 0,
+        "text": "默写零错字"
+      },
+      {
+        "key": "wordlist",
+        "objectiveOnly": true,
+        "allCorrect": true,
+        "modes": [
+          "listen",
+          "read",
+          "write"
+        ],
+        "text": "听 / 读 / 写全对"
+      }
+    ],
+    "slice": {
+      "unitId": "SX-4-4",
+      "review": {
+        "title": "到期复习：4.4 对数函数",
+        "id": "SX-4-4-review",
+        "minutes": 5
+      },
+      "title": "4.4 对数函数",
+      "href": "#/lesson/SX-4-4"
+    },
+    "units": [
+      {
+        "unitId": "SX-4-4",
+        "state": "当前",
+        "title": "4.4 对数函数",
+        "order": 1
+      },
+      {
+        "unitId": "SX-4-5",
+        "state": "下一节",
+        "title": "4.5 函数的应用（二）",
+        "order": 2
+      }
+    ],
+    "nextUnit": {
+      "unitId": "SX-4-5",
+      "title": "4.5 函数的应用（二）",
+      "href": "#/lesson/SX-4-5",
+      "firstTask": {
+        "title": "读课本 4.5 + 例题，说出零点与二分法要点（待 P-402 内容确认）",
+        "taskId": "SX-4-5-read",
+        "minutes": 10
+      }
+    }
+  },
+  "summary": {
+    "schemaId": "workbench/stage-pack/v0.1",
+    "requiredCount": 13,
+    "propertyCount": 16,
+    "fieldRows": 16,
+    "scopeUnitCount": 3,
+    "scopeCore": [
+      "SX-4-4",
+      "WL-3-4"
+    ],
+    "scopeSafe": [
+      "SX-4-5"
+    ],
+    "scopeUnitsInP401Sections": 3,
+    "passLineKeys": [
+      "section",
+      "questionType",
+      "recitation",
+      "wordlist"
+    ],
+    "objectiveOnlyAllTrue": true,
+    "weekPlanWeeks": 1
+  }
+}
+
+=== lookup-v3.mjs card SX-4-4
+{
+  "unitId": "SX-4-4",
+  "subject": "数学",
+  "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+  "bytes": 9613,
+  "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6",
+  "lineCount": 116,
+  "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+  "headings": [
+    "标识",
+    "nodes",
+    "types",
+    "links",
+    "evidence",
+    "gaps",
+    "运行路径",
+    "sourceRefs",
+    "待补清单"
+  ],
+  "hasLinksSection": true,
+  "mentionsP209": true,
+  "inP401Sections": true,
+  "p205LinkCount": 5,
+  "p209LiveQuestions": []
+}
+
+=== lookup-v3.mjs target tool:graph
+{
+  "target": {
+    "targetType": "tool",
+    "targetId": "graph",
+    "resolved": true,
+    "resolvedTo": "graph｜图像模型",
+    "p205RefCount": 3,
+    "units": [
+      "HX-1-2",
+      "SX-4-4",
+      "WL-3-1"
+    ],
+    "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"graph\"]（status=reference, embed=无）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L7；学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/R05-数形公式深链参数/evidence/0020-深链参数运行态.md#L12；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L203",
+    "note": "工具存在；preset/view 参数消费仅 0020 候选（未合入），当前不自动定位。"
+  },
+  "summary": {
+    "linksTotal": 64,
+    "uniqueTargetPairs": 45,
+    "resolvedTotal": 41,
+    "unresolvedTotal": 4,
+    "byTargetType": {
+      "lab": 6,
+      "lab-anchor": 15,
+      "tool": 8,
+      "resource": 12,
+      "model": 4
+    },
+    "resolvedByType": {
+      "lab": {
+        "resolved": 5,
+        "total": 6
+      },
+      "lab-anchor": {
+        "resolved": 15,
+        "total": 15
+      },
+      "tool": {
+        "resolved": 7,
+        "total": 8
+      },
+      "resource": {
+        "resolved": 11,
+        "total": 12
+      },
+      "model": {
+        "resolved": 3,
+        "total": 4
+      }
+    },
+    "catalogRows": 41
+  }
+}
+
+=== lookup-v3.mjs target lab:HX-LAB-1.2
+{
+  "target": {
+    "targetType": "lab",
+    "targetId": "HX-LAB-1.2",
+    "resolved": true,
+    "resolvedTo": "HX-LAB-1.2《电解质溶液的导电性》",
+    "p205RefCount": 1,
+    "units": [
+      "HX-1-2"
+    ],
+    "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"HX-LAB-1.2\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"HX-LAB-1.2\"]；学业工作台/content/learning/section-labs.json#links[labId=HX-LAB-1.2→HX-1-2]",
+    "note": "实验卡主入口；section-labs 绑定 HX-1-2。"
+  },
+  "summary": {
+    "linksTotal": 64,
+    "uniqueTargetPairs": 45,
+    "resolvedTotal": 41,
+    "unresolvedTotal": 4,
+    "byTargetType": {
+      "lab": 6,
+      "lab-anchor": 15,
+      "tool": 8,
+      "resource": 12,
+      "model": 4
+    },
+    "resolvedByType": {
+      "lab": {
+        "resolved": 5,
+        "total": 6
+      },
+      "lab-anchor": {
+        "resolved": 15,
+        "total": 15
+      },
+      "tool": {
+        "resolved": 7,
+        "total": 8
+      },
+      "resource": {
+        "resolved": 11,
+        "total": 12
+      },
+      "model": {
+        "resolved": 3,
+        "total": 4
+      }
+    },
+    "catalogRows": 41
+  }
+}
+
+=== lookup-v3.mjs proposals --to P-401
+{
+  "summary": {
+    "total": 25,
+    "byTo": {
+      "P-401": 3,
+      "P-205": 3,
+      "P-210": 3,
+      "P-301": 2,
+      "P-200": 3,
+      "P-402": 1,
+      "P-208": 3,
+      "P-204": 1,
+      "P-201": 1,
+      "P-211…P-216": 1,
+      "P-300": 1,
+      "P-402/P-401": 1,
+      "P-318/P-312": 1,
+      "P-302": 1
+    },
+    "byPriority": {
+      "P1": 13,
+      "P2": 10,
+      "P0": 2
+    },
+    "byFrom": {
+      "p205-deeplink": 6,
+      "p208-stage": 7,
+      "p210-six-subject": 6,
+      "p300-tools-labs": 6
+    }
+  },
+  "count": 3,
+  "proposals": [
+    {
+      "id": "P-209-V3-C1-P01",
+      "from": "p205-deeplink",
+      "to": "P-401",
+      "title": "GK2026 题关系转 active / 补映射时优先覆盖已有 P-205 深链的 5 个真实节",
+      "ask": "在不改变 P-401 准入判据的前提下，后续 question-map 补映射与 needs-repair 修复排期，优先 WL-3-4、SX-4-4、WL-3-1、HX-1-2、SW-1-2（types.sections 在册且 P-205 有 clickable 深链）；若新增 YW/YY 题关系，先解决 YW-1-1/YY-0-2 未入 types.sections 的命名空间问题。",
+      "why": "这些节一旦有 live active 题关系，P-209 题卡即可经 unitId 直接 join 24 条可用深链中的对应目标，形成「题→学习节→工具/实验/资源」闭环；当前 3 条 active 题所在三节交集为 0，链路在数据层断裂。",
+      "priority": "P1",
+      "evidence": [
+        "v2 考法桥 p401.readiness live.active=3：GK2026-SX-06→SX-4-2、GK2026-SX-13→SX-5-4、GK2026-SX-19→SX-3-2",
+        "本通道 summary.p209LiveActiveUnitsInP205=[]、p209LiveActiveQuestionsWithLinks=0",
+        "P-205 map v1.1 7 节 64 links，可用 24；其中 types 在册 5 节"
+      ]
+    },
+    {
+      "id": "P-401-V3-01",
+      "from": "p208-stage",
+      "to": "P-401",
+      "title": "题关系转 active 时优先覆盖阶段包当前 scope 节（SX-4-4/WL-3-4/SX-4-5）",
+      "ask": "P-401 在候选关系（P-200 候选包 163 条 candidate-not-official）转 live active 的排期中，优先处理 g1-final-2027 scope 内 SX-4-4、SX-4-5、WL-3-4 的题目/题型关系；P-208 不代改 scope，是否纳入阶段范围由 P-208/运营侧决定。",
+      "why": "实算当前 live active 仅 SX-4-2/SX-5-4/SX-3-2 三节，与示例 scope 交集 0；阶段包过关线（20 道基础题≥80%）要可执行，前提是 scope 节内有 active 题关系与客观题源。",
+      "priority": "P1",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+        "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+        "学业工作台/content/learning/types.json"
+      ]
+    },
+    {
+      "id": "P-C3-02",
+      "from": "p210-six-subject",
+      "to": "P-401",
+      "title": "六卡 6 节优先题关系准入/修复，并评估 YW-1-1、YY-0-2 建节",
+      "ask": "①优先修复 WL-3-4(7)/HX-1-2(9)/SW-1-2(5) 全量 needs-repair 教材题的答案解析并准入，评估 SX-4-4 29 条 active 主观题的客观化与题型挂接；②评估在 types.json 为 YW-1-1/YY-0-2 建 section 与题型定义（现 58 节无语文/英语，别名表也无）；③若要把 P-209 应试真题接入六科「练」节点，须先扩 live secId 关系——当前仅 SX-4-2/SX-5-4/SX-3-2 三题 active，163 条 candidate 不得直接转 active。",
+      "why": "六卡「练」节点无题源、客观样本为 0；P-209 live 题与六卡节交集为 0，瓶颈在 P-401 题关系与内容准入，不在 P-210 卡面。",
+      "priority": "P0",
+      "evidence": [
+        "check-p210-reconcile PASS：52 links、九面 52/2",
+        "卡内 question-map 计数（YW/YY=0；WL7/HX9/SW5 全待修；SX38）",
+        "v2 考法桥 readiness 164 条仅 3 active"
+      ]
+    }
+  ]
+}
+
+=== lookup-v3.mjs contract
+{
+  "schema": "p209/interop-contract/v3",
+  "version": "3.0.0",
+  "packageId": "p209-interop-v3",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道）",
+  "purpose": "P-209 互通 v3 的机器可读契约：学习节（unitId）这一层的四个只读接口与规则。只在学业工作台/盘点/项目体系/回执/P-209/互通/v3/ 内，不改上游。",
+  "joinKey": "unitId",
+  "interfaces": [
+    {
+      "id": "IF-V3-01",
+      "name": "学习节深链桥（P-205 → 消费方）",
+      "file": "data/深链接口桥-v3.json",
+      "lookup": "byUnitId[unitId] → links[{targetType,targetId,params,status,clickable,p300Resolved}] / degradeCopy / consumeRules",
+      "consumer": [
+        "P-201",
+        "P-210",
+        "P-211…P-216",
+        "P-200",
+        "P-209"
+      ],
+      "boundary": "只读；links 归属 P-205；不写卡、不写应用"
+    },
+    {
+      "id": "IF-V3-02",
+      "name": "阶段包规格与 scope 桥（P-208 → 消费方）",
+      "file": "data/阶段包接口桥-v3.json",
+      "lookup": "schemaInfo.fields / example.scopeUnits / example.passLine",
+      "consumer": [
+        "P-208",
+        "P-201",
+        "P-204",
+        "P-209"
+      ],
+      "boundary": "只读；阶段包 schema/实例归 P-208；不写阶段包"
+    },
+    {
+      "id": "IF-V3-03",
+      "name": "六科学习节运行卡桥（P-210 → 消费方）",
+      "file": "data/六科运行桥-v3.json",
+      "lookup": "byUnitId[unitId] → cardPath/bytes/sha256/title/headings/hasLinksSection/mentionsP209",
+      "consumer": [
+        "P-210",
+        "P-211…P-216",
+        "P-205",
+        "P-401",
+        "P-209"
+      ],
+      "boundary": "只读；卡正文归 P-210 派工包；仅结构索引"
+    },
+    {
+      "id": "IF-V3-04",
+      "name": "工具/实验 targetId 解析桥（P-205 × P-300）",
+      "file": "data/工具实验桥-v3.json",
+      "lookup": "targets[{targetType,targetId,resolved,resolvedTo,evidence}]；索引 byTargetId[`targetType:targetId`]",
+      "consumer": [
+        "P-205",
+        "P-300",
+        "P-301",
+        "P-302",
+        "P-209"
+      ],
+      "boundary": "只读；解析结论均带 P-300 证据路径；resolved=false 不臆造"
+    }
+  ],
+  "rules": [
+    "R1 不伪造：题→学习节只认 P-401 live active secId；P-205 links 状态原样照搬；target 解析只认真实 P-300 文件里的 id/名称证据",
+    "R2 不重复：v3 不重算题关系/考法/证据/回炉（读 v2 考法桥与索引）；不重造题库；不重建调度/回炉/证据/考法引擎",
+    "R3 不写上游：只落 v3/ 目录；其他项目只出提案（data/提案-其他项目-v3.json）",
+    "R4 正文唯一源：深链证据/运行卡正文/阶段包全文只在原项目文件，v3 只放指针（path + bytes + sha256）",
+    "R5 基线 hash 钉死：verify 对 channels/_基线-pins-v3.json 全部源 + inputs 重算 SHA-256，任一漂移 FAIL",
+    "R6 fixtureOnly：samples/*.fixture.json 带 fixtureOnly:true，不得入任何正式写入路径",
+    "R7 与应试专项正式源不重合：v3 不读不写 v33 回写、pending62、复合卡裁定、v19 判断库、物理判断卡、v26 题模层、v2-split"
+  ],
+  "idNamespaces": {
+    "unitId": "学习节 id = P-401 sections id（58 节）与 P-205/P-208/P-210 同命名空间（如 SX-4-2 / SX-4-4 / WL-3-4 / YW-1-1 / YY-0-2 / HX-1-2 / SW-1-2）",
+    "questionId": "GK2026-<SUBJ>-<NN>（164，P-209）",
+    "targetType": "P-205 links: lab | lab-anchor | tool | resource | model",
+    "targetId": "P-205 links 的 targetId（去重 pair 见 data/工具实验桥-v3.json）",
+    "stageId": "P-208 阶段包 id（示例 g1-final-2027）"
+  },
+  "notConnectable": [
+    {
+      "projectId": "P-202",
+      "name": "学习节与跟课学",
+      "statusFromState": "待启动（init）",
+      "hasReceiptDir": false,
+      "reason": "回执/P-202 目录不存在、状态为 init 待启动、无任何产出文件可读 → 暂无可消费接口；待 P-202 开窗产出后再设通道"
+    },
+    {
+      "projectId": "P-207",
+      "name": "知识卡与书→单元→节导航",
+      "statusFromState": "待命（init）",
+      "hasReceiptDir": false,
+      "reason": "回执/P-207 目录不存在、状态待命未开窗、无任何产出文件可读 → 暂无可消费接口；P-209 知识卡指针已在 v1 学习吸收层"
+    }
+  ],
+  "nonGoals": [
+    "不重造题库",
+    "不重建回炉/调度引擎（P-204/P-201）",
+    "不重建证据引擎（P-203）",
+    "不写 P-401 题关系/知识图",
+    "不重做 P-206 考法",
+    "不重写 P-205 links / P-208 阶段包 / P-210 卡 / P-300 工具",
+    "不碰 v33/pending62/复合卡/正式三源/v2-split",
+    "不部署不打包"
+  ],
+  "rollbackPoint": "删除 回执/P-209/互通/v3/ 整个目录即完全回滚（全部为新增文件，不改任何上游）。"
+}
+
+=== lookup-v3.mjs channels
+{
+  "channels": [
+    {
+      "id": "p205-deeplink",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p205-deeplink/channel.json",
+      "bytes": 51354,
+      "sha256": "23bf9578b483e83dd185df2591c3d4463739e8e2e1cb49ba40494d076b438849",
+      "entries": 7,
+      "gaps": 8,
+      "proposals": 6
+    },
+    {
+      "id": "p208-stage",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p208-stage/channel.json",
+      "bytes": 58217,
+      "sha256": "2b21984b8e0a6ead3b487c986270fd439ec88e1b06673dd212b838c5914d83b5",
+      "entries": 84,
+      "gaps": 10,
+      "proposals": 7
+    },
+    {
+      "id": "p210-six-subject",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p210-six-subject/channel.json",
+      "bytes": 45672,
+      "sha256": "efedf9c5ff82635c1e5d4be1789c1e6e6e8f2c515ff417e1658d5f06144a5840",
+      "entries": 6,
+      "gaps": 8,
+      "proposals": 6
+    },
+    {
+      "id": "p300-tools-labs",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p300-tools-labs/channel.json",
+      "bytes": 116565,
+      "sha256": "d05eedf8a8c2be0838637215e7a19154434900ddd93761f1eae3676bc0c5cd2b",
+      "entries": 86,
+      "gaps": 9,
+      "proposals": 6
+    }
+  ],
+  "proposals": {
+    "total": 25,
+    "byTo": {
+      "P-401": 3,
+      "P-205": 3,
+      "P-210": 3,
+      "P-301": 2,
+      "P-200": 3,
+      "P-402": 1,
+      "P-208": 3,
+      "P-204": 1,
+      "P-201": 1,
+      "P-211…P-216": 1,
+      "P-300": 1,
+      "P-402/P-401": 1,
+      "P-318/P-312": 1,
+      "P-302": 1
+    },
+    "byPriority": {
+      "P1": 13,
+      "P2": 10,
+      "P0": 2
+    },
+    "byFrom": {
+      "p205-deeplink": 6,
+      "p208-stage": 7,
+      "p210-six-subject": 6,
+      "p300-tools-labs": 6
+    }
+  },
+  "outputCount": 7
+}
+
+=== lookup-v3.mjs notconnectable
+[
+  {
+    "projectId": "P-202",
+    "name": "学习节与跟课学",
+    "statusFromState": "待启动（init）",
+    "hasReceiptDir": false,
+    "reason": "回执/P-202 目录不存在、状态为 init 待启动、无任何产出文件可读 → 暂无可消费接口；待 P-202 开窗产出后再设通道"
+  },
+  {
+    "projectId": "P-207",
+    "name": "知识卡与书→单元→节导航",
+    "statusFromState": "待命（init）",
+    "hasReceiptDir": false,
+    "reason": "回执/P-207 目录不存在、状态待命未开窗、无任何产出文件可读 → 暂无可消费接口；P-209 知识卡指针已在 v1 学习吸收层"
+  }
+]
+
+=== adapters/unit-resolver.mjs SX-4-4
+{
+  "ok": true,
+  "unitId": "SX-4-4",
+  "unit": {
+    "unitId": "SX-4-4",
+    "subject": "SX",
+    "section": {
+      "existsInP401Sections": true,
+      "title": "4.4 对数函数",
+      "typeCount": 5
+    },
+    "p205": {
+      "covered": true,
+      "linkCount": 5,
+      "clickable": 2,
+      "pairingState": "has_clickable",
+      "byStatus": {
+        "可用": 2,
+        "待修": 2,
+        "待接": 1
+      },
+      "byTargetType": {
+        "lab-anchor": 1,
+        "resource": 2,
+        "tool": 2
+      },
+      "gapCount": 3
+    },
+    "p210": {
+      "hasCard": true,
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+      "bytes": 9613
+    },
+    "p208": {
+      "inScope": true,
+      "tiers": [
+        {
+          "stageId": "g1-final-2027",
+          "tier": "core"
+        }
+      ],
+      "stageIds": [
+        "g1-final-2027"
+      ]
+    },
+    "p209": {
+      "liveQuestions": [],
+      "liveQuestionCount": 0
+    },
+    "deepLinkTargets": [
+      {
+        "targetType": "tool",
+        "targetId": "graph",
+        "params": {
+          "view": "math",
+          "preset": "log"
+        },
+        "status": "待修",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "tool",
+        "targetId": "formula",
+        "params": {
+          "q": "对数函数"
+        },
+        "status": "待修",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "lab-anchor",
+        "targetId": "数学演示.html#explog",
+        "params": {
+          "hash": "#explog"
+        },
+        "status": "待接",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "resource",
+        "targetId": "51",
+        "params": {},
+        "status": "可用",
+        "clickable": true,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "resource",
+        "targetId": "199",
+        "params": {},
+        "status": "可用",
+        "clickable": true,
+        "p300Resolved": true
+      }
+    ],
+    "availability": {
+      "hasDeepLinks": true,
+      "deepLinkClickable": 2,
+      "hasCard": true,
+      "inStagePack": true,
+      "hasP209LiveQuestions": false
+    }
+  },
+  "availability": {
+    "hasDeepLinks": true,
+    "deepLinkClickable": 2,
+    "hasCard": true,
+    "inStagePack": true,
+    "hasP209LiveQuestions": false
+  },
+  "pointers": {
+    "deeplinkBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[\"SX-4-4\"]",
+    "stageBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits",
+    "sixBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[\"SX-4-4\"]",
+    "index": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[\"SX-4-4\"]"
+  }
+} [exit=0]
+=== adapters/unit-resolver.mjs SX-1-1 (expect E_UNKNOWN_UNIT exit 2)
+E_UNKNOWN_UNIT: unitId 不在 v3 索引（11 节）中：既不在 P-205 覆盖、P-210 卡、P-208 scope，也无 P-209 live active 题 [exit=2]
+=== adapters/unit-resolver.mjs bad (expect E_SHAPE exit 3)
+E_SHAPE: unitId 必须是形如 SX-4-4 的学习节 id（两字母科目-数字-数字） [exit=3]
+=== lookup-v3.mjs nope (expect exit 64)
+usage: node lookup-v3.mjs stats|unit <unitId>|question <qid>|deeplink <unitId>|stage|card <unitId>|target <targetType:targetId>|proposals [--to X]|contract|channels|notconnectable [exit=64]

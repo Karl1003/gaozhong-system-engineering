@@ -1,0 +1,110 @@
+{
+  "schema": "p209/interop-contract/v3",
+  "version": "3.0.0",
+  "packageId": "p209-interop-v3",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道）",
+  "purpose": "P-209 互通 v3 的机器可读契约：学习节（unitId）这一层的四个只读接口与规则。只在学业工作台/盘点/项目体系/回执/P-209/互通/v3/ 内，不改上游。",
+  "joinKey": "unitId",
+  "interfaces": [
+    {
+      "id": "IF-V3-01",
+      "name": "学习节深链桥（P-205 → 消费方）",
+      "file": "data/深链接口桥-v3.json",
+      "lookup": "byUnitId[unitId] → links[{targetType,targetId,params,status,clickable,p300Resolved}] / degradeCopy / consumeRules",
+      "consumer": [
+        "P-201",
+        "P-210",
+        "P-211…P-216",
+        "P-200",
+        "P-209"
+      ],
+      "boundary": "只读；links 归属 P-205；不写卡、不写应用"
+    },
+    {
+      "id": "IF-V3-02",
+      "name": "阶段包规格与 scope 桥（P-208 → 消费方）",
+      "file": "data/阶段包接口桥-v3.json",
+      "lookup": "schemaInfo.fields / example.scopeUnits / example.passLine",
+      "consumer": [
+        "P-208",
+        "P-201",
+        "P-204",
+        "P-209"
+      ],
+      "boundary": "只读；阶段包 schema/实例归 P-208；不写阶段包"
+    },
+    {
+      "id": "IF-V3-03",
+      "name": "六科学习节运行卡桥（P-210 → 消费方）",
+      "file": "data/六科运行桥-v3.json",
+      "lookup": "byUnitId[unitId] → cardPath/bytes/sha256/title/headings/hasLinksSection/mentionsP209",
+      "consumer": [
+        "P-210",
+        "P-211…P-216",
+        "P-205",
+        "P-401",
+        "P-209"
+      ],
+      "boundary": "只读；卡正文归 P-210 派工包；仅结构索引"
+    },
+    {
+      "id": "IF-V3-04",
+      "name": "工具/实验 targetId 解析桥（P-205 × P-300）",
+      "file": "data/工具实验桥-v3.json",
+      "lookup": "targets[{targetType,targetId,resolved,resolvedTo,evidence}]；索引 byTargetId[`targetType:targetId`]",
+      "consumer": [
+        "P-205",
+        "P-300",
+        "P-301",
+        "P-302",
+        "P-209"
+      ],
+      "boundary": "只读；解析结论均带 P-300 证据路径；resolved=false 不臆造"
+    }
+  ],
+  "rules": [
+    "R1 不伪造：题→学习节只认 P-401 live active secId；P-205 links 状态原样照搬；target 解析只认真实 P-300 文件里的 id/名称证据",
+    "R2 不重复：v3 不重算题关系/考法/证据/回炉（读 v2 考法桥与索引）；不重造题库；不重建调度/回炉/证据/考法引擎",
+    "R3 不写上游：只落 v3/ 目录；其他项目只出提案（data/提案-其他项目-v3.json）",
+    "R4 正文唯一源：深链证据/运行卡正文/阶段包全文只在原项目文件，v3 只放指针（path + bytes + sha256）",
+    "R5 基线 hash 钉死：verify 对 channels/_基线-pins-v3.json 全部源 + inputs 重算 SHA-256，任一漂移 FAIL",
+    "R6 fixtureOnly：samples/*.fixture.json 带 fixtureOnly:true，不得入任何正式写入路径",
+    "R7 与应试专项正式源不重合：v3 不读不写 v33 回写、pending62、复合卡裁定、v19 判断库、物理判断卡、v26 题模层、v2-split"
+  ],
+  "idNamespaces": {
+    "unitId": "学习节 id = P-401 sections id（58 节）与 P-205/P-208/P-210 同命名空间（如 SX-4-2 / SX-4-4 / WL-3-4 / YW-1-1 / YY-0-2 / HX-1-2 / SW-1-2）",
+    "questionId": "GK2026-<SUBJ>-<NN>（164，P-209）",
+    "targetType": "P-205 links: lab | lab-anchor | tool | resource | model",
+    "targetId": "P-205 links 的 targetId（去重 pair 见 data/工具实验桥-v3.json）",
+    "stageId": "P-208 阶段包 id（示例 g1-final-2027）"
+  },
+  "notConnectable": [
+    {
+      "projectId": "P-202",
+      "name": "学习节与跟课学",
+      "statusFromState": "待启动（init）",
+      "hasReceiptDir": false,
+      "reason": "回执/P-202 目录不存在、状态为 init 待启动、无任何产出文件可读 → 暂无可消费接口；待 P-202 开窗产出后再设通道"
+    },
+    {
+      "projectId": "P-207",
+      "name": "知识卡与书→单元→节导航",
+      "statusFromState": "待命（init）",
+      "hasReceiptDir": false,
+      "reason": "回执/P-207 目录不存在、状态待命未开窗、无任何产出文件可读 → 暂无可消费接口；P-209 知识卡指针已在 v1 学习吸收层"
+    }
+  ],
+  "nonGoals": [
+    "不重造题库",
+    "不重建回炉/调度引擎（P-204/P-201）",
+    "不重建证据引擎（P-203）",
+    "不写 P-401 题关系/知识图",
+    "不重做 P-206 考法",
+    "不重写 P-205 links / P-208 阶段包 / P-210 卡 / P-300 工具",
+    "不碰 v33/pending62/复合卡/正式三源/v2-split",
+    "不部署不打包"
+  ],
+  "rollbackPoint": "删除 回执/P-209/互通/v3/ 整个目录即完全回滚（全部为新增文件，不改任何上游）。"
+}

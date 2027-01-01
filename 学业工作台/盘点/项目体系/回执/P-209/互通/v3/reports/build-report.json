@@ -1,0 +1,330 @@
+{
+  "schema": "p209/interop-build-report/v3",
+  "packageId": "p209-interop-v3",
+  "at": "2027-01-01T10:30:00+08:00",
+  "inputs": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "bytes": 457803,
+      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "bytes": 776040,
+      "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+    },
+    {
+      "path": "学业工作台/content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "bytes": 88680,
+      "sha256": "a12edbd44d692feb36c17411d54129d51fa1929a9267314f53f03cb4ba386297"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "bytes": 67715,
+      "sha256": "57c6c8a88044cfc2d843c9e88cffe325f054bee0ff47d6ac4331bef08221e925"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+      "bytes": 6579,
+      "sha256": "fdd38317f0dbcf6a17a3ce1e4e9b84f1c009de84f595e0c80717b81984a11b9b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+      "bytes": 3721,
+      "sha256": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "bytes": 14924,
+      "sha256": "fe17e7892a491f2fbd2e7ea401456b60cb87bbb6d9e372ffcad977eddb476e24"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "bytes": 13623,
+      "sha256": "d44edc567732d021dfaed43c68c615fe3a8381038a81b7f4123f1b0c94f12941"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "bytes": 9613,
+      "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "bytes": 12044,
+      "sha256": "678ed5f85fb61487ee2ace58735e625b24dc9e18d1d49e8f7a53299dfc4984cd"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "bytes": 9109,
+      "sha256": "39d33b32db03f92033939024b72d2f2897262f9620c6a704117f4e5ca72cdea9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "bytes": 8935,
+      "sha256": "90687b857fab61d53dba3c87519f2ea93d149572d4c995aa637c2f116603fecd"
+    }
+  ],
+  "channels": [
+    {
+      "id": "p205-deeplink",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p205-deeplink/channel.json",
+      "bytes": 51354,
+      "sha256": "23bf9578b483e83dd185df2591c3d4463739e8e2e1cb49ba40494d076b438849",
+      "entries": 7,
+      "gaps": 8,
+      "proposals": 6
+    },
+    {
+      "id": "p208-stage",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p208-stage/channel.json",
+      "bytes": 58217,
+      "sha256": "2b21984b8e0a6ead3b487c986270fd439ec88e1b06673dd212b838c5914d83b5",
+      "entries": 84,
+      "gaps": 10,
+      "proposals": 7
+    },
+    {
+      "id": "p210-six-subject",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p210-six-subject/channel.json",
+      "bytes": 45672,
+      "sha256": "efedf9c5ff82635c1e5d4be1789c1e6e6e8f2c515ff417e1658d5f06144a5840",
+      "entries": 6,
+      "gaps": 8,
+      "proposals": 6
+    },
+    {
+      "id": "p300-tools-labs",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p300-tools-labs/channel.json",
+      "bytes": 116565,
+      "sha256": "d05eedf8a8c2be0838637215e7a19154434900ddd93761f1eae3676bc0c5cd2b",
+      "entries": 86,
+      "gaps": 9,
+      "proposals": 6
+    }
+  ],
+  "outputs": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json",
+      "bytes": 126919,
+      "sha256": "9de24ef469d2fdc73cf91ba82dacb22b522c5aa9e473c25d7db1a282b3757a4c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json",
+      "bytes": 32553,
+      "sha256": "88e65073b0d1a75c9723fca4d8edb84958a617a4b635f7347c17788477c2f39e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json",
+      "bytes": 7662,
+      "sha256": "8ef9875cbce9c7643b4917231808c0bfdeca903e9426b71955a8a6051da9fbf9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json",
+      "bytes": 8073,
+      "sha256": "6362befcb21f669b2d995a5f999b8bf65c9b77aad8532266ef001f32d22291c9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/工具实验桥-v3.json",
+      "bytes": 46001,
+      "sha256": "10e070a8f7d76380298d9ac06db94a7ad15e019cac876255f09a2f9b2bc9fe47"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/接口契约-v3.json",
+      "bytes": 4985,
+      "sha256": "41926db034d870b96f407a6b1e556c892af98edc5647f635c9f0241b5c6b14e6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/提案-其他项目-v3.json",
+      "bytes": 28332,
+      "sha256": "5e29575d5cd611ec07ad0902b96031a6033754c44e0b1c70a2143836a541f1a5"
+    }
+  ],
+  "counts": {
+    "questions": 164,
+    "questionsWithUnit": 3,
+    "questionsWithUnitInP205Covered": 0,
+    "questionsWithUnitOnP210Cards": 0,
+    "questionsWithUnitInP208Scope": 0,
+    "units": {
+      "total": 11,
+      "inP401Sections": 9,
+      "p205Covered": 7,
+      "p210Cards": 6,
+      "p208Scope": 3,
+      "p209ActiveUnits": 3,
+      "intersection": {
+        "p205_and_p210": 6,
+        "p205_and_p208": 2,
+        "p210_and_p208": 2,
+        "p209Active_and_p205": [],
+        "p209Active_and_p210": [],
+        "p209Active_and_p208": []
+      }
+    },
+    "p205": {
+      "unitCount": 7,
+      "linkCount": 64,
+      "byStatus": {
+        "可用": 24,
+        "待修": 25,
+        "待接": 1,
+        "无配套": 14
+      },
+      "byTargetType": {
+        "lab": 7,
+        "lab-anchor": 15,
+        "model": 5,
+        "resource": 12,
+        "tool": 25
+      },
+      "clickableCount": 24,
+      "gapCount": 29,
+      "gapsAttachedToUnits": 29,
+      "pairingStateByUnit": {
+        "has_clickable": 6,
+        "no_pairing": 1
+      },
+      "coveredUnits": [
+        "HX-1-2",
+        "SW-1-2",
+        "SX-4-4",
+        "WL-3-1",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2"
+      ]
+    },
+    "p208": {
+      "schemaId": "workbench/stage-pack/v0.1",
+      "requiredCount": 13,
+      "propertyCount": 16,
+      "fieldRows": 16,
+      "scopeUnitCount": 3,
+      "scopeCore": [
+        "SX-4-4",
+        "WL-3-4"
+      ],
+      "scopeSafe": [
+        "SX-4-5"
+      ],
+      "scopeUnitsInP401Sections": 3,
+      "passLineKeys": [
+        "section",
+        "questionType",
+        "recitation",
+        "wordlist"
+      ],
+      "objectiveOnlyAllTrue": true,
+      "weekPlanWeeks": 1
+    },
+    "p210": {
+      "cardCount": 6,
+      "units": [
+        "HX-1-2",
+        "SW-1-2",
+        "SX-4-4",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "bySubject": {
+        "化学": 1,
+        "生物": 1,
+        "数学": 1,
+        "物理": 1,
+        "语文": 1,
+        "英语": 1
+      },
+      "totalBytes": 68248,
+      "totalLines": 698,
+      "cardsWithLinksSection": 6,
+      "mentionsP209Count": 6,
+      "cardsInP205Covered": 6,
+      "cardsInP401Sections": 4,
+      "p209LiveActiveUnitsOnCards": []
+    },
+    "targets": {
+      "linksTotal": 64,
+      "uniqueTargetPairs": 45,
+      "resolvedTotal": 41,
+      "unresolvedTotal": 4,
+      "byTargetType": {
+        "lab": 6,
+        "lab-anchor": 15,
+        "tool": 8,
+        "resource": 12,
+        "model": 4
+      },
+      "resolvedByType": {
+        "lab": {
+          "resolved": 5,
+          "total": 6
+        },
+        "lab-anchor": {
+          "resolved": 15,
+          "total": 15
+        },
+        "tool": {
+          "resolved": 7,
+          "total": 8
+        },
+        "resource": {
+          "resolved": 11,
+          "total": 12
+        },
+        "model": {
+          "resolved": 3,
+          "total": 4
+        }
+      },
+      "catalogRows": 41
+    },
+    "channels": [
+      "p205-deeplink",
+      "p208-stage",
+      "p210-six-subject",
+      "p300-tools-labs"
+    ]
+  },
+  "proposals": {
+    "total": 25,
+    "byTo": {
+      "P-401": 3,
+      "P-205": 3,
+      "P-210": 3,
+      "P-301": 2,
+      "P-200": 3,
+      "P-402": 1,
+      "P-208": 3,
+      "P-204": 1,
+      "P-201": 1,
+      "P-211…P-216": 1,
+      "P-300": 1,
+      "P-402/P-401": 1,
+      "P-318/P-312": 1,
+      "P-302": 1
+    },
+    "byPriority": {
+      "P1": 13,
+      "P2": 10,
+      "P0": 2
+    },
+    "byFrom": {
+      "p205-deeplink": 6,
+      "p208-stage": 7,
+      "p210-six-subject": 6,
+      "p300-tools-labs": 6
+    }
+  },
+  "problems": []
+}

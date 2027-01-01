@@ -1,0 +1,590 @@
+{
+  "schema": "p209/interop-verify-report/v3",
+  "packageId": "p209-interop-v3",
+  "at": "2027-01-01T10:30:00+08:00",
+  "total": 116,
+  "passed": 116,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "0.1 基线 pins 可解析且条目≥15",
+      "ok": true,
+      "detail": "82"
+    },
+    {
+      "id": "0.2 基线 pins 全部源 bytes+sha256 现算一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "0.3 pins 含 v1 两主数据",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "id": "0.4 pins 含 v2 索引+考法桥+契约",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "id": "0.5 pins 含 P-401 types+question-map",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "0.6 pins 含 P-205 map+links v1.1",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "id": "0.7 pins 含 P-208 schema+example v0.1",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "id": "0.8 pins 含 P-210 六科卡 6 张",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "id": "0.9 pins 含 P-300 侧证据 ≥1 个",
+      "ok": true,
+      "detail": "28"
+    },
+    {
+      "id": "1.p205-deeplink.1 channel.json 存在且 schema/channel/generatedAt 对",
+      "ok": true,
+      "detail": "p209/interop-v3/channel-v1|p205-deeplink|2027-01-01T10:30:00+08:00|ready-for-consumption"
+    },
+    {
+      "id": "1.p205-deeplink.2 v1/v2 基线哈希对",
+      "ok": true,
+      "detail": "{\"v1\":[\"数据互通索引\",\"学习吸收层\"],\"v2\":[\"互通扩展索引\",\"考法接口桥\"]}"
+    },
+    {
+      "id": "1.p205-deeplink.3 sources 全量现算一致且全在 pins",
+      "ok": true,
+      "detail": "{\"n\":10,\"bad\":[],\"notInPins\":[]}"
+    },
+    {
+      "id": "1.p205-deeplink.4 entries 非空数组且无 fixtureOnly",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "id": "1.p205-deeplink.5 gaps≥6 proposals≥4 且字段齐",
+      "ok": true,
+      "detail": "{\"gaps\":8,\"proposals\":6}"
+    },
+    {
+      "id": "1.p205-deeplink.6 howToConsume/boundary/summary 齐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "1.p208-stage.1 channel.json 存在且 schema/channel/generatedAt 对",
+      "ok": true,
+      "detail": "p209/interop-v3/channel-v1|p208-stage|2027-01-01T10:30:00+08:00|ready-for-consumption"
+    },
+    {
+      "id": "1.p208-stage.2 v1/v2 基线哈希对",
+      "ok": true,
+      "detail": "{\"v1\":[\"数据互通索引\",\"学习吸收层\"],\"v2\":[\"互通扩展索引\",\"考法接口桥\"]}"
+    },
+    {
+      "id": "1.p208-stage.3 sources 全量现算一致且全在 pins",
+      "ok": true,
+      "detail": "{\"n\":15,\"bad\":[],\"notInPins\":[]}"
+    },
+    {
+      "id": "1.p208-stage.4 entries 非空数组且无 fixtureOnly",
+      "ok": true,
+      "detail": "84"
+    },
+    {
+      "id": "1.p208-stage.5 gaps≥6 proposals≥4 且字段齐",
+      "ok": true,
+      "detail": "{\"gaps\":10,\"proposals\":7}"
+    },
+    {
+      "id": "1.p208-stage.6 howToConsume/boundary/summary 齐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "1.p210-six-subject.1 channel.json 存在且 schema/channel/generatedAt 对",
+      "ok": true,
+      "detail": "p209/interop-v3/channel-v1|p210-six-subject|2027-01-01T10:30:00+08:00|ready-for-consumption"
+    },
+    {
+      "id": "1.p210-six-subject.2 v1/v2 基线哈希对",
+      "ok": true,
+      "detail": "{\"v1\":[\"数据互通索引\",\"学习吸收层\"],\"v2\":[\"互通扩展索引\",\"考法接口桥\"]}"
+    },
+    {
+      "id": "1.p210-six-subject.3 sources 全量现算一致且全在 pins",
+      "ok": true,
+      "detail": "{\"n\":35,\"bad\":[],\"notInPins\":[]}"
+    },
+    {
+      "id": "1.p210-six-subject.4 entries 非空数组且无 fixtureOnly",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "id": "1.p210-six-subject.5 gaps≥6 proposals≥4 且字段齐",
+      "ok": true,
+      "detail": "{\"gaps\":8,\"proposals\":6}"
+    },
+    {
+      "id": "1.p210-six-subject.6 howToConsume/boundary/summary 齐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "1.p300-tools-labs.1 channel.json 存在且 schema/channel/generatedAt 对",
+      "ok": true,
+      "detail": "p209/interop-v3/channel-v1|p300-tools-labs|2027-01-01T10:30:00+08:00|ready-for-consumption"
+    },
+    {
+      "id": "1.p300-tools-labs.2 v1/v2 基线哈希对",
+      "ok": true,
+      "detail": "{\"v1\":[\"数据互通索引\",\"学习吸收层\"],\"v2\":[\"互通扩展索引\",\"考法接口桥\"]}"
+    },
+    {
+      "id": "1.p300-tools-labs.3 sources 全量现算一致且全在 pins",
+      "ok": true,
+      "detail": "{\"n\":40,\"bad\":[],\"notInPins\":[]}"
+    },
+    {
+      "id": "1.p300-tools-labs.4 entries 非空数组且无 fixtureOnly",
+      "ok": true,
+      "detail": "86"
+    },
+    {
+      "id": "1.p300-tools-labs.5 gaps≥6 proposals≥4 且字段齐",
+      "ok": true,
+      "detail": "{\"gaps\":9,\"proposals\":6}"
+    },
+    {
+      "id": "1.p300-tools-labs.6 howToConsume/boundary/summary 齐",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "2.1 C1 entries=7 节且 unitId 集合对",
+      "ok": true,
+      "detail": "HX-1-2,SW-1-2,SX-4-4,WL-3-1,WL-3-4,YW-1-1,YY-0-2"
+    },
+    {
+      "id": "2.2 C1 linkCount 合计 64",
+      "ok": true,
+      "detail": "64"
+    },
+    {
+      "id": "2.3 C1 byStatus 合计=64 且 可用24/待修25/无配套14/待接1",
+      "ok": true,
+      "detail": "{\"可用\":24,\"待修\":25,\"无配套\":14,\"待接\":1}"
+    },
+    {
+      "id": "2.4 C1 gapsCount=29 且 summary 交集为空",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "2.5 C1 byTargetType 合计=64",
+      "ok": true,
+      "detail": "{\"lab\":7,\"lab-anchor\":15,\"tool\":25,\"resource\":12,\"model\":5}"
+    },
+    {
+      "id": "2.6 C2 entries 含 scopeUnit/schemaField/passLineRule 三类",
+      "ok": true,
+      "detail": "scopeUnit,schemaField,passLineRule"
+    },
+    {
+      "id": "2.7 C2 scope unit = SX-4-4/SX-4-5/WL-3-4",
+      "ok": true,
+      "detail": "SX-4-4,SX-4-5,WL-3-4"
+    },
+    {
+      "id": "2.8 C2 requiredCount=13（含 schema 常量）且业务必填 12、propertyCount=16",
+      "ok": true,
+      "detail": "13/12/16"
+    },
+    {
+      "id": "2.9 C2 objectiveOnlyAllTrue 且交集空",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "2.10 C2 schemaField 行=77（顶层+子字段展开）且每条有 name/type/required",
+      "ok": true,
+      "detail": "77"
+    },
+    {
+      "id": "2.11 C3 entries=6 卡且 unitId 集合对",
+      "ok": true,
+      "detail": "HX-1-2,SW-1-2,SX-4-4,WL-3-4,YW-1-1,YY-0-2"
+    },
+    {
+      "id": "2.12 C3 每张卡 bytes/sha256 与现盘一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "2.13 C3 summary.cardCount=6 且 p209LiveActiveUnitsOnCards=[]",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "2.14 C3 totalBytes=entries 字节和",
+      "ok": true,
+      "detail": "68248!=68248"
+    },
+    {
+      "id": "2.15 C4 targetResolution 去重对=summary.uniqueTargetPairs",
+      "ok": true,
+      "detail": "45/45"
+    },
+    {
+      "id": "2.16 C4 resolved+unresolved=unique 且实算一致",
+      "ok": true,
+      "detail": "{\"r\":41,\"u\":4}"
+    },
+    {
+      "id": "2.17 C4 byTargetType 合计=unique 且=64 条 links 覆盖",
+      "ok": true,
+      "detail": "{\"lab\":6,\"lab-anchor\":15,\"tool\":8,\"resource\":12,\"model\":4}"
+    },
+    {
+      "id": "2.18 C4 p205RefCount 合计=64",
+      "ok": true,
+      "detail": "64"
+    },
+    {
+      "id": "2.19 C4 每条有 targetType/targetId/resolved/evidence 字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "3.1 buildAll 可跑且 problems=0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "3.2 两次构建逐字节一致（确定性）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "3.3 数据输出 7 个",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "id": "3.4 盘上 data/* 与重算逐字节一致（含 build-report）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "3.5 7 个数据输出 generatedAt 固定且一致",
+      "ok": true,
+      "detail": "2027-01-01T10:30:00+08:00,2027-01-01T10:30:00+08:00,2027-01-01T10:30:00+08:00,2027-01-01T10:30:00+08:00,2027-01-01T10:30:00+08:00,2027-01-01T10:30:00+08:00,2027-01-01T10:30:00+08:00"
+    },
+    {
+      "id": "3.6 build-report outputs=8（7 data + report）且 problems=0",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "id": "4.1 索引 schema/version 对",
+      "ok": true,
+      "detail": "p209/interop-ext-index/v3"
+    },
+    {
+      "id": "4.2 byQuestionId=164 题",
+      "ok": true,
+      "detail": "164"
+    },
+    {
+      "id": "4.3 有 unitId 的题=3 且为 SX-06/13/19 且 unit 对",
+      "ok": true,
+      "detail": "GK2026-SX-06,GK2026-SX-13,GK2026-SX-19"
+    },
+    {
+      "id": "4.4 其余 161 题 unitId=null 且 unitSource=null（不伪造）",
+      "ok": true,
+      "detail": "161"
+    },
+    {
+      "id": "4.5 byUnitId 为单位并集（11 节）",
+      "ok": true,
+      "detail": "HX-1-2,SW-1-2,SX-3-2,SX-4-2,SX-4-4,SX-4-5,SX-5-4,WL-3-1,WL-3-4,YW-1-1,YY-0-2"
+    },
+    {
+      "id": "4.6 byUnitId 集合=并集实算",
+      "ok": true,
+      "detail": "HX-1-2,SW-1-2,SX-3-2,SX-4-2,SX-4-4,SX-4-5,SX-5-4,WL-3-1,WL-3-4,YW-1-1,YY-0-2"
+    },
+    {
+      "id": "4.7 notConnectable 含 P-202/P-207 且无回执目录",
+      "ok": true,
+      "detail": "[\"P-202\",\"P-207\"]"
+    },
+    {
+      "id": "4.8 summary：p205=7 / p210=6 / p208=3 / p209Active=3",
+      "ok": true,
+      "detail": "{\"total\":11,\"inP401Sections\":9,\"p205Covered\":7,\"p210Cards\":6,\"p208Scope\":3,\"p209ActiveUnits\":3,\"intersection\":{\"p205_and_p210\":6,\"p205_and_p208\":2,\"p210_and_p208\":2,\"p209Active_and_p205\":[],\"p209Active_and_p210\":[],\"p209Active_and_p208\":[]}}"
+    },
+    {
+      "id": "4.9 交集：p209 active ∩ P-205/P-210/P-208 均为空",
+      "ok": true,
+      "detail": "{\"p205_and_p210\":6,\"p205_and_p208\":2,\"p210_and_p208\":2,\"p209Active_and_p205\":[],\"p209Active_and_p210\":[],\"p209Active_and_p208\":[]}"
+    },
+    {
+      "id": "4.10 summary.questionsWithUnit=3 且其中 inP205/onCards/inScope 均 0",
+      "ok": true,
+      "detail": "{\"w\":3,\"a\":0}"
+    },
+    {
+      "id": "4.11 byTargetId 数=C4 去重对",
+      "ok": true,
+      "detail": "45"
+    },
+    {
+      "id": "4.12 SX-4-2 在 P-401 有节、P-205 未覆盖、p209.liveQuestions 含 SX-06",
+      "ok": true,
+      "detail": "{\"s\":true,\"c\":false}"
+    },
+    {
+      "id": "4.13 P-205 覆盖节的 linkCount 与通道 C1 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "4.14 p205 覆盖 7 节=通道 C1 的 7 节",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "id": "5.1 深链桥 7 节 64 条 clickable=24",
+      "ok": true,
+      "detail": "{\"可用\":24,\"待修\":25,\"待接\":1,\"无配套\":14}"
+    },
+    {
+      "id": "5.2 深链桥状态合计=64 且 gaps=29",
+      "ok": true,
+      "detail": "{\"可用\":24,\"待修\":25,\"待接\":1,\"无配套\":14}"
+    },
+    {
+      "id": "5.3 深链桥 degradeCopy 三键齐 + consumeRules 非空",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "id": "5.4 深链桥 pairingState 计数=7 且 YY-0-2 为 no_pairing",
+      "ok": true,
+      "detail": "{\"has_clickable\":6,\"no_pairing\":1}"
+    },
+    {
+      "id": "5.5 深链桥 links 均带 p300Resolved 布尔",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "5.6 阶段包桥 required=13（业务 12）fields=16",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "id": "5.7 阶段包桥 scopeUnits=3 且 inP401Sections 全真",
+      "ok": true,
+      "detail": "[\"SX-4-4:core\",\"SX-4-5:safe\",\"WL-3-4:core\"]"
+    },
+    {
+      "id": "5.8 阶段包桥 passLine 4 条且 objectiveOnly 全真",
+      "ok": true,
+      "detail": "section,questionType,recitation,wordlist"
+    },
+    {
+      "id": "5.9 阶段包桥 slice/units/nextUnit 三件齐（v0.1 增量）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "5.10 六科桥 6 卡且总字节=通道 C3",
+      "ok": true,
+      "detail": "68248"
+    },
+    {
+      "id": "5.11 六科桥卡哈希现算一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "5.12 六科桥 mentionsP209Count 现算一致",
+      "ok": true,
+      "detail": "6!=6"
+    },
+    {
+      "id": "5.13 六科桥 p205LinkCount 合计=52（6 卡）+ WL-3-1 12 条 = P-205 64 条",
+      "ok": true,
+      "detail": "52+12 vs 64"
+    },
+    {
+      "id": "5.14 工具实验桥 targets=unique 且 resolved/unresolved 合计对",
+      "ok": true,
+      "detail": "45"
+    },
+    {
+      "id": "5.15 工具实验桥 resolved=true 均有 evidence",
+      "ok": true,
+      "detail": "41"
+    },
+    {
+      "id": "5.16 工具实验桥 targets 与索引 byTargetId 一一对应",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "5.17 提案合并：总数=通道合计 且 id 唯一",
+      "ok": true,
+      "detail": "25/25"
+    },
+    {
+      "id": "5.18 提案 byTo 合计=总数 且每条有 from/to/title/ask",
+      "ok": true,
+      "detail": "{\"P-401\":3,\"P-205\":3,\"P-210\":3,\"P-301\":2,\"P-200\":3,\"P-402\":1,\"P-208\":3,\"P-204\":1,\"P-201\":1,\"P-211…P-216\":1,\"P-300\":1,\"P-402/P-401\":1,\"P-318/P-312\":1,\"P-302\":1}"
+    },
+    {
+      "id": "6.1 resolveUnit(SX-4-4) ok 且有深链",
+      "ok": true,
+      "detail": "{\"hasDeepLinks\":true,\"deepLinkClickable\":2,\"hasCard\":true,\"inStagePack\":true,\"hasP209LiveQuestions\":false}"
+    },
+    {
+      "id": "6.2 resolveUnit(SX-4-2) ok 且 p205 未覆盖、liveQuestions 含 SX-06",
+      "ok": true,
+      "detail": "{\"covered\":false,\"linkCount\":0,\"clickable\":0,\"pairingState\":\"not-covered\",\"byStatus\":{},\"byTargetType\":{},\"gapCount\":0}"
+    },
+    {
+      "id": "6.3 resolveUnit(SX-1-1) → E_UNKNOWN_UNIT（节存在但无桥）",
+      "ok": true,
+      "detail": "{\"ok\":false,\"code\":\"E_UNKNOWN_UNIT\",\"message\":\"unitId 不在 v3 索引（11 节）中：既不在 P-205 覆盖、P-210 卡、P-208 scope，也无 P-209 live active 题\",\"got\":\"SX-1-1\"}"
+    },
+    {
+      "id": "6.4 resolveUnit(\"bad\") → E_SHAPE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "6.5 resolveUnit(123) → E_SHAPE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "6.6 resolveUnit(undefined) → E_SHAPE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "6.7 resolveUnit(\"sx-4-4\") 小写 → E_SHAPE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.1 lookup stats exit0 且含 summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.2 lookup unit SX-4-4 exit0 且 p210.hasCard=true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.3 lookup question GK2026-SX-06 exit0 且 unitId=SX-4-2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.4 lookup question GK2026-SX-01 exit0 且 unitId=null",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.5 lookup deeplink WL-3-4 exit0 且 links=10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.6 lookup deeplink SX-4-2 exit2（未覆盖）",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "id": "8.7 lookup stage exit0 且含 scopeUnits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.8 lookup card SX-4-4 exit0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.9 lookup target <首个 pair> exit0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.10 lookup target 未知 → exit2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "id": "8.11 lookup proposals --to P-205 exit0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.12 lookup contract exit0 且 interfaces=4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.13 lookup channels exit0 且 4 通道",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.14 lookup notconnectable exit0 且 2 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.15 lookup unit 无效 → exit2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "id": "8.16 lookup 未知命令 → exit64",
+      "ok": true,
+      "detail": "64"
+    },
+    {
+      "id": "8.17 unit-resolver CLI SX-4-4 exit0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "8.18 unit-resolver CLI SX-1-1 exit2",
+      "ok": true,
+      "detail": "2 E_UNKNOWN_UNIT: unitId 不在 v3 索引（11 节）中：既不在 P-205 覆盖、P-210 卡、P-208 scope，也无 P-209 live active 题\n"
+    },
+    {
+      "id": "8.19 unit-resolver CLI xyz exit3",
+      "ok": true,
+      "detail": "3 E_SHAPE: unitId 必须是形如 SX-4-4 的学习节 id（两字母科目-数字-数字）\n"
+    }
+  ]
+}

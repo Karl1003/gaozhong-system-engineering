@@ -1,0 +1,4038 @@
+{
+  "schema": "p209/interop-ext-index/v3",
+  "version": "3.0.0",
+  "packageId": "p209-interop-v3",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道）",
+  "joinKey": "unitId（学习节 id，与 P-401 types.sections 同命名空间）",
+  "inputs": {
+    "v1Index": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+    },
+    "v2Index": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "bytes": 457803,
+      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+    },
+    "v2ExamBridge": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "bytes": 776040,
+      "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+    },
+    "p401Sections": {
+      "path": "学业工作台/content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+    },
+    "p205Map": {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "bytes": 88680,
+      "sha256": "a12edbd44d692feb36c17411d54129d51fa1929a9267314f53f03cb4ba386297"
+    },
+    "p205Links": {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "bytes": 67715,
+      "sha256": "57c6c8a88044cfc2d843c9e88cffe325f054bee0ff47d6ac4331bef08221e925"
+    },
+    "p208Schema": {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+      "bytes": 6579,
+      "sha256": "fdd38317f0dbcf6a17a3ce1e4e9b84f1c009de84f595e0c80717b81984a11b9b"
+    },
+    "p208Example": {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+      "bytes": 3721,
+      "sha256": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf"
+    },
+    "p210Cards": [
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+        "bytes": 14924,
+        "sha256": "fe17e7892a491f2fbd2e7ea401456b60cb87bbb6d9e372ffcad977eddb476e24"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+        "bytes": 13623,
+        "sha256": "d44edc567732d021dfaed43c68c615fe3a8381038a81b7f4123f1b0c94f12941"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+        "bytes": 9613,
+        "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+        "bytes": 12044,
+        "sha256": "678ed5f85fb61487ee2ace58735e625b24dc9e18d1d49e8f7a53299dfc4984cd"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+        "bytes": 9109,
+        "sha256": "39d33b32db03f92033939024b72d2f2897262f9620c6a704117f4e5ca72cdea9"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+        "bytes": 8935,
+        "sha256": "90687b857fab61d53dba3c87519f2ea93d149572d4c995aa637c2f116603fecd"
+      }
+    ]
+  },
+  "consumption": {
+    "lookupKeys": [
+      "unitId（主键：byUnitId / 深链桥 / 六科卡桥 / 阶段包 scope）",
+      "questionId（byQuestionId：164 题 → unitId 或 null）",
+      "targetType:targetId（byTargetId：P-205 深链 → P-300 解析）"
+    ],
+    "rules": [
+      "R1 题→学习节只认 P-401 live active 的 secId（现 3 题）；其余 161 题 unitId=null，不臆造、不拿候选取代",
+      "R2 深链可用性只认 P-205 links v1.1 的 clickable===true（status=可用）；待修/待接按 degradeCopy 降级、无配套不显示入口",
+      "R3 阶段包 scope 与 passLine 属 P-208；六科卡属 P-210；links 属 P-205；target 解析属 P-300 证据；P-209 只读不写",
+      "R4 交集 0 是事实不是缺陷：P-209 现有 active 3 题所在学习节（SX-4-2/SX-5-4/SX-3-2）不在 P-205 覆盖 7 节、不在 P-210 六科卡 6 节、不在 P-208 v0.1 示例 scope；需 P-401/P-205/P-210 配合后才非空",
+      "R5 候选关系（candidate-not-official）的 secId 多数非真实节 id（如 SX-EX-B01），不入 byUnitId",
+      "R6 正文（深链证据、运行卡正文、阶段包全文）只在原项目文件；本包只放指针与索引"
+    ]
+  },
+  "summary": {
+    "questions": 164,
+    "questionsWithUnit": 3,
+    "questionsWithUnitInP205Covered": 0,
+    "questionsWithUnitOnP210Cards": 0,
+    "questionsWithUnitInP208Scope": 0,
+    "units": {
+      "total": 11,
+      "inP401Sections": 9,
+      "p205Covered": 7,
+      "p210Cards": 6,
+      "p208Scope": 3,
+      "p209ActiveUnits": 3,
+      "intersection": {
+        "p205_and_p210": 6,
+        "p205_and_p208": 2,
+        "p210_and_p208": 2,
+        "p209Active_and_p205": [],
+        "p209Active_and_p210": [],
+        "p209Active_and_p208": []
+      }
+    },
+    "p205": {
+      "unitCount": 7,
+      "linkCount": 64,
+      "byStatus": {
+        "可用": 24,
+        "待修": 25,
+        "待接": 1,
+        "无配套": 14
+      },
+      "byTargetType": {
+        "lab": 7,
+        "lab-anchor": 15,
+        "model": 5,
+        "resource": 12,
+        "tool": 25
+      },
+      "clickableCount": 24,
+      "gapCount": 29,
+      "gapsAttachedToUnits": 29,
+      "pairingStateByUnit": {
+        "has_clickable": 6,
+        "no_pairing": 1
+      },
+      "coveredUnits": [
+        "HX-1-2",
+        "SW-1-2",
+        "SX-4-4",
+        "WL-3-1",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2"
+      ]
+    },
+    "p208": {
+      "schemaId": "workbench/stage-pack/v0.1",
+      "requiredCount": 13,
+      "propertyCount": 16,
+      "fieldRows": 16,
+      "scopeUnitCount": 3,
+      "scopeCore": [
+        "SX-4-4",
+        "WL-3-4"
+      ],
+      "scopeSafe": [
+        "SX-4-5"
+      ],
+      "scopeUnitsInP401Sections": 3,
+      "passLineKeys": [
+        "section",
+        "questionType",
+        "recitation",
+        "wordlist"
+      ],
+      "objectiveOnlyAllTrue": true,
+      "weekPlanWeeks": 1
+    },
+    "p210": {
+      "cardCount": 6,
+      "units": [
+        "HX-1-2",
+        "SW-1-2",
+        "SX-4-4",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "bySubject": {
+        "化学": 1,
+        "生物": 1,
+        "数学": 1,
+        "物理": 1,
+        "语文": 1,
+        "英语": 1
+      },
+      "totalBytes": 68248,
+      "totalLines": 698,
+      "cardsWithLinksSection": 6,
+      "mentionsP209Count": 6,
+      "cardsInP205Covered": 6,
+      "cardsInP401Sections": 4,
+      "p209LiveActiveUnitsOnCards": []
+    },
+    "targets": {
+      "linksTotal": 64,
+      "uniqueTargetPairs": 45,
+      "resolvedTotal": 41,
+      "unresolvedTotal": 4,
+      "byTargetType": {
+        "lab": 6,
+        "lab-anchor": 15,
+        "tool": 8,
+        "resource": 12,
+        "model": 4
+      },
+      "resolvedByType": {
+        "lab": {
+          "resolved": 5,
+          "total": 6
+        },
+        "lab-anchor": {
+          "resolved": 15,
+          "total": 15
+        },
+        "tool": {
+          "resolved": 7,
+          "total": 8
+        },
+        "resource": {
+          "resolved": 11,
+          "total": 12
+        },
+        "model": {
+          "resolved": 3,
+          "total": 4
+        }
+      },
+      "catalogRows": 41
+    },
+    "channels": [
+      "p205-deeplink",
+      "p208-stage",
+      "p210-six-subject",
+      "p300-tools-labs"
+    ]
+  },
+  "notConnectable": [
+    {
+      "projectId": "P-202",
+      "name": "学习节与跟课学",
+      "statusFromState": "待启动（init）",
+      "hasReceiptDir": false,
+      "reason": "回执/P-202 目录不存在、状态为 init 待启动、无任何产出文件可读 → 暂无可消费接口；待 P-202 开窗产出后再设通道"
+    },
+    {
+      "projectId": "P-207",
+      "name": "知识卡与书→单元→节导航",
+      "statusFromState": "待命（init）",
+      "hasReceiptDir": false,
+      "reason": "回执/P-207 目录不存在、状态待命未开窗、无任何产出文件可读 → 暂无可消费接口；P-209 知识卡指针已在 v1 学习吸收层"
+    }
+  ],
+  "byUnitId": {
+    "HX-1-2": {
+      "unitId": "HX-1-2",
+      "subject": "HX",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "第二节 离子反应",
+        "typeCount": 3
+      },
+      "p205": {
+        "covered": true,
+        "linkCount": 16,
+        "clickable": 9,
+        "pairingState": "has_clickable",
+        "byStatus": {
+          "可用": 9,
+          "待修": 6,
+          "无配套": 1
+        },
+        "byTargetType": {
+          "lab": 2,
+          "lab-anchor": 5,
+          "model": 1,
+          "resource": 2,
+          "tool": 6
+        },
+        "gapCount": 5
+      },
+      "p210": {
+        "hasCard": true,
+        "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+        "title": "学习节运行卡 v1.0 · 化学 HX-1-2「第二节 离子反应」",
+        "bytes": 14924
+      },
+      "p208": {
+        "inScope": false,
+        "tiers": [],
+        "stageIds": []
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [
+        {
+          "targetType": "lab",
+          "targetId": "HX-LAB-1.2",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab",
+          "targetId": "HX-LAB-1.3",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "化学演示.html#chem-exam@hxion",
+          "params": {
+            "hash": "#chem-exam@hxion"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#HX-LAB-1.2",
+          "params": {
+            "hash": "#HX-LAB-1.2"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#HX-LAB-1.3",
+          "params": {
+            "hash": "#HX-LAB-1.3"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-HX-LAB-1.2",
+          "params": {
+            "hash": "#exp-HX-LAB-1.2"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-HX-LAB-1.3",
+          "params": {
+            "hash": "#exp-HX-LAB-1.3"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "nacl",
+          "params": {
+            "hash": "#nacl"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-chem",
+          "params": {
+            "hash": "#chem-exam@hxion"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-HX-LAB-1.2"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-HX-LAB-1.3"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-model",
+          "params": {
+            "hash": "#nacl"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "chemistry",
+            "preset": "ionic"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "22",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "84",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "availability": {
+        "hasDeepLinks": true,
+        "deepLinkClickable": 9,
+        "hasCard": true,
+        "inStagePack": false,
+        "hasP209LiveQuestions": false
+      }
+    },
+    "SW-1-2": {
+      "unitId": "SW-1-2",
+      "subject": "SW",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "第2节 细胞的多样性和统一性",
+        "typeCount": 3
+      },
+      "p205": {
+        "covered": true,
+        "linkCount": 13,
+        "clickable": 6,
+        "pairingState": "has_clickable",
+        "byStatus": {
+          "可用": 6,
+          "待修": 5,
+          "无配套": 2
+        },
+        "byTargetType": {
+          "lab": 1,
+          "lab-anchor": 3,
+          "model": 2,
+          "resource": 2,
+          "tool": 5
+        },
+        "gapCount": 5
+      },
+      "p210": {
+        "hasCard": true,
+        "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+        "title": "学习节运行卡 v1.0 · 生物 SW-1-2「第2节 细胞的多样性和统一性」",
+        "bytes": 13623
+      },
+      "p208": {
+        "inScope": false,
+        "tiers": [],
+        "stageIds": []
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [
+        {
+          "targetType": "lab",
+          "targetId": "SW-01",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "生物演示.html#microscope",
+          "params": {
+            "hash": "#microscope"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#SW-01",
+          "params": {
+            "hash": "#SW-01"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-SW-01",
+          "params": {
+            "hash": "#exp-SW-01"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "compare-cell",
+          "params": {
+            "hash": "#compare-cell"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "model",
+          "targetId": "prokcell",
+          "params": {
+            "hash": "#prokcell"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-bio",
+          "params": {
+            "hash": "#microscope"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-SW-01"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-model",
+          "params": {
+            "hash": "#compare-cell"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "27",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "95",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "availability": {
+        "hasDeepLinks": true,
+        "deepLinkClickable": 6,
+        "hasCard": true,
+        "inStagePack": false,
+        "hasP209LiveQuestions": false
+      }
+    },
+    "SX-3-2": {
+      "unitId": "SX-3-2",
+      "subject": "SX",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "3.2 函数的基本性质",
+        "typeCount": 3
+      },
+      "p205": {
+        "covered": false,
+        "linkCount": 0,
+        "clickable": 0,
+        "pairingState": "not-covered",
+        "byStatus": {},
+        "byTargetType": {},
+        "gapCount": 0
+      },
+      "p210": {
+        "hasCard": false,
+        "cardPath": null,
+        "title": null,
+        "bytes": null
+      },
+      "p208": {
+        "inScope": false,
+        "tiers": [],
+        "stageIds": []
+      },
+      "p209": {
+        "liveQuestions": [
+          "GK2026-SX-19"
+        ],
+        "liveQuestionCount": 1
+      },
+      "deepLinkTargets": [],
+      "availability": {
+        "hasDeepLinks": false,
+        "deepLinkClickable": 0,
+        "hasCard": false,
+        "inStagePack": false,
+        "hasP209LiveQuestions": true
+      }
+    },
+    "SX-4-2": {
+      "unitId": "SX-4-2",
+      "subject": "SX",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "4.2 指数函数",
+        "typeCount": 4
+      },
+      "p205": {
+        "covered": false,
+        "linkCount": 0,
+        "clickable": 0,
+        "pairingState": "not-covered",
+        "byStatus": {},
+        "byTargetType": {},
+        "gapCount": 0
+      },
+      "p210": {
+        "hasCard": false,
+        "cardPath": null,
+        "title": null,
+        "bytes": null
+      },
+      "p208": {
+        "inScope": false,
+        "tiers": [],
+        "stageIds": []
+      },
+      "p209": {
+        "liveQuestions": [
+          "GK2026-SX-06"
+        ],
+        "liveQuestionCount": 1
+      },
+      "deepLinkTargets": [],
+      "availability": {
+        "hasDeepLinks": false,
+        "deepLinkClickable": 0,
+        "hasCard": false,
+        "inStagePack": false,
+        "hasP209LiveQuestions": true
+      }
+    },
+    "SX-4-4": {
+      "unitId": "SX-4-4",
+      "subject": "SX",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "4.4 对数函数",
+        "typeCount": 5
+      },
+      "p205": {
+        "covered": true,
+        "linkCount": 5,
+        "clickable": 2,
+        "pairingState": "has_clickable",
+        "byStatus": {
+          "可用": 2,
+          "待修": 2,
+          "待接": 1
+        },
+        "byTargetType": {
+          "lab-anchor": 1,
+          "resource": 2,
+          "tool": 2
+        },
+        "gapCount": 3
+      },
+      "p210": {
+        "hasCard": true,
+        "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+        "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+        "bytes": 9613
+      },
+      "p208": {
+        "inScope": true,
+        "tiers": [
+          {
+            "stageId": "g1-final-2027",
+            "tier": "core"
+          }
+        ],
+        "stageIds": [
+          "g1-final-2027"
+        ]
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "math",
+            "preset": "log"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "formula",
+          "params": {
+            "q": "对数函数"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "数学演示.html#explog",
+          "params": {
+            "hash": "#explog"
+          },
+          "status": "待接",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "51",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "199",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "availability": {
+        "hasDeepLinks": true,
+        "deepLinkClickable": 2,
+        "hasCard": true,
+        "inStagePack": true,
+        "hasP209LiveQuestions": false
+      }
+    },
+    "SX-4-5": {
+      "unitId": "SX-4-5",
+      "subject": "SX",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "4.5 函数的应用（二）",
+        "typeCount": 3
+      },
+      "p205": {
+        "covered": false,
+        "linkCount": 0,
+        "clickable": 0,
+        "pairingState": "not-covered",
+        "byStatus": {},
+        "byTargetType": {},
+        "gapCount": 0
+      },
+      "p210": {
+        "hasCard": false,
+        "cardPath": null,
+        "title": null,
+        "bytes": null
+      },
+      "p208": {
+        "inScope": true,
+        "tiers": [
+          {
+            "stageId": "g1-final-2027",
+            "tier": "safe"
+          }
+        ],
+        "stageIds": [
+          "g1-final-2027"
+        ]
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [],
+      "availability": {
+        "hasDeepLinks": false,
+        "deepLinkClickable": 0,
+        "hasCard": false,
+        "inStagePack": true,
+        "hasP209LiveQuestions": false
+      }
+    },
+    "SX-5-4": {
+      "unitId": "SX-5-4",
+      "subject": "SX",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "5.4 三角函数的图象与性质",
+        "typeCount": 3
+      },
+      "p205": {
+        "covered": false,
+        "linkCount": 0,
+        "clickable": 0,
+        "pairingState": "not-covered",
+        "byStatus": {},
+        "byTargetType": {},
+        "gapCount": 0
+      },
+      "p210": {
+        "hasCard": false,
+        "cardPath": null,
+        "title": null,
+        "bytes": null
+      },
+      "p208": {
+        "inScope": false,
+        "tiers": [],
+        "stageIds": []
+      },
+      "p209": {
+        "liveQuestions": [
+          "GK2026-SX-13"
+        ],
+        "liveQuestionCount": 1
+      },
+      "deepLinkTargets": [],
+      "availability": {
+        "hasDeepLinks": false,
+        "deepLinkClickable": 0,
+        "hasCard": false,
+        "inStagePack": false,
+        "hasP209LiveQuestions": true
+      }
+    },
+    "WL-3-1": {
+      "unitId": "WL-3-1",
+      "subject": "WL",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "1 重力与弹力",
+        "typeCount": 3
+      },
+      "p205": {
+        "covered": true,
+        "linkCount": 12,
+        "clickable": 3,
+        "pairingState": "has_clickable",
+        "byStatus": {
+          "可用": 3,
+          "待修": 8,
+          "无配套": 1
+        },
+        "byTargetType": {
+          "lab": 1,
+          "lab-anchor": 3,
+          "resource": 3,
+          "tool": 5
+        },
+        "gapCount": 8
+      },
+      "p210": {
+        "hasCard": false,
+        "cardPath": null,
+        "title": null,
+        "bytes": null
+      },
+      "p208": {
+        "inScope": false,
+        "tiers": [],
+        "stageIds": []
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [
+        {
+          "targetType": "lab",
+          "targetId": "WL-04",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "物理演示.html#spring",
+          "params": {
+            "hash": "#spring"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#WL-04",
+          "params": {
+            "hash": "#WL-04"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-WL-04",
+          "params": {
+            "hash": "#exp-WL-04"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-phy",
+          "params": {
+            "hash": "#spring"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-WL-04"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": "graph",
+          "params": {
+            "view": "physics",
+            "preset": "fx"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "formula",
+          "params": {
+            "q": "重力"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "19",
+          "params": {},
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "66",
+          "params": {},
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "resource",
+          "targetId": "67",
+          "params": {},
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        }
+      ],
+      "availability": {
+        "hasDeepLinks": true,
+        "deepLinkClickable": 3,
+        "hasCard": false,
+        "inStagePack": false,
+        "hasP209LiveQuestions": false
+      }
+    },
+    "WL-3-4": {
+      "unitId": "WL-3-4",
+      "subject": "WL",
+      "section": {
+        "existsInP401Sections": true,
+        "title": "4 力的合成和分解",
+        "typeCount": 3
+      },
+      "p205": {
+        "covered": true,
+        "linkCount": 10,
+        "clickable": 3,
+        "pairingState": "has_clickable",
+        "byStatus": {
+          "可用": 3,
+          "待修": 4,
+          "无配套": 3
+        },
+        "byTargetType": {
+          "lab": 1,
+          "lab-anchor": 3,
+          "resource": 1,
+          "tool": 5
+        },
+        "gapCount": 6
+      },
+      "p210": {
+        "hasCard": true,
+        "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+        "title": "学习节运行卡 v1.0 · 物理 WL-3-4「4 力的合成和分解」",
+        "bytes": 12044
+      },
+      "p208": {
+        "inScope": true,
+        "tiers": [
+          {
+            "stageId": "g1-final-2027",
+            "tier": "core"
+          }
+        ],
+        "stageIds": [
+          "g1-final-2027"
+        ]
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [
+        {
+          "targetType": "lab",
+          "targetId": "WL-06",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "物理演示.html#equilibrium",
+          "params": {
+            "hash": "#equilibrium"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "分步演示.html#WL-06",
+          "params": {
+            "hash": "#WL-06"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "lab-anchor",
+          "targetId": "实验目录.html#exp-WL-06",
+          "params": {
+            "hash": "#exp-WL-06"
+          },
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-phy",
+          "params": {
+            "hash": "#equilibrium"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": "lab-catalog",
+          "params": {
+            "hash": "#exp-WL-06"
+          },
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "71",
+          "params": {},
+          "status": "待修",
+          "clickable": false,
+          "p300Resolved": true
+        }
+      ],
+      "availability": {
+        "hasDeepLinks": true,
+        "deepLinkClickable": 3,
+        "hasCard": true,
+        "inStagePack": true,
+        "hasP209LiveQuestions": false
+      }
+    },
+    "YW-1-1": {
+      "unitId": "YW-1-1",
+      "subject": "语文",
+      "section": {
+        "existsInP401Sections": false,
+        "title": null,
+        "typeCount": null
+      },
+      "p205": {
+        "covered": true,
+        "linkCount": 4,
+        "clickable": 1,
+        "pairingState": "has_clickable",
+        "byStatus": {
+          "可用": 1,
+          "无配套": 3
+        },
+        "byTargetType": {
+          "lab": 1,
+          "model": 1,
+          "resource": 1,
+          "tool": 1
+        },
+        "gapCount": 1
+      },
+      "p210": {
+        "hasCard": true,
+        "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+        "title": "学习节运行卡 v1.0 · 语文 YW-1-1「沁园春·长沙」",
+        "bytes": 9109
+      },
+      "p208": {
+        "inScope": false,
+        "tiers": [],
+        "stageIds": []
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [
+        {
+          "targetType": "lab",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "model",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": "1",
+          "params": {},
+          "status": "可用",
+          "clickable": true,
+          "p300Resolved": true
+        }
+      ],
+      "availability": {
+        "hasDeepLinks": true,
+        "deepLinkClickable": 1,
+        "hasCard": true,
+        "inStagePack": false,
+        "hasP209LiveQuestions": false
+      }
+    },
+    "YY-0-2": {
+      "unitId": "YY-0-2",
+      "subject": "英语",
+      "section": {
+        "existsInP401Sections": false,
+        "title": null,
+        "typeCount": null
+      },
+      "p205": {
+        "covered": true,
+        "linkCount": 4,
+        "clickable": 0,
+        "pairingState": "no_pairing",
+        "byStatus": {
+          "无配套": 4
+        },
+        "byTargetType": {
+          "lab": 1,
+          "model": 1,
+          "resource": 1,
+          "tool": 1
+        },
+        "gapCount": 1
+      },
+      "p210": {
+        "hasCard": true,
+        "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+        "title": "学习节运行卡 v1.0 · 英语 YY-0-2「Reading and Thinking」",
+        "bytes": 8935
+      },
+      "p208": {
+        "inScope": false,
+        "tiers": [],
+        "stageIds": []
+      },
+      "p209": {
+        "liveQuestions": [],
+        "liveQuestionCount": 0
+      },
+      "deepLinkTargets": [
+        {
+          "targetType": "lab",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "model",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "tool",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        },
+        {
+          "targetType": "resource",
+          "targetId": null,
+          "params": {},
+          "status": "无配套",
+          "clickable": false,
+          "p300Resolved": false
+        }
+      ],
+      "availability": {
+        "hasDeepLinks": true,
+        "deepLinkClickable": 0,
+        "hasCard": true,
+        "inStagePack": false,
+        "hasP209LiveQuestions": false
+      }
+    }
+  },
+  "byQuestionId": {
+    "GK2026-SX-01": {
+      "questionId": "GK2026-SX-01",
+      "subjectCode": "SX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-02": {
+      "questionId": "GK2026-SX-02",
+      "subjectCode": "SX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-03": {
+      "questionId": "GK2026-SX-03",
+      "subjectCode": "SX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-04": {
+      "questionId": "GK2026-SX-04",
+      "subjectCode": "SX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-05": {
+      "questionId": "GK2026-SX-05",
+      "subjectCode": "SX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-06": {
+      "questionId": "GK2026-SX-06",
+      "subjectCode": "SX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": "SX-4-2",
+      "unitSource": "p401-live-active",
+      "unitInP401Sections": true,
+      "unitInP205Covered": false,
+      "unitHasP210Card": false,
+      "unitInP208Scope": false,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-07": {
+      "questionId": "GK2026-SX-07",
+      "subjectCode": "SX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-08": {
+      "questionId": "GK2026-SX-08",
+      "subjectCode": "SX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-09": {
+      "questionId": "GK2026-SX-09",
+      "subjectCode": "SX",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-10": {
+      "questionId": "GK2026-SX-10",
+      "subjectCode": "SX",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-11": {
+      "questionId": "GK2026-SX-11",
+      "subjectCode": "SX",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-12": {
+      "questionId": "GK2026-SX-12",
+      "subjectCode": "SX",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-13": {
+      "questionId": "GK2026-SX-13",
+      "subjectCode": "SX",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": "SX-5-4",
+      "unitSource": "p401-live-active",
+      "unitInP401Sections": true,
+      "unitInP205Covered": false,
+      "unitHasP210Card": false,
+      "unitInP208Scope": false,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-14": {
+      "questionId": "GK2026-SX-14",
+      "subjectCode": "SX",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-15": {
+      "questionId": "GK2026-SX-15",
+      "subjectCode": "SX",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-16": {
+      "questionId": "GK2026-SX-16",
+      "subjectCode": "SX",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-17": {
+      "questionId": "GK2026-SX-17",
+      "subjectCode": "SX",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-18": {
+      "questionId": "GK2026-SX-18",
+      "subjectCode": "SX",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SX-19": {
+      "questionId": "GK2026-SX-19",
+      "subjectCode": "SX",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": "SX-3-2",
+      "unitSource": "p401-live-active",
+      "unitInP401Sections": true,
+      "unitInP205Covered": false,
+      "unitHasP210Card": false,
+      "unitInP208Scope": false,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-01": {
+      "questionId": "GK2026-HX-01",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-02": {
+      "questionId": "GK2026-HX-02",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-03": {
+      "questionId": "GK2026-HX-03",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-04": {
+      "questionId": "GK2026-HX-04",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-05": {
+      "questionId": "GK2026-HX-05",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-06": {
+      "questionId": "GK2026-HX-06",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-07": {
+      "questionId": "GK2026-HX-07",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-08": {
+      "questionId": "GK2026-HX-08",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-09": {
+      "questionId": "GK2026-HX-09",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-10": {
+      "questionId": "GK2026-HX-10",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-11": {
+      "questionId": "GK2026-HX-11",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-12": {
+      "questionId": "GK2026-HX-12",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-13": {
+      "questionId": "GK2026-HX-13",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-14": {
+      "questionId": "GK2026-HX-14",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-15": {
+      "questionId": "GK2026-HX-15",
+      "subjectCode": "HX",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-16": {
+      "questionId": "GK2026-HX-16",
+      "subjectCode": "HX",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-17": {
+      "questionId": "GK2026-HX-17",
+      "subjectCode": "HX",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-18": {
+      "questionId": "GK2026-HX-18",
+      "subjectCode": "HX",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-HX-19": {
+      "questionId": "GK2026-HX-19",
+      "subjectCode": "HX",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-01": {
+      "questionId": "GK2026-SW-01",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-02": {
+      "questionId": "GK2026-SW-02",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-03": {
+      "questionId": "GK2026-SW-03",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-04": {
+      "questionId": "GK2026-SW-04",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-05": {
+      "questionId": "GK2026-SW-05",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-06": {
+      "questionId": "GK2026-SW-06",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-07": {
+      "questionId": "GK2026-SW-07",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-08": {
+      "questionId": "GK2026-SW-08",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-09": {
+      "questionId": "GK2026-SW-09",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-10": {
+      "questionId": "GK2026-SW-10",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-11": {
+      "questionId": "GK2026-SW-11",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-12": {
+      "questionId": "GK2026-SW-12",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-13": {
+      "questionId": "GK2026-SW-13",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-14": {
+      "questionId": "GK2026-SW-14",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-15": {
+      "questionId": "GK2026-SW-15",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-16": {
+      "questionId": "GK2026-SW-16",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-17": {
+      "questionId": "GK2026-SW-17",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-18": {
+      "questionId": "GK2026-SW-18",
+      "subjectCode": "SW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-19": {
+      "questionId": "GK2026-SW-19",
+      "subjectCode": "SW",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-20": {
+      "questionId": "GK2026-SW-20",
+      "subjectCode": "SW",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-21": {
+      "questionId": "GK2026-SW-21",
+      "subjectCode": "SW",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-SW-22": {
+      "questionId": "GK2026-SW-22",
+      "subjectCode": "SW",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-01": {
+      "questionId": "GK2026-YY-01",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-02": {
+      "questionId": "GK2026-YY-02",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-03": {
+      "questionId": "GK2026-YY-03",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-04": {
+      "questionId": "GK2026-YY-04",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-05": {
+      "questionId": "GK2026-YY-05",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-06": {
+      "questionId": "GK2026-YY-06",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-07": {
+      "questionId": "GK2026-YY-07",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-08": {
+      "questionId": "GK2026-YY-08",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-09": {
+      "questionId": "GK2026-YY-09",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-10": {
+      "questionId": "GK2026-YY-10",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-11": {
+      "questionId": "GK2026-YY-11",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-12": {
+      "questionId": "GK2026-YY-12",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-13": {
+      "questionId": "GK2026-YY-13",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-14": {
+      "questionId": "GK2026-YY-14",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-15": {
+      "questionId": "GK2026-YY-15",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-16": {
+      "questionId": "GK2026-YY-16",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-17": {
+      "questionId": "GK2026-YY-17",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-18": {
+      "questionId": "GK2026-YY-18",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-19": {
+      "questionId": "GK2026-YY-19",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-20": {
+      "questionId": "GK2026-YY-20",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-21": {
+      "questionId": "GK2026-YY-21",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-22": {
+      "questionId": "GK2026-YY-22",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-23": {
+      "questionId": "GK2026-YY-23",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-24": {
+      "questionId": "GK2026-YY-24",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-25": {
+      "questionId": "GK2026-YY-25",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-26": {
+      "questionId": "GK2026-YY-26",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-27": {
+      "questionId": "GK2026-YY-27",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-28": {
+      "questionId": "GK2026-YY-28",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-29": {
+      "questionId": "GK2026-YY-29",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-30": {
+      "questionId": "GK2026-YY-30",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-31": {
+      "questionId": "GK2026-YY-31",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-32": {
+      "questionId": "GK2026-YY-32",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-33": {
+      "questionId": "GK2026-YY-33",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-34": {
+      "questionId": "GK2026-YY-34",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-35": {
+      "questionId": "GK2026-YY-35",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-36": {
+      "questionId": "GK2026-YY-36",
+      "subjectCode": "YY",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-37": {
+      "questionId": "GK2026-YY-37",
+      "subjectCode": "YY",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-38": {
+      "questionId": "GK2026-YY-38",
+      "subjectCode": "YY",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-39": {
+      "questionId": "GK2026-YY-39",
+      "subjectCode": "YY",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-40": {
+      "questionId": "GK2026-YY-40",
+      "subjectCode": "YY",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-41": {
+      "questionId": "GK2026-YY-41",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-42": {
+      "questionId": "GK2026-YY-42",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-43": {
+      "questionId": "GK2026-YY-43",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-44": {
+      "questionId": "GK2026-YY-44",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-45": {
+      "questionId": "GK2026-YY-45",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-46": {
+      "questionId": "GK2026-YY-46",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-47": {
+      "questionId": "GK2026-YY-47",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-48": {
+      "questionId": "GK2026-YY-48",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-49": {
+      "questionId": "GK2026-YY-49",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-50": {
+      "questionId": "GK2026-YY-50",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-51": {
+      "questionId": "GK2026-YY-51",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-52": {
+      "questionId": "GK2026-YY-52",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-53": {
+      "questionId": "GK2026-YY-53",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-54": {
+      "questionId": "GK2026-YY-54",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-55": {
+      "questionId": "GK2026-YY-55",
+      "subjectCode": "YY",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-56": {
+      "questionId": "GK2026-YY-56",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-57": {
+      "questionId": "GK2026-YY-57",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-58": {
+      "questionId": "GK2026-YY-58",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-59": {
+      "questionId": "GK2026-YY-59",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-60": {
+      "questionId": "GK2026-YY-60",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-61": {
+      "questionId": "GK2026-YY-61",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-62": {
+      "questionId": "GK2026-YY-62",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-63": {
+      "questionId": "GK2026-YY-63",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-64": {
+      "questionId": "GK2026-YY-64",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-65": {
+      "questionId": "GK2026-YY-65",
+      "subjectCode": "YY",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-66": {
+      "questionId": "GK2026-YY-66",
+      "subjectCode": "YY",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YY-67": {
+      "questionId": "GK2026-YY-67",
+      "subjectCode": "YY",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-01": {
+      "questionId": "GK2026-YW-01",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-02": {
+      "questionId": "GK2026-YW-02",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-03": {
+      "questionId": "GK2026-YW-03",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-04": {
+      "questionId": "GK2026-YW-04",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-05": {
+      "questionId": "GK2026-YW-05",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-06": {
+      "questionId": "GK2026-YW-06",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-07": {
+      "questionId": "GK2026-YW-07",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-08": {
+      "questionId": "GK2026-YW-08",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-09": {
+      "questionId": "GK2026-YW-09",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-10": {
+      "questionId": "GK2026-YW-10",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-11": {
+      "questionId": "GK2026-YW-11",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-12": {
+      "questionId": "GK2026-YW-12",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-13": {
+      "questionId": "GK2026-YW-13",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-14": {
+      "questionId": "GK2026-YW-14",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-15": {
+      "questionId": "GK2026-YW-15",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-16": {
+      "questionId": "GK2026-YW-16",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-17": {
+      "questionId": "GK2026-YW-17",
+      "subjectCode": "YW",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-18": {
+      "questionId": "GK2026-YW-18",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-19": {
+      "questionId": "GK2026-YW-19",
+      "subjectCode": "YW",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-20": {
+      "questionId": "GK2026-YW-20",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-21": {
+      "questionId": "GK2026-YW-21",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-YW-22": {
+      "questionId": "GK2026-YW-22",
+      "subjectCode": "YW",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-01": {
+      "questionId": "GK2026-WL-01",
+      "subjectCode": "WL",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-02": {
+      "questionId": "GK2026-WL-02",
+      "subjectCode": "WL",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-03": {
+      "questionId": "GK2026-WL-03",
+      "subjectCode": "WL",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-04": {
+      "questionId": "GK2026-WL-04",
+      "subjectCode": "WL",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-05": {
+      "questionId": "GK2026-WL-05",
+      "subjectCode": "WL",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-06": {
+      "questionId": "GK2026-WL-06",
+      "subjectCode": "WL",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-07": {
+      "questionId": "GK2026-WL-07",
+      "subjectCode": "WL",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-08": {
+      "questionId": "GK2026-WL-08",
+      "subjectCode": "WL",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-09": {
+      "questionId": "GK2026-WL-09",
+      "subjectCode": "WL",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-10": {
+      "questionId": "GK2026-WL-10",
+      "subjectCode": "WL",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-11": {
+      "questionId": "GK2026-WL-11",
+      "subjectCode": "WL",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-12": {
+      "questionId": "GK2026-WL-12",
+      "subjectCode": "WL",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-13": {
+      "questionId": "GK2026-WL-13",
+      "subjectCode": "WL",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-14": {
+      "questionId": "GK2026-WL-14",
+      "subjectCode": "WL",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    },
+    "GK2026-WL-15": {
+      "questionId": "GK2026-WL-15",
+      "subjectCode": "WL",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "unitId": null,
+      "unitSource": null,
+      "unitInP401Sections": null,
+      "unitInP205Covered": null,
+      "unitHasP210Card": null,
+      "unitInP208Scope": null,
+      "deepLinkUsable": 0
+    }
+  },
+  "byTargetId": {
+    "lab-anchor:分步演示.html#HX-LAB-1.2": {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#HX-LAB-1.2",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#HX-LAB-1.2",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/应用/data/labs.js#HX-LAB-1.2←zones/lab/分步演示.html#HX-LAB-1.2；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8"
+    },
+    "lab-anchor:分步演示.html#HX-LAB-1.3": {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#HX-LAB-1.3",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#HX-LAB-1.3",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/应用/data/labs.js#HX-LAB-1.3←zones/lab/分步演示.html#HX-LAB-1.3；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8"
+    },
+    "lab-anchor:分步演示.html#SW-01": {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#SW-01",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#SW-01",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/应用/data/labs.js#SW-01←zones/lab/分步演示.html#SW-01；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8"
+    },
+    "lab-anchor:分步演示.html#WL-04": {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#WL-04",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#WL-04",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/应用/data/labs.js#WL-04←zones/lab/分步演示.html#WL-04；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8"
+    },
+    "lab-anchor:分步演示.html#WL-06": {
+      "targetType": "lab-anchor",
+      "targetId": "分步演示.html#WL-06",
+      "resolved": true,
+      "resolvedTo": "分步演示.html#WL-06",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"分步演示.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"WL-06\"].href；学业工作台/应用/data/labs.js#WL-06←zones/lab/分步演示.html#WL-06；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/check-steps-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/分步演示-hash深链/candidate-patch-steps-hash.json#L8"
+    },
+    "lab-anchor:化学演示.html#chem-exam@hxion": {
+      "targetType": "lab-anchor",
+      "targetId": "化学演示.html#chem-exam@hxion",
+      "resolved": true,
+      "resolvedTo": "化学演示.html#chem-exam@hxion",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"化学演示.html\"]（含 #chem-exam@hxion）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"HX-LAB-1.2\"].href；学业工作台/应用/data/labs.js#HX-LAB-1.2←zones/lab/化学演示.html#chem-exam@hxion；HX-LAB-1.3←zones/lab/化学演示.html#chem-exam@hxion；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L207"
+    },
+    "lab-anchor:实验目录.html#exp-HX-LAB-1.2": {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-HX-LAB-1.2",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-HX-LAB-1.2",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"HX-LAB-1.2\"].card；学业工作台/应用/data/labs.js#HX-LAB-1.2←zones/lab/实验目录.html#exp-HX-LAB-1.2；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4"
+    },
+    "lab-anchor:实验目录.html#exp-HX-LAB-1.3": {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-HX-LAB-1.3",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-HX-LAB-1.3",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"HX-LAB-1.3\"].card；学业工作台/应用/data/labs.js#HX-LAB-1.3←zones/lab/实验目录.html#exp-HX-LAB-1.3；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4"
+    },
+    "lab-anchor:实验目录.html#exp-SW-01": {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-SW-01",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-SW-01",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"SW-01\"].card；学业工作台/应用/data/labs.js#SW-01←zones/lab/实验目录.html#exp-SW-01；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4"
+    },
+    "lab-anchor:实验目录.html#exp-WL-04": {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-WL-04",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-WL-04",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"WL-04\"].card；学业工作台/应用/data/labs.js#WL-04←zones/lab/实验目录.html#exp-WL-04；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4"
+    },
+    "lab-anchor:实验目录.html#exp-WL-06": {
+      "targetType": "lab-anchor",
+      "targetId": "实验目录.html#exp-WL-06",
+      "resolved": true,
+      "resolvedTo": "实验目录.html#exp-WL-06",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"实验目录.html\"]（未登记该 hash）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"WL-06\"].card；学业工作台/应用/data/labs.js#WL-06←zones/lab/实验目录.html#exp-WL-06；学业工作台/盘点/项目体系/回执/P-300/交付/实验目录-exp深链-运行态复验.md#L4"
+    },
+    "lab-anchor:数学演示.html#explog": {
+      "targetType": "lab-anchor",
+      "targetId": "数学演示.html#explog",
+      "resolved": true,
+      "resolvedTo": "数学演示.html#explog",
+      "p205RefCount": 1,
+      "units": [
+        "SX-4-4"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"数学演示.html\"]（含 #explog）；学业工作台/盘点/项目体系/回执/P-300/交付/数学演示-hash深链/check-math-hash.mjs#L5；学业工作台/盘点/项目体系/回执/P-300/交付/数学演示-hash深链/candidate-patch-math-hash.json#L4；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L2"
+    },
+    "lab-anchor:物理演示.html#equilibrium": {
+      "targetType": "lab-anchor",
+      "targetId": "物理演示.html#equilibrium",
+      "resolved": true,
+      "resolvedTo": "物理演示.html#equilibrium",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"物理演示.html\"]（含 #equilibrium）；学业工作台/应用/data/labs.js#WL-06←zones/lab/物理演示.html#equilibrium；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L207"
+    },
+    "lab-anchor:物理演示.html#spring": {
+      "targetType": "lab-anchor",
+      "targetId": "物理演示.html#spring",
+      "resolved": true,
+      "resolvedTo": "物理演示.html#spring",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"物理演示.html\"]（含 #spring）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"WL-04\"].href；学业工作台/应用/data/labs.js#WL-04←zones/lab/物理演示.html#spring；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L207"
+    },
+    "lab-anchor:生物演示.html#microscope": {
+      "targetType": "lab-anchor",
+      "targetId": "生物演示.html#microscope",
+      "resolved": true,
+      "resolvedTo": "生物演示.html#microscope",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"生物演示.html\"]（含 #microscope）；学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#rows[id=\"SW-01\"].href；学业工作台/应用/data/labs.js#SW-01←zones/lab/生物演示.html#microscope；SW-06←zones/lab/生物演示.html#microscope；SW-12←zones/lab/生物演示.html#microscope；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L207"
+    },
+    "lab:HX-LAB-1.2": {
+      "targetType": "lab",
+      "targetId": "HX-LAB-1.2",
+      "resolved": true,
+      "resolvedTo": "HX-LAB-1.2《电解质溶液的导电性》",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"HX-LAB-1.2\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"HX-LAB-1.2\"]；学业工作台/content/learning/section-labs.json#links[labId=HX-LAB-1.2→HX-1-2]"
+    },
+    "lab:HX-LAB-1.3": {
+      "targetType": "lab",
+      "targetId": "HX-LAB-1.3",
+      "resolved": true,
+      "resolvedTo": "HX-LAB-1.3《硫酸钠与氯化钡的离子反应》",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"HX-LAB-1.3\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"HX-LAB-1.3\"]；学业工作台/content/learning/section-labs.json#links[labId=HX-LAB-1.3→HX-1-2]"
+    },
+    "lab:SW-01": {
+      "targetType": "lab",
+      "targetId": "SW-01",
+      "resolved": true,
+      "resolvedTo": "SW-01《使用高倍显微镜观察几种细胞》",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"SW-01\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"SW-01\"]；学业工作台/content/learning/section-labs.json#links[labId=SW-01→SW-1-2]"
+    },
+    "lab:WL-04": {
+      "targetType": "lab",
+      "targetId": "WL-04",
+      "resolved": true,
+      "resolvedTo": "WL-04《实验：探究弹簧弹力与形变量的关系》",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"WL-04\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"WL-04\"]；学业工作台/content/learning/section-labs.json#links[labId=WL-04→WL-3-1]"
+    },
+    "lab:WL-06": {
+      "targetType": "lab",
+      "targetId": "WL-06",
+      "resolved": true,
+      "resolvedTo": "WL-06《实验：探究两个互成角度的力的合成规律》",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/实验索引-教材归属/实验索引.html#inline-DATA.rows[id=\"WL-06\"]；学业工作台/应用/data/labs.js#window.WB_LABS.labs/catalog[id=\"WL-06\"]；学业工作台/content/learning/section-labs.json#links[labId=WL-06→WL-3-4]"
+    },
+    "lab:null": {
+      "targetType": "lab",
+      "targetId": null,
+      "resolved": false,
+      "resolvedTo": null,
+      "p205RefCount": 2,
+      "units": [
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[27,31]；学业工作台/content/learning/section-labs.json（仅 46 条 secId→labId 绑定，无该节即无实验配套）"
+    },
+    "model:compare-cell": {
+      "targetType": "model",
+      "targetId": "compare-cell",
+      "resolved": true,
+      "resolvedTo": "模型演示.html#compare-cell",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"模型演示.html\"]（含 #compare-cell）；学业工作台/盘点/项目体系/回执/P-300/20261229-第十一次接力-四首棒与待核核销.md#L26；学业工作台/盘点/项目体系/回执/P-300/20261229-P-318模型演示立项申请.md#L44；学业工作台/应用/data/labs.js#SW-01←zones/lab/模型演示.html#compare-cell；SW-07←zones/lab/模型演示.html#compare-cell"
+    },
+    "model:nacl": {
+      "targetType": "model",
+      "targetId": "nacl",
+      "resolved": true,
+      "resolvedTo": "模型演示.html#nacl",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"模型演示.html\"]（含 #nacl）；学业工作台/盘点/项目体系/回执/P-300/20261229-第十一次接力-四首棒与待核核销.md#L26；学业工作台/盘点/项目体系/回执/P-300/20261229-P-318模型演示立项申请.md#L45；学业工作台/应用/data/labs.js#HX-LAB-1.2←zones/lab/模型演示.html#nacl"
+    },
+    "model:null": {
+      "targetType": "model",
+      "targetId": null,
+      "resolved": false,
+      "resolvedTo": null,
+      "p205RefCount": 2,
+      "units": [
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[28,32]；学业工作台/content/learning/section-labs.json（仅 46 条 secId→labId 绑定，无该节即无实验配套）"
+    },
+    "model:prokcell": {
+      "targetType": "model",
+      "targetId": "prokcell",
+      "resolved": true,
+      "resolvedTo": "模型演示.html#prokcell",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/zones/lab/plugin.json#hashRoutes[\"模型演示.html\"]（含 #prokcell）；学业工作台/盘点/项目体系/回执/P-300/20261229-第十一次接力-四首棒与待核核销.md#L26；学业工作台/盘点/项目体系/回执/P-300/20261229-P-318模型演示立项申请.md#L44"
+    },
+    "resource:1": {
+      "targetType": "resource",
+      "targetId": "1",
+      "resolved": true,
+      "resolvedTo": "#1 沁园春·长沙（站内检索：沁园春 长沙 毛泽东）",
+      "p205RefCount": 1,
+      "units": [
+        "YW-1-1"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"1\"]（platform=国家中小学智慧教育平台, sectionId=YW-1-1, url=https://basic.smartedu.cn/syncClassroom…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:19": {
+      "targetType": "resource",
+      "targetId": "19",
+      "resolved": true,
+      "resolvedTo": "#19 3.1 重力与弹力（站内检索：重力与弹力 人教版）",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"19\"]（platform=国家中小学智慧教育平台, sectionId=WL-2-1, url=https://basic.smartedu.cn/syncClassroom…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:199": {
+      "targetType": "resource",
+      "targetId": "199",
+      "resolved": true,
+      "resolvedTo": "#199 对数函数 · 对数函数参考（定义域、渐近线与单调性）",
+      "p205RefCount": 1,
+      "units": [
+        "SX-4-4"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"199\"]（platform=数学乐（MathsIsFun 中文版）, sectionId=SX-4-4, url=https://www.shuxuele.com/sets/function-logarithm…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:22": {
+      "targetType": "resource",
+      "targetId": "22",
+      "resolved": true,
+      "resolvedTo": "#22 离子反应 · 反应物与生成物（守恒与配平）",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"22\"]（platform=PhET 互动仿真（科罗拉多大学，CC BY 4.0）, sectionId=HX-1-2, url=https://phet.colorado.edu/zh_CN/simulations/reac…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:27": {
+      "targetType": "resource",
+      "targetId": "27",
+      "resolved": true,
+      "resolvedTo": "#27 1.2 细胞的多样性和统一性（站内检索：细胞的多样性和统一性）",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"27\"]（platform=国家中小学智慧教育平台, sectionId=SW-1-2, url=https://basic.smartedu.cn/syncClassroom…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:51": {
+      "targetType": "resource",
+      "targetId": "51",
+      "resolved": true,
+      "resolvedTo": "#51 4.4 对数函数（站内检索：对数函数 指数函数与对数函数）",
+      "p205RefCount": 1,
+      "units": [
+        "SX-4-4"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"51\"]（platform=国家中小学智慧教育平台, sectionId=SX-4-4, url=https://basic.smartedu.cn/syncClassroom…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:66": {
+      "targetType": "resource",
+      "targetId": "66",
+      "resolved": true,
+      "resolvedTo": "#66 重力与弹力 · 胡克定律（弹力与形变量的定量关系）",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"66\"]（platform=PhET 互动仿真（科罗拉多大学，CC BY 4.0）, sectionId=WL-2-1, url=https://phet.colorado.edu/zh_CN/simulations/hook…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:67": {
+      "targetType": "resource",
+      "targetId": "67",
+      "resolved": true,
+      "resolvedTo": "#67 重力与弹力 · 质量和弹簧（弹性势能与能量守恒）",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"67\"]（platform=PhET 互动仿真（科罗拉多大学，CC BY 4.0）, sectionId=WL-2-1, url=https://phet.colorado.edu/zh_CN/simulations/mass…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:71": {
+      "targetType": "resource",
+      "targetId": "71",
+      "resolved": true,
+      "resolvedTo": "#71 力的合成和分解 · 斜面受力图（重力、支持力、摩擦力矢量）",
+      "p205RefCount": 1,
+      "units": [
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"71\"]（platform=GeoGebra, sectionId=WL-2-4, url=https://www.geogebra.org/m/myxfH8tW…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:84": {
+      "targetType": "resource",
+      "targetId": "84",
+      "resolved": true,
+      "resolvedTo": "#84 离子反应 · 糖和盐溶液（电解质电离与导电）",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"84\"]（platform=PhET 互动仿真（科罗拉多大学，CC BY 4.0）, sectionId=HX-1-2, url=https://phet.colorado.edu/zh_CN/simulations/suga…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:95": {
+      "targetType": "resource",
+      "targetId": "95",
+      "resolved": true,
+      "resolvedTo": "#95 细胞的多样性和统一性 · Cell Size and Scale（细胞与分子的尺度对照）",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/应用/data/resources.js#window.WB_RESOURCES[\"95\"]（platform=Learn.Genetics（犹他大学）, sectionId=SW-1-2, url=https://learn.genetics.utah.edu/content/cells/sc…）；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-resource跳转URL形态-v1.md#L8"
+    },
+    "resource:null": {
+      "targetType": "resource",
+      "targetId": null,
+      "resolved": false,
+      "resolvedTo": null,
+      "p205RefCount": 1,
+      "units": [
+        "YY-0-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[34]；学业工作台/content/learning/section-labs.json（仅 46 条 secId→labId 绑定，无该节即无实验配套）"
+    },
+    "tool:formula": {
+      "targetType": "tool",
+      "targetId": "formula",
+      "resolved": true,
+      "resolvedTo": "formula｜公式库",
+      "p205RefCount": 2,
+      "units": [
+        "SX-4-4",
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"formula\"]（status=active, embed=无）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L6；学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/R05-数形公式深链参数/evidence/0020-深链参数运行态.md#L12；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L203"
+    },
+    "tool:graph": {
+      "targetType": "tool",
+      "targetId": "graph",
+      "resolved": true,
+      "resolvedTo": "graph｜图像模型",
+      "p205RefCount": 3,
+      "units": [
+        "HX-1-2",
+        "SX-4-4",
+        "WL-3-1"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"graph\"]（status=reference, embed=无）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L7；学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/R05-数形公式深链参数/evidence/0020-深链参数运行态.md#L12；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#L203"
+    },
+    "tool:lab-bio": {
+      "targetType": "tool",
+      "targetId": "lab-bio",
+      "resolved": true,
+      "resolvedTo": "lab-bio｜生物演示",
+      "p205RefCount": 1,
+      "units": [
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-bio\"]（status=active, embed=zones/lab/生物演示.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L21；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23"
+    },
+    "tool:lab-catalog": {
+      "targetType": "tool",
+      "targetId": "lab-catalog",
+      "resolved": true,
+      "resolvedTo": "lab-catalog｜实验目录",
+      "p205RefCount": 5,
+      "units": [
+        "HX-1-2",
+        "SW-1-2",
+        "WL-3-1",
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-catalog\"]（status=active, embed=zones/lab/实验目录.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L18；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23"
+    },
+    "tool:lab-chem": {
+      "targetType": "tool",
+      "targetId": "lab-chem",
+      "resolved": true,
+      "resolvedTo": "lab-chem｜化学演示",
+      "p205RefCount": 1,
+      "units": [
+        "HX-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-chem\"]（status=active, embed=zones/lab/化学演示.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L20；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23"
+    },
+    "tool:lab-model": {
+      "targetType": "tool",
+      "targetId": "lab-model",
+      "resolved": true,
+      "resolvedTo": "lab-model｜模型演示",
+      "p205RefCount": 2,
+      "units": [
+        "HX-1-2",
+        "SW-1-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-model\"]（status=active, embed=zones/lab/模型演示.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L22；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23"
+    },
+    "tool:lab-phy": {
+      "targetType": "tool",
+      "targetId": "lab-phy",
+      "resolved": true,
+      "resolvedTo": "lab-phy｜物理演示",
+      "p205RefCount": 2,
+      "units": [
+        "WL-3-1",
+        "WL-3-4"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/tools.json#tools[id=\"lab-phy\"]（status=active, embed=zones/lab/物理演示.html）；学业工作台/盘点/项目体系/回执/P-300/交付/巧传成范-工具工作台-v3/21工具-运行态逐项验收表.tsv#L19；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L9；学业工作台/盘点/项目体系/回执/P-300/交付/工具改进/工具回执-openTool对齐P304/README.md#L10；学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#L23"
+    },
+    "tool:null": {
+      "targetType": "tool",
+      "targetId": null,
+      "resolved": false,
+      "resolvedTo": null,
+      "p205RefCount": 9,
+      "units": [
+        "HX-1-2",
+        "SW-1-2",
+        "WL-3-1",
+        "WL-3-4",
+        "YW-1-1",
+        "YY-0-2"
+      ],
+      "evidence": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[6,7,8,21,29,33,48,60,61]；学业工作台/content/learning/section-labs.json（仅 46 条 secId→labId 绑定，无该节即无实验配套）"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "ok": true,
+  "unitId": "WL-3-4",
+  "unit": {
+    "unitId": "WL-3-4",
+    "subject": "WL",
+    "section": {
+      "existsInP401Sections": true,
+      "title": "4 力的合成和分解",
+      "typeCount": 3
+    },
+    "p205": {
+      "covered": true,
+      "linkCount": 10,
+      "clickable": 3,
+      "pairingState": "has_clickable",
+      "byStatus": {
+        "可用": 3,
+        "待修": 4,
+        "无配套": 3
+      },
+      "byTargetType": {
+        "lab": 1,
+        "lab-anchor": 3,
+        "resource": 1,
+        "tool": 5
+      },
+      "gapCount": 6
+    },
+    "p210": {
+      "hasCard": true,
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "title": "学习节运行卡 v1.0 · 物理 WL-3-4「4 力的合成和分解」",
+      "bytes": 12044
+    },
+    "p208": {
+      "inScope": true,
+      "tiers": [
+        {
+          "stageId": "g1-final-2027",
+          "tier": "core"
+        }
+      ],
+      "stageIds": [
+        "g1-final-2027"
+      ]
+    },
+    "p209": {
+      "liveQuestions": [],
+      "liveQuestionCount": 0
+    },
+    "deepLinkTargets": [
+      {
+        "targetType": "lab",
+        "targetId": "WL-06",
+        "params": {},
+        "status": "可用",
+        "clickable": true,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "lab-anchor",
+        "targetId": "物理演示.html#equilibrium",
+        "params": {
+          "hash": "#equilibrium"
+        },
+        "status": "待修",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "lab-anchor",
+        "targetId": "分步演示.html#WL-06",
+        "params": {
+          "hash": "#WL-06"
+        },
+        "status": "可用",
+        "clickable": true,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "lab-anchor",
+        "targetId": "实验目录.html#exp-WL-06",
+        "params": {
+          "hash": "#exp-WL-06"
+        },
+        "status": "可用",
+        "clickable": true,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "tool",
+        "targetId": "lab-phy",
+        "params": {
+          "hash": "#equilibrium"
+        },
+        "status": "待修",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "tool",
+        "targetId": "lab-catalog",
+        "params": {
+          "hash": "#exp-WL-06"
+        },
+        "status": "待修",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "tool",
+        "targetId": null,
+        "params": {},
+        "status": "无配套",
+        "clickable": false,
+        "p300Resolved": false
+      },
+      {
+        "targetType": "tool",
+        "targetId": null,
+        "params": {},
+        "status": "无配套",
+        "clickable": false,
+        "p300Resolved": false
+      },
+      {
+        "targetType": "tool",
+        "targetId": null,
+        "params": {},
+        "status": "无配套",
+        "clickable": false,
+        "p300Resolved": false
+      },
+      {
+        "targetType": "resource",
+        "targetId": "71",
+        "params": {},
+        "status": "待修",
+        "clickable": false,
+        "p300Resolved": true
+      }
+    ],
+    "availability": {
+      "hasDeepLinks": true,
+      "deepLinkClickable": 3,
+      "hasCard": true,
+      "inStagePack": true,
+      "hasP209LiveQuestions": false
+    }
+  },
+  "availability": {
+    "hasDeepLinks": true,
+    "deepLinkClickable": 3,
+    "hasCard": true,
+    "inStagePack": true,
+    "hasP209LiveQuestions": false
+  },
+  "pointers": {
+    "deeplinkBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[\"WL-3-4\"]",
+    "stageBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits",
+    "sixBridge": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[\"WL-3-4\"]",
+    "index": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[\"WL-3-4\"]"
+  }
+}

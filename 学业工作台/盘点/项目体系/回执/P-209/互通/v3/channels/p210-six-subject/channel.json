@@ -1,0 +1,869 @@
+{
+  "schema": "p209/interop-v3/channel-v1",
+  "channel": "p210-six-subject",
+  "title": "P-210 六科学习运行：6 张学习节运行卡 v1.0 只读结构索引（unitId 对齐 P-205 links / P-401 sections / P-209 live 题）",
+  "generatedAt": "2027-01-01T10:30:00+08:00",
+  "status": "ready-for-consumption",
+  "owner": "P-209 应试专项（互通 v3 并行通道 C3）",
+  "v1Baseline": {
+    "数据互通索引": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+    },
+    "学习吸收层": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+    }
+  },
+  "v2Baseline": {
+    "互通扩展索引": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "bytes": 457803,
+      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+    },
+    "考法接口桥": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "bytes": 776040,
+      "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+    }
+  },
+  "sources": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/_通道输出规范-v3.md",
+      "bytes": 6462,
+      "sha256": "5b4b4b93b7a0a3c22b24d77872a1758dc13f6624caf02ede0479f3264c2ff65e",
+      "role": "v3 通道输出规范（字段外形/红线/回报格式）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/口径-互通扩展-v3.md",
+      "bytes": 12769,
+      "sha256": "026de51c51a75b6d78af2acf9edc0679cca440e461f4cd3f4292a52ffe9f2318",
+      "role": "v3 互通扩展口径（C3 边界、unitId 连接键、已知基线）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
+      "bytes": 69616,
+      "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b",
+      "role": "v2 同款通道只读参考形状（Read 前 120 行；脚本对全文件哈希）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/DISPATCH.md",
+      "bytes": 7400,
+      "sha256": "4442d61b43c51235c279464c7028cc9b58422f90776e0349e0e56152b2024182",
+      "role": "P-200 六科 §4 学习节运行卡落卡派工包说明（目标路径表/七步流程/校验口径）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/HANDOFF.md",
+      "bytes": 6382,
+      "sha256": "f8848a573a23d3dbe17a7bf88c00dbca11b20b67beee4e1d0298b6a998919c8c",
+      "role": "派工包交接单（校验实跑记录、卡片指纹、续跑提示）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/target-paths.json",
+      "bytes": 2676,
+      "sha256": "a3ac29d5bf9f051e78fa6098b6edc78b8fc0d4ccb7917258eb11a9cd3ffbbc37",
+      "role": "六科目标路径/项目/workItems 机器可读表（entries 顺序与 projectId 来源）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/check-dispatch-pack.mjs",
+      "bytes": 13989,
+      "sha256": "974274856b5074ffc0fa3606b3264d86bf19328cb56ea70be2f4c407970d6e2f",
+      "role": "派工包只读总检查脚本（9 必需节/links 多重集/状态补丁模拟）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/state-patches/P-211-state-patch.md",
+      "bytes": 3634,
+      "sha256": "beafc33715b6af9e7dc94920f1dfa56aa066327c32fbdd97655081d041e41226",
+      "role": "P-211 状态补丁说明（4 块 replace：nextAction/updatedAt/E01/E04或E05）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/state-patches/P-212-state-patch.md",
+      "bytes": 3484,
+      "sha256": "f2cbef6e1918623da6e442f15db24a45adda3f4140c7bbde62304fb40222c062",
+      "role": "P-212 状态补丁说明（4 块 replace：nextAction/updatedAt/E01/E04或E05）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/state-patches/P-213-state-patch.md",
+      "bytes": 3544,
+      "sha256": "27d5144bc260573c3707973564e08c6db79c52380b24295255fad58de4b4af56",
+      "role": "P-213 状态补丁说明（4 块 replace：nextAction/updatedAt/E01/E04或E05）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/state-patches/P-214-state-patch.md",
+      "bytes": 3520,
+      "sha256": "5c6077f05e91ab9b3f0a83db699d75d8c4b1d3bd41e520122657c116539224cb",
+      "role": "P-214 状态补丁说明（4 块 replace：nextAction/updatedAt/E01/E04或E05）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/state-patches/P-215-state-patch.md",
+      "bytes": 3494,
+      "sha256": "8c73efada2fa4076d429d702ff9be3d14084dd63fd210d2dafceb19cd0e21de1",
+      "role": "P-215 状态补丁说明（4 块 replace：nextAction/updatedAt/E01/E04或E05）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/state-patches/P-216-state-patch.md",
+      "bytes": 3503,
+      "sha256": "fcbb33d6ea5843cbfd0e85c2aaab6bfff3c16bf86e0acf5b197bf2a1aa515706",
+      "role": "P-216 状态补丁说明（4 块 replace：nextAction/updatedAt/E01/E04或E05）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md",
+      "bytes": 10871,
+      "sha256": "f0aa0ccc2a8e836124ad92ab6c93c6cc14e44b753d9411ad80c10ba35b3c965e",
+      "role": "P-210 边界与接口冻结 v1.1（§4 学习节运行卡 v1 schema 与 links 四态）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-210/20261229-P210-六科样板对账表.md",
+      "bytes": 3273,
+      "sha256": "b7685843ec510b612bd5ed6a7b828871f96c2c4b183ecc58a383c9c7907cdbdf",
+      "role": "P-210 六科样板对账表（六节 52 links＝21/17/1/13、九面 52/2、WL-3-1 附注）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-210/20261229-第二波四科学习节样板.md",
+      "bytes": 2137,
+      "sha256": "2e273e4603018cdc95a9de51a1878e5401634bce62a2994a1db102f59bb79058",
+      "role": "第二波语英化生只读样板（四科同一运行路径骨架）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-210/20261228-数理首棒统筹.md",
+      "bytes": 6073,
+      "sha256": "b49a06d96ae02b1054663fc3f0f8e07e936b0ea79dc6ad887b45417e5f7dce03",
+      "role": "2026-12-28 数理首棒统筹回执（P-214 WL-3-4 / P-212 SX-4-4 发棒）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-210/check-p210-reconcile.mjs",
+      "bytes": 3018,
+      "sha256": "469320e8749e8c20ffbfa4ff32ba3b251ac11788685e350cf7118414d0741d7e",
+      "role": "P-210 六科对账只读校验脚本（52 links 与九面 52/2 断言）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-210/check-four-subjects.mjs",
+      "bytes": 1769,
+      "sha256": "2211b3eabf24c88e458ad1e453a85aabeb6ca19a7ce7b35bcf594b99c435861a",
+      "role": "第二波四科只读样板校验脚本（map.js/question-map/section-labs 存在性）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/land-six-subject.mjs",
+      "bytes": 37612,
+      "sha256": "a4ca627cb3135564422d1b924ab3c43cd312f4e467d25b8d9ecc4e2fde5c4bd4",
+      "role": "P-200 侧六科安全落卡工具（默认 --check 只读；--apply 须单科执行，本通道未运行 apply；脚本只读解析）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/HANDOFF.md",
+      "bytes": 10444,
+      "sha256": "2d3be4868cd9a9a7c079da06bacd22a523c181fa7c8d25e312e072453d07b6ca",
+      "role": "p210-landing-gates 交接单（PENDING 0/6、隔离自测 134/134、卡 header 与现场不符声明）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "bytes": 67715,
+      "sha256": "57c6c8a88044cfc2d843c9e88cffe325f054bee0ff47d6ac4331bef08221e925",
+      "role": "P-205 合并版 links 导出 v1.1（7 卡 64 条；p205LinkCount 主数据源）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "bytes": 88680,
+      "sha256": "a12edbd44d692feb36c17411d54129d51fa1929a9267314f53f03cb4ba386297",
+      "role": "P-205 正式 v1.1 映射（links 平铺；与合并版交叉核对 52 条）"
+    },
+    {
+      "path": "学业工作台/content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe",
+      "role": "P-401 题型定义（58 sections；核对 6 个 unitId 是否存在及别名）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "bytes": 776040,
+      "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e",
+      "role": "v2 考法接口桥（p401.readiness 164 条；live active 3 题 secId 唯一来源）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/六科九面样板数据-v0.1.json",
+      "bytes": 46968,
+      "sha256": "b133367fc0cbe8e6c228ecd4cae464a59c1cb6c06ad73af70ceae87cab28066b",
+      "role": "P-209 六科九面样板数据 v0.1（check-p210-reconcile 运行时读取；本通道未解析正文）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d",
+      "role": "v1 数据互通索引（基线哈希核对，未解析正文）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d",
+      "role": "v1 学习吸收层（基线哈希核对，未解析正文）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "bytes": 457803,
+      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2",
+      "role": "v2 互通扩展索引（基线哈希核对，未解析正文）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "bytes": 9109,
+      "sha256": "39d33b32db03f92033939024b72d2f2897262f9620c6a704117f4e5ca72cdea9",
+      "role": "P-210 六科学习节运行卡 v1.0 派工文本（entries 主数据；正文不复制，仅结构索引）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "bytes": 8935,
+      "sha256": "90687b857fab61d53dba3c87519f2ea93d149572d4c995aa637c2f116603fecd",
+      "role": "P-210 六科学习节运行卡 v1.0 派工文本（entries 主数据；正文不复制，仅结构索引）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "bytes": 9613,
+      "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6",
+      "role": "P-210 六科学习节运行卡 v1.0 派工文本（entries 主数据；正文不复制，仅结构索引）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "bytes": 12044,
+      "sha256": "678ed5f85fb61487ee2ace58735e625b24dc9e18d1d49e8f7a53299dfc4984cd",
+      "role": "P-210 六科学习节运行卡 v1.0 派工文本（entries 主数据；正文不复制，仅结构索引）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "bytes": 14924,
+      "sha256": "fe17e7892a491f2fbd2e7ea401456b60cb87bbb6d9e372ffcad977eddb476e24",
+      "role": "P-210 六科学习节运行卡 v1.0 派工文本（entries 主数据；正文不复制，仅结构索引）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "bytes": 13623,
+      "sha256": "d44edc567732d021dfaed43c68c615fe3a8381038a81b7f4123f1b0c94f12941",
+      "role": "P-210 六科学习节运行卡 v1.0 派工文本（entries 主数据；正文不复制，仅结构索引）"
+    }
+  ],
+  "summary": {
+    "cardCount": 6,
+    "units": [
+      "YW-1-1",
+      "YY-0-2",
+      "SX-4-4",
+      "WL-3-4",
+      "HX-1-2",
+      "SW-1-2"
+    ],
+    "bySubject": {
+      "YW": {
+        "projectId": "P-211",
+        "subjectName": "语文",
+        "unitId": "YW-1-1",
+        "bytes": 9109,
+        "sha256Prefix16": "39d33b32db03f920",
+        "lineCount": 109,
+        "p205LinkCount": 4,
+        "linksStatusDist": {
+          "可用": 1,
+          "待修": 0,
+          "待接": 0,
+          "无配套": 3
+        }
+      },
+      "YY": {
+        "projectId": "P-213",
+        "subjectName": "英语",
+        "unitId": "YY-0-2",
+        "bytes": 8935,
+        "sha256Prefix16": "90687b857fab61d5",
+        "lineCount": 109,
+        "p205LinkCount": 4,
+        "linksStatusDist": {
+          "可用": 0,
+          "待修": 0,
+          "待接": 0,
+          "无配套": 4
+        }
+      },
+      "SX": {
+        "projectId": "P-212",
+        "subjectName": "数学",
+        "unitId": "SX-4-4",
+        "bytes": 9613,
+        "sha256Prefix16": "a5fd7ec5bfec5a96",
+        "lineCount": 116,
+        "p205LinkCount": 5,
+        "linksStatusDist": {
+          "可用": 2,
+          "待修": 2,
+          "待接": 1,
+          "无配套": 0
+        }
+      },
+      "WL": {
+        "projectId": "P-214",
+        "subjectName": "物理",
+        "unitId": "WL-3-4",
+        "bytes": 12044,
+        "sha256Prefix16": "678ed5f85fb61487",
+        "lineCount": 117,
+        "p205LinkCount": 10,
+        "linksStatusDist": {
+          "可用": 3,
+          "待修": 4,
+          "待接": 0,
+          "无配套": 3
+        }
+      },
+      "HX": {
+        "projectId": "P-215",
+        "subjectName": "化学",
+        "unitId": "HX-1-2",
+        "bytes": 14924,
+        "sha256Prefix16": "fe17e7892a491f2f",
+        "lineCount": 128,
+        "p205LinkCount": 16,
+        "linksStatusDist": {
+          "可用": 9,
+          "待修": 6,
+          "待接": 0,
+          "无配套": 1
+        }
+      },
+      "SW": {
+        "projectId": "P-216",
+        "subjectName": "生物",
+        "unitId": "SW-1-2",
+        "bytes": 13623,
+        "sha256Prefix16": "d44edc567732d021",
+        "lineCount": 119,
+        "p205LinkCount": 13,
+        "linksStatusDist": {
+          "可用": 6,
+          "待修": 5,
+          "待接": 0,
+          "无配套": 2
+        }
+      }
+    },
+    "totalBytes": 68248,
+    "totalLineCount": 698,
+    "dispatchPackChecks": {
+      "label": "check-dispatch-pack",
+      "command": "node check-dispatch-pack.mjs",
+      "cwdRel": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "check-dispatch-pack: PASS 六科派工包 6/6\n - 六张正式运行卡 v1.0 存在｜字段齐全（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单）｜links 与 v1.1 一致（六节合计 52＝21/17/1/13）｜无编造 id（P-xxx/resources/tool/lab/sourceRefs 全存在）\n - 目标路径表 6/6 有效（尚未落盘 6｜已落盘同文 0｜冲突 0）；正式文件未被本包修改（本脚本只读）\n - 状态补丁 6 科×4 块（nextAction/updatedAt/E01+E04或E05）：待应用 24 / 已应用 0 / 冲突 0；模拟应用后 JSON 合法、updatedAt=2026-12-30、E01 与缺口项=进行中\n - YW-1-1 → P-211（语文）：卡正式 v1.0｜links 4=1/0/0/3｜状态补丁 4 块 待应用｜目标 回执/P-211/YW-1-1-学习节运行卡.md 未落盘\n - YY-0-2 → P-213（英语）：卡正式 v1.0｜links 4=0/0/0/4｜状态补丁 4 块 待应用｜目标 回执/P-213/YY-0-2-学习节运行卡.md 未落盘\n - SX-4-4 → P-212（数学）：卡正式 v1.0｜links 5=2/2/1/0｜状态补丁 4 块 待应用｜目标 回执/P-212/SX-4-4-学习节运行卡.md 未落盘\n - WL-3-4 → P-214（物理）：卡正式 v1.0｜links 10=3/4/0/3｜状态补丁 4 块 待应用｜目标 回执/P-214/WL-3-4-学习节运行卡.md 未落盘\n - HX-1-2 → P-215（化学）：卡正式 v1.0｜links 16=9/6/0/1｜状态补丁 4 块 待应用｜目标 回执/P-215/HX-1-2-学习节运行卡.md 未落盘\n - SW-1-2 → P-216（生物）：卡正式 v1.0｜links 13=6/5/0/2｜状态补丁 4 块 待应用｜目标 回执/P-216/SW-1-2-学习节运行卡.md 未落盘"
+    },
+    "landingGateChecks": {
+      "label": "land-six-subject --check",
+      "command": "node land-six-subject.mjs --check",
+      "cwdRel": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "land-six-subject: CHECK（只读，不改文件）｜root=\\学业工作台\\盘点\\项目体系\n - P-211 YW-1-1（语文）：PENDING｜卡=缺失｜状态补丁=0/4 待应用｜目标 回执/P-211/YW-1-1-学习节运行卡.md｜状态 状态/P-211.json\n - P-213 YY-0-2（英语）：PENDING｜卡=缺失｜状态补丁=0/4 待应用｜目标 回执/P-213/YY-0-2-学习节运行卡.md｜状态 状态/P-213.json\n - P-212 SX-4-4（数学）：PENDING｜卡=缺失｜状态补丁=0/4 待应用｜目标 回执/P-212/SX-4-4-学习节运行卡.md｜状态 状态/P-212.json\n - P-214 WL-3-4（物理）：PENDING｜卡=缺失｜状态补丁=0/4 待应用｜目标 回执/P-214/WL-3-4-学习节运行卡.md｜状态 状态/P-214.json\n - P-215 HX-1-2（化学）：PENDING｜卡=缺失｜状态补丁=0/4 待应用｜目标 回执/P-215/HX-1-2-学习节运行卡.md｜状态 状态/P-215.json\n - P-216 SW-1-2（生物）：PENDING｜卡=缺失｜状态补丁=0/4 待应用｜目标 回执/P-216/SW-1-2-学习节运行卡.md｜状态 状态/P-216.json\n - 汇总：6 科｜已落卡 0｜待落卡 6｜部分 0｜冲突 0｜退出码 0"
+    },
+    "p210ReconcileCheck": {
+      "label": "check-p210-reconcile",
+      "command": "node 回执/P-210/check-p210-reconcile.mjs",
+      "cwdRel": "学业工作台/盘点/项目体系",
+      "exitCode": 0,
+      "passed": true,
+      "stdout": "check-p210-reconcile: PASS 六节 links=52（可用21/待修17/待接1/无配套13），九面=54（有据52/缺口2）"
+    },
+    "landingState": {
+      "formalCardTargetsExisting": 0,
+      "landed": 0,
+      "pending": 6,
+      "statePatchesPending": 24,
+      "statePatchesApplied": 0,
+      "targetStateFromChecker": {
+        "notLanded": 6,
+        "sameTextLanded": 0,
+        "conflict": 0
+      },
+      "formalTargets": [
+        {
+          "projectId": "P-211",
+          "unitId": "YW-1-1",
+          "targetPath": "学业工作台/盘点/项目体系/回执/P-211/YW-1-1-学习节运行卡.md",
+          "landed": false
+        },
+        {
+          "projectId": "P-213",
+          "unitId": "YY-0-2",
+          "targetPath": "学业工作台/盘点/项目体系/回执/P-213/YY-0-2-学习节运行卡.md",
+          "landed": false
+        },
+        {
+          "projectId": "P-212",
+          "unitId": "SX-4-4",
+          "targetPath": "学业工作台/盘点/项目体系/回执/P-212/SX-4-4-学习节运行卡.md",
+          "landed": false
+        },
+        {
+          "projectId": "P-214",
+          "unitId": "WL-3-4",
+          "targetPath": "学业工作台/盘点/项目体系/回执/P-214/WL-3-4-学习节运行卡.md",
+          "landed": false
+        },
+        {
+          "projectId": "P-215",
+          "unitId": "HX-1-2",
+          "targetPath": "学业工作台/盘点/项目体系/回执/P-215/HX-1-2-学习节运行卡.md",
+          "landed": false
+        },
+        {
+          "projectId": "P-216",
+          "unitId": "SW-1-2",
+          "targetPath": "学业工作台/盘点/项目体系/回执/P-216/SW-1-2-学习节运行卡.md",
+          "landed": false
+        }
+      ]
+    },
+    "p205CoveredUnitsOnCards": 6,
+    "p205Export": {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "schema": "shouzhong/learning-run-card-links/v1",
+      "version": "v1.1",
+      "generated": "2026-12-29",
+      "units": 7,
+      "totalLinks": 64,
+      "statusTotalsAll7Units": {
+        "可用": 24,
+        "待修": 25,
+        "待接": 1,
+        "无配套": 14
+      },
+      "linksOnCardUnits": 52,
+      "extraUnitsNotOnSixCards": [
+        "WL-3-1"
+      ]
+    },
+    "p209LiveActiveUnits": [
+      "SX-4-2",
+      "SX-5-4",
+      "SX-3-2"
+    ],
+    "p209LiveActiveUnitsOnCards": [],
+    "p209LiveActiveQuestions": [
+      {
+        "questionId": "GK2026-SX-06",
+        "secId": "SX-4-2"
+      },
+      {
+        "questionId": "GK2026-SX-13",
+        "secId": "SX-5-4"
+      },
+      {
+        "questionId": "GK2026-SX-19",
+        "secId": "SX-3-2"
+      }
+    ],
+    "mentionsP209Count": 6,
+    "mentionTermTotals": {
+      "P-209": 87,
+      "真题": 0,
+      "模型卡": 0,
+      "方法卡": 0,
+      "考点": 1
+    },
+    "sixSubjectProjects": [
+      "P-211",
+      "P-212",
+      "P-213",
+      "P-214",
+      "P-215",
+      "P-216"
+    ],
+    "typesSectionsTotal": 58,
+    "cardsInP401Sections": [
+      "SX-4-4",
+      "WL-3-4",
+      "HX-1-2",
+      "SW-1-2"
+    ],
+    "cardsMissingFromP401Sections": [
+      "YW-1-1",
+      "YY-0-2"
+    ],
+    "commonHeadingsAcrossSixCards": [
+      "标识",
+      "nodes",
+      "types",
+      "links",
+      "evidence",
+      "gaps",
+      "运行路径",
+      "sourceRefs",
+      "待补清单"
+    ],
+    "objectiveModeNoneCount": 6,
+    "emptySampleIdsCount": 6,
+    "baselinePinChecks": {
+      "allMatch": true,
+      "items": [
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+          "bytesMatch": true,
+          "sha256Match": true,
+          "bytes": 1504122,
+          "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+          "bytesMatch": true,
+          "sha256Match": true,
+          "bytes": 3334267,
+          "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+          "bytesMatch": true,
+          "sha256Match": true,
+          "bytes": 457803,
+          "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+          "bytesMatch": true,
+          "sha256Match": true,
+          "bytes": 776040,
+          "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+        },
+        {
+          "path": "学业工作台/content/learning/types.json",
+          "bytesMatch": true,
+          "sha256Match": true,
+          "bytes": 141159,
+          "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "unitId": "YW-1-1",
+      "subject": "YW",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "bytes": 9109,
+      "sha256": "39d33b32db03f92033939024b72d2f2897262f9620c6a704117f4e5ca72cdea9",
+      "lineCount": 109,
+      "title": "学习节运行卡 v1.0 · 语文 YW-1-1「沁园春·长沙」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "p205LinkCount": 4,
+      "inP401Sections": false,
+      "p209LiveQuestions": [],
+      "role": "P-211 语文 YW-1-1：DISPATCH派工，E01/E04，links4=1/0/0/3；待P-211落盘、P-210验收。"
+    },
+    {
+      "unitId": "YY-0-2",
+      "subject": "YY",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "bytes": 8935,
+      "sha256": "90687b857fab61d53dba3c87519f2ea93d149572d4c995aa637c2f116603fecd",
+      "lineCount": 109,
+      "title": "学习节运行卡 v1.0 · 英语 YY-0-2「Reading and Thinking」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "p205LinkCount": 4,
+      "inP401Sections": false,
+      "p209LiveQuestions": [],
+      "role": "P-213 英语 YY-0-2：DISPATCH派工，E01/E04，links4=0/0/0/4；待P-213落盘、P-210验收。"
+    },
+    {
+      "unitId": "SX-4-4",
+      "subject": "SX",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "bytes": 9613,
+      "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6",
+      "lineCount": 116,
+      "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "p205LinkCount": 5,
+      "inP401Sections": true,
+      "p209LiveQuestions": [],
+      "role": "P-212 数学 SX-4-4：DISPATCH派工，E01/E05，links5=2/2/1/0；待P-212落盘、P-210验收。"
+    },
+    {
+      "unitId": "WL-3-4",
+      "subject": "WL",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "bytes": 12044,
+      "sha256": "678ed5f85fb61487ee2ace58735e625b24dc9e18d1d49e8f7a53299dfc4984cd",
+      "lineCount": 117,
+      "title": "学习节运行卡 v1.0 · 物理 WL-3-4「4 力的合成和分解」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "p205LinkCount": 10,
+      "inP401Sections": true,
+      "p209LiveQuestions": [],
+      "role": "P-214 物理 WL-3-4：DISPATCH派工，E01/E05，links10=3/4/0/3；待P-214落盘、P-210验收。"
+    },
+    {
+      "unitId": "HX-1-2",
+      "subject": "HX",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "bytes": 14924,
+      "sha256": "fe17e7892a491f2fbd2e7ea401456b60cb87bbb6d9e372ffcad977eddb476e24",
+      "lineCount": 128,
+      "title": "学习节运行卡 v1.0 · 化学 HX-1-2「第二节 离子反应」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "p205LinkCount": 16,
+      "inP401Sections": true,
+      "p209LiveQuestions": [],
+      "role": "P-215 化学 HX-1-2：DISPATCH派工，E01/E05，links16=9/6/0/1；待P-215落盘、P-210验收。"
+    },
+    {
+      "unitId": "SW-1-2",
+      "subject": "SW",
+      "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "bytes": 13623,
+      "sha256": "d44edc567732d021dfaed43c68c615fe3a8381038a81b7f4123f1b0c94f12941",
+      "lineCount": 119,
+      "title": "学习节运行卡 v1.0 · 生物 SW-1-2「第2节 细胞的多样性和统一性」",
+      "headings": [
+        "标识",
+        "nodes",
+        "types",
+        "links",
+        "evidence",
+        "gaps",
+        "运行路径",
+        "sourceRefs",
+        "待补清单"
+      ],
+      "hasLinksSection": true,
+      "mentionsP209": true,
+      "p205LinkCount": 13,
+      "inP401Sections": true,
+      "p209LiveQuestions": [],
+      "role": "P-216 生物 SW-1-2：DISPATCH派工，E01/E05，links13=6/5/0/2；待P-216落盘、P-210验收。"
+    }
+  ],
+  "howToConsume": {
+    "lookupKeys": [
+      "unitId"
+    ],
+    "pointerTo": [
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-205/给-合并版-links.json",
+      "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "学业工作台/content/learning/types.json"
+    ],
+    "examples": [
+      "查 SX-4-4 的卡：entries.find(e=>e.unitId===\"SX-4-4\") 得 cardPath/bytes/sha256/lineCount/title/headings(9 个 H2)/p205LinkCount=5/inP401Sections=true/p209LiveQuestions=[]；卡正文不复制，按 cardPath 读原文件，links 明细在 P-205 合并导出 cards[unitId=\"SX-4-4\"].links。",
+      "读 WL-3-4：entry 显示 p205LinkCount=10（3/4/0/3）、inP401Sections=true、p209LiveQuestions=[]；卡内 9 条 gaps 含 7 条教材题全 needs-repair 与九面 2 个 gap（处理路径/核心判断依据）。注意 P-209 live 三题在 SX-4-2/SX-5-4/SX-3-2，不得因同属数学/物理或相邻节误挂到 SX-4-4/WL-3-4。",
+      "题→节反查：本通道不提供 questionId 索引；先查 v2 考法桥 p401.readiness[].live.state===\"active\" 的 live.secId（仅 3 题），再以 unitId join 本通道 entries 与 P-205 links；其余 161 题 unitId=null（pending-official），163 条 candidate 仅 candidate-not-official。"
+    ]
+  },
+  "boundary": {
+    "reads": [
+      "六张学习节运行卡派工文本 + DISPATCH/HANDOFF/target-paths/六份 state-patches",
+      "P-210 边界与接口冻结 v1.1、六科样板对账表、第二波样板、数理首棒统筹、两个 check 脚本",
+      "P-205 给-合并版-links.json 与 unitId-targetId-map.v1.1.json（只读解析+交叉核对）",
+      "P-401 content/learning/types.json（58 sections/别名）",
+      "P-209 v2 考法接口桥 p401.readiness（只读）与六科九面 v0.1（仅 check 子进程读取）",
+      "P-200 p210-landing-gates 的 land-six-subject.mjs 源码与 HANDOFF（仅 --check 只读实跑，未 --apply）",
+      "v1/v2 基线四个数据文件的现场 bytes/sha256 哈希核对"
+    ],
+    "doesNotDo": [
+      "只写本通道目录三个交付文件；不改 P-210/P-211—P-216/P-205/P-401/P-200/P-209 正式源、content/、应用/ 等任何其他路径",
+      "不执行 land-six-subject --apply、不写状态/回执/备份、不 git、不联网",
+      "不把卡正文复制进 channel.json，只放结构索引与指针",
+      "不把 163 条 candidate 关系、隔离区 quarantine 题或 v0.1 九面快照当作 live 题源/正式映射",
+      "不重算 P-401 题关系、不重建 P-205 links 映射、不重跑 P-209 v33/复合卡/pending62 等正式三源"
+    ]
+  },
+  "gaps": [
+    {
+      "id": "G-C3-01",
+      "severity": "P0",
+      "title": "六张卡所在 6 节与 P-209 live active 3 题所在节交集为 0",
+      "detail": "v2 考法桥 p401.readiness 164 条中 live.state=active 仅 3 条：GK2026-SX-06→SX-4-2、GK2026-SX-13→SX-5-4、GK2026-SX-19→SX-3-2；六卡 unitId 为 YW-1-1/YY-0-2/SX-4-4/WL-3-4/HX-1-2/SW-1-2，实算交集 []。其余 161 题 live 非 active（unmapped/absent），P-200 候选 163 条仅 candidate-not-official，不能当作 unit 映射。卡内出现的「P-209」均为《六科九面样板数据-v0.1》sectionStats/gaps 旧快照引用，不是真题或题源指针。"
+    },
+    {
+      "id": "G-C3-02",
+      "severity": "P0",
+      "title": "运行卡「练/跟课学」节点无题源指针，6 卡 objective 全 none、sampleIds 全 []",
+      "detail": "6 张卡 evidence.objective.mode 均为 none、objective.sampleIds 均为 []（脚本实算 6/6）。卡内自述题量：YW-1-1、YY-0-2 question-map 0 条；WL-3-4 7 条全 needs-repair；HX-1-2 9 条全 needs-repair；SW-1-2 5 条全 needs-repair；SX-4-4 38 条（29 active/9 needs-repair），active 均为教材主观题且自评不计掌握。全卡「真题」0 命中、「模型卡」0、「方法卡」0；「考点」仅 WL-3-4 第 73 行 1 处，且指未准入隔离候选 QD-WL-LX-043-15、WL-TK-018（只作修复参照）。冻结 §4 schema 无 questionIds/p209Refs 字段，机器无法按题 join。"
+    },
+    {
+      "id": "G-C3-03",
+      "severity": "P1",
+      "title": "P-210 仅 6 节卡，types.json 58 节中 52 节未建卡；YW/YY 两节连 P-401 节定义都没有",
+      "detail": "types.json sections 实有 58 个 id（仅 SX/WL/HX/SW 四科）；6 卡中 SX-4-4、WL-3-4、HX-1-2、SW-1-2 inP401Sections=true，YW-1-1、YY-0-2=false，且 sectionAliases.textbook 与 aliases 均无 YW/YY 映射（语文/英语无题型定义，卡内 types 为「未定义（待补）」占位行）。其余 52 个 P-401 节无 P-210 运行卡。"
+    },
+    {
+      "id": "G-C3-04",
+      "severity": "P1",
+      "title": "派工包仍是草案：2027-01-01 实跑 6/6 未落盘、24 块状态补丁待应用",
+      "detail": "本通道实跑 node check-dispatch-pack.mjs（exit 0）：「尚未落盘 6｜已落盘同文 0｜冲突 0」「待应用 24 / 已应用 0」；fs 实查 回执/P-211…P-216/<节>-学习节运行卡.md 六个正式目标均不存在。P-200 侧 p210-landing-gates/land-six-subject.mjs --check（只读，本通道实跑）同样为 6 科 PENDING、已落卡 0；其 --apply 须由 P-211—P-216 窗口或 P-210 统一派发执行，本通道未执行 --apply、未写任何正式路径。"
+    },
+    {
+      "id": "G-C3-05",
+      "severity": "P1",
+      "title": "P-205 合并导出 64 条仅覆盖 7 节：六卡 52 条，差 WL-3-1 12 条；7 节待修 25 条；同源双文件需指定唯一消费源",
+      "detail": "给-合并版-links.json（schema shouzhong/learning-run-card-links/v1，version v1.1，generated 2026-12-29）cards=7、links=64，状态合计 可用24/待修25/待接1/无配套14；六卡 6 节合计 52（21/17/1/13，与 check-dispatch-pack、check-p210-reconcile 一致），额外 WL-3-1 12 条（3/8/0/1）不在 P-210 六科范围（对账表注明旧版 WL-3-1「8 条」口径作废）。另存在 unitId-targetId-map.v1.1.json（links 平铺，88,680 B）与给-合并版-links.json（cards 包装，67,715 B）两份同源文件，消费方需指定唯一机器源并记录导出 sha256，防止第二份映射漂移。"
+    },
+    {
+      "id": "G-C3-06",
+      "severity": "P1",
+      "title": "卡内「2026-12-30 落盘/已落回 回执/P-21x」完成态措辞与真实现场矛盾",
+      "detail": "六张卡交付性质行均写「2026-12-30 落盘」，标识表 cardStatus 写「v1.0（已落回 回执/P-21x/，待 P-210 验收）」；但正式目标目录无卡（见 G-C3-04）。p210-landing-gates/HANDOFF.md 明确「六卡 header 曾称已落回……官方回执目录实际无卡；闸门按真实文件判 PENDING，未采信 header 口径」。v3 合并器与其他通道不得据卡内完成态文字判定已落盘或已验收。"
+    },
+    {
+      "id": "G-C3-07",
+      "severity": "P2",
+      "title": "运行路径六步全部「未实跑」、evidence 全空，卡是静态核对产物而非运行证据",
+      "detail": "6 张卡「运行路径」表的总览今日/学习节/跟课学练习/收口/证据回写/次日变化六步均标「否（未实跑）」；evidence.self 均为「未提供（待补）」，objective.sampleIds 均为 []。P-201/P-202/P-203/P-204/P-208 接口仅完成只读字段核对，无 todayPlan、收口、客观尝试、dueQueue、阶段包 scope 的实跑证据，不能视为学习吸收闭环已打通。"
+    },
+    {
+      "id": "G-C3-08",
+      "severity": "P2",
+      "title": "卡格式与学科口径不统一，且 P-209 九面为 v0.1 快照、gaps 缺 impact/nextCheck",
+      "detail": "①YW/YY 的 types 表是单行「未定义（待补）」占位而非空数组，机器解析需特判；②WL/SW 节点表为「无（nodes=[]）」占位行，节点表头在 SX/YW/HX/YY 为「节点（map.js nodes[].k 原文）」、WL/SW 为「节点」；③书名口径不一：SX/WL/HX/YY「必修第一册」、YW「必修上册」、SW「必修1」，且每卡并列 map.js 与 P-209 两个 book 值；④卡内 P-209 gaps 来自六科九面样板数据-v0.1.json（46,968 B），impact/nextCheck 多为「待补（P-209 gaps 未给）」，与 v2 考法桥 164 题 readiness 之间没有 questionId 级关联。"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "P-C3-01",
+      "to": "P-210",
+      "priority": "P1",
+      "title": "学习节运行卡 v1.1 增可选机器字段 p209Refs / practiceRefs",
+      "ask": "在《边界与接口冻结》§4 schema 增加可选字段：p209Refs={questionIds,recallUnitIds,modelCardIds,methodCardIds,sourceSnapshot:{path,sha256}} 与 practiceRefs={objectiveSampleIds,quarantineCandidates:[{id,status}]}；无证据时给空数组并保留「待补」，禁止用自由文本代替 id 指针；卡版本号与变更记录同步。",
+      "why": "现卡对 P-209 的引用全是散文（九面 v0.1 快照与 gaps），v3 只能做结构索引、无法按 unitId/questionId join；6 卡真题/模型卡/方法卡命中均为 0，sampleIds 全空。",
+      "evidence": [
+        "6 张卡 entries 结构实测",
+        "考法桥 live active 3 题不在六节（G-C3-01）",
+        "G-C3-02"
+      ]
+    },
+    {
+      "id": "P-C3-02",
+      "to": "P-401",
+      "priority": "P0",
+      "title": "六卡 6 节优先题关系准入/修复，并评估 YW-1-1、YY-0-2 建节",
+      "ask": "①优先修复 WL-3-4(7)/HX-1-2(9)/SW-1-2(5) 全量 needs-repair 教材题的答案解析并准入，评估 SX-4-4 29 条 active 主观题的客观化与题型挂接；②评估在 types.json 为 YW-1-1/YY-0-2 建 section 与题型定义（现 58 节无语文/英语，别名表也无）；③若要把 P-209 应试真题接入六科「练」节点，须先扩 live secId 关系——当前仅 SX-4-2/SX-5-4/SX-3-2 三题 active，163 条 candidate 不得直接转 active。",
+      "why": "六卡「练」节点无题源、客观样本为 0；P-209 live 题与六卡节交集为 0，瓶颈在 P-401 题关系与内容准入，不在 P-210 卡面。",
+      "evidence": [
+        "check-p210-reconcile PASS：52 links、九面 52/2",
+        "卡内 question-map 计数（YW/YY=0；WL7/HX9/SW5 全待修；SX38）",
+        "v2 考法桥 readiness 164 条仅 3 active"
+      ]
+    },
+    {
+      "id": "P-C3-03",
+      "to": "P-205",
+      "priority": "P1",
+      "title": "指定 links 唯一机器消费源、带导出哈希，并裁定 WL-3-1 归属与 25 条待修解堵",
+      "ask": "在 给-合并版-links.json（cards 包装）与 unitId-targetId-map.v1.1.json（links 平铺）之间指定唯一机器源，另一份标注为派生并记录生成关系/sha256；六科卡 links 段导出时附 export sha256；裁定 WL-3-1（12 条：3 可用/8 待修/0 待接/1 无配套）是否纳入 P-210 范围；按 owner 推进 7 节 25 条待修（openTool hash/from 透传、lab-* 工具入口、资源 #71/#77/#205 错挂合入、graph/formula 学科参数等）。",
+      "why": "合并导出 64 条覆盖 7 节，六卡 52 条；双源并存且卡内引用的是 v1.1 平铺文件，消费者容易取错口径；待修存量集中在 P-301/P-303/P-312—P-317。",
+      "evidence": [
+        "给-合并版-links.json 64 条/7 卡实测",
+        "unitId-targetId-map.v1.1.json 88,680 B",
+        "对账表 §六科逐节与卡内 MAP-nn gaps"
+      ]
+    },
+    {
+      "id": "P-C3-04",
+      "to": "P-211…P-216",
+      "priority": "P0",
+      "title": "按 DISPATCH 完成 6 卡落盘与 24 块状态补丁，P-210 按 §4 验收",
+      "ask": "各科窗口按 DISPATCH.md §3 逐字复制 cards/<节>-学习节运行卡.md 到 回执/P-21x/、应用 state-patches 4 块 replace、复制并填实落卡回执；或由 P-210 统一派发，先用 p210-landing-gates/land-six-subject.mjs --check 复核，再单科 --apply --subject=P-21x（自动备份/可回滚），落盘后重跑 check-dispatch-pack.mjs 与 verify-p210-six-subject-landing.mjs 至「已落盘同文 6/6、已应用 24/24、PASS exit 0」；不得把派工草案、隔离自测或 --check 的 exit 0 写成已落卡。",
+      "why": "2027-01-01 本通道实跑仍为尚未落盘 6、补丁待应用 24/已应用 0；六个正式目标文件 fs 实查不存在。",
+      "evidence": [
+        "check-dispatch-pack.mjs 实跑 stdout（exit 0）",
+        "land-six-subject.mjs --check 实跑：已落卡 0/待落卡 6",
+        "p210-landing-gates/HANDOFF.md PENDING 0/6"
+      ]
+    },
+    {
+      "id": "P-C3-05",
+      "to": "P-200",
+      "priority": "P2",
+      "title": "修正派工卡「已落盘」预写措辞，或在派工包顶部加状态权威声明",
+      "ask": "落盘前把六卡交付性质行与 cardStatus 中「2026-12-30 落盘」「已落回 回执/P-21x/」改为「派工文本，待 P-21x 窗口落盘」；或在 DISPATCH.md/HANDOFF.md 顶部显著声明「卡内完成态为预写，真实状态以 check-dispatch-pack/verify 闸门与目标文件为准」；各科真实落盘并验收后再由窗口更新 cardStatus。",
+      "why": "卡面完成态与现场 0/6 落盘矛盾，v3 合并器和其他并行通道可能把派工文本误当正式回执消费。",
+      "evidence": [
+        "六卡第 3 行与标识表 cardStatus",
+        "G-C3-04 实跑结果",
+        "p210-landing-gates/HANDOFF.md 第 49 行"
+      ]
+    },
+    {
+      "id": "P-C3-06",
+      "to": "P-208",
+      "priority": "P2",
+      "title": "六科进入阶段排程需评估扩 scope（现仅 SX-4-4/WL-3-4）",
+      "ask": "四科卡运行路径自述阶段包 scope 仅含 SX-4-4/WL-3-4，YW/YY/HX/SW「总览今日」步骤无法实跑；若 P-209 应试吸收需覆盖六科，由 P-208 评估 stage-pack scope 的 core/safe 扩展，P-201 再据此排今日计划；本通道只提供 unitId 清单与 links 计数，不代排期、不写阶段包。",
+      "why": "阶段包范围是运行路径第一环，未入 scope 的四科卡只能停留在静态核对。",
+      "evidence": [
+        "YW-1-1/YY-0-2/HX-1-2/SW-1-2 卡运行路径表",
+        "边界与接口冻结.md §2/§3 P-208 唯一主人"
+      ]
+    }
+  ]
+}

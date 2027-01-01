@@ -3,9 +3,9 @@
   "packageId": "p209-interop-v1",
   "version": "1.0.0",
   "generatedAt": "2026-12-31T21:21:10+08:00",
-  "passed": 49,
+  "passed": 56,
   "failed": 0,
-  "total": 49,
+  "total": 56,
   "result": "PASS",
   "checks": [
     {
@@ -21,22 +21,22 @@
     {
       "name": "01 输出哈希一致:interop",
       "pass": true,
-      "detail": "59db568f6becde436e1055e45641133533d7098332e2a44133763e0993b81981"
+      "detail": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
     },
     {
       "name": "01 输出哈希一致:learning",
       "pass": true,
-      "detail": "3ae87883837deedf9f9ca10727c2ed918c59fbaf1b323972311543d3ac7401e3"
+      "detail": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
     },
     {
       "name": "01 输出哈希一致:alignment",
       "pass": true,
-      "detail": "8e7a0fd9c885531a37ca6bb86daf080f1035164dc659e05411a5c117c8dbc1c9"
+      "detail": "37bd74145d755df7a58c4353ae7384eb91bc884bc32d02ef9a9749d69829855d"
     },
     {
       "name": "02 源文件台账全部存在且哈希一致",
       "pass": true,
-      "detail": "count=29"
+      "detail": "count=30"
     },
     {
       "name": "03 题目=164",
@@ -204,7 +204,7 @@
       "detail": ""
     },
     {
-      "name": "31 缺口账 G-01—G-07 齐全",
+      "name": "31 缺口账 G-01—G-08 齐全",
       "pass": true,
       "detail": ""
     },
@@ -252,6 +252,41 @@
       "name": "40 物理15题方法卡草案15张、字段完整、答案与题库逐题一致",
       "pass": true,
       "detail": ""
+    },
+    {
+      "name": "41 考标审计现行口径=2017年版2025年修订（教材〔2025〕1号）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "42 六科2025课标逐科索引齐全（标题/哈希/页数/字数/来源）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "43 审计逐科字段与2025课标索引源件一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "44 2020修订版作为历史口径保留且迁移声明完整",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "45 六科核心素养27项名称均在2025课标文本中检出",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "46 来源表含2025现行通知与2020历史通知",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "47 G-08逐句差异挂账存在",
+      "pass": true,
+      "detail": ""
     }
   ],
   "outputHashes": {
@@ -260,16 +295,16 @@
       "bytes": 3532
     },
     "interop": {
-      "sha256": "59db568f6becde436e1055e45641133533d7098332e2a44133763e0993b81981",
-      "bytes": 1501021
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d",
+      "bytes": 1504122
     },
     "learning": {
-      "sha256": "3ae87883837deedf9f9ca10727c2ed918c59fbaf1b323972311543d3ac7401e3",
-      "bytes": 3318482
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d",
+      "bytes": 3334267
     },
     "alignment": {
-      "sha256": "8e7a0fd9c885531a37ca6bb86daf080f1035164dc659e05411a5c117c8dbc1c9",
-      "bytes": 29673
+      "sha256": "37bd74145d755df7a58c4353ae7384eb91bc884bc32d02ef9a9749d69829855d",
+      "bytes": 45969
     }
   }
 }

@@ -1,0 +1,190 @@
+{
+  "schema": "p209/signal-card-review/v1",
+  "version": "v1.0",
+  "reviewedAt": "2027-01-01T09:00:00+08:00",
+  "reviewedBy": "AI（P-209 主线初筛）",
+  "status": "ai-reviewed-pending-teacher",
+  "scope": "3 张词面未检出 + 5 张词面薄弱信号卡（不覆盖其余 16 张候选）",
+  "basis": "对 v19 v2.1.2 的题型/考点/复合三层卡片逐条对照；词面检索仅作线索，不作语义结论。",
+  "reviewedIds": [
+    "SIG-2026-YW-01",
+    "SIG-2026-SX-01",
+    "SIG-2026-SX-02",
+    "SIG-2026-SX-03",
+    "SIG-2026-HX-01",
+    "SIG-2026-HX-03",
+    "SIG-2026-SW-02",
+    "SIG-2026-SW-03"
+  ],
+  "counts": {
+    "reviewed": 8,
+    "newCard": 5,
+    "noNew": 3
+  },
+  "decisions": [
+    {
+      "id": "SIG-2026-YW-01",
+      "subjectCode": "YW",
+      "disposition": "new-signal-card",
+      "confidence": "B",
+      "rationale": "现有 825 考点/30 题型/51 复合中无同一判断句；作为跨题型命题信号进入新信号层，不重复具体考点卡。",
+      "overlapsExisting": [
+        "CP-YW-01",
+        "QT-YW-INFO",
+        "P206-EXAM-0728"
+      ],
+      "evidenceQuestionIds": [
+        "GK2026-YW-01",
+        "GK2026-YW-02",
+        "GK2026-YW-04",
+        "GK2026-YW-14"
+      ],
+      "sourceRefs": [
+        "E-YW-2026"
+      ]
+    },
+    {
+      "id": "SIG-2026-SX-01",
+      "subjectCode": "SX",
+      "disposition": "new-signal-card",
+      "confidence": "B",
+      "rationale": "现有 825 考点/30 题型/51 复合中无同一判断句；作为跨题型命题信号进入新信号层，不重复具体考点卡。",
+      "overlapsExisting": [
+        "QT-SX-CHOICE",
+        "QT-SX-SOLVE"
+      ],
+      "evidenceQuestionIds": [
+        "GK2026-SX-01",
+        "GK2026-SX-03",
+        "GK2026-SX-15"
+      ],
+      "sourceRefs": [
+        "E-SX-2026"
+      ]
+    },
+    {
+      "id": "SIG-2026-SX-03",
+      "subjectCode": "SX",
+      "disposition": "new-signal-card",
+      "confidence": "B",
+      "rationale": "现有 825 考点/30 题型/51 复合中无同一判断句；作为跨题型命题信号进入新信号层，不重复具体考点卡。",
+      "overlapsExisting": [
+        "CP-SX-09",
+        "QT-SX-SOLVE"
+      ],
+      "evidenceQuestionIds": [
+        "GK2026-SX-10",
+        "GK2026-SX-18"
+      ],
+      "sourceRefs": [
+        "E-SX-2026"
+      ]
+    },
+    {
+      "id": "SIG-2026-HX-01",
+      "subjectCode": "HX",
+      "disposition": "new-signal-card",
+      "confidence": "B",
+      "rationale": "现有 825 考点/30 题型/51 复合中无同一判断句；作为跨题型命题信号进入新信号层，不重复具体考点卡。",
+      "overlapsExisting": [
+        "CP-HX-04",
+        "QT-HX-PRINCIPLE"
+      ],
+      "evidenceQuestionIds": [
+        "GK2026-HX-11",
+        "GK2026-HX-15",
+        "GK2026-HX-19"
+      ],
+      "sourceRefs": [
+        "E-HX-2026"
+      ]
+    },
+    {
+      "id": "SIG-2026-SW-02",
+      "subjectCode": "SW",
+      "disposition": "new-signal-card",
+      "confidence": "B",
+      "rationale": "现有 825 考点/30 题型/51 复合中无同一判断句；作为跨题型命题信号进入新信号层，不重复具体考点卡。",
+      "overlapsExisting": [
+        "QT-SW-FILL",
+        "QT-SW-EXPLAB"
+      ],
+      "evidenceQuestionIds": [
+        "GK2026-SW-19",
+        "GK2026-SW-20",
+        "GK2026-SW-21",
+        "GK2026-SW-22"
+      ],
+      "sourceRefs": [
+        "E-SW-2026-A",
+        "E-SW-2026-B"
+      ]
+    },
+    {
+      "id": "SIG-2026-SX-02",
+      "subjectCode": "SX",
+      "disposition": "no-new-alias-to-existing",
+      "confidence": "A",
+      "rationale": "QT-SX-SOLVE 的 see/think/traps 已覆盖“先拿第（1）问稳分、判断后问是否用前问结论、压轴分问拿分”，CP-SX-10 覆盖 2026 第19题新定义递进；无需重复建卡。",
+      "overlapsExisting": [
+        "QT-SX-SOLVE",
+        "CP-SX-10"
+      ],
+      "aliasKeywords": [
+        "递进式",
+        "分问拿分",
+        "开放参数",
+        "第19题"
+      ],
+      "sourceRefs": [
+        "E-SX-2026"
+      ]
+    },
+    {
+      "id": "SIG-2026-HX-03",
+      "subjectCode": "HX",
+      "disposition": "no-new-alias-to-existing",
+      "confidence": "A",
+      "rationale": "QT-HX-EXPLAB 已覆盖装置顺序、装置作用/目的/防倒吸、现象与操作目的混写缺因果；具体物质“三氟甲磺酸盐”是情境不是稳定信号。",
+      "overlapsExisting": [
+        "QT-HX-EXPLAB",
+        "CP-HX-07"
+      ],
+      "aliasKeywords": [
+        "制备实验",
+        "装置作用",
+        "操作目的",
+        "防倒吸"
+      ],
+      "sourceRefs": [
+        "E-HX-2026"
+      ]
+    },
+    {
+      "id": "SIG-2026-SW-03",
+      "subjectCode": "SW",
+      "disposition": "no-new-alias-to-existing",
+      "confidence": "A",
+      "rationale": "QT-SW-CHOICE 已明确先排除绝对化、因果倒置、主体错位项，并用反例/边界/因果链排除；P206-EXAM-0744 亦覆盖偷换概念/以偏概全。",
+      "overlapsExisting": [
+        "QT-SW-CHOICE",
+        "P206-EXAM-0744"
+      ],
+      "aliasKeywords": [
+        "偷换概念",
+        "以偏概全",
+        "因果倒置",
+        "限定词"
+      ],
+      "sourceRefs": [
+        "E-SW-2026-A",
+        "E-SW-2026-B"
+      ]
+    }
+  ],
+  "architecture": {
+    "recommendation": "在 v19 增加独立第 5 层 signalCards（命题信号卡），不改 825/30/51/149 四层计数；先并入 5 张审过的新卡，其余 16 张候选待审。",
+    "why": "命题信号卡横跨题型与考点（如题序、图像三读、阶梯设问），塞进考点卡会破坏考点粒度，塞进题型卡会漏跨题型场景。",
+    "nextGate": "经用户/教师确认后，在隔离候选包 v33 内先做 signalCards 层 schema 与验证，再决定是否升 v19.3 并同步 v2-split/互通哈希。"
+  }
+}

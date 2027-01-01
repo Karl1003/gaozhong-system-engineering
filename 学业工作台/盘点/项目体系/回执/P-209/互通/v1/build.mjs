@@ -52,7 +52,7 @@ const lib = readJson(libPath);
 const phys = readJson(physPath);
 const models = readJson(modelsPath);
 
-// 合并口径：物理 v1.0.1 覆盖同名 CP-WL-01—04，并追加 CP-WL-05—07；题型卡按 id 去重，物理卡覆盖同 id。
+// 合并口径：物理 v1.0.2 覆盖同名 CP-WL-01—04，并追加 CP-WL-05—07；题型卡按 id 去重，物理卡覆盖同 id。
 const physCompositeIds = new Set(phys.compositeCards.map((c) => c.id));
 const compositeCards = [
   ...lib.compositeCards.filter((c) => !physCompositeIds.has(c.id)),
@@ -487,7 +487,7 @@ const interopCatalog = {
   candidateBaseline: false,
   ownership: ownershipBoundary,
   baseline: {
-    note: '基于正式 v19 应试判断逻辑库 v2.1.1（v2.1.1，1,055 卡）+ 正式物理 15 题判断卡 v1.0.1 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层 + 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。',
+    note: '基于正式 v19 应试判断逻辑库 v2.1.2（v2.1.2，1,055 卡）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层 + 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。',
     v32PhysicsMethodCardPack: '隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json（正式源；15 张 draft；15/15 与题库答案逐题一致）',
     sourceFiles: sourceLedger,
   },
@@ -709,7 +709,7 @@ const learningAbsorption = {
   schema: 'p209/learning-absorption/v1',
   version: VERSION,
   generatedAt: GENERATED_AT,
-  sourceBaseline: 'v19 应试判断逻辑库 v2.1.1 正式 + 物理判断卡 v1.0.1 正式 + v32 物理方法卡 v1.0 正式源（15 张 draft） + v26 模型层 + 六科整卷（v1.13）',
+  sourceBaseline: 'v19 应试判断逻辑库 v2.1.2 正式 + 物理判断卡 v1.0.2 正式 + v32 物理方法卡 v1.0 正式源（15 张 draft） + v26 模型层 + 六科整卷（v1.13）',
   design: {
     coreLoop: ['判读（识别信号）', '选路（工具与排除）', '执行（步骤）', '作答与检查', '回顾（错因→间隔→再测）'],
     principles: [
@@ -748,6 +748,14 @@ const learningAbsorption = {
 };
 
 // ---------- 考标对齐审计 ----------
+const CURRICULUM_2025_DIR = path.join(P209, '数据采集', '20270101-课标2025与考情数据补采-v1');
+const CURRICULUM_2025_INDEX_PATH = path.join(CURRICULUM_2025_DIR, 'data', '课程标准2025修订-六科索引.json');
+const CURRICULUM_2025_TEXT_DIR = path.join(CURRICULUM_2025_DIR, '原始件', '课程标准2025修订', '文本');
+track(CURRICULUM_2025_INDEX_PATH);
+const curriculum2025 = readJson(CURRICULUM_2025_INDEX_PATH);
+const standards2025ByCode = new Map(curriculum2025.subjects.map((x) => [x.code, x]));
+assert(curriculum2025.subjects.length === 6 && SUBJECTS.every(([code]) => standards2025ByCode.has(code)), '2025 课标索引六科不齐');
+
 const CURRICULUM = {
   YW: {
     subject: '语文',
@@ -813,24 +821,37 @@ const FOUR_WINGS = {
   应用性: { proxy: '题卡/模型/方法文本命中应用情境词', keywords: ['应用', '生活', '生产', '实验', '情境', '工程', '工艺', '环境', '能源', '农业', '工业', '健康', '社会', '日常', '实际', '测量', '装置'], basis: '关键词代理，仅用于发现覆盖缺口' },
   创新性: { proxy: '题卡/模型/方法文本命中探究/开放/设计词', keywords: ['开放', '探究', '设计', '新定义', '创新', '推导', '证明', '论述', '评价', '方案', '误差分析', '实验设计', '多解', '探索'], basis: '关键词代理，仅用于发现覆盖缺口' },
 };
-const OFFICIAL_FRAMEWORK = {
+const competencyPresence2025 = {};
+for (const [code, name] of SUBJECTS) {
+  const s = standards2025ByCode.get(code);
+  const textPath = path.join(CURRICULUM_2025_TEXT_DIR, s.textFile);
+  const text = fs.existsSync(textPath) ? fs.readFileSync(textPath, 'utf8') : '';
+  const names = Object.keys(CURRICULUM[code].competencies);
+  const missing = names.filter((x) => !text.includes(x));
+  competencyPresence2025[code] = { subject: name, textFile: s.textFile, textExists: fs.existsSync(textPath), checked: names.length, present: names.length - missing.length, missing };
+}
+const HISTORY_2020 = {
+  revision: '2017年版2020年修订',
   notice: '教育部关于印发普通高中课程方案和语文等学科课程标准（2017年版2020年修订）的通知（教材〔2020〕3号）',
   noticeUrl: 'http://www.moe.gov.cn/srcsite/A26/s8001/202006/t20200603_462199.html',
+  status: 'historical',
+  note: '2025 年日常修订版发布后作为历史口径保留，不再作为本审计现行基准。',
+};
+const OFFICIAL_FRAMEWORK = {
+  notice: curriculum2025.notice.title + '（' + curriculum2025.notice.documentNumber + '）',
+  noticeUrl: curriculum2025.notice.sourcePage,
+  noticeDocumentNumber: curriculum2025.notice.documentNumber,
+  noticeDate: curriculum2025.notice.date,
+  noticeSourceNote: curriculum2025.notice.note,
   evaluationSystem: {
     name: '中国高考评价体系',
     core: '一核：立德树人、服务选才、引导教学',
     layers: '四层：核心价值、学科素养、关键能力、必备知识',
     wings: '四翼：基础性、综合性、应用性、创新性',
   },
-  subjectStandards: {
-    YW: '普通高中语文课程标准（2017年版2020年修订）',
-    SX: '普通高中数学课程标准（2017年版2020年修订）',
-    YY: '普通高中英语课程标准（2017年版2020年修订）',
-    WL: '普通高中物理课程标准（2017年版2020年修订）',
-    HX: '普通高中化学课程标准（2017年版2020年修订）',
-    SW: '普通高中生物学课程标准（2017年版2020年修订）',
-  },
-  note: '若学校/地区已采用 2025 日常修订版，以学校现行版本为准；本审计只做框架对照，不冒充官方逐题编码。',
+  subjectStandards: Object.fromEntries(SUBJECTS.map(([code]) => [code, standards2025ByCode.get(code).title])),
+  note: '自 2027-01-01 起以 2017 年版 2025 年修订版为现行考标审计口径；2020 修订版作为历史口径保留在 curriculumStandards.history。本审计只做框架对照，不冒充官方逐题编码。',
+  historicalFramework: { notice: HISTORY_2020.notice, noticeUrl: HISTORY_2020.noticeUrl },
 };
 
 function questionCorpus(q) {
@@ -899,9 +920,41 @@ const alignmentAudit = {
   scope: '六科 164 题 × 1234 张判断/模型卡 × 825 张 P-206 考法卡',
   officialFramework: OFFICIAL_FRAMEWORK,
   curriculumStandards: {
-    revision: '2017年版2020年修订',
-    sourceUrl: OFFICIAL_FRAMEWORK.noticeUrl,
+    revision: '2017年版2025年修订',
+    documentNumber: curriculum2025.notice.documentNumber,
+    noticeDate: curriculum2025.notice.date,
+    sourceUrl: curriculum2025.notice.sourcePage,
+    sourceNote: curriculum2025.notice.note,
+    evidenceDataPack: '学业工作台/盘点/项目体系/回执/P-209/数据采集/20270101-课标2025与考情数据补采-v1/data/课程标准2025修订-六科索引.json',
     subjects: CURRICULUM,
+    perSubject: Object.fromEntries(SUBJECTS.map(([code]) => {
+      const s = standards2025ByCode.get(code);
+      return [code, {
+        subject: s.subject,
+        title: s.title,
+        pdfSha256: s.pdfSha256,
+        pdfBytes: s.pdfBytes,
+        pdfPages: s.pdfPages,
+        textChars: s.textChars,
+        sourceUrl: s.sourceUrl,
+        assessmentSection: s.assessmentSection,
+        keyAssessmentRequirements: s.keyAssessmentRequirements,
+        keyChanges: s.keyChanges,
+        changeSource: s.changeSource,
+        changeSourceTitle: s.changeSourceTitle,
+        diffStatus: s.diffStatus,
+      }];
+    })),
+    competencyNameCheck2025: competencyPresence2025,
+    history: [HISTORY_2020],
+    migration: {
+      migratedAt: '2027-01-01',
+      from: '2017年版2020年修订',
+      to: '2017年版2025年修订',
+      basis: '新取得教育部教材〔2025〕1号六科课标原件并核验哈希；六科核心素养名称均在 2025 修订版文本中检出，CURRICULUM 关键词映射沿用旧表作为审计代理。',
+      competencyNamesUnchanged: Object.values(competencyPresence2025).every((x) => x.textExists && x.missing.length === 0),
+      sentenceLevelDiffDone: false,
+    },
   },
   fourWingsCodebook: FOUR_WINGS,
   summary: {
@@ -943,9 +996,12 @@ const alignmentAudit = {
     { id: 'G-05', gap: '化学考点卡仅 15 张，六科最薄', evidence: `HX knowledgeCards=${knowledgeCards.filter((k) => k.subjectCode === 'HX').length}`, owner: 'P-209', priority: 'P1' },
     { id: 'G-06', gap: '825 张考点卡 check 字段为易错点语义（check_semantics），待语义分层清理', evidence: 'v30/v31 记录；本索引已用 pitfall-check 提示区分', owner: 'P-209', priority: 'P1' },
     { id: 'G-07', gap: '主观题与作文需自评/教师评阅；英语听力真实音频按用户口径暂不做', evidence: '现有整卷闭环为客观自动判 + 主观自评；无教师评阅接入', owner: 'P-209/P-200 接口', priority: 'P2' },
+    { id: 'G-08', gap: '2025 修订版与 2020 修订版逐句差异未比对；物理/化学/生物暂无已核公开修订解读', evidence: `六科 diffStatus=${SUBJECTS.map(([c]) => `${c}:${standards2025ByCode.get(c).diffStatus}`).join('；')}`, owner: 'P-209', priority: 'P2' },
   ],
   sources: [
     { title: OFFICIAL_FRAMEWORK.notice, url: OFFICIAL_FRAMEWORK.noticeUrl },
+    { title: HISTORY_2020.notice + '（历史口径）', url: HISTORY_2020.noticeUrl },
+    { title: '2025 修订课标六科索引（数据采集包）', url: curriculum2025.notice.sourcePage },
     { title: '中国高考评价体系（一核四层四翼）', url: '' },
   ],
 };

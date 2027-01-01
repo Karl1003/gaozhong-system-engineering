@@ -146,7 +146,7 @@ for (const [code, v] of Object.entries(a.bySubject)) {
 }
 check('29 六科素养/四翼代理计数自洽', alignBad.length === 0, alignBad.join('; '));
 check('30 官方框架来源与边界声明', a.officialFramework.noticeUrl.startsWith('http') && a.itemLevelOfficialCoding.status === 'not-started' && a.officialFramework.note.includes('不冒充'));
-check('31 缺口账 G-01—G-07 齐全', ['G-01', 'G-02', 'G-03', 'G-04', 'G-05', 'G-06', 'G-07'].every((id) => a.gaps.some((g) => g.id === id)));
+check('31 缺口账 G-01—G-08 齐全', ['G-01', 'G-02', 'G-03', 'G-04', 'G-05', 'G-06', 'G-07', 'G-08'].every((id) => a.gaps.some((g) => g.id === id)));
 
 check('32 职责边界机器可读', ownership.schema === 'p209/ownership-boundary/v1' && ownership.p209Owns.length >= 5 && ownership.p200StopDoing.length >= 4 && ownership.p200KeepsDoing.length >= 3 && ownership.singleOwnerMatrix.some((x) => x.item.includes('判断逻辑库') && x.owner === 'P-209'));
 const agreement = path.join(PROJECT, '回执', 'P-209', '20261231-P209-P200不重复劳动与数据互通协定.md');
@@ -204,6 +204,23 @@ const runCli = (...args) => spawnSync(process.execPath, [cli, ...args], { encodi
   });
   check('40 物理15题方法卡草案15张、字段完整、答案与题库逐题一致', wlOk);
 }
+
+const cs = a.curriculumStandards || {};
+const perSub2025 = cs.perSubject || {};
+check('41 考标审计现行口径=2017年版2025年修订（教材〔2025〕1号）', cs.revision === '2017年版2025年修订' && a.officialFramework.noticeDocumentNumber === '教材〔2025〕1号' && a.officialFramework.noticeDate === '2025-10-30' && a.officialFramework.noticeUrl.startsWith('https://yun.jyyzjk.cn/'));
+const subj2025Ok = Object.keys(perSub2025).length === 6 && Object.values(perSub2025).every((x) => x.title.includes('2025年修订') && /^[a-f0-9]{64}$/.test(x.pdfSha256) && x.pdfPages >= 60 && x.textChars >= 40000 && x.sourceUrl.startsWith('https://ft.jyyzjk.cn/') && Array.isArray(x.keyAssessmentRequirements) && x.keyAssessmentRequirements.length >= 4);
+check('42 六科2025课标逐科索引齐全（标题/哈希/页数/字数/来源）', subj2025Ok);
+let idx2025 = null;
+try { idx2025 = readJson(path.join(PROJECT, '回执', 'P-209', '数据采集', '20270101-课标2025与考情数据补采-v1', 'data', '课程标准2025修订-六科索引.json')); } catch {}
+const idxMatch = idx2025 && idx2025.subjects.every((s) => perSub2025[s.code] && perSub2025[s.code].pdfSha256 === s.pdfSha256 && perSub2025[s.code].pdfPages === s.pdfPages && perSub2025[s.code].pdfBytes === s.pdfBytes && perSub2025[s.code].sourceUrl === s.sourceUrl && perSub2025[s.code].title === s.title);
+check('43 审计逐科字段与2025课标索引源件一致', !!idxMatch);
+const hist = Array.isArray(cs.history) ? cs.history : [];
+check('44 2020修订版作为历史口径保留且迁移声明完整', hist.some((h) => h.revision === '2017年版2020年修订' && h.noticeUrl.includes('moe.gov.cn') && h.status === 'historical') && cs.migration && cs.migration.from === '2017年版2020年修订' && cs.migration.to === '2017年版2025年修订' && cs.migration.competencyNamesUnchanged === true && cs.migration.sentenceLevelDiffDone === false);
+const cpc = cs.competencyNameCheck2025 || {};
+const cpcVals = Object.values(cpc);
+check('45 六科核心素养27项名称均在2025课标文本中检出', cpcVals.length === 6 && cpcVals.every((x) => x.textExists && x.missing.length === 0 && x.present === x.checked) && cpcVals.reduce((s, x) => s + x.checked, 0) === 27);
+check('46 来源表含2025现行通知与2020历史通知', Array.isArray(a.sources) && a.sources.some((x) => x.url === a.officialFramework.noticeUrl) && a.sources.some((x) => x.url === hist[0]?.noticeUrl));
+check('47 G-08逐句差异挂账存在', a.gaps.some((g) => g.id === 'G-08' && g.gap.includes('逐句')));
 
 const passed = checks.filter((c) => c.pass).length;
 const failed = checks.length - passed;

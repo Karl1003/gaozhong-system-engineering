@@ -103,26 +103,26 @@
     "pendingForTotal": "请总装在调度/解行相应-大项目.md 或接力入口插记；提案：项目体系/提案/P-209-20261231-P200停止重复P209与数据互通.md"
   },
   "baseline": {
-    "note": "基于正式 v19 应试判断逻辑库 v2.1.1（v2.1.1，1,055 卡）+ 正式物理 15 题判断卡 v1.0.1 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层 + 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。",
+    "note": "基于正式 v19 应试判断逻辑库 v2.1.2（v2.1.2，1,055 卡）+ 正式物理 15 题判断卡 v1.0.2 + 正式 v32 物理 15 题方法卡 v1.0（规则草案）+ v26 统一模型层 + 六科 v1.13 整卷/题库 + P-206 v0.2 考法结构化只读汇总；未改任何源件。",
     "v32PhysicsMethodCardPack": "隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json（正式源；15 张 draft；15/15 与题库答案逐题一致）",
     "sourceFiles": [
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json",
         "exists": true,
-        "bytes": 6231964,
-        "sha256": "049e13db4079bec53df1acec1a84038bc5e86fec4b2e88f768364fccc9c66ca9"
+        "bytes": 6306155,
+        "sha256": "79f313a8523937016eb5d8a958b782545910e295c83cc3e5f54c9821928f9737"
       },
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/物理15题判断卡-v1/data/物理15题判断卡-v1.json",
         "exists": true,
-        "bytes": 108286,
-        "sha256": "ec88d65e6a158fa06f3a6816228491509074225c6d464f67cb3ae2efe130b245"
+        "bytes": 109179,
+        "sha256": "88f81e1875fb19ad0dd02f0bab40d6cd489d555de25d5b3ce501751acec5a537"
       },
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v26-统一题目模型层/data/unified-model-cards.json",
         "exists": true,
-        "bytes": 659051,
-        "sha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+        "bytes": 670751,
+        "sha256": "f4742a02c74720816ad086c4ddc3f1a5016a8b7f6f1c5bdcc2c26a9c28f213d7"
       },
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v7-做题方法论/data/method-cards-math.json",
@@ -157,8 +157,8 @@
       {
         "path": "学业工作台/盘点/项目体系/回执/P-209/隔离试跑/v32-物理方法卡补齐/data/物理15题方法卡-v1.json",
         "exists": true,
-        "bytes": 39739,
-        "sha256": "5be62bc6ae34c15caf8a92dca67912b6b606c118c7b83e4d6c96a6c47c097086"
+        "bytes": 40313,
+        "sha256": "e13f3afbdadb20bfda723335969276aff4aed52c7fefea7f2f7cbdd07d93e6de"
       },
       {
         "path": "学业工作台/content/quiz/banks/gk2026-hb-SX.json",
@@ -279,6 +279,12 @@
         "exists": true,
         "bytes": 6579,
         "sha256": "fdd38317f0dbcf6a17a3ce1e4e9b84f1c009de84f595e0c80717b81984a11b9b"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-209/数据采集/20270101-课标2025与考情数据补采-v1/data/课程标准2025修订-六科索引.json",
+        "exists": true,
+        "bytes": 13523,
+        "sha256": "5883caed85953c852da6f03a9e7ab22d4a10ff254b154287e641b1f5e3f48971"
       }
     ]
   },
@@ -8429,7 +8435,7 @@
       "boardId": "SX-B04",
       "boardName": "三角与向量",
       "name": "诱导公式",
-      "howTested": "题干为 sin(kπ/2±α)、cos(π±α) 形式的化简求值式，或已知 sinα=3/5 求 cos(π+α) 的条件求值；选择题、填空题为主，解答题中作为三角变换的第一步",
+      "howTested": "题干为 sin(kπ/2±α)、cos(π±α) 形式的化简求值式，或已知 sinα=3/5 且 α 为第二象限角求 cos(π+α) 的条件求值（未给象限时 cosα=±4/5、结果不唯一）；选择题、填空题为主，解答题中作为三角变换的第一步",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0333",
@@ -8654,7 +8660,7 @@
       "boardId": "SX-B09",
       "boardName": "计数与复数",
       "name": "凯恩斯静态模型",
-      "howTested": "以数学建模解答题为载体——题干给出收入、消费、投资的统计数据，要求建立 C=C₀+aY 的关系式、求平均变化率并解释参数，可能涉及最佳出售时间一类的最优化设问；题型为解答题（建模应用题）第（1）（2）（3）问",
+      "howTested": "以数学建模解答题为载体——题干给出收入、消费、投资的统计数据，要求建立 C=C₀+aY 的关系式、求平均变化率并解释参数；题型为解答题（建模应用题）第（1）（2）（3）问",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0342",
@@ -9028,7 +9034,7 @@
       "subjectCode": "HX",
       "boardId": "HX-B06",
       "boardName": "生物有机与高分子",
-      "name": "血糖",
+      "name": "浓度单位换算（血糖/葡萄糖情境）",
       "howTested": "以真实情境数据题的形式出现，题干给出体检报告上的血浆葡萄糖数值并同时标注mmol·L⁻¹与mg·dL⁻¹，要求完成两种浓度单位互化或在选项中判断是否超出参考区间；题型为选择题第3–5题与填空题中的单位换算",
       "reviewStatus": "待核",
       "p206": {
@@ -9629,7 +9635,7 @@
       "boardId": "SW-B01",
       "boardName": "细胞生物学",
       "name": "细胞",
-      "howTested": "以选择题选项与显微图像为载体，常见设项是「细胞是生命活动的基本单位」「病毒没有细胞结构但能独立完成生命活动」，或以细胞结构图与显微照片要求判断属于原核还是真核；题型为选择题第 1—2 题与填空题第一空",
+      "howTested": "以选择题选项与显微图像为载体，常见设项是「细胞是生命活动的基本单位」「病毒没有细胞结构但能独立完成生命活动」（错误项：病毒无酶系统与核糖体，必须寄生活细胞才能增殖，不能独立完成生命活动），或以细胞结构图与显微照片要求判断属于原核还是真核；题型为选择题第 1—2 题与填空题第一空",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0039",
@@ -9903,7 +9909,7 @@
       "subjectCode": "SW",
       "boardId": "SW-B01",
       "boardName": "细胞生物学",
-      "name": "彼此间相互作用",
+      "name": "系统",
       "howTested": "以选择题选项与概念图题为载体，常以「各层次能否独立完成生命活动」「细胞为什么是最基本的生命系统」设项，或以缩手反射示意图要求说明反射弧各组分如何协同；题型为选择题第 1—2 题",
       "reviewStatus": "待核",
       "p206": {
@@ -11603,7 +11609,7 @@
       "subjectCode": "SW",
       "boardId": "SW-B03",
       "boardName": "进化生物学",
-      "name": "什么观点",
+      "name": "达尔文进化论的核心观点（共同祖先与自然选择）",
       "howTested": "以材料分析题与选择题选项为载体，常见形式是给出马克思读《物种起源》后的评论，要求说明进化论在思想史上的意义，或判断「生物由共同祖先演化而来而不是神创造的」这一主张的学科价值；题型为选择题第 1—2 题与解答题第一问",
       "reviewStatus": "待核",
       "p206": {
@@ -12153,7 +12159,7 @@
       "subjectCode": "SW",
       "boardId": "SW-B03",
       "boardName": "进化生物学",
-      "name": "采集患者的生物样本",
+      "name": "精准诊断（基因测序与临床诊断流程）",
       "howTested": "以信息材料题与情境判断为载体，常以精准诊断的流程设问，要求指出该技术的关键环节或判断其与基因治疗、表型诊断的区别；题型为选择题第 1—2 题与材料分析题",
       "reviewStatus": "待核",
       "p206": {
@@ -13003,7 +13009,7 @@
       "subjectCode": "SW",
       "boardId": "SW-B04",
       "boardName": "生理学",
-      "name": "神经",
+      "name": "神经—体液调节",
       "howTested": "以体温调节与血糖调节情境题为载体，常要求补全神经—体液调节的路径、判断某调节过程中神经与激素的先后顺序，或比较该方式与单纯神经调节的差异；题型为选择题第 1—3 题与解答题第一问",
       "reviewStatus": "待核",
       "p206": {
@@ -13179,7 +13185,7 @@
       "boardId": "SW-B04",
       "boardName": "生理学",
       "name": "脊蛙",
-      "howTested": "以实验动物处理的原理题为载体，常要求说明破坏脊髓后为何仍能完成屈腿反射、或判断某反射的中枢是否位于脊髓；题型为选择题第 1—2 题与实验分析题",
+      "howTested": "以实验动物处理的原理题为载体，常要求说明去除脑（破坏大脑）保留脊髓后为何仍能完成屈腿反射，而破坏脊髓后屈腿反射为何消失、或判断某反射的中枢是否位于脊髓；题型为选择题第 1—2 题与实验分析题",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0181",
@@ -14153,7 +14159,7 @@
       "subjectCode": "SW",
       "boardId": "SW-B06",
       "boardName": "生物技术与工程",
-      "name": "人与人之间的关系",
+      "name": "生物技术的安全性与伦理（生殖性克隆人、基因编辑等）",
       "howTested": "以生物技术安全与伦理情境为载体，常要求判断某技术应用是否越出伦理边界、分析禁止生殖性克隆人的理由，或就基因编辑婴儿事件作出评价；题型为选择题第 1—3 题与开放性简答题",
       "reviewStatus": "待核",
       "p206": {
@@ -14254,7 +14260,7 @@
       "boardId": "SW-B06",
       "boardName": "生物技术与工程",
       "name": "化学诱导多能干细胞",
-      "howTested": "以干细胞类型判断与应用前景为载体，常要求区分 iPS 细胞与化学诱导多能干细胞的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力；题型为选择题第 1—3 题与材料分析题",
+      "howTested": "以干细胞类型判断与应用前景为载体，常要求比较 iPS 细胞经典转录因子诱导与化学诱导多能干细胞（iPS 的化学诱导途径）的获得方式、说明其与胚胎干细胞在伦理上的差别，或评价其在疾病治疗与器官再造中的应用潜力；题型为选择题第 1—3 题与材料分析题",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0224",
@@ -14503,7 +14509,7 @@
       "subjectCode": "SW",
       "boardId": "SW-B06",
       "boardName": "生物技术与工程",
-      "name": "应用细胞生物学",
+      "name": "细胞工程（细胞/细胞器水平操作）",
       "howTested": "以细胞工程概念辨析与实例归类为载体，常要求判断某项技术（植物组织培养、核移植、单克隆抗体制备）是否属细胞工程、说明其操作水平，或比较细胞工程与基因工程的区别；题型为选择题第 1—3 题",
       "reviewStatus": "待核",
       "p206": {
@@ -14553,7 +14559,7 @@
       "subjectCode": "SW",
       "boardId": "SW-B06",
       "boardName": "生物技术与工程",
-      "name": "按照人们的愿望",
+      "name": "基因工程的定向性（与诱变育种随机性区别）",
       "howTested": "以基因工程概念理解与转基因产品评价为载体，常要求说明基因工程的定向性、判断其与诱变育种在变异方向上的差别，或就转基因作物的利弊表态；题型为选择题第 1—3 题与开放性简答题",
       "reviewStatus": "待核",
       "p206": {
@@ -16479,7 +16485,7 @@
       "boardId": "YY-B01",
       "boardName": "听力",
       "name": "语音解码",
-      "howTested": "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一；题型为听力选择题第 1—5 题与第 6—15 题",
+      "howTested": "在听力第一节 5 段短对话与第二节长对话的原文朗读里，词尾辅音与后词开头的元音会连成一条音节链，题干多为 what／where／how much 类具体信息设问，选项为三选一；题型为听力选择题，全卷第 1—20 题原文朗读均可能出现，题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0752",
@@ -16504,7 +16510,7 @@
       "boardId": "YY-B01",
       "boardName": "听力",
       "name": "弱读与同化辨识",
-      "howTested": "听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱；题型为听力长对话第 6—15 题",
+      "howTested": "听力原文里的介词、冠词、助动词常弱读，did you／would you 类相邻音会同化成 /dʒ/，题干多为 what does the man mean 类意图设问，选项常把弱读后的虚词写成实词设陷阱；题型为听力第二节长对话与独白（2026 HB 卷第 6—20 题），题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0753",
@@ -16554,7 +16560,7 @@
       "boardId": "YY-B01",
       "boardName": "听力",
       "name": "听力推理判断",
-      "howTested": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项给四种言外之意；题型为听力第 2—3 题与第 10—15 题",
+      "howTested": "听力的短对话与长对话末句常出现 but、actually、I'd love to 类转折与委婉表达，题干为 what can we infer／what does the woman imply 类设问，选项为三选一（高考听力均为 ABC）；题型为短对话与长对话/独白均可能考推断（2026 HB 卷如第 1、2、5、11、12 题），不写死区间，以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0755",
@@ -16579,7 +16585,7 @@
       "boardId": "YY-B01",
       "boardName": "听力",
       "name": "日常对话场景设问规律",
-      "howTested": "听力第一节 5 段短对话集中在校园、餐馆、医院、车站、邮局五类场景，题干固定为 where does the conversation take place／what is the man going to do 类，选项为三选一；题型为听力第 1—5 题，每段只播一遍",
+      "howTested": "听力第一节短对话常见场景含校园、餐馆、医院、车站、邮局等，不限于五类；设问含 Where／What／Why 及建议等，以当卷为准（2026 HB 卷第 1—5 题依次为入职接待、餐厅、评论报纸照片、睡前建议、电话改期，仅第 2 题餐厅与 Where 吻合），选项为三选一；题型为听力第一节短对话（2026 HB 卷第 1—5 题），每段只播一遍；题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0756",
@@ -16604,7 +16610,7 @@
       "boardId": "YY-B01",
       "boardName": "听力",
       "name": "独白场景设问规律",
-      "howTested": "听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一；题型为听力第 16—20 题，播放两遍",
+      "howTested": "听力第二节末段独白多为新闻、科普、校园通知类材料，题干为 what is the speaker mainly talking about／who is the speaker 类主旨与身份设问，选项为三选一；题型为听力第二节末段独白通常为第 17—20 题（2026 HB 卷；第 14—16 题为讲座类独白），题号以当卷为准；第二节材料均播放两遍",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0757",
@@ -16629,7 +16635,7 @@
       "boardId": "YY-B01",
       "boardName": "听力",
       "name": "访谈场景设问规律",
-      "howTested": "听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一；题型为听力长对话第 12—15 题",
+      "howTested": "听力访谈材料由主持人提问、受访者回答构成，题干为 why did the woman start the project／what does the man think of 类因果与观点设问，选项为三选一；题型为听力访谈（2026 HB 卷 AI 声音访谈为第 11—13 题），题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0758",
@@ -16679,7 +16685,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "细节理解题",
-      "howTested": "以阅读理解 A／B 篇为主、C／D 篇次之；题干含 according to the passage、what can we learn about、which of the following is true 及 NOT／EXCEPT 限定；材料多为应用文与说明文；题型为阅读理解四选一第 21—27 题",
+      "howTested": "以阅读理解 A／B 篇为主、C／D 篇次之；题干含 according to the passage、what can we learn about、which of the following is true 及 NOT／EXCEPT 限定；材料多为应用文与说明文；题型为阅读理解四选一，细节题在 A—D 篇均可能出现（2026 HB 卷为第 21—25、28、32、33 题），题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0760",
@@ -16704,7 +16710,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "主旨大意题",
-      "howTested": "阅读理解 C／D 篇与七选五材料的主旨设问，题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；题型为阅读理解四选一第 28—31 题",
+      "howTested": "阅读理解四选一主旨大意题（main idea／mainly discuss），题干为 what is the main idea／what does the passage mainly discuss，选项为四个概括句；七选五为 7 选 5 衔接题，仅在段首或段尾总结句时按衔接题处理，不与四选一主旨题并列；题型为阅读理解四选一；2026 HB 卷未单设主旨题，主旨/主要发现常以推理题呈现（如第 35 题），题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0761",
@@ -16729,7 +16735,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "推理判断题",
-      "howTested": "阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计；题型为阅读理解四选一第 24—33 题",
+      "howTested": "阅读理解 B／C／D 篇的推断设问，题干为 what can be inferred／what does the author suggest／the writer implies，选项按推断链条设计；题型为阅读理解四选一；2026 HB 卷推理判断为第 26、27、29、31、34、35 题，题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0762",
@@ -16754,7 +16760,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "词义猜测题",
-      "howTested": "阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义；题型为阅读理解四选一第 29—32 题",
+      "howTested": "阅读理解中给生词或短语加下划线并标出行号，题干为 what does the underlined word mean／which of the following best explains “X”，选项为四个释义；题型为阅读理解四选一；2026 HB 卷词义猜测为第 30 题（oblivious to），题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0763",
@@ -16779,7 +16785,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "态度观点题",
-      "howTested": "阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档；题型为阅读理解四选一第 30—35 题",
+      "howTested": "阅读理解议论文与新闻评论类材料，题干为 what is the author's attitude towards／the writer's tone is，选项给支持、反对、客观、担忧四档；题型为阅读理解四选一；态度观点题常见于 C／D 篇议论文与评论，2026 HB 卷未单独设题，题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0764",
@@ -16804,7 +16810,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "篇章结构题",
-      "howTested": "阅读理解说明文与议论文；题干为 how is the passage organized／what is the function of paragraph 3／what will the author discuss next；选项为结构顺序或段落功能；题型为阅读理解四选一第 31—35 题",
+      "howTested": "阅读理解说明文与议论文；题干为 how is the passage organized／what is the function of paragraph 3／what will the author discuss next；选项为结构顺序或段落功能；题型为阅读理解四选一；篇章结构题在说明/议论文中考查段落功能与展开顺序，2026 HB 卷未单独设题，题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0765",
@@ -16854,7 +16860,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "说明文语篇特点",
-      "howTested": "阅读理解 C／D 篇多为科普与社科说明文，题干为 what is the finding／why does the author mention X／what can we learn about the study，材料按研究链展开；题型为阅读理解四选一第 28—32 题",
+      "howTested": "阅读理解 C／D 篇多为科普与社科说明文，题干为 what is the finding／why does the author mention X／what can we learn about the study，材料按研究链展开；2026 HB卷C篇为第28—31题城市植树说明文、D篇为第32—35题剑桥艺术审美实验报告，题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0767",
@@ -16879,7 +16885,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "议论文语篇特点",
-      "howTested": "阅读理解 D 篇与部分 C 篇为评论与议论文，题干为 what is the author's main argument／which statement would the author agree with，材料含论点、论据与反驳；题型为阅读理解四选一第 31—35 题",
+      "howTested": "议论文或评论类语篇含论点、论据与反驳，常见题干为 what is the author's main argument／which statement would the author agree with；2026 HB卷未单独设议论文，C篇第28—31题为城市植树说明文、D篇第32—35题为剑桥艺术审美实验报告；2026 HB卷第31题为C篇推理题、第32—35题为D篇实验报告题，并非议论文题号，议论文题号以当卷为准",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0768",
@@ -16954,7 +16960,7 @@
       "boardId": "YY-B02",
       "boardName": "阅读理解",
       "name": "语境猜词四线索",
-      "howTested": "阅读理解与完形中遇到生词而题干不设下划线时靠上下文自猜，题干多为 what does the word refer to／what is the author's reason，材料里的解释与举例句就是答案来源；题型为阅读理解与完形填空的通用底层动作",
+      "howTested": "阅读理解与完形中遇到生词而题干不设下划线时靠上下文自猜，题干多为 what does the underlined word or phrase mean／what does the word refer to（如2026 HB卷第30题 oblivious to＝Unaware of），材料里的解释与举例句就是答案来源；题型为阅读理解与完形填空的通用底层动作",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0771",
@@ -17029,7 +17035,7 @@
       "boardId": "YY-B03",
       "boardName": "七选五",
       "name": "逻辑连接线索",
-      "howTested": "七选五空格前后出现 however／therefore／for example／besides／instead 时，选项必须与前后构成同一种逻辑关系，题干为第 36—40 空的段中设空；题型为七选五",
+      "howTested": "七选五空格前后出现 however／therefore／for example／besides／instead 时，选项必须与前后构成同一种逻辑关系，本卷第36空为段尾总结（In short）、第37—40空为段中衔接，并非全部段中设空，位置以当卷为准；题型为七选五",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0774",
@@ -17054,7 +17060,7 @@
       "boardId": "YY-B03",
       "boardName": "七选五",
       "name": "结构呼应线索",
-      "howTested": "七选五材料多为总分或总分总结构，段首设空常是主题句、段尾设空常是结论句，题干为位于段首或段尾的空；题型为七选五第 36—40 空",
+      "howTested": "七选五材料多为总分或总分总结构，段首设空常是主题句、段尾设空常是结论句，本卷仅第36空为段尾总结、无段首设空；段首主题句、段尾结论句是通用位置功能，题号以当卷为准；题型为七选五第 36—40 空",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0775",
@@ -17079,7 +17085,7 @@
       "boardId": "YY-B03",
       "boardName": "七选五",
       "name": "段首段中段尾定位差异",
-      "howTested": "七选五五个空分布在段首、段中与段尾三种位置，题干为第 36—40 空的五选五；题型为七选五",
+      "howTested": "通用上七选五的空可分布在段首、段中、段尾三种位置；2026 HB卷第36—40空为第36空段尾总结、第37—40空段中衔接，无段首空；题型为七选五",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0776",
@@ -17929,7 +17935,7 @@
       "boardId": "YY-B08",
       "boardName": "语言基础",
       "name": "强调句",
-      "howTested": "语法填空与写作中考查 It is／was…that 结构，写作中用于突出谓语或状语，题干为第 56—65 空与写作第一节；题型为语法填空与应用文写作",
+      "howTested": "It is／was…that 强调句可用于语法填空与写作，强调主语、宾语或状语，不能强调谓语（强调谓语须用 do／does／did 加动词原形，如 He did come）；2026 HB卷第56—65空与写作第一节均未直接考查强调句，作为通用句式储备；题型为语法填空与应用文写作",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0810",
@@ -18154,7 +18160,7 @@
       "boardId": "YY-B08",
       "boardName": "语言基础",
       "name": "主题×功能表达积累法",
-      "howTested": "读后续写与应用文的长期备考，题干为写作两节的日常积累；题型为读后续写与应用文写作",
+      "howTested": "主题×功能表达积累属长期备考方法、不是某一真题题干；可挂2026 HB卷第66题应用文（Opinion 栏 Ranking My College Life Essentials）与第67题读后续写（暴风雪中 Emily 被救）做迁移练习；题型为读后续写与应用文写作",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0819",
@@ -19978,7 +19984,7 @@
       "subjectCode": "WL",
       "boardId": "WL-B01",
       "boardName": "力学",
-      "name": "常量",
+      "name": "速度的合成（合速度与分速度）",
       "howTested": "以「蜡块合速度大小的计算」「由两分速度求实际运动方向」「速度合成是否满足勾股定理」的判断与计算为载体；题型为选择题第 3–4 题",
       "reviewStatus": "待核",
       "p206": {
@@ -20128,7 +20134,7 @@
       "subjectCode": "WL",
       "boardId": "WL-B01",
       "boardName": "力学",
-      "name": "抛物线",
+      "name": "抛物线轨迹方程（消参）",
       "howTested": "以由平抛运动的位移公式消去时间得到轨迹方程、判断轨迹弯曲方向、由轨迹上一点反求初速度为载体；题型为选择题第 4–5 题与实验题的数据处理",
       "reviewStatus": "待核",
       "p206": {
@@ -21353,7 +21359,7 @@
       "subjectCode": "WL",
       "boardId": "WL-B02",
       "boardName": "振动与波",
-      "name": "各自的波长",
+      "name": "波的独立传播与叠加原理",
       "howTested": "以「两列波相遇后各自继续传播」「叠加区域内质点位移的合成」「干涉图样中加强点减弱点的判断」为载体；题型为选择题第 3–5 题与图像题",
       "reviewStatus": "待核",
       "p206": {
@@ -23228,7 +23234,7 @@
       "subjectCode": "WL",
       "boardId": "WL-B04",
       "boardName": "电磁学",
-      "name": "心脏除颤器的设备",
+      "name": "电容器的储能与瞬时放电（心脏除颤器情境）",
       "howTested": "高考不直接考查该设备的名称与操作细节；以「电容器放电能瞬间释放大量能量」的情境说明、电容器充放电能量转化的定性分析、电容器在电子设备中作用的选择题为载体，考查方式为电容储能与瞬时大电流的现象解释",
       "reviewStatus": "待核",
       "p206": {
@@ -25279,7 +25285,7 @@
       "boardId": "WL-B04",
       "boardName": "电磁学",
       "name": "调制",
-      "howTested": "以「调制的作用（把信号加载到高频载波）」「调幅与调频的区别」「为何必须用高 frequency 载波发射」为载体；题型为选择题第 2–4 题与情境应用题",
+      "howTested": "以「调制的作用（把信号加载到高频载波）」「调幅与调频的区别」「为何必须用高频载波发射」为载体；题型为选择题第 2–4 题与情境应用题",
       "reviewStatus": "待核",
       "p206": {
         "recordId": "P206-EXAM-0627",
@@ -28896,7 +28902,7 @@
       "id": "MD-HX-06",
       "subject": "化学",
       "subjectCode": "HX",
-      "name": "晶胞·KPF₆",
+      "name": "晶胞结构·均摊与密度计算",
       "familyId": "hx-晶胞",
       "familyName": "晶胞",
       "questionIds": [
@@ -29062,7 +29068,7 @@
       "id": "MD-HX-16",
       "subject": "化学",
       "subjectCode": "HX",
-      "name": "化工流程·磷酸铁",
+      "name": "化工流程·物质流向与杂质判断",
       "familyId": "hx-化工流程",
       "familyName": "化工流程",
       "questionIds": [

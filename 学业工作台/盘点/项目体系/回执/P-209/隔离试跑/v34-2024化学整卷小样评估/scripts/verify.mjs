@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(HERE, '../../../../../../../..');
+const data = JSON.parse(fs.readFileSync(path.join(HERE, '../data/2024化学整卷小样评估-v1.json'), 'utf8'));
+const mdPath = path.join(REPO, data.sourceMarkdown);
+const checks = [];
+const check = (name, ok, detail = '') => { checks.push({ name, pass: !!ok, detail: String(detail).slice(0, 200) }); if (!ok) console.error('FAIL', name, detail); };
+const s = data.summary;
+check('01 题量分值：19题/15选择/4简答/100分', s.questions === 19 && s.choiceQuestions === 15 && s.subjectiveQuestions === 4 && s.totalScore === 100);
+check('02 325张图片全部落盘', s.imagesTotal === 325 && s.imagesMissing === 0);
+check('03 三类图片计数与总数一致', s.tiny + s.figureLike + s.fragments === s.imagesTotal);
+check('04 19题均有唯一正确答案与解析标记', s.questionsWithOneAnswerAndOneAnalysis === 19 && data.rows.every((r) => r.answerMarkers === 1 && r.analysisMarkers === 1 && r.boundaryComplete));
+check('05 15道选择题均有“故选X”', s.choiceWithSelected === 15 && data.rows.filter((r) => r.type === '单选题').every((r) => /^[A-D]$/.test(r.selectedChoice)));
+check('06 题目编号连续1—19且分值合计100', data.rows.map((r) => r.question).join(',') === Array.from({ length: 19 }, (_, i) => i + 1).join(',') && data.rows.reduce((a, r) => a + r.score, 0) === 100);
+check('07 结论=有条件通过且强调图文混排', data.verdict === 'conditional-go' && data.verdictText.includes('图文混排') && data.verdictText.includes('不能按纯文本'));
+check('08 小样建议Q1+Q19、10张图与原卷行一致', data.recommendedPilot.questions.join(',') === '1,19' && data.recommendedPilot.estimatedImageReview === 10 && data.rows.find((r) => r.question === 1).images === 2 && data.rows.find((r) => r.question === 19).images === 8);
+check('09 原Markdown存在且体量合理', fs.existsSync(mdPath) && fs.statSync(mdPath).size > 20000);
+const passed = checks.filter((c) => c.pass).length;
+const failed = checks.length - passed;
+fs.mkdirSync(path.join(HERE, '../reports'), { recursive: true });
+fs.writeFileSync(path.join(HERE, '../reports/verify-report.json'), JSON.stringify({ schema: 'p209/paper-sample-assessment-verify/v1', passed, failed, total: checks.length, result: failed === 0 ? 'PASS' : 'FAIL', checks }, null, 2) + '\n');
+console.log(`P209_HB016_ASSESS_VERIFY ${failed === 0 ? 'PASS' : 'FAIL'} ${passed}/${checks.length}`);
+if (failed) process.exit(1);

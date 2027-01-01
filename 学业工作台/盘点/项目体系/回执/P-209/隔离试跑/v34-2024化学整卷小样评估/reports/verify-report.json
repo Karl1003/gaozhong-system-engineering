@@ -1,0 +1,54 @@
+{
+  "schema": "p209/paper-sample-assessment-verify/v1",
+  "passed": 9,
+  "failed": 0,
+  "total": 9,
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "01 题量分值：19题/15选择/4简答/100分",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "02 325张图片全部落盘",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03 三类图片计数与总数一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "04 19题均有唯一正确答案与解析标记",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "05 15道选择题均有“故选X”",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "06 题目编号连续1—19且分值合计100",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "07 结论=有条件通过且强调图文混排",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "08 小样建议Q1+Q19、10张图与原卷行一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "09 原Markdown存在且体量合理",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

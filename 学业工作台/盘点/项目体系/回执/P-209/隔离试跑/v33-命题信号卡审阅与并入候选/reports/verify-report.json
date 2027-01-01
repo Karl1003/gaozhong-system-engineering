@@ -1,0 +1,65 @@
+{
+  "schema": "p209/signal-card-review-verify/v1",
+  "generatedAt": "2027-01-01T09:00:00+08:00",
+  "passed": 11,
+  "failed": 0,
+  "total": 11,
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "01 审阅范围恰为3未检出+5薄弱",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "02 决定计数自洽（5新卡+3复用）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03 新卡内容层字段齐全",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "04 新卡句式为“看到…先想…发现…就判…依据…”",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "05 新卡证据真题均在v19题卡中存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "06 新卡关联卡均在v19三层中存在且不撞号",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "07 未新建3张均落到真实既有卡",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "08 来源引用均为2026评析来源表ID",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "09 新卡学科分布5科各1张（数学2张、无英语物理）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "10 排除3张与决定一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "11 未直接写入正式v19（v19仍无signalCards层）",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

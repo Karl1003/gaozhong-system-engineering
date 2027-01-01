@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.6.7
+version: 0.6.8
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.6.7 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.6.8 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -161,6 +161,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 新交互实验面板的 DOM id 先全页查重再落 HTML：`PhySpectrum` 曾沿用 `spRows/spRecord/spCsv/spSave` 与同页弹簧实验撞名，`getElementById` 静默绑定到弹簧表（真实冒烟读出 6 行弹簧表）；新面板统一改用 `spcRows/spcRecord/spcCsv/spcSave` 并全页扫描重复 id。
 - 画布绘制 helper 的签名变更必须显式传入它用到的所有外层状态（`PhySpectrumDraw` 的 `drawEnergy(ctx,L,res,state)` 曾漏 `state`，rAF 每帧 `ReferenceError`，纯函数单测不报，只有真实 Edge 冒烟三空能兜住）；新增绘制函数后必跑一次 smoke，不要只看 check。
 - `.sci-figcaption b` 标题与 `.sci-figcaption` 状态文案相邻时给标题 `margin-right:6px`，避免粗体字与状态字粘连。
+- 跨实验联调样板 `LabWaveLink v1.0.0`（`lab-wave-link.js` 110 行 UMD 模型 + `lab-wave-link.css` 26 行，接力 28）：把「换算/取整/钳制/网格寻优/单次消费」全收进纯模型，三面板只做 `consumeIncoming()` 与 `pulse(statePill)`；会话存储键 `labWaveLink_v1` 必须 `peek` 不消费、`take` 只取目标并清空、错目标不误取，无 `sessionStorage` 时内存兜底；发射接收只接中波 500–1600 kHz 按 10 kHz 取整、LC 在 L 10–500 μH/步进 10 与 C 20–1000 pF/步进 20 网格中按相对误差最小寻优（同误差优先接近默认 200/200），超界钳制并返回 `clamped:true`；切页签统一 `.subtab[data-phy].click()` 走 SPA 路由；联调按钮在浅色基底上不要写死浅粉文字（对比度不足），只加粉色边框 + 内阴影 + hover 淡粉背景并用真实截图复核；`prefers-reduced-motion` 下关闭 `.wl-flash` 脉冲；契约计数以 clean 树实跑为准（modules 105 / support 81 / pages 19 / runtime 213 / legacy 5，套件 `lab-phy-wave-link`）。
 
 ## 硬验收（可机检）
 

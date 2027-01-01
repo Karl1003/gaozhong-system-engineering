@@ -1,0 +1,250 @@
+{
+  "schema": "p209/question-sample-verify/v1",
+  "generatedAt": "2027-01-01",
+  "result": "PASS",
+  "passed": 42,
+  "failed": 0,
+  "total": 42,
+  "summary": {
+    "questions": 2,
+    "images": 73,
+    "imagesQ13": 36,
+    "imagesQ14": 37,
+    "assetsTotalBytes": 170569,
+    "textCharsQ13": 245,
+    "textCharsQ14": 427,
+    "defects": {
+      "total": 15,
+      "sourceLevel": 1,
+      "q13": 6,
+      "q14": 8
+    },
+    "needsHumanReview": {
+      "entries": 8,
+      "singleImages": 6,
+      "groupEntries": 2,
+      "groupFiles": 67
+    },
+    "dataSha256": "4e4b15280055980e1733a36d196f93b01d1527ab5c6c7f8a0bae2c458b88c482",
+    "htmlSha256": "ac4d02db8e910e4b1b6bd94d612f2c2596ed6661fde34bbc5f3c139a049a1866"
+  },
+  "checks": [
+    {
+      "name": "01 schema=p209/question-sample/v1 · version=v1 · questions=2 · questionNumbers=[13,14]",
+      "pass": true,
+      "detail": "schema=p209/question-sample/v1 version=v1 questions=2"
+    },
+    {
+      "name": "02 两题题型=单选题、分值=3，且与源题号标记一致",
+      "pass": true,
+      "detail": "Q13 单选题/3 | Q14 单选题/3"
+    },
+    {
+      "name": "03 源文切分得 19 题（1—19 连续）；Q13 标记在 L77 行内、Q14 标记在 L81 行内、Q15 标记在 L85 行内",
+      "pass": true,
+      "detail": "count=19 L13=77 L14=81 L15=85"
+    },
+    {
+      "name": "04 清单 73 张、文件名 093.jpg—165.jpg 连续；Q13=36、Q14=37（独立扫描源：Q13 区间 36 张、Q14 区间 37 张）",
+      "pass": true,
+      "detail": "inv=73 q13=36 q14=37 src=36/37"
+    },
+    {
+      "name": "05 清单宽高与独立重测值一致（73/73）",
+      "pass": true,
+      "detail": "73/73"
+    },
+    {
+      "name": "06 清单 bytes/sha256 与源文件逐字节一致（73/73）",
+      "pass": true,
+      "detail": "0 不一致"
+    },
+    {
+      "name": "07 清单 role 分布符合口径（stem-figure 2 / stem-formula 18 / option-formula 12 / option-equation 2 / analysis-formula 33 / analysis-structure 4 / analysis-equation 2）",
+      "pass": true,
+      "detail": "{\"stem-formula\":18,\"stem-figure\":2,\"option-formula\":12,\"analysis-formula\":33,\"option-equation\":2,\"analysis-structure\":4,\"analysis-equation\":2}"
+    },
+    {
+      "name": "08 清单 section 分布 = stem 20 / options 14 / analysis 39；每张 srcLine = 该图在源 MD 的实际行号、且落在本题源行区间（Q13 L77—81、Q14 L81—85）",
+      "pass": true,
+      "detail": "stem=20 options=14 analysis=39"
+    },
+    {
+      "name": "09 assets/ 恰为 73 张原图（无多余文件、名字不变）",
+      "pass": true,
+      "detail": "count=73"
+    },
+    {
+      "name": "10 assets 73/73 与源逐字节一致（sha256 + 字节数）",
+      "pass": true,
+      "detail": "73/73"
+    },
+    {
+      "name": "11 assets 总大小 = 清单字节合计且 < 1 MB",
+      "pass": true,
+      "detail": "170569 B"
+    },
+    {
+      "name": "12 独立扫描源 Q13+Q14 区间得图序 = 093.jpg—165.jpg（73 张，无重复）",
+      "pass": true,
+      "detail": "n=73 first=093.jpg last=165.jpg"
+    },
+    {
+      "name": "13 数据块级文档顺序（Q13 题面→选项→答案→解析，再 Q14 同）= 源图序 093—165",
+      "pass": true,
+      "detail": "blocks=73 first=093.jpg last=165.jpg"
+    },
+    {
+      "name": "14 图片引用总数 = 73，无重复、无缺图（块引用 73 = 清单 73），且每张被引图都在 assets/",
+      "pass": true,
+      "detail": "refs=73 unique=73"
+    },
+    {
+      "name": "15 全部图块字段齐全（file/width/height/alt/role/srcLine），alt 非空（>6 字符）、srcLine 为正整数",
+      "pass": true,
+      "detail": "blocks=73"
+    },
+    {
+      "name": "16 alt 口径：6 张图/结构式 alt 以「据图面：」开头（100/140/147/149/150/152），其余 67 张统一为「公式/符号片段（源图，未转写）」",
+      "pass": true,
+      "detail": "据图面=6 统一=67"
+    },
+    {
+      "name": "17 Q13 题面 8 图 = 093—100，首块为 093 图、末块为 100 图（在「下列说法错误的是（ ）」之后），无图丢在选项外",
+      "pass": true,
+      "detail": "093.jpg,094.jpg,095.jpg,096.jpg,097.jpg,098.jpg,099.jpg,100.jpg"
+    },
+    {
+      "name": "18 Q13 选项 4 项 A—D，行内图文：A→101,102；B→103,104；C→105,106；D→107,108,109；每项首块为以本项字母开头的文本块",
+      "pass": true,
+      "detail": "A→101.jpg+102.jpg | B→103.jpg+104.jpg | C→105.jpg+106.jpg | D→107.jpg+108.jpg+109.jpg"
+    },
+    {
+      "name": "19 Q14 题面 12 图 = 129—140（末块为 140 图，位于「（ ）」之后）；选项 4 项 A—D：A→141；B→142,143；C→144；D→145",
+      "pass": true,
+      "detail": "A→141.jpg | B→142.jpg+143.jpg | C→144.jpg | D→145.jpg"
+    },
+    {
+      "name": "20 答案字母与源「正确答案」字段一致：Q13=C、Q14=B；均为 A—D 单字母；selectedChoice=「故选X」同字母",
+      "pass": true,
+      "detail": "Q13 C/C (src \"C\") | Q14 B/B (src \"B\")"
+    },
+    {
+      "name": "21 answerBlocks：Q13=[text「C」@L77]、Q14=[text「B」@L81]，与答案字母一致",
+      "pass": true,
+      "detail": "[[{\"type\":\"text\",\"text\":\"C\",\"srcLine\":77}],[{\"type\":\"text\",\"text\":\"B\",\"srcLine\":81}]]"
+    },
+    {
+      "name": "22 Q13 解析 19 图 = 110—128；文本含 A、/B、/C、/D、 段首；首文本=「本题考查了溶液中的离子浓度分布及浓度比较…」；末文本含「故选C」",
+      "pass": true,
+      "detail": "imgs=19 first=110.jpg last=128.jpg"
+    },
+    {
+      "name": "23 Q14 解析 20 图 = 146—165；文本含 A、/B、/C、/D、 段首；C 项=「C、见分析，正确」；末文本含「故选B」",
+      "pass": true,
+      "detail": "imgs=20 first=146.jpg last=165.jpg"
+    },
+    {
+      "name": "24 Q13 文本块去图去标记后 = 源段逐字（squash 后相等）",
+      "pass": true,
+      "detail": "act=245 src=245"
+    },
+    {
+      "name": "25 Q14 文本块去图去标记后 = 源段逐字（squash 后相等）",
+      "pass": true,
+      "detail": "act=427 src=427"
+    },
+    {
+      "name": "26 源锚点：Q13 mdStartLine=77/mdEndLine=81；Q14 mdStartLine=81/mdEndLine=85；anchors 行号 = 77/77/77/77 与 81/81/81/81，偏移单调且在块内",
+      "pass": true,
+      "detail": "Q13 L77–L81 | Q14 L81–L85"
+    },
+    {
+      "name": "27 源缺陷条目结构完整（id/where/kind/text 非空；id 唯一且按题编号）：Q13=6 条 Q14=8 条",
+      "pass": true,
+      "detail": "Q13-D1/boundary-glue Q13-D2/marker-glue Q13-D3/inline-options Q13-D4/sentence-punctuation-missing Q13-D5/figure-position Q13-D6/text-image-mixed | Q14-D1/boundary-glue Q14-D2/marker-glue Q14-D3/option-separator-inconsistent Q14-D4/sentence-punctuation-missing Q14-D5/image-glue Q14-D6/suspect-ocr-residue Q14-D7/terse-analysis Q14-D8/figure-position"
+    },
+    {
+      "name": "28 Q13 源缺陷内容登记到位：题号粘连「故选D」、标记粘连「正确答案C解析」、行内选项、缺标点「故选C」、100 在（ ）后、纯文本「pH=7」",
+      "pass": true,
+      "detail": "「13题型：单选题|分值: 3分」紧贴 Q12 解析末句「…错误故选D 」之后（L77），「14题型：单选题|分值: 3分」紧贴 Q13 解析末「…正确故选C 」之后（L81）；已按切分正则剥离题号标记，未改文字。|「正确答案C解析本题考查"
+    },
+    {
+      "name": "29 Q14 源缺陷内容登记到位：「正确答案B解析」「A电解」分隔不一致、「书写首先」缺标点、连续图 ![151]![152]![153]、「共删除6mol」、C 项仅「见分析」、![140] 位置",
+      "pass": true,
+      "detail": "「14题型：单选题|分值: 3分」紧贴 Q13 解析末「…正确故选C 」之后（L81），「15题型：单选题|分值: 3分」紧贴 Q14 解析末「…正确故选B 」之后（L85）；已按切分正则剥离题号标记，未改文字。|「正确答案B解析本题考查了"
+    },
+    {
+      "name": "30 卷级缺陷：源 MD 头 `images: 325` 与正文说明行「配图：0」矛盾已登记；缺陷均声明原样保留/未臆补/未改源",
+      "pass": true,
+      "detail": "HB016-D0"
+    },
+    {
+      "name": "31 needsHumanReview 单图 6 条 = 100/140/147/149/150/152；组 2 条（Q13 35 张 + Q14 32 张）；并集覆盖 73 张不重不漏",
+      "pass": true,
+      "detail": "singles=6 group=67 union=73"
+    },
+    {
+      "name": "32 needsHumanReview 条目有 kind 与 reason：单图 kind ∈ {figure, structure}；组 kind=formula-fragments 且 reason 含「高图题公式片段未逐张转写」",
+      "pass": true,
+      "detail": "100.jpg/figure GROUP/formula-fragments 140.jpg/figure 147.jpg/structure 149.jpg/structure 150.jpg/structure 152.jpg/structure GROUP/formula-fragments"
+    },
+    {
+      "name": "33 index.html 存在且恰含 73 个 <img>，src 全为 assets/ 相对路径",
+      "pass": true,
+      "detail": "refs=73"
+    },
+    {
+      "name": "34 HTML 图序 = assets/093.jpg … assets/165.jpg（与源一致）",
+      "pass": true,
+      "detail": "assets/093.jpg … assets/165.jpg"
+    },
+    {
+      "name": "35 HTML 分区计数：#q13 36 图（题面+选项 17、解析 19）、#q14 37 图（题面+选项 17、解析 20）；两题各 4 个选项容器",
+      "pass": true,
+      "detail": "q13 body=17 sol=19 | q14 body=17 sol=20"
+    },
+    {
+      "name": "36 HTML 无外链/外部资源：无 http(s)://、无 <link>、无外链 script、无 @import、无 url(http)、无协议相对 src/href",
+      "pass": true,
+      "detail": "len=26645"
+    },
+    {
+      "name": "37 HTML 无 base64 内嵌图（data:image）",
+      "pass": true,
+      "detail": "no data:image"
+    },
+    {
+      "name": "38 HTML 双态开关存在且默认隐藏答案：body.answers-hidden、只看题面/显示答案与解析、aria-pressed、classList.toggle",
+      "pass": true,
+      "detail": "default hidden"
+    },
+    {
+      "name": "39 HTML hash 路由：#all / #q13 / #q14 及 -a 答案态（#q13-a/#q14-a/#all-a），题筛选链接 data-q=all/q13/q14",
+      "pass": true,
+      "detail": "routes ok"
+    },
+    {
+      "name": "40 HTML 73 个 img 的 width/height/alt 属性与数据一致",
+      "pass": true,
+      "detail": "73 img attrs"
+    },
+    {
+      "name": "41 HTML 73 个 figure 且 figcaption = 「file · W×H · role 中文名」（与数据逐张一致）",
+      "pass": true,
+      "detail": "figcaptions 73"
+    },
+    {
+      "name": "42 确定性：两次重建 data / index.html / assets(73) 哈希一致",
+      "pass": true,
+      "detail": "data=4e4b15280055 html=ac4d02db8e91 assets=a33a7bb82a26"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "E1 Edge 无头渲染证据图（Q13 题面态 / Q14 答案态）",
+      "pass": true,
+      "detail": "edge-q13.png, edge-q14-answers.png"
+    }
+  ]
+}

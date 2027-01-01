@@ -224,6 +224,11 @@ check('47 G-08逐句差异挂账存在', a.gaps.some((g) => g.id === 'G-08' && g
 const alc = (cs.migration && cs.migration.assessmentLevelChanges) || {};
 const expectAlc = { YW: '5→3', SX: '3→3', YY: '3→3', WL: '5→3', HX: '4→4', SW: '4→3' };
 check('48 2025学业质量水平级数变化已并入考标审计且引用的差异包存在', Object.keys(alc).length === 6 && Object.entries(expectAlc).every(([code, v]) => alc[code] && alc[code].levelCount2020to2025 === v && alc[code].before && alc[code].after) && !!(cs.migration && cs.migration.curriculumDiffPack) && fs.existsSync(path.join(REPO, cs.migration.curriculumDiffPack)));
+const eac = (cs.migration && cs.migration.examAdviceChanges) || {};
+const eap = cs.migration && cs.migration.examAdviceDiffPack ? path.join(REPO, cs.migration.examAdviceDiffPack) : null;
+let eapJson = null;
+try { eapJson = eap && fs.existsSync(eap) ? readJson(eap) : null; } catch {}
+check('49 2025考试建议实质变化已并入考标审计且引用的变化包有效', Object.keys(eac).length === 6 && ['YW', 'SX', 'YY', 'WL', 'HX', 'SW'].every((code) => eac[code] && eac[code].chars2025 > 0 && eac[code].highlights >= 4 && typeof eac[code].headline === 'string' && eac[code].headline.length > 8) && !!eapJson && eapJson.schema === 'p209/curriculum-exam-advice-diff/v1' && eapJson.subjects.length === 6);
 
 const passed = checks.filter((c) => c.pass).length;
 const failed = checks.length - passed;

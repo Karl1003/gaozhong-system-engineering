@@ -1,0 +1,133 @@
+{
+  "generatedAt": "2027-01-01",
+  "schema": "p209/curriculum-exam-advice-diff/v1",
+  "files": [
+    {
+      "file": "data/考试建议变化-v1.json",
+      "bytes": 164504,
+      "sha256": "d9fb0e1777ac63229866216f2be20ff565b6e57c92c918fc18638d6d0e64658e"
+    },
+    {
+      "file": "原始摘录/2020-语文.txt",
+      "bytes": 4128,
+      "sha256": "92a30f92a1b2bb7c8ad0ad9b5e5d08a9d067684034cf3d6d16262aefd8c73b6c"
+    },
+    {
+      "file": "原始摘录/2025-语文.txt",
+      "bytes": 7596,
+      "sha256": "d40cb67de09d0c367b9112e40124788499ae787649f66d57d5bb14f415bdccaa"
+    },
+    {
+      "file": "原始摘录/2020-数学.txt",
+      "bytes": 3837,
+      "sha256": "15310f3086e0df25fab4a3df472927b577d66b902109a9b56f43c070528480ac"
+    },
+    {
+      "file": "原始摘录/2025-数学.txt",
+      "bytes": 5625,
+      "sha256": "369036a5f3263d24aa19c889e5dd8a1599c067fa3c74ea0c51a52d587446e5ec"
+    },
+    {
+      "file": "原始摘录/2020-英语.txt",
+      "bytes": 26307,
+      "sha256": "1527cba1017799fecc2b46ab41ba839c7dee86c24e27f5a2271127430ef311fc"
+    },
+    {
+      "file": "原始摘录/2025-英语.txt",
+      "bytes": 11302,
+      "sha256": "68533ed644b9d763e01908cb3a29cb1322925039c1fc91f3de77b46c853afe94"
+    },
+    {
+      "file": "原始摘录/2020-物理.txt",
+      "bytes": 12699,
+      "sha256": "e66c8920fa46646a6885b93ca75a36a91d62a6dafd7d25e79635fbfa71201cf9"
+    },
+    {
+      "file": "原始摘录/2025-物理.txt",
+      "bytes": 6084,
+      "sha256": "82cd733edf911e54c3dd141b773a96f42083fb65a13176a474b1772f56629dc6"
+    },
+    {
+      "file": "原始摘录/2020-化学.txt",
+      "bytes": 7278,
+      "sha256": "2e78fd2b0136cda596b120ecab875a5ccda4a08b675af3d730f1506ddf6a1ee3"
+    },
+    {
+      "file": "原始摘录/2025-化学.txt",
+      "bytes": 9925,
+      "sha256": "24af6566511eba9f3c6904817900dc971d414ebc9e28b50a52a7497e8ef08efe"
+    },
+    {
+      "file": "原始摘录/2020-生物.txt",
+      "bytes": 2306,
+      "sha256": "f24573656ae60e76000181d13b709b41e45b17dd2b062852209c7f3fa14577c9"
+    },
+    {
+      "file": "原始摘录/2025-生物.txt",
+      "bytes": 6608,
+      "sha256": "b943d430c15ea686e1e7058013d2dbadf37d4cead406f3e9a794234b4f8a776f"
+    }
+  ],
+  "summary": [
+    {
+      "subject": "语文",
+      "chars2020": 1386,
+      "chars2025": 2550,
+      "sentences2020": 27,
+      "sentences2025": 52,
+      "newOrRewrittenCount": 40,
+      "removedOrRewrittenCount": 15,
+      "highlights": 5
+    },
+    {
+      "subject": "数学",
+      "chars2020": 1283,
+      "chars2025": 1875,
+      "sentences2020": 22,
+      "sentences2025": 47,
+      "newOrRewrittenCount": 46,
+      "removedOrRewrittenCount": 21,
+      "highlights": 6
+    },
+    {
+      "subject": "英语",
+      "chars2020": 13564,
+      "chars2025": 3784,
+      "sentences2020": 162,
+      "sentences2025": 82,
+      "newOrRewrittenCount": 81,
+      "removedOrRewrittenCount": 161,
+      "highlights": 6
+    },
+    {
+      "subject": "物理",
+      "chars2020": 4302,
+      "chars2025": 2040,
+      "sentences2020": 79,
+      "sentences2025": 40,
+      "newOrRewrittenCount": 19,
+      "removedOrRewrittenCount": 58,
+      "highlights": 5
+    },
+    {
+      "subject": "化学",
+      "chars2020": 2481,
+      "chars2025": 3333,
+      "sentences2020": 32,
+      "sentences2025": 67,
+      "newOrRewrittenCount": 67,
+      "removedOrRewrittenCount": 32,
+      "highlights": 6
+    },
+    {
+      "subject": "生物",
+      "chars2020": 778,
+      "chars2025": 2212,
+      "sentences2020": 15,
+      "sentences2025": 54,
+      "newOrRewrittenCount": 54,
+      "removedOrRewrittenCount": 15,
+      "highlights": 6
+    }
+  ]
+}

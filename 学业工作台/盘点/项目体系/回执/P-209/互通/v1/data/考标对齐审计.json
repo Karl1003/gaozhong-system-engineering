@@ -688,7 +688,64 @@
           "evidence": "2025（二）学业质量描述“分为由低到高的3级水平”；（三）应用；2020（三）“一、二级…三、四级…”"
         }
       },
-      "curriculumDiffPack": "学业工作台/盘点/项目体系/回执/P-209/数据采集/20270101-课标2025对2020变化-v1/data/课标2025对2020变化清单-v1.json"
+      "curriculumDiffPack": "学业工作台/盘点/项目体系/回执/P-209/数据采集/20270101-课标2025对2020变化-v1/data/课标2025对2020变化清单-v1.json",
+      "examAdviceChanges": {
+        "YW": {
+          "subject": "语文",
+          "chars2020": 1386,
+          "chars2025": 2550,
+          "sentenceLevelNewOrRewritten": 40,
+          "sentenceLevelRemovedOrRewritten": 15,
+          "highlights": 5,
+          "headline": "结构改为「考试设计理念—考试要素—试卷结构—命题蓝图—试题命制要求」，从原则宣示转为可操作的考试设计流程。"
+        },
+        "SX": {
+          "subject": "数学",
+          "chars2020": 1283,
+          "chars2025": 1875,
+          "sentenceLevelNewOrRewritten": 46,
+          "sentenceLevelRemovedOrRewritten": 21,
+          "highlights": 6,
+          "headline": "结构重构为「考试理念—考试设计—试题命制」，考试理念先列育人导向、素养发展、数学本质、思维考查。"
+        },
+        "YY": {
+          "subject": "英语",
+          "chars2020": 13564,
+          "chars2025": 3784,
+          "sentenceLevelNewOrRewritten": 81,
+          "sentenceLevelRemovedOrRewritten": 161,
+          "highlights": 6,
+          "headline": "结构重构为「考试性质和目的—考试基本原则—考试设计—试题命制」，2020 的大量例题与「考查内容」章节退出。"
+        },
+        "WL": {
+          "subject": "物理",
+          "chars2020": 4302,
+          "chars2025": 2040,
+          "sentenceLevelNewOrRewritten": 19,
+          "sentenceLevelRemovedOrRewritten": 58,
+          "highlights": 5,
+          "headline": "结构改为「考试设计要求（考试内容、试卷结构）—命题建议」，删除 2020 的两道试题案例（蹦极、密封盒）。"
+        },
+        "HX": {
+          "subject": "化学",
+          "chars2020": 2481,
+          "chars2025": 3333,
+          "sentenceLevelNewOrRewritten": 67,
+          "sentenceLevelRemovedOrRewritten": 32,
+          "highlights": 6,
+          "headline": "结构新增「考试理念—考试规划—试卷结构—命题蓝图—试题命制」，2020 的「命题框架」「典型试题（青蒿素）」不再保留。"
+        },
+        "SW": {
+          "subject": "生物",
+          "chars2020": 778,
+          "chars2025": 2212,
+          "sentenceLevelNewOrRewritten": 54,
+          "sentenceLevelRemovedOrRewritten": 15,
+          "highlights": 6,
+          "headline": "由 2020 的「考试目的+命题原则+命题程序」扩写为「考试设计—测试结构—命题蓝图—试题命制—评分要求」完整链条。"
+        }
+      },
+      "examAdviceDiffPack": "学业工作台/盘点/项目体系/回执/P-209/数据采集/20270101-课标2025考试建议变化-v1/data/考试建议变化-v1.json"
     }
   },
   "fourWingsCodebook": {

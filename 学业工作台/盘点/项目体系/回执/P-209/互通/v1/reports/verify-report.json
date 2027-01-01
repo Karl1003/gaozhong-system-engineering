@@ -3,9 +3,9 @@
   "packageId": "p209-interop-v1",
   "version": "1.0.0",
   "generatedAt": "2026-12-31T21:21:10+08:00",
-  "passed": 57,
+  "passed": 58,
   "failed": 0,
-  "total": 57,
+  "total": 58,
   "result": "PASS",
   "checks": [
     {
@@ -31,7 +31,7 @@
     {
       "name": "01 输出哈希一致:alignment",
       "pass": true,
-      "detail": "981cc26d1091829a903b5a956364b71ab4640b3bf2630f70fbc1e7f8e3342bc2"
+      "detail": "baae24897d4fcf2b7c14b3d5d5cd0b0dd69b7b880c3f255a1eb68cfe925bbcef"
     },
     {
       "name": "02 源文件台账全部存在且哈希一致",
@@ -292,6 +292,11 @@
       "name": "48 2025学业质量水平级数变化已并入考标审计且引用的差异包存在",
       "pass": true,
       "detail": ""
+    },
+    {
+      "name": "49 2025考试建议实质变化已并入考标审计且引用的变化包有效",
+      "pass": true,
+      "detail": ""
     }
   ],
   "outputHashes": {
@@ -308,8 +313,8 @@
       "bytes": 3334267
     },
     "alignment": {
-      "sha256": "981cc26d1091829a903b5a956364b71ab4640b3bf2630f70fbc1e7f8e3342bc2",
-      "bytes": 49441
+      "sha256": "baae24897d4fcf2b7c14b3d5d5cd0b0dd69b7b880c3f255a1eb68cfe925bbcef",
+      "bytes": 52144
     }
   }
 }

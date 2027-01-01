@@ -11,6 +11,7 @@ const LIB_PATH = path.join(P209, '隔离试跑', 'v19-应试判断逻辑库-v2.1
 const PHYS_PATH = path.join(P209, '隔离试跑', '物理15题判断卡-v1', 'data', '物理15题判断卡-v1.json');
 const MODELS_PATH = path.join(P209, '隔离试跑', 'v26-统一题目模型层', 'data', 'unified-model-cards.json');
 const CURRICULUM_DIFF_PATH = path.join(P209, '数据采集', '20270101-课标2025对2020变化-v1', 'data', '课标2025对2020变化清单-v1.json');
+const EXAM_ADVICE_DIFF_PATH = path.join(P209, '数据采集', '20270101-课标2025考试建议变化-v1', 'data', '考试建议变化-v1.json');
 const TRIAL = path.join(P209, '隔离试跑');
 const DATA_OUT = path.join(HERE, 'data');
 const REPORT_OUT = path.join(HERE, 'reports');
@@ -923,6 +924,18 @@ const assessmentLevelChanges = curriculumDiff
     evidence: s.levelChange.evidence,
   }]))
   : null;
+const examAdviceDiff = fs.existsSync(EXAM_ADVICE_DIFF_PATH) ? readJson(EXAM_ADVICE_DIFF_PATH) : null;
+const examAdviceChanges = examAdviceDiff
+  ? Object.fromEntries(examAdviceDiff.subjects.map((s) => [s.code, {
+    subject: s.subject,
+    chars2020: s.counts.chars2020,
+    chars2025: s.counts.chars2025,
+    sentenceLevelNewOrRewritten: s.counts.newOrRewrittenCount,
+    sentenceLevelRemovedOrRewritten: s.counts.removedOrRewrittenCount,
+    highlights: s.highlights.length,
+    headline: s.highlights[0].claim,
+  }]))
+  : null;
 
 const alignmentAudit = {
   schema: 'p209/assessment-alignment/v1',
@@ -968,6 +981,8 @@ const alignmentAudit = {
       sentenceLevelDiffDone: false,
       assessmentLevelChanges,
       curriculumDiffPack: rel(CURRICULUM_DIFF_PATH),
+      examAdviceChanges,
+      examAdviceDiffPack: rel(EXAM_ADVICE_DIFF_PATH),
     },
   },
   fourWingsCodebook: FOUR_WINGS,

@@ -6,6 +6,7 @@
   var LIQ_BOT = C.sphere(0.02, 12, 6);
   var SEGS = [0.03, 0.06, 0.09, 0.12].map(function (h) { return { h: h, mesh: C.cylinder(0.019, 0.019, h, 12, true) }; });
   var MARK = C.box(0.014, 0.002, 0.002), GLOSS = C.box(0.006, 0.12, 0.003), DOT = C.sphere(0.005, 6, 4), BUB = C.sphere(0.0035, 6, 4), SED = C.cylinder(0.0215, 0.0175, 0.016, 12, true);
+  var OILS = C.cylinder(0.0175, 0.0175, 0.0022, 12, true), OILD = C.sphere(0.0028, 6, 4);
   M.add('testTube', '试管', '玻璃试管：用于少量试剂的反应与比色（如浓度对化学平衡的影响）。可放在试管架上；加热时须用试管夹并先均匀预热，管口不能对着人。', [0.075, 0.23, 0.075], function (d, t) {
     d = d || {};
     var out = [], glass = [196, 226, 236], tm = M.sec(t), lvl = Math.max(0, Math.min(1, M.ramp(d, t, 'level', 0.8)));
@@ -39,6 +40,18 @@
         }
         if (ease > 0.72) {
           for (var sd = 0; sd < 4; sd++) out.push(it(DOT, [Math.cos(sd * 1.9) * 0.008, 0.016 + (sd % 2) * 0.002, Math.sin(sd * 1.9) * 0.007], [226, 196, 72], { alpha: 0.8 }));
+        }
+      }
+      if (d.oil) {
+        var op = M.ease(M.prog(d, t, 'oil', 1.6));
+        if (d.oilFadeAt != null) op *= 1 - M.ease(M.prog(d, t, 'oilFade', 2.2));
+        if (op > 0.02) {
+          var oy = 0.026 + pick.h * 0.95;
+          out.push(it(OILS, [0, oy, 0], [236, 200, 108], { alpha: 0.6 * op, spec: 0.6, double: true }));
+          for (var oi = 0; oi < 5; oi++) {
+            var oa = oi * 1.26 + 0.3, orr = 0.004 + (oi % 2) * 0.004;
+            out.push(it(OILD, [Math.cos(oa) * orr, oy + 0.0012 + (oi % 2) * 0.0008, Math.sin(oa) * orr], [244, 214, 128], { alpha: 0.78 * op, spec: 0.65 }));
+          }
         }
       }
       if (d.swirlAt != null) {

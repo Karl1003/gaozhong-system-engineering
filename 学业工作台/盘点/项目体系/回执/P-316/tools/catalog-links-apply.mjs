@@ -21,6 +21,7 @@ const relations = {
 
 const links = {
   'HX-LAB-11': { recipeIds: ['chem-bench-titration'], relation: 'variant', note: '目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式' },
+  'HX-LAB-12': { recipeIds: ['chem-bench-hydrolysis'], relation: 'exact', note: '目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖' },
   'HX-LAB-13': { recipeIds: ['chem-bench-plating'], relation: 'exact', note: '' },
   'HX-LAB-15': { recipeIds: ['chem-bench-electrolysis'], relation: 'exact', note: '' },
   'HX-LAB-17': { recipeIds: ['chem-bench-complex'], relation: 'exact', note: '目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖' },

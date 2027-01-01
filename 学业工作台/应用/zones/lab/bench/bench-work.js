@@ -57,7 +57,7 @@
       if (d.precip) tags.push('生成沉淀');
       if (d.turbid) tags.push('溶液变浑浊');
       if (d.warm) tags.push('手触杯壁微热（放热）');
-      if (d.oil) tags.push('液面出现油状液层');
+      if (d.oil && !d.oilQuiet) tags.push('液面出现油状液层');
       if (d.coated || d.deposit) tags.push('电极表面析出红色铜');
       if (d.steam) tags.push('逸出水蒸气');
       if (d.boiling) tags.push('液体沸腾');

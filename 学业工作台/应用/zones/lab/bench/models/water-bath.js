@@ -21,6 +21,16 @@
       out.push(it(C.cylinder(0.013, 0.013, 0.075, 10, true), [tx, 0.137, tz], shown, { alpha: 0.85 }));
       out.push(it(RIM, [tx, 0.231, tz], [220, 238, 242], { alpha: 0.55, double: true }));
       out.push(it(C.cylinder(0.017, 0.017, 0.002, 10, true), [tx, 0.175, tz], [Math.min(255, shown[0] + 20), Math.min(255, shown[1] + 20), Math.min(255, shown[2] + 20)], { alpha: 0.55, double: true }));
+      if (d.oil) {
+        var oop = M.ease(M.prog(d, t, 'oil', 1.5));
+        if (d.oilFadeAt != null) oop *= 1 - M.ease(M.prog(d, t, 'oilFade', 2.2));
+        if (oop > 0.02) {
+          out.push(it(C.cylinder(0.0125, 0.0125, 0.0024, 10, true), [tx, 0.1765, tz], [236, 200, 108], { alpha: 0.62 * oop, spec: 0.6, double: true }));
+          for (var oi = 0; oi < 4; oi++) {
+            out.push(it(C.sphere(0.0022, 5, 3), [tx + Math.cos(oi * 1.9) * 0.0055, 0.178, tz + Math.sin(oi * 1.9) * 0.0055], [244, 214, 128], { alpha: 0.8 * oop }));
+          }
+        }
+      }
     }
     out.push(it(CURTAIN, [-0.025, 0.106, -0.025], [126, 190, 226], { alpha: 0.28, double: true }));
     out.push(it(PANEL, [0.114, 0.052, 0.114], [20, 28, 33], { spec: 0.35 }));

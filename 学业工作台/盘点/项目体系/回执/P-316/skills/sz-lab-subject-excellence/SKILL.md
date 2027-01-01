@@ -131,3 +131,15 @@ ote，由目录侧裁定，不擅自改目录卡正文。
 - 目录底账脚本 `catalog-links-apply.mjs` 已改为从 `window.LAB_EXTERNAL=` 之后的第一个 `(function (C) {` 截断重写，能同时清掉历史上无 MARK 的旧映射块；每次改映射先跑脚本，再确认文件内 `P-316 bench3d links v1` 与 `(function (C) {` 各只有 1 处。
 - 验收命令：`bench-test.cjs`（期望 `MODELS 56 / 1082 items / 0 bad`、`ANIM 25/0`、`RECIPES 33`、`SOLVE 33/33`、`CATALOG 21 映射 / 23 卡内配方 / 33 配方`），`round28-chem-smoke.mjs`（真实 Edge 14/14），`fulllab-3d-test.cjs` 59/59、`check-fulllab-3d.cjs` 59/59、`check-lab-data-bridge.cjs` 33/33。
 - 常见坑：`KSCN` 滴到③号黄色对照管必须给 warn（不要照着“FeCl₃ 管都可能变红”放行）；记录本结论断言用 `p.conclusion.lines`，条目里没有顶层 `conclusion` 字符串；新增试剂后 `full-lab-data.js` 的 `reagents` 数量变化不影响现有测试，但需保持 `waste` 与 `tags` 完整。
+
+## 十三、盐类水解、胶体/油层过渡与画布遮挡（第二十九轮）
+
+- 需要“液面上的薄物件”（pH 试纸、油层、滤纸等）时，先考虑本页是画布**画家算法**而非 Z-buffer：`fulllab-3d-core.js` 按面 centroid 深度从远到近绘制，同一块大顶面（centroid 更靠近相机）会整块盖住放在远端的小物件。`ph-paper.js` 最初一块整瓷板 + 两条试纸，结果只有近侧蓝条可见、远侧红条像素为 0；把瓷板拆成左右两块独立底板（`PLATE/TOP` 各放各的试纸）后红条 187 像素、蓝条 193 像素，干燥时两条淡黄试纸也都可见。以后遇到“数据对、截图里某件小东西消失”，先按这种面 centroid 排序问题排查，不要只怀疑颜色或坐标。
+- 烧杯新增 `lift`（坐三脚架，整体抬高，默认 0.18 与 `evaporatingDish` 一致）、`colloid`（红褐色胶体：透明液 + 大柔光团 + 9 颗低速悬浮小颗粒，与 `precip` 沉底颗粒区分）与 `oilFadeAt/oilFadeDur`（油层 2.2 s 渐隐，`op<=0.02` 不再画）；试管与 `water-bath.js` 管口也支持 `oil/oilFadeAt/oilFadeDur`，`water-bath` 油层画在试管液面 `y≈0.1765`，渐隐后自动消失。
+- `autoPhenomena` 扫描 `d.oil` 会自动生成“液面出现油状液层”。若配方初始就有油层（冷/热水浴对照），给对应物件 data 加 `oilQuiet:true`，让通用扫描闭嘴，只用 `phenomenon()` 的专属浮签（如“④号冷水对照：油污仍在水面”“80℃ 热水：油污逐渐消失”），否则初始台面会出现多条重复浮签并与专属现象矛盾。注意 `oilQuiet` 是 data 级开关，不影响模型渲染。
+- 状态机守卫要写进动作处理器本身，不能只靠 `actions()` 禁用按钮：`putHot(S, tube)` 在 `act` 里能拿到任意传进来的 obj，必须显式 `if (tube.uid !== 't5') return warn`，否则直接调用 `act('t4','to-bath')` 会把④号冷水对照管放进水浴并误置 `sodaHot`。离线 NEG 专门测这条。
+- 方向性物质守恒：胶体不是沉淀（`d.colloid` 不写 `precip`）；Fe₂(SO₄)₃ ②号“不加酸”是颜色加深并略浑浊（`turbid + turbidColor` + 液色加深），③号加酸是颜色变浅澄清（`PALE`），不要都做成沉淀或同一个颜色。
+- 目录修改仍走 `catalog-links-apply.mjs` 幂等重写，再让 `bench-test.cjs` 的 CATALOG 段核对：103 卡 / mappedCards 22 / 卡内配方 24 / 全部 34 配方 / extensions 10。
+- 冒烟脚本常见坑：`LabBenchWork.act()` 本身无返回值（返回 undefined），要断言警告文本需读 `#lbwToast` 的 `textContent` 与 `className`（含 `tone-warn`）；`LabBenchWork.state().geom.phenomena` 是 `"uid:文本"` 字符串数组，不是 `{uid,text}` 对象，断言用 `join(' ')` 配正则；`LabBenchWork.objData('t5')` 返回的是 `o.data`，不含对象级 `hidden`，不要用它断言已收入水浴，改查 `bath.data.tubeCount/noTubes` 与 `flags/steps`。
+- 第二十九轮改动清单：新增 `models/ph-paper.js`、`recipes/chem-hydrolysis.js`；改 `models/beaker.js`（lift/colloid/oilFade）、`models/test-tube.js`（oil）、`models/water-bath.js`（oil 渐隐）、`bench/bench-work.js`（`oilQuiet`）、`full-lab-data.js`（4 试剂）、`全真实验室.html`、`experiments-data.js`、`catalog-links-apply.mjs`、`bench-test.cjs`、`README.md`。计数：模型 56→57、items 1082→1092、配方 33→34、目录映射 21→22、卡内配方 23→24、ANIM 25→30。
+- 验收命令：`node 学业工作台/应用/zones/lab/bench/bench-test.cjs`（期望 `MODELS 57 / 1092 items / 0 bad`、`ANIM 30/0`、`RECIPES 34`、`SOLVE 34/34`、`CATALOG 22 映射 / 24 卡内配方 / 34 配方`、`NEG` 无失败），`node 学业工作台/盘点/项目体系/回执/P-316/tools/round29-chem-smoke.mjs`（真实 Edge 17/17、jsError 0），`fulllab-3d-test.cjs` 59/59、`check-fulllab-3d.cjs` 59/59、`check-lab-data-bridge.cjs` 33/33。

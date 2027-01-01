@@ -1,0 +1,673 @@
+{
+  "time": "2027-01-01T00:29:56.472Z",
+  "checks": {
+    "页面启动：57 个台面物件模型 + 34 个配方加载": {
+      "pass": true,
+      "detail": "{\"models\":57,\"recipes\":34}"
+    },
+    "目录唯一底账：chem-bench-hydrolysis 对接到 HX-LAB-12 完整实现": {
+      "pass": true,
+      "detail": "{\"id\":\"HX-LAB-12\",\"subject\":\"HX\",\"book\":\"选择性必修1 化学反应原理\",\"ch\":\"第三章 水溶液中的离子反应与平衡 · 实验活动3\",\"title\":\"盐类水解的应用\",\"type\":\"实验活动\",\"relation\":\"exact\",\"note\":\"目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖\"}"
+    },
+    "打开盐类水解的应用实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-bench-hydrolysis"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-12 · 盐类水解的应用 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-12 · 盐类水解的应用 · 完整实现\n目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖"
+    },
+    "初始台面：三脚架+烧杯+酒精灯+四孔试管架（4 管）+⑤号管+水浴锅+pH 试纸+洗瓶+5 只试剂瓶": {
+      "pass": true,
+      "detail": "[\"tripod\",\"beaker\",\"lamp\",\"rack\",\"t1\",\"t2\",\"t3\",\"t4\",\"t5\",\"bath\",\"phPaper\",\"wash\",\"b_fe2so43\",\"b_h2so4c\",\"b_fecl3sat\",\"b_fecl3\",\"b_na2co3\"]"
+    },
+    "蒸馏水洗瓶向烧杯加水：液位 0.42，步骤 1 完成，烧杯坐三脚架": {
+      "pass": true,
+      "detail": "{\"level\":0.42,\"liquidColor\":[210,234,240],\"colloid\":false,\"steam\":false,\"bubbles\":false}"
+    },
+    "拦截：水未沸腾滴入饱和 FeCl₃ 给出警告且不生成胶体": {
+      "pass": true,
+      "detail": "{\"msg\":\"先点燃酒精灯把蒸馏水煮沸，再向沸水中逐滴加入饱和 FeCl₃ 溶液；冷水或热水不能制得胶体。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "点燃酒精灯移到三脚架下：烧杯冒蒸汽、沸腾，步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"lamp\":{\"lit\":true},\"beaker\":{\"level\":0.42,\"liquidColor\":[210,234,240],\"colloid\":false,\"steam\":true,\"bubbles\":true}}"
+    },
+    "向沸水逐滴加入饱和 FeCl₃：生成红褐色透明胶体 [150,64,32]，步骤 3 完成（不是沉淀）": {
+      "pass": true,
+      "detail": "{\"beaker\":{\"level\":0.42,\"liquidColor\":[150,64,32],\"colloid\":true,\"steam\":true,\"bubbles\":true},\"phen\":[\"beaker:红褐色胶体 · Fe(OH)₃（继续煮沸）\"]}"
+    },
+    "灯帽盖灭酒精灯：停止加热、蒸汽消散，步骤 4 完成，胶体保持": {
+      "pass": true,
+      "detail": "{\"lamp\":{\"lit\":false},\"beaker\":{\"level\":0.42,\"liquidColor\":[150,64,32],\"colloid\":true,\"steam\":false,\"bubbles\":false}}"
+    },
+    "③号滴入少量浓硫酸：颜色变浅 [238,226,164]、澄清，②号颜色加深变浊，步骤 5 完成": {
+      "pass": true,
+      "detail": "{\"t2\":{\"liquidColor\":[218,172,70],\"turbid\":true},\"t3\":{\"liquidColor\":[238,226,164],\"level\":0.44}}"
+    },
+    "①号 pH 试纸滴饱和 Na₂CO₃：变蓝 [48,108,178]，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"ph\":{\"a\":true,\"b\":false,\"aAt\":1798763414.332},\"colors\":[\"236,238,236\",\"246,247,244\",\"48,108,178\",\"58,118,186\",\"48,108,178\",\"236,244,248\",\"236,238,236\",\"246,247,244\",\"236,230,186\",\"246,240,194\"]}"
+    },
+    "②号 pH 试纸滴 FeCl₃：变红/橙 [214,82,48]，与①号蓝色对比，步骤 7 完成": {
+      "pass": true,
+      "detail": "{\"ph\":{\"a\":true,\"b\":true,\"aAt\":1798763414.332,\"bAt\":1798763417.092},\"colors\":[\"236,238,236\",\"246,247,244\",\"48,108,178\",\"58,118,186\",\"48,108,178\",\"236,244,248\",\"236,238,236\",\"246,247,244\",\"214,82,48\",\"224,92,56\",\"214,82,48\",\"236,244,248\"]}"
+    },
+    "拦截：④号冷水对照管不能放入 80℃ 水浴锅": {
+      "pass": true,
+      "detail": "{\"msg\":\"水浴比较只用⑤号含油污的纯碱试管；④号留在试管架上作冷水对照，不要放入水浴。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "⑤号试管入 80℃ 水浴：油层渐隐、只显示 1 支试管，④号油污仍在，步骤 8 完成": {
+      "pass": true,
+      "detail": "{\"noTubes\":false,\"tubeCount\":1,\"oil\":true,\"oilAt\":1798763420.295,\"oilFadeAt\":1798763421.1950002,\"oilFadeDur\":2.2}"
+    },
+    "终态结论：含 Fe(OH)₃ 胶体、Fe₂(SO₄)₃/浓硫酸、pH≈11/pH≈2、热纯碱去油污与吸热": {
+      "pass": true,
+      "detail": "\"沸水中滴饱和 FeCl₃ 制红褐色 Fe(OH)₃ 胶体（不是沉淀）；Fe₂(SO₄)₃ 加少量浓硫酸抑制 Fe³⁺ 水解、颜色变浅澄清；Na₂CO₃ 溶液 pH≈11（试纸变蓝）、FeCl₃ 溶液 pH≈2（试纸变红）；80℃ 热纯碱去油污比冷水快（水解吸热、加热促进）；明矾净水利用 Al³⁺ 水解生成的 Al(OH)₃ 胶体吸附杂质。\""
+    },
+    "记入实验记录本：目录卡 HX-LAB-12、结论含胶体与去油污、操作时间线完整": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"盐类水解的应用\",\"catalog\":{\"id\":\"HX-LAB-12\",\"title\":\"盐类水解的应用\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"conclusion\":{\"title\":\"盐类水解的应用 · 胶体、抑制水解、pH 与去油污\",\"lines\":[\"① 制 Fe(OH)₃ 胶体：向沸水中逐滴加入饱和 FeCl₃ 溶液，继续煮沸至液体呈红褐色：FeCl₃ + 3H₂O =(△) Fe(OH)₃(胶体) + 3HCl；得到红褐色透明胶体，不是沉淀，与①号黄色 FeCl₃ 溶液对照明显不同。\",\"② 抑制 Fe³⁺ 水解：Fe₂(SO₄)₃ 溶液中 Fe³⁺ 水解使溶液显黄色至棕黄色并可能变浑浊：Fe³⁺ + 3H₂O ⇌ Fe(OH)₃ + 3H⁺；向③号加入少量浓硫酸，增大 c(H⁺) 使平衡逆向移动，颜色变浅、保持澄清；②号不加酸，颜色加深并略显浑浊。\",\"③ 盐溶液的酸碱性：Na₂CO₃ 是强碱弱酸盐，CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻，溶液显碱性（pH≈11），广范 pH 试纸变蓝；FeCl₃ 是强酸弱碱盐，Fe³⁺ + 3H₂O ⇌ Fe(OH)₃ + 3H⁺，溶液显酸性（pH≈2），广范 pH 试纸变红/橙。\",\"④ 热纯碱去油污：纯碱水解吸收热量，升温促进 CO₃²⁻ 水解，溶液中 c(OH⁻) 增大；温度升高同时加快油脂水解与乳化，所以 80℃ 热纯碱溶液使⑤号油污逐渐消失，去油污效果比④号冷水快（冷水中油污仍在）。\",\"结论：盐类水解是可逆、吸热的；配制易水解的盐溶液可加对应酸抑制水解；加热可促进水解；明矾净水也是利用 Al³⁺ 水解生成 Al(OH)₃ 胶体吸附悬浮杂质。\"]},\"phen\":[\"红褐色透明 Fe(OH)₃ 胶体（不是沉淀）\",\"②号不加酸：颜色加深、略显浑浊（Fe³⁺ 水解）\",\"③号加酸：颜色变浅、保持澄清\",\"① Na₂CO₃ 变蓝（pH≈11）· ② FeCl₃ 变红（pH≈2）\",\"80℃ 热水：油污逐渐消失（热纯碱去油快）\",\"④号冷水对照：油污仍在水面\"],\"open\":true}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 57,
+      "recipes": 34,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-12",
+          "subject": "HX",
+          "book": "选择性必修1 化学反应原理",
+          "ch": "第三章 水溶液中的离子反应与平衡 · 实验活动3",
+          "title": "盐类水解的应用",
+          "type": "实验活动",
+          "relation": "exact",
+          "note": "目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-12",
+            "subject": "HX",
+            "book": "选择性必修1 化学反应原理",
+            "ch": "第三章 水溶液中的离子反应与平衡 · 实验活动3",
+            "title": "盐类水解的应用",
+            "type": "实验活动",
+            "relation": "exact",
+            "note": "目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖"
+          }
+        ],
+        "relation": "exact",
+        "note": "目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖",
+        "extension": null
+      }
+    },
+    "badge": "目录卡 HX-LAB-12 · 盐类水解的应用 · 完整实现\n目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖",
+    "layout": [
+      {
+        "uid": "tripod",
+        "model": "tripod",
+        "x": -0.62,
+        "z": 0.04
+      },
+      {
+        "uid": "beaker",
+        "model": "beaker",
+        "x": -0.62,
+        "z": 0.04
+      },
+      {
+        "uid": "lamp",
+        "model": "alcoholLamp",
+        "x": -0.86,
+        "z": 0.2
+      },
+      {
+        "uid": "rack",
+        "model": "testTubeRack",
+        "x": -0.2,
+        "z": -0.05
+      },
+      {
+        "uid": "t1",
+        "model": "testTube",
+        "x": -0.335,
+        "z": -0.05
+      },
+      {
+        "uid": "t2",
+        "model": "testTube",
+        "x": -0.245,
+        "z": -0.05
+      },
+      {
+        "uid": "t3",
+        "model": "testTube",
+        "x": -0.155,
+        "z": -0.05
+      },
+      {
+        "uid": "t4",
+        "model": "testTube",
+        "x": -0.065,
+        "z": -0.05
+      },
+      {
+        "uid": "t5",
+        "model": "testTube",
+        "x": 0.72,
+        "z": -0.12
+      },
+      {
+        "uid": "bath",
+        "model": "waterBath",
+        "x": 0.38,
+        "z": -0.06
+      },
+      {
+        "uid": "phPaper",
+        "model": "phPaper",
+        "x": 0.12,
+        "z": 0.22
+      },
+      {
+        "uid": "wash",
+        "model": "washBottle",
+        "x": -0.38,
+        "z": 0.22
+      },
+      {
+        "uid": "b_fe2so43",
+        "model": "reagentBottle",
+        "x": -0.78,
+        "z": -0.27
+      },
+      {
+        "uid": "b_h2so4c",
+        "model": "reagentBottle",
+        "x": -0.61,
+        "z": -0.27
+      },
+      {
+        "uid": "b_fecl3sat",
+        "model": "dropperBottle",
+        "x": -0.44,
+        "z": -0.27
+      },
+      {
+        "uid": "b_fecl3",
+        "model": "reagentBottle",
+        "x": -0.27,
+        "z": -0.27
+      },
+      {
+        "uid": "b_na2co3",
+        "model": "reagentBottle",
+        "x": -0.1,
+        "z": -0.27
+      }
+    ],
+    "water": {
+      "steps": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "recorded": false,
+      "result": false,
+      "phen": [],
+      "beaker": {
+        "level": 0.42,
+        "liquidColor": [
+          210,
+          234,
+          240
+        ],
+        "colloid": false,
+        "steam": false,
+        "bubbles": false
+      },
+      "lamp": {
+        "lit": false
+      },
+      "t2": {
+        "liquidColor": [
+          224,
+          190,
+          92
+        ],
+        "turbid": false
+      },
+      "t3": {
+        "liquidColor": [
+          224,
+          190,
+          92
+        ],
+        "level": 0.38
+      },
+      "ph": {
+        "a": false,
+        "b": false
+      },
+      "bath": {
+        "noTubes": true,
+        "tubeCount": 0,
+        "oil": false
+      },
+      "t5": {
+        "hidden": false
+      }
+    },
+    "boil": {
+      "steps": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "recorded": false,
+      "result": false,
+      "phen": [
+        "beaker:产生气泡、逸出水蒸气"
+      ],
+      "beaker": {
+        "level": 0.42,
+        "liquidColor": [
+          210,
+          234,
+          240
+        ],
+        "colloid": false,
+        "steam": true,
+        "bubbles": true
+      },
+      "lamp": {
+        "lit": true
+      },
+      "t2": {
+        "liquidColor": [
+          224,
+          190,
+          92
+        ],
+        "turbid": false
+      },
+      "t3": {
+        "liquidColor": [
+          224,
+          190,
+          92
+        ],
+        "level": 0.38
+      },
+      "ph": {
+        "a": false,
+        "b": false
+      },
+      "bath": {
+        "noTubes": true,
+        "tubeCount": 0,
+        "oil": false
+      },
+      "t5": {
+        "hidden": false
+      }
+    },
+    "colloid": {
+      "steps": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "recorded": false,
+      "result": false,
+      "phen": [
+        "beaker:红褐色胶体 · Fe(OH)₃（继续煮沸）"
+      ],
+      "beaker": {
+        "level": 0.42,
+        "liquidColor": [
+          150,
+          64,
+          32
+        ],
+        "colloid": true,
+        "steam": true,
+        "bubbles": true
+      },
+      "lamp": {
+        "lit": true
+      },
+      "t2": {
+        "liquidColor": [
+          224,
+          190,
+          92
+        ],
+        "turbid": false
+      },
+      "t3": {
+        "liquidColor": [
+          224,
+          190,
+          92
+        ],
+        "level": 0.38
+      },
+      "ph": {
+        "a": false,
+        "b": false
+      },
+      "bath": {
+        "noTubes": true,
+        "tubeCount": 0,
+        "oil": false
+      },
+      "t5": {
+        "hidden": false
+      }
+    },
+    "snuff": {
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "recorded": false,
+      "result": false,
+      "phen": [
+        "beaker:红褐色透明 Fe(OH)₃ 胶体（不是沉淀）"
+      ],
+      "beaker": {
+        "level": 0.42,
+        "liquidColor": [
+          150,
+          64,
+          32
+        ],
+        "colloid": true,
+        "steam": false,
+        "bubbles": false
+      },
+      "lamp": {
+        "lit": false
+      },
+      "t2": {
+        "liquidColor": [
+          224,
+          190,
+          92
+        ],
+        "turbid": false
+      },
+      "t3": {
+        "liquidColor": [
+          224,
+          190,
+          92
+        ],
+        "level": 0.38
+      },
+      "ph": {
+        "a": false,
+        "b": false
+      },
+      "bath": {
+        "noTubes": true,
+        "tubeCount": 0,
+        "oil": false
+      },
+      "t5": {
+        "hidden": false
+      }
+    },
+    "acid": {
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "recorded": false,
+      "result": false,
+      "phen": [
+        "beaker:红褐色透明 Fe(OH)₃ 胶体（不是沉淀）",
+        "t2:②号不加酸：颜色加深、略显浑浊（Fe³⁺ 水解）",
+        "t3:③号加酸：颜色变浅、保持澄清"
+      ],
+      "beaker": {
+        "level": 0.42,
+        "liquidColor": [
+          150,
+          64,
+          32
+        ],
+        "colloid": true,
+        "steam": false,
+        "bubbles": false
+      },
+      "lamp": {
+        "lit": false
+      },
+      "t2": {
+        "liquidColor": [
+          218,
+          172,
+          70
+        ],
+        "turbid": true
+      },
+      "t3": {
+        "liquidColor": [
+          238,
+          226,
+          164
+        ],
+        "level": 0.44
+      },
+      "ph": {
+        "a": false,
+        "b": false
+      },
+      "bath": {
+        "noTubes": true,
+        "tubeCount": 0,
+        "oil": false
+      },
+      "t5": {
+        "hidden": false
+      }
+    },
+    "phA": {
+      "ph": {
+        "a": true,
+        "b": false,
+        "aAt": 1798763414.332
+      },
+      "colors": [
+        "236,238,236",
+        "246,247,244",
+        "48,108,178",
+        "58,118,186",
+        "48,108,178",
+        "236,244,248",
+        "236,238,236",
+        "246,247,244",
+        "236,230,186",
+        "246,240,194"
+      ]
+    },
+    "phB": {
+      "ph": {
+        "a": true,
+        "b": true,
+        "aAt": 1798763414.332,
+        "bAt": 1798763417.092
+      },
+      "colors": [
+        "236,238,236",
+        "246,247,244",
+        "48,108,178",
+        "58,118,186",
+        "48,108,178",
+        "236,244,248",
+        "236,238,236",
+        "246,247,244",
+        "214,82,48",
+        "224,92,56",
+        "214,82,48",
+        "236,244,248"
+      ]
+    },
+    "hot": {
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "recorded": false,
+      "result": true,
+      "phen": [
+        "beaker:红褐色透明 Fe(OH)₃ 胶体（不是沉淀）",
+        "t2:②号不加酸：颜色加深、略显浑浊（Fe³⁺ 水解）",
+        "t3:③号加酸：颜色变浅、保持澄清",
+        "phPaper:① Na₂CO₃ 变蓝（pH≈11）· ② FeCl₃ 变红（pH≈2）",
+        "bath:80℃ 热水：油污逐渐消失（热纯碱去油快）",
+        "t4:④号冷水对照：油污仍在水面"
+      ],
+      "beaker": {
+        "level": 0.42,
+        "liquidColor": [
+          150,
+          64,
+          32
+        ],
+        "colloid": true,
+        "steam": false,
+        "bubbles": false
+      },
+      "lamp": {
+        "lit": false
+      },
+      "t2": {
+        "liquidColor": [
+          218,
+          172,
+          70
+        ],
+        "turbid": true
+      },
+      "t3": {
+        "liquidColor": [
+          238,
+          226,
+          164
+        ],
+        "level": 0.44
+      },
+      "ph": {
+        "a": true,
+        "b": true,
+        "aAt": 1798763414.332,
+        "bAt": 1798763417.092
+      },
+      "bath": {
+        "noTubes": false,
+        "tubeCount": 1,
+        "oil": true,
+        "oilAt": 1798763420.295,
+        "oilFadeAt": 1798763421.1950002,
+        "oilFadeDur": 2.2
+      },
+      "t5": {
+        "hidden": false
+      }
+    },
+    "result": {
+      "ok": true,
+      "title": "盐类水解的应用 · 胶体、抑制水解、pH 与去油污",
+      "sum": "沸水中滴饱和 FeCl₃ 制红褐色 Fe(OH)₃ 胶体（不是沉淀）；Fe₂(SO₄)₃ 加少量浓硫酸抑制 Fe³⁺ 水解、颜色变浅澄清；Na₂CO₃ 溶液 pH≈11（试纸变蓝）、FeCl₃ 溶液 pH≈2（试纸变红）；80℃ 热纯碱去油污比冷水快（水解吸热、加热促进）；明矾净水利用 Al³⁺ 水解生成的 Al(OH)₃ 胶体吸附杂质。",
+      "lines": [
+        "① 制 Fe(OH)₃ 胶体：向沸水中逐滴加入饱和 FeCl₃ 溶液，继续煮沸至液体呈红褐色：FeCl₃ + 3H₂O =(△) Fe(OH)₃(胶体) + 3HCl；得到红褐色透明胶体，不是沉淀，与①号黄色 FeCl₃ 溶液对照明显不同。",
+        "② 抑制 Fe³⁺ 水解：Fe₂(SO₄)₃ 溶液中 Fe³⁺ 水解使溶液显黄色至棕黄色并可能变浑浊：Fe³⁺ + 3H₂O ⇌ Fe(OH)₃ + 3H⁺；向③号加入少量浓硫酸，增大 c(H⁺) 使平衡逆向移动，颜色变浅、保持澄清；②号不加酸，颜色加深并略显浑浊。",
+        "③ 盐溶液的酸碱性：Na₂CO₃ 是强碱弱酸盐，CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻，溶液显碱性（pH≈11），广范 pH 试纸变蓝；FeCl₃ 是强酸弱碱盐，Fe³⁺ + 3H₂O ⇌ Fe(OH)₃ + 3H⁺，溶液显酸性（pH≈2），广范 pH 试纸变红/橙。",
+        "④ 热纯碱去油污：纯碱水解吸收热量，升温促进 CO₃²⁻ 水解，溶液中 c(OH⁻) 增大；温度升高同时加快油脂水解与乳化，所以 80℃ 热纯碱溶液使⑤号油污逐渐消失，去油污效果比④号冷水快（冷水中油污仍在）。",
+        "结论：盐类水解是可逆、吸热的；配制易水解的盐溶液可加对应酸抑制水解；加热可促进水解；明矾净水也是利用 Al³⁺ 水解生成 Al(OH)₃ 胶体吸附悬浮杂质。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "盐类水解的应用",
+      "catalog": {
+        "id": "HX-LAB-12",
+        "title": "盐类水解的应用",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "conclusion": {
+        "title": "盐类水解的应用 · 胶体、抑制水解、pH 与去油污",
+        "lines": [
+          "① 制 Fe(OH)₃ 胶体：向沸水中逐滴加入饱和 FeCl₃ 溶液，继续煮沸至液体呈红褐色：FeCl₃ + 3H₂O =(△) Fe(OH)₃(胶体) + 3HCl；得到红褐色透明胶体，不是沉淀，与①号黄色 FeCl₃ 溶液对照明显不同。",
+          "② 抑制 Fe³⁺ 水解：Fe₂(SO₄)₃ 溶液中 Fe³⁺ 水解使溶液显黄色至棕黄色并可能变浑浊：Fe³⁺ + 3H₂O ⇌ Fe(OH)₃ + 3H⁺；向③号加入少量浓硫酸，增大 c(H⁺) 使平衡逆向移动，颜色变浅、保持澄清；②号不加酸，颜色加深并略显浑浊。",
+          "③ 盐溶液的酸碱性：Na₂CO₃ 是强碱弱酸盐，CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻，溶液显碱性（pH≈11），广范 pH 试纸变蓝；FeCl₃ 是强酸弱碱盐，Fe³⁺ + 3H₂O ⇌ Fe(OH)₃ + 3H⁺，溶液显酸性（pH≈2），广范 pH 试纸变红/橙。",
+          "④ 热纯碱去油污：纯碱水解吸收热量，升温促进 CO₃²⁻ 水解，溶液中 c(OH⁻) 增大；温度升高同时加快油脂水解与乳化，所以 80℃ 热纯碱溶液使⑤号油污逐渐消失，去油污效果比④号冷水快（冷水中油污仍在）。",
+          "结论：盐类水解是可逆、吸热的；配制易水解的盐溶液可加对应酸抑制水解；加热可促进水解；明矾净水也是利用 Al³⁺ 水解生成 Al(OH)₃ 胶体吸附悬浮杂质。"
+        ]
+      },
+      "phen": [
+        "红褐色透明 Fe(OH)₃ 胶体（不是沉淀）",
+        "②号不加酸：颜色加深、略显浑浊（Fe³⁺ 水解）",
+        "③号加酸：颜色变浅、保持澄清",
+        "① Na₂CO₃ 变蓝（pH≈11）· ② FeCl₃ 变红（pH≈2）",
+        "80℃ 热水：油污逐渐消失（热纯碱去油快）",
+        "④号冷水对照：油污仍在水面"
+      ],
+      "open": true
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 17,
+    "total": 17,
+    "jsErrors": 0
+  }
+}

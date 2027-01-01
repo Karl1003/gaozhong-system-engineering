@@ -10,7 +10,7 @@
   function col(v, fallback) { return Array.isArray(v) ? v : fallback; }
   M.add('beaker', '烧杯', '250 mL 硼硅玻璃烧杯：配制、混合、观察反应都在这里进行。可以直接拖到台面任意位置，也能接收试剂瓶倾倒、玻璃棒搅拌或电极插入。', [0.19, 0.19, 0.19], function (d, t) {
     d = d || {};
-    var out = [], tm = M.sec(t), lv = Math.max(0, Math.min(0.85, M.ramp(d, t, 'level', 0.9))), lr = 0.066, lh = 0.128 * lv;
+    var out = [], tm = M.sec(t), lift = Number(d.lift) || 0, lv = Math.max(0, Math.min(0.85, M.ramp(d, t, 'level', 0.9))), lr = 0.066, lh = 0.128 * lv;
     out.push(it(BOT, [0, 0.003, 0], [186, 218, 228], { alpha: 0.5, double: true, spec: 0.5 }));
     out.push(it(WALL, [0, H / 2 + 0.004, 0], [188, 220, 232], { alpha: 0.22, double: true, spec: 0.8 }));
     out.push(it(RIM, [0, H + 0.002, 0], [214, 234, 240], { alpha: 0.55, double: true }));
@@ -21,7 +21,7 @@
       var tp = 0;
       if (d.turbid) { tp = M.ease(M.prog(d, t, 'turbid', 1.8)); lc = M.mix(lc, col(d.turbidColor, [226, 228, 216]), tp * 0.78); }
       var lhNow = Math.max(0.008, lh);
-      out.push(it(C.cylinder(lr, lr, lhNow, 16, true), [0, 0.006 + lhNow / 2, 0], lc, { alpha: d.turbid ? 0.9 : 0.78, double: true, emissive: d.glow ? 1.05 : undefined }));
+      out.push(it(C.cylinder(lr, lr, lhNow, 16, true), [0, 0.006 + lhNow / 2, 0], lc, { alpha: d.colloid ? 0.72 : (d.turbid ? 0.9 : 0.78), double: true, emissive: d.glow ? 1.05 : undefined }));
       out.push(it(C.cylinder(lr, lr, 0.002, 16, true), [0, 0.006 + lhNow + 0.001, 0], [Math.min(255, lc[0] + 26), Math.min(255, lc[1] + 26), Math.min(255, lc[2] + 26)], { alpha: 0.55, double: true }));
       if (tp > 0.02 && tp < 1) {
         for (var tb = 0; tb < 4; tb++) { var ta = tb * 1.6 + tm * 0.3; out.push(it(C.sphere(0.016 + tb * 0.003, 7, 4), [Math.cos(ta) * 0.025, 0.02 + (tb % 2) * 0.035 + lhNow * 0.45, Math.sin(ta) * 0.025], col(d.turbidColor, [226, 228, 216]), { alpha: 0.16 * (1 - Math.abs(tp - 0.5)), soft: true })); }
@@ -32,11 +32,25 @@
       }
       if (d.oil) {
         var op = M.ease(M.prog(d, t, 'oil', 2.6));
-        var oh = 0.002 + 0.013 * op;
-        out.push(it(C.cylinder(lr * 0.97, lr * 0.97, oh, 16, true), [0, 0.006 + lhNow + oh / 2 + 0.001, 0], [244, 222, 150], { alpha: 0.72 + 0.18 * op, spec: 0.6 }));
-        if (op > 0.12) out.push(it(C.cylinder(lr * 0.5, lr * 0.5, 0.004, 12, true), [0.026, 0.006 + lhNow + oh + 0.004, 0.018], [250, 234, 176], { alpha: 0.8 * op }));
-        if (op < 0.98) {
-          for (var od = 0; od < 4; od++) { var dy = ((tm * 0.45 + od * 0.25) % 1) * Math.max(0.02, lhNow - 0.01); out.push(it(C.sphere(0.005 + (od % 2) * 0.0015, 7, 4), [Math.cos(od * 1.8 + tm * 0.6) * 0.024, 0.012 + dy, Math.sin(od * 1.8 + tm * 0.6) * 0.024], [238, 206, 112], { alpha: 0.72 * Math.sin(Math.PI * op), spec: 0.7 })); }
+        if (d.oilFadeAt != null) op *= 1 - M.ease(M.prog(d, t, 'oilFade', 2.2));
+        if (op > 0.02) {
+          var oh = 0.002 + 0.013 * op;
+          out.push(it(C.cylinder(lr * 0.97, lr * 0.97, oh, 16, true), [0, 0.006 + lhNow + oh / 2 + 0.001, 0], [244, 222, 150], { alpha: 0.72 + 0.18 * op, spec: 0.6 }));
+          if (op > 0.12) out.push(it(C.cylinder(lr * 0.5, lr * 0.5, 0.004, 12, true), [0.026, 0.006 + lhNow + oh + 0.004, 0.018], [250, 234, 176], { alpha: 0.8 * op }));
+          if (op < 0.98) {
+            for (var od = 0; od < 4; od++) { var dy = ((tm * 0.45 + od * 0.25) % 1) * Math.max(0.02, lhNow - 0.01); out.push(it(C.sphere(0.005 + (od % 2) * 0.0015, 7, 4), [Math.cos(od * 1.8 + tm * 0.6) * 0.024, 0.012 + dy, Math.sin(od * 1.8 + tm * 0.6) * 0.024], [238, 206, 112], { alpha: 0.72 * Math.sin(Math.PI * op), spec: 0.7 })); }
+          }
+        }
+      }
+      if (d.colloid) {
+        var cop = M.ease(M.prog(d, t, 'colloid', 2.0));
+        if (cop > 0.02) {
+          out.push(it(C.sphere(0.052, 10, 6), [0, 0.008 + lhNow * 0.56, 0], [164, 78, 38], { alpha: 0.16 * cop, soft: true }));
+          for (var ci = 0; ci < 9; ci++) {
+            var ca = ci * 1.7 + tm * 0.16, cr = 0.011 + (ci % 4) * 0.012;
+            var cy = 0.016 + ((ci * 0.137 + tm * 0.006) % 1) * Math.max(0.018, lhNow - 0.018);
+            out.push(it(C.sphere(0.002 + (ci % 3) * 0.0006, 5, 3), [Math.cos(ca) * cr, cy, Math.sin(ca) * cr], [214, 122, 66], { alpha: 0.38 * cop, soft: true }));
+          }
         }
       }
     }
@@ -99,6 +113,9 @@
     }
     if (d.steam) {
       for (var s = 0; s < 3; s++) { var fs = ((tm * 0.22 + s * 0.33) % 1); out.push(it(C.sphere(0.014 + fs * 0.01, 8, 4), [(s - 1) * 0.03, H + 0.02 + fs * 0.11, 0], [240, 246, 248], { alpha: 0.18 * (1 - fs), soft: true })); }
+    }
+    if (lift) {
+      out = out.map(function (o) { var p = o.pos.slice(); p[1] += lift; o.pos = p; return o; });
     }
     return out;
   }, [0, 0.21, 0]);

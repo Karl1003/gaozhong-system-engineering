@@ -1,0 +1,694 @@
+{
+  "schema": "p209/interop-v4/verify-report",
+  "version": "4.0.0",
+  "packageId": "p209-interop-v4",
+  "at": "2027-01-01T11:00:00+08:00",
+  "total": 89,
+  "passed": 89,
+  "failed": 0,
+  "failures": [],
+  "volatile": {
+    "note": "状态/P-*.json 为并行窗活文件：只锁存在，快照时点后漂移记录在此，不计 FAIL",
+    "count": 100,
+    "drifted": []
+  },
+  "checks": [
+    {
+      "id": "0.1",
+      "name": "基线 pins 可解析、schema 正确、条目≥30",
+      "pass": true,
+      "detail": {
+        "count": 146
+      }
+    },
+    {
+      "id": "0.2",
+      "name": "pins 源 bytes+sha256 现算一致（状态/P-*.json 为活文件只锁存在）",
+      "pass": true,
+      "detail": {
+        "n": 146,
+        "bad": []
+      }
+    },
+    {
+      "id": "0.3",
+      "name": "pins 含 v1 两主数据",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "0.4",
+      "name": "pins 含 v2 六文件（索引/回炉/证据/考法/契约/提案）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "0.5",
+      "name": "pins 含 v3 七数据文件",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "0.6",
+      "name": "pins 含 v4 口径 + 通道规范 + 草案规范",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "0.7",
+      "name": "pins 含 C0 通道 channel.json 与其 sources",
+      "pass": true,
+      "detail": 50
+    },
+    {
+      "id": "0.8",
+      "name": "pins 含草案 target 文件（≥3）",
+      "pass": true,
+      "detail": 14
+    },
+    {
+      "id": "1.1",
+      "name": "C0 通道 channel.json 存在且 schema/channelId/generatedAt 正确",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1.2",
+      "name": "C0 sources 现场重算一致",
+      "pass": true,
+      "detail": {
+        "n": 76,
+        "bad": []
+      }
+    },
+    {
+      "id": "1.3",
+      "name": "C0 sources 全在 pins",
+      "pass": true,
+      "detail": {
+        "notInPins": []
+      }
+    },
+    {
+      "id": "1.4",
+      "name": "C0 entries=46 且顺序 = v2(21)+v3(25) 提案 id 原序",
+      "pass": true,
+      "detail": {
+        "n": 46,
+        "expected": 46
+      }
+    },
+    {
+      "id": "1.5",
+      "name": "C0 每条提案含全部必需字段",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "1.6",
+      "name": "C0 adoption 枚举合法、计数合计=46 且与 summary 一致",
+      "pass": true,
+      "detail": {
+        "cnt": {
+          "no-active-window": 26,
+          "not-adopted": 19,
+          "partial": 1
+        },
+        "summary": {
+          "no-active-window": 26,
+          "not-adopted": 19,
+          "partial": 1
+        }
+      }
+    },
+    {
+      "id": "1.7",
+      "name": "C0 draftRef 只指向 5 份草案、needsFieldDraft≥5、withDraft 与 summary 一致",
+      "pass": true,
+      "detail": {
+        "needs": 16,
+        "withDraft": 16,
+        "badDraftRef": []
+      }
+    },
+    {
+      "id": "1.8",
+      "name": "C0 gaps≥2、proposals≥2 且 id 以 p209-v4-c0- 开头",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1.9",
+      "name": "C0 channel.json 无绝对路径",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1.10",
+      "name": "C5 content-resource：schema/channelId/generatedAt 正确",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1.11",
+      "name": "C5 sources 现场一致且全在 pins",
+      "pass": true,
+      "detail": {
+        "n": 31,
+        "bad5": [],
+        "notInPins5": []
+      }
+    },
+    {
+      "id": "1.12",
+      "name": "C5 entries≥20、gaps≥1、proposals≥1（p209-v4-c5-*）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "1.13",
+      "name": "C5 channel.json 无绝对路径",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "3.1",
+      "name": "buildAll 两遍（write:false）输出逐字节一致",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "3.2",
+      "name": "buildAll problems=[]",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "3.3",
+      "name": "盘上 data/* 与 reports/build-report.json 与重算逐字节一致",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "3.4",
+      "name": "build-report outputs=6 且 files 哈希与盘一致",
+      "pass": true,
+      "detail": {
+        "outputs": 6
+      }
+    },
+    {
+      "id": "4.1",
+      "name": "统一索引 schema/version/generatedAt 正确",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.2",
+      "name": "byQuestionId=164 且键集=v1 questions",
+      "pass": true,
+      "detail": 164
+    },
+    {
+      "id": "4.3",
+      "name": "byUnitId=11 且键集=v3 byUnitId",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.4",
+      "name": "byKnowledgeId=825 且键集=v1 knowledgeCards",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.5",
+      "name": "byModelId=164 且键集=v1 modelCards",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.6",
+      "name": "aliases p206RecordId→knowledgeId=825 且值全在 byKnowledgeId；反向表=825",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.7",
+      "name": "lookupKeys 四键计数与视图一致",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.8",
+      "name": "164 个题视图含全部必需字段",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "4.9",
+      "name": "GK2026-SX-06：unitId=SX-4-2、unitBridge 非空、live active、证据/回炉可、无深链无卡",
+      "pass": true,
+      "detail": {
+        "unitId": "SX-4-2",
+        "live": "active"
+      }
+    },
+    {
+      "id": "4.10",
+      "name": "GK2026-SX-01：unitId=null、unitBridge=null、unmapped、exam.p206=null",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.11",
+      "name": "题有 unitId 恰 3 题、null 161 题、unitSource 全 p401-live-active",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.12",
+      "name": "交集 0：有 unit 且有深链/有卡/在阶段包 的题均为 0",
+      "pass": true,
+      "detail": {
+        "withUnit": 3,
+        "withUnitAndDeepLinks": 0,
+        "withUnitAndSixCard": 0,
+        "withUnitInStagePack": 0,
+        "relearnEligible": 113,
+        "evidenceEligible": 113,
+        "withRecallUnits": 164,
+        "relationActive": 3,
+        "examLinked": 0
+      }
+    },
+    {
+      "id": "4.13",
+      "name": "164 题均有 type/question/model 回忆单元；题→knowledge 层合计 0 外键（不伪造）",
+      "pass": true,
+      "detail": {
+        "badRecall": 0,
+        "knowLinks": 0
+      }
+    },
+    {
+      "id": "4.14",
+      "name": "recallUnitPointers 全部落在 v1 学习吸收层 1234 单元内",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "4.15",
+      "name": "回炉资格 113、客观证据资格 113（与 v2 一致）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.16",
+      "name": "SX-4-4：links 5 / clickable 2 / 有卡 / 在阶段包 / targets 5",
+      "pass": true,
+      "detail": {
+        "l": 5,
+        "c": 2,
+        "t": 5
+      }
+    },
+    {
+      "id": "4.17",
+      "name": "YY-0-2：pairingState=no_pairing、clickable 0、有卡、不在 P-401 sections",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.18",
+      "name": "SX-4-2：无深链无卡、p209 live 题=1",
+      "pass": true,
+      "detail": {
+        "liveQuestions": [
+          "GK2026-SX-06"
+        ],
+        "liveQuestionCount": 1
+      }
+    },
+    {
+      "id": "4.19",
+      "name": "unitCoverage：深链 7 / 六科卡 6 / 阶段包 3 / 有 P-209 live 3",
+      "pass": true,
+      "detail": {
+        "deepLinks": 7,
+        "sixCards": 6,
+        "inStagePack": 3,
+        "withP209Live": 3
+      }
+    },
+    {
+      "id": "4.20",
+      "name": "SX-GN-030：p206RecordId=P206-EXAM-0267、exam 有值、recallUnit 在层、questions=null",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.21",
+      "name": "825 知识视图：questions 全 null、exam 全在、recallUnit 全在",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.22",
+      "name": "MD-SX-01：familyId=FAM-SX-154→FAM-SX-STAT、questions 含 GK2026-SX-01、unitId null、recallUnit 在层",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "4.23",
+      "name": "模型视图：withRecallUnit=164、题引用合计=164",
+      "pass": true,
+      "detail": {
+        "refs": 164
+      }
+    },
+    {
+      "id": "4.24",
+      "name": "summary.questionCoverage 与视图重算一致",
+      "pass": true,
+      "detail": {
+        "withUnit": 3,
+        "relearnEligible": 113,
+        "evidenceEligible": 113,
+        "withRecallUnits": 164,
+        "relationActive": 3,
+        "examLinked": 0
+      }
+    },
+    {
+      "id": "4.25",
+      "name": "统一索引 sources 11 条哈希与盘一致",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "4.26",
+      "name": "统一索引无绝对路径",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "5.1",
+      "name": "采纳账 schema 正确、total=46",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "5.2",
+      "name": "采纳账 entries 顺序 = v2(21)+v3(25)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "5.3",
+      "name": "采纳账 byAdoption 合计 46 且与重算一致；byTo 合计 46",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "5.4",
+      "name": "采纳账每条有 evidence 数组与 evidenceNote、adoption 枚举合法",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "5.5",
+      "name": "采纳账 needsFieldDraft≥5、withDraft≥5、draftRef ⊆ 5 草案、与 summary 一致",
+      "pass": true,
+      "detail": {
+        "needs": 16,
+        "withDraft": 16
+      }
+    },
+    {
+      "id": "5.6",
+      "name": "采纳账 source.file 哈希 = 盘上 C0 channel.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "5.7",
+      "name": "采纳账 byTo 含 P-401/P-205/P-210/P-208/P-200/P-301 等目标",
+      "pass": true,
+      "detail": {
+        "P-204": 6,
+        "P-401": 9,
+        "P-201": 3,
+        "P-203": 4,
+        "P-206": 2,
+        "P-200": 5,
+        "P-205": 3,
+        "P-210": 3,
+        "P-301": 2,
+        "P-402": 1,
+        "P-208": 3,
+        "P-211…P-216": 1,
+        "P-300": 1,
+        "P-402/P-401": 1,
+        "P-318/P-312": 1,
+        "P-302": 1
+      }
+    },
+    {
+      "id": "6.1",
+      "name": "草案索引 schema 正确、drafts=5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6.2",
+      "name": "5 份草案 check 当前状态全 PENDING（目标尚未采纳）",
+      "pass": true,
+      "detail": [
+        "p401-question-knowledge:PENDING",
+        "p201-todayplan-questionids:PENDING",
+        "p208-stage-question-pointer:PENDING",
+        "p210-six-card-hooks:PENDING",
+        "p300-param-direct:PENDING"
+      ]
+    },
+    {
+      "id": "6.3",
+      "name": "5 份草案 check：passed≤total 且 total≥3、deterministic=true、exit=0（PENDING 允许 0/total）",
+      "pass": true,
+      "detail": [
+        "0/5 det=true exit=0",
+        "0/5 det=true exit=0",
+        "7/14 det=true exit=0",
+        "7/17 det=true exit=0",
+        "7/22 det=true exit=0"
+      ]
+    },
+    {
+      "id": "6.4",
+      "name": "5 份草案 fields≥2 / ops≥2 / acceptance≥3 / fromProposals 非空",
+      "pass": true,
+      "detail": [
+        {
+          "fields": 4,
+          "ops": 5,
+          "acceptance": 5
+        },
+        {
+          "fields": 4,
+          "ops": 5,
+          "acceptance": 5
+        },
+        {
+          "fields": 4,
+          "ops": 8,
+          "acceptance": 6
+        },
+        {
+          "fields": 5,
+          "ops": 12,
+          "acceptance": 6
+        },
+        {
+          "fields": 8,
+          "ops": 15,
+          "acceptance": 7
+        }
+      ]
+    },
+    {
+      "id": "6.5",
+      "name": "5 份草案 draft.json 与 check.mjs 哈希与盘一致、README 存在",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "6.6",
+      "name": "5 份 draft.json schema 正确、target.project 非空、generatedAt 合法 ISO、无绝对路径",
+      "pass": true,
+      "detail": {
+        "dd": [
+          "P-401@2027-01-01T11:00:00+08:00",
+          "P-201@2027-01-01T11:00:00+08:00",
+          "P-208@2027-01-01T11:00:00+08:00",
+          "P-210@2027-01-01T11:00:00+08:00",
+          "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）@2027-01-01T11:00:00+08:00"
+        ],
+        "abs": []
+      }
+    },
+    {
+      "id": "7.1",
+      "name": "v4 提案数 = 通道提案数 + 5 份草案采纳提案",
+      "pass": true,
+      "detail": {
+        "total": 16,
+        "chProps": 11
+      }
+    },
+    {
+      "id": "7.2",
+      "name": "v4 提案 id 唯一、前缀规范（p209-v4-c0-/c5-/d-）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "7.3",
+      "name": "v4 提案 byTo/byPriority/byFrom 合计=total",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "7.4",
+      "name": "契约 v4：schema/lookupKeys 4 键/rules 8 条/entry 存在",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "7.5",
+      "name": "契约 v4：adoptionAccount.total=46、drafts.ids=5、proposals 文件存在",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.1",
+      "name": "lookup stats exit 0 且 keys 正确",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.2",
+      "name": "lookup q GK2026-SX-06 exit 0 且 questionId 对",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.3",
+      "name": "lookup u SX-4-4 exit 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.4",
+      "name": "lookup k SX-GN-030 exit 0 且 resolvedVia=knowledgeId",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.5",
+      "name": "lookup k P206-EXAM-0267（别名）exit 0 且 resolvedVia=alias:p206RecordId → SX-GN-030",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.6",
+      "name": "lookup m MD-SX-01 exit 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.7",
+      "name": "lookup adoption exit 0 且 total=46",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.8",
+      "name": "lookup adoption --to P-401 条数 = 采纳账 byTo.P-401",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.9",
+      "name": "lookup drafts exit 0 且 5 份、全 PENDING",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.10",
+      "name": "lookup proposals --to P-401 exit 0 且 >0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.11",
+      "name": "lookup q 未知题号 exit 2",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "id": "8.12",
+      "name": "lookup 未知命令 exit 64",
+      "pass": true,
+      "detail": 64
+    },
+    {
+      "id": "8.13",
+      "name": "resolver question GK2026-SX-06 ok=true exit 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "8.14",
+      "name": "resolver 非法 kind exit 3（E_KIND）",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "id": "8.15",
+      "name": "resolver 未知题号 exit 2（E_UNKNOWN_QUESTION）",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "id": "8.16",
+      "name": "resolver knowledge 别名解析 ok=true 且 resolvedVia=alias:p206RecordId",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "9.1",
+      "name": "samples ≥ 9 个 JSON 文件",
+      "pass": true,
+      "detail": 9
+    },
+    {
+      "id": "9.2",
+      "name": "samples 全部可 JSON.parse",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "9.3",
+      "name": "fixture 带 fixtureOnly:true 且有 5 条 requests",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "9.4",
+      "name": "question-GK2026-SX-06 样例与统一索引一致",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

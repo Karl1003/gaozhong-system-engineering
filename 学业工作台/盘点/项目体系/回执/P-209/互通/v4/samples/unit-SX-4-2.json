@@ -1,0 +1,58 @@
+{
+  "sampleOf": "byUnitId[SX-4-2]",
+  "unitId": "SX-4-2",
+  "subject": "SX",
+  "section": {
+    "existsInP401Sections": true,
+    "title": "4.2 指数函数",
+    "typeCount": 4
+  },
+  "p205": {
+    "covered": false,
+    "linkCount": 0,
+    "clickable": 0,
+    "pairingState": "not-covered",
+    "byStatus": {},
+    "byTargetType": {},
+    "gapCount": 0
+  },
+  "p208": {
+    "inScope": false,
+    "tiers": [],
+    "stageIds": []
+  },
+  "p210": {
+    "hasCard": false,
+    "cardPath": null,
+    "title": null,
+    "bytes": null
+  },
+  "p209": {
+    "liveQuestions": [
+      "GK2026-SX-06"
+    ],
+    "liveQuestionCount": 1
+  },
+  "deepLinks": null,
+  "sixCard": null,
+  "stage": {
+    "stageId": "g1-final-2027",
+    "inScope": false,
+    "tiers": [],
+    "stageIds": []
+  },
+  "targets": [],
+  "availability": {
+    "hasDeepLinks": false,
+    "deepLinkClickable": 0,
+    "hasCard": false,
+    "inStagePack": false,
+    "hasP209LiveQuestions": true
+  },
+  "sourceRefs": [
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-2]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SX-4-2]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-2]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+  ]
+}

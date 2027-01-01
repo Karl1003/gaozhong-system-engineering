@@ -1,0 +1,249 @@
+{
+  "sampleOf": "提案采纳账-v4.json#summary",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "summary": {
+    "total": 46,
+    "byAdoption": {
+      "no-active-window": 26,
+      "not-adopted": 19,
+      "partial": 1
+    },
+    "byTo": {
+      "P-204": 6,
+      "P-401": 9,
+      "P-201": 3,
+      "P-203": 4,
+      "P-206": 2,
+      "P-200": 5,
+      "P-205": 3,
+      "P-210": 3,
+      "P-301": 2,
+      "P-402": 1,
+      "P-208": 3,
+      "P-211…P-216": 1,
+      "P-300": 1,
+      "P-402/P-401": 1,
+      "P-318/P-312": 1,
+      "P-302": 1
+    },
+    "needsFieldDraft": 16,
+    "withDraft": 16,
+    "byDraft": {
+      "PENDING": 5
+    }
+  },
+  "needsFieldDraft": [
+    {
+      "proposalId": "PR-P401-01",
+      "to": "P-401",
+      "draftRef": "p401-question-knowledge"
+    },
+    {
+      "proposalId": "PR-P201-01",
+      "to": "P-201",
+      "draftRef": "p201-todayplan-questionids"
+    },
+    {
+      "proposalId": "P-P201-01-OPTIONAL-QUESTIONIDS",
+      "to": "P-201",
+      "draftRef": "p201-todayplan-questionids"
+    },
+    {
+      "proposalId": "P-P401-EV-04",
+      "to": "P-401",
+      "draftRef": "p401-question-knowledge"
+    },
+    {
+      "proposalId": "P-D-01",
+      "to": "P-401",
+      "draftRef": "p401-question-knowledge"
+    },
+    {
+      "proposalId": "P-D-02",
+      "to": "P-401",
+      "draftRef": "p401-question-knowledge"
+    },
+    {
+      "proposalId": "P-D-03",
+      "to": "P-401",
+      "draftRef": "p401-question-knowledge"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P03",
+      "to": "P-210",
+      "draftRef": "p210-six-card-hooks"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P04",
+      "to": "P-301",
+      "draftRef": "p300-param-direct"
+    },
+    {
+      "proposalId": "P-208-V3-01",
+      "to": "P-208",
+      "draftRef": "p208-stage-question-pointer"
+    },
+    {
+      "proposalId": "P-208-V3-02",
+      "to": "P-208",
+      "draftRef": "p208-stage-question-pointer"
+    },
+    {
+      "proposalId": "P-C3-01",
+      "to": "P-210",
+      "draftRef": "p210-six-card-hooks"
+    },
+    {
+      "proposalId": "P-C3-04",
+      "to": "P-211…P-216",
+      "draftRef": "p210-six-card-hooks"
+    },
+    {
+      "proposalId": "p300-c4-p1",
+      "to": "P-300",
+      "draftRef": "p300-param-direct"
+    },
+    {
+      "proposalId": "p300-c4-p2",
+      "to": "P-301",
+      "draftRef": "p300-param-direct"
+    },
+    {
+      "proposalId": "p300-c4-p3",
+      "to": "P-205",
+      "draftRef": "p300-param-direct"
+    }
+  ],
+  "noActiveWindow": [
+    {
+      "proposalId": "PR-P204-01",
+      "to": "P-204",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "PR-P401-01",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "PR-P203-01",
+      "to": "P-203",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "PR-P206-01",
+      "to": "P-206",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-P204-01-CONTENT-BRIDGE",
+      "to": "P-204",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-P204-02-SPACING-30D",
+      "to": "P-204",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-P204-03-MERGE-DRIFT",
+      "to": "P-204",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-P401-01-ID-MAPPING",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-P203-EV-01",
+      "to": "P-203",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-P203-EV-02",
+      "to": "P-203",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-P204-EV-03",
+      "to": "P-204",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-P401-EV-04",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-D-01",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-D-02",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-D-03",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-D-04",
+      "to": "P-206",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-D-05",
+      "to": "P-203",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P01",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P02",
+      "to": "P-205",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P06",
+      "to": "P-402",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-204-V3-01",
+      "to": "P-204",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-401-V3-01",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-C3-02",
+      "to": "P-401",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "P-C3-03",
+      "to": "P-205",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "p300-c4-p3",
+      "to": "P-205",
+      "adoption": "no-active-window"
+    },
+    {
+      "proposalId": "p300-c4-p4",
+      "to": "P-402/P-401",
+      "adoption": "no-active-window"
+    }
+  ]
+}

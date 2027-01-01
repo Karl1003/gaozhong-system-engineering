@@ -1,0 +1,281 @@
+{
+  "schema": "p209/interop-v4/adoption-draft-v1",
+  "version": "1.0.0",
+  "draftId": "p300-param-direct",
+  "title": "P-300 工具/实验参数直达字段级采用草案：openTool 的 hash/q/preset/from 透传、toolbox 消费与 P-205 landingStatus/idNamespace 拆分",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "status": "adoption-draft",
+  "fromProposals": ["p300-c4-p1", "p300-c4-p2", "p300-c4-p3", "P-209-V3-C1-P04"],
+  "target": {
+    "project": "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）",
+    "name": "宿主 openTool/toolEmbedUrl/tool-bridge 透传扩展、toolbox 四副本深链消费、plugin.json hashRoutes 合同登记、P-205 links 双字段、P-301/P-302 契约状态回写",
+    "files": [
+      "学业工作台/应用/src/app.js",
+      "学业工作台/网页版/workbench/src/app.js",
+      "学业工作台/应用/desktop/build/web-runtime/src/app.js",
+      "学业工作台/应用/src/modules/tool-bridge.js",
+      "学业工作台/网页版/workbench/zones/toolbox/app.js",
+      "学业工作台/应用/desktop/build/web-runtime/zones/toolbox/app.js",
+      "学业工作台/网页版/tools/app.js",
+      "学业工作台/工具链/巧传成范/site/app.js",
+      "学业工作台/应用/zones/lab/plugin.json",
+      "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md",
+      "学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md"
+    ],
+    "ownerNote": "本草案只提案、不代改。0014（hash/from/usage）与 0020（graphView/preset/q 消费）是否合入由 P-300 主线/跳转层决定；三份宿主 app.js 已现漂移（应用/src 89750B 与网页版/desktop 两份 91868B 不同哈希），合入时需逐副本处理并以各自函数体为准。P-205 字段由 P-205 下一棒或获授权窗口落，P-209 不写 P-205 回执与映射。"
+  },
+  "currentState": {
+    "summary": "截至 2027-01-01 11:00 前现盘：宿主 openTool 仍只读 opts.view，hash/q/preset/from 无透传；0014/0020 候选仍在候选/隔离目录，正式三宿主与四 toolbox 副本零标记；P-205 25 条 tool 行只有 params 键、无 idNamespace/landingStatus，clickable 仍为单字段；数学 #explog 在 math-lab.js 路由层已可消费但 HTML 内联开面板仍只认 #func，分步 5 锚点由 demo-player.js 通用 hash 解析但未在 plugin.json 合同登记，运行态未复验。",
+    "facts": {
+      "host_openTool": "学业工作台/应用/src/app.js L993-1004：function openTool(id, opts) 仅 L996 读 window.WB.graphView.normalize(id, opts && opts.view)；无 opts.hash/q/preset/from；L998 固定 location.hash='toolbox'。toolEmbedUrl 在 L990、toolWindowUrl 在 L991，query 仅 graphView（window.WB.graphView.query(id, state.toolGraphView)），非 embed 形态拼 '#'+encodeURIComponent(id)，不带业务 hash/preset/q。网页版/workbench/src/app.js 与 应用/desktop/build/web-runtime/src/app.js 同形（openTool 各 1 处、opts && opts.view 各 1 处，无 state.toolHash/WBToolUsage）。",
+      "toolBridge": "学业工作台/应用/src/modules/tool-bridge.js L190-199 normalizeGraphView 仅 graph 且白名单 math/physics/biology/chemistry、默认 math；graphViewQuery(id, view) 只输出 graphView=。L249-255 wb-open-tool 消息只转发 {view: data.view||data.graphView}，无 hash/preset/q/from。",
+      "candidate_0014": "补丁 学业工作台/盘点/项目体系/回执/P-300/合并交付包/patches/0014-工具回执-openTool对齐P304-v1.1.patch 拟加 state.toolHash、opts.hash/opts.from、toolUsageRecord、localStorage 键 sz.tool.usage.v1、window.WBToolUsage、#lesson/<unitId> hashchange 回跳。现盘三份正式宿主 app.js 对 WBToolUsage/state.toolHash 命中均为 0；仅候选产物 回执/P-300/交付/工具改进/.../out-0014 与 回执/P-300/隔离试跑/应用-副本/web-runtime/src/app.js 命中。候选补丁清单-待主线合入.md 第 21 行仍标「未合入（候选）」。",
+      "candidate_0020": "补丁 学业工作台/盘点/项目体系/回执/P-300/合并交付包/patches/0020-工具工作台-数形公式深链参数.patch 拟在 toolbox app.js 加 TOOLBOX_VIEW_MODES、toolboxDeepLinkParams()（读 ?graphView 四值白名单、?preset 必须命中 #graphMathPresets .chip[data-graph-preset]、?q 预填 #formulaSearch 并派发 input，q 截断 40 字符）、applyToolboxDeepLink()，且深链不写回用户已存 graphView 偏好。四份现盘 toolbox 副本（网页版/workbench/zones/toolbox/app.js、应用/desktop/build/web-runtime/zones/toolbox/app.js、网页版/tools/app.js、工具链/巧传成范/site/app.js，均 724467B、同哈希 E5620F29 前缀）对 applyToolboxDeepLink/toolboxDeepLinkParams/TOOLBOX_VIEW_MODES 命中均为 0；现 applyDeepLink()（网页版副本 L16269-16273）只委托 window.MOJ_QUICK.applyHash()。仅 out-0020/out-0021 候选产物命中。候选补丁清单第 27 行仍标「未合入（候选）」；P-300 状态 状态/P-300.json 第十六棒（2027-01-01 09:27）记 0004–0020 共 17 步未合入。",
+      "toolbox_path_note": "任务口述的 应用/zones/toolbox/app.js 现盘不存在（应用/zones 下仅 lab、model-svg 两目录）；toolbox 活动副本以 网页版/workbench/zones/toolbox/ 与 应用/desktop/build/web-runtime/zones/toolbox/ 为准，另有 网页版/tools/app.js、工具链/巧传成范/site/app.js 两份同构副本。",
+      "p205_links": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json：links=64；其中 targetType=tool 25 条（status 待修 16、无配套 9；clickable 全 false），16 条带非空 params。25 条 tool 行 params 键出现次数：hash=11、preset=3、q=2、view=3（graph 三行同时带 view+preset，formula 两行带 q，lab-* 十一行带 hash）。全文 idNamespace=0、landingStatus=0。",
+      "math_explog_layers": "学业工作台/应用/zones/lab/数学演示.html 内联脚本仅 L1397 读 location.hash：if(!location.hash||location.hash==='#func'){ openPanel(false); }，HTML 内无 hashchange 监听；但该页加载 应用/zones/lab/math-lab.js（v3.1.0），其 KEYS 含 'explog'（L9），init（约 L3976-3984）按 location.hash 调 setModule('explog',{silentHash:true}) 并注册 hashchange。即模块路由层已消费 #explog，内联开面板层仍只认 #func；v3 通道「页面不消费 #explog」的表述需按两层修正。工具入口侧仍无 lab-math 工具（tools.json 21 条无该项，P-301 §6.5 R-06 待接）。",
+      "steps_anchors_layers": "学业工作台/应用/zones/lab/分步演示.html 自身内联脚本 location.hash/hashchange 命中均为 0；但该页加载 demo-player.js，后者 L316 用 history.pushState 写 hash、L366-368 解析 hash 并对 /^(WL|HX|SW)-/ 前缀（及 HX-LAB-1..4/11）执行 open(h,{fromHash:true})、L505 注册 hashchange、L510-513 首屏按 labs[] id 打开。plugin.json hashRoutes['分步演示.html'] 仅 3 键 #WL-01/#HX-LAB-1/#SW-36，WL-04/WL-06/HX-LAB-1.2/HX-LAB-1.3/SW-01 五个锚点未做合同登记；是否全部命中 labs[] 且运行态可打开需 P-312/P-317 运行态复验，P-205 不得在复验前标 runtime-verified。",
+      "plugin_hashRoutes": "学业工作台/应用/zones/lab/plugin.json：数学演示.html 27 键（含 #explog）；分步演示.html 3 键；模型演示.html 55 键（含 #nacl、#prokcell、#compare-cell）；实验目录.html 仅 #exp-WL-01、#exp-HX-LAB-1 两键（候选 101 键未合入，属 p300-c4-p1 总表议题，不在本草案改）。",
+      "contract_docs": "P-301-信息架构-v2.md §5.2 表已列 tool 可用 params 键 view/preset/hash/q；§5.3 R-01 已写 openTool(id,opts)={view?,hash?,from?} 与 toolEmbedUrl 改后形态（含 from/return 编码），但 §5.3 第 2 点仍写现状 toolEmbedUrl(id) 单参（现盘确为单参），§5.6 自陈 hash/preset/q/from 尚无入口透传、巧传站点无 graphView/preset 消费点。P-302-推荐规则-v2.md §7.4 参数落 URL 表现状列停留在「tool 入口未透传／无入口可传／未实现」（2026-12-28 口径）。P-310-边界与接口冻结-v2.md §3.1 把 分步演示.html#WL-06 记为可用，依据是 demo-player.js 通用解析，与 plugin.json 仅登记 3 键存在登记层差异。"
+    }
+  },
+  "fields": [
+    {
+      "field": "openTool(id, opts) 的 opts 白名单：新增 hash/q/preset/from（当前仅 view）",
+      "location": "学业工作台/应用/src/app.js#function openTool (L993-1004；网页版/workbench/src/app.js、应用/desktop/build/web-runtime/src/app.js 同形副本)",
+      "current": "L996 仅 state.toolGraphView = window.WB.graphView.normalize(id, opts && opts.view)；opts.hash/q/preset/from 全部被忽略；L998 固定 location.hash='toolbox'，不保留来源锚点。",
+      "proposed": "在 view 归一化后追加：state.toolHash = 安全片段化的 opts.hash（必须以 # 开头、字符集白名单、长度上限，拒绝 javascript:/data: 等协议）；state.toolPreset/state.toolQ 仅在 id=graph/formula 且通过各自白名单时保存；state.toolOpenFrom = opts.from（unitId 形态校验）。非法值忽略并回落默认，不抛错、不阻断打开。旧调用 openTool(id) 与 openTool(id,{view}) 行为不变。",
+      "why": "P-205 25 条 tool 行中 11 条带 hash、3 条带 preset、2 条带 q，全部卡在同一入口；P-301 §5.3 R-01 已定义 {view?,hash?,from?} 契约，实现落后于契约；0014 候选已给出 hash/from/usage 参考实现但未合入。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "toolEmbedUrl(id) 查询/片段拼装：透传 hash、preset、q 与 from/return",
+      "location": "学业工作台/应用/src/app.js#function toolEmbedUrl (L990；同文件 toolWindowUrl L991 需同步)",
+      "current": "const q = window.WB.graphView.query(id, state.toolGraphView)；embed 形态 t.embed + (q?'?'+q+'&':'?') + 'embed=1'；非 embed 形态 toolboxBase()?embed=1&<q>#<encodeURIComponent(id)>。无 hash 片段、无 preset/q 业务参数、无 from/return。",
+      "proposed": "签名扩展为 toolEmbedUrl(id, opts)（opts 缺省取 state）：graphView 查询串之外，按目标工具追加 preset（仅 graph 且经白名单）、q（仅 formula，trim 后截断 40 字符并 encodeURIComponent）、from（unitId）与 return=encodeURIComponent('#lesson/'+from)；hash 作为 URL fragment 拼在 query 之后（embed 形态形如 物理演示.html?embed=1&from=...#equilibrium），fragment 必须在所有 query 之后且只允许站内锚点字符。toolWindowUrl 新窗口形态使用同一拼装函数，避免内嵌/新窗不一致。",
+      "why": "P-301 §5.3 第 2 点已给目标公式；P-302 §7.4 要求 hash 拼到 embed 末尾、preset/q 走 query；只改 openTool 不改 URL 拼装则参数仍到不了 iframe。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "WB.graphView.query 扩展：graphViewQuery(id, view, extra) 序列化 preset/q",
+      "location": "学业工作台/应用/src/modules/tool-bridge.js#graphViewQuery (L196-199；导出 L200-201)",
+      "current": "function graphViewQuery(id, view) { var v=normalizeGraphView(id,view); return v ? 'graphView='+encodeURIComponent(v) : ''; }，只输出 graphView 一个键。",
+      "proposed": "增加第三参 extra（{preset?,q?,hash?}）：preset 仅当 v 为 math 且命中调用方传入的既有预设白名单（与 toolbox #graphMathPresets .chip[data-graph-preset] 同集合，建议由 P-303 提供单一白名单常量，宿主不复制第二份）时输出 &preset=；q 截断 40 字符后输出 &q=；hash 不进 query（走 fragment，由 toolEmbedUrl 处理）。旧两参调用输出逐字节不变。",
+      "why": "宿主当前只能生成 graphView，0020 合入后工具页能消费 preset/q，但宿主 iframe URL 仍不会带这两个键；必须在单一 query 序列化处扩展，避免多处拼串。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "wb-open-tool postMessage 协议：转发 hash/preset/q/from",
+      "location": "学业工作台/应用/src/modules/tool-bridge.js#message handler data.type==='wb-open-tool' (L249-255)",
+      "current": "var view = String(data.view||data.graphView||'').trim().toLowerCase(); window.openTool(toolId, view ? {view:view} : undefined)；其余参数丢弃。",
+      "proposed": "在 toolId 正则与 fromToolFrame(event.source) 来源校验不变的前提下，读取并校验 data.hash/data.preset/data.q/data.from，组装 {view,hash,preset,q,from} 传给 window.openTool；hash 做片段白名单校验，from 限 unitId 形态，未知字段忽略。旧发送方只发 view 时行为不变。",
+      "why": "工具 iframe 内若需回传带参打开（如工具内跳转另一工具/锚点），当前消息通道只够传 view；P-301 §5.3 的 from 回跳也需要该通道或宿主 URL 通道之一落地。",
+      "compat": "requires-minor"
+    },
+    {
+      "field": "toolbox 消费侧：?graphView= / ?preset= / ?q= 只读解析与应用（候选 0020）",
+      "location": "学业工作台/网页版/workbench/zones/toolbox/app.js#applyDeepLink (L16269-16273)；同构副本：应用/desktop/build/web-runtime/zones/toolbox/app.js、网页版/tools/app.js、工具链/巧传成范/site/app.js",
+      "current": "applyDeepLink 仅 if(window.MOJ_QUICK&&window.MOJ_QUICK.applyHash) window.MOJ_QUICK.applyHash()；四份副本均无 toolboxDeepLinkParams/applyToolboxDeepLink/TOOLBOX_VIEW_MODES（0020 未合入）。另有返程条 IIFE（L16279 起）只读 from/return/task，与深链参数无关。",
+      "proposed": "由 P-303/P-300 按 0020 候选在四份副本同一位置合入：URLSearchParams 只读解析 graphView（四值白名单，非法回落）、preset（必须命中 #graphMathPresets 内既有 data-graph-preset chip，防止任意值注入）、q（trim、≤40 字符，预填 #formulaSearch 并派发 input 事件走既有搜索路径）；有 view/preset 进 graph 并调用既有 graphViewApply/graphApplyPreset，仅 q 进 formula；应用后恢复用户已存 graphView 偏好（不把深链视图写回 localStorage）；非法参数静默忽略。合入前 P-301 §5.2/§7.4 必须保留「工具包装深链未支持」标注。",
+      "why": "参数到达 iframe 后还需工具页消费；v3 p300-c4-p2 与 P-209-V3-C1-P04 的 R-05 均指向此缺口；0020 已在隔离副本实测但未入正式树。",
+      "compat": "requires-minor"
+    },
+    {
+      "field": "plugin.json hashRoutes 合同登记：分步 5 锚点与运行态状态分离",
+      "location": "学业工作台/应用/zones/lab/plugin.json#hashRoutes['分步演示.html']（现 3 键 #WL-01/#HX-LAB-1/#SW-36）；对照 hashRoutes['数学演示.html']（27 键含 #explog）",
+      "current": "分步演示.html 合同仅登记 3 个示例锚点；WL-04、WL-06、HX-LAB-1.2、HX-LAB-1.3、SW-01 未登记。运行层 demo-player.js 对 WL/HX/SW 前缀有通用解析（L366-368/L505/L510），合同层与运行层不一致；数学 #explog 已登记且 math-lab.js 可路由。",
+      "proposed": "二选一由 P-300 裁定并写回 schema：(a) 运行态复验 5 锚点（labs[] id 命中、首屏与 hashchange 均能打开、可返回）后逐个补登 hashRoutes；或 (b) 在 hashRoutes 增加前缀规则字段（如 dynamicPrefixes）并把通用解析规则登记为合同。复验完成前 P-205 对应 links 的 landingStatus 只能是 contract-registered 或 blocked，不得标 runtime-verified；plugin.json 只做合同登记，不承载运行态结论。",
+      "why": "p300-c4-p3 要求把「id 存在/合同登记」与「主线可按 params 直达」拆开；v3 通道把这 5 条标 blocked 待运行态复核，P-310 §3.1 却按 demo-player 静态代码记 WL-06 可用，口径冲突需以运行态证据收口。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "P-205 links[] 新增 idNamespace 与 landingStatus（clickable 派生）",
+      "location": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[]（25 条 tool 行；全文现无两字段）",
+      "current": "每条 link 只有 targetType/targetId/params/status/clickable/clickCondition/owner/evidence；clickable 为布尔单字段，status 为 可用/待修/待接/无配套，无法区分「id 存在但参数不可达」「仅候选/合同已登记/运行态已验/外部自有」。model 行 targetId 为 模型演示.html#<id> 形态，与 P-209 的 MD-* 模型卡共享 model 语义空间。",
+      "proposed": "每条 link 增：(1) idNamespace：身份命名空间，建议枚举 p300-tool / p300-lab-hash / p300-model-hash / p300-resource / p209-model-card（model 类 P-300 锚点用 p300-model-hash，与 P-209 MD-* 前缀显式区分，禁止跨项目裸 join）；(2) landingStatus：枚举 identity-only / candidate-only / blocked / contract-registered / runtime-verified / external-owned / registered-documented，与 v3 p300 通道 landing 分类对齐。clickable 改为由 landingStatus=runtime-verified 且无未决缺陷派生（过渡期保留原布尔字段但标注 deprecated）。25 条 tool 行建议初值：11 条 hash 行与 3 条 view+preset 行、2 条 q 行在 0014/0020 合入并运行态复验前为 blocked（其中候选已实现的可标 candidate-only），9 条无配套行保持 identity-only/external-owned 按实际归属。",
+      "why": "p300-c4-p3 核心诉求；v3 深链桥把 p300Resolved 挂到每条 link，消费方易把 candidate-only/blocked 误当可点；idNamespace 解决 model 同名空间跨项目误 join。",
+      "compat": "requires-minor"
+    },
+    {
+      "field": "P-301 §5.2/§5.3 与 P-302 §7.4 契约状态回写（合入前后各一次）",
+      "location": "学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#§5.2-§5.6；学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md#§7.4",
+      "current": "P-301 §5.3 已写 R-01 目标契约但 §5.6 自陈未实现，§5.3 第 2 点仍写 toolEmbedUrl(id) 单参；P-302 §7.4 现状表为 2026-12-28 口径（hash 工具入口未透传、view 无消费点、preset/q 无入口、from 未实现），未反映 0014/0020 候选推进。",
+      "proposed": "0014/0020 合入前：在 P-301 §5.2 表下与 P-302 §7.4 表下显式标注「工具包装深链（openTool 带 hash/q/preset/from）尚未合入，候选 0014/0020 未合入；lab-anchor 直链与工具包装是两种形态，勿混为可用」。合入并复验后：逐行更新现状列、把 toolEmbedUrl 签名改为 (id, opts)、补 preset/q 与 graphView 映射、补运行态证据（日期+回执/检查脚本输出）。",
+      "why": "契约文档是 P-205 复跑 check-link-targets.mjs 与 P-209 消费判定的依据；现状停在 12-28 会让下游把「契约已写」误读为「实现已达」。",
+      "compat": "backward-compatible"
+    }
+  ],
+  "ops": [
+    {
+      "id": "O1",
+      "op": "add",
+      "path": "学业工作台/应用/src/app.js#function openTool",
+      "value": {
+        "change": "在 openTool 内 view 归一化之后新增 opts.hash/opts.from 读取与 state.toolHash/state.toolOpenFrom 保存（参考候选 0014），hash 做 # 前缀与字符集白名单校验。",
+        "check": {"kind": "marker", "file": "学业工作台/应用/src/app.js", "all": ["state.toolHash", "opts.hash"]}
+      },
+      "why": "R-01 入口参数缺口，11 条 hash 工具链的共同阻塞点。"
+    },
+    {
+      "id": "O2",
+      "op": "replace",
+      "path": "学业工作台/应用/src/app.js#function toolEmbedUrl",
+      "value": {
+        "change": "toolEmbedUrl(id) 扩为 (id, opts)，在 graphView 查询串外追加 preset/q/from/return，并把 hash 作为 fragment 拼到 query 之后；toolWindowUrl 同步复用。",
+        "check": {"kind": "functionContains", "file": "学业工作台/应用/src/app.js", "fn": "toolEmbedUrl", "contains": ["preset"]}
+      },
+      "why": "参数必须真正进入 iframe src；仅改 openTool 状态不会改变 URL。"
+    },
+    {
+      "id": "O3",
+      "op": "replace",
+      "path": "学业工作台/应用/src/modules/tool-bridge.js#graphViewQuery",
+      "value": {
+        "change": "graphViewQuery(id, view, extra) 支持 extra.preset/extra.q 编码输出，preset 走白名单，q 截断 40 字符；旧两参调用输出不变。",
+        "check": {"kind": "functionContains", "file": "学业工作台/应用/src/modules/tool-bridge.js", "fn": "graphViewQuery", "contains": ["preset"]}
+      },
+      "why": "宿主 URL 序列化的唯一出口，避免多处手工拼 query。"
+    },
+    {
+      "id": "O4",
+      "op": "replace",
+      "path": "学业工作台/应用/src/modules/tool-bridge.js#wb-open-tool",
+      "value": {
+        "change": "wb-open-tool 消息处理在 view 之外转发 hash/preset/q/from，保留 toolId 正则与 fromToolFrame 来源校验。",
+        "check": {"kind": "marker", "file": "学业工作台/应用/src/modules/tool-bridge.js", "all": ["data.preset", "data.hash"]}
+      },
+      "why": "工具 iframe 内回传带参打开的消息通道当前只传 view。"
+    },
+    {
+      "id": "O5",
+      "op": "add",
+      "path": "学业工作台/网页版/workbench/zones/toolbox/app.js#applyDeepLink",
+      "value": {
+        "change": "四份 toolbox 副本按候选 0020 合入 toolboxDeepLinkParams/applyToolboxDeepLink/TOOLBOX_VIEW_MODES：只读 ?graphView/?preset/?q，非法值忽略，preset 必须命中既有 chip，q 预填 #formulaSearch 并派发 input，不回写用户视图偏好。",
+        "check": {"kind": "markerAllFiles", "files": ["学业工作台/网页版/workbench/zones/toolbox/app.js", "学业工作台/应用/desktop/build/web-runtime/zones/toolbox/app.js", "学业工作台/网页版/tools/app.js", "学业工作台/工具链/巧传成范/site/app.js"], "all": ["applyToolboxDeepLink"]}
+      },
+      "why": "参数到达后由工具页消费；四份副本必须同批，避免入口在不同承载下行为不一致。"
+    },
+    {
+      "id": "O6",
+      "op": "replace",
+      "path": "学业工作台/应用/zones/lab/plugin.json#hashRoutes['分步演示.html']",
+      "value": {
+        "change": "运行态复验通过后补登 WL-04/WL-06/HX-LAB-1.2/HX-LAB-1.3/SW-01，或新增前缀规则字段登记 demo-player.js 通用解析；复验前不改 clickable 结论。",
+        "check": {"kind": "jsonArrayContains", "file": "学业工作台/应用/zones/lab/plugin.json", "pointer": "/hashRoutes/分步演示.html", "contains": ["#WL-04", "#WL-06", "#HX-LAB-1.2", "#HX-LAB-1.3", "#SW-01"]}
+      },
+      "why": "合同登记层与运行层（demo-player 通用解析）当前不一致，P-205 无法据合同判定可点。"
+    },
+    {
+      "id": "O7",
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[]",
+      "value": {
+        "change": "每条 link 增 idNamespace（p300-tool/p300-lab-hash/p300-model-hash/p300-resource/p209-model-card 等）。",
+        "check": {"kind": "jsonAnyKey", "file": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json", "pointer": "/links", "key": "idNamespace"}
+      },
+      "why": "p300-c4-p3：身份命名空间隔离，model 与 P-209 MD-* 防误 join。"
+    },
+    {
+      "id": "O8",
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[]",
+      "value": {
+        "change": "每条 link 增 landingStatus（identity-only/candidate-only/blocked/contract-registered/runtime-verified/external-owned/registered-documented），clickable 改为其派生结果。",
+        "check": {"kind": "jsonAnyKey", "file": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json", "pointer": "/links", "key": "landingStatus"}
+      },
+      "why": "p300-c4-p3：把 id 存在与参数可直达拆成两个字段，防止候选/阻塞被当可点。"
+    },
+    {
+      "id": "O9",
+      "op": "replace",
+      "path": "学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md#§5.2-§5.6",
+      "value": {
+        "change": "合入前加「工具包装深链状态」标注（0014/0020 未合入、工具包装与 lab-anchor 直链两形态区分）；合入后回写实现状态与复验证据，并把 toolEmbedUrl 签名更新为 (id, opts)。",
+        "check": {"kind": "marker", "file": "学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md", "all": ["工具包装深链状态"]}
+      },
+      "why": "P-205 与 P-209 以契约文档为判定依据，文档现状停在 2026-12-28。"
+    },
+    {
+      "id": "T1",
+      "op": "test",
+      "path": "学业工作台/盘点/项目体系/回执/P-300/合并交付包/patches/0014-工具回执-openTool对齐P304-v1.1.patch",
+      "value": {
+        "change": "钉住候选区产物仍在（未被删除/移动）：0014、0020 补丁、第十六棒回执、候选补丁清单。",
+        "check": {"kind": "exists", "files": ["学业工作台/盘点/项目体系/回执/P-300/合并交付包/patches/0014-工具回执-openTool对齐P304-v1.1.patch", "学业工作台/盘点/项目体系/回执/P-300/合并交付包/patches/0020-工具工作台-数形公式深链参数.patch", "学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md", "学业工作台/盘点/项目体系/回执/P-300/候选补丁清单-待主线合入.md"]}
+      },
+      "why": "候选证据链是本草案的来源；若候选区被清理需重新定位合入态。"
+    },
+    {
+      "id": "T2",
+      "op": "test",
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json#links[]",
+      "value": {
+        "change": "钉住 P-205 tool 行参数键分布基线（加字段不得改 params）：25 行；status 待修16/无配套9；params 键 hash11/preset3/q2/view3。",
+        "check": {"kind": "toolParamCounts", "file": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json", "expected": {"rows": 25, "statuses": {"待修": 16, "无配套": 9}, "keys": {"hash": 11, "preset": 3, "q": 2, "view": 3}}}
+      },
+      "why": "草案只新增字段，不允许在未授权时改写既有映射与参数。"
+    },
+    {
+      "id": "T3",
+      "op": "test",
+      "path": "学业工作台/应用/zones/lab/数学演示.html",
+      "value": {
+        "change": "钉住数学页两层现状：HTML 内联仅 L1397 一行读 location.hash（同行两次引用，计数 2）判 #func 开面板、无 hashchange 监听；math-lab.js 路由层含 explog 键与 hashchange。",
+        "check": {"kind": "textPair", "left": {"file": "学业工作台/应用/zones/lab/数学演示.html", "contains": ["#func"], "regexCounts": [{"pattern": "location\\.hash", "count": 2}], "notContains": ["hashchange"]}, "right": {"file": "学业工作台/应用/zones/lab/math-lab.js", "contains": ["explog", "hashchange"]}}
+      },
+      "why": "防止把「#explog 页面不消费」的 v3 旧结论直接抄入新草案；两层事实须同时成立。"
+    },
+    {
+      "id": "T4",
+      "op": "test",
+      "path": "学业工作台/应用/zones/lab/分步演示.html",
+      "value": {
+        "change": "钉住分步页两层现状：页面内联无 hash 代码；demo-player.js 有 WL/HX/SW 前缀通用解析与 hashchange。",
+        "check": {"kind": "textPair", "left": {"file": "学业工作台/应用/zones/lab/分步演示.html", "regexCounts": [{"pattern": "location\\.hash", "count": 0}, {"pattern": "hashchange", "count": 0}]}, "right": {"file": "学业工作台/应用/zones/lab/demo-player.js", "contains": ["^(WL|HX|SW)-", "hashchange"]}}
+      },
+      "why": "5 锚点「无 hash 消费」只在 HTML 内联层成立；运行层在 demo-player，验收不得混为一谈。"
+    },
+    {
+      "id": "T5",
+      "op": "test",
+      "path": "学业工作台/应用/zones/lab/plugin.json#hashRoutes",
+      "value": {
+        "change": "钉住未被本草案改动的路由计数：数学 27 键且含 #explog；模型 55 键。",
+        "check": {"kind": "jsonRoutes", "file": "学业工作台/应用/zones/lab/plugin.json", "expected": {"数学演示.html": {"count": 27, "contains": ["#explog"]}, "模型演示.html": {"count": 55}}}
+      },
+      "why": "O6 只允许改分步演示.html 键；其余路由合同不得被顺手改动。"
+    },
+    {
+      "id": "T6",
+      "op": "test",
+      "path": "学业工作台/应用/src/app.js#openTool",
+      "value": {
+        "change": "钉住三份宿主副本仍各有 1 个 openTool 且保留 view 归一化行（采纳 O1 后该行也应保留，故为不变量）。",
+        "check": {"kind": "markerAllFiles", "files": ["学业工作台/应用/src/app.js", "学业工作台/网页版/workbench/src/app.js", "学业工作台/应用/desktop/build/web-runtime/src/app.js"], "all": ["function openTool", "opts && opts.view"], "regexCountsPerFile": [{"pattern": "function openTool", "count": 1}]}
+      },
+      "why": "宿主三副本存在漂移，合入需逐份；该不变量用于发现文件被整体替换/函数被改名的形状漂移。"
+    }
+  ],
+  "acceptance": [
+    {"id": "A1", "description": "宿主 openTool 接受并保存 hash/from（O1），旧 view 调用不变。", "how": "check.mjs 检测 应用/src/app.js 出现 state.toolHash/opts.hash；P-300 合入后另跑其既有 openTool 回执脚本与人工验收 openTool('lab-phy',{hash:'#equilibrium',from:'WL-3-4'})。", "opRefs": ["O1"]},
+    {"id": "A2", "description": "toolEmbedUrl/toolWindowUrl 把 hash 放 fragment、preset/q/from 放 query（O2），编码正确且 embed=1 保留。", "how": "check.mjs 函数体标记；合入后用 P-205 11 条 hash、3 条 preset、2 条 q 样例逐条比对生成 URL。", "opRefs": ["O2"]},
+    {"id": "A3", "description": "tool-bridge query 序列化支持 preset/q（O3），wb-open-tool 转发 hash/preset/q/from（O4），来源校验与 toolId 白名单不放松。", "how": "check.mjs 标记；P-300 既有 tool-bridge 测试或手工 postMessage 用例。", "opRefs": ["O3", "O4"]},
+    {"id": "A4", "description": "四份 toolbox 副本均可消费 ?graphView/?preset/?q（O5，候选 0020 合入），非法值回落且不写回用户视图偏好。", "how": "check.mjs 四文件标记；P-300 0020 隔离试跑脚本转正式后复跑，浏览器实测 SX-4-4 对数预设与 formula q=对数函数。", "opRefs": ["O5"]},
+    {"id": "A5", "description": "分步 5 锚点经运行态复验后登记 plugin.json（O6），P-301 契约状态标注/回写（O9）；复验前 P-205 不得标 runtime-verified。", "how": "check.mjs 路由键与文档标记；运行态证据由 P-312/P-317 或 P-300 第十六棒后续回执提供。", "opRefs": ["O6", "O9"]},
+    {"id": "A6", "description": "P-205 links 全量补 idNamespace 与 landingStatus（O7/O8），model 行使用 p300-model-hash 与 P-209 MD-* 隔离，clickable 由 landingStatus 派生。", "how": "check.mjs 检测字段存在；P-205 下一棒复跑 check-link-targets.mjs/check-four-subjects-links.mjs 并复核 25 条 tool 行初值。", "opRefs": ["O7", "O8"]},
+    {"id": "A7", "description": "现盘前置事实与不变量成立：候选区产物在、P-205 params 分布基线不变、数学两层 hash 事实、分步两层 hash 事实、plugin 数学/模型计数、三宿主 openTool 形状（T1-T6）。", "how": "node check.mjs 对 T1-T6 输出 PASS；任一 FAIL 表示现盘形状漂移，需重出草案而非强合。", "opRefs": ["T1", "T2", "T3", "T4", "T5", "T6"]}
+  ],
+  "risk": "① 三宿主 app.js 已漂移（应用/src 89750B 与网页版/desktop 91868B 哈希不同），同一补丁不能无脑 apply-all，需逐副本对齐函数体；② 0014 自带 localStorage 用量事件与 hashchange 回跳，属行为新增，需 P-300 确认隐私/存储口径（上限 200 条、键 sz.tool.usage.v1）；③ preset 白名单若由宿主与 toolbox 各维护一份会再次漂移，应单一来源；④ 分步 5 锚点在 demo-player 通用解析下可能运行态已可打开，若直接按「未消费」改 P-205 状态会误判，必须先运行态复验；⑤ P-205 已归档待命，字段扩展需授权窗口，P-209 不代改。",
+  "rollback": "全部为新增字段/新增参数透传与文档标注，回滚=撤销草案对应改动（还原三份宿主 app.js、tool-bridge.js、四份 toolbox app.js、plugin.json、P-205 map、P-301/P-302 文档），无数据迁移、无 schema 破坏；P-205 新字段为可选附加，删除后旧消费方不受影响。候选 0014/0020 若经正式合入，回滚走 P-300 自己的补丁回退流程（patch -R 或还原对应副本），本草案不执行任何写操作。",
+  "nonGoals": [
+    "不代 P-300/P-301/P-303/P-205 修改任何产品代码、映射或契约文档，只产出本目录草案与只读 check。",
+    "不做 p300-c4-p1 的机器可读总表（21 工具/103 实验/260 公式/211 资源 master JSON），那是 P-300 独立交付。",
+    "不处理实验目录.html 101 个 #exp- 键与 plugin.json 登记缺口（属 p300-c4-p1）。",
+    "不实现 P-209 应试侧消费 UI、不写答案/解析、不改动 content/ 任何文件。",
+    "不 git、不部署、不打包、不改 v1/v2/v3 回执。",
+    "不把 toolbox 外链/资源可达性、模型演示 55 锚点运行态列入本草案验收。"
+  ]
+}

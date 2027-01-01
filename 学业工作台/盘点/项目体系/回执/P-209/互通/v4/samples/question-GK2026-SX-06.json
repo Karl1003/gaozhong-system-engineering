@@ -1,0 +1,226 @@
+{
+  "sampleOf": "byQuestionId[GK2026-SX-06]",
+  "questionId": "GK2026-SX-06",
+  "subject": "数学",
+  "subjectCode": "SX",
+  "n": 6,
+  "type": "单选题",
+  "kind": "choice",
+  "scoringMode": "objective-auto",
+  "maxScore": 5,
+  "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+  "short": "函数最值·含参",
+  "toolName": "分类讨论 + 导数/恒成立转化",
+  "reviewStatus": "draft",
+  "ids": {
+    "modelFamilyId": "FAM-SX-FUNC",
+    "modelCardId": "MD-SX-06",
+    "methodCardId": "M-SX-06",
+    "methodCardMissing": false,
+    "typeCardId": "QT-SX-CHOICE",
+    "compositeIds": [
+      "CP-SX-02"
+    ],
+    "judgmentCardId": "GK2026-SX-06"
+  },
+  "bank": {
+    "bankFile": "学业工作台/content/quiz/banks/gk2026-hb-SX.json",
+    "packSourceFile": "隔离试跑/v8-数学19题整卷/questions.json",
+    "links": {
+      "judgmentCard": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json#GK2026-SX-06",
+      "modelCardIds": [
+        "MD-SX-06"
+      ],
+      "methodCardId": "M-SX-06",
+      "p206KnowledgeCards": [],
+      "p401QuestionRelation": {
+        "status": "pending-official",
+        "note": "正式题关系归 P-401；P-209 不伪造"
+      }
+    }
+  },
+  "recallUnits": {
+    "type": [
+      "QT-SX-CHOICE"
+    ],
+    "knowledge": [],
+    "composite": [
+      "CP-SX-02"
+    ],
+    "question": [
+      "GK2026-SX-06"
+    ],
+    "model": [
+      "MD-SX-06"
+    ]
+  },
+  "recallUnitPointers": [
+    {
+      "layer": "type",
+      "id": "QT-SX-CHOICE",
+      "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=QT-SX-CHOICE](type)",
+      "inLayer": true
+    },
+    {
+      "layer": "composite",
+      "id": "CP-SX-02",
+      "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=CP-SX-02](composite)",
+      "inLayer": true
+    },
+    {
+      "layer": "question",
+      "id": "GK2026-SX-06",
+      "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=GK2026-SX-06](question)",
+      "inLayer": true
+    },
+    {
+      "layer": "model",
+      "id": "MD-SX-06",
+      "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=MD-SX-06](model)",
+      "inLayer": true
+    }
+  ],
+  "learningCard": {
+    "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+    "modelFamilyName": "函数与导数",
+    "hasFiveStepScaffold": true,
+    "retrievalPromptCount": 4
+  },
+  "methodCard": {
+    "id": "M-SX-06",
+    "short": "函数最值·含参",
+    "toolName": "分类讨论 + 导数/恒成立转化",
+    "reviewStatus": "draft",
+    "sourceFile": "v7-做题方法论/data/method-cards-math.json"
+  },
+  "modelCard": {
+    "modelId": "MD-SX-06",
+    "name": "函数·含参分式最值与恒成立",
+    "familyId": "FAM-SX-FUNC",
+    "familyName": "函数与导数",
+    "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+    "toolName": "分类讨论 + 导数/恒成立转化",
+    "typeCardId": "QT-SX-CHOICE",
+    "compositeIds": [
+      "CP-SX-02"
+    ],
+    "reviewStatus": "draft"
+  },
+  "relearn": {
+    "eligibleForObjectiveRelearn": true,
+    "note": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+    "retention": {
+      "stepsDays": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ],
+      "resetOnWrong": true,
+      "engineConsumer": "P-204 dueQueue",
+      "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+    }
+  },
+  "evidence": {
+    "evidenceEligible": true,
+    "note": "可产生 P-203 客观证据（quiz_attempt，auto）",
+    "anchors": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [
+        "CP-SX-02"
+      ],
+      "question": [
+        "GK2026-SX-06"
+      ],
+      "model": [
+        "MD-SX-06"
+      ]
+    },
+    "knowledgeLayer": "unlinked-no-external-key"
+  },
+  "exam": {
+    "p206": null,
+    "note": "题→考法（P-206 record）无正式外键；v2 不伪造，按 knowledgeCardId 走考法桥（byKnowledgeId）"
+  },
+  "relation": {
+    "liveState": "active",
+    "secId": "SX-4-2",
+    "typeId": "SX-4-2-T2",
+    "level": "C",
+    "unitId": "SX-4-2",
+    "candidateState": "candidate-not-official",
+    "candidateSecId": "SX-4-2",
+    "candidateTypeId": "SX-4-2-T2",
+    "candidateLevel": "C",
+    "effective": "evidence-ready",
+    "evidenceReadyForObjective": true
+  },
+  "readiness": {
+    "live": {
+      "state": "active",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "C",
+      "unitId": "SX-4-2",
+      "status": "active"
+    },
+    "candidate": {
+      "state": "candidate-not-official",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "C",
+      "hasUnitId": true,
+      "source": "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json"
+    },
+    "effective": "evidence-ready",
+    "evidenceReadyForObjective": true
+  },
+  "unitId": "SX-4-2",
+  "unitSource": "p401-live-active",
+  "unitBridge": {
+    "unitId": "SX-4-2",
+    "section": {
+      "existsInP401Sections": true,
+      "title": "4.2 指数函数",
+      "typeCount": 4
+    },
+    "inP401Sections": true,
+    "deepLinks": null,
+    "sixCard": null,
+    "stage": {
+      "inScope": false,
+      "stageIds": [],
+      "tiers": []
+    },
+    "targets": [],
+    "availability": {
+      "hasDeepLinks": false,
+      "deepLinkClickable": 0,
+      "hasCard": false,
+      "inStagePack": false,
+      "hasP209LiveQuestions": true
+    }
+  },
+  "availability": {
+    "hasRecallUnits": true,
+    "hasRelearnEligible": true,
+    "hasEvidenceEligible": true,
+    "hasUnit": true,
+    "hasDeepLinks": false,
+    "hasSixCard": false,
+    "inStagePack": false
+  },
+  "sourceRefs": [
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#questions[questionId=GK2026-SX-06]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json#byQuestionId[GK2026-SX-06]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/回炉接口桥-v2.json#byQuestionId[GK2026-SX-06]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/证据接口桥-v2.json#byQuestionId[GK2026-SX-06]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json#p401.readiness[questionId=GK2026-SX-06]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byQuestionId[GK2026-SX-06]"
+  ]
+}

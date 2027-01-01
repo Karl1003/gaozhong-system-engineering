@@ -1,0 +1,1973 @@
+{
+  "schema": "p209/interop-v4/channel-v1",
+  "version": "1.0.0",
+  "channelId": "proposal-adoption",
+  "title": "P-209 互通 v4 · C0 提案采纳扫描（v2/v3 共 46 条）",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "status": "available-for-consumption",
+  "purpose": "对 v2/v3 共 46 条 P-209 提案逐条核验是否已被目标项目现盘采纳，输出 adoption、现盘证据、字段草案映射与缺口/认领提案，供 v4 主窗汇总。",
+  "sources": [
+    {
+      "path": "学业工作台/content/learning/question-map.json",
+      "bytes": 602048,
+      "sha256": "e71892425f7fd316d1e6a6a6789a7e5be8379892b56d147bf44f1dcedae40895"
+    },
+    {
+      "path": "学业工作台/应用/contracts/learning-evidence.json",
+      "bytes": 57150,
+      "sha256": "0e89a855e5fd1ea02214e36f88f51468ca350513ac5b677cb5b6fb4f6a2b17d9"
+    },
+    {
+      "path": "学业工作台/应用/data/resources.js",
+      "bytes": 76081,
+      "sha256": "075f313d92efd5d0f92c7f02cfdbc5d09fe7e9955d9b7eea0ffd975b3aac7f8e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/interop-health/20261230-P200跨专题互通健康巡检.md",
+      "bytes": 3528,
+      "sha256": "236f2bdc0729dba3938cf07cb762f9c0516fd614e30100016773a20ff53804e0"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
+      "bytes": 12605,
+      "sha256": "738a2b530e317c1a8ba27b4524fb135522c4fadee0dc7e7f1b3d9079c65365bc"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p208-p201-adoption-tool/ADOPT-TOOL.md",
+      "bytes": 3807,
+      "sha256": "bc34ca032f48c0ab7f44adaf12e1acb52a28ba99d8c9b191430c68f0696487ce"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+      "bytes": 10762,
+      "sha256": "83236d7b762fc3f79b0fa10da0f06579e899f9207e0ddb8c6fb2926af4ad21f2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p210-acceptance-gate/live-acceptance.json",
+      "bytes": 6972,
+      "sha256": "68e2203a1a01c55fbeebc47e16e149b48b6a7371c798c49faf6fcd77affbcdbc"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/HANDOFF.md",
+      "bytes": 10444,
+      "sha256": "2d3be4868cd9a9a7c079da06bacd22a523c181fa7c8d25e312e072453d07b6ca"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md",
+      "bytes": 3329,
+      "sha256": "8d06522977c486d702f5f3bd6f5e486ee25a0e28fdbebec5615b8d03cad0ecf6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+      "bytes": 18291,
+      "sha256": "78d65831673e1a21d6b5a5b315953a3df478e5d50165711194209066d7903fd6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "bytes": 88680,
+      "sha256": "a12edbd44d692feb36c17411d54129d51fa1929a9267314f53f03cb4ba386297"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/20261229-P208契约v0.1-更新回执.md",
+      "bytes": 1883,
+      "sha256": "c8387940352df9831cbc7963997022510d320eda816e629678fefac88daf4f77"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+      "bytes": 6579,
+      "sha256": "fdd38317f0dbcf6a17a3ce1e4e9b84f1c009de84f595e0c80717b81984a11b9b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/接口字段表.md",
+      "bytes": 2043,
+      "sha256": "0fac175c8e63bb284805c1d869b4216cbc6493849c793f82cfa465c746ebdbf8"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/提案-其他项目-v2.json",
+      "bytes": 26901,
+      "sha256": "69181eb6ee2e75adaeda8ecfc271687da8a28111b5abb47559d6addc999256a4"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/提案-其他项目-v3.json",
+      "bytes": 28332,
+      "sha256": "5e29575d5cd611ec07ad0902b96031a6033754c44e0b1c70a2143836a541f1a5"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/draft.json",
+      "bytes": 19383,
+      "sha256": "75858769268de07b8cd8e807ee455625f91ef86e8818c10a8bb3d103a999fa20"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/draft.json",
+      "bytes": 17041,
+      "sha256": "bafabb6f0a11babad9785d03f06d29fcb405b0da04b9bff350741f6f51db970b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/draft.json",
+      "bytes": 33919,
+      "sha256": "19b7afbfa2f9aa65859f6b5296a92f623fbeadffa4231b51a69daf4b579a942c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/draft.json",
+      "bytes": 33883,
+      "sha256": "619170d715b101378fc46b746f601b49c8716a6fb549d32317e8a7c9251e3cd8"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/draft.json",
+      "bytes": 17240,
+      "sha256": "01859a7fad44f938f765fe2c069de9271fe9a64c8f5bc6a276ad2efbb0d1ed2d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md",
+      "bytes": 10871,
+      "sha256": "f0aa0ccc2a8e836124ad92ab6c93c6cc14e44b753d9411ad80c10ba35b3c965e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md",
+      "bytes": 15229,
+      "sha256": "85777a0535513aa1a81547bc24a713dd425dd1ef415d701516bb7a7f90695681"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-302/推荐规则-v3.md",
+      "bytes": 36044,
+      "sha256": "d969f32e41776fdd94f86d4da99bfe08212140116d870de69e9cc782092f228e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-000.json",
+      "bytes": 67947,
+      "sha256": "0b4d714ff46ba78389dfec8effba9d8a93d0e475294c0d65c27554e23d6d0d7e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-100.json",
+      "bytes": 17109,
+      "sha256": "43a2a1ab65073c1f0cfe91c4a4fdaf01ef84ce1fa52ab32a00c2eff85a84c941"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-101.json",
+      "bytes": 2306,
+      "sha256": "90e2a94b8b87761404caa50e126214a015497065b1581c4be39e00450aa313f8"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-102.json",
+      "bytes": 1920,
+      "sha256": "4a618431cfd55a93c1650b18a82b0212118005452404456478e2befe4490e3d8"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-103.json",
+      "bytes": 2175,
+      "sha256": "42a6d646d4a8078c3379adda5352bc1bacff479c72bc5db2f9432fd214c71504"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-104.json",
+      "bytes": 1587,
+      "sha256": "1228bb576e3557e875c944df7ddacf09960f809570d51b649442224e5f659555"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-200.json",
+      "bytes": 44577,
+      "sha256": "2189eceb03d5a6af4d50e87a76ab25d5da545601395becde29cc21532b29c1db"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-201.json",
+      "bytes": 2477,
+      "sha256": "05176d9b71b75c878182133e3fba22fa30934db6df59883c9b3958576ff9808d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-202.json",
+      "bytes": 1296,
+      "sha256": "35d4d916668f29daea23e3d8e877d940bee8d26efb736619850ae643a6791c21"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-203.json",
+      "bytes": 7531,
+      "sha256": "d410015f651c3602efd1741f3e6a4a6d236404dff4be3e542a2553f4e92efd50"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+      "bytes": 10200,
+      "sha256": "9cdc363459686b2b6baad50f6fa0182a85ecae81448d73af8de33e0517a99c80"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-205.json",
+      "bytes": 13749,
+      "sha256": "6c44667d9c7d07bdb42c7bb32881492c4c43e6ab605e2731f139c3f0038ecac4"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-206.json",
+      "bytes": 3915,
+      "sha256": "b1c665a532e4e07d7a807a68f1a9921e890a2e01c4074dad1748b1f5ded4a777"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-207.json",
+      "bytes": 1034,
+      "sha256": "6e1354116881e9813cd083bc1bc4b8fe90c653461b6c994e2ddac4580814601a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-208.json",
+      "bytes": 1713,
+      "sha256": "b0da4a4033651f79bf05512dc2f92b52574e869fabd38498d00ec0035924f69d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-209.json",
+      "bytes": 98002,
+      "sha256": "493c3ca3e1311741a0f5b3142087eec5ee3375dfb2c0563bcbab3aab417a8c2c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-210.json",
+      "bytes": 16283,
+      "sha256": "8b49c83f1a52679b38ea3331a241436cbc500a54d6c27fc15868f90409b9fe72"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-211.json",
+      "bytes": 1486,
+      "sha256": "2873c914b0478ebcd922afabc5067d719008b7df46dbb1fecd8c87871ec77d4b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-212.json",
+      "bytes": 1597,
+      "sha256": "8c98b05228fd0ae9399749df0a20a6e515fb023fe599633d03581f84fa79db33"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-213.json",
+      "bytes": 1425,
+      "sha256": "366703ee6b3d6f9619168667e0edc5101e4b95f34e3ec4244ba577eb56871bb0"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-214.json",
+      "bytes": 1609,
+      "sha256": "2cb4fb8ecc05ec1f33c6aa696c6a916e30f9894dc4919b4dc8be981a1ed37f64"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-215.json",
+      "bytes": 1602,
+      "sha256": "e1ed46ff8e35f05adc9f4c3727409380528046bf49da6b91e2195e17982b9647"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-216.json",
+      "bytes": 1602,
+      "sha256": "3fdf67ad10ffa829ae7a65ef463c846a7644d7c4ce3d1d553368d56ebb2f0524"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-300.json",
+      "bytes": 5784,
+      "sha256": "696765410fb6b8f48f1086459da34166b22a5a040effaf8d2f62b301104d2c9a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-301.json",
+      "bytes": 1993,
+      "sha256": "c89b3360740bd7b76383e2ddfe263db1591afb1fe50ba60c6b99c19175f34d6f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-302.json",
+      "bytes": 1825,
+      "sha256": "b7e4461ae16b6b92bcbf1e65bb5f158e3cfeb476f80a8c713380a67790b64ac9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-303.json",
+      "bytes": 1828,
+      "sha256": "a5ead638e4722c895fdd8593302e4b655214986ecfcc4fbfc9c9975891903b87"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-304.json",
+      "bytes": 1429,
+      "sha256": "c2cdf2e698c6986810f37654b27e53741cb41b7a92a6eb42e85a2bf91b00f75e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-310.json",
+      "bytes": 1901,
+      "sha256": "dcb1186f301b042d26d470689f409b550ae46af47bfca96968ada61a89519509"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-311.json",
+      "bytes": 1902,
+      "sha256": "2adee9590e3234eac651b8c5307d561cfed53e52f5be26deac2182af9784d3f0"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-312.json",
+      "bytes": 1786,
+      "sha256": "a43a9a66249e983fac4444a7021273701e035aaab77f06dab28929d2135f1a88"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-313.json",
+      "bytes": 1542,
+      "sha256": "1ae27fe6cd930622bfa3bbe2375f855b404df912871620abc7e1c12cb9475434"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-314.json",
+      "bytes": 1563,
+      "sha256": "ff4d6aad7d296e30b331ec73f0e9555a379e3a843746d2948bfa7bda04a696e4"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-315.json",
+      "bytes": 1644,
+      "sha256": "f131e3d4ff44201063464d06a1bee8d19a244cd15266e54b8f4e5eeea50ee581"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-316.json",
+      "bytes": 36290,
+      "sha256": "5f60370168f5f9402c9d3dbe9f09e0862b9112dd56afcb50e1c9ca3ed1e5289f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-317.json",
+      "bytes": 1532,
+      "sha256": "e26a301ddef6613158618d90302465154fc0d0cc976308a4d8f544cff5973190"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-400.json",
+      "bytes": 4828,
+      "sha256": "0c1336ba30e9f9f45a0e5e8c359e7bfeedfc748959b6c86d15bd7dbd99a98a3c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+      "bytes": 1340,
+      "sha256": "6b4e686ecf1678d52682d2cc9f99dc9f9e38d30d50b4f20290a5e27c65db923f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-402.json",
+      "bytes": 1381,
+      "sha256": "75c8a2d4a46acf47c9ba3a5774d6fcce2c9d90df5c0973288b0c9ba8e33071d3"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-403.json",
+      "bytes": 3354,
+      "sha256": "6e8978c6739784cde25f0d8aa7e041aa6bf1df4481cacc1e01d156da86e90c18"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-404.json",
+      "bytes": 2262,
+      "sha256": "e46e1d405c9008ea8979861ba63922bb546d7363de7dc343f10adf64484f4083"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-405.json",
+      "bytes": 1007,
+      "sha256": "f8d3a7b5055d486f8f4a519af81438e388df5361eaa8bcb74bbba6df81552eca"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-406.json",
+      "bytes": 2672,
+      "sha256": "cbfa426245ee1e79094a1ffff09d0c5b1c1932a88a852fc6ecd382279d5a9671"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-407.json",
+      "bytes": 1676,
+      "sha256": "2d4dfa4499c0debc082e41595c3f7106179c0596e5fb401708dda48b59fcaa3a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-500.json",
+      "bytes": 2269,
+      "sha256": "8c561305cf64997265c6f53459c7ae8a63268ba468b3e9361d41e990277d3abe"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-501.json",
+      "bytes": 2215,
+      "sha256": "e4d076e6f292efe62cb5e68d58d4a4a5219d2e76ffaa396ed802864c606cd6be"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-502.json",
+      "bytes": 3699,
+      "sha256": "c738adb1393760cfd635b914cb4cfa46f67d1901e59a76bb0757271f479174b2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-503.json",
+      "bytes": 1411,
+      "sha256": "e2693aa06ded8de67fdbce7dffe2d2e8bd3b2f8281b057a7da26edd2ea42879a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-504.json",
+      "bytes": 1149,
+      "sha256": "47464cef5a4b247901683e8459d154fba7d2a23e7989e8330da33da201ac94f6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-505.json",
+      "bytes": 1212,
+      "sha256": "d67a9dd13b722913373ae8601b1e28c309d92803bd6e03259732ded90c082d0d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/项目总表.json",
+      "bytes": 195275,
+      "sha256": "2f1869ebb7e172fb181a904eea0fec690d2a9ffd8ee0986c911df70a6c1048b3"
+    }
+  ],
+  "summary": {
+    "total": 46,
+    "byFrom": {
+      "v2": 21,
+      "v3": 25
+    },
+    "byAdoption": {
+      "no-active-window": 26,
+      "not-adopted": 19,
+      "partial": 1
+    },
+    "byTarget": {
+      "P-200": 5,
+      "P-201": 3,
+      "P-203": 4,
+      "P-204": 6,
+      "P-205": 3,
+      "P-206": 2,
+      "P-208": 3,
+      "P-210": 3,
+      "P-211…P-216": 1,
+      "P-300": 1,
+      "P-301": 2,
+      "P-302": 1,
+      "P-318/P-312": 1,
+      "P-401": 9,
+      "P-402": 1,
+      "P-402/P-401": 1
+    },
+    "needsFieldDraft": 16,
+    "withDraft": 16
+  },
+  "entries": [
+    {
+      "proposalId": "PR-P204-01",
+      "fromVersion": "v2",
+      "to": "P-204",
+      "priority": "P0",
+      "title": "为 dueQueue 增加稳定只读回查出口，按 taskId/unitId 返回 pendingQuestionIds（候选合入时）",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L1-L6",
+          "quote": "1 /* P-204 候选纯函数模块（草案，未并入产品）：错题回炉最小路径 + 统一 dueQueue 读模型 … 不改 应用/、content/；候选由主线/有写权者合入。 */"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L251/L355",
+          "quote": "251 pendingQuestionIds: pending,（dueQueue 投影）；355 dueQueue: { …, pendingQuestionIds: dq.pendingQuestionIds }"
+        }
+      ],
+      "evidenceNote": "P-204 待命且状态写明不再排活。候选 relearn-path.mjs 保留 pendingQuestionIds 投影（L251/L355），但 L1 声明「草案，未并入产品」，无正式字段/回执落地；no-active-window，候选级实质存在但未采纳。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-204 已归档待命、不排活；pendingQuestionIds 仅存于未合入候选，字段草案无 owner 窗口可接，待父级调度或主线合入后再写。"
+    },
+    {
+      "proposalId": "PR-P401-01",
+      "fromVersion": "v2",
+      "to": "P-401",
+      "priority": "P0",
+      "title": "优先把 P-209 整卷客观题关系从候选转 active（先 v15/v16 错题，再全量 160）",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动、待父级调度。question-map.json 实读 815 条 entries，GK2026 仅 3 条 active（GK2026-SX-06->SX-4-2、GK2026-SX-13->SX-5-4、GK2026-SX-19->SX-3-2），题→考点外键与 160 道候选准入未发生；p401 字段草案已备，无采纳。",
+      "needsFieldDraft": true,
+      "draftRef": "p401-question-knowledge",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+    },
+    {
+      "proposalId": "PR-P201-01",
+      "fromVersion": "v2",
+      "to": "P-201",
+      "priority": "P1",
+      "title": "todayPlan 契约评估在 R2 项增加可选 questionIds/relearnTaskId，并推进 v0.4 应用接线",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "P-200（v0.4 定义空窗日 emptyState）",
+        "nextActionHead": "v0.4 已发布：空窗日 items=[]&&deferred=[] 须带 emptyState（reason 枚举 NO_NEXT_UNIT_SINGLE_SLICE/ALL_DONE/NO_ELIGIBLE_TASK，title/message 非空，nextStep 可选）；非空窗日不得带 emptyState；全顺延日规则不变；check-today-plan PASS（5 示例+4 反向对照）。下一棒：P-204 第六棒切 v"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-201.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=P-200（v0.4 定义空窗日 emptyState）；nextAction=v0.4 已发布：空窗日 items=[]&&deferred=[] 须带 emptyState（reason 枚举 NO_NEXT_UNIT_SINGLE_SLICE/ALL_DONE/NO_ELIGIBLE_TASK，title/message 非空，nextStep 可选）；非空窗日不得带 emptyState；全顺延日规则不变；check-today-plan PASS（5 示例+4 反向对照）。下一棒：P-204 第六棒切 v0.4 严格口径复跑"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md",
+          "locator": "L5/L17",
+          "quote": "5 相对 v0.3 的增量：定义空窗日（items=[] 且 deferred=[]）：必须带顶层 emptyState；17 其余顶层字段、items[]、deferred[]、reasonCode 定义同 v0.3。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p208-p201-adoption-tool/ADOPT-TOOL.md",
+          "locator": "L16/L30",
+          "quote": "16 --check：只读检查两位 owner 的采用状态；当前均 PENDING（exit 2）。30 正式结果：--check → P-208: PENDING / P-201: PENDING（exit 2）；正式采用仍 0/2，未越权落盘。"
+        }
+      ],
+      "evidenceNote": "P-201 进行中，v0.4 仅定义 emptyState；构建时对 v0.3/v0.4 实读检索 questionIds/relearnTaskId/p204ReasonCode 命中文件数=0。五科采用工具 --check 仍 PENDING 0/2（ADOPT-TOOL L16/L30）。未采纳；p201 草案已备。",
+      "needsFieldDraft": true,
+      "draftRef": "p201-todayplan-questionids",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p201-todayplan-questionids）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "PR-P203-01",
+      "fromVersion": "v2",
+      "to": "P-203",
+      "priority": "P1",
+      "title": "推进客观题证据信封合入 active 并登记 evidenceMode/gradedBy 等字段，开放 P-209 auto 草约消费",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-203.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+        },
+        {
+          "path": "学业工作台/应用/contracts/learning-evidence.json",
+          "locator": "$.eventKinds[?(@.kind==\"quiz_attempt\")].refs/value",
+          "quote": "424 \"refs\": { \"required\": [\"questionId\"], \"optional\": [\"subject\", \"source\", \"secId\", \"unitId\", \"reviewId\", \"typeId\", \"level\", \"title\", \"errorTag\"] }；426-428 value 仅 objectiveObserved/selfLegacyObserved/selfWrite 三形状"
+        }
+      ],
+      "evidenceNote": "P-203 待命、按用户归档决定不再排活。正式契约 learning-evidence.json（merged 2026-12-27）quiz_attempt 仅 objectiveObserved/selfLegacyObserved/selfWrite 三形状，无 gradedBy/answerRuleVersion/response 登记；候选 objective-attempt 未合入。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-203 已按用户归档决定不再排活，未合入证据字段归 P-401/主线；C0 不代归档项目立草案，待主线认领。"
+    },
+    {
+      "proposalId": "PR-P206-01",
+      "fromVersion": "v2",
+      "to": "P-206",
+      "priority": "P1",
+      "title": "复核 12 个题卡映射候选并补 P-209 真题题级考法挂接口径；修复自检源哈希漂移线索",
+      "targetState": {
+        "projectStatus": "已完成",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（回填后父级验收收口）",
+        "nextActionHead": "P-206 已完成（父级验收 + 回填 29 条 + 重建 check 60/60，E01—E06 全完成）。后续应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线，不再在本项目排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-206.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=已完成；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（回填后父级验收收口）；nextAction=P-206 已完成（父级验收 + 回填 29 条 + 重建 check 60/60，E01—E06 全完成）。后续应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线，不再在本项目排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/interop-health/20261230-P200跨专题互通健康巡检.md",
+          "locator": "L36",
+          "quote": "36 p206-exam-structured external-blocked … FAIL（通过 59 / 共 60，失败 1）（2026-12-30 跨专题互通健康巡检）"
+        }
+      ],
+      "evidenceNote": "P-206 已完成，状态写明题级映射与 content/manifest 登记归 P-300/P-401 主线、不再在本项目排活；P-200 健康巡检 2026-12-30 仍记 p206-exam-structured FAIL 59/60（external-blocked）。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-206 已完成，题级映射归 P-300/P-401 主线；本提案为考法结构化排期，不属 5 份字段草案链，待主线 owner 认领。"
+    },
+    {
+      "proposalId": "PR-P200-01",
+      "fromVersion": "v2",
+      "to": "P-200",
+      "priority": "P2",
+      "title": "owner 状态变更后刷新 P-209 接口协作索引与查询台快照；P-209 v2 消费结果仅做只读兼容复核",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-31T11:51:38+08:00",
+        "updatedBy": "总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）",
+        "nextActionHead": "【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 ex"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-200.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-31T11:51:38+08:00；updatedBy=总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）；nextAction=【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 exit 0；沙箱 index 12,083"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
+          "locator": "$.generatedAt",
+          "quote": "3 \"generatedAt\": \"2026-12-30T19:56:00+08:00\""
+        }
+      ],
+      "evidenceNote": "P-200 进行中，但 P-200→P-209 接口协作索引 generatedAt 停在 2026-12-30T19:56:00+08:00（L3），其后无重跑回执；索引未按提案刷新，未采纳。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "接口索引刷新是 P-200 例行构建/文档治理，非字段级采用，不写字段草案；由 P-200 owner 重跑索引 build。"
+    },
+    {
+      "proposalId": "P-P204-01-CONTENT-BRIDGE",
+      "fromVersion": "v2",
+      "to": "P-204",
+      "priority": "P1",
+      "title": "回炉任务按 questionIds 只读消费 P-209 v2 回炉接口桥取学习内容",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L1-L6",
+          "quote": "1 /* P-204 候选纯函数模块（草案，未并入产品）：错题回炉最小路径 + 统一 dueQueue 读模型 … 不改 应用/、content/；候选由主线/有写权者合入。 */"
+        }
+      ],
+      "evidenceNote": "P-204 归档不排活。relearn-path.mjs L1-L6 头注边界为只读 P-203 证据事件 + P-208 阶段包，未出现 P-209 contentBridge/题关系消费；候选未并入产品。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-204 归档；内容桥接消费依赖 P-203 证据与 P-401 关系先落地，上游未解锁，暂不写草案。"
+    },
+    {
+      "proposalId": "P-P201-01-OPTIONAL-QUESTIONIDS",
+      "fromVersion": "v2",
+      "to": "P-201",
+      "priority": "P1",
+      "title": "todayPlan item 可选透传 questionIds（或 questionRefs）与 p204ReasonCode",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "P-200（v0.4 定义空窗日 emptyState）",
+        "nextActionHead": "v0.4 已发布：空窗日 items=[]&&deferred=[] 须带 emptyState（reason 枚举 NO_NEXT_UNIT_SINGLE_SLICE/ALL_DONE/NO_ELIGIBLE_TASK，title/message 非空，nextStep 可选）；非空窗日不得带 emptyState；全顺延日规则不变；check-today-plan PASS（5 示例+4 反向对照）。下一棒：P-204 第六棒切 v"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-201.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=P-200（v0.4 定义空窗日 emptyState）；nextAction=v0.4 已发布：空窗日 items=[]&&deferred=[] 须带 emptyState（reason 枚举 NO_NEXT_UNIT_SINGLE_SLICE/ALL_DONE/NO_ELIGIBLE_TASK，title/message 非空，nextStep 可选）；非空窗日不得带 emptyState；全顺延日规则不变；check-today-plan PASS（5 示例+4 反向对照）。下一棒：P-204 第六棒切 v0.4 严格口径复跑"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md",
+          "locator": "L5/L17",
+          "quote": "5 相对 v0.3 的增量：定义空窗日（items=[] 且 deferred=[]）：必须带顶层 emptyState；17 其余顶层字段、items[]、deferred[]、reasonCode 定义同 v0.3。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p208-p201-adoption-tool/ADOPT-TOOL.md",
+          "locator": "L16/L30",
+          "quote": "16 --check：只读检查两位 owner 的采用状态；当前均 PENDING（exit 2）。30 正式结果：--check → P-208: PENDING / P-201: PENDING（exit 2）；正式采用仍 0/2，未越权落盘。"
+        }
+      ],
+      "evidenceNote": "v0.4 未增可选 questionIds（L17 其余字段同 v0.3）；ADOPT-TOOL L18/L30 记正式采用 0/2，5 份 todayPlan.<节>.example.json 未新增。p201 草案已备。",
+      "needsFieldDraft": true,
+      "draftRef": "p201-todayplan-questionids",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p201-todayplan-questionids）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "P-P204-02-SPACING-30D",
+      "fromVersion": "v2",
+      "to": "P-204",
+      "priority": "P2",
+      "title": "裁决是否采纳 P-209 学习吸收建议的 30 天间隔档（[1,3,7,14,30]）",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L1-L6",
+          "quote": "1 /* P-204 候选纯函数模块（草案，未并入产品）：错题回炉最小路径 + 统一 dueQueue 读模型 … 不改 应用/、content/；候选由主线/有写权者合入。 */"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L8",
+          "quote": "8 export const INTERVALS = [1, 3, 7, 14];"
+        }
+      ],
+      "evidenceNote": "P-204 归档；候选 INTERVALS 仍为 [1,3,7,14]（L8），30 天间隔与漂移校正未落地。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-204 归档；30 天间隔属回炉算法参数调整，候选未合入且无活跃窗口，待父级调度。"
+    },
+    {
+      "proposalId": "P-P204-03-MERGE-DRIFT",
+      "fromVersion": "v2",
+      "to": "P-204",
+      "priority": "P1",
+      "title": "候选合入主线后回写形状变更，便于 v2 通道重算哈希与字段表",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L1-L6",
+          "quote": "1 /* P-204 候选纯函数模块（草案，未并入产品）：错题回炉最小路径 + 统一 dueQueue 读模型 … 不改 应用/、content/；候选由主线/有写权者合入。 */"
+        }
+      ],
+      "evidenceNote": "P-204 归档；候选模块头注「未并入产品」，合并漂移校正无正式合入回执。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-204 归档；合并漂移校正依赖主线合入流程，非单一字段草案可覆盖，待主线。"
+    },
+    {
+      "proposalId": "P-P401-01-ID-MAPPING",
+      "fromVersion": "v2",
+      "to": "P-401",
+      "priority": "P1",
+      "title": "推进正式 questionId↔unitId 关系及 P-203 候选题号→GK2026 题号映射",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动。question-map 现有 GK 3 条仅带 secId/typeId 与 knowledge 名称串（如 L6621-6629），题↔unitId 全量映射与 160 候选未建；本条为题→节/unitId 映射，与 p401 草案聚焦的题→考点外键不同，不重复挂草案。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "题↔unitId 全量映射属 P-401 准入/内容治理，p401 草案聚焦题→考点外键（knowledgePointId）；待 P-401 开窗与 160 候选裁定后另立映射草案。"
+    },
+    {
+      "proposalId": "P-P203-EV-01",
+      "fromVersion": "v2",
+      "to": "P-203",
+      "priority": "P1",
+      "title": "在证据读侧提供按 questionId 的只读 companion 锚点（或登记 refs.p209LearningUnit）",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-203.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+        },
+        {
+          "path": "学业工作台/应用/contracts/learning-evidence.json",
+          "locator": "$.eventEnvelope.shape.refs",
+          "quote": "359 \"refs\": \"object；常用键：subject, secId, nodeId, typeId, questionId, cardId, blockId, tplId, taskId, planId, title, source, level, errorTag, reciteKey；允许携带 targetRefs 快照的额外键，读取方忽略未知键\""
+        }
+      ],
+      "evidenceNote": "P-203 归档。正式契约 eventEnvelope.refs 常用键（L359）与 quiz_attempt.refs.optional（L424）均无 p209LearningUnit；未登记。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-203 归档；p209LearningUnit 引用字段待正式契约 learning-evidence.json 版本演进，当前无 owner 窗口，不代写。"
+    },
+    {
+      "proposalId": "P-P203-EV-02",
+      "fromVersion": "v2",
+      "to": "P-203",
+      "priority": "P1",
+      "title": "正式登记 evidenceMode/gradedBy/answerRuleVersion/response 字段并明确 response 形状",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-203.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+        },
+        {
+          "path": "学业工作台/应用/contracts/learning-evidence.json",
+          "locator": "$.eventKinds[?(@.kind==\"quiz_attempt\")].refs/value",
+          "quote": "424 \"refs\": { \"required\": [\"questionId\"], \"optional\": [\"subject\", \"source\", \"secId\", \"unitId\", \"reviewId\", \"typeId\", \"level\", \"title\", \"errorTag\"] }；426-428 value 仅 objectiveObserved/selfLegacyObserved/selfWrite 三形状"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L66-L75（evidenceMode 闸门）",
+          "quote": "候选在取 v/refs/ev 三处 mode 后，非 auto 的事件被排除（evidenceMode=\"auto\" 闸门，草案未合入）"
+        }
+      ],
+      "evidenceNote": "P-203 归档。构建时对 learning-evidence.json 实读检索 evidenceMode/gradedBy/answerRuleVersion/response 为 0 命中；evidenceMode 闸门仅存在于未合入的 relearn-path.mjs 候选（L66-75）。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "同 P-P203-EV-01：evidenceMode 等四字段需正式契约版本升级，P-203 已归档，归主线/P-401。"
+    },
+    {
+      "proposalId": "P-P204-EV-03",
+      "fromVersion": "v2",
+      "to": "P-204",
+      "priority": "P1",
+      "title": "回炉输入门槛对齐 G6：仅接受客观证据，拒绝旧 kind/value.evidenceMode 宽口径",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L66-L75（evidenceMode 闸门）",
+          "quote": "候选在取 v/refs/ev 三处 mode 后，非 auto 的事件被排除（evidenceMode=\"auto\" 闸门，草案未合入）"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L1-L6",
+          "quote": "1 /* P-204 候选纯函数模块（草案，未并入产品）：错题回炉最小路径 + 统一 dueQueue 读模型 … 不改 应用/、content/；候选由主线/有写权者合入。 */"
+        }
+      ],
+      "evidenceNote": "P-204 归档。候选 relearn-path.mjs L66-75 已实现 evidenceMode=\"auto\" 闸门（读 value/refs/事件三处 mode），但 L1 声明草案未并入产品，且 P-203 契约侧无对应字段；候选级实质、未采纳。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-204 归档；evidenceMode 闸门候选已在 relearn-path.mjs 但未合入，字段草案随主线合入时再定，避免与候选漂移。"
+    },
+    {
+      "proposalId": "P-P401-EV-04",
+      "fromVersion": "v2",
+      "to": "P-401",
+      "priority": "P1",
+      "title": "正式题关系就位时区分 P-401 节内题型码与 v1 QT-* 题型卡，并补齐题→考点关系",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动；question-map 共 815 条、GK active 仅 3 条，题→考点外键（knowledgePointId 类）无字段（构建时全表检测 knowledgePointId/kpId/knowledgePointRef=false），现仅 knowledge 名称串。p401 草案覆盖。",
+      "needsFieldDraft": true,
+      "draftRef": "p401-question-knowledge",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+    },
+    {
+      "proposalId": "P-P200-EV-05",
+      "fromVersion": "v2",
+      "to": "P-200",
+      "priority": "P2",
+      "title": "参考适配器注入题关系时隔离 v1 内容归因字段，避免 QT-* 误入 refs.typeId",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-31T11:51:38+08:00",
+        "updatedBy": "总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）",
+        "nextActionHead": "【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 ex"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-200.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-31T11:51:38+08:00；updatedBy=总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）；nextAction=【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 exit 0；沙箱 index 12,083"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+          "locator": "L62",
+          "quote": "62 const relation = context.questionRelations?.[questionId]"
+        }
+      ],
+      "evidenceNote": "P-200 进行中。适配器仅经 context.questionRelations[questionId] 取关系（adapter L62）；构建时扫描 p209-interface-adapter 目录 QT-SX-CHOICE 命中文件数=0，未新增「v1 内容归因不得进 refs.typeId」的显式校验与反例自检；未采纳。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "适配器 QT 反例属 P-200 自检/校验规则补充，可并入既有 p209-interface-adapter 自检，非 5 条解锁链字段，不另立草案。"
+    },
+    {
+      "proposalId": "P-D-01",
+      "fromVersion": "v2",
+      "to": "P-401",
+      "priority": "P0",
+      "title": "请裁定 P-200 隔离包 160 条候选-only 题关系（先补命名空间与题型定义再合入）",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动；题→考点关系表/外键未建，p401 草案已备字段级 ops，无采纳。",
+      "needsFieldDraft": true,
+      "draftRef": "p401-question-knowledge",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+    },
+    {
+      "proposalId": "P-D-02",
+      "fromVersion": "v2",
+      "to": "P-401",
+      "priority": "P1",
+      "title": "请与 P-206 共同定义「题→考点/recordId」正式外键契约（P-209 不制造）",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动；question-map 条目无 knowledgePointId 外键，knowledge 仅为名称字符串（L6628），未引用 P-206 考点记录。p401 草案覆盖。",
+      "needsFieldDraft": true,
+      "draftRef": "p401-question-knowledge",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+    },
+    {
+      "proposalId": "P-D-03",
+      "fromVersion": "v2",
+      "to": "P-401",
+      "priority": "P1",
+      "title": "请核对 GK2026-WL-07 漏候选与 72 条 unmapped 别名命中",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动；160 道高考题准入与考点裁定未开窗，无新增 active 题关系（现 GK active 3 条）。p401 草案覆盖。",
+      "needsFieldDraft": true,
+      "draftRef": "p401-question-knowledge",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p401-question-knowledge）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+    },
+    {
+      "proposalId": "P-D-04",
+      "fromVersion": "v2",
+      "to": "P-206",
+      "priority": "P2",
+      "title": "请核 12 条 record.name 与 v1 考点卡名差异，并确认缺失字段口径",
+      "targetState": {
+        "projectStatus": "已完成",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（回填后父级验收收口）",
+        "nextActionHead": "P-206 已完成（父级验收 + 回填 29 条 + 重建 check 60/60，E01—E06 全完成）。后续应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线，不再在本项目排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-206.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=已完成；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（回填后父级验收收口）；nextAction=P-206 已完成（父级验收 + 回填 29 条 + 重建 check 60/60，E01—E06 全完成）。后续应用接入、筛选点击走查、题级映射与 content/manifest 登记归 P-300/P-401 主线，不再在本项目排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/interop-health/20261230-P200跨专题互通健康巡检.md",
+          "locator": "L36",
+          "quote": "36 p206-exam-structured external-blocked … FAIL（通过 59 / 共 60，失败 1）（2026-12-30 跨专题互通健康巡检）"
+        }
+      ],
+      "evidenceNote": "P-206 已完成不排活；健康巡检 2026-12-30 p206-exam-structured 仍 FAIL 59/60（L36），题级映射归 P-300/P-401 主线。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-206 已完成；题级映射与 manifest 登记归 P-300/P-401，待主线。"
+    },
+    {
+      "proposalId": "P-D-05",
+      "fromVersion": "v2",
+      "to": "P-203",
+      "priority": "P2",
+      "title": "关系就绪的 3 题中仅 SX-06 可走客观证据；SX-13/SX-19 按主观/自评处理",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-203.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（棒次/候选层），项目级未结项；2026-12-30 按用户归档决定不再排活。未合入项归 P-401/主线（25 道候选合入 active、E04/E05 应用接入、E06、4 项 L1 代码边界）。"
+        },
+        {
+          "path": "学业工作台/应用/contracts/learning-evidence.json",
+          "locator": "$.eventKinds[?(@.kind==\"quiz_attempt\")].refs/value",
+          "quote": "424 \"refs\": { \"required\": [\"questionId\"], \"optional\": [\"subject\", \"source\", \"secId\", \"unitId\", \"reviewId\", \"typeId\", \"level\", \"title\", \"errorTag\"] }；426-428 value 仅 objectiveObserved/selfLegacyObserved/selfWrite 三形状"
+        }
+      ],
+      "evidenceNote": "P-203 归档；正式契约 quiz_attempt 自评形状仍为 selfLegacyObserved/selfWrite（L426-428），SX-13/SX-19 主观题证据口径未见 P-203 落地。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-203 归档；主观题证据口径（SX-13/19）归 P-401/主线内容与契约治理，不代立草案。"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P01",
+      "fromVersion": "v3",
+      "to": "P-401",
+      "priority": "P1",
+      "title": "GK2026 题关系转 active / 补映射时优先覆盖已有 P-205 深链的 5 个真实节",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动；GK2026-SX-06/13/19 仅 3 条 active 且为教材题映射，题→考点关系未建；与 PR-P401-01/P-D-01 同链，p401 草案已覆盖字段，本条为排期/范围确认，不另挂草案。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "排期/范围确认类提案，字段需求与 PR-P401-01/P-D-01 同链并由 p401-question-knowledge 草案覆盖；不重复写。"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P02",
+      "fromVersion": "v3",
+      "to": "P-205",
+      "priority": "P1",
+      "title": "补 SX-4-2 / SX-5-4 / SX-3-2 三节深链，对齐 P-209 仅有的 3 条 live active 题",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（正式 v1.1 静态一致性），缺口=运行态点击/截图、26 条待修待接、P-302 消费；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-205.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（正式 v1.1 静态一致性），缺口=运行态点击/截图、26 条待修待接、P-302 消费；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+          "locator": "$.status / $.note",
+          "quote": "7 \"status\": \"v1.1 正式：7 节 64 条；现行 v1 并存保留…\"；8 note：v1 25 条 + 第四棒四科 37 条 + SX-4-4 增补 2 条 = 64 条；本文件为合并草案，不覆盖 v1"
+        }
+      ],
+      "evidenceNote": "P-205 待命不再排活。unitId-targetId-map.v1.1.json（2026-12-29，7 节 64 条）构建时检索 idNamespace/landingStatus=false、SX-4-2/SX-5-4/SX-3-2=false；深链命名空间与落地状态未建。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-205 待命不排活；idNamespace/landingStatus 属深链命名空间治理，待 P-205 重启或 P-300/P-200 主线承接后再写。"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P03",
+      "fromVersion": "v3",
+      "to": "P-210",
+      "priority": "P2",
+      "title": "六科学习节运行卡按 unitId 对接 P-205 links，降级文案与 suggestedTargets 渲染口径照 consumeRules",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 统筹（2026-12-30 切正式 v1.1；19:46 续冲：needs-repair 原文定位包 + 六科首学放行板 + P208/P201 采用工具）；20:06 专题互通矩阵",
+        "nextActionHead": "六科首棒复核已切正式 v1.1 口径（六节 links=52 可用21/待修17/待接1/无配套13；九面54有据52/缺口2）；六科 §4 学习节运行卡正式 v1.0 派工包已备（回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/，check-dispatch-pack PASS 6/6）；落卡用 p210-landing-gates/land-"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-210.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-30；updatedBy=P-200 统筹（2026-12-30 切正式 v1.1；19:46 续冲：needs-repair 原文定位包 + 六科首学放行板 + P208/P201 采用工具）；20:06 专题互通矩阵；nextAction=六科首棒复核已切正式 v1.1 口径（六节 links=52 可用21/待修17/待接1/无配套13；九面54有据52/缺口2）；六科 §4 学习节运行卡正式 v1.0 派工包已备（回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/，check-dispatch-pack PASS 6/6）；落卡用 p210-landing-gates/land-six-subject.mjs --ap"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p210-acceptance-gate/live-acceptance.json",
+          "locator": "$.summary / $.verdict",
+          "quote": "5-10 summary {accepted: 0, pending: 6, conflicts: 0, total: 6}；11 \"verdict\": \"PENDING\"；17 行 P-211 verdict=PENDING_LANDING、card.status=PENDING_CARD"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md",
+          "locator": "L1-L5",
+          "quote": "1 # 边界与接口冻结 · P-210 六科学习运行项目群（v1.1）；3 冻结日期：2026-12-28；5 状态：已冻结（v1.1，草案级）"
+        }
+      ],
+      "evidenceNote": "P-210 进行中但正式落卡 0/6：live-acceptance summary accepted=0/pending=6、verdict=PENDING（L5-11），6 行 PENDING_LANDING/PENDING_CARD；边界冻结 v1.1（2026-12-28）无 p209Refs。p210 草案已备。",
+      "needsFieldDraft": true,
+      "draftRef": "p210-six-card-hooks",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P04",
+      "fromVersion": "v3",
+      "to": "P-301",
+      "priority": "P1",
+      "title": "落地 R-01/R-02 hash+from 透传与 R-07 #lesson/<unitId> 回跳，优先解锁 P-205 待修链",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "巧传成范大窗（第十五—二十四次接力：布局 v3 可运行件）",
+        "nextActionHead": "布局 v3 可运行件已交：回执/P-300/交付/巧传成范-工具工作台-v3/（工具工作台.html 离线单文件；常用 ≤6、分组列表、44px 触控、搜索/空态/最近使用；accept 18/18；浏览器实测）。下一棒：总装→主线合入（candidate-patch-merge.json 方案 A/B）；合入后复截图对照；R-01/02/07 仍归主线。"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-301.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=巧传成范大窗（第十五—二十四次接力：布局 v3 可运行件）；nextAction=布局 v3 可运行件已交：回执/P-300/交付/巧传成范-工具工作台-v3/（工具工作台.html 离线单文件；常用 ≤6、分组列表、44px 触控、搜索/空态/最近使用；accept 18/18；浏览器实测）。下一棒：总装→主线合入（candidate-patch-merge.json 方案 A/B）；合入后复截图对照；R-01/02/07 仍归主线。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md",
+          "locator": "L3/L28",
+          "quote": "3 0004–0020 共 17 步仍未合入真实应用；0020 已纳入合并包。28 生产侧 应用/src/modules/tool-bridge.js graphViewQuery 只拼 graphView（preset/q 等参数为后续小步）"
+        }
+      ],
+      "evidenceNote": "P-301 进行中，状态写明 R-01/02/07 仍归主线、candidate-patch-merge 方案待总装；P-300 第十六棒回执 L3 记 0004–0020 共 17 步仍未合入真实应用。P-301 侧 hash 透传/参数直达未采纳；p300 草案覆盖。",
+      "needsFieldDraft": true,
+      "draftRef": "p300-param-direct",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P05",
+      "fromVersion": "v3",
+      "to": "P-200",
+      "priority": "P2",
+      "title": "统筹 P-401 active 转写节奏与 P-205 覆盖扩展；候选 163 条保持隔离，裁决 YW/YY 命名空间缺口",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-31T11:51:38+08:00",
+        "updatedBy": "总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）",
+        "nextActionHead": "【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 ex"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-200.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-31T11:51:38+08:00；updatedBy=总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）；nextAction=【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 exit 0；沙箱 index 12,083"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
+          "locator": "$.generatedAt",
+          "quote": "3 \"generatedAt\": \"2026-12-30T19:56:00+08:00\""
+        }
+      ],
+      "evidenceNote": "P-200 进行中；未见 P-401/P-205 节奏统筹与候选隔离的新回执，接口索引仍停 2026-12-30T19:56:00+08:00；未采纳。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-200 统筹节奏/候选隔离属调度治理，非字段落地；待 P-401/P-205 窗口恢复后由 P-200 统筹，不写字段草案。"
+    },
+    {
+      "proposalId": "P-209-V3-C1-P06",
+      "fromVersion": "v3",
+      "to": "P-402",
+      "priority": "P2",
+      "title": "合入资源改挂变更 C-01/C-04/C-05 与 WL-3-1 整章互换，rebuild 后复评 8 个资源 id",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-28",
+        "updatedBy": "v0.4.0 六科学习运行项目群",
+        "nextActionHead": "待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-402.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-28；updatedBy=v0.4.0 六科学习运行项目群；nextAction=待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
+        },
+        {
+          "path": "学业工作台/应用/data/resources.js",
+          "locator": "window.WB_RESOURCES[\"71\"]",
+          "quote": "\"71\" 资源：title「力的合成和分解 · 斜面受力图（重力、支持力、摩擦力矢量）」、platform GeoGebra、url …/myxfH8tW，sectionId=\"WL-2-4\"、depth=\"深链\""
+        }
+      ],
+      "evidenceNote": "P-402 待命等父级调度。resources.js 中 #71 仍为 sectionId=WL-2-4（力的合成和分解，GeoGebra myxfH8tW），资源挂节修正与 P-209 考法锚点未落地；内容治理归 P-402。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "资源挂节修正属 P-402 内容治理（待命等父级调度），C0 不代改 content/资源字段，待 P-402 开窗。"
+    },
+    {
+      "proposalId": "P-208-V3-01",
+      "fromVersion": "v3",
+      "to": "P-208",
+      "priority": "P1",
+      "title": "阶段包增加可选 p209Refs 指针字段与 passLine 题源指针（只放 id，不复制题面）",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "P-200 第十七次接力（P-208 v0.1 契约更新）",
+        "nextActionHead": "阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-208.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=P-200 第十七次接力（P-208 v0.1 契约更新）；nextAction=阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+          "locator": "L4",
+          "quote": "4 \"title\": \"守中致通阶段包 schema v0\","
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+          "locator": "L131-L136 passLine",
+          "quote": "passLine 仅 required:[\"section\"]（无 source/questionIds/p209Refs 等属性约束）"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/接口字段表.md",
+          "locator": "L1/L3/L13",
+          "quote": "1 # P-208 接口字段表（阶段包读取接口 v0）；3 唯一读取接口：getStagePack(packId, today) → normalizedPack；13 ## 字段映射（v0 规范名 ← 现行名）"
+        }
+      ],
+      "evidenceNote": "P-208 进行中。schema v0.1 新增 slice/units/nextUnit（更新回执 L8-13），但构建时对 schema/接口字段表/更新回执检索 p209Refs|practiceRefs|questionIds|recallUnitIds 命中文件数=0；passLine 仍仅 required:[\"section\"]（schema L131-136）。题/练习指针未采纳。p208 草案已备。",
+      "needsFieldDraft": true,
+      "draftRef": "p208-stage-question-pointer",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p208-stage-question-pointer）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "P-208-V3-02",
+      "fromVersion": "v3",
+      "to": "P-208",
+      "priority": "P1",
+      "title": "补 schema v0.2 约束并把接口字段表升级到 v0.1，消除文档漂移",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "P-200 第十七次接力（P-208 v0.1 契约更新）",
+        "nextActionHead": "阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-208.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=P-200 第十七次接力（P-208 v0.1 契约更新）；nextAction=阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+          "locator": "L4",
+          "quote": "4 \"title\": \"守中致通阶段包 schema v0\","
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+          "locator": "L131-L136 passLine",
+          "quote": "passLine 仅 required:[\"section\"]（无 source/questionIds/p209Refs 等属性约束）"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/接口字段表.md",
+          "locator": "L1/L3/L13",
+          "quote": "1 # P-208 接口字段表（阶段包读取接口 v0）；3 唯一读取接口：getStagePack(packId, today) → normalizedPack；13 ## 字段映射（v0 规范名 ← 现行名）"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/20261229-P208契约v0.1-更新回执.md",
+          "locator": "L8-L11/L20-L21",
+          "quote": "8-11 新增 slice / units[] / nextUnit（供 P-204 G04 R4_NEW_UNIT 推导）；20 只写 回执/P-208/ 与本项目状态，不改 应用/、content/；21 应用层迁移/周表落字段归主线；P-204 H 段断言待 P-401/主线合入后再加"
+        }
+      ],
+      "evidenceNote": "P-208 进行中。schema 标题仍为「阶段包 schema v0」（L4），passLine 无四键约束（L131-136），接口字段表仍为 v0（L1/L13）；examDate 条件约束、weekPlan 覆盖校验、tripwires 枚举与字段表 v0.1 升版均未见落地。p208 草案已备。",
+      "needsFieldDraft": true,
+      "draftRef": "p208-stage-question-pointer",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p208-stage-question-pointer）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "P-204-V3-01",
+      "fromVersion": "v3",
+      "to": "P-204",
+      "priority": "P1",
+      "title": "G04 R4_NEW_UNIT 对接 v0.1 slice/nextUnit，回炉任务不回写阶段包",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（规则/候选层与 v0.2 联调），缺口=真实次日证据未取到、未合入 P-401/主线；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L318-L332（R4 消费 pack.nextUnit）",
+          "quote": "R4_NEW_UNIT 分支读取 pack.nextUnit.unitId/firstTask；332 注释：不写回阶段包、不进 dueQueue、不写错题本"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+          "locator": "L1-L6",
+          "quote": "1 /* P-204 候选纯函数模块（草案，未并入产品）：错题回炉最小路径 + 统一 dueQueue 读模型 … 不改 应用/、content/；候选由主线/有写权者合入。 */"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/20261229-P208契约v0.1-更新回执.md",
+          "locator": "L8-L11/L20-L21",
+          "quote": "8-11 新增 slice / units[] / nextUnit（供 P-204 G04 R4_NEW_UNIT 推导）；20 只写 回执/P-208/ 与本项目状态，不改 应用/、content/；21 应用层迁移/周表落字段归主线；P-204 H 段断言待 P-401/主线合入后再加"
+        }
+      ],
+      "evidenceNote": "P-204 归档。候选 relearn-path.mjs L318-332 已实现 R4 消费 pack.nextUnit 并注明不写回阶段包/不进 dueQueue，但 L1 声明未并入产品；P-208 更新回执 L21 亦载 H 段断言待 P-401/主线合入后再加。候选级实质、未采纳。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-204 归档；R4 nextUnit 消费为候选实现，H 段断言按 P-208 回执归主线合入后补，不另立草案。"
+    },
+    {
+      "proposalId": "P-401-V3-01",
+      "fromVersion": "v3",
+      "to": "P-401",
+      "priority": "P1",
+      "title": "题关系转 active 时优先覆盖阶段包当前 scope 节（SX-4-4/WL-3-4/SX-4-5）",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动；question-map 仅 3 条 GK active，考法/题关系与阶段包 scope 的准入对齐未发生；等 P-401 开窗，不另立草案（p401 草案覆盖外键链）。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-401 待启动；考法-题-阶段 scope 对齐依赖题关系准入，p401 草案覆盖外键链，范围类提案不重复立。"
+    },
+    {
+      "proposalId": "P-210-V3-01",
+      "fromVersion": "v3",
+      "to": "P-210",
+      "priority": "P2",
+      "title": "六科学习节运行卡按 unitId 反向引用阶段包 scope，补齐 SX-4-5 卡缺口",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 统筹（2026-12-30 切正式 v1.1；19:46 续冲：needs-repair 原文定位包 + 六科首学放行板 + P208/P201 采用工具）；20:06 专题互通矩阵",
+        "nextActionHead": "六科首棒复核已切正式 v1.1 口径（六节 links=52 可用21/待修17/待接1/无配套13；九面54有据52/缺口2）；六科 §4 学习节运行卡正式 v1.0 派工包已备（回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/，check-dispatch-pack PASS 6/6）；落卡用 p210-landing-gates/land-"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-210.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-30；updatedBy=P-200 统筹（2026-12-30 切正式 v1.1；19:46 续冲：needs-repair 原文定位包 + 六科首学放行板 + P208/P201 采用工具）；20:06 专题互通矩阵；nextAction=六科首棒复核已切正式 v1.1 口径（六节 links=52 可用21/待修17/待接1/无配套13；九面54有据52/缺口2）；六科 §4 学习节运行卡正式 v1.0 派工包已备（回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/，check-dispatch-pack PASS 6/6）；落卡用 p210-landing-gates/land-six-subject.mjs --ap"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p210-acceptance-gate/live-acceptance.json",
+          "locator": "$.summary / $.verdict",
+          "quote": "5-10 summary {accepted: 0, pending: 6, conflicts: 0, total: 6}；11 \"verdict\": \"PENDING\"；17 行 P-211 verdict=PENDING_LANDING、card.status=PENDING_CARD"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/draft.json",
+          "locator": "$.fromProposals",
+          "quote": "fromProposals = [\"P-C3-01\",\"P-209-V3-C1-P03\",\"P-C3-04\",\"P-210-V3-01\"]"
+        }
+      ],
+      "evidenceNote": "P-210 进行中但 0/6 落卡（live-acceptance PENDING 0/6），运行卡对阶段包 scope/nextUnit 的回指无从落盘；p210-six-card-hooks/draft.json 的 fromProposals 已把本条并入，C0 解锁链映射不重复挂 ref；采纳仍未发生。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "p210-six-card-hooks/draft.json 已把本条并入 fromProposals（运行卡回指阶段包）；C0 解锁链映射以 P-C3-01/P-209-V3-C1-P03/P-C3-04 为准，不重复挂 ref；待六科落卡时随草案落地。"
+    },
+    {
+      "proposalId": "P-200-V3-01",
+      "fromVersion": "v3",
+      "to": "P-200",
+      "priority": "P2",
+      "title": "统筹正式阶段包落盘、getStagePack 实现与应用层 6 项迁移；估算考期不得当正式源",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-31T11:51:38+08:00",
+        "updatedBy": "总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）",
+        "nextActionHead": "【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 ex"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-200.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-31T11:51:38+08:00；updatedBy=总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）；nextAction=【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 exit 0；沙箱 index 12,083"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/接口字段表.md",
+          "locator": "L1/L3/L13",
+          "quote": "1 # P-208 接口字段表（阶段包读取接口 v0）；3 唯一读取接口：getStagePack(packId, today) → normalizedPack；13 ## 字段映射（v0 规范名 ← 现行名）"
+        }
+      ],
+      "evidenceNote": "P-200 进行中。getStagePack 目前仅见于 P-208 接口字段表 L3 的接口定义；构建时递归检索 应用/src 命中文件数=0（无），应用层迁移按 P-208 更新回执 L20-21 归主线；未采纳。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "getStagePack 应用层迁移按 P-208 更新回执归主线；P-200 不代改应用，待主线合入后再评估字段草案。"
+    },
+    {
+      "proposalId": "P-201-V3-01",
+      "fromVersion": "v3",
+      "to": "P-201",
+      "priority": "P2",
+      "title": "todayPlan 消费阶段包带 source{id,version}，weekPlan 仅 1 周时对窗口后段降级",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "P-200（v0.4 定义空窗日 emptyState）",
+        "nextActionHead": "v0.4 已发布：空窗日 items=[]&&deferred=[] 须带 emptyState（reason 枚举 NO_NEXT_UNIT_SINGLE_SLICE/ALL_DONE/NO_ELIGIBLE_TASK，title/message 非空，nextStep 可选）；非空窗日不得带 emptyState；全顺延日规则不变；check-today-plan PASS（5 示例+4 反向对照）。下一棒：P-204 第六棒切 v"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-201.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=P-200（v0.4 定义空窗日 emptyState）；nextAction=v0.4 已发布：空窗日 items=[]&&deferred=[] 须带 emptyState（reason 枚举 NO_NEXT_UNIT_SINGLE_SLICE/ALL_DONE/NO_ELIGIBLE_TASK，title/message 非空，nextStep 可选）；非空窗日不得带 emptyState；全顺延日规则不变；check-today-plan PASS（5 示例+4 反向对照）。下一棒：P-204 第六棒切 v0.4 严格口径复跑"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md",
+          "locator": "L5/L17",
+          "quote": "5 相对 v0.3 的增量：定义空窗日（items=[] 且 deferred=[]）：必须带顶层 emptyState；17 其余顶层字段、items[]、deferred[]、reasonCode 定义同 v0.3。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p208-p201-adoption-tool/ADOPT-TOOL.md",
+          "locator": "L16/L30",
+          "quote": "16 --check：只读检查两位 owner 的采用状态；当前均 PENDING（exit 2）。30 正式结果：--check → P-208: PENDING / P-201: PENDING（exit 2）；正式采用仍 0/2，未越权落盘。"
+        }
+      ],
+      "evidenceNote": "P-201 进行中。v0.4 只新增 emptyState（L5/L11-15），未消费阶段包 source{id,version}/窗口降级；ADOPT-TOOL 五科补丁正式采用 0/2（L30）。等 P-208 应用迁移与 owner 采用，暂不另写草案。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-201 阶段包消费依赖 P-208 应用迁移与五科补丁采用（当前 0/2）；p201 草案聚焦 questionIds，阶段包 source/窗口降级待上游落地后另写。"
+    },
+    {
+      "proposalId": "P-C3-01",
+      "fromVersion": "v3",
+      "to": "P-210",
+      "priority": "P1",
+      "title": "学习节运行卡 v1.1 增可选机器字段 p209Refs / practiceRefs",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 统筹（2026-12-30 切正式 v1.1；19:46 续冲：needs-repair 原文定位包 + 六科首学放行板 + P208/P201 采用工具）；20:06 专题互通矩阵",
+        "nextActionHead": "六科首棒复核已切正式 v1.1 口径（六节 links=52 可用21/待修17/待接1/无配套13；九面54有据52/缺口2）；六科 §4 学习节运行卡正式 v1.0 派工包已备（回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/，check-dispatch-pack PASS 6/6）；落卡用 p210-landing-gates/land-"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-210.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-30；updatedBy=P-200 统筹（2026-12-30 切正式 v1.1；19:46 续冲：needs-repair 原文定位包 + 六科首学放行板 + P208/P201 采用工具）；20:06 专题互通矩阵；nextAction=六科首棒复核已切正式 v1.1 口径（六节 links=52 可用21/待修17/待接1/无配套13；九面54有据52/缺口2）；六科 §4 学习节运行卡正式 v1.0 派工包已备（回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/，check-dispatch-pack PASS 6/6）；落卡用 p210-landing-gates/land-six-subject.mjs --ap"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md",
+          "locator": "L1-L5",
+          "quote": "1 # 边界与接口冻结 · P-210 六科学习运行项目群（v1.1）；3 冻结日期：2026-12-28；5 状态：已冻结（v1.1，草案级）"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p210-acceptance-gate/live-acceptance.json",
+          "locator": "$.summary / $.verdict",
+          "quote": "5-10 summary {accepted: 0, pending: 6, conflicts: 0, total: 6}；11 \"verdict\": \"PENDING\"；17 行 P-211 verdict=PENDING_LANDING、card.status=PENDING_CARD"
+        }
+      ],
+      "evidenceNote": "P-210 进行中但六卡未盘：边界与接口冻结.md（2026-12-28 v1.1）构建时检索 p209Refs|practiceRefs|questionIds|recallUnitIds=false；live-acceptance 6 行 PENDING。p210 草案已备。",
+      "needsFieldDraft": true,
+      "draftRef": "p210-six-card-hooks",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "P-C3-02",
+      "fromVersion": "v3",
+      "to": "P-401",
+      "priority": "P0",
+      "title": "六卡 6 节优先题关系准入/修复，并评估 YW-1-1、YY-0-2 建节",
+      "targetState": {
+        "projectStatus": "待启动",
+        "updatedAt": "2026-12-27",
+        "updatedBy": "init",
+        "nextActionHead": "待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待启动；updatedAt=2026-12-27；updatedBy=init；nextAction=待父级调度：先出一本账清单（active 无 sectionId/坏资源/来源缺失），再选 50 高频题走准入；不改全库。"
+        },
+        {
+          "path": "学业工作台/content/learning/question-map.json",
+          "locator": "$.entries[?(@.id==\"GK2026-SX-06\")]",
+          "quote": "6621 \"id\": \"GK2026-SX-06\"；6624 \"secId\": \"SX-4-2\"；6625 \"typeId\": \"SX-4-2-T2\"；6628 \"knowledge\": \"函数最值与恒成立（含参指数型分式函数）\"；6629 \"status\": \"active\""
+        }
+      ],
+      "evidenceNote": "P-401 待启动；题→考点/考法关系与 P-206 映射的内容治理未开窗，question-map 仍只有 knowledge 名称串；与 p401 解锁链同目标，排期类不另挂草案。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-401 内容/关系治理未开窗，p401 草案覆盖题→考点外键，本条为考法对齐排期，不另立。"
+    },
+    {
+      "proposalId": "P-C3-03",
+      "fromVersion": "v3",
+      "to": "P-205",
+      "priority": "P1",
+      "title": "指定 links 唯一机器消费源、带导出哈希，并裁定 WL-3-1 归属与 25 条待修解堵",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（正式 v1.1 静态一致性），缺口=运行态点击/截图、26 条待修待接、P-302 消费；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-205.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（正式 v1.1 静态一致性），缺口=运行态点击/截图、26 条待修待接、P-302 消费；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+          "locator": "$.status / $.note",
+          "quote": "7 \"status\": \"v1.1 正式：7 节 64 条；现行 v1 并存保留…\"；8 note：v1 25 条 + 第四棒四科 37 条 + SX-4-4 增补 2 条 = 64 条；本文件为合并草案，不覆盖 v1"
+        },
+        {
+          "path": "学业工作台/应用/data/resources.js",
+          "locator": "window.WB_RESOURCES[\"71\"]",
+          "quote": "\"71\" 资源：title「力的合成和分解 · 斜面受力图（重力、支持力、摩擦力矢量）」、platform GeoGebra、url …/myxfH8tW，sectionId=\"WL-2-4\"、depth=\"深链\""
+        }
+      ],
+      "evidenceNote": "P-205 待命不排活；v1.1 映射仍为 7 节 64 条（L7），无 idNamespace/landingStatus（构建实检 false），资源 #71 仍挂 WL-2-4（resources.js）；运行态点击/截图缺口未补。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-205 归档；资源挂节与运行态点击证据属内容治理 + P-205 重启，待父级调度，不写草案。"
+    },
+    {
+      "proposalId": "P-C3-04",
+      "fromVersion": "v3",
+      "to": "P-211…P-216",
+      "priority": "P0",
+      "title": "按 DISPATCH 完成 6 卡落盘与 24 块状态补丁，P-210 按 §4 验收",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "语文学习运行 首棒只读样板",
+        "nextActionHead": "首棒只读样板已交（回执/P-211/20261229-P211首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-211.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=语文学习运行 首棒只读样板；nextAction=首棒只读样板已交（回执/P-211/20261229-P211首棒-只读样板回执.md），校验 PASS；外部缺口待 P-402/P-401/P-205/P-208 等，暂无可做项。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/p210-acceptance-gate/live-acceptance.json",
+          "locator": "$.summary / $.verdict",
+          "quote": "5-10 summary {accepted: 0, pending: 6, conflicts: 0, total: 6}；11 \"verdict\": \"PENDING\"；17 行 P-211 verdict=PENDING_LANDING、card.status=PENDING_CARD"
+        }
+      ],
+      "evidenceNote": "主目标 P-211（P-212—P-216 同态：进行中 2026-12-29、首棒只读样板已交、外部缺口待 P-402/P-401/P-205/P-208、暂无可做项）。live-acceptance 六科均 PENDING_LANDING/PENDING_CARD、正式落卡 0/6。p210 草案已备。",
+      "needsFieldDraft": true,
+      "draftRef": "p210-six-card-hooks",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p210-six-card-hooks）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "P-C3-05",
+      "fromVersion": "v3",
+      "to": "P-200",
+      "priority": "P2",
+      "title": "修正派工卡「已落盘」预写措辞，或在派工包顶部加状态权威声明",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-31T11:51:38+08:00",
+        "updatedBy": "总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）",
+        "nextActionHead": "【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 ex"
+      },
+      "adoption": "partial",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-200.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-31T11:51:38+08:00；updatedBy=总装（P-209 独立应试专项 · P-200 插记）；P-200（2026-12-30 19:46 续冲）；P-200（2026-12-30 20:06 专题互通矩阵）；P-200（2026-12-30 20:18 P209接口需求应答）；P-200（2026-12-30 20:22 P209接口适配）；P-200（2026-12-30 20:36 P209对接协作）；P-200（2026-12-30 21:03 P209方法供给与Q1Q4回传）；P-200（2026-12-30 21:20 P209补丁设计审查与专题互通查询台）；P-200（2026-12-30 21:59 跨专题互通冲刺）；P-200（2026-12-30 22:46 跨专题互通冲刺 v11/v12 整卷适配）；P-200（2026-12-30 23:32 跨专题互通冲刺 v13/v14 方法卡桥）；P-200（2026-12-31 00:19 跨专题互通冲刺 P-401 题关系覆盖与预检）；P-200（2026-12-31 01:09 跨专题互通冲刺 P-401 缺口分诊与五题建议包）；P-200（2026-12-31 07:43 跨专题互通冲刺 P-401 语文英语建节与 map 提案）；P-200（2026-12-31 08:38 跨专题互通冲刺 P-209 v15/v16 整卷适配桥）；P-200（2026-12-31 09:35 跨专题互通冲刺 P-401 候选合并包隔离试跑）；nextAction=【P-200 2026-12-31 11:52 收口】P-209 v2-split 隔离补丁包 v1.3 只读复核完成（checker 29/29，结论 PATCH_V1_SCOPE_CLOSED_5_DIRECT_3_BOUNDARY_DEFERRED：5 直接关闭 + 3 边界推迟 + 0 open，advisory 3/3，附加发现 0；69 文件、证据 68/68 断言、10 步/6 截图、48 项构建检查、4 次拿掉模块 exit 0；沙箱 index 12,083"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/HANDOFF.md",
+          "locator": "L42/L49",
+          "quote": "42 真实官方回执目录仍只有 2026-12-29 首棒文件，无 6 张目标运行卡与 6 份落卡回执；49 六卡 header 曾称已落回 回执/P-211 等，但官方回执目录实际无卡；本闸门已按真实文件如实判 PENDING，未采信 header 口径。"
+        }
+      ],
+      "evidenceNote": "P-200 进行中。p210-landing-gates/HANDOFF.md L42 记官方回执目录仍只有 12-29 首棒文件、无 6 张运行卡，L49 明确「未采信 header 口径、按真实文件判 PENDING」，构成状态权威声明的实质缓解；但声明位于 HANDOFF 中段而非 DISPATCH.md/HANDOFF 顶部，派工卡预写措辞未逐字修正，故 partial（部分落地）。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-C3-05 是派工文案/状态权威声明治理，可由 p210 落卡闸门与 P-200 文档 owner 直接修订，非结构化字段采用，不属 5 份字段草案。"
+    },
+    {
+      "proposalId": "P-C3-06",
+      "fromVersion": "v3",
+      "to": "P-208",
+      "priority": "P2",
+      "title": "六科进入阶段排程需评估扩 scope（现仅 SX-4-4/WL-3-4）",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "P-200 第十七次接力（P-208 v0.1 契约更新）",
+        "nextActionHead": "阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-208.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=P-200 第十七次接力（P-208 v0.1 契约更新）；nextAction=阶段包契约 v0.1 已加 slice/units/nextUnit（G04 R4_NEW_UNIT 对接），check-stage-pack 与 check-stage-pack-v01 均 PASS；下一棒：P-204 按 v0.1 落 R4 候选分支与 H 段（合入归P-401/主线），应用层迁移归主线"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+          "locator": "L4",
+          "quote": "4 \"title\": \"守中致通阶段包 schema v0\","
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/draft.json",
+          "locator": "$.fromProposals",
+          "quote": "fromProposals = [\"P-208-V3-01\",\"P-208-V3-02\",\"P-C3-06\"]"
+        }
+      ],
+      "evidenceNote": "P-208 进行中。schema v0.1 无 p209Refs（构建检索 0 命中），题/练习指针与 scope 扩展未落地；p208-stage-question-pointer/draft.json 的 fromProposals 已并入本条，按 C0 解锁链映射不重复挂 draftRef，采纳仍未发生。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "p208-stage-question-pointer/draft.json 的 fromProposals 已并入本条（scope 扩展与指针同草案）；C0 映射不重复挂 draftRef，字段方案复用该草案。"
+    },
+    {
+      "proposalId": "p300-c4-p1",
+      "fromVersion": "v3",
+      "to": "P-300",
+      "priority": "P1",
+      "title": "出一份机器可读的工具/实验/模型/公式/资源 id 总表（含 hash 与 params schema）",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2027-01-01T10:30:04+08:00",
+        "updatedBy": "巧传成范-大项目（商汤小浣熊·接力第十七棒）",
+        "nextActionHead": "接力第十七棒已交（2027-01-01 09:43–10:34，用户「接力」）：① 候选 0021「公式库检索同义关键词」（zones/toolbox/app.js：formulaFiltered 拼接串末尾加 formulaSearchAlias(item)，18 个公式 id 同义扩展词；不改条目数据/匹配字段/排序，结果只增不减）已入包 → apply-all 17 → 18 步（TB 链 …→0012→0020→0021；bas"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-300.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2027-01-01T10:30:04+08:00；updatedBy=巧传成范-大项目（商汤小浣熊·接力第十七棒）；nextAction=接力第十七棒已交（2027-01-01 09:43–10:34，用户「接力」）：① 候选 0021「公式库检索同义关键词」（zones/toolbox/app.js：formulaFiltered 拼接串末尾加 formulaSearchAlias(item)，18 个公式 id 同义扩展词；不改条目数据/匹配字段/排序，结果只增不减）已入包 → apply-all 17 → 18 步（TB 链 …→0012→0020→0021；base c5fcaaa9 → 53fa3a1"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md",
+          "locator": "L3/L28",
+          "quote": "3 0004–0020 共 17 步仍未合入真实应用；0020 已纳入合并包。28 生产侧 应用/src/modules/tool-bridge.js graphViewQuery 只拼 graphView（preset/q 等参数为后续小步）"
+        }
+      ],
+      "evidenceNote": "P-300 进行中（2027-01-01 第十六棒）。0020 棒回执 L3 明确 0004–0020 共 17 步仍未合入真实应用；本次按 *master*/*id总表*/*id-map*/*hash-routes* 检索 P-300 回执未见工具/参数 id 总表，参数直达与 id 映射未落地。p300 草案覆盖。",
+      "needsFieldDraft": true,
+      "draftRef": "p300-param-direct",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "p300-c4-p2",
+      "fromVersion": "v3",
+      "to": "P-301",
+      "priority": "P1",
+      "title": "合入并验收 openTool 的 hash/q/preset 透传（候选 0014/0020），区分直链与工具包装两种形态",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-29",
+        "updatedBy": "巧传成范大窗（第十五—二十四次接力：布局 v3 可运行件）",
+        "nextActionHead": "布局 v3 可运行件已交：回执/P-300/交付/巧传成范-工具工作台-v3/（工具工作台.html 离线单文件；常用 ≤6、分组列表、44px 触控、搜索/空态/最近使用；accept 18/18；浏览器实测）。下一棒：总装→主线合入（candidate-patch-merge.json 方案 A/B）；合入后复截图对照；R-01/02/07 仍归主线。"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-301.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-29；updatedBy=巧传成范大窗（第十五—二十四次接力：布局 v3 可运行件）；nextAction=布局 v3 可运行件已交：回执/P-300/交付/巧传成范-工具工作台-v3/（工具工作台.html 离线单文件；常用 ≤6、分组列表、44px 触控、搜索/空态/最近使用；accept 18/18；浏览器实测）。下一棒：总装→主线合入（candidate-patch-merge.json 方案 A/B）；合入后复截图对照；R-01/02/07 仍归主线。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md",
+          "locator": "L3/L28",
+          "quote": "3 0004–0020 共 17 步仍未合入真实应用；0020 已纳入合并包。28 生产侧 应用/src/modules/tool-bridge.js graphViewQuery 只拼 graphView（preset/q 等参数为后续小步）"
+        }
+      ],
+      "evidenceNote": "P-301 进行中，R-01/02/07 归主线待总装；0020 候选仅在 P-300 合并包/隔离副本验证（0020 回执 L3/L28：生产 tool-bridge.js 仅拼 graphView，preset/q 产出侧为后续小步），未进入真实应用或 P-301 合入件。p300 草案覆盖。",
+      "needsFieldDraft": true,
+      "draftRef": "p300-param-direct",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=not-adopted。"
+    },
+    {
+      "proposalId": "p300-c4-p3",
+      "fromVersion": "v3",
+      "to": "P-205",
+      "priority": "P1",
+      "title": "links 增加 idNamespace 与 landingStatus 字段，复核分步 5 锚点/explog 的 clickable 状态，并为 model 加前缀防 MD-* 冲突",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-30",
+        "updatedBy": "P-200 解行相应-大项目（父级验收收口）",
+        "nextActionHead": "父级验收收口（2026-12-30）：通过（正式 v1.1 静态一致性），缺口=运行态点击/截图、26 条待修待接、P-302 消费；2026-12-30 按用户归档决定不再排活。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-205.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-30；updatedBy=P-200 解行相应-大项目（父级验收收口）；nextAction=父级验收收口（2026-12-30）：通过（正式 v1.1 静态一致性），缺口=运行态点击/截图、26 条待修待接、P-302 消费；2026-12-30 按用户归档决定不再排活。"
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+          "locator": "$.status / $.note",
+          "quote": "7 \"status\": \"v1.1 正式：7 节 64 条；现行 v1 并存保留…\"；8 note：v1 25 条 + 第四棒四科 37 条 + SX-4-4 增补 2 条 = 64 条；本文件为合并草案，不覆盖 v1"
+        }
+      ],
+      "evidenceNote": "P-205 待命不排活；v1.1 映射无 idNamespace/landingStatus（构建实检 false），参数→深链落点的命名空间与落地状态字段未建。虽目标归档，按 hint 解锁链仍挂 p300-param-direct 草案，字段方案可在主线重启时复用。",
+      "needsFieldDraft": true,
+      "draftRef": "p300-param-direct",
+      "draftWhy": "属 v4 五份字段级采用草案解锁链（draftRef=p300-param-direct）：草案已给目标字段 ops/校验/验收；C0 仅判采纳状态，不代起草、不代 --apply；现盘未见目标字段落地，故 adoption=no-active-window。"
+    },
+    {
+      "proposalId": "p300-c4-p4",
+      "fromVersion": "v3",
+      "to": "P-402/P-401",
+      "priority": "P1",
+      "title": "裁定 WB_RESOURCES 资源键 owner（内容治理 P-402 vs 教材资源 P-401）并收口 #19/#66/#67/#71 挂载节不一致",
+      "targetState": {
+        "projectStatus": "待命",
+        "updatedAt": "2026-12-28",
+        "updatedBy": "v0.4.0 六科学习运行项目群",
+        "nextActionHead": "待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
+      },
+      "adoption": "no-active-window",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-402.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=待命；updatedAt=2026-12-28；updatedBy=v0.4.0 六科学习运行项目群；nextAction=待命：等父级调度首棒；与 P-210 对齐六科内容缺口清单后再供内容，不代做学习运行适配。"
+        },
+        {
+          "path": "学业工作台/应用/data/resources.js",
+          "locator": "window.WB_RESOURCES[\"71\"]",
+          "quote": "\"71\" 资源：title「力的合成和分解 · 斜面受力图（重力、支持力、摩擦力矢量）」、platform GeoGebra、url …/myxfH8tW，sectionId=\"WL-2-4\"、depth=\"深链\""
+        }
+      ],
+      "evidenceNote": "主目标 P-402（P-401 同待父级调度）。P-402 待命等父级调度首棒；resources #71 仍 WL-2-4，内容侧资源挂节/参数元数据治理未开始；属 P-402 内容治理 owner，C0 不代写字段草案。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-402 待命，资源参数/挂节属内容生产治理且另有 owner；P-401 同待调度，C0 不代写字段草案。"
+    },
+    {
+      "proposalId": "p300-c4-p5",
+      "fromVersion": "v3",
+      "to": "P-318/P-312",
+      "priority": "P2",
+      "title": "模型演示 24 模型 hash 出深链运行态复验与 id 清单；分步演示 hash 候选裁定合入或改走 demo-player（P-312/P-317）",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-30T19:40:00+08:00",
+        "updatedBy": "总装（实验室独立对话首棒）",
+        "nextActionHead": "独立对话首棒（60 分钟）：① 运行态复核 phy-equilibrium 面板读数（G=10、α=35° -> F 最小值约 5.74 N，旧 0 sin 35 不出现）；② 选 1 个物理演示按 P-311 切片契约接 Lab-1 内核并留 accept 证据；③ 整理 #parallelogram 等稳定深链 targetId/参数清单交 P-205/P-310；④ 回归+回执。"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-312.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-30T19:40:00+08:00；updatedBy=总装（实验室独立对话首棒）；nextAction=独立对话首棒（60 分钟）：① 运行态复核 phy-equilibrium 面板读数（G=10、α=35° -> F 最小值约 5.74 N，旧 0 sin 35 不出现）；② 选 1 个物理演示按 P-311 切片契约接 Lab-1 内核并留 accept 证据；③ 整理 #parallelogram 等稳定深链 targetId/参数清单交 P-205/P-310；④ 回归+回执。"
+        }
+      ],
+      "evidenceNote": "主目标 P-312；P-318 在项目总表=false、状态文件=false（均不存在，未立项）。P-312 进行中，第一棒为物理演示只读样板，状态自述 R-01/02/07 归主线合入；P-318 运行时 hash 证据无窗口可产，未见合入。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-318 未立项、P-312 仅首棒样板且 R-01/02/07 归主线；运行时 hash 证据与合入决策未发生，待立项/合入后再写。"
+    },
+    {
+      "proposalId": "p300-c4-p6",
+      "fromVersion": "v3",
+      "to": "P-302",
+      "priority": "P2",
+      "title": "推荐规则 v2 参数现状与 resource 跳转形态按最新候选/冻结件更新",
+      "targetState": {
+        "projectStatus": "进行中",
+        "updatedAt": "2026-12-28",
+        "updatedBy": "巧传成范大窗（子智能体 p302-second，父级复核通过）",
+        "nextActionHead": "第二棒已交并通过父级复核：回执/P-302/推荐规则-v3.md（对齐 P-205 映射表 v1：clickable/clickCondition、无配套 targetId=null+suggestedTargets、原因码、返回路由 #lesson/<unitId>）。下一棒：① 与 P-304 对齐回执字段（sectionId/targetId/action/timestamp）与「放弃」口径；② resource 跳转 URL 形"
+      },
+      "adoption": "not-adopted",
+      "evidence": [
+        {
+          "path": "学业工作台/盘点/项目体系/状态/P-302.json",
+          "locator": "$.status / $.updatedAt / $.updatedBy / $.nextAction",
+          "quote": "status=进行中；updatedAt=2026-12-28；updatedBy=巧传成范大窗（子智能体 p302-second，父级复核通过）；nextAction=第二棒已交并通过父级复核：回执/P-302/推荐规则-v3.md（对齐 P-205 映射表 v1：clickable/clickCondition、无配套 targetId=null+suggestedTargets、原因码、返回路由 #lesson/<unitId>）。下一棒：① 与 P-304 对齐回执字段（sectionId/targetId/action/timestamp）与「放弃」口径；② resource 跳转 URL 形态；③ 待 P-205 E05/E06 "
+        },
+        {
+          "path": "学业工作台/盘点/项目体系/回执/P-302/推荐规则-v3.md",
+          "locator": "L50/L106-L109/L121/L284-L289",
+          "quote": "50 params 允许键 view/preset/hash/q、from 为保留键；106-109 PARAM_HASH_UNSUPPORTED / PARAM_PRESET_UNSUPPORTED / RESOURCE_MOUNT_PENDING；121 与 234 resource #71 现挂 WL-2-4 待修；284-289 R-01/R-02 未落地、openTool 只拼 ?embed=1"
+        }
+      ],
+      "evidenceNote": "P-302 进行中。推荐规则-v3.md（2026-12-28 20:12）已含 params 允许键 view/preset/hash/q（L50）与 PARAM_HASH/PRESET_UNSUPPORTED、RESOURCE_MOUNT_PENDING 码（L106-109），但构建实检含 0014/0020=false、引用 0017 resource 跳转形态=false：早于 0020 棒（2027-01-01），提案要求的最新候选隔离状态与 resource 同页外链结论回写未落地。",
+      "needsFieldDraft": false,
+      "draftRef": null,
+      "draftWhy": "P-302 进行中但推荐规则 v3 早于 0020；待 17 步合入与 P-304 字段对齐后出 v4，属 P-302 规则迭代，非 5 条解锁链，不代立草案。"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G-C0-01",
+      "title": "题→考点外键链整体未解锁：P-401 待父级调度，GK active 仅 3 条",
+      "detail": "question-map.json 实读 815 条、GK2026 active 3 条（GK2026-SX-06->SX-4-2、GK2026-SX-13->SX-5-4、GK2026-SX-19->SX-3-2），全表无 knowledgePointId/kpId 外键（false）；P-401 状态为待启动、nextAction 为「待父级调度：先出一本账清单……再选 50 高频题走准入」。PR-P401-01/P-D-01/02/03/P-P401-EV-04 等 7 条同链提案只能等开窗，p401-question-knowledge 草案 PENDING。",
+      "owner": "P-401（父级调度开窗；P-206/P-300 主线配合）"
+    },
+    {
+      "id": "G-C0-02",
+      "title": "todayPlan questionIds 与阶段包题指针字段未落地：P-201/P-208 采用工具 0/2",
+      "detail": "P-201 v0.4 仅定义 emptyState（v0.3/v0.4 检索 questionIds 0 命中）；P-208 schema v0.1 无 p209Refs/practiceRefs、passLine 仅 section；ADOPT-TOOL 正式采用 P-208/P-201 均 PENDING、0/2（L16/L30）。p201-todayplan-questionids 与 p208-stage-question-pointer 两份草案待 owner --apply。",
+      "owner": "P-201 owner、P-208 owner（P-200 仅提供采用工具）"
+    },
+    {
+      "id": "G-C0-03",
+      "title": "六科学习运行卡 0/6 落盘，P-211—P-216 外部缺口未解",
+      "detail": "live-acceptance.json（2026-12-31T03:49:47.577Z）summary accepted=0/pending=6、verdict=PENDING，六行 PENDING_LANDING/PENDING_CARD；P-211 状态自述外部缺口待 P-402/P-401/P-205/P-208、暂无可做项。p210-six-card-hooks 草案与 P-C3-01/P-C3-04/P-209-V3-C1-P03 等提案均未采纳。",
+      "owner": "P-210 统筹 + P-211—P-216 六科窗口"
+    },
+    {
+      "id": "G-C0-04",
+      "title": "工具参数直达候选 17 步未合入真实应用，P-300/P-301 主线合入待总装",
+      "detail": "P-300 第十六棒回执 L3：0004–0020 共 17 步仍未合入真实应用、0020 已入合并包；P-301 状态载 R-01/02/07 仍归主线、candidate-patch-merge 方案 A/B 待总装。p300-param-direct 草案覆盖的 p300-c4-p1/p2/p3 与 P-209-V3-C1-P04 均无现盘落地。",
+      "owner": "总装/P-300/P-301（主线合入），P-302 规则升版"
+    },
+    {
+      "id": "G-C0-05",
+      "title": "归档/待命项目的候选与字段漂移无人合入（P-203/P-204/P-205/P-206/P-402）",
+      "detail": "P-203/P-204/P-205 待命且 nextAction 写明不再排活，P-206 已完成并把题级映射归 P-300/P-401 主线，P-402 待命等父级调度；relearn-path.mjs、unitId-targetId-map.v1.1.json、推荐规则-v3.md 等候选/规则停在归档前版本。26 条提案因此记 no-active-window，重启需父级重新调度或主线合入。",
+      "owner": "父级调度；P-203/P-204/P-205/P-206/P-402 owner 或主线"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "p209-v4-c0-01",
+      "to": "P-401",
+      "priority": "P0",
+      "title": "父级调度 P-401 开窗：按 p401-question-knowledge 草案落题→考点外键并裁定 160 道候选",
+      "detail": "P-401 待启动且 nextAction 要求先出一本账清单；先落 knowledgePointId 外键与 50 高频题准入，再处理 160 道 candidate-not-official。解锁 PR-P401-01/P-D-01/P-D-02/P-D-03/P-P401-EV-04 等 7 条。"
+    },
+    {
+      "id": "p209-v4-c0-02",
+      "to": "P-201",
+      "priority": "P1",
+      "title": "P-201 owner 执行五科补丁 --apply 并采用 p201-todayplan-questionids 草案",
+      "detail": "当前 adopt-five-subject-patch.mjs --check 为 PENDING 0/2（exit 2）；owner 在本窗 --apply --owner=p201 后补 5 份 todayPlan 样例与 questionIds 可选字段，再写采纳回执。"
+    },
+    {
+      "id": "p209-v4-c0-03",
+      "to": "P-208",
+      "priority": "P1",
+      "title": "P-208 采用 p208-stage-question-pointer 草案：schema v0.2 增 p209Refs/practiceRefs 与 passLine.source",
+      "detail": "schema v0.1 已落 slice/units/nextUnit 但无题指针；按草案补字段约束、同步接口字段表 v0.2，并由 owner 执行 --apply --owner=p208；P-C3-06 的 scope 扩展并入同一草案评估。"
+    },
+    {
+      "id": "p209-v4-c0-04",
+      "to": "P-210",
+      "priority": "P0",
+      "title": "六科窗口落卡 6/6 并随卡挂 p209Refs（p210-six-card-hooks 草案）",
+      "detail": "live-acceptance 0/6 PENDING；P-210/P-211—P-216 按派工包 land-six-subject --apply 落真实运行卡与回执，落卡后重跑验收闸门；P-C3-01/P-C3-04/P-209-V3-C1-P03/P-210-V3-01 一并收口。"
+    },
+    {
+      "id": "p209-v4-c0-05",
+      "to": "P-301/P-300",
+      "priority": "P1",
+      "title": "总装主导主线合入 0014/0020 等 17 步候选，验收 R-01/02/07 并落地 p300-param-direct",
+      "detail": "17 步仍未合入真实应用、P-301 合并方案 A/B 待总装；合入后由 P-302 把推荐规则-v3 升版（补 0014/0020 候选状态与 0017 resource 跳转形态引用），P-205 归档侧 idNamespace/landingStatus 随主线复用。"
+    },
+    {
+      "id": "p209-v4-c0-06",
+      "to": "P-200",
+      "priority": "P2",
+      "title": "刷新 P-200→P-209 接口协作索引，并把 P-C3-05 状态权威声明提到派工/HANDOFF 顶部",
+      "detail": "索引停在 2026-12-30T19:56:00+08:00；HANDOFF L49 的「未采信 header、按真实文件判 PENDING」声明应前置到 DISPATCH.md/HANDOFF 顶部，避免后续窗误读六卡 header；同时补 P-P200-EV-05 的 QT-SX-CHOICE 反例自检。"
+    }
+  ],
+  "boundary": "本通道为只读采纳扫描：仅读取项目体系状态/总表/回执、目标项目现盘（content/应用/回执）与 v4 草案，不修改任何被扫文件，不 git、不部署、不打包。 P-209 自身回执（含 v2/v3/v4 提案与本通道）不作为「被其他项目采纳」的证据；采纳只认目标项目现盘字段、正式契约或目标项目回执中的明确落地。 no-active-window 表示目标项目待命/已完成/待启动且状态文字写明不再排活/归档/待父级调度，不代表候选级实质不存在；候选文件证据已在 evidence/evidenceNote 标注。 5 份字段级草案（p401/p201/p208/p210/p300）是待采用提案而非已采纳；draftRef 仅表示该条进入对应解锁链草案，不表示落地。 全部路径为仓库相对正斜杠；generatedAt 固定为 2027-01-01T11:00:00+08:00，构建不读取系统时钟。"
+}

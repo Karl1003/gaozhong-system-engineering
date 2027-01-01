@@ -1,0 +1,53 @@
+{
+  "sampleOf": "byKnowledgeId[SX-GN-030]",
+  "knowledgeId": "SX-GN-030",
+  "p206RecordId": "P206-EXAM-0267",
+  "subject": "数学",
+  "subjectCode": "SX",
+  "boardId": "SX-B01",
+  "boardName": "集合、逻辑与数系",
+  "name": "交集运算",
+  "howTested": "以「设 A={x|x²−x−2≤0}，B={x|x>1}，求 A∩B」的运算题为载体，高考第 1 题常考，也常与函数定义域、值域或不等式解集结合；题型为选择题第 1–2 题",
+  "reviewStatus": "待核",
+  "recallUnit": {
+    "id": "P206-EXAM-0267",
+    "layer": "knowledge",
+    "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=P206-EXAM-0267](knowledge)",
+    "present": true,
+    "promptKinds": [
+      "recognize",
+      "judge",
+      "exclude",
+      "pitfall-check"
+    ]
+  },
+  "exam": {
+    "recordId": "P206-EXAM-0267",
+    "knowledgeCardId": "SX-GN-030",
+    "name": "交集运算",
+    "subject": "数学",
+    "subjectCode": "SX",
+    "boardId": "SX-B01",
+    "fieldKeys": [
+      "angles",
+      "steps",
+      "template",
+      "pitfalls",
+      "motherQuestions",
+      "examples"
+    ],
+    "hasKeyStep": true,
+    "reviewStatus": "待核",
+    "file": "SX.json",
+    "shardPath": "学业工作台/content/knowledge/exam-structured/SX.json",
+    "originBoardFile": "content/knowledge/boards/SX-B01.json",
+    "sourcePointer": "content/knowledge/exam-structured/SX.json#P206-EXAM-0267"
+  },
+  "questions": null,
+  "questionsNote": "题→考点（knowledge 层）无正式外键：v1/v2 均留空，不伪造；补法见 drafts/p401-question-knowledge",
+  "sourceRefs": [
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#knowledgeCards[knowledgeCardId=SX-GN-030]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=P206-EXAM-0267]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json#p206.entries[recordId=P206-EXAM-0267]"
+  ]
+}

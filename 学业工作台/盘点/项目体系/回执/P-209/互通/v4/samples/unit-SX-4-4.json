@@ -1,0 +1,230 @@
+{
+  "sampleOf": "byUnitId[SX-4-4]",
+  "unitId": "SX-4-4",
+  "subject": "SX",
+  "section": {
+    "existsInP401Sections": true,
+    "title": "4.4 对数函数",
+    "typeCount": 5
+  },
+  "p205": {
+    "covered": true,
+    "linkCount": 5,
+    "clickable": 2,
+    "pairingState": "has_clickable",
+    "byStatus": {
+      "可用": 2,
+      "待修": 2,
+      "待接": 1
+    },
+    "byTargetType": {
+      "lab-anchor": 1,
+      "resource": 2,
+      "tool": 2
+    },
+    "gapCount": 3
+  },
+  "p208": {
+    "inScope": true,
+    "tiers": [
+      {
+        "stageId": "g1-final-2027",
+        "tier": "core"
+      }
+    ],
+    "stageIds": [
+      "g1-final-2027"
+    ]
+  },
+  "p210": {
+    "hasCard": true,
+    "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+    "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+    "bytes": 9613
+  },
+  "p209": {
+    "liveQuestions": [],
+    "liveQuestionCount": 0
+  },
+  "deepLinks": {
+    "covered": true,
+    "linkCount": 5,
+    "clickable": 2,
+    "pairingState": "has_clickable",
+    "byStatus": {
+      "可用": 2,
+      "待修": 2,
+      "待接": 1
+    },
+    "byTargetType": {
+      "lab-anchor": 1,
+      "resource": 2,
+      "tool": 2
+    },
+    "links": [
+      {
+        "targetType": "tool",
+        "targetId": "graph",
+        "params": {
+          "view": "math",
+          "preset": "log"
+        },
+        "status": "待修",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "tool",
+        "targetId": "formula",
+        "params": {
+          "q": "对数函数"
+        },
+        "status": "待修",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "lab-anchor",
+        "targetId": "数学演示.html#explog",
+        "params": {
+          "hash": "#explog"
+        },
+        "status": "待接",
+        "clickable": false,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "resource",
+        "targetId": "51",
+        "params": {},
+        "status": "可用",
+        "clickable": true,
+        "p300Resolved": true
+      },
+      {
+        "targetType": "resource",
+        "targetId": "199",
+        "params": {},
+        "status": "可用",
+        "clickable": true,
+        "p300Resolved": true
+      }
+    ],
+    "gaps": [
+      {
+        "item": "graph 不能预设「对数」（且 tool-index status=reference、无 embed）",
+        "owner": "P-303 图像数形 / P-301 工具布局",
+        "impact": "进入图像模型后需手动点「对数」；且 graph 处于参考态无嵌入页",
+        "nextCheck": "graph 支持 preset 并处理 reference/无 embed 后复跑校验（R-05）"
+      },
+      {
+        "item": "formula 不能带检索词「对数函数」",
+        "owner": "P-303 图像数形 / P-301 工具布局",
+        "impact": "进入公式库后需手动找",
+        "nextCheck": "formula 支持 q 后复跑校验（R-05）"
+      },
+      {
+        "item": "数学演示页没有工具条目（tool-index 无）",
+        "owner": "P-301 工具布局 / P-315 数学演示",
+        "impact": "SX 无实验卡/演示入口，只有泛工具",
+        "nextCheck": "lab-math 登记或 labkit 开数学入口后复跑校验（R-06）"
+      }
+    ]
+  },
+  "sixCard": {
+    "title": "学习节运行卡 v1.0 · 数学 SX-4-4「4.4 对数函数」",
+    "cardPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+    "bytes": 9613,
+    "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6",
+    "lineCount": 116,
+    "headings": [
+      "标识",
+      "nodes",
+      "types",
+      "links",
+      "evidence",
+      "gaps",
+      "运行路径",
+      "sourceRefs",
+      "待补清单"
+    ],
+    "hasLinksSection": true,
+    "mentionsP209": true,
+    "p205LinkCount": 5
+  },
+  "stage": {
+    "stageId": "g1-final-2027",
+    "inScope": true,
+    "tiers": [
+      {
+        "stageId": "g1-final-2027",
+        "tier": "core"
+      }
+    ],
+    "stageIds": [
+      "g1-final-2027"
+    ]
+  },
+  "targets": [
+    {
+      "targetType": "tool",
+      "targetId": "graph",
+      "params": {
+        "view": "math",
+        "preset": "log"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "tool",
+      "targetId": "formula",
+      "params": {
+        "q": "对数函数"
+      },
+      "status": "待修",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "lab-anchor",
+      "targetId": "数学演示.html#explog",
+      "params": {
+        "hash": "#explog"
+      },
+      "status": "待接",
+      "clickable": false,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "resource",
+      "targetId": "51",
+      "params": {},
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    },
+    {
+      "targetType": "resource",
+      "targetId": "199",
+      "params": {},
+      "status": "可用",
+      "clickable": true,
+      "p300Resolved": true
+    }
+  ],
+  "availability": {
+    "hasDeepLinks": true,
+    "deepLinkClickable": 2,
+    "hasCard": true,
+    "inStagePack": true,
+    "hasP209LiveQuestions": false
+  },
+  "sourceRefs": [
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json#byUnitId[SX-4-4]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json#byUnitId[SX-4-4]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json#byUnitId[SX-4-4]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json#example.scopeUnits"
+  ]
+}

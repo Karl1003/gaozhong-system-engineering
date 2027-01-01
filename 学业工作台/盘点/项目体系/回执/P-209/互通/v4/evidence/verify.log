@@ -1,0 +1,5 @@
+E_UNKNOWN_QUESTION: questionId not found in unified index: GK2026-SX-99
+E_USAGE: unknown command "nope"; usage: node lookup-v4.mjs stats | q <questionId> | u <unitId> | k <knowledgeId> | m <modelId> | adoption [--to X] [--status S] | drafts | proposals [--to X] | contract
+E_KIND: kind 必须是 question | unit | knowledge | model
+E_UNKNOWN_QUESTION: question 不在 v4 统一索引：GK2026-SX-99
+P209_INTEROP_V4_VERIFY PASS 89/89

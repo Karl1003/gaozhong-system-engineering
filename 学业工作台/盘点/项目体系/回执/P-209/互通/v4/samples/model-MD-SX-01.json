@@ -1,0 +1,40 @@
+{
+  "sampleOf": "byModelId[MD-SX-01]",
+  "modelId": "MD-SX-01",
+  "subject": "数学",
+  "subjectCode": "SX",
+  "name": "统计·中位数定义",
+  "familyId": "FAM-SX-STAT",
+  "familyName": "统计与概率",
+  "knowledge": "统计（中位数）",
+  "toolName": "定义法（中位数定义）",
+  "typeCardId": "QT-SX-CHOICE",
+  "compositeIds": [],
+  "reviewStatus": "draft",
+  "recallUnit": {
+    "id": "MD-SX-01",
+    "layer": "model",
+    "pointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=MD-SX-01](model)",
+    "present": true,
+    "promptKinds": [
+      "recognize",
+      "judge",
+      "exclude",
+      "check"
+    ]
+  },
+  "questions": [
+    {
+      "questionId": "GK2026-SX-01",
+      "short": "统计·中位数",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "unitId": null
+    }
+  ],
+  "toolsNote": "toolName 是自然语言工具名，没有 P-300 工具 id；不臆造映射（见 drafts/p300-param-direct）",
+  "sourceRefs": [
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#modelCards[id=MD-SX-01]",
+    "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=MD-SX-01]"
+  ]
+}

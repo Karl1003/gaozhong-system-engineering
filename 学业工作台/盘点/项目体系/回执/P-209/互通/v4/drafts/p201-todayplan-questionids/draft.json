@@ -1,0 +1,171 @@
+{
+  "schema": "p209/interop-v4/adoption-draft-v1",
+  "version": "1.0.0",
+  "draftId": "p201-todayplan-questionids",
+  "title": "P-201 todayPlan item 可选透传 questionIds（+p204ReasonCode）：v0.5 契约 minor 升版与校验/示例同步",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "status": "adoption-draft",
+  "fromProposals": [
+    "P-P201-01-OPTIONAL-QUESTIONIDS",
+    "PR-P201-01"
+  ],
+  "target": {
+    "project": "P-201",
+    "name": "今日单一调度源：todayPlan 契约 v0.5 字段增量、R2 示例与 check-today-plan.mjs 校验",
+    "files": [
+      "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.5.md",
+      "学业工作台/盘点/项目体系/回执/P-201/todayPlan.example-r2-questionids.json",
+      "学业工作台/盘点/项目体系/回执/P-201/check-today-plan.mjs",
+      "学业工作台/盘点/项目体系/回执/P-201/接口字段表.md"
+    ],
+    "ownerNote": "只提案不代改：P-201 进行中（todayPlan v0.4，2026-12-29），本草案不写 P-201 任何文件；P-204 toTodayPlanItems 透传是上游依赖，另由 P-204 owner 决定，本草案只在契约中登记为前置，不修改 P-204。"
+  },
+  "newFiles": [
+    "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.5.md",
+    "学业工作台/盘点/项目体系/回执/P-201/todayPlan.example-r2-questionids.json"
+  ],
+  "currentState": {
+    "summary": "todayPlan v0.4 的 items[] 无 questionIds：P-204 任务层 relearnTask.questionIds（L168）在 toTodayPlanItems 投影（L383 六键）时被丢弃；P-201 全目录 grep questionIds/p209Refs/recallUnitIds 0 命中；消费方只能凭 taskId（R2 约定 <unitId>-relearn）/unitId 回查 P-204，执行端定位回炉题单断链。",
+    "facts": {
+      "contractV04": "回执/P-201/todayPlan-contract-v0.4.md（3329 字节，状态接口稿 v0.4）：L17「其余顶层字段、items[]、deferred[]、reasonCode 定义同 v0.3」；v0.4 仅新增顶层 emptyState（空窗日），未改 items 字段",
+      "contractV03ItemsTable": "回执/P-201/todayPlan-contract-v0.3.md L25-L35「items[] 字段」表：必填 unitId/taskId/title/reasonCode/minutes 五个，可选 source（L34）/overflow（L35）；无 questionIds、无 p204ReasonCode",
+      "example": "回执/P-201/todayPlan.example.json（642 字节，schema=workbench/today-plan/v0）：2 个 R3 示例 item，每条仅 5 键 unitId/taskId/title/reasonCode/minutes，无 questionIds；顶层无 contractVersion 字段",
+      "checker": "回执/P-201/check-today-plan.mjs（8039 字节）：L15 顶层必填 7 键；L44 item 必填校验为 ['unitId','taskId','title','reasonCode','minutes']；脚本只校验必填/枚举/计数，不设未知字段白名单，故新增可选字段不会让旧校验器报错；2027-01-01 实跑 exit 0（items=2 minutes=30/30；phasePack/全顺延/空窗日示例通过，4 项反向对照均报错）",
+      "p204TaskLayer": "回执/P-204/relearn-path.mjs（18291 字节）L157-L173 relearnTask 返回对象，L168 questionIds: pending.slice()（任务层携带题号）",
+      "p204ProjectionDrop": "回执/P-204/relearn-path.mjs L372-L386 toTodayPlanItems：L383 out.push({ unitId, taskId, title, reasonCode, minutes, source }) 恰好六键，questionIds 未投影；L378-L382 完成 R2_RELEARN→reasonCode 'R2' + source 'dueQueue' 映射",
+      "v2Contract": "回执/P-209/互通/v2/data/接口契约-v2.json#/todayPlan：contractVersion=v0.4、itemFields 7 项无 questionIds、carriesQuestionIds=false；p209PointerRule 规定 R2/dueQueue item 以 taskId（<unitId>-relearn）与 unitId 回查题号，不得从 title 解析，不得假定 item 带 questionIds",
+      "v2Proposal": "回执/P-209/互通/v2/data/提案-其他项目-v2.json：P-P201-01-OPTIONAL-QUESTIONIDS 建议 items[] 增可选 questionIds(string[]) 与 p204ReasonCode（R2_RELEARN/R1_DUE_REVIEW），不影响既有必填与同 taskId 去重；PR-P201-01 建议评估 v0.5 并推进 v0.4 应用接线",
+      "semanticsBoundary": "questionIds 只定位回炉题单，不改变 R2 资格与掌握判定；自评/主观题不计掌握沿用 v2 契约 R3（subjective-self-or-teacher 的 evidenceEligible=false；P-203 客观证据门槛 quiz_attempt + evidenceMode=auto + self=false），本草案不新造规则"
+    }
+  },
+  "fields": [
+    {
+      "field": "items[].questionIds（新增可选 string[]）",
+      "location": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.5.md#items[] 字段表（v0.4 沿用 v0.3 表，位置 todayPlan-contract-v0.3.md#L25-L35）",
+      "current": "不存在；v0.1-v0.4 契约、todayPlan.example.json、check-today-plan.mjs、接口字段表.md 均无该字段（P-201 目录 grep 0 命中）；P-204 投影 L383 丢弃任务层 questionIds",
+      "proposed": "可选字符串数组，元素为正式 questionId（GK2026-<SUBJ>-<NN> 或 P-204 队列实际题号体系，由上游保证）；仅 R1/R2 回炉类 item（source=dueQueue）建议携带，R3/R4/R5 缺省；缺省或 [] 表示未透传，消费方按 taskId/unitId 回查 P-204；出现时必须为非空字符串数组，不得含空串/重复（重复按 taskId 去重同口径处理）",
+      "why": "关闭 G-P201-01/G-P201-02 断链：今日任务面板/执行端无需反查 dueQueue 即可定位题单与 P-209 v2 回炉内容桥；单一源原则下字段透传比旁路复制队列更符合边界",
+      "compat": "requires-minor"
+    },
+    {
+      "field": "items[].p204ReasonCode（新增可选枚举 string）",
+      "location": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.5.md#items[] 字段表",
+      "current": "不存在；todayPlan item 仅有 P-201 侧 reasonCode（R1-R5），上游 P-204 原因码 R1_DUE_REVIEW/R2_RELEARN 在投影时被归一化后丢弃（relearn-path.mjs L378-L382）",
+      "proposed": "可选枚举 R1_DUE_REVIEW | R2_RELEARN，保留上游原因码便于执行端区分到期复习与证据缺口重做；与 reasonCode 并存、不替代（R1↔R1_DUE_REVIEW、R2↔R2_RELEARN）；非 dueQueue item 不得携带",
+      "why": "v2 P-P201-01-OPTIONAL-QUESTIONIDS 同条提案要求；避免消费方仅凭 R2 反推上游 kind，减少语义猜测",
+      "compat": "requires-minor"
+    },
+    {
+      "field": "契约版本号与 schema 版本（文档 v0.4→v0.5 minor；JSON schema 主版本不变）",
+      "location": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.5.md 文头；todayPlan.example.json#/schema；check-today-plan.mjs 输出标签",
+      "current": "契约文档最新 v0.4（2026-12-29）；示例与校验器内 schema 字符串为 workbench/today-plan/v0（0.x 草案主版本），check 输出未带契约版本",
+      "proposed": "新增 todayPlan-contract-v0.5.md（v0.1-v0.4 保留不改动，沿用版本快照惯例）；v0.5 文头声明「纯增量可选字段，不新增必填，旧 shape 不变」；JSON schema 字符串保持 workbench/today-plan/v0 不变（可选字段属 0.x 内 minor）；check-today-plan.mjs 输出标签同步为 v0.5 并保留 v0.1-v0.4 全部示例",
+      "why": "P-201 既有惯例是契约文件按 v0.x 留存（v0.1/v0.2/v0.3/v0.4 四文件并存）；minor 升版让消费方知道可选字段可用，同时不制造 schema 主版本迁移",
+      "compat": "requires-minor"
+    },
+    {
+      "field": "接口字段表 P-204 行（文档同步）",
+      "location": "学业工作台/盘点/项目体系/回执/P-201/接口字段表.md#L6（P-204 回炉行）",
+      "current": "L6 写 P-204 输入为 items 的 {taskId, unitId, title, reasonCode:\"R1\", minutes} 与 source:\"dueQueue\"，未列 questionIds/p204ReasonCode；与 v0.3 字段表及 P-204 L383 投影一致但未登记透传方向",
+      "proposed": "在该行输入集合补 `questionIds?`（string[]，R1/R2 回炉题单）与 `p204ReasonCode?`（R1_DUE_REVIEW/R2_RELEARN），并注明「未透传时按 taskId/unitId 回查 P-204 dueQueue；回炉资格仍按 P-203 客观证据门槛与 R3，本表不新增规则」",
+      "why": "接口字段表是邻接项目对齐入口，不同步会让 P-204/P-209 继续按旧六字段理解契约",
+      "compat": "backward-compatible"
+    }
+  ],
+  "ops": [
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.5.md",
+      "value": "# `todayPlan` 同源数据契约 v0.5（P-201）\n\n- 状态：接口稿 v0.5（在 v0.4 基础上为 `items[]` 增加可选题号透传；v0.1—v0.4 保留不改动）\n- 单一源不变：阶段包 + 调度结果只生成一次 `todayPlan`；总览英雄区 / 今日任务 / 学情今日执行三处只读它。\n\n## 相对 v0.4 的增量\n\n1. `items[].questionIds` 可选 `string[]`：仅 R1/R2 回炉类 item（`source:\"dueQueue\"`）建议携带，由 P-204 `toTodayPlanItems` 从 `relearnTask.questionIds`（任务层 L168）/`deriveDueQueue` 的 `pendingQuestionIds` 透传；缺省或 `[]` 表示未透传。\n2. `items[].p204ReasonCode` 可选枚举 `R1_DUE_REVIEW | R2_RELEARN`，保留 P-204 上游原因码；与 `reasonCode`（R1/R2）并存不替代。\n3. **不新增任何必填字段**；JSON `schema` 字符串仍为 `workbench/today-plan/v0`（0.x 草案期 minor 升契约文档版本 v0.4→v0.5）。\n4. 未携带 `questionIds` 时的官方回查路径：以 `item.taskId`（R2 约定为 `<unitId>-relearn`）与 `item.unitId` 回查 P-204 dueQueue 读模型（`pendingQuestionIds` 与 `items[].questionIds`）；禁止从 `title` 文案解析题号，不得假定 item 一定带 `questionIds`。\n5. 语义边界：`questionIds` 只定位回炉题单，不改变 R2 资格与掌握判定；自评/主观题不计掌握（互通 v2 契约 R3：`subjective-self-or-teacher` 的 `evidenceEligible=false`；P-203 客观证据门槛 `kind=quiz_attempt && evidenceMode=auto && self=false`）。本契约不新造回炉资格规则。\n\n## `items[]` 字段（在 v0.3 表基础上追加两行）\n\n| 字段 | 类型 | 必填 | 说明 |\n| --- | --- | --- | --- |\n| `questionIds` | `string[]` | 否 | 回炉题单题号；出现时必须为非空字符串数组、元素非空、不重复；仅 `source=dueQueue` 的 R1/R2 item 建议携带；缺省等价于「未透传，按 taskId/unitId 回查 P-204」 |\n| `p204ReasonCode` | enum | 否 | `R1_DUE_REVIEW` / `R2_RELEARN`；仅 `source=dueQueue` item 可带；与 `reasonCode` 映射：R1_DUE_REVIEW→R1、R2_RELEARN→R2 |\n\n其余顶层字段（含 v0.4 `emptyState`）、`deferred[]`、`reasonCode` 定义、三处视图读数口径与超容/全顺延/空窗日规则全部同 v0.4/v0.3。\n\n## 兼容性\n\n- 纯增量可选字段：旧消费方不读取即不受影响；旧 `check-today-plan.mjs`（v0.4）不设未知字段白名单，v0.4 全部示例与本版新增示例在旧校验器下均不报错（新校验器另行校验字段形状）。\n- 三处视图仍只依赖 `items.length` / `done` / `reasonCode`，不读 `questionIds`，计数口径不变。\n- `deferred[]` 结构同 `items[]`；若顺延项携带 `questionIds` 适用同一校验。\n\n## 校验脚本同步\n\n`check-today-plan.mjs` v0.5：保留 v0.1-v0.4 全部示例与 4 项反向对照；新增 `todayPlan.example-r2-questionids.json`（`fixtureOnly:true`，R2/dueQueue 带 `questionIds` 与 `p204ReasonCode`）必须通过；新增反向对照：`questionIds` 非数组/含空串、`p204ReasonCode` 非法值均必须报错；`questionIds` 不得进入 item 必填键集合。\n",
+      "why": "字段级契约文本：版本 minor、可选、兼容、回查兜底、语义引用 R3 不新造规则"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan.example-r2-questionids.json",
+      "value": {
+        "schema": "workbench/today-plan/v0",
+        "fixtureOnly": true,
+        "date": "2026-12-29",
+        "capacityMin": 30,
+        "subjectName": "数学",
+        "sliceTitle": "4.2 指数函数",
+        "items": [
+          {
+            "unitId": "SX-4-2",
+            "taskId": "SX-4-2-relearn",
+            "title": "回炉：重做 2 道客观错题（自动判分）",
+            "reasonCode": "R2",
+            "minutes": 10,
+            "source": "dueQueue",
+            "p204ReasonCode": "R2_RELEARN",
+            "questionIds": [
+              "GK2026-EX-01",
+              "GK2026-EX-02"
+            ]
+          }
+        ],
+        "deferred": [],
+        "source": {
+          "id": "stage-2027-gaoyi-shang-final",
+          "version": "2026-12-25"
+        }
+      },
+      "why": "R2 透传形状的唯一示例；fixtureOnly=true 且题号用 EX 占位学科，不代表真实回炉任务或真实映射；当前 v0.4 校验器不读取本文件，不影响既有 PASS"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/盘点/项目体系/回执/P-201/check-today-plan.mjs#L43-L50",
+      "value": "在 item 必填键校验循环（现 L43-L50）内、`if (!validCodes.has(it.reasonCode))` 之后追加：\nif (it.questionIds !== undefined) {\n  if (!Array.isArray(it.questionIds) || it.questionIds.length === 0 || it.questionIds.some((q) => typeof q !== 'string' || !q.trim())) errs.push(`item.questionIds 必须为非空字符串数组: ${it.taskId}`);\n  else if (new Set(it.questionIds).size !== it.questionIds.length) errs.push(`item.questionIds 存在重复题号: ${it.taskId}`);\n}\nif (it.p204ReasonCode !== undefined && !['R1_DUE_REVIEW', 'R2_RELEARN'].includes(it.p204ReasonCode)) errs.push(`p204ReasonCode 非法: ${it.p204ReasonCode}`);\nif (it.source === 'dueQueue' && it.p204ReasonCode !== undefined && it.reasonCode === 'R2' && it.p204ReasonCode !== 'R2_RELEARN') errs.push('R2 item 的 p204ReasonCode 必须为 R2_RELEARN');\n并在示例区（空窗日示例之后）读取并 expectPass(todayPlan.example-r2-questionids.json)，另加两条反向对照（questionIds='GK2026-EX-01' 非数组、p204ReasonCode='BOGUS'）必须报错；输出标签追加 v0.5。不得把 questionIds/p204ReasonCode 加入 L44 必填键数组。",
+      "why": "校验脚本与契约同步：可选字段形状、枚举、R2 一致性；保持旧示例与必填集合不变"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/盘点/项目体系/回执/P-201/接口字段表.md#L6",
+      "value": "| P-204 回炉 | 到期队列条目 → `items` 的 `{taskId, unitId, title, reasonCode:\"R1\"|\"R2\", minutes, source:\"dueQueue\"}`，可选透传 `questionIds?`（R1/R2 回炉题单 string[]）与 `p204ReasonCode?`（R1_DUE_REVIEW/R2_RELEARN，v0.5）；未透传时按 taskId/unitId 回查 P-204 dueQueue | `deferred` 中顺延任务、当天已排回炉项 | 回炉只影响明天排程；不改当天已定 items，不写回阶段包；回炉资格按 P-203 客观证据门槛与互通 v2 R3（自评不计掌握），本表不新增规则 |",
+      "why": "邻接项目字段表同步透传方向与官方回查路径，避免 P-204/P-209 继续按六字段理解"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L168,L383",
+      "value": "前置事实钉住：L168 relearnTask 携带 questionIds: pending.slice()；L383 toTodayPlanItems 投影仅六键 {unitId,taskId,title,reasonCode,minutes,source}，questionIds 被丢弃。P-201 契约采纳后，P-204 owner 是否在投影补透传由 P-204 决定，不在本草案 ops 内。",
+      "why": "区分「P-201 契约/校验侧采纳」与「P-204 生产侧透传」两个 owner 动作；check.mjs 只读核对该前置行，不修改 P-204"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "description": "v0.5 契约文件存在，字段级定义 questionIds/p204ReasonCode、可选与向后兼容声明、版本 minor 升版齐全",
+      "how": "check.mjs 读 todayPlan-contract-v0.5.md：含 questionIds、p204ReasonCode、「可选」、「向后兼容」或「兼容」、v0.5 字样，并声明不新增必填/旧 shape 不变；文件缺失为 PENDING，存在但缺条款为 FAIL"
+    },
+    {
+      "id": "A2",
+      "description": "check-today-plan.mjs 已支持新字段校验，且必填键集合未增加、既有全部示例仍 PASS",
+      "how": "check.mjs 静态确认脚本含 questionIds 的数组校验（Array.isArray）与 p204ReasonCode 枚举；从 item 必填循环提取键数组仍恰为 unitId/taskId/title/reasonCode/minutes；实跑 node check-today-plan.mjs（只读）exit 0 且输出含 PASS；未更新为 PENDING，更新但校验失败/把 questionIds 列必填为 FAIL"
+    },
+    {
+      "id": "A3",
+      "description": "新增 R2 示例文件形状合法且带 fixtureOnly 标记",
+      "how": "check.mjs 解析 todayPlan.example-r2-questionids.json：schema=workbench/today-plan/v0、fixtureOnly=true、至少一个 reasonCode=R2 且 source=dueQueue 的 item，其 questionIds 为非空字符串数组，p204ReasonCode 若出现须为 R2_RELEARN；缺失 PENDING，畸形 FAIL"
+    },
+    {
+      "id": "A4",
+      "description": "旧 shape 零破坏：旧 todayPlan.example.json 仍是 2 个 item、五必填键，checker 实跑通过；v0.5 明确无新增必填",
+      "how": "有采纳信号后复核：旧示例可解析且 items.length=2、每项含五必填键；checker 实跑 exit 0；必填键静态集合不变；v0.5 含「不新增必填/均为可选」声明。无采纳信号时 PENDING（现状基线在 BASELINE 打印）"
+    },
+    {
+      "id": "A5",
+      "description": "官方回查路径与 P-204 上游透传依赖在 v0.5 中文档化（不新造资格规则，R3 引用）",
+      "how": "check.mjs 核 v0.5 含「回查」「taskId」「P-204」与 pendingQuestionIds/toTodayPlanItems/透传 之一，并含 R3 或「自评不计掌握」语义引用；v0.5 缺失 PENDING，缺条款 FAIL"
+    }
+  ],
+  "risk": "若只改 P-201 契约而 P-204 投影（relearn-path.mjs L383）不透传，字段长期为空，消费方仍需回查，属部分采纳（PARTIAL）而非失败；questionIds 若被填入 candidate-SX44-* 与 GK2026-* 两套题号体系，会造成跨项目 join 错位（v2 P-P401-01-ID-MAPPING 未完成）；校验器若误把可选字段加入必填会破坏旧示例与三处视图同数断言。",
+  "rollback": "本草案只新增 v4/drafts/p201-todayplan-questionids/ 三个文件，未改 P-201 任何文件；采纳后回滚=删除 todayPlan-contract-v0.5.md 与 todayPlan.example-r2-questionids.json，还原 check-today-plan.mjs 与接口字段表.md 对应片段（v0.1-v0.4 契约本就保留未动），重跑 node check-today-plan.mjs 即回到 v0.4 基线。",
+  "nonGoals": [
+    "不修改 P-204 relearn-path.mjs 的 toTodayPlanItems 投影与 dueQueue 口径（另由 P-204 owner 决定）",
+    "不新造 R2 回炉资格/掌握判定规则，语义沿用互通 v2 契约 R3 与 P-203 G6",
+    "不引入 p209Refs 嵌套命名空间（本草案判据只写一处：扁平 questionIds；recallUnitIds 由 P-209 侧按 questionId 只读桥解析，不进 todayPlan）",
+    "不做 v0.4 空窗日应用接线/五科补丁采用（PR-P201-01 第二部分，属 P-201 主线）",
+    "不改 todayPlan 三处视图计数与 scheduling 逻辑，不部署、不打包、不 git"
+  ]
+}

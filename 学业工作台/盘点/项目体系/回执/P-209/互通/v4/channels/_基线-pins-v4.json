@@ -1,0 +1,739 @@
+{
+  "schema": "p209/interop-v4/baseline-pins",
+  "packageId": "p209-interop-v4",
+  "at": "2027-01-01T11:00:00+08:00",
+  "note": "v4 基线 pins：v1/v2/v3 数据 + v4 规范 md + 通道 sources 并集 + 草案 target 文件（去重后逐文件现场 bytes+sha256）。verify 每次重算；任一漂移 FAIL。",
+  "count": 146,
+  "files": [
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/HX.json",
+      "bytes": 81945,
+      "sha256": "87f7a7c0637695c38cd4ae6793124ab553c046cb70ae7c201bd77b4ecc98a15b"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/SW.json",
+      "bytes": 1230624,
+      "sha256": "4e218fc88e1a0819a17059e891a6f32bc2667558592d286cb507c27826c6cbac"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/SX.json",
+      "bytes": 372592,
+      "sha256": "0c0ef7256e553031bd5fd0530e9955b2dcb74fc2533eac0d5f7bbbac6d5b705e"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/WL.json",
+      "bytes": 1809810,
+      "sha256": "ed080ebf4f4fb6133cd2c78420bfb2b7df5868d0c9a8304a730fbf8993975b7c"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/YW.json",
+      "bytes": 254942,
+      "sha256": "1382a1ed2a15932bb4320ebc9160db2e30af45533f301786369d0e0402afa4b7"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/YY.json",
+      "bytes": 324621,
+      "sha256": "cad5b36e95094f8ae2c9f4f890789eefd079b43584bc283d9ec81919e0611e47"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/meta.json",
+      "bytes": 10266,
+      "sha256": "65c5cb7630c66079c9684ec2c578ce3d0931f10697b9901c35c159a5336f9f4b"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/unassigned.json",
+      "bytes": 29807,
+      "sha256": "0dc903446a8ce68f68afbe59b3751ab7d3993c5fbb4fda463e8695de80c0d5b3"
+    },
+    {
+      "path": "学业工作台/content/learning/question-map.json",
+      "bytes": 602048,
+      "sha256": "e71892425f7fd316d1e6a6a6789a7e5be8379892b56d147bf44f1dcedae40895"
+    },
+    {
+      "path": "学业工作台/content/learning/section-labs.json",
+      "bytes": 8188,
+      "sha256": "5cbde81ca2daebe317283858b915f21cf7aa6503558b91289f597476f698798f"
+    },
+    {
+      "path": "学业工作台/content/learning/types.json",
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2025-hb-SW.json",
+      "bytes": 9633,
+      "sha256": "942afef19fd3c932d76e3a08ec288c470945907fbd37971f30b665ad78de8197"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2025-hb-YW.json",
+      "bytes": 1824,
+      "sha256": "5cf42728916b8a69b7aee627bae42ae7701520a4e38af3dffbb44e04dbb1e48d"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-HX.json",
+      "bytes": 56125,
+      "sha256": "e0d9a942c588d7c2f2b2660778519737b4a01ec4a71de9c1b976a651b616febb"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-SW.json",
+      "bytes": 60605,
+      "sha256": "34c9b2994a10f125204e65fa46be39445ff082e3738df81a8915c585d87a22e8"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-SX.json",
+      "bytes": 58230,
+      "sha256": "4bbca92f6456417e8c00b8f79f0189f9211ce942dea6b9a4a2cf55acd1b28a89"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-WL.json",
+      "bytes": 41033,
+      "sha256": "53ef3eb00ce2727644d21c9751a73bee563d34bbc886af7af5b0d0d1b5ad0903"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-YW.json",
+      "bytes": 131043,
+      "sha256": "d6698b3402a06a240904d13689564c65d74ad8617a078245e6ebd7a1179e8e65"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-YY.json",
+      "bytes": 162955,
+      "sha256": "d3ddc1cf8baf9e57e36f7f41af33653e63e95b62609d189a64d7d387cd269107"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/guide-HX.json",
+      "bytes": 533926,
+      "sha256": "d247aa64a3d6159424e0820961d7f561911671da7f89a9774b288217e8eb446a"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/guide-SX.json",
+      "bytes": 345770,
+      "sha256": "c44337a8d4bcb6b443346fc1113b086c630461b62c0b4fb631e001b09b47318d"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/guide-WL.json",
+      "bytes": 425334,
+      "sha256": "f1e6657e08f637eb11a42a53a463605a4633f4ef9af8a34eb9a0ff61ce79eedb"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/guide-YY.json",
+      "bytes": 399770,
+      "sha256": "1ec8055fa386616daaf9c9a40e2111de33c2c7230ef55b31892f44565934e52a"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/textbook-HX.json",
+      "bytes": 80569,
+      "sha256": "2ccdcda2fafe6b6fa5a26e79e36e86b3744552e028ec4b1d794b8e84fde5a565"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/textbook-SW.json",
+      "bytes": 11382,
+      "sha256": "e5676ce003d8bcbc483e6fad6644f82aa138188d02a1575c27a73d6e6790c299"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/textbook-SX.json",
+      "bytes": 111966,
+      "sha256": "fd7cb3c228f36a1b38ffc790adc83c848abc20b5048a51663cae319140d70247"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/textbook-WL.json",
+      "bytes": 72995,
+      "sha256": "53d7dbc7461b7ca02bceb4d7e5ff2c61d21848c57decf2594e4c82d4546ed96b"
+    },
+    {
+      "path": "学业工作台/content/quiz/banks/textbook-b-SX.json",
+      "bytes": 958539,
+      "sha256": "7da978d1abc3ba4c5cdf9a310f8af6c02e3d0972b866842baf86715e92d4a204"
+    },
+    {
+      "path": "学业工作台/工具链/巧传成范/site/app.js",
+      "bytes": 724467,
+      "sha256": "e5620f298353f25d0a96e8a37720b4e925e5ac3086732c42c29911c02b4636aa"
+    },
+    {
+      "path": "学业工作台/应用/contracts/learning-evidence.json",
+      "bytes": 57150,
+      "sha256": "0e89a855e5fd1ea02214e36f88f51468ca350513ac5b677cb5b6fb4f6a2b17d9"
+    },
+    {
+      "path": "学业工作台/应用/data/resources.js",
+      "bytes": 76081,
+      "sha256": "075f313d92efd5d0f92c7f02cfdbc5d09fe7e9955d9b7eea0ffd975b3aac7f8e"
+    },
+    {
+      "path": "学业工作台/应用/desktop/build/web-runtime/src/app.js",
+      "bytes": 91868,
+      "sha256": "cfd333dd0d96c57ac18ca2737c67e57e786cd232abb8bfb621e3bb101b939edf"
+    },
+    {
+      "path": "学业工作台/应用/desktop/build/web-runtime/zones/toolbox/app.js",
+      "bytes": 724467,
+      "sha256": "e5620f298353f25d0a96e8a37720b4e925e5ac3086732c42c29911c02b4636aa"
+    },
+    {
+      "path": "学业工作台/应用/scripts/build-relations.mjs",
+      "bytes": 21230,
+      "sha256": "cf4a22aa10133afc66058d44b1b9047a62df22869681993fd6d9b943a0a571f3"
+    },
+    {
+      "path": "学业工作台/应用/src/app.js",
+      "bytes": 89750,
+      "sha256": "b5fd1be803416d91aade1805bf4ebbbc846695381c2921d299abb67eabf27976"
+    },
+    {
+      "path": "学业工作台/应用/src/modules/tool-bridge.js",
+      "bytes": 13668,
+      "sha256": "43f2efdca25e5df41052a5dea90c320e701cea4607f5f86174e661c15e04fa40"
+    },
+    {
+      "path": "学业工作台/应用/zones/lab/plugin.json",
+      "bytes": 42773,
+      "sha256": "c75bd100377188b88c1cdacf3a4f364850761f63125829252264a02015d36eef"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/interop-health/20261230-P200跨专题互通健康巡检.md",
+      "bytes": 3528,
+      "sha256": "236f2bdc0729dba3938cf07cb762f9c0516fd614e30100016773a20ff53804e0"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
+      "bytes": 12605,
+      "sha256": "738a2b530e317c1a8ba27b4524fb135522c4fadee0dc7e7f1b3d9079c65365bc"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p208-p201-adoption-tool/ADOPT-TOOL.md",
+      "bytes": 3807,
+      "sha256": "bc34ca032f48c0ab7f44adaf12e1acb52a28ba99d8c9b191430c68f0696487ce"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+      "bytes": 10762,
+      "sha256": "83236d7b762fc3f79b0fa10da0f06579e899f9207e0ddb8c6fb2926af4ad21f2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p210-acceptance-gate/live-acceptance.json",
+      "bytes": 6972,
+      "sha256": "68e2203a1a01c55fbeebc47e16e149b48b6a7371c798c49faf6fcd77affbcdbc"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/HANDOFF.md",
+      "bytes": 10444,
+      "sha256": "2d3be4868cd9a9a7c079da06bacd22a523c181fa7c8d25e312e072453d07b6ca"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/_模板-学习节运行卡v1.md",
+      "bytes": 3098,
+      "sha256": "8099a66c9dc1a3e30644466330dcc8f757718db2283317bd0171db4df71145dc"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs",
+      "bytes": 14639,
+      "sha256": "daad43085fd70b21b4356aab3797e37cb9a2677da50186273f426be52a4261ac"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "bytes": 14924,
+      "sha256": "fe17e7892a491f2fbd2e7ea401456b60cb87bbb6d9e372ffcad977eddb476e24"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "bytes": 13623,
+      "sha256": "d44edc567732d021dfaed43c68c615fe3a8381038a81b7f4123f1b0c94f12941"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "bytes": 9613,
+      "sha256": "a5fd7ec5bfec5a96e64381deb3354f12efbb8650a55146641536f9df236f37c6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "bytes": 12044,
+      "sha256": "678ed5f85fb61487ee2ace58735e625b24dc9e18d1d49e8f7a53299dfc4984cd"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "bytes": 9109,
+      "sha256": "39d33b32db03f92033939024b72d2f2897262f9620c6a704117f4e5ca72cdea9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "bytes": 8935,
+      "sha256": "90687b857fab61d53dba3c87519f2ea93d149572d4c995aa637c2f116603fecd"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/check-dispatch-pack.mjs",
+      "bytes": 13989,
+      "sha256": "974274856b5074ffc0fa3606b3264d86bf19328cb56ea70be2f4c407970d6e2f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-201/check-today-plan.mjs",
+      "bytes": 8039,
+      "sha256": "7956c583b1ec4ecb66a7767c294f1b2f86c1985bc90367b86495fd74a89ece41"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md",
+      "bytes": 3329,
+      "sha256": "8d06522977c486d702f5f3bd6f5e486ee25a0e28fdbebec5615b8d03cad0ecf6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-201/接口字段表.md",
+      "bytes": 1417,
+      "sha256": "b9f680994e1168a5df7f495227812c105099c11ca22624fbc432aff1e58c121c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+      "bytes": 18291,
+      "sha256": "78d65831673e1a21d6b5a5b315953a3df478e5d50165711194209066d7903fd6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+      "bytes": 88680,
+      "sha256": "a12edbd44d692feb36c17411d54129d51fa1929a9267314f53f03cb4ba386297"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/20261229-P208契约v0.1-更新回执.md",
+      "bytes": 1883,
+      "sha256": "c8387940352df9831cbc7963997022510d320eda816e629678fefac88daf4f77"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/check-stage-pack-v01.mjs",
+      "bytes": 3299,
+      "sha256": "de86ca785140daf4c90feba5a4a3b5e3d88a61a9fd8b684d02b0817c92deee54"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+      "bytes": 3721,
+      "sha256": "3000e3e71832e24e0acf5f7fbe39a8d12c053a992d3ab3fcb48644721b8e02cf"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+      "bytes": 6579,
+      "sha256": "fdd38317f0dbcf6a17a3ce1e4e9b84f1c009de84f595e0c80717b81984a11b9b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-208/接口字段表.md",
+      "bytes": 2043,
+      "sha256": "0fac175c8e63bb284805c1d869b4216cbc6493849c793f82cfa465c746ebdbf8"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "bytes": 457803,
+      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/回炉接口桥-v2.json",
+      "bytes": 207626,
+      "sha256": "9b32c6198e97940d271de98225ff6eebfc855d732d1d4c9272b1a0bff4b3114a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/接口契约-v2.json",
+      "bytes": 47599,
+      "sha256": "5a4817885552e07c731e1f70ddb86ae87bfd957f1fba3426d194ed91d2bcec1d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/提案-其他项目-v2.json",
+      "bytes": 26901,
+      "sha256": "69181eb6ee2e75adaeda8ecfc271687da8a28111b5abb47559d6addc999256a4"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "bytes": 776040,
+      "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/证据接口桥-v2.json",
+      "bytes": 158464,
+      "sha256": "2342d1a5de20a4feae1ccf59b12ef1aaf4b3e8a13220269ab26db24898a72afe"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json",
+      "bytes": 126919,
+      "sha256": "9de24ef469d2fdc73cf91ba82dacb22b522c5aa9e473c25d7db1a282b3757a4c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json",
+      "bytes": 8073,
+      "sha256": "6362befcb21f669b2d995a5f999b8bf65c9b77aad8532266ef001f32d22291c9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/工具实验桥-v3.json",
+      "bytes": 46001,
+      "sha256": "10e070a8f7d76380298d9ac06db94a7ad15e019cac876255f09a2f9b2bc9fe47"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/接口契约-v3.json",
+      "bytes": 4985,
+      "sha256": "41926db034d870b96f407a6b1e556c892af98edc5647f635c9f0241b5c6b14e6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/提案-其他项目-v3.json",
+      "bytes": 28332,
+      "sha256": "5e29575d5cd611ec07ad0902b96031a6033754c44e0b1c70a2143836a541f1a5"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json",
+      "bytes": 32553,
+      "sha256": "88e65073b0d1a75c9723fca4d8edb84958a617a4b635f7347c17788477c2f39e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json",
+      "bytes": 7662,
+      "sha256": "8ef9875cbce9c7643b4917231808c0bfdeca903e9426b71955a8a6051da9fbf9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/channels/_通道输出规范-v4.md",
+      "bytes": 3965,
+      "sha256": "4b0b2ad09fefed5e32899ef53f099fdeb384e80c428bc80966ab30f2691b767f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/channels/content-resource/channel.json",
+      "bytes": 626320,
+      "sha256": "a2d8c6c46ac69adfb55cd50377543ae7c09fedb4d7a7cf822b75622059def6a1"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/channels/proposal-adoption/channel.json",
+      "bytes": 138542,
+      "sha256": "b977712e78a2193cd97a115ead44dc6318be15fc20b2a40f47e9a12768bf0881"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/_采用草案规范-v4.md",
+      "bytes": 3736,
+      "sha256": "64da41e434e9a00b02670db06b032f2e50f7678c1e52dc02baee6213489ca7f7"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/draft.json",
+      "bytes": 19383,
+      "sha256": "75858769268de07b8cd8e807ee455625f91ef86e8818c10a8bb3d103a999fa20"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/draft.json",
+      "bytes": 17041,
+      "sha256": "bafabb6f0a11babad9785d03f06d29fcb405b0da04b9bff350741f6f51db970b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/draft.json",
+      "bytes": 33919,
+      "sha256": "19b7afbfa2f9aa65859f6b5296a92f623fbeadffa4231b51a69daf4b579a942c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/draft.json",
+      "bytes": 33883,
+      "sha256": "619170d715b101378fc46b746f601b49c8716a6fb549d32317e8a7c9251e3cd8"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/draft.json",
+      "bytes": 17240,
+      "sha256": "01859a7fad44f938f765fe2c069de9271fe9a64c8f5bc6a276ad2efbb0d1ed2d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/口径-互通扩展-v4.md",
+      "bytes": 11543,
+      "sha256": "079e859da3b47bdaafad6adba226076e6f9aac25ab1b4e3ec6b2f7efad0a039f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md",
+      "bytes": 10871,
+      "sha256": "f0aa0ccc2a8e836124ad92ab6c93c6cc14e44b753d9411ad80c10ba35b3c965e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-300/20270101-接力第十六棒-0020数形公式深链参数候选与入包.md",
+      "bytes": 15229,
+      "sha256": "85777a0535513aa1a81547bc24a713dd425dd1ef415d701516bb7a7f90695681"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md",
+      "bytes": 24784,
+      "sha256": "9fe4830e6473d569a94c143a6b16ef7e2cc4022689d6b3782d1617753bc03ea4"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md",
+      "bytes": 32586,
+      "sha256": "e0c0673c94ef1f868a890e7534ff4baf0bb83011c1f59aeaefd2b57d4900e4ff"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-302/推荐规则-v3.md",
+      "bytes": 36044,
+      "sha256": "d969f32e41776fdd94f86d4da99bfe08212140116d870de69e9cc782092f228e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-000.json",
+      "bytes": 67947,
+      "sha256": "0b4d714ff46ba78389dfec8effba9d8a93d0e475294c0d65c27554e23d6d0d7e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-100.json",
+      "bytes": 17109,
+      "sha256": "43a2a1ab65073c1f0cfe91c4a4fdaf01ef84ce1fa52ab32a00c2eff85a84c941"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-101.json",
+      "bytes": 2306,
+      "sha256": "90e2a94b8b87761404caa50e126214a015497065b1581c4be39e00450aa313f8"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-102.json",
+      "bytes": 1920,
+      "sha256": "4a618431cfd55a93c1650b18a82b0212118005452404456478e2befe4490e3d8"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-103.json",
+      "bytes": 2175,
+      "sha256": "42a6d646d4a8078c3379adda5352bc1bacff479c72bc5db2f9432fd214c71504"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-104.json",
+      "bytes": 1587,
+      "sha256": "1228bb576e3557e875c944df7ddacf09960f809570d51b649442224e5f659555"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-200.json",
+      "bytes": 44577,
+      "sha256": "2189eceb03d5a6af4d50e87a76ab25d5da545601395becde29cc21532b29c1db"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-201.json",
+      "bytes": 2477,
+      "sha256": "05176d9b71b75c878182133e3fba22fa30934db6df59883c9b3958576ff9808d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-202.json",
+      "bytes": 1296,
+      "sha256": "35d4d916668f29daea23e3d8e877d940bee8d26efb736619850ae643a6791c21"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-203.json",
+      "bytes": 7531,
+      "sha256": "d410015f651c3602efd1741f3e6a4a6d236404dff4be3e542a2553f4e92efd50"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+      "bytes": 10200,
+      "sha256": "9cdc363459686b2b6baad50f6fa0182a85ecae81448d73af8de33e0517a99c80"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-205.json",
+      "bytes": 13749,
+      "sha256": "6c44667d9c7d07bdb42c7bb32881492c4c43e6ab605e2731f139c3f0038ecac4"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-206.json",
+      "bytes": 3915,
+      "sha256": "b1c665a532e4e07d7a807a68f1a9921e890a2e01c4074dad1748b1f5ded4a777"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-207.json",
+      "bytes": 1034,
+      "sha256": "6e1354116881e9813cd083bc1bc4b8fe90c653461b6c994e2ddac4580814601a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-208.json",
+      "bytes": 1713,
+      "sha256": "b0da4a4033651f79bf05512dc2f92b52574e869fabd38498d00ec0035924f69d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-209.json",
+      "bytes": 98002,
+      "sha256": "493c3ca3e1311741a0f5b3142087eec5ee3375dfb2c0563bcbab3aab417a8c2c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-210.json",
+      "bytes": 16283,
+      "sha256": "8b49c83f1a52679b38ea3331a241436cbc500a54d6c27fc15868f90409b9fe72"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-211.json",
+      "bytes": 1486,
+      "sha256": "2873c914b0478ebcd922afabc5067d719008b7df46dbb1fecd8c87871ec77d4b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-212.json",
+      "bytes": 1597,
+      "sha256": "8c98b05228fd0ae9399749df0a20a6e515fb023fe599633d03581f84fa79db33"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-213.json",
+      "bytes": 1425,
+      "sha256": "366703ee6b3d6f9619168667e0edc5101e4b95f34e3ec4244ba577eb56871bb0"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-214.json",
+      "bytes": 1609,
+      "sha256": "2cb4fb8ecc05ec1f33c6aa696c6a916e30f9894dc4919b4dc8be981a1ed37f64"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-215.json",
+      "bytes": 1602,
+      "sha256": "e1ed46ff8e35f05adc9f4c3727409380528046bf49da6b91e2195e17982b9647"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-216.json",
+      "bytes": 1602,
+      "sha256": "3fdf67ad10ffa829ae7a65ef463c846a7644d7c4ce3d1d553368d56ebb2f0524"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-300.json",
+      "bytes": 5784,
+      "sha256": "696765410fb6b8f48f1086459da34166b22a5a040effaf8d2f62b301104d2c9a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-301.json",
+      "bytes": 1993,
+      "sha256": "c89b3360740bd7b76383e2ddfe263db1591afb1fe50ba60c6b99c19175f34d6f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-302.json",
+      "bytes": 1825,
+      "sha256": "b7e4461ae16b6b92bcbf1e65bb5f158e3cfeb476f80a8c713380a67790b64ac9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-303.json",
+      "bytes": 1828,
+      "sha256": "a5ead638e4722c895fdd8593302e4b655214986ecfcc4fbfc9c9975891903b87"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-304.json",
+      "bytes": 1429,
+      "sha256": "c2cdf2e698c6986810f37654b27e53741cb41b7a92a6eb42e85a2bf91b00f75e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-310.json",
+      "bytes": 1901,
+      "sha256": "dcb1186f301b042d26d470689f409b550ae46af47bfca96968ada61a89519509"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-311.json",
+      "bytes": 1902,
+      "sha256": "2adee9590e3234eac651b8c5307d561cfed53e52f5be26deac2182af9784d3f0"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-312.json",
+      "bytes": 1786,
+      "sha256": "a43a9a66249e983fac4444a7021273701e035aaab77f06dab28929d2135f1a88"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-313.json",
+      "bytes": 1542,
+      "sha256": "1ae27fe6cd930622bfa3bbe2375f855b404df912871620abc7e1c12cb9475434"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-314.json",
+      "bytes": 1563,
+      "sha256": "ff4d6aad7d296e30b331ec73f0e9555a379e3a843746d2948bfa7bda04a696e4"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-315.json",
+      "bytes": 1644,
+      "sha256": "f131e3d4ff44201063464d06a1bee8d19a244cd15266e54b8f4e5eeea50ee581"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-316.json",
+      "bytes": 36290,
+      "sha256": "5f60370168f5f9402c9d3dbe9f09e0862b9112dd56afcb50e1c9ca3ed1e5289f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-317.json",
+      "bytes": 1532,
+      "sha256": "e26a301ddef6613158618d90302465154fc0d0cc976308a4d8f544cff5973190"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-400.json",
+      "bytes": 4828,
+      "sha256": "0c1336ba30e9f9f45a0e5e8c359e7bfeedfc748959b6c86d15bd7dbd99a98a3c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-401.json",
+      "bytes": 1340,
+      "sha256": "6b4e686ecf1678d52682d2cc9f99dc9f9e38d30d50b4f20290a5e27c65db923f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-402.json",
+      "bytes": 1381,
+      "sha256": "75c8a2d4a46acf47c9ba3a5774d6fcce2c9d90df5c0973288b0c9ba8e33071d3"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-403.json",
+      "bytes": 3354,
+      "sha256": "6e8978c6739784cde25f0d8aa7e041aa6bf1df4481cacc1e01d156da86e90c18"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-404.json",
+      "bytes": 2262,
+      "sha256": "e46e1d405c9008ea8979861ba63922bb546d7363de7dc343f10adf64484f4083"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-405.json",
+      "bytes": 1007,
+      "sha256": "f8d3a7b5055d486f8f4a519af81438e388df5361eaa8bcb74bbba6df81552eca"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-406.json",
+      "bytes": 2672,
+      "sha256": "cbfa426245ee1e79094a1ffff09d0c5b1c1932a88a852fc6ecd382279d5a9671"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-407.json",
+      "bytes": 1676,
+      "sha256": "2d4dfa4499c0debc082e41595c3f7106179c0596e5fb401708dda48b59fcaa3a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-500.json",
+      "bytes": 2269,
+      "sha256": "8c561305cf64997265c6f53459c7ae8a63268ba468b3e9361d41e990277d3abe"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-501.json",
+      "bytes": 2215,
+      "sha256": "e4d076e6f292efe62cb5e68d58d4a4a5219d2e76ffaa396ed802864c606cd6be"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-502.json",
+      "bytes": 3699,
+      "sha256": "c738adb1393760cfd635b914cb4cfa46f67d1901e59a76bb0757271f479174b2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-503.json",
+      "bytes": 1411,
+      "sha256": "e2693aa06ded8de67fdbce7dffe2d2e8bd3b2f8281b057a7da26edd2ea42879a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-504.json",
+      "bytes": 1149,
+      "sha256": "47464cef5a4b247901683e8459d154fba7d2a23e7989e8330da33da201ac94f6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-505.json",
+      "bytes": 1212,
+      "sha256": "d67a9dd13b722913373ae8601b1e28c309d92803bd6e03259732ded90c082d0d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/项目总表.json",
+      "bytes": 195275,
+      "sha256": "2f1869ebb7e172fb181a904eea0fec690d2a9ffd8ee0986c911df70a6c1048b3"
+    },
+    {
+      "path": "学业工作台/网页版/tools/app.js",
+      "bytes": 724467,
+      "sha256": "e5620f298353f25d0a96e8a37720b4e925e5ac3086732c42c29911c02b4636aa"
+    },
+    {
+      "path": "学业工作台/网页版/workbench/src/app.js",
+      "bytes": 91868,
+      "sha256": "cfd333dd0d96c57ac18ca2737c67e57e786cd232abb8bfb621e3bb101b939edf"
+    },
+    {
+      "path": "学业工作台/网页版/workbench/zones/toolbox/app.js",
+      "bytes": 724467,
+      "sha256": "e5620f298353f25d0a96e8a37720b4e925e5ac3086732c42c29911c02b4636aa"
+    }
+  ]
+}

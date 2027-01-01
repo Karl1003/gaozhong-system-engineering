@@ -1,0 +1,194 @@
+{
+  "schema": "p209/interop-v4/adoption-draft-v1",
+  "version": "1.0.0",
+  "draftId": "p401-question-knowledge",
+  "title": "P-401 题→考点（knowledge 层 / P206-EXAM 记录）正式外键：新增独立只读映射表 + question-map 顶层指针",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "status": "adoption-draft",
+  "fromProposals": [
+    "P-D-02",
+    "P-D-01",
+    "P-D-03",
+    "PR-P401-01",
+    "P-P401-EV-04"
+  ],
+  "target": {
+    "project": "P-401",
+    "name": "题关系/知识图 owner：题→考点外键契约与只读映射文件",
+    "files": [
+      "学业工作台/content/learning/question-knowledge-map.v1.json",
+      "学业工作台/content/learning/question-map.json",
+      "学业工作台/应用/scripts/build-relations.mjs"
+    ],
+    "ownerNote": "只提案不代改：P-401 未开窗（2027-01-01 状态待启动 init），本草案不写任何目标文件；映射值一律由 P-401 裁定后填写，P-209 不伪造任何题→考点边。"
+  },
+  "newFiles": [
+    "学业工作台/content/learning/question-knowledge-map.v1.json"
+  ],
+  "currentState": {
+    "summary": "题关系 live 只到 secId/typeId/level，题→考点（knowledge 层回忆单元 / P206-EXAM-* 考法记录 / <SUBJ>-GN-* 知识卡）外键为 0；question-map.json 的 entries[].knowledge 是考点名字符串而非外键；P-200 隔离包 163 条候选无任何 knowledge/exam 字段且一律 candidate-not-official。",
+    "facts": {
+      "questionMapFile": "学业工作台/content/learning/question-map.json（602048 字节，schema=learning/question-map/v1，顶层键 schema/note/counts/entries/unmapped）",
+      "questionMapCounts": "entries=815、unmapped=76；其中 GK2026-* 仅 3 条且全部 status=active：GK2026-SX-06=/entries/386（SX-4-2/SX-4-2-T2/C）、GK2026-SX-13=/entries/631（SX-5-4/SX-5-4-T2/C）、GK2026-SX-19=/entries/291（SX-3-2/SX-3-2-T1/C）；GK unmapped=72，reason 全为「knowledge 未命中别名表」；其余 89 题 absent（YW22+YY67 无节定义，见 v2 索引 summary.relation.absent=89）",
+      "entryKnowledgeIsString": "GK2026-SX-06 /entries/386.knowledge=\"函数最值与恒成立（含参指数型分式函数）\"（字符串考点名）；全部 815 个 entry 均无 knowledgeLinks/examIds/knowledgeCardIds/questionKnowledgeRef 字段，顶层也无 knowledge/exam/link/ref 键",
+      "admissionCrossCheck": "学业工作台/content/learning/admission-status.json#/statuses/GK2026-SX-06.status=active，与 question-map 互证（statusUpdatedAt=2026-12-25）",
+      "v1DirectLinks": "回执/P-209/互通/v1/data/数据互通索引.json#/summary.directQuestionKnowledgeLinks=0、pendingP401=true；v1 学习吸收层.json#judgmentRecallUnits 共 1234 单元（type30/knowledge825/composite51/question164/model164），knowledge 层 825 个 id=P206-EXAM-* 且带 knowledgeCardId（如 P206-EXAM-0267→SX-GN-030），全部单元无 questionId/questionIds 类字段，带题号外键的 knowledge 单元=0",
+      "v2Index": "回执/P-209/互通/v2/data/互通扩展索引-v2.json#/summary.relation：active=3、unmapped=72、absent=89、candidateNotOfficial=163、candidateOnly=160、blockedOnP401=161、evidenceReadyForObjective=1；byQuestionId 164 题的 recallUnitIds.knowledge 非空数=0/164",
+      "candidatePack": "回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json：顶层为 163 个 qid 键，每条仅 {questionId,subject,secId,typeId,level,unitId} 六字段，无 knowledge/exam/recordId/status 字段；candidate-not-official 标记由 v2 索引/考法桥赋予，P-401 尚未裁定，不得当正式外键",
+      "generatorWipeRisk": "学业工作台/应用/scripts/build-relations.mjs#questionMapOut（L331-L348）固定输出 schema/note/counts/entries/unmapped 五键；L136 addEntry 对 entry 做白名单清洗（id/source/subject/secId/typeId/level/reason+knowledge+准入字段）。手改 question-map.json 顶层或 entry 会在重跑生成器时被覆盖，指针必须由生成器同步输出"
+    }
+  },
+  "fields": [
+    {
+      "field": "questionKnowledgeRef（新增顶层指针对象）",
+      "location": "学业工作台/content/learning/question-map.json#/questionKnowledgeRef（现不存在；顶层现有键 schema/note/counts/entries/unmapped）",
+      "current": "无该字段；question-map.json 为 build-relations.mjs 确定性生成文件（schema=learning/question-map/v1）",
+      "proposed": "新增只读指针：{mapPath:\"学业工作台/content/learning/question-knowledge-map.v1.json\", schema:\"learning/question-knowledge-map/v1\", status:\"pending-official\", owner:\"P-401\"}；指针只指向独立映射文件，不内联映射正文，避免 question-map 与映射双写",
+      "why": "让所有消费方从 P-401 现盘主文件一眼发现题→考点外键表的位置与准入状态，替代 v1/v2 里 pending-official 的旁路口径；解密「题→knowledge 回忆单元 0 外键」缺口的发现层",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "question-knowledge-map.v1.json（新增独立映射文件：byQuestionId / byKnowledgeCardId / summary / placeholderExample）",
+      "location": "学业工作台/content/learning/question-knowledge-map.v1.json（新增文件，现盘不存在；与 question-map.json 同目录）",
+      "current": "不存在；题→考点正式外键为 0，v1 knowledge 层 825 单元无题号键，v2 byQuestionId[*].recallUnitIds.knowledge 全为空数组",
+      "proposed": "schema=learning/question-knowledge-map/v1；byQuestionId:{qid:{knowledgeCardIds:string[], knowledgeRecordIds:string[], source:\"P-401|P-206|v1\", confidence:\"high|medium|low\", promotionStatus:\"official\", evidenceRef:string}}；byKnowledgeCardId:{<SUBJ>-GN-NNN:{questionIds:string[], knowledgeRecordIds:string[], evidenceRef:string}} 反向索引；summary 计数；status=pending-official 时空表且 placeholderExample 必须为 null/空数组并标 pending=true。每条非空边必须带可定位 evidenceRef（question-map/admission-status/P-401 裁定/P-206 记录），候选包不得作为唯一证据",
+      "why": "把 P-D-02 要求的「题→考点/recordId 正式外键契约」落到可校验的数据形状；P-401 只填值，P-209 不制造映射；双向索引支持按题查考点与按考点反查题",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "entries[].knowledge（保持字符串考点名，不升级为外键；外键统一走新文件）",
+      "location": "学业工作台/content/learning/question-map.json#/entries/386/knowledge（SX-06 示例；815 条 entry 同名字段）",
+      "current": "字符串，如 SX-06=\"函数最值与恒成立（含参指数型分式函数）\"，是别名命中的考点名称，不是 <SUBJ>-GN-* 或 P206-EXAM-* 外键",
+      "proposed": "本草案不改变该字段类型与含义；名称到 id 的解析仍由 P-401/P-206 正式映射承担，禁止把字符串直接当 knowledgeCardId 消费，避免名称歧义造成假外键",
+      "why": "防止两套口径并存：旧字符串字段继续服务别名匹配与展示，新外键文件承担 join；判据只写一处（id 关系只在 question-knowledge-map.v1.json）",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "build-relations.mjs#questionMapOut（生成器同步输出指针，防止重生成覆盖）",
+      "location": "学业工作台/应用/scripts/build-relations.mjs#L331-L348（questionMapOut 对象字面量；L136 entry 白名单）",
+      "current": "questionMapOut 仅输出 schema/note/counts/entries/unmapped；生成器不读取也不输出 questionKnowledgeRef",
+      "proposed": "在 questionMapOut 中增加 questionKnowledgeRef 键，值从同目录 question-knowledge-map.v1.json 只读读取（文件缺失时输出 status=\"pending-official\" 且 mapPath 仍指向约定路径），不得把映射边内联进 entries；entry 白名单无需为外键扩字段（外键在独立文件）",
+      "why": "question-map.json 头部注明「勿手改」，不同步生成器则采纳后第一次重跑即丢失指针，形成静默回退",
+      "compat": "backward-compatible"
+    }
+  ],
+  "ops": [
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/question-knowledge-map.v1.json",
+      "value": {
+        "schema": "learning/question-knowledge-map/v1",
+        "version": "1.0.0",
+        "status": "pending-official",
+        "owner": "P-401",
+        "updatedAt": null,
+        "sourcePolicy": {
+          "officialOnly": true,
+          "candidatePack": "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json",
+          "candidateMarker": "candidate-not-official",
+          "promotionRequires": [
+            "question-map.json#/entries[id=qid].status=active 或 admission-status.json#/statuses[qid].status=active",
+            "每条边 evidenceRef 非空且指向可复核的正式来源（question-map/admission-status/P-401 裁定单/P-206 正式记录）",
+            "P-401 owner 裁定；P-200 候选包 163 条在裁定前不得作为正式边"
+          ],
+          "evidenceRefFormat": "repo-relative-path#JSON-pointer 或 repo-relative-path#Lnnn-Lmmm；evidenceRef 指向的文件必须现盘存在",
+          "idNamespaces": {
+            "questionId": "GK2026-<SUBJ>-<NN>",
+            "knowledgeCardId": "<SUBJ>-GN-<NNN>（与 v1 knowledgeCards / P-206 记录 cardId 一致）",
+            "knowledgeRecordId": "P206-EXAM-<NNNN>（与 v1 学习吸收层 knowledge 单元 id、v2 考法桥 p206.entries.recordId 一致）"
+          }
+        },
+        "byQuestionId": {},
+        "byKnowledgeCardId": {},
+        "summary": {
+          "questionCount": 0,
+          "knowledgeCardCount": 0,
+          "edgeCount": 0,
+          "officialEdgeCount": 0,
+          "scopeQuestionCount": 164,
+          "scopeSource": "回执/P-209/互通/v2/data/互通扩展索引-v2.json#/summary.questions=164",
+          "note": "空表占位：由 P-401 在正式裁定后填值；P-209 不伪造任何题→考点映射。pending-official 状态下 byQuestionId/byKnowledgeCardId 必须为空对象。"
+        },
+        "placeholderExample": {
+          "pending": true,
+          "questionId": null,
+          "knowledgeCardIds": [],
+          "knowledgeRecordIds": [],
+          "source": null,
+          "confidence": null,
+          "promotionStatus": null,
+          "evidenceRef": null
+        }
+      },
+      "why": "新增独立只读映射文件承载外键；空表+null/[]占位，P-401 填值前不产生任何映射事实"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/content/learning/question-map.json#/questionKnowledgeRef",
+      "value": {
+        "mapPath": "学业工作台/content/learning/question-knowledge-map.v1.json",
+        "schema": "learning/question-knowledge-map/v1",
+        "status": "pending-official",
+        "owner": "P-401",
+        "note": "顶层只读指针；映射正文在独立文件。本字段为增量字段，旧消费方不读取不受影响；重跑 build-relations.mjs 前须先同步生成器（见草案 generator op）。"
+      },
+      "why": "在 P-401 现盘主文件暴露外键表位置，替代消费方各自旁路 join v1/v2"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/应用/scripts/build-relations.mjs#L331-L348",
+      "value": "在 questionMapOut 对象字面量中（entries, 与 unmapped 之间或之后）增加：\nquestionKnowledgeRef: (() => { const p = path.join(LEARNING, 'question-knowledge-map.v1.json'); if (!fs.existsSync(p)) return { mapPath: 'content/learning/question-knowledge-map.v1.json', schema: 'learning/question-knowledge-map/v1', status: 'pending-official' }; const m = JSON.parse(fs.readFileSync(p, 'utf8')); return { mapPath: 'content/learning/question-knowledge-map.v1.json', schema: m.schema, status: m.status }; })(),\n并在文件头部注释「输出」清单补一行 question-map 顶层 questionKnowledgeRef 指针；不得把映射边写入 entries（entry 白名单 L136 不变）。",
+      "why": "保证确定性重生成不丢失指针；指针状态随映射文件 status 只读派生，不制造第二份状态"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/summary/directQuestionKnowledgeLinks",
+      "value": 0,
+      "why": "前置缺口钉住：v1 题→knowledge 直链为 0 且 pendingP401=true；若该值在未采纳本草案时变化，check.mjs 输出基线漂移提示（不判 DRIFT，因 v1 为只读冻结源）"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/content/learning/question-map.json#/entries",
+      "value": "现盘基线：entries=815/unmapped=76；GK2026-* active=3（/entries/386、/entries/631、/entries/291），GK unmapped=72；候选包 163 条一律 candidate-not-official 且无 knowledge 字段",
+      "why": "钉住草案前置事实；P-401 后续正常裁定会改变这些计数，check.mjs 只在「既有字段结构被破坏」时判 FAIL，不把合法计数变化当漂移"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "description": "映射文件存在且 schema/顶层结构合法；pending-official 时空表与占位纪律成立（无伪造行）",
+      "how": "check.mjs 读 content/learning/question-knowledge-map.v1.json：存在、JSON 可解析、schema=learning/question-knowledge-map/v1、byQuestionId/byKnowledgeCardId/summary 为对象、status ∈ pending-official|partial-official|official；status=pending-official 时两个 map 必须为空对象且 placeholderExample.pending=true、questionId=null、两个 id 数组为 []"
+    },
+    {
+      "id": "A2",
+      "description": "每条非空映射边可回溯且候选不得冒充正式：evidenceRef 非空且指向现盘存在的正式来源，source/confidence/promotionStatus 合法，evidenceRef 不得仅指向 163 条候选包",
+      "how": "check.mjs 遍历 byQuestionId：任一 knowledgeCardIds/knowledgeRecordIds 非空时，evidenceRef 为非空字符串且 # 前文件存在；source ∈ P-401|P-206|v1、confidence ∈ high|medium|low、promotionStatus=official；evidenceRef 含 candidate-question-relations-163、且剥离该候选文件名后不含 question-map.json/admission-status.json/P-401 裁定单等正式来源时判 FAIL；id 格式按 <SUBJ>-GN-NNN 与 P206-EXAM-NNNN 校验"
+    },
+    {
+      "id": "A3",
+      "description": "双向索引一致且 summary 计数与表体一致",
+      "how": "check.mjs 对每条 qid→knowledgeCardId 边核对 byKnowledgeCardId[cardId].questionIds 含该 qid，反向逐条核对；summary.questionCount/knowledgeCardCount/edgeCount/officialEdgeCount 与实际计数相等；空表时四个计数为 0"
+    },
+    {
+      "id": "A4",
+      "description": "question-map.json 顶层指针就位且生成器同步，避免重跑覆盖；指针 mapPath/schema/status 与映射文件一致",
+      "how": "check.mjs 核 question-map.json#/questionKnowledgeRef 为对象且 mapPath 指向约定文件、schema 正确；build-relations.mjs 文本含 questionKnowledgeRef 输出；若仅手改 JSON 而生成器未同步判 FAIL（PARTIAL）；映射文件缺失时指针不得指向不存在文件"
+    },
+    {
+      "id": "A5",
+      "description": "采纳为纯增量：question-map.json 既有五顶层键、entries/unmapped 数组与 entry 核心键不被破坏，counts 内部自洽",
+      "how": "check.mjs 在检测到采纳信号（指针或新文件存在）后复核：schema/note/counts/entries/unmapped 五键仍在，entries/unmapped 为数组，每条 entry 含 id/secId/typeId，counts.mapped===entries.length、counts.unmapped===unmapped.length；无采纳信号时本项 PENDING 并在 BASELINE 打印 815/76/3 基线"
+    }
+  ],
+  "risk": "P-401 未开窗且 160 条候选存在 secId/typeId 悬空（150 个 secId、2 个 typeId 不可解析，见 v2 P-D-01），若越过正式裁定直接把候选填进映射文件会制造悬空外键；question-map.json 为生成文件，只改 JSON 会被重生成覆盖；knowledge 名称字符串与 id 两套口径可能被误 join。",
+  "rollback": "本草案只新增 v4/drafts/p401-question-knowledge/ 三个文件，未改任何目标文件；采纳后回滚=删除新增的 question-knowledge-map.v1.json、移除 question-map.json#/questionKnowledgeRef 与 build-relations.mjs 中对应输出片段，重跑 build-relations.mjs 即回到现状；v1/v2/v3 与 P-209 正式源不受影响。",
+  "nonGoals": [
+    "不代 P-401 裁定 160 条 candidate-only 候选，不把候选包写入正式映射",
+    "不伪造任何具体题→考点/考法记录映射值（空表+null/[]占位）",
+    "不重建 P-206 考法结构化、不修改 825 条 P206-EXAM 记录与 v1 学习吸收层",
+    "不做 P-203 证据/掌握判定（R3 自评不计掌握语义不在本草案扩展）",
+    "不修改 question-map.json 的 entries[].knowledge 字符串字段类型",
+    "不部署、不打包、不 git 提交"
+  ]
+}

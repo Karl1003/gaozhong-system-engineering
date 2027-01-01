@@ -1,0 +1,49 @@
+{
+  "fixtureOnly": true,
+  "note": "样例请求（非正式数据，不得进入任何正式写入路径）",
+  "requests": [
+    {
+      "kind": "question",
+      "id": "GK2026-SX-06",
+      "expect": {
+        "resolvedVia": "questionId",
+        "hasUnit": true,
+        "liveState": "active"
+      }
+    },
+    {
+      "kind": "question",
+      "id": "GK2026-SX-01",
+      "expect": {
+        "resolvedVia": "questionId",
+        "hasUnit": false,
+        "liveState": "unmapped"
+      }
+    },
+    {
+      "kind": "unit",
+      "id": "SX-4-4",
+      "expect": {
+        "resolvedVia": "unitId",
+        "hasDeepLinks": true,
+        "hasSixCard": true
+      }
+    },
+    {
+      "kind": "knowledge",
+      "id": "P206-EXAM-0267",
+      "expect": {
+        "resolvedVia": "alias:p206RecordId",
+        "knowledgeId": "SX-GN-030"
+      }
+    },
+    {
+      "kind": "model",
+      "id": "MD-SX-01",
+      "expect": {
+        "resolvedVia": "modelId",
+        "familyId": "FAM-SX-STAT"
+      }
+    }
+  ]
+}

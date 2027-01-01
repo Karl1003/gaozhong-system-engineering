@@ -1,0 +1,107 @@
+{
+  "sampleOf": "采用草案索引-v4.json",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "summary": {
+    "total": 5,
+    "byState": {
+      "PENDING": 5
+    },
+    "targets": [
+      "P-401",
+      "P-201",
+      "P-208",
+      "P-210",
+      "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）"
+    ]
+  },
+  "drafts": [
+    {
+      "draftId": "p401-question-knowledge",
+      "target": "P-401",
+      "fromProposals": [
+        "P-D-02",
+        "P-D-01",
+        "P-D-03",
+        "PR-P401-01",
+        "P-P401-EV-04"
+      ],
+      "check": {
+        "state": "PENDING",
+        "passed": 0,
+        "total": 5,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p401-question-knowledge PENDING 0/5 checks"
+      }
+    },
+    {
+      "draftId": "p201-todayplan-questionids",
+      "target": "P-201",
+      "fromProposals": [
+        "P-P201-01-OPTIONAL-QUESTIONIDS",
+        "PR-P201-01"
+      ],
+      "check": {
+        "state": "PENDING",
+        "passed": 0,
+        "total": 5,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p201-todayplan-questionids PENDING 0/5 checks"
+      }
+    },
+    {
+      "draftId": "p208-stage-question-pointer",
+      "target": "P-208",
+      "fromProposals": [
+        "P-208-V3-01",
+        "P-208-V3-02",
+        "P-C3-06"
+      ],
+      "check": {
+        "state": "PENDING",
+        "passed": 7,
+        "total": 14,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p208-stage-question-pointer PENDING 7/14 checks"
+      }
+    },
+    {
+      "draftId": "p210-six-card-hooks",
+      "target": "P-210",
+      "fromProposals": [
+        "P-C3-01",
+        "P-209-V3-C1-P03",
+        "P-C3-04",
+        "P-210-V3-01"
+      ],
+      "check": {
+        "state": "PENDING",
+        "passed": 7,
+        "total": 17,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p210-six-card-hooks PENDING 7/17 checks"
+      }
+    },
+    {
+      "draftId": "p300-param-direct",
+      "target": "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）",
+      "fromProposals": [
+        "p300-c4-p1",
+        "p300-c4-p2",
+        "p300-c4-p3",
+        "P-209-V3-C1-P04"
+      ],
+      "check": {
+        "state": "PENDING",
+        "passed": 7,
+        "total": 22,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p300-param-direct PENDING 7/22 checks"
+      }
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema": "p209/interop-v4/build-report",
+  "version": "4.0.0",
+  "packageId": "p209-interop-v4",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "at": "2027-01-01T11:00:00+08:00",
+  "outputs": 6,
+  "files": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json",
+      "bytes": 3402689,
+      "sha256": "4a7be9911dc5173ebce9948e320b1ae2f523477d0951b57e3c9c01d13dbbb509"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/采用草案索引-v4.json",
+      "bytes": 13935,
+      "sha256": "6269c70c0252745288b9963a7d628e907993024eacf944a1320c4cf43519f32a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/提案采纳账-v4.json",
+      "bytes": 117286,
+      "sha256": "af880c6e3956c0f12674e2fa67f37f0ef63a62b2197a45d3097dae47e44d18e3"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/提案-其他项目-v4.json",
+      "bytes": 9140,
+      "sha256": "0865c3ab19bde0aed253c8b6cfcd735cdc315788878b50b4dadeeb5a56f1ee90"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/接口契约-v4.json",
+      "bytes": 4710,
+      "sha256": "078e1d352d3c168bd1d4d0a362a0375fcbbd276c5bc75f96e6d9a25a4cc33c17"
+    }
+  ],
+  "problems": [],
+  "inputs": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/互通扩展索引-v2.json",
+      "bytes": 457803,
+      "sha256": "2e25b1f5245495cafbeacf72c0ae8359b96d4861983c01fa8b4de3d6155310e2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/回炉接口桥-v2.json",
+      "bytes": 207626,
+      "sha256": "9b32c6198e97940d271de98225ff6eebfc855d732d1d4c9272b1a0bff4b3114a"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/证据接口桥-v2.json",
+      "bytes": 158464,
+      "sha256": "2342d1a5de20a4feae1ccf59b12ef1aaf4b3e8a13220269ab26db24898a72afe"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/data/考法接口桥-v2.json",
+      "bytes": 776040,
+      "sha256": "6e8e77c5a21d390cadaa655716e1434f785cd83b87aeb2ec75a0d3a2090dfa3e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/互通扩展索引-v3.json",
+      "bytes": 126919,
+      "sha256": "9de24ef469d2fdc73cf91ba82dacb22b522c5aa9e473c25d7db1a282b3757a4c"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/深链接口桥-v3.json",
+      "bytes": 32553,
+      "sha256": "88e65073b0d1a75c9723fca4d8edb84958a617a4b635f7347c17788477c2f39e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/阶段包接口桥-v3.json",
+      "bytes": 7662,
+      "sha256": "8ef9875cbce9c7643b4917231808c0bfdeca903e9426b71955a8a6051da9fbf9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/六科运行桥-v3.json",
+      "bytes": 8073,
+      "sha256": "6362befcb21f669b2d995a5f999b8bf65c9b77aad8532266ef001f32d22291c9"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/data/工具实验桥-v3.json",
+      "bytes": 46001,
+      "sha256": "10e070a8f7d76380298d9ac06db94a7ad15e019cac876255f09a2f9b2bc9fe47"
+    }
+  ],
+  "summary": {
+    "unified": {
+      "questions": 164,
+      "units": 11,
+      "knowledge": 825,
+      "models": 164,
+      "questionCoverage": {
+        "withUnit": 3,
+        "withUnitAndDeepLinks": 0,
+        "withUnitAndSixCard": 0,
+        "withUnitInStagePack": 0,
+        "relearnEligible": 113,
+        "evidenceEligible": 113,
+        "withRecallUnits": 164,
+        "relationActive": 3,
+        "examLinked": 0
+      },
+      "unitCoverage": {
+        "deepLinks": 7,
+        "sixCards": 6,
+        "inStagePack": 3,
+        "withP209Live": 3
+      },
+      "knowledgeCoverage": {
+        "withExamRecord": 825,
+        "withRecallUnit": 825,
+        "withQuestionLinks": 0
+      },
+      "modelCoverage": {
+        "withRecallUnit": 164,
+        "totalQuestionRefs": 164
+      }
+    },
+    "drafts": {
+      "total": 5,
+      "byState": {
+        "PENDING": 5
+      },
+      "targets": [
+        "P-401",
+        "P-201",
+        "P-208",
+        "P-210",
+        "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）"
+      ]
+    },
+    "adoption": {
+      "total": 46,
+      "byAdoption": {
+        "no-active-window": 26,
+        "not-adopted": 19,
+        "partial": 1
+      },
+      "byTo": {
+        "P-204": 6,
+        "P-401": 9,
+        "P-201": 3,
+        "P-203": 4,
+        "P-206": 2,
+        "P-200": 5,
+        "P-205": 3,
+        "P-210": 3,
+        "P-301": 2,
+        "P-402": 1,
+        "P-208": 3,
+        "P-211…P-216": 1,
+        "P-300": 1,
+        "P-402/P-401": 1,
+        "P-318/P-312": 1,
+        "P-302": 1
+      },
+      "needsFieldDraft": 16,
+      "withDraft": 16,
+      "byDraft": {
+        "PENDING": 5
+      }
+    },
+    "proposals": {
+      "total": 16,
+      "byTo": {
+        "P-401": 2,
+        "P-201": 2,
+        "P-208": 2,
+        "P-210": 2,
+        "P-301/P-300": 1,
+        "P-200": 1,
+        "P-401 内容关系 / P-402 六科内容包生产": 1,
+        "P-206 考法结构化 / P-401 内容关系": 1,
+        "P-402 内容包 / P-207 知识卡与导航": 1,
+        "P-206 考法结构化": 1,
+        "P-205 学习节数据互联 / P-209 应试专项": 1,
+        "P300/P-301": 1
+      },
+      "byPriority": {
+        "P0": 3,
+        "P1": 10,
+        "P2": 3
+      },
+      "byFrom": {
+        "proposal-adoption": 6,
+        "content-resource": 5,
+        "adoption-draft": 5
+      },
+      "channelProposals": {
+        "proposal-adoption": 6,
+        "content-resource": 5
+      },
+      "draftAdoptionProposals": 5
+    }
+  }
+}

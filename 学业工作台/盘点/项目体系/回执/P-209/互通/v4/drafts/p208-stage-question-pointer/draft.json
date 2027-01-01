@@ -1,0 +1,250 @@
+{
+  "schema": "p209/interop-v4/adoption-draft-v1",
+  "version": "1.0.0",
+  "draftId": "p208-stage-question-pointer",
+  "title": "P-208 阶段包 schema 增可选题号/回忆单元/模型卡指针（只放 id，不复制题面）",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "status": "adoption-draft",
+  "fromProposals": [
+    "P-208-V3-01",
+    "P-208-V3-02",
+    "P-C3-06"
+  ],
+  "target": {
+    "project": "P-208",
+    "name": "阶段包 schema v0.1 与官方示例 v0.1（字段级可选增量；不代改）",
+    "files": [
+      "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+      "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+      "学业工作台/盘点/项目体系/回执/P-208/check-stage-pack-v01.mjs"
+    ],
+    "ownerNote": "P-208 阶段包 owner 窗采纳；check-stage-pack-v01.mjs 为既有只读校验，本草案不要求修改（采纳后须仍 exit 0）。P-208 现状只有 schema+example，无正式落盘阶段包实例（example id=g1-final-2027 是形状参考，examDate.status=estimating）。"
+  },
+  "currentState": {
+    "summary": "schema $id=workbench/stage-pack/v0.1，required 13 项（含 schema 常量；业务必填 12），顶层 properties 16；passLine 仅 {type:object, required:[section]}，无 properties、无 additionalProperties:false；顶层亦未设 additionalProperties:false（JSON Schema 默认允许新增属性）。全量字段无 questionId/recallUnitId/modelCardId/typeId 指针。示例 scope 3 节（core SX-4-4、WL-3-4；safe SX-4-5），P-209 live active 3 题所在节 SX-4-2/SX-5-4/SX-3-2 与 scope 交集 0（v4 统一索引 summary.questionCoverage.withUnitInStagePack=0 复核一致），故当前指针只能为空数组，禁止伪造映射。",
+    "facts": {
+      "schemaPath": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+      "schemaBytes": 6579,
+      "schemaSha256Prefix16": "fdd38317f0dbcf6a",
+      "schemaId": "workbench/stage-pack/v0.1",
+      "requiredCount": 13,
+      "requiredBusinessFieldCount": 12,
+      "propertyCount": 16,
+      "topLevelAdditionalPropertiesDeclared": false,
+      "passLineKeys": ["section", "questionType", "recitation", "wordlist"],
+      "passLineRuleCount": 4,
+      "passLineObjectiveOnlyAllTrue": true,
+      "passLineHasProperties": false,
+      "passLineAdditionalPropertiesDeclared": false,
+      "scopeUnitsCore": ["SX-4-4", "WL-3-4"],
+      "scopeUnitsSafe": ["SX-4-5"],
+      "scopeUnitCount": 3,
+      "weekPlanWeeks": 1,
+      "examDateStatus": "estimating",
+      "examplePath": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+      "exampleBytes": 3721,
+      "exampleSha256Prefix16": "3000e3e71832e24e",
+      "exampleHasQuestionIdField": false,
+      "formalLandedPackInstance": false,
+      "legacyChecker": "学业工作台/盘点/项目体系/回执/P-208/check-stage-pack-v01.mjs",
+      "legacyCheckerExitCode": 0,
+      "p209LiveActiveQuestions": [
+        {"questionId": "GK2026-SX-06", "unitId": "SX-4-2"},
+        {"questionId": "GK2026-SX-13", "unitId": "SX-5-4"},
+        {"questionId": "GK2026-SX-19", "unitId": "SX-3-2"}
+      ],
+      "p209LiveActiveUnitsInStageScope": [],
+      "v4Index": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json",
+      "v4IndexWithUnitQuestions": 3,
+      "v4IndexWithUnitInStagePack": 0
+    }
+  },
+  "fields": [
+    {
+      "field": "p209Refs（顶层可选对象）",
+      "location": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json#/properties/p209Refs（新增键）",
+      "current": "顶层 properties 16 键，无任何 P-209 题/回忆单元/模型卡指针；JSON Schema 顶层未声明 additionalProperties:false，新增可选键在 schema 层面不被禁止，但无类型约束。",
+      "proposed": "新增可选对象 p209Refs:{questionIds:string[], recallUnitIds:string[], modelCardIds:string[], note?:string}；三个 id 数组均为可选、默认 []，不进顶层 required；只放 id 字符串，不放题面/解析/题干。",
+      "why": "落地 P-208-V3-01 的顶层指针诉求，让阶段包可在 P-401 题关系转 active 后按 id 回填，跨项目 join 不再停在 unitId 层；当前交集为 0，空数组不阻塞现有 schema 与示例。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "passLine.section.questionRefs 与 passLine.section.source（过关线题源指针，可选）",
+      "location": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json#/properties/passLine/properties/section（passLine 现无 properties，需新增 properties 容器）",
+      "current": "passLine 仅 {type:object, required:[\"section\"]}；section 的 minAttempts/minRatio/requireRelearnPass/relearnWindowHours/objectiveOnly/text 等子键只在示例出现（v3 通道 origin=example-only），schema 未定义；无取题题库/题型/题目范围字段（G-P208-03）。",
+      "proposed": "为 passLine 新增 properties，仅声明 section.questionRefs:string[]（过关线取题 questionId 指针，可选）与 section.source:{questionSet?:string|null, typeIds?:string[], minAttemptsSource?:string|null}（题源出处指针，可选）；section 显式 additionalProperties:true，不收紧 minAttempts 等既有示例字段，questionType/recitation/wordlist 三键保持无约束。",
+      "why": "把“20 道基础题≥16”的取题来源从散文 text 升级为可机读 id 指针，同时不提前实施 P-208-V3-02 的全量 passLine 子字段约束（那是独立的 schema v0.2 工作）。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "units[].p209Refs（节/单元级可选对象，与顶层同形）",
+      "location": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json#/properties/units/items/properties/p209Refs（新增键）",
+      "current": "units[].properties 仅 unitId/state/title/order；items 未设 additionalProperties:false，额外键当前不被禁止但无约束。",
+      "proposed": "复用与顶层相同的 p209Refs 形状（questionIds/recallUnitIds/modelCardIds/note，均可选），挂到每个 unit 项；节级指针用于表达“该 unit 过关题”，与顶层阶段级指针分层；不向 scope.sections.<subj> 内层对象加字段（该内层已约束 core/safe，虽未禁额外键，本草案不扩其约束面）。",
+      "why": "P-208-V3-01 原文同时要求 units[]/scope 节级 p209Refs；先落 units[]（已有 unitId 数组与 check 脚本），scope 内层扩展留待 P-208-V3-02 统一处理，避免两份草案同时改 scope 约束。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "示例文件 p209Refs 与 passLine.section.questionRefs（示例增量，非 required）",
+      "location": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json#/p209Refs 与 #/passLine/section/questionRefs、#/units/0/p209Refs",
+      "current": "示例 3721 B，无任何题号字段；passLine.section 仅 minAttempts/minRatio/requireRelearnPass/relearnWindowHours/objectiveOnly/text。",
+      "proposed": "顶层与 units[0] 各加空数组 p209Refs（含 note 说明交集为 0、待 P-401 关系 active 后回填）；passLine.section 加 questionRefs:[] 与 source:{questionSet:null,typeIds:[],minAttemptsSource:null}。不改动任何既有键值，required 13 项不变。",
+      "why": "给 P-208 窗一个可直接复制的合法形状；空数组是当前唯一不伪造的取值。",
+      "compat": "backward-compatible"
+    }
+  ],
+  "ops": [
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json#/properties/p209Refs",
+      "value": {
+        "type": "object",
+        "description": "P-209 互通可选指针（v4 草案 p208-stage-question-pointer）：只放 id，不复制题面/解析；缺省即空。",
+        "additionalProperties": false,
+        "properties": {
+          "questionIds": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+          "recallUnitIds": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+          "modelCardIds": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+          "note": {"type": "string"}
+        }
+      },
+      "why": "顶层阶段级指针；不加入 required，旧阶段包无需改动即可继续校验。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json#/properties/passLine/properties",
+      "value": {
+        "section": {
+          "type": "object",
+          "description": "passLine.section 既有示例子字段（minAttempts/minRatio 等）schema v0.1 未定义；本草案只新增可选题源指针，additionalProperties=true 不收紧既有字段。",
+          "additionalProperties": true,
+          "properties": {
+            "questionRefs": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "default": [],
+              "description": "过关线取题指针：只放 P-209 questionId（如 GK2026-SX-06）；题面/解析不进阶段包。"
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "questionSet": {"type": ["string", "null"]},
+                "typeIds": {"type": "array", "items": {"type": "string"}},
+                "minAttemptsSource": {"type": ["string", "null"]}
+              }
+            }
+          }
+        }
+      },
+      "why": "新增 passLine.properties 容器（当前不存在），声明 section.questionRefs/source；passLine.required 仍为 [\"section\"]，不新增必填。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json#/properties/units/items/properties/p209Refs",
+      "value": {
+        "type": "object",
+        "description": "单元级 P-209 可选指针，形状同顶层 p209Refs；只放 id。",
+        "additionalProperties": false,
+        "properties": {
+          "questionIds": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+          "recallUnitIds": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+          "modelCardIds": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+          "note": {"type": "string"}
+        }
+      },
+      "why": "P-208-V3-01 的 units[] 节级挂载位；units[].required 不变。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json#/p209Refs",
+      "value": {
+        "questionIds": [],
+        "recallUnitIds": [],
+        "modelCardIds": [],
+        "note": "2027-01-01 基线：scope 3 节 SX-4-4/SX-4-5/WL-3-4 与 P-209 live active 3 题所在节 SX-4-2/SX-5-4/SX-3-2 交集为 0（v4 统一查询索引 withUnitInStagePack=0）；待 P-401 题关系转 active 且 unitId 命中后只回填 id，禁止复制题面。"
+      },
+      "why": "官方示例演示新字段合法空值；不改变任何既有示例数据。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json#/passLine/section/questionRefs",
+      "value": [],
+      "why": "过关线题源指针空数组；当前无 scope 内 active 题可指（G-P208-02/G-P208-03）。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json#/passLine/section/source",
+      "value": {
+        "questionSet": null,
+        "typeIds": [],
+        "minAttemptsSource": null
+      },
+      "why": "演示 source 形状；题集/题型/取数出处待 P-401/P-402 准入后回填，不臆造题集名。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json#/units/0/p209Refs",
+      "value": {
+        "questionIds": [],
+        "recallUnitIds": [],
+        "modelCardIds": [],
+        "note": "SX-4-4：v4 索引 byUnitId[SX-4-4].p209.liveQuestionCount=0；空指针，待题关系 active。"
+      },
+      "why": "演示单元级指针；units[0]=SX-4-4（当前节）。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/盘点/项目体系/回执/P-208/check-stage-pack-v01.mjs",
+      "value": {
+        "command": "node check-stage-pack-v01.mjs",
+        "cwdRel": "学业工作台/盘点/项目体系/回执/P-208",
+        "expectExitCode": 0,
+        "expectStdoutIncludes": "PASS stage-pack v0.1"
+      },
+      "why": "钉住前置条件：草案只做可选增量，P-208 既有 v0.1 校验（含 v0 旧例兼容）必须继续 PASS；采纳后也不得回退。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "description": "schema 仍可 JSON.parse；$id 保持 workbench/stage-pack/v0.1；顶层 required 仍为 13 项（含 schema 常量，业务 12），新增 p209Refs 不在 required；顶层 properties 由 16 增至 17（仅新增 p209Refs 一个顶层键，passLine/units 为嵌套定义）。",
+      "how": "check.mjs 解析 schema 并断言 required 长度、$id、p209Refs 未入 required、properties 键集合差异恰为 {p209Refs}。"
+    },
+    {
+      "id": "A2",
+      "description": "新增字段全部可选且向后兼容：passLine.required 仍仅 [\"section\"]；旧示例 stage-pack.example.v0.1.json（不含任何新字段）仍通过既有 check-stage-pack-v01.mjs（exit 0）。",
+      "how": "check.mjs 子进程只读运行既有 checker，并检查 passLine.required；不引入 ajv 等外部依赖，完整 JSON Schema 校验由 P-208 采纳窗既有校验链负责。"
+    },
+    {
+      "id": "A3",
+      "description": "新示例带字段且形状合法：顶层 p209Refs 三数组、passLine.section.questionRefs 数组、units[0].p209Refs 存在；数组元素均为非空字符串 id，无题干/解析长文本；source 形状与 schema 一致。",
+      "how": "check.mjs 解析示例，按 schema 声明做本草案相关的类型/数组元素断言，并复跑既有 checker。"
+    },
+    {
+      "id": "A4",
+      "description": "只放 id 不复制题面：questionIds/recallUnitIds/modelCardIds/questionRefs 中不得出现题面文本、解析、URL 正文；schema 不新增任何题面/解析/答案字段。",
+      "how": "check.mjs 对数组元素做 id 形态启发式校验（长度上限与字符集），并断言 schema 新增 properties 名称白名单。"
+    },
+    {
+      "id": "A5",
+      "description": "无伪造映射：在 P-401 题关系转 active 前，示例指针允许且应当为空数组；任何非空 questionId 必须能在 v4 统一查询索引 byQuestionId 中找到且 unitId 与挂载位置（顶层阶段范围或 units[].unitId）相容，否则判 FAIL。",
+      "how": "check.mjs 读取 v4/data/统一查询索引-v4.json（存在时）做 id→unitId 核验；索引缺失时该规则项标 PENDING（并行交付依赖），不影响 PENDING 总状态。"
+    },
+    {
+      "id": "A6",
+      "description": "check.mjs 只读、确定性、两遍逐字节一致；当前目标未采纳时 STATUS=PENDING、exit 0；部分采纳 PARTIAL、前置形状漂移 DRIFT 均 exit 2。",
+      "how": "node check.mjs 连跑两遍 diff；人工核对无写盘调用、无时间戳/随机数输出。"
+    }
+  ],
+  "risk": "低风险：纯可选字段增量，不进 required、不改既有键；主要风险是 P-208 若同期采纳 P-208-V3-02 并把 schema 升到 v0.2（passLine 子字段正式定义、文件名或 $id 变更），本草案的 JSON Pointer 锚点可能漂移，需按 v0.2 重出；另示例中的空数组 note 含日期基线，后续回填时应更新 note 但不影响 schema。",
+  "rollback": "撤销草案改动即可：删除 schema 中 /properties/p209Refs、/properties/passLine/properties、/properties/units/items/properties/p209Refs 三处新增键，删除示例中 /p209Refs、/passLine/section/questionRefs、/passLine/section/source、/units/0/p209Refs 四处新增；无数据迁移、无状态文件变更。本草案本身只存在于 v4/drafts/ 目录，未触碰 P-208 任何文件。",
+  "nonGoals": [
+    "不替 P-208 实施 P-208-V3-02 的 passLine/tripwires/examDate/weekPlan 全量约束与接口字段表升级",
+    "不向 scope.sections.<学科> 内层对象加 p209Refs（留待 v0.2 统一处理）",
+    "不复制题面、解析、答案，不新建题库或题关系（归 P-401/P-402）",
+    "不修改 check-stage-pack-v01.mjs 与任何 P-208 正式文件，不 git、不部署",
+    "不把 example g1-final-2027 当正式落盘阶段包；examDate=estimating 不得当确认考期"
+  ]
+}

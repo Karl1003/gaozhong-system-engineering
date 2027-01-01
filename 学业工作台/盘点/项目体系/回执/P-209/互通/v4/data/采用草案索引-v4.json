@@ -1,0 +1,295 @@
+{
+  "schema": "p209/interop-v4/adoption-drafts-index",
+  "version": "4.0.0",
+  "packageId": "p209-interop-v4",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "note": "字段级采用草案索引：只提案不代改；check.state=PENDING 表示目标项目尚未采纳（当前应全 PENDING），PASS 表示已采纳且通过验收。",
+  "drafts": [
+    {
+      "draftId": "p401-question-knowledge",
+      "title": "P-401 题→考点（knowledge 层 / P206-EXAM 记录）正式外键：新增独立只读映射表 + question-map 顶层指针",
+      "status": "adoption-draft",
+      "fromProposals": [
+        "P-D-02",
+        "P-D-01",
+        "P-D-03",
+        "PR-P401-01",
+        "P-P401-EV-04"
+      ],
+      "target": {
+        "project": "P-401",
+        "name": "题关系/知识图 owner：题→考点外键契约与只读映射文件",
+        "files": [
+          "学业工作台/content/learning/question-knowledge-map.v1.json",
+          "学业工作台/content/learning/question-map.json",
+          "学业工作台/应用/scripts/build-relations.mjs"
+        ]
+      },
+      "counts": {
+        "fields": 4,
+        "ops": 5,
+        "acceptance": 5
+      },
+      "check": {
+        "state": "PENDING",
+        "passed": 0,
+        "total": 5,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p401-question-knowledge PENDING 0/5 checks"
+      },
+      "paths": {
+        "readme": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/README.md",
+        "draftJson": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/draft.json",
+        "checkMjs": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/check.mjs"
+      },
+      "hashes": {
+        "draftJson": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/draft.json",
+          "bytes": 17240,
+          "sha256": "01859a7fad44f938f765fe2c069de9271fe9a64c8f5bc6a276ad2efbb0d1ed2d"
+        },
+        "checkMjs": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p401-question-knowledge/check.mjs",
+          "bytes": 16247,
+          "sha256": "c73631968a59eaca0ec1e5010201d812cddd08d592f29ecdbd9d48b7f74f19e6"
+        }
+      }
+    },
+    {
+      "draftId": "p201-todayplan-questionids",
+      "title": "P-201 todayPlan item 可选透传 questionIds（+p204ReasonCode）：v0.5 契约 minor 升版与校验/示例同步",
+      "status": "adoption-draft",
+      "fromProposals": [
+        "P-P201-01-OPTIONAL-QUESTIONIDS",
+        "PR-P201-01"
+      ],
+      "target": {
+        "project": "P-201",
+        "name": "今日单一调度源：todayPlan 契约 v0.5 字段增量、R2 示例与 check-today-plan.mjs 校验",
+        "files": [
+          "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.5.md",
+          "学业工作台/盘点/项目体系/回执/P-201/todayPlan.example-r2-questionids.json",
+          "学业工作台/盘点/项目体系/回执/P-201/check-today-plan.mjs",
+          "学业工作台/盘点/项目体系/回执/P-201/接口字段表.md"
+        ]
+      },
+      "counts": {
+        "fields": 4,
+        "ops": 5,
+        "acceptance": 5
+      },
+      "check": {
+        "state": "PENDING",
+        "passed": 0,
+        "total": 5,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p201-todayplan-questionids PENDING 0/5 checks"
+      },
+      "paths": {
+        "readme": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/README.md",
+        "draftJson": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/draft.json",
+        "checkMjs": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/check.mjs"
+      },
+      "hashes": {
+        "draftJson": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/draft.json",
+          "bytes": 19383,
+          "sha256": "75858769268de07b8cd8e807ee455625f91ef86e8818c10a8bb3d103a999fa20"
+        },
+        "checkMjs": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p201-todayplan-questionids/check.mjs",
+          "bytes": 12310,
+          "sha256": "adb0801c58027702fb4ff58a1e438cfc8da433d9e7f376934b365fd37ed4bf03"
+        }
+      }
+    },
+    {
+      "draftId": "p208-stage-question-pointer",
+      "title": "P-208 阶段包 schema 增可选题号/回忆单元/模型卡指针（只放 id，不复制题面）",
+      "status": "adoption-draft",
+      "fromProposals": [
+        "P-208-V3-01",
+        "P-208-V3-02",
+        "P-C3-06"
+      ],
+      "target": {
+        "project": "P-208",
+        "name": "阶段包 schema v0.1 与官方示例 v0.1（字段级可选增量；不代改）",
+        "files": [
+          "学业工作台/盘点/项目体系/回执/P-208/stage-pack.schema.v0.1.json",
+          "学业工作台/盘点/项目体系/回执/P-208/stage-pack.example.v0.1.json",
+          "学业工作台/盘点/项目体系/回执/P-208/check-stage-pack-v01.mjs"
+        ]
+      },
+      "counts": {
+        "fields": 4,
+        "ops": 8,
+        "acceptance": 6
+      },
+      "check": {
+        "state": "PENDING",
+        "passed": 7,
+        "total": 14,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p208-stage-question-pointer PENDING 7/14 checks"
+      },
+      "paths": {
+        "readme": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/README.md",
+        "draftJson": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/draft.json",
+        "checkMjs": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/check.mjs"
+      },
+      "hashes": {
+        "draftJson": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/draft.json",
+          "bytes": 17041,
+          "sha256": "bafabb6f0a11babad9785d03f06d29fcb405b0da04b9bff350741f6f51db970b"
+        },
+        "checkMjs": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p208-stage-question-pointer/check.mjs",
+          "bytes": 14948,
+          "sha256": "9b784bc872eea55e26abd78c2af242eea3284f71b1aec7d47bde4ce6e3f9cb60"
+        }
+      }
+    },
+    {
+      "draftId": "p210-six-card-hooks",
+      "title": "P-210 六科学习节运行卡挂接 P-209 真题/模型卡指针（可选第 10 节 p209Refs，空数组起步，不伪造映射）",
+      "status": "adoption-draft",
+      "fromProposals": [
+        "P-C3-01",
+        "P-209-V3-C1-P03",
+        "P-C3-04",
+        "P-210-V3-01"
+      ],
+      "target": {
+        "project": "P-210",
+        "name": "六科学习节运行卡 v1.0 派工源、冻结契约 §4、卡模板与两个只读校验器（字段级可选增量；不代改、不落盘）",
+        "files": [
+          "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/_模板-学习节运行卡v1.md",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs",
+          "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/check-dispatch-pack.mjs",
+          "【新增】学业工作台/盘点/项目体系/回执/P-211/YW-1-1-学习节运行卡.md",
+          "【新增】学业工作台/盘点/项目体系/回执/P-213/YY-0-2-学习节运行卡.md",
+          "【新增】学业工作台/盘点/项目体系/回执/P-212/SX-4-4-学习节运行卡.md",
+          "【新增】学业工作台/盘点/项目体系/回执/P-214/WL-3-4-学习节运行卡.md",
+          "【新增】学业工作台/盘点/项目体系/回执/P-215/HX-1-2-学习节运行卡.md",
+          "【新增】学业工作台/盘点/项目体系/回执/P-216/SW-1-2-学习节运行卡.md"
+        ]
+      },
+      "counts": {
+        "fields": 5,
+        "ops": 12,
+        "acceptance": 6
+      },
+      "check": {
+        "state": "PENDING",
+        "passed": 7,
+        "total": 17,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p210-six-card-hooks PENDING 7/17 checks"
+      },
+      "paths": {
+        "readme": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/README.md",
+        "draftJson": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/draft.json",
+        "checkMjs": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/check.mjs"
+      },
+      "hashes": {
+        "draftJson": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/draft.json",
+          "bytes": 33919,
+          "sha256": "19b7afbfa2f9aa65859f6b5296a92f623fbeadffa4231b51a69daf4b579a942c"
+        },
+        "checkMjs": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p210-six-card-hooks/check.mjs",
+          "bytes": 17930,
+          "sha256": "3a673e2550b8ed5f2991d45c08d341f69212c18d809cdca9058740ffded669f7"
+        }
+      }
+    },
+    {
+      "draftId": "p300-param-direct",
+      "title": "P-300 工具/实验参数直达字段级采用草案：openTool 的 hash/q/preset/from 透传、toolbox 消费与 P-205 landingStatus/idNamespace 拆分",
+      "status": "adoption-draft",
+      "fromProposals": [
+        "p300-c4-p1",
+        "p300-c4-p2",
+        "p300-c4-p3",
+        "P-209-V3-C1-P04"
+      ],
+      "target": {
+        "project": "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）",
+        "name": "宿主 openTool/toolEmbedUrl/tool-bridge 透传扩展、toolbox 四副本深链消费、plugin.json hashRoutes 合同登记、P-205 links 双字段、P-301/P-302 契约状态回写",
+        "files": [
+          "学业工作台/应用/src/app.js",
+          "学业工作台/网页版/workbench/src/app.js",
+          "学业工作台/应用/desktop/build/web-runtime/src/app.js",
+          "学业工作台/应用/src/modules/tool-bridge.js",
+          "学业工作台/网页版/workbench/zones/toolbox/app.js",
+          "学业工作台/应用/desktop/build/web-runtime/zones/toolbox/app.js",
+          "学业工作台/网页版/tools/app.js",
+          "学业工作台/工具链/巧传成范/site/app.js",
+          "学业工作台/应用/zones/lab/plugin.json",
+          "学业工作台/盘点/项目体系/回执/P-205/unitId-targetId-map.v1.1.json",
+          "学业工作台/盘点/项目体系/回执/P-300/交付/P-301-信息架构-v2.md",
+          "学业工作台/盘点/项目体系/回执/P-300/交付/P-302-推荐规则-v2.md"
+        ]
+      },
+      "counts": {
+        "fields": 8,
+        "ops": 15,
+        "acceptance": 7
+      },
+      "check": {
+        "state": "PENDING",
+        "passed": 7,
+        "total": 22,
+        "exit": 0,
+        "deterministic": true,
+        "lastLine": "P209_V4_DRAFT p300-param-direct PENDING 7/22 checks"
+      },
+      "paths": {
+        "readme": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/README.md",
+        "draftJson": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/draft.json",
+        "checkMjs": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/check.mjs"
+      },
+      "hashes": {
+        "draftJson": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/draft.json",
+          "bytes": 33883,
+          "sha256": "619170d715b101378fc46b746f601b49c8716a6fb549d32317e8a7c9251e3cd8"
+        },
+        "checkMjs": {
+          "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/drafts/p300-param-direct/check.mjs",
+          "bytes": 13457,
+          "sha256": "ca5825aed98d596b2cc43994d8b40eda99537f216d74a67b80a8376fab53b3b9"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "byState": {
+      "PENDING": 5
+    },
+    "targets": [
+      "P-401",
+      "P-201",
+      "P-208",
+      "P-210",
+      "P-300 工具/实验/模型/公式/资源（跳转层与工具消费侧）；P-205 links 字段建议（仅提案，P-205 已归档待命）"
+    ]
+  }
+}

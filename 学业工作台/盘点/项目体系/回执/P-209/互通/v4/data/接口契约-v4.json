@@ -1,0 +1,122 @@
+{
+  "schema": "p209/interop-contract/v4",
+  "version": "4.0.0",
+  "packageId": "p209-interop-v4",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "status": "available-for-consumption",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "purpose": "P-209 互通 v4 的统一入口契约：一个索引、一个 CLI、一个解析器、四种键（questionId / unitId / knowledgeId / modelId）取合并视图；v2/v3 的桥文件仍可单独消费，但新消费方只记 v4 入口。",
+  "entry": {
+    "index": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json",
+    "cli": "node lookup-v4.mjs <q|u|k|m> <id>",
+    "resolver": "adapters/unified-resolver.mjs → resolveUnified(kind, id)",
+    "stats": "node lookup-v4.mjs stats",
+    "adoption": "node lookup-v4.mjs adoption [--to X] [--status S]",
+    "drafts": "node lookup-v4.mjs drafts"
+  },
+  "lookupKeys": [
+    {
+      "kind": "questionId",
+      "view": "byQuestionId",
+      "count": 164,
+      "example": "GK2026-SX-06",
+      "merges": [
+        "题库(v1 questions)",
+        "回忆单元 5 层(v1 学习吸收层指针)",
+        "学习卡 pointer",
+        "方法卡/模型卡",
+        "回炉(v2 回炉桥)",
+        "证据(v2 证据桥)",
+        "考法(题→p206 无外键 → null)",
+        "题关系(v2 readiness)",
+        "学习节桥(v3：unitId → 深链/阶段包/六科卡/工具实验 targets)"
+      ]
+    },
+    {
+      "kind": "unitId",
+      "view": "byUnitId",
+      "count": 11,
+      "example": "SX-4-4",
+      "merges": [
+        "section",
+        "P-205 深链(P-205)",
+        "P-210 六科卡",
+        "P-208 阶段包归属",
+        "P-209 live active 题",
+        "P-300 target 解析",
+        "availability"
+      ]
+    },
+    {
+      "kind": "knowledgeId",
+      "view": "byKnowledgeId",
+      "count": 825,
+      "example": "SX-GN-030",
+      "alias": "p206RecordId(P206-EXAM-*) → aliases.p206RecordIdToKnowledgeId",
+      "merges": [
+        "知识卡(v1)",
+        "考法记录(v2 考法桥)",
+        "知识层回忆单元(v1 学习吸收层)",
+        "题(null：无正式外键)"
+      ]
+    },
+    {
+      "kind": "modelId",
+      "view": "byModelId",
+      "count": 164,
+      "example": "MD-SX-01",
+      "merges": [
+        "模型卡(v1)",
+        "模型层回忆单元(v1)",
+        "所属题及其学习节 unitId",
+        "toolName(自然语言，无工具 id)"
+      ]
+    }
+  ],
+  "rules": [
+    "R1 只读拼装：正文只在 v1 学习吸收层与各原项目文件，v4 只放指针与已算好的字段",
+    "R2 不伪造：题→考点（knowledge 层）与 题→P-206 考法无正式外键，一律 null 并在 note 说明",
+    "R3 不重复：不重算关系/考法/证据/回炉，直接引用 v2/v3 结果；v2/v3 桥文件继续可单独消费",
+    "R4 不写上游：只落 v4/；其他项目只出草案（drafts/）与提案（data/提案-其他项目-v4.json）",
+    "R5 基线钉死：verify 对 channels/_基线-pins-v4.json 重算 SHA-256，任一漂移 FAIL",
+    "R6 fixtureOnly：samples/*.fixture.json 带 fixtureOnly:true，不入任何正式写入路径",
+    "R7 与应试专项正式源不重合：不读不写 v33 回写、pending62、复合卡裁定、v19 判断库、物理判断卡、v26 题模层、v2-split",
+    "R8 草案只提案：drafts/<id>/check.mjs 当前应 PENDING；目标采纳后 check 转 PASS/PARTIAL，由目标项目窗或 P-209 重跑 v4 build 刷新索引"
+  ],
+  "adoptionAccount": {
+    "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/提案采纳账-v4.json",
+    "total": 46,
+    "byAdoption": {
+      "no-active-window": 26,
+      "not-adopted": 19,
+      "partial": 1
+    }
+  },
+  "drafts": {
+    "index": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/采用草案索引-v4.json",
+    "ids": [
+      "p401-question-knowledge",
+      "p201-todayplan-questionids",
+      "p208-stage-question-pointer",
+      "p210-six-card-hooks",
+      "p300-param-direct"
+    ],
+    "states": {
+      "PENDING": 5
+    }
+  },
+  "proposals": {
+    "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/提案-其他项目-v4.json"
+  },
+  "nonGoals": [
+    "不重造题库",
+    "不重建回炉/调度引擎",
+    "不重建证据引擎",
+    "不写 P-401 题关系/知识图/考点外键",
+    "不重写 todayPlan/阶段包/六科卡/工具实现",
+    "不代改其他项目任何文件",
+    "不碰 v33/pending62/复合卡/正式三源/v2-split",
+    "不部署不打包"
+  ],
+  "rollbackPoint": "删除 回执/P-209/互通/v4/ 整个目录即完全回滚（全部为新增文件，不改任何上游）。"
+}

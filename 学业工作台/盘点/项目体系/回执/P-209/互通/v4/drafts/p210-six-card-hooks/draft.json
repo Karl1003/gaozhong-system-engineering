@@ -1,0 +1,321 @@
+{
+  "schema": "p209/interop-v4/adoption-draft-v1",
+  "version": "1.0.0",
+  "draftId": "p210-six-card-hooks",
+  "title": "P-210 六科学习节运行卡挂接 P-209 真题/模型卡指针（可选第 10 节 p209Refs，空数组起步，不伪造映射）",
+  "owner": "P-209 应试专项（互通 v4 并行通道）",
+  "generatedAt": "2027-01-01T11:00:00+08:00",
+  "status": "adoption-draft",
+  "fromProposals": [
+    "P-C3-01",
+    "P-209-V3-C1-P03",
+    "P-C3-04",
+    "P-210-V3-01"
+  ],
+  "target": {
+    "project": "P-210",
+    "name": "六科学习节运行卡 v1.0 派工源、冻结契约 §4、卡模板与两个只读校验器（字段级可选增量；不代改、不落盘）",
+    "files": [
+      "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/_模板-学习节运行卡v1.md",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs",
+      "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/check-dispatch-pack.mjs",
+      "【新增】学业工作台/盘点/项目体系/回执/P-211/YW-1-1-学习节运行卡.md",
+      "【新增】学业工作台/盘点/项目体系/回执/P-213/YY-0-2-学习节运行卡.md",
+      "【新增】学业工作台/盘点/项目体系/回执/P-212/SX-4-4-学习节运行卡.md",
+      "【新增】学业工作台/盘点/项目体系/回执/P-214/WL-3-4-学习节运行卡.md",
+      "【新增】学业工作台/盘点/项目体系/回执/P-215/HX-1-2-学习节运行卡.md",
+      "【新增】学业工作台/盘点/项目体系/回执/P-216/SW-1-2-学习节运行卡.md"
+    ],
+    "ownerNote": "P-210 统筹窗与 P-211—P-216 首棒 owner 采纳。六卡当前仅存在于派工包 cards/（68248 B/698 行），正式回执目录 0/6 落盘；24 块状态补丁（每科 4 块）待应用。land-six-subject.mjs 以字节复制落卡（L486 writeFileSync(target.targetAbs, sourceBuf)，L489 回读 sha 相等，自测 L623 钉住），因此在落盘前改派工源卡，新节会随复制到达正式目标；若已落盘则改正式目标卡并回灌派工源保持同文。本草案不触发 --apply、不改派工包与状态补丁。"
+  },
+  "currentState": {
+    "summary": "六张卡 v1.0 同构，每张 9 个 H2（标识/nodes/types/links/evidence/gaps/运行路径/sourceRefs/待补清单），合计 68248 B、698 行、52 条 links；卡内 p209Refs 命中 0，objective.mode 全为 none、objective.sampleIds 全为 []。冻结 §4 契约（shouzhong/learning-run-card/v1，L56-L80）无 p209Refs/practiceRefs 字段；模板 L44 写「固定 8 节 + 待补清单」。两个既有校验器只断言 9 个必需 H2 存在（check-run-cards.mjs L27/L86、check-dispatch-pack.mjs L98），不断言节集合封闭，新增第 10 个 H2 不破坏现有 PASS（实测两者均 exit 0：deep 6/6、pack 6/6）。v4 统一查询索引：164 题中仅 3 题有 unitId（SX-4-2/SX-5-4/SX-3-2），withUnitAndSixCard=0；六节 byUnitId[sec].p209.liveQuestionCount 全为 0，故初始 p209Refs 只能为空数组。",
+    "facts": {
+      "freezePath": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md",
+      "freezeBytes": 10871,
+      "freezeSha256Prefix16": "f0aa0ccc2a8e8361",
+      "freezeSchemaConst": "shouzhong/learning-run-card/v1",
+      "freezeContractLines": "L52-L84（JSON 示例 L56-L80；evidence L71-L74；sourceRefs L78；变更记录 §6 L94-L97）",
+      "templatePath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/_模板-学习节运行卡v1.md",
+      "templateBytes": 3098,
+      "templateSha256Prefix16": "8099a66c9dc1a3e3",
+      "templateSectionClaimLine": 44,
+      "deepCheckerPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs",
+      "deepCheckerBytes": 14639,
+      "deepCheckerSha256Prefix16": "daad43085fd70b21",
+      "deepCheckerRequiredSectionsLine": 27,
+      "deepCheckerEvidenceParseLines": "L178-L185",
+      "packCheckerPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/check-dispatch-pack.mjs",
+      "packCheckerBytes": 13989,
+      "packCheckerSha256Prefix16": "974274856b5074ff",
+      "packCheckerRequiredSectionsLine": 98,
+      "landPath": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/land-six-subject.mjs",
+      "landBytes": 37612,
+      "landSha256Prefix16": "a4ca627cb3135564",
+      "landByteCopyLines": "L123-L131 读源/比对；L485-L490 writeFileSync(target.targetAbs, sourceBuf)+回读 sha；L621-L623 自测断言目标 sha=派工 sha",
+      "landCheckCurrent": "node land-six-subject.mjs --check → 汇总 6 科｜已落卡 0｜待落卡 6｜部分 0｜冲突 0，exit 0；每科状态补丁 0/4 待应用（合计 24 块）",
+      "cards": [
+        {"sec": "YW-1-1", "proj": "P-211", "bytes": 9109, "sha256Prefix16": "39d33b32db03f920", "lines": 109, "h2": 9, "links": 4, "p209RefsHits": 0, "objectiveModeNone": true, "sampleIdsEmpty": true, "formalTargetExists": false},
+        {"sec": "YY-0-2", "proj": "P-213", "bytes": 8935, "sha256Prefix16": "90687b857fab61d5", "lines": 109, "h2": 9, "links": 4, "p209RefsHits": 0, "objectiveModeNone": true, "sampleIdsEmpty": true, "formalTargetExists": false},
+        {"sec": "SX-4-4", "proj": "P-212", "bytes": 9613, "sha256Prefix16": "a5fd7ec5bfec5a96", "lines": 116, "h2": 9, "links": 5, "p209RefsHits": 0, "objectiveModeNone": true, "sampleIdsEmpty": true, "formalTargetExists": false},
+        {"sec": "WL-3-4", "proj": "P-214", "bytes": 12044, "sha256Prefix16": "678ed5f85fb61487", "lines": 117, "h2": 9, "links": 10, "p209RefsHits": 0, "objectiveModeNone": true, "sampleIdsEmpty": true, "formalTargetExists": false},
+        {"sec": "HX-1-2", "proj": "P-215", "bytes": 14924, "sha256Prefix16": "fe17e7892a491f2f", "lines": 128, "h2": 9, "links": 16, "p209RefsHits": 0, "objectiveModeNone": true, "sampleIdsEmpty": true, "formalTargetExists": false},
+        {"sec": "SW-1-2", "proj": "P-216", "bytes": 13623, "sha256Prefix16": "d44edc567732d021", "lines": 119, "h2": 9, "links": 13, "p209RefsHits": 0, "objectiveModeNone": true, "sampleIdsEmpty": true, "formalTargetExists": false}
+      ],
+      "cardsTotalBytes": 68248,
+      "cardsTotalLines": 698,
+      "cardsTotalLinks": 52,
+      "v4IndexPath": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json",
+      "v4IndexBytes": 3402689,
+      "v4IndexSha256Prefix16": "4a7be9911dc5173e",
+      "v4IndexQuestions": 164,
+      "v4IndexWithUnit": 3,
+      "v4IndexWithUnitAndSixCard": 0,
+      "v4IndexSixCardUnits": 6,
+      "v4IndexLiveQuestionsBySixSection": {"YW-1-1": 0, "YY-0-2": 0, "SX-4-4": 0, "WL-3-4": 0, "HX-1-2": 0, "SW-1-2": 0},
+      "v3ChannelPath": "学业工作台/盘点/项目体系/回执/P-209/互通/v3/channels/p210-six-subject/channel.json",
+      "v3ChannelBytes": 45672,
+      "v3ChannelSha256Prefix16": "efedf9c5ff82635c"
+    }
+  },
+  "fields": [
+    {
+      "field": "卡面新增第 10 个 H2「p209Refs」机器可读区块（可选；位于 sourceRefs 与待补清单之间）",
+      "location": "六张派工卡 cards/<sec>-学习节运行卡.md（锚点：`## 待补清单` 之前）；落盘后同构于 回执/P-21x/<sec>-学习节运行卡.md",
+      "current": "每卡恰 9 个 H2，无 p209Refs 字样（6/6 命中 0）；卡内 P-209 题 0 命中，objective.mode 全 none、objective.sampleIds 全 []；现有 parseSections 按 H2 切分且只校验必需节存在，新增 H2 不影响解析。",
+      "proposed": "在 `## 待补清单` 前插入 `## p209Refs`：一句规则说明 + 一个 ```json 代码块，形状为 { schema: \"p209/interop-v4/card-p209-refs/v1\", unitId, questionIds: [], recallUnitIds:[], modelCardIds:[], methodCardIds:[], sourceSnapshot:{path,sha256}, note}；四个 id 数组缺省 []，块可整体缺省（可选节）。不复制题面/解析，不用自由文本代替 id。",
+      "why": "落地 P-C3-01（卡内 questionIds/modelCardIds/recallUnitIds + sourceSnapshot）与 P-210-V3-01（P-209 题/模型卡经 unitId 左连六卡，无命中给空与原因）；P-209-V3-C1-P03 的 unitId 左连口径同源（该提案主诉求是 P-205 深链降级渲染，本草案只取其 unitId 命名空间与左连原则，不替代深链改造）。",
+      "compat": "backward-compatible",
+      "blockTemplate": "## p209Refs\n\n> 可选机器可读挂接（v4 草案 p210-six-card-hooks）：只放 P-209 id 指针，不复制题面/解析；允许空数组。规则：questionIds 仅可来自 `回执/P-209/互通/v4/data/统一查询索引-v4.json#byQuestionId` 中 `unitId` 命中本节的题（且 relation.liveState=active；candidate-not-official 不得当 active）；modelCardIds 限这些题的 ids.modelCardId/recallUnits.model；无命中保持 `[]` 并在 note 说明，禁止手填题面。\n\n```json\n{\n  \"schema\": \"p209/interop-v4/card-p209-refs/v1\",\n  \"unitId\": \"<SEC>\",\n  \"questionIds\": [],\n  \"recallUnitIds\": [],\n  \"modelCardIds\": [],\n  \"methodCardIds\": [],\n  \"sourceSnapshot\": {\n    \"path\": \"学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json\",\n    \"sha256\": \"<回填时按当时索引重算；草案生成时点 4a7be9911dc5173e…>\"\n  },\n  \"note\": \"<无命中原因；当前基线：3 道 active 题在 SX-4-2/SX-5-4/SX-3-2，byUnitId[<SEC>].p209.liveQuestionCount=0>\"\n}\n```"
+    },
+    {
+      "field": "冻结契约 §4 增可选 p209Refs 与 practiceRefs（契约先行，旧字段不动）",
+      "location": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md#/L71-L79（JSON 示例 evidence 之后、sourceRefs 之前）；变更记录 §6 L94-L97 追加一行",
+      "current": "§4 JSON 契约（L56-L80）字段为 schema/subject/sectionId/title/book/unit/nodes/types/links/evidence/gaps/sourceRefs；evidence.objective 仅 mode/sampleIds；无 P-209 指针、无 practiceRefs；文档版本 v1.1（2026-12-28）。",
+      "proposed": "在 evidence 与 sourceRefs 之间新增两个可选键：p209Refs（同 F1 形状，契约层只给字段与规则，不填具体 id）与 practiceRefs:{questionIds:[],note}（P-203 客观题样本指针，与 evidence.objective.sampleIds 分账：sampleIds 仍只放 P-203 已验收样本 id，practiceRefs 放练习/候选题指针，二者不得混填）；§6 追加 v1.2 变更行（版本号由 P-210 owner 最终裁定，草案不代改版本头）。",
+      "why": "P-C3-01 要求冻结契约补 p209Refs/sourceSnapshot；P-C3-04 要求 objective.sampleIds 与 P-209 题源分账，避免把 P-203 客观证据样本与 P-209 真题指针混为一个数组。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "evidence.objective.sampleIds 与 p209Refs 分账（语义约束，不改既有行）",
+      "location": "六卡 evidence 表（SX-4-4 在 L58-L64；其余卡同构）与冻结 §4 evidence 说明",
+      "current": "6/6 卡 objective.mode=none（教材 active 29 条均主观题、自评不计掌握；P-203 25 道客观候选待独立验收），objective.sampleIds=[]；卡内无 P-209 题 id。",
+      "proposed": "保持 sampleIds 仅承载 P-203 客观样本（quiz_attempt/客观证据）id；P-209 真题、模型卡、回忆单元 id 一律进 p209Refs；即使未来 P-209 题被 P-203 验收为客观证据，也在两个数组分别引用并在 note 说明同一 questionId 的双重身份，不合并。",
+      "why": "P-C3-04 与「自评不计掌握」红线：题源指针不等于学习证据，不能因挂了真题 id 就把 objective.mode 从 none 改成 auto。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "卡内 id 可用性规则（只给规则与空集基线，不伪造映射）",
+      "location": "规则源：学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json#byQuestionId 与 #byUnitId；校验落点 check-run-cards.mjs（采纳后收紧）",
+      "current": "v4 索引 byQuestionId 164 题，仅 GK2026-SX-06/13/19 三题有 unitId（unitSource=p401-live-active，relation.liveState=active），分别在 SX-4-2/SX-5-4/SX-3-2；byUnitId 六卡节 p209.liveQuestionCount 全 0、sixCard 块已登记六卡 sha256；withUnitAndSixCard=0、withUnitInStagePack=0。",
+      "proposed": "对卡 sectionId=S：questionIds 仅允许 byQuestionId 中 unitId===S 且 relation.liveState==='active' 的 questionId；modelCardIds 仅允许这些题 ids.modelCardId 或 recallUnits.model 中的模型卡；recallUnitIds 限这些题 recallUnitPointers 内 id；不满足即判越界/编造。当前六节合格集均为空，块内必须为 [] + note；P-401 正式题关系转 active 且 unitId 命中后由 P-210/P-212 等 owner 回填，P-209 不代填。",
+      "why": "P-210-V3-01 明确「无命中给空与原因，禁止伪造题卡映射」；163 条 candidate-not-official 关系不得当作 active 挂到卡上。",
+      "compat": "backward-compatible"
+    },
+    {
+      "field": "模板与两个校验器同步（可选节，不封闭 H2 集合）",
+      "location": "run-cards-draft/_模板-学习节运行卡v1.md L42-L44；run-cards-draft/check-run-cards.mjs L27/L86/L178-L185；six-subject-dispatch-20261230/check-dispatch-pack.mjs L98",
+      "current": "模板 L44 写「固定 8 节 + 待补清单」并枚举 9 个 H2；deep checker REQUIRED_SECTIONS 9 项、只做存在性断言（L86），evidence 表按行键解析（L178-L185）；pack checker L98 同样只断言 9 节存在。两者当前实跑均 PASS（6/6，exit 0）。",
+      "proposed": "模板 L44 改为「固定 9 节 + 待补清单（其中 p209Refs 为可选第 10 个 H2，块形状见冻结 §4）」并附 F1 模板；deep checker 在 evidence 解析后增加可选 p209Refs 块解析与 F4 越界校验（块缺省跳过）；pack checker L98 循环后增加可选 JSON 块形状校验。两个 checker 不得把 p209Refs 加入 REQUIRED_SECTIONS（保持旧卡/未落盘卡可过）。",
+      "why": "让采纳后的卡可机读验收，同时不破坏 0/6 落盘现状与既有 52 links、24 补丁校验；land 脚本无需改动（字节复制自动携带新节）。",
+      "compat": "backward-compatible"
+    }
+  ],
+  "ops": [
+    {
+      "op": "replace",
+      "path": "学业工作台/盘点/项目体系/回执/P-210/边界与接口冻结.md#L71-L79",
+      "value": {
+        "anchor": "evidence 块结束后的 \"sourceRefs\": [\"…\"]（现 L78）",
+        "insertBeforeLineContaining": "\"sourceRefs\": [\"…\"]",
+        "insertLines": [
+          "  \"p209Refs\": {",
+          "    \"questionIds\": [],",
+          "    \"recallUnitIds\": [],",
+          "    \"modelCardIds\": [],",
+          "    \"methodCardIds\": [],",
+          "    \"sourceSnapshot\": { \"path\": \"学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json\", \"sha256\": \"<回填时重算>\" },",
+          "    \"note\": \"可选；只放 P-209 id，不复制题面；仅允许 byQuestionId 中 unitId 命中本卡 section 且 liveState=active 的题及其模型卡；无命中为 []。\"",
+          "  },",
+          "  \"practiceRefs\": { \"questionIds\": [], \"note\": \"P-203 客观题样本/练习指针；evidence.objective.sampleIds 仍只放已验收 P-203 样本 id，两者分账不合并。\" },"
+        ],
+        "afterLine": "L97（§6 变更记录末尾）追加：- 2027-01-01 v1.2（草案，待 P-210 owner 裁定版本号）：§4 增可选 p209Refs/practiceRefs，p209Refs 只放 id 且按 v4 统一查询索引 unitId 命中；不改变既有字段与 required 语义。"
+      },
+      "why": "契约先行；纯新增可选键，旧卡与既有校验不受影响。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YW-1-1-学习节运行卡.md#before-heading/## 待补清单",
+      "value": {"position": "before", "anchorHeading": "## 待补清单", "sectionTemplate": "draft.json#fields/F1.blockTemplate", "block": {"schema": "p209/interop-v4/card-p209-refs/v1", "unitId": "YW-1-1", "questionIds": [], "recallUnitIds": [], "modelCardIds": [], "methodCardIds": [], "sourceSnapshot": {"path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json", "sha256": "4a7be9911dc5173ebce9948e320b1ae2f523477d0951b57e3c9c01d13dbbb509"}, "note": "2027-01-01 基线：byUnitId[YW-1-1].p209.liveQuestionCount=0（3 道 active 题均在数学 SX-4-2/SX-5-4/SX-3-2），空数组；待 P-401 关系 active 且 unitId 命中后回填。"}},
+      "why": "语文卡（P-211）；当前无合格题/模型卡，空块+原因，不伪造。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/YY-0-2-学习节运行卡.md#before-heading/## 待补清单",
+      "value": {"position": "before", "anchorHeading": "## 待补清单", "sectionTemplate": "draft.json#fields/F1.blockTemplate", "block": {"schema": "p209/interop-v4/card-p209-refs/v1", "unitId": "YY-0-2", "questionIds": [], "recallUnitIds": [], "modelCardIds": [], "methodCardIds": [], "sourceSnapshot": {"path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json", "sha256": "4a7be9911dc5173ebce9948e320b1ae2f523477d0951b57e3c9c01d13dbbb509"}, "note": "2027-01-01 基线：byUnitId[YY-0-2].p209.liveQuestionCount=0，空数组；待 P-401 关系 active 且 unitId 命中后回填。"}},
+      "why": "英语卡（P-213）；同上。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SX-4-4-学习节运行卡.md#before-heading/## 待补清单",
+      "value": {"position": "before", "anchorHeading": "## 待补清单", "sectionTemplate": "draft.json#fields/F1.blockTemplate", "block": {"schema": "p209/interop-v4/card-p209-refs/v1", "unitId": "SX-4-4", "questionIds": [], "recallUnitIds": [], "modelCardIds": [], "methodCardIds": [], "sourceSnapshot": {"path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json", "sha256": "4a7be9911dc5173ebce9948e320b1ae2f523477d0951b57e3c9c01d13dbbb509"}, "note": "2027-01-01 基线：byUnitId[SX-4-4].p209.liveQuestionCount=0；GK2026-SX-06/13/19 分别在 SX-4-2/SX-5-4/SX-3-2，不属本节；空数组，待 P-401 关系 active 且 unitId 命中后回填。"}},
+      "why": "数学首棒卡（P-212）；注意 SX-4-4 是 P-208 scope core 节，但 P-209 live 题不在此节，两个互通通道不互相代填。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/WL-3-4-学习节运行卡.md#before-heading/## 待补清单",
+      "value": {"position": "before", "anchorHeading": "## 待补清单", "sectionTemplate": "draft.json#fields/F1.blockTemplate", "block": {"schema": "p209/interop-v4/card-p209-refs/v1", "unitId": "WL-3-4", "questionIds": [], "recallUnitIds": [], "modelCardIds": [], "methodCardIds": [], "sourceSnapshot": {"path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json", "sha256": "4a7be9911dc5173ebce9948e320b1ae2f523477d0951b57e3c9c01d13dbbb509"}, "note": "2027-01-01 基线：byUnitId[WL-3-4].p209.liveQuestionCount=0，空数组；待 P-401 关系 active 且 unitId 命中后回填。"}},
+      "why": "物理首棒卡（P-214）；同上。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/HX-1-2-学习节运行卡.md#before-heading/## 待补清单",
+      "value": {"position": "before", "anchorHeading": "## 待补清单", "sectionTemplate": "draft.json#fields/F1.blockTemplate", "block": {"schema": "p209/interop-v4/card-p209-refs/v1", "unitId": "HX-1-2", "questionIds": [], "recallUnitIds": [], "modelCardIds": [], "methodCardIds": [], "sourceSnapshot": {"path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json", "sha256": "4a7be9911dc5173ebce9948e320b1ae2f523477d0951b57e3c9c01d13dbbb509"}, "note": "2027-01-01 基线：byUnitId[HX-1-2].p209.liveQuestionCount=0，空数组；待 P-401 关系 active 且 unitId 命中后回填。"}},
+      "why": "化学卡（P-215）；同上。"
+    },
+    {
+      "op": "add",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/cards/SW-1-2-学习节运行卡.md#before-heading/## 待补清单",
+      "value": {"position": "before", "anchorHeading": "## 待补清单", "sectionTemplate": "draft.json#fields/F1.blockTemplate", "block": {"schema": "p209/interop-v4/card-p209-refs/v1", "unitId": "SW-1-2", "questionIds": [], "recallUnitIds": [], "modelCardIds": [], "methodCardIds": [], "sourceSnapshot": {"path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json", "sha256": "4a7be9911dc5173ebce9948e320b1ae2f523477d0951b57e3c9c01d13dbbb509"}, "note": "2027-01-01 基线：byUnitId[SW-1-2].p209.liveQuestionCount=0，空数组；待 P-401 关系 active 且 unitId 命中后回填。"}},
+      "why": "生物卡（P-216）；同上。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/_模板-学习节运行卡v1.md#L42-L44",
+      "value": {
+        "anchorLine": 44,
+        "oldLine": "每张卡固定 8 节 + 待补清单：`标识`（schema/subject/sectionId/title/book/unit/runner/cardStatus）、`nodes`、`types`、`links`、`evidence`、`gaps`、`运行路径`、`sourceRefs`、`待补清单`。",
+        "newLine": "每张卡固定 9 节 + 待补清单：`标识`、`nodes`、`types`、`links`、`evidence`、`gaps`、`运行路径`、`sourceRefs`、`p209Refs`（可选机器可读节，缺省合法；形状见《边界与接口冻结.md》§4 与本目录草案 p210-six-card-hooks）、`待补清单`。",
+        "appendAfter": [
+          "",
+          "### p209Refs 节形状（可选）",
+          "",
+          "位于 `sourceRefs` 与 `待补清单` 之间，含一句规则说明与一个 ```json 块；`questionIds/modelCardIds/recallUnitIds/methodCardIds` 均为字符串数组，无命中写 `[]` 并在 `note` 说明，禁止复制题面或编造 id；`sourceSnapshot.path/sha256` 记录回填时使用的 v4 统一查询索引版本。"
+        ]
+      },
+      "why": "模板同步第 10 个 H2（9 个固定内容节 + 待补清单），并明确可选性。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/run-cards-draft/check-run-cards.mjs#L178-L185",
+      "value": {
+        "anchor": "evidence 表解析块（L178-L185）之后、gaps 解析（L187）之前插入",
+        "insertCode": [
+          "  const p209Raw = (sec['p209Refs'] || []).join('\\n');",
+          "  const p209Match = p209Raw.match(/```json\\s*([\\s\\S]*?)```/);",
+          "  if (sec['p209Refs'] && !p209Match) errors.push(`${secId} p209Refs 节缺 json 代码块`);",
+          "  let p209Block = null;",
+          "  if (p209Match) {",
+          "    try { p209Block = JSON.parse(p209Match[1]); } catch (e) { errors.push(`${secId} p209Refs JSON 非法: ${e.message}`); }",
+          "  }",
+          "  if (p209Block) {",
+          "    for (const k of ['questionIds', 'recallUnitIds', 'modelCardIds', 'methodCardIds']) {",
+          "      if (p209Block[k] !== undefined && !Array.isArray(p209Block[k])) errors.push(`${secId} p209Refs.${k} 必须是数组`);",
+          "    }",
+          "    const idxPath = path.join(projectSystem, '回执/P-209/互通/v4/data/统一查询索引-v4.json');",
+          "    if (fs.existsSync(idxPath) && Array.isArray(p209Block.questionIds)) {",
+          "      const idx = JSON.parse(fs.readFileSync(idxPath, 'utf8'));",
+          "      const elig = Object.values(idx.byQuestionId || {}).filter((q) => q.unitId === secId && (!q.relation || q.relation.liveState === 'active'));",
+          "      const eligQ = new Set(elig.map((q) => q.questionId));",
+          "      const eligM = new Set(elig.flatMap((q) => [q.ids?.modelCardId, ...(q.recallUnits?.model || [])].filter(Boolean)));",
+          "      for (const id of p209Block.questionIds) if (!eligQ.has(id)) errors.push(`${secId} p209Refs.questionIds 越界或 unitId 未命中: ${id}`);",
+          "      for (const id of (p209Block.modelCardIds || [])) if (!eligM.has(id)) errors.push(`${secId} p209Refs.modelCardIds 非本节 active 题模型卡: ${id}`);",
+          "    }",
+          "  }"
+        ],
+        "note": "不把 p209Refs 加入 L27 REQUIRED_SECTIONS；块缺省直接跳过，旧卡与 0/6 落盘现状继续 PASS。"
+      },
+      "why": "采纳后卡内指针可机读验收：形状 + 越界 id 拦截；索引缺失时跳过跨核（不阻断）。"
+    },
+    {
+      "op": "replace",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/复核-P210六科首棒-20261230/six-subject-dispatch-20261230/check-dispatch-pack.mjs#L98",
+      "value": {
+        "anchor": "L98 必需 H2 循环之后插入可选节校验",
+        "insertCode": [
+          "  if (sections['p209Refs']) {",
+          "    const pm = sections['p209Refs'].join('\\n').match(/```json\\s*([\\s\\S]*?)```/);",
+          "    must(!!pm, `${sec} p209Refs 节缺 json 代码块`);",
+          "    if (pm) {",
+          "      let pb = null;",
+          "      try { pb = JSON.parse(pm[1]); } catch (e) { must(false, `${sec} p209Refs JSON 非法: ${e.message}`); }",
+          "      if (pb) for (const k of ['questionIds', 'recallUnitIds', 'modelCardIds', 'methodCardIds']) must(Array.isArray(pb[k] || []), `${sec} p209Refs.${k} 必须为数组`);",
+          "    }",
+          "  }"
+        ],
+        "note": "同样不加入 L98 的必需节数组；只在出现时校验形状，保证派工包 6/6 基线不被破坏。"
+      },
+      "why": "派工包闸门与深度校验器口径一致（形状层），跨核规则只在 deep checker 做一次，避免两处重复判据。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates/land-six-subject.mjs",
+      "value": {
+        "command": "node land-six-subject.mjs --check",
+        "cwdRel": "学业工作台/盘点/项目体系/回执/P-200/subagents/P206回填源级方案-20261230/p210-landing-gates",
+        "expectExitCode": 0,
+        "expectStdoutIncludes": "汇总：6 科｜已落卡 0｜待落卡 6",
+        "pinLines": ["L486 fs.writeFileSync(target.targetAbs, sourceBuf)", "L489 回读 sha256 等于 sourceSha", "L623 自测断言目标卡 sha=派工卡 sha"],
+        "change": "none：字节复制机制保证派工源新增 H2 随落盘到达正式目标；本草案不要求改 land 脚本，也不执行 --apply。"
+      },
+      "why": "钉住落卡链路：若 land 改为模板渲染/字段过滤，本草案 ops 需重出；当前 --check 为 PENDING 0/6 exit 0。"
+    },
+    {
+      "op": "test",
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v4/data/统一查询索引-v4.json#byUnitId",
+      "value": {
+        "rule": "六节 YW-1-1/YY-0-2/SX-4-4/WL-3-4/HX-1-2/SW-1-2 的 byUnitId[sec].p209.liveQuestionCount 必须为 0；byQuestionId 中 unitId 命中六节的题数为 0；全局 withUnit=3、withUnitAndSixCard=0。",
+        "current": "2027-01-01 实测全部满足（索引 3402689 B，sha256 前16 4a7be9911dc5173e）。"
+      },
+      "why": "空数组基线的机器证据；若未来索引更新出现六节命中，owner 应按 F4 规则回填而非沿用空数组 note。"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A1",
+      "description": "冻结 §4 契约新增可选 p209Refs（含 sourceSnapshot）与 practiceRefs，既有字段与 v1.1 文本不删不改；§6 有变更记录。",
+      "how": "check.mjs 读取 边界与接口冻结.md，断言 p209Refs/questionIds/sourceSnapshot/practiceRefs 标记存在且 schema 常量仍为 shouzhong/learning-run-card/v1。"
+    },
+    {
+      "id": "A2",
+      "description": "六张卡（派工源；若已落盘则同时查 回执/P-21x 正式目标）各含且仅含一个 `## p209Refs` H2，其 ```json 块可解析，四个 id 字段为字符串数组，unitId 与卡 section 一致；空数组+note 合法。",
+      "how": "check.mjs 逐卡抽取 H2 区块与 JSON 代码块并做形状断言；缺块记 PENDING，块畸形记 FAIL（PARTIAL exit 2）。"
+    },
+    {
+      "id": "A3",
+      "description": "id 不越界、不伪造：非空 questionIds 必须在 v4 索引 byQuestionId 中且 unitId===本卡节、relation.liveState=active；modelCardIds 必须属于这些合格题的模型卡；越界 id 判 FAIL。当前基线六卡全空，check 必须 PASS 空集规则。",
+      "how": "check.mjs 用 v4 统一查询索引做集合核验；索引缺失时该跨核项 PENDING（并行交付依赖），不伪造结论。"
+    },
+    {
+      "id": "A4",
+      "description": "兼容性：9 个既有 H2 不删不改，links 仍 52 条；check-run-cards.mjs 与 check-dispatch-pack.mjs 采纳前后均 exit 0；p209Refs 不进入 REQUIRED_SECTIONS，旧卡（无该节）可过。",
+      "how": "check.mjs 实跑两个既有只读 checker（派工目录与 cards 目录参数），并断言 checker 源码未把 p209Refs 加入必需节数组（采纳后仅允许可选解析代码）。"
+    },
+    {
+      "id": "A5",
+      "description": "落卡链路不变：land-six-subject.mjs --check 仍为 0/6 PENDING、exit 0；字节复制机制（L486/L489/L623）未被改动；草案不触发 --apply、不改 24 块状态补丁。",
+      "how": "check.mjs 断言 land 脚本三处锚点存在并运行 --check 取汇总行；本 check 自身不调用 --apply。"
+    },
+    {
+      "id": "A6",
+      "description": "模板与校验器同步：_模板 L44 改为 9 节+待补清单（p209Refs 可选）并附块形状；deep/pack checker 含可选 p209Refs 解析。check.mjs 只读、确定性、两遍逐字节一致；当前 PENDING exit 0，部分采纳 PARTIAL、前置漂移 DRIFT 均 exit 2。",
+      "how": "check.mjs 断言模板与两 checker 的 p209Refs 标记；人工连跑两遍 diff；无写盘/时间戳/随机输出。"
+    }
+  ],
+  "risk": "低风险：纯可选新增节与可选契约键，不进 REQUIRED_SECTIONS、不改 links/evidence 既有行、不动状态补丁与 land 工具。主要风险：① 六卡尚未落盘，若 P-210 先按现状 land 再采纳，需同时改派工源与正式目标并保持字节同文（land --check 的 same/diff 会拦截不一致）；② v4 统一索引由并行通道生成，回填时 sourceSnapshot 哈希须按当时版本重算，本草案所记 4a7be991… 仅为 2027-01-01 生成时点快照；③ P-401 正式题关系未转 active 前，任何非空映射都属伪造，check 会拦截。",
+  "rollback": "删除六卡 `## p209Refs` 整节（位于 sourceRefs 与待补清单之间）、冻结 §4 两个新增键与 §6 变更行、模板 L44 改写与附加段、两个 checker 的可选解析代码块即可；无数据迁移、无状态文件变更。若已 land，回滚派工源后用 land 备份（p210-landing-gates/backups）或重新字节复制恢复正式卡。草案本身只存在于 v4/drafts/p210-six-card-hooks/。",
+  "nonGoals": [
+    "不替 P-210/P-211—P-216 落盘六卡、不应用 24 块状态补丁、不运行 land --apply",
+    "不伪造题卡/题模映射：当前六节合格题集为空，不把 163 条 candidate-not-official 关系或教材主观题 TEXTBOOK-* 挂为 P-209 真题",
+    "不把 P-203 客观样本 id 与 P-209 真题指针合并，不改变 objective.mode=none 与自评不计掌握红线",
+    "不实施 P-209-V3-C1-P03 的 P-205 深链降级渲染改造（仅沿用 unitId 左连原则）",
+    "不改 v1/v2/v3 通道与提案、不改派工包既有文件（本草案只提案）、不 git、不部署不打包"
+  ]
+}

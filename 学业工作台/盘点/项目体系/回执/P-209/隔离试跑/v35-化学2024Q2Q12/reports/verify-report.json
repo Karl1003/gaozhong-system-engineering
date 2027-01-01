@@ -1,0 +1,397 @@
+{
+  "schema": "p209/question-sample-verify/v1",
+  "generatedAt": "2027-01-01",
+  "result": "PASS",
+  "passed": 49,
+  "failed": 0,
+  "total": 49,
+  "summary": {
+    "questions": 11,
+    "images": 90,
+    "imagesByQuestion": {
+      "Q2": 2,
+      "Q3": 3,
+      "Q4": 10,
+      "Q5": 4,
+      "Q6": 9,
+      "Q7": 15,
+      "Q8": 4,
+      "Q9": 5,
+      "Q10": 7,
+      "Q11": 16,
+      "Q12": 15
+    },
+    "countsByQuestion": {
+      "Q2": {
+        "stem": 0,
+        "options": 0,
+        "answer": 0,
+        "analysis": 2,
+        "total": 2
+      },
+      "Q3": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 0,
+        "total": 3
+      },
+      "Q4": {
+        "stem": 0,
+        "options": 8,
+        "answer": 0,
+        "analysis": 2,
+        "total": 10
+      },
+      "Q5": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 1,
+        "total": 4
+      },
+      "Q6": {
+        "stem": 1,
+        "options": 2,
+        "answer": 0,
+        "analysis": 6,
+        "total": 9
+      },
+      "Q7": {
+        "stem": 2,
+        "options": 1,
+        "answer": 0,
+        "analysis": 12,
+        "total": 15
+      },
+      "Q8": {
+        "stem": 0,
+        "options": 1,
+        "answer": 0,
+        "analysis": 3,
+        "total": 4
+      },
+      "Q9": {
+        "stem": 1,
+        "options": 4,
+        "answer": 0,
+        "analysis": 0,
+        "total": 5
+      },
+      "Q10": {
+        "stem": 2,
+        "options": 3,
+        "answer": 0,
+        "analysis": 2,
+        "total": 7
+      },
+      "Q11": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 8,
+        "total": 16
+      },
+      "Q12": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 7,
+        "total": 15
+      }
+    },
+    "assetsTotalBytes": 177279,
+    "textCharsByQuestion": {
+      "2": 355,
+      "3": 321,
+      "4": 288,
+      "5": 390,
+      "6": 319,
+      "7": 232,
+      "8": 438,
+      "9": 488,
+      "10": 369,
+      "11": 403,
+      "12": 257
+    },
+    "defects": {
+      "total": 42,
+      "sourceLevel": 1,
+      "perQuestion": {
+        "Q2": 3,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 3,
+        "Q6": 5,
+        "Q7": 3,
+        "Q8": 4,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 4
+      }
+    },
+    "needsHumanReview": {
+      "entries": 22,
+      "singleImages": 11,
+      "groupEntries": 11,
+      "groupFiles": 79
+    },
+    "dataSha256": "bd426be131f400a7db3a8817bb0cae512ca780c0ab4b7fc845579e6c02873d51",
+    "htmlSha256": "98db53c7c5d939e075cc2a734004b02050cd2a2eb00ab483e73abde4eb23e86f"
+  },
+  "checks": [
+    {
+      "name": "01 schema=p209/question-sample/v1 · version=v1 · questions=11 · questionNumbers=[2..12]",
+      "pass": true,
+      "detail": "schema=p209/question-sample/v1 version=v1 questions=11"
+    },
+    {
+      "name": "02 11 题均为单选题 3 分；答案 D/B/B/A/B/A/B/D/C/C/D 与 selectedChoice、源文一致",
+      "pass": true,
+      "detail": "2D 3B 4B 5A 6B 7A 8B 9D 10C 11C 12D"
+    },
+    {
+      "name": "03 源文切分得 19 题（1—19 连续）；Q2—Q12 标记行号 33/37/41/45/49/53/57/61/65/69/73，Q13 在 L77",
+      "pass": true,
+      "detail": "count=19 lines=33,37,41,45,49,53,57,61,65,69,73"
+    },
+    {
+      "name": "04 源文粘连事实核对：11 题标记前紧贴前题「故选X」、标记后紧接题干非空白；每题均为「正确答案X解析」连续串",
+      "pass": true,
+      "detail": "2:true 3:true 4:true 5:true 6:true 7:true 8:true 9:true 10:true 11:true 12:true"
+    },
+    {
+      "name": "05 清单 90 张、003.jpg—092.jpg 连续（全 jpg）；各题数量与独立扫源一致",
+      "pass": true,
+      "detail": "inv=90 perQ=2,3,10,4,9,15,4,5,7,16,15"
+    },
+    {
+      "name": "06 清单宽高与独立重测值一致（90/90）",
+      "pass": true,
+      "detail": "90/90"
+    },
+    {
+      "name": "07 清单 bytes/sha256 与源文件逐字节一致（90/90）",
+      "pass": true,
+      "detail": "0 不一致"
+    },
+    {
+      "name": "08 清单 role 分布 = stem-figure 5 / stem-formula 7 / option-figure 1 / option-formula 32 / options-table 2 / analysis-figure 2 / analysis-structure 1 / analysis-formula 40",
+      "pass": true,
+      "detail": "{\"analysis-formula\":40,\"option-formula\":32,\"option-figure\":1,\"stem-figure\":5,\"analysis-figure\":2,\"stem-formula\":7,\"options-table\":2,\"analysis-structure\":1}"
+    },
+    {
+      "name": "09 清单 section 分布 = stem 12 / options 35 / analysis 43；每张 srcLine = 源 MD 实际行号且落在本题源行区间（Q2 L33–37 … Q12 L73–77）",
+      "pass": true,
+      "detail": "stem=12 options=35 analysis=43"
+    },
+    {
+      "name": "10 各题 options 图数 = 0/3/8/3/2/1/1/4/3/5/5（Q2—Q12）且等于 counts.options",
+      "pass": true,
+      "detail": "0,3,8,3,2,1,1,4,3,5,5"
+    },
+    {
+      "name": "11 各题三段计数与预期逐题一致，合计 90 图（题面 12 · 选项 35 · 解析 43）",
+      "pass": true,
+      "detail": "Q2{\"stem\":0,\"options\":0,\"answer\":0,\"analysis\":2,\"total\":2} Q3{\"stem\":0,\"options\":3,\"answer\":0,\"analysis\":0,\"total\":3} Q4{\"stem\":0,\"options\":8,\"answer\":0,\"analysis\":2,\"total\":10} Q5{\"stem\":0,\"options\":3,\"answer\":0,\"analysis\":1,\"total\":4} Q6{\"stem\":1,\"options\":2,\"answer\":0,\"analysis\":6,\"total\":9} Q7{\"stem\":2,\"options\":1,\"answer\":0,\"analysis\":12,\"total\":15} Q8{\"stem\":0,\"options\":1,\"answer\":0,\"analysi"
+    },
+    {
+      "name": "12 assets/ 恰为 90 张原图（无多余文件、名字不变）",
+      "pass": true,
+      "detail": "count=90"
+    },
+    {
+      "name": "13 assets 90/90 与源逐字节一致（sha256 + 字节数）",
+      "pass": true,
+      "detail": "90/90"
+    },
+    {
+      "name": "14 assets 总大小 = 清单字节合计且 < 1 MB",
+      "pass": true,
+      "detail": "177279 B"
+    },
+    {
+      "name": "15 独立扫描源 Q2—Q12 区间得图序 = 003.jpg—092.jpg（90 张，无重复）",
+      "pass": true,
+      "detail": "n=90 first=003.jpg last=092.jpg"
+    },
+    {
+      "name": "16 数据块级文档顺序（各题 题面→选项→答案→解析，再按题号）= 源图序 003—092",
+      "pass": true,
+      "detail": "blocks=90 first=003.jpg last=092.jpg"
+    },
+    {
+      "name": "17 图片引用总数 = 90，无重复、无缺图（块引用 90 = 清单 90），且每张被引图都在 assets/",
+      "pass": true,
+      "detail": "refs=90 unique=90"
+    },
+    {
+      "name": "18 全部图块字段齐全（file/width/height/alt/role/srcLine），alt 非空（>6 字符）、srcLine 为正整数",
+      "pass": true,
+      "detail": "blocks=90"
+    },
+    {
+      "name": "19 alt 口径：11 张（013/022/025/033/046/047/048/050/056/064/080）以「据图面：」开头，其余 79 张统一为「公式/符号片段（源图，未转写）」",
+      "pass": true,
+      "detail": "据图面=11 统一=79"
+    },
+    {
+      "name": "20 清单与块级字段一致：每张图的 role/alt/尺寸/行号 = 图片清单；选项图带 option 标记 A/B/C/D",
+      "pass": true,
+      "detail": "inventory ↔ blocks"
+    },
+    {
+      "name": "21 选项模型：Q2 行内文字 4 项；Q3–Q6/Q9–Q12 行内图文 4 项（共 9 题 36 项）；Q7/Q8 为选项表图片（033.jpg / 046.jpg），占位噪声均为 AA BB CC DD",
+      "pass": true,
+      "detail": "inline=9 table=2"
+    },
+    {
+      "name": "22 行内选项 A–D 顺序且首块为以选项字母开头的文本块；Q2 全部纯文本，其余行内题均含图片；Q7/Q8 选项表 alt 以「据图面：」开头",
+      "pass": true,
+      "detail": "labels/block shape"
+    },
+    {
+      "name": "23 Q2：题面无图、行内文字选项含发蓝处理/阳极氧化/表面渗镀/喷涂油漆；解析图 003/004 且含防锈分析（答案 D）",
+      "pass": true,
+      "detail": "003.jpg,004.jpg"
+    },
+    {
+      "name": "24 Q3：选项图 005/006/007，选项含蒸馏法/过滤法/青蒿素/苯甲酸；解析无图且有总评文字",
+      "pass": true,
+      "detail": "005.jpg,006.jpg,007.jpg"
+    },
+    {
+      "name": "25 Q4：选项图 008—015 连续、解析图 016/017；题干含化学用语，选项含凯芙拉，解析含亚铜氨 +1/+2 价判断",
+      "pass": true,
+      "detail": "008.jpg,009.jpg,010.jpg,011.jpg,012.jpg,013.jpg,014.jpg,015.jpg,016.jpg,017.jpg"
+    },
+    {
+      "name": "26 Q5：选项图 018/019（A 图文夹排）与 020（D）、解析图 021；选项 A 首块「A」后接图 018；解析含 VSEPR / 元素周期律 / 泡利原理",
+      "pass": true,
+      "detail": "018.jpg,019.jpg,020.jpg,021.jpg"
+    },
+    {
+      "name": "27 Q6：题面 022、选项 023/024、解析 025—030；含鹰爪甲素/手性碳/同分异构体，保留源文「不等额」",
+      "pass": true,
+      "detail": "022.jpg,023.jpg,024.jpg,025.jpg,026.jpg,027.jpg,028.jpg,029.jpg,030.jpg"
+    },
+    {
+      "name": "28 Q7：题面 031/032、选项表 033、解析 034—045；所有文本块不含占位「AA BB CC DD」；解析含碳酸钠/酚酞",
+      "pass": true,
+      "detail": "031.jpg,032.jpg,033.jpg,034.jpg,035.jpg,036.jpg,037.jpg,038.jpg,039.jpg,040.jpg,041.jpg,042.jpg,043.jpg,044.jpg,045.jpg"
+    },
+    {
+      "name": "29 Q8：选项表 046、解析 047/048/049；所有文本块不含占位「AA BB CC DD」；保留源文「第个碳原子」",
+      "pass": true,
+      "detail": "046.jpg,047.jpg,048.jpg,049.jpg"
+    },
+    {
+      "name": "30 Q9：题面 050、选项 051—054、解析无图；含主族元素 W/X/Y/Z 与元素推断答案；保留源文「X是0」",
+      "pass": true,
+      "detail": "050.jpg,051.jpg,052.jpg,053.jpg,054.jpg"
+    },
+    {
+      "name": "31 Q10：题面 055/056、选项 057/058/059、解析 060/061；含液氨与「（夹持装置略）下列说法」原文",
+      "pass": true,
+      "detail": "055.jpg,056.jpg,057.jpg,058.jpg,059.jpg,060.jpg,061.jpg"
+    },
+    {
+      "name": "32 Q11：题面 062—064、选项 065—069、解析 070—077；选项 A 首块「AI为」以 A 开头；含晶胞/配位数/质量分数分析",
+      "pass": true,
+      "detail": "062.jpg,063.jpg,064.jpg,065.jpg,066.jpg,067.jpg,068.jpg,069.jpg,070.jpg,071.jpg,072.jpg,073.jpg,074.jpg,075.jpg,076.jpg,077.jpg"
+    },
+    {
+      "name": "33 Q12：题面 078—080、选项 081—085、解析 086—092；含同素异形体/熵减；保留源文「0g分子」「0中存在两种氧氧键」",
+      "pass": true,
+      "detail": "078.jpg,079.jpg,080.jpg,081.jpg,082.jpg,083.jpg,084.jpg,085.jpg,086.jpg,087.jpg,088.jpg,089.jpg,090.jpg,091.jpg,092.jpg"
+    },
+    {
+      "name": "34 文本逐字重建：11 题文本块去图、去题号/正确答案/解析标记、去 Q7/Q8 占位噪声后与源段逐字一致（squash 比对）",
+      "pass": true,
+      "detail": "Q2:355 Q3:321 Q4:288 Q5:390 Q6:319 Q7:232 Q8:438 Q9:488 Q10:369 Q11:403 Q12:257"
+    },
+    {
+      "name": "35 源锚点与偏移：11 题 mdStartLine=题号行、mdEndLine=下一题号行；stem/options/answer/analysis 锚点行号与偏移递增且落在题块内",
+      "pass": true,
+      "detail": "2:33-37 3:37-41 4:41-45 5:45-49 6:49-53 7:53-57 8:57-61 9:61-65 10:65-69 11:69-73 12:73-77"
+    },
+    {
+      "name": "36 源缺陷结构完整：卷级 1 + 各题 3/3/3/3/5/3/4/5/4/4/4 = 42 条；id 唯一；where/kind/text 非空",
+      "pass": true,
+      "detail": "total=42 perQ=3,3,3,3,5,3,4,5,4,4,4"
+    },
+    {
+      "name": "37 逐题源缺陷关键词到位（边界粘连、标记粘连、选项形态、OCR/占位/标点疑点等）",
+      "pass": true,
+      "detail": "2:3 3:3 4:3 5:3 6:5 7:3 8:4 9:5 10:4 11:4 12:4"
+    },
+    {
+      "name": "38 卷级缺陷与口径：源 MD 头 images: 325 与「配图：0」矛盾已登记；policy 声明原样拷贝/不改写/不臆补；缺陷文本声明原样保留/只登记",
+      "pass": true,
+      "detail": "HB016-D0"
+    },
+    {
+      "name": "39 needsHumanReview：11 张单图（013/022/025/033/046/047/048/050/056/064/080，分布 Q4/Q7/Q9/Q10/Q11/Q12 各 1、Q6 2、Q8 3）+ 11 组公式片段（每题 1 组，共 79 张）；并集 90 张不重不漏",
+      "pass": true,
+      "detail": "singles=11 groups=11 groupFiles=79"
+    },
+    {
+      "name": "40 needsHumanReview kind/reason：单图 kind 按 figure/options-table/structure 分类；组 kind=formula-fragments 且 reason 含「公式/符号片段未逐张转写」；全部 reason>10 字",
+      "pass": true,
+      "detail": "013.jpg/figure 022.jpg/figure 025.jpg/figure 033.jpg/options-table 046.jpg/options-table 047.jpg/structure 048.jpg/figure 050.jpg/figure 056.jpg/figure 064.jpg/figure 080.jpg/figure"
+    },
+    {
+      "name": "41 index.html 存在且恰含 90 个 <img>，src 全为 assets/ 相对路径（jpg）",
+      "pass": true,
+      "detail": "refs=90"
+    },
+    {
+      "name": "42 HTML 图序 = assets/003.jpg … assets/092.jpg（与源一致）",
+      "pass": true,
+      "detail": "assets/003.jpg … assets/092.jpg"
+    },
+    {
+      "name": "43 HTML 逐题分区计数：11 题各卡图片数 = 源计数；正文（题面+选项）与解答（解析）分区计数正确；Q7/Q8 选项容器内为选项表图且不含占位噪声文本；36 个 class=\"opt\"；导航 12 链接",
+      "pass": true,
+      "detail": "imgs=90 opts=36"
+    },
+    {
+      "name": "44 HTML 无外链/外部资源：无 http(s)://、无 <link>、无外链 script、无 @import、无 url(http)、无协议相对 src/href",
+      "pass": true,
+      "detail": "len=47797"
+    },
+    {
+      "name": "45 HTML 无 base64 内嵌图（data:image）",
+      "pass": true,
+      "detail": "no data:image"
+    },
+    {
+      "name": "46 HTML 双态开关存在且默认隐藏答案：body.answers-hidden、只看题面/显示答案与解析、aria-pressed、classList.toggle、.answers-hidden .solution{display:none;}",
+      "pass": true,
+      "detail": "default hidden"
+    },
+    {
+      "name": "47 HTML hash 路由：#all / #q2..#q12 及 -a 答案态；11 个题目筛选 href 与 data-q；QIDS 列表完整；hashchange 监听",
+      "pass": true,
+      "detail": "routes"
+    },
+    {
+      "name": "48 HTML 90 个 img 的 width/height/alt 与数据一致；90 个 figcaption = 「file · W×H · role 中文名」；11 组答案/解析标题与 ansline（正确答案 <b>字母</b>）齐全",
+      "pass": true,
+      "detail": "90 img attrs + 90 figcaptions + 11 ansline"
+    },
+    {
+      "name": "49 确定性：两次重建 data / index.html / assets(90) 哈希一致",
+      "pass": true,
+      "detail": "data=bd426be131f4 html=98db53c7c5d9 assets=a81e0aafe128"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "E1 Edge 无头渲染证据图（Q2 行内文字题面态 / Q3 行内图文选项题面态 / Q7 选项表题面态 / Q12 答案与解析态）",
+      "pass": true,
+      "detail": "edge-q2.png, edge-q3.png, edge-q7.png, edge-q12-answers.png"
+    }
+  ]
+}

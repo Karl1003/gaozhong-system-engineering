@@ -1,0 +1,4622 @@
+{
+  "schema": "p209/question-sample/v1",
+  "version": "v1",
+  "generatedAt": "2027-01-01",
+  "title": "P-209 v35 · 2024 湖北化学 HB-016 · Q2—Q12 图文混排小样（90 图）",
+  "source": {
+    "paper": "HB-016",
+    "title": "2024-湖北高考-湖北卷-化学-网页正文",
+    "markdown": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-016_2024-湖北高考-湖北卷-化学-网页正文.md",
+    "imageDir": "数据收集/题库与真题/真题Markdown库-2026-12-20/images/HB-016/ext",
+    "splitRegex": "/(\\d{1,2})题型：(单选题|简答题)\\|分值:\\s*(\\d+)分/g",
+    "questionNumbers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "policy": "文本块保留源文逐字不改写、不补写；图片原样拷贝、不改文件名；Q2—Q12 均为单选题 3 分，其中 Q2 为行内文字选项、其余含图题为行内图文选项、Q7/Q8 为选项表图片（源文仅有 AA BB CC DD 占位噪声）；79 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」；11 张图/表/结构/装置/模型图按图面写「据图面：…」并进 needsHumanReview；源缺陷如实登记 sourceDefects，不臆补。",
+    "altPolicy": {
+      "untranscribedFormulaAlt": "公式/符号片段（源图，未转写）",
+      "figureAltPrefix": "据图面：",
+      "humanReviewKinds": [
+        "figure",
+        "options-table",
+        "structure",
+        "formula-fragments"
+      ]
+    },
+    "roleDefinitions": {
+      "stem-figure": "题面：图/表/装置图/结构图（据图面描述）",
+      "stem-formula": "题面：公式/符号片段（源图，未转写）",
+      "option-figure": "选项：示意图/结构图（据图面描述）",
+      "option-formula": "选项：公式/符号片段（源图，未转写）",
+      "options-table": "选项：选项表图片（据图面描述）",
+      "analysis-figure": "解析：图/模型/标注图（据图面描述）",
+      "analysis-structure": "解析：二维结构式（据图面描述）",
+      "analysis-formula": "解析：公式/符号片段（源图，未转写）"
+    }
+  },
+  "sourceDefects": [
+    {
+      "id": "HB016-D0",
+      "scope": "卷级",
+      "where": "md front-matter / 说明行",
+      "kind": "meta-inconsistent",
+      "text": "源 MD 头部 `images: 325`，而正文首行说明写「配图：0」（L21）；与实际 325 个图引用 / 325 张图不一致，属源元信息缺陷。本小样只登记，不改源。"
+    }
+  ],
+  "imageInventory": [
+    {
+      "question": 2,
+      "file": "003.jpg",
+      "width": 71,
+      "height": 41,
+      "bytes": 776,
+      "sha256": "eb266c1ce05e1da24ff832c22864627b7dee8af02b4b84dc56bc0d58224b4242",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 34,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 2,
+      "file": "004.jpg",
+      "width": 78,
+      "height": 42,
+      "bytes": 786,
+      "sha256": "21dab0d22fc0d8c7d280dd439fed8bd0473233d14cd8904e21043fbd4fd08460",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 34,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 3,
+      "file": "005.jpg",
+      "width": 108,
+      "height": 44,
+      "bytes": 1080,
+      "sha256": "f47c33fc514467dfc6667474d4846531f74561660f9e08f4ae3344b19bccba3f",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 37,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 3,
+      "file": "006.jpg",
+      "width": 75,
+      "height": 43,
+      "bytes": 775,
+      "sha256": "6d783bf5f7e3d39551c0bddf10da405e2616d473c43892dbc5886dde51f46a85",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 37,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 3,
+      "file": "007.jpg",
+      "width": 129,
+      "height": 46,
+      "bytes": 1356,
+      "sha256": "44c0c019ec7e3664f088e974d39addbaead88add81c4f65dbf88dc953e68eb92",
+      "role": "option-formula",
+      "section": "options",
+      "option": "B",
+      "srcLine": 37,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "008.jpg",
+      "width": 45,
+      "height": 61,
+      "bytes": 627,
+      "sha256": "642710759450858c13b336a6d67ecfaa1b74c2b242c6d99a61dd12c7152e737b",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 41,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "009.jpg",
+      "width": 303,
+      "height": 83,
+      "bytes": 2773,
+      "sha256": "6b7e56dc4585319ee257637b2336b3ea18b76dda895b45d21a1d136389413013",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 41,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "010.jpg",
+      "width": 55,
+      "height": 53,
+      "bytes": 748,
+      "sha256": "fba7569aea9c3ff279a9048021314a23cafc530f1525997d38181d059909a657",
+      "role": "option-formula",
+      "section": "options",
+      "option": "B",
+      "srcLine": 41,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "011.jpg",
+      "width": 663,
+      "height": 72,
+      "bytes": 5595,
+      "sha256": "6764cf75708c22dbdcf482ee1d23c7b75f15f0d93fb4382b2db3b33e9b15e688",
+      "role": "option-formula",
+      "section": "options",
+      "option": "B",
+      "srcLine": 41,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "012.jpg",
+      "width": 77,
+      "height": 41,
+      "bytes": 859,
+      "sha256": "e387b5d0832f3b83cb3c4ad67d522be316195f04566609e45e480eeb3a1c3d87",
+      "role": "option-formula",
+      "section": "options",
+      "option": "C",
+      "srcLine": 41,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "013.jpg",
+      "width": 380,
+      "height": 59,
+      "bytes": 3621,
+      "sha256": "9b3119ce5500d67c257d7a167e48acb92d74ccb2e9c2bf62a29088079d4dbcb0",
+      "role": "option-figure",
+      "section": "options",
+      "option": "C",
+      "srcLine": 41,
+      "alt": "据图面：p 轨道“肩并肩”重叠形成 π 键的示意图（两组 p 轨道接近并重叠，最后形成环状电子云）；未逐图转写"
+    },
+    {
+      "question": 4,
+      "file": "014.jpg",
+      "width": 727,
+      "height": 105,
+      "bytes": 6274,
+      "sha256": "abe99e02305e08b2f24fcb01c14bea888be9d788d630fee4f4cadded78e13b19",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 41,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "015.jpg",
+      "width": 448,
+      "height": 60,
+      "bytes": 4029,
+      "sha256": "35c807536742abcba14ac8c9237aa1ae3b19b49a375201d9ed15ce7fcf490c2b",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 41,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "016.jpg",
+      "width": 51,
+      "height": 54,
+      "bytes": 595,
+      "sha256": "fd71b0e23a52fca8a18d41b36b632ea16a581c90c17b98d3e6efe0cb2e68e0ea",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 42,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 4,
+      "file": "017.jpg",
+      "width": 88,
+      "height": 36,
+      "bytes": 634,
+      "sha256": "c7e7b841bf04ca4142f144a54a0906d651f9e7f9b479a365b6b6e7b952f88ea1",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 44,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 5,
+      "file": "018.jpg",
+      "width": 95,
+      "height": 38,
+      "bytes": 1009,
+      "sha256": "7eed722f3791417909c4d435ae9da85e7d9e699f5206318dbc6b7c6120c5015d",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 45,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 5,
+      "file": "019.jpg",
+      "width": 102,
+      "height": 40,
+      "bytes": 1048,
+      "sha256": "6888772c93fa11f22da0d5ec00130717eac8f33155f7b3d1840026ace91458cb",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 45,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 5,
+      "file": "020.jpg",
+      "width": 43,
+      "height": 52,
+      "bytes": 636,
+      "sha256": "e9e9f31f41f859a991163706a2af4ac8c50725f392d9ea40312c0dd8560c802e",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 45,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 5,
+      "file": "021.jpg",
+      "width": 48,
+      "height": 55,
+      "bytes": 628,
+      "sha256": "36fab99f1feec5baf4a949a62ceb8f8fb08b43af8f1bd285fbdfae72bdcc19d7",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 49,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 6,
+      "file": "022.jpg",
+      "width": 330,
+      "height": 262,
+      "bytes": 4445,
+      "sha256": "590a0ddb0f3dad976bf32b8d5c7b4ed09e5304557b3550b2701ddea6a9755cd7",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 49,
+      "alt": "据图面：鹰爪甲素的二维键线结构式（含六元环与五元环稠合骨架、过氧桥 —O—O—、环外双键侧链及 —OH 羟基，图上方另标 HO—）；未逐原子转写"
+    },
+    {
+      "question": 6,
+      "file": "023.jpg",
+      "width": 87,
+      "height": 41,
+      "bytes": 988,
+      "sha256": "e2cbfc4af02461f61ebdd81033e956f037ffbd84621288c1464aa45525d165b2",
+      "role": "option-formula",
+      "section": "options",
+      "option": "B",
+      "srcLine": 49,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 6,
+      "file": "024.jpg",
+      "width": 112,
+      "height": 48,
+      "bytes": 1098,
+      "sha256": "e816bf1e81fd38b318da7f65b9201d87e85ff631624b6962e1bcb14d13205ccb",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 49,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 6,
+      "file": "025.jpg",
+      "width": 253,
+      "height": 170,
+      "bytes": 1853,
+      "sha256": "36ade24b2c8472430d8121eab53b4ca1ab10554ead28d4448941b09ab0527e24",
+      "role": "analysis-figure",
+      "section": "analysis",
+      "srcLine": 50,
+      "alt": "据图面：鹰爪甲素结构式加注图（在骨架的 5 个碳位点上标有黑色圆点，用以标示手性碳）；未逐原子转写"
+    },
+    {
+      "question": 6,
+      "file": "026.jpg",
+      "width": 75,
+      "height": 37,
+      "bytes": 757,
+      "sha256": "6bfc3a089c8ceb881ab3507768021621cc5af1f3a3b93d202a1a3781e9016e10",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 51,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 6,
+      "file": "027.jpg",
+      "width": 88,
+      "height": 41,
+      "bytes": 885,
+      "sha256": "9764ea23a03e4361abfef771da3aeb693e54f650c6c1bb15dcfb29abe119b61f",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 52,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 6,
+      "file": "028.jpg",
+      "width": 220,
+      "height": 34,
+      "bytes": 1622,
+      "sha256": "f6513ba188ea577791fa28b6f02cdcba556b277595640c589a356750d912945a",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 52,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 6,
+      "file": "029.jpg",
+      "width": 71,
+      "height": 39,
+      "bytes": 684,
+      "sha256": "913f7434d7631023c52b81d5ad3b494d6549189fa24393a7f70a98772c927726",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 53,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 6,
+      "file": "030.jpg",
+      "width": 103,
+      "height": 37,
+      "bytes": 931,
+      "sha256": "4522f02c3a4db6dc54bc41d8410cbef452de2180ff33dddf48e0fe070d9fc553",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 53,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "031.jpg",
+      "width": 66,
+      "height": 46,
+      "bytes": 798,
+      "sha256": "b0df2c657a3d790eb615677ff1a8f64d2f85f7a14244583ab44d4ee5912a5acc",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 53,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "032.jpg",
+      "width": 142,
+      "height": 40,
+      "bytes": 1343,
+      "sha256": "af01aaefaade0ba3c7cd9b261759d298d90232ceae9642a50a66da712ad2f336",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 53,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "033.jpg",
+      "width": 665,
+      "height": 294,
+      "bytes": 23488,
+      "sha256": "30e449eb89995a39e2e6239c382d56f6c9894367da3eb3df4aed84ddbfb445d8",
+      "role": "options-table",
+      "section": "options",
+      "srcLine": 53,
+      "alt": "据图面：Q7 选项表（列：溶液、现象、化学方程式；A Na₂S 产生淡黄色沉淀；B FeCl₃ 溶液由棕黄色变浅绿色；C CuCl₂ 溶液褪色、产生白色沉淀；D Na₂CO₃（含酚酞）溶液由红色变无色）；表中化学方程式未逐符号转写核对"
+    },
+    {
+      "question": 7,
+      "file": "034.jpg",
+      "width": 30,
+      "height": 30,
+      "bytes": 506,
+      "sha256": "17c1c76aac4e3631d012a1cb4fb8f40b81de88ed253c1b6ece82922f1edf76e4",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 54,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "035.jpg",
+      "width": 376,
+      "height": 39,
+      "bytes": 2661,
+      "sha256": "78e475bf965a74e619a81c78be293e7056cc7df58b6ae4d514625bdbb6aec745",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 54,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "036.jpg",
+      "width": 30,
+      "height": 30,
+      "bytes": 506,
+      "sha256": "17c1c76aac4e3631d012a1cb4fb8f40b81de88ed253c1b6ece82922f1edf76e4",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 54,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "037.jpg",
+      "width": 96,
+      "height": 40,
+      "bytes": 888,
+      "sha256": "c84afa6550b2a2b6ef2e15ed70c04326727ffcd0d55ba5fc8c64ada53d0852cd",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 54,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "038.jpg",
+      "width": 88,
+      "height": 42,
+      "bytes": 853,
+      "sha256": "5c5d9c7c154581458b96be6caf0c194a1faf1e04562a884e1a321a603fe681a8",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 54,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "039.jpg",
+      "width": 30,
+      "height": 30,
+      "bytes": 506,
+      "sha256": "17c1c76aac4e3631d012a1cb4fb8f40b81de88ed253c1b6ece82922f1edf76e4",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 55,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "040.jpg",
+      "width": 517,
+      "height": 39,
+      "bytes": 3665,
+      "sha256": "b9da0d3ca6712fa7d0c54bdcb5b9e7a860cae2547613170cfc6e459c720c3e1c",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 55,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "041.jpg",
+      "width": 30,
+      "height": 30,
+      "bytes": 506,
+      "sha256": "17c1c76aac4e3631d012a1cb4fb8f40b81de88ed253c1b6ece82922f1edf76e4",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 56,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "042.jpg",
+      "width": 571,
+      "height": 44,
+      "bytes": 3627,
+      "sha256": "3a680ae671e0a9dd59e895cf50fcb8eec032ee11817a1e7fc6624ed74614e562",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 56,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "043.jpg",
+      "width": 48,
+      "height": 48,
+      "bytes": 625,
+      "sha256": "5e07eba5833128dc46b08b24d093b8a351b38db12d7e1fc828030c6f2f30c75b",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 57,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "044.jpg",
+      "width": 94,
+      "height": 42,
+      "bytes": 905,
+      "sha256": "5416ed4697e9fec3fe1cacc9179945ad0109ec8749ec8e53de58bc62e3b63ed3",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 57,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 7,
+      "file": "045.jpg",
+      "width": 591,
+      "height": 40,
+      "bytes": 3974,
+      "sha256": "5520fa88202ef82b3aea5f782d1723f88a47999aff710c94af2b08f9f2efba09",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 57,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 8,
+      "file": "046.jpg",
+      "width": 664,
+      "height": 163,
+      "bytes": 16706,
+      "sha256": "fc549977e68ab904830d372d7df45ec1227f16d12c440607a777a5c676bed03e",
+      "role": "options-table",
+      "section": "options",
+      "srcLine": 57,
+      "alt": "据图面：Q8 选项表（列：事实、解释；A 甘油是黏稠液体——甘油分子间的氢键较强；B 王水溶解铂——浓盐酸增强了浓硝酸的氧化性；C 冰的密度小于干冰——冰晶体中水分子的空间利用率相对较低；D 石墨能导电——未杂化的 p 轨道重叠使电子可在整个碳原子平面内运动）"
+    },
+    {
+      "question": 8,
+      "file": "047.jpg",
+      "width": 139,
+      "height": 70,
+      "bytes": 1075,
+      "sha256": "d606f7e726be759a0252d3a09056776e01a03f49aae01aeaee259f94a22441eb",
+      "role": "analysis-structure",
+      "section": "analysis",
+      "srcLine": 58,
+      "alt": "据图面：甘油的二维键线结构式（HO—CH₂—CH(OH)—CH₂—OH，三碳链两端与中间各带一个羟基）；未逐原子转写"
+    },
+    {
+      "question": 8,
+      "file": "048.jpg",
+      "width": 128,
+      "height": 134,
+      "bytes": 2461,
+      "sha256": "e99ed4f6e930ce2ae386276d89866e80af625040a864b2afa57589642bed6e4b",
+      "role": "analysis-figure",
+      "section": "analysis",
+      "srcLine": 60,
+      "alt": "据图面：冰晶体中水分子有序排列的球棍模型图（多个水分子以氢键相连成立体网状结构，空隙较大）；未逐原子转写"
+    },
+    {
+      "question": 8,
+      "file": "049.jpg",
+      "width": 52,
+      "height": 52,
+      "bytes": 594,
+      "sha256": "09ec02e5a6de62b3466152fda072c0c681e68bb31c530a7c6d2e8e9146570432",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 61,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 9,
+      "file": "050.jpg",
+      "width": 289,
+      "height": 197,
+      "bytes": 3189,
+      "sha256": "cf0b991214d854a80f95fd792e0ccd6f36e99e655832519ea2c12b16a9221d46",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 61,
+      "alt": "据图面：离子结构示意式 Z⁺[X—Y—X—W]⁻（中心 Y 的上下各以双键连接一个 X，右侧 X 连 W；方括号左上标 Z⁺、右上标 −）；未代入元素"
+    },
+    {
+      "question": 9,
+      "file": "051.jpg",
+      "width": 90,
+      "height": 46,
+      "bytes": 856,
+      "sha256": "0951179081385cc97ed0878d8f7d7eef3c1b951068fe322d6d0b5dc50b5c5373",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 61,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 9,
+      "file": "052.jpg",
+      "width": 243,
+      "height": 49,
+      "bytes": 1950,
+      "sha256": "007507d7fe56b1def53a37d51630ae601fe71e792cd560e74f34d6f270392d39",
+      "role": "option-formula",
+      "section": "options",
+      "option": "B",
+      "srcLine": 61,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 9,
+      "file": "053.jpg",
+      "width": 78,
+      "height": 41,
+      "bytes": 888,
+      "sha256": "10ecf4227df5ed31667a090f2ed33959d0c53edc2bfa0dde5b6036529f8817fd",
+      "role": "option-formula",
+      "section": "options",
+      "option": "C",
+      "srcLine": 61,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 9,
+      "file": "054.jpg",
+      "width": 109,
+      "height": 44,
+      "bytes": 1098,
+      "sha256": "243d751aaf71261eca24a8ee73aa21028ed91e57aeb0b8af4dfe1b41713d7a10",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 61,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 10,
+      "file": "055.jpg",
+      "width": 143,
+      "height": 62,
+      "bytes": 1304,
+      "sha256": "9419642da721a7899bbeb338879932ecaaaadf0a73ffa69f20f885a62b8e86b3",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 65,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 10,
+      "file": "056.jpg",
+      "width": 465,
+      "height": 178,
+      "bytes": 10108,
+      "sha256": "5b42dc184e9aacaf0b0a4aa5cd5557344fa042ce7b8ea0202a0aa6c923a95de3",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 65,
+      "alt": "据图面：锂与液氨反应实验装置图（分液漏斗盛浓氨水，滴入碱石灰；经干燥管进入干冰-丙酮冷却体系（−77℃）中的双口烧瓶，瓶内有锂片；末端接干燥管）；未逐部件转写"
+    },
+    {
+      "question": 10,
+      "file": "057.jpg",
+      "width": 77,
+      "height": 45,
+      "bytes": 828,
+      "sha256": "f5750bd83252b2bb36d3abf5aef75e24ab0bb65385eeff2fa80c64d33c8d64c3",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 65,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 10,
+      "file": "058.jpg",
+      "width": 62,
+      "height": 43,
+      "bytes": 741,
+      "sha256": "42169fdab7ea9af39a0050298a39c4f35f3e50139a9061f673b20c90c6b4bdc1",
+      "role": "option-formula",
+      "section": "options",
+      "option": "C",
+      "srcLine": 65,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 10,
+      "file": "059.jpg",
+      "width": 380,
+      "height": 60,
+      "bytes": 2910,
+      "sha256": "7898efb3216053f33493a544da9d965118f3e38627fe089e1d10ac899ad179bd",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 65,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 10,
+      "file": "060.jpg",
+      "width": 118,
+      "height": 47,
+      "bytes": 1168,
+      "sha256": "b14817aed68641685c3fefa57da2618c380efa436d18cf71bd608266151a5c6e",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 10,
+      "file": "061.jpg",
+      "width": 369,
+      "height": 59,
+      "bytes": 2531,
+      "sha256": "ce5531842298c38942c8e83a5652aa90cba4089aca9f4a2e73e69ceb603c6135",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "062.jpg",
+      "width": 57,
+      "height": 44,
+      "bytes": 775,
+      "sha256": "1323babcf8fcb3da25600cb5e31b1a04a725db6880d507dfc93df6046ae4cc09",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "063.jpg",
+      "width": 97,
+      "height": 42,
+      "bytes": 853,
+      "sha256": "9b39adc7e3359fbee2b21c8911526394a5e0269da105791b13ac3b91bc0da1fe",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "064.jpg",
+      "width": 440,
+      "height": 108,
+      "bytes": 7558,
+      "sha256": "45ce48ddbd5d266d111ce24d7242ef39dd26590920926d799a138e8790b589ec",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 69,
+      "alt": "据图面：Au–Cu 合金的三种晶胞结构图（I/II/III；图例：实心球 Au、空心球 Cu；I 为立方体顶点与体心，II 为顶点与面心，III 为顶点与内部/面心组合）；未逐个原子计数"
+    },
+    {
+      "question": 11,
+      "file": "065.jpg",
+      "width": 52,
+      "height": 42,
+      "bytes": 770,
+      "sha256": "47be33cffa537d560ed4af225619a4a742969dbfb20b677d4567400ee7b73451",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "066.jpg",
+      "width": 48,
+      "height": 53,
+      "bytes": 629,
+      "sha256": "4216e7f9bad96c8415a02a0899043b8415e9d7d33f936b01fa1c921e2b142b31",
+      "role": "option-formula",
+      "section": "options",
+      "option": "B",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "067.jpg",
+      "width": 232,
+      "height": 44,
+      "bytes": 1837,
+      "sha256": "af1d86a56bc3b07848a165078e836cafc1cca141c89518be6065273ce6ac5685",
+      "role": "option-formula",
+      "section": "options",
+      "option": "C",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "068.jpg",
+      "width": 58,
+      "height": 44,
+      "bytes": 675,
+      "sha256": "d4bf24b03298e703a511577773726ef4712b4431ed4b3c4d33998cfa16fd4f7d",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "069.jpg",
+      "width": 54,
+      "height": 56,
+      "bytes": 684,
+      "sha256": "d12c81da3635bcad2865941078b7c5a92012f85c191a6d0e51940b9fd6c3ab22",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 69,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "070.jpg",
+      "width": 290,
+      "height": 31,
+      "bytes": 1952,
+      "sha256": "1758c3b7f75c31d9129d34631887a265aab7c121668f149b4f62f08a21d3df00",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 70,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "071.jpg",
+      "width": 47,
+      "height": 72,
+      "bytes": 698,
+      "sha256": "268df357f9c14e1ee20b7b64849037d15bff618f63f840e827c96977fa0ff081",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 72,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "072.jpg",
+      "width": 87,
+      "height": 31,
+      "bytes": 732,
+      "sha256": "9fca2d8a04b454512ae3b29474b2d59bf71c5e1c7b195bcfe7eb6f03435f8d9e",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 72,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "073.jpg",
+      "width": 129,
+      "height": 29,
+      "bytes": 1019,
+      "sha256": "1c31c0a48d11f32863e276fa146b858875d9b04184ed1164f7433072125113f7",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "074.jpg",
+      "width": 129,
+      "height": 29,
+      "bytes": 1019,
+      "sha256": "1c31c0a48d11f32863e276fa146b858875d9b04184ed1164f7433072125113f7",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "075.jpg",
+      "width": 144,
+      "height": 40,
+      "bytes": 1148,
+      "sha256": "2c532b416ea9a7e946d713377205961df8f76778c72a0142910c5de3ae6214b6",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "076.jpg",
+      "width": 144,
+      "height": 40,
+      "bytes": 1147,
+      "sha256": "6afe5ac2140b3ae544f7e147f611b1639da21bd60976f00d9bdb31f1486eeb5f",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 11,
+      "file": "077.jpg",
+      "width": 129,
+      "height": 29,
+      "bytes": 1019,
+      "sha256": "1c31c0a48d11f32863e276fa146b858875d9b04184ed1164f7433072125113f7",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "078.jpg",
+      "width": 50,
+      "height": 56,
+      "bytes": 673,
+      "sha256": "55ec4569977af8ba9829c8c3c7adacca41fc15285aa5f9e0bf8ad6b78b9148ee",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "079.jpg",
+      "width": 48,
+      "height": 58,
+      "bytes": 677,
+      "sha256": "c0877889070fa85d664235ee83114592f535a462889cc3e77b64ac8419a775e2",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "080.jpg",
+      "width": 407,
+      "height": 185,
+      "bytes": 5902,
+      "sha256": "0a7525bb4b759ed12ed455d93297403cf66b2a15531ef856eabc119215a199f5",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 73,
+      "alt": "据图面：O₈ 分子的平行六面体结构示意图（8 个 O 原子位于平行六面体顶点，以实线和虚线表示两种氧氧键）；未逐键转写"
+    },
+    {
+      "question": 12,
+      "file": "081.jpg",
+      "width": 50,
+      "height": 56,
+      "bytes": 673,
+      "sha256": "55ec4569977af8ba9829c8c3c7adacca41fc15285aa5f9e0bf8ad6b78b9148ee",
+      "role": "option-formula",
+      "section": "options",
+      "option": "A",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "082.jpg",
+      "width": 48,
+      "height": 58,
+      "bytes": 677,
+      "sha256": "c0877889070fa85d664235ee83114592f535a462889cc3e77b64ac8419a775e2",
+      "role": "option-formula",
+      "section": "options",
+      "option": "B",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "083.jpg",
+      "width": 50,
+      "height": 56,
+      "bytes": 673,
+      "sha256": "55ec4569977af8ba9829c8c3c7adacca41fc15285aa5f9e0bf8ad6b78b9148ee",
+      "role": "option-formula",
+      "section": "options",
+      "option": "C",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "084.jpg",
+      "width": 48,
+      "height": 58,
+      "bytes": 677,
+      "sha256": "c0877889070fa85d664235ee83114592f535a462889cc3e77b64ac8419a775e2",
+      "role": "option-formula",
+      "section": "options",
+      "option": "C",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "085.jpg",
+      "width": 48,
+      "height": 58,
+      "bytes": 677,
+      "sha256": "c0877889070fa85d664235ee83114592f535a462889cc3e77b64ac8419a775e2",
+      "role": "option-formula",
+      "section": "options",
+      "option": "D",
+      "srcLine": 73,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "086.jpg",
+      "width": 34,
+      "height": 46,
+      "bytes": 528,
+      "sha256": "d256ed1d0cc7e9383c7ad3fae17dfa863b4d213541d4815ffb7ced8ac2bbcb51",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 74,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "087.jpg",
+      "width": 34,
+      "height": 46,
+      "bytes": 528,
+      "sha256": "d256ed1d0cc7e9383c7ad3fae17dfa863b4d213541d4815ffb7ced8ac2bbcb51",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 76,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "088.jpg",
+      "width": 40,
+      "height": 52,
+      "bytes": 551,
+      "sha256": "08aa302a3c9c926e3f298ac0ac5ec60c3b643d99cfc4d0a003485a7f09bb7ba3",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 76,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "089.jpg",
+      "width": 34,
+      "height": 46,
+      "bytes": 528,
+      "sha256": "d256ed1d0cc7e9383c7ad3fae17dfa863b4d213541d4815ffb7ced8ac2bbcb51",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 77,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "090.jpg",
+      "width": 40,
+      "height": 52,
+      "bytes": 551,
+      "sha256": "08aa302a3c9c926e3f298ac0ac5ec60c3b643d99cfc4d0a003485a7f09bb7ba3",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 77,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "091.jpg",
+      "width": 40,
+      "height": 52,
+      "bytes": 551,
+      "sha256": "08aa302a3c9c926e3f298ac0ac5ec60c3b643d99cfc4d0a003485a7f09bb7ba3",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 77,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 12,
+      "file": "092.jpg",
+      "width": 34,
+      "height": 46,
+      "bytes": 528,
+      "sha256": "d256ed1d0cc7e9383c7ad3fae17dfa863b4d213541d4815ffb7ced8ac2bbcb51",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 77,
+      "alt": "公式/符号片段（源图，未转写）"
+    }
+  ],
+  "questions": [
+    {
+      "question": 2,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "2024年5月8日，我国第三艘航空母舰福建舰顺利完成首次海试。舰体表面需要采取有效的防锈措施，下列防锈措施中不形成表面钝化膜的是（ ）",
+          "srcLine": 33
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内文字选项（源文单字母后接文字，空格分隔）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A发蓝处理",
+                "srcLine": 33
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B阳极氧化",
+                "srcLine": 33
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C表面渗镀",
+                "srcLine": 33
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D喷涂油漆",
+                "srcLine": 33
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "D",
+      "selectedChoice": "D",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "D",
+          "srcLine": 33
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题结合时事，考查了化学工艺的工业用途",
+          "srcLine": 33
+        },
+        {
+          "type": "text",
+          "text": "A、发蓝处理是一种热处理工艺，用于钢材钢件，将其中所含的铁氧化成磁性氧化铁（",
+          "srcLine": 34
+        },
+        {
+          "type": "image",
+          "file": "003.jpg",
+          "width": 71,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 34
+        },
+        {
+          "type": "text",
+          "text": "），呈现亮蓝色（也会有灰黑色或深黑色，与反应条件有关），在表面形成",
+          "srcLine": 34
+        },
+        {
+          "type": "image",
+          "file": "004.jpg",
+          "width": 78,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 34
+        },
+        {
+          "type": "text",
+          "text": "，钝化膜，正确",
+          "srcLine": 34
+        },
+        {
+          "type": "text",
+          "text": "B、阳极氧化又称阳极保护，被保护金属与电源正极相连，表面被氧化形成一层氧化膜，正确",
+          "srcLine": 35
+        },
+        {
+          "type": "text",
+          "text": "C、表面渗镀是一种表面处理的方法，在高温下将气态、固态或熔化状态的欲渗镀的物质（金属或非金属元素）通过扩散作用从被渗镀的金属的表面渗入内部，在表层形成合金镀层，正确",
+          "srcLine": 36
+        },
+        {
+          "type": "text",
+          "text": "D、喷涂油漆只是在金属表面喷涂其他物质来隔绝氧气，没有使金属自身发生变化、形成钝化膜，错误故选D",
+          "srcLine": 37
+        }
+      ],
+      "counts": {
+        "stem": 0,
+        "options": 0,
+        "answer": 0,
+        "analysis": 2,
+        "total": 2
+      },
+      "sourceRefs": {
+        "mdStartLine": 33,
+        "mdEndLine": 37,
+        "mdStartOffset": 1121,
+        "mdEndOffset": 1577,
+        "anchors": {
+          "stem": {
+            "line": 33,
+            "offset": 1121
+          },
+          "optionsStart": {
+            "line": 33,
+            "offset": 1188
+          },
+          "answer": {
+            "line": 33,
+            "offset": 1215
+          },
+          "analysis": {
+            "line": 33,
+            "offset": 1218
+          }
+        },
+        "images": [
+          {
+            "file": "003.jpg",
+            "line": 34,
+            "section": "analysis"
+          },
+          {
+            "file": "004.jpg",
+            "line": 34,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q2-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「2题型：单选题|分值: 3分」紧贴 Q1 解析末「…正确故选C 」之后，且标记后紧接题干「2024年5月8日…」（L33）；已按切分正则剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q2-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…的是（ ）A发蓝处理…D喷涂油漆正确答案D解析本题结合时事…」中「正确答案」「D」「解析」与选项 D、解析正文连续无分隔（L33）；解析末「…错误故选D」后又紧贴下一题标记；已按标记剥离。"
+        },
+        {
+          "id": "Q2-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联：「…（ ）A发蓝处理 B阳极氧化 C表面渗镀 D喷涂油漆」——选项号只有单字母（无「A.」「A、」），选项间仅以空格分隔（L33）；按行内选项拆四项，文字逐字保留。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": null,
+          "files": [
+            "003.jpg",
+            "004.jpg"
+          ],
+          "count": 2,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 2 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 3,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "关于物质的分离、提纯，下列说法错误的是（ ）",
+          "srcLine": 37
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A蒸馏法分离",
+                "srcLine": 37
+              },
+              {
+                "type": "image",
+                "file": "005.jpg",
+                "width": 108,
+                "height": 44,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 37
+              },
+              {
+                "type": "text",
+                "text": "和",
+                "srcLine": 37
+              },
+              {
+                "type": "image",
+                "file": "006.jpg",
+                "width": 75,
+                "height": 43,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 37
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B过滤法分离苯酚和",
+                "srcLine": 37
+              },
+              {
+                "type": "image",
+                "file": "007.jpg",
+                "width": 129,
+                "height": 46,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 37
+              },
+              {
+                "type": "text",
+                "text": "溶液",
+                "srcLine": 37
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C萃取和柱色谱法从青蒿中提取分离青蒿素",
+                "srcLine": 37
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D重结晶法提纯含有少量食盐和泥沙的苯甲酸",
+                "srcLine": 37
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "B",
+      "selectedChoice": "B",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 37
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了物质分离提纯的方法，涉及物质状态、物理性质，侧重基础知识",
+          "srcLine": 37
+        },
+        {
+          "type": "text",
+          "text": "A、二者分别是甲烷的二氯代物和四氯代物，氯原子数越多，沸点越低。常温下前者为气态，后者为油状液态，沸点相差大，可以蒸馏分离，正确",
+          "srcLine": 38
+        },
+        {
+          "type": "text",
+          "text": "B、二者都具有水溶性，难以通过过滤分离，且过滤方法通常用来分离固体和液体，错误",
+          "srcLine": 39
+        },
+        {
+          "type": "text",
+          "text": "C、萃取使青蒿中的青蒿素溶于有机溶液，通过柱色谱法，使青蒿素吸附在色谱柱上，再用极性溶剂将其洗脱，得到纯净的青蒿素，正确",
+          "srcLine": 40
+        },
+        {
+          "type": "text",
+          "text": "D、氯化钠和苯甲酸溶解度相差较大，可通过重结晶将低温下溶解度较小的苯甲酸分离出来，正确故选B",
+          "srcLine": 41
+        }
+      ],
+      "counts": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 0,
+        "total": 3
+      },
+      "sourceRefs": {
+        "mdStartLine": 37,
+        "mdEndLine": 41,
+        "mdStartOffset": 1591,
+        "mdEndOffset": 2050,
+        "anchors": {
+          "stem": {
+            "line": 37,
+            "offset": 1591
+          },
+          "optionsStart": {
+            "line": 37,
+            "offset": 1613
+          },
+          "answer": {
+            "line": 37,
+            "offset": 1788
+          },
+          "analysis": {
+            "line": 37,
+            "offset": 1791
+          }
+        },
+        "images": [
+          {
+            "file": "005.jpg",
+            "line": 37,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "006.jpg",
+            "line": 37,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "007.jpg",
+            "line": 37,
+            "section": "options",
+            "option": "B"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q3-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「3题型：单选题|分值: 3分」紧贴 Q2 解析末「…错误故选D 」之后，标记后紧接「关于物质的分离、提纯…」（L37）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q3-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…D重结晶法提纯含有少量食盐和泥沙的苯甲酸正确答案B解析本题考查了物质分离提纯的方法…」中「正确答案」「B」「解析」与选项 D、解析正文连续无分隔（L37）；已按标记剥离。"
+        },
+        {
+          "id": "Q3-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联且含图：A「蒸馏法分离![005]和![006]」、B「过滤法分离苯酚和![007]溶液」、C/D 纯文字，选项间仅以空格分隔、选项号只有单字母（L37）；按行内图文选项拆四项。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": null,
+          "files": [
+            "005.jpg",
+            "006.jpg",
+            "007.jpg"
+          ],
+          "count": 3,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 3 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 4,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "化学用语可以表达化学过程，下列化学用语表达错误的是（ ）",
+          "srcLine": 41
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A用电子式表示",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "008.jpg",
+                "width": 45,
+                "height": 61,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              },
+              {
+                "type": "text",
+                "text": "的形成：",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "009.jpg",
+                "width": 303,
+                "height": 83,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B亚铜氨溶液除去合成氨原料气中的",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "010.jpg",
+                "width": 55,
+                "height": 53,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              },
+              {
+                "type": "text",
+                "text": "：",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "011.jpg",
+                "width": 663,
+                "height": 72,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C用电子云轮廓图示意",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "012.jpg",
+                "width": 77,
+                "height": 41,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              },
+              {
+                "type": "text",
+                "text": "键的形成：",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "013.jpg",
+                "width": 380,
+                "height": 59,
+                "alt": "据图面：p 轨道“肩并肩”重叠形成 π 键的示意图（两组 p 轨道接近并重叠，最后形成环状电子云）；未逐图转写",
+                "role": "option-figure",
+                "srcLine": 41
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D制备芳纶纤维凯芙拉：",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "014.jpg",
+                "width": 727,
+                "height": 105,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "015.jpg",
+                "width": 448,
+                "height": 60,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "B",
+      "selectedChoice": "B",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 41
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了化学用语的使用，兼顾方程式书写的考查",
+          "srcLine": 41
+        },
+        {
+          "type": "text",
+          "text": "A、Cl在第七主族，书写电子式时最外层7个电子围绕其呈2、2、2、1分布，在形成",
+          "srcLine": 42
+        },
+        {
+          "type": "image",
+          "file": "016.jpg",
+          "width": 51,
+          "height": 54,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 42
+        },
+        {
+          "type": "text",
+          "text": "时两个单电子结合成共价电子键，正确",
+          "srcLine": 42
+        },
+        {
+          "type": "text",
+          "text": "B、亚铜氨中铜元素为+1价，而选项所给离子中铜元素为+2价，错误",
+          "srcLine": 43
+        },
+        {
+          "type": "text",
+          "text": "C、",
+          "srcLine": 44
+        },
+        {
+          "type": "image",
+          "file": "017.jpg",
+          "width": 88,
+          "height": 36,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 44
+        },
+        {
+          "type": "text",
+          "text": "键的形成过程为：两个原子的p轨道“肩并肩”重叠，即为图所示，正确",
+          "srcLine": 44
+        },
+        {
+          "type": "text",
+          "text": "D、两种单体在缩聚时，首尾的一对单体只脱去1分子水，其余（n-1）对单体脱去2分子水，故一共脱水（2n-1），正确故选B",
+          "srcLine": 45
+        }
+      ],
+      "counts": {
+        "stem": 0,
+        "options": 8,
+        "answer": 0,
+        "analysis": 2,
+        "total": 10
+      },
+      "sourceRefs": {
+        "mdStartLine": 41,
+        "mdEndLine": 45,
+        "mdStartOffset": 2064,
+        "mdEndOffset": 2749,
+        "anchors": {
+          "stem": {
+            "line": 41,
+            "offset": 2064
+          },
+          "optionsStart": {
+            "line": 41,
+            "offset": 2092
+          },
+          "answer": {
+            "line": 41,
+            "offset": 2449
+          },
+          "analysis": {
+            "line": 41,
+            "offset": 2452
+          }
+        },
+        "images": [
+          {
+            "file": "008.jpg",
+            "line": 41,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "009.jpg",
+            "line": 41,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "010.jpg",
+            "line": 41,
+            "section": "options",
+            "option": "B"
+          },
+          {
+            "file": "011.jpg",
+            "line": 41,
+            "section": "options",
+            "option": "B"
+          },
+          {
+            "file": "012.jpg",
+            "line": 41,
+            "section": "options",
+            "option": "C"
+          },
+          {
+            "file": "013.jpg",
+            "line": 41,
+            "section": "options",
+            "option": "C"
+          },
+          {
+            "file": "014.jpg",
+            "line": 41,
+            "section": "options",
+            "option": "D"
+          },
+          {
+            "file": "015.jpg",
+            "line": 41,
+            "section": "options",
+            "option": "D"
+          },
+          {
+            "file": "016.jpg",
+            "line": 42,
+            "section": "analysis"
+          },
+          {
+            "file": "017.jpg",
+            "line": 44,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q4-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「4题型：单选题|分值: 3分」紧贴 Q3 解析末「…正确故选B 」之后，标记后紧接「化学用语可以表达化学过程…」（L41）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q4-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…D制备芳纶纤维凯芙拉：![014]![015]正确答案B解析本题考查了化学用语的使用…」中「正确答案」「B」「解析」紧贴选项 D 末图与解析正文（L41）；已按标记剥离。"
+        },
+        {
+          "id": "Q4-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联且每项含图：A 含 008/009、B 含 010/011、C 含 012/013、D 含 014/015，选项间仅以空格分隔（L41）；按行内图文选项拆四项。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "013.jpg",
+          "kind": "figure",
+          "reason": "图/结构/装置/模型图：alt 为「据图面」描述，未逐字或逐原子转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "008.jpg",
+            "009.jpg",
+            "010.jpg",
+            "011.jpg",
+            "012.jpg",
+            "014.jpg",
+            "015.jpg",
+            "016.jpg",
+            "017.jpg"
+          ],
+          "count": 9,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 9 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 5,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "基本概念和理论是化学思维的基石。下列叙述错误的是（ ）",
+          "srcLine": 45
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A",
+                "srcLine": 45
+              },
+              {
+                "type": "image",
+                "file": "018.jpg",
+                "width": 95,
+                "height": 38,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 45
+              },
+              {
+                "type": "text",
+                "text": "理论认为",
+                "srcLine": 45
+              },
+              {
+                "type": "image",
+                "file": "019.jpg",
+                "width": 102,
+                "height": 40,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 45
+              },
+              {
+                "type": "text",
+                "text": "模型与分子的空间结构相同",
+                "srcLine": 45
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B元素性质随着原子序数递增而呈周期性变化的规律称为元素周期律",
+                "srcLine": 45
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C泡利原理认为一个原子轨道内最多只能容纳两个自旋相反的电子",
+                "srcLine": 45
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D",
+                "srcLine": 45
+              },
+              {
+                "type": "image",
+                "file": "020.jpg",
+                "width": 43,
+                "height": 52,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 45
+              },
+              {
+                "type": "text",
+                "text": "杂化轨道由1个s轨道和3个p轨道混杂而成",
+                "srcLine": 45
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "A",
+      "selectedChoice": "A",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "A",
+          "srcLine": 45
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了元素、原子和分子的相关理论",
+          "srcLine": 45
+        },
+        {
+          "type": "text",
+          "text": "A、VSEPR模型包括孤电子对，而分子的空间结构则不考虑孤电子对占据的位置，当分子不含孤电子对时二者相同，分子含有孤电子对时二者不同。如：水分子的VSEPR模型为四面体型，而其空间结构为V型，两种结构不同，错误",
+          "srcLine": 46
+        },
+        {
+          "type": "text",
+          "text": "B、元素性质随着原子序数递增而呈周期性变化的规律，叫元素周期律，这种周期性变化是原子核外电子排布周期性变化的结果，正确",
+          "srcLine": 47
+        },
+        {
+          "type": "text",
+          "text": "C、泡利不相容原理：一个原子轨道最多只能容纳两个电子，且二者自旋状态相反，正确",
+          "srcLine": 48
+        },
+        {
+          "type": "text",
+          "text": "D、1个s轨道和3个p轨道混杂，形成4个能量相同、方向不同的轨道，称为",
+          "srcLine": 49
+        },
+        {
+          "type": "image",
+          "file": "021.jpg",
+          "width": 48,
+          "height": 55,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 49
+        },
+        {
+          "type": "text",
+          "text": "杂化轨道，正确故选A",
+          "srcLine": 49
+        }
+      ],
+      "counts": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 1,
+        "total": 4
+      },
+      "sourceRefs": {
+        "mdStartLine": 45,
+        "mdEndLine": 49,
+        "mdStartOffset": 2763,
+        "mdEndOffset": 3328,
+        "anchors": {
+          "stem": {
+            "line": 45,
+            "offset": 2763
+          },
+          "optionsStart": {
+            "line": 45,
+            "offset": 2790
+          },
+          "answer": {
+            "line": 45,
+            "offset": 3005
+          },
+          "analysis": {
+            "line": 45,
+            "offset": 3008
+          }
+        },
+        "images": [
+          {
+            "file": "018.jpg",
+            "line": 45,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "019.jpg",
+            "line": 45,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "020.jpg",
+            "line": 45,
+            "section": "options",
+            "option": "D"
+          },
+          {
+            "file": "021.jpg",
+            "line": 49,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q5-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「5题型：单选题|分值: 3分」紧贴 Q4 解析末「…正确故选B 」之后，标记后紧接「基本概念和理论是化学思维的基石…」（L45）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q5-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…D![020]杂化轨道由1个s轨道和3个p轨道混杂而成正确答案A解析本题考查了元素、原子和分子的相关理论…」中「正确答案」「A」「解析」连续无分隔（L45）；已按标记剥离。"
+        },
+        {
+          "id": "Q5-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联且含图：A 以图 ![018] 开头含 ![019]、D 含 ![020]，B/C 为纯文字，选项间仅以空格分隔（L45）；按行内图文选项拆四项。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": null,
+          "files": [
+            "018.jpg",
+            "019.jpg",
+            "020.jpg",
+            "021.jpg"
+          ],
+          "count": 4,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 4 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 6,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "鹰爪甲素（如图）可从治疗疟疾的有效药物鹰爪根中分离得到。下列说法错误的是（ ）",
+          "srcLine": 49
+        },
+        {
+          "type": "image",
+          "file": "022.jpg",
+          "width": 330,
+          "height": 262,
+          "alt": "据图面：鹰爪甲素的二维键线结构式（含六元环与五元环稠合骨架、过氧桥 —O—O—、环外双键侧链及 —OH 羟基，图上方另标 HO—）；未逐原子转写",
+          "role": "stem-figure",
+          "srcLine": 49
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A有5个手性碳",
+                "srcLine": 49
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B在",
+                "srcLine": 49
+              },
+              {
+                "type": "image",
+                "file": "023.jpg",
+                "width": 87,
+                "height": 41,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 49
+              },
+              {
+                "type": "text",
+                "text": "条件下干燥样品",
+                "srcLine": 49
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C同分异构体的结构中不可能含有苯环",
+                "srcLine": 49
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D红外光谱中出现了",
+                "srcLine": 49
+              },
+              {
+                "type": "image",
+                "file": "024.jpg",
+                "width": 112,
+                "height": 48,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 49
+              },
+              {
+                "type": "text",
+                "text": "以上的吸收峰",
+                "srcLine": 49
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "B",
+      "selectedChoice": "B",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 49
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了陌生有机化合物的结构和性质",
+          "srcLine": 49
+        },
+        {
+          "type": "text",
+          "text": "A、手性碳是指连接了四个不同基团的碳原子，如图所示，鹰爪甲素中有5个手性碳，正确",
+          "srcLine": 50
+        },
+        {
+          "type": "image",
+          "file": "025.jpg",
+          "width": 253,
+          "height": 170,
+          "alt": "据图面：鹰爪甲素结构式加注图（在骨架的 5 个碳位点上标有黑色圆点，用以标示手性碳）；未逐原子转写",
+          "role": "analysis-figure",
+          "srcLine": 50
+        },
+        {
+          "type": "text",
+          "text": "B、该化合物含有过氧化键，不稳定，在高温条件下易分解。",
+          "srcLine": 51
+        },
+        {
+          "type": "image",
+          "file": "026.jpg",
+          "width": 75,
+          "height": 37,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 51
+        },
+        {
+          "type": "text",
+          "text": "干燥易导致过氧化键分解破坏鹰爪甲素的结构，错误",
+          "srcLine": 51
+        },
+        {
+          "type": "text",
+          "text": "C、鹰爪甲素的分子式为",
+          "srcLine": 52
+        },
+        {
+          "type": "image",
+          "file": "027.jpg",
+          "width": 88,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 52
+        },
+        {
+          "type": "text",
+          "text": "，若同分异构体含有苯环，则最多有",
+          "srcLine": 52
+        },
+        {
+          "type": "image",
+          "file": "028.jpg",
+          "width": 220,
+          "height": 34,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 52
+        },
+        {
+          "type": "text",
+          "text": "个H，与鹰爪甲素中氢原子数不等额，所以鹰爪甲素的同分异构体结构中不可能含有苯环，正确",
+          "srcLine": 52
+        },
+        {
+          "type": "text",
+          "text": "D、分子中含有",
+          "srcLine": 53
+        },
+        {
+          "type": "image",
+          "file": "029.jpg",
+          "width": 71,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "时，红外光谱会有",
+          "srcLine": 53
+        },
+        {
+          "type": "image",
+          "file": "030.jpg",
+          "width": 103,
+          "height": 37,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "以上的吸收峰出现，鹰爪甲素中有羟基，即含有氢氧键，会有这类吸收峰出现，正确故选B",
+          "srcLine": 53
+        }
+      ],
+      "counts": {
+        "stem": 1,
+        "options": 2,
+        "answer": 0,
+        "analysis": 6,
+        "total": 9
+      },
+      "sourceRefs": {
+        "mdStartLine": 49,
+        "mdEndLine": 53,
+        "mdStartOffset": 3342,
+        "mdEndOffset": 4021,
+        "anchors": {
+          "stem": {
+            "line": 49,
+            "offset": 3342
+          },
+          "optionsStart": {
+            "line": 49,
+            "offset": 3418
+          },
+          "answer": {
+            "line": 49,
+            "offset": 3547
+          },
+          "analysis": {
+            "line": 49,
+            "offset": 3550
+          }
+        },
+        "images": [
+          {
+            "file": "022.jpg",
+            "line": 49,
+            "section": "stem"
+          },
+          {
+            "file": "023.jpg",
+            "line": 49,
+            "section": "options",
+            "option": "B"
+          },
+          {
+            "file": "024.jpg",
+            "line": 49,
+            "section": "options",
+            "option": "D"
+          },
+          {
+            "file": "025.jpg",
+            "line": 50,
+            "section": "analysis"
+          },
+          {
+            "file": "026.jpg",
+            "line": 51,
+            "section": "analysis"
+          },
+          {
+            "file": "027.jpg",
+            "line": 52,
+            "section": "analysis"
+          },
+          {
+            "file": "028.jpg",
+            "line": 52,
+            "section": "analysis"
+          },
+          {
+            "file": "029.jpg",
+            "line": 53,
+            "section": "analysis"
+          },
+          {
+            "file": "030.jpg",
+            "line": 53,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q6-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「6题型：单选题|分值: 3分」紧贴 Q5 解析末「…正确故选A 」之后，标记后紧接「鹰爪甲素（如图）…」（L49）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q6-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…D红外光谱中出现了![024]以上的吸收峰正确答案B解析本题考查了陌生有机化合物的结构和性质…」中「正确答案」「B」「解析」连续无分隔（L49）；已按标记剥离。"
+        },
+        {
+          "id": "Q6-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联且含图：B 含 ![023]、D 含 ![024]，选项间仅以空格分隔（L49）；按行内图文选项拆四项。"
+        },
+        {
+          "id": "Q6-D4",
+          "where": "题干/解析配图位置",
+          "kind": "figure-position",
+          "text": "题干「…下列说法错误的是（ ）」后紧跟图 ![022]（鹰爪甲素结构式）且与选项 A 无分隔；解析 A 段末「…正确」后又紧跟图 ![025]（手性碳标注图）并带行尾空格（L49–L50）；按源顺序保留。"
+        },
+        {
+          "id": "Q6-D5",
+          "where": "解析 C",
+          "kind": "suspect-ocr-residue",
+          "text": "解析 C「…与鹰爪甲素中氢原子数不等额」中「不等额」疑为「不相等」或「不等」之误（L52）；源文如此，原样保留，待人工复核。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "022.jpg",
+          "kind": "figure",
+          "reason": "图/结构/装置/模型图：alt 为「据图面」描述，未逐字或逐原子转写，需人工复核。"
+        },
+        {
+          "file": "025.jpg",
+          "kind": "figure",
+          "reason": "图/结构/装置/模型图：alt 为「据图面」描述，未逐字或逐原子转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "023.jpg",
+            "024.jpg",
+            "026.jpg",
+            "027.jpg",
+            "028.jpg",
+            "029.jpg",
+            "030.jpg"
+          ],
+          "count": 7,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 7 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 7,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "过量",
+          "srcLine": 53
+        },
+        {
+          "type": "image",
+          "file": "031.jpg",
+          "width": 66,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "与以下",
+          "srcLine": 53
+        },
+        {
+          "type": "image",
+          "file": "032.jpg",
+          "width": 142,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "的溶液反应，下列总反应方程式错误的是（ ）",
+          "srcLine": 53
+        }
+      ],
+      "options": {
+        "kind": "image-table",
+        "image": "033.jpg",
+        "width": 665,
+        "height": 294,
+        "alt": "据图面：Q7 选项表（列：溶液、现象、化学方程式；A Na₂S 产生淡黄色沉淀；B FeCl₃ 溶液由棕黄色变浅绿色；C CuCl₂ 溶液褪色、产生白色沉淀；D Na₂CO₃（含酚酞）溶液由红色变无色）；表中化学方程式未逐符号转写核对",
+        "role": "options-table",
+        "srcLine": 53,
+        "placeholderNoise": "AA BB CC DD",
+        "note": "原 Markdown 的 AA BB CC DD 是占位噪声，不是选项文本；选项表在 033.jpg 中，按图显示。"
+      },
+      "answer": "A",
+      "selectedChoice": "A",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "A",
+          "srcLine": 53
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了化学方程式书写，主要是二氧化硫及其有关的涉及量的反应",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "A、题干中“过量”",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "034.jpg",
+          "width": 30,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "，所以发生反应",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "035.jpg",
+          "width": 376,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "后，多余的",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "036.jpg",
+          "width": 30,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "继续和",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "037.jpg",
+          "width": 96,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "反应生成",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "038.jpg",
+          "width": 88,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "，错误",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "B、过量",
+          "srcLine": 55
+        },
+        {
+          "type": "image",
+          "file": "039.jpg",
+          "width": 30,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 55
+        },
+        {
+          "type": "text",
+          "text": "将+3价铁离子还原成+2价亚铁离子，溶液由棕黄色变浅绿色，发生反应",
+          "srcLine": 55
+        },
+        {
+          "type": "image",
+          "file": "040.jpg",
+          "width": 517,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 55
+        },
+        {
+          "type": "text",
+          "text": "，正确",
+          "srcLine": 55
+        },
+        {
+          "type": "text",
+          "text": "C、过量",
+          "srcLine": 56
+        },
+        {
+          "type": "image",
+          "file": "041.jpg",
+          "width": 30,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 56
+        },
+        {
+          "type": "text",
+          "text": "将铜离子还原成亚铜离子，并结合氯离子产生白色沉淀，同时溶液褪色，发生反应",
+          "srcLine": 56
+        },
+        {
+          "type": "image",
+          "file": "042.jpg",
+          "width": 571,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 56
+        },
+        {
+          "type": "text",
+          "text": "，正确",
+          "srcLine": 56
+        },
+        {
+          "type": "text",
+          "text": "D、由于碳酸根的水解，碳酸钠溶液呈碱性，遇酚酞变红。过量",
+          "srcLine": 57
+        },
+        {
+          "type": "image",
+          "file": "043.jpg",
+          "width": 48,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 57
+        },
+        {
+          "type": "text",
+          "text": "与碳酸钠反应生成酸性",
+          "srcLine": 57
+        },
+        {
+          "type": "image",
+          "file": "044.jpg",
+          "width": 94,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 57
+        },
+        {
+          "type": "text",
+          "text": "溶液，溶液由红色变为无色，发生反应",
+          "srcLine": 57
+        },
+        {
+          "type": "image",
+          "file": "045.jpg",
+          "width": 591,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 57
+        },
+        {
+          "type": "text",
+          "text": "，正确故选A",
+          "srcLine": 57
+        }
+      ],
+      "counts": {
+        "stem": 2,
+        "options": 1,
+        "answer": 0,
+        "analysis": 12,
+        "total": 15
+      },
+      "sourceRefs": {
+        "mdStartLine": 53,
+        "mdEndLine": 57,
+        "mdStartOffset": 4035,
+        "mdEndOffset": 4857,
+        "anchors": {
+          "stem": {
+            "line": 53,
+            "offset": 4035
+          },
+          "optionsImage": {
+            "line": 53,
+            "offset": 4135
+          },
+          "answer": {
+            "line": 53,
+            "offset": 4187
+          },
+          "analysis": {
+            "line": 53,
+            "offset": 4190
+          }
+        },
+        "images": [
+          {
+            "file": "031.jpg",
+            "line": 53,
+            "section": "stem"
+          },
+          {
+            "file": "032.jpg",
+            "line": 53,
+            "section": "stem"
+          },
+          {
+            "file": "033.jpg",
+            "line": 53,
+            "section": "options"
+          },
+          {
+            "file": "034.jpg",
+            "line": 54,
+            "section": "analysis"
+          },
+          {
+            "file": "035.jpg",
+            "line": 54,
+            "section": "analysis"
+          },
+          {
+            "file": "036.jpg",
+            "line": 54,
+            "section": "analysis"
+          },
+          {
+            "file": "037.jpg",
+            "line": 54,
+            "section": "analysis"
+          },
+          {
+            "file": "038.jpg",
+            "line": 54,
+            "section": "analysis"
+          },
+          {
+            "file": "039.jpg",
+            "line": 55,
+            "section": "analysis"
+          },
+          {
+            "file": "040.jpg",
+            "line": 55,
+            "section": "analysis"
+          },
+          {
+            "file": "041.jpg",
+            "line": 56,
+            "section": "analysis"
+          },
+          {
+            "file": "042.jpg",
+            "line": 56,
+            "section": "analysis"
+          },
+          {
+            "file": "043.jpg",
+            "line": 57,
+            "section": "analysis"
+          },
+          {
+            "file": "044.jpg",
+            "line": 57,
+            "section": "analysis"
+          },
+          {
+            "file": "045.jpg",
+            "line": 57,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q7-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「7题型：单选题|分值: 3分」紧贴 Q6 解析末「…正确故选B 」之后，标记后紧接「过量![031]与以下![032]的溶液反应…」（L53）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q7-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…AA BB CCDD正确答案A解析本题考查了化学方程式书写…」中「正确答案」「A」「解析」紧贴选项占位噪声与解析正文（L53）；已按标记剥离。"
+        },
+        {
+          "id": "Q7-D3",
+          "where": "选项区",
+          "kind": "placeholder-noise",
+          "text": "选项不是文本：源文在题干图 ![033] 之后只有「AA BB CC DD」占位（L53），真实选项表在 033.jpg 中；本小样按图显示选项表，不把「AA BB CC DD」当选项文本。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "033.jpg",
+          "kind": "options-table",
+          "reason": "选项表：alt 为「据图面」描述，未逐格逐式转写核对，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "031.jpg",
+            "032.jpg",
+            "034.jpg",
+            "035.jpg",
+            "036.jpg",
+            "037.jpg",
+            "038.jpg",
+            "039.jpg",
+            "040.jpg",
+            "041.jpg",
+            "042.jpg",
+            "043.jpg",
+            "044.jpg",
+            "045.jpg"
+          ],
+          "count": 14,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 14 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 8,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "结构决定性质，性质决定用途。下列事实解释错误的是（ ）",
+          "srcLine": 57
+        }
+      ],
+      "options": {
+        "kind": "image-table",
+        "image": "046.jpg",
+        "width": 664,
+        "height": 163,
+        "alt": "据图面：Q8 选项表（列：事实、解释；A 甘油是黏稠液体——甘油分子间的氢键较强；B 王水溶解铂——浓盐酸增强了浓硝酸的氧化性；C 冰的密度小于干冰——冰晶体中水分子的空间利用率相对较低；D 石墨能导电——未杂化的 p 轨道重叠使电子可在整个碳原子平面内运动）",
+        "role": "options-table",
+        "srcLine": 57,
+        "placeholderNoise": "AA BB CC DD",
+        "note": "原 Markdown 的 AA BB CC DD 是占位噪声，不是选项文本；选项表在 046.jpg 中，按图显示。"
+      },
+      "answer": "B",
+      "selectedChoice": "B",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 57
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了化学物质结构与性质的对应关系，涉及化学键、化学方程式、晶体结构、原子轨道等内容",
+          "srcLine": 57
+        },
+        {
+          "type": "text",
+          "text": "A、甘油的结构为",
+          "srcLine": 58
+        },
+        {
+          "type": "image",
+          "file": "047.jpg",
+          "width": 139,
+          "height": 70,
+          "alt": "据图面：甘油的二维键线结构式（HO—CH₂—CH(OH)—CH₂—OH，三碳链两端与中间各带一个羟基）；未逐原子转写",
+          "role": "analysis-structure",
+          "srcLine": 58
+        },
+        {
+          "type": "text",
+          "text": "，一分子甘油含有三分子羟基，分子间可形成多个强力氢键，使之成为粘稠液体，正确",
+          "srcLine": 58
+        },
+        {
+          "type": "text",
+          "text": "B、王水溶解铂是由于浓盐酸提供的氯离子，结合了硝酸氧化Pt产生的高价态铂离子，形成稳定的配合物，使硝酸参与的氧化反应不断正移，促进了Pt的溶解，这个过程中浓盐酸未起到氧化性的作用，错误",
+          "srcLine": 59
+        },
+        {
+          "type": "text",
+          "text": "C、由于水分子间氢键的方向性，冰晶体中水分子有序排列为",
+          "srcLine": 60
+        },
+        {
+          "type": "image",
+          "file": "048.jpg",
+          "width": 128,
+          "height": 134,
+          "alt": "据图面：冰晶体中水分子有序排列的球棍模型图（多个水分子以氢键相连成立体网状结构，空隙较大）；未逐原子转写",
+          "role": "analysis-figure",
+          "srcLine": 60
+        },
+        {
+          "type": "text",
+          "text": "，间隙较大，空间利用率低，密度较小，正确",
+          "srcLine": 60
+        },
+        {
+          "type": "text",
+          "text": "D、石墨属于混合型晶体，在石墨的二维结构平面内，第个碳原子以C-C键与相邻的3个碳原子结合，形成六元环层。碳原子有4个价电子，而每个碳原子仅用3个价电子通过",
+          "srcLine": 61
+        },
+        {
+          "type": "image",
+          "file": "049.jpg",
+          "width": 52,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 61
+        },
+        {
+          "type": "text",
+          "text": "杂化轨道与相邻的碳原子形成共价键，还有1个电子处于碳原子的未杂化的2p轨道上，层内碳原子的这些p轨道相互平行，相邻碳原子p轨道相互重叠形成大π键，这些p轨道的电子可以在整个层内运动，因此石墨能导电，正确故选B",
+          "srcLine": 61
+        }
+      ],
+      "counts": {
+        "stem": 0,
+        "options": 1,
+        "answer": 0,
+        "analysis": 3,
+        "total": 4
+      },
+      "sourceRefs": {
+        "mdStartLine": 57,
+        "mdEndLine": 61,
+        "mdStartOffset": 4871,
+        "mdEndOffset": 5492,
+        "anchors": {
+          "stem": {
+            "line": 57,
+            "offset": 4871
+          },
+          "optionsImage": {
+            "line": 57,
+            "offset": 4898
+          },
+          "answer": {
+            "line": 57,
+            "offset": 4950
+          },
+          "analysis": {
+            "line": 57,
+            "offset": 4953
+          }
+        },
+        "images": [
+          {
+            "file": "046.jpg",
+            "line": 57,
+            "section": "options"
+          },
+          {
+            "file": "047.jpg",
+            "line": 58,
+            "section": "analysis"
+          },
+          {
+            "file": "048.jpg",
+            "line": 60,
+            "section": "analysis"
+          },
+          {
+            "file": "049.jpg",
+            "line": 61,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q8-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「8题型：单选题|分值: 3分」紧贴 Q7 解析末「…正确故选A 」之后，标记后紧接「结构决定性质，性质决定用途…」（L57）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q8-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…DD正确答案B解析本题考查了化学物质结构与性质的对应关系…」中「正确答案」「B」「解析」紧贴选项占位噪声与解析正文（L57）；已按标记剥离。"
+        },
+        {
+          "id": "Q8-D3",
+          "where": "选项区",
+          "kind": "placeholder-noise",
+          "text": "选项不是文本：源文在题干图 ![046] 之后只有「AA BB CC DD」占位（L57），真实选项表在 046.jpg 中；本小样按图显示选项表，不把「AA BB CC DD」当选项文本。"
+        },
+        {
+          "id": "Q8-D4",
+          "where": "解析 D",
+          "kind": "suspect-ocr-residue",
+          "text": "解析 D「…在石墨的二维结构平面内，第个碳原子以C-C键与相邻的3个碳原子结合」中「第个碳原子」疑脱「一」字（L60）；源文如此，原样保留，待人工复核。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "046.jpg",
+          "kind": "options-table",
+          "reason": "选项表：alt 为「据图面」描述，未逐格逐式转写核对，需人工复核。"
+        },
+        {
+          "file": "047.jpg",
+          "kind": "structure",
+          "reason": "二维结构式：alt 为「据图面」描述，未逐原子转写，需人工复核。"
+        },
+        {
+          "file": "048.jpg",
+          "kind": "figure",
+          "reason": "图/结构/装置/模型图：alt 为「据图面」描述，未逐字或逐原子转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "049.jpg"
+          ],
+          "count": 1,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 1 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 9,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "主族元素W、X、Y、Z原子序数依次增大，X、Y的价电子数相等，Z的价电子所在能层有16个轨道，4种元素形成的化合物如图。下列说法正确的是（ ）",
+          "srcLine": 61
+        },
+        {
+          "type": "image",
+          "file": "050.jpg",
+          "width": 289,
+          "height": 197,
+          "alt": "据图面：离子结构示意式 Z⁺[X—Y—X—W]⁻（中心 Y 的上下各以双键连接一个 X，右侧 X 连 W；方括号左上标 Z⁺、右上标 −）；未代入元素",
+          "role": "stem-figure",
+          "srcLine": 61
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A电负性：",
+                "srcLine": 61
+              },
+              {
+                "type": "image",
+                "file": "051.jpg",
+                "width": 90,
+                "height": 46,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 61
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B酸性：",
+                "srcLine": 61
+              },
+              {
+                "type": "image",
+                "file": "052.jpg",
+                "width": 243,
+                "height": 49,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 61
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C基态原子的未成对电子数：",
+                "srcLine": 61
+              },
+              {
+                "type": "image",
+                "file": "053.jpg",
+                "width": 78,
+                "height": 41,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 61
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D氧化物溶于水所得溶液的",
+                "srcLine": 61
+              },
+              {
+                "type": "image",
+                "file": "054.jpg",
+                "width": 109,
+                "height": 44,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 61
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "D",
+      "selectedChoice": "D",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "D",
+          "srcLine": 61
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了元素推断，及相应化合物的性质主族元素W、X、Y、Z原子序数依次增大，X、Y的价电子数相等，Z的价电子所在能层有16个轨道。由化合物成键情况，Y成6根键，一定位于第六主族，且X、Y同族，Y原子序数更大，所以Y是S，X是0。Z原子序数比S大，能形成+1价离子，位于第一主族，是K。阴离子为-1价，其中S为+6价，4个0一共呈-8价，可计算出W呈+1价，且原子序数小于0，只能是H。得到元素W、X、Y、Z分别为H、0、S、K。",
+          "srcLine": 61
+        },
+        {
+          "type": "text",
+          "text": "A、在化合物HS中，H为+1价，S为-2价，所以S元素颠覆性更强，错误",
+          "srcLine": 62
+        },
+        {
+          "type": "text",
+          "text": "B、两个化合物分别为亚硫酸和硫酸，硫酸为S的最高价氧化物对应的水化物，故酸性：亚硫酸<硫酸，错误",
+          "srcLine": 63
+        },
+        {
+          "type": "text",
+          "text": "C、H、0基态原子未成对电子数分别为1、2，前者小于后者，错误",
+          "srcLine": 64
+        },
+        {
+          "type": "text",
+          "text": "D、K的氧化物水溶液为KOH，呈碱性；Y的氧化物水溶液为亚硫酸或硫酸，呈酸性，故pH前者大于后者，正确故选D",
+          "srcLine": 65
+        }
+      ],
+      "counts": {
+        "stem": 1,
+        "options": 4,
+        "answer": 0,
+        "analysis": 0,
+        "total": 5
+      },
+      "sourceRefs": {
+        "mdStartLine": 61,
+        "mdEndLine": 65,
+        "mdStartOffset": 5506,
+        "mdEndOffset": 6206,
+        "anchors": {
+          "stem": {
+            "line": 61,
+            "offset": 5506
+          },
+          "optionsStart": {
+            "line": 61,
+            "offset": 5614
+          },
+          "answer": {
+            "line": 61,
+            "offset": 5803
+          },
+          "analysis": {
+            "line": 61,
+            "offset": 5806
+          }
+        },
+        "images": [
+          {
+            "file": "050.jpg",
+            "line": 61,
+            "section": "stem"
+          },
+          {
+            "file": "051.jpg",
+            "line": 61,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "052.jpg",
+            "line": 61,
+            "section": "options",
+            "option": "B"
+          },
+          {
+            "file": "053.jpg",
+            "line": 61,
+            "section": "options",
+            "option": "C"
+          },
+          {
+            "file": "054.jpg",
+            "line": 61,
+            "section": "options",
+            "option": "D"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q9-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「9题型：单选题|分值: 3分」紧贴 Q8 解析末「…正确故选B 」之后，标记后紧接「主族元素W、X、Y、Z原子序数依次增大…」（L61）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q9-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…D氧化物溶于水所得溶液的![054]正确答案D解析本题考查了元素推断…」中「正确答案」「D」「解析」紧贴选项 D 末图与解析正文（L61）；已按标记剥离。"
+        },
+        {
+          "id": "Q9-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联且每项末尾含图：A 含 ![051]、B 含 ![052]、C 含 ![053]、D 含 ![054]，选项间仅以空格分隔（L61）；按行内图文选项拆四项。"
+        },
+        {
+          "id": "Q9-D4",
+          "where": "解析首段",
+          "kind": "paragraph-merged",
+          "text": "解析首段「本题考查了元素推断，及相应化合物的性质主族元素W、X、Y、Z…」中「性质」后缺标点，总评句与元素推断过程连排（L61）；原样保留。"
+        },
+        {
+          "id": "Q9-D5",
+          "where": "解析 A–D",
+          "kind": "suspect-ocr-residue",
+          "text": "解析中「所以Y是S，X是0」「4个0一共呈-8价」「H、0基态原子未成对电子数」「0元素」以数字 0 代 O，且 A 项「S元素颠覆性更强」疑为 OCR 残句（L61–L64）；源文如此，原样保留，待人工复核。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "050.jpg",
+          "kind": "figure",
+          "reason": "图/结构/装置/模型图：alt 为「据图面」描述，未逐字或逐原子转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "051.jpg",
+            "052.jpg",
+            "053.jpg",
+            "054.jpg"
+          ],
+          "count": 4,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 4 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 10,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "碱金属的液氨溶液含有的蓝色溶剂化电子是强还原剂。锂与液氨反应的装置如图（夹持装置略）下列说法错误的是（ ）",
+          "srcLine": 65
+        },
+        {
+          "type": "image",
+          "file": "055.jpg",
+          "width": 143,
+          "height": 62,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 65
+        },
+        {
+          "type": "image",
+          "file": "056.jpg",
+          "width": 465,
+          "height": 178,
+          "alt": "据图面：锂与液氨反应实验装置图（分液漏斗盛浓氨水，滴入碱石灰；经干燥管进入干冰-丙酮冷却体系（−77℃）中的双口烧瓶，瓶内有锂片；末端接干燥管）；未逐部件转写",
+          "role": "stem-figure",
+          "srcLine": 65
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A碱石灰有利于",
+                "srcLine": 65
+              },
+              {
+                "type": "image",
+                "file": "057.jpg",
+                "width": 77,
+                "height": 45,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 65
+              },
+              {
+                "type": "text",
+                "text": "逸出",
+                "srcLine": 65
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B锂片必须打磨出新鲜表面",
+                "srcLine": 65
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C干燥管中均可选用",
+                "srcLine": 65
+              },
+              {
+                "type": "image",
+                "file": "058.jpg",
+                "width": 62,
+                "height": 43,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 65
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D双口烧瓶中发生的变化是",
+                "srcLine": 65
+              },
+              {
+                "type": "image",
+                "file": "059.jpg",
+                "width": 380,
+                "height": 60,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 65
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "C",
+      "selectedChoice": "C",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "C",
+          "srcLine": 65
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了实验装置设计及制备过程分析",
+          "srcLine": 65
+        },
+        {
+          "type": "text",
+          "text": "A、碱石灰能够吸收浓氨水中的水分，且吸收后会放出大量热，能使浓氨水分解产生氨气，有利于氨气的产生和逸出，正确",
+          "srcLine": 66
+        },
+        {
+          "type": "text",
+          "text": "B、锂片放置时间过长，表面会形成氧化锂，阻碍锂与液氨的接触。打磨能够去除表面的氧化膜，有利于反应物直接接触和反应的进行，正确",
+          "srcLine": 67
+        },
+        {
+          "type": "text",
+          "text": "C、第一个干燥管是为了干燥氨气，氨气为碱性气体，五氧化二磷为酸性干燥剂，会吸收氨气使其无法参与后续反应。故第一个干燥管不能选用五氧化二磷，而末端是为了吸收尾气，可以选用五氧化二磷来吸收多余的氨气。错误",
+          "srcLine": 68
+        },
+        {
+          "type": "text",
+          "text": "D、本实验要得到的产物为",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "060.jpg",
+          "width": 118,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "，反应物为锂和液氨，故双口瓶中反应的方程式为",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "061.jpg",
+          "width": 369,
+          "height": 59,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "，正确故选C",
+          "srcLine": 69
+        }
+      ],
+      "counts": {
+        "stem": 2,
+        "options": 3,
+        "answer": 0,
+        "analysis": 2,
+        "total": 7
+      },
+      "sourceRefs": {
+        "mdStartLine": 65,
+        "mdEndLine": 69,
+        "mdStartOffset": 6221,
+        "mdEndOffset": 6876,
+        "anchors": {
+          "stem": {
+            "line": 65,
+            "offset": 6221
+          },
+          "optionsStart": {
+            "line": 65,
+            "offset": 6348
+          },
+          "answer": {
+            "line": 65,
+            "offset": 6508
+          },
+          "analysis": {
+            "line": 65,
+            "offset": 6511
+          }
+        },
+        "images": [
+          {
+            "file": "055.jpg",
+            "line": 65,
+            "section": "stem"
+          },
+          {
+            "file": "056.jpg",
+            "line": 65,
+            "section": "stem"
+          },
+          {
+            "file": "057.jpg",
+            "line": 65,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "058.jpg",
+            "line": 65,
+            "section": "options",
+            "option": "C"
+          },
+          {
+            "file": "059.jpg",
+            "line": 65,
+            "section": "options",
+            "option": "D"
+          },
+          {
+            "file": "060.jpg",
+            "line": 69,
+            "section": "analysis"
+          },
+          {
+            "file": "061.jpg",
+            "line": 69,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q10-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「10题型：单选题|分值: 3分」紧贴 Q9 解析末「…正确故选D 」之后，标记后紧接「碱金属的液氨溶液…」（L65）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q10-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…D双口烧瓶中发生的变化是![059]正确答案C解析本题考查了实验装置设计及制备过程分析…」中「正确答案」「C」「解析」紧贴选项 D 末图与解析正文（L65）；已按标记剥离。"
+        },
+        {
+          "id": "Q10-D3",
+          "where": "题干",
+          "kind": "sentence-punctuation-missing",
+          "text": "题干「…锂与液氨反应的装置如图（夹持装置略）下列说法错误的是（ ）」中「（夹持装置略）」后缺标点（L65）；原样保留。"
+        },
+        {
+          "id": "Q10-D4",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联且含图：A 含 ![057]、C 含 ![058]、D 含 ![059]，选项间仅以空格分隔（L65）；按行内图文选项拆四项。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "056.jpg",
+          "kind": "figure",
+          "reason": "图/结构/装置/模型图：alt 为「据图面」描述，未逐字或逐原子转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "055.jpg",
+            "057.jpg",
+            "058.jpg",
+            "059.jpg",
+            "060.jpg",
+            "061.jpg"
+          ],
+          "count": 6,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 6 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 11,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "黄金按质量分数分级，纯金为",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "062.jpg",
+          "width": 57,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "。",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "063.jpg",
+          "width": 97,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "合金的三种晶胞结构如图，Ⅱ和Ⅲ是立方晶胞。下列说法错误的是（ ）",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "064.jpg",
+          "width": 440,
+          "height": 108,
+          "alt": "据图面：Au–Cu 合金的三种晶胞结构图（I/II/III；图例：实心球 Au、空心球 Cu；I 为立方体顶点与体心，II 为顶点与面心，III 为顶点与内部/面心组合）；未逐个原子计数",
+          "role": "stem-figure",
+          "srcLine": 69
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "AI为",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "065.jpg",
+                "width": 52,
+                "height": 42,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              },
+              {
+                "type": "text",
+                "text": "金",
+                "srcLine": 69
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "BⅡ中",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "066.jpg",
+                "width": 48,
+                "height": 53,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              },
+              {
+                "type": "text",
+                "text": "的配位数是12",
+                "srcLine": 69
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "CI中最小核间距",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "067.jpg",
+                "width": 232,
+                "height": 44,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "DI、Ⅱ、Ⅲ中，",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "068.jpg",
+                "width": 58,
+                "height": 44,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              },
+              {
+                "type": "text",
+                "text": "与",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "069.jpg",
+                "width": 54,
+                "height": 56,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              },
+              {
+                "type": "text",
+                "text": "原子个数比依次为1：1、1：3、3：1",
+                "srcLine": 69
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "C",
+      "selectedChoice": "C",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "C",
+          "srcLine": 69
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了晶胞结构及原子数目的计算方法",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "A、由题知24K金质量分数100%，则18K金质量分数为75%。在I中，Au原子有1个，Cu原子在立方体八个顶点，有8×1/8=1个，数目比1：1。Au质量分数为",
+          "srcLine": 70
+        },
+        {
+          "type": "image",
+          "file": "070.jpg",
+          "width": 290,
+          "height": 31,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 70
+        },
+        {
+          "type": "text",
+          "text": "，正确",
+          "srcLine": 70
+        },
+        {
+          "type": "text",
+          "text": "B、Ⅱ中Au在立方体八个顶点，Cu位于面心，类似于二氧化碳晶胞结构，类比得距离Au最近的Cu有12个，即Au的配位数为12，正确",
+          "srcLine": 71
+        },
+        {
+          "type": "text",
+          "text": "C、设Ⅲ晶胞参数为a，即立方体边长为a，则最小核间距有：Au-Cu为面对角线的一半，即",
+          "srcLine": 72
+        },
+        {
+          "type": "image",
+          "file": "071.jpg",
+          "width": 47,
+          "height": 72,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 72
+        },
+        {
+          "type": "text",
+          "text": "；",
+          "srcLine": 72
+        },
+        {
+          "type": "image",
+          "file": "072.jpg",
+          "width": 87,
+          "height": 31,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 72
+        },
+        {
+          "type": "text",
+          "text": "也为面对角线的一半，故相等，错误",
+          "srcLine": 72
+        },
+        {
+          "type": "text",
+          "text": "D、在I中，Au原子有1个，Cu原子在立方体八个顶点，有",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "073.jpg",
+          "width": 129,
+          "height": 29,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，数目比1：1。Ⅱ中Au为",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "074.jpg",
+          "width": 129,
+          "height": 29,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，Cu为",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "075.jpg",
+          "width": 144,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，数目比1：3。Ⅲ中Au为",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "076.jpg",
+          "width": 144,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，Cu为",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "077.jpg",
+          "width": 129,
+          "height": 29,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，数目比3：1，正确故选C",
+          "srcLine": 73
+        }
+      ],
+      "counts": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 8,
+        "total": 16
+      },
+      "sourceRefs": {
+        "mdStartLine": 69,
+        "mdEndLine": 73,
+        "mdStartOffset": 6891,
+        "mdEndOffset": 7913,
+        "anchors": {
+          "stem": {
+            "line": 69,
+            "offset": 6891
+          },
+          "optionsStart": {
+            "line": 69,
+            "offset": 7048
+          },
+          "answer": {
+            "line": 69,
+            "offset": 7290
+          },
+          "analysis": {
+            "line": 69,
+            "offset": 7293
+          }
+        },
+        "images": [
+          {
+            "file": "062.jpg",
+            "line": 69,
+            "section": "stem"
+          },
+          {
+            "file": "063.jpg",
+            "line": 69,
+            "section": "stem"
+          },
+          {
+            "file": "064.jpg",
+            "line": 69,
+            "section": "stem"
+          },
+          {
+            "file": "065.jpg",
+            "line": 69,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "066.jpg",
+            "line": 69,
+            "section": "options",
+            "option": "B"
+          },
+          {
+            "file": "067.jpg",
+            "line": 69,
+            "section": "options",
+            "option": "C"
+          },
+          {
+            "file": "068.jpg",
+            "line": 69,
+            "section": "options",
+            "option": "D"
+          },
+          {
+            "file": "069.jpg",
+            "line": 69,
+            "section": "options",
+            "option": "D"
+          },
+          {
+            "file": "070.jpg",
+            "line": 70,
+            "section": "analysis"
+          },
+          {
+            "file": "071.jpg",
+            "line": 72,
+            "section": "analysis"
+          },
+          {
+            "file": "072.jpg",
+            "line": 72,
+            "section": "analysis"
+          },
+          {
+            "file": "073.jpg",
+            "line": 73,
+            "section": "analysis"
+          },
+          {
+            "file": "074.jpg",
+            "line": 73,
+            "section": "analysis"
+          },
+          {
+            "file": "075.jpg",
+            "line": 73,
+            "section": "analysis"
+          },
+          {
+            "file": "076.jpg",
+            "line": 73,
+            "section": "analysis"
+          },
+          {
+            "file": "077.jpg",
+            "line": 73,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q11-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「11题型：单选题|分值: 3分」紧贴 Q10 解析末「…正确故选C 」之后，标记后紧接「黄金按质量分数分级…」（L69）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q11-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…与![069]原子个数比依次为1：1、1：3、3：1正确答案C解析本题考查了晶胞结构及原子数目的计算方法…」中「正确答案」「C」「解析」连续无分隔（L69）；已按标记剥离。"
+        },
+        {
+          "id": "Q11-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联且含图：A 含 ![065]、B 含 ![066]、C 含 ![067]、D 含 ![068] 与 ![069]，选项间仅以空格分隔（L69）；按行内图文选项拆四项。"
+        },
+        {
+          "id": "Q11-D4",
+          "where": "选项与解析",
+          "kind": "mixed-roman-latin",
+          "text": "选项与解析以罗马数字Ⅰ/Ⅱ/Ⅲ和拉丁字母 I 混排（如「AI为」「BⅡ中」「CI中」「DI、Ⅱ、Ⅲ中」），且选项号与内容首字母 I 直接相连（L69–L72）；源文如此，原样保留。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "064.jpg",
+          "kind": "figure",
+          "reason": "图/结构/装置/模型图：alt 为「据图面」描述，未逐字或逐原子转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "062.jpg",
+            "063.jpg",
+            "065.jpg",
+            "066.jpg",
+            "067.jpg",
+            "068.jpg",
+            "069.jpg",
+            "070.jpg",
+            "071.jpg",
+            "072.jpg",
+            "073.jpg",
+            "074.jpg",
+            "075.jpg",
+            "076.jpg",
+            "077.jpg"
+          ],
+          "count": 15,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 15 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 12,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "image",
+          "file": "078.jpg",
+          "width": 50,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "在超高压下转化为平行六面体的",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "079.jpg",
+          "width": 48,
+          "height": 58,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "分子（如图）。下列说法错误的是（ ）",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "080.jpg",
+          "width": 407,
+          "height": 185,
+          "alt": "据图面：O₈ 分子的平行六面体结构示意图（8 个 O 原子位于平行六面体顶点，以实线和虚线表示两种氧氧键）；未逐键转写",
+          "role": "stem-figure",
+          "srcLine": 73
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "081.jpg",
+                "width": 50,
+                "height": 56,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "和O8互为同素异形体",
+                "srcLine": 73
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "082.jpg",
+                "width": 48,
+                "height": 58,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "中存在不同的氧氧键",
+                "srcLine": 73
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "083.jpg",
+                "width": 50,
+                "height": 56,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "转化为",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "084.jpg",
+                "width": 48,
+                "height": 58,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "是熵减反应",
+                "srcLine": 73
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D常压低温下",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "085.jpg",
+                "width": 48,
+                "height": 58,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "能稳定存在",
+                "srcLine": 73
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "D",
+      "selectedChoice": "D",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "D",
+          "srcLine": 73
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题给出了特定反应，考查了同素异形体、物质结构和性质等知识点",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "A、",
+          "srcLine": 74
+        },
+        {
+          "type": "image",
+          "file": "086.jpg",
+          "width": 34,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 74
+        },
+        {
+          "type": "text",
+          "text": "和0g是0元素形成的不同单质，两者互为同素异形体，正确",
+          "srcLine": 74
+        },
+        {
+          "type": "text",
+          "text": "B、0g分子为平行六面体，由其结构知，0中存在两种氧氧键，分别是上下底面中的氧氧键和上下底面间的氧氧键，正确",
+          "srcLine": 75
+        },
+        {
+          "type": "text",
+          "text": "C、超高压条件下，4分子",
+          "srcLine": 76
+        },
+        {
+          "type": "image",
+          "file": "087.jpg",
+          "width": 34,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 76
+        },
+        {
+          "type": "text",
+          "text": "生成1分子",
+          "srcLine": 76
+        },
+        {
+          "type": "image",
+          "file": "088.jpg",
+          "width": 40,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 76
+        },
+        {
+          "type": "text",
+          "text": "，反应气体分子数减少，是熵减反应，正确",
+          "srcLine": 76
+        },
+        {
+          "type": "text",
+          "text": "D、",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "089.jpg",
+          "width": 34,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "在超高压下转化成",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "090.jpg",
+          "width": 40,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "，则在常压低温下",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "091.jpg",
+          "width": 40,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "不能稳定存在，会转化成",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "092.jpg",
+          "width": 34,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "，错误故选D",
+          "srcLine": 77
+        }
+      ],
+      "counts": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 7,
+        "total": 15
+      },
+      "sourceRefs": {
+        "mdStartLine": 73,
+        "mdEndLine": 77,
+        "mdStartOffset": 7928,
+        "mdEndOffset": 8767,
+        "anchors": {
+          "stem": {
+            "line": 73,
+            "offset": 7928
+          },
+          "optionsStart": {
+            "line": 73,
+            "offset": 8071
+          },
+          "answer": {
+            "line": 73,
+            "offset": 8304
+          },
+          "analysis": {
+            "line": 73,
+            "offset": 8307
+          }
+        },
+        "images": [
+          {
+            "file": "078.jpg",
+            "line": 73,
+            "section": "stem"
+          },
+          {
+            "file": "079.jpg",
+            "line": 73,
+            "section": "stem"
+          },
+          {
+            "file": "080.jpg",
+            "line": 73,
+            "section": "stem"
+          },
+          {
+            "file": "081.jpg",
+            "line": 73,
+            "section": "options",
+            "option": "A"
+          },
+          {
+            "file": "082.jpg",
+            "line": 73,
+            "section": "options",
+            "option": "B"
+          },
+          {
+            "file": "083.jpg",
+            "line": 73,
+            "section": "options",
+            "option": "C"
+          },
+          {
+            "file": "084.jpg",
+            "line": 73,
+            "section": "options",
+            "option": "C"
+          },
+          {
+            "file": "085.jpg",
+            "line": 73,
+            "section": "options",
+            "option": "D"
+          },
+          {
+            "file": "086.jpg",
+            "line": 74,
+            "section": "analysis"
+          },
+          {
+            "file": "087.jpg",
+            "line": 76,
+            "section": "analysis"
+          },
+          {
+            "file": "088.jpg",
+            "line": 76,
+            "section": "analysis"
+          },
+          {
+            "file": "089.jpg",
+            "line": 77,
+            "section": "analysis"
+          },
+          {
+            "file": "090.jpg",
+            "line": 77,
+            "section": "analysis"
+          },
+          {
+            "file": "091.jpg",
+            "line": 77,
+            "section": "analysis"
+          },
+          {
+            "file": "092.jpg",
+            "line": 77,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q12-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「12题型：单选题|分值: 3分」紧贴 Q11 解析末「…正确故选C 」之后，标记后紧接「![078]在超高压下转化为…」（L73）；已剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q12-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…D常压低温下![085]能稳定存在正确答案D解析本题给出了特定反应…」中「正确答案」「D」「解析」连续无分隔（L73）；已按标记剥离。"
+        },
+        {
+          "id": "Q12-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联且含图：A 含 ![081]、B 含 ![082]、C 含 ![083] 与 ![084]、D 含 ![085]；A 选项文字中「O8」为纯文本（L73）；按行内图文选项拆四项。"
+        },
+        {
+          "id": "Q12-D4",
+          "where": "解析 A/B",
+          "kind": "suspect-ocr-residue",
+          "text": "解析 A「![086]和0g是0元素形成的不同单质」、B「0g分子为平行六面体…0中存在两种氧氧键」以数字 0 代 O，且「O8」「0g」等纯文本与公式图混排（L74–L75）；源文如此，原样保留，待人工复核。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "080.jpg",
+          "kind": "figure",
+          "reason": "图/结构/装置/模型图：alt 为「据图面」描述，未逐字或逐原子转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "078.jpg",
+            "079.jpg",
+            "081.jpg",
+            "082.jpg",
+            "083.jpg",
+            "084.jpg",
+            "085.jpg",
+            "086.jpg",
+            "087.jpg",
+            "088.jpg",
+            "089.jpg",
+            "090.jpg",
+            "091.jpg",
+            "092.jpg"
+          ],
+          "count": 14,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 14 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    }
+  ]
+}

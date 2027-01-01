@@ -28,7 +28,7 @@ const links = {
   'HX-LAB-18': { recipeIds: ['chem-hood-ester'], relation: 'partial', note: '3D 台面覆盖乙酸乙酯的制备；目录卡还含酯层水解性质，待补' },
   'HX-LAB-6': { recipeIds: ['chem-bench-electro'], relation: 'partial', note: '3D 台面为 Cu–Zn 原电池；目录卡还含石墨电极与电极组合对比' },
   'HX-LAB-10': { recipeIds: ['chem-bench-equilibrium'], relation: 'partial', note: '3D 台面为 Fe³⁺–SCN⁻ 浓度影响；目录卡还含 K₂Cr₂O₇、CuCl₂ 温度、NO₂/N₂O₄ 温度三组' },
-  'HX-LAB-7': { recipeIds: ['chem-bench-rate'], relation: 'partial', note: '3D 台面为 Na₂S₂O₃ 与稀硫酸的温度、浓度对比；目录卡还含 H₂O₂ 催化剂对比' },
+  'HX-LAB-7': { recipeIds: ['chem-bench-rate', 'chem-rate-catalyst'], relation: 'exact', note: '3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量' },
   'HX-LAB-4': { recipeIds: ['chem-bench-salt'], relation: 'related', note: '目录卡为化学沉淀法去除杂质离子（BaCl₂/NaOH/Na₂CO₃）；3D 台面为溶解—过滤—蒸发的粗盐提纯，属前置物理除杂，不互相替代' },
   'HX-LAB-2.10': { recipeIds: ['chem-instrument-volflask'], relation: 'exact', note: '' },
   'HX-LAB-2': { recipeIds: ['chem-bench-iron'], relation: 'partial', note: '3D 台面覆盖 Fe³⁺/Fe²⁺ 转化、KSCN 检验、Fe(OH)₂ 氧化等；目录卡还含 CuSO₄/Fe、FeCl₃/Cu、KI-淀粉、FeCl₂/Zn、酸性 KMnO₄ 等组' },

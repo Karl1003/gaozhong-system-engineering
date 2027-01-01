@@ -1,0 +1,632 @@
+{
+  "time": "2027-01-01T00:51:49.251Z",
+  "checks": {
+    "页面启动：58 个台面物件模型 + 35 个配方加载": {
+      "pass": true,
+      "detail": "{\"models\":58,\"recipes\":35}"
+    },
+    "目录唯一底账：chem-rate-catalyst 与 chem-bench-rate 均对接到 HX-LAB-7 完整实现": {
+      "pass": true,
+      "detail": "{\"a\":{\"id\":\"HX-LAB-7\",\"subject\":\"HX\",\"book\":\"必修第二册\",\"ch\":\"第六章 化学反应与能量 · 实验活动7\",\"title\":\"化学反应速率的影响因素\",\"type\":\"实验活动\",\"relation\":\"exact\",\"note\":\"3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量\"},\"b\":{\"id\":\"HX-LAB-7\",\"subject\":\"HX\",\"book\":\"必修第二册\",\"ch\":\"第六章 化学反应与能量 · 实验活动7\",\"title\":\"化学反应速率的影响因素\",\"type\":\"实验活动\",\"relation\":\"exact\",\"note\":\"3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量\"}}"
+    },
+    "打开探究催化剂对过氧化氢分解速率的影响实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-rate-catalyst"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-7 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-7 · 化学反应速率的影响因素 · 完整实现\n3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量"
+    },
+    "初始台面：三孔试管架 + 3 支空试管 + 10% H₂O₂ 瓶 + MnO₂ 广口瓶 + FeCl₃ 滴瓶 + 药匙": {
+      "pass": true,
+      "detail": "[\"rack\",\"t1\",\"t2\",\"t3\",\"b_h2o2\",\"b_mno2\",\"b_fecl3\",\"spatula\"]"
+    },
+    "向①②③号试管各加约 2 mL 10% H₂O₂：液位 0.36、液面相同，试剂瓶液位下降，步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"steps\":[true,false,false,false,false,false],\"recorded\":false,\"result\":false,\"phen\":[],\"t1\":{\"level\":0.36,\"liquidColor\":[208,230,238],\"gas\":false},\"t2\":{\"level\":0.36,\"liquidColor\":[208,230,238],\"gas\":false,\"foam\":false},\"t3\":{\"level\":0.36,\"liquidColor\":[208,230,238],\"gas\":false,\"foam\":false,\"powder\":false},\"spatula\":{\"powder\":false,\"x\":0.18},\"bH2O2\":{\"level\":0.5400000000000001}}"
+    },
+    "①号空白对照静置观察：几乎无气泡（gas=false），步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"early\":{\"msg\":\"①号试管（10% H₂O₂ 溶液，不加催化剂）静置观察：常温下几乎无气泡，H₂O₂ 分解很慢——这就是空白对照。\",\"cls\":\"lbw-toast on tone-ok\"},\"t1\":{\"level\":0.36,\"liquidColor\":[208,230,238],\"gas\":false},\"phen\":[\"t1:①号空白：几乎无气泡\"]}"
+    },
+    "拦截：未完成 FeCl₃ 对照时取 MnO₂ 给出警告且不装药匙": {
+      "pass": true,
+      "detail": "{\"msg\":\"先完成②号试管的 FeCl₃ 催化对照（滴入 FeCl₃ 溶液并观察气泡），再用药匙取 MnO₂ 粉末作对比。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "②号滴入 FeCl₃：立即持续冒较多气泡（gasIntensity=1.35，5 个气泡），溶液略带浅黄，步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"t2\":{\"level\":0.36,\"liquidColor\":[226,220,172],\"gas\":true,\"gasIntensity\":1.35,\"foam\":false},\"parts\":{\"n\":13,\"bubbles\":5,\"foam\":0,\"powder\":0,\"total\":{\"196,226,236\":3,\"242,250,252\":1,\"244,248,250\":2,\"226,220,172\":2,\"249,252,255\":5}},\"phen\":[\"t1:①号空白：几乎无气泡\",\"t2:②号 FeCl₃：较多气泡\"]}"
+    },
+    "药匙从 MnO₂ 广口瓶取少量黑色粉末：药匙 powder=true，药匙模型出现黑色药粉，步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"spatula\":{\"powder\":true,\"powderAt\":1798764721.36,\"powderDur\":0.7,\"x\":0.18},\"parts\":{\"n\":14,\"bubbles\":0,\"foam\":0,\"powder\":8,\"total\":{\"198,206,212\":3,\"104,124,140\":1,\"244,248,250\":1,\"128,140,148\":1,\"42,44,50\":8}}}"
+    },
+    "把 MnO₂ 送入③号试管（中段）：黑色粉末颗粒下落翻腾，t3 开始大量冒泡，步骤 5 完成且粉末仍在翻腾中": {
+      "pass": true,
+      "detail": "{\"t3\":{\"level\":0.36,\"liquidColor\":[222,232,232],\"gas\":true,\"gasIntensity\":2.35,\"foam\":true,\"powder\":true,\"powderAt\":1798764722.551,\"powderDur\":1.15},\"parts\":{\"n\":47,\"bubbles\":12,\"foam\":1,\"powder\":13,\"total\":{\"196,226,236\":3,\"242,250,252\":1,\"244,248,250\":2,\"222,232,232\":2,\"242,248,250\":4,\"42,44,50\":13,\"249,252,255\":12,\"250,251,249\":1,\"252,253,250\":9}}}"
+    },
+    "③号 MnO₂ 催化终态：大量气泡（12 个，明显多于②号 5 个）+ 白色泡沫层 + 管底黑色 MnO₂ 沉降，药匙已空": {
+      "pass": true,
+      "detail": "{\"t3\":{\"level\":0.36,\"liquidColor\":[222,232,232],\"gas\":true,\"gasIntensity\":2.35,\"foam\":true,\"powder\":true,\"powderAt\":1798764722.551,\"powderDur\":1.15},\"parts\":{\"n\":37,\"bubbles\":12,\"foam\":1,\"powder\":7,\"total\":{\"196,226,236\":3,\"242,250,252\":1,\"244,248,250\":2,\"222,232,232\":2,\"42,44,50\":7,\"249,252,255\":12,\"250,251,249\":1,\"252,253,250\":9}},\"spat\":{\"powder\":false,\"x\":0.18},\"phen\":[\"t1:①号空白：几乎无气泡\",\"t2:②号 FeCl₃：较多气泡\",\"t3:③号 MnO₂：大量气泡 + 白色泡沫\",\"rack:气泡快慢：③＞②＞①\"]}"
+    },
+    "终态结论：含 ③号＞②号＞①号、Fe³⁺、MnO₂、活化能、质量和化学性质不变": {
+      "pass": true,
+      "detail": "\"①号（无催化剂）几乎无气泡；②号（FeCl₃ 电离出的 Fe³⁺）立即产生较多气泡；③号（MnO₂）迅速产生大量气泡并形成白色泡沫。气泡快慢 ③号＞②号＞①号，说明催化剂能加快 H₂O₂ 分解（2H₂O₂ → 2H₂O + O₂↑），其中 MnO₂ 的催化效果比 FeCl₃ 更明显；催化剂降低活化能，反应前后质量和化学性质不变。\""
+    },
+    "记入实验记录本：目录卡 HX-LAB-7、结论含 MnO₂/Fe³⁺ 与活化能、现象与操作时间线完整": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"探究催化剂对过氧化氢分解速率的影响（FeCl₃ 与 MnO₂ 对比）\",\"catalog\":{\"id\":\"HX-LAB-7\",\"title\":\"化学反应速率的影响因素\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"conclusion\":{\"title\":\"探究催化剂对过氧化氢分解速率的影响 · FeCl₃ 与 MnO₂ 对比\",\"lines\":[\"三支试管各盛约 2 mL 10% H₂O₂ 溶液，液面相同；只改变催化剂，遵循控制变量法，用气泡产生的快慢和泡沫多少比较反应速率。\",\"①号（不加催化剂）：常温下几乎无气泡，H₂O₂ 分解很慢，作空白对照。\",\"②号（滴加 1 mol/L FeCl₃ 溶液）：立即产生较多气泡，溶液略带浅黄色，说明 Fe³⁺ 对 H₂O₂ 分解有催化作用。\",\"③号（加入少量 MnO₂ 粉末）：黑色粉末先翻腾后沉到管底，管内迅速产生大量气泡并涌出白色泡沫，反应最剧烈。\",\"气泡产生快慢：③号（MnO₂）＞②号（FeCl₃）＞①号（无催化剂）。\",\"结论：催化剂能加快 H₂O₂ 的分解速率（2H₂O₂ → 2H₂O + O₂↑）；MnO₂ 与 Fe³⁺ 都能催化该反应，其中 MnO₂ 的催化效果比 FeCl₃ 更明显。催化剂通过降低反应活化能加快反应，反应前后其质量和化学性质不变。\"]},\"phen\":[\"①号空白：几乎无气泡\",\"②号 FeCl₃：较多气泡\",\"③号 MnO₂：大量气泡 + 白色泡沫\",\"气泡快慢：③＞②＞①\"]}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 58,
+      "recipes": 35,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-7",
+          "subject": "HX",
+          "book": "必修第二册",
+          "ch": "第六章 化学反应与能量 · 实验活动7",
+          "title": "化学反应速率的影响因素",
+          "type": "实验活动",
+          "relation": "exact",
+          "note": "3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-7",
+            "subject": "HX",
+            "book": "必修第二册",
+            "ch": "第六章 化学反应与能量 · 实验活动7",
+            "title": "化学反应速率的影响因素",
+            "type": "实验活动",
+            "relation": "exact",
+            "note": "3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量"
+          }
+        ],
+        "relation": "exact",
+        "note": "3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量",
+        "extension": null
+      },
+      "rate": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-7",
+          "subject": "HX",
+          "book": "必修第二册",
+          "ch": "第六章 化学反应与能量 · 实验活动7",
+          "title": "化学反应速率的影响因素",
+          "type": "实验活动",
+          "relation": "exact",
+          "note": "3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-7",
+            "subject": "HX",
+            "book": "必修第二册",
+            "ch": "第六章 化学反应与能量 · 实验活动7",
+            "title": "化学反应速率的影响因素",
+            "type": "实验活动",
+            "relation": "exact",
+            "note": "3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量"
+          }
+        ],
+        "relation": "exact",
+        "note": "3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量",
+        "extension": null
+      }
+    },
+    "badge": "目录卡 HX-LAB-7 · 化学反应速率的影响因素 · 完整实现\n3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量",
+    "layout": [
+      {
+        "uid": "rack",
+        "model": "testTubeRack",
+        "x": -0.2,
+        "z": -0.08
+      },
+      {
+        "uid": "t1",
+        "model": "testTube",
+        "x": -0.29,
+        "z": -0.08
+      },
+      {
+        "uid": "t2",
+        "model": "testTube",
+        "x": -0.2,
+        "z": -0.08
+      },
+      {
+        "uid": "t3",
+        "model": "testTube",
+        "x": -0.11,
+        "z": -0.08
+      },
+      {
+        "uid": "b_h2o2",
+        "model": "reagentBottle",
+        "x": -0.56,
+        "z": -0.25
+      },
+      {
+        "uid": "b_mno2",
+        "model": "reagentBottle",
+        "x": 0.02,
+        "z": -0.27
+      },
+      {
+        "uid": "b_fecl3",
+        "model": "dropperBottle",
+        "x": 0.21,
+        "z": -0.21
+      },
+      {
+        "uid": "spatula",
+        "model": "spatula",
+        "x": 0.18,
+        "z": 0.13
+      }
+    ],
+    "filled": {
+      "steps": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "recorded": false,
+      "result": false,
+      "phen": [],
+      "t1": {
+        "level": 0.36,
+        "liquidColor": [
+          208,
+          230,
+          238
+        ],
+        "gas": false
+      },
+      "t2": {
+        "level": 0.36,
+        "liquidColor": [
+          208,
+          230,
+          238
+        ],
+        "gas": false,
+        "foam": false
+      },
+      "t3": {
+        "level": 0.36,
+        "liquidColor": [
+          208,
+          230,
+          238
+        ],
+        "gas": false,
+        "foam": false,
+        "powder": false
+      },
+      "spatula": {
+        "powder": false,
+        "x": 0.18
+      },
+      "bH2O2": {
+        "level": 0.5400000000000001
+      }
+    },
+    "obs": {
+      "steps": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "recorded": false,
+      "result": false,
+      "phen": [
+        "t1:①号空白：几乎无气泡"
+      ],
+      "t1": {
+        "level": 0.36,
+        "liquidColor": [
+          208,
+          230,
+          238
+        ],
+        "gas": false
+      },
+      "t2": {
+        "level": 0.36,
+        "liquidColor": [
+          208,
+          230,
+          238
+        ],
+        "gas": false,
+        "foam": false
+      },
+      "t3": {
+        "level": 0.36,
+        "liquidColor": [
+          208,
+          230,
+          238
+        ],
+        "gas": false,
+        "foam": false,
+        "powder": false
+      },
+      "spatula": {
+        "powder": false,
+        "x": 0.18
+      },
+      "bH2O2": {
+        "level": 0.5400000000000001
+      }
+    },
+    "fe": {
+      "snap": {
+        "steps": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "recorded": false,
+        "result": false,
+        "phen": [
+          "t1:①号空白：几乎无气泡",
+          "t2:②号 FeCl₃：较多气泡"
+        ],
+        "t1": {
+          "level": 0.36,
+          "liquidColor": [
+            208,
+            230,
+            238
+          ],
+          "gas": false
+        },
+        "t2": {
+          "level": 0.36,
+          "liquidColor": [
+            226,
+            220,
+            172
+          ],
+          "gas": true,
+          "gasIntensity": 1.35,
+          "foam": false
+        },
+        "t3": {
+          "level": 0.36,
+          "liquidColor": [
+            208,
+            230,
+            238
+          ],
+          "gas": false,
+          "foam": false,
+          "powder": false
+        },
+        "spatula": {
+          "powder": false,
+          "x": 0.18
+        },
+        "bH2O2": {
+          "level": 0.5400000000000001
+        }
+      },
+      "parts": {
+        "n": 13,
+        "bubbles": 5,
+        "foam": 0,
+        "powder": 0,
+        "total": {
+          "196,226,236": 3,
+          "242,250,252": 1,
+          "244,248,250": 2,
+          "226,220,172": 2,
+          "249,252,255": 5
+        }
+      }
+    },
+    "loaded": {
+      "snap": {
+        "steps": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "recorded": false,
+        "result": false,
+        "phen": [
+          "t1:①号空白：几乎无气泡",
+          "t2:②号 FeCl₃：较多气泡"
+        ],
+        "t1": {
+          "level": 0.36,
+          "liquidColor": [
+            208,
+            230,
+            238
+          ],
+          "gas": false
+        },
+        "t2": {
+          "level": 0.36,
+          "liquidColor": [
+            226,
+            220,
+            172
+          ],
+          "gas": true,
+          "gasIntensity": 1.35,
+          "foam": false
+        },
+        "t3": {
+          "level": 0.36,
+          "liquidColor": [
+            208,
+            230,
+            238
+          ],
+          "gas": false,
+          "foam": false,
+          "powder": false
+        },
+        "spatula": {
+          "powder": true,
+          "powderAt": 1798764721.36,
+          "powderDur": 0.7,
+          "x": 0.18
+        },
+        "bH2O2": {
+          "level": 0.5400000000000001
+        }
+      },
+      "parts": {
+        "n": 14,
+        "bubbles": 0,
+        "foam": 0,
+        "powder": 8,
+        "total": {
+          "198,206,212": 3,
+          "104,124,140": 1,
+          "244,248,250": 1,
+          "128,140,148": 1,
+          "42,44,50": 8
+        }
+      }
+    },
+    "mnoMid": {
+      "snap": {
+        "steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "recorded": false,
+        "result": true,
+        "phen": [
+          "t1:①号空白：几乎无气泡",
+          "t2:②号 FeCl₃：较多气泡",
+          "t3:③号 MnO₂：大量气泡 + 白色泡沫",
+          "rack:气泡快慢：③＞②＞①"
+        ],
+        "t1": {
+          "level": 0.36,
+          "liquidColor": [
+            208,
+            230,
+            238
+          ],
+          "gas": false
+        },
+        "t2": {
+          "level": 0.36,
+          "liquidColor": [
+            226,
+            220,
+            172
+          ],
+          "gas": true,
+          "gasIntensity": 1.35,
+          "foam": false
+        },
+        "t3": {
+          "level": 0.36,
+          "liquidColor": [
+            222,
+            232,
+            232
+          ],
+          "gas": true,
+          "gasIntensity": 2.35,
+          "foam": true,
+          "powder": true,
+          "powderAt": 1798764722.551,
+          "powderDur": 1.15
+        },
+        "spatula": {
+          "powder": false,
+          "x": 0.18
+        },
+        "bH2O2": {
+          "level": 0.5400000000000001
+        }
+      },
+      "parts": {
+        "n": 47,
+        "bubbles": 12,
+        "foam": 1,
+        "powder": 13,
+        "total": {
+          "196,226,236": 3,
+          "242,250,252": 1,
+          "244,248,250": 2,
+          "222,232,232": 2,
+          "242,248,250": 4,
+          "42,44,50": 13,
+          "249,252,255": 12,
+          "250,251,249": 1,
+          "252,253,250": 9
+        }
+      }
+    },
+    "mnoFinal": {
+      "snap": {
+        "steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "recorded": false,
+        "result": true,
+        "phen": [
+          "t1:①号空白：几乎无气泡",
+          "t2:②号 FeCl₃：较多气泡",
+          "t3:③号 MnO₂：大量气泡 + 白色泡沫",
+          "rack:气泡快慢：③＞②＞①"
+        ],
+        "t1": {
+          "level": 0.36,
+          "liquidColor": [
+            208,
+            230,
+            238
+          ],
+          "gas": false
+        },
+        "t2": {
+          "level": 0.36,
+          "liquidColor": [
+            226,
+            220,
+            172
+          ],
+          "gas": true,
+          "gasIntensity": 1.35,
+          "foam": false
+        },
+        "t3": {
+          "level": 0.36,
+          "liquidColor": [
+            222,
+            232,
+            232
+          ],
+          "gas": true,
+          "gasIntensity": 2.35,
+          "foam": true,
+          "powder": true,
+          "powderAt": 1798764722.551,
+          "powderDur": 1.15
+        },
+        "spatula": {
+          "powder": false,
+          "x": 0.18
+        },
+        "bH2O2": {
+          "level": 0.5400000000000001
+        }
+      },
+      "parts": {
+        "n": 37,
+        "bubbles": 12,
+        "foam": 1,
+        "powder": 7,
+        "total": {
+          "196,226,236": 3,
+          "242,250,252": 1,
+          "244,248,250": 2,
+          "222,232,232": 2,
+          "42,44,50": 7,
+          "249,252,255": 12,
+          "250,251,249": 1,
+          "252,253,250": 9
+        }
+      },
+      "spatulaParts": {
+        "n": 6,
+        "bubbles": 0,
+        "foam": 0,
+        "powder": 0,
+        "total": {
+          "198,206,212": 3,
+          "104,124,140": 1,
+          "244,248,250": 1,
+          "128,140,148": 1
+        }
+      }
+    },
+    "result": {
+      "ok": true,
+      "title": "探究催化剂对过氧化氢分解速率的影响 · FeCl₃ 与 MnO₂ 对比",
+      "sum": "①号（无催化剂）几乎无气泡；②号（FeCl₃ 电离出的 Fe³⁺）立即产生较多气泡；③号（MnO₂）迅速产生大量气泡并形成白色泡沫。气泡快慢 ③号＞②号＞①号，说明催化剂能加快 H₂O₂ 分解（2H₂O₂ → 2H₂O + O₂↑），其中 MnO₂ 的催化效果比 FeCl₃ 更明显；催化剂降低活化能，反应前后质量和化学性质不变。",
+      "lines": [
+        "三支试管各盛约 2 mL 10% H₂O₂ 溶液，液面相同；只改变催化剂，遵循控制变量法，用气泡产生的快慢和泡沫多少比较反应速率。",
+        "①号（不加催化剂）：常温下几乎无气泡，H₂O₂ 分解很慢，作空白对照。",
+        "②号（滴加 1 mol/L FeCl₃ 溶液）：立即产生较多气泡，溶液略带浅黄色，说明 Fe³⁺ 对 H₂O₂ 分解有催化作用。",
+        "③号（加入少量 MnO₂ 粉末）：黑色粉末先翻腾后沉到管底，管内迅速产生大量气泡并涌出白色泡沫，反应最剧烈。",
+        "气泡产生快慢：③号（MnO₂）＞②号（FeCl₃）＞①号（无催化剂）。",
+        "结论：催化剂能加快 H₂O₂ 的分解速率（2H₂O₂ → 2H₂O + O₂↑）；MnO₂ 与 Fe³⁺ 都能催化该反应，其中 MnO₂ 的催化效果比 FeCl₃ 更明显。催化剂通过降低反应活化能加快反应，反应前后其质量和化学性质不变。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "探究催化剂对过氧化氢分解速率的影响（FeCl₃ 与 MnO₂ 对比）",
+      "catalog": {
+        "id": "HX-LAB-7",
+        "title": "化学反应速率的影响因素",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "conclusion": {
+        "title": "探究催化剂对过氧化氢分解速率的影响 · FeCl₃ 与 MnO₂ 对比",
+        "lines": [
+          "三支试管各盛约 2 mL 10% H₂O₂ 溶液，液面相同；只改变催化剂，遵循控制变量法，用气泡产生的快慢和泡沫多少比较反应速率。",
+          "①号（不加催化剂）：常温下几乎无气泡，H₂O₂ 分解很慢，作空白对照。",
+          "②号（滴加 1 mol/L FeCl₃ 溶液）：立即产生较多气泡，溶液略带浅黄色，说明 Fe³⁺ 对 H₂O₂ 分解有催化作用。",
+          "③号（加入少量 MnO₂ 粉末）：黑色粉末先翻腾后沉到管底，管内迅速产生大量气泡并涌出白色泡沫，反应最剧烈。",
+          "气泡产生快慢：③号（MnO₂）＞②号（FeCl₃）＞①号（无催化剂）。",
+          "结论：催化剂能加快 H₂O₂ 的分解速率（2H₂O₂ → 2H₂O + O₂↑）；MnO₂ 与 Fe³⁺ 都能催化该反应，其中 MnO₂ 的催化效果比 FeCl₃ 更明显。催化剂通过降低反应活化能加快反应，反应前后其质量和化学性质不变。"
+        ]
+      },
+      "phen": [
+        "①号空白：几乎无气泡",
+        "②号 FeCl₃：较多气泡",
+        "③号 MnO₂：大量气泡 + 白色泡沫",
+        "气泡快慢：③＞②＞①"
+      ]
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 14,
+    "total": 14,
+    "jsErrors": 0
+  }
+}

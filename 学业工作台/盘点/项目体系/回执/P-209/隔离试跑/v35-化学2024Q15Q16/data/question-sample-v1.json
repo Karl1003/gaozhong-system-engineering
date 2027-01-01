@@ -1,0 +1,1393 @@
+{
+  "schema": "p209/question-sample/v1",
+  "version": "v1",
+  "generatedAt": "2027-01-01",
+  "title": "P-209 v35 · 2024 湖北化学 HB-016 · Q15+Q16 图文混排小样（30 图）",
+  "source": {
+    "paper": "HB-016",
+    "title": "2024-湖北高考-湖北卷-化学-网页正文",
+    "markdown": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-016_2024-湖北高考-湖北卷-化学-网页正文.md",
+    "imageDir": "数据收集/题库与真题/真题Markdown库-2026-12-20/images/HB-016/ext",
+    "splitRegex": "/(\\d{1,2})题型：(单选题|简答题)\\|分值:\\s*(\\d+)分/g",
+    "questionNumbers": [
+      15,
+      16
+    ],
+    "policy": "文本块保留源文逐字不改写、不补写；图片原样拷贝、不改文件名；单选题选项为行内文字 A–D（无选项图）；简答题无选项，按题面→参考答案→解析顺序原位显示；公式/符号片段 25 张未做文字转写时 alt 统一为「公式/符号片段（源图，未转写）」；图/表/流程图与轨道表示式 5 张按图面写「据图面：…」并进 needsHumanReview；大题导语单列 paperSections，不混入题目解析；源缺陷如实登记 sourceDefects，不臆补。",
+    "altPolicy": {
+      "untranscribedFormulaAlt": "公式/符号片段（源图，未转写）",
+      "figureAltPrefix": "据图面：",
+      "humanReviewKinds": [
+        "figure",
+        "orbital-diagram",
+        "formula-fragments"
+      ]
+    },
+    "roleDefinitions": {
+      "stem-figure": "题面：图/表/流程图（据图面描述）",
+      "stem-formula": "题面：公式/符号片段（源图，未转写）",
+      "option-formula": "选项：公式/符号片段（源图，未转写）",
+      "answer-formula": "答案：公式/符号片段（源图，未转写）",
+      "answer-orbital": "答案：轨道表示式（据图面描述）",
+      "analysis-formula": "解析：公式/符号片段（源图，未转写）",
+      "analysis-orbital": "解析：轨道表示式（据图面描述）"
+    }
+  },
+  "sourceDefects": [
+    {
+      "id": "HB016-D0",
+      "scope": "卷级",
+      "where": "md front-matter / 说明行",
+      "kind": "meta-inconsistent",
+      "text": "源 MD 头部 `images: 325`，而正文首行说明写「配图：0」（L21）；与实际 325 个图引用 / 325 张图不一致，属源元信息缺陷。本小样只登记，不改源。"
+    }
+  ],
+  "paperSections": [
+    {
+      "id": "section-free",
+      "title": "简答题（综合题）",
+      "text": "本大题共55分。简答应写出文字说明、证明过程或演算步骤。",
+      "afterQuestion": 15,
+      "beforeQuestion": 16,
+      "srcLine": 89,
+      "srcOffset": 12768
+    }
+  ],
+  "imageInventory": [
+    {
+      "question": 15,
+      "file": "166.jpg",
+      "width": 432,
+      "height": 173,
+      "bytes": 11632,
+      "sha256": "ae8046d7b7477cd6b63516de0721f954a42d381d5c92f53518645373ace74376",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 85,
+      "alt": "据图面：纳米“分子客车”结构示意图（上下两层平行的环状分子骨架，顶部标注横向尺寸 2.2 nm，左侧标注层间距 0.7 nm，右端标注 4+ 电荷）；未逐原子转写"
+    },
+    {
+      "question": 15,
+      "file": "167.jpg",
+      "width": 613,
+      "height": 177,
+      "bytes": 10583,
+      "sha256": "31f1564a582737eed1ec4accf354775f75d924d68328371e7c4c84a6d284b168",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 85,
+      "alt": "据图面：三种芳烃与“分子客车”的结合常数表（表头：芳烃、结构、结合常数；列为芘 385、并四苯 3764、蔻 176000，各配稠环芳烃结构简图）；数值按图面读取，结构未逐原子转写"
+    },
+    {
+      "question": 16,
+      "file": "168.jpg",
+      "width": 247,
+      "height": 63,
+      "bytes": 2397,
+      "sha256": "326d02305f0d77eb36f6cfdd845d49797fc4ecb3973c133d1bd7e9ee3c2f6c30",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 89,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "169.jpg",
+      "width": 576,
+      "height": 112,
+      "bytes": 9698,
+      "sha256": "f21ae323c11caa95c071733230e7500ae9efe5b7a7eb9298ccaf1bf1d381ffd8",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 89,
+      "alt": "据图面：从铝硅酸盐提取铍的工艺流程图（Be₃Al₂(SiO₃)₆ → 热熔冷却 → 玻璃态 → 稀硫酸酸浸过滤 → 滤液1 → 含HA的煤油萃取分液 → 有机相 → 过量NaOH反萃取分液 → 水相2 → 加热过滤 → Be(OH)₂ → … → Be；分支标注：滤渣、水相1、含NaA的煤油、滤液2）；未逐字转写"
+    },
+    {
+      "question": 16,
+      "file": "170.jpg",
+      "width": 514,
+      "height": 74,
+      "bytes": 4221,
+      "sha256": "4f05b2cea8b9ed36ed4e5d9e882690231f54bd23da53a4473bf451b11f16a826",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 89,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "171.jpg",
+      "width": 78,
+      "height": 64,
+      "bytes": 871,
+      "sha256": "fbf5e64cee1eb9cbe64ec4c321ed02aa959d9f3e701c532272395b29c4fa8858",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 91,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "172.jpg",
+      "width": 78,
+      "height": 64,
+      "bytes": 871,
+      "sha256": "fbf5e64cee1eb9cbe64ec4c321ed02aa959d9f3e701c532272395b29c4fa8858",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 95,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "173.jpg",
+      "width": 72,
+      "height": 56,
+      "bytes": 786,
+      "sha256": "9777a39c515db9333798fd562f9661d2a670d37b4f96c0baf56d73c96bdf23a5",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 95,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "174.jpg",
+      "width": 206,
+      "height": 48,
+      "bytes": 2025,
+      "sha256": "d97e28a703fdcb66867d7150f3aa9108b15615d0aef6085428151c44bc5d0010",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 97,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "175.jpg",
+      "width": 144,
+      "height": 51,
+      "bytes": 1431,
+      "sha256": "e710ce0e8afa8f6aaadce08747adf75cca91836c0e8a2820b023fdd5d2eebe49",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 101,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "176.jpg",
+      "width": 49,
+      "height": 43,
+      "bytes": 686,
+      "sha256": "b5c04e8721a1d79d24f6927fa40300fda3fedca6a2badb3e83806b519e536fa9",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 101,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "177.jpg",
+      "width": 46,
+      "height": 41,
+      "bytes": 648,
+      "sha256": "3ea0b71597ae17dbf4d8593d3f84e9c2a3efd24470fbe3ad2a50db3ed7edfb04",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 101,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "178.jpg",
+      "width": 49,
+      "height": 44,
+      "bytes": 681,
+      "sha256": "f781d389abb75f7ec80c2cc677bc4b862da2efdb9e94117cb312b4b63c478b4f",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 101,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "179.jpg",
+      "width": 46,
+      "height": 41,
+      "bytes": 648,
+      "sha256": "3ea0b71597ae17dbf4d8593d3f84e9c2a3efd24470fbe3ad2a50db3ed7edfb04",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 101,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "180.jpg",
+      "width": 43,
+      "height": 39,
+      "bytes": 648,
+      "sha256": "7e972aa39bcfa3b7ce976eece8252c0e690451f1a36e740a0242162e361e3cf3",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 101,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "181.jpg",
+      "width": 150,
+      "height": 37,
+      "bytes": 1239,
+      "sha256": "290ebf1863dca212396d54bca6e40770b4c40dc231801ed51f281a7f33ccc358",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 101,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "182.jpg",
+      "width": 97,
+      "height": 141,
+      "bytes": 1350,
+      "sha256": "38ef50e688649cff2cacb004d101641b99d71a96b955e8b2307266b2804481d6",
+      "role": "answer-orbital",
+      "section": "answer",
+      "srcLine": 103,
+      "alt": "据图面：1s 轨道表示式（方框内一对自旋相反的箭头 ↑↓，框下标注 1s）"
+    },
+    {
+      "question": 16,
+      "file": "183.jpg",
+      "width": 755,
+      "height": 43,
+      "bytes": 5671,
+      "sha256": "7b03e3473d87b5473db5a8fcdc69641a612f1c5ad751a961a3d562e45babbba6",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 109,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "184.jpg",
+      "width": 241,
+      "height": 44,
+      "bytes": 2148,
+      "sha256": "efbf34b807088770176e7f5fe9d008deaea2eb0362d6de60905d8b62ef9287c7",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 113,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "185.jpg",
+      "width": 55,
+      "height": 34,
+      "bytes": 539,
+      "sha256": "b07c9026d35f265e8ad83fcb8bf2819306184032965be50cd5424218b22ab0d2",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 115,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "186.jpg",
+      "width": 72,
+      "height": 47,
+      "bytes": 677,
+      "sha256": "13686a3436915c104365a7d5ba5a6310488940ed4040e09854e7219d5bef74f5",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 115,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "187.jpg",
+      "width": 65,
+      "height": 113,
+      "bytes": 912,
+      "sha256": "d70fe30d68517cb8e183facee2acdfcf1a7e2b6bde50afa2de5fbc64db927679",
+      "role": "analysis-orbital",
+      "section": "analysis",
+      "srcLine": 115,
+      "alt": "据图面：1s 轨道表示式（方框内一对自旋相反的箭头 ↑↓，框下标注 1s）"
+    },
+    {
+      "question": 16,
+      "file": "188.jpg",
+      "width": 63,
+      "height": 49,
+      "bytes": 694,
+      "sha256": "9d5520f65b9a7aeaa123bdbfa40b78dbbb14764a059df5a7d6fd639714aa0802",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 119,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "189.jpg",
+      "width": 61,
+      "height": 50,
+      "bytes": 687,
+      "sha256": "d9ce883c724e77988e019fb2836baa6c565202f4d6ba632f8550aa1c31a615bc",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 119,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "190.jpg",
+      "width": 67,
+      "height": 43,
+      "bytes": 736,
+      "sha256": "bb68053f579043572fd71ac3aa5ce2e41c86223bb90ba817d28f54e5353e7e7b",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 119,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "191.jpg",
+      "width": 57,
+      "height": 34,
+      "bytes": 650,
+      "sha256": "3d26041b06e70a94f8ae7c1bf6fffc28a214cdd5e14ecd0129fc0cc2bcb8cdcf",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 119,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "192.jpg",
+      "width": 60,
+      "height": 49,
+      "bytes": 717,
+      "sha256": "5d4e161d573b108eef01bf2e8c5e45ad73a598459a0536abd656277583bb2a57",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 121,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "193.jpg",
+      "width": 68,
+      "height": 56,
+      "bytes": 716,
+      "sha256": "22561e100a737759685788cad3580fbcd6544e45f0033cd0440107226fb5969f",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 121,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "194.jpg",
+      "width": 81,
+      "height": 46,
+      "bytes": 864,
+      "sha256": "079c68632282870e4951993d2b91de3f2d3ace0e376e70c343be846a8514e70b",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 121,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 16,
+      "file": "195.jpg",
+      "width": 155,
+      "height": 42,
+      "bytes": 1322,
+      "sha256": "c023a98a307e35f4f480ea5d3159281ebc364d1b6c9d20fe5c90d6a64ec3f263",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 125,
+      "alt": "公式/符号片段（源图，未转写）"
+    }
+  ],
+  "questions": [
+    {
+      "question": 15,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "科学家合成了一种如图所示的纳米“分子客车”，能装载多种稠环芳香烃。三种芳烃与“分子客车”的结合常数（值越大越稳定）见表。下列说法错误的是（ ）",
+          "srcLine": 85
+        },
+        {
+          "type": "image",
+          "file": "166.jpg",
+          "width": 432,
+          "height": 173,
+          "alt": "据图面：纳米“分子客车”结构示意图（上下两层平行的环状分子骨架，顶部标注横向尺寸 2.2 nm，左侧标注层间距 0.7 nm，右端标注 4+ 电荷）；未逐原子转写",
+          "role": "stem-figure",
+          "srcLine": 85
+        },
+        {
+          "type": "image",
+          "file": "167.jpg",
+          "width": 613,
+          "height": 177,
+          "alt": "据图面：三种芳烃与“分子客车”的结合常数表（表头：芳烃、结构、结合常数；列为芘 385、并四苯 3764、蔻 176000，各配稠环芳烃结构简图）；数值按图面读取，结构未逐原子转写",
+          "role": "stem-figure",
+          "srcLine": 85
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内文字选项（源文单字母后接文字，空格分隔）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A芳烃与“分子客车”可通过分子间相互作用形成超分子",
+                "srcLine": 85
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B并四苯直立装载与平躺装载的稳定性基本相同",
+                "srcLine": 85
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C从分子大小适配看“分子客车”可装载2个芘",
+                "srcLine": 85
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D芳烃元电子数越多越有利于和“分子客车”的结合",
+                "srcLine": 85
+              }
+            ]
+          }
+        ]
+      },
+      "answer": "B",
+      "selectedChoice": "B",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 85
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题通过提供新型有机分子，考查了阅读和获取信息的能力",
+          "srcLine": 85
+        },
+        {
+          "type": "text",
+          "text": "A、“分子客车”能装载多种稠环芳香烃，故芳烃与“分子客车”通过分子间作用力形成分子聚集体——超分子，正确",
+          "srcLine": 86
+        },
+        {
+          "type": "text",
+          "text": "B、从长的方向观察，“分子客车”有与并四苯分子适配的结构，从高的方向观察则缺少合适结构，故平躺装载的稳定性大于直立装载的稳定性，错误",
+          "srcLine": 87
+        },
+        {
+          "type": "text",
+          "text": "C、芘与“分子客车”中中间部分结构大小适配，故从分子大小适配看“分子客车”可装载2个芘，正确",
+          "srcLine": 88
+        },
+        {
+          "type": "text",
+          "text": "D、读表，芘、并四苯、蔻中π电子数逐渐增多，与“分子客车”的结合常数逐渐增大，而结合常数越大越稳定，故芳烃π电子数越多越有利于和“分子客车”结合，正确故选B",
+          "srcLine": 89
+        }
+      ],
+      "counts": {
+        "stem": 2,
+        "options": 0,
+        "answer": 0,
+        "analysis": 0,
+        "total": 2
+      },
+      "sourceRefs": {
+        "mdStartLine": 85,
+        "mdEndLine": 89,
+        "mdStartOffset": 12239,
+        "mdEndOffset": 12804,
+        "anchors": {
+          "stem": {
+            "line": 85,
+            "offset": 12239
+          },
+          "optionsStart": {
+            "line": 85,
+            "offset": 12384
+          },
+          "answer": {
+            "line": 85,
+            "offset": 12481
+          },
+          "analysis": {
+            "line": 85,
+            "offset": 12484
+          }
+        },
+        "images": [
+          {
+            "file": "166.jpg",
+            "line": 85,
+            "section": "stem"
+          },
+          {
+            "file": "167.jpg",
+            "line": 85,
+            "section": "stem"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q15-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「15题型：单选题|分值: 3分」紧贴 Q14 解析末「…正确故选B 」之后（L85）；「16题型：简答题|分值: 13分」紧贴本节导语「…简答应写出文字说明、证明过程或演算步骤。」之后（L89）；已按切分正则剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q15-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…结合正确答案B解析本题通过提供新型有机分子…」中「正确答案」「B」「解析」与前后文连续无分隔（L85）；解析 D 末「…结合，正确故选B简答题（综合题）…」中「故选B」后紧贴「简答题（综合题）」大题导语（L89）；已按标记剥离并单列 paperSections，未改文字。"
+        },
+        {
+          "id": "Q15-D3",
+          "where": "选项区",
+          "kind": "inline-options",
+          "text": "选项 A–D 同行内联：「…![166]![167]A芳烃与…超分子 B并四苯… C从分子… D芳烃元电子数…」——选项号只有单个字母（无「A.」「A、」），选项之间仅以一个空格分隔，且部分选项末尾有多余空格（L85）；按行内选项 A/B/C/D 拆四项，文字逐字保留。"
+        },
+        {
+          "id": "Q15-D4",
+          "where": "选项 D / 解析 D",
+          "kind": "suspect-ocr-residue",
+          "text": "选项 D「芳烃元电子数越多越有利于和“分子客车”的结合」中「元电子数」与解析 D「芘、并四苯、蔻中π电子数逐渐增多…芳烃π电子数越多」不一致，「元」疑为「π」的 OCR 误识；按保留源文原则原样保留，待人工复核。"
+        },
+        {
+          "id": "Q15-D5",
+          "where": "题干/配图位置",
+          "kind": "figure-position",
+          "text": "题干「…下列说法错误的是（ ）」后紧跟图 ![166]（“分子客车”结构示意图）与表 ![167]（结合常数表）两张图，图与图、图与选项 A 之间无标点或换行分隔（L85）；按源顺序归题面区，未拆分。"
+        },
+        {
+          "id": "Q15-D6",
+          "where": "解析 A–D 段",
+          "kind": "sentence-punctuation-missing",
+          "text": "解析首段「本题通过提供新型有机分子，考查了阅读和获取信息的能力」句末无标点且尾随两空格；解析 A/B/C/D 四段分别以「正确」「错误」「正确」「正确」收尾亦均无句末标点（L85–L89）；原样保留。"
+        },
+        {
+          "id": "Q15-D7",
+          "where": "大题导语",
+          "kind": "section-heading-glue",
+          "text": "「简答题（综合题）本大题共55分。简答应写出文字说明、证明过程或演算步骤。」是卷面大题导语，却紧贴 Q15 解析 D 末「…正确故选B」之后、位于 Q15 题块源区间内（L89）；已单列 paperSections（Q15 后、Q16 前），不混入 Q15 解析。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "166.jpg",
+          "kind": "figure",
+          "reason": "图/表/流程图：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": "167.jpg",
+          "kind": "figure",
+          "reason": "图/表/流程图：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        }
+      ]
+    },
+    {
+      "question": 16,
+      "type": "简答题",
+      "score": 13,
+      "subquestions": [
+        "（1）",
+        "（2）",
+        "（3）",
+        "（4）",
+        "（5）",
+        "（6）"
+      ],
+      "options": null,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "铍用于宇航器件的构筑。一种从其铝硅酸盐",
+          "srcLine": 89
+        },
+        {
+          "type": "image",
+          "file": "168.jpg",
+          "width": 247,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 89
+        },
+        {
+          "type": "text",
+          "text": "中提取铍的路径为：",
+          "srcLine": 89
+        },
+        {
+          "type": "image",
+          "file": "169.jpg",
+          "width": 576,
+          "height": 112,
+          "alt": "据图面：从铝硅酸盐提取铍的工艺流程图（Be₃Al₂(SiO₃)₆ → 热熔冷却 → 玻璃态 → 稀硫酸酸浸过滤 → 滤液1 → 含HA的煤油萃取分液 → 有机相 → 过量NaOH反萃取分液 → 水相2 → 加热过滤 → Be(OH)₂ → … → Be；分支标注：滤渣、水相1、含NaA的煤油、滤液2）；未逐字转写",
+          "role": "stem-figure",
+          "srcLine": 89
+        },
+        {
+          "type": "text",
+          "text": "已知：",
+          "srcLine": 89
+        },
+        {
+          "type": "image",
+          "file": "170.jpg",
+          "width": 514,
+          "height": 74,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 89
+        },
+        {
+          "type": "text",
+          "text": "回答下列问题：",
+          "srcLine": 89
+        },
+        {
+          "type": "text",
+          "text": "（1）基态",
+          "srcLine": 91
+        },
+        {
+          "type": "image",
+          "file": "171.jpg",
+          "width": 78,
+          "height": 64,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 91
+        },
+        {
+          "type": "text",
+          "text": "的轨道表示式为______________________。",
+          "srcLine": 91
+        },
+        {
+          "type": "text",
+          "text": "（2）为了从“热熔、冷却”步骤得到玻璃态，冷却过程的特点是______________________。",
+          "srcLine": 93
+        },
+        {
+          "type": "text",
+          "text": "（3）“萃取分液”的目的是分离",
+          "srcLine": 95
+        },
+        {
+          "type": "image",
+          "file": "172.jpg",
+          "width": 78,
+          "height": 64,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 95
+        },
+        {
+          "type": "text",
+          "text": "和",
+          "srcLine": 95
+        },
+        {
+          "type": "image",
+          "file": "173.jpg",
+          "width": 72,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 95
+        },
+        {
+          "type": "text",
+          "text": "，向过量烧碱溶液中逐滴加入少量“水相1”的溶液，观察到的现象是______________________。",
+          "srcLine": 95
+        },
+        {
+          "type": "text",
+          "text": "（4）写出反萃取生成",
+          "srcLine": 97
+        },
+        {
+          "type": "image",
+          "file": "174.jpg",
+          "width": 206,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 97
+        },
+        {
+          "type": "text",
+          "text": "的化学方程式______________________。“滤液2”可以进入______步骤再利用。",
+          "srcLine": 97
+        },
+        {
+          "type": "text",
+          "text": "（5）电解熔融氯化铍制备金属铍时，加入氯化钠的主要作用是______________________。",
+          "srcLine": 99
+        },
+        {
+          "type": "text",
+          "text": "（6）",
+          "srcLine": 101
+        },
+        {
+          "type": "image",
+          "file": "175.jpg",
+          "width": 144,
+          "height": 51,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 101
+        },
+        {
+          "type": "text",
+          "text": "与醋酸反应得到某含4个",
+          "srcLine": 101
+        },
+        {
+          "type": "image",
+          "file": "176.jpg",
+          "width": 49,
+          "height": 43,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 101
+        },
+        {
+          "type": "text",
+          "text": "的配合物，4个",
+          "srcLine": 101
+        },
+        {
+          "type": "image",
+          "file": "177.jpg",
+          "width": 46,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 101
+        },
+        {
+          "type": "text",
+          "text": "位于以1个O原子为中心的四面体的4个顶点，且每个",
+          "srcLine": 101
+        },
+        {
+          "type": "image",
+          "file": "178.jpg",
+          "width": 49,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 101
+        },
+        {
+          "type": "text",
+          "text": "的配位环境相同，",
+          "srcLine": 101
+        },
+        {
+          "type": "image",
+          "file": "179.jpg",
+          "width": 46,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 101
+        },
+        {
+          "type": "text",
+          "text": "与",
+          "srcLine": 101
+        },
+        {
+          "type": "image",
+          "file": "180.jpg",
+          "width": 43,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 101
+        },
+        {
+          "type": "text",
+          "text": "间通过",
+          "srcLine": 101
+        },
+        {
+          "type": "image",
+          "file": "181.jpg",
+          "width": 150,
+          "height": 37,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 101
+        },
+        {
+          "type": "text",
+          "text": "相连，其化学式为______________________。",
+          "srcLine": 101
+        }
+      ],
+      "answer": null,
+      "answerKind": "reference-answer",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "（1）",
+          "srcLine": 103
+        },
+        {
+          "type": "image",
+          "file": "182.jpg",
+          "width": 97,
+          "height": 141,
+          "alt": "据图面：1s 轨道表示式（方框内一对自旋相反的箭头 ↑↓，框下标注 1s）",
+          "role": "answer-orbital",
+          "srcLine": 103
+        },
+        {
+          "type": "text",
+          "text": "（2）短时间快速冷却",
+          "srcLine": 105
+        },
+        {
+          "type": "text",
+          "text": "（3）发生酸碱中和反应，无明显现象",
+          "srcLine": 107
+        },
+        {
+          "type": "text",
+          "text": "（4）",
+          "srcLine": 109
+        },
+        {
+          "type": "image",
+          "file": "183.jpg",
+          "width": 755,
+          "height": 43,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 109
+        },
+        {
+          "type": "text",
+          "text": "；反萃取分液",
+          "srcLine": 109
+        },
+        {
+          "type": "text",
+          "text": "（5）增加熔融氯化铍的导电性",
+          "srcLine": 111
+        },
+        {
+          "type": "text",
+          "text": "（6）",
+          "srcLine": 113
+        },
+        {
+          "type": "image",
+          "file": "184.jpg",
+          "width": 241,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 113
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "（1）基态",
+          "srcLine": 115
+        },
+        {
+          "type": "image",
+          "file": "185.jpg",
+          "width": 55,
+          "height": 34,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 115
+        },
+        {
+          "type": "text",
+          "text": "电子排布为",
+          "srcLine": 115
+        },
+        {
+          "type": "image",
+          "file": "186.jpg",
+          "width": 72,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 115
+        },
+        {
+          "type": "text",
+          "text": "，由泡利原理得为",
+          "srcLine": 115
+        },
+        {
+          "type": "image",
+          "file": "187.jpg",
+          "width": 65,
+          "height": 113,
+          "alt": "据图面：1s 轨道表示式（方框内一对自旋相反的箭头 ↑↓，框下标注 1s）",
+          "role": "analysis-orbital",
+          "srcLine": 115
+        },
+        {
+          "type": "text",
+          "text": "（2）熔融态物质冷却凝固时，缓慢冷却会形成晶体，快速冷却会形成非晶态，即玻璃态。所以要想从“热熔、冷却”中得到玻璃态，需要短时间快速冷却。",
+          "srcLine": 117
+        },
+        {
+          "type": "text",
+          "text": "（3）“滤液1”中有",
+          "srcLine": 119
+        },
+        {
+          "type": "image",
+          "file": "188.jpg",
+          "width": 63,
+          "height": 49,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 119
+        },
+        {
+          "type": "text",
+          "text": "和",
+          "srcLine": 119
+        },
+        {
+          "type": "image",
+          "file": "189.jpg",
+          "width": 61,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 119
+        },
+        {
+          "type": "text",
+          "text": "，加入含HA的煤油将",
+          "srcLine": 119
+        },
+        {
+          "type": "image",
+          "file": "190.jpg",
+          "width": 67,
+          "height": 43,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 119
+        },
+        {
+          "type": "text",
+          "text": "萃取到有机相中，则水相1中含有",
+          "srcLine": 119
+        },
+        {
+          "type": "image",
+          "file": "191.jpg",
+          "width": 57,
+          "height": 34,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 119
+        },
+        {
+          "type": "text",
+          "text": "，则向过量烧碱的溶液中逐滴加入少量水相1的溶液，可观察到的现象为：无明显现象",
+          "srcLine": 119
+        },
+        {
+          "type": "text",
+          "text": "（4）方程式根据反应物和生成物进行配平。水相2中含",
+          "srcLine": 121
+        },
+        {
+          "type": "image",
+          "file": "192.jpg",
+          "width": 60,
+          "height": 49,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 121
+        },
+        {
+          "type": "text",
+          "text": "和",
+          "srcLine": 121
+        },
+        {
+          "type": "image",
+          "file": "193.jpg",
+          "width": 68,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 121
+        },
+        {
+          "type": "text",
+          "text": "，加热过滤后，不再有Be元素，只剩下钠离子和氢氧根，也就是",
+          "srcLine": 121
+        },
+        {
+          "type": "image",
+          "file": "194.jpg",
+          "width": 81,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 121
+        },
+        {
+          "type": "text",
+          "text": "，可以在反萃取分液步再利用",
+          "srcLine": 121
+        },
+        {
+          "type": "text",
+          "text": "（5）氯化铍的共价性较强，电解熔融氯化铍制备金属铍时，加入氯化钠的主要作用为增强熔融氯化铍的导电性。",
+          "srcLine": 123
+        },
+        {
+          "type": "text",
+          "text": "（6）该配合物中有四个铍位于四面体的四个顶点上，四面体中心只有一个0，Be与Be之间总共有六个",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "195.jpg",
+          "width": 155,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 125
+        }
+      ],
+      "answerItems": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "analysisItems": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missingAnalysisItems": [],
+      "counts": {
+        "stem": 14,
+        "answer": 3,
+        "analysis": 11,
+        "total": 28
+      },
+      "sourceRefs": {
+        "mdStartLine": 89,
+        "mdEndLine": 125,
+        "mdStartOffset": 12820,
+        "mdEndOffset": 14710,
+        "anchors": {
+          "stem": {
+            "line": 89,
+            "offset": 12820
+          },
+          "answer": {
+            "line": 101,
+            "offset": 13760
+          },
+          "analysis": {
+            "line": 113,
+            "offset": 13953
+          }
+        },
+        "images": [
+          {
+            "file": "168.jpg",
+            "line": 89,
+            "section": "stem"
+          },
+          {
+            "file": "169.jpg",
+            "line": 89,
+            "section": "stem"
+          },
+          {
+            "file": "170.jpg",
+            "line": 89,
+            "section": "stem"
+          },
+          {
+            "file": "171.jpg",
+            "line": 91,
+            "section": "stem"
+          },
+          {
+            "file": "172.jpg",
+            "line": 95,
+            "section": "stem"
+          },
+          {
+            "file": "173.jpg",
+            "line": 95,
+            "section": "stem"
+          },
+          {
+            "file": "174.jpg",
+            "line": 97,
+            "section": "stem"
+          },
+          {
+            "file": "175.jpg",
+            "line": 101,
+            "section": "stem"
+          },
+          {
+            "file": "176.jpg",
+            "line": 101,
+            "section": "stem"
+          },
+          {
+            "file": "177.jpg",
+            "line": 101,
+            "section": "stem"
+          },
+          {
+            "file": "178.jpg",
+            "line": 101,
+            "section": "stem"
+          },
+          {
+            "file": "179.jpg",
+            "line": 101,
+            "section": "stem"
+          },
+          {
+            "file": "180.jpg",
+            "line": 101,
+            "section": "stem"
+          },
+          {
+            "file": "181.jpg",
+            "line": 101,
+            "section": "stem"
+          },
+          {
+            "file": "182.jpg",
+            "line": 103,
+            "section": "answer"
+          },
+          {
+            "file": "183.jpg",
+            "line": 109,
+            "section": "answer"
+          },
+          {
+            "file": "184.jpg",
+            "line": 113,
+            "section": "answer"
+          },
+          {
+            "file": "185.jpg",
+            "line": 115,
+            "section": "analysis"
+          },
+          {
+            "file": "186.jpg",
+            "line": 115,
+            "section": "analysis"
+          },
+          {
+            "file": "187.jpg",
+            "line": 115,
+            "section": "analysis"
+          },
+          {
+            "file": "188.jpg",
+            "line": 119,
+            "section": "analysis"
+          },
+          {
+            "file": "189.jpg",
+            "line": 119,
+            "section": "analysis"
+          },
+          {
+            "file": "190.jpg",
+            "line": 119,
+            "section": "analysis"
+          },
+          {
+            "file": "191.jpg",
+            "line": 119,
+            "section": "analysis"
+          },
+          {
+            "file": "192.jpg",
+            "line": 121,
+            "section": "analysis"
+          },
+          {
+            "file": "193.jpg",
+            "line": 121,
+            "section": "analysis"
+          },
+          {
+            "file": "194.jpg",
+            "line": 121,
+            "section": "analysis"
+          },
+          {
+            "file": "195.jpg",
+            "line": 125,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q16-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「16题型：简答题|分值: 13分」紧贴 Q15 后的大题导语「…简答应写出文字说明、证明过程或演算步骤。」之后（L89）；「17题型：简答题|分值: 14分」紧贴 Q16 解析（6）末图 ![195] 之后（L125）；已按切分正则剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q16-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…其化学式为______________________。正确答案」中「正确答案」紧贴题干（6）末句（L101）；答案（6）「![184]解析」中「解析」紧贴答案图 ![184]（L113）；已按标记剥离，未改文字。"
+        },
+        {
+          "id": "Q16-D3",
+          "where": "参考答案（1）（6）",
+          "kind": "answer-image-only",
+          "text": "参考答案（1）只有图 ![182]（1s 轨道表示式）、（6）只有图 ![184]（配合物化学式），无文字答案（L103、L113）；源文如此，未臆补文字。"
+        },
+        {
+          "id": "Q16-D4",
+          "where": "解析（1）（4）（6）",
+          "kind": "sentence-punctuation-missing",
+          "text": "解析（1）「基态![185]电子排布为![186]，由泡利原理得为![187]」以图收尾无句末标点；解析（4）「…可以在反萃取分液步再利用」以「再利用」收尾无标点；解析（6）「…Be与Be之间总共有六个![195]」以图收尾无标点（L115、L121、L125）；原样保留。"
+        },
+        {
+          "id": "Q16-D5",
+          "where": "解析（4）（6）",
+          "kind": "suspect-ocr-residue",
+          "text": "解析（4）「可以在反萃取分液步再利用」疑脱「骤」字（应为「反萃取分液步骤」）；解析（6）「四面体中心只有一个0」把 O 原子写作数字「0」；源文如此，原样保留，待人工复核。"
+        },
+        {
+          "id": "Q16-D6",
+          "where": "题干（4）",
+          "kind": "multi-blank-subquestion",
+          "text": "题干（4）在同一小问内并列两个空（「化学方程式______________________。」与「“滤液2”可以进入______步骤再利用。」），答案以「![183]；反萃取分液」对应两空（L97、L109）；原样保留，未拆成两小问。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "169.jpg",
+          "kind": "figure",
+          "reason": "图/表/流程图：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": "182.jpg",
+          "kind": "orbital-diagram",
+          "reason": "轨道表示式：alt 为「据图面」描述，未逐笔转写，需人工复核。"
+        },
+        {
+          "file": "187.jpg",
+          "kind": "orbital-diagram",
+          "reason": "轨道表示式：alt 为「据图面」描述，未逐笔转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "168.jpg",
+            "170.jpg",
+            "171.jpg",
+            "172.jpg",
+            "173.jpg",
+            "174.jpg",
+            "175.jpg",
+            "176.jpg",
+            "177.jpg",
+            "178.jpg",
+            "179.jpg",
+            "180.jpg",
+            "181.jpg",
+            "183.jpg",
+            "184.jpg",
+            "185.jpg",
+            "186.jpg",
+            "188.jpg",
+            "189.jpg",
+            "190.jpg",
+            "191.jpg",
+            "192.jpg",
+            "193.jpg",
+            "194.jpg",
+            "195.jpg"
+          ],
+          "count": 25,
+          "kind": "formula-fragments",
+          "reason": "公式/符号片段未逐张转写：本题 25 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    }
+  ]
+}

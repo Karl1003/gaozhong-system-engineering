@@ -1,0 +1,74 @@
+{
+  "date": "2027-01-01",
+  "batch": "阶段A-P0修复",
+  "commit": "308c5771",
+  "scope": "全真实验室以外的物理演示页与共享实验便签层",
+  "fixes": [
+    {
+      "id": "B-01",
+      "file": "学业工作台/应用/zones/lab/phy-basics.js",
+      "change": "#lbl-mu 去掉外层 E.format，直接用 E.fracOf(phy.mu)；实测 0.15→3/20、0.20→1/5",
+      "result": "PASS"
+    },
+    {
+      "id": "R-1/P0-1",
+      "file": "学业工作台/应用/zones/lab/lab-coach.js",
+      "change": "全局 keydown 在输入框判断后增加 if(e.ctrlKey||e.metaKey||e.altKey) return;",
+      "result": "PASS"
+    },
+    {
+      "id": "R-2/P0-2",
+      "files": [
+        "学业工作台/应用/zones/lab/lab-coach.js",
+        "学业工作台/应用/zones/lab/lab-live-notes.js",
+        "学业工作台/应用/zones/lab/lab-scene.css"
+      ],
+      "change": "≤720px 展开一方自动收起另一方；初始双开时实时便签让位实验便签；resize 跨入窄屏时实时便签让位；窄屏实验便签展开态 bottom:184px 避开实时便签小胶囊",
+      "result": "PASS"
+    },
+    {
+      "id": "ratchet",
+      "file": "学业工作台/应用/contracts/lab-modules.json",
+      "change": "clean 基线 lab-coach.js 行数 1313→1322（仅本线 +9 行）；工作区保留并行线行数增长和 math-lab.js 3993 未暂存",
+      "result": "PASS"
+    }
+  ],
+  "edge_smoke": {
+    "script": "项目空间/00-总装/实验室扩容/20270101-阶段A-P0修复/验收/smoke-p0-fixes.mjs",
+    "result_worktree": "项目空间/00-总装/实验室扩容/20270101-阶段A-P0修复/验收/result/p0-fixes-smoke.json",
+    "result_clean": "项目空间/00-总装/实验室扩容/20270101-阶段A-P0修复/验收/result-clean/p0-fixes-smoke.json",
+    "checks": "10/10 PASS",
+    "measurements": {
+      "mu_label": "0.15→3/20，0.20→1/5",
+      "overlap_px": {
+        "desktop_both_open": 0,
+        "narrow_both_collapsed": 0,
+        "narrow_sticky_expanded": 0,
+        "narrow_live_expanded": 0,
+        "narrow_sticky_again": 0,
+        "narrow_saved_both_resolved": 0,
+        "narrow_after_resize": 0
+      },
+      "pill_geometry": {
+        "sticky_collapsed": "89×30 fixed",
+        "live_collapsed": "162×31 fixed",
+        "sticky_expanded": "300×360 fixed bottom:184",
+        "live_expanded": "300×239 fixed"
+      },
+      "shortcut_modifiers": "Ctrl/Meta/Alt + r/f/n/e/s/p/z/d 全部 defaultPrevented=false；无修饰键 r/?/h 仍被实验快捷键接管",
+      "scroll_width_narrow": "390/390",
+      "console_errors": 0
+    }
+  },
+  "clean_tree_verification": {
+    "method": "HEAD e24f252f 导出 学业工作台/应用 + 本线 5 个 clean blob（与 308c5771 一致）",
+    "contract": "PASS（modules 105 / support 81 / pages 19 / runtime 213 / legacy 5）",
+    "data_bridge": "ALL PASS · 33 项",
+    "check_cjs": "PASS=40 FAIL=0",
+    "smoke_p0": "10/10 PASS"
+  },
+  "regression": {
+    "smoke-lab-live-notes": "PASS",
+    "smoke-lab-sticky": "14/15 PASS；唯一失败 narrowCollapsedFits 为旧断言假定窄屏重载后步骤必为 1/5，实测 2/5，来自并行线 sessionStorage 流程步骤持久化，与本轮 P0 改动无关；其余 14 项含 narrowExpandedFits 均 PASS"
+  }
+}

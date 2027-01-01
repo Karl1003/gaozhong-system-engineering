@@ -1,0 +1,259 @@
+{
+  "page": "物理演示.html#comm",
+  "initial": {
+    "note": {
+      "hidden": false,
+      "shown": true,
+      "pos": "fixed",
+      "cls": "lnote lnote-float lnote-fixed collapsed",
+      "w": 162,
+      "h": 32,
+      "left": 14,
+      "top": 1137,
+      "x": 14,
+      "y": 1137,
+      "title": "📌 实时 · 物理",
+      "rows": 4,
+      "aria": "实时便签 · 物理（已收起）"
+    },
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30,
+      "cls": "lab-sticky collapsed",
+      "txt": "📌1/5认识发射链路▸第 1 / 5 步 · 已完成 0 / 5 步认识发射链路标准操作按信号流向确认话筒、调制器、天"
+    },
+    "inCard": 0,
+    "canvas": {
+      "x": 131,
+      "y": 1120,
+      "w": 766
+    },
+    "body": "has-sticky sticky-collapsed lab-v2"
+  },
+  "expanded": {
+    "note": {
+      "hidden": false,
+      "shown": true,
+      "pos": "fixed",
+      "cls": "lnote lnote-float lnote-fixed",
+      "w": 298,
+      "h": 242,
+      "left": 13,
+      "top": 927,
+      "x": 13,
+      "y": 927,
+      "title": "📌 实时便签 · 物理",
+      "rows": 4,
+      "aria": "实时便签 · 物理（已展开）"
+    },
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30,
+      "cls": "lab-sticky collapsed",
+      "txt": "📌1/5认识发射链路▸第 1 / 5 步 · 已完成 0 / 5 步认识发射链路标准操作按信号流向确认话筒、调制器、天"
+    },
+    "canvas": {
+      "x": 131,
+      "y": 170,
+      "w": 766
+    },
+    "pos": null,
+    "col": "0"
+  },
+  "drag": {
+    "note": {
+      "hidden": false,
+      "shown": true,
+      "pos": "fixed",
+      "cls": "lnote lnote-float lnote-fixed",
+      "w": 298,
+      "h": 242,
+      "left": 152,
+      "top": 626,
+      "x": 152,
+      "y": 626,
+      "title": "📌 实时便签 · 物理",
+      "rows": 4,
+      "aria": "实时便签 · 物理（已展开）"
+    },
+    "pos": "{\"x\":153,\"y\":627}",
+    "col": "0",
+    "canvas": {
+      "x": 131,
+      "y": 170,
+      "w": 766
+    }
+  },
+  "collapsed": {
+    "note": {
+      "hidden": false,
+      "shown": true,
+      "pos": "fixed",
+      "cls": "lnote lnote-float lnote-fixed collapsed",
+      "w": 162,
+      "h": 32,
+      "left": 153,
+      "top": 626,
+      "x": 153,
+      "y": 626,
+      "title": "📌 实时 · 物理",
+      "rows": 4,
+      "aria": "实时便签 · 物理（已收起）"
+    },
+    "pos": "{\"x\":153,\"y\":627}",
+    "col": "1"
+  },
+  "persisted": {
+    "note": {
+      "hidden": false,
+      "shown": true,
+      "pos": "fixed",
+      "cls": "lnote lnote-float lnote-fixed collapsed",
+      "w": 162,
+      "h": 32,
+      "left": 153,
+      "top": 626,
+      "x": 153,
+      "y": 626,
+      "title": "📌 实时 · 物理",
+      "rows": 4,
+      "aria": "实时便签 · 物理（已收起）"
+    },
+    "pos": "{\"x\":153,\"y\":627}",
+    "col": "1",
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30,
+      "cls": "lab-sticky collapsed",
+      "txt": "📌1/5认识发射链路▸第 1 / 5 步 · 已完成 0 / 5 步认识发射链路标准操作按信号流向确认话筒、调制器、天"
+    }
+  },
+  "procedureTabs": {
+    "em": {
+      "shown": true,
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "txt": "📌1/5检查器材与回路连接▸第 1 / 5 步 · 已完成 0 / 5",
+      "name": "电磁感应 · 探究感应电流产生条件"
+    },
+    "lenz": {
+      "shown": true,
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "txt": "📌1/5闭合回路并校零▸第 1 / 5 步 · 已完成 0 / 5 步",
+      "name": "楞次定律 · 动态磁通"
+    },
+    "ac": {
+      "shown": true,
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "txt": "📌1/5认识发电机结构▸第 1 / 5 步 · 已完成 0 / 5 步",
+      "name": "交变电流 · 交流发电机"
+    },
+    "transformer": {
+      "shown": true,
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "txt": "📌1/5确认理想变压器条件▸第 1 / 5 步 · 已完成 0 / 5",
+      "name": "变压器与远距离输电"
+    },
+    "osc": {
+      "shown": true,
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "txt": "📌1/5认识 LC 振荡回路▸第 1 / 5 步 · 已完成 0 / ",
+      "name": "电磁振荡 · 电磁波"
+    },
+    "lens": {
+      "shown": true,
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "txt": "📌1/5共轴调节与测焦距▸第 1 / 5 步 · 已完成 0 / 5 ",
+      "name": "凸透镜成像 · 探究成像规律"
+    },
+    "procedures": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "chem": {
+    "note": {
+      "hidden": false,
+      "shown": true,
+      "pos": "fixed",
+      "cls": "lnote lnote-float lnote-fixed collapsed",
+      "w": 162,
+      "h": 32,
+      "left": 153,
+      "top": 626,
+      "x": 153,
+      "y": 626,
+      "title": "📌 实时 · 化学",
+      "rows": 4,
+      "aria": "实时便签 · 化学（已收起）"
+    },
+    "viewVisible": true,
+    "dockCount": 1,
+    "pos": "{\"x\":153,\"y\":627}"
+  },
+  "bio": {
+    "note": {
+      "hidden": false,
+      "shown": true,
+      "pos": "fixed",
+      "cls": "lnote lnote-float lnote-fixed collapsed",
+      "w": 162,
+      "h": 32,
+      "left": 153,
+      "top": 626,
+      "x": 153,
+      "y": 626,
+      "title": "📌 实时 · 生物",
+      "rows": 4,
+      "aria": "实时便签 · 生物（已收起）"
+    },
+    "viewVisible": true,
+    "dockCount": 1
+  },
+  "model": {
+    "note": {
+      "hidden": false,
+      "shown": true,
+      "pos": "fixed",
+      "cls": "lnote lnote-float lnote-fixed collapsed",
+      "w": 162,
+      "h": 32,
+      "left": 153,
+      "top": 626,
+      "x": 153,
+      "y": 626,
+      "title": "📌 实时 · 模型",
+      "rows": 4,
+      "aria": "实时便签 · 模型（已收起）"
+    },
+    "viewVisible": true,
+    "dockCount": 1
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

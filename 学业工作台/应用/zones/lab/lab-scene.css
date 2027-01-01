@@ -326,7 +326,7 @@ body{padding-bottom:76px}
 .pred-opt.sel{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,var(--panel3))}
 .pred-opt.ok{border-color:color-mix(in srgb,var(--green) 65%,var(--line));background:color-mix(in srgb,var(--green) 10%,var(--panel3))}
 .pred-opt.bad{border-color:color-mix(in srgb,var(--red) 60%,var(--line));background:color-mix(in srgb,var(--red) 10%,var(--panel3))}
-.pred-opt:disabled{cursor:default;opacity:.92}
+.pred-opt:disabled{cursor:not-allowed;opacity:.55}
 .pred-opt i{flex:none;width:20px;height:20px;border-radius:var(--r-chip);display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-style:normal;font-size:11px;color:var(--muted);margin-top:1px}
 .pred-note{color:var(--muted);font-size:12px;margin:6px 0}
 .pred-result{margin:10px 0;padding:9px 11px;border-radius:var(--r-soft);font-size:13px;border:1px solid var(--line);background:var(--panel3);color:var(--text)}

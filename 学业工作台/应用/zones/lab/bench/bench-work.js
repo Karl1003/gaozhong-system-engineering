@@ -497,6 +497,12 @@
       if (!o.fixed) K.home(o);
       postChange(); return;
     }
+    if (!best && typeof def.blankDrop === 'function') {
+      var rb = call(def.blankDrop, def, [V.S, o, Date.now()], null);
+      if (rb && rb.handled) { finish(rb, null); return; }
+      if (rb && rb.msg) { logOp(V.S, rb.msg, rb.tone || ''); toast(rb.msg, rb.tone || ''); }
+      postChange(); return;
+    }
     if (o && !o.fixed && V.sel === o.uid) renderSel();
     postChange();
   }

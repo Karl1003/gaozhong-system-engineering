@@ -62,7 +62,7 @@
       var cls='pred-opt';
       if(revealed){ if(i===P.answer) cls+=' ok'; else if(i===saved.choice) cls+=' bad'; }
       else if(saved&&saved.choice===i) cls+=' sel';
-      html+='<button type="button" class="'+cls+'" data-pred-opt="'+i+'"'+(revealed?' disabled':'')+'><i>'+String.fromCharCode(65+i)+'</i><span>'+esc(opt)+'</span></button>';
+      html+='<button type="button" class="'+cls+'" data-pred-opt="'+i+'"'+(revealed?' disabled aria-disabled="true" aria-label="'+(i===P.answer?'正确选项：':'错误选项：')+esc(opt)+'"':'')+'><i>'+String.fromCharCode(65+i)+'</i><span>'+esc(opt)+'</span></button>';
     });
     html+='</div>';
     if(!saved){

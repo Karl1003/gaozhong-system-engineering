@@ -1,0 +1,92 @@
+{
+  "stage": "接力 33 · L3 巡检剩余 P1/P2 与 B3 可访问性/交互反馈补全（8 项）",
+  "date": "2027-01-01",
+  "issues": {
+    "L3-005": "命令面板 .palette-input:focus-visible 改为 outline:2px solid var(--teal);outline-offset:2px（移除 box-shadow:none 单独规则）",
+    "L3-006": "zones/lab/lab-v2.js 课本选择器新增 keydown：.lbp-book 与可见分组内 .lbp-card 支持 ArrowLeft/Right/Up/Down/Home/End 循环移焦点，同步同组 aria-selected，不触发 click / 不切换当前实验，隐藏组不参与",
+    "L3-007": "zones/lab/lab-v2.css 增加 .lbp-book:active / .subtab.lbp-card:active 按下态（下压 1px + 缩放 + 底色加深），prefers-reduced-motion: reduce 下 transform:none",
+    "L3-008/L3-012": "预测选项揭晓后追加 aria-disabled=\"true\" 与中文 aria-label（正确选项：/错误选项：），.pred-opt:disabled 改为 cursor:not-allowed;opacity:.55",
+    "L3-020/L3-014": "化学#planar 两张 .cvp-canvas 增加 aria-label；9 个 range 滑杆（cr 4 + cc 5）增加唯一 id 与 aria-label；模型#Kit #mkLatticeOverlay 移除 aria-hidden 并加 aria-label",
+    "L3-013": "lab-procedures.js 新增 chem:planar 5 步流程（t/do/why/trap 齐全），lab-coach-data.js LABS 新增 chem:planar 宿主 #chem-planar .cvp-grid；旧测试 14→15 计数同步",
+    "L3-024": "phy-mass.css 硬编码浅色改基底变量：ms-legend（深色舞台内）→ var(--sci-viewport-ink)；ms-controls label / ms-rule-table th → var(--muted)；label b / tr.on td → var(--text)"
+  },
+  "files": {
+    "zones/lab/lab-shell.css": { "note": "L3-005 仅第 207 行 outline 规则" },
+    "zones/lab/lab-v2.js": { "note": "L3-006 课本选择器 keydown（+25 行，≤800）" },
+    "zones/lab/lab-v2.css": { "note": "L3-007 :active 反馈 + reduce 降级" },
+    "zones/lab/lab-scene.css": { "note": "L3-012 .pred-opt:disabled opacity .55 cursor not-allowed" },
+    "zones/lab/lab-coach.js": { "cleanBlob": true, "lines": 1322, "note": "仅第 65 行预测选项 aria 属性（clean blob，不含并行线未提交改动）" },
+    "zones/lab/planar-csv-panel.js": { "note": "L3-014/020 画布与 9 滑杆 aria" },
+    "zones/lab/model-kit-lattice-overlay.js": { "note": "L3-014 移除 aria-hidden 并加 aria-label" },
+    "zones/lab/lab-procedures.js": { "note": "L3-013 新增 chem:planar 5 步" },
+    "zones/lab/lab-coach-data.js": { "note": "L3-013 LABS.chem:planar 宿主" },
+    "zones/lab/phy-mass.css": { "lines": 51, "note": "L3-024 对比度变量化（≤120）" },
+    "scripts/check-lab-a11y.cjs": { "cases": 9, "note": "新套件：覆盖上述 8 项 + 契约登记/行数/零注释纪律" },
+    "scripts/check-phy-ampere.cjs": { "note": "mainKeys 14→15" },
+    "scripts/check-phy-mass.cjs": { "note": "mainKeys 14→15" },
+    "scripts/check-phy-selector.cjs": { "note": "mainKeys 14→15" },
+    "contracts/lab-modules.json": { "cleanBlob": true, "note": "suites.lab-a11y → scripts/check-lab-a11y.cjs（clean blob）" }
+  },
+  "checks": {
+    "check-lab-contract": { "pass": true, "modules": 106, "support": 82, "pages": 19, "runtime": 217, "legacy": 5 },
+    "check-lab-a11y": { "pass": true, "cases": 9 },
+    "check-js-all-staged-tree": { "total": 44, "failed": 0 },
+    "constitution-self-check": { "pass": true, "cases": "SC-01~05 全过" },
+    "relay-dispatch": { "worktree": { "pass": true, "projects": 50, "elements": 253, "slots": 47, "errors": 0 }, "note": "隔离导出树里 relay-dispatch.mjs 为 HEAD 旧版期待 v2，项目总表已 v3；并行线工作树已适配 v3 未提交，工作树校验 PASS" }
+  },
+  "smoke": {
+    "script": "smoke-a11y.mjs",
+    "worktree": { "result": "result/a11y-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "cleanTree": { "baseCommit": "399a5db1", "tree": "a233858c34c287896d9f757fdcdabf18404bdec0", "result": "result-clean/a11y-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "screenshots": ["a11y-palette.png", "a11y-prediction.png", "a11y-planar.png", "a11y-model-kit.png", "a11y-mass-coldlight.png", "a11y-mass-soviet.png"]
+  },
+  "keyValues": {
+    "paletteFocus": {
+      "before": { "open": false, "outlineWidth": "3px", "outlineStyle": "none" },
+      "after": { "open": true, "focused": true, "fv": true, "outlineWidth": "2px", "outlineStyle": "solid", "outlineOffset": "2px", "outlineColor": "rgb(10, 110, 104)" }
+    },
+    "prediction": {
+      "optionCount": 4,
+      "okLabel": "正确选项：不变",
+      "badLabel": "错误选项：变大",
+      "disabled": { "disabled": true, "ariaDisabled": "true", "opacity": "0.55", "cursor": "not-allowed" }
+    },
+    "planar": {
+      "cards": 2,
+      "canvases": 2,
+      "canvasAria": ["可逆反应正逆速率–时间（v–t）平面模型 图像（点击图上可设读数点）", "浓度–时间（c–t）与平均反应速率平面模型 图像（点击图上可设读数点）"],
+      "ranges": 9,
+      "distinctIds": 9,
+      "sticky": { "display": "flex", "pos": "1/5", "now": "选卡片并读坐标含义", "hasSections": true }
+    },
+    "bookPickerNav": {
+      "book": "h1",
+      "cards": 4,
+      "arrowRight": { "index": 1, "ariaSelected": "true", "prevAriaSelected": "false" },
+      "homeEndLeft": { "end": 3, "home": 0, "leftFromFirst": 3 },
+      "currentExperimentUnchanged": "planar → planar",
+      "visiblePanelsUnchanged": true,
+      "hiddenGroupFocusable": 0
+    },
+    "activeFeedback": {
+      "hover": { "bg": "color(srgb 0.821193 0.879266 0.885106 / 0.94)", "transform": "none" },
+      "press": { "bg": "color(srgb 0.690745 0.804549 0.80549)", "transform": "matrix(0.99, 0, 0, 0.99, 0, 1)", "active": true },
+      "pressReduce": { "transform": "none", "active": true }
+    },
+    "modelKitOverlay": { "hasOverlay": true, "ariaLabel": "晶格叠加示意层：晶胞连线与晶轴标注", "ariaHidden": null },
+    "massContrastMin": {
+      "coldlight-day": 6.24,
+      "coldlight-night": 7.19,
+      "soviet-day": 5.81,
+      "soviet-night": 8.65,
+      "msLegend": 15.77
+    }
+  },
+  "cleanBlobs": {
+    "contracts/lab-modules.json": "53ac0fab4ff427ace3ea1fd48255428263e2538e",
+    "zones/lab/lab-coach.js": "b41155e89c1dc025654790aec50ca16196d42e7a"
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

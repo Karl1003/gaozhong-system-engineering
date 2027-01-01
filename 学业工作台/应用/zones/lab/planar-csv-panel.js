@@ -1,6 +1,6 @@
-/* planar-csv-panel.js — 「图｜表｜CSV 同源三视图」平面模型卡片组件（布局固定分区，外部浮层不打散图表与读数）
- * 交互：参数滑块联动 / 鼠标悬停十字游标读数 / 点击画布锁定读数点（同步滑块）/ CSV 与读数表实时比对高亮 / 注入与清除历史 bug。
- */
+
+
+
 (function (root) {
   'use strict';
   var M = root.PlanarModels, C = root.CsvCompare;
@@ -28,7 +28,7 @@
       '<button type="button" class="cvp-btn" data-act="inject">注入历史 CSV bug</button><button type="button" class="cvp-btn" data-act="dl">下载 CSV</button></div></div>' +
       '<div class="cvp-basis">' + esc(m.basisText) + '</div>' +
       '<div class="cvp-selects"></div><div class="cvp-ctrls"></div>' +
-      '<div class="cvp-split"><div class="cvp-left"><div class="cvp-cvwrap"><canvas class="cvp-canvas"></canvas></div><div class="cvp-hover" data-role="hover">鼠标移到图上可读游标处数值；点击图面锁定/移动到读数点。</div></div>' +
+      '<div class="cvp-split"><div class="cvp-left"><div class="cvp-cvwrap"><canvas class="cvp-canvas" aria-label="'+esc(m.title)+' 图像（点击图上可设读数点）"></canvas></div><div class="cvp-hover" data-role="hover">鼠标移到图上可读游标处数值；点击图面锁定/移动到读数点。</div></div>' +
       '<div class="cvp-right"><div class="cvp-sub">图上读数表</div><table class="cvp-table"><thead><tr><th>物理量 / 判据</th><th>读数</th></tr></thead><tbody></tbody></table></div></div>' +
       '<div class="cvp-csvbar"><b>CSV 与图表读数比对</b><span class="cvp-status" data-role="status">—</span><button type="button" class="cvp-btn small" data-act="reset">恢复干净 CSV</button></div>' +
       '<div class="cvp-csvview" data-role="csvview"></div><ul class="cvp-diffs" data-role="diffs"></ul>' +
@@ -53,11 +53,11 @@
     function buildSliders() {
       var c = el.querySelector('.cvp-ctrls'), h = '', rs = M.effectiveRanges(modelKey, state);
       m.params.forEach(function (sp) {
-        h += '<label class="cvp-ctl"><span>' + esc(sp.label) + ' <b>' + cleanNum(state.params[sp.key]) + '</b> ' + esc(sp.unit) + '</span><input type="range" data-pk="' + sp.key + '" min="' + sp.min + '" max="' + sp.max + '" step="' + sp.step + '" value="' + state.params[sp.key] + '"></label>';
+        h += '<label class="cvp-ctl"><span>' + esc(sp.label) + ' <b>' + cleanNum(state.params[sp.key]) + '</b> ' + esc(sp.unit) + '</span><input type="range" id="cvp-' + modelKey + '-p-' + sp.key + '" aria-label="' + esc(sp.label) + '" data-pk="' + sp.key + '" min="' + sp.min + '" max="' + sp.max + '" step="' + sp.step + '" value="' + state.params[sp.key] + '"></label>';
       });
       Object.keys(rs).forEach(function (k) {
         var sp = rs[k];
-        h += '<label class="cvp-ctl"><span>' + esc(sp.label) + ' <b>' + cleanNum(state.ranges[k]) + '</b> ' + esc(sp.unit) + '</span><input type="range" data-rk="' + k + '" min="' + sp.min + '" max="' + sp.max + '" step="' + sp.step + '" value="' + state.ranges[k] + '"></label>';
+        h += '<label class="cvp-ctl"><span>' + esc(sp.label) + ' <b>' + cleanNum(state.ranges[k]) + '</b> ' + esc(sp.unit) + '</span><input type="range" id="cvp-' + modelKey + '-r-' + k + '" aria-label="' + esc(sp.label) + '" data-rk="' + k + '" min="' + sp.min + '" max="' + sp.max + '" step="' + sp.step + '" value="' + state.ranges[k] + '"></label>';
       });
       c.innerHTML = h;
       Array.prototype.forEach.call(c.querySelectorAll('input[type=range]'), function (inp) {
@@ -79,13 +79,13 @@
       draw(view);
     }
 
-    /* 演示用：把审计发现过的三类历史 bug 模式注入 CSV，看比对器能否全部抓出 */
+    
     function injectBugs(csv) {
       var rows = C.parseCsv(csv).rows;
       var out = rows.map(function (r) { return r.map(C.csvCell).join(','); });
-      // 1. 还原 math-lab.js:1001 形态：直方图 5 个组区间含 9 个未加引号的 ASCII 逗号（无论 3 列还是 6 列表头都会被撑破）
+      
       out.push('频率分布,[0, 2): 0.1；[2, 4): 0.2；[4, 6): 0.3；[6, 8): 0.25；[8, 10]: 0.15');
-      // 2. 篡改第 2 行数值，制造数值不符（找「数值」或「近似值」列）
+      
       if (out.length > 2) {
         var hdr = rows[0], vCol = hdr.indexOf('近似值') >= 0 ? hdr.indexOf('近似值') : hdr.indexOf('数值');
         if (vCol >= 0) {
@@ -100,7 +100,7 @@
       var cmp = C.compareViewToCsv(view.rows, shownCsv), st = el.querySelector('[data-role="status"]');
       st.textContent = 'PASS 行 ' + cmp.pass + ' · ERROR ' + cmp.fail + ' · WARN ' + cmp.warn;
       st.className = 'cvp-status ' + (cmp.fail > 0 ? 'bad' : cmp.warn > 0 ? 'warn' : 'ok');
-      // 标红/黄出错 CSV 行
+      
       var parsed = C.parseCsv(shownCsv).rows;
       var badLines = {}, warnLines = {};
       cmp.diffs.forEach(function (d) {
@@ -143,7 +143,7 @@
       });
       v.points.forEach(function (pt) { ctx.beginPath(); ctx.arc(X(pt.x), Y(pt.y), 4.5, 0, Math.PI * 2); ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.font = 'bold 11px sans-serif'; ctx.fillStyle = '#b91c1c'; ctx.textAlign = 'left'; ctx.fillText(pt.label, Math.min(L + pw - 85, X(pt.x) + 6), Math.max(T + 12, Y(pt.y) - 7)); });
       ctx.restore();
-      // 读数竖线与鼠标游标
+      
       ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
       ctx.strokeStyle = 'rgba(37,99,235,.45)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(X(v.markX), T); ctx.lineTo(X(v.markX), T + ph); ctx.stroke(); ctx.setLineDash([]);
       if (hoverX !== null && hoverX >= ax.min && hoverX <= ax.max) {

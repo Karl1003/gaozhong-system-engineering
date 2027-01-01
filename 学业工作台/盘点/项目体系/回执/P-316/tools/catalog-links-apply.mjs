@@ -22,6 +22,7 @@ const relations = {
 const links = {
   'HX-LAB-11': { recipeIds: ['chem-bench-titration'], relation: 'variant', note: '目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式' },
   'HX-LAB-12': { recipeIds: ['chem-bench-hydrolysis'], relation: 'exact', note: '目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖' },
+  'HX-LAB-14': { recipeIds: ['chem-fuel-cell'], relation: 'exact', note: '目录卡全部由 chem-fuel-cell 覆盖：U 形管注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞；插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通直流电源（台面为 6 V，位于目录卡 3～6 V 范围）电解水，两极均产生气泡，连接电源负极的阴极附近溶液逐渐变红；打开 K₁ 断开电源，将两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时两极气泡逐渐减少）；结束断开开关、取出电极、整理台面并记入记录本。' },
   'HX-LAB-13': { recipeIds: ['chem-bench-plating'], relation: 'exact', note: '' },
   'HX-LAB-15': { recipeIds: ['chem-bench-electrolysis'], relation: 'exact', note: '' },
   'HX-LAB-17': { recipeIds: ['chem-bench-complex'], relation: 'exact', note: '目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖' },

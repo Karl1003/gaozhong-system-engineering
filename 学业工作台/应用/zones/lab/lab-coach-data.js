@@ -119,6 +119,7 @@
     },
     'chem:electrochem':{name:'原电池与电解池 · 装置类型与电极反应',host:'#ecArt'},
     'chem:oxid':{name:'乙醇的催化氧化 · 铜丝变黑与变红',host:'#oxArt'},
+    'chem:planar':{name:'速率与浓度曲线 · 化学反应速率与平衡',host:'#chem-planar .cvp-grid'},
     'bio:microscope':{
       name:'高倍显微镜观察 · 洋葱表皮细胞', custom:'microscope', host:'#microArt',
       hots:[

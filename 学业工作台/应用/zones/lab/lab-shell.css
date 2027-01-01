@@ -204,7 +204,7 @@ a.tab{display:inline-block}
 .palette-ico::before{content:"";position:absolute;left:1px;top:1px;width:10px;height:10px;border:1.8px solid var(--teal);border-radius:50%}
 .palette-ico::after{content:"";position:absolute;left:10px;top:11px;width:6px;height:1.8px;background:var(--teal);border-radius:2px;transform:rotate(45deg);transform-origin:left center}
 .palette-head .palette-input{flex:1;min-width:0;background:transparent;border:0;border-radius:8px;padding:6px 0;color:var(--text);font-size:15px;box-shadow:none}
-.palette-head .palette-input:focus-visible{box-shadow:none;outline:none}
+.palette-head .palette-input:focus-visible{box-shadow:none;outline:2px solid var(--teal);outline-offset:2px}
 .palette-head .palette-input::placeholder{color:var(--muted)}
 .palette-esc{flex:0 0 auto;font-size:11px;line-height:1.2;color:var(--muted);background:var(--panel3);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
 .palette-esc:hover{color:var(--text);border-color:var(--line2)}

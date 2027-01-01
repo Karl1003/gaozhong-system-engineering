@@ -1,0 +1,307 @@
+{
+  "suites": {
+    "paletteFocus": {
+      "before": {
+        "ws": "3px",
+        "style": "none",
+        "shadow": "none",
+        "open": false
+      },
+      "after": {
+        "open": true,
+        "focused": true,
+        "fv": true,
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineOffset": "2px",
+        "outlineColor": "rgb(10, 110, 104)",
+        "boxShadow": "none"
+      }
+    },
+    "prediction": {
+      "count": 4,
+      "opts": [
+        {
+          "cls": "pred-opt bad",
+          "label": "错误选项：变大",
+          "ariaDisabled": "true",
+          "disabled": true,
+          "opacity": "0.55",
+          "cursor": "not-allowed",
+          "text": "A变大"
+        },
+        {
+          "cls": "pred-opt",
+          "label": "错误选项：变小",
+          "ariaDisabled": "true",
+          "disabled": true,
+          "opacity": "0.55",
+          "cursor": "not-allowed",
+          "text": "B变小"
+        },
+        {
+          "cls": "pred-opt ok",
+          "label": "正确选项：不变",
+          "ariaDisabled": "true",
+          "disabled": true,
+          "opacity": "0.55",
+          "cursor": "not-allowed",
+          "text": "C不变"
+        },
+        {
+          "cls": "pred-opt",
+          "label": "错误选项：无法判断",
+          "ariaDisabled": "true",
+          "disabled": true,
+          "opacity": "0.55",
+          "cursor": "not-allowed",
+          "text": "D无法判断"
+        }
+      ],
+      "hasOk": true,
+      "hasBad": true,
+      "okLabel": "正确选项：不变",
+      "badLabel": "错误选项：变大"
+    },
+    "planar": {
+      "shown": true,
+      "cards": 2,
+      "canvases": [
+        {
+          "label": "可逆反应正逆速率–时间（v–t）平面模型 图像（点击图上可设读数点）",
+          "vis": true
+        },
+        {
+          "label": "浓度–时间（c–t）与平均反应速率平面模型 图像（点击图上可设读数点）",
+          "vis": true
+        }
+      ],
+      "ranges": 9,
+      "ids": [
+        "cvp-cr-p-v0",
+        "cvp-cr-p-veq",
+        "cvp-cr-p-teq",
+        "cvp-cr-r-read",
+        "cvp-cc-p-c0",
+        "cvp-cc-p-tau",
+        "cvp-cc-r-read",
+        "cvp-cc-r-tA",
+        "cvp-cc-r-tB"
+      ],
+      "distinctIds": 9,
+      "labels": [
+        "初始正反应速率 v₀正",
+        "平衡时速率 v平",
+        "示意达平衡时刻 t平",
+        "读数时刻 t₀",
+        "初始反应物浓度 c₀",
+        "衰减特征时间 τ",
+        "瞬时读数时刻 t₀",
+        "平均速率区间起点 t₁",
+        "平均速率区间终点 t₂"
+      ],
+      "stickyDisplay": "flex",
+      "stickyPos": "1/5",
+      "stickyNow": "选卡片并读坐标含义",
+      "stickyBodyHas": true
+    },
+    "bookPickerNav": {
+      "bookId": "h1",
+      "bookCount": 4,
+      "cards": 4,
+      "onKeyBefore": "planar",
+      "onKeyAfter": "planar",
+      "right": {
+        "idx": 1,
+        "sel": "true",
+        "firstSel": "false",
+        "key": "co2"
+      },
+      "endIdx": 3,
+      "homeIdx": 0,
+      "leftIdx": 3,
+      "hiddenFocusable": 0,
+      "panelBefore": [
+        "chem-tab-units",
+        "chem-planar",
+        "chem-units-host"
+      ],
+      "panelAfter": [
+        "chem-tab-units",
+        "chem-planar",
+        "chem-units-host"
+      ]
+    },
+    "activeFeedback": {
+      "target": {
+        "x": 567,
+        "y": 381,
+        "key": "co2",
+        "vis": true
+      },
+      "hover": {
+        "bg": "color(srgb 0.821193 0.879266 0.885106 / 0.94)",
+        "transform": "none"
+      },
+      "press": {
+        "bg": "color(srgb 0.690745 0.804549 0.80549)",
+        "transform": "matrix(0.99, 0, 0, 0.99, 0, 1)",
+        "active": true
+      },
+      "reduce": {
+        "transform": "none",
+        "active": true
+      }
+    },
+    "modelKit": {
+      "panelShown": true,
+      "hasOverlay": true,
+      "overlayLabel": "晶格叠加示意层：晶胞连线与晶轴标注",
+      "overlayHidden": null,
+      "mkLabel": "模块化粒子球棍三维拼装台",
+      "overlayDisplay": "block"
+    },
+    "massContrast": {
+      "coldlight-day": {
+        "#phy-mass .ms-legend": {
+          "color": "rgb(230, 237, 243)",
+          "bg": "rgb(15,19,24)",
+          "contrast": 15.77,
+          "vis": true
+        },
+        "#phy-mass .ms-controls label": {
+          "color": "rgb(50, 82, 91)",
+          "bg": "rgb(212,224,227)",
+          "contrast": 6.24,
+          "vis": true
+        },
+        "#phy-mass .ms-controls label b": {
+          "color": "rgb(14, 36, 43)",
+          "bg": "rgb(212,224,227)",
+          "contrast": 11.92,
+          "vis": true
+        },
+        "#phy-mass .ms-rule-table th": {
+          "color": "rgb(50, 82, 91)",
+          "bg": "rgb(223,232,234)",
+          "contrast": 6.76,
+          "vis": true
+        },
+        "#phy-mass .ms-rule-table tr.on td": {
+          "color": "rgb(14, 36, 43)",
+          "bg": "rgb(213,224,227)",
+          "contrast": 11.95,
+          "vis": true
+        }
+      },
+      "coldlight-night": {
+        "#phy-mass .ms-legend": {
+          "color": "rgb(230, 237, 243)",
+          "bg": "rgb(15,19,24)",
+          "contrast": 15.77,
+          "vis": true
+        },
+        "#phy-mass .ms-controls label": {
+          "color": "rgb(154, 178, 188)",
+          "bg": "rgb(7,18,25)",
+          "contrast": 8.53,
+          "vis": true
+        },
+        "#phy-mass .ms-controls label b": {
+          "color": "rgb(230, 242, 244)",
+          "bg": "rgb(7,18,25)",
+          "contrast": 16.56,
+          "vis": true
+        },
+        "#phy-mass .ms-rule-table th": {
+          "color": "rgb(154, 178, 188)",
+          "bg": "rgb(18,36,46)",
+          "contrast": 7.19,
+          "vis": true
+        },
+        "#phy-mass .ms-rule-table tr.on td": {
+          "color": "rgb(230, 242, 244)",
+          "bg": "rgb(10,22,32)",
+          "contrast": 16,
+          "vis": true
+        }
+      },
+      "soviet-day": {
+        "#phy-mass .ms-legend": {
+          "color": "rgb(230, 237, 243)",
+          "bg": "rgb(15,19,24)",
+          "contrast": 15.77,
+          "vis": true
+        },
+        "#phy-mass .ms-controls label": {
+          "color": "rgb(93, 78, 64)",
+          "bg": "rgb(247,240,221)",
+          "contrast": 7.02,
+          "vis": true
+        },
+        "#phy-mass .ms-controls label b": {
+          "color": "rgb(36, 31, 26)",
+          "bg": "rgb(247,240,221)",
+          "contrast": 14.36,
+          "vis": true
+        },
+        "#phy-mass .ms-rule-table th": {
+          "color": "rgb(93, 78, 64)",
+          "bg": "rgb(230,219,195)",
+          "contrast": 5.81,
+          "vis": true
+        },
+        "#phy-mass .ms-rule-table tr.on td": {
+          "color": "rgb(36, 31, 26)",
+          "bg": "rgb(247,240,221)",
+          "contrast": 14.36,
+          "vis": true
+        }
+      },
+      "soviet-night": {
+        "#phy-mass .ms-legend": {
+          "color": "rgb(230, 237, 243)",
+          "bg": "rgb(15,19,24)",
+          "contrast": 15.77,
+          "vis": true
+        },
+        "#phy-mass .ms-controls label": {
+          "color": "rgb(194, 181, 159)",
+          "bg": "rgb(29,25,22)",
+          "contrast": 8.65,
+          "vis": true
+        },
+        "#phy-mass .ms-controls label b": {
+          "color": "rgb(232, 223, 204)",
+          "bg": "rgb(29,25,22)",
+          "contrast": 13.18,
+          "vis": true
+        },
+        "#phy-mass .ms-rule-table th": {
+          "color": "rgb(194, 181, 159)",
+          "bg": "rgb(16,13,11)",
+          "contrast": 9.59,
+          "vis": true
+        },
+        "#phy-mass .ms-rule-table tr.on td": {
+          "color": "rgb(232, 223, 204)",
+          "bg": "rgb(29,25,22)",
+          "contrast": 13.18,
+          "vis": true
+        }
+      }
+    },
+    "massContrastMin": {
+      "coldlight-day": 6.24,
+      "coldlight-night": 7.19,
+      "soviet-day": 5.81,
+      "soviet-night": 8.65
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

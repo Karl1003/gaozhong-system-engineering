@@ -198,6 +198,8 @@ html[data-v2] .lab-more-body > .card{margin-top:0!important;border:1px solid var
 .lab-book-picker .subtab.lbp-card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;text-align:left;min-height:58px;padding:9px 11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:6px;transition:.15s;white-space:normal}
 .lab-book-picker .subtab.lbp-card:hover{border-color:var(--line2);background:color-mix(in srgb,var(--panel2) 88%,var(--teal) 6%);color:var(--text)}
 .lab-book-picker .subtab.lbp-card.on{border-color:color-mix(in srgb,var(--teal) 62%,var(--line));background:color-mix(in srgb,var(--panel2) 84%,var(--teal) 14%);color:var(--text);box-shadow:inset 3px 0 0 var(--teal)}
+.lab-book-picker .lbp-book:active{transform:translateY(1px) scale(.98);background:color-mix(in srgb,var(--teal) 12%,var(--panel2))}
+.lab-book-picker .subtab.lbp-card:active{transform:translateY(1px) scale(.99);background:color-mix(in srgb,var(--teal) 22%,var(--panel2))}
 .lab-book-picker .lbp-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%}
 .lab-book-picker .lbp-card-title{font-size:13px;font-weight:600;line-height:1.35;color:inherit}
 .lab-book-picker .lbp-tag{flex:none;font-size:10px;line-height:1.5;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(128,128,128,.08);white-space:nowrap}
@@ -219,4 +221,8 @@ html[data-base="soviet"] .lab-book-picker .subtab.lbp-card.on .lbp-tag{color:var
   .lab-book-picker{padding:8px}
   .lab-book-picker .lbp-book{padding:5px 8px;font-size:12px}
   .lab-book-picker .lbp-group{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .lab-book-picker .lbp-book:active,
+  .lab-book-picker .subtab.lbp-card:active{transform:none}
 }

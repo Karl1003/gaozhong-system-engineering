@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.9.0
+version: 0.10.0
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.9.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.10.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -173,6 +173,8 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - **`prefers-reduced-motion` 降级不只关 CSS 动画**：带 rAF 的实验视图（`phy-spectrum-view.js` 等）必须在 `ensureLoop()` 等入口判 `matchMedia('(prefers-reduced-motion: reduce)')`，停 rAF 并改用低频定时器（250 ms）推进状态，否则 L3 实测 reduce 下 `rafCalls` 与 normal 一样（323 ms 20 次）会被判 P1。验收同时看 `window.requestAnimationFrame` 计数增量、`document.getAnimations().length===0`、状态是否仍推进、暂停后定时器是否清零。
 - 模型页全局 `keydown` 处理器要先放行修饰键：`lab-app.js` 的模型快捷键在顶部加 `if(e.ctrlKey||e.metaKey||e.altKey) return;`，否则 Ctrl+R（刷新）等浏览器热键被 `preventDefault` 劫持；改 `lab-app.js` 时同文件有 legacy 行数棘轮 2248，能同行改就别加行；冒烟用 `KeyboardEvent('keydown',{key:'r',ctrlKey:true})` 断 `defaultPrevented===false`，并用 `+` 改 `#modelZoom` 后单按 `r` 验证 `resetView()` 仍把缩放还原为 1。
 - 「重置/复位」按钮要分两层语义：用户点按钮回默认参数（斜面 25°/0.15/1.0，平抛 v₀ 4/h 5，须同步 input.value 与标签），滑杆 `input` 与完成后再点开始（`phyToggle` 的「重新开始」、`launch`）只清运动态、保留当前参数；只改模型 state 不写 `el.value` 会让滑杆和标签脱节。新契约套件 `lab-phy-core` 守这两组复位、HTML 默认值与 `lab-app.js` 守卫。
+
+- 无障碍与交互反馈样板（接力 33，`check-lab-a11y.cjs` 9 项守）：① 命令面板等暗色输入框焦点环用 `outline:2px solid var(--teal);outline-offset:2px`，不要用 box-shadow 或被 `outline:none` 吃掉；实测须用真实键盘快捷键（CDP Ctrl+K）打开，脚本 `.focus()` 后 Chrome 可能不匹配 `:focus-visible`；② 课本选择器 `.lbp-book` 与可见 `.lbp-group` 的 `.subtab` 支持 ArrowLeft/Right/Up/Down/Home/End 循环移焦点并同步同组 `aria-selected`，**只移焦点不触发 click、不调用 setActiveBook**，隐藏组 return（roving tabindex 口径）；③ 卡片按下反馈用 `:active` 的 `translateY(1px) scale(.98/.99)` + 底色 `color-mix(in srgb,var(--teal) N%,var(--panel2))`，末尾 `@media (prefers-reduced-motion:reduce)` 去掉 transform；冒烟用 CDP `Input.dispatchMouseEvent` mousePressed 保持按下态读 `:active` 的 transform/bg；④ 揭晓后的预测选项要 `disabled + aria-disabled="true" + aria-label="正确选项：/错误选项：<选项>"`，禁用样式 `cursor:not-allowed;opacity:.55`；⑤ 同页多个画布/滑杆用带模型前缀的唯一 id（`cvp-<key>-p-<sp>` / `cvp-<key>-r-<k>`）并配可见 label 一致的 aria-label；装饰性 overlay 改 aria-label 时记得移除 aria-hidden；⑥ 深色舞台 `.canvas-wrap` 内图例（`.ms-legend`、`.legend`）用 `var(--sci-viewport-ink)`（#e6edf3 on #0f1318 → 15.77），卡片内文本才用 `var(--muted)/var(--text)`；若把舞台图例也改成 `--muted`，coldlight-day 下只剩 2.21 对比度——验收要按元素实际最近不透明背景算对比度，并测 coldlight/soviet × day/night 四组合；⑦ 新实验/新流程补 `chem:planar` 5 步与 LABS 宿主 `#chem-planar .cvp-grid` 时，物理旧套件 `mainKeys.length` 与「化学/生物 N 流程」文案同步 14→15；⑧ 共享脏文件 `lab-coach.js`/`contracts/lab-modules.json` 用 `git show HEAD:` 重建 HEAD+本线语义的 clean blob cacheinfo 入 index，不把并行线改动带入提交。
 
 ## 硬验收（可机检）
 

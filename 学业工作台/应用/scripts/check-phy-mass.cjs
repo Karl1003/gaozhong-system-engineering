@@ -212,7 +212,7 @@ test('流程拆分与课代表：物理 21 流程、质谱仪 5 步、四页加�
   const P = ctx.window.LabProcedures;
   const mainKeys = Object.keys(P).filter((k) => k.indexOf('chem:') === 0 || k.indexOf('bio:') === 0);
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
-  assert.strictEqual(mainKeys.length, 14);
+  assert.strictEqual(mainKeys.length, 15);
   assert.strictEqual(phyKeys.length, 21);
   assert(P['phy:mass'] && P['phy:mass'].steps.length === 5 && P['phy:mass'].source.includes('质谱仪'));
   assert(P['phy:mass'].steps.every((s) => s.t && s.do && s.why && s.trap));
@@ -226,7 +226,7 @@ test('流程拆分与课代表：物理 21 流程、质谱仪 5 步、四页加�
   });
   const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
   assert(coach.includes("'phy:mass':{name:'质谱仪 · 带电粒子在匀强磁场中的运动',host:'#phy-mass .canvas-wrap'}"));
-  return '化学/生物 14 流程 + 物理 21 流程（质谱仪 5 步）· 四页顺序加载 · LABS 已登记';
+  return '化学/生物 15 流程 + 物理 21 流程（质谱仪 5 步）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800', () => {

@@ -1,0 +1,461 @@
+{
+  "time": "2027-01-01T02:28:59.397Z",
+  "checks": {
+    "页面启动：66 个台面物件模型 + 40 个配方加载，U 形管/石墨电极模型可用": {
+      "pass": true,
+      "detail": "{\"models\":66,\"recipes\":40,\"hasU\":true,\"hasR\":true}"
+    },
+    "U 形管模型：注入溶液+阴极区变红+两极气泡能生成粉红液柱、酚酞红雾与升腾气泡": {
+      "pass": true,
+      "detail": "{\"full\":41,\"empty\":14,\"pink\":8,\"plume\":6,\"bub\":16}"
+    },
+    "石墨电极模型：bubbles+raiseY=0.06 时整体抬高 0.06 并生成上升气泡": {
+      "pass": true,
+      "detail": "{\"base\":8,\"raised\":17,\"raise\":0.06,\"bub\":9}"
+    },
+    "试剂数据库：化学试剂 55 种（Na₂SO₄ 溶液、酚酞试液）": {
+      "pass": true,
+      "detail": "55"
+    },
+    "目录唯一底账：chem-fuel-cell 对接到 HX-LAB-14 完整实现": {
+      "pass": true,
+      "detail": "{\"card\":\"HX-LAB-14\",\"relation\":\"exact\"}"
+    },
+    "打开制作简单燃料电池实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-fuel-cell"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-14 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-14 · 制作简单的燃料电池 · 完整实现\n目录卡全部由 chem-fuel-cell 覆盖：U 形管注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞；插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通直流电源（台面为 6 V，位于目录卡 3～6 V 范围）电解水，两极均产生气泡，连接电源负极的阴极附近溶液逐渐变红；打开 K₁ 断开电源，将两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时两极气泡逐渐减少）；结束断开开关、取出电极、整理台面并记入记录本。"
+    },
+    "初始台面：U 形管 + Na₂SO₄ 瓶 + 酚酞瓶 + 黑/红夹石墨电极 + 6V 电源 + K₂ + 灵敏电流计（8 件）": {
+      "pass": true,
+      "detail": "[\"utube:uTube\",\"b_na2so4:reagentBottle\",\"phenol:dropperBottle\",\"rod_h2:carbonRod\",\"rod_o2:carbonRod\",\"power:powerSupply\",\"sw:switchBox\",\"meter:galvanometer\"]"
+    },
+    "初态：U 形管空、电极未插入、电源断开、K₂ 断开、电流计指零、9 步未完成、无现象": {
+      "pass": true,
+      "detail": "{\"steps\":[false,false,false,false,false,false,false,false,false],\"objs\":{\"utube\":{\"level\":0,\"pinkLeft\":0,\"pinkRight\":0,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"b_na2so4\":{\"level\":0.78,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"phenol\":{\"level\":0.72,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_h2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_o2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"power\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"sw\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"meter\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"needle\":0,\"view\":false}},\"phen\":[]}"
+    },
+    "拦截：未注入 Na₂SO₄ 溶液先滴酚酞 → 警告并提示先注入溶液": {
+      "pass": true,
+      "detail": "{\"msg\":\"U 形管中还没有溶液：先注入 1 mol·L⁻¹ Na₂SO₄ 溶液，再滴加酚酞试液。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：未注入溶液先插石墨电极 → 警告并提示先注入 Na₂SO₄ 溶液，电极不插入": {
+      "pass": true,
+      "detail": "{\"msg\":\"U 形管中还没有 Na₂SO₄ 溶液：先注入溶液并滴加酚酞试液，再插入石墨电极。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：未注入溶液先接通电源 → 警告提示先注入 Na₂SO₄ 溶液，电源保持断开": {
+      "pass": true,
+      "detail": "{\"msg\":\"U 形管中还没有溶液：先注入 Na₂SO₄ 溶液。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "真实拖放①：Na₂SO₄ 溶液瓶拖到 U 形管 → 注入约 1 mol·L⁻¹ 溶液，液面上升，步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 U 形管中注入约 1 mol·L⁻¹ Na₂SO₄ 溶液：两侧管内液面齐平、溶液无色透明。选用 Na₂SO₄ 溶液而不用蒸馏水，是为了增强导电性；用惰性电极电解 Na₂SO₄ 溶液，实质上是电解水。\",\"steps\":[true,false,false,false,false,false,false,false,false],\"phen\":[\"utube:U 形管盛有无色 Na₂SO₄ 溶液\"],\"objs\":{\"ut\":{\"level\":0.72,\"pinkLeft\":0,\"pinkRight\":0,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"bottle\":{\"level\":0.68,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false}},\"pos\":{\"x\":-0.68,\"z\":-0.15}}"
+    },
+    "真实拖放②：酚酞试液瓶拖到 U 形管 → 滴加 1～2 滴后溶液仍为无色（中性），步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"用胶头滴管向 U 形管中滴加 1～2 滴酚酞试液：溶液仍为无色——Na₂SO₄ 溶液呈中性，酚酞在中性、酸性溶液中不变色；电解时阴极区生成 OH⁻ 才会变红。\",\"steps\":[true,true,false,false,false,false,false,false,false],\"phen\":[\"utube:滴有酚酞的 Na₂SO₄ 溶液呈无色（中性）\"],\"pos\":{\"x\":-0.68,\"z\":0.14}}"
+    },
+    "拦截：已注液滴酚酞但未插石墨电极就接通电源 → 警告“电路还没有接好”，电源保持断开": {
+      "pass": true,
+      "detail": "{\"msg\":\"电路还没有接好：把黑夹（接电源负极）和红夹（接电源正极）两根石墨电极都插入 U 形管，再接通电源。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "真实拖放③：黑夹石墨电极 A 拖到 U 形管 → 插入左侧（x=U 形管−0.058），升高 0.06，步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把石墨电极 A（黑色鳄鱼夹）插入 U 形管左侧：黑夹接电源负极，电解时该侧为阴极，2H₂O + 2e⁻ = H₂↑ + 2OH⁻，附近溶液逐渐变红；燃料电池放电时该侧为负极，H₂ 失电子。\",\"rod\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"pos\":{\"x\":-0.078,\"z\":0.02},\"ut\":{\"x\":-0.02,\"z\":0.02},\"steps\":[true,true,true,false,false,false,false,false,false]}"
+    },
+    "真实拖放④：红夹石墨电极 B 拖到 U 形管 → 插入右侧（x=U 形管+0.058），两根电极就位，步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把石墨电极 B（红色鳄鱼夹）插入 U 形管右侧：红夹接电源正极，电解时该侧为阳极，2H₂O − 4e⁻ = O₂↑ + 4H⁺；燃料电池放电时该侧为正极，O₂ 得电子。\",\"rod\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"pos\":{\"x\":0.038,\"z\":0.02},\"ut\":{\"x\":-0.02,\"z\":0.02},\"steps\":[true,true,true,true,false,false,false,false,false],\"phen\":[\"utube:滴有酚酞的 Na₂SO₄ 溶液呈无色（中性） · 两根石墨电极已插入，电路尚未接通\"]}"
+    },
+    "拦截：尚未电解水先闭合 K₂ → 警告提示先接通电源电解水，K₂ 保持断开": {
+      "pass": true,
+      "detail": "{\"msg\":\"还没有电解水产生 H₂ 和 O₂：先闭合 K₁ 接通 6 V 直流电源电解水 1～2 min，再断开电源接入电流计。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "真实操作⑤：接通 6V 电源电解水（中段）→ 电源 6V 接通、两极与 U 形管均冒气泡、阴极区开始变红，步骤 5 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"闭合 K₁、接通 6 V 直流电源电解水：两侧石墨棒表面均产生气泡（阴极 H₂ 约 2 份、阳极 O₂ 约 1 份，体积比约 2:1）；连接电源负极的石墨棒（黑夹、阴极）附近溶液逐渐变红——2H₂O + 2e⁻ = H₂↑ + 2OH⁻，阴极区生成 OH⁻ 使酚酞变红。\",\"objs\":{\"utube\":{\"level\":0.72,\"pinkLeft\":1,\"pinkRight\":0,\"pinkLeftFrom\":0,\"pinkLeftAt\":1798770558.463,\"pinkLeftDur\":1.8,\"bubblesLeft\":true,\"bubblesRight\":true,\"bubblesLeftIntensity\":1.55,\"bubblesRightIntensity\":0.85,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"b_na2so4\":{\"level\":0.68,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"phenol\":{\"level\":0.69,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_h2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":true,\"bubbleIntensity\":1.55,\"bubbleRise\":0.052,\"on\":false,\"closed\":false,\"view\":false},\"rod_o2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":true,\"bubbleIntensity\":0.95,\"bubbleRise\":0.052,\"on\":false,\"closed\":false,\"view\":false},\"power\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":true,\"closed\":false,\"view\":false},\"sw\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"meter\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"needle\":0,\"view\":false}},\"steps\":[true,true,true,true,true,false,false,false,false],\"phen\":[\"rod_h2:阴极（接负极）：产生 H₂ 气泡\",\"rod_o2:阳极（接正极）：产生 O₂ 气泡\",\"utube:阴极区溶液变红（生成 OH⁻）\",\"power:6 V 电源接通：电能 → 化学能\"]}"
+    },
+    "电解水终态：阴极区粉红明显（pinkLeft>0.9）、两极持续冒气泡、尚未断开电源不能进入放电": {
+      "pass": true,
+      "detail": "{\"ut\":{\"level\":0.72,\"pinkLeft\":1,\"pinkRight\":0,\"pinkLeftFrom\":0,\"pinkLeftAt\":1798770558.463,\"pinkLeftDur\":1.8,\"bubblesLeft\":true,\"bubblesRight\":true,\"bubblesLeftIntensity\":1.55,\"bubblesRightIntensity\":0.85,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"power\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":true,\"closed\":false,\"view\":false},\"steps\":[true,true,true,true,true,false,false,false,false]}"
+    },
+    "安全拦截：通电状态下闭合 K₂ → 警告“先断开电源”，K₂ 不闭合、电流计不动": {
+      "pass": true,
+      "detail": "{\"msg\":\"安全提示：先断开电源（打开 K₁），再把两极经灵敏电流计连成闭合回路；否则电源会与电流计回路冲突。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "安全拦截：通电状态下取出石墨电极 → 警告先断开 6V 电源，电极仍插在 U 形管原位": {
+      "pass": true,
+      "detail": "{\"msg\":\"先断开 6 V 直流电源，再取出石墨电极。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "空白落点拦截：通电中把黑夹电极拖到空白台面 → 警告先断开 6V 电源并回插 U 形管，不离开电极位": {
+      "pass": true,
+      "detail": "{\"msg\":\"先断开 6 V 直流电源，再取出石墨电极。\",\"cls\":\"lbw-toast on tone-warn\",\"rod\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":true,\"bubbleIntensity\":1.55,\"bubbleRise\":0.052,\"on\":false,\"closed\":false,\"view\":false},\"pos\":{\"x\":-0.078,\"z\":0.02},\"ut\":{\"x\":-0.02,\"z\":0.02}}"
+    },
+    "真实操作⑥：断开 6V 电源（打开 K₁）→ 电源断开、两极停止冒气泡、阴极区红色保留，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"打开 K₁、断开 6 V 直流电源：两极石墨棒表面停止冒气泡；连接电源负极的石墨棒（黑夹、阴极）附近溶液已变红——阴极 2H₂O + 2e⁻ = H₂↑ + 2OH⁻，生成的 OH⁻ 使酚酞变红。接下来把两根石墨棒经开关 K₂ 与灵敏电流计连成闭合回路。\",\"objs\":{\"utube\":{\"level\":0.72,\"pinkLeft\":1,\"pinkRight\":0,\"pinkLeftFrom\":0,\"pinkLeftAt\":1798770558.463,\"pinkLeftDur\":1.8,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"b_na2so4\":{\"level\":0.68,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"phenol\":{\"level\":0.69,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_h2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_o2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"power\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"sw\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"meter\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"needle\":0,\"view\":false}},\"steps\":[true,true,true,true,true,true,false,false,false],\"phen\":[\"rod_h2:阴极（接负极）：产生 H₂ 气泡\",\"rod_o2:阳极（接正极）：产生 O₂ 气泡\",\"utube:阴极区溶液变红（酚酞遇 OH⁻）\",\"power:电源已断开（打开 K₁）\"]}"
+    },
+    "顺序拦截：电解后未完成放电观察就取出电极 → 警告先接入灵敏电流计完成放电观察": {
+      "pass": true,
+      "detail": "{\"msg\":\"电解后请先接入灵敏电流计完成燃料电池放电观察，再取出石墨电极。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "空白落点拦截：电解后未放电把黑夹电极拖到空白台面 → 同样阻止并回插，红色溶液状态不变": {
+      "pass": true,
+      "detail": "{\"msg\":\"电解后请先接入灵敏电流计完成燃料电池放电观察，再取出石墨电极。\",\"cls\":\"lbw-toast on tone-warn\",\"rod\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false}}"
+    },
+    "真实操作⑦：闭合 K₂ 接入灵敏电流计 → 指针偏转至 34 格、两极出现缓慢气泡、红色略变浅，步骤 7 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"闭合开关 K₂：灵敏电流计指针明显偏转，说明电路中有电流产生——H₂ 和 O₂ 在石墨电极上分别失、得电子，发生自发的氧化还原反应，化学能直接转化为电能。负极（H₂ 侧）：H₂ − 2e⁻ + 2OH⁻ = 2H₂O；正极（O₂ 侧）：O₂ + 4e⁻ + 2H₂O = 4OH⁻；总反应 2H₂ + O₂ = 2H₂O。放电时两极气泡逐渐减少，H₂ 侧的红色略变浅。\",\"objs\":{\"utube\":{\"level\":0.72,\"pinkLeft\":0.6,\"pinkRight\":0,\"pinkLeftFrom\":1,\"pinkLeftAt\":1798770568.51,\"pinkLeftDur\":2.2,\"bubblesLeft\":true,\"bubblesRight\":true,\"bubblesLeftIntensity\":0.58,\"bubblesRightIntensity\":0.3,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"b_na2so4\":{\"level\":0.68,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"phenol\":{\"level\":0.69,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_h2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":true,\"bubbleIntensity\":0.55,\"bubbleRise\":0.044,\"on\":false,\"closed\":false,\"view\":false},\"rod_o2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":true,\"bubbleIntensity\":0.32,\"bubbleRise\":0.044,\"on\":false,\"closed\":false,\"view\":false},\"power\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"sw\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":true,\"view\":false},\"meter\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"needle\":34,\"needleFrom\":0,\"view\":false}},\"steps\":[true,true,true,true,true,true,true,false,false],\"phen\":[\"rod_h2:阴极（接负极）：产生 H₂ 气泡 · 负极（H₂ 侧）：H₂ 失电子（氧化）\",\"rod_o2:阳极（接正极）：产生 O₂ 气泡 · 正极（O₂ 侧）：O₂ 得电子（还原）\",\"utube:阴极区溶液变红（酚酞遇 OH⁻） · 放电中：气泡减少，红色略变浅\",\"meter:电流计指针偏转 → 有电流\"]}"
+    },
+    "燃料电池放电终态：H₂ 侧红色变浅至约 0.6、指针稳定偏转 34 格、气泡仍在缓慢产生": {
+      "pass": true,
+      "detail": "{\"ut\":{\"level\":0.72,\"pinkLeft\":0.6,\"pinkRight\":0,\"pinkLeftFrom\":1,\"pinkLeftAt\":1798770568.51,\"pinkLeftDur\":2.2,\"bubblesLeft\":true,\"bubblesRight\":true,\"bubblesLeftIntensity\":0.58,\"bubblesRightIntensity\":0.3,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"meter\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"needle\":34,\"needleFrom\":0,\"view\":false},\"sw\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":true,\"view\":false},\"rods\":{\"a\":true,\"b\":true}}"
+    },
+    "空白落点拦截：K₂ 闭合放电中把电极拖到空白台面 → 警告先断开开关 K₂，电极留在原位": {
+      "pass": true,
+      "detail": "{\"msg\":\"先断开开关 K₂，再取出石墨电极。\",\"cls\":\"lbw-toast on tone-warn\",\"rod\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":true,\"bubbleIntensity\":0.55,\"bubbleRise\":0.044,\"on\":false,\"closed\":false,\"view\":false}}"
+    },
+    "断开开关 K₂ → 灵敏电流计指针回零、两极停止冒气泡、已完成放电步骤不回退": {
+      "pass": true,
+      "detail": "{\"msg\":\"断开开关 K₂：燃料电池回路断开，灵敏电流计指针回零，不再对外供电。\",\"objs\":{\"utube\":{\"level\":0.72,\"pinkLeft\":0.6,\"pinkRight\":0,\"pinkLeftFrom\":1,\"pinkLeftAt\":1798770568.51,\"pinkLeftDur\":2.2,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"b_na2so4\":{\"level\":0.68,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"phenol\":{\"level\":0.69,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_h2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_o2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":true,\"raiseY\":0.06,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"power\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"sw\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"meter\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"needle\":0,\"needleFrom\":34,\"view\":false}},\"steps\":[true,true,true,true,true,true,true,false,false],\"phen\":[\"rod_h2:阴极（接负极）：产生 H₂ 气泡\",\"rod_o2:阳极（接正极）：产生 O₂ 气泡\",\"utube:阴极区溶液变红（酚酞遇 OH⁻）\",\"power:电源已断开（打开 K₁）\",\"meter:燃料电池放电完成：曾观察到电流计指针偏转，后回零\"]}"
+    },
+    "真实空白落点：放电结束且 K₂ 断开后把黑夹电极拖到空白台面 → 从 U 形管取出并留在落点，不回原位": {
+      "pass": true,
+      "detail": "{\"msg\":\"把石墨电极 A（黑夹）从 U 形管中取出并放到台面上。\",\"cls\":\"lbw-toast on\",\"rod\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"pos\":{\"x\":-0.381,\"z\":0.36},\"steps\":[true,true,true,true,true,true,true,false,false]}"
+    },
+    "整理台面：K₂ 断开、红/黑夹电极全部取出归位（x=-0.40）、指针回零、红色溶液保留，步骤 8 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"整理台面：断开开关 K₂，把两根石墨电极从 U 形管中取出并放回台面；U 形管内红色略变浅的溶液保留作对照观察。请核对现象、电极反应与能量转化，并记入实验记录本。\",\"objs\":{\"utube\":{\"level\":0.72,\"pinkLeft\":0.6,\"pinkRight\":0,\"pinkLeftFrom\":1,\"pinkLeftAt\":1798770568.51,\"pinkLeftDur\":2.2,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"b_na2so4\":{\"level\":0.68,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"phenol\":{\"level\":0.69,\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_h2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"rod_o2\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"power\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"sw\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"view\":false},\"meter\":{\"bubblesLeft\":false,\"bubblesRight\":false,\"in\":false,\"bubbles\":false,\"on\":false,\"closed\":false,\"needle\":0,\"needleFrom\":34,\"view\":false}},\"pos\":{\"utube\":{\"x\":-0.02,\"z\":0.02},\"b_na2so4\":{\"x\":-0.68,\"z\":-0.15},\"phenol\":{\"x\":-0.68,\"z\":0.14},\"rod_h2\":{\"x\":-0.4,\"z\":-0.16},\"rod_o2\":{\"x\":-0.4,\"z\":0.1},\"power\":{\"x\":0.42,\"z\":-0.1},\"sw\":{\"x\":0.27,\"z\":0.27},\"meter\":{\"x\":0.56,\"z\":0.2}},\"steps\":[true,true,true,true,true,true,true,true,false],\"phen\":[\"rod_h2:阴极（接负极）：产生 H₂ 气泡\",\"rod_o2:阳极（接正极）：产生 O₂ 气泡\",\"utube:阴极区溶液变红（酚酞遇 OH⁻） · 台面整理完毕，红色溶液保留对照\",\"power:电源已断开（打开 K₁）\",\"meter:燃料电池放电完成：曾观察到电流计指针偏转，后回零\"]}"
+    },
+    "终态结论：电解水（电能→化学能）与氢氧燃料电池（化学能→电能）7 行结论、电极反应式与易错点齐全": {
+      "pass": true,
+      "detail": "{\"lines\":7,\"sum\":\"制作简单的燃料电池：向 U 形管中注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞，插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通 6 V 直流电源电解水，两极均产生气泡，接电源负极的阴极附近溶液变红（2H₂O+2e⁻=H₂↑+2OH⁻；阳极 2H₂O−4e⁻=O₂↑+4H⁺；总反应 2H₂O→2H₂↑+O₂↑），电能转化为化学能。断开电源后把两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时气泡减少），说明 H₂ 和 O₂ 发生反应，化学能直接转化为电能：负极 H₂−2e⁻+2OH⁻=2H₂O，正极 O₂+4e⁻+2H₂O=4OH⁻，总反应 2H₂+O₂=2H₂O；通 H₂ 的一极为负极、通 O₂ 的一极为正极。Na₂SO₄ 溶液增强导电性，实质是电解水；接电流计前必须先断开电源。\"}"
+    },
+    "记入实验记录本：目录卡 HX-LAB-14、9 步全完成、现象/操作时间线/结论齐全": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"制作简单的燃料电池（U 形管 · 电解水 → 氢氧燃料电池）\",\"catalog\":{\"id\":\"HX-LAB-14\",\"title\":\"制作简单的燃料电池\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"ops\":19,\"conclusionTitle\":\"制作简单的燃料电池 · 电解水 → 氢氧燃料电池\",\"conclusionLines\":\"① 电解水操作：向 U 形管中注入 1 mol·L⁻¹ Na₂SO₄ 溶液，滴加 1～2 滴酚酞试液，溶液呈无色；两侧分别插入一根石墨棒，黑夹接电源负极、红夹接电源正极，闭合 K₁ 接通 6 V 直流电源电解水。 ② 电解现象：两极石墨棒表面均产生气泡，连接电源负极的石墨棒（阴极）附近溶液逐渐变红；H₂ 与 O₂ 的体积比约为 2:1；阴极区生成 OH⁻ 使酚酞变红。 ③ 电解电极反应：阴极 2H₂O + 2e⁻ = H₂↑ + 2OH⁻；阳极 2H₂O − 4e⁻ = O₂↑ + 4H⁺；总反应 2H₂O =(通电) 2H₂↑ + O₂↑（实质是电解水，Na₂SO₄ 溶液增强导电性）；能量转化：电能 → 化学能。 ④ 燃料电池操作与现象：电解 1～2 min 后打开 K₁、断开电源；把两根石墨棒经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂，电流计指针明显偏转，说明有电流产生；放电时两极气泡逐渐减少，H₂ 侧红色略变浅。 ⑤ 燃料电池电极反应：负极（H₂ 侧，原阴极）H₂ − 2e⁻ + 2OH⁻ = 2H₂O（酸性介质可写 H₂ − 2e⁻ = 2H⁺）；正极（O₂ 侧，原阳极）O₂ + 4e⁻ + 2H₂O = 4OH⁻（酸性介质 O₂ + 4e⁻ + 4H⁺ = 2H₂O）；总反应 2H₂ + O₂ = 2H₂O；能量转化：化学能 → 电能。 ⑥ 对比与结论：电解水是非自发的氧化还原反应，把电能转化为化学能；氢氧燃料电池是自发的氧化还原反应，把化学能直接转化为电能。燃料电池中通 H₂ 的一极为负极、通 O₂ 的一极为正极；电解池中接电源负极的一极为阴极、接电源正极的一极为阳极。 ⑦ 易错点：连接电流计前必须先断开电源（打开 K₁），不能带电换接；石墨棒使用前应烘干活化；不能用蒸馏水代替 Na₂SO₄ 溶液（导电性差）；判断电极名称要区分电解池（阴/阳极）与燃料电池（负/正极），不能混淆。\",\"phen\":[\"阴极（接负极）：产生 H₂ 气泡\",\"阳极（接正极）：产生 O₂ 气泡\",\"阴极区溶液变红（酚酞遇 OH⁻） · 台面整理完毕，红色溶液保留对照\",\"电源已断开（打开 K₁）\",\"燃料电池放电完成：曾观察到电流计指针偏转，后回零\"],\"steps\":[true,true,true,true,true,true,true,true,true]}"
+    },
+    "注释悬浮：默认隐藏；光标悬浮 U 形管后显示名称与现状，底色透明不遮挡台面": {
+      "pass": true,
+      "detail": "{\"hide\":{\"display\":\"none\",\"on\":false,\"bg\":\"rgba(0, 0, 0, 0)\"},\"hov\":{\"display\":\"block\",\"on\":true,\"text\":\"U 形管（Na₂SO₄ 溶液 + 酚酞） · 台面整理完毕，红色溶液保留对照\",\"bg\":\"rgba(0, 0, 0, 0)\",\"border\":\"rgba(0, 0, 0, 0)\"}}"
+    },
+    "光标移出 U 形管 → 注释重新隐藏": {
+      "pass": true,
+      "detail": "none|false"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 66,
+      "recipes": 40,
+      "hasU": true,
+      "hasR": true,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-14",
+          "subject": "HX",
+          "book": "选择性必修1 化学反应原理",
+          "ch": "第四章 化学反应与电能 · 实验活动5",
+          "title": "制作简单的燃料电池",
+          "type": "实验活动",
+          "relation": "exact",
+          "note": "目录卡全部由 chem-fuel-cell 覆盖：U 形管注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞；插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通直流电源（台面为 6 V，位于目录卡 3～6 V 范围）电解水，两极均产生气泡，连接电源负极的阴极附近溶液逐渐变红；打开 K₁ 断开电源，将两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时两极气泡逐渐减少）；结束断开开关、取出电极、整理台面并记入记录本。"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-14",
+            "subject": "HX",
+            "book": "选择性必修1 化学反应原理",
+            "ch": "第四章 化学反应与电能 · 实验活动5",
+            "title": "制作简单的燃料电池",
+            "type": "实验活动",
+            "relation": "exact",
+            "note": "目录卡全部由 chem-fuel-cell 覆盖：U 形管注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞；插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通直流电源（台面为 6 V，位于目录卡 3～6 V 范围）电解水，两极均产生气泡，连接电源负极的阴极附近溶液逐渐变红；打开 K₁ 断开电源，将两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时两极气泡逐渐减少）；结束断开开关、取出电极、整理台面并记入记录本。"
+          }
+        ],
+        "relation": "exact",
+        "note": "目录卡全部由 chem-fuel-cell 覆盖：U 形管注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞；插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通直流电源（台面为 6 V，位于目录卡 3～6 V 范围）电解水，两极均产生气泡，连接电源负极的阴极附近溶液逐渐变红；打开 K₁ 断开电源，将两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时两极气泡逐渐减少）；结束断开开关、取出电极、整理台面并记入记录本。",
+        "extension": null
+      },
+      "reagents": 55,
+      "full": 41,
+      "empty": 14,
+      "utPink": 8,
+      "utPlume": 6,
+      "utBub": 16,
+      "emptyPlume": 0,
+      "rod0": 8,
+      "rodB": 17,
+      "rodRaise": 0.06,
+      "rodBub": 9,
+      "canvas": null
+    },
+    "badge": "目录卡 HX-LAB-14 · 制作简单的燃料电池 · 完整实现\n目录卡全部由 chem-fuel-cell 覆盖：U 形管注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞；插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通直流电源（台面为 6 V，位于目录卡 3～6 V 范围）电解水，两极均产生气泡，连接电源负极的阴极附近溶液逐渐变红；打开 K₁ 断开电源，将两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时两极气泡逐渐减少）；结束断开开关、取出电极、整理台面并记入记录本。",
+    "layout": [
+      {
+        "uid": "utube",
+        "model": "uTube",
+        "x": -0.02,
+        "z": 0.02
+      },
+      {
+        "uid": "b_na2so4",
+        "model": "reagentBottle",
+        "x": -0.68,
+        "z": -0.15
+      },
+      {
+        "uid": "phenol",
+        "model": "dropperBottle",
+        "x": -0.68,
+        "z": 0.14
+      },
+      {
+        "uid": "rod_h2",
+        "model": "carbonRod",
+        "x": -0.4,
+        "z": -0.16
+      },
+      {
+        "uid": "rod_o2",
+        "model": "carbonRod",
+        "x": -0.4,
+        "z": 0.1
+      },
+      {
+        "uid": "power",
+        "model": "powerSupply",
+        "x": 0.42,
+        "z": -0.1
+      },
+      {
+        "uid": "sw",
+        "model": "switchBox",
+        "x": 0.27,
+        "z": 0.27
+      },
+      {
+        "uid": "meter",
+        "model": "galvanometer",
+        "x": 0.56,
+        "z": 0.2
+      }
+    ],
+    "blank": {
+      "x": 632,
+      "y": 566.6800000000001
+    },
+    "final": {
+      "task": "chem-fuel-cell",
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "recorded": false,
+      "result": {
+        "ok": true,
+        "title": "制作简单的燃料电池 · 电解水 → 氢氧燃料电池",
+        "sum": "制作简单的燃料电池：向 U 形管中注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞，插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通 6 V 直流电源电解水，两极均产生气泡，接电源负极的阴极附近溶液变红（2H₂O+2e⁻=H₂↑+2OH⁻；阳极 2H₂O−4e⁻=O₂↑+4H⁺；总反应 2H₂O→2H₂↑+O₂↑），电能转化为化学能。断开电源后把两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时气泡减少），说明 H₂ 和 O₂ 发生反应，化学能直接转化为电能：负极 H₂−2e⁻+2OH⁻=2H₂O，正极 O₂+4e⁻+2H₂O=4OH⁻，总反应 2H₂+O₂=2H₂O；通 H₂ 的一极为负极、通 O₂ 的一极为正极。Na₂SO₄ 溶液增强导电性，实质是电解水；接电流计前必须先断开电源。",
+        "lines": [
+          "① 电解水操作：向 U 形管中注入 1 mol·L⁻¹ Na₂SO₄ 溶液，滴加 1～2 滴酚酞试液，溶液呈无色；两侧分别插入一根石墨棒，黑夹接电源负极、红夹接电源正极，闭合 K₁ 接通 6 V 直流电源电解水。",
+          "② 电解现象：两极石墨棒表面均产生气泡，连接电源负极的石墨棒（阴极）附近溶液逐渐变红；H₂ 与 O₂ 的体积比约为 2:1；阴极区生成 OH⁻ 使酚酞变红。",
+          "③ 电解电极反应：阴极 2H₂O + 2e⁻ = H₂↑ + 2OH⁻；阳极 2H₂O − 4e⁻ = O₂↑ + 4H⁺；总反应 2H₂O =(通电) 2H₂↑ + O₂↑（实质是电解水，Na₂SO₄ 溶液增强导电性）；能量转化：电能 → 化学能。",
+          "④ 燃料电池操作与现象：电解 1～2 min 后打开 K₁、断开电源；把两根石墨棒经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂，电流计指针明显偏转，说明有电流产生；放电时两极气泡逐渐减少，H₂ 侧红色略变浅。",
+          "⑤ 燃料电池电极反应：负极（H₂ 侧，原阴极）H₂ − 2e⁻ + 2OH⁻ = 2H₂O（酸性介质可写 H₂ − 2e⁻ = 2H⁺）；正极（O₂ 侧，原阳极）O₂ + 4e⁻ + 2H₂O = 4OH⁻（酸性介质 O₂ + 4e⁻ + 4H⁺ = 2H₂O）；总反应 2H₂ + O₂ = 2H₂O；能量转化：化学能 → 电能。",
+          "⑥ 对比与结论：电解水是非自发的氧化还原反应，把电能转化为化学能；氢氧燃料电池是自发的氧化还原反应，把化学能直接转化为电能。燃料电池中通 H₂ 的一极为负极、通 O₂ 的一极为正极；电解池中接电源负极的一极为阴极、接电源正极的一极为阳极。",
+          "⑦ 易错点：连接电流计前必须先断开电源（打开 K₁），不能带电换接；石墨棒使用前应烘干活化；不能用蒸馏水代替 Na₂SO₄ 溶液（导电性差）；判断电极名称要区分电解池（阴/阳极）与燃料电池（负/正极），不能混淆。"
+        ]
+      },
+      "phen": [
+        "rod_h2:阴极（接负极）：产生 H₂ 气泡",
+        "rod_o2:阳极（接正极）：产生 O₂ 气泡",
+        "utube:阴极区溶液变红（酚酞遇 OH⁻） · 台面整理完毕，红色溶液保留对照",
+        "power:电源已断开（打开 K₁）",
+        "meter:燃料电池放电完成：曾观察到电流计指针偏转，后回零"
+      ],
+      "objs": {
+        "utube": {
+          "level": 0.72,
+          "pinkLeft": 0.6,
+          "pinkRight": 0,
+          "pinkLeftFrom": 1,
+          "pinkLeftAt": 1798770568.51,
+          "pinkLeftDur": 2.2,
+          "bubblesLeft": false,
+          "bubblesRight": false,
+          "in": false,
+          "bubbles": false,
+          "on": false,
+          "closed": false,
+          "view": false
+        },
+        "b_na2so4": {
+          "level": 0.68,
+          "bubblesLeft": false,
+          "bubblesRight": false,
+          "in": false,
+          "bubbles": false,
+          "on": false,
+          "closed": false,
+          "view": false
+        },
+        "phenol": {
+          "level": 0.69,
+          "bubblesLeft": false,
+          "bubblesRight": false,
+          "in": false,
+          "bubbles": false,
+          "on": false,
+          "closed": false,
+          "view": false
+        },
+        "rod_h2": {
+          "bubblesLeft": false,
+          "bubblesRight": false,
+          "in": false,
+          "bubbles": false,
+          "on": false,
+          "closed": false,
+          "view": false
+        },
+        "rod_o2": {
+          "bubblesLeft": false,
+          "bubblesRight": false,
+          "in": false,
+          "bubbles": false,
+          "on": false,
+          "closed": false,
+          "view": false
+        },
+        "power": {
+          "bubblesLeft": false,
+          "bubblesRight": false,
+          "in": false,
+          "bubbles": false,
+          "on": false,
+          "closed": false,
+          "view": false
+        },
+        "sw": {
+          "bubblesLeft": false,
+          "bubblesRight": false,
+          "in": false,
+          "bubbles": false,
+          "on": false,
+          "closed": false,
+          "view": false
+        },
+        "meter": {
+          "bubblesLeft": false,
+          "bubblesRight": false,
+          "in": false,
+          "bubbles": false,
+          "on": false,
+          "closed": false,
+          "needle": 0,
+          "needleFrom": 34,
+          "view": false
+        }
+      },
+      "pos": {
+        "utube": {
+          "x": -0.02,
+          "z": 0.02
+        },
+        "b_na2so4": {
+          "x": -0.68,
+          "z": -0.15
+        },
+        "phenol": {
+          "x": -0.68,
+          "z": 0.14
+        },
+        "rod_h2": {
+          "x": -0.4,
+          "z": -0.16
+        },
+        "rod_o2": {
+          "x": -0.4,
+          "z": 0.1
+        },
+        "power": {
+          "x": 0.42,
+          "z": -0.1
+        },
+        "sw": {
+          "x": 0.27,
+          "z": 0.27
+        },
+        "meter": {
+          "x": 0.56,
+          "z": 0.2
+        }
+      },
+      "ops": 19
+    },
+    "result": {
+      "ok": true,
+      "title": "制作简单的燃料电池 · 电解水 → 氢氧燃料电池",
+      "sum": "制作简单的燃料电池：向 U 形管中注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞，插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通 6 V 直流电源电解水，两极均产生气泡，接电源负极的阴极附近溶液变红（2H₂O+2e⁻=H₂↑+2OH⁻；阳极 2H₂O−4e⁻=O₂↑+4H⁺；总反应 2H₂O→2H₂↑+O₂↑），电能转化为化学能。断开电源后把两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时气泡减少），说明 H₂ 和 O₂ 发生反应，化学能直接转化为电能：负极 H₂−2e⁻+2OH⁻=2H₂O，正极 O₂+4e⁻+2H₂O=4OH⁻，总反应 2H₂+O₂=2H₂O；通 H₂ 的一极为负极、通 O₂ 的一极为正极。Na₂SO₄ 溶液增强导电性，实质是电解水；接电流计前必须先断开电源。",
+      "lines": [
+        "① 电解水操作：向 U 形管中注入 1 mol·L⁻¹ Na₂SO₄ 溶液，滴加 1～2 滴酚酞试液，溶液呈无色；两侧分别插入一根石墨棒，黑夹接电源负极、红夹接电源正极，闭合 K₁ 接通 6 V 直流电源电解水。",
+        "② 电解现象：两极石墨棒表面均产生气泡，连接电源负极的石墨棒（阴极）附近溶液逐渐变红；H₂ 与 O₂ 的体积比约为 2:1；阴极区生成 OH⁻ 使酚酞变红。",
+        "③ 电解电极反应：阴极 2H₂O + 2e⁻ = H₂↑ + 2OH⁻；阳极 2H₂O − 4e⁻ = O₂↑ + 4H⁺；总反应 2H₂O =(通电) 2H₂↑ + O₂↑（实质是电解水，Na₂SO₄ 溶液增强导电性）；能量转化：电能 → 化学能。",
+        "④ 燃料电池操作与现象：电解 1～2 min 后打开 K₁、断开电源；把两根石墨棒经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂，电流计指针明显偏转，说明有电流产生；放电时两极气泡逐渐减少，H₂ 侧红色略变浅。",
+        "⑤ 燃料电池电极反应：负极（H₂ 侧，原阴极）H₂ − 2e⁻ + 2OH⁻ = 2H₂O（酸性介质可写 H₂ − 2e⁻ = 2H⁺）；正极（O₂ 侧，原阳极）O₂ + 4e⁻ + 2H₂O = 4OH⁻（酸性介质 O₂ + 4e⁻ + 4H⁺ = 2H₂O）；总反应 2H₂ + O₂ = 2H₂O；能量转化：化学能 → 电能。",
+        "⑥ 对比与结论：电解水是非自发的氧化还原反应，把电能转化为化学能；氢氧燃料电池是自发的氧化还原反应，把化学能直接转化为电能。燃料电池中通 H₂ 的一极为负极、通 O₂ 的一极为正极；电解池中接电源负极的一极为阴极、接电源正极的一极为阳极。",
+        "⑦ 易错点：连接电流计前必须先断开电源（打开 K₁），不能带电换接；石墨棒使用前应烘干活化；不能用蒸馏水代替 Na₂SO₄ 溶液（导电性差）；判断电极名称要区分电解池（阴/阳极）与燃料电池（负/正极），不能混淆。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "制作简单的燃料电池（U 形管 · 电解水 → 氢氧燃料电池）",
+      "catalog": {
+        "id": "HX-LAB-14",
+        "title": "制作简单的燃料电池",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "ops": 19,
+      "conclusionTitle": "制作简单的燃料电池 · 电解水 → 氢氧燃料电池",
+      "conclusionLines": "① 电解水操作：向 U 形管中注入 1 mol·L⁻¹ Na₂SO₄ 溶液，滴加 1～2 滴酚酞试液，溶液呈无色；两侧分别插入一根石墨棒，黑夹接电源负极、红夹接电源正极，闭合 K₁ 接通 6 V 直流电源电解水。 ② 电解现象：两极石墨棒表面均产生气泡，连接电源负极的石墨棒（阴极）附近溶液逐渐变红；H₂ 与 O₂ 的体积比约为 2:1；阴极区生成 OH⁻ 使酚酞变红。 ③ 电解电极反应：阴极 2H₂O + 2e⁻ = H₂↑ + 2OH⁻；阳极 2H₂O − 4e⁻ = O₂↑ + 4H⁺；总反应 2H₂O =(通电) 2H₂↑ + O₂↑（实质是电解水，Na₂SO₄ 溶液增强导电性）；能量转化：电能 → 化学能。 ④ 燃料电池操作与现象：电解 1～2 min 后打开 K₁、断开电源；把两根石墨棒经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂，电流计指针明显偏转，说明有电流产生；放电时两极气泡逐渐减少，H₂ 侧红色略变浅。 ⑤ 燃料电池电极反应：负极（H₂ 侧，原阴极）H₂ − 2e⁻ + 2OH⁻ = 2H₂O（酸性介质可写 H₂ − 2e⁻ = 2H⁺）；正极（O₂ 侧，原阳极）O₂ + 4e⁻ + 2H₂O = 4OH⁻（酸性介质 O₂ + 4e⁻ + 4H⁺ = 2H₂O）；总反应 2H₂ + O₂ = 2H₂O；能量转化：化学能 → 电能。 ⑥ 对比与结论：电解水是非自发的氧化还原反应，把电能转化为化学能；氢氧燃料电池是自发的氧化还原反应，把化学能直接转化为电能。燃料电池中通 H₂ 的一极为负极、通 O₂ 的一极为正极；电解池中接电源负极的一极为阴极、接电源正极的一极为阳极。 ⑦ 易错点：连接电流计前必须先断开电源（打开 K₁），不能带电换接；石墨棒使用前应烘干活化；不能用蒸馏水代替 Na₂SO₄ 溶液（导电性差）；判断电极名称要区分电解池（阴/阳极）与燃料电池（负/正极），不能混淆。",
+      "phen": [
+        "阴极（接负极）：产生 H₂ 气泡",
+        "阳极（接正极）：产生 O₂ 气泡",
+        "阴极区溶液变红（酚酞遇 OH⁻） · 台面整理完毕，红色溶液保留对照",
+        "电源已断开（打开 K₁）",
+        "燃料电池放电完成：曾观察到电流计指针偏转，后回零"
+      ],
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 36,
+    "total": 36,
+    "jsErrors": 0
+  }
+}

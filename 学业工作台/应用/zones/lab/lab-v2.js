@@ -562,6 +562,31 @@
       var card=e.target.closest?e.target.closest('button.subtab'):null; if(!card||!card.dataset.bookKey) return;
       if(card.dataset.bookKey!==st.activeBook) setActiveBook(st,card.dataset.bookKey);
     });
+    bar.addEventListener('keydown',function(e){
+      var t=e.target, key=e.key;
+      if(!t||!t.closest) return;
+      if(key!=='ArrowRight'&&key!=='ArrowLeft'&&key!=='ArrowDown'&&key!=='ArrowUp'&&key!=='Home'&&key!=='End') return;
+      function stepTo(list,cur){
+        if(!list.length) return null;
+        if(key==='Home') return list[0];
+        if(key==='End') return list[list.length-1];
+        var step=(key==='ArrowRight'||key==='ArrowDown')?1:-1;
+        return list[(cur+step+list.length)%list.length];
+      }
+      if(t.classList&&t.classList.contains('lbp-book')){
+        var bs=Array.prototype.slice.call(booksWrap.querySelectorAll('.lbp-book')).filter(function(b){ return !b.hidden; });
+        var bi=bs.indexOf(t), nb=stepTo(bs,bi);
+        if(nb&&nb!==t){ e.preventDefault(); nb.focus(); }
+        return;
+      }
+      var card=t.closest('button.subtab.lbp-card'); if(!card) return;
+      var grp=card.parentElement; if(!grp||grp.hidden) return;
+      var cs=Array.prototype.slice.call(grp.querySelectorAll(':scope > button.subtab')).filter(function(c){ return !c.hidden; });
+      var ci=cs.indexOf(card), nc=stepTo(cs,ci); if(!nc||nc===card) return;
+      e.preventDefault();
+      cs.forEach(function(c){ c.setAttribute('aria-selected', c===nc?'true':'false'); });
+      nc.focus();
+    });
     window.addEventListener('bio-tab-change',function(){ ensureActive(); });
     window.addEventListener('hashchange',function(){ setTimeout(ensureActive,40); });
     if(window.MutationObserver){

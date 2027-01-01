@@ -26,15 +26,17 @@
       }
     }
     if (d.bubbles) {
-      var gi = Math.max(0.7, Math.min(1.8, d.bubbleIntensity || 1)), bn = Math.round(6 * gi);
+      var gi = Math.max(0.7, Math.min(1.8, d.bubbleIntensity || 1)), bn = Math.round(6 * gi), rise = d.bubbleRise || 0.105;
       for (var i = 0; i < bn; i++) {
         var fr = ((tm * (0.5 + 0.14 * gi) + i * 0.19) % 1), ba = i * 1.9 + tm * 0.7;
-        out.push(it(BUB, [Math.cos(ba) * 0.013, 0.022 + fr * 0.105, Math.sin(ba) * 0.013], [232, 246, 224], { alpha: 0.76 - fr * 0.32, emissive: 1.08 }));
+        out.push(it(BUB, [Math.cos(ba) * 0.013, 0.022 + fr * rise, Math.sin(ba) * 0.013], [232, 246, 224], { alpha: 0.76 - fr * 0.32, emissive: 1.08 }));
       }
     }
     out.push(it(CLIP, [0, 0.178, 0], [102, 108, 112], { spec: 0.75 }));
     out.push(it(JAW, [0, 0.166, 0], [58, 62, 66], { spec: 0.6 }));
     out.push(it(WIRE, [0.02, 0.196, 0], Array.isArray(d.lead) ? d.lead : [34, 36, 40], { spec: 0.35 }));
+    var ry = Number(d.raiseY) || 0;
+    if (ry) for (var oi = 0; oi < out.length; oi++) out[oi].pos = [out[oi].pos[0], out[oi].pos[1] + ry, out[oi].pos[2]];
     return out;
   }, [0, 0.23, 0]);
 })();

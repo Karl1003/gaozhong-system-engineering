@@ -110,7 +110,7 @@
       overlay = doc.createElement('canvas');
       overlay.id = 'mkLatticeOverlay';
       overlay.className = 'mk-lattice-overlay';
-      overlay.setAttribute('aria-hidden', 'true');
+      overlay.setAttribute('aria-label', '晶格叠加示意层：晶胞连线与晶轴标注');
       wrap.appendChild(overlay);
     }
     var legend = doc.getElementById('mkLatticeLegend');

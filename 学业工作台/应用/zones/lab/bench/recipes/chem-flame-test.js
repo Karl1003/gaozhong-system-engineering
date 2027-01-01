@@ -306,6 +306,25 @@
       if (isSolidBottle(dst)) { if (!src.fixed) K.home(src); return { handled: true, msg: '固体试样瓶只供铂丝蘸取，不要把其他物件放进去。', tone: 'warn' }; }
       return null;
     },
+    blankDrop: function (S, src) {
+      if (!src) return null;
+      var f = S.flags;
+      if (isWire(src)) {
+        if (!f.inFlame) return null;
+        extractWire(S);
+        return { handled: true, msg: f.loaded ? '把铂丝从外焰移到台面：铂丝上仍残留上次试样，换样前须蘸稀盐酸洗净并在外焰上灼烧至无色。' : '把铂丝从外焰移到台面上。', tone: f.loaded ? 'warn' : '' };
+      }
+      if (isGlass(src)) {
+        if (!f.viewing) return null;
+        f.viewing = false; src.data.viewing = false;
+        if (f.inFlame && f.flameKey === 'k') {
+          f.flameKey = 'kMask'; setFlame(S, 'kMask', FLAME.kMask, 0.7); f.kMasked = true;
+          return { handled: true, msg: '把蓝色钴玻璃从灯前移开并平放到台面：钾焰的紫色被钠黄光掩盖而重新显黄色；观察钾焰时需把钴玻璃竖立在灯前。', tone: 'warn' };
+        }
+        return { handled: true, msg: '把蓝色钴玻璃平放到台面上。', tone: '' };
+      }
+      return null;
+    },
     tag: function (S, obj) {
       var f = S.flags, b = K.obj(S, 'burner'), bd = b.data;
       if (isBurner(obj)) {

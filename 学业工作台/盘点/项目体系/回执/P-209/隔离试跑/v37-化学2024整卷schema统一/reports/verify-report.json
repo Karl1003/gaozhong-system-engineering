@@ -1,0 +1,567 @@
+{
+  "schema": "p209/question-sample-verify/v1",
+  "generatedAt": "2027-01-01",
+  "target": "v37-化学2024整卷schema统一",
+  "result": "PASS",
+  "passed": 56,
+  "failed": 0,
+  "total": 56,
+  "summary": {
+    "schema": "p209/question-sample/v2-candidate",
+    "version": "v2-candidate-1",
+    "status": "candidate-not-formal",
+    "questions": 19,
+    "images": 325,
+    "imagesByQuestion": {
+      "Q1": 2,
+      "Q2": 2,
+      "Q3": 3,
+      "Q4": 10,
+      "Q5": 4,
+      "Q6": 9,
+      "Q7": 15,
+      "Q8": 4,
+      "Q9": 5,
+      "Q10": 7,
+      "Q11": 16,
+      "Q12": 15,
+      "Q13": 36,
+      "Q14": 37,
+      "Q15": 2,
+      "Q16": 28,
+      "Q17": 54,
+      "Q18": 68,
+      "Q19": 8
+    },
+    "subQuestions": {
+      "Q16": 6,
+      "Q17": 3,
+      "Q18": 4,
+      "Q19": 6
+    },
+    "subQuestionsTotal": 19,
+    "countsByQuestion": {
+      "Q1": {
+        "stem": 0,
+        "options": 1,
+        "answer": 0,
+        "analysis": 1,
+        "total": 2
+      },
+      "Q2": {
+        "stem": 0,
+        "options": 0,
+        "answer": 0,
+        "analysis": 2,
+        "total": 2
+      },
+      "Q3": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 0,
+        "total": 3
+      },
+      "Q4": {
+        "stem": 0,
+        "options": 8,
+        "answer": 0,
+        "analysis": 2,
+        "total": 10
+      },
+      "Q5": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 1,
+        "total": 4
+      },
+      "Q6": {
+        "stem": 1,
+        "options": 2,
+        "answer": 0,
+        "analysis": 6,
+        "total": 9
+      },
+      "Q7": {
+        "stem": 2,
+        "options": 1,
+        "answer": 0,
+        "analysis": 12,
+        "total": 15
+      },
+      "Q8": {
+        "stem": 0,
+        "options": 1,
+        "answer": 0,
+        "analysis": 3,
+        "total": 4
+      },
+      "Q9": {
+        "stem": 1,
+        "options": 4,
+        "answer": 0,
+        "analysis": 0,
+        "total": 5
+      },
+      "Q10": {
+        "stem": 2,
+        "options": 3,
+        "answer": 0,
+        "analysis": 2,
+        "total": 7
+      },
+      "Q11": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 8,
+        "total": 16
+      },
+      "Q12": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 7,
+        "total": 15
+      },
+      "Q13": {
+        "stem": 8,
+        "options": 9,
+        "answer": 0,
+        "analysis": 19,
+        "total": 36
+      },
+      "Q14": {
+        "stem": 12,
+        "options": 5,
+        "answer": 0,
+        "analysis": 20,
+        "total": 37
+      },
+      "Q15": {
+        "stem": 2,
+        "options": 0,
+        "answer": 0,
+        "analysis": 0,
+        "total": 2
+      },
+      "Q16": {
+        "stem": 14,
+        "options": 0,
+        "answer": 3,
+        "analysis": 11,
+        "total": 28
+      },
+      "Q17": {
+        "stem": 24,
+        "options": 0,
+        "answer": 8,
+        "analysis": 22,
+        "total": 54
+      },
+      "Q18": {
+        "stem": 25,
+        "options": 0,
+        "answer": 19,
+        "analysis": 24,
+        "total": 68
+      },
+      "Q19": {
+        "stem": 4,
+        "options": 0,
+        "answer": 2,
+        "analysis": 2,
+        "total": 8
+      }
+    },
+    "text": {
+      "blocks": 475,
+      "labels": 19,
+      "charsBlocks": 8220,
+      "labelChars": 57,
+      "chars": 8277,
+      "legacyBlocks": 482,
+      "legacyChars": 8383,
+      "delta": -106
+    },
+    "defects": {
+      "total": 93,
+      "sourceLevel": 1,
+      "questionLevel": 92,
+      "perQuestion": {
+        "Q1": 3,
+        "Q2": 3,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 3,
+        "Q6": 5,
+        "Q7": 3,
+        "Q8": 4,
+        "Q9": 5,
+        "Q10": 4,
+        "Q11": 4,
+        "Q12": 4,
+        "Q13": 6,
+        "Q14": 8,
+        "Q15": 7,
+        "Q16": 6,
+        "Q17": 7,
+        "Q18": 7,
+        "Q19": 7
+      }
+    },
+    "needsHumanReview": {
+      "entries": 47,
+      "singleImages": 31,
+      "groupEntries": 16,
+      "groupFiles": 286,
+      "coveredImages": 317,
+      "uncoveredImages": [
+        "001.jpg",
+        "318.jpg",
+        "319.jpg",
+        "320.jpg",
+        "321.gif",
+        "322.jpg",
+        "323.jpg",
+        "325.jpg"
+      ]
+    },
+    "roleCounts": {
+      "options-table": 3,
+      "analysis-reaction": 1,
+      "analysis-formula": 129,
+      "option-formula": 44,
+      "option-figure": 1,
+      "stem-figure": 17,
+      "analysis-figure": 2,
+      "stem-formula": 80,
+      "analysis-structure": 6,
+      "option-equation": 2,
+      "analysis-equation": 2,
+      "answer-orbital": 1,
+      "answer-formula": 29,
+      "analysis-orbital": 1,
+      "stem-route-map": 1,
+      "subquestion-example": 1,
+      "subquestion-structure": 1,
+      "subquestion-formula": 1,
+      "answer-equation": 1,
+      "answer-structure": 1,
+      "analysis-pathway": 1
+    },
+    "dataBytes": 421958,
+    "htmlBytes": 183116,
+    "dataSha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d",
+    "htmlSha256": "581ff99f693392f4c913ca0597f802c004d4423240969087ca7d5e694c30091f"
+  },
+  "checks": [
+    {
+      "name": "01 v36 输入数据冻结：bytes=401,532、sha256=97d5d2b9…（只读基准）",
+      "pass": true,
+      "detail": "401532 B · 97d5d2b9f6b01efd…"
+    },
+    {
+      "name": "02 v36 index.html 未改动：sha256=330c30a4…",
+      "pass": true,
+      "detail": "176601 B · 330c30a448bafa27…"
+    },
+    {
+      "name": "03 源卷 MD 冻结：bytes=38,135、sha256=54a4b5af…",
+      "pass": true,
+      "detail": "38135 B"
+    },
+    {
+      "name": "04 5 个 v35 小样冻结哈希一致（2/11/2/2/2，共 325 图）",
+      "pass": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "05 schema 身份：p209/question-sample/v2-candidate · v2-candidate-1 · candidate-not-formal · 2027-01-01",
+      "pass": true,
+      "detail": "p209/question-sample/v2-candidate / v2-candidate-1 / candidate-not-formal"
+    },
+    {
+      "name": "06 basedOn 指向 v36 数据：v1-fullpaper · 401,532 B · sha256=97d5d2b9…（不替换 v36）",
+      "pass": true,
+      "detail": "401532 B · 97d5d2b9f6b01efd…"
+    },
+    {
+      "name": "07 卷级对象 paper / paperSections / mergeSources 与 v36 深等（19 题 100 分 75 分钟）",
+      "pass": true,
+      "detail": "paperSections=2 mergeSources=5"
+    },
+    {
+      "name": "08 source.policy 声明候选口径，schemaSpec 规则 7 条、迁移说明 6 条（V2-MN-01..06）",
+      "pass": true,
+      "detail": "rules=7 notes=6"
+    },
+    {
+      "name": "09 title 与顶层键齐全：title 标明候选；顶层含 schema/version/status/basedOn/schemaSpec/stats/questions/migrationNotes",
+      "pass": true,
+      "detail": "16 keys"
+    },
+    {
+      "name": "10 19 题逐一存在且顶层 19 个字段键名、顺序完全一致（无 subquestions 旧字段）",
+      "pass": true,
+      "detail": "keys=19"
+    },
+    {
+      "name": "11 19 个小问对象键完全一致（8 键：no/label/stemBlocks/answerBlocks/analysisBlocks/answerMissing/analysisMissing/counts），无旧 blocks 字段",
+      "pass": true,
+      "detail": "subQ=19"
+    },
+    {
+      "name": "12 小问编号 1..N 连续、label=（1）..（n）、stem/answer 非空、missing 布尔与空数组一致、小问 counts 等于块内图数",
+      "pass": true,
+      "detail": "Q16=6 Q17=3 Q18=4 Q19=6"
+    },
+    {
+      "name": "13 小问对象正文已剥离自身（n）标号（题面/答案/解析首块均不以本文本小问 label 开头；Q19（5）「（亚胺）」不误切）",
+      "pass": true,
+      "detail": "Q19 sub5 stem0=已知"
+    },
+    {
+      "name": "14 题型与分值：15 单选 ×3=45；4 简答 13/14/14/14=55；全卷 100 分",
+      "pass": true,
+      "detail": "choice=45 free=55"
+    },
+    {
+      "name": "15 Q1—Q15 单选统一：subQuestions=[]、answerKind=single-choice、answerItems/analysisItems/missing=[]、gapNote=null、answer=selectedChoice",
+      "pass": true,
+      "detail": "answers=CDBBABABDCCDCBB"
+    },
+    {
+      "name": "16 15 个单选答案序列与 v36 一致（C D B B A B A B D C C D C B B）",
+      "pass": true,
+      "detail": "seq=CDBBABABDCCDCBB"
+    },
+    {
+      "name": "17 选项结构：12 道 inline-options（A/B/C/D 四项齐全且首块带字母）+ 3 道 image-table",
+      "pass": true,
+      "detail": "inline=12 image-table=3"
+    },
+    {
+      "name": "18 image-table 三题：Q1=001.jpg、Q7=033.jpg、Q8=046.jpg，占位噪声 AA BB CC DD 保留在数据、不显示为选项",
+      "pass": true,
+      "detail": "Q1:001.jpg Q7:033.jpg Q8:046.jpg"
+    },
+    {
+      "name": "19 Q16—Q19 简答统一：answer=null、selectedChoice=null、answerKind=reference-answer、顶层 answerBlocks/analysisBlocks=[]；顶层 stemBlocks 仅保留公共导语（含「回答下列问题」）",
+      "pass": true,
+      "detail": "Q16:topStem=7 Q17:topStem=9 Q18:topStem=15 Q19:topStem=3"
+    },
+    {
+      "name": "20 小问清单字段：answerItems / analysisItems / missingAnalysisItems 与对象实际空/非空严格一致（Q16 全、Q17 全、Q18 缺 3、Q19 缺 1、4）",
+      "pass": true,
+      "detail": "Q18 miss=[3] Q19 miss=[1,4]"
+    },
+    {
+      "name": "21 缺口布尔：仅 Q18（3）、Q19（1）、Q19（4）为 analysisMissing=true 且 analysisBlocks=[]；全部小问 answerMissing=false",
+      "pass": true,
+      "detail": "analysisMissing=Q18.(3),Q19.(1),Q19.(4) answerMissing=无"
+    },
+    {
+      "name": "22 analysisGapNote：Q18 原样保留（含「缺（3）」）、Q19/Q16/Q17 为 null；Q19 统一补 missingAnalysisItems=[1,4]",
+      "pass": true,
+      "detail": "Q18=源解析只给（1）（2）（4），缺（3）的解析；此…"
+    },
+    {
+      "name": "23 题面文本保真：每个小问题面至少一块文字（未因剥离标号把纯文字小问清空）；Q19 六小问均具备独立题面",
+      "pass": true,
+      "detail": "plainSubQ=7"
+    },
+    {
+      "name": "24 简答题题面 token 等价：顶层导语 + 各小问 label/stemBlocks 拼回，与 v36 逐 token 一致（Q16 6 / Q17 3 / Q18 4 / Q19 6）",
+      "pass": true,
+      "detail": "Q16—Q19 全等"
+    },
+    {
+      "name": "25 简答题参考答案 token 等价：各小问 label + answerBlocks 拼回，与 v36 顶层 answerBlocks 逐 token 一致",
+      "pass": true,
+      "detail": "4/4 全等"
+    },
+    {
+      "name": "26 简答题解析 token 等价：各小问 label + analysisBlocks 拼回（跳过缺解析小问），与 v36 顶层 analysisBlocks 逐 token 一致（Q18 缺3、Q19 缺1/4 保留）",
+      "pass": true,
+      "detail": "4/4 全等"
+    },
+    {
+      "name": "27 单选题内容无损：Q1—Q15 的 stemBlocks / options / answerBlocks / analysisBlocks / 答案与 v36 全字段深等",
+      "pass": true,
+      "detail": "15/15 深等"
+    },
+    {
+      "name": "28 全部 19 题 type/score/sourceRefs/sourceDefects/needsHumanReview 与 v36 深等（缺陷与复核标记未改）",
+      "pass": true,
+      "detail": "19/19"
+    },
+    {
+      "name": "29 逐题 counts 由统一结构重算一致，且总图数序列 = 2/2/3/10/4/9/15/4/5/7/16/15/36/37/2/28/54/68/8",
+      "pass": true,
+      "detail": "sum=325"
+    },
+    {
+      "name": "30 简答逐题 counts：Q16 {14,0,3,11,28}、Q17 {24,0,8,22,54}、Q18 {25,0,19,24,68}（缺解析 1 图不计）、Q19 {4,0,2,2,8}",
+      "pass": true,
+      "detail": "Q16/17/18/19 全等"
+    },
+    {
+      "name": "31 imageInventory 与 v36 深等：325 条、顺序 001—325、323 jpg + 2 gif（292.gif、321.gif）、总 706,475 B",
+      "pass": true,
+      "detail": "count=325 bytes=706475"
+    },
+    {
+      "name": "32 assets/ 325 张与源图库逐字节一致、与 imageInventory 的 bytes/sha256/宽高全部一致（无缺图、无多图）",
+      "pass": true,
+      "detail": "assets=706475 B"
+    },
+    {
+      "name": "33 统一结构内 325 个图片引用、无重复无缺漏，按文件排序后与 001—325 清单全等，且所属题号与台账一致",
+      "pass": true,
+      "detail": "refs=325 dup=0"
+    },
+    {
+      "name": "34 图片文档顺序测试（占位辅助）：题面/选项/小问/答案/解析各段抽取并集的基数为 325",
+      "pass": true,
+      "detail": "whereKinds=24"
+    },
+    {
+      "name": "35 stats.roleCounts 与 imageInventory 重算一致（21 类角色，合计 325）",
+      "pass": true,
+      "detail": "roles=21"
+    },
+    {
+      "name": "36 源缺陷：卷级 1 条（HB016-D0 与 v36 深等）+ 题目级 92 条，ID 全局唯一 93 个，逐题分布 3/3/3/3/3/5/3/4/5/4/4/4/6/8/7/6/7/7/7",
+      "pass": true,
+      "detail": "total=93 D0=true"
+    },
+    {
+      "name": "37 待人工复核：47 项（31 单图 + 16 组 286 图）覆盖 317/325，单图与组无重叠，未列 8 张 = 001/318/319/320/321/322/323/325；Q1 002.jpg 与 Q19 324.jpg 两条无 kind 原样保留；逐题与 v36 深等",
+      "pass": true,
+      "detail": "entries=47 covered=317 uncovered=8 noKind=002.jpg/324.jpg"
+    },
+    {
+      "name": "38 文字统计口径：v37 文本块 475 + label 19（57 字）+ 正文 8,220 字 = 8,277 字；v36 基线 482 块 / 8,383 字，差 -106 已在 textCharsNote 说明（label 去重）",
+      "pass": true,
+      "detail": "blocks=475 labels=19 chars=8277 delta=-106"
+    },
+    {
+      "name": "39 stats 汇总数字：19 题 / 325 图 / 706,475 B / 323 jpg / 2 gif / 19 小问 / 4 题带小问 / 93 缺陷 / 47 复核项",
+      "pass": true,
+      "detail": "subQ=19"
+    },
+    {
+      "name": "40 两条大题导语源位校验（L28/660 单选、L89/12768 简答）仍成立且与 v36 深等",
+      "pass": true,
+      "detail": "choice=L28 free=L89"
+    },
+    {
+      "name": "41 mergeSources 5 条与 v36 深等（来源分布 2/11/2/2/2，题号并集 1—19，图数合计 325）",
+      "pass": true,
+      "detail": "sources=5"
+    },
+    {
+      "name": "42 HTML 19 张题卡：id/data-q 为 q1..q19，data-subq-count 依次 0（15 单选）+ 6/3/4/6（Q16—Q19）",
+      "pass": true,
+      "detail": "cards=19"
+    },
+    {
+      "name": "43 顶部题目筛选：all + q1..q19 共 20 个 hash 链接，顺序正确，默认 all 高亮",
+      "pass": true,
+      "detail": "nav=20"
+    },
+    {
+      "name": "44 HTML 325 个 <img> 按 001—325 文档顺序出现，src/宽/高与 imageInventory 一致，alt 原文转义且非空",
+      "pass": true,
+      "detail": "imgs=325"
+    },
+    {
+      "name": "45 HTML 325 个 <figure>/<figcaption>：文件·宽高·角色中文名；与图片顺序一一对应",
+      "pass": true,
+      "detail": "figures=325"
+    },
+    {
+      "name": "46 HTML 小问题面区：19 个 .subq（data-no/data-label/subq-label 一致，1..N 顺序）",
+      "pass": true,
+      "detail": "subq=19"
+    },
+    {
+      "name": "47 HTML 答案/解析区按小问对象渲染：19 个 answer 子块 + 19 个 analysis 子块（含缺失占位，不漏小问）",
+      "pass": true,
+      "detail": "answer=19 analysis=19"
+    },
+    {
+      "name": "48 HTML 缺口提示：2 条整题 gapnote（Q18 缺3、Q19 缺1/4）+ 3 条小问级 subq-gap（Q18(3)、Q19(1)、Q19(4)），均写明未臆补",
+      "pass": true,
+      "detail": "gapnote=2 subq-gap=3"
+    },
+    {
+      "name": "49 答案默认隐藏：body class=\"answers-hidden\"、CSS 规则存在、双按钮 aria-pressed 初始 true/false 与 id=btn-stem/btn-answer 存在",
+      "pass": true,
+      "detail": "css=true"
+    },
+    {
+      "name": "50 hash 路由：QIDS 19 个、#all/#qN 与 -a 答案态（#qN-a）、hashchange 监听、单题时同步显隐大题导语",
+      "pass": true,
+      "detail": "all-a=true -a=true"
+    },
+    {
+      "name": "51 离线单文件：无 http(s) 外链、无 <link>/外链 script/@import/url()/协议相对链接/base64 内嵌图",
+      "pass": true,
+      "detail": "html=183116 B"
+    },
+    {
+      "name": "52 端题渲染要点：Q1 选项表 001.jpg 且不把占位噪声显示为选项；Q19 六小问题面/答案/解析齐全（318/321/323/325 在卡内）",
+      "pass": true,
+      "detail": "q1=true q19=true"
+    },
+    {
+      "name": "53 Q16 简答卡采用统一对象渲染：6 个小问题面 + 6 个参考答案子块 + 6 个解析子块，标题为「参考答案（按小问对象）」",
+      "pass": true,
+      "detail": "q16Subq=6"
+    },
+    {
+      "name": "54 页头/页脚/说明口径：候选身份、schema id、100 分、706,475 B、缺陷 93、复核 317/325、小问 6/3/4/6、迁移说明 6 条、数据文件名均有明示",
+      "pass": true,
+      "detail": "header/footer"
+    },
+    {
+      "name": "55 确定性：连续两次重建 data / index.html / assets(325) 联合哈希一致",
+      "pass": true,
+      "detail": "digest=44d7e093e489f09e…"
+    },
+    {
+      "name": "56 隔离保护：重建后 v36 数据与源卷 MD 哈希未变（本候选只写 v37 目录）",
+      "pass": true,
+      "detail": "v36=97d5d2b9f6b0… md=54a4b5af5e95…"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "E1 Q1 题面态（单选导语 + 选项表 001.jpg）",
+      "file": "edge-q1.png",
+      "pass": true,
+      "detail": "1100×1200 · 301888 B"
+    },
+    {
+      "name": "E1 Q16 答案态（统一小问对象：6 小问参考答案/解析）",
+      "file": "edge-q16-answers.png",
+      "pass": true,
+      "detail": "1100×6000 · 727805 B"
+    },
+    {
+      "name": "E1 Q19 答案态（6 小问 + 缺（1）（4）解析提示）",
+      "file": "edge-q19-answers.png",
+      "pass": true,
+      "detail": "1100×4200 · 539974 B"
+    },
+    {
+      "name": "E1 全部视图顶部（候选口径页头 + 导航 + Q1 开头）",
+      "file": "edge-all-top.png",
+      "pass": true,
+      "detail": "1100×1800 · 324851 B"
+    }
+  ]
+}

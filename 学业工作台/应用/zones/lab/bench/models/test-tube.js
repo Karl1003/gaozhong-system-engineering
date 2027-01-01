@@ -54,6 +54,7 @@
     }
     if (d.precip) {
       var pp = M.ease(M.prog(d, t, 'precip', 1.4));
+      if (d.dissolveAt != null) pp *= 1 - M.ease(M.prog(d, t, 'dissolve', 1.8));
       var pc = M.fade(d, t, 'precip', [156, 84, 52], 1.2);
       if (pp > 0.02) {
         out.push(it(SED, [0, 0.014, 0], pc, { alpha: 0.3 + 0.6 * pp, spec: 0.12 }));

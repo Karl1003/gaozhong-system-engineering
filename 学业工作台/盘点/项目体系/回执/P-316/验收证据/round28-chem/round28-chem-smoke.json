@@ -1,0 +1,522 @@
+{
+  "time": "2027-01-01T00:02:20.480Z",
+  "checks": {
+    "页面启动：56 个台面物件模型 + 33 个配方加载": {
+      "pass": true,
+      "detail": "{\"models\":56,\"recipes\":33}"
+    },
+    "目录唯一底账：chem-bench-complex 对接到 HX-LAB-17 完整实现": {
+      "pass": true,
+      "detail": "{\"id\":\"HX-LAB-17\",\"subject\":\"HX\",\"book\":\"选择性必修2 物质结构与性质\",\"ch\":\"第三章 晶体结构与性质 · 实验活动\",\"title\":\"简单配合物的形成\",\"type\":\"实验活动\",\"relation\":\"exact\",\"note\":\"目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖\"}"
+    },
+    "打开简单配合物的形成实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-bench-complex"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-17 · 简单配合物的形成 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-17 · 简单配合物的形成 · 完整实现\n目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖"
+    },
+    "初始台面：4 支试管 + 6 只试剂瓶（含浓氨水滴瓶、乙醇瓶）": {
+      "pass": true,
+      "detail": "[\"rack\",\"t1\",\"t2\",\"t3\",\"t4\",\"b_cuso4\",\"b_naoh\",\"b_fecl3\",\"b_kscn\",\"b_nh3\",\"b_etoh\"]"
+    },
+    "CuSO₄ 加入①、②号：蓝色 [58,132,188]、液位 0.38，步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"steps\":[true,false,false,false,false,false,false],\"t1\":{\"level\":0.38,\"color\":[58,132,188],\"precip\":null},\"t2\":{\"level\":0.38,\"color\":[58,132,188],\"precip\":null},\"phen\":[]}"
+    },
+    "②号滴入 NaOH：蓝色絮状 Cu(OH)₂ 沉淀 [70,146,212] 渐显、液位 0.46，步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,false,false,false,false,false],\"precip\":[70,146,212],\"precipFrom\":[150,200,236],\"color\":[128,182,224],\"level\":0.46,\"phen\":[\"t2:蓝色絮状沉淀 · Cu(OH)₂↓\"]}"
+    },
+    "②号滴加浓氨水：Cu(OH)₂ 渐溶、溶液变深蓝色 [20,64,166]、液位 0.52，步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"level\":0.52,\"liquidColor\":[20,64,166],\"precip\":[70,146,212],\"precipAt\":1798761748.102,\"precipDur\":1.8,\"dissolveAt\":1798761750.47,\"dissolveDur\":1.9,\"swirlAt\":1798761750.47}"
+    },
+    "FeCl₃ 加入③、④号：黄色 [232,196,92]、液位 0.38，步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,false,false,false],\"t3\":{\"color\":[232,196,92],\"level\":0.38},\"t4\":{\"color\":[232,196,92],\"level\":0.38}}"
+    },
+    "④号滴入 KSCN：变血红色 [176,28,22]、不是沉淀，③号对照仍黄色，步骤 5 完成": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,true,false,false],\"t3\":{\"color\":[232,196,92]},\"t4\":{\"color\":[176,28,22],\"level\":0.46,\"precip\":null,\"liquidAt\":1798761754.545,\"liquidDur\":1.9,\"liquidColorFrom\":[232,196,92],\"levelFrom\":0.38,\"levelAt\":1798761754.545,\"levelDur\":0.6,\"swirlAt\":1798761754.545},\"redParts\":2,\"phen\":[\"t2:沉淀溶解，深蓝色溶液 · [Cu(NH₃)₄]²⁺（配位数 4）\",\"t4:血红色溶液 · Fe(SCN)₃（不是沉淀）\"]}"
+    },
+    "②号继续滴加浓氨水至过量：深蓝色保持，步骤 6 尚未完成（还差乙醇）": {
+      "pass": true,
+      "detail": "{\"level\":0.52,\"liquidColor\":[20,64,166],\"precip\":[70,146,212],\"precipAt\":1798761748.102,\"precipDur\":1.8,\"dissolveAt\":1798761750.47,\"dissolveDur\":1.9,\"swirlAt\":1798761757.035}"
+    },
+    "②号加入乙醇：析出深蓝色晶体 [24,62,174]、液位 0.62、沉淀重新生长 2.2 s，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"precip\":[24,62,174],\"precipAt\":1798761757.581,\"precipDur\":2.2,\"liquidColor\":[54,108,196],\"level\":0.62}"
+    },
+    "终态结论：含 [Cu(NH₃)₄]²⁺ 配位数 4、深蓝色晶体与血红色 Fe(SCN)₃": {
+      "pass": true,
+      "detail": "\"CuSO₄+NaOH→蓝色Cu(OH)₂↓；Cu(OH)₂+4NH₃→深蓝色[Cu(NH₃)₄]²⁺（配位数4）；加乙醇析出深蓝色晶体[Cu(NH₃)₄]SO₄·H₂O；FeCl₃+KSCN→血红色Fe(SCN)₃溶液（不是沉淀）。\""
+    },
+    "记入实验记录本：目录卡 HX-LAB-17、结论含铜氨配离子与血红色 Fe(SCN)₃": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"简单配合物的形成（Cu²⁺ 与 NH₃ · Fe³⁺ 与 SCN⁻）\",\"catalog\":{\"id\":\"HX-LAB-17\",\"title\":\"简单配合物的形成\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"conclusion\":{\"title\":\"简单配合物的形成 · Cu²⁺ 与 NH₃、Fe³⁺ 与 SCN⁻\",\"lines\":[\"① Cu(OH)₂ 的生成：CuSO₄ 溶液中滴加 NaOH 溶液，生成蓝色絮状沉淀，反应为 Cu²⁺ + 2OH⁻ = Cu(OH)₂↓。\",\"② 铜氨配合物的形成：向 Cu(OH)₂ 沉淀中滴加浓氨水并振荡，蓝色沉淀逐渐溶解，得到深蓝色溶液：[Cu(OH)₂ + 4NH₃ = [Cu(NH₃)₄]²⁺ + 2OH⁻]；继续滴加浓氨水至过量，深蓝色保持不褪。\",\"③ 配合物的析出：向深蓝色溶液中加入乙醇，析出深蓝色晶体 [Cu(NH₃)₄]SO₄·H₂O，说明 [Cu(NH₃)₄]²⁺ 在过量配体与适宜溶剂中稳定存在。\",\"④ Fe³⁺ 的显色：FeCl₃ 溶液中滴加 KSCN 溶液，溶液变为血红色：Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃；Fe(SCN)₃ 是血红色溶液，不是沉淀。\",\"结论：配合物由中心离子（或原子）与配体通过配位键结合；[Cu(NH₃)₄]²⁺ 中 Cu²⁺ 为中心离子、NH₃ 为配体、配位数为 4；配位键由配体提供孤对电子、中心离子提供空轨道形成。\"]},\"phen\":[\"析出深蓝色晶体 · [Cu(NH₃)₄]SO₄·H₂O\",\"血红色溶液 · Fe(SCN)₃（不是沉淀）\",\"配合物形成：Cu²⁺ 配位数 4；Fe³⁺ 与 SCN⁻ 显血红色\"],\"open\":true}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 56,
+      "recipes": 33,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-17",
+          "subject": "HX",
+          "book": "选择性必修2 物质结构与性质",
+          "ch": "第三章 晶体结构与性质 · 实验活动",
+          "title": "简单配合物的形成",
+          "type": "实验活动",
+          "relation": "exact",
+          "note": "目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-17",
+            "subject": "HX",
+            "book": "选择性必修2 物质结构与性质",
+            "ch": "第三章 晶体结构与性质 · 实验活动",
+            "title": "简单配合物的形成",
+            "type": "实验活动",
+            "relation": "exact",
+            "note": "目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖"
+          }
+        ],
+        "relation": "exact",
+        "note": "目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖",
+        "extension": null
+      }
+    },
+    "badge": "目录卡 HX-LAB-17 · 简单配合物的形成 · 完整实现\n目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖",
+    "layout": [
+      {
+        "uid": "rack",
+        "model": "testTubeRack",
+        "x": -0.48,
+        "z": -0.04
+      },
+      {
+        "uid": "t1",
+        "model": "testTube",
+        "x": -0.615,
+        "z": -0.04
+      },
+      {
+        "uid": "t2",
+        "model": "testTube",
+        "x": -0.525,
+        "z": -0.04
+      },
+      {
+        "uid": "t3",
+        "model": "testTube",
+        "x": -0.435,
+        "z": -0.04
+      },
+      {
+        "uid": "t4",
+        "model": "testTube",
+        "x": -0.345,
+        "z": -0.04
+      },
+      {
+        "uid": "b_cuso4",
+        "model": "reagentBottle",
+        "x": -0.12,
+        "z": -0.24
+      },
+      {
+        "uid": "b_naoh",
+        "model": "reagentBottle",
+        "x": 0.045,
+        "z": -0.24
+      },
+      {
+        "uid": "b_fecl3",
+        "model": "reagentBottle",
+        "x": 0.21,
+        "z": -0.24
+      },
+      {
+        "uid": "b_kscn",
+        "model": "reagentBottle",
+        "x": 0.375,
+        "z": -0.24
+      },
+      {
+        "uid": "b_nh3",
+        "model": "dropperBottle",
+        "x": 0.54,
+        "z": -0.24
+      },
+      {
+        "uid": "b_etoh",
+        "model": "reagentBottle",
+        "x": 0.705,
+        "z": -0.24
+      }
+    ],
+    "cuso": {
+      "steps": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "t1": {
+        "level": 0.38,
+        "color": [
+          58,
+          132,
+          188
+        ],
+        "precip": null
+      },
+      "t2": {
+        "level": 0.38,
+        "color": [
+          58,
+          132,
+          188
+        ],
+        "precip": null
+      },
+      "phen": []
+    },
+    "ppt": {
+      "mid": {
+        "precip": [
+          70,
+          146,
+          212
+        ],
+        "precipAt": 1798761748.102,
+        "precipDur": 1.8,
+        "color": [
+          128,
+          182,
+          224
+        ],
+        "level": 0.46
+      },
+      "end": {
+        "steps": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "precip": [
+          70,
+          146,
+          212
+        ],
+        "precipFrom": [
+          150,
+          200,
+          236
+        ],
+        "color": [
+          128,
+          182,
+          224
+        ],
+        "level": 0.46,
+        "phen": [
+          "t2:蓝色絮状沉淀 · Cu(OH)₂↓"
+        ]
+      }
+    },
+    "dis": {
+      "mid": {
+        "steps": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "result": false,
+        "phen": [
+          "t2:沉淀溶解，深蓝色溶液 · [Cu(NH₃)₄]²⁺（配位数 4）"
+        ],
+        "t2": {
+          "level": 0.52,
+          "liquidColor": [
+            20,
+            64,
+            166
+          ],
+          "precip": [
+            70,
+            146,
+            212
+          ],
+          "precipAt": 1798761748.102,
+          "precipDur": 1.8,
+          "dissolveAt": 1798761750.47,
+          "dissolveDur": 1.9,
+          "swirlAt": 1798761750.47
+        },
+        "t4": {
+          "level": 0,
+          "liquidColor": [
+            232,
+            196,
+            92
+          ]
+        }
+      },
+      "end": {
+        "steps": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "result": false,
+        "phen": [
+          "t2:沉淀溶解，深蓝色溶液 · [Cu(NH₃)₄]²⁺（配位数 4）"
+        ],
+        "t2": {
+          "level": 0.52,
+          "liquidColor": [
+            20,
+            64,
+            166
+          ],
+          "precip": [
+            70,
+            146,
+            212
+          ],
+          "precipAt": 1798761748.102,
+          "precipDur": 1.8,
+          "dissolveAt": 1798761750.47,
+          "dissolveDur": 1.9,
+          "swirlAt": 1798761750.47
+        },
+        "t4": {
+          "level": 0,
+          "liquidColor": [
+            232,
+            196,
+            92
+          ]
+        }
+      }
+    },
+    "fe": {
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "t3": {
+        "color": [
+          232,
+          196,
+          92
+        ],
+        "level": 0.38
+      },
+      "t4": {
+        "color": [
+          232,
+          196,
+          92
+        ],
+        "level": 0.38
+      }
+    },
+    "red": {
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "t3": {
+        "color": [
+          232,
+          196,
+          92
+        ]
+      },
+      "t4": {
+        "color": [
+          176,
+          28,
+          22
+        ],
+        "level": 0.46,
+        "precip": null,
+        "liquidAt": 1798761754.545,
+        "liquidDur": 1.9,
+        "liquidColorFrom": [
+          232,
+          196,
+          92
+        ],
+        "levelFrom": 0.38,
+        "levelAt": 1798761754.545,
+        "levelDur": 0.6,
+        "swirlAt": 1798761754.545
+      },
+      "redParts": 2,
+      "phen": [
+        "t2:沉淀溶解，深蓝色溶液 · [Cu(NH₃)₄]²⁺（配位数 4）",
+        "t4:血红色溶液 · Fe(SCN)₃（不是沉淀）"
+      ]
+    },
+    "crystal": {
+      "mid": {
+        "steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "result": true,
+        "phen": [
+          "t2:析出深蓝色晶体 · [Cu(NH₃)₄]SO₄·H₂O",
+          "t4:血红色溶液 · Fe(SCN)₃（不是沉淀）",
+          "rack:配合物形成：Cu²⁺ 配位数 4；Fe³⁺ 与 SCN⁻ 显血红色"
+        ],
+        "t2": {
+          "level": 0.62,
+          "liquidColor": [
+            54,
+            108,
+            196
+          ],
+          "precip": [
+            24,
+            62,
+            174
+          ],
+          "precipAt": 1798761757.581,
+          "precipDur": 2.2,
+          "swirlAt": 1798761757.581
+        },
+        "t4": {
+          "level": 0.46,
+          "liquidColor": [
+            176,
+            28,
+            22
+          ]
+        }
+      },
+      "end": {
+        "steps": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "result": true,
+        "t2": {
+          "precip": [
+            24,
+            62,
+            174
+          ],
+          "precipAt": 1798761757.581,
+          "precipDur": 2.2,
+          "liquidColor": [
+            54,
+            108,
+            196
+          ],
+          "level": 0.62
+        },
+        "t4": [
+          176,
+          28,
+          22
+        ],
+        "phen": [
+          "t2:析出深蓝色晶体 · [Cu(NH₃)₄]SO₄·H₂O",
+          "t4:血红色溶液 · Fe(SCN)₃（不是沉淀）",
+          "rack:配合物形成：Cu²⁺ 配位数 4；Fe³⁺ 与 SCN⁻ 显血红色"
+        ]
+      }
+    },
+    "result": {
+      "ok": true,
+      "title": "简单配合物的形成 · Cu²⁺ 与 NH₃、Fe³⁺ 与 SCN⁻",
+      "sum": "CuSO₄+NaOH→蓝色Cu(OH)₂↓；Cu(OH)₂+4NH₃→深蓝色[Cu(NH₃)₄]²⁺（配位数4）；加乙醇析出深蓝色晶体[Cu(NH₃)₄]SO₄·H₂O；FeCl₃+KSCN→血红色Fe(SCN)₃溶液（不是沉淀）。",
+      "lines": [
+        "① Cu(OH)₂ 的生成：CuSO₄ 溶液中滴加 NaOH 溶液，生成蓝色絮状沉淀，反应为 Cu²⁺ + 2OH⁻ = Cu(OH)₂↓。",
+        "② 铜氨配合物的形成：向 Cu(OH)₂ 沉淀中滴加浓氨水并振荡，蓝色沉淀逐渐溶解，得到深蓝色溶液：[Cu(OH)₂ + 4NH₃ = [Cu(NH₃)₄]²⁺ + 2OH⁻]；继续滴加浓氨水至过量，深蓝色保持不褪。",
+        "③ 配合物的析出：向深蓝色溶液中加入乙醇，析出深蓝色晶体 [Cu(NH₃)₄]SO₄·H₂O，说明 [Cu(NH₃)₄]²⁺ 在过量配体与适宜溶剂中稳定存在。",
+        "④ Fe³⁺ 的显色：FeCl₃ 溶液中滴加 KSCN 溶液，溶液变为血红色：Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃；Fe(SCN)₃ 是血红色溶液，不是沉淀。",
+        "结论：配合物由中心离子（或原子）与配体通过配位键结合；[Cu(NH₃)₄]²⁺ 中 Cu²⁺ 为中心离子、NH₃ 为配体、配位数为 4；配位键由配体提供孤对电子、中心离子提供空轨道形成。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "简单配合物的形成（Cu²⁺ 与 NH₃ · Fe³⁺ 与 SCN⁻）",
+      "catalog": {
+        "id": "HX-LAB-17",
+        "title": "简单配合物的形成",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "conclusion": {
+        "title": "简单配合物的形成 · Cu²⁺ 与 NH₃、Fe³⁺ 与 SCN⁻",
+        "lines": [
+          "① Cu(OH)₂ 的生成：CuSO₄ 溶液中滴加 NaOH 溶液，生成蓝色絮状沉淀，反应为 Cu²⁺ + 2OH⁻ = Cu(OH)₂↓。",
+          "② 铜氨配合物的形成：向 Cu(OH)₂ 沉淀中滴加浓氨水并振荡，蓝色沉淀逐渐溶解，得到深蓝色溶液：[Cu(OH)₂ + 4NH₃ = [Cu(NH₃)₄]²⁺ + 2OH⁻]；继续滴加浓氨水至过量，深蓝色保持不褪。",
+          "③ 配合物的析出：向深蓝色溶液中加入乙醇，析出深蓝色晶体 [Cu(NH₃)₄]SO₄·H₂O，说明 [Cu(NH₃)₄]²⁺ 在过量配体与适宜溶剂中稳定存在。",
+          "④ Fe³⁺ 的显色：FeCl₃ 溶液中滴加 KSCN 溶液，溶液变为血红色：Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃；Fe(SCN)₃ 是血红色溶液，不是沉淀。",
+          "结论：配合物由中心离子（或原子）与配体通过配位键结合；[Cu(NH₃)₄]²⁺ 中 Cu²⁺ 为中心离子、NH₃ 为配体、配位数为 4；配位键由配体提供孤对电子、中心离子提供空轨道形成。"
+        ]
+      },
+      "phen": [
+        "析出深蓝色晶体 · [Cu(NH₃)₄]SO₄·H₂O",
+        "血红色溶液 · Fe(SCN)₃（不是沉淀）",
+        "配合物形成：Cu²⁺ 配位数 4；Fe³⁺ 与 SCN⁻ 显血红色"
+      ],
+      "open": true
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 14,
+    "total": 14,
+    "jsErrors": 0
+  }
+}

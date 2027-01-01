@@ -65,6 +65,7 @@ window.FullLabData={
         {id:'caoh2',name:'澄清石灰水',formula:'Ca(OH)₂',conc:'饱和',color:'clear',hazard:'腐蚀',ghs:['corrosive'],waste:'base',tags:['base','ca2+'],note:'微溶强碱，久置变浑浊。'},
         {id:'caco3',name:'碳酸钙固体',formula:'CaCO₃',state:'solid',color:'white',hazard:'',ghs:[],waste:'solid',tags:['carbonate','solid'],note:'白色固体，大理石、石灰石主要成分。'},
         {id:'kscn',name:'硫氰化钾溶液',formula:'KSCN',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'有毒',ghs:['toxic'],waste:'toxic',tags:['scn-'],note:'与 Fe³⁺ 形成血红色配合物；废液单独收集。'},
+        {id:'nh3h2o',name:'浓氨水',formula:'NH₃·H₂O',conc:'约 25%',color:'clear',hazard:'腐蚀、刺激',ghs:['corrosive','irritant'],waste:'base',tags:['ammonia','base','ligand'],note:'强烈刺激性气味，易挥发，必须在通风处取用；与 Cu²⁺ 形成深蓝色 [Cu(NH₃)₄]²⁺，废液倒入碱性废液桶。'},
         {id:'feso4',name:'硫酸亚铁溶液',formula:'FeSO₄',conc:'0.1 mol·L⁻¹',color:'paleGreen',hazard:'',ghs:['irritant'],waste:'heavy',tags:['fe2+','sulfate'],note:'浅绿色，易被氧化，现配现用。'},
         {id:'kmno4',name:'酸性高锰酸钾溶液',formula:'KMnO₄',conc:'0.01 mol·L⁻¹（含稀硫酸）',color:'purple',hazard:'氧化性',ghs:['oxidizer','corrosive'],waste:'oxidizer',tags:['oxidizer','mn'],note:'紫红色强氧化剂，避免与还原性物质混放。'},
         {id:'naclo',name:'次氯酸钠溶液',formula:'NaClO',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'氧化性',ghs:['oxidizer','corrosive'],waste:'oxidizer',tags:['oxidizer','chlorine'],note:'84 消毒液有效成分；遇酸放出有毒氯气。'},

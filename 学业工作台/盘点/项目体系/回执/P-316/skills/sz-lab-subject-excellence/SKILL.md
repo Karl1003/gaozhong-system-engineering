@@ -119,3 +119,15 @@ ote，由目录侧裁定，不擅自改目录卡正文。
 - 现象浮签挂在物件下方并向下避让（`base = p.y + 96`），避免多个浮签盖住烧杯与电极；验证时看截图确认装置本体完整可见。
 - 改完跑 `node 学业工作台/应用/zones/lab/bench/bench-test.cjs`（期望 `MODELS 56 / 1077 items / 0 bad`、`RECIPES 32`、`SOLVE 32/32`、`CATALOG 20 映射 / 32 配方`），再跑 `round27-chem-smoke.mjs`（真实 Edge 15/15）；目录映射改动先跑 `catalog-links-apply.mjs` 幂等重写追加块。
 - 常见坑：`LabBenchWork.state()` 不含 `flags`；记录本条目字段是 `conclusion`（`{title, lines}`），不要在冒烟里取错字段名；`LabBenchWork.record()` 无返回值，需从 `LabBenchNotebook.list()` 回读。
+
+## 十二、配合物实验、沉淀渐溶与试管架透光（第二十八轮）
+
+- 试管沉淀溶解复用现有过渡约定：`test-tube.js` 在 `precip` 上叠加 `dissolveAt/dissolveDur`（`pp *= 1 - ease(prog(d,t,'dissolve',1.8))`）；配方里「先溶后析」用 `delete d.dissolveAt; delete d.dissolveDur; d.precip = 新色; K.grow(d,'precip',dur)` 重置 `precipAt` 重新生长，不要新建另一套字段。
+- 配合物类配方要区分「沉淀」与「溶液」：Fe(SCN)₃ 是血红色溶液、`precip` 保持 `null`；Cu(OH)₂ 才是蓝色沉淀。`phenomenon()` 自定义覆盖 `autoPhenomena`，避免已溶解的沉淀仍被通用扫描写出“生成沉淀”。
+- 步骤状态机按「先对照、再反应、再过量、再析晶」设计：错误试剂滴到对照管只 warn 不误改状态；浓氨水必须先有 Cu(OH)₂ 才能溶解、过量后才允许加乙醇；KSCN 只接受已加 FeCl₃ 的④号管。
+- **默认视角可见性是验收项，不是数据对就算完**：模型输出的颜色/沉淀字段正确、`result` 正确，不代表画面能看到。`testTube` 在四孔实体顶板试管架中，默认斜视角下第 3、4 支试管的液体会被顶板遮住（`t4` 红色像素数为 0）；把 `test-tube-rack.js` 改为镂空框架（前后横梁 + 孔间横档 + 蓝色孔圈 + 底部暗色孔位）后血红/黄色均可见。改完务必看实拍并可按颜色扫描像素（`round28-chem` 血红色像素从 0 → 88）。
+- 布局上把四支试管与 6 只试剂瓶整体保持在台面中部偏左，避免最右侧物件贴近侧栏被裁切；六个瓶位按 `CuSO₄ / NaOH / FeCl₃ / KSCN / 浓氨水（滴瓶）/ 乙醇` 从左到右排列，便于按步骤取用。
+- 第 28 轮改动文件清单：`models/test-tube.js`（溶解）、`models/test-tube-rack.js`（镂空）、`recipes/chem-complex.js`（新配方）、`full-lab-data.js`（`nh3h2o`）、`全真实验室.html`、`experiments-data.js`、`catalog-links-apply.mjs`、`bench-test.cjs`、`README.md`；新配方不改模型数量（仍 56），但试管架零件数 +5（items 1077→1082），配方 32→33，目录映射 20→21、卡内配方 22→23。
+- 目录底账脚本 `catalog-links-apply.mjs` 已改为从 `window.LAB_EXTERNAL=` 之后的第一个 `(function (C) {` 截断重写，能同时清掉历史上无 MARK 的旧映射块；每次改映射先跑脚本，再确认文件内 `P-316 bench3d links v1` 与 `(function (C) {` 各只有 1 处。
+- 验收命令：`bench-test.cjs`（期望 `MODELS 56 / 1082 items / 0 bad`、`ANIM 25/0`、`RECIPES 33`、`SOLVE 33/33`、`CATALOG 21 映射 / 23 卡内配方 / 33 配方`），`round28-chem-smoke.mjs`（真实 Edge 14/14），`fulllab-3d-test.cjs` 59/59、`check-fulllab-3d.cjs` 59/59、`check-lab-data-bridge.cjs` 33/33。
+- 常见坑：`KSCN` 滴到③号黄色对照管必须给 warn（不要照着“FeCl₃ 管都可能变红”放行）；记录本结论断言用 `p.conclusion.lines`，条目里没有顶层 `conclusion` 字符串；新增试剂后 `full-lab-data.js` 的 `reagents` 数量变化不影响现有测试，但需保持 `waste` 与 `tags` 完整。

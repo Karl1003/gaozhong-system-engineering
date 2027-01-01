@@ -23,6 +23,7 @@ const links = {
   'HX-LAB-11': { recipeIds: ['chem-bench-titration'], relation: 'variant', note: '目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式' },
   'HX-LAB-13': { recipeIds: ['chem-bench-plating'], relation: 'exact', note: '' },
   'HX-LAB-15': { recipeIds: ['chem-bench-electrolysis'], relation: 'exact', note: '' },
+  'HX-LAB-17': { recipeIds: ['chem-bench-complex'], relation: 'exact', note: '目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖' },
   'HX-LAB-18': { recipeIds: ['chem-hood-ester'], relation: 'partial', note: '3D 台面覆盖乙酸乙酯的制备；目录卡还含酯层水解性质，待补' },
   'HX-LAB-6': { recipeIds: ['chem-bench-electro'], relation: 'partial', note: '3D 台面为 Cu–Zn 原电池；目录卡还含石墨电极与电极组合对比' },
   'HX-LAB-10': { recipeIds: ['chem-bench-equilibrium'], relation: 'partial', note: '3D 台面为 Fe³⁺–SCN⁻ 浓度影响；目录卡还含 K₂Cr₂O₇、CuCl₂ 温度、NO₂/N₂O₄ 温度三组' },
@@ -55,10 +56,12 @@ const extensions = [
   { recipeId: 'bio-wash-autoclave', title: '高压蒸汽灭菌（培养物处理）', kind: 'support', relatedCatalogIds: ['SW-32', 'SW-33', 'SW-36'], note: '高压蒸汽灭菌支撑操作，无独立目录卡' }
 ];
 
-const block = `\n${MARK}\n(function (C) {\n  if (!C || !Array.isArray(C.labs)) return;\n  var links = ${JSON.stringify(links)};\n  C.updated = '2026-12-31';\n  C.channels = ${JSON.stringify(channels)};\n  C.bench3d = {\n    schema: 'workbench/lab-bench3d/v1',\n    updated: '2026-12-31',\n    owner: 'P-316',\n    note: '同一张目录卡对应演示（2D/2.5D）与全真（3D）两种呈现；演示侧读 visual，全真侧读 bench3d。只读引用，双向修改只走本账。',\n    relations: ${JSON.stringify(relations)},\n    mappedCards: 0,\n    mappedRecipes: 0,\n    extensions: ${JSON.stringify(extensions)}\n  };\n  var seen = {};\n  C.labs.forEach(function (x) {\n    if (links[x.id]) {\n      x.bench3d = links[x.id];\n      C.bench3d.mappedCards += 1;\n      (links[x.id].recipeIds || []).forEach(function (id) { seen[id] = true; });\n    }\n  });\n  C.bench3d.mappedRecipes = Object.keys(seen).length;\n})(window.LAB_CATALOG);\n`;
+const block = `\n${MARK}\n(function (C) {\n  if (!C || !Array.isArray(C.labs)) return;\n  var links = ${JSON.stringify(links)};\n  C.updated = '2027-01-01';\n  C.channels = ${JSON.stringify(channels)};\n  C.bench3d = {\n    schema: 'workbench/lab-bench3d/v1',\n    updated: '2027-01-01',\n    owner: 'P-316',\n    note: '同一张目录卡对应演示（2D/2.5D）与全真（3D）两种呈现；演示侧读 visual，全真侧读 bench3d。只读引用，双向修改只走本账。',\n    relations: ${JSON.stringify(relations)},\n    mappedCards: 0,\n    mappedRecipes: 0,\n    extensions: ${JSON.stringify(extensions)}\n  };\n  var seen = {};\n  C.labs.forEach(function (x) {\n    if (links[x.id]) {\n      x.bench3d = links[x.id];\n      C.bench3d.mappedCards += 1;\n      (links[x.id].recipeIds || []).forEach(function (id) { seen[id] = true; });\n    }\n  });\n  C.bench3d.mappedRecipes = Object.keys(seen).length;\n})(window.LAB_CATALOG);\n`;
 
 let text = fs.readFileSync(file, 'utf8');
-const at = text.indexOf(MARK);
+const extAt = text.indexOf('window.LAB_EXTERNAL=');
+let at = extAt >= 0 ? text.indexOf('(function (C) {', extAt) : -1;
+if (at < 0) at = text.indexOf(MARK);
 if (at >= 0) text = text.slice(0, at).replace(/\s*$/, '\n');
 text = text.replace(/\s*$/, '\n') + block;
 fs.writeFileSync(file, text, 'utf8');

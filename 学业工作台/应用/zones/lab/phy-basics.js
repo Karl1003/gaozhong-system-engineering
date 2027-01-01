@@ -262,8 +262,15 @@
       phy.t=0; phy.x=0; phy.v=0; phy.running=false; phy.finished=false; phy.nextRecord=0; phy.rows=[]; phy.last=0;
       updatePhyUI(); drawPhy();
     }
+    function phyResetAll(){
+      phy.theta=25; phy.mu=0.15; phy.mass=1;
+      if($('#angle')) $('#angle').value='25';
+      if($('#mu')) $('#mu').value='0.15';
+      if($('#mass')) $('#mass').value='1';
+      phyReset();
+    }
     $('#phyStart').addEventListener('click',phyToggle);
-    $('#phyReset').addEventListener('click',phyReset);
+    $('#phyReset').addEventListener('click',phyResetAll);
     $('#phyCsv').addEventListener('click',function(){
       if(!phy.rows.length){ $('#phyFit').textContent='暂无数据：先点击“开始”记录至少一个点。'; return; }
       var lines=['t/s,v/(m·s^-1),x/m'];

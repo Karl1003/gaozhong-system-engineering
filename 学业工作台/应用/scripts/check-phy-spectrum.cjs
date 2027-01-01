@@ -204,4 +204,21 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   return sup.id + ' + ' + supD.id + ' + ' + supV.id + ' / ' + sup.suite + ' / 物理 47 单位 19 配方 / 流程文件 ' + linesP + ' 行';
 });
 
+test('减少动效门控：reduce 停 rAF 改 250 ms 定时器（视图 v1.1.0）', () => {
+  const view = fs.readFileSync(path.join(LAB, 'phy-spectrum-view.js'), 'utf8');
+  assert(view.includes("var VERSION='1.1.0'"));
+  assert(view.includes("window.matchMedia('(prefers-reduced-motion: reduce)')"));
+  assert(view.includes('function reducedMotion()') && view.includes('function clearTimer()'));
+  assert(view.includes('state.timer=setInterval(function()') && view.includes('clearInterval(state.timer)'));
+  const loop = view.slice(view.indexOf('function ensureLoop()'), view.indexOf('function stopLoop()'));
+  assert(loop.includes('if(reducedMotion())') && loop.includes('cancelAnimationFrame(state.raf)'));
+  assert(loop.indexOf('if(state.raf) return;') > loop.indexOf('if(reducedMotion())'), '正常路径仍须走 rAF');
+  assert(loop.includes('advance(0.25)') && loop.includes('},250)'), 'reduce 分支应每 250 ms 推进一步');
+  const stop = view.slice(view.indexOf('function stopLoop()'), view.indexOf('function setMode('));
+  assert(stop.includes('clearTimer()'), 'stopLoop 应清定时器');
+  const tick = view.slice(view.indexOf('function tick(ts)'), view.indexOf('function reducedMotion()'));
+  assert(tick.includes('advance(dt)') && tick.includes('state.raf=requestAnimationFrame(tick)'));
+  return '1.1.0 · ensureLoop 先判 reducedMotion → 停 rAF + 250 ms setInterval · stopLoop/暂停清定时器 · 正常仍 rAF';
+});
+
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

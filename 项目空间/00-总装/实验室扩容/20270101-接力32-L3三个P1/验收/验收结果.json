@@ -1,0 +1,76 @@
+{
+  "stage": "接力 32 · L3 巡检 B1 三个 P1 修复（PhySpectrum 动效降级 / 模型页 Ctrl+R / 斜面与平抛复位语义）",
+  "date": "2027-01-01",
+  "version": "PhySpectrumView 1.1.0",
+  "issues": {
+    "L3-004": "prefers-reduced-motion: reduce 下 PhySpectrum 视图改 250 ms setInterval 定时推进，不再 rAF，停下后清定时器",
+    "L3-025": "模型页 keydown 顶部判 ctrlKey/metaKey/altKey 直接返回，Ctrl+R 不再被拦截；单按 r 仍 resetView()",
+    "L3-018": "斜面 #phyReset 与平抛 #projReset 改为复位到默认参数（25° / 0.15 / 1.0；v₀ 4 / h 5），动态复位保留当前参数"
+  },
+  "files": {
+    "zones/lab/phy-spectrum-view.js": { "version": "1.1.0", "lines": 348, "note": "advance(dt)/reducedMotion()/clearTimer()/ensureLoop 降级分支" },
+    "zones/lab/lab-app.js": { "lines": 2248, "note": "仅第 2039 行加修饰键守卫，不加行数" },
+    "zones/lab/phy-basics.js": { "lines": 552, "note": "新增 phyResetAll()，#phyReset → phyResetAll" },
+    "zones/lab/phy-projectile.js": { "lines": 341, "note": "新增 resetAll()，#projReset → resetAll" },
+    "scripts/check-phy-spectrum.cjs": { "cases": 12, "note": "新增减少动效门控测试 1 项" },
+    "scripts/check-phy-core.cjs": { "cases": 5, "note": "新增套件：修饰键守卫 / 斜面复位 / 平抛复位 / 默认控件值 / 契约登记与零注释" }
+  },
+  "checks": {
+    "check-phy-spectrum": { "pass": true, "cases": 12 },
+    "check-phy-core": { "pass": true, "cases": 5 },
+    "check-lab-contract": { "pass": true, "modules": 106, "support": 82, "pages": 19, "runtime": 217, "legacy": 5 },
+    "check-js-all-staged-tree": { "total": 43, "failed": 0 },
+    "check-lab-data-bridge": { "pass": true, "cases": 33 },
+    "relay-dispatch": { "pass": true, "projects": 50, "elements": 253, "slots": 47, "errors": 0 }
+  },
+  "smoke": {
+    "script": "smoke-p1-fixes.mjs",
+    "worktree": { "result": "result/p1-fixes-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "cleanTree": { "baseCommit": "9d80dfd2", "result": "result-clean/result/p1-fixes-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "screenshots": ["p1-spectrum-reduce.png", "p1-model-view.png", "p1-incline-reset.png", "p1-projectile-reset.png"]
+  },
+  "keyValues": {
+    "spectrumReduce": {
+      "viewVersion": "1.1.0",
+      "reduce": true,
+      "idleRafDelta": 0,
+      "rafDeltaLoading": 0,
+      "rafDeltaRunning": 0,
+      "cssAnimations": 0,
+      "timer": "setInterval 250 ms（state.timer 非 0、state.raf=0）",
+      "logf": "14.7365 → 15.99（900 ms 推进 1.25 decade）",
+      "pauseClearsTimer": true
+    },
+    "spectrumNormal": {
+      "reduce": false,
+      "rafDelta350ms": 22,
+      "logfDelta": 0.43,
+      "timer": 0
+    },
+    "modelCtrlR": {
+      "plusZoom": "1 → 1.08",
+      "ctrlR": { "prevented": false, "zoom": "1.08" },
+      "metaR": { "prevented": false, "zoom": "1.08" },
+      "altR": { "prevented": false, "zoom": "1.08" },
+      "plainR": { "prevented": true, "zoom": "1" }
+    },
+    "inclineReset": {
+      "before": { "angle": "50", "mu": "0.4", "mass": "3", "lblA": "50°" },
+      "after": { "angle": "25", "mu": "0.15", "mass": "1", "lblA": "25°", "lblM": "1.0", "state": "待开始" },
+      "dynamicResetKeeps": "angle 40 → 跑至终点 → 再点「重新开始」→ 待开始且 angle 仍 40"
+    },
+    "projectileReset": {
+      "before": { "v0": "8", "h": "10", "cardV0": "8.0 m·s⁻¹" },
+      "after": { "v0": "4", "h": "5", "cardV0": "4.0 m·s⁻¹", "cardH": "5.0 m", "lblV0": "4.0 m·s⁻¹", "lblH": "5.0 m", "state": "待释放" },
+      "launchKeeps": "v₀ 6 / h 3 释放完成后仍为 6 / 3"
+    }
+  },
+  "cleanBlobs": {
+    "contracts/lab-modules.json": "6e56e549a46dc36e5ccf7b6f7877d4edb1efefff",
+    "zones/lab/lab-app.js": "a7f30a7531c25450d9d9e80685e5442bb2af3914",
+    "zones/lab/phy-basics.js": "d8e929aa58f659a155358a957f6ef7ca6f4c4ffa"
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

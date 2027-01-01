@@ -2036,7 +2036,7 @@
     });
     mCanvas.addEventListener('dblclick',function(){ resetView(); });
     document.addEventListener('keydown',function(e){
-      var tg=e.target&&e.target.tagName?e.target.tagName:'';
+      var tg=e.target&&e.target.tagName?e.target.tagName:''; if(e.ctrlKey||e.metaKey||e.altKey) return;
       if(/INPUT|TEXTAREA|SELECT/.test(tg)) return;
       if(/BUTTON|A/.test(tg) && !(e.key>='1' && e.key<='5')) return;
       if($('#view-model').style.display==='none' || $('#modelView').style.display==='none') return;

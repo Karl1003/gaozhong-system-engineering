@@ -1,0 +1,270 @@
+{
+  "suites": {
+    "spectrumReduce": {
+      "initial": {
+        "ver": "1.1.0",
+        "reduce": true,
+        "rafCount": 0,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "▶ 自动扫频",
+        "st": {
+          "visible": true,
+          "playing": false,
+          "raf": 0,
+          "timer": 0,
+          "logf": 14.7365,
+          "wl": 550,
+          "clock": 0
+        }
+      },
+      "idleRafDelta": 0,
+      "playStart": {
+        "ver": "1.1.0",
+        "reduce": true,
+        "rafCount": 0,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "⏸ 暂停扫频",
+        "st": {
+          "visible": true,
+          "playing": true,
+          "raf": 0,
+          "timer": 19,
+          "logf": 14.7365,
+          "wl": 550,
+          "clock": 0
+        }
+      },
+      "playEnd": {
+        "ver": "1.1.0",
+        "reduce": true,
+        "rafCount": 0,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "⏸ 暂停扫频",
+        "st": {
+          "visible": true,
+          "playing": true,
+          "raf": 0,
+          "timer": 19,
+          "logf": 15.99,
+          "wl": 550,
+          "clock": 1.25
+        }
+      },
+      "pause": {
+        "ver": "1.1.0",
+        "reduce": true,
+        "rafCount": 0,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "▶ 自动扫频",
+        "st": {
+          "visible": true,
+          "playing": false,
+          "raf": 0,
+          "timer": 0,
+          "logf": 15.99,
+          "wl": 550,
+          "clock": 1.25
+        }
+      },
+      "pauseAfter650": {
+        "ver": "1.1.0",
+        "reduce": true,
+        "rafCount": 0,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "▶ 自动扫频",
+        "st": {
+          "visible": true,
+          "playing": false,
+          "raf": 0,
+          "timer": 0,
+          "logf": 15.99,
+          "wl": 550,
+          "clock": 1.25
+        }
+      },
+      "rafDeltaLoading": 0,
+      "rafDeltaRunning": 0,
+      "logfDelta": 1.25
+    },
+    "spectrumNormal": {
+      "initial": {
+        "ver": "1.1.0",
+        "reduce": false,
+        "rafCount": 0,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "▶ 自动扫频",
+        "st": {
+          "visible": true,
+          "playing": false,
+          "raf": 101,
+          "timer": 0,
+          "logf": 14.7365,
+          "wl": 550,
+          "clock": 1.829969999999998
+        }
+      },
+      "idleDelta": 22,
+      "play": {
+        "ver": "1.1.0",
+        "reduce": false,
+        "rafCount": 44,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "⏸ 暂停扫频",
+        "st": {
+          "visible": true,
+          "playing": true,
+          "raf": 145,
+          "timer": 0,
+          "logf": 15.17,
+          "wl": 550,
+          "clock": 2.5632699999999975
+        }
+      },
+      "pause": {
+        "ver": "1.1.0",
+        "reduce": false,
+        "rafCount": 53,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "▶ 自动扫频",
+        "st": {
+          "visible": true,
+          "playing": false,
+          "raf": 154,
+          "timer": 0,
+          "logf": 15.17,
+          "wl": 550,
+          "clock": 2.713269999999997
+        }
+      },
+      "pauseAfter450": {
+        "ver": "1.1.0",
+        "reduce": false,
+        "rafCount": 81,
+        "anims": 0,
+        "vis": true,
+        "runTxt": "▶ 自动扫频",
+        "st": {
+          "visible": true,
+          "playing": false,
+          "raf": 182,
+          "timer": 0,
+          "logf": 15.17,
+          "wl": 550,
+          "clock": 3.1798699999999953
+        }
+      },
+      "rafDelta": 22,
+      "logfDelta": 0.43
+    },
+    "modelCtrlR": {
+      "viewOn": true,
+      "modelView": "block",
+      "zoom0": "1",
+      "steps": {
+        "plus": {
+          "prevented": true,
+          "zoom": "1.08"
+        },
+        "ctrlR": {
+          "prevented": false,
+          "zoom": "1.08"
+        },
+        "metaR": {
+          "prevented": false,
+          "zoom": "1.08"
+        },
+        "altR": {
+          "prevented": false,
+          "zoom": "1.08"
+        },
+        "plainR": {
+          "prevented": true,
+          "zoom": "1"
+        }
+      },
+      "zoomEnd": "1"
+    },
+    "inclineReset": {
+      "viewOn": true,
+      "before": {
+        "angle": "50",
+        "mu": "0.4",
+        "mass": "3",
+        "lblA": "50°",
+        "lblM": "3.0",
+        "formula": "a = g(sinθ − μcosθ) = 10(sin 50° − 2/5 cos 50°) m·s⁻²",
+        "state": "待开始",
+        "a": "10(sin 50° − 2/5 cos 50°)"
+      },
+      "after": {
+        "angle": "25",
+        "mu": "0.15",
+        "mass": "1",
+        "lblA": "25°",
+        "lblM": "1.0",
+        "formula": "a = g(sinθ − μcosθ) = 10(sin 25° − 3/20 cos 25°) m·s⁻²",
+        "state": "待开始",
+        "a": "10(sin 25° − 3/20 cos 25°)"
+      }
+    },
+    "inclineDynamicReset": {
+      "start": {
+        "angle": "40",
+        "state": "运动中"
+      },
+      "end": {
+        "endState": "已到终点",
+        "btnText": "重新开始",
+        "afterState": "待开始",
+        "angle": "40",
+        "lblA": "40°"
+      }
+    },
+    "projectileReset": {
+      "before": {
+        "v0": "8",
+        "h": "10",
+        "cardV0": "8.0 m·s⁻¹",
+        "cardH": "10.0 m",
+        "lblV0": "8.0 m·s⁻¹",
+        "lblH": "10.0 m",
+        "state": "待释放"
+      },
+      "after": {
+        "v0": "4",
+        "h": "5",
+        "cardV0": "4.0 m·s⁻¹",
+        "cardH": "5.0 m",
+        "lblV0": "4.0 m·s⁻¹",
+        "lblH": "5.0 m",
+        "state": "待释放"
+      }
+    },
+    "projectileLaunch": {
+      "start": {
+        "v0": "6.0 m·s⁻¹",
+        "h": "3.0 m",
+        "state": "运动中…"
+      },
+      "end": {
+        "state": "已完成",
+        "v0": "6",
+        "h": "3"
+      }
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

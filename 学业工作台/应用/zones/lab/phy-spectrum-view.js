@@ -2,11 +2,11 @@
 'use strict';
 var M=window.PhySpectrumModel,D=window.PhySpectrumDraw;
 if(!M||!D||typeof document==='undefined') return;
-var VERSION='1.0.0';
+var VERSION='1.1.0';
 var DEFAULT={mode:M.DEFAULT.mode,logf:M.DEFAULT.logf,wl:M.DEFAULT.wl};
 var DEFAULT_MSG='待保存：点「记录一组数据」后再导出或保存到记录本。';
 var BAND_NAMES={radio:'无线电波',ir:'红外线',visible:'可见光',uv:'紫外线',xray:'X 射线',gamma:'γ 射线'};
-var state={mode:DEFAULT.mode,logf:DEFAULT.logf,wl:DEFAULT.wl,playing:false,dragging:false,started:false,clock:0,sweepDir:1,trials:[],saveMsg:DEFAULT_MSG,visible:false,raf:0,lastTs:0,W:0,H:0,dpr:1,layout:null,result:null};
+var state={mode:DEFAULT.mode,logf:DEFAULT.logf,wl:DEFAULT.wl,playing:false,dragging:false,started:false,clock:0,sweepDir:1,trials:[],saveMsg:DEFAULT_MSG,visible:false,raf:0,timer:0,lastTs:0,W:0,H:0,dpr:1,layout:null,result:null};
 var root=null,wrap=null,canvas=null,ctx=null,bound=false,els={};
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -89,10 +89,7 @@ function drawCanvas(){
   ctx.setTransform(state.dpr,0,0,state.dpr,0,0);
   D.draw(ctx,state.W,state.H,{layout:state.layout,res:r,state:{bands:M.BANDS,fText:M.sci(r.f,2)+' Hz',lambdaText:M.lenText(r.lambda),energyText:M.sci(r.energyEV,2)+' eV',quarterText:M.lenText(r.quarter)},clock:state.clock,playing:state.playing,dragging:state.dragging});
 }
-function tick(ts){
-  if(!state.visible){ state.raf=0; return; }
-  var dt=state.lastTs?Math.min(0.08,Math.max(0,(ts-state.lastTs)/1000)):0;
-  state.lastTs=ts;
+function advance(dt){
   state.clock+=dt;
   if(state.playing&&!state.dragging){
     if(state.mode==='visible'){
@@ -107,15 +104,35 @@ function tick(ts){
     syncUI();
   }
   drawCanvas();
+}
+function tick(ts){
+  if(!state.visible){ state.raf=0; return; }
+  var dt=state.lastTs?Math.min(0.08,Math.max(0,(ts-state.lastTs)/1000)):0;
+  state.lastTs=ts;
+  advance(dt);
   state.raf=requestAnimationFrame(tick);
 }
+function reducedMotion(){ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function clearTimer(){ if(state.timer){ clearInterval(state.timer); state.timer=0; } }
 function ensureLoop(){
-  if(!state.visible||state.raf) return;
+  if(!state.visible) return;
+  if(reducedMotion()){
+    if(state.raf){ cancelAnimationFrame(state.raf); state.raf=0; state.lastTs=0; }
+    if(state.playing&&!state.timer){
+      state.timer=setInterval(function(){
+        if(!state.visible||!state.playing){ clearTimer(); return; }
+        advance(0.25);
+      },250);
+    }
+    return;
+  }
+  if(state.raf) return;
   state.lastTs=0;
   state.raf=requestAnimationFrame(tick);
 }
 function stopLoop(){
   if(state.raf){ cancelAnimationFrame(state.raf); state.raf=0; }
+  clearTimer();
   state.lastTs=0;
 }
 function isVisible(){
@@ -135,6 +152,7 @@ function setMode(mode){
 function toggleRun(){
   if(state.playing){
     state.playing=false;
+    clearTimer();
     state.saveMsg='已暂停自动扫频：拖动波谱条或滑杆精确定位后记录。';
     syncUI(); drawCanvas();
     return;

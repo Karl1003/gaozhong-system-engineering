@@ -281,10 +281,16 @@
     x=Math.min(x, L.maxX*1.08); y=Math.min(y, L.maxY*1.08);
     return {x:x,y:y};
   }
+  function resetAll(){
+    st.v0=4; st.h=5;
+    if($('#projV0Input')) $('#projV0Input').value='4';
+    if($('#projHInput')) $('#projHInput').value='5';
+    reset();
+  }
   $('#projV0Input').addEventListener('input',function(){st.v0=parseFloat(this.value);reset()});
   $('#projHInput').addEventListener('input',function(){st.h=parseFloat(this.value);reset()});
   $('#projLaunch').addEventListener('click',launch);
-  $('#projReset').addEventListener('click',function(){reset()});
+  $('#projReset').addEventListener('click',resetAll);
   if($('#projMeasureBtn')) $('#projMeasureBtn').addEventListener('click',function(){
     st.measure=!st.measure; if(!st.measure){ st.measurePos=null; st.measureLocked=false; }
     syncButtons(); draw();

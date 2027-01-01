@@ -1,0 +1,52 @@
+{
+  "schema": "p209/exam-build-report/v1",
+  "builtAt": "2027-01-01",
+  "result": "PASS",
+  "input": {
+    "sourceMd": {
+      "path": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-006_2026年高考湖北卷生物高考真题试卷含详解.md",
+      "bytes": 38204,
+      "sha256": "8e181339ed6d525c31c4c0b44e661b3fe4a7ec8565841c2625609920e4964e3c"
+    },
+    "assets": {
+      "files": 8,
+      "bytes": 2064315,
+      "manifestSha256": "53c90a8802c2bd003b581e505149128bccb9e7e85b2a03746f6532090414f62e"
+    }
+  },
+  "output": {
+    "data": {
+      "path": "data/exam-model-v1.json",
+      "bytes": 77689,
+      "sha256": "ffcf23918da0de20cac264d63a86ca9fd801a0572117b162c1097c72b0e78656"
+    },
+    "html": {
+      "path": "index.html",
+      "bytes": 177715,
+      "sha256": "44b5792cac46d0b489ef1899ff89a78f6233f7458be53ce3a6db96bfc97118f2"
+    },
+    "assets": {
+      "files": 8,
+      "bytes": 2064315
+    }
+  },
+  "counts": {
+    "questions": 22,
+    "singleChoice": 18,
+    "freeResponse": 4,
+    "subQuestions": 18,
+    "images": 8,
+    "tables": 3,
+    "totalScore": 100,
+    "durationMinutes": 75,
+    "answerKey": "A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"
+  },
+  "assumptions": {
+    "subjectiveEachScore": 16,
+    "note": "非选择题 64 分源文未逐题标分；页面按 4 题各 16 分整题自评显示，不代表官方评分细则。"
+  },
+  "features": {
+    "examLoop": true,
+    "reviewRetest": true
+  }
+}

@@ -1,0 +1,2164 @@
+{
+  "schema": "p209/exam-model/v1",
+  "version": "v41-bio2026-exam-v1",
+  "builtAt": "2027-01-01",
+  "exam": {
+    "id": "HB-006-2026-bio",
+    "title": "2026 湖北生物 HB-006 · 限时模考 + 回炉复测",
+    "storageKey": "p209-v41-bio2026-exam-v1",
+    "durationMinutes": 75,
+    "durationMs": 4500000,
+    "totalScore": 100,
+    "objectiveScore": 36,
+    "subjectiveScore": 64,
+    "objectiveCount": 18,
+    "subjectiveCount": 4,
+    "subjectiveEachScore": 16,
+    "scoreNote": "非选择题 4 题共 64 分，源文未逐题标分；本页按各 16 分均分用于整题自评显示，仅隔离演练，不代表官方评分细则。",
+    "review": {
+      "rule": "R2_RELEARN",
+      "label": "本地回炉复测",
+      "dueOffsetHours": 24,
+      "storage": "localStorage-only",
+      "scope": "single-choice-only",
+      "note": "错题/未答单选可重做原题并记录每次选择与通过状态；非选择题只自评不进复测；只记本地，不写 P-204，不等于官方掌握。"
+    },
+    "answerKey": "A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"
+  },
+  "paper": {
+    "id": "HB-006",
+    "subject": "生物",
+    "year": 2026,
+    "region": "湖北",
+    "sourceTitle": "2026年高考湖北卷生物真题试卷含详解",
+    "questionCount": 22,
+    "choiceCount": 18,
+    "freeCount": 4,
+    "totalScore": 100,
+    "scoreBreakdown": "选择题 18 题 × 2 分 = 36 分；非选择题 4 题共 64 分（源未逐题标分，页面按各 16 分均分显示）",
+    "durationMinutes": 75,
+    "durationNote": "源文：75 分钟"
+  },
+  "sections": [
+    {
+      "id": "choice",
+      "title": "一,选择题：本题共18小题,每小题2分,共36分。在每小题给出的四个选项中,只有一项是符合题目要求。",
+      "questionIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "id": "free",
+      "title": "二,非选择题：本题共4小题,共64分。",
+      "questionIds": [
+        19,
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "source": {
+    "mdPath": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-006_2026年高考湖北卷生物高考真题试卷含详解.md",
+    "mdBytes": 38204,
+    "mdSha256": "8e181339ed6d525c31c4c0b44e661b3fe4a7ec8565841c2625609920e4964e3c",
+    "assetFiles": 8,
+    "assetBytes": 2064315,
+    "assetManifestSha256": "53c90a8802c2bd003b581e505149128bccb9e7e85b2a03746f6532090414f62e",
+    "pipeline": "docx-python-docx+omml",
+    "docRole": "详解合卷"
+  },
+  "questions": [
+    {
+      "question": 1,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "A",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "“十五五”规划提出要加快形成绿色生产生活方式,加强资源节约集约利用,开展绿色低碳全民行动。以下做法与上述要求不相符的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "露天焚烧生活垃圾"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "利用人畜粪便发酵生产沼气"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "采用生物防治技术控制害虫危害"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "倡导“陆基种桑,桑叶饲蚕,蚕沙喂鱼,塘泥培桑”的农业生产模式"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,露天焚烧生活垃圾会产生大量有毒有害气体和烟尘,既加重大气污染,又会增加碳排放,完全不符合绿色低碳,资源节约的要求,A符合题意."
+        },
+        {
+          "type": "text",
+          "text": "B,利用人畜粪便发酵生产沼气,实现了废弃物的资源化利用,既减少了废弃物污染,又可减少化石能源的消耗,符合题干要求,B不符合题意."
+        },
+        {
+          "type": "text",
+          "text": "C,采用生物防治技术控制害虫危害,可减少化学农药的使用,降低农药对环境的污染,符合绿色生产的要求,C不符合题意."
+        },
+        {
+          "type": "text",
+          "text": "D,“陆基种桑,桑叶饲蚕,蚕沙喂鱼,塘泥培桑”属于桑基鱼塘的生态农业模式,实现了物质的循环利用和能量的多级利用,减少了化肥的使用,提高了资源利用率,符合题干要求,D不符合题意。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 2,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "C",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "信息传递对细胞的生命活动至关重要。下列选项中与“神经递质与突触后膜上的受体特异性结合”最相似的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "细胞中酶与底物结合"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "血液中抗原与抗体结合"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "胰岛素与靶细胞膜上的受体结合"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "细胞质中mRNA与核糖体结合"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,题干中“神经递质与突触后膜上的受体特异性结合”的本质是细胞间信息交流：信号分子与靶细胞膜上的特异性受体结合,完成细胞间的信息传递,细胞中酶与底物结合的作用是催化化学反应,不涉及细胞间信息传递,也没有细胞膜上的受体参与,A错误."
+        },
+        {
+          "type": "text",
+          "text": "B,血液中抗原与抗体结合属于免疫反应,二者并非“信号分子+细胞膜受体”的组合,不涉及细胞间信息交流,B错误."
+        },
+        {
+          "type": "text",
+          "text": "C,胰岛素是细胞间传递信息的信号分子,通过与靶细胞膜上的特异性受体结合实现信息传递,和题干实例的本质完全一致,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,细胞质中mRNA与核糖体结合是翻译的过程,属于细胞内的生理活动,不涉及细胞间信息传递和细胞膜受体,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 3,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "A",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "类器官是体外培养的由干细胞分化形成的微型器官样结构。我国科学家培育出胰岛类器官,肾类器官等,能模拟真实器官部分结构与功能。下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "体外培养基质中的钾离子浓度高于胞内钾离子浓度"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "多种类器官的成功培育,为体外研究器官间相互作用奠定了基础"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "若要使胰岛类器官分泌更多胰岛素,可诱导更多干细胞向胰岛B细胞定向分化"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "若要初步判断肾类器官的培育是否成功,可检测其对水,无机盐平衡的调节能力"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,动物细胞内钾离子浓度远高于细胞外,体外培养基质属于细胞生活的外界环境,钾离子浓度应低于胞内钾离子浓度,A错误."
+        },
+        {
+          "type": "text",
+          "text": "B,多种类器官能分别模拟对应真实器官的部分结构与功能,因此其成功培育可为体外研究不同器官间的相互作用提供实验材料,奠定研究基础,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,胰岛素是由胰岛B细胞合成分泌的,因此诱导更多干细胞向胰岛B细胞定向分化,可使胰岛类器官分泌更多胰岛素,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,肾脏的核心功能之一是调节水,无机盐平衡,因此检测该调节能力可初步判断肾类器官培育是否成功,D正确。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 4,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "A",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "生物固定技术是实现碳中和的重要途径之一。科研人员利用衣藻,蓝细菌等光合微生物固定CO2,并将其转化为乙醇,生物柴油等清洁燃料。下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "上述微生物的光能转化效率与暗反应无关"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "优化浓度,温度等条件,可提高衣藻固碳效率"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "蓝细菌能促进生态系统的碳循环过程,维持生态系统稳定"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "蓝细菌和衣藻生长快,环境适应性强,是生物柴油规模化生产的基础"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,光合作用的光反应和暗反应相互关联,若暗反应速率下降,光反应产生的ATP和NADPH会发生积累,进而抑制光反应的进行,降低光能转化效率,因此光能转化效率与暗反应有关,A错误."
+        },
+        {
+          "type": "text",
+          "text": "B,CO₂是光合作用暗反应的原料,温度会影响光合作用相关酶的活性,优化CO₂浓度,温度等条件可提高衣藻的光合速率,进而提高固碳效率,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,蓝细菌属于自养型生产者,可通过光合作用将无机环境中的CO₂固定为生物群落中的有机物,能够促进生态系统的碳循环过程,维持生态系统稳定,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,蓝细菌和衣藻具有生长快,环境适应性强的特点,可实现大规模培养来固定CO₂并生产相关产物,是生物柴油规模化生产的基础,D正确。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 5,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "D",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "特殊条件下,线粒体DNA可释放到细胞质基质中发挥信号分子作用,促进带负电的cGAMP合成,进而诱导细胞抗病毒蛋白基因表达。该表达产物分泌到胞外后,与邻近细胞的膜受体结合,启动这些细胞合成抑制病毒复制的蛋白。下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "外源cGAMP不能通过自由扩散进入细胞"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "推测导入细胞内的外源DNA可能具有信号分子的功能"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "上述细胞合成抑制病毒复制的蛋白涉及细胞之间的信息交流"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "释放线粒体DNA的细胞内抗病毒蛋白基因的表达水平恒定不变"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,cGAMP带负电,细胞膜的基本支架是磷脂双分子层,只有脂溶性物质,不带电的小分子可以通过自由扩散跨膜,带电荷的物质无法自由扩散通过细胞膜,因此外源cGAMP不能通过自由扩散进入细胞,A正确."
+        },
+        {
+          "type": "text",
+          "text": "B,题干显示线粒体DNA释放到细胞质基质后可作为信号分子发挥作用,由此可推测导入细胞内的外源DNA进入细胞质基质后,也可能具有信号分子的功能,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,首先受诱导的细胞分泌表达产物,该产物与邻近细胞的膜受体结合,启动邻近细胞合成抑制病毒复制的蛋白,该过程属于细胞间通过化学信号进行的信息交流,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,释放线粒体DNA的细胞内,线粒体DNA作为信号分子会促进cGAMP合成,进而诱导抗病毒蛋白基因表达,因此该基因的表达水平会升高,并非恒定不变,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 6,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "B",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "干细胞衍生的单核细胞只有进入组织器官后才能分化为巨噬细胞,后者通过胞吞作用消灭胞外病原体。下列叙述正确的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "细胞凋亡参与了巨噬细胞消化胞外病原体的过程"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "内环境中相关因子参与了单核细胞的分化"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "巨噬细胞全能性强于干细胞"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "巨噬细胞可以产生抗体"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,巨噬细胞通过胞吞吞噬病原体后,依赖溶酶体中的水解酶消化病原体,该过程不涉及细胞凋亡（细胞的程序性死亡）,A错误."
+        },
+        {
+          "type": "text",
+          "text": "B,单核细胞进入组织器官后才能分化为巨噬细胞,组织器官中的组织液属于内环境,其内的信号分子,细胞因子等相关因子可调控单核细胞的分化过程,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,细胞分化程度越低,全能性越高,干细胞的分化程度远低于巨噬细胞,因此干细胞全能性强于巨噬细胞,C错误."
+        },
+        {
+          "type": "text",
+          "text": "D,只有浆细胞可以合成并分泌抗体,巨噬细胞不具备产生抗体的功能,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 7,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "D",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "为探究某种酶的活性,某同学在最适温度25℃条件下,测得不同底物浓度下对应的反应速率,结果如下表。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "试管编号",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            [
+              "底物浓度（mol·L-1）",
+              "6.3×10-6",
+              "7.5×10-5",
+              "1.0×10-4",
+              "1.0×10-3",
+              "1.0×10-2"
+            ],
+            [
+              "反应速率（nmol·L-1·min-1）",
+              "15",
+              "56",
+              "60",
+              "75",
+              "75"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "若将1号试管的原酶液稀释10倍,其反应速率会下降"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "若3号试管反应温度改为37℃,其反应速率会下降"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "若4号试管多加1倍酶量,其反应速率会升高"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "实验说明底物浓度过高不利于该酶促反应进行"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,1号试管底物浓度较低,酶液稀释后酶浓度降低,单位时间内可结合的底物分子数减少,反应速率会下降,A正确."
+        },
+        {
+          "type": "text",
+          "text": "B,实验是在最适温度下进行的,将温度改为37℃,偏离最适温度后酶活性降低,反应速率会下降,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,4号试管反应速率已达到最大值,说明此时底物充足,限制反应速率的因素是酶浓度,增加酶量后反应速率会升高,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,底物浓度从1.0×10-3mol·L-1升高到1.0×10-2mol·L-1时,反应速率保持不变,并未下降,不能说明底物浓度过高不利于该酶促反应进行,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 8,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "B",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "番茄果实成熟受多种激素和转录因子调控。研究发现,转录因子MYB73可与组蛋白去乙酰化酶HDAC3结合,抑制乙烯合成酶基因ACO1的表达。生长素响应因子ARF2A能结合MYB73基因启动子并抑制其转录。若敲除ARF2A基因,下列叙述正确的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "MYB73表达下降,ACO1表达上升,果实成熟提前"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "MYB73表达上升,ACO1表达下降,果实成熟延迟"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "MYB73表达上升,ACO1表达上升,果实成熟提前"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "MYB73表达下降,ACO1表达下降,果实成熟延迟"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "当ARF2A基因被敲除后,由于失去了ARF2A的抑制,MYB73基因得以大量转录,导致MYB73表达上升,根据“MYB73可抑制乙烯合成酶基因ACO1的表达”可知,MYB73表达量的上升会加强对ACO1转录的抑制,使得ACO1表达下降,ACO1是乙烯合成的关键酶基因,其表达下降会导致乙烯合成减少。因为乙烯能促进果实成熟,所以乙烯减少会导致果实成熟延迟,B符合题意,ACD不符合题意。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 9,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "B",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "常见产前检查包括羊水检查,无创产前筛查（NIPT）等。NIPT技术通过抽取孕妇血液,对其中的胎儿游离DNA进行测序和生物信息分析,可筛查染色体非整倍体,染色体微缺失综合征等遗传病,是实现优生优育的重要技术之一。下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "利用NIPT技术可筛查出胎儿是否患“13三体综合征”"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "NIPT技术通过基因测序可以筛查出胎儿的各类遗传病"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "与抽取羊水检查相比,NIPT技术对孕妇和胎儿安全性更高"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "富集血液中胎儿游离DNA,可减少孕妇DNA对检测结果的影响"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,13三体综合征是13号染色体多一条导致的染色体非整倍体遗传病,题干明确说明NIPT技术可筛查染色体非整倍体类遗传病,因此可以筛查出该病,A正确."
+        },
+        {
+          "type": "text",
+          "text": "B,人类遗传病分为单基因遗传病,多基因遗传病,染色体异常遗传病三类,NIPT技术仅能筛查染色体非整倍体,染色体微缺失等染色体异常类遗传病,无法覆盖所有类型的遗传病,B错误."
+        },
+        {
+          "type": "text",
+          "text": "C,羊水检查需要进行羊膜穿刺,属于有创检查,存在一定的流产,感染风险,而NIPT技术仅需抽取孕妇外周血,属于无创检测,对孕妇和胎儿的安全性更高,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,孕妇血液中同时存在孕妇自身的DNA和胎儿游离DNA,富集胎儿游离DNA可以降低孕妇DNA在检测样本中的占比,减少孕妇DNA对检测结果的干扰,D正确。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 10,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "D",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "科研人员选取某地区疏灌草丛群落,马尾松群落和常绿阔叶林群落,分别代表亚热带森林群落演替的初期,中期和后期3个阶段,然后对上述3个群落中芒萁的光合特性进行了研究,结果如下图。"
+        },
+        {
+          "type": "image",
+          "file": "doc-0001.png",
+          "width": 2657,
+          "height": 694,
+          "alt": "第10题图：三种群落芒萁光合特性曲线"
+        },
+        {
+          "type": "text",
+          "text": "注：净光合速率是指光照下植物单位时间内从外界吸收的CO2总量光饱和点是指光合作用速率达到最大值时所对应的最小光照强度"
+        },
+        {
+          "type": "text",
+          "text": "下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "芒萁最适宜在马尾松林下生长"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "不同群落中芒萁的光饱和点有差异说明不同群落下芒萁的生理状态有差异"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "上述3个亚热带典型群落演替阶段中,疏灌草丛的演替速度快于常绿阔叶林"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "在夏季若将疏灌草丛内生长的芒萁移栽至常绿阔叶林内,将有利于芒萁生物量积累"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,春季,夏季和秋季的马尾松群落里的芒萁的最大光合速率和光饱和点均最高,说明马尾松林下芒萁净光合整体更高,最适宜生长,A正确."
+        },
+        {
+          "type": "text",
+          "text": "B,光饱和点由植物自身光合生理决定,不同群落光照环境改变芒萁生理状态,光饱和点出现差异,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,群落演替的结果往往是由环境和群落内的生物共同作用而决定的,疏灌草丛处于演替的初期,环境阻力小,演替速度快于顶极群落常绿阔叶林,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,疏灌草丛芒萁适应强光环境,常绿阔叶林林下光照弱,移栽后光照不足,净光合下降,不利于生物量积累,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 11,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "A",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "我国科学家对人胚胎干细胞的FOXO3基因进行改造,提高FOXO3蛋白稳定性。将改造的该细胞制备成一种成体细胞SRCs,然后将SRCs输入老年食蟹猴体内,开展抗衰老研究,结果显示SRCs能显著降低老年食蟹猴体内衰老标志物水平,实现系统性抗衰老。下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "SRCs抗衰老原因是FOXO3基因表达水平提高"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "SRCs是由基因改造后的人胚胎干细胞分化而成"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "可以从细胞核体积,染色质状态等情况判断食蟹猴细胞衰老状况"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "由于食蟹猴与人类亲缘关系较近,实验结果对人类抗衰老研究具有重要参考价值"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,题干明确说明改造FOXO3基因的作用是提高FOXO3蛋白的稳定性,即降低蛋白的降解速率,并未提高该基因的表达水平（基因表达水平指基因转录,翻译产生对应产物的效率）,A错误."
+        },
+        {
+          "type": "text",
+          "text": "B,成体细胞SRCs由经基因改造的人胚胎干细胞分化形成,胚胎干细胞具有分化为多种成体细胞的能力,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,衰老细胞的特征包括细胞核体积增大,染色质收缩,染色加深,因此可通过细胞核体积,染色质状态判断细胞衰老状况,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,食蟹猴属于灵长类动物,与人类亲缘关系较近,实验结果对人类抗衰老研究有 较高参考价值,D正确。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 12,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "C",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "将患者肿瘤细胞特有的新抗原基因导入益生菌中获得的工程菌可在患者肠道内表达新抗原,从而激活患者的特异性免疫,精准杀伤肿瘤细胞,实现个性化的癌症免疫治疗。下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "选用益生菌的原因是其对人体具有天然的安全性"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "为实现个性化癌症免疫治疗,需针对患者筛选特定肿瘤新抗原"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "工程菌可在体内长期存活,以维持工程菌对肿瘤的持续免疫监视"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "树突状细胞将肿瘤新抗原加工后呈递给辅助性T细胞,激活特异性免疫"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,益生菌是对人体有益的微生物,对人体无毒性,具备天然安全性,适合作为表达新抗原的工程菌受体,A正确."
+        },
+        {
+          "type": "text",
+          "text": "B,不同患者的肿瘤细胞特有的新抗原存在差异,个性化免疫治疗需要针对患者筛选其特有的肿瘤新抗原,才能精准激活针对该患者肿瘤的特异性免疫,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,工程菌属于外来异物,进入人体后会被免疫系统识别并清除,无法在体内长期存活,且免疫监视是人体免疫系统的功能,并非工程菌的功能,C错误."
+        },
+        {
+          "type": "text",
+          "text": "D,树突状细胞属于抗原呈递细胞,可将肿瘤新抗原摄取,加工后呈递给辅助性T细胞,进而激活体液免疫和细胞免疫,即激活特异性免疫过程,D正确。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 13,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "D",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "在研究菟丝子寄生对大豆根系微生物群落影响的实验中发现,菟丝子寄生导致大豆根系既显著富集了根瘤菌属等固氮有益类群,也富集了镰刀菌属等潜在病原菌,同时显著诱导了大豆根内黄酮类物质的积累。黄酮类物质积累对菟丝子和镰刀菌属均有抑制作用。施加氮肥,接种根瘤菌能够缓解菟丝子寄生对大豆生长的抑制作用。下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "菟丝子寄生能诱导大豆产生系统性防御"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "菟丝子寄生可能驱使大豆提升对氮的需求"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "寄生导致大豆根系微生物群落的结构发生改变,这可能造成病原微生物的入侵"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "黄酮类物质的积累有助于菟丝子和大豆的生态位分化,降低两者的种间竞争强度"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,菟丝子寄生后,大豆根内积累可抑制菟丝子的黄酮类物质,同时富集固氮有益类群,属于诱导产生的系统性防御反应,A正确."
+        },
+        {
+          "type": "text",
+          "text": "B,施加氮肥,接种可固氮的根瘤菌均能缓解菟丝子寄生对大豆生长的抑制,说明菟丝子寄生会驱使大豆提升对氮的需求,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,菟丝子寄生改变了大豆根系微生物群落结构,同时富集了镰刀菌属等潜在病原菌,因此可能造成病原微生物入侵,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,菟丝子和大豆的种间关系为寄生,并非种间竞争关系,且黄酮类物质积累是大豆抵御寄生的防御措施,与生态位分化无关,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 14,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "C",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "如图所示,某二倍体细胞中的一条2号染色体的B区段与6号染色体的D区段发生移接。①②③表示该细胞分裂不同时期的染色体状态。"
+        },
+        {
+          "type": "image",
+          "file": "doc-0002.png",
+          "width": 3233,
+          "height": 1141,
+          "alt": "第14题图：染色体移接与细胞分裂时期示意"
+        },
+        {
+          "type": "text",
+          "text": "下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "染色体移接是生物变异的来源之一"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "染色体移接可产生基因缺失的生殖细胞"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "①代表该细胞有丝分裂时2号和6号染色体状态"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "该细胞减数分裂后可产生含有②或③所示染色体的配子"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,染色体移接属于染色体结构变异中的易位,属于可遗传变异,是生物变异的来源之一,A正确."
+        },
+        {
+          "type": "text",
+          "text": "B,染色体移接后,减数分裂过程中非同源染色体自由组合,可能产生缺失部分基因的生殖细胞,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,①中染色体出现联会配对的十字形结构,联会是减数第一次分裂前期特有的行为,有丝分裂过程不发生联会,因此①不能代表有丝分裂时的染色体状态,C错误."
+        },
+        {
+          "type": "text",
+          "text": "D,减数分裂时,发生易位的两对染色体自由组合,可产生含正常染色体和易位染色体,含正常染色体的"
+        },
+        {
+          "type": "text",
+          "text": "配子,如②或③,D正确。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 15,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "D",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "植物局部组织受病原体侵染后会产生可移动信号分子,诱导未感染部位建立系统获得性抗性（SAR）。为研究N-羟基哌啶酸（NHP）是否是植物建立SAR的可移动信号分子,用野生型和NHP合成缺陷突变体烟草进行嫁接实验,并在砧木上接种烟草花叶病毒（TMV）,检测结果如下表。"
+        },
+        {
+          "type": "image",
+          "file": "doc-0003.png",
+          "width": 487,
+          "height": 374,
+          "alt": "第15题图：烟草嫁接示意（接穗与砧木）"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "组别",
+              "接穗",
+              "砧木",
+              "接穗中NHP",
+              "接穗SAR"
+            ],
+            [
+              "1",
+              "野生型",
+              "野生型",
+              "有",
+              "建立"
+            ],
+            [
+              "2",
+              "突变体",
+              "突变体",
+              "无",
+              "未建立"
+            ],
+            [
+              "3",
+              "野生型",
+              "突变体",
+              "无",
+              "未建立"
+            ],
+            [
+              "4",
+              "突变体",
+              "野生型",
+              "有",
+              "建立"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "下列叙述错误的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "若在第3组砧木上添加NHP,接穗也能建立SAR"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "砧木感染部位的NHP可运输到接穗并诱导建立SAR"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "若只在第4组的接穗上接种TMV,不会使砧木建立SAR"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "只要砧木为野生型,即使不接种TMV,接穗也能建立SAR"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,从组别3可以看出,接穗本身是野生型,具备建立SAR的能力,只是因为砧木无法合成NHP,导致接穗没有NHP无法建立SAR。如果给砧木添加NHP,NHP可以运输到接穗中,接穗就能建立SAR,A正确."
+        },
+        {
+          "type": "text",
+          "text": "B,从组别4可以看出,接穗是NHP合成缺陷突变体,自身无法合成NHP,但当砧木是野生型时,接穗中出现了NHP并建立了SAR,说明砧木产生的NHP运输到了接穗中并诱导建立SAR,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,接穗是NHP合成缺陷突变体,即使接种TMV也无法合成NHP,也就无法产生可移动信号分子诱导砧木建立SAR,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,从实验逻辑来看,植物是在受病原体侵染后才会产生可移动信号分子,进而建立SAR。如果不接种TMV,野生型砧木不会被病原体侵染,也就不会产生NHP,接穗无法获得NHP,不能建立SAR,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 16,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "C",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "脑机接口（BCI）技术通过在脑与机器间建立信息通道,帮助脊髓损伤,脑卒中等患者重建部分运动和语言功能。某四肢瘫痪患者在植入我国研发的“北脑一号”BCI后,不仅能脑控机械臂,上肢肌力也显著提升。下列叙述正确的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "由于BCI收集的是电信号,无需考虑数据信息的隐私保密"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "植入BCI的脑卒中患者恢复写字能力,说明该患者大脑皮层S区正常"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "识别,解析大脑发出的电信号是BCI帮助四肢瘫痪患者恢复运动功能的难点"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "神经胶质细胞数量远多于神经元,故BCI采集的电信号主要来自神经胶质细胞"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,BCI收集的脑电信号包含个人健康,思维活动等隐私信息,必须进行隐私保密,A错误."
+        },
+        {
+          "type": "text",
+          "text": "B,大脑皮层S区为运动性语言中枢,负责控制说话功能,控制写字功能的是W区（书写性语言中枢）,患者恢复写字能力不能说明S区正常,B错误."
+        },
+        {
+          "type": "text",
+          "text": "C,不同的脑电信号对应不同的运动指令,精准识别,解析大脑发出的特异性电信号是BCI帮助患者恢复运动功能的核心难点,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,神经系统的电信号由神经元产生和传导,神经胶质细胞主要起支持,营养,保护神经元等辅助作用,因此BCI采集的电信号主要来自神经元,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 17,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "C",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "豌豆种子的黄色和绿色分别受基因Y,y控制,种子的圆粒和皱粒分别受基因R,r控制。另有一对相对性状受基因A,a控制,该基因不影响黄色,绿色和圆粒,皱粒表型。现有纯合亲本AAYYRR和aayyrr杂交,所得植株自交,得种子。种子按A（a）基因型分类,结果如下表。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "基因型",
+              "黄色与绿色表型比",
+              "圆粒与皱粒表型比"
+            ],
+            [
+              "AA",
+              "3∶1",
+              "24∶1"
+            ],
+            [
+              "Aa",
+              "3∶1",
+              "21∶4"
+            ],
+            [
+              "aa",
+              "3∶1",
+              "9∶16"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "下列叙述正确的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "种子圆粒与皱粒表型比为18:7"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "种子中基因型是aa的黄色种子占比为1/8"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A（a）基因与Y（y）基因不在同一条染色体上"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A（a）基因与R（r）基因的遗传符合孟德尔自由组合定律"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,根据表格信息可知,计算子代总圆粒与皱粒比例： 总圆粒比例 = 1 /4 × 24/ 25 + 1 /2 × 21/ 25 + 1/ 4 × 9 /25 = 3 /4 ,皱粒比例为1 /4 ,总圆粒∶皱粒 = 3 ∶ 1,A错误."
+        },
+        {
+          "type": "text",
+          "text": "B,F2种子中基因型是aa的种子为1/4,黄色种子与绿色种子比例为3：1,故子代aa的黄色种子占比为1/4×3/4=3/16,B错误."
+        },
+        {
+          "type": "text",
+          "text": "C,根据实验结果基因型为AA,Aa,aa的种子,黄色与绿色的比例都是3：1,不受A/a基因型的干扰,说明A（a）基因与Y（y）基因位于两对同源染色体上,C正确."
+        },
+        {
+          "type": "text",
+          "text": "D,若A（a）基因与R（r）基因遵循基因的自由组合定律,基因型为AA,Aa,aa的种子中圆粒与皱粒的比例应该都是3：1,但表格中三组差异极大（24：1,21：4,9：16）,说明二者连锁在同一条染色体上,不遵循基因的自由组合定律,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 18,
+      "type": "单选题",
+      "answerKind": "single-choice",
+      "score": 2,
+      "answer": "B",
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "为了研究大肠杆菌中蛋白A的结构与功能,通过设计特异性引物F1,F2,用PCR技术从大肠杆菌DNA中扩增基因A,再用质粒P构建表达载体。基因A和质粒P的部分酶切图谱如图所示。"
+        },
+        {
+          "type": "image",
+          "file": "doc-0004.png",
+          "width": 2031,
+          "height": 528,
+          "alt": "第18题图：基因 A 与质粒的部分限制酶切图谱"
+        },
+        {
+          "type": "text",
+          "text": "下列叙述正确的是（ ）"
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "F1,F2的5'-端分别含有HindⅢ,XhoⅠ酶切位点"
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "F1,F2的5'-端分别含有HindⅢ,XbaⅠ酶切位点"
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "F1,F2的5'-端分别含有AccⅠ,HindⅢ酶切位点"
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "F1,F2的5'-端分别含有PvuⅠ,ScaⅠ酶切位点"
+              }
+            ]
+          }
+        ]
+      },
+      "answerBlocks": [],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "A,XhoⅠ的酶切位点在基因A内部,不能选择,否则会破坏基因A,A错误."
+        },
+        {
+          "type": "text",
+          "text": "B,F1位于基因A的下游,要让基因A正向插入质粒,F1的5'端需要带有HindⅢ的酶切位点,对应质粒上靠近β-半乳糖苷酶基因的酶切位点, F2位于基因A的上游,其5'端需要带有XbaⅠ的酶切位点,对应质粒上靠近启动子的酶切位点。 这样切割后,基因A的两端就能和质粒切割后的黏性末端互补连接,且保证基因A的转录方向和质粒上的启动子方向一致,B正确."
+        },
+        {
+          "type": "text",
+          "text": "C,F1位于基因A的下游, F2位于基因A的上游,若F1,F2的5'-端分别含有AccⅠ,HindⅢ酶切位点,会导致基因与质粒反接,C错误."
+        },
+        {
+          "type": "text",
+          "text": "D,PvuⅠ,ScaⅠ的酶切位点位于Ampr抗性基因内部,切割会破坏抗性标记基因,无法后续筛选重组质粒,D错误。"
+        }
+      ],
+      "subQuestions": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 19,
+      "type": "非选择题",
+      "answerKind": "reference-answer",
+      "score": 16,
+      "scoreAssumed": true,
+      "answer": null,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "L基因编码一种水解酶,对人体消化营养物质非常重要。为研究L基因在染色体上的定位,科研人员进行了如下实验。"
+        },
+        {
+          "type": "text",
+          "text": "实验一：通过PCR技术从人—鼠融合细胞A～F（每个细胞保留了部分人染色体）中检测L基因,结果如图1。通过染色体分析确定了融合细胞中所含人染色体信息,结果如图2。"
+        },
+        {
+          "type": "image",
+          "file": "doc-0005.png",
+          "width": 637,
+          "height": 407,
+          "alt": "第19题图1、图2：融合细胞 L 基因检测与染色体信息"
+        },
+        {
+          "type": "text",
+          "text": "实验二：用荧光探针（特异性检测L基因的模板链）检测人细胞中L基因在染色体上的定位,结果如图3。"
+        },
+        {
+          "type": "image",
+          "file": "doc-0006.png",
+          "width": 55,
+          "height": 84,
+          "alt": "第19题图3：荧光探针定位示意"
+        },
+        {
+          "type": "text",
+          "text": "回答下列问题："
+        }
+      ],
+      "options": null,
+      "answerBlocks": [],
+      "analysisBlocks": [],
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "可用化学试剂________诱导人细胞和鼠细胞融合。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "聚乙二醇##PEG"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "诱导动物细胞融合的化学试剂是聚乙二醇（PEG）,所以可用化学试剂聚乙二醇（PEG）诱导人细胞和鼠细胞融合。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "据图1可知,L基因存在于_______（填A～F标号）融合细胞中。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "A,C,F"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "观察图1,其中显示了人细胞,鼠细胞以及人-鼠融合细胞A-F中L基因的检测结果,根据图1可知,人-鼠融合细胞的A,C,F中含有对应的条带,所以L基因存在于A,C,F融合细胞中。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "据图1,图2推测L基因定位在人________号染色体上。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "2"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "结合图1中L基因存在的融合细胞以及图2中融合细胞含有人染色体情况,通过对两者信息的分析推测,L基因定位在人2号染色体上,原因是含L基因的A,C,F融合细胞均含有人2号染色体,不含L基因的B,D,E融合细胞均不含人2号染色体。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "实验二中,应选择有丝分裂________期的细胞进行观察,图3中每条染色体上出现两个信号点的原因是________________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "中 有丝分裂中期每条染色体含有两条染色单体"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "实验二中,因为有丝分裂中期染色体形态固定,数目清晰,便于观察,所以应选择有丝分裂中期的细胞进行观察,图3中每条染色体上出现两个信号点,是由于DNA进行了复制,形成了姐妹染色单体,使得每条染色体上有两个DNA分子,即有丝分裂中期每条染色体含有两条染色单体,从而与荧光探针结合出现两个信号点。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 5,
+          "label": "（5）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "随着年龄的增长,大多数人的基因甲基化修饰程度增加,基因表达水平降低,这种遗传现象属于________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "表观遗传"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "随着年龄的增长,大多数人的基因甲基化修饰程度增加,基因表达水平降低,这种仅由基因甲基化修饰等引起的性状改变,遗传物质未发生改变的遗传现象属于表观遗传。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 20,
+      "type": "非选择题",
+      "answerKind": "reference-answer",
+      "score": 16,
+      "scoreAssumed": true,
+      "answer": null,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "科学家对南极某岛屿附近水域的黑背鸥与南露脊鲸的关系进行了研究,发现黑背鸥原先只啄食南露脊鲸尸体,近年来黑背鸥的捕食行为发生了改变,它们会主动啄食攻击露出海面呼吸的南露脊鲸背部,尤其是幼崽。调查发现,该水域附近的南露脊鲸种群出生率较以往下降8%左右。南露脊鲸为了应对黑背鸥的攻击,生殖间隔期由三年缩短为两年,且改变了游泳和呼吸的姿势。南露脊鲸在呼吸时仅头部露出水面,避免了黑背鸥对其背部的啄食攻击,而南露脊鲸头部由于具有厚实的胼胝体保护不会受到黑背鸥的致命攻击。回答下列问题："
+        }
+      ],
+      "options": null,
+      "answerBlocks": [],
+      "analysisBlocks": [],
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "黑背鸥捕食南露脊鲸的生态学意义是________________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "调节两个种群的数量,促进二者协同进化,维持生态系统稳定"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "捕食关系一方面能控制被捕食者种群规模,淘汰弱小个体优化种群基因库,另一方面捕食者与被捕食者相互选择,协同进化,最终维持群落稳态。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "当黑背鸥以啄食南露脊鲸的尸体为食时,南露脊鲸对黑背鸥种群增长的影响表现为______（填“密度制约”或“非密度制约”或“无直接关系”）,原因是________________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "密度制约 黑背鸥种群数量的增长与南露脊鲸种群数量有关"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "食物属于典型的密度制约因素,当黑背鸥以啄食南露脊鲸的尸体为食时,对黑背鸥种群数量的增长与其种群数量有关,因此属于密度制约因素。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "根据上述材料,南露脊鲸的生态位________（填“发生改变”或“没有改变”）,原因是________________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "发生改变 黑背鸥食物种类改变后,南露脊鲸改变了生殖周期,游泳呼吸的行为,和黑背鸥的种间关系也从无主动捕食变为存在捕食攻击"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "生态位是物种在群落中的地位和作用,包含占据的资源,空间,种间关系等。题中显示黑背鸥食物种类改变后,南露脊鲸改变了生殖周期,游泳呼吸的行为,和黑背鸥的种间关系也从无主动捕食变为存在捕食攻击,因此南露脊鲸的生态位发生改变。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "若要保护南露脊鲸这一物种,切实可行的措施有________________（回答一点即可）。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "建立自然保护区"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "保护濒危物种最切实有效的措施是就地保护,建立自然保护区保护其栖息环境,进而增加其环境容纳量,实现有效保护。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 21,
+      "type": "非选择题",
+      "answerKind": "reference-answer",
+      "score": 16,
+      "scoreAssumed": true,
+      "answer": null,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "玉米是重要粮食作物之一,对低温极为敏感。低温不仅限制玉米的生长,还抑制其对磷的吸收。研究发现,一种泛素连接酶UbL是协调玉米低温响应与磷吸收的核心调控因子,UbL通过泛素化修饰靶蛋白促使其降解,UbL的靶蛋白包括低温信号通路关键蛋白J和磷转运蛋白T。为阐明UbL基因调控玉米低温响应与磷吸收的分子机制,科研人员对野生型玉米（WT）进行UbL基因敲除和定向改造,分别获得功能缺失突变体ubl与定向改造的突变体,并进行了相关实验研究,结果如图所示。"
+        },
+        {
+          "type": "image",
+          "file": "doc-0007.png",
+          "width": 1517,
+          "height": 488,
+          "alt": "第21题图：UbL 调控玉米低温响应与磷吸收实验结果"
+        },
+        {
+          "type": "text",
+          "text": "回答下列问题："
+        }
+      ],
+      "options": null,
+      "answerBlocks": [],
+      "analysisBlocks": [],
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "与野生型玉米相比,低温条件下突变体玉米植株中磷的含量________,原因是____________________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "升高 突变体ubl中UbL基因功能缺失,不能催化磷转运蛋白T降解,磷转运蛋白T含量高,促进玉米对磷的吸收"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "由图D可知,与野生型玉米相比,低温条件下突变体玉米植株中磷的含量升高,因为UbL通过泛素化修饰靶蛋白促使其降解,UbL的靶蛋白包括磷转运蛋白T,突变体ubl中UbL基因功能缺失,不能催化磷转运蛋白T降解,磷转运蛋白T含量高,促进玉米对磷的吸收,所以低温条件下突变体玉米植株中磷的含量升高。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "推测蛋白J含量与玉米耐寒性之间呈________相关性,请设计实验证明上述推论________________（写出实验思路）。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "负 将生理状态相同的野生型玉米均分为三组,第一组导入蛋白J基因使其过表达（增加蛋白J含量）,第二组敲除蛋白J基因（减少蛋白J含量）,第三组不做处理（作为对照）,将三组玉米置于4℃低温环境中培养,一段时间后统计并比较三组玉米的存活率"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "UbL通过泛素化修饰靶蛋白促使其降解,ubl中UbL基因功能缺失,蛋白J不能被降解,含量高,4℃低温处理下,与野生型玉米相比,突变体ubl玉米植株相对存活率低,所以推测蛋白J含量与玉米耐寒性之间呈负相关性,为了验证上述推论,实验思路为将生理状态相同的野生型玉米均分为三组,第一组导入蛋白J基因使其过表达（增加蛋白J含量）,第二组敲除蛋白J基因（减少蛋白J含量）,第三组不做处理（作为对照）,将三组玉米置于4℃低温环境中培养,一段时间后统计并比较三组玉米的存活率。若玉米植株存活率表现为过表达蛋白J组存活率＜对照组存活率＜敲除蛋白J组存活率,则证明蛋白J含量与玉米耐寒性呈负相关性。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "UbL作为枢纽蛋白,体现了基因与性状之间的关系是____________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "一个基因可以影响多个性状"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "UbL是一种泛素连接酶,其作为枢纽蛋白,靶蛋白包括低温信号通路关键蛋白J和磷转运蛋白T,一个基因（UbL基因）影响两种性状（耐寒性,磷的吸收）,体现了基因与性状之间可以是“一个基因可以影响多个性状”的关系。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "培育耐低温玉米,对农业种植的积极意义是____________________（回答一点即可）。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "扩大玉米的种植区域,可在气温偏低的北方或高海拔地区种植玉米,降低低温冻害造成的玉米减产,提高玉米在低温地区的产量"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "培育耐低温玉米,对农业种植的积极意义是在低温环境下仍能正常生长,扩大玉米的种植区域,可在气温偏低的北方或高海拔地区种植玉米,降低低温冻害造成的玉米减产,提高玉米在低温地区的产量。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    },
+    {
+      "question": 22,
+      "type": "非选择题",
+      "answerKind": "reference-answer",
+      "score": 16,
+      "scoreAssumed": true,
+      "answer": null,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "蛋白激酶CaMKIIδ过度活化可导致某些心血管疾病。该酶过度活化与其第281和282位的甲硫氨酸（Met）有关。可通过向导RNA引导,将腺嘌呤碱基编辑器（ABE）精确定位至基因的待编辑位置,使基因相关位点①和②（如图1）的A转换成G,导致甲硫氨酸变为缬氨酸,从而抑制CaMKIIδ的过度活化。科研人员设计两种向导RNA—sgRNA1和sgRNA6,以此构建了两种ABE,两者在机体心肌细胞中编辑CaMKIIδ基因的效率如图2。"
+        },
+        {
+          "type": "image",
+          "file": "doc-0008.png",
+          "width": 1921,
+          "height": 640,
+          "alt": "第22题图1、图2：CaMKIIδ 编辑位点与编辑效率"
+        },
+        {
+          "type": "text",
+          "text": "回答下列问题："
+        }
+      ],
+      "options": null,
+      "answerBlocks": [],
+      "analysisBlocks": [],
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "CaMKIIδ的化学本质是________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "蛋白质"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "CaMKIIδ是一种蛋白激酶,由题干信息可知,蛋白激酶CaMKIIδ过度活化与其第281和282位的甲硫氨酸有关,因此该酶的化学本质为蛋白质。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "实验中使用心肌特异性启动子来驱动ABE发挥作用,目的是______________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "使ABE基因仅在心肌细胞中表达,避免影响其他细胞的正常生理功能"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "启动子是RNA聚合酶识别和结合的位点,有了它才能驱动基因转录出mRNA,最终表达出人类需要的蛋白质,因此为了驱动ABE仅在心肌细胞中表达,需要在编码ABE的基因的上游添加心肌特异性启动子,避免对其他组织细胞造成不必要的编辑,降低副作用。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "图1中sgRNA1序列为________（填标号）。\nA．5'-GCTTCCATGATGCACAGAC-3'\nB．5'-GTCTGTGCATCATGGAAGC-3'\nC．5'-GUCUGUGCAUCAUGGAAGC-3'\nD．5'-CGAAGGUACUACGUGUCUG-3'"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "C"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "基因的转录是以DNA的一条链为模板,按照碱基互补配对原则,从模板链的3'端结合RNA聚合酶转录而来,由图示可知与sgRNA结合的向导DNA序列的编码链为5'-GCTTCCATGATGCACAGAC-3',根据碱基互补配对原则,,且RNA中含U不含T,sgRNA1的碱基序列为5'-GUCUGUGCAUCAUGGAAGC-3',C符合题意,ABD不符合题意。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "由图2可知,以________为向导RNA的ABE编辑效果更好,理由是______________。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "sgRNA6 只有基因位点①和②的A转换成G,导致甲硫氨酸变为缬氨酸,才能抑制CaMKⅡδ的过度活化,以sgRNA6为向导的ABE对位点①和②均有较高的编辑效率,而以sgRNA1为向导的ABE仅对位点①有较高编辑效率,对位点②编辑效率极低"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "由图2可知：含SgRNA1的ABE仅在位点①A→G转换效率高,位点②几乎无编辑效果,含sgRNA6的ABE在位点①和②的A-G转换效率均较高,可同时编辑第281和282位甲硫氨酸,更有效地抑制CaMKII8过度活化。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        },
+        {
+          "no": 5,
+          "label": "（5）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "镰状细胞贫血是一种遗传病,导致该病的根本原因是_________________,理论上,若用上述技术,需将碱基编辑器导入________（填细胞名称）,从而实现对患者血红蛋白分子的改造,达到治疗目的。"
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "控制血红蛋白合成的基因发生了基因突变 造血干细胞"
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "镰状细胞贫血是一种单基因遗传病,由血红蛋白基因中一个碱基对的替换（A/T→T/A）导致谷氨酸被缬氨酸替换,进而引起血红蛋白结构异常。血红蛋白只在红细胞中被选择性表达合成,红细胞由造血干细胞分化而来,因此将碱基编辑器导入造血干细胞,可使其分化产生正常的红细胞,实现对患者血红蛋白分子的改造,达到治疗目的。"
+            }
+          ],
+          "answerGapNote": "",
+          "analysisGapNote": ""
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": ""
+    }
+  ]
+}

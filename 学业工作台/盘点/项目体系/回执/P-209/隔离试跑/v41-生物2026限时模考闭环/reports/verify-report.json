@@ -1,0 +1,989 @@
+{
+  "schema": "p209/exam-runtime-report/v1",
+  "runDate": "2027-01-01",
+  "result": "PASS",
+  "assertions": 102,
+  "passed": 102,
+  "edge": "Microsoft Edge 157.0.4341.42",
+  "steps": [
+    {
+      "step": "entry-loaded",
+      "view": "entry",
+      "h1": "2026 湖北生物 · 75 分钟限时模考与回炉复测",
+      "notice": "真实题源：2026年高考湖北卷生物真题试卷含详解（HB-006，2026 年湖北卷生物）。本页为隔离样板：18 道单选自动判分，4 道非选择题只提供参考答案、解析与整题自评（不自动给分、源未逐题标分，页面按各 16 分均分显示，不编造小问分值）；错题/未答单选生成次日复测的本地回炉清单，并可在清单里重做原题、提交复测、记录每次选择与是否通过；非选择题只自评，不进复测。所有记录仅写浏览器 localStorage，不写 P-204、不写正式产品，不等同于官方掌握。未设置考试日期，本页不显示“离考试还有几天”。本页离线运行，不加载外部资源。",
+      "startText": "开始考试（75:00）",
+      "imgCount": 8,
+      "imgLoaded": 8,
+      "cardCount": 22,
+      "navCount": 22,
+      "subqCount": 18
+    },
+    {
+      "step": "exam-started",
+      "view": "exam",
+      "timerState": "计时中",
+      "timerBefore": "75:00",
+      "timerAfter": "74:59",
+      "current": "1",
+      "visibleCards": [
+        "1"
+      ],
+      "progress": "已答 0/22"
+    },
+    {
+      "step": "answered-and-navigated",
+      "progress": "已答 18/22",
+      "stateBeforeReload": {
+        "choicesCount": 17,
+        "texts19": {
+          "1": "测试作答：聚乙二醇（PEG）",
+          "2": "测试作答：A、C、F"
+        },
+        "current": 1
+      }
+    },
+    {
+      "step": "refresh-restore",
+      "timer": "74:54",
+      "progress": "已答 18/22"
+    },
+    {
+      "step": "submitted-result",
+      "objective": "32 / 36",
+      "correct": "对 16 · 错 1 · 未答 1",
+      "reviewItems": 2
+    },
+    {
+      "step": "retest-q2-fail",
+      "attempts": 1,
+      "summary": "待回炉 2 · 已通过 0"
+    },
+    {
+      "step": "retest-q2-pass",
+      "attempts": 2,
+      "summary": "待回炉 1 · 已通过 1"
+    },
+    {
+      "step": "review-retest-complete",
+      "q2": "2 次通过（B 错→C 对）",
+      "q17": "1 次通过（C 对）",
+      "q19Self": "11/16",
+      "total": "43 / 100",
+      "summary": "待回炉 0 · 已通过 2"
+    },
+    {
+      "step": "result-refresh-restore",
+      "total": "43 / 100",
+      "summary": "待回炉 0 · 已通过 2"
+    },
+    {
+      "step": "reset-entry",
+      "view": "entry"
+    }
+  ],
+  "screenshots": [
+    "reports/edge-entry.png",
+    "reports/edge-exam-q1.png",
+    "reports/edge-exam-q19.png",
+    "reports/edge-exam-q7.png",
+    "reports/edge-exam-q15.png",
+    "reports/edge-result.png",
+    "reports/edge-retest-q2-fail.png",
+    "reports/edge-retest-q2-pass.png",
+    "reports/edge-result-reviewed.png"
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "assertionsDetail": [
+    {
+      "name": "build 第一次运行 exit 0",
+      "ok": true,
+      "observed": "P209_V41_BIO_EXAM_BUILD OK\ndata    E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v41-生物2026限时模考闭环\\data\\exam-model-v1.json 77689 ffcf23918da0de20\nhtml    E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v41-生物2026限时模考闭环\\index.html 177715 44b5792cac46d0b4\nassets  8 2064315 53c90a8802c2bd00\ncounts  {\"questions\":22,\"singleChoice\":18,\"freeResponse\":4,\"subQuestions\":18,\"images\":8,\"tables\":3,\"totalScore\":100,\"durationMinutes\":75,\"answerKey\":\"A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B\"}\n"
+    },
+    {
+      "name": "build 第二次运行 exit 0",
+      "ok": true,
+      "observed": "P209_V41_BIO_EXAM_BUILD OK\ndata    E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v41-生物2026限时模考闭环\\data\\exam-model-v1.json 77689 ffcf23918da0de20\nhtml    E:\\高中系统工程\\学业工作台\\盘点\\项目体系\\回执\\P-209\\隔离试跑\\v41-生物2026限时模考闭环\\index.html 177715 44b5792cac46d0b4\nassets  8 2064315 53c90a8802c2bd00\ncounts  {\"questions\":22,\"singleChoice\":18,\"freeResponse\":4,\"subQuestions\":18,\"images\":8,\"tables\":3,\"totalScore\":100,\"durationMinutes\":75,\"answerKey\":\"A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B\"}\n"
+    },
+    {
+      "name": "两次构建 data 哈希一致（确定性）",
+      "ok": true,
+      "observed": "ffcf23918da0de20cac264d63a86ca9fd801a0572117b162c1097c72b0e78656"
+    },
+    {
+      "name": "两次构建 index.html 哈希一致（确定性）",
+      "ok": true,
+      "observed": "44b5792cac46d0b489ef1899ff89a78f6233f7458be53ce3a6db96bfc97118f2"
+    },
+    {
+      "name": "两次构建 build-report 哈希一致（确定性）",
+      "ok": true,
+      "observed": "aea00ef9d6de98eb323830ca510868cec67fc0f3048e1e0ab8c5771af6d55b9c"
+    },
+    {
+      "name": "HB-006 源 MD pin 未变",
+      "ok": true,
+      "observed": {
+        "bytes": 38204,
+        "sha": "8e181339ed6d525c31c4c0b44e661b3fe4a7ec8565841c2625609920e4964e3c"
+      }
+    },
+    {
+      "name": "build-report result PASS",
+      "ok": true,
+      "observed": "PASS"
+    },
+    {
+      "name": "build-report 输出哈希与文件一致",
+      "ok": true,
+      "observed": {
+        "data": {
+          "path": "data/exam-model-v1.json",
+          "bytes": 77689,
+          "sha256": "ffcf23918da0de20cac264d63a86ca9fd801a0572117b162c1097c72b0e78656"
+        },
+        "html": {
+          "path": "index.html",
+          "bytes": 177715,
+          "sha256": "44b5792cac46d0b489ef1899ff89a78f6233f7458be53ce3a6db96bfc97118f2"
+        },
+        "assets": {
+          "files": 8,
+          "bytes": 2064315
+        }
+      }
+    },
+    {
+      "name": "模型版本/存储键/回炉配置正确",
+      "ok": true,
+      "observed": {
+        "version": "v41-bio2026-exam-v1",
+        "storageKey": "p209-v41-bio2026-exam-v1",
+        "review": {
+          "rule": "R2_RELEARN",
+          "label": "本地回炉复测",
+          "dueOffsetHours": 24,
+          "storage": "localStorage-only",
+          "scope": "single-choice-only",
+          "note": "错题/未答单选可重做原题并记录每次选择与通过状态；非选择题只自评不进复测；只记本地，不写 P-204，不等于官方掌握。"
+        }
+      }
+    },
+    {
+      "name": "build-report 声明考试闭环/回炉复测与 16 分显示假设",
+      "ok": true,
+      "observed": {
+        "features": {
+          "examLoop": true,
+          "reviewRetest": true
+        },
+        "assumptions": {
+          "subjectiveEachScore": 16,
+          "note": "非选择题 64 分源文未逐题标分；页面按 4 题各 16 分整题自评显示，不代表官方评分细则。"
+        },
+        "counts": {
+          "questions": 22,
+          "singleChoice": 18,
+          "freeResponse": 4,
+          "subQuestions": 18,
+          "images": 8,
+          "tables": 3,
+          "totalScore": 100,
+          "durationMinutes": 75,
+          "answerKey": "A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"
+        }
+      }
+    },
+    {
+      "name": "模型 22 题 / 100 分 / 75 分钟",
+      "ok": true,
+      "observed": {
+        "n": 22,
+        "total": 100,
+        "min": 75
+      }
+    },
+    {
+      "name": "模型 18 单选（每题 2）+ 4 非选择题（各 16 显示假设）",
+      "ok": true,
+      "observed": "2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,16,16,16,16"
+    },
+    {
+      "name": "模型分值口径 36/64 与源分数一致",
+      "ok": true,
+      "observed": {
+        "obj": 36,
+        "subj": 64
+      }
+    },
+    {
+      "name": "模型答案序列与源一致",
+      "ok": true,
+      "observed": "A,C,A,A,D,B,D,B,B,D,A,C,D,C,D,C,C,B"
+    },
+    {
+      "name": "主观小问 18 个（5/4/4/5）",
+      "ok": true,
+      "observed": [
+        5,
+        4,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "模型 sections 2 节（18 单选 / 4 非选择）",
+      "ok": true,
+      "observed": [
+        18,
+        4
+      ]
+    },
+    {
+      "name": "22 题题干均有文本",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "18 道单选选项均为 4 个且 A—D 非空",
+      "ok": true,
+      "observed": "options invalid"
+    },
+    {
+      "name": "18 道单选解析均非空且无【详解】残留",
+      "ok": true,
+      "observed": "analysis invalid"
+    },
+    {
+      "name": "3 张 Markdown 表在 Q7/Q15/Q17 且形状 3×6 / 5×5 / 4×3",
+      "ok": true,
+      "observed": [
+        "7:3x6",
+        "15:5x5",
+        "17:4x3"
+      ]
+    },
+    {
+      "name": "Q15 表头/数据与源一致（4 组嫁接）",
+      "ok": true,
+      "observed": [
+        [
+          "组别",
+          "接穗",
+          "砧木",
+          "接穗中NHP",
+          "接穗SAR"
+        ],
+        [
+          "1",
+          "野生型",
+          "野生型",
+          "有",
+          "建立"
+        ],
+        [
+          "2",
+          "突变体",
+          "突变体",
+          "无",
+          "未建立"
+        ],
+        [
+          "3",
+          "野生型",
+          "突变体",
+          "无",
+          "未建立"
+        ],
+        [
+          "4",
+          "突变体",
+          "野生型",
+          "有",
+          "建立"
+        ]
+      ]
+    },
+    {
+      "name": "Q7/Q17 表头与源一致",
+      "ok": true,
+      "observed": [
+        [
+          "试管编号",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "基因型",
+          "黄色与绿色表型比",
+          "圆粒与皱粒表型比"
+        ]
+      ]
+    },
+    {
+      "name": "8 张原图各引用 1 次且尺寸正确",
+      "ok": true,
+      "observed": [
+        "doc-0001.png@2657x694",
+        "doc-0002.png@3233x1141",
+        "doc-0003.png@487x374",
+        "doc-0004.png@2031x528",
+        "doc-0005.png@637x407",
+        "doc-0006.png@55x84",
+        "doc-0007.png@1517x488",
+        "doc-0008.png@1921x640"
+      ]
+    },
+    {
+      "name": "8 张原图均在题干区（Q10/14/15/18/19/21/22）",
+      "ok": true,
+      "observed": [
+        "doc-0001.png",
+        "doc-0002.png",
+        "doc-0003.png",
+        "doc-0004.png",
+        "doc-0005.png",
+        "doc-0006.png",
+        "doc-0007.png",
+        "doc-0008.png"
+      ]
+    },
+    {
+      "name": "18 个主观小问答案/解析均非空且无缺口",
+      "ok": true,
+      "observed": "subq gap"
+    },
+    {
+      "name": "Q22(3) 小题含 A—D 选项行（源文保留）",
+      "ok": true,
+      "observed": "图1中sgRNA1序列为________（填标号）。\nA．5'-GCTTCCATGATGCACAGAC-3'\nB．5'-GTCTGTGCATCATGGAAGC-"
+    },
+    {
+      "name": "模型无 Markdown 图片/HTML 注释/外链残留",
+      "ok": true,
+      "observed": "leak found"
+    },
+    {
+      "name": "模型 source 指向 HB-006 源并带 pin",
+      "ok": true,
+      "observed": {
+        "mdPath": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-006_2026年高考湖北卷生物高考真题试卷含详解.md",
+        "mdBytes": 38204,
+        "mdSha256": "8e181339ed6d525c31c4c0b44e661b3fe4a7ec8565841c2625609920e4964e3c",
+        "assetFiles": 8,
+        "assetBytes": 2064315,
+        "assetManifestSha256": "53c90a8802c2bd003b581e505149128bccb9e7e85b2a03746f6532090414f62e",
+        "pipeline": "docx-python-docx+omml",
+        "docRole": "详解合卷"
+      }
+    },
+    {
+      "name": "HTML 含 8 个 assets 原图引用",
+      "ok": true,
+      "observed": 8
+    },
+    {
+      "name": "作答区 8 图、结果区 0 图",
+      "ok": true,
+      "observed": {
+        "exam": 8,
+        "result": 0
+      }
+    },
+    {
+      "name": "HTML 3 张表格均在作答区",
+      "ok": true,
+      "observed": 3
+    },
+    {
+      "name": "HTML 22 张作答卡 / 22 张结果卡 / 22 个导航",
+      "ok": true,
+      "observed": {
+        "exam": 22,
+        "result": 22,
+        "nav": 22
+      }
+    },
+    {
+      "name": "HTML 18 个小问作答框 / 4 个自评输入 / 18 个错因选择",
+      "ok": true,
+      "observed": {
+        "subq": 18,
+        "self": 4,
+        "reason": 18
+      }
+    },
+    {
+      "name": "HTML 含 18 道单选 ×4 选项 = 72 个 radio",
+      "ok": true,
+      "observed": 72
+    },
+    {
+      "name": "HTML 离线：无 http(s):// / 外链 script / link",
+      "ok": true,
+      "observed": "external reference found"
+    },
+    {
+      "name": "HTML 无 fetch / XMLHttpRequest",
+      "ok": true,
+      "observed": "network api found"
+    },
+    {
+      "name": "初始隐藏作答区与结果区",
+      "ok": true,
+      "observed": "initial hidden check"
+    },
+    {
+      "name": "HTML 含回炉复测弹层与关键控件",
+      "ok": true,
+      "observed": "missing retest controls"
+    },
+    {
+      "name": "HTML 含回炉复测初始隐藏态",
+      "ok": true,
+      "observed": "retest initial hidden"
+    },
+    {
+      "name": "HTML 不含旧版手动标记已回炉按钮/字段",
+      "ok": true,
+      "observed": "legacy mark found"
+    },
+    {
+      "name": "v41 assets 8 文件 2,064,315 B 清单一致",
+      "ok": true,
+      "observed": {
+        "files": 8,
+        "bytes": 2064315,
+        "manifestSha": "53c90a8802c2bd003b581e505149128bccb9e7e85b2a03746f6532090414f62e"
+      }
+    },
+    {
+      "name": "HTML 8 图引用无重复且与 assets 清单一一对应",
+      "ok": true,
+      "observed": {
+        "refs": 8,
+        "unique": 8
+      }
+    },
+    {
+      "name": "入口页 h1 含 2026 湖北生物",
+      "ok": true,
+      "observed": "2026 湖北生物 · 75 分钟限时模考与回炉复测"
+    },
+    {
+      "name": "入口页声明可重做原题/提交复测且不写 P-204",
+      "ok": true,
+      "observed": "真实题源：2026年高考湖北卷生物真题试卷含详解（HB-006，2026 年湖北卷生物）。本页为隔离样板：18 道单选自动判分，4 道非选择题只提供参考答案、解析与整题自评（不自动给分、源未逐题标分，页面按各 16 分均分显示，不编造小问分值）；错题/未答单选生成次日复测的本地回炉清单，并可在清单里重做原题、提交复测、记录每次选择与是否通过；非选择题只自评，不进复测。所有记录仅写浏览器 localStorage，不写 P-204、不写正式产品，不等同于官方掌握。未设置考试日期，本页不显示“离考试还有几天”。本页离线运行，不加载外部资源。"
+    },
+    {
+      "name": "入口页显示 75:00 开始按钮",
+      "ok": true,
+      "observed": "开始考试（75:00）"
+    },
+    {
+      "name": "入口页 8 图全部加载",
+      "ok": true,
+      "observed": {
+        "count": 8,
+        "loaded": 8
+      }
+    },
+    {
+      "name": "入口页 22 题卡 / 22 导航 / 18 小问框",
+      "ok": true,
+      "observed": {
+        "card": 22,
+        "nav": 22,
+        "subq": 18
+      }
+    },
+    {
+      "name": "点击开始后进入 exam 视图",
+      "ok": true,
+      "observed": "exam"
+    },
+    {
+      "name": "计时器进入计时中",
+      "ok": true,
+      "observed": "计时中"
+    },
+    {
+      "name": "计时 1.3 秒后倒计时下降",
+      "ok": true,
+      "observed": {
+        "before": "75:00",
+        "after": "74:59"
+      }
+    },
+    {
+      "name": "初始只显示第 1 题",
+      "ok": true,
+      "observed": [
+        "1"
+      ]
+    },
+    {
+      "name": "初始进度已答 0/22",
+      "ok": true,
+      "observed": "已答 0/22"
+    },
+    {
+      "name": "作答 16 单选（Q17 留空）+ Q19 两小问后进度 18/22",
+      "ok": true,
+      "observed": "已答 18/22"
+    },
+    {
+      "name": "下一题到 Q20",
+      "ok": true,
+      "observed": "Q20 hidden"
+    },
+    {
+      "name": "上一题回 Q19",
+      "ok": true,
+      "observed": "Q19 hidden"
+    },
+    {
+      "name": "Q7 表格渲染 3 行并含 6.3×10-6",
+      "ok": true,
+      "observed": {
+        "rows": 3,
+        "hasRate": true
+      }
+    },
+    {
+      "name": "Q15 表格渲染 5 行并含嫁接数据 + 图 doc-0003 已加载",
+      "ok": true,
+      "observed": {
+        "rows": 5,
+        "hasGraftRow": true,
+        "imgCount": 1,
+        "imgWidth": 487
+      }
+    },
+    {
+      "name": "刷新后仍在 exam 视图",
+      "ok": true,
+      "observed": "exam"
+    },
+    {
+      "name": "刷新后 Q1/Q2 选项恢复且 Q17 未答",
+      "ok": true,
+      "observed": {
+        "q1": "A",
+        "q2": "A",
+        "q17": null
+      }
+    },
+    {
+      "name": "刷新后 Q19 文字作答恢复",
+      "ok": true,
+      "observed": {
+        "a": "测试作答：聚乙二醇（PEG）",
+        "b": "测试作答：A、C、F"
+      }
+    },
+    {
+      "name": "刷新后进度仍 18/22",
+      "ok": true,
+      "observed": "已答 18/22"
+    },
+    {
+      "name": "刷新后计时未重置（未回到 75:00）",
+      "ok": true,
+      "observed": {
+        "timer": "74:54"
+      }
+    },
+    {
+      "name": "刷新后状态已答 17 个单选",
+      "ok": true,
+      "observed": 17
+    },
+    {
+      "name": "交卷弹层提示客观题未答 1 题、主观题未填 16 小问",
+      "ok": true,
+      "observed": "客观题未答 1 题；主观题未填 16 个小问。主观题不自动判分，提交后对照参考答案自评；交卷后计时停止。"
+    },
+    {
+      "name": "取消交卷后弹层隐藏且仍在 exam",
+      "ok": true,
+      "observed": "cancel failed"
+    },
+    {
+      "name": "交卷后进入 result 视图",
+      "ok": true,
+      "observed": "result"
+    },
+    {
+      "name": "单选自动判分 32/36",
+      "ok": true,
+      "observed": "32 / 36"
+    },
+    {
+      "name": "非选择题初始自评 0/64，总分 32/100",
+      "ok": true,
+      "observed": {
+        "subj": "0 / 64",
+        "total": "32 / 100"
+      }
+    },
+    {
+      "name": "单选统计对 16 / 错 1 / 未答 1",
+      "ok": true,
+      "observed": "对 16 · 错 1 · 未答 1"
+    },
+    {
+      "name": "结果页注明 16 分显示假设",
+      "ok": true,
+      "observed": "单选自动判分口径：每题 2 分，答对得分，错答/未答 0 分；非选择题不自动判分，只按整题自评，满分 64 分（源未逐题标分，本页按 4 题各 16 分显示）。"
+    },
+    {
+      "name": "交卷后计时器显示已交卷",
+      "ok": true,
+      "observed": {
+        "timer": "已交卷",
+        "state": "已交卷"
+      }
+    },
+    {
+      "name": "Q1 判正确 / Q2 判错误 / Q17 判未作答",
+      "ok": true,
+      "observed": {
+        "q1": "正确",
+        "q2": "错误",
+        "q17": "未作答"
+      }
+    },
+    {
+      "name": "Q2 显示我的答案 A 且错因框可见；Q1 错因框隐藏",
+      "ok": true,
+      "observed": {
+        "yourQ2": "A",
+        "box2Hidden": false,
+        "box1Hidden": true
+      }
+    },
+    {
+      "name": "待回炉清单 2 项（Q2/Q17）",
+      "ok": true,
+      "observed": "Q2 错题R2_RELEARN未选错因 · 原定复测 2027-01-02待回炉进入回炉复测Q17 未答R2_RELEARN未选错因 · 原定复测 2027-01-02待回炉进入回炉复测"
+    },
+    {
+      "name": "待回炉初始状态：2 个复测按钮、0 通过",
+      "ok": true,
+      "observed": {
+        "summary": "待回炉 2 · 已通过 0",
+        "line": "回炉复测：待回炉 2 题 · 已通过 0 题（本地隔离记录，不写 P-204，不等于官方掌握）",
+        "buttons": 2
+      }
+    },
+    {
+      "name": "结果视图 8 图全部加载",
+      "ok": true,
+      "observed": {
+        "count": 8,
+        "loaded": 8
+      }
+    },
+    {
+      "name": "提交状态已写入 localStorage",
+      "ok": true,
+      "observed": {
+        "submitted": true
+      }
+    },
+    {
+      "name": "Q2 错因写入 reading 并显示审题失误",
+      "ok": true,
+      "observed": {
+        "2": "reading"
+      }
+    },
+    {
+      "name": "Q2 复测弹层：标题/原定复测日/4 选项/无默认选中/无反馈",
+      "ok": true,
+      "observed": {
+        "title": "回炉复测 · Q2（单选 2 分）",
+        "sub": "原定复测 2027-01-02 · 错因：审题失误 · 隔离演练可随时重做；提交后显示正误并记录，点击「关闭」回到成绩页。",
+        "radios": 4,
+        "checked": 0,
+        "feedbackHidden": true,
+        "originalChoice": "A",
+        "cloneName": "retest-q2",
+        "cloneChoiceCount": 4
+      }
+    },
+    {
+      "name": "复测克隆不污染原作答单选组",
+      "ok": true,
+      "observed": {
+        "originalChoice": "A",
+        "cloneName": "retest-q2"
+      }
+    },
+    {
+      "name": "未选答案提交：提示先选择且不记入复测记录",
+      "ok": true,
+      "observed": {
+        "feedback": "请先选择一个答案，再提交复测。",
+        "cls": "retest-feedback warn",
+        "state": {
+          "version": "v41-bio2026-exam-v1",
+          "examId": "HB-006-2026-bio",
+          "started": true,
+          "startedAt": 1798773779815,
+          "deadlineAt": 1798778279815,
+          "current": 1,
+          "choices": {
+            "1": "A",
+            "2": "A",
+            "3": "A",
+            "4": "A",
+            "5": "D",
+            "6": "B",
+            "7": "D",
+            "8": "B",
+            "9": "B",
+            "10": "D",
+            "11": "A",
+            "12": "C",
+            "13": "D",
+            "14": "C",
+            "15": "D",
+            "16": "C",
+            "18": "B"
+          },
+          "texts": {
+            "19": {
+              "1": "测试作答：聚乙二醇（PEG）",
+              "2": "测试作答：A、C、F"
+            }
+          },
+          "submitted": true,
+          "submittedAt": 1798773787242,
+          "selfScores": {},
+          "reasons": {
+            "2": "reading"
+          },
+          "review": {}
+        }
+      }
+    },
+    {
+      "name": "Q2 第 1 次复测选 B 判未通过并记录 1 次",
+      "ok": true,
+      "observed": "未通过：你的答案 B，正确答案 C；第 1 次复测未通过，建议回看解析后再次复测。"
+    },
+    {
+      "name": "Q2 未通过后状态：未通过 1 次、仍待回炉、按钮可再次提交",
+      "ok": true,
+      "observed": {
+        "submitText": "再次提交复测",
+        "review": {
+          "attempts": [
+            {
+              "choice": "B",
+              "correct": false,
+              "at": 1798773788293
+            }
+          ],
+          "passed": false,
+          "passedAt": null
+        },
+        "summary": "待回炉 2 · 已通过 0"
+      }
+    },
+    {
+      "name": "Q2 第 2 次复测选 C 通过并写明第 2 次",
+      "ok": true,
+      "observed": "通过：你的答案 C，正确答案 C；第 2 次复测通过，已记录本地回炉通过。"
+    },
+    {
+      "name": "Q2 通过后状态：passed/2 次记录/按钮禁用",
+      "ok": true,
+      "observed": {
+        "attempts": [
+          {
+            "choice": "B",
+            "correct": false,
+            "at": 1798773788293
+          },
+          {
+            "choice": "C",
+            "correct": true,
+            "at": 1798773788586
+          }
+        ],
+        "passed": true,
+        "passedAt": 1798773788586
+      }
+    },
+    {
+      "name": "Q2 通过后清单与汇总：待回炉 1 / 已通过 1",
+      "ok": true,
+      "observed": {
+        "summary": "待回炉 1 · 已通过 1",
+        "line": "回炉复测：待回炉 1 题 · 已通过 1 题（本地隔离记录，不写 P-204，不等于官方掌握）",
+        "review": "Q2 错题R2_RELEARN审题失误 · 原定复测 2027-01-02已通过 ✓ · 复测 2 次Q17 未答R2_RELEARN未选错因 · 原定复测 2027-01-02待回炉进入回炉复测",
+        "q2OpenButtons": 0
+      }
+    },
+    {
+      "name": "关闭复测后清空克隆且 8 图保持",
+      "ok": true,
+      "observed": 8
+    },
+    {
+      "name": "Q17 复测弹层：标题 Q17、未选错因、4 选项",
+      "ok": true,
+      "observed": "回炉复测 · Q17（单选 2 分）"
+    },
+    {
+      "name": "Q17 第 1 次复测选 C 通过并记录",
+      "ok": true,
+      "observed": {
+        "attempts": [
+          {
+            "choice": "C",
+            "correct": true,
+            "at": 1798773789052
+          }
+        ],
+        "passed": true,
+        "passedAt": 1798773789052
+      }
+    },
+    {
+      "name": "全部回炉通过后汇总：待回炉 0 / 已通过 2",
+      "ok": true,
+      "observed": {
+        "summary": "待回炉 0 · 已通过 2",
+        "line": "回炉复测：待回炉 0 题 · 已通过 2 题（本地隔离记录，不写 P-204，不等于官方掌握）"
+      }
+    },
+    {
+      "name": "Q19 自评 11 分后非选择题 11/64、总分 43/100",
+      "ok": true,
+      "observed": {
+        "subjective": "11 / 64",
+        "total": "43 / 100",
+        "self19": 11
+      }
+    },
+    {
+      "name": "自评超过题分被夹到 16",
+      "ok": true,
+      "observed": 16
+    },
+    {
+      "name": "回炉后总分保持 43/100、无待回炉入口",
+      "ok": true,
+      "observed": {
+        "total": "43 / 100",
+        "subjective": "11 / 64",
+        "summary": "待回炉 0 · 已通过 2",
+        "line": "回炉复测：待回炉 0 题 · 已通过 2 题（本地隔离记录，不写 P-204，不等于官方掌握）",
+        "reviewText": "Q2 错题R2_RELEARN审题失误 · 原定复测 2027-01-02已通过 ✓ · 复测 2 次Q17 未答R2_RELEARN未选错因 · 原定复测 2027-01-02已通过 ✓ · 复测 1 次",
+        "openButtons": 0,
+        "imgCount": 8,
+        "imgLoaded": 8
+      }
+    },
+    {
+      "name": "回炉后结果页 8 图仍全部加载",
+      "ok": true,
+      "observed": {
+        "count": 8,
+        "loaded": 8
+      }
+    },
+    {
+      "name": "刷新后仍在 result 且总分 43/100 保持",
+      "ok": true,
+      "observed": {
+        "view": "result",
+        "total": "43 / 100",
+        "subjective": "11 / 64"
+      }
+    },
+    {
+      "name": "刷新后错因/自评/复测通过记录保持",
+      "ok": true,
+      "observed": {
+        "self19": "11",
+        "reason2": "reading",
+        "q2": {
+          "attempts": [
+            {
+              "choice": "B",
+              "correct": false,
+              "at": 1798773788293
+            },
+            {
+              "choice": "C",
+              "correct": true,
+              "at": 1798773788586
+            }
+          ],
+          "passed": true,
+          "passedAt": 1798773788586
+        },
+        "q17": {
+          "attempts": [
+            {
+              "choice": "C",
+              "correct": true,
+              "at": 1798773789052
+            }
+          ],
+          "passed": true,
+          "passedAt": 1798773789052
+        }
+      }
+    },
+    {
+      "name": "刷新后汇总保持 0 待回炉 / 2 通过且无复测入口",
+      "ok": true,
+      "observed": {
+        "summary": "待回炉 0 · 已通过 2",
+        "line": "回炉复测：待回炉 0 题 · 已通过 2 题（本地隔离记录，不写 P-204，不等于官方掌握）",
+        "openButtons": 0
+      }
+    },
+    {
+      "name": "刷新后复测弹层隐藏且无克隆残留",
+      "ok": true,
+      "observed": {
+        "modalHidden": true,
+        "children": 0
+      }
+    },
+    {
+      "name": "刷新后结果页 8 图全部加载",
+      "ok": true,
+      "observed": {
+        "count": 8,
+        "loaded": 8
+      }
+    },
+    {
+      "name": "重新作答清空记录并回入口",
+      "ok": true,
+      "observed": "75:00"
+    },
+    {
+      "name": "运行期无 page error",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "name": "运行期无 console error",
+      "ok": true,
+      "observed": []
+    }
+  ],
+  "durationMs": 13777
+}

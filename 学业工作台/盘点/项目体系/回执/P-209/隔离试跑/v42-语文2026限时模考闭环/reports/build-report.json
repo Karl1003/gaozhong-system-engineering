@@ -1,0 +1,55 @@
+{
+  "schema": "p209/exam-build-report/v1",
+  "builtAt": "2027-01-01",
+  "result": "PASS",
+  "input": {
+    "bank": {
+      "path": "学业工作台/content/quiz/banks/gk2026-hb-YW.json",
+      "bytes": 131043,
+      "sha256": "d6698b3402a06a240904d13689564c65d74ad8617a078245e6ebd7a1179e8e65",
+      "schema": "quiz-bank/v1",
+      "quality": "真题原卷解析版"
+    },
+    "md": {
+      "path": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-002_2026年全国1卷语文高考真题含详解.md",
+      "bytes": 57810,
+      "sha256": "d739064f76107684410e2b5840503279131dd4a90336f2019e5eac9846a42442",
+      "role": "对照 pin（只读，不参与生成）"
+    }
+  },
+  "output": {
+    "data": {
+      "path": "data/exam-model-v1.json",
+      "bytes": 90491,
+      "sha256": "7ce42d68c42a4d8c56175c95b07e228227eb26be7296f30bddd2d7dc4eb90b15"
+    },
+    "html": {
+      "path": "index.html",
+      "bytes": 269541,
+      "sha256": "2ecbc40adcb33a72bec299927671c239d035d72bcb2761c4cc735885c4d39087"
+    }
+  },
+  "counts": {
+    "questions": 22,
+    "singleChoice": 9,
+    "freeResponse": 13,
+    "essay": 1,
+    "fill": 1,
+    "passages": 5,
+    "sections": 7,
+    "totalScore": 150,
+    "objectiveScore": 27,
+    "subjectiveScore": 123,
+    "durationMinutes": 150,
+    "answerKey": "C,D,A,D,C,A,D,D,B"
+  },
+  "assumptions": {
+    "durationNote": "HB-002 源文 L31 原句「本试卷共10页,22小题,满分150分。考试用时150分钟。」；题库 JSON 无时长字段",
+    "note": "题库未标考试时长，按新高考 I 卷语文通行 150 分钟；主观题为整题自评（逐题分值取自源文每题标分），不代表官方评分细则。"
+  },
+  "features": {
+    "examLoop": true,
+    "reviewRetest": true,
+    "passageShared": true
+  }
+}

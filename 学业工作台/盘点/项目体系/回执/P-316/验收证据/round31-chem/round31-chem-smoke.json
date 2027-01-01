@@ -1,0 +1,293 @@
+{
+  "time": "2027-01-01T01:08:06.196Z",
+  "checks": {
+    "页面启动：61 个台面物件模型 + 36 个配方加载，新增铁丝/铜片/锌粒与五孔试管架": {
+      "pass": true,
+      "detail": "{\"models\":61,\"recipes\":36,\"names\":{\"ironWire\":{\"name\":\"铁丝\",\"n\":5},\"copperPieces\":{\"name\":\"铜片\",\"n\":3},\"zincGranules\":{\"name\":\"锌粒\",\"n\":5}},\"rack\":[18,24]}"
+    },
+    "目录唯一底账：chem-iron-conversion 与 chem-bench-iron 均对接到 HX-LAB-2 完整实现": {
+      "pass": true,
+      "detail": "{\"a\":{\"id\":\"HX-LAB-2\",\"subject\":\"HX\",\"book\":\"必修第一册\",\"ch\":\"第三章 铁 金属材料 · 实验活动2\",\"title\":\"铁及其化合物的性质\",\"type\":\"必做\",\"relation\":\"exact\",\"note\":\"两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。\"},\"b\":\"exact\"}"
+    },
+    "打开铁及其化合物的性质 · 多组转化实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-iron-conversion"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-2 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-2 · 铁及其化合物的性质 · 完整实现\n两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。"
+    },
+    "初始台面：五孔试管架 + 5 支预置试管 + 4 只试剂细口瓶 + 1 只淀粉滴瓶 + 铁丝/铜片/锌粒": {
+      "pass": true,
+      "detail": "[\"rack\",\"t1\",\"t2\",\"t3\",\"t4\",\"t5\",\"b_fecl3\",\"b_ki\",\"b_starch\",\"b_feso4\",\"b_kscn\",\"ironWire\",\"copperPieces\",\"zincGranules\"]"
+    },
+    "初态五管颜色：①蓝 CuSO₄、②黄 FeCl₃、③无色水、④浅绿 FeCl₂、⑤紫红 KMnO₄": {
+      "pass": true,
+      "detail": "{\"t1\":[74,152,214],\"t2\":[232,198,86],\"t3\":[210,232,240],\"t4\":[168,206,174],\"t5\":[126,44,146]}"
+    },
+    "拦截：未先加 KI 就滴淀粉给出“顺序不能反”警告，③号不变蓝": {
+      "pass": true,
+      "detail": "{\"msg\":\"顺序不能反：先向③号试管滴 KI 溶液，看到棕黄色后再滴淀粉溶液；先加淀粉看不到 I₂ 生成。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "①号铁丝放入 CuSO₄：铁丝表面析出红色铜（金属丝变色）、蓝色溶液变浅绿，步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把铁丝放入①号 CuSO₄ 溶液：铁丝表面逐渐析出红色铜，蓝色溶液慢慢变浅（浅绿色 Fe²⁺）。Fe + Cu²⁺ = Fe²⁺ + Cu，说明 Fe 的还原性比 Cu 强。\",\"t1\":{\"level\":0.36,\"liquidColor\":[150,198,170],\"metal\":\"fe\",\"metalCoatedAt\":1798765694.1690001,\"metalDissolveAt\":null,\"iodine\":false,\"iodineAt\":null,\"dripAt\":null,\"swirlAt\":1798765693.469},\"phen\":[\"t1:①号铁丝析出红色铜，蓝色变浅\"]}"
+    },
+    "②号铜片放入 FeCl₃ 稀溶液：铜片开始溶解、黄色溶液变蓝绿，步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把铜片放入②号 FeCl₃ 稀溶液并振荡：铜片逐渐溶解，溶液由黄色变为蓝绿色。2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺，说明 Fe³⁺ 的氧化性比 Cu²⁺ 强。\",\"t2\":{\"level\":0.42,\"liquidColor\":[66,152,140],\"metal\":\"cu\",\"metalCoatedAt\":null,\"metalDissolveAt\":1798765696.3690002,\"iodine\":false,\"iodineAt\":null,\"dripAt\":null,\"swirlAt\":1798765695.969},\"phen\":[\"t1:①号铁丝析出红色铜，蓝色变浅\",\"t2:②号铜片溶解，黄色变蓝绿色\"]}"
+    },
+    "③号滴加 FeCl₃ 稀溶液：溶液变浅黄（含 Fe³⁺），步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"level\":0.37,\"liquidColor\":[232,198,86],\"metal\":null,\"metalCoatedAt\":null,\"metalDissolveAt\":null,\"iodine\":false,\"iodineAt\":null,\"dripAt\":null,\"swirlAt\":1798765698.217}"
+    },
+    "③号滴加 KI 溶液：浅黄变棕黄（生成 I₂），步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"t3\":{\"level\":0.39,\"liquidColor\":[188,146,62],\"metal\":null,\"metalCoatedAt\":null,\"metalDissolveAt\":null,\"iodine\":false,\"iodineAt\":null,\"dripAt\":null,\"swirlAt\":1798765699.638},\"phen\":[\"t1:①号铁丝析出红色铜，蓝色变浅\",\"t2:②号铜片溶解，黄色变蓝绿色\",\"t3:③号棕黄色（生成 I₂）\"]}"
+    },
+    "③号滴加淀粉溶液：溶液变深蓝，I₂ 蓝点出现，滴瓶 dripAt 触发，步骤 5 完成": {
+      "pass": true,
+      "detail": "{\"t3\":{\"level\":0.39,\"liquidColor\":[42,58,160],\"metal\":null,\"metalCoatedAt\":null,\"metalDissolveAt\":null,\"iodine\":true,\"iodineAt\":1798765701.349,\"dripAt\":null,\"swirlAt\":1798765701.049},\"b_starch\":{\"level\":0.68,\"metal\":null,\"metalCoatedAt\":null,\"metalDissolveAt\":null,\"iodine\":false,\"iodineAt\":null,\"dripAt\":1798765701.049,\"swirlAt\":null},\"phen\":[\"t1:①号铁丝析出红色铜，蓝色变浅\",\"t2:②号铜片溶解，黄色变蓝绿色\",\"t3:③号深蓝（I₂–淀粉）\"]}"
+    },
+    "④号锌粒放入 FeCl₂ 溶液：锌粒溶解并变暗、浅绿色变浅，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把锌粒放入④号 FeCl₂ 溶液：锌粒逐渐溶解，表面析出深灰色铁，浅绿色溶液慢慢变浅（Zn²⁺ 无色）。Zn + Fe²⁺ = Zn²⁺ + Fe，说明 Zn 的还原性比 Fe 强。\",\"t4\":{\"level\":0.42,\"liquidColor\":[204,226,214],\"metal\":\"zn\",\"metalCoatedAt\":null,\"metalDissolveAt\":1798765703.6160002,\"iodine\":false,\"iodineAt\":null,\"dripAt\":null,\"swirlAt\":1798765703.216},\"phen\":[\"t1:①号铁丝析出红色铜，蓝色变浅\",\"t2:②号铜片溶解，黄色变蓝绿色\",\"t3:③号深蓝（I₂–淀粉）\",\"t4:④号锌粒溶解，浅绿色变浅\"]}"
+    },
+    "⑤号滴加 FeSO₄ 溶液：紫红色褪去，溶液变浅黄（生成 Fe³⁺），步骤 7 完成": {
+      "pass": true,
+      "detail": "{\"t5\":{\"level\":0.36,\"liquidColor\":[232,220,188],\"metal\":null,\"metalCoatedAt\":null,\"metalDissolveAt\":null,\"iodine\":false,\"iodineAt\":null,\"dripAt\":null,\"swirlAt\":1798765705.553},\"phen\":[\"t1:①号铁丝析出红色铜，蓝色变浅\",\"t2:②号铜片溶解，黄色变蓝绿色\",\"t3:③号深蓝（I₂–淀粉）\",\"t4:④号锌粒溶解，浅绿色变浅\",\"t5:⑤号紫色褪去，溶液变浅黄\"]}"
+    },
+    "⑤号滴加 KSCN 溶液：溶液变血红色，五组转化全部完成，步骤 8 完成": {
+      "pass": true,
+      "detail": "{\"t5\":{\"level\":0.4,\"liquidColor\":[176,28,22],\"metal\":null,\"metalCoatedAt\":null,\"metalDissolveAt\":null,\"iodine\":false,\"iodineAt\":null,\"dripAt\":null,\"swirlAt\":1798765707.662},\"steps\":[true,true,true,true,true,true,true,true,false],\"phen\":[\"t1:①号铁丝析出红色铜，蓝色变浅\",\"t2:②号铜片溶解，黄色变蓝绿色\",\"t3:③号深蓝（I₂–淀粉）\",\"t4:④号锌粒溶解，浅绿色变浅\",\"t5:⑤号滴 KSCN 变血红色\",\"rack:五组转化完成：Fe、Fe²⁺、Fe³⁺ 相互转化\"]}"
+    },
+    "终态结论：含五组离子方程式、血红色检验、氧化性/还原性顺序": {
+      "pass": true,
+      "detail": "\"①Fe+Cu²⁺=Fe²⁺+Cu，铁丝析出红色铜、蓝色变浅；②2Fe³⁺+Cu=2Fe²⁺+Cu²⁺，铜片溶解、黄色变蓝绿；③2Fe³⁺+2I⁻=2Fe²⁺+I₂，棕黄后滴淀粉变深蓝；④Zn+Fe²⁺=Zn²⁺+Fe，锌粒溶解、浅绿色变浅；⑤5Fe²⁺+MnO₄⁻+8H⁺=5Fe³⁺+Mn²⁺+4H₂O，紫红褪去变浅黄，滴KSCN变血红色。氧化性MnO₄⁻(H⁺)＞Cl₂＞Fe³⁺＞Cu²⁺＞Fe²⁺，还原性Zn＞Fe＞Cu＞Fe²⁺。\""
+    },
+    "五孔试管架动作：五支试管回到各自孔位": {
+      "pass": true,
+      "detail": "{\"init\":{\"t1\":{\"x\":-0.4,\"z\":-0.08},\"t2\":{\"x\":-0.31,\"z\":-0.08},\"t3\":{\"x\":-0.22,\"z\":-0.08},\"t4\":{\"x\":-0.13,\"z\":-0.08},\"t5\":{\"x\":-0.04,\"z\":-0.08}},\"after\":{\"t1\":{\"x\":-0.4,\"z\":-0.08},\"t2\":{\"x\":-0.31,\"z\":-0.08},\"t3\":{\"x\":-0.22,\"z\":-0.08},\"t4\":{\"x\":-0.13,\"z\":-0.08},\"t5\":{\"x\":-0.04,\"z\":-0.08}}}"
+    },
+    "记入实验记录本：目录卡 HX-LAB-2、结论含五组反应与血红色、现象与操作时间线完整": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"铁及其化合物的性质 · Fe、Fe²⁺、Fe³⁺ 的多组转化\",\"catalog\":{\"id\":\"HX-LAB-2\",\"title\":\"铁及其化合物的性质\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"conclusion\":{\"title\":\"铁及其化合物的性质 · Fe、Fe²⁺、Fe³⁺ 的多组转化\",\"lines\":[\"① 铁丝放入 CuSO₄ 溶液：铁丝表面析出红色铜，蓝色溶液变浅绿，Fe + Cu²⁺ = Fe²⁺ + Cu，说明 Fe 的还原性比 Cu 强、Cu²⁺ 的氧化性比 Fe²⁺ 强。\",\"② 铜片放入 FeCl₃ 稀溶液：铜片溶解，黄色溶液变蓝绿色，2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺，说明 Fe³⁺ 的氧化性比 Cu²⁺ 强。\",\"③ 向稀 FeCl₃ 溶液中滴 KI 溶液：溶液由浅黄变棕黄，2Fe³⁺ + 2I⁻ = 2Fe²⁺ + I₂；再滴淀粉溶液变深蓝色，证实生成 I₂，说明 Fe³⁺ 的氧化性比 I₂ 强。\",\"④ 锌粒放入 FeCl₂ 溶液：锌粒溶解并变暗，浅绿色溶液变浅，Zn + Fe²⁺ = Zn²⁺ + Fe，说明 Zn 的还原性比 Fe 强。\",\"⑤ 向酸性 KMnO₄ 溶液中滴加 FeSO₄ 溶液至紫红色褪去：5Fe²⁺ + MnO₄⁻ + 8H⁺ = 5Fe³⁺ + Mn²⁺ + 4H₂O，溶液变浅黄；再滴 KSCN 溶液变血红色，证明 Fe²⁺ 被氧化为 Fe³⁺。若 KMnO₄ 过量（紫色不褪），再加 KSCN 变红不能说明原溶液本来含 Fe³⁺。\",\"结论：Fe 有还原性，Fe³⁺ 有较强氧化性，Fe²⁺ 既有氧化性又有还原性；氧化性 MnO₄⁻(H⁺) ＞ Cl₂ ＞ Fe³⁺ ＞ Cu²⁺ ＞ Fe²⁺，还原性 Zn ＞ Fe ＞ Cu ＞ Fe²⁺。\"]},\"phen\":[\"①号铁丝析出红色铜，蓝色变浅\",\"②号铜片溶解，黄色变蓝绿色\",\"③号深蓝（I₂–淀粉）\",\"④号锌粒溶解，浅绿色变浅\",\"⑤号滴 KSCN 变血红色\",\"五组转化完成：Fe、Fe²⁺、Fe³⁺ 相互转化\"]}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 61,
+      "recipes": 36,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-2",
+          "subject": "HX",
+          "book": "必修第一册",
+          "ch": "第三章 铁 金属材料 · 实验活动2",
+          "title": "铁及其化合物的性质",
+          "type": "必做",
+          "relation": "exact",
+          "note": "两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-2",
+            "subject": "HX",
+            "book": "必修第一册",
+            "ch": "第三章 铁 金属材料 · 实验活动2",
+            "title": "铁及其化合物的性质",
+            "type": "必做",
+            "relation": "exact",
+            "note": "两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。"
+          }
+        ],
+        "relation": "exact",
+        "note": "两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。",
+        "extension": null
+      },
+      "old": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-2",
+          "subject": "HX",
+          "book": "必修第一册",
+          "ch": "第三章 铁 金属材料 · 实验活动2",
+          "title": "铁及其化合物的性质",
+          "type": "必做",
+          "relation": "exact",
+          "note": "两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-2",
+            "subject": "HX",
+            "book": "必修第一册",
+            "ch": "第三章 铁 金属材料 · 实验活动2",
+            "title": "铁及其化合物的性质",
+            "type": "必做",
+            "relation": "exact",
+            "note": "两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。"
+          }
+        ],
+        "relation": "exact",
+        "note": "两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。",
+        "extension": null
+      },
+      "names": {
+        "ironWire": {
+          "name": "铁丝",
+          "n": 5
+        },
+        "copperPieces": {
+          "name": "铜片",
+          "n": 3
+        },
+        "zincGranules": {
+          "name": "锌粒",
+          "n": 5
+        }
+      },
+      "rack3": 18,
+      "rack5": 24
+    },
+    "badge": "目录卡 HX-LAB-2 · 铁及其化合物的性质 · 完整实现\n两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。",
+    "layout": [
+      {
+        "uid": "rack",
+        "model": "testTubeRack",
+        "x": -0.22,
+        "z": -0.08
+      },
+      {
+        "uid": "t1",
+        "model": "testTube",
+        "x": -0.4,
+        "z": -0.08
+      },
+      {
+        "uid": "t2",
+        "model": "testTube",
+        "x": -0.31,
+        "z": -0.08
+      },
+      {
+        "uid": "t3",
+        "model": "testTube",
+        "x": -0.22,
+        "z": -0.08
+      },
+      {
+        "uid": "t4",
+        "model": "testTube",
+        "x": -0.13,
+        "z": -0.08
+      },
+      {
+        "uid": "t5",
+        "model": "testTube",
+        "x": -0.04,
+        "z": -0.08
+      },
+      {
+        "uid": "b_fecl3",
+        "model": "reagentBottle",
+        "x": 0.05,
+        "z": -0.25
+      },
+      {
+        "uid": "b_ki",
+        "model": "reagentBottle",
+        "x": 0.19,
+        "z": -0.25
+      },
+      {
+        "uid": "b_starch",
+        "model": "dropperBottle",
+        "x": 0.33,
+        "z": -0.24
+      },
+      {
+        "uid": "b_feso4",
+        "model": "reagentBottle",
+        "x": 0.12,
+        "z": 0.02
+      },
+      {
+        "uid": "b_kscn",
+        "model": "reagentBottle",
+        "x": 0.27,
+        "z": 0.02
+      },
+      {
+        "uid": "ironWire",
+        "model": "ironWire",
+        "x": -0.02,
+        "z": 0.18
+      },
+      {
+        "uid": "copperPieces",
+        "model": "copperPieces",
+        "x": 0.13,
+        "z": 0.19
+      },
+      {
+        "uid": "zincGranules",
+        "model": "zincGranules",
+        "x": 0.28,
+        "z": 0.18
+      }
+    ],
+    "result": {
+      "ok": true,
+      "title": "铁及其化合物的性质 · Fe、Fe²⁺、Fe³⁺ 的多组转化",
+      "sum": "①Fe+Cu²⁺=Fe²⁺+Cu，铁丝析出红色铜、蓝色变浅；②2Fe³⁺+Cu=2Fe²⁺+Cu²⁺，铜片溶解、黄色变蓝绿；③2Fe³⁺+2I⁻=2Fe²⁺+I₂，棕黄后滴淀粉变深蓝；④Zn+Fe²⁺=Zn²⁺+Fe，锌粒溶解、浅绿色变浅；⑤5Fe²⁺+MnO₄⁻+8H⁺=5Fe³⁺+Mn²⁺+4H₂O，紫红褪去变浅黄，滴KSCN变血红色。氧化性MnO₄⁻(H⁺)＞Cl₂＞Fe³⁺＞Cu²⁺＞Fe²⁺，还原性Zn＞Fe＞Cu＞Fe²⁺。",
+      "lines": [
+        "① 铁丝放入 CuSO₄ 溶液：铁丝表面析出红色铜，蓝色溶液变浅绿，Fe + Cu²⁺ = Fe²⁺ + Cu，说明 Fe 的还原性比 Cu 强、Cu²⁺ 的氧化性比 Fe²⁺ 强。",
+        "② 铜片放入 FeCl₃ 稀溶液：铜片溶解，黄色溶液变蓝绿色，2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺，说明 Fe³⁺ 的氧化性比 Cu²⁺ 强。",
+        "③ 向稀 FeCl₃ 溶液中滴 KI 溶液：溶液由浅黄变棕黄，2Fe³⁺ + 2I⁻ = 2Fe²⁺ + I₂；再滴淀粉溶液变深蓝色，证实生成 I₂，说明 Fe³⁺ 的氧化性比 I₂ 强。",
+        "④ 锌粒放入 FeCl₂ 溶液：锌粒溶解并变暗，浅绿色溶液变浅，Zn + Fe²⁺ = Zn²⁺ + Fe，说明 Zn 的还原性比 Fe 强。",
+        "⑤ 向酸性 KMnO₄ 溶液中滴加 FeSO₄ 溶液至紫红色褪去：5Fe²⁺ + MnO₄⁻ + 8H⁺ = 5Fe³⁺ + Mn²⁺ + 4H₂O，溶液变浅黄；再滴 KSCN 溶液变血红色，证明 Fe²⁺ 被氧化为 Fe³⁺。若 KMnO₄ 过量（紫色不褪），再加 KSCN 变红不能说明原溶液本来含 Fe³⁺。",
+        "结论：Fe 有还原性，Fe³⁺ 有较强氧化性，Fe²⁺ 既有氧化性又有还原性；氧化性 MnO₄⁻(H⁺) ＞ Cl₂ ＞ Fe³⁺ ＞ Cu²⁺ ＞ Fe²⁺，还原性 Zn ＞ Fe ＞ Cu ＞ Fe²⁺。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "铁及其化合物的性质 · Fe、Fe²⁺、Fe³⁺ 的多组转化",
+      "catalog": {
+        "id": "HX-LAB-2",
+        "title": "铁及其化合物的性质",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "conclusion": {
+        "title": "铁及其化合物的性质 · Fe、Fe²⁺、Fe³⁺ 的多组转化",
+        "lines": [
+          "① 铁丝放入 CuSO₄ 溶液：铁丝表面析出红色铜，蓝色溶液变浅绿，Fe + Cu²⁺ = Fe²⁺ + Cu，说明 Fe 的还原性比 Cu 强、Cu²⁺ 的氧化性比 Fe²⁺ 强。",
+          "② 铜片放入 FeCl₃ 稀溶液：铜片溶解，黄色溶液变蓝绿色，2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺，说明 Fe³⁺ 的氧化性比 Cu²⁺ 强。",
+          "③ 向稀 FeCl₃ 溶液中滴 KI 溶液：溶液由浅黄变棕黄，2Fe³⁺ + 2I⁻ = 2Fe²⁺ + I₂；再滴淀粉溶液变深蓝色，证实生成 I₂，说明 Fe³⁺ 的氧化性比 I₂ 强。",
+          "④ 锌粒放入 FeCl₂ 溶液：锌粒溶解并变暗，浅绿色溶液变浅，Zn + Fe²⁺ = Zn²⁺ + Fe，说明 Zn 的还原性比 Fe 强。",
+          "⑤ 向酸性 KMnO₄ 溶液中滴加 FeSO₄ 溶液至紫红色褪去：5Fe²⁺ + MnO₄⁻ + 8H⁺ = 5Fe³⁺ + Mn²⁺ + 4H₂O，溶液变浅黄；再滴 KSCN 溶液变血红色，证明 Fe²⁺ 被氧化为 Fe³⁺。若 KMnO₄ 过量（紫色不褪），再加 KSCN 变红不能说明原溶液本来含 Fe³⁺。",
+          "结论：Fe 有还原性，Fe³⁺ 有较强氧化性，Fe²⁺ 既有氧化性又有还原性；氧化性 MnO₄⁻(H⁺) ＞ Cl₂ ＞ Fe³⁺ ＞ Cu²⁺ ＞ Fe²⁺，还原性 Zn ＞ Fe ＞ Cu ＞ Fe²⁺。"
+        ]
+      },
+      "phen": [
+        "①号铁丝析出红色铜，蓝色变浅",
+        "②号铜片溶解，黄色变蓝绿色",
+        "③号深蓝（I₂–淀粉）",
+        "④号锌粒溶解，浅绿色变浅",
+        "⑤号滴 KSCN 变血红色",
+        "五组转化完成：Fe、Fe²⁺、Fe³⁺ 相互转化"
+      ]
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 18,
+    "total": 18,
+    "jsErrors": 0
+  }
+}

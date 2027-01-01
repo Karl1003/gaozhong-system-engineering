@@ -8,6 +8,9 @@
   var MARK = C.box(0.014, 0.002, 0.002), GLOSS = C.box(0.006, 0.12, 0.003), DOT = C.sphere(0.005, 6, 4), BUB = C.sphere(0.0035, 6, 4), SED = C.cylinder(0.0215, 0.0175, 0.016, 12, true);
   var OILS = C.cylinder(0.0175, 0.0175, 0.0022, 12, true), OILD = C.sphere(0.0028, 6, 4);
   var FOAM = C.cylinder(0.018, 0.019, 0.0065, 12, true), FOAMB = C.sphere(0.0058, 6, 4), PDOT = C.sphere(0.0028, 6, 4), PWDSED = C.cylinder(0.0205, 0.0185, 0.015, 12, true);
+  var MWIRE_A = C.cylinder(0.0024, 0.0024, 0.105, 6, true), MWIRE_B = C.cylinder(0.0024, 0.0024, 0.062, 6, true);
+  var MPLATE_A = C.box(0.016, 0.054, 0.0036), MPLATE_B = C.box(0.013, 0.042, 0.0032);
+  var MZINC = C.sphere(0.0062, 7, 4), MGRAIN = C.sphere(0.0034, 6, 4);
   M.add('testTube', '试管', '玻璃试管：用于少量试剂的反应与比色（如浓度对化学平衡的影响）。可放在试管架上；加热时须用试管夹并先均匀预热，管口不能对着人。', [0.075, 0.23, 0.075], function (d, t) {
     d = d || {};
     var out = [], glass = [196, 226, 236], tm = M.sec(t), lvl = Math.max(0, Math.min(1, M.ramp(d, t, 'level', 0.8)));
@@ -63,6 +66,39 @@
             var ang = si * 1.57 + sp2 * 9.5;
             out.push(it(DOT, [Math.cos(ang) * 0.011, 0.03 + pick.h * 0.8 + Math.sin(sp2 * 6.28 + si) * 0.009, Math.sin(ang) * 0.011], [242, 248, 250], { alpha: 0.5 * sfade }));
           }
+        }
+      }
+    }
+    if (d.metal) {
+      var mcoated = d.metalCoatedAt != null ? M.ease(M.prog(d, t, 'metalCoated', d.metalCoatedDur || 2.2)) : 0;
+      var mdiss = d.metalDissolveAt != null ? M.ease(M.prog(d, t, 'metalDissolve', d.metalDissolveDur || 2.6)) : 0;
+      if (d.metal === 'fe') {
+        var icol = M.mix([104, 110, 116], [198, 108, 60], mcoated * 0.92);
+        out.push(it(MWIRE_A, [-0.002, 0.084, 0.008], icol, { rot: [0, 0, 0.18], decal: 3.12, spec: 0.7 }));
+        out.push(it(MWIRE_B, [0.004, 0.082, 0.010], icol, { rot: [0, 0, -0.3], decal: 3.12, spec: 0.7 }));
+        if (mcoated > 0.04) {
+          for (var mi = 0; mi < 6; mi++) out.push(it(MGRAIN, [-0.006 + (mi % 3) * 0.006, 0.052 + mi * 0.012, 0.012 + (mi % 2) * 0.002], [204, 110, 62], { alpha: 0.9 * mcoated, scale: 0.8 + mcoated * 0.4, decal: 3.14, spec: 0.55 }));
+        }
+      } else if (d.metal === 'cu') {
+        var cs = Math.max(0.08, 1 - 0.86 * mdiss), ca = 0.95 * (1 - 0.72 * mdiss);
+        out.push(it(MPLATE_A, [-0.004, 0.028 + 0.027 * cs, 0.008], [188, 100, 58], { rot: [0.1, 0.25, 0.12], scale: cs, alpha: ca, decal: 3.12, spec: 0.75 }));
+        out.push(it(MPLATE_B, [0.007, 0.026 + 0.021 * cs, 0.011], [202, 114, 66], { rot: [-0.08, -0.35, -0.15], scale: cs, alpha: ca * 0.96, decal: 3.12, spec: 0.75 }));
+      } else if (d.metal === 'zn') {
+        var zs = Math.max(0.12, 1 - 0.68 * mdiss), za = 0.95 * (1 - 0.45 * mdiss);
+        var zcol = M.mix([168, 176, 178], [88, 92, 96], mdiss * 0.85);
+        var zpos = [[-0.008, 0.04, 0.009], [0.007, 0.045, 0.011], [-0.003, 0.058, 0.008], [0.01, 0.036, 0.006], [-0.011, 0.031, 0.007]];
+        for (var zi = 0; zi < zpos.length; zi++) out.push(it(MZINC, zpos[zi], zi % 2 ? zcol : M.mix(zcol, [140, 146, 150], 0.25), { alpha: za, scale: zs * (0.85 + (zi % 3) * 0.12), decal: 3.12, spec: 0.6 }));
+        if (mdiss > 0.3) {
+          for (var zr = 0; zr < 4; zr++) out.push(it(MGRAIN, [Math.cos(zr * 1.6) * 0.010, 0.034 + (zr % 2) * 0.006, 0.013], [74, 78, 84], { alpha: 0.85 * Math.min(1, (mdiss - 0.3) / 0.4), scale: 0.9, decal: 3.14 }));
+        }
+      }
+    }
+    if (d.iodine) {
+      var io = d.iodineAt != null ? M.ease(M.prog(d, t, 'iodine', d.iodineDur || 1.4)) : 1;
+      if (io > 0.02) {
+        for (var ii = 0; ii < 8; ii++) {
+          var ia = ii * 1.57 + tm * 0.55, ir = 0.005 + (ii % 3) * 0.0035;
+          out.push(it(DOT, [Math.cos(ia) * ir, 0.042 + ((ii * 0.061 + 0.1) % 0.45) * 0.095, 0.016 + Math.abs(Math.sin(ia)) * 0.002], [28, 42, 128], { alpha: 0.52 * io, scale: 0.72, decal: 3.16 }));
         }
       }
     }

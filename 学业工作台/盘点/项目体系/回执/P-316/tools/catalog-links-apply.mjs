@@ -31,7 +31,7 @@ const links = {
   'HX-LAB-7': { recipeIds: ['chem-bench-rate', 'chem-rate-catalyst'], relation: 'exact', note: '3D 台面拆成两个连续配方：chem-bench-rate 覆盖浓度对照（0.10 与 0.05 mol/L，加酸后终浓度与“1 mL 0.10 mol/L 补 1 mL 水”相当）与温度对照（25℃ 与 60℃ 水浴）；chem-rate-catalyst 覆盖 H₂O₂ 在无催化剂、FeCl₃、MnO₂ 条件下的气泡快慢与泡沫对比，并用空白对照控制变量' },
   'HX-LAB-4': { recipeIds: ['chem-bench-salt'], relation: 'related', note: '目录卡为化学沉淀法去除杂质离子（BaCl₂/NaOH/Na₂CO₃）；3D 台面为溶解—过滤—蒸发的粗盐提纯，属前置物理除杂，不互相替代' },
   'HX-LAB-2.10': { recipeIds: ['chem-instrument-volflask'], relation: 'exact', note: '' },
-  'HX-LAB-2': { recipeIds: ['chem-bench-iron'], relation: 'partial', note: '3D 台面覆盖 Fe³⁺/Fe²⁺ 转化、KSCN 检验、Fe(OH)₂ 氧化等；目录卡还含 CuSO₄/Fe、FeCl₃/Cu、KI-淀粉、FeCl₂/Zn、酸性 KMnO₄ 等组' },
+  'HX-LAB-2': { recipeIds: ['chem-bench-iron', 'chem-iron-conversion'], relation: 'exact', note: '两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。' },
   'WL-04': { recipeIds: ['phy-mech-spring'], relation: 'exact', note: '' },
   'WL-19': { recipeIds: ['phy-optics-double'], relation: 'exact', note: '' },
   'WL-13': { recipeIds: ['phy-elec'], relation: 'partial', note: '3D 台面为伏安法测电阻；目录卡还要求螺旋测微器测直径、测有效长度并计算电阻率' },

@@ -291,6 +291,7 @@
         if($('#chem-balance')) $('#chem-balance').style.display=which==='balance'?'':'none';
         if($('#chem-limit')) $('#chem-limit').style.display=which==='limit'?'':'none';
         if($('#chem-electrochem')) $('#chem-electrochem').style.display=which==='electrochem'?'':'none';
+        if($('#chem-oxid')) $('#chem-oxid').style.display=which==='oxid'?'':'none';
         if($('#chem-exam')) $('#chem-exam').style.display=which==='chem-exam'?'':'none';
         if($('#chem-planar')) $('#chem-planar').style.display=which==='planar'?'':'none';
         if(which==='planar' && window.LabPlanarHost) window.LabPlanarHost.show('chem');
@@ -298,6 +299,9 @@
         if(which==='balance' && window.ChemBalance) window.ChemBalance.onShow();
         if(which==='limit' && window.ChemLimit) window.ChemLimit.onShow();
         if(which==='electrochem' && window.ChemElectrochem) window.ChemElectrochem.onShow();
+        if(which!=='oxid' && window.ChemOxid && window.ChemOxid.onHide) window.ChemOxid.onHide();
+        if(which!=='electrochem' && window.ChemElectrochem && window.ChemElectrochem.onHide) window.ChemElectrochem.onHide();
+        if(which==='oxid' && window.ChemOxid) window.ChemOxid.onShow();
         if(which==='chem-exam' && window.ChemExam) window.ChemExam.onShow();
       });
     });

@@ -1,0 +1,118 @@
+{
+  "stage": "阶段D-乙醇催化氧化交互实验（ChemOxid v1.0.0）与 chem:electrochem / chem:oxid 流程教练补位",
+  "date": "2027-01-01",
+  "module": "ChemOxid",
+  "version": "1.0.0",
+  "related": {
+    "LabProcedures": "chem:electrochem + chem:oxid",
+    "LabCoachData": "LABS/PREDICT +2",
+    "LabDataBridge": "1.20.0（仅加来源标签/配色/终端回跳，未升版本号）"
+  },
+  "bridgeVersion": "1.20.0",
+  "runtimeFilesAdded": 2,
+  "files": {
+    "zones/lab/chem-oxid.js": { "version": "1.0.0", "lines": 646 },
+    "zones/lab/chem-oxid.css": { "lines": 38 },
+    "zones/lab/化学演示.html": { "changed": true },
+    "zones/lab/chem-basics.js": { "changed": true },
+    "zones/lab/plugin.json": { "changed": true },
+    "zones/lab/lab-v2.js": { "lines": 643 },
+    "zones/lab/lab-procedures.js": { "lines": 574 },
+    "zones/lab/lab-coach-data.js": { "lines": 295 },
+    "zones/lab/lab-data-bridge.js": { "changed": true },
+    "scripts/check-chem-oxid.cjs": { "cases": 21 },
+    "scripts/check-phy-ampere.cjs": { "changed": true },
+    "scripts/check-phy-mass.cjs": { "changed": true },
+    "scripts/check-phy-selector.cjs": { "changed": true }
+  },
+  "checks": {
+    "check-chem-oxid": { "pass": true, "cases": 21 },
+    "check-lab-contract": {
+      "pass": true,
+      "modules": 106,
+      "support": 82,
+      "pages": 19,
+      "runtime": 217,
+      "legacy": 5
+    },
+    "check-js-all": { "total": 42, "failed": 0 },
+    "check-lab-data-bridge": { "pass": true, "cases": 33 }
+  },
+  "smoke": {
+    "script": "smoke-chem-oxid.mjs",
+    "worktree": {
+      "result": "result/chem-oxid-smoke.json",
+      "pass": true,
+      "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] }
+    },
+    "cleanTree": {
+      "baseCommit": "f96f851c",
+      "result": "result-clean/result/chem-oxid-smoke.json",
+      "pass": true,
+      "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] }
+    },
+    "screenshots": [
+      "oxid-initial.png",
+      "oxid-hot.png",
+      "oxid-reduced.png",
+      "oxid-auto-3cycles.png",
+      "oxid-narrow-390.png"
+    ]
+  },
+  "keyValues": {
+    "initial": {
+      "wireG": 0.64,
+      "nCuMmol": 10.0,
+      "theoryMmol": 10.0,
+      "phase": "待加热",
+      "tempC": 25,
+      "oxide": 0,
+      "flowSteps": 5,
+      "stepOnIdx": 0,
+      "tips": 4
+    },
+    "hot": {
+      "lampOn": true,
+      "tempC": 510.19,
+      "oxide": 1,
+      "coverPct": 100,
+      "phase": "已变黑 · 趁热插入",
+      "stepOnIdx": 1
+    },
+    "dipped": {
+      "pos": "tube",
+      "cycles": 1,
+      "oxide": 0,
+      "tempC": 290.74,
+      "acetaldehydeMmol": 10.0,
+      "o2Mmol": 4.997,
+      "phase": "已变红 · 可重复",
+      "pulseClass": true,
+      "rows": 1
+    },
+    "saved": {
+      "notebookCount": 1,
+      "bridgeSource": "chem-oxid",
+      "bridgeSubject": "chem",
+      "bridgeStationId": "bench",
+      "experiment": "乙醇的催化氧化"
+    },
+    "auto": {
+      "cycles": 3,
+      "acetaldehydeMmol": 28.27,
+      "o2Mmol": 14.14,
+      "rows": 3,
+      "countText": "3 条"
+    },
+    "narrow": {
+      "canvas": { "w": 318, "h": 308 },
+      "docOverflow": false,
+      "panelOverflow": false,
+      "sticky": { "pos": "fixed", "w": 89, "h": 30 },
+      "note": { "pos": "fixed", "w": 162, "h": 31 }
+    }
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

@@ -1,0 +1,302 @@
+{
+  "page": "化学演示.html#oxid",
+  "checks": {
+    "ver": "1.0.0",
+    "hasInit": true,
+    "visible": true,
+    "tab": "oxid",
+    "panelDisplay": "block",
+    "hash": "#oxid",
+    "steps": 5,
+    "stepOn": 1,
+    "stepOnIdx": 0,
+    "tips": 4,
+    "eq": "总反应：2CH₃CH₂OH + O₂ —Cu、Δ→ 2CH₃CHO + 2H₂O",
+    "phase": "待加热",
+    "temp": "25 °C",
+    "cover": "0 %",
+    "yieldTxt": "0.00 mmol",
+    "cyclesTxt": "0 次",
+    "theory": "10.00 mmol",
+    "tag": "待加热",
+    "phen": "点燃酒精灯，用外焰灼烧螺旋状铜丝，观察颜色变化。",
+    "hint": "点燃酒精灯，用外焰灼烧螺旋状铜丝，观察颜色变化。",
+    "count": "0 条",
+    "massLbl": "0.64 g · n(Cu) 10.00 mmol",
+    "canvas": {
+      "w": 766,
+      "h": 388
+    },
+    "rows": 1,
+    "rowText": "还没有记录：完成一次「灼烧变黑 → 插入乙醇变红」后自动记入",
+    "fullLink": "全真实验室.html#station-bench",
+    "state": {
+      "lampOn": false,
+      "pos": "air",
+      "tempC": 25,
+      "oxide": 0,
+      "cycles": 0,
+      "acetaldehydeMmol": 0,
+      "o2Mmol": 0,
+      "wireG": 0.64,
+      "lastEvent": ""
+    },
+    "stRows": 0,
+    "autoOn": false,
+    "autoTarget": 0,
+    "pulse": false,
+    "reduced": false,
+    "artClass": "apparatus",
+    "sticky": {
+      "sticky": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 89,
+        "h": 30
+      },
+      "note": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 162,
+        "h": 32
+      }
+    },
+    "docOverflow": false,
+    "panelOverflow": false
+  },
+  "hot": {
+    "ver": "1.0.0",
+    "hasInit": true,
+    "visible": true,
+    "tab": "oxid",
+    "panelDisplay": "block",
+    "hash": "#oxid",
+    "steps": 5,
+    "stepOn": 1,
+    "stepOnIdx": 1,
+    "tips": 4,
+    "eq": "总反应：2CH₃CH₂OH + O₂ —Cu、Δ→ 2CH₃CHO + 2H₂O",
+    "phase": "已变黑 · 趁热插入",
+    "temp": "510 °C",
+    "cover": "100 %",
+    "yieldTxt": "0.00 mmol",
+    "cyclesTxt": "0 次",
+    "theory": "10.00 mmol",
+    "tag": "已变黑 · 趁热插入",
+    "phen": "CuO 已生成，立即移出火焰并趁热插入乙醇中：CuO 被乙醇还原。",
+    "hint": "酒精灯已点燃：用外焰灼烧铜丝至完全变黑。",
+    "count": "0 条",
+    "massLbl": "0.64 g · n(Cu) 10.00 mmol",
+    "canvas": {
+      "w": 766,
+      "h": 388
+    },
+    "rows": 1,
+    "rowText": "还没有记录：完成一次「灼烧变黑 → 插入乙醇变红」后自动记入",
+    "fullLink": "全真实验室.html#station-bench",
+    "state": {
+      "lampOn": true,
+      "pos": "air",
+      "tempC": 510.1922137443539,
+      "oxide": 1,
+      "cycles": 0,
+      "acetaldehydeMmol": 0,
+      "o2Mmol": 4.997048836070023,
+      "wireG": 0.64,
+      "lastEvent": "酒精灯已点燃：用外焰灼烧铜丝至完全变黑。"
+    },
+    "stRows": 0,
+    "autoOn": false,
+    "autoTarget": 0,
+    "pulse": false,
+    "reduced": false,
+    "artClass": "apparatus",
+    "sticky": {
+      "sticky": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 89,
+        "h": 30
+      },
+      "note": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 162,
+        "h": 32
+      }
+    },
+    "docOverflow": false,
+    "panelOverflow": false
+  },
+  "dipped": {
+    "ver": "1.0.0",
+    "hasInit": true,
+    "visible": true,
+    "tab": "oxid",
+    "panelDisplay": "block",
+    "hash": "#oxid",
+    "steps": 5,
+    "stepOn": 1,
+    "stepOnIdx": 4,
+    "tips": 4,
+    "eq": "总反应：2CH₃CH₂OH + O₂ —Cu、Δ→ 2CH₃CHO + 2H₂O",
+    "phase": "已变红 · 可重复",
+    "temp": "301 °C",
+    "cover": "0 %",
+    "yieldTxt": "10.00 mmol",
+    "cyclesTxt": "1 次",
+    "theory": "10.00 mmol",
+    "tag": "已变红 · 可重复",
+    "phen": "铜丝已恢复红色 Cu；取出后可再次灼烧，反复 2～3 次现象更明显。",
+    "hint": "第 1 次循环完成：CuO 由覆盖 100% 还原为 Cu，本轮生成乙醛 10.00 mmol。",
+    "count": "1 条",
+    "massLbl": "0.64 g · n(Cu) 10.00 mmol",
+    "canvas": {
+      "w": 766,
+      "h": 388
+    },
+    "rows": 1,
+    "rowText": "10.64100%10.0010.00",
+    "fullLink": "全真实验室.html#station-bench",
+    "state": {
+      "lampOn": false,
+      "pos": "tube",
+      "tempC": 290.74372891691564,
+      "oxide": 0,
+      "cycles": 1,
+      "acetaldehydeMmol": 10.000000000000012,
+      "o2Mmol": 4.997048836070023,
+      "wireG": 0.64,
+      "lastEvent": "第 1 次循环完成：CuO 由覆盖 100% 还原为 Cu，本轮生成乙醛 10.00 mmol。"
+    },
+    "stRows": 1,
+    "autoOn": false,
+    "autoTarget": 0,
+    "pulse": true,
+    "reduced": false,
+    "artClass": "apparatus ox-pulse",
+    "sticky": {
+      "sticky": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 89,
+        "h": 30
+      },
+      "note": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 162,
+        "h": 32
+      }
+    },
+    "docOverflow": false,
+    "panelOverflow": false,
+    "pulseSeen": true
+  },
+  "saved": {
+    "nbCount": 1,
+    "nbLast": {
+      "time": "2027/1/1 09:55:36",
+      "lab": "化学",
+      "experiment": "乙醇的催化氧化",
+      "summary": "乙醇的催化氧化：铜丝 0.64 g（n(Cu) 10.00 mmol）；阶段「已变红 · 可重复」；完成 1 次循环；累计乙醛 10.00 mmol；消耗 O₂ 5.00 mmol；总反应 2CH₃CH₂OH + O₂ —Cu、Δ→ 2CH₃CHO + 2H₂O"
+    },
+    "rec": {
+      "time": "2027-01-01T01:55:36.425Z",
+      "source": "chem-oxid",
+      "subject": "chem",
+      "stationId": "bench",
+      "experiment": "乙醇的催化氧化",
+      "summary": "乙醇的催化氧化：铜丝 0.64 g（n(Cu) 10.00 mmol）；阶段「已变红 · 可重复」；完成 1 次循环；累计乙醛 10.00 mmol；消耗 O₂ 5.00 mmol；总反应 2CH₃CH₂OH + O₂ —Cu、Δ→ 2CH₃CHO + 2H₂O"
+    },
+    "hint": "已保存到记录本并写入全真数据桥（化学台）。"
+  },
+  "auto": {
+    "cycles": 3,
+    "acetaldehydeMmol": 28.273556345765623,
+    "o2Mmol": 14.136778172882774,
+    "rows": 3,
+    "count": "3 条",
+    "phase": "已变红 · 可重复",
+    "lastEvent": "自动演示完成：共完成 3 次循环，累计乙醛 28.27 mmol。",
+    "stRows": 3
+  },
+  "narrow": {
+    "ver": "1.0.0",
+    "hasInit": true,
+    "visible": true,
+    "tab": "oxid",
+    "panelDisplay": "block",
+    "hash": "#oxid",
+    "steps": 5,
+    "stepOn": 1,
+    "stepOnIdx": 4,
+    "tips": 4,
+    "eq": "总反应：2CH₃CH₂OH + O₂ —Cu、Δ→ 2CH₃CHO + 2H₂O",
+    "phase": "已变红 · 可重复",
+    "temp": "131 °C",
+    "cover": "0 %",
+    "yieldTxt": "28.27 mmol",
+    "cyclesTxt": "3 次",
+    "theory": "10.00 mmol",
+    "tag": "已变红 · 可重复",
+    "phen": "铜丝已恢复红色 Cu；取出后可再次灼烧，反复 2～3 次现象更明显。",
+    "hint": "自动演示完成：共完成 3 次循环，累计乙醛 28.27 mmol。",
+    "count": "3 条",
+    "massLbl": "0.64 g · n(Cu) 10.00 mmol",
+    "canvas": {
+      "w": 318,
+      "h": 308
+    },
+    "rows": 3,
+    "rowText": "10.6494%9.419.41",
+    "fullLink": "全真实验室.html#station-bench",
+    "state": {
+      "lampOn": false,
+      "pos": "tube",
+      "tempC": 129.84822671238064,
+      "oxide": 0,
+      "cycles": 3,
+      "acetaldehydeMmol": 28.273556345765623,
+      "o2Mmol": 14.136778172882774,
+      "wireG": 0.64,
+      "lastEvent": "自动演示完成：共完成 3 次循环，累计乙醛 28.27 mmol。"
+    },
+    "stRows": 3,
+    "autoOn": false,
+    "autoTarget": 3,
+    "pulse": false,
+    "reduced": false,
+    "artClass": "apparatus",
+    "sticky": {
+      "sticky": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 89,
+        "h": 30
+      },
+      "note": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 162,
+        "h": 31
+      }
+    },
+    "docOverflow": false,
+    "panelOverflow": false
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="chem-balance.css">
 <link rel="stylesheet" href="chem-limit.css">
 <link rel="stylesheet" href="chem-electrochem.css">
+<link rel="stylesheet" href="chem-oxid.css">
 <link rel="stylesheet" href="lab-bases.css">
 <link rel="stylesheet" href="lab-info.css">
 <link rel="stylesheet" href="lab-v2.css">
@@ -57,6 +58,7 @@
         <button class="subtab" data-chem="balance" role="tab" aria-selected="false">配平天平</button>
         <button class="subtab" data-chem="limit" role="tab" aria-selected="false">限量反应演示</button>
         <button class="subtab" data-chem="electrochem" role="tab" aria-selected="false">原电池与电解池</button>
+<button class="subtab" data-chem="oxid" role="tab" aria-selected="false">乙醇的催化氧化</button>
         <button class="subtab" data-chem="planar" role="tab" aria-selected="false">速率与浓度曲线</button>
         <button class="subtab" data-chem="chem-exam" role="tab" aria-selected="false">教材核心实验台</button>
       </div>
@@ -507,6 +509,80 @@
       </div>
       <p class="footer-note">说明：电极反应与电压按标准电极电势作教学示意（Zn²⁺/Zn −0.76 V、Cu²⁺/Cu +0.34 V、H⁺/H₂ 0.00 V）；气泡、析出与颜色变化为示意动画，不代表真实反应速率；电解池电源电压以“外接直流电源”示意，不标注具体数值。</p>
     </div>
+    <div id="chem-oxid" style="display:none">
+      <div class="workflow" id="oxFlow" aria-label="乙醇催化氧化实验流程">
+        <span class="flow-step on"><b>1</b>检查装置与安全</span>
+        <span class="flow-step"><b>2</b>灼烧铜丝（空气）</span>
+        <span class="flow-step"><b>3</b>趁热插入乙醇</span>
+        <span class="flow-step"><b>4</b>观察变色与气味</span>
+        <span class="flow-step"><b>5</b>记录方程式与结论</span>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="apparatus" id="oxArt" aria-label="乙醇催化氧化装置示意图">
+            <canvas id="oxCanvas" aria-label="乙醇催化氧化动态示意：酒精灯、螺旋铜丝与乙醇试管"></canvas>
+          </div>
+          <div class="metrics" style="margin-top:12px">
+            <div class="metric"><span>实验阶段</span><b id="oxPhase">待加热</b></div>
+            <div class="metric"><span>铜丝温度</span><b id="oxTemp">25 °C</b></div>
+            <div class="metric"><span>CuO 覆盖率</span><b id="oxCover">0 %</b></div>
+            <div class="metric"><span>累计乙醛</span><b id="oxYield">0.00 mmol</b></div>
+            <div class="metric"><span>完成循环</span><b id="oxCycles">0 次</b></div>
+            <div class="metric"><span>单次最多乙醛</span><b id="oxTheory">10.00 mmol</b></div>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <div class="card-head" style="margin-bottom:8px"><h3 style="margin:0">现象与结论</h3><span class="pill" id="oxTag">待加热</span></div>
+            <p class="note" id="oxPhen" style="margin:0">点燃酒精灯，用外焰灼烧螺旋状铜丝，观察颜色变化。</p>
+            <p id="oxEqTotal" style="margin:10px 0 0">总反应：2CH₃CH₂OH + O₂ —Cu、Δ→ 2CH₃CHO + 2H₂O</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>乙醇的催化氧化</h2><span class="pill" id="oxName">实验控制台</span></div>
+          <div class="ox-eq-wrap">
+            <div class="ox-half"><span>① 空气中灼烧（氧化）</span><b>2Cu + O₂ —Δ→ 2CuO</b></div>
+            <div class="ox-half"><span>② 插入乙醇（还原）</span><b>CH₃CH₂OH + CuO —Δ→ CH₃CHO + Cu + H₂O</b></div>
+            <div class="ox-total">总反应：<span>2CH₃CH₂OH + O₂ —Cu、Δ→ 2CH₃CHO + 2H₂O</span></div>
+          </div>
+          <div class="ox-mass">
+            <label for="oxMass">铜丝质量：<b id="oxMassLbl">0.64 g · n(Cu) 10.00 mmol</b></label>
+            <input type="range" id="oxMass" min="0.32" max="1.28" step="0.16" value="0.64">
+          </div>
+          <div class="row" style="margin-bottom:8px">
+            <button class="btn primary" id="oxLamp">点燃酒精灯</button>
+            <button class="btn" id="oxDip">趁热插入乙醇 →</button>
+            <button class="btn" id="oxAuto">自动演示 3 次</button>
+          </div>
+          <div class="row" style="margin-bottom:8px">
+            <button class="btn" id="oxReset">重置实验</button>
+            <button class="btn small" id="oxSave">保存到记录本</button>
+            <a class="btn small" id="oxFullLink" href="全真实验室.html#station-bench" style="text-decoration:none">去全真实验室看记录</a>
+            <button class="btn small" id="oxCsv">导出 CSV</button>
+          </div>
+          <p class="note" id="oxHint" style="margin:6px 0 0">—</p>
+          <div class="ox-compare">
+            <b>催化剂视角：</b>铜丝先被 O₂ 氧化为 CuO（变黑），CuO 再把乙醇氧化为乙醛、自身还原为 Cu（变红）——两步循环，Cu 的质量与化学性质不变，是催化剂。<br>
+            <b>断键位置：</b>乙醇的 O—H 键断裂，与羟基相连的碳原子上的 C—H 键断裂，形成 C=O 双键（乙醛 CH₃CHO）。<br>
+            <b>安全要点：</b>乙醇易挥发、易燃；铜丝要先在空气中灼烧至黑，移出火焰后趁热插入乙醇；闻气味用扇闻法。
+          </div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><h2>实验记录</h2><span class="pill" id="oxCount">0 条</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>铜丝质量/g</th><th>本轮 CuO 覆盖率</th><th>本轮乙醛/mmol</th><th>累计乙醛/mmol</th></tr></thead>
+              <tbody id="oxRows"><tr><td colspan="5" class="note">还没有记录：完成一次「灼烧变黑 → 插入乙醇变红」后自动记入</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card soft">
+          <div class="card-head"><h2 style="margin:0">高频易错点</h2><span class="pill">随阶段提示</span></div>
+          <ul class="note" id="oxTips"></ul>
+        </div>
+      </div>
+      <p class="footer-note">说明：按教材演示实验作教学示意：铜丝灼烧至黑（CuO）后趁热插入乙醇，铜丝由黑变红并生成乙醛。铜丝质量取 0.32～1.28 g（n(Cu)=m/64）；每轮最多生成乙醛 n(Cu)（CH₃CH₂OH + CuO → CH₃CHO + Cu + H₂O），消耗 O₂ 为 n(Cu)/2。动画时间为加速示意，不代表真实反应速率。</p>
+    </div>
   </section>
 </main>
   <aside class="nb-drawer" id="nbDrawer" aria-label="实验记录本">
@@ -546,6 +622,7 @@
 <script src="chem-balance.js"></script>
 <script src="chem-limit.js"></script>
 <script src="chem-electrochem.js"></script>
+<script src="chem-oxid.js"></script>
 <script src="lab-exam-shell.js"></script>
     <script src="lab-exam-controls.js"></script>
     <script src="lab-learn-loop.js"></script>

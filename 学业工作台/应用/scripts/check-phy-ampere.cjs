@@ -205,7 +205,7 @@ test('流程拆分与课代表：物理流程独立、四页加载顺序、LABS 
   const P = ctx.window.LabProcedures;
   const mainKeys = Object.keys(P).filter((k) => k.indexOf('chem:') === 0 || k.indexOf('bio:') === 0);
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
-  assert.strictEqual(mainKeys.length, 12);
+  assert.strictEqual(mainKeys.length, 14);
   assert.strictEqual(phyKeys.length, 21);
   assert(P['phy:ampere'] && P['phy:ampere'].steps.length === 5 && P['phy:ampere'].source.includes('安培力'));
   assert(P['phy:ampere'].steps.every((s) => s.t && s.do && s.why && s.trap));
@@ -219,7 +219,7 @@ test('流程拆分与课代表：物理流程独立、四页加载顺序、LABS 
   });
   const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
   assert(coach.includes("'phy:ampere':{name:'安培力 · 磁场对通电导线的作用',host:'#phy-ampere .canvas-wrap'}"));
-  return '化学/生物 12 流程 + 物理 21 流程（安培力 5 步）· 四页顺序加载 · LABS 已登记';
+  return '化学/生物 14 流程 + 物理 21 流程（安培力 5 步）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800', () => {

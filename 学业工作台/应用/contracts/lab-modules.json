@@ -32,6 +32,7 @@
     "lab-shuli": "scripts/check-shuli-lab.cjs",
     "lab-shuli-adv": "scripts/check-shuli-adv.cjs",
     "lab-chem-electrochem": "scripts/check-chem-electrochem.cjs",
+    "lab-chem-oxid": "scripts/check-chem-oxid.cjs",
     "lab-model-kit-lattice": "scripts/check-model-kit-lattice.cjs",
     "lab-phy-lens": "scripts/check-phy-lens.cjs",
     "lab-phy-em": "scripts/check-phy-em.cjs",
@@ -893,6 +894,19 @@
       "compose": true,
       "source": "chem-electrochem.js",
       "style": "chem-electrochem.css",
+      "data": "experiments-data.js"
+    },
+    {
+      "id": "chem-oxid",
+      "title": "乙醇的催化氧化",
+      "api": "ChemOxid",
+      "kind": "experiment",
+      "subject": "HX",
+      "page": "化学演示.html",
+      "hash": "#oxid",
+      "compose": true,
+      "source": "chem-oxid.js",
+      "style": "chem-oxid.css",
       "data": "experiments-data.js"
     },
     {

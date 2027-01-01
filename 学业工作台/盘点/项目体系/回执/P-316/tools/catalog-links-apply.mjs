@@ -32,6 +32,7 @@ const links = {
   'HX-LAB-4': { recipeIds: ['chem-bench-salt'], relation: 'related', note: '目录卡为化学沉淀法去除杂质离子（BaCl₂/NaOH/Na₂CO₃）；3D 台面为溶解—过滤—蒸发的粗盐提纯，属前置物理除杂，不互相替代' },
   'HX-LAB-2.10': { recipeIds: ['chem-instrument-volflask'], relation: 'exact', note: '' },
   'HX-LAB-20': { recipeIds: ['chem-sugar'], relation: 'exact', note: '目录卡四步全部由 chem-sugar 覆盖：表面皿淀粉遇碘变蓝；①⑤稀硫酸 80℃ 水浴水解；①冷却后碘水不变蓝、NaOH 中和后加新制 Cu(OH)₂ 共热生成砖红色沉淀；②葡萄糖银镜反应与③葡萄糖+Cu(OH)₂ 砖红色沉淀；④蔗糖+Cu(OH)₂ 无砖红色对照、⑤蔗糖水解液中和后银镜反应。目录卡现象栏“蔗糖水解后也能发生银镜反应”由⑤号覆盖' },
+  'HX-LAB-19': { recipeIds: ['chem-functional-groups'], relation: 'exact', note: '目录卡四步全部由 chem-functional-groups 覆盖：①号苯酚+溴水白色沉淀（2,4,6-三溴苯酚）、②号苯酚+FeCl₃ 显紫色；③号乙醛+银氨溶液 65℃ 水浴银镜、④号乙醛+新制 Cu(OH)₂ 80℃ 水浴砖红色 Cu₂O 沉淀；⑤号乙酸使石蕊变红并加饱和 Na₂CO₃ 放出 CO₂ 气泡；⑥号乙醇加金属钠反应放出 H₂（钠块溶解、溶液保持澄清），验证乙醇呈中性、羟基氢较活泼' },
 'HX-LAB-2': { recipeIds: ['chem-bench-iron', 'chem-iron-conversion'], relation: 'exact', note: '两个 3D 配方合起来覆盖目录卡：chem-bench-iron 覆盖 Fe³⁺/Fe²⁺ 检验（KSCN、NaOH、氯水）与 Fe(OH)₂ 氧化；chem-iron-conversion 覆盖第 1—5 步五组转化（铁丝/CuSO₄、铜片/FeCl₃、FeCl₃/KI–淀粉、锌粒/FeCl₂、酸性 KMnO₄/FeSO₄ 及 KSCN 检验）。差异登记：目录卡第 5 步写“滴 KSCN 不变红”，但 Fe²⁺ 被 MnO₄⁻ 氧化必生成 Fe³⁺，KSCN 实际变血红色；3D 按真实化学显示，目录卡原文未改，待目录侧复核。' },
   'WL-04': { recipeIds: ['phy-mech-spring'], relation: 'exact', note: '' },
   'WL-19': { recipeIds: ['phy-optics-double'], relation: 'exact', note: '' },

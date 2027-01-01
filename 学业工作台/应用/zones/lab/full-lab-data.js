@@ -88,7 +88,11 @@ window.FullLabData={
         {id:'methylOrange',name:'甲基橙试液',formula:'C₁₄H₁₄N₃NaO₃S',conc:'0.1%',color:'orange',hazard:'',ghs:['irritant'],waste:'organic',tags:['indicator'],note:'酸中红、碱中黄；变质后不宜使用。'},
         {id:'ethanol',name:'乙醇溶液',formula:'C₂H₅OH',conc:'95%',color:'clear',hazard:'易燃',ghs:['flammable'],waste:'organic',tags:['organic','flammable'],note:'易燃，远离明火，废液收集到有机废液桶。'},
         {id:'iodine',name:'碘水',formula:'I₂',conc:'0.05%',color:'brown',hazard:'刺激',ghs:['irritant'],waste:'toxic',tags:['iodine','starch'],note:'棕黄色，遇淀粉变蓝；废液单独收集。'},
-        {id:'na',name:'金属钠',formula:'Na',state:'solid',color:'white',hazard:'遇水剧烈反应',ghs:['flammable','corrosive'],waste:'base',tags:['alkali','reducing','solid'],note:'保存在煤油中，用镊子取用；与水剧烈反应生成 NaOH 与 H₂，取用量要少并在通风处操作。'}
+        {id:'na',name:'金属钠',formula:'Na',state:'solid',color:'white',hazard:'遇水剧烈反应',ghs:['flammable','corrosive'],waste:'base',tags:['alkali','reducing','solid'],note:'保存在煤油中，用镊子取用；与水剧烈反应生成 NaOH 与 H₂，取用量要少并在通风处操作。'},
+        {id:'phenolAq',name:'苯酚溶液',formula:'C₆H₅OH',conc:'2%',color:'clear',hazard:'有毒、腐蚀',ghs:['toxic','corrosive'],waste:'organic',tags:['phenol','organic','aromatic'],note:'无色溶液，露置易被氧化显粉红色；遇 FeCl₃ 溶液显紫色，遇溴水生成 2,4,6-三溴苯酚白色沉淀。'},
+        {id:'acetaldehyde',name:'乙醛溶液',formula:'CH₃CHO',conc:'10%',color:'clear',hazard:'易燃、刺激',ghs:['flammable','irritant'],waste:'organic',tags:['aldehyde','organic','reducing'],note:'无色易挥发液体，含醛基；能与银氨溶液水浴加热生成银镜，与新制 Cu(OH)₂ 共热生成砖红色 Cu₂O 沉淀。'},
+        {id:'bromineWater',name:'溴水',formula:'Br₂',conc:'饱和溴水',color:'orange',hazard:'腐蚀、刺激',ghs:['corrosive','irritant'],waste:'oxidizer',tags:['bromine','oxidizer','phenol'],note:'橙黄色溶液，见光或久置易变质；检验苯酚时逐滴加入至白色沉淀明显，不宜过量。'},
+        {id:'litmus',name:'石蕊试液',formula:'—',conc:'0.5%',color:'purple',hazard:'',ghs:[],waste:'organic',tags:['indicator','acid-base'],note:'紫色酸碱指示剂：遇酸变红、遇碱变蓝；用于检验乙酸的酸性。'}
       ],
       reactions:[
         {id:'neutral',need:['hcl','naoh'],name:'酸碱中和',eq:'HCl + NaOH → NaCl + H₂O',obs:'无明显浑浊，溶液温度升高；酚酞由红色褪为无色。',color:'clear',temp:4},

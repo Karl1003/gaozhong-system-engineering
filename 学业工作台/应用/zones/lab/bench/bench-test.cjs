@@ -34,7 +34,7 @@ const samples = {
   carbonRod: [{ bubbles: true, bubbleIntensity: 1.4, coated: true, lead: [196, 62, 52] }], testPaper: [{ wet: true, blue: true }, {}],
   phPaper: [{ a: true, aAt: 1, b: true, bAt: 1 }],
   spatula: [{ powder: true, powderColor: [42, 44, 50] }],
-  ironWire: [{}], copperPieces: [{}], zincGranules: [{}],
+  ironWire: [{}], copperPieces: [{}], zincGranules: [{}], sodiumPiece: [{}],
   chromatographyStrip: [{ origin: true, developed: true }, { origin: false, developed: false }]
 };
 let total = 0, bad = 0;
@@ -69,7 +69,9 @@ const variants = [
   ['testTube', { level: 0.46, liquidColor: [232, 240, 242], precip: [190, 74, 42], precipKind: 'brick', precipAt: 0.2, precipDur: 2.3 }],
   ['sampleDish', { liquid: true, liquidColor: [22, 40, 114], iodine: true, iodineAt: 0.2, iodineDur: 1.6 }],
   ['waterBath', { running: true, temp: 80, tubeCount: 3, tubeSlots: [{ uid: 't1', color: [92, 164, 222], turbid: true, turbidColor: [92, 164, 222], precip: [190, 74, 42], precipAt: 0.2, precipDur: 2.3 }, { uid: 't3', color: [92, 164, 222], turbid: true, turbidColor: [92, 164, 222], precip: [190, 74, 42], precipAt: 0.2, precipDur: 2.3 }, { uid: 't4', color: [92, 164, 222], turbid: true, turbidColor: [92, 164, 222] }] }],
-  ['waterBath', { running: true, temp: 65, tubeCount: 2, tubeSlots: [{ uid: 't2', color: [232, 238, 242], silver: true, silverAt: 0.2, silverDur: 2.8 }, { uid: 't5', color: [232, 238, 242], silver: true, silverAt: 0.2, silverDur: 2.8 }] }]
+  ['waterBath', { running: true, temp: 65, tubeCount: 2, tubeSlots: [{ uid: 't2', color: [232, 238, 242], silver: true, silverAt: 0.2, silverDur: 2.8 }, { uid: 't5', color: [232, 238, 242], silver: true, silverAt: 0.2, silverDur: 2.8 }] }],
+  ['testTube', { level: 0.38, liquidColor: [226, 238, 242], metal: 'na', metalDissolveAt: 0.2, metalDissolveDur: 2.8, gas: true, gasAt: 0.2, gasDur: 3.8, gasIntensity: 1.35, foam: false }],
+  ['sodiumPiece', {}]
 ];
 for (const [id, data] of variants) {
   try {
@@ -125,7 +127,8 @@ const animSamples = [
   ['testTube', { level: 0.46, liquidColor: [232, 240, 242], liquidFrom: [92, 164, 222], liquidAt: 10, liquidDur: 2.0, precip: [190, 74, 42], precipFrom: [92, 164, 222], precipKind: 'brick', precipAt: 10, precipDur: 2.3, swirlAt: 10, swirlDur: 1.8 }],
   ['sampleDish', { liquid: true, liquidColor: [22, 40, 114], liquidColorFrom: [214, 232, 238], liquidColorAt: 10, liquidColorDur: 1.8, iodine: true, iodineAt: 10, iodineDur: 1.6 }],
   ['waterBath', { running: true, temp: 80, tubeCount: 3, tubeSlots: [{ uid: 't1', color: [92, 164, 222], turbid: true, turbidColor: [92, 164, 222], precip: [190, 74, 42], precipAt: 10, precipDur: 2.3 }, { uid: 't3', color: [92, 164, 222], turbid: true, turbidColor: [92, 164, 222], precip: [190, 74, 42], precipAt: 10, precipDur: 2.3 }, { uid: 't4', color: [92, 164, 222], turbid: true, turbidColor: [92, 164, 222] }] }],
-  ['waterBath', { running: true, temp: 65, tubeCount: 2, tubeSlots: [{ uid: 't2', color: [232, 238, 242], silver: true, silverAt: 10, silverDur: 2.8 }, { uid: 't5', color: [232, 238, 242], silver: true, silverAt: 10, silverDur: 2.8 }] }]
+  ['waterBath', { running: true, temp: 65, tubeCount: 2, tubeSlots: [{ uid: 't2', color: [232, 238, 242], silver: true, silverAt: 10, silverDur: 2.8 }, { uid: 't5', color: [232, 238, 242], silver: true, silverAt: 10, silverDur: 2.8 }] }],
+  ['testTube', { level: 0.38, liquidColor: [226, 238, 242], metal: 'na', metalDissolveAt: 10, metalDissolveDur: 2.8, gas: true, gasAt: 10, gasDur: 3.8, gasIntensity: 1.35, foam: false, swirlAt: 10, swirlDur: 1.8 }]
 ];
 for (const [id, data] of animSamples) {
   for (const t of [10, 10.35, 11.2, 12.6, 16, 30]) {
@@ -296,6 +299,7 @@ load('recipes/chem-rate-catalyst.js');
 load('recipes/chem-iron.js');
 load('recipes/chem-iron-conversion.js');
 load('recipes/chem-sugar.js');
+load('recipes/chem-functional-groups.js');
 load('recipes/chem-complex.js');
 load('recipes/chem-hydrolysis.js');
 load('recipes/chem-salt.js');
@@ -534,6 +538,43 @@ const solvers = {
     if (!ph.some(p => p.uid === 'dish' && /深蓝/.test(p.text)) || !ph.some(p => p.uid === 't1' && /砖红色/.test(p.text)) || !ph.some(p => p.uid === 't3' && /砖红色/.test(p.text)) || !ph.some(p => p.uid === 't4' && /非还原糖/.test(p.text)) || !ph.some(p => p.uid === 't2' && /银镜/.test(p.text)) || !ph.some(p => p.uid === 't5' && /银镜/.test(p.text)) || !ph.some(p => p.uid === 'rack' && /糖类性质检验完成/.test(p.text))) throw new Error('sugar phenomena missing');
     const r = rec(def, S);
     if (!r.ok || !r.sum.includes('深蓝色') || !r.sum.includes('砖红色') || !r.sum.includes('银镜') || !r.sum.includes('NaOH 中和') || !r.sum.includes('非还原糖') || !r.sum.includes('葡萄糖和果糖') || !r.sum.includes('完全水解')) throw new Error('sugar result wrong ' + r.sum);
+  },
+  'chem-functional-groups': (def, S) => {
+    const run = (src, dst, label) => { const r = D(def, S, src, dst); if (!r || !r.handled || r.tone !== 'ok') throw new Error(label + ' failed ' + (r && r.msg)); return r; };
+    const act = (uid, id, label) => { const r = A(def, S, uid, id); if (!r || r.tone === 'warn' || r.tone === 'bad') throw new Error(label + ' failed ' + (r && r.msg)); return r; };
+    run('b_bromine', 't1', 'bromine t1');
+    if (!S.flags.t1Bromine || O(S, 't1').data.precip.join() !== '244,243,236' || !O(S, 't1').data.turbid || O(S, 'b_bromine').data.dripAt == null) throw new Error('t1 bromine state wrong');
+    run('b_fecl3', 't2', 'FeCl3 t2');
+    if (!S.flags.t2Fe || O(S, 't2').data.liquidColor.join() !== '132,62,158') throw new Error('t2 FeCl3 state wrong');
+    run('b_agnh3', 't3', 'Ag t3');
+    if (!S.flags.t3Ag || O(S, 't3').data.liquidColor.join() !== '232,238,242' || O(S, 't3').data.silver) throw new Error('t3 silver prep wrong');
+    run('t3', 'bath', 't3 silver bath');
+    if (!S.flags.t3Bath || !O(S, 't3').hidden || O(S, 'bath').data.tubeCount !== 1 || O(S, 'bath').data.tubeSlots[0].uid !== 't3') throw new Error('silver bath load wrong');
+    act('bath', 'silverHeat', 'silver heat');
+    if (!S.flags.silverHeated || !O(S, 't3').data.silver || O(S, 't3').data.silverAt == null || !O(S, 'bath').data.tubeSlots[0].silver) throw new Error('silver heat state wrong');
+    act('bath', 'takeOut', 'take out silver');
+    if (!S.flags.silverTaken || O(S, 't3').hidden || O(S, 'bath').data.tubeCount !== 0 || !O(S, 'bath').data.noTubes) throw new Error('silver takeout wrong');
+    run('b_cuoh2', 't4', 'CuOH2 t4');
+    if (!S.flags.t4Cu || O(S, 't4').data.liquidColor.join() !== '92,164,222' || !O(S, 't4').data.turbid) throw new Error('t4 CuOH2 state wrong');
+    act('bath', 'temp80', 'temp 80');
+    if (Number(O(S, 'bath').data.temp) !== 80) throw new Error('bath temp 80 wrong');
+    run('t4', 'bath', 't4 brick bath');
+    if (!S.flags.t4Bath || !O(S, 't4').hidden || O(S, 'bath').data.tubeCount !== 1 || O(S, 'bath').data.tubeSlots[0].uid !== 't4') throw new Error('brick bath load wrong');
+    act('bath', 'brickHeat', 'brick heat');
+    if (!S.flags.brickHeated || O(S, 't4').data.precipKind !== 'brick' || O(S, 't4').data.precip.join() !== '190,74,42' || !O(S, 'bath').data.tubeSlots[0].precip || O(S, 'bath').data.tubeSlots[0].precip.join() !== '190,74,42') throw new Error('brick heat state wrong');
+    act('bath', 'takeOut', 'take out brick');
+    if (!S.flags.brickTaken || O(S, 't4').hidden || O(S, 't4').data.precipKind !== 'brick' || O(S, 'bath').data.tubeCount !== 0) throw new Error('brick takeout wrong');
+    run('b_litmus', 't5', 'litmus t5');
+    if (!S.flags.t5Litmus || O(S, 't5').data.liquidColor.join() !== '208,72,76') throw new Error('t5 litmus state wrong');
+    run('b_na2co3', 't5', 'Na2CO3 t5');
+    if (!S.flags.t5Na2co3 || !O(S, 't5').data.gas || O(S, 't5').data.gasIntensity !== 1.55 || O(S, 't5').data.foam) throw new Error('t5 carbonate state wrong');
+    run('na_piece', 't6', 'Na into ethanol');
+    if (!S.flags.naAdded || !O(S, 'na_piece').hidden || O(S, 't6').data.metal !== 'na' || !O(S, 't6').data.gas || O(S, 't6').data.metalDissolveAt == null || O(S, 't6').data.liquidColor.join() !== '226,238,242') throw new Error('t6 sodium state wrong');
+    act('rackA', 'tidy', 'tidy');
+    const ph = def.phenomenon(S);
+    if (!ph.some(p => p.uid === 't1' && /白色沉淀/.test(p.text)) || !ph.some(p => p.uid === 't2' && /紫色/.test(p.text)) || !ph.some(p => p.uid === 't3' && /银镜/.test(p.text)) || !ph.some(p => p.uid === 't4' && /砖红色/.test(p.text)) || !ph.some(p => p.uid === 't5' && /气泡/.test(p.text)) || !ph.some(p => p.uid === 't6' && /气泡/.test(p.text)) || !ph.some(p => p.uid === 'rackA' && /官能团检验完成/.test(p.text))) throw new Error('functional group phenomena missing');
+    const r = rec(def, S);
+    if (!r.ok || r.lines.length !== 8 || !r.sum.includes('2,4,6-三溴苯酚') || !r.sum.includes('紫色') || !r.sum.includes('银镜') || !r.sum.includes('砖红色 Cu₂O') || !r.sum.includes('CO₂') || !r.sum.includes('H₂') || !r.sum.includes('官能团的检验')) throw new Error('functional group result wrong ' + r.sum);
   },
   'chem-bench-complex': (def, S) => { const r0 = D(def, S, 'b_cuso4', 't1'); if (!r0 || !r0.handled || !S.flags.c1) throw new Error('t1 cuso4 failed'); D(def, S, 'b_cuso4', 't2'); D(def, S, 'b_naoh', 't2'); if (!O(S, 't2').data.precip || O(S, 't2').data.precip.join() !== '70,146,212') throw new Error('Cu(OH)2 precip wrong'); const rw = D(def, S, 'b_etoh', 't2'); if (!rw || rw.tone !== 'warn' || S.flags.etoh2) throw new Error('ethanol before ammonia deep should warn'); const rk = D(def, S, 'b_kscn', 't3'); if (!rk || rk.tone !== 'warn' || S.flags.red4) throw new Error('kscn on control t3 should warn'); D(def, S, 'b_nh3', 't2'); if (!S.flags.deep2 || O(S, 't2').data.liquidColor.join() !== '20,64,166' || O(S, 't2').data.dissolveAt == null) throw new Error('deep blue ammonia dissolve failed'); D(def, S, 'b_fecl3', 't3'); D(def, S, 'b_fecl3', 't4'); D(def, S, 'b_kscn', 't4'); if (!S.flags.red4 || O(S, 't4').data.liquidColor.join() !== '176,28,22') throw new Error('FeSCN blood red failed'); D(def, S, 'b_nh3', 't2'); if (!S.flags.extra2) throw new Error('extra ammonia failed'); D(def, S, 'b_etoh', 't2'); if (!S.flags.etoh2 || O(S, 't2').data.precip.join() !== '24,62,174' || O(S, 't2').data.dissolveAt != null) throw new Error('deep blue crystal failed'); if (!D(def, S, 't2', 'rack').handled) throw new Error('tube back to rack failed'); const ph = def.phenomenon(S); if (!ph.some(p => p.uid === 't2' && /深蓝色晶体/.test(p.text)) || !ph.some(p => p.uid === 't4' && /血红色/.test(p.text))) throw new Error('complex phenomena missing'); const r = rec(def, S); if (!r.ok || !r.sum.includes('[Cu(NH₃)₄]²⁺') || !r.sum.includes('配位数') || !r.sum.includes('血红色')) throw new Error('complex result wrong ' + r.sum); },
   'chem-bench-hydrolysis': (def, S) => { const r0 = D(def, S, 'wash', 'beaker'); if (!r0 || !r0.handled || !S.flags.water || O(S, 'beaker').data.level < 0.4) throw new Error('hydrolysis water failed ' + (r0 && r0.msg)); const rb = D(def, S, 'b_fecl3sat', 'beaker'); if (!rb || rb.tone !== 'warn' || S.flags.colloid) throw new Error('FeCl3 colloid before boiling should warn'); const rh = D(def, S, 'lamp', 'tripod'); if (!rh || !rh.handled || !O(S, 'lamp').data.lit || !S.flags.boiling || !O(S, 'beaker').data.steam || !O(S, 'beaker').data.bubbles) throw new Error('hydrolysis heat failed ' + (rh && rh.msg)); const r1 = D(def, S, 'b_fecl3sat', 'beaker'); if (!r1 || r1.tone !== 'ok' || !S.flags.colloid || !O(S, 'beaker').data.colloid || O(S, 'beaker').data.liquidColor.join() !== '150,64,32') throw new Error('hydrolysis colloid failed ' + (r1 && r1.msg)); const rs = A(def, S, 'lamp', 'snuff'); if (!rs || rs.tone !== 'ok' || !S.flags.colloidDone || O(S, 'lamp').data.lit || O(S, 'beaker').data.steam) throw new Error('hydrolysis snuff failed ' + (rs && rs.msg)); const ra = D(def, S, 'b_h2so4c', 't3'); if (!ra || !ra.handled || !S.flags.acidAdded || O(S, 't3').data.liquidColor.join() !== '238,226,164' || !O(S, 't2').data.turbid) throw new Error('hydrolysis acid failed ' + (ra && ra.msg)); const rp1 = D(def, S, 'b_na2co3', 'phPaper'); if (!rp1 || !rp1.handled || !S.flags.phA || !O(S, 'phPaper').data.a) throw new Error('hydrolysis ph A failed'); const rp2 = D(def, S, 'b_fecl3', 'phPaper'); if (!rp2 || !rp2.handled || !S.flags.phB || !O(S, 'phPaper').data.b) throw new Error('hydrolysis ph B failed'); const rw = D(def, S, 't4', 'bath'); if (!rw || rw.tone !== 'warn' || S.flags.sodaHot) throw new Error('cold contrast tube should not enter bath'); const rhot = D(def, S, 't5', 'bath'); if (!rhot || !rhot.handled || !S.flags.sodaHot || !O(S, 't5').hidden || O(S, 'bath').data.noTubes || O(S, 'bath').data.tubeCount !== 1 || !O(S, 'bath').data.oil || O(S, 'bath').data.oilFadeAt == null) throw new Error('hydrolysis hot bath failed ' + (rhot && rhot.msg)); const ph = def.phenomenon(S); if (!ph.some(p => p.uid === 'beaker' && /胶体/.test(p.text)) || !ph.some(p => p.uid === 't3' && /变浅/.test(p.text)) || !ph.some(p => p.uid === 'phPaper' && /pH≈11/.test(p.text)) || !ph.some(p => p.uid === 'bath' && /油污/.test(p.text))) throw new Error('hydrolysis phenomena missing'); const r = rec(def, S); if (!r.ok || !r.sum.includes('Fe(OH)₃ 胶体') || !r.sum.includes('Fe₂(SO₄)₃') || !r.sum.includes('浓硫酸') || !r.sum.includes('pH≈11') || !r.sum.includes('pH≈2') || !r.sum.includes('热纯碱') || !r.sum.includes('去油污') || !r.sum.includes('吸热') || !r.sum.includes('明矾')) throw new Error('hydrolysis result wrong ' + r.sum); },
@@ -802,6 +843,71 @@ const negFails = [];
     if (def.result(S) == null) negFails.push('sugar should finish after full flow');
   } catch (e) { negFails.push('sugar negative: ' + e.message); }
   try {
+    let def = K.get('chem-functional-groups'), S = newState(def);
+    const r1 = D(def, S, 'b_bromine', 't2');
+    if (!r1 || r1.tone !== 'warn' || S.flags.t1Bromine || O(S, 't1').data.liquidColor.join() !== '238,234,226') negFails.push('fg bromine on t2 should warn');
+    const r2 = D(def, S, 'b_fecl3', 't1');
+    if (!r2 || r2.tone !== 'warn' || S.flags.t2Fe) negFails.push('fg FeCl3 on t1 should warn');
+    const r3 = D(def, S, 't3', 'bath');
+    if (!r3 || r3.tone !== 'warn' || S.flags.t3Bath || O(S, 't3').hidden) negFails.push('fg t3 into bath before Ag should warn');
+    const r4 = A(def, S, 'bath', 'silverHeat');
+    if (!r4 || r4.tone !== 'warn' || S.flags.silverHeated) negFails.push('fg silverHeat without t3 in bath should warn');
+    const r5 = A(def, S, 'bath', 'temp80');
+    if (!r5 || r5.tone !== 'warn' || Number(O(S, 'bath').data.temp) !== 65) negFails.push('fg temp80 before silverTaken should warn');
+    const r6 = D(def, S, 'b_cuoh2', 't4');
+    if (!r6 || r6.tone !== 'warn' || S.flags.t4Cu) negFails.push('fg CuOH2 t4 before Ag should warn');
+    const r7 = D(def, S, 'b_agnh3', 't4');
+    if (!r7 || r7.tone !== 'warn' || S.flags.t3Ag) negFails.push('fg Ag(NH3)2OH on t4 should warn');
+    D(def, S, 'b_agnh3', 't3');
+    const r8 = D(def, S, 't4', 'bath');
+    if (!r8 || r8.tone !== 'warn' || S.flags.t4Bath) negFails.push('fg t4 into bath before silverTaken should warn');
+    D(def, S, 't3', 'bath'); A(def, S, 'bath', 'silverHeat');
+    const r9 = D(def, S, 't4', 'bath');
+    if (!r9 || r9.tone !== 'warn' || S.flags.t4Bath) negFails.push('fg t4 into bath during silver heating should warn');
+    const r10 = A(def, S, 'bath', 'brickHeat');
+    if (!r10 || r10.tone !== 'warn' || S.flags.brickHeated) negFails.push('fg brickHeat during silver should warn');
+    A(def, S, 'bath', 'takeOut');
+    D(def, S, 'b_cuoh2', 't4');
+    const r11 = D(def, S, 't4', 'bath');
+    if (!r11 || r11.tone !== 'warn' || S.flags.t4Bath) negFails.push('fg t4 into 65C bath should warn');
+    A(def, S, 'bath', 'temp80'); D(def, S, 't4', 'bath'); A(def, S, 'bath', 'brickHeat');
+    const r12 = A(def, S, 'bath', 'temp65');
+    if (!r12 || r12.tone !== 'warn' || Number(O(S, 'bath').data.temp) !== 80) negFails.push('fg temp65 with brick tube should warn');
+    const r13 = A(def, S, 'bath', 'silverHeat');
+    if (!r13 || r13.tone !== '' || !/已经完成/.test(r13.msg) || !S.flags.silverHeated) negFails.push('fg duplicate silverHeat should be no-op');
+    A(def, S, 'bath', 'takeOut');
+    const r14 = D(def, S, 'b_litmus', 't6');
+    if (!r14 || r14.tone !== 'warn' || S.flags.t5Litmus) negFails.push('fg litmus on t6 should warn');
+    const r15 = D(def, S, 'b_na2co3', 't5');
+    if (!r15 || r15.tone !== 'warn' || S.flags.t5Na2co3) negFails.push('fg Na2CO3 before litmus should warn');
+    D(def, S, 'b_litmus', 't5'); D(def, S, 'b_na2co3', 't5');
+    const r16 = D(def, S, 'b_litmus', 't5');
+    if (!r16 || r16.tone !== 'warn') negFails.push('fg litmus after Na2CO3 should warn');
+    const r17 = D(def, S, 'na_piece', 't5');
+    if (!r17 || r17.tone !== 'warn' || S.flags.naAdded || O(S, 'na_piece').hidden || O(S, 'na_piece').x !== O(S, 'na_piece').homeX) negFails.push('fg Na on t5 should warn and home');
+    const r18 = D(def, S, 'b_ethanol', 't6');
+    if (!r18 || r18.tone !== 'warn' || O(S, 'b_ethanol').x !== O(S, 'b_ethanol').homeX) negFails.push('fg ethanol bottle onto t6 should warn and home');
+    const r19 = D(def, S, 'b_phenol', 't1');
+    if (!r19 || r19.tone !== 'warn') negFails.push('fg phenol bottle onto t1 should warn');
+    const r20 = D(def, S, 't1', 't2');
+    if (!r20 || r20.tone !== 'warn' || O(S, 't1').x !== O(S, 't1').homeX) negFails.push('fg tube-to-tube should warn');
+    const r21 = D(def, S, 'b_na2co3', 'bath');
+    if (!r21 || r21.tone !== 'warn' || O(S, 'b_na2co3').x !== O(S, 'b_na2co3').homeX || O(S, 'b_na2co3').z !== O(S, 'b_na2co3').homeZ) negFails.push('fg reagent onto bath should warn and home');
+    const r22 = D(def, S, 'b_phenol', 'na_piece');
+    if (!r22 || r22.tone !== 'warn' || O(S, 'b_phenol').x !== O(S, 'b_phenol').homeX) negFails.push('fg reagent onto sodium should warn and home');
+    if (def.result(S) != null) negFails.push('fg should not finish before sodium and FeCl3');
+    D(def, S, 'b_bromine', 't1');
+    D(def, S, 'na_piece', 't6');
+    const r23 = D(def, S, 'na_piece', 't6');
+    if (!r23 || r23.tone !== '' || O(S, 't6').data.liquidColor.join() !== '226,238,242') negFails.push('fg duplicate Na should be no-op');
+    D(def, S, 'b_fecl3', 't2');
+    if (def.result(S) == null) negFails.push('fg should finish after full flow');
+    const r24 = A(def, S, 'bath', 'temp65');
+    if (!r24 || r24.tone !== 'warn') negFails.push('fg temp65 after brickTaken should warn');
+    const r25 = A(def, S, 'rackA', 'tidy');
+    if (!r25 || r25.tone !== 'ok') negFails.push('fg rack tidy should work');
+  } catch (e) { negFails.push('fg negative: ' + e.message); }
+  try {
     let def = K.get('chem-iron-conversion'), S = newState(def);
     const r1 = D(def, S, 'copperPieces', 't2');
     if (!r1 || r1.tone !== 'warn' || S.flags.copper || O(S, 'copperPieces').hidden) negFails.push('iron conversion copper before wire should warn');
@@ -867,12 +973,12 @@ if (negFails.length) process.exitCode = 1;
   for (const id of allRecipes) if (!mappedRecipes.has(id)) fails.push('unmapped recipe ' + id);
   for (const id of mappedRecipes) if (!allRecipes.has(id)) fails.push('catalog references unknown recipe ' + id);
   for (const id of cardRecipeIds) if (!mappedRecipes.has(id)) fails.push('card recipe not in union ' + id);
-  if (mappedCards !== 23) fails.push('mappedCards expected 23 got ' + mappedCards);
-  if (mappedRecipes.size !== 37) fails.push('mappedRecipes expected 37 got ' + mappedRecipes.size);
+  if (mappedCards !== 24) fails.push('mappedCards expected 24 got ' + mappedCards);
+  if (mappedRecipes.size !== 38) fails.push('mappedRecipes expected 38 got ' + mappedRecipes.size);
   if (ext.length !== 10) fails.push('extensions expected 10 got ' + ext.length);
   if (LC && LC.bench3d && LC.bench3d.mappedCards !== mappedCards) fails.push('ledger mappedCards drift');
   if (LC && LC.bench3d && LC.bench3d.mappedRecipes !== cardRecipeIds.size) fails.push('ledger mappedRecipes drift');
-  for (const [rid, cid, rel] of [['chem-bench-titration', 'HX-LAB-11', 'variant'], ['chem-bench-electrolysis', 'HX-LAB-15', 'exact'], ['chem-bench-complex', 'HX-LAB-17', 'exact'], ['chem-bench-hydrolysis', 'HX-LAB-12', 'exact'], ['chem-bench-rate', 'HX-LAB-7', 'exact'], ['chem-rate-catalyst', 'HX-LAB-7', 'exact'], ['chem-instrument-volflask', 'HX-LAB-2.10', 'exact'], ['chem-iron-conversion', 'HX-LAB-2', 'exact'], ['chem-sugar', 'HX-LAB-20', 'exact'], ['chem-bench-iron', 'HX-LAB-2', 'exact'], ['phy-mech-spring', 'WL-04', 'exact'], ['phy-optics-double', 'WL-19', 'exact'], ['bio-prep-pcr', 'SW-36', 'partial'], ['bio-prep-gel', 'SW-36', 'partial'], ['chem-bench-salt', 'HX-LAB-4', 'related']]) {
+  for (const [rid, cid, rel] of [['chem-bench-titration', 'HX-LAB-11', 'variant'], ['chem-bench-electrolysis', 'HX-LAB-15', 'exact'], ['chem-bench-complex', 'HX-LAB-17', 'exact'], ['chem-bench-hydrolysis', 'HX-LAB-12', 'exact'], ['chem-bench-rate', 'HX-LAB-7', 'exact'], ['chem-rate-catalyst', 'HX-LAB-7', 'exact'], ['chem-instrument-volflask', 'HX-LAB-2.10', 'exact'], ['chem-iron-conversion', 'HX-LAB-2', 'exact'], ['chem-sugar', 'HX-LAB-20', 'exact'], ['chem-functional-groups', 'HX-LAB-19', 'exact'], ['chem-bench-iron', 'HX-LAB-2', 'exact'], ['phy-mech-spring', 'WL-04', 'exact'], ['phy-optics-double', 'WL-19', 'exact'], ['bio-prep-pcr', 'SW-36', 'partial'], ['bio-prep-gel', 'SW-36', 'partial'], ['chem-bench-salt', 'HX-LAB-4', 'related']]) {
     const i = CAT && CAT.info ? CAT.info(rid) : null;
     if (!i || !i.card || i.card.id !== cid || i.relation !== rel) fails.push('link ' + rid + ' != ' + cid + '/' + rel);
   }
@@ -881,7 +987,7 @@ if (negFails.length) process.exitCode = 1;
   const html = fs.readFileSync(path.join(__dirname, '..', '全真实验室.html'), 'utf8');
   if (html.indexOf('experiments-data.js') < 0) fails.push('全真实验室.html missing experiments-data.js');
   if (html.indexOf('bench/bench-catalog.js') < 0) fails.push('全真实验室.html missing bench-catalog.js');
-  for (const src of ['bench/models/carbon-rod.js', 'bench/models/test-paper.js', 'bench/models/ph-paper.js', 'bench/models/spatula.js', 'bench/models/iron-wire.js', 'bench/models/copper-pieces.js', 'bench/models/zinc-granules.js', 'bench/recipes/chem-electrolysis.js', 'bench/recipes/chem-complex.js', 'bench/recipes/chem-hydrolysis.js', 'bench/recipes/chem-rate-catalyst.js', 'bench/recipes/chem-iron-conversion.js', 'bench/recipes/chem-sugar.js']) if (html.indexOf(src) < 0) fails.push('全真实验室.html missing ' + src);
+  for (const src of ['bench/models/carbon-rod.js', 'bench/models/test-paper.js', 'bench/models/ph-paper.js', 'bench/models/spatula.js', 'bench/models/iron-wire.js', 'bench/models/copper-pieces.js', 'bench/models/zinc-granules.js', 'bench/models/sodium-piece.js', 'bench/recipes/chem-electrolysis.js', 'bench/recipes/chem-complex.js', 'bench/recipes/chem-hydrolysis.js', 'bench/recipes/chem-rate-catalyst.js', 'bench/recipes/chem-iron-conversion.js', 'bench/recipes/chem-sugar.js', 'bench/recipes/chem-functional-groups.js']) if (html.indexOf(src) < 0) fails.push('全真实验室.html missing ' + src);
   const st = CAT && CAT.stats ? CAT.stats() : {};
   console.log('CATALOG ' + JSON.stringify({ cards: (LC && LC.labs || []).length, mappedCards, cardRecipes: cardRecipeIds.size, allRecipes: allRecipes.size, extensions: ext.length, stats: st, fails }));
   if (fails.length) process.exitCode = 1;

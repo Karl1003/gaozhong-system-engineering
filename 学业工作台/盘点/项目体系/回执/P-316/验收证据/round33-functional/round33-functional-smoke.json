@@ -1,0 +1,341 @@
+{
+  "time": "2027-01-01T01:50:36.681Z",
+  "checks": {
+    "页面启动：62 个台面物件模型 + 38 个配方加载，金属钠/试管钠块/白色沉淀模型可用": {
+      "pass": true,
+      "detail": "{\"models\":62,\"recipes\":38,\"white\":4,\"naTube\":13,\"naMid\":18,\"sodium\":8}"
+    },
+    "目录唯一底账：chem-functional-groups 对接到 HX-LAB-19 完整实现": {
+      "pass": true,
+      "detail": "{\"card\":{\"id\":\"HX-LAB-19\",\"subject\":\"HX\",\"book\":\"选择性必修3 有机化学基础\",\"ch\":\"第三章 烃的衍生物 · 实验活动2\",\"title\":\"有机化合物中常见官能团的检验\",\"type\":\"实验活动\",\"relation\":\"exact\",\"note\":\"目录卡四步全部由 chem-functional-groups 覆盖：①号苯酚+溴水白色沉淀（2,4,6-三溴苯酚）、②号苯酚+FeCl₃ 显紫色；③号乙醛+银氨溶液 65℃ 水浴银镜、④号乙醛+新制 Cu(OH)₂ 80℃ 水浴砖红色 Cu₂O 沉淀；⑤号乙酸使石蕊变红并加饱和 Na₂CO₃ 放出 CO₂ 气泡；⑥号乙醇加金属钠反应放出 H₂（钠块溶解、溶液保持澄清），验证乙醇呈中性、羟基氢较活泼\"},\"relation\":\"exact\"}"
+    },
+    "打开有机化合物中常见官能团的检验实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-functional-groups"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-19 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-19 · 有机化合物中常见官能团的检验 · 完整实现\n目录卡四步全部由 chem-functional-groups 覆盖：①号苯酚+溴水白色沉淀（2,4,6-三溴苯酚）、②号苯酚+FeCl₃ 显紫色；③号乙醛+银氨溶液 65℃ 水浴银镜、④号乙醛+新制 Cu(OH)₂ 80℃ 水浴砖红色 Cu₂O 沉淀；⑤号乙酸使石蕊变红并加饱和 Na₂CO₃ 放出 CO₂ 气泡；⑥号乙醇加金属钠反应放出 H₂（钠块溶解、溶液保持澄清），验证乙醇呈中性、羟基氢较活泼"
+    },
+    "初始台面：四孔架 + 三孔架 + 六支试管 + 65℃ 水浴锅 + 5 个滴瓶 + 4 个试剂瓶 + 金属钠小碟": {
+      "pass": true,
+      "detail": "[\"rackA:testTubeRack\",\"rackB:testTubeRack\",\"t1:testTube\",\"t2:testTube\",\"t3:testTube\",\"t4:testTube\",\"t5:testTube\",\"t6:testTube\",\"bath:waterBath\",\"b_bromine:dropperBottle\",\"b_phenol:dropperBottle\",\"b_acetaldehyde:dropperBottle\",\"b_fecl3:reagentBottle\",\"b_litmus:dropperBottle\",\"b_agnh3:dropperBottle\",\"b_cuoh2:reagentBottle\",\"b_na2co3:reagentBottle\",\"b_ethanol:reagentBottle\",\"na_piece:sodiumPiece\"]"
+    },
+    "初态：①号苯酚、②号苯酚、③④号乙醛、⑤号乙酸、⑥号乙醇，水浴 65℃ 空锅，全部步骤未完成": {
+      "pass": true,
+      "detail": "{\"t1\":[238,234,226],\"t3\":[230,238,240],\"t5\":[232,238,240],\"t6\":[226,238,242],\"bath\":{\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"turbid\":false,\"turbidColor\":null,\"turbidAt\":null,\"silver\":false,\"silverAt\":null,\"gas\":false,\"gasIntensity\":0,\"gasAt\":null,\"foam\":false,\"metal\":null,\"metalDissolveAt\":null,\"dripAt\":null,\"running\":true,\"temp\":65,\"tubeCount\":0,\"noTubes\":true,\"tubeSlots\":[]},\"steps\":[false,false,false,false,false,false,false,false,false,false]}"
+    },
+    "拦截：未完成银镜反应先向④号加新制 Cu(OH)₂ 给出警告，④号仍为乙醛溶液": {
+      "pass": true,
+      "detail": "{\"msg\":\"先用③号乙醛溶液完成银镜检验（滴加银氨溶液），再向④号加新制 Cu(OH)₂ 悬浊液。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：⑤号未滴石蕊就加饱和 Na₂CO₃ 给出警告，不产生气泡": {
+      "pass": true,
+      "detail": "{\"msg\":\"先向⑤号乙酸溶液滴入石蕊试液检验酸性，再加入饱和 Na₂CO₃ 溶液，观察气泡并比较乙酸与碳酸的酸性强弱。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：③号未加银氨溶液就放入水浴给出警告，试管留在架内": {
+      "pass": true,
+      "detail": "{\"msg\":\"③号先加银氨溶液，再放入 65℃ 水浴。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "①号苯酚滴加溴水：立即生成白色沉淀（2,4,6-三溴苯酚）并浑浊，步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"①号苯酚溶液逐滴加入溴水：立即生成白色沉淀（2,4,6-三溴苯酚），说明苯酚分子中酚羟基使苯环邻、对位上的氢更活泼；溴水不宜过量。\",\"t1\":{\"level\":0.34,\"liquidColor\":[232,224,196],\"precip\":[244,243,236],\"precipKind\":null,\"precipAt\":1798768249.107,\"turbid\":true,\"turbidColor\":[248,247,242],\"turbidAt\":1798768249.107,\"silver\":false,\"silverAt\":null,\"gas\":false,\"gasIntensity\":0,\"gasAt\":null,\"foam\":false,\"metal\":null,\"metalDissolveAt\":null,\"dripAt\":null,\"tubeSlots\":[]},\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\"]}"
+    },
+    "②号苯酚滴加 FeCl₃ 溶液：溶液显紫色，步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"②号苯酚溶液滴加 FeCl₃ 溶液：溶液立即显紫色——Fe³⁺ 与苯酚形成紫色配合物，这是苯酚的特征显色反应。\",\"t2\":[132,62,158],\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\"]}"
+    },
+    "③号乙醛加银氨溶液：溶液澄清、暂未析银，步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"向③号乙醛溶液加入银氨溶液（现配、避光），振荡混匀：溶液澄清，尚未水浴加热，暂不出现银镜。\",\"t3\":{\"level\":0.36,\"liquidColor\":[232,238,242],\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"turbid\":false,\"turbidColor\":null,\"turbidAt\":null,\"silver\":false,\"silverAt\":null,\"gas\":false,\"gasIntensity\":0,\"gasAt\":null,\"foam\":false,\"metal\":null,\"metalDissolveAt\":null,\"dripAt\":null,\"tubeSlots\":[]},\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"t3:③号已加银氨溶液，待 65℃ 水浴\"]}"
+    },
+    "③号放入 65℃ 水浴：试管隐藏，水浴槽位 1 支显示无色乙醛银氨液": {
+      "pass": true,
+      "detail": "{\"msg\":\"已把③号乙醛溶液放入 65℃ 水浴。选中水浴锅点“65℃ 水浴加热（银镜反应）”。\",\"hidden\":{\"t1\":false,\"t2\":false,\"t3\":true,\"t4\":false,\"t5\":false,\"t6\":false,\"bath\":false,\"na_piece\":false,\"b_bromine\":false,\"b_fecl3\":false,\"b_agnh3\":false,\"b_cuoh2\":false,\"b_litmus\":false,\"b_na2co3\":false,\"b_ethanol\":false},\"slots\":[{\"uid\":\"t3\",\"color\":[232,238,242]}]}"
+    },
+    "65℃ 水浴加热：③号槽位出现银镜（silver=true / silverAt 触发），步骤 4 待取出": {
+      "pass": true,
+      "detail": "{\"msg\":\"65℃ 水浴加热③号乙醛溶液：管壁逐渐附着一层光亮银镜——乙醛的醛基被银氨溶液氧化，说明乙醛具有还原性。\",\"slots\":[{\"uid\":\"t3\",\"color\":[232,238,242],\"silver\":true,\"silverAt\":1798768260.087,\"silverDur\":2.8}],\"steps\":[true,true,true,false,false,false,false,false,false,false],\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"bath:65℃ 水浴：③号管壁出现光亮银镜\"]}"
+    },
+    "取出③号：试管回到试管架，管壁银镜可见，步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"取出③号试管观察：管内壁附着一层光亮银镜——乙醛含醛基，具有还原性。接着向④号加新制 Cu(OH)₂ 悬浊液，水浴调至 80℃ 检验醛基。\",\"hidden\":false,\"t3\":{\"level\":0.36,\"liquidColor\":[232,238,242],\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"turbid\":false,\"turbidColor\":null,\"turbidAt\":null,\"silver\":true,\"silverAt\":1798768260.087,\"gas\":false,\"gasIntensity\":0,\"gasAt\":null,\"foam\":false,\"metal\":null,\"metalDissolveAt\":null,\"dripAt\":null,\"tubeSlots\":[]},\"steps\":[true,true,true,true,false,false,false,false,false,false],\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"t3:管壁附着光亮银镜 · 乙醛含醛基\"]}"
+    },
+    "④号乙醛加新制 Cu(OH)₂ 悬浊液：形成蓝色悬浊液（turbid + 92,164,222），步骤 5 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"向④号乙醛溶液加入新制 Cu(OH)₂ 悬浊液：形成蓝色悬浊液，待 80℃ 水浴加热检验醛基。\",\"t4\":{\"level\":0.42,\"liquidColor\":[92,164,222],\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"turbid\":true,\"turbidColor\":[92,164,222],\"turbidAt\":1798768267.998,\"silver\":false,\"silverAt\":null,\"gas\":false,\"gasIntensity\":0,\"gasAt\":null,\"foam\":false,\"metal\":null,\"metalDissolveAt\":null,\"dripAt\":null,\"tubeSlots\":[]},\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"t4:④号蓝色 Cu(OH)₂ 悬浊液，待 80℃ 水浴\",\"t3:管壁附着光亮银镜 · 乙醛含醛基\"]}"
+    },
+    "拦截：水浴仍为 65℃ 时④号不能放入，提示先调温至 80℃": {
+      "pass": true,
+      "detail": "{\"msg\":\"Cu(OH)₂ 受热检验需 80℃ 水浴：先选中水浴锅点“调温至 80℃”。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "水浴锅调温：65℃ → 80℃（清空水浴后），屏幕设定 80℃": {
+      "pass": true,
+      "detail": "{\"temp\":80,\"msg\":\"水浴温度调至 80℃：用于④号乙醛溶液与新制 Cu(OH)₂ 的受热检验。\"}"
+    },
+    "④号放入 80℃ 水浴：试管隐藏，水浴槽位 1 支显示蓝色悬浊液": {
+      "pass": true,
+      "detail": "{\"msg\":\"已把④号乙醛溶液放入 80℃ 水浴。选中水浴锅点“80℃ 水浴加热（砖红沉淀）”。\",\"hidden\":{\"t1\":false,\"t2\":false,\"t3\":false,\"t4\":true,\"t5\":false,\"t6\":false,\"bath\":false,\"na_piece\":false,\"b_bromine\":false,\"b_fecl3\":false,\"b_agnh3\":false,\"b_cuoh2\":false,\"b_litmus\":false,\"b_na2co3\":false,\"b_ethanol\":false},\"slots\":[{\"uid\":\"t4\",\"color\":[92,164,222],\"turbid\":true,\"turbidColor\":[92,164,222]}]}"
+    },
+    "80℃ 水浴加热：④号槽位出现砖红色 Cu₂O 沉淀，步骤 6 待取出": {
+      "pass": true,
+      "detail": "{\"msg\":\"80℃ 水浴加热④号乙醛溶液：蓝色的新制 Cu(OH)₂ 悬浊液逐渐变为砖红色 Cu₂O 沉淀——乙醛的醛基被 Cu(OH)₂ 氧化。\",\"slots\":[{\"uid\":\"t4\",\"color\":[92,164,222],\"turbid\":true,\"turbidColor\":[92,164,222],\"precip\":[190,74,42],\"precipAt\":1798768274.028,\"precipDur\":2.3}],\"steps\":[true,true,true,true,true,false,false,false,false,false],\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"t3:管壁附着光亮银镜 · 乙醛含醛基\",\"bath:80℃ 水浴：④号蓝色悬浊液出现砖红色 Cu₂O↓\"]}"
+    },
+    "取出④号：管底砖红色 Cu₂O 沉淀、上层近无色，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"取出④号试管观察：管底出现砖红色 Cu₂O 沉淀——乙醛的醛基被新制 Cu(OH)₂ 氧化为 Cu₂O。\",\"hidden\":false,\"t4\":{\"level\":0.42,\"liquidColor\":[232,240,242],\"precip\":[190,74,42],\"precipKind\":\"brick\",\"precipAt\":1798768274.028,\"turbid\":false,\"turbidColor\":null,\"turbidAt\":null,\"silver\":false,\"silverAt\":null,\"gas\":false,\"gasIntensity\":0,\"gasAt\":null,\"foam\":false,\"metal\":null,\"metalDissolveAt\":null,\"dripAt\":null,\"tubeSlots\":[]},\"steps\":[true,true,true,true,true,true,false,false,false,false],\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"t3:管壁附着光亮银镜 · 乙醛含醛基\",\"t4:蓝色悬浊液 → 砖红色 Cu₂O↓ · 醛基被氧化\"]}"
+    },
+    "⑤号乙酸滴入石蕊试液：溶液变红，步骤 7 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"⑤号乙酸溶液滴入紫色石蕊试液：溶液变红色，说明乙酸显酸性（CH₃COOH ⇌ CH₃COO⁻ + H⁺）。\",\"t5\":[208,72,76],\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"t3:管壁附着光亮银镜 · 乙醛含醛基\",\"t4:蓝色悬浊液 → 砖红色 Cu₂O↓ · 醛基被氧化\",\"t5:紫色石蕊变红 · 乙酸显酸性\"]}"
+    },
+    "⑤号乙酸加饱和 Na₂CO₃：产生大量气泡（gas=true / 1.55 / 不设泡沫），溶液红色变浅，步骤 8 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"向⑤号乙酸溶液加入饱和 Na₂CO₃ 溶液：产生大量气泡（CO₂），说明乙酸的酸性比碳酸强：2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑。\",\"t5\":{\"level\":0.34,\"liquidColor\":[196,152,204],\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"turbid\":false,\"turbidColor\":null,\"turbidAt\":null,\"silver\":false,\"silverAt\":null,\"gas\":true,\"gasIntensity\":1.55,\"gasAt\":1798768285.569,\"foam\":false,\"metal\":null,\"metalDissolveAt\":null,\"dripAt\":null,\"tubeSlots\":[]},\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"t3:管壁附着光亮银镜 · 乙醛含醛基\",\"t4:蓝色悬浊液 → 砖红色 Cu₂O↓ · 醛基被氧化\",\"t5:加饱和 Na₂CO₃ 产生大量气泡（CO₂）\"]}"
+    },
+    "⑥号乙醇加金属钠：钠块溶解、产生大量气泡（H₂），溶液保持澄清，步骤 9 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把一小块用滤纸吸干煤油的金属钠放入⑥号乙醇中：钠块表面产生大量气泡并逐渐变小消失，溶液保持澄清——2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑。\",\"t6\":{\"level\":0.38,\"liquidColor\":[226,238,242],\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"turbid\":false,\"turbidColor\":null,\"turbidAt\":null,\"silver\":false,\"silverAt\":null,\"gas\":true,\"gasIntensity\":1.35,\"gasAt\":1798768288.638,\"foam\":false,\"metal\":\"na\",\"metalDissolveAt\":1798768288.638,\"dripAt\":null,\"tubeSlots\":[]},\"hiddenNa\":true,\"phen\":[\"t1:溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"t2:FeCl₃ + 苯酚 → 溶液显紫色\",\"t3:管壁附着光亮银镜 · 乙醛含醛基\",\"t4:蓝色悬浊液 → 砖红色 Cu₂O↓ · 醛基被氧化\",\"t5:加饱和 Na₂CO₃ 产生大量气泡（CO₂）\",\"t6:钠块溶解、产生气泡（H₂）\",\"rackA:官能团检验完成：苯酚·醛基·羧基·羟基\"]}"
+    },
+    "终态结论：苯酚遇溴水白色沉淀、遇 FeCl₃ 显紫色，乙醛银镜与砖红色 Cu₂O，乙酸使石蕊变红并放出 CO₂，乙醇与钠放出 H₂": {
+      "pass": true,
+      "detail": "\"①号苯酚溶液滴加溴水生成白色沉淀（2,4,6-三溴苯酚）；②号苯酚溶液滴加 FeCl₃ 溶液显紫色；③号乙醛溶液加银氨溶液，65℃ 水浴生成光亮银镜；④号乙醛溶液加新制 Cu(OH)₂ 悬浊液，80℃ 水浴生成砖红色 Cu₂O 沉淀；⑤号乙酸溶液使石蕊变红，加饱和 Na₂CO₃ 溶液产生 CO₂ 气泡；⑥号乙醇加入金属钠，钠块溶解并产生 H₂ 气泡；常见官能团的检验：酚羟基—溴水/FeCl₃，醛基—银氨溶液/新制 Cu(OH)₂，羧基—石蕊/Na₂CO₃，醇羟基—金属钠。\""
+    },
+    "拦截：全部加热完成后不再允许把水浴调回 65℃": {
+      "pass": true,
+      "detail": "{\"msg\":\"实验已经完成，水浴锅保持 80℃ 记录数据即可。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "整理台面：六支试管与所有试剂瓶全部回到初始位置（金属钠已反应，保持隐藏）": {
+      "pass": true,
+      "detail": "{\"msg\":\"六支试管已放回各自试管架，金属钠小块与各试剂瓶归位。\",\"bad\":[]}"
+    },
+    "记入实验记录本：目录卡 HX-LAB-19、10 步全完成、结论含关键方程式/现象、现象与操作时间线完整": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"有机化合物中常见官能团的检验（苯酚·醛基·羧基·羟基）\",\"catalog\":{\"id\":\"HX-LAB-19\",\"title\":\"有机化合物中常见官能团的检验\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"ops\":20,\"conclusion\":{\"title\":\"有机化合物中常见官能团的检验 · 苯酚、醛基、羧基与羟基\",\"lines\":[\"① 苯酚与溴水：①号苯酚溶液逐滴加入溴水，立即生成白色沉淀（2,4,6-三溴苯酚），说明酚羟基使苯环邻、对位上的氢更活泼；溴水不宜过量。\",\"② 苯酚与 FeCl₃：②号苯酚溶液滴加 FeCl₃ 溶液，溶液立即显紫色，这是苯酚的特征显色反应。\",\"③ 乙醛的银镜反应：③号乙醛溶液加银氨溶液，65℃ 水浴加热，管壁附着一层光亮银镜：CH₃CHO + 2[Ag(NH₃)₂]OH —Δ→ CH₃COONH₄ + 2Ag↓ + 3NH₃ + H₂O，说明乙醛含醛基、具有还原性。\",\"④ 乙醛与新制 Cu(OH)₂：④号乙醛溶液加新制 Cu(OH)₂ 悬浊液，80℃ 水浴加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀：CH₃CHO + 2Cu(OH)₂ + NaOH —Δ→ CH₃COONa + Cu₂O↓ + 3H₂O；检验醛基须在碱性条件下进行。\",\"⑤ 乙酸的酸性：⑤号乙酸溶液滴入石蕊试液变红；再加饱和 Na₂CO₃ 溶液产生大量气泡（CO₂），说明乙酸显酸性且酸性比碳酸强：2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑。\",\"⑥ 乙醇与金属钠：⑥号乙醇中加入一小块金属钠，钠块溶解并产生大量气泡：2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑，说明乙醇羟基中的氢较活泼；乙醇呈中性，不与 NaOH、Na₂CO₃ 反应。\",\"⑦ 归纳：溴水（白色沉淀）与 FeCl₃（紫色）检验苯酚；银氨溶液（银镜）与新制 Cu(OH)₂（砖红色 Cu₂O）检验醛基；石蕊与 Na₂CO₃（放出 CO₂）检验羧基；金属钠（放出 H₂）检验羟基；官能团决定有机化合物的特性。\",\"⑧ 易错：检验苯酚时溴水不宜过量；检验醛基须在碱性条件下进行；乙醇与乙酸都含羟基，但乙酸显酸性、乙醇呈中性，不能把乙醇当作酸。\"]},\"phen\":[\"溴水 + 苯酚 → 白色沉淀（三溴苯酚）\",\"FeCl₃ + 苯酚 → 溶液显紫色\",\"管壁附着光亮银镜 · 乙醛含醛基\",\"蓝色悬浊液 → 砖红色 Cu₂O↓ · 醛基被氧化\",\"加饱和 Na₂CO₃ 产生大量气泡（CO₂）\",\"钠块溶解、产生气泡（H₂）\",\"官能团检验完成：苯酚·醛基·羧基·羟基\"],\"steps\":[true,true,true,true,true,true,true,true,true,true]}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 62,
+      "recipes": 38,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-19",
+          "subject": "HX",
+          "book": "选择性必修3 有机化学基础",
+          "ch": "第三章 烃的衍生物 · 实验活动2",
+          "title": "有机化合物中常见官能团的检验",
+          "type": "实验活动",
+          "relation": "exact",
+          "note": "目录卡四步全部由 chem-functional-groups 覆盖：①号苯酚+溴水白色沉淀（2,4,6-三溴苯酚）、②号苯酚+FeCl₃ 显紫色；③号乙醛+银氨溶液 65℃ 水浴银镜、④号乙醛+新制 Cu(OH)₂ 80℃ 水浴砖红色 Cu₂O 沉淀；⑤号乙酸使石蕊变红并加饱和 Na₂CO₃ 放出 CO₂ 气泡；⑥号乙醇加金属钠反应放出 H₂（钠块溶解、溶液保持澄清），验证乙醇呈中性、羟基氢较活泼"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-19",
+            "subject": "HX",
+            "book": "选择性必修3 有机化学基础",
+            "ch": "第三章 烃的衍生物 · 实验活动2",
+            "title": "有机化合物中常见官能团的检验",
+            "type": "实验活动",
+            "relation": "exact",
+            "note": "目录卡四步全部由 chem-functional-groups 覆盖：①号苯酚+溴水白色沉淀（2,4,6-三溴苯酚）、②号苯酚+FeCl₃ 显紫色；③号乙醛+银氨溶液 65℃ 水浴银镜、④号乙醛+新制 Cu(OH)₂ 80℃ 水浴砖红色 Cu₂O 沉淀；⑤号乙酸使石蕊变红并加饱和 Na₂CO₃ 放出 CO₂ 气泡；⑥号乙醇加金属钠反应放出 H₂（钠块溶解、溶液保持澄清），验证乙醇呈中性、羟基氢较活泼"
+          }
+        ],
+        "relation": "exact",
+        "note": "目录卡四步全部由 chem-functional-groups 覆盖：①号苯酚+溴水白色沉淀（2,4,6-三溴苯酚）、②号苯酚+FeCl₃ 显紫色；③号乙醛+银氨溶液 65℃ 水浴银镜、④号乙醛+新制 Cu(OH)₂ 80℃ 水浴砖红色 Cu₂O 沉淀；⑤号乙酸使石蕊变红并加饱和 Na₂CO₃ 放出 CO₂ 气泡；⑥号乙醇加金属钠反应放出 H₂（钠块溶解、溶液保持澄清），验证乙醇呈中性、羟基氢较活泼",
+        "extension": null
+      },
+      "white": 4,
+      "naTube": 13,
+      "naMid": 18,
+      "sodium": 8
+    },
+    "badge": "目录卡 HX-LAB-19 · 有机化合物中常见官能团的检验 · 完整实现\n目录卡四步全部由 chem-functional-groups 覆盖：①号苯酚+溴水白色沉淀（2,4,6-三溴苯酚）、②号苯酚+FeCl₃ 显紫色；③号乙醛+银氨溶液 65℃ 水浴银镜、④号乙醛+新制 Cu(OH)₂ 80℃ 水浴砖红色 Cu₂O 沉淀；⑤号乙酸使石蕊变红并加饱和 Na₂CO₃ 放出 CO₂ 气泡；⑥号乙醇加金属钠反应放出 H₂（钠块溶解、溶液保持澄清），验证乙醇呈中性、羟基氢较活泼",
+    "layout": [
+      {
+        "uid": "rackA",
+        "model": "testTubeRack",
+        "x": -0.44,
+        "z": -0.06
+      },
+      {
+        "uid": "rackB",
+        "model": "testTubeRack",
+        "x": 0,
+        "z": -0.06
+      },
+      {
+        "uid": "t1",
+        "model": "testTube",
+        "x": -0.575,
+        "z": -0.06
+      },
+      {
+        "uid": "t2",
+        "model": "testTube",
+        "x": -0.485,
+        "z": -0.06
+      },
+      {
+        "uid": "t3",
+        "model": "testTube",
+        "x": -0.395,
+        "z": -0.06
+      },
+      {
+        "uid": "t4",
+        "model": "testTube",
+        "x": -0.305,
+        "z": -0.06
+      },
+      {
+        "uid": "t5",
+        "model": "testTube",
+        "x": -0.09,
+        "z": -0.06
+      },
+      {
+        "uid": "t6",
+        "model": "testTube",
+        "x": 0,
+        "z": -0.06
+      },
+      {
+        "uid": "bath",
+        "model": "waterBath",
+        "x": 0.42,
+        "z": -0.06
+      },
+      {
+        "uid": "b_bromine",
+        "model": "dropperBottle",
+        "x": -0.58,
+        "z": -0.27
+      },
+      {
+        "uid": "b_phenol",
+        "model": "dropperBottle",
+        "x": -0.45,
+        "z": -0.27
+      },
+      {
+        "uid": "b_acetaldehyde",
+        "model": "dropperBottle",
+        "x": -0.32,
+        "z": -0.27
+      },
+      {
+        "uid": "b_fecl3",
+        "model": "reagentBottle",
+        "x": -0.19,
+        "z": -0.27
+      },
+      {
+        "uid": "b_litmus",
+        "model": "dropperBottle",
+        "x": -0.06,
+        "z": -0.27
+      },
+      {
+        "uid": "b_agnh3",
+        "model": "dropperBottle",
+        "x": 0.07,
+        "z": -0.27
+      },
+      {
+        "uid": "b_cuoh2",
+        "model": "reagentBottle",
+        "x": 0.2,
+        "z": -0.27
+      },
+      {
+        "uid": "b_na2co3",
+        "model": "reagentBottle",
+        "x": 0.33,
+        "z": -0.27
+      },
+      {
+        "uid": "b_ethanol",
+        "model": "reagentBottle",
+        "x": 0.46,
+        "z": -0.27
+      },
+      {
+        "uid": "na_piece",
+        "model": "sodiumPiece",
+        "x": -0.5,
+        "z": 0.17
+      }
+    ],
+    "result": {
+      "ok": true,
+      "title": "有机化合物中常见官能团的检验 · 苯酚、醛基、羧基与羟基",
+      "sum": "①号苯酚溶液滴加溴水生成白色沉淀（2,4,6-三溴苯酚）；②号苯酚溶液滴加 FeCl₃ 溶液显紫色；③号乙醛溶液加银氨溶液，65℃ 水浴生成光亮银镜；④号乙醛溶液加新制 Cu(OH)₂ 悬浊液，80℃ 水浴生成砖红色 Cu₂O 沉淀；⑤号乙酸溶液使石蕊变红，加饱和 Na₂CO₃ 溶液产生 CO₂ 气泡；⑥号乙醇加入金属钠，钠块溶解并产生 H₂ 气泡；常见官能团的检验：酚羟基—溴水/FeCl₃，醛基—银氨溶液/新制 Cu(OH)₂，羧基—石蕊/Na₂CO₃，醇羟基—金属钠。",
+      "lines": [
+        "① 苯酚与溴水：①号苯酚溶液逐滴加入溴水，立即生成白色沉淀（2,4,6-三溴苯酚），说明酚羟基使苯环邻、对位上的氢更活泼；溴水不宜过量。",
+        "② 苯酚与 FeCl₃：②号苯酚溶液滴加 FeCl₃ 溶液，溶液立即显紫色，这是苯酚的特征显色反应。",
+        "③ 乙醛的银镜反应：③号乙醛溶液加银氨溶液，65℃ 水浴加热，管壁附着一层光亮银镜：CH₃CHO + 2[Ag(NH₃)₂]OH —Δ→ CH₃COONH₄ + 2Ag↓ + 3NH₃ + H₂O，说明乙醛含醛基、具有还原性。",
+        "④ 乙醛与新制 Cu(OH)₂：④号乙醛溶液加新制 Cu(OH)₂ 悬浊液，80℃ 水浴加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀：CH₃CHO + 2Cu(OH)₂ + NaOH —Δ→ CH₃COONa + Cu₂O↓ + 3H₂O；检验醛基须在碱性条件下进行。",
+        "⑤ 乙酸的酸性：⑤号乙酸溶液滴入石蕊试液变红；再加饱和 Na₂CO₃ 溶液产生大量气泡（CO₂），说明乙酸显酸性且酸性比碳酸强：2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑。",
+        "⑥ 乙醇与金属钠：⑥号乙醇中加入一小块金属钠，钠块溶解并产生大量气泡：2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑，说明乙醇羟基中的氢较活泼；乙醇呈中性，不与 NaOH、Na₂CO₃ 反应。",
+        "⑦ 归纳：溴水（白色沉淀）与 FeCl₃（紫色）检验苯酚；银氨溶液（银镜）与新制 Cu(OH)₂（砖红色 Cu₂O）检验醛基；石蕊与 Na₂CO₃（放出 CO₂）检验羧基；金属钠（放出 H₂）检验羟基；官能团决定有机化合物的特性。",
+        "⑧ 易错：检验苯酚时溴水不宜过量；检验醛基须在碱性条件下进行；乙醇与乙酸都含羟基，但乙酸显酸性、乙醇呈中性，不能把乙醇当作酸。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "有机化合物中常见官能团的检验（苯酚·醛基·羧基·羟基）",
+      "catalog": {
+        "id": "HX-LAB-19",
+        "title": "有机化合物中常见官能团的检验",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "ops": 20,
+      "conclusion": {
+        "title": "有机化合物中常见官能团的检验 · 苯酚、醛基、羧基与羟基",
+        "lines": [
+          "① 苯酚与溴水：①号苯酚溶液逐滴加入溴水，立即生成白色沉淀（2,4,6-三溴苯酚），说明酚羟基使苯环邻、对位上的氢更活泼；溴水不宜过量。",
+          "② 苯酚与 FeCl₃：②号苯酚溶液滴加 FeCl₃ 溶液，溶液立即显紫色，这是苯酚的特征显色反应。",
+          "③ 乙醛的银镜反应：③号乙醛溶液加银氨溶液，65℃ 水浴加热，管壁附着一层光亮银镜：CH₃CHO + 2[Ag(NH₃)₂]OH —Δ→ CH₃COONH₄ + 2Ag↓ + 3NH₃ + H₂O，说明乙醛含醛基、具有还原性。",
+          "④ 乙醛与新制 Cu(OH)₂：④号乙醛溶液加新制 Cu(OH)₂ 悬浊液，80℃ 水浴加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀：CH₃CHO + 2Cu(OH)₂ + NaOH —Δ→ CH₃COONa + Cu₂O↓ + 3H₂O；检验醛基须在碱性条件下进行。",
+          "⑤ 乙酸的酸性：⑤号乙酸溶液滴入石蕊试液变红；再加饱和 Na₂CO₃ 溶液产生大量气泡（CO₂），说明乙酸显酸性且酸性比碳酸强：2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑。",
+          "⑥ 乙醇与金属钠：⑥号乙醇中加入一小块金属钠，钠块溶解并产生大量气泡：2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑，说明乙醇羟基中的氢较活泼；乙醇呈中性，不与 NaOH、Na₂CO₃ 反应。",
+          "⑦ 归纳：溴水（白色沉淀）与 FeCl₃（紫色）检验苯酚；银氨溶液（银镜）与新制 Cu(OH)₂（砖红色 Cu₂O）检验醛基；石蕊与 Na₂CO₃（放出 CO₂）检验羧基；金属钠（放出 H₂）检验羟基；官能团决定有机化合物的特性。",
+          "⑧ 易错：检验苯酚时溴水不宜过量；检验醛基须在碱性条件下进行；乙醇与乙酸都含羟基，但乙酸显酸性、乙醇呈中性，不能把乙醇当作酸。"
+        ]
+      },
+      "phen": [
+        "溴水 + 苯酚 → 白色沉淀（三溴苯酚）",
+        "FeCl₃ + 苯酚 → 溶液显紫色",
+        "管壁附着光亮银镜 · 乙醛含醛基",
+        "蓝色悬浊液 → 砖红色 Cu₂O↓ · 醛基被氧化",
+        "加饱和 Na₂CO₃ 产生大量气泡（CO₂）",
+        "钠块溶解、产生气泡（H₂）",
+        "官能团检验完成：苯酚·醛基·羧基·羟基"
+      ],
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 28,
+    "total": 28,
+    "jsErrors": 0
+  }
+}

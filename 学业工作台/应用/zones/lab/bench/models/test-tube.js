@@ -11,6 +11,7 @@
   var MWIRE_A = C.cylinder(0.0024, 0.0024, 0.105, 6, true), MWIRE_B = C.cylinder(0.0024, 0.0024, 0.062, 6, true);
   var MPLATE_A = C.box(0.016, 0.054, 0.0036), MPLATE_B = C.box(0.013, 0.042, 0.0032);
   var MZINC = C.sphere(0.0062, 7, 4), MGRAIN = C.sphere(0.0034, 6, 4);
+  var NA1 = C.sphere(0.0115, 8, 5), NA2 = C.sphere(0.0074, 6, 4), NACRUMB = C.sphere(0.0028, 5, 3);
   var SMIR = [0.02, 0.04, 0.06, 0.08, 0.10, 0.12].map(function (h) { return { h: h, mesh: C.cylinder(0.0238, 0.0238, h, 12, true) }; });
   var SMIRBOT = C.sphere(0.0235, 14, 7), SMIRBASE = C.cylinder(0.0225, 0.0225, 0.0035, 12, true);
   var SMIRHI = C.box(0.006, 0.07, 0.0024), SSPARK = C.sphere(0.0026, 5, 3);
@@ -110,6 +111,14 @@
         for (var zi = 0; zi < zpos.length; zi++) out.push(it(MZINC, zpos[zi], zi % 2 ? zcol : M.mix(zcol, [140, 146, 150], 0.25), { alpha: za, scale: zs * (0.85 + (zi % 3) * 0.12), decal: 3.12, spec: 0.6 }));
         if (mdiss > 0.3) {
           for (var zr = 0; zr < 4; zr++) out.push(it(MGRAIN, [Math.cos(zr * 1.6) * 0.010, 0.034 + (zr % 2) * 0.006, 0.013], [74, 78, 84], { alpha: 0.85 * Math.min(1, (mdiss - 0.3) / 0.4), scale: 0.9, decal: 3.14 }));
+        }
+      } else if (d.metal === 'na') {
+        var nsz = Math.max(0.12, 1 - 0.9 * mdiss), nalpha = 0.96 * (1 - 0.86 * mdiss);
+        var ncol = M.mix([204, 210, 214], [240, 242, 238], mdiss * 0.9);
+        out.push(it(NA1, [-0.003, 0.030 + 0.006 * nsz, 0.008], ncol, { alpha: nalpha, scale: nsz, decal: 3.13, spec: 0.92 }));
+        out.push(it(NA2, [0.009, 0.027 + 0.003 * nsz, 0.008], [222, 226, 228], { alpha: nalpha * 0.94, scale: nsz, decal: 3.13, spec: 0.85 }));
+        if (mdiss > 0.2) {
+          for (var nc = 0; nc < 3; nc++) out.push(it(NACRUMB, [Math.cos(nc * 2.1 + tm * 1.5) * 0.008, 0.031 + Math.sin(tm * 2.2 + nc) * 0.004, 0.012], [242, 244, 240], { alpha: 0.72 * nalpha, scale: 0.9, decal: 3.14 }));
         }
       }
     }

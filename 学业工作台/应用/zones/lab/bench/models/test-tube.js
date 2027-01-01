@@ -24,7 +24,9 @@
     d = d || {};
     var out = [], glass = [196, 226, 236], tm = M.sec(t), lvl = Math.max(0, Math.min(1, M.ramp(d, t, 'level', 0.8)));
     var liq = M.fade(d, t, 'liquid', [214, 128, 74], 1.1), pick = SEGS[0], lift = Number(d.lift) || 0;
-    if (d.turbid) { var tpMix = d.turbidAt != null ? M.ease(M.prog(d, t, 'turbid', d.turbidDur || 1.7)) : 1; liq = M.mix(liq, Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184], tpMix * 0.6); }
+    var turbidCol = Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184];
+    if (d.turbidColorAt != null) { var tcf = Array.isArray(d.turbidFrom) ? d.turbidFrom : turbidCol; turbidCol = M.mix(tcf, turbidCol, M.ease(M.prog(d, t, 'turbidColor', d.turbidColorDur || 2.4))); }
+    if (d.turbid) { var tpMix = d.turbidAt != null ? M.ease(M.prog(d, t, 'turbid', d.turbidDur || 1.7)) : 1; liq = M.mix(liq, turbidCol, tpMix * 0.6); }
     out.push(it(BOT, [0, 0.025, 0], glass, { alpha: 0.42, double: true, spec: 0.85 }));
     out.push(it(BODY, [0, 0.105, 0], glass, { alpha: 0.36, double: true, spec: 0.85 }));
     out.push(it(RIM, [0, 0.189, 0], glass, { alpha: 0.55, double: true, spec: 0.85 }));
@@ -40,9 +42,9 @@
         var tt = tm;
         var tp = d.turbidAt != null ? Math.max(0, Math.min(1, (tt - d.turbidAt) / (d.turbidDur || 1.7))) : 1;
         var ease = 1 - (1 - tp) * (1 - tp);
-        var tc = Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184];
+        var tc = turbidCol;
         out.push(it(pick.mesh, [0, 0.027 + pick.h / 2, 0], tc, { alpha: 0.18 + 0.58 * ease }));
-        out.push(it(C.cylinder(0.0175, 0.0175, Math.max(0.002, pick.h * 0.28 * ease), 12, true), [0, 0.027 + pick.h * 0.86, 0], [250, 244, 208], { alpha: 0.1 + 0.34 * ease }));
+        out.push(it(C.cylinder(0.0175, 0.0175, Math.max(0.002, pick.h * 0.28 * ease), 12, true), [0, 0.027 + pick.h * 0.86, 0], [Math.min(255, tc[0] + 6), Math.min(255, tc[1] + 6), Math.min(255, tc[2] + 6)], { alpha: 0.1 + 0.34 * ease }));
         var swirl = (1 - ease) * 0.03;
         for (var ti = 0; ti < 9; ti++) {
           var sa = ti * 1.7 + tt * (0.5 + ti * 0.05) * (1 - ease * 0.6);
@@ -157,7 +159,13 @@
     if (d.precip) {
       var pp = M.ease(M.prog(d, t, 'precip', 1.4));
       if (d.dissolveAt != null) pp *= 1 - M.ease(M.prog(d, t, 'dissolve', 1.8));
-      var pc = M.fade(d, t, 'precip', [156, 84, 52], 1.2), brick = d.precipKind === 'brick';
+      var pc = M.fade(d, t, 'precip', [156, 84, 52], 1.2);
+      if (d.precipColorAt != null) {
+        var pFrom = Array.isArray(d.precipFrom) ? d.precipFrom : pc;
+        var pTo = Array.isArray(d.precip) ? d.precip : [156, 84, 52];
+        pc = M.mix(pFrom, pTo, M.ease(M.prog(d, t, 'precipColor', d.precipColorDur || 2.4)));
+      }
+      var brick = d.precipKind === 'brick';
       if (pp > 0.02) {
         out.push(it(brick ? BRICK : SED, [0, brick ? 0.015 : 0.014, 0], pc, { alpha: brick ? 0.36 + 0.58 * pp : 0.3 + 0.6 * pp, spec: brick ? 0.28 : 0.12 }));
         if (pp < 0.98) {

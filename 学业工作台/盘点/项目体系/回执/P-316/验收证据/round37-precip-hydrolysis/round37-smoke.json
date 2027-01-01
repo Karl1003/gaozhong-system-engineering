@@ -1,0 +1,397 @@
+{
+  "time": "2027-01-01T03:36:34.862Z",
+  "checks": {
+    "页面启动：70 模型 / 43 配方；HX-LAB-16=exact、HX-LAB-18=variant（制备+水解两配方）": {
+      "pass": true,
+      "detail": "{\"models\":70,\"recipes\":43,\"i16\":\"exact\",\"i18\":\"variant\"}"
+    },
+    "模型动画（页面内）：滴瓶连续液束、试管沉淀色渐变、水浴油层 6.0 s 淡出": {
+      "pass": true,
+      "detail": "{\"drip\":[11,true],\"precip\":[true,true,true],\"oil\":[5,5,0],\"pink\":true}"
+    },
+    "打开 HX-LAB-16 沉淀的生成、溶解与转化（化学中央台）": {
+      "pass": true,
+      "detail": "chem-bench-precip"
+    },
+    "右侧实验便签显示 HX-LAB-16 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-16 · 沉淀的生成、溶解与转化 · 完整实现\n目录卡由 chem-bench-precip 覆盖：T1 1.0 mL 0.1 mol/L AgNO3 滴加 NaCl 24 滴（1.2 mL）生成白色 AgCl 沉淀，静置 3.0 s 后取 0.5 mL 上层清液入 T4 滴 1 滴 NaCl 检验（无浑浊判完全；另设只滴 10 滴的半量路径出现白色浑浊判不完全，可补加 NaCl 重新检验）；T1 依次滴加 NaBr（白→淡黄 AgBr）、KI（淡黄→黄 AgI）、Na2S（黄→黑 Ag2S），沉淀颜色在 2.0–2.4 s 内渐变、振荡浑浊；T2、T3 制 AgCl 平行样并静置，T2 滴稀硝酸白色沉淀不溶解且无气泡，T3 滴氨水白色沉淀溶解得无色 [Ag(NH3)2]+ 溶液；显示 Ksp 顺序 AgCl>AgBr>AgI>Ag2S，含银/硫废液分类收集。差异说明：目录卡器材列离心机（可选）未建模，以静置 3.0 s 沉降替代；胶头滴管由滴瓶自带滴管承担，清液取样用空滴瓶（置于表面皿）；稀硝酸按 1.0 mol/L、氨水按 2.0 mol/L 建模，以试剂标签为准。目录卡 labNote 顺序（NaCl、氨水、NaBr、KI、Na2S）与步骤不一致，台面按步骤与覆盖关系执行（T1 依次 NaCl→NaBr→KI→Na2S，氨水用于 T3 平行样），待目录侧复核。"
+    },
+    "HX-LAB-16 初始台面 15 件：试管架 1 + 试管 4 + 滴瓶 8 + 表面皿 1 + 烧杯 1": {
+      "pass": true,
+      "detail": "{\"n\":15,\"m\":{\"testTubeRack\":1,\"testTube\":4,\"dropperBottle\":8,\"sampleDish\":1,\"beaker\":1}}"
+    },
+    "HX-LAB-16 初态：9 步未完成、无现象、无结果；T1–T3 各 1.0 mL AgNO₃，T4 空，清液滴瓶空": {
+      "pass": true,
+      "detail": "{\"steps\":[false,false,false,false,false,false,false,false,false],\"t1\":{\"level\":0.3,\"liquidColor\":[214,232,238],\"precip\":null,\"turbid\":false,\"solids\":{\"agcl\":0,\"agbr\":0,\"agi\":0,\"ag2s\":0},\"phase\":null,\"volumeMl\":1,\"testResult\":\"unknown\",\"settled\":false}}"
+    },
+    "拦截：未制 AgCl 先加 NaBr → 警告并回原位，T1 不变色": {
+      "pass": true,
+      "detail": "{\"msg\":\"先向 T1 加 NaCl 至 AgCl 沉淀完全，静置取上层清液并用 NaCl 检验（无浑浊），再滴加 NaBr。\",\"cls\":\"lbw-toast on tone-warn\",\"pos\":{\"x\":-0.48,\"z\":-0.27,\"hidden\":false,\"fixed\":false}}"
+    },
+    "拦截：未静置沉淀就取上层清液 → 警告，滴瓶不吸样": {
+      "pass": true,
+      "detail": "{\"msg\":\"T1 尚未静置分层：先向 T1 加 NaCl 至白色 AgCl 沉淀生成，点“静置 3.0 s”待上层清液澄清，才能取液（否则会带入沉淀造成假“不完全”）。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "真实拖放①：NaCl 滴瓶拖到 T1 → 白色 AgCl 沉淀生成、振荡浑浊、24 滴连续液流动画，体积 2.2 mL": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T1 滴加 0.1 mol·L⁻¹ NaCl 24 滴（1.2 mL）：出现白色 AgCl 沉淀（Ag⁺ + Cl⁻ = AgCl↓），振荡后浑浊；点 T1“静置 3.0 s”让沉淀沉降。\",\"t1\":{\"level\":0.42,\"liquidColor\":[214,232,238],\"precip\":[245,245,240],\"turbid\":true,\"solids\":{\"agcl\":0.1,\"agbr\":0,\"agi\":0,\"ag2s\":0},\"phase\":\"agcl\",\"volumeMl\":2.2,\"testResult\":\"unknown\",\"settled\":false,\"levelFrom\":0.3,\"levelAt\":1798774606.94,\"levelDur\":0.8,\"liquidColorFrom\":[214,232,238],\"liquidAt\":1798774606.94,\"liquidDur\":0.5,\"precipFrom\":[245,245,240],\"precipAt\":1798774607.44,\"precipDur\":1.8,\"turbidColor\":[245,245,240],\"turbidFrom\":[245,245,240],\"turbidAt\":1798774607.44,\"turbidDur\":0.8,\"swirlAt\":1798774607.8400002,\"swirlDur\":1.2},\"b\":{\"liquidColor\":[214,232,238],\"glass\":\"clear\",\"level\":0.68,\"tagColor\":[80,146,120],\"dripAt\":1798774606.94,\"dripCount\":24,\"dripDur\":2.4},\"steps\":[false,false,false,false,false,false,false,false,false],\"phen\":[\"t1:白色 AgCl 沉淀（NaCl 不足，Ag⁺ 可能未沉淀完全）\"]}"
+    },
+    "沉淀刚生成时 T1 仍浑浊（未静置），不能取液检验": {
+      "pass": true,
+      "detail": "{\"turbid\":true,\"settled\":false}"
+    },
+    "操作②：点 T1“静置 3.0 s” → settleAt 记录、开始沉降计时": {
+      "pass": true,
+      "detail": "{\"msg\":\"开始静置 3.0 s：白色 AgCl 沉淀下沉，上层清液逐渐澄清；静置完成后用空滴瓶取上层清液。\",\"settleAt\":1798774609.456}"
+    },
+    "静置 3.0 s 后（页面 tick 自动推进）：T1 上层清液澄清、settled=true、turbid=false、步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"settledOk\":true,\"t1\":{\"settled\":true,\"turbid\":false},\"steps\":[true,false,false,false,false,false,false,false,false]}"
+    },
+    "拦截：未取上层清液检验沉淀完全就加 NaBr → 警告，T1 仍为 AgCl": {
+      "pass": true,
+      "detail": "{\"msg\":\"先向 T1 加 NaCl 至 AgCl 沉淀完全，静置取上层清液并用 NaCl 检验（无浑浊），再滴加 NaBr。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "真实拖放②：空滴瓶拖到 T1 → 吸取 0.5 mL 上层清液（hasSample=true），滴瓶回表面皿": {
+      "pass": true,
+      "detail": "{\"msg\":\"用空滴瓶吸取 T1 上层清液约 0.5 mL（滴管不能伸到管底吸起沉淀）；把该滴瓶拖到 T4 转入。\",\"dc\":{\"empty\":false,\"glass\":\"clear\",\"level\":0.12,\"liquidColor\":[214,232,238],\"hasSample\":true,\"dripAt\":1798774617.539,\"dripDur\":0.6},\"pos\":{\"x\":0.34,\"z\":0.2,\"hidden\":false,\"fixed\":false}}"
+    },
+    "真实拖放③：清液滴瓶拖到 T4 → 转入 0.5 mL 无色上层清液，体积/液面启动 0.5 s 动画": {
+      "pass": true,
+      "detail": "{\"msg\":\"把 0.5 mL 上层清液转入 T4：无色澄清。接着把 NaCl 滴瓶拖到 T4 滴 1 滴，检验沉淀是否完全。\",\"t4\":{\"level\":0.12,\"liquidColor\":[214,232,238],\"precip\":null,\"turbid\":false,\"volumeMl\":0.5,\"testResult\":\"unknown\",\"settled\":false,\"levelFrom\":0,\"levelAt\":1798774620.353,\"levelDur\":0.5,\"liquidFrom\":[214,232,238],\"liquidAt\":1798774620.353,\"liquidDur\":0.5}}"
+    },
+    "真实拖放④：NaCl 滴瓶拖到 T4 滴 1 滴检验 → 无浑浊，判“沉淀完全”，步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"T4 上层清液滴入 1 滴 NaCl：无浑浊，说明 T1 中 Ag⁺ 已沉淀完全。\",\"t4\":{\"tr\":\"complete\",\"precip\":null},\"steps\":[true,true,false,false,false,false,false,false,false]}"
+    },
+    "拦截：T1 沉淀尚未转化（未加 NaBr/KI/Na₂S）就向 T2 制平行样 → 警告，T2 仍为 AgNO₃": {
+      "pass": true,
+      "detail": "{\"msg\":\"先完成 T1 的沉淀转化（NaCl→NaBr→KI→Na₂S），再另取 T2、T3 制 AgCl 平行样。\",\"cls\":\"lbw-toast on tone-warn\",\"t2\":{\"agcl\":0,\"agbr\":0,\"agi\":0,\"ag2s\":0}}"
+    },
+    "真实拖放⑤：NaBr 滴瓶拖到 T1 → AgCl 白→淡黄 AgBr，precipFrom/precipColorAt 渐变 2.4 s，体积 3.4 mL 液面 .50": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T1 滴加 NaBr 溶液 24 滴：淡黄色 AgBr沉淀逐渐生成，颜色在 2.4 s 内由白色转变为淡黄色。AgCl + Br⁻ ⇌ AgBr + Cl⁻（NaBr 过量）。\",\"t1\":{\"level\":0.5,\"liquidColor\":[214,232,238],\"precip\":[240,227,153],\"turbid\":true,\"solids\":{\"agcl\":0,\"agbr\":0.1,\"agi\":0,\"ag2s\":0},\"phase\":\"agbr\",\"volumeMl\":3.4,\"testResult\":\"unknown\",\"settled\":false,\"levelFrom\":0.42,\"levelAt\":1798774629.887,\"levelDur\":0.8,\"liquidColorFrom\":[214,232,238],\"liquidAt\":1798774606.94,\"liquidDur\":0.5,\"precipFrom\":[245,245,240],\"precipAt\":1798774607.44,\"precipDur\":1.8,\"turbidColor\":[240,227,153],\"turbidFrom\":[245,245,240],\"turbidAt\":1798774629.887,\"turbidDur\":0.8,\"swirlAt\":1798774630.687,\"swirlDur\":1.2,\"precipColorAt\":1798774629.887,\"precipColorDur\":2.4,\"turbidColorAt\":1798774629.887,\"turbidColorDur\":2.4},\"steps\":[true,true,true,false,false,false,false,false,false]}"
+    },
+    "真实拖放⑥：KI 滴瓶拖到 T1 → AgBr 淡黄→黄 AgI，渐变 2.4 s，体积 4.6 mL 液面 .58": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T1 滴加 KI 溶液 24 滴：黄色 AgI沉淀逐渐生成，颜色在 2.4 s 内由淡黄色转变为黄色。AgBr + I⁻ ⇌ AgI + Br⁻（KI 过量）。\",\"t1\":{\"level\":0.58,\"liquidColor\":[214,232,238],\"precip\":[245,199,26],\"turbid\":true,\"solids\":{\"agcl\":0,\"agbr\":0,\"agi\":0.1,\"ag2s\":0},\"phase\":\"agi\",\"volumeMl\":4.6,\"testResult\":\"unknown\",\"settled\":false,\"levelFrom\":0.5,\"levelAt\":1798774633.737,\"levelDur\":0.8,\"liquidColorFrom\":[214,232,238],\"liquidAt\":1798774606.94,\"liquidDur\":0.5,\"precipFrom\":[240,227,153],\"precipAt\":1798774607.44,\"precipDur\":1.8,\"turbidColor\":[245,199,26],\"turbidFrom\":[240,227,153],\"turbidAt\":1798774633.737,\"turbidDur\":0.8,\"swirlAt\":1798774634.537,\"swirlDur\":1.2,\"precipColorAt\":1798774633.737,\"precipColorDur\":2.4,\"turbidColorAt\":1798774633.737,\"turbidColorDur\":2.4},\"steps\":[true,true,true,true,false,false,false,false,false]}"
+    },
+    "真实拖放⑦：Na₂S 滴瓶拖到 T1 → AgI 黄→黑 Ag₂S，渐变 2.0 s，20 滴，体积 5.6 mL 液面 .66": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T1 滴加 Na₂S 溶液 20 滴：黑色 Ag₂S沉淀逐渐生成，颜色在 2.0 s 内由黄色转变为黑色。2AgI + S²⁻ ⇌ Ag₂S + 2I⁻（Na₂S 过量）。\",\"t1\":{\"level\":0.66,\"liquidColor\":[214,232,238],\"precip\":[13,13,10],\"turbid\":true,\"solids\":{\"agcl\":0,\"agbr\":0,\"agi\":0,\"ag2s\":0.05},\"phase\":\"ag2s\",\"volumeMl\":5.6,\"testResult\":\"unknown\",\"settled\":false,\"levelFrom\":0.58,\"levelAt\":1798774637.496,\"levelDur\":0.8,\"liquidColorFrom\":[214,232,238],\"liquidAt\":1798774606.94,\"liquidDur\":0.5,\"precipFrom\":[245,199,26],\"precipAt\":1798774607.44,\"precipDur\":1.8,\"turbidColor\":[13,13,10],\"turbidFrom\":[245,199,26],\"turbidAt\":1798774637.496,\"turbidDur\":0.8,\"swirlAt\":1798774638.296,\"swirlDur\":1.2,\"precipColorAt\":1798774637.496,\"precipColorDur\":2,\"turbidColorAt\":1798774637.496,\"turbidColorDur\":2},\"steps\":[true,true,true,true,true,false,false,false,false],\"result\":null}"
+    },
+    "真实拖放⑧：NaCl 滴瓶拖到 T2 → 白色 AgCl 平行样，体积 2.2 mL 液面 .42": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T2 稀硝酸对照管 滴加 0.1 mol·L⁻¹ NaCl 24 滴（1.2 mL）：出现白色 AgCl 沉淀，振荡后浑浊；点试管“静置 3.0 s”沉降。\",\"t2\":{\"level\":0.42,\"liquidColor\":[214,232,238],\"precip\":[245,245,240],\"turbid\":true,\"solids\":{\"agcl\":0.1,\"agbr\":0,\"agi\":0,\"ag2s\":0},\"phase\":\"agcl\",\"volumeMl\":2.2,\"testResult\":\"unknown\",\"settled\":false,\"levelFrom\":0.3,\"levelAt\":1798774642.453,\"levelDur\":0.8,\"liquidColorFrom\":[214,232,238],\"liquidAt\":1798774642.453,\"liquidDur\":0.5,\"precipFrom\":[245,245,240],\"precipAt\":1798774642.953,\"precipDur\":1.8,\"turbidColor\":[245,245,240],\"turbidFrom\":[245,245,240],\"turbidAt\":1798774642.953,\"turbidDur\":0.8,\"swirlAt\":1798774643.3530002,\"swirlDur\":1.2}}"
+    },
+    "真实拖放⑨：NaCl 滴瓶拖到 T3 → 白色 AgCl 平行样，体积 2.2 mL 液面 .42": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T3 氨水对照管 滴加 0.1 mol·L⁻¹ NaCl 24 滴（1.2 mL）：出现白色 AgCl 沉淀，振荡后浑浊；点试管“静置 3.0 s”沉降。\",\"t3\":{\"level\":0.42,\"liquidColor\":[214,232,238],\"precip\":[245,245,240],\"turbid\":true,\"solids\":{\"agcl\":0.1,\"agbr\":0,\"agi\":0,\"ag2s\":0},\"phase\":\"agcl\",\"volumeMl\":2.2,\"testResult\":\"unknown\",\"settled\":false,\"levelFrom\":0.3,\"levelAt\":1798774645.483,\"levelDur\":0.8,\"liquidColorFrom\":[214,232,238],\"liquidAt\":1798774645.483,\"liquidDur\":0.5,\"precipFrom\":[245,245,240],\"precipAt\":1798774645.983,\"precipDur\":1.8,\"turbidColor\":[245,245,240],\"turbidFrom\":[245,245,240],\"turbidAt\":1798774645.983,\"turbidDur\":0.8,\"swirlAt\":1798774646.3830001,\"swirlDur\":1.2}}"
+    },
+    "拦截：T2 未静置就加稀硝酸 → 警告，不加酸": {
+      "pass": true,
+      "detail": "{\"msg\":\"先完成 T1 的转化，并在 T2、T3 各制好白色 AgCl 平行样、静置 3.0 s 后再加试剂。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：氨水滴入 T2（稀硝酸对照管）→ 只在 T3 滴氨水，T2 不变": {
+      "pass": true,
+      "detail": "{\"msg\":\"氨水滴入 T3 平行样（白色 AgCl 沉淀），观察是否溶解；稀硝酸对照在 T2。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "T2、T3 分别点“静置 3.0 s”：两管上层清液澄清，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"parOk\":true,\"t2\":{\"settled\":true,\"turbid\":false},\"t3\":{\"settled\":true,\"turbid\":false},\"steps\":[true,true,true,true,true,true,false,false,false]}"
+    },
+    "真实拖放⑩：稀硝酸滴瓶拖到 T2（4 滴）→ 白色 AgCl 不溶解、无气泡，pH≈1.1，体积 2.4 mL 液面 .45": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T2 滴加 1.0 mol·L⁻¹ 稀硝酸 4 滴（0.2 mL）：白色 AgCl 沉淀不溶解，也无气泡；AgCl 不溶于稀硝酸（AgCl 的溶解度不随酸度明显增大）。\",\"t2\":{\"level\":0.45,\"liquidColor\":[214,232,238],\"precip\":[245,245,240],\"turbid\":false,\"solids\":{\"agcl\":0.1,\"agbr\":0,\"agi\":0,\"ag2s\":0},\"phase\":\"agcl\",\"volumeMl\":2.4,\"testResult\":\"unknown\",\"settled\":true,\"levelFrom\":0.42,\"levelAt\":1798774657.253,\"levelDur\":0.5,\"liquidColorFrom\":[214,232,238],\"liquidAt\":1798774657.253,\"liquidDur\":0.4,\"precipFrom\":[245,245,240],\"precipAt\":1798774642.953,\"precipDur\":1.8,\"turbidColor\":[245,245,240],\"turbidFrom\":[245,245,240],\"turbidAt\":1798774642.953,\"turbidDur\":0.8,\"swirlAt\":1798774657.253,\"swirlDur\":1.1,\"settleAt\":1798774651.715,\"pH\":1.1,\"liquidFrom\":[214,232,238],\"liquid\":[214,232,238]},\"steps\":[true,true,true,true,true,true,true,false,false]}"
+    },
+    "真实拖放⑪：氨水滴瓶拖到 T3（20 滴）→ 白色 AgCl 逐渐溶解，dissolveAt 启动、2.5 s，溶解 ≥95%，无色澄清 [Ag(NH₃)₂]⁺": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T3 滴加 2.0 mol·L⁻¹ 氨水 20 滴（1.0 mL）并振荡：白色 AgCl 沉淀逐渐溶解，得到无色澄清溶液，生成 [Ag(NH₃)₂]⁺：AgCl + 2NH₃·H₂O = [Ag(NH₃)₂]⁺ + Cl⁻ + 2H₂O。\",\"t3\":{\"level\":0.5,\"liquidColor\":[214,232,238],\"precip\":[245,245,240],\"turbid\":false,\"solids\":{\"agcl\":0.002,\"agbr\":0,\"agi\":0,\"ag2s\":0},\"phase\":\"dissolved\",\"volumeMl\":3.2,\"testResult\":\"unknown\",\"settled\":true,\"levelFrom\":0.42,\"levelAt\":1798774659.96,\"levelDur\":0.8,\"liquidColorFrom\":[214,232,238],\"liquidAt\":1798774659.96,\"liquidDur\":0.4,\"precipFrom\":[245,245,240],\"precipAt\":1798774645.983,\"precipDur\":1.8,\"turbidColor\":[245,245,240],\"turbidFrom\":[245,245,240],\"turbidAt\":1798774645.983,\"turbidDur\":0.8,\"swirlAt\":1798774660.3600001,\"swirlDur\":1.4,\"settleAt\":1798774652.288,\"dissolvedAgCl\":0.098,\"dissolveAt\":1798774660.3600001,\"dissolveDur\":2.5},\"steps\":[true,true,true,true,true,true,true,true,false]}"
+    },
+    "HX-LAB-16 终态结论：5 行，含颜色序列、Ksp 顺序、不溶于稀硝酸/溶于氨水、沉淀完全检验、废液分类": {
+      "pass": true,
+      "detail": "{\"lines\":5,\"sum\":\"AgCl 白色→AgBr 淡黄色→AgI 黄色→Ag₂S 黑色；AgCl 不溶于稀硝酸、溶于过量氨水生成 [Ag(NH₃)₂]⁺；Ksp：AgCl>AgBr>AgI>Ag₂S；沉淀完全需静置取上层清液加 NaCl 检验。\"}"
+    },
+    "废液处理：含银废液杯“把 T4 废液倒入废液杯” → T4 清空、含银/硫废液登记在废液杯，清液滴瓶归位": {
+      "pass": true,
+      "detail": "{\"msg\":\"T4 中检验后的含银废液已倒入含银/硫废液杯；不能倒入水槽。\",\"t4\":0,\"waste\":[\"waste_silver\"]}"
+    },
+    "HX-LAB-16 记入记录本：HX-LAB-16（exact）、9 步全完成、时间线 ≥10、含黑色 Ag₂S 与 AgCl 溶解结论": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"沉淀的生成、溶解与转化\",\"catalog\":{\"id\":\"HX-LAB-16\",\"title\":\"沉淀的生成、溶解与转化\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"ops\":22,\"steps\":[true,true,true,true,true,true,true,true,true]}"
+    },
+    "打开 HX-LAB-18 水解配方 chem-hood-ester-hydrolysis（通风柜）": {
+      "pass": true,
+      "detail": "chem-hood-ester-hydrolysis"
+    },
+    "右侧实验便签显示 HX-LAB-18 · 变式实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-18 · 乙酸乙酯的制备与性质 · 变式实现\n制备由 chem-hood-ester 覆盖（圆底烧瓶+导管，加料顺序乙醇→碎瓷片→浓硫酸→乙酸；与目录卡试管装置/顺序及扇闻法、旧器材名等差异见 HY-007，待整改）；水解由 chem-hood-ester-hydrolysis 覆盖：T1 0.5 mL 酯层+5.5 mL 含酚酞 1.0 mol/L NaOH 呈粉红，80℃ 水浴 6.0 min（模拟 7.2 s）油层逐渐消失、粉红色不褪（碱过量）；T2 加 5.5 mL 蒸馏水留架作“不加碱、不加热”对照，油层仍在。水解配方以 0.5 mL 酯层为虚拟起点、不跨配方传递制备产物，装置统一为试管+水浴锅，整体记 variant，待目录侧确认。"
+    },
+    "HX-LAB-18 水解初始台面 7 件：试管架 1 + 试管 2 + 水浴锅 1 + 滴瓶 1 + 洗瓶 1 + 烧杯 1": {
+      "pass": true,
+      "detail": "{\"n\":7,\"m\":{\"testTubeRack\":1,\"testTube\":2,\"waterBath\":1,\"dropperBottle\":1,\"washBottle\":1,\"beaker\":1}}"
+    },
+    "HX-LAB-18 水解初态：5 步未完成、无现象；T1/T2 各 0.5 mL 酯层（oil=true, oilQuiet），水浴待机 25℃/设定 80℃ 无试管": {
+      "pass": true,
+      "detail": "{\"steps\":[false,false,false,false,false],\"t1\":{\"level\":0.12,\"liquidColor\":[236,220,170],\"oil\":true,\"oilQuiet\":true,\"precip\":null,\"turbid\":false,\"volumeMl\":0.5,\"hydrolysis\":0},\"t2\":{\"level\":0.12,\"liquidColor\":[236,220,170],\"oil\":true,\"oilQuiet\":true,\"precip\":null,\"turbid\":false,\"volumeMl\":0.5,\"hydrolysis\":0},\"bath\":{\"running\":false,\"temp\":80,\"actualTemp\":25,\"noTubes\":true,\"tubeCount\":0,\"oil\":false,\"tubeColor\":[214,232,238],\"bubbles\":false}}"
+    },
+    "拦截：未加碱液、水浴未启动就把 T1 拖入水浴 → 警告，T1 不入浴": {
+      "pass": true,
+      "detail": "{\"msg\":\"T1 还没有加 NaOH 碱液：先向 T1 加入含酚酞的 1.0 mol·L⁻¹ NaOH 溶液至过量，再入水浴水解。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：蒸馏水洗瓶拖到 T1 → 警告，水只加 T2 对照管": {
+      "pass": true,
+      "detail": "{\"msg\":\"T1 已加入 NaOH 碱液（粉红色）；蒸馏水只加入 T2 对照管，不能加入 T1。\"}"
+    },
+    "拦截：NaOH 滴瓶拖到 T2 对照管 → 警告，T2 不加碱": {
+      "pass": true,
+      "detail": "{\"msg\":\"T2 是“不加碱”的对照管：只加 5.5 mL 蒸馏水，不能滴加 NaOH。\",\"t2\":0.5}"
+    },
+    "真实拖放①：NaOH 滴瓶（含酚酞）拖到 T1 → 粉红色 224,96,132、液面 .55、体积 6.0 mL，油层仍在上层，18 滴 0.9 s 液流": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T1 加入 5.5 mL 1.0 mol·L⁻¹ NaOH 溶液（含酚酞，0.9 mL 以 18 滴模拟）：溶液变粉红色，上层 0.5 mL 油状乙酸乙酯层仍清晰；碱过量，总体积约 6.0 mL。\",\"t1\":{\"level\":0.55,\"liquidColor\":[224,96,132],\"oil\":true,\"oilQuiet\":true,\"precip\":null,\"turbid\":false,\"volumeMl\":6,\"hydrolysis\":0,\"baseAdded\":true,\"levelFrom\":0.12,\"levelAt\":1798774674.228,\"levelDur\":0.9,\"liquidColorFrom\":[236,220,170],\"liquidAt\":1798774674.228,\"liquidDur\":0.9,\"swirlAt\":1798774674.228,\"swirlDur\":1.2},\"b\":{\"liquidColor\":[224,96,132],\"glass\":\"clear\",\"level\":0.72,\"cap\":[120,70,110],\"tagColor\":[196,70,110],\"dripAt\":1798774674.228,\"dripCount\":18,\"dripDur\":0.9},\"steps\":[true,false,false,false,false]}"
+    },
+    "真实拖放②：蒸馏水洗瓶拖到 T2 → 无色 214,232,238、液面 .55、体积 6.0 mL，油层仍在（对照），flow 动画 0.9 s": {
+      "pass": true,
+      "detail": "{\"msg\":\"向 T2 加入 5.5 mL 蒸馏水（对照：不加碱、不加热）：无色，上层 0.5 mL 油状乙酸乙酯层仍清晰；总体积约 6.0 mL。\",\"t2\":{\"level\":0.55,\"liquidColor\":[214,232,238],\"oil\":true,\"oilQuiet\":true,\"precip\":null,\"turbid\":false,\"volumeMl\":6,\"hydrolysis\":0,\"waterAdded\":true,\"levelFrom\":0.12,\"levelAt\":1798774676.731,\"levelDur\":0.9,\"liquidColorFrom\":[236,220,170],\"liquidAt\":1798774676.731,\"liquidDur\":0.9,\"swirlAt\":1798774676.731,\"swirlDur\":1.2},\"wash\":{\"alcohol\":false,\"flowAt\":1798774676.731,\"flowDur\":0.9},\"steps\":[true,true,false,false,false]}"
+    },
+    "拦截：水浴未启动就把 T1 拖入 → 警告，T1 不入浴": {
+      "pass": true,
+      "detail": "{\"msg\":\"水浴尚未启动：先选中水浴锅点“启动水浴（80 ℃）”，再把 T1 放入水浴。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "操作③：启动恒温水浴锅 80 ℃ → running=true、actualTemp=80、水面冒泡、步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"水浴锅启动：设定 80 ℃，水温升至 80 ℃，水面冒出气泡并有蒸汽上升。把加好碱液的 T1 拖入水浴（T2 留在架上对照）。\",\"bath\":{\"running\":true,\"temp\":80,\"actualTemp\":80,\"noTubes\":true,\"tubeCount\":0,\"oil\":false,\"tubeColor\":[214,232,238],\"bubbles\":true},\"steps\":[true,true,true,false,false]}"
+    },
+    "拦截：把 T2 空白对照管拖入水浴 → 警告并回架，T2 不隐藏、水浴仍 0 支试管": {
+      "pass": true,
+      "detail": "{\"msg\":\"T2 是“不加碱、不加热”的空白对照管，不能放入水浴。\",\"cls\":\"lbw-toast on tone-warn\",\"bath\":{\"running\":true,\"temp\":80,\"actualTemp\":80,\"noTubes\":true,\"tubeCount\":0,\"oil\":false,\"tubeColor\":[214,232,238],\"bubbles\":true}}"
+    },
+    "真实拖放③：T1 拖入 80 ℃ 水浴 → T1 隐藏、水浴 tubeCount=1、粉红管色、oil 开始淡出（oilFadeAt/oilFadeDur=6.0），步骤 4 未完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把 T1 浸入 80 ℃ 水浴：粉红色碱液中，上层乙酸乙酯油层在约 7.2 s（模拟水浴 6.0 min，含 1.2 s 升温）内逐渐变薄、消失。T2 留在试管架上作“不加碱、不加热”对照。\",\"bath\":{\"running\":true,\"temp\":80,\"actualTemp\":80,\"noTubes\":false,\"tubeCount\":1,\"oil\":true,\"tubeColor\":[224,96,132],\"bubbles\":true,\"oilAt\":1798774685.604,\"oilDur\":0.6,\"oilFadeAt\":1798774686.8040001,\"oilFadeDur\":6},\"steps\":[true,true,true,false,false]}"
+    },
+    "水浴加热中：T1 油层正在变薄（bath.oil 仍 true、未水解），T2 油层仍在": {
+      "pass": true,
+      "detail": "{\"oil\":true,\"steps\":[true,true,true,false,false]}"
+    },
+    "约 7.2 s 后（oilFadeAt+6.0 s）：T1 酯层消失、bath.oil=false、粉红色不褪，步骤 4 完成，T2 对照油层仍在": {
+      "pass": true,
+      "detail": "{\"hydOk\":true,\"bath\":{\"oil\":false,\"tc\":[224,96,132]},\"steps\":[true,true,true,true,false],\"phen\":[\"bath:T1 油层消失，粉红色均一溶液不褪色（NaOH 过量）；T2 油层仍在 · 水浴 80 ℃ 恒温，水面冒泡、蒸汽上升\",\"t2:无色蒸馏水 + 上层油状酯层（不加碱、不加热对照）\",\"waste:碱性废液倒入废液杯，不能倒入水槽\"]}"
+    },
+    "HX-LAB-18 水解终态结论：5 行，含皂化方程式、T2 对照、碱过量与酚酞不褪、体积 6.0 mL": {
+      "pass": true,
+      "detail": "{\"lines\":5,\"sum\":\"T1：0.5 mL 酯层 + 5.5 mL 含酚酞 1.0 mol/L NaOH，80 ℃ 水浴后油层消失、粉红色不褪（碱过量）；T2：酯层 + 蒸馏水，不加碱不加热，油层仍在。CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH。\"}"
+    },
+    "操作：水浴水解完成后停止加热 → running=false、actualTemp=25、bubbles=false，T1 步骤仍保持水解完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"水浴停止加热，温度回落；T1 中油层已消失、粉红色不褪，可把试管取出观察。\",\"bath\":{\"running\":false,\"temp\":80,\"actualTemp\":25,\"noTubes\":false,\"tubeCount\":1,\"oil\":false,\"tubeColor\":[224,96,132],\"bubbles\":false,\"oilAt\":1798774685.604,\"oilDur\":0.6,\"oilFadeAt\":1798774686.8040001,\"oilFadeDur\":6},\"steps\":[true,true,true,true,false]}"
+    },
+    "HX-LAB-18 水解记入记录本：HX-LAB-18（variant）、5 步全完成、时间线 ≥5、含酚酞与皂化方程式": {
+      "pass": true,
+      "detail": "{\"count\":2,\"title\":\"乙酸乙酯的碱性水解（酯层消失）\",\"catalog\":{\"id\":\"HX-LAB-18\",\"title\":\"乙酸乙酯的制备与性质\",\"relation\":\"variant\",\"relationLabel\":\"变式实现\"},\"ops\":11,\"steps\":[true,true,true,true,true]}"
+    },
+    "注释悬浮：T2 对照管注释默认隐藏；悬浮显示“蒸馏水 + 油层（空白对照）”且透明底": {
+      "pass": true,
+      "detail": "{\"hide\":{\"display\":\"none\",\"on\":false,\"bg\":\"rgba(0, 0, 0, 0)\"},\"hov\":{\"display\":\"block\",\"on\":true,\"text\":\"T2 空白对照管（0.5 mL 酯层） · 蒸馏水 + 油层（空白对照）\",\"bg\":\"rgba(0, 0, 0, 0)\"}}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 70,
+      "recipes": 43,
+      "info16": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-16",
+          "subject": "HX",
+          "book": "选择性必修1 化学反应原理",
+          "ch": "第三章 水溶液中的离子反应与平衡 · 实验3-3～3-5",
+          "title": "沉淀的生成、溶解与转化",
+          "type": "演示实验",
+          "relation": "exact",
+          "note": "目录卡由 chem-bench-precip 覆盖：T1 1.0 mL 0.1 mol/L AgNO3 滴加 NaCl 24 滴（1.2 mL）生成白色 AgCl 沉淀，静置 3.0 s 后取 0.5 mL 上层清液入 T4 滴 1 滴 NaCl 检验（无浑浊判完全；另设只滴 10 滴的半量路径出现白色浑浊判不完全，可补加 NaCl 重新检验）；T1 依次滴加 NaBr（白→淡黄 AgBr）、KI（淡黄→黄 AgI）、Na2S（黄→黑 Ag2S），沉淀颜色在 2.0–2.4 s 内渐变、振荡浑浊；T2、T3 制 AgCl 平行样并静置，T2 滴稀硝酸白色沉淀不溶解且无气泡，T3 滴氨水白色沉淀溶解得无色 [Ag(NH3)2]+ 溶液；显示 Ksp 顺序 AgCl>AgBr>AgI>Ag2S，含银/硫废液分类收集。差异说明：目录卡器材列离心机（可选）未建模，以静置 3.0 s 沉降替代；胶头滴管由滴瓶自带滴管承担，清液取样用空滴瓶（置于表面皿）；稀硝酸按 1.0 mol/L、氨水按 2.0 mol/L 建模，以试剂标签为准。目录卡 labNote 顺序（NaCl、氨水、NaBr、KI、Na2S）与步骤不一致，台面按步骤与覆盖关系执行（T1 依次 NaCl→NaBr→KI→Na2S，氨水用于 T3 平行样），待目录侧复核。"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-16",
+            "subject": "HX",
+            "book": "选择性必修1 化学反应原理",
+            "ch": "第三章 水溶液中的离子反应与平衡 · 实验3-3～3-5",
+            "title": "沉淀的生成、溶解与转化",
+            "type": "演示实验",
+            "relation": "exact",
+            "note": "目录卡由 chem-bench-precip 覆盖：T1 1.0 mL 0.1 mol/L AgNO3 滴加 NaCl 24 滴（1.2 mL）生成白色 AgCl 沉淀，静置 3.0 s 后取 0.5 mL 上层清液入 T4 滴 1 滴 NaCl 检验（无浑浊判完全；另设只滴 10 滴的半量路径出现白色浑浊判不完全，可补加 NaCl 重新检验）；T1 依次滴加 NaBr（白→淡黄 AgBr）、KI（淡黄→黄 AgI）、Na2S（黄→黑 Ag2S），沉淀颜色在 2.0–2.4 s 内渐变、振荡浑浊；T2、T3 制 AgCl 平行样并静置，T2 滴稀硝酸白色沉淀不溶解且无气泡，T3 滴氨水白色沉淀溶解得无色 [Ag(NH3)2]+ 溶液；显示 Ksp 顺序 AgCl>AgBr>AgI>Ag2S，含银/硫废液分类收集。差异说明：目录卡器材列离心机（可选）未建模，以静置 3.0 s 沉降替代；胶头滴管由滴瓶自带滴管承担，清液取样用空滴瓶（置于表面皿）；稀硝酸按 1.0 mol/L、氨水按 2.0 mol/L 建模，以试剂标签为准。目录卡 labNote 顺序（NaCl、氨水、NaBr、KI、Na2S）与步骤不一致，台面按步骤与覆盖关系执行（T1 依次 NaCl→NaBr→KI→Na2S，氨水用于 T3 平行样），待目录侧复核。"
+          }
+        ],
+        "relation": "exact",
+        "note": "目录卡由 chem-bench-precip 覆盖：T1 1.0 mL 0.1 mol/L AgNO3 滴加 NaCl 24 滴（1.2 mL）生成白色 AgCl 沉淀，静置 3.0 s 后取 0.5 mL 上层清液入 T4 滴 1 滴 NaCl 检验（无浑浊判完全；另设只滴 10 滴的半量路径出现白色浑浊判不完全，可补加 NaCl 重新检验）；T1 依次滴加 NaBr（白→淡黄 AgBr）、KI（淡黄→黄 AgI）、Na2S（黄→黑 Ag2S），沉淀颜色在 2.0–2.4 s 内渐变、振荡浑浊；T2、T3 制 AgCl 平行样并静置，T2 滴稀硝酸白色沉淀不溶解且无气泡，T3 滴氨水白色沉淀溶解得无色 [Ag(NH3)2]+ 溶液；显示 Ksp 顺序 AgCl>AgBr>AgI>Ag2S，含银/硫废液分类收集。差异说明：目录卡器材列离心机（可选）未建模，以静置 3.0 s 沉降替代；胶头滴管由滴瓶自带滴管承担，清液取样用空滴瓶（置于表面皿）；稀硝酸按 1.0 mol/L、氨水按 2.0 mol/L 建模，以试剂标签为准。目录卡 labNote 顺序（NaCl、氨水、NaBr、KI、Na2S）与步骤不一致，台面按步骤与覆盖关系执行（T1 依次 NaCl→NaBr→KI→Na2S，氨水用于 T3 平行样），待目录侧复核。",
+        "extension": null
+      },
+      "info18": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-18",
+          "subject": "HX",
+          "book": "选择性必修3 有机化学基础",
+          "ch": "第三章 烃的衍生物 · 实验活动1",
+          "title": "乙酸乙酯的制备与性质",
+          "type": "实验活动",
+          "relation": "variant",
+          "note": "制备由 chem-hood-ester 覆盖（圆底烧瓶+导管，加料顺序乙醇→碎瓷片→浓硫酸→乙酸；与目录卡试管装置/顺序及扇闻法、旧器材名等差异见 HY-007，待整改）；水解由 chem-hood-ester-hydrolysis 覆盖：T1 0.5 mL 酯层+5.5 mL 含酚酞 1.0 mol/L NaOH 呈粉红，80℃ 水浴 6.0 min（模拟 7.2 s）油层逐渐消失、粉红色不褪（碱过量）；T2 加 5.5 mL 蒸馏水留架作“不加碱、不加热”对照，油层仍在。水解配方以 0.5 mL 酯层为虚拟起点、不跨配方传递制备产物，装置统一为试管+水浴锅，整体记 variant，待目录侧确认。"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-18",
+            "subject": "HX",
+            "book": "选择性必修3 有机化学基础",
+            "ch": "第三章 烃的衍生物 · 实验活动1",
+            "title": "乙酸乙酯的制备与性质",
+            "type": "实验活动",
+            "relation": "variant",
+            "note": "制备由 chem-hood-ester 覆盖（圆底烧瓶+导管，加料顺序乙醇→碎瓷片→浓硫酸→乙酸；与目录卡试管装置/顺序及扇闻法、旧器材名等差异见 HY-007，待整改）；水解由 chem-hood-ester-hydrolysis 覆盖：T1 0.5 mL 酯层+5.5 mL 含酚酞 1.0 mol/L NaOH 呈粉红，80℃ 水浴 6.0 min（模拟 7.2 s）油层逐渐消失、粉红色不褪（碱过量）；T2 加 5.5 mL 蒸馏水留架作“不加碱、不加热”对照，油层仍在。水解配方以 0.5 mL 酯层为虚拟起点、不跨配方传递制备产物，装置统一为试管+水浴锅，整体记 variant，待目录侧确认。"
+          }
+        ],
+        "relation": "variant",
+        "note": "制备由 chem-hood-ester 覆盖（圆底烧瓶+导管，加料顺序乙醇→碎瓷片→浓硫酸→乙酸；与目录卡试管装置/顺序及扇闻法、旧器材名等差异见 HY-007，待整改）；水解由 chem-hood-ester-hydrolysis 覆盖：T1 0.5 mL 酯层+5.5 mL 含酚酞 1.0 mol/L NaOH 呈粉红，80℃ 水浴 6.0 min（模拟 7.2 s）油层逐渐消失、粉红色不褪（碱过量）；T2 加 5.5 mL 蒸馏水留架作“不加碱、不加热”对照，油层仍在。水解配方以 0.5 mL 酯层为虚拟起点、不跨配方传递制备产物，装置统一为试管+水浴锅，整体记 variant，待目录侧确认。",
+        "extension": null
+      },
+      "info18p": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-18",
+          "subject": "HX",
+          "book": "选择性必修3 有机化学基础",
+          "ch": "第三章 烃的衍生物 · 实验活动1",
+          "title": "乙酸乙酯的制备与性质",
+          "type": "实验活动",
+          "relation": "variant",
+          "note": "制备由 chem-hood-ester 覆盖（圆底烧瓶+导管，加料顺序乙醇→碎瓷片→浓硫酸→乙酸；与目录卡试管装置/顺序及扇闻法、旧器材名等差异见 HY-007，待整改）；水解由 chem-hood-ester-hydrolysis 覆盖：T1 0.5 mL 酯层+5.5 mL 含酚酞 1.0 mol/L NaOH 呈粉红，80℃ 水浴 6.0 min（模拟 7.2 s）油层逐渐消失、粉红色不褪（碱过量）；T2 加 5.5 mL 蒸馏水留架作“不加碱、不加热”对照，油层仍在。水解配方以 0.5 mL 酯层为虚拟起点、不跨配方传递制备产物，装置统一为试管+水浴锅，整体记 variant，待目录侧确认。"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-18",
+            "subject": "HX",
+            "book": "选择性必修3 有机化学基础",
+            "ch": "第三章 烃的衍生物 · 实验活动1",
+            "title": "乙酸乙酯的制备与性质",
+            "type": "实验活动",
+            "relation": "variant",
+            "note": "制备由 chem-hood-ester 覆盖（圆底烧瓶+导管，加料顺序乙醇→碎瓷片→浓硫酸→乙酸；与目录卡试管装置/顺序及扇闻法、旧器材名等差异见 HY-007，待整改）；水解由 chem-hood-ester-hydrolysis 覆盖：T1 0.5 mL 酯层+5.5 mL 含酚酞 1.0 mol/L NaOH 呈粉红，80℃ 水浴 6.0 min（模拟 7.2 s）油层逐渐消失、粉红色不褪（碱过量）；T2 加 5.5 mL 蒸馏水留架作“不加碱、不加热”对照，油层仍在。水解配方以 0.5 mL 酯层为虚拟起点、不跨配方传递制备产物，装置统一为试管+水浴锅，整体记 variant，待目录侧确认。"
+          }
+        ],
+        "relation": "variant",
+        "note": "制备由 chem-hood-ester 覆盖（圆底烧瓶+导管，加料顺序乙醇→碎瓷片→浓硫酸→乙酸；与目录卡试管装置/顺序及扇闻法、旧器材名等差异见 HY-007，待整改）；水解由 chem-hood-ester-hydrolysis 覆盖：T1 0.5 mL 酯层+5.5 mL 含酚酞 1.0 mol/L NaOH 呈粉红，80℃ 水浴 6.0 min（模拟 7.2 s）油层逐渐消失、粉红色不褪（碱过量）；T2 加 5.5 mL 蒸馏水留架作“不加碱、不加热”对照，油层仍在。水解配方以 0.5 mL 酯层为虚拟起点、不跨配方传递制备产物，装置统一为试管+水浴锅，整体记 variant，待目录侧确认。",
+        "extension": null
+      },
+      "dripStream": 11,
+      "dripGrew": true,
+      "dripEnd": true,
+      "precipMid": true,
+      "precipEnd": true,
+      "toBlack": true,
+      "oil12": 5,
+      "oil14": 5,
+      "oil18": 0,
+      "pink14": true
+    },
+    "badge1": "目录卡 HX-LAB-16 · 沉淀的生成、溶解与转化 · 完整实现\n目录卡由 chem-bench-precip 覆盖：T1 1.0 mL 0.1 mol/L AgNO3 滴加 NaCl 24 滴（1.2 mL）生成白色 AgCl 沉淀，静置 3.0 s 后取 0.5 mL 上层清液入 T4 滴 1 滴 NaCl 检验（无浑浊判完全；另设只滴 10 滴的半量路径出现白色浑浊判不完全，可补加 NaCl 重新检验）；T1 依次滴加 NaBr（白→淡黄 AgBr）、KI（淡黄→黄 AgI）、Na2S（黄→黑 Ag2S），沉淀颜色在 2.0–2.4 s 内渐变、振荡浑浊；T2、T3 制 AgCl 平行样并静置，T2 滴稀硝酸白色沉淀不溶解且无气泡，T3 滴氨水白色沉淀溶解得无色 [Ag(NH3)2]+ 溶液；显示 Ksp 顺序 AgCl>AgBr>AgI>Ag2S，含银/硫废液分类收集。差异说明：目录卡器材列离心机（可选）未建模，以静置 3.0 s 沉降替代；胶头滴管由滴瓶自带滴管承担，清液取样用空滴瓶（置于表面皿）；稀硝酸按 1.0 mol/L、氨水按 2.0 mol/L 建模，以试剂标签为准。目录卡 labNote 顺序（NaCl、氨水、NaBr、KI、Na2S）与步骤不一致，台面按步骤与覆盖关系执行（T1 依次 NaCl→NaBr→KI→Na2S，氨水用于 T3 平行样），待目录侧复核。",
+    "layout1": {
+      "n": 15,
+      "m": {
+        "testTubeRack": 1,
+        "testTube": 4,
+        "dropperBottle": 8,
+        "sampleDish": 1,
+        "beaker": 1
+      }
+    },
+    "result16": {
+      "ok": true,
+      "title": "HX-LAB-16 沉淀的生成、溶解与转化 · 实验记录",
+      "sum": "AgCl 白色→AgBr 淡黄色→AgI 黄色→Ag₂S 黑色；AgCl 不溶于稀硝酸、溶于过量氨水生成 [Ag(NH₃)₂]⁺；Ksp：AgCl>AgBr>AgI>Ag₂S；沉淀完全需静置取上层清液加 NaCl 检验。",
+      "lines": [
+        "① 颜色序列：AgCl 白色 → AgBr 淡黄色 → AgI 黄色 → Ag₂S 黑色；对应离子方程式：Ag⁺+Cl⁻=AgCl↓；AgCl+Br⁻⇌AgBr+Cl⁻；AgBr+I⁻⇌AgI+Br⁻；2AgI+S²⁻⇌Ag₂S+2I⁻。",
+        "② Ksp 顺序：AgCl 1.8×10⁻¹⁰ > AgBr 5.4×10⁻¹³ > AgI 8.3×10⁻¹⁷ > Ag₂S 6.3×10⁻⁵⁰；溶解度大→溶解度小易转化，沉淀转化的实质是沉淀溶解平衡的移动；Ksp 小不是绝对不可逆，方向由 Q/K 与浓度决定。",
+        "③ AgCl 不溶于稀硝酸，但溶于过量氨水生成 [Ag(NH₃)₂]⁺：AgCl+2NH₃·H₂O=[Ag(NH₃)₂]⁺+Cl⁻+2H₂O；AgBr、AgI、Ag₂S 不被 2.0 mol·L⁻¹ 氨水明显溶解。",
+        "④ 沉淀完全检验：静置 3.0 s，取上层清液 0.5 mL，滴 1 滴 0.1 mol·L⁻¹ NaCl；无浑浊判沉淀完全，白色浑浊判未沉淀完全；NaCl 不足或未静置取液会得到假“不完全/带沉淀”。",
+        "⑤ 体积与废液：滴加体积会稀释离子；NaCl 需过量才能使 Ag⁺ 沉淀完全；含银、含硫、含氨废液按含银/硫废液分类收集，不能直接排入下水道。"
+      ]
+    },
+    "nb1": {
+      "count": 1,
+      "title": "沉淀的生成、溶解与转化",
+      "catalog": {
+        "id": "HX-LAB-16",
+        "title": "沉淀的生成、溶解与转化",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "ops": 22,
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "badge2": "目录卡 HX-LAB-18 · 乙酸乙酯的制备与性质 · 变式实现\n制备由 chem-hood-ester 覆盖（圆底烧瓶+导管，加料顺序乙醇→碎瓷片→浓硫酸→乙酸；与目录卡试管装置/顺序及扇闻法、旧器材名等差异见 HY-007，待整改）；水解由 chem-hood-ester-hydrolysis 覆盖：T1 0.5 mL 酯层+5.5 mL 含酚酞 1.0 mol/L NaOH 呈粉红，80℃ 水浴 6.0 min（模拟 7.2 s）油层逐渐消失、粉红色不褪（碱过量）；T2 加 5.5 mL 蒸馏水留架作“不加碱、不加热”对照，油层仍在。水解配方以 0.5 mL 酯层为虚拟起点、不跨配方传递制备产物，装置统一为试管+水浴锅，整体记 variant，待目录侧确认。",
+    "layout2": {
+      "n": 7,
+      "m": {
+        "testTubeRack": 1,
+        "testTube": 2,
+        "waterBath": 1,
+        "dropperBottle": 1,
+        "washBottle": 1,
+        "beaker": 1
+      }
+    },
+    "result18": {
+      "ok": true,
+      "title": "HX-LAB-18 乙酸乙酯的碱性水解 · 酯层消失",
+      "sum": "T1：0.5 mL 酯层 + 5.5 mL 含酚酞 1.0 mol/L NaOH，80 ℃ 水浴后油层消失、粉红色不褪（碱过量）；T2：酯层 + 蒸馏水，不加碱不加热，油层仍在。CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH。",
+      "lines": [
+        "① T1：0.5 mL 乙酸乙酯酯层 + 5.5 mL 1.0 mol·L⁻¹ NaOH（含酚酞，5.5 mmol）→ 粉红色，油层在上；80 ℃ 水浴 6.0 min（模拟 7.2 s）后油层逐渐变薄并消失，溶液均一、粉红色不褪。",
+        "② 反应方程式：CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH；离子方程式：CH₃COOC₂H₅ + OH⁻ → CH₃COO⁻ + C₂H₅OH（碱性条件下水解，即皂化）。",
+        "③ T2 对照：0.5 mL 酯层 + 5.5 mL 蒸馏水，不加碱、不加热，油层始终存在；说明没有碱（OH⁻）时酯的水解程度很小。",
+        "④ 酚酞粉红色不褪：NaOH 约 5.5 mmol、酯约 0.5 mL×0.90 g/mL ÷ 88 g/mol ≈ 5.1 mmol，碱过量；乙酸乙酯在碱中水解生成乙酸钠和乙醇，皂化不可逆。",
+        "⑤ 现象与体积：T1、T2 反应前总体积均约 6.0 mL；水解后 T1 油层消失，T2 油层不消失；含碱废液倒入碱性废液杯。"
+      ]
+    },
+    "nb2": {
+      "count": 2,
+      "title": "乙酸乙酯的碱性水解（酯层消失）",
+      "catalog": {
+        "id": "HX-LAB-18",
+        "title": "乙酸乙酯的制备与性质",
+        "relation": "variant",
+        "relationLabel": "变式实现"
+      },
+      "ops": 11,
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 49,
+    "total": 49,
+    "jsErrors": 0
+  }
+}

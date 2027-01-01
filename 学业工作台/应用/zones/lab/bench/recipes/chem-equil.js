@@ -34,7 +34,7 @@
       if (obj.uid === 'b_fecl3') return [{ id: 'dropT2', label: '滴入②号试管', primary: !S.flags.feAdded, disabled: !!S.flags.feAdded }];
       if (obj.uid === 'b_kscn') return [{ id: 'dropT3', label: '滴入③号试管', primary: !S.flags.kscnAdded, disabled: !!S.flags.kscnAdded }];
       if (obj.uid === 'b_naoh') return [{ id: 'dropT1', label: '滴入①号试管', primary: !S.flags.naohAdded, disabled: !!S.flags.naohAdded }];
-      if (obj.uid === 'wash') return [{ id: 'rinse', label: '蒸馏水冲洗滴管（本实验不需向试管加水）', hint: '稀释会使平衡正向移动但颜色变浅，不能作为本实验的对照步骤' }];
+      if (obj.uid === 'wash') return [{ id: 'rinse', label: '蒸馏水冲洗滴管（本实验不需向试管加水）', hint: '加水稀释使 c(Fe³⁺)、c(SCN⁻)、c(Fe(SCN)₃) 均减小，Q>K，平衡向逆反应方向移动，红色变浅，不能作为增大浓度的对照' }];
       if (obj.uid === 'rack') return [{ id: 'tidy', label: '把所有试管放回试管架', hint: '把移出台面的试管摆回架上的孔位' }];
       return [];
     },
@@ -42,14 +42,14 @@
       if (id === 'dropT2') return applyReagent(S, K.obj(S, 'b_fecl3'), K.obj(S, 't2'));
       if (id === 'dropT3') return applyReagent(S, K.obj(S, 'b_kscn'), K.obj(S, 't3'));
       if (id === 'dropT1') return applyReagent(S, K.obj(S, 'b_naoh'), K.obj(S, 't1'));
-      if (id === 'rinse') return msg('蒸馏水只用来冲洗滴管外壁；不要向试管里加蒸馏水。继续按步骤加 FeCl₃、KSCN、NaOH。', 'warn');
+      if (id === 'rinse') return msg('蒸馏水只用来冲洗滴管外壁；不要向试管里加蒸馏水。加水稀释后各离子浓度均减小，Q>K，平衡向逆反应方向移动（Fe(SCN)₃ 减少、红色变浅），不能替代“增大反应物浓度”的对照。继续按步骤加 FeCl₃、KSCN、NaOH。', 'warn');
       if (id === 'tidy') { ['t1', 't2', 't3'].forEach(function (u) { K.home(K.obj(S, u)); }); return msg('三支试管已放回试管架孔位。', ''); }
       return null;
     },
     drop: function (S, src, dst) {
       if (!dst) return null;
       if (src.model === 'testTube' && dst.uid === 'rack') { K.home(src); return { handled: true, msg: '已把' + src.label + '放回试管架。' }; }
-      if (dst.model === 'testTube' && src.uid === 'wash') { K.home(src); return { handled: true, msg: '不要向试管加蒸馏水：稀释虽使平衡正向移动，但颜色变浅，不能与增大浓度对照。', tone: 'warn' }; }
+      if (dst.model === 'testTube' && src.uid === 'wash') { K.home(src); return { handled: true, msg: '不要向试管加蒸馏水：加水稀释后各离子浓度均减小，Q>K，平衡向逆反应方向移动（Fe(SCN)₃ 减少、红色变浅），不能作为增大反应物浓度的对照。', tone: 'warn' }; }
       if (dst.model === 'testTube' && src.model === 'reagentBottle') {
         var r = applyReagent(S, src, dst);
         return { handled: r.tone === 'ok' ? true : false, msg: r.msg, tone: r.tone || '' };
@@ -95,7 +95,7 @@
           '②号加 FeCl₃：c(Fe³⁺) 增大，平衡向正反应方向移动，Fe(SCN)₃ 增多，橙红色明显加深。',
           '③号加 KSCN：c(SCN⁻) 增大，平衡向正反应方向移动，Fe(SCN)₃ 增多，橙红色明显加深。',
           '①号加 NaOH：OH⁻ 与 Fe³⁺ 生成红褐色 Fe(OH)₃ 沉淀，c(Fe³⁺) 减小，平衡向逆反应方向移动，Fe(SCN)₃ 分解，红色变浅并出现红褐色沉淀。',
-          '结论：增大反应物浓度或减小生成物浓度，平衡向正反应方向移动；反之向逆反应方向移动。'
+          '结论：增大反应物浓度（加 FeCl₃ 或 KSCN），平衡向正反应方向移动；减小反应物浓度（加 NaOH 消耗 Fe³⁺），平衡向逆反应方向移动。'
         ],
         exp: '浓度对化学平衡的影响',
         sum: 'Fe³⁺+3SCN⁻⇌Fe(SCN)₃；加 FeCl₃、KSCN 颜色加深（平衡正向移动），加 NaOH 生成红褐色沉淀、红色变浅（平衡逆向移动），符合勒夏特列原理。'

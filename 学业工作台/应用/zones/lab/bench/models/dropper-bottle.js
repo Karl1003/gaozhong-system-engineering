@@ -56,9 +56,17 @@
     out.push(it(MARK_SHORT, [0.0247, 0.052, 0.0192], markC, { rot: [0, 52, 0], alpha: 0.85 }));
     out.push(it(GLOSS, [-0.0185, 0.038, 0.0212], [246, 252, 255], { alpha: 0.22, rot: [0, -40, 0] }));
     if (d.dripAt != null) {
-      var dp = (tm - d.dripAt) / 0.9;
-      if (dp >= 0 && dp < 1) {
-        var dlv = Array.isArray(d.color) ? d.color : (Array.isArray(d.liquidColor) ? d.liquidColor : [196, 228, 240]);
+      var ddur = d.dripDur || 0.9, dp = (tm - d.dripAt) / ddur;
+      var dlv = Array.isArray(d.color) ? d.color : (Array.isArray(d.liquidColor) ? d.liquidColor : [196, 228, 240]);
+      if (d.dripCount && dp >= 0 && dp < 1) {
+        var streak = d.dripCount > 2 && dp < 0.9;
+        if (streak) out.push(it(C.cylinder(0.0014, 0.0014, 0.05, 6, true), [0, 0.118, 0.001], dlv, { alpha: 0.5, spec: 0.85, emissive: 0.15 }));
+        for (var di = 0; di < 2; di++) {
+          var fq = (dp * Math.min(d.dripCount, 24) * 0.5 + di * 0.5) % 1;
+          var dyy = 0.142 - fq * 0.108;
+          out.push(it(C.sphere(0.003, 6, 4), [0, Math.max(0.03, dyy), 0.0015], dlv, { alpha: 0.88 * (1 - fq * 0.3), spec: 0.9, emissive: 0.2 }));
+        }
+      } else if (!d.dripCount && dp >= 0 && dp < 1) {
         var dy = 0.142 - dp * 0.09;
         out.push(it(C.sphere(0.0036, 6, 4), [0, Math.max(0.028, dy), 0.0015], dlv, { alpha: 0.9 * (1 - dp * 0.25), spec: 0.9, emissive: 0.2 }));
         if (dp > 0.82) out.push(it(C.sphere(0.003, 6, 4), [0, 0.024 - (dp - 0.82) * 0.05, 0], dlv, { alpha: 0.8 * (1 - dp) / 0.18, spec: 0.9 }));

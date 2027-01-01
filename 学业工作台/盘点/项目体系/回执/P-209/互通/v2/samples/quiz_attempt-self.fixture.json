@@ -1,0 +1,19 @@
+{
+  "id": "fixture-evt-self-001",
+  "ts": "2027-01-01T09:32:00+08:00",
+  "kind": "quiz_attempt",
+  "sessionId": "fixture-session-20270101-01",
+  "refs": {
+    "questionId": "GK2026-SX-01",
+    "subject": "SX",
+    "evidenceMode": "self",
+    "title": "统计·中位数（fixture 自评，非客观证据）"
+  },
+  "value": {
+    "correct": null,
+    "result": "self",
+    "selfVerdict": "pass",
+    "mode": "practice",
+    "self": true
+  }
+}

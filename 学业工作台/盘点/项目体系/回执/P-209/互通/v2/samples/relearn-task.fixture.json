@@ -1,0 +1,19 @@
+{
+  "fixtureOnly": true,
+  "note": "形状样例（非 P-204 产出、非排期）：questionIds 取 v1 数据互通索引真实题号 GK2026-SX-06/GK2026-SX-01（均为 objective-auto 单选题，索引可查）；unitId 仍用占位「单位-示例」，因为本 fixture 是跨题形状演示、不绑定具体题关系（SX-01 并无 live 单元关系）。事实口径（2027-01-01 主窗复核并经本通道直读 live 源核实）：GK2026-SX-06→SX-4-2/SX-4-2-T2 已是 P-401 live active（question-map.json entries[386] status=active、statusUpdatedAt=2026-12-25，admission-status.json statuses[\"GK2026-SX-06\"] 互证；GK2026 题关系 live active 共 3 条：SX-06/SX-13/SX-19）；v1 数据互通索引 links.p401QuestionRelation.status=pending-official 是 v1 未读 P-401 live 的旧口径，不代表当前状态。P-200 候选关系包 163 条中 3 条与 live active 重叠，其余 160 条仍为 candidate-not-official。minutes=6 仅为 N=2 套用 max(5,min(20,2N)) 的公式演示；due 留空，不代表任何到期日。",
+  "taskId": "单位-示例-relearn",
+  "unitId": "单位-示例",
+  "kind": "relearn",
+  "reasonCode": "R2_RELEARN",
+  "reasonLabel": "错题回炉",
+  "title": "回炉：重做 2 道客观错题（自动判分）",
+  "shortTitle": "错题回炉",
+  "minutes": 6,
+  "questionIds": [
+    "GK2026-SX-06",
+    "GK2026-SX-01"
+  ],
+  "source": "relearn",
+  "due": "",
+  "href": ""
+}

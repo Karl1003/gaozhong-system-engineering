@@ -1,0 +1,1814 @@
+﻿### node lookup-v2.mjs stats   [exit=0]
+{
+  "schema": "p209/interop-ext-index/v2",
+  "version": "2.0.0",
+  "generatedAt": "2027-01-01T09:00:00+08:00",
+  "summary": {
+    "questions": 164,
+    "recallUnits": 1234,
+    "recallUnitsByLayer": {
+      "type": 30,
+      "knowledge": 825,
+      "composite": 51,
+      "question": 164,
+      "model": 164
+    },
+    "questionsWithTypeUnit": 164,
+    "questionsWithCompositeUnit": 99,
+    "questionsWithModelUnit": 164,
+    "knowledgeLayerUnits": 0,
+    "knowledgeLayerNote": "题→考点/知识层回忆单元无正式外键（v1 pending-official）；v2 不伪造，留空",
+    "objectiveQuestions": 113,
+    "subjectiveQuestions": 51,
+    "relation": {
+      "active": 3,
+      "unmapped": 72,
+      "absent": 89,
+      "candidateNotOfficial": 163,
+      "candidateOnly": 160,
+      "evidenceReady": 3,
+      "evidenceReadyForObjective": 1,
+      "blockedOnP401": 161
+    },
+    "p206": {
+      "records": 825,
+      "v1KnowledgeCards": 825,
+      "joinedToV1": 825
+    },
+    "unresolvedUnitRefs": 0,
+    "bySubject": {
+      "SX": {
+        "questions": 19,
+        "objective": 11,
+        "subjective": 8,
+        "activeRelation": 3
+      },
+      "HX": {
+        "questions": 19,
+        "objective": 15,
+        "subjective": 4,
+        "activeRelation": 0
+      },
+      "SW": {
+        "questions": 22,
+        "objective": 18,
+        "subjective": 4,
+        "activeRelation": 0
+      },
+      "YY": {
+        "questions": 67,
+        "objective": 50,
+        "subjective": 17,
+        "activeRelation": 0
+      },
+      "YW": {
+        "questions": 22,
+        "objective": 9,
+        "subjective": 13,
+        "activeRelation": 0
+      },
+      "WL": {
+        "questions": 15,
+        "objective": 10,
+        "subjective": 5,
+        "activeRelation": 0
+      }
+    }
+  },
+  "consumption": {
+    "P204_P201": "data/回炉接口桥-v2.json",
+    "P203": "data/证据接口桥-v2.json",
+    "P206_P401": "data/考法接口桥-v2.json",
+    "P200_P201_icd": "data/接口契约-v2.json",
+    "proposals": "data/提案-其他项目-v2.json",
+    "cli": "lookup-v2.mjs"
+  },
+  "channels": [
+    {
+      "channel": "p200-p201",
+      "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
+      "bytes": 69616,
+      "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b",
+      "title": "P-200 学习运行 / P-201 todayPlan 接口侧只读消费与对齐（ICD·路由·既有桥·今日计划字段级核对）",
+      "entries": 7,
+      "gaps": 8,
+      "proposals": 6
+    },
+    {
+      "channel": "p204-relearn",
+      "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p204-relearn/channel.json",
+      "bytes": 52003,
+      "sha256": "650de99c88acdddaa97caec6ca8fc121e609fe9620c6d3aa6984e4efbadb4b0d",
+      "title": "P-204 回炉与次日变化接口侧只读消费：relearnTask / dueQueue / R1 复习任务形状与 R2→todayPlan 映射",
+      "entries": 5,
+      "gaps": 8,
+      "proposals": 5
+    },
+    {
+      "channel": "p203-evidence",
+      "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p203-evidence/channel.json",
+      "bytes": 52902,
+      "sha256": "259549afb40295f2353c5dd233b2814011a8cb81fca73bc24f87898fd90afb0b",
+      "title": "P-203 客观题与学习证据接口侧只读消费与锚定规则（quiz_attempt/G6 门槛/自评隔离/按题号内容锚）",
+      "entries": 4,
+      "gaps": 8,
+      "proposals": 5
+    },
+    {
+      "channel": "p206-p401",
+      "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p206-p401/channel.json",
+      "bytes": 775345,
+      "sha256": "7112a393ffcb4308d407924378846a62eb1231ac4d73f1da9dd20e2c0af456f6",
+      "title": "P-206 考法记录索引（825）× P-401 题关系就绪度（164）只读通道",
+      "entries": 825,
+      "gaps": 8,
+      "proposals": 5
+    }
+  ]
+}
+
+### node lookup-v2.mjs question GK2026-SX-06   [exit=0]
+{
+  "question": {
+    "questionId": "GK2026-SX-06",
+    "subject": "数学",
+    "subjectCode": "SX",
+    "n": 6,
+    "type": "单选题",
+    "kind": "choice",
+    "scoringMode": "objective-auto",
+    "maxScore": 5,
+    "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+    "short": "函数最值·含参",
+    "toolName": "分类讨论 + 导数/恒成立转化",
+    "modelFamilyId": "FAM-SX-FUNC",
+    "methodCardId": "M-SX-06",
+    "methodCardMissing": false,
+    "typeCardId": "QT-SX-CHOICE",
+    "compositeIds": [
+      "CP-SX-02"
+    ],
+    "modelCardId": "MD-SX-06",
+    "recallUnitIds": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [
+        "CP-SX-02"
+      ],
+      "question": [
+        "GK2026-SX-06"
+      ],
+      "model": [
+        "MD-SX-06"
+      ]
+    },
+    "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+    "relation": {
+      "liveState": "active",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "C",
+      "unitId": "SX-4-2",
+      "candidateState": "candidate-not-official",
+      "candidateSecId": "SX-4-2",
+      "candidateTypeId": "SX-4-2-T2",
+      "candidateLevel": "C",
+      "effective": "evidence-ready",
+      "evidenceReadyForObjective": true
+    }
+  },
+  "relearn": {
+    "questionId": "GK2026-SX-06",
+    "subjectCode": "SX",
+    "subject": "数学",
+    "kind": "choice",
+    "scoringMode": "objective-auto",
+    "eligibleForObjectiveRelearn": true,
+    "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+    "recallUnitIds": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [
+        "CP-SX-02"
+      ],
+      "question": [
+        "GK2026-SX-06"
+      ],
+      "model": [
+        "MD-SX-06"
+      ]
+    },
+    "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+    "retention": {
+      "stepsDays": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ],
+      "resetOnWrong": true,
+      "engineConsumer": "P-204 dueQueue",
+      "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+    }
+  },
+  "evidence": {
+    "questionId": "GK2026-SX-06",
+    "subjectCode": "SX",
+    "scoringMode": "objective-auto",
+    "evidenceEligible": true,
+    "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+    "anchors": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [
+        "CP-SX-02"
+      ],
+      "question": [
+        "GK2026-SX-06"
+      ],
+      "model": [
+        "MD-SX-06"
+      ]
+    },
+    "anchoredDirectlyByEventQuestionId": [
+      "question",
+      "model"
+    ],
+    "linkedViaV1IndexQuestionFields": [
+      "type",
+      "composite"
+    ],
+    "knowledgeLayer": "unlinked-no-external-key"
+  }
+}
+
+### node lookup-v2.mjs question GK2026-SX-01   [exit=0]
+{
+  "question": {
+    "questionId": "GK2026-SX-01",
+    "subject": "数学",
+    "subjectCode": "SX",
+    "n": 1,
+    "type": "单选题",
+    "kind": "choice",
+    "scoringMode": "objective-auto",
+    "maxScore": 5,
+    "knowledge": "统计（中位数）",
+    "short": "统计·中位数",
+    "toolName": "定义法（中位数定义）",
+    "modelFamilyId": "FAM-SX-STAT",
+    "methodCardId": "M-SX-01",
+    "methodCardMissing": false,
+    "typeCardId": "QT-SX-CHOICE",
+    "compositeIds": [],
+    "modelCardId": "MD-SX-01",
+    "recallUnitIds": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [],
+      "question": [
+        "GK2026-SX-01"
+      ],
+      "model": [
+        "MD-SX-01"
+      ]
+    },
+    "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-01]",
+    "relation": {
+      "liveState": "unmapped",
+      "secId": null,
+      "typeId": null,
+      "level": null,
+      "unitId": null,
+      "candidateState": "candidate-not-official",
+      "candidateSecId": "SX-EX-B01",
+      "candidateTypeId": "SX-EX-B01-T1",
+      "candidateLevel": "C",
+      "effective": "blocked-on-p401",
+      "evidenceReadyForObjective": false
+    }
+  },
+  "relearn": {
+    "questionId": "GK2026-SX-01",
+    "subjectCode": "SX",
+    "subject": "数学",
+    "kind": "choice",
+    "scoringMode": "objective-auto",
+    "eligibleForObjectiveRelearn": true,
+    "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+    "recallUnitIds": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [],
+      "question": [
+        "GK2026-SX-01"
+      ],
+      "model": [
+        "MD-SX-01"
+      ]
+    },
+    "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-01]",
+    "retention": {
+      "stepsDays": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ],
+      "resetOnWrong": true,
+      "engineConsumer": "P-204 dueQueue",
+      "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+    }
+  },
+  "evidence": {
+    "questionId": "GK2026-SX-01",
+    "subjectCode": "SX",
+    "scoringMode": "objective-auto",
+    "evidenceEligible": true,
+    "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+    "anchors": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [],
+      "question": [
+        "GK2026-SX-01"
+      ],
+      "model": [
+        "MD-SX-01"
+      ]
+    },
+    "anchoredDirectlyByEventQuestionId": [
+      "question",
+      "model"
+    ],
+    "linkedViaV1IndexQuestionFields": [
+      "type",
+      "composite"
+    ],
+    "knowledgeLayer": "unlinked-no-external-key"
+  }
+}
+
+### node lookup-v2.mjs p206 P206-EXAM-0267   [exit=0]
+{
+  "ok": true,
+  "recordId": "P206-EXAM-0267",
+  "entry": {
+    "recordId": "P206-EXAM-0267",
+    "cardId": "SX-GN-030",
+    "knowledgeCardId": "SX-GN-030",
+    "name": "交集运算",
+    "subject": "数学",
+    "subjectCode": "SX",
+    "boardId": "SX-B01",
+    "file": "SX.json",
+    "shardPath": "学业工作台/content/knowledge/exam-structured/SX.json",
+    "recallUnitId": "P206-EXAM-0267",
+    "fieldKeys": [
+      "angles",
+      "steps",
+      "template",
+      "pitfalls",
+      "motherQuestions",
+      "examples"
+    ],
+    "hasKeyStep": true,
+    "reviewStatus": "待核",
+    "originBoardFile": "content/knowledge/boards/SX-B01.json",
+    "sourcePointer": "content/knowledge/exam-structured/SX.json#P206-EXAM-0267"
+  },
+  "recallUnitPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=P206-EXAM-0267]",
+  "sourcePointer": "content/knowledge/exam-structured/SX.json#P206-EXAM-0267",
+  "boundary": {
+    "liveOwner": "P-206",
+    "relationOwner": "P-401",
+    "relationsOwnerNote": "P-209 不写题关系；候选关系来自 P-200 隔离包，非正式",
+    "noFakeQuestionKnowledgeLink": true,
+    "note": "题→考点/recordId 无正式外键，本通道不制造；题→P-206 仅能经 P-401 正式题关系或后续 owner 裁定的外键接通，v1 questions[].links.p206KnowledgeCards 全为空、p401QuestionRelation.status=pending-official。"
+  }
+}
+
+### node lookup-v2.mjs relation GK2026-SX-06   [exit=0]
+{
+  "ok": true,
+  "questionId": "GK2026-SX-06",
+  "subjectCode": "SX",
+  "scoringMode": "objective-auto",
+  "live": {
+    "state": "active",
+    "secId": "SX-4-2",
+    "typeId": "SX-4-2-T2",
+    "level": "C",
+    "unitId": "SX-4-2",
+    "status": "active"
+  },
+  "candidate": {
+    "state": "candidate-not-official",
+    "secId": "SX-4-2",
+    "typeId": "SX-4-2-T2",
+    "level": "C",
+    "hasUnitId": true,
+    "source": "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json"
+  },
+  "effective": "evidence-ready",
+  "evidenceReadyForObjective": true,
+  "rule": "effective 只由 P-401 live question-map 的 status=active 决定（3/163）；P-200 候选 160 条标 candidate-not-official，不抬升 effective；evidenceReadyForObjective 另需 scoringMode=objective-auto（自评不计掌握）"
+}
+
+### node lookup-v2.mjs relation GK2026-SX-01   [exit=0]
+{
+  "ok": true,
+  "questionId": "GK2026-SX-01",
+  "subjectCode": "SX",
+  "scoringMode": "objective-auto",
+  "live": {
+    "state": "unmapped",
+    "note": "在 P-401 live question-map.unmapped 中，尚无正式题关系"
+  },
+  "candidate": {
+    "state": "candidate-not-official",
+    "secId": "SX-EX-B01",
+    "typeId": "SX-EX-B01-T1",
+    "level": "C",
+    "hasUnitId": true,
+    "source": "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json"
+  },
+  "effective": "blocked-on-p401",
+  "evidenceReadyForObjective": false,
+  "rule": "effective 只由 P-401 live question-map 的 status=active 决定（3/163）；P-200 候选 160 条标 candidate-not-official，不抬升 effective；evidenceReadyForObjective 另需 scoringMode=objective-auto（自评不计掌握）"
+}
+
+### node lookup-v2.mjs relation GK2026-SX-99   [exit=1]
+{
+  "ok": false,
+  "code": "E_UNKNOWN_QUESTION",
+  "questionId": "GK2026-SX-99",
+  "known": 164
+}
+
+### node lookup-v2.mjs proposals --to P-204   [exit=0]
+{
+  "summary": {
+    "total": 21,
+    "byTarget": {
+      "P-204": [
+        "PR-P204-01",
+        "P-P204-01-CONTENT-BRIDGE",
+        "P-P204-02-SPACING-30D",
+        "P-P204-03-MERGE-DRIFT",
+        "P-P204-EV-03"
+      ],
+      "P-401": [
+        "PR-P401-01",
+        "P-P401-01-ID-MAPPING",
+        "P-P401-EV-04",
+        "P-D-01",
+        "P-D-02",
+        "P-D-03"
+      ],
+      "P-201": [
+        "PR-P201-01",
+        "P-P201-01-OPTIONAL-QUESTIONIDS"
+      ],
+      "P-203": [
+        "PR-P203-01",
+        "P-P203-EV-01",
+        "P-P203-EV-02",
+        "P-D-05"
+      ],
+      "P-206": [
+        "PR-P206-01",
+        "P-D-04"
+      ],
+      "P-200": [
+        "PR-P200-01",
+        "P-P200-EV-05"
+      ]
+    }
+  },
+  "count": 5,
+  "proposals": [
+    {
+      "id": "PR-P204-01",
+      "fromChannel": "p200-p201",
+      "to": "P-204",
+      "title": "为 dueQueue 增加稳定只读回查出口，按 taskId/unitId 返回 pendingQuestionIds（候选合入时）",
+      "ask": "在 relearn-path 候选合入主线时，保留 deriveDueQueue() 的 dueQueue.pendingQuestionIds 与 items[].questionIds 只读形状，并提供按 todayPlan item.taskId（<unitId>-relearn）/unitId 回查的查询入口；在 P-201 契约升级前，作为 P-209 v2 回炉桥的题号来源，避免从 title 解析。",
+      "why": "todayPlan item 六字段不含 questionIds（G-P201-01），P-209 拿到 R2 计划项后无法定位错题；P-204 任务层本就携带 questionIds，只需只读暴露，不新增队列、不改变 due 口径。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs:157-173,198-256,372-386",
+        "学业工作台/盘点/项目体系/回执/P-204/错题回炉最小路径.md:92-115,129"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "P-P204-01-CONTENT-BRIDGE",
+      "fromChannel": "p204-relearn",
+      "to": "P-204",
+      "title": "回炉任务按 questionIds 只读消费 P-209 v2 回炉接口桥取学习内容",
+      "ask": "建议 P-204 在执行 relearnTask（R2_RELEARN）时，以 questionIds 为键查询 P-209 v2 回炉接口桥（底层为 v1 学习吸收层 questionLearningCards：retrievalPrompts/errorClinic/fadeProtocol/spacing），由桥返回内容指针或正文快照；P-204 不复制正文、不新增内容字段到 dueQueue。请桥侧明确未命中题号（如 candidate-SX44-* 与 GK2026-* 未映射）时的降级（仅展示题面/通用提示）与缓存口径。",
+      "why": "relearnTask 仅有 questionIds（L168），无内容字段；P-209 已为 164 题备好错因门诊与提取/渐隐内容，按 ID 只读对接可避免第二份正文与重复劳动（v1 README §5）。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L157-173（relearnTask 12 字段无内容）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards（164 卡，errorClinic/retrievalPrompts/fadeProtocol）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/README.md#5"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P204-02-SPACING-30D",
+      "fromChannel": "p204-relearn",
+      "to": "P-204",
+      "title": "裁决是否采纳 P-209 学习吸收建议的 30 天间隔档（[1,3,7,14,30]）",
+      "ask": "请 P-204/主线评估把候选间隔表由 [1,3,7,14]（L8）扩展为 [1,3,7,14,30] 或给出不采纳理由（如 STALE 观察窗口/容量约束）；若采纳，需同步 intervalScheduleFromPass（L261-269）、check-relearn-path 期望值（C3f/E5d）与《错题回炉最小路径.md》§4。P-209 仅提供建议与 resetOnWrong=true 语义，不代改排期。",
+      "why": "P-209 164 张学习卡 spacing 同构建议 1/3/7/14/30 天、答错回 1 天档（v1 README §5.3）；与 P-204 候选工程表相差最后一档，且现网 G-07 首档跳天尚未修复，合入时宜一并定口径。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L8（INTERVALS=[1,3,7,14]）、L261-269",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[*].spacing（164/164）",
+        "学业工作台/盘点/项目体系/回执/P-204/规则缺口.md#G-07"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "P-P204-03-MERGE-DRIFT",
+      "fromChannel": "p204-relearn",
+      "to": "P-204",
+      "title": "候选合入主线后回写形状变更，便于 v2 通道重算哈希与字段表",
+      "ask": "P-204 归档待命期间本通道按候选 relearn-path.mjs 只读对齐；若后续重启合入（含 G-06 R2 真题单、G-07 间隔首档、M-01—M-05 补丁、ADV-01 严格执行），请在合入后通知 P-209 互通侧，以便重算 sources 哈希、更新字段行号与 check 数字；若合入改变 toTodayPlanItems 输出字段，需同步 P-201 契约。",
+      "why": "状态/P-204.json 记录候选未合入、现役为宽门槛旧口径；本通道 sources 哈希锁定当前候选版本，合入即可能 SOURCE_DRIFT。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/状态/P-204.json（status=待命；parentAcceptance.gaps）",
+        "学业工作台/盘点/项目体系/回执/P-204/check-relearn-path-result.json（89/89，候选口径）",
+        "学业工作台/盘点/项目体系/回执/P-204/候选补丁合入清单.md（M-01—M-05）"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P204-EV-03",
+      "fromChannel": "p203-evidence",
+      "to": "P-204",
+      "title": "回炉输入门槛对齐 G6：仅接受客观证据，拒绝旧 kind/value.evidenceMode 宽口径",
+      "ask": "relearn-path.mjs 合入主线前将 R2 输入统一为 refs.evidenceMode===\"auto\" && value.self===false（并要求 refs.questionId 非空、correct/result 一致）；对 self_report、none、缺 evidenceMode、kind===\"objective_attempt\" 旧形状显式拒绝或归一，且 R2 仅对 objective-auto 客观错题开放（113 题口径），51 道主观/自评题不给 R2。",
+      "why": "第六棒回执已记录 P-204 现行宽门槛可能把自评或旧形状误纳入错题回炉，违反「自评不计掌握」红线；P-209 回炉接口桥只按 P-204 正式形状投影，不代改 P-204。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-203/20261229-第六棒-候选参考实现-回执.md 未过项/缺口 3",
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs（只读）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/summary.objectiveQuestions=113/subjectiveQuestions=51"
+      ],
+      "priority": "P1"
+    }
+  ]
+}
+
+### node lookup-v2.mjs contract   [exit=0]
+{
+  "schema": "p209/interop-contract/v2",
+  "version": "2.0.0",
+  "interfaces": [
+    {
+      "id": "IF-V2-01",
+      "name": "P-209 → P-204/P-201 回炉内容",
+      "producer": "P-209",
+      "consumer": [
+        "P-204",
+        "P-201（经 P-204 relearnTask）",
+        "P-200"
+      ],
+      "file": "data/回炉接口桥-v2.json",
+      "lookupKey": "questionIds[] → byQuestionId",
+      "shapeFrom": "channels/p204-relearn/channel.json",
+      "status": "available-readonly"
+    },
+    {
+      "id": "IF-V2-02",
+      "name": "P-209 ↔ P-203 客观证据锚",
+      "producer": "P-209（内容锚）/ P-203（证据门槛）",
+      "consumer": [
+        "P-203",
+        "P-200"
+      ],
+      "file": "data/证据接口桥-v2.json",
+      "lookupKey": "event.refs.questionId → byQuestionId",
+      "shapeFrom": "channels/p203-evidence/channel.json",
+      "status": "available-readonly"
+    },
+    {
+      "id": "IF-V2-03",
+      "name": "P-209 ↔ P-206/P-401 考法与题关系就绪",
+      "producer": "P-209（索引）/ P-206（考法记录）/ P-401（题关系）",
+      "consumer": [
+        "P-206",
+        "P-401",
+        "P-200"
+      ],
+      "file": "data/考法接口桥-v2.json",
+      "lookupKey": "recordId / questionId",
+      "shapeFrom": "channels/p206-p401/channel.json",
+      "status": "available-readonly；P-401 候选关系标 candidate-not-official"
+    },
+    {
+      "id": "IF-V2-04",
+      "name": "P-209 ↔ P-200/P-201 接口对齐（ICD）",
+      "producer": "P-200/P-201/P-501",
+      "consumer": [
+        "P-209",
+        "P-200",
+        "P-201"
+      ],
+      "file": "data/接口契约-v2.json#icds",
+      "lookupKey": "icd id / routeId / todayPlan",
+      "shapeFrom": "channels/p200-p201/channel.json",
+      "status": "available-readonly"
+    }
+  ],
+  "rules": [
+    "R1 正文唯一源：学习内容/卡片正文只在 v1 与 P-209 正式三源；v2 文件只放指针与映射，禁止在此新增或改写正文。",
+    "R2 不伪造：题→考点（knowledge 层）无正式外键时留空并注 pending-official；P-401 题关系只认 live question-map 中 status=active，P-200 候选一律标 candidate-not-official 且不抬升 effective。",
+    "R3 自评不计掌握：subjective-self-or-teacher 题 evidenceEligible=false；P-203 客观证据只收 kind=quiz_attempt、evidenceMode=auto、self=false。",
+    "R4 不排期不写状态：dueQueue/relearnTask/掌握状态/证据事件/题关系均由对应 owner 自己生成与验收；v2 只读。",
+    "R5 源哈希钉死：verify 对基线 32 文件（v1 的 考标对齐审计.json 非 v2 消费源、不入 pins）+ 通道 sources + v1 产出重算 SHA-256；漂移即失败。",
+    "R6 fixture 必须标 fixtureOnly:true，且不得进入任何正式写入路径。"
+  ],
+  "nonGoals": [
+    "不重造题库",
+    "不重建回炉/调度引擎（P-204）",
+    "不重建证据引擎（P-203）",
+    "不写 P-401 题关系/知识图",
+    "不重做 P-206 考法结构化",
+    "不重写 P-200 已有适配器/覆盖单/查询台",
+    "不碰 v33 回写/复合卡/pending62/正式三源/v2-split",
+    "不部署、不打包"
+  ],
+  "idNamespaces": [
+    {
+      "id": "questionId",
+      "pattern": "GK2026-<SUBJ>-<NN>",
+      "count": 164,
+      "source": "v1 数据互通索引.questions / 题库 gk2026-hb-*.json"
+    },
+    {
+      "id": "recallUnitId",
+      "pattern": "QT-* / P206-EXAM-* / CP-* / GK2026-* / MD-*",
+      "count": 1234,
+      "source": "v1 学习吸收层.judgmentRecallUnits"
+    },
+    {
+      "id": "p206RecordId",
+      "pattern": "P206-EXAM-<NNNN>",
+      "count": 825,
+      "source": "content/knowledge/exam-structured/*.json"
+    },
+    {
+      "id": "knowledgeCardId",
+      "pattern": "<SUBJ>-GN-<NNN>",
+      "count": 825,
+      "source": "v1 数据互通索引.knowledgeCards"
+    },
+    {
+      "id": "modelCardId / familyId / methodCardId / typeCardId / compositeId",
+      "pattern": "MD-* / FAM-* / M-* / QT-* / CP-*",
+      "count": null,
+      "source": "v1 数据互通索引"
+    },
+    {
+      "id": "p401SecId / typeId / unitId",
+      "pattern": "SX-4-2 / SX-4-2-T2 / SX-4-2",
+      "count": null,
+      "source": "content/learning/{types,question-map}.json（归 P-401）"
+    }
+  ]
+}
+
+### node lookup-v2.mjs channels   [exit=0]
+[
+  {
+    "channel": "p200-p201",
+    "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p200-p201/channel.json",
+    "bytes": 69616,
+    "sha256": "e58b9328143ab828d383375d770a78651ec8304754ac9686f25190280696565b",
+    "title": "P-200 学习运行 / P-201 todayPlan 接口侧只读消费与对齐（ICD·路由·既有桥·今日计划字段级核对）",
+    "entries": 7,
+    "gaps": 8,
+    "proposals": 6
+  },
+  {
+    "channel": "p204-relearn",
+    "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p204-relearn/channel.json",
+    "bytes": 52003,
+    "sha256": "650de99c88acdddaa97caec6ca8fc121e609fe9620c6d3aa6984e4efbadb4b0d",
+    "title": "P-204 回炉与次日变化接口侧只读消费：relearnTask / dueQueue / R1 复习任务形状与 R2→todayPlan 映射",
+    "entries": 5,
+    "gaps": 8,
+    "proposals": 5
+  },
+  {
+    "channel": "p203-evidence",
+    "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p203-evidence/channel.json",
+    "bytes": 52902,
+    "sha256": "259549afb40295f2353c5dd233b2814011a8cb81fca73bc24f87898fd90afb0b",
+    "title": "P-203 客观题与学习证据接口侧只读消费与锚定规则（quiz_attempt/G6 门槛/自评隔离/按题号内容锚）",
+    "entries": 4,
+    "gaps": 8,
+    "proposals": 5
+  },
+  {
+    "channel": "p206-p401",
+    "file": "学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p206-p401/channel.json",
+    "bytes": 775345,
+    "sha256": "7112a393ffcb4308d407924378846a62eb1231ac4d73f1da9dd20e2c0af456f6",
+    "title": "P-206 考法记录索引（825）× P-401 题关系就绪度（164）只读通道",
+    "entries": 825,
+    "gaps": 8,
+    "proposals": 5
+  }
+]
+
+### node adapters/relearn-resolver.mjs samples/relearn-task.fixture.json   [exit=0]
+{
+  "ok": true,
+  "code": null,
+  "taskId": "单位-示例-relearn",
+  "unitId": "单位-示例",
+  "reasonCode": "R2_RELEARN",
+  "minutes": 6,
+  "questionIds": [
+    "GK2026-SX-06",
+    "GK2026-SX-01"
+  ],
+  "resolvedCount": 2,
+  "resolved": [
+    {
+      "questionId": "GK2026-SX-06",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-02"
+        ],
+        "question": [
+          "GK2026-SX-06"
+        ],
+        "model": [
+          "MD-SX-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    {
+      "questionId": "GK2026-SX-01",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-01"
+        ],
+        "model": [
+          "MD-SX-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    }
+  ],
+  "unknownQuestionIds": [],
+  "contentOnly": true,
+  "note": "只读解析：只回内容指针；不写回炉任务/dueQueue/状态，排期与状态归 P-204（relearn-path）",
+  "fixtureOnly": true
+}
+
+### node adapters/relearn-resolver.mjs samples/relearn-task.fixture.json --expand   [exit=0]
+{
+  "ok": true,
+  "code": null,
+  "taskId": "单位-示例-relearn",
+  "unitId": "单位-示例",
+  "reasonCode": "R2_RELEARN",
+  "minutes": 6,
+  "questionIds": [
+    "GK2026-SX-06",
+    "GK2026-SX-01"
+  ],
+  "resolvedCount": 2,
+  "resolved": [
+    {
+      "questionId": "GK2026-SX-06",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-02"
+        ],
+        "question": [
+          "GK2026-SX-06"
+        ],
+        "model": [
+          "MD-SX-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    {
+      "questionId": "GK2026-SX-01",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-01"
+        ],
+        "model": [
+          "MD-SX-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    }
+  ],
+  "unknownQuestionIds": [],
+  "contentOnly": true,
+  "note": "只读解析：只回内容指针；不写回炉任务/dueQueue/状态，排期与状态归 P-204（relearn-path）",
+  "fixtureOnly": true,
+  "expanded": {
+    "contentSource": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+    "learningCards": [
+      {
+        "questionId": "GK2026-SX-06",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "modelFamilyId": "FAM-SX-FUNC",
+        "modelFamilyName": "函数与导数",
+        "modelCardIds": [
+          "MD-SX-06"
+        ],
+        "methodCardId": "M-SX-06",
+        "methodCardMissing": false,
+        "judgmentCardId": "GK2026-SX-06",
+        "fiveStepScaffold": {
+          "judge": {
+            "cue": [
+              "f(x)=(x+2)/(e^x+a) 最大值为 1，求 a",
+              "分母含 e^x+a：a<0 时可能有瑕点，先分类",
+              "设问给的是「最大值恰为 1」，既要上界≤1，也要能取到等号",
+              "出口：a 的单值选项"
+            ],
+            "prompt": "看到这些信号，先判什么题型／考法？",
+            "reveal": "看到「f(x)=(x+2)/(e^x+a) 最大值为 1，求 a」，先判题型「单选题」，锁定考法「函数最值·含参」。"
+          },
+          "route": {
+            "prompt": "看到什么就选什么工具？第一反应有哪些不是本题工具？",
+            "reveal": [
+              "发现「先按 a≥0 / a<0 处理定义域，再把最大值 1 转成恒成立 + 取等」，就选工具「分类讨论 + 导数/恒成立转化」。",
+              "若第一反应是「特殊值代入」，就不是本题工具：代入可排除选项，但不能证明最大值恰为 1，只能验算"
+            ]
+          },
+          "execute": {
+            "prompt": "按步骤做：第一步是什么？",
+            "reveal": [
+              "a<0：分母可能为 0；在瑕点附近会出现 f→+∞ 或 f(0)>2 等情况，最大值不可能为 1，舍去",
+              "a≥0：定义域 R，f(x)≤1 ⇔ x+2 ≤ e^x+a 恒成立 ⇔ a ≥ x+2-e^x 恒成立",
+              "设 g(x)=x+2-e^x，g'(x)=1-e^x；x<0 增、x>0 减，g 最大在 x=0，g(0)=1 → a≥1",
+              "还要等号可取：x=0 时 f(0)=2/(1+a)=1 → a=1；选 B"
+            ]
+          },
+          "check": {
+            "prompt": "做完怎么检查？",
+            "reveal": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。"
+          },
+          "review": {
+            "prompt": "常见错因有哪些？错一个怎么改？",
+            "reveal": [
+              "只做恒成立得 a≥1 就停，忘取等",
+              "忽略 a<0 时定义域瑕点",
+              "求导后不判单调区间"
+            ]
+          }
+        },
+        "retrievalPrompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么信号，先判什么题型／考法？",
+            "answer": "看到「f(x)=(x+2)/(e^x+a) 最大值为 1，求 a」，先判题型「单选题」，锁定考法「函数最值·含参」。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么条件／结论，就锁定什么工具？",
+            "answer": "发现「先按 a≥0 / a<0 处理定义域，再把最大值 1 转成恒成立 + 取等」，就选工具「分类讨论 + 导数/恒成立转化」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "第一反应若是什么，就不是本题工具？",
+            "answer": "若第一反应是「特殊值代入」，就不是本题工具：代入可排除选项，但不能证明最大值恰为 1，只能验算",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。",
+            "sourceField": "answerCheck"
+          }
+        ],
+        "fadeProtocol": [
+          {
+            "stage": 1,
+            "title": "看范例",
+            "show": [
+              "sentenceParts",
+              "steps",
+              "answerCheck",
+              "pitfalls"
+            ],
+            "hide": []
+          },
+          {
+            "stage": 2,
+            "title": "只看信号",
+            "show": [
+              "logic.signal"
+            ],
+            "hide": [
+              "sentenceParts.judge",
+              "sentenceParts.exclude",
+              "steps",
+              "answerCheck"
+            ]
+          },
+          {
+            "stage": 3,
+            "title": "空白复述",
+            "show": [
+              "questionId"
+            ],
+            "hide": [
+              "sentenceParts",
+              "logic",
+              "steps",
+              "answerCheck",
+              "pitfalls"
+            ]
+          }
+        ],
+        "errorClinic": [
+          {
+            "index": 1,
+            "symptom": "只做恒成立得 a≥1 就停，忘取等",
+            "correction": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。",
+            "cue": "若第一反应是「特殊值代入」，就不是本题工具：代入可排除选项，但不能证明最大值恰为 1，只能验算"
+          },
+          {
+            "index": 2,
+            "symptom": "忽略 a<0 时定义域瑕点",
+            "correction": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。",
+            "cue": "若第一反应是「特殊值代入」，就不是本题工具：代入可排除选项，但不能证明最大值恰为 1，只能验算"
+          },
+          {
+            "index": 3,
+            "symptom": "求导后不判单调区间",
+            "correction": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。",
+            "cue": "若第一反应是「特殊值代入」，就不是本题工具：代入可排除选项，但不能证明最大值恰为 1，只能验算"
+          }
+        ],
+        "calibration": {
+          "beforeScale": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "beforeMeaning": "0 完全没思路／1 只认出部分信号／2 知道走哪条路但没把握／3 确定能做对",
+          "afterRule": "对答案后比较：错且信心≥2＝过度自信，回到识别句；对且信心≤1＝低信心，补一次口头复述。",
+          "masteryNote": "校准不是掌握；掌握只认 P-200/P-203 的客观证据。"
+        },
+        "spacing": {
+          "stepsDays": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ],
+          "resetOnWrong": true,
+          "engineConsumer": "P-204 dueQueue"
+        },
+        "interleaving": {
+          "setIds": [
+            "INT-SX-02"
+          ],
+          "rule": "按交错组练，不在一次练习里连续刷同一模型族。"
+        }
+      },
+      {
+        "questionId": "GK2026-SX-01",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "modelFamilyId": "FAM-SX-STAT",
+        "modelFamilyName": "统计与概率",
+        "modelCardIds": [
+          "MD-SX-01"
+        ],
+        "methodCardId": "M-SX-01",
+        "methodCardMissing": false,
+        "judgmentCardId": "GK2026-SX-01",
+        "fiveStepScaffold": {
+          "judge": {
+            "cue": [
+              "设问：求「中位数」，不是平均数、不是众数",
+              "数据个数：5 个（奇数个）",
+              "出口：先从小到大排序，取正中间第 3 个",
+              "选项都是整数，算完直接对选项"
+            ],
+            "prompt": "看到这些信号，先判什么题型／考法？",
+            "reveal": "看到「设问：求「中位数」，不是平均数、不是众数」，先判题型「单选题」，锁定考法「统计·中位数」。"
+          },
+          "route": {
+            "prompt": "看到什么就选什么工具？第一反应有哪些不是本题工具？",
+            "reveal": [
+              "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+              "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+            ]
+          },
+          "execute": {
+            "prompt": "按步骤做：第一步是什么？",
+            "reveal": [
+              "把 5 个数据从小到大排：4, 5, 6, 8, 12",
+              "5 个数正中间是第 3 个：6",
+              "对照选项：B 为 6，确定选 B"
+            ]
+          },
+          "check": {
+            "prompt": "做完怎么检查？",
+            "reveal": "检查数据是否排序；奇数个取第 (n+1)/2 个。"
+          },
+          "review": {
+            "prompt": "常见错因有哪些？错一个怎么改？",
+            "reveal": [
+              "不排序直接取原顺序中间",
+              "把中位数当平均数（7）",
+              "选项看串行"
+            ]
+          }
+        },
+        "retrievalPrompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么信号，先判什么题型／考法？",
+            "answer": "看到「设问：求「中位数」，不是平均数、不是众数」，先判题型「单选题」，锁定考法「统计·中位数」。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么条件／结论，就锁定什么工具？",
+            "answer": "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "第一反应若是什么，就不是本题工具？",
+            "answer": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+            "sourceField": "answerCheck"
+          }
+        ],
+        "fadeProtocol": [
+          {
+            "stage": 1,
+            "title": "看范例",
+            "show": [
+              "sentenceParts",
+              "steps",
+              "answerCheck",
+              "pitfalls"
+            ],
+            "hide": []
+          },
+          {
+            "stage": 2,
+            "title": "只看信号",
+            "show": [
+              "logic.signal"
+            ],
+            "hide": [
+              "sentenceParts.judge",
+              "sentenceParts.exclude",
+              "steps",
+              "answerCheck"
+            ]
+          },
+          {
+            "stage": 3,
+            "title": "空白复述",
+            "show": [
+              "questionId"
+            ],
+            "hide": [
+              "sentenceParts",
+              "logic",
+              "steps",
+              "answerCheck",
+              "pitfalls"
+            ]
+          }
+        ],
+        "errorClinic": [
+          {
+            "index": 1,
+            "symptom": "不排序直接取原顺序中间",
+            "correction": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+            "cue": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+          },
+          {
+            "index": 2,
+            "symptom": "把中位数当平均数（7）",
+            "correction": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+            "cue": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+          },
+          {
+            "index": 3,
+            "symptom": "选项看串行",
+            "correction": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+            "cue": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+          }
+        ],
+        "calibration": {
+          "beforeScale": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "beforeMeaning": "0 完全没思路／1 只认出部分信号／2 知道走哪条路但没把握／3 确定能做对",
+          "afterRule": "对答案后比较：错且信心≥2＝过度自信，回到识别句；对且信心≤1＝低信心，补一次口头复述。",
+          "masteryNote": "校准不是掌握；掌握只认 P-200/P-203 的客观证据。"
+        },
+        "spacing": {
+          "stepsDays": [
+            1,
+            3,
+            7,
+            14,
+            30
+          ],
+          "resetOnWrong": true,
+          "engineConsumer": "P-204 dueQueue"
+        },
+        "interleaving": {
+          "setIds": [
+            "INT-SX-01"
+          ],
+          "rule": "按交错组练，不在一次练习里连续刷同一模型族。"
+        }
+      }
+    ],
+    "recallUnits": [
+      {
+        "id": "QT-SX-CHOICE",
+        "layer": "type",
+        "subject": "数学",
+        "name": "单选题（第 1—8 题）",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "拿到题面，先看最后一句：选“正确”还是“不正确/错误”，再看求的是值、范围、关系还是图像；先想「单选题（第 1—8 题）」：先把题干压成“已知什么—要求什么—出口是什么”，再定位主考法与一个可能的复合接口；能特值/排除时不要硬算全程。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现题面符合「8 题，每题 5 分，共 40 分；四选一，只有 1 个正确选项。」，且设问出口是「写选项字母；必要时把结果写成集合/区间/数值，和选项逐项核对。」，就判为「单选题（第 1—8 题）」；依据是「单选题的唯一正确性：算出的结论必须能回到题干条件与选项出口，必要时用特值或边界复核」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若设问允许两个及以上正确项、或评分含“部分选对得分”，就不是单选题，改走多选题；若要求写过程、按步给分，改走解答题。",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "把“不正确”看成“正确”",
+            "sourceField": "logic.check"
+          }
+        ]
+      },
+      {
+        "id": "CP-SX-02",
+        "layer": "composite",
+        "subject": "数学",
+        "name": "函数最值 × 恒成立 × 含参分类",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "看到「“最大值恰为常数”而不是“最大值不超过”」，先想「函数最值 × 恒成立 × 含参分类」这一类多知识点复合。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现题干同时出现「含参函数最值、恒成立转化、分类讨论与取等验证」，并且靠「定义域分类 → 恒成立参数范围 → 取等条件收窄」接上，就判为「函数最值 × 恒成立 × 含参分类」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若题干只考「含参函数最值」而无需通过「定义域分类 → 恒成立参数范围 → 取等条件收窄」进入后续步骤，就不是本复合，改走单点考法卡。",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "只求恒成立得 a≥1 就停，忘记等号可取",
+            "sourceField": "logic.check"
+          }
+        ]
+      },
+      {
+        "id": "GK2026-SX-06",
+        "layer": "question",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "name": "函数最值·含参",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "看到「f(x)=(x+2)/(e^x+a) 最大值为 1，求 a」，先判题型「单选题」，锁定考法「函数最值·含参」。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现「先按 a≥0 / a<0 处理定义域，再把最大值 1 转成恒成立 + 取等」，就选工具「分类讨论 + 导数/恒成立转化」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若第一反应是「特殊值代入」，就不是本题工具：代入可排除选项，但不能证明最大值恰为 1，只能验算",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。",
+            "sourceField": "logic.check"
+          }
+        ]
+      },
+      {
+        "id": "MD-SX-06",
+        "layer": "model",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "name": "函数·含参分式最值与恒成立",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "看到f(x)=(x+2)/(e^x+a) 最大值为 1，求 a，先想题目模型「函数·含参分式最值与恒成立」。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现「先按 a≥0 / a<0 处理定义域，再把最大值 1 转成恒成立 + 取等」，就选工具「分类讨论 + 导数/恒成立转化」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若第一反应是「特殊值代入」，就不是本题工具：代入可排除选项，但不能证明最大值恰为 1，只能验算",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "a=1 时 f(0)=1，且 f≤1；只写 a≥1 会误选范围项。",
+            "sourceField": "logic.check"
+          }
+        ]
+      },
+      {
+        "id": "GK2026-SX-01",
+        "layer": "question",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "name": "统计·中位数",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "看到「设问：求「中位数」，不是平均数、不是众数」，先判题型「单选题」，锁定考法「统计·中位数」。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+            "sourceField": "logic.check"
+          }
+        ]
+      },
+      {
+        "id": "MD-SX-01",
+        "layer": "model",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "name": "统计·中位数定义",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "看到设问：求「中位数」，不是平均数、不是众数，先想题目模型「统计·中位数定义」。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+            "sourceField": "logic.check"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+### node adapters/evidence-resolver.mjs samples/quiz_attempt.fixture.json   [exit=0]
+{
+  "ok": true,
+  "code": null,
+  "questionId": "GK2026-SX-01",
+  "subjectCode": "SX",
+  "scoringMode": "objective-auto",
+  "correct": true,
+  "result": "correct",
+  "evidenceMode": "auto",
+  "self": false,
+  "gate": "P-203 G6：quiz_attempt + refs.questionId + refs.evidenceMode=auto + value.self=false（通过）",
+  "anchors": {
+    "type": [
+      "QT-SX-CHOICE"
+    ],
+    "knowledge": [],
+    "composite": [],
+    "question": [
+      "GK2026-SX-01"
+    ],
+    "model": [
+      "MD-SX-01"
+    ]
+  },
+  "anchoredDirectlyByEventQuestionId": [
+    "question",
+    "model"
+  ],
+  "linkedViaV1IndexQuestionFields": [
+    "type",
+    "composite"
+  ],
+  "knowledgeLayer": "unlinked-no-external-key",
+  "nextStepHint": "correct：客观证据成立（是否推进回炉档位由 P-204 dueQueue 决定）；本桥不写状态",
+  "masteryNote": "掌握只认 P-203 客观证据；自评不作数；本解析器不写证据、不写掌握",
+  "fixtureOnly": false
+}
+
+### node adapters/evidence-resolver.mjs samples/quiz_attempt-self.fixture.json   [exit=1]
+{
+  "ok": false,
+  "code": "E_SELF_EVENT",
+  "message": "value.self 必须为 false；自评（self===true）永不计掌握、不产生客观证据，只可作校准"
+}
+
+### node adapters/evidence-resolver.mjs samples/quiz_attempt.fixture.json --expand   [exit=0]
+{
+  "ok": true,
+  "code": null,
+  "questionId": "GK2026-SX-01",
+  "subjectCode": "SX",
+  "scoringMode": "objective-auto",
+  "correct": true,
+  "result": "correct",
+  "evidenceMode": "auto",
+  "self": false,
+  "gate": "P-203 G6：quiz_attempt + refs.questionId + refs.evidenceMode=auto + value.self=false（通过）",
+  "anchors": {
+    "type": [
+      "QT-SX-CHOICE"
+    ],
+    "knowledge": [],
+    "composite": [],
+    "question": [
+      "GK2026-SX-01"
+    ],
+    "model": [
+      "MD-SX-01"
+    ]
+  },
+  "anchoredDirectlyByEventQuestionId": [
+    "question",
+    "model"
+  ],
+  "linkedViaV1IndexQuestionFields": [
+    "type",
+    "composite"
+  ],
+  "knowledgeLayer": "unlinked-no-external-key",
+  "nextStepHint": "correct：客观证据成立（是否推进回炉档位由 P-204 dueQueue 决定）；本桥不写状态",
+  "masteryNote": "掌握只认 P-203 客观证据；自评不作数；本解析器不写证据、不写掌握",
+  "fixtureOnly": false,
+  "expanded": {
+    "contentSource": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+    "learningCard": {
+      "questionId": "GK2026-SX-01",
+      "subject": "数学",
+      "subjectCode": "SX",
+      "modelFamilyId": "FAM-SX-STAT",
+      "modelFamilyName": "统计与概率",
+      "modelCardIds": [
+        "MD-SX-01"
+      ],
+      "methodCardId": "M-SX-01",
+      "methodCardMissing": false,
+      "judgmentCardId": "GK2026-SX-01",
+      "fiveStepScaffold": {
+        "judge": {
+          "cue": [
+            "设问：求「中位数」，不是平均数、不是众数",
+            "数据个数：5 个（奇数个）",
+            "出口：先从小到大排序，取正中间第 3 个",
+            "选项都是整数，算完直接对选项"
+          ],
+          "prompt": "看到这些信号，先判什么题型／考法？",
+          "reveal": "看到「设问：求「中位数」，不是平均数、不是众数」，先判题型「单选题」，锁定考法「统计·中位数」。"
+        },
+        "route": {
+          "prompt": "看到什么就选什么工具？第一反应有哪些不是本题工具？",
+          "reveal": [
+            "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+            "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+          ]
+        },
+        "execute": {
+          "prompt": "按步骤做：第一步是什么？",
+          "reveal": [
+            "把 5 个数据从小到大排：4, 5, 6, 8, 12",
+            "5 个数正中间是第 3 个：6",
+            "对照选项：B 为 6，确定选 B"
+          ]
+        },
+        "check": {
+          "prompt": "做完怎么检查？",
+          "reveal": "检查数据是否排序；奇数个取第 (n+1)/2 个。"
+        },
+        "review": {
+          "prompt": "常见错因有哪些？错一个怎么改？",
+          "reveal": [
+            "不排序直接取原顺序中间",
+            "把中位数当平均数（7）",
+            "选项看串行"
+          ]
+        }
+      },
+      "retrievalPrompts": [
+        {
+          "kind": "recognize",
+          "prompt": "看到什么信号，先判什么题型／考法？",
+          "answer": "看到「设问：求「中位数」，不是平均数、不是众数」，先判题型「单选题」，锁定考法「统计·中位数」。",
+          "sourceField": "sentenceParts.recognize"
+        },
+        {
+          "kind": "judge",
+          "prompt": "发现什么条件／结论，就锁定什么工具？",
+          "answer": "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+          "sourceField": "sentenceParts.judge"
+        },
+        {
+          "kind": "exclude",
+          "prompt": "第一反应若是什么，就不是本题工具？",
+          "answer": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项",
+          "sourceField": "sentenceParts.exclude"
+        },
+        {
+          "kind": "check",
+          "prompt": "做完怎么检查？",
+          "answer": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+          "sourceField": "answerCheck"
+        }
+      ],
+      "fadeProtocol": [
+        {
+          "stage": 1,
+          "title": "看范例",
+          "show": [
+            "sentenceParts",
+            "steps",
+            "answerCheck",
+            "pitfalls"
+          ],
+          "hide": []
+        },
+        {
+          "stage": 2,
+          "title": "只看信号",
+          "show": [
+            "logic.signal"
+          ],
+          "hide": [
+            "sentenceParts.judge",
+            "sentenceParts.exclude",
+            "steps",
+            "answerCheck"
+          ]
+        },
+        {
+          "stage": 3,
+          "title": "空白复述",
+          "show": [
+            "questionId"
+          ],
+          "hide": [
+            "sentenceParts",
+            "logic",
+            "steps",
+            "answerCheck",
+            "pitfalls"
+          ]
+        }
+      ],
+      "errorClinic": [
+        {
+          "index": 1,
+          "symptom": "不排序直接取原顺序中间",
+          "correction": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+          "cue": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+        },
+        {
+          "index": 2,
+          "symptom": "把中位数当平均数（7）",
+          "correction": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+          "cue": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+        },
+        {
+          "index": 3,
+          "symptom": "选项看串行",
+          "correction": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+          "cue": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项"
+        }
+      ],
+      "calibration": {
+        "beforeScale": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "beforeMeaning": "0 完全没思路／1 只认出部分信号／2 知道走哪条路但没把握／3 确定能做对",
+        "afterRule": "对答案后比较：错且信心≥2＝过度自信，回到识别句；对且信心≤1＝低信心，补一次口头复述。",
+        "masteryNote": "校准不是掌握；掌握只认 P-200/P-203 的客观证据。"
+      },
+      "spacing": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue"
+      },
+      "interleaving": {
+        "setIds": [
+          "INT-SX-01"
+        ],
+        "rule": "按交错组练，不在一次练习里连续刷同一模型族。"
+      }
+    },
+    "recallUnits": [
+      {
+        "id": "GK2026-SX-01",
+        "layer": "question",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "name": "统计·中位数",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "看到「设问：求「中位数」，不是平均数、不是众数」，先判题型「单选题」，锁定考法「统计·中位数」。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+            "sourceField": "logic.check"
+          }
+        ]
+      },
+      {
+        "id": "MD-SX-01",
+        "layer": "model",
+        "subject": "数学",
+        "subjectCode": "SX",
+        "name": "统计·中位数定义",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "看到设问：求「中位数」，不是平均数、不是众数，先想题目模型「统计·中位数定义」。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现「中位数的定义就是排序后取中间位置，5 个数据取第 3 个」，就选工具「定义法（中位数定义）」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若第一反应是「平均数公式」，就不是本题工具：问的是中位数；用平均数会得到 7，是典型混淆项",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "检查数据是否排序；奇数个取第 (n+1)/2 个。",
+            "sourceField": "logic.check"
+          }
+        ]
+      },
+      {
+        "id": "QT-SX-CHOICE",
+        "layer": "type",
+        "subject": "数学",
+        "name": "单选题（第 1—8 题）",
+        "prompts": [
+          {
+            "kind": "recognize",
+            "prompt": "看到什么先想？",
+            "answer": "拿到题面，先看最后一句：选“正确”还是“不正确/错误”，再看求的是值、范围、关系还是图像；先想「单选题（第 1—8 题）」：先把题干压成“已知什么—要求什么—出口是什么”，再定位主考法与一个可能的复合接口；能特值/排除时不要硬算全程。",
+            "sourceField": "sentenceParts.recognize"
+          },
+          {
+            "kind": "judge",
+            "prompt": "发现什么就判什么？",
+            "answer": "发现题面符合「8 题，每题 5 分，共 40 分；四选一，只有 1 个正确选项。」，且设问出口是「写选项字母；必要时把结果写成集合/区间/数值，和选项逐项核对。」，就判为「单选题（第 1—8 题）」；依据是「单选题的唯一正确性：算出的结论必须能回到题干条件与选项出口，必要时用特值或边界复核」。",
+            "sourceField": "sentenceParts.judge"
+          },
+          {
+            "kind": "exclude",
+            "prompt": "若第一反应是什么，就排除？",
+            "answer": "若设问允许两个及以上正确项、或评分含“部分选对得分”，就不是单选题，改走多选题；若要求写过程、按步给分，改走解答题。",
+            "sourceField": "sentenceParts.exclude"
+          },
+          {
+            "kind": "check",
+            "prompt": "做完怎么检查？",
+            "answer": "把“不正确”看成“正确”",
+            "sourceField": "logic.check"
+          }
+        ]
+      }
+    ]
+  }
+}

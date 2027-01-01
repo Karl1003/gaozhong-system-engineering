@@ -1,0 +1,952 @@
+{
+  "schema": "p209/interop-v2/channel-v1",
+  "channel": "p203-evidence",
+  "title": "P-203 客观题与学习证据接口侧只读消费与锚定规则（quiz_attempt/G6 门槛/自评隔离/按题号内容锚）",
+  "generatedAt": "2027-01-01T09:30:00+08:00",
+  "status": "ready-for-consumption",
+  "owner": "P-209 应试专项",
+  "v1Baseline": {
+    "数据互通索引": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+    },
+    "学习吸收层": {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+    }
+  },
+  "sources": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d",
+      "role": "v1 数据互通索引（164 题/1234 卡/8 个 by* 索引）；题→模型/题型/复合归因与题→考点空链的事实源"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d",
+      "role": "v1 学习吸收层（164 学习卡 + 1234 回忆单元正文唯一源；本通道只放指针不复制正文）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs",
+      "bytes": 21826,
+      "sha256": "a43f9f1cd99ec7a7ead60a0b5bd1f9ba9ea02f4608804cc229061c41aeddcf26",
+      "role": "P-203 E04/E05 候选参考实现：quiz_attempt 事件形状、G6 门槛 isObjectiveAttempt、21 个 REASON 拒绝码、自评隔离与 append 计数语义"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md",
+      "bytes": 9148,
+      "sha256": "62d4a5519de5da5fa0651151018eade675bc0e2fa0a32e6310bcbb155b1b5240",
+      "role": "P-200 侧 P-209 接口适配参考说明 §2.1 字段映射、§4 错误码（只读对齐，不重写适配器）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-203/20261229-第五棒-合入交接单.md",
+      "bytes": 9074,
+      "sha256": "630af6d6fb764a7a1f882134f1ef79a6b85336aaf12bdd4bc07727b127ce94f0",
+      "role": "P-203 第五棒合入交接单：G6 统一门槛、fill response 契约待决、E04/E05 应用接入归 P-401/主线（_基线-pins.json 未收录，现场只读哈希）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-203/20261229-第六棒-候选参考实现-回执.md",
+      "bytes": 20687,
+      "sha256": "479f6e345d06fae5a15ecde7c63df87a4553050d123162e2f2d7da4a1b1c1791",
+      "role": "P-203 第六棒候选实现回执：169/169 真测试、未合入项、P-204 宽门槛差异、learning-evidence.json 未登记（_基线-pins.json 未收录，现场只读哈希）"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/状态/P-203.json",
+      "bytes": 7531,
+      "sha256": "d410015f651c3602efd1741f3e6a4a6d236404dff4be3e542a2553f4e92efd50",
+      "role": "状态/P-203.json：项目归档待命、候选未合入 active、E04/E05 进行中但应用层未接入（_基线-pins.json 未收录，现场只读哈希）"
+    }
+  ],
+  "summary": {
+    "eventFieldsCount": 26,
+    "rejectCodesCount": 21,
+    "anchorableLayers": [
+      "question",
+      "model"
+    ],
+    "anchorableLayersMeaning": "可由 refs.questionId 直接锚定：question 层（单元 id=题号，164）与 model 层（links.modelCardIds→MD-*，164 链）",
+    "v1ContentAttributionJoinLayers": [
+      "type",
+      "composite"
+    ],
+    "v1ContentAttributionJoinMeaning": "v1 题级内容归因可只读 join（type 164 题、composite 99 题/99 链），但不是 P-203 事件字段、不是 P-401 正式关系，不得写入 refs.typeId/secId/unitId",
+    "unanchorableLayers": [
+      "knowledge"
+    ],
+    "unanchorableLayersMeaning": "knowledge 层 825 个 P206-EXAM-* 单元无题号外键（directQuestionKnowledgeLinks=0），待 P-401/P-206 正式关系",
+    "recallUnitsTotal": 1234,
+    "recallUnitsByLayer": {
+      "type": 30,
+      "knowledge": 825,
+      "composite": 51,
+      "question": 164,
+      "model": 164
+    },
+    "promptKindsByLayer": {
+      "type": [
+        "check",
+        "exclude",
+        "judge",
+        "recognize"
+      ],
+      "knowledge": [
+        "exclude",
+        "judge",
+        "pitfall-check",
+        "recognize"
+      ],
+      "composite": [
+        "check",
+        "exclude",
+        "judge",
+        "recognize"
+      ],
+      "question": [
+        "check",
+        "exclude",
+        "judge",
+        "recognize"
+      ],
+      "model": [
+        "check",
+        "exclude",
+        "judge",
+        "recognize"
+      ]
+    },
+    "questionsTotal": 164,
+    "objectiveAutoQuestions": 113,
+    "subjectiveQuestions": 51,
+    "modelCardLinks": 164,
+    "modelUnitMissing": 0,
+    "typeAttributionQuestions": 164,
+    "compositeAttributionQuestions": 99,
+    "compositeAttributionLinks": 99,
+    "knowledgeQuestionLinks": 0,
+    "questionLearningCards": 164,
+    "qlcModelCardMismatch": 0,
+    "gate": "G6: kind==='quiz_attempt' && refs.questionId && refs.evidenceMode==='auto' && value.self===false",
+    "selfPolicy": "自评不计掌握；self_report 不产生客观证据、不增客观计数、不触发 R2",
+    "fixturesCount": 4,
+    "fixtureOnly": true,
+    "sourcesCount": 7,
+    "sourcesPinnedMatch": 4,
+    "sourcesUnpinnedComputed": 3
+  },
+  "entries": [
+    {
+      "id": "eventShape",
+      "kind": "quiz_attempt",
+      "from": "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs",
+      "sourceSymbols": {
+        "gate": "isObjectiveAttempt (objective-attempt.mjs L104-L106)",
+        "validate": "validateQuizAttemptEvent (L247-L270)",
+        "derive": "deriveEvidenceEvent (L281-L354)",
+        "append": "appendQuizAttempt (L363-L403)",
+        "reasonTable": "REASON (L9-L31)",
+        "copy": "ERROR_COPY / SELF_RESULT_COPY (L34-L66)"
+      },
+      "fields": [
+        {
+          "path": "id",
+          "type": "string",
+          "required": true,
+          "note": "事件编号；deriveEvidenceEvent 从 eventId|id 读取，缺失报 MISSING_EVENT_ID。正式写库前由事件存储/调用方提供，候选实现不伪造。",
+          "sourceSymbol": "deriveEvidenceEvent → event.id"
+        },
+        {
+          "path": "ts",
+          "type": "string(ISO 8601 含时区)",
+          "required": true,
+          "note": "作答时间；必须是字符串、含 T 且 Date.parse 可解析，否则 MISSING_TS/INVALID_TS。",
+          "sourceSymbol": "deriveEvidenceEvent（ts 校验）"
+        },
+        {
+          "path": "kind",
+          "type": "'quiz_attempt' 字面量",
+          "required": true,
+          "note": "事件 kind 只能是 quiz_attempt；objective_attempt 是派生类 derivedClass，不是事件 kind（P-200 适配器 E_KIND 同口径）。",
+          "sourceSymbol": "validateQuizAttemptEvent（INVALID_EVENT_KIND）"
+        },
+        {
+          "path": "sessionId",
+          "type": "string",
+          "required": true,
+          "note": "练习场次；缺失报 MISSING_SESSION_ID，候选不伪造。",
+          "sourceSymbol": "deriveEvidenceEvent → event.sessionId"
+        },
+        {
+          "path": "refs",
+          "type": "object",
+          "required": true,
+          "note": "事件引用块；必须为对象，至少含非空 questionId 与合法 evidenceMode。",
+          "sourceSymbol": "validateQuizAttemptEvent / deriveEvidenceEvent"
+        },
+        {
+          "path": "refs.questionId",
+          "type": "string(非空)",
+          "required": true,
+          "note": "题号；G6 门槛第一条件，缺失/空白报 MISSING_QUESTION_ID。P-209 侧题号形如 GK2026-SX-01（v1 164 题）。",
+          "sourceSymbol": "isObjectiveAttempt / validateQuizAttemptEvent / deriveEvidenceEvent"
+        },
+        {
+          "path": "refs.evidenceMode",
+          "type": "'auto'|'self'（derive 另接受 'none' 但不产事件）",
+          "required": true,
+          "note": "证据模式单一来源（resolveEvidenceMode 兼容顶层 evidenceMode）。G6 要求严格等于 auto；self 走自评桶；none 返回 outcome:none、event:null；非法值 INVALID_EVIDENCE_MODE。",
+          "sourceSymbol": "isObjectiveAttempt / resolveEvidenceMode / EVIDENCE_MODES"
+        },
+        {
+          "path": "refs.subject",
+          "type": "string",
+          "required": false,
+          "note": "学科码（P-200 适配示例用 SX 等）；derive 仅从 context/refs 原样拷贝；P-200 参考适配器要求由 P-401 questionRelations 注入，不伪造。",
+          "sourceSymbol": "deriveEvidenceEvent 字段拷贝白名单"
+        },
+        {
+          "path": "refs.source",
+          "type": "string",
+          "required": false,
+          "note": "来源标识；derive 原样拷贝，不做枚举校验。",
+          "sourceSymbol": "deriveEvidenceEvent 字段拷贝白名单"
+        },
+        {
+          "path": "refs.secId",
+          "type": "string",
+          "required": false,
+          "note": "P-401 节 id（如 SX-4-4）；不是 v1 题型卡 QT-* id；须由 P-401 正式题关系注入，当前 live 仅 3/163 active，缺失时 P-200 适配器报 E_SEC_ID。",
+          "sourceSymbol": "deriveEvidenceEvent 拷贝；P-200 适配器 context.questionRelations"
+        },
+        {
+          "path": "refs.typeId",
+          "type": "string",
+          "required": false,
+          "note": "P-401 节内题型编码（P-200 示例 SX-4-4-T1）；与 v1 题型卡 id QT-* 不同命名空间，禁止把 QT-* 直接写入本字段；须等 P-401 正式关系。",
+          "sourceSymbol": "deriveEvidenceEvent 拷贝；P209接口适配说明.md §2.1"
+        },
+        {
+          "path": "refs.level",
+          "type": "string",
+          "required": false,
+          "note": "难度/层级（如 A）；题关系有则带，不伪造。",
+          "sourceSymbol": "deriveEvidenceEvent 拷贝；P209接口适配说明.md §2.1"
+        },
+        {
+          "path": "refs.unitId",
+          "type": "string",
+          "required": false,
+          "note": "P-401 单元 id（P-200 示例与 secId 同形 SX-4-4）；P-204 relearnTask 按它分组；须 P-401 注入，P-200 适配器缺则 E_UNIT_ID。",
+          "sourceSymbol": "deriveEvidenceEvent 拷贝；P209接口适配说明.md §2.1/§4"
+        },
+        {
+          "path": "refs.taskId",
+          "type": "string",
+          "required": false,
+          "note": "关联任务 id（如回炉任务）；derive 原样拷贝。",
+          "sourceSymbol": "deriveEvidenceEvent（ctx.taskId）"
+        },
+        {
+          "path": "refs.nodeIds",
+          "type": "string[]",
+          "required": false,
+          "note": "关联知识节点；derive 复制数组，缺省不带。",
+          "sourceSymbol": "deriveEvidenceEvent（Array.isArray(ctx.nodeIds)）"
+        },
+        {
+          "path": "refs.title",
+          "type": "string",
+          "required": false,
+          "note": "题目标题；derive 缺省回退为 questionId。",
+          "sourceSymbol": "deriveEvidenceEvent（refs.title = ctx.title ?? questionId）"
+        },
+        {
+          "path": "refs.errorTag",
+          "type": "string",
+          "required": false,
+          "note": "错因标签；derive 对客观事件初始化为空串，答错置「错因未标」；P-209 错因门诊正文在 v1 学习吸收层，不写入本字段。",
+          "sourceSymbol": "deriveEvidenceEvent（refs.errorTag）"
+        },
+        {
+          "path": "value",
+          "type": "object",
+          "required": true,
+          "note": "作答值块；auto 分支为客观判分结果，self 分支为严格 5 键自评形状。",
+          "sourceSymbol": "deriveEvidenceEvent / validateQuizAttemptEvent"
+        },
+        {
+          "path": "value.self",
+          "type": "boolean",
+          "required": true,
+          "note": "自评标记；G6 要求严格 ===false 才是客观证据；===true 归 self_report 且不计掌握；既非 true 也非 false 报 SELF_FLAG_MISSING。",
+          "sourceSymbol": "isObjectiveAttempt / isSelfAttempt / validateQuizAttemptEvent"
+        },
+        {
+          "path": "value.correct",
+          "type": "boolean|null",
+          "required": false,
+          "note": "auto 分支必填布尔（INVALID_CORRECT）；self 分支固定 null。",
+          "sourceSymbol": "validateQuizAttemptEvent / deriveEvidenceEvent"
+        },
+        {
+          "path": "value.result",
+          "type": "'correct'|'wrong'|'self'",
+          "required": false,
+          "note": "auto 分支必须与 correct 一致（true↔'correct'，false↔'wrong'），矛盾报 CORRECT_RESULT_MISMATCH；self 固定 'self'。",
+          "sourceSymbol": "validateQuizAttemptEvent / gradeObjectiveAttempt"
+        },
+        {
+          "path": "value.selfVerdict",
+          "type": "'pass'|'keep'",
+          "required": false,
+          "note": "仅 self 分支：自评档「已掌握/待巩固」；非法报 INVALID_SELF_VERDICT；self 事件只显示该档，不显示对错与答对率。",
+          "sourceSymbol": "SELF_VERDICTS / deriveEvidenceEvent / SELF_RESULT_COPY"
+        },
+        {
+          "path": "value.mode",
+          "type": "string",
+          "required": false,
+          "note": "练习模式；候选 derive 缺省 'follow'，P-200 参考适配器默认 'practice'（可用 context.mode 覆盖 relearn/review）；两默认值差异待契约统一。",
+          "sourceSymbol": "deriveEvidenceEvent（默认 follow）；P209接口适配说明.md §2.1（默认 practice）"
+        },
+        {
+          "path": "value.gradedBy",
+          "type": "'auto'（候选产出）",
+          "required": false,
+          "note": "候选 derive 对客观事件写 gradedBy:'auto'；P-200 适配说明 §5 标注为「建议可选、待登记」，learning-evidence.json 下一版未登记前不得作为正式派生依赖。",
+          "sourceSymbol": "deriveEvidenceEvent；P209接口适配说明.md §5"
+        },
+        {
+          "path": "value.answerRuleVersion",
+          "type": "string",
+          "required": false,
+          "note": "判分规则版本（choice 为 single-choice-v1，fill 为 fill-v2）；待 learning-evidence.json 登记。",
+          "sourceSymbol": "gradeObjectiveAttempt（ruleVersion）"
+        },
+        {
+          "path": "value.response",
+          "type": "string|string[]",
+          "required": false,
+          "note": "用户原答，保留不丢；单空字符串与单元素数组等价，多空为数组；多空 fill 数组判分口径契约待 P-401/主线确认（第五棒交接单 §1.C）；待登记字段。",
+          "sourceSymbol": "gradeObjectiveAttempt / 第五棒合入交接单 §1.C"
+        }
+      ],
+      "gate": {
+        "expression": "event.kind === 'quiz_attempt' && event.refs && event.refs.questionId && event.refs.evidenceMode === 'auto' && event.value && event.value.self === false",
+        "expressionCompact": "event.kind==='quiz_attempt' && refs.questionId && refs.evidenceMode==='auto' && value.self===false",
+        "meaning": "G6 统一读侧门槛（第五棒 2026-12-29 收口）：只有同时满足「作答事件 + 有题号 + 自动判分模式 + 非自评」才是客观证据；缺任一条件一律不得计入掌握。",
+        "sourceSymbol": "isObjectiveAttempt",
+        "note": "classifyQuizAttemptEvent 据此把事件分为 objective_attempt / self_report / none；self_report 即使带 correct/result 旧字段也按自评归一（DR-01）。"
+      },
+      "rejectReasons": [
+        {
+          "code": "MISSING_QUESTION_ID",
+          "meaning": "缺少题号：validate 要求 refs.questionId 非空；derive 还接受顶层 questionId 回退，空白字符串同样拒绝。【validate/derive】"
+        },
+        {
+          "code": "INVALID_EVIDENCE_MODE",
+          "meaning": "证据模式无法识别：refs.evidenceMode 不是 auto/self（validate）；derive 的 none 是合法「不产事件」分支而非错误；grade 对非法模式返回 invalid。【validate/derive/grade】"
+        },
+        {
+          "code": "INVALID_SELF_VERDICT",
+          "meaning": "自评档非法：self 事件的 selfVerdict 必须是 pass 或 keep。【derive】"
+        },
+        {
+          "code": "EVIDENCE_MODE_SELF_WITH_SELF_FALSE",
+          "meaning": "模式与自评标记矛盾：evidenceMode='self' 但 value.self===false，自评题不能按自动判分记录。【validate/derive】"
+        },
+        {
+          "code": "EVIDENCE_MODE_AUTO_WITH_SELF_TRUE",
+          "meaning": "模式与自评标记矛盾：evidenceMode='auto' 但 value.self===true，自动判分题不能写成自评记录。【validate/derive】"
+        },
+        {
+          "code": "SELF_SHAPE_VIOLATION",
+          "meaning": "自评记录形状违规：value 必须恰好是 {correct:null,result:'self',selfVerdict,mode,self:true} 五键，且枚举/类型正确。【validate】"
+        },
+        {
+          "code": "CORRECT_RESULT_MISMATCH",
+          "meaning": "判分结果前后不一致：value.correct 与 value.result（correct/wrong）必须对应。【validate】"
+        },
+        {
+          "code": "SELF_FLAG_MISSING",
+          "meaning": "缺少自评标记：value.self 既不是 true 也不是 false。【validate】"
+        },
+        {
+          "code": "INVALID_EVENT",
+          "meaning": "事件本身不是对象或为空。【validate】"
+        },
+        {
+          "code": "INVALID_EVENT_KIND",
+          "meaning": "不是作答类记录：event.kind 必须严格等于 'quiz_attempt'；objective_attempt 只是派生分类。【validate】"
+        },
+        {
+          "code": "INVALID_CORRECT",
+          "meaning": "客观事件的 value.correct 不是布尔值。【validate】"
+        },
+        {
+          "code": "MISSING_EVENT_ID",
+          "meaning": "derive 信封缺少事件 id（eventId 或 id 均为空）。【derive envelope】"
+        },
+        {
+          "code": "MISSING_TS",
+          "meaning": "derive 信封缺少作答时间 ts。【derive envelope】"
+        },
+        {
+          "code": "INVALID_TS",
+          "meaning": "ts 不是字符串、不含 T 或 Date.parse 无法解析（要求 ISO 8601）。【derive envelope】"
+        },
+        {
+          "code": "MISSING_SESSION_ID",
+          "meaning": "derive 信封缺少练习场次 sessionId。【derive envelope】"
+        },
+        {
+          "code": "INVALID_KIND",
+          "meaning": "判分题 kind 不是 choice/fill（或 answerRule.type 无法识别）。【grade/derive】"
+        },
+        {
+          "code": "INVALID_ANSWER_RULE",
+          "meaning": "缺少可用 answerRule，或判分过程出现非「不支持归一化步骤」类异常。【grade/derive】"
+        },
+        {
+          "code": "UNSUPPORTED_NORMALIZE_STEP",
+          "meaning": "answerRule.normalize 含当前实现不支持的归一化步骤。【grade】"
+        },
+        {
+          "code": "INVALID_STORE",
+          "meaning": "appendQuizAttempt 的 store 不是对象。【append】"
+        },
+        {
+          "code": "APPEND_FAILED",
+          "meaning": "事件写入失败（append 返回 false、storage 写入抛错或无写入器）；异常被捕获，事件不落盘、不改 pendingQuestionIds/dueQueue/计数。【append】"
+        },
+        {
+          "code": "INTERNAL_ERROR",
+          "meaning": "deriveEvidenceEvent 捕获到未知异常，返回结构化拒绝而不抛出。【derive】"
+        }
+      ],
+      "envelope": {
+        "id": {
+          "path": "id",
+          "required": true,
+          "note": "事件编号；derive 从 eventId|id 读取；正式存储或调用方提供，候选不伪造。"
+        },
+        "sessionId": {
+          "path": "sessionId",
+          "required": true,
+          "note": "练习场次；候选不伪造。"
+        },
+        "ts": {
+          "path": "ts",
+          "required": true,
+          "note": "ISO 8601 带时区字符串。"
+        },
+        "note": "候选实现产出的标准事件体为 {id, ts, kind:\"quiz_attempt\", refs, value, sessionId}（deriveEvidenceEvent L347）；envelope 完整性只在 derive 入口强制，validateQuizAttemptEvent 本身只校验 kind/questionId/evidenceMode/value（第六棒回执缺口 6）。"
+      },
+      "runtimeObserved": {
+        "builtBy": "build-channel.mjs 动态 import 候选实现实测（纯函数，无写入）",
+        "fixtures": {
+          "correct": {
+            "g6IsObjectiveAttempt": true,
+            "classifyDerivedClass": "objective_attempt",
+            "classifyIsSelfAttempt": false,
+            "validateValid": true,
+            "validateDerivedClass": "objective_attempt",
+            "validateReason": null
+          },
+          "wrong": {
+            "g6IsObjectiveAttempt": true,
+            "classifyDerivedClass": "objective_attempt",
+            "classifyIsSelfAttempt": false,
+            "validateValid": true,
+            "validateDerivedClass": "objective_attempt",
+            "validateReason": null
+          },
+          "self": {
+            "g6IsObjectiveAttempt": false,
+            "classifyDerivedClass": "self_report",
+            "classifyIsSelfAttempt": true,
+            "validateValid": true,
+            "validateDerivedClass": "self_report",
+            "validateReason": null
+          },
+          "autoSelfConflict": {
+            "g6IsObjectiveAttempt": false,
+            "classifyDerivedClass": "self_report",
+            "classifyIsSelfAttempt": true,
+            "validateValid": false,
+            "validateDerivedClass": "none",
+            "validateReason": "EVIDENCE_MODE_AUTO_WITH_SELF_TRUE"
+          }
+        }
+      }
+    },
+    {
+      "id": "selfEventPolicy",
+      "kind": "policy",
+      "rule": "自评（value.self===true，或 refs.evidenceMode===\"self\"）不计掌握：不产生客观证据、不增加 objectiveAttempts/objectiveCorrectQuestions，只进 self 桶（appendQuizAttempt 仅增 selfCount）；P-209 学习卡（retrievalPrompts/calibration/fadeProtocol/errorClinic）与信心校准在自评/主观场景只作学习校准，不得作为掌握证据送 P-203。",
+      "source": [
+        "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs#isObjectiveAttempt/isSelfAttempt/appendQuizAttempt",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#/design/masteryPolicy"
+      ],
+      "v1MasteryPolicy": {
+        "selfReportIsNotMastery": true,
+        "masteryEvidenceSources": [
+          "P-200/P-203 客观作答证据",
+          "教师/审定人签核（如接入）"
+        ],
+        "note": "本层只给学习支架与排期建议，不写掌握状态、不替代 P-200 学习运行。"
+      },
+      "uiCopy": {
+        "label": "自评不计掌握",
+        "showsSelfVerdict": true,
+        "showsCorrectWrong": false,
+        "showsObjectiveRatio": false,
+        "verdictText": {
+          "pass": "自评档：已掌握",
+          "keep": "自评档：待巩固"
+        },
+        "note": "E05-10 要求真实 UI 走查：自评结果区只显示自评档，不显示客观对错/答对率；该真实走查尚未做（第六棒回执缺口 2）。"
+      },
+      "p209LearningCardUse": "P-209 题目学习卡的 calibration.before/after 信心比较只用于发现过度自信/低信心；calibration.masteryNote 原文：「校准不是掌握；掌握只认 P-200/P-203 的客观证据。」",
+      "subjectiveQuestions": {
+        "total": 51,
+        "note": "v1 口径 51 道主观/自评题（scoringMode 非 objective-auto）不给 R2 回炉资格；P-401 live 关系中 GK2026-SX-13 被标 subjective-self-or-teacher，同样不能走客观证据。"
+      }
+    },
+    {
+      "id": "anchorRules",
+      "kind": "rule",
+      "byEventField": {
+        "refs.questionId": {
+          "directEventAnchor": true,
+          "meaning": "G6 通过的客观事件自带 refs.questionId；用它在 v1 数据互通索引中可直接、稳定地锚到 question 层与 model 层回忆单元（均为 v1 正式导出 ID，非候选关系）。",
+          "layers": {
+            "question": {
+              "unitId": "<refs.questionId>",
+              "idPattern": "GK2026-*",
+              "unitCount": 164,
+              "match": "judgmentRecallUnits 中 layer===\"question\" 的 id 与 questionId 逐题相等（构建实测 164/164）",
+              "learningCardPointer": "学习吸收层.json#/questionLearningCards[questionId]（retrievalPrompts/fadeProtocol/errorClinic/calibration/spacing/interleaving/fiveStepScaffold）",
+              "promptKinds": [
+                "check",
+                "exclude",
+                "judge",
+                "recognize"
+              ]
+            },
+            "model": {
+              "unitIds": "indexes.byQuestionId[questionId].links.modelCardIds → MD-*（学习卡 questionLearningCards[].modelCardIds 同值，构建实测不一致 0）",
+              "idPattern": "MD-*",
+              "linkCount": 164,
+              "questionsWithLink": 164,
+              "missingModelUnit": 0,
+              "promptKinds": [
+                "check",
+                "exclude",
+                "judge",
+                "recognize"
+              ]
+            }
+          },
+          "v1ContentAttributionJoinOnly": {
+            "caveat": "以下两层在 v1 索引里有题级内容归因字段，可在 P-209 读侧 join 到回忆单元；但它们不是 P-203 事件字段、不是 P-401 正式题关系，禁止回写进 refs.typeId/refs.secId/refs.unitId，也不得据此宣称事件自带题型/复合锚。",
+            "type": {
+              "via": "indexes.byQuestionId[q].source.typeCardId → QT-*；反向索引 indexes.byTypeCardId[QT-*] = questionId[]（构建实测 164 题均有值、反向数组与题级字段完全一致、QT 单元 30 个）",
+              "unitCount": 30,
+              "questionsAttributed": 164,
+              "promptKinds": [
+                "check",
+                "exclude",
+                "judge",
+                "recognize"
+              ],
+              "namespaceWarning": "QT-* 是 v1 题型判断卡 id（如 QT-SX-CHOICE）；P-203 refs.typeId 是 P-401 节内题型编码（P-200 适配示例 SX-4-4-T1），两者不同命名空间，禁止伪造映射。"
+            },
+            "composite": {
+              "via": "indexes.byQuestionId[q].source.compositeIds → CP-*；反向 indexes.byCompositeId[CP-*] = questionId[]（构建实测 99 题/99 条链、全部命中 CP 单元、反向一致；其余 65 题无复合归因）",
+              "unitCount": 51,
+              "questionsAttributed": 99,
+              "linkCount": 99,
+              "promptKinds": [
+                "check",
+                "exclude",
+                "judge",
+                "recognize"
+              ],
+              "namespaceWarning": "复合卡归因来自 v1 判断逻辑库构建期关联（source.compositeIds），非 P-401 正式关系；不得写入 refs 或作为回炉分组 unitId。"
+            }
+          },
+          "unanchorable": {
+            "knowledge": {
+              "unitIdPattern": "P206-EXAM-*（知识层回忆单元，带 knowledgeCardId=SX-GN-* 与 p206RecordId）",
+              "unitCount": 825,
+              "reason": "题→考点无题号外键：indexes.byQuestionId[q].links.p206KnowledgeCards 全部为空数组（构建实测总链数 0），索引 summary.directQuestionKnowledgeLinks=0、pendingP401=true；知识层只能经 knowledgeCardId/p206RecordId 与 P-206 对齐，不能由 refs.questionId 直接锚定。",
+              "futurePath": "须等 P-401 正式题关系（secId/unitId/typeId）或 P-206/后续契约登记题→考点关系后，方可经关系间接锚定；P-200 候选合并包 160 条关系仅 candidate-not-official，不能当外键。",
+              "promptKinds": [
+                "exclude",
+                "judge",
+                "pitfall-check",
+                "recognize"
+              ]
+            }
+          }
+        },
+        "refs.typeId": {
+          "directEventAnchor": false,
+          "note": "P-203 事件可携带的 refs.typeId 是 P-401 题关系字段（节内题型码，如 SX-4-4-T1），当前无正式来源（P-401 live 仅 3/163 active）。它不直接对应 v1 题型卡 id QT-*；禁止用 v1 source.typeCardId 反填或伪造映射。若未来 P-401 关系给出 typeId↔QT-* 对照表，再按正式契约增补。"
+        },
+        "refs.secId": {
+          "directEventAnchor": false,
+          "note": "P-401 节 id（如 SX-4-4）；v1 索引无 secId 外键，不能从 GK2026 题号前缀臆造节归属。P-200 参考适配器要求由 context.questionRelations 注入，缺失报 E_SEC_ID。"
+        },
+        "refs.unitId": {
+          "directEventAnchor": false,
+          "note": "P-401 单元 id，是 P-204 relearnTask 分组键；v1 无该外键。P-204 回炉桥按 questionIds 消费，单元分组以 P-401 正式关系为准。"
+        },
+        "refs.evidenceMode": {
+          "directEventAnchor": false,
+          "note": "模式判别字段而非内容锚点：auto 才进入客观证据；self 只进自评桶；none 不产事件。"
+        },
+        "value.self": {
+          "directEventAnchor": false,
+          "note": "布尔判别字段：false 且其余 G6 条件满足才是客观证据；true 触发自评隔离策略。"
+        }
+      },
+      "honestLimits": [
+        "refs.questionId 作为 P-203 事件字段，可直接锚定的只有 question 层（单元 id=题号，164/164）与 model 层（links.modelCardIds→MD-*，164 链/164 题，0 缺失）。",
+        "type（QT-*，164 题有 v1 内容侧归因）与 composite（CP-*，99 题/99 链）在 v1 索引内确有题级关联字段且反向索引一致，但它们是 v1 构建期内容归因，不是 P-203 事件 refs 字段、不是 P-401 正式题关系；只能在 P-209 读侧做内容 join，不得写入 refs.typeId/secId/unitId，也不得宣称事件直接携带这些层的锚。",
+        "knowledge 层（P206-EXAM-* 825 个）没有任何题号外键（directQuestionKnowledgeLinks=0），questionId 不能直接锚定考点/考法层；题→考点保持 pending-official，等待 P-401 关系或后续契约。",
+        "refs.typeId/refs.secId/refs.unitId/refs.level/subject 的正式来源是 P-401 questionRelations；live 仅 3/163 active（GK2026-SX-06/13/19），P-200 候选包 160 条一律 candidate-not-official，不得冒充正式关系或用于写 P-203/P-204。",
+        "P-203 E04/E05 仍是归档待命的候选实现（169/169 真测试），应用层未接入、learning-evidence.json 未登记；本通道只给只读形状/门槛/锚指针，不提供正式写入路径，所有作答样例均 fixtureOnly。",
+        "P-209 学习正文（提示句/渐隐/错因门诊/间隔建议）唯一源是 v1 学习吸收层.json；本通道只放 ID 与 JSON 路径指针，不复制正文、不直写 P-204 排期。",
+        "客观证据资格还受题型范围约束：v1 113 题 scoringMode=objective-auto 可走 auto 判分；51 道主观/自评题（含 P-401 标 subjective-self-or-teacher 的 GK2026-SX-13）只做校准，不产生客观证据与 R2 回炉资格。"
+      ]
+    },
+    {
+      "id": "evidenceToReviewLoop",
+      "kind": "loop",
+      "chain": [
+        {
+          "step": 1,
+          "actor": "P-203",
+          "action": "客观作答产生 quiz_attempt：G6 门槛通过（kind=quiz_attempt + refs.questionId + refs.evidenceMode=auto + value.self===false）后派生 objective_attempt；自评事件只进 self_report。",
+          "source": "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs#isObjectiveAttempt"
+        },
+        {
+          "step": 2,
+          "actor": "P-204",
+          "action": "客观错题进入 relearnTask（questionIds 保留题号，reasonCode=R2_RELEARN，按 P-401 unitId 分组；R2 只对客观错题，主观/自评不给资格）。P-204 relearn-path.mjs 候选未合入且现行门槛较宽，对齐见 proposals。",
+          "source": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs（只读，本通道不修改）"
+        },
+        {
+          "step": 3,
+          "actor": "P-209 v2 回炉接口桥",
+          "action": "按 questionIds/questionId 回查 v1 学习吸收层：question/model 层回忆单元、题目学习卡的 errorClinic 错因门诊、fadeProtocol 三阶段渐隐、spacing 间隔建议（1/3/7/14/30 天，仅建议，实际排期归 P-204 dueQueue）；正文不复制，指针指向 v1。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#/questionLearningCards"
+        },
+        {
+          "step": 4,
+          "actor": "P-203",
+          "action": "再次客观作答并通过 G6 门槛，形成新的客观证据；P-204 据证据判定状态变化（E06 做题后状态变化回归尚未启动）。",
+          "source": "状态/P-203.json（E06 待启动）"
+        }
+      ],
+      "note": "掌握只认客观证据（P-203/P-200 客观作答；教师签核如接入另计）；自评、信心校准、学习卡浏览、间隔建议均不计掌握。闭环中 P-209 只供给按题号的内容锚与学习支架，不拥有证据引擎、不写回炉/调度状态。",
+      "feedbackGate": "G6 门槛是闭环唯一的客观证据入口；任何 self=true 或 evidenceMode!=auto 的事件不得触发 R2 错题回炉与掌握状态变化。"
+    }
+  ],
+  "samples": {
+    "fixtureQuizAttemptAuto": {
+      "fixtureOnly": true,
+      "note": "合成样例：题号 GK2026-SX-01 来自 v1 真实索引（choice/objective-auto），但作答 id/sessionId/ts/response 均为 fixture，不代表任何真实作答或证据；不得写入正式事件存储。",
+      "correct": {
+        "fixtureOnly": true,
+        "event": {
+          "id": "fixture-evt-auto-correct-001",
+          "ts": "2027-01-01T09:30:00+08:00",
+          "kind": "quiz_attempt",
+          "sessionId": "fixture-session-20270101-01",
+          "refs": {
+            "questionId": "GK2026-SX-01",
+            "subject": "SX",
+            "evidenceMode": "auto",
+            "title": "统计·中位数（fixture 题面来自 v1 索引，作答为合成数据）"
+          },
+          "value": {
+            "mode": "practice",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "answerRuleVersion": "single-choice-v1",
+            "response": "B"
+          }
+        },
+        "expected": "G6 通过：isObjectiveAttempt=true，derivedClass=objective_attempt，validate valid=true；append 成功时增 objectiveAttempts，correct=true 再增 objectiveCorrectQuestions（本构建未调用 append）。",
+        "observed": {
+          "g6IsObjectiveAttempt": true,
+          "classifyDerivedClass": "objective_attempt",
+          "classifyIsSelfAttempt": false,
+          "validateValid": true,
+          "validateDerivedClass": "objective_attempt",
+          "validateReason": null
+        }
+      },
+      "wrong": {
+        "fixtureOnly": true,
+        "event": {
+          "id": "fixture-evt-auto-wrong-001",
+          "ts": "2027-01-01T09:31:00+08:00",
+          "kind": "quiz_attempt",
+          "sessionId": "fixture-session-20270101-01",
+          "refs": {
+            "questionId": "GK2026-SX-01",
+            "subject": "SX",
+            "evidenceMode": "auto",
+            "errorTag": "错因未标",
+            "title": "统计·中位数（fixture 题面来自 v1 索引，作答为合成数据）"
+          },
+          "value": {
+            "mode": "practice",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "answerRuleVersion": "single-choice-v1",
+            "response": "A"
+          }
+        },
+        "expected": "G6 通过：isObjectiveAttempt=true，derivedClass=objective_attempt，correct=false/result=wrong；错题可作为 P-204 R2 relearnTask.questionIds 的输入候选（仍须 P-204/P-401 正式接线）。",
+        "observed": {
+          "g6IsObjectiveAttempt": true,
+          "classifyDerivedClass": "objective_attempt",
+          "classifyIsSelfAttempt": false,
+          "validateValid": true,
+          "validateDerivedClass": "objective_attempt",
+          "validateReason": null
+        }
+      }
+    },
+    "fixtureQuizAttemptSelf": {
+      "fixtureOnly": true,
+      "note": "合成自评样例：value 为 self 严格五键；预期被客观证据门槛拒绝（G6=false），但作为合法 self_report 被 validate 接受，仅进 self 桶。",
+      "event": {
+        "id": "fixture-evt-self-001",
+        "ts": "2027-01-01T09:32:00+08:00",
+        "kind": "quiz_attempt",
+        "sessionId": "fixture-session-20270101-01",
+        "refs": {
+          "questionId": "GK2026-SX-01",
+          "subject": "SX",
+          "evidenceMode": "self",
+          "title": "统计·中位数（fixture 自评，非客观证据）"
+        },
+        "value": {
+          "correct": null,
+          "result": "self",
+          "selfVerdict": "pass",
+          "mode": "practice",
+          "self": true
+        }
+      },
+      "expected": "客观证据门槛拒绝：isObjectiveAttempt=false、classifyQuizAttemptEvent.derivedClass=self_report；validateQuizAttemptEvent valid=true/reason=null；append 仅增 selfCount，不增客观计数、不产生 R2。UI 文案为「自评不计掌握」。",
+      "observed": {
+        "g6IsObjectiveAttempt": false,
+        "classifyDerivedClass": "self_report",
+        "classifyIsSelfAttempt": true,
+        "validateValid": true,
+        "validateDerivedClass": "self_report",
+        "validateReason": null
+      }
+    },
+    "fixtureAutoWithSelfTrueRejected": {
+      "fixtureOnly": true,
+      "note": "合成反例：auto 模式却带 self=true，用于演示模式/标记矛盾拒绝码。",
+      "event": {
+        "id": "fixture-evt-auto-self-conflict-001",
+        "ts": "2027-01-01T09:33:00+08:00",
+        "kind": "quiz_attempt",
+        "sessionId": "fixture-session-20270101-01",
+        "refs": {
+          "questionId": "GK2026-SX-01",
+          "subject": "SX",
+          "evidenceMode": "auto"
+        },
+        "value": {
+          "self": true,
+          "correct": null,
+          "result": "self",
+          "selfVerdict": "pass",
+          "mode": "practice"
+        }
+      },
+      "expected": "validate 拒绝：valid=false、validateDerivedClass=none、reason=EVIDENCE_MODE_AUTO_WITH_SELF_TRUE，不写入；注意 classifyQuizAttemptEvent 因先判 isSelfAttempt 会把它标为 self_report（分类函数不做模式一致性校验），但该事件校验无效，不得进 self 桶计数。",
+      "observed": {
+        "g6IsObjectiveAttempt": false,
+        "classifyDerivedClass": "self_report",
+        "classifyIsSelfAttempt": true,
+        "validateValid": false,
+        "validateDerivedClass": "none",
+        "validateReason": "EVIDENCE_MODE_AUTO_WITH_SELF_TRUE"
+      }
+    }
+  },
+  "howToConsume": {
+    "lookupKeys": [
+      "event.kind（必须 quiz_attempt；objective_attempt 是派生类不是 kind）",
+      "event.refs.questionId（G6 与内容锚的唯一题号键）",
+      "event.refs.evidenceMode（auto/self；none 不产事件）",
+      "event.value.self（false 才可能是客观证据；true 走自评隔离）",
+      "event.id / event.sessionId / event.ts（信封必填，候选不伪造）",
+      "禁止把 refs.typeId 当作 QT-* 题型卡 id；refs.secId/unitId 须来自 P-401 正式关系"
+    ],
+    "pointerTo": [
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#/judgmentRecallUnits（1234 单元；id 前缀 QT-/P206-EXAM-/CP-/GK2026-/MD-）",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#/questionLearningCards（164 张学习卡：retrievalPrompts/fadeProtocol/errorClinic/calibration/spacing）",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/indexes/byQuestionId（题→modelCardIds/source.typeCardId/source.compositeIds/links.p206KnowledgeCards）",
+      "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/indexes/byTypeCardId 与 #/indexes/byCompositeId（题型/复合反向题号数组，v1 内容归因）",
+      "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs#isObjectiveAttempt（G6）/validateQuizAttemptEvent/deriveEvidenceEvent/appendQuizAttempt",
+      "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md §2.1 字段映射、§4 错误码（只读对齐，勿重写）"
+    ],
+    "examples": [
+      "只读门槛判定（不写 store）：import { isObjectiveAttempt, classifyQuizAttemptEvent } from 回执/P-203/candidates/objective-attempt.mjs；对事件调 isObjectiveAttempt(event)，false 即不得计掌握/不得进 R2。",
+      "按题号取内容锚：JSON.parse(v1 数据互通索引).indexes.byQuestionId[\"GK2026-SX-01\"].links.modelCardIds → MD-*；question 层单元 id 即题号；type/composite 仅作 v1 读侧归因；knowledge 层留空。",
+      "复现本通道：node 学业工作台/盘点/项目体系/回执/P-209/互通/v2/channels/p203-evidence/build-channel.mjs（现场重算哈希并实测 fixtures，重写 channel.json/README.md）。"
+    ]
+  },
+  "boundary": {
+    "reads": [
+      "P-209 v1 数据互通索引.json、学习吸收层.json（只读，正文不复制）",
+      "P-203 candidates/objective-attempt.mjs（动态 import 纯函数实测；不执行 append 写入）",
+      "P-203 第五/六棒交接与回执、状态/P-203.json（只读）",
+      "P-200 p209-interface-adapter/P209接口适配说明.md（只读对齐）",
+      "channels/_基线-pins.json（只读基线）；v2/口径-互通扩展-v2.md 仅作 v2 自身口径文本参考（主窗持续增改，按要求不入 sources[] 哈希，路径另见于 proposals.evidence）"
+    ],
+    "doesNotDo": [
+      "不写 P-203/P-204/P-200/P-401/P-206 任何目录、状态、契约、应用与 content；不 git",
+      "不重写 P-200 接口适配器，不重建 P-203 证据引擎或 P-204 回炉/调度引擎",
+      "不伪造 secId/typeId/unitId/level 与题→考点、题→题型的正式关系；不把 QT-* 映射进 refs.typeId",
+      "不复制 v1 学习正文；不把 fixture 样例当作真实作答或证据；不发布正式写入路径（P-203 候选未合入）",
+      "不改动 _基线-pins.json；发现源漂移只在 gaps 记 SOURCE_DRIFT（本次构建未发现）"
+    ]
+  },
+  "gaps": [
+    {
+      "id": "G-P203-EV-01",
+      "title": "P-203 E04/E05 候选未合入、无正式写库与契约登记",
+      "detail": "objective-attempt.mjs 为候选参考实现（169/169 真测试），P-203 状态为归档待命；应用层未接入，learning-evidence.json 未登记 refs.evidenceMode/value.gradedBy/answerRuleVersion/response。本通道仅只读消费形状，不构成正式证据通道。",
+      "severity": "P1"
+    },
+    {
+      "id": "G-P203-EV-02",
+      "title": "P-204 现行门槛比 G6 宽，闭环第 2 步存在口径漂移",
+      "detail": "第六棒回执缺口 3 与 P-203 状态 notes 记载：回执/P-204/relearn-path.mjs 仍接受 kind===\"objective_attempt\"、value.evidenceMode 与缺 evidenceMode 的布尔放行；G6 严格门槛为 refs.evidenceMode===\"auto\" && value.self===false。P-203 未改 P-204，需 P-204/P-401 对齐，否则自评/旧形状可能误入 R2。",
+      "severity": "P1"
+    },
+    {
+      "id": "G-P203-EV-03",
+      "title": "knowledge 考点层无题号外键（825 单元不可由 questionId 直锚）",
+      "detail": "164 题 links.p206KnowledgeCards 全空，directQuestionKnowledgeLinks=0；题→考点 pending-official，须等 P-401 正式关系或 P-206 后续契约。本通道不伪造 secId/typeId/unitId 与考点映射。",
+      "severity": "P1"
+    },
+    {
+      "id": "G-P203-EV-04",
+      "title": "type/composite 仅 v1 内容侧归因，不能当 P-203 refs 或 P-401 关系",
+      "detail": "source.typeCardId 覆盖 164 题、source.compositeIds 覆盖 99 题/99 链，反向索引自洽；但它们来自 v1 判断逻辑库构建期归因，与 P-401 节内题型码（SX-4-4-T1）不同命名空间，也不是事件字段，禁止写入 refs.typeId/secId/unitId。",
+      "severity": "P2"
+    },
+    {
+      "id": "G-P203-EV-05",
+      "title": "P-401 live 题关系仅 3/163 active，候选 160 条不可当正式",
+      "detail": "live 仅 GK2026-SX-06→SX-4-2/SX-4-2-T2、GK2026-SX-13→SX-5-4/SX-5-4-T2、GK2026-SX-19→SX-3-2/SX-3-2-T1；其中 SX-13 为主观自评。P-200 候选合并包 160 条标 candidate-not-official；refs.secId/unitId/typeId 与 P-204 分组在正式关系就位前不可接线。",
+      "severity": "P1"
+    },
+    {
+      "id": "G-P203-EV-06",
+      "title": "P-209 113 道客观题的判分规则不在 P-203 题库，跨库判分未接线",
+      "detail": "P-203 仅 25 道 SX-4-4 候选（choice 17/fill 8）未合入 active，active 自动可判题=0；P-209 题库（gk2026-hb-*.json）的 answerRule 与 P-203 判分引擎之间无正式适配/合入，P-200 适配器为参考实现且依赖 P-401 关系注入。",
+      "severity": "P1"
+    },
+    {
+      "id": "G-P203-EV-07",
+      "title": "fill value.response 多空数组契约未定",
+      "detail": "第五棒交接单 §1.C：response 须明确接受 string|string[]（单空等价、多空数组），多空 fill 判分口径与验收向量未覆盖；正式登记前消费方需保留原答并按候选实现兼容。",
+      "severity": "P2"
+    },
+    {
+      "id": "G-P203-EV-08",
+      "title": "自评真实 UI 走查与 P-204 联动未做（E05-6/E05-10）",
+      "detail": "候选仅纯函数+mock/内存 store；真实写入失败注入、自评结果面板「自评不计掌握」DOM 走查、真实 localStorage 与 P-204 联动均未完成。本通道全部样例 fixtureOnly，不代表真实链路验证。",
+      "severity": "P2"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "P-P203-EV-01",
+      "to": "P-203",
+      "title": "在证据读侧提供按 questionId 的只读 companion 锚点（或登记 refs.p209LearningUnit）",
+      "ask": "在 learning-evidence.json 下一版或 evidence 读侧 companion 中，允许（可选）携带 P-209 学习单元指针：questionId→question/model 回忆单元 id 与 v1 JSON 路径；若登记事件字段，建议命名 refs.p209LearningUnit（仅存 id/指针，不复制学习正文），未登记前由 P-209 侧只读桥按 questionId 关联，P-203 引擎不依赖 P-209 内容。",
+      "why": "G6 客观证据落地后，P-204 回炉与 P-209 错因门诊/渐隐阶段需要按题号取回学习支架；当前事件体没有学习单元字段，消费方只能各自 join v1，易产生第二份映射。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#/questionLearningCards（164）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/indexes/byQuestionId",
+        "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs#deriveEvidenceEvent"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P203-EV-02",
+      "to": "P-203",
+      "title": "正式登记 evidenceMode/gradedBy/answerRuleVersion/response 字段并明确 response 形状",
+      "ask": "在 learning-evidence.json 下一版登记 refs.evidenceMode（auto/self/none 语义）、value.gradedBy、value.answerRuleVersion、value.response（string|string[]，单空等价、多空为数组），并把 G6 门槛原文写入契约，替代接口示例旧表述。",
+      "why": "候选实现与 P-200 适配包均把这些字段标为 pendingRegistrationUsed；不登记则正式写库与 P-204 宽门槛对齐都缺少唯一契约源。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-203/20261229-第五棒-合入交接单.md §1.C/§1.D",
+        "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md §5",
+        "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs L334-L342"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P204-EV-03",
+      "to": "P-204",
+      "title": "回炉输入门槛对齐 G6：仅接受客观证据，拒绝旧 kind/value.evidenceMode 宽口径",
+      "ask": "relearn-path.mjs 合入主线前将 R2 输入统一为 refs.evidenceMode===\"auto\" && value.self===false（并要求 refs.questionId 非空、correct/result 一致）；对 self_report、none、缺 evidenceMode、kind===\"objective_attempt\" 旧形状显式拒绝或归一，且 R2 仅对 objective-auto 客观错题开放（113 题口径），51 道主观/自评题不给 R2。",
+      "why": "第六棒回执已记录 P-204 现行宽门槛可能把自评或旧形状误纳入错题回炉，违反「自评不计掌握」红线；P-209 回炉接口桥只按 P-204 正式形状投影，不代改 P-204。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-203/20261229-第六棒-候选参考实现-回执.md 未过项/缺口 3",
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs（只读）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/summary.objectiveQuestions=113/subjectiveQuestions=51"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P401-EV-04",
+      "to": "P-401",
+      "title": "正式题关系就位时区分 P-401 节内题型码与 v1 QT-* 题型卡，并补齐题→考点关系",
+      "ask": "P-401 题关系（secId/typeId/unitId/level，含 evidenceMode 与客观判分可用性）正式化时，给出 typeId（如 SX-4-4-T1）↔ v1 QT-* 题型卡 id、unitId↔CP-* 复合卡、questionId↔P206-EXAM-* 考点记录的正式对照表；在此之前 P-209 的 source.typeCardId/compositeIds 仅标 v1 内容归因，不得写入 refs 或作为分组键。",
+      "why": "live 仅 3/163 active、160 条候选 candidate-not-official；knowledge 层 825 单元无题号外键。没有正式关系，refs.typeId/secId/unitId 与 P-204 按单元分组、P-209 考点锚定都无法接线，且存在把两套题型命名空间混同的风险。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v2/口径-互通扩展-v2.md §2.3",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/summary.directQuestionKnowledgeLinks=0/pendingP401=true",
+        "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md §2.1/§4"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P200-EV-05",
+      "to": "P-200",
+      "title": "参考适配器注入题关系时隔离 v1 内容归因字段，避免 QT-* 误入 refs.typeId",
+      "ask": "P-200 p209-interface-adapter 后续复核中，在 context.questionRelations 校验里显式区分「P-401 正式关系」与「v1 索引 source.typeCardId/compositeIds 内容归因」：后者只能进 localOnly/内容锚 companion，不得映射到 refs.typeId/secId/unitId；并在自检中保留一条反例（QT-SX-CHOICE 不得作为 typeId 接受）。",
+      "why": "P-200 适配器是当前最接近接线的参考实现且自检 29/29；v1 题级归因字段齐全（164/99），最容易被误当成 P-401 关系注入，造成跨命名空间伪造映射。本通道不重写该适配器，只提此提案。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md §2.1（context.questionRelations 示例与 fixture-only 声明）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/indexes/byQuestionId"
+      ],
+      "priority": "P2"
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "schema": "p209/interop-proposals/v2",
+  "version": "2.0.0",
+  "packageId": "p209-interop-v2",
+  "generatedAt": "2027-01-01T09:00:00+08:00",
+  "status": "proposals-only",
+  "boundary": "只出提案，不代改任何其他项目文件；是否采纳由各项目 owner / 用户裁定",
+  "summary": {
+    "total": 21,
+    "byTarget": {
+      "P-204": [
+        "PR-P204-01",
+        "P-P204-01-CONTENT-BRIDGE",
+        "P-P204-02-SPACING-30D",
+        "P-P204-03-MERGE-DRIFT",
+        "P-P204-EV-03"
+      ],
+      "P-401": [
+        "PR-P401-01",
+        "P-P401-01-ID-MAPPING",
+        "P-P401-EV-04",
+        "P-D-01",
+        "P-D-02",
+        "P-D-03"
+      ],
+      "P-201": [
+        "PR-P201-01",
+        "P-P201-01-OPTIONAL-QUESTIONIDS"
+      ],
+      "P-203": [
+        "PR-P203-01",
+        "P-P203-EV-01",
+        "P-P203-EV-02",
+        "P-D-05"
+      ],
+      "P-206": [
+        "PR-P206-01",
+        "P-D-04"
+      ],
+      "P-200": [
+        "PR-P200-01",
+        "P-P200-EV-05"
+      ]
+    }
+  },
+  "proposals": [
+    {
+      "id": "PR-P204-01",
+      "fromChannel": "p200-p201",
+      "to": "P-204",
+      "title": "为 dueQueue 增加稳定只读回查出口，按 taskId/unitId 返回 pendingQuestionIds（候选合入时）",
+      "ask": "在 relearn-path 候选合入主线时，保留 deriveDueQueue() 的 dueQueue.pendingQuestionIds 与 items[].questionIds 只读形状，并提供按 todayPlan item.taskId（<unitId>-relearn）/unitId 回查的查询入口；在 P-201 契约升级前，作为 P-209 v2 回炉桥的题号来源，避免从 title 解析。",
+      "why": "todayPlan item 六字段不含 questionIds（G-P201-01），P-209 拿到 R2 计划项后无法定位错题；P-204 任务层本就携带 questionIds，只需只读暴露，不新增队列、不改变 due 口径。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs:157-173,198-256,372-386",
+        "学业工作台/盘点/项目体系/回执/P-204/错题回炉最小路径.md:92-115,129"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "PR-P401-01",
+      "fromChannel": "p200-p201",
+      "to": "P-401",
+      "title": "优先把 P-209 整卷客观题关系从候选转 active（先 v15/v16 错题，再全量 160）",
+      "ask": "按 P-200 覆盖单与 160 题工作表审定 subject/secId/typeId/unitId/level：可直接映射 5 题（HX-02/HX-05/SW-04/SW-07/WL-05）与 5 题部分可用决策单先行；语文/英语 89 题按整科建节草案（12 节/33 类型）走 schema 建设。候选合并包 160 条在 P-401 审定前保持 candidate-not-official，不得直接当 live。",
+      "why": "live 仅 3/163，v15 65/65、v16 10/10 客观草约被 E_QUESTION_RELATION 原子拒绝，P-203 证据与 P-204 按单元回炉两条链同时被卡（G-P401-01）。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-200/p209-p401-relation-coverage/20261230-P200-P209-P401题关系覆盖单.json",
+        "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json",
+        "学业工作台/盘点/项目体系/回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json#p209.p401SchemaGap,p401FollowUps"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "PR-P201-01",
+      "fromChannel": "p200-p201",
+      "to": "P-201",
+      "title": "todayPlan 契约评估在 R2 项增加可选 questionIds/relearnTaskId，并推进 v0.4 应用接线",
+      "ask": "① 评估 v0.5：R2/dueQueue 类 item 增加可选 questionIds（或仅 relearnTaskId 关联 P-204 队列），与 P-204 设计稿 §2.3 对齐；未升级前在契约中明确“item 不含题号，按 taskId 回查 P-204”。② 推动 v0.4 空窗日与校验器在主线应用落地、五科补丁正式采用（当前 PENDING 0/2），让 P-209 有运行态同源计划可读。",
+      "why": "契约层缺口使任何消费方都无法只凭 todayPlan 定位回炉内容（G-P201-01/G-P201-02）；单一源原则要求 P-209 不另算今日任务，字段补齐比旁路复制队列更符合边界。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.3.md",
+        "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md",
+        "学业工作台/盘点/项目体系/回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json#entries[P-201]"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "PR-P203-01",
+      "fromChannel": "p200-p201",
+      "to": "P-203",
+      "title": "推进客观题证据信封合入 active 并登记 evidenceMode/gradedBy 等字段，开放 P-209 auto 草约消费",
+      "ask": "将 25 道候选客观题证据走合入流程（E04/E05），在 learning-evidence.json 下一版登记 refs.evidenceMode、value.gradedBy/answerRuleVersion/response；明确 P-209 草约经 P-200 参考适配器转换后的六键信封为合法输入，自评事件仍留本地。",
+      "why": "P-209 客观题（v15 65 条、v16 10 条等）目前无正式证据落点，掌握判定不能来自 P-209 自评或 P-200 参考实现（G-P203-01）。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs",
+        "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/selftest-report.json",
+        "学业工作台/盘点/项目体系/回执/P-200/p501-icd-alignment/20261230-P200-P501接口总表对齐.json#proposals[ICD-P1]"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "PR-P206-01",
+      "fromChannel": "p200-p201",
+      "to": "P-206",
+      "title": "复核 12 个题卡映射候选并补 P-209 真题题级考法挂接口径；修复自检源哈希漂移线索",
+      "ask": "对 P-210 六节 12 个 proposed 题卡候选逐条复核确认/驳回（禁止方法名子串自动填充）；明确 P-209 GK2026-* 真题题级考法关系是否走同一 mapping 与 P-401 题关系前置；排查 check-exam-structured live 59/60 的 44 文件哈希不一致并复跑。",
+      "why": "825 张考法卡仅知识级可消费，题级映射 0 confirmed；P-209 v2 学习吸收层的 byP206RecordId 只能到考点卡，题→考点正式关系仍待 P-401/P-206（G-P206-01）。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json#entries[P-206]",
+        "学业工作台/盘点/项目体系/回执/P-200/p501-icd-alignment/20261230-P200-P501接口总表对齐.json#icdNotes[ICD-04]",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "PR-P200-01",
+      "fromChannel": "p200-p201",
+      "to": "P-200",
+      "title": "owner 状态变更后刷新 P-209 接口协作索引与查询台快照；P-209 v2 消费结果仅做只读兼容复核",
+      "ask": "在 P-201/P-204/P-206/P-208 契约或 P-401 关系状态变化后重跑 p200-p209-interface-index build 与 topic-interop-console，使索引覆盖 P-209 v1.3 之后的接口事实；P-209 v2 通道消费发现的字段落差（如 questionIds）可回传 P-200 做一次只读兼容审查，但 P-200 不验收 P-209、不写 P-209 文件。",
+      "why": "现索引停在 2026-12-30 19:56、ICD 对齐基于 12:05 冻结表，查询台虽到 12-31 11:49 仍为快照；跨项目引用需要新鲜度与漂移留痕（G-SOURCE-DRIFT-01）。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json#generatedAt",
+        "学业工作台/盘点/项目体系/回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json#p209.lastReceipt",
+        "学业工作台/盘点/项目体系/回执/P-200/p501-icd-alignment/20261230-P200-P501接口总表对齐.json#boundaryWarnings"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "P-P204-01-CONTENT-BRIDGE",
+      "fromChannel": "p204-relearn",
+      "to": "P-204",
+      "title": "回炉任务按 questionIds 只读消费 P-209 v2 回炉接口桥取学习内容",
+      "ask": "建议 P-204 在执行 relearnTask（R2_RELEARN）时，以 questionIds 为键查询 P-209 v2 回炉接口桥（底层为 v1 学习吸收层 questionLearningCards：retrievalPrompts/errorClinic/fadeProtocol/spacing），由桥返回内容指针或正文快照；P-204 不复制正文、不新增内容字段到 dueQueue。请桥侧明确未命中题号（如 candidate-SX44-* 与 GK2026-* 未映射）时的降级（仅展示题面/通用提示）与缓存口径。",
+      "why": "relearnTask 仅有 questionIds（L168），无内容字段；P-209 已为 164 题备好错因门诊与提取/渐隐内容，按 ID 只读对接可避免第二份正文与重复劳动（v1 README §5）。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L157-173（relearnTask 12 字段无内容）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards（164 卡，errorClinic/retrievalPrompts/fadeProtocol）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/README.md#5"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P201-01-OPTIONAL-QUESTIONIDS",
+      "fromChannel": "p204-relearn",
+      "to": "P-201",
+      "title": "todayPlan item 可选透传 questionIds（或 questionRefs）与 p204ReasonCode",
+      "ask": "建议 P-201 在 todayPlan-contract 后续版本为 items[] 增加可选 questionIds（string[]）与 p204ReasonCode（如 R2_RELEARN/R1_DUE_REVIEW）字段：R2 回炉 item 由 P-204 toTodayPlanItems 透传题单，使今日任务面板/执行端无需反查 dueQueue 即可定位题单与 v2 内容桥；不影响既有 6 必填字段与同 taskId 去重。若暂不扩字段，建议在契约中明确「questionIds 经 taskId/unitId 回查 P-204」的官方回查路径。",
+      "why": "现映射输出仅 6 字段（relearn-path.mjs L383），questionIds 在映射中被丢弃；v0.3 items 字段表（L27-35）与 v0.4（L17 沿用）均无该字段，执行端定位回炉内容存在断链。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L372-386（toTodayPlanItems 输出 L383）",
+        "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.3.md#L25-35（items[] 字段表无 questionIds）",
+        "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md#L17（v0.4：items 定义同 v0.3）"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P204-02-SPACING-30D",
+      "fromChannel": "p204-relearn",
+      "to": "P-204",
+      "title": "裁决是否采纳 P-209 学习吸收建议的 30 天间隔档（[1,3,7,14,30]）",
+      "ask": "请 P-204/主线评估把候选间隔表由 [1,3,7,14]（L8）扩展为 [1,3,7,14,30] 或给出不采纳理由（如 STALE 观察窗口/容量约束）；若采纳，需同步 intervalScheduleFromPass（L261-269）、check-relearn-path 期望值（C3f/E5d）与《错题回炉最小路径.md》§4。P-209 仅提供建议与 resetOnWrong=true 语义，不代改排期。",
+      "why": "P-209 164 张学习卡 spacing 同构建议 1/3/7/14/30 天、答错回 1 天档（v1 README §5.3）；与 P-204 候选工程表相差最后一档，且现网 G-07 首档跳天尚未修复，合入时宜一并定口径。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#L8（INTERVALS=[1,3,7,14]）、L261-269",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[*].spacing（164/164）",
+        "学业工作台/盘点/项目体系/回执/P-204/规则缺口.md#G-07"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "P-P204-03-MERGE-DRIFT",
+      "fromChannel": "p204-relearn",
+      "to": "P-204",
+      "title": "候选合入主线后回写形状变更，便于 v2 通道重算哈希与字段表",
+      "ask": "P-204 归档待命期间本通道按候选 relearn-path.mjs 只读对齐；若后续重启合入（含 G-06 R2 真题单、G-07 间隔首档、M-01—M-05 补丁、ADV-01 严格执行），请在合入后通知 P-209 互通侧，以便重算 sources 哈希、更新字段行号与 check 数字；若合入改变 toTodayPlanItems 输出字段，需同步 P-201 契约。",
+      "why": "状态/P-204.json 记录候选未合入、现役为宽门槛旧口径；本通道 sources 哈希锁定当前候选版本，合入即可能 SOURCE_DRIFT。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/状态/P-204.json（status=待命；parentAcceptance.gaps）",
+        "学业工作台/盘点/项目体系/回执/P-204/check-relearn-path-result.json（89/89，候选口径）",
+        "学业工作台/盘点/项目体系/回执/P-204/候选补丁合入清单.md（M-01—M-05）"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P401-01-ID-MAPPING",
+      "fromChannel": "p204-relearn",
+      "to": "P-401",
+      "title": "推进正式 questionId↔unitId 关系及 P-203 候选题号→GK2026 题号映射",
+      "ask": "请 P-401 继续推进其余 161 题（164 题中 3 条已 live active）的正式题关系，并在 live 口径变化后同步刷新 P-209 v1 索引的 p401QuestionRelation（当前仍为 pending-official 旧口径）；提供 GK2026-* 题到 unitId/secId/typeId 的官方映射，明确 P-203 candidate-SX44-* 候选题号与正式题库题号的对应关系。覆盖不足前，P-204 回炉题单与 P-209 学习卡按 questionId 直查，无法可靠按 unitId 聚合；fixture 继续使用占位 unitId，不绑定未确认关系。",
+      "why": "P-401 live 仅 3 条 GK 题关系 active（SX-06→SX-4-2、SX-13→SX-5-4、SX-19→SX-3-2，question-map.json 与 admission-status.json 互证，2026-12-25）；v1 索引仍标 pending-official 属口径滞后，P-200 候选包 163 条中除这 3 条重叠外其余 160 条仍 candidate-not-official；P-204 实测题号为 candidate-SX44-* 体系，与 GK2026-* 无映射。",
+      "evidence": [
+        "学业工作台/content/learning/question-map.json#entries（GK2026-SX-06 entries[386]、SX-13、SX-19 status=active）",
+        "学业工作台/content/learning/admission-status.json#statuses.GK2026-SX-06（status=active，与 question-map 互证）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#indexes.byQuestionId.GK2026-SX-06.links.p401QuestionRelation（pending-official 旧口径）",
+        "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json（163 条；3 条与 live 重叠，160 条 candidate-not-official）",
+        "学业工作台/盘点/项目体系/回执/P-204/check-relearn-path-result.json#e2eP203v2.sampleIds"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P203-EV-01",
+      "fromChannel": "p203-evidence",
+      "to": "P-203",
+      "title": "在证据读侧提供按 questionId 的只读 companion 锚点（或登记 refs.p209LearningUnit）",
+      "ask": "在 learning-evidence.json 下一版或 evidence 读侧 companion 中，允许（可选）携带 P-209 学习单元指针：questionId→question/model 回忆单元 id 与 v1 JSON 路径；若登记事件字段，建议命名 refs.p209LearningUnit（仅存 id/指针，不复制学习正文），未登记前由 P-209 侧只读桥按 questionId 关联，P-203 引擎不依赖 P-209 内容。",
+      "why": "G6 客观证据落地后，P-204 回炉与 P-209 错因门诊/渐隐阶段需要按题号取回学习支架；当前事件体没有学习单元字段，消费方只能各自 join v1，易产生第二份映射。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#/questionLearningCards（164）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/indexes/byQuestionId",
+        "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs#deriveEvidenceEvent"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P203-EV-02",
+      "fromChannel": "p203-evidence",
+      "to": "P-203",
+      "title": "正式登记 evidenceMode/gradedBy/answerRuleVersion/response 字段并明确 response 形状",
+      "ask": "在 learning-evidence.json 下一版登记 refs.evidenceMode（auto/self/none 语义）、value.gradedBy、value.answerRuleVersion、value.response（string|string[]，单空等价、多空为数组），并把 G6 门槛原文写入契约，替代接口示例旧表述。",
+      "why": "候选实现与 P-200 适配包均把这些字段标为 pendingRegistrationUsed；不登记则正式写库与 P-204 宽门槛对齐都缺少唯一契约源。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-203/20261229-第五棒-合入交接单.md §1.C/§1.D",
+        "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md §5",
+        "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs L334-L342"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P204-EV-03",
+      "fromChannel": "p203-evidence",
+      "to": "P-204",
+      "title": "回炉输入门槛对齐 G6：仅接受客观证据，拒绝旧 kind/value.evidenceMode 宽口径",
+      "ask": "relearn-path.mjs 合入主线前将 R2 输入统一为 refs.evidenceMode===\"auto\" && value.self===false（并要求 refs.questionId 非空、correct/result 一致）；对 self_report、none、缺 evidenceMode、kind===\"objective_attempt\" 旧形状显式拒绝或归一，且 R2 仅对 objective-auto 客观错题开放（113 题口径），51 道主观/自评题不给 R2。",
+      "why": "第六棒回执已记录 P-204 现行宽门槛可能把自评或旧形状误纳入错题回炉，违反「自评不计掌握」红线；P-209 回炉接口桥只按 P-204 正式形状投影，不代改 P-204。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-203/20261229-第六棒-候选参考实现-回执.md 未过项/缺口 3",
+        "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs（只读）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/summary.objectiveQuestions=113/subjectiveQuestions=51"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P401-EV-04",
+      "fromChannel": "p203-evidence",
+      "to": "P-401",
+      "title": "正式题关系就位时区分 P-401 节内题型码与 v1 QT-* 题型卡，并补齐题→考点关系",
+      "ask": "P-401 题关系（secId/typeId/unitId/level，含 evidenceMode 与客观判分可用性）正式化时，给出 typeId（如 SX-4-4-T1）↔ v1 QT-* 题型卡 id、unitId↔CP-* 复合卡、questionId↔P206-EXAM-* 考点记录的正式对照表；在此之前 P-209 的 source.typeCardId/compositeIds 仅标 v1 内容归因，不得写入 refs 或作为分组键。",
+      "why": "live 仅 3/163 active、160 条候选 candidate-not-official；knowledge 层 825 单元无题号外键。没有正式关系，refs.typeId/secId/unitId 与 P-204 按单元分组、P-209 考点锚定都无法接线，且存在把两套题型命名空间混同的风险。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v2/口径-互通扩展-v2.md §2.3",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/summary.directQuestionKnowledgeLinks=0/pendingP401=true",
+        "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md §2.1/§4"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "P-P200-EV-05",
+      "fromChannel": "p203-evidence",
+      "to": "P-200",
+      "title": "参考适配器注入题关系时隔离 v1 内容归因字段，避免 QT-* 误入 refs.typeId",
+      "ask": "P-200 p209-interface-adapter 后续复核中，在 context.questionRelations 校验里显式区分「P-401 正式关系」与「v1 索引 source.typeCardId/compositeIds 内容归因」：后者只能进 localOnly/内容锚 companion，不得映射到 refs.typeId/secId/unitId；并在自检中保留一条反例（QT-SX-CHOICE 不得作为 typeId 接受）。",
+      "why": "P-200 适配器是当前最接近接线的参考实现且自检 29/29；v1 题级归因字段齐全（164/99），最容易被误当成 P-401 关系注入，造成跨命名空间伪造映射。本通道不重写该适配器，只提此提案。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md §2.1（context.questionRelations 示例与 fixture-only 声明）",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#/indexes/byQuestionId"
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "P-D-01",
+      "fromChannel": "p206-p401",
+      "to": "P-401",
+      "priority": "P0",
+      "title": "请裁定 P-200 隔离包 160 条候选-only 题关系（先补命名空间与题型定义再合入）",
+      "ask": "对 candidate-question-relations-163.json 中 160 条非 active 候选逐题裁定合入/驳回/重映射；合入前先处理：①YW/YY 89 题在 types.json 无节定义（YW-EX-*/YY-EX-*）；②61 个 *-EX-B* 考试板 secId 与教材节 secId 的映射；③HX-4-3-T4/T5 两个未定义 typeId。裁定结果由 P-401 写入正式 question-map/admission-status，P-209 不代改。",
+      "why": "现网 GK2026 仅 3 条 active，161 题 blocked-on-p401；候选包已覆盖 160 条候选-only（71 unmapped+89 absent），但全部为 candidate-not-official，且 150 个 secId、2 个 typeId 当前不可解析，直接合入会产生悬空外键。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json（163 条，sha256 a7fa2cf5…1a71b）",
+        "学业工作台/content/learning/question-map.json（entries 815/unmapped 76；GK active 3）",
+        "学业工作台/content/learning/types.json（sections 58；YW/YY 节数 0）",
+        "本通道 channel.json#p401Sources.candidate 与 gaps G-D-03/G-D-04"
+      ]
+    },
+    {
+      "id": "P-D-02",
+      "fromChannel": "p206-p401",
+      "to": "P-401",
+      "priority": "P1",
+      "title": "请与 P-206 共同定义「题→考点/recordId」正式外键契约（P-209 不制造）",
+      "ask": "若业务需要题直接连到 P-206 考法记录（P206-EXAM-*）或知识卡（<SUBJ>-GN-*），请由 P-401（题关系/知识图 owner）与 P-206（考法结构化 owner）约定外键字段、粒度（题—节—题型—考点）与准入状态；在正式外键落地前，P-209 继续保持 knowledge 层无题号键、v1 pending-official。",
+      "why": "当前题关系只到 secId/typeId/level，题→考点无直接外键；v1 164 题 p206KnowledgeCards 全空，无法从题号可靠直达 825 条考法记录。候选包的 unitId 只到节，不能替代考点外键。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#questions[].links.p401QuestionRelation（pending-official）",
+        "学业工作台/content/knowledge/exam-structured/schema.v0.2.json（P-206 记录 id/cardId 命名空间）",
+        "本通道 p206Boundary.noFakeQuestionKnowledgeLink=true 与 gap G-D-01"
+      ]
+    },
+    {
+      "id": "P-D-03",
+      "fromChannel": "p206-p401",
+      "to": "P-401",
+      "priority": "P1",
+      "title": "请核对 GK2026-WL-07 漏候选与 72 条 unmapped 别名命中",
+      "ask": "WL-07 在 question-map.unmapped（knowledge 未命中别名表）但不在 P-200 163 条候选包；请确认漏包或排除原因，并随 P-D-01 一并补别名/候选。另 72 条 GK unmapped 的 reason 均为「knowledge 未命中别名表」，建议在 types.json aliases/sectionAliases 侧批量补命中后重跑 build-relations。",
+      "why": "164 题中仅 WL-07 同时缺 live 关系与候选关系；72 条 unmapped 是当前最大的可修复队列（其中 71 条已有 P-200 候选 secId/typeId 可作裁定输入）。",
+      "evidence": [
+        "学业工作台/content/learning/question-map.json#unmapped（GK2026 72 条，reason 全为 knowledge 未命中别名表）",
+        "本通道 p401Sources.candidate.missingQuestionIds=[\"GK2026-WL-07\"] 与 gap G-D-05"
+      ]
+    },
+    {
+      "id": "P-D-04",
+      "fromChannel": "p206-p401",
+      "to": "P-206",
+      "priority": "P2",
+      "title": "请核 12 条 record.name 与 v1 考点卡名差异，并确认缺失字段口径",
+      "ask": "对 G-D-08 所列 12 条（WL 4、HX 1、SW 7）核对 P-206 record.name（多为短词切片）与源知识卡 disp_name/ v1 全名，明确 name 字段是否应回填完整卡名；13 条 steps=[]（stepsMissingReason）与 192 条 examples=[]（examplesMissingReason）请维持显式缺失、不要由消费端补写；825 条 reviewStatus=待核 请按 P-206 节奏审定。",
+      "why": "ID 链 825/825 一致、不影响 join，但名称差异会影响下游展示与语义检索；缺失原因字段已满足「不编造」，需 owner 确认后续补全责任。",
+      "evidence": [
+        "学业工作台/content/knowledge/exam-structured/{WL,HX,SW}.json",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#knowledgeCards",
+        "本通道 p206FieldStats.missingReasonCounts 与 gap G-D-08"
+      ]
+    },
+    {
+      "id": "P-D-05",
+      "fromChannel": "p206-p401",
+      "to": "P-203",
+      "priority": "P2",
+      "title": "关系就绪的 3 题中仅 SX-06 可走客观证据；SX-13/SX-19 按主观/自评处理",
+      "ask": "P-203 客观证据消费方不要把 evidence-ready 等同于可收 quiz_attempt(auto)：GK2026-SX-13（填空）与 GK2026-SX-19（解答题）scoringMode=subjective-self-or-teacher，应按自评/教师评阅口径处理、不计掌握；仅 GK2026-SX-06（objective-auto）在关系就绪前提下可进入客观证据/R2 回炉候选。",
+      "why": "P-401 active 只证明题—节—题型关系与准入状态，不证明客观可判；v1 164 题客观 113/主观 51，active 3 中 2 条为主观题。",
+      "evidence": [
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json#questions（scoringMode）",
+        "本通道 p401Readiness[].evidenceReadyForObjective（仅 SX-06=true）与 gap G-D-06"
+      ]
+    }
+  ]
+}

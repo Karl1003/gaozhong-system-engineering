@@ -1,0 +1,6574 @@
+{
+  "schema": "p209/relearn-bridge/v2",
+  "version": "2.0.0",
+  "packageId": "p209-interop-v2",
+  "generatedAt": "2027-01-01T09:00:00+08:00",
+  "status": "available-for-consumption",
+  "boundary": {
+    "contentSource": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+    "engineOwner": "P-204（排期、relearnTask、dueQueue 归 P-204 候选实现；P-203/P-204 候选已归档待命未合入）",
+    "note": "本文件只给按 questionIds 的指针解析与 P-204 任务形状；不排期、不写 dueQueue/回炉任务/状态，不改 P-204"
+  },
+  "contract": {
+    "consumer": [
+      "P-204 relearnTask 消费方",
+      "P-201 todayPlan R2/dueQueue 投影",
+      "P-200 学习运行"
+    ],
+    "lookupKey": "questionIds[] → byQuestionId[questionId]",
+    "expand": "node lookup-v2.mjs relearn <task.json> 或 node adapters/relearn-resolver.mjs <task.json> [--expand]",
+    "fixturePolicy": "samples 里凡标 fixtureOnly:true 的都是形状样例，不是 P-204 产出、不是排期、不是 P-401 正式关系"
+  },
+  "shapes": [
+    {
+      "id": "relearnTaskShape",
+      "kind": "shape",
+      "name": "P-204 relearnTask（错题回炉任务项）",
+      "from": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#relearnTask（export function，L157-173）",
+      "fields": [
+        {
+          "name": "taskId",
+          "type": "string",
+          "required": true,
+          "example": "单位-示例-relearn",
+          "note": "约定 `<unitId>-relearn`；toTodayPlanItems 按 taskId 去重（L376-377），P-201 完成事件按此匹配 done。",
+          "sourceLine": 160
+        },
+        {
+          "name": "unitId",
+          "type": "string",
+          "required": true,
+          "example": "单位-示例",
+          "note": "来自 deriveDueQueue 入参 unitId（L198）；P-209 侧无正式 questionId→unitId 关系，fixture 用占位。",
+          "sourceLine": 161
+        },
+        {
+          "name": "kind",
+          "type": "'relearn'（常量）",
+          "required": true,
+          "example": "relearn",
+          "note": "任务种类固定值；区别于 review / objective-check / new-unit。",
+          "sourceLine": 162
+        },
+        {
+          "name": "reasonCode",
+          "type": "'R2_RELEARN'（常量）",
+          "required": true,
+          "example": "R2_RELEARN",
+          "note": "P-204 内部原因码；映射进 P-201 todayPlan 时换算为 R2（见 r2ToTodayPlan）。",
+          "sourceLine": 163
+        },
+        {
+          "name": "reasonLabel",
+          "type": "string",
+          "required": true,
+          "example": "错题回炉",
+          "note": "中文原因标签，用户可见。",
+          "sourceLine": 164
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "example": "回炉：重做 2 道客观错题（自动判分）",
+          "note": "模板「回炉：重做 N 道客观错题（自动判分）」，N=pending.length。",
+          "sourceLine": 165
+        },
+        {
+          "name": "shortTitle",
+          "type": "string",
+          "required": true,
+          "example": "错题回炉",
+          "note": "短标题。",
+          "sourceLine": 166
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "required": true,
+          "example": 6,
+          "note": "公式 max(5, min(20, N×3))：N=1→5、N=2→6、N=25→20（check F4b 实测 25 题=20 分钟）。",
+          "sourceLine": 167
+        },
+        {
+          "name": "questionIds",
+          "type": "string[]",
+          "required": true,
+          "example": [
+            "GK2026-SX-06",
+            "GK2026-SX-01"
+          ],
+          "note": "pending.slice()：最近一次客观作答判定为 wrong 的题 qid 列表（题级状态机 questionStates L122-155）；无 pending 时 relearnTask 返回 null（L158），不产生空任务。",
+          "sourceLine": 168
+        },
+        {
+          "name": "source",
+          "type": "'relearn'（常量）",
+          "required": true,
+          "example": "relearn",
+          "note": "P-204 任务来源标记；经 toTodayPlanItems 映射后 todayPlan item.source 统一为 dueQueue（L382）。",
+          "sourceLine": 169
+        },
+        {
+          "name": "due",
+          "type": "string（YYYY-MM-DD）|\"\"",
+          "required": true,
+          "example": "",
+          "note": "入参 today 透传（L170）；回炉任务按天到期（pending 即当日），本函数不计算到期日；到期筛选在 deriveDueQueue L217。",
+          "sourceLine": 170
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "example": "",
+          "note": "slice.href 透传，缺省空串（L171）；供 P-205 数据互联深链。",
+          "sourceLine": 171
+        }
+      ],
+      "rules": {
+        "taskId": "<unitId>-relearn",
+        "minutesRule": "max(5,min(20,N×3))，N=pending.length",
+        "questionIdsRule": "仅含最近一次客观作答 verdict=wrong 的 qid；客观证据只认 isObjectiveAttempt（kind=quiz_attempt|objective_attempt、value/refs.evidenceMode=auto 或缺失兼容、self/result=self 排除、须有 questionId 与布尔判定，L68-79）；自评永不进回炉（L4 头注释、L71-75）；pending 为空返回 null（L158）。",
+        "statusNote": "relearnTask 本身不含 status/nextDue 字段：题级状态（未答/已过关/需回炉）由 questionStates 从 P-203 客观事件派生（L122-155，不落库），单元判定与 nextDue 由 deriveDueQueue 结合 StagePack 判定与 wb.ReviewEngine.buildQueue 派生（L198-257）。status/nextDue 由证据判定派生，外部（含 P-209）不写、不排期。"
+      }
+    },
+    {
+      "id": "dueQueueShape",
+      "kind": "shape",
+      "name": "P-204 deriveDueQueue 统一 dueQueue 读模型（schema shouzhong/due-queue/v1）",
+      "from": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#deriveDueQueue（export function，L198-257；返回对象 L243-256）",
+      "fields": [
+        {
+          "name": "schema",
+          "type": "string",
+          "required": true,
+          "example": "shouzhong/due-queue/v1",
+          "note": "读模型 schema 标识（L244）。",
+          "sourceLine": 244
+        },
+        {
+          "name": "today",
+          "type": "string（YYYY-MM-DD）",
+          "required": true,
+          "example": "",
+          "note": "调用方传入的 today，禁止内部取系统日期（L245）。",
+          "sourceLine": 245
+        },
+        {
+          "name": "unitId",
+          "type": "string",
+          "required": true,
+          "example": "单位-示例",
+          "note": "当前学习节/单元 id（L246）。",
+          "sourceLine": 246
+        },
+        {
+          "name": "items",
+          "type": "array<relearnTask|reviewTask>",
+          "required": true,
+          "example": [],
+          "note": "非空条目：有客观错题 push relearnTask（L215）；ReviewEngine 到期条目 push reviewTaskOf（L217-218）；空队列必为 [] 且带 reasonCode/reasonText，不伪造复习任务（L194-197 注释）。",
+          "sourceLine": 247
+        },
+        {
+          "name": "reasonCode",
+          "type": "enum DUE_REASON（8 码）",
+          "required": true,
+          "example": "DQ_HAS_RELEARN",
+          "note": "非空三码 DQ_HAS_RELEARN / DQ_HAS_DUE_REVIEW / DQ_HAS_RELEARN_AND_DUE_REVIEW；空五码 DQ_EMPTY_SELF_ONLY / DQ_EMPTY_NO_OBJECTIVE_EVIDENCE / DQ_EMPTY_WAITING_INTERVAL / DQ_EMPTY_INTERVAL_COMPLETE / DQ_EMPTY_NOT_PASSED_NO_PENDING（常量 L10-19，判定 L223-239）。",
+          "sourceLine": 248
+        },
+        {
+          "name": "reasonText",
+          "type": "string",
+          "required": true,
+          "example": "有客观错题待回炉，进 nextDay todayPlan（R2_RELEARN）",
+          "note": "中文解释，取自 DUE_REASON_TEXT（L21-30）；DQ_EMPTY_WAITING_INTERVAL 追加「（下一档：YYYY-MM-DD）」（L241）。",
+          "sourceLine": 249
+        },
+        {
+          "name": "nextDue",
+          "type": "string（YYYY-MM-DD）|\"\"",
+          "required": true,
+          "example": "",
+          "note": "reviewQueue 中本 unitId、kind=due、due>today 的最早未来到期日（L220-221）；无则空串。注意现网 ReviewEngine G-07 首档跳天问题（规则缺口.md G-07），候选口径见 spacing 条目。",
+          "sourceLine": 250
+        },
+        {
+          "name": "pendingQuestionIds",
+          "type": "string[]",
+          "required": true,
+          "example": [
+            "GK2026-SX-06",
+            "GK2026-SX-01"
+          ],
+          "note": "题级状态机 pending 快照（L214、L251），即 R2 回炉题单；与 items 中 relearnTask.questionIds 同源。",
+          "sourceLine": 251
+        },
+        {
+          "name": "reviewQueue",
+          "type": "array",
+          "required": true,
+          "example": [],
+          "note": "透传 wb.ReviewEngine.buildQueue 的 reviewQueue（L204-211、L252）；引擎不可用/抛错时降级为 []（L211）。P-209 只读，不写。",
+          "sourceLine": 252
+        },
+        {
+          "name": "stale",
+          "type": "boolean",
+          "required": true,
+          "example": false,
+          "note": "ReviewEngine stale 列表是否含本 unitId（L209、L253）；间隔走完 >14 天未复测为 STALE。",
+          "sourceLine": 253
+        },
+        {
+          "name": "judgementState",
+          "type": "string",
+          "required": true,
+          "example": "",
+          "note": "阶段包判定 state 快照：未学/在学/需回炉/已过关/STALE（L254；来自 judgement.state，L200 附近入参）。",
+          "sourceLine": 254
+        },
+        {
+          "name": "passedAt",
+          "type": "string（YYYY-MM-DD）|\"\"",
+          "required": true,
+          "example": "",
+          "note": "首次达标前缀日：stats.passedAt || judgement.passedAt（L200、L255）。注意规则缺口 G-09：错题排在达标前缀之后时 passedAt 被前缀锁定，不等于回炉通过确认日。",
+          "sourceLine": 255
+        }
+      ],
+      "enumCodes": [
+        {
+          "code": "DQ_HAS_RELEARN",
+          "nonEmpty": true,
+          "text": "有客观错题待回炉，进 nextDay todayPlan（R2_RELEARN）",
+          "sourceLine": 16
+        },
+        {
+          "code": "DQ_HAS_DUE_REVIEW",
+          "nonEmpty": true,
+          "text": "有已过关单元到期，进 todayPlan（R1_DUE_REVIEW）",
+          "sourceLine": 17
+        },
+        {
+          "code": "DQ_HAS_RELEARN_AND_DUE_REVIEW",
+          "nonEmpty": true,
+          "text": "同时有回炉与到期复习",
+          "sourceLine": 18
+        },
+        {
+          "code": "DQ_EMPTY_SELF_ONLY",
+          "nonEmpty": false,
+          "text": "只有自评，无客观作答（自评不计掌握），不产生到期或回炉任务",
+          "sourceLine": 11
+        },
+        {
+          "code": "DQ_EMPTY_NO_OBJECTIVE_EVIDENCE",
+          "nonEmpty": false,
+          "text": "无客观作答，也没有已过关单元，不产生到期任务",
+          "sourceLine": 12
+        },
+        {
+          "code": "DQ_EMPTY_WAITING_INTERVAL",
+          "nonEmpty": false,
+          "text": "已过关，下一档到期日未到",
+          "sourceLine": 13
+        },
+        {
+          "code": "DQ_EMPTY_INTERVAL_COMPLETE",
+          "nonEmpty": false,
+          "text": "1/3/7/14 间隔已走完，进入 STALE 观察，无到期任务",
+          "sourceLine": 14
+        },
+        {
+          "code": "DQ_EMPTY_NOT_PASSED_NO_PENDING",
+          "nonEmpty": false,
+          "text": "证据积累中且无错题待回炉",
+          "sourceLine": 15
+        }
+      ],
+      "rules": {
+        "readModelOnly": "dueQueue 是只读派生读模型，不新增存储、不新增第二个复习队列；每次从 P-203 客观事件 + ReviewEngine 队列重算（错题回炉最小路径.md §0/§7）。",
+        "emptyMustExplain": "items 为空时必须带 reasonCode + reasonText，不给假复习任务（L223-240）。",
+        "dueOnlyFromReviewEngine": "到期只认 ReviewEngine.buildQueue（L204-211）；回炉只看最近一次客观答错（L214-215），不伪造到期。"
+      }
+    },
+    {
+      "id": "relearnReviewShape",
+      "kind": "shape",
+      "name": "R1_DUE_REVIEW 到期复习任务（reviewTaskOf，模块内部函数未导出）",
+      "from": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#reviewTaskOf（function，L175-192；无 export；外部经 deriveDueQueue().items 或 proposeNextDayPlan().items 消费）",
+      "fields": [
+        {
+          "name": "taskId",
+          "type": "string",
+          "required": true,
+          "example": "单位-示例-review",
+          "note": "优先 slice.review.id，否则 `<unitId>-review`（L178）。",
+          "sourceLine": 178
+        },
+        {
+          "name": "unitId",
+          "type": "string",
+          "required": true,
+          "example": "单位-示例",
+          "note": "当前单元（L179）。",
+          "sourceLine": 179
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "required": true,
+          "example": "review",
+          "note": "取 slice.review.kind，缺省 review（L180）；与 relearn 区分。",
+          "sourceLine": 180
+        },
+        {
+          "name": "reasonCode",
+          "type": "'R1_DUE_REVIEW'（常量）",
+          "required": true,
+          "example": "R1_DUE_REVIEW",
+          "note": "P-204 内部码；映射 todayPlan 为 R1 + source=dueQueue（L378-383；v0.3 L51）。",
+          "sourceLine": 181
+        },
+        {
+          "name": "reasonLabel",
+          "type": "string",
+          "required": true,
+          "example": "到期复习",
+          "note": "中文标签（L182）。",
+          "sourceLine": 182
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "example": "到期复习：<slice.title>",
+          "note": "优先 slice.review.title，否则「到期复习：<slice.title>」（L183）。",
+          "sourceLine": 183
+        },
+        {
+          "name": "shortTitle",
+          "type": "string",
+          "required": true,
+          "example": "到期复习",
+          "note": "slice.review.shortTitle || slice.review.title || 到期复习（L184）。",
+          "sourceLine": 184
+        },
+        {
+          "name": "minutes",
+          "type": "number",
+          "required": true,
+          "example": 5,
+          "note": "slice.review.minutes 非 null 时用之，否则默认 5（L185）。",
+          "sourceLine": 185
+        },
+        {
+          "name": "source",
+          "type": "'reviewQueue'（常量）",
+          "required": true,
+          "example": "reviewQueue",
+          "note": "P-204 来源；映射 todayPlan 后为 dueQueue（L382）。",
+          "sourceLine": 186
+        },
+        {
+          "name": "due",
+          "type": "string（YYYY-MM-DD）",
+          "required": true,
+          "example": "2027-01-01",
+          "note": "到期条目 dueEntry.due 优先，否则 today，再否则空串（L187）；仅在 deriveDueQueue 筛选 due<=today 后入 items（L217）。",
+          "sourceLine": 187
+        },
+        {
+          "name": "intervalIndex",
+          "type": "number",
+          "required": true,
+          "example": 1,
+          "note": "来自到期队列条目 dueEntry.intervalIndex，缺省 0（L188）。",
+          "sourceLine": 188
+        },
+        {
+          "name": "stale",
+          "type": "boolean",
+          "required": true,
+          "example": false,
+          "note": "STALE 监控项为 true（L189）；proposeNextDayPlan 在 judgement.reasonCode=STALE 且 dq.items 为空时可构造 stale=true 的 R1（L313-315）。",
+          "sourceLine": 189
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "example": "",
+          "note": "slice.review.href || slice.href || \"\"（L190）。",
+          "sourceLine": 190
+        }
+      ],
+      "note": "如实记录：reviewTaskOf 未导出，无独立 JSON schema 文件，形状出处为源码 L175-192 与《错题回炉最小路径.md》§2.3（L70-87）。check 实测：2026-12-31 到期产出 SX-4-4-review:R1_DUE_REVIEW，reason=DQ_HAS_DUE_REVIEW（check-relearn-path-result.json keyObserved.dueQueueReasons.due、e2eP203.passed.dueOn20261231，用例 C4a/E5e）；STALE 场景 H4b 产出 R1 且 stale=true。",
+      "toTodayPlan": {
+        "reasonCode": "R1",
+        "source": "dueQueue",
+        "mappingSourceLine": "relearn-path.mjs L378-383；todayPlan-contract-v0.3.md L49-51"
+      }
+    },
+    {
+      "id": "r2ToTodayPlan",
+      "kind": "mapping",
+      "fromTask": "relearn",
+      "reasonCode": "R2_RELEARN",
+      "toTodayPlan": {
+        "reasonCode": "R2",
+        "source": "dueQueue",
+        "fields": [
+          "unitId",
+          "taskId",
+          "title",
+          "reasonCode",
+          "minutes",
+          "source"
+        ]
+      },
+      "carriesQuestionIds": false,
+      "from": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs#toTodayPlanItems（export function，L372-386；映射 L378-383，输出对象 L383）",
+      "fieldMap": [
+        {
+          "from": "unitId",
+          "to": "unitId",
+          "rule": "原样沿用（L383）；P-201 v0.3 items 表要求必填 string（v0.3 L29）。",
+          "sourceLine": 383
+        },
+        {
+          "from": "taskId",
+          "to": "taskId",
+          "rule": "原样沿用 `<unitId>-relearn`；同一 taskId 只出现一次，重复项跳过（L376-377）；P-201 契约「回炉任务沿用队列 id」（v0.3 L30）。",
+          "sourceLine": 383
+        },
+        {
+          "from": "title",
+          "to": "title",
+          "rule": "原样沿用用户可见文案（L383）。",
+          "sourceLine": 383
+        },
+        {
+          "from": "reasonCode",
+          "to": "reasonCode",
+          "rule": "R2_RELEARN → 'R2'（L379-381）。v0.2 起定稿：R2 名称为「证据缺口」，含当前节客观证据未过关/待回炉重做；v0.3 L8/L52 明确不再映射回 R1。",
+          "sourceLine": 380
+        },
+        {
+          "from": "minutes",
+          "to": "minutes",
+          "rule": "原样沿用（回炉 5—20 分钟）（L383）。",
+          "sourceLine": 383
+        },
+        {
+          "from": "source",
+          "to": "source",
+          "rule": "R1_DUE_REVIEW/R2_RELEARN 等到期类统一 'dueQueue'（L382）；P-201 v0.3 source 为可选枚举，dueQueue=P-204 回炉到期（v0.3 L34、L52）。",
+          "sourceLine": 382
+        }
+      ],
+      "droppedFields": [
+        "questionIds",
+        "due",
+        "href",
+        "kind",
+        "reasonLabel",
+        "shortTitle",
+        "intervalIndex",
+        "stale"
+      ],
+      "droppedFieldsNote": "输出 item 仅 6 字段（L383）：questionIds 不进入 todayPlan item（carriesQuestionIds=false），due/href/stale/intervalIndex 等亦被丢弃。执行端若要取题单或回炉内容，需按 taskId/unitId 回查 P-204 dueQueue 读模型，或经 P-209 v2 回炉接口桥按 questionIds 只读取回（见 proposals）。",
+      "contractContext": {
+        "v03": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.3.md#L25-54：items[] 字段表（unitId/taskId/title/reasonCode/minutes 必填，source/overflow 可选）与 R1-R4 映射定稿；R2 不享受单件 R1 的 overflow 例外（L52）。",
+        "v04": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md#L11-30：v0.4 仅新增空窗日 emptyState（items=[] 且 deferred=[] 时必填，reason 含 NO_NEXT_UNIT_SINGLE_SLICE）；其余 items/deferred/reasonCode 定义同 v0.3（L17）；P-204 noNextReason 直接映射 emptyState.reason（L27-30）。R2 映射本身在 v0.4 未改。",
+        "example": "P-201/todayPlan.example.json 为 v0 旧例（items 无 source 字段），仅示最小形状；当前以 v0.3/v0.4 为准。"
+      },
+      "fixtureExample": "samples.fixtureTodayPlanR2Item（fixtureOnly=true，非 P-201 产出）"
+    },
+    {
+      "id": "spacing",
+      "kind": "policy",
+      "p204Schedule": "排期归 P-204（工程口径由 P-204 决定）：候选模块 INTERVALS=[1,3,7,14]（relearn-path.mjs L8）；intervalScheduleFromPass 从 passedDay 次日起逐档 addDays 生成 {step,intervalDays,due}（L261-269，实测 2026-12-28→12-29/2027-01-01/01-08/01-22，check C3f）。现网 ReviewEngine 另有 G-07：回炉通过当日 mode=relearn 事件被当首档复测，首档由 +1 跳为 +3（规则缺口.md G-07；check C3d/C3g），修复未合入。P-209 不排期、不写 nextDue/dueQueue。",
+      "p209Suggestion": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "source": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[*].spacing（164/164 张同构；抽查 GK2026-SX-06）",
+        "note": "学习吸收建议（非工程排期）：任一档答错回 1 天档（v1 README 第 5 节第 3 条）；30 天档为 P-209 建议，P-204 候选工程间隔表目前仅到 14 天（L8），是否增设 30 天档由 P-204/主线裁决，P-209 不代改。"
+      },
+      "absorptionRules": [
+        "先回忆再揭示：retrievalPrompts 4 条提示（识别/判断/排除/检查句），先口头答再展开原文（v1 README §5.1）。",
+        "范例渐隐三阶段：完整范例→只看信号自补判断→只看题号空白复述（v1 README §5.2；学习卡 fadeProtocol）。",
+        "错因门诊：errorClinic[].symptom/correction/cue，每条错因配纠正检查句（v1 README §5.5）。",
+        "信心校准：calibration.beforeScale 0-3 答前、afterRule 答后比较；masteryNote 明示「校准不是掌握；掌握只认 P-200/P-203 的客观证据」，自评永不计掌握（v1 README §5.5）。",
+        "交错练习：interleavedSets 35 组，练识别该走哪条判断，不连续刷同族（v1 README §5.4）。"
+      ],
+      "contentPointer": {
+        "learningCardByQuestionId": "学习吸收层.json#questionLearningCards[?questionId==<GK2026-*>]（spacing/errorClinic/retrievalPrompts/fadeProtocol/calibration/interleaving/fiveStepScaffold）",
+        "indexByQuestionId": "数据互通索引.json#indexes.byQuestionId[<qid>]（题元数据、judgmentCardId/modelCardId/methodCardId 等指针；题→考点 P-206 无外键 p206KnowledgeCards=[]；题→单元 P-401 live 仅 3 条 active，v1 索引 p401QuestionRelation 仍为 pending-official 旧口径）",
+        "noCopy": "学习正文唯一源为 v1 学习吸收层.json；本通道只放 ID/指针/规则，不复制正文。"
+      }
+    }
+  ],
+  "samples": {
+    "fixtureRelearnTask": {
+      "fixtureOnly": true,
+      "note": "形状样例（非 P-204 产出、非排期）：questionIds 取 v1 数据互通索引真实题号 GK2026-SX-06/GK2026-SX-01（均为 objective-auto 单选题，索引可查）；unitId 仍用占位「单位-示例」，因为本 fixture 是跨题形状演示、不绑定具体题关系（SX-01 并无 live 单元关系）。事实口径（2027-01-01 主窗复核并经本通道直读 live 源核实）：GK2026-SX-06→SX-4-2/SX-4-2-T2 已是 P-401 live active（question-map.json entries[386] status=active、statusUpdatedAt=2026-12-25，admission-status.json statuses[\"GK2026-SX-06\"] 互证；GK2026 题关系 live active 共 3 条：SX-06/SX-13/SX-19）；v1 数据互通索引 links.p401QuestionRelation.status=pending-official 是 v1 未读 P-401 live 的旧口径，不代表当前状态。P-200 候选关系包 163 条中 3 条与 live active 重叠，其余 160 条仍为 candidate-not-official。minutes=6 仅为 N=2 套用 max(5,min(20,2N)) 的公式演示；due 留空，不代表任何到期日。",
+      "taskId": "单位-示例-relearn",
+      "unitId": "单位-示例",
+      "kind": "relearn",
+      "reasonCode": "R2_RELEARN",
+      "reasonLabel": "错题回炉",
+      "title": "回炉：重做 2 道客观错题（自动判分）",
+      "shortTitle": "错题回炉",
+      "minutes": 6,
+      "questionIds": [
+        "GK2026-SX-06",
+        "GK2026-SX-01"
+      ],
+      "source": "relearn",
+      "due": "",
+      "href": ""
+    },
+    "fixtureDueQueue": {
+      "fixtureOnly": true,
+      "note": "形状样例（非 P-204 产出、非排期）：schema 与 12 个返回字段按 deriveDueQueue 返回形（relearn-path.mjs L243-256）占位；reasonCode/reasonText 逐字取自 DUE_REASON.DQ_HAS_RELEARN 与 DUE_REASON_TEXT（L16、L27）；items[0] 为 fixtureRelearnTask 的副本。",
+      "schema": "shouzhong/due-queue/v1",
+      "today": "",
+      "unitId": "单位-示例",
+      "items": [
+        {
+          "fixtureOnly": true,
+          "note": "形状样例（非 P-204 产出、非排期）：questionIds 取 v1 数据互通索引真实题号 GK2026-SX-06/GK2026-SX-01（均为 objective-auto 单选题，索引可查）；unitId 仍用占位「单位-示例」，因为本 fixture 是跨题形状演示、不绑定具体题关系（SX-01 并无 live 单元关系）。事实口径（2027-01-01 主窗复核并经本通道直读 live 源核实）：GK2026-SX-06→SX-4-2/SX-4-2-T2 已是 P-401 live active（question-map.json entries[386] status=active、statusUpdatedAt=2026-12-25，admission-status.json statuses[\"GK2026-SX-06\"] 互证；GK2026 题关系 live active 共 3 条：SX-06/SX-13/SX-19）；v1 数据互通索引 links.p401QuestionRelation.status=pending-official 是 v1 未读 P-401 live 的旧口径，不代表当前状态。P-200 候选关系包 163 条中 3 条与 live active 重叠，其余 160 条仍为 candidate-not-official。minutes=6 仅为 N=2 套用 max(5,min(20,2N)) 的公式演示；due 留空，不代表任何到期日。",
+          "taskId": "单位-示例-relearn",
+          "unitId": "单位-示例",
+          "kind": "relearn",
+          "reasonCode": "R2_RELEARN",
+          "reasonLabel": "错题回炉",
+          "title": "回炉：重做 2 道客观错题（自动判分）",
+          "shortTitle": "错题回炉",
+          "minutes": 6,
+          "questionIds": [
+            "GK2026-SX-06",
+            "GK2026-SX-01"
+          ],
+          "source": "relearn",
+          "due": "",
+          "href": ""
+        }
+      ],
+      "reasonCode": "DQ_HAS_RELEARN",
+      "reasonText": "有客观错题待回炉，进 nextDay todayPlan（R2_RELEARN）",
+      "nextDue": "",
+      "pendingQuestionIds": [
+        "GK2026-SX-06",
+        "GK2026-SX-01"
+      ],
+      "reviewQueue": [],
+      "stale": false,
+      "judgementState": "",
+      "passedAt": ""
+    },
+    "fixtureTodayPlanR2Item": {
+      "fixtureOnly": true,
+      "note": "形状样例（非 P-201 产出）：由 fixtureRelearnTask 按 toTodayPlanItems（relearn-path.mjs L372-386）与 P-201 v0.3 映射（L49-54）换算；输出仅 6 字段，questionIds 不随 item 携带（carriesQuestionIds=false）。",
+      "unitId": "单位-示例",
+      "taskId": "单位-示例-relearn",
+      "title": "回炉：重做 2 道客观错题（自动判分）",
+      "reasonCode": "R2",
+      "minutes": 6,
+      "source": "dueQueue"
+    }
+  },
+  "p204Boundary": {
+    "engineOwner": "P-204",
+    "p209Role": "只提供学习吸收内容与按 questionId 的只读指针（v2 回炉接口桥），不排期、不写 dueQueue/回炉任务/状态",
+    "consumesFromP209": [
+      "questionIds→互通/v2 回炉接口桥（按题只读取回学习卡/错因门诊/提取提示等内容）",
+      "间隔建议 stepsDays（仅建议：[1,3,7,14,30]，resetOnWrong=true）"
+    ],
+    "doesNotDo": [
+      "不重建回炉/调度/ReviewEngine，不写排期算法或 nextDue",
+      "不写 dueQueue、relearnTask、题级状态、掌握状态或 P-203 事件",
+      "不改 P-204/P-201/P-200/v1/content/应用/状态 任何文件，不做 git 操作",
+      "不复制学习正文（唯一源 v1 学习吸收层.json），不把候选形状宣称为已合入生产形状",
+      "不伪造 questionId→unitId/secId/typeId 关系：仅采信 question-map.json/admission-status.json 的 P-401 live active（GK 题 3 条：SX-06/13/19）；其余题关系在 live 确认前不写成正式关系，P-200 候选包未重叠的 160 条仅 candidate-not-official；v1 索引 pending-official 为滞后旧口径，不据此否认 live"
+    ],
+    "readOnlyContext": [
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-204/todayPlan-回炉接口对接.md",
+        "reason": "P-204→P-201 候选对接稿（含 v0.2 口径注记；其 §2 旧示例 R2→R1 已被 v0.2/v0.3 更正为 R2→R2）；未列入 v2 基线 pins，仅只读知悉。"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-204/规则缺口.md",
+        "reason": "G-01—G-09 规则缺口（含 G-06 R2 落读课本、G-07 首档跳天、G-09 passedAt 前缀锁定）；未列入 v2 基线 pins，仅只读知悉。"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/状态/P-204.json",
+        "reason": "状态=待命（2026-12-30 父级验收归档）；候选未合入 P-401/主线、真实次日证据未取得；状态文件非 v2 基线源，仅只读知悉。"
+      },
+      {
+        "path": "学业工作台/盘点/项目体系/回执/P-204/check-p204-todayplan-v02-result.json",
+        "reason": "P-204 对齐 v0.2 的 11/11 校验结果（ADV-01 已由 P-201 v0.3 关闭）；未列入 v2 基线 pins，仅只读知悉。"
+      }
+    ]
+  },
+  "byQuestionId": {
+    "GK2026-SX-01": {
+      "questionId": "GK2026-SX-01",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-01"
+        ],
+        "model": [
+          "MD-SX-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-02": {
+      "questionId": "GK2026-SX-02",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-02"
+        ],
+        "model": [
+          "MD-SX-02"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-02]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-03": {
+      "questionId": "GK2026-SX-03",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-01"
+        ],
+        "question": [
+          "GK2026-SX-03"
+        ],
+        "model": [
+          "MD-SX-03"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-03]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-04": {
+      "questionId": "GK2026-SX-04",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-04"
+        ],
+        "model": [
+          "MD-SX-04"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-04]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-05": {
+      "questionId": "GK2026-SX-05",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-05"
+        ],
+        "model": [
+          "MD-SX-05"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-05]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-06": {
+      "questionId": "GK2026-SX-06",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-02"
+        ],
+        "question": [
+          "GK2026-SX-06"
+        ],
+        "model": [
+          "MD-SX-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-07": {
+      "questionId": "GK2026-SX-07",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-03"
+        ],
+        "question": [
+          "GK2026-SX-07"
+        ],
+        "model": [
+          "MD-SX-07"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-07]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-08": {
+      "questionId": "GK2026-SX-08",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-04"
+        ],
+        "question": [
+          "GK2026-SX-08"
+        ],
+        "model": [
+          "MD-SX-08"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-08]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-09": {
+      "questionId": "GK2026-SX-09",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-09"
+        ],
+        "model": [
+          "MD-SX-09"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-09]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-10": {
+      "questionId": "GK2026-SX-10",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-10"
+        ],
+        "model": [
+          "MD-SX-10"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-10]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-11": {
+      "questionId": "GK2026-SX-11",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-11"
+        ],
+        "model": [
+          "MD-SX-11"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-11]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-12": {
+      "questionId": "GK2026-SX-12",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-FILL"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-12"
+        ],
+        "model": [
+          "MD-SX-12"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-12]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-13": {
+      "questionId": "GK2026-SX-13",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-FILL"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-13"
+        ],
+        "model": [
+          "MD-SX-13"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-13]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-14": {
+      "questionId": "GK2026-SX-14",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-FILL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-05"
+        ],
+        "question": [
+          "GK2026-SX-14"
+        ],
+        "model": [
+          "MD-SX-14"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-14]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-15": {
+      "questionId": "GK2026-SX-15",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-06"
+        ],
+        "question": [
+          "GK2026-SX-15"
+        ],
+        "model": [
+          "MD-SX-15"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-15]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-16": {
+      "questionId": "GK2026-SX-16",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-07"
+        ],
+        "question": [
+          "GK2026-SX-16"
+        ],
+        "model": [
+          "MD-SX-16"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-16]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-17": {
+      "questionId": "GK2026-SX-17",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-08"
+        ],
+        "question": [
+          "GK2026-SX-17"
+        ],
+        "model": [
+          "MD-SX-17"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-17]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-18": {
+      "questionId": "GK2026-SX-18",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-09"
+        ],
+        "question": [
+          "GK2026-SX-18"
+        ],
+        "model": [
+          "MD-SX-18"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-18]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SX-19": {
+      "questionId": "GK2026-SX-19",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-10"
+        ],
+        "question": [
+          "GK2026-SX-19"
+        ],
+        "model": [
+          "MD-SX-19"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-19]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-01": {
+      "questionId": "GK2026-HX-01",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-01"
+        ],
+        "model": [
+          "MD-HX-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-02": {
+      "questionId": "GK2026-HX-02",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-02"
+        ],
+        "model": [
+          "MD-HX-02"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-02]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-03": {
+      "questionId": "GK2026-HX-03",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-03"
+        ],
+        "model": [
+          "MD-HX-03"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-03]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-04": {
+      "questionId": "GK2026-HX-04",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-04"
+        ],
+        "model": [
+          "MD-HX-04"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-04]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-05": {
+      "questionId": "GK2026-HX-05",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-01"
+        ],
+        "question": [
+          "GK2026-HX-05"
+        ],
+        "model": [
+          "MD-HX-05"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-05]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-06": {
+      "questionId": "GK2026-HX-06",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-02"
+        ],
+        "question": [
+          "GK2026-HX-06"
+        ],
+        "model": [
+          "MD-HX-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-07": {
+      "questionId": "GK2026-HX-07",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-07"
+        ],
+        "model": [
+          "MD-HX-07"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-07]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-08": {
+      "questionId": "GK2026-HX-08",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-08"
+        ],
+        "model": [
+          "MD-HX-08"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-08]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-09": {
+      "questionId": "GK2026-HX-09",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-09"
+        ],
+        "model": [
+          "MD-HX-09"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-09]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-10": {
+      "questionId": "GK2026-HX-10",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-10"
+        ],
+        "model": [
+          "MD-HX-10"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-10]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-11": {
+      "questionId": "GK2026-HX-11",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-11"
+        ],
+        "model": [
+          "MD-HX-11"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-11]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-12": {
+      "questionId": "GK2026-HX-12",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-12"
+        ],
+        "model": [
+          "MD-HX-12"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-12]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-13": {
+      "questionId": "GK2026-HX-13",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-13"
+        ],
+        "model": [
+          "MD-HX-13"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-13]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-14": {
+      "questionId": "GK2026-HX-14",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-03"
+        ],
+        "question": [
+          "GK2026-HX-14"
+        ],
+        "model": [
+          "MD-HX-14"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-14]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-15": {
+      "questionId": "GK2026-HX-15",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-04"
+        ],
+        "question": [
+          "GK2026-HX-15"
+        ],
+        "model": [
+          "MD-HX-15"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-15]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-16": {
+      "questionId": "GK2026-HX-16",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-INDUSTRY"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-05"
+        ],
+        "question": [
+          "GK2026-HX-16"
+        ],
+        "model": [
+          "MD-HX-16"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-16]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-17": {
+      "questionId": "GK2026-HX-17",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-ORGANIC"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-06"
+        ],
+        "question": [
+          "GK2026-HX-17"
+        ],
+        "model": [
+          "MD-HX-17"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-17]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-18": {
+      "questionId": "GK2026-HX-18",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-07"
+        ],
+        "question": [
+          "GK2026-HX-18"
+        ],
+        "model": [
+          "MD-HX-18"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-18]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-HX-19": {
+      "questionId": "GK2026-HX-19",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-HX-PRINCIPLE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-08"
+        ],
+        "question": [
+          "GK2026-HX-19"
+        ],
+        "model": [
+          "MD-HX-19"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-HX-19]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-01": {
+      "questionId": "GK2026-SW-01",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-01"
+        ],
+        "model": [
+          "MD-SW-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-02": {
+      "questionId": "GK2026-SW-02",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-02"
+        ],
+        "model": [
+          "MD-SW-02"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-02]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-03": {
+      "questionId": "GK2026-SW-03",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-03"
+        ],
+        "model": [
+          "MD-SW-03"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-03]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-04": {
+      "questionId": "GK2026-SW-04",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-01"
+        ],
+        "question": [
+          "GK2026-SW-04"
+        ],
+        "model": [
+          "MD-SW-04"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-04]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-05": {
+      "questionId": "GK2026-SW-05",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-05"
+        ],
+        "model": [
+          "MD-SW-05"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-05]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-06": {
+      "questionId": "GK2026-SW-06",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-02"
+        ],
+        "question": [
+          "GK2026-SW-06"
+        ],
+        "model": [
+          "MD-SW-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-07": {
+      "questionId": "GK2026-SW-07",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-07"
+        ],
+        "model": [
+          "MD-SW-07"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-07]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-08": {
+      "questionId": "GK2026-SW-08",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-03"
+        ],
+        "question": [
+          "GK2026-SW-08"
+        ],
+        "model": [
+          "MD-SW-08"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-08]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-09": {
+      "questionId": "GK2026-SW-09",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-09"
+        ],
+        "model": [
+          "MD-SW-09"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-09]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-10": {
+      "questionId": "GK2026-SW-10",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-04"
+        ],
+        "question": [
+          "GK2026-SW-10"
+        ],
+        "model": [
+          "MD-SW-10"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-10]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-11": {
+      "questionId": "GK2026-SW-11",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-11"
+        ],
+        "model": [
+          "MD-SW-11"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-11]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-12": {
+      "questionId": "GK2026-SW-12",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-12"
+        ],
+        "question": [
+          "GK2026-SW-12"
+        ],
+        "model": [
+          "MD-SW-12"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-12]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-13": {
+      "questionId": "GK2026-SW-13",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-13"
+        ],
+        "model": [
+          "MD-SW-13"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-13]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-14": {
+      "questionId": "GK2026-SW-14",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-05"
+        ],
+        "question": [
+          "GK2026-SW-14"
+        ],
+        "model": [
+          "MD-SW-14"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-14]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-15": {
+      "questionId": "GK2026-SW-15",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-13"
+        ],
+        "question": [
+          "GK2026-SW-15"
+        ],
+        "model": [
+          "MD-SW-15"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-15]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-16": {
+      "questionId": "GK2026-SW-16",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-06"
+        ],
+        "question": [
+          "GK2026-SW-16"
+        ],
+        "model": [
+          "MD-SW-16"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-16]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-17": {
+      "questionId": "GK2026-SW-17",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-07"
+        ],
+        "question": [
+          "GK2026-SW-17"
+        ],
+        "model": [
+          "MD-SW-17"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-17]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-18": {
+      "questionId": "GK2026-SW-18",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-08"
+        ],
+        "question": [
+          "GK2026-SW-18"
+        ],
+        "model": [
+          "MD-SW-18"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-18]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-19": {
+      "questionId": "GK2026-SW-19",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-09"
+        ],
+        "question": [
+          "GK2026-SW-19"
+        ],
+        "model": [
+          "MD-SW-19"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-19]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-20": {
+      "questionId": "GK2026-SW-20",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-FILL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-14"
+        ],
+        "question": [
+          "GK2026-SW-20"
+        ],
+        "model": [
+          "MD-SW-20"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-20]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-21": {
+      "questionId": "GK2026-SW-21",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-10"
+        ],
+        "question": [
+          "GK2026-SW-21"
+        ],
+        "model": [
+          "MD-SW-21"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-21]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-SW-22": {
+      "questionId": "GK2026-SW-22",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-SW-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-11"
+        ],
+        "question": [
+          "GK2026-SW-22"
+        ],
+        "model": [
+          "MD-SW-22"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SW-22]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-01": {
+      "questionId": "GK2026-YY-01",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-01"
+        ],
+        "model": [
+          "MD-YY-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-02": {
+      "questionId": "GK2026-YY-02",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-02"
+        ],
+        "model": [
+          "MD-YY-02"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-02]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-03": {
+      "questionId": "GK2026-YY-03",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-03"
+        ],
+        "model": [
+          "MD-YY-03"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-03]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-04": {
+      "questionId": "GK2026-YY-04",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-04"
+        ],
+        "model": [
+          "MD-YY-04"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-04]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-05": {
+      "questionId": "GK2026-YY-05",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-05"
+        ],
+        "model": [
+          "MD-YY-05"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-05]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-06": {
+      "questionId": "GK2026-YY-06",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-06"
+        ],
+        "model": [
+          "MD-YY-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-07": {
+      "questionId": "GK2026-YY-07",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-07"
+        ],
+        "model": [
+          "MD-YY-07"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-07]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-08": {
+      "questionId": "GK2026-YY-08",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-08"
+        ],
+        "model": [
+          "MD-YY-08"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-08]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-09": {
+      "questionId": "GK2026-YY-09",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-09"
+        ],
+        "model": [
+          "MD-YY-09"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-09]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-10": {
+      "questionId": "GK2026-YY-10",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-10"
+        ],
+        "model": [
+          "MD-YY-10"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-10]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-11": {
+      "questionId": "GK2026-YY-11",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-11"
+        ],
+        "model": [
+          "MD-YY-11"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-11]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-12": {
+      "questionId": "GK2026-YY-12",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-12"
+        ],
+        "model": [
+          "MD-YY-12"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-12]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-13": {
+      "questionId": "GK2026-YY-13",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-13"
+        ],
+        "model": [
+          "MD-YY-13"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-13]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-14": {
+      "questionId": "GK2026-YY-14",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-14"
+        ],
+        "model": [
+          "MD-YY-14"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-14]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-15": {
+      "questionId": "GK2026-YY-15",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-15"
+        ],
+        "model": [
+          "MD-YY-15"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-15]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-16": {
+      "questionId": "GK2026-YY-16",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-16"
+        ],
+        "model": [
+          "MD-YY-16"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-16]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-17": {
+      "questionId": "GK2026-YY-17",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-17"
+        ],
+        "model": [
+          "MD-YY-17"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-17]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-18": {
+      "questionId": "GK2026-YY-18",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-18"
+        ],
+        "model": [
+          "MD-YY-18"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-18]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-19": {
+      "questionId": "GK2026-YY-19",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-19"
+        ],
+        "model": [
+          "MD-YY-19"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-19]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-20": {
+      "questionId": "GK2026-YY-20",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-20"
+        ],
+        "model": [
+          "MD-YY-20"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-20]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-21": {
+      "questionId": "GK2026-YY-21",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-21"
+        ],
+        "model": [
+          "MD-YY-21"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-21]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-22": {
+      "questionId": "GK2026-YY-22",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-22"
+        ],
+        "model": [
+          "MD-YY-22"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-22]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-23": {
+      "questionId": "GK2026-YY-23",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-23"
+        ],
+        "model": [
+          "MD-YY-23"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-23]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-24": {
+      "questionId": "GK2026-YY-24",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-24"
+        ],
+        "model": [
+          "MD-YY-24"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-24]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-25": {
+      "questionId": "GK2026-YY-25",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-25"
+        ],
+        "model": [
+          "MD-YY-25"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-25]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-26": {
+      "questionId": "GK2026-YY-26",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-26"
+        ],
+        "model": [
+          "MD-YY-26"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-26]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-27": {
+      "questionId": "GK2026-YY-27",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-27"
+        ],
+        "model": [
+          "MD-YY-27"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-27]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-28": {
+      "questionId": "GK2026-YY-28",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-28"
+        ],
+        "model": [
+          "MD-YY-28"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-28]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-29": {
+      "questionId": "GK2026-YY-29",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-29"
+        ],
+        "model": [
+          "MD-YY-29"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-29]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-30": {
+      "questionId": "GK2026-YY-30",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-30"
+        ],
+        "model": [
+          "MD-YY-30"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-30]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-31": {
+      "questionId": "GK2026-YY-31",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-31"
+        ],
+        "model": [
+          "MD-YY-31"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-31]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-32": {
+      "questionId": "GK2026-YY-32",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-32"
+        ],
+        "model": [
+          "MD-YY-32"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-32]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-33": {
+      "questionId": "GK2026-YY-33",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-33"
+        ],
+        "model": [
+          "MD-YY-33"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-33]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-34": {
+      "questionId": "GK2026-YY-34",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-34"
+        ],
+        "model": [
+          "MD-YY-34"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-34]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-35": {
+      "questionId": "GK2026-YY-35",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-35"
+        ],
+        "model": [
+          "MD-YY-35"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-35]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-36": {
+      "questionId": "GK2026-YY-36",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-36"
+        ],
+        "model": [
+          "MD-YY-36"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-36]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-37": {
+      "questionId": "GK2026-YY-37",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-37"
+        ],
+        "model": [
+          "MD-YY-37"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-37]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-38": {
+      "questionId": "GK2026-YY-38",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-38"
+        ],
+        "model": [
+          "MD-YY-38"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-38]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-39": {
+      "questionId": "GK2026-YY-39",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-39"
+        ],
+        "model": [
+          "MD-YY-39"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-39]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-40": {
+      "questionId": "GK2026-YY-40",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-40"
+        ],
+        "model": [
+          "MD-YY-40"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-40]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-41": {
+      "questionId": "GK2026-YY-41",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-41"
+        ],
+        "model": [
+          "MD-YY-41"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-41]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-42": {
+      "questionId": "GK2026-YY-42",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-42"
+        ],
+        "model": [
+          "MD-YY-42"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-42]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-43": {
+      "questionId": "GK2026-YY-43",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-43"
+        ],
+        "model": [
+          "MD-YY-43"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-43]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-44": {
+      "questionId": "GK2026-YY-44",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-44"
+        ],
+        "model": [
+          "MD-YY-44"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-44]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-45": {
+      "questionId": "GK2026-YY-45",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-45"
+        ],
+        "model": [
+          "MD-YY-45"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-45]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-46": {
+      "questionId": "GK2026-YY-46",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-46"
+        ],
+        "model": [
+          "MD-YY-46"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-46]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-47": {
+      "questionId": "GK2026-YY-47",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-47"
+        ],
+        "model": [
+          "MD-YY-47"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-47]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-48": {
+      "questionId": "GK2026-YY-48",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-48"
+        ],
+        "model": [
+          "MD-YY-48"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-48]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-49": {
+      "questionId": "GK2026-YY-49",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-49"
+        ],
+        "model": [
+          "MD-YY-49"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-49]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-50": {
+      "questionId": "GK2026-YY-50",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-50"
+        ],
+        "model": [
+          "MD-YY-50"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-50]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-51": {
+      "questionId": "GK2026-YY-51",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-51"
+        ],
+        "model": [
+          "MD-YY-51"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-51]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-52": {
+      "questionId": "GK2026-YY-52",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-52"
+        ],
+        "model": [
+          "MD-YY-52"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-52]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-53": {
+      "questionId": "GK2026-YY-53",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-53"
+        ],
+        "model": [
+          "MD-YY-53"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-53]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-54": {
+      "questionId": "GK2026-YY-54",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-54"
+        ],
+        "model": [
+          "MD-YY-54"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-54]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-55": {
+      "questionId": "GK2026-YY-55",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-55"
+        ],
+        "model": [
+          "MD-YY-55"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-55]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-56": {
+      "questionId": "GK2026-YY-56",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-56"
+        ],
+        "model": [
+          "MD-YY-56"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-56]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-57": {
+      "questionId": "GK2026-YY-57",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-57"
+        ],
+        "model": [
+          "MD-YY-57"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-57]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-58": {
+      "questionId": "GK2026-YY-58",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-58"
+        ],
+        "model": [
+          "MD-YY-58"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-58]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-59": {
+      "questionId": "GK2026-YY-59",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-59"
+        ],
+        "model": [
+          "MD-YY-59"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-59]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-60": {
+      "questionId": "GK2026-YY-60",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-60"
+        ],
+        "model": [
+          "MD-YY-60"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-60]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-61": {
+      "questionId": "GK2026-YY-61",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-61"
+        ],
+        "model": [
+          "MD-YY-61"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-61]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-62": {
+      "questionId": "GK2026-YY-62",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-62"
+        ],
+        "model": [
+          "MD-YY-62"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-62]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-63": {
+      "questionId": "GK2026-YY-63",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-63"
+        ],
+        "model": [
+          "MD-YY-63"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-63]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-64": {
+      "questionId": "GK2026-YY-64",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-64"
+        ],
+        "model": [
+          "MD-YY-64"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-64]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-65": {
+      "questionId": "GK2026-YY-65",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-65"
+        ],
+        "model": [
+          "MD-YY-65"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-65]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-66": {
+      "questionId": "GK2026-YY-66",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-APPWRITE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-05"
+        ],
+        "question": [
+          "GK2026-YY-66"
+        ],
+        "model": [
+          "MD-YY-66"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-66]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YY-67": {
+      "questionId": "GK2026-YY-67",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YY-CONTINUATION"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-06"
+        ],
+        "question": [
+          "GK2026-YY-67"
+        ],
+        "model": [
+          "MD-YY-67"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YY-67]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-01": {
+      "questionId": "GK2026-YW-01",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-01"
+        ],
+        "model": [
+          "MD-YW-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-02": {
+      "questionId": "GK2026-YW-02",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-02"
+        ],
+        "model": [
+          "MD-YW-02"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-02]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-03": {
+      "questionId": "GK2026-YW-03",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-03"
+        ],
+        "model": [
+          "MD-YW-03"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-03]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-04": {
+      "questionId": "GK2026-YW-04",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-04"
+        ],
+        "model": [
+          "MD-YW-04"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-04]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-05": {
+      "questionId": "GK2026-YW-05",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-05"
+        ],
+        "model": [
+          "MD-YW-05"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-05]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-06": {
+      "questionId": "GK2026-YW-06",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-LIT"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-02"
+        ],
+        "question": [
+          "GK2026-YW-06"
+        ],
+        "model": [
+          "MD-YW-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-07": {
+      "questionId": "GK2026-YW-07",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-LIT"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-02"
+        ],
+        "question": [
+          "GK2026-YW-07"
+        ],
+        "model": [
+          "MD-YW-07"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-07]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-08": {
+      "questionId": "GK2026-YW-08",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-LIT"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-02"
+        ],
+        "question": [
+          "GK2026-YW-08"
+        ],
+        "model": [
+          "MD-YW-08"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-08]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-09": {
+      "questionId": "GK2026-YW-09",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-LIT"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-02"
+        ],
+        "question": [
+          "GK2026-YW-09"
+        ],
+        "model": [
+          "MD-YW-09"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-09]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-10": {
+      "questionId": "GK2026-YW-10",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-10"
+        ],
+        "model": [
+          "MD-YW-10"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-10]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-11": {
+      "questionId": "GK2026-YW-11",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-11"
+        ],
+        "model": [
+          "MD-YW-11"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-11]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-12": {
+      "questionId": "GK2026-YW-12",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-12"
+        ],
+        "model": [
+          "MD-YW-12"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-12]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-13": {
+      "questionId": "GK2026-YW-13",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-13"
+        ],
+        "model": [
+          "MD-YW-13"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-13]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-14": {
+      "questionId": "GK2026-YW-14",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-14"
+        ],
+        "model": [
+          "MD-YW-14"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-14]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-15": {
+      "questionId": "GK2026-YW-15",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-POETRY"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-04"
+        ],
+        "question": [
+          "GK2026-YW-15"
+        ],
+        "model": [
+          "MD-YW-15"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-15]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-16": {
+      "questionId": "GK2026-YW-16",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-POETRY"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-04"
+        ],
+        "question": [
+          "GK2026-YW-16"
+        ],
+        "model": [
+          "MD-YW-16"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-16]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-17": {
+      "questionId": "GK2026-YW-17",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "fill",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-DICTATION"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YW-17"
+        ],
+        "model": [
+          "MD-YW-17"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-17]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-18": {
+      "questionId": "GK2026-YW-18",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-LANGUAGE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-05"
+        ],
+        "question": [
+          "GK2026-YW-18"
+        ],
+        "model": [
+          "MD-YW-18"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-18]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-19": {
+      "questionId": "GK2026-YW-19",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-LANGUAGE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-05"
+        ],
+        "question": [
+          "GK2026-YW-19"
+        ],
+        "model": [
+          "MD-YW-19"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-19]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-20": {
+      "questionId": "GK2026-YW-20",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-LANGUAGE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-05"
+        ],
+        "question": [
+          "GK2026-YW-20"
+        ],
+        "model": [
+          "MD-YW-20"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-20]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-21": {
+      "questionId": "GK2026-YW-21",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-LANGUAGE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-05"
+        ],
+        "question": [
+          "GK2026-YW-21"
+        ],
+        "model": [
+          "MD-YW-21"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-21]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-YW-22": {
+      "questionId": "GK2026-YW-22",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-YW-ESSAY"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-06"
+        ],
+        "question": [
+          "GK2026-YW-22"
+        ],
+        "model": [
+          "MD-YW-22"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-YW-22]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-01": {
+      "questionId": "GK2026-WL-01",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-01"
+        ],
+        "model": [
+          "MD-WL-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-02": {
+      "questionId": "GK2026-WL-02",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-02"
+        ],
+        "model": [
+          "MD-WL-02"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-02]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-03": {
+      "questionId": "GK2026-WL-03",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-03"
+        ],
+        "model": [
+          "MD-WL-03"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-03]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-04": {
+      "questionId": "GK2026-WL-04",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-01"
+        ],
+        "question": [
+          "GK2026-WL-04"
+        ],
+        "model": [
+          "MD-WL-04"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-04]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-05": {
+      "questionId": "GK2026-WL-05",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-05"
+        ],
+        "model": [
+          "MD-WL-05"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-05]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-06": {
+      "questionId": "GK2026-WL-06",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-06"
+        ],
+        "model": [
+          "MD-WL-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-07": {
+      "questionId": "GK2026-WL-07",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-05"
+        ],
+        "question": [
+          "GK2026-WL-07"
+        ],
+        "model": [
+          "MD-WL-07"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-07]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-08": {
+      "questionId": "GK2026-WL-08",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-06"
+        ],
+        "question": [
+          "GK2026-WL-08"
+        ],
+        "model": [
+          "MD-WL-08"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-08]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-09": {
+      "questionId": "GK2026-WL-09",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-07"
+        ],
+        "question": [
+          "GK2026-WL-09"
+        ],
+        "model": [
+          "MD-WL-09"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-09]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-10": {
+      "questionId": "GK2026-WL-10",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "multi",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-02"
+        ],
+        "question": [
+          "GK2026-WL-10"
+        ],
+        "model": [
+          "MD-WL-10"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-10]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-11": {
+      "questionId": "GK2026-WL-11",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-11"
+        ],
+        "model": [
+          "MD-WL-11"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-11]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-12": {
+      "questionId": "GK2026-WL-12",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-12"
+        ],
+        "model": [
+          "MD-WL-12"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-12]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-13": {
+      "questionId": "GK2026-WL-13",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CALC"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-13"
+        ],
+        "model": [
+          "MD-WL-13"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-13]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-14": {
+      "questionId": "GK2026-WL-14",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CALC"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-03"
+        ],
+        "question": [
+          "GK2026-WL-14"
+        ],
+        "model": [
+          "MD-WL-14"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-14]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    "GK2026-WL-15": {
+      "questionId": "GK2026-WL-15",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "kind": "subjective",
+      "scoringMode": "subjective-self-or-teacher",
+      "eligibleForObjectiveRelearn": false,
+      "objectiveRelearnNote": "主观/自评题不产生 P-203 客观证据，不给 R2 客观错题回炉资格；仅提供内容指针",
+      "recallUnitIds": {
+        "type": [
+          "QT-WL-CALC"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-04"
+        ],
+        "question": [
+          "GK2026-WL-15"
+        ],
+        "model": [
+          "MD-WL-15"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-WL-15]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    }
+  },
+  "summary": {
+    "questions": 164,
+    "eligibleForObjectiveRelearn": 113,
+    "subjectiveNotEligible": 51,
+    "withModelUnit": 164,
+    "withTypeUnit": 164,
+    "withCompositeUnit": 99,
+    "shapesFromChannel": 5
+  }
+}

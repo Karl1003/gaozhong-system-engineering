@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "code": null,
+  "taskId": "单位-示例-relearn",
+  "unitId": "单位-示例",
+  "reasonCode": "R2_RELEARN",
+  "minutes": 6,
+  "questionIds": [
+    "GK2026-SX-06",
+    "GK2026-SX-01"
+  ],
+  "resolvedCount": 2,
+  "resolved": [
+    {
+      "questionId": "GK2026-SX-06",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-02"
+        ],
+        "question": [
+          "GK2026-SX-06"
+        ],
+        "model": [
+          "MD-SX-06"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    },
+    {
+      "questionId": "GK2026-SX-01",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "kind": "choice",
+      "scoringMode": "objective-auto",
+      "eligibleForObjectiveRelearn": true,
+      "objectiveRelearnNote": "可作为 P-204 R2_RELEARN 回炉候选的内容锚",
+      "recallUnitIds": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-01"
+        ],
+        "model": [
+          "MD-SX-01"
+        ]
+      },
+      "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-01]",
+      "retention": {
+        "stepsDays": [
+          1,
+          3,
+          7,
+          14,
+          30
+        ],
+        "resetOnWrong": true,
+        "engineConsumer": "P-204 dueQueue",
+        "note": "仅为学习层间隔建议；实际排期由 P-204 dueQueue / relearnTask 决定，本层不排期"
+      }
+    }
+  ],
+  "unknownQuestionIds": [],
+  "contentOnly": true,
+  "note": "只读解析：只回内容指针；不写回炉任务/dueQueue/状态，排期与状态归 P-204（relearn-path）",
+  "fixtureOnly": true
+}

@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "code": null,
+  "questionId": "GK2026-SX-01",
+  "subjectCode": "SX",
+  "scoringMode": "objective-auto",
+  "correct": true,
+  "result": "correct",
+  "evidenceMode": "auto",
+  "self": false,
+  "gate": "P-203 G6：quiz_attempt + refs.questionId + refs.evidenceMode=auto + value.self=false（通过）",
+  "anchors": {
+    "type": [
+      "QT-SX-CHOICE"
+    ],
+    "knowledge": [],
+    "composite": [],
+    "question": [
+      "GK2026-SX-01"
+    ],
+    "model": [
+      "MD-SX-01"
+    ]
+  },
+  "anchoredDirectlyByEventQuestionId": [
+    "question",
+    "model"
+  ],
+  "linkedViaV1IndexQuestionFields": [
+    "type",
+    "composite"
+  ],
+  "knowledgeLayer": "unlinked-no-external-key",
+  "nextStepHint": "correct：客观证据成立（是否推进回炉档位由 P-204 dueQueue 决定）；本桥不写状态",
+  "masteryNote": "掌握只认 P-203 客观证据；自评不作数；本解析器不写证据、不写掌握",
+  "fixtureOnly": false
+}

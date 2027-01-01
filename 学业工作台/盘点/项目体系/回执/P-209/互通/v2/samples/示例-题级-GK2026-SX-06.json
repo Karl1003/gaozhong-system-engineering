@@ -1,0 +1,79 @@
+{
+  "note": "示例：一题查全（真实数据；正文请在 v1 学习吸收层按指针取）",
+  "fixtureOnly": false,
+  "question": {
+    "questionId": "GK2026-SX-06",
+    "subject": "数学",
+    "subjectCode": "SX",
+    "n": 6,
+    "type": "单选题",
+    "kind": "choice",
+    "scoringMode": "objective-auto",
+    "maxScore": 5,
+    "knowledge": "函数最值与恒成立（含参指数型分式函数）",
+    "short": "函数最值·含参",
+    "toolName": "分类讨论 + 导数/恒成立转化",
+    "modelFamilyId": "FAM-SX-FUNC",
+    "methodCardId": "M-SX-06",
+    "methodCardMissing": false,
+    "typeCardId": "QT-SX-CHOICE",
+    "compositeIds": [
+      "CP-SX-02"
+    ],
+    "modelCardId": "MD-SX-06",
+    "recallUnitIds": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [
+        "CP-SX-02"
+      ],
+      "question": [
+        "GK2026-SX-06"
+      ],
+      "model": [
+        "MD-SX-06"
+      ]
+    },
+    "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-06]",
+    "relation": {
+      "liveState": "active",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "C",
+      "unitId": "SX-4-2",
+      "candidateState": "candidate-not-official",
+      "candidateSecId": "SX-4-2",
+      "candidateTypeId": "SX-4-2-T2",
+      "candidateLevel": "C",
+      "effective": "evidence-ready",
+      "evidenceReadyForObjective": true
+    }
+  },
+  "relation": {
+    "ok": true,
+    "questionId": "GK2026-SX-06",
+    "subjectCode": "SX",
+    "scoringMode": "objective-auto",
+    "live": {
+      "state": "active",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "C",
+      "unitId": "SX-4-2",
+      "status": "active"
+    },
+    "candidate": {
+      "state": "candidate-not-official",
+      "secId": "SX-4-2",
+      "typeId": "SX-4-2-T2",
+      "level": "C",
+      "hasUnitId": true,
+      "source": "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json"
+    },
+    "effective": "evidence-ready",
+    "evidenceReadyForObjective": true,
+    "rule": "effective 只由 P-401 live question-map 的 status=active 决定（3/163）；P-200 候选 160 条标 candidate-not-official，不抬升 effective；evidenceReadyForObjective 另需 scoringMode=objective-auto（自评不计掌握）"
+  }
+}

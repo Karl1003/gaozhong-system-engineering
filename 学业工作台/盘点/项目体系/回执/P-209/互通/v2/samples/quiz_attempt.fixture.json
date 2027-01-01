@@ -1,0 +1,21 @@
+{
+  "id": "fixture-evt-auto-correct-001",
+  "ts": "2027-01-01T09:30:00+08:00",
+  "kind": "quiz_attempt",
+  "sessionId": "fixture-session-20270101-01",
+  "refs": {
+    "questionId": "GK2026-SX-01",
+    "subject": "SX",
+    "evidenceMode": "auto",
+    "title": "统计·中位数（fixture 题面来自 v1 索引，作答为合成数据）"
+  },
+  "value": {
+    "mode": "practice",
+    "self": false,
+    "correct": true,
+    "result": "correct",
+    "gradedBy": "auto",
+    "answerRuleVersion": "single-choice-v1",
+    "response": "B"
+  }
+}

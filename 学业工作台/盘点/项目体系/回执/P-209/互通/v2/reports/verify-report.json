@@ -1,0 +1,438 @@
+{
+  "schema": "p209/interop-v2-verify-report",
+  "packageId": "p209-interop-v2",
+  "at": "2027-01-01T09:00:00+08:00",
+  "total": 107,
+  "passed": 107,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "0.1 _基线-pins.json 存在且 ≥30 项",
+      "ok": true
+    },
+    {
+      "name": "0.2 v1 产出（3 份消费源；考标对齐审计非 v2 源、并行窗在改，不入 pins）未改",
+      "ok": true
+    },
+    {
+      "name": "0.3 P-200 只读源未改",
+      "ok": true
+    },
+    {
+      "name": "0.4 P-201 契约源未改",
+      "ok": true
+    },
+    {
+      "name": "0.5 P-204 源未改",
+      "ok": true
+    },
+    {
+      "name": "0.6 P-203 源未改",
+      "ok": true
+    },
+    {
+      "name": "0.7 P-206 考法源未改",
+      "ok": true
+    },
+    {
+      "name": "0.8 P-401 content/learning 源未改",
+      "ok": true
+    },
+    {
+      "name": "0.9 基线总数=32 且七类齐全（3+8+3+3+1+9+5）",
+      "ok": true
+    },
+    {
+      "name": "1.p200-p201 必带字段齐全",
+      "ok": true
+    },
+    {
+      "name": "1.p200-p201 generatedAt 固定",
+      "ok": true
+    },
+    {
+      "name": "1.p200-p201 v1Baseline 与 v1 实际哈希一致",
+      "ok": true
+    },
+    {
+      "name": "1.p200-p201 sources 均存在且哈希与实况/基线一致",
+      "ok": true
+    },
+    {
+      "name": "1.p200-p201 proposals 形状合法且 to∈允许集",
+      "ok": true
+    },
+    {
+      "name": "1.p200-p201 gaps 形状合法",
+      "ok": true
+    },
+    {
+      "name": "1.p204-relearn 必带字段齐全",
+      "ok": true
+    },
+    {
+      "name": "1.p204-relearn generatedAt 固定",
+      "ok": true
+    },
+    {
+      "name": "1.p204-relearn v1Baseline 与 v1 实际哈希一致",
+      "ok": true
+    },
+    {
+      "name": "1.p204-relearn sources 均存在且哈希与实况/基线一致",
+      "ok": true
+    },
+    {
+      "name": "1.p204-relearn proposals 形状合法且 to∈允许集",
+      "ok": true
+    },
+    {
+      "name": "1.p204-relearn gaps 形状合法",
+      "ok": true
+    },
+    {
+      "name": "1.p203-evidence 必带字段齐全",
+      "ok": true
+    },
+    {
+      "name": "1.p203-evidence generatedAt 固定",
+      "ok": true
+    },
+    {
+      "name": "1.p203-evidence v1Baseline 与 v1 实际哈希一致",
+      "ok": true
+    },
+    {
+      "name": "1.p203-evidence sources 均存在且哈希与实况/基线一致",
+      "ok": true
+    },
+    {
+      "name": "1.p203-evidence proposals 形状合法且 to∈允许集",
+      "ok": true
+    },
+    {
+      "name": "1.p203-evidence gaps 形状合法",
+      "ok": true
+    },
+    {
+      "name": "1.p206-p401 必带字段齐全",
+      "ok": true
+    },
+    {
+      "name": "1.p206-p401 generatedAt 固定",
+      "ok": true
+    },
+    {
+      "name": "1.p206-p401 v1Baseline 与 v1 实际哈希一致",
+      "ok": true
+    },
+    {
+      "name": "1.p206-p401 sources 均存在且哈希与实况/基线一致",
+      "ok": true
+    },
+    {
+      "name": "1.p206-p401 proposals 形状合法且 to∈允许集",
+      "ok": true
+    },
+    {
+      "name": "1.p206-p401 gaps 形状合法",
+      "ok": true
+    },
+    {
+      "name": "2.1 D.entries=825 条且 recordId 唯一",
+      "ok": true
+    },
+    {
+      "name": "2.2 D.entries 的 recordId 集合=v1 考点卡 825",
+      "ok": true
+    },
+    {
+      "name": "2.3 D.entries knowledgeCardId 与 v1 一致",
+      "ok": true
+    },
+    {
+      "name": "2.4 D.entries recallUnitId 均为 v1 知识层真实回忆单元",
+      "ok": true
+    },
+    {
+      "name": "2.5 D.p401Readiness=164 且题号=v1 164",
+      "ok": true
+    },
+    {
+      "name": "2.6 D.p206FieldStats 存在且 total=825",
+      "ok": true
+    },
+    {
+      "name": "2.7 D.p401Sources.live/candidate 哈希与实况一致",
+      "ok": true
+    },
+    {
+      "name": "2.8 D 候选一律标 candidate-not-official",
+      "ok": true
+    },
+    {
+      "name": "3.1 A.entries 非空且为数组",
+      "ok": true
+    },
+    {
+      "name": "3.2 A.p200Routes 数组 / p200Inventory.adapters 数组",
+      "ok": true
+    },
+    {
+      "name": "3.3 A.todayPlan 有 itemFields 与 carriesQuestionIds 布尔",
+      "ok": true
+    },
+    {
+      "name": "3.4 B.entries 含 relearnTaskShape / dueQueueShape / spacing",
+      "ok": true
+    },
+    {
+      "name": "3.5 B.samples.fixtureRelearnTask 标 fixtureOnly 且题号真实存在",
+      "ok": true
+    },
+    {
+      "name": "3.6 C.entries 含 eventShape / anchorRules / selfEventPolicy",
+      "ok": true
+    },
+    {
+      "name": "3.7 C.samples 标 fixtureOnly",
+      "ok": true
+    },
+    {
+      "name": "4.1 两次构建 6 文件逐字节同哈希",
+      "ok": true
+    },
+    {
+      "name": "4.2 构建 problems=0",
+      "ok": true
+    },
+    {
+      "name": "4.3 落盘 data/*.json 与重构建一致",
+      "ok": true
+    },
+    {
+      "name": "4.4 reports/build-report.json 与重构建一致",
+      "ok": true
+    },
+    {
+      "name": "4.5 六个 data 文件 schema 正确",
+      "ok": true
+    },
+    {
+      "name": "4.6 generatedAt 固定 2027-01-01T09:00:00+08:00",
+      "ok": true
+    },
+    {
+      "name": "5.1 byQuestionId 164 题全覆盖",
+      "ok": true
+    },
+    {
+      "name": "5.2 byQuestionId 内所有回忆单元 id 真实存在",
+      "ok": true
+    },
+    {
+      "name": "5.3 知识层无外键：所有 knowledge 数组为空",
+      "ok": true
+    },
+    {
+      "name": "5.4 summary.questions=164 / recallUnits=1234",
+      "ok": true
+    },
+    {
+      "name": "5.5 关系就绪：active=3 / unmapped=72 / absent=89 / blocked=161 / evidenceReady=3",
+      "ok": true
+    },
+    {
+      "name": "5.6 active 3 题与 P-401 live question-map 一致",
+      "ok": true
+    },
+    {
+      "name": "5.7 active 题必带 secId/typeId/level",
+      "ok": true
+    },
+    {
+      "name": "5.8 evidenceReadyForObjective = active 且客观题（3 条 active 中仅 GK2026-SX-06 为 objective-auto；SX-13 填空/SX-19 解答均 subjective-self-or-teacher）",
+      "ok": true
+    },
+    {
+      "name": "5.9 候选关系（P-200 隔离包 163 条：160 候选-only + 3 与 live active 重合）标 candidate-not-official 且不抬升 effective",
+      "ok": true
+    },
+    {
+      "name": "5.10 bySubject 六科合计 164",
+      "ok": true
+    },
+    {
+      "name": "5.11 byP206RecordId 825 且全部 join 到通道 D",
+      "ok": true
+    },
+    {
+      "name": "5.12 客观/主观题计数 113/51",
+      "ok": true
+    },
+    {
+      "name": "5.13 无未解析单元引用",
+      "ok": true
+    },
+    {
+      "name": "5.14 通道 D 就绪度与 build 独立复算一致（164 题）",
+      "ok": true
+    },
+    {
+      "name": "5.15 通道 D summary 数字与 build 一致",
+      "ok": true
+    },
+    {
+      "name": "6.1 回炉桥 byQuestionId=164，objective 可回炉=113，主观=51",
+      "ok": true
+    },
+    {
+      "name": "6.2 回炉桥题级条目字段齐全（指针/单元/间隔）",
+      "ok": true
+    },
+    {
+      "name": "6.3 回炉桥 shapes 取自通道 B（条目数=通道 B entries）",
+      "ok": true
+    },
+    {
+      "name": "6.4 回炉桥 samples 全 fixtureOnly",
+      "ok": true
+    },
+    {
+      "name": "6.5 证据桥 byQuestionId=164，evidenceEligible=113",
+      "ok": true
+    },
+    {
+      "name": "6.6 证据桥 anchoredDirectly=[question,model]、unlinked=[knowledge]",
+      "ok": true
+    },
+    {
+      "name": "6.7 证据桥 shapes 取自通道 C",
+      "ok": true
+    },
+    {
+      "name": "6.8 考法桥 p206.entries=825 / p401.readiness=164",
+      "ok": true
+    },
+    {
+      "name": "6.9 契约：interfaces=4 / icds=通道 A entries / rules=6 / nonGoals≥5",
+      "ok": true
+    },
+    {
+      "name": "6.10 契约 rules 含 R2(不伪造)/R3(自评不计掌握)/R5(哈希钉死)",
+      "ok": true
+    },
+    {
+      "name": "6.11 提案合并数=各通道提案数之和且 to 全合法",
+      "ok": true
+    },
+    {
+      "name": "6.12 提案 byTarget 计数自洽",
+      "ok": true
+    },
+    {
+      "name": "7.1 relearn-resolver 解析 fixture：ok、resolved=questionIds 数",
+      "ok": true
+    },
+    {
+      "name": "7.2 relearn-resolver --expand 展开正文（学习卡+回忆单元来自 v1）",
+      "ok": true
+    },
+    {
+      "name": "7.3 relearn-resolver 未知题号 → ok=false/E_UNKNOWN_QUESTION（部分解析仍返回已知）",
+      "ok": true
+    },
+    {
+      "name": "7.4 relearn-resolver 非法：空/非数组 questionIds → E_QUESTION_IDS；kind 非 relearn → E_KIND；非对象 → E_SHAPE",
+      "ok": true
+    },
+    {
+      "name": "7.5 证据事件 auto fixture 可被解析且 ok",
+      "ok": true
+    },
+    {
+      "name": "7.6 证据事件 self fixture 被拒 E_SELF_EVENT（自评不计掌握）",
+      "ok": true
+    },
+    {
+      "name": "7.7 证据事件 客观错题 → ok、锚 question+model、提示走 R2 回炉",
+      "ok": true
+    },
+    {
+      "name": "7.8 证据事件 --expand 取 v1 正文（学习卡+回忆单元）",
+      "ok": true
+    },
+    {
+      "name": "7.9 证据事件拒绝矩阵",
+      "ok": true
+    },
+    {
+      "name": "7.10 主观/自评题（GK2026-SX-13，P-401 active 但 subjective）→ E_NOT_OBJECTIVE",
+      "ok": true
+    },
+    {
+      "name": "7.11 exam-resolver P206-EXAM-0267 → ok，knowledgeCardId=SX-GN-030",
+      "ok": true
+    },
+    {
+      "name": "7.12 exam-resolver 未知 recordId → E_UNKNOWN_RECORD",
+      "ok": true
+    },
+    {
+      "name": "7.13 relation：SX-06 evidence-ready 且客观可证；SX-13 evidence-ready 但不可客观证",
+      "ok": true
+    },
+    {
+      "name": "7.14 relation：SX-01 blocked-on-p401；未知题 → E_UNKNOWN_QUESTION",
+      "ok": true
+    },
+    {
+      "name": "8.1 CLI stats 退出 0 且输出 summary.questions=164",
+      "ok": true
+    },
+    {
+      "name": "8.2 CLI question GK2026-SX-06 退出 0 且含 question/relearn/evidence",
+      "ok": true
+    },
+    {
+      "name": "8.3 CLI question 未知题号 → 非零退出",
+      "ok": true
+    },
+    {
+      "name": "8.4 CLI p206 未知 recordId → 非零退出",
+      "ok": true
+    },
+    {
+      "name": "8.5 CLI relation GK2026-SX-01 → 退出 0 且 blocked-on-p401",
+      "ok": true
+    },
+    {
+      "name": "8.6 CLI proposals --to P-204 退出 0",
+      "ok": true
+    },
+    {
+      "name": "8.7 CLI contract 退出 0 且含 IF-V2-01..04",
+      "ok": true
+    },
+    {
+      "name": "8.8 CLI channels 退出 0 且列出 4 通道且均有 sha256",
+      "ok": true
+    },
+    {
+      "name": "8.9 CLI relearn <fixture> 退出 0 且 ok=true",
+      "ok": true
+    },
+    {
+      "name": "8.10 CLI relearn --expand 退出 0 且含 expanded",
+      "ok": true
+    },
+    {
+      "name": "8.11 CLI evidence <auto fixture> 退出 0 且 ok=true",
+      "ok": true
+    },
+    {
+      "name": "8.12 CLI evidence <self fixture> → 非零退出（E_SELF_EVENT）",
+      "ok": true
+    }
+  ]
+}

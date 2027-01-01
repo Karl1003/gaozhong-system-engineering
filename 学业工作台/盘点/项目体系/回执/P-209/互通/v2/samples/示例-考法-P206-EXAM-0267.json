@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "recordId": "P206-EXAM-0267",
+  "entry": {
+    "recordId": "P206-EXAM-0267",
+    "cardId": "SX-GN-030",
+    "knowledgeCardId": "SX-GN-030",
+    "name": "交集运算",
+    "subject": "数学",
+    "subjectCode": "SX",
+    "boardId": "SX-B01",
+    "file": "SX.json",
+    "shardPath": "学业工作台/content/knowledge/exam-structured/SX.json",
+    "recallUnitId": "P206-EXAM-0267",
+    "fieldKeys": [
+      "angles",
+      "steps",
+      "template",
+      "pitfalls",
+      "motherQuestions",
+      "examples"
+    ],
+    "hasKeyStep": true,
+    "reviewStatus": "待核",
+    "originBoardFile": "content/knowledge/boards/SX-B01.json",
+    "sourcePointer": "content/knowledge/exam-structured/SX.json#P206-EXAM-0267"
+  },
+  "recallUnitPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#judgmentRecallUnits[id=P206-EXAM-0267]",
+  "sourcePointer": "content/knowledge/exam-structured/SX.json#P206-EXAM-0267",
+  "boundary": {
+    "liveOwner": "P-206",
+    "relationOwner": "P-401",
+    "relationsOwnerNote": "P-209 不写题关系；候选关系来自 P-200 隔离包，非正式",
+    "noFakeQuestionKnowledgeLink": true,
+    "note": "题→考点/recordId 无正式外键，本通道不制造；题→P-206 仅能经 P-401 正式题关系或后续 owner 裁定的外键接通，v1 questions[].links.p206KnowledgeCards 全为空、p401QuestionRelation.status=pending-official。"
+  }
+}

@@ -1,0 +1,5648 @@
+{
+  "schema": "p209/evidence-bridge/v2",
+  "version": "2.0.0",
+  "packageId": "p209-interop-v2",
+  "generatedAt": "2027-01-01T09:00:00+08:00",
+  "status": "available-for-consumption",
+  "boundary": {
+    "evidenceOwner": "P-203（客观题与学习证据；objective-attempt.mjs 候选已归档待命未合入）",
+    "relationOwner": "P-401（题关系 live 3/163 active）",
+    "note": "客观证据门槛以 P-203 契约为准；本文件只给按 questionId 的学习锚与事件形状，不写证据、不写掌握"
+  },
+  "contract": {
+    "gate": "event.kind==='quiz_attempt' && refs.questionId 非空 && refs.evidenceMode==='auto' && value.self===false（P-203 G6 读侧门槛）",
+    "policy": "自评（value.self===true）永不计掌握；不产生客观证据；只作校准",
+    "lookupKey": "event.refs.questionId → byQuestionId[questionId]",
+    "expand": "node lookup-v2.mjs evidence <event.json> 或 node adapters/evidence-resolver.mjs <event.json> [--expand]"
+  },
+  "shapes": [
+    {
+      "id": "eventShape",
+      "kind": "quiz_attempt",
+      "from": "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs",
+      "sourceSymbols": {
+        "gate": "isObjectiveAttempt (objective-attempt.mjs L104-L106)",
+        "validate": "validateQuizAttemptEvent (L247-L270)",
+        "derive": "deriveEvidenceEvent (L281-L354)",
+        "append": "appendQuizAttempt (L363-L403)",
+        "reasonTable": "REASON (L9-L31)",
+        "copy": "ERROR_COPY / SELF_RESULT_COPY (L34-L66)"
+      },
+      "fields": [
+        {
+          "path": "id",
+          "type": "string",
+          "required": true,
+          "note": "事件编号；deriveEvidenceEvent 从 eventId|id 读取，缺失报 MISSING_EVENT_ID。正式写库前由事件存储/调用方提供，候选实现不伪造。",
+          "sourceSymbol": "deriveEvidenceEvent → event.id"
+        },
+        {
+          "path": "ts",
+          "type": "string(ISO 8601 含时区)",
+          "required": true,
+          "note": "作答时间；必须是字符串、含 T 且 Date.parse 可解析，否则 MISSING_TS/INVALID_TS。",
+          "sourceSymbol": "deriveEvidenceEvent（ts 校验）"
+        },
+        {
+          "path": "kind",
+          "type": "'quiz_attempt' 字面量",
+          "required": true,
+          "note": "事件 kind 只能是 quiz_attempt；objective_attempt 是派生类 derivedClass，不是事件 kind（P-200 适配器 E_KIND 同口径）。",
+          "sourceSymbol": "validateQuizAttemptEvent（INVALID_EVENT_KIND）"
+        },
+        {
+          "path": "sessionId",
+          "type": "string",
+          "required": true,
+          "note": "练习场次；缺失报 MISSING_SESSION_ID，候选不伪造。",
+          "sourceSymbol": "deriveEvidenceEvent → event.sessionId"
+        },
+        {
+          "path": "refs",
+          "type": "object",
+          "required": true,
+          "note": "事件引用块；必须为对象，至少含非空 questionId 与合法 evidenceMode。",
+          "sourceSymbol": "validateQuizAttemptEvent / deriveEvidenceEvent"
+        },
+        {
+          "path": "refs.questionId",
+          "type": "string(非空)",
+          "required": true,
+          "note": "题号；G6 门槛第一条件，缺失/空白报 MISSING_QUESTION_ID。P-209 侧题号形如 GK2026-SX-01（v1 164 题）。",
+          "sourceSymbol": "isObjectiveAttempt / validateQuizAttemptEvent / deriveEvidenceEvent"
+        },
+        {
+          "path": "refs.evidenceMode",
+          "type": "'auto'|'self'（derive 另接受 'none' 但不产事件）",
+          "required": true,
+          "note": "证据模式单一来源（resolveEvidenceMode 兼容顶层 evidenceMode）。G6 要求严格等于 auto；self 走自评桶；none 返回 outcome:none、event:null；非法值 INVALID_EVIDENCE_MODE。",
+          "sourceSymbol": "isObjectiveAttempt / resolveEvidenceMode / EVIDENCE_MODES"
+        },
+        {
+          "path": "refs.subject",
+          "type": "string",
+          "required": false,
+          "note": "学科码（P-200 适配示例用 SX 等）；derive 仅从 context/refs 原样拷贝；P-200 参考适配器要求由 P-401 questionRelations 注入，不伪造。",
+          "sourceSymbol": "deriveEvidenceEvent 字段拷贝白名单"
+        },
+        {
+          "path": "refs.source",
+          "type": "string",
+          "required": false,
+          "note": "来源标识；derive 原样拷贝，不做枚举校验。",
+          "sourceSymbol": "deriveEvidenceEvent 字段拷贝白名单"
+        },
+        {
+          "path": "refs.secId",
+          "type": "string",
+          "required": false,
+          "note": "P-401 节 id（如 SX-4-4）；不是 v1 题型卡 QT-* id；须由 P-401 正式题关系注入，当前 live 仅 3/163 active，缺失时 P-200 适配器报 E_SEC_ID。",
+          "sourceSymbol": "deriveEvidenceEvent 拷贝；P-200 适配器 context.questionRelations"
+        },
+        {
+          "path": "refs.typeId",
+          "type": "string",
+          "required": false,
+          "note": "P-401 节内题型编码（P-200 示例 SX-4-4-T1）；与 v1 题型卡 id QT-* 不同命名空间，禁止把 QT-* 直接写入本字段；须等 P-401 正式关系。",
+          "sourceSymbol": "deriveEvidenceEvent 拷贝；P209接口适配说明.md §2.1"
+        },
+        {
+          "path": "refs.level",
+          "type": "string",
+          "required": false,
+          "note": "难度/层级（如 A）；题关系有则带，不伪造。",
+          "sourceSymbol": "deriveEvidenceEvent 拷贝；P209接口适配说明.md §2.1"
+        },
+        {
+          "path": "refs.unitId",
+          "type": "string",
+          "required": false,
+          "note": "P-401 单元 id（P-200 示例与 secId 同形 SX-4-4）；P-204 relearnTask 按它分组；须 P-401 注入，P-200 适配器缺则 E_UNIT_ID。",
+          "sourceSymbol": "deriveEvidenceEvent 拷贝；P209接口适配说明.md §2.1/§4"
+        },
+        {
+          "path": "refs.taskId",
+          "type": "string",
+          "required": false,
+          "note": "关联任务 id（如回炉任务）；derive 原样拷贝。",
+          "sourceSymbol": "deriveEvidenceEvent（ctx.taskId）"
+        },
+        {
+          "path": "refs.nodeIds",
+          "type": "string[]",
+          "required": false,
+          "note": "关联知识节点；derive 复制数组，缺省不带。",
+          "sourceSymbol": "deriveEvidenceEvent（Array.isArray(ctx.nodeIds)）"
+        },
+        {
+          "path": "refs.title",
+          "type": "string",
+          "required": false,
+          "note": "题目标题；derive 缺省回退为 questionId。",
+          "sourceSymbol": "deriveEvidenceEvent（refs.title = ctx.title ?? questionId）"
+        },
+        {
+          "path": "refs.errorTag",
+          "type": "string",
+          "required": false,
+          "note": "错因标签；derive 对客观事件初始化为空串，答错置「错因未标」；P-209 错因门诊正文在 v1 学习吸收层，不写入本字段。",
+          "sourceSymbol": "deriveEvidenceEvent（refs.errorTag）"
+        },
+        {
+          "path": "value",
+          "type": "object",
+          "required": true,
+          "note": "作答值块；auto 分支为客观判分结果，self 分支为严格 5 键自评形状。",
+          "sourceSymbol": "deriveEvidenceEvent / validateQuizAttemptEvent"
+        },
+        {
+          "path": "value.self",
+          "type": "boolean",
+          "required": true,
+          "note": "自评标记；G6 要求严格 ===false 才是客观证据；===true 归 self_report 且不计掌握；既非 true 也非 false 报 SELF_FLAG_MISSING。",
+          "sourceSymbol": "isObjectiveAttempt / isSelfAttempt / validateQuizAttemptEvent"
+        },
+        {
+          "path": "value.correct",
+          "type": "boolean|null",
+          "required": false,
+          "note": "auto 分支必填布尔（INVALID_CORRECT）；self 分支固定 null。",
+          "sourceSymbol": "validateQuizAttemptEvent / deriveEvidenceEvent"
+        },
+        {
+          "path": "value.result",
+          "type": "'correct'|'wrong'|'self'",
+          "required": false,
+          "note": "auto 分支必须与 correct 一致（true↔'correct'，false↔'wrong'），矛盾报 CORRECT_RESULT_MISMATCH；self 固定 'self'。",
+          "sourceSymbol": "validateQuizAttemptEvent / gradeObjectiveAttempt"
+        },
+        {
+          "path": "value.selfVerdict",
+          "type": "'pass'|'keep'",
+          "required": false,
+          "note": "仅 self 分支：自评档「已掌握/待巩固」；非法报 INVALID_SELF_VERDICT；self 事件只显示该档，不显示对错与答对率。",
+          "sourceSymbol": "SELF_VERDICTS / deriveEvidenceEvent / SELF_RESULT_COPY"
+        },
+        {
+          "path": "value.mode",
+          "type": "string",
+          "required": false,
+          "note": "练习模式；候选 derive 缺省 'follow'，P-200 参考适配器默认 'practice'（可用 context.mode 覆盖 relearn/review）；两默认值差异待契约统一。",
+          "sourceSymbol": "deriveEvidenceEvent（默认 follow）；P209接口适配说明.md §2.1（默认 practice）"
+        },
+        {
+          "path": "value.gradedBy",
+          "type": "'auto'（候选产出）",
+          "required": false,
+          "note": "候选 derive 对客观事件写 gradedBy:'auto'；P-200 适配说明 §5 标注为「建议可选、待登记」，learning-evidence.json 下一版未登记前不得作为正式派生依赖。",
+          "sourceSymbol": "deriveEvidenceEvent；P209接口适配说明.md §5"
+        },
+        {
+          "path": "value.answerRuleVersion",
+          "type": "string",
+          "required": false,
+          "note": "判分规则版本（choice 为 single-choice-v1，fill 为 fill-v2）；待 learning-evidence.json 登记。",
+          "sourceSymbol": "gradeObjectiveAttempt（ruleVersion）"
+        },
+        {
+          "path": "value.response",
+          "type": "string|string[]",
+          "required": false,
+          "note": "用户原答，保留不丢；单空字符串与单元素数组等价，多空为数组；多空 fill 数组判分口径契约待 P-401/主线确认（第五棒交接单 §1.C）；待登记字段。",
+          "sourceSymbol": "gradeObjectiveAttempt / 第五棒合入交接单 §1.C"
+        }
+      ],
+      "gate": {
+        "expression": "event.kind === 'quiz_attempt' && event.refs && event.refs.questionId && event.refs.evidenceMode === 'auto' && event.value && event.value.self === false",
+        "expressionCompact": "event.kind==='quiz_attempt' && refs.questionId && refs.evidenceMode==='auto' && value.self===false",
+        "meaning": "G6 统一读侧门槛（第五棒 2026-12-29 收口）：只有同时满足「作答事件 + 有题号 + 自动判分模式 + 非自评」才是客观证据；缺任一条件一律不得计入掌握。",
+        "sourceSymbol": "isObjectiveAttempt",
+        "note": "classifyQuizAttemptEvent 据此把事件分为 objective_attempt / self_report / none；self_report 即使带 correct/result 旧字段也按自评归一（DR-01）。"
+      },
+      "rejectReasons": [
+        {
+          "code": "MISSING_QUESTION_ID",
+          "meaning": "缺少题号：validate 要求 refs.questionId 非空；derive 还接受顶层 questionId 回退，空白字符串同样拒绝。【validate/derive】"
+        },
+        {
+          "code": "INVALID_EVIDENCE_MODE",
+          "meaning": "证据模式无法识别：refs.evidenceMode 不是 auto/self（validate）；derive 的 none 是合法「不产事件」分支而非错误；grade 对非法模式返回 invalid。【validate/derive/grade】"
+        },
+        {
+          "code": "INVALID_SELF_VERDICT",
+          "meaning": "自评档非法：self 事件的 selfVerdict 必须是 pass 或 keep。【derive】"
+        },
+        {
+          "code": "EVIDENCE_MODE_SELF_WITH_SELF_FALSE",
+          "meaning": "模式与自评标记矛盾：evidenceMode='self' 但 value.self===false，自评题不能按自动判分记录。【validate/derive】"
+        },
+        {
+          "code": "EVIDENCE_MODE_AUTO_WITH_SELF_TRUE",
+          "meaning": "模式与自评标记矛盾：evidenceMode='auto' 但 value.self===true，自动判分题不能写成自评记录。【validate/derive】"
+        },
+        {
+          "code": "SELF_SHAPE_VIOLATION",
+          "meaning": "自评记录形状违规：value 必须恰好是 {correct:null,result:'self',selfVerdict,mode,self:true} 五键，且枚举/类型正确。【validate】"
+        },
+        {
+          "code": "CORRECT_RESULT_MISMATCH",
+          "meaning": "判分结果前后不一致：value.correct 与 value.result（correct/wrong）必须对应。【validate】"
+        },
+        {
+          "code": "SELF_FLAG_MISSING",
+          "meaning": "缺少自评标记：value.self 既不是 true 也不是 false。【validate】"
+        },
+        {
+          "code": "INVALID_EVENT",
+          "meaning": "事件本身不是对象或为空。【validate】"
+        },
+        {
+          "code": "INVALID_EVENT_KIND",
+          "meaning": "不是作答类记录：event.kind 必须严格等于 'quiz_attempt'；objective_attempt 只是派生分类。【validate】"
+        },
+        {
+          "code": "INVALID_CORRECT",
+          "meaning": "客观事件的 value.correct 不是布尔值。【validate】"
+        },
+        {
+          "code": "MISSING_EVENT_ID",
+          "meaning": "derive 信封缺少事件 id（eventId 或 id 均为空）。【derive envelope】"
+        },
+        {
+          "code": "MISSING_TS",
+          "meaning": "derive 信封缺少作答时间 ts。【derive envelope】"
+        },
+        {
+          "code": "INVALID_TS",
+          "meaning": "ts 不是字符串、不含 T 或 Date.parse 无法解析（要求 ISO 8601）。【derive envelope】"
+        },
+        {
+          "code": "MISSING_SESSION_ID",
+          "meaning": "derive 信封缺少练习场次 sessionId。【derive envelope】"
+        },
+        {
+          "code": "INVALID_KIND",
+          "meaning": "判分题 kind 不是 choice/fill（或 answerRule.type 无法识别）。【grade/derive】"
+        },
+        {
+          "code": "INVALID_ANSWER_RULE",
+          "meaning": "缺少可用 answerRule，或判分过程出现非「不支持归一化步骤」类异常。【grade/derive】"
+        },
+        {
+          "code": "UNSUPPORTED_NORMALIZE_STEP",
+          "meaning": "answerRule.normalize 含当前实现不支持的归一化步骤。【grade】"
+        },
+        {
+          "code": "INVALID_STORE",
+          "meaning": "appendQuizAttempt 的 store 不是对象。【append】"
+        },
+        {
+          "code": "APPEND_FAILED",
+          "meaning": "事件写入失败（append 返回 false、storage 写入抛错或无写入器）；异常被捕获，事件不落盘、不改 pendingQuestionIds/dueQueue/计数。【append】"
+        },
+        {
+          "code": "INTERNAL_ERROR",
+          "meaning": "deriveEvidenceEvent 捕获到未知异常，返回结构化拒绝而不抛出。【derive】"
+        }
+      ],
+      "envelope": {
+        "id": {
+          "path": "id",
+          "required": true,
+          "note": "事件编号；derive 从 eventId|id 读取；正式存储或调用方提供，候选不伪造。"
+        },
+        "sessionId": {
+          "path": "sessionId",
+          "required": true,
+          "note": "练习场次；候选不伪造。"
+        },
+        "ts": {
+          "path": "ts",
+          "required": true,
+          "note": "ISO 8601 带时区字符串。"
+        },
+        "note": "候选实现产出的标准事件体为 {id, ts, kind:\"quiz_attempt\", refs, value, sessionId}（deriveEvidenceEvent L347）；envelope 完整性只在 derive 入口强制，validateQuizAttemptEvent 本身只校验 kind/questionId/evidenceMode/value（第六棒回执缺口 6）。"
+      },
+      "runtimeObserved": {
+        "builtBy": "build-channel.mjs 动态 import 候选实现实测（纯函数，无写入）",
+        "fixtures": {
+          "correct": {
+            "g6IsObjectiveAttempt": true,
+            "classifyDerivedClass": "objective_attempt",
+            "classifyIsSelfAttempt": false,
+            "validateValid": true,
+            "validateDerivedClass": "objective_attempt",
+            "validateReason": null
+          },
+          "wrong": {
+            "g6IsObjectiveAttempt": true,
+            "classifyDerivedClass": "objective_attempt",
+            "classifyIsSelfAttempt": false,
+            "validateValid": true,
+            "validateDerivedClass": "objective_attempt",
+            "validateReason": null
+          },
+          "self": {
+            "g6IsObjectiveAttempt": false,
+            "classifyDerivedClass": "self_report",
+            "classifyIsSelfAttempt": true,
+            "validateValid": true,
+            "validateDerivedClass": "self_report",
+            "validateReason": null
+          },
+          "autoSelfConflict": {
+            "g6IsObjectiveAttempt": false,
+            "classifyDerivedClass": "self_report",
+            "classifyIsSelfAttempt": true,
+            "validateValid": false,
+            "validateDerivedClass": "none",
+            "validateReason": "EVIDENCE_MODE_AUTO_WITH_SELF_TRUE"
+          }
+        }
+      }
+    },
+    {
+      "id": "selfEventPolicy",
+      "kind": "policy",
+      "rule": "自评（value.self===true，或 refs.evidenceMode===\"self\"）不计掌握：不产生客观证据、不增加 objectiveAttempts/objectiveCorrectQuestions，只进 self 桶（appendQuizAttempt 仅增 selfCount）；P-209 学习卡（retrievalPrompts/calibration/fadeProtocol/errorClinic）与信心校准在自评/主观场景只作学习校准，不得作为掌握证据送 P-203。",
+      "source": [
+        "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs#isObjectiveAttempt/isSelfAttempt/appendQuizAttempt",
+        "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#/design/masteryPolicy"
+      ],
+      "v1MasteryPolicy": {
+        "selfReportIsNotMastery": true,
+        "masteryEvidenceSources": [
+          "P-200/P-203 客观作答证据",
+          "教师/审定人签核（如接入）"
+        ],
+        "note": "本层只给学习支架与排期建议，不写掌握状态、不替代 P-200 学习运行。"
+      },
+      "uiCopy": {
+        "label": "自评不计掌握",
+        "showsSelfVerdict": true,
+        "showsCorrectWrong": false,
+        "showsObjectiveRatio": false,
+        "verdictText": {
+          "pass": "自评档：已掌握",
+          "keep": "自评档：待巩固"
+        },
+        "note": "E05-10 要求真实 UI 走查：自评结果区只显示自评档，不显示客观对错/答对率；该真实走查尚未做（第六棒回执缺口 2）。"
+      },
+      "p209LearningCardUse": "P-209 题目学习卡的 calibration.before/after 信心比较只用于发现过度自信/低信心；calibration.masteryNote 原文：「校准不是掌握；掌握只认 P-200/P-203 的客观证据。」",
+      "subjectiveQuestions": {
+        "total": 51,
+        "note": "v1 口径 51 道主观/自评题（scoringMode 非 objective-auto）不给 R2 回炉资格；P-401 live 关系中 GK2026-SX-13 被标 subjective-self-or-teacher，同样不能走客观证据。"
+      }
+    },
+    {
+      "id": "anchorRules",
+      "kind": "rule",
+      "byEventField": {
+        "refs.questionId": {
+          "directEventAnchor": true,
+          "meaning": "G6 通过的客观事件自带 refs.questionId；用它在 v1 数据互通索引中可直接、稳定地锚到 question 层与 model 层回忆单元（均为 v1 正式导出 ID，非候选关系）。",
+          "layers": {
+            "question": {
+              "unitId": "<refs.questionId>",
+              "idPattern": "GK2026-*",
+              "unitCount": 164,
+              "match": "judgmentRecallUnits 中 layer===\"question\" 的 id 与 questionId 逐题相等（构建实测 164/164）",
+              "learningCardPointer": "学习吸收层.json#/questionLearningCards[questionId]（retrievalPrompts/fadeProtocol/errorClinic/calibration/spacing/interleaving/fiveStepScaffold）",
+              "promptKinds": [
+                "check",
+                "exclude",
+                "judge",
+                "recognize"
+              ]
+            },
+            "model": {
+              "unitIds": "indexes.byQuestionId[questionId].links.modelCardIds → MD-*（学习卡 questionLearningCards[].modelCardIds 同值，构建实测不一致 0）",
+              "idPattern": "MD-*",
+              "linkCount": 164,
+              "questionsWithLink": 164,
+              "missingModelUnit": 0,
+              "promptKinds": [
+                "check",
+                "exclude",
+                "judge",
+                "recognize"
+              ]
+            }
+          },
+          "v1ContentAttributionJoinOnly": {
+            "caveat": "以下两层在 v1 索引里有题级内容归因字段，可在 P-209 读侧 join 到回忆单元；但它们不是 P-203 事件字段、不是 P-401 正式题关系，禁止回写进 refs.typeId/refs.secId/refs.unitId，也不得据此宣称事件自带题型/复合锚。",
+            "type": {
+              "via": "indexes.byQuestionId[q].source.typeCardId → QT-*；反向索引 indexes.byTypeCardId[QT-*] = questionId[]（构建实测 164 题均有值、反向数组与题级字段完全一致、QT 单元 30 个）",
+              "unitCount": 30,
+              "questionsAttributed": 164,
+              "promptKinds": [
+                "check",
+                "exclude",
+                "judge",
+                "recognize"
+              ],
+              "namespaceWarning": "QT-* 是 v1 题型判断卡 id（如 QT-SX-CHOICE）；P-203 refs.typeId 是 P-401 节内题型编码（P-200 适配示例 SX-4-4-T1），两者不同命名空间，禁止伪造映射。"
+            },
+            "composite": {
+              "via": "indexes.byQuestionId[q].source.compositeIds → CP-*；反向 indexes.byCompositeId[CP-*] = questionId[]（构建实测 99 题/99 条链、全部命中 CP 单元、反向一致；其余 65 题无复合归因）",
+              "unitCount": 51,
+              "questionsAttributed": 99,
+              "linkCount": 99,
+              "promptKinds": [
+                "check",
+                "exclude",
+                "judge",
+                "recognize"
+              ],
+              "namespaceWarning": "复合卡归因来自 v1 判断逻辑库构建期关联（source.compositeIds），非 P-401 正式关系；不得写入 refs 或作为回炉分组 unitId。"
+            }
+          },
+          "unanchorable": {
+            "knowledge": {
+              "unitIdPattern": "P206-EXAM-*（知识层回忆单元，带 knowledgeCardId=SX-GN-* 与 p206RecordId）",
+              "unitCount": 825,
+              "reason": "题→考点无题号外键：indexes.byQuestionId[q].links.p206KnowledgeCards 全部为空数组（构建实测总链数 0），索引 summary.directQuestionKnowledgeLinks=0、pendingP401=true；知识层只能经 knowledgeCardId/p206RecordId 与 P-206 对齐，不能由 refs.questionId 直接锚定。",
+              "futurePath": "须等 P-401 正式题关系（secId/unitId/typeId）或 P-206/后续契约登记题→考点关系后，方可经关系间接锚定；P-200 候选合并包 160 条关系仅 candidate-not-official，不能当外键。",
+              "promptKinds": [
+                "exclude",
+                "judge",
+                "pitfall-check",
+                "recognize"
+              ]
+            }
+          }
+        },
+        "refs.typeId": {
+          "directEventAnchor": false,
+          "note": "P-203 事件可携带的 refs.typeId 是 P-401 题关系字段（节内题型码，如 SX-4-4-T1），当前无正式来源（P-401 live 仅 3/163 active）。它不直接对应 v1 题型卡 id QT-*；禁止用 v1 source.typeCardId 反填或伪造映射。若未来 P-401 关系给出 typeId↔QT-* 对照表，再按正式契约增补。"
+        },
+        "refs.secId": {
+          "directEventAnchor": false,
+          "note": "P-401 节 id（如 SX-4-4）；v1 索引无 secId 外键，不能从 GK2026 题号前缀臆造节归属。P-200 参考适配器要求由 context.questionRelations 注入，缺失报 E_SEC_ID。"
+        },
+        "refs.unitId": {
+          "directEventAnchor": false,
+          "note": "P-401 单元 id，是 P-204 relearnTask 分组键；v1 无该外键。P-204 回炉桥按 questionIds 消费，单元分组以 P-401 正式关系为准。"
+        },
+        "refs.evidenceMode": {
+          "directEventAnchor": false,
+          "note": "模式判别字段而非内容锚点：auto 才进入客观证据；self 只进自评桶；none 不产事件。"
+        },
+        "value.self": {
+          "directEventAnchor": false,
+          "note": "布尔判别字段：false 且其余 G6 条件满足才是客观证据；true 触发自评隔离策略。"
+        }
+      },
+      "honestLimits": [
+        "refs.questionId 作为 P-203 事件字段，可直接锚定的只有 question 层（单元 id=题号，164/164）与 model 层（links.modelCardIds→MD-*，164 链/164 题，0 缺失）。",
+        "type（QT-*，164 题有 v1 内容侧归因）与 composite（CP-*，99 题/99 链）在 v1 索引内确有题级关联字段且反向索引一致，但它们是 v1 构建期内容归因，不是 P-203 事件 refs 字段、不是 P-401 正式题关系；只能在 P-209 读侧做内容 join，不得写入 refs.typeId/secId/unitId，也不得宣称事件直接携带这些层的锚。",
+        "knowledge 层（P206-EXAM-* 825 个）没有任何题号外键（directQuestionKnowledgeLinks=0），questionId 不能直接锚定考点/考法层；题→考点保持 pending-official，等待 P-401 关系或后续契约。",
+        "refs.typeId/refs.secId/refs.unitId/refs.level/subject 的正式来源是 P-401 questionRelations；live 仅 3/163 active（GK2026-SX-06/13/19），P-200 候选包 160 条一律 candidate-not-official，不得冒充正式关系或用于写 P-203/P-204。",
+        "P-203 E04/E05 仍是归档待命的候选实现（169/169 真测试），应用层未接入、learning-evidence.json 未登记；本通道只给只读形状/门槛/锚指针，不提供正式写入路径，所有作答样例均 fixtureOnly。",
+        "P-209 学习正文（提示句/渐隐/错因门诊/间隔建议）唯一源是 v1 学习吸收层.json；本通道只放 ID 与 JSON 路径指针，不复制正文、不直写 P-204 排期。",
+        "客观证据资格还受题型范围约束：v1 113 题 scoringMode=objective-auto 可走 auto 判分；51 道主观/自评题（含 P-401 标 subjective-self-or-teacher 的 GK2026-SX-13）只做校准，不产生客观证据与 R2 回炉资格。"
+      ]
+    },
+    {
+      "id": "evidenceToReviewLoop",
+      "kind": "loop",
+      "chain": [
+        {
+          "step": 1,
+          "actor": "P-203",
+          "action": "客观作答产生 quiz_attempt：G6 门槛通过（kind=quiz_attempt + refs.questionId + refs.evidenceMode=auto + value.self===false）后派生 objective_attempt；自评事件只进 self_report。",
+          "source": "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs#isObjectiveAttempt"
+        },
+        {
+          "step": 2,
+          "actor": "P-204",
+          "action": "客观错题进入 relearnTask（questionIds 保留题号，reasonCode=R2_RELEARN，按 P-401 unitId 分组；R2 只对客观错题，主观/自评不给资格）。P-204 relearn-path.mjs 候选未合入且现行门槛较宽，对齐见 proposals。",
+          "source": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs（只读，本通道不修改）"
+        },
+        {
+          "step": 3,
+          "actor": "P-209 v2 回炉接口桥",
+          "action": "按 questionIds/questionId 回查 v1 学习吸收层：question/model 层回忆单元、题目学习卡的 errorClinic 错因门诊、fadeProtocol 三阶段渐隐、spacing 间隔建议（1/3/7/14/30 天，仅建议，实际排期归 P-204 dueQueue）；正文不复制，指针指向 v1。",
+          "source": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#/questionLearningCards"
+        },
+        {
+          "step": 4,
+          "actor": "P-203",
+          "action": "再次客观作答并通过 G6 门槛，形成新的客观证据；P-204 据证据判定状态变化（E06 做题后状态变化回归尚未启动）。",
+          "source": "状态/P-203.json（E06 待启动）"
+        }
+      ],
+      "note": "掌握只认客观证据（P-203/P-200 客观作答；教师签核如接入另计）；自评、信心校准、学习卡浏览、间隔建议均不计掌握。闭环中 P-209 只供给按题号的内容锚与学习支架，不拥有证据引擎、不写回炉/调度状态。",
+      "feedbackGate": "G6 门槛是闭环唯一的客观证据入口；任何 self=true 或 evidenceMode!=auto 的事件不得触发 R2 错题回炉与掌握状态变化。"
+    }
+  ],
+  "samples": {
+    "fixtureQuizAttemptAuto": {
+      "fixtureOnly": true,
+      "note": "合成样例：题号 GK2026-SX-01 来自 v1 真实索引（choice/objective-auto），但作答 id/sessionId/ts/response 均为 fixture，不代表任何真实作答或证据；不得写入正式事件存储。",
+      "correct": {
+        "fixtureOnly": true,
+        "event": {
+          "id": "fixture-evt-auto-correct-001",
+          "ts": "2027-01-01T09:30:00+08:00",
+          "kind": "quiz_attempt",
+          "sessionId": "fixture-session-20270101-01",
+          "refs": {
+            "questionId": "GK2026-SX-01",
+            "subject": "SX",
+            "evidenceMode": "auto",
+            "title": "统计·中位数（fixture 题面来自 v1 索引，作答为合成数据）"
+          },
+          "value": {
+            "mode": "practice",
+            "self": false,
+            "correct": true,
+            "result": "correct",
+            "gradedBy": "auto",
+            "answerRuleVersion": "single-choice-v1",
+            "response": "B"
+          }
+        },
+        "expected": "G6 通过：isObjectiveAttempt=true，derivedClass=objective_attempt，validate valid=true；append 成功时增 objectiveAttempts，correct=true 再增 objectiveCorrectQuestions（本构建未调用 append）。",
+        "observed": {
+          "g6IsObjectiveAttempt": true,
+          "classifyDerivedClass": "objective_attempt",
+          "classifyIsSelfAttempt": false,
+          "validateValid": true,
+          "validateDerivedClass": "objective_attempt",
+          "validateReason": null
+        }
+      },
+      "wrong": {
+        "fixtureOnly": true,
+        "event": {
+          "id": "fixture-evt-auto-wrong-001",
+          "ts": "2027-01-01T09:31:00+08:00",
+          "kind": "quiz_attempt",
+          "sessionId": "fixture-session-20270101-01",
+          "refs": {
+            "questionId": "GK2026-SX-01",
+            "subject": "SX",
+            "evidenceMode": "auto",
+            "errorTag": "错因未标",
+            "title": "统计·中位数（fixture 题面来自 v1 索引，作答为合成数据）"
+          },
+          "value": {
+            "mode": "practice",
+            "self": false,
+            "correct": false,
+            "result": "wrong",
+            "gradedBy": "auto",
+            "answerRuleVersion": "single-choice-v1",
+            "response": "A"
+          }
+        },
+        "expected": "G6 通过：isObjectiveAttempt=true，derivedClass=objective_attempt，correct=false/result=wrong；错题可作为 P-204 R2 relearnTask.questionIds 的输入候选（仍须 P-204/P-401 正式接线）。",
+        "observed": {
+          "g6IsObjectiveAttempt": true,
+          "classifyDerivedClass": "objective_attempt",
+          "classifyIsSelfAttempt": false,
+          "validateValid": true,
+          "validateDerivedClass": "objective_attempt",
+          "validateReason": null
+        }
+      }
+    },
+    "fixtureQuizAttemptSelf": {
+      "fixtureOnly": true,
+      "note": "合成自评样例：value 为 self 严格五键；预期被客观证据门槛拒绝（G6=false），但作为合法 self_report 被 validate 接受，仅进 self 桶。",
+      "event": {
+        "id": "fixture-evt-self-001",
+        "ts": "2027-01-01T09:32:00+08:00",
+        "kind": "quiz_attempt",
+        "sessionId": "fixture-session-20270101-01",
+        "refs": {
+          "questionId": "GK2026-SX-01",
+          "subject": "SX",
+          "evidenceMode": "self",
+          "title": "统计·中位数（fixture 自评，非客观证据）"
+        },
+        "value": {
+          "correct": null,
+          "result": "self",
+          "selfVerdict": "pass",
+          "mode": "practice",
+          "self": true
+        }
+      },
+      "expected": "客观证据门槛拒绝：isObjectiveAttempt=false、classifyQuizAttemptEvent.derivedClass=self_report；validateQuizAttemptEvent valid=true/reason=null；append 仅增 selfCount，不增客观计数、不产生 R2。UI 文案为「自评不计掌握」。",
+      "observed": {
+        "g6IsObjectiveAttempt": false,
+        "classifyDerivedClass": "self_report",
+        "classifyIsSelfAttempt": true,
+        "validateValid": true,
+        "validateDerivedClass": "self_report",
+        "validateReason": null
+      }
+    },
+    "fixtureAutoWithSelfTrueRejected": {
+      "fixtureOnly": true,
+      "note": "合成反例：auto 模式却带 self=true，用于演示模式/标记矛盾拒绝码。",
+      "event": {
+        "id": "fixture-evt-auto-self-conflict-001",
+        "ts": "2027-01-01T09:33:00+08:00",
+        "kind": "quiz_attempt",
+        "sessionId": "fixture-session-20270101-01",
+        "refs": {
+          "questionId": "GK2026-SX-01",
+          "subject": "SX",
+          "evidenceMode": "auto"
+        },
+        "value": {
+          "self": true,
+          "correct": null,
+          "result": "self",
+          "selfVerdict": "pass",
+          "mode": "practice"
+        }
+      },
+      "expected": "validate 拒绝：valid=false、validateDerivedClass=none、reason=EVIDENCE_MODE_AUTO_WITH_SELF_TRUE，不写入；注意 classifyQuizAttemptEvent 因先判 isSelfAttempt 会把它标为 self_report（分类函数不做模式一致性校验），但该事件校验无效，不得进 self 桶计数。",
+      "observed": {
+        "g6IsObjectiveAttempt": false,
+        "classifyDerivedClass": "self_report",
+        "classifyIsSelfAttempt": true,
+        "validateValid": false,
+        "validateDerivedClass": "none",
+        "validateReason": "EVIDENCE_MODE_AUTO_WITH_SELF_TRUE"
+      }
+    }
+  },
+  "byQuestionId": {
+    "GK2026-SX-01": {
+      "questionId": "GK2026-SX-01",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-01"
+        ],
+        "model": [
+          "MD-SX-01"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-02": {
+      "questionId": "GK2026-SX-02",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-02"
+        ],
+        "model": [
+          "MD-SX-02"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-03": {
+      "questionId": "GK2026-SX-03",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-01"
+        ],
+        "question": [
+          "GK2026-SX-03"
+        ],
+        "model": [
+          "MD-SX-03"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-04": {
+      "questionId": "GK2026-SX-04",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-04"
+        ],
+        "model": [
+          "MD-SX-04"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-05": {
+      "questionId": "GK2026-SX-05",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-05"
+        ],
+        "model": [
+          "MD-SX-05"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-06": {
+      "questionId": "GK2026-SX-06",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-02"
+        ],
+        "question": [
+          "GK2026-SX-06"
+        ],
+        "model": [
+          "MD-SX-06"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-07": {
+      "questionId": "GK2026-SX-07",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-03"
+        ],
+        "question": [
+          "GK2026-SX-07"
+        ],
+        "model": [
+          "MD-SX-07"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-08": {
+      "questionId": "GK2026-SX-08",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-04"
+        ],
+        "question": [
+          "GK2026-SX-08"
+        ],
+        "model": [
+          "MD-SX-08"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-09": {
+      "questionId": "GK2026-SX-09",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-09"
+        ],
+        "model": [
+          "MD-SX-09"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-10": {
+      "questionId": "GK2026-SX-10",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-10"
+        ],
+        "model": [
+          "MD-SX-10"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-11": {
+      "questionId": "GK2026-SX-11",
+      "subjectCode": "SX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SX-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-11"
+        ],
+        "model": [
+          "MD-SX-11"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-12": {
+      "questionId": "GK2026-SX-12",
+      "subjectCode": "SX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SX-FILL"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-12"
+        ],
+        "model": [
+          "MD-SX-12"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-13": {
+      "questionId": "GK2026-SX-13",
+      "subjectCode": "SX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SX-FILL"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SX-13"
+        ],
+        "model": [
+          "MD-SX-13"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-14": {
+      "questionId": "GK2026-SX-14",
+      "subjectCode": "SX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SX-FILL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-05"
+        ],
+        "question": [
+          "GK2026-SX-14"
+        ],
+        "model": [
+          "MD-SX-14"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-15": {
+      "questionId": "GK2026-SX-15",
+      "subjectCode": "SX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-06"
+        ],
+        "question": [
+          "GK2026-SX-15"
+        ],
+        "model": [
+          "MD-SX-15"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-16": {
+      "questionId": "GK2026-SX-16",
+      "subjectCode": "SX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-07"
+        ],
+        "question": [
+          "GK2026-SX-16"
+        ],
+        "model": [
+          "MD-SX-16"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-17": {
+      "questionId": "GK2026-SX-17",
+      "subjectCode": "SX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-08"
+        ],
+        "question": [
+          "GK2026-SX-17"
+        ],
+        "model": [
+          "MD-SX-17"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-18": {
+      "questionId": "GK2026-SX-18",
+      "subjectCode": "SX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-09"
+        ],
+        "question": [
+          "GK2026-SX-18"
+        ],
+        "model": [
+          "MD-SX-18"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SX-19": {
+      "questionId": "GK2026-SX-19",
+      "subjectCode": "SX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SX-SOLVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SX-10"
+        ],
+        "question": [
+          "GK2026-SX-19"
+        ],
+        "model": [
+          "MD-SX-19"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-01": {
+      "questionId": "GK2026-HX-01",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-01"
+        ],
+        "model": [
+          "MD-HX-01"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-02": {
+      "questionId": "GK2026-HX-02",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-02"
+        ],
+        "model": [
+          "MD-HX-02"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-03": {
+      "questionId": "GK2026-HX-03",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-03"
+        ],
+        "model": [
+          "MD-HX-03"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-04": {
+      "questionId": "GK2026-HX-04",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-04"
+        ],
+        "model": [
+          "MD-HX-04"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-05": {
+      "questionId": "GK2026-HX-05",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-01"
+        ],
+        "question": [
+          "GK2026-HX-05"
+        ],
+        "model": [
+          "MD-HX-05"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-06": {
+      "questionId": "GK2026-HX-06",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-02"
+        ],
+        "question": [
+          "GK2026-HX-06"
+        ],
+        "model": [
+          "MD-HX-06"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-07": {
+      "questionId": "GK2026-HX-07",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-07"
+        ],
+        "model": [
+          "MD-HX-07"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-08": {
+      "questionId": "GK2026-HX-08",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-08"
+        ],
+        "model": [
+          "MD-HX-08"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-09": {
+      "questionId": "GK2026-HX-09",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-09"
+        ],
+        "model": [
+          "MD-HX-09"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-10": {
+      "questionId": "GK2026-HX-10",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-10"
+        ],
+        "model": [
+          "MD-HX-10"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-11": {
+      "questionId": "GK2026-HX-11",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-11"
+        ],
+        "model": [
+          "MD-HX-11"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-12": {
+      "questionId": "GK2026-HX-12",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-12"
+        ],
+        "model": [
+          "MD-HX-12"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-13": {
+      "questionId": "GK2026-HX-13",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-HX-13"
+        ],
+        "model": [
+          "MD-HX-13"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-14": {
+      "questionId": "GK2026-HX-14",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-03"
+        ],
+        "question": [
+          "GK2026-HX-14"
+        ],
+        "model": [
+          "MD-HX-14"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-15": {
+      "questionId": "GK2026-HX-15",
+      "subjectCode": "HX",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-HX-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-04"
+        ],
+        "question": [
+          "GK2026-HX-15"
+        ],
+        "model": [
+          "MD-HX-15"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-16": {
+      "questionId": "GK2026-HX-16",
+      "subjectCode": "HX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-HX-INDUSTRY"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-05"
+        ],
+        "question": [
+          "GK2026-HX-16"
+        ],
+        "model": [
+          "MD-HX-16"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-17": {
+      "questionId": "GK2026-HX-17",
+      "subjectCode": "HX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-HX-ORGANIC"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-06"
+        ],
+        "question": [
+          "GK2026-HX-17"
+        ],
+        "model": [
+          "MD-HX-17"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-18": {
+      "questionId": "GK2026-HX-18",
+      "subjectCode": "HX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-HX-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-07"
+        ],
+        "question": [
+          "GK2026-HX-18"
+        ],
+        "model": [
+          "MD-HX-18"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-HX-19": {
+      "questionId": "GK2026-HX-19",
+      "subjectCode": "HX",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-HX-PRINCIPLE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-HX-08"
+        ],
+        "question": [
+          "GK2026-HX-19"
+        ],
+        "model": [
+          "MD-HX-19"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-01": {
+      "questionId": "GK2026-SW-01",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-01"
+        ],
+        "model": [
+          "MD-SW-01"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-02": {
+      "questionId": "GK2026-SW-02",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-02"
+        ],
+        "model": [
+          "MD-SW-02"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-03": {
+      "questionId": "GK2026-SW-03",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-03"
+        ],
+        "model": [
+          "MD-SW-03"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-04": {
+      "questionId": "GK2026-SW-04",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-01"
+        ],
+        "question": [
+          "GK2026-SW-04"
+        ],
+        "model": [
+          "MD-SW-04"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-05": {
+      "questionId": "GK2026-SW-05",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-05"
+        ],
+        "model": [
+          "MD-SW-05"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-06": {
+      "questionId": "GK2026-SW-06",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-02"
+        ],
+        "question": [
+          "GK2026-SW-06"
+        ],
+        "model": [
+          "MD-SW-06"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-07": {
+      "questionId": "GK2026-SW-07",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-07"
+        ],
+        "model": [
+          "MD-SW-07"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-08": {
+      "questionId": "GK2026-SW-08",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-03"
+        ],
+        "question": [
+          "GK2026-SW-08"
+        ],
+        "model": [
+          "MD-SW-08"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-09": {
+      "questionId": "GK2026-SW-09",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-09"
+        ],
+        "model": [
+          "MD-SW-09"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-10": {
+      "questionId": "GK2026-SW-10",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-04"
+        ],
+        "question": [
+          "GK2026-SW-10"
+        ],
+        "model": [
+          "MD-SW-10"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-11": {
+      "questionId": "GK2026-SW-11",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-11"
+        ],
+        "model": [
+          "MD-SW-11"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-12": {
+      "questionId": "GK2026-SW-12",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-12"
+        ],
+        "question": [
+          "GK2026-SW-12"
+        ],
+        "model": [
+          "MD-SW-12"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-13": {
+      "questionId": "GK2026-SW-13",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-SW-13"
+        ],
+        "model": [
+          "MD-SW-13"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-14": {
+      "questionId": "GK2026-SW-14",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-05"
+        ],
+        "question": [
+          "GK2026-SW-14"
+        ],
+        "model": [
+          "MD-SW-14"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-15": {
+      "questionId": "GK2026-SW-15",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-13"
+        ],
+        "question": [
+          "GK2026-SW-15"
+        ],
+        "model": [
+          "MD-SW-15"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-16": {
+      "questionId": "GK2026-SW-16",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-06"
+        ],
+        "question": [
+          "GK2026-SW-16"
+        ],
+        "model": [
+          "MD-SW-16"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-17": {
+      "questionId": "GK2026-SW-17",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-07"
+        ],
+        "question": [
+          "GK2026-SW-17"
+        ],
+        "model": [
+          "MD-SW-17"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-18": {
+      "questionId": "GK2026-SW-18",
+      "subjectCode": "SW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-SW-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-08"
+        ],
+        "question": [
+          "GK2026-SW-18"
+        ],
+        "model": [
+          "MD-SW-18"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-19": {
+      "questionId": "GK2026-SW-19",
+      "subjectCode": "SW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SW-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-09"
+        ],
+        "question": [
+          "GK2026-SW-19"
+        ],
+        "model": [
+          "MD-SW-19"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-20": {
+      "questionId": "GK2026-SW-20",
+      "subjectCode": "SW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SW-FILL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-14"
+        ],
+        "question": [
+          "GK2026-SW-20"
+        ],
+        "model": [
+          "MD-SW-20"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-21": {
+      "questionId": "GK2026-SW-21",
+      "subjectCode": "SW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SW-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-10"
+        ],
+        "question": [
+          "GK2026-SW-21"
+        ],
+        "model": [
+          "MD-SW-21"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-SW-22": {
+      "questionId": "GK2026-SW-22",
+      "subjectCode": "SW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-SW-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-SW-11"
+        ],
+        "question": [
+          "GK2026-SW-22"
+        ],
+        "model": [
+          "MD-SW-22"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-01": {
+      "questionId": "GK2026-YY-01",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-01"
+        ],
+        "model": [
+          "MD-YY-01"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-02": {
+      "questionId": "GK2026-YY-02",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-02"
+        ],
+        "model": [
+          "MD-YY-02"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-03": {
+      "questionId": "GK2026-YY-03",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-03"
+        ],
+        "model": [
+          "MD-YY-03"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-04": {
+      "questionId": "GK2026-YY-04",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-04"
+        ],
+        "model": [
+          "MD-YY-04"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-05": {
+      "questionId": "GK2026-YY-05",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-05"
+        ],
+        "model": [
+          "MD-YY-05"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-06": {
+      "questionId": "GK2026-YY-06",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-06"
+        ],
+        "model": [
+          "MD-YY-06"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-07": {
+      "questionId": "GK2026-YY-07",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-07"
+        ],
+        "model": [
+          "MD-YY-07"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-08": {
+      "questionId": "GK2026-YY-08",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-08"
+        ],
+        "model": [
+          "MD-YY-08"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-09": {
+      "questionId": "GK2026-YY-09",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-09"
+        ],
+        "model": [
+          "MD-YY-09"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-10": {
+      "questionId": "GK2026-YY-10",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-10"
+        ],
+        "model": [
+          "MD-YY-10"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-11": {
+      "questionId": "GK2026-YY-11",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-11"
+        ],
+        "model": [
+          "MD-YY-11"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-12": {
+      "questionId": "GK2026-YY-12",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-12"
+        ],
+        "model": [
+          "MD-YY-12"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-13": {
+      "questionId": "GK2026-YY-13",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-13"
+        ],
+        "model": [
+          "MD-YY-13"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-14": {
+      "questionId": "GK2026-YY-14",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-14"
+        ],
+        "model": [
+          "MD-YY-14"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-15": {
+      "questionId": "GK2026-YY-15",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-15"
+        ],
+        "model": [
+          "MD-YY-15"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-16": {
+      "questionId": "GK2026-YY-16",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-16"
+        ],
+        "model": [
+          "MD-YY-16"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-17": {
+      "questionId": "GK2026-YY-17",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-17"
+        ],
+        "model": [
+          "MD-YY-17"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-18": {
+      "questionId": "GK2026-YY-18",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-18"
+        ],
+        "model": [
+          "MD-YY-18"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-19": {
+      "questionId": "GK2026-YY-19",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-19"
+        ],
+        "model": [
+          "MD-YY-19"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-20": {
+      "questionId": "GK2026-YY-20",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-LISTENING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-20"
+        ],
+        "model": [
+          "MD-YY-20"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-21": {
+      "questionId": "GK2026-YY-21",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-21"
+        ],
+        "model": [
+          "MD-YY-21"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-22": {
+      "questionId": "GK2026-YY-22",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-22"
+        ],
+        "model": [
+          "MD-YY-22"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-23": {
+      "questionId": "GK2026-YY-23",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-23"
+        ],
+        "model": [
+          "MD-YY-23"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-24": {
+      "questionId": "GK2026-YY-24",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-24"
+        ],
+        "model": [
+          "MD-YY-24"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-25": {
+      "questionId": "GK2026-YY-25",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-25"
+        ],
+        "model": [
+          "MD-YY-25"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-26": {
+      "questionId": "GK2026-YY-26",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-26"
+        ],
+        "model": [
+          "MD-YY-26"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-27": {
+      "questionId": "GK2026-YY-27",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-27"
+        ],
+        "model": [
+          "MD-YY-27"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-28": {
+      "questionId": "GK2026-YY-28",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-28"
+        ],
+        "model": [
+          "MD-YY-28"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-29": {
+      "questionId": "GK2026-YY-29",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-29"
+        ],
+        "model": [
+          "MD-YY-29"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-30": {
+      "questionId": "GK2026-YY-30",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-30"
+        ],
+        "model": [
+          "MD-YY-30"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-31": {
+      "questionId": "GK2026-YY-31",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-31"
+        ],
+        "model": [
+          "MD-YY-31"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-32": {
+      "questionId": "GK2026-YY-32",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-32"
+        ],
+        "model": [
+          "MD-YY-32"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-33": {
+      "questionId": "GK2026-YY-33",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YY-33"
+        ],
+        "model": [
+          "MD-YY-33"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-34": {
+      "questionId": "GK2026-YY-34",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-34"
+        ],
+        "model": [
+          "MD-YY-34"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-35": {
+      "questionId": "GK2026-YY-35",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-READING"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-04"
+        ],
+        "question": [
+          "GK2026-YY-35"
+        ],
+        "model": [
+          "MD-YY-35"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-36": {
+      "questionId": "GK2026-YY-36",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-36"
+        ],
+        "model": [
+          "MD-YY-36"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-37": {
+      "questionId": "GK2026-YY-37",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-37"
+        ],
+        "model": [
+          "MD-YY-37"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-38": {
+      "questionId": "GK2026-YY-38",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-38"
+        ],
+        "model": [
+          "MD-YY-38"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-39": {
+      "questionId": "GK2026-YY-39",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-39"
+        ],
+        "model": [
+          "MD-YY-39"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-40": {
+      "questionId": "GK2026-YY-40",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-SEVENFIVE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-01"
+        ],
+        "question": [
+          "GK2026-YY-40"
+        ],
+        "model": [
+          "MD-YY-40"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-41": {
+      "questionId": "GK2026-YY-41",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-41"
+        ],
+        "model": [
+          "MD-YY-41"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-42": {
+      "questionId": "GK2026-YY-42",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-42"
+        ],
+        "model": [
+          "MD-YY-42"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-43": {
+      "questionId": "GK2026-YY-43",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-43"
+        ],
+        "model": [
+          "MD-YY-43"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-44": {
+      "questionId": "GK2026-YY-44",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-44"
+        ],
+        "model": [
+          "MD-YY-44"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-45": {
+      "questionId": "GK2026-YY-45",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-45"
+        ],
+        "model": [
+          "MD-YY-45"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-46": {
+      "questionId": "GK2026-YY-46",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-46"
+        ],
+        "model": [
+          "MD-YY-46"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-47": {
+      "questionId": "GK2026-YY-47",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-47"
+        ],
+        "model": [
+          "MD-YY-47"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-48": {
+      "questionId": "GK2026-YY-48",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-48"
+        ],
+        "model": [
+          "MD-YY-48"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-49": {
+      "questionId": "GK2026-YY-49",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-49"
+        ],
+        "model": [
+          "MD-YY-49"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-50": {
+      "questionId": "GK2026-YY-50",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-50"
+        ],
+        "model": [
+          "MD-YY-50"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-51": {
+      "questionId": "GK2026-YY-51",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-51"
+        ],
+        "model": [
+          "MD-YY-51"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-52": {
+      "questionId": "GK2026-YY-52",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-52"
+        ],
+        "model": [
+          "MD-YY-52"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-53": {
+      "questionId": "GK2026-YY-53",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-53"
+        ],
+        "model": [
+          "MD-YY-53"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-54": {
+      "questionId": "GK2026-YY-54",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-54"
+        ],
+        "model": [
+          "MD-YY-54"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-55": {
+      "questionId": "GK2026-YY-55",
+      "subjectCode": "YY",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YY-CLOZE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-02"
+        ],
+        "question": [
+          "GK2026-YY-55"
+        ],
+        "model": [
+          "MD-YY-55"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-56": {
+      "questionId": "GK2026-YY-56",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-56"
+        ],
+        "model": [
+          "MD-YY-56"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-57": {
+      "questionId": "GK2026-YY-57",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-57"
+        ],
+        "model": [
+          "MD-YY-57"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-58": {
+      "questionId": "GK2026-YY-58",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-58"
+        ],
+        "model": [
+          "MD-YY-58"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-59": {
+      "questionId": "GK2026-YY-59",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-59"
+        ],
+        "model": [
+          "MD-YY-59"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-60": {
+      "questionId": "GK2026-YY-60",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-60"
+        ],
+        "model": [
+          "MD-YY-60"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-61": {
+      "questionId": "GK2026-YY-61",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-61"
+        ],
+        "model": [
+          "MD-YY-61"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-62": {
+      "questionId": "GK2026-YY-62",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-62"
+        ],
+        "model": [
+          "MD-YY-62"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-63": {
+      "questionId": "GK2026-YY-63",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-63"
+        ],
+        "model": [
+          "MD-YY-63"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-64": {
+      "questionId": "GK2026-YY-64",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-64"
+        ],
+        "model": [
+          "MD-YY-64"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-65": {
+      "questionId": "GK2026-YY-65",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-GRAMMAR"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-03"
+        ],
+        "question": [
+          "GK2026-YY-65"
+        ],
+        "model": [
+          "MD-YY-65"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-66": {
+      "questionId": "GK2026-YY-66",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-APPWRITE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-05"
+        ],
+        "question": [
+          "GK2026-YY-66"
+        ],
+        "model": [
+          "MD-YY-66"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YY-67": {
+      "questionId": "GK2026-YY-67",
+      "subjectCode": "YY",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YY-CONTINUATION"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YY-06"
+        ],
+        "question": [
+          "GK2026-YY-67"
+        ],
+        "model": [
+          "MD-YY-67"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-01": {
+      "questionId": "GK2026-YW-01",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-01"
+        ],
+        "model": [
+          "MD-YW-01"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-02": {
+      "questionId": "GK2026-YW-02",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-02"
+        ],
+        "model": [
+          "MD-YW-02"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-03": {
+      "questionId": "GK2026-YW-03",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-03"
+        ],
+        "model": [
+          "MD-YW-03"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-04": {
+      "questionId": "GK2026-YW-04",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-04"
+        ],
+        "model": [
+          "MD-YW-04"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-05": {
+      "questionId": "GK2026-YW-05",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-INFO"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-01"
+        ],
+        "question": [
+          "GK2026-YW-05"
+        ],
+        "model": [
+          "MD-YW-05"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-06": {
+      "questionId": "GK2026-YW-06",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-LIT"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-02"
+        ],
+        "question": [
+          "GK2026-YW-06"
+        ],
+        "model": [
+          "MD-YW-06"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-07": {
+      "questionId": "GK2026-YW-07",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-LIT"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-02"
+        ],
+        "question": [
+          "GK2026-YW-07"
+        ],
+        "model": [
+          "MD-YW-07"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-08": {
+      "questionId": "GK2026-YW-08",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-LIT"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-02"
+        ],
+        "question": [
+          "GK2026-YW-08"
+        ],
+        "model": [
+          "MD-YW-08"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-09": {
+      "questionId": "GK2026-YW-09",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-LIT"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-02"
+        ],
+        "question": [
+          "GK2026-YW-09"
+        ],
+        "model": [
+          "MD-YW-09"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-10": {
+      "questionId": "GK2026-YW-10",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-10"
+        ],
+        "model": [
+          "MD-YW-10"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-11": {
+      "questionId": "GK2026-YW-11",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-11"
+        ],
+        "model": [
+          "MD-YW-11"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-12": {
+      "questionId": "GK2026-YW-12",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-12"
+        ],
+        "model": [
+          "MD-YW-12"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-13": {
+      "questionId": "GK2026-YW-13",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-13"
+        ],
+        "model": [
+          "MD-YW-13"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-14": {
+      "questionId": "GK2026-YW-14",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-CLASSICAL"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-03"
+        ],
+        "question": [
+          "GK2026-YW-14"
+        ],
+        "model": [
+          "MD-YW-14"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-15": {
+      "questionId": "GK2026-YW-15",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-POETRY"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-04"
+        ],
+        "question": [
+          "GK2026-YW-15"
+        ],
+        "model": [
+          "MD-YW-15"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-16": {
+      "questionId": "GK2026-YW-16",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-POETRY"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-04"
+        ],
+        "question": [
+          "GK2026-YW-16"
+        ],
+        "model": [
+          "MD-YW-16"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-17": {
+      "questionId": "GK2026-YW-17",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-DICTATION"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-YW-17"
+        ],
+        "model": [
+          "MD-YW-17"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-18": {
+      "questionId": "GK2026-YW-18",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-LANGUAGE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-05"
+        ],
+        "question": [
+          "GK2026-YW-18"
+        ],
+        "model": [
+          "MD-YW-18"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-19": {
+      "questionId": "GK2026-YW-19",
+      "subjectCode": "YW",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-YW-LANGUAGE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-05"
+        ],
+        "question": [
+          "GK2026-YW-19"
+        ],
+        "model": [
+          "MD-YW-19"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-20": {
+      "questionId": "GK2026-YW-20",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-LANGUAGE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-05"
+        ],
+        "question": [
+          "GK2026-YW-20"
+        ],
+        "model": [
+          "MD-YW-20"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-21": {
+      "questionId": "GK2026-YW-21",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-LANGUAGE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-05"
+        ],
+        "question": [
+          "GK2026-YW-21"
+        ],
+        "model": [
+          "MD-YW-21"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-YW-22": {
+      "questionId": "GK2026-YW-22",
+      "subjectCode": "YW",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-YW-ESSAY"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-YW-06"
+        ],
+        "question": [
+          "GK2026-YW-22"
+        ],
+        "model": [
+          "MD-YW-22"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-01": {
+      "questionId": "GK2026-WL-01",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-01"
+        ],
+        "model": [
+          "MD-WL-01"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-02": {
+      "questionId": "GK2026-WL-02",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-02"
+        ],
+        "model": [
+          "MD-WL-02"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-03": {
+      "questionId": "GK2026-WL-03",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-03"
+        ],
+        "model": [
+          "MD-WL-03"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-04": {
+      "questionId": "GK2026-WL-04",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-01"
+        ],
+        "question": [
+          "GK2026-WL-04"
+        ],
+        "model": [
+          "MD-WL-04"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-05": {
+      "questionId": "GK2026-WL-05",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-05"
+        ],
+        "model": [
+          "MD-WL-05"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-06": {
+      "questionId": "GK2026-WL-06",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-06"
+        ],
+        "model": [
+          "MD-WL-06"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-07": {
+      "questionId": "GK2026-WL-07",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-CHOICE"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-05"
+        ],
+        "question": [
+          "GK2026-WL-07"
+        ],
+        "model": [
+          "MD-WL-07"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-08": {
+      "questionId": "GK2026-WL-08",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-06"
+        ],
+        "question": [
+          "GK2026-WL-08"
+        ],
+        "model": [
+          "MD-WL-08"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-09": {
+      "questionId": "GK2026-WL-09",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-07"
+        ],
+        "question": [
+          "GK2026-WL-09"
+        ],
+        "model": [
+          "MD-WL-09"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-10": {
+      "questionId": "GK2026-WL-10",
+      "subjectCode": "WL",
+      "scoringMode": "objective-auto",
+      "evidenceEligible": true,
+      "evidenceEligibleNote": "可产生 P-203 客观证据（quiz_attempt，auto）",
+      "anchors": {
+        "type": [
+          "QT-WL-MULTI"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-02"
+        ],
+        "question": [
+          "GK2026-WL-10"
+        ],
+        "model": [
+          "MD-WL-10"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-11": {
+      "questionId": "GK2026-WL-11",
+      "subjectCode": "WL",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-WL-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-11"
+        ],
+        "model": [
+          "MD-WL-11"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-12": {
+      "questionId": "GK2026-WL-12",
+      "subjectCode": "WL",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-WL-EXPLAB"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-12"
+        ],
+        "model": [
+          "MD-WL-12"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-13": {
+      "questionId": "GK2026-WL-13",
+      "subjectCode": "WL",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-WL-CALC"
+        ],
+        "knowledge": [],
+        "composite": [],
+        "question": [
+          "GK2026-WL-13"
+        ],
+        "model": [
+          "MD-WL-13"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-14": {
+      "questionId": "GK2026-WL-14",
+      "subjectCode": "WL",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-WL-CALC"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-03"
+        ],
+        "question": [
+          "GK2026-WL-14"
+        ],
+        "model": [
+          "MD-WL-14"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    },
+    "GK2026-WL-15": {
+      "questionId": "GK2026-WL-15",
+      "subjectCode": "WL",
+      "scoringMode": "subjective-self-or-teacher",
+      "evidenceEligible": false,
+      "evidenceEligibleNote": "主观/自评题：自评永不计掌握，不产生客观证据（仍可作校准）",
+      "anchors": {
+        "type": [
+          "QT-WL-CALC"
+        ],
+        "knowledge": [],
+        "composite": [
+          "CP-WL-04"
+        ],
+        "question": [
+          "GK2026-WL-15"
+        ],
+        "model": [
+          "MD-WL-15"
+        ]
+      },
+      "anchoredDirectlyByEventQuestionId": [
+        "question",
+        "model"
+      ],
+      "linkedViaV1IndexQuestionFields": [
+        "type",
+        "composite"
+      ],
+      "knowledgeLayer": "unlinked-no-external-key"
+    }
+  },
+  "summary": {
+    "questions": 164,
+    "evidenceEligible": 113,
+    "evidenceNotEligible": 51,
+    "anchoredLayers": [
+      "question",
+      "model"
+    ],
+    "linkedViaV1IndexLayers": [
+      "type",
+      "composite"
+    ],
+    "unlinkedLayers": [
+      "knowledge"
+    ],
+    "shapesFromChannel": 4
+  }
+}

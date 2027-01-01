@@ -1,0 +1,199 @@
+{
+  "schema": "p209/interop-v2/pins",
+  "generatedAt": "2027-01-01T09:00:00+08:00",
+  "files": [
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/数据互通索引.json",
+      "exists": true,
+      "bytes": 1504122,
+      "sha256": "69282bbcc8d06fdc3a5173ca7925e77505b20677da767cd88f74a515dbed907d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json",
+      "exists": true,
+      "bytes": 3334267,
+      "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/职责边界-v1.json",
+      "exists": true,
+      "bytes": 3532,
+      "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p501-icd-alignment/20261230-P200-P501接口总表对齐.json",
+      "exists": true,
+      "bytes": 21377,
+      "sha256": "fe92540a5c2912011323ebe945164d691c29ee79c2157c068ad8439f3f99626f"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/topic-interop-console/20261230-P200专题互通能力查询台.json",
+      "exists": true,
+      "bytes": 130178,
+      "sha256": "585bf506208fa224b16a587d6f26611cdbe9b3ad7f579546ddb4d38355fe07b7"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/adapter-p209-interface.mjs",
+      "exists": true,
+      "bytes": 10762,
+      "sha256": "83236d7b762fc3f79b0fa10da0f06579e899f9207e0ddb8c6fb2926af4ad21f2"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/P209接口适配说明.md",
+      "exists": true,
+      "bytes": 9148,
+      "sha256": "62d4a5519de5da5fa0651151018eade675bc0e2fa0a32e6310bcbb155b1b5240"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-interface-adapter/selftest-report.json",
+      "exists": true,
+      "bytes": 3363,
+      "sha256": "14f4ecac1fd149a871228ce876f5946fae345adc619cef772beb6aa3a449407e"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p200-p209-interface-index/20261230-P200-P209接口协作索引.json",
+      "exists": true,
+      "bytes": 12605,
+      "sha256": "738a2b530e317c1a8ba27b4524fb135522c4fadee0dc7e7f1b3d9079c65365bc"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json",
+      "exists": true,
+      "bytes": 29226,
+      "sha256": "a7fa2cf5af6732fb03c4d28853901deeef0933a04456bcbce0e06edcf3f1a71b"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-200/p209-p401-relation-coverage/20261230-P200-P209-P401题关系覆盖单.json",
+      "exists": true,
+      "bytes": 226877,
+      "sha256": "c34ea5c56fea5aa3ab3d754be7b1ae9fb37102188ccda361bfbd07fb10230872"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.4.md",
+      "exists": true,
+      "bytes": 3329,
+      "sha256": "8d06522977c486d702f5f3bd6f5e486ee25a0e28fdbebec5615b8d03cad0ecf6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan-contract-v0.3.md",
+      "exists": true,
+      "bytes": 6470,
+      "sha256": "6661e207db4fe76ff5be5ade8693c8accfe29e591be4db3f10af74aa99d00452"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-201/todayPlan.example.json",
+      "exists": true,
+      "bytes": 642,
+      "sha256": "de1327a2c16e7ec72969e75d6c1833b5d50d9db84eed0eafbb61c5a0874b7702"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-204/relearn-path.mjs",
+      "exists": true,
+      "bytes": 18291,
+      "sha256": "78d65831673e1a21d6b5a5b315953a3df478e5d50165711194209066d7903fd6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-204/错题回炉最小路径.md",
+      "exists": true,
+      "bytes": 14746,
+      "sha256": "2c94e0fdfbd5a7746ecdcce2693746723f6c8c3e7835bc3838c564af1e26a8a6"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-204/check-relearn-path-result.json",
+      "exists": true,
+      "bytes": 34640,
+      "sha256": "25e9734d08d1641e06db8c8a91b432c78deed614409d851c6c45d259317f2926"
+    },
+    {
+      "path": "学业工作台/盘点/项目体系/回执/P-203/candidates/objective-attempt.mjs",
+      "exists": true,
+      "bytes": 21826,
+      "sha256": "a43f9f1cd99ec7a7ead60a0b5bd1f9ba9ea02f4608804cc229061c41aeddcf26"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/meta.json",
+      "exists": true,
+      "bytes": 10266,
+      "sha256": "65c5cb7630c66079c9684ec2c578ce3d0931f10697b9901c35c159a5336f9f4b"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/SX.json",
+      "exists": true,
+      "bytes": 372592,
+      "sha256": "0c0ef7256e553031bd5fd0530e9955b2dcb74fc2533eac0d5f7bbbac6d5b705e"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/WL.json",
+      "exists": true,
+      "bytes": 1809810,
+      "sha256": "ed080ebf4f4fb6133cd2c78420bfb2b7df5868d0c9a8304a730fbf8993975b7c"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/HX.json",
+      "exists": true,
+      "bytes": 81945,
+      "sha256": "87f7a7c0637695c38cd4ae6793124ab553c046cb70ae7c201bd77b4ecc98a15b"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/SW.json",
+      "exists": true,
+      "bytes": 1230624,
+      "sha256": "4e218fc88e1a0819a17059e891a6f32bc2667558592d286cb507c27826c6cbac"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/YW.json",
+      "exists": true,
+      "bytes": 254942,
+      "sha256": "1382a1ed2a15932bb4320ebc9160db2e30af45533f301786369d0e0402afa4b7"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/YY.json",
+      "exists": true,
+      "bytes": 324621,
+      "sha256": "cad5b36e95094f8ae2c9f4f890789eefd079b43584bc283d9ec81919e0611e47"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/schema.v0.2.json",
+      "exists": true,
+      "bytes": 17974,
+      "sha256": "a0a36443f816beb58cc81e854fdd56787debc19c4a37e73d4846873de11d304a"
+    },
+    {
+      "path": "学业工作台/content/knowledge/exam-structured/unassigned.json",
+      "exists": true,
+      "bytes": 29807,
+      "sha256": "0dc903446a8ce68f68afbe59b3751ab7d3993c5fbb4fda463e8695de80c0d5b3"
+    },
+    {
+      "path": "学业工作台/content/learning/types.json",
+      "exists": true,
+      "bytes": 141159,
+      "sha256": "f37fa37dfe9f924e36c5d88faf11c629da237ad22ff8bf17f26c8b5587190ffe"
+    },
+    {
+      "path": "学业工作台/content/learning/question-map.json",
+      "exists": true,
+      "bytes": 602048,
+      "sha256": "e71892425f7fd316d1e6a6a6789a7e5be8379892b56d147bf44f1dcedae40895"
+    },
+    {
+      "path": "学业工作台/content/learning/admission-status.json",
+      "exists": true,
+      "bytes": 291961,
+      "sha256": "75394570581f3e7bc725da930c44a6b2bebd59d97e3e39d9c7a655eadbb95d8e"
+    },
+    {
+      "path": "学业工作台/content/learning/node-card.json",
+      "exists": true,
+      "bytes": 22742,
+      "sha256": "62e49d20180c8cdb2a0c00795ccb6c7267b6d0aeef3ba21b04da746a4fb55d5a"
+    },
+    {
+      "path": "学业工作台/content/learning/section-labs.json",
+      "exists": true,
+      "bytes": 8188,
+      "sha256": "5cbde81ca2daebe317283858b915f21cf7aa6503558b91289f597476f698798f"
+    }
+  ],
+  "note": "v1 的 考标对齐审计.json 非 v2 消费源、且 2027-01-01 正被并行窗（第65棒）在 互通/v1 内重建（未提交），故不纳入 v2 基线 pins；v2 只钉所消费的源。"
+}

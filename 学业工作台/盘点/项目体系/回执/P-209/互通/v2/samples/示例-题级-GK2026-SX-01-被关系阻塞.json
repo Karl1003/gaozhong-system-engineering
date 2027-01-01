@@ -1,0 +1,70 @@
+{
+  "note": "示例：live 无题关系、P-200 候选关系只标 candidate-not-official",
+  "question": {
+    "questionId": "GK2026-SX-01",
+    "subject": "数学",
+    "subjectCode": "SX",
+    "n": 1,
+    "type": "单选题",
+    "kind": "choice",
+    "scoringMode": "objective-auto",
+    "maxScore": 5,
+    "knowledge": "统计（中位数）",
+    "short": "统计·中位数",
+    "toolName": "定义法（中位数定义）",
+    "modelFamilyId": "FAM-SX-STAT",
+    "methodCardId": "M-SX-01",
+    "methodCardMissing": false,
+    "typeCardId": "QT-SX-CHOICE",
+    "compositeIds": [],
+    "modelCardId": "MD-SX-01",
+    "recallUnitIds": {
+      "type": [
+        "QT-SX-CHOICE"
+      ],
+      "knowledge": [],
+      "composite": [],
+      "question": [
+        "GK2026-SX-01"
+      ],
+      "model": [
+        "MD-SX-01"
+      ]
+    },
+    "learningCardPointer": "学业工作台/盘点/项目体系/回执/P-209/互通/v1/data/学习吸收层.json#questionLearningCards[questionId=GK2026-SX-01]",
+    "relation": {
+      "liveState": "unmapped",
+      "secId": null,
+      "typeId": null,
+      "level": null,
+      "unitId": null,
+      "candidateState": "candidate-not-official",
+      "candidateSecId": "SX-EX-B01",
+      "candidateTypeId": "SX-EX-B01-T1",
+      "candidateLevel": "C",
+      "effective": "blocked-on-p401",
+      "evidenceReadyForObjective": false
+    }
+  },
+  "relation": {
+    "ok": true,
+    "questionId": "GK2026-SX-01",
+    "subjectCode": "SX",
+    "scoringMode": "objective-auto",
+    "live": {
+      "state": "unmapped",
+      "note": "在 P-401 live question-map.unmapped 中，尚无正式题关系"
+    },
+    "candidate": {
+      "state": "candidate-not-official",
+      "secId": "SX-EX-B01",
+      "typeId": "SX-EX-B01-T1",
+      "level": "C",
+      "hasUnitId": true,
+      "source": "学业工作台/盘点/项目体系/回执/P-200/p401-candidate-merge-pack-isolated/candidate-question-relations-163.json"
+    },
+    "effective": "blocked-on-p401",
+    "evidenceReadyForObjective": false,
+    "rule": "effective 只由 P-401 live question-map 的 status=active 决定（3/163）；P-200 候选 160 条标 candidate-not-official，不抬升 effective；evidenceReadyForObjective 另需 scoringMode=objective-auto（自评不计掌握）"
+  }
+}

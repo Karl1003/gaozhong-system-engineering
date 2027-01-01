@@ -34,6 +34,27 @@
 #phy-sensor .se-rule-table th{color:var(--muted,#536476);font-weight:600;white-space:normal;line-height:1.35}
 #phy-sensor .se-rule-table tr.on td{background:rgba(20,184,166,.18);color:var(--text,#0f2a33);font-weight:700}
 #phy-sensor .se-formula{font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+#phy-sensor .se-curve-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:11.5px;color:var(--muted,#536476)}
+#phy-sensor .se-curve-bar button{padding:5px 10px;border-radius:999px;border:1px solid rgba(148,180,210,.35);background:rgba(14,33,52,.55);color:#cfe0ee;font-size:11.5px;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+#phy-sensor .se-curve-bar button:hover{border-color:#5eead4;transform:translateY(-1px)}
+#phy-sensor .se-curve-bar button.on{background:#14b8a6;border-color:#14b8a6;color:#041513;font-weight:700}
+#phy-sensor .se-curve-bar button:focus-visible{outline:2px solid #5eead4;outline-offset:2px}
+#phy-sensor .se-tune-card{margin:10px 0 8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(94,234,212,.25);background:rgba(14,33,52,.55)}
+#phy-sensor .se-tune-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#phy-sensor .se-tune-head h3{margin:0;font-size:12.5px;color:#e6f4ff}
+#phy-sensor .se-tune-head .pill{background:rgba(148,180,210,.18);color:#dbeafe;border-color:rgba(148,180,210,.35);font-weight:600;transition:background .2s ease,color .2s ease,border-color .2s ease}
+#phy-sensor .se-tune-head .pill.on{background:#14b8a6;color:#041513;border-color:#14b8a6;font-weight:700}
+#phy-sensor .se-tune-card .control{margin-bottom:8px}
+#phy-sensor .se-tune-card label{color:#cfe0ee}
+#phy-sensor .se-tune-card label b{color:#f8fafc}
+#phy-sensor .se-tune-summary{font-size:11.5px;line-height:1.6;margin:4px 0 8px;color:#d8e8f5}
+#phy-sensor .se-tune-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+#phy-sensor .se-tune-actions .btn{flex:1 1 140px;min-width:0;white-space:normal;text-align:left;line-height:1.4;padding:7px 9px;border-radius:8px;font-size:11.5px;color:#e6fffb;background:rgba(20,184,166,.16);border:1px solid rgba(94,234,212,.45);transition:opacity .18s ease,transform .18s ease,background .18s ease,border-color .18s ease}
+#phy-sensor .se-tune-actions .btn:not(:disabled):hover{transform:translateY(-1px);background:rgba(20,184,166,.28);border-color:#5eead4}
+#phy-sensor .se-tune-actions .btn:disabled{opacity:.55;cursor:not-allowed;background:rgba(148,180,210,.1);border-color:rgba(148,180,210,.25);color:#9fb6c9}
+#phy-sensor .se-tune-hint{font-size:11px;line-height:1.55;margin:0;color:#a9c8dd}
+#phy-sensor .se-modes .btn{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#phy-sensor .se-modes .btn:hover{transform:translateY(-1px)}
 @media (max-width:760px){
   #phy-sensor .se-metrics{grid-template-columns:repeat(2,1fr)}
 }
@@ -45,4 +66,5 @@
 }
 @media (prefers-reduced-motion:reduce){
   #phy-sensor .se-canvas-wrap canvas{cursor:default}
+  #phy-sensor .se-curve-bar button,#phy-sensor .se-tune-actions .btn,#phy-sensor .se-modes .btn{transition:none;transform:none}
 }

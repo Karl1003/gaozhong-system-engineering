@@ -8,9 +8,9 @@ let pass = 0;
 function test(name, fn) { try { const info = fn(); pass++; console.log('PASS  ' + name + '  · ' + info); } catch (e) { console.error('FAIL  ' + name + '  · ' + e.message); process.exitCode = 1; } }
 const near = (a, b, eps) => assert(Math.abs(a - b) <= (eps || 1e-6), a + ' ≈ ' + b);
 
-test('v1.0 版本、默认参数、量程、三模式与 API', () => {
-  assert.strictEqual(M.VERSION, '1.0.0');
-  assert.deepStrictEqual(M.DEFAULT, { mode: 'light', lux: 50, tempC: 25, rp: 10, uth: 6.5, hallI: 3.0, hallB: 0.30, rpm: 600, hallUth: 12 });
+test('v1.1 版本、默认参数、量程、三模式与 API', () => {
+  assert.strictEqual(M.VERSION, '1.1.0');
+  assert.deepStrictEqual(M.DEFAULT, { mode: 'light', lux: 50, tempC: 25, rp: 10, uth: 6.5, hallI: 3.0, hallB: 0.30, rpm: 600, hallUth: 12, targetLux: 30, targetTemp: 35 });
   assert.deepStrictEqual(M.ORDER, ['light', 'heat', 'hall']);
   assert.deepStrictEqual(Object.keys(M.MODES), ['light', 'heat', 'hall']);
   assert.strictEqual(M.MODES.light.sensor, '光敏电阻');
@@ -19,14 +19,16 @@ test('v1.0 版本、默认参数、量程、三模式与 API', () => {
   assert.strictEqual(M.U0, 12); assert.strictEqual(M.KH, 20); assert.strictEqual(M.N_MAG, 4);
   assert.strictEqual(M.RANGE.luxMin, 1); assert.strictEqual(M.RANGE.luxMax, 500);
   assert.strictEqual(M.RANGE.tempMin, 0); assert.strictEqual(M.RANGE.tempMax, 100);
-  assert.strictEqual(M.RANGE.rpMin, 2); assert.strictEqual(M.RANGE.rpMax, 30);
-  assert.strictEqual(M.RANGE.uthMin, 3); assert.strictEqual(M.RANGE.uthMax, 9);
+  assert.strictEqual(M.RANGE.rpMin, 2); assert.strictEqual(M.RANGE.rpMax, 30); assert.strictEqual(M.RANGE.rpStep, 0.5);
+  assert.strictEqual(M.RANGE.uthMin, 3); assert.strictEqual(M.RANGE.uthMax, 9); assert.strictEqual(M.RANGE.uthStep, 0.1);
   assert.strictEqual(M.RANGE.hallIMin, 1); assert.strictEqual(M.RANGE.hallIMax, 10);
   assert.strictEqual(M.RANGE.hallBMin, 0.10); assert.strictEqual(M.RANGE.hallBMax, 0.80);
   assert.strictEqual(M.RANGE.rpmMin, 0); assert.strictEqual(M.RANGE.rpmMax, 3000);
   assert.strictEqual(M.RANGE.hallUthMin, 2); assert.strictEqual(M.RANGE.hallUthMax, 30);
-  ['calc', 'calcState', 'calcLight', 'calcHeat', 'calcHall', 'stateLabel', 'stateText', 'formulaText', 'captionText', 'conclusionText', 'recordOf', 'trialOf', 'csvOf', 'curveOf', 'layoutFor', 'rLdr', 'rNtc', 'hallMv', 'critR'].forEach((k) => assert.strictEqual(typeof M[k], 'function', k));
-  return '1.0.0 · 默认 light/50 lx/10 kΩ/6.50 V · 物理 12 V · k=20 mV/(mA·T) · N=4';
+  assert.strictEqual(M.RANGE.targetLuxMin, 1); assert.strictEqual(M.RANGE.targetLuxMax, 500); assert.strictEqual(M.RANGE.targetLuxStep, 1);
+  assert.strictEqual(M.RANGE.targetTempMin, 0); assert.strictEqual(M.RANGE.targetTempMax, 100); assert.strictEqual(M.RANGE.targetTempStep, 1);
+  ['calc', 'calcState', 'calcLight', 'calcHeat', 'calcHall', 'stateLabel', 'stateText', 'formulaText', 'captionText', 'conclusionText', 'recordOf', 'trialOf', 'csvOf', 'curveOf', 'layoutFor', 'rLdr', 'rNtc', 'hallMv', 'critR', 'rAtInput', 'inputForR', 'quantize', 'tuneOf', 'graphBox', 'uthFromGraphY', 'hallUthFromGraphY'].forEach((k) => assert.strictEqual(typeof M[k], 'function', k));
+  return '1.1.0 · 默认 light/50 lx/10 kΩ/6.50 V · 目标 30 lx / 35 °C · 物理 12 V · k=20 mV/(mA·T) · N=4';
 });
 
 test('光控路灯默认与临界：50 lx 吸合灯灭；13 lx 释放灯亮、14 lx 吸合；临界 13.2 lx', () => {
@@ -187,9 +189,23 @@ test('曲线与布局：三模式曲线点列/刻度/阈值/临界，桌面与�
   const cvH = M.curveOf(Object.assign({}, st, { mode: 'heat' }));
   assert.strictEqual(cvH.xScale, 'linear'); assert.strictEqual(cvH.points.length, 81); assert(cvH.points[80].y > cvH.points[0].y); assert(cvH.criticalX > 28 && cvH.criticalX < 30);
   const cvHall = M.curveOf(Object.assign({}, st, { mode: 'hall' }));
-  assert.strictEqual(cvHall.xScale, 'linear'); assert.strictEqual(cvHall.points.length, 71); assert(cvHall.yMax >= 48 && cvHall.yMax > 48);
+  assert.strictEqual(cvHall.xScale, 'linear'); assert.strictEqual(cvHall.points.length, 71); assert.strictEqual(cvHall.yMax, 60);
   near(cvHall.criticalX, 0.20, 1e-9); assert.strictEqual(cvHall.currentX, 0.30); assert.strictEqual(cvHall.yUnit, 'mV');
+  assert.strictEqual(cvL.kind, 'out'); assert.strictEqual(cvL.currentText, '8.69 V'); assert.strictEqual(cvL.thresholdText, 'U_th 6.50 V');
+  assert.strictEqual(cvHall.currentText, '18.0 mV'); assert.strictEqual(cvHall.thresholdText, 'U_th 12.0 mV');
+  const cvLr = M.curveOf(st, 'r');
+  assert.strictEqual(cvLr.kind, 'r'); assert.strictEqual(cvLr.points.length, 65); assert.strictEqual(cvLr.yUnit, 'kΩ'); assert.strictEqual(cvLr.yMax, 50);
+  near(cvLr.points[0].y, 39.8107, 1e-3); near(cvLr.points[64].y, 0.95635, 1e-3);
+  assert.strictEqual(cvLr.currentX, 50); near(cvLr.currentY, 3.8073, 1e-3); assert.strictEqual(cvLr.currentText, '3.81 kΩ');
+  near(cvLr.threshold, 8.461538, 1e-5); assert.strictEqual(cvLr.thresholdText, 'R_s* 8.46 kΩ'); near(cvLr.criticalX, 13.205, 0.05);
+  const cvHr = M.curveOf(Object.assign({}, st, { mode: 'heat' }), 'r');
+  assert.strictEqual(cvHr.kind, 'r'); assert.strictEqual(cvHr.points.length, 81); assert.strictEqual(cvHr.yMax, 40); assert.strictEqual(cvHr.yUnit, 'kΩ');
+  near(cvHr.points[0].y, 33.6206, 0.01); near(cvHr.points[80].y, 0.6975, 0.01);
+  assert.strictEqual(cvHr.currentText, '10.00 kΩ'); assert.strictEqual(cvHr.thresholdText, 'R_s* 8.46 kΩ');
+  const cvHallR = M.curveOf(Object.assign({}, st, { mode: 'hall' }), 'r');
+  assert.strictEqual(cvHallR.kind, 'out'); assert.strictEqual(cvHallR.currentText, '18.0 mV');
   assert.strictEqual(M.curveOf(null), null);
+  assert.strictEqual(M.curveOf(null, 'r'), null);
   const d = M.layoutFor(766, 390);
   assert.strictEqual(d.narrow, false);
   assert(d.stage.x >= 0 && d.stage.y >= 0 && d.stage.x + d.stage.w < d.graph.x && d.graph.x + d.graph.w <= 766);
@@ -202,7 +218,92 @@ test('曲线与布局：三模式曲线点列/刻度/阈值/临界，桌面与�
   assert(n.graph.y + n.graph.h < n.trackLabelY && n.trackLabelY < n.track.y && n.track.y + n.track.hitH / 2 <= 520);
   const tiny = M.layoutFor(318, 520);
   assert(tiny.narrow && tiny.stage.w >= 290 && tiny.graph.h >= 110 && tiny.track.w >= 250);
-  return '曲线 65/81/71 点 · 桌面 766×390 与窄屏 370/318×520 几何自洽';
+  return '输出 65/81/71 点 + 敏感元件 R 特性 65/81 点 · 阈值文案/临界 R_s* · 桌面 766×390 与窄屏 370/318×520 几何自洽';
+});
+
+test('控制整定：目标临界点求 R_s*、保 R_p 调 U_th / 保 U_th 调 R_p 两方案量化与越界提示', () => {
+  const tuneL = M.tuneOf({ mode: 'light', lux: 50, rp: 10, uth: 6.5, targetLux: 30, targetTemp: 35 });
+  near(tuneL.rsK, 5.17281858, 1e-7); near(tuneL.uthRaw, 7.9088799, 1e-6);
+  assert.strictEqual(tuneL.uthInRange, true); assert.strictEqual(tuneL.uthPlan, 7.9); near(tuneL.uthCritical, 29.835871, 1e-5);
+  near(tuneL.rpRaw, 6.113331, 1e-5); assert.strictEqual(tuneL.rpInRange, true); assert.strictEqual(tuneL.rpPlan, 6); near(tuneL.rpCritical, 30.950359, 1e-5);
+  assert.strictEqual(tuneL.stateText, '待整定'); assert.strictEqual(tuneL.matched, false);
+  assert.strictEqual(tuneL.uthSame, false); assert.strictEqual(tuneL.rpSame, false);
+  assert(tuneL.uthLabel.includes('U_th 6.50→7.90 V') && tuneL.uthLabel.includes('临界 29.8 lx'));
+  assert(tuneL.rpLabel.includes('R_p 10.0→6.0 kΩ') && tuneL.rpLabel.includes('临界 31.0 lx'));
+  assert(tuneL.summaryText.includes('R_s*=5.17 kΩ') && tuneL.summaryText.includes('距目标 −16.8 lx'));
+  assert(tuneL.hintText.includes('拖动阈值线'));
+  const stU = { mode: 'light', lux: 50, rp: 10, uth: 7.9, targetLux: 30, targetTemp: 35 };
+  const afterU = M.calcState(stU), tuneU = M.tuneOf(stU);
+  near(afterU.critical, tuneL.uthCritical, 1e-9); assert(Math.abs(afterU.critical - 30) < 0.2);
+  assert.strictEqual(tuneU.matched, true); assert.strictEqual(tuneU.stateText, '已整定'); assert.strictEqual(tuneU.uthSame, true); assert.strictEqual(tuneU.rpSame, true); assert.strictEqual(tuneU.uthInRange, true);
+  assert(tuneU.uthLabel.includes('已对齐') && tuneU.hintText.includes('均已对齐目标') && tuneU.hintText.includes('直接记录临界点'));
+  const stR = { mode: 'light', lux: 50, rp: 6, uth: 6.5, targetLux: 30, targetTemp: 35 };
+  near(M.calcState(stR).critical, tuneL.rpCritical, 1e-9);
+  const offGrid = M.tuneOf({ mode: 'light', lux: 50, rp: 10, uth: 7.5, targetLux: 30, targetTemp: 35 });
+  assert.strictEqual(offGrid.uthSame, false); assert.strictEqual(offGrid.rpSame, false); assert.strictEqual(offGrid.matched, false);
+  assert.strictEqual(offGrid.uthPlan, 7.9); assert.strictEqual(offGrid.rpPlan, 8.5);
+  const tuneH = M.tuneOf({ mode: 'heat', tempC: 25, rp: 10, uth: 6.5, targetLux: 30, targetTemp: 35 });
+  near(tuneH.rsK, 6.50553113, 1e-7); near(tuneH.uthRaw, 7.2702901, 1e-6);
+  assert.strictEqual(tuneH.uthPlan, 7.3); near(tuneH.uthCritical, 35.249721, 1e-5);
+  near(tuneH.rpRaw, 7.688355, 1e-5); assert.strictEqual(tuneH.rpPlan, 7.5); near(tuneH.rpCritical, 35.59743, 1e-5);
+  assert(tuneH.uthLabel.includes('临界 35.2 °C') && tuneH.rpLabel.includes('临界 35.6 °C'));
+  assert.strictEqual(tuneH.targetText, '35 °C'); assert.strictEqual(tuneL.targetText, '30 lx');
+  const lowL = M.tuneOf({ mode: 'light', lux: 50, rp: 10, uth: 6.5, targetLux: 1, targetTemp: 35 });
+  assert.strictEqual(lowL.uthInRange, false); assert.strictEqual(lowL.rpInRange, false);
+  assert(lowL.uthLabel.includes('U_th 需 2.41 V') && lowL.uthLabel.includes('超出 3–9 V'));
+  assert(lowL.rpLabel.includes('R_p 需 47.0 kΩ') && lowL.rpLabel.includes('超出 2–30 kΩ'));
+  assert(lowL.hintText.includes('方案①') && lowL.hintText.includes('方案②'));
+  const highL = M.tuneOf({ mode: 'light', lux: 50, rp: 10, uth: 6.5, targetLux: 500, targetTemp: 35 });
+  assert.strictEqual(highL.uthInRange, false); assert.strictEqual(highL.rpInRange, false);
+  assert(highL.uthLabel.includes('10.95 V') && highL.rpLabel.includes('1.1 kΩ'));
+  const lowH = M.tuneOf({ mode: 'heat', tempC: 25, rp: 10, uth: 6.5, targetLux: 30, targetTemp: 0 });
+  assert.strictEqual(lowH.uthInRange, false); assert.strictEqual(lowH.rpInRange, false);
+  assert(lowH.uthLabel.includes('2.75 V') && lowH.rpLabel.includes('39.7 kΩ'));
+  const highH = M.tuneOf({ mode: 'heat', tempC: 25, rp: 10, uth: 6.5, targetLux: 30, targetTemp: 100 });
+  assert.strictEqual(highH.uthInRange, false); assert.strictEqual(highH.rpInRange, false);
+  assert(highH.uthLabel.includes('11.22 V') && highH.rpLabel.includes('0.8 kΩ'));
+  assert.strictEqual(M.tuneOf({ mode: 'hall', hallI: 3, hallB: 0.3, rpm: 600, hallUth: 12 }), null);
+  assert.strictEqual(M.tuneOf(null), null);
+  assert.strictEqual(M.tuneOf({ mode: 'light', lux: 50, rp: 0, uth: 6.5, targetLux: 30 }), null);
+  return '光 30 lx→U_th 7.9 V(29.8 lx)/R_p 6.0 kΩ(31.0 lx)；热 35 °C→7.3 V(35.2 °C)/7.5 kΩ(35.6 °C)；两端越界明确提示';
+});
+
+test('阈值线换算与步进量化：输出曲线 U_th、R 曲线 R_s*→U_th、霍尔阈值、夹取与边界', () => {
+  const st = Object.assign({}, M.DEFAULT);
+  const G = M.layoutFor(766, 390).graph, b = M.graphBox(G);
+  assert.deepStrictEqual(b, { narrow: false, padL: 38, padR: 12, padT: 28, padB: 24, x0: 470, x1: 740, y0: 62, y1: 306 });
+  const Gn = M.layoutFor(370, 520).graph, bn = M.graphBox(Gn);
+  assert.strictEqual(bn.narrow, false); assert.strictEqual(bn.x0, Gn.x + 38);
+  const Gt = M.layoutFor(318, 520).graph, bt = M.graphBox(Gt);
+  assert.strictEqual(bt.narrow, true); assert.strictEqual(bt.x0, Gt.x + 34); assert.strictEqual(bt.x1, Gt.x + Gt.w - 10);
+  const h = b.y1 - b.y0;
+  const cvOut = M.curveOf(st, 'out');
+  assert.strictEqual(M.uthFromGraphY(st, cvOut, b.y1 - (6.5 / 12) * h, G), 6.5);
+  assert.strictEqual(M.uthFromGraphY(st, cvOut, (b.y0 + b.y1) / 2, G), 6);
+  assert.strictEqual(M.uthFromGraphY(st, cvOut, b.y0, G), 9);
+  assert.strictEqual(M.uthFromGraphY(st, cvOut, b.y1, G), 3);
+  const cvR = M.curveOf(st, 'r');
+  assert.strictEqual(M.uthFromGraphY(st, cvR, b.y1 - (cvR.threshold / cvR.yMax) * h, G), 6.5);
+  assert.strictEqual(M.uthFromGraphY(st, cvR, (b.y0 + b.y1) / 2, G), 3.4);
+  assert.strictEqual(M.uthFromGraphY(st, cvR, b.y0, G), 3);
+  assert.strictEqual(M.uthFromGraphY(st, cvR, b.y1, G), 9);
+  const cvHall = M.curveOf(Object.assign({}, st, { mode: 'hall' }), 'out');
+  assert.strictEqual(M.uthFromGraphY(Object.assign({}, st, { mode: 'hall' }), cvHall, b.y0, G), null);
+  assert.strictEqual(M.hallUthFromGraphY(cvHall, b.y1 - (12 / cvHall.yMax) * h, G), 12);
+  assert.strictEqual(M.hallUthFromGraphY(cvHall, b.y0, G), 30);
+  assert.strictEqual(M.hallUthFromGraphY(cvHall, b.y1, G), 2);
+  assert.strictEqual(M.hallUthFromGraphY(cvHall, (b.y0 + b.y1) / 2, G), 30);
+  assert.strictEqual(M.hallUthFromGraphY(null, b.y0, G), null);
+  assert.strictEqual(M.uthFromGraphY(st, null, b.y0, G), null);
+  assert.deepStrictEqual(M.quantize(7.9088, 3, 9, 0.1), { raw: 7.9088, value: 7.9, inRange: true });
+  assert.deepStrictEqual(M.quantize(11.2, 3, 9, 0.1), { raw: 11.2, value: 9, inRange: false });
+  assert.deepStrictEqual(M.quantize(2.4, 3, 9, 0.1), { raw: 2.4, value: 3, inRange: false });
+  assert.strictEqual(M.quantize(NaN, 3, 9, 0.1), null);
+  near(M.inputForR('light', M.rLdr(30)), 30, 1e-9);
+  near(M.inputForR('heat', M.rNtc(35)), 35, 1e-9);
+  near(M.rAtInput('light', 30), M.rLdr(30), 1e-12);
+  assert.strictEqual(M.inputForR('hall', 5), null); assert.strictEqual(M.inputForR('light', 0), null); assert.strictEqual(M.rAtInput('hall', 3), null);
+  return 'U_th 6.5/6/3/9 · R 特性 y 中→3.4 V · 霍尔 12/30/2 mV · 量化越界夹取与 inRange 正确';
 });
 
 test('物理页接线：页签/面板/控件/指标/速查/深链/脚本顺序/CSS 作用域', () => {
@@ -210,8 +311,13 @@ test('物理页接线：页签/面板/控件/指标/速查/深链/脚本顺序/C
   const basics = fs.readFileSync(path.join(LAB, 'phy-basics.js'), 'utf8');
   assert(html.includes('data-phy="sensor"') && html.includes('id="phy-sensor"'));
   assert(html.indexOf('data-phy="sensor"') > html.indexOf('data-phy="cyclo"') && html.indexOf('data-phy="sensor"') < html.indexOf('data-phy="problem"'));
-  ['seCanvas', 'seRun', 'seReset', 'seSave', 'seFullLink', 'seRecord', 'seCsv', 'seState', 'seWarn', 'seFormula', 'seConclusion', 'seCaption', 'seSaveMsg', 'seCount', 'seRows', 'seFlow', 'seHallGroup'].forEach((id) => assert(html.includes('id="' + id + '"'), id));
+  ['seCanvas', 'seRun', 'seReset', 'seSave', 'seFullLink', 'seRecord', 'seCsv', 'seState', 'seWarn', 'seFormula', 'seConclusion', 'seCaption', 'seSaveMsg', 'seCount', 'seRows', 'seFlow', 'seHallGroup', 'seTuneCard', 'seTuneState', 'seTuneSummary', 'seTuneHint', 'seTuneUth', 'seTuneRp', 'seTarget', 'seTargetLabel', 'seTargetVal'].forEach((id) => assert(html.includes('id="' + id + '"'), id));
   ['seLux', 'seTemp', 'seRp', 'seUth', 'seHallI', 'seHallB', 'seHallUth', 'seRpm'].forEach((id) => assert(html.includes('id="' + id + '"'), id));
+  assert(html.includes('data-se-curve="out"') && html.includes('data-se-curve="r"'));
+  assert(html.includes('data-se-show="opt"'));
+  assert(html.includes('id="seTarget" min="1" max="500" step="1" value="30"'));
+  assert(html.includes('id="seTarget" min="1" max="500" step="1" value="30" aria-label="目标临界光照"'));
+  assert(html.includes('曲线视角') && html.includes('敏感元件特性 R') && html.includes('拖动阈值线') && html.includes('R_s*'));
   assert(html.includes('id="seLux" min="1" max="500" step="1" value="50"'));
   assert(html.includes('id="seTemp" min="0" max="100" step="1" value="25"'));
   assert(html.includes('id="seRp" min="2" max="30" step="0.5" value="10"'));
@@ -235,7 +341,8 @@ test('物理页接线：页签/面板/控件/指标/速查/深链/脚本顺序/C
   assert(v2.includes("sensor:['x2','传感器','第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件']"));
   const css = fs.readFileSync(path.join(LAB, 'phy-sensor.css'), 'utf8');
   assert(css.includes('#phy-sensor .se-canvas-wrap canvas') && css.includes('height:390px') && css.includes('height:520px') && css.includes('touch-action:none') && !css.includes('!important'));
-  return 'tab + canvas + 3 模式 + 8 滑杆 + 8 指标 + 5 步流程 + 5 行速查 + 深链 + 课本书签 + CSS 作用域';
+  assert(css.includes('.se-curve-bar') && css.includes('.se-tune-card') && css.includes('.se-tune-actions .btn:disabled') && css.includes('.se-tune-head .pill.on') && css.includes('prefers-reduced-motion'));
+  return 'tab + canvas + 曲线双视角 + 3 模式 + 9 滑杆(含目标) + 8 指标 + 整定卡 2 方案 + 5 步流程 + 5 行速查 + 深链 + 课本书签 + CSS 作用域';
 });
 
 test('流程拆分与课代表：物理 21 流程、传感器 5 步、四页加载顺序、LABS 登记', () => {
@@ -254,7 +361,9 @@ test('流程拆分与课代表：物理 21 流程、传感器 5 步、四页加�
   assert(s.steps[1].why.includes('U_o=U₀R_p/(R+R_p)') && s.steps[1].why.includes('常闭触点'));
   assert(s.steps[2].why.includes('NTC') && s.steps[2].why.includes('常开触点'));
   assert(s.steps[3].why.includes('U_H=kIB') && s.steps[3].why.includes('f=nN/60'));
-  assert(s.steps[4].do.includes('自动扫描') && s.steps[4].do.includes('CSV'));
+  assert(s.steps[4].do.includes('自动扫描') && s.steps[4].do.includes('CSV') && s.steps[4].do.includes('整定') && s.steps[4].why.includes('R_s*') && s.steps[4].why.includes('保 R_p 调 U_th'));
+  assert(s.steps[1].do.includes('敏感元件特性 R') && s.steps[1].do.includes('拖动阈值线') && s.steps[1].why.includes('R_s*'));
+  assert(s.steps[2].do.includes('NTC 热敏特性 R') && s.steps[2].why.includes('滑杆步进') && s.steps[2].why.includes('格点量化误差'));
   assert(!phyFile.includes('"chem:bench"') && !phyFile.includes('"bio:microscope"'));
   ['物理演示.html', '化学演示.html', '生物演示.html', '分步演示.html'].forEach((f) => {
     const h = fs.readFileSync(path.join(LAB, f), 'utf8');
@@ -263,7 +372,7 @@ test('流程拆分与课代表：物理 21 流程、传感器 5 步、四页加�
   });
   const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
   assert(coach.includes("'phy:sensor':{name:'传感器 · 光敏电阻、热敏电阻与霍尔元件',host:'#phy-sensor .canvas-wrap'}"));
-  return '化学/生物 12 流程 + 物理 21 流程（传感器 5 步）· 四页顺序加载 · LABS 已登记';
+  return '化学/生物 12 流程 + 物理 21 流程（传感器 5 步含双曲线与整定）· 四页顺序加载 · LABS 已登记';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800 与零注释', () => {

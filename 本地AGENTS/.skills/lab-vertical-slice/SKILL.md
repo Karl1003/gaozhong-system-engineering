@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.6.8
+version: 0.6.9
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.6.8 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.6.9 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -162,6 +162,7 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 画布绘制 helper 的签名变更必须显式传入它用到的所有外层状态（`PhySpectrumDraw` 的 `drawEnergy(ctx,L,res,state)` 曾漏 `state`，rAF 每帧 `ReferenceError`，纯函数单测不报，只有真实 Edge 冒烟三空能兜住）；新增绘制函数后必跑一次 smoke，不要只看 check。
 - `.sci-figcaption b` 标题与 `.sci-figcaption` 状态文案相邻时给标题 `margin-right:6px`，避免粗体字与状态字粘连。
 - 跨实验联调样板 `LabWaveLink v1.0.0`（`lab-wave-link.js` 110 行 UMD 模型 + `lab-wave-link.css` 26 行，接力 28）：把「换算/取整/钳制/网格寻优/单次消费」全收进纯模型，三面板只做 `consumeIncoming()` 与 `pulse(statePill)`；会话存储键 `labWaveLink_v1` 必须 `peek` 不消费、`take` 只取目标并清空、错目标不误取，无 `sessionStorage` 时内存兜底；发射接收只接中波 500–1600 kHz 按 10 kHz 取整、LC 在 L 10–500 μH/步进 10 与 C 20–1000 pF/步进 20 网格中按相对误差最小寻优（同误差优先接近默认 200/200），超界钳制并返回 `clamped:true`；切页签统一 `.subtab[data-phy].click()` 走 SPA 路由；联调按钮在浅色基底上不要写死浅粉文字（对比度不足），只加粉色边框 + 内阴影 + hover 淡粉背景并用真实截图复核；`prefers-reduced-motion` 下关闭 `.wl-flash` 脉冲；契约计数以 clean 树实跑为准（modules 105 / support 81 / pages 19 / runtime 213 / legacy 5，套件 `lab-phy-wave-link`）。
+- 传感器特性曲线与整定样板 `PhySensor v1.1.0`（接力 29 阶段 B，`phy-sensor.js`/`draw`/`view` 均 1.1.0，无新运行时文件）：在既有三模式上增加双曲线视角 `out`（输出特性 U_o）与 `r`（光敏 R–光照 65 点 log 轴 1–500 lx、yMax 50 kΩ；NTC R–温度 81 点 0–100 °C、yMax 40 kΩ；霍尔 `r` 回退输出曲线），`curveOf` 返回 `kind/currentY/currentText/thresholdText`；`tuneOf` 由目标临界点求 `R_s*=R_p(U₀/U_th−1)`，给出「保 R_p 调 U_th」「保 U_th 调 R_p」两套方案，并按滑杆网格选误差最小格点，返回 `outOfRange/aligned/prompts`；匹配语义 `matched = uthSame || rpSame`（任一方案已对齐即「已整定」）；曲线图上 ±14px 拖动阈值线直接整定 `U_th`（R 视角同步换算 `R_s*`，霍尔换算 2–30 mV），优先命中底部输入轨道，拖动中加粗高亮并实时提示；继电器翻转 `flash` 脉冲环、霍尔翻转扩散环、风扇按目标 6.2 rad/s 一阶惯性加减速并滑停。验证：`check-phy-sensor.cjs` 14 项；clean 树 40 套件 + 契约 105/81/19/213/5；新 `smoke-phy-sensor-v11.mjs` 真实 Edge PASS（双曲线、两方案整定、越界禁用、阈值拖动、风扇惯性、窄屏 390 与双便签 fixed 89×30/162×31）。坑：① `tuneOf` 有效性判断按 `targetLux>0`、`targetTemp>-273.15`，不要把 0 °C 当非法；② 整定卡浅底不要用暗色字，摘要/标签用浅色文字、按钮青底黑字、`.pill.on` 青底黑字并用真实截图复核；③ 旧 `smoke-phy-sensor.mjs` 写死 v1.0.0/桥 1.18.0，仅作历史证据，回归以 v11 新冒烟为准。
 
 ## 硬验收（可机检）
 
@@ -179,4 +180,4 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 
 ## 交付
 
-切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 105 / support 80 / pages 19 / runtime 211 / legacy 5（含 `phy-resonance.js`/`phy-resonance-draw.js`/`phy-resonance-view.js`/`phy-resonance.css` 四个新运行时文件，以 `check-lab-contract` 干净树实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。
+切片源文件 + app 挂载 + 测试与套件入口 + `lab-modules.json` 登记 + 冒烟 JSON/截图 + 回执（含耗时与卡点）；契约机检现为 modules 105 / support 81 / pages 19 / runtime 213 / legacy 5（以 `check-lab-contract` 干净树实跑为准）。流程详版见 `references/workflow.md`，Flash 交接字段见 `references/FL-LAB-01.md`。

@@ -1,0 +1,798 @@
+{
+  "page": "物理演示.html#sensor",
+  "model": "PhySensor v1.1.0",
+  "checks": {
+    "hasPhySensor": true,
+    "version": "1.1.0",
+    "modelVersion": "1.1.0",
+    "bridgeVersion": "1.20.0",
+    "tabOn": true,
+    "panelShown": "block",
+    "canvasBox": {
+      "w": 766,
+      "h": 390,
+      "bw": 766,
+      "bh": 390
+    },
+    "picker": {
+      "card": true,
+      "book": "x2",
+      "title": "传感器 · 光敏电阻 / 热敏电阻 / 霍尔元件",
+      "meta": "第五章 传感器 · 光敏电阻、热敏电阻与霍尔元件",
+      "activeBook": "x2"
+    },
+    "sticky": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 89,
+      "h": 30,
+      "collapsed": true
+    },
+    "liveNote": {
+      "shown": true,
+      "pos": "fixed",
+      "w": 162,
+      "h": 32,
+      "collapsed": true,
+      "title": "📌 实时 · 物理"
+    },
+    "curveBackOut": {
+      "barDisp": "flex",
+      "on": "out",
+      "mode": "out",
+      "outPressed": "true",
+      "rPressed": "false"
+    },
+    "afterReset1": {
+      "lux": 50,
+      "rp": 10,
+      "uth": 6.5,
+      "targetLux": 30,
+      "state": "待观察",
+      "curveMode": "out",
+      "curve": {
+        "barDisp": "flex",
+        "on": "out",
+        "mode": "out",
+        "outPressed": "true",
+        "rPressed": "false"
+      },
+      "tune": {
+        "cardDisp": "block",
+        "state": "待整定",
+        "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 13.2 lx（距目标 −16.8 lx）。",
+        "hint": "整定关系 R_s*=R_p(U₀/U_th−1)：固定 R_p 调 U_th，或固定 U_th 调 R_p；也可在曲线图上直接拖动阈值线。",
+        "uLabel": "保 R_p=10.0 kΩ → U_th 6.50→7.90 V（临界 29.8 lx）",
+        "rLabel": "保 U_th=6.50 V → R_p 10.0→6.0 kΩ（临界 31.0 lx）",
+        "uDisabled": false,
+        "rDisabled": false,
+        "targetLabel": "目标临界光照 E*",
+        "targetVal": "30 lx",
+        "targetMin": "1",
+        "targetMax": "500",
+        "targetStep": "1",
+        "targetNow": "30"
+      }
+    },
+    "hallReset": {
+      "mode": "hall",
+      "hallI": 3,
+      "hallB": 0.3,
+      "rpm": 600,
+      "hallUth": 12,
+      "state": "待观察",
+      "sensorVal": "U_H = 18.0 mV",
+      "act": "脉冲输出 40.0 Hz",
+      "crit": "临界磁场 0.20 T",
+      "trials": 2,
+      "tune": {
+        "cardDisp": "none",
+        "state": "—",
+        "summary": "—",
+        "hint": "—",
+        "uLabel": "—",
+        "rLabel": "—",
+        "uDisabled": true,
+        "rDisabled": true,
+        "targetLabel": "目标临界温度 T*",
+        "targetVal": "35 °C",
+        "targetMin": "0",
+        "targetMax": "100",
+        "targetStep": "1",
+        "targetNow": "35"
+      },
+      "curve": {
+        "barDisp": "none",
+        "on": "",
+        "mode": "out",
+        "outPressed": "false",
+        "rPressed": "false"
+      }
+    },
+    "switchAway": {
+      "sensorDisplay": "none",
+      "cycloOn": true,
+      "playing": false,
+      "visible": false
+    },
+    "switchBack": {
+      "sensorDisplay": "block",
+      "tabOn": true,
+      "playing": false,
+      "visible": true,
+      "mode": "light",
+      "state": "路灯灭",
+      "curve": {
+        "barDisp": "flex",
+        "on": "out",
+        "mode": "out",
+        "outPressed": "true",
+        "rPressed": "false"
+      },
+      "tune": {
+        "cardDisp": "block",
+        "state": "待整定",
+        "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 13.2 lx（距目标 −16.8 lx）。",
+        "hint": "整定关系 R_s*=R_p(U₀/U_th−1)：固定 R_p 调 U_th，或固定 U_th 调 R_p；也可在曲线图上直接拖动阈值线。",
+        "uLabel": "保 R_p=10.0 kΩ → U_th 6.50→7.90 V（临界 29.8 lx）",
+        "rLabel": "保 U_th=6.50 V → R_p 10.0→6.0 kΩ（临界 31.0 lx）",
+        "uDisabled": false,
+        "rDisabled": false,
+        "targetLabel": "目标临界光照 E*",
+        "targetVal": "30 lx",
+        "targetMin": "1",
+        "targetMax": "500",
+        "targetStep": "1",
+        "targetNow": "30"
+      }
+    }
+  },
+  "initial": {
+    "mode": "light",
+    "modeOn": "light",
+    "state": "待观察",
+    "sensor": "光敏电阻",
+    "input": "50 lx",
+    "sensorVal": "R = 3.81 kΩ",
+    "out": "8.69 V",
+    "th": "6.50 V",
+    "relay": "吸合",
+    "act": "路灯灭",
+    "crit": "临界光照 13.2 lx",
+    "warn": "待观察：选择光控路灯 / 温控散热 / 霍尔测速，调节环境输入、整定电阻或阈值，或直接拖动曲线图的阈值线整定，观察输出越过阈值时继电器与执行器的动作。",
+    "formula": "R = 10×(E_v/10)^−0.6 = 3.81 kΩ；U_o = 12×R_p/(R+R_p) = 8.69 V；U_th = 6.50 V → 吸合；临界光照 13.2 lx",
+    "caption": "光控路灯 · 50 lx · R=3.81 kΩ · U_o=8.69 V · U_th=6.50 V · 路灯灭",
+    "conclusion": "光敏电阻把光照转换为电阻：光照增强 → R 减小 → U_o=U₀R_p/(R+R_p) 增大；U_o≥U_th 时继电器吸合，常闭触点断开、路灯灭；U_o<U_th 时释放，常闭触点闭合、路灯亮。增大 R_p 或降低 U_th 会让动作光照变小（更容易吸合）；整定时先由目标光照求 R_s*，再选“保 R_p 调 U_th”或“保 U_th 调 R_p”。",
+    "saveMsg": "保存后记录同时写入实验记录本与全真数据桥（来源「传感器」· 电学平台工位）。",
+    "count": "0 组",
+    "rowOn": "light",
+    "curve": {
+      "barDisp": "flex",
+      "on": "out",
+      "mode": "out",
+      "outPressed": "true",
+      "rPressed": "false"
+    },
+    "tune": {
+      "cardDisp": "block",
+      "state": "待整定",
+      "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 13.2 lx（距目标 −16.8 lx）。",
+      "hint": "整定关系 R_s*=R_p(U₀/U_th−1)：固定 R_p 调 U_th，或固定 U_th 调 R_p；也可在曲线图上直接拖动阈值线。",
+      "uLabel": "保 R_p=10.0 kΩ → U_th 6.50→7.90 V（临界 29.8 lx）",
+      "rLabel": "保 U_th=6.50 V → R_p 10.0→6.0 kΩ（临界 31.0 lx）",
+      "uDisabled": false,
+      "rDisabled": false,
+      "targetLabel": "目标临界光照 E*",
+      "targetVal": "30 lx",
+      "targetMin": "1",
+      "targetMax": "500",
+      "targetStep": "1",
+      "targetNow": "30"
+    },
+    "luxRow": "block",
+    "tempRow": "none",
+    "hallGroup": "none",
+    "luxVal": "50 lx",
+    "rpVal": "10.0 kΩ",
+    "uthVal": "6.50 V",
+    "lux": 50,
+    "rp": 10,
+    "uth": 6.5,
+    "targetLux": 30,
+    "targetTemp": 35,
+    "curveMode": "out",
+    "started": false,
+    "playing": false,
+    "trials": 0
+  },
+  "rCurve": {
+    "curve": {
+      "barDisp": "flex",
+      "on": "r",
+      "mode": "r",
+      "outPressed": "false",
+      "rPressed": "true"
+    },
+    "kind": "r",
+    "points": 65,
+    "yMax": 50,
+    "yUnit": "kΩ",
+    "threshold": 8.461538461538463,
+    "thresholdText": "R_s* 8.46 kΩ",
+    "currentText": "3.81 kΩ",
+    "crit": 13.210455077786571,
+    "tune": {
+      "cardDisp": "block",
+      "state": "待整定",
+      "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 13.2 lx（距目标 −16.8 lx）。",
+      "hint": "整定关系 R_s*=R_p(U₀/U_th−1)：固定 R_p 调 U_th，或固定 U_th 调 R_p；也可在曲线图上直接拖动阈值线。",
+      "uLabel": "保 R_p=10.0 kΩ → U_th 6.50→7.90 V（临界 29.8 lx）",
+      "rLabel": "保 U_th=6.50 V → R_p 10.0→6.0 kΩ（临界 31.0 lx）",
+      "uDisabled": false,
+      "rDisabled": false,
+      "targetLabel": "目标临界光照 E*",
+      "targetVal": "30 lx",
+      "targetMin": "1",
+      "targetMax": "500",
+      "targetStep": "1",
+      "targetNow": "30"
+    }
+  },
+  "rDrag": {
+    "mid": {
+      "dragging": true,
+      "dragKind": "uth",
+      "uth": 7.5,
+      "msg": "正在整定阈值线：U_th=7.50 V，临界光照 23.4 lx。",
+      "crit": "临界光照 23.4 lx"
+    },
+    "after": {
+      "dragging": false,
+      "dragKind": "",
+      "uth": 7.5,
+      "uthVal": "7.50 V",
+      "crit": "临界光照 23.4 lx",
+      "state": "路灯灭",
+      "warn": "光照 50 lx 高于临界光照 23.4 lx：光敏电阻 R=3.81 kΩ 较小，分压 U_o=8.69 V ≥ U_th=7.50 V，继电器吸合，常闭触点断开，路灯灭。",
+      "tune": {
+        "cardDisp": "block",
+        "state": "待整定",
+        "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 23.4 lx（距目标 −6.6 lx）。",
+        "hint": "整定关系 R_s*=R_p(U₀/U_th−1)：固定 R_p 调 U_th，或固定 U_th 调 R_p；也可在曲线图上直接拖动阈值线。",
+        "uLabel": "保 R_p=10.0 kΩ → U_th 7.50→7.90 V（临界 29.8 lx）",
+        "rLabel": "保 U_th=7.50 V → R_p 10.0→8.5 kΩ（临界 30.7 lx）",
+        "uDisabled": false,
+        "rDisabled": false,
+        "targetLabel": "目标临界光照 E*",
+        "targetVal": "30 lx",
+        "targetMin": "1",
+        "targetMax": "500",
+        "targetStep": "1",
+        "targetNow": "30"
+      },
+      "curve": {
+        "barDisp": "flex",
+        "on": "r",
+        "mode": "r",
+        "outPressed": "false",
+        "rPressed": "true"
+      },
+      "saveMsg": "保存后记录同时写入实验记录本与全真数据桥（来源「传感器」· 电学平台工位）。"
+    }
+  },
+  "tunedUth": {
+    "uth": 7.9,
+    "rp": 10,
+    "uthVal": "7.90 V",
+    "crit": "临界光照 29.8 lx",
+    "state": "路灯灭",
+    "warn": "整定完成：设 U_th=7.90 V → 临界光照 29.8 lx（目标 30 lx）。",
+    "saveMsg": "整定完成：保持 R_p=10.0 kΩ，设 U_th=7.90 V；临界光照 29.8 lx（目标 30 lx）。",
+    "tune": {
+      "cardDisp": "block",
+      "state": "已整定",
+      "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 29.8 lx（距目标 −0.2 lx）。",
+      "hint": "当前 U_th 与 R_p 均已对齐目标，可直接记录临界点或在曲线上微调阈值线观察。",
+      "uLabel": "U_th 7.90 V 已对齐（临界 29.8 lx）",
+      "rLabel": "R_p 10.0 kΩ 已对齐（临界 29.8 lx）",
+      "uDisabled": true,
+      "rDisabled": true,
+      "targetLabel": "目标临界光照 E*",
+      "targetVal": "30 lx",
+      "targetMin": "1",
+      "targetMax": "500",
+      "targetStep": "1",
+      "targetNow": "30"
+    },
+    "curve": {
+      "barDisp": "flex",
+      "on": "out",
+      "mode": "out",
+      "outPressed": "true",
+      "rPressed": "false"
+    }
+  },
+  "tunedRp": {
+    "rp": 6,
+    "uth": 6.5,
+    "rpVal": "6.0 kΩ",
+    "crit": "临界光照 31.0 lx",
+    "out": "7.34 V",
+    "state": "路灯灭",
+    "warn": "整定完成：设 R_p=6.0 kΩ → 临界光照 31.0 lx（目标 30 lx）。",
+    "saveMsg": "整定完成：保持 U_th=6.50 V，设 R_p=6.0 kΩ；临界光照 31.0 lx（目标 30 lx）。",
+    "tune": {
+      "cardDisp": "block",
+      "state": "已整定",
+      "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 31.0 lx（距目标 +1.0 lx）。",
+      "hint": "当前已有一项整定到位；可应用另一项，使临界点落到 30 lx 附近（受滑杆步进量化，临界值见按钮说明）。",
+      "uLabel": "保 R_p=6.0 kΩ → U_th 6.50→6.40 V（临界 29.3 lx）",
+      "rLabel": "R_p 6.0 kΩ 已对齐（临界 31.0 lx）",
+      "uDisabled": false,
+      "rDisabled": true,
+      "targetLabel": "目标临界光照 E*",
+      "targetVal": "30 lx",
+      "targetMin": "1",
+      "targetMax": "500",
+      "targetStep": "1",
+      "targetNow": "30"
+    },
+    "curve": {
+      "barDisp": "flex",
+      "on": "out",
+      "mode": "out",
+      "outPressed": "true",
+      "rPressed": "false"
+    }
+  },
+  "outDrag": {
+    "mid": {
+      "dragging": true,
+      "dragKind": "uth",
+      "uth": 6,
+      "msg": "正在整定阈值线：U_th=6.00 V，临界光照 10.0 lx。",
+      "crit": "临界光照 10.0 lx"
+    },
+    "after": {
+      "dragging": false,
+      "uth": 6,
+      "uthVal": "6.00 V",
+      "crit": "临界光照 10.0 lx",
+      "state": "路灯灭",
+      "warn": "光照 50 lx 高于临界光照 10.0 lx：光敏电阻 R=3.81 kΩ 较小，分压 U_o=8.69 V ≥ U_th=6.00 V，继电器吸合，常闭触点断开，路灯灭。",
+      "tune": {
+        "cardDisp": "block",
+        "state": "待整定",
+        "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 10.0 lx（距目标 −20.0 lx）。",
+        "hint": "整定关系 R_s*=R_p(U₀/U_th−1)：固定 R_p 调 U_th，或固定 U_th 调 R_p；也可在曲线图上直接拖动阈值线。",
+        "uLabel": "保 R_p=10.0 kΩ → U_th 6.00→7.90 V（临界 29.8 lx）",
+        "rLabel": "保 U_th=6.00 V → R_p 10.0→5.0 kΩ（临界 31.7 lx）",
+        "uDisabled": false,
+        "rDisabled": false,
+        "targetLabel": "目标临界光照 E*",
+        "targetVal": "30 lx",
+        "targetMin": "1",
+        "targetMax": "500",
+        "targetStep": "1",
+        "targetNow": "30"
+      },
+      "curve": {
+        "barDisp": "flex",
+        "on": "out",
+        "mode": "out",
+        "outPressed": "true",
+        "rPressed": "false"
+      }
+    }
+  },
+  "boundaryLight": {
+    "targetLux": 1,
+    "targetNow": "1",
+    "tune": {
+      "cardDisp": "block",
+      "state": "待整定",
+      "summary": "目标 1 lx → 临界电阻 R_s*=39.81 kΩ；当前临界 13.2 lx（距目标 +12.2 lx）。",
+      "hint": "方案①需 U_th=2.41 V（超出 3–9 V）；方案②需 R_p=47.0 kΩ（超出 2–30 kΩ）；请改选另一方案或先调整 R_p / U_th 再整定。",
+      "uLabel": "U_th 需 2.41 V，超出 3–9 V",
+      "rLabel": "R_p 需 47.0 kΩ，超出 2–30 kΩ",
+      "uDisabled": true,
+      "rDisabled": true,
+      "targetLabel": "目标临界光照 E*",
+      "targetVal": "1 lx",
+      "targetMin": "1",
+      "targetMax": "500",
+      "targetStep": "1",
+      "targetNow": "1"
+    },
+    "state": "路灯灭",
+    "warn": "光照 50 lx 高于临界光照 13.2 lx：光敏电阻 R=3.81 kΩ 较小，分压 U_o=8.69 V ≥ U_th=6.50 V，继电器吸合，常闭触点断开，路灯灭。"
+  },
+  "heat": {
+    "mode": "heat",
+    "modeOn": "heat",
+    "state": "散热风扇停",
+    "sensor": "NTC 热敏电阻",
+    "input": "25 °C",
+    "sensorVal": "R = 10.00 kΩ",
+    "out": "6.00 V",
+    "th": "6.50 V",
+    "relay": "释放",
+    "act": "散热风扇停",
+    "crit": "临界温度 28.8 °C",
+    "warn": "温度 25 °C 低于临界温度 28.8 °C：NTC 热敏电阻 R=10.00 kΩ，分压 U_o=6.00 V < U_th=6.50 V，继电器释放，常开触点断开，散热风扇停。",
+    "formula": "R = R₂₅·exp[3950(1/T−1/298.15)] = 10.00 kΩ；U_o = 12×R_p/(R+R_p) = 6.00 V；U_th = 6.50 V → 释放；临界温度 28.8 °C",
+    "conclusion": "NTC 热敏电阻温度升高 → R 减小 → U_o 增大；U_o≥U_th 时继电器吸合，常开触点闭合、散热风扇转；低于阈值释放、风扇停。增大 R_p 或降低 U_th 会让动作温度降低（更早散热）；整定时先由目标温度求 R_s*，再选“保 R_p 调 U_th”或“保 U_th 调 R_p”。",
+    "caption": "温控散热 · 25 °C · R=10.00 kΩ · U_o=6.00 V · U_th=6.50 V · 散热风扇停",
+    "saveMsg": "已切换到「温控散热」模式：NTC 热敏电阻 + 散热风扇。",
+    "rowOn": "heat",
+    "curve": {
+      "barDisp": "flex",
+      "on": "out",
+      "mode": "out",
+      "outPressed": "true",
+      "rPressed": "false"
+    },
+    "tune": {
+      "cardDisp": "block",
+      "state": "待整定",
+      "summary": "目标 35 °C → 临界电阻 R_s*=6.51 kΩ；当前临界 28.8 °C（距目标 −6.2 °C）。",
+      "hint": "整定关系 R_s*=R_p(U₀/U_th−1)：固定 R_p 调 U_th，或固定 U_th 调 R_p；也可在曲线图上直接拖动阈值线。",
+      "uLabel": "保 R_p=10.0 kΩ → U_th 6.50→7.30 V（临界 35.2 °C）",
+      "rLabel": "保 U_th=6.50 V → R_p 10.0→7.5 kΩ（临界 35.6 °C）",
+      "uDisabled": false,
+      "rDisabled": false,
+      "targetLabel": "目标临界温度 T*",
+      "targetVal": "35 °C",
+      "targetMin": "0",
+      "targetMax": "100",
+      "targetStep": "1",
+      "targetNow": "35"
+    },
+    "hallGroup": "none",
+    "tempVal": "25 °C"
+  },
+  "heatR": {
+    "curve": {
+      "barDisp": "flex",
+      "on": "r",
+      "mode": "r",
+      "outPressed": "false",
+      "rPressed": "true"
+    },
+    "kind": "r",
+    "points": 81,
+    "yMax": 40,
+    "yUnit": "kΩ",
+    "threshold": 8.461538461538463,
+    "thresholdText": "R_s* 8.46 kΩ",
+    "currentText": "10.00 kΩ"
+  },
+  "fan": {
+    "a0": 0.4,
+    "spd0": 0,
+    "running": {
+      "temp": 50,
+      "relay": "吸合",
+      "act": "散热风扇转",
+      "state": "散热风扇转",
+      "fanSpd": 5.5461270703016625,
+      "angle": 2.374823427462717,
+      "out": "8.83 V"
+    },
+    "coast": {
+      "relay": "释放",
+      "act": "散热风扇停",
+      "state": "散热风扇停",
+      "fanSpd": 2.4955789139521034,
+      "angle": 3.050293515850748
+    },
+    "rest": {
+      "fanSpd": 0.03709473911890796,
+      "angle": 3.594685723775212,
+      "act": "散热风扇停",
+      "state": "散热风扇停"
+    },
+    "angleDeltaRun": 1.9748234274627166,
+    "angleDeltaCoast": 0.6754700883880318,
+    "angleDeltaRest": 0.5443922079244636
+  },
+  "heatTuned": {
+    "uth": 7.3,
+    "rp": 10,
+    "uthVal": "7.30 V",
+    "crit": "临界温度 35.2 °C",
+    "state": "散热风扇停",
+    "warn": "整定完成：设 U_th=7.30 V → 临界温度 35.2 °C（目标 35 °C）。",
+    "saveMsg": "整定完成：保持 R_p=10.0 kΩ，设 U_th=7.30 V；临界温度 35.2 °C（目标 35 °C）。",
+    "tune": {
+      "cardDisp": "block",
+      "state": "已整定",
+      "summary": "目标 35 °C → 临界电阻 R_s*=6.51 kΩ；当前临界 35.2 °C（距目标 +0.2 °C）。",
+      "hint": "当前 U_th 与 R_p 均已对齐目标，可直接记录临界点或在曲线上微调阈值线观察。",
+      "uLabel": "U_th 7.30 V 已对齐（临界 35.2 °C）",
+      "rLabel": "R_p 10.0 kΩ 已对齐（临界 35.2 °C）",
+      "uDisabled": true,
+      "rDisabled": true,
+      "targetLabel": "目标临界温度 T*",
+      "targetVal": "35 °C",
+      "targetMin": "0",
+      "targetMax": "100",
+      "targetStep": "1",
+      "targetNow": "35"
+    },
+    "curve": {
+      "barDisp": "flex",
+      "on": "out",
+      "mode": "out",
+      "outPressed": "true",
+      "rPressed": "false"
+    }
+  },
+  "boundaryHeat": {
+    "targetTemp": 0,
+    "targetNow": "0",
+    "tune": {
+      "cardDisp": "block",
+      "state": "待整定",
+      "summary": "目标 0 °C → 临界电阻 R_s*=33.62 kΩ；当前临界 28.8 °C（距目标 +28.8 °C）。",
+      "hint": "方案①需 U_th=2.75 V（超出 3–9 V）；方案②需 R_p=39.7 kΩ（超出 2–30 kΩ）；请改选另一方案或先调整 R_p / U_th 再整定。",
+      "uLabel": "U_th 需 2.75 V，超出 3–9 V",
+      "rLabel": "R_p 需 39.7 kΩ，超出 2–30 kΩ",
+      "uDisabled": true,
+      "rDisabled": true,
+      "targetLabel": "目标临界温度 T*",
+      "targetVal": "0 °C",
+      "targetMin": "0",
+      "targetMax": "100",
+      "targetStep": "1",
+      "targetNow": "0"
+    },
+    "state": "散热风扇停",
+    "warn": "温度 25 °C 低于临界温度 28.8 °C：NTC 热敏电阻 R=10.00 kΩ，分压 U_o=6.00 V < U_th=6.50 V，继电器释放，常开触点断开，散热风扇停。"
+  },
+  "hall": {
+    "mode": "hall",
+    "modeOn": "hall",
+    "state": "脉冲输出",
+    "sensor": "霍尔元件",
+    "input": "600 r/min",
+    "sensorVal": "U_H = 18.0 mV",
+    "out": "18.0 mV",
+    "th": "12.0 mV",
+    "relay": "有脉冲",
+    "act": "脉冲输出 40.0 Hz",
+    "crit": "临界磁场 0.20 T",
+    "warn": "U_H=18.0 mV ≥ 阈值 12.0 mV：转轮每转 4 个磁极经过霍尔元件，输出 40.0 Hz 脉冲（周期 25.0 ms），由 n=60f/N 可测得转速 600 r/min。",
+    "formula": "U_H = kIB = 20×3.0×0.30 = 18.0 mV；U_th = 12.0 mV → 有脉冲；f = n·N/60 = 600×4/60 = 40.0 Hz；T = 25.0 ms；B_min = 0.20 T",
+    "caption": "霍尔测速 · n=600 r/min · I=3.0 mA · B=0.30 T · U_H=18.0 mV · 脉冲输出 40.0 Hz",
+    "conclusion": "霍尔元件把磁信号转换为电压：U_H=kIB（k=20 mV/(mA·T)），B 或 I 增大 → U_H 增大；只有 U_H≥U_th 时输出高电平脉冲。转轮有 4 个磁极，每转产生 4 个脉冲，f=nN/60，测出 f 即得转速 n=60f/N；转速变化改变脉冲频率而非单个脉冲高度。",
+    "rowOn": "hall",
+    "curve": {
+      "barDisp": "none",
+      "on": "",
+      "mode": "out",
+      "outPressed": "false",
+      "rPressed": "false"
+    },
+    "tune": {
+      "cardDisp": "none",
+      "state": "—",
+      "summary": "—",
+      "hint": "—",
+      "uLabel": "—",
+      "rLabel": "—",
+      "uDisabled": true,
+      "rDisabled": true,
+      "targetLabel": "目标临界温度 T*",
+      "targetVal": "35 °C",
+      "targetMin": "0",
+      "targetMax": "100",
+      "targetStep": "1",
+      "targetNow": "35"
+    },
+    "hallGroup": "block",
+    "pressed": "true"
+  },
+  "hallDrag": {
+    "mid": {
+      "dragging": true,
+      "dragKind": "uth",
+      "hallUth": 10,
+      "msg": "正在整定阈值线：U_th=10.0 mV → 有脉冲。",
+      "th": "10.0 mV",
+      "curve": {
+        "barDisp": "none",
+        "on": "",
+        "mode": "out",
+        "outPressed": "false",
+        "rPressed": "false"
+      },
+      "tune": {
+        "cardDisp": "none",
+        "state": "—",
+        "summary": "—",
+        "hint": "—",
+        "uLabel": "—",
+        "rLabel": "—",
+        "uDisabled": true,
+        "rDisabled": true,
+        "targetLabel": "目标临界温度 T*",
+        "targetVal": "35 °C",
+        "targetMin": "0",
+        "targetMax": "100",
+        "targetStep": "1",
+        "targetNow": "35"
+      }
+    },
+    "after": {
+      "dragging": false,
+      "hallUth": 10,
+      "th": "10.0 mV",
+      "crit": "临界磁场 0.17 T",
+      "state": "脉冲输出",
+      "warn": "U_H=18.0 mV ≥ 阈值 10.0 mV：转轮每转 4 个磁极经过霍尔元件，输出 40.0 Hz 脉冲（周期 25.0 ms），由 n=60f/N 可测得转速 600 r/min。",
+      "tune": {
+        "cardDisp": "none",
+        "state": "—",
+        "summary": "—",
+        "hint": "—",
+        "uLabel": "—",
+        "rLabel": "—",
+        "uDisabled": true,
+        "rDisabled": true,
+        "targetLabel": "目标临界温度 T*",
+        "targetVal": "35 °C",
+        "targetMin": "0",
+        "targetMax": "100",
+        "targetStep": "1",
+        "targetNow": "35"
+      },
+      "curve": {
+        "barDisp": "none",
+        "on": "",
+        "mode": "out",
+        "outPressed": "false",
+        "rPressed": "false"
+      }
+    }
+  },
+  "hallLow": {
+    "hallB": 0.1,
+    "input": "600 r/min",
+    "sensorVal": "U_H = 6.0 mV",
+    "out": "6.0 mV",
+    "relay": "无脉冲",
+    "act": "无脉冲（0 Hz）",
+    "crit": "临界磁场 0.17 T",
+    "state": "无脉冲",
+    "warn": "霍尔电压 U_H=6.0 mV < 阈值 10.0 mV：虽然转轮 600 r/min 旋转，磁控开关仍截止、无脉冲输出；可增大控制电流 I 或磁感应强度 B，或降低阈值。",
+    "formula": "U_H = kIB = 20×3.0×0.10 = 6.0 mV；U_th = 10.0 mV → 无脉冲；f = n·N/60 = 600×4/60 = 40.0 Hz；T = 25.0 ms；B_min = 0.17 T",
+    "caption": "霍尔测速 · n=600 r/min · I=3.0 mA · B=0.10 T · U_H=6.0 mV · 无脉冲（0 Hz）"
+  },
+  "lightBack": {
+    "mode": "light",
+    "modeOn": "light",
+    "lux": 50,
+    "rp": 10,
+    "uth": 6.5,
+    "state": "路灯灭",
+    "sensorVal": "R = 3.81 kΩ",
+    "out": "8.69 V",
+    "act": "路灯灭",
+    "crit": "临界光照 13.2 lx",
+    "rowOn": "light",
+    "curve": {
+      "barDisp": "flex",
+      "on": "out",
+      "mode": "out",
+      "outPressed": "true",
+      "rPressed": "false"
+    },
+    "tune": {
+      "cardDisp": "block",
+      "state": "待整定",
+      "summary": "目标 30 lx → 临界电阻 R_s*=5.17 kΩ；当前临界 13.2 lx（距目标 −16.8 lx）。",
+      "hint": "整定关系 R_s*=R_p(U₀/U_th−1)：固定 R_p 调 U_th，或固定 U_th 调 R_p；也可在曲线图上直接拖动阈值线。",
+      "uLabel": "保 R_p=10.0 kΩ → U_th 6.50→7.90 V（临界 29.8 lx）",
+      "rLabel": "保 U_th=6.50 V → R_p 10.0→6.0 kΩ（临界 31.0 lx）",
+      "uDisabled": false,
+      "rDisabled": false,
+      "targetLabel": "目标临界光照 E*",
+      "targetVal": "30 lx",
+      "targetMin": "1",
+      "targetMax": "500",
+      "targetStep": "1",
+      "targetNow": "30"
+    },
+    "trials": 2
+  },
+  "bridge": {
+    "bridgeVersion": "1.20.0",
+    "msg": "已保存：光控路灯｜50 lx｜R = 3.81 kΩ｜8.69 V｜阈值 6.50 V｜吸合｜路灯灭｜白天 · U_o≥U_th → 吸合 → 常闭断开 · 路灯灭。已写入实验记录本与全真数据桥（来源「传感器」· 学科物理 · 电学平台工位）。",
+    "count": 1,
+    "last": {
+      "source": "phy-sensor",
+      "subject": "phy",
+      "stationId": "elec",
+      "experiment": "传感器 · 光控路灯（光敏电阻）",
+      "summary": "光控路灯｜50 lx｜R = 3.81 kΩ｜8.69 V｜阈值 6.50 V｜吸合｜路灯灭｜白天 · U_o≥U_th → 吸合 → 常闭断开 · 路灯灭"
+    },
+    "snap": {
+      "version": "1.20.0",
+      "records3D": 1,
+      "recordsModel": 0,
+      "bySource": {
+        "phy-sensor": 1
+      }
+    },
+    "barHasSensor": true
+  },
+  "trials": {
+    "count": "2 组",
+    "rowCount": 2,
+    "rows": [
+      [
+        "1",
+        "光控路灯",
+        "50 lx",
+        "R = 3.81 kΩ",
+        "8.69 V",
+        "U_o≥U_th",
+        "吸合",
+        "路灯灭",
+        "白天 · U_o≥U_th → 吸合 → 常闭断开 · 路灯灭"
+      ],
+      [
+        "2",
+        "霍尔测速",
+        "600 r/min",
+        "U_H = 6.0 mV",
+        "6.0 mV",
+        "U_H<U_th",
+        "低于阈值 · 低电平",
+        "无脉冲（0 Hz）",
+        "U_H<U_th → 磁控开关截止 · 无脉冲输出"
+      ]
+    ],
+    "stateTrials": 2,
+    "csv": [
+      "次数,模式,输入,敏感元件值,输出值,比较结果,继电器/输出,执行器,结论",
+      "1,光控路灯,50 lx,R = 3.81 kΩ,8.69 V,U_o≥U_th,吸合,路灯灭,白天 · U_o≥U_th → 吸合 → 常闭断开 · 路灯灭",
+      "2,霍尔测速,600 r/min,U_H = 6.0 mV,6.0 mV,U_H<U_th,低于阈值 · 低电平,无脉冲（0 Hz）,U_H<U_th → 磁控开关截止 · 无脉冲输出"
+    ],
+    "msgAfter": "已导出「传感器-测量数据.csv」（2 组）。",
+    "tableWrap": {
+      "sw": 732,
+      "cw": 732
+    }
+  },
+  "narrow": {
+    "panelOverflow": true,
+    "docOverflow": true,
+    "canvasW": 318,
+    "canvasH": 520,
+    "docW": 390,
+    "innerW": 390,
+    "state": "路灯灭",
+    "curveBarDisp": "flex",
+    "tuneCardDisp": "block",
+    "sticky": {
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 89,
+      "h": 30
+    },
+    "liveNote": {
+      "pos": "fixed",
+      "collapsed": true,
+      "w": 162,
+      "h": 31
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

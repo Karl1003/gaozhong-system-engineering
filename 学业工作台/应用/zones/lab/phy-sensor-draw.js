@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VERSION='1.0.0';
+var VERSION='1.1.0';
 var FONT='"Segoe UI","Microsoft YaHei",sans-serif';
 function rrect(ctx,x,y,w,h,r){
   r=Math.max(0,Math.min(r,w/2,h/2));
@@ -135,16 +135,23 @@ function drawInputScene(ctx,res,cx,iconY,sensorTop,sy,clock){
     txt(ctx,'温度 '+res.inputText,cx+14,iconY,'600 9.5px '+FONT,'#fecdd3');
   }
 }
-function drawRelayBox(ctx,x,y,w,h,res,compact){
-  var on=res.relay;
+function drawRelayBox(ctx,x,y,w,h,res,compact,flash){
+  var on=res.relay,fl=flash||0;
   var rc=on?'#34d399':'#94a3b8';
   ctx.save();
-  if(on){ ctx.shadowColor=hexA('#34d399',0.45); ctx.shadowBlur=12; }
+  if(on){ ctx.shadowColor=hexA('#34d399',0.45); ctx.shadowBlur=12+20*fl; }
   rrect(ctx,x,y,w,h,9);
   ctx.fillStyle='rgba(11,26,43,.94)'; ctx.fill();
   ctx.shadowBlur=0;
-  ctx.strokeStyle=hexA(rc,on?0.85:0.45); ctx.lineWidth=on?1.6:1.1; ctx.stroke();
+  ctx.strokeStyle=hexA(rc,on?0.85:0.45); ctx.lineWidth=on?(1.6+0.8*fl):1.1; ctx.stroke();
   ctx.restore();
+  if(fl>0.02&&!compact){
+    var pcx=x+w-32,pcy=y+23,pr=8+15*(1-fl);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(pcx,pcy,pr,0,Math.PI*2);
+    ctx.strokeStyle=hexA(rc,Math.min(1,fl*0.85)); ctx.lineWidth=1.6; ctx.stroke();
+    ctx.restore();
+  }
   txt(ctx,'电磁继电器',x+9,y+14,'600 8.8px '+FONT,'#93b4cf');
   txt(ctx,res.relayText.split(' · ')[0],x+9,y+33,'700 13px '+FONT,rc);
   var sub=res.mode==='light'?(on?'常闭触点 断开':'常闭触点 闭合'):(on?'常开触点 闭合':'常开触点 断开');
@@ -202,7 +209,7 @@ function drawFan(ctx,icx,icy,r,on,col,angle){
   ctx.fillStyle='rgba(15,33,54,.75)'; ctx.fill();
   ctx.strokeStyle=on?hexA(col,.5):'rgba(148,163,184,.35)'; ctx.lineWidth=1.2; ctx.stroke();
   ctx.translate(icx,icy);
-  ctx.rotate(on?angle:0.35);
+  ctx.rotate(angle);
   for(var k=0;k<4;k++){
     ctx.save();
     ctx.rotate(k*Math.PI/2);
@@ -283,7 +290,7 @@ function drawStageLightHeat(ctx,S,snap){
   ctx.strokeStyle='rgba(251,146,60,.85)'; ctx.lineWidth=1.5; ctx.stroke();
   txt(ctx,'R_p',rightX,midY-8,'700 10px '+FONT,'#fdba74','center');
   txt(ctx,st.rp.toFixed(1)+' kΩ',rightX,midY+8,'9px '+FONT,'#fed7aa','center');
-  drawRelayBox(ctx,relayX,relayY,relayW,relayH,res,compact);
+  drawRelayBox(ctx,relayX,relayY,relayW,relayH,res,compact,snap.flash||0);
   drawActuator(ctx,actX,actY,actW,actH,res,compact,clock,snap.angle||0);
   txt(ctx,'U_th = '+res.thresholdText,relayX+relayW-2,relayY-9,'8.8px '+FONT,'#fca5a5','right');
 }
@@ -378,6 +385,13 @@ function drawStageHall(ctx,S,snap){
   ctx.shadowBlur=0;
   ctx.strokeStyle=hexA(outCol,res.relay?0.9:0.5); ctx.lineWidth=1.6; ctx.stroke();
   ctx.restore();
+  var fl=snap.flash||0;
+  if(fl>0.02){
+    ctx.save();
+    ctx.beginPath(); ctx.arc(chipX+chipW/2,cy,10+18*(1-fl),0,Math.PI*2);
+    ctx.strokeStyle=hexA(res.relay?'#34d399':'#94a3b8',Math.min(1,fl*0.8)); ctx.lineWidth=1.5; ctx.stroke();
+    ctx.restore();
+  }
   txt(ctx,'霍尔',chipX+chipW/2,cy-7,'600 '+(narrow?'8':'9')+'px '+FONT,'#cfe3f5','center');
   txt(ctx,'元件',chipX+chipW/2,cy+6,'600 '+(narrow?'8':'9')+'px '+FONT,'#cfe3f5','center');
   arrow(ctx,chipX+chipW/2,cy+16,chipX+chipW/2,cy+chipH/2+4,hexA('#fbbf24',.75),1.1);
@@ -393,11 +407,13 @@ function drawStageHall(ctx,S,snap){
   ctx.restore();
   drawPulseStrip(ctx,S,res,clock,narrow);
 }
+function graphBox(G){
+  var narrow=G.w<300,padL=narrow?34:38,padR=narrow?10:12,padT=28,padB=24;
+  return {narrow:narrow,x0:G.x+padL,x1:G.x+G.w-padR,y0:G.y+padT,y1:G.y+G.h-padB};
+}
 function drawCurvePanel(ctx,G,snap){
   var res=snap.res,st=snap.state,cv=snap.curve,clock=snap.clock||0;
-  var narrow=G.w<300;
-  var padL=narrow?34:38,padR=narrow?10:12,padT=28,padB=24;
-  var x0=G.x+padL,x1=G.x+G.w-padR,y0=G.y+padT,y1=G.y+G.h-padB;
+  var B=graphBox(G),narrow=B.narrow,x0=B.x0,x1=B.x1,y0=B.y0,y1=B.y1;
   var plotW=Math.max(40,x1-x0),plotH=Math.max(40,y1-y0);
   var logX=cv.xScale==='log';
   function mx(v){
@@ -408,10 +424,11 @@ function drawCurvePanel(ctx,G,snap){
     return x0+(v-cv.xMin)/Math.max(1e-9,cv.xMax-cv.xMin)*plotW;
   }
   function my(v){ return y1-(v-cv.yMin)/Math.max(1e-9,cv.yMax-cv.yMin)*plotH; }
-  var title=res.mode==='light'?(narrow?'U_o–光照':'输出特性 U_o–光照'):res.mode==='heat'?(narrow?'U_o–温度':'输出特性 U_o–温度'):(narrow?'U_H–B':'霍尔电压 U_H–B');
+  var title=cv.kind==='r'
+    ?(res.mode==='light'?(narrow?'光敏 R–光照':'光敏电阻特性 R–光照'):(narrow?'NTC R–温度':'NTC 热敏特性 R–温度'))
+    :(res.mode==='light'?(narrow?'U_o–光照':'输出特性 U_o–光照'):res.mode==='heat'?(narrow?'U_o–温度':'输出特性 U_o–温度'):(narrow?'U_H–B':'霍尔电压 U_H–B'));
   txt(ctx,title,G.x+11,G.y+16,'600 10px '+FONT,'#d7e8f7');
-  var curV=res.mode==='hall'?res.outMv:res.outV;
-  txt(ctx,(narrow?curV.toFixed(res.mode==='hall'?1:2):'当前 '+curV.toFixed(res.mode==='hall'?1:2))+(res.mode==='hall'?' mV':' V'),G.x+G.w-10,G.y+16,'700 9.5px '+FONT,res.color,'right');
+  txt(ctx,(narrow?cv.currentText:'当前 '+cv.currentText),G.x+G.w-10,G.y+16,'700 9.5px '+FONT,res.color,'right');
   ctx.save();
   for(var i=0;i<=4;i++){
     var gy=y0+plotH*i/4;
@@ -433,24 +450,25 @@ function drawCurvePanel(ctx,G,snap){
   }
   for(i=0;i<cv.ticks.length;i++){
     var v=cv.ticks[i],txp=mx(v);
-    var labx=v.toString();
-    if(logX){ labx=String(v); }
-    else if(cv.xMax<=1){ labx=v.toFixed(2); }
-    else { labx=String(v); }
+    var labx=String(v);
+    if(!logX&&cv.xMax<=1) labx=v.toFixed(2);
     if(i===cv.ticks.length-1) labx+=(res.mode==='hall'?' T':'')+(res.mode==='light'?' lx':(res.mode==='heat'?' °C':''));
     var al=i===0?'left':(i===cv.ticks.length-1?'right':'center');
     txt(ctx,labx,txp,y1+12,'8.5px '+FONT,'#8ba6bf',al);
   }
-  var yTh=my(cv.threshold);
-  if(cv.threshold<=cv.yMax){
+  var hasTh=cv.threshold!=null&&isFinite(cv.threshold)&&cv.threshold>=cv.yMin&&cv.threshold<=cv.yMax;
+  var yTh=hasTh?my(cv.threshold):0;
+  var dragTh=snap.dragKind==='uth';
+  if(hasTh){
     ctx.save();
     ctx.fillStyle='rgba(52,211,153,.06)';
-    ctx.fillRect(x0,y0,plotW,Math.max(0,yTh-y0));
-    ctx.setLineDash([4,4]);
-    ctx.strokeStyle='rgba(248,113,113,.8)'; ctx.lineWidth=1.2;
+    if(cv.kind==='r') ctx.fillRect(x0,yTh,plotW,Math.max(0,y1-yTh));
+    else ctx.fillRect(x0,y0,plotW,Math.max(0,yTh-y0));
+    ctx.setLineDash(dragTh?[7,3]:[4,4]);
+    ctx.strokeStyle=dragTh?'#fca5a5':'rgba(248,113,113,.8)'; ctx.lineWidth=dragTh?1.9:1.2;
     ctx.beginPath(); ctx.moveTo(x0,yTh); ctx.lineTo(x1,yTh); ctx.stroke();
     ctx.restore();
-    txt(ctx,(narrow?'':'U_th ')+(res.mode==='hall'?cv.threshold.toFixed(0)+' mV':cv.threshold.toFixed(2)+' V'),x1-3,Math.max(y0+8,yTh-7),'8.5px '+FONT,'#fca5a5','right');
+    txt(ctx,cv.thresholdText||'',x1-3,Math.max(y0+8,yTh-7),'8.5px '+FONT,'#fca5a5','right');
   }
   ctx.save();
   ctx.beginPath();
@@ -461,7 +479,7 @@ function drawCurvePanel(ctx,G,snap){
   ctx.strokeStyle=cv.color; ctx.lineWidth=2.2; ctx.lineJoin='round'; ctx.lineCap='round';
   ctx.shadowColor=hexA(cv.color,.45); ctx.shadowBlur=7; ctx.stroke();
   ctx.restore();
-  if(cv.criticalX!=null&&isFinite(cv.criticalX)&&cv.criticalX>=cv.xMin&&cv.criticalX<=cv.xMax&&cv.threshold<=cv.yMax){
+  if(hasTh&&cv.criticalX!=null&&isFinite(cv.criticalX)&&cv.criticalX>=cv.xMin&&cv.criticalX<=cv.xMax){
     var cxp=mx(cv.criticalX),cyp=yTh;
     ctx.save();
     ctx.setLineDash([2,3]);
@@ -472,12 +490,12 @@ function drawCurvePanel(ctx,G,snap){
     ctx.fillStyle='#0b1a2c'; ctx.fill();
     ctx.strokeStyle='#f87171'; ctx.lineWidth=1.6; ctx.stroke();
     ctx.restore();
-    var lx=cxp+7,al='left';
-    if(lx>x1-46){ lx=cxp-7; al='right'; }
-    txt(ctx,'临界',lx,Math.max(y0+10,cyp-9),'8.5px '+FONT,'#fca5a5',al);
+    var lx=cxp+7,lal='left';
+    if(lx>x1-46){ lx=cxp-7; lal='right'; }
+    txt(ctx,'临界',lx,Math.max(y0+10,cyp-9),'8.5px '+FONT,'#fca5a5',lal);
   }
   var cxv=res.mode==='hall'?res.hallB:res.input;
-  var cyv=res.mode==='hall'?res.outMv:res.outV;
+  var cyv=cv.currentY!=null?cv.currentY:(res.mode==='hall'?res.outMv:res.outV);
   var pxv=mx(cxv),pyv=my(cyv);
   ctx.save();
   var halo=5.5+1.3*Math.sin(clock*4);
@@ -487,7 +505,7 @@ function drawCurvePanel(ctx,G,snap){
   ctx.fillStyle='#f8fafc'; ctx.fill();
   ctx.strokeStyle=res.color; ctx.lineWidth=2.2; ctx.stroke();
   ctx.restore();
-  if(!cv.threshold||cv.threshold<=cv.yMax){
+  if(hasTh){
     var gx=mx(st.mode==='hall'?res.hallB:res.input);
     ctx.save();
     ctx.setLineDash([2,4]);

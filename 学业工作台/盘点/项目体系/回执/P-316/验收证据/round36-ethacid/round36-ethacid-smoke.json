@@ -1,0 +1,483 @@
+{
+  "time": "2027-01-01T03:06:52.634Z",
+  "checks": {
+    "页面启动：70 个台面物件模型 + 41 个配方加载，4 个新模型与化学试剂 56 种（含冰醋酸）": {
+      "pass": true,
+      "detail": "{\"models\":70,\"recipes\":41,\"reagents\":56,\"glacial\":1}"
+    },
+    "目录唯一底账：chem-ethanol-acetic 对接到 HX-LAB-9 完整实现": {
+      "pass": true,
+      "detail": "{\"card\":\"HX-LAB-9\",\"relation\":\"exact\"}"
+    },
+    "试管模型扩展：lift 抬升 0.085、5 块碎瓷片、沸腾气泡与 4 缕蒸气、油状酯层与下落酯滴": {
+      "pass": true,
+      "detail": "{\"lift\":0.085,\"chips\":5,\"ester\":1,\"top\":6,\"drops\":5,\"boil\":10,\"vapor\":4}"
+    },
+    "烧杯水雾模型：9 颗内壁水雾珠 + 3 团软雾": {
+      "pass": true,
+      "detail": "{\"mist\":9,\"soft\":3}"
+    },
+    "铜丝模型：红色铜丝↔黑色 CuO、外焰光晕、插入乙醇 4 缕蒸气": {
+      "pass": true,
+      "detail": "{\"copper\":true,\"black\":true,\"lens\":[9,9,11,14],\"vapor\":4}"
+    },
+    "燃烧皿/铁架台/导管模型：点亮火焰与余烬、底座落地、rig/dip/flow 差异": {
+      "pass": true,
+      "detail": "{\"cd\":[8,13,10,2],\"cs\":[11,0],\"ed\":[9,10,20],\"dip\":-0.222}"
+    },
+    "打开乙醇、乙酸的主要性质实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-ethanol-acetic"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-9 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-9 · 乙醇、乙酸的主要性质 · 完整实现\n目录卡全部由 chem-ethanol-acetic 覆盖：①扇闻观察乙醇后点燃燃烧皿中的少量乙醇，用干冷烧杯罩火焰检验水雾（H₂O），再滴入澄清石灰水变浑浊（CO₂），最后用玻璃片盖灭；②螺旋铜丝在酒精灯外焰灼烧至变黑，立即插入②号乙醇试管由黑变红并有刺激性气味，反复 2 次后夹出（铜丝作催化剂）；③向①号乙酸溶液滴紫色石蕊变红，再加饱和 Na₂CO₃ 溶液产生大量气泡，说明乙酸酸性强于碳酸；④铁架台上的酯化反应管依次加入乙醇→碎瓷片→缓慢沿壁加入浓硫酸并冷却→冰醋酸；⑤安装带橡胶塞的弯曲玻璃导管，导管口置于饱和 Na₂CO₃ 液面上方（浸入液面下会警告倒吸）；⑥点燃酒精灯移到反应管下方加热，液体沸腾、导管内有蒸气，接收管液面出现有果香味的油状乙酸乙酯层；⑦熄灭酒精灯、整理台面并记入记录本。说明：为完成燃烧产物检验和酯化反应，台面另备干冷烧杯、澄清石灰水与冰醋酸，目录卡器材/药品清单未逐项列出，特此标注（待目录侧复核）。"
+    },
+    "初始台面 20 件：试管架 2 + 试管 4 + 铁架台 1 + 玻璃导管 1 + 燃烧皿 1 + 烧杯 1 + 酒精灯 1 + 铜丝 1 + 碎瓷片 1 + 试剂瓶 6 + 滴瓶 1": {
+      "pass": true,
+      "detail": "{\"testTubeRack\":2,\"testTube\":4,\"tubeClampStand\":1,\"esterDeliveryTube\":1,\"combustionDish\":1,\"beaker\":1,\"alcoholLamp\":1,\"copperWire\":1,\"sampleDish\":1,\"reagentBottle\":6,\"dropperBottle\":1}"
+    },
+    "初态：11 步未完成、无现象、结果为空；①号乙酸/②号乙醇/接收管预装饱和 Na₂CO₃，反应管空，导管/铜丝/灯未用": {
+      "pass": true,
+      "detail": "{\"steps\":[false,false,false,false,false,false,false,false,false,false,false],\"phen\":[],\"tAc\":{\"level\":0.34,\"liquidColor\":[214,232,238],\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"tEst\":{\"level\":0,\"liquidColor\":[214,232,238],\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"lift\":0.085,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"recv\":{\"level\":0.32,\"liquidColor\":[212,230,236],\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false}}"
+    },
+    "拦截：未扇闻观察乙醇直接点燃 → 警告并提示先观察色态气味": {
+      "pass": true,
+      "detail": "{\"msg\":\"先扇闻并观察乙醇的色、态、气味，再点燃乙醇。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：未盖灭乙醇燃烧皿就点燃酒精灯 → 警告，酒精灯保持未点燃": {
+      "pass": true,
+      "detail": "{\"msg\":\"先完成乙醇燃烧产物检验并用玻璃片盖灭燃烧皿中的乙醇，再点燃酒精灯。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：酒精灯未点燃就灼烧铜丝 → 警告，铜丝不进入外焰": {
+      "pass": true,
+      "detail": "{\"msg\":\"先点燃酒精灯，再把螺旋铜丝放在外焰上灼烧。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：铜丝未灼烧变黑就插入②号乙醇 → 警告，铜丝不入管": {
+      "pass": true,
+      "detail": "{\"msg\":\"铜丝表面还是红色铜，没有生成 CuO：先把它放在酒精灯外焰上灼烧至变黑，再立即插入乙醇。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：未配反应液、未装导管就按“加热酯化” → 警告，接收管无酯层": {
+      "pass": true,
+      "detail": "{\"msg\":\"加料顺序不对：先按乙醇 → 碎瓷片 → 浓硫酸 → 冰醋酸 配好反应液，再加热。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "操作①：扇闻并观察乙醇 → 无色液体、有特殊香味、易挥发；步骤 1 仍未完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"用手轻轻扇动，使极少量的乙醇气味飘进鼻孔：乙醇是无色透明液体，有特殊香味，易挥发。点燃少量乙醇可检验其燃烧产物。\",\"cls\":\"lbw-toast on tone-ok\"}"
+    },
+    "操作①-2：点燃燃烧皿中的少量乙醇 → combDish.lit=true，淡蓝色火焰现象出现": {
+      "pass": true,
+      "detail": "{\"msg\":\"点燃燃烧皿中的少量乙醇：产生淡蓝色火焰，放出热量。接下来把干冷烧杯罩在火焰上方检验水雾。\",\"phen\":[\"combDish:乙醇燃烧：淡蓝色火焰，放出热量\"]}"
+    },
+    "拦截：未罩干冷烧杯/未验 CO₂ 就盖灭 → 警告，乙醇继续燃烧": {
+      "pass": true,
+      "detail": "{\"msg\":\"先用干冷烧杯罩在火焰上方检验水雾，再盖灭乙醇。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：未罩干冷烧杯收集水雾就把澄清石灰水滴入烧杯 → 警告并回原位，烧杯不变浑浊": {
+      "pass": true,
+      "detail": "{\"msg\":\"先点燃乙醇并用干冷烧杯罩在火焰上方收集水雾，再把澄清石灰水滴入烧杯检验 CO₂。\",\"cls\":\"lbw-toast on tone-warn\",\"pos\":{\"x\":0.11,\"z\":-0.27,\"fixed\":false}}"
+    },
+    "操作①-3：干冷烧杯罩在火焰上方 → 内壁出现水雾（beaker.mist 启动动画）": {
+      "pass": true,
+      "detail": "{\"msg\":\"把干冷烧杯罩在乙醇火焰上方：烧杯内壁出现水雾，说明乙醇燃烧生成了水（H₂O）。再把澄清石灰水滴入烧杯检验 CO₂。\",\"beaker\":{\"level\":0,\"liquidColor\":[214,232,238],\"turbid\":false,\"mist\":true,\"mistAt\":1798772829.668,\"mistDur\":1.1,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"phen\":[\"combDish:乙醇燃烧：淡蓝色火焰，放出热量\",\"beaker:干冷烧杯内壁出现水雾（生成 H₂O）\"]}"
+    },
+    "真实拖放①：澄清石灰水瓶拖入干冷烧杯 → 石灰水变浑浊（CO₂），液面回落，瓶回原位，步骤 1 未完成（待盖灭）": {
+      "pass": true,
+      "detail": "{\"msg\":\"把澄清石灰水滴入烧杯：石灰水变浑浊，说明乙醇燃烧生成了 CO₂。乙醇燃烧：C₂H₅OH + 3O₂ →(点燃) 2CO₂ + 3H₂O。最后盖灭燃烧皿中的乙醇。\",\"beaker\":{\"level\":0.18,\"liquidColor\":[236,238,230],\"liquidAt\":1798772832.965,\"liquidDur\":0.8,\"turbid\":true,\"turbidAt\":1798772832.965,\"turbidDur\":1.3,\"mist\":true,\"mistAt\":1798772829.668,\"mistDur\":1.1,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"pos\":{\"x\":0.11,\"z\":-0.27,\"fixed\":false},\"steps\":[false,false,false,false,false,false,false,false,false,false,false]}"
+    },
+    "操作①-4：用玻璃片盖灭乙醇 → 燃烧停止、burned=true，步骤 1 完成，步骤 2 未完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"用玻璃片盖灭燃烧皿中的乙醇（不可用嘴吹）：燃烧停止。燃烧产物检验完成——淡蓝色火焰、干冷烧杯内壁水雾、澄清石灰水变浑浊，说明乙醇燃烧生成 H₂O 和 CO₂。\",\"comb\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":true,\"liquid\":true,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"steps\":[true,false,false,false,false,false,false,false,false,false,false],\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\"]}"
+    },
+    "操作②-1：点燃酒精灯（外焰加热）→ lamp.lit=true": {
+      "pass": true,
+      "detail": "{\"msg\":\"点燃酒精灯：用外焰加热（外焰温度最高）。接下来把螺旋铜丝放在外焰上灼烧。\",\"cls\":\"lbw-toast on tone-ok\"}"
+    },
+    "操作②-2：螺旋铜丝在酒精灯外焰灼烧 → 铜丝移到外焰（lamp.x−0.08）、抬高 0.14、表面变黑（oxidized=true）": {
+      "pass": true,
+      "detail": "{\"msg\":\"把螺旋铜丝放在酒精灯外焰上灼烧：铜丝表面逐渐变黑，生成氧化铜（2Cu + O₂ =(△) 2CuO）。立即把铜丝插入②号乙醇试管中。\",\"wire\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"oxidized\":true,\"oxidizedFrom\":false,\"oxidizedAt\":1798772836.201,\"oxidizedDur\":0.8,\"inFlame\":true,\"inTube\":false,\"vapor\":false,\"raiseY\":0.14,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"pos\":{\"wire\":{\"x\":0.1,\"z\":0.2,\"fixed\":false},\"lamp\":{\"x\":0.18,\"z\":0.2,\"fixed\":false}},\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"wire:铜丝表面变黑（生成 CuO）\"]}"
+    },
+    "真实拖放②：灼烧变黑的铜丝拖入②号乙醇试管 → 由黑变红（oxidized 过渡到 false）、液面下移 0.058、产生蒸气与漩涡，步骤 2 未完成（需 2 次）": {
+      "pass": true,
+      "detail": "{\"msg\":\"第 1 次循环：把变黑的铜丝立即插入②号乙醇中：铜丝由黑变红，并有刺激性气味——CuO + CH₃CH₂OH → Cu + CH₃CHO + H₂O，乙醇被催化氧化为乙醛。请夹出铜丝，再灼烧后插入乙醇，反复 2 次。\",\"wire\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"oxidized\":false,\"oxidizedFrom\":true,\"oxidizedAt\":1798772839.288,\"oxidizedDur\":0.8,\"inFlame\":false,\"inTube\":true,\"vapor\":true,\"raiseY\":0.058,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"tOx\":{\"level\":0.32,\"liquidColor\":[214,232,238],\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"swirlAt\":1798772839.288,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"pos\":{\"x\":-0.585,\"z\":-0.06,\"fixed\":false},\"steps\":[true,false,false,false,false,false,false,false,false,false,false]}"
+    },
+    "操作②-3：夹出铜丝放回台面 → 表面已变回红色铜、wire.inTube=false 并回原位": {
+      "pass": true,
+      "detail": "{\"msg\":\"从②号乙醇试管中夹出铜丝：表面已变回红色铜，放回台面待用。\",\"wire\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"oxidized\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"pos\":{\"x\":-0.14,\"z\":0.22,\"fixed\":false},\"steps\":[true,false,false,false,false,false,false,false,false,false,false]}"
+    },
+    "真实空白落点：把插入②号乙醇的铜丝拖到空白台面 → 夹出并留在落点、不回原位、保持红色；反复 2 次后步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把铜丝从②号乙醇试管中夹出，放在台面上：表面已由黑色变回红色铜。\",\"cls\":\"lbw-toast on\",\"wire\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"oxidized\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"pos\":{\"x\":0.877,\"z\":0.346,\"fixed\":false},\"steps\":[true,true,false,false,false,false,false,false,false,false,false],\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"tOx:反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛\"]}"
+    },
+    "铜丝归位：台面空白处铜丝通过 takeWire 复位到 x=−0.14，循环次数保持 2 次": {
+      "pass": true,
+      "detail": "{\"x\":-0.14,\"z\":0.22,\"fixed\":false}"
+    },
+    "拦截：未滴紫色石蕊先加饱和 Na₂CO₃ 到①号乙酸 → 警告并回原位，不产生气泡": {
+      "pass": true,
+      "detail": "{\"msg\":\"先用紫色石蕊检验乙酸显酸性，再加入饱和 Na₂CO₃ 溶液比较酸性强弱。\",\"cls\":\"lbw-toast on tone-warn\",\"gas\":false,\"pos\":{\"x\":-0.04,\"z\":-0.27,\"fixed\":false}}"
+    },
+    "真实拖放③：紫色石蕊试液滴入①号乙酸试管 → 溶液变红（212,78,92），步骤 3 未完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"向①号乙酸溶液中滴加紫色石蕊试液：溶液变红，说明乙酸显酸性（CH₃COOH ⇌ CH₃COO⁻ + H⁺）。再用饱和 Na₂CO₃ 溶液比较乙酸与碳酸的酸性强弱。\",\"tAc\":{\"level\":0.34,\"liquidColor\":[212,78,92],\"liquidAt\":1798772855.461,\"liquidDur\":0.8,\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"tOx:反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛\",\"tAc:紫色石蕊变红：乙酸显酸性\"]}"
+    },
+    "真实拖放④：饱和 Na₂CO₃ 溶液加入①号乙酸 → 产生大量气泡（gasAt/gasIntensity=1.35），溶液变浅，步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"向①号乙酸溶液中加入饱和 Na₂CO₃ 溶液：产生大量气泡（CO₂）。2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑，说明乙酸酸性强于碳酸（CH₃COOH > H₂CO₃）。\",\"tAc\":{\"level\":0.34,\"liquidColor\":[218,224,214],\"liquidAt\":1798772858.277,\"liquidDur\":1.4,\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":true,\"gasAt\":1798772858.277,\"gasDur\":2.7,\"gasIntensity\":1.35,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"steps\":[true,true,true,false,false,false,false,false,false,false,false],\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"tOx:反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛\",\"tAc:紫色石蕊变红：乙酸显酸性 · 加饱和 Na₂CO₃ 产生大量气泡（CO₂），乙酸酸性强于碳酸\"]}"
+    },
+    "拦截：酯化加料顺序错误（先冰醋酸）→ 警告正确顺序，反应管仍空，瓶回原位": {
+      "pass": true,
+      "detail": "{\"msg\":\"加料顺序不对：现在应先加入「乙醇」。正确顺序：乙醇 → 碎瓷片 → 缓加浓硫酸并冷却 → 冰醋酸。先加入乙醇。\",\"tEst\":{\"level\":0,\"liquidColor\":[214,232,238],\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"lift\":0.085,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"pos\":{\"x\":-0.34,\"z\":-0.27,\"fixed\":false}}"
+    },
+    "真实拖放⑤：乙醇瓶拖入酯化反应管 → 液面 0.26，步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"已向酯化反应管加入乙醇（液体不超过试管容积的 1/3）。下一步加入碎瓷片。\",\"level\":0.26,\"steps\":[true,true,true,true,false,false,false,false,false,false,false],\"pos\":{\"x\":-0.64,\"z\":-0.27,\"fixed\":false}}"
+    },
+    "拦截：未加碎瓷片先加浓硫酸 → 警告应先加碎瓷片，液面保持 0.26": {
+      "pass": true,
+      "detail": "{\"msg\":\"加料顺序不对：现在应先加入「碎瓷片」。正确顺序：乙醇 → 碎瓷片 → 缓加浓硫酸并冷却 → 冰醋酸。乙醇之后加入碎瓷片防暴沸。\",\"tEst\":{\"level\":0.26,\"chips\":false}}"
+    },
+    "真实拖放⑥：碎瓷片拖入酯化反应管 → chips=true、碎瓷片表面皿 taken 减少，步骤 5 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"已加入碎瓷片：加热时碎瓷片提供气化中心，防止液体暴沸。下一步沿管壁缓慢加入浓硫酸并冷却。\",\"tEst\":{\"chips\":true,\"level\":0.26},\"chips\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":true,\"takenAt\":1798772869.897,\"takenDur\":0.8},\"steps\":[true,true,true,true,true,false,false,false,false,false,false]}"
+    },
+    "真实拖放⑦：浓硫酸瓶拖入酯化反应管 → 液面 0.34，浓硫酸瓶液面下降，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"沿管壁缓慢加入浓硫酸并振荡、冷却：浓硫酸起催化剂和吸水剂作用，与乙醇、乙酸混合时放热，必须缓慢加入并冷却。下一步加入冰醋酸。\",\"tEst\":0.34,\"h2\":0.5800000000000001,\"steps\":[true,true,true,true,true,true,false,false,false,false,false]}"
+    },
+    "拦截：把 0.1 mol·L⁻¹ 乙酸溶液倒进酯化反应管 → 警告应使用冰醋酸（≥99%），瓶回原位，步骤 7 未完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"酯化反应用到冰醋酸（≥99%），不是 0.1 mol·L⁻¹ 乙酸溶液；请用冰醋酸瓶。\",\"pos\":{\"x\":-0.49,\"z\":-0.27,\"fixed\":false},\"steps\":[true,true,true,true,true,true,false,false,false,false,false]}"
+    },
+    "真实拖放⑧：冰醋酸瓶拖入酯化反应管 → 液面 0.42，反应液配好（4/4），步骤 7 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"已加入冰醋酸，反应液配好（4/4）。下一步把带橡胶塞的玻璃导管安装到反应管口，并把导管口置于饱和 Na₂CO₃ 液面上方。\",\"level\":0.42,\"steps\":[true,true,true,true,true,true,true,false,false,false,false]}"
+    },
+    "真实拖放⑨：带橡胶塞的玻璃导管拖到反应管口 → rig=true、dip=false、吸附到反应管坐标并固定，步骤 8 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把带橡胶塞的玻璃导管安装到反应管口：导管口位于饱和 Na₂CO₃ 液面上方（防止倒吸）。可点导管试试“浸入液面下”的错误后果。\",\"tube\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":true,\"dip\":false,\"flow\":false,\"taken\":false},\"pos\":{\"tube\":{\"x\":-0.165,\"z\":-0.06,\"fixed\":true},\"tEst\":{\"x\":-0.165,\"z\":-0.06,\"fixed\":true}},\"steps\":[true,true,true,true,true,true,true,true,false,false,false]}"
+    },
+    "错误示范：导管口浸入饱和 Na₂CO₃ 液面下 → 警告倒吸危险，dip=true": {
+      "pass": true,
+      "detail": "{\"msg\":\"导管口浸入饱和 Na₂CO₃ 液面以下：加热时气体溶解、管内压强减小，会引起倒吸！请点“导管口置于液面上方”。\",\"cls\":\"lbw-toast on tone-bad\",\"dip\":true,\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"tOx:反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛\",\"tAc:紫色石蕊变红：乙酸显酸性 · 加饱和 Na₂CO₃ 产生大量气泡（CO₂），乙酸酸性强于碳酸\",\"tEst:反应液配好：乙醇、碎瓷片、浓硫酸、冰醋酸（4/4）\",\"esterTube:导管口浸入液面下：加热会引起倒吸（危险）\"]}"
+    },
+    "安全拦截：导管口浸在液面下时按加热 → 拒绝（倒吸警告），不加热、无油层，步骤 9 未完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"导管口浸在液面以下，会倒吸！先把导管口调整到液面上方，再加热。\",\"cls\":\"lbw-toast on tone-bad\",\"steps\":[true,true,true,true,true,true,true,false,false,false,false]}"
+    },
+    "纠正导管位置：导管口置于液面上方 → dip=false，倒吸警告消失，出现防倒吸正常提示": {
+      "pass": true,
+      "detail": "{\"msg\":\"导管口位于饱和 Na₂CO₃ 液面上方，能防止倒吸；可以加热制备乙酸乙酯了。\",\"dip\":false,\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"tOx:反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛\",\"tAc:紫色石蕊变红：乙酸显酸性 · 加饱和 Na₂CO₃ 产生大量气泡（CO₂），乙酸酸性强于碳酸\",\"tEst:反应液配好：乙醇、碎瓷片、浓硫酸、冰醋酸（4/4）\",\"esterTube:导管口位于饱和 Na₂CO₃ 液面上方（防倒吸）\"]}"
+    },
+    "操作⑨-1：点燃/移动酒精灯到反应管下方加热 → lamp 坐标=反应管、tEst.boiling=true、导管 flowing、接收管开始生成油状酯层（esterAt/esterDur=3.4），步骤 9 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"点燃酒精灯并移到反应管下方加热：反应管中液体受热沸腾、导管内有蒸气；乙酸乙酯蒸气经导管冷凝后滴入饱和 Na₂CO₃ 溶液，液面上出现油状乙酸乙酯层，并可闻到果香味。CH₃COOH + C₂H₅OH ⇌(浓硫酸, Δ) CH₃COOC₂H₅ + H₂O。\",\"lamp\":{\"turbid\":false,\"mist\":false,\"lit\":true,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"tEst\":{\"level\":0.42,\"liquidColor\":[212,226,232],\"liquidAt\":1798772878.215,\"liquidDur\":1,\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":true,\"boiling\":true,\"boilAt\":1798772886.978,\"boilDur\":1.4,\"lift\":0.085,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"tube\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":true,\"dip\":false,\"flow\":true,\"taken\":false},\"recv\":{\"level\":0.34,\"liquidColor\":[212,230,236],\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":true,\"esterAt\":1798772886.978,\"esterDur\":3.4,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"pos\":{\"lamp\":{\"x\":-0.165,\"z\":-0.06,\"fixed\":false},\"tEst\":{\"x\":-0.165,\"z\":-0.06,\"fixed\":true}},\"steps\":[true,true,true,true,true,true,true,true,true,false,false],\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"tOx:反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛\",\"tAc:紫色石蕊变红：乙酸显酸性 · 加饱和 Na₂CO₃ 产生大量气泡（CO₂），乙酸酸性强于碳酸\",\"tEst:反应管中液体沸腾，导管内有蒸气\",\"recv:饱和 Na₂CO₃ 液面上出现油状乙酸乙酯层，有果香味\"]}"
+    },
+    "操作⑨-2：加热 4 秒后接收管油状酯层稳定（ester 仍为 true、esterAt/Dur 保留），反应管沸腾与导管流动持续": {
+      "pass": true,
+      "detail": "{\"recv\":{\"level\":0.34,\"liquidColor\":[212,230,236],\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":true,\"esterAt\":1798772886.978,\"esterDur\":3.4,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"tEst\":{\"level\":0.42,\"liquidColor\":[212,226,232],\"liquidAt\":1798772878.215,\"liquidDur\":1,\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":true,\"boiling\":true,\"boilAt\":1798772886.978,\"boilDur\":1.4,\"lift\":0.085,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"steps\":[true,true,true,true,true,true,true,true,true,false,false]}"
+    },
+    "操作⑩：整理台面 → 熄灭酒精灯、停止沸腾与导管流动并回原位，试剂瓶/铜丝/碎瓷片/燃烧皿/烧杯归位；保留碎瓷片与接收管酯层，步骤 10 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"熄灭酒精灯（用灯帽盖灭，不可用嘴吹），把试剂瓶、铜丝、碎瓷片、燃烧皿和酒精灯放回原位；反应管和接收管保留，饱和 Na₂CO₃ 液面上的油状乙酸乙酯层供观察。请核对现象与方程式，记入实验记录本。\",\"objs\":{\"lamp\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"tEst\":{\"level\":0.42,\"liquidColor\":[212,226,232],\"liquidAt\":1798772878.215,\"liquidDur\":1,\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":true,\"boiling\":false,\"lift\":0.085,\"ester\":false,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false},\"tube\":{\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":false,\"rig\":true,\"dip\":false,\"flow\":false,\"taken\":false},\"recv\":{\"level\":0.34,\"liquidColor\":[212,230,236],\"turbid\":false,\"mist\":false,\"lit\":false,\"burned\":false,\"inFlame\":false,\"inTube\":false,\"vapor\":false,\"gas\":false,\"chips\":false,\"boiling\":false,\"ester\":true,\"esterAt\":1798772886.978,\"esterDur\":3.4,\"rig\":false,\"dip\":false,\"flow\":false,\"taken\":false}},\"pos\":{\"rackA\":{\"x\":-0.55,\"z\":-0.06,\"fixed\":true},\"rackB\":{\"x\":0.285,\"z\":-0.06,\"fixed\":true},\"tAc\":{\"x\":-0.595,\"z\":-0.06,\"fixed\":true},\"tOx\":{\"x\":-0.505,\"z\":-0.06,\"fixed\":true},\"stand\":{\"x\":-0.27,\"z\":-0.06,\"fixed\":true},\"tEst\":{\"x\":-0.165,\"z\":-0.06,\"fixed\":true},\"recv\":{\"x\":0.285,\"z\":-0.06,\"fixed\":true},\"esterTube\":{\"x\":-0.165,\"z\":-0.06,\"fixed\":true},\"combDish\":{\"x\":-0.62,\"z\":0.2,\"fixed\":false},\"beaker\":{\"x\":-0.42,\"z\":0.2,\"fixed\":false},\"lamp\":{\"x\":0.18,\"z\":0.2,\"fixed\":false},\"wire\":{\"x\":-0.14,\"z\":0.22,\"fixed\":false},\"chips\":{\"x\":0.36,\"z\":0.22,\"fixed\":false},\"b_ethanol\":{\"x\":-0.64,\"z\":-0.27,\"fixed\":false},\"b_acetic\":{\"x\":-0.49,\"z\":-0.27,\"fixed\":false},\"b_glacial\":{\"x\":-0.34,\"z\":-0.27,\"fixed\":false},\"b_h2so4c\":{\"x\":-0.19,\"z\":-0.27,\"fixed\":false},\"b_na2co3\":{\"x\":-0.04,\"z\":-0.27,\"fixed\":false},\"b_caoh2\":{\"x\":0.11,\"z\":-0.27,\"fixed\":false},\"b_litmus\":{\"x\":0.26,\"z\":-0.27,\"fixed\":false}},\"steps\":[true,true,true,true,true,true,true,true,true,true,false],\"phen\":[\"beaker:干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"combDish:乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"tOx:反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛\",\"tAc:紫色石蕊变红：乙酸显酸性 · 加饱和 Na₂CO₃ 产生大量气泡（CO₂），乙酸酸性强于碳酸\",\"recv:饱和 Na₂CO₃ 液面上出现油状乙酸乙酯层，有果香味\",\"tEst:实验整理完毕：已熄灭酒精灯，油状乙酸乙酯层保留\"]}"
+    },
+    "终态结论：8 行结论覆盖乙醇燃烧、铜丝催化氧化、乙酸酸性、酯化加料/导管/油层、Na₂CO₃ 作用、易错点与方程式": {
+      "pass": true,
+      "detail": "{\"lines\":8,\"sum\":\"乙醇、乙酸的主要性质：乙醇无色有特殊香味，点燃呈淡蓝色火焰，干冷烧杯内壁出现水雾，澄清石灰水变浑浊（C₂H₅OH+3O₂→2CO₂+3H₂O）；螺旋铜丝外焰灼烧变黑，立即插入乙醇由黑变红并有刺激性气味（2Cu+O₂≜2CuO，CuO+CH₃CH₂OH→Cu+CH₃CHO+H₂O，铜丝作催化剂），反复 2 次；乙酸使紫色石蕊变红，加饱和 Na₂CO₃ 产生大量气泡（2CH₃COOH+Na₂CO₃→2CH₃COONa+H₂O+CO₂↑），乙酸酸性强于碳酸；酯化反应管按 乙醇→碎瓷片→缓慢加浓硫酸并冷却→冰醋酸 加料，导管口在饱和 Na₂CO₃ 液面上方防倒吸，加热后液面上出现有果香味的油状乙酸乙酯层（CH₃COOH+C₂H₅OH⇌CH₃COOC₂H₅+H₂O）；饱和 Na₂CO₃ 中和乙酸、溶解乙醇、降低乙酸乙酯溶解度，不能用 NaOH 代替；浓硫酸作催化剂和吸水剂，碎瓷片防暴沸。\"}"
+    },
+    "记入实验记录本：目录卡 HX-LAB-9（exact）、11 步全完成、现象与操作时间线及 8 行结论齐全": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"乙醇、乙酸的主要性质（燃烧 · 催化氧化 · 酯化）\",\"catalog\":{\"id\":\"HX-LAB-9\",\"title\":\"乙醇、乙酸的主要性质\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"ops\":36,\"conclusionTitle\":\"乙醇、乙酸的主要性质 · 燃烧 / 催化氧化 / 酸性 / 酯化\",\"phen\":[\"干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）\",\"乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂\",\"反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛\",\"紫色石蕊变红：乙酸显酸性 · 加饱和 Na₂CO₃ 产生大量气泡（CO₂），乙酸酸性强于碳酸\",\"饱和 Na₂CO₃ 液面上出现油状乙酸乙酯层，有果香味\",\"实验整理完毕：已熄灭酒精灯，油状乙酸乙酯层保留\"],\"steps\":[true,true,true,true,true,true,true,true,true,true,true]}"
+    },
+    "注释悬浮：接收管注释默认隐藏；光标悬浮后显示名称与“油状乙酸乙酯层（果香味）”，底色透明不遮挡台面": {
+      "pass": true,
+      "detail": "{\"hide\":{\"display\":\"none\",\"on\":false,\"bg\":\"rgba(0, 0, 0, 0)\"},\"hov\":{\"display\":\"block\",\"on\":true,\"text\":\"接收管（饱和 Na₂CO₃ 溶液） · 饱和 Na₂CO₃ 液面上出现油状乙酸乙酯层（果香味）\",\"bg\":\"rgba(0, 0, 0, 0)\",\"border\":\"rgba(0, 0, 0, 0)\"}}"
+    },
+    "光标移出接收管 → 注释重新隐藏": {
+      "pass": true,
+      "detail": "none|false"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 70,
+      "recipes": 41,
+      "hasCw": true,
+      "hasCd": true,
+      "hasCs": true,
+      "hasEd": true,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-9",
+          "subject": "HX",
+          "book": "必修第二册",
+          "ch": "第七章 有机化合物 · 实验活动9",
+          "title": "乙醇、乙酸的主要性质",
+          "type": "实验活动",
+          "relation": "exact",
+          "note": "目录卡全部由 chem-ethanol-acetic 覆盖：①扇闻观察乙醇后点燃燃烧皿中的少量乙醇，用干冷烧杯罩火焰检验水雾（H₂O），再滴入澄清石灰水变浑浊（CO₂），最后用玻璃片盖灭；②螺旋铜丝在酒精灯外焰灼烧至变黑，立即插入②号乙醇试管由黑变红并有刺激性气味，反复 2 次后夹出（铜丝作催化剂）；③向①号乙酸溶液滴紫色石蕊变红，再加饱和 Na₂CO₃ 溶液产生大量气泡，说明乙酸酸性强于碳酸；④铁架台上的酯化反应管依次加入乙醇→碎瓷片→缓慢沿壁加入浓硫酸并冷却→冰醋酸；⑤安装带橡胶塞的弯曲玻璃导管，导管口置于饱和 Na₂CO₃ 液面上方（浸入液面下会警告倒吸）；⑥点燃酒精灯移到反应管下方加热，液体沸腾、导管内有蒸气，接收管液面出现有果香味的油状乙酸乙酯层；⑦熄灭酒精灯、整理台面并记入记录本。说明：为完成燃烧产物检验和酯化反应，台面另备干冷烧杯、澄清石灰水与冰醋酸，目录卡器材/药品清单未逐项列出，特此标注（待目录侧复核）。"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-9",
+            "subject": "HX",
+            "book": "必修第二册",
+            "ch": "第七章 有机化合物 · 实验活动9",
+            "title": "乙醇、乙酸的主要性质",
+            "type": "实验活动",
+            "relation": "exact",
+            "note": "目录卡全部由 chem-ethanol-acetic 覆盖：①扇闻观察乙醇后点燃燃烧皿中的少量乙醇，用干冷烧杯罩火焰检验水雾（H₂O），再滴入澄清石灰水变浑浊（CO₂），最后用玻璃片盖灭；②螺旋铜丝在酒精灯外焰灼烧至变黑，立即插入②号乙醇试管由黑变红并有刺激性气味，反复 2 次后夹出（铜丝作催化剂）；③向①号乙酸溶液滴紫色石蕊变红，再加饱和 Na₂CO₃ 溶液产生大量气泡，说明乙酸酸性强于碳酸；④铁架台上的酯化反应管依次加入乙醇→碎瓷片→缓慢沿壁加入浓硫酸并冷却→冰醋酸；⑤安装带橡胶塞的弯曲玻璃导管，导管口置于饱和 Na₂CO₃ 液面上方（浸入液面下会警告倒吸）；⑥点燃酒精灯移到反应管下方加热，液体沸腾、导管内有蒸气，接收管液面出现有果香味的油状乙酸乙酯层；⑦熄灭酒精灯、整理台面并记入记录本。说明：为完成燃烧产物检验和酯化反应，台面另备干冷烧杯、澄清石灰水与冰醋酸，目录卡器材/药品清单未逐项列出，特此标注（待目录侧复核）。"
+          }
+        ],
+        "relation": "exact",
+        "note": "目录卡全部由 chem-ethanol-acetic 覆盖：①扇闻观察乙醇后点燃燃烧皿中的少量乙醇，用干冷烧杯罩火焰检验水雾（H₂O），再滴入澄清石灰水变浑浊（CO₂），最后用玻璃片盖灭；②螺旋铜丝在酒精灯外焰灼烧至变黑，立即插入②号乙醇试管由黑变红并有刺激性气味，反复 2 次后夹出（铜丝作催化剂）；③向①号乙酸溶液滴紫色石蕊变红，再加饱和 Na₂CO₃ 溶液产生大量气泡，说明乙酸酸性强于碳酸；④铁架台上的酯化反应管依次加入乙醇→碎瓷片→缓慢沿壁加入浓硫酸并冷却→冰醋酸；⑤安装带橡胶塞的弯曲玻璃导管，导管口置于饱和 Na₂CO₃ 液面上方（浸入液面下会警告倒吸）；⑥点燃酒精灯移到反应管下方加热，液体沸腾、导管内有蒸气，接收管液面出现有果香味的油状乙酸乙酯层；⑦熄灭酒精灯、整理台面并记入记录本。说明：为完成燃烧产物检验和酯化反应，台面另备干冷烧杯、澄清石灰水与冰醋酸，目录卡器材/药品清单未逐项列出，特此标注（待目录侧复核）。",
+        "extension": null
+      },
+      "reagents": 56,
+      "glacial": 1,
+      "lift": 0.085,
+      "chips": 5,
+      "ester": 1,
+      "esterTop": 6,
+      "esterDrop": 5,
+      "boil": 10,
+      "vapor": 4,
+      "mist": 9,
+      "mistSoft": 3,
+      "cw0Len": 9,
+      "cw1Len": 9,
+      "cwFLen": 11,
+      "cwTLen": 14,
+      "cwCopper": true,
+      "cwBlack": true,
+      "cwVapor": 4,
+      "cd0": 8,
+      "cd1": 13,
+      "cdB": 10,
+      "cdEm": 2,
+      "cs": 11,
+      "csMin": 0,
+      "edI": 9,
+      "edU": 10,
+      "edD": 12,
+      "edF": 20,
+      "edDipDown": -0.222,
+      "canvas": null
+    },
+    "badge": "目录卡 HX-LAB-9 · 乙醇、乙酸的主要性质 · 完整实现\n目录卡全部由 chem-ethanol-acetic 覆盖：①扇闻观察乙醇后点燃燃烧皿中的少量乙醇，用干冷烧杯罩火焰检验水雾（H₂O），再滴入澄清石灰水变浑浊（CO₂），最后用玻璃片盖灭；②螺旋铜丝在酒精灯外焰灼烧至变黑，立即插入②号乙醇试管由黑变红并有刺激性气味，反复 2 次后夹出（铜丝作催化剂）；③向①号乙酸溶液滴紫色石蕊变红，再加饱和 Na₂CO₃ 溶液产生大量气泡，说明乙酸酸性强于碳酸；④铁架台上的酯化反应管依次加入乙醇→碎瓷片→缓慢沿壁加入浓硫酸并冷却→冰醋酸；⑤安装带橡胶塞的弯曲玻璃导管，导管口置于饱和 Na₂CO₃ 液面上方（浸入液面下会警告倒吸）；⑥点燃酒精灯移到反应管下方加热，液体沸腾、导管内有蒸气，接收管液面出现有果香味的油状乙酸乙酯层；⑦熄灭酒精灯、整理台面并记入记录本。说明：为完成燃烧产物检验和酯化反应，台面另备干冷烧杯、澄清石灰水与冰醋酸，目录卡器材/药品清单未逐项列出，特此标注（待目录侧复核）。",
+    "layout": [
+      {
+        "uid": "rackA",
+        "model": "testTubeRack",
+        "x": -0.55,
+        "z": -0.06,
+        "fixed": true
+      },
+      {
+        "uid": "rackB",
+        "model": "testTubeRack",
+        "x": 0.285,
+        "z": -0.06,
+        "fixed": true
+      },
+      {
+        "uid": "tAc",
+        "model": "testTube",
+        "x": -0.595,
+        "z": -0.06,
+        "fixed": true
+      },
+      {
+        "uid": "tOx",
+        "model": "testTube",
+        "x": -0.505,
+        "z": -0.06,
+        "fixed": true
+      },
+      {
+        "uid": "stand",
+        "model": "tubeClampStand",
+        "x": -0.27,
+        "z": -0.06,
+        "fixed": true
+      },
+      {
+        "uid": "tEst",
+        "model": "testTube",
+        "x": -0.165,
+        "z": -0.06,
+        "fixed": true
+      },
+      {
+        "uid": "recv",
+        "model": "testTube",
+        "x": 0.285,
+        "z": -0.06,
+        "fixed": true
+      },
+      {
+        "uid": "esterTube",
+        "model": "esterDeliveryTube",
+        "x": 0.55,
+        "z": 0.1,
+        "fixed": false
+      },
+      {
+        "uid": "combDish",
+        "model": "combustionDish",
+        "x": -0.62,
+        "z": 0.2,
+        "fixed": false
+      },
+      {
+        "uid": "beaker",
+        "model": "beaker",
+        "x": -0.42,
+        "z": 0.2,
+        "fixed": false
+      },
+      {
+        "uid": "lamp",
+        "model": "alcoholLamp",
+        "x": 0.18,
+        "z": 0.2,
+        "fixed": false
+      },
+      {
+        "uid": "wire",
+        "model": "copperWire",
+        "x": -0.14,
+        "z": 0.22,
+        "fixed": false
+      },
+      {
+        "uid": "chips",
+        "model": "sampleDish",
+        "x": 0.36,
+        "z": 0.22,
+        "fixed": false
+      },
+      {
+        "uid": "b_ethanol",
+        "model": "reagentBottle",
+        "x": -0.64,
+        "z": -0.27,
+        "fixed": false
+      },
+      {
+        "uid": "b_acetic",
+        "model": "reagentBottle",
+        "x": -0.49,
+        "z": -0.27,
+        "fixed": false
+      },
+      {
+        "uid": "b_glacial",
+        "model": "reagentBottle",
+        "x": -0.34,
+        "z": -0.27,
+        "fixed": false
+      },
+      {
+        "uid": "b_h2so4c",
+        "model": "reagentBottle",
+        "x": -0.19,
+        "z": -0.27,
+        "fixed": false
+      },
+      {
+        "uid": "b_na2co3",
+        "model": "reagentBottle",
+        "x": -0.04,
+        "z": -0.27,
+        "fixed": false
+      },
+      {
+        "uid": "b_caoh2",
+        "model": "reagentBottle",
+        "x": 0.11,
+        "z": -0.27,
+        "fixed": false
+      },
+      {
+        "uid": "b_litmus",
+        "model": "dropperBottle",
+        "x": 0.26,
+        "z": -0.27,
+        "fixed": false
+      }
+    ],
+    "blankInfo": {
+      "wx": 0.9,
+      "wz": 0.22,
+      "md": 0.37,
+      "x": 952.8257007518486,
+      "y": 409.8717662596347
+    },
+    "blank": {
+      "wx": 0.9,
+      "wz": 0.22,
+      "md": 0.37,
+      "x": 952.8257007518486,
+      "y": 409.8717662596347
+    },
+    "result": {
+      "ok": true,
+      "title": "乙醇、乙酸的主要性质 · 燃烧 / 催化氧化 / 酸性 / 酯化",
+      "sum": "乙醇、乙酸的主要性质：乙醇无色有特殊香味，点燃呈淡蓝色火焰，干冷烧杯内壁出现水雾，澄清石灰水变浑浊（C₂H₅OH+3O₂→2CO₂+3H₂O）；螺旋铜丝外焰灼烧变黑，立即插入乙醇由黑变红并有刺激性气味（2Cu+O₂≜2CuO，CuO+CH₃CH₂OH→Cu+CH₃CHO+H₂O，铜丝作催化剂），反复 2 次；乙酸使紫色石蕊变红，加饱和 Na₂CO₃ 产生大量气泡（2CH₃COOH+Na₂CO₃→2CH₃COONa+H₂O+CO₂↑），乙酸酸性强于碳酸；酯化反应管按 乙醇→碎瓷片→缓慢加浓硫酸并冷却→冰醋酸 加料，导管口在饱和 Na₂CO₃ 液面上方防倒吸，加热后液面上出现有果香味的油状乙酸乙酯层（CH₃COOH+C₂H₅OH⇌CH₃COOC₂H₅+H₂O）；饱和 Na₂CO₃ 中和乙酸、溶解乙醇、降低乙酸乙酯溶解度，不能用 NaOH 代替；浓硫酸作催化剂和吸水剂，碎瓷片防暴沸。",
+      "lines": [
+        "① 乙醇燃烧：乙醇是无色、有特殊香味、易挥发的液体；点燃产生淡蓝色火焰，放出热量；干冷烧杯罩在火焰上方，内壁出现水雾；滴入澄清石灰水变浑浊，证明生成 H₂O 和 CO₂。C₂H₅OH + 3O₂ →(点燃) 2CO₂ + 3H₂O。",
+        "② 铜丝催化氧化：螺旋铜丝在外焰加热表面变黑（2Cu + O₂ =(△) 2CuO），立即插入乙醇后由黑变红并有刺激性气味（CuO + CH₃CH₂OH → Cu + CH₃CHO + H₂O），反复 2 次；总反应 2CH₃CH₂OH + O₂ →(Cu, Δ) 2CH₃CHO + 2H₂O；铜丝作催化剂，反应前后质量和化学性质不变。",
+        "③ 乙酸酸性：乙酸使紫色石蕊变红，说明乙酸显酸性；加入饱和 Na₂CO₃ 溶液产生大量气泡：2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑；酸性 CH₃COOH > H₂CO₃。",
+        "④ 酯化加料：向酯化反应管依次加入乙醇 → 碎瓷片 → 沿管壁缓慢加入浓硫酸并冷却 → 冰醋酸；碎瓷片防止液体暴沸，浓硫酸作催化剂和吸水剂。",
+        "⑤ 导管与加热：导管口置于饱和 Na₂CO₃ 液面上方，防止倒吸；点燃酒精灯加热，反应管中液体沸腾，导管内出现蒸气。",
+        "⑥ 酯化现象与方程式：饱和 Na₂CO₃ 液面上出现油状液体，有果香味；乙酸乙酯密度比水小、难溶于水。CH₃COOH + C₂H₅OH ⇌(浓硫酸, Δ) CH₃COOC₂H₅ + H₂O。",
+        "⑦ 饱和 Na₂CO₃ 溶液的作用：中和挥发出的乙酸、溶解乙醇、降低乙酸乙酯的溶解度，便于酯层分层观察；不能用 NaOH 溶液代替（NaOH 会促进乙酸乙酯水解）。",
+        "⑧ 操作要点与易错：闻气味用手扇闻，不能直接凑到管口；浓硫酸缓慢沿壁加入并冷却；导管口不能插入液面以下防倒吸；实验结束用灯帽盖灭酒精灯，不能嘴吹。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "乙醇、乙酸的主要性质（燃烧 · 催化氧化 · 酯化）",
+      "catalog": {
+        "id": "HX-LAB-9",
+        "title": "乙醇、乙酸的主要性质",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "ops": 36,
+      "conclusionTitle": "乙醇、乙酸的主要性质 · 燃烧 / 催化氧化 / 酸性 / 酯化",
+      "phen": [
+        "干冷烧杯内壁出现水雾（生成 H₂O） · 澄清石灰水变浑浊（生成 CO₂）",
+        "乙醇燃烧产物检验完成：淡蓝色火焰，生成 H₂O 和 CO₂",
+        "反复 2 次催化氧化：铜丝先变黑后变红，乙醇被氧化为乙醛",
+        "紫色石蕊变红：乙酸显酸性 · 加饱和 Na₂CO₃ 产生大量气泡（CO₂），乙酸酸性强于碳酸",
+        "饱和 Na₂CO₃ 液面上出现油状乙酸乙酯层，有果香味",
+        "实验整理完毕：已熄灭酒精灯，油状乙酸乙酯层保留"
+      ],
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 49,
+    "total": 49,
+    "jsErrors": 0
+  }
+}

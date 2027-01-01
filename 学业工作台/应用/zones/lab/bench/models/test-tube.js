@@ -8,6 +8,10 @@
   var MARK = C.box(0.014, 0.002, 0.002), GLOSS = C.box(0.006, 0.12, 0.003), DOT = C.sphere(0.005, 6, 4), BUB = C.sphere(0.0035, 6, 4), SED = C.cylinder(0.0215, 0.0175, 0.016, 12, true);
   var OILS = C.cylinder(0.0175, 0.0175, 0.0022, 12, true), OILD = C.sphere(0.0028, 6, 4);
   var FOAM = C.cylinder(0.018, 0.019, 0.0065, 12, true), FOAMB = C.sphere(0.0058, 6, 4), PDOT = C.sphere(0.0028, 6, 4), PWDSED = C.cylinder(0.0205, 0.0185, 0.015, 12, true);
+  var CHIP = C.box(0.011, 0.0032, 0.0065), CHIP2 = C.sphere(0.0042, 5, 3), CHIP3 = C.box(0.007, 0.0024, 0.005);
+  var ESTER_LAYERS = [0.004, 0.008, 0.012].map(function (h) { return { h: h, mesh: C.cylinder(0.0182, 0.0182, h, 12, true) }; });
+  var ESTER_TOP = C.cylinder(0.0178, 0.0178, 0.0016, 12, true), ESTER_DROP = C.sphere(0.0032, 6, 4), ESTER_BEAD = C.sphere(0.0052, 7, 4);
+  var BOILB = C.sphere(0.0028, 6, 4), VAPOR = C.sphere(0.010, 7, 4);
   var MWIRE_A = C.cylinder(0.0024, 0.0024, 0.105, 6, true), MWIRE_B = C.cylinder(0.0024, 0.0024, 0.062, 6, true);
   var MPLATE_A = C.box(0.016, 0.054, 0.0036), MPLATE_B = C.box(0.013, 0.042, 0.0032);
   var MZINC = C.sphere(0.0062, 7, 4), MGRAIN = C.sphere(0.0034, 6, 4);
@@ -19,7 +23,7 @@
   M.add('testTube', '试管', '玻璃试管：用于少量试剂的反应与比色（如浓度对化学平衡的影响）。可放在试管架上；加热时须用试管夹并先均匀预热，管口不能对着人。', [0.075, 0.23, 0.075], function (d, t) {
     d = d || {};
     var out = [], glass = [196, 226, 236], tm = M.sec(t), lvl = Math.max(0, Math.min(1, M.ramp(d, t, 'level', 0.8)));
-    var liq = M.fade(d, t, 'liquid', [214, 128, 74], 1.1);
+    var liq = M.fade(d, t, 'liquid', [214, 128, 74], 1.1), pick = SEGS[0], lift = Number(d.lift) || 0;
     if (d.turbid) { var tpMix = d.turbidAt != null ? M.ease(M.prog(d, t, 'turbid', d.turbidDur || 1.7)) : 1; liq = M.mix(liq, Array.isArray(d.turbidColor) ? d.turbidColor : [246, 236, 184], tpMix * 0.6); }
     out.push(it(BOT, [0, 0.025, 0], glass, { alpha: 0.42, double: true, spec: 0.85 }));
     out.push(it(BODY, [0, 0.105, 0], glass, { alpha: 0.36, double: true, spec: 0.85 }));
@@ -28,7 +32,7 @@
     out.push(it(MARK, [0.021, 0.14, 0.012], [244, 248, 250], {}));
     out.push(it(MARK, [0.021, 0.12, 0.012], [244, 248, 250], {}));
     if (lvl > 0.01) {
-      var used = Math.pow(lvl, 0.72) * 0.12, pick = SEGS[0];
+      var used = Math.pow(lvl, 0.72) * 0.12;
       for (var i = 0; i < SEGS.length; i++) if (Math.abs(SEGS[i].h - used) < Math.abs(pick.h - used)) pick = SEGS[i];
       out.push(it(LIQ_BOT, [0, 0.025, 0], liq, { alpha: 0.86 }));
       out.push(it(pick.mesh, [0, 0.026 + pick.h / 2, 0], liq, { alpha: 0.84 }));
@@ -60,6 +64,25 @@
           for (var oi = 0; oi < 5; oi++) {
             var oa = oi * 1.26 + 0.3, orr = 0.004 + (oi % 2) * 0.004;
             out.push(it(OILD, [Math.cos(oa) * orr, oy + 0.0012 + (oi % 2) * 0.0008, Math.sin(oa) * orr], [244, 214, 128], { alpha: 0.78 * op, spec: 0.65 }));
+          }
+        }
+      }
+      if (d.ester) {
+        var ep = d.esterAt != null ? M.ease(M.prog(d, t, 'ester', d.esterDur || 3.2)) : 1;
+        if (ep > 0.02) {
+          var eh = 0.003 + 0.011 * ep, em = ESTER_LAYERS[0], eTop = 0.026 + pick.h * 0.955;
+          for (var ei = 0; ei < ESTER_LAYERS.length; ei++) if (Math.abs(ESTER_LAYERS[ei].h - eh) < Math.abs(em.h - eh)) em = ESTER_LAYERS[ei];
+          out.push(it(em.mesh, [0, eTop + eh * 0.45, 0], [238, 194, 88], { alpha: 0.72 + 0.16 * ep, spec: 0.78, decal: 3.16 }));
+          out.push(it(ESTER_TOP, [0, eTop + eh + 0.0012, 0], [252, 226, 146], { alpha: 0.72 * ep, spec: 0.92, decal: 3.17 }));
+          for (var eb = 0; eb < 5; eb++) {
+            var ea = eb * 1.29 + 0.4, err = 0.004 + (eb % 3) * 0.004;
+            out.push(it(ESTER_BEAD, [Math.cos(ea) * err, eTop + eh + 0.0028, Math.sin(ea) * err * 0.8 + 0.004], [248, 214, 124], { alpha: 0.84 * ep, spec: 0.85, decal: 3.17 }));
+          }
+          if (ep < 0.98) {
+            for (var ed = 0; ed < 5; ed++) {
+              var ef = (tm * 0.52 + ed * 0.21) % 1, ey = eTop - ef * Math.max(0.01, eTop - 0.034);
+              out.push(it(ESTER_DROP, [Math.cos(ed * 1.8 + tm * 0.7) * 0.009, ey, Math.sin(ed * 1.8 + tm * 0.7) * 0.007], [244, 204, 108], { alpha: 0.72 * Math.sin(Math.PI * ep), spec: 0.78, decal: 3.18 }));
+            }
           }
         }
       }
@@ -196,6 +219,28 @@
         }
       }
     }
+    if (d.chips) {
+      var chipPos = [[-0.010, 0.030, 0.009, 0.2], [0.008, 0.029, 0.010, -0.4], [-0.002, 0.034, 0.006, 0.8], [0.012, 0.031, 0.005, -0.15], [-0.013, 0.027, 0.006, 0.55]];
+      for (var ci = 0; ci < chipPos.length; ci++) {
+        var cp = chipPos[ci];
+        out.push(it(ci % 3 === 1 ? CHIP2 : (ci % 3 === 2 ? CHIP3 : CHIP), [cp[0], cp[1], cp[2]], ci % 2 ? [226, 220, 204] : [240, 236, 222], { rot: [0.2, cp[3], 0.1], spec: 0.22, decal: 3.14 }));
+      }
+    }
+    if (d.boiling) {
+      var bp = d.boilAt != null ? M.clamp01((tm - d.boilAt) / (d.boilDur || 1.2)) : 1;
+      if (bp > 0.02) {
+        var bh = lvl > 0.01 ? pick.h : 0.085, bn = Math.round(5 + 5 * bp);
+        for (var bi = 0; bi < bn; bi++) {
+          var bf = (tm * (0.55 + 0.12 * (bi % 3)) + bi * 0.17) % 1;
+          out.push(it(BOILB, [Math.cos(bi * 2.0 + tm * 0.8) * 0.009, 0.034 + bf * Math.max(0.025, bh * 0.86), Math.sin(bi * 1.7 + tm * 0.6) * 0.007], [244, 250, 250], { alpha: 0.7 * (1 - bf * 0.4), emissive: 1.04, scale: 0.8 + (bi % 3) * 0.28, decal: 3.24 }));
+        }
+        for (var vi = 0; vi < 4; vi++) {
+          var vf = (tm * 0.38 + vi * 0.25) % 1;
+          out.push(it(VAPOR, [(vi - 1.5) * 0.010 + Math.sin(tm + vi) * 0.006, 0.198 + vf * 0.095, (vi % 2 ? 0.008 : -0.006)], [242, 248, 250], { alpha: 0.22 * (1 - vf) * bp, soft: true, decal: 3.22 }));
+        }
+      }
+    }
+    if (lift) out = out.map(function (o) { var p = o.pos.slice(); p[1] += lift; o.pos = p; return o; });
     return out;
   }, [0, 0.225, 0]);
 })();

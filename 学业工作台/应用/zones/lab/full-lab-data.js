@@ -68,6 +68,7 @@ window.FullLabData={
         {id:'h2o',name:'蒸馏水',formula:'H₂O',color:'clear',hazard:'',ghs:[],waste:'general',tags:['water'],note:'用于稀释、洗涤与配制。'},
         {id:'h2so4',name:'稀硫酸',formula:'H₂SO₄',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'腐蚀',ghs:['corrosive'],waste:'acid',tags:['acid','sulfate'],note:'强酸，稀释时酸入水并搅拌。'},
         {id:'ch3cooh',name:'醋酸溶液',formula:'CH₃COOH',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'腐蚀',ghs:['corrosive','flammable'],waste:'acid',tags:['acid','weak'],note:'弱酸，有刺激性酸味，通风操作。'},
+        {id:'ch3coohGlacial',name:'冰醋酸',formula:'CH₃COOH',conc:'≥99%',color:'clear',hazard:'强腐蚀、易燃',ghs:['corrosive','flammable'],waste:'organic',tags:['acid','organic','ester'],note:'无水乙酸，低温时凝固成冰状晶体；有强腐蚀性和刺激性酸味，通风操作，用于酯化反应。'},
         {id:'caoh2',name:'澄清石灰水',formula:'Ca(OH)₂',conc:'饱和',color:'clear',hazard:'腐蚀',ghs:['corrosive'],waste:'base',tags:['base','ca2+'],note:'微溶强碱，久置变浑浊。'},
         {id:'caco3',name:'碳酸钙固体',formula:'CaCO₃',state:'solid',color:'white',hazard:'',ghs:[],waste:'solid',tags:['carbonate','solid'],note:'白色固体，大理石、石灰石主要成分。'},
         {id:'kscn',name:'硫氰化钾溶液',formula:'KSCN',conc:'0.1 mol·L⁻¹',color:'clear',hazard:'有毒',ghs:['toxic'],waste:'toxic',tags:['scn-'],note:'与 Fe³⁺ 形成血红色配合物；废液单独收集。'},

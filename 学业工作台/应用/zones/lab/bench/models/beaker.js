@@ -114,6 +114,19 @@
     if (d.steam) {
       for (var s = 0; s < 3; s++) { var fs = ((tm * 0.22 + s * 0.33) % 1); out.push(it(C.sphere(0.014 + fs * 0.01, 8, 4), [(s - 1) * 0.03, H + 0.02 + fs * 0.11, 0], [240, 246, 248], { alpha: 0.18 * (1 - fs), soft: true })); }
     }
+    if (d.mist) {
+      var mp = d.mistAt != null ? M.ease(M.prog(d, t, 'mist', d.mistDur || 1.2)) : 1;
+      if (mp > 0.02) {
+        for (var md = 0; md < 9; md++) {
+          var ma = md * 1.37 + 0.35, mr = R * (0.60 + (md % 3) * 0.10), my = 0.070 + (md % 4) * 0.022;
+          out.push(it(C.sphere(0.0042 + (md % 3) * 0.0016, 6, 4), [Math.cos(ma) * mr, my, Math.sin(ma) * mr], [228, 242, 248], { alpha: 0.56 * mp, spec: 0.92, decal: 3.08 }));
+        }
+        for (var mh = 0; mh < 3; mh++) {
+          var mf = (tm * 0.16 + mh * 0.3) % 1;
+          out.push(it(C.sphere(0.024 + mf * 0.010, 8, 4), [(mh - 1) * 0.022, H - 0.028 + mf * 0.02, (mh % 2) * 0.012], [238, 247, 250], { alpha: 0.10 * mp * (1 - mf * 0.5), soft: true, decal: 3.07 }));
+        }
+      }
+    }
     if (lift) {
       out = out.map(function (o) { var p = o.pos.slice(); p[1] += lift; o.pos = p; return o; });
     }

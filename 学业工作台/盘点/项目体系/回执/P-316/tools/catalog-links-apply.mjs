@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = path.resolve(here, '../../../../../应用');
 const file = path.join(app, 'zones', 'lab', 'experiments-data.js');
-const MARK = '/* ---- P-316 bench3d links v1 ---- */';
 
 const channels = {
   demo: { dimension: '2D/2.5D', name: '演示实验室', desc: '二维/2.5D 演示实验：强调现象演示、参数联动与教学讲解' },
@@ -23,6 +22,7 @@ const links = {
   'HX-LAB-11': { recipeIds: ['chem-bench-titration'], relation: 'variant', note: '目录卡为 HCl 滴定 NaOH（酚酞红→无色）；全真 3D 台面为 0.1000 mol/L NaOH 滴定盐酸（无色→浅粉红）；两种终点方向待目录侧确认是否并存为变式' },
   'HX-LAB-12': { recipeIds: ['chem-bench-hydrolysis'], relation: 'exact', note: '目录卡四组内容（沸水制 Fe(OH)₃ 胶体、Fe₂(SO₄)₃ 加酸抑制水解、pH 试纸测 Na₂CO₃ 与 FeCl₃、热纯碱去油污）全部由本台面覆盖' },
   'HX-LAB-14': { recipeIds: ['chem-fuel-cell'], relation: 'exact', note: '目录卡全部由 chem-fuel-cell 覆盖：U 形管注入 1 mol·L⁻¹ Na₂SO₄ 溶液并滴加 1～2 滴酚酞；插入两根石墨棒（黑夹接电源负极、红夹接电源正极）；闭合 K₁ 接通直流电源（台面为 6 V，位于目录卡 3～6 V 范围）电解水，两极均产生气泡，连接电源负极的阴极附近溶液逐渐变红；打开 K₁ 断开电源，将两极经开关 K₂ 与灵敏电流计连成闭合回路，闭合 K₂ 后电流计指针明显偏转（放电时两极气泡逐渐减少）；结束断开开关、取出电极、整理台面并记入记录本。' },
+  'HX-LAB-9': { recipeIds: ['chem-ethanol-acetic'], relation: 'exact', note: '目录卡全部由 chem-ethanol-acetic 覆盖：①扇闻观察乙醇后点燃燃烧皿中的少量乙醇，用干冷烧杯罩火焰检验水雾（H₂O），再滴入澄清石灰水变浑浊（CO₂），最后用玻璃片盖灭；②螺旋铜丝在酒精灯外焰灼烧至变黑，立即插入②号乙醇试管由黑变红并有刺激性气味，反复 2 次后夹出（铜丝作催化剂）；③向①号乙酸溶液滴紫色石蕊变红，再加饱和 Na₂CO₃ 溶液产生大量气泡，说明乙酸酸性强于碳酸；④铁架台上的酯化反应管依次加入乙醇→碎瓷片→缓慢沿壁加入浓硫酸并冷却→冰醋酸；⑤安装带橡胶塞的弯曲玻璃导管，导管口置于饱和 Na₂CO₃ 液面上方（浸入液面下会警告倒吸）；⑥点燃酒精灯移到反应管下方加热，液体沸腾、导管内有蒸气，接收管液面出现有果香味的油状乙酸乙酯层；⑦熄灭酒精灯、整理台面并记入记录本。说明：为完成燃烧产物检验和酯化反应，台面另备干冷烧杯、澄清石灰水与冰醋酸，目录卡器材/药品清单未逐项列出，特此标注（待目录侧复核）。' },
   'HX-LAB-13': { recipeIds: ['chem-bench-plating'], relation: 'exact', note: '' },
   'HX-LAB-15': { recipeIds: ['chem-bench-electrolysis'], relation: 'exact', note: '' },
   'HX-LAB-17': { recipeIds: ['chem-bench-complex'], relation: 'exact', note: '目录卡第4步“改变试剂用量比较颜色与稳定性”由继续滴加浓氨水至过量（深蓝色保持）与加乙醇析出深蓝色晶体覆盖' },
@@ -61,12 +61,12 @@ const extensions = [
   { recipeId: 'bio-wash-autoclave', title: '高压蒸汽灭菌（培养物处理）', kind: 'support', relatedCatalogIds: ['SW-32', 'SW-33', 'SW-36'], note: '高压蒸汽灭菌支撑操作，无独立目录卡' }
 ];
 
-const block = `\n${MARK}\n(function (C) {\n  if (!C || !Array.isArray(C.labs)) return;\n  var links = ${JSON.stringify(links)};\n  C.updated = '2027-01-01';\n  C.channels = ${JSON.stringify(channels)};\n  C.bench3d = {\n    schema: 'workbench/lab-bench3d/v1',\n    updated: '2027-01-01',\n    owner: 'P-316',\n    note: '同一张目录卡对应演示（2D/2.5D）与全真（3D）两种呈现；演示侧读 visual，全真侧读 bench3d。只读引用，双向修改只走本账。',\n    relations: ${JSON.stringify(relations)},\n    mappedCards: 0,\n    mappedRecipes: 0,\n    extensions: ${JSON.stringify(extensions)}\n  };\n  var seen = {};\n  C.labs.forEach(function (x) {\n    if (links[x.id]) {\n      x.bench3d = links[x.id];\n      C.bench3d.mappedCards += 1;\n      (links[x.id].recipeIds || []).forEach(function (id) { seen[id] = true; });\n    }\n  });\n  C.bench3d.mappedRecipes = Object.keys(seen).length;\n})(window.LAB_CATALOG);\n`;
+const block = `\n(function (C) {\n  if (!C || !Array.isArray(C.labs)) return;\n  var links = ${JSON.stringify(links)};\n  C.updated = '2027-01-01';\n  C.channels = ${JSON.stringify(channels)};\n  C.bench3d = {\n    schema: 'workbench/lab-bench3d/v1',\n    updated: '2027-01-01',\n    owner: 'P-316',\n    note: '同一张目录卡对应演示（2D/2.5D）与全真（3D）两种呈现；演示侧读 visual，全真侧读 bench3d。只读引用，双向修改只走本账。',\n    relations: ${JSON.stringify(relations)},\n    mappedCards: 0,\n    mappedRecipes: 0,\n    extensions: ${JSON.stringify(extensions)}\n  };\n  var seen = {};\n  C.labs.forEach(function (x) {\n    if (links[x.id]) {\n      x.bench3d = links[x.id];\n      C.bench3d.mappedCards += 1;\n      (links[x.id].recipeIds || []).forEach(function (id) { seen[id] = true; });\n    }\n  });\n  C.bench3d.mappedRecipes = Object.keys(seen).length;\n})(window.LAB_CATALOG);\n`;
 
 let text = fs.readFileSync(file, 'utf8');
 const extAt = text.indexOf('window.LAB_EXTERNAL=');
 let at = extAt >= 0 ? text.indexOf('(function (C) {', extAt) : -1;
-if (at < 0) at = text.indexOf(MARK);
+if (at < 0) at = text.indexOf('(function (C) {');
 if (at >= 0) text = text.slice(0, at).replace(/\s*$/, '\n');
 text = text.replace(/\s*$/, '\n') + block;
 fs.writeFileSync(file, text, 'utf8');

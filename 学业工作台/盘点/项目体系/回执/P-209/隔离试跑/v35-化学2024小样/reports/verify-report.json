@@ -1,0 +1,231 @@
+{
+  "schema": "p209/question-sample-verify/v1",
+  "generatedAt": "2027-01-01",
+  "result": "PASS",
+  "passed": 41,
+  "failed": 0,
+  "total": 41,
+  "summary": {
+    "questions": 2,
+    "images": 10,
+    "assetsTotalBytes": 55648,
+    "textCharsQ1": 274,
+    "textCharsQ19": 726,
+    "dataSha256": "5e91b2779d70a79c0e789b956a4411b6c6b7ceaf22936eed9a9cde13c4d67a9b",
+    "htmlSha256": "155b6e3470a3d1518120e1cb0577ea1e23965d33d2616ed8825705275126fe37"
+  },
+  "checks": [
+    {
+      "name": "01 data schema/版本/题量",
+      "pass": true,
+      "detail": "schema=p209/question-sample/v1 q=2"
+    },
+    {
+      "name": "02 题号=1,19 且题型分值与源一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03 源文切分得 19 题且 1—19 连续",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "04 图片清单 10 张、文件名与顺序正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "05 清单宽高与独立测量值一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "06 清单 role/section 与用途一致",
+      "pass": true,
+      "detail": "001.jpg:options-table/options 002.jpg:analysis-reaction/analysis 318.jpg:stem-route-map/stem 319.jpg:subquestion-example/subQuestions 320.jpg:subquestion-structure/subQuestions 321.gif:subquestion-formula/subQuestions 322.jpg:answer-equation/answer 323.jpg:answer-structure/answer 324.jpg:analysis-st"
+    },
+    {
+      "name": "07 清单 sha256/bytes 与源文件逐字节一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "08 assets/ 恰为 10 张原图（无多余文件）",
+      "pass": true,
+      "detail": "001.jpg,002.jpg,318.jpg,319.jpg,320.jpg,321.gif,322.jpg,323.jpg,324.jpg,325.jpg"
+    },
+    {
+      "name": "09 assets 10/10 与源逐字节一致",
+      "pass": true,
+      "detail": "10/10"
+    },
+    {
+      "name": "10 assets 总大小 < 1 MB",
+      "pass": true,
+      "detail": "55648 B"
+    },
+    {
+      "name": "11 图片引用总数 = 10（含 Q1 选项表），无缺图",
+      "pass": true,
+      "detail": "blocks=9 + options=1"
+    },
+    {
+      "name": "12 文档顺序图片序列 = 001,002,318…325",
+      "pass": true,
+      "detail": "001.jpg,002.jpg,318.jpg,319.jpg,320.jpg,321.gif,322.jpg,323.jpg,324.jpg,325.jpg"
+    },
+    {
+      "name": "13 所有图片块含 file/width/height/alt/role 且 alt 非空",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "14 每种被引用图片均在 assets 中存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "15 Q1 题干区无图、正文以「劳动人民」开头",
+      "pass": true,
+      "detail": "text"
+    },
+    {
+      "name": "16 Q1 选项是图片表 001.jpg，占位噪声 AA BB CC DD 不当选项文本",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "17 Q1 答案 C、故选 C、answerBlocks=\"C\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "18 Q1 解析含 A/B/C/D 四段且 002.jpg 在 D 段（「D、反应方程式为」之后、「个，」之前）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "19 Q19 无 options；stemBlocks 图序 = [318.jpg]",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "20 Q19 路线图 318 位于「探索：」与「回答下列问题：」之间",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "21 Q19 6 个小问齐且编号 1—6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "22 Q19 小问内图片：5→319,320；6→321.gif，顺序一致",
+      "pass": true,
+      "detail": "5:319.jpg,5:320.jpg,6:321.gif"
+    },
+    {
+      "name": "23 小问（5）块序 T>319>T>320>T",
+      "pass": true,
+      "detail": "T>319.jpg>T>320.jpg>T"
+    },
+    {
+      "name": "24 Q19 答案覆盖（1）—（6）且含 322、323 两图",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "25 Q19 解析仅（2）（3）（5）（6），缺（1）（4）如实登记",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "26 Q19 解析图 324 在第（5）问、325 在第（6）问",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "27 Q1 文本块重建 = 源段去图去标记（逐字）",
+      "pass": true,
+      "detail": "len act=274 src=274"
+    },
+    {
+      "name": "28 Q19 文本块重建 = 源段去图去标记（逐字）",
+      "pass": true,
+      "detail": "len act=726 src=726"
+    },
+    {
+      "name": "29 Q1 答案区源文 = C（与 answer 一致）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "30 题目块行锚点落在源行内且单调",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "31 源缺陷登记：Q1 含占位噪声/粘连；Q19 含缺(1)(4)且声明未臆补",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "32 needsHumanReview 只标疑点、不丢图（002/324 已原样保留显示）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "33 index.html 存在且含 10 个图片引用",
+      "pass": true,
+      "detail": "10 refs"
+    },
+    {
+      "name": "34 HTML 图序 = 001,002,318…325，且均为 assets/ 相对路径",
+      "pass": true,
+      "detail": "assets/001.jpg,assets/002.jpg,assets/318.jpg,assets/319.jpg,assets/320.jpg,assets/321.gif,assets/322.jpg,assets/323.jpg,assets/324.jpg,assets/325.jpg"
+    },
+    {
+      "name": "35 HTML 内 Q1 2 图、Q19 8 图",
+      "pass": true,
+      "detail": "q1=2 q19=8"
+    },
+    {
+      "name": "36 HTML 无任何外链/外部资源（http/https/协议相对/<link/外链 script/url()）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "37 HTML 无 base64 内嵌图（data:image）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "38 HTML 含「只看题面 / 显示答案与解析」双态开关，默认隐藏答案",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "39 HTML 含 6 个小问容器与 hash 筛选（#q1/#q19）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "40 HTML img 的 width/height 属性与数据一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "41 确定性：两次重建 data/index.html/assets 哈希一致",
+      "pass": true,
+      "detail": "data=5e91b2779d70 html=155b6e3470a3"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "E1 Edge 无头渲染证据图（Q1 / Q19 答案态）",
+      "pass": true,
+      "detail": "edge-q1.png, edge-q19-answers.png"
+    }
+  ]
+}

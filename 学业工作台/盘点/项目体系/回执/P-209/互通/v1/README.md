@@ -63,6 +63,7 @@ node 回执/P-209/互通/v1/lookup.mjs recall SX-GN-030
 
 - **现行口径**：自 2027-01-01 起迁移为 **2017 年版 2025 年修订**（教育部教材〔2025〕1号，2025-10-30；原件于 2025-11-18 经怀来县教育公共服务平台转载公开，六科 PDF 哈希见 `curriculumStandards.perSubject`）。2020 修订版作为历史口径保留在 `curriculumStandards.history`，不再作现行审计基准。
 - **迁移依据**：六科 2025 修订版文本中 27 个核心素养名称全部检出，`CURRICULUM` 关键词映射沿用为审计代理；六科逐句差异未比对（G-08），逐题官方编码仍未开始。
+- **学业质量水平级数变化（2027-01-01 并入）**：`curriculumStandards.migration.assessmentLevelChanges` 记录 2020→2025 六科级数变化：语文 5→3、数学 3→3、英语 3→3、物理 5→3、化学 4→4、生物 4→3；来源为 `回执/P-209/数据采集/20270101-课标2025对2020变化-v1/`，各科前后口径与依据见该差异包。
 - **能**：把六科核心素养、四翼（基础性/综合性/应用性/创新性）摆成同一张审计表；用现有卡片文本做关键词代理，找出“哪些素养/哪一翼可能缺证据”。
 - **不能**：不能把关键词命中当作官方逐题编码，也不能代替教师审定。`itemLevelOfficialCoding.status = not-started`，建议下一轮先做六科各 3 题（共 18 题）人工样标，再全量。
 - 本轮代理信号（仅用于排下一轮整改，不是结论）：
@@ -82,7 +83,7 @@ node 回执/P-209/互通/v1/lookup.mjs recall SX-GN-030
 
 ```bash
 node 回执/P-209/互通/v1/build.mjs    # 生成 data/*.json 与 reports/build-report.json
-node 回执/P-209/互通/v1/verify.mjs   # P209_INTEROP_VERIFY PASS 56/56
+node 回执/P-209/互通/v1/verify.mjs   # P209_INTEROP_VERIFY PASS 57/57
 ```
 
 - 连续两次构建四个数据文件＋构建报告逐字节同哈希（`generatedAt` 固定）。

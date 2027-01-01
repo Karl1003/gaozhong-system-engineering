@@ -10,6 +10,7 @@ const P209 = path.join(PROJECT, '回执', 'P-209');
 const LIB_PATH = path.join(P209, '隔离试跑', 'v19-应试判断逻辑库-v2.1', 'data', '应试判断逻辑库.json');
 const PHYS_PATH = path.join(P209, '隔离试跑', '物理15题判断卡-v1', 'data', '物理15题判断卡-v1.json');
 const MODELS_PATH = path.join(P209, '隔离试跑', 'v26-统一题目模型层', 'data', 'unified-model-cards.json');
+const CURRICULUM_DIFF_PATH = path.join(P209, '数据采集', '20270101-课标2025对2020变化-v1', 'data', '课标2025对2020变化清单-v1.json');
 const TRIAL = path.join(P209, '隔离试跑');
 const DATA_OUT = path.join(HERE, 'data');
 const REPORT_OUT = path.join(HERE, 'reports');
@@ -912,6 +913,17 @@ for (const [code, name] of SUBJECTS) {
   };
 }
 
+const curriculumDiff = fs.existsSync(CURRICULUM_DIFF_PATH) ? readJson(CURRICULUM_DIFF_PATH) : null;
+const assessmentLevelChanges = curriculumDiff
+  ? Object.fromEntries(curriculumDiff.subjects.map((s) => [s.code, {
+    subject: s.subject,
+    levelCount2020to2025: curriculumDiff.crossSubject.levelCount2020to2025[s.subject],
+    before: s.levelChange.before,
+    after: s.levelChange.after,
+    evidence: s.levelChange.evidence,
+  }]))
+  : null;
+
 const alignmentAudit = {
   schema: 'p209/assessment-alignment/v1',
   version: VERSION,
@@ -954,6 +966,8 @@ const alignmentAudit = {
       basis: '新取得教育部教材〔2025〕1号六科课标原件并核验哈希；六科核心素养名称均在 2025 修订版文本中检出，CURRICULUM 关键词映射沿用旧表作为审计代理。',
       competencyNamesUnchanged: Object.values(competencyPresence2025).every((x) => x.textExists && x.missing.length === 0),
       sentenceLevelDiffDone: false,
+      assessmentLevelChanges,
+      curriculumDiffPack: rel(CURRICULUM_DIFF_PATH),
     },
   },
   fourWingsCodebook: FOUR_WINGS,

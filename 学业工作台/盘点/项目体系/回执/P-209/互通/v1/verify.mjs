@@ -221,6 +221,9 @@ const cpcVals = Object.values(cpc);
 check('45 六科核心素养27项名称均在2025课标文本中检出', cpcVals.length === 6 && cpcVals.every((x) => x.textExists && x.missing.length === 0 && x.present === x.checked) && cpcVals.reduce((s, x) => s + x.checked, 0) === 27);
 check('46 来源表含2025现行通知与2020历史通知', Array.isArray(a.sources) && a.sources.some((x) => x.url === a.officialFramework.noticeUrl) && a.sources.some((x) => x.url === hist[0]?.noticeUrl));
 check('47 G-08逐句差异挂账存在', a.gaps.some((g) => g.id === 'G-08' && g.gap.includes('逐句')));
+const alc = (cs.migration && cs.migration.assessmentLevelChanges) || {};
+const expectAlc = { YW: '5→3', SX: '3→3', YY: '3→3', WL: '5→3', HX: '4→4', SW: '4→3' };
+check('48 2025学业质量水平级数变化已并入考标审计且引用的差异包存在', Object.keys(alc).length === 6 && Object.entries(expectAlc).every(([code, v]) => alc[code] && alc[code].levelCount2020to2025 === v && alc[code].before && alc[code].after) && !!(cs.migration && cs.migration.curriculumDiffPack) && fs.existsSync(path.join(REPO, cs.migration.curriculumDiffPack)));
 
 const passed = checks.filter((c) => c.pass).length;
 const failed = checks.length - passed;

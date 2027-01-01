@@ -1,0 +1,139 @@
+{
+  "schema": "p209/v33-cross-review/v1",
+  "reviewer": "化学全层复核（化学全层审定口）",
+  "reviewedAt": "2027-01-01",
+  "scope": "复核 修订候选-v33/edits/语文全层审定.json：GK2026-YW-10、MD-YW-10、P206-EXAM-0701、P206-EXAM-0678、CP-YW-04 共13条 edits，CP-YW-01/02/03/05 共4条 pending，notes 6条。基线 v19 应试判断逻辑库 v2.1 与 v26 模型卡现源（before 逐字核对），真题只读 content/quiz/banks/gk2026-hb-YW.json（q4/5/8/9/10/13/14/15/16/18-21 题干答案解析逐题核），候选终态 judgment-candidate/models-candidate 全叶扫描，并核 P206-EXAM-0683/0660、QT-YW-POETRY 与 compositeIds 反向链接。summary 共21项：本批13 edits+4 pending=17项均通过；另2项有疑问（CP-YW-04 跨卡反向链接、单题C卡身份尺度），2项错误为语文口未编辑的 pitfalls[0] 源残留（其 notes 已自报），非本批引入。",
+  "summary": {
+    "通过": 17,
+    "有疑问": 2,
+    "错误": 2
+  },
+  "items": [
+    {
+      "cardId": "GK2026-YW-10",
+      "path": "pitfalls[1]",
+      "verdict": "通过",
+      "note": "标号串C=果/行、D=行/此、E=此/其、F=国/实、G=实/赖，与答案BEH及解析一致；纠正fix62“若/果之间C”正确（若/果间无标号）。"
+    },
+    {
+      "cardId": "MD-YW-10",
+      "path": "pitfalls[1]",
+      "verdict": "通过",
+      "note": "模型派生叶与题卡同文同步，C/D/E/F/G字母位置与BEH一致，表述无歧义。"
+    },
+    {
+      "cardId": "P206-EXAM-0701",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "重复引导分句与括号已删，仅留一次分流；0683名《波动力学》、logic.contrast=量子力学，波函数/薛定谔方程路由条件匹配。"
+    },
+    {
+      "cardId": "P206-EXAM-0701",
+      "path": "sentenceParts.exclude",
+      "verdict": "通过",
+      "note": "exclude 与 sentence 同型叠句已清，路由 P206-EXAM-0683 真实存在，非互斥口径保留。"
+    },
+    {
+      "cardId": "P206-EXAM-0678",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "叠句清理干净；0660《原子核的衰变》真实、contrast=核反应，α/β衰变与半衰期条件匹配，人工轰击核反应仍留本卡。"
+    },
+    {
+      "cardId": "P206-EXAM-0678",
+      "path": "sentenceParts.exclude",
+      "verdict": "通过",
+      "note": "exclude 同步清理，路由0660与“衰变是自发一类、二者不互斥”一致。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "questionIds",
+      "verdict": "通过",
+      "note": "q15为独立选非题（答D）、不消费q16答案；收窄为[GK2026-YW-16]符合真题与fix62。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "howCombine",
+      "verdict": "通过",
+      "note": "q16答案三点即“歌词主张→本诗物象/情感对应”，内部比较链成立；q15标前置基础、不参与传递，与官方解析一致。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "order[1]",
+      "verdict": "通过",
+      "note": "由“选择题逐项核对”改为“读歌词圈主张”，与[0]读诗、[2]拆层、[3]对应连成q16四步，无悬空。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "boundary",
+      "verdict": "通过",
+      "note": "补q15仅考诗意手法的前置定位，与新questionIds一致，未把q15写成复合组成题。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "sentenceParts.exclude",
+      "verdict": "通过",
+      "note": "学生端exclude与boundary同口径，q15不列入questionIds，无矛盾。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "logic.boundary",
+      "verdict": "通过",
+      "note": "逻辑边界同步q15定位，与howCombine/boundary/exclude/criterion五叶一致。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "logic.criterion",
+      "verdict": "通过",
+      "note": "原“选择题…；简答题…”两题并列已改为q16单题判据+q15前置；全卡扫描无残留“两题并列/选择参与传递”。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "GK2026-YW-15.compositeIds（跨卡反向链接）",
+      "verdict": "有疑问",
+      "note": "q15.compositeIds仍挂CP-YW-04，与新questionIds不一致，回写前需同步（q15范围外）；QT-YW-POETRY双题索引勿动。"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "path": "卡身份（questionIds=1 仍 kind=多知识点复合/components 3项）",
+      "verdict": "有疑问",
+      "note": "单题双对象比较保留C卡可辩，但与CP-YW-05单题内部链转人工的尺度需owner统一，回写时裁定是否仍占C卡。"
+    },
+    {
+      "cardId": "CP-YW-01",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "q5开放、独立评分，q4要点仅作可选素材复用而非必要输入，弱链+卡身份存疑转单合理；两路线可执行，走①需同步q1-3反向compositeIds。"
+    },
+    {
+      "cardId": "CP-YW-02",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "q9补写题干与官方示例均不要求调用q8手法，属能力递进非答案传递；转单成立，fixRoute已含教师确认评分口径。"
+    },
+    {
+      "cardId": "CP-YW-03",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "q13(2)翻译与q14论证为同事件素材复用、非答案输入，q14可独立作答；走①需同步q10-12及YW-10/MD-YW-10反向链接。"
+    },
+    {
+      "cardId": "CP-YW-05",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "q18-21仅共享“出片”语段、彼此无输入输出，并列清单判断属实；降级清单或改单题链均涉身份重组，转单合理，05最宜owner快速裁路线②。"
+    },
+    {
+      "cardId": "GK2026-YW-10",
+      "path": "pitfalls[0]（源残留，本批未编辑）",
+      "verdict": "错误",
+      "note": "“看到若就断在若前，把若果行此拆碎”与答案B矛盾：B正是“才/若”正确断点，且断若前不会拆碎该短语；建议删或改为警示C/D（pitfalls[1]已覆盖）。"
+    },
+    {
+      "cardId": "MD-YW-10",
+      "path": "pitfalls[0]（源残留，本批未编辑）",
+      "verdict": "错误",
+      "note": "与题卡同文的派生残留，同样把正确断点B误称为拆碎，建议与GK2026-YW-10一并删改。"
+    }
+  ]
+}

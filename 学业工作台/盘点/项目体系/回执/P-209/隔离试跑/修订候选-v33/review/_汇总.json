@@ -1,0 +1,704 @@
+{
+ "schema": "p209/v33-cross-review-merged/v1",
+ "generatedAt": "2027-01-01",
+ "files": [
+  {
+   "file": "复核-化学口.json",
+   "reviewer": "化学全层复核（化学全层审定口）",
+   "scope": "复核 修订候选-v33/edits/语文全层审定.json：GK2026-YW-10、MD-YW-10、P206-EXAM-0701、P206-EXAM-0678、CP-YW-04 共13条 edits，CP-YW-01/02/03/05 共4条 pending，notes 6条。基线 v19 应试判断逻辑库 v2.1 与 v26 模型卡现源（before 逐字核对），真题只读 content/quiz/banks/gk2026-hb-YW.json（q4/5/8/9/10/13/14/15/16/18-21 题干答案解析逐题核），候选终态 judgment-candidate/models-candidate 全叶扫描，并核 P206-EXAM-0683/0660、QT-YW-POETRY 与 compositeIds 反向链接。summary 共21项：本批13 edits+4 pending=17项均通过；另2项有疑问（CP-YW-04 跨卡反向链接、单题C卡身份尺度），2项错误为语文口未编辑的 pitfalls[0] 源残留（其 notes 已自报），非本批引入。",
+   "summary": {
+    "通过": 17,
+    "有疑问": 2,
+    "错误": 2
+   }
+  },
+  {
+   "file": "复核-数学口.json",
+   "reviewer": "数学全层复核（数学真题审定口）",
+   "scope": "物理全层审定 edits 5卡28条（0415×7、0465×1、0346×3、0584×9、0344×8）；候选终态 judgment-candidate.json 与 v19 基线逐叶比对，路由 ID 全库核验，notes 挂账项逐条核实。",
+   "summary": {
+    "通过": 23,
+    "有疑问": 5,
+    "错误": 0
+   }
+  },
+  {
+   "file": "复核-物理口.json",
+   "reviewer": "物理全层复核（物理全层审定口）",
+   "scope": "复核 修订候选-v33/edits/数学真题审定.json（P206-EXAM-0181 angles[0]/see[0] 2 条 edits、P206-EXAM-0276 pending 1 条）与 修订候选-v33/edits/化学全层审定.json 的 CP-SW-01/02/04/06/09/11/12/14 pending 8 条；基线 v19 应试判断逻辑库 v2.1 现源，真题只读 content/quiz/banks/gk2026-hb-SW.json（SW-04/06/10/12/16/19/20/22 题干答案解析逐题核对，其余卡与题对应关系核对），并核 content/knowledge/exam-structured/SX.json 的 SX-GN-049。",
+   "summary": {
+    "通过": 9,
+    "有疑问": 2,
+    "错误": 0
+   }
+  },
+  {
+   "file": "复核-语文口.json",
+   "reviewer": "语文全层复核（语文全层审定口）",
+   "scope": "修订候选-v33/edits/化学全层审定.json 的 8 张遗留卡 33 条 edits（P206-EXAM-0015、MD-HX-06、P206-EXAM-0001、P206-EXAM-0403、P206-EXAM-0771、P206-EXAM-0825、P206-EXAM-0610、P206-EXAM-0007）；基线 v19 判断库 v2.1.2 / v26 模型层，终态 data/judgment-candidate.json、models-candidate.json；CP-SW 8 条 pending 不在本次复核。",
+   "summary": {
+    "通过": 27,
+    "有疑问": 6,
+    "错误": 0
+   }
+  }
+ ],
+ "summary": {
+  "通过": 76,
+  "有疑问": 15,
+  "错误": 2
+ },
+ "items": [
+  {
+   "cardId": "GK2026-YW-10",
+   "path": "pitfalls[1]",
+   "verdict": "通过",
+   "note": "标号串C=果/行、D=行/此、E=此/其、F=国/实、G=实/赖，与答案BEH及解析一致；纠正fix62“若/果之间C”正确（若/果间无标号）。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "MD-YW-10",
+   "path": "pitfalls[1]",
+   "verdict": "通过",
+   "note": "模型派生叶与题卡同文同步，C/D/E/F/G字母位置与BEH一致，表述无歧义。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0701",
+   "path": "sentence",
+   "verdict": "通过",
+   "note": "重复引导分句与括号已删，仅留一次分流；0683名《波动力学》、logic.contrast=量子力学，波函数/薛定谔方程路由条件匹配。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0701",
+   "path": "sentenceParts.exclude",
+   "verdict": "通过",
+   "note": "exclude 与 sentence 同型叠句已清，路由 P206-EXAM-0683 真实存在，非互斥口径保留。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0678",
+   "path": "sentence",
+   "verdict": "通过",
+   "note": "叠句清理干净；0660《原子核的衰变》真实、contrast=核反应，α/β衰变与半衰期条件匹配，人工轰击核反应仍留本卡。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0678",
+   "path": "sentenceParts.exclude",
+   "verdict": "通过",
+   "note": "exclude 同步清理，路由0660与“衰变是自发一类、二者不互斥”一致。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "questionIds",
+   "verdict": "通过",
+   "note": "q15为独立选非题（答D）、不消费q16答案；收窄为[GK2026-YW-16]符合真题与fix62。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "howCombine",
+   "verdict": "通过",
+   "note": "q16答案三点即“歌词主张→本诗物象/情感对应”，内部比较链成立；q15标前置基础、不参与传递，与官方解析一致。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "order[1]",
+   "verdict": "通过",
+   "note": "由“选择题逐项核对”改为“读歌词圈主张”，与[0]读诗、[2]拆层、[3]对应连成q16四步，无悬空。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "boundary",
+   "verdict": "通过",
+   "note": "补q15仅考诗意手法的前置定位，与新questionIds一致，未把q15写成复合组成题。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "sentenceParts.exclude",
+   "verdict": "通过",
+   "note": "学生端exclude与boundary同口径，q15不列入questionIds，无矛盾。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "logic.boundary",
+   "verdict": "通过",
+   "note": "逻辑边界同步q15定位，与howCombine/boundary/exclude/criterion五叶一致。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "logic.criterion",
+   "verdict": "通过",
+   "note": "原“选择题…；简答题…”两题并列已改为q16单题判据+q15前置；全卡扫描无残留“两题并列/选择参与传递”。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "GK2026-YW-15.compositeIds（跨卡反向链接）",
+   "verdict": "有疑问",
+   "note": "q15.compositeIds仍挂CP-YW-04，与新questionIds不一致，回写前需同步（q15范围外）；QT-YW-POETRY双题索引勿动。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "path": "卡身份（questionIds=1 仍 kind=多知识点复合/components 3项）",
+   "verdict": "有疑问",
+   "note": "单题双对象比较保留C卡可辩，但与CP-YW-05单题内部链转人工的尺度需owner统一，回写时裁定是否仍占C卡。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-01",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "q5开放、独立评分，q4要点仅作可选素材复用而非必要输入，弱链+卡身份存疑转单合理；两路线可执行，走①需同步q1-3反向compositeIds。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-02",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "q9补写题干与官方示例均不要求调用q8手法，属能力递进非答案传递；转单成立，fixRoute已含教师确认评分口径。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-03",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "q13(2)翻译与q14论证为同事件素材复用、非答案输入，q14可独立作答；走①需同步q10-12及YW-10/MD-YW-10反向链接。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "CP-YW-05",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "q18-21仅共享“出片”语段、彼此无输入输出，并列清单判断属实；降级清单或改单题链均涉身份重组，转单合理，05最宜owner快速裁路线②。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "GK2026-YW-10",
+   "path": "pitfalls[0]（源残留，本批未编辑）",
+   "verdict": "错误",
+   "note": "“看到若就断在若前，把若果行此拆碎”与答案B矛盾：B正是“才/若”正确断点，且断若前不会拆碎该短语；建议删或改为警示C/D（pitfalls[1]已覆盖）。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "MD-YW-10",
+   "path": "pitfalls[0]（源残留，本批未编辑）",
+   "verdict": "错误",
+   "note": "与题卡同文的派生残留，同样把正确断点B误称为拆碎，建议与GK2026-YW-10一并删改。",
+   "reviewFile": "复核-化学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "steps[1]",
+   "verdict": "通过",
+   "note": "合速度矢量唯一、分速度随分解方向变，物理正确，与 think/judge 一致。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "basis",
+   "verdict": "通过",
+   "note": "关键一步旧句已替换；全卡无“大小关系不随坐标选取”残留，边界分量可负保留。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "basisParts.keyStep",
+   "verdict": "通过",
+   "note": "判据与 basis 同步为矢量加法唯一确定，无旧句。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "basisParts.criterion",
+   "verdict": "通过",
+   "note": "同 keyStep，criterion 口径一致。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "logic.criterion",
+   "verdict": "通过",
+   "note": "logic 层同步，无旧大小关系句。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "sentence",
+   "verdict": "通过",
+   "note": "“常量”抽取噪声已改为现卡名“速度的合成（合速度与分速度）”。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "sentenceParts.recognize",
+   "verdict": "通过",
+   "note": "recognize 同步新考法名；全库无独立“常量”考点卡（仅具体物理常量卡），归位有据。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0465",
+   "path": "think",
+   "verdict": "通过",
+   "note": "本叶正确，与 judge/exclude 一致；另 sentence/judge“走受迫振动卡”无独立卡（仅对比名），建议挂账。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0346",
+   "path": "think",
+   "verdict": "通过",
+   "note": "作用力/反作用力为同一相互作用两侧，删除互斥改道，与 exclude 一致。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0346",
+   "path": "sentence",
+   "verdict": "通过",
+   "note": "平衡力识别留本卡对比，列式改指 0379；已核 0379“共点力平衡的条件”含正交分解列平衡方程，0343 悬空路由消除。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0346",
+   "path": "sentenceParts.exclude",
+   "verdict": "通过",
+   "note": "同 sentence；0343 确为“作用力”卡且自身有“改走平衡力卡”悬空句，改指 0379 成立。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "think",
+   "verdict": "通过",
+   "note": "“静电场条件特例＋点电荷间即库仑力”纠正点电荷过窄限定，物理正确。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "boundary",
+   "verdict": "通过",
+   "note": "定义与 think 统一，保留电场力泛指（含变化/感应电场）对比。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "logic.boundary",
+   "verdict": "通过",
+   "note": "logic 层同步，无“特指静止点电荷”旧定义。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "basisParts.boundary",
+   "verdict": "通过",
+   "note": "同 boundary。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "basisParts.contrasts[0].text",
+   "verdict": "通过",
+   "note": "对比文本同步，特例/一般包含关系正确。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "basis",
+   "verdict": "通过",
+   "note": "basis 边界句已同步；教材定义句与来源标注保留。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "sentenceParts.judge",
+   "verdict": "通过",
+   "note": "引用边界与特例说明均更新，与 boundary 一致。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "sentence",
+   "verdict": "有疑问",
+   "note": "定义改对；但分流仅把点电荷库仑作用归静电力，匀强电场 qE 等非点电荷静电场受力在两支间落空，建议补“静电场一般受力（含 qE）走静电力”。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "sentenceParts.exclude",
+   "verdict": "有疑问",
+   "note": "“限定静电场＋库仑定律处理点电荷”门槛偏窄，与本口 reason 所述匀强电场非点电荷仍为静电力不对应，建议补一般静电场情形。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "think",
+   "verdict": "有疑问",
+   "note": "力矩口径替换正确；但同叶尾“更像合力先改道”互斥句仍在，属 F2/F3 超台账 F6 授权，notes 已挂账，建议下轮补改。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "basis",
+   "verdict": "通过",
+   "note": "关键一步改为共点判定＋非共点走力矩；边界仅概念定义，无错误路由。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "basisParts.keyStep",
+   "verdict": "通过",
+   "note": "旧“转换为等效共点情形列式”已消除，与 steps[1] 一致。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "basisParts.criterion",
+   "verdict": "通过",
+   "note": "同 keyStep。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "sentence",
+   "verdict": "有疑问",
+   "note": "关键落点已更新；同句尾“就不是共点力，改走合力”保留，exclude 同型未改，F2/F3 超授权，建议下轮连同 0395/0442 路由处理。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "sentenceParts.judge",
+   "verdict": "有疑问",
+   "note": "判据替换正确；尾句“（不是合力）”仍把作用线位置关系与矢量合成结果当互斥，notes 已挂账，建议下轮改。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "logic.criterion",
+   "verdict": "通过",
+   "note": "同 keyStep，logic 层一致。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "steps[0]",
+   "verdict": "通过",
+   "note": "软化为“确认能否直接用于共点力平衡”，与 boundary“平行四边形定则是矢量合成通则”一致。",
+   "reviewFile": "复核-数学口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0181",
+   "path": "angles[0]",
+   "verdict": "通过",
+   "note": "after 与同卡 howTested、recognize 等新口径一致；全卡仅 angles[0]、see[0] 残留“破坏脊髓后仍能”旧句。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0181",
+   "path": "see[0]",
+   "verdict": "通过",
+   "note": "同 angles[0]，旧错设问已改对；steps/think/basis 为“区分两种处理”的正确表述，无其他残留。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0276",
+   "path": "pending",
+   "verdict": "有疑问",
+   "note": "0307别名/值域Z/负数取整/四舍五入、0286载体重复、跨板SX-B01/B02均属实，pending成立；惟“0307含阶梯图象”现源无此叶，请改述。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "CP-SW-01",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "SW-04答案A，四选项并列；A项“暗反应→ATP/NADPH积累→抑光反应”是单选项内因果，无跨项答案传递，interface属串联，转owner成立。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "CP-SW-02",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "SW-06答案B；A胞吞溶酶体≠凋亡、B内环境因子调控分化、C全能性、D抗体仅浆细胞，四项独立无答案消费，pending成立。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "CP-SW-04",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "SW-10答案D；柱图仅在D项形成“弱光→净光合降→不利生物量”单选项内链，C演替速度为教材判断、不用图，interface称贯穿全题属夸大。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "CP-SW-06",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "SW-16答案C；A隐私、B写字对应W区、D电信号主要来自神经元均独立，正确项C“解析特异性脑电信号是难点”与他项无传递。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "CP-SW-09",
+   "path": "pending",
+   "verdict": "有疑问",
+   "note": "SW-19的(2)A/C/F→(3)定位2号为真链，余小问独立；按口径可先出路线①收窄草稿（整题id+标注），仅保留或降级待owner，pending偏保守。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "CP-SW-11",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "SW-22的(4)选sgRNA6据效率柱图与双位点目标，不消费(3)的sgRNA1序列；(1)(2)(5)独立，interface属拼接，pending成立。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "CP-SW-12",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "SW-12答案C；C考工程菌被免疫清除且免疫监视主体是免疫系统，D考树突状细胞呈递，现interface只解释D、未覆盖正确项C。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "CP-SW-14",
+   "path": "pending",
+   "verdict": "通过",
+   "note": "SW-20的(3)生态位改变依据行为/生殖/种间关系，不消费(2)密度制约结论；(1)(4)独立，interface延伸至保护措施属拼接，pending成立。",
+   "reviewFile": "复核-物理口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0015",
+   "path": "think",
+   "verdict": "通过",
+   "note": "互斥改道已改、1 mmol/L=18 mg/dL 换算正确；“对应浓度概念卡”为泛称，库内暂无质量/物质的量浓度同名K卡，建议补卡后挂id。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0015",
+   "path": "sentenceParts.recognize",
+   "verdict": "通过",
+   "note": "旧考法名“血糖”已换为新卡名并与judge一致；“血糖”仅保留为题面情境。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0015",
+   "path": "sentence",
+   "verdict": "通过",
+   "note": "重复转卡末句已删、新名正确；泛称“浓度概念卡”库内暂缺，建议补卡后挂id（exclude同）。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0015",
+   "path": "pitfalls[1]",
+   "verdict": "通过",
+   "note": "180是无量纲相对分子质量，摩尔质量应写180 g·mol⁻¹，改法正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "MD-HX-06",
+   "path": "pitfalls[1]",
+   "verdict": "通过",
+   "note": "1 pm=10⁻¹⁰ cm、立方体积10⁻³⁰ cm³正确；10⁻²⁷仅作错误例，与basis/logic.check一致。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "MD-HX-06",
+   "path": "think",
+   "verdict": "通过",
+   "note": "旧模型名“晶胞·KPF₆”已换；KPF₆保留在see/steps作题面物质，合理。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "MD-HX-06",
+   "path": "logic.model",
+   "verdict": "通过",
+   "note": "logic.model已同步为“晶胞结构·均摊与密度计算”。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "MD-HX-06",
+   "path": "sentenceParts.recognize",
+   "verdict": "通过",
+   "note": "recognize旧模型名已同步，题面物质KPF₆保留正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0001",
+   "path": "think",
+   "verdict": "有疑问",
+   "note": "子集不互斥改对；但无独立《溶液》K卡（仅CP-HX-04离子平衡），「溶液子卡」路由悬空，已转owner，建议补卡或改泛指。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0001",
+   "path": "pitfalls[0]",
+   "verdict": "通过",
+   "note": "原“胶体与溶液并列”与直径三分类冲突；改为“溶液与分散系并列、否认溶液属分散系”正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0001",
+   "path": "logic.check",
+   "verdict": "通过",
+   "note": "logic.check与pitfalls[0]同步，新判据正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0001",
+   "path": "sentence",
+   "verdict": "有疑问",
+   "note": "两句重复已合并、子集口径正确；保留的“转「溶液」子卡”无对应K卡（未改的judge/exclude同），待owner补卡或改泛指。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0403",
+   "path": "think",
+   "verdict": "通过",
+   "note": "r₁/r₂=(T₁/T₂)^(2/3)、“半径比立方=周期比平方”正确；「行星」是不同天体类别且有0417/0435卡，改道合法，非包含关系误排。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0403",
+   "path": "basis",
+   "verdict": "通过",
+   "note": "旧“按周期比平方求半径比”已改为立方关系，公式正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0403",
+   "path": "basisParts.keyStep",
+   "verdict": "通过",
+   "note": "keyStep公式同步为正确立方关系。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0403",
+   "path": "basisParts.criterion",
+   "verdict": "通过",
+   "note": "criterion公式同步正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "path": "howTested",
+   "verdict": "通过",
+   "note": "“题干不设下划线”前提已删，与Q30划线短语题（答案B，oblivious to=Unaware of）一致。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "path": "angles[0]",
+   "verdict": "通过",
+   "note": "angles[0]旧前提同步清除，与howTested一致。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "path": "motherQuestions[0]",
+   "verdict": "通过",
+   "note": "motherQuestions[0]旧前提已同步清除。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "path": "see[0]",
+   "verdict": "通过",
+   "note": "see[0]信号旧前提已改，与“划线题/完形遇生词”两类信号相符。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "path": "logic.signal",
+   "verdict": "通过",
+   "note": "logic.signal旧前提已同步。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "path": "sentence",
+   "verdict": "通过",
+   "note": "内嵌旧前提已改；“词义猜测题”有P206-EXAM-0763《词义猜测题》可落地，方法/题型不互斥口径一致。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "path": "sentenceParts.recognize",
+   "verdict": "通过",
+   "note": "recognize旧前提已清除，与judge/exclude一致。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0825",
+   "path": "think",
+   "verdict": "有疑问",
+   "note": "互斥改道已删；WL-C-0032是清单anchor非判断卡，库内全称卡实为0367《惯性参考系》，建议落id。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0610",
+   "path": "think",
+   "verdict": "通过",
+   "note": "正弦式是交变电流特例、按设问分流不互斥，正确；“交变电流卡”对应P206-EXAM-0591《交变电流》(WL-GN-354)。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "path": "think",
+   "verdict": "有疑问",
+   "note": "特例/不互斥改对；但无独立《摩尔体积》K卡（仅0007自身），「摩尔体积卡」路由悬空，notes称卡不在范围与实查不符，待owner。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "path": "basis",
+   "verdict": "通过",
+   "note": "Vₘ=V/n定义对三态通用、固液摩尔体积随物质而异并非常数，表述科学，消除“数值通用”误读。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "path": "basisParts.contrasts[0].text",
+   "verdict": "通过",
+   "note": "contrast文本同步补“定义通用/固液数值并非常数”，正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "path": "basisParts.boundary",
+   "verdict": "通过",
+   "note": "basisParts.boundary同步正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "path": "boundary",
+   "verdict": "通过",
+   "note": "顶层boundary限定正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "path": "logic.boundary",
+   "verdict": "通过",
+   "note": "logic.boundary同步正确。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "path": "sentence",
+   "verdict": "有疑问",
+   "note": "旧边界逐字引用已同步为正确限定；但句中两处“转「摩尔体积」卡”无独立对应卡（未改的judge/exclude同），待owner。",
+   "reviewFile": "复核-语文口.json"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "path": "sentenceParts.judge",
+   "verdict": "有疑问",
+   "note": "边界同步正确；“可转「摩尔体积」卡”目标缺失，建议补卡或改为按Vₘ=V/n定义处理。",
+   "reviewFile": "复核-语文口.json"
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+  "schema": "p209/v33-cross-review/v1",
+  "reviewer": "语文全层复核（语文全层审定口）",
+  "reviewedAt": "2027-01-01",
+  "scope": "修订候选-v33/edits/化学全层审定.json 的 8 张遗留卡 33 条 edits（P206-EXAM-0015、MD-HX-06、P206-EXAM-0001、P206-EXAM-0403、P206-EXAM-0771、P206-EXAM-0825、P206-EXAM-0610、P206-EXAM-0007）；基线 v19 判断库 v2.1.2 / v26 模型层，终态 data/judgment-candidate.json、models-candidate.json；CP-SW 8 条 pending 不在本次复核。",
+  "summary": {
+    "通过": 27,
+    "有疑问": 6,
+    "错误": 0
+  },
+  "items": [
+    {
+      "cardId": "P206-EXAM-0015",
+      "path": "think",
+      "verdict": "通过",
+      "note": "互斥改道已改、1 mmol/L=18 mg/dL 换算正确；“对应浓度概念卡”为泛称，库内暂无质量/物质的量浓度同名K卡，建议补卡后挂id。"
+    },
+    {
+      "cardId": "P206-EXAM-0015",
+      "path": "sentenceParts.recognize",
+      "verdict": "通过",
+      "note": "旧考法名“血糖”已换为新卡名并与judge一致；“血糖”仅保留为题面情境。"
+    },
+    {
+      "cardId": "P206-EXAM-0015",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "重复转卡末句已删、新名正确；泛称“浓度概念卡”库内暂缺，建议补卡后挂id（exclude同）。"
+    },
+    {
+      "cardId": "P206-EXAM-0015",
+      "path": "pitfalls[1]",
+      "verdict": "通过",
+      "note": "180是无量纲相对分子质量，摩尔质量应写180 g·mol⁻¹，改法正确。"
+    },
+    {
+      "cardId": "MD-HX-06",
+      "path": "pitfalls[1]",
+      "verdict": "通过",
+      "note": "1 pm=10⁻¹⁰ cm、立方体积10⁻³⁰ cm³正确；10⁻²⁷仅作错误例，与basis/logic.check一致。"
+    },
+    {
+      "cardId": "MD-HX-06",
+      "path": "think",
+      "verdict": "通过",
+      "note": "旧模型名“晶胞·KPF₆”已换；KPF₆保留在see/steps作题面物质，合理。"
+    },
+    {
+      "cardId": "MD-HX-06",
+      "path": "logic.model",
+      "verdict": "通过",
+      "note": "logic.model已同步为“晶胞结构·均摊与密度计算”。"
+    },
+    {
+      "cardId": "MD-HX-06",
+      "path": "sentenceParts.recognize",
+      "verdict": "通过",
+      "note": "recognize旧模型名已同步，题面物质KPF₆保留正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "path": "think",
+      "verdict": "有疑问",
+      "note": "子集不互斥改对；但无独立《溶液》K卡（仅CP-HX-04离子平衡），「溶液子卡」路由悬空，已转owner，建议补卡或改泛指。"
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "path": "pitfalls[0]",
+      "verdict": "通过",
+      "note": "原“胶体与溶液并列”与直径三分类冲突；改为“溶液与分散系并列、否认溶液属分散系”正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "path": "logic.check",
+      "verdict": "通过",
+      "note": "logic.check与pitfalls[0]同步，新判据正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0001",
+      "path": "sentence",
+      "verdict": "有疑问",
+      "note": "两句重复已合并、子集口径正确；保留的“转「溶液」子卡”无对应K卡（未改的judge/exclude同），待owner补卡或改泛指。"
+    },
+    {
+      "cardId": "P206-EXAM-0403",
+      "path": "think",
+      "verdict": "通过",
+      "note": "r₁/r₂=(T₁/T₂)^(2/3)、“半径比立方=周期比平方”正确；「行星」是不同天体类别且有0417/0435卡，改道合法，非包含关系误排。"
+    },
+    {
+      "cardId": "P206-EXAM-0403",
+      "path": "basis",
+      "verdict": "通过",
+      "note": "旧“按周期比平方求半径比”已改为立方关系，公式正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0403",
+      "path": "basisParts.keyStep",
+      "verdict": "通过",
+      "note": "keyStep公式同步为正确立方关系。"
+    },
+    {
+      "cardId": "P206-EXAM-0403",
+      "path": "basisParts.criterion",
+      "verdict": "通过",
+      "note": "criterion公式同步正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0771",
+      "path": "howTested",
+      "verdict": "通过",
+      "note": "“题干不设下划线”前提已删，与Q30划线短语题（答案B，oblivious to=Unaware of）一致。"
+    },
+    {
+      "cardId": "P206-EXAM-0771",
+      "path": "angles[0]",
+      "verdict": "通过",
+      "note": "angles[0]旧前提同步清除，与howTested一致。"
+    },
+    {
+      "cardId": "P206-EXAM-0771",
+      "path": "motherQuestions[0]",
+      "verdict": "通过",
+      "note": "motherQuestions[0]旧前提已同步清除。"
+    },
+    {
+      "cardId": "P206-EXAM-0771",
+      "path": "see[0]",
+      "verdict": "通过",
+      "note": "see[0]信号旧前提已改，与“划线题/完形遇生词”两类信号相符。"
+    },
+    {
+      "cardId": "P206-EXAM-0771",
+      "path": "logic.signal",
+      "verdict": "通过",
+      "note": "logic.signal旧前提已同步。"
+    },
+    {
+      "cardId": "P206-EXAM-0771",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "内嵌旧前提已改；“词义猜测题”有P206-EXAM-0763《词义猜测题》可落地，方法/题型不互斥口径一致。"
+    },
+    {
+      "cardId": "P206-EXAM-0771",
+      "path": "sentenceParts.recognize",
+      "verdict": "通过",
+      "note": "recognize旧前提已清除，与judge/exclude一致。"
+    },
+    {
+      "cardId": "P206-EXAM-0825",
+      "path": "think",
+      "verdict": "有疑问",
+      "note": "互斥改道已删；WL-C-0032是清单anchor非判断卡，库内全称卡实为0367《惯性参考系》，建议落id。"
+    },
+    {
+      "cardId": "P206-EXAM-0610",
+      "path": "think",
+      "verdict": "通过",
+      "note": "正弦式是交变电流特例、按设问分流不互斥，正确；“交变电流卡”对应P206-EXAM-0591《交变电流》(WL-GN-354)。"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "path": "think",
+      "verdict": "有疑问",
+      "note": "特例/不互斥改对；但无独立《摩尔体积》K卡（仅0007自身），「摩尔体积卡」路由悬空，notes称卡不在范围与实查不符，待owner。"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "path": "basis",
+      "verdict": "通过",
+      "note": "Vₘ=V/n定义对三态通用、固液摩尔体积随物质而异并非常数，表述科学，消除“数值通用”误读。"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "path": "basisParts.contrasts[0].text",
+      "verdict": "通过",
+      "note": "contrast文本同步补“定义通用/固液数值并非常数”，正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "path": "basisParts.boundary",
+      "verdict": "通过",
+      "note": "basisParts.boundary同步正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "path": "boundary",
+      "verdict": "通过",
+      "note": "顶层boundary限定正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "path": "logic.boundary",
+      "verdict": "通过",
+      "note": "logic.boundary同步正确。"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "path": "sentence",
+      "verdict": "有疑问",
+      "note": "旧边界逐字引用已同步为正确限定；但句中两处“转「摩尔体积」卡”无独立对应卡（未改的judge/exclude同），待owner。"
+    },
+    {
+      "cardId": "P206-EXAM-0007",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "边界同步正确；“可转「摩尔体积」卡”目标缺失，建议补卡或改为按Vₘ=V/n定义处理。"
+    }
+  ]
+}

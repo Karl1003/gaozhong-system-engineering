@@ -1,0 +1,181 @@
+{
+ "schema": "p209/v33-cross-review/v1",
+ "reviewer": "数学全层复核（数学真题审定口）",
+ "reviewedAt": "2027-01-01",
+ "scope": "物理全层审定 edits 5卡28条（0415×7、0465×1、0346×3、0584×9、0344×8）；候选终态 judgment-candidate.json 与 v19 基线逐叶比对，路由 ID 全库核验，notes 挂账项逐条核实。",
+ "summary": {
+  "通过": 23,
+  "有疑问": 5,
+  "错误": 0
+ },
+ "items": [
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "steps[1]",
+   "verdict": "通过",
+   "note": "合速度矢量唯一、分速度随分解方向变，物理正确，与 think/judge 一致。"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "basis",
+   "verdict": "通过",
+   "note": "关键一步旧句已替换；全卡无“大小关系不随坐标选取”残留，边界分量可负保留。"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "basisParts.keyStep",
+   "verdict": "通过",
+   "note": "判据与 basis 同步为矢量加法唯一确定，无旧句。"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "basisParts.criterion",
+   "verdict": "通过",
+   "note": "同 keyStep，criterion 口径一致。"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "logic.criterion",
+   "verdict": "通过",
+   "note": "logic 层同步，无旧大小关系句。"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "sentence",
+   "verdict": "通过",
+   "note": "“常量”抽取噪声已改为现卡名“速度的合成（合速度与分速度）”。"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "path": "sentenceParts.recognize",
+   "verdict": "通过",
+   "note": "recognize 同步新考法名；全库无独立“常量”考点卡（仅具体物理常量卡），归位有据。"
+  },
+  {
+   "cardId": "P206-EXAM-0465",
+   "path": "think",
+   "verdict": "通过",
+   "note": "本叶正确，与 judge/exclude 一致；另 sentence/judge“走受迫振动卡”无独立卡（仅对比名），建议挂账。"
+  },
+  {
+   "cardId": "P206-EXAM-0346",
+   "path": "think",
+   "verdict": "通过",
+   "note": "作用力/反作用力为同一相互作用两侧，删除互斥改道，与 exclude 一致。"
+  },
+  {
+   "cardId": "P206-EXAM-0346",
+   "path": "sentence",
+   "verdict": "通过",
+   "note": "平衡力识别留本卡对比，列式改指 0379；已核 0379“共点力平衡的条件”含正交分解列平衡方程，0343 悬空路由消除。"
+  },
+  {
+   "cardId": "P206-EXAM-0346",
+   "path": "sentenceParts.exclude",
+   "verdict": "通过",
+   "note": "同 sentence；0343 确为“作用力”卡且自身有“改走平衡力卡”悬空句，改指 0379 成立。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "think",
+   "verdict": "通过",
+   "note": "“静电场条件特例＋点电荷间即库仑力”纠正点电荷过窄限定，物理正确。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "boundary",
+   "verdict": "通过",
+   "note": "定义与 think 统一，保留电场力泛指（含变化/感应电场）对比。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "logic.boundary",
+   "verdict": "通过",
+   "note": "logic 层同步，无“特指静止点电荷”旧定义。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "basisParts.boundary",
+   "verdict": "通过",
+   "note": "同 boundary。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "basisParts.contrasts[0].text",
+   "verdict": "通过",
+   "note": "对比文本同步，特例/一般包含关系正确。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "basis",
+   "verdict": "通过",
+   "note": "basis 边界句已同步；教材定义句与来源标注保留。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "sentenceParts.judge",
+   "verdict": "通过",
+   "note": "引用边界与特例说明均更新，与 boundary 一致。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "sentence",
+   "verdict": "有疑问",
+   "note": "定义改对；但分流仅把点电荷库仑作用归静电力，匀强电场 qE 等非点电荷静电场受力在两支间落空，建议补“静电场一般受力（含 qE）走静电力”。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "path": "sentenceParts.exclude",
+   "verdict": "有疑问",
+   "note": "“限定静电场＋库仑定律处理点电荷”门槛偏窄，与本口 reason 所述匀强电场非点电荷仍为静电力不对应，建议补一般静电场情形。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "think",
+   "verdict": "有疑问",
+   "note": "力矩口径替换正确；但同叶尾“更像合力先改道”互斥句仍在，属 F2/F3 超台账 F6 授权，notes 已挂账，建议下轮补改。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "basis",
+   "verdict": "通过",
+   "note": "关键一步改为共点判定＋非共点走力矩；边界仅概念定义，无错误路由。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "basisParts.keyStep",
+   "verdict": "通过",
+   "note": "旧“转换为等效共点情形列式”已消除，与 steps[1] 一致。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "basisParts.criterion",
+   "verdict": "通过",
+   "note": "同 keyStep。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "sentence",
+   "verdict": "有疑问",
+   "note": "关键落点已更新；同句尾“就不是共点力，改走合力”保留，exclude 同型未改，F2/F3 超授权，建议下轮连同 0395/0442 路由处理。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "sentenceParts.judge",
+   "verdict": "有疑问",
+   "note": "判据替换正确；尾句“（不是合力）”仍把作用线位置关系与矢量合成结果当互斥，notes 已挂账，建议下轮改。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "logic.criterion",
+   "verdict": "通过",
+   "note": "同 keyStep，logic 层一致。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "path": "steps[0]",
+   "verdict": "通过",
+   "note": "软化为“确认能否直接用于共点力平衡”，与 boundary“平行四边形定则是矢量合成通则”一致。"
+  }
+ ]
+}

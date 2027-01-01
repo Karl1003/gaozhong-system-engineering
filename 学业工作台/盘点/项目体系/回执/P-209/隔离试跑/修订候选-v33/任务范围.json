@@ -1,0 +1,601 @@
+{
+ "schema": "p209/v33-scope/v1",
+ "generatedAt": "2027-01-01",
+ "basis": "回写-v32/抽检-遗留疑问-16.json（有疑问 16 条）+ 回写-v32/pending62-转单.json（C 桶复合卡 13 + 同义卡 0276）",
+ "counts": {
+  "total": 32
+ },
+ "cards": [
+  {
+   "cardId": "P206-EXAM-0181",
+   "origin": "抽检遗留",
+   "owner": "数学真题审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "数学真题审定",
+   "fromBatch": "K-SW-10",
+   "issues": [
+    "F1"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "A23",
+   "path": "howTested",
+   "note": "howTested 本叶已改对（去除脑保留脊髓后屈腿反射仍在、破坏脊髓后反射消失），但同卡 angles[0] 与 see[0] 仍残留旧错句“破坏脊髓后为何仍能完成屈腿反射”，与已改的 howTested、motherQuestions[0]、logic.signal、sentenceParts.recognize 直接矛盾；需把 angles[0]、see[0] 两叶同步为新表述后再回写，否则同卡自相矛盾（台账 fix 漏列这两个派生重复字段）。",
+   "seq": 539,
+   "fix62": "将上述字段中「破坏脊髓后为何仍能完成屈腿反射」改为「去除脑（破坏大脑）保留脊髓后为何仍能完成屈腿反射，而破坏脊髓后屈腿反射为何消失」；steps 中「区分破坏大脑与破坏脊髓两种处理」及 boundary、pitfalls 保留。"
+  },
+  {
+   "cardId": "P206-EXAM-0415",
+   "origin": "抽检遗留",
+   "owner": "物理全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "物理全层审定",
+   "fromBatch": "K-WL-05",
+   "issues": [
+    "F2",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "B6",
+   "path": "name",
+   "note": "卡名“常量→速度的合成（合速度与分速度）”本身改对，logic.candidate/think 已同步；但同卡 sentence 与 sentenceParts.recognize 仍写“先想「常量」这一考法”，学生端仍被路由到错误考点，需把两处「常量」改为新卡名。另 steps[1]、basis、basisParts.keyStep/criterion、logic.criterion 仍保留“合速度与各分速度的大小关系不随坐标选取改变”，与已改的 think/sentenceParts.judge“各分速度大小随分解方向改变”矛盾；建议统一为“合速度大小与方向由矢量加法唯一确定、不随坐标系改变，分速度大小随坐标轴/分解方向改变”。",
+   "seq": 613,
+   "fix62": "卡名、candidate、think、judge/exclude统一改为“速度的合成（合速度与分速度）”，保留现有直角矢量合成判据；把“大小关系不随坐标选取改变”改为“合速度由矢量加法唯一确定、不随坐标轴选取改变，各分速度大小随分解方向改变”。待核v19/考点清单WL-K原条目名：若“常量”是独立考点应另立卡，本卡按速度合成归位。"
+  },
+  {
+   "cardId": "P206-EXAM-0465",
+   "origin": "抽检遗留",
+   "owner": "物理全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "物理全层审定",
+   "fromBatch": "K-WL-08",
+   "issues": [
+    "F2",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "B7",
+   "path": "sentenceParts.judge",
+   "note": "judge 把“共振是受迫振动特例”的包含关系改对，sentence 与 sentenceParts.exclude 也已同步；但 think 尾句仍为“题面若更像「受迫振动」先改道”，与新结论的“不互斥”直接矛盾，建议同步改为“共振是受迫振动的特殊情形，不做互斥改道”。",
+   "seq": 674,
+   "fix62": "改为“先判断是否受迫振动（周期性驱动力），再看驱动力频率f驱是否等于固有频率f固、振幅是否最大：匹配为共振，不匹配的一般受迫振动走受迫振动卡”，删除“不是受迫振动”的互斥措辞。"
+  },
+  {
+   "cardId": "P206-EXAM-0346",
+   "origin": "抽检遗留",
+   "owner": "物理全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "物理全层审定",
+   "fromBatch": "K-WL-01",
+   "issues": [
+    "F2",
+    "F3"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "B9",
+   "path": "sentenceParts.exclude",
+   "note": "exclude 的物理判据正确（同体、性质可不同、合力为零且可抵消→平衡力；作用力与反作用力是同一相互作用两侧、不互斥），但两处需确认：①think 尾句仍写“题面若更像「作用力」先改道”，与新 exclude 矛盾，需同步删除该互斥改道；②硬编码“平衡力改走 P206-EXAM-0343”，而 0343 卡名为「作用力」，库内并无独立“平衡力”卡（最接近的是 P206-EXAM-0379 共点力平衡的条件），且 0343 自身又写“改走「平衡力」卡”形成悬空名称路由；建议改指 0379，或把措辞改为“见 P206-EXAM-0343 的平衡力区分”，并明确/补齐平衡力目标卡。",
+   "seq": 590,
+   "fix62": "contrast 改为“平衡力”；judge/exclude 改为：“施力者与受力者互换、同大小同性质同时变化、方向相反且作用在两个物体上→作用力与反作用力，二者不能抵消；若两力作用在同一物体上、合力为零，则为平衡力，改走 P206-EXAM-0343。”boundary 中“称呼随研究对象互换”保留为概念说明，删除“不是作用力/改走作用力”的互斥措辞。"
+  },
+  {
+   "cardId": "P206-EXAM-0584",
+   "origin": "抽检遗留",
+   "owner": "物理全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "物理全层审定",
+   "fromBatch": "K-WL-14",
+   "issues": [
+    "F2",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "B10",
+   "path": "think",
+   "note": "特例/一般的包含方向正确，但“静电力是电场力在静电场、点电荷条件下的特例”中“点电荷”限定不严谨：静电力是静电场中电荷所受的电场力，并不要求点电荷（匀强电场中的受力也是静电力），点电荷之间的静电力才称库仑力；建议改为“静电力是电场力在静电场条件下的特例（点电荷间的静电力即库仑力）”。同一“点电荷条件”表述也见于 sentence、sentenceParts.judge，且 boundary“静电力特指静止点电荷之间的相互作用力（静电场中的库仑力）”同样过窄，建议一并核定。",
+   "seq": 769,
+   "fix62": "改为包含关系：静电力（库仑力）是电场力在静电场、点电荷条件下的特例；题干限定静止点电荷、用库仑定律时走静电力，泛指电荷在任意电场（含变化/感应电场）中的受力时走电场力；按场的类型与设问选择，不写“不是电场力/改走电场力”的互斥排除。"
+  },
+  {
+   "cardId": "P206-EXAM-0344",
+   "origin": "抽检遗留",
+   "owner": "物理全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "物理全层审定",
+   "fromBatch": "K-WL-01",
+   "issues": [
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "B12",
+   "path": "steps[1]",
+   "note": "steps[1] 改法正确（作用线不交于一点的刚体转动如杠杆应走力矩平衡，不能直接按共点力平衡列式），boundary 也已改为“平行四边形定则是矢量合成通则、共点决定能否直接用于共点力平衡”；但 think、basis、basisParts.keyStep/criterion、sentence（含 sentenceParts.judge）、logic.criterion 仍保留旧句“把非共点情形转换为等效共点情形列式”，与新 boundary“非共点须另计力矩或力偶”冲突，需同步替换为力矩平衡口径。另 steps[0]“以确认可用平行四边形定则”建议软化为“确认能否直接用于共点力平衡”。",
+   "seq": 576,
+   "fix62": "boundary 末句改为：“平行四边形定则是矢量合成的通则；共点力合成时合力作用线过公共点，才能直接用于共点力平衡，非共点力（如杠杆）须另计力矩或力偶。”steps 第2条改为：“若各力作用线不交于一点（刚体转动情形），改走力矩平衡，不能直接按共点力平衡列式；本卡例题均为共点力。”"
+  },
+  {
+   "cardId": "P206-EXAM-0015",
+   "origin": "抽检遗留",
+   "owner": "化学全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "化学",
+   "ledgerReviewer": "化学全层审定",
+   "fromBatch": "K-HX-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "C26",
+   "path": "name",
+   "note": "新卡名“浓度单位换算（血糖/葡萄糖情境）”正确，1 mmol·L⁻¹=18 mg·dL⁻¹ 换算无误，judge/exclude/sentence/logic.candidate 已同步；但 think 仍以「血糖」为考法名并保留“题面若更像『质量浓度』先改道”，sentenceParts.recognize 仍写“先想『血糖』这一考法”，与已改的“换算关系而非互斥”矛盾，建议同步改名并删去 think 的互斥改道句；另 pitfalls“把相对分子质量180误当作摩尔质量的单位”表述不通，应改为漏写摩尔质量单位 g·mol⁻¹。",
+   "seq": 16,
+   "fix62": "name/候选改为“浓度单位换算（血糖/葡萄糖情境）”；judge 改为：“本题考质量浓度与物质的量浓度经摩尔质量互换（1 mmol·L⁻¹=18 mg·dL⁻¹），血糖只是情境。”exclude 改为：“若题干专考质量浓度或物质的量浓度的定义，转对应浓度概念卡；二者是换算关系，不是互斥考法。”"
+  },
+  {
+   "cardId": "MD-HX-06",
+   "origin": "抽检遗留",
+   "owner": "化学全层审定",
+   "layer": "M",
+   "layerName": "题目模型卡",
+   "subject": "化学",
+   "ledgerReviewer": "化学全层审定",
+   "fromBatch": "M-HX-01",
+   "issues": [
+    "F5",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "C27",
+   "path": "name",
+   "note": "改名“晶胞结构·均摊与密度计算”贴合卡内均摊数、配位数与密度步骤，方向正确且 short 已同步；但同卡 pitfalls 仍保留台账已判错的指数“pm 换算成 cm 忘记立方（10⁻²⁷ 之类）”，正确应为 1 pm=10⁻¹⁰ cm、体积立方为 10⁻³⁰ cm³（basis/logic.check 已写 10⁻³⁰），think/logic.model/sentenceParts.recognize 也仍用旧名「晶胞·KPF₆」，回写前需补改，否则同卡 10⁻³⁰ 与 10⁻²⁷、新名与旧模型名并存。",
+   "seq": 83,
+   "fix62": "①name/short 改为“晶胞结构·均摊与密度计算”，KPF₆ 仅保留在 see/steps 作题面。②pitfall 改为：“pm 换算 cm 后忘记对长度指数立方，误写 10⁻¹⁰ 或 10⁻²⁰；正确为 (a×10⁻¹⁰)³=a³×10⁻³⁰ cm³。”"
+  },
+  {
+   "cardId": "P206-EXAM-0001",
+   "origin": "抽检遗留",
+   "owner": "化学全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "化学",
+   "ledgerReviewer": "化学全层审定",
+   "fromBatch": "K-HX-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "C30",
+   "path": "sentence",
+   "note": "句子改法正确（溶液是分散系子集、不互斥），judge/exclude 已同步；但 think 仍保留“题面若更像『溶液』先改道”的互斥路由，与新口径直接矛盾，需同步；且 pitfalls 首条“把胶体与溶液当并列概念”与直径分类（溶液/胶体/浊液本就是并列子类）冲突，应改为“把溶液与分散系当并列、误认为溶液不属于分散系”；sentence 末两句“若设问专考溶液定义……”与“若题干专问溶液的判据或性质……”语义重复，建议合并。",
+   "seq": 3,
+   "fix62": "judge 改为：“本题考分散系分类（按粒子直径分溶液/胶体/浊液，并用丁达尔效应二次验证）；若设问专考溶液定义，可转『溶液』子卡，但溶液仍是分散系，二者不互斥。”exclude 改为：“若题干专问溶液的判据或性质，可转『溶液』卡；本卡直径区间与丁达尔判据对溶液题同样适用，不能说溶液不是分散系。”"
+  },
+  {
+   "cardId": "P206-EXAM-0403",
+   "origin": "抽检遗留",
+   "owner": "化学全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "化学全层审定",
+   "fromBatch": "K-WL-04",
+   "issues": [
+    "F1"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "C31",
+   "path": "sentenceParts.judge",
+   "note": "半径比公式 r₁/r₂=(T₁/T₂)^(2/3) 正确（由 r³/T²=常量，半径比的立方等于周期比的平方），steps[1]、logic.criterion、sentence 已同步；但 think、basis 及 basisParts.keyStep/criterion 四处仍写“再按周期比的平方求半径比”，同卡正误公式并存，须补改这 4 处后再回写。",
+   "seq": 63,
+   "fix62": "改为：“由 r³/T²=常量得 r₁/r₂=(T₁/T₂)^(2/3)，即半径比的立方等于周期比的平方；求中心天体质量用 M=4π²r³/(GT²)，卫星质量 m 约去。”"
+  },
+  {
+   "cardId": "P206-EXAM-0771",
+   "origin": "抽检遗留",
+   "owner": "化学全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "英语",
+   "ledgerReviewer": "化学全层审定",
+   "fromBatch": "K-YY-02",
+   "issues": [
+    "F2",
+    "F3",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "C33",
+   "path": "sentenceParts.recognize",
+   "note": "真题引用已核实属实：题库 GK2026-YY-30 题干为 What does the underlined phrase \"oblivious to\" in paragraph 5 mean?，答案 B Unaware of.；方法—题型关系与 15 处字段同步修正方向正确。但 recognize/howTested/logic.signal/angles/motherQuestions/see 仍保留“遇到生词而题干不设下划线时”的前提，与紧随其后的 underlined word or phrase 划线题示例自相矛盾（Q30 正是划线短语题），建议改为“阅读划线词/短语题或完形中遇到生词时，靠上下文线索推断”，删去“不设下划线”限定或拆成阅读/完形两类信号。",
+   "seq": 132,
+   "fix62": "judge/exclude改为“四线索是词义猜测题的解题流程，二者是方法与题型关系，不互斥；遇划线词/短语题（如Q30）用四线索代入选项验证”；boundary删去“无选项时”，改为“四线索用于猜测生词/划线词含义，词义猜测题是其常见题型”；题干示例改为what does the underlined word/phrase mean。"
+  },
+  {
+   "cardId": "P206-EXAM-0825",
+   "origin": "抽检遗留",
+   "owner": "化学全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "未分科",
+   "ledgerReviewer": "化学全层审定",
+   "fromBatch": "K-UN-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "C34",
+   "path": "sentenceParts.judge",
+   "note": "judge 改为“全称/简称同一对象、不互斥”正确，exclude 与 sentence 已同步（并保留 WL-C-0032 术语定位）；但 think 仍写“题面若更像『惯性参考系』先改道”，与新口径矛盾，需删除该互斥改道表述，否则入口路由仍会把同一概念分两类。",
+   "seq": 48,
+   "fix62": "exclude 改为：“『惯性系』与『惯性参考系』是同一概念的简称与全称，判据完全相同；若系统另有全称定位卡（WL-C-0032），仅按术语检索定位到该卡，不得当作不同考法或互斥关系。”judge 中“不是惯性参考系”类措辞一并删除，改为“全称/简称同一对象”。"
+  },
+  {
+   "cardId": "P206-EXAM-0610",
+   "origin": "抽检遗留",
+   "owner": "化学全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "化学全层审定",
+   "fromBatch": "K-WL-16",
+   "issues": [
+    "F2",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "C36",
+   "path": "basis",
+   "note": "basis 关于 sin/cos 仅因计时起点（初始相位）不同而可等价表示、与安培力无关的修正正确，boundary、basisParts、sentence、judge、exclude、logic.boundary 已同步；但 think 仍保留“题面若更像『交变电流』先改道”的互斥路由，与“正弦式是交变电流特例、不互斥，按设问分流”矛盾，需同步改写 think。",
+   "seq": 214,
+   "fix62": "judge/exclude 改为：“题干要求按正弦规律写瞬时值、判断波形或用 E_m/√2 时判为正弦式交变电流；若只泛问交变电流的产生、方向或有效值一般关系，则走交变电流卡。正弦式是交变电流的一类，不互斥，按设问分流。”boundary 末句改为：“sin 与 cos 仅因计时起点（初始相位）不同而可等价表示，并非从安培力角度区分。”"
+  },
+  {
+   "cardId": "P206-EXAM-0007",
+   "origin": "抽检遗留",
+   "owner": "化学全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "化学",
+   "ledgerReviewer": "化学全层审定",
+   "fromBatch": "K-HX-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "C37",
+   "path": "sentenceParts.exclude",
+   "note": "exclude 改法正确（气体摩尔体积是摩尔体积在气体条件下的特例，不能说不是摩尔体积），judge/sentence 已同步；但 think 仍写“题面若更像『摩尔体积』先改道”，与不互斥新口径矛盾，需同步。另 boundary“摩尔体积对固液气一体适用”若指 Vₘ=V/n 定义通用可保留，但建议补一句固液摩尔体积随物质而异、并非常数，避免被误读为数值对三态通用。",
+   "seq": 11,
+   "fix62": "judge 改为：“本题考气体摩尔体积 Vₘ=V/n 的应用，它是摩尔体积在气体条件下的特例；若考固液气一般摩尔体积概念，可转『摩尔体积』卡。”exclude 改为：“若题干考固体/液体的摩尔体积或一般定义，转『摩尔体积』卡；不能说气体摩尔体积不是摩尔体积。”"
+  },
+  {
+   "cardId": "GK2026-YW-10",
+   "origin": "抽检遗留",
+   "owner": "语文全层审定",
+   "layer": "Q",
+   "layerName": "真题判断卡",
+   "subject": "语文",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "Q-YW-01",
+   "issues": [
+    "F1",
+    "F3"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "D41",
+   "path": "pitfalls[1]",
+   "note": "主干改正正确：“其/实”被“郑国”隔开、并无相邻“其实”，F/G 在“其郑国实赖之”内部应不断，E“若果行此”之后为正确断点，与答案 BEH 及 steps、《左传》原文一致；但末句“勿在E处前乱断”指代含糊，连读易被误读为否定 E 处（其前）断点，且漏掉台账 fix 明确的“若/果”间 C 处不可拆。建议改为“‘若果行此’不可在‘若/果’之间（C处）拆碎；E处‘行此’后断开正确，断后为‘其郑国实赖之’，F/G 处不断”。同一改文亦见于模型卡 seq840（MD-YW-10 pitfalls[1]），需一并斟酌。",
+   "seq": 837,
+   "fix62": "删去“其实”一说，改为：“不要在‘郑国’与‘实’之间（F处）或‘实’与‘赖之’之间（G处）断开，‘其郑国实赖之’是完整主谓宾；‘若果行此’也不能在‘若’‘果’之间（C处）拆碎。E处‘若果行此’后断开是正确断点，断后为‘其郑国实赖之’。”"
+  },
+  {
+   "cardId": "MD-YW-10",
+   "origin": "抽检遗留-派生",
+   "owner": "语文全层审定",
+   "layer": "M",
+   "layerName": "题目模型卡",
+   "subject": "语文",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "M-YW-01",
+   "issues": [
+    "F1",
+    "F3",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "D41",
+   "note": "同一改文亦在模型卡 seq840（MD-YW-10 pitfalls[1]），需一并",
+   "fix62": "pitfall 改为：“不要在‘郑国’与‘实’之间（F处）或‘实’与‘赖之’之间（G处）断开，‘其郑国实赖之’是完整主谓宾；‘若果行此’也不能在‘若/果’间（C处）拆碎；E处‘行此’后是正确断点。”aliases 改为[\"文言文断句\",\"断句技巧\",\"主谓结构 虚词标志\",\"断句字母\"]。"
+  },
+  {
+   "cardId": "P206-EXAM-0701",
+   "origin": "抽检遗留",
+   "owner": "语文全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "K-WL-21",
+   "issues": [
+    "F2",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "D43",
+   "path": "sentence",
+   "note": "学科关系正确（量子力学是整体理论体系，波动力学是其等价表述之一，独立卡 P206-EXAM-0683 可按设问改走），但 after 出现模板重复叠句“若题干专问「波动力学」（……），若题干专问「波动力学」可按设问改走……”，语句冗余不通顺，建议删去重复的前一引导分句、只保留一次“若专问波动力学可改走该卡，但二者非互斥”。同样叠句见于 sentenceParts.exclude（seq1035）及 P206-EXAM-0678 的 exclude/sentence（seq1002/1003），建议同批清理。",
+   "seq": 1036,
+   "fix62": "改为：“判为量子力学（描述微观粒子运动规律的整个理论体系）；若题干具体用波函数与薛定谔方程，改走‘波动力学’卡，波动力学是其等价表述之一”。"
+  },
+  {
+   "cardId": "P206-EXAM-0678",
+   "origin": "抽检遗留-派生",
+   "owner": "语文全层审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "物理",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "K-WL-20",
+   "issues": [
+    "F2",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "no": "D43",
+   "note": "同叠句见于 P206-EXAM-0678 的 exclude/sentence",
+   "fix62": "改为：“判为核反应（质量数、电荷数守恒配平）；衰变是其中自发进行的一类，若题干是α/β衰变或半衰期，改走‘原子核的衰变’卡；人工轰击引发的核反应仍在本卡”。"
+  },
+  {
+   "cardId": "P206-EXAM-0276",
+   "origin": "积压C桶-同义卡",
+   "owner": "数学真题审定",
+   "layer": "K",
+   "layerName": "考点考法卡",
+   "subject": "数学",
+   "ledgerReviewer": "数学真题审定",
+   "fromBatch": "K-SX-01",
+   "issues": [
+    "F2",
+    "F3",
+    "F6"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "卡名“取整函数”与主体（判断对应关系是否为函数，与 0286 函数概念卡重复）错位，且把同义的“高斯取整函数”当近邻、exclude 循环改道；两条等价修法（按名重写为函数概念判定并与 0286 分工 / 改名并入 0286）涉及卡片身份与目录归属，需人工裁定。",
+   "note": "①卡名“取整函数”，但 howTested、motherQuestions、steps 主体是“判断对应关系是否为函数”（与 P206-EXAM-0286 函数概念卡重复），取整仅在一步不等式和“负数取整”易错中出现，考法信号与卡名错位（F2）。②contrast“高斯取整函数”与本卡是同一对象，其对比文本却是“前置环节、命名与来历在后文交代”的抽取元叙述；exclude 句“改走高斯取整函数”等于让学生改走同义卡，对比硬凑且循环（F3）。③boundary 同样是“尚在验证阶段”的元叙述，不是学生可用边界（F6）。",
+   "fix62": "推荐按卡名重写为真正的取整函数卡：howTested 改为“以 [x] 取整计算、负数向下取整、阶梯状分段图象、值域为整数集为载体，常见于新定义与函数性质小题”；steps 改为“按 [x]≤x<[x]+1 确定不超过 x 的最大整数；负数向下取整（如 [-1.2]=-2）；图象为整数点处右连续的阶梯，值域为 Z；可写成无限多段的分段函数”；boundary 改为“[x] 是向下取整，不是四舍五入；取整函数值域为整数集、图象呈阶梯状”；删除同义的“高斯取整函数”对比（或注明“即本卡别名，不另设考法”），保留“分段函数”对比。若保留“函数概念判定”载体，则应改名为“函数概念·对应关系判定”并与 0286 合并，删除取整命名。"
+  },
+  {
+   "cardId": "CP-SW-01",
+   "origin": "积压C桶-复合卡",
+   "owner": "化学全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-SW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+   "note": "components 3 个、questionIds=[SW-04] 正确，但 A 光暗反应、B CO₂/温度、C 蓝细菌碳循环、D 规模化是四个并列选项，interface“光反应产物→暗反应原料→固碳效率与碳循环”只是主题串联与做题顺序：任一选项的结论都不是下一选项的输入，C 的碳循环判断与 A 的光暗反馈互不传递，属同题多概念拼盘。",
+   "fix62": "收敛为 A 项真实内部链“暗反应受阻→ATP/NADPH 积累→反馈抑制光反应”作为单题复合；B/C/D 标为并列单点，或把本卡降级为“光合与碳循环”考点清单，不占 C 卡。"
+  },
+  {
+   "cardId": "CP-SW-02",
+   "origin": "积压C桶-复合卡",
+   "owner": "化学全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-SW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+   "note": "q6 四选项分别考胞吞与凋亡、内环境因子分化、全能性、抗体来源，彼此独立；interface“细胞分化→细胞身份→功能/来源→选项判断”是分类顺序而非答案传递，B 与 D 互不作为前置条件。",
+   "fix62": "若保留复合，收敛为同对象链“内环境因子调控单核细胞分化为巨噬细胞→胞吞后溶酶体水解消化（非凋亡）”；A/C/D 移出作并列单点，否则降级为免疫细胞考点清单。"
+  },
+  {
+   "cardId": "CP-SW-04",
+   "origin": "积压C桶-复合卡",
+   "owner": "化学全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-SW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+   "note": "图表数据只在 D（移栽弱光→净光合下降→不利生物量）形成真实传递；B 生理状态差异、C 演替速度是并列教材判断，C 并不使用柱图，interface 称“光合特性→生境/演替→生物量”贯穿全题，与实际选项结构不符。",
+   "fix62": "接口收敛到 D 的“林下光照变弱→净光合下降→生物量积累减少”链；A/B/C 标注为并列读图或概念项，不宣称全题链式复合，或降级为群落光合图表考点清单。"
+  },
+  {
+   "cardId": "CP-SW-06",
+   "origin": "积压C桶-复合卡",
+   "owner": "化学全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-SW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+   "note": "A 隐私、B S/W 区、D 胶质细胞均为独立事实，正确项 C 考脑电信号识别难点；interface“脑电信号→语言中枢/神经元→工程控制与隐私”是话题罗列，未把各选项接成条件传递链。",
+   "fix62": "收敛为“BCI 采集神经元电信号→需解析特异性信号才能控制机械臂”单链；A/B/D 作并列单点，否则降级为神经调节与 BCI 考点清单。"
+  },
+  {
+   "cardId": "CP-SW-09",
+   "origin": "积压C桶-复合卡",
+   "owner": "化学全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-SW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+   "note": "五小问中仅 (2) 阳性细胞 A/C/F→(3) 交集定位 2 号染色体是真实传递；(1)PEG、(4)中期双信号、(5)表观遗传各自独立，interface“交集定位→染色体复制→表观遗传”把无因果的三问串成链（染色体复制并不导致甲基化表观遗传）。",
+   "fix62": "复合只保留 (2)→(3) 交集定位链；(1)(4)(5) 列为独立单点，或降级为基因定位实验考点清单。"
+  },
+  {
+   "cardId": "CP-SW-11",
+   "origin": "积压C桶-复合卡",
+   "owner": "化学全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-SW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+   "note": "仅 (3) 序列推导→(4) 按两位点编辑效率选 sgRNA6 构成真实链；(2)心肌特异启动子、(5)基因突变与造血干细胞靶细胞是独立填空，并不由 (4) 的选择结果输出，interface“向导效率→组织特异表达→疾病与靶细胞”属拼接。",
+   "fix62": "收敛为 (3) 反向互补序列→(4) 双位点效率选择；(1)(2)(5) 作独立单点，或降级为碱基编辑考点清单。"
+  },
+  {
+   "cardId": "CP-SW-12",
+   "origin": "积压C桶-复合卡",
+   "owner": "化学全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-SW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+   "note": "正确项 C 考“工程菌被免疫清除、免疫监视的主体是免疫系统”，并不在 interface“工程菌载体→新抗原表达→树突状细胞呈递→特异性免疫”链上（该链只解释 D）；A/B/C/D 实为四个并列免疫概念，接口未覆盖答案。",
+   "fix62": "若保留复合，按正确项重建“工程菌作为外来异物被免疫清除→不能长期存活；免疫监视属于免疫系统而非工程菌”链，或把 D 的抗原呈递链与 C 的免疫清除链拆成两张单点卡；否则降级为免疫治疗考点清单。"
+  },
+  {
+   "cardId": "CP-SW-14",
+   "origin": "积压C桶-复合卡",
+   "owner": "化学全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "生物",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-SW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+   "note": "(2)密度制约与 (3)生态位变化共享“食物关系改变”材料，有局部联系；但 (1)捕食生态学意义、(4)建立自然保护区是独立概念与措施，保护措施并非由生态位结论推出，interface 延伸到“保护措施”属拼接。",
+   "fix62": "收敛为 (2)食物资源随鲸种群数量变化→密度制约；(3)行为与种间关系改变→生态位发生改变的材料链；(1)(4) 作独立空，或降级为种群生态考点清单。"
+  },
+  {
+   "cardId": "CP-YW-01",
+   "origin": "积压C桶-复合卡",
+   "owner": "语文全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "语文",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-YW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+   "note": "components为4个、questionIds为1—5题均正确，但interface“多材料信息→选项比对/要点概括→情境任务”只是题型流程罗列：q1—q4的作答并不作为q5采访问题的输入，多材料文本只是共享背景，属口径禁止的“同一大题共用一张卡”，不构成真实条件传递。",
+   "fix62": "二选一：①收敛为真实传递链，如q4概括出的“领跑表现/牵头全球深渊探索计划”要点→q5据此设计采访问题与理由，questionIds收窄为[GK2026-YW-04,GK2026-YW-05]，interface写明“概括出的计划要点”如何进入问题设计，q1—q3作为独立选择单点移出；②若不存在跨题复合，本卡降级为QT-YW-INFO的板块考点清单，不占C卡。"
+  },
+  {
+   "cardId": "CP-YW-02",
+   "origin": "积压C桶-复合卡",
+   "owner": "语文全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "语文",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-YW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+   "note": "questionIds为6—9题、components为4个均正确，但interface“文本细节→人物/情感→手法效果→情境表达”是通用阅读流程；q6—q8各自独立作答，q9补写并不要求使用q8的分析结论，仅共享同一篇小说，属同大题拼盘。",
+   "fix62": "收敛为q8→q9的迁移链：q8识别“多感官＋细节白描＋心理贴近”的真切感手法→q9补写时调用同一手法写举动与心理，questionIds收窄为[GK2026-YW-08,GK2026-YW-09]，interface写明“手法结论→补写表达”，q6、q7移出；或降级为QT-YW-LIT考点清单。"
+  },
+  {
+   "cardId": "CP-YW-03",
+   "origin": "积压C桶-复合卡",
+   "owner": "语文全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "语文",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-YW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+   "note": "questionIds为10—14题正确，但断句、实词、概述、翻译、论证五题相互独立，interface“文言词句→句意/文意→观点与材料互证”是认知顺序而非答案传递，q10—q13并非q14的作答前置条件，整体仍是同大题共用。",
+   "fix62": "若保留复合，收敛到材料四内部的真实衔接：q13(2)“臣请北击之”翻译落实“常/北/侵/复”→q14用“北击燕、收复侵地”等同一事实支撑观点，questionIds收窄为[GK2026-YW-13,GK2026-YW-14]，interface写清“同一事件的词句落实→论据调用”，q10—q12移出；否则降级为QT-YW-CLASSICAL考点清单。"
+  },
+  {
+   "cardId": "CP-YW-04",
+   "origin": "积压C桶-复合卡",
+   "owner": "语文全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "语文",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-YW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+   "note": "interface“诗意/手法→比较对象拆层→逐点对应”在q16内部是成立的真实链式接口，components也满足≥2；但questionIds同时列入独立选非题q15，q15不参与q16的比较传递，两题实际独立作答，questionIds与复合范围不符，仍有同大题捆绑问题。",
+   "fix62": "questionIds收窄为[GK2026-YW-16]，把q15标注为“前置基础题（诗意/手法赏析）”而非复合组成题；若确需保留q15，须在interface/howCombine写明q15赏析结论如何作为q16比较的条件——但两题无答案传递，建议移出。"
+  },
+  {
+   "cardId": "CP-YW-05",
+   "origin": "积压C桶-复合卡",
+   "owner": "语文全层审定",
+   "layer": "C",
+   "layerName": "复合考法卡",
+   "subject": "语文",
+   "ledgerReviewer": "语文全层审定",
+   "fromBatch": "C-YW-01",
+   "issues": [
+    "F2"
+   ],
+   "ledgerVerdict": "需修改",
+   "reason62": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+   "note": "questionIds为18—21题正确，但错别字、语句排序、病句修改、词语释义四题仅共享同一语段，彼此无输入输出；interface“语段语境→字词/句式/逻辑→修改与表达”是并列任务清单而非真实接口，属典型同语段拼盘。",
+   "fix62": "撤销跨题复合定位，降级为QT-YW-LANGUAGE语用考点清单；如要保留C卡，改为单题内部链，如q20“缩主干/找病因→成分残缺与句式杂糅诊断→修改”，或q21“语境义归纳→两个义项→各配例句”，questionIds相应收窄为单题，interface写清前后条件传递。"
+  }
+ ]
+}

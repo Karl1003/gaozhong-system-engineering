@@ -1,0 +1,79 @@
+{
+  "schema": "p209/v33-cross-review/v1",
+  "reviewer": "物理全层复核（物理全层审定口）",
+  "reviewedAt": "2027-01-01",
+  "scope": "复核 修订候选-v33/edits/数学真题审定.json（P206-EXAM-0181 angles[0]/see[0] 2 条 edits、P206-EXAM-0276 pending 1 条）与 修订候选-v33/edits/化学全层审定.json 的 CP-SW-01/02/04/06/09/11/12/14 pending 8 条；基线 v19 应试判断逻辑库 v2.1 现源，真题只读 content/quiz/banks/gk2026-hb-SW.json（SW-04/06/10/12/16/19/20/22 题干答案解析逐题核对，其余卡与题对应关系核对），并核 content/knowledge/exam-structured/SX.json 的 SX-GN-049。",
+  "summary": {
+    "通过": 9,
+    "有疑问": 2,
+    "错误": 0
+  },
+  "items": [
+    {
+      "cardId": "P206-EXAM-0181",
+      "path": "angles[0]",
+      "verdict": "通过",
+      "note": "after 与同卡 howTested、recognize 等新口径一致；全卡仅 angles[0]、see[0] 残留“破坏脊髓后仍能”旧句。"
+    },
+    {
+      "cardId": "P206-EXAM-0181",
+      "path": "see[0]",
+      "verdict": "通过",
+      "note": "同 angles[0]，旧错设问已改对；steps/think/basis 为“区分两种处理”的正确表述，无其他残留。"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "path": "pending",
+      "verdict": "有疑问",
+      "note": "0307别名/值域Z/负数取整/四舍五入、0286载体重复、跨板SX-B01/B02均属实，pending成立；惟“0307含阶梯图象”现源无此叶，请改述。"
+    },
+    {
+      "cardId": "CP-SW-01",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "SW-04答案A，四选项并列；A项“暗反应→ATP/NADPH积累→抑光反应”是单选项内因果，无跨项答案传递，interface属串联，转owner成立。"
+    },
+    {
+      "cardId": "CP-SW-02",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "SW-06答案B；A胞吞溶酶体≠凋亡、B内环境因子调控分化、C全能性、D抗体仅浆细胞，四项独立无答案消费，pending成立。"
+    },
+    {
+      "cardId": "CP-SW-04",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "SW-10答案D；柱图仅在D项形成“弱光→净光合降→不利生物量”单选项内链，C演替速度为教材判断、不用图，interface称贯穿全题属夸大。"
+    },
+    {
+      "cardId": "CP-SW-06",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "SW-16答案C；A隐私、B写字对应W区、D电信号主要来自神经元均独立，正确项C“解析特异性脑电信号是难点”与他项无传递。"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "path": "pending",
+      "verdict": "有疑问",
+      "note": "SW-19的(2)A/C/F→(3)定位2号为真链，余小问独立；按口径可先出路线①收窄草稿（整题id+标注），仅保留或降级待owner，pending偏保守。"
+    },
+    {
+      "cardId": "CP-SW-11",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "SW-22的(4)选sgRNA6据效率柱图与双位点目标，不消费(3)的sgRNA1序列；(1)(2)(5)独立，interface属拼接，pending成立。"
+    },
+    {
+      "cardId": "CP-SW-12",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "SW-12答案C；C考工程菌被免疫清除且免疫监视主体是免疫系统，D考树突状细胞呈递，现interface只解释D、未覆盖正确项C。"
+    },
+    {
+      "cardId": "CP-SW-14",
+      "path": "pending",
+      "verdict": "通过",
+      "note": "SW-20的(3)生态位改变依据行为/生殖/种间关系，不消费(2)密度制约结论；(1)(4)独立，interface延伸至保护措施属拼接，pending成立。"
+    }
+  ]
+}

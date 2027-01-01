@@ -170,6 +170,20 @@
       state.ranges.read = Number(hoverX.toFixed(2));
       buildSliders(); update();
     });
+    canvas.tabIndex = 0;
+    canvas.setAttribute('aria-label', m.title + ' 图像；按左右方向键微调第一个参数，图上读数与 CSV 同步更新');
+    canvas.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var inp = el.querySelector('.cvp-ctrls input[type=range]'); if (!inp) return;
+      e.preventDefault();
+      var step = parseFloat(inp.step) || 0.05;
+      var v = parseFloat(inp.value) + (e.key === 'ArrowRight' ? step : -step);
+      v = Math.max(parseFloat(inp.min), Math.min(parseFloat(inp.max), v));
+      inp.value = String(Number(v.toFixed(6)));
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      var hv = el.querySelector('[data-role="hover"]');
+      if (hv) hv.textContent = '键盘已调 ' + (inp.getAttribute('aria-label') || '参数') + ' = ' + inp.value + '；图上读数、表格与 CSV 已同步更新';
+    });
 
     el.querySelector('.cvp-fmt').addEventListener('change', function (e) { csvFormat = e.target.value; update(); });
     el.querySelector('[data-act="inject"]').addEventListener('click', function () { injected = true; update(); });

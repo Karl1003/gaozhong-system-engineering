@@ -284,6 +284,19 @@
         phyReset();
       });
     });
+    ['phyCanvas','phyTape','phyGraph'].forEach(function(id){
+      var cvs=$('#'+id); if(!cvs) return;
+      cvs.tabIndex=0;
+      cvs.setAttribute('aria-label',(cvs.getAttribute('aria-label')||'斜面小车')+'；按左右方向键微调斜面倾角 θ');
+      cvs.addEventListener('keydown',function(e){
+        if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+        var inp=$('#angle'); if(!inp) return;
+        e.preventDefault();
+        var step=parseFloat(inp.step)||1;
+        var v=Math.max(parseFloat(inp.min),Math.min(parseFloat(inp.max),parseFloat(inp.value)+(e.key==='ArrowRight'?step:-step)));
+        inp.value=String(v); inp.dispatchEvent(new Event('input',{bubbles:true}));
+      });
+    });
     window.addEventListener('resize',function(){
       if($('#view-phy').classList.contains('on')){ drawPhy(); drawPhyGraph(); drawPhyTape(); drawSpring(); drawSpringGraph(); }
       if($('#view-model') && $('#view-model').classList.contains('on')) drawModel();

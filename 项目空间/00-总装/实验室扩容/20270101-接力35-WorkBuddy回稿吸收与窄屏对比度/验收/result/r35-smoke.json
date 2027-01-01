@@ -1,0 +1,117 @@
+{
+  "suites": {
+    "contrast": {
+      "soviet": {
+        "base": "soviet",
+        "eq": {
+          "fg": "rgb(36, 31, 26)",
+          "bg": "rgb(230, 219, 195)",
+          "cr": 11.89
+        },
+        "span": {
+          "fg": "rgb(36, 31, 26)",
+          "bg": "rgb(231, 220, 196)",
+          "cr": 12
+        }
+      },
+      "coldlight": {
+        "base": "coldlight",
+        "eq": {
+          "fg": "rgb(14, 36, 43)",
+          "bg": "rgb(213, 224, 227)",
+          "cr": 11.95
+        },
+        "span": {
+          "fg": "rgb(14, 36, 43)",
+          "bg": "rgb(213, 224, 227)",
+          "cr": 11.95
+        }
+      }
+    },
+    "incline": {
+      "canvases": [
+        {
+          "id": "phyCanvas",
+          "tabIndex": 0
+        },
+        {
+          "id": "phyTape",
+          "tabIndex": 0
+        },
+        {
+          "id": "phyGraph",
+          "tabIndex": 0
+        }
+      ],
+      "step": {
+        "before": "25°",
+        "after": "26°",
+        "focusedAfter": true
+      }
+    },
+    "projectile": {
+      "before": "4.0 m·s⁻¹",
+      "after": "4.5 m·s⁻¹",
+      "focusedAfter": true
+    },
+    "mass": {
+      "beforeLen": 2147,
+      "afterLen": 2156,
+      "changed": true,
+      "focusedAfter": true
+    },
+    "oxid": {
+      "before": "待加热|25 °C",
+      "after": "空气中灼烧|129 °C",
+      "focusedAfter": true
+    },
+    "electrochem": {
+      "beforeLen": 901,
+      "afterLen": 934,
+      "changed": true,
+      "focusedAfter": true
+    },
+    "planar": {
+      "canvases": [
+        0,
+        0
+      ],
+      "step": {
+        "before": "鼠标移到图上可读游标处数值；点击图面锁定/移动到读数点。",
+        "after": "键盘已调 初始正反应速率 v₀正 = 1.25；图上读数、表格与 CSV 已同步更新",
+        "focusedAfter": true
+      }
+    },
+    "bio": {
+      "before": "待对光",
+      "after": "已对光",
+      "focusedAfter": true
+    },
+    "math": {
+      "before": "1.0",
+      "after": "1.1",
+      "focusedAfter": true
+    },
+    "narrowCo2": {
+      "vw": 380,
+      "scrollW": 380,
+      "bodyScrollW": 380,
+      "offenders": []
+    },
+    "narrowPlanar": {
+      "vw": 380,
+      "scrollW": 380,
+      "bodyScrollW": 380,
+      "gridCols": "344px",
+      "cardW": 344,
+      "ctrCols": "318px",
+      "offenders": []
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

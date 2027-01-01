@@ -618,6 +618,15 @@
     if(els.save) els.save.addEventListener('click',saveRecord);
     if(els.record) els.record.addEventListener('click',addTrial);
     if(els.csv) els.csv.addEventListener('click',exportCsv);
+    els.canvas.tabIndex=0;
+    els.canvas.setAttribute('aria-label',(els.canvas.getAttribute('aria-label')||'质谱仪')+'；按左右方向键微调磁感应强度 B');
+    els.canvas.addEventListener('keydown',function(ev){
+      if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft') return;
+      if(!els.B) return;
+      ev.preventDefault();
+      var v=clamp(state.B+(ev.key==='ArrowRight'?RANGE.BStep:-RANGE.BStep),RANGE.BMin,RANGE.BMax);
+      els.B.value=String(v); state.B=v; onParamChange('B');
+    });
     function localPos(ev){
       var rect=els.canvas.getBoundingClientRect();
       return {x:(ev.clientX-rect.left)*(geom.w/rect.width||1),y:(ev.clientY-rect.top)*(geom.h/rect.height||1)};

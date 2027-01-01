@@ -21,6 +21,10 @@ function actualRuntime() {
   if (fs.existsSync(k01) && fs.statSync(k01).isDirectory()) {
     for (const f of fs.readdirSync(k01)) if (f.endsWith('.js') && isFile(path.join(k01, f))) list.push('k01/' + f);
   }
+  const ohmLaw = path.join(LAB, 'ohm-law');
+  if (fs.existsSync(ohmLaw) && fs.statSync(ohmLaw).isDirectory()) {
+    for (const f of fs.readdirSync(ohmLaw)) if ((f.endsWith('.js') || f.endsWith('.css')) && isFile(path.join(ohmLaw, f))) list.push('ohm-law/' + f);
+  }
   return list.sort();
 }
 

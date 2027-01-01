@@ -1,0 +1,466 @@
+diff --git a/学业工作台/应用/contracts/lab-modules.json b/学业工作台/应用/contracts/lab-modules.json
+index eb06f2c0..2546267f 100644
+--- a/学业工作台/应用/contracts/lab-modules.json
++++ b/学业工作台/应用/contracts/lab-modules.json
+@@ -63,7 +63,7 @@
+   "limits": {
+     "newFileMaxLines": 800,
+     "legacy": {
+-      "math-lab.js": 4001,
++      "math-lab.js": 4014,
+       "phy-problem.js": 3053,
+       "lab-app.js": 2248,
+       "lab-coach.js": 1335,
+@@ -1240,7 +1240,10 @@
+       "api": "PlanarModels",
+       "kind": "core",
+       "subject": "",
+-      "page": "",
++      "pages": [
++        "化学演示.html",
++        "生物演示.html"
++      ],
+       "hash": "",
+       "suite": "lab-csv",
+       "source": "planar-models.js"
+@@ -1251,7 +1254,10 @@
+       "api": "CsvCompare",
+       "kind": "core",
+       "subject": "",
+-      "page": "",
++      "pages": [
++        "化学演示.html",
++        "生物演示.html"
++      ],
+       "hash": "",
+       "suite": "lab-csv",
+       "source": "csv-compare.js"
+@@ -1262,7 +1268,10 @@
+       "api": "PlanarCsvPanel",
+       "kind": "core",
+       "subject": "",
+-      "page": "",
++      "pages": [
++        "化学演示.html",
++        "生物演示.html"
++      ],
+       "hash": "",
+       "suite": "lab-csv",
+       "source": "planar-csv-panel.js",
+@@ -1275,7 +1284,10 @@
+       "api": "LabPlanarHost",
+       "kind": "core",
+       "subject": "",
+-      "page": "",
++      "pages": [
++        "化学演示.html",
++        "生物演示.html"
++      ],
+       "hash": "",
+       "suite": "",
+       "source": "lab-planar-host.js",
+@@ -2611,6 +2623,46 @@
+       "pages": [
+         "物理演示.html"
+       ]
++    },
++    {
++      "id": "ohm-law-dc-engine",
++      "title": "欧姆定律组件：直流电路引擎",
++      "api": "LabDcEngine",
++      "kind": "support",
++      "source": "ohm-law/lab-dc-engine.js",
++      "page": "欧姆定律闭环.html"
++    },
++    {
++      "id": "ohm-law-experiment",
++      "title": "欧姆定律组件：实验流程控制",
++      "api": "LabExperiment",
++      "kind": "support",
++      "source": "ohm-law/lab-experiment.js",
++      "page": "欧姆定律闭环.html"
++    },
++    {
++      "id": "ohm-law-persistence",
++      "title": "欧姆定律组件：进度持久化",
++      "api": "LabPersistence",
++      "kind": "support",
++      "source": "ohm-law/lab-persistence.js",
++      "page": "欧姆定律闭环.html"
++    },
++    {
++      "id": "ohm-law-host-bridge",
++      "title": "欧姆定律组件：宿主桥接",
++      "api": "LabHostBridge",
++      "kind": "support",
++      "source": "ohm-law/lab-host-bridge.js",
++      "page": "欧姆定律闭环.html"
++    },
++    {
++      "id": "ohm-law-circuit-view",
++      "title": "欧姆定律组件：电路视图",
++      "api": "LabCircuitView",
++      "kind": "support",
++      "source": "ohm-law/lab-circuit-view.js",
++      "page": "欧姆定律闭环.html"
+     }
+   ]
+ }
+diff --git a/学业工作台/应用/scripts/check-lab-a11y.cjs b/学业工作台/应用/scripts/check-lab-a11y.cjs
+index 74f56acf..a3296e65 100644
+--- a/学业工作台/应用/scripts/check-lab-a11y.cjs
++++ b/学业工作台/应用/scripts/check-lab-a11y.cjs
+@@ -223,4 +223,29 @@ test('L3-015 八实验复位与 #co2 定量读数：化学#co2 4 读数 + 公式
+   return '#co2 4 读数 + 公式 + 8 列表格 + CSV + 八实验复位按钮齐备';
+ });
+ 
++test('L3-027/026/003 390 单列流式、氧化总反应式对比度、高频 canvas 键盘可达', () => {
++  const limit = read('chem-limit.css');
++  assert(limit.includes('#chem-co2 .grid{grid-template-columns:minmax(0,1fr)}') && limit.includes('#chem-co2 .grid>.card{min-width:0;max-width:100%}'), '缺化学#co2 单列流式');
++  assert(limit.includes('#co2Quant table{table-layout:fixed;font-size:11px}'), '缺 #co2Quant 窄屏表格收敛');
++  const cvp = read('planar-csv-panel.css');
++  assert(cvp.includes('@media(max-width:720px){.cvp-grid{grid-template-columns:minmax(0,1fr)}.cvp-card{min-width:0;max-width:100%'), '缺 cvp 窄屏单列流式');
++  const ox = read('chem-oxid.css');
++  assert(ox.includes('#oxEqTotal{font-size:12.5px;line-height:1.7;color:var(--text);font-weight:600'), '#oxEqTotal 应用 --text 保对比度');
++  assert(ox.includes('.ox-total span{font-family:Consolas,monospace;color:var(--text);font-weight:700'), '.ox-total span 应用 --text');
++  assert(!/#oxEqTotal\{[^}]*color:var\(--acc\)/.test(ox), '#oxEqTotal 不应再用 --acc');
++  const kb = [
++    ['chem-oxid.js', 'oxc.tabIndex = 0'],
++    ['chem-electrochem.js', 'ecc.tabIndex = 0'],
++    ['bio-microscope.js', 'cv.tabIndex=0'],
++    ['phy-projectile.js', 'cv.tabIndex=0'],
++    ['phy-mass.js', 'els.canvas.tabIndex=0'],
++    ['planar-csv-panel.js', 'canvas.tabIndex = 0'],
++    ['phy-basics.js', "['phyCanvas','phyTape','phyGraph']"],
++    ['math-lab.js', 'cvs.tabIndex=0']
++  ];
++  kb.forEach(([f, s]) => assert(read(f).includes(s), f + ' 缺 canvas 键盘可达：' + s));
++  assert(read('chem-oxid.js').includes("e.key === 'ArrowLeft'"), 'chem-oxid 缺方向键');
++  return '化学#co2/#planar 单列流式 · #oxEqTotal/总反应式 --text · 8 实验 canvas tabIndex=0 + 方向键';
++});
++
+ console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');
+diff --git a/学业工作台/应用/scripts/check-lab-contract.mjs b/学业工作台/应用/scripts/check-lab-contract.mjs
+index 1c806447..c4c0112a 100644
+--- a/学业工作台/应用/scripts/check-lab-contract.mjs
++++ b/学业工作台/应用/scripts/check-lab-contract.mjs
+@@ -21,6 +21,10 @@ function actualRuntime() {
+   if (fs.existsSync(k01) && fs.statSync(k01).isDirectory()) {
+     for (const f of fs.readdirSync(k01)) if (f.endsWith('.js') && isFile(path.join(k01, f))) list.push('k01/' + f);
+   }
++  const ohmLaw = path.join(LAB, 'ohm-law');
++  if (fs.existsSync(ohmLaw) && fs.statSync(ohmLaw).isDirectory()) {
++    for (const f of fs.readdirSync(ohmLaw)) if ((f.endsWith('.js') || f.endsWith('.css')) && isFile(path.join(ohmLaw, f))) list.push('ohm-law/' + f);
++  }
+   return list.sort();
+ }
+ 
+diff --git a/学业工作台/应用/scripts/check-lab-data-bridge.cjs b/学业工作台/应用/scripts/check-lab-data-bridge.cjs
+index a08c024c..78c7018b 100644
+--- a/学业工作台/应用/scripts/check-lab-data-bridge.cjs
++++ b/学业工作台/应用/scripts/check-lab-data-bridge.cjs
+@@ -9,15 +9,22 @@ function mem() { const d = {}; return { getItem(k) { return d[k] == null ? null
+ function sess(obs, code, pass) { return JSON.stringify({ schema: 'lab/saved-session/v2', savedAt: '2026-12-30T10:00:00.000Z', session: { observations: new Array(obs).fill({}), closure: { verdict: { code: code, pass: pass } } } }); }
+ const S = mem();
+ 
+-test('注册表覆盖 25 条切片（23 WL + 化学 + 生物）且键唯一', () => {
+-  assert.strictEqual(B.SLICES.length, 25); assert.strictEqual(new Set(B.SLICES.map((x) => x.key)).size, 25);
++test('注册表覆盖切片：键唯一 + code 唯一 + subject 投影守恒 + 棘轮≥25（总数随数据增长不再改断言）', () => {
++  assert.strictEqual(new Set(B.SLICES.map((x) => x.key)).size, B.SLICES.length, '切片键唯一');
++  assert.strictEqual(new Set(B.SLICES.map((x) => x.code)).size, B.SLICES.length, '切片 code 唯一');
++  assert(B.SLICES.length >= 25, '切片总数棘轮', '当前 ' + B.SLICES.length + '，下限 25');
+   const bySub = {}; B.SLICES.forEach((x) => { bySub[x.subject] = (bySub[x.subject] || 0) + 1; });
+-  assert.deepStrictEqual(bySub, { WL: 23, HX: 1, SW: 1 }); return '25 键 / WL 23 HX 1 SW 1';
++  assert(Object.values(bySub).reduce((a, b) => a + b, 0) === B.SLICES.length, 'subject 投影守恒');
++  return B.SLICES.length + ' 键 / ' + Object.keys(bySub).map((k) => k + ' ' + bySub[k]).join(' ');
+ });
+-test('空存储：total 25 / done 0 / 各工位 0 且 latest 为 null', () => {
+-  const sn = B.snapshot(S); assert.strictEqual(sn.total, 25); assert.strictEqual(sn.done, 0); assert.strictEqual(sn.records3D, 0);
+-  assert.strictEqual(sn.byStation.mech.total, 13); assert.strictEqual(sn.byStation.elec.total, 7); assert.strictEqual(sn.byStation.optics.total, 2); assert.strictEqual(sn.byStation.thermal.total, 1);
+-  assert.strictEqual(sn.byStation.mech.latest, null); return 'mech 13 / elec 7 / optics 2 / thermal 1';
++test('空存储：total=SLICES.length / done 0 / 工位数由数据派生且 latest 为 null', () => {
++  const sn = B.snapshot(S); assert.strictEqual(sn.total, B.SLICES.length); assert.strictEqual(sn.done, 0); assert.strictEqual(sn.records3D, 0);
++  const byStationExpect = {}; B.SLICES.forEach((x) => { byStationExpect[x.station] = (byStationExpect[x.station] || 0) + 1; });
++  for (const st of ['mech', 'elec', 'optics', 'thermal']) assert.strictEqual(sn.byStation[st].total, byStationExpect[st] || 0, '工位 ' + st + ' 数');
++  assert(Object.values(byStationExpect).reduce((a, b) => a + b, 0) === B.SLICES.length, '工位派生守恒');
++  assert(sn.byStation.mech.total >= 13, 'mech 棘轮 ≥13');
++  assert.strictEqual(sn.byStation.mech.latest, null);
++  return '工位派生（mech ' + sn.byStation.mech.total + ' / elec ' + sn.byStation.elec.total + ' / optics ' + sn.byStation.optics.total + ' / thermal ' + sn.byStation.thermal.total + '）';
+ });
+ test('坏 JSON 不抛错按未做处理', () => {
+   S.setItem(B.SLICES[0].key, '{bad json'); const it = B.summarize(S)[0]; assert.strictEqual(it.status, 'empty'); S.removeItem(B.SLICES[0].key); return 'empty';
+diff --git a/学业工作台/应用/scripts/check-phy-sensor.cjs b/学业工作台/应用/scripts/check-phy-sensor.cjs
+index 7c17166d..71da7cfe 100644
+--- a/学业工作台/应用/scripts/check-phy-sensor.cjs
++++ b/学业工作台/应用/scripts/check-phy-sensor.cjs
+@@ -345,7 +345,7 @@ test('物理页接线：页签/面板/控件/指标/速查/深链/脚本顺序/C
+   return 'tab + canvas + 曲线双视角 + 3 模式 + 9 滑杆(含目标) + 8 指标 + 整定卡 2 方案 + 5 步流程 + 5 行速查 + 深链 + 课本书签 + CSS 作用域';
+ });
+ 
+-test('流程拆分与课代表：物理 21 流程、传感器 5 步、四页加载顺序、LABS 登记', () => {
++test('流程拆分与课代表：物理流程键（契约投影逐键存在 + 棘轮≥21）、传感器 5 步、四页加载顺序、LABS 登记', () => {
+   const mainFile = fs.readFileSync(path.join(LAB, 'lab-procedures.js'), 'utf8');
+   const phyFile = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8');
+   const ctx = { window: {} };
+@@ -353,7 +353,11 @@ test('流程拆分与课代表：物理 21 流程、传感器 5 步、四页加
+   vm.runInNewContext(phyFile, ctx);
+   const P = ctx.window.LabProcedures;
+   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
+-  assert.strictEqual(phyKeys.length, 21);
++  const contractProj = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'contracts', 'lab-modules.json'), 'utf8').replace(/^\uFEFF/, ''))
++    .support.filter((x) => /^phy-[a-z]+\.js$/.test(x.source || '') && x.source !== 'phy-basics.js' && Array.isArray(x.pages) && x.pages.includes('物理演示.html'))
++    .map((x) => 'phy:' + x.source.slice(4, -3));
++  for (const k of contractProj) assert(phyKeys.includes(k), '物理流程键缺失（契约 support 投影）', k);
++  assert(phyKeys.length >= 21, '物理流程键数棘轮', '当前 ' + phyKeys.length + '，下限 21；新增模块漏接流程键由上方投影断言拦截');
+   const s = P['phy:sensor'];
+   assert(s && s.steps.length === 5 && s.source.includes('传感器'));
+   assert(s.steps.every((x) => x.t && x.do && x.why && x.trap));
+@@ -391,8 +395,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
+   assert(bridge.includes("'phy-sensor': '传感器'") && bridge.includes("'phy-sensor': '#facc15'") && bridge.includes('物理演示.html#sensor'));
+   assert(bridge.includes("var VERSION = '1.21.0'"));
+   assert.strictEqual(units.version, '1.16.0');
+-  assert.strictEqual(units.unitsOf('phy').length, 47);
+-  assert.strictEqual(units.recipesOf('phy').length, 19);
++  assert(units.recipeById('phy-sensor'), 'sensor 配方存在（units 总数断言单点收敛于 check-lab-units.cjs；单位存在性由下方 u1-u5 断言覆盖）');
+   const u1 = units.unitById('phy-ldr'), u2 = units.unitById('phy-ntc'), u3 = units.unitById('phy-hall'), u4 = units.unitById('phy-relay'), u5 = units.unitById('phy-magnet-wheel');
+   assert(u1 && u2 && u3 && u4 && u5);
+   assert(u1.name === '光敏电阻' && u2.name === 'NTC 热敏电阻' && u3.name === '霍尔元件' && u4.name === '电磁继电器' && u5.name === '磁极转轮');
+diff --git a/学业工作台/应用/zones/lab/bio-microscope.js b/学业工作台/应用/zones/lab/bio-microscope.js
+index c5fe701a..63148bd5 100644
+--- a/学业工作台/应用/zones/lab/bio-microscope.js
++++ b/学业工作台/应用/zones/lab/bio-microscope.js
+@@ -376,6 +376,16 @@
+   });
+   if($('#calcMode')) $('#calcMode').addEventListener('change',calcCells);
+   if($('#calcN')) $('#calcN').addEventListener('input',calcCells);
++  cv.tabIndex=0;
++  cv.setAttribute('aria-label',(cv.getAttribute('aria-label')||'显微镜圆形视野')+'；按右方向键依次对光、放装片、上调细准焦螺旋，左方向键回调');
++  cv.addEventListener('keydown',function(e){
++    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
++    e.preventDefault();
++    if(e.key==='ArrowLeft'){ addFocus(-0.03,'fine'); return; }
++    if(!st.lit){ $('#microOn').click(); return; }
++    if(!st.slid){ $('#microSlide').click(); return; }
++    addFocus(0.03,'fine');
++  });
+   window.addEventListener('resize',function(){ draw(); });
+   window.BioMicroscope={draw:draw,reset:reset,demo:demo,onShow:function(){ sync(); }};
+   renderRows(); sync(); calcCells();
+diff --git a/学业工作台/应用/zones/lab/chem-electrochem.js b/学业工作台/应用/zones/lab/chem-electrochem.js
+index 7a285d8f..c58635cb 100644
+--- a/学业工作台/应用/zones/lab/chem-electrochem.js
++++ b/学业工作台/应用/zones/lab/chem-electrochem.js
+@@ -343,6 +343,17 @@
+     $('ecReset').addEventListener('click', reset);
+     $('ecSave').addEventListener('click', saveRecord);
+     $('ecCsv').addEventListener('click', exportCsv);
++    var ecc = $('ecCanvas');
++    if (ecc) {
++      ecc.tabIndex = 0;
++      ecc.setAttribute('aria-label', ecc.getAttribute('aria-label') + '；按左右方向键切换装置');
++      ecc.addEventListener('keydown', function (e) {
++        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
++        e.preventDefault();
++        var n = CELLS.length, ni = (st.idx + (e.key === 'ArrowRight' ? 1 : n - 1) + n) % n;
++        selectCell(CELLS[ni].key);
++      });
++    }
+     root.addEventListener('resize', function () { draw(); });
+     renderChips(); renderInfo();
+     root.ChemElectrochem.onShow = function () { renderInfo(); draw(); };
+diff --git a/学业工作台/应用/zones/lab/chem-limit.css b/学业工作台/应用/zones/lab/chem-limit.css
+index d6c260ae..4f8e46af 100644
+--- a/学业工作台/应用/zones/lab/chem-limit.css
++++ b/学业工作台/应用/zones/lab/chem-limit.css
+@@ -34,4 +34,13 @@
+ .limit-tips b{color:var(--text)}
+ .limit-analogy{font-size:12.5px;line-height:1.85;color:var(--muted);margin:0}
+ .limit-analogy b{color:var(--text)}
+-.limit-pill-big{font-size:13px!important;margin-top:2px}
+\ No newline at end of file
++.limit-pill-big{font-size:13px!important;margin-top:2px}
++@media(max-width:860px){
++  #chem-co2 .grid{grid-template-columns:minmax(0,1fr)}
++  #chem-co2 .grid>.card{min-width:0;max-width:100%}
++  #co2Quant .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
++}
++@media(max-width:720px){
++  #co2Quant table{table-layout:fixed;font-size:11px}
++  #co2Quant th,#co2Quant td{padding:4px 2px;word-break:break-word;overflow-wrap:anywhere}
++}
+\ No newline at end of file
+diff --git a/学业工作台/应用/zones/lab/chem-oxid.css b/学业工作台/应用/zones/lab/chem-oxid.css
+index 5c0554f7..ec4a09d4 100644
+--- a/学业工作台/应用/zones/lab/chem-oxid.css
++++ b/学业工作台/应用/zones/lab/chem-oxid.css
+@@ -7,7 +7,7 @@
+ .ox-half span{font-size:11px;color:var(--muted)}
+ .ox-half b{font-family:Consolas,monospace;font-size:13.5px;color:var(--text);line-height:1.55;word-break:break-word}
+ .ox-total{margin-top:4px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.65}
+-.ox-total span{font-family:Consolas,monospace;color:var(--acc);font-weight:700;font-size:13px;word-break:break-word}
++.ox-total span{font-family:Consolas,monospace;color:var(--text);font-weight:700;font-size:13px;word-break:break-word}
+ .ox-mass{margin:0 0 10px}
+ .ox-mass label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+ .ox-mass b{color:var(--text)}
+@@ -18,7 +18,7 @@
+ #oxTips li{margin-bottom:3px}
+ #oxPhen{font-size:12.5px;line-height:1.75}
+ #oxHint{font-size:12px;line-height:1.7}
+-#oxEqTotal{font-size:12.5px;line-height:1.7;color:var(--acc);word-break:break-word}
++#oxEqTotal{font-size:12.5px;line-height:1.7;color:var(--text);font-weight:600;word-break:break-word}
+ #oxName{max-width:60%;text-align:right;white-space:normal;line-height:1.3}
+ #oxRows td{font-size:12px;line-height:1.55}
+ #oxPhase,#oxTemp,#oxCover,#oxYield,#oxCycles,#oxTheory{font-size:12.5px;line-height:1.45}
+diff --git a/学业工作台/应用/zones/lab/chem-oxid.js b/学业工作台/应用/zones/lab/chem-oxid.js
+index 28438e02..416deff4 100644
+--- a/学业工作台/应用/zones/lab/chem-oxid.js
++++ b/学业工作台/应用/zones/lab/chem-oxid.js
+@@ -617,6 +617,20 @@
+     if ($('oxMass')) $('oxMass').addEventListener('input', onMass);
+     if ($('oxSave')) $('oxSave').addEventListener('click', saveRecord);
+     if ($('oxCsv')) $('oxCsv').addEventListener('click', exportCsv);
++    if ($('oxCanvas')) {
++      var oxc = $('oxCanvas');
++      oxc.tabIndex = 0;
++      oxc.setAttribute('aria-label', '乙醇催化氧化动态示意：酒精灯、螺旋铜丝与乙醇试管；按右方向键推进一步（点燃→趁热插入→移回空气），左方向键复位');
++      oxc.addEventListener('keydown', function (e) {
++        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
++        e.preventDefault();
++        if (e.key === 'ArrowLeft') { onReset(); return; }
++        var m = st.m;
++        if (m.pos === 'tube') onDip();
++        else if (!m.lampOn) onLamp();
++        else onDip();
++      });
++    }
+     root.addEventListener('resize', function () { if (st.visible) draw(); });
+     root.ChemOxid.onShow = function () { st.visible = true; st.uiT = 0; renderInfo(); draw(); ensureLoop(); };
+     root.ChemOxid.onHide = function () { st.visible = false; st.auto = false; stopLoop(); };
+diff --git a/学业工作台/应用/zones/lab/math-lab.js b/学业工作台/应用/zones/lab/math-lab.js
+index ed3248b7..bfea7a68 100644
+--- a/学业工作台/应用/zones/lab/math-lab.js
++++ b/学业工作台/应用/zones/lab/math-lab.js
+@@ -3462,6 +3462,19 @@ function bindModuleEvents(){
+   bindRange('funcA',function(v){ setParams('func',{a:v}); setMsg(''); });
+   bindRange('funcH',function(v){ setParams('func',{h:v}); setMsg(''); });
+   bindRange('funcK',function(v){ setParams('func',{k:v}); setMsg(''); });
++  (function(){
++    var cvs=$('mathFuncCanvas'); if(!cvs) return;
++    cvs.tabIndex=0;
++    cvs.setAttribute('aria-label',(cvs.getAttribute('aria-label')||'二次函数图像')+'；按左右方向键微调二次项系数 a');
++    cvs.addEventListener('keydown',function(e){
++      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
++      var inp=$('funcA'); if(!inp) return;
++      e.preventDefault();
++      var step=parseFloat(inp.step)||0.1;
++      var v=Math.max(parseFloat(inp.min),Math.min(parseFloat(inp.max),parseFloat(inp.value)+(e.key==='ArrowRight'?step:-step)));
++      inp.value=String(v); inp.dispatchEvent(new Event('input',{bubbles:true}));
++    });
++  })();
+   bindRange('trigTheta',function(v){ setParams('trig',{theta:v}); setMsg(''); });
+   bindRange('vecAx',function(v){ setParams('vector',{ax:v}); setMsg(''); });
+   bindRange('vecAy',function(v){ setParams('vector',{ay:v}); setMsg(''); });
+diff --git a/学业工作台/应用/zones/lab/phy-basics.js b/学业工作台/应用/zones/lab/phy-basics.js
+index d8e929aa..205a3283 100644
+--- a/学业工作台/应用/zones/lab/phy-basics.js
++++ b/学业工作台/应用/zones/lab/phy-basics.js
+@@ -284,6 +284,19 @@
+         phyReset();
+       });
+     });
++    ['phyCanvas','phyTape','phyGraph'].forEach(function(id){
++      var cvs=$('#'+id); if(!cvs) return;
++      cvs.tabIndex=0;
++      cvs.setAttribute('aria-label',(cvs.getAttribute('aria-label')||'斜面小车')+'；按左右方向键微调斜面倾角 θ');
++      cvs.addEventListener('keydown',function(e){
++        if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
++        var inp=$('#angle'); if(!inp) return;
++        e.preventDefault();
++        var step=parseFloat(inp.step)||1;
++        var v=Math.max(parseFloat(inp.min),Math.min(parseFloat(inp.max),parseFloat(inp.value)+(e.key==='ArrowRight'?step:-step)));
++        inp.value=String(v); inp.dispatchEvent(new Event('input',{bubbles:true}));
++      });
++    });
+     window.addEventListener('resize',function(){
+       if($('#view-phy').classList.contains('on')){ drawPhy(); drawPhyGraph(); drawPhyTape(); drawSpring(); drawSpringGraph(); }
+       if($('#view-model') && $('#view-model').classList.contains('on')) drawModel();
+diff --git a/学业工作台/应用/zones/lab/phy-mass.js b/学业工作台/应用/zones/lab/phy-mass.js
+index 1968a7d3..da5aa1a6 100644
+--- a/学业工作台/应用/zones/lab/phy-mass.js
++++ b/学业工作台/应用/zones/lab/phy-mass.js
+@@ -618,6 +618,15 @@
+     if(els.save) els.save.addEventListener('click',saveRecord);
+     if(els.record) els.record.addEventListener('click',addTrial);
+     if(els.csv) els.csv.addEventListener('click',exportCsv);
++    els.canvas.tabIndex=0;
++    els.canvas.setAttribute('aria-label',(els.canvas.getAttribute('aria-label')||'质谱仪')+'；按左右方向键微调磁感应强度 B');
++    els.canvas.addEventListener('keydown',function(ev){
++      if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft') return;
++      if(!els.B) return;
++      ev.preventDefault();
++      var v=clamp(state.B+(ev.key==='ArrowRight'?RANGE.BStep:-RANGE.BStep),RANGE.BMin,RANGE.BMax);
++      els.B.value=String(v); state.B=v; onParamChange('B');
++    });
+     function localPos(ev){
+       var rect=els.canvas.getBoundingClientRect();
+       return {x:(ev.clientX-rect.left)*(geom.w/rect.width||1),y:(ev.clientY-rect.top)*(geom.h/rect.height||1)};
+diff --git a/学业工作台/应用/zones/lab/phy-projectile.js b/学业工作台/应用/zones/lab/phy-projectile.js
+index d3d782ba..ece04922 100644
+--- a/学业工作台/应用/zones/lab/phy-projectile.js
++++ b/学业工作台/应用/zones/lab/phy-projectile.js
+@@ -290,6 +290,16 @@
+   $('#projV0Input').addEventListener('input',function(){st.v0=parseFloat(this.value);reset()});
+   $('#projHInput').addEventListener('input',function(){st.h=parseFloat(this.value);reset()});
+   $('#projLaunch').addEventListener('click',launch);
++  cv.tabIndex=0;
++  cv.setAttribute('aria-label',cv.getAttribute('aria-label')+'；按左右方向键微调初速度 v₀');
++  cv.addEventListener('keydown',function(e){
++    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
++    var el=$('#projV0Input'); if(!el) return;
++    e.preventDefault();
++    var step=parseFloat(el.step)||0.5;
++    var v=Math.max(parseFloat(el.min),Math.min(parseFloat(el.max),st.v0+(e.key==='ArrowRight'?step:-step)));
++    el.value=String(v); el.dispatchEvent(new Event('input',{bubbles:true}));
++  });
+   $('#projReset').addEventListener('click',resetAll);
+   if($('#projMeasureBtn')) $('#projMeasureBtn').addEventListener('click',function(){
+     st.measure=!st.measure; if(!st.measure){ st.measurePos=null; st.measureLocked=false; }
+diff --git a/学业工作台/应用/zones/lab/planar-csv-panel.css b/学业工作台/应用/zones/lab/planar-csv-panel.css
+index 53e0c755..5776fb9d 100644
+--- a/学业工作台/应用/zones/lab/planar-csv-panel.css
++++ b/学业工作台/应用/zones/lab/planar-csv-panel.css
+@@ -16,7 +16,8 @@
+ .cvp-ctl{display:flex;flex-direction:column;font-size:12px;color:#374151}
+ .cvp-ctl input[type=range]{width:100%;margin:2px 0}
+ .cvp-split{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}
+-@media(max-width:760px){.cvp-split{grid-template-columns:1fr}}
++@media(max-width:760px){.cvp-split{grid-template-columns:minmax(0,1fr)}}
++@media(max-width:720px){.cvp-grid{grid-template-columns:minmax(0,1fr)}.cvp-card{min-width:0;max-width:100%;padding:12px}.cvp-ctrls{grid-template-columns:minmax(0,1fr)}.cvp-selects{flex-wrap:wrap}.cvp-csvview{max-width:100%}}
+ .cvp-cvwrap{width:100%;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
+ .cvp-canvas{display:block;width:100%;height:260px;cursor:crosshair}
+ .cvp-hover{font-size:11.5px;color:#0f766e;margin-top:5px;min-height:32px;line-height:1.4}
+diff --git a/学业工作台/应用/zones/lab/planar-csv-panel.js b/学业工作台/应用/zones/lab/planar-csv-panel.js
+index 41d21795..8f42289a 100644
+--- a/学业工作台/应用/zones/lab/planar-csv-panel.js
++++ b/学业工作台/应用/zones/lab/planar-csv-panel.js
+@@ -170,6 +170,20 @@
+       state.ranges.read = Number(hoverX.toFixed(2));
+       buildSliders(); update();
+     });
++    canvas.tabIndex = 0;
++    canvas.setAttribute('aria-label', m.title + ' 图像；按左右方向键微调第一个参数，图上读数与 CSV 同步更新');
++    canvas.addEventListener('keydown', function (e) {
++      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
++      var inp = el.querySelector('.cvp-ctrls input[type=range]'); if (!inp) return;
++      e.preventDefault();
++      var step = parseFloat(inp.step) || 0.05;
++      var v = parseFloat(inp.value) + (e.key === 'ArrowRight' ? step : -step);
++      v = Math.max(parseFloat(inp.min), Math.min(parseFloat(inp.max), v));
++      inp.value = String(Number(v.toFixed(6)));
++      inp.dispatchEvent(new Event('input', { bubbles: true }));
++      var hv = el.querySelector('[data-role="hover"]');
++      if (hv) hv.textContent = '键盘已调 ' + (inp.getAttribute('aria-label') || '参数') + ' = ' + inp.value + '；图上读数、表格与 CSV 已同步更新';
++    });
+ 
+     el.querySelector('.cvp-fmt').addEventListener('change', function (e) { csvFormat = e.target.value; update(); });
+     el.querySelector('[data-act="inject"]').addEventListener('click', function () { injected = true; update(); });

@@ -9,15 +9,22 @@ function mem() { const d = {}; return { getItem(k) { return d[k] == null ? null 
 function sess(obs, code, pass) { return JSON.stringify({ schema: 'lab/saved-session/v2', savedAt: '2026-12-30T10:00:00.000Z', session: { observations: new Array(obs).fill({}), closure: { verdict: { code: code, pass: pass } } } }); }
 const S = mem();
 
-test('注册表覆盖 25 条切片（23 WL + 化学 + 生物）且键唯一', () => {
-  assert.strictEqual(B.SLICES.length, 25); assert.strictEqual(new Set(B.SLICES.map((x) => x.key)).size, 25);
+test('注册表覆盖切片：键唯一 + code 唯一 + subject 投影守恒 + 棘轮≥25（总数随数据增长不再改断言）', () => {
+  assert.strictEqual(new Set(B.SLICES.map((x) => x.key)).size, B.SLICES.length, '切片键唯一');
+  assert.strictEqual(new Set(B.SLICES.map((x) => x.code)).size, B.SLICES.length, '切片 code 唯一');
+  assert(B.SLICES.length >= 25, '切片总数棘轮', '当前 ' + B.SLICES.length + '，下限 25');
   const bySub = {}; B.SLICES.forEach((x) => { bySub[x.subject] = (bySub[x.subject] || 0) + 1; });
-  assert.deepStrictEqual(bySub, { WL: 23, HX: 1, SW: 1 }); return '25 键 / WL 23 HX 1 SW 1';
+  assert(Object.values(bySub).reduce((a, b) => a + b, 0) === B.SLICES.length, 'subject 投影守恒');
+  return B.SLICES.length + ' 键 / ' + Object.keys(bySub).map((k) => k + ' ' + bySub[k]).join(' ');
 });
-test('空存储：total 25 / done 0 / 各工位 0 且 latest 为 null', () => {
-  const sn = B.snapshot(S); assert.strictEqual(sn.total, 25); assert.strictEqual(sn.done, 0); assert.strictEqual(sn.records3D, 0);
-  assert.strictEqual(sn.byStation.mech.total, 13); assert.strictEqual(sn.byStation.elec.total, 7); assert.strictEqual(sn.byStation.optics.total, 2); assert.strictEqual(sn.byStation.thermal.total, 1);
-  assert.strictEqual(sn.byStation.mech.latest, null); return 'mech 13 / elec 7 / optics 2 / thermal 1';
+test('空存储：total=SLICES.length / done 0 / 工位数由数据派生且 latest 为 null', () => {
+  const sn = B.snapshot(S); assert.strictEqual(sn.total, B.SLICES.length); assert.strictEqual(sn.done, 0); assert.strictEqual(sn.records3D, 0);
+  const byStationExpect = {}; B.SLICES.forEach((x) => { byStationExpect[x.station] = (byStationExpect[x.station] || 0) + 1; });
+  for (const st of ['mech', 'elec', 'optics', 'thermal']) assert.strictEqual(sn.byStation[st].total, byStationExpect[st] || 0, '工位 ' + st + ' 数');
+  assert(Object.values(byStationExpect).reduce((a, b) => a + b, 0) === B.SLICES.length, '工位派生守恒');
+  assert(sn.byStation.mech.total >= 13, 'mech 棘轮 ≥13');
+  assert.strictEqual(sn.byStation.mech.latest, null);
+  return '工位派生（mech ' + sn.byStation.mech.total + ' / elec ' + sn.byStation.elec.total + ' / optics ' + sn.byStation.optics.total + ' / thermal ' + sn.byStation.thermal.total + '）';
 });
 test('坏 JSON 不抛错按未做处理', () => {
   S.setItem(B.SLICES[0].key, '{bad json'); const it = B.summarize(S)[0]; assert.strictEqual(it.status, 'empty'); S.removeItem(B.SLICES[0].key); return 'empty';

@@ -223,4 +223,29 @@ test('L3-015 八实验复位与 #co2 定量读数：化学#co2 4 读数 + 公式
   return '#co2 4 读数 + 公式 + 8 列表格 + CSV + 八实验复位按钮齐备';
 });
 
+test('L3-027/026/003 390 单列流式、氧化总反应式对比度、高频 canvas 键盘可达', () => {
+  const limit = read('chem-limit.css');
+  assert(limit.includes('#chem-co2 .grid{grid-template-columns:minmax(0,1fr)}') && limit.includes('#chem-co2 .grid>.card{min-width:0;max-width:100%}'), '缺化学#co2 单列流式');
+  assert(limit.includes('#co2Quant table{table-layout:fixed;font-size:11px}'), '缺 #co2Quant 窄屏表格收敛');
+  const cvp = read('planar-csv-panel.css');
+  assert(cvp.includes('@media(max-width:720px){.cvp-grid{grid-template-columns:minmax(0,1fr)}.cvp-card{min-width:0;max-width:100%'), '缺 cvp 窄屏单列流式');
+  const ox = read('chem-oxid.css');
+  assert(ox.includes('#oxEqTotal{font-size:12.5px;line-height:1.7;color:var(--text);font-weight:600'), '#oxEqTotal 应用 --text 保对比度');
+  assert(ox.includes('.ox-total span{font-family:Consolas,monospace;color:var(--text);font-weight:700'), '.ox-total span 应用 --text');
+  assert(!/#oxEqTotal\{[^}]*color:var\(--acc\)/.test(ox), '#oxEqTotal 不应再用 --acc');
+  const kb = [
+    ['chem-oxid.js', 'oxc.tabIndex = 0'],
+    ['chem-electrochem.js', 'ecc.tabIndex = 0'],
+    ['bio-microscope.js', 'cv.tabIndex=0'],
+    ['phy-projectile.js', 'cv.tabIndex=0'],
+    ['phy-mass.js', 'els.canvas.tabIndex=0'],
+    ['planar-csv-panel.js', 'canvas.tabIndex = 0'],
+    ['phy-basics.js', "['phyCanvas','phyTape','phyGraph']"],
+    ['math-lab.js', 'cvs.tabIndex=0']
+  ];
+  kb.forEach(([f, s]) => assert(read(f).includes(s), f + ' 缺 canvas 键盘可达：' + s));
+  assert(read('chem-oxid.js').includes("e.key === 'ArrowLeft'"), 'chem-oxid 缺方向键');
+  return '化学#co2/#planar 单列流式 · #oxEqTotal/总反应式 --text · 8 实验 canvas tabIndex=0 + 方向键';
+});
+
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

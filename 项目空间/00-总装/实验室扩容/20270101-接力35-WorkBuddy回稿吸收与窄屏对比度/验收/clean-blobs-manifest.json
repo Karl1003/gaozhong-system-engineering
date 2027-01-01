@@ -1,0 +1,82 @@
+[
+  {
+    "rel": "学业工作台/应用/contracts/lab-modules.json",
+    "hash": "2546267fc09e4184d18c157c1a12cf062d02696c",
+    "lines": 2668
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-lab-a11y.cjs",
+    "hash": "a3296e6532732d4a89301c81dca424d17812a1c7",
+    "lines": 251
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-lab-contract.mjs",
+    "hash": "c4c0112a9a2fa281afeb693a5e5193f74bcb2ed4",
+    "lines": 195
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-lab-data-bridge.cjs",
+    "hash": "78c7018bd4a5524f621b51ccbd38823f94dd45b2",
+    "lines": 424
+  },
+  {
+    "rel": "学业工作台/应用/scripts/check-phy-sensor.cjs",
+    "hash": "71da7cfe4bac14c937b77a4412e4f6c43a9dbe22",
+    "lines": 424
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/bio-microscope.js",
+    "hash": "63148bd5bc88c7406a7bd2924c53982550ce23af",
+    "lines": 391
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/chem-electrochem.js",
+    "hash": "c58635cba82b06d672ac6a281f5f2a9a84048f5c",
+    "lines": 376
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/chem-limit.css",
+    "hash": "4f8e46afd3e6f897956017a88d73f8f989d62a29",
+    "lines": 45
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/chem-oxid.css",
+    "hash": "ec4a09d4544c0e5e749d83f33e6fc1556adeea28",
+    "lines": 38
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/chem-oxid.js",
+    "hash": "416deff49e6da627428b328d40c35c32213da186",
+    "lines": 660
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/math-lab.js",
+    "hash": "bfea7a6807934f1804f6af28df219570d98fc69f",
+    "lines": 4013
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/phy-basics.js",
+    "hash": "205a32837d23a56306dae633b4693eccaf1dbca5",
+    "lines": 565
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/phy-mass.js",
+    "hash": "da5aa1a655fcaa550d999e59e6c38deccdb3deb4",
+    "lines": 691
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/phy-projectile.js",
+    "hash": "ece04922db0955e790fa2f93931c51b1c557fd37",
+    "lines": 350
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/planar-csv-panel.css",
+    "hash": "5776fb9d27fe7c7a2bd7ff4cbc534d7dbc563d15",
+    "lines": 39
+  },
+  {
+    "rel": "学业工作台/应用/zones/lab/planar-csv-panel.js",
+    "hash": "8f42289add1e298868269cc0daa45590ea55e79e",
+    "lines": 203
+  }
+]

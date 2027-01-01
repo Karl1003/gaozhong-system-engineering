@@ -1,0 +1,75 @@
+{
+  "stage": "接力 35 · WorkBuddy 回稿吸收（L3-027 / L3-026 / L3-003 修复 + L2 B4 四补丁采纳）",
+  "date": "2027-01-01",
+  "issues": {
+    "L3-027": "390 宽单列流式：chem-limit.css 增 @media(max-width:860px) #chem-co2 .grid 单列 minmax(0,1fr)、.card{min-width:0;max-width:100%}、#co2Quant .metrics 两列 minmax(0,1fr)，@media(max-width:720px) #co2Quant table{table-layout:fixed;font-size:11px} 与单元格换行；planar-csv-panel.css 增 760px .cvp-split 单列、720px .cvp-grid/.cvp-ctrls 单列、.cvp-card{min-width:0;max-width:100%;padding:12px}、.cvp-selects{flex-wrap:wrap}、.cvp-csvview{max-width:100%}。真实 Edge 390×844：#co2 与 #planar scrollWidth=clientWidth=body.scrollWidth=380、offenders=[]。",
+    "L3-026": "chem-oxid.css #oxEqTotal 由 color:var(--acc) 改 color:var(--text);font-weight:600，.ox-total span 改 color:var(--text)；实测 #oxEqTotal/.ox-total span：soviet-day 11.89/12.00，coldlight-day 11.95/11.95（修前 4.33/4.37 与 4.53）。",
+    "L3-003": "高频 canvas 键盘可达（8 实验 12 张画布）：chem-oxid.js #oxCanvas（右：点燃→趁热插入→移回空气，左：复位）、chem-electrochem.js #ecCanvas（左右切装置）、bio-microscope.js #microCanvas（右：对光→放装片→细准焦上调，左：回调）、phy-projectile.js #projCanvas（左右步进 #projV0Input 并 input）、phy-mass.js #msCanvas（左右按 RANGE.BStep 调 B）、planar-csv-panel.js .cvp-canvas（左右调首个 range 并更新 [data-role=hover]）、phy-basics.js #phyCanvas/#phyTape/#phyGraph（调 #angle）、math-lab.js #mathFuncCanvas（调 #funcA）；全部 tabIndex=0 + aria-label 追加按键说明。",
+    "L2-P-H4": "check-lab-data-bridge.cjs 改由 SLICES 派生切片/工位断言 + 键/code 唯一 + 棘轮≥25，不再写死实验编号清单。",
+    "L2-P-H12": "check-phy-sensor.cjs 流程键改按契约 support 投影 + 棘轮≥21；单位总数断言收敛由 check-lab-units 守。",
+    "L2-P-K1a": "check-lab-contract.mjs actualRuntime 增扫 ohm-law/ 运行时文件。",
+    "L2-P-K1b-K4": "契约 planar-models/csv-compare/planar-csv-panel/lab-planar-host 由 page:\"\" 改 pages:[\"化学演示.html\",\"生物演示.html\"]（pages 口径按方案 A 裁定）；新增 ohm-law-dc-engine/ohm-law-experiment/ohm-law-persistence/ohm-law-host-bridge/ohm-law-circuit-view 5 条 support。"
+  },
+  "files": {
+    "zones/lab/chem-limit.css": { "lines": 45, "note": "L3-027 窄屏 #chem-co2 单列与 #co2Quant 表格固定布局" },
+    "zones/lab/planar-csv-panel.css": { "lines": 39, "note": "L3-027 窄屏 .cvp-grid/.cvp-ctrls 单列与卡宽自适应" },
+    "zones/lab/chem-oxid.css": { "lines": 38, "note": "L3-026 #oxEqTotal/.ox-total span 改 var(--text)" },
+    "zones/lab/chem-oxid.js": { "lines": 660, "note": "L3-003 #oxCanvas tabIndex=0 + ArrowRight/ArrowLeft 流程步进 + aria-label" },
+    "zones/lab/chem-electrochem.js": { "lines": 376, "note": "L3-003 #ecCanvas tabIndex=0 + 左右切装置 + aria-label" },
+    "zones/lab/bio-microscope.js": { "lines": 391, "note": "L3-003 #microCanvas tabIndex=0 + 右对光/放装片/细准焦上调、左回调 + aria-label" },
+    "zones/lab/phy-projectile.js": { "lines": 350, "note": "L3-003 #projCanvas tabIndex=0 + 左右调 v₀ + aria-label" },
+    "zones/lab/phy-mass.js": { "lines": 691, "note": "L3-003 #msCanvas tabIndex=0 + 左右调 B + aria-label" },
+    "zones/lab/planar-csv-panel.js": { "lines": 203, "note": "L3-003 .cvp-canvas tabIndex=0 + 左右调首参数并同步 hover 文案 + aria-label" },
+    "zones/lab/phy-basics.js": { "cleanBlob": true, "lines": 565, "note": "L3-003 #phyCanvas/#phyTape/#phyGraph tabIndex=0 + 左右调 #angle + aria-label（clean blob）" },
+    "zones/lab/math-lab.js": { "cleanBlob": true, "lines": 4013, "note": "L3-003 #mathFuncCanvas tabIndex=0 + 左右调 #funcA + aria-label（clean blob）" },
+    "scripts/check-lab-a11y.cjs": { "cases": 15, "note": "新增 L3-027/L3-026/L3-003 静态断言（14→15 项）" },
+    "scripts/check-lab-data-bridge.cjs": { "lines": 424, "note": "P-H4 派生式切片/工位断言 + 键/code 唯一 + 棘轮≥25" },
+    "scripts/check-phy-sensor.cjs": { "lines": 424, "note": "P-H12 流程键契约投影 + 棘轮≥21 + units 计数收敛" },
+    "scripts/check-lab-contract.mjs": { "lines": 195, "note": "P-K1a actualRuntime 增扫 ohm-law/" },
+    "contracts/lab-modules.json": { "cleanBlob": true, "note": "P-K1b-K4 planar 4 条改 pages 两页 + ohm-law 5 条 support（工作树 2668 行，clean blob 2668 行）" }
+  },
+  "checks": {
+    "check-lab-contract": { "pass": true, "modules": 106, "support": 87, "pages": 19, "runtime": 225, "legacy": 5 },
+    "check-lab-a11y": { "pass": true, "cases": 15 },
+    "check-lab-data-bridge": { "pass": true, "cases": 33 },
+    "check-js-all-staged-tree": { "total": 44, "failed": 0 },
+    "stagedTree": "D:/Temp/r35/staged（HEAD + clean-vs-head.patch + manifest 16 个 clean blob）"
+  },
+  "smoke": {
+    "script": "smoke-r35.mjs",
+    "worktree": { "result": "result/r35-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "stagedTree": { "result": "staged-check/result/r35-smoke.json", "pass": true, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "screenshots": ["r35-oxid-soviet-1440.png", "r35-oxid-coldlight-1440.png", "r35-co2-390.png", "r35-planar-390.png"],
+    "note": "390 两张只拍到页头（未滚到内容区），DOM 宽度与越界断言已由 smoke 直接量测"
+  },
+  "keyValues": {
+    "contrast": {
+      "soviet": { "eq": 11.89, "span": 12.0 },
+      "coldlight": { "eq": 11.95, "span": 11.95 }
+    },
+    "canvasKeys": {
+      "incline": { "canvases": "phyCanvas/phyTape/phyGraph tabIndex=0", "angle": "25°→26°", "focused": true },
+      "projectile": { "v0": "4.0→4.5 m·s⁻¹", "focused": true },
+      "mass": { "panelChanged": true, "focused": true },
+      "oxid": { "state": "待加热|25 °C→空气中灼烧|129 °C", "focused": true },
+      "electrochem": { "panelChanged": true, "focused": true },
+      "planar": { "canvases": "2 张 tabIndex=0", "hover": "键盘已调 初始正反应速率 v₀正 = 1.25；图上读数、表格与 CSV 已同步更新", "focused": true },
+      "bio": { "state": "待对光→已对光", "focused": true },
+      "math": { "a": "1.0→1.1", "focused": true }
+    },
+    "narrow": {
+      "co2": { "clientWidth": 380, "scrollWidth": 380, "bodyScrollWidth": 380, "offenders": [] },
+      "planar": { "clientWidth": 380, "scrollWidth": 380, "bodyScrollWidth": 380, "gridCols": "344px", "cardW": 344, "ctrCols": "318px", "offenders": [] }
+    }
+  },
+  "cleanBlobs": {
+    "manifest": "clean-blobs-manifest.json",
+    "contracts/lab-modules.json": "2546267fc09e4184d18c157c1a12cf062d02696c",
+    "zones/lab/phy-basics.js": "205a32837d23a56306dae633b4693eccaf1dbca5",
+    "zones/lab/math-lab.js": "bfea7a6807934f1804f6af28df219570d98fc69f",
+    "note": "工作树 contracts/lab-modules.json、math-lab.js、phy-basics.js 含并行线未提交改动，提交时以 clean blob cacheinfo 入 index；其余 13 个应用文件为干净改动常规 add"
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

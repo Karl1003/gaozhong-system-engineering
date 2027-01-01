@@ -617,6 +617,20 @@
     if ($('oxMass')) $('oxMass').addEventListener('input', onMass);
     if ($('oxSave')) $('oxSave').addEventListener('click', saveRecord);
     if ($('oxCsv')) $('oxCsv').addEventListener('click', exportCsv);
+    if ($('oxCanvas')) {
+      var oxc = $('oxCanvas');
+      oxc.tabIndex = 0;
+      oxc.setAttribute('aria-label', '乙醇催化氧化动态示意：酒精灯、螺旋铜丝与乙醇试管；按右方向键推进一步（点燃→趁热插入→移回空气），左方向键复位');
+      oxc.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') { onReset(); return; }
+        var m = st.m;
+        if (m.pos === 'tube') onDip();
+        else if (!m.lampOn) onLamp();
+        else onDip();
+      });
+    }
     root.addEventListener('resize', function () { if (st.visible) draw(); });
     root.ChemOxid.onShow = function () { st.visible = true; st.uiT = 0; renderInfo(); draw(); ensureLoop(); };
     root.ChemOxid.onHide = function () { st.visible = false; st.auto = false; stopLoop(); };

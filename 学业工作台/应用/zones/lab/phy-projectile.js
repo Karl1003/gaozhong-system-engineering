@@ -290,6 +290,16 @@
   $('#projV0Input').addEventListener('input',function(){st.v0=parseFloat(this.value);reset()});
   $('#projHInput').addEventListener('input',function(){st.h=parseFloat(this.value);reset()});
   $('#projLaunch').addEventListener('click',launch);
+  cv.tabIndex=0;
+  cv.setAttribute('aria-label',cv.getAttribute('aria-label')+'；按左右方向键微调初速度 v₀');
+  cv.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+    var el=$('#projV0Input'); if(!el) return;
+    e.preventDefault();
+    var step=parseFloat(el.step)||0.5;
+    var v=Math.max(parseFloat(el.min),Math.min(parseFloat(el.max),st.v0+(e.key==='ArrowRight'?step:-step)));
+    el.value=String(v); el.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   $('#projReset').addEventListener('click',resetAll);
   if($('#projMeasureBtn')) $('#projMeasureBtn').addEventListener('click',function(){
     st.measure=!st.measure; if(!st.measure){ st.measurePos=null; st.measureLocked=false; }

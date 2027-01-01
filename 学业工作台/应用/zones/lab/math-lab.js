@@ -3462,6 +3462,19 @@ function bindModuleEvents(){
   bindRange('funcA',function(v){ setParams('func',{a:v}); setMsg(''); });
   bindRange('funcH',function(v){ setParams('func',{h:v}); setMsg(''); });
   bindRange('funcK',function(v){ setParams('func',{k:v}); setMsg(''); });
+  (function(){
+    var cvs=$('mathFuncCanvas'); if(!cvs) return;
+    cvs.tabIndex=0;
+    cvs.setAttribute('aria-label',(cvs.getAttribute('aria-label')||'二次函数图像')+'；按左右方向键微调二次项系数 a');
+    cvs.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+      var inp=$('funcA'); if(!inp) return;
+      e.preventDefault();
+      var step=parseFloat(inp.step)||0.1;
+      var v=Math.max(parseFloat(inp.min),Math.min(parseFloat(inp.max),parseFloat(inp.value)+(e.key==='ArrowRight'?step:-step)));
+      inp.value=String(v); inp.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+  })();
   bindRange('trigTheta',function(v){ setParams('trig',{theta:v}); setMsg(''); });
   bindRange('vecAx',function(v){ setParams('vector',{ax:v}); setMsg(''); });
   bindRange('vecAy',function(v){ setParams('vector',{ay:v}); setMsg(''); });

@@ -376,6 +376,16 @@
   });
   if($('#calcMode')) $('#calcMode').addEventListener('change',calcCells);
   if($('#calcN')) $('#calcN').addEventListener('input',calcCells);
+  cv.tabIndex=0;
+  cv.setAttribute('aria-label',(cv.getAttribute('aria-label')||'显微镜圆形视野')+'；按右方向键依次对光、放装片、上调细准焦螺旋，左方向键回调');
+  cv.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+    e.preventDefault();
+    if(e.key==='ArrowLeft'){ addFocus(-0.03,'fine'); return; }
+    if(!st.lit){ $('#microOn').click(); return; }
+    if(!st.slid){ $('#microSlide').click(); return; }
+    addFocus(0.03,'fine');
+  });
   window.addEventListener('resize',function(){ draw(); });
   window.BioMicroscope={draw:draw,reset:reset,demo:demo,onShow:function(){ sync(); }};
   renderRows(); sync(); calcCells();

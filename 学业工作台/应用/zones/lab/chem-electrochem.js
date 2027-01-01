@@ -343,6 +343,17 @@
     $('ecReset').addEventListener('click', reset);
     $('ecSave').addEventListener('click', saveRecord);
     $('ecCsv').addEventListener('click', exportCsv);
+    var ecc = $('ecCanvas');
+    if (ecc) {
+      ecc.tabIndex = 0;
+      ecc.setAttribute('aria-label', ecc.getAttribute('aria-label') + '；按左右方向键切换装置');
+      ecc.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var n = CELLS.length, ni = (st.idx + (e.key === 'ArrowRight' ? 1 : n - 1) + n) % n;
+        selectCell(CELLS[ni].key);
+      });
+    }
     root.addEventListener('resize', function () { draw(); });
     renderChips(); renderInfo();
     root.ChemElectrochem.onShow = function () { renderInfo(); draw(); };

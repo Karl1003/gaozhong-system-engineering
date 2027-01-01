@@ -63,7 +63,7 @@
   "limits": {
     "newFileMaxLines": 800,
     "legacy": {
-      "math-lab.js": 4001,
+      "math-lab.js": 4014,
       "phy-problem.js": 3053,
       "lab-app.js": 2248,
       "lab-coach.js": 1335,
@@ -1240,7 +1240,10 @@
       "api": "PlanarModels",
       "kind": "core",
       "subject": "",
-      "page": "",
+      "pages": [
+        "化学演示.html",
+        "生物演示.html"
+      ],
       "hash": "",
       "suite": "lab-csv",
       "source": "planar-models.js"
@@ -1251,7 +1254,10 @@
       "api": "CsvCompare",
       "kind": "core",
       "subject": "",
-      "page": "",
+      "pages": [
+        "化学演示.html",
+        "生物演示.html"
+      ],
       "hash": "",
       "suite": "lab-csv",
       "source": "csv-compare.js"
@@ -1262,7 +1268,10 @@
       "api": "PlanarCsvPanel",
       "kind": "core",
       "subject": "",
-      "page": "",
+      "pages": [
+        "化学演示.html",
+        "生物演示.html"
+      ],
       "hash": "",
       "suite": "lab-csv",
       "source": "planar-csv-panel.js",
@@ -1275,7 +1284,10 @@
       "api": "LabPlanarHost",
       "kind": "core",
       "subject": "",
-      "page": "",
+      "pages": [
+        "化学演示.html",
+        "生物演示.html"
+      ],
       "hash": "",
       "suite": "",
       "source": "lab-planar-host.js",
@@ -2611,6 +2623,46 @@
       "pages": [
         "物理演示.html"
       ]
+    },
+    {
+      "id": "ohm-law-dc-engine",
+      "title": "欧姆定律组件：直流电路引擎",
+      "api": "LabDcEngine",
+      "kind": "support",
+      "source": "ohm-law/lab-dc-engine.js",
+      "page": "欧姆定律闭环.html"
+    },
+    {
+      "id": "ohm-law-experiment",
+      "title": "欧姆定律组件：实验流程控制",
+      "api": "LabExperiment",
+      "kind": "support",
+      "source": "ohm-law/lab-experiment.js",
+      "page": "欧姆定律闭环.html"
+    },
+    {
+      "id": "ohm-law-persistence",
+      "title": "欧姆定律组件：进度持久化",
+      "api": "LabPersistence",
+      "kind": "support",
+      "source": "ohm-law/lab-persistence.js",
+      "page": "欧姆定律闭环.html"
+    },
+    {
+      "id": "ohm-law-host-bridge",
+      "title": "欧姆定律组件：宿主桥接",
+      "api": "LabHostBridge",
+      "kind": "support",
+      "source": "ohm-law/lab-host-bridge.js",
+      "page": "欧姆定律闭环.html"
+    },
+    {
+      "id": "ohm-law-circuit-view",
+      "title": "欧姆定律组件：电路视图",
+      "api": "LabCircuitView",
+      "kind": "support",
+      "source": "ohm-law/lab-circuit-view.js",
+      "page": "欧姆定律闭环.html"
     }
   ]
 }

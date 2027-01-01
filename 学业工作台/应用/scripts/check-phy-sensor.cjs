@@ -345,7 +345,7 @@ test('物理页接线：页签/面板/控件/指标/速查/深链/脚本顺序/C
   return 'tab + canvas + 曲线双视角 + 3 模式 + 9 滑杆(含目标) + 8 指标 + 整定卡 2 方案 + 5 步流程 + 5 行速查 + 深链 + 课本书签 + CSS 作用域';
 });
 
-test('流程拆分与课代表：物理 21 流程、传感器 5 步、四页加载顺序、LABS 登记', () => {
+test('流程拆分与课代表：物理流程键（契约投影逐键存在 + 棘轮≥21）、传感器 5 步、四页加载顺序、LABS 登记', () => {
   const mainFile = fs.readFileSync(path.join(LAB, 'lab-procedures.js'), 'utf8');
   const phyFile = fs.readFileSync(path.join(LAB, 'lab-procedures-phy.js'), 'utf8');
   const ctx = { window: {} };
@@ -353,7 +353,11 @@ test('流程拆分与课代表：物理 21 流程、传感器 5 步、四页加�
   vm.runInNewContext(phyFile, ctx);
   const P = ctx.window.LabProcedures;
   const phyKeys = Object.keys(P).filter((k) => k.indexOf('phy:') === 0);
-  assert.strictEqual(phyKeys.length, 21);
+  const contractProj = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'contracts', 'lab-modules.json'), 'utf8').replace(/^\uFEFF/, ''))
+    .support.filter((x) => /^phy-[a-z]+\.js$/.test(x.source || '') && x.source !== 'phy-basics.js' && Array.isArray(x.pages) && x.pages.includes('物理演示.html'))
+    .map((x) => 'phy:' + x.source.slice(4, -3));
+  for (const k of contractProj) assert(phyKeys.includes(k), '物理流程键缺失（契约 support 投影）', k);
+  assert(phyKeys.length >= 21, '物理流程键数棘轮', '当前 ' + phyKeys.length + '，下限 21；新增模块漏接流程键由上方投影断言拦截');
   const s = P['phy:sensor'];
   assert(s && s.steps.length === 5 && s.source.includes('传感器'));
   assert(s.steps.every((x) => x.t && x.do && x.why && x.trap));
@@ -391,8 +395,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(bridge.includes("'phy-sensor': '传感器'") && bridge.includes("'phy-sensor': '#facc15'") && bridge.includes('物理演示.html#sensor'));
   assert(bridge.includes("var VERSION = '1.21.0'"));
   assert.strictEqual(units.version, '1.16.0');
-  assert.strictEqual(units.unitsOf('phy').length, 47);
-  assert.strictEqual(units.recipesOf('phy').length, 19);
+  assert(units.recipeById('phy-sensor'), 'sensor 配方存在（units 总数断言单点收敛于 check-lab-units.cjs；单位存在性由下方 u1-u5 断言覆盖）');
   const u1 = units.unitById('phy-ldr'), u2 = units.unitById('phy-ntc'), u3 = units.unitById('phy-hall'), u4 = units.unitById('phy-relay'), u5 = units.unitById('phy-magnet-wheel');
   assert(u1 && u2 && u3 && u4 && u5);
   assert(u1.name === '光敏电阻' && u2.name === 'NTC 热敏电阻' && u3.name === '霍尔元件' && u4.name === '电磁继电器' && u5.name === '磁极转轮');

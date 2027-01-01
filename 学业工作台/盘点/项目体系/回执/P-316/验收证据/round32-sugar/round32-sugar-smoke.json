@@ -1,0 +1,313 @@
+{
+  "time": "2027-01-01T01:33:40.814Z",
+  "checks": {
+    "页面启动：61 个台面物件模型 + 37 个配方加载，银镜/砖红沉淀/碘蓝斑点/三管水浴槽位模型可用": {
+      "pass": true,
+      "detail": "{\"models\":61,\"recipes\":37,\"silver\":19,\"brick\":11,\"dish\":7,\"w3red\":6,\"w3blue\":1,\"w2silver\":33}"
+    },
+    "目录唯一底账：chem-sugar 对接到 HX-LAB-20 完整实现": {
+      "pass": true,
+      "detail": "{\"card\":{\"id\":\"HX-LAB-20\",\"subject\":\"HX\",\"book\":\"选择性必修3 有机化学基础\",\"ch\":\"第四章 生物大分子 · 实验活动3\",\"title\":\"糖类的性质\",\"type\":\"实验活动\",\"relation\":\"exact\",\"note\":\"目录卡四步全部由 chem-sugar 覆盖：表面皿淀粉遇碘变蓝；①⑤稀硫酸 80℃ 水浴水解；①冷却后碘水不变蓝、NaOH 中和后加新制 Cu(OH)₂ 共热生成砖红色沉淀；②葡萄糖银镜反应与③葡萄糖+Cu(OH)₂ 砖红色沉淀；④蔗糖+Cu(OH)₂ 无砖红色对照、⑤蔗糖水解液中和后银镜反应。目录卡现象栏“蔗糖水解后也能发生银镜反应”由⑤号覆盖\"},\"relation\":\"exact\"}"
+    },
+    "打开糖类的性质实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-sugar"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-20 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-20 · 糖类的性质 · 完整实现\n目录卡四步全部由 chem-sugar 覆盖：表面皿淀粉遇碘变蓝；①⑤稀硫酸 80℃ 水浴水解；①冷却后碘水不变蓝、NaOH 中和后加新制 Cu(OH)₂ 共热生成砖红色沉淀；②葡萄糖银镜反应与③葡萄糖+Cu(OH)₂ 砖红色沉淀；④蔗糖+Cu(OH)₂ 无砖红色对照、⑤蔗糖水解液中和后银镜反应。目录卡现象栏“蔗糖水解后也能发生银镜反应”由⑤号覆盖"
+    },
+    "初始台面：五孔架五管 + 表面皿 + 80℃ 水浴锅 + 碘水/银氨滴瓶 + 稀硫酸/NaOH/Cu(OH)₂ 试剂瓶": {
+      "pass": true,
+      "detail": "[\"rack\",\"t1\",\"t2\",\"t3\",\"t4\",\"t5\",\"dish\",\"bath\",\"b_iodine\",\"b_agnh3\",\"b_h2so4\",\"b_naoh\",\"b_cuoh2\"]"
+    },
+    "初态：①②③④⑤号分别装淀粉/葡萄糖/葡萄糖/蔗糖/蔗糖溶液，水浴 80℃ 空锅，全部步骤未完成": {
+      "pass": true,
+      "detail": "{\"bath\":{\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":null,\"dripAt\":null,\"running\":true,\"temp\":80,\"tubeCount\":0,\"noTubes\":true,\"tubeSlots\":[]},\"t1\":[214,232,238],\"t2\":[222,236,240],\"t4\":[226,236,240],\"steps\":[false,false,false,false,false,false,false,false,false,false,false,false]}"
+    },
+    "拦截：未水解先向①号滴碘水给出警告，①号状态不变": {
+      "pass": true,
+      "detail": "{\"msg\":\"①号还在水浴中或未冷却：先从水浴取出①号冷却，再滴碘水检验淀粉是否水解完全。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：⑤号未完成水解/未中和就滴银氨溶液给出警告，不产生银镜": {
+      "pass": true,
+      "detail": "{\"msg\":\"⑤号蔗糖还没有完成水解并冷却；先加稀硫酸水浴水解、取出冷却。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "表面皿：淀粉溶液滴碘水变深蓝色，碘蓝斑点出现，步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"表面皿中淀粉溶液遇碘水变深蓝色：淀粉与碘形成蓝色包合物，这是淀粉的特征检验。\",\"dish\":{\"liquidColor\":[22,40,114],\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":true,\"iodineAt\":1798767230.473,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":null,\"dripAt\":null,\"tubeSlots\":[]},\"phen\":[\"dish:淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物\"]}"
+    },
+    "①⑤号各加稀硫酸：两管溶液变为酸性待水解状态，步骤 2 完成": {
+      "pass": true,
+      "detail": "{\"t1\":[242,236,214],\"t5\":[242,236,214],\"steps\":[true,true,false,false,false,false,false,false,false,false,false,false]}"
+    },
+    "①⑤号拖入 80℃ 水浴：两管隐藏、水浴槽位 2 支显示各自颜色": {
+      "pass": true,
+      "detail": "{\"hidden\":{\"t1\":true,\"t2\":false,\"t3\":false,\"t4\":false,\"t5\":true,\"dish\":false,\"bath\":false,\"b_iodine\":false,\"b_agnh3\":false,\"b_h2so4\":false,\"b_naoh\":false,\"b_cuoh2\":false},\"bath\":{\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":null,\"dripAt\":null,\"running\":true,\"temp\":80,\"tubeCount\":2,\"noTubes\":false,\"tubeSlots\":[{\"uid\":\"t1\",\"color\":[242,236,214]},{\"uid\":\"t5\",\"color\":[242,236,214]}]}}"
+    },
+    "80℃ 水浴加热 5 min：①⑤号水解完成，槽位颜色变为水解液色，步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"80℃ 水浴加热 5 min：①号淀粉在稀硫酸催化下水解为葡萄糖；⑤号蔗糖水解为葡萄糖和果糖。\",\"slots\":[{\"uid\":\"t1\",\"color\":[242,235,206]},{\"uid\":\"t5\",\"color\":[242,235,206]}],\"steps\":[true,true,true,false,false,false,false,false,false,false,false,false],\"phen\":[\"dish:淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物\",\"bath:80℃ 水浴 5 min · ①⑤酸催化水解\"]}"
+    },
+    "取出①⑤号冷却：两管回到试管架、可见，cooled 状态生效，步骤 4 待做": {
+      "pass": true,
+      "detail": "{\"hidden\":{\"t1\":false,\"t2\":false,\"t3\":false,\"t4\":false,\"t5\":false,\"dish\":false,\"bath\":false,\"b_iodine\":false,\"b_agnh3\":false,\"b_h2so4\":false,\"b_naoh\":false,\"b_cuoh2\":false},\"bath\":{\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":null,\"dripAt\":null,\"running\":true,\"temp\":80,\"tubeCount\":0,\"noTubes\":true,\"tubeSlots\":[]},\"t1\":[242,235,206]}"
+    },
+    "①号冷却后滴碘水：不显蓝色（浅黄碘色），t1Iodine 触发，证明淀粉完全水解，步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"t1\":{\"level\":0.38,\"liquidColor\":[240,232,198],\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":true,\"swirlAt\":1798767243.005,\"dripAt\":null,\"tubeSlots\":[]},\"steps\":[true,true,true,true,false,false,false,false,false,false,false,false],\"phen\":[\"dish:淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物\",\"t1:水解液滴碘水不变蓝 · 淀粉已完全水解\"]}"
+    },
+    "①号加 NaOH 中和至碱性：液体转为近无色，t1Neutral 生效": {
+      "pass": true,
+      "detail": "[232,240,238]"
+    },
+    "①号加新制 Cu(OH)₂：形成蓝色悬浊液（turbid + CU_BLUE），步骤 5 完成": {
+      "pass": true,
+      "detail": "{\"t1\":{\"level\":0.46,\"liquidColor\":[92,164,222],\"turbid\":true,\"turbidAt\":1798767247.821,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":true,\"swirlAt\":1798767247.821,\"dripAt\":null,\"tubeSlots\":[]},\"steps\":[true,true,true,true,true,false,false,false,false,false,false,false]}"
+    },
+    "③葡萄糖、④蔗糖各加新制 Cu(OH)₂：两管均为蓝色悬浊液，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"t3\":{\"level\":0.4,\"liquidColor\":[92,164,222],\"turbid\":true,\"turbidAt\":1798767250.091,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":1798767250.091,\"dripAt\":null,\"tubeSlots\":[]},\"t4\":{\"level\":0.4,\"liquidColor\":[92,164,222],\"turbid\":true,\"turbidAt\":1798767251.909,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":1798767251.909,\"dripAt\":null,\"tubeSlots\":[]},\"steps\":[true,true,true,true,true,true,false,false,false,false,false,false]}"
+    },
+    "①③④号三支同时放入 80℃ 水浴：水浴槽位 3 支分别显示各自状态": {
+      "pass": true,
+      "detail": "{\"hidden\":{\"t1\":true,\"t2\":false,\"t3\":true,\"t4\":true,\"t5\":false,\"dish\":false,\"bath\":false,\"b_iodine\":false,\"b_agnh3\":false,\"b_h2so4\":false,\"b_naoh\":false,\"b_cuoh2\":false},\"slots\":[{\"uid\":\"t1\",\"color\":[92,164,222],\"turbid\":true,\"turbidColor\":[92,164,222]},{\"uid\":\"t3\",\"color\":[92,164,222],\"turbid\":true,\"turbidColor\":[92,164,222]},{\"uid\":\"t4\",\"color\":[92,164,222],\"turbid\":true,\"turbidColor\":[92,164,222]}]}"
+    },
+    "80℃ 水浴加热：①③槽位出现砖红色 Cu₂O 沉淀，④号槽位仍为蓝色悬浊液（无沉淀），步骤 7 完成": {
+      "pass": true,
+      "detail": "{\"slots\":[{\"uid\":\"t1\",\"color\":[92,164,222],\"turbid\":true,\"turbidColor\":[92,164,222],\"precip\":[190,74,42],\"precipAt\":1798767256.784,\"precipDur\":2.3},{\"uid\":\"t3\",\"color\":[92,164,222],\"turbid\":true,\"turbidColor\":[92,164,222],\"precip\":[190,74,42],\"precipAt\":1798767256.784,\"precipDur\":2.3},{\"uid\":\"t4\",\"color\":[92,164,222],\"turbid\":true,\"turbidColor\":[92,164,222]}],\"steps\":[true,true,true,true,true,true,true,false,false,false,false,false],\"phen\":[\"dish:淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物\",\"t1:水解液滴碘水不变蓝 · 淀粉已完全水解\",\"bath:80℃ 水浴：①③管底出现砖红色 Cu₂O↓；④号仍为蓝色\"]}"
+    },
+    "取出①③④号：①③管底砖红色沉淀、④号蓝色无沉淀（蔗糖非还原糖），步骤 8 完成": {
+      "pass": true,
+      "detail": "{\"hidden\":{\"t1\":false,\"t3\":false,\"t4\":false},\"t1\":{\"level\":0.46,\"liquidColor\":[232,240,242],\"turbid\":false,\"turbidAt\":null,\"precip\":[190,74,42],\"precipKind\":\"brick\",\"precipAt\":1798767256.784,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":true,\"swirlAt\":1798767256.784,\"dripAt\":null,\"tubeSlots\":[]},\"t3\":{\"level\":0.4,\"liquidColor\":[232,240,242],\"turbid\":false,\"turbidAt\":null,\"precip\":[190,74,42],\"precipKind\":\"brick\",\"precipAt\":1798767256.784,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":1798767256.784,\"dripAt\":null,\"tubeSlots\":[]},\"t4\":{\"level\":0.4,\"liquidColor\":[92,164,222],\"turbid\":true,\"turbidAt\":1798767251.909,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":1798767251.909,\"dripAt\":null,\"tubeSlots\":[]},\"steps\":[true,true,true,true,true,true,true,true,false,false,false,false],\"phen\":[\"dish:淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物\",\"t1:水解液中和后与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓\",\"t3:葡萄糖溶液与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓\",\"t4:仍为蓝色悬浊液，无砖红色沉淀 · 蔗糖是非还原糖\"]}"
+    },
+    "拦截：⑤号水解液未加 NaOH 中和就滴银氨溶液给出警告，不生成银镜": {
+      "pass": true,
+      "detail": "{\"msg\":\"⑤号蔗糖水解液含稀硫酸，必须先加 NaOH 中和至碱性，再加银氨溶液；否则银氨溶液被酸破坏，不能析出银镜。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "银镜准备：②号葡萄糖加银氨溶液；⑤号先 NaOH 中和再加银氨溶液，三管待水浴、暂未析银，步骤 9 完成": {
+      "pass": true,
+      "detail": "{\"t2\":{\"level\":0.38,\"liquidColor\":[232,238,242],\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":false,\"swirlAt\":1798767264.566,\"dripAt\":null,\"tubeSlots\":[]},\"t5\":{\"level\":0.4,\"liquidColor\":[232,238,242],\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":false,\"silverAt\":null,\"hydrolyzed\":true,\"swirlAt\":1798767267.984,\"dripAt\":null,\"tubeSlots\":[]},\"steps\":[true,true,true,true,true,true,true,true,true,false,false,false]}"
+    },
+    "水浴锅调温：80℃ → 65℃（清空水浴后），屏幕设定 65℃": {
+      "pass": true,
+      "detail": "{\"temp\":65,\"msg\":\"水浴温度调至 65℃：用于②号葡萄糖、⑤号蔗糖水解液的银镜反应（60~70℃ 水浴）。\"}"
+    },
+    "②⑤号放入 65℃ 水浴：水浴槽位 2 支，步骤 10 完成": {
+      "pass": true,
+      "detail": "{\"hidden\":{\"t2\":true,\"t5\":true},\"slots\":[{\"uid\":\"t2\",\"color\":[232,238,242]},{\"uid\":\"t5\",\"color\":[232,238,242]}],\"steps\":[true,true,true,true,true,true,true,true,true,true,false,false]}"
+    },
+    "65℃ 水浴银镜反应：②⑤槽位出现银镜（silver=true / silverAt 触发），步骤 11 待取出": {
+      "pass": true,
+      "detail": "{\"slots\":[{\"uid\":\"t2\",\"color\":[232,238,242],\"silver\":true,\"silverAt\":1798767272.847,\"silverDur\":2.8},{\"uid\":\"t5\",\"color\":[232,238,242],\"silver\":true,\"silverAt\":1798767272.847,\"silverDur\":2.8}],\"steps\":[true,true,true,true,true,true,true,true,true,true,false,false],\"phen\":[\"dish:淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物\",\"t1:水解液中和后与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓\",\"t3:葡萄糖溶液与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓\",\"t4:仍为蓝色悬浊液，无砖红色沉淀 · 蔗糖是非还原糖\",\"bath:65℃ 水浴：②⑤管壁附着光亮银镜\"]}"
+    },
+    "取出②⑤号：两管内壁银镜可见，葡萄糖和水解后的蔗糖均为还原糖，步骤 11 完成": {
+      "pass": true,
+      "detail": "{\"hidden\":{\"t2\":false,\"t5\":false},\"t2\":{\"level\":0.38,\"liquidColor\":[232,238,242],\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":true,\"silverAt\":1798767272.847,\"hydrolyzed\":false,\"swirlAt\":1798767272.847,\"dripAt\":null,\"tubeSlots\":[]},\"t5\":{\"level\":0.4,\"liquidColor\":[232,238,242],\"turbid\":false,\"turbidAt\":null,\"precip\":null,\"precipKind\":null,\"precipAt\":null,\"iodine\":false,\"iodineAt\":null,\"silver\":true,\"silverAt\":1798767272.847,\"hydrolyzed\":true,\"swirlAt\":1798767272.847,\"dripAt\":null,\"tubeSlots\":[]},\"steps\":[true,true,true,true,true,true,true,true,true,true,true,false],\"phen\":[\"dish:淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物\",\"t1:水解液中和后与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓\",\"t3:葡萄糖溶液与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓\",\"t4:仍为蓝色悬浊液，无砖红色沉淀 · 蔗糖是非还原糖\",\"t2:管壁析出光亮银镜 · 葡萄糖是还原糖\",\"t5:水解液中和后水浴 → 管壁光亮银镜 · 蔗糖水解生成还原糖\",\"rack:糖类性质检验完成：淀粉水解得葡萄糖；蔗糖是非还原糖，水解后为还原糖\"]}"
+    },
+    "终态结论：涵盖碘变蓝、完全水解、NaOH 中和、砖红色 Cu₂O、银镜、非还原糖与蔗糖水解生成葡萄糖和果糖": {
+      "pass": true,
+      "detail": "\"淀粉遇碘变深蓝色；①⑤加稀硫酸 80℃ 水浴水解，①冷却后滴碘水不变蓝（完全水解）；①加 NaOH 中和后与新制 Cu(OH)₂ 共热生成砖红色 Cu₂O 沉淀；③葡萄糖与新制 Cu(OH)₂ 共热也生成砖红色沉淀；④蔗糖与 Cu(OH)₂ 共热无砖红色沉淀（蔗糖是非还原糖）；②葡萄糖加银氨溶液、⑤蔗糖水解液中和后加银氨溶液，65℃ 水浴均析出光亮银镜，说明蔗糖水解生成了葡萄糖和果糖（还原糖）。\""
+    },
+    "整理台面：五支试管、表面皿与试剂瓶全部回到初始位置": {
+      "pass": true,
+      "detail": "{\"msg\":\"试管已放回五孔试管架，表面皿与试剂瓶归位。\",\"init\":{\"rack\":{\"x\":-0.38,\"z\":-0.08},\"t1\":{\"x\":-0.56,\"z\":-0.08},\"t2\":{\"x\":-0.47,\"z\":-0.08},\"t3\":{\"x\":-0.38,\"z\":-0.08},\"t4\":{\"x\":-0.29,\"z\":-0.08},\"t5\":{\"x\":-0.2,\"z\":-0.08},\"dish\":{\"x\":-0.56,\"z\":0.19},\"bath\":{\"x\":0.44,\"z\":-0.06},\"b_iodine\":{\"x\":0,\"z\":-0.25},\"b_agnh3\":{\"x\":0.12,\"z\":-0.25},\"b_h2so4\":{\"x\":0.26,\"z\":-0.25},\"b_naoh\":{\"x\":0.4,\"z\":-0.25},\"b_cuoh2\":{\"x\":0.18,\"z\":0.17}},\"after\":{\"t1\":{\"x\":-0.56,\"z\":-0.08},\"t2\":{\"x\":-0.47,\"z\":-0.08},\"t3\":{\"x\":-0.38,\"z\":-0.08},\"t4\":{\"x\":-0.29,\"z\":-0.08},\"t5\":{\"x\":-0.2,\"z\":-0.08},\"dish\":{\"x\":-0.56,\"z\":0.19},\"b_iodine\":{\"x\":0,\"z\":-0.25},\"b_agnh3\":{\"x\":0.12,\"z\":-0.25},\"b_h2so4\":{\"x\":0.26,\"z\":-0.25},\"b_naoh\":{\"x\":0.4,\"z\":-0.25},\"b_cuoh2\":{\"x\":0.18,\"z\":0.17}}}"
+    },
+    "记入实验记录本：目录卡 HX-LAB-20、12 步全完成、结论含关键方程式/现象、现象与操作时间线完整": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"糖类的性质（淀粉、葡萄糖、蔗糖）\",\"catalog\":{\"id\":\"HX-LAB-20\",\"title\":\"糖类的性质\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"ops\":29,\"conclusion\":{\"title\":\"糖类的性质 · 淀粉、葡萄糖与蔗糖\",\"lines\":[\"① 淀粉的检验：表面皿中淀粉溶液遇碘水变深蓝色，是淀粉的特征反应（淀粉–碘包合物）。\",\"② 淀粉的水解：①号淀粉溶液加稀硫酸，在 80℃ 水浴中加热水解；水解液冷却后滴碘水不显蓝色，说明淀粉已完全水解。\",\"③ 淀粉水解产物的检验：水解液必须先加 NaOH 中和稀硫酸至碱性，再加新制 Cu(OH)₂ 悬浊液并加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀，说明水解生成了葡萄糖（还原糖）。\",\"④ 葡萄糖的银镜反应：②号葡萄糖溶液加银氨溶液，在 65℃ 水浴中加热，管壁析出光亮银镜；葡萄糖含醛基，被银氨溶液氧化为葡萄糖酸铵。\",\"⑤ 葡萄糖与新制 Cu(OH)₂ 的反应：③号葡萄糖溶液中加入新制 Cu(OH)₂，80℃ 水浴加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀。\",\"⑥ 蔗糖对照：④号蔗糖溶液与新制 Cu(OH)₂ 共热仍为蓝色、无砖红色沉淀，说明蔗糖是非还原糖；⑤号蔗糖溶液经稀硫酸水解、NaOH 中和后，加银氨溶液水浴加热，管壁出现光亮银镜，说明蔗糖水解生成了葡萄糖和果糖（还原糖）。\",\"⑦ 结论：检验淀粉水解产物前必须先中和硫酸至碱性；碘水可检验淀粉是否水解完全；葡萄糖是还原糖，蔗糖是非还原糖，蔗糖水解后的产物具有还原性。\",\"关键方程式：淀粉水解 (C₆H₁₀O₅)ₙ + nH₂O —稀硫酸、Δ→ nC₆H₁₂O₆（葡萄糖）；蔗糖水解 C₁₂H₂₂O₁₁ + H₂O —稀硫酸、Δ→ C₆H₁₂O₆（葡萄糖）+ C₆H₁₂O₆（果糖）。\"]},\"phen\":[\"淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物\",\"水解液中和后与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓\",\"葡萄糖溶液与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓\",\"仍为蓝色悬浊液，无砖红色沉淀 · 蔗糖是非还原糖\",\"管壁析出光亮银镜 · 葡萄糖是还原糖\",\"水解液中和后水浴 → 管壁光亮银镜 · 蔗糖水解生成还原糖\",\"糖类性质检验完成：淀粉水解得葡萄糖；蔗糖是非还原糖，水解后为还原糖\"],\"steps\":[true,true,true,true,true,true,true,true,true,true,true,true]}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 61,
+      "recipes": 37,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-20",
+          "subject": "HX",
+          "book": "选择性必修3 有机化学基础",
+          "ch": "第四章 生物大分子 · 实验活动3",
+          "title": "糖类的性质",
+          "type": "实验活动",
+          "relation": "exact",
+          "note": "目录卡四步全部由 chem-sugar 覆盖：表面皿淀粉遇碘变蓝；①⑤稀硫酸 80℃ 水浴水解；①冷却后碘水不变蓝、NaOH 中和后加新制 Cu(OH)₂ 共热生成砖红色沉淀；②葡萄糖银镜反应与③葡萄糖+Cu(OH)₂ 砖红色沉淀；④蔗糖+Cu(OH)₂ 无砖红色对照、⑤蔗糖水解液中和后银镜反应。目录卡现象栏“蔗糖水解后也能发生银镜反应”由⑤号覆盖"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-20",
+            "subject": "HX",
+            "book": "选择性必修3 有机化学基础",
+            "ch": "第四章 生物大分子 · 实验活动3",
+            "title": "糖类的性质",
+            "type": "实验活动",
+            "relation": "exact",
+            "note": "目录卡四步全部由 chem-sugar 覆盖：表面皿淀粉遇碘变蓝；①⑤稀硫酸 80℃ 水浴水解；①冷却后碘水不变蓝、NaOH 中和后加新制 Cu(OH)₂ 共热生成砖红色沉淀；②葡萄糖银镜反应与③葡萄糖+Cu(OH)₂ 砖红色沉淀；④蔗糖+Cu(OH)₂ 无砖红色对照、⑤蔗糖水解液中和后银镜反应。目录卡现象栏“蔗糖水解后也能发生银镜反应”由⑤号覆盖"
+          }
+        ],
+        "relation": "exact",
+        "note": "目录卡四步全部由 chem-sugar 覆盖：表面皿淀粉遇碘变蓝；①⑤稀硫酸 80℃ 水浴水解；①冷却后碘水不变蓝、NaOH 中和后加新制 Cu(OH)₂ 共热生成砖红色沉淀；②葡萄糖银镜反应与③葡萄糖+Cu(OH)₂ 砖红色沉淀；④蔗糖+Cu(OH)₂ 无砖红色对照、⑤蔗糖水解液中和后银镜反应。目录卡现象栏“蔗糖水解后也能发生银镜反应”由⑤号覆盖",
+        "extension": null
+      },
+      "silver": 19,
+      "brick": 11,
+      "dish": 7,
+      "w3red": 6,
+      "w3blue": 1,
+      "w2silver": 33
+    },
+    "badge": "目录卡 HX-LAB-20 · 糖类的性质 · 完整实现\n目录卡四步全部由 chem-sugar 覆盖：表面皿淀粉遇碘变蓝；①⑤稀硫酸 80℃ 水浴水解；①冷却后碘水不变蓝、NaOH 中和后加新制 Cu(OH)₂ 共热生成砖红色沉淀；②葡萄糖银镜反应与③葡萄糖+Cu(OH)₂ 砖红色沉淀；④蔗糖+Cu(OH)₂ 无砖红色对照、⑤蔗糖水解液中和后银镜反应。目录卡现象栏“蔗糖水解后也能发生银镜反应”由⑤号覆盖",
+    "layout": [
+      {
+        "uid": "rack",
+        "model": "testTubeRack",
+        "x": -0.38,
+        "z": -0.08
+      },
+      {
+        "uid": "t1",
+        "model": "testTube",
+        "x": -0.56,
+        "z": -0.08
+      },
+      {
+        "uid": "t2",
+        "model": "testTube",
+        "x": -0.47,
+        "z": -0.08
+      },
+      {
+        "uid": "t3",
+        "model": "testTube",
+        "x": -0.38,
+        "z": -0.08
+      },
+      {
+        "uid": "t4",
+        "model": "testTube",
+        "x": -0.29,
+        "z": -0.08
+      },
+      {
+        "uid": "t5",
+        "model": "testTube",
+        "x": -0.2,
+        "z": -0.08
+      },
+      {
+        "uid": "dish",
+        "model": "sampleDish",
+        "x": -0.56,
+        "z": 0.19
+      },
+      {
+        "uid": "bath",
+        "model": "waterBath",
+        "x": 0.44,
+        "z": -0.06
+      },
+      {
+        "uid": "b_iodine",
+        "model": "dropperBottle",
+        "x": 0,
+        "z": -0.25
+      },
+      {
+        "uid": "b_agnh3",
+        "model": "dropperBottle",
+        "x": 0.12,
+        "z": -0.25
+      },
+      {
+        "uid": "b_h2so4",
+        "model": "reagentBottle",
+        "x": 0.26,
+        "z": -0.25
+      },
+      {
+        "uid": "b_naoh",
+        "model": "reagentBottle",
+        "x": 0.4,
+        "z": -0.25
+      },
+      {
+        "uid": "b_cuoh2",
+        "model": "reagentBottle",
+        "x": 0.18,
+        "z": 0.17
+      }
+    ],
+    "result": {
+      "ok": true,
+      "title": "糖类的性质 · 淀粉、葡萄糖与蔗糖",
+      "sum": "淀粉遇碘变深蓝色；①⑤加稀硫酸 80℃ 水浴水解，①冷却后滴碘水不变蓝（完全水解）；①加 NaOH 中和后与新制 Cu(OH)₂ 共热生成砖红色 Cu₂O 沉淀；③葡萄糖与新制 Cu(OH)₂ 共热也生成砖红色沉淀；④蔗糖与 Cu(OH)₂ 共热无砖红色沉淀（蔗糖是非还原糖）；②葡萄糖加银氨溶液、⑤蔗糖水解液中和后加银氨溶液，65℃ 水浴均析出光亮银镜，说明蔗糖水解生成了葡萄糖和果糖（还原糖）。",
+      "lines": [
+        "① 淀粉的检验：表面皿中淀粉溶液遇碘水变深蓝色，是淀粉的特征反应（淀粉–碘包合物）。",
+        "② 淀粉的水解：①号淀粉溶液加稀硫酸，在 80℃ 水浴中加热水解；水解液冷却后滴碘水不显蓝色，说明淀粉已完全水解。",
+        "③ 淀粉水解产物的检验：水解液必须先加 NaOH 中和稀硫酸至碱性，再加新制 Cu(OH)₂ 悬浊液并加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀，说明水解生成了葡萄糖（还原糖）。",
+        "④ 葡萄糖的银镜反应：②号葡萄糖溶液加银氨溶液，在 65℃ 水浴中加热，管壁析出光亮银镜；葡萄糖含醛基，被银氨溶液氧化为葡萄糖酸铵。",
+        "⑤ 葡萄糖与新制 Cu(OH)₂ 的反应：③号葡萄糖溶液中加入新制 Cu(OH)₂，80℃ 水浴加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀。",
+        "⑥ 蔗糖对照：④号蔗糖溶液与新制 Cu(OH)₂ 共热仍为蓝色、无砖红色沉淀，说明蔗糖是非还原糖；⑤号蔗糖溶液经稀硫酸水解、NaOH 中和后，加银氨溶液水浴加热，管壁出现光亮银镜，说明蔗糖水解生成了葡萄糖和果糖（还原糖）。",
+        "⑦ 结论：检验淀粉水解产物前必须先中和硫酸至碱性；碘水可检验淀粉是否水解完全；葡萄糖是还原糖，蔗糖是非还原糖，蔗糖水解后的产物具有还原性。",
+        "关键方程式：淀粉水解 (C₆H₁₀O₅)ₙ + nH₂O —稀硫酸、Δ→ nC₆H₁₂O₆（葡萄糖）；蔗糖水解 C₁₂H₂₂O₁₁ + H₂O —稀硫酸、Δ→ C₆H₁₂O₆（葡萄糖）+ C₆H₁₂O₆（果糖）。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "糖类的性质（淀粉、葡萄糖、蔗糖）",
+      "catalog": {
+        "id": "HX-LAB-20",
+        "title": "糖类的性质",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "ops": 29,
+      "conclusion": {
+        "title": "糖类的性质 · 淀粉、葡萄糖与蔗糖",
+        "lines": [
+          "① 淀粉的检验：表面皿中淀粉溶液遇碘水变深蓝色，是淀粉的特征反应（淀粉–碘包合物）。",
+          "② 淀粉的水解：①号淀粉溶液加稀硫酸，在 80℃ 水浴中加热水解；水解液冷却后滴碘水不显蓝色，说明淀粉已完全水解。",
+          "③ 淀粉水解产物的检验：水解液必须先加 NaOH 中和稀硫酸至碱性，再加新制 Cu(OH)₂ 悬浊液并加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀，说明水解生成了葡萄糖（还原糖）。",
+          "④ 葡萄糖的银镜反应：②号葡萄糖溶液加银氨溶液，在 65℃ 水浴中加热，管壁析出光亮银镜；葡萄糖含醛基，被银氨溶液氧化为葡萄糖酸铵。",
+          "⑤ 葡萄糖与新制 Cu(OH)₂ 的反应：③号葡萄糖溶液中加入新制 Cu(OH)₂，80℃ 水浴加热，蓝色悬浊液变为砖红色 Cu₂O 沉淀。",
+          "⑥ 蔗糖对照：④号蔗糖溶液与新制 Cu(OH)₂ 共热仍为蓝色、无砖红色沉淀，说明蔗糖是非还原糖；⑤号蔗糖溶液经稀硫酸水解、NaOH 中和后，加银氨溶液水浴加热，管壁出现光亮银镜，说明蔗糖水解生成了葡萄糖和果糖（还原糖）。",
+          "⑦ 结论：检验淀粉水解产物前必须先中和硫酸至碱性；碘水可检验淀粉是否水解完全；葡萄糖是还原糖，蔗糖是非还原糖，蔗糖水解后的产物具有还原性。",
+          "关键方程式：淀粉水解 (C₆H₁₀O₅)ₙ + nH₂O —稀硫酸、Δ→ nC₆H₁₂O₆（葡萄糖）；蔗糖水解 C₁₂H₂₂O₁₁ + H₂O —稀硫酸、Δ→ C₆H₁₂O₆（葡萄糖）+ C₆H₁₂O₆（果糖）。"
+        ]
+      },
+      "phen": [
+        "淀粉溶液遇碘变深蓝色 · 淀粉–碘包合物",
+        "水解液中和后与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓",
+        "葡萄糖溶液与新制 Cu(OH)₂ 共热 → 砖红色 Cu₂O↓",
+        "仍为蓝色悬浊液，无砖红色沉淀 · 蔗糖是非还原糖",
+        "管壁析出光亮银镜 · 葡萄糖是还原糖",
+        "水解液中和后水浴 → 管壁光亮银镜 · 蔗糖水解生成还原糖",
+        "糖类性质检验完成：淀粉水解得葡萄糖；蔗糖是非还原糖，水解后为还原糖"
+      ],
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 29,
+    "total": 29,
+    "jsErrors": 0
+  }
+}

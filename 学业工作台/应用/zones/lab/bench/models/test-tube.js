@@ -11,6 +11,10 @@
   var MWIRE_A = C.cylinder(0.0024, 0.0024, 0.105, 6, true), MWIRE_B = C.cylinder(0.0024, 0.0024, 0.062, 6, true);
   var MPLATE_A = C.box(0.016, 0.054, 0.0036), MPLATE_B = C.box(0.013, 0.042, 0.0032);
   var MZINC = C.sphere(0.0062, 7, 4), MGRAIN = C.sphere(0.0034, 6, 4);
+  var SMIR = [0.02, 0.04, 0.06, 0.08, 0.10, 0.12].map(function (h) { return { h: h, mesh: C.cylinder(0.0238, 0.0238, h, 12, true) }; });
+  var SMIRBOT = C.sphere(0.0235, 14, 7), SMIRBASE = C.cylinder(0.0225, 0.0225, 0.0035, 12, true);
+  var SMIRHI = C.box(0.006, 0.07, 0.0024), SSPARK = C.sphere(0.0026, 5, 3);
+  var BRICK = C.cylinder(0.0225, 0.019, 0.02, 12, true), BRICKDOT = C.sphere(0.003, 6, 4);
   M.add('testTube', '试管', '玻璃试管：用于少量试剂的反应与比色（如浓度对化学平衡的影响）。可放在试管架上；加热时须用试管夹并先均匀预热，管口不能对着人。', [0.075, 0.23, 0.075], function (d, t) {
     d = d || {};
     var out = [], glass = [196, 226, 236], tm = M.sec(t), lvl = Math.max(0, Math.min(1, M.ramp(d, t, 'level', 0.8)));
@@ -69,6 +73,22 @@
         }
       }
     }
+    if (d.silver) {
+      var sp = d.silverAt != null ? M.ease(M.prog(d, t, 'silver', d.silverDur || 2.4)) : 1;
+      if (sp > 0.03) {
+        var sh = Math.max(0.02, Math.min(0.12, 0.128 * sp)), sm = SMIR[0];
+        for (var sni = 0; sni < SMIR.length; sni++) if (Math.abs(SMIR[sni].h - sh) < Math.abs(sm.h - sh)) sm = SMIR[sni];
+        var sc = M.mix([196, 204, 212], [232, 238, 242], sp);
+        out.push(it(SMIRBOT, [0, 0.025, 0], sc, { alpha: 0.5 * sp, spec: 0.95, double: true }));
+        out.push(it(SMIRBASE, [0, 0.029, 0], sc, { alpha: 0.85 * sp, spec: 1.0 }));
+        out.push(it(sm.mesh, [0, 0.031 + sm.h / 2, 0], sc, { alpha: 0.5 + 0.35 * sp, spec: 1.0, double: true }));
+        out.push(it(SMIRHI, [-0.011, 0.034 + sm.h * 0.5, 0.0218], [248, 251, 253], { alpha: 0.5 * sp, spec: 0.9 }));
+        for (var si = 0; si < 7; si++) {
+          var sy = 0.036 + (si / 7) * Math.min(0.115, sm.h), sxp = (si % 2 ? 1 : -1) * (0.006 + (si % 3) * 0.002);
+          out.push(it(SSPARK, [sxp, sy, 0.0216 - (si % 2) * 0.0015], [246, 250, 252], { alpha: 0.45 + 0.35 * sp, scale: 0.8 + (si % 3) * 0.25, spec: 0.9 }));
+        }
+      }
+    }
     if (d.metal) {
       var mcoated = d.metalCoatedAt != null ? M.ease(M.prog(d, t, 'metalCoated', d.metalCoatedDur || 2.2)) : 0;
       var mdiss = d.metalDissolveAt != null ? M.ease(M.prog(d, t, 'metalDissolve', d.metalDissolveDur || 2.6)) : 0;
@@ -105,11 +125,17 @@
     if (d.precip) {
       var pp = M.ease(M.prog(d, t, 'precip', 1.4));
       if (d.dissolveAt != null) pp *= 1 - M.ease(M.prog(d, t, 'dissolve', 1.8));
-      var pc = M.fade(d, t, 'precip', [156, 84, 52], 1.2);
+      var pc = M.fade(d, t, 'precip', [156, 84, 52], 1.2), brick = d.precipKind === 'brick';
       if (pp > 0.02) {
-        out.push(it(SED, [0, 0.014, 0], pc, { alpha: 0.3 + 0.6 * pp, spec: 0.12 }));
+        out.push(it(brick ? BRICK : SED, [0, brick ? 0.015 : 0.014, 0], pc, { alpha: brick ? 0.36 + 0.58 * pp : 0.3 + 0.6 * pp, spec: brick ? 0.28 : 0.12 }));
         if (pp < 0.98) {
           for (var pd = 0; pd < 6; pd++) { var pa = pd * 1.9 + tm * 0.4; out.push(it(DOT, [Math.cos(pa) * 0.009, 0.02 + (1 - pp) * (0.045 + (pd % 3) * 0.012), Math.sin(pa) * 0.009], pc, { alpha: 0.78 })); }
+        } else if (brick) {
+          for (var bd = 0; bd < 11; bd++) {
+            var ba = bd * 1.37 + 0.2, br = 0.004 + (bd % 4) * 0.0046;
+            var bc = bd % 3 === 0 ? [204, 88, 48] : (bd % 3 === 1 ? [182, 66, 36] : [214, 104, 58]);
+            out.push(it(BRICKDOT, [Math.cos(ba) * br, 0.0265 + (bd % 3) * 0.0022, Math.sin(ba) * br * 0.8 + 0.006], bc, { alpha: 0.95, scale: 0.8 + (bd % 3) * 0.25, spec: 0.3 }));
+          }
         } else {
           out.push(it(DOT, [0.006, 0.026, 0.004], pc, {}));
           out.push(it(DOT, [-0.008, 0.025, -0.003], pc, {}));

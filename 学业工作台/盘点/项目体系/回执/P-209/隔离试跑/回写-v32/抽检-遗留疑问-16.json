@@ -1,0 +1,164 @@
+{
+  "schema": "p209/v32-audit-spotcheck-leftovers/v1",
+  "generatedAt": "2027-01-01",
+  "counts": {
+    "有疑问": 16,
+    "错误": 1,
+    "错误已回修": 1
+  },
+  "items": [
+    {
+      "group": "A",
+      "no": 16,
+      "seq": 425,
+      "cardId": "P206-EXAM-0321",
+      "path": "sentenceParts.judge",
+      "verdict": "错误",
+      "note": "最值点相位方程漏最低点支：最高点应为 ωx+φ=π/2+2kπ、最低点应为 3π/2+2kπ（统一写 π/2+kπ，k∈Z）；现仅写 π/2+2kπ 却统称“最值点”，且前句建议优先取最低点代入，对最低点该式为假（台账 fix 本要求补 3π/2+2kπ 支，应用时漏掉）。其后“图象关于 y 轴对称时 x=0 取最值、φ=π/2+kπ”的结论本身正确。同一缺支句还复制在 steps[1]、think、basis、basisParts.keyStep、basisParts.criterion、sentence、logic.criterion 共 8 个叶子，回写须一并修正，不能只改 judge。"
+    },
+    {
+      "group": "A",
+      "no": 23,
+      "seq": 539,
+      "cardId": "P206-EXAM-0181",
+      "path": "howTested",
+      "verdict": "有疑问",
+      "note": "howTested 本叶已改对（去除脑保留脊髓后屈腿反射仍在、破坏脊髓后反射消失），但同卡 angles[0] 与 see[0] 仍残留旧错句“破坏脊髓后为何仍能完成屈腿反射”，与已改的 howTested、motherQuestions[0]、logic.signal、sentenceParts.recognize 直接矛盾；需把 angles[0]、see[0] 两叶同步为新表述后再回写，否则同卡自相矛盾（台账 fix 漏列这两个派生重复字段）。"
+    },
+    {
+      "group": "B",
+      "no": 6,
+      "seq": 613,
+      "cardId": "P206-EXAM-0415",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "卡名“常量→速度的合成（合速度与分速度）”本身改对，logic.candidate/think 已同步；但同卡 sentence 与 sentenceParts.recognize 仍写“先想「常量」这一考法”，学生端仍被路由到错误考点，需把两处「常量」改为新卡名。另 steps[1]、basis、basisParts.keyStep/criterion、logic.criterion 仍保留“合速度与各分速度的大小关系不随坐标选取改变”，与已改的 think/sentenceParts.judge“各分速度大小随分解方向改变”矛盾；建议统一为“合速度大小与方向由矢量加法唯一确定、不随坐标系改变，分速度大小随坐标轴/分解方向改变”。"
+    },
+    {
+      "group": "B",
+      "no": 7,
+      "seq": 674,
+      "cardId": "P206-EXAM-0465",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "judge 把“共振是受迫振动特例”的包含关系改对，sentence 与 sentenceParts.exclude 也已同步；但 think 尾句仍为“题面若更像「受迫振动」先改道”，与新结论的“不互斥”直接矛盾，建议同步改为“共振是受迫振动的特殊情形，不做互斥改道”。"
+    },
+    {
+      "group": "B",
+      "no": 9,
+      "seq": 590,
+      "cardId": "P206-EXAM-0346",
+      "path": "sentenceParts.exclude",
+      "verdict": "有疑问",
+      "note": "exclude 的物理判据正确（同体、性质可不同、合力为零且可抵消→平衡力；作用力与反作用力是同一相互作用两侧、不互斥），但两处需确认：①think 尾句仍写“题面若更像「作用力」先改道”，与新 exclude 矛盾，需同步删除该互斥改道；②硬编码“平衡力改走 P206-EXAM-0343”，而 0343 卡名为「作用力」，库内并无独立“平衡力”卡（最接近的是 P206-EXAM-0379 共点力平衡的条件），且 0343 自身又写“改走「平衡力」卡”形成悬空名称路由；建议改指 0379，或把措辞改为“见 P206-EXAM-0343 的平衡力区分”，并明确/补齐平衡力目标卡。"
+    },
+    {
+      "group": "B",
+      "no": 10,
+      "seq": 769,
+      "cardId": "P206-EXAM-0584",
+      "path": "think",
+      "verdict": "有疑问",
+      "note": "特例/一般的包含方向正确，但“静电力是电场力在静电场、点电荷条件下的特例”中“点电荷”限定不严谨：静电力是静电场中电荷所受的电场力，并不要求点电荷（匀强电场中的受力也是静电力），点电荷之间的静电力才称库仑力；建议改为“静电力是电场力在静电场条件下的特例（点电荷间的静电力即库仑力）”。同一“点电荷条件”表述也见于 sentence、sentenceParts.judge，且 boundary“静电力特指静止点电荷之间的相互作用力（静电场中的库仑力）”同样过窄，建议一并核定。"
+    },
+    {
+      "group": "B",
+      "no": 12,
+      "seq": 576,
+      "cardId": "P206-EXAM-0344",
+      "path": "steps[1]",
+      "verdict": "有疑问",
+      "note": "steps[1] 改法正确（作用线不交于一点的刚体转动如杠杆应走力矩平衡，不能直接按共点力平衡列式），boundary 也已改为“平行四边形定则是矢量合成通则、共点决定能否直接用于共点力平衡”；但 think、basis、basisParts.keyStep/criterion、sentence（含 sentenceParts.judge）、logic.criterion 仍保留旧句“把非共点情形转换为等效共点情形列式”，与新 boundary“非共点须另计力矩或力偶”冲突，需同步替换为力矩平衡口径。另 steps[0]“以确认可用平行四边形定则”建议软化为“确认能否直接用于共点力平衡”。"
+    },
+    {
+      "group": "C",
+      "no": 26,
+      "seq": 16,
+      "cardId": "P206-EXAM-0015",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "新卡名“浓度单位换算（血糖/葡萄糖情境）”正确，1 mmol·L⁻¹=18 mg·dL⁻¹ 换算无误，judge/exclude/sentence/logic.candidate 已同步；但 think 仍以「血糖」为考法名并保留“题面若更像『质量浓度』先改道”，sentenceParts.recognize 仍写“先想『血糖』这一考法”，与已改的“换算关系而非互斥”矛盾，建议同步改名并删去 think 的互斥改道句；另 pitfalls“把相对分子质量180误当作摩尔质量的单位”表述不通，应改为漏写摩尔质量单位 g·mol⁻¹。"
+    },
+    {
+      "group": "C",
+      "no": 27,
+      "seq": 83,
+      "cardId": "MD-HX-06",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "改名“晶胞结构·均摊与密度计算”贴合卡内均摊数、配位数与密度步骤，方向正确且 short 已同步；但同卡 pitfalls 仍保留台账已判错的指数“pm 换算成 cm 忘记立方（10⁻²⁷ 之类）”，正确应为 1 pm=10⁻¹⁰ cm、体积立方为 10⁻³⁰ cm³（basis/logic.check 已写 10⁻³⁰），think/logic.model/sentenceParts.recognize 也仍用旧名「晶胞·KPF₆」，回写前需补改，否则同卡 10⁻³⁰ 与 10⁻²⁷、新名与旧模型名并存。"
+    },
+    {
+      "group": "C",
+      "no": 30,
+      "seq": 3,
+      "cardId": "P206-EXAM-0001",
+      "path": "sentence",
+      "verdict": "有疑问",
+      "note": "句子改法正确（溶液是分散系子集、不互斥），judge/exclude 已同步；但 think 仍保留“题面若更像『溶液』先改道”的互斥路由，与新口径直接矛盾，需同步；且 pitfalls 首条“把胶体与溶液当并列概念”与直径分类（溶液/胶体/浊液本就是并列子类）冲突，应改为“把溶液与分散系当并列、误认为溶液不属于分散系”；sentence 末两句“若设问专考溶液定义……”与“若题干专问溶液的判据或性质……”语义重复，建议合并。"
+    },
+    {
+      "group": "C",
+      "no": 31,
+      "seq": 63,
+      "cardId": "P206-EXAM-0403",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "半径比公式 r₁/r₂=(T₁/T₂)^(2/3) 正确（由 r³/T²=常量，半径比的立方等于周期比的平方），steps[1]、logic.criterion、sentence 已同步；但 think、basis 及 basisParts.keyStep/criterion 四处仍写“再按周期比的平方求半径比”，同卡正误公式并存，须补改这 4 处后再回写。"
+    },
+    {
+      "group": "C",
+      "no": 33,
+      "seq": 132,
+      "cardId": "P206-EXAM-0771",
+      "path": "sentenceParts.recognize",
+      "verdict": "有疑问",
+      "note": "真题引用已核实属实：题库 GK2026-YY-30 题干为 What does the underlined phrase \"oblivious to\" in paragraph 5 mean?，答案 B Unaware of.；方法—题型关系与 15 处字段同步修正方向正确。但 recognize/howTested/logic.signal/angles/motherQuestions/see 仍保留“遇到生词而题干不设下划线时”的前提，与紧随其后的 underlined word or phrase 划线题示例自相矛盾（Q30 正是划线短语题），建议改为“阅读划线词/短语题或完形中遇到生词时，靠上下文线索推断”，删去“不设下划线”限定或拆成阅读/完形两类信号。"
+    },
+    {
+      "group": "C",
+      "no": 34,
+      "seq": 48,
+      "cardId": "P206-EXAM-0825",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "judge 改为“全称/简称同一对象、不互斥”正确，exclude 与 sentence 已同步（并保留 WL-C-0032 术语定位）；但 think 仍写“题面若更像『惯性参考系』先改道”，与新口径矛盾，需删除该互斥改道表述，否则入口路由仍会把同一概念分两类。"
+    },
+    {
+      "group": "C",
+      "no": 36,
+      "seq": 214,
+      "cardId": "P206-EXAM-0610",
+      "path": "basis",
+      "verdict": "有疑问",
+      "note": "basis 关于 sin/cos 仅因计时起点（初始相位）不同而可等价表示、与安培力无关的修正正确，boundary、basisParts、sentence、judge、exclude、logic.boundary 已同步；但 think 仍保留“题面若更像『交变电流』先改道”的互斥路由，与“正弦式是交变电流特例、不互斥，按设问分流”矛盾，需同步改写 think。"
+    },
+    {
+      "group": "C",
+      "no": 37,
+      "seq": 11,
+      "cardId": "P206-EXAM-0007",
+      "path": "sentenceParts.exclude",
+      "verdict": "有疑问",
+      "note": "exclude 改法正确（气体摩尔体积是摩尔体积在气体条件下的特例，不能说不是摩尔体积），judge/sentence 已同步；但 think 仍写“题面若更像『摩尔体积』先改道”，与不互斥新口径矛盾，需同步。另 boundary“摩尔体积对固液气一体适用”若指 Vₘ=V/n 定义通用可保留，但建议补一句固液摩尔体积随物质而异、并非常数，避免被误读为数值对三态通用。"
+    },
+    {
+      "group": "D",
+      "no": 41,
+      "seq": 837,
+      "cardId": "GK2026-YW-10",
+      "path": "pitfalls[1]",
+      "verdict": "有疑问",
+      "note": "主干改正正确：“其/实”被“郑国”隔开、并无相邻“其实”，F/G 在“其郑国实赖之”内部应不断，E“若果行此”之后为正确断点，与答案 BEH 及 steps、《左传》原文一致；但末句“勿在E处前乱断”指代含糊，连读易被误读为否定 E 处（其前）断点，且漏掉台账 fix 明确的“若/果”间 C 处不可拆。建议改为“‘若果行此’不可在‘若/果’之间（C处）拆碎；E处‘行此’后断开正确，断后为‘其郑国实赖之’，F/G 处不断”。同一改文亦见于模型卡 seq840（MD-YW-10 pitfalls[1]），需一并斟酌。"
+    },
+    {
+      "group": "D",
+      "no": 43,
+      "seq": 1036,
+      "cardId": "P206-EXAM-0701",
+      "path": "sentence",
+      "verdict": "有疑问",
+      "note": "学科关系正确（量子力学是整体理论体系，波动力学是其等价表述之一，独立卡 P206-EXAM-0683 可按设问改走），但 after 出现模板重复叠句“若题干专问「波动力学」（……），若题干专问「波动力学」可按设问改走……”，语句冗余不通顺，建议删去重复的前一引导分句、只保留一次“若专问波动力学可改走该卡，但二者非互斥”。同样叠句见于 sentenceParts.exclude（seq1035）及 P206-EXAM-0678 的 exclude/sentence（seq1002/1003），建议同批清理。"
+    }
+  ]
+}

@@ -1,0 +1,949 @@
+{
+  "schema": "p209/pending-62-handoff/v1",
+  "generatedAt": "2027-01-01",
+  "total": 62,
+  "buckets": {
+    "A": {
+      "name": "听力截断",
+      "count": 20,
+      "cards": [
+        "GK2026-YY-01",
+        "GK2026-YY-02",
+        "GK2026-YY-03",
+        "GK2026-YY-04",
+        "GK2026-YY-05",
+        "GK2026-YY-06",
+        "GK2026-YY-07",
+        "GK2026-YY-08",
+        "GK2026-YY-09",
+        "GK2026-YY-10",
+        "GK2026-YY-11",
+        "GK2026-YY-12",
+        "GK2026-YY-13",
+        "GK2026-YY-14",
+        "GK2026-YY-15",
+        "GK2026-YY-16",
+        "GK2026-YY-17",
+        "GK2026-YY-18",
+        "GK2026-YY-19",
+        "GK2026-YY-20"
+      ]
+    },
+    "B": {
+      "name": "题库/原卷",
+      "count": 16,
+      "cards": [
+        "GK2026-HX-06",
+        "GK2026-HX-17",
+        "MD-HX-06",
+        "MD-HX-17",
+        "GK2026-SX-03",
+        "GK2026-SX-07",
+        "MD-SX-03",
+        "MD-SX-07",
+        "P206-EXAM-0738",
+        "P206-EXAM-0744",
+        "GK2026-YW-21",
+        "GK2026-SW-10",
+        "GK2026-SW-22",
+        "MD-SW-10",
+        "MD-SW-22",
+        "MD-YW-21"
+      ]
+    },
+    "C": {
+      "name": "结构裁定",
+      "count": 26,
+      "priorityComposite": [
+        "CP-SW-01",
+        "CP-SW-02",
+        "CP-SW-04",
+        "CP-SW-06",
+        "CP-SW-09",
+        "CP-SW-11",
+        "CP-SW-12",
+        "CP-SW-14",
+        "CP-YW-01",
+        "CP-YW-02",
+        "CP-YW-03",
+        "CP-YW-04",
+        "CP-YW-05"
+      ],
+      "cards": [
+        "GK2026-HX-02",
+        "MD-HX-02",
+        "P206-EXAM-0823",
+        "P206-EXAM-0276",
+        "P206-EXAM-0042",
+        "P206-EXAM-0468",
+        "P206-EXAM-0471",
+        "P206-EXAM-0491",
+        "P206-EXAM-0539",
+        "P206-EXAM-0550",
+        "P206-EXAM-0567",
+        "CP-SW-01",
+        "CP-SW-02",
+        "CP-SW-04",
+        "CP-SW-06",
+        "CP-SW-09",
+        "CP-SW-11",
+        "CP-SW-12",
+        "CP-SW-14",
+        "CP-YW-01",
+        "CP-YW-02",
+        "CP-YW-03",
+        "CP-YW-04",
+        "CP-YW-05",
+        "P206-EXAM-0716",
+        "P206-EXAM-0751"
+      ]
+    }
+  },
+  "items": [
+    {
+      "cardId": "GK2026-YY-01",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-02",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-03",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-04",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-05",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-06",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-07",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-08",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-09",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-10",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-11",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-12",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-13",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-01",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-14",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-02",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-15",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-02",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-16",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-02",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-17",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-02",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-18",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-02",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-19",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-02",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-YY-20",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "英语",
+      "issues": [
+        "F6",
+        "F7"
+      ],
+      "reason": "knowledge 截断为“听力理解（第X节”（右括号与完整节名缺失），与 content/quiz 题库同源；v19 无官方完整考点名可补，按修订口径挂账待源，待 content 题库/v19 补全后随源修复。卡内答案、工具四选一、steps 均正确。",
+      "fromBatch": "Q-YY-02",
+      "owner": "化学全层审定",
+      "bucket": "A"
+    },
+    {
+      "cardId": "GK2026-HX-02",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "化学",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "有机硅聚合物主链为 Si—O—Si、含 C—Si 键，是否按有机物归类及“碳骨架为主体”判据的适用边界需学科裁定并与官方解析口径统一；候选改法（有机物以含碳化合物为主、CO/CO₂/碳酸盐除外，有机硅聚合物因 C—Si 键仍属有机高分子）待裁定后转 edits。",
+      "fromBatch": "Q-HX-01",
+      "owner": "化学全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "GK2026-HX-06",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "化学",
+      "issues": [
+        "F6"
+      ],
+      "reason": "pitfall 错例数字 10⁻²⁷ 来源不明：1 pm=10⁻¹⁰ cm，长度立方体积指数应为 10⁻³⁰ cm³（卡内 basis/answerCheck 已用 10⁻³⁰）。需核 2026 湖北卷原卷及题库密度计算全过程，确认 10⁻²⁷ 对应何种换算或转录错误后再改。",
+      "fromBatch": "Q-HX-01",
+      "owner": "化学全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "GK2026-HX-17",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "化学",
+      "issues": [
+        "F1"
+      ],
+      "reason": "题库 answer 字段（—CH₂Cl 中 Cl 被 —OH 取代的二醇取代物，保留 —COOCH₃）与同库 solution（氯与连 —COOCH₃ 碳上的氢结合生成 HCl 成环）自相矛盾；需以 2026 湖北卷原卷第17(6)答案图核定 H 结构后，再改 steps(6)/answerForm。",
+      "fromBatch": "Q-HX-01",
+      "owner": "化学全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "MD-HX-02",
+      "layer": "M",
+      "layerName": "题目模型卡",
+      "subject": "化学",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "与 GK2026-HX-02 同一“碳骨架”判据缺陷（有机硅聚合物主链 Si—O—Si），归类口径待学科裁定；see/basis/answerCheck 三处统一改写待裁定后落 edits。",
+      "fromBatch": "M-HX-01",
+      "owner": "化学全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "MD-HX-06",
+      "layer": "M",
+      "layerName": "题目模型卡",
+      "subject": "化学",
+      "issues": [
+        "F6"
+      ],
+      "reason": "名称 F5 已出 edit；pitfall 指数 10⁻²⁷/10⁻³⁰ 与 GK2026-HX-06 同源，待核原卷计算后再改。",
+      "fromBatch": "M-HX-01",
+      "owner": "化学全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "MD-HX-17",
+      "layer": "M",
+      "layerName": "题目模型卡",
+      "subject": "化学",
+      "issues": [
+        "F1"
+      ],
+      "reason": "aliases F5 已出 edit；steps(6)/answerForm 的 H 结构与 GK2026-HX-17 同一 answer/solution 矛盾，待 2026 湖北卷原卷答案图核定。",
+      "fromBatch": "M-HX-01",
+      "owner": "化学全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "P206-EXAM-0823",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "未分科",
+      "issues": [
+        "F6"
+      ],
+      "reason": "boundary/contrasts“类囊体是个个圆饼状的囊状结构”疑为“一个个圆饼状”OCR 脱“一”，需核人教版必修1 原书原文；确认前不把疑似脱字当规范定义句改写。",
+      "fromBatch": "K-UN-01",
+      "owner": "化学全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "GK2026-SX-03",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "数学",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "题干与解析所抄 B={-√3/2,1/2,1} 与官方答案 C（要求 B 含 -1/2）矛盾，疑 B 中 1/2 转录漏负号；A 级打印版 HTML 题干解析同误，需核纸质原卷/官方答案后才能定 steps 改法。",
+      "fromBatch": "Q-SX-01",
+      "owner": "数学真题审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "GK2026-SX-07",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "数学",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "see/steps 称 6 组和首项为 6，steps 却设 b1 并解出 b1=8（6b1+15d=108），且 check 中 6×(6+28)/2=108 算术错误（实为 102）；正确构造 8,12,…,28 求和=108、答案 B(d=4) 成立。需核原卷确认首项应为 8 还是题干/求和式转录有误。",
+      "fromBatch": "Q-SX-01",
+      "owner": "数学真题审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "MD-SX-03",
+      "layer": "M",
+      "layerName": "题目模型卡",
+      "subject": "数学",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "与 GK2026-SX-03 同码：steps 所抄 B 与答案 C 矛盾，疑转录漏负号，待核纸质原卷/官方答案，模型层不臆改。",
+      "fromBatch": "M-SX-01",
+      "owner": "数学真题审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "MD-SX-07",
+      "layer": "M",
+      "layerName": "题目模型卡",
+      "subject": "数学",
+      "issues": [
+        "F1",
+        "F6"
+      ],
+      "reason": "与 GK2026-SX-07 同码：首项 6 与 b1=8 矛盾且求和算术有误，需核原卷裁定题干或解析；模型层暂不改。",
+      "fromBatch": "M-SX-01",
+      "owner": "数学真题审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "P206-EXAM-0276",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "数学",
+      "issues": [
+        "F2",
+        "F3",
+        "F6"
+      ],
+      "reason": "卡名“取整函数”与主体（判断对应关系是否为函数，与 0286 函数概念卡重复）错位，且把同义的“高斯取整函数”当近邻、exclude 循环改道；两条等价修法（按名重写为函数概念判定并与 0286 分工 / 改名并入 0286）涉及卡片身份与目录归属，需人工裁定。",
+      "fromBatch": "K-SX-01",
+      "owner": "数学真题审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0042",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "生物",
+      "issues": [
+        "F5",
+        "F6"
+      ],
+      "reason": "卡名及 logic.candidate、sentenceParts.recognize 为源端截断的“细胞增”，与 0055「细胞增殖」主题重叠；改名“细胞生长与细胞不能无限长大（器官大小与细胞数量）”或与 0055 合并两条路线，涉及卡片身份与检索分工，需人工裁定。",
+      "fromBatch": "K-SW-02",
+      "owner": "数学真题审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0468",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "物理",
+      "issues": [
+        "F3",
+        "F6"
+      ],
+      "reason": "单反取景含反光镜与五棱镜，五棱镜转向可利用全反射或镀膜反射，现 boundary 把“透明平面镜与五棱镜”和“全反射棱镜（无镀膜反射）”做成干净对立，与实际器材不符；且 steps 仅泛称按光路判实像、无可操作判据，卡名“单反相机”偏弱、无复核真题母题。两条等价路线：①按“相机取景光路（反光镜+五棱镜；全反射/镀膜均可）”改写并补取景/成像光路区别与五棱镜作用；②若无真题支撑，并入“全反射/光的反射应用”卡、不单独成卡。器材口径与是否独立成卡待核教材与真题，暂不改。",
+      "fromBatch": "K-WL-08",
+      "owner": "物理全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0471",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "物理",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "卡名“向平衡位置”为抽取噪声短语，实际内容是回复力的方向条件，且与 P206-EXAM-0472“回复力”高度重复。两条等价路线：①改名为“回复力的方向条件（指向平衡位置）”并保留；②直接并入 0472 回复力卡。WL-K 考点清单原条目名及是否独立设卡待核，暂不改。",
+      "fromBatch": "K-WL-08",
+      "owner": "物理全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0491",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "物理",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "卡名“圆频率”与全卡内容不符：howTested/steps/basis/judge 均在讲简谐运动判定（F=−kx、位移正弦规律、等时性），全卡无 ω=2πf=2π/T、ω=√(k/m) 等圆频率计算，boundary 对比的也是“简谐运动 vs 机械振动”。两条等价路线：①卡名与路由统一改为“简谐运动的判定”；②保留“圆频率”则须另补 ω 公式与计算（需源题/教材），不能用本卡顶替。WL-K 清单原条目名及圆频率是否独立考点待核，暂不改。",
+      "fromBatch": "K-WL-09",
+      "owner": "物理全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0539",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "物理",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "源条目 WL-GN-081 确为教材「定片」定义句（人教必修三10.4 图10.4-8：定片是固定不动的一组铝片、作参考电极），但 criterion/steps/think 全在讲「动片转动→正对面积S变化→C=εS/(4πkd)」的电容增减计算，判据不能识别定片，名实错位。两条等价修法需裁定：①保留「定片」卡名，补固定极板识别判据，并把电容增减计算归到可变电容器/电容决定式卡（需确认目标卡，可能要另立）；②改名为「可变电容器（动片转动与电容变化）」、定片/动片作结构对比（会偏离源条目名，需同步 WL-K 源清单）。",
+      "fromBatch": "K-WL-12",
+      "owner": "物理全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0550",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "物理",
+      "issues": [
+        "F2",
+        "F3",
+        "F6"
+      ],
+      "reason": "应用层卡名「放射治疗」与原理层判据混锚：signal/criterion/steps 均为「直线加速器电场力做功加速、磁场只偏转」，contrast 名「放疗中的射线」是噪声短语，与 boundary 实际对比的「粒子加速（原理层面）」不对应（F2/F3）；steps[1]/keyStep「射线能量与穿透深度用于治疗定位」表述不准（定位靠影像，能量与穿透深度决定照射范围与剂量，F6）。两条结构路线需裁定：①改名为「加速器的粒子加速原理（电场做功/磁场偏转）」，放疗仅作情境，contrast 改为「粒子加速（原理层面）」或删除噪声名并订正定位句；②保留「放射治疗」应用卡，重写为放疗真实信号与母题（高能粒子束照射病灶、剂量与范围、影像定位），把加速原理归到加速器原理卡（需补真题母题并确认是否另有原理卡，属内容/题库数据缺口）。",
+      "fromBatch": "K-WL-12",
+      "owner": "物理全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0567",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "物理",
+      "issues": [
+        "F2",
+        "F3",
+        "F6"
+      ],
+      "reason": "卡名“电流做功的功率”与 0559“电功率”同义（均 P=UI），但本卡 howTested/steps/pitfalls 实际全是电动机非纯电阻的输入/热/机械功率与效率，名实错位且 contrastName 误指同义词“电功率”，judge/exclude 形成“不是电功率/改走电功率”的循环改道。两条等价结构路线需裁定：①改名为“非纯电阻电路的功率分配（电动机：输入/热/机械功率与效率）”，contrast 改“热功率 P热=I²R”，保留 P入=UI、P热=I²R、P机=P入−P热、η=P机/P入；②保留泛称“电流做功的功率/电功率”作为一般卡，注明与 0559 为一般/应用关系并删除循环排除、把对比落到热功率。注意 boundary“电功率在纯电阻电路中才等于热功率”本身是正确条件句（纯电阻时 P=UI 与 I²R 相等），非事实错误，裁定改名/合并后再统一改叶子。",
+      "fromBatch": "K-WL-13",
+      "owner": "物理全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-SW-01",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-SW-02",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-SW-04",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-SW-06",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-SW-09",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-SW-11",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-SW-12",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-SW-14",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同题多概念并列拼盘，interface 只是主题串联/做题顺序而非答案传递；改法有“收敛为真实传递链并收窄 questionIds/interface”与“降级为考点清单”两条等价路线，涉及 components/questionIds/interface 重组，需人工裁定，不做字段级臆改。",
+      "fromBatch": "C-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-YW-01",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "语文",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-YW-02",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "语文",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-YW-03",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "语文",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-YW-04",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "语文",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "CP-YW-05",
+      "layer": "C",
+      "layerName": "复合考法卡",
+      "subject": "语文",
+      "issues": [
+        "F2"
+      ],
+      "reason": "C 卡为同一大题共用背景的拼盘，questionIds/components/interface 与真实传递链不符；“收窄为单题/相邻题真实链”与“降级为板块考点清单”两条路线等价，需人工裁定范围，暂不字段级改写。",
+      "fromBatch": "C-YW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0716",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "语文",
+      "issues": [
+        "F3",
+        "F7"
+      ],
+      "reason": "卡属 YW-B02 文学类板，但 howTested/value 自述信息类综合、论证结构属论述类考点；迁移需同时改 v19 卡 boardId/boardName 与 content/knowledge/boards/YW-B02.json 看板序列并与 0707 建引用，跨源且属板块归属裁定，挂账待人工。",
+      "fromBatch": "K-YW-01",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "P206-EXAM-0738",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "语文",
+      "issues": [
+        "F1"
+      ],
+      "reason": "所引“2024 新高考Ⅰ卷四成语选择”与官方真题不符（2024Ⅰ卷为睡眠负债语段、第19题成语填空）；替换为 2024Ⅰ卷真题例证还是标注“模拟题（出处待核）”需先核官方原卷与备考资料出处，改法不唯一，挂账。",
+      "fromBatch": "K-YW-02",
+      "owner": "语文全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "P206-EXAM-0744",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "语文",
+      "issues": [
+        "F1"
+      ],
+      "reason": "“三处推断存在问题”年份卷别误标为 2020/2021 新高考，该题型实为 2017 全国卷Ⅰ/Ⅱ/Ⅲ第21题；年份与卷别需核官方原卷后统一改写，挂账待核。",
+      "fromBatch": "K-YW-03",
+      "owner": "语文全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "P206-EXAM-0751",
+      "layer": "K",
+      "layerName": "考点考法卡",
+      "subject": "语文",
+      "issues": [
+        "F6"
+      ],
+      "reason": "logic.criterion、basisParts.keyStep/criterion、basis.keyStep、sentenceParts.judge、sentence、basis 多字段截断并丢书信格式与核对步骤；完整句须回源 P206 原文逐字核对回填，不能据残句补写，挂账待源。",
+      "fromBatch": "K-YW-03",
+      "owner": "语文全层审定",
+      "bucket": "C"
+    },
+    {
+      "cardId": "GK2026-YW-21",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "语文",
+      "issues": [
+        "F1"
+      ],
+      "reason": "卷面与题库 score=5 分，answerForm 评分语合计 6 分；错误源自 content/quiz/banks/gk2026-hb-YW.json 的 solution，属 content 题库另单，不在三源候选范围；官方评分细则待核后再定 5 分拆分。",
+      "fromBatch": "Q-YW-02",
+      "owner": "语文全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "GK2026-SW-10",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "左图最大净光合柱序 OCR 自相矛盾且原卷图 03.png 缺失，“马尾松＞常绿阔叶林＞疏灌草丛”仅能确认属右图光饱和点；净光合三群顺序待核原卷图，暂不把未证实柱序写入判据。",
+      "fromBatch": "Q-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "GK2026-SW-22",
+      "layer": "Q",
+      "layerName": "真题判断卡",
+      "subject": "生物",
+      "issues": [
+        "F2",
+        "F6"
+      ],
+      "reason": "steps 第(3)步“与 DNA 模板链互补”方向/术语错，且原卷图 09.png 缺失、sgRNA1 结合方向需据原图复核；答案 C 以官方为准，链方向待核原图后再改。",
+      "fromBatch": "Q-SW-02",
+      "owner": "语文全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "MD-SW-10",
+      "layer": "M",
+      "layerName": "题目模型卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "模型卡 criterion 同款净光合/光饱和点柱序混用，原图 03.png 缺失待核；aliases 已先行修订，判据柱序待核后另改。",
+      "fromBatch": "M-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "MD-SW-22",
+      "layer": "M",
+      "layerName": "题目模型卡",
+      "subject": "生物",
+      "issues": [
+        "F2"
+      ],
+      "reason": "模型卡 steps[2] 同款“与转录模板链互补”方向错，图 09.png 缺失待核；aliases 已先行修订，序列推导待核原图后另改。",
+      "fromBatch": "M-SW-01",
+      "owner": "语文全层审定",
+      "bucket": "B"
+    },
+    {
+      "cardId": "MD-YW-21",
+      "layer": "M",
+      "layerName": "题目模型卡",
+      "subject": "语文",
+      "issues": [
+        "F1"
+      ],
+      "reason": "answerForm 评分合计 6 分与卷面/题库 5 分矛盾，根源在 content 题库 solution，属题库另单；官方细则待核，aliases 已先行修订。",
+      "fromBatch": "M-YW-01",
+      "owner": "语文全层审定",
+      "bucket": "B"
+    }
+  ]
+}

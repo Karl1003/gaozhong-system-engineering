@@ -1,0 +1,34 @@
+{
+ "date": "2027-01-01",
+ "rollbackCommit": "3e0e0cc6",
+ "files": {
+  "v19-应试判断逻辑库-v2.1/data/应试判断逻辑库.json": {
+   "bytes": 6231964,
+   "sha256": "049e13db4079bec53df1acec1a84038bc5e86fec4b2e88f768364fccc9c66ca9"
+  },
+  "v19-应试判断逻辑库-v2.1/index.html": {
+   "bytes": 5563008,
+   "sha256": "baf52a0a8e94d0e19f940e86f6f57fdb2ca0cd957277ca633b744ae2d366456d"
+  },
+  "物理15题判断卡-v1/data/物理15题判断卡-v1.json": {
+   "bytes": 108286,
+   "sha256": "ec88d65e6a158fa06f3a6816228491509074225c6d464f67cb3ae2efe130b245"
+  },
+  "物理15题判断卡-v1/cards.mjs": {
+   "bytes": 85721,
+   "sha256": "442cddace7d7673bf6bf9e19dc7e67e984dd6e4552d62826bd3a136e7865925c"
+  },
+  "v26-统一题目模型层/data/unified-model-cards.json": {
+   "bytes": 659051,
+   "sha256": "2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9"
+  },
+  "../prototype/v2-split/index.html": {
+   "bytes": 16499519,
+   "sha256": "2d9973ffb5d4fac6670934b84e8e31a37d83ab106d7f5af728d3406ed5480ed1"
+  },
+  "../prototype/v2-split/report.json": {
+   "bytes": 30700,
+   "sha256": "008307be31e78bd402a92d60f861bb0cc689d0414b6bec88ba3a3f934e314f5c"
+  }
+ }
+}

@@ -161,16 +161,31 @@
     "keyStepFilled": 13,
     "keyStepRemaining": 0
   },
+  "auditPatch": {
+    "edits": 924,
+    "applied": 921,
+    "alreadyApplied": 3,
+    "cardsTouched": 196,
+    "byKind": {
+      "硬伤修复": 651,
+      "表述修复": 270
+    },
+    "byLayer": {
+      "knowledgeCards": 889,
+      "compositeCards": 4,
+      "questionCards": 28
+    }
+  },
   "artifacts": {
     "json": {
       "path": "data/应试判断逻辑库.json",
-      "bytes": 6231964,
-      "sha256": "049e13db4079bec53df1acec1a84038bc5e86fec4b2e88f768364fccc9c66ca9"
+      "bytes": 6306155,
+      "sha256": "79f313a8523937016eb5d8a958b782545910e295c83cc3e5f54c9821928f9737"
     },
     "html": {
       "path": "index.html",
-      "bytes": 5563008,
-      "sha256": "baf52a0a8e94d0e19f940e86f6f57fdb2ca0cd957277ca633b744ae2d366456d"
+      "bytes": 5637798,
+      "sha256": "e614752489ff95e2e452bb149f99c8877c05555374f52a0097882a46331a41b6"
     }
   },
   "sourceSha": {

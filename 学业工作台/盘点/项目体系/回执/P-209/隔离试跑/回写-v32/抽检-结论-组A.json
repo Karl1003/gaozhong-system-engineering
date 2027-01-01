@@ -1,0 +1,107 @@
+{
+  "group": "A",
+  "subject": "数学",
+  "reviewer": "化学全层审定（交叉复核）",
+  "total": 12,
+  "passed": 10,
+  "questionable": 1,
+  "wrong": 1,
+  "items": [
+    {
+      "no": 14,
+      "seq": 478,
+      "cardId": "P206-EXAM-0118",
+      "path": "name",
+      "verdict": "通过",
+      "note": "卡名重锚准确，与正文、logic.candidate、sentence 三句及 think 完全一致，解决了设问碎片名不可检索问题。"
+    },
+    {
+      "no": 15,
+      "seq": 440,
+      "cardId": "P206-EXAM-0333",
+      "path": "basisParts.contrasts[0].text",
+      "verdict": "通过",
+      "note": "k 偶同名时绝对值不变、k 奇 sin↔cos 换名后绝对值一般改变（sin(π/2+α)=cosα）表述正确，与 boundary/sentence 同步，象限条件也已补全。"
+    },
+    {
+      "no": 16,
+      "seq": 425,
+      "cardId": "P206-EXAM-0321",
+      "path": "sentenceParts.judge",
+      "verdict": "错误",
+      "note": "最值点相位方程漏最低点支：最高点应为 ωx+φ=π/2+2kπ、最低点应为 3π/2+2kπ（统一写 π/2+kπ，k∈Z）；现仅写 π/2+2kπ 却统称“最值点”，且前句建议优先取最低点代入，对最低点该式为假（台账 fix 本要求补 3π/2+2kπ 支，应用时漏掉）。其后“图象关于 y 轴对称时 x=0 取最值、φ=π/2+kπ”的结论本身正确。同一缺支句还复制在 steps[1]、think、basis、basisParts.keyStep、basisParts.criterion、sentence、logic.criterion 共 8 个叶子，回写须一并修正，不能只改 judge。"
+    },
+    {
+      "no": 17,
+      "seq": 299,
+      "cardId": "P206-EXAM-0023",
+      "path": "basisParts.keyStep",
+      "verdict": "通过",
+      "note": "“占生物总重量（通常按鲜重计）万分之一以上”口径与 C/H/O/N/P/S/K/Ca/Mg 九种大量元素正确，鲜重最多 O、干重最多 C、鲜重最多化合物为水的限定已在 pitfalls 同步。"
+    },
+    {
+      "no": 18,
+      "seq": 434,
+      "cardId": "P206-EXAM-0323",
+      "path": "sentenceParts.exclude",
+      "verdict": "通过",
+      "note": "k 偶同名、k 奇 sin↔cos 换名的对比表述正确，exclude 与 boundary、contrasts 口径一致，消除了“同名函数”以偏概全。"
+    },
+    {
+      "no": 19,
+      "seq": 409,
+      "cardId": "P206-EXAM-0307",
+      "path": "basisParts.contrastName",
+      "verdict": "通过",
+      "note": "把同义别名“取整函数”降为 contrasts[0]、正式对比改为真正近邻“四舍五入”，与卡内 boundary 及 sentence/exclude 自洽，[-1.2]=-2 而四舍五入为 -1 之例正确；另注：独立卡 P206-EXAM-0276“取整函数”尚未按其台账 fix 重写或与 0286 合并、仍与本卡互指，属另单待办，不影响本叶判定。"
+    },
+    {
+      "no": 20,
+      "seq": 397,
+      "cardId": "P206-EXAM-0298",
+      "path": "sentenceParts.judge",
+      "verdict": "通过",
+      "note": "分模型表述正确：C=C₀+aY 中收入 Y 为自变量，Y=C+I 收入决定式中 Y 为被决定的因变量，消除了“方向固定不可颠倒”的自相矛盾，judge 与 boundary/exclude 已同步。"
+    },
+    {
+      "no": 21,
+      "seq": 368,
+      "cardId": "P206-EXAM-0281",
+      "path": "basisParts.keyStep",
+      "verdict": "通过",
+      "note": "乘数推导与口径正确：0<a<1 下 k=1/(1−a)=ΔY/ΔI>1，1/a 不是乘数，a≤0 无放大；前提与 Y=C+I、C=C₀+aY 模型关系补齐，steps/boundary 等多叶一致。"
+    },
+    {
+      "no": 22,
+      "seq": 446,
+      "cardId": "P206-EXAM-0333",
+      "path": "pitfalls",
+      "verdict": "通过",
+      "note": "第二象限 cosα=−4/5、cos(π+α)=−cosα=4/5 计算正确，并保留未给象限时 cosα=±4/5、答案不唯一的说明，pitfalls 数组新增项无误。"
+    },
+    {
+      "no": 23,
+      "seq": 539,
+      "cardId": "P206-EXAM-0181",
+      "path": "howTested",
+      "verdict": "有疑问",
+      "note": "howTested 本叶已改对（去除脑保留脊髓后屈腿反射仍在、破坏脊髓后反射消失），但同卡 angles[0] 与 see[0] 仍残留旧错句“破坏脊髓后为何仍能完成屈腿反射”，与已改的 howTested、motherQuestions[0]、logic.signal、sentenceParts.recognize 直接矛盾；需把 angles[0]、see[0] 两叶同步为新表述后再回写，否则同卡自相矛盾（台账 fix 漏列这两个派生重复字段）。"
+    },
+    {
+      "no": 24,
+      "seq": 325,
+      "cardId": "P206-EXAM-0050",
+      "path": "sentenceParts.recognize",
+      "verdict": "通过",
+      "note": "recognize 由碎片名“彼此间相互作用”改为“系统”，与现卡名、logic.candidate 及 sentence 一致；全库精确卡名“系统”仅本卡，其余为生态系统、血液循环系统等不同概念，检索不冲突。"
+    },
+    {
+      "no": 25,
+      "seq": 335,
+      "cardId": "P206-EXAM-0069",
+      "path": "basis",
+      "verdict": "通过",
+      "note": "双口径换算正确（3.9–6.1 mmol/L≈0.70–1.10 g/L；0.8–1.2 g/L≈4.44–6.67 mmol/L，按葡萄糖摩尔质量 180 g/mol），并说明二者为不同参考口径而非单位等价、餐后可短暂升高，basis 与 steps/sentence 已同步。"
+    }
+  ]
+}

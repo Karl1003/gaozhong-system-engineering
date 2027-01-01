@@ -2344,7 +2344,7 @@
         "(2) 已知 CC₁=2、线面角 45° → 先设 AC=BC=2t 定出边长，再求点到平面距离"
       ],
       "think": "先判题型与考法「立几·线面角」，再选工具「中位线定理＋建系算线面角」",
-      "basis": "第(1)问用中位线找平行线，第(2)问建系、用线面角公式定 t；检查：线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 x 坐标 1，不是 ED 长度 √2；工具：中位线定理＋建系算线面角",
+      "basis": "第(1)问用中位线找平行线，第(2)问建系、用线面角公式定 t；检查：线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 y 坐标 1（平面 BCC₁B₁ 为 y=0），不是 ED 长度 √2；工具：中位线定理＋建系算线面角",
       "sentenceParts": {
         "recognize": "看到直三棱柱：侧棱 CC₁⊥底面，∠ACB=90° ⇒ CA、CB、CC₁ 两两垂直，先想题目模型「立体几何·直三棱柱线面平行与点面距离（线面角定参）」。",
         "judge": "发现「第(1)问用中位线找平行线，第(2)问建系、用线面角公式定 t」，就选工具「中位线定理＋建系算线面角」。",
@@ -2356,16 +2356,16 @@
         "tool": "中位线定理＋建系算线面角",
         "criterion": "第(1)问用中位线找平行线，第(2)问建系、用线面角公式定 t",
         "boundary": "适用于直三棱柱中中位线证平行、建系由线面角定参；若求二面角或外接球，改走对应空间角/球模型。",
-        "check": "线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 x 坐标 1，不是 ED 长度 √2。"
+        "check": "线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 y 坐标 1（平面 BCC₁B₁ 为 y=0），不是 ED 长度 √2。"
       },
       "steps": [
         "(1) 连接 BC₁，在 △ABC₁ 中 D、E 分别为 AB、AC₁ 的中点 ⇒ DE∥BC₁；DE⊄平面 BCC₁B₁，BC₁⊂平面 BCC₁B₁ ⇒ DE∥平面 BCC₁B₁",
         "(2) 设 AC=BC=2t；以 C 为原点、CB 为 x 轴、CA 为 y 轴、CC₁ 为 z 轴：D(t,t,0)，E(0,t,1)，ED=(t,0,−1)",
         "平面 ACC₁A₁ 的法向量 n=(1,0,0)；线面角 45° ⇒ |ED·n|/(|ED||n|)=sin45° ⇒ t/√(t²+1)=√2/2 ⇒ t=1",
-        "DE∥平面 BCC₁B₁，线到面距离等于点 D 到面距离；平面 BCC₁B₁ 是 x=0，D(1,1,0) 到其距离为 1"
+        "DE∥平面 BCC₁B₁，线到面距离等于点 D 到面距离；平面 BCC₁B₁ 是 y=0（B、C、C₁、B₁ 的 y 坐标均为 0），D(1,1,0) 到其距离为 |y_D|=1"
       ],
       "answerForm": "(1) 证明见解析；(2) 1",
-      "answerCheck": "线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 x 坐标 1，不是 ED 长度 √2。",
+      "answerCheck": "线面角用 sinθ=|cos⟨ED,n⟩|；距离是 D 的 y 坐标 1（平面 BCC₁B₁ 为 y=0），不是 ED 长度 √2。",
       "pitfalls": [
         "证线面平行漏写「DE 不在平面内」",
         "线面角公式把 sin 写成 cos",
@@ -2648,7 +2648,7 @@
         "(2) 奇函数 ⇒ f(0)=0，x>0 时 f(x)=−2^(−x)；分段得 x<0 时 D(x)=(0,−x)，x=0 时 D(x)=(−∞,0)，x>0 时 D(x)=(−∞,−x]∪(0,+∞)",
         "因 x₁x₂≠0 故 f(x₁),f(x₂)≠0；f(x₁)≤f(x₂) 分三类：都负（0<x₁≤x₂）、一负一正（x₂<0<x₁）、都正（x₁≤x₂<0），逐一代入 D 区间验证 D(x₂)⊆D(x₁)",
         "(3)(i) 反证 f(0)<1：取 t∈(−1,0) 使 f(t)≥f(0)，由① D(t)⊆D(0)；取 d₀=−t/2∈(0,1/2)，因 t/2>t 且 x<0 时 2^x 递增，d₀∈D(t)⊆D(0)；但 0<d₀<1，由② f(d₀)<f(0)，即 d₀∉D(0)，矛盾 ⇒ f(0)≥1",
-        "(3)(ii) 先证 x>0 时 f(x)≤0：假设 f(x₀)>0，取 x₁<0 使 f(x₁)≤f(x₀)，由① D(x₀)⊆D(x₁)⊆[0,+∞)，从而 −x₀∉D(x₀) ⇒ f(0)≤f(x₀)，结合②得 x₀≥1；再取 x₂<x₃<0 构造位移 d=x₀−x₃ 推出 (0,1) 内存在 u 使 f(u)>0，与②矛盾",
+        "(3)(ii) 先证 x>0 时 f(x)≤0：反设存在 x₀>0 使 f(x₀)>0。取充分小的 x₁<0 使 2^{x₁}=f(x₁)≤f(x₀)，由①得 D(x₀)⊆D(x₁)；而 x₁<0 时 D(x₁)=(0,−x₁)⊂(0,+∞)，故 −x₀∉D(x₀)，即 f(0)≤f(x₀)；若 0<x₀<1，由② f(x₀)<f(0)=0 与 f(x₀)>0 矛盾，故 x₀≥1。再取 u∈(0,1)（如 u=1/2），选充分小的 x₃<0 使 2^{x₃}<f(x₀)，并令 x₂=x₃−(x₀−u)<x₃<0；令 d=x₀−x₃，则 x₃+d=x₀ 且 f(x₀)>f(x₃)，故 d∈D(x₃)。又 x₂<x₃ ⇒ f(x₂)<f(x₃)，由① D(x₃)⊆D(x₂)，故 d∈D(x₂)，于是 f(x₂+d)>f(x₂)=2^{x₂}>0；而 x₂+d=x₀−(x₃−x₂)=u∈(0,1)，即 f(u)>0，与② f(u)<f(0)=0 矛盾。因此 x>0 时 f(x)≤0。",
         "再证递增：∀x₀>0,d>0，取 x₄<−d，则 f(x₄)>0≥f(x₀) ⇒ D(x₄)⊆D(x₀)；x₄+d>x₄ 且均在 x<0 段 ⇒ f(x₄+d)>f(x₄) ⇒ d∈D(x₄)⊆D(x₀)，即 f(x₀+d)>f(x₀)，故 f 在 (0,+∞) 单调递增"
       ],
       "answerForm": "(1) (0,3/2)；(2)(3) 证明见解析",
@@ -2693,7 +2693,7 @@
       "compositeIds": [],
       "see": [
         "题干核反应：³⁹ᵃY + ¹_bX → ⁹⁰₃₉Y，问 X 是什么、a/b 是多少",
-        "待定：X 的上标 1、下标 b；反应物 Y 的上标 a、下标 39",
+        "待定：X 的下标 b、反应物 Y 的上标 a（X 的质量数 1 为题面已给，不是未知量）。",
         "出口：分别列质量数守恒与电荷数守恒，先求 b 再判 X"
       ],
       "think": "先判题型「核反应方程配平」，锁定考法「质量数/电荷数守恒」",
@@ -3250,7 +3250,7 @@
       "basis": "甲：½mv₀²+2mgR=½mv₁²→v₁=√(6gR)；乙：½·2m v₀₂²=2mg·2R+½·2m(√(2gR))²→v₀₂=√(6gR)，A 错；半圈时间相同→周期相同，B 对；除端点外速率不同→转角不同→连线不总过圆心，C 错；端点支持力 7mg/2mg/14mg 不等，其他位置不共线→合力恒不为 0，D 对。答案 BD。",
       "sentenceParts": {
         "recognize": "看到光滑竖直圆环+两球端点出发+半圈同时，先想题目模型「竖直圆环·机械能守恒与向心力对称性」。",
-        "judge": "发现求乙初速就用机械能守恒和端点速度；发现判断周期就用半圈时间相同；发现判断任意时刻共线/对环合力，就检查速率与支持力是否随位置同步。",
+        "judge": "发现求乙初速就用机械能守恒和端点速度；发现判断周期就用半圈时间相同；发现判断任意时刻共线/对环合力，就检查速率与支持力是否随位置同步；乙的端点速率由半圈同时＋左右镜像与时间反演确定。",
         "exclude": "若把圆环内运动当匀速圆周，排除；若由半圈时间相同直接外推任意时刻连线过圆心，排除；若说对环合力恒为零，与质量不同/不共线矛盾，排除。"
       },
       "logic": {
@@ -3263,7 +3263,7 @@
       },
       "steps": [
         "甲最高→最低：½mv₀²+2mgR=½mv₁²→v₁=√(6gR)",
-        "乙最低→最高：½·2m v₀₂²=2mg·2R+½·2m(√(2gR))²→v₀₂=√(6gR)（A 错）",
+        "先由半圈同时＋左右镜像与时间反演定乙的端点速率：乙在最高点速率等于甲最高点初速率 √(2gR)、乙最低点初速率等于甲到最低点的 √(6gR)；再对乙最低→最高列能量守恒：½·2m v₀₂²=2mg·2R+½·2m(√(2gR))²→v₀₂=√(6gR)（A 错）",
         "两球均半圈且同时→周期相同（B 对）",
         "除端点外速率不同→角位移不同步→连线不总过圆心（C 错）",
         "端点支持力：甲最低 7mg、最高 mg；乙最高 2mg、最低 14mg，不相同；一般位置不共线→合力恒不为 0（D 对）",
@@ -3378,7 +3378,7 @@
         "测电阻率",
         "螺旋测微器",
         "伏安法",
-        "U-I图像",
+        "U-I图像/U–IL图像（普通 U-I 斜率为 R；本题横轴为 IL，斜率 k=4ρ/(πd²)）；U–IL斜率；伏安特性曲线",
         "误差"
       ],
       "typeCardId": "QT-WL-EXPLAB",
@@ -3399,7 +3399,7 @@
         "model": "实验·测电阻率（读数/电路/图像/误差）",
         "tool": "读数+电阻定律+图像斜率",
         "criterion": "d=0.500mm；ρ=πUd²/(4IL)；k=4ρ/(πd²)",
-        "boundary": "适用于螺旋测微器+伏安法+U-I 图像求 ρ；若测电源电动势/内阻或电表改装，改走对应电学实验模型。",
+        "boundary": "适用于螺旋测微器+伏安法+U–IL（横轴为 IL，非普通 U-I）图像求 ρ；若测电源电动势/内阻或电表改装，改走对应电学实验模型。",
         "check": "估读位、π/4、斜率取点、误差结论"
       },
       "steps": [
@@ -3686,7 +3686,7 @@
         "④k>3：甲先滑左斜面返回追乙，乙未到 B；3h/|v甲|+2|v甲|/a<h/v乙→k³−21k²+19k−23>0"
       ],
       "answerForm": "（1）√(2gh)（2）2km√(2gh)/(1+k)（3）0<k≤1：k³+3k²+35k−31>0；1<k<3：3k³+k²+25k−37<0；k>3：k³−21k²+19k−23>0",
-      "answerCheck": "三段不等式与官方答案页一致；k=1 含在第一段；数值近似 0.814≤k≤1.209 或 k≥20.1。",
+      "answerCheck": "三段不等式与官方答案页一致；k=1 含在第一段；数值近似（临界根）：0.8136<k<1.2093（k=1 属第一段，多项式>0）或 k>20.1122；临界根取等号时严格不等式不成立，端点归属以 answerForm 的分段不等式为准。",
       "pitfalls": [
         "只做 0<k<1",
         "斜面加速度用 g 而非 g sin30°",
@@ -4030,7 +4030,7 @@
       "subject": "化学",
       "subjectCode": "HX",
       "modelKey": "hx-model-06",
-      "name": "晶胞·KPF₆",
+      "name": "晶胞结构·均摊与密度计算",
       "familyId": "hx-晶胞",
       "familyName": "晶胞",
       "questionIds": [
@@ -4040,7 +4040,7 @@
         6
       ],
       "knowledge": "晶体结构与性质（晶胞计算）",
-      "short": "晶胞·KPF₆",
+      "short": "晶胞结构·均摊与密度计算",
       "toolName": "均摊法",
       "aliases": [
         "晶体结构与性质（晶胞计算）"
@@ -4429,7 +4429,11 @@
       "short": "有机实验·产率",
       "toolName": "控制变量法",
       "aliases": [
-        "有机实验（黄酮醇制备：装置、氛围、产率分析）"
+        "有机实验产率分析",
+        "对照实验找变量",
+        "冷凝水下进上出",
+        "氮气保护防氧化",
+        "黄酮醇合成"
       ],
       "typeCardId": "QT-HX-CHOICE",
       "compositeIds": [],
@@ -4557,7 +4561,12 @@
       "short": "电化学·质子膜",
       "toolName": "电子守恒法",
       "aliases": [
-        "电化学（光电化学还原硝酸根制铵、脉冲偏压）"
+        "质子交换膜电解",
+        "电化学质量变化计算",
+        "电子守恒法",
+        "电极反应式书写",
+        "硝酸根还原制铵",
+        "脉冲偏压"
       ],
       "typeCardId": "QT-HX-CHOICE",
       "compositeIds": [
@@ -4677,7 +4686,7 @@
       "subject": "化学",
       "subjectCode": "HX",
       "modelKey": "hx-model-16",
-      "name": "化工流程·磷酸铁",
+      "name": "化工流程·物质流向与杂质判断",
       "familyId": "hx-化工流程",
       "familyName": "化工流程",
       "questionIds": [
@@ -4687,10 +4696,14 @@
         16
       ],
       "knowledge": "化工流程（赤铁矿制备电池级磷酸铁）",
-      "short": "化工流程·磷酸铁",
+      "short": "化工流程·物质流向与杂质判断",
       "toolName": "终始态分析法",
       "aliases": [
-        "化工流程（赤铁矿制备电池级磷酸铁）"
+        "化工流程题",
+        "物质流向分析",
+        "Ksp计算与滤液成分",
+        "Fe∶P比判断含铁杂质",
+        "赤铁矿制磷酸铁"
       ],
       "typeCardId": "QT-HX-INDUSTRY",
       "compositeIds": [
@@ -4760,7 +4773,12 @@
       "short": "有机合成·路线",
       "toolName": "逆合成推断法",
       "aliases": [
-        "有机合成推断（某类激酶抑制剂的合成中间体 E）"
+        "有机合成推断",
+        "官能团转化",
+        "手性碳判断",
+        "质谱差量推结构",
+        "NaBH₄选择性还原",
+        "合成路线产率评价"
       ],
       "typeCardId": "QT-HX-ORGANIC",
       "compositeIds": [
@@ -4830,7 +4848,12 @@
       "short": "制备实验·产率",
       "toolName": "分离模型法",
       "aliases": [
-        "实验制备（无水三氟甲磺酸镁的制备与产率计算）"
+        "制备实验产率计算",
+        "限量试剂法",
+        "尾气吸收与AgCl检验",
+        "冰水浴防过热",
+        "乙醚煮沸提纯",
+        "三氟甲磺酸镁制备"
       ],
       "typeCardId": "QT-HX-EXPLAB",
       "compositeIds": [
@@ -4899,7 +4922,12 @@
       "short": "反应热·球磨平衡",
       "toolName": "三段式法",
       "aliases": [
-        "反应热与化学平衡（球磨反应制高纯度氢气）"
+        "盖斯定律ΔH计算",
+        "平均速率与浓度商Qc",
+        "活化能与反应机理",
+        "球磨机械化学",
+        "固气分离提纯",
+        "氨气制氢"
       ],
       "typeCardId": "QT-HX-PRINCIPLE",
       "compositeIds": [
@@ -4967,7 +4995,11 @@
       "short": "绿色生产·选非",
       "toolName": "分类判据法",
       "aliases": [
-        "生态工程与绿色低碳生产（十五五规划要求）"
+        "绿色低碳",
+        "生态工程 选非题",
+        "不符合绿色生产",
+        "资源循环利用",
+        "桑基鱼塘 物质循环"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [],
@@ -5031,7 +5063,11 @@
       "short": "信息传递·辨同",
       "toolName": "模型匹配法",
       "aliases": [
-        "细胞间信息交流（信号分子与膜受体）"
+        "细胞间信息交流",
+        "信号分子 膜受体",
+        "神经递质 突触后膜",
+        "胰岛素 靶细胞受体",
+        "最相似 模型匹配"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [],
@@ -5095,7 +5131,11 @@
       "short": "类器官·推断",
       "toolName": "概念边界法",
       "aliases": [
-        "类器官（干细胞分化与培养条件）"
+        "类器官 干细胞分化",
+        "动物细胞钾离子浓度",
+        "结构与功能相适应",
+        "新情境选择题",
+        "定向分化 胰岛B细胞"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [],
@@ -5159,7 +5199,11 @@
       "short": "光合固碳·选非",
       "toolName": "因果链分析法",
       "aliases": [
-        "生物固定与光合作用（光反应与暗反应的关系）"
+        "光合作用 光反应暗反应",
+        "ATP NADPH 反馈抑制",
+        "蓝细菌 生产者 碳循环",
+        "生物固碳",
+        "CO2浓度 温度 光合速率"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -5225,7 +5269,11 @@
       "short": "信号链·推断",
       "toolName": "信息流追踪法",
       "aliases": [
-        "细胞信号传导（线粒体 DNA 与 cGAMP）"
+        "细胞信号传导",
+        "cGAMP 线粒体DNA",
+        "自由扩散 带电分子",
+        "细胞间信息交流",
+        "抗病毒蛋白 基因表达"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [],
@@ -5289,7 +5337,11 @@
       "short": "免疫细胞·辨析",
       "toolName": "概念边界法",
       "aliases": [
-        "免疫细胞分化与吞噬作用"
+        "巨噬细胞 胞吞",
+        "溶酶体 水解酶",
+        "细胞凋亡 区别",
+        "内环境 细胞因子 分化",
+        "全能性 浆细胞 抗体"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -5355,7 +5407,11 @@
       "short": "酶促表格·判断",
       "toolName": "表格读图法",
       "aliases": [
-        "酶活性探究（底物浓度、温度、酶浓度的影响）"
+        "酶活性 底物浓度",
+        "最适温度 37℃",
+        "酶浓度 限制因素",
+        "反应速率 平台期",
+        "表格数据分析 酶促反应"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [],
@@ -5420,7 +5476,11 @@
       "short": "调控链·推导",
       "toolName": "调控链推断法",
       "aliases": [
-        "基因表达调控与果实成熟（转录因子与激素）"
+        "基因表达调控",
+        "转录因子 抑制",
+        "乙烯 果实成熟",
+        "ACO1 MYB73 ARF2A",
+        "调控链 负负得正"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -5485,7 +5545,11 @@
       "short": "NIPT·选非",
       "toolName": "限定词排除法",
       "aliases": [
-        "产前检查（NIPT 与遗传病筛查）"
+        "NIPT 无创产前筛查",
+        "染色体非整倍体 13三体",
+        "遗传病筛查范围",
+        "绝对化词语 选非",
+        "羊水穿刺 有创"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [],
@@ -5549,7 +5613,11 @@
       "short": "柱形图·对照",
       "toolName": "读图对照法",
       "aliases": [
-        "群落演替与光合特性（芒萁的光饱和点与净光合速率）"
+        "柱形图 数据分析",
+        "光饱和点 净光合速率",
+        "群落演替 光照",
+        "移栽 生物量积累",
+        "芒萁"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -5615,7 +5683,11 @@
       "short": "抗衰老·选非",
       "toolName": "变量区分法",
       "aliases": [
-        "细胞衰老与基因改造（FOXO3 与 SRCs）"
+        "细胞衰老 特征",
+        "FOXO3 蛋白稳定性",
+        "基因表达水平",
+        "衰老标志物",
+        "变量区分 选非"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [],
@@ -5679,7 +5751,11 @@
       "short": "免疫治疗·选非",
       "toolName": "概念边界法",
       "aliases": [
-        "免疫治疗（工程菌表达新抗原与特异性免疫）"
+        "肿瘤免疫治疗",
+        "新抗原 工程菌 益生菌",
+        "免疫监视 免疫清除",
+        "树突状细胞 抗原呈递",
+        "辅助性T细胞 特异性免疫"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -5745,7 +5821,11 @@
       "short": "寄生生态·选非",
       "toolName": "生态位概念法",
       "aliases": [
-        "寄生与根际微生物群落（菟丝子—大豆关系）"
+        "种间关系 寄生",
+        "生态位 生态位分化",
+        "根际微生物群落 根瘤菌",
+        "镰刀菌 病原菌",
+        "黄酮 防御反应"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [],
@@ -5809,7 +5889,11 @@
       "short": "易位图像·判断",
       "toolName": "图像识读法",
       "aliases": [
-        "染色体结构变异（易位）与细胞分裂"
+        "染色体结构变异 易位",
+        "减数分裂 联会 四分体",
+        "有丝分裂与减数分裂区别",
+        "配子类型 自由组合",
+        "染色体图像识别"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -5875,7 +5959,11 @@
       "short": "嫁接实验·对照",
       "toolName": "对照实验法",
       "aliases": [
-        "植物系统获得性抗性（SAR）与 NHP 信号分子"
+        "嫁接实验 对照",
+        "单一变量 对照组",
+        "NHP 信号分子运输",
+        "系统获得性抗性 SAR",
+        "接穗 砧木 实验推断"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -5942,7 +6030,11 @@
       "short": "脑机接口·判断",
       "toolName": "功能定位法",
       "aliases": [
-        "脑机接口（BCI）与神经调节、语言中枢"
+        "脑机接口 脑电信号",
+        "大脑皮层言语区 S区 W区",
+        "书写中枢 运动性语言中枢",
+        "神经元 神经胶质细胞",
+        "神经调节 功能定位"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -6008,7 +6100,11 @@
       "short": "分离比·分析",
       "toolName": "分离比分析法",
       "aliases": [
-        "遗传规律（基因互作与连锁互换）"
+        "基因自由组合定律",
+        "连锁互换 判别",
+        "分离比 加权计算",
+        "AA Aa aa 1:2:1",
+        "遗传概率 圆粒皱粒"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -6074,7 +6170,11 @@
       "short": "引物酶切·判断",
       "toolName": "酶切图谱法",
       "aliases": [
-        "基因工程（PCR 引物设计与限制酶选择）"
+        "PCR引物设计",
+        "限制酶 酶切位点",
+        "启动子 转录方向 正向连接",
+        "质粒 标记基因 AmpR",
+        "基因工程 载体构建"
       ],
       "typeCardId": "QT-SW-CHOICE",
       "compositeIds": [
@@ -6140,7 +6240,11 @@
       "short": "基因定位·交集",
       "toolName": "交集定位法",
       "aliases": [
-        "基因定位（人—鼠体细胞杂交与荧光原位杂交）"
+        "基因定位 体细胞杂交",
+        "人鼠融合细胞 电泳",
+        "荧光原位杂交 FISH",
+        "有丝分裂中期 姐妹染色单体",
+        "表观遗传 甲基化"
       ],
       "typeCardId": "QT-SW-EXPLAB",
       "compositeIds": [
@@ -6206,7 +6310,11 @@
       "short": "种群生态·作答",
       "toolName": "材料对应法",
       "aliases": [
-        "种间关系与生态位（黑背鸥与南露脊鲸）"
+        "生态位 发生改变",
+        "密度制约因素",
+        "捕食的生态学意义",
+        "就地保护 自然保护区",
+        "种间关系 协同进化"
       ],
       "typeCardId": "QT-SW-FILL",
       "compositeIds": [
@@ -6271,7 +6379,11 @@
       "short": "实验设计·验证",
       "toolName": "实验思路法",
       "aliases": [
-        "泛素连接酶 Ubl 调控玉米低温响应与磷吸收"
+        "实验思路设计",
+        "对照实验 单一变量 观测指标",
+        "泛素连接酶 靶蛋白降解",
+        "负相关 验证实验",
+        "基因通过控制酶控制性状"
       ],
       "typeCardId": "QT-SW-EXPLAB",
       "compositeIds": [
@@ -6336,7 +6448,11 @@
       "short": "碱基编辑·匹配",
       "toolName": "条件匹配法",
       "aliases": [
-        "碱基编辑器（ABE）与基因编辑治疗"
+        "碱基编辑器 ABE",
+        "sgRNA 序列 反向互补",
+        "编辑效率 位点①②",
+        "造血干细胞 镰状细胞贫血",
+        "心肌特异性启动子"
       ],
       "typeCardId": "QT-SW-EXPLAB",
       "compositeIds": [
@@ -6403,7 +6519,10 @@
       "short": "信息类·选非",
       "toolName": "定位比对法",
       "aliases": [
-        "信息类文本阅读（人物通讯＋科研报道：筛选并整合文中信息）"
+        "信息类文本阅读 选非题",
+        "不正确的一项",
+        "筛选整合信息",
+        "选项比对"
       ],
       "typeCardId": "QT-YW-INFO",
       "compositeIds": [
@@ -6469,7 +6588,10 @@
       "short": "信息类·辨正",
       "toolName": "逻辑校验法",
       "aliases": [
-        "信息类文本阅读（信息比对与逻辑推断）"
+        "信息类文本 选正确项",
+        "逻辑推断",
+        "过度引申",
+        "偷换时态 扩大范围"
       ],
       "typeCardId": "QT-YW-INFO",
       "compositeIds": [
@@ -6535,7 +6657,10 @@
       "short": "新闻特点·选恰",
       "toolName": "文体特征分析法",
       "aliases": [
-        "信息类文本阅读（新闻作品写作特点分析）"
+        "新闻作品写作特点",
+        "人物通讯 引语作用",
+        "新闻要素",
+        "文体特征分析"
       ],
       "typeCardId": "QT-YW-INFO",
       "compositeIds": [
@@ -6601,7 +6726,10 @@
       "short": "领跑表现·概括",
       "toolName": "要点分层法",
       "aliases": [
-        "信息类文本阅读（概括要点：中国深渊科考转向“领跑”的表现）"
+        "信息类 概括要点",
+        "分点概括",
+        "原因/表现/对策",
+        "跨段整合"
       ],
       "typeCardId": "QT-YW-INFO",
       "compositeIds": [
@@ -6667,7 +6795,10 @@
       "short": "采访问题·设计",
       "toolName": "情境任务法",
       "aliases": [
-        "信息类文本阅读（基于文本提出采访问题并说明理由）"
+        "采访问题设计",
+        "情境任务题",
+        "提问题并说明理由",
+        "开放题 采访"
       ],
       "typeCardId": "QT-YW-INFO",
       "compositeIds": [
@@ -6732,7 +6863,9 @@
       "short": "小说鉴赏·选非",
       "toolName": "文本细读法",
       "aliases": [
-        "文学类文本阅读（小说内容与艺术特色分析鉴赏）"
+        "小说 内容与艺术特色 选非",
+        "小说鉴赏选择题",
+        "人物心理 艺术效果"
       ],
       "typeCardId": "QT-YW-LIT",
       "compositeIds": [
@@ -6798,7 +6931,10 @@
       "short": "画线句·理解",
       "toolName": "语境还原法",
       "aliases": [
-        "文学类文本阅读（画线句理解与分析）"
+        "画线句子含意",
+        "句子理解题",
+        "语境还原",
+        "人物心理分析"
       ],
       "typeCardId": "QT-YW-LIT",
       "compositeIds": [
@@ -6864,7 +7000,10 @@
       "short": "真切感·分析",
       "toolName": "表达效果分析法",
       "aliases": [
-        "文学类文本阅读（分析描写真切感的表达方式）"
+        "表达效果分析",
+        "描写手法赏析",
+        "感官描写 细节描写",
+        "真切感 感染力"
       ],
       "typeCardId": "QT-YW-LIT",
       "compositeIds": [
@@ -6929,7 +7068,10 @@
       "short": "语境补写·列文",
       "toolName": "语境补写法",
       "aliases": [
-        "文学类文本阅读（语境补写：符合人物与情境的文字）"
+        "语境补写",
+        "小说补写句子",
+        "举动 心理描写",
+        "衔接自然"
       ],
       "typeCardId": "QT-YW-LIT",
       "compositeIds": [
@@ -6994,7 +7136,10 @@
       "short": "文言·断句",
       "toolName": "句法切分法",
       "aliases": [
-        "文言文阅读（断句）"
+        "文言文断句",
+        "断句技巧",
+        "主谓结构 虚词标志",
+        "断句字母"
       ],
       "typeCardId": "QT-YW-CLASSICAL",
       "compositeIds": [
@@ -7031,7 +7176,7 @@
       "answerCheck": "是否恰好三处；每处断开后是否各自结构完整、句意通顺；是否把“若果行此”拆碎或把“郑国实赖之”拆开。",
       "pitfalls": [
         "看到“若”就断在“若”前，把“若果行此”拆碎",
-        "把“其实”误当现代汉语连词，在“其”前或“实”后乱断",
+        "误把“其郑国实赖之”中的“其”“实”当成相邻的“其实”而在“其”前或“实”后乱断：二者被“郑国”隔开，并无相邻“其实”；“其郑国实赖之”是完整主谓宾，应在“郑国”与“实”之间（F处）、“实”与“赖之”之间（G处）保持不断，E处“若果行此”之后是正确断点，断后为“其郑国实赖之”，勿在E处前乱断。",
         "只断两处或断四处，不符合“三处”要求"
       ],
       "reviewStatus": "draft",
@@ -7060,7 +7205,10 @@
       "short": "文言实词·比较",
       "toolName": "课内迁移法",
       "aliases": [
-        "文言文阅读（实词与课内文言词义、用法比较）"
+        "文言实词",
+        "一词多义 词类活用",
+        "课内实词比较",
+        "善 药 身 富"
       ],
       "typeCardId": "QT-YW-CLASSICAL",
       "compositeIds": [
@@ -7126,7 +7274,10 @@
       "short": "文言概述·选非",
       "toolName": "细节比对法",
       "aliases": [
-        "文言文阅读（内容概述与细节比对）"
+        "文言文内容概述",
+        "概括分析 选非",
+        "细节比对",
+        "罢之 北击"
       ],
       "typeCardId": "QT-YW-CLASSICAL",
       "compositeIds": [
@@ -7192,7 +7343,10 @@
       "short": "文言翻译·落实",
       "toolName": "直译落实法",
       "aliases": [
-        "文言文阅读（句子翻译）"
+        "文言文翻译",
+        "直译 留换补调",
+        "关键词翻译",
+        "句子翻译"
       ],
       "typeCardId": "QT-YW-CLASSICAL",
       "compositeIds": [
@@ -7256,7 +7410,10 @@
       "short": "材料印证·观点",
       "toolName": "观点证据匹配法",
       "aliases": [
-        "文言文阅读（多材料比对与观点论证）"
+        "多材料论证",
+        "观点与材料",
+        "能否印证 开放题",
+        "西门豹治邺"
       ],
       "typeCardId": "QT-YW-CLASSICAL",
       "compositeIds": [
@@ -7320,7 +7477,10 @@
       "short": "诗歌赏析·选非",
       "toolName": "意象分析法",
       "aliases": [
-        "古代诗歌阅读（内容与表达技巧赏析）"
+        "古代诗歌鉴赏 选非",
+        "诗歌内容与手法",
+        "意象分析",
+        "司马光 风"
       ],
       "typeCardId": "QT-YW-POETRY",
       "compositeIds": [
@@ -7386,7 +7546,10 @@
       "short": "诗与歌词·求同",
       "toolName": "求同比较法",
       "aliases": [
-        "古代诗歌阅读（与流行歌词比较，分析写风手法相通之处）"
+        "诗歌比较阅读",
+        "与歌词比较 相通之处",
+        "求同比较",
+        "写风手法"
       ],
       "typeCardId": "QT-YW-POETRY",
       "compositeIds": [
@@ -7451,7 +7614,10 @@
       "short": "情境默写·定位",
       "toolName": "情境定位法",
       "aliases": [
-        "名篇名句默写（情境式默写）"
+        "情境式默写",
+        "名篇名句默写",
+        "理解性默写",
+        "易错字"
       ],
       "typeCardId": "QT-YW-DICTATION",
       "compositeIds": [],
@@ -7480,7 +7646,7 @@
         "（1）《望海潮》写街巷河桥、房舍宅院且用“翠幕”：烟柳画桥，风帘翠幕",
         "（2）《书愤》颔联写夜雪、秋风且对举：楼船夜雪瓜洲渡，铁马秋风大散关",
         "（3）示例：舟遥遥以轻飏，风飘飘而吹衣（亦可用“天朗气清，惠风和畅”“清风徐来，水波不兴”等）",
-        "检查易错字：烟柳、风帘、瓜洲（不是洲？是“洲”）、大散关、轻飏；不写错别字"
+        "检查易错字：烟柳、风帘、瓜洲（“洲”带三点水，勿写作“瓜州”）、大散关、轻飏；不写错别字"
       ],
       "answerForm": "（1）烟柳画桥 风帘翠幕（2）楼船夜雪瓜洲渡 铁马秋风大散关（3）示例：舟遥遥以轻飏 风飘飘而吹衣（或“天朗气清 惠风和畅”“清风徐来 水波不兴”等）",
       "answerCheck": "每空是否对应情境；是否错字、漏字、添字；第（3）题是否出自古代散文且两句写风；第（1）题“风帘翠幕”还是“翠幕风帘”。",
@@ -7515,7 +7681,10 @@
       "short": "错别字·辨析",
       "toolName": "字义辨析法",
       "aliases": [
-        "语言文字运用（错别字辨析与改正）"
+        "错别字辨析",
+        "改正错别字",
+        "形旁 字义",
+        "竟竞 暮幕 行形 爆曝"
       ],
       "typeCardId": "QT-YW-LANGUAGE",
       "compositeIds": [
@@ -7580,7 +7749,10 @@
       "short": "语句复位·排序",
       "toolName": "语序衔接法",
       "aliases": [
-        "语言文字运用（语句复位与语序衔接）"
+        "语句排序",
+        "语句复位",
+        "衔接连贯",
+        "语序排列"
       ],
       "typeCardId": "QT-YW-LANGUAGE",
       "compositeIds": [
@@ -7646,7 +7818,10 @@
       "short": "病句·修改",
       "toolName": "语法诊断法",
       "aliases": [
-        "语言文字运用（病句辨析与修改）"
+        "病句辨析与修改",
+        "句式杂糅",
+        "成分残缺",
+        "修改病句"
       ],
       "typeCardId": "QT-YW-LANGUAGE",
       "compositeIds": [
@@ -7710,7 +7885,10 @@
       "short": "热词释义·造句",
       "toolName": "语境归纳法",
       "aliases": [
-        "语言文字运用（词语释义：为热词拟定义项并造句）"
+        "词语释义",
+        "给热词定义",
+        "义项 例句",
+        "出片"
       ],
       "typeCardId": "QT-YW-LANGUAGE",
       "compositeIds": [
@@ -7774,7 +7952,10 @@
       "short": "作文·词语变化",
       "toolName": "材料审题法",
       "aliases": [
-        "写作（材料作文：成长过程中对某一词语理解的变化）"
+        "材料作文",
+        "词语理解变化",
+        "成长类作文",
+        "青年 时代"
       ],
       "typeCardId": "QT-YW-ESSAY",
       "compositeIds": [
@@ -7839,7 +8020,10 @@
       "short": "听力·身份判断",
       "toolName": "身份场景推断法",
       "aliases": [
-        "听力理解（第一节"
+        "听力 人物身份判断",
+        "Who is the man",
+        "入职接待 办门禁卡 参观",
+        "听力场景 职业推断"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -7901,7 +8085,10 @@
       "short": "听力·场景判断",
       "toolName": "身份场景推断法",
       "aliases": [
-        "听力理解（第一节"
+        "听力 地点场景判断",
+        "Where does the conversation take place",
+        "restaurant 餐厅 roast beef chef",
+        "场景词 吃不下"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -7963,7 +8150,10 @@
       "short": "听力·主旨概括",
       "toolName": "主旨概括法",
       "aliases": [
-        "听力理解（第一节"
+        "听力 主旨大意",
+        "What are the speakers talking about",
+        "报纸照片 fishermen photographer",
+        "共同话题"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8025,7 +8215,10 @@
       "short": "听力·建议推断",
       "toolName": "意图建议推断法",
       "aliases": [
-        "听力理解（第一节"
+        "听力 建议推断",
+        "What does the woman suggest",
+        "almost midnight long drive",
+        "go to sleep 睡觉"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8087,7 +8280,10 @@
       "short": "听力·目的判断",
       "toolName": "意图建议推断法",
       "aliases": [
-        "听力理解（第一节"
+        "听力 通话目的",
+        "Why does Sarah make the call",
+        "stuck on highway 改期",
+        "postpone meeting 推迟会议"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8149,7 +8345,10 @@
       "short": "听力·比较信息",
       "toolName": "比较信息定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 比较信息",
+        "different from London",
+        "relaxing manageable 持续压力",
+        "unlike 比较点"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8211,7 +8410,10 @@
       "short": "听力·原因定位",
       "toolName": "细节定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 原因定位",
+        "Why did Lisa originally come",
+        "three-month project law firm",
+        "originally 最初原因"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8273,7 +8475,10 @@
       "short": "听力·数字计算",
       "toolName": "数字计算法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 数字计算",
+        "total budget 总预算",
+        "twenty people 30 pounds",
+        "20×30=600 乘法"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8335,7 +8540,10 @@
       "short": "听力·细节定位",
       "toolName": "细节定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 细节定位 场合",
+        "What occasion",
+        "honor a staff member retiring",
+        "退休表彰 晚宴"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8397,7 +8605,10 @@
       "short": "听力·细节定位",
       "toolName": "细节定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 行动预测",
+        "What is the woman going to do",
+        "email detailed menu",
+        "I am on it 发菜单"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8460,7 +8671,10 @@
       "short": "听力·身份判断",
       "toolName": "身份场景推断法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 职业判断",
+        "What does Jenny do",
+        "pop star singer 歌声",
+        "AI voice 歌手"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8522,7 +8736,10 @@
       "short": "听力·态度判断",
       "toolName": "观点态度推断法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 观点态度",
+        "How does the woman feel",
+        "attractive new business model",
+        "positive 积极评价"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8584,7 +8801,10 @@
       "short": "听力·行动预测",
       "toolName": "行动预测法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 下一步动作",
+        "What will the man do next",
+        "Now let us play greatest hits",
+        "播放歌曲"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8646,7 +8866,10 @@
       "short": "听力·细节定位",
       "toolName": "细节定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 细节定位 发源地",
+        "What does Evans say about Babylonia",
+        "originated in cooking",
+        "食材原产地 蔬菜家畜"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8708,7 +8931,10 @@
       "short": "听力·时间对比",
       "toolName": "细节定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 最初看法",
+        "What did people initially think",
+        "known since 1920s medical texts",
+        "initially thought 医学文献"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8770,7 +8996,10 @@
       "short": "听力·同义转述",
       "toolName": "同义转述法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 同义转述",
+        "What do we know about Bottéro",
+        "confirmed about food",
+        "prove Hussey correct 证实观点"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8832,7 +9061,10 @@
       "short": "听力·细节定位",
       "toolName": "细节定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 实验规则 着装",
+        "What must the students wear",
+        "safety glasses at all times",
+        "protective glasses 护目镜"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8894,7 +9126,10 @@
       "short": "听力·应急规则",
       "toolName": "细节定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 应急处理",
+        "chemical container knocked over",
+        "Tell me immediately",
+        "报告老师 清理"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -8956,7 +9191,10 @@
       "short": "听力·目的推断",
       "toolName": "因果推断法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 目的推断",
+        "Why switch roles",
+        "ensure everyone gets practice",
+        "轮流练习 交换角色"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -9018,7 +9256,10 @@
       "short": "听力·规则细节",
       "toolName": "细节定位法",
       "aliases": [
-        "听力理解（第二节"
+        "听力 实验规则 提前完成",
+        "What to do if finish early",
+        "do not start new experiment",
+        "clean workspace thoroughly 清理工作台"
       ],
       "typeCardId": "QT-YY-LISTENING",
       "compositeIds": [],
@@ -9080,7 +9321,10 @@
       "short": "应用文·表格计数",
       "toolName": "表格定位法",
       "aliases": [
-        "阅读理解（应用文：体育场馆活动与周边配套信息获取）"
+        "应用文 表格计数",
+        "Which team play the most games",
+        "Stadium Events 逐行计数",
+        "Rams 三场"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [],
@@ -9142,7 +9386,10 @@
       "short": "应用文·距离定位",
       "toolName": "表格定位法",
       "aliases": [
-        "阅读理解（应用文：体育场馆活动与周边配套信息获取）"
+        "应用文 距离定位",
+        "Which hotel is nearest",
+        "right across the street",
+        "Nearby Hotels 最近"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [],
@@ -9204,7 +9451,10 @@
       "short": "应用文·规则定位",
       "toolName": "细节比对法",
       "aliases": [
-        "阅读理解（应用文：体育场馆活动与周边配套信息获取）"
+        "应用文 停车规则",
+        "want to park need to do",
+        "parking pass 提前下载",
+        "彩色停车券 大门"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [],
@@ -9266,7 +9516,10 @@
       "short": "记叙文·细节定位",
       "toolName": "细节定位法",
       "aliases": [
-        "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+        "记叙文 细节理解",
+        "How does Kevin get the meaning",
+        "use phone 手机查词",
+        "拒绝纸质词典"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [],
@@ -9328,7 +9581,10 @@
       "short": "记叙文·情感推断",
       "toolName": "情感推断法",
       "aliases": [
-        "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+        "记叙文 情感推断",
+        "How did Kevin feel",
+        "How can there be this many words",
+        "astonished 惊讶 神态"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [
@@ -9392,7 +9648,10 @@
       "short": "记叙文·推理判断",
       "toolName": "推理判断题",
       "aliases": [
-        "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+        "记叙文 推理判断",
+        "first dictionary 词典",
+        "pencil marks 做标记",
+        "上大学 被偷 推断"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [
@@ -9457,7 +9716,10 @@
       "short": "记叙文·主旨推断",
       "toolName": "主旨概括法",
       "aliases": [
-        "阅读理解（记叙文：纸质词典与电子设备查词、学习的本质）"
+        "记叙文 主旨大意",
+        "what has the author realized about learning",
+        "curiosity appetite 求知欲",
+        "not...but 转折"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [
@@ -9521,7 +9783,10 @@
       "short": "说明文·因果细节",
       "toolName": "因果链分析法",
       "aliases": [
-        "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+        "说明文 因果细节",
+        "new study imply oaks sweetgums",
+        "isoprene ozone 异戊二烯臭氧",
+        "respiratory 呼吸疾病 indirectly"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [],
@@ -9554,7 +9819,7 @@
       "answerForm": "选择 C（They harm people's health indirectly）",
       "answerCheck": "是否把“释放异戊二烯→臭氧→健康”的因果链说全，并保留 indirectly。",
       "pitfalls": [
-        "只看到树木吸收碳就选 B",
+        "看到 carbon 关键词就选 B，却没核对 B 是‘吸收碳比预期少’；本题问异戊二烯→臭氧→健康的间接因果，应选 C。",
         "把间接影响误当直接影响树木生长（A）"
       ],
       "reviewStatus": "draft",
@@ -9583,7 +9848,10 @@
       "short": "说明文·观点推断",
       "toolName": "推理判断题",
       "aliases": [
-        "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+        "说明文 观点推断",
+        "What may Commane suggest",
+        "new plantings species",
+        "更换树种 而非砍树"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [
@@ -9647,7 +9915,10 @@
       "short": "说明文·词义猜测",
       "toolName": "词义猜测法",
       "aliases": [
-        "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+        "说明文 词义猜测",
+        "oblivious to 含义",
+        "unaware of 未察觉",
+        "上下文猜词 not oblivious"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [],
@@ -9673,7 +9944,7 @@
       },
       "steps": [
         "oblivious to 后接问题或风险类对象",
-        "语境在说对这一问题未注意、未当回事",
+        "oblivious to＝unaware of（未察觉）；原句 not oblivious to 是‘并非不知情’，但题目问短语本身含义，仍选 B Unaware of；不能把 not oblivious 误读成‘未注意’。",
         "四个选项中 Unaware of 表示“未察觉”，与语境最贴",
         "Honest about / Related to / Optimistic about 均不合",
         "选 B"
@@ -9710,7 +9981,10 @@
       "short": "说明文·观点推断",
       "toolName": "推理判断题",
       "aliases": [
-        "阅读理解（说明文：城市植树、异戊二烯与臭氧污染）"
+        "说明文 观点推断",
+        "What would Auyeung advocate",
+        "rethink car-centric lifestyle",
+        "减少汽车使用"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [
@@ -9774,7 +10048,10 @@
       "short": "实验·步骤定位",
       "toolName": "细节比对法",
       "aliases": [
-        "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+        "实验报告 步骤定位",
+        "beauty group asked to do",
+        "actively consider and rate beauty",
+        "打分 rating"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [],
@@ -9835,7 +10112,10 @@
       "short": "实验·数据比对",
       "toolName": "数据比对法",
       "aliases": [
-        "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+        "实验报告 数据比对",
+        "highest score on average",
+        "14% 25% 艺术爱好交互",
+        "组别×有无爱好"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [],
@@ -9897,7 +10177,10 @@
       "short": "实验·目的推断",
       "toolName": "目的推断法",
       "aliases": [
-        "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+        "实验报告 实验目的",
+        "Why measure emotional states",
+        "exclude positive feelings 排除干扰",
+        "情绪测量"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [
@@ -9961,7 +10244,10 @@
       "short": "实验·主旨概括",
       "toolName": "主旨概括法",
       "aliases": [
-        "阅读理解（实验报告：主动评判艺术之美与抽象思维）"
+        "实验报告 主旨概括",
+        "major finding appreciation of art",
+        "abstract cognitive processes",
+        "欣赏艺术促进抽象思维"
       ],
       "typeCardId": "QT-YY-READING",
       "compositeIds": [
@@ -10025,7 +10311,10 @@
       "short": "七选五·总分总结",
       "toolName": "总分总结法",
       "aliases": [
-        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+        "七选五 总分总结",
+        "空在段末 In short",
+        "AI redefining museum",
+        "总结上文总起下文"
       ],
       "typeCardId": "QT-YY-SEVENFIVE",
       "compositeIds": [
@@ -10089,29 +10378,32 @@
       "short": "七选五·指代衔接",
       "toolName": "指代衔接法",
       "aliases": [
-        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+        "七选五 指代衔接",
+        "These digital assistants",
+        "AI-powered virtual guides",
+        "段中 指代回指"
       ],
       "typeCardId": "QT-YY-SEVENFIVE",
       "compositeIds": [
         "CP-YY-01"
       ],
       "see": [
-        "空在两段间：上句 recommendation engines，下句 These digital assistants",
+        "空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）",
         "找选项含 AI-powered virtual guides，可与 These digital assistants 对应",
         "注意 F 项 Furthermore 的递进关系"
       ],
       "think": "先判题型与考法「七选五·指代衔接」，再选工具「指代衔接法」",
-      "basis": "本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；检查：是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；工具：指代衔接法",
+      "basis": "本题用「指代衔接法」。第一步：空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；检查：是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题；工具：指代衔接法",
       "sentenceParts": {
-        "recognize": "看到「空在两段间：上句 recommendation engines，下句 These digital assistants」，先想题目模型「七选五·指代衔接」。",
-        "judge": "发现「本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题」，就选工具「指代衔接法」。",
+        "recognize": "看到「空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）」，先想题目模型「七选五·指代衔接」。",
+        "judge": "发现「本题用「指代衔接法」。第一步：空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题」，就选工具「指代衔接法」。",
         "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」"
       },
       "logic": {
-        "signal": "空在两段间：上句 recommendation engines，下句 These digital assistants",
+        "signal": "空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）",
         "model": "七选五·指代衔接",
         "tool": "指代衔接法",
-        "criterion": "本题用「指代衔接法」。第一步：空在两段间：上句 recommendation engines，下句 These digital assistants；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题",
+        "criterion": "本题用「指代衔接法」。第一步：空在段中两句之间（上句讲智能推荐引擎，下句 These digital assistants 回指，无段落分隔）；再找选项含 AI-powered virtual guides，可与 These digital assistants 对应。是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题",
         "boundary": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「指代衔接法」",
         "check": "是否用 These digital assistants 回指 F 项的 AI-powered virtual guides，并保持访客互动话题。"
       },
@@ -10153,7 +10445,10 @@
       "short": "七选五·递进承接",
       "toolName": "递进承接法",
       "aliases": [
-        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+        "七选五 递进承接",
+        "This capability",
+        "timely restoration 及时修复",
+        "Moreover 递进"
       ],
       "typeCardId": "QT-YY-SEVENFIVE",
       "compositeIds": [
@@ -10217,29 +10512,32 @@
       "short": "七选五·例证承接",
       "toolName": "例证承接法",
       "aliases": [
-        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+        "七选五 例证承接",
+        "For instance 举例",
+        "tailors learning experiences",
+        "段中 总述与例证"
       ],
       "typeCardId": "QT-YY-SEVENFIVE",
       "compositeIds": [
         "CP-YY-01"
       ],
       "see": [
-        "空在段首：本段讲 AI 提升儿童与家庭的教育价值",
+        "空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值",
         "下文 For instance 举例互动展品按偏好调整内容难度",
         "找能概括“按年龄/学习风格定制”的总述句"
       ],
       "think": "先判题型与考法「七选五·例证承接」，再选工具「例证承接法」",
-      "basis": "本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；检查：是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；工具：例证承接法",
+      "basis": "本题用「例证承接法」。第一步：空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；检查：是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点；工具：例证承接法",
       "sentenceParts": {
-        "recognize": "看到「空在段首：本段讲 AI 提升儿童与家庭的教育价值」，先想题目模型「七选五·例证承接」。",
-        "judge": "发现「本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点」，就选工具「例证承接法」。",
+        "recognize": "看到「空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值」，先想题目模型「七选五·例证承接」。",
+        "judge": "发现「本题用「例证承接法」。第一步：空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点」，就选工具「例证承接法」。",
         "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」"
       },
       "logic": {
-        "signal": "空在段首：本段讲 AI 提升儿童与家庭的教育价值",
+        "signal": "空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值",
         "model": "七选五·例证承接",
         "tool": "例证承接法",
-        "criterion": "本题用「例证承接法」。第一步：空在段首：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点",
+        "criterion": "本题用「例证承接法」。第一步：空在段中（主题句之后、For instance 例证之前）：本段讲 AI 提升儿童与家庭的教育价值；再下文 For instance 举例互动展品按偏好调整内容难度。是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点",
         "boundary": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「例证承接法」",
         "check": "是否 D 是总述句，For instance 是对它的举例，而不是另一个并列观点。"
       },
@@ -10281,29 +10579,32 @@
       "short": "七选五·前后呼应",
       "toolName": "前后呼应法",
       "aliases": [
-        "阅读理解（七选五：说明文语篇衔接与逻辑）"
+        "七选五 前后呼应",
+        "privacy information",
+        "protect visitors information",
+        "提出问题 制定对策"
       ],
       "typeCardId": "QT-YY-SEVENFIVE",
       "compositeIds": [
         "CP-YY-01"
       ],
       "see": [
-        "空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
+        "空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
         "找选项含 privacy / information，与后文 protect visitors' information 呼应",
         "B 项 visitor data collection raises privacy issues"
       ],
       "think": "先判题型与考法「七选五·前后呼应」，再选工具「前后呼应法」",
-      "basis": "本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；检查：是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；工具：前后呼应法",
+      "basis": "本题用「前后呼应法」。第一步：空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；检查：是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”；工具：前后呼应法",
       "sentenceParts": {
-        "recognize": "看到「空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息」，先想题目模型「七选五·前后呼应」。",
-        "judge": "发现「本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”」，就选工具「前后呼应法」。",
+        "recognize": "看到「空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息」，先想题目模型「七选五·前后呼应」。",
+        "judge": "发现「本题用「前后呼应法」。第一步：空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”」，就选工具「前后呼应法」。",
         "exclude": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」"
       },
       "logic": {
-        "signal": "空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
+        "signal": "空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息",
         "model": "七选五·前后呼应",
         "tool": "前后呼应法",
-        "criterion": "本题用「前后呼应法」。第一步：空在段末：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”",
+        "criterion": "本题用「前后呼应法」。第一步：空在段中两句之间（其后仍有同段句子，并非段末）：前文说与伦理学家制定公平算法，后文说应制定严格政策保护访客信息；再找选项含 privacy / information，与后文 protect visitors' information 呼应。是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”",
         "boundary": "若第一反应是「听力数字计算法」，就不是本题工具：「听力数字计算法」主要用于听录音抓数字并运算，但本题是阅读理解，要回原文定位并核对选项与原文的对应；先换「前后呼应法」",
         "check": "是否 privacy 与后文 information protection 前后呼应，逻辑为“提出问题—制定对策”。"
       },
@@ -10345,7 +10646,12 @@
       "short": "完形·名词辨析",
       "toolName": "上下文复现法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "记叙文",
+        "离开小镇重新认识故乡",
+        "名词辨析",
+        "上下文复现",
+        "realization"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10409,7 +10715,11 @@
       "short": "完形·副词逻辑",
       "toolName": "逻辑强调法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "副词辨析",
+        "逻辑强调",
+        "only",
+        "转折反差"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10473,7 +10783,11 @@
       "short": "完形·名词复现",
       "toolName": "词汇复现法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "名词复现",
+        "词汇复现",
+        "questions",
+        "上下文线索"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10536,7 +10850,11 @@
       "short": "完形·语境推断",
       "toolName": "语境推断法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "语境推断",
+        "novelty",
+        "新奇的人或物",
+        "词义推断"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10599,7 +10917,11 @@
       "short": "完形·情感态度",
       "toolName": "情感态度推断法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "情感态度推断",
+        "thankful for",
+        "感激",
+        "形容词"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10662,7 +10984,11 @@
       "short": "完形·动词搭配",
       "toolName": "动词搭配法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "动词搭配",
+        "complain about",
+        "抱怨",
+        "固定搭配"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10725,7 +11051,11 @@
       "short": "完形·转折逻辑",
       "toolName": "转折逻辑法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "转折逻辑",
+        "however",
+        "副词",
+        "前后语义相反"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10788,7 +11118,11 @@
       "short": "完形·语境推断",
       "toolName": "语境推断法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "语境推断",
+        "leaving",
+        "离开小镇",
+        "动词辨析"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10851,7 +11185,11 @@
       "short": "完形·词义辨析",
       "toolName": "词义辨析法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "词义辨析",
+        "value",
+        "珍视",
+        "动词"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10914,7 +11252,11 @@
       "short": "完形·固定搭配",
       "toolName": "固定搭配法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "固定搭配",
+        "extension of your family",
+        "家庭的延伸",
+        "名词"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -10978,7 +11320,11 @@
       "short": "完形·上下文概括",
       "toolName": "上下文概括法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "上下文概括",
+        "lifestyle",
+        "生活方式",
+        "this 指代"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -11042,7 +11388,11 @@
       "short": "完形·词义辨析",
       "toolName": "词义辨析法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "词义辨析",
+        "surroundings",
+        "周边环境",
+        "名词"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -11105,7 +11455,11 @@
       "short": "完形·动词短语",
       "toolName": "动词短语辨析法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "动词短语辨析",
+        "look forward to",
+        "期待",
+        "固定短语"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -11168,7 +11522,11 @@
       "short": "完形·词义辨析",
       "toolName": "词义辨析法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "词义辨析",
+        "experience",
+        "经历",
+        "可数名词"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -11231,7 +11589,11 @@
       "short": "完形·词义辨析",
       "toolName": "词义辨析法",
       "aliases": [
-        "完形填空（记叙文：离开小镇后重新认识故乡）"
+        "完形填空",
+        "词义辨析",
+        "trust",
+        "信赖",
+        "trust sb to do"
       ],
       "typeCardId": "QT-YY-CLOZE",
       "compositeIds": [
@@ -11295,7 +11657,12 @@
       "short": "语法·非谓语",
       "toolName": "非谓语判断法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "说明文",
+        "农村集市大集",
+        "非谓语动词",
+        "不定式被动式",
+        "to be held"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11323,7 +11690,7 @@
       },
       "steps": [
         "形式主语 it，真正主语用不定式",
-        "daji 是被举办，且表将来",
+        "daji（them）与 hold 是被动关系；it 为形式主语，不定式被动式 to be held 作真正主语，表一般经常性动作",
         "用不定式被动式 to be held",
         "填 to be held"
       ],
@@ -11359,7 +11726,11 @@
       "short": "语法·词性转换",
       "toolName": "词性转换法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "词性转换",
+        "frequent 变名词",
+        "frequency",
+        "不可数名词"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11423,7 +11794,11 @@
       "short": "语法·冠词",
       "toolName": "冠词判断法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "冠词",
+        "Han Dynasty",
+        "定冠词 the",
+        "朝代专名"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11486,7 +11861,11 @@
       "short": "语法·时态一致",
       "toolName": "时态主谓一致法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "时态与主谓一致",
+        "at that time",
+        "一般过去时",
+        "were"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11550,7 +11929,11 @@
       "short": "语法·名词复数",
       "toolName": "名词单复数法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "名词复数",
+        "daily necessities",
+        "necessity 复数",
+        "y变i加es"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11613,7 +11996,11 @@
       "short": "语法·介词搭配",
       "toolName": "介词搭配法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "介词搭配",
+        "trade A for B",
+        "以物易物",
+        "for"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11676,7 +12063,11 @@
       "short": "语法·非谓语",
       "toolName": "非谓语判断法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "非谓语动词",
+        "过去分词作状语",
+        "Drawn",
+        "被动关系"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11739,7 +12130,12 @@
       "short": "语法·定语从句",
       "toolName": "定语从句关系词法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "定语从句",
+        "关系代词",
+        "先行词指物作主语",
+        "that which",
+        "stands"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11803,7 +12199,11 @@
       "short": "语法·非谓语",
       "toolName": "非谓语判断法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "非谓语动词",
+        "介词后动名词",
+        "before doing",
+        "heading"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11866,7 +12266,11 @@
       "short": "语法·比较级",
       "toolName": "比较级判断法",
       "aliases": [
-        "语法填空（说明文：中国农村集市“大集”）"
+        "语法填空",
+        "形容词比较级",
+        "than",
+        "significantly 修饰比较级",
+        "cheaper"
       ],
       "typeCardId": "QT-YY-GRAMMAR",
       "compositeIds": [
@@ -11929,7 +12333,12 @@
       "short": "作文·应用文排序",
       "toolName": "应用文结构法",
       "aliases": [
-        "写作（第一节：应用文·英文报 Opinion 栏投稿，给大学生活三要素排序并说明理由）"
+        "应用文写作",
+        "英文报 Opinion 投稿",
+        "大学生活三要素排序",
+        "Study Socialize Sleep",
+        "观点理由对应",
+        "80词"
       ],
       "typeCardId": "QT-YY-APPWRITE",
       "compositeIds": [
@@ -11994,7 +12403,12 @@
       "short": "作文·读后续写",
       "toolName": "读后续写情节推断法",
       "aliases": [
-        "写作（第二节：读后续写·暴风雪中被陌生人救助）"
+        "读后续写",
+        "暴风雪被困",
+        "陌生人救助",
+        "两段首句衔接",
+        "一般过去时",
+        "150词"
       ],
       "typeCardId": "QT-YY-CONTINUATION",
       "compositeIds": [

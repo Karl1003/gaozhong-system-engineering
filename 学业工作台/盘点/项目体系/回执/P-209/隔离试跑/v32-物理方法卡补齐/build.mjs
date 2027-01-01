@@ -48,7 +48,7 @@ const out = {
   title: '2026 湖北高考物理 A 级 · 15 题方法卡（正式 v1.0 · 规则草案）',
   baseDate: '2026-12-31',
   examDate: '2027-01-25',
-  derivation: '由正式「物理15题判断卡-v1」v1.0.1 按 p209/method-card/v0.2 字段映射派生；15/15 verifiedAnswer 与题库答案逐题一致；reviewStatus=draft，待逐题审定。',
+  derivation: '由正式「物理15题判断卡-v1」v1.0.2 按 p209/method-card/v0.2 字段映射派生；15/15 verifiedAnswer 与题库答案逐题一致；reviewStatus=draft，待逐题审定。',
   cards,
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
@@ -56,7 +56,7 @@ fs.mkdirSync(path.dirname(REPORT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
 const report = {
   schema: 'p209/physics-method-build-report/v1',
-  generatedAt: '2026-12-31T21:15:00+08:00',
+  generatedAt: '2027-01-01T10:00:00+08:00',
   sources: [
     { path: rel(SRC), sha256: sha256(SRC) },
     { path: rel(BANK), sha256: sha256(BANK) },

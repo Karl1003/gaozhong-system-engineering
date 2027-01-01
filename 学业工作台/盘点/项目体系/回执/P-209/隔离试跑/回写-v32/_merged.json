@@ -1,0 +1,414 @@
+{
+  "counts": {
+    "通过": 28,
+    "有疑问": 16,
+    "错误": 1
+  },
+  "rows": [
+    {
+      "g": "A",
+      "no": 14,
+      "seq": 478,
+      "cardId": "P206-EXAM-0118",
+      "path": "name",
+      "verdict": "通过",
+      "note": "卡名重锚准确，与正文、logic.candidate、sentence 三句及 think 完全一致，解决了设问碎片名不可检索问题。"
+    },
+    {
+      "g": "A",
+      "no": 15,
+      "seq": 440,
+      "cardId": "P206-EXAM-0333",
+      "path": "basisParts.contrasts[0].text",
+      "verdict": "通过",
+      "note": "k 偶同名时绝对值不变、k 奇 sin↔cos 换名后绝对值一般改变（sin(π/2+α)=cosα）表述正确，与 boundary/sentence 同步，象限条件也已补全。"
+    },
+    {
+      "g": "A",
+      "no": 16,
+      "seq": 425,
+      "cardId": "P206-EXAM-0321",
+      "path": "sentenceParts.judge",
+      "verdict": "错误",
+      "note": "最值点相位方程漏最低点支：最高点应为 ωx+φ=π/2+2kπ、最低点应为 3π/2+2kπ（统一写 π/2+kπ，k∈Z）；现仅写 π/2+2kπ 却统称“最值点”，且前句建议优先取最低点代入，对最低点该式为假（台账 fix 本要求补 3π/2+2kπ 支，应用时漏掉）。其后“图象关于 y 轴对称时 x=0 取最值、φ=π/2+kπ”的结论本身正确。同一缺支句还复制在 steps[1]、think、basis、basisParts.keyStep、basisParts.criterion、sentence、logic.criterion 共 8 个叶子，回写须一并修正，不能只改 judge。"
+    },
+    {
+      "g": "A",
+      "no": 17,
+      "seq": 299,
+      "cardId": "P206-EXAM-0023",
+      "path": "basisParts.keyStep",
+      "verdict": "通过",
+      "note": "“占生物总重量（通常按鲜重计）万分之一以上”口径与 C/H/O/N/P/S/K/Ca/Mg 九种大量元素正确，鲜重最多 O、干重最多 C、鲜重最多化合物为水的限定已在 pitfalls 同步。"
+    },
+    {
+      "g": "A",
+      "no": 18,
+      "seq": 434,
+      "cardId": "P206-EXAM-0323",
+      "path": "sentenceParts.exclude",
+      "verdict": "通过",
+      "note": "k 偶同名、k 奇 sin↔cos 换名的对比表述正确，exclude 与 boundary、contrasts 口径一致，消除了“同名函数”以偏概全。"
+    },
+    {
+      "g": "A",
+      "no": 19,
+      "seq": 409,
+      "cardId": "P206-EXAM-0307",
+      "path": "basisParts.contrastName",
+      "verdict": "通过",
+      "note": "把同义别名“取整函数”降为 contrasts[0]、正式对比改为真正近邻“四舍五入”，与卡内 boundary 及 sentence/exclude 自洽，[-1.2]=-2 而四舍五入为 -1 之例正确；另注：独立卡 P206-EXAM-0276“取整函数”尚未按其台账 fix 重写或与 0286 合并、仍与本卡互指，属另单待办，不影响本叶判定。"
+    },
+    {
+      "g": "A",
+      "no": 20,
+      "seq": 397,
+      "cardId": "P206-EXAM-0298",
+      "path": "sentenceParts.judge",
+      "verdict": "通过",
+      "note": "分模型表述正确：C=C₀+aY 中收入 Y 为自变量，Y=C+I 收入决定式中 Y 为被决定的因变量，消除了“方向固定不可颠倒”的自相矛盾，judge 与 boundary/exclude 已同步。"
+    },
+    {
+      "g": "A",
+      "no": 21,
+      "seq": 368,
+      "cardId": "P206-EXAM-0281",
+      "path": "basisParts.keyStep",
+      "verdict": "通过",
+      "note": "乘数推导与口径正确：0<a<1 下 k=1/(1−a)=ΔY/ΔI>1，1/a 不是乘数，a≤0 无放大；前提与 Y=C+I、C=C₀+aY 模型关系补齐，steps/boundary 等多叶一致。"
+    },
+    {
+      "g": "A",
+      "no": 22,
+      "seq": 446,
+      "cardId": "P206-EXAM-0333",
+      "path": "pitfalls",
+      "verdict": "通过",
+      "note": "第二象限 cosα=−4/5、cos(π+α)=−cosα=4/5 计算正确，并保留未给象限时 cosα=±4/5、答案不唯一的说明，pitfalls 数组新增项无误。"
+    },
+    {
+      "g": "A",
+      "no": 23,
+      "seq": 539,
+      "cardId": "P206-EXAM-0181",
+      "path": "howTested",
+      "verdict": "有疑问",
+      "note": "howTested 本叶已改对（去除脑保留脊髓后屈腿反射仍在、破坏脊髓后反射消失），但同卡 angles[0] 与 see[0] 仍残留旧错句“破坏脊髓后为何仍能完成屈腿反射”，与已改的 howTested、motherQuestions[0]、logic.signal、sentenceParts.recognize 直接矛盾；需把 angles[0]、see[0] 两叶同步为新表述后再回写，否则同卡自相矛盾（台账 fix 漏列这两个派生重复字段）。"
+    },
+    {
+      "g": "A",
+      "no": 24,
+      "seq": 325,
+      "cardId": "P206-EXAM-0050",
+      "path": "sentenceParts.recognize",
+      "verdict": "通过",
+      "note": "recognize 由碎片名“彼此间相互作用”改为“系统”，与现卡名、logic.candidate 及 sentence 一致；全库精确卡名“系统”仅本卡，其余为生态系统、血液循环系统等不同概念，检索不冲突。"
+    },
+    {
+      "g": "A",
+      "no": 25,
+      "seq": 335,
+      "cardId": "P206-EXAM-0069",
+      "path": "basis",
+      "verdict": "通过",
+      "note": "双口径换算正确（3.9–6.1 mmol/L≈0.70–1.10 g/L；0.8–1.2 g/L≈4.44–6.67 mmol/L，按葡萄糖摩尔质量 180 g/mol），并说明二者为不同参考口径而非单位等价、餐后可短暂升高，basis 与 steps/sentence 已同步。"
+    },
+    {
+      "g": "B",
+      "no": 1,
+      "seq": 699,
+      "cardId": "CP-WL-03",
+      "path": "basis[0]",
+      "verdict": "通过",
+      "note": "与 WL-14 官方解析一致：a=qE/m、位移 y=25r/12，v₀²=2ay 正确，原“2ays”确为多余 s；删去的 qvB=mv²/r、类斜抛、轨迹对称三式在 components/order/howCombine/logic.criterion 仍完整保留，无唯一信息丢失。"
+    },
+    {
+      "g": "B",
+      "no": 2,
+      "seq": 707,
+      "cardId": "GK2026-WL-13",
+      "path": "toolChoices[2].name",
+      "verdict": "通过",
+      "note": "错项名称改为“把 6m 间距当成一个完整波长→λ=6m”后自洽，与 feedback“6m 是 λ/2→λ=12m”匹配；λ=12m 与官方答案一致。"
+    },
+    {
+      "g": "B",
+      "no": 3,
+      "seq": 708,
+      "cardId": "GK2026-WL-13",
+      "path": "toolChoices[2].feedback",
+      "verdict": "通过",
+      "note": "物理关系正确：x=5、11m 均在平衡位置且隔一个波谷，间距 6m=λ/2，λ=2×6=12m，并明确“6m 是 λ/2 不是 λ”，能纠正“把半波长当整波长”的错项。"
+    },
+    {
+      "g": "B",
+      "no": 4,
+      "seq": 709,
+      "cardId": "GK2026-WL-13",
+      "path": "toolExclusions[1].name",
+      "verdict": "通过",
+      "note": "与 toolChoices[2].name 同步修改，名称自洽且与反馈匹配，无新错。"
+    },
+    {
+      "g": "B",
+      "no": 5,
+      "seq": 710,
+      "cardId": "GK2026-WL-13",
+      "path": "toolExclusions[1].feedback",
+      "verdict": "通过",
+      "note": "与 toolChoices[2].feedback 同步，λ=12m 的推导与官方 verifiedAnswer 一致。"
+    },
+    {
+      "g": "B",
+      "no": 6,
+      "seq": 613,
+      "cardId": "P206-EXAM-0415",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "卡名“常量→速度的合成（合速度与分速度）”本身改对，logic.candidate/think 已同步；但同卡 sentence 与 sentenceParts.recognize 仍写“先想「常量」这一考法”，学生端仍被路由到错误考点，需把两处「常量」改为新卡名。另 steps[1]、basis、basisParts.keyStep/criterion、logic.criterion 仍保留“合速度与各分速度的大小关系不随坐标选取改变”，与已改的 think/sentenceParts.judge“各分速度大小随分解方向改变”矛盾；建议统一为“合速度大小与方向由矢量加法唯一确定、不随坐标系改变，分速度大小随坐标轴/分解方向改变”。"
+    },
+    {
+      "g": "B",
+      "no": 7,
+      "seq": 674,
+      "cardId": "P206-EXAM-0465",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "judge 把“共振是受迫振动特例”的包含关系改对，sentence 与 sentenceParts.exclude 也已同步；但 think 尾句仍为“题面若更像「受迫振动」先改道”，与新结论的“不互斥”直接矛盾，建议同步改为“共振是受迫振动的特殊情形，不做互斥改道”。"
+    },
+    {
+      "g": "B",
+      "no": 8,
+      "seq": 661,
+      "cardId": "P206-EXAM-0451",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "正确把绳系卫星定位为应用情境、动生电动势 E=BLv 为物理机理，删除“不是动生电动势、改走机理卡”的假互斥；think 原截断的“再判方…”已补全为“再判方向与安培力效果”，judge/exclude 同步，无新错。"
+    },
+    {
+      "g": "B",
+      "no": 9,
+      "seq": 590,
+      "cardId": "P206-EXAM-0346",
+      "path": "sentenceParts.exclude",
+      "verdict": "有疑问",
+      "note": "exclude 的物理判据正确（同体、性质可不同、合力为零且可抵消→平衡力；作用力与反作用力是同一相互作用两侧、不互斥），但两处需确认：①think 尾句仍写“题面若更像「作用力」先改道”，与新 exclude 矛盾，需同步删除该互斥改道；②硬编码“平衡力改走 P206-EXAM-0343”，而 0343 卡名为「作用力」，库内并无独立“平衡力”卡（最接近的是 P206-EXAM-0379 共点力平衡的条件），且 0343 自身又写“改走「平衡力」卡”形成悬空名称路由；建议改指 0379，或把措辞改为“见 P206-EXAM-0343 的平衡力区分”，并明确/补齐平衡力目标卡。"
+    },
+    {
+      "g": "B",
+      "no": 10,
+      "seq": 769,
+      "cardId": "P206-EXAM-0584",
+      "path": "think",
+      "verdict": "有疑问",
+      "note": "特例/一般的包含方向正确，但“静电力是电场力在静电场、点电荷条件下的特例”中“点电荷”限定不严谨：静电力是静电场中电荷所受的电场力，并不要求点电荷（匀强电场中的受力也是静电力），点电荷之间的静电力才称库仑力；建议改为“静电力是电场力在静电场条件下的特例（点电荷间的静电力即库仑力）”。同一“点电荷条件”表述也见于 sentence、sentenceParts.judge，且 boundary“静电力特指静止点电荷之间的相互作用力（静电场中的库仑力）”同样过窄，建议一并核定。"
+    },
+    {
+      "g": "B",
+      "no": 11,
+      "seq": 605,
+      "cardId": "P206-EXAM-0352",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "滑动摩擦 f=μN 与正压力成正比、静摩擦由平衡/牛顿定律求（仅最大静摩擦 f_max=μ_sN 与 N 有关）的区分正确；boundary、basis、basisParts.boundary/contrasts、logic.boundary 已同步。流体阻力随速度显著增大、与固体摩擦函数形式不同的对比成立，保留“改走固体摩擦力”属真分类而非假互斥。"
+    },
+    {
+      "g": "B",
+      "no": 12,
+      "seq": 576,
+      "cardId": "P206-EXAM-0344",
+      "path": "steps[1]",
+      "verdict": "有疑问",
+      "note": "steps[1] 改法正确（作用线不交于一点的刚体转动如杠杆应走力矩平衡，不能直接按共点力平衡列式），boundary 也已改为“平行四边形定则是矢量合成通则、共点决定能否直接用于共点力平衡”；但 think、basis、basisParts.keyStep/criterion、sentence（含 sentenceParts.judge）、logic.criterion 仍保留旧句“把非共点情形转换为等效共点情形列式”，与新 boundary“非共点须另计力矩或力偶”冲突，需同步替换为力矩平衡口径。另 steps[0]“以确认可用平行四边形定则”建议软化为“确认能否直接用于共点力平衡”。"
+    },
+    {
+      "g": "B",
+      "no": 13,
+      "seq": 711,
+      "cardId": "GK2026-WL-15",
+      "path": "answerCheck",
+      "verdict": "通过",
+      "note": "三个临界根数值复核为 0.813591/1.209291/20.112158，与 after 的 0.8136/1.2093/20.1122 一致；临界根处取开区间正确（原闭区间与严格不等号冲突），k=1 时 P1=8>0 含在第一段，相邻两段合并为 0.8136<k<1.2093，k=3 落在 1.2093–20.1122 的无解间隙、不影响并集；与官方三段不等式及 verifiedAnswer 一致。"
+    },
+    {
+      "g": "C",
+      "no": 26,
+      "seq": 16,
+      "cardId": "P206-EXAM-0015",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "新卡名“浓度单位换算（血糖/葡萄糖情境）”正确，1 mmol·L⁻¹=18 mg·dL⁻¹ 换算无误，judge/exclude/sentence/logic.candidate 已同步；但 think 仍以「血糖」为考法名并保留“题面若更像『质量浓度』先改道”，sentenceParts.recognize 仍写“先想『血糖』这一考法”，与已改的“换算关系而非互斥”矛盾，建议同步改名并删去 think 的互斥改道句；另 pitfalls“把相对分子质量180误当作摩尔质量的单位”表述不通，应改为漏写摩尔质量单位 g·mol⁻¹。"
+    },
+    {
+      "g": "C",
+      "no": 27,
+      "seq": 83,
+      "cardId": "MD-HX-06",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "改名“晶胞结构·均摊与密度计算”贴合卡内均摊数、配位数与密度步骤，方向正确且 short 已同步；但同卡 pitfalls 仍保留台账已判错的指数“pm 换算成 cm 忘记立方（10⁻²⁷ 之类）”，正确应为 1 pm=10⁻¹⁰ cm、体积立方为 10⁻³⁰ cm³（basis/logic.check 已写 10⁻³⁰），think/logic.model/sentenceParts.recognize 也仍用旧名「晶胞·KPF₆」，回写前需补改，否则同卡 10⁻³⁰ 与 10⁻²⁷、新名与旧模型名并存。"
+    },
+    {
+      "g": "C",
+      "no": 28,
+      "seq": 87,
+      "cardId": "MD-HX-16",
+      "path": "name",
+      "verdict": "通过",
+      "note": "新名“化工流程·物质流向与杂质判断”与 aliases（物质流向分析、Ksp计算与滤液成分、Fe∶P比判含铁杂质）均贴合卡内步骤（pH=2 算 c(Fe³⁺)、Fe∶P=1.02∶1 判 Fe₂O₃ 杂质），磷酸铁仅作情境词保留，无学科错误；think、logic.model、recognize 仍用旧专名作题面 cue，不影响正确性，建议后续统一为新模型名。"
+    },
+    {
+      "g": "C",
+      "no": 29,
+      "seq": 85,
+      "cardId": "MD-HX-12",
+      "path": "aliases",
+      "verdict": "通过",
+      "note": "5 条别名均能在卡内找到对应：产率对比（74%/20%）、控制变量找甲醇、冷凝水下进上出（steps A）、N₂ 防酚醛氧化（steps B）、黄酮醇情境，且按台账要求保留了一个情境词；“对照实验找变量”略通用、检索精度稍宽，但不构成错误。"
+    },
+    {
+      "g": "C",
+      "no": 30,
+      "seq": 3,
+      "cardId": "P206-EXAM-0001",
+      "path": "sentence",
+      "verdict": "有疑问",
+      "note": "句子改法正确（溶液是分散系子集、不互斥），judge/exclude 已同步；但 think 仍保留“题面若更像『溶液』先改道”的互斥路由，与新口径直接矛盾，需同步；且 pitfalls 首条“把胶体与溶液当并列概念”与直径分类（溶液/胶体/浊液本就是并列子类）冲突，应改为“把溶液与分散系当并列、误认为溶液不属于分散系”；sentence 末两句“若设问专考溶液定义……”与“若题干专问溶液的判据或性质……”语义重复，建议合并。"
+    },
+    {
+      "g": "C",
+      "no": 31,
+      "seq": 63,
+      "cardId": "P206-EXAM-0403",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "半径比公式 r₁/r₂=(T₁/T₂)^(2/3) 正确（由 r³/T²=常量，半径比的立方等于周期比的平方），steps[1]、logic.criterion、sentence 已同步；但 think、basis 及 basisParts.keyStep/criterion 四处仍写“再按周期比的平方求半径比”，同卡正误公式并存，须补改这 4 处后再回写。"
+    },
+    {
+      "g": "C",
+      "no": 32,
+      "seq": 163,
+      "cardId": "P206-EXAM-0783",
+      "path": "think",
+      "verdict": "通过",
+      "note": "将情感线（判断依据）与完形四步法（流程）由互斥改道改为协同/包含关系，与本卡 boundary“四步法给流程、情感线给判断依据”一致，think、sentence、judge、exclude 已全部同步，无残留“不是四步法/改道”句。"
+    },
+    {
+      "g": "C",
+      "no": 33,
+      "seq": 132,
+      "cardId": "P206-EXAM-0771",
+      "path": "sentenceParts.recognize",
+      "verdict": "有疑问",
+      "note": "真题引用已核实属实：题库 GK2026-YY-30 题干为 What does the underlined phrase \"oblivious to\" in paragraph 5 mean?，答案 B Unaware of.；方法—题型关系与 15 处字段同步修正方向正确。但 recognize/howTested/logic.signal/angles/motherQuestions/see 仍保留“遇到生词而题干不设下划线时”的前提，与紧随其后的 underlined word or phrase 划线题示例自相矛盾（Q30 正是划线短语题），建议改为“阅读划线词/短语题或完形中遇到生词时，靠上下文线索推断”，删去“不设下划线”限定或拆成阅读/完形两类信号。"
+    },
+    {
+      "g": "C",
+      "no": 34,
+      "seq": 48,
+      "cardId": "P206-EXAM-0825",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "judge 改为“全称/简称同一对象、不互斥”正确，exclude 与 sentence 已同步（并保留 WL-C-0032 术语定位）；但 think 仍写“题面若更像『惯性参考系』先改道”，与新口径矛盾，需删除该互斥改道表述，否则入口路由仍会把同一概念分两类。"
+    },
+    {
+      "g": "C",
+      "no": 35,
+      "seq": 211,
+      "cardId": "P206-EXAM-0609",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "装置原理修正正确：旋转磁极式电枢（定子）固定，高压大电流由定子绕组直接引出、不经滑环电刷，滑环电刷仅向转子磁极输送较小励磁电流，与 boundary 及 P206-EXAM-0608 一致；steps、think、basis、keyStep、criterion、judge、logic.criterion 等 8 处已全部同步，无残留“电刷直接引出高压大电流”。"
+    },
+    {
+      "g": "C",
+      "no": 36,
+      "seq": 214,
+      "cardId": "P206-EXAM-0610",
+      "path": "basis",
+      "verdict": "有疑问",
+      "note": "basis 关于 sin/cos 仅因计时起点（初始相位）不同而可等价表示、与安培力无关的修正正确，boundary、basisParts、sentence、judge、exclude、logic.boundary 已同步；但 think 仍保留“题面若更像『交变电流』先改道”的互斥路由，与“正弦式是交变电流特例、不互斥，按设问分流”矛盾，需同步改写 think。"
+    },
+    {
+      "g": "C",
+      "no": 37,
+      "seq": 11,
+      "cardId": "P206-EXAM-0007",
+      "path": "sentenceParts.exclude",
+      "verdict": "有疑问",
+      "note": "exclude 改法正确（气体摩尔体积是摩尔体积在气体条件下的特例，不能说不是摩尔体积），judge/sentence 已同步；但 think 仍写“题面若更像『摩尔体积』先改道”，与不互斥新口径矛盾，需同步。另 boundary“摩尔体积对固液气一体适用”若指 Vₘ=V/n 定义通用可保留，但建议补一句固液摩尔体积随物质而异、并非常数，避免被误读为数值对三态通用。"
+    },
+    {
+      "g": "D",
+      "no": 38,
+      "seq": 777,
+      "cardId": "MD-YW-01",
+      "path": "aliases",
+      "verdict": "通过",
+      "note": "新关键词贴合“信息类·选非”模型，“不正确的一项”是选非题规范检索词；原“人物通讯＋科研报道”长句仍完整保留在 knowledge 字段，未造成检索词丢失。"
+    },
+    {
+      "g": "D",
+      "no": 39,
+      "seq": 786,
+      "cardId": "MD-YW-10",
+      "path": "aliases",
+      "verdict": "通过",
+      "note": "“文言文断句/主谓结构 虚词标志”等检索词到位，无必要检索词丢失；“断句字母”略生造，但对应本题答案字母格式（B E H），可保留，若求严谨可作“断句答案字母”。"
+    },
+    {
+      "g": "D",
+      "no": 40,
+      "seq": 791,
+      "cardId": "MD-YW-15",
+      "path": "aliases",
+      "verdict": "通过",
+      "note": "经核司马光《风》为2026年全国Ⅰ卷真题，红旗/翠幕/远刹/疏钟/玉琴/青松意象链与答案D（“归隐山林”属过度拔高）均与官方一致，“司马光 风”有原文依据，作本题模型别名可检索。"
+    },
+    {
+      "g": "D",
+      "no": 41,
+      "seq": 837,
+      "cardId": "GK2026-YW-10",
+      "path": "pitfalls[1]",
+      "verdict": "有疑问",
+      "note": "主干改正正确：“其/实”被“郑国”隔开、并无相邻“其实”，F/G 在“其郑国实赖之”内部应不断，E“若果行此”之后为正确断点，与答案 BEH 及 steps、《左传》原文一致；但末句“勿在E处前乱断”指代含糊，连读易被误读为否定 E 处（其前）断点，且漏掉台账 fix 明确的“若/果”间 C 处不可拆。建议改为“‘若果行此’不可在‘若/果’之间（C处）拆碎；E处‘行此’后断开正确，断后为‘其郑国实赖之’，F/G 处不断”。同一改文亦见于模型卡 seq840（MD-YW-10 pitfalls[1]），需一并斟酌。"
+    },
+    {
+      "g": "D",
+      "no": 42,
+      "seq": 1001,
+      "cardId": "P206-EXAM-0678",
+      "path": "sentenceParts.judge",
+      "verdict": "通过",
+      "note": "包含关系改法正确：核反应是原子核变化的总称、衰变是其中自发进行的一类，与独立卡 P206-EXAM-0660“原子核的衰变”按设问分流；本叶子通顺，候选终态 think/exclude/sentence 已同步，无逻辑矛盾。"
+    },
+    {
+      "g": "D",
+      "no": 43,
+      "seq": 1036,
+      "cardId": "P206-EXAM-0701",
+      "path": "sentence",
+      "verdict": "有疑问",
+      "note": "学科关系正确（量子力学是整体理论体系，波动力学是其等价表述之一，独立卡 P206-EXAM-0683 可按设问改走），但 after 出现模板重复叠句“若题干专问「波动力学」（……），若题干专问「波动力学」可按设问改走……”，语句冗余不通顺，建议删去重复的前一引导分句、只保留一次“若专问波动力学可改走该卡，但二者非互斥”。同样叠句见于 sentenceParts.exclude（seq1035）及 P206-EXAM-0678 的 exclude/sentence（seq1002/1003），建议同批清理。"
+    },
+    {
+      "g": "D",
+      "no": 44,
+      "seq": 1037,
+      "cardId": "P206-EXAM-0704",
+      "path": "think",
+      "verdict": "通过",
+      "note": "“黑体”与“绝对黑体”在高中语境指同一理想模型（后者为强调理想性的说法），且库中无独立“绝对黑体”卡（仅0704黑体、0705黑体辐射），“出现任一名称仍走本卡”正确，可避免死路由。"
+    },
+    {
+      "g": "D",
+      "no": 45,
+      "seq": 1070,
+      "cardId": "P206-EXAM-0220",
+      "path": "sentenceParts.judge",
+      "verdict": "通过",
+      "note": "卡名及 name/think/sentence/sentenceParts/logic.candidate/basisParts.note/sourceName 共9处伴生字段已一致改为“生物技术的安全性与伦理（生殖性克隆人、基因编辑等）”，锚定选必3第4章第2节；保留的“人与自然的关系”对比是人与人伦理 vs 人与自然生态两个真实维度，不构成误斥。"
+    }
+  ]
+}

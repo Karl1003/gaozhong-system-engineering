@@ -1,0 +1,55 @@
+{
+  "schema": "p209/writeback-v32-final-state/v1",
+  "date": "2027-01-01",
+  "round": 62,
+  "rollbackCommit": "3e0e0cc6",
+  "sources": {
+    "v19": {
+      "dir": "回执/P-209/隔离试跑/v19-应试判断逻辑库-v2.1",
+      "version": "v2.1.2",
+      "json": { "bytes": 6306155, "sha256": "79f313a8523937016eb5d8a958b782545910e295c83cc3e5f54c9821928f9737" },
+      "html": { "bytes": 5637798, "sha256": "e614752489ff95e2e452bb149f99c8877c05555374f52a0097882a46331a41b6" },
+      "build": "P209_V19_LOGIC_LIBRARY_BUILD_PASS knowledge=825 types=30 composite=51 questions=149 linked=92/149 physicsIndexed=15 contrast=825/825 toolExclusions=149/149 judgment=1055/1055; checks 31",
+      "verify": "P209_V19_LOGIC_LIBRARY_VERIFY_PASS 36/36",
+      "auditPatch": { "file": "audit-patch.json", "edits": 924, "applied": 921, "alreadyApplied": 3, "cardsTouched": 196, "fix0321Edits": 8 }
+    },
+    "physicsCards": {
+      "dir": "回执/P-209/隔离试跑/物理15题判断卡-v1",
+      "version": "v1.0.2",
+      "json": { "bytes": 109179, "sha256": "88f81e1875fb19ad0dd02f0bab40d6cd489d555de25d5b3ce501751acec5a537" },
+      "build": "PHYSICS_CARDS_BUILD_PASS sha=88f81e1875fb",
+      "verify": "PHYSICS_CARDS_VERIFY_PASS 25/25"
+    },
+    "v26": {
+      "dir": "回执/P-209/隔离试跑/v26-统一题目模型层",
+      "version": "v2.0-unified-164",
+      "json": { "bytes": 670751, "sha256": "f4742a02c74720816ad086c4ddc3f1a5016a8b7f6f1c5bdcc2c26a9c28f213d7" },
+      "verify": "UNIFIED_MODEL_VERIFY_PASS 29/29"
+    },
+    "v32Methods": {
+      "dir": "回执/P-209/隔离试跑/v32-物理方法卡补齐",
+      "json": { "bytes": 40313, "sha256": "e13f3afbdadb20bfda723335969276aff4aed52c7fefea7f2f7cbdd07d93e6de" },
+      "note": "随物理判断卡 v1.0.2 重建（WL-15 answer.check、WL-01/09/11/13 toolChoices/steps 更新）"
+    }
+  },
+  "v2split": {
+    "dir": "回执/P-209/prototype/v2-split",
+    "examVersion": "v2split-exam-v1.15",
+    "index": { "bytes": 16504496, "sha256": "4ebe39b1e3a4547b23861415e1621920118aaabc0df22b6f33264017bd09e34d" },
+    "closedIndex": { "bytes": 15589863, "sha256": "2a0d29237026640ce8a8bdf6a9bbd13581d03ab278245e91004cf1b82ef58e92" },
+    "gate": "P209_SPLIT_GATE_OK bytes=16504496 sha256=4ebe39b1e3a4547b23861415e1621920118aaabc0df22b6f33264017bd09e34d checks=67 exam=245/245",
+    "checkPreview": "36 pass / 3 known failures (源统计与 meta 一致 | 编校修逐条核源 | Edge 无头自测模式)"
+  },
+  "interop": {
+    "dir": "回执/P-209/互通/v1",
+    "verify": "P209_INTEROP_VERIFY PASS 49/49",
+    "outputs": {
+      "数据互通索引": { "bytes": 1503801, "sha256": "5ee8023a966945c8aa18ad39d720cea83fefe886a7b810a5efbb56cd34b2fc33" },
+      "学习吸收层": { "bytes": 3334267, "sha256": "1ce7f00c3d85123fda8348abd589e322d5f4ba7c4c3c32e3f4e596448b4d041d" },
+      "考标对齐审计": { "bytes": 29673, "sha256": "8e7a0fd9c885531a37ca6bb86daf080f1035164dc659e05411a5c117c8dbc1c9" },
+      "职责边界": { "bytes": 3532, "sha256": "2ad40088c634c657708ff8f8a31a9ff01f9e90d61d6768b82dec71a8b13db0ab" }
+    }
+  },
+  "spotCheck": { "total": 45, "pass": 28, "questionable": 16, "wrong": 1, "wrongFixed": 1 },
+  "pending62": { "A_听力截断": 20, "B_题库原卷": 16, "C_结构裁定": 26, "compositePriority": 13 }
+}

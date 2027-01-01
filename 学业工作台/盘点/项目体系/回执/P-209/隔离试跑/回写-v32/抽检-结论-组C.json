@@ -1,0 +1,107 @@
+{
+  "group": "C",
+  "subject": "化学",
+  "reviewer": "化学全层审定（交叉复核）",
+  "total": 12,
+  "passed": 4,
+  "questionable": 8,
+  "wrong": 0,
+  "items": [
+    {
+      "no": 26,
+      "seq": 16,
+      "cardId": "P206-EXAM-0015",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "新卡名“浓度单位换算（血糖/葡萄糖情境）”正确，1 mmol·L⁻¹=18 mg·dL⁻¹ 换算无误，judge/exclude/sentence/logic.candidate 已同步；但 think 仍以「血糖」为考法名并保留“题面若更像『质量浓度』先改道”，sentenceParts.recognize 仍写“先想『血糖』这一考法”，与已改的“换算关系而非互斥”矛盾，建议同步改名并删去 think 的互斥改道句；另 pitfalls“把相对分子质量180误当作摩尔质量的单位”表述不通，应改为漏写摩尔质量单位 g·mol⁻¹。"
+    },
+    {
+      "no": 27,
+      "seq": 83,
+      "cardId": "MD-HX-06",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "改名“晶胞结构·均摊与密度计算”贴合卡内均摊数、配位数与密度步骤，方向正确且 short 已同步；但同卡 pitfalls 仍保留台账已判错的指数“pm 换算成 cm 忘记立方（10⁻²⁷ 之类）”，正确应为 1 pm=10⁻¹⁰ cm、体积立方为 10⁻³⁰ cm³（basis/logic.check 已写 10⁻³⁰），think/logic.model/sentenceParts.recognize 也仍用旧名「晶胞·KPF₆」，回写前需补改，否则同卡 10⁻³⁰ 与 10⁻²⁷、新名与旧模型名并存。"
+    },
+    {
+      "no": 28,
+      "seq": 87,
+      "cardId": "MD-HX-16",
+      "path": "name",
+      "verdict": "通过",
+      "note": "新名“化工流程·物质流向与杂质判断”与 aliases（物质流向分析、Ksp计算与滤液成分、Fe∶P比判含铁杂质）均贴合卡内步骤（pH=2 算 c(Fe³⁺)、Fe∶P=1.02∶1 判 Fe₂O₃ 杂质），磷酸铁仅作情境词保留，无学科错误；think、logic.model、recognize 仍用旧专名作题面 cue，不影响正确性，建议后续统一为新模型名。"
+    },
+    {
+      "no": 29,
+      "seq": 85,
+      "cardId": "MD-HX-12",
+      "path": "aliases",
+      "verdict": "通过",
+      "note": "5 条别名均能在卡内找到对应：产率对比（74%/20%）、控制变量找甲醇、冷凝水下进上出（steps A）、N₂ 防酚醛氧化（steps B）、黄酮醇情境，且按台账要求保留了一个情境词；“对照实验找变量”略通用、检索精度稍宽，但不构成错误。"
+    },
+    {
+      "no": 30,
+      "seq": 3,
+      "cardId": "P206-EXAM-0001",
+      "path": "sentence",
+      "verdict": "有疑问",
+      "note": "句子改法正确（溶液是分散系子集、不互斥），judge/exclude 已同步；但 think 仍保留“题面若更像『溶液』先改道”的互斥路由，与新口径直接矛盾，需同步；且 pitfalls 首条“把胶体与溶液当并列概念”与直径分类（溶液/胶体/浊液本就是并列子类）冲突，应改为“把溶液与分散系当并列、误认为溶液不属于分散系”；sentence 末两句“若设问专考溶液定义……”与“若题干专问溶液的判据或性质……”语义重复，建议合并。"
+    },
+    {
+      "no": 31,
+      "seq": 63,
+      "cardId": "P206-EXAM-0403",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "半径比公式 r₁/r₂=(T₁/T₂)^(2/3) 正确（由 r³/T²=常量，半径比的立方等于周期比的平方），steps[1]、logic.criterion、sentence 已同步；但 think、basis 及 basisParts.keyStep/criterion 四处仍写“再按周期比的平方求半径比”，同卡正误公式并存，须补改这 4 处后再回写。"
+    },
+    {
+      "no": 32,
+      "seq": 163,
+      "cardId": "P206-EXAM-0783",
+      "path": "think",
+      "verdict": "通过",
+      "note": "将情感线（判断依据）与完形四步法（流程）由互斥改道改为协同/包含关系，与本卡 boundary“四步法给流程、情感线给判断依据”一致，think、sentence、judge、exclude 已全部同步，无残留“不是四步法/改道”句。"
+    },
+    {
+      "no": 33,
+      "seq": 132,
+      "cardId": "P206-EXAM-0771",
+      "path": "sentenceParts.recognize",
+      "verdict": "有疑问",
+      "note": "真题引用已核实属实：题库 GK2026-YY-30 题干为 What does the underlined phrase \"oblivious to\" in paragraph 5 mean?，答案 B Unaware of.；方法—题型关系与 15 处字段同步修正方向正确。但 recognize/howTested/logic.signal/angles/motherQuestions/see 仍保留“遇到生词而题干不设下划线时”的前提，与紧随其后的 underlined word or phrase 划线题示例自相矛盾（Q30 正是划线短语题），建议改为“阅读划线词/短语题或完形中遇到生词时，靠上下文线索推断”，删去“不设下划线”限定或拆成阅读/完形两类信号。"
+    },
+    {
+      "no": 34,
+      "seq": 48,
+      "cardId": "P206-EXAM-0825",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "judge 改为“全称/简称同一对象、不互斥”正确，exclude 与 sentence 已同步（并保留 WL-C-0032 术语定位）；但 think 仍写“题面若更像『惯性参考系』先改道”，与新口径矛盾，需删除该互斥改道表述，否则入口路由仍会把同一概念分两类。"
+    },
+    {
+      "no": 35,
+      "seq": 211,
+      "cardId": "P206-EXAM-0609",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "装置原理修正正确：旋转磁极式电枢（定子）固定，高压大电流由定子绕组直接引出、不经滑环电刷，滑环电刷仅向转子磁极输送较小励磁电流，与 boundary 及 P206-EXAM-0608 一致；steps、think、basis、keyStep、criterion、judge、logic.criterion 等 8 处已全部同步，无残留“电刷直接引出高压大电流”。"
+    },
+    {
+      "no": 36,
+      "seq": 214,
+      "cardId": "P206-EXAM-0610",
+      "path": "basis",
+      "verdict": "有疑问",
+      "note": "basis 关于 sin/cos 仅因计时起点（初始相位）不同而可等价表示、与安培力无关的修正正确，boundary、basisParts、sentence、judge、exclude、logic.boundary 已同步；但 think 仍保留“题面若更像『交变电流』先改道”的互斥路由，与“正弦式是交变电流特例、不互斥，按设问分流”矛盾，需同步改写 think。"
+    },
+    {
+      "no": 37,
+      "seq": 11,
+      "cardId": "P206-EXAM-0007",
+      "path": "sentenceParts.exclude",
+      "verdict": "有疑问",
+      "note": "exclude 改法正确（气体摩尔体积是摩尔体积在气体条件下的特例，不能说不是摩尔体积），judge/sentence 已同步；但 think 仍写“题面若更像『摩尔体积』先改道”，与不互斥新口径矛盾，需同步。另 boundary“摩尔体积对固液气一体适用”若指 Vₘ=V/n 定义通用可保留，但建议补一句固液摩尔体积随物质而异、并非常数，避免被误读为数值对三态通用。"
+    }
+  ]
+}

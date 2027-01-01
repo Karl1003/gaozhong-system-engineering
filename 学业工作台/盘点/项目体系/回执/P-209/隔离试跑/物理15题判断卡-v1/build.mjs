@@ -47,7 +47,7 @@ const rows = questionCards.map((q) => {
   return `| ${q.n} | ${q.type} | ${q.short} | ${q.toolName} | ${q.typeCardId} | ${comp} |`;
 }).join('\n');
 
-const md = `# 2026 湖北物理 15 题三层判断卡总表（v1.0.1 · 规则草案）
+const md = `# 2026 湖北物理 15 题三层判断卡总表（v1.0.2 · 规则草案）
 
 > 全部为规则草案·未教师审定；答案依据 \`物理答案复核-v1\`（已与官方答案页交叉核对）；只作做题判断训练。
 

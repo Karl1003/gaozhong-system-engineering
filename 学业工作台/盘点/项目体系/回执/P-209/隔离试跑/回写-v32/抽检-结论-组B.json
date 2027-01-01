@@ -1,0 +1,115 @@
+{
+  "group": "B",
+  "subject": "物理",
+  "reviewer": "语文全层审定（交叉复核）",
+  "total": 13,
+  "passed": 8,
+  "questionable": 5,
+  "wrong": 0,
+  "items": [
+    {
+      "no": 1,
+      "seq": 699,
+      "cardId": "CP-WL-03",
+      "path": "basis[0]",
+      "verdict": "通过",
+      "note": "与 WL-14 官方解析一致：a=qE/m、位移 y=25r/12，v₀²=2ay 正确，原“2ays”确为多余 s；删去的 qvB=mv²/r、类斜抛、轨迹对称三式在 components/order/howCombine/logic.criterion 仍完整保留，无唯一信息丢失。"
+    },
+    {
+      "no": 2,
+      "seq": 707,
+      "cardId": "GK2026-WL-13",
+      "path": "toolChoices[2].name",
+      "verdict": "通过",
+      "note": "错项名称改为“把 6m 间距当成一个完整波长→λ=6m”后自洽，与 feedback“6m 是 λ/2→λ=12m”匹配；λ=12m 与官方答案一致。"
+    },
+    {
+      "no": 3,
+      "seq": 708,
+      "cardId": "GK2026-WL-13",
+      "path": "toolChoices[2].feedback",
+      "verdict": "通过",
+      "note": "物理关系正确：x=5、11m 均在平衡位置且隔一个波谷，间距 6m=λ/2，λ=2×6=12m，并明确“6m 是 λ/2 不是 λ”，能纠正“把半波长当整波长”的错项。"
+    },
+    {
+      "no": 4,
+      "seq": 709,
+      "cardId": "GK2026-WL-13",
+      "path": "toolExclusions[1].name",
+      "verdict": "通过",
+      "note": "与 toolChoices[2].name 同步修改，名称自洽且与反馈匹配，无新错。"
+    },
+    {
+      "no": 5,
+      "seq": 710,
+      "cardId": "GK2026-WL-13",
+      "path": "toolExclusions[1].feedback",
+      "verdict": "通过",
+      "note": "与 toolChoices[2].feedback 同步，λ=12m 的推导与官方 verifiedAnswer 一致。"
+    },
+    {
+      "no": 6,
+      "seq": 613,
+      "cardId": "P206-EXAM-0415",
+      "path": "name",
+      "verdict": "有疑问",
+      "note": "卡名“常量→速度的合成（合速度与分速度）”本身改对，logic.candidate/think 已同步；但同卡 sentence 与 sentenceParts.recognize 仍写“先想「常量」这一考法”，学生端仍被路由到错误考点，需把两处「常量」改为新卡名。另 steps[1]、basis、basisParts.keyStep/criterion、logic.criterion 仍保留“合速度与各分速度的大小关系不随坐标选取改变”，与已改的 think/sentenceParts.judge“各分速度大小随分解方向改变”矛盾；建议统一为“合速度大小与方向由矢量加法唯一确定、不随坐标系改变，分速度大小随坐标轴/分解方向改变”。"
+    },
+    {
+      "no": 7,
+      "seq": 674,
+      "cardId": "P206-EXAM-0465",
+      "path": "sentenceParts.judge",
+      "verdict": "有疑问",
+      "note": "judge 把“共振是受迫振动特例”的包含关系改对，sentence 与 sentenceParts.exclude 也已同步；但 think 尾句仍为“题面若更像「受迫振动」先改道”，与新结论的“不互斥”直接矛盾，建议同步改为“共振是受迫振动的特殊情形，不做互斥改道”。"
+    },
+    {
+      "no": 8,
+      "seq": 661,
+      "cardId": "P206-EXAM-0451",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "正确把绳系卫星定位为应用情境、动生电动势 E=BLv 为物理机理，删除“不是动生电动势、改走机理卡”的假互斥；think 原截断的“再判方…”已补全为“再判方向与安培力效果”，judge/exclude 同步，无新错。"
+    },
+    {
+      "no": 9,
+      "seq": 590,
+      "cardId": "P206-EXAM-0346",
+      "path": "sentenceParts.exclude",
+      "verdict": "有疑问",
+      "note": "exclude 的物理判据正确（同体、性质可不同、合力为零且可抵消→平衡力；作用力与反作用力是同一相互作用两侧、不互斥），但两处需确认：①think 尾句仍写“题面若更像「作用力」先改道”，与新 exclude 矛盾，需同步删除该互斥改道；②硬编码“平衡力改走 P206-EXAM-0343”，而 0343 卡名为「作用力」，库内并无独立“平衡力”卡（最接近的是 P206-EXAM-0379 共点力平衡的条件），且 0343 自身又写“改走「平衡力」卡”形成悬空名称路由；建议改指 0379，或把措辞改为“见 P206-EXAM-0343 的平衡力区分”，并明确/补齐平衡力目标卡。"
+    },
+    {
+      "no": 10,
+      "seq": 769,
+      "cardId": "P206-EXAM-0584",
+      "path": "think",
+      "verdict": "有疑问",
+      "note": "特例/一般的包含方向正确，但“静电力是电场力在静电场、点电荷条件下的特例”中“点电荷”限定不严谨：静电力是静电场中电荷所受的电场力，并不要求点电荷（匀强电场中的受力也是静电力），点电荷之间的静电力才称库仑力；建议改为“静电力是电场力在静电场条件下的特例（点电荷间的静电力即库仑力）”。同一“点电荷条件”表述也见于 sentence、sentenceParts.judge，且 boundary“静电力特指静止点电荷之间的相互作用力（静电场中的库仑力）”同样过窄，建议一并核定。"
+    },
+    {
+      "no": 11,
+      "seq": 605,
+      "cardId": "P206-EXAM-0352",
+      "path": "sentence",
+      "verdict": "通过",
+      "note": "滑动摩擦 f=μN 与正压力成正比、静摩擦由平衡/牛顿定律求（仅最大静摩擦 f_max=μ_sN 与 N 有关）的区分正确；boundary、basis、basisParts.boundary/contrasts、logic.boundary 已同步。流体阻力随速度显著增大、与固体摩擦函数形式不同的对比成立，保留“改走固体摩擦力”属真分类而非假互斥。"
+    },
+    {
+      "no": 12,
+      "seq": 576,
+      "cardId": "P206-EXAM-0344",
+      "path": "steps[1]",
+      "verdict": "有疑问",
+      "note": "steps[1] 改法正确（作用线不交于一点的刚体转动如杠杆应走力矩平衡，不能直接按共点力平衡列式），boundary 也已改为“平行四边形定则是矢量合成通则、共点决定能否直接用于共点力平衡”；但 think、basis、basisParts.keyStep/criterion、sentence（含 sentenceParts.judge）、logic.criterion 仍保留旧句“把非共点情形转换为等效共点情形列式”，与新 boundary“非共点须另计力矩或力偶”冲突，需同步替换为力矩平衡口径。另 steps[0]“以确认可用平行四边形定则”建议软化为“确认能否直接用于共点力平衡”。"
+    },
+    {
+      "no": 13,
+      "seq": 711,
+      "cardId": "GK2026-WL-15",
+      "path": "answerCheck",
+      "verdict": "通过",
+      "note": "三个临界根数值复核为 0.813591/1.209291/20.112158，与 after 的 0.8136/1.2093/20.1122 一致；临界根处取开区间正确（原闭区间与严格不等号冲突），k=1 时 P1=8>0 含在第一段，相邻两段合并为 0.8136<k<1.2093，k=3 落在 1.2093–20.1122 的无解间隙、不影响并集；与官方三段不等式及 verifiedAnswer 一致。"
+    }
+  ]
+}

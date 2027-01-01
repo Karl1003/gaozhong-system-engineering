@@ -5,7 +5,7 @@
 六科唯一权威题目模型层，`data/unified-model-cards.json` 即规范数据本体的单一源：
 
 - 数据：`data/unified-model-cards.json`，schema `p209/exam-model-card-layer/v2`，version `v2.0-unified-164`，164 张卡 / 86 族，全部 `draft`，未教师审定。
-- 数据哈希：`2b25423704f44debd73ba8fd0080a7990b69c602e01333f371be6dd45f1048b9`（659,051 B）。
+- 数据哈希：`f4742a02c74720816ad086c4ddc3f1a5016a8b7f6f1c5bdcc2c26a9c28f213d7`（670,751 B，2027-01-01 回写后；回写前为 659,051 B / `2b254237…48b9`）。
 - 历史来源：由 v22（数学 19 + 物理 15 = 34 张 / 15 族）与 v24（化学 19 + 生物 22 + 语文 22 + 英语 67 = 130 张 / 71 族）合并归一；v22/v24 旧目录已按用户授权删除。`sources` 字段仅保留历史哈希与统计凭证，构建不再读取旧目录。
 - 历史源哈希留档：v22 `595df7b993071ab596374c51e0eeccadd62dca589607a0a5cf8dcffced53a648`；v24 `5689d41e0683a10f2fb8c6c2a30df49798707bd3a0409626a5017ef9f520fe89`。
 
@@ -14,6 +14,11 @@
 1. **130 条 `familyId` 错链修正**：旧 v24 卡里写 `hx-01` 等流水号，族表实际 id 为 `hx-化学与生活` 等规范中文族名，130/130 无法回指；已按族表成员关系回填规范 `familyId`，并校验 `familyName` 与族名一致。
 2. **族 schema 统一**：六科统一为 `id / subjectCode / subject / name / count / cardIds`；族与卡双向回指闭合。
 3. **英语听力 20 条截断考点标签补全**：`听力理解（第一节` → `听力理解（第一节）`（Q1–5），`听力理解（第二节` → `听力理解（第二节）`（Q6–20）；逐条登记在数据 `repairs` 中。
+
+## 2027-01-01 审定修订回写（v32 → v26）
+
+- 回写 `修订候选-v32` 中落在 `models` 层的 155 条修订（124 张卡，含整组 aliases 替换）；`build.mjs` 只重算 build-report、不改数据，改数据走 `回写-v32/writeback.mjs models`。
+- 回写后：`UNIFIED_MODEL_BUILD_OK bytes=670751 sha256=f4742a02…213d7 cards=164 families=86 repairs=20 familyIdFixed=130`；`UNIFIED_MODEL_VERIFY_PASS 29/29`；`version` 仍 `v2.0-unified-164`。
 
 ## 结构与统计
 
@@ -31,7 +36,7 @@ node build.mjs
 node verify.mjs
 ```
 
-- `node build.mjs`：读取规范数据并重算 `data/build-report.json`，不改数据内容；输出 `UNIFIED_MODEL_BUILD_OK bytes=659051 sha256=2b254237…48b9 cards=164 families=86 repairs=20 familyIdFixed=130`。
+- `node build.mjs`：读取规范数据并重算 `data/build-report.json`，不改数据内容；输出 `UNIFIED_MODEL_BUILD_OK bytes=670751 sha256=f4742a02…213d7 cards=164 families=86 repairs=20 familyIdFixed=130`。
 - `node verify.mjs`：`UNIFIED_MODEL_VERIFY_PASS 29/29`；含旧目录已删除断言。
 - 构建无当前时间戳，`generatedAt` 固定 `2026-12-31`，连续两次构建逐字节一致。
 

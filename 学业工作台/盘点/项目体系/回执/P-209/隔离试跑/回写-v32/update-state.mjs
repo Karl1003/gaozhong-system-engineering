@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const f = 'E:/高中系统工程/学业工作台/盘点/项目体系/状态/P-209.json';
+const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+j.updatedAt = '2027-01-01T10:35:00+08:00';
+j.updatedBy = '应试专项（P-209 · 第62棒 v32 抽检回写 v1.15）';
+j.lastReceipt = '回执/P-209/20270101-应试专项冲刺-v32回写与抽检v1.15.md';
+j.nextAction = '【第62棒·v32 回写与抽检】用户选 A 已完成：45 条交叉抽检（通过 28 / 有疑问 16 / 错误 1）→ 1 条错误（P206-EXAM-0321 相位方程漏最低点支）在 audit-patch.json 8 叶当场回修 → v32 三源回写：v26 155 条 f4742a02…213d7（29/29）、物理判断卡 v1.0.2 88f81e18…a537（25/25）、v19 v2.1.2 79f313a8…f9737（924 edits，applied 921 / alreadyApplied 3 / cardsTouched 196，verify 36/36）→ v32 物理方法卡随 v1.0.2 重建 e13f3afb…e6de → v2-split 升级 v2split-exam-v1.15 并实跑全绿（build 67/67、关闭态 67/67、验收 245/245、P209_SPLIT_GATE_OK bytes=16504496 sha256=4ebe39b1…e34d checks=67 exam=245/245、冻结 4/4、check-preview 36/3 存量；关闭态 15,589,863 B 2a0d2923…8e92）→ 互通 v1 重建 P209_INTEROP_VERIFY PASS 49/49。pending 62 转单：A 听力 20 / B 题库原卷 16 / C 结构裁定 26（复合卡 13 优先）。下一步：① 按 回写-v32/抽检-遗留疑问-16.json 出 v33 小补丁候选（16 卡同卡残留叶 + no19 牵出 P206-EXAM-0276）；② pending62-转单.md 三桶分流（C 桶复合卡 13 张优先）；③ 回滚点 3e0e0cc6。未部署未打包。另有并行第62棒数据采集 v1（f97759dc）待用户三选：考标审计迁 2025 修订、24 张信号卡先审后并入、第二套整卷选科。';
+j.notes += '\n第六十二棒·v32 抽检回写（2027-01-01 10:35，用户「接力」并选 A）：45 条交叉复核抽检（28 通过 / 16 有疑问 / 1 错误），错误 P206-EXAM-0321 相位方程漏最低点支已在 audit-patch.json 8 叶回修（旧句 0/新句 8，verify 36/36）；三源回写并 verify PASS：v26 155 条 f4742a02…213d7（670,751 B，29/29）、物理判断卡 v1.0.2 88f81e18…a537（109,179 B，25/25）、v19 v2.1.2 79f313a8…f9737（6,306,155 B，html e6147524…41b6，audit-patch 924 edits/applied 921/alreadyApplied 3/cardsTouched 196，verify 36/36）；v32 物理方法卡重建 e13f3afb…e6de（40,313 B）；v2-split 升 v2split-exam-v1.15（index 16,504,496 B 4ebe39b1…e34d，关闭态 15,589,863 B 2a0d2923…8e92，P209_SPLIT_GATE_OK checks=67 exam=245/245，check-preview 36/3 存量）；互通 v1 重建 P209_INTEROP_VERIFY PASS 49/49；pending 62 转单（听力 20 / 题库原卷 16 / 结构裁定 26 含复合卡 13 优先），抽检遗留 16 条转第 63 棒 v33 小补丁；回执 20270101-应试专项冲刺-v32回写与抽检v1.15.md；未改 content/应用/法/总表/P-200，未部署未打包。';
+fs.writeFileSync(f, JSON.stringify(j, null, 2) + '\n', 'utf8');
+console.log('state updated, notes len', j.notes.length);

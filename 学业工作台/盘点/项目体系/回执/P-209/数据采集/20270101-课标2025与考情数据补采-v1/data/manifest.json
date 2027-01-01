@@ -1,0 +1,116 @@
+{
+  "schema": "p209/data-collection-manifest/v1",
+  "version": "v1.0",
+  "generatedAt": "2027-01-01T08:00:00+08:00",
+  "package": "20270101-课标2025与考情数据补采-v1",
+  "summary": {
+    "standards": {
+      "subjects": 6,
+      "totalPdfBytes": 22661217,
+      "totalTextChars": 470387,
+      "allPdfValid": true,
+      "allHaveAssessmentSection": true
+    },
+    "analysisSources": 8,
+    "signalCards": 24,
+    "ledgerDocs": 55,
+    "ledgerByGrade": {
+      "C": 12,
+      "B": 25,
+      "S": 6,
+      "D": 12
+    },
+    "calendarEntries": 5,
+    "rawFiles": 12,
+    "dataFiles": 5
+  },
+  "dataFiles": [
+    {
+      "file": "2026命题评析-六科摘要.json",
+      "bytes": 30440,
+      "sha256": "b223c77d9f70f038b5db2c7935335f91b7610e01cdd087dcf88fd6c1f2bf16c4"
+    },
+    {
+      "file": "命题信号卡-2026评析候选-v1.json",
+      "bytes": 31878,
+      "sha256": "7107b1410e94b1f7ac66c7bf7d4383c3c52f1cf33d1f09c00157acb6eedaf0fb"
+    },
+    {
+      "file": "真题资产台账-v1.json",
+      "bytes": 43506,
+      "sha256": "b2923de889c010046c6d07ccdcc233f3659b444bc16c280b2d8fdab43f71587e"
+    },
+    {
+      "file": "考历-2027届1月湖北大考.json",
+      "bytes": 4034,
+      "sha256": "9190f6e1bf075687dba4e460f69844b5ca79bb13a62e8d9b72e9d8b028675832"
+    },
+    {
+      "file": "课程标准2025修订-六科索引.json",
+      "bytes": 13523,
+      "sha256": "5883caed85953c852da6f03a9e7ab22d4a10ff254b154287e641b1f5e3f48971"
+    }
+  ],
+  "rawFiles": [
+    {
+      "file": "课程标准2025修订/文本/普通高中化学课程标准日常修订版（2017年版2025年修订）.txt",
+      "bytes": 196154,
+      "sha256": "62a02922a4450d720da6c6c86b12b29dff569962bbf5b0e859193c99998f19e8"
+    },
+    {
+      "file": "课程标准2025修订/文本/普通高中数学课程标准日常修订版（2017年版2025年修订）.txt",
+      "bytes": 305047,
+      "sha256": "e1eb7f8ca91ed4d134d2e1e2e1c9211b79641d6485db63c53ede59ee5db03755"
+    },
+    {
+      "file": "课程标准2025修订/文本/普通高中物理课程标准日常修订版（2017年版2025年修订）.txt",
+      "bytes": 122231,
+      "sha256": "cc1312792dd0a4990594ebdfe6661d8bb5259f0f33da55ca337e20625d91c0c1"
+    },
+    {
+      "file": "课程标准2025修订/文本/普通高中生物课程标准日常修订版（2017年版2025年修订）.txt",
+      "bytes": 176902,
+      "sha256": "a01a9846ad877acf949f962e76841259cbfb81d53e56d6de31b29f0f6f0007a2"
+    },
+    {
+      "file": "课程标准2025修订/文本/普通高中英语课程标准日常修订版（2017年版2025年修订）.txt",
+      "bytes": 241137,
+      "sha256": "b1eefd4786245aed3c2db030eae09bc858888b5f47e25c6780745a1d9c67279c"
+    },
+    {
+      "file": "课程标准2025修订/文本/普通高中语文课程标准日常修订版（2017年版2025年修订）.txt",
+      "bytes": 114526,
+      "sha256": "3e5bf425c7f2c98e41cc969df1699021f1ce31db34181b4609a7043845a7bb23"
+    },
+    {
+      "file": "课程标准2025修订/普通高中化学课程标准日常修订版（2017年版2025年修订）.pdf",
+      "bytes": 2696884,
+      "sha256": "f731543b5cd3fe3dc95657d410ab92d91fe081b31045ee62693cdad8eebeef7f"
+    },
+    {
+      "file": "课程标准2025修订/普通高中数学课程标准日常修订版（2017年版2025年修订）.pdf",
+      "bytes": 9537415,
+      "sha256": "fc9258bb37ed2e052a4b1be608865a5481f770ae7e28ce536e835d2354353f86"
+    },
+    {
+      "file": "课程标准2025修订/普通高中物理课程标准日常修订版（2017年版2025年修订）.pdf",
+      "bytes": 2389263,
+      "sha256": "044cfb555443c7f31d8296baebc4ebdb68e184dcb38e0de82437c204e310400a"
+    },
+    {
+      "file": "课程标准2025修订/普通高中生物课程标准日常修订版（2017年版2025年修订）.pdf",
+      "bytes": 2185395,
+      "sha256": "f5924aedf3b776a8031f159c90893384a876891f261d8eb00a5b8b7840199cbf"
+    },
+    {
+      "file": "课程标准2025修订/普通高中英语课程标准日常修订版（2017年版2025年修订）.pdf",
+      "bytes": 3978785,
+      "sha256": "4d2d0f33e511dc0d239d2cdc53fe16f38a107afde9bd1ae557cec9ce7bb1bba0"
+    },
+    {
+      "file": "课程标准2025修订/普通高中语文课程标准日常修订版（2017年版2025年修订）.pdf",
+      "bytes": 1873475,
+      "sha256": "349b50186d42f85fd6e55612a9f4310a50f88e8b726df730d36b75c07e84c444"
+    }
+  ]
+}

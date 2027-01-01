@@ -1,0 +1,871 @@
+{
+  "schema": "p209/exam-signal-cards/v1",
+  "version": "v1.0",
+  "generatedAt": "2027-01-01T08:00:00+08:00",
+  "status": "draft-candidate",
+  "intendedUse": "作为 v19 判断逻辑库的候选补充：先在审阅页抽检，再决定是否并入；不替代现有真题/考点判断卡。",
+  "count": 24,
+  "bySubject": {
+    "YW": 4,
+    "SX": 4,
+    "YY": 4,
+    "WL": 4,
+    "HX": 4,
+    "SW": 4
+  },
+  "lexicalCoverageSummary": {
+    "checkedAgainst": "v19 v2.1.1",
+    "total": 24,
+    "uncovered": 3,
+    "thin": 5,
+    "uncoveredIds": [
+      "SIG-2026-SX-01",
+      "SIG-2026-SX-02",
+      "SIG-2026-SW-02"
+    ],
+    "thinIds": [
+      "SIG-2026-YW-01",
+      "SIG-2026-SX-03",
+      "SIG-2026-HX-01",
+      "SIG-2026-HX-03",
+      "SIG-2026-SW-03"
+    ],
+    "note": "词面检索用严格关键词、只作补卡线索，不等于语义覆盖结论。"
+  },
+  "cards": [
+    {
+      "id": "SIG-2026-YW-01",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "signal": "阅读I出现“引入新问答文段/多文本组合”",
+      "firstThought": "先判文本间关系：补充、对照、问答还是反驳。",
+      "criterion": "题干问的是“印证/比较/延伸”还是“概括”；答案必须回到对应文本证据。",
+      "trap": "把多个文本当一篇读，或只概括单则材料。",
+      "action": "先定关系→再回文定位→按关系分点作答，每点带文本依据。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-YW-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "多文本",
+          "非连续性文本",
+          "文本间关系",
+          "问答文段"
+        ],
+        "count": 1,
+        "sampleIds": [
+          "P206-EXAM-0728"
+        ],
+        "verdict": "词面薄弱（仅1—2张命中，优先人工核）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-YW-02",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "signal": "阅读II要求续写、分析画线段落“真切感”或引诗句设问",
+      "firstThought": "先判任务类型：文学表达任务还是鉴赏任务。",
+      "criterion": "鉴赏按“具体文字+手法/角度+效果/情感”；续写按“情节衔接+人物/风格一致+语言”。",
+      "trap": "只写术语不引原文，或续写偏离原文风格。",
+      "action": "先圈题干动词与限定；鉴赏题逐句落到字词，续写题先列衔接点。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-YW-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "续写",
+          "真切感",
+          "画线",
+          "具体文字"
+        ],
+        "count": 8,
+        "sampleIds": [
+          "QT-YW-LIT",
+          "P206-EXAM-0711",
+          "P206-EXAM-0714",
+          "P206-EXAM-0735",
+          "P206-EXAM-0743",
+          "CP-YW-02",
+          "GK2026-YW-07",
+          "GK2026-YW-08"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-YW-03",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "signal": "古诗阅读中默写题与材料主题/意象相关",
+      "firstThought": "先找题干意象/主题与课内篇目的对应，不孤立背上下句。",
+      "criterion": "上下文语义+篇目关键词必须同时吻合；默写不超过课标推荐篇目。",
+      "trap": "只凭主题相近乱填，写错别字。",
+      "action": "定篇目→定位上下句→检查易错字。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-YW-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "名篇名句",
+          "默写融入",
+          "意象"
+        ],
+        "count": 14,
+        "sampleIds": [
+          "QT-YW-POETRY",
+          "QT-YW-DICTATION",
+          "P206-EXAM-0713",
+          "P206-EXAM-0729",
+          "P206-EXAM-0730",
+          "P206-EXAM-0731",
+          "P206-EXAM-0736",
+          "P206-EXAM-0737"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-YW-04",
+      "subjectCode": "YW",
+      "subject": "语文",
+      "signal": "语言文字运用要求修改“故作高深/不生动”的句子",
+      "firstThought": "先判底线：是否改变原意；再判要求：准确、通顺、简洁、得体。",
+      "criterion": "原意不变+表达通顺+符合字数/对象/语境。",
+      "trap": "为求简洁删掉关键信息，或改成另一种堆砌。",
+      "action": "先删无效修辞，再改口语化表达，最后回读检查原意与字数。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-YW-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "故作高深",
+          "修改病句",
+          "不生动"
+        ],
+        "count": 4,
+        "sampleIds": [
+          "QT-YW-LANGUAGE",
+          "CP-YW-05",
+          "GK2026-YW-03",
+          "GK2026-YW-20"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-SX-01",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "signal": "题序变化：起始题不是常规集合复数，立体几何放到解答题起始位置",
+      "firstThought": "先按当前题面定知识与方法，不按题号预设难度。",
+      "criterion": "每题独立审题；题号顺序不等于难度顺序。",
+      "trap": "看到题号就先入为主，慌了或直接跳过会做的题。",
+      "action": "先通览全卷，先写定义/已知，再选有把握的题稳拿分。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-SX-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "题序",
+          "起始题",
+          "题号顺序",
+          "题号≠"
+        ],
+        "count": 0,
+        "sampleIds": [],
+        "verdict": "词面未检出（优先补卡候选）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-SX-02",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "signal": "新情境/递进式第19题/开放参数题",
+      "firstThought": "先做第(1)问能确定的部分，再找后问与前一问结论的接口。",
+      "criterion": "递进设问前一问为后一问铺垫；开放题先特殊值/边界试探，再一般论证。",
+      "trap": "压轴题从第一行就想完整解，结果前问可拿分也丢了。",
+      "action": "分问拿分：第(1)问写满，后问写能确定的中间结论与分类依据。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-SX-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "递进式",
+          "新情境",
+          "开放探究",
+          "多问递进"
+        ],
+        "count": 0,
+        "sampleIds": [],
+        "verdict": "词面未检出（优先补卡候选）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-SX-03",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "signal": "解析几何/向量题计算复杂",
+      "firstThought": "先找图形对称性、几何性质、向量点积或坐标关系，判断能否降算。",
+      "criterion": "“多想少算”：能利用对称/几何关系/向量意义化简，就不盲目联立硬算。",
+      "trap": "一上来联立方程、硬算到底，时间耗尽。",
+      "action": "画图→标几何关系→选最优表示（几何/向量/坐标）→再计算。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-SX-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "多想少算",
+          "向量点积",
+          "几何意义"
+        ],
+        "count": 2,
+        "sampleIds": [
+          "P206-EXAM-0341",
+          "GK2026-SX-04"
+        ],
+        "verdict": "词面薄弱（仅1—2张命中，优先人工核）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-SX-04",
+      "subjectCode": "SX",
+      "subject": "数学",
+      "signal": "概率统计给图表或实际情境",
+      "firstThought": "先读横纵轴、样本空间、事件关系，再判断随机变量取值特征。",
+      "criterion": "先建模再计算；数据特点或对称性可简化分布列/概率。",
+      "trap": "没看清图表含义就套公式。",
+      "action": "圈变量与单位→列事件→用对称性/分布列计算。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-SX-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "样本空间",
+          "分布列",
+          "频率分布直方图",
+          "随机变量"
+        ],
+        "count": 5,
+        "sampleIds": [
+          "QT-SX-SOLVE",
+          "CP-SX-04",
+          "CP-SX-08",
+          "GK2026-SX-08",
+          "GK2026-SX-17"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-YY-01",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "signal": "阅读题要求推断人物情感、行为原因或概括特征",
+      "firstThought": "先定位原文证据句，再判断选项是事实复述还是合理推断。",
+      "criterion": "选项必须有原文依据，且不能超出文章信息；合理推断≠常识替代。",
+      "trap": "凭生活经验选“听起来对”的选项。",
+      "action": "标出题干关键词→回文找证据句→排除无据/过度推断项。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-YY-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "过度推断",
+          "合理推断",
+          "原文证据",
+          "证据句"
+        ],
+        "count": 4,
+        "sampleIds": [
+          "QT-YY-READING",
+          "P206-EXAM-0762",
+          "CP-YY-04",
+          "GK2026-YY-29"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-YY-02",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "signal": "写作第一节要求对多项因素排序并阐述理由",
+      "firstThought": "先明确立场排序，再为每一项给具体理由，并处理项与项之间的比较。",
+      "criterion": "任务要点齐全+立场明确+理由具体有逻辑+语言准确多样。",
+      "trap": "只列三个理由不排序，或理由空洞重复。",
+      "action": "立场句→分点理由（判断+依据/例子）→回扣比较关系。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-YY-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "排序",
+          "阐述理由",
+          "开放性写作",
+          "议论文"
+        ],
+        "count": 9,
+        "sampleIds": [
+          "QT-YY-SEVENFIVE",
+          "QT-YY-APPWRITE",
+          "P206-EXAM-0764",
+          "P206-EXAM-0765",
+          "P206-EXAM-0766",
+          "P206-EXAM-0767",
+          "P206-EXAM-0768",
+          "CP-YY-05"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-YY-03",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "signal": "语法填空/完形填空在语篇中设空",
+      "firstThought": "先判空格在句中的成分与语篇逻辑，再做词形变换。",
+      "criterion": "语法结构+语义逻辑+固定搭配/时态语态共同决定答案。",
+      "trap": "只看相邻词搭配，不看整句结构和上下文。",
+      "action": "先划句子主干→判所需词性/成分→结合上下文定词形。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-YY-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "语法填空",
+          "句子成分",
+          "词形变换"
+        ],
+        "count": 86,
+        "sampleIds": [
+          "QT-YY-LISTENING",
+          "QT-YY-CLOZE",
+          "QT-YY-GRAMMAR",
+          "P206-EXAM-0770",
+          "P206-EXAM-0784",
+          "P206-EXAM-0785",
+          "P206-EXAM-0786",
+          "P206-EXAM-0787"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-YY-04",
+      "subjectCode": "YY",
+      "subject": "英语",
+      "signal": "主旨/标题/作者态度题",
+      "firstThought": "先看首尾段、高频主题词和全文结构，抓作者立场。",
+      "criterion": "选项覆盖范围与文章一致；标题要准确且不过窄过宽。",
+      "trap": "被局部细节或个别生词带偏。",
+      "action": "通读首尾段→概括主旨→排除以偏概全/过度拔高项。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-YY-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "主旨",
+          "标题",
+          "主题词",
+          "作者态度"
+        ],
+        "count": 39,
+        "sampleIds": [
+          "QT-YY-LISTENING",
+          "QT-YY-READING",
+          "QT-YY-SEVENFIVE",
+          "QT-YY-CLOZE",
+          "QT-YY-APPWRITE",
+          "P206-EXAM-0756",
+          "P206-EXAM-0757",
+          "P206-EXAM-0761"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-WL-01",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "signal": "单棒模型同时存在磁场变化和导体棒运动",
+      "firstThought": "先分别判断动生电动势Bℓv与感生电动势nΔΦ/Δt是否存在，再合成。",
+      "criterion": "回路磁通变化来源不同；方向分别用右手定则/楞次定律判断，不能混为一个。",
+      "trap": "只写Bℓv或只写感生电动势，方向也弄反。",
+      "action": "画回路→标磁场变化与运动方向→分项写电动势→合成→判电流方向。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-WL-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "单棒",
+          "感生电动势",
+          "动生电动势"
+        ],
+        "count": 3,
+        "sampleIds": [
+          "P206-EXAM-0451",
+          "P206-EXAM-0593",
+          "P206-EXAM-0605"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-WL-02",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "signal": "第一道计算题考机械波而非热学/光学",
+      "firstThought": "先按题面定模型，画波形，找传播方向、波长、周期关系。",
+      "criterion": "v=λ/T；波速由介质决定；质点振动方向与波传播方向的关系要判清。",
+      "trap": "按题号预期套热学/光学公式，或传播方向判反。",
+      "action": "画波形→标已知→判方向→用v=λ/T与振动关系列式。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-WL-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "机械波",
+          "波形",
+          "传播方向",
+          "波长"
+        ],
+        "count": 37,
+        "sampleIds": [
+          "P206-EXAM-0460",
+          "P206-EXAM-0461",
+          "P206-EXAM-0470",
+          "P206-EXAM-0476",
+          "P206-EXAM-0483",
+          "P206-EXAM-0484",
+          "P206-EXAM-0485",
+          "P206-EXAM-0486"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-WL-03",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "signal": "压轴题多过程往复运动+动量守恒，最后一问求关系式",
+      "firstThought": "先分段：碰撞前→碰撞→往返→第二次碰撞，明确每段过程与临界条件。",
+      "criterion": "动量守恒+能量守恒用于碰撞段；往返与追上条件决定分类讨论。",
+      "trap": "不分过程整体乱列式，或漏掉临界条件与讨论。",
+      "action": "设变量→分段列式→找速度相等/追上/碰撞次数等临界条件→写关系式并讨论范围。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-WL-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "往复运动",
+          "多过程",
+          "动量守恒"
+        ],
+        "count": 18,
+        "sampleIds": [
+          "QT-WL-EXPLAB",
+          "QT-WL-CALC",
+          "P206-EXAM-0359",
+          "P206-EXAM-0388",
+          "P206-EXAM-0391",
+          "P206-EXAM-0406",
+          "P206-EXAM-0427",
+          "P206-EXAM-0441"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-WL-04",
+      "subjectCode": "WL",
+      "subject": "物理",
+      "signal": "电学/力学实验题",
+      "firstThought": "先明确实验目的与原理，再看装置、操作和数据处理。",
+      "criterion": "装置作用、测量量、图像斜率/截距、误差来源要与原理对应。",
+      "trap": "只背步骤，不问“为什么这样做”。",
+      "action": "按“目的→原理→操作→数据处理→误差”五步作答，图像题先写物理量关系再找斜率/截距。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-WL-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "电阻率",
+          "牛顿第二定律",
+          "误差",
+          "斜率"
+        ],
+        "count": 38,
+        "sampleIds": [
+          "QT-WL-EXPLAB",
+          "P206-EXAM-0345",
+          "P206-EXAM-0348",
+          "P206-EXAM-0352",
+          "P206-EXAM-0354",
+          "P206-EXAM-0358",
+          "P206-EXAM-0368",
+          "P206-EXAM-0372"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-HX-01",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "signal": "机理图/分布系数图/坐标图",
+      "firstThought": "先读横纵轴、图例、曲线归属和特殊点（起点、交点、拐点）。",
+      "criterion": "把图翻译成守恒式（电荷/物料/质子）、平衡常数表达式或速率关系，再作判断。",
+      "trap": "不读轴就凭感觉判断，或漏看曲线对应物种。",
+      "action": "三读：读轴→读点→读曲线；写守恒/平衡式后再代数值。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-HX-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "机理图",
+          "分布系数",
+          "坐标图",
+          "特殊点"
+        ],
+        "count": 2,
+        "sampleIds": [
+          "CP-HX-04",
+          "GK2026-HX-15"
+        ],
+        "verdict": "词面薄弱（仅1—2张命中，优先人工核）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-HX-02",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "signal": "工业流程题（酸浸、球磨、制备磷酸铁等）",
+      "firstThought": "先圈原料与目标产物，沿流程写“预处理→核心反应→分离提纯→产品”。",
+      "criterion": "每一步依据元素守恒、物质性质、Ksp/平衡移动、温度/浓度控制及成本环保来判断。",
+      "trap": "盯着一个空猜，不回到流程整体。",
+      "action": "每一步先问“这一步除什么杂、保什么、条件为什么”，再作答。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-HX-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "工业流程",
+          "酸浸",
+          "球磨",
+          "磷酸铁"
+        ],
+        "count": 6,
+        "sampleIds": [
+          "QT-HX-INDUSTRY",
+          "QT-HX-PRINCIPLE",
+          "CP-HX-05",
+          "CP-HX-08",
+          "GK2026-HX-16",
+          "GK2026-HX-19"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-HX-03",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "signal": "实验题（制备三氟甲磺酸盐等）",
+      "firstThought": "先看装置作用与操作顺序，再想条件控制与安全注意。",
+      "criterion": "装置—试剂—条件—现象—结论一一对应；防倒吸、防水、防氧化等要按装置判断。",
+      "trap": "只写操作名称，不答目的与原因。",
+      "action": "按“装置作用→操作→条件→现象→原理/结论”作答，先答目的再答原因。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-HX-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "三氟甲磺酸",
+          "防倒吸",
+          "条件控制"
+        ],
+        "count": 2,
+        "sampleIds": [
+          "QT-HX-EXPLAB",
+          "GK2026-HX-18"
+        ],
+        "verdict": "词面薄弱（仅1—2张命中，优先人工核）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-HX-04",
+      "subjectCode": "HX",
+      "subject": "化学",
+      "signal": "有机合成路线对比/开放优势题",
+      "firstThought": "先比较步骤数、产率、条件、分离难度和环保。",
+      "criterion": "用题给信息与流程事实说话；优势要落到具体步骤，不写空话。",
+      "trap": "只答“更环保/更高效”却不给依据。",
+      "action": "先找题给对比点→分条写“哪条路线+具体优势+依据”。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-HX-2026"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "有机合成路线",
+          "产率",
+          "分离难度"
+        ],
+        "count": 9,
+        "sampleIds": [
+          "QT-HX-INDUSTRY",
+          "QT-HX-ORGANIC",
+          "QT-HX-EXPLAB",
+          "CP-HX-06",
+          "CP-HX-07",
+          "GK2026-HX-11",
+          "GK2026-HX-12",
+          "GK2026-HX-17"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-SW-01",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "signal": "科研论文情境题（蛋白降解、基因编辑、基因定位等）",
+      "firstThought": "先提取实验目的、自变量、因变量、对照组和结果图/表。",
+      "criterion": "结果支持什么结论；相关不等于因果，结论不能超出实验证据。",
+      "trap": "把“结果”直接说成“原因”，或漏掉对照/样本。",
+      "action": "列变量与对照→读结果→用教材概念解释→分点写结论。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-SW-2026-A",
+        "E-SW-2026-B",
+        "E-SW-2026-C"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "科研论文",
+          "自变量",
+          "因变量",
+          "对照组"
+        ],
+        "count": 10,
+        "sampleIds": [
+          "QT-SW-CHOICE",
+          "QT-SW-EXPLAB",
+          "P206-EXAM-0246",
+          "P206-EXAM-0250",
+          "P206-EXAM-0260",
+          "P206-EXAM-0261",
+          "P206-EXAM-0265",
+          "CP-SW-10"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-SW-02",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "signal": "设问呈“描述事实→分析原因→得出结论→迁移应用”阶梯",
+      "firstThought": "先判断当前问停在哪一层：描述、原因、结论还是迁移。",
+      "criterion": "设问动词决定答案深度；原因题要用题干信息+教材概念补完整因果链。",
+      "trap": "原因题只描述现象，迁移题照抄结论。",
+      "action": "按层级作答：描述用题干事实；原因用“因为…所以…”；迁移写新情境对应原理。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-SW-2026-A",
+        "E-SW-2026-B",
+        "E-SW-2026-C"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "描述事实",
+          "分析原因",
+          "迁移应用",
+          "设问动词"
+        ],
+        "count": 0,
+        "sampleIds": [],
+        "verdict": "词面未检出（优先补卡候选）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-SW-03",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "signal": "选择题干扰项含偷换概念、以偏概全、因果倒置",
+      "firstThought": "先圈主体、范围、条件、因果词，再逐项与教材原话/题干比对。",
+      "criterion": "概念的外延与条件要一致；因果关系不能颠倒；范围不能扩大或缩小。",
+      "trap": "只看选项眼熟就选，忽略限定词。",
+      "action": "四查：查主体、查范围、查条件、查因果；再回教材原话核对。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-SW-2026-A",
+        "E-SW-2026-B",
+        "E-SW-2026-C"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "偷换概念",
+          "以偏概全",
+          "因果倒置"
+        ],
+        "count": 1,
+        "sampleIds": [
+          "QT-SW-CHOICE"
+        ],
+        "verdict": "词面薄弱（仅1—2张命中，优先人工核）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    },
+    {
+      "id": "SIG-2026-SW-04",
+      "subjectCode": "SW",
+      "subject": "生物",
+      "signal": "遗传/生态综合大题要求写遗传图解或分析种群/群落关系",
+      "firstThought": "先写基因型/表现型对应或能量/物质关系，再按层次作答。",
+      "criterion": "遗传题先判显隐性与基因位置；生态题按个体→种群→群落→生态系统层次。",
+      "trap": "跳过遗传图解直接猜比例，或生态术语层级混用。",
+      "action": "写图解/关系式→标关键个体或组分→用教材术语分点作答。",
+      "cardType": "命题信号-判断提示",
+      "status": "draft-candidate",
+      "confidence": "B",
+      "sourceRefs": [
+        "E-SW-2026-A",
+        "E-SW-2026-B",
+        "E-SW-2026-C"
+      ],
+      "v19LexicalCoverage": {
+        "type": "lexical-only",
+        "keywords": [
+          "遗传图解",
+          "基因型",
+          "种群",
+          "群落"
+        ],
+        "count": 45,
+        "sampleIds": [
+          "QT-SW-FILL",
+          "P206-EXAM-0088",
+          "P206-EXAM-0098",
+          "P206-EXAM-0101",
+          "P206-EXAM-0104",
+          "P206-EXAM-0109",
+          "P206-EXAM-0115",
+          "P206-EXAM-0116"
+        ],
+        "verdict": "词面已有覆盖（需人工核语义是否到位）"
+      },
+      "note": "由2026年公开命题评析提炼，不等同于官方逐题编码；并入 v19 前需审定。"
+    }
+  ]
+}

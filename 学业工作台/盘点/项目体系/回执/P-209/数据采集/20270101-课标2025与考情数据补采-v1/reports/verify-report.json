@@ -1,0 +1,896 @@
+{
+  "schema": "p209/data-collection-verify/v1",
+  "generatedAt": "2027-01-01T08:00:00+08:00",
+  "package": "20270101-课标2025与考情数据补采-v1",
+  "total": 177,
+  "passed": 177,
+  "failed": 0,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "standards: six subjects",
+      "ok": true,
+      "detail": "got 6"
+    },
+    {
+      "name": "standards: all PDF > 1MB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: all text > 40k chars",
+      "ok": true,
+      "detail": "语文:43519,数学:111712,英语:130115,物理:46045,化学:73196,生物:65800"
+    },
+    {
+      "name": "standards: all have >=4 assessment requirements",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: all have assessment section",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: pdf valid 语文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: hash match 语文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: text page count match 语文",
+      "ok": true,
+      "detail": "66/66"
+    },
+    {
+      "name": "standards: source url 语文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: pdf valid 数学",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: hash match 数学",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: text page count match 数学",
+      "ok": true,
+      "detail": "171/171"
+    },
+    {
+      "name": "standards: source url 数学",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: pdf valid 英语",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: hash match 英语",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: text page count match 英语",
+      "ok": true,
+      "detail": "178/178"
+    },
+    {
+      "name": "standards: source url 英语",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: pdf valid 物理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: hash match 物理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: text page count match 物理",
+      "ok": true,
+      "detail": "74/74"
+    },
+    {
+      "name": "standards: source url 物理",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: pdf valid 化学",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: hash match 化学",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: text page count match 化学",
+      "ok": true,
+      "detail": "108/108"
+    },
+    {
+      "name": "standards: source url 化学",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: pdf valid 生物",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: hash match 生物",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: text page count match 生物",
+      "ok": true,
+      "detail": "94/94"
+    },
+    {
+      "name": "standards: source url 生物",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: official notice number",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "standards: all diffStatus honest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 8 sources unique",
+      "ok": true,
+      "detail": "n=8 unique=8"
+    },
+    {
+      "name": "analyses: six subjects covered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 语文 sourceIds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 语文 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 语文 implications >= 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 数学 sourceIds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 数学 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 数学 implications >= 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 英语 sourceIds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 英语 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 英语 implications >= 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 物理 sourceIds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 物理 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 物理 implications >= 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 化学 sourceIds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 化学 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 化学 implications >= 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 生物 sourceIds valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 生物 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: 生物 implications >= 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-YW-2026 url",
+      "ok": true,
+      "detail": "https://www.eol.cn/kaoshi/gaokao/gkst/202606/t20260607_2742099.shtml"
+    },
+    {
+      "name": "analyses: E-YW-2026 publisher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-YW-2026 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-SX-2026 url",
+      "ok": true,
+      "detail": "http://www.eol.cn/kaoshi/gaokao/gkzx/202606/t20260607_2742294.shtml"
+    },
+    {
+      "name": "analyses: E-SX-2026 publisher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-SX-2026 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-YY-2026 url",
+      "ok": true,
+      "detail": "http://www.jyb.cn/rmtzcg/xwy/wzxw/202606/t20260608_2111488862.html"
+    },
+    {
+      "name": "analyses: E-YY-2026 publisher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-YY-2026 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-WL-2026 url",
+      "ok": true,
+      "detail": "https://ctdsbepaper.hubeidaily.net/pad/content/202606/09/content_350098.html"
+    },
+    {
+      "name": "analyses: E-WL-2026 publisher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-WL-2026 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-HX-2026 url",
+      "ok": true,
+      "detail": "http://www.hxzxs.cn/uploads/soft/2026%E6%B9%96%E5%8C%97%E5%8C%96%E5%AD%A6%E5%8D%B7%E5%AE%98%E6%96%B9%E8%A7%A3%E6%9E%90.pdf"
+    },
+    {
+      "name": "analyses: E-HX-2026 publisher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-HX-2026 points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-SW-2026-A url",
+      "ok": true,
+      "detail": "https://www.hbxggz.cn/pages/5314.html"
+    },
+    {
+      "name": "analyses: E-SW-2026-A publisher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-SW-2026-A points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-SW-2026-B url",
+      "ok": true,
+      "detail": "http://syyz.shiyan.gov.cn/xyzx/yzxw/202609/t20260918_5002132.shtml"
+    },
+    {
+      "name": "analyses: E-SW-2026-B publisher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-SW-2026-B points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-SW-2026-C url",
+      "ok": true,
+      "detail": "https://xinwen.bjd.com.cn/content/s6a264d50e4b03fa51a7f809d.html"
+    },
+    {
+      "name": "analyses: E-SW-2026-C publisher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: E-SW-2026-C points >= 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "analyses: biology non-Hubei national marked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: 24 cards",
+      "ok": true,
+      "detail": "count=24"
+    },
+    {
+      "name": "signals: status draft-candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: 4 per subject",
+      "ok": true,
+      "detail": "{\"YW\":4,\"SX\":4,\"YY\":4,\"WL\":4,\"HX\":4,\"SW\":4}"
+    },
+    {
+      "name": "signals: fields SIG-2026-YW-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-YW-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-YW-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-YW-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-YW-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-YW-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-YW-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-YW-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-SX-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-SX-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-SX-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-SX-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-SX-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-SX-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-SX-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-SX-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-YY-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-YY-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-YY-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-YY-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-YY-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-YY-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-YY-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-YY-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-WL-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-WL-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-WL-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-WL-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-WL-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-WL-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-WL-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-WL-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-HX-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-HX-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-HX-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-HX-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-HX-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-HX-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-HX-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-HX-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-SW-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-SW-01",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-SW-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-SW-02",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-SW-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-SW-03",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: fields SIG-2026-SW-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: refs SIG-2026-SW-04",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: unique ids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "signals: lexical coverage summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ledger: 55 docs",
+      "ok": true,
+      "detail": "55"
+    },
+    {
+      "name": "ledger: six formal S docs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ledger: grade counts sum",
+      "ok": true,
+      "detail": "sum=55"
+    },
+    {
+      "name": "ledger: no A-grade non-2026 zero-figure math/physics/chem/bio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ledger: A grade zero",
+      "ok": true,
+      "detail": "A=0"
+    },
+    {
+      "name": "ledger: unique pids",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ledger: every row has readiness",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ledger: topCandidates sorted with B first",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "calendar: 5 entries",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "calendar: warning present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "calendar: all credibility marked third-party",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "calendar: 2027-01-25 date present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw files 12",
+      "ok": true,
+      "detail": "12"
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/文本/普通高中化学课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/文本/普通高中化学课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/文本/普通高中数学课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/文本/普通高中数学课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/文本/普通高中物理课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/文本/普通高中物理课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/文本/普通高中生物课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/文本/普通高中生物课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/文本/普通高中英语课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/文本/普通高中英语课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/文本/普通高中语文课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/文本/普通高中语文课程标准日常修订版（2017年版2025年修订）.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/普通高中化学课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/普通高中化学课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/普通高中数学课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/普通高中数学课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/普通高中物理课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/普通高中物理课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/普通高中生物课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/普通高中生物课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/普通高中英语课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/普通高中英语课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw exists 课程标准2025修订/普通高中语文课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: raw hash 课程标准2025修订/普通高中语文课程标准日常修订版（2017年版2025年修订）.pdf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data files 5 (excluding manifest)",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "manifest: data exists 2026命题评析-六科摘要.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data hash 2026命题评析-六科摘要.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data exists 命题信号卡-2026评析候选-v1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data hash 命题信号卡-2026评析候选-v1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data exists 真题资产台账-v1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data hash 真题资产台账-v1.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data exists 考历-2027届1月湖北大考.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data hash 考历-2027届1月湖北大考.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data exists 课程标准2025修订-六科索引.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest: data hash 课程标准2025修订-六科索引.json",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

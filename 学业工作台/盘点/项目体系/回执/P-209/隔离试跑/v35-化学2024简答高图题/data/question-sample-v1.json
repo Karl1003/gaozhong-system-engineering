@@ -1,0 +1,4241 @@
+{
+  "schema": "p209/question-sample/v1",
+  "version": "v1",
+  "generatedAt": "2027-01-01",
+  "title": "P-209 v35 · 2024 湖北化学 HB-016 · Q17+Q18 简答高图题 122 图图文混排小样",
+  "source": {
+    "paper": "HB-016",
+    "title": "2024-湖北高考-湖北卷-化学-网页正文",
+    "markdown": "数据收集/题库与真题/真题Markdown库-2026-12-20/papers/HB/HB-016_2024-湖北高考-湖北卷-化学-网页正文.md",
+    "imageDir": "数据收集/题库与真题/真题Markdown库-2026-12-20/images/HB-016/ext",
+    "splitRegex": "/(\\d{1,2})题型：(单选题|简答题)\\|分值:\\s*(\\d+)分/g",
+    "questionNumbers": [
+      17,
+      18
+    ],
+    "policy": "文本块保留源文逐字不改写、不补写；图片原样拷贝、不改文件名；简答题无选项，按题面→参考答案→解析顺序原位显示；高图题公式/符号片段未做转写时 alt 统一为「公式/符号片段（源图，未转写）」；图表/仪器图/实验表按图面写「据图面：…」并进 needsHumanReview；源缺陷如实登记 sourceDefects，不臆补。",
+    "altPolicy": {
+      "untranscribedFormulaAlt": "公式/符号片段（源图，未转写）",
+      "figureAltPrefix": "据图面：",
+      "humanReviewKinds": [
+        "figure",
+        "formula-fragments"
+      ]
+    },
+    "roleDefinitions": {
+      "stem-figure": "题面：图表/装置图/仪器图/实验表（据图面描述）",
+      "stem-formula": "题面：公式/符号片段（源图，未转写）",
+      "answer-formula": "答案：公式/符号片段（源图，未转写）",
+      "analysis-formula": "解析：公式/符号片段（源图，未转写）"
+    }
+  },
+  "sourceDefects": [
+    {
+      "id": "HB016-D0",
+      "scope": "卷级",
+      "where": "md front-matter / 说明行",
+      "kind": "meta-inconsistent",
+      "text": "源 MD 头部 `images: 325`，而正文首行说明写「配图：0」（L21）；与实际 325 个图引用 / 325 张图不一致，属源元信息缺陷。本小样只登记，不改源。"
+    }
+  ],
+  "imageInventory": [
+    {
+      "question": 17,
+      "file": "196.jpg",
+      "width": 116,
+      "height": 60,
+      "bytes": 1242,
+      "sha256": "f4882aafd1c3e1e24f48d82e5f2a1d30227924f8461dfd46149211d0bdbc6ff0",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 125,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "197.jpg",
+      "width": 83,
+      "height": 60,
+      "bytes": 965,
+      "sha256": "9cedcab22d2ce0a45ef4bf593f7d00d12660b241505cbc5c057ebbe90490e4f5",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 125,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "198.jpg",
+      "width": 570,
+      "height": 64,
+      "bytes": 4809,
+      "sha256": "7660e70c251db63871be6b983e39e7f5405e16fc3c501c09c429ee1b2d994367",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 125,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "199.jpg",
+      "width": 554,
+      "height": 64,
+      "bytes": 4530,
+      "sha256": "a571dc059fab37460c61e4ec7f6fad34bac35cc9a36f1183d2c1e62c38025409",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 125,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "200.jpg",
+      "width": 83,
+      "height": 60,
+      "bytes": 965,
+      "sha256": "9cedcab22d2ce0a45ef4bf593f7d00d12660b241505cbc5c057ebbe90490e4f5",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 127,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "201.jpg",
+      "width": 164,
+      "height": 65,
+      "bytes": 1609,
+      "sha256": "f044b88fc59f81f6076f2c32ccd459718495e1ef4e1014fc42c199d9b7146ab2",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "202.jpg",
+      "width": 174,
+      "height": 81,
+      "bytes": 2130,
+      "sha256": "e1e26c7869761466cbb3686ac19383594837d1c1b1c1e98b78afa99cef6f92d9",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "203.jpg",
+      "width": 65,
+      "height": 59,
+      "bytes": 840,
+      "sha256": "8ecf0339d26ee8fbf07a5f61cddea53c65e4567d608d9562b5c750d7c35a74b3",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "204.jpg",
+      "width": 67,
+      "height": 51,
+      "bytes": 890,
+      "sha256": "5f8dacab32be0e71233e95644350b918bdda663c95484a9232ff967dc4a77349",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "205.jpg",
+      "width": 599,
+      "height": 263,
+      "bytes": 16071,
+      "sha256": "1c3789e5abe6fe4a6085ce6290ef28a872fd28941da5d0c6c1934857122911a8",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "据图面：图1 lgK 与 T 的关系曲线（横轴 T/K 约 1200—2000，纵轴 lgK 约 -4—4；实线标注反应I并标出 (1320, 0)、(1585, 2.5)，虚线标注反应II并标出 (1585, -1.5)）；图2 BaC₂产率与时间的关系曲线（横轴时间 t₁—t₃，纵轴 BaC₂产率/% 0—100；实线 1823 K 升至接近 100%，虚线 1400 K 接近 0）；未读点转写数值"
+    },
+    {
+      "question": 17,
+      "file": "206.jpg",
+      "width": 498,
+      "height": 52,
+      "bytes": 4345,
+      "sha256": "a5b6c4071aa37f0660016f1398829c10221991dfe65960f83933d275a8d219d5",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "207.jpg",
+      "width": 72,
+      "height": 51,
+      "bytes": 799,
+      "sha256": "c156e4c5431af0d8ca689a90de3bbf755bf5879e173308175c5d74880100e187",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "208.jpg",
+      "width": 60,
+      "height": 44,
+      "bytes": 673,
+      "sha256": "9bcccfe8d8d6c5cf22f66af26db677d2b20b41b0363a9ea61f182a71002de46f",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "209.jpg",
+      "width": 71,
+      "height": 36,
+      "bytes": 867,
+      "sha256": "d2d2e412f9ededd0eaef9d5d6d5a96d600b47984237f3f75d998bc55d62967c2",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "210.jpg",
+      "width": 45,
+      "height": 47,
+      "bytes": 621,
+      "sha256": "d4ad2ad1143ab6bc9ccb2bf65216c59b3d2d230f4f7d4f560f6f7cab7d174404",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "211.jpg",
+      "width": 28,
+      "height": 78,
+      "bytes": 614,
+      "sha256": "f882657b72688a2029b01315aced9bec55016c6d5fef08b7432d2b3f1c8a7346",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "212.jpg",
+      "width": 71,
+      "height": 36,
+      "bytes": 867,
+      "sha256": "d2d2e412f9ededd0eaef9d5d6d5a96d600b47984237f3f75d998bc55d62967c2",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "213.jpg",
+      "width": 45,
+      "height": 47,
+      "bytes": 621,
+      "sha256": "d4ad2ad1143ab6bc9ccb2bf65216c59b3d2d230f4f7d4f560f6f7cab7d174404",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 129,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "214.jpg",
+      "width": 94,
+      "height": 42,
+      "bytes": 962,
+      "sha256": "e22ca06a8b2e0f373688e4290c75cf2950a754dbac5535f5620ea92bf3b3f295",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 131,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "215.jpg",
+      "width": 44,
+      "height": 35,
+      "bytes": 592,
+      "sha256": "e2f3b81715caf80c4f84105706ec1684e65a977bc1ec10a248343aceda72d4c8",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 131,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "216.jpg",
+      "width": 72,
+      "height": 55,
+      "bytes": 806,
+      "sha256": "5946168245799a64d855fa232a56d16b497c843fa3db6f629d979209a876923b",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 131,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "217.jpg",
+      "width": 94,
+      "height": 42,
+      "bytes": 954,
+      "sha256": "a7c537d28c4b6bcf6e9be618e2e6cd355a8321c25b6937216cfde3306996b7e4",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 131,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "218.jpg",
+      "width": 50,
+      "height": 52,
+      "bytes": 726,
+      "sha256": "2f2eefa835058f1e68ec70dd6eec29ad8ee31feaaeba9c094f42a368f47260c2",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 131,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "219.jpg",
+      "width": 99,
+      "height": 37,
+      "bytes": 1049,
+      "sha256": "136e6aa33fa020c4f9e69bf3651ebc5a4b46b019655fd2048397eac399047738",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 131,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "220.jpg",
+      "width": 446,
+      "height": 41,
+      "bytes": 3220,
+      "sha256": "664ec173d156277d3817da7013196fdcd4a875bad4fdae0f8418273bbf728d2b",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 133,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "221.jpg",
+      "width": 66,
+      "height": 50,
+      "bytes": 727,
+      "sha256": "a86e63d524daf2e2a1dbd7c1f432bfc05ec31f9e9056ac1cf6ec4e14d2f2103c",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 135,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "222.jpg",
+      "width": 66,
+      "height": 46,
+      "bytes": 669,
+      "sha256": "d9f2b5700d77941ac0ffc49fb093623cc0099282a847e3d7993e338524d15c0e",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 135,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "223.jpg",
+      "width": 66,
+      "height": 46,
+      "bytes": 669,
+      "sha256": "d9f2b5700d77941ac0ffc49fb093623cc0099282a847e3d7993e338524d15c0e",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 135,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "224.jpg",
+      "width": 65,
+      "height": 41,
+      "bytes": 772,
+      "sha256": "b737559f22cc88b34a0bc50f2ecc6430df2c70d319955a5d01d0c1d52617bebb",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 137,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "225.jpg",
+      "width": 90,
+      "height": 56,
+      "bytes": 894,
+      "sha256": "843a5c9096e9edc4a27fb1413fcfb50da320e8c593e2fda2def67f5331b4831a",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 137,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "226.jpg",
+      "width": 481,
+      "height": 45,
+      "bytes": 3506,
+      "sha256": "6962b3ccdad3093958ca4d56e96b12a5594e71c1b0edacaf447a1c290b8f6e1f",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 137,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "227.jpg",
+      "width": 146,
+      "height": 90,
+      "bytes": 1690,
+      "sha256": "af29047e4e5aa05a0b3a244f61343c7e6bb8cf2712149c39f7515fe85ef571a1",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 137,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "228.jpg",
+      "width": 446,
+      "height": 41,
+      "bytes": 3220,
+      "sha256": "664ec173d156277d3817da7013196fdcd4a875bad4fdae0f8418273bbf728d2b",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 139,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "229.jpg",
+      "width": 77,
+      "height": 56,
+      "bytes": 787,
+      "sha256": "a700c4bf19258b0295fbac583e0b8c376bfed5af4fecfc3950463defb0161249",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 139,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "230.jpg",
+      "width": 84,
+      "height": 54,
+      "bytes": 907,
+      "sha256": "f17c02f81f365e59de6682177f2a4214a305e7a77b0ab6b702a0c7bb632453e2",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 139,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "231.jpg",
+      "width": 444,
+      "height": 70,
+      "bytes": 3121,
+      "sha256": "8f8c46083d645b3e08f86f952d63172ab676ad0de624cb7f38d053d9fd128942",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 139,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "232.jpg",
+      "width": 452,
+      "height": 52,
+      "bytes": 3626,
+      "sha256": "3f75aad093499f337bc810af8874ed46ed8544ce5a9966c2fab695c364bdaae0",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "233.jpg",
+      "width": 293,
+      "height": 65,
+      "bytes": 2611,
+      "sha256": "7952aee0c04f2d56aff61ac39358acebd0d85be84e2c28f99f37e9b8c4441fec",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "234.jpg",
+      "width": 285,
+      "height": 53,
+      "bytes": 2112,
+      "sha256": "b0a42ff13cfb37b4eb5c14069fb17449da21bb4b60a8193d4521ee95b282244a",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "235.jpg",
+      "width": 277,
+      "height": 57,
+      "bytes": 2282,
+      "sha256": "fb49d771907a82b03343c6b89cb98125b8a5d4bbca79d6501a7635653e6f9688",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "236.jpg",
+      "width": 193,
+      "height": 53,
+      "bytes": 1518,
+      "sha256": "7fd1a189e21c2b7bfc39c8374bf1537b877830c94c8018dce4de2156cbdfd863",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "237.jpg",
+      "width": 97,
+      "height": 48,
+      "bytes": 1016,
+      "sha256": "ef43f171632e54c80a3df401dc6686dab9b1a1f027076d01541c5ddbd5e8c9ad",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "238.jpg",
+      "width": 385,
+      "height": 68,
+      "bytes": 3217,
+      "sha256": "d3e7c010a7407f589c9113d0b7d3574eed3e2b5a6d006f7e6024d2de76dbdc9b",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "239.jpg",
+      "width": 157,
+      "height": 45,
+      "bytes": 1296,
+      "sha256": "ca93546ca820b7059439a2a80cb455f371beedd97d13222a5c810fbe3dc6c7f1",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "240.jpg",
+      "width": 160,
+      "height": 45,
+      "bytes": 1294,
+      "sha256": "9e19969382c5c6fe72ddf526fc9d4a408bcc391e4d92f8addb831af8a3274fac",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 141,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "241.jpg",
+      "width": 68,
+      "height": 42,
+      "bytes": 761,
+      "sha256": "d2b228463e7ea1b0209d08ef27e080d3e4a893686b6ace329ec742de042ee22c",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "242.jpg",
+      "width": 68,
+      "height": 42,
+      "bytes": 761,
+      "sha256": "d2b228463e7ea1b0209d08ef27e080d3e4a893686b6ace329ec742de042ee22c",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "243.jpg",
+      "width": 128,
+      "height": 53,
+      "bytes": 1072,
+      "sha256": "6d80253f3d0d85c1a2aebdae69f04aff91ebfcb854707674eb9eb3443c09da32",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "244.jpg",
+      "width": 51,
+      "height": 30,
+      "bytes": 679,
+      "sha256": "3e2e50c6577016fa1886d83ca2b61b43356d818f7a0017fbb6568184159eeb0b",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "245.jpg",
+      "width": 56,
+      "height": 38,
+      "bytes": 690,
+      "sha256": "e071a1885977355656a153c4fa1e45559e49da80c62e59fc9269001cc29ecef1",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "246.jpg",
+      "width": 472,
+      "height": 52,
+      "bytes": 3521,
+      "sha256": "b72ac601a9d3ee6626995df09a25b207ea5e006fc46d5b9494b14e139ab84f6d",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "247.jpg",
+      "width": 60,
+      "height": 47,
+      "bytes": 618,
+      "sha256": "f7a4dfc970e960b58a94f30f84146d98cb358f0863208b1f17992a142709eea1",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "248.jpg",
+      "width": 123,
+      "height": 65,
+      "bytes": 1358,
+      "sha256": "024cbe7c8a4fbc71c4f6499103a12f0d9dcb9613d86815dcd68cb5a8851ce7ae",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 17,
+      "file": "249.jpg",
+      "width": 60,
+      "height": 47,
+      "bytes": 618,
+      "sha256": "f7a4dfc970e960b58a94f30f84146d98cb358f0863208b1f17992a142709eea1",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "250.jpg",
+      "width": 62,
+      "height": 50,
+      "bytes": 744,
+      "sha256": "8efbac4fe0afb052910f77ffcf601da8980cf94a4f43e5a0170d7370e0ecf7cc",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "251.jpg",
+      "width": 68,
+      "height": 51,
+      "bytes": 798,
+      "sha256": "4e09d11a1bf489fbdd82209566bf9673288484b82b1c41122ae1aa33dd9468f1",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "252.jpg",
+      "width": 84,
+      "height": 49,
+      "bytes": 1003,
+      "sha256": "f23e7ea53daa38797b076e2883a25c93fa12a98e2fc1606477e57b8cad659e61",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "253.jpg",
+      "width": 181,
+      "height": 72,
+      "bytes": 1797,
+      "sha256": "80c103fe9b9414d1a659a8b76fadb60cf58670d2bf7c99a7ae50c182a5b65d2a",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "254.jpg",
+      "width": 161,
+      "height": 68,
+      "bytes": 1745,
+      "sha256": "9e5a6964b85e03cbfebfba63a15d6dd1ac3c01824611ceb975bf9a750b0025c5",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "255.jpg",
+      "width": 177,
+      "height": 53,
+      "bytes": 1766,
+      "sha256": "32d5609962d5acacee917bd5ec3cddbe6c38f325a5bacab5029de9a6e38f2a44",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "256.jpg",
+      "width": 183,
+      "height": 65,
+      "bytes": 1807,
+      "sha256": "0ce25fa4f79cd8af840f33b5867e4eb9da6c97f5ec80ff4b4e3e6578707cb7ee",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 143,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "257.jpg",
+      "width": 177,
+      "height": 56,
+      "bytes": 1461,
+      "sha256": "8a5fa5682cce5e092834348ae26038fabda4068f808040a7b6c40eb3b9934ade",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 145,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "258.jpg",
+      "width": 101,
+      "height": 52,
+      "bytes": 1058,
+      "sha256": "a8f6c1209ec17563ef5207ff116e92c6e9cac81b1684336e3d876c9e93952807",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 145,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "259.jpg",
+      "width": 82,
+      "height": 134,
+      "bytes": 986,
+      "sha256": "dc56c14834a22677ca2c974aeafe8b13b8bbdef83994da5d6b61a5d603066c8f",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 145,
+      "alt": "据图面：实验仪器图（带塞圆底烧瓶，选项 a）；未转写文字"
+    },
+    {
+      "question": 18,
+      "file": "260.jpg",
+      "width": 66,
+      "height": 164,
+      "bytes": 1126,
+      "sha256": "6f92fb16d163ca5f2997cf9ee77ce85387d1fdfbfc0a57f6c180ba940885c988",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 145,
+      "alt": "据图面：实验仪器图（带塞容量瓶，选项 b）；未转写文字"
+    },
+    {
+      "question": 18,
+      "file": "261.jpg",
+      "width": 42,
+      "height": 150,
+      "bytes": 577,
+      "sha256": "13b69e302f4797394ab2ccd48967a3fcaaadc191345eafcec6a8f73baf4aceb1",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 145,
+      "alt": "据图面：实验仪器图（胶头滴管，选项 c）；未转写文字"
+    },
+    {
+      "question": 18,
+      "file": "262.jpg",
+      "width": 60,
+      "height": 138,
+      "bytes": 689,
+      "sha256": "040e5f56d1232261bf2806bee5381aec158e32ebebd99d5ea0a41317384ee021",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 145,
+      "alt": "据图面：实验仪器图（试管，选项 d）；未转写文字"
+    },
+    {
+      "question": 18,
+      "file": "263.jpg",
+      "width": 665,
+      "height": 223,
+      "bytes": 16423,
+      "sha256": "c6a67fa295aa250c424b0077b9f80b22684bd3c9b5fcb2fa0082aa519ee7f707",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 145,
+      "alt": "据图面：实验 I/II/III 三栏实验表（上行操作示意、下行现象：实验I无明显变化；实验II溶液变为红色并伴有气泡产生；实验III溶液变为墨绿色并持续产生能使带火星木条复燃的气体）；未逐字转写"
+    },
+    {
+      "question": 18,
+      "file": "264.jpg",
+      "width": 194,
+      "height": 63,
+      "bytes": 1855,
+      "sha256": "a1d31c43f749310002b10ea2b06cfef23e4d8e6051435515e47dc9aaf86f653f",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 147,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "265.jpg",
+      "width": 75,
+      "height": 43,
+      "bytes": 786,
+      "sha256": "8501f3e78b920d9cd33a34da52022cbac67f8c3773a434244584e21d0a0a8987",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 147,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "266.jpg",
+      "width": 90,
+      "height": 44,
+      "bytes": 963,
+      "sha256": "4ef33640ddc0af9d97a91d699326bdc06719cea4f5d80da8cac47b66b66c8afe",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 147,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "267.jpg",
+      "width": 189,
+      "height": 74,
+      "bytes": 1825,
+      "sha256": "b3ef7cf77255025a68316de14286ee426852a42e09fb7c2833d828c033266cc6",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 147,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "268.jpg",
+      "width": 81,
+      "height": 47,
+      "bytes": 908,
+      "sha256": "8d6ed3f6806fa06b1f6638be98f0786b7cf09e213bb106777bb5902bbe9bdacc",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 147,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "269.jpg",
+      "width": 76,
+      "height": 44,
+      "bytes": 803,
+      "sha256": "77e2895ceb1524e3b3d97db4fc93ecc9289d83d3fb0a23cce0d967fe93596111",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 147,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "270.jpg",
+      "width": 622,
+      "height": 55,
+      "bytes": 4971,
+      "sha256": "e5c19238f7843330037d5081b9d310873b8ba11de8caf6b3db06080ad60460f5",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 149,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "271.jpg",
+      "width": 79,
+      "height": 55,
+      "bytes": 725,
+      "sha256": "079cea5e83e7dfb84bcb2aa297052b3a9d46446a2c176649e1f52ae8927d48ee",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 149,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "272.jpg",
+      "width": 82,
+      "height": 70,
+      "bytes": 802,
+      "sha256": "cabd265d781345f2f91a0c6447b1a4af3607a18274c63ae5c9346db5a21683fc",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 149,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "273.jpg",
+      "width": 86,
+      "height": 48,
+      "bytes": 878,
+      "sha256": "abe13f42dbf47f2f4250089eda75e2214eedefa9f02e589b37d07f42d2bd8edb",
+      "role": "stem-formula",
+      "section": "stem",
+      "srcLine": 149,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "274.jpg",
+      "width": 393,
+      "height": 149,
+      "bytes": 7058,
+      "sha256": "6b2511dae82a1a08643488c49edadb466195226f33df38a15b9267903f9b94cc",
+      "role": "stem-figure",
+      "section": "stem",
+      "srcLine": 149,
+      "alt": "据图面：实验 IV 流程图（A 管新制 1 mol·L⁻¹ 钴配合物溶液，慢慢加入稀硫酸酸化得到 B，稍长时间放置得到 C）；未逐字转写"
+    },
+    {
+      "question": 18,
+      "file": "275.jpg",
+      "width": 82,
+      "height": 70,
+      "bytes": 822,
+      "sha256": "954e69a401bd4650c347c729920e3ac034dc3fe76325c5865fdfa952f55645f2",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 155,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "276.jpg",
+      "width": 58,
+      "height": 52,
+      "bytes": 649,
+      "sha256": "541112d1d2eb9454f8bd53d38eddc823918144936ece150e6ce27bb2b81aabbf",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 155,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "277.jpg",
+      "width": 575,
+      "height": 58,
+      "bytes": 4023,
+      "sha256": "c2fc5f17bc27c8b1059a4c5caf4d64b1bcefaf13978cdfd7c392130a56413ae2",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 155,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "278.jpg",
+      "width": 84,
+      "height": 52,
+      "bytes": 850,
+      "sha256": "4b4f119905bcbac867fb6bcd5a566e534a5c457e81d4c48883b1b0038e345cf1",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 155,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "279.jpg",
+      "width": 64,
+      "height": 54,
+      "bytes": 676,
+      "sha256": "3f5e0f2b23b63ae67ad0cd64579adcb228aad2144d7d83067d9b052e6d908aee",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 155,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "280.jpg",
+      "width": 692,
+      "height": 60,
+      "bytes": 4818,
+      "sha256": "112b86997810abc5811436478508efa10d766592386ea7e55b2821f20ed654eb",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 155,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "281.jpg",
+      "width": 413,
+      "height": 74,
+      "bytes": 3253,
+      "sha256": "8ee9a45e3be78f1978cca61e1573d5fa5f9a46df745ef86f45a7b03ff0e63229",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 155,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "282.jpg",
+      "width": 84,
+      "height": 60,
+      "bytes": 751,
+      "sha256": "b82e1872b7d1dd91d6f81e51c99246b4c203ce313421631fe771b329af4e7853",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "283.jpg",
+      "width": 82,
+      "height": 64,
+      "bytes": 770,
+      "sha256": "0e7f14b6e7725b6e1d845023aae375d17c91a84f4847f5aa3c47713d0549d870",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "284.jpg",
+      "width": 80,
+      "height": 65,
+      "bytes": 766,
+      "sha256": "04aeffd94289e3ff66668eab9ed5007c649085a435ca279088f93646b9a6606f",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "285.jpg",
+      "width": 184,
+      "height": 65,
+      "bytes": 1639,
+      "sha256": "e8b7233ec378afccd517aa5bc878d1e5d010e973833113c49d82ffd5e7f23716",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "286.jpg",
+      "width": 80,
+      "height": 65,
+      "bytes": 766,
+      "sha256": "04aeffd94289e3ff66668eab9ed5007c649085a435ca279088f93646b9a6606f",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "287.jpg",
+      "width": 141,
+      "height": 58,
+      "bytes": 1301,
+      "sha256": "12428ab119e6e2b76516698469ab983527cd7f753cb3124bef244729857a3d34",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "288.jpg",
+      "width": 179,
+      "height": 70,
+      "bytes": 1632,
+      "sha256": "3fb2ac876a02cc43e38271fd9fe4cf25a7d718f98d0ba463bc8f9afb56cb6dc6",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "289.jpg",
+      "width": 170,
+      "height": 63,
+      "bytes": 1544,
+      "sha256": "ba9bee9de40b761a16e1040f5dbcd82d39e57aa6d6714d84136d2b8363de6809",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "290.jpg",
+      "width": 191,
+      "height": 54,
+      "bytes": 1662,
+      "sha256": "620889b95b022962c0027909a18e19d3e98d8fbf46711b2a0c8628a587c3bc31",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "291.jpg",
+      "width": 199,
+      "height": 76,
+      "bytes": 1838,
+      "sha256": "2d8ce07e1ea868aa42ef15d22400a5a630e0350e47dd13520b5fe8f5a5a5e872",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 157,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "292.gif",
+      "width": 375,
+      "height": 28,
+      "bytes": 3849,
+      "sha256": "5ab00835ca11d25568a71c813911e6badb44aa251d0322362dd43ac04244787f",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 159,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "293.jpg",
+      "width": 710,
+      "height": 72,
+      "bytes": 6350,
+      "sha256": "76cc07d1265d32b82604c05b5d284d4276d7b5273ff12a75e1cfa2387c702273",
+      "role": "answer-formula",
+      "section": "answer",
+      "srcLine": 159,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "294.jpg",
+      "width": 189,
+      "height": 62,
+      "bytes": 2113,
+      "sha256": "449eb7d02747aba52551356167405af810dc29cd5dcc2b6fdbdcd4f2079a1d15",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "295.jpg",
+      "width": 76,
+      "height": 53,
+      "bytes": 884,
+      "sha256": "cae2de0c2989a068defbc2edced121ac01ac184bca82ec4b88d6c3aec4a691df",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "296.jpg",
+      "width": 186,
+      "height": 55,
+      "bytes": 1682,
+      "sha256": "ea1763b6e3b8d6b3ec472005464b780396e38b5371a378333351aeb024379fc5",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "297.jpg",
+      "width": 74,
+      "height": 52,
+      "bytes": 829,
+      "sha256": "feb61b319f9945cea92fe495895d95af9def1f309b6772c72b1fd9fbf19e464c",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "298.jpg",
+      "width": 510,
+      "height": 46,
+      "bytes": 3550,
+      "sha256": "6ee7a877fe8bf64853eded0806e0d10d0d3d84e245e2e7b99fbe991a39e8bc50",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "299.jpg",
+      "width": 75,
+      "height": 43,
+      "bytes": 816,
+      "sha256": "249ddf3b445d390d9e3c168df91f86bb39535972cd64bbdedfca1eacd150e444",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "300.jpg",
+      "width": 66,
+      "height": 63,
+      "bytes": 761,
+      "sha256": "4e9b23f995130354f2e84506457fae09505a7257b13f2dbbaeeb210a0210fa57",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "301.jpg",
+      "width": 91,
+      "height": 52,
+      "bytes": 985,
+      "sha256": "ff71cf254ef8a429733b2d281edd31d3b081e15ac12179e59dd0c5b51f11e62a",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "302.jpg",
+      "width": 91,
+      "height": 52,
+      "bytes": 985,
+      "sha256": "ff71cf254ef8a429733b2d281edd31d3b081e15ac12179e59dd0c5b51f11e62a",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "303.jpg",
+      "width": 66,
+      "height": 63,
+      "bytes": 761,
+      "sha256": "4e9b23f995130354f2e84506457fae09505a7257b13f2dbbaeeb210a0210fa57",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "304.jpg",
+      "width": 604,
+      "height": 73,
+      "bytes": 4762,
+      "sha256": "aa8545bfdb09f05ca78825af3f3dce99d70cd74a7defff58ba0284e64c7ef5d8",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "305.jpg",
+      "width": 91,
+      "height": 52,
+      "bytes": 985,
+      "sha256": "ff71cf254ef8a429733b2d281edd31d3b081e15ac12179e59dd0c5b51f11e62a",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "306.jpg",
+      "width": 66,
+      "height": 63,
+      "bytes": 763,
+      "sha256": "8034ca844d9978dee37fc02553672097e10b814f2763cc09376038a852704c84",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "307.jpg",
+      "width": 74,
+      "height": 52,
+      "bytes": 830,
+      "sha256": "be86273776177a53d4569cf71614a506152887c10be9adab987806e3cf0dc5ab",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "308.jpg",
+      "width": 66,
+      "height": 63,
+      "bytes": 761,
+      "sha256": "4e9b23f995130354f2e84506457fae09505a7257b13f2dbbaeeb210a0210fa57",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "309.jpg",
+      "width": 91,
+      "height": 52,
+      "bytes": 985,
+      "sha256": "ff71cf254ef8a429733b2d281edd31d3b081e15ac12179e59dd0c5b51f11e62a",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "310.jpg",
+      "width": 184,
+      "height": 66,
+      "bytes": 1684,
+      "sha256": "ac8440c9c050f7727b4f4a750d5abc87025df20e3edaef58e028efd283cccee4",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "311.jpg",
+      "width": 184,
+      "height": 66,
+      "bytes": 1684,
+      "sha256": "bac5ace232a621bf20e73ba984001e8f8bb423139b1ed0d64aeab80d05868a42",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "312.jpg",
+      "width": 74,
+      "height": 52,
+      "bytes": 829,
+      "sha256": "feb61b319f9945cea92fe495895d95af9def1f309b6772c72b1fd9fbf19e464c",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "313.jpg",
+      "width": 74,
+      "height": 52,
+      "bytes": 829,
+      "sha256": "feb61b319f9945cea92fe495895d95af9def1f309b6772c72b1fd9fbf19e464c",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "314.jpg",
+      "width": 689,
+      "height": 68,
+      "bytes": 4951,
+      "sha256": "27c45fd634683a0e9bcae58e30cf24180690f41bc19204cee88855454cb661a3",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "315.jpg",
+      "width": 494,
+      "height": 92,
+      "bytes": 4381,
+      "sha256": "627a2fbe0104bc914330cd7d899c12f390db62f15e3800ba7b984c6052ae498a",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 163,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "316.jpg",
+      "width": 789,
+      "height": 63,
+      "bytes": 5780,
+      "sha256": "e6f286a988f25a7af5f58e854a73c93acefe63f821de74b6859aaa672e252ef9",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 165,
+      "alt": "公式/符号片段（源图，未转写）"
+    },
+    {
+      "question": 18,
+      "file": "317.jpg",
+      "width": 461,
+      "height": 44,
+      "bytes": 4349,
+      "sha256": "4e51a0a60ac5d7f8883ed2a2cbcf1b3c217577bb218f4f3751da8c92bbff489d",
+      "role": "analysis-formula",
+      "section": "analysis",
+      "srcLine": 165,
+      "alt": "公式/符号片段（源图，未转写）"
+    }
+  ],
+  "questions": [
+    {
+      "question": 17,
+      "type": "简答题",
+      "score": 14,
+      "subquestions": [
+        "（1）",
+        "（2）",
+        "（3）"
+      ],
+      "options": null,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "用",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "196.jpg",
+          "width": 116,
+          "height": 60,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "和焦炭为原料，经反应I、Ⅱ得到",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "197.jpg",
+          "width": 83,
+          "height": 60,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "，再制备乙炔是我国科研人员提出的绿色环保新路线。反应I：",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "198.jpg",
+          "width": 570,
+          "height": 64,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "反应II：",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "199.jpg",
+          "width": 554,
+          "height": 64,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "回答下列问题：",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "（1）写出",
+          "srcLine": 127
+        },
+        {
+          "type": "image",
+          "file": "200.jpg",
+          "width": 83,
+          "height": 60,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 127
+        },
+        {
+          "type": "text",
+          "text": "与水反应的化学方程式______________________。",
+          "srcLine": 127
+        },
+        {
+          "type": "text",
+          "text": "（2）已知",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "201.jpg",
+          "width": 164,
+          "height": 65,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "202.jpg",
+          "width": 174,
+          "height": 81,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "（n是",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "203.jpg",
+          "width": 65,
+          "height": 59,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "的化学计量系数）。反应、Ⅱ的",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "204.jpg",
+          "width": 67,
+          "height": 51,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "与温度的关系曲线见图1。",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "205.jpg",
+          "width": 599,
+          "height": 263,
+          "alt": "据图面：图1 lgK 与 T 的关系曲线（横轴 T/K 约 1200—2000，纵轴 lgK 约 -4—4；实线标注反应I并标出 (1320, 0)、(1585, 2.5)，虚线标注反应II并标出 (1585, -1.5)）；图2 BaC₂产率与时间的关系曲线（横轴时间 t₁—t₃，纵轴 BaC₂产率/% 0—100；实线 1823 K 升至接近 100%，虚线 1400 K 接近 0）；未读点转写数值",
+          "role": "stem-figure",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "①反应",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "206.jpg",
+          "width": 498,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "在1585K的",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "207.jpg",
+          "width": 72,
+          "height": 51,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "_________",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "208.jpg",
+          "width": 60,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "。②保持1320K不变，假定恒容容器中只发生反应1，达到平衡时",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "209.jpg",
+          "width": 71,
+          "height": 36,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "__________",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "210.jpg",
+          "width": 45,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "，若将容器体积压缩到原来的",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "211.jpg",
+          "width": 28,
+          "height": 78,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "，重新建立平衡后",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "212.jpg",
+          "width": 71,
+          "height": 36,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "__________",
+          "srcLine": 129
+        },
+        {
+          "type": "image",
+          "file": "213.jpg",
+          "width": 45,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "。",
+          "srcLine": 129
+        },
+        {
+          "type": "text",
+          "text": "（3）恒压容器中，焦炭与",
+          "srcLine": 131
+        },
+        {
+          "type": "image",
+          "file": "214.jpg",
+          "width": 94,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 131
+        },
+        {
+          "type": "text",
+          "text": "的物质的量之比为4：1，",
+          "srcLine": 131
+        },
+        {
+          "type": "image",
+          "file": "215.jpg",
+          "width": 44,
+          "height": 35,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 131
+        },
+        {
+          "type": "text",
+          "text": "为载气。400K和1823K下，",
+          "srcLine": 131
+        },
+        {
+          "type": "image",
+          "file": "216.jpg",
+          "width": 72,
+          "height": 55,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 131
+        },
+        {
+          "type": "text",
+          "text": "产率随时间的关系曲线依实验数据拟合得到图2（不考虑接触面积的影响）。①初始温度为900K，缓慢加热至1400K时，实验表明",
+          "srcLine": 131
+        },
+        {
+          "type": "image",
+          "file": "217.jpg",
+          "width": 94,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 131
+        },
+        {
+          "type": "text",
+          "text": "己全部消耗，此时反应体系中含",
+          "srcLine": 131
+        },
+        {
+          "type": "image",
+          "file": "218.jpg",
+          "width": 50,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 131
+        },
+        {
+          "type": "text",
+          "text": "物种为___________。②",
+          "srcLine": 131
+        },
+        {
+          "type": "image",
+          "file": "219.jpg",
+          "width": 99,
+          "height": 37,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 131
+        },
+        {
+          "type": "text",
+          "text": "下，反应速率的变化特点为___________，其原因是______________________。",
+          "srcLine": 131
+        }
+      ],
+      "answer": null,
+      "answerKind": "reference-answer",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "（1）",
+          "srcLine": 133
+        },
+        {
+          "type": "image",
+          "file": "220.jpg",
+          "width": 446,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 133
+        },
+        {
+          "type": "text",
+          "text": "（2）①",
+          "srcLine": 135
+        },
+        {
+          "type": "image",
+          "file": "221.jpg",
+          "width": 66,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 135
+        },
+        {
+          "type": "text",
+          "text": "②",
+          "srcLine": 135
+        },
+        {
+          "type": "image",
+          "file": "222.jpg",
+          "width": 66,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 135
+        },
+        {
+          "type": "text",
+          "text": "③",
+          "srcLine": 135
+        },
+        {
+          "type": "image",
+          "file": "223.jpg",
+          "width": 66,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 135
+        },
+        {
+          "type": "text",
+          "text": "（3）①",
+          "srcLine": 137
+        },
+        {
+          "type": "image",
+          "file": "224.jpg",
+          "width": 65,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 137
+        },
+        {
+          "type": "text",
+          "text": "②速率不变至",
+          "srcLine": 137
+        },
+        {
+          "type": "image",
+          "file": "225.jpg",
+          "width": 90,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 137
+        },
+        {
+          "type": "text",
+          "text": "产率接近100%③容器中只有反应Ⅱ：",
+          "srcLine": 137
+        },
+        {
+          "type": "image",
+          "file": "226.jpg",
+          "width": 481,
+          "height": 45,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 137
+        },
+        {
+          "type": "text",
+          "text": "，反应条件恒温1823K、恒压，且该反应只有CO为气态，据",
+          "srcLine": 137
+        },
+        {
+          "type": "image",
+          "file": "227.jpg",
+          "width": 146,
+          "height": 90,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 137
+        },
+        {
+          "type": "text",
+          "text": "知，CO的压强为定值，所以化学反应速率不变",
+          "srcLine": 137
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "（1）",
+          "srcLine": 139
+        },
+        {
+          "type": "image",
+          "file": "228.jpg",
+          "width": 446,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 139
+        },
+        {
+          "type": "text",
+          "text": "Ba、Ca元素同主族，所以",
+          "srcLine": 139
+        },
+        {
+          "type": "image",
+          "file": "229.jpg",
+          "width": 77,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 139
+        },
+        {
+          "type": "text",
+          "text": "与水的反应和",
+          "srcLine": 139
+        },
+        {
+          "type": "image",
+          "file": "230.jpg",
+          "width": 84,
+          "height": 54,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 139
+        },
+        {
+          "type": "text",
+          "text": "与水的反应相似，其反应的化学方程式为",
+          "srcLine": 139
+        },
+        {
+          "type": "image",
+          "file": "231.jpg",
+          "width": 444,
+          "height": 70,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 139
+        },
+        {
+          "type": "text",
+          "text": "（2）①反应I+II有：",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "232.jpg",
+          "width": 452,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "常数",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "233.jpg",
+          "width": 293,
+          "height": 65,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "且在1585K时，由图1，",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "234.jpg",
+          "width": 285,
+          "height": 53,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "，代入有",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "235.jpg",
+          "width": 277,
+          "height": 57,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "即",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "236.jpg",
+          "width": 193,
+          "height": 53,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "②由图1,1320K时",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "237.jpg",
+          "width": 97,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "，由",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "238.jpg",
+          "width": 385,
+          "height": 68,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "，故",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "239.jpg",
+          "width": 157,
+          "height": 45,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "③K只受温度影响，故改变客积不会改变最终平衡时的状态，",
+          "srcLine": 141
+        },
+        {
+          "type": "image",
+          "file": "240.jpg",
+          "width": 160,
+          "height": 45,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 141
+        },
+        {
+          "type": "text",
+          "text": "（3）①由图2可知，1400K时，",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "241.jpg",
+          "width": 68,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "的产率为0，即没有",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "242.jpg",
+          "width": 68,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "，又实验表明",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "243.jpg",
+          "width": 128,
+          "height": 53,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "已全部消耗，所以此时反应体系中含Ba物种为",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "244.jpg",
+          "width": 51,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "；②图像显示，1823K时",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "245.jpg",
+          "width": 56,
+          "height": 38,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "的产率随时间由0开始呈直线增加到接近100%，说明该反应速率为一个定值，即速率保持不变；1400K时碳酸钡已全部消耗，此时反应体系的含钡物种只有氧化钡，即只有反应Ⅱ：",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "246.jpg",
+          "width": 472,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "，反应条件恒温1823K、恒压，且该反应只有",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "247.jpg",
+          "width": 60,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为气态，据",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "248.jpg",
+          "width": 123,
+          "height": 65,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "可知，",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "249.jpg",
+          "width": 60,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "的压强为定值，所以化学反应速率不变。",
+          "srcLine": 143
+        }
+      ],
+      "counts": {
+        "stem": 24,
+        "answer": 8,
+        "analysis": 22,
+        "total": 54
+      },
+      "sourceRefs": {
+        "mdStartLine": 125,
+        "mdEndLine": 143,
+        "mdStartOffset": 14726,
+        "mdEndOffset": 17569,
+        "anchors": {
+          "stem": {
+            "line": 125,
+            "offset": 14726
+          },
+          "answer": {
+            "line": 131,
+            "offset": 16033
+          },
+          "analysis": {
+            "line": 137,
+            "offset": 16432
+          }
+        },
+        "images": [
+          {
+            "file": "196.jpg",
+            "line": 125,
+            "section": "stem"
+          },
+          {
+            "file": "197.jpg",
+            "line": 125,
+            "section": "stem"
+          },
+          {
+            "file": "198.jpg",
+            "line": 125,
+            "section": "stem"
+          },
+          {
+            "file": "199.jpg",
+            "line": 125,
+            "section": "stem"
+          },
+          {
+            "file": "200.jpg",
+            "line": 127,
+            "section": "stem"
+          },
+          {
+            "file": "201.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "202.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "203.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "204.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "205.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "206.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "207.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "208.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "209.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "210.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "211.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "212.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "213.jpg",
+            "line": 129,
+            "section": "stem"
+          },
+          {
+            "file": "214.jpg",
+            "line": 131,
+            "section": "stem"
+          },
+          {
+            "file": "215.jpg",
+            "line": 131,
+            "section": "stem"
+          },
+          {
+            "file": "216.jpg",
+            "line": 131,
+            "section": "stem"
+          },
+          {
+            "file": "217.jpg",
+            "line": 131,
+            "section": "stem"
+          },
+          {
+            "file": "218.jpg",
+            "line": 131,
+            "section": "stem"
+          },
+          {
+            "file": "219.jpg",
+            "line": 131,
+            "section": "stem"
+          },
+          {
+            "file": "220.jpg",
+            "line": 133,
+            "section": "answer"
+          },
+          {
+            "file": "221.jpg",
+            "line": 135,
+            "section": "answer"
+          },
+          {
+            "file": "222.jpg",
+            "line": 135,
+            "section": "answer"
+          },
+          {
+            "file": "223.jpg",
+            "line": 135,
+            "section": "answer"
+          },
+          {
+            "file": "224.jpg",
+            "line": 137,
+            "section": "answer"
+          },
+          {
+            "file": "225.jpg",
+            "line": 137,
+            "section": "answer"
+          },
+          {
+            "file": "226.jpg",
+            "line": 137,
+            "section": "answer"
+          },
+          {
+            "file": "227.jpg",
+            "line": 137,
+            "section": "answer"
+          },
+          {
+            "file": "228.jpg",
+            "line": 139,
+            "section": "analysis"
+          },
+          {
+            "file": "229.jpg",
+            "line": 139,
+            "section": "analysis"
+          },
+          {
+            "file": "230.jpg",
+            "line": 139,
+            "section": "analysis"
+          },
+          {
+            "file": "231.jpg",
+            "line": 139,
+            "section": "analysis"
+          },
+          {
+            "file": "232.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "233.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "234.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "235.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "236.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "237.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "238.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "239.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "240.jpg",
+            "line": 141,
+            "section": "analysis"
+          },
+          {
+            "file": "241.jpg",
+            "line": 143,
+            "section": "analysis"
+          },
+          {
+            "file": "242.jpg",
+            "line": 143,
+            "section": "analysis"
+          },
+          {
+            "file": "243.jpg",
+            "line": 143,
+            "section": "analysis"
+          },
+          {
+            "file": "244.jpg",
+            "line": 143,
+            "section": "analysis"
+          },
+          {
+            "file": "245.jpg",
+            "line": 143,
+            "section": "analysis"
+          },
+          {
+            "file": "246.jpg",
+            "line": 143,
+            "section": "analysis"
+          },
+          {
+            "file": "247.jpg",
+            "line": 143,
+            "section": "analysis"
+          },
+          {
+            "file": "248.jpg",
+            "line": 143,
+            "section": "analysis"
+          },
+          {
+            "file": "249.jpg",
+            "line": 143,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q17-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「17题型：简答题|分值: 14分」紧贴 Q16 解析末图 ![195] 之后（L125）；「18题型：简答题|分值: 14分」紧贴 Q17 解析末句「…所以化学反应速率不变。」之后（L143）；已按切分正则剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q17-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…其原因是______________________。正确答案」中「正确答案」紧贴题干末句（L131）；答案末「…所以化学反应速率不变解析」中「解析」紧贴答案末字（L137）；已按标记剥离，未改文字。"
+        },
+        {
+          "id": "Q17-D3",
+          "where": "题干反应式",
+          "kind": "inline-equation-glue",
+          "text": "「反应I：![198]反应II：![199]」中两反应式图片与「反应II」之间无标点或换行分隔（L125）；原样保留。"
+        },
+        {
+          "id": "Q17-D4",
+          "where": "配图位置",
+          "kind": "figure-position",
+          "text": "图1（lgK 与 T 关系曲线）与图2（BaC₂产率与时间关系曲线）合为一张图 ![205]（599×263，含「图1」「图2」两子图），排在（2）中「见图1」之后；但（3）才引用图2，图2 实际位于（2）的配图处（L127–L129）；按源顺序归题面区，未拆分。"
+        },
+        {
+          "id": "Q17-D5",
+          "where": "小问编号",
+          "kind": "subquestion-numbering",
+          "text": "题干（2）只列①、②两小问，而参考答案（2）与解析（2）均出现①、②、③三条（解析③为「K只受温度影响…改变客积…」）；源文小问编号不一致，原样保留，未补写题干。"
+        },
+        {
+          "id": "Q17-D6",
+          "where": "OCR/文字",
+          "kind": "suspect-ocr-residue",
+          "text": "「反应、Ⅱ的…」（缺「I」）、「只发生反应1」（「1」疑为「I」）、「改变客积」（疑为「容积」）、「己全部消耗」（疑为「已全部消耗」）；源文如此，原样保留，待人工复核。"
+        },
+        {
+          "id": "Q17-D7",
+          "where": "答案（3）",
+          "kind": "answer-numbering-glue",
+          "text": "参考答案（3）「①![224]②速率不变至![225]产率接近100%③容器中只有反应Ⅱ：![226]…」中「①」「②」「③」连续排布、图与文字之间无标点或换行（L133–L135）；原样保留。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "205.jpg",
+          "kind": "figure",
+          "reason": "图/装置图/仪器图/实验表：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "196.jpg",
+            "197.jpg",
+            "198.jpg",
+            "199.jpg",
+            "200.jpg",
+            "201.jpg",
+            "202.jpg",
+            "203.jpg",
+            "204.jpg",
+            "206.jpg",
+            "207.jpg",
+            "208.jpg",
+            "209.jpg",
+            "210.jpg",
+            "211.jpg",
+            "212.jpg",
+            "213.jpg",
+            "214.jpg",
+            "215.jpg",
+            "216.jpg",
+            "217.jpg",
+            "218.jpg",
+            "219.jpg",
+            "220.jpg",
+            "221.jpg",
+            "222.jpg",
+            "223.jpg",
+            "224.jpg",
+            "225.jpg",
+            "226.jpg",
+            "227.jpg",
+            "228.jpg",
+            "229.jpg",
+            "230.jpg",
+            "231.jpg",
+            "232.jpg",
+            "233.jpg",
+            "234.jpg",
+            "235.jpg",
+            "236.jpg",
+            "237.jpg",
+            "238.jpg",
+            "239.jpg",
+            "240.jpg",
+            "241.jpg",
+            "242.jpg",
+            "243.jpg",
+            "244.jpg",
+            "245.jpg",
+            "246.jpg",
+            "247.jpg",
+            "248.jpg",
+            "249.jpg"
+          ],
+          "count": 53,
+          "kind": "formula-fragments",
+          "reason": "高图题公式片段未逐张转写：本题 53 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    },
+    {
+      "question": 18,
+      "type": "简答题",
+      "score": 14,
+      "subquestions": [
+        "（1）",
+        "（2）",
+        "（3）",
+        "（4）"
+      ],
+      "options": null,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "学习小组为探究",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "250.jpg",
+          "width": 62,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "251.jpg",
+          "width": 68,
+          "height": 51,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "能否催化",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "252.jpg",
+          "width": 84,
+          "height": 49,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "的分解及相关性质，室温下进行了实验I~IV。已知：",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "253.jpg",
+          "width": 181,
+          "height": 72,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为粉红色、",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "254.jpg",
+          "width": 161,
+          "height": 68,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为蓝色、",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "255.jpg",
+          "width": 177,
+          "height": 53,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为红色、",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "256.jpg",
+          "width": 183,
+          "height": 65,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为墨绿色。回答下列问题：",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "（1）配制",
+          "srcLine": 145
+        },
+        {
+          "type": "image",
+          "file": "257.jpg",
+          "width": 177,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 145
+        },
+        {
+          "type": "text",
+          "text": "的",
+          "srcLine": 145
+        },
+        {
+          "type": "image",
+          "file": "258.jpg",
+          "width": 101,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 145
+        },
+        {
+          "type": "text",
+          "text": "溶液，需要用到下列仪器中的___________（填标号）。a．",
+          "srcLine": 145
+        },
+        {
+          "type": "image",
+          "file": "259.jpg",
+          "width": 82,
+          "height": 134,
+          "alt": "据图面：实验仪器图（带塞圆底烧瓶，选项 a）；未转写文字",
+          "role": "stem-figure",
+          "srcLine": 145
+        },
+        {
+          "type": "text",
+          "text": "b．",
+          "srcLine": 145
+        },
+        {
+          "type": "image",
+          "file": "260.jpg",
+          "width": 66,
+          "height": 164,
+          "alt": "据图面：实验仪器图（带塞容量瓶，选项 b）；未转写文字",
+          "role": "stem-figure",
+          "srcLine": 145
+        },
+        {
+          "type": "text",
+          "text": "c．",
+          "srcLine": 145
+        },
+        {
+          "type": "image",
+          "file": "261.jpg",
+          "width": 42,
+          "height": 150,
+          "alt": "据图面：实验仪器图（胶头滴管，选项 c）；未转写文字",
+          "role": "stem-figure",
+          "srcLine": 145
+        },
+        {
+          "type": "text",
+          "text": "d．",
+          "srcLine": 145
+        },
+        {
+          "type": "image",
+          "file": "262.jpg",
+          "width": 60,
+          "height": 138,
+          "alt": "据图面：实验仪器图（试管，选项 d）；未转写文字",
+          "role": "stem-figure",
+          "srcLine": 145
+        },
+        {
+          "type": "image",
+          "file": "263.jpg",
+          "width": 665,
+          "height": 223,
+          "alt": "据图面：实验 I/II/III 三栏实验表（上行操作示意、下行现象：实验I无明显变化；实验II溶液变为红色并伴有气泡产生；实验III溶液变为墨绿色并持续产生能使带火星木条复燃的气体）；未逐字转写",
+          "role": "stem-figure",
+          "srcLine": 145
+        },
+        {
+          "type": "text",
+          "text": "（2）实验I表明",
+          "srcLine": 147
+        },
+        {
+          "type": "image",
+          "file": "264.jpg",
+          "width": 194,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 147
+        },
+        {
+          "type": "text",
+          "text": "___________（填“能”或“不能”）催化",
+          "srcLine": 147
+        },
+        {
+          "type": "image",
+          "file": "265.jpg",
+          "width": 75,
+          "height": 43,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 147
+        },
+        {
+          "type": "text",
+          "text": "的分解。实验Ⅱ中",
+          "srcLine": 147
+        },
+        {
+          "type": "image",
+          "file": "266.jpg",
+          "width": 90,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 147
+        },
+        {
+          "type": "text",
+          "text": "大大过量的原因是______________________。实验Ⅲ初步表明",
+          "srcLine": 147
+        },
+        {
+          "type": "image",
+          "file": "267.jpg",
+          "width": 189,
+          "height": 74,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 147
+        },
+        {
+          "type": "text",
+          "text": "能催化",
+          "srcLine": 147
+        },
+        {
+          "type": "image",
+          "file": "268.jpg",
+          "width": 81,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 147
+        },
+        {
+          "type": "text",
+          "text": "的分解，写出",
+          "srcLine": 147
+        },
+        {
+          "type": "image",
+          "file": "269.jpg",
+          "width": 76,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 147
+        },
+        {
+          "type": "text",
+          "text": "在实验Ⅲ中所发生反应的离子方程式______________________、______________________。",
+          "srcLine": 147
+        },
+        {
+          "type": "text",
+          "text": "（3）实验I表明，反应",
+          "srcLine": 149
+        },
+        {
+          "type": "image",
+          "file": "270.jpg",
+          "width": 622,
+          "height": 55,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 149
+        },
+        {
+          "type": "text",
+          "text": "难以正向进行，利用化学平衡移动原理，分析",
+          "srcLine": 149
+        },
+        {
+          "type": "image",
+          "file": "271.jpg",
+          "width": 79,
+          "height": 55,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 149
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 149
+        },
+        {
+          "type": "image",
+          "file": "272.jpg",
+          "width": 82,
+          "height": 70,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 149
+        },
+        {
+          "type": "text",
+          "text": "分别与",
+          "srcLine": 149
+        },
+        {
+          "type": "image",
+          "file": "273.jpg",
+          "width": 86,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 149
+        },
+        {
+          "type": "text",
+          "text": "配位后，正向反应能够进行的原因______________________。",
+          "srcLine": 149
+        },
+        {
+          "type": "image",
+          "file": "274.jpg",
+          "width": 393,
+          "height": 149,
+          "alt": "据图面：实验 IV 流程图（A 管新制 1 mol·L⁻¹ 钴配合物溶液，慢慢加入稀硫酸酸化得到 B，稍长时间放置得到 C）；未逐字转写",
+          "role": "stem-figure",
+          "srcLine": 149
+        },
+        {
+          "type": "text",
+          "text": "（4）实验V中，A到B溶液变为蓝色，并产生气体；B到C溶液变为粉红色，并产生气体。从A到C所产生的气体的分子式分别为___________、___________。",
+          "srcLine": 151
+        }
+      ],
+      "answer": null,
+      "answerKind": "reference-answer",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "（1）b、c；",
+          "srcLine": 153
+        },
+        {
+          "type": "text",
+          "text": "（2）①不能②",
+          "srcLine": 155
+        },
+        {
+          "type": "image",
+          "file": "275.jpg",
+          "width": 82,
+          "height": 70,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 155
+        },
+        {
+          "type": "text",
+          "text": "与",
+          "srcLine": 155
+        },
+        {
+          "type": "image",
+          "file": "276.jpg",
+          "width": 58,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 155
+        },
+        {
+          "type": "text",
+          "text": "按物质的量之比 4：1 发生反应",
+          "srcLine": 155
+        },
+        {
+          "type": "image",
+          "file": "277.jpg",
+          "width": 575,
+          "height": 58,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 155
+        },
+        {
+          "type": "text",
+          "text": "，实验中",
+          "srcLine": 155
+        },
+        {
+          "type": "image",
+          "file": "278.jpg",
+          "width": 84,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 155
+        },
+        {
+          "type": "text",
+          "text": "与",
+          "srcLine": 155
+        },
+        {
+          "type": "image",
+          "file": "279.jpg",
+          "width": 64,
+          "height": 54,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 155
+        },
+        {
+          "type": "text",
+          "text": "的物质的量之比为 32：3③",
+          "srcLine": 155
+        },
+        {
+          "type": "image",
+          "file": "280.jpg",
+          "width": 692,
+          "height": 60,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 155
+        },
+        {
+          "type": "text",
+          "text": "④",
+          "srcLine": 155
+        },
+        {
+          "type": "image",
+          "file": "281.jpg",
+          "width": 413,
+          "height": 74,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 155
+        },
+        {
+          "type": "text",
+          "text": "（3）实验Ⅲ的现象表明，",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "282.jpg",
+          "width": 84,
+          "height": 60,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "283.jpg",
+          "width": 82,
+          "height": 64,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "分别与",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "284.jpg",
+          "width": 80,
+          "height": 65,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "配位时，",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "285.jpg",
+          "width": 184,
+          "height": 65,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "更易与",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "286.jpg",
+          "width": 80,
+          "height": 65,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "反应生成",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "287.jpg",
+          "width": 141,
+          "height": 58,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "，（该反应为快反应），导致",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "288.jpg",
+          "width": 179,
+          "height": 70,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "几乎不能转化为",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "289.jpg",
+          "width": 170,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "这样使得",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "290.jpg",
+          "width": 191,
+          "height": 54,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "的浓度减小的幅度远远大于",
+          "srcLine": 157
+        },
+        {
+          "type": "image",
+          "file": "291.jpg",
+          "width": 199,
+          "height": 76,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "减小的幅度，根据化学平衡移动原理，减小生成物浓度能使化学平衡向正反应方向移动，因此，上述反应能够正向进行.",
+          "srcLine": 157
+        },
+        {
+          "type": "text",
+          "text": "（4）①",
+          "srcLine": 159
+        },
+        {
+          "type": "image",
+          "file": "292.gif",
+          "width": 375,
+          "height": 28,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 159
+        },
+        {
+          "type": "text",
+          "text": "②",
+          "srcLine": 159
+        },
+        {
+          "type": "image",
+          "file": "293.jpg",
+          "width": 710,
+          "height": 72,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "answer-formula",
+          "srcLine": 159
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "（1）容量瓶、胶头滴管是配制溶液时需要的仪器",
+          "srcLine": 161
+        },
+        {
+          "type": "text",
+          "text": "（2）CoSO4溶液中存在大量的",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "294.jpg",
+          "width": 189,
+          "height": 62,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "，向其中加入 30%的",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "295.jpg",
+          "width": 76,
+          "height": 53,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "后无明显变化，因此，实验 I 表明",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "296.jpg",
+          "width": 186,
+          "height": 55,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "不能催化",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "297.jpg",
+          "width": 74,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "的分解。实验Ⅱ中发生反应的离子方程式为",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "298.jpg",
+          "width": 510,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "，实验中",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "299.jpg",
+          "width": 75,
+          "height": 43,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "与",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "300.jpg",
+          "width": 66,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "的物质的量之比为 32：3，因此，",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "301.jpg",
+          "width": 91,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "大大过量的原因是：",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "302.jpg",
+          "width": 91,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "与",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "303.jpg",
+          "width": 66,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "按物质的量之比 4：1 发生反应",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "304.jpg",
+          "width": 604,
+          "height": 73,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "，实验中",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "305.jpg",
+          "width": 91,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "与",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "306.jpg",
+          "width": 66,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "的物质的量之比为 32：3。实验Ⅲ 的实验现象表明在",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "307.jpg",
+          "width": 74,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "的作用下",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "308.jpg",
+          "width": 66,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "能与",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "309.jpg",
+          "width": 91,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "反应发生",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "310.jpg",
+          "width": 184,
+          "height": 66,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "，然后",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "311.jpg",
+          "width": 184,
+          "height": 66,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "能催化",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "312.jpg",
+          "width": 74,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "的分解，因此，",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "313.jpg",
+          "width": 74,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "在实验Ⅲ中所发生反应的离子方程式为",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "314.jpg",
+          "width": 689,
+          "height": 68,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 163
+        },
+        {
+          "type": "image",
+          "file": "315.jpg",
+          "width": 494,
+          "height": 92,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": ".",
+          "srcLine": 163
+        },
+        {
+          "type": "text",
+          "text": "（4）①A到B发生反应：",
+          "srcLine": 165
+        },
+        {
+          "type": "image",
+          "file": "316.jpg",
+          "width": 789,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 165
+        },
+        {
+          "type": "text",
+          "text": "②B到C发生反应：",
+          "srcLine": 165
+        },
+        {
+          "type": "image",
+          "file": "317.jpg",
+          "width": 461,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 165
+        }
+      ],
+      "analysisGapNote": "源解析只给（1）（2）（4），缺（3）的解析；此处只显示源文已有解析，未臆补。",
+      "counts": {
+        "stem": 25,
+        "answer": 19,
+        "analysis": 24,
+        "total": 68
+      },
+      "sourceRefs": {
+        "mdStartLine": 143,
+        "mdEndLine": 165,
+        "mdStartOffset": 17585,
+        "mdEndOffset": 20969,
+        "anchors": {
+          "stem": {
+            "line": 143,
+            "offset": 17585
+          },
+          "answer": {
+            "line": 151,
+            "offset": 18943
+          },
+          "analysis": {
+            "line": 159,
+            "offset": 19837
+          }
+        },
+        "images": [
+          {
+            "file": "250.jpg",
+            "line": 143,
+            "section": "stem"
+          },
+          {
+            "file": "251.jpg",
+            "line": 143,
+            "section": "stem"
+          },
+          {
+            "file": "252.jpg",
+            "line": 143,
+            "section": "stem"
+          },
+          {
+            "file": "253.jpg",
+            "line": 143,
+            "section": "stem"
+          },
+          {
+            "file": "254.jpg",
+            "line": 143,
+            "section": "stem"
+          },
+          {
+            "file": "255.jpg",
+            "line": 143,
+            "section": "stem"
+          },
+          {
+            "file": "256.jpg",
+            "line": 143,
+            "section": "stem"
+          },
+          {
+            "file": "257.jpg",
+            "line": 145,
+            "section": "stem"
+          },
+          {
+            "file": "258.jpg",
+            "line": 145,
+            "section": "stem"
+          },
+          {
+            "file": "259.jpg",
+            "line": 145,
+            "section": "stem"
+          },
+          {
+            "file": "260.jpg",
+            "line": 145,
+            "section": "stem"
+          },
+          {
+            "file": "261.jpg",
+            "line": 145,
+            "section": "stem"
+          },
+          {
+            "file": "262.jpg",
+            "line": 145,
+            "section": "stem"
+          },
+          {
+            "file": "263.jpg",
+            "line": 145,
+            "section": "stem"
+          },
+          {
+            "file": "264.jpg",
+            "line": 147,
+            "section": "stem"
+          },
+          {
+            "file": "265.jpg",
+            "line": 147,
+            "section": "stem"
+          },
+          {
+            "file": "266.jpg",
+            "line": 147,
+            "section": "stem"
+          },
+          {
+            "file": "267.jpg",
+            "line": 147,
+            "section": "stem"
+          },
+          {
+            "file": "268.jpg",
+            "line": 147,
+            "section": "stem"
+          },
+          {
+            "file": "269.jpg",
+            "line": 147,
+            "section": "stem"
+          },
+          {
+            "file": "270.jpg",
+            "line": 149,
+            "section": "stem"
+          },
+          {
+            "file": "271.jpg",
+            "line": 149,
+            "section": "stem"
+          },
+          {
+            "file": "272.jpg",
+            "line": 149,
+            "section": "stem"
+          },
+          {
+            "file": "273.jpg",
+            "line": 149,
+            "section": "stem"
+          },
+          {
+            "file": "274.jpg",
+            "line": 149,
+            "section": "stem"
+          },
+          {
+            "file": "275.jpg",
+            "line": 155,
+            "section": "answer"
+          },
+          {
+            "file": "276.jpg",
+            "line": 155,
+            "section": "answer"
+          },
+          {
+            "file": "277.jpg",
+            "line": 155,
+            "section": "answer"
+          },
+          {
+            "file": "278.jpg",
+            "line": 155,
+            "section": "answer"
+          },
+          {
+            "file": "279.jpg",
+            "line": 155,
+            "section": "answer"
+          },
+          {
+            "file": "280.jpg",
+            "line": 155,
+            "section": "answer"
+          },
+          {
+            "file": "281.jpg",
+            "line": 155,
+            "section": "answer"
+          },
+          {
+            "file": "282.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "283.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "284.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "285.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "286.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "287.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "288.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "289.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "290.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "291.jpg",
+            "line": 157,
+            "section": "answer"
+          },
+          {
+            "file": "292.gif",
+            "line": 159,
+            "section": "answer"
+          },
+          {
+            "file": "293.jpg",
+            "line": 159,
+            "section": "answer"
+          },
+          {
+            "file": "294.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "295.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "296.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "297.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "298.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "299.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "300.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "301.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "302.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "303.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "304.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "305.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "306.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "307.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "308.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "309.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "310.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "311.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "312.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "313.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "314.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "315.jpg",
+            "line": 163,
+            "section": "analysis"
+          },
+          {
+            "file": "316.jpg",
+            "line": 165,
+            "section": "analysis"
+          },
+          {
+            "file": "317.jpg",
+            "line": 165,
+            "section": "analysis"
+          }
+        ]
+      },
+      "sourceDefects": [
+        {
+          "id": "Q18-D1",
+          "where": "题号边界",
+          "kind": "boundary-glue",
+          "text": "「18题型：简答题|分值: 14分」紧贴 Q17 解析末句（L143）；「19题型：简答题|分值: 14分」紧贴 Q18 解析末图 ![317] 之后（L165）；已按切分正则剥离题号标记，未改文字。"
+        },
+        {
+          "id": "Q18-D2",
+          "where": "答案/解析标记",
+          "kind": "marker-glue",
+          "text": "「…的分子式分别为___________、___________。正确答案」中「正确答案」紧贴题干（L151）；答案末「…②![293]解析」中「解析」紧贴答案图（L159）；已按标记剥离，未改文字。"
+        },
+        {
+          "id": "Q18-D3",
+          "where": "配图位置",
+          "kind": "figure-position",
+          "text": "实验 I–III 三栏实验表 ![263]（665×223）直接排在（1）器材选项「d．![262]」之后无分隔符，且无「图」编号或引出语；按源顺序归题面区，未移位。"
+        },
+        {
+          "id": "Q18-D4",
+          "where": "实验编号",
+          "kind": "experiment-numbering-conflict",
+          "text": "题干开头称「室温下进行了实验I~IV」，（4）却称「实验V中，A到B…」；图 ![274] 图题为「实验 IV」，（4）所述 A→B→C 流程实为实验 IV，源文实验编号前后不一致（L145、L151、L155）；原样保留，待人工复核。"
+        },
+        {
+          "id": "Q18-D5",
+          "where": "解析（3）",
+          "kind": "analysis-missing",
+          "text": "参考答案列有（1）（2）（3）（4），但「解析」部分只有（1）（2）（4），缺（3）的解析（L159–L165）；未臆补，已在页面显式提示。"
+        },
+        {
+          "id": "Q18-D6",
+          "where": "答案（3）/解析（2）标点",
+          "kind": "punctuation-glue",
+          "text": "答案（3）末句「…因此，上述反应能够正向进行.」以英文句点收尾；「导致![288]几乎不能转化为![289]这样使得…」图后缺标点，且「分别与![284]配位时」前文重复「配位时」；解析（2）末「…离子方程式为![314]、![315].」亦用英文句点（L155、L157、L163）；原样保留。"
+        },
+        {
+          "id": "Q18-D7",
+          "where": "解析（2）",
+          "kind": "text-image-mixed",
+          "text": "解析（2）中「CoSO4溶液中存在大量的…」「30%的…」「32：3」等以纯文本写出，同题其余化学式多为图片；源文混排如此，未统一改写。"
+        }
+      ],
+      "needsHumanReview": [
+        {
+          "file": "259.jpg",
+          "kind": "figure",
+          "reason": "图/装置图/仪器图/实验表：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": "260.jpg",
+          "kind": "figure",
+          "reason": "图/装置图/仪器图/实验表：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": "261.jpg",
+          "kind": "figure",
+          "reason": "图/装置图/仪器图/实验表：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": "262.jpg",
+          "kind": "figure",
+          "reason": "图/装置图/仪器图/实验表：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": "263.jpg",
+          "kind": "figure",
+          "reason": "图/装置图/仪器图/实验表：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": "274.jpg",
+          "kind": "figure",
+          "reason": "图/装置图/仪器图/实验表：alt 为「据图面」描述，未逐字转写，需人工复核。"
+        },
+        {
+          "file": null,
+          "files": [
+            "250.jpg",
+            "251.jpg",
+            "252.jpg",
+            "253.jpg",
+            "254.jpg",
+            "255.jpg",
+            "256.jpg",
+            "257.jpg",
+            "258.jpg",
+            "264.jpg",
+            "265.jpg",
+            "266.jpg",
+            "267.jpg",
+            "268.jpg",
+            "269.jpg",
+            "270.jpg",
+            "271.jpg",
+            "272.jpg",
+            "273.jpg",
+            "275.jpg",
+            "276.jpg",
+            "277.jpg",
+            "278.jpg",
+            "279.jpg",
+            "280.jpg",
+            "281.jpg",
+            "282.jpg",
+            "283.jpg",
+            "284.jpg",
+            "285.jpg",
+            "286.jpg",
+            "287.jpg",
+            "288.jpg",
+            "289.jpg",
+            "290.jpg",
+            "291.jpg",
+            "292.gif",
+            "293.jpg",
+            "294.jpg",
+            "295.jpg",
+            "296.jpg",
+            "297.jpg",
+            "298.jpg",
+            "299.jpg",
+            "300.jpg",
+            "301.jpg",
+            "302.jpg",
+            "303.jpg",
+            "304.jpg",
+            "305.jpg",
+            "306.jpg",
+            "307.jpg",
+            "308.jpg",
+            "309.jpg",
+            "310.jpg",
+            "311.jpg",
+            "312.jpg",
+            "313.jpg",
+            "314.jpg",
+            "315.jpg",
+            "316.jpg",
+            "317.jpg"
+          ],
+          "count": 62,
+          "kind": "formula-fragments",
+          "reason": "高图题公式片段未逐张转写：本题 62 张公式/方程式/符号片段未做文字转写，alt 统一为「公式/符号片段（源图，未转写）」，未逐张目视核对。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "schema": "p209/question-sample-verify/v1",
+  "generatedAt": "2027-01-01",
+  "result": "PASS",
+  "passed": 42,
+  "failed": 0,
+  "total": 42,
+  "summary": {
+    "questions": 2,
+    "images": 122,
+    "imagesQ17": 54,
+    "imagesQ18": 68,
+    "assetsTotalBytes": 236231,
+    "textCharsQ17": 801,
+    "textCharsQ18": 802,
+    "defects": {
+      "total": 15,
+      "sourceLevel": 1,
+      "q17": 7,
+      "q18": 7
+    },
+    "needsHumanReview": {
+      "entries": 9,
+      "singleImages": 7,
+      "groupEntries": 2,
+      "groupFiles": 115
+    },
+    "dataSha256": "582ef4d08f65eb172d15d38a30deb0b05496a86a2c1be30d3f6a4da94a9ce957",
+    "htmlSha256": "7659f2722be5e075a6f0d81fb19446210bdfee69ad02973ba19f613ed5e3a38b"
+  },
+  "checks": [
+    {
+      "name": "01 schema=p209/question-sample/v1 · version=v1 · questions=2 · questionNumbers=[17,18]",
+      "pass": true,
+      "detail": "schema=p209/question-sample/v1 version=v1 questions=2"
+    },
+    {
+      "name": "02 两题题型=简答题、分值=14；简答题无选项（options=null、answer=null、answerKind=reference-answer）",
+      "pass": true,
+      "detail": "Q17 简答题/14 | Q18 简答题/14"
+    },
+    {
+      "name": "03 源文切分得 19 题（1—19 连续）；Q17 标记在 L125 行内、Q18 标记在 L143 行内、Q19 标记在 L165 行内",
+      "pass": true,
+      "detail": "count=19 L17=125 L18=143 L19=165"
+    },
+    {
+      "name": "04 清单 122 张、文件名 196.jpg—317.jpg 连续（292 为 292.gif）；Q17=54、Q18=68（独立扫描源同）",
+      "pass": true,
+      "detail": "inv=122 q17=54 q18=68 src=54/68"
+    },
+    {
+      "name": "05 清单宽高与独立重测值一致（122/122）",
+      "pass": true,
+      "detail": "122/122"
+    },
+    {
+      "name": "06 清单 bytes/sha256 与源文件逐字节一致（122/122）",
+      "pass": true,
+      "detail": "0 不一致"
+    },
+    {
+      "name": "07 清单 role 分布符合口径（stem-figure 7 / stem-formula 42 / answer-formula 27 / analysis-formula 46）",
+      "pass": true,
+      "detail": "{\"stem-formula\":42,\"stem-figure\":7,\"answer-formula\":27,\"analysis-formula\":46}"
+    },
+    {
+      "name": "08 清单 section 分布 = stem 49 / answer 27 / analysis 46；每张 srcLine = 源 MD 实际行号且落在本题源行区间（Q17 L125—143、Q18 L143—165）",
+      "pass": true,
+      "detail": "stem=49 answer=27 analysis=46"
+    },
+    {
+      "name": "09 assets/ 恰为 122 张原图（无多余文件、名字不变）",
+      "pass": true,
+      "detail": "count=122"
+    },
+    {
+      "name": "10 assets 122/122 与源逐字节一致（sha256 + 字节数）",
+      "pass": true,
+      "detail": "122/122"
+    },
+    {
+      "name": "11 assets 总大小 = 清单字节合计且 < 1 MB",
+      "pass": true,
+      "detail": "236231 B"
+    },
+    {
+      "name": "12 独立扫描源 Q17+Q18 区间得图序 = 196.jpg—317.jpg（122 张，含 292.gif，无重复）",
+      "pass": true,
+      "detail": "n=122 first=196.jpg last=317.jpg"
+    },
+    {
+      "name": "13 数据块级文档顺序（Q17 题面→答案→解析，再 Q18 同）= 源图序 196—317",
+      "pass": true,
+      "detail": "blocks=122 first=196.jpg last=317.jpg"
+    },
+    {
+      "name": "14 图片引用总数 = 122，无重复、无缺图（块引用 122 = 清单 122），且每张被引图都在 assets/",
+      "pass": true,
+      "detail": "refs=122 unique=122"
+    },
+    {
+      "name": "15 全部图块字段齐全（file/width/height/alt/role/srcLine），alt 非空（>6 字符）、srcLine 为正整数",
+      "pass": true,
+      "detail": "blocks=122"
+    },
+    {
+      "name": "16 alt 口径：7 张图（205/259/260/261/262/263/274）alt 以「据图面：」开头，其余 115 张统一为「公式/符号片段（源图，未转写）」",
+      "pass": true,
+      "detail": "据图面=7 统一=115"
+    },
+    {
+      "name": "17 Q17 图数 54 = 题面 24（196—219）+ 答案 8（220—227）+ 解析 22（228—249），三段逐张对齐",
+      "pass": true,
+      "detail": "stem=24 ans=8 ana=22"
+    },
+    {
+      "name": "18 Q17 小问标签 =（1）（2）（3）；题面文本含「反应I：」「反应II：」「回答下列问题：」「图1」「图2」；首块为文本「用」、次块为 196 图、末块为「其原因是」空栏文本",
+      "pass": true,
+      "detail": "sub=（1）（2）（3） first=text/用"
+    },
+    {
+      "name": "19 Q18 图数 68 = 题面 25（250—274）+ 答案 19（275—293，含 292.gif）+ 解析 24（294—317），三段逐张对齐",
+      "pass": true,
+      "detail": "stem=25 ans=19 ana=24"
+    },
+    {
+      "name": "20 Q18 小问标签 =（1）（2）（3）（4）；题面文本含「室温下进行了实验I~IV」「实验V中」；首块为文本「学习小组为探究」、题面倒二块为 274 图、末块为（4）文本",
+      "pass": true,
+      "detail": "sub=（1）（2）（3）（4） last=text"
+    },
+    {
+      "name": "21 Q17 参考答案含（1）（2）（3）小问文本；含「速率不变至」「产率接近100%」「所以化学反应速率不变」；答案块 17、解析块 45",
+      "pass": true,
+      "detail": "ansBlocks=17 anaBlocks=45"
+    },
+    {
+      "name": "22 Q18 参考答案含（1）—（4）小问；含「b、c；」「上述反应能够正向进行.」；解析有（1）（2）（4）无（3），analysisGapNote 显式提示缺（3）",
+      "pass": true,
+      "detail": "gapNote=源解析只给（1）（2）（4），缺（3）的解析；此处只显示源文已有解析，未臆补。"
+    },
+    {
+      "name": "23 Q17 文本块去图去标记后 = 源段逐字（squash 后相等）",
+      "pass": true,
+      "detail": "act=801 src=801"
+    },
+    {
+      "name": "24 Q18 文本块去图去标记后 = 源段逐字（squash 后相等）",
+      "pass": true,
+      "detail": "act=802 src=802"
+    },
+    {
+      "name": "25 源锚点：Q17 L125—143（stem L125 / answer L131 / analysis L137）；Q18 L143—165（stem L143 / answer L151 / analysis L159）；偏移单调且在块内",
+      "pass": true,
+      "detail": "Q17 L125–L143 anchors=125/131/137 | Q18 L143–L165 anchors=143/151/159"
+    },
+    {
+      "name": "26 源缺陷条目结构完整（id/where/kind/text 非空；id 唯一按题编号）：Q17=7 条 Q18=7 条",
+      "pass": true,
+      "detail": "Q17-D1/boundary-glue Q17-D2/marker-glue Q17-D3/inline-equation-glue Q17-D4/figure-position Q17-D5/subquestion-numbering Q17-D6/suspect-ocr-residue Q17-D7/answer-numbering-glue | Q18-D1/boundary-glue Q18-D2/marker-glue Q18-D3/figure-position Q18-D4/experiment-numbering-conflict Q18-D5/analysis-missing Q18-D6/punctuation-glue Q18-D7/text-image-mixed"
+    },
+    {
+      "name": "27 Q17 源缺陷登记到位：边界粘连、正确答案/解析标记粘连、反应式粘连、图2合图位置、小问编号③、OCR「反应、Ⅱ」「客积」「己全部消耗」、答案①②③连排",
+      "pass": true,
+      "detail": "「17题型：简答题|分值: 14分」紧贴 Q16 解析末图 ![195] 之后（L125）；「18题型：简答题|分值: 14分」紧贴 Q17 解析末句「…所以化学反应速率不变。」之后（L143）；已按切分正则剥离题号标记，未改文字。|「…其"
+    },
+    {
+      "name": "28 Q18 源缺陷登记到位：边界粘连、正确答案/解析标记粘连、263 表图接 d．![262]、实验V vs 实验IV、解析缺（3）、英文句点「正向进行.」、CoSO4 纯文本",
+      "pass": true,
+      "detail": "「18题型：简答题|分值: 14分」紧贴 Q17 解析末句（L143）；「19题型：简答题|分值: 14分」紧贴 Q18 解析末图 ![317] 之后（L165）；已按切分正则剥离题号标记，未改文字。|「…的分子式分别为__________"
+    },
+    {
+      "name": "29 卷级缺陷：源 MD 头 `images: 325` 与正文说明行「配图：0」矛盾已登记；policy 声明原样保留/未臆补/不改写",
+      "pass": true,
+      "detail": "HB016-D0"
+    },
+    {
+      "name": "30 needsHumanReview 单图 7 条 = 205/259/260/261/262/263/274；组 2 条（Q17 53 张 + Q18 62 张）；并集覆盖 122 张不重不漏",
+      "pass": true,
+      "detail": "singles=7 group=115 union=122"
+    },
+    {
+      "name": "31 needsHumanReview 条目有 kind 与 reason：单图 kind=figure；组 kind=formula-fragments 且 reason 含「高图题公式片段未逐张转写」",
+      "pass": true,
+      "detail": "205.jpg/figure GROUP/formula-fragments 259.jpg/figure 260.jpg/figure 261.jpg/figure 262.jpg/figure 263.jpg/figure 274.jpg/figure GROUP/formula-fragments"
+    },
+    {
+      "name": "32 index.html 存在且恰含 122 个 <img>，src 全为 assets/ 相对路径（jpg/gif）",
+      "pass": true,
+      "detail": "refs=122"
+    },
+    {
+      "name": "33 HTML 图序 = assets/196.jpg … assets/317.jpg（292.gif 在列，与源一致）",
+      "pass": true,
+      "detail": "assets/196.jpg … assets/317.jpg"
+    },
+    {
+      "name": "34 HTML 分区计数：#q17 54 图（题面 24、答案+解析 30）、#q18 68 图（题面 25、答案+解析 43）；简答题无选项容器 class=\"opt\"",
+      "pass": true,
+      "detail": "q17 body=24 sol=30 | q18 body=25 sol=43"
+    },
+    {
+      "name": "35 HTML 无外链/外部资源：无 http(s)://、无 <link>、无外链 script、无 @import、无 url(http)、无协议相对 src/href",
+      "pass": true,
+      "detail": "len=37557"
+    },
+    {
+      "name": "36 HTML 无 base64 内嵌图（data:image）",
+      "pass": true,
+      "detail": "no data:image"
+    },
+    {
+      "name": "37 HTML 双态开关存在且默认隐藏答案：body.answers-hidden、只看题面/显示答案与解析、aria-pressed、classList.toggle",
+      "pass": true,
+      "detail": "default hidden"
+    },
+    {
+      "name": "38 HTML hash 路由：#all / #q17 / #q18 及 -a 答案态（#q17-a/#q18-a/#all-a），题筛选链接 data-q=all/q17/q18",
+      "pass": true,
+      "detail": "routes ok + gapnote"
+    },
+    {
+      "name": "39 HTML 122 个 img 的 width/height/alt 属性与数据一致",
+      "pass": true,
+      "detail": "122 img attrs"
+    },
+    {
+      "name": "40 HTML 122 个 figure 且 figcaption = 「file · W×H · role 中文名」（与数据逐张一致，含 292.gif）",
+      "pass": true,
+      "detail": "figcaptions 122"
+    },
+    {
+      "name": "41 题面/答案/解析标题与题面图序：Q17 题面末块为原因空栏文本、答案含「参考答案」「解析」双标题；页面无选项 ABCD 容器",
+      "pass": true,
+      "detail": "q17 last=下，反应速率的变化特点为___________，其原因是__"
+    },
+    {
+      "name": "42 确定性：两次重建 data / index.html / assets(122) 哈希一致",
+      "pass": true,
+      "detail": "data=582ef4d08f65 html=7659f2722be5 assets=a3491b02a618"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "E1 Edge 无头渲染证据图（Q17 题面态 / Q18 答案态）",
+      "pass": true,
+      "detail": "edge-q17.png, edge-q18-answers.png"
+    }
+  ]
+}

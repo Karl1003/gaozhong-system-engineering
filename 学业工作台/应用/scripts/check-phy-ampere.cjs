@@ -233,7 +233,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   const psup = contract.support.find((x) => x.id === 'lab-procedures-phy' || x.source === 'lab-procedures-phy.js');
   assert(psup && psup.source === 'lab-procedures-phy.js');
   assert(bridge.includes("'phy-ampere': '安培力'") && bridge.includes("'phy-ampere': '#fb923c'") && bridge.includes('物理演示.html#ampere'));
-  assert(bridge.includes("var VERSION = '1.20.0'"));
+  assert(bridge.includes("var VERSION = '1.21.0'"));
   assert.strictEqual(units.version, '1.16.0');
   assert.strictEqual(units.unitsOf('phy').length, 47);
   assert.strictEqual(units.recipesOf('phy').length, 19);

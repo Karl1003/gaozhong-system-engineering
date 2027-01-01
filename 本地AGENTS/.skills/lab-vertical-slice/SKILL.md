@@ -1,12 +1,12 @@
 ---
 name: lab-vertical-slice
-version: 0.10.0
+version: 0.11.0
 maturity: 可交接
 status: installed-可交接
 description: 在实验室统一内核（lab-kernel v1）上新增/改造一条可计算、可操作、可观测、可恢复、只发 B 类仿真证据的实验垂直切片，也覆盖数理深潜/数理进阶等跨页支持模块。覆盖契约要点、GLM-5.4 七步流水线、页面挂载与三层验证、坑清单。适用于新增物理/化学等实验切片、接实验室宿主、复制到新学科。触发词：垂直切片、实验切片、lab-kernel、切片、力学实验、WL、数理深潜、数理进阶。
 ---
 
-# LAB 垂直切片（v0.10.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
+# LAB 垂直切片（v0.11.0 · 内核 v1 + GLM-5.4 工作法 · 可交接）
 
 ## 何时使用
 
@@ -175,6 +175,8 @@ description: 在实验室统一内核（lab-kernel v1）上新增/改造一条�
 - 「重置/复位」按钮要分两层语义：用户点按钮回默认参数（斜面 25°/0.15/1.0，平抛 v₀ 4/h 5，须同步 input.value 与标签），滑杆 `input` 与完成后再点开始（`phyToggle` 的「重新开始」、`launch`）只清运动态、保留当前参数；只改模型 state 不写 `el.value` 会让滑杆和标签脱节。新契约套件 `lab-phy-core` 守这两组复位、HTML 默认值与 `lab-app.js` 守卫。
 
 - 无障碍与交互反馈样板（接力 33，`check-lab-a11y.cjs` 9 项守）：① 命令面板等暗色输入框焦点环用 `outline:2px solid var(--teal);outline-offset:2px`，不要用 box-shadow 或被 `outline:none` 吃掉；实测须用真实键盘快捷键（CDP Ctrl+K）打开，脚本 `.focus()` 后 Chrome 可能不匹配 `:focus-visible`；② 课本选择器 `.lbp-book` 与可见 `.lbp-group` 的 `.subtab` 支持 ArrowLeft/Right/Up/Down/Home/End 循环移焦点并同步同组 `aria-selected`，**只移焦点不触发 click、不调用 setActiveBook**，隐藏组 return（roving tabindex 口径）；③ 卡片按下反馈用 `:active` 的 `translateY(1px) scale(.98/.99)` + 底色 `color-mix(in srgb,var(--teal) N%,var(--panel2))`，末尾 `@media (prefers-reduced-motion:reduce)` 去掉 transform；冒烟用 CDP `Input.dispatchMouseEvent` mousePressed 保持按下态读 `:active` 的 transform/bg；④ 揭晓后的预测选项要 `disabled + aria-disabled="true" + aria-label="正确选项：/错误选项：<选项>"`，禁用样式 `cursor:not-allowed;opacity:.55`；⑤ 同页多个画布/滑杆用带模型前缀的唯一 id（`cvp-<key>-p-<sp>` / `cvp-<key>-r-<k>`）并配可见 label 一致的 aria-label；装饰性 overlay 改 aria-label 时记得移除 aria-hidden；⑥ 深色舞台 `.canvas-wrap` 内图例（`.ms-legend`、`.legend`）用 `var(--sci-viewport-ink)`（#e6edf3 on #0f1318 → 15.77），卡片内文本才用 `var(--muted)/var(--text)`；若把舞台图例也改成 `--muted`，coldlight-day 下只剩 2.21 对比度——验收要按元素实际最近不透明背景算对比度，并测 coldlight/soviet × day/night 四组合；⑦ 新实验/新流程补 `chem:planar` 5 步与 LABS 宿主 `#chem-planar .cvp-grid` 时，物理旧套件 `mainKeys.length` 与「化学/生物 N 流程」文案同步 14→15；⑧ 共享脏文件 `lab-coach.js`/`contracts/lab-modules.json` 用 `git show HEAD:` 重建 HEAD+本线语义的 clean blob cacheinfo 入 index，不把并行线改动带入提交。
+
+- 无障碍收尾与定量拓展样板（接力 34，`check-lab-a11y.cjs` 14 项守）：① 复位 API 挂各模块公开接口（`ModelPeriodic.reset`、`ModelCompare.reset`、`LabUnitsView.reset`、`LabPlanarHost.reset`），页面按钮统一含「复位」字样（语义可细分「复位实验」「复位实验（清洗烧杯）」「复位滴定」）；复位要同步 `input.value`、标签与表格（`#benchReset` 回 `pick:'hcl', vol:10` 并写回 `#benchVolInput=10`），只改 state 不写 DOM 控件的复位在冒烟里会立刻露馅；② 化学定量卡把「两反应物物质的量 → 限速判断 → 理论 V(CO₂)=22.4v」显式做成 `co2Calc()` 纯函数 + 三态中文标签（恰好完全反应 / HCl 不足（CaCO₃ 过量）/ CaCO₃ 完全反应（HCl 过量）），滑杆 3 个（m 2–20、c 1–6、V 50–200），记录表 8 列，CSV 列头与表格一致，摘要拼进保存文本；③ 数学/物理演示接全真桥时，在 `LabDataBridge` 的 `SOURCE_LABELS/SOURCE_COLORS/SUBJECT_LABELS/TERMINAL_SOURCE_LABELS/TERMINAL_DEMO_LINKS` 五处同键登记并升 `VERSION`，同步所有检查版本号的 `check-*.cjs`（本轮 1.20.0→1.21.0 共 10 个脚本）；`saveCurrent()` 摘要要含可判定参数（a/h/k、判别式 Δ）；④ 便签拖动头键盘化：`#lsHead` 与 `.lnote-head` 设 `tabindex="0" role="group" aria-label` + `keydown`（±16px、Shift 48px、clamp 后 `savePos`），并加 `:focus-visible` 2px 描边（`--teal` / `--note-teal`）；**坑**：`stickyRestore()` 读 localStorage 后若直接 `stickyClamp()`，DOM 初始尚未加 `collapsed` 类、`offsetWidth` 是展开宽（约 250），会把靠右保存位 1312 夹成 1182——必须先 `classList.toggle('collapsed',!stickyOpen)` 再 clamp；⑤ 元素周期表 roving tabindex：`.pt-cell` 全 `tabindex="-1"`、`syncRoving()` 只留当前格 0，方向键走几何导航 `stepZ(z,key)`（上下按列就近、左右按序、Home/End 首尾），`select(tz,{scroll:false})` + `focus()` + `scrollIntoView()`，`#ptReset` 调 `resetAll()`；⑥ `prefers-reduced-motion:reduce` 下不要隐藏/更改画布光标或交互提示语义，质谱 `phy-mass.css` 删掉 reduce 的 `cursor:default` 覆盖，冒烟用 `Emulation.setEmulatedMedia` 切 reduce/normal 对比 `cursor`；⑦ 冒烟脚本断言要区分「按钮点击后重渲染」：`#atomPalette` 每次 `addAtom` 都重建 innerHTML，旧按钮引用已脱 DOM，二次点击无效；挑目标内原子用 `button:not(.not-target)`（默认目标不含的第一个元素会被拒绝，total 保持 0）；⑧ 共享脏文件本轮 7 份（`lab-coach/math-lab/lab-data-bridge/chem-basics/lab-units-view/model-builder/lab-modules.json`），用 `验收/clean-vs-head.patch`（`git diff --cached HEAD` 导出）+ `build-clean-blobs.mjs`（临时 index `read-tree HEAD` → `apply --cached` → `ls-files -s`/`cat-file -p` 回写 manifest 与 clean-blobs）重建，可复核、可回滚。
 
 ## 硬验收（可机检）
 

@@ -1,0 +1,285 @@
+{
+  "suites": {
+    "co2Quant": {
+      "formula": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑",
+      "headers": 8,
+      "sliders": 3,
+      "initial": {
+        "n1": "0.100 mol",
+        "n2": "0.200 mol",
+        "lim": "恰好完全反应（n(HCl)=2n(CaCO₃)）",
+        "tag": "恰好完全反应",
+        "v": "2.24 L",
+        "rows": 1,
+        "ph": true,
+        "count": "0 组",
+        "mass": "10",
+        "lblMass": "10.0 g",
+        "lblConc": "2.0 mol/L",
+        "lblVol": "100 mL"
+      },
+      "row1": {
+        "n1": "0.100 mol",
+        "n2": "0.200 mol",
+        "lim": "恰好完全反应（n(HCl)=2n(CaCO₃)）",
+        "tag": "恰好完全反应",
+        "v": "2.24 L",
+        "rows": 1,
+        "ph": false,
+        "count": "1 组",
+        "mass": "10",
+        "lblMass": "10.0 g",
+        "lblConc": "2.0 mol/L",
+        "lblVol": "100 mL"
+      },
+      "mass20": {
+        "n1": "0.200 mol",
+        "n2": "0.200 mol",
+        "lim": "HCl 不足（CaCO₃ 过量）",
+        "tag": "HCl 不足",
+        "v": "2.24 L",
+        "rows": 1,
+        "ph": false,
+        "count": "1 组",
+        "mass": "20",
+        "lblMass": "20.0 g",
+        "lblConc": "2.0 mol/L",
+        "lblVol": "100 mL"
+      },
+      "excess": {
+        "n1": "0.200 mol",
+        "n2": "1.200 mol",
+        "lim": "CaCO₃ 完全反应（HCl 过量）",
+        "tag": "CaCO₃ 完全反应",
+        "v": "4.48 L",
+        "rows": 1,
+        "ph": false,
+        "count": "1 组",
+        "mass": "20",
+        "lblMass": "20.0 g",
+        "lblConc": "6.0 mol/L",
+        "lblVol": "200 mL"
+      },
+      "row2": {
+        "n1": "0.200 mol",
+        "n2": "1.200 mol",
+        "lim": "CaCO₃ 完全反应（HCl 过量）",
+        "tag": "CaCO₃ 完全反应",
+        "v": "4.48 L",
+        "rows": 2,
+        "ph": false,
+        "count": "2 组",
+        "mass": "20",
+        "lblMass": "20.0 g",
+        "lblConc": "6.0 mol/L",
+        "lblVol": "200 mL"
+      },
+      "hasCsv": true,
+      "hasRec": true
+    },
+    "co2Reset": {
+      "n1": "0.100 mol",
+      "tag": "恰好完全反应",
+      "v": "2.24 L",
+      "count": "0 组",
+      "ph": true,
+      "mass": "10",
+      "conc": "2",
+      "vol": "100",
+      "progress": "步骤 0 / 5"
+    },
+    "benchReset": {
+      "volWant": 20,
+      "before": {
+        "vol": "20 mL",
+        "count": "1",
+        "pick": "naoh",
+        "lbl": "20 mL",
+        "input": "20"
+      },
+      "after": {
+        "vol": "0 mL",
+        "count": "0",
+        "pick": "hcl",
+        "lbl": "10 mL",
+        "input": "10",
+        "label": "复位实验（清洗烧杯）"
+      }
+    },
+    "titrationReset": {
+      "label": "复位滴定",
+      "beforeVol": 5,
+      "afterVol": 0,
+      "resultShown": false
+    },
+    "planarReset": {
+      "def": "1.2",
+      "changed": "1.3",
+      "label": "复位实验",
+      "after": "1.2"
+    },
+    "stickyKeyboard": {
+      "before": {
+        "hasSticky": true,
+        "hasHead": true,
+        "tabindex": "0",
+        "role": "group",
+        "aria": "实验便签（方向键移动，Shift 加速）",
+        "left": 1326,
+        "top": 1207,
+        "w": 89,
+        "h": 30,
+        "active": true
+      },
+      "dir": "ArrowLeft",
+      "after": {
+        "left": 1312,
+        "top": 1207,
+        "active": true,
+        "pos": "{\"x\":1310,\"y\":1207}"
+      }
+    },
+    "liveNoteKeyboard": {
+      "before": {
+        "left": 14,
+        "top": 1207,
+        "w": 162,
+        "h": 32,
+        "tab": "0",
+        "active": true
+      },
+      "dir": "ArrowRight",
+      "after": {
+        "left": 30,
+        "top": 1206,
+        "active": true,
+        "pos": "{\"x\":30,\"y\":1207}"
+      }
+    },
+    "stickyRestore": {
+      "stickyLeft": 1312,
+      "lnoteLeft": 30
+    },
+    "periodicInit": {
+      "cells": 118,
+      "tab0": 1,
+      "tabNeg": 117,
+      "first": 1,
+      "focusOk": true,
+      "z": 0
+    },
+    "periodicRight": {
+      "actTag": "pt-cell",
+      "actZ": 2,
+      "selZ": 2,
+      "tab0": 1,
+      "stateZ": 2,
+      "inGrid": true
+    },
+    "periodicDown": {
+      "actTag": "pt-cell",
+      "actZ": 10,
+      "selZ": 10,
+      "tab0": 1,
+      "stateZ": 10,
+      "inGrid": true
+    },
+    "periodicHomeEnd": {
+      "end": {
+        "actTag": "pt-cell",
+        "actZ": 118,
+        "selZ": 118,
+        "tab0": 1,
+        "stateZ": 118,
+        "inGrid": true
+      },
+      "home": {
+        "actTag": "pt-cell",
+        "actZ": 1,
+        "selZ": 1,
+        "tab0": 1,
+        "stateZ": 1,
+        "inGrid": true
+      }
+    },
+    "periodicReset": {
+      "z": 0,
+      "sel": 0,
+      "tab0": 1,
+      "empty": true,
+      "search": "",
+      "count": "118 / 118"
+    },
+    "buildReset": {
+      "label": "复位实验",
+      "pick": "H",
+      "before": {
+        "total": "1",
+        "formula": "H"
+      },
+      "after": {
+        "total": "0",
+        "formula": "—"
+      }
+    },
+    "unitsReset": {
+      "mounted": true,
+      "label": "复位实验",
+      "before": 1,
+      "checkedBefore": true,
+      "after": 0,
+      "checkedAfter": false
+    },
+    "compareReset": {
+      "label": "复位实验",
+      "before": {
+        "topic": "cell",
+        "diff": true,
+        "blind": true
+      },
+      "after": {
+        "topic": "cell",
+        "diff": false,
+        "blind": false,
+        "dim": "nucleus",
+        "revealed": 0
+      }
+    },
+    "mathBridge": {
+      "btn": true,
+      "hash": "#func",
+      "n": 1,
+      "rec": {
+        "time": "2027-01-01T03:11:22.755Z",
+        "source": "math-lab",
+        "subject": "math",
+        "stationId": "",
+        "experiment": "数学演示 · 函数图像与变换",
+        "summary": "a = 1.0，h = 0.0，k = 0.0；顶点 V(0.00, 0.00)；对称轴 x = 0.00；判别式 Δ = 0.00；x₁ = x₂ = 0.00；值域 [0.00, +∞)"
+      },
+      "bridge": {
+        "label": "数学演示",
+        "color": "#2dd4bf",
+        "subj": "数学",
+        "sourceLabel": "数学演示"
+      }
+    },
+    "massCursor": {
+      "normal": {
+        "has": true,
+        "cursor": "grab",
+        "warn": "尚未启动：离子从离子源经电压 U 加速后垂直进入匀强磁场 B，洛伦兹力提供向心力做半圆偏转，打在探测板上；调节 U、B 或切换离子后点击「开始偏转演示」，也可直接拖动粒子查看半圆轨迹。",
+        "secShown": true
+      },
+      "reduce": {
+        "cursor": "grab"
+      }
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

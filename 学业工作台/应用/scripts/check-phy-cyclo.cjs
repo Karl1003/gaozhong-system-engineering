@@ -235,7 +235,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(sup && sup.api === 'PhyCyclo' && sup.source === 'phy-cyclo.js' && sup.style === 'phy-cyclo.css' && sup.kind === 'support');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-cyclo.cjs');
   assert(bridge.includes("'phy-cyclo': '回旋加速器'") && bridge.includes("'phy-cyclo': '#f472b6'") && bridge.includes('物理演示.html#cyclo'));
-  assert(bridge.includes("var VERSION = '1.20.0'"));
+  assert(bridge.includes("var VERSION = '1.21.0'"));
   assert.strictEqual(units.version, '1.16.0');
   assert.strictEqual(units.unitsOf('phy').length, 47);
   assert.strictEqual(units.recipesOf('phy').length, 19);

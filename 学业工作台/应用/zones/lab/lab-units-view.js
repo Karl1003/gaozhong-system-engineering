@@ -282,6 +282,9 @@
     saveSubject();
     rerenderAll();
   }
+  function resetCurrent(){
+    state.counts={}; state.checked=false; state.bridgeMsg=''; saveSubject(); rerenderAll();
+  }
   function selectRecipe(recipeId, hostSubject, lock){
     var targetSubject=lock||hostSubject;
     if(state.subject!==targetSubject) loadSubject(targetSubject);
@@ -336,6 +339,8 @@
     return nodes.length;
   }
   function setupHosts(){
+    var urb=document.getElementById('unitsReset');
+    if(urb && !urb.__ub){ urb.__ub=true; urb.addEventListener('click',function(){ resetCurrent(); }); }
     // 生物页：由 BioTabs 调 BioUnits.onShow；#units / #bio-units 深链
     if(window.BioTabs && document.getElementById('bio-units-host')){
       window.BioUnits={
@@ -378,7 +383,7 @@
   }
   var Public={version:VERSION, state:state, mount:mount, mountLocked:mountLocked, mountAll:mountAll,
     render:rerenderAll, loadSubject:loadSubject, selectRecipe:selectRecipe, clickUnit:clickUnit, autoAssemble:autoAssemble,
-    currentRecipe:currentRecipe, currentCompare:currentCompare};
+    currentRecipe:currentRecipe, currentCompare:currentCompare, reset:resetCurrent};
   root.LabUnitsView=Public;
   if(typeof module!=='undefined' && module.exports) module.exports=Public;
 })(typeof window!=='undefined'?window:(typeof globalThis!=='undefined'?globalThis:this));

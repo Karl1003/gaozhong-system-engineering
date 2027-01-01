@@ -142,4 +142,85 @@ test('契约登记 lab-a11y 与本套件纪律', () => {
   return 'suites.lab-a11y → scripts/check-lab-a11y.cjs · 套件 ≤800 行无块注释';
 });
 
+test('L3-009 便签拖动头键盘可达：两处 head tabindex=0 + 方向键移动 + focus-visible 焦点环', () => {
+  const coach = read('lab-coach.js');
+  assert(coach.includes('id="lsHead" tabindex="0" role="group"'), 'lab-coach lsHead 缺 tabindex');
+  assert(coach.includes("q('#lsHead').addEventListener('keydown'"), 'lab-coach 缺 lsHead keydown');
+  const live = read('lab-live-notes.js');
+  assert(live.includes("head.setAttribute('tabindex','0')"), '实时便签 head 缺 tabindex');
+  assert(live.includes("head.addEventListener('keydown'"), '实时便签 head 缺 keydown');
+  const cSeg = coach.slice(coach.indexOf("q('#lsHead').addEventListener('keydown'"));
+  const lSeg = live.slice(live.indexOf("head.addEventListener('keydown'"));
+  for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) {
+    assert(cSeg.includes(k), 'lab-coach 缺 ' + k);
+    assert(lSeg.includes(k), '实时便签缺 ' + k);
+  }
+  assert(cSeg.includes('stickySavePos();'), 'lab-coach 键盘移动后应保存位置');
+  assert(lSeg.includes('savePos();'), '实时便签键盘移动后应保存位置');
+  assert(read('lab-scene.css').includes('.ls-head:focus-visible{outline:2px solid var(--teal);outline-offset:2px}'), '缺 .ls-head 焦点环');
+  assert(read('lab-live-notes.css').includes('.lnote-head:focus-visible{outline:2px solid var(--note-teal);outline-offset:-2px}'), '缺 .lnote-head 焦点环');
+  return 'lsHead / lnote-head 可 Tab 聚焦 · 方向键 ±16px（Shift 48px）· 位置落 localStorage';
+});
+
+test('L3-010 物理#mass 减少动效下光标与拖动一致：phy-mass.css 不再单独改 cursor', () => {
+  const css = read('phy-mass.css');
+  assert(!css.includes('cursor:default'), 'reduce 下不应单独把光标改回 default');
+  assert(!css.includes('prefers-reduced-motion'), 'phy-mass.css 不应保留 cursor 的 reduce 覆写');
+  const js = read('phy-mass.js');
+  assert(js.includes('pointerdown'), 'phy-mass.js 缺拖动监听');
+  return 'reduce / normal 光标一致，拖动与 #msWarn 反馈一致';
+});
+
+test('L3-011 周期表 roving tabindex：单格 tabindex=0，方向键/Home/End 遍历并选中，复位回初始', () => {
+  const src = read('periodic.js');
+  assert(src.includes('function syncRoving(){'), '缺 syncRoving');
+  assert(src.includes("b.setAttribute('tabindex', Number(b.dataset.z)===rz?'0':'-1')"), '缺 roving tabindex 写入');
+  assert(src.includes('function stepZ(z,key){'), '缺 stepZ 几何导航');
+  ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].forEach((k) => {
+    assert(src.includes("'" + k + "'"), '缺按键 ' + k);
+  });
+  assert(src.includes("gridEl.addEventListener('keydown'"), '缺 grid keydown');
+  assert(src.includes('function resetAll(){') && src.includes('reset:resetAll'), '缺复位 API');
+  const html = read('模型演示.html');
+  assert(html.includes('id="ptReset"'), '模型页缺 #ptReset 复位按钮');
+  assert(linesOf(src) <= 800, 'periodic.js 超 800 行');
+  return 'tabindex 0/-1 + 方向键几何步进 + Home/End + reset()';
+});
+
+test('L3-016 数学演示接 LabDataBridge：source=math-lab 标签/配色/学科，func 保存写 3D 记录', () => {
+  const bridge = read('lab-data-bridge.js');
+  assert(bridge.includes("var VERSION = '1.21.0'"), '数据桥版本应 1.21.0');
+  assert(bridge.includes("'math-lab': '数学演示'"), '缺 math-lab 中文来源标签');
+  assert(bridge.includes("'math-lab': '#2dd4bf'"), '缺 math-lab 配色');
+  assert(bridge.includes("math: '数学'"), 'SUBJECT_LABELS 缺 math');
+  assert(bridge.includes("'math-lab': { href: '数学演示.html#func', label: '数学演示 #func' }"), '缺数学演示终端链接');
+  const math = read('math-lab.js');
+  const save = math.slice(math.indexOf('function saveCurrent(){'), math.indexOf('function bindRange('));
+  assert(save.includes("source:'math-lab'") && save.includes('LabDataBridge') && save.includes('record3D'), 'saveCurrent 未写 LabDataBridge');
+  assert(save.includes("subject:'math'"), 'subject 应为 math');
+  assert(save.includes('a = ') && save.includes('，h = ') && save.includes('，k = '), '摘要缺 a/h/k');
+  assert(save.includes("replace('Δ = ','判别式 Δ = ')"), '摘要缺判别式字样');
+  return 'math-lab → SOURCE_LABELS/COLORS/SUBJECT/TERMINAL 链接 + saveCurrent 写 record3D';
+});
+
+test('L3-015 八实验复位与 #co2 定量读数：化学#co2 4 读数 + 公式 + 表格 + CSV，8 实验均有复位', () => {
+  const chem = read('化学演示.html');
+  ['co2N1', 'co2N2', 'co2Lim', 'co2V', 'co2Rows', 'co2Rec', 'co2Csv', 'co2LimTag', 'co2Count'].forEach((id) => assert(chem.includes('id="' + id + '"'), '化学页缺 #' + id));
+  assert(chem.includes('class="formula" style="margin:0 0 6px">CaCO₃ + 2HCl'), '化学页缺定量公式');
+  assert(chem.includes('id="chemReset">复位实验<'), 'chemReset 文本应含复位');
+  assert(chem.includes('id="benchReset">复位实验（清洗烧杯）<'), 'benchReset 文本应含复位');
+  assert(chem.includes('id="titReset">复位滴定<'), 'titReset 文本应含复位');
+  assert(chem.includes('id="planarReset"'), '化学页缺 #planarReset');
+  const basics = read('chem-basics.js');
+  assert(basics.includes('function co2Calc(){') && basics.includes("downloadCsv('实验室制取CO2-定量测算.csv'"), '缺 co2Calc 或 CSV 导出');
+  assert(basics.includes("$('#co2Rec')"), '缺记录一组绑定');
+  assert(basics.includes("pick:'hcl',vol:10,total:0"), 'benchReset 应真正回初始值');
+  assert(basics.includes('co2={mass:10,conc:2,vol:100,rows:[]}'), 'chemReset 应复位定量参数');
+  const model = read('模型演示.html');
+  ['ptReset', 'buildReset', 'unitsReset', 'compareReset'].forEach((id) => assert(model.includes('id="' + id + '"'), '模型页缺 #' + id));
+  const host = read('lab-planar-host.js');
+  assert(host.includes('function reset(kind)') && host.includes('reset: reset'), 'planar host 缺 reset');
+  return '#co2 4 读数 + 公式 + 8 列表格 + CSV + 八实验复位按钮齐备';
+});
+
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

@@ -389,7 +389,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert.strictEqual(sup.suite, 'lab-phy-sensor'); assert.strictEqual(supD.suite, 'lab-phy-sensor');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-sensor.cjs');
   assert(bridge.includes("'phy-sensor': '传感器'") && bridge.includes("'phy-sensor': '#facc15'") && bridge.includes('物理演示.html#sensor'));
-  assert(bridge.includes("var VERSION = '1.20.0'"));
+  assert(bridge.includes("var VERSION = '1.21.0'"));
   assert.strictEqual(units.version, '1.16.0');
   assert.strictEqual(units.unitsOf('phy').length, 47);
   assert.strictEqual(units.recipesOf('phy').length, 19);

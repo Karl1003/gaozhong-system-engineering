@@ -65,6 +65,7 @@
     </div>
 
     <div id="chem-planar" style="display:none">
+      <div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn small" id="planarReset" data-planar-reset="1">复位实验</button></div>
       <p class="note">化学速率与浓度曲线为教学示意模型（非动力学微分方程解）；图、读数表与 CSV 同源，可点「注入历史 CSV bug」验证比对器。</p>
       <div class="cvp-grid" data-planar-grid></div>
     </div>
@@ -113,7 +114,7 @@
           </div>
           <div class="row">
             <button class="btn primary" id="benchAdd">加入烧杯</button>
-            <button class="btn" id="benchReset">清洗烧杯</button>
+            <button class="btn" id="benchReset">复位实验（清洗烧杯）</button>
           </div>
           <p class="note" style="margin:10px 0 0">当前选择：<b id="benchPick">未选择</b></p>
           <p class="note" style="margin:6px 0 0">定性演示：按已加入物质判断主要现象，不计算限量、产率与精确浓度。</p>
@@ -138,7 +139,7 @@
 
     <div id="chem-co2" style="display:none">
       <div class="row" style="justify-content:flex-end;margin-bottom:12px">
-        <button class="btn small" id="co2Save">保存到记录本</button><button class="btn" id="chemReset">重新实验</button>
+        <button class="btn small" id="co2Save">保存到记录本</button><button class="btn small" id="co2Csv">导出 CSV</button><button class="btn small" id="co2Rec">记录一组</button><button class="btn" id="chemReset">复位实验</button>
       </div>
       <div class="apparatus-bar" aria-label="二氧化碳制取装置器材">
         <span class="apparatus-chip"><svg viewBox="0 0 40 24"><path d="M16 3 L16 12 M16 12 L13 20 M13 20 L20 20 M20 20 L17 12"/></svg><b>长颈漏斗</b>·液封</span>
@@ -162,6 +163,34 @@
         <div class="card">
           <div class="card-head"><h2>实验步骤</h2><span class="pill" id="chemScore">正确 0 / 5</span></div>
           <div class="steps" id="chemSteps"></div>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:16px" id="co2Quant">
+        <div class="card">
+          <div class="card-head"><h2>定量测算 · 谁过量、能生成多少 CO₂</h2><span class="pill" id="co2LimTag">恰好完全反应</span></div>
+          <div class="metrics">
+            <div class="metric"><span>n(CaCO₃)</span><b id="co2N1">0.100 mol</b></div>
+            <div class="metric"><span>n(HCl)</span><b id="co2N2">0.200 mol</b></div>
+            <div class="metric"><span>判断</span><b id="co2Lim" style="font-size:13px">恰好完全反应</b></div>
+            <div class="metric"><span>理论 V(CO₂)</span><b id="co2V">2.24 L</b></div>
+          </div>
+          <div class="card soft" style="margin-top:12px">
+            <p class="formula" style="margin:0 0 6px">CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑</p>
+            <p class="note" style="margin:0">n = m ÷ M（M(CaCO₃)=100 g/mol），n(HCl) = c × V。按计量比 1∶2 判断限量试剂：n(HCl) &lt; 2n(CaCO₃) 时 HCl 不足，n(CO₂)=n(HCl)/2；否则 CaCO₃ 完全反应，n(CO₂)=n(CaCO₃)。标准状况下 V(CO₂)=n(CO₂)×22.4 L/mol。</p>
+          </div>
+          <div class="control" style="margin-top:10px"><label><span>大理石（CaCO₃）取样质量 m</span><b id="lblCo2Mass">10.0 g</b></label><input type="range" id="co2Mass" min="2" max="20" step="0.5" value="10" aria-label="大理石取样质量（克）"></div>
+          <div class="control"><label><span>稀盐酸浓度 c</span><b id="lblCo2Conc">2.0 mol/L</b></label><input type="range" id="co2Conc" min="1" max="6" step="0.5" value="2" aria-label="稀盐酸浓度（摩尔每升）"></div>
+          <div class="control"><label><span>稀盐酸体积 V</span><b id="lblCo2Vol">100 mL</b></label><input type="range" id="co2Vol" min="50" max="200" step="10" value="100" aria-label="稀盐酸体积（毫升）"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>定量测算记录</h2><span class="pill" id="co2Count">0 组</span></div>
+          <div class="table-wrap" style="max-height:260px">
+            <table>
+              <thead><tr><th>#</th><th>m(CaCO₃)/g</th><th>c(HCl)/(mol·L⁻¹)</th><th>V(HCl)/mL</th><th>n(CaCO₃)/mol</th><th>n(HCl)/mol</th><th>判断</th><th>V(CO₂)/L</th></tr></thead>
+              <tbody id="co2Rows"><tr><td colspan="8" class="note">暂无测算记录：调好参数后点「记录一组」</td></tr></tbody>
+            </table>
+          </div>
+          <p class="note" style="margin:8px 0 0">试一试：保持 c、V 不变，把 m 调大——「判断」从 CaCO₃ 不足变为 HCl 不足时，V(CO₂) 不再增大，这就是限量试剂。</p>
         </div>
       </div>
       <div class="grid g3" style="margin-top:16px">
@@ -259,7 +288,7 @@
             <button class="btn" id="titDrop5">滴加 5.00 mL</button>
             <button class="btn" id="titDrop1">滴加 1.00 mL</button>
             <button class="btn" id="titDropHalf">加半滴（0.02 mL）</button>
-            <button class="btn small" id="titReset">重新滴定</button>
+            <button class="btn small" id="titReset">复位滴定</button>
           </div>
           <div class="row" style="margin-bottom:10px">
             <button class="btn small" id="titFinish" disabled>判定终点·计算浓度</button>

@@ -245,7 +245,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(sup && sup.api === 'PhySelector' && sup.source === 'phy-selector.js' && sup.style === 'phy-selector.css' && sup.kind === 'support');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-selector.cjs');
   assert(bridge.includes("'phy-selector': '速度选择器'") && bridge.includes("'phy-selector': '#14b8a6'") && bridge.includes('物理演示.html#selector'));
-  assert(bridge.includes("var VERSION = '1.20.0'"));
+  assert(bridge.includes("var VERSION = '1.21.0'"));
   assert.strictEqual(units.version, '1.16.0');
   assert.strictEqual(units.unitsOf('phy').length, 47);
   assert.strictEqual(units.recipesOf('phy').length, 19);

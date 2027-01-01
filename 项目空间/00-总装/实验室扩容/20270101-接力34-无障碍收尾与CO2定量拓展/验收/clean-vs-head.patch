@@ -1,0 +1,252 @@
+diff --git a/学业工作台/应用/contracts/lab-modules.json b/学业工作台/应用/contracts/lab-modules.json
+index 53ac0fab..eb06f2c0 100644
+--- a/学业工作台/应用/contracts/lab-modules.json
++++ b/学业工作台/应用/contracts/lab-modules.json
+@@ -63,10 +63,10 @@
+   "limits": {
+     "newFileMaxLines": 800,
+     "legacy": {
+-      "math-lab.js": 3992,
++      "math-lab.js": 4001,
+       "phy-problem.js": 3053,
+       "lab-app.js": 2248,
+-      "lab-coach.js": 1322,
++      "lab-coach.js": 1335,
+       "full-lab.js": 876
+     }
+   },
+diff --git a/学业工作台/应用/zones/lab/chem-basics.js b/学业工作台/应用/zones/lab/chem-basics.js
+index a6b3889f..a8cd7f96 100644
+--- a/学业工作台/应用/zones/lab/chem-basics.js
++++ b/学业工作台/应用/zones/lab/chem-basics.js
+@@ -106,6 +106,7 @@
+       $('#chemState').textContent=chem.idx>=chemSteps.length?'已完成':(chem.idx===0&&chem.picked[0]==null?'未开始':'进行中');
+       $('#chemResult').style.display=chem.idx>=chemSteps.length?'block':'none';
+       renderChemArt();
++      renderCo2Quant();
+     }
+     $('#chemSteps').addEventListener('click',function(e){
+       var btn=e.target.closest('.choice'); if(!btn) return;
+@@ -118,7 +119,10 @@
+     });
+     $('#chemReset').addEventListener('click',function(){
+       chem={idx:0,correct:0,picked:[],wrong:null,state:'idle'};
+-      renderChem();
++      co2={mass:10,conc:2,vol:100,rows:[]};
++      var ms=$('#co2Mass'), cs=$('#co2Conc'), vs=$('#co2Vol');
++      if(ms) ms.value='10'; if(cs) cs.value='2'; if(vs) vs.value='100';
++      renderChem(); renderCo2Quant();
+     });
+   
+     
+@@ -138,6 +142,32 @@
+       'cacl2+na2co3':{eq:'CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl',phen:'产生白色沉淀（CaCO₃），溶液仍为无色',tag:'白色沉淀',precip:{color:'#eef4fb'},look:'白色沉淀',liquid:'#c8d9e8',ions:'Na⁺、Cl⁻（Ca²⁺ 转化为 CaCO₃ 沉淀）'}
+     };
+     var bench={pick:'hcl',vol:10,total:0,temp:25,look:'空',liquid:null,precip:null,gas:false,heat:false,contents:{},rows:[],phen:'从右侧试剂架选择一种试剂，设定体积后加入烧杯。',eq:'',tag:'等待加液',ions:'—'};
++    var co2={mass:10,conc:2,vol:100,rows:[]};
++    function co2Calc(){
++      var n1=co2.mass/100, n2=co2.conc*co2.vol/1000, tag, lim, v;
++      if(Math.abs(n2-2*n1)<1e-9){ tag='恰好完全反应'; lim='恰好完全反应（n(HCl)=2n(CaCO₃)）'; v=n1; }
++      else if(n2<2*n1){ tag='HCl 不足'; lim='HCl 不足（CaCO₃ 过量）'; v=n2/2; }
++      else { tag='CaCO₃ 完全反应'; lim='CaCO₃ 完全反应（HCl 过量）'; v=n1; }
++      return {n1:n1,n2:n2,tag:tag,lim:lim,vCO2:v*22.4};
++    }
++    function fmt3(x){ return (Math.round(x*1000)/1000).toFixed(3); }
++    function fmt2(x){ return (Math.round(x*100)/100).toFixed(2); }
++    function renderCo2Quant(){
++      if(!$('#co2N1')) return;
++      var r=co2Calc();
++      $('#co2N1').textContent=fmt3(r.n1)+' mol';
++      $('#co2N2').textContent=fmt3(r.n2)+' mol';
++      $('#co2Lim').textContent=r.lim;
++      $('#co2LimTag').textContent=r.tag;
++      $('#co2V').textContent=fmt2(r.vCO2)+' L';
++      $('#lblCo2Mass').textContent=co2.mass.toFixed(1)+' g';
++      $('#lblCo2Conc').textContent=co2.conc.toFixed(1)+' mol/L';
++      $('#lblCo2Vol').textContent=co2.vol+' mL';
++      $('#co2Count').textContent=co2.rows.length+' 组';
++      $('#co2Rows').innerHTML=co2.rows.length?co2.rows.map(function(x){
++        return '<tr><td>'+x.n+'</td><td>'+x.mass.toFixed(1)+'</td><td>'+x.conc.toFixed(1)+'</td><td>'+x.vol+'</td><td>'+fmt3(x.n1)+'</td><td>'+fmt3(x.n2)+'</td><td>'+x.tag+'</td><td>'+fmt2(x.vCO2)+'</td></tr>';
++      }).join(''):'<tr><td colspan="8" class="note">暂无测算记录：调好参数后点「记录一组」</td></tr>';
++    }
+     function benchKey(a,b){return [a,b].sort().join('+')}
+     function renderBenchReagents(){
+       $('#benchReagents').innerHTML=Object.keys(benchReagents).map(function(k){
+@@ -269,7 +299,8 @@
+     });
+     $('#benchAdd').addEventListener('click',addToBench);
+     $('#benchReset').addEventListener('click',function(){
+-      bench={pick:bench.pick,vol:bench.vol,total:0,temp:25,look:'空',liquid:null,precip:null,gas:false,heat:false,contents:{},rows:[],phen:'从右侧试剂架选择一种试剂，设定体积后加入烧杯。',eq:'',tag:'等待加液',ions:'—'};
++      bench={pick:'hcl',vol:10,total:0,temp:25,look:'空',liquid:null,precip:null,gas:false,heat:false,contents:{},rows:[],phen:'从右侧试剂架选择一种试剂，设定体积后加入烧杯。',eq:'',tag:'等待加液',ions:'—'};
++      var bv=$('#benchVolInput'); if(bv) bv.value='10'; var bl=$('#lblBenchVol'); if(bl) bl.textContent='10 mL';
+       renderBench();
+     });
+     $('#benchCsv').addEventListener('click',function(){
+@@ -317,8 +348,16 @@
+       LabNotebook.add({lab:'化学',experiment:'溶液混合演示',summary:bench.rows.length+' 步；总体积 '+bench.total+' mL；温度 '+bench.temp.toFixed(1)+' ℃；末步 '+last.reagent+' → '+last.phen+'；'+last.eq});
+     });
+     if($('#co2Save')) $('#co2Save').addEventListener('click',function(){
+-      LabNotebook.add({lab:'化学',experiment:'实验室制取 CO₂',summary:'步骤 '+chem.correct+' / '+chemSteps.length+'；'+(chem.idx>=chemSteps.length?'已完成并生成结论':'进行中')});
++      var r=co2Calc();
++      LabNotebook.add({lab:'化学',experiment:'实验室制取 CO₂',summary:'步骤 '+chem.correct+' / '+chemSteps.length+'；'+(chem.idx>=chemSteps.length?'已完成并生成结论':'进行中')+'；定量：m='+co2.mass.toFixed(1)+' g，c='+co2.conc.toFixed(1)+' mol/L，V='+co2.vol+' mL，'+r.tag+'，理论 V(CO₂)='+fmt2(r.vCO2)+' L'});
+     });
++    (function(){
++      var map={co2Mass:'mass',co2Conc:'conc',co2Vol:'vol'};
++      Object.keys(map).forEach(function(id){ var el=$('#'+id); if(el) el.addEventListener('input',function(){ co2[map[id]]=Number(el.value); renderCo2Quant(); }); });
++      if($('#co2Rec')) $('#co2Rec').addEventListener('click',function(){ var r=co2Calc(); co2.rows.push({n:co2.rows.length+1,mass:co2.mass,conc:co2.conc,vol:co2.vol,n1:r.n1,n2:r.n2,tag:r.tag,vCO2:r.vCO2}); renderCo2Quant(); });
++      if($('#co2Csv')) $('#co2Csv').addEventListener('click',function(){ if(!co2.rows.length){ $('#co2Count').textContent='暂无记录'; return; } var lines=['序号,m(CaCO3)/g,c(HCl)/(mol/L),V(HCl)/mL,n(CaCO3)/mol,n(HCl)/mol,判断,V(CO2)/L']; co2.rows.forEach(function(x){ lines.push([x.n,x.mass.toFixed(1),x.conc.toFixed(1),x.vol,fmt3(x.n1),fmt3(x.n2),x.tag,fmt2(x.vCO2)].join(',')); }); downloadCsv('实验室制取CO2-定量测算.csv',lines); });
++    })();
++    renderCo2Quant();
+     window.ChemBasics={ready:true};
+   }
+ })();
+diff --git a/学业工作台/应用/zones/lab/lab-coach.js b/学业工作台/应用/zones/lab/lab-coach.js
+index b41155e8..5e386102 100644
+--- a/学业工作台/应用/zones/lab/lab-coach.js
++++ b/学业工作台/应用/zones/lab/lab-coach.js
+@@ -165,7 +165,7 @@
+ 
+   var stickyEl=document.createElement('aside'); stickyEl.className='lab-sticky'; stickyEl.id='labSticky'; stickyEl.setAttribute('aria-label','实验便签');
+   stickyEl.innerHTML='<div class="ls-tape" aria-hidden="true"></div>'+
+-    '<div class="ls-head" id="lsHead" title="拖动移动 · 单击展开/收起"><b>📌 实验便签</b><span class="ls-pos" id="lsPos"></span><span class="ls-now" id="lsNow"></span><button type="button" class="ls-mini" id="lsToggle" title="展开/收起便签（N）" aria-expanded="false" aria-controls="lsBody">收起</button></div>'+
++    '<div class="ls-head" id="lsHead" tabindex="0" role="group" aria-label="实验便签（方向键移动，Shift 加速）" title="拖动移动 · 单击展开/收起 · 方向键移动"><b>📌 实验便签</b><span class="ls-pos" id="lsPos"></span><span class="ls-now" id="lsNow"></span><button type="button" class="ls-mini" id="lsToggle" title="展开/收起便签（N）" aria-expanded="false" aria-controls="lsBody">收起</button></div>'+
+     '<div class="ls-body" id="lsBody"></div>';
+   document.body.appendChild(stickyEl);
+ 
+@@ -607,6 +607,7 @@
+         stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
+       }
+     }catch(err){}
++    stickyEl.classList.toggle('collapsed',!stickyOpen);
+     stickyClamp();
+   }
+   function stickySavePos(){
+@@ -640,7 +641,7 @@
+     if(q('#coachSticky')) q('#coachSticky').classList.toggle('on',stickyOpen);
+     var ps=getProc(key), total=proc.steps.length; if(ps.cur>=total) ps.cur=total-1; if(ps.cur<0) ps.cur=0;
+     var cur=ps.cur, st=proc.steps[cur], doneN=proc.steps.filter(function(_,i){return ps.done[i]}).length;
+-    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌'; q('#lsHead').title='实验便签 · 第 '+(cur+1)+'/'+total+' 步 · '+st.t+'（单击展开/收起 · 拖动移动）';
++    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌'; q('#lsHead').title='实验便签 · 第 '+(cur+1)+'/'+total+' 步 · '+st.t+'（单击展开/收起 · 拖动或方向键移动）';
+     q('#lsPos').textContent=(cur+1)+'/'+total;
+     var nowEl=q('#lsNow'); if(nowEl) nowEl.textContent=st.t;
+     var togEl=q('#lsToggle'); togEl.textContent=stickyOpen?'收起':'▸'; togEl.setAttribute('aria-expanded',stickyOpen?'true':'false'); togEl.setAttribute('aria-label',(stickyOpen?'收起':'展开')+'实验便签');
+@@ -685,6 +686,18 @@
+     stickyEl.classList.add('dragging'); stickyEl.style.left=Math.round(r.left)+'px'; stickyEl.style.top=Math.round(r.top)+'px'; stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
+     e.preventDefault();
+   });
++  q('#lsHead').addEventListener('keydown',function(e){
++    if(e.target.closest('button')) return;
++    var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
++    if(!d) return;
++    e.preventDefault();
++    var step=e.shiftKey?48:16;
++    var r=stickyEl.getBoundingClientRect(), w=stickyEl.offsetWidth||280, h=stickyEl.offsetHeight||180;
++    var x=Math.round(Math.max(8,Math.min(Math.max(8,window.innerWidth-w-8),r.left+d[0]*step)));
++    var y=Math.round(Math.max(8,Math.min(Math.max(8,window.innerHeight-h-8),r.top+d[1]*step)));
++    stickyEl.style.left=x+'px'; stickyEl.style.top=y+'px'; stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
++    stickySavePos();
++  });
+   document.addEventListener('pointermove',function(e){
+     if(!lsDrag) return;
+     if(Math.abs(e.clientX-lsDrag.sx)+Math.abs(e.clientY-lsDrag.sy)>4) lsDrag.moved=true;
+diff --git a/学业工作台/应用/zones/lab/lab-data-bridge.js b/学业工作台/应用/zones/lab/lab-data-bridge.js
+index 4e79b97d..6a8e471a 100644
+--- a/学业工作台/应用/zones/lab/lab-data-bridge.js
++++ b/学业工作台/应用/zones/lab/lab-data-bridge.js
+@@ -8,12 +8,12 @@
+   else root.LabDataBridge = factory();
+ })(typeof window !== 'undefined' ? window : this, function () {
+   'use strict';
+-  var VERSION = '1.20.0';
++  var VERSION = '1.21.0';
+   var RECORDS_KEY = 'wb-lab-3d-records-v1';
+   var MODEL_SOURCES = ['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv'];
+-  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'chem-oxid': '乙醇催化氧化', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-lenz': '楞次定律', 'phy-osc': '电磁振荡', 'phy-comm': '无线电发射与接收', 'phy-cyclo': '回旋加速器', 'phy-selector': '速度选择器', 'phy-sensor': '传感器', 'phy-resonance': '阻抗与谐振', 'phy-spectrum': '电磁波谱', 'phy-mass': '质谱仪', 'phy-ampere': '安培力', 'phy-ac': '交变电流', 'phy-transformer': '变压器与输电', 'full-lab-fp': '演示实验室 2.5D', 'fulllab': '全真 3D', '3d-core': '3D 内核' };
+-  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'chem-electrochem': '#e07a5f', 'chem-oxid': '#f97316', 'phy-lens': '#e879f9', 'phy-em': '#38bdf8', 'phy-lenz': '#f472b6', 'phy-osc': '#a78bfa', 'phy-comm': '#84cc16', 'phy-cyclo': '#f472b6', 'phy-selector': '#14b8a6', 'phy-sensor': '#facc15', 'phy-resonance': '#a78bfa', 'phy-spectrum': '#ec4899', 'phy-mass': '#60a5fa', 'phy-ampere': '#fb923c', 'phy-ac': '#22d3ee', 'phy-transformer': '#f59e0b', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9' };
+-  var SUBJECT_LABELS = { chem: '化学', phy: '物理', bio: '生物', SX: '数学', WL: '物理', HX: '化学', SW: '生物' };
++  var SOURCE_LABELS = { 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'chem-electrochem': '电化学演示', 'chem-oxid': '乙醇催化氧化', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-lenz': '楞次定律', 'phy-osc': '电磁振荡', 'phy-comm': '无线电发射与接收', 'phy-cyclo': '回旋加速器', 'phy-selector': '速度选择器', 'phy-sensor': '传感器', 'phy-resonance': '阻抗与谐振', 'phy-spectrum': '电磁波谱', 'phy-mass': '质谱仪', 'phy-ampere': '安培力', 'phy-ac': '交变电流', 'phy-transformer': '变压器与输电', 'full-lab-fp': '演示实验室 2.5D', 'fulllab': '全真 3D', '3d-core': '3D 内核', 'math-lab': '数学演示' };
++  var SOURCE_COLORS = { 'model-kit': '#4aa8ff', 'model-builder': '#35c2a0', 'lab-units': '#f0b35a', 'shuli-lab': '#a98bff', 'shuli-adv': '#ff8a8a', 'chem-electrochem': '#e07a5f', 'chem-oxid': '#f97316', 'phy-lens': '#e879f9', 'phy-em': '#38bdf8', 'phy-lenz': '#f472b6', 'phy-osc': '#a78bfa', 'phy-comm': '#84cc16', 'phy-cyclo': '#f472b6', 'phy-selector': '#14b8a6', 'phy-sensor': '#facc15', 'phy-resonance': '#a78bfa', 'phy-spectrum': '#ec4899', 'phy-mass': '#60a5fa', 'phy-ampere': '#fb923c', 'phy-ac': '#22d3ee', 'phy-transformer': '#f59e0b', 'full-lab-fp': '#7fe0d0', 'fulllab': '#5fd38d', '3d-core': '#9fb6c9', 'math-lab': '#2dd4bf' };
++  var SUBJECT_LABELS = { chem: '化学', phy: '物理', bio: '生物', SX: '数学', WL: '物理', HX: '化学', SW: '生物', math: '数学' };
+   var MODEL_LINKS = [
+     { id: 'model-kit', label: '粒子积木 · 3D 球棍', href: '模型演示.html#kit' },
+     { id: 'model-builder', label: '拼分子', href: '模型演示.html#build' },
+@@ -384,8 +384,9 @@
+   var TERMINAL_STATIONS = { phy: ['mech', 'elec', 'optics', 'thermal'], chem: ['bench'], bio: ['micro'] };
+   var TERMINAL_DEFAULT_STATION = { phy: 'mech', chem: 'bench', bio: 'micro' };
+   var TERMINAL_STATION_LABELS = { mech: '力学实验区', elec: '电磁学实验区', optics: '光学平台', thermal: '热学实验区', bench: '岛式中央实验台', micro: '显微镜室' };
+-  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'chem-electrochem': '电化学演示', 'chem-oxid': '乙醇催化氧化', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-lenz': '楞次定律', 'phy-osc': '电磁振荡', 'phy-comm': '无线电发射与接收', 'phy-cyclo': '回旋加速器', 'phy-selector': '速度选择器', 'phy-sensor': '传感器', 'phy-resonance': '阻抗与谐振', 'phy-spectrum': '电磁波谱', 'phy-mass': '质谱仪', 'phy-ampere': '安培力', 'phy-ac': '交变电流', 'phy-transformer': '变压器与输电', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶' };
++  var TERMINAL_SOURCE_LABELS = { fulllab: '全真实验', 'chem-electrochem': '电化学演示', 'chem-oxid': '乙醇催化氧化', 'phy-lens': '凸透镜成像', 'phy-em': '电磁感应', 'phy-lenz': '楞次定律', 'phy-osc': '电磁振荡', 'phy-comm': '无线电发射与接收', 'phy-cyclo': '回旋加速器', 'phy-selector': '速度选择器', 'phy-sensor': '传感器', 'phy-resonance': '阻抗与谐振', 'phy-spectrum': '电磁波谱', 'phy-mass': '质谱仪', 'phy-ampere': '安培力', 'phy-ac': '交变电流', 'phy-transformer': '变压器与输电', 'model-kit': '粒子积木', 'model-builder': '拼分子', 'lab-units': '单位组装', 'shuli-lab': '数理深潜', 'shuli-adv': '数理进阶', 'math-lab': '数学演示' };
+   var TERMINAL_DEMO_LINKS = {
++    'math-lab': { href: '数学演示.html#func', label: '数学演示 #func' },
+     'phy-em': { href: '物理演示.html#em', label: '物理演示 #em' },
+     'phy-lenz': { href: '物理演示.html#lenz', label: '物理演示 #lenz' },
+     'phy-osc': { href: '物理演示.html#osc', label: '物理演示 #osc' },
+diff --git a/学业工作台/应用/zones/lab/lab-units-view.js b/学业工作台/应用/zones/lab/lab-units-view.js
+index 29b07a1b..2718c6c0 100644
+--- a/学业工作台/应用/zones/lab/lab-units-view.js
++++ b/学业工作台/应用/zones/lab/lab-units-view.js
+@@ -282,6 +282,9 @@
+     saveSubject();
+     rerenderAll();
+   }
++  function resetCurrent(){
++    state.counts={}; state.checked=false; state.bridgeMsg=''; saveSubject(); rerenderAll();
++  }
+   function selectRecipe(recipeId, hostSubject, lock){
+     var targetSubject=lock||hostSubject;
+     if(state.subject!==targetSubject) loadSubject(targetSubject);
+@@ -336,6 +339,8 @@
+     return nodes.length;
+   }
+   function setupHosts(){
++    var urb=document.getElementById('unitsReset');
++    if(urb && !urb.__ub){ urb.__ub=true; urb.addEventListener('click',function(){ resetCurrent(); }); }
+     // 生物页：由 BioTabs 调 BioUnits.onShow；#units / #bio-units 深链
+     if(window.BioTabs && document.getElementById('bio-units-host')){
+       window.BioUnits={
+@@ -378,7 +383,7 @@
+   }
+   var Public={version:VERSION, state:state, mount:mount, mountLocked:mountLocked, mountAll:mountAll,
+     render:rerenderAll, loadSubject:loadSubject, selectRecipe:selectRecipe, clickUnit:clickUnit, autoAssemble:autoAssemble,
+-    currentRecipe:currentRecipe, currentCompare:currentCompare};
++    currentRecipe:currentRecipe, currentCompare:currentCompare, reset:resetCurrent};
+   root.LabUnitsView=Public;
+   if(typeof module!=='undefined' && module.exports) module.exports=Public;
+ })(typeof window!=='undefined'?window:(typeof globalThis!=='undefined'?globalThis:this));
+diff --git a/学业工作台/应用/zones/lab/math-lab.js b/学业工作台/应用/zones/lab/math-lab.js
+index 6d65e816..ed3248b7 100644
+--- a/学业工作台/应用/zones/lab/math-lab.js
++++ b/学业工作台/应用/zones/lab/math-lab.js
+@@ -3431,7 +3431,16 @@ function summaryCurrent(){
+ function saveCurrent(){
+   var k=state.key;
+   if(window.LabNotebook&&window.LabNotebook.add){
+-    window.LabNotebook.add({lab:'数学演示',experiment:META[k].title,summary:summaryCurrent()});
++    var sum=summaryCurrent(), note='';
++    if(k==='func'){
++      var pf=P.func;
++      note='a = '+N.fmt(pf.a,1)+'，h = '+N.fmt(pf.h,1)+'，k = '+N.fmt(pf.k,1)+'；';
++      sum=sum.replace('Δ = ','判别式 Δ = ');
++    }
++    window.LabNotebook.add({lab:'数学演示',experiment:META[k].title,summary:sum});
++    if(window.LabDataBridge&&typeof window.LabDataBridge.record3D==='function'){
++      window.LabDataBridge.record3D({source:'math-lab',subject:'math',stationId:'',experiment:'数学演示 · '+META[k].title,summary:note+sum});
++    }
+     setMsg('已保存到记录本：'+META[k].title);
+   }else{
+     setMsg('记录本未加载');
+diff --git a/学业工作台/应用/zones/lab/model-builder.js b/学业工作台/应用/zones/lab/model-builder.js
+index f80fb4a2..2036fae6 100644
+--- a/学业工作台/应用/zones/lab/model-builder.js
++++ b/学业工作台/应用/zones/lab/model-builder.js
+@@ -256,6 +256,10 @@
+     refresh();
+   });
+   $('#buildClear').addEventListener('click',clearTray);
++  $('#buildReset').addEventListener('click',function(){
++    st.target=0; st.tokens=[]; st.counts={}; st.matched=false; st.picked=null; st.rejectMsg='';
++    refresh();
++  });
+   $('#buildView3D').addEventListener('click',function(){
+     var t=currentTarget();
+     T.setFlow('buildFlow',-1,4);

@@ -175,6 +175,21 @@ function mount(host,opts){
   }
   if(fixed){
     restorePos();
+    head.setAttribute('tabindex','0');
+    head.setAttribute('role','group');
+    head.setAttribute('aria-label','实时便签（方向键移动位置，Shift 加速）');
+    head.addEventListener('keydown',function(e){
+      if(e.target.closest('button'))return;
+      var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+      if(!d)return;
+      e.preventDefault();
+      var step=e.shiftKey?48:16;
+      var r=wrap.getBoundingClientRect(), w=wrap.offsetWidth||296, h=wrap.offsetHeight||180;
+      var x=Math.round(Math.max(8,Math.min(Math.max(8,window.innerWidth-w-8),r.left+d[0]*step)));
+      var y=Math.round(Math.max(8,Math.min(Math.max(8,window.innerHeight-h-8),r.top+d[1]*step)));
+      wrap.style.left=x+'px';wrap.style.top=y+'px';wrap.style.right='auto';wrap.style.bottom='auto';
+      savePos();
+    });
     var drag=null;
     head.addEventListener('pointerdown',function(e){
       if(e.target.closest('button')||(e.button!==undefined&&e.button!==0))return;

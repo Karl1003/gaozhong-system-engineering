@@ -102,6 +102,7 @@
       b.classList.toggle('sel',z===state.z);
     });
     countEl.textContent=hit.size+' / '+DATA.elements.length;
+    syncRoving();
   }
   function renderChips(){
     var counts={all:DATA.elements.length}, fcount=0;
@@ -116,17 +117,44 @@
       return '<span><i style="background:'+c.color+'"></i>'+esc(c.label)+'</span>';
     }).join('')+'<span><i style="background:#ffd166;border-radius:50%"></i>黄点：高中重点（'+fcount+'）</span>';
   }
+  function syncRoving(){
+    if(!gridEl) return;
+    var cells=gridEl.querySelectorAll('.pt-cell'); if(!cells.length) return;
+    var rz=state.z, found=false;
+    cells.forEach(function(b){ if(Number(b.dataset.z)===rz) found=true; });
+    if(!found) rz=Number(cells[0].dataset.z);
+    cells.forEach(function(b){ b.setAttribute('tabindex', Number(b.dataset.z)===rz?'0':'-1'); });
+  }
+  function stepZ(z,key){
+    if(!gridEl) return 0;
+    var cells=[]; gridEl.querySelectorAll('.pt-cell').forEach(function(b){ var e=byZ[Number(b.dataset.z)]; if(e) cells.push(e); });
+    var cur=byZ[z]; if(!cur || !cells.length) return 0;
+    if(key==='Home') return cells[0].z;
+    if(key==='End') return cells[cells.length-1].z;
+    var best=0, bs=Infinity;
+    cells.forEach(function(e){
+      if(e.z===z) return;
+      var dx=e.x-cur.x, dy=e.y-cur.y, ok=false, sc=0;
+      if(key==='ArrowRight'){ if(dy===0 && dx>0){ ok=true; sc=dx; } else if(dy>0){ ok=true; sc=dy*100+e.x; } }
+      else if(key==='ArrowLeft'){ if(dy===0 && dx<0){ ok=true; sc=-dx; } else if(dy<0){ ok=true; sc=-dy*100+(40-e.x); } }
+      else if(key==='ArrowDown'){ if(dy>0){ ok=true; sc=dy*100+Math.abs(dx); } }
+      else if(key==='ArrowUp'){ if(dy<0){ ok=true; sc=-dy*100+Math.abs(dx); } }
+      if(ok && sc<bs){ bs=sc; best=e.z; }
+    });
+    return best;
+  }
   function renderGrid(){
     var html='';
     DATA.elements.forEach(function(e){
       var cat=catOf(e);
-      html+='<button type="button" class="pt-cell" data-z="'+e.z+'" style="--c:'+cat.color+';grid-column:'+e.x+';grid-row:'+e.y+'" aria-label="'+esc(e.s+' '+e.n+'，原子序数 '+e.z+'，'+cat.label+(e.f?'，高中重点':''))+'">'
+      html+='<button type="button" class="pt-cell" data-z="'+e.z+'" tabindex="-1" style="--c:'+cat.color+';grid-column:'+e.x+';grid-row:'+e.y+'" aria-label="'+esc(e.s+' '+e.n+'，原子序数 '+e.z+'，'+cat.label+(e.f?'，高中重点':''))+'">'
         +'<span class="z">'+e.z+'</span>'+(e.f?'<i class="fd" title="高中重点"></i>':'')
         +'<span class="sym">'+esc(e.s)+'</span><span class="nm">'+esc(e.n)+'</span></button>';
     });
     html+='<div class="pt-series" style="grid-column:1 / span 3;grid-row:9">镧系</div>';
     html+='<div class="pt-series" style="grid-column:1 / span 3;grid-row:10">锕系</div>';
     gridEl.innerHTML=html;
+    syncRoving();
   }
   function renderEmpty(){
     detailEl.innerHTML='<div class="pt-empty">'
@@ -214,6 +242,7 @@
     state.z=z;
     if(!opts || !opts.keepFilter){ state.spCat='all'; state.eqIo=false; }
     gridEl.querySelectorAll('.pt-cell').forEach(function(b){ b.classList.toggle('sel',Number(b.dataset.z)===z); });
+    syncRoving();
     renderDetail(z);
     if(!opts||!opts.noHash){
       try{ history.replaceState(null,'','#periodic-'+byZ[z].s); }catch(e){}
@@ -257,6 +286,17 @@
     if(gridEl) gridEl.addEventListener('click',function(ev){
       var b=ev.target.closest('.pt-cell'); if(b) select(Number(b.dataset.z),{scroll:true});
     });
+    if(gridEl) gridEl.addEventListener('keydown',function(ev){
+      var b=ev.target.closest('.pt-cell'); if(!b) return;
+      var k=ev.key;
+      if(k!=='ArrowRight' && k!=='ArrowLeft' && k!=='ArrowUp' && k!=='ArrowDown' && k!=='Home' && k!=='End') return;
+      var tz=stepZ(Number(b.dataset.z),k);
+      if(!tz) return;
+      ev.preventDefault();
+      select(tz,{scroll:false});
+      var nb=gridEl.querySelector('.pt-cell[data-z="'+tz+'"]');
+      if(nb){ try{ nb.focus({preventScroll:true}); }catch(err){ nb.focus(); } try{ nb.scrollIntoView({block:'nearest',inline:'nearest'}); }catch(err){} }
+    });
     if(detailEl) detailEl.addEventListener('click',function(ev){
       var q=ev.target.closest('[data-z]');
       if(q && !q.classList.contains('cur')){ select(Number(q.dataset.z),{scroll:false,keepFilter:true}); return; }
@@ -273,6 +313,14 @@
       }
     });
     syncToggles();
+    var resetEl=$('#ptReset'); if(resetEl) resetEl.addEventListener('click',resetAll);
+  }
+  function resetAll(){
+    state.q=''; state.cat='all'; state.focusOnly=false; state.spCat='all'; state.eqIo=false; state.z=0;
+    if(searchEl) searchEl.value='';
+    syncToggles(); renderChips(); renderGrid(); renderEmpty(); applyFilter(); syncRoving();
+    var rb=$('#ptReset'); if(rb){ rb.textContent='已复位 ✓'; setTimeout(function(){ if(rb.isConnected) rb.textContent='复位'; },1200); }
+    try{ history.replaceState(null,'','#periodic'); }catch(e){}
   }
   window.ModelPeriodic={
     onShow:function(){ init(); if(gridEl) applyFilter(); },
@@ -282,6 +330,7 @@
       openBySym(sym,opts);
     },
     selectZ:function(z,opts){ init(); select(Number(z),opts); },
+    reset:resetAll,
     state:state
   };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();

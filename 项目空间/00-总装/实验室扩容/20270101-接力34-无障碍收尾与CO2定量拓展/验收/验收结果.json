@@ -1,0 +1,104 @@
+{
+  "stage": "接力 34 · L3 无障碍收尾与 CO₂ 定量拓展（5 项 + 便签恢复钳制修复）",
+  "date": "2027-01-01",
+  "issues": {
+    "L3-015": "八实验复位：化学 #chemReset→「复位实验」同步重置 CO2 定量参数/表格/滑杆；#benchReset→「复位实验（清洗烧杯）」真正回初始（pick hcl、vol 10、输入 10 mL、count 0）；#titReset→「复位滴定」归 0 且隐藏结果；化学 #planar 新增 #planarReset「复位实验」逐卡回默认状态；模型 #ptReset 清选择/搜索/高亮回 118/118；#buildReset 清零托盘；#unitsReset 清选择与勾选；#compareReset 回首主题首维度并关闭差异/盲测/揭晓。化学 #co2 新增定量卡：n(CaCO₃)=m/100、n(HCl)=cV/1000、过量判断（恰好/HCl 不足/CaCO₃ 完全反应）、V(CO₂)=22.4v、3 滑杆（m 2-20、c 1-6、V 50-200）、读数表 #co2Rows 与记录按钮 #co2Rec、导出 CSV #co2Csv（8 列表头）。",
+    "L3-016": "数学演示接数据桥：math-lab.js saveCurrent() 的 func 模块摘要追加「a = …，h = …，k = …」与「判别式 Δ = …」，在写 LabNotebook 之外调用 window.LabDataBridge.record3D({source:'math-lab',subject:'math',…})；lab-data-bridge.js VERSION 1.20.0→1.21.0，SOURCE_LABELS/SOURCE_COLORS/SUBJECT_LABELS/TERMINAL_SOURCE_LABELS/TERMINAL_DEMO_LINKS 注册 math-lab（数学演示、#2dd4bf、数学、数学演示.html#func）；10 个引用版本号的 check 脚本同步 1.21.0。",
+    "L3-009": "便签键盘可达：#labSticky #lsHead 设 tabindex=0 role=group aria-label，方向键 ±16px（Shift 48px）clamp 并 stickySavePos()；.lnote-fixed .lnote-head 在 fixed 分支设 tabindex=0 role=group aria-label 与 keydown 写 savePos()；两处新增 :focus-visible 2px 描边（--teal / --note-teal）。",
+    "L3-010": "phy-mass.css 删除 @media (prefers-reduced-motion:reduce) 下 #phy-mass .ms-canvas-wrap canvas{cursor:default}，reduce 与 normal 光标一致（grab）；文件 52→50 行。",
+    "L3-011": "周期表 roving tabindex：periodic.js 新增 syncRoving()/stepZ(z,key)/resetAll()；.pt-cell 统一 tabindex=-1 后仅当前格 tabindex=0；grid keydown 支持 ArrowLeft/Right/Up/Down/Home/End 几何导航（select(tz,{scroll:false}) + focus + scrollIntoView，不触发额外切换），#ptReset 复位；API 加 reset:resetAll。",
+    "stickyRestore": "冒烟暴露既有缺陷：刷新后 stickyRestore() 在展开宽度（约 250px）下先钳制，把靠右保存位 1312 夹到 1182，随后 renderSticky() 才切到收起宽度。修复：stickyRestore() 内先 stickyEl.classList.toggle('collapsed',!stickyOpen) 再 stickyClamp()，使收起态恢复保原值；lab-coach.js clean 1333→1334 行，contract limits.legacy 1334→1335。"
+  },
+  "files": {
+    "zones/lab/phy-mass.css": { "lines": 50, "note": "L3-010 删除 reduce cursor:default 规则" },
+    "zones/lab/periodic.js": { "note": "L3-011 roving tabindex、键盘几何导航、#ptReset、reset API（288→337 行）" },
+    "zones/lab/lab-live-notes.js": { "note": "L3-009 .lnote-head tabindex/role/aria-label + keydown 方向键移动（228→243 行）" },
+    "zones/lab/lab-live-notes.css": { "lines": 92, "note": "L3-009 .lnote-head:focus-visible 2px note-teal" },
+    "zones/lab/lab-coach.js": { "cleanBlob": true, "lines": 1334, "note": "L3-009 #lsHead 键盘 + 便签恢复收起宽度钳制修复（clean blob 1334 行，不含并行线未提交改动）" },
+    "zones/lab/lab-scene.css": { "lines": 539, "note": "L3-009 .ls-head:focus-visible 2px teal" },
+    "zones/lab/math-lab.js": { "cleanBlob": true, "lines": 4001, "note": "L3-016 func 摘要加 a/h/k 与「判别式 Δ = 」+ LabDataBridge.record3D（clean blob）" },
+    "zones/lab/lab-data-bridge.js": { "cleanBlob": true, "lines": 701, "note": "L3-016 v1.21.0 注册 math-lab 来源/颜色/学科/终端链接（clean blob）" },
+    "zones/lab/化学演示.html": { "note": "L3-015 #chemReset/#benchReset/#titReset 文本、#co2Csv/#co2Rec/#co2Quant 定量卡、#planarReset（655→684 行）" },
+    "zones/lab/chem-basics.js": { "cleanBlob": true, "lines": 364, "note": "L3-015 co2 定量模型 co2Calc/renderCo2Quant/记录/CSV 导出/#chemReset/#benchReset 真复位（clean blob）" },
+    "zones/lab/模型演示.html": { "note": "L3-015 #ptReset/#compareReset/#unitsReset/#buildReset 四个复位按钮（438→442 行）" },
+    "zones/lab/model-builder.js": { "cleanBlob": true, "lines": 312, "note": "L3-015 #buildReset 绑定清零 st（clean blob）" },
+    "zones/lab/model-compare.js": { "note": "L3-015 resetAll() 首主题首维度、关 diffOnly/blind、清 revealed、replaceState；API reset（553→562 行）" },
+    "zones/lab/lab-units-view.js": { "cleanBlob": true, "lines": 390, "note": "L3-015 resetCurrent() + #unitsReset 绑定（clean blob）" },
+    "zones/lab/lab-planar-host.js": { "note": "L3-015 mount 绑定 [data-planar-reset] 与导出 reset(kind)（23→35 行）" },
+    "scripts/check-lab-a11y.cjs": { "cases": 14, "note": "新增 L3-009/010/011/015/016 等 5 项（9→14 项）" },
+    "scripts/check-lab-data-bridge.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-ampere.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-comm.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-cyclo.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-mass.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-osc.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-resonance.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-selector.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-sensor.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "scripts/check-phy-spectrum.cjs": { "note": "版本号 1.20.0→1.21.0" },
+    "contracts/lab-modules.json": { "cleanBlob": true, "note": "limits.legacy math-lab.js 4002 / lab-coach.js 1383（工作树口径）；clean blob 为 4001 / 1335" }
+  },
+  "checks": {
+    "check-lab-contract": { "pass": true, "modules": 106, "support": 82, "pages": 19, "runtime": 217, "legacy": 5 },
+    "check-lab-a11y": { "pass": true, "cases": 14 },
+    "check-js-all-staged-tree": { "total": 44, "failed": 0 },
+    "constitution-self-check": { "pass": true, "cases": "SC-01~05 全过" },
+    "relay-dispatch": { "pass": true, "note": "工作树 pass（项目 50 / 元素 253 / 槽位 47 / 错误 0）" }
+  },
+  "smoke": {
+    "script": "smoke-r34.mjs",
+    "cleanTree": { "baseCommit": "HEAD + clean-vs-head.patch", "result": "result/r34-smoke.json", "pass": true, "suites": 18, "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] } },
+    "screenshots": ["r34-co2.png", "r34-sticky.png", "r34-periodic.png", "r34-math.png"],
+    "viewed": ["r34-co2.png", "r34-sticky.png"]
+  },
+  "keyValues": {
+    "co2Quant": {
+      "formula": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑",
+      "sliders": 3,
+      "headers": 8,
+      "initial": { "n1": "0.100 mol", "n2": "0.200 mol", "tag": "恰好完全反应", "v": "2.24 L", "count": "0 组" },
+      "mass20": { "n1": "0.200 mol", "n2": "0.200 mol", "tag": "HCl 不足", "lim": "HCl 不足（CaCO₃ 过量）", "v": "2.24 L" },
+      "excess": { "n1": "0.200 mol", "n2": "1.200 mol", "tag": "CaCO₃ 完全反应", "lim": "CaCO₃ 完全反应（HCl 过量）", "v": "4.48 L" },
+      "recorded": "0→1→2 组",
+      "reset": { "n1": "0.100 mol", "tag": "恰好完全反应", "v": "2.24 L", "count": "0 组", "mass": "10", "conc": "2", "vol": "100" }
+    },
+    "resets": {
+      "bench": { "before": { "vol": "20 mL", "count": "1", "pick": "naoh" }, "after": { "vol": "0 mL", "count": "0", "pick": "hcl", "lbl": "10 mL", "input": "10" } },
+      "titration": { "beforeVol": 5, "afterVol": 0, "resultShown": false, "label": "复位滴定" },
+      "planar": { "def": "1.2", "changed": "1.3", "after": "1.2", "label": "复位实验" },
+      "periodic": { "afterZ": 0, "sel": 0, "tab0": 1, "empty": true, "search": "", "count": "118 / 118" },
+      "build": { "before": { "total": "1", "formula": "H" }, "after": { "total": "0", "formula": "—" }, "label": "复位实验" },
+      "units": { "before": 1, "checkedBefore": true, "after": 0, "checkedAfter": false, "label": "复位实验" },
+      "compare": { "before": { "diff": true, "blind": true }, "after": { "diff": false, "blind": false, "dim": "nucleus", "revealed": 0 }, "label": "复位实验" }
+    },
+    "stickyKeyboard": { "beforeLeft": 1326, "dir": "ArrowLeft", "afterLeft": 1312, "pos": "{\"x\":1310,\"y\":1207}", "focusKept": true, "restoredLeft": 1312 },
+    "liveNoteKeyboard": { "beforeLeft": 14, "dir": "ArrowRight", "afterLeft": 30, "restoredLeft": 30 },
+    "periodic": {
+      "cells": 118, "tab0": 1, "tabNeg": 117,
+      "ArrowRight": "z 1→2", "ArrowDown": "z 2→10",
+      "End": 118, "Home": 1
+    },
+    "mathBridge": {
+      "hash": "#func", "records": 1, "source": "math-lab", "subject": "math",
+      "experiment": "数学演示 · 函数图像与变换",
+      "summary": "a = 1.0，h = 0.0，k = 0.0；顶点 V(0.00, 0.00)；对称轴 x = 0.00；判别式 Δ = 0.00；x₁ = x₂ = 0.00；值域 [0.00, +∞)",
+      "bridge": { "label": "数学演示", "color": "#2dd4bf", "subj": "数学", "sourceLabel": "数学演示" }
+    },
+    "massCursor": { "normal": "grab", "reduce": "grab" }
+  },
+  "cleanBlobs": {
+    "zones/lab/lab-coach.js": "5e38610266",
+    "zones/lab/math-lab.js": "ed3248b720",
+    "zones/lab/lab-data-bridge.js": "6a8e471a0c",
+    "zones/lab/chem-basics.js": "a8cd7f96e9",
+    "zones/lab/lab-units-view.js": "2718c6c021",
+    "zones/lab/model-builder.js": "2036fae6cb",
+    "contracts/lab-modules.json": "eb06f2c0ca",
+    "manifest": "clean-blobs-manifest.json",
+    "rebuild": "node build-clean-blobs.mjs（以 HEAD + clean-vs-head.patch 重建并回写 clean-blobs-manifest.json）",
+    "stagedTree": "D:/Temp/r34/staged（临时目录未入 Git；由 HEAD + manifest 7 个 clean blob + 10 个干净本线文件与 44 个 check 脚本 overlay 组成）"
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

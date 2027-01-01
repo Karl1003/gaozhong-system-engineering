@@ -527,8 +527,16 @@
       if(window.LabNotebook) window.LabNotebook.add({lab:'模型 · 多维对比',experiment:t.title,summary:'当前维度：'+d.label+'；'+t.cols.map(function(c,i){ return c.name+'：'+(d.values[i]||''); }).join('；')});
       saveBtn.textContent='已保存 ✓'; saveBtn.disabled=true; setTimeout(function(){ if(saveBtn.isConnected){ saveBtn.textContent='保存到记录本'; saveBtn.disabled=false; } },1600);
     });
+    var resetBtn=$('#compareReset');
+    if(resetBtn) resetBtn.addEventListener('click',resetAll);
     var h=(location.hash||'').replace(/^#/,'');
     if(h.indexOf('compare-')===0 && TOPICS[h.slice(8)]) setTopic(h.slice(8),{noHash:true});
+  }
+  function resetAll(){
+    var key=Object.keys(TOPICS)[0]||state.topic;
+    state.topic=key; state.dim=(TOPICS[key].dims[0]||{}).id||''; state.diffOnly=false; state.blind=false; state.revealed={};
+    if(root) renderAll();
+    try{ history.replaceState(null,'','#compare-'+key); }catch(e){}
   }
   window.ModelCompare={
     version:'1.2.1',
@@ -547,6 +555,7 @@
     selectDim:function(id){ init(); selectDim(id); },
     toggleDiff:function(){ init(); toggleDiff(); },
     toggleBlind:function(){ init(); toggleBlind(); },
+    reset:function(){ init(); resetAll(); },
     topic:function(k){ return TOPICS[k]||null; }
   };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();

@@ -3431,7 +3431,16 @@ function summaryCurrent(){
 function saveCurrent(){
   var k=state.key;
   if(window.LabNotebook&&window.LabNotebook.add){
-    window.LabNotebook.add({lab:'数学演示',experiment:META[k].title,summary:summaryCurrent()});
+    var sum=summaryCurrent(), note='';
+    if(k==='func'){
+      var pf=P.func;
+      note='a = '+N.fmt(pf.a,1)+'，h = '+N.fmt(pf.h,1)+'，k = '+N.fmt(pf.k,1)+'；';
+      sum=sum.replace('Δ = ','判别式 Δ = ');
+    }
+    window.LabNotebook.add({lab:'数学演示',experiment:META[k].title,summary:sum});
+    if(window.LabDataBridge&&typeof window.LabDataBridge.record3D==='function'){
+      window.LabDataBridge.record3D({source:'math-lab',subject:'math',stationId:'',experiment:'数学演示 · '+META[k].title,summary:note+sum});
+    }
     setMsg('已保存到记录本：'+META[k].title);
   }else{
     setMsg('记录本未加载');

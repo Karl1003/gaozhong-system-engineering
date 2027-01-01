@@ -165,7 +165,7 @@
 
   var stickyEl=document.createElement('aside'); stickyEl.className='lab-sticky'; stickyEl.id='labSticky'; stickyEl.setAttribute('aria-label','实验便签');
   stickyEl.innerHTML='<div class="ls-tape" aria-hidden="true"></div>'+
-    '<div class="ls-head" id="lsHead" title="拖动移动 · 单击展开/收起"><b>📌 实验便签</b><span class="ls-pos" id="lsPos"></span><span class="ls-now" id="lsNow"></span><button type="button" class="ls-mini" id="lsToggle" title="展开/收起便签（N）" aria-expanded="false" aria-controls="lsBody">收起</button></div>'+
+    '<div class="ls-head" id="lsHead" tabindex="0" role="group" aria-label="实验便签（方向键移动，Shift 加速）" title="拖动移动 · 单击展开/收起 · 方向键移动"><b>📌 实验便签</b><span class="ls-pos" id="lsPos"></span><span class="ls-now" id="lsNow"></span><button type="button" class="ls-mini" id="lsToggle" title="展开/收起便签（N）" aria-expanded="false" aria-controls="lsBody">收起</button></div>'+
     '<div class="ls-body" id="lsBody"></div>';
   document.body.appendChild(stickyEl);
 
@@ -607,6 +607,7 @@
         stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
       }
     }catch(err){}
+    stickyEl.classList.toggle('collapsed',!stickyOpen);
     stickyClamp();
   }
   function stickySavePos(){
@@ -640,7 +641,7 @@
     if(q('#coachSticky')) q('#coachSticky').classList.toggle('on',stickyOpen);
     var ps=getProc(key), total=proc.steps.length; if(ps.cur>=total) ps.cur=total-1; if(ps.cur<0) ps.cur=0;
     var cur=ps.cur, st=proc.steps[cur], doneN=proc.steps.filter(function(_,i){return ps.done[i]}).length;
-    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌'; q('#lsHead').title='实验便签 · 第 '+(cur+1)+'/'+total+' 步 · '+st.t+'（单击展开/收起 · 拖动移动）';
+    var headTitle=q('#lsHead b'); if(headTitle) headTitle.textContent=stickyOpen?'📌 实验便签':'📌'; q('#lsHead').title='实验便签 · 第 '+(cur+1)+'/'+total+' 步 · '+st.t+'（单击展开/收起 · 拖动或方向键移动）';
     q('#lsPos').textContent=(cur+1)+'/'+total;
     var nowEl=q('#lsNow'); if(nowEl) nowEl.textContent=st.t;
     var togEl=q('#lsToggle'); togEl.textContent=stickyOpen?'收起':'▸'; togEl.setAttribute('aria-expanded',stickyOpen?'true':'false'); togEl.setAttribute('aria-label',(stickyOpen?'收起':'展开')+'实验便签');
@@ -684,6 +685,18 @@
     lsDrag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,moved:false};
     stickyEl.classList.add('dragging'); stickyEl.style.left=Math.round(r.left)+'px'; stickyEl.style.top=Math.round(r.top)+'px'; stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
     e.preventDefault();
+  });
+  q('#lsHead').addEventListener('keydown',function(e){
+    if(e.target.closest('button')) return;
+    var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(!d) return;
+    e.preventDefault();
+    var step=e.shiftKey?48:16;
+    var r=stickyEl.getBoundingClientRect(), w=stickyEl.offsetWidth||280, h=stickyEl.offsetHeight||180;
+    var x=Math.round(Math.max(8,Math.min(Math.max(8,window.innerWidth-w-8),r.left+d[0]*step)));
+    var y=Math.round(Math.max(8,Math.min(Math.max(8,window.innerHeight-h-8),r.top+d[1]*step)));
+    stickyEl.style.left=x+'px'; stickyEl.style.top=y+'px'; stickyEl.style.right='auto'; stickyEl.style.bottom='auto';
+    stickySavePos();
   });
   document.addEventListener('pointermove',function(e){
     if(!lsDrag) return;

@@ -220,7 +220,7 @@ test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+su
   assert(sup && sup.api === 'PhyComm' && sup.source === 'phy-comm.js' && sup.style === 'phy-comm.css' && sup.kind === 'support');
   assert.strictEqual(contract.suites[sup.suite], 'scripts/check-phy-comm.cjs');
   assert(bridge.includes("'phy-comm': '无线电发射与接收'") && bridge.includes("'phy-comm': '#84cc16'") && bridge.includes('物理演示.html#comm'));
-  assert(bridge.includes("var VERSION = '1.20.0'"));
+  assert(bridge.includes("var VERSION = '1.21.0'"));
   assert.strictEqual(units.version, '1.16.0');
   assert.strictEqual(units.unitsOf('phy').length, 47);
   assert.strictEqual(units.recipesOf('phy').length, 19);

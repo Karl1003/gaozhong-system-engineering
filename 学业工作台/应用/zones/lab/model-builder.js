@@ -256,6 +256,10 @@
     refresh();
   });
   $('#buildClear').addEventListener('click',clearTray);
+  $('#buildReset').addEventListener('click',function(){
+    st.target=0; st.tokens=[]; st.counts={}; st.matched=false; st.picked=null; st.rejectMsg='';
+    refresh();
+  });
   $('#buildView3D').addEventListener('click',function(){
     var t=currentTarget();
     T.setFlow('buildFlow',-1,4);

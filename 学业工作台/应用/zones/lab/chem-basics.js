@@ -106,6 +106,7 @@
       $('#chemState').textContent=chem.idx>=chemSteps.length?'已完成':(chem.idx===0&&chem.picked[0]==null?'未开始':'进行中');
       $('#chemResult').style.display=chem.idx>=chemSteps.length?'block':'none';
       renderChemArt();
+      renderCo2Quant();
     }
     $('#chemSteps').addEventListener('click',function(e){
       var btn=e.target.closest('.choice'); if(!btn) return;
@@ -118,7 +119,10 @@
     });
     $('#chemReset').addEventListener('click',function(){
       chem={idx:0,correct:0,picked:[],wrong:null,state:'idle'};
-      renderChem();
+      co2={mass:10,conc:2,vol:100,rows:[]};
+      var ms=$('#co2Mass'), cs=$('#co2Conc'), vs=$('#co2Vol');
+      if(ms) ms.value='10'; if(cs) cs.value='2'; if(vs) vs.value='100';
+      renderChem(); renderCo2Quant();
     });
   
     
@@ -138,6 +142,32 @@
       'cacl2+na2co3':{eq:'CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl',phen:'产生白色沉淀（CaCO₃），溶液仍为无色',tag:'白色沉淀',precip:{color:'#eef4fb'},look:'白色沉淀',liquid:'#c8d9e8',ions:'Na⁺、Cl⁻（Ca²⁺ 转化为 CaCO₃ 沉淀）'}
     };
     var bench={pick:'hcl',vol:10,total:0,temp:25,look:'空',liquid:null,precip:null,gas:false,heat:false,contents:{},rows:[],phen:'从右侧试剂架选择一种试剂，设定体积后加入烧杯。',eq:'',tag:'等待加液',ions:'—'};
+    var co2={mass:10,conc:2,vol:100,rows:[]};
+    function co2Calc(){
+      var n1=co2.mass/100, n2=co2.conc*co2.vol/1000, tag, lim, v;
+      if(Math.abs(n2-2*n1)<1e-9){ tag='恰好完全反应'; lim='恰好完全反应（n(HCl)=2n(CaCO₃)）'; v=n1; }
+      else if(n2<2*n1){ tag='HCl 不足'; lim='HCl 不足（CaCO₃ 过量）'; v=n2/2; }
+      else { tag='CaCO₃ 完全反应'; lim='CaCO₃ 完全反应（HCl 过量）'; v=n1; }
+      return {n1:n1,n2:n2,tag:tag,lim:lim,vCO2:v*22.4};
+    }
+    function fmt3(x){ return (Math.round(x*1000)/1000).toFixed(3); }
+    function fmt2(x){ return (Math.round(x*100)/100).toFixed(2); }
+    function renderCo2Quant(){
+      if(!$('#co2N1')) return;
+      var r=co2Calc();
+      $('#co2N1').textContent=fmt3(r.n1)+' mol';
+      $('#co2N2').textContent=fmt3(r.n2)+' mol';
+      $('#co2Lim').textContent=r.lim;
+      $('#co2LimTag').textContent=r.tag;
+      $('#co2V').textContent=fmt2(r.vCO2)+' L';
+      $('#lblCo2Mass').textContent=co2.mass.toFixed(1)+' g';
+      $('#lblCo2Conc').textContent=co2.conc.toFixed(1)+' mol/L';
+      $('#lblCo2Vol').textContent=co2.vol+' mL';
+      $('#co2Count').textContent=co2.rows.length+' 组';
+      $('#co2Rows').innerHTML=co2.rows.length?co2.rows.map(function(x){
+        return '<tr><td>'+x.n+'</td><td>'+x.mass.toFixed(1)+'</td><td>'+x.conc.toFixed(1)+'</td><td>'+x.vol+'</td><td>'+fmt3(x.n1)+'</td><td>'+fmt3(x.n2)+'</td><td>'+x.tag+'</td><td>'+fmt2(x.vCO2)+'</td></tr>';
+      }).join(''):'<tr><td colspan="8" class="note">暂无测算记录：调好参数后点「记录一组」</td></tr>';
+    }
     function benchKey(a,b){return [a,b].sort().join('+')}
     function renderBenchReagents(){
       $('#benchReagents').innerHTML=Object.keys(benchReagents).map(function(k){
@@ -269,7 +299,8 @@
     });
     $('#benchAdd').addEventListener('click',addToBench);
     $('#benchReset').addEventListener('click',function(){
-      bench={pick:bench.pick,vol:bench.vol,total:0,temp:25,look:'空',liquid:null,precip:null,gas:false,heat:false,contents:{},rows:[],phen:'从右侧试剂架选择一种试剂，设定体积后加入烧杯。',eq:'',tag:'等待加液',ions:'—'};
+      bench={pick:'hcl',vol:10,total:0,temp:25,look:'空',liquid:null,precip:null,gas:false,heat:false,contents:{},rows:[],phen:'从右侧试剂架选择一种试剂，设定体积后加入烧杯。',eq:'',tag:'等待加液',ions:'—'};
+      var bv=$('#benchVolInput'); if(bv) bv.value='10'; var bl=$('#lblBenchVol'); if(bl) bl.textContent='10 mL';
       renderBench();
     });
     $('#benchCsv').addEventListener('click',function(){
@@ -317,8 +348,16 @@
       LabNotebook.add({lab:'化学',experiment:'溶液混合演示',summary:bench.rows.length+' 步；总体积 '+bench.total+' mL；温度 '+bench.temp.toFixed(1)+' ℃；末步 '+last.reagent+' → '+last.phen+'；'+last.eq});
     });
     if($('#co2Save')) $('#co2Save').addEventListener('click',function(){
-      LabNotebook.add({lab:'化学',experiment:'实验室制取 CO₂',summary:'步骤 '+chem.correct+' / '+chemSteps.length+'；'+(chem.idx>=chemSteps.length?'已完成并生成结论':'进行中')});
+      var r=co2Calc();
+      LabNotebook.add({lab:'化学',experiment:'实验室制取 CO₂',summary:'步骤 '+chem.correct+' / '+chemSteps.length+'；'+(chem.idx>=chemSteps.length?'已完成并生成结论':'进行中')+'；定量：m='+co2.mass.toFixed(1)+' g，c='+co2.conc.toFixed(1)+' mol/L，V='+co2.vol+' mL，'+r.tag+'，理论 V(CO₂)='+fmt2(r.vCO2)+' L'});
     });
+    (function(){
+      var map={co2Mass:'mass',co2Conc:'conc',co2Vol:'vol'};
+      Object.keys(map).forEach(function(id){ var el=$('#'+id); if(el) el.addEventListener('input',function(){ co2[map[id]]=Number(el.value); renderCo2Quant(); }); });
+      if($('#co2Rec')) $('#co2Rec').addEventListener('click',function(){ var r=co2Calc(); co2.rows.push({n:co2.rows.length+1,mass:co2.mass,conc:co2.conc,vol:co2.vol,n1:r.n1,n2:r.n2,tag:r.tag,vCO2:r.vCO2}); renderCo2Quant(); });
+      if($('#co2Csv')) $('#co2Csv').addEventListener('click',function(){ if(!co2.rows.length){ $('#co2Count').textContent='暂无记录'; return; } var lines=['序号,m(CaCO3)/g,c(HCl)/(mol/L),V(HCl)/mL,n(CaCO3)/mol,n(HCl)/mol,判断,V(CO2)/L']; co2.rows.forEach(function(x){ lines.push([x.n,x.mass.toFixed(1),x.conc.toFixed(1),x.vol,fmt3(x.n1),fmt3(x.n2),x.tag,fmt2(x.vCO2)].join(',')); }); downloadCsv('实验室制取CO2-定量测算.csv',lines); });
+    })();
+    renderCo2Quant();
     window.ChemBasics={ready:true};
   }
 })();

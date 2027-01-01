@@ -1,0 +1,546 @@
+{
+  "time": "2027-01-01T02:07:59.633Z",
+  "checks": {
+    "页面启动：65 个台面物件模型 + 39 个配方加载，焰色灯/铂丝/钴玻璃模型可用": {
+      "pass": true,
+      "detail": "{\"models\":65,\"recipes\":39,\"flame\":21,\"flameColored\":2,\"wire\":8,\"wireRaised\":true,\"wireBead\":1,\"glass\":8,\"glassView\":1}"
+    },
+    "试剂数据库：新增 6 种焰色固体试样（共 55 种化学试剂）": {
+      "pass": true,
+      "detail": "{\"count\":55,\"ids\":[\"naclSolid\",\"na2co3Solid\",\"k2co3Solid\",\"cacl2Solid\",\"srcl2Solid\",\"bacl2Solid\",\"cuso4Solid\"]}"
+    },
+    "目录唯一底账：chem-flame-test 对接到 HX-LAB-2.6 完整实现": {
+      "pass": true,
+      "detail": "{\"card\":\"HX-LAB-2.6\",\"relation\":\"exact\"}"
+    },
+    "打开焰色试验实验台（化学中央台）": {
+      "pass": true,
+      "detail": "chem-flame-test"
+    },
+    "右侧实验便签显示目录卡徽标：HX-LAB-2.6 · 完整实现": {
+      "pass": true,
+      "detail": "目录卡 HX-LAB-2.6 · 焰色试验 · 完整实现\n目录卡全部由 chem-flame-test 覆盖：点燃焰色灯；铂丝蘸稀盐酸在外焰灼烧至无色；依次用铂丝蘸取 Na₂CO₃、K₂CO₃、CaCl₂、SrCl₂、BaCl₂、CuSO₄ 六种试样灼烧，观察 Na 黄色、K 紫色（必须把蓝色钴玻璃竖立在灯前透过钴玻璃观察）、Ca 砖红色、Sr 洋红色、Ba 黄绿色、Cu 绿色火焰；每次换样前都须重新蘸稀盐酸洗净并灼烧至无色；未加蓝色钴玻璃时 K 焰按真实情况显示为钠黄光掩盖的黄色并提示；结束熄灭焰色灯、整理台面并记入记录本。"
+    },
+    "初始台面：1 盏焰色灯 + 1 片蓝色钴玻璃 + 1 支铂丝 + 1 个稀盐酸烧杯 + 6 瓶固体试样": {
+      "pass": true,
+      "detail": "[\"burner:flameLamp\",\"cglass:cobaltGlass\",\"wire:platinumWire\",\"wash:beaker\",\"b_na2co3:reagentBottle\",\"b_k2co3:reagentBottle\",\"b_cacl2:reagentBottle\",\"b_srcl2:reagentBottle\",\"b_bacl2:reagentBottle\",\"b_cuso4:reagentBottle\"]"
+    },
+    "初态：焰色灯未点燃、铂丝未蘸样、钴玻璃平放、步骤全未完成、无现象": {
+      "pass": true,
+      "detail": "{\"steps\":[false,false,false,false,false,false,false,false,false,false],\"burner\":{\"lit\":false,\"flameKey\":\"base\",\"flameColor\":[255,180,64],\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"phen\":[]}"
+    },
+    "点燃焰色灯：外焰稳定燃烧，步骤 1 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"点燃焰色灯：调节空气调节环使火焰稳定、呈淡蓝色（外焰温度最高）；铂丝应放在外焰上灼烧。\",\"burner\":{\"lit\":true,\"flameKey\":\"base\",\"flameColor\":[255,180,64],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,false,false,false,false,false,false,false,false,false]}"
+    },
+    "拦截：铂丝未蘸稀盐酸直接伸入外焰给出警告，不进入焰心": {
+      "pass": true,
+      "detail": "{\"msg\":\"铂丝还没有蘸稀盐酸洗涤：每次换样前都要先用稀盐酸洗净，再把铂丝放到外焰上灼烧至无色。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "拦截：铂丝未洗净灼烧前不能用 Na₂CO₃ 瓶蘸样": {
+      "pass": true,
+      "detail": "{\"msg\":\"铂丝尚未洗净灼烧：先把铂丝蘸取稀盐酸，再放到外焰上灼烧至无色。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "真实拖放①：把铂丝拖到稀盐酸烧杯 → 蘸取稀盐酸洗涤（wet=true），尚未灼烧": {
+      "pass": true,
+      "detail": "{\"msg\":\"用铂丝环蘸取少量稀盐酸：盐酸润湿铂丝环，可溶解并带走上次残留的试样；接着把铂丝放到外焰上灼烧至无色。\",\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":true,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,false,false,false,false,false,false,false,false,false]}"
+    },
+    "真实拖放②：把蘸酸铂丝拖到外焰上灼烧至无色（cleanedOnce，步骤 2 完成）": {
+      "pass": true,
+      "detail": "{\"msg\":\"把蘸有稀盐酸的铂丝放在外焰上灼烧：盐酸挥发、残留物灼尽，火焰由微黄变为无色，铂丝已洁净；可以蘸取试样。\",\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":true,\"liquidColor\":null},\"burner\":{\"lit\":true,\"flameKey\":\"base\",\"flameColor\":[255,180,64],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,false,false,false,false,false,false,false,false]}"
+    },
+    "真实拖放③：把洁净铂丝拖到 Na₂CO₃ 瓶 → 铂丝环蘸取白色试样（sampleColor=240,238,228）": {
+      "pass": true,
+      "detail": "{\"msg\":\"用洁净的铂丝环蘸取少量无水碳酸钠（Na₂CO₃）固体（Na⁺试样）：固体沾在铂丝环上；接下来把铂丝伸入外焰灼烧，观察焰色。\",\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":true,\"sampleColor\":[240,238,228],\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,false,false,false,false,false,false,false,false]}"
+    },
+    "真实拖放④：把蘸 Na₂CO₃ 的铂丝拖入外焰 → 火焰呈黄色（255,206,70），步骤 3 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把蘸有 Na₂CO₃ 的铂丝放在外焰上灼烧：火焰呈黄色——钠元素的焰色特征（Na⁺）。钠的黄光很强，会掩盖钾的紫光，所以观察钾焰必须透过蓝色钴玻璃。\",\"burner\":{\"lit\":true,\"flameKey\":\"na\",\"flameColor\":[255,206,70],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,true,false,false,false,false,false,false,false],\"phen\":[\"burner:钠（Na₂CO₃）：黄色火焰\"]}"
+    },
+    "拦截：钠焰后不洗涤直接拖到 K₂CO₃ 瓶 → 警告残留并归位，仍保留 Na₂CO₃ 试样": {
+      "pass": true,
+      "detail": "{\"msg\":\"铂丝上还残留Na₂CO₃试样：先蘸稀盐酸洗净，再把铂丝放在外焰上灼烧至无色，才能蘸取新试样。\",\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":true,\"sampleColor\":[240,238,228],\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"burner\":{\"lit\":true,\"flameKey\":\"base\",\"flameColor\":[255,180,64],\"flameColorFrom\":[255,206,70],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null}}"
+    },
+    "拦截：六种试样未做完时整理台面 → 提示还缺钾/钙/锶/钡/铜，不提前收台": {
+      "pass": true,
+      "detail": "{\"msg\":\"还有 钾、钙、锶、钡、铜 的焰色尚未观察；请依次完成六种金属试样的焰色，再整理台面。\",\"cls\":\"lbw-toast on tone-warn\"}"
+    },
+    "未加蓝色钴玻璃灼烧 K₂CO₃：按真实情况显示钠黄光掩盖的黄色（255,196,88）并警告，K 步骤不完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把蘸有 K₂CO₃ 的铂丝伸入外焰：未透过蓝色钴玻璃时，钾盐中微量钠的黄光掩盖了钾的紫色，火焰呈黄色；请把蓝色钴玻璃移到焰色灯前再观察。\",\"burner\":{\"lit\":true,\"flameKey\":\"kMask\",\"flameColor\":[255,196,88],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,true,false,false,false,false,false,false,false],\"phen\":[\"burner:钾焰未加蓝色钴玻璃：钠黄光掩盖紫色，火焰呈黄色 · 钠（Na₂CO₃）：黄色火焰\"]}"
+    },
+    "真实拖放⑤：把蓝色钴玻璃拖到焰色灯前 → 竖立滤光，K 焰变紫色（172,82,220），步骤 4 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"把蓝色钴玻璃竖立在焰色灯前：滤去钠的黄光后，钾的紫色火焰清晰可见。钾的焰色由钾元素本身决定，属于物理变化。\",\"burner\":{\"lit\":true,\"flameKey\":\"k\",\"flameColor\":[172,82,220],\"flameColorFrom\":[255,196,88],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"glass\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":true,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"pos\":{\"burner\":{\"x\":0.02,\"z\":-0.06},\"cglass\":{\"x\":0.02,\"z\":0.085},\"wire\":{\"x\":0.02,\"z\":-0.06},\"wash\":{\"x\":-0.55,\"z\":0.07},\"b_na2co3\":{\"x\":-0.62,\"z\":-0.29},\"b_k2co3\":{\"x\":-0.49,\"z\":-0.29},\"b_cacl2\":{\"x\":-0.36,\"z\":-0.29},\"b_srcl2\":{\"x\":-0.23,\"z\":-0.29},\"b_bacl2\":{\"x\":-0.1,\"z\":-0.29},\"b_cuso4\":{\"x\":0.03,\"z\":-0.29}},\"steps\":[true,true,true,true,false,false,false,false,false,false],\"phen\":[\"burner:钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰 · 钠（Na₂CO₃）：黄色火焰\",\"cglass:蓝色钴玻璃滤去钠黄光，钾焰显紫色\"]}"
+    },
+    "移开蓝色钴玻璃：K 焰立即恢复黄色（钠黄光掩盖），已完成的 K 观察不撤回，钴玻璃平放归位": {
+      "pass": true,
+      "detail": "{\"msg\":\"移开蓝色钴玻璃：钾盐中微量钠的黄光重新显现，紫色被掩盖而呈黄色；观察钾焰时必须透过蓝色钴玻璃。\",\"burner\":{\"lit\":true,\"flameKey\":\"kMask\",\"flameColor\":[255,196,88],\"flameColorFrom\":[172,82,220],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"glass\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"pos\":{\"burner\":{\"x\":0.02,\"z\":-0.06},\"cglass\":{\"x\":0.26,\"z\":0.17},\"wire\":{\"x\":0.02,\"z\":-0.06},\"wash\":{\"x\":-0.55,\"z\":0.07},\"b_na2co3\":{\"x\":-0.62,\"z\":-0.29},\"b_k2co3\":{\"x\":-0.49,\"z\":-0.29},\"b_cacl2\":{\"x\":-0.36,\"z\":-0.29},\"b_srcl2\":{\"x\":-0.23,\"z\":-0.29},\"b_bacl2\":{\"x\":-0.1,\"z\":-0.29},\"b_cuso4\":{\"x\":0.03,\"z\":-0.29}}}"
+    },
+    "真实拖放⑥：再次把钴玻璃拖到灯前 → K 焰恢复紫色（透过钴玻璃观察）": {
+      "pass": true,
+      "detail": "{\"msg\":\"把蓝色钴玻璃竖立在焰色灯前：滤去钠的黄光后，钾的紫色火焰清晰可见。钾的焰色由钾元素本身决定，属于物理变化。\",\"burner\":{\"lit\":true,\"flameKey\":\"k\",\"flameColor\":[172,82,220],\"flameColorFrom\":[255,196,88],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"glass\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":true,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,true,true,false,false,false,false,false,false]}"
+    },
+    "洗涤铂丝离开 K 焰：钴玻璃自动移回台面平放，火焰回到无色底焰，待下一种试样": {
+      "pass": true,
+      "detail": "{\"glass\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"pos\":{\"x\":0.26,\"z\":0.17},\"burner\":{\"lit\":true,\"flameKey\":\"base\",\"flameColor\":[255,180,64],\"flameColorFrom\":[172,82,220],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":true,\"inFlame\":false,\"liquidColor\":null}}"
+    },
+    "第 5 种试样 CaCl₂：蘸样后伸入外焰 → 砖红色火焰，步骤 5 完成": {
+      "pass": true,
+      "detail": "{\"load\":\"用洁净的铂丝环蘸取少量无水氯化钙（CaCl₂）固体（Ca²⁺试样）：固体沾在铂丝环上；接下来把铂丝伸入外焰灼烧，观察焰色。\",\"burn\":\"把蘸有 CaCl₂ 的铂丝放在外焰上灼烧：火焰呈砖红色——钙元素的焰色特征（Ca²⁺）。钙盐灼烧呈砖红色。\",\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":true,\"sampleColor\":[238,236,228],\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"burner\":{\"lit\":true,\"flameKey\":\"ca\",\"flameColor\":[228,92,64],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,true,true,true,false,false,false,false,false],\"phen\":[\"burner:钙（CaCl₂）：砖红色火焰 · 钠（Na₂CO₃）：黄色火焰 · 钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰\",\"cglass:蓝色钴玻璃滤去钠黄光，钾焰显紫色\"]}"
+    },
+    "第 6 种试样 SrCl₂：蘸样后伸入外焰 → 洋红色火焰，步骤 6 完成": {
+      "pass": true,
+      "detail": "{\"load\":\"用洁净的铂丝环蘸取少量氯化锶（SrCl₂）固体（Sr²⁺试样）：固体沾在铂丝环上；接下来把铂丝伸入外焰灼烧，观察焰色。\",\"burn\":\"把蘸有 SrCl₂ 的铂丝放在外焰上灼烧：火焰呈洋红色——锶元素的焰色特征（Sr²⁺）。锶盐灼烧呈洋红色。\",\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":true,\"sampleColor\":[242,240,236],\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"burner\":{\"lit\":true,\"flameKey\":\"sr\",\"flameColor\":[224,66,116],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,true,true,true,true,false,false,false,false],\"phen\":[\"burner:锶（SrCl₂）：洋红色火焰 · 钠（Na₂CO₃）：黄色火焰 · 钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰 · 钙（CaCl₂）：砖红色火焰\",\"cglass:蓝色钴玻璃滤去钠黄光，钾焰显紫色\"]}"
+    },
+    "第 7 种试样 BaCl₂：蘸样后伸入外焰 → 黄绿色火焰，步骤 7 完成": {
+      "pass": true,
+      "detail": "{\"load\":\"用洁净的铂丝环蘸取少量氯化钡（BaCl₂）固体（Ba²⁺试样）：固体沾在铂丝环上；接下来把铂丝伸入外焰灼烧，观察焰色。\",\"burn\":\"把蘸有 BaCl₂ 的铂丝放在外焰上灼烧：火焰呈黄绿色——钡元素的焰色特征（Ba²⁺）。钡盐灼烧呈黄绿色，注意与钠的黄色、铜的绿色区分。\",\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":true,\"sampleColor\":[238,236,230],\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"burner\":{\"lit\":true,\"flameKey\":\"ba\",\"flameColor\":[186,224,76],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,true,true,true,true,true,false,false,false],\"phen\":[\"burner:钡（BaCl₂）：黄绿色火焰 · 钠（Na₂CO₃）：黄色火焰 · 钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰 · 钙（CaCl₂）：砖红色火焰 · 锶（SrCl₂）：洋红色火焰\",\"cglass:蓝色钴玻璃滤去钠黄光，钾焰显紫色\"]}"
+    },
+    "第 8 种试样 CuSO₄：蘸样后伸入外焰 → 绿色火焰，步骤 8 完成": {
+      "pass": true,
+      "detail": "{\"load\":\"用洁净的铂丝环蘸取少量五水硫酸铜（CuSO₄·5H₂O）固体（Cu²⁺试样）：固体沾在铂丝环上；接下来把铂丝伸入外焰灼烧，观察焰色。\",\"burn\":\"把蘸有 CuSO₄ 的铂丝放在外焰上灼烧：火焰呈绿色——铜元素的焰色特征（Cu²⁺）。铜盐灼烧呈绿色，注意与钡的黄绿色区分。\",\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":true,\"sampleColor\":[86,154,220],\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"burner\":{\"lit\":true,\"flameKey\":\"cu\",\"flameColor\":[84,210,122],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"steps\":[true,true,true,true,true,true,true,true,false,false],\"phen\":[\"burner:铜（CuSO₄）：绿色火焰 · 钠（Na₂CO₃）：黄色火焰 · 钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰 · 钙（CaCl₂）：砖红色火焰 · 锶（SrCl₂）：洋红色火焰 · 钡（BaCl₂）：黄绿色火焰 · 焰色试验完成：Na 黄、K 紫、Ca 砖红、Sr 洋红、Ba 黄绿、Cu 绿\",\"cglass:蓝色钴玻璃滤去钠黄光，钾焰显紫色\"]}"
+    },
+    "六种金属焰色全部观察完成，未整理前尚未生成结论": {
+      "pass": true,
+      "detail": "{\"steps\":[true,true,true,true,true,true,true,true,false,false],\"result\":null,\"burner\":{\"lit\":true,\"flameKey\":\"base\",\"flameColor\":[255,180,64],\"flameColorFrom\":[255,180,64],\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null}}"
+    },
+    "整理台面：熄灭焰色灯，铂丝/钴玻璃/试剂全部归位，步骤 9 完成": {
+      "pass": true,
+      "detail": "{\"msg\":\"已熄灭焰色灯，把铂丝与蓝色钴玻璃放回台面，试剂瓶归位；六种金属的焰色观察完成，请核对现象并记入实验记录本。\",\"burner\":{\"lit\":false,\"flameKey\":\"base\",\"flameColor\":[255,180,64],\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"wire\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"glass\":{\"lit\":false,\"flameKey\":null,\"flameColor\":null,\"flameColorFrom\":null,\"viewing\":false,\"sample\":false,\"sampleColor\":null,\"wet\":false,\"inFlame\":false,\"liquidColor\":null},\"pos\":{\"burner\":{\"x\":0.02,\"z\":-0.06},\"cglass\":{\"x\":0.26,\"z\":0.17},\"wire\":{\"x\":-0.2,\"z\":0.2},\"wash\":{\"x\":-0.55,\"z\":0.07},\"b_na2co3\":{\"x\":-0.62,\"z\":-0.29},\"b_k2co3\":{\"x\":-0.49,\"z\":-0.29},\"b_cacl2\":{\"x\":-0.36,\"z\":-0.29},\"b_srcl2\":{\"x\":-0.23,\"z\":-0.29},\"b_bacl2\":{\"x\":-0.1,\"z\":-0.29},\"b_cuso4\":{\"x\":0.03,\"z\":-0.29}},\"steps\":[true,true,true,true,true,true,true,true,true,false],\"phen\":[\"burner:钠（Na₂CO₃）：黄色火焰 · 钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰 · 钙（CaCl₂）：砖红色火焰 · 锶（SrCl₂）：洋红色火焰 · 钡（BaCl₂）：黄绿色火焰 · 铜（CuSO₄）：绿色火焰 · 焰色试验完成：Na 黄、K 紫、Ca 砖红、Sr 洋红、Ba 黄绿、Cu 绿 · 焰色灯已熄灭，台面整理完毕\",\"cglass:蓝色钴玻璃滤去钠黄光，钾焰显紫色\"]}"
+    },
+    "终态结论：Na 黄、K 紫（蓝色钴玻璃）、Ca 砖红、Sr 洋红、Ba 黄绿、Cu 绿，焰色是元素本身性质、属物理变化": {
+      "pass": true,
+      "detail": "{\"lines\":6,\"sum\":\"焰色试验：用铂丝蘸取试样在外焰上灼烧，焰色是元素本身的性质，属于物理变化。Na₂CO₃ 火焰呈黄色；K₂CO₃ 火焰呈紫色（须透过蓝色钴玻璃滤去钠黄光）；CaCl₂ 火焰呈砖红色；SrCl₂ 火焰呈洋红色；BaCl₂ 火焰呈黄绿色；CuSO₄ 火焰呈绿色。每次换样前必须用稀盐酸洗净铂丝并灼烧至无色，不能用玻璃棒代替铂丝。\"}"
+    },
+    "记入实验记录本：目录卡 HX-LAB-2.6、10 步全完成、结论含六种焰色与物理变化、现象与操作记录完整": {
+      "pass": true,
+      "detail": "{\"count\":1,\"title\":\"焰色试验（钠·钾·钙·锶·钡·铜）\",\"catalog\":{\"id\":\"HX-LAB-2.6\",\"title\":\"焰色试验\",\"relation\":\"exact\",\"relationLabel\":\"完整实现\"},\"ops\":35,\"conclusionTitle\":\"焰色试验 · 钠、钾、钙、锶、钡、铜的焰色\",\"conclusionLines\":\"① 操作规范：每次换样前，把铂丝蘸取稀盐酸，放在外焰上灼烧至无色；再用铂丝蘸取试样，在外焰上灼烧观察火焰颜色。不能用玻璃棒代替铂丝（玻璃含钠，灼烧呈黄色干扰）。 ② 钠（Na₂CO₃）：灼烧时火焰呈明亮黄色；钠黄光很强，会掩盖钾的紫色，所以观察钾焰时必须滤去黄光。 ③ 钾（K₂CO₃）：把蓝色钴玻璃竖立在焰色灯前，透过钴玻璃观察，火焰呈紫色；未加钴玻璃时由于微量钠的黄光掩盖，火焰呈黄色。 ④ 钙（CaCl₂）：火焰呈砖红色；⑤ 锶（SrCl₂）：火焰呈洋红色；⑥ 钡（BaCl₂）：火焰呈黄绿色；⑦ 铜（CuSO₄·5H₂O）：火焰呈绿色。 ⑧ 结论与原理：焰色试验是元素本身的性质（与金属元素有关，与化合物种类无关），属于物理变化；观察结束后熄灭焰色灯、整理台面并记录现象。 ⑨ 易错点：换样前未用稀盐酸洗净灼烧至无色会造成试样污染；观察钾焰必须透过蓝色钴玻璃；钡盐有毒，含钡、含铜废液分别倒入相应废液桶。\",\"phen\":[\"钠（Na₂CO₃）：黄色火焰 · 钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰 · 钙（CaCl₂）：砖红色火焰 · 锶（SrCl₂）：洋红色火焰 · 钡（BaCl₂）：黄绿色火焰 · 铜（CuSO₄）：绿色火焰 · 焰色试验完成：Na 黄、K 紫、Ca 砖红、Sr 洋红、Ba 黄绿、Cu 绿 · 焰色灯已熄灭，台面整理完毕\",\"蓝色钴玻璃滤去钠黄光，钾焰显紫色\"],\"steps\":[true,true,true,true,true,true,true,true,true,true]}"
+    }
+  },
+  "states": {
+    "boot": {
+      "ready": true,
+      "models": 65,
+      "recipes": 39,
+      "info": {
+        "mapped": true,
+        "card": {
+          "id": "HX-LAB-2.6",
+          "subject": "HX",
+          "book": "必修第一册",
+          "ch": "第二章 海水中的重要元素——钠和氯 · 第一节 钠及其化合物 · 实验2-6",
+          "title": "焰色试验",
+          "type": "必做",
+          "relation": "exact",
+          "note": "目录卡全部由 chem-flame-test 覆盖：点燃焰色灯；铂丝蘸稀盐酸在外焰灼烧至无色；依次用铂丝蘸取 Na₂CO₃、K₂CO₃、CaCl₂、SrCl₂、BaCl₂、CuSO₄ 六种试样灼烧，观察 Na 黄色、K 紫色（必须把蓝色钴玻璃竖立在灯前透过钴玻璃观察）、Ca 砖红色、Sr 洋红色、Ba 黄绿色、Cu 绿色火焰；每次换样前都须重新蘸稀盐酸洗净并灼烧至无色；未加蓝色钴玻璃时 K 焰按真实情况显示为钠黄光掩盖的黄色并提示；结束熄灭焰色灯、整理台面并记入记录本。"
+        },
+        "cards": [
+          {
+            "id": "HX-LAB-2.6",
+            "subject": "HX",
+            "book": "必修第一册",
+            "ch": "第二章 海水中的重要元素——钠和氯 · 第一节 钠及其化合物 · 实验2-6",
+            "title": "焰色试验",
+            "type": "必做",
+            "relation": "exact",
+            "note": "目录卡全部由 chem-flame-test 覆盖：点燃焰色灯；铂丝蘸稀盐酸在外焰灼烧至无色；依次用铂丝蘸取 Na₂CO₃、K₂CO₃、CaCl₂、SrCl₂、BaCl₂、CuSO₄ 六种试样灼烧，观察 Na 黄色、K 紫色（必须把蓝色钴玻璃竖立在灯前透过钴玻璃观察）、Ca 砖红色、Sr 洋红色、Ba 黄绿色、Cu 绿色火焰；每次换样前都须重新蘸稀盐酸洗净并灼烧至无色；未加蓝色钴玻璃时 K 焰按真实情况显示为钠黄光掩盖的黄色并提示；结束熄灭焰色灯、整理台面并记入记录本。"
+          }
+        ],
+        "relation": "exact",
+        "note": "目录卡全部由 chem-flame-test 覆盖：点燃焰色灯；铂丝蘸稀盐酸在外焰灼烧至无色；依次用铂丝蘸取 Na₂CO₃、K₂CO₃、CaCl₂、SrCl₂、BaCl₂、CuSO₄ 六种试样灼烧，观察 Na 黄色、K 紫色（必须把蓝色钴玻璃竖立在灯前透过钴玻璃观察）、Ca 砖红色、Sr 洋红色、Ba 黄绿色、Cu 绿色火焰；每次换样前都须重新蘸稀盐酸洗净并灼烧至无色；未加蓝色钴玻璃时 K 焰按真实情况显示为钠黄光掩盖的黄色并提示；结束熄灭焰色灯、整理台面并记入记录本。",
+        "extension": null
+      },
+      "reagents": 55,
+      "reagentIds": [
+        "hcl",
+        "naoh",
+        "cuso4",
+        "cucl2",
+        "na2co3",
+        "nahco3",
+        "bacl2",
+        "agno3",
+        "nacl",
+        "naclSolid",
+        "na2so4",
+        "h2o2",
+        "h2o2_10",
+        "mno2",
+        "fecl3",
+        "fecl3_1m",
+        "fecl3sat",
+        "fe2so43",
+        "h2so4c",
+        "na2co3sat",
+        "phenol",
+        "h2o",
+        "h2so4",
+        "ch3cooh",
+        "caoh2",
+        "caco3",
+        "kscn",
+        "nh3h2o",
+        "feso4",
+        "fecl2",
+        "ki",
+        "kmno4",
+        "naclo",
+        "cuo",
+        "starch",
+        "glucose",
+        "sucrose",
+        "silverAmmonia",
+        "cuoh2Fresh",
+        "h2so4Hydro",
+        "naoh1m",
+        "methylOrange",
+        "ethanol",
+        "iodine",
+        "na",
+        "phenolAq",
+        "acetaldehyde",
+        "bromineWater",
+        "litmus",
+        "na2co3Solid",
+        "k2co3Solid",
+        "cacl2Solid",
+        "srcl2Solid",
+        "bacl2Solid",
+        "cuso4Solid"
+      ],
+      "flame": 21,
+      "flameColored": 2,
+      "wire": 8,
+      "wireRaised": true,
+      "wireBead": 1,
+      "glass": 8,
+      "glassView": 1
+    },
+    "badge": "目录卡 HX-LAB-2.6 · 焰色试验 · 完整实现\n目录卡全部由 chem-flame-test 覆盖：点燃焰色灯；铂丝蘸稀盐酸在外焰灼烧至无色；依次用铂丝蘸取 Na₂CO₃、K₂CO₃、CaCl₂、SrCl₂、BaCl₂、CuSO₄ 六种试样灼烧，观察 Na 黄色、K 紫色（必须把蓝色钴玻璃竖立在灯前透过钴玻璃观察）、Ca 砖红色、Sr 洋红色、Ba 黄绿色、Cu 绿色火焰；每次换样前都须重新蘸稀盐酸洗净并灼烧至无色；未加蓝色钴玻璃时 K 焰按真实情况显示为钠黄光掩盖的黄色并提示；结束熄灭焰色灯、整理台面并记入记录本。",
+    "layout": [
+      {
+        "uid": "burner",
+        "model": "flameLamp",
+        "x": 0.02,
+        "z": -0.06
+      },
+      {
+        "uid": "cglass",
+        "model": "cobaltGlass",
+        "x": 0.26,
+        "z": 0.17
+      },
+      {
+        "uid": "wire",
+        "model": "platinumWire",
+        "x": -0.2,
+        "z": 0.2
+      },
+      {
+        "uid": "wash",
+        "model": "beaker",
+        "x": -0.55,
+        "z": 0.07
+      },
+      {
+        "uid": "b_na2co3",
+        "model": "reagentBottle",
+        "x": -0.62,
+        "z": -0.29
+      },
+      {
+        "uid": "b_k2co3",
+        "model": "reagentBottle",
+        "x": -0.49,
+        "z": -0.29
+      },
+      {
+        "uid": "b_cacl2",
+        "model": "reagentBottle",
+        "x": -0.36,
+        "z": -0.29
+      },
+      {
+        "uid": "b_srcl2",
+        "model": "reagentBottle",
+        "x": -0.23,
+        "z": -0.29
+      },
+      {
+        "uid": "b_bacl2",
+        "model": "reagentBottle",
+        "x": -0.1,
+        "z": -0.29
+      },
+      {
+        "uid": "b_cuso4",
+        "model": "reagentBottle",
+        "x": 0.03,
+        "z": -0.29
+      }
+    ],
+    "final": {
+      "task": "chem-flame-test",
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "recorded": false,
+      "result": {
+        "ok": true,
+        "title": "焰色试验 · 钠、钾、钙、锶、钡、铜的焰色",
+        "sum": "焰色试验：用铂丝蘸取试样在外焰上灼烧，焰色是元素本身的性质，属于物理变化。Na₂CO₃ 火焰呈黄色；K₂CO₃ 火焰呈紫色（须透过蓝色钴玻璃滤去钠黄光）；CaCl₂ 火焰呈砖红色；SrCl₂ 火焰呈洋红色；BaCl₂ 火焰呈黄绿色；CuSO₄ 火焰呈绿色。每次换样前必须用稀盐酸洗净铂丝并灼烧至无色，不能用玻璃棒代替铂丝。",
+        "lines": [
+          "① 操作规范：每次换样前，把铂丝蘸取稀盐酸，放在外焰上灼烧至无色；再用铂丝蘸取试样，在外焰上灼烧观察火焰颜色。不能用玻璃棒代替铂丝（玻璃含钠，灼烧呈黄色干扰）。",
+          "② 钠（Na₂CO₃）：灼烧时火焰呈明亮黄色；钠黄光很强，会掩盖钾的紫色，所以观察钾焰时必须滤去黄光。",
+          "③ 钾（K₂CO₃）：把蓝色钴玻璃竖立在焰色灯前，透过钴玻璃观察，火焰呈紫色；未加钴玻璃时由于微量钠的黄光掩盖，火焰呈黄色。",
+          "④ 钙（CaCl₂）：火焰呈砖红色；⑤ 锶（SrCl₂）：火焰呈洋红色；⑥ 钡（BaCl₂）：火焰呈黄绿色；⑦ 铜（CuSO₄·5H₂O）：火焰呈绿色。",
+          "⑧ 结论与原理：焰色试验是元素本身的性质（与金属元素有关，与化合物种类无关），属于物理变化；观察结束后熄灭焰色灯、整理台面并记录现象。",
+          "⑨ 易错点：换样前未用稀盐酸洗净灼烧至无色会造成试样污染；观察钾焰必须透过蓝色钴玻璃；钡盐有毒，含钡、含铜废液分别倒入相应废液桶。"
+        ]
+      },
+      "phen": [
+        "burner:钠（Na₂CO₃）：黄色火焰 · 钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰 · 钙（CaCl₂）：砖红色火焰 · 锶（SrCl₂）：洋红色火焰 · 钡（BaCl₂）：黄绿色火焰 · 铜（CuSO₄）：绿色火焰 · 焰色试验完成：Na 黄、K 紫、Ca 砖红、Sr 洋红、Ba 黄绿、Cu 绿 · 焰色灯已熄灭，台面整理完毕",
+        "cglass:蓝色钴玻璃滤去钠黄光，钾焰显紫色"
+      ],
+      "objs": {
+        "burner": {
+          "lit": false,
+          "flameKey": "base",
+          "flameColor": [
+            255,
+            180,
+            64
+          ],
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "liquidColor": null
+        },
+        "cglass": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "liquidColor": null
+        },
+        "wire": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "liquidColor": null
+        },
+        "wash": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "level": 0.36,
+          "liquidColor": [
+            212,
+            234,
+            240
+          ]
+        },
+        "b_na2co3": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "level": 0.6,
+          "liquidColor": null
+        },
+        "b_k2co3": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "level": 0.58,
+          "liquidColor": null
+        },
+        "b_cacl2": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "level": 0.56,
+          "liquidColor": null
+        },
+        "b_srcl2": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "level": 0.56,
+          "liquidColor": null
+        },
+        "b_bacl2": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "level": 0.54,
+          "liquidColor": null
+        },
+        "b_cuso4": {
+          "lit": false,
+          "flameKey": null,
+          "flameColor": null,
+          "flameColorFrom": null,
+          "viewing": false,
+          "sample": false,
+          "sampleColor": null,
+          "wet": false,
+          "inFlame": false,
+          "level": 0.6,
+          "liquidColor": null
+        }
+      },
+      "pos": {
+        "burner": {
+          "x": 0.02,
+          "z": -0.06
+        },
+        "cglass": {
+          "x": 0.26,
+          "z": 0.17
+        },
+        "wire": {
+          "x": -0.2,
+          "z": 0.2
+        },
+        "wash": {
+          "x": -0.55,
+          "z": 0.07
+        },
+        "b_na2co3": {
+          "x": -0.62,
+          "z": -0.29
+        },
+        "b_k2co3": {
+          "x": -0.49,
+          "z": -0.29
+        },
+        "b_cacl2": {
+          "x": -0.36,
+          "z": -0.29
+        },
+        "b_srcl2": {
+          "x": -0.23,
+          "z": -0.29
+        },
+        "b_bacl2": {
+          "x": -0.1,
+          "z": -0.29
+        },
+        "b_cuso4": {
+          "x": 0.03,
+          "z": -0.29
+        }
+      }
+    },
+    "result": {
+      "ok": true,
+      "title": "焰色试验 · 钠、钾、钙、锶、钡、铜的焰色",
+      "sum": "焰色试验：用铂丝蘸取试样在外焰上灼烧，焰色是元素本身的性质，属于物理变化。Na₂CO₃ 火焰呈黄色；K₂CO₃ 火焰呈紫色（须透过蓝色钴玻璃滤去钠黄光）；CaCl₂ 火焰呈砖红色；SrCl₂ 火焰呈洋红色；BaCl₂ 火焰呈黄绿色；CuSO₄ 火焰呈绿色。每次换样前必须用稀盐酸洗净铂丝并灼烧至无色，不能用玻璃棒代替铂丝。",
+      "lines": [
+        "① 操作规范：每次换样前，把铂丝蘸取稀盐酸，放在外焰上灼烧至无色；再用铂丝蘸取试样，在外焰上灼烧观察火焰颜色。不能用玻璃棒代替铂丝（玻璃含钠，灼烧呈黄色干扰）。",
+        "② 钠（Na₂CO₃）：灼烧时火焰呈明亮黄色；钠黄光很强，会掩盖钾的紫色，所以观察钾焰时必须滤去黄光。",
+        "③ 钾（K₂CO₃）：把蓝色钴玻璃竖立在焰色灯前，透过钴玻璃观察，火焰呈紫色；未加钴玻璃时由于微量钠的黄光掩盖，火焰呈黄色。",
+        "④ 钙（CaCl₂）：火焰呈砖红色；⑤ 锶（SrCl₂）：火焰呈洋红色；⑥ 钡（BaCl₂）：火焰呈黄绿色；⑦ 铜（CuSO₄·5H₂O）：火焰呈绿色。",
+        "⑧ 结论与原理：焰色试验是元素本身的性质（与金属元素有关，与化合物种类无关），属于物理变化；观察结束后熄灭焰色灯、整理台面并记录现象。",
+        "⑨ 易错点：换样前未用稀盐酸洗净灼烧至无色会造成试样污染；观察钾焰必须透过蓝色钴玻璃；钡盐有毒，含钡、含铜废液分别倒入相应废液桶。"
+      ]
+    },
+    "nb": {
+      "count": 1,
+      "title": "焰色试验（钠·钾·钙·锶·钡·铜）",
+      "catalog": {
+        "id": "HX-LAB-2.6",
+        "title": "焰色试验",
+        "relation": "exact",
+        "relationLabel": "完整实现"
+      },
+      "ops": 35,
+      "conclusionTitle": "焰色试验 · 钠、钾、钙、锶、钡、铜的焰色",
+      "conclusionLines": "① 操作规范：每次换样前，把铂丝蘸取稀盐酸，放在外焰上灼烧至无色；再用铂丝蘸取试样，在外焰上灼烧观察火焰颜色。不能用玻璃棒代替铂丝（玻璃含钠，灼烧呈黄色干扰）。 ② 钠（Na₂CO₃）：灼烧时火焰呈明亮黄色；钠黄光很强，会掩盖钾的紫色，所以观察钾焰时必须滤去黄光。 ③ 钾（K₂CO₃）：把蓝色钴玻璃竖立在焰色灯前，透过钴玻璃观察，火焰呈紫色；未加钴玻璃时由于微量钠的黄光掩盖，火焰呈黄色。 ④ 钙（CaCl₂）：火焰呈砖红色；⑤ 锶（SrCl₂）：火焰呈洋红色；⑥ 钡（BaCl₂）：火焰呈黄绿色；⑦ 铜（CuSO₄·5H₂O）：火焰呈绿色。 ⑧ 结论与原理：焰色试验是元素本身的性质（与金属元素有关，与化合物种类无关），属于物理变化；观察结束后熄灭焰色灯、整理台面并记录现象。 ⑨ 易错点：换样前未用稀盐酸洗净灼烧至无色会造成试样污染；观察钾焰必须透过蓝色钴玻璃；钡盐有毒，含钡、含铜废液分别倒入相应废液桶。",
+      "phen": [
+        "钠（Na₂CO₃）：黄色火焰 · 钾（K₂CO₃）透过蓝色钴玻璃：紫色火焰 · 钙（CaCl₂）：砖红色火焰 · 锶（SrCl₂）：洋红色火焰 · 钡（BaCl₂）：黄绿色火焰 · 铜（CuSO₄）：绿色火焰 · 焰色试验完成：Na 黄、K 紫、Ca 砖红、Sr 洋红、Ba 黄绿、Cu 绿 · 焰色灯已熄灭，台面整理完毕",
+        "蓝色钴玻璃滤去钠黄光，钾焰显紫色"
+      ],
+      "steps": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "pass": true,
+  "summary": {
+    "checks": 29,
+    "total": 29,
+    "jsErrors": 0
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "program": "P209_QUESTION_SCHEMA_REVIEW_SELFTEST",
+  "baseDate": "2027-01-01",
+  "schemaPath": "schema/question-sample-v2.schema.json",
+  "pins": {
+    "schema": {
+      "path": "schema/question-sample-v2.schema.json",
+      "bytes": 21751,
+      "sha256": "248286e27200f5a9c79f6e79350dd64becbfc620b7fb3ba065e32dc3da9da6e6"
+    },
+    "v37Data": {
+      "path": "../v37-化学2024整卷schema统一/data/question-sample-v2.json",
+      "bytes": 421958,
+      "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d",
+      "expected": {
+        "path": "../v37-化学2024整卷schema统一/data/question-sample-v2.json",
+        "bytes": 421958,
+        "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+      }
+    },
+    "v37Index": {
+      "path": "../v37-化学2024整卷schema统一/index.html",
+      "bytes": 183116,
+      "sha256": "581ff99f693392f4c913ca0597f802c004d4423240969087ca7d5e694c30091f",
+      "expected": {
+        "path": "../v37-化学2024整卷schema统一/index.html",
+        "bytes": 183116,
+        "sha256": "581ff99f693392f4c913ca0597f802c004d4423240969087ca7d5e694c30091f"
+      }
+    },
+    "v36Data": {
+      "path": "../v36-化学2024整卷合并/data/question-sample-v1.json",
+      "bytes": 401532,
+      "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b",
+      "expected": {
+        "path": "../v36-化学2024整卷合并/data/question-sample-v1.json",
+        "bytes": 401532,
+        "sha256": "97d5d2b9f6b01efdc48ebb8cbb794909c8ebea8fc5006ebe29bfbc422c75187b"
+      }
+    },
+    "assets": {
+      "files": 325,
+      "bytes": 706475,
+      "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0",
+      "expected": {
+        "files": 325,
+        "bytes": 706475
+      }
+    }
+  },
+  "baseline": {
+    "ok": true,
+    "structuralErrorCount": 0,
+    "semanticErrorCount": 0,
+    "errorCount": 0,
+    "semanticRan": true,
+    "summary": {
+      "questions": 19,
+      "singleChoice": 15,
+      "freeResponse": 4,
+      "subQuestions": 19,
+      "images": 325,
+      "totalScore": 100,
+      "countsTotal": 325,
+      "defects": 93,
+      "reviewEntries": 47,
+      "reviewCoveredImages": 317,
+      "uncoveredImages": 8
+    },
+    "ruleCount": 48,
+    "rulesApplied": [
+      "SEM_ASSET_BYTES",
+      "SEM_ASSET_SET",
+      "SEM_ASSET_SHA256",
+      "SEM_CHOICE_ANALYSIS",
+      "SEM_CHOICE_ANSWER",
+      "SEM_CHOICE_ANSWER_BLOCK",
+      "SEM_CHOICE_ANSWER_KIND",
+      "SEM_CHOICE_GAP_NOTE",
+      "SEM_CHOICE_INLINE_BLOCKS",
+      "SEM_CHOICE_INLINE_LABELS",
+      "SEM_CHOICE_ITEM_LISTS",
+      "SEM_CHOICE_OPTIONS",
+      "SEM_CHOICE_SELECTED",
+      "SEM_CHOICE_SUBQ_EMPTY",
+      "SEM_COUNTS_MISMATCH",
+      "SEM_DEFECT_ID_DUPLICATE",
+      "SEM_FREE_ANSWER_KIND",
+      "SEM_FREE_ANSWER_NULL",
+      "SEM_FREE_ITEM_LISTS",
+      "SEM_FREE_OPTIONS_NULL",
+      "SEM_FREE_SUBQ",
+      "SEM_FREE_TOP_BLOCKS",
+      "SEM_IMAGE_INVENTORY_DUPLICATE",
+      "SEM_IMAGE_INVENTORY_ORDER",
+      "SEM_IMAGE_INVENTORY_REF",
+      "SEM_MERGE_SOURCES",
+      "SEM_MISSING_ANALYSIS_ITEMS",
+      "SEM_PAPER_COUNTS",
+      "SEM_PAPER_SCORE",
+      "SEM_PAPER_SECTIONS",
+      "SEM_QUESTION_KEYS",
+      "SEM_QUESTION_SCORE",
+      "SEM_QUESTION_SEQUENCE",
+      "SEM_QUESTION_TYPE",
+      "SEM_REVIEW_COUNT",
+      "SEM_REVIEW_DUPLICATE",
+      "SEM_REVIEW_FILE",
+      "SEM_SCHEMA_SPEC",
+      "SEM_SOURCE_QUESTIONS",
+      "SEM_SOURCE_REFS_IMAGES",
+      "SEM_STATS_MISMATCH",
+      "SEM_SUBQ_ANALYSIS_FLAG",
+      "SEM_SUBQ_ANSWER_FLAG",
+      "SEM_SUBQ_COUNTS",
+      "SEM_SUBQ_KEYS",
+      "SEM_SUBQ_LABEL",
+      "SEM_SUBQ_NO_SEQUENCE",
+      "SEM_SUBQ_STEM"
+    ],
+    "sampleErrors": []
+  },
+  "extraInvariants": [
+    {
+      "id": "questions-19",
+      "pass": true,
+      "detail": "len=19"
+    },
+    {
+      "id": "subQuestions-19",
+      "pass": true,
+      "detail": "sum=19"
+    },
+    {
+      "id": "subQuestions-6-3-4-6",
+      "pass": true,
+      "detail": "{\"Q16\":6,\"Q17\":3,\"Q18\":4,\"Q19\":6}"
+    },
+    {
+      "id": "missing-analysis-18-3-19-1-4",
+      "pass": true,
+      "detail": "missingAnalysisItems map differs"
+    },
+    {
+      "id": "counts-sum-325",
+      "pass": true,
+      "detail": "counts sum differs"
+    },
+    {
+      "id": "uncovered-8",
+      "pass": true,
+      "detail": "[\"001.jpg\",\"318.jpg\",\"319.jpg\",\"320.jpg\",\"321.gif\",\"322.jpg\",\"323.jpg\",\"325.jpg\"]"
+    },
+    {
+      "id": "defects-ids-unique",
+      "pass": true,
+      "detail": "defect id uniqueness"
+    },
+    {
+      "id": "status-candidate",
+      "pass": true,
+      "detail": "p209/question-sample/v2-candidate/v2-candidate-1/candidate-not-formal"
+    }
+  ],
+  "negativeSummary": {
+    "total": 30,
+    "passed": 30
+  },
+  "negativeCases": [
+    {
+      "id": "top_missing_basedOn",
+      "description": "删除顶层 basedOn 字段",
+      "expectedCodes": [
+        "SCHEMA_REQUIRED"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_REQUIRED"
+      ]
+    },
+    {
+      "id": "top_extra_key",
+      "description": "新增未知顶层字段",
+      "expectedCodes": [
+        "SCHEMA_ADDITIONAL_PROPERTIES"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_ADDITIONAL_PROPERTIES"
+      ]
+    },
+    {
+      "id": "top_schema_id_changed",
+      "description": "把候选 schema id 改为其他值",
+      "expectedCodes": [
+        "SCHEMA_CONST"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_CONST"
+      ]
+    },
+    {
+      "id": "top_status_marked_formal",
+      "description": "把候选状态改为 formal",
+      "expectedCodes": [
+        "SCHEMA_CONST"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_CONST"
+      ]
+    },
+    {
+      "id": "schema_rules_empty",
+      "description": "清空 schemaSpec.rules",
+      "expectedCodes": [
+        "SCHEMA_MIN_ITEMS"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_MIN_ITEMS"
+      ]
+    },
+    {
+      "id": "question_missing_answerKind",
+      "description": "Q1 删除 answerKind 字段",
+      "expectedCodes": [
+        "SCHEMA_REQUIRED"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_REQUIRED"
+      ]
+    },
+    {
+      "id": "question_extra_key",
+      "description": "Q1 增加未知字段",
+      "expectedCodes": [
+        "SCHEMA_ADDITIONAL_PROPERTIES"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_ADDITIONAL_PROPERTIES"
+      ]
+    },
+    {
+      "id": "question_type_unknown",
+      "description": "Q1 题型改为不在枚举内的多选题",
+      "expectedCodes": [
+        "SCHEMA_ENUM"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_ENUM"
+      ]
+    },
+    {
+      "id": "subq_wrong_type",
+      "description": "Q1 subQuestions 改为字符串数组",
+      "expectedCodes": [
+        "SCHEMA_TYPE"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_TYPE"
+      ]
+    },
+    {
+      "id": "subq_missing_key",
+      "description": "Q16 第 1 小问删除 analysisMissing 字段",
+      "expectedCodes": [
+        "SCHEMA_REQUIRED"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_REQUIRED"
+      ]
+    },
+    {
+      "id": "subq_label_bad",
+      "description": "Q16 第 1 小问 label 去掉中文括号",
+      "expectedCodes": [
+        "SCHEMA_PATTERN"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_PATTERN"
+      ]
+    },
+    {
+      "id": "subq_extra_key",
+      "description": "Q16 第 1 小问增加未知字段",
+      "expectedCodes": [
+        "SCHEMA_ADDITIONAL_PROPERTIES"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_ADDITIONAL_PROPERTIES"
+      ]
+    },
+    {
+      "id": "block_bad_shape",
+      "description": "Q1 解析图块 alt 置空（oneOf 两分支均失败）",
+      "expectedCodes": [
+        "SCHEMA_ONE_OF"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SCHEMA_ONE_OF"
+      ]
+    },
+    {
+      "id": "block_unknown_image",
+      "description": "Q1 解析图块引用不存在于 imageInventory 的 999.jpg",
+      "expectedCodes": [
+        "SEM_IMAGE_INVENTORY_REF"
+      ],
+      "pass": true,
+      "errorCount": 2,
+      "gotCodes": [
+        "SEM_IMAGE_INVENTORY_REF",
+        "SEM_SOURCE_REFS_IMAGES"
+      ]
+    },
+    {
+      "id": "subq_no_gap",
+      "description": "Q16 第 2 小问 no 改为 3（序号断档）",
+      "expectedCodes": [
+        "SEM_SUBQ_NO_SEQUENCE"
+      ],
+      "pass": true,
+      "errorCount": 4,
+      "gotCodes": [
+        "SEM_FREE_ITEM_LISTS",
+        "SEM_SUBQ_LABEL",
+        "SEM_SUBQ_NO_SEQUENCE"
+      ]
+    },
+    {
+      "id": "single_subq_nonempty",
+      "description": "Q1 单选题塞入 Q16 第 1 小问对象",
+      "expectedCodes": [
+        "SEM_CHOICE_SUBQ_EMPTY"
+      ],
+      "pass": true,
+      "errorCount": 18,
+      "gotCodes": [
+        "SEM_CHOICE_SUBQ_EMPTY",
+        "SEM_COUNTS_MISMATCH",
+        "SEM_IMAGE_INVENTORY_REF",
+        "SEM_SOURCE_REFS_IMAGES",
+        "SEM_STATS_MISMATCH"
+      ]
+    },
+    {
+      "id": "free_options_not_null",
+      "description": "Q16 简答题 options 改为 Q1 的选项对象",
+      "expectedCodes": [
+        "SEM_FREE_OPTIONS_NULL"
+      ],
+      "pass": true,
+      "errorCount": 6,
+      "gotCodes": [
+        "SEM_COUNTS_MISMATCH",
+        "SEM_FREE_OPTIONS_NULL",
+        "SEM_IMAGE_INVENTORY_REF",
+        "SEM_SOURCE_REFS_IMAGES"
+      ]
+    },
+    {
+      "id": "choice_answer_invalid",
+      "description": "Q1 answer 改为 E（超出 A-D）",
+      "expectedCodes": [
+        "SEM_CHOICE_ANSWER"
+      ],
+      "pass": true,
+      "errorCount": 3,
+      "gotCodes": [
+        "SEM_CHOICE_ANSWER",
+        "SEM_CHOICE_ANSWER_BLOCK",
+        "SEM_CHOICE_SELECTED"
+      ]
+    },
+    {
+      "id": "choice_selected_mismatch",
+      "description": "Q1 selectedChoice 改为 D（与 answer C 不一致）",
+      "expectedCodes": [
+        "SEM_CHOICE_SELECTED"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_CHOICE_SELECTED"
+      ]
+    },
+    {
+      "id": "free_missing_items_tamper",
+      "description": "Q18 missingAnalysisItems 清空",
+      "expectedCodes": [
+        "SEM_MISSING_ANALYSIS_ITEMS"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_MISSING_ANALYSIS_ITEMS"
+      ]
+    },
+    {
+      "id": "subq_analysis_flag_tamper",
+      "description": "Q18 第 3 小问解析为空却把 analysisMissing 改为 false",
+      "expectedCodes": [
+        "SEM_SUBQ_ANALYSIS_FLAG"
+      ],
+      "pass": true,
+      "errorCount": 3,
+      "gotCodes": [
+        "SEM_FREE_ITEM_LISTS",
+        "SEM_MISSING_ANALYSIS_ITEMS",
+        "SEM_SUBQ_ANALYSIS_FLAG"
+      ]
+    },
+    {
+      "id": "top_counts_tamper",
+      "description": "Q16 counts.stem 加 1",
+      "expectedCodes": [
+        "SEM_COUNTS_MISMATCH"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_COUNTS_MISMATCH"
+      ]
+    },
+    {
+      "id": "subq_counts_tamper",
+      "description": "Q16 第 1 小问 counts.stem 加 1",
+      "expectedCodes": [
+        "SEM_SUBQ_COUNTS"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_SUBQ_COUNTS"
+      ]
+    },
+    {
+      "id": "question_sequence_dup",
+      "description": "Q2 题号改为 1（重复题号）",
+      "expectedCodes": [
+        "SEM_QUESTION_SEQUENCE"
+      ],
+      "pass": true,
+      "errorCount": 10,
+      "gotCodes": [
+        "SEM_IMAGE_INVENTORY_REF",
+        "SEM_MERGE_SOURCES",
+        "SEM_PAPER_SCORE",
+        "SEM_QUESTION_SEQUENCE",
+        "SEM_REVIEW_FILE",
+        "SEM_SOURCE_QUESTIONS",
+        "SEM_SOURCE_REFS_IMAGES"
+      ]
+    },
+    {
+      "id": "paper_score_tamper",
+      "description": "paper.totalScore 改为 99",
+      "expectedCodes": [
+        "SEM_PAPER_SCORE"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_PAPER_SCORE"
+      ]
+    },
+    {
+      "id": "stats_images_tamper",
+      "description": "stats.images 改为 324",
+      "expectedCodes": [
+        "SEM_STATS_MISMATCH"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_STATS_MISMATCH"
+      ]
+    },
+    {
+      "id": "defect_duplicate_id",
+      "description": "Q2 首条缺陷 id 改为 Q1-D1（与 Q1 重复）",
+      "expectedCodes": [
+        "SEM_DEFECT_ID_DUPLICATE"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_DEFECT_ID_DUPLICATE"
+      ]
+    },
+    {
+      "id": "inventory_duplicate_push",
+      "description": "imageInventory 末尾追加一条 001.jpg 副本",
+      "expectedCodes": [
+        "SEM_IMAGE_INVENTORY_DUPLICATE"
+      ],
+      "pass": true,
+      "errorCount": 10,
+      "gotCodes": [
+        "SEM_IMAGE_INVENTORY_DUPLICATE",
+        "SEM_IMAGE_INVENTORY_ORDER",
+        "SEM_IMAGE_INVENTORY_REF",
+        "SEM_MERGE_SOURCES",
+        "SEM_STATS_MISMATCH"
+      ]
+    },
+    {
+      "id": "review_group_count_tamper",
+      "description": "首个复核分组的 count 加 1",
+      "expectedCodes": [
+        "SEM_REVIEW_COUNT"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_REVIEW_COUNT"
+      ]
+    },
+    {
+      "id": "merge_questions_overlap",
+      "description": "第二项 mergeSources.questions 首项改为 1（与前项重叠）",
+      "expectedCodes": [
+        "SEM_MERGE_SOURCES"
+      ],
+      "pass": true,
+      "errorCount": 1,
+      "gotCodes": [
+        "SEM_MERGE_SOURCES"
+      ]
+    }
+  ],
+  "result": "PASS",
+  "failures": []
+}

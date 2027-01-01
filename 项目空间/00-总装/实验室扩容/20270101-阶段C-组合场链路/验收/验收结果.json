@@ -1,0 +1,107 @@
+{
+  "stage": "阶段C-组合场链路跨实验联调（速度选择器→质谱仪→回旋加速器）",
+  "date": "2027-01-01",
+  "module": "LabParticleLink",
+  "version": "1.0.0",
+  "related": {
+    "PhyCyclo": "1.1.0"
+  },
+  "bridgeVersion": "1.20.0",
+  "runtimeFilesAdded": 2,
+  "files": {
+    "zones/lab/lab-particle-link.js": { "version": "1.0.0", "lines": 270 },
+    "zones/lab/lab-particle-link.css": { "lines": 100 },
+    "zones/lab/phy-cyclo.js": { "version": "1.1.0", "lines": 568 },
+    "zones/lab/物理演示.html": { "changed": true },
+    "zones/lab/lab-procedures-phy.js": { "lines": 346 },
+    "scripts/check-lab-particle-link.cjs": { "cases": 10 },
+    "scripts/check-phy-cyclo.cjs": { "cases": 13 }
+  },
+  "checks": {
+    "check-lab-particle-link": { "pass": true, "cases": 10 },
+    "check-phy-cyclo": { "pass": true, "cases": 13 },
+    "check-lab-contract": {
+      "pass": true,
+      "modules": 105,
+      "support": 82,
+      "pages": 19,
+      "runtime": 215,
+      "legacy": 5
+    },
+    "check-js-all": { "total": 41, "failed": 0 },
+    "check-lab-data-bridge": { "pass": true, "cases": 33 }
+  },
+  "smoke": {
+    "script": "smoke-phy-particle-link.mjs",
+    "worktree": {
+      "result": "result/phy-particle-link-smoke.json",
+      "pass": true,
+      "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] }
+    },
+    "cleanTree": {
+      "baseCommit": "abc8e814",
+      "result": "result-clean/result/phy-particle-link-smoke.json",
+      "pass": true,
+      "errors": { "exceptions": [], "consoleErrors": [], "logErrors": [] }
+    },
+    "screenshots": [
+      "particle-link-selector-initial.png",
+      "particle-link-mass-from-default.png",
+      "particle-link-selector-blocked.png",
+      "particle-link-mass-from-tuned.png",
+      "particle-link-cyclo-triton-clamped.png",
+      "particle-link-cyclo-alpha.png",
+      "particle-link-narrow-390.png"
+    ]
+  },
+  "keyValues": {
+    "defaultSelector": {
+      "ion": "proton",
+      "v0": 200000,
+      "verdict": "pass",
+      "rCm": 2.09,
+      "Ureq": 208.75,
+      "clampedU": 500,
+      "vApplied": 309500,
+      "diffPct": 54.8,
+      "rMassCm": 0.65,
+      "tHalfNs": 65.6
+    },
+    "tunedSelector": {
+      "E": 60000,
+      "B1": 0.12,
+      "v": 500000,
+      "Ureq": 1304.69,
+      "U": 1300,
+      "vApplied": 499100,
+      "diffPct": 0.18,
+      "rCm": 1.04
+    },
+    "blocked": {
+      "v": 300000,
+      "verdict": "high",
+      "sendDisabled": true
+    },
+    "tritonToCyclo": {
+      "requestedB": 0.25,
+      "clampedB": 0.4,
+      "cycloId": "triton",
+      "R": 0.5,
+      "U": 100,
+      "fMHz": 2.033117,
+      "vmax": 6390000,
+      "ekMaxMeV": 0.637855,
+      "nCrossRaw": 6.387
+    },
+    "alphaToCyclo": {
+      "B": 0.8,
+      "clamped": false,
+      "fMHz": 6.1,
+      "ekMaxMeV": 7.65,
+      "nCrossRaw": 38
+    }
+  },
+  "packaged": false,
+  "deployed": false,
+  "overwrittenInstall": false
+}

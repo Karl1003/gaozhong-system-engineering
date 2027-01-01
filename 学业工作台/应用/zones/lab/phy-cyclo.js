@@ -3,11 +3,12 @@
   var T=(typeof window!=='undefined'&&window.LabTools)||{};
   var $=T.$||function(s,r){return (r||document).querySelector(s)};
   var $$=T.$$||function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-  var VERSION='1.0.0';
+  var VERSION='1.1.0';
   var E_CHARGE=1.6e-19, PROTON_MASS=1.67e-27, MEV=1.602176634e-13, C_LIGHT=3e8;
   var PARTICLES={
     proton:{id:'proton',label:'质子 ¹H⁺',short:'质子',q:1,m:1},
     deuteron:{id:'deuteron',label:'氘核 ²H⁺',short:'氘核',q:1,m:2},
+    triton:{id:'triton',label:'氚核 ³H⁺',short:'氚核',q:1,m:3},
     alpha:{id:'alpha',label:'α 粒子 ⁴He²⁺',short:'α 粒子',q:2,m:4}
   };
   var DEFAULT={particle:'proton',B:1.0,R:0.5,U:100};

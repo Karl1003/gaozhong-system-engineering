@@ -7,17 +7,17 @@ let pass = 0;
 function test(name, fn) { try { const info = fn(); pass++; console.log('PASS  ' + name + '  · ' + info); } catch (e) { console.error('FAIL  ' + name + '  · ' + e.message); process.exitCode = 1; } }
 const near = (a, b, eps) => assert(Math.abs(a - b) <= (eps || 1e-6), a + ' ≈ ' + b);
 
-test('v1.0 版本、默认参数、范围与 API', () => {
-  assert.strictEqual(M.VERSION, '1.0.0');
+test('v1.1 版本、默认参数、范围与 API', () => {
+  assert.strictEqual(M.VERSION, '1.1.0');
   assert.deepStrictEqual(M.DEFAULT, { particle: 'proton', B: 1.0, R: 0.5, U: 100 });
   assert.deepStrictEqual(M.RANGE, { BMin: 0.4, BMax: 2.0, BStep: 0.1, RMin: 0.2, RMax: 1.0, RStep: 0.05, UMin: 20, UMax: 200, UStep: 10 });
   assert.strictEqual(M.E_CHARGE, 1.6e-19);
   assert.strictEqual(M.PROTON_MASS, 1.67e-27);
   assert.strictEqual(M.C_LIGHT, 3e8);
   assert.strictEqual(M.MAX_ARCS, 180);
-  ['proton', 'deuteron', 'alpha'].forEach((id) => assert(M.PARTICLES[id], id));
+  ['proton', 'deuteron', 'triton', 'alpha'].forEach((id) => assert(M.PARTICLES[id], id));
   assert(typeof M.calc === 'function' && typeof M.buildPath === 'function' && typeof M.progressAt === 'function' && typeof M.csvOf === 'function' && typeof M.recordOf === 'function');
-  return '1.0.0 · 质子/B=1.0 T/R=0.5 m/U=100 kV';
+  return '1.1.0 · 质子/B=1.0 T/R=0.5 m/U=100 kV · 4 粒子';
 });
 
 test('默认工况：f=15.25 MHz、T=65.6 ns、vmax=4.79×10⁷ m/s、Ekmax=11.96 MeV、N=119', () => {
@@ -60,22 +60,27 @@ test('控制变量：B 加倍 f 加倍、Ek 4 倍；R 加倍 Ek 4 倍；U 加倍
   return 'B×2 → f×2、Ek×4；R×2 → Ek×4；U×2 → Ek 不变、119→59 次';
 });
 
-test('粒子切换：氘核 f 减半、Ek 减半；α 粒子 f 减半、Ek 与质子相同；α 在 B=2 T 回到质子频率', () => {
+test('粒子切换：氘核 f 减半、Ek 减半；α 粒子 f 减半、Ek 与质子相同；氚核 f=1/3、Ek=1/3；α 在 B=2 T 回到质子频率', () => {
   const p = M.calc('proton', 1, 0.5, 100);
   const d = M.calc('deuteron', 1, 0.5, 100);
+  const t = M.calc('triton', 1, 0.5, 100);
   const a = M.calc('alpha', 1, 0.5, 100);
   const a2 = M.calc('alpha', 2, 0.5, 100);
   near(d.fMHz, p.fMHz / 2, 1e-9);
   near(d.Tns, p.Tns * 2, 1e-9);
   near(d.vmax, p.vmax / 2, 1e-4);
   near(d.ekMaxMeV, p.ekMaxMeV / 2, 1e-6);
+  near(t.fMHz, p.fMHz / 3, 1e-9);
+  near(t.Tns, p.Tns * 3, 1e-9);
+  near(t.vmax, p.vmax / 3, 1e-4);
+  near(t.ekMaxMeV, p.ekMaxMeV / 3, 1e-6);
   near(a.fMHz, p.fMHz / 2, 1e-9);
   near(a.vmax, p.vmax / 2, 1e-4);
   near(a.ekMaxMeV, p.ekMaxMeV, 1e-6);
   near(a2.fMHz, p.fMHz, 1e-9);
   near(a2.ekMaxMeV, p.ekMaxMeV * 4, 1e-6);
-  assert(d.particleLabel.includes('氘核') && a.particleLabel.includes('α'));
-  return '氘核 f=7.62 MHz / Ek=5.98 MeV；α f=7.62 MHz / Ek=11.96 MeV；α B=2 T → f=15.25 MHz';
+  assert(d.particleLabel.includes('氘核') && t.particleLabel.includes('氚核') && a.particleLabel.includes('α'));
+  return '氘核 f=7.62 MHz / Ek=5.98 MeV；氚核 f=5.08 MHz / Ek=3.99 MeV；α f=7.62 MHz / Ek=11.96 MeV；α B=2 T → f=15.25 MHz';
 });
 
 test('轨迹模型：交替左右 D 形盒、半径递增、全部点位于 R 内、末半径=rFinal', () => {
@@ -204,7 +209,7 @@ test('物理页接线：页签/容器/控件/速查表/脚本顺序/切换钩子
   assert(html.includes('id="cyB" min="0.4" max="2" step="0.1" value="1"'));
   assert(html.includes('id="cyR" min="0.2" max="1" step="0.05" value="0.5"'));
   assert(html.includes('id="cyU" min="20" max="200" step="10" value="100"'));
-  assert(html.includes('data-cy-part="proton"') && html.includes('data-cy-part="deuteron"') && html.includes('data-cy-part="alpha"'));
+  assert(html.includes('data-cy-part="proton"') && html.includes('data-cy-part="deuteron"') && html.includes('data-cy-part="triton"') && html.includes('data-cy-part="alpha"'));
   assert(html.includes('id="cyMParticle"') && html.includes('id="cyMF"') && html.includes('id="cyMT"') && html.includes('id="cyMVmax"') && html.includes('id="cyMEk"'));
   assert(html.includes('id="cyMK"') && html.includes('id="cyMEkNow"') && html.includes('id="cyMR"') && html.includes('id="cyMV"') && html.includes('id="cyMSync"'));
   assert(html.includes('id="cyRecord"') && html.includes('id="cyCsv"') && html.includes('id="cyRows"') && html.includes('id="cyCount"'));
@@ -218,7 +223,7 @@ test('物理页接线：页签/容器/控件/速查表/脚本顺序/切换钩子
   assert(basics.includes("which!=='cyclo' && window.PhyCyclo && window.PhyCyclo.onHide"));
   const v2 = fs.readFileSync(path.join(LAB, 'lab-v2.js'), 'utf8');
   assert(v2.includes("cyclo:['x2'") && v2.includes('第一章 安培力与洛伦兹力 · 质谱仪与回旋加速器'));
-  return 'tab + canvas + 3 粒子 + 3 滑杆 + 10 指标 + 4 行速查 + 深链 + 脚本顺序 + 课本书签';
+  return 'tab + canvas + 4 粒子 + 3 滑杆 + 10 指标 + 4 行速查 + 深链 + 脚本顺序 + 课本书签';
 });
 
 test('联动登记：数据桥 / 单位配方 / 视图路由 / 契约 support+suite / 行数 ≤800', () => {

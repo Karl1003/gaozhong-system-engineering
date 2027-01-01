@@ -47,7 +47,8 @@
     "lab-phy-sensor": "scripts/check-phy-sensor.cjs",
     "lab-phy-resonance": "scripts/check-phy-resonance.cjs",
     "lab-phy-spectrum": "scripts/check-phy-spectrum.cjs",
-    "lab-phy-wave-link": "scripts/check-lab-wave-link.cjs"
+    "lab-phy-wave-link": "scripts/check-lab-wave-link.cjs",
+    "lab-phy-particle-link": "scripts/check-lab-particle-link.cjs"
   },
   "tokenSources": [
     "lab-bases.css",
@@ -2579,6 +2580,18 @@
       "source": "lab-wave-link.js",
       "style": "lab-wave-link.css",
       "suite": "lab-phy-wave-link",
+      "pages": [
+        "物理演示.html"
+      ]
+    },
+    {
+      "id": "lab-particle-link",
+      "title": "组合场链路跨实验联调（速度选择器→质谱仪→回旋加速器：同种粒子、平衡速度换算加速电压、同磁场钳制与回旋预测、到达脉冲动效）",
+      "api": "LabParticleLink",
+      "kind": "support",
+      "source": "lab-particle-link.js",
+      "style": "lab-particle-link.css",
+      "suite": "lab-phy-particle-link",
       "pages": [
         "物理演示.html"
       ]

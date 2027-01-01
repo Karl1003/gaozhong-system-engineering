@@ -1,0 +1,255 @@
+{
+  "page": "物理演示.html#selector",
+  "checks": {
+    "tab": "selector",
+    "linked": true,
+    "cycloVersion": "1.1.0",
+    "bars": 3,
+    "barSelector": {
+      "summary": "当前 质子 ¹H⁺ · v₀=E/B₁=2.00×10⁵ m/s · 判定 通过 · 分析室 r=2.09 cm。",
+      "note": "可送入质谱仪：带入 质子 ¹H⁺ 与平衡速度，需 U≈209 V → 取 U=500 V（量程钳制）；质谱仪磁场保持 B=0.50 T。",
+      "incoming": false,
+      "rect": {
+        "x": 113,
+        "y": 966,
+        "w": 1204,
+        "h": 132,
+        "right": 1317
+      },
+      "overflow": false
+    },
+    "barMass": {
+      "summary": "当前 质子 ¹H⁺ · U=2000 V · B=0.50 T → v=6.19×10⁵ m/s · r=1.29 cm · t半圆=65.6 ns。",
+      "note": "下一步送入回旋加速器：带入同种粒子与当前磁场 B；B 低于 0.40 T 时按量程钳制到 0.40 T，保持同粒子同场对照。",
+      "incoming": false,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0
+      },
+      "overflow": false
+    },
+    "barCyclo": {
+      "summary": "当前 质子 ¹H⁺ · B=1.00 T · R=0.50 m · U=100 kV → f=15.25 MHz · Ekmax=11.96 MeV。",
+      "note": "从质谱仪带入同种粒子与同一磁场 B：比较质谱仪的低能半圆分析与回旋加速器的高能回旋加速。",
+      "incoming": false,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0
+      },
+      "overflow": false
+    },
+    "btnSendMass": {
+      "disabled": false,
+      "aria": "false",
+      "text": "送入质谱仪 →",
+      "w": 98,
+      "h": 31
+    },
+    "btnSendCyclo": {
+      "disabled": false,
+      "aria": null,
+      "text": "送入回旋加速器 →",
+      "w": 0,
+      "h": 0
+    },
+    "btnBackMass": {
+      "disabled": false,
+      "aria": null,
+      "text": "← 回看速度选择器",
+      "w": 0,
+      "h": 0
+    },
+    "btnCyBackMass": {
+      "disabled": false,
+      "aria": null,
+      "text": "← 回看质谱仪",
+      "w": 0,
+      "h": 0
+    },
+    "btnCyBackSel": {
+      "disabled": false,
+      "aria": null,
+      "text": "← 回看速度选择器",
+      "w": 0,
+      "h": 0
+    },
+    "panels": {
+      "selector": {
+        "display": "block",
+        "w": 1204,
+        "overflow": false
+      },
+      "mass": {
+        "display": "none",
+        "w": 0,
+        "overflow": false
+      },
+      "cyclo": {
+        "display": "none",
+        "w": 0,
+        "overflow": false
+      }
+    },
+    "sticky": {
+      "sticky": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 89,
+        "h": 30
+      },
+      "note": {
+        "shown": true,
+        "hidden": false,
+        "pos": "fixed",
+        "w": 162,
+        "h": 32
+      }
+    },
+    "selector": {
+      "ion": "h",
+      "pass": true,
+      "v5": 2,
+      "E": 40,
+      "B1": 0.2,
+      "v0_5": 2
+    },
+    "mass": {
+      "ion": "h",
+      "U": 2000,
+      "B": 0.5,
+      "uVal": "2000 V",
+      "bVal": "0.50 T",
+      "ionText": "质子 ¹H⁺"
+    },
+    "cyclo": {
+      "particle": "proton",
+      "B": 1,
+      "R": 0.5,
+      "U": 100,
+      "pText": "质子 ¹H⁺",
+      "bVal": "1.00 T",
+      "f": "15.25 MHz",
+      "ek": "11.96 MeV",
+      "tritonOn": false
+    }
+  },
+  "defaultToMass": {
+    "tab": "mass",
+    "panel": "block",
+    "ion": "h",
+    "U": 500,
+    "B": 0.5,
+    "uVal": "500 V",
+    "ionText": "质子 ¹H⁺",
+    "note": "已带入（来自速度选择器）：选择器出口 质子 ¹H⁺：v₀=2.00×10⁵ m/s → 质谱仪对应加速电压 U≈209 V，超出质谱仪 500–2500 V 量程，已钳制到 U=500 V（实际 v=3.10×10⁵ m/s，偏差 54.8%）；质谱仪磁场保持 B=0.50 T → 半圆半径 r=0.65 cm，t半圆=65.6 ns。",
+    "incoming": true,
+    "flash": true,
+    "sendCyclo": {
+      "w": 122,
+      "h": 31
+    }
+  },
+  "blocked": {
+    "tabBefore": "selector",
+    "tabAfter": "selector",
+    "pass": false,
+    "code": "high",
+    "disabled": true,
+    "aria": "true",
+    "note": "当前 v > v₀，离子被极板截获；只有 v=v₀ 沿直线通过狭缝后才能送入质谱仪。",
+    "massIon": "h",
+    "massU": 500
+  },
+  "tunedToMass": {
+    "before": {
+      "pass": true,
+      "v0_5": 5,
+      "disabled": false,
+      "note": "可送入质谱仪：带入 质子 ¹H⁺ 与平衡速度，需 U≈1305 V → 取 U=1300 V；质谱仪磁场保持 B=0.50 T。"
+    },
+    "tab": "mass",
+    "ion": "h",
+    "U": 1300,
+    "B": 0.5,
+    "uVal": "1300 V",
+    "note": "已带入（来自速度选择器）：选择器出口 质子 ¹H⁺：v₀=5.00×10⁵ m/s → 质谱仪对应加速电压 U≈1305 V → 取 100 V 步进最近格点 U=1300 V（实际 v=4.99×10⁵ m/s，偏差 0.18%）；质谱仪磁场保持 B=0.50 T → 半圆半径 r=1.04 cm，t半圆=65.6 ns。"
+  },
+  "massToCyclo": {
+    "massIon": "t",
+    "massB": 0.25,
+    "massNoteCleared": true,
+    "tab": "cyclo",
+    "particle": "triton",
+    "B": 0.4,
+    "R": 0.5,
+    "U": 100,
+    "pText": "氚核 ³H⁺",
+    "bVal": "0.40 T",
+    "f": "2.03 MHz",
+    "ek": "0.64 MeV",
+    "tritonOn": true,
+    "note": "已带入（来自质谱仪）：质谱仪分析磁场 B=0.25 T → 回旋加速器同磁场 B=0.40 T（回旋加速器量程 0.40–2.00 T，已钳制）；带入同种粒子 氚核 ³H⁺，R=0.50 m、U=100 kV → 回旋频率 f=2.03 MHz、vmax=6.39×10⁶ m/s、Ekmax=0.64 MeV（约加速 6 次）。",
+    "incoming": true,
+    "flash": true
+  },
+  "alphaToCyclo": {
+    "tab": "cyclo",
+    "particle": "alpha",
+    "B": 0.8,
+    "pText": "α 粒子 ⁴He²⁺",
+    "f": "6.10 MHz",
+    "ek": "7.65 MeV",
+    "note": "已带入（来自质谱仪）：质谱仪分析磁场 B=0.80 T → 回旋加速器同磁场 B=0.80 T；带入同种粒子 α 粒子 ⁴He²⁺，R=0.50 m、U=100 kV → 回旋频率 f=6.10 MHz、vmax=1.92×10⁷ m/s、Ekmax=7.65 MeV（约加速 38 次）。",
+    "alphaOn": true
+  },
+  "backLink": {
+    "tab": "selector",
+    "panel": "block",
+    "ion": "h",
+    "E": 60,
+    "B1": 0.12,
+    "v5": 5,
+    "pass": true,
+    "note": "可送入质谱仪：带入 质子 ¹H⁺ 与平衡速度，需 U≈1305 V → 取 U=1300 V；质谱仪磁场保持 B=0.80 T。"
+  },
+  "narrow": {
+    "innerW": 390,
+    "bar": {
+      "w": 354,
+      "h": 167,
+      "right": 372,
+      "overflow": false
+    },
+    "panelOverflow": false,
+    "docOverflow": false,
+    "sticky": {
+      "sticky": {
+        "hidden": false,
+        "shown": true,
+        "pos": "fixed",
+        "w": 89,
+        "h": 30
+      },
+      "note": {
+        "hidden": false,
+        "shown": true,
+        "pos": "fixed",
+        "w": 162,
+        "h": 31
+      }
+    }
+  },
+  "errors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": []
+  },
+  "pass": true
+}

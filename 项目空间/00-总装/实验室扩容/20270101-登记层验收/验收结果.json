@@ -1,0 +1,32 @@
+{
+  "date": "2027-01-01",
+  "scope": "WorkBuddy L2 登记层/校验层 8 文件审计补强（收口入库）",
+  "baseline_commit": "09e13c33",
+  "landed_commit": "b01421b6",
+  "clean_tree": "由 HEAD 09e13c33 git archive 导出 学业工作台/应用；仅叠 8 文件改动，契约 legacy 保持 HEAD 基线（math-lab.js 3992 / lab-coach.js 1313）",
+  "files": [
+    "学业工作台/应用/zones/lab/plugin.json",
+    "学业工作台/应用/contracts/lab-modules.json",
+    "学业工作台/应用/scripts/check-lab-contract.mjs",
+    "学业工作台/应用/scripts/check-lab-data-bridge.cjs",
+    "学业工作台/应用/scripts/check-phy-em.cjs",
+    "学业工作台/应用/scripts/check-phy-ac.cjs",
+    "学业工作台/应用/scripts/check-phy-transformer.cjs",
+    "学业工作台/应用/scripts/check-phy-lens.cjs"
+  ],
+  "results": {
+    "check-lab-contract": "PASS（modules 105 / support 81 / pages 19 / runtime 213 / legacy 5）",
+    "check-lab-data-bridge": "ALL PASS · 33 项",
+    "check-phy-em": "ALL PASS · 11 项",
+    "check-phy-ac": "ALL PASS · 12 项",
+    "check-phy-transformer": "ALL PASS · 12 项",
+    "check-phy-lens": "ALL PASS · 13 项",
+    "check-phy-sensor": "ALL PASS · 12 项",
+    "all_check_cjs": "TOTAL=40 PASS=40 FAIL=0"
+  },
+  "notes": [
+    "契约 legacy 棘轮未带入并行线未提交的 math-lab.js 3993 / lab-coach.js 1362；否则 clean HEAD 树会因行数不符 FAIL（2 项）。",
+    "工作区 contracts/lab-modules.json 保留并行线未提交的 3993/1362 版本未覆盖；入库的是 clean blob 8f7d88566cbb3acdba02adccaa661ec22abb53c5。"
+  ],
+  "decision": "A 入库（已完成）。"
+}

@@ -1,0 +1,6389 @@
+{
+  "schema": "p209/exam-model/v1",
+  "version": "v39-chem2024-exam-v1",
+  "builtAt": "2027-01-01",
+  "exam": {
+    "id": "HB-016-2024-chem",
+    "title": "2024 湖北化学 HB-016 · 限时模考",
+    "storageKey": "p209-v39-chem2024-exam-v1",
+    "durationMinutes": 75,
+    "durationMs": 4500000,
+    "totalScore": 100,
+    "objectiveScore": 45,
+    "subjectiveScore": 55,
+    "objectiveCount": 15,
+    "subjectiveCount": 4,
+    "answerKey": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"
+  },
+  "paper": {
+    "id": "HB-016",
+    "subject": "化学",
+    "year": 2024,
+    "region": "湖北",
+    "sourceTitle": "2024-湖北高考-湖北卷-化学-网页正文",
+    "questionCount": 19,
+    "choiceCount": 15,
+    "freeCount": 4,
+    "totalScore": 100,
+    "scoreBreakdown": {
+      "choice": 45,
+      "free": 55,
+      "byQuestion": {
+        "Q1": 3,
+        "Q2": 3,
+        "Q3": 3,
+        "Q4": 3,
+        "Q5": 3,
+        "Q6": 3,
+        "Q7": 3,
+        "Q8": 3,
+        "Q9": 3,
+        "Q10": 3,
+        "Q11": 3,
+        "Q12": 3,
+        "Q13": 3,
+        "Q14": 3,
+        "Q15": 3,
+        "Q16": 13,
+        "Q17": 14,
+        "Q18": 14,
+        "Q19": 14
+      }
+    },
+    "durationMinutes": 75,
+    "durationNote": "湖北省教育考试院 2024 年普通高考考试时间表核定化学 75 分钟（详见回执/P-209/20261231-湖北高考六科考试时长官方核定.md）；本隔离小样不做限时、不判分。"
+  },
+  "sections": [
+    {
+      "id": "section-choice",
+      "title": "单选题",
+      "text": "本大题共15小题，每小题3分，共45分。在每小题给出的4个选项中，有且只有一项是符合题目要求。",
+      "afterQuestion": 0,
+      "beforeQuestion": 1,
+      "srcLine": 28,
+      "srcOffset": 660
+    },
+    {
+      "id": "section-free",
+      "title": "简答题（综合题）",
+      "text": "本大题共55分。简答应写出文字说明、证明过程或演算步骤。",
+      "afterQuestion": 15,
+      "beforeQuestion": 16,
+      "srcLine": 89,
+      "srcOffset": 12768
+    }
+  ],
+  "source": {
+    "dataPath": "v37-化学2024整卷schema统一/data/question-sample-v2.json",
+    "dataBytes": 421958,
+    "dataSha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d",
+    "schema": "p209/question-sample/v2-candidate",
+    "version": "v2-candidate-1",
+    "status": "candidate-not-formal",
+    "generatedAt": "2027-01-01",
+    "assetFiles": 325,
+    "assetBytes": 706475,
+    "assetManifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+  },
+  "questions": [
+    {
+      "question": 1,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "劳动人民的发明创造是中华优秀传统文化的组成部分。下列化学原理描述错误的是（ ）",
+          "srcLine": 28
+        }
+      ],
+      "options": {
+        "kind": "image-table",
+        "image": "001.jpg",
+        "width": 657,
+        "height": 165,
+        "alt": "Q1 选项表（据图转录）：A 制墨｜关键操作「松木在窑内焖烧」｜化学原理「发生不完全燃烧」；B 陶瓷｜「黏土高温烧结」｜「形成新的化学键」；C 造纸｜「草木灰水浸泡树皮」｜「促进纤维素溶解」；D 火药｜「硫黄、硝石和木炭混合，点燃」｜「发生氧化还原反应」",
+        "role": "options-table",
+        "srcLine": 28,
+        "placeholderNoise": "AA BB CC DD",
+        "note": "原 Markdown 的 AA BB CC DD 是占位噪声，不是选项文本；选项表在 001.jpg 中，按图显示。"
+      },
+      "subQuestions": [],
+      "answer": "C",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "C",
+          "srcLine": 28
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题为中华传统文化与化学反应相结合，考查较为基础，偏重概念性知识",
+          "srcLine": 28
+        },
+        {
+          "type": "text",
+          "text": "A、松木焖烧缺少氧气，不完全燃烧会生成碳单质，生活中常见的炭黑也是由此产生的，碳单质可用来制墨，正确",
+          "srcLine": 30
+        },
+        {
+          "type": "text",
+          "text": "B、陶瓷的主要成分是二氧化硅和硅酸盐，粘土富含硅酸盐矿物，硅酸盐矿物高温分解产生二氧化硅，有新化学键形成，正确",
+          "srcLine": 31
+        },
+        {
+          "type": "text",
+          "text": "C、草木灰的主要成分是碳酸钾，水溶液呈碱性。纤维素只有在酸性催化剂（如浓硫酸）或酶的催化作用下才会水解，碱性条件不水解，错误",
+          "srcLine": 32
+        },
+        {
+          "type": "text",
+          "text": "D、反应方程式为",
+          "srcLine": 33
+        },
+        {
+          "type": "image",
+          "file": "002.jpg",
+          "width": 406,
+          "height": 49,
+          "alt": "Q1 解析 D 项配图：火药反应的化学方程式（源图 406×49；未做 OCR 转写，仅按源文上下文标注用途）",
+          "role": "analysis-reaction",
+          "srcLine": 33
+        },
+        {
+          "type": "text",
+          "text": "个，硫磺被还原，木炭被氧化，发生氧化还原反应，正确故选C",
+          "srcLine": 33
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 0,
+        "options": 1,
+        "answer": 0,
+        "analysis": 1,
+        "total": 2
+      }
+    },
+    {
+      "question": 2,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "2024年5月8日，我国第三艘航空母舰福建舰顺利完成首次海试。舰体表面需要采取有效的防锈措施，下列防锈措施中不形成表面钝化膜的是（ ）",
+          "srcLine": 33
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内文字选项（源文单字母后接文字，空格分隔）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A发蓝处理",
+                "srcLine": 33
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B阳极氧化",
+                "srcLine": 33
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C表面渗镀",
+                "srcLine": 33
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D喷涂油漆",
+                "srcLine": 33
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "D",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "D",
+          "srcLine": 33
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题结合时事，考查了化学工艺的工业用途",
+          "srcLine": 33
+        },
+        {
+          "type": "text",
+          "text": "A、发蓝处理是一种热处理工艺，用于钢材钢件，将其中所含的铁氧化成磁性氧化铁（",
+          "srcLine": 34
+        },
+        {
+          "type": "image",
+          "file": "003.jpg",
+          "width": 71,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 34
+        },
+        {
+          "type": "text",
+          "text": "），呈现亮蓝色（也会有灰黑色或深黑色，与反应条件有关），在表面形成",
+          "srcLine": 34
+        },
+        {
+          "type": "image",
+          "file": "004.jpg",
+          "width": 78,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 34
+        },
+        {
+          "type": "text",
+          "text": "，钝化膜，正确",
+          "srcLine": 34
+        },
+        {
+          "type": "text",
+          "text": "B、阳极氧化又称阳极保护，被保护金属与电源正极相连，表面被氧化形成一层氧化膜，正确",
+          "srcLine": 35
+        },
+        {
+          "type": "text",
+          "text": "C、表面渗镀是一种表面处理的方法，在高温下将气态、固态或熔化状态的欲渗镀的物质（金属或非金属元素）通过扩散作用从被渗镀的金属的表面渗入内部，在表层形成合金镀层，正确",
+          "srcLine": 36
+        },
+        {
+          "type": "text",
+          "text": "D、喷涂油漆只是在金属表面喷涂其他物质来隔绝氧气，没有使金属自身发生变化、形成钝化膜，错误故选D",
+          "srcLine": 37
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 0,
+        "options": 0,
+        "answer": 0,
+        "analysis": 2,
+        "total": 2
+      }
+    },
+    {
+      "question": 3,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "关于物质的分离、提纯，下列说法错误的是（ ）",
+          "srcLine": 37
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A蒸馏法分离",
+                "srcLine": 37
+              },
+              {
+                "type": "image",
+                "file": "005.jpg",
+                "width": 108,
+                "height": 44,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 37
+              },
+              {
+                "type": "text",
+                "text": "和",
+                "srcLine": 37
+              },
+              {
+                "type": "image",
+                "file": "006.jpg",
+                "width": 75,
+                "height": 43,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 37
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B过滤法分离苯酚和",
+                "srcLine": 37
+              },
+              {
+                "type": "image",
+                "file": "007.jpg",
+                "width": 129,
+                "height": 46,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 37
+              },
+              {
+                "type": "text",
+                "text": "溶液",
+                "srcLine": 37
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C萃取和柱色谱法从青蒿中提取分离青蒿素",
+                "srcLine": 37
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D重结晶法提纯含有少量食盐和泥沙的苯甲酸",
+                "srcLine": 37
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "B",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 37
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了物质分离提纯的方法，涉及物质状态、物理性质，侧重基础知识",
+          "srcLine": 37
+        },
+        {
+          "type": "text",
+          "text": "A、二者分别是甲烷的二氯代物和四氯代物，氯原子数越多，沸点越低。常温下前者为气态，后者为油状液态，沸点相差大，可以蒸馏分离，正确",
+          "srcLine": 38
+        },
+        {
+          "type": "text",
+          "text": "B、二者都具有水溶性，难以通过过滤分离，且过滤方法通常用来分离固体和液体，错误",
+          "srcLine": 39
+        },
+        {
+          "type": "text",
+          "text": "C、萃取使青蒿中的青蒿素溶于有机溶液，通过柱色谱法，使青蒿素吸附在色谱柱上，再用极性溶剂将其洗脱，得到纯净的青蒿素，正确",
+          "srcLine": 40
+        },
+        {
+          "type": "text",
+          "text": "D、氯化钠和苯甲酸溶解度相差较大，可通过重结晶将低温下溶解度较小的苯甲酸分离出来，正确故选B",
+          "srcLine": 41
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 0,
+        "total": 3
+      }
+    },
+    {
+      "question": 4,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "化学用语可以表达化学过程，下列化学用语表达错误的是（ ）",
+          "srcLine": 41
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A用电子式表示",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "008.jpg",
+                "width": 45,
+                "height": 61,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              },
+              {
+                "type": "text",
+                "text": "的形成：",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "009.jpg",
+                "width": 303,
+                "height": 83,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B亚铜氨溶液除去合成氨原料气中的",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "010.jpg",
+                "width": 55,
+                "height": 53,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              },
+              {
+                "type": "text",
+                "text": "：",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "011.jpg",
+                "width": 663,
+                "height": 72,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C用电子云轮廓图示意",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "012.jpg",
+                "width": 77,
+                "height": 41,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              },
+              {
+                "type": "text",
+                "text": "键的形成：",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "013.jpg",
+                "width": 380,
+                "height": 59,
+                "alt": "据图面：p 轨道“肩并肩”重叠形成 π 键的示意图（两组 p 轨道接近并重叠，最后形成环状电子云）；未逐图转写",
+                "role": "option-figure",
+                "srcLine": 41
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D制备芳纶纤维凯芙拉：",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "014.jpg",
+                "width": 727,
+                "height": 105,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              },
+              {
+                "type": "image",
+                "file": "015.jpg",
+                "width": 448,
+                "height": 60,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 41
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "B",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 41
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了化学用语的使用，兼顾方程式书写的考查",
+          "srcLine": 41
+        },
+        {
+          "type": "text",
+          "text": "A、Cl在第七主族，书写电子式时最外层7个电子围绕其呈2、2、2、1分布，在形成",
+          "srcLine": 42
+        },
+        {
+          "type": "image",
+          "file": "016.jpg",
+          "width": 51,
+          "height": 54,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 42
+        },
+        {
+          "type": "text",
+          "text": "时两个单电子结合成共价电子键，正确",
+          "srcLine": 42
+        },
+        {
+          "type": "text",
+          "text": "B、亚铜氨中铜元素为+1价，而选项所给离子中铜元素为+2价，错误",
+          "srcLine": 43
+        },
+        {
+          "type": "text",
+          "text": "C、",
+          "srcLine": 44
+        },
+        {
+          "type": "image",
+          "file": "017.jpg",
+          "width": 88,
+          "height": 36,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 44
+        },
+        {
+          "type": "text",
+          "text": "键的形成过程为：两个原子的p轨道“肩并肩”重叠，即为图所示，正确",
+          "srcLine": 44
+        },
+        {
+          "type": "text",
+          "text": "D、两种单体在缩聚时，首尾的一对单体只脱去1分子水，其余（n-1）对单体脱去2分子水，故一共脱水（2n-1），正确故选B",
+          "srcLine": 45
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 0,
+        "options": 8,
+        "answer": 0,
+        "analysis": 2,
+        "total": 10
+      }
+    },
+    {
+      "question": 5,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "基本概念和理论是化学思维的基石。下列叙述错误的是（ ）",
+          "srcLine": 45
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A",
+                "srcLine": 45
+              },
+              {
+                "type": "image",
+                "file": "018.jpg",
+                "width": 95,
+                "height": 38,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 45
+              },
+              {
+                "type": "text",
+                "text": "理论认为",
+                "srcLine": 45
+              },
+              {
+                "type": "image",
+                "file": "019.jpg",
+                "width": 102,
+                "height": 40,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 45
+              },
+              {
+                "type": "text",
+                "text": "模型与分子的空间结构相同",
+                "srcLine": 45
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B元素性质随着原子序数递增而呈周期性变化的规律称为元素周期律",
+                "srcLine": 45
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C泡利原理认为一个原子轨道内最多只能容纳两个自旋相反的电子",
+                "srcLine": 45
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D",
+                "srcLine": 45
+              },
+              {
+                "type": "image",
+                "file": "020.jpg",
+                "width": 43,
+                "height": 52,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 45
+              },
+              {
+                "type": "text",
+                "text": "杂化轨道由1个s轨道和3个p轨道混杂而成",
+                "srcLine": 45
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "A",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "A",
+          "srcLine": 45
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了元素、原子和分子的相关理论",
+          "srcLine": 45
+        },
+        {
+          "type": "text",
+          "text": "A、VSEPR模型包括孤电子对，而分子的空间结构则不考虑孤电子对占据的位置，当分子不含孤电子对时二者相同，分子含有孤电子对时二者不同。如：水分子的VSEPR模型为四面体型，而其空间结构为V型，两种结构不同，错误",
+          "srcLine": 46
+        },
+        {
+          "type": "text",
+          "text": "B、元素性质随着原子序数递增而呈周期性变化的规律，叫元素周期律，这种周期性变化是原子核外电子排布周期性变化的结果，正确",
+          "srcLine": 47
+        },
+        {
+          "type": "text",
+          "text": "C、泡利不相容原理：一个原子轨道最多只能容纳两个电子，且二者自旋状态相反，正确",
+          "srcLine": 48
+        },
+        {
+          "type": "text",
+          "text": "D、1个s轨道和3个p轨道混杂，形成4个能量相同、方向不同的轨道，称为",
+          "srcLine": 49
+        },
+        {
+          "type": "image",
+          "file": "021.jpg",
+          "width": 48,
+          "height": 55,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 49
+        },
+        {
+          "type": "text",
+          "text": "杂化轨道，正确故选A",
+          "srcLine": 49
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 0,
+        "options": 3,
+        "answer": 0,
+        "analysis": 1,
+        "total": 4
+      }
+    },
+    {
+      "question": 6,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "鹰爪甲素（如图）可从治疗疟疾的有效药物鹰爪根中分离得到。下列说法错误的是（ ）",
+          "srcLine": 49
+        },
+        {
+          "type": "image",
+          "file": "022.jpg",
+          "width": 330,
+          "height": 262,
+          "alt": "据图面：鹰爪甲素的二维键线结构式（含六元环与五元环稠合骨架、过氧桥 —O—O—、环外双键侧链及 —OH 羟基，图上方另标 HO—）；未逐原子转写",
+          "role": "stem-figure",
+          "srcLine": 49
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A有5个手性碳",
+                "srcLine": 49
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B在",
+                "srcLine": 49
+              },
+              {
+                "type": "image",
+                "file": "023.jpg",
+                "width": 87,
+                "height": 41,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 49
+              },
+              {
+                "type": "text",
+                "text": "条件下干燥样品",
+                "srcLine": 49
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C同分异构体的结构中不可能含有苯环",
+                "srcLine": 49
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D红外光谱中出现了",
+                "srcLine": 49
+              },
+              {
+                "type": "image",
+                "file": "024.jpg",
+                "width": 112,
+                "height": 48,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 49
+              },
+              {
+                "type": "text",
+                "text": "以上的吸收峰",
+                "srcLine": 49
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "B",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 49
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了陌生有机化合物的结构和性质",
+          "srcLine": 49
+        },
+        {
+          "type": "text",
+          "text": "A、手性碳是指连接了四个不同基团的碳原子，如图所示，鹰爪甲素中有5个手性碳，正确",
+          "srcLine": 50
+        },
+        {
+          "type": "image",
+          "file": "025.jpg",
+          "width": 253,
+          "height": 170,
+          "alt": "据图面：鹰爪甲素结构式加注图（在骨架的 5 个碳位点上标有黑色圆点，用以标示手性碳）；未逐原子转写",
+          "role": "analysis-figure",
+          "srcLine": 50
+        },
+        {
+          "type": "text",
+          "text": "B、该化合物含有过氧化键，不稳定，在高温条件下易分解。",
+          "srcLine": 51
+        },
+        {
+          "type": "image",
+          "file": "026.jpg",
+          "width": 75,
+          "height": 37,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 51
+        },
+        {
+          "type": "text",
+          "text": "干燥易导致过氧化键分解破坏鹰爪甲素的结构，错误",
+          "srcLine": 51
+        },
+        {
+          "type": "text",
+          "text": "C、鹰爪甲素的分子式为",
+          "srcLine": 52
+        },
+        {
+          "type": "image",
+          "file": "027.jpg",
+          "width": 88,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 52
+        },
+        {
+          "type": "text",
+          "text": "，若同分异构体含有苯环，则最多有",
+          "srcLine": 52
+        },
+        {
+          "type": "image",
+          "file": "028.jpg",
+          "width": 220,
+          "height": 34,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 52
+        },
+        {
+          "type": "text",
+          "text": "个H，与鹰爪甲素中氢原子数不等额，所以鹰爪甲素的同分异构体结构中不可能含有苯环，正确",
+          "srcLine": 52
+        },
+        {
+          "type": "text",
+          "text": "D、分子中含有",
+          "srcLine": 53
+        },
+        {
+          "type": "image",
+          "file": "029.jpg",
+          "width": 71,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "时，红外光谱会有",
+          "srcLine": 53
+        },
+        {
+          "type": "image",
+          "file": "030.jpg",
+          "width": 103,
+          "height": 37,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "以上的吸收峰出现，鹰爪甲素中有羟基，即含有氢氧键，会有这类吸收峰出现，正确故选B",
+          "srcLine": 53
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 1,
+        "options": 2,
+        "answer": 0,
+        "analysis": 6,
+        "total": 9
+      }
+    },
+    {
+      "question": 7,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "过量",
+          "srcLine": 53
+        },
+        {
+          "type": "image",
+          "file": "031.jpg",
+          "width": 66,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "与以下",
+          "srcLine": 53
+        },
+        {
+          "type": "image",
+          "file": "032.jpg",
+          "width": 142,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "的溶液反应，下列总反应方程式错误的是（ ）",
+          "srcLine": 53
+        }
+      ],
+      "options": {
+        "kind": "image-table",
+        "image": "033.jpg",
+        "width": 665,
+        "height": 294,
+        "alt": "据图面：Q7 选项表（列：溶液、现象、化学方程式；A Na₂S 产生淡黄色沉淀；B FeCl₃ 溶液由棕黄色变浅绿色；C CuCl₂ 溶液褪色、产生白色沉淀；D Na₂CO₃（含酚酞）溶液由红色变无色）；表中化学方程式未逐符号转写核对",
+        "role": "options-table",
+        "srcLine": 53,
+        "placeholderNoise": "AA BB CC DD",
+        "note": "原 Markdown 的 AA BB CC DD 是占位噪声，不是选项文本；选项表在 033.jpg 中，按图显示。"
+      },
+      "subQuestions": [],
+      "answer": "A",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "A",
+          "srcLine": 53
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了化学方程式书写，主要是二氧化硫及其有关的涉及量的反应",
+          "srcLine": 53
+        },
+        {
+          "type": "text",
+          "text": "A、题干中“过量”",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "034.jpg",
+          "width": 30,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "，所以发生反应",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "035.jpg",
+          "width": 376,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "后，多余的",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "036.jpg",
+          "width": 30,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "继续和",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "037.jpg",
+          "width": 96,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "反应生成",
+          "srcLine": 54
+        },
+        {
+          "type": "image",
+          "file": "038.jpg",
+          "width": 88,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "，错误",
+          "srcLine": 54
+        },
+        {
+          "type": "text",
+          "text": "B、过量",
+          "srcLine": 55
+        },
+        {
+          "type": "image",
+          "file": "039.jpg",
+          "width": 30,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 55
+        },
+        {
+          "type": "text",
+          "text": "将+3价铁离子还原成+2价亚铁离子，溶液由棕黄色变浅绿色，发生反应",
+          "srcLine": 55
+        },
+        {
+          "type": "image",
+          "file": "040.jpg",
+          "width": 517,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 55
+        },
+        {
+          "type": "text",
+          "text": "，正确",
+          "srcLine": 55
+        },
+        {
+          "type": "text",
+          "text": "C、过量",
+          "srcLine": 56
+        },
+        {
+          "type": "image",
+          "file": "041.jpg",
+          "width": 30,
+          "height": 30,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 56
+        },
+        {
+          "type": "text",
+          "text": "将铜离子还原成亚铜离子，并结合氯离子产生白色沉淀，同时溶液褪色，发生反应",
+          "srcLine": 56
+        },
+        {
+          "type": "image",
+          "file": "042.jpg",
+          "width": 571,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 56
+        },
+        {
+          "type": "text",
+          "text": "，正确",
+          "srcLine": 56
+        },
+        {
+          "type": "text",
+          "text": "D、由于碳酸根的水解，碳酸钠溶液呈碱性，遇酚酞变红。过量",
+          "srcLine": 57
+        },
+        {
+          "type": "image",
+          "file": "043.jpg",
+          "width": 48,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 57
+        },
+        {
+          "type": "text",
+          "text": "与碳酸钠反应生成酸性",
+          "srcLine": 57
+        },
+        {
+          "type": "image",
+          "file": "044.jpg",
+          "width": 94,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 57
+        },
+        {
+          "type": "text",
+          "text": "溶液，溶液由红色变为无色，发生反应",
+          "srcLine": 57
+        },
+        {
+          "type": "image",
+          "file": "045.jpg",
+          "width": 591,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 57
+        },
+        {
+          "type": "text",
+          "text": "，正确故选A",
+          "srcLine": 57
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 2,
+        "options": 1,
+        "answer": 0,
+        "analysis": 12,
+        "total": 15
+      }
+    },
+    {
+      "question": 8,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "结构决定性质，性质决定用途。下列事实解释错误的是（ ）",
+          "srcLine": 57
+        }
+      ],
+      "options": {
+        "kind": "image-table",
+        "image": "046.jpg",
+        "width": 664,
+        "height": 163,
+        "alt": "据图面：Q8 选项表（列：事实、解释；A 甘油是黏稠液体——甘油分子间的氢键较强；B 王水溶解铂——浓盐酸增强了浓硝酸的氧化性；C 冰的密度小于干冰——冰晶体中水分子的空间利用率相对较低；D 石墨能导电——未杂化的 p 轨道重叠使电子可在整个碳原子平面内运动）",
+        "role": "options-table",
+        "srcLine": 57,
+        "placeholderNoise": "AA BB CC DD",
+        "note": "原 Markdown 的 AA BB CC DD 是占位噪声，不是选项文本；选项表在 046.jpg 中，按图显示。"
+      },
+      "subQuestions": [],
+      "answer": "B",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 57
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了化学物质结构与性质的对应关系，涉及化学键、化学方程式、晶体结构、原子轨道等内容",
+          "srcLine": 57
+        },
+        {
+          "type": "text",
+          "text": "A、甘油的结构为",
+          "srcLine": 58
+        },
+        {
+          "type": "image",
+          "file": "047.jpg",
+          "width": 139,
+          "height": 70,
+          "alt": "据图面：甘油的二维键线结构式（HO—CH₂—CH(OH)—CH₂—OH，三碳链两端与中间各带一个羟基）；未逐原子转写",
+          "role": "analysis-structure",
+          "srcLine": 58
+        },
+        {
+          "type": "text",
+          "text": "，一分子甘油含有三分子羟基，分子间可形成多个强力氢键，使之成为粘稠液体，正确",
+          "srcLine": 58
+        },
+        {
+          "type": "text",
+          "text": "B、王水溶解铂是由于浓盐酸提供的氯离子，结合了硝酸氧化Pt产生的高价态铂离子，形成稳定的配合物，使硝酸参与的氧化反应不断正移，促进了Pt的溶解，这个过程中浓盐酸未起到氧化性的作用，错误",
+          "srcLine": 59
+        },
+        {
+          "type": "text",
+          "text": "C、由于水分子间氢键的方向性，冰晶体中水分子有序排列为",
+          "srcLine": 60
+        },
+        {
+          "type": "image",
+          "file": "048.jpg",
+          "width": 128,
+          "height": 134,
+          "alt": "据图面：冰晶体中水分子有序排列的球棍模型图（多个水分子以氢键相连成立体网状结构，空隙较大）；未逐原子转写",
+          "role": "analysis-figure",
+          "srcLine": 60
+        },
+        {
+          "type": "text",
+          "text": "，间隙较大，空间利用率低，密度较小，正确",
+          "srcLine": 60
+        },
+        {
+          "type": "text",
+          "text": "D、石墨属于混合型晶体，在石墨的二维结构平面内，第个碳原子以C-C键与相邻的3个碳原子结合，形成六元环层。碳原子有4个价电子，而每个碳原子仅用3个价电子通过",
+          "srcLine": 61
+        },
+        {
+          "type": "image",
+          "file": "049.jpg",
+          "width": 52,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 61
+        },
+        {
+          "type": "text",
+          "text": "杂化轨道与相邻的碳原子形成共价键，还有1个电子处于碳原子的未杂化的2p轨道上，层内碳原子的这些p轨道相互平行，相邻碳原子p轨道相互重叠形成大π键，这些p轨道的电子可以在整个层内运动，因此石墨能导电，正确故选B",
+          "srcLine": 61
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 0,
+        "options": 1,
+        "answer": 0,
+        "analysis": 3,
+        "total": 4
+      }
+    },
+    {
+      "question": 9,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "主族元素W、X、Y、Z原子序数依次增大，X、Y的价电子数相等，Z的价电子所在能层有16个轨道，4种元素形成的化合物如图。下列说法正确的是（ ）",
+          "srcLine": 61
+        },
+        {
+          "type": "image",
+          "file": "050.jpg",
+          "width": 289,
+          "height": 197,
+          "alt": "据图面：离子结构示意式 Z⁺[X—Y—X—W]⁻（中心 Y 的上下各以双键连接一个 X，右侧 X 连 W；方括号左上标 Z⁺、右上标 −）；未代入元素",
+          "role": "stem-figure",
+          "srcLine": 61
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A电负性：",
+                "srcLine": 61
+              },
+              {
+                "type": "image",
+                "file": "051.jpg",
+                "width": 90,
+                "height": 46,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 61
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B酸性：",
+                "srcLine": 61
+              },
+              {
+                "type": "image",
+                "file": "052.jpg",
+                "width": 243,
+                "height": 49,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 61
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C基态原子的未成对电子数：",
+                "srcLine": 61
+              },
+              {
+                "type": "image",
+                "file": "053.jpg",
+                "width": 78,
+                "height": 41,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 61
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D氧化物溶于水所得溶液的",
+                "srcLine": 61
+              },
+              {
+                "type": "image",
+                "file": "054.jpg",
+                "width": 109,
+                "height": 44,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 61
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "D",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "D",
+          "srcLine": 61
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了元素推断，及相应化合物的性质主族元素W、X、Y、Z原子序数依次增大，X、Y的价电子数相等，Z的价电子所在能层有16个轨道。由化合物成键情况，Y成6根键，一定位于第六主族，且X、Y同族，Y原子序数更大，所以Y是S，X是0。Z原子序数比S大，能形成+1价离子，位于第一主族，是K。阴离子为-1价，其中S为+6价，4个0一共呈-8价，可计算出W呈+1价，且原子序数小于0，只能是H。得到元素W、X、Y、Z分别为H、0、S、K。",
+          "srcLine": 61
+        },
+        {
+          "type": "text",
+          "text": "A、在化合物HS中，H为+1价，S为-2价，所以S元素颠覆性更强，错误",
+          "srcLine": 62
+        },
+        {
+          "type": "text",
+          "text": "B、两个化合物分别为亚硫酸和硫酸，硫酸为S的最高价氧化物对应的水化物，故酸性：亚硫酸<硫酸，错误",
+          "srcLine": 63
+        },
+        {
+          "type": "text",
+          "text": "C、H、0基态原子未成对电子数分别为1、2，前者小于后者，错误",
+          "srcLine": 64
+        },
+        {
+          "type": "text",
+          "text": "D、K的氧化物水溶液为KOH，呈碱性；Y的氧化物水溶液为亚硫酸或硫酸，呈酸性，故pH前者大于后者，正确故选D",
+          "srcLine": 65
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 1,
+        "options": 4,
+        "answer": 0,
+        "analysis": 0,
+        "total": 5
+      }
+    },
+    {
+      "question": 10,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "碱金属的液氨溶液含有的蓝色溶剂化电子是强还原剂。锂与液氨反应的装置如图（夹持装置略）下列说法错误的是（ ）",
+          "srcLine": 65
+        },
+        {
+          "type": "image",
+          "file": "055.jpg",
+          "width": 143,
+          "height": 62,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 65
+        },
+        {
+          "type": "image",
+          "file": "056.jpg",
+          "width": 465,
+          "height": 178,
+          "alt": "据图面：锂与液氨反应实验装置图（分液漏斗盛浓氨水，滴入碱石灰；经干燥管进入干冰-丙酮冷却体系（−77℃）中的双口烧瓶，瓶内有锂片；末端接干燥管）；未逐部件转写",
+          "role": "stem-figure",
+          "srcLine": 65
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A碱石灰有利于",
+                "srcLine": 65
+              },
+              {
+                "type": "image",
+                "file": "057.jpg",
+                "width": 77,
+                "height": 45,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 65
+              },
+              {
+                "type": "text",
+                "text": "逸出",
+                "srcLine": 65
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B锂片必须打磨出新鲜表面",
+                "srcLine": 65
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C干燥管中均可选用",
+                "srcLine": 65
+              },
+              {
+                "type": "image",
+                "file": "058.jpg",
+                "width": 62,
+                "height": 43,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 65
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D双口烧瓶中发生的变化是",
+                "srcLine": 65
+              },
+              {
+                "type": "image",
+                "file": "059.jpg",
+                "width": 380,
+                "height": 60,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 65
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "C",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "C",
+          "srcLine": 65
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了实验装置设计及制备过程分析",
+          "srcLine": 65
+        },
+        {
+          "type": "text",
+          "text": "A、碱石灰能够吸收浓氨水中的水分，且吸收后会放出大量热，能使浓氨水分解产生氨气，有利于氨气的产生和逸出，正确",
+          "srcLine": 66
+        },
+        {
+          "type": "text",
+          "text": "B、锂片放置时间过长，表面会形成氧化锂，阻碍锂与液氨的接触。打磨能够去除表面的氧化膜，有利于反应物直接接触和反应的进行，正确",
+          "srcLine": 67
+        },
+        {
+          "type": "text",
+          "text": "C、第一个干燥管是为了干燥氨气，氨气为碱性气体，五氧化二磷为酸性干燥剂，会吸收氨气使其无法参与后续反应。故第一个干燥管不能选用五氧化二磷，而末端是为了吸收尾气，可以选用五氧化二磷来吸收多余的氨气。错误",
+          "srcLine": 68
+        },
+        {
+          "type": "text",
+          "text": "D、本实验要得到的产物为",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "060.jpg",
+          "width": 118,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "，反应物为锂和液氨，故双口瓶中反应的方程式为",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "061.jpg",
+          "width": 369,
+          "height": 59,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "，正确故选C",
+          "srcLine": 69
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 2,
+        "options": 3,
+        "answer": 0,
+        "analysis": 2,
+        "total": 7
+      }
+    },
+    {
+      "question": 11,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "黄金按质量分数分级，纯金为",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "062.jpg",
+          "width": 57,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "。",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "063.jpg",
+          "width": 97,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "合金的三种晶胞结构如图，Ⅱ和Ⅲ是立方晶胞。下列说法错误的是（ ）",
+          "srcLine": 69
+        },
+        {
+          "type": "image",
+          "file": "064.jpg",
+          "width": 440,
+          "height": 108,
+          "alt": "据图面：Au–Cu 合金的三种晶胞结构图（I/II/III；图例：实心球 Au、空心球 Cu；I 为立方体顶点与体心，II 为顶点与面心，III 为顶点与内部/面心组合）；未逐个原子计数",
+          "role": "stem-figure",
+          "srcLine": 69
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "AI为",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "065.jpg",
+                "width": 52,
+                "height": 42,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              },
+              {
+                "type": "text",
+                "text": "金",
+                "srcLine": 69
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "BⅡ中",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "066.jpg",
+                "width": 48,
+                "height": 53,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              },
+              {
+                "type": "text",
+                "text": "的配位数是12",
+                "srcLine": 69
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "CI中最小核间距",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "067.jpg",
+                "width": 232,
+                "height": 44,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "DI、Ⅱ、Ⅲ中，",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "068.jpg",
+                "width": 58,
+                "height": 44,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              },
+              {
+                "type": "text",
+                "text": "与",
+                "srcLine": 69
+              },
+              {
+                "type": "image",
+                "file": "069.jpg",
+                "width": 54,
+                "height": 56,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 69
+              },
+              {
+                "type": "text",
+                "text": "原子个数比依次为1：1、1：3、3：1",
+                "srcLine": 69
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "C",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "C",
+          "srcLine": 69
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了晶胞结构及原子数目的计算方法",
+          "srcLine": 69
+        },
+        {
+          "type": "text",
+          "text": "A、由题知24K金质量分数100%，则18K金质量分数为75%。在I中，Au原子有1个，Cu原子在立方体八个顶点，有8×1/8=1个，数目比1：1。Au质量分数为",
+          "srcLine": 70
+        },
+        {
+          "type": "image",
+          "file": "070.jpg",
+          "width": 290,
+          "height": 31,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 70
+        },
+        {
+          "type": "text",
+          "text": "，正确",
+          "srcLine": 70
+        },
+        {
+          "type": "text",
+          "text": "B、Ⅱ中Au在立方体八个顶点，Cu位于面心，类似于二氧化碳晶胞结构，类比得距离Au最近的Cu有12个，即Au的配位数为12，正确",
+          "srcLine": 71
+        },
+        {
+          "type": "text",
+          "text": "C、设Ⅲ晶胞参数为a，即立方体边长为a，则最小核间距有：Au-Cu为面对角线的一半，即",
+          "srcLine": 72
+        },
+        {
+          "type": "image",
+          "file": "071.jpg",
+          "width": 47,
+          "height": 72,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 72
+        },
+        {
+          "type": "text",
+          "text": "；",
+          "srcLine": 72
+        },
+        {
+          "type": "image",
+          "file": "072.jpg",
+          "width": 87,
+          "height": 31,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 72
+        },
+        {
+          "type": "text",
+          "text": "也为面对角线的一半，故相等，错误",
+          "srcLine": 72
+        },
+        {
+          "type": "text",
+          "text": "D、在I中，Au原子有1个，Cu原子在立方体八个顶点，有",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "073.jpg",
+          "width": 129,
+          "height": 29,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，数目比1：1。Ⅱ中Au为",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "074.jpg",
+          "width": 129,
+          "height": 29,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，Cu为",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "075.jpg",
+          "width": 144,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，数目比1：3。Ⅲ中Au为",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "076.jpg",
+          "width": 144,
+          "height": 40,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，Cu为",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "077.jpg",
+          "width": 129,
+          "height": 29,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "个，数目比3：1，正确故选C",
+          "srcLine": 73
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 8,
+        "total": 16
+      }
+    },
+    {
+      "question": 12,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "image",
+          "file": "078.jpg",
+          "width": 50,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "在超高压下转化为平行六面体的",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "079.jpg",
+          "width": 48,
+          "height": 58,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "分子（如图）。下列说法错误的是（ ）",
+          "srcLine": 73
+        },
+        {
+          "type": "image",
+          "file": "080.jpg",
+          "width": 407,
+          "height": 185,
+          "alt": "据图面：O₈ 分子的平行六面体结构示意图（8 个 O 原子位于平行六面体顶点，以实线和虚线表示两种氧氧键）；未逐键转写",
+          "role": "stem-figure",
+          "srcLine": 73
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文选项（源文单字母后接文字/图片）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "081.jpg",
+                "width": 50,
+                "height": 56,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "和O8互为同素异形体",
+                "srcLine": 73
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "082.jpg",
+                "width": 48,
+                "height": 58,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "中存在不同的氧氧键",
+                "srcLine": 73
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "083.jpg",
+                "width": 50,
+                "height": 56,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "转化为",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "084.jpg",
+                "width": 48,
+                "height": 58,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "是熵减反应",
+                "srcLine": 73
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D常压低温下",
+                "srcLine": 73
+              },
+              {
+                "type": "image",
+                "file": "085.jpg",
+                "width": 48,
+                "height": 58,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 73
+              },
+              {
+                "type": "text",
+                "text": "能稳定存在",
+                "srcLine": 73
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "D",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "D",
+          "srcLine": 73
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题给出了特定反应，考查了同素异形体、物质结构和性质等知识点",
+          "srcLine": 73
+        },
+        {
+          "type": "text",
+          "text": "A、",
+          "srcLine": 74
+        },
+        {
+          "type": "image",
+          "file": "086.jpg",
+          "width": 34,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 74
+        },
+        {
+          "type": "text",
+          "text": "和0g是0元素形成的不同单质，两者互为同素异形体，正确",
+          "srcLine": 74
+        },
+        {
+          "type": "text",
+          "text": "B、0g分子为平行六面体，由其结构知，0中存在两种氧氧键，分别是上下底面中的氧氧键和上下底面间的氧氧键，正确",
+          "srcLine": 75
+        },
+        {
+          "type": "text",
+          "text": "C、超高压条件下，4分子",
+          "srcLine": 76
+        },
+        {
+          "type": "image",
+          "file": "087.jpg",
+          "width": 34,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 76
+        },
+        {
+          "type": "text",
+          "text": "生成1分子",
+          "srcLine": 76
+        },
+        {
+          "type": "image",
+          "file": "088.jpg",
+          "width": 40,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 76
+        },
+        {
+          "type": "text",
+          "text": "，反应气体分子数减少，是熵减反应，正确",
+          "srcLine": 76
+        },
+        {
+          "type": "text",
+          "text": "D、",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "089.jpg",
+          "width": 34,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "在超高压下转化成",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "090.jpg",
+          "width": 40,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "，则在常压低温下",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "091.jpg",
+          "width": 40,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "不能稳定存在，会转化成",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "092.jpg",
+          "width": 34,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "，错误故选D",
+          "srcLine": 77
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 3,
+        "options": 5,
+        "answer": 0,
+        "analysis": 7,
+        "total": 15
+      }
+    },
+    {
+      "question": 13,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "image",
+          "file": "093.jpg",
+          "width": 73,
+          "height": 55,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "气氛下，",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "094.jpg",
+          "width": 145,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "溶液中含铅物种的分布如图。纵坐标（",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "095.jpg",
+          "width": 26,
+          "height": 38,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "）为组分中铅占总铅的质量分数。已知",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "096.jpg",
+          "width": 388,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "，",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "097.jpg",
+          "width": 245,
+          "height": 38,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "098.jpg",
+          "width": 265,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "，",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "099.jpg",
+          "width": 252,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "。下列说法错误的是（ ）",
+          "srcLine": 77
+        },
+        {
+          "type": "image",
+          "file": "100.jpg",
+          "width": 274,
+          "height": 174,
+          "alt": "据图面：铅物种分布图（横轴 pH 约 4—10，纵轴 δ/% 约 0—100；曲线标注 Pb²⁺、Pb(OH)⁺、PbCO₃(s)、Pb(CO₃)₂²⁻）；未读点转写数值",
+          "role": "stem-figure",
+          "srcLine": 77
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文（源文单字母后接图/文字）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "101.jpg",
+                "width": 117,
+                "height": 53,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              },
+              {
+                "type": "text",
+                "text": "时，溶液中",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "102.jpg",
+                "width": 235,
+                "height": 78,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "103.jpg",
+                "width": 238,
+                "height": 48,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              },
+              {
+                "type": "text",
+                "text": "时，",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "104.jpg",
+                "width": 367,
+                "height": 67,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "105.jpg",
+                "width": 83,
+                "height": 52,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              },
+              {
+                "type": "text",
+                "text": "时，",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "106.jpg",
+                "width": 740,
+                "height": 71,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "107.jpg",
+                "width": 71,
+                "height": 51,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              },
+              {
+                "type": "text",
+                "text": "时，溶液中加入少量",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "108.jpg",
+                "width": 153,
+                "height": 45,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              },
+              {
+                "type": "text",
+                "text": "，",
+                "srcLine": 77
+              },
+              {
+                "type": "image",
+                "file": "109.jpg",
+                "width": 102,
+                "height": 55,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 77
+              },
+              {
+                "type": "text",
+                "text": "会溶解",
+                "srcLine": 77
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "C",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "C",
+          "srcLine": 77
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了溶液中的离子浓度分布及浓度比较，需要读出图中隐含的反应信息，会利用相应常数值进行计算",
+          "srcLine": 77
+        },
+        {
+          "type": "text",
+          "text": "A、由图可知，",
+          "srcLine": 78
+        },
+        {
+          "type": "image",
+          "file": "110.jpg",
+          "width": 116,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 78
+        },
+        {
+          "type": "text",
+          "text": "时",
+          "srcLine": 78
+        },
+        {
+          "type": "image",
+          "file": "111.jpg",
+          "width": 166,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 78
+        },
+        {
+          "type": "text",
+          "text": "，即",
+          "srcLine": 78
+        },
+        {
+          "type": "image",
+          "file": "112.jpg",
+          "width": 266,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 78
+        },
+        {
+          "type": "text",
+          "text": "，则",
+          "srcLine": 78
+        },
+        {
+          "type": "image",
+          "file": "113.jpg",
+          "width": 647,
+          "height": 89,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 78
+        },
+        {
+          "type": "text",
+          "text": "，正确",
+          "srcLine": 78
+        },
+        {
+          "type": "text",
+          "text": "B、由图可知，",
+          "srcLine": 79
+        },
+        {
+          "type": "image",
+          "file": "114.jpg",
+          "width": 189,
+          "height": 45,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 79
+        },
+        {
+          "type": "text",
+          "text": "时，溶液中还存在",
+          "srcLine": 79
+        },
+        {
+          "type": "image",
+          "file": "115.jpg",
+          "width": 108,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 79
+        },
+        {
+          "type": "text",
+          "text": "，根据",
+          "srcLine": 79
+        },
+        {
+          "type": "image",
+          "file": "116.jpg",
+          "width": 295,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 79
+        },
+        {
+          "type": "text",
+          "text": "和Pb守恒，溶液中",
+          "srcLine": 79
+        },
+        {
+          "type": "image",
+          "file": "117.jpg",
+          "width": 292,
+          "height": 52,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 79
+        },
+        {
+          "type": "text",
+          "text": "，正确",
+          "srcLine": 79
+        },
+        {
+          "type": "text",
+          "text": "C、溶液中的电荷守恒为",
+          "srcLine": 80
+        },
+        {
+          "type": "image",
+          "file": "118.jpg",
+          "width": 816,
+          "height": 45,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 80
+        },
+        {
+          "type": "text",
+          "text": "，pH=7时溶液中",
+          "srcLine": 80
+        },
+        {
+          "type": "image",
+          "file": "119.jpg",
+          "width": 174,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 80
+        },
+        {
+          "type": "text",
+          "text": "，则",
+          "srcLine": 80
+        },
+        {
+          "type": "image",
+          "file": "120.jpg",
+          "width": 762,
+          "height": 49,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 80
+        },
+        {
+          "type": "text",
+          "text": "，那么",
+          "srcLine": 80
+        },
+        {
+          "type": "image",
+          "file": "121.jpg",
+          "width": 686,
+          "height": 49,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 80
+        },
+        {
+          "type": "text",
+          "text": "，错误",
+          "srcLine": 80
+        },
+        {
+          "type": "text",
+          "text": "D、",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "122.jpg",
+          "width": 119,
+          "height": 51,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "溶液中",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "123.jpg",
+          "width": 87,
+          "height": 43,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "的水解平衡常数为",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "124.jpg",
+          "width": 489,
+          "height": 95,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "，",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "125.jpg",
+          "width": 117,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "溶液呈碱性，加入少量",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "126.jpg",
+          "width": 102,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "固体，溶液pH增大，",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "127.jpg",
+          "width": 91,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "转化成",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "128.jpg",
+          "width": 134,
+          "height": 46,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "而溶解，正确故选C",
+          "srcLine": 81
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 8,
+        "options": 9,
+        "answer": 0,
+        "analysis": 19,
+        "total": 36
+      }
+    },
+    {
+      "question": 14,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "我国科学家设计了一种双位点",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "129.jpg",
+          "width": 80,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "电催化剂，用",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "130.jpg",
+          "width": 107,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "和",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "131.jpg",
+          "width": 108,
+          "height": 49,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "电化学催化合成甘氨酸，原理如图，双极膜中",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "132.jpg",
+          "width": 64,
+          "height": 39,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "解离的",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "133.jpg",
+          "width": 43,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "和",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "134.jpg",
+          "width": 61,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "在电场作用下向两极迁移。已知在",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "135.jpg",
+          "width": 72,
+          "height": 38,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "溶液中，甲醛转化为",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "136.jpg",
+          "width": 138,
+          "height": 47,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "，存在平衡",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "137.jpg",
+          "width": 440,
+          "height": 49,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "。",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "138.jpg",
+          "width": 58,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "电极上发生的电子转移反应为",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "139.jpg",
+          "width": 405,
+          "height": 60,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "。下列说法错误的是（ ）",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "140.jpg",
+          "width": 576,
+          "height": 233,
+          "alt": "据图面：电化学装置原理图（外接电源；左侧 PbCu 电极浸于 H₂SO₄ 溶液，右侧 Cu 电极浸于 KOH 溶液，中间为双极膜；左侧附 Pb 面 / Cu 面两步表面转化示意）；未逐字转写",
+          "role": "stem-figure",
+          "srcLine": 81
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内图文（源文单字母后接图/文字）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A电解一段时间后阳极区",
+                "srcLine": 81
+              },
+              {
+                "type": "image",
+                "file": "141.jpg",
+                "width": 109,
+                "height": 63,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 81
+              },
+              {
+                "type": "text",
+                "text": "减小",
+                "srcLine": 81
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B理论上生成",
+                "srcLine": 81
+              },
+              {
+                "type": "image",
+                "file": "142.jpg",
+                "width": 336,
+                "height": 51,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 81
+              },
+              {
+                "type": "text",
+                "text": "双极膜中有",
+                "srcLine": 81
+              },
+              {
+                "type": "image",
+                "file": "143.jpg",
+                "width": 155,
+                "height": 55,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-formula",
+                "srcLine": 81
+              },
+              {
+                "type": "text",
+                "text": "解离",
+                "srcLine": 81
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C阳极总反应式为",
+                "srcLine": 81
+              },
+              {
+                "type": "image",
+                "file": "144.jpg",
+                "width": 758,
+                "height": 60,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-equation",
+                "srcLine": 81
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D阴极区存在反应",
+                "srcLine": 81
+              },
+              {
+                "type": "image",
+                "file": "145.jpg",
+                "width": 659,
+                "height": 67,
+                "alt": "公式/符号片段（源图，未转写）",
+                "role": "option-equation",
+                "srcLine": 81
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "B",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 81
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题考查了电解池有关概念及陌生方程式书写首先，有外接电源，所以本题是一个电解池。根据",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "146.jpg",
+          "width": 76,
+          "height": 34,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "和Cu两个电极区域反应物和产物的价态升降，可知：左侧电极上发生还原反应，为阴极区；右侧为阳极区。阴极区反应物为",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "147.jpg",
+          "width": 156,
+          "height": 105,
+          "alt": "据图面：二维键线结构式（HO–C(=O)–C(=O)–OH 形态，草酸类二羧酸骨架）；未逐原子转写",
+          "role": "analysis-structure",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "148.jpg",
+          "width": 141,
+          "height": 56,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "，生成物为",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "149.jpg",
+          "width": 193,
+          "height": 93,
+          "alt": "据图面：二维结构式（HO–C(=O)–CH₂–N⁺H₃ 形态的氨基酸两性离子）；未逐原子转写",
+          "role": "analysis-structure",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "，可知总反应方程式为①",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "150.jpg",
+          "width": 211,
+          "height": 117,
+          "alt": "据图面：二维键线结构式（HO–C(=O)–C(=O)–OH 形态，草酸类二羧酸骨架）；未逐原子转写",
+          "role": "analysis-structure",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "151.jpg",
+          "width": 329,
+          "height": 68,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-equation",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "152.jpg",
+          "width": 177,
+          "height": 105,
+          "alt": "据图面：二维结构式（HO–C(=O)–CH₂–N⁺H₃ 形态的氨基酸两性离子）；未逐原子转写",
+          "role": "analysis-structure",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "153.jpg",
+          "width": 145,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "阳极区反应物为",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "154.jpg",
+          "width": 190,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "生成物为",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "155.jpg",
+          "width": 216,
+          "height": 53,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "方程式为②",
+          "srcLine": 81
+        },
+        {
+          "type": "image",
+          "file": "156.jpg",
+          "width": 889,
+          "height": 73,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-equation",
+          "srcLine": 81
+        },
+        {
+          "type": "text",
+          "text": "A、阴极区每发生",
+          "srcLine": 82
+        },
+        {
+          "type": "image",
+          "file": "157.jpg",
+          "width": 81,
+          "height": 33,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 82
+        },
+        {
+          "type": "text",
+          "text": "反应，传递6个电子，阳极区发生",
+          "srcLine": 82
+        },
+        {
+          "type": "image",
+          "file": "158.jpg",
+          "width": 79,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 82
+        },
+        {
+          "type": "text",
+          "text": "反应，双极膜解离出",
+          "srcLine": 82
+        },
+        {
+          "type": "image",
+          "file": "159.jpg",
+          "width": 107,
+          "height": 32,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 82
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 82
+        },
+        {
+          "type": "image",
+          "file": "160.jpg",
+          "width": 127,
+          "height": 34,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 82
+        },
+        {
+          "type": "text",
+          "text": "分别移向阴极区和阳极区。阳极区消耗KOH溶液中的OH-共12mol，得到解离出的OH-共删除6mol，仍然是净减少6mol，正确",
+          "srcLine": 82
+        },
+        {
+          "type": "text",
+          "text": "B、消耗",
+          "srcLine": 83
+        },
+        {
+          "type": "image",
+          "file": "161.jpg",
+          "width": 120,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 83
+        },
+        {
+          "type": "text",
+          "text": "，故有",
+          "srcLine": 83
+        },
+        {
+          "type": "image",
+          "file": "162.jpg",
+          "width": 86,
+          "height": 41,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 83
+        },
+        {
+          "type": "text",
+          "text": "水解离，错误",
+          "srcLine": 83
+        },
+        {
+          "type": "text",
+          "text": "C、见分析，正确",
+          "srcLine": 84
+        },
+        {
+          "type": "text",
+          "text": "D、在Pb电极上，",
+          "srcLine": 85
+        },
+        {
+          "type": "image",
+          "file": "163.jpg",
+          "width": 106,
+          "height": 48,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 85
+        },
+        {
+          "type": "text",
+          "text": "失去一个氧原子，被还原，得到",
+          "srcLine": 85
+        },
+        {
+          "type": "image",
+          "file": "164.jpg",
+          "width": 152,
+          "height": 42,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 85
+        },
+        {
+          "type": "text",
+          "text": "，可以写出方程式",
+          "srcLine": 85
+        },
+        {
+          "type": "image",
+          "file": "165.jpg",
+          "width": 601,
+          "height": 44,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "analysis-formula",
+          "srcLine": 85
+        },
+        {
+          "type": "text",
+          "text": "，正确故选B",
+          "srcLine": 85
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 12,
+        "options": 5,
+        "answer": 0,
+        "analysis": 20,
+        "total": 37
+      }
+    },
+    {
+      "question": 15,
+      "type": "单选题",
+      "score": 3,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "科学家合成了一种如图所示的纳米“分子客车”，能装载多种稠环芳香烃。三种芳烃与“分子客车”的结合常数（值越大越稳定）见表。下列说法错误的是（ ）",
+          "srcLine": 85
+        },
+        {
+          "type": "image",
+          "file": "166.jpg",
+          "width": 432,
+          "height": 173,
+          "alt": "据图面：纳米“分子客车”结构示意图（上下两层平行的环状分子骨架，顶部标注横向尺寸 2.2 nm，左侧标注层间距 0.7 nm，右端标注 4+ 电荷）；未逐原子转写",
+          "role": "stem-figure",
+          "srcLine": 85
+        },
+        {
+          "type": "image",
+          "file": "167.jpg",
+          "width": 613,
+          "height": 177,
+          "alt": "据图面：三种芳烃与“分子客车”的结合常数表（表头：芳烃、结构、结合常数；列为芘 385、并四苯 3764、蔻 176000，各配稠环芳烃结构简图）；数值按图面读取，结构未逐原子转写",
+          "role": "stem-figure",
+          "srcLine": 85
+        }
+      ],
+      "options": {
+        "kind": "inline-options",
+        "label": "A–D 行内文字选项（源文单字母后接文字，空格分隔）",
+        "items": [
+          {
+            "label": "A",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A芳烃与“分子客车”可通过分子间相互作用形成超分子",
+                "srcLine": 85
+              }
+            ]
+          },
+          {
+            "label": "B",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "B并四苯直立装载与平躺装载的稳定性基本相同",
+                "srcLine": 85
+              }
+            ]
+          },
+          {
+            "label": "C",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "C从分子大小适配看“分子客车”可装载2个芘",
+                "srcLine": 85
+              }
+            ]
+          },
+          {
+            "label": "D",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "D芳烃元电子数越多越有利于和“分子客车”的结合",
+                "srcLine": 85
+              }
+            ]
+          }
+        ]
+      },
+      "subQuestions": [],
+      "answer": "B",
+      "answerKind": "single-choice",
+      "answerBlocks": [
+        {
+          "type": "text",
+          "text": "B",
+          "srcLine": 85
+        }
+      ],
+      "analysisBlocks": [
+        {
+          "type": "text",
+          "text": "本题通过提供新型有机分子，考查了阅读和获取信息的能力",
+          "srcLine": 85
+        },
+        {
+          "type": "text",
+          "text": "A、“分子客车”能装载多种稠环芳香烃，故芳烃与“分子客车”通过分子间作用力形成分子聚集体——超分子，正确",
+          "srcLine": 86
+        },
+        {
+          "type": "text",
+          "text": "B、从长的方向观察，“分子客车”有与并四苯分子适配的结构，从高的方向观察则缺少合适结构，故平躺装载的稳定性大于直立装载的稳定性，错误",
+          "srcLine": 87
+        },
+        {
+          "type": "text",
+          "text": "C、芘与“分子客车”中中间部分结构大小适配，故从分子大小适配看“分子客车”可装载2个芘，正确",
+          "srcLine": 88
+        },
+        {
+          "type": "text",
+          "text": "D、读表，芘、并四苯、蔻中π电子数逐渐增多，与“分子客车”的结合常数逐渐增大，而结合常数越大越稳定，故芳烃π电子数越多越有利于和“分子客车”结合，正确故选B",
+          "srcLine": 89
+        }
+      ],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 2,
+        "options": 0,
+        "answer": 0,
+        "analysis": 0,
+        "total": 2
+      }
+    },
+    {
+      "question": 16,
+      "type": "简答题",
+      "score": 13,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "铍用于宇航器件的构筑。一种从其铝硅酸盐",
+          "srcLine": 89
+        },
+        {
+          "type": "image",
+          "file": "168.jpg",
+          "width": 247,
+          "height": 63,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 89
+        },
+        {
+          "type": "text",
+          "text": "中提取铍的路径为：",
+          "srcLine": 89
+        },
+        {
+          "type": "image",
+          "file": "169.jpg",
+          "width": 576,
+          "height": 112,
+          "alt": "据图面：从铝硅酸盐提取铍的工艺流程图（Be₃Al₂(SiO₃)₆ → 热熔冷却 → 玻璃态 → 稀硫酸酸浸过滤 → 滤液1 → 含HA的煤油萃取分液 → 有机相 → 过量NaOH反萃取分液 → 水相2 → 加热过滤 → Be(OH)₂ → … → Be；分支标注：滤渣、水相1、含NaA的煤油、滤液2）；未逐字转写",
+          "role": "stem-figure",
+          "srcLine": 89
+        },
+        {
+          "type": "text",
+          "text": "已知：",
+          "srcLine": 89
+        },
+        {
+          "type": "image",
+          "file": "170.jpg",
+          "width": 514,
+          "height": 74,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 89
+        },
+        {
+          "type": "text",
+          "text": "回答下列问题：",
+          "srcLine": 89
+        }
+      ],
+      "options": null,
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "基态",
+              "srcLine": 91
+            },
+            {
+              "type": "image",
+              "file": "171.jpg",
+              "width": 78,
+              "height": 64,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 91
+            },
+            {
+              "type": "text",
+              "text": "的轨道表示式为______________________。",
+              "srcLine": 91
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "image",
+              "file": "182.jpg",
+              "width": 97,
+              "height": 141,
+              "alt": "据图面：1s 轨道表示式（方框内一对自旋相反的箭头 ↑↓，框下标注 1s）",
+              "role": "answer-orbital",
+              "srcLine": 103
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "基态",
+              "srcLine": 115
+            },
+            {
+              "type": "image",
+              "file": "185.jpg",
+              "width": 55,
+              "height": 34,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 115
+            },
+            {
+              "type": "text",
+              "text": "电子排布为",
+              "srcLine": 115
+            },
+            {
+              "type": "image",
+              "file": "186.jpg",
+              "width": 72,
+              "height": 47,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 115
+            },
+            {
+              "type": "text",
+              "text": "，由泡利原理得为",
+              "srcLine": 115
+            },
+            {
+              "type": "image",
+              "file": "187.jpg",
+              "width": 65,
+              "height": 113,
+              "alt": "据图面：1s 轨道表示式（方框内一对自旋相反的箭头 ↑↓，框下标注 1s）",
+              "role": "analysis-orbital",
+              "srcLine": 115
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "为了从“热熔、冷却”步骤得到玻璃态，冷却过程的特点是______________________。",
+              "srcLine": 93
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "短时间快速冷却",
+              "srcLine": 105
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "熔融态物质冷却凝固时，缓慢冷却会形成晶体，快速冷却会形成非晶态，即玻璃态。所以要想从“热熔、冷却”中得到玻璃态，需要短时间快速冷却。",
+              "srcLine": 117
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "“萃取分液”的目的是分离",
+              "srcLine": 95
+            },
+            {
+              "type": "image",
+              "file": "172.jpg",
+              "width": 78,
+              "height": 64,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 95
+            },
+            {
+              "type": "text",
+              "text": "和",
+              "srcLine": 95
+            },
+            {
+              "type": "image",
+              "file": "173.jpg",
+              "width": 72,
+              "height": 56,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 95
+            },
+            {
+              "type": "text",
+              "text": "，向过量烧碱溶液中逐滴加入少量“水相1”的溶液，观察到的现象是______________________。",
+              "srcLine": 95
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "发生酸碱中和反应，无明显现象",
+              "srcLine": 107
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "“滤液1”中有",
+              "srcLine": 119
+            },
+            {
+              "type": "image",
+              "file": "188.jpg",
+              "width": 63,
+              "height": 49,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 119
+            },
+            {
+              "type": "text",
+              "text": "和",
+              "srcLine": 119
+            },
+            {
+              "type": "image",
+              "file": "189.jpg",
+              "width": 61,
+              "height": 50,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 119
+            },
+            {
+              "type": "text",
+              "text": "，加入含HA的煤油将",
+              "srcLine": 119
+            },
+            {
+              "type": "image",
+              "file": "190.jpg",
+              "width": 67,
+              "height": 43,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 119
+            },
+            {
+              "type": "text",
+              "text": "萃取到有机相中，则水相1中含有",
+              "srcLine": 119
+            },
+            {
+              "type": "image",
+              "file": "191.jpg",
+              "width": 57,
+              "height": 34,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 119
+            },
+            {
+              "type": "text",
+              "text": "，则向过量烧碱的溶液中逐滴加入少量水相1的溶液，可观察到的现象为：无明显现象",
+              "srcLine": 119
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "写出反萃取生成",
+              "srcLine": 97
+            },
+            {
+              "type": "image",
+              "file": "174.jpg",
+              "width": 206,
+              "height": 48,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 97
+            },
+            {
+              "type": "text",
+              "text": "的化学方程式______________________。“滤液2”可以进入______步骤再利用。",
+              "srcLine": 97
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "image",
+              "file": "183.jpg",
+              "width": 755,
+              "height": 43,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 109
+            },
+            {
+              "type": "text",
+              "text": "；反萃取分液",
+              "srcLine": 109
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "方程式根据反应物和生成物进行配平。水相2中含",
+              "srcLine": 121
+            },
+            {
+              "type": "image",
+              "file": "192.jpg",
+              "width": 60,
+              "height": 49,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 121
+            },
+            {
+              "type": "text",
+              "text": "和",
+              "srcLine": 121
+            },
+            {
+              "type": "image",
+              "file": "193.jpg",
+              "width": 68,
+              "height": 56,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 121
+            },
+            {
+              "type": "text",
+              "text": "，加热过滤后，不再有Be元素，只剩下钠离子和氢氧根，也就是",
+              "srcLine": 121
+            },
+            {
+              "type": "image",
+              "file": "194.jpg",
+              "width": 81,
+              "height": 46,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 121
+            },
+            {
+              "type": "text",
+              "text": "，可以在反萃取分液步再利用",
+              "srcLine": 121
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 5,
+          "label": "（5）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "电解熔融氯化铍制备金属铍时，加入氯化钠的主要作用是______________________。",
+              "srcLine": 99
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "增加熔融氯化铍的导电性",
+              "srcLine": 111
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "氯化铍的共价性较强，电解熔融氯化铍制备金属铍时，加入氯化钠的主要作用为增强熔融氯化铍的导电性。",
+              "srcLine": 123
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 6,
+          "label": "（6）",
+          "stemBlocks": [
+            {
+              "type": "image",
+              "file": "175.jpg",
+              "width": 144,
+              "height": 51,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 101
+            },
+            {
+              "type": "text",
+              "text": "与醋酸反应得到某含4个",
+              "srcLine": 101
+            },
+            {
+              "type": "image",
+              "file": "176.jpg",
+              "width": 49,
+              "height": 43,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 101
+            },
+            {
+              "type": "text",
+              "text": "的配合物，4个",
+              "srcLine": 101
+            },
+            {
+              "type": "image",
+              "file": "177.jpg",
+              "width": 46,
+              "height": 41,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 101
+            },
+            {
+              "type": "text",
+              "text": "位于以1个O原子为中心的四面体的4个顶点，且每个",
+              "srcLine": 101
+            },
+            {
+              "type": "image",
+              "file": "178.jpg",
+              "width": 49,
+              "height": 44,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 101
+            },
+            {
+              "type": "text",
+              "text": "的配位环境相同，",
+              "srcLine": 101
+            },
+            {
+              "type": "image",
+              "file": "179.jpg",
+              "width": 46,
+              "height": 41,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 101
+            },
+            {
+              "type": "text",
+              "text": "与",
+              "srcLine": 101
+            },
+            {
+              "type": "image",
+              "file": "180.jpg",
+              "width": 43,
+              "height": 39,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 101
+            },
+            {
+              "type": "text",
+              "text": "间通过",
+              "srcLine": 101
+            },
+            {
+              "type": "image",
+              "file": "181.jpg",
+              "width": 150,
+              "height": 37,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 101
+            },
+            {
+              "type": "text",
+              "text": "相连，其化学式为______________________。",
+              "srcLine": 101
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "image",
+              "file": "184.jpg",
+              "width": 241,
+              "height": 44,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 113
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "该配合物中有四个铍位于四面体的四个顶点上，四面体中心只有一个0，Be与Be之间总共有六个",
+              "srcLine": 125
+            },
+            {
+              "type": "image",
+              "file": "195.jpg",
+              "width": 155,
+              "height": 42,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 125
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        }
+      ],
+      "answer": null,
+      "answerKind": "reference-answer",
+      "answerBlocks": [],
+      "analysisBlocks": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 14,
+        "options": 0,
+        "answer": 3,
+        "analysis": 11,
+        "total": 28
+      }
+    },
+    {
+      "question": 17,
+      "type": "简答题",
+      "score": 14,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "用",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "196.jpg",
+          "width": 116,
+          "height": 60,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "和焦炭为原料，经反应I、Ⅱ得到",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "197.jpg",
+          "width": 83,
+          "height": 60,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "，再制备乙炔是我国科研人员提出的绿色环保新路线。反应I：",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "198.jpg",
+          "width": 570,
+          "height": 64,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "反应II：",
+          "srcLine": 125
+        },
+        {
+          "type": "image",
+          "file": "199.jpg",
+          "width": 554,
+          "height": 64,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 125
+        },
+        {
+          "type": "text",
+          "text": "回答下列问题：",
+          "srcLine": 125
+        }
+      ],
+      "options": null,
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "写出",
+              "srcLine": 127
+            },
+            {
+              "type": "image",
+              "file": "200.jpg",
+              "width": 83,
+              "height": 60,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 127
+            },
+            {
+              "type": "text",
+              "text": "与水反应的化学方程式______________________。",
+              "srcLine": 127
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "image",
+              "file": "220.jpg",
+              "width": 446,
+              "height": 41,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 133
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "image",
+              "file": "228.jpg",
+              "width": 446,
+              "height": 41,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 139
+            },
+            {
+              "type": "text",
+              "text": "Ba、Ca元素同主族，所以",
+              "srcLine": 139
+            },
+            {
+              "type": "image",
+              "file": "229.jpg",
+              "width": 77,
+              "height": 56,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 139
+            },
+            {
+              "type": "text",
+              "text": "与水的反应和",
+              "srcLine": 139
+            },
+            {
+              "type": "image",
+              "file": "230.jpg",
+              "width": 84,
+              "height": 54,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 139
+            },
+            {
+              "type": "text",
+              "text": "与水的反应相似，其反应的化学方程式为",
+              "srcLine": 139
+            },
+            {
+              "type": "image",
+              "file": "231.jpg",
+              "width": 444,
+              "height": 70,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 139
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "已知",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "201.jpg",
+              "width": 164,
+              "height": 65,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "、",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "202.jpg",
+              "width": 174,
+              "height": 81,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "（n是",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "203.jpg",
+              "width": 65,
+              "height": 59,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "的化学计量系数）。反应、Ⅱ的",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "204.jpg",
+              "width": 67,
+              "height": 51,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "与温度的关系曲线见图1。",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "205.jpg",
+              "width": 599,
+              "height": 263,
+              "alt": "据图面：图1 lgK 与 T 的关系曲线（横轴 T/K 约 1200—2000，纵轴 lgK 约 -4—4；实线标注反应I并标出 (1320, 0)、(1585, 2.5)，虚线标注反应II并标出 (1585, -1.5)）；图2 BaC₂产率与时间的关系曲线（横轴时间 t₁—t₃，纵轴 BaC₂产率/% 0—100；实线 1823 K 升至接近 100%，虚线 1400 K 接近 0）；未读点转写数值",
+              "role": "stem-figure",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "①反应",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "206.jpg",
+              "width": 498,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "在1585K的",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "207.jpg",
+              "width": 72,
+              "height": 51,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "_________",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "208.jpg",
+              "width": 60,
+              "height": 44,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "。②保持1320K不变，假定恒容容器中只发生反应1，达到平衡时",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "209.jpg",
+              "width": 71,
+              "height": 36,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "__________",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "210.jpg",
+              "width": 45,
+              "height": 47,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "，若将容器体积压缩到原来的",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "211.jpg",
+              "width": 28,
+              "height": 78,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "，重新建立平衡后",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "212.jpg",
+              "width": 71,
+              "height": 36,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "__________",
+              "srcLine": 129
+            },
+            {
+              "type": "image",
+              "file": "213.jpg",
+              "width": 45,
+              "height": 47,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 129
+            },
+            {
+              "type": "text",
+              "text": "。",
+              "srcLine": 129
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "①",
+              "srcLine": 135
+            },
+            {
+              "type": "image",
+              "file": "221.jpg",
+              "width": 66,
+              "height": 50,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 135
+            },
+            {
+              "type": "text",
+              "text": "②",
+              "srcLine": 135
+            },
+            {
+              "type": "image",
+              "file": "222.jpg",
+              "width": 66,
+              "height": 46,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 135
+            },
+            {
+              "type": "text",
+              "text": "③",
+              "srcLine": 135
+            },
+            {
+              "type": "image",
+              "file": "223.jpg",
+              "width": 66,
+              "height": 46,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 135
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "①反应I+II有：",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "232.jpg",
+              "width": 452,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            },
+            {
+              "type": "text",
+              "text": "常数",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "233.jpg",
+              "width": 293,
+              "height": 65,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            },
+            {
+              "type": "text",
+              "text": "且在1585K时，由图1，",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "234.jpg",
+              "width": 285,
+              "height": 53,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            },
+            {
+              "type": "text",
+              "text": "，代入有",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "235.jpg",
+              "width": 277,
+              "height": 57,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            },
+            {
+              "type": "text",
+              "text": "即",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "236.jpg",
+              "width": 193,
+              "height": 53,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            },
+            {
+              "type": "text",
+              "text": "②由图1,1320K时",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "237.jpg",
+              "width": 97,
+              "height": 48,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            },
+            {
+              "type": "text",
+              "text": "，由",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "238.jpg",
+              "width": 385,
+              "height": 68,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            },
+            {
+              "type": "text",
+              "text": "，故",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "239.jpg",
+              "width": 157,
+              "height": 45,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            },
+            {
+              "type": "text",
+              "text": "③K只受温度影响，故改变客积不会改变最终平衡时的状态，",
+              "srcLine": 141
+            },
+            {
+              "type": "image",
+              "file": "240.jpg",
+              "width": 160,
+              "height": 45,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 141
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "恒压容器中，焦炭与",
+              "srcLine": 131
+            },
+            {
+              "type": "image",
+              "file": "214.jpg",
+              "width": 94,
+              "height": 42,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 131
+            },
+            {
+              "type": "text",
+              "text": "的物质的量之比为4：1，",
+              "srcLine": 131
+            },
+            {
+              "type": "image",
+              "file": "215.jpg",
+              "width": 44,
+              "height": 35,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 131
+            },
+            {
+              "type": "text",
+              "text": "为载气。400K和1823K下，",
+              "srcLine": 131
+            },
+            {
+              "type": "image",
+              "file": "216.jpg",
+              "width": 72,
+              "height": 55,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 131
+            },
+            {
+              "type": "text",
+              "text": "产率随时间的关系曲线依实验数据拟合得到图2（不考虑接触面积的影响）。①初始温度为900K，缓慢加热至1400K时，实验表明",
+              "srcLine": 131
+            },
+            {
+              "type": "image",
+              "file": "217.jpg",
+              "width": 94,
+              "height": 42,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 131
+            },
+            {
+              "type": "text",
+              "text": "己全部消耗，此时反应体系中含",
+              "srcLine": 131
+            },
+            {
+              "type": "image",
+              "file": "218.jpg",
+              "width": 50,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 131
+            },
+            {
+              "type": "text",
+              "text": "物种为___________。②",
+              "srcLine": 131
+            },
+            {
+              "type": "image",
+              "file": "219.jpg",
+              "width": 99,
+              "height": 37,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 131
+            },
+            {
+              "type": "text",
+              "text": "下，反应速率的变化特点为___________，其原因是______________________。",
+              "srcLine": 131
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "①",
+              "srcLine": 137
+            },
+            {
+              "type": "image",
+              "file": "224.jpg",
+              "width": 65,
+              "height": 41,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 137
+            },
+            {
+              "type": "text",
+              "text": "②速率不变至",
+              "srcLine": 137
+            },
+            {
+              "type": "image",
+              "file": "225.jpg",
+              "width": 90,
+              "height": 56,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 137
+            },
+            {
+              "type": "text",
+              "text": "产率接近100%③容器中只有反应Ⅱ：",
+              "srcLine": 137
+            },
+            {
+              "type": "image",
+              "file": "226.jpg",
+              "width": 481,
+              "height": 45,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 137
+            },
+            {
+              "type": "text",
+              "text": "，反应条件恒温1823K、恒压，且该反应只有CO为气态，据",
+              "srcLine": 137
+            },
+            {
+              "type": "image",
+              "file": "227.jpg",
+              "width": 146,
+              "height": 90,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 137
+            },
+            {
+              "type": "text",
+              "text": "知，CO的压强为定值，所以化学反应速率不变",
+              "srcLine": 137
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "①由图2可知，1400K时，",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "241.jpg",
+              "width": 68,
+              "height": 42,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "的产率为0，即没有",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "242.jpg",
+              "width": 68,
+              "height": 42,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "，又实验表明",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "243.jpg",
+              "width": 128,
+              "height": 53,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "已全部消耗，所以此时反应体系中含Ba物种为",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "244.jpg",
+              "width": 51,
+              "height": 30,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "；②图像显示，1823K时",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "245.jpg",
+              "width": 56,
+              "height": 38,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "的产率随时间由0开始呈直线增加到接近100%，说明该反应速率为一个定值，即速率保持不变；1400K时碳酸钡已全部消耗，此时反应体系的含钡物种只有氧化钡，即只有反应Ⅱ：",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "246.jpg",
+              "width": 472,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "，反应条件恒温1823K、恒压，且该反应只有",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "247.jpg",
+              "width": 60,
+              "height": 47,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "为气态，据",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "248.jpg",
+              "width": 123,
+              "height": 65,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "可知，",
+              "srcLine": 143
+            },
+            {
+              "type": "image",
+              "file": "249.jpg",
+              "width": 60,
+              "height": 47,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 143
+            },
+            {
+              "type": "text",
+              "text": "的压强为定值，所以化学反应速率不变。",
+              "srcLine": 143
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        }
+      ],
+      "answer": null,
+      "answerKind": "reference-answer",
+      "answerBlocks": [],
+      "analysisBlocks": [],
+      "missingAnalysisItems": [],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 24,
+        "options": 0,
+        "answer": 8,
+        "analysis": 22,
+        "total": 54
+      }
+    },
+    {
+      "question": 18,
+      "type": "简答题",
+      "score": 14,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "学习小组为探究",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "250.jpg",
+          "width": 62,
+          "height": 50,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "、",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "251.jpg",
+          "width": 68,
+          "height": 51,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "能否催化",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "252.jpg",
+          "width": 84,
+          "height": 49,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "的分解及相关性质，室温下进行了实验I~IV。已知：",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "253.jpg",
+          "width": 181,
+          "height": 72,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为粉红色、",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "254.jpg",
+          "width": 161,
+          "height": 68,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为蓝色、",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "255.jpg",
+          "width": 177,
+          "height": 53,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为红色、",
+          "srcLine": 143
+        },
+        {
+          "type": "image",
+          "file": "256.jpg",
+          "width": 183,
+          "height": 65,
+          "alt": "公式/符号片段（源图，未转写）",
+          "role": "stem-formula",
+          "srcLine": 143
+        },
+        {
+          "type": "text",
+          "text": "为墨绿色。回答下列问题：",
+          "srcLine": 143
+        }
+      ],
+      "options": null,
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "配制",
+              "srcLine": 145
+            },
+            {
+              "type": "image",
+              "file": "257.jpg",
+              "width": 177,
+              "height": 56,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 145
+            },
+            {
+              "type": "text",
+              "text": "的",
+              "srcLine": 145
+            },
+            {
+              "type": "image",
+              "file": "258.jpg",
+              "width": 101,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 145
+            },
+            {
+              "type": "text",
+              "text": "溶液，需要用到下列仪器中的___________（填标号）。a．",
+              "srcLine": 145
+            },
+            {
+              "type": "image",
+              "file": "259.jpg",
+              "width": 82,
+              "height": 134,
+              "alt": "据图面：实验仪器图（带塞圆底烧瓶，选项 a）；未转写文字",
+              "role": "stem-figure",
+              "srcLine": 145
+            },
+            {
+              "type": "text",
+              "text": "b．",
+              "srcLine": 145
+            },
+            {
+              "type": "image",
+              "file": "260.jpg",
+              "width": 66,
+              "height": 164,
+              "alt": "据图面：实验仪器图（带塞容量瓶，选项 b）；未转写文字",
+              "role": "stem-figure",
+              "srcLine": 145
+            },
+            {
+              "type": "text",
+              "text": "c．",
+              "srcLine": 145
+            },
+            {
+              "type": "image",
+              "file": "261.jpg",
+              "width": 42,
+              "height": 150,
+              "alt": "据图面：实验仪器图（胶头滴管，选项 c）；未转写文字",
+              "role": "stem-figure",
+              "srcLine": 145
+            },
+            {
+              "type": "text",
+              "text": "d．",
+              "srcLine": 145
+            },
+            {
+              "type": "image",
+              "file": "262.jpg",
+              "width": 60,
+              "height": 138,
+              "alt": "据图面：实验仪器图（试管，选项 d）；未转写文字",
+              "role": "stem-figure",
+              "srcLine": 145
+            },
+            {
+              "type": "image",
+              "file": "263.jpg",
+              "width": 665,
+              "height": 223,
+              "alt": "据图面：实验 I/II/III 三栏实验表（上行操作示意、下行现象：实验I无明显变化；实验II溶液变为红色并伴有气泡产生；实验III溶液变为墨绿色并持续产生能使带火星木条复燃的气体）；未逐字转写",
+              "role": "stem-figure",
+              "srcLine": 145
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "b、c；",
+              "srcLine": 153
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "容量瓶、胶头滴管是配制溶液时需要的仪器",
+              "srcLine": 161
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "实验I表明",
+              "srcLine": 147
+            },
+            {
+              "type": "image",
+              "file": "264.jpg",
+              "width": 194,
+              "height": 63,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 147
+            },
+            {
+              "type": "text",
+              "text": "___________（填“能”或“不能”）催化",
+              "srcLine": 147
+            },
+            {
+              "type": "image",
+              "file": "265.jpg",
+              "width": 75,
+              "height": 43,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 147
+            },
+            {
+              "type": "text",
+              "text": "的分解。实验Ⅱ中",
+              "srcLine": 147
+            },
+            {
+              "type": "image",
+              "file": "266.jpg",
+              "width": 90,
+              "height": 44,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 147
+            },
+            {
+              "type": "text",
+              "text": "大大过量的原因是______________________。实验Ⅲ初步表明",
+              "srcLine": 147
+            },
+            {
+              "type": "image",
+              "file": "267.jpg",
+              "width": 189,
+              "height": 74,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 147
+            },
+            {
+              "type": "text",
+              "text": "能催化",
+              "srcLine": 147
+            },
+            {
+              "type": "image",
+              "file": "268.jpg",
+              "width": 81,
+              "height": 47,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 147
+            },
+            {
+              "type": "text",
+              "text": "的分解，写出",
+              "srcLine": 147
+            },
+            {
+              "type": "image",
+              "file": "269.jpg",
+              "width": 76,
+              "height": 44,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 147
+            },
+            {
+              "type": "text",
+              "text": "在实验Ⅲ中所发生反应的离子方程式______________________、______________________。",
+              "srcLine": 147
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "①不能②",
+              "srcLine": 155
+            },
+            {
+              "type": "image",
+              "file": "275.jpg",
+              "width": 82,
+              "height": 70,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 155
+            },
+            {
+              "type": "text",
+              "text": "与",
+              "srcLine": 155
+            },
+            {
+              "type": "image",
+              "file": "276.jpg",
+              "width": 58,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 155
+            },
+            {
+              "type": "text",
+              "text": "按物质的量之比 4：1 发生反应",
+              "srcLine": 155
+            },
+            {
+              "type": "image",
+              "file": "277.jpg",
+              "width": 575,
+              "height": 58,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 155
+            },
+            {
+              "type": "text",
+              "text": "，实验中",
+              "srcLine": 155
+            },
+            {
+              "type": "image",
+              "file": "278.jpg",
+              "width": 84,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 155
+            },
+            {
+              "type": "text",
+              "text": "与",
+              "srcLine": 155
+            },
+            {
+              "type": "image",
+              "file": "279.jpg",
+              "width": 64,
+              "height": 54,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 155
+            },
+            {
+              "type": "text",
+              "text": "的物质的量之比为 32：3③",
+              "srcLine": 155
+            },
+            {
+              "type": "image",
+              "file": "280.jpg",
+              "width": 692,
+              "height": 60,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 155
+            },
+            {
+              "type": "text",
+              "text": "④",
+              "srcLine": 155
+            },
+            {
+              "type": "image",
+              "file": "281.jpg",
+              "width": 413,
+              "height": 74,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 155
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "CoSO4溶液中存在大量的",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "294.jpg",
+              "width": 189,
+              "height": 62,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "，向其中加入 30%的",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "295.jpg",
+              "width": 76,
+              "height": 53,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "后无明显变化，因此，实验 I 表明",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "296.jpg",
+              "width": 186,
+              "height": 55,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "不能催化",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "297.jpg",
+              "width": 74,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "的分解。实验Ⅱ中发生反应的离子方程式为",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "298.jpg",
+              "width": 510,
+              "height": 46,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "，实验中",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "299.jpg",
+              "width": 75,
+              "height": 43,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "与",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "300.jpg",
+              "width": 66,
+              "height": 63,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "的物质的量之比为 32：3，因此，",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "301.jpg",
+              "width": 91,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "大大过量的原因是：",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "302.jpg",
+              "width": 91,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "与",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "303.jpg",
+              "width": 66,
+              "height": 63,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "按物质的量之比 4：1 发生反应",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "304.jpg",
+              "width": 604,
+              "height": 73,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "，实验中",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "305.jpg",
+              "width": 91,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "与",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "306.jpg",
+              "width": 66,
+              "height": 63,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "的物质的量之比为 32：3。实验Ⅲ 的实验现象表明在",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "307.jpg",
+              "width": 74,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "的作用下",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "308.jpg",
+              "width": 66,
+              "height": 63,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "能与",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "309.jpg",
+              "width": 91,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "反应发生",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "310.jpg",
+              "width": 184,
+              "height": 66,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "，然后",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "311.jpg",
+              "width": 184,
+              "height": 66,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "能催化",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "312.jpg",
+              "width": 74,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "的分解，因此，",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "313.jpg",
+              "width": 74,
+              "height": 52,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "在实验Ⅲ中所发生反应的离子方程式为",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "314.jpg",
+              "width": 689,
+              "height": 68,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": "、",
+              "srcLine": 163
+            },
+            {
+              "type": "image",
+              "file": "315.jpg",
+              "width": 494,
+              "height": 92,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 163
+            },
+            {
+              "type": "text",
+              "text": ".",
+              "srcLine": 163
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "实验I表明，反应",
+              "srcLine": 149
+            },
+            {
+              "type": "image",
+              "file": "270.jpg",
+              "width": 622,
+              "height": 55,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 149
+            },
+            {
+              "type": "text",
+              "text": "难以正向进行，利用化学平衡移动原理，分析",
+              "srcLine": 149
+            },
+            {
+              "type": "image",
+              "file": "271.jpg",
+              "width": 79,
+              "height": 55,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 149
+            },
+            {
+              "type": "text",
+              "text": "、",
+              "srcLine": 149
+            },
+            {
+              "type": "image",
+              "file": "272.jpg",
+              "width": 82,
+              "height": 70,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 149
+            },
+            {
+              "type": "text",
+              "text": "分别与",
+              "srcLine": 149
+            },
+            {
+              "type": "image",
+              "file": "273.jpg",
+              "width": 86,
+              "height": 48,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "stem-formula",
+              "srcLine": 149
+            },
+            {
+              "type": "text",
+              "text": "配位后，正向反应能够进行的原因______________________。",
+              "srcLine": 149
+            },
+            {
+              "type": "image",
+              "file": "274.jpg",
+              "width": 393,
+              "height": 149,
+              "alt": "据图面：实验 IV 流程图（A 管新制 1 mol·L⁻¹ 钴配合物溶液，慢慢加入稀硫酸酸化得到 B，稍长时间放置得到 C）；未逐字转写",
+              "role": "stem-figure",
+              "srcLine": 149
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "实验Ⅲ的现象表明，",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "282.jpg",
+              "width": 84,
+              "height": 60,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "、",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "283.jpg",
+              "width": 82,
+              "height": 64,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "分别与",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "284.jpg",
+              "width": 80,
+              "height": 65,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "配位时，",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "285.jpg",
+              "width": 184,
+              "height": 65,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "更易与",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "286.jpg",
+              "width": 80,
+              "height": 65,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "反应生成",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "287.jpg",
+              "width": 141,
+              "height": 58,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "，（该反应为快反应），导致",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "288.jpg",
+              "width": 179,
+              "height": 70,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "几乎不能转化为",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "289.jpg",
+              "width": 170,
+              "height": 63,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "这样使得",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "290.jpg",
+              "width": 191,
+              "height": 54,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "的浓度减小的幅度远远大于",
+              "srcLine": 157
+            },
+            {
+              "type": "image",
+              "file": "291.jpg",
+              "width": 199,
+              "height": 76,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 157
+            },
+            {
+              "type": "text",
+              "text": "减小的幅度，根据化学平衡移动原理，减小生成物浓度能使化学平衡向正反应方向移动，因此，上述反应能够正向进行.",
+              "srcLine": 157
+            }
+          ],
+          "analysisBlocks": [],
+          "answerMissing": false,
+          "analysisMissing": true
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "实验V中，A到B溶液变为蓝色，并产生气体；B到C溶液变为粉红色，并产生气体。从A到C所产生的气体的分子式分别为___________、___________。",
+              "srcLine": 151
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "①",
+              "srcLine": 159
+            },
+            {
+              "type": "image",
+              "file": "292.gif",
+              "width": 375,
+              "height": 28,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 159
+            },
+            {
+              "type": "text",
+              "text": "②",
+              "srcLine": 159
+            },
+            {
+              "type": "image",
+              "file": "293.jpg",
+              "width": 710,
+              "height": 72,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "answer-formula",
+              "srcLine": 159
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "①A到B发生反应：",
+              "srcLine": 165
+            },
+            {
+              "type": "image",
+              "file": "316.jpg",
+              "width": 789,
+              "height": 63,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 165
+            },
+            {
+              "type": "text",
+              "text": "②B到C发生反应：",
+              "srcLine": 165
+            },
+            {
+              "type": "image",
+              "file": "317.jpg",
+              "width": 461,
+              "height": 44,
+              "alt": "公式/符号片段（源图，未转写）",
+              "role": "analysis-formula",
+              "srcLine": 165
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        }
+      ],
+      "answer": null,
+      "answerKind": "reference-answer",
+      "answerBlocks": [],
+      "analysisBlocks": [],
+      "missingAnalysisItems": [
+        3
+      ],
+      "analysisGapNote": "源解析只给（1）（2）（4），缺（3）的解析；此处只显示源文已有解析，未臆补。",
+      "counts": {
+        "stem": 25,
+        "options": 0,
+        "answer": 19,
+        "analysis": 24,
+        "total": 68
+      }
+    },
+    {
+      "question": 19,
+      "type": "简答题",
+      "score": 14,
+      "stemBlocks": [
+        {
+          "type": "text",
+          "text": "某研究小组按以下路线对内酰胺F的合成进行了探索：",
+          "srcLine": 165
+        },
+        {
+          "type": "image",
+          "file": "318.jpg",
+          "width": 576,
+          "height": 268,
+          "alt": "Q19 合成路线图：A（丙酮）→HCN、催化剂→B（含 OH 与 CN）→Al₂O₃→C（甲基丙烯腈）→C₆H₁₀O₃、K₂CO₃→D→①H₂、H⁺、催化剂 ②OH⁻→E→甲苯、加热回流→F（内酰胺）",
+          "role": "stem-route-map",
+          "srcLine": 165
+        },
+        {
+          "type": "text",
+          "text": "回答下列问题：",
+          "srcLine": 165
+        }
+      ],
+      "options": null,
+      "subQuestions": [
+        {
+          "no": 1,
+          "label": "（1）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "从实验安全角度考虑，A→B中应连有吸收装置，吸收剂为___________。",
+              "srcLine": 167
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "碱石灰或碱性干燥剂",
+              "srcLine": 179,
+              "item": 1
+            }
+          ],
+          "analysisBlocks": [],
+          "answerMissing": false,
+          "analysisMissing": true
+        },
+        {
+          "no": 2,
+          "label": "（2）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "C的名称为___________，它在酸溶液中用甲醇处理，可得到制备___________（填标号）的原料。a．涤纶 b．尼龙 c．维纶 d．有机玻璃",
+              "srcLine": 169
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "①甲基丙烯腈 ②d",
+              "srcLine": 181,
+              "item": 2
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": " 该物质可以与甲醇在酸性溶液中发生反应生成甲基丙烯酸，甲基丙烯酸经聚合反应生成有 机玻璃。其他选项的化学本质分别为：a 聚丙烯酸乙二醇酯，b 聚酰胺，c 聚乙烯醇缩甲醛",
+              "srcLine": 191,
+              "item": 2
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 3,
+          "label": "（3）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "下列反应中不属于加成反应的有___________（填标号）。a．A→B b．B→C c．E→F",
+              "srcLine": 171
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "bc",
+              "srcLine": 183,
+              "item": 3
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "发生的都是消去反应",
+              "srcLine": 193,
+              "item": 3
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 4,
+          "label": "（4）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "写出C→D的化学方程式______________________。",
+              "srcLine": 173
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "image",
+              "file": "322.jpg",
+              "width": 960,
+              "height": 224,
+              "alt": "答案（4）配图：C→D 的化学方程式（甲基丙烯腈 + 乙酰乙酸乙酯，K₂CO₃ 条件下生成 D）",
+              "role": "answer-equation",
+              "srcLine": 185,
+              "item": 4
+            }
+          ],
+          "analysisBlocks": [],
+          "answerMissing": false,
+          "analysisMissing": true
+        },
+        {
+          "no": 5,
+          "label": "（5）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "已知",
+              "srcLine": 175
+            },
+            {
+              "type": "image",
+              "file": "319.jpg",
+              "width": 421,
+              "height": 123,
+              "alt": "题干（5）配图：已知信息——亚胺生成通式（C=O 与 R—NH₂ 生成 C=N—R）",
+              "role": "subquestion-example",
+              "srcLine": 175
+            },
+            {
+              "type": "text",
+              "text": "（亚胺）。然而，E在室温下主要生成G",
+              "srcLine": 175
+            },
+            {
+              "type": "image",
+              "file": "320.jpg",
+              "width": 198,
+              "height": 163,
+              "alt": "题干（5）配图：E 在室温下主要生成的 G 的结构简式（含 C=C 双键与 NH 的环状结构）",
+              "role": "subquestion-structure",
+              "srcLine": 175
+            },
+            {
+              "type": "text",
+              "text": "，原因是______________________。",
+              "srcLine": 175
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "G 的结构比亚胺更加稳定",
+              "srcLine": 187,
+              "item": 5
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "羰基与氨基发生反应生成亚胺",
+              "srcLine": 195,
+              "item": 5
+            },
+            {
+              "type": "image",
+              "file": "324.jpg",
+              "width": 262,
+              "height": 206,
+              "alt": "解析（5）配图：亚胺结构片段（六元环内含 C=N 双键，环上带 CH₃ 与 —COOCH₂CH₃）",
+              "role": "analysis-structure",
+              "srcLine": 195,
+              "item": 5
+            },
+            {
+              "type": "text",
+              "text": "，亚胺在酸性条件下不稳定，容易发生垂排反应生成有机物G，有机物G在室温下具有更高的共轭结构，性质更稳定。",
+              "srcLine": 195,
+              "item": 5
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        },
+        {
+          "no": 6,
+          "label": "（6）",
+          "stemBlocks": [
+            {
+              "type": "text",
+              "text": "已知亚胺易被还原。D→E中，催化加氢需在酸性条件下进行的原因是______________________，若催化加氢时，不加入酸，则生成分子式为",
+              "srcLine": 177
+            },
+            {
+              "type": "image",
+              "file": "321.gif",
+              "width": 152,
+              "height": 48,
+              "alt": "题干（6）配图：化合物 H 的分子式 C₁₀H₁₉NO₂",
+              "role": "subquestion-formula",
+              "srcLine": 177
+            },
+            {
+              "type": "text",
+              "text": "的化合物H，其结构简式为______________________。",
+              "srcLine": 177
+            }
+          ],
+          "answerBlocks": [
+            {
+              "type": "text",
+              "text": "①氰基与氢气发生加成反应生成亚胺结构生成的亚胺结构更易被还原成氨基，促进反应的 发生②",
+              "srcLine": 189,
+              "item": 6
+            },
+            {
+              "type": "image",
+              "file": "323.jpg",
+              "width": 264,
+              "height": 168,
+              "alt": "答案（6）②配图：化合物 H 的结构简式（六元环上连 —NH₂、—CH₃ 与 —COOCH₂CH₃）",
+              "role": "answer-structure",
+              "srcLine": 189,
+              "item": 6
+            }
+          ],
+          "analysisBlocks": [
+            {
+              "type": "text",
+              "text": "氰基与氢气发生加成反应生成亚胺结构生成的亚胺结构更易被还原成氨基，促进反应的发生； 若不加入酸，则生成分子式为 C10H19NO2 的化合物 H，其可能的流程为：",
+              "srcLine": 197,
+              "item": 6
+            },
+            {
+              "type": "image",
+              "file": "325.jpg",
+              "width": 664,
+              "height": 270,
+              "alt": "解析（6）配图：不加酸时生成 H 的可能流程（6 个结构式依次转化）",
+              "role": "analysis-pathway",
+              "srcLine": 197,
+              "item": 6
+            }
+          ],
+          "answerMissing": false,
+          "analysisMissing": false
+        }
+      ],
+      "answer": null,
+      "answerKind": "reference-answer",
+      "answerBlocks": [],
+      "analysisBlocks": [],
+      "missingAnalysisItems": [
+        1,
+        4
+      ],
+      "analysisGapNote": null,
+      "counts": {
+        "stem": 4,
+        "options": 0,
+        "answer": 2,
+        "analysis": 2,
+        "total": 8
+      }
+    }
+  ]
+}

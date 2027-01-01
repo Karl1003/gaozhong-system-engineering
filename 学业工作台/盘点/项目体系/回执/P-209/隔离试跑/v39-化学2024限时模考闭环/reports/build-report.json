@@ -1,0 +1,42 @@
+{
+  "schema": "p209/exam-build-report/v1",
+  "builtAt": "2027-01-01",
+  "result": "PASS",
+  "input": {
+    "v37Data": {
+      "bytes": 421958,
+      "sha256": "5187f9938690cf6408e46e72c28d27c259d9f9370d7d239970d0e356cbc8413d"
+    },
+    "assets": {
+      "files": 325,
+      "bytes": 706475,
+      "manifestSha256": "44cc9a8d015ccfb03cf2d71baa6005c37c953b883d65eb4dd9990ac8431e57f0"
+    }
+  },
+  "output": {
+    "data": {
+      "path": "data/exam-model-v1.json",
+      "bytes": 189730,
+      "sha256": "edd03083d3a9e4532788b08c27002b307a3c9805e8dc25bb84cc0067eaa1ef02"
+    },
+    "html": {
+      "path": "index.html",
+      "bytes": 276763,
+      "sha256": "5def166a1577e0e832704e7b8613511147c56d9606479945c89fbd461598e8cc"
+    },
+    "assets": {
+      "files": 325,
+      "bytes": 706475
+    }
+  },
+  "counts": {
+    "questions": 19,
+    "singleChoice": 15,
+    "freeResponse": 4,
+    "subQuestions": 19,
+    "images": 325,
+    "totalScore": 100,
+    "durationMinutes": 75,
+    "answerKey": "C,D,B,B,A,B,A,B,D,C,C,D,C,B,B"
+  }
+}

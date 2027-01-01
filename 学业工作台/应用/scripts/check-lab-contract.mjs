@@ -127,10 +127,39 @@ if (isFile(pluginPath)) {
       if (mm && typeof plugin.version === 'string' && plugin.version.trim()) need(mm[1] === plugin.version, '版本不一致', 'plugin.json ' + plugin.version + ' ≠ lab-manifest.js ' + mm[1]);
     }
     const routes = plugin.hashRoutes && typeof plugin.hashRoutes === 'object' ? plugin.hashRoutes : {};
-    for (const [page, route] of [['化学演示.html', '#planar'], ['生物演示.html', '#planar']]) {
+    const tabAttrs = { '物理演示.html': ['data-phy'], '化学演示.html': ['data-chem'], '生物演示.html': ['data-bio'], '数学演示.html': ['data-math', 'data-phy'] };
+    for (const [page, attrs] of Object.entries(tabAttrs)) {
+      const pf = path.join(LAB, page);
+      if (!isFile(pf) || !Array.isArray(routes[page])) continue;
+      const phtml = fs.readFileSync(pf, 'utf8');
+      for (const attr of attrs) {
+        for (const m of phtml.matchAll(new RegExp(attr + '="([a-z0-9-]+)"', 'g'))) {
+          need(routes[page].includes('#' + m[1]), 'hashRoutes 缺路由', page + ' #' + m[1]);
+        }
+      }
+    }
+    for (const [page, route] of [['化学演示.html', '#planar'], ['生物演示.html', '#planar'], ['模型演示.html', '#kit'], ['模型演示.html', '#kit-nacl'], ['模型演示.html', '#kit-cscl'], ['模型演示.html', '#kit-h2o'], ['模型演示.html', '#units'], ['数学演示.html', '#family'], ['数学演示.html', '#shuli'], ['数学演示.html', '#shuli-adv']]) {
       need(Array.isArray(routes[page]) && routes[page].includes(route), 'hashRoutes 缺路由', page + ' ' + route);
     }
   } catch (e) { errors.push('plugin.json 不可解析：' + e.message); }
+}
+
+const bridgeEntry = c.support.find((x) => x.id === 'lab-data-bridge');
+if (bridgeEntry) {
+  const bridgePages = new Set(bridgeEntry.pages || []);
+  for (const f of actualHtml) {
+    const ph = fs.readFileSync(path.join(LAB, f), 'utf8');
+    if (ph.includes('src="lab-data-bridge.js"')) need(bridgePages.has(f), '页面加载数据桥未登记', f);
+  }
+}
+const v2Src = fs.readFileSync(path.join(LAB, 'lab-v2.js'), 'utf8');
+const v2Seg = v2Src.match(/var MODULE_DEFS=\[([\s\S]*?)\];/);
+if (v2Seg) {
+  const defsIds = [...v2Seg[1].matchAll(/\['([a-z0-9-]+)'/g)].map((m) => m[1]);
+  need(defsIds.length >= 30, 'MODULE_DEFS 解析异常', '仅 ' + defsIds.length);
+  const contractIds = new Set([...c.modules, ...c.support].map((x) => x && x.id));
+  const orphan = defsIds.filter((id) => !contractIds.has(id));
+  need(!orphan.length, 'MODULE_DEFS 存在契约外模块', orphan.join(', '));
 }
 
 const legacy = c.limits && c.limits.legacy && typeof c.limits.legacy === 'object' ? c.limits.legacy : {};

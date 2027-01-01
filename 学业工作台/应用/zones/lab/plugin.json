@@ -44,7 +44,30 @@
       "#phy-exam@wl12",
       "#phy-exam@wl20",
       "#phy-exam@wl21",
-      "#phy-exam@wl22"
+      "#phy-exam@wl22",
+      "#graph",
+      "#em",
+      "#lenz",
+      "#ac",
+      "#transformer",
+      "#osc",
+      "#comm",
+      "#ampere",
+      "#mass",
+      "#selector",
+      "#sensor",
+      "#cyclo",
+      "#lens",
+      "#resonance",
+      "#spectrum",
+      "#wl-kinematics",
+      "#wl-b2",
+      "#wl-b3",
+      "#wl-b4",
+      "#wl-b5",
+      "#wl-b6",
+      "#wl-b7",
+      "#wl-b8"
     ],
     "化学演示.html": [
       "#bench",
@@ -76,7 +99,8 @@
       "#chem-exam@hxplating",
       "#chem-exam@hxfuelcell",
       "#chem-exam@hxcomplex",
-      "#chem-exam@hxsugar"
+      "#chem-exam@hxsugar",
+      "#electrochem"
     ],
     "生物演示.html": [
       "#microscope",
@@ -110,7 +134,8 @@
       "#bio-exam@bioferment",
       "#bio-exam@biopure",
       "#bio-exam@bioaurea",
-      "#bio-exam@bioculture"
+      "#bio-exam@bioculture",
+      "#units"
     ],
     "数学演示.html": [
       "#func",
@@ -136,7 +161,10 @@
       "#explog",
       "#complex",
       "#zero",
-      "#ineq"
+      "#ineq",
+      "#family",
+      "#shuli",
+      "#shuli-adv"
     ],
     "模型演示.html": [
       "#h2o",
@@ -188,7 +216,12 @@
       "#compare-biomacro",
       "#compare-dnarna",
       "#compare-photosynthesis",
-      "#compare-respiration"
+      "#compare-respiration",
+      "#kit",
+      "#kit-nacl",
+      "#kit-cscl",
+      "#kit-h2o",
+      "#units"
     ],
     "实验目录.html": [
       "#exp-WL-01",

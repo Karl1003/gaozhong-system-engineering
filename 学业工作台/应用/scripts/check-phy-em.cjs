@@ -146,4 +146,16 @@ test('契约：support 与测试套件登记、文件行数 ≤800', () => {
   return sup.id + ' / ' + sup.suite + ' / ' + lines + ' 行';
 });
 
+test('联动登记：数据桥标签/配色/回跳、课本分组、LABS 教练（units 无 em 配方为既有口径）', () => {
+  const bridge = fs.readFileSync(path.join(LAB, 'lab-data-bridge.js'), 'utf8');
+  const v2 = fs.readFileSync(path.join(LAB, 'lab-v2.js'), 'utf8');
+  const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
+  assert(bridge.includes("'phy-em': '电磁感应'"), 'SOURCE_LABELS 缺 phy-em');
+  assert(bridge.includes("'phy-em': '#38bdf8'"), 'SOURCE_COLORS 缺 phy-em');
+  assert(bridge.includes('物理演示.html#em'), '终端回跳缺 #em');
+  assert(/\bem:\['x2','电磁学','第二章 电磁感应'\]/.test(v2), '课本分组缺 em');
+  assert(coach.includes("'phy:em':{name:'电磁感应 · 探究感应电流产生条件',host:'#phy-em .canvas-wrap'}"), 'LABS 缺 phy:em');
+  return 'bridge label/color/backlink + BOOK x2 + LABS host';
+});
+
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

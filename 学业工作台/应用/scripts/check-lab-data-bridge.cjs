@@ -385,5 +385,34 @@ test('v1.17 阻抗与谐振记录：source=phy-resonance 有中文标签/配色/
   assert(html.includes('data-flterm-back="phy-resonance"') && html.includes('href="物理演示.html#resonance"'));
   return 'phy-resonance label/color/elec station/backlink ok';
 });
+test('兜底扫描：记录载荷 source 均已登记标签/配色，桥表与契约/终端表对齐，phy 系带终端回跳', () => {
+  const fs2 = require('fs');
+  const dir = path.join(__dirname, '..', 'zones', 'lab');
+  const sources = new Set(['model-kit', 'model-builder', 'lab-units', 'shuli-lab', 'shuli-adv', 'chem-electrochem', 'full-lab-fp', 'fulllab', '3d-core']);
+  for (const f of fs2.readdirSync(dir)) {
+    if (!f.endsWith('.js') || f === 'lab-data-bridge.js') continue;
+    const src = fs2.readFileSync(path.join(dir, f), 'utf8');
+    for (const m of src.matchAll(/source:\s*['"]([a-z][a-z0-9-]*)['"],\s*subject\s*:/g)) sources.add(m[1]);
+  }
+  const unknown = [...sources].filter((s) => !B.SOURCE_LABELS[s] || !B.SOURCE_COLORS[s]);
+  assert.strictEqual(unknown.length, 0, '未登记标签/配色的 source：' + unknown.join(','));
+  const contract = JSON.parse(fs2.readFileSync(path.join(__dirname, '..', 'contracts', 'lab-modules.json'), 'utf8').replace(/^\uFEFF/, ''));
+  for (const k of Object.keys(B.SOURCE_LABELS)) {
+    if (k.indexOf('phy-') === 0) assert(contract.support.some((x) => x.id === k), '数据桥标签 ' + k + ' 未在契约登记');
+  }
+  const text = fs2.readFileSync(path.join(dir, 'lab-data-bridge.js'), 'utf8');
+  const termSeg = text.match(/var TERMINAL_SOURCE_LABELS = \{([\s\S]*?)\};/);
+  if (termSeg) {
+    const termKeys = [...termSeg[1].matchAll(/['"]([a-z][a-z0-9-]*)['"]:/g)].map((m) => m[1]);
+    const misaligned = termKeys.filter((k) => !B.SOURCE_LABELS[k]);
+    assert.strictEqual(misaligned.length, 0, '终端标签与主表不对齐：' + misaligned.join(','));
+  }
+  const phySrc = [...sources].filter((s) => s.indexOf('phy-') === 0);
+  for (const s of phySrc) {
+    assert(text.indexOf("'" + s + "'") >= 0, '终端标签缺 ' + s);
+    assert(text.indexOf('物理演示.html#' + s.slice(4)) >= 0, '终端回跳缺 ' + s);
+  }
+  return sources.size + ' 个记录 source 全登记 · phy ' + phySrc.length + ' 个带终端回跳 · 表-契约-终端三层对齐';
+});
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 process.exit(fails ? 1 : 0);

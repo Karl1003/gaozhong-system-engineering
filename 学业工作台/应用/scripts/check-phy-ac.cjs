@@ -195,4 +195,19 @@ test('契约：support 与测试套件登记、文件行数 ≤800', () => {
   return sup.id + ' / ' + sup.suite + ' / ' + lines + ' 行';
 });
 
+test('联动登记：数据桥标签/配色/回跳、units 配方、课本分组、LABS 教练', () => {
+  const bridge = fs.readFileSync(path.join(LAB, 'lab-data-bridge.js'), 'utf8');
+  const v2 = fs.readFileSync(path.join(LAB, 'lab-v2.js'), 'utf8');
+  const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
+  const units = require(path.join(LAB, 'lab-units.js'));
+  assert(bridge.includes("'phy-ac': '交变电流'"), 'SOURCE_LABELS 缺 phy-ac');
+  assert(bridge.includes("'phy-ac': '#22d3ee'"), 'SOURCE_COLORS 缺 phy-ac');
+  assert(bridge.includes('物理演示.html#ac'), '终端回跳缺 #ac');
+  const recipe = units.recipeById('phy-ac');
+  assert(recipe && recipe.linkTab === 'ac', 'units 配方缺 phy-ac 或 linkTab≠ac');
+  assert(/\bac:\['x2','交变电流','第三章 交变电流 · 交流发电机'\]/.test(v2), '课本分组缺 ac');
+  assert(coach.includes("'phy:ac':{name:'交变电流 · 交流发电机',host:'#phy-ac .canvas-wrap'}"), 'LABS 缺 phy:ac');
+  return 'bridge + units linkTab=ac + BOOK x2 + LABS host';
+});
+
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

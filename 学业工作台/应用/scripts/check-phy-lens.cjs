@@ -177,4 +177,19 @@ test('契约：support 与测试套件登记、文件行数 ≤800', () => {
   return sup.id + ' / ' + sup.suite + ' / ' + lines + ' 行';
 });
 
+test('联动登记：数据桥标签/配色/回跳、units 配方、课本分组、LABS 教练', () => {
+  const bridge = fs.readFileSync(path.join(LAB, 'lab-data-bridge.js'), 'utf8');
+  const v2 = fs.readFileSync(path.join(LAB, 'lab-v2.js'), 'utf8');
+  const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
+  const units = require(path.join(LAB, 'lab-units.js'));
+  assert(bridge.includes("'phy-lens': '凸透镜成像'"), 'SOURCE_LABELS 缺 phy-lens');
+  assert(bridge.includes("'phy-lens': '#e879f9'"), 'SOURCE_COLORS 缺 phy-lens');
+  assert(bridge.includes('物理演示.html#lens'), '终端回跳缺 #lens');
+  const recipe = units.recipeById('phy-lens');
+  assert(recipe && recipe.linkTab === 'lens', 'units 配方缺 phy-lens 或 linkTab≠lens');
+  assert(/\blens:\['x1','光学','第四章 光 · 光学基础'\]/.test(v2), '课本分组缺 lens');
+  assert(coach.includes("'phy:lens':{name:'凸透镜成像 · 探究成像规律',host:'#phy-lens .canvas-wrap'}"), 'LABS 缺 phy:lens');
+  return 'bridge + units linkTab=lens + BOOK x1 + LABS host';
+});
+
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

@@ -177,4 +177,16 @@ test('契约：support 与测试套件登记、文件行数 ≤800', () => {
   return sup.id + ' / ' + sup.suite + ' / ' + lines + ' 行';
 });
 
+test('联动登记：数据桥标签/配色/回跳、课本分组、LABS 教练（units 无 transformer 配方为既有口径）', () => {
+  const bridge = fs.readFileSync(path.join(LAB, 'lab-data-bridge.js'), 'utf8');
+  const v2 = fs.readFileSync(path.join(LAB, 'lab-v2.js'), 'utf8');
+  const coach = fs.readFileSync(path.join(LAB, 'lab-coach-data.js'), 'utf8');
+  assert(bridge.includes("'phy-transformer': '变压器与输电'"), 'SOURCE_LABELS 缺 phy-transformer');
+  assert(bridge.includes("'phy-transformer': '#f59e0b'"), 'SOURCE_COLORS 缺 phy-transformer');
+  assert(bridge.includes('物理演示.html#transformer'), '终端回跳缺 #transformer');
+  assert(/\btransformer:\['x2','交变电流','第三章 交变电流 · 变压器与远距离输电'\]/.test(v2), '课本分组缺 transformer');
+  assert(coach.includes("'phy:transformer':{name:'变压器与远距离输电',host:'#phy-transformer .canvas-wrap'}"), 'LABS 缺 phy:transformer');
+  return 'bridge + BOOK x2 + LABS host';
+});
+
 console.log('\n' + (process.exitCode ? 'FAIL' : 'ALL PASS') + ' · ' + pass + ' 项');

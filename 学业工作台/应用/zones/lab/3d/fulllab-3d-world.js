@@ -746,7 +746,7 @@
     if (v.temp != null) { var hot = C.clamp((v.temp - 20) / 80, 0, 1); col(d.liquids.hot, [200 + 55 * hot, 226 - 120 * hot, 238 - 180 * hot]); if (d.liquids.mix && v.liquid) col(d.liquids.mix, [v.liquid[0] + 40 * hot, v.liquid[1] - 30 * hot, v.liquid[2] - 40 * hot]); }
     if (v.display && d.displays.default) d.displays.default.text = v.display;
     if (v.displays) Object.keys(v.displays).forEach(function (k) { if (d.displays[k]) d.displays[k].text = v.displays[k]; });
-    if (v.sash != null && d.sash) { var sh = C.clamp(v.sash, 0.05, 1.0); d.sash.pos[1] = 0.94 + sh / 2; d.sash.mesh = C.box(d.sashW, sh, 0.03); d.sash.dyn = true; if (d.sashBar) d.sashBar.pos[1] = 0.94 + sh + 0.02; }
+    if (v.sash != null && d.sash) { var sh = C.clamp(v.sash, 0.05, 1.0); if (d._sashSh !== sh) { d._sashSh = sh; d.sash.mesh = C.box(d.sashW, sh, 0.03); } d.sash.pos[1] = 0.94 + sh / 2; d.sash.dyn = true; if (d.sashBar) d.sashBar.pos[1] = 0.94 + sh + 0.02; }
     if (v.cartS != null && d.cart) { var half = d.st.hx - 0.5; d.cart.pos[0] = d.st.x - half + 2 * half * C.clamp(v.cartS, 0, 1); if (d.cartFlag) d.cartFlag.pos[0] = d.cart.pos[0]; }
     if (v.needleA != null) needle('A', v.needleA); if (v.needleV != null) needle('V', v.needleV); if (v.needleU != null) needle('U', v.needleU); if (v.needleG != null) needle('G', v.needleG); if (v.needleGauge != null) needle('g', v.needleGauge);
     if (v.led != null && d.glows.led) { d.glows.led.emissive = 0.3 + v.led * 1.2; col(d.glows.led, [255, 120 - 60 * v.led, 40]); }
@@ -755,7 +755,7 @@
     if (v.airflow != null && d.fan) d.fan.rot[1] = (performance.now() / 8) % 360;
     if (v.stripes != null) { var sp = C.clamp(v.stripes * 4, 0.012, 0.045); d.stripes.forEach(function (s, i) { s.pos[2] = (i - 3) * sp; s.visible = v.stripes > 0; }); }
     if (v.polarAngle != null && d.polar) d.polar.rot[2] = v.polarAngle;
-    if (v.temp != null && d.thermo) { var h = 0.02 + 0.12 * C.clamp(v.temp / 100, 0, 1); d.thermo.mesh = C.cylinder(0.004, 0.004, h, 6); d.thermo.pos[1] = TABLE_H + 0.07 + h / 2; d.thermo.dyn = true; }
+    if (v.temp != null && d.thermo) { var th = 0.02 + 0.12 * C.clamp(v.temp / 100, 0, 1); if (d._thermoH !== th) { d._thermoH = th; d.thermo.mesh = C.cylinder(0.004, 0.004, th, 6); } d.thermo.pos[1] = TABLE_H + 0.07 + th / 2; d.thermo.dyn = true; }
     if (v.pressure != null && d.needles.g) needle('g', C.clamp(v.pressure, 0, 1.05));
     if (v.colonies != null) d.colonies.forEach(function (c, i) { c.visible = i < v.colonies; if (v.colonyColor) c.color = v.colonyColor; });
     if (v.slider != null && d.slider) d.slider.pos[0] = d.st.x - 0.2 + 0.4 * C.clamp(v.slider, 0, 1);

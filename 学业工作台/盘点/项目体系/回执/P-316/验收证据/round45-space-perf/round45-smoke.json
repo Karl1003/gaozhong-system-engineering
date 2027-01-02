@@ -1,0 +1,678 @@
+{
+  "time": "2027-01-02T13:17:20.602Z",
+  "checks": {
+    "页面启动并进入全真实验室": {
+      "pass": true,
+      "detail": "true"
+    },
+    "出生点：相机在走道内、HUD 障碍已登记、标签零压叠零越界零压障碍": {
+      "pass": true,
+      "detail": "{\"cam\":{\"x\":7.5,\"y\":1.55,\"z\":8.95,\"yaw\":-1.5708,\"pitch\":-0.05},\"obstacles\":5,\"ls\":{\"total\":7,\"drawn\":7,\"overlaps\":0,\"safeHits\":0,\"obstacleHits\":0,\"droppedOverlap\":0,\"droppedSafe\":0,\"shifted\":0}}"
+    },
+    "行走视角：R/F 与纵向拖动均不改俯仰（固定平视 -0.05），横向拖动仍可转动视角": {
+      "pass": true,
+      "detail": "{\"yawBefore\":-1.5708,\"ang\":-1.3188,\"pitch\":-0.05}"
+    },
+    "试剂库正视：标签只留近站读数，不压 HUD/操作条——被障碍挡住的标签已走剔除/避让，已绘标签零压叠": {
+      "pass": true,
+      "detail": "{\"stats\":{\"total\":3,\"drawn\":2,\"overlaps\":0,\"safeHits\":1,\"obstacleHits\":1,\"droppedOverlap\":0,\"droppedSafe\":1,\"shifted\":1},\"cam\":{\"x\":1.55,\"y\":1.55,\"z\":6.55,\"yaw\":-1.5708,\"pitch\":-0.02}}"
+    },
+    "南墙危废桶（1.6 m 侧前视角）：桶位于墙前且标签避让 0 压叠": {
+      "pass": true,
+      "detail": "{\"total\":1,\"drawn\":1,\"overlaps\":0,\"safeHits\":0,\"obstacleHits\":0,\"droppedOverlap\":0,\"droppedSafe\":0,\"shifted\":0}"
+    },
+    "南墙危废桶俯视近景：标签避让底部操作条（obstacleHits=0, overlaps=0）": {
+      "pass": true,
+      "detail": "{\"total\":1,\"drawn\":1,\"overlaps\":0,\"safeHits\":0,\"obstacleHits\":0,\"droppedOverlap\":0,\"droppedSafe\":0,\"shifted\":0}"
+    },
+    "19 站近景相机：全部在房间内、在工位碰撞盒外、有受限 d，且近景标签零压叠/零越界/零压 HUD": {
+      "pass": true,
+      "detail": "19/19 []"
+    },
+    "性能（无 GPU 无头 Edge，下限口径）：帧节拍生效（renders ≤ frames）、DPR ≤ 1、工作帧耗时 < 34 ms、出生点面数 < 4200、rAF ≥ 20": {
+      "pass": true,
+      "detail": "{\"state\":{\"fps\":30,\"frameMs\":11.27,\"renderMs\":10.4,\"faces\":3856,\"width\":1280,\"height\":760,\"scale\":1,\"dpr\":1,\"frames\":124,\"renders\":124},\"raf\":{\"n\":121,\"ms\":2006}}"
+    }
+  },
+  "states": {
+    "spawn": {
+      "cam": {
+        "x": 7.5,
+        "y": 1.55,
+        "z": 8.95,
+        "yaw": -1.5708,
+        "pitch": -0.05
+      },
+      "obstacles": 5,
+      "labelStats": {
+        "total": 7,
+        "drawn": 7,
+        "overlaps": 0,
+        "safeHits": 0,
+        "obstacleHits": 0,
+        "droppedOverlap": 0,
+        "droppedSafe": 0,
+        "shifted": 0
+      },
+      "dpr": 1,
+      "faces": 3856
+    },
+    "walkLook": {
+      "yawBefore": -1.5708,
+      "ang": -1.3188,
+      "pitch": -0.05
+    },
+    "near": [
+      {
+        "subject": "chem",
+        "id": "ppe",
+        "ok": true,
+        "cam": {
+          "x": 4.9,
+          "y": 1.42,
+          "z": 10.26,
+          "yaw": -1.4301,
+          "pitch": -0.1961
+        },
+        "nearTo": {
+          "x": 4.9,
+          "y": 1.42,
+          "z": 10.26,
+          "pitch": -0.1961,
+          "d": 1.36
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 0,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "chem",
+        "id": "bench",
+        "ok": true,
+        "cam": {
+          "x": 7.5,
+          "y": 1.422,
+          "z": 6.394,
+          "yaw": -1.4324,
+          "pitch": -0.2757
+        },
+        "nearTo": {
+          "x": 7.5,
+          "y": 1.42,
+          "z": 6.391,
+          "pitch": -0.2795,
+          "d": 1.291
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "chem",
+        "id": "hood",
+        "ok": true,
+        "cam": {
+          "x": 3.4,
+          "y": 1.444,
+          "z": 3.048,
+          "yaw": -1.4559,
+          "pitch": -0.0697
+        },
+        "nearTo": {
+          "x": 3.4,
+          "y": 1.42,
+          "z": 3.07,
+          "pitch": -0.0742,
+          "d": 1.52
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 0,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "chem",
+        "id": "instrument",
+        "ok": true,
+        "cam": {
+          "x": 11.5,
+          "y": 1.444,
+          "z": 2.729,
+          "yaw": -1.4559,
+          "pitch": -0.2742
+        },
+        "nearTo": {
+          "x": 11.5,
+          "y": 1.42,
+          "z": 2.68,
+          "pitch": -0.3246,
+          "d": 1.13
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "chem",
+        "id": "store",
+        "ok": true,
+        "cam": {
+          "x": 1.55,
+          "y": 1.439,
+          "z": 7.022,
+          "yaw": -1.451,
+          "pitch": -0.1087
+        },
+        "nearTo": {
+          "x": 1.55,
+          "y": 1.42,
+          "z": 7.04,
+          "pitch": -0.1189,
+          "d": 1.94
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 1,
+          "obstacleHits": 1,
+          "droppedOverlap": 0,
+          "droppedSafe": 1,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "chem",
+        "id": "safety",
+        "ok": true,
+        "cam": {
+          "x": 13.25,
+          "y": 1.439,
+          "z": 9.002,
+          "yaw": -1.4511,
+          "pitch": 0.019
+        },
+        "nearTo": {
+          "x": 13.25,
+          "y": 1.42,
+          "z": 9.02,
+          "pitch": 0.0311,
+          "d": 1.82
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "bio",
+        "id": "ppe",
+        "ok": true,
+        "cam": {
+          "x": 4.9,
+          "y": 1.444,
+          "z": 10.267,
+          "yaw": -1.4558,
+          "pitch": -0.1694
+        },
+        "nearTo": {
+          "x": 4.9,
+          "y": 1.42,
+          "z": 10.26,
+          "pitch": -0.1961,
+          "d": 1.36
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 0,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "bio",
+        "id": "prep",
+        "ok": true,
+        "cam": {
+          "x": 2.7,
+          "y": 1.444,
+          "z": 5.118,
+          "yaw": -1.4561,
+          "pitch": -0.2956
+        },
+        "nearTo": {
+          "x": 2.7,
+          "y": 1.42,
+          "z": 5.05,
+          "pitch": -0.3513,
+          "d": 1.05
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "bio",
+        "id": "micro",
+        "ok": true,
+        "cam": {
+          "x": 7.5,
+          "y": 1.439,
+          "z": 4.302,
+          "yaw": -1.4511,
+          "pitch": -0.3062
+        },
+        "nearTo": {
+          "x": 7.5,
+          "y": 1.42,
+          "z": 4.25,
+          "pitch": -0.3513,
+          "d": 1.05
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "bio",
+        "id": "culture",
+        "ok": true,
+        "cam": {
+          "x": 11.7,
+          "y": 1.444,
+          "z": 3.368,
+          "yaw": -1.4561,
+          "pitch": -0.0682
+        },
+        "nearTo": {
+          "x": 11.7,
+          "y": 1.42,
+          "z": 3.39,
+          "pitch": -0.0723,
+          "d": 1.54
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 0,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "bio",
+        "id": "wash",
+        "ok": true,
+        "cam": {
+          "x": 3.4,
+          "y": 1.444,
+          "z": 3.148,
+          "yaw": -1.4559,
+          "pitch": -0.1524
+        },
+        "nearTo": {
+          "x": 3.4,
+          "y": 1.42,
+          "z": 3.17,
+          "pitch": -0.1754,
+          "d": 1.52
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 1,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 1,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "bio",
+        "id": "safety",
+        "ok": true,
+        "cam": {
+          "x": 13.25,
+          "y": 1.444,
+          "z": 8.998,
+          "yaw": -1.4559,
+          "pitch": 0.0162
+        },
+        "nearTo": {
+          "x": 13.25,
+          "y": 1.42,
+          "z": 9.02,
+          "pitch": 0.0311,
+          "d": 1.82
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "phy",
+        "id": "ppe",
+        "ok": true,
+        "cam": {
+          "x": 4.9,
+          "y": 1.444,
+          "z": 10.267,
+          "yaw": -1.4559,
+          "pitch": -0.1692
+        },
+        "nearTo": {
+          "x": 4.9,
+          "y": 1.42,
+          "z": 10.26,
+          "pitch": -0.1961,
+          "d": 1.36
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 0,
+          "drawn": 0,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "phy",
+        "id": "mech",
+        "ok": true,
+        "cam": {
+          "x": 4.4,
+          "y": 1.439,
+          "z": 5.934,
+          "yaw": -1.451,
+          "pitch": -0.2966
+        },
+        "nearTo": {
+          "x": 4.4,
+          "y": 1.42,
+          "z": 5.884,
+          "pitch": -0.3396,
+          "d": 1.084
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "phy",
+        "id": "elec",
+        "ok": true,
+        "cam": {
+          "x": 11.3,
+          "y": 1.439,
+          "z": 3.344,
+          "yaw": -1.451,
+          "pitch": -0.2932
+        },
+        "nearTo": {
+          "x": 11.3,
+          "y": 1.42,
+          "z": 3.295,
+          "pitch": -0.3358,
+          "d": 1.095
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "phy",
+        "id": "optics",
+        "ok": true,
+        "cam": {
+          "x": 7.5,
+          "y": 1.444,
+          "z": 2.964,
+          "yaw": -1.4559,
+          "pitch": -0.2802
+        },
+        "nearTo": {
+          "x": 7.5,
+          "y": 1.42,
+          "z": 2.907,
+          "pitch": -0.332,
+          "d": 1.107
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "phy",
+        "id": "thermal",
+        "ok": true,
+        "cam": {
+          "x": 2.4,
+          "y": 1.444,
+          "z": 7.718,
+          "yaw": -1.4559,
+          "pitch": -0.296
+        },
+        "nearTo": {
+          "x": 2.4,
+          "y": 1.42,
+          "z": 7.65,
+          "pitch": -0.3513,
+          "d": 1.05
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "phy",
+        "id": "modern",
+        "ok": true,
+        "cam": {
+          "x": 12.15,
+          "y": 1.439,
+          "z": 7.005,
+          "yaw": -1.4511,
+          "pitch": -0.3062
+        },
+        "nearTo": {
+          "x": 12.15,
+          "y": 1.42,
+          "z": 6.95,
+          "pitch": -0.3513,
+          "d": 1.05
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      },
+      {
+        "subject": "phy",
+        "id": "safety",
+        "ok": true,
+        "cam": {
+          "x": 13.2,
+          "y": 1.444,
+          "z": 10.068,
+          "yaw": -1.4558,
+          "pitch": 0.0148
+        },
+        "nearTo": {
+          "x": 13.2,
+          "y": 1.42,
+          "z": 10.09,
+          "pitch": 0.0294,
+          "d": 1.74
+        },
+        "outside": true,
+        "inRoom": true,
+        "labelStats": {
+          "total": 1,
+          "drawn": 1,
+          "overlaps": 0,
+          "safeHits": 0,
+          "obstacleHits": 0,
+          "droppedOverlap": 0,
+          "droppedSafe": 0,
+          "shifted": 0
+        }
+      }
+    ],
+    "perf": {
+      "state": {
+        "fps": 30,
+        "frameMs": 11.27,
+        "renderMs": 10.4,
+        "faces": 3856,
+        "width": 1280,
+        "height": 760,
+        "scale": 1,
+        "dpr": 1,
+        "frames": 124,
+        "renders": 124
+      },
+      "raf": {
+        "n": 121,
+        "ms": 2006
+      }
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "checksCount": 8
+}

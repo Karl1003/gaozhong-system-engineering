@@ -327,6 +327,39 @@ test('化学世界接入：球棍模型、漏斗滤纸、滴定管与烧杯刻�
   return '球棍模型/滤纸/烧杯刻度/双管滴定台已接入';
 });
 
+/* ---------- 23. 空间与显示防错（穿模 / 悬空 / 标签避让 / 帧循环） ---------- */
+test('第43轮 空间：试剂库每层瓶底落在层板顶面（h+0.017），不悬空、不陷入层板', () => {
+  const w = { items: [] }; VD.addStore(w, { cx: 0, cz: 0, pick: 's1.shelf', theme: 'chem' });
+  const rows = [[1e9, 0], [1e9, 0], [1e9, 0]];
+  w.items.forEach(it => { if (it.pick !== 's1.shelf') return; let my = 1e9; it.mesh.verts.forEach(v => { const yy = it.pos[1] + v[1]; if (yy < my) my = yy; }); const r = Math.max(0, Math.min(2, Math.floor((my - 0.5) / 0.5))); if (my < rows[r][0]) rows[r][0] = my; if (my < 0.515) rows[r][1]++; });
+  assert(rows[0][0] >= 0.515 && rows[0][0] <= 0.520 && rows[1][0] >= 1.015 && rows[1][0] <= 1.020 && rows[2][0] >= 1.515 && rows[2][0] <= 1.520, JSON.stringify(rows));
+  assert(rows.every(r => r[1] === 0), '有瓶部件低于层板顶面'); return '三层层板瓶底 ' + rows.map(r => r[0].toFixed(3)).join(' / ');
+});
+test('第43轮 遮挡：画家算法按面最远顶点深度排序，大墙在侧向视角下不再盖住近处废液桶', () => {
+  const seq = []; const ctx = new Proxy({}, { get(t, k) { if (k === 'measureText') return () => ({ width: 10 }); return () => {}; }, set(t, k, v) { if (k === 'fillStyle' && typeof v === 'string') seq.push(v); return true; } });
+  const cam = C.makeCamera({ x: 0, y: 1.5, z: 0, yaw: Math.atan2(1.5, 6), w: 960, h: 540 });
+  const scene = { items: [{ mesh: C.box(0.2, 3, 9), pos: [6.1, 1.5, 1.5], color: [200, 200, 200], emissive: 1 }, { mesh: C.box(0.4, 0.7, 0.4), pos: [5.6, 0.35, 5.5], color: [40, 90, 200], emissive: 1 }], lights: { ambient: 1, dir: [], point: [] } };
+  const r = C.render(ctx, cam, scene); const rgb = seq.map(s => /^rgb/.test(s) ? s.match(/\d+/g).map(Number) : null).filter(Boolean);
+  const wall = rgb.findIndex(c => c[0] > 150 && Math.abs(c[0] - c[1]) < 12 && c[0] > c[2] - 10), bin = rgb.findIndex(c => c[2] > c[0] + 80);
+  assert(wall >= 0 && bin > wall, '绘制顺序 墙=' + wall + ' 桶=' + bin + ' 序列 ' + seq.join('|')); return '墙先(' + wall + ') 桶后(' + bin + ')，drawn=' + r.drawn;
+});
+test('第43轮 显示：标签候选位压到 HUD/操作条障碍区时被剔除并计入 obstacleHits', () => {
+  const ctx = mockCtx(() => {}), cam = C.makeCamera({ x: 0, y: 1.5, z: 0, yaw: 0, w: 960, h: 540 });
+  const lb = { p: [5, 1.5, 0], text: '批注', size: 12, prio: 1, maxDist: 20 };
+  const scene = { items: [], lights: { ambient: 1, dir: [], point: [] }, labels: [lb], safe: { minX: 10, maxX: 950, minY: 10, maxY: 530 }, cull: true, obstacles: [{ x0: 450, y0: 240, x1: 510, y1: 280, id: 'prompt' }] };
+  const ls = C.render(ctx, cam, scene).labelStats;
+  assert(ls.total === 1 && ls.drawn === 0 && ls.obstacleHits === 1 && ls.droppedSafe === 1, JSON.stringify(ls)); return JSON.stringify(ls);
+});
+test('第43轮 视角：行走不再提供自由俯仰键（无 KeyR/KeyF/PITCH_RATE），近景拉回走 beginNearBack', () => {
+  const src = fs.readFileSync(path.join(__dirname, 'fulllab-3d-fp.js'), 'utf8');
+  assert(!/PITCH_RATE/.test(src), '仍存在 PITCH_RATE'); assert(!/KeyR|KeyF/.test(src), '仍存在 R/F 俯仰键'); assert(!/p\.pitch\s*[+-]=/.test(src), '行走路径仍改 pitch');
+  assert(/function beginNearBack/.test(src) && /S\.obstacles = hudObstacles\(\)/.test(src) && /FRAME_MIN/.test(src), '防穿墙/障碍/帧节拍缺失'); return '固定平视 + 工位取景 + G 俯瞰；无 R/F 俯仰';
+});
+test('第43轮 性能：setVisual 同参数重复同步不重建风挡/温度计网格（对象复用）', () => {
+  const w = worlds.chem, d = w.dyn.hood; WD.setVisual(w, 'hood', { sash: 0.22 }); const m1 = d.sash.mesh; WD.setVisual(w, 'hood', { sash: 0.22 }); const m2 = d.sash.mesh;
+  assert(m1 === m2, '风挡网格每帧重建'); WD.setVisual(w, 'hood', { sash: 0.5 }); assert(d.sash.mesh !== m1 && close(d.sash.pos[1], 0.94 + 0.25), '视窗变化未更新'); return '风挡同值复用 / 变值重建；pos=' + d.sash.pos[1];
+});
+
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');
 fs.writeFileSync(path.join(__dirname, 'test-result.json'), JSON.stringify({ time: new Date().toISOString(), pass: fails === 0, total: results.length, failed: fails, results }, null, 2));
 process.exit(fails ? 1 : 0);

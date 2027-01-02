@@ -1,37 +1,37 @@
-/* fulllab-3d-fp.js — 全真实验室 真 3D 第一人称控制器（P-316 · 工作包 A）
- * 作用：对齐现有 FullLabFP 接口（open / close / switch / interact / openStation / state），保留 api() 给 STN.open(st, api)，
- *       可与 FullLabFPBench 并排；输入（键盘 / 鼠标拖动 / 触屏摇杆）、移动碰撞、准星拾取、近景镜头、HUD、便签与设备批注、
- *       物理模型 → 设备形态同步、性能自适应分辨率与 FPS 统计。只依赖 FullLab3DCore / World / Physics / Notes。
- * 按键表（KEYS）是帮助面板、HUD 提示与 state().helpOpen 的唯一来源。
- */
+
+
+
+
+
+
 (function () {
   'use strict';
   var root = window, C = root.FullLab3DCore, WD = root.FullLab3DWorld, P = root.FullLab3DPhysics, N = root.FullLab3DNotes, FD = root.FullLabFPData;
   if (!C || !WD || !P || !N || !FD) return;
   var D = root.FullLabData, STN = root.FullLabFPStations, BENCH = root.FullLabFPBench;
-  var EYE = 1.55, SPEED = 2.65, RUN = 4.2, TURN = 2.1, PITCH_RATE = 0.9, NEAR_T = 0.55;
+  var EYE = 1.55, SPEED = 2.65, RUN = 4.2, TURN = 2.1, NEAR_T = 0.55, EYE_PITCH = -0.05, FRAME_MIN = 24;
   var KEYS = [
     { keys: ['W', 'A', 'S', 'D', '↑', '↓'], act: '移动 / 平移（↑↓ 前后）' }, { keys: ['Q', 'E', '←', '→'], act: '左转 / 右转视角' },
-    { keys: ['R', 'F'], act: '抬头 / 低头（也可拖动画面）' }, { keys: ['Shift'], act: '加速行走' }, { keys: ['空格', 'Enter'], act: '操作准星对准的设备 / 打开实验台' },
+    { keys: ['Shift'], act: '加速行走' }, { keys: ['空格', 'Enter'], act: '操作准星对准的设备 / 打开实验台' },
     { keys: ['N'], act: '实验便签：本台做什么、怎么用（可开合）' }, { keys: ['V'], act: '设备批注：每台设备怎么用、读数怎么看' }, { keys: ['G'], act: '俯瞰视角 / 回到第一人称' },
     { keys: ['L'], act: '显示 / 隐藏 3D 读数标签' }, { keys: ['1', '2', '3'], act: '切换化学 / 生物 / 物理实验区' }, { keys: ['C'], act: '一键穿戴本区所需防护' },
     { keys: ['M'], act: '收起 / 展开小地图' }, { keys: ['T'], act: '性能读数（FPS · 面数）' }, { keys: ['P'], act: '暂停 / 继续渲染' }, { keys: ['H', 'Esc'], act: 'H 开关本说明；Esc 先关面板 / 便签，再退出漫游' }
   ];
-  var S = { open: false, subject: 'chem', running: false, paused: false, overhead: false, scale: 1, dpr: 1, W: 960, H: 540, fps: 0, frameMs: 0, faces: 0, frames: 0, ema: 16, keys: {}, target: null, device: null, stationOpen: null, near: null, helpOpen: false, notesOpen: false, annotOpen: false, mapHidden: false, labelsOn: true, perfHud: false, touch: false, stick: null, drag: null, world: null, sessions: {}, ppe: {}, toastTimer: null, simT: {}, lastLabels: {}, uiDirty: true, safe: null, cullOn: true, labelStats: null };
+  var S = { open: false, subject: 'chem', running: false, paused: false, overhead: false, scale: 1, dpr: 1, W: 960, H: 540, fps: 0, frameMs: 0, faces: 0, frames: 0, renders: 0, ema: 16, keys: {}, target: null, device: null, stationOpen: null, near: null, helpOpen: false, notesOpen: false, annotOpen: false, mapHidden: false, labelsOn: true, perfHud: false, touch: false, stick: null, drag: null, world: null, sessions: {}, ppe: {}, toastTimer: null, simT: {}, lastLabels: {}, uiDirty: true, safe: null, obstacles: [], cullOn: true, labelStats: null, cam: null, lastDraw: 0, fpsEma: 16.7 };
   var el = {};
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  /* ---------- 会话 ---------- */
-  function session(sub) { if (!S.sessions[sub]) { var sp = FD.subjects[sub].spawn; S.sessions[sub] = { p: { x: sp.x, z: sp.y, ang: sp.ang, pitch: 0, bob: 0, phase: 0 }, done: {}, memory: {}, sim: {}, simT: {} }; } return S.sessions[sub]; }
+  
+  function session(sub) { if (!S.sessions[sub]) { var sp = FD.subjects[sub].spawn; S.sessions[sub] = { p: { x: sp.x, z: sp.y, ang: sp.ang, pitch: EYE_PITCH, bob: 0, phase: 0 }, done: {}, memory: {}, sim: {}, simT: {} }; } return S.sessions[sub]; }
   function ensureWorld(sub) { if (!S.world || S.world.subject !== sub) S.world = WD.build(sub, FD, D, N); return S.world; }
-  function ppeState() { try { if (root.FullLab && root.FullLab.state) return (root.FullLab.state().rooms[S.subject] || {}).ppe || {}; } catch (e) { /* ignore */ } S.ppe[S.subject] = S.ppe[S.subject] || {}; return S.ppe[S.subject]; }
+  function ppeState() { try { if (root.FullLab && root.FullLab.state) return (root.FullLab.state().rooms[S.subject] || {}).ppe || {}; } catch (e) {  } S.ppe[S.subject] = S.ppe[S.subject] || {}; return S.ppe[S.subject]; }
   function ppeDefs() { return (D && D.subjects[S.subject] && D.subjects[S.subject].ppe) || [{ id: 'goggles', name: '护目镜' }, { id: 'coat', name: '实验服' }, { id: 'gloves', name: '手套' }]; }
   function missingPpe(req) { var st = ppeState(); return (req || []).filter(function (id) { return !st[id]; }).map(function (id) { var n = id; ppeDefs().forEach(function (p) { if (p.id === id) n = p.name; }); return { id: id, name: n }; }); }
   function togglePpe(id) { if (root.FullLab && root.FullLab.togglePpe) root.FullLab.togglePpe(id); else { var st = ppeState(); st[id] = !st[id]; } renderPpe(); if (STN && STN.isOpen()) STN.refresh(); }
 
-  /* ---------- api()：与 FullLabFP 同形，供 STN.open(st, api) ---------- */
+  
   function api() {
     var ses = session(S.subject);
     return {
@@ -42,16 +42,16 @@
       toast: toast, subjectName: function () { return FD.colors[S.subject].label; },
       solutionName: function (id) { if (id === 'neutral') return '中和后的溶液'; var rs = D && D.subjects.chem.reagents || []; for (var i = 0; i < rs.length; i++) if (rs[i].id === id) return rs[i].name; return id; },
       weighName: function (id) { return ({ paper: '称量纸（空白）', nacl: 'NaCl 固体', cuso4: 'CuSO₄·5H₂O 晶体', filter: '滤纸' })[id] || id; },
-      onPanelClosed: function () { S.stationOpen = null; S.live = null; renderLive(); S.near = { back: true, t: 0, from: camSnapshot() }; renderPrompt(); },
+      onPanelClosed: function () { S.stationOpen = null; S.live = null; renderLive(); beginNearBack(); renderPrompt(); },
       setSim: function (kind, params) { var id = S.stationOpen; if (id) { session(S.subject).sim[id] = Object.assign({}, session(S.subject).sim[id] || {}, params); session(S.subject).simT[id] = 0; } },
       model: function (kind) { return evalModel(S.stationOpen, kind); }
     };
   }
   function toast(msg, tone) { if (!el.toast) return; el.toast.textContent = msg; el.toast.className = 'f3d-toast on' + (tone ? ' tone-' + tone : ''); clearTimeout(S.toastTimer); S.toastTimer = setTimeout(function () { el.toast.className = 'f3d-toast'; }, 2400); }
 
-  /* ---------- DOM：缺则自建（含 STN 所需 #fpPanel* 节点） ---------- */
-  /* 宿主页（旧版 FullLabFP / BENCH）的 #fpPanel、#fpBench 节点：STN 用 querySelector 找第一个匹配，BENCH 在加载时已缓存宿主节点引用。
-     3D 打开期间把宿主这两棵子树「借」进 #f3dOverlay（换出模板节点），关闭时原位换回；节点引用不变，旧版内核与 BENCH 都不受影响。 */
+  
+  
+
   function hostTake() {
     var o = $('f3dOverlay'); if (!o) return;
     ['fpPanel', 'fpBench'].forEach(function (id) {
@@ -107,7 +107,7 @@
     root.addEventListener('blur', function () { S.keys = {}; resetStick(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) { S.keys = {}; resetStick(); } });
   }
-  function toggleHelp() { S.helpOpen = !S.helpOpen; el.help.hidden = !S.helpOpen; if (S.helpOpen) el.help.innerHTML = '<b>操作说明（与 state().helpOpen 同步）</b>' + KEYS.map(function (k) { return '<p><span class="f3d-kbd">' + k.keys.map(function (x) { return '<kbd>' + esc(x) + '</kbd>'; }).join('') + '</span>' + esc(k.act) + '</p>'; }).join('') + '<p class="f3d-dim">触屏：左下摇杆移动，拖动画面转向，点按画面 = 操作；「便签」按钮 = N，批注在便签面板内。</p>'; }
+  function toggleHelp() { S.helpOpen = !S.helpOpen; el.help.hidden = !S.helpOpen; if (S.helpOpen) el.help.innerHTML = '<b>操作说明（与 state().helpOpen 同步）</b>' + KEYS.map(function (k) { return '<p><span class="f3d-kbd">' + k.keys.map(function (x) { return '<kbd>' + esc(x) + '</kbd>'; }).join('') + '</span>' + esc(k.act) + '</p>'; }).join('') + '<p class="f3d-dim">触屏：左下摇杆移动，拖动画面转向，点按画面 = 操作；「便签」按钮 = N，批注在便签面板内。行走时保持稳定平视，靠近工位自动取景；看整层平面用 G 俯瞰。</p>'; }
   function toggleNotes() { var t = targetStation(); if (!S.notesOpen && !t) { toast('先走到实验台前并对准设备（准星高亮），再按 N 看便签', 'warn'); return; } S.notesOpen = !S.notesOpen; renderNotes(); }
   function toggleAnnot() { var t = targetStation(); if (!S.annotOpen && !t) { toast('对准设备后按 V 查看该台设备批注', 'warn'); return; } S.annotOpen = !S.annotOpen; if (S.annotOpen) S.notesOpen = true; renderNotes(); }
   function togglePerf() { S.perfHud = !S.perfHud; el.perfHud.hidden = !S.perfHud; }
@@ -129,7 +129,7 @@
     if (S.stationOpen) { el.prompt.className = 'f3d-prompt'; el.prompt.innerHTML = '<span>面板已打开 · <kbd>Esc</kbd> 关闭返回</span>'; return; }
     if (S.target === 'terminal') { el.prompt.className = 'f3d-prompt on'; el.prompt.innerHTML = '<kbd>空格</kbd><span><b>电子终端</b> · 实验信息屏 · 打开当前实验读数与模型</span>'; return; }
     if (t) { var dev = S.device && t.devices.filter(function (d) { return d.id === S.device; })[0]; el.prompt.className = 'f3d-prompt on'; el.prompt.innerHTML = '<kbd>空格</kbd><span><b>' + esc(t.name) + '</b>' + (dev ? ' · ' + esc(dev.name) : '') + ' · ' + esc(t.prompt) + '</span><kbd>N</kbd><span>便签</span><kbd>V</kbd><span>批注</span>'; }
-    else { el.prompt.className = 'f3d-prompt idle'; el.prompt.innerHTML = '<span>WASD 走动 · Q / E 转向 · R / F 俯仰 · 拖动画面看 · 空格 操作 · N 便签 · V 批注 · G 俯瞰 · H 帮助</span>'; }
+    else { el.prompt.className = 'f3d-prompt idle'; el.prompt.innerHTML = '<span>WASD 走动 · Q / E 转向 · 拖动画面转向 · 空格 操作 · N 便签 · V 批注 · G 俯瞰 · H 帮助</span>'; }
   }
   function renderNotes() {
     S.uiDirty = true;
@@ -148,7 +148,7 @@
     renderLive();
   }
 
-  /* ---------- 输入 ---------- */
+  
   function bindKeys() {
     window.addEventListener('keydown', function (e) {
       if (!S.open) return;
@@ -178,12 +178,12 @@
     wrap.addEventListener('pointerdown', function (e) {
       if (!S.open) return; if (e.target.closest('button,a,input,select,#f3dStick')) return; if (e.pointerType === 'mouse' && e.button !== 0) return;
       S.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false };
-      try { wrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) {  }
     });
     wrap.addEventListener('pointermove', function (e) {
       if (!S.drag || S.drag.id !== e.pointerId) return; var p = session(S.subject).p;
-      var dx = e.clientX - S.drag.x, dy = e.clientY - S.drag.y; if (Math.abs(e.clientX - S.drag.sx) + Math.abs(e.clientY - S.drag.sy) > 5) S.drag.moved = true;
-      p.ang += dx * 0.0042; p.pitch = clamp(p.pitch - dy * 0.0013, -0.9, 0.9); S.drag.x = e.clientX; S.drag.y = e.clientY;
+      var dx = e.clientX - S.drag.x; if (Math.abs(e.clientX - S.drag.sx) + Math.abs(e.clientY - S.drag.sy) > 5) S.drag.moved = true;
+      p.ang += dx * 0.0042; S.drag.x = e.clientX; S.drag.y = e.clientY;
     });
     function up(e) { if (!S.drag || S.drag.id !== e.pointerId) return; var d = S.drag; S.drag = null; if (!d.moved && performance.now() - d.t < 380) clickPick(e.clientX, e.clientY); }
     wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', function (e) { if (S.drag && S.drag.id === e.pointerId) S.drag = null; });
@@ -193,12 +193,12 @@
   function bindStick() {
     var stick = el.stick;
     function mv(e) { if (!S.stick) return; var r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, max = r.width * 0.34, dx = e.clientX - cx, dy = e.clientY - cy, len = Math.hypot(dx, dy); if (len > max) { dx = dx / len * max; dy = dy / len * max; } S.moveX = dx / max; S.moveY = dy / max; el.knob.style.transform = 'translate(calc(-50% + ' + dx.toFixed(1) + 'px), calc(-50% + ' + dy.toFixed(1) + 'px))'; }
-    stick.addEventListener('pointerdown', function (e) { e.preventDefault(); S.stick = e.pointerId; try { stick.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } mv(e); });
+    stick.addEventListener('pointerdown', function (e) { e.preventDefault(); S.stick = e.pointerId; try { stick.setPointerCapture(e.pointerId); } catch (err) {  } mv(e); });
     stick.addEventListener('pointermove', function (e) { if (S.stick === e.pointerId) mv(e); });
     stick.addEventListener('pointerup', function (e) { if (S.stick === e.pointerId) resetStick(); }); stick.addEventListener('pointercancel', function (e) { if (S.stick === e.pointerId) resetStick(); });
   }
 
-  /* ---------- 移动 / 拾取 ---------- */
+  
   function update(dt) {
     var ses = session(S.subject), p = ses.p, k = S.keys, fwd = 0, strafe = 0, turn = 0;
     if (!S.stationOpen) {
@@ -210,11 +210,10 @@
     }
     if (k.KeyQ || k.ArrowLeft) turn -= 1; if (k.KeyE || k.ArrowRight) turn += 1;
     p.ang += turn * TURN * dt;
-    if (k.KeyR) p.pitch = clamp(p.pitch + PITCH_RATE * dt, -0.9, 0.9); if (k.KeyF) p.pitch = clamp(p.pitch - PITCH_RATE * dt, -0.9, 0.9);
-    updateTarget(); syncModels(dt);
+    S.tick = (S.tick || 0) + 1; if ((S.tick & 1) === 0) updateTarget(); syncModels(dt);
   }
   function camSnapshot() { var p = session(S.subject).p; return { x: p.x, y: EYE + p.bob, z: p.z, yaw: p.ang, pitch: p.pitch }; }
-  /* 俯瞰：真正的正俯视平面图（隐藏墙与吊顶，按安全区等比适配 15×11 m 房间） */
+  
   function overheadCamera() {
     var H = S.H, W = S.W, focal = (H / 2) / Math.tan(62 * Math.PI / 360), sf = W / Math.max(1, el.wrap.clientWidth || 960);
     var topPx = 152 * sf, botPx = H - 64 * sf, availH = Math.max(80, botPx - topPx - 20), availW = W * 0.92;
@@ -238,29 +237,33 @@
     var p = session(S.subject).p, dx = p.x - st.x, dz = p.z - st.z, L = Math.hypot(dx, dz) || 1;
     var W = S.W || 960, H = S.H || 540, focal = (H / 2) / Math.tan(31 * Math.PI / 180), wrapR = el.wrap.getBoundingClientRect(), rw = Math.max(1, wrapR.width);
     var left = wrapR.left + 8, right = wrapR.right - 8, r, pn = $('fpPanel');
-    /* 仪器面板打开的宽度决定可用视野宽度（便签开合只微调偏航，不改变距离，避免镜头跳变） */
     if (pn && pn.classList.contains('open')) { r = pn.getBoundingClientRect(); if (r.width > 0 && (r.left + r.right) / 2 > wrapR.left + rw / 2) right = Math.min(right, r.left - 4); }
     var gapFrac = Math.max(0.5, Math.min(1, (right - left) / rw)), cxFrac = 0.43;
-    var half = Math.max(0.45, Math.abs(dz / L) * st.hx + Math.abs(dx / L) * st.hy);
+    var ux = dx / L, uz = dz / L;
+    var half = Math.max(0.45, Math.abs(uz) * st.hx + Math.abs(ux) * st.hy);
+    var tx = Math.abs(ux) > 1e-5 ? st.hx / Math.abs(ux) : 1e9, tz = Math.abs(uz) > 1e-5 ? st.hy / Math.abs(uz) : 1e9, front = Math.min(tx, tz);
     var d = Math.max(1.05, Math.min(3.2, 2 * half * 1.06 * focal / (gapFrac * 0.92 * W)));
     var eye = 1.42, ay = (st.kind === 'hood' || st.kind === 'culture') ? 1.45 : st.aimY - 0.02;
-    /* 高柜/高站（通风柜、生物安全柜、试剂库、应急站、入口缓冲、洗消间）：按整机高度取景并计入前脸深度，避免镜头贴脸只看到柜门 */
     var tallTop = { hood: 2.3, culture: 2.32, store: 2.05, safety: 2.82, ppe: 1.86, wash: 1.78 }[st.kind];
     if (tallTop) {
-      var front = Math.abs(dz / L) * st.hy + Math.abs(dx / L) * st.hx;
       ay = st.kind === 'safety' ? 1.35 : (st.kind === 'hood' || st.kind === 'culture') ? 1.2 : st.kind === 'wash' ? 1.04 : 1.05;
       var halfH = Math.max(ay * 0.92, tallTop - ay) * 1.04 + 0.08;
       var dFaceV = halfH * focal / (H * 0.32), dFaceW = half * 1.06 * focal / (W * 0.5 * gapFrac * 0.92);
       d = Math.min(5.2, Math.max(front + 0.4, Math.max(dFaceV, dFaceW) + front));
     }
-    var ux = dx / L, uz = dz / L, maxD = 99;
-    if (ux > 1e-4) maxD = Math.min(maxD, (14.4 - st.x) / ux); else if (ux < -1e-4) maxD = Math.min(maxD, (0.6 - st.x) / ux);
-    if (uz > 1e-4) maxD = Math.min(maxD, (10.4 - st.z) / uz); else if (uz < -1e-4) maxD = Math.min(maxD, (0.6 - st.z) / uz);
-    d = Math.max(1.05, Math.min(d, Math.max(1.05, maxD)));
-    var x = st.x + ux * d, z = st.z + uz * d;
+    var maxRoom = 99;
+    if (ux > 1e-4) maxRoom = Math.min(maxRoom, (14.4 - st.x) / ux); else if (ux < -1e-4) maxRoom = Math.min(maxRoom, (0.6 - st.x) / ux);
+    if (uz > 1e-4) maxRoom = Math.min(maxRoom, (10.4 - st.z) / uz); else if (uz < -1e-4) maxRoom = Math.min(maxRoom, (0.6 - st.z) / uz);
+    var minD = front + 0.24, maxD = Math.max(minD, Math.min(d, maxRoom, L + 0.12));
+    d = Math.min(maxD, Math.max(minD, d));
+    var x = st.x + ux * d, z = st.z + uz * d, w = S.world, tries = 0;
+    while (w && d > minD + 0.02 && tries++ < 40) {
+      if (x > 0.7 && x < 14.3 && z > 0.7 && z < 10.3 && WD.inside(w, x, z, 0.16)) break;
+      d -= 0.07; x = st.x + ux * d; z = st.z + uz * d;
+    }
     var yaw = Math.atan2(st.z - z, st.x - x) + Math.atan((0.5 - cxFrac) * W / focal);
     var dpr = S.dpr || 1, cyPx = (152 + (H / dpr - 64)) / 2 * dpr;
-    return { x: x, y: eye, z: z, yaw: yaw, pitch: Math.atan2(ay - eye, d) + (cyPx - H / 2) / focal, st: st };
+    return { x: x, y: eye, z: z, yaw: yaw, pitch: Math.atan2(ay - eye, d) + (cyPx - H / 2) / focal, st: st, d: d };
   }
   function pickAt(sx, sy) {
     var cam = camera(0), eye = [cam.x, cam.y, cam.z], dir = C.rayFromScreen(cam, sx, sy), hit = C.pickRay(S.world.pickables, eye, dir, 12), st = null, dev = null;
@@ -294,7 +297,7 @@
     if (hit) { S.target = hit.station.id; S.device = hit.device; openStation(hit.station); } else toast('走近并对准设备后再操作（空格）', 'warn');
   }
 
-  /* ---------- 物理模型 → 形态同步 ---------- */
+  
   var ADAPT = {
     bench: function (m) { var x = m.mix || {}; return { a: x.a, b: x.b, mixed: !!(x.result && x.result.ok) }; }, hood: function (m) { var x = m.mix || {}; return { a: x.a, b: x.b, mixed: !!(x.result && x.result.ok) }; },
     instrument: function (m) { var i = m.instrument || {}; return { mode: i.mode, solution: i.solution, calibrated: i.calibrated, rinsed: i.rinsed, massSample: i.weighSample, leveled: i.leveled, tare: i.tare, weighing: i.mass != null }; },
@@ -328,10 +331,10 @@
     el.live.innerHTML = '<b>' + esc(lv.name) + '</b>' + lv.rows.map(function (r) { return '<span>' + esc(r) + '</span>'; }).join('') + (lv.warn ? '<em>' + esc(lv.warn) + '</em>' : '');
   }
   function writeReadouts(st, rows, warn) {
-    var lb = S.readLabels[st.id]; if (!lb) return; var p = session(S.subject).p, d = Math.hypot(st.x - p.x, st.z - p.z), show = S.labelsOn && d < 6.5 && !S.overhead && !S.stationOpen;
+    var lb = S.readLabels[st.id]; if (!lb) return; var p = session(S.subject).p, d = Math.hypot(st.x - p.x, st.z - p.z), show = S.labelsOn && d < 4.6 && !S.overhead && !S.stationOpen;
     lb.forEach(function (l, i) { var row = rows && rows[i]; l.hidden = !show || !row; l.text = row ? row.label + ' ' + row.value + row.unit : ''; });
     lb.warn.hidden = !show || !warn; lb.warn.text = warn || '';
-    if (st.id === S.stationOpen) { S.live = { name: st.name, rows: (rows || []).map(function (r) { return r.label + ' ' + r.value + r.unit; }), warn: warn || '' }; renderLive(); }
+    if (st.id === S.stationOpen) { var rs = (rows || []).map(function (r) { return r.label + ' ' + r.value + r.unit; }), key = st.name + '|' + rs.join('|') + '|' + (warn || ''); if (!S.live || S.live.key !== key) { S.live = { key: key, name: st.name, rows: rs, warn: warn || '' }; renderLive(); } }
   }
   function buildReadLabels() {
     if (S.world.baseLabels == null) S.world.baseLabels = S.world.labels.length; S.world.labels.length = S.world.baseLabels; S.tagLabels = [];
@@ -340,13 +343,13 @@
     });
   }
 
-  /* ---------- 渲染 ---------- */
+  
   function resize() {
     S.uiDirty = true;
     if (!el.wrap) return; var r = el.wrap.getBoundingClientRect(), rw = Math.max(320, r.width || 960), rh = Math.max(200, r.height || 540);
-    S.dpr = Math.min(1.5, window.devicePixelRatio || 1) * S.scale; S.W = Math.round(rw * S.dpr); S.H = Math.round(rh * S.dpr); el.canvas.width = S.W; el.canvas.height = S.H;
+    S.dpr = Math.min(1, window.devicePixelRatio || 1) * S.scale; S.W = Math.round(rw * S.dpr); S.H = Math.round(rh * S.dpr); el.canvas.width = S.W; el.canvas.height = S.H;
   }
-  /* 标签安全区（画布像素）：避开顶栏 / 底部提示 / 打开的便签与仪器面板 */
+  
   function safeRect() {
     var wrapR = el.wrap.getBoundingClientRect(), rw = Math.max(1, wrapR.width), sf = (S.W || 960) / rw, L = 8 * sf, T = 112 * sf, R = S.W - 8 * sf, B = S.H - 64 * sf, nb = $('f3dNotes'), pn = $('fpPanel'), r, cx = wrapR.left + rw / 2;
     if (nb && nb.classList.contains('open')) { r = nb.getBoundingClientRect(); if (r.width && r.right > wrapR.left) { if ((r.left + r.right) / 2 < cx) L = Math.max(L, (r.right - wrapR.left + 6) * sf); else R = Math.min(R, (r.left - wrapR.left - 6) * sf); } }
@@ -354,19 +357,38 @@
     if (R < L + 80) R = Math.max(L + 80, S.W * 0.5);
     return { minX: L, maxX: R, minY: T, maxY: B };
   }
+  function hudObstacles() {
+    var wrapR = el.wrap.getBoundingClientRect(), rw = Math.max(1, wrapR.width), sf = (S.W || 960) / rw, out = [], pad = 6 * sf;
+    var list = [
+      { n: document.querySelector('.f3d-top'), id: 'top' }, { n: $('f3dPpe'), id: 'ppe' }, { n: document.querySelector('.f3d-status'), id: 'status' },
+      { n: $('f3dPrompt'), id: 'prompt' }, { n: $('f3dMapBox'), id: 'map' }, { n: $('f3dLive'), id: 'live' }
+    ];
+    list.forEach(function (o) {
+      var n = o.n; if (!n || n.hidden) return; if (n.classList.contains('off')) return;
+      if (o.id === 'live' && !n.classList.contains('on')) return;
+      var r = n.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+      out.push({ x0: (r.left - wrapR.left) * sf - pad, y0: (r.top - wrapR.top) * sf - pad, x1: (r.right - wrapR.left) * sf + pad, y1: (r.bottom - wrapR.top) * sf + pad, id: o.id });
+    });
+    return out;
+  }
   function render(dt) {
     var t0 = performance.now(), cam = camera(dt), bi, baseN = S.world.baseLabels || 0;
+    S.cam = cam;
     for (bi = 0; bi < baseN; bi++) S.world.labels[bi].hidden = S.overhead || !!S.stationOpen;
     (S.tagLabels || []).forEach(function (t) {
       var d = Math.hypot(t.st.x - cam.x, t.st.z - cam.z);
       if (t.h == null) t.h = t.l.p[1];
-      t.l.maxDist = S.overhead ? 40 : 9; t.l.p[1] = S.overhead ? 0.2 : t.h; t.l.size = S.overhead ? 14 : 12;
-      t.l.hidden = S.overhead ? false : (S.stationOpen ? t.st.id !== S.stationOpen : d > 9);
+      t.l.maxDist = S.overhead ? 40 : 4.6; t.l.p[1] = S.overhead ? 0.2 : t.h; t.l.size = S.overhead ? 14 : 12;
+      t.l.hidden = S.overhead ? false : (S.stationOpen ? t.st.id !== S.stationOpen : d > 4.6);
       t.l.prio = S.overhead ? (S.target === t.st.id ? 2 : 1) : 1;
       t.l.color = S.target === t.st.id ? '#ffe08a' : '#e9f6f7';
     });
-    if (!S.safe || S.uiDirty || (S.frames % 20) === 0) { S.safe = safeRect(); S.uiDirty = false; }
-    S.world.safe = S.safe; S.world.cull = !!S.cullOn; S.world.shiftLabels = true;
+    if (!S.safe || S.uiDirty || (S.frames % 20) === 0) { S.safe = safeRect(); S.obstacles = hudObstacles(); S.uiDirty = false; }
+    if (S.readLabels) {
+      var pp = session(S.subject).p, off = !S.labelsOn || S.overhead || !!S.stationOpen;
+      S.world.stations.forEach(function (st) { var lb = S.readLabels[st.id]; if (!lb) return; var hide = off || Math.hypot(st.x - pp.x, st.z - pp.z) > 4.6; if (hide) { lb.forEach(function (l) { l.hidden = true; }); lb.warn.hidden = true; } });
+    }
+    S.world.safe = S.safe; S.world.obstacles = S.obstacles; S.world.cull = !!S.cullOn; S.world.shiftLabels = true;
     var stats = C.render(el.ctx, cam, S.world);
     S.faces = stats.drawn; S.renderMs = stats.ms; S.labelStats = stats.labelStats || null;
     drawMap();
@@ -385,53 +407,63 @@
   function frame(now) {
     if (!S.open || !S.running || S.loopToken !== this.token) return;
     requestAnimationFrame(frame.bind(this));
-    var dt = Math.min(0.05, (now - (S.last || now)) / 1000 || 0.016); S.last = now; S.frames++;
-    if (!S.paused) { update(dt); render(dt); }
-    var ms = performance.now() - now; S.ema = S.ema * 0.92 + ms * 0.08; S.frameMs = +S.ema.toFixed(2); S.fps = +(1000 / Math.max(1, S.ema)).toFixed(1);
-    if (S.perfHud) el.perfHud.textContent = 'FPS ' + S.fps + ' · 帧 ' + S.frameMs + ' ms · ' + S.faces + ' 面 · 分辨率 ' + S.W + '×' + S.H + (S.paused ? ' · 暂停' : '');
+    var gap = now - (S.last || now); S.last = now;
+    var dt = Math.min(0.05, gap / 1000 || 0.016);
+    if (S.paused) return;
+    if (S.lastDraw && now - S.lastDraw < FRAME_MIN) { update(dt); return; }
+    var drewGap = S.lastDraw ? Math.max(FRAME_MIN, now - S.lastDraw) : 16.7; S.lastDraw = now; S.frames++; S.renders++;
+    var t0 = performance.now(); update(dt); render(dt); var work = performance.now() - t0;
+    S.ema = S.ema * 0.9 + work * 0.1; S.frameMs = +S.ema.toFixed(2);
+    S.fpsEma = S.fpsEma * 0.9 + drewGap * 0.1; S.fps = +(1000 / Math.max(FRAME_MIN, S.fpsEma)).toFixed(1);
+    if (S.perfHud && el.perfHud) el.perfHud.textContent = 'FPS ' + S.fps + ' · 帧 ' + S.frameMs + ' ms · ' + S.faces + ' 面 · 分辨率 ' + S.W + '×' + S.H + (S.paused ? ' · 暂停' : '');
     adapt();
   }
   function adapt() {
     if (S.frames % 45) return;
-    if (S.ema > 40 && S.scale > 0.6) { S.scale = Math.max(0.6, S.scale - 0.15); resize(); } else if (S.ema < 18 && S.scale < 1) { S.scale = Math.min(1, S.scale + 0.15); resize(); }
+    if (S.fpsEma > 39 && S.scale > 0.55) { S.scale = Math.max(0.55, S.scale - 0.12); resize(); } else if (S.fpsEma < 29 && S.ema < 16 && S.scale < 1) { S.scale = Math.min(1, S.scale + 0.1); resize(); }
   }
   function bench(n) { n = n || 60; var t0 = performance.now(), faces = 0; for (var i = 0; i < n; i++) { S.paused = false; render(1 / 60); faces += S.faces; } var ms = (performance.now() - t0) / n; return { frames: n, avgMs: +ms.toFixed(2), facesPerFrame: Math.round(faces / n), width: S.W, height: S.H, rafFps: S.fps, rafFrameMs: S.frameMs }; }
+  function beginNearBack() {
+    var p = session(S.subject).p; p.pitch = EYE_PITCH;
+    var cur = S.cam, to = cur ? { x: cur.x, y: cur.y, z: cur.z, yaw: cur.yaw, pitch: cur.pitch } : null;
+    S.near = to ? { back: true, t: 0, from: camSnapshot(), to: to } : null;
+  }
 
-  /* ---------- 站点面板：STN 优先，缺则内置 ---------- */
+  
   function openStation(st) {
-    if (!st) return false; S.stationOpen = st.id; el.overlay.classList.add('station-open'); S.keys = {}; resetStick(); S.near = { t: 0, from: camSnapshot(), to: nearTarget(st), back: false };
-    if (BENCH) { try { BENCH.open(st); } catch (e) { /* ignore */ } }
+    if (!st) return false; S.stationOpen = st.id; session(S.subject).p.pitch = EYE_PITCH; el.overlay.classList.add('station-open'); S.keys = {}; resetStick(); S.near = { t: 0, from: camSnapshot(), to: nearTarget(st), back: false };
+    if (BENCH) { try { BENCH.open(st); } catch (e) {  } }
     if (STN) STN.open(st, api()); else { el.panel.classList.add('open'); el.panel.setAttribute('aria-hidden', 'false'); $('fpPanelKicker').textContent = st.tag; $('fpPanelTitle').textContent = st.name; el.panelBody.innerHTML = '<div class="fp-note"><b>' + esc(st.name) + '</b><p>' + esc(st.note) + '</p><p>本页未加载精细面板（FullLabFPStations），3D 读数与形态仍由物理模型驱动；按 N 看便签、V 看批注。</p></div>'; }
     S.near.to = nearTarget(st); S.uiDirty = true; S.live = null;
     Object.keys(S.readLabels || {}).forEach(function (id) { if (id !== st.id) S.readLabels[id].forEach(function (l) { l.hidden = true; }); });
     renderNotes(); renderPrompt(); renderLive(); toast('已靠近「' + st.name + '」· 面板可操作 · N 便签 · V 批注 · Esc 返回', 'ok'); return true;
   }
-  function closeStation() { S.uiDirty = true; S.live = null; renderLive(); el.overlay.classList.remove('station-open'); if (BENCH) BENCH.close(); if (STN && STN.isOpen()) STN.close(); else { S.stationOpen = null; S.near = { back: true, t: 0, from: camSnapshot() }; el.panel.classList.remove('open'); el.panel.setAttribute('aria-hidden', 'true'); renderPrompt(); } }
+  function closeStation() { S.uiDirty = true; S.live = null; renderLive(); el.overlay.classList.remove('station-open'); if (BENCH) BENCH.close(); if (STN && STN.isOpen()) STN.close(); else { S.stationOpen = null; beginNearBack(); el.panel.classList.remove('open'); el.panel.setAttribute('aria-hidden', 'true'); renderPrompt(); } }
   function interact() { if (!S.open || S.stationOpen) return; if (S.target === 'terminal') { openTerminalFrom3D(); return; } var t = targetStation(); if (t) openStation(t); else toast('走近并对准仪器后再操作（空格）', 'warn'); }
 
-  /* ---------- 对外接口（对齐 FullLabFP） ---------- */
+  
   function open(sub) {
     if (!FD.subjects[sub]) sub = 'chem'; if (S.open) close(true);
     ensureDom(); hostTake(); cache(); S.subject = sub; ensureWorld(sub); session(sub); buildReadLabels(); applyOverhead();
-    if (root.FullLab && root.FullLab.state && root.FullLab.switch) { try { if (root.FullLab.state().subject !== sub) root.FullLab.switch(sub); } catch (e) { /* ignore */ } }
-    S.open = true; S.paused = false; S.stationOpen = null; S.near = null; S.target = null; S.device = null; S.keys = {}; resetStick();
+    if (root.FullLab && root.FullLab.state && root.FullLab.switch) { try { if (root.FullLab.state().subject !== sub) root.FullLab.switch(sub); } catch (e) {  } }
+    S.open = true; S.paused = false; S.stationOpen = null; S.near = null; S.target = null; S.device = null; S.keys = {}; resetStick(); S.lastDraw = 0; S.frames = 0; S.renders = 0; S.tick = 0; S.cam = null; S.fpsEma = 16.7;
     el.overlay.classList.add('open'); el.overlay.setAttribute('aria-hidden', 'false'); document.body.classList.add('f3d-lock');
     S.touch = !!(root.matchMedia && root.matchMedia('(pointer:coarse)').matches); el.touch.hidden = !S.touch; el.overlay.classList.toggle('touch', S.touch);
     renderSwitch(); renderPpe(); S.helpOpen = false; el.help.hidden = true; renderNotes(); renderStatus(); renderPrompt(); el.map.classList.toggle('off', S.mapHidden);
     resize(); start(); toast('已进入 ' + FD.colors[sub].label + ' · WASD 走动 · 拖动看 · 空格 操作 · N 便签 · V 批注', 'ok');
   }
-  function close(silent) { if (!S.open) return; if (BENCH) BENCH.close(); if (STN && STN.isOpen()) STN.close(); S.open = false; S.running = false; S.loopToken = (S.loopToken || 0) + 1; S.stationOpen = null; S.live = null; renderLive(); el.overlay.classList.remove('station-open'); S.keys = {}; resetStick(); el.overlay.classList.remove('open'); el.overlay.setAttribute('aria-hidden', 'true'); hostRestore(); document.body.classList.remove('f3d-lock'); if (!silent) toast('已退出 3D 漫游', ''); }
+  function close(silent) { if (!S.open) return; if (BENCH) BENCH.close(); if (STN && STN.isOpen()) STN.close(); session(S.subject).p.pitch = EYE_PITCH; S.open = false; S.running = false; S.loopToken = (S.loopToken || 0) + 1; S.stationOpen = null; S.live = null; renderLive(); el.overlay.classList.remove('station-open'); S.keys = {}; resetStick(); el.overlay.classList.remove('open'); el.overlay.setAttribute('aria-hidden', 'true'); hostRestore(); document.body.classList.remove('f3d-lock'); if (!silent) toast('已退出 3D 漫游', ''); }
   function switchSubject(sub) { if (!FD.subjects[sub] || sub === S.subject) return; close(true); open(sub); }
-  function start() { if (S.running || !S.open) return; S.running = true; S.last = performance.now(); var loop = { token: (S.loopToken = (S.loopToken || 0) + 1) }; requestAnimationFrame(frame.bind(loop)); }
+  function start() { if (S.running || !S.open) return; S.running = true; S.last = performance.now(); S.lastDraw = 0; var loop = { token: (S.loopToken = (S.loopToken || 0) + 1) }; requestAnimationFrame(frame.bind(loop)); }
   function teleport(x, z, ang, pitch) { var p = session(S.subject).p; p.x = x; p.z = z; p.ang = ang == null ? p.ang : ang; p.pitch = pitch == null ? p.pitch : pitch; updateTarget(); }
   function lookAt(st) { if (typeof st === 'string') st = S.world.stations.filter(function (s) { return s.id === st; })[0]; if (!st) return false; var p = session(S.subject).p; p.ang = Math.atan2(st.z - p.z, st.x - p.x); p.pitch = Math.atan2(st.aimY - EYE, Math.hypot(st.x - p.x, st.z - p.z)); updateTarget(); return true; }
   root.FullLabFP3D = {
-    version: '1.3.0', KEYS: KEYS, open: open, close: close, switch: switchSubject, interact: interact,
+    version: '1.4.0', KEYS: KEYS, open: open, close: close, switch: switchSubject, interact: interact,
     openStation: function (id) { if (!S.open || !S.world) return false; var st = S.world.stations.filter(function (s) { return s.id === id; })[0]; return st ? openStation(st) : false; },
     closeStation: closeStation, api: api, teleport: teleport, lookAt: lookAt, bench: bench, notes: function (kind) { return N.get(S.subject, kind); }, stations: function () { return S.world ? S.world.stations.map(function (s) { var CUR = root.FullLab3DCurriculum; return { id: s.id, kind: s.kind, name: s.name, fpName: s.fpName || s.name, venue: s.venue || '', furn: s.furn || '', x: s.x, z: s.z, hx: s.hx, hy: s.hy, aimY: s.aimY, range: s.range, covers: CUR && CUR.primaryAt ? CUR.primaryAt(S.subject, s.kind).length : 0, devices: s.devices.map(function (d) { return d.id; }) }; }) : []; },
     setSim: function (stId, params) { var ses = session(S.subject); ses.sim[stId] = Object.assign({}, ses.sim[stId] || {}, params); ses.simT[stId] = 0; },
     model: function (stId) { var st = S.world.stations.filter(function (s) { return s.id === stId; })[0]; return st ? evalModel(st.id, st.kind) : null; },
-    state: function () { var s = session(S.subject), p = s.p; return { open: S.open, subject: S.subject, renderer: 'canvas2d-software', x: +p.x.toFixed(3), y: +p.z.toFixed(3), z: +p.z.toFixed(3), ang: +p.ang.toFixed(4), pitch: +p.pitch.toFixed(4), zone: zoneName(), target: S.target, device: S.device, stationOpen: S.stationOpen, terminal: S.world && S.world.terminal ? { x: S.world.terminal.x, z: S.world.terminal.z, range: S.world.terminal.range } : null, nearView: !!S.near, done: Object.keys(s.done), memory: s.memory, helpOpen: S.helpOpen, mapHidden: S.mapHidden, notesOpen: S.notesOpen, annotOpen: S.annotOpen, overhead: S.overhead, paused: S.paused, labelsOn: S.labelsOn, perfHud: S.perfHud, touch: S.touch, ppe: ppeState(), fps: S.fps, frameMs: S.frameMs, renderMs: S.renderMs, faces: S.faces, width: S.W, height: S.H, scale: S.scale, frames: S.frames, stations: S.world ? S.world.stations.length : 0, labelStats: S.labelStats }; }
+    state: function () { var s = session(S.subject), p = s.p, cm = S.cam; return { open: S.open, subject: S.subject, renderer: 'canvas2d-software', x: +p.x.toFixed(3), y: +p.z.toFixed(3), z: +p.z.toFixed(3), ang: +p.ang.toFixed(4), pitch: +p.pitch.toFixed(4), cam: cm ? { x: +cm.x.toFixed(3), y: +cm.y.toFixed(3), z: +cm.z.toFixed(3), yaw: +cm.yaw.toFixed(4), pitch: +cm.pitch.toFixed(4) } : null, nearTo: S.near && S.near.to ? { x: +S.near.to.x.toFixed(3), y: +S.near.to.y.toFixed(3), z: +S.near.to.z.toFixed(3), pitch: +S.near.to.pitch.toFixed(4), d: S.near.to.d != null ? +S.near.to.d.toFixed(3) : null } : null, zone: zoneName(), target: S.target, device: S.device, stationOpen: S.stationOpen, terminal: S.world && S.world.terminal ? { x: S.world.terminal.x, z: S.world.terminal.z, range: S.world.terminal.range } : null, nearView: !!S.near, done: Object.keys(s.done), memory: s.memory, helpOpen: S.helpOpen, mapHidden: S.mapHidden, notesOpen: S.notesOpen, annotOpen: S.annotOpen, overhead: S.overhead, paused: S.paused, labelsOn: S.labelsOn, perfHud: S.perfHud, touch: S.touch, ppe: ppeState(), fps: S.fps, frameMs: S.frameMs, renderMs: S.renderMs, faces: S.faces, width: S.W, height: S.H, scale: S.scale, dpr: +S.dpr.toFixed(3), frames: S.frames, renders: S.renders, stations: S.world ? S.world.stations.length : 0, labelStats: S.labelStats, obstacles: S.obstacles ? S.obstacles.length : 0 }; }
   };
   function init() { ensureDom(); bindUi(); bindKeys(); bindPointer(); bindStick(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

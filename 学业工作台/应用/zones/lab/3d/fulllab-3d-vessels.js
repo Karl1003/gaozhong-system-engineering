@@ -252,7 +252,7 @@
     var n = len >= 1.45 ? 9 : len >= 1.2 ? 7 : len >= 1.0 ? 6 : 5, baseY = y + 0.0235, z0 = z - len / 2 + 0.085, gap = (len - 0.17) / (n - 1);
     for (var i = 0; i < n; i++) {
       var front = i % 2 === 0, bx = cx + fs * (front ? 0.048 : -0.046), o2 = shelfPick(theme, i, front), opt = Object.assign({}, o2.opts, { seg: 6, mid: true });
-      put(w, bx, baseY, z0 + i * gap, o2.kind, opt, { wall: true, pick: o.pick || null, yaw: fs > 0 ? 90 : -90 });
+      put(w, bx, baseY, z0 + i * gap, o2.kind, opt, { wall: true, pick: o.pick || null, yaw: fs > 0 ? 90 : -90, lod: 1 });
     }
   }
   function addCounterSet(w, x, baseY, z, subject, pick) {
@@ -265,11 +265,11 @@
     }
   }
   function addStore(w, o) {
-    var cx = o.cx, T = o.T, cz = o.cz, pick = o.pick, theme = o.theme || 'chem';
+    var cx = o.cx, cz = o.cz, pick = o.pick, theme = o.theme || 'chem';
     [0.5, 1.0, 1.5].forEach(function (h, row) {
       for (var i = 0; i < 5; i++) {
         var front = (i + row) % 3 === 0, sp = shelfPick(theme, i + row * 2, front), opt = Object.assign({}, sp.opts, { seg: 6, mid: true });
-        put(w, cx - 0.32 + i * 0.16, T + h + 0.017, cz + (front ? 0.09 : -0.10), sp.kind, opt, { pick: pick, yaw: 0 });
+        put(w, cx - 0.32 + i * 0.16, h + 0.017, cz + (front ? 0.09 : -0.10), sp.kind, opt, { pick: pick, yaw: 0, lod: 1 });
       }
     });
   }
@@ -308,7 +308,7 @@
       [-0.245, 0, 0.245].forEach(function (a, i) {
         var sp = shelfPick(theme, i + row * 3, i === 1), yaw = along ? (fs > 0 ? 0 : 180) : (fs > 0 ? 90 : -90);
         var pos = along ? [ix + a, 0, iz - fs * 0.005] : [ix - fs * 0.005, 0, iz + a];
-        put(w, pos[0], h + 0.017, pos[2], sp.kind, Object.assign({}, sp.opts, { seg: 6, lite: true, liquid: 0 }), { wall: true, pick: null, yaw: yaw });
+        put(w, pos[0], h + 0.017, pos[2], sp.kind, Object.assign({}, sp.opts, { seg: 6, lite: true, liquid: 0 }), { wall: true, pick: null, yaw: yaw, lod: 2 });
       });
     });
   }

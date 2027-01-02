@@ -1565,7 +1565,7 @@
     "api": "FullLabFP3D",
     "moduleId": "fulllab-3d-fp",
     "entry": "全真实验室.html",
-    "version": "1.3.0",
+    "version": "1.5.0",
     "source": "3d/fulllab-3d-fp.js",
     "style": "3d/fulllab-3d-fp.css",
     "modules": [
@@ -1573,6 +1573,7 @@
       "3d/fulllab-3d-physics.js",
       "3d/fulllab-3d-notes.js",
       "3d/fulllab-3d-world.js",
+      "3d/fulllab-3d-stream.js",
       "3d/fulllab-3d-curriculum.js",
       "3d/fulllab-3d-fp.js"
     ],

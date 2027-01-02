@@ -1,0 +1,468 @@
+{
+  "time": "2027-01-02T13:36:03.144Z",
+  "checks": {
+    "页面启动并装载全真 3D 流式模块": {
+      "pass": true,
+      "detail": "true"
+    },
+    "出生点流式状态：20 块中近/视野块驻留、其余预热/冷缓存；激活 items 与面数小于全量": {
+      "pass": true,
+      "detail": "{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":20,\"live\":11,\"warm\":9,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1451,\"activeDetail\":180,\"activeDetailFaces\":3157,\"activeFaces\":13043,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}"
+    },
+    "出生点首帧预算生效且预热已收敛：prepares ≤ total detail、warming 0、live 块均有同步补全、无回收重载": {
+      "pass": true,
+      "detail": "{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":20,\"live\":11,\"warm\":9,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1451,\"activeDetail\":180,\"activeDetailFaces\":3157,\"activeFaces\":13043,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}"
+    },
+    "静置 1 s 不反复加载：syncLoads / evictions / activeItems 不变，帧节拍正常": {
+      "pass": true,
+      "detail": "{\"a\":{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":20,\"live\":11,\"warm\":9,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1451,\"activeDetail\":180,\"activeDetailFaces\":3157,\"activeFaces\":13043,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}},\"b\":{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":20,\"live\":11,\"warm\":9,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1451,\"activeDetail\":180,\"activeDetailFaces\":3157,\"activeFaces\":13043,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}},\"renders\":86,\"frames\":86}"
+    },
+    "转身 180°：新视野块即时补全（syncLoads 增加）、继续进入预热并通过预算收敛（warming 0）": {
+      "pass": true,
+      "detail": "{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":20,\"live\":2,\"warm\":18,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1285,\"activeDetail\":14,\"activeDetailFaces\":364,\"activeFaces\":10250,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}"
+    },
+    "转回出生朝向：旧块命中暖缓存直接驻留（activeItems 回到接近初始），不产生额外同步补全或大量 prepare": {
+      "pass": true,
+      "detail": "{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":20,\"live\":11,\"warm\":9,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1451,\"activeDetail\":180,\"activeDetailFaces\":3157,\"activeFaces\":13043,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}"
+    },
+    "G 俯瞰：模式 overhead，全部 20 块同步驻留且激活集恢复全量 items": {
+      "pass": true,
+      "detail": "{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"overhead\",\"chunks\":20,\"live\":20,\"warm\":0,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1751,\"activeDetail\":480,\"activeDetailFaces\":7952,\"activeFaces\":17838,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}"
+    },
+    "退出俯瞰：回落行走模式，live 与 activeItems 再次小于全量": {
+      "pass": true,
+      "detail": "{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":20,\"live\":11,\"warm\":9,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1451,\"activeDetail\":180,\"activeDetailFaces\":3157,\"activeFaces\":13043,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0.1,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}"
+    },
+    "bio 科切换：细节块 15 个，近/视野驻留正常、预热收敛，激活集小于全量": {
+      "pass": true,
+      "detail": "{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":15,\"live\":10,\"warm\":5,\"warming\":0,\"cold\":0,\"totalItems\":1524,\"residentItems\":1111,\"detailItems\":413,\"totalFaces\":13646,\"residentFaces\":7259,\"activeItems\":1398,\"activeDetail\":287,\"activeDetailFaces\":4395,\"activeFaces\":11654,\"prepares\":413,\"syncLoads\":10,\"evictions\":0,\"budgetOverruns\":4,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}"
+    },
+    "phy 科切换：细节块 10 个，近/视野驻留正常、预热收敛，激活集小于全量": {
+      "pass": true,
+      "detail": "{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":10,\"live\":5,\"warm\":5,\"warming\":0,\"cold\":0,\"totalItems\":1376,\"residentItems\":1280,\"detailItems\":96,\"totalFaces\":8912,\"residentFaces\":8336,\"activeItems\":1319,\"activeDetail\":39,\"activeDetailFaces\":234,\"activeFaces\":8570,\"prepares\":96,\"syncLoads\":5,\"evictions\":0,\"budgetOverruns\":2,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}"
+    },
+    "性能（无 GPU 无头 Edge 下限口径）：帧节拍生效 renders ≤ frames、DPR ≤ 1、工作帧耗时 < 34 ms、面数 < 4200、rAF ≥ 20": {
+      "pass": true,
+      "detail": "{\"state\":{\"fps\":29.9,\"frameMs\":12.91,\"renderMs\":11.3,\"faces\":3856,\"scale\":1,\"dpr\":1,\"frames\":134,\"renders\":134,\"stream\":{\"version\":\"1.0.0\",\"enabled\":true,\"mode\":\"walk\",\"chunks\":20,\"live\":11,\"warm\":9,\"warming\":0,\"cold\":0,\"totalItems\":1751,\"residentItems\":1271,\"detailItems\":480,\"totalFaces\":17838,\"residentFaces\":9886,\"activeItems\":1451,\"activeDetail\":180,\"activeDetailFaces\":3157,\"activeFaces\":13043,\"prepares\":480,\"syncLoads\":11,\"evictions\":0,\"budgetOverruns\":10,\"lastPrepItems\":0,\"lastPrepMs\":0,\"lastUpdateMs\":0,\"cfg\":{\"cell\":1.25,\"nearRadius\":6.8,\"viewRadius\":12.5,\"prefetchMargin\":2.4,\"evictIdleMs\":1600,\"budgetMs\":0.85,\"maxPrepPerTick\":28}}},\"raf\":{\"n\":120,\"ms\":2008}}"
+    },
+    "近景工位（化 store/safety、生 micro、物 elec）：进入后流式仍收敛（warming 0）且无新增 JS 错误": {
+      "pass": true,
+      "detail": "[{\"k\":\"store\",\"live\":13,\"warm\":7,\"sync\":11,\"ev\":0},{\"k\":\"safety\",\"live\":8,\"warm\":12,\"sync\":11,\"ev\":0},{\"k\":\"micro\",\"live\":8,\"warm\":7,\"sync\":10,\"ev\":0},{\"k\":\"elec\",\"live\":4,\"warm\":6,\"sync\":5,\"ev\":0}]"
+    }
+  },
+  "states": {
+    "spawn": {
+      "stream": {
+        "version": "1.0.0",
+        "enabled": true,
+        "mode": "walk",
+        "chunks": 20,
+        "live": 11,
+        "warm": 9,
+        "warming": 0,
+        "cold": 0,
+        "totalItems": 1751,
+        "residentItems": 1271,
+        "detailItems": 480,
+        "totalFaces": 17838,
+        "residentFaces": 9886,
+        "activeItems": 1451,
+        "activeDetail": 180,
+        "activeDetailFaces": 3157,
+        "activeFaces": 13043,
+        "prepares": 480,
+        "syncLoads": 11,
+        "evictions": 0,
+        "budgetOverruns": 10,
+        "lastPrepItems": 0,
+        "lastPrepMs": 0,
+        "lastUpdateMs": 0,
+        "cfg": {
+          "cell": 1.25,
+          "nearRadius": 6.8,
+          "viewRadius": 12.5,
+          "prefetchMargin": 2.4,
+          "evictIdleMs": 1600,
+          "budgetMs": 0.85,
+          "maxPrepPerTick": 28
+        }
+      },
+      "faces": 3856,
+      "cam": {
+        "x": 7.5,
+        "y": 1.55,
+        "z": 8.95,
+        "yaw": -1.5708,
+        "pitch": -0.05
+      }
+    },
+    "turn": {
+      "stream": {
+        "version": "1.0.0",
+        "enabled": true,
+        "mode": "walk",
+        "chunks": 20,
+        "live": 2,
+        "warm": 18,
+        "warming": 0,
+        "cold": 0,
+        "totalItems": 1751,
+        "residentItems": 1271,
+        "detailItems": 480,
+        "totalFaces": 17838,
+        "residentFaces": 9886,
+        "activeItems": 1285,
+        "activeDetail": 14,
+        "activeDetailFaces": 364,
+        "activeFaces": 10250,
+        "prepares": 480,
+        "syncLoads": 11,
+        "evictions": 0,
+        "budgetOverruns": 10,
+        "lastPrepItems": 0,
+        "lastPrepMs": 0,
+        "lastUpdateMs": 0,
+        "cfg": {
+          "cell": 1.25,
+          "nearRadius": 6.8,
+          "viewRadius": 12.5,
+          "prefetchMargin": 2.4,
+          "evictIdleMs": 1600,
+          "budgetMs": 0.85,
+          "maxPrepPerTick": 28
+        }
+      },
+      "faces": 66
+    },
+    "back": {
+      "stream": {
+        "version": "1.0.0",
+        "enabled": true,
+        "mode": "walk",
+        "chunks": 20,
+        "live": 11,
+        "warm": 9,
+        "warming": 0,
+        "cold": 0,
+        "totalItems": 1751,
+        "residentItems": 1271,
+        "detailItems": 480,
+        "totalFaces": 17838,
+        "residentFaces": 9886,
+        "activeItems": 1451,
+        "activeDetail": 180,
+        "activeDetailFaces": 3157,
+        "activeFaces": 13043,
+        "prepares": 480,
+        "syncLoads": 11,
+        "evictions": 0,
+        "budgetOverruns": 10,
+        "lastPrepItems": 0,
+        "lastPrepMs": 0,
+        "lastUpdateMs": 0,
+        "cfg": {
+          "cell": 1.25,
+          "nearRadius": 6.8,
+          "viewRadius": 12.5,
+          "prefetchMargin": 2.4,
+          "evictIdleMs": 1600,
+          "budgetMs": 0.85,
+          "maxPrepPerTick": 28
+        }
+      },
+      "faces": 3856
+    },
+    "bio": {
+      "stream": {
+        "version": "1.0.0",
+        "enabled": true,
+        "mode": "walk",
+        "chunks": 15,
+        "live": 10,
+        "warm": 5,
+        "warming": 0,
+        "cold": 0,
+        "totalItems": 1524,
+        "residentItems": 1111,
+        "detailItems": 413,
+        "totalFaces": 13646,
+        "residentFaces": 7259,
+        "activeItems": 1398,
+        "activeDetail": 287,
+        "activeDetailFaces": 4395,
+        "activeFaces": 11654,
+        "prepares": 413,
+        "syncLoads": 10,
+        "evictions": 0,
+        "budgetOverruns": 4,
+        "lastPrepItems": 0,
+        "lastPrepMs": 0,
+        "lastUpdateMs": 0,
+        "cfg": {
+          "cell": 1.25,
+          "nearRadius": 6.8,
+          "viewRadius": 12.5,
+          "prefetchMargin": 2.4,
+          "evictIdleMs": 1600,
+          "budgetMs": 0.85,
+          "maxPrepPerTick": 28
+        }
+      },
+      "faces": 1627
+    },
+    "phy": {
+      "stream": {
+        "version": "1.0.0",
+        "enabled": true,
+        "mode": "walk",
+        "chunks": 10,
+        "live": 5,
+        "warm": 5,
+        "warming": 0,
+        "cold": 0,
+        "totalItems": 1376,
+        "residentItems": 1280,
+        "detailItems": 96,
+        "totalFaces": 8912,
+        "residentFaces": 8336,
+        "activeItems": 1319,
+        "activeDetail": 39,
+        "activeDetailFaces": 234,
+        "activeFaces": 8570,
+        "prepares": 96,
+        "syncLoads": 5,
+        "evictions": 0,
+        "budgetOverruns": 2,
+        "lastPrepItems": 0,
+        "lastPrepMs": 0,
+        "lastUpdateMs": 0,
+        "cfg": {
+          "cell": 1.25,
+          "nearRadius": 6.8,
+          "viewRadius": 12.5,
+          "prefetchMargin": 2.4,
+          "evictIdleMs": 1600,
+          "budgetMs": 0.85,
+          "maxPrepPerTick": 28
+        }
+      },
+      "faces": 1410
+    },
+    "perf": {
+      "state": {
+        "fps": 29.9,
+        "frameMs": 12.91,
+        "renderMs": 11.3,
+        "faces": 3856,
+        "scale": 1,
+        "dpr": 1,
+        "frames": 134,
+        "renders": 134,
+        "stream": {
+          "version": "1.0.0",
+          "enabled": true,
+          "mode": "walk",
+          "chunks": 20,
+          "live": 11,
+          "warm": 9,
+          "warming": 0,
+          "cold": 0,
+          "totalItems": 1751,
+          "residentItems": 1271,
+          "detailItems": 480,
+          "totalFaces": 17838,
+          "residentFaces": 9886,
+          "activeItems": 1451,
+          "activeDetail": 180,
+          "activeDetailFaces": 3157,
+          "activeFaces": 13043,
+          "prepares": 480,
+          "syncLoads": 11,
+          "evictions": 0,
+          "budgetOverruns": 10,
+          "lastPrepItems": 0,
+          "lastPrepMs": 0,
+          "lastUpdateMs": 0,
+          "cfg": {
+            "cell": 1.25,
+            "nearRadius": 6.8,
+            "viewRadius": 12.5,
+            "prefetchMargin": 2.4,
+            "evictIdleMs": 1600,
+            "budgetMs": 0.85,
+            "maxPrepPerTick": 28
+          }
+        }
+      },
+      "raf": {
+        "n": 120,
+        "ms": 2008
+      }
+    },
+    "near": [
+      {
+        "subj": "chem",
+        "kind": "store",
+        "ok": true,
+        "stream": {
+          "version": "1.0.0",
+          "enabled": true,
+          "mode": "walk",
+          "chunks": 20,
+          "live": 13,
+          "warm": 7,
+          "warming": 0,
+          "cold": 0,
+          "totalItems": 1751,
+          "residentItems": 1271,
+          "detailItems": 480,
+          "totalFaces": 17838,
+          "residentFaces": 9886,
+          "activeItems": 1631,
+          "activeDetail": 360,
+          "activeDetailFaces": 5896,
+          "activeFaces": 15782,
+          "prepares": 480,
+          "syncLoads": 11,
+          "evictions": 0,
+          "budgetOverruns": 10,
+          "lastPrepItems": 0,
+          "lastPrepMs": 0,
+          "lastUpdateMs": 0.1,
+          "cfg": {
+            "cell": 1.25,
+            "nearRadius": 6.8,
+            "viewRadius": 12.5,
+            "prefetchMargin": 2.4,
+            "evictIdleMs": 1600,
+            "budgetMs": 0.85,
+            "maxPrepPerTick": 28
+          }
+        }
+      },
+      {
+        "subj": "chem",
+        "kind": "safety",
+        "ok": true,
+        "stream": {
+          "version": "1.0.0",
+          "enabled": true,
+          "mode": "walk",
+          "chunks": 20,
+          "live": 8,
+          "warm": 12,
+          "warming": 0,
+          "cold": 0,
+          "totalItems": 1751,
+          "residentItems": 1271,
+          "detailItems": 480,
+          "totalFaces": 17838,
+          "residentFaces": 9886,
+          "activeItems": 1397,
+          "activeDetail": 126,
+          "activeDetailFaces": 2182,
+          "activeFaces": 12068,
+          "prepares": 480,
+          "syncLoads": 11,
+          "evictions": 0,
+          "budgetOverruns": 10,
+          "lastPrepItems": 0,
+          "lastPrepMs": 0,
+          "lastUpdateMs": 0,
+          "cfg": {
+            "cell": 1.25,
+            "nearRadius": 6.8,
+            "viewRadius": 12.5,
+            "prefetchMargin": 2.4,
+            "evictIdleMs": 1600,
+            "budgetMs": 0.85,
+            "maxPrepPerTick": 28
+          }
+        }
+      },
+      {
+        "subj": "bio",
+        "kind": "micro",
+        "ok": true,
+        "stream": {
+          "version": "1.0.0",
+          "enabled": true,
+          "mode": "walk",
+          "chunks": 15,
+          "live": 8,
+          "warm": 7,
+          "warming": 0,
+          "cold": 0,
+          "totalItems": 1524,
+          "residentItems": 1111,
+          "detailItems": 413,
+          "totalFaces": 13646,
+          "residentFaces": 7259,
+          "activeItems": 1307,
+          "activeDetail": 196,
+          "activeDetailFaces": 3015,
+          "activeFaces": 10274,
+          "prepares": 413,
+          "syncLoads": 10,
+          "evictions": 0,
+          "budgetOverruns": 4,
+          "lastPrepItems": 0,
+          "lastPrepMs": 0,
+          "lastUpdateMs": 0,
+          "cfg": {
+            "cell": 1.25,
+            "nearRadius": 6.8,
+            "viewRadius": 12.5,
+            "prefetchMargin": 2.4,
+            "evictIdleMs": 1600,
+            "budgetMs": 0.85,
+            "maxPrepPerTick": 28
+          }
+        }
+      },
+      {
+        "subj": "phy",
+        "kind": "elec",
+        "ok": true,
+        "stream": {
+          "version": "1.0.0",
+          "enabled": true,
+          "mode": "walk",
+          "chunks": 10,
+          "live": 4,
+          "warm": 6,
+          "warming": 0,
+          "cold": 0,
+          "totalItems": 1376,
+          "residentItems": 1280,
+          "detailItems": 96,
+          "totalFaces": 8912,
+          "residentFaces": 8336,
+          "activeItems": 1316,
+          "activeDetail": 36,
+          "activeDetailFaces": 216,
+          "activeFaces": 8552,
+          "prepares": 96,
+          "syncLoads": 5,
+          "evictions": 0,
+          "budgetOverruns": 2,
+          "lastPrepItems": 0,
+          "lastPrepMs": 0,
+          "lastUpdateMs": 0,
+          "cfg": {
+            "cell": 1.25,
+            "nearRadius": 6.8,
+            "viewRadius": 12.5,
+            "prefetchMargin": 2.4,
+            "evictIdleMs": 1600,
+            "budgetMs": 0.85,
+            "maxPrepPerTick": 28
+          }
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "fail": [],
+  "checksCount": 12
+}

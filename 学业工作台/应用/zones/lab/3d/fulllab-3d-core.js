@@ -159,7 +159,7 @@
   function render(ctx, cam, scene) {
     var t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
     var B = cameraBasis(cam), W = cam.w, H = cam.h, L = scene.lights || { ambient: 0.42, dir: [], point: [] }, fog = scene.fog || { color: [8, 22, 30], near: 4, far: 26 };
-    var far = cam.far + 10, poly = [], stats = { items: 0, faces: 0, drawn: 0, culled: 0 }, items = scene.items, i, j, kk;
+    var far = cam.far + 10, poly = [], stats = { items: 0, faces: 0, drawn: 0, culled: 0 }, items = (scene.stream && scene.stream.enabled !== false && scene.stream.active) ? scene.stream.active : scene.items, i, j, kk;
     var lodMax = scene.lodMax == null ? 2 : scene.lodMax, ex = B.eye[0], ey = B.eye[1], ez = B.eye[2];
     var fx = B.fwd[0], fy = B.fwd[1], fz = B.fwd[2], rx = B.right[0], ry = B.right[1], rz = B.right[2], ux = B.up[0], uy = B.up[1], uz = B.up[2];
     var focal = B.focal, halfW = W / 2, halfH = H / 2, tanV = Math.tan(cam.fov * DEG / 2), near = cam.near, farEff = Math.min(far, fog.far * 1.4);
@@ -319,5 +319,5 @@
     return norm([B.fwd[0] + B.right[0] * xc + B.up[0] * yc, B.fwd[1] + B.right[1] * xc + B.up[1] * yc, B.fwd[2] + B.right[2] * xc + B.up[2] * yc]);
   }
 
-  return { version: '1.1.0', DEG: DEG, clamp: clamp, dot: dot, cross: cross, sub: sub, norm: norm, lerp: lerp, rotMatrix: rotMatrix, applyMat: applyMat, box: box, cylinder: cylinder, sphere: sphere, faceNormal: faceNormal, meshCenter: meshCenter, makeCamera: makeCamera, cameraBasis: cameraBasis, projectPoint: projectPoint, lightFace: lightFace, specular: specular, css: css, prepare: prepare, itemBounds: itemBounds, clipNear: clipNear, render: render, rayAABB: rayAABB, pickRay: pickRay, rayFromScreen: rayFromScreen };
+  return { version: '1.2.0', DEG: DEG, clamp: clamp, dot: dot, cross: cross, sub: sub, norm: norm, lerp: lerp, rotMatrix: rotMatrix, applyMat: applyMat, box: box, cylinder: cylinder, sphere: sphere, faceNormal: faceNormal, meshCenter: meshCenter, makeCamera: makeCamera, cameraBasis: cameraBasis, projectPoint: projectPoint, lightFace: lightFace, specular: specular, css: css, prepare: prepare, itemBounds: itemBounds, clipNear: clipNear, render: render, rayAABB: rayAABB, pickRay: pickRay, rayFromScreen: rayFromScreen };
 });

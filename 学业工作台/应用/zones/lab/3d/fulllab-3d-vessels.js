@@ -216,6 +216,7 @@
   function addItem(w, mesh, pos, color, o) {
     o = o || {}; var it = { mesh: mesh, pos: pos, rot: o.rot || [0, 0, 0], color: color, alpha: o.alpha, emissive: o.emissive, double: o.double, dyn: !!o.dyn, lod: o.lod || 0, visible: o.visible !== false };
     if (o.pick) it.pick = o.pick; if (o.spec != null) it.spec = o.spec; if (o.wall) it.wall = true; if (o.ceil) it.ceil = true; if (o.floor) it.floor = true; if (o.decal) it.decal = o.decal; if (o.soft) it.soft = true;
+    if (o.detail) it.detail = true;
     w.items.push(it); return it;
   }
   function place(list, itFn, x, baseY, z, kind, opts, extra) {
@@ -224,6 +225,7 @@
       var ox = p.dx * ca + p.dz * sa, oz = -p.dx * sa + p.dz * ca, o = { rot: [p.rx || 0, yaw, 0], lod: p.lod != null ? p.lod : (extra.lod || 0), pick: extra.pick === undefined ? null : extra.pick };
       if (p.alpha != null) o.alpha = p.alpha; if (p.double) o.double = true; if (p.spec != null) o.spec = p.spec; if (p.emissive != null) o.emissive = p.emissive;
       if (extra.wall) o.wall = true; if (extra.floor) o.floor = true;
+      if (extra.detail !== false) o.detail = true;
       list.push(itFn(p.mesh, [x + ox, baseY + p.y, z + oz], p.color, o));
     });
     return b;
@@ -298,8 +300,8 @@
     if (theme === 'phy') {
       hs.forEach(function (h, row) {
         [-0.25, 0, 0.25].forEach(function (a, i) {
-          wb(a, h + 0.017 + 0.036, -0.01, 0.2, 0.07, 0.14, row === 1 ? [116, 132, 150] : [142, 154, 166], { lod: 1, spec: 0.2 });
-          if (i === 1) wb(a, h + 0.017 + 0.08, -0.01, 0.14, 0.018, 0.09, [206, 214, 220], { lod: 1, spec: 0.3 });
+          wb(a, h + 0.017 + 0.036, -0.01, 0.2, 0.07, 0.14, row === 1 ? [116, 132, 150] : [142, 154, 166], { lod: 1, spec: 0.2, detail: true });
+          if (i === 1) wb(a, h + 0.017 + 0.08, -0.01, 0.14, 0.018, 0.09, [206, 214, 220], { lod: 1, spec: 0.3, detail: true });
         });
       });
       return;

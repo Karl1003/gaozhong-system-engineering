@@ -25,7 +25,12 @@
 
   
   function session(sub) { if (!S.sessions[sub]) { var sp = FD.subjects[sub].spawn; S.sessions[sub] = { p: { x: sp.x, z: sp.y, ang: sp.ang, pitch: EYE_PITCH, bob: 0, phase: 0 }, done: {}, memory: {}, sim: {}, simT: {} }; } return S.sessions[sub]; }
-  function ensureWorld(sub) { if (!S.world || S.world.subject !== sub) S.world = WD.build(sub, FD, D, N); return S.world; }
+  function ensureStream(w) { if (!w) return null; if (!w.stream && root.FullLab3DStream) { try { root.FullLab3DStream.attach(w); } catch (e) { w.stream = null; } } return w.stream || null; }
+  function ensureWorld(sub) { if (!S.world || S.world.subject !== sub) { S.world = WD.build(sub, FD, D, N); ensureStream(S.world); } return S.world; }
+  function streamState() {
+    var st = S.world && S.world.stream; if (!st) return null; var g = st.stats, c = st.cfg;
+    return { version: st.version, enabled: st.enabled !== false, mode: g.mode, chunks: g.chunks, live: g.live, warm: g.warm, warming: g.warming, cold: g.cold, totalItems: g.totalItems, residentItems: g.residentItems, detailItems: g.detailItems, totalFaces: g.totalFaces, residentFaces: g.residentFaces, activeItems: g.activeItems, activeDetail: g.activeDetail, activeDetailFaces: g.activeDetailFaces, activeFaces: g.activeFaces, prepares: g.prepares, syncLoads: g.syncLoads, evictions: g.evictions, budgetOverruns: g.budgetOverruns, lastPrepItems: g.lastPrepItems, lastPrepMs: g.lastPrepMs, lastUpdateMs: g.lastUpdateMs, cfg: { cell: c.cell, nearRadius: c.nearRadius, viewRadius: c.viewRadius, prefetchMargin: c.prefetchMargin, evictIdleMs: c.evictIdleMs, budgetMs: c.budgetMs, maxPrepPerTick: c.maxPrepPerTick } };
+  }
   function ppeState() { try { if (root.FullLab && root.FullLab.state) return (root.FullLab.state().rooms[S.subject] || {}).ppe || {}; } catch (e) {  } S.ppe[S.subject] = S.ppe[S.subject] || {}; return S.ppe[S.subject]; }
   function ppeDefs() { return (D && D.subjects[S.subject] && D.subjects[S.subject].ppe) || [{ id: 'goggles', name: '护目镜' }, { id: 'coat', name: '实验服' }, { id: 'gloves', name: '手套' }]; }
   function missingPpe(req) { var st = ppeState(); return (req || []).filter(function (id) { return !st[id]; }).map(function (id) { var n = id; ppeDefs().forEach(function (p) { if (p.id === id) n = p.name; }); return { id: id, name: n }; }); }
@@ -266,7 +271,7 @@
     return { x: x, y: eye, z: z, yaw: yaw, pitch: Math.atan2(ay - eye, d) + (cyPx - H / 2) / focal, st: st, d: d };
   }
   function pickAt(sx, sy) {
-    var cam = camera(0), eye = [cam.x, cam.y, cam.z], dir = C.rayFromScreen(cam, sx, sy), hit = C.pickRay(S.world.pickables, eye, dir, 12), st = null, dev = null;
+    var cam = camera(0), eye = [cam.x, cam.y, cam.z], dir = C.rayFromScreen(cam, sx, sy), stream = S.world.stream, picks = stream && stream.enabled !== false ? stream.pickables : S.world.pickables, hit = C.pickRay(picks, eye, dir, 12), st = null, dev = null;
     if (hit && hit.pick === 'terminal') {
       var tm = S.world.terminal, pp = session(S.subject).p;
       if (tm && Math.hypot(tm.x - pp.x, tm.z - pp.z) <= tm.range + 0.4) return { terminal: true, station: null, device: null };
@@ -389,6 +394,7 @@
       S.world.stations.forEach(function (st) { var lb = S.readLabels[st.id]; if (!lb) return; var hide = off || Math.hypot(st.x - pp.x, st.z - pp.z) > 4.6; if (hide) { lb.forEach(function (l) { l.hidden = true; }); lb.warn.hidden = true; } });
     }
     S.world.safe = S.safe; S.world.obstacles = S.obstacles; S.world.cull = !!S.cullOn; S.world.shiftLabels = true;
+    if (S.world.stream && S.world.stream.update) S.world.stream.update(cam, dt == null ? 0.016 : dt, S.overhead);
     var stats = C.render(el.ctx, cam, S.world);
     S.faces = stats.drawn; S.renderMs = stats.ms; S.labelStats = stats.labelStats || null;
     drawMap();
@@ -415,7 +421,7 @@
     var t0 = performance.now(); update(dt); render(dt); var work = performance.now() - t0;
     S.ema = S.ema * 0.9 + work * 0.1; S.frameMs = +S.ema.toFixed(2);
     S.fpsEma = S.fpsEma * 0.9 + drewGap * 0.1; S.fps = +(1000 / Math.max(FRAME_MIN, S.fpsEma)).toFixed(1);
-    if (S.perfHud && el.perfHud) el.perfHud.textContent = 'FPS ' + S.fps + ' · 帧 ' + S.frameMs + ' ms · ' + S.faces + ' 面 · 分辨率 ' + S.W + '×' + S.H + (S.paused ? ' · 暂停' : '');
+    if (S.perfHud && el.perfHud) el.perfHud.textContent = 'FPS ' + S.fps + ' · 帧 ' + S.frameMs + ' ms · ' + S.faces + ' 面 · 分辨率 ' + S.W + '×' + S.H + (S.world && S.world.stream ? ' · 细节 ' + S.world.stream.stats.live + '/' + S.world.stream.stats.chunks + ' 块' : '') + (S.paused ? ' · 暂停' : '');
     adapt();
   }
   function adapt() {
@@ -458,12 +464,12 @@
   function teleport(x, z, ang, pitch) { var p = session(S.subject).p; p.x = x; p.z = z; p.ang = ang == null ? p.ang : ang; p.pitch = pitch == null ? p.pitch : pitch; updateTarget(); }
   function lookAt(st) { if (typeof st === 'string') st = S.world.stations.filter(function (s) { return s.id === st; })[0]; if (!st) return false; var p = session(S.subject).p; p.ang = Math.atan2(st.z - p.z, st.x - p.x); p.pitch = Math.atan2(st.aimY - EYE, Math.hypot(st.x - p.x, st.z - p.z)); updateTarget(); return true; }
   root.FullLabFP3D = {
-    version: '1.4.0', KEYS: KEYS, open: open, close: close, switch: switchSubject, interact: interact,
+    version: '1.5.0', KEYS: KEYS, open: open, close: close, switch: switchSubject, interact: interact,
     openStation: function (id) { if (!S.open || !S.world) return false; var st = S.world.stations.filter(function (s) { return s.id === id; })[0]; return st ? openStation(st) : false; },
     closeStation: closeStation, api: api, teleport: teleport, lookAt: lookAt, bench: bench, notes: function (kind) { return N.get(S.subject, kind); }, stations: function () { return S.world ? S.world.stations.map(function (s) { var CUR = root.FullLab3DCurriculum; return { id: s.id, kind: s.kind, name: s.name, fpName: s.fpName || s.name, venue: s.venue || '', furn: s.furn || '', x: s.x, z: s.z, hx: s.hx, hy: s.hy, aimY: s.aimY, range: s.range, covers: CUR && CUR.primaryAt ? CUR.primaryAt(S.subject, s.kind).length : 0, devices: s.devices.map(function (d) { return d.id; }) }; }) : []; },
     setSim: function (stId, params) { var ses = session(S.subject); ses.sim[stId] = Object.assign({}, ses.sim[stId] || {}, params); ses.simT[stId] = 0; },
     model: function (stId) { var st = S.world.stations.filter(function (s) { return s.id === stId; })[0]; return st ? evalModel(st.id, st.kind) : null; },
-    state: function () { var s = session(S.subject), p = s.p, cm = S.cam; return { open: S.open, subject: S.subject, renderer: 'canvas2d-software', x: +p.x.toFixed(3), y: +p.z.toFixed(3), z: +p.z.toFixed(3), ang: +p.ang.toFixed(4), pitch: +p.pitch.toFixed(4), cam: cm ? { x: +cm.x.toFixed(3), y: +cm.y.toFixed(3), z: +cm.z.toFixed(3), yaw: +cm.yaw.toFixed(4), pitch: +cm.pitch.toFixed(4) } : null, nearTo: S.near && S.near.to ? { x: +S.near.to.x.toFixed(3), y: +S.near.to.y.toFixed(3), z: +S.near.to.z.toFixed(3), pitch: +S.near.to.pitch.toFixed(4), d: S.near.to.d != null ? +S.near.to.d.toFixed(3) : null } : null, zone: zoneName(), target: S.target, device: S.device, stationOpen: S.stationOpen, terminal: S.world && S.world.terminal ? { x: S.world.terminal.x, z: S.world.terminal.z, range: S.world.terminal.range } : null, nearView: !!S.near, done: Object.keys(s.done), memory: s.memory, helpOpen: S.helpOpen, mapHidden: S.mapHidden, notesOpen: S.notesOpen, annotOpen: S.annotOpen, overhead: S.overhead, paused: S.paused, labelsOn: S.labelsOn, perfHud: S.perfHud, touch: S.touch, ppe: ppeState(), fps: S.fps, frameMs: S.frameMs, renderMs: S.renderMs, faces: S.faces, width: S.W, height: S.H, scale: S.scale, dpr: +S.dpr.toFixed(3), frames: S.frames, renders: S.renders, stations: S.world ? S.world.stations.length : 0, labelStats: S.labelStats, obstacles: S.obstacles ? S.obstacles.length : 0 }; }
+    state: function () { var s = session(S.subject), p = s.p, cm = S.cam; return { open: S.open, subject: S.subject, renderer: 'canvas2d-software', x: +p.x.toFixed(3), y: +p.z.toFixed(3), z: +p.z.toFixed(3), ang: +p.ang.toFixed(4), pitch: +p.pitch.toFixed(4), cam: cm ? { x: +cm.x.toFixed(3), y: +cm.y.toFixed(3), z: +cm.z.toFixed(3), yaw: +cm.yaw.toFixed(4), pitch: +cm.pitch.toFixed(4) } : null, nearTo: S.near && S.near.to ? { x: +S.near.to.x.toFixed(3), y: +S.near.to.y.toFixed(3), z: +S.near.to.z.toFixed(3), pitch: +S.near.to.pitch.toFixed(4), d: S.near.to.d != null ? +S.near.to.d.toFixed(3) : null } : null, zone: zoneName(), target: S.target, device: S.device, stationOpen: S.stationOpen, terminal: S.world && S.world.terminal ? { x: S.world.terminal.x, z: S.world.terminal.z, range: S.world.terminal.range } : null, nearView: !!S.near, done: Object.keys(s.done), memory: s.memory, helpOpen: S.helpOpen, mapHidden: S.mapHidden, notesOpen: S.notesOpen, annotOpen: S.annotOpen, overhead: S.overhead, paused: S.paused, labelsOn: S.labelsOn, perfHud: S.perfHud, touch: S.touch, ppe: ppeState(), fps: S.fps, frameMs: S.frameMs, renderMs: S.renderMs, faces: S.faces, width: S.W, height: S.H, scale: S.scale, dpr: +S.dpr.toFixed(3), frames: S.frames, renders: S.renders, stations: S.world ? S.world.stations.length : 0, labelStats: S.labelStats, obstacles: S.obstacles ? S.obstacles.length : 0, stream: streamState() }; }
   };
   function init() { ensureDom(); bindUi(); bindKeys(); bindPointer(); bindStick(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

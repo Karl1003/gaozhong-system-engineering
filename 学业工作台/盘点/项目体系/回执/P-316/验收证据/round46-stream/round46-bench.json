@@ -1,0 +1,170 @@
+{
+  "chem": {
+    "full": {
+      "drawn": 3833,
+      "faces": 1751,
+      "ms": 41.23
+    },
+    "firstUpdateMs": 5.55,
+    "first": {
+      "live": 12,
+      "warm": 2,
+      "warming": 1,
+      "cold": 5,
+      "active": 1475,
+      "detail": 480,
+      "activeDetail": 204,
+      "activeFaces": 13403,
+      "totalFaces": 17838,
+      "prepares": 232,
+      "sync": 12,
+      "activeDetailFaces": 3517,
+      "rendered": 3833
+    },
+    "warmDrain": {
+      "live": 12,
+      "warm": 8,
+      "cold": 0,
+      "prepares": 480
+    },
+    "stream": {
+      "ms": 39.06,
+      "rendered": 3833
+    },
+    "updateOnlyMs": 0.082,
+    "rotate": {
+      "avgUpdateMs": 0.12,
+      "maxUpdateMs": 1.06,
+      "syncLoads": 1,
+      "prepares": 147,
+      "live": 11,
+      "warm": 9,
+      "active": 1451
+    },
+    "gapCheck": {
+      "checked": 72,
+      "mismatches": 0,
+      "samples": []
+    },
+    "walk": {
+      "avgUpdateMs": 0.06,
+      "maxUpdateMs": 0.25,
+      "syncLoads": 0,
+      "live": 9,
+      "active": 1405,
+      "lastDrawn": 558
+    }
+  },
+  "bio": {
+    "full": {
+      "drawn": 1669,
+      "faces": 1524,
+      "ms": 12.08
+    },
+    "firstUpdateMs": 3.73,
+    "first": {
+      "live": 10,
+      "warm": 2,
+      "warming": 1,
+      "cold": 2,
+      "active": 1398,
+      "detail": 413,
+      "activeDetail": 287,
+      "activeFaces": 11654,
+      "totalFaces": 13646,
+      "prepares": 315,
+      "sync": 10,
+      "activeDetailFaces": 4395,
+      "rendered": 1669
+    },
+    "warmDrain": {
+      "live": 10,
+      "warm": 5,
+      "cold": 0,
+      "prepares": 413
+    },
+    "stream": {
+      "ms": 13.12,
+      "rendered": 1669
+    },
+    "updateOnlyMs": 0.051,
+    "rotate": {
+      "avgUpdateMs": 0.06,
+      "maxUpdateMs": 0.4,
+      "syncLoads": 0,
+      "prepares": 129,
+      "live": 10,
+      "warm": 5,
+      "active": 1398
+    },
+    "gapCheck": {
+      "checked": 72,
+      "mismatches": 0,
+      "samples": []
+    },
+    "walk": {
+      "avgUpdateMs": 0.04,
+      "maxUpdateMs": 0.16,
+      "syncLoads": 0,
+      "live": 5,
+      "active": 1213,
+      "lastDrawn": 33
+    }
+  },
+  "phy": {
+    "full": {
+      "drawn": 1492,
+      "faces": 1376,
+      "ms": 11.21
+    },
+    "firstUpdateMs": 0.51,
+    "first": {
+      "live": 6,
+      "warm": 2,
+      "warming": 1,
+      "cold": 1,
+      "active": 1328,
+      "detail": 96,
+      "activeDetail": 48,
+      "activeFaces": 8624,
+      "totalFaces": 8912,
+      "prepares": 76,
+      "sync": 6,
+      "activeDetailFaces": 288,
+      "rendered": 1492
+    },
+    "warmDrain": {
+      "live": 6,
+      "warm": 4,
+      "cold": 0,
+      "prepares": 96
+    },
+    "stream": {
+      "ms": 10.9,
+      "rendered": 1492
+    },
+    "updateOnlyMs": 0.021,
+    "rotate": {
+      "avgUpdateMs": 0.04,
+      "maxUpdateMs": 0.22,
+      "syncLoads": 0,
+      "prepares": 48,
+      "live": 6,
+      "warm": 4,
+      "active": 1328
+    },
+    "gapCheck": {
+      "checked": 72,
+      "mismatches": 0,
+      "samples": []
+    },
+    "walk": {
+      "avgUpdateMs": 0.04,
+      "maxUpdateMs": 0.06,
+      "syncLoads": 0,
+      "live": 4,
+      "active": 1316,
+      "lastDrawn": 162
+    }
+  }
+}

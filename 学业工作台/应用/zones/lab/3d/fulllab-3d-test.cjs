@@ -13,8 +13,8 @@ const sb = { window: {} }; sb.window.window = sb.window; vm.createContext(sb);
 ['full-lab-fp-data.js', 'full-lab-data.js', 'full-lab-physics.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(APP, f), 'utf8'), sb, { filename: f }));
 const FD = sb.window.FullLabFPData, D = sb.window.FullLabData;
 assert(FD && D && sb.window.FullLabPhysics, '应用数据未加载：' + APP);
-for (const f of ['fulllab-3d-core.js', 'fulllab-3d-physics.js', 'fulllab-3d-notes.js', 'fulllab-3d-vessels.js', 'fulllab-3d-chem.js', 'fulllab-3d-curriculum.js', 'fulllab-3d-world.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sb, { filename: f });
-const C = sb.window.FullLab3DCore, P = sb.window.FullLab3DPhysics, N = sb.window.FullLab3DNotes, WD = sb.window.FullLab3DWorld, CUR = sb.window.FullLab3DCurriculum;
+for (const f of ['fulllab-3d-core.js', 'fulllab-3d-physics.js', 'fulllab-3d-notes.js', 'fulllab-3d-vessels.js', 'fulllab-3d-chem.js', 'fulllab-3d-curriculum.js', 'fulllab-3d-world.js', 'fulllab-3d-stream.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sb, { filename: f });
+const C = sb.window.FullLab3DCore, P = sb.window.FullLab3DPhysics, N = sb.window.FullLab3DNotes, WD = sb.window.FullLab3DWorld, CUR = sb.window.FullLab3DCurriculum, ST = sb.window.FullLab3DStream;
 
 /* ---------- 1. 内核 ---------- */
 test('box 网格 8 顶点 6 面，法线全部朝外', () => { const b = C.box(2, 2, 2), want = [[0, 0, -1], [0, 0, 1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]]; b.faces.forEach((f, i) => want[i].forEach((w, k) => assert(close(C.faceNormal(b.verts, f)[k], w), '法线 ' + i))); return b.faces.length + ' 面'; });
@@ -358,6 +358,133 @@ test('第43轮 视角：行走不再提供自由俯仰键（无 KeyR/KeyF/PITCH_
 test('第43轮 性能：setVisual 同参数重复同步不重建风挡/温度计网格（对象复用）', () => {
   const w = worlds.chem, d = w.dyn.hood; WD.setVisual(w, 'hood', { sash: 0.22 }); const m1 = d.sash.mesh; WD.setVisual(w, 'hood', { sash: 0.22 }); const m2 = d.sash.mesh;
   assert(m1 === m2, '风挡网格每帧重建'); WD.setVisual(w, 'hood', { sash: 0.5 }); assert(d.sash.mesh !== m1 && close(d.sash.pos[1], 0.94 + 0.25), '视窗变化未更新'); return '风挡同值复用 / 变值重建；pos=' + d.sash.pos[1];
+});
+
+/* ---------- 24. 细节层按需加载（fulllab-3d-stream） ---------- */
+function streamCam(w, yaw, x, z) { const sp = FD.subjects[w.subject].spawn; return C.makeCamera({ x: x == null ? sp.x : x, y: 1.55, z: z == null ? sp.y : z, yaw: yaw == null ? sp.ang : yaw, w: 960, h: 540 }); }
+function freshStream(sub, opts) { const w = WD.build(sub, FD, D, N); const st = ST.attach(w, opts); return { w, st }; }
+test('第46轮 分块覆盖恒等：常驻 + detail 块 = 全部 items；块面数/拾取并集一致', () => {
+  let info = [];
+  for (const s of ['chem', 'bio', 'phy']) {
+    const { w, st } = freshStream(s);
+    const chunkItems = st.chunks.reduce((a, c) => a + c.items.length, 0), chunkPicks = st.chunks.reduce((a, c) => a + c.picks.length, 0);
+    assert(st.resident.length + chunkItems === w.items.length, s + ' 项数不守恒 ' + (st.resident.length + chunkItems) + '/' + w.items.length);
+    assert(st.residentPickables.length + chunkPicks === w.pickables.length, s + ' 拾取不守恒');
+    assert(st.chunks.reduce((a, c) => a + c.faces, 0) === st.stats.detailFaces && st.stats.residentFaces + st.stats.detailFaces === st.stats.totalFaces, s + ' 面数不守恒');
+    assert(w.items.every(it => it.detail === true ? st.chunks.some(c => c.items.indexOf(it) >= 0) : st.resident.indexOf(it) >= 0), s + ' 有未归属物件');
+    info.push(s + ' ' + st.chunks.length + '块/' + st.stats.detailItems + '件');
+    if (s === 'phy') assert(st.stats.detailItems > 0 && st.chunks.length > 0, 'phy 壁挂柜内盒应打 detail 标记并分块');
+  }
+  return info.join('；');
+});
+test('第46轮 初始驻留：首次 update 后近距与视野内块全部 LIVE 且已预热，不等于全量', () => {
+  const { w, st } = freshStream('chem'), cam = streamCam(w);
+  assert(st.active.length === w.items.length, '未 update 前应保持全量回退');
+  st.update(cam, 0.016, false);
+  const g = st.stats, R = st.cfg;
+  assert(g.live >= 1 && g.live < st.chunks.length, '初始 live 块数异常 ' + g.live + '/' + st.chunks.length);
+  assert(g.activeItems === st.resident.length + st.chunks.filter(c => c.state === 3).reduce((a, c) => a + c.items.length, 0), 'active 与 LIVE 块不一致');
+  assert(g.activeItems < w.items.length, '初始应少于全量 items');
+  st.chunks.forEach(c => {
+    const d = Math.hypot(c.cx - cam.x, c.cz - cam.z);
+    assert(d > R.nearRadius || c.state === 3 || !c.inView, '近距块未 LIVE ' + c.key + ' d=' + d.toFixed(2));
+    if (c.state === 3) assert(c.items.every(it => it._wv && it._fn), 'LIVE 块内有未 prepare 物件');
+  });
+  assert(g.syncLoads >= g.live, '首次应有同步补全计数');
+  return 'live ' + g.live + '/' + st.chunks.length + ' · active ' + g.activeItems + '/' + w.items.length + ' · 首帧 ' + g.lastUpdateMs + 'ms';
+});
+test('第46轮 视野切换：转向后新视野块即时 LIVE（无空缺），旧块降 WARM，转回零 prepare 直接复用', () => {
+  const { w, st } = freshStream('chem'), cam = streamCam(w), R = st.cfg;
+  st.configure({ budgetMs: 10000 });
+  st.update(cam, 0.016, false);
+  for (let i = 0; i < 120 && st.stats.warming > 0; i++) st.update(cam, 0, false);
+  assert(st.stats.warming === 0, '首帧预热未在 120 次预算内完成');
+  const first = { faces: st.stats.activeFaces, items: st.stats.activeItems, prepares: st.stats.prepares };
+  const syncBeforeTurn = st.stats.syncLoads;
+  cam.yaw += Math.PI; st.update(cam, 0.016, false);
+  st.chunks.forEach(c => { const d = Math.hypot(c.cx - cam.x, c.cz - cam.z); if ((c.inView && d <= R.viewRadius) || d <= R.nearRadius) assert(c.state === 3, '新视野块未即时 LIVE ' + c.key); });
+  const backWarm = st.stats.warm;
+  assert(st.stats.live + backWarm <= st.chunks.length && st.stats.activeItems !== undefined, '状态异常');
+  const syncAfterTurn = st.stats.syncLoads, prepAfterTurn = st.stats.prepares;
+  cam.yaw -= Math.PI; st.update(cam, 0.016, false);
+  assert(st.stats.prepares === prepAfterTurn, '转回视野不应重新 prepare（应命中暖缓存），prep ' + prepAfterTurn + '→' + st.stats.prepares);
+  assert(st.stats.activeFaces === first.faces && st.stats.activeItems === first.items, '转回后激活集合应与初始一致 ' + st.stats.activeItems + '/' + first.items);
+  assert(backWarm >= 1, '转过 180° 后应有旧块降为 WARM（缓存保留），实际 warm=' + backWarm);
+  return '转后即时补全 sync+' + (syncAfterTurn - syncBeforeTurn) + '；旧块降暖 ' + backWarm + '；转回复用零 prepare';
+});
+test('第46轮 延迟卸载：暖块 1 s 内不回收（迟滞），超过 evictIdleMs 回收并释放 prepared 缓存；回场重入重新 prepare', () => {
+  const { w, st } = freshStream('chem'), cam = streamCam(w);
+  st.update(cam, 0.016, false);
+  cam.yaw += Math.PI; st.update(cam, 0.016, false);
+  let target = st.chunks.filter(c => c.state === 2).sort((a, b) => b.dist - a.dist)[0];
+  assert(target, '未找到 WARM 块');
+  for (let i = 0; i < 5; i++) st.update(cam, 0.2, false);
+  assert(target.state === 2 && st.stats.evictions === 0, '1 s 内不应回收 warm 块 state=' + target.state + ' ev=' + st.stats.evictions);
+  for (let i = 0; i < 8; i++) st.update(cam, 0.2, false);
+  assert(target.state === 0 && st.stats.evictions >= 1, '超过 1.6 s 应回收 state=' + target.state + ' ev=' + st.stats.evictions);
+  assert(target.items.every(it => !it._wv), '回收后未释放 _wv');
+  assert(st.active.indexOf(target.items[0]) < 0, '已回收块仍在 active');
+  const prep0 = st.stats.prepares, sync0 = st.stats.syncLoads;
+  cam.yaw -= Math.PI; st.update(cam, 0.016, false);
+  assert(target.state === 3 || target.desiredLive === false, '回场后目标块应重新 LIVE（或本就不在当前主视野）');
+  if (target.state === 3) { assert(st.stats.syncLoads > sync0, '冷块回场应记同步补全'); assert(target.items.every(it => it._wv), '重入未重建缓存'); assert(st.stats.prepares > prep0, '重入应重新 prepare'); }
+  return '1 s 保留 / 1.6 s 回收释放 / 回场 sync+' + (st.stats.syncLoads - sync0) + ' prep+' + (st.stats.prepares - prep0);
+});
+test('第46轮 预热预算：每 tick 预热件数受 maxPrepPerTick 限制，分帧完成后转 WARM；默认预算不超过 28 件', () => {
+  const { w, st } = freshStream('chem', { budgetMs: 5000, maxPrepPerTick: 6 });
+  const t = st.chunks.filter(c => c.items.length > 6).sort((a, b) => b.items.length - a.items.length)[0];
+  assert(t, '无大块');
+  const cam = C.makeCamera({ x: t.cx - 5, y: 1.55, z: t.cz - 8.66, yaw: 0, w: 960, h: 540 });
+  st.update(cam, 0.016, false);
+  assert(st.stats.lastPrepItems <= 6, '单 tick 超过预算 ' + st.stats.lastPrepItems);
+  assert(st.chunks.some(c => c.state === 1 || c.state === 2), '首帧应至少有一个块进入预热/暖状态');
+  let guard = 0;
+  while (t.state !== 2 && guard++ < 90) { st.update(cam, 0, false); assert(st.stats.lastPrepItems <= 6, '后续 tick 超过预算 ' + st.stats.lastPrepItems); }
+  assert(t.state === 2 && t.items.every(it => it._wv), '分帧预热未完成 state=' + t.state);
+  const { w: w2, st: st2 } = freshStream('chem'); st2.update(streamCam(w2), 0.016, false);
+  assert(st2.stats.lastPrepItems <= st2.cfg.maxPrepPerTick, '默认预算超限 ' + st2.stats.lastPrepItems);
+  assert(st2.stats.lastPrepMs >= 0 && st2.stats.lastUpdateMs >= 0, '统计缺时间');
+  return '限 6 件/tick 分 ' + guard + ' 帧完成；默认首帧预热 ' + st2.stats.lastPrepItems + ' 件 ' + st2.stats.lastPrepMs + 'ms';
+});
+test('第46轮 兼容回退与俯瞰：stream.enabled=false 回到全量 items；俯瞰 G 全部块 LIVE，退出后回落', () => {
+  const { w, st } = freshStream('chem'), cam = streamCam(w);
+  st.update(cam, 0.016, false);
+  const activeDrawn = C.render(mockCtx(() => {}), cam, w).drawn;
+  const fullScene = { items: w.items, lights: w.lights, fog: w.fog };
+  const fullDrawn = C.render(mockCtx(() => {}), cam, fullScene).drawn;
+  st.enabled = false; const fallbackDrawn = C.render(mockCtx(() => {}), cam, w).drawn; st.enabled = true;
+  assert(fallbackDrawn === fullDrawn && activeDrawn <= fullDrawn, '回退面数不一致 ' + fallbackDrawn + '/' + fullDrawn + '/' + activeDrawn);
+  const streamedDrawn = C.render(mockCtx(() => {}), cam, w).drawn; assert(streamedDrawn === activeDrawn, 'stream 与回退渲染结果不一致');
+  st.update(cam, 0.016, true);
+  assert(st.stats.mode === 'overhead' && st.stats.live === st.chunks.length && st.stats.activeItems === w.items.length, '俯瞰未全驻留 ' + st.stats.live + '/' + st.chunks.length);
+  assert(st.pickables.length === w.pickables.length, '俯瞰拾取集未恢复全量');
+  st.update(cam, 0.016, false);
+  assert(st.stats.live < st.chunks.length && st.stats.activeItems < w.items.length, '退出俯瞰未回落');
+  return '全量/流式 drawn ' + fullDrawn + '/' + activeDrawn + '；俯瞰 ' + st.chunks.length + ' 块全驻留 → 回落 live ' + st.stats.live;
+});
+test('第46轮 拾取一致：流式 pickables = 常驻 + LIVE 块 picks，且台前射线命中原站', () => {
+  const { w, st } = freshStream('chem'), stn = w.stations[0];
+  let placed = false, cam = null;
+  [[1, 0], [-1, 0], [0, 1], [0, -1]].some(d => { const dist = Math.max(stn.hx, stn.hy) + 1.1, px = stn.x + d[0] * dist, pz = stn.z + d[1] * dist; if (!WD.inside(w, px, pz, WD.PLAYER_R)) return false; cam = C.makeCamera({ x: px, y: 1.55, z: pz, yaw: Math.atan2(stn.z - pz, stn.x - px), w: 960, h: 540 }); placed = true; return true; });
+  assert(placed && cam, '未找到站位');
+  st.update(cam, 0.016, false);
+  const want = st.residentPickables.length + st.chunks.filter(c => c.state === 3).reduce((a, c) => a + c.picks.length, 0);
+  assert(st.pickables.length === want, 'pickables 与 LIVE 块不一致 ' + st.pickables.length + '/' + want);
+  const eye = [cam.x, cam.y, cam.z], dir = C.norm([stn.x - cam.x, stn.aimY - cam.y, stn.z - cam.z]);
+  const h1 = C.pickRay(st.pickables, eye, dir, 8), h2 = C.pickRay(w.pickables, eye, dir, 8);
+  assert(h1 && h2 && h1.pick === h2.pick && h1.pick.indexOf(stn.id) === 0, '流式拾取与全量不一致 ' + (h1 && h1.pick) + '/' + (h2 && h2.pick));
+  return 'picks ' + st.pickables.length + '/' + w.pickables.length + ' 命中 ' + h1.pick;
+});
+test('第46轮 配置与接入：configure 白名单生效；fp/HTML/plugin.json 已登记 stream', () => {
+  const { st } = freshStream('chem');
+  st.configure({ budgetMs: 0.4, maxPrepPerTick: 4, cell: 0.5, bogus: 99, viewRadius: 'x' });
+  assert(st.cfg.budgetMs === 0.4 && st.cfg.maxPrepPerTick === 4 && st.cfg.cell === 0.5 && st.cfg.bogus === undefined && st.cfg.viewRadius !== 'x', JSON.stringify(st.cfg));
+  const fp = fs.readFileSync(path.join(__dirname, 'fulllab-3d-fp.js'), 'utf8'), html = fs.readFileSync(path.join(__dirname, '..', '全真实验室.html'), 'utf8'), pj = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'plugin.json'), 'utf8'));
+  assert(/FullLab3DStream\.attach/.test(fp) && /stream\.update\(cam/.test(fp) && /stream\.pickables/.test(fp) && /version: '1\.5\.0'/.test(fp), 'fp 未接入 stream');
+  const iw = html.indexOf('3d/fulllab-3d-world.js'), is = html.indexOf('3d/fulllab-3d-stream.js'), ifp = html.indexOf('3d/fulllab-3d-fp.js');
+  assert(iw > 0 && is > iw && ifp > is, 'HTML 脚本顺序错误 ' + [iw, is, ifp].join(','));
+  assert(pj.labFull3D.modules.indexOf('3d/fulllab-3d-stream.js') >= 0, 'plugin.json 未登记 stream');
+  return 'cfg 白名单 / fp 1.5.0 / HTML 与 plugin.json 顺序一致';
 });
 
 console.log('\n' + (fails ? 'FAIL ' + fails : 'ALL PASS') + ' · ' + results.length + ' 项');

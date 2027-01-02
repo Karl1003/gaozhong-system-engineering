@@ -27,7 +27,7 @@
     pulse: null, phens: [], phenEls: {}, nbHost: null, resSeen: '', el: null, canvas: null, ctx: null, ro: null, keysBound: false,
     refsOpen: false, refsTab: 'auto', refsQuery: '', focus: true, pane: null,
     drawerDefs: [], drawerStyle: null, drawerCur: { left: 0, mid: 0, right: 0 }, drawerTarget: { left: 0, mid: 0, right: 0 }, hoverDrawer: null,
-    demo: null, demoPrevReaction: null, annOpen: true, annTab: 'step'
+    demo: null, demoPrevReaction: null, demoPrev: null, annOpen: true, annTab: 'step'
   };
   function $(id) { return root.document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -207,7 +207,7 @@
             '<h3>台面操作说明</h3><ul>' +
               '<li><b>选实验：</b>左栏「实验卡」切换本工位承接的不同实验，每个实验独立保存进度。</li>' +
               '<li><b>沉浸实验态：</b>进入实验台默认全屏展开 3D 台面并正对实验台；右侧工具条按需展开「实验 / 步骤 / 物件」，点「知识」看真实资料，点「记录」写记录本。抽屉与浮层为半透明玻璃样式，透出台面与背景。顶部「标准布局」可切回三栏常显布局。</li>' +
-              '<li><b>标准流程演示：</b>点「▶ 标准流程演示」或实验卡每条实验右侧的 ▶，系统会在独立演示台面上从头播放本实验的标准操作、现象与结论，不覆盖你自己的进度；演示条可暂停、继续或退出，退出后回到你自己的台面继续做。</li>' +
+              '<li><b>标准流程演示：</b>点「▶ 标准流程演示」或实验卡每条实验右侧的 ▶，系统会在独立演示台面上从头播放本实验的标准操作、现象与结论，不覆盖你自己的进度。演示中可拖动空白处或物件旋转视角、滚轮缩放、点视角预设；底部「重播演示」从头再放，不会清空你自己的实验。打开记录本、资料库或操作说明时演示会自动暂停；退出演示后回到你原来的实验进度、选中物件与视角。</li>' +
               '<li><b>实验批注：</b>演示时右侧显示半透明实验批注卡，随演示步骤自动切换。每步列出「注意 / 考点 / 术语 / 规范答题 / 计算」，点「实验总览」看本实验高频考点、术语速查、计算公式和答题模板；演示条「批注：开」可随时收起或展开。批注只作演示讲解，不写入记录本。</li>' +
               '<li><b>视角：</b>沉浸态左上角「视角控制」可一键正对、俯视、左视、右视与放大缩小，切换带平滑过渡；空白处拖动可自由旋转，滚轮缩放，双击空白处或「最佳视角」回到正对实验台。</li>' +
               '<li><b>台柜抽屉：</b>台面下方的三只抽屉是真实可开合的储物抽屉（不再是假面板）：鼠标悬浮会提示抽屉名称与内置物品，点击抽屉面板滑出，再点推回；抽屉里放有试管、玻璃棒、烧杯、滴管、滤纸、药匙、砝码、导线、载玻片等实物模型。</li>' +
@@ -247,7 +247,7 @@
       if (V.viewAnim) { V.yaw = V.curYaw; V.pitch = V.curPitch; V.zoom = V.curZoom; V.viewAnim = null; }
       V.zoom = clamp(V.zoom * Math.exp(e.deltaY * 0.0011), 0.55, 1.8); V.viewName = '自定义'; syncViewUi(); V.dirty = true;
     }, { passive: false });
-    V.canvas.addEventListener('dblclick', function (e) { if (!V.open) return; resetView(); });
+    V.canvas.addEventListener('dblclick', function (e) { if (!V.open) return; if (V.demo) { resetView(); return; } if (pickAt(e.clientX, e.clientY) || pickDrawer(e.clientX, e.clientY)) return; resetView(); });
     V.canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     root.addEventListener('pointermove', onMove);
     root.addEventListener('pointerup', onUp);
@@ -265,14 +265,14 @@
     if (b.hasAttribute('data-task-demo')) { startDemo(b.getAttribute('data-task-demo')); return; }
     if (b.hasAttribute('data-task')) { var d = K.get(b.getAttribute('data-task')); if (d) selectTask(d); return; }
     if (b.hasAttribute('data-act')) { doAction(b.getAttribute('data-act')); return; }
-    if (b.hasAttribute('data-tag')) { if (V.demo) stopDemo(true); select(b.getAttribute('data-tag')); if (V.focus) setPane('obj'); return; }
+    if (b.hasAttribute('data-tag')) { if (V.demo) { toast('演示进行中：可拖动空白处切换视角；要自己点选物件请先退出演示。', 'warn'); return; } select(b.getAttribute('data-tag')); if (V.focus) setPane('obj'); return; }
     var cmd = b.getAttribute('data-lbw');
     if (cmd === 'focus') toggleFocus();
     else if (cmd === 'pane') { var pn = b.getAttribute('data-pane'); setPane(V.pane === pn ? null : pn); }
     else if (cmd === 'pane-close') setPane(null);
     else if (cmd === 'focus-redo') redoTask();
     else if (cmd === 'focus-full') toggleFullscreen();
-    else if (cmd === 'notebook') showNotebook();
+    else if (cmd === 'notebook') { pauseDemoForOverlay(); showNotebook(); }
     else if (cmd === 'cam-reset') resetView();
     else if (cmd === 'demo') startDemo(V.task);
     else if (cmd === 'demo-pause') toggleDemoPause();
@@ -281,10 +281,10 @@
     else if (cmd === 'ann-tab') { if (V.demo) { V.annTab = b.getAttribute('data-tab') === 'overview' ? 'overview' : 'step'; syncAnnUi(); } }
     else if (cmd === 'view') handleViewCommand(b.getAttribute('data-view'));
     else if (cmd === 'tidy') tidyBench();
-    else if (cmd === 'home') { var hu = b.getAttribute('data-uid'), ho = hu ? findObj(V.S, hu) : null; if (ho && !ho.fixed) { K.home(ho); toast('已把「' + (ho.label || ho.model) + '」放回原位。', ''); postChange(); } }
-    else if (cmd === 'help') $('lbwHelp').classList.add('on');
+    else if (cmd === 'home') { if (V.demo) { toast('演示进行中不能移动物件；退出演示后可再整理。', 'warn'); return; } var hu = b.getAttribute('data-uid'), ho = hu ? findObj(V.S, hu) : null; if (ho && !ho.fixed) { K.home(ho); toast('已把「' + (ho.label || ho.model) + '」放回原位。', ''); postChange(); } }
+    else if (cmd === 'help') { pauseDemoForOverlay(); $('lbwHelp').classList.add('on'); }
     else if (cmd === 'close-help') $('lbwHelp').classList.remove('on');
-    else if (cmd === 'refs') openRefs('auto');
+    else if (cmd === 'refs') { pauseDemoForOverlay(); openRefs('auto'); }
     else if (cmd === 'refs-close') closeRefs();
     else if (cmd === 'refs-tab') { V.refsTab = b.getAttribute('data-tab') || 'current'; V.refsQuery = ''; var rs = $('lbwRefsSearch'); if (rs) rs.value = ''; renderRefs(); }
     else if (cmd === 'refs-vessel') { var vid = b.getAttribute('data-vessel'); openRefs('vessels'); var vn = document.getElementById('lbwVessel-' + vid); if (vn) { vn.classList.add('focus'); try { vn.scrollIntoView({ block: 'start' }); } catch (e) { } } }
@@ -544,9 +544,8 @@
     if (!V.open || !V.mainOn) return;
     if (e.target && e.target.closest && e.target.closest('.lbw-tag')) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    if (V.demo) stopDemo(true);
     hideDrawerHint();
-    var uid = pickAt(e.clientX, e.clientY);
+    var uid = V.demo ? null : pickAt(e.clientX, e.clientY);
     if (!uid) {
       var did = pickDrawer(e.clientX, e.clientY);
       if (did) { toggleDrawer(did); e.preventDefault(); return; }
@@ -712,6 +711,7 @@
   }
   function tidyBench() {
     if (!V.S) return;
+    if (V.demo) { toast('演示进行中台面由标准流程接管；退出演示后可再整理物件。', 'warn'); return; }
     var n = 0;
     for (var i = 0; i < V.S.objs.length; i++) {
       var o = V.S.objs[i]; if (o.fixed || o.hidden) continue;
@@ -750,8 +750,13 @@
     });
   }
   function setPane(p) {
-    V.pane = V.focus && (p === 'tasks' || p === 'steps' || p === 'obj') ? p : null;
+    var prev = V.pane, next = V.focus && (p === 'tasks' || p === 'steps' || p === 'obj') ? p : null;
+    V.pane = next;
     syncFocusUi();
+    if (next && (next !== prev || next === 'obj')) {
+      var rp = V.el ? V.el.querySelector('.lbw-right') : null;
+      if (rp) rp.scrollTop = 0;
+    }
   }
   function toggleFocus() {
     V.focus = !V.focus;
@@ -782,7 +787,7 @@
   }
   function doAction(id) {
     if (!V.task || !V.S || !V.sel) return;
-    if (V.demo) stopDemo(true);
+    if (V.demo) { toast('标准流程演示进行中：想自己动手，请先点「退出演示」回到你的台面。', 'warn'); return; }
     var o = findObj(V.S, V.sel); if (!o) return;
     var res = call(V.task.act, V.task, [V.S, o, id, Date.now()], null);
     finish(res, o.uid);
@@ -803,6 +808,7 @@
   }
   function recordResult() {
     if (!V.task || !V.S) return;
+    if (V.demo) { toast('演示中的结论不会写入你的实验记录本；退出演示后再亲自完成并记录。', 'warn'); return; }
     var r = call(V.task.result, V.task, [V.S], null); if (!r) return;
     V.S.recorded = true;
     if (V.api && typeof V.api.record === 'function') call(V.api.record, V.api, [V.station, r.exp, r.sum]);
@@ -815,7 +821,7 @@
   }
   function redoTask() {
     if (!V.task || !V.api || !V.api.memory) return;
-    if (V.demo) stopDemo(true);
+    if (V.demo) { startDemo(V.demo.taskId); return; }
     if (!V.api.memory.labBench) V.api.memory.labBench = {};
     delete V.api.memory.labBench[keyFor(V.task)];
     V.sel = null; V.press = null; V.drag = null; V.orbit = null;
@@ -1100,7 +1106,7 @@
       if (sig !== V.resSeen) {
         V.resSeen = sig;
         var card = el.closest ? el.closest('.lbw-card') : null;
-        if (card) setTimeout(function () { try { if (V.open && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' }); } catch (e) { } }, 50);
+        if (card && !V.focus && !V.demo) setTimeout(function () { try { if (V.open && !V.focus && !V.demo && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' }); } catch (e) { } }, 50);
       }
     }
   }
@@ -1147,6 +1153,51 @@
       wrap.appendChild(b); V.labelEls[e.o.uid] = b;
     });
   }
+  function uiObstacles(wr) {
+    var list = [];
+    var add = function (el, pad) {
+      if (!el || el.hidden) return;
+      var cs = root.getComputedStyle ? root.getComputedStyle(el) : null;
+      if (cs && (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0)) return;
+      if (el.id === 'lbwToast' && !el.classList.contains('on')) return;
+      var r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+      if (r.right <= wr.left || r.left >= wr.right || r.bottom <= wr.top || r.top >= wr.bottom) return;
+      var p = pad == null ? 2 : pad;
+      list.push({ x: r.left - wr.left - p, y: r.top - wr.top - p, w: r.width + p * 2, h: r.height + p * 2 });
+    };
+    add(V.el ? V.el.querySelector('.lbw-top') : null, 2);
+    add($('lbwCam'), 2); add($('lbwDemo'), 2); add($('lbwAnn'), 2); add($('lbwFRail'), 2); add($('lbwFTools'), 2);
+    add(V.el ? V.el.querySelector('.lbw-hint') : null, 2);
+    add($('lbwToast'), 2); add($('lbwInset'), 2); add($('lbwFSteps'), 2);
+    add(V.el ? V.el.querySelector('.lbw-left') : null, 2);
+    add(V.el ? V.el.querySelector('.lbw-right') : null, 2);
+    return list;
+  }
+  function boxOverlap(a, b) {
+    var w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+  function placeFree(preX, preY, w, h, anchorX, anchorY, placed, obstacles, W, H, minY, maxY) {
+    var maxX = Math.max(4, W - w - 4), top = Math.max(4, minY), bot = Math.max(top, Math.min(H - h - 4, maxY - h));
+    var all = obstacles.concat(placed), xs = [], ys = [];
+    var push = function (arr, v, lo, hi) { v = Math.round(clamp(v, lo, hi)); for (var i = 0; i < arr.length; i++) if (arr[i] === v) return; arr.push(v); };
+    push(xs, preX, 4, maxX); push(xs, anchorX - w / 2, 4, maxX); push(xs, 4, 4, maxX); push(xs, maxX, 4, maxX);
+    push(ys, preY, top, bot); push(ys, top, top, bot); push(ys, bot, top, bot); push(ys, anchorY - 8 - h, top, bot); push(ys, anchorY + 12, top, bot);
+    for (var i = 0; i < all.length; i++) {
+      var q = all[i];
+      push(xs, q.x - w - 4, 4, maxX); push(xs, q.x + q.w + 4, 4, maxX);
+      push(ys, q.y - h - 4, top, bot); push(ys, q.y + q.h + 4, top, bot);
+    }
+    var best = { x: Math.round(clamp(preX, 4, maxX)), y: Math.round(clamp(preY, top, bot)) }, bestScore = 1e18;
+    for (var a = 0; a < xs.length; a++) for (var b = 0; b < ys.length; b++) {
+      var box = { x: xs[a], y: ys[b], w: w, h: h }, ov = 0;
+      for (var j = 0; j < all.length; j++) ov += boxOverlap(box, all[j]);
+      var dist = Math.abs(box.x - preX) + Math.abs(box.y - preY);
+      var score = ov * 50 + dist * 0.02;
+      if (score < bestScore) { bestScore = score; best = { x: box.x, y: box.y }; }
+    }
+    return best;
+  }
   function positionLabels() {
     if (!V.cam) return;
     var B = C.cameraBasis(V.cam), tg = call(V.task && V.task.target, V.task, [V.S], null);
@@ -1160,34 +1211,26 @@
       return ra - rb;
     });
     var placed = [], W = V.cam.w, H = V.cam.h;
+    var wrap = $('lbwWrap') || V.canvas, wr = wrap ? wrap.getBoundingClientRect() : { left: 0, top: 0, right: W, bottom: H };
+    var obs = uiObstacles(wr);
     for (i = 0; i < order.length; i++) {
       e = order[i]; el = V.labelEls[e.o.uid];
       p = C.projectPoint(B, V.cam, e.anchor);
-      if (!p || p.x < -60 || p.x > W + 60 || p.y < -30 || p.y > H + 30) { el.style.display = 'none'; continue; }
+      if (!p || p.x < -60 || p.x > W + 60 || p.y < -30 || p.y > H + 30) { el.style.display = 'none'; el.classList.remove('on', 'sel', 'tgt'); continue; }
       var tgO = call(V.task.tag, V.task, [V.S, e.o], '');
       var active = V.sel === e.o.uid || V.hover === e.o.uid || (V.drag && V.drag.uid === e.o.uid) || V.dropHover === e.o.uid;
-      var left = p.x, top = p.y - 28, w = 0, h = 0;
+      var spot = null, w = 0, h = 0;
       if (active) {
         el.style.display = 'block';
         el.style.maxWidth = Math.max(90, Math.min(176, W * 0.28)) + 'px';
         el.textContent = e.o.label + (tgO ? ' · ' + tgO : '');
         w = el.offsetWidth || 80; h = el.offsetHeight || 22;
-        left = p.x - w / 2; top = p.y - 6 - h;
-        for (var k = 0; k < 12; k++) {
-          var hit = false;
-          for (var j = 0; j < placed.length; j++) {
-            var q = placed[j];
-            if (left < q.x + q.w + 3 && left + w + 3 > q.x && top < q.y + q.h + 2 && top + h + 2 > q.y) { hit = true; break; }
-          }
-          if (!hit) break;
-          top -= (h + 3);
-        }
-        left = Math.max(4, Math.min(W - w - 4, left)); top = Math.max(4, Math.min(H - h - 4, top));
-        placed.push({ x: left, y: top, w: w, h: h });
-        el.style.left = left + 'px'; el.style.top = top + 'px'; el.style.transform = 'none';
+        spot = placeFree(p.x - w / 2, p.y - 6 - h, w, h, p.x, p.y, placed, obs, W, H, 4, H - 4);
+        el.style.left = spot.x + 'px'; el.style.top = spot.y + 'px'; el.style.transform = 'none';
         el.classList.add('on');
         el.classList.toggle('sel', V.sel === e.o.uid);
         el.classList.toggle('tgt', tg === e.o.uid);
+        placed.push({ x: spot.x, y: spot.y, w: w, h: h });
       } else {
         el.style.display = 'none'; el.classList.remove('on', 'sel', 'tgt');
       }
@@ -1196,22 +1239,10 @@
         pe.style.display = 'block';
         pe.style.maxWidth = Math.max(120, Math.min(238, W * 0.44)) + 'px';
         var pw = pe.offsetWidth || 120, ph = pe.offsetHeight || 22;
-        var pl = Math.max(4, Math.min(W - pw - 4, p.x - pw / 2));
-        var base = active ? top + h + 3 : p.y + 96;
-        var pt = Math.min(H - ph - 66, base);
-        for (var kk = 0; kk < 10; kk++) {
-          var hit2 = false;
-          for (var jj = 0; jj < placed.length; jj++) {
-            var q2 = placed[jj];
-            if (pl < q2.x + q2.w + 3 && pl + pw + 3 > q2.x && pt < q2.y + q2.h + 2 && pt + ph + 2 > q2.y) { hit2 = true; break; }
-          }
-          if (!hit2) break;
-          if (pt + ph + 4 <= H - 64) pt += ph + 4;
-          else { pt = Math.max(4, base - (kk + 1) * (ph + 4)); }
-        }
-        pt = Math.max(4, Math.min(H - ph - 62, pt));
-        pe.style.left = pl + 'px'; pe.style.top = pt + 'px';
-        placed.push({ x: pl, y: pt, w: pw, h: ph });
+        var base = active && spot ? spot.y + h + 3 : p.y + 96;
+        var ps = placeFree(p.x - pw / 2, base, pw, ph, p.x, p.y, placed, obs, W, H, 4, H - 56);
+        pe.style.left = ps.x + 'px'; pe.style.top = ps.y + 'px';
+        placed.push({ x: ps.x, y: ps.y, w: pw, h: ph });
       }
     }
   }
@@ -1386,9 +1417,25 @@
     var an = A && id ? A.step(id, idx) : null, ov = A && id ? A.overview(id) : null;
     return { available: !!ov, open: !!V.annOpen, visible: !!(V.demo && V.annOpen), tab: V.annTab, step: idx + 1, total: steps.length, taskId: id, has: !!(an && an.has), subject: ov ? ov.subject : '' };
   }
+  function syncDemoTools() {
+    if (!V.el) return;
+    var demo = !!V.demo;
+    var fr = V.el.querySelector('#lbwFTools [data-lbw="focus-redo"]');
+    if (fr) { fr.textContent = demo ? '↺ 重播演示' : '↺ 重新开始'; fr.title = demo ? '从第 1 步重新播放标准流程演示（不影响你自己的实验进度）' : ''; }
+    var tds = V.el.querySelectorAll('[data-lbw="tidy"]');
+    for (var i = 0; i < tds.length; i++) { tds[i].disabled = demo; tds[i].title = demo ? '演示进行中不可整理物件；退出演示后可用' : ''; }
+    var rds = V.el.querySelectorAll('[data-lbw="redo"]');
+    for (var j = 0; j < rds.length; j++) rds[j].textContent = demo ? '重播标准流程演示' : '重做本实验（清空台面）';
+    var recs = V.el.querySelectorAll('[data-lbw="record"]');
+    for (var k = 0; k < recs.length; k++) { recs[k].disabled = demo; recs[k].title = demo ? '演示中的结论不会写入你的记录本；退出演示后再亲自完成并记录' : ''; }
+  }
+  function pauseDemoForOverlay() {
+    var D = V.demo;
+    if (D && D.playing && !D.done && !D.failed) { D.playing = false; syncDemoUi(); }
+  }
   function syncDemoUi() {
     var el = $('lbwDemo'); if (!el) return;
-    if (!V.demo) { el.hidden = true; el.classList.remove('on'); syncAnnUi(); return; }
+    if (!V.demo) { el.hidden = true; el.classList.remove('on'); syncAnnUi(); syncDemoTools(); return; }
     var D = V.demo, total = 0, done = 0;
     for (var i = 0; i < D.plan.length; i++) { if (D.plan[i].k === 'wait') continue; total++; if (i < D.i) done++; }
     if (done > total) done = total;
@@ -1401,6 +1448,7 @@
     if (fill) fill.style.width = (total ? Math.round((D.done ? total : done) / total * 100) : 0) + '%';
     if (pb) { pb.textContent = D.done ? '已完成' : (D.playing ? '暂停' : '继续'); pb.disabled = !!(D.done || D.failed); }
     syncAnnUi();
+    syncDemoTools();
   }
   function demoPrepareStep(extraDelay) {
     var D = V.demo; if (!D) return;
@@ -1496,11 +1544,11 @@
     syncDemoUi();
   }
   function stopDemo(silent) {
-    var was = !!V.demo;
-    V.demo = null;
+    var was = !!V.demo, prev = V.demoPrev;
+    V.demo = null; V.demoPrev = null;
     if (V.el) V.el.classList.remove('demo-on');
     var el = $('lbwDemo'); if (el) { el.hidden = true; el.classList.remove('on'); }
-    syncAnnUi();
+    syncAnnUi(); syncDemoTools();
     if (V.api && V.api.memory) {
       if (V.demoPrevReaction === undefined) { try { delete V.api.memory.lastReaction; } catch (e0) { } }
       else if (V.demoPrevReaction !== null) V.api.memory.lastReaction = V.demoPrevReaction;
@@ -1508,8 +1556,19 @@
     V.demoPrevReaction = null;
     if (!was) return;
     V.pulse = null; V.phens = []; V.sel = null; setLast('', '');
-    if (V.task && V.S) { V.S = stateFor(V.task); postChange(); }
-    if (!silent) toast('已退出标准流程演示，回到你自己的台面继续。', '', false);
+    if (V.task && V.S) {
+      V.S = stateFor(V.task);
+      if (prev) {
+        V.sel = prev.sel && findObj(V.S, prev.sel) && !findObj(V.S, prev.sel).hidden ? prev.sel : null;
+        if (V.focus) V.pane = prev.pane || null;
+        if (!V.focus) V.pane = null;
+        V.viewAnim = null;
+        applyViewPose({ yaw: prev.yaw, pitch: prev.pitch, zoom: prev.zoom }, prev.viewName || '自定义', prev.viewLabel || '', true);
+        syncFocusUi();
+      } else if (V.focus) { V.pane = null; syncFocusUi(); }
+      postChange();
+    }
+    if (!silent) toast('已退出标准流程演示，回到你自己的台面和视角继续。', '', false);
   }
   function startDemo(taskOrId, opts) {
     var def = typeof taskOrId === 'string' ? K.get(taskOrId) : (taskOrId || V.task);
@@ -1517,8 +1576,15 @@
     if (V.tasks.indexOf(def) < 0) { toast('这个实验不在当前工位。', 'warn'); return false; }
     var plan = demoPlanFor(def.id);
     if (!plan || !plan.length) { toast('这个实验暂未生成标准流程演示脚本。', 'warn'); return false; }
-    if (V.demo) stopDemo(true);
+    var keepPrev = null;
+    if (V.demo) { keepPrev = V.demoPrev; stopDemo(true); }
     closeNotebook(); closeHelp(); closeRefs();
+    if (!keepPrev) {
+      var pose = V.viewAnim ? V.viewAnim.to : { yaw: V.yaw, pitch: V.pitch, zoom: V.zoom };
+      var vl = $('lbwViewLabel');
+      keepPrev = { sel: V.sel && V.S && findObj(V.S, V.sel) ? V.sel : null, pane: V.focus ? V.pane : null, yaw: pose.yaw, pitch: pose.pitch, zoom: pose.zoom, viewName: V.viewName, viewLabel: vl ? vl.textContent : '' };
+    }
+    V.demoPrev = keepPrev;
     V.demoPrevReaction = V.api && V.api.memory ? V.api.memory.lastReaction : null;
     selectTask(def, true);
     if (V.focus) { V.pane = null; syncFocusUi(); applyPreset('front', false); }
@@ -1527,6 +1593,8 @@
     V.annOpen = true; V.annTab = 'step';
     V.demo = { taskId: def.id, plan: plan, i: 0, phase: 0, gap: opts && opts.gap != null ? Math.max(10, opts.gap) : 650, waitScale: opts && opts.waitScale > 0 ? opts.waitScale : 1, playing: true, nextAt: 0, done: false, failed: null, recorded: null, lastText: '标准实验流程演示准备中…' };
     if (V.el) V.el.classList.add('demo-on');
+    clearTimeout(V.toastTimer);
+    var tt = $('lbwToast'); if (tt) tt.className = 'lbw-toast';
     postChange();
     demoPrepareStep(700);
     return true;
@@ -1588,6 +1656,7 @@
     el.textContent = msg || ''; el.className = 'last' + (msg && tone ? ' ' + tone : '');
   }
   function toast(msg, tone, keep) {
+    if (V.demo && tone !== 'warn') { if (keep !== false) setLast(msg, tone); return; }
     var t = $('lbwToast'); if (!t) return;
     t.textContent = msg; t.className = 'lbw-toast on' + (tone ? ' tone-' + tone : '');
     if (keep !== false) setLast(msg, tone);

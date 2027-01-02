@@ -706,6 +706,23 @@ else {
 console.log('ANNOTATIONS ' + JSON.stringify({ recipes: ANN ? ANN.ids().length : 0, steps: annSteps, subjects: annSubjects, fails: annFails.slice(0, 12), count: annFails.length }));
 if (annFails.length) process.exitCode = 1;
 
+{
+  const uxFails = [];
+  const wJs = fs.readFileSync(path.join(__dirname, 'bench-work.js'), 'utf8');
+  const wCss = fs.readFileSync(path.join(__dirname, 'bench-work.css'), 'utf8');
+  for (const token of ['demoPrev', 'demoPrevReaction', 'uiObstacles', 'boxOverlap', 'placeFree', 'syncDemoTools', 'pauseDemoForOverlay', '演示中的结论不会写入你的实验记录本', '重播演示', '回到你自己的台面和视角继续']) {
+    if (wJs.indexOf(token) < 0) uxFails.push('js missing ' + token);
+  }
+  const onDownSrc = (wJs.match(/function onDown[\s\S]*?\n  \}/) || [''])[0];
+  if (!/V\.demo \? null : pickAt/.test(onDownSrc) || onDownSrc.indexOf('stopDemo') >= 0) uxFails.push('onDown demo rotate guard missing');
+  if (!/function setPane[\s\S]{0,420}scrollTop = 0/.test(wJs)) uxFails.push('setPane scroll reset missing');
+  for (const token of ['width: max-content', 'calc(100% - 314px)', 'calc(100% - 320px)', '.lbw.focus.demo-on.ann-on.pane-obj .lbw-toast', 'right: 686px', 'right: 650px', '.lbw.focus .lbw-demo.on { left: 334px; right: 82px; width: auto; }', '.lbw-ftools button:disabled']) {
+    if (wCss.indexOf(token) < 0) uxFails.push('css missing ' + token);
+  }
+  console.log('ROUND44 ' + JSON.stringify({ fails: uxFails, count: uxFails.length }));
+  if (uxFails.length) process.exitCode = 1;
+}
+
 function O(S, uid) { return K.obj(S, uid); }
 function A(def, S, uid, id, now) { return def.act(S, O(S, uid), id, now == null ? 1000 : now); }
 function D(def, S, srcUid, dstUid) { return def.drop(S, O(S, srcUid), O(S, dstUid)); }

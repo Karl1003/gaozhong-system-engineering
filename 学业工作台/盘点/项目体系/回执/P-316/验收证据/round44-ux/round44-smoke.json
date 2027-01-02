@@ -1,0 +1,959 @@
+{
+  "time": "2027-01-02T12:40:17.944Z",
+  "checks": {
+    "页面启动并可进入全真实验室": {
+      "pass": true,
+      "detail": "true"
+    },
+    "预置用户实验态：左视 + 物件抽屉打开 + 已选中氯水并完成第 1 步": {
+      "pass": true,
+      "detail": "{\"demo\":null,\"view\":{\"name\":\"left\",\"yaw\":-0.951,\"pitch\":-0.44,\"zoom\":1.03,\"anim\":false,\"presets\":[\"front\",\"top\",\"left\",\"right\"],\"focus\":true},\"pane\":\"obj\",\"sel\":\"b_cl2\",\"focus\":true,\"steps\":[true,false,false,false,false,false,false],\"task\":\"chem-halogen-displacement\",\"notebook\":{\"count\":0,\"open\":false,\"page\":null},\"ops\":1}"
+    },
+    "演示启动：进入独立沙盒（清空抽屉、切正对），批注卡打开，不弹普通 toast，物件归位禁用、主按钮改为重播演示": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":0,\"total\":7,\"playing\":true,\"done\":false,\"failed\":null,\"text\":\"向①号 KBr 溶液滴加 2 滴氯水并振荡：无色溶液变为橙黄色。Cl₂ 把 Br⁻ 氧化成 Br₂（Cl₂ + 2Br⁻ = 2Cl⁻ + Br₂），说明氧化性 Cl₂ ＞ Br₂。接着加 CCl₄ 萃取验证。\",\"recorded\":false,\"step\":2},\"pane\":null,\"sel\":\"b_cl2\",\"annOn\":true,\"toastOn\":false,\"redo\":\"↺ 重播演示\",\"tidyDisabled\":true}"
+    },
+    "演示中拖动画布：仅旋转视角，演示保持运行不退出，批注卡保持打开": {
+      "pass": true,
+      "detail": "{\"yaw0\":-1.571,\"yaw1\":-0.911,\"name\":\"自定义\",\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":2,\"total\":7,\"playing\":true,\"done\":false,\"failed\":null,\"text\":\"操作「氯水（浅黄绿色）」：滴入②号 KI 溶液（2 滴）\",\"recorded\":false,\"step\":3}}"
+    },
+    "演示中点「重播演示」：从第 1 步重新播放，演示不退出，用户记录本页数不变": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":0,\"total\":7,\"playing\":true,\"done\":false,\"failed\":null,\"text\":\"操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）\",\"recorded\":false,\"step\":1},\"redoText\":\"↺ 重播演示\",\"notebook\":{\"count\":0,\"open\":false,\"page\":null},\"annOn\":true}"
+    },
+    "演示中尝试替用户操作：被守卫拦截并弹出警告提示，演示不中断且演示沙盒操作数为 0": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":0,\"total\":7,\"playing\":true,\"done\":false,\"failed\":null,\"text\":\"操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）\",\"recorded\":false,\"step\":1},\"ops\":0,\"toastOn\":true,\"toastText\":\"标准流程演示进行中：想自己动手，请先点「退出演示」回到你的台面。\",\"notebook\":{\"count\":0,\"open\":false,\"page\":null}}"
+    },
+    "演示中尝试写入记录本：被守卫拦截，记录本页数不增加，仅显示警告提示": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":0,\"total\":7,\"playing\":true,\"done\":false,\"failed\":null,\"text\":\"操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）\",\"recorded\":false,\"step\":1},\"toastOn\":true,\"toastText\":\"演示中的结论不会写入你的实验记录本；退出演示后再亲自完成并记录。\",\"notebook\":{\"count\":0,\"open\":false,\"page\":null}}"
+    },
+    "演示中打开实验记录本：演示自动暂停，记录本打开": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":0,\"total\":7,\"playing\":false,\"done\":false,\"failed\":null,\"text\":\"操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）\",\"recorded\":false,\"step\":1},\"notebook\":{\"count\":0,\"open\":true,\"page\":null},\"pauseText\":\"继续\",\"nbOn\":true}"
+    },
+    "合上记录本后点「继续」：演示从暂停处恢复播放": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":0,\"total\":7,\"playing\":true,\"done\":false,\"failed\":null,\"text\":\"向①号 KBr 溶液滴加 2 滴氯水并振荡：无色溶液变为橙黄色。Cl₂ 把 Br⁻ 氧化成 Br₂（Cl₂ + 2Br⁻ = 2Cl⁻ + Br₂），说明氧化性 Cl₂ ＞ Br₂。接着加 CCl₄ 萃取验证。\",\"recorded\":false,\"step\":2},\"nb\":{\"count\":0,\"open\":false,\"page\":null},\"text\":\"暂停\"}"
+    },
+    "演示中打开操作说明：演示自动暂停且帮助弹层打开": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":0,\"total\":7,\"playing\":false,\"done\":false,\"failed\":null,\"text\":\"向①号 KBr 溶液滴加 2 滴氯水并振荡：无色溶液变为橙黄色。Cl₂ 把 Br⁻ 氧化成 Br₂（Cl₂ + 2Br⁻ = 2Cl⁻ + Br₂），说明氧化性 Cl₂ ＞ Br₂。接着加 CCl₄ 萃取验证。\",\"recorded\":false,\"step\":2},\"helpOn\":true,\"text\":\"继续\"}"
+    },
+    "演示中打开真实资料库：演示自动暂停且资料库抽屉打开": {
+      "pass": true,
+      "detail": "{\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":1,\"total\":7,\"playing\":false,\"done\":false,\"failed\":null,\"text\":\"操作「CCl₄（无色，有毒易挥发）」：滴入①号试管（萃取）\",\"recorded\":false,\"step\":2},\"refs\":{\"open\":true,\"tab\":\"experiments\",\"query\":\"\"},\"text\":\"继续\"}"
+    },
+    "退出演示：用户实验进度、选中物件、左视视角与物件抽屉全部恢复，批注卡隐藏，按钮文案复原": {
+      "pass": true,
+      "detail": "{\"task\":\"chem-halogen-displacement\",\"sel\":\"b_cl2\",\"steps\":[true,false,false,false,false,false,false],\"view\":\"left\",\"pane\":\"obj\",\"count\":0,\"annOn\":false,\"annHidden\":true,\"toast\":\"已退出标准流程演示，回到你自己的台面和视角继续。\",\"redo\":\"↺ 重新开始\",\"tidyDisabled\":false}"
+    },
+    "演示中双击空白台面：从旋转后的自定义视角复位为正对实验台，但演示不退出、继续播放": {
+      "pass": true,
+      "detail": "{\"pre\":\"自定义\",\"view\":\"front\",\"name\":\"front\",\"demo\":{\"taskId\":\"chem-halogen-displacement\",\"i\":1,\"total\":7,\"playing\":true,\"done\":false,\"failed\":null,\"text\":\"向①号试管加入少量 CCl₄ 并振荡、静置：CCl₄ 不溶于水且密度比水大，沉在下层；下层（CCl₄ 层）呈橙红色、上层水层颜色变浅，证实生成了 Br₂。注意观察有机层在下层。\",\"recorded\":false,\"step\":3}}"
+    },
+    "响应式 1280×760 正对演示：批注卡收口在底部提示上方，工具条单行，演示条/视角面板/右轨互不重叠，标签与现象浮签避让全部浮动 UI": {
+      "pass": true,
+      "detail": "{\"ann\":{\"x\":858,\"y\":164,\"w\":330,\"h\":446,\"right\":1188,\"bottom\":610},\"demo\":{\"x\":380,\"y\":58,\"w\":520,\"h\":97,\"right\":900,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"rail\":{\"x\":1202,\"y\":231,\"w\":64,\"h\":298,\"right\":1266,\"bottom\":529},\"tools\":{\"x\":400,\"y\":704,\"w\":479,\"h\":44,\"right\":880,\"bottom\":748},\"hint\":{\"x\":260,\"y\":623,\"w\":760,\"h\":77,\"right\":1020,\"bottom\":700},\"overlaps\":{\"ann_demo\":0,\"ann_cam\":0,\"ann_rail\":0,\"ann_tools\":0,\"ann_hint\":0,\"demo_cam\":0,\"demo_rail\":0,\"demo_ann\":0,\"hint_tools\":0},\"chips\":1,\"labels\":1}"
+    },
+    "响应式 1024×700 正对演示：批注卡不被底部提示/提示条遮挡，工具条不换行，标签与现象浮签不与任何浮动 UI 重叠": {
+      "pass": true,
+      "detail": "{\"ann\":{\"x\":636,\"y\":176,\"w\":300,\"h\":380,\"right\":936,\"bottom\":556},\"demo\":{\"x\":582,\"y\":58,\"w\":430,\"h\":97,\"right\":1012,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"rail\":{\"x\":946,\"y\":201,\"w\":64,\"h\":298,\"right\":1010,\"bottom\":499},\"tools\":{\"x\":272,\"y\":644,\"w\":479,\"h\":44,\"right\":752,\"bottom\":688},\"hint\":{\"x\":132,\"y\":563,\"w\":760,\"h\":77,\"right\":892,\"bottom\":640},\"overlaps\":{\"ann_demo\":0,\"ann_cam\":0,\"ann_rail\":0,\"ann_tools\":0,\"ann_hint\":0,\"demo_cam\":0,\"demo_rail\":0,\"demo_ann\":0,\"hint_tools\":0},\"chips\":2,\"labels\":1}"
+    },
+    "响应式 860×640 正对演示：演示条避开视角面板与右轨，批注卡与底部提示零重叠，工具条单行，标签与现象浮签全避让": {
+      "pass": true,
+      "detail": "{\"ann\":{\"x\":472,\"y\":176,\"w\":300,\"h\":320,\"right\":772,\"bottom\":496},\"demo\":{\"x\":334,\"y\":58,\"w\":444,\"h\":97,\"right\":778,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"rail\":{\"x\":782,\"y\":171,\"w\":64,\"h\":298,\"right\":846,\"bottom\":469},\"tools\":{\"x\":190,\"y\":584,\"w\":479,\"h\":44,\"right\":670,\"bottom\":628},\"hint\":{\"x\":50,\"y\":503,\"w\":760,\"h\":77,\"right\":810,\"bottom\":580},\"overlaps\":{\"ann_demo\":0,\"ann_cam\":0,\"ann_rail\":0,\"ann_tools\":0,\"ann_hint\":0,\"demo_cam\":0,\"demo_rail\":0,\"demo_ann\":0,\"hint_tools\":0},\"chips\":2,\"labels\":1}"
+    },
+    "物件抽屉打开（1280×760）：批注卡左移后警告 toast 仍与其保持间隙，toast/演示条/视角面板/卡片互不重叠，卡片不压底部提示": {
+      "pass": true,
+      "detail": "{\"ann\":{\"x\":602,\"y\":164,\"w\":330,\"h\":446,\"right\":932,\"bottom\":610},\"annDisplay\":\"flex\",\"demo\":{\"x\":380,\"y\":58,\"w\":520,\"h\":97,\"right\":900,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"toast\":{\"x\":14,\"y\":168,\"w\":580,\"h\":35,\"right\":594,\"bottom\":203},\"toastOn\":true,\"rightScroll\":0,\"overlaps\":{\"toast_ann\":0,\"toast_demo\":0,\"toast_cam\":0,\"ann_hint\":0,\"ann_tools\":0},\"labels\":1,\"phens\":4}"
+    },
+    "物件抽屉打开（1024×700）：toast 避让左移后的批注卡，卡片与底部提示零重叠": {
+      "pass": true,
+      "detail": "{\"ann\":{\"x\":382,\"y\":176,\"w\":300,\"h\":380,\"right\":682,\"bottom\":556},\"annDisplay\":\"flex\",\"demo\":{\"x\":582,\"y\":58,\"w\":430,\"h\":97,\"right\":1012,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"toast\":{\"x\":14,\"y\":168,\"w\":360,\"h\":55,\"right\":374,\"bottom\":223},\"toastOn\":true,\"rightScroll\":0,\"overlaps\":{\"toast_ann\":0,\"toast_demo\":0,\"toast_cam\":0,\"ann_hint\":0,\"ann_tools\":0},\"labels\":1,\"phens\":4}"
+    },
+    "物件抽屉打开（860×640）：批注卡隐藏后 toast 恢复全宽且不遮挡演示条/视角面板": {
+      "pass": true,
+      "detail": "{\"ann\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0},\"annDisplay\":\"none\",\"demo\":{\"x\":334,\"y\":58,\"w\":444,\"h\":97,\"right\":778,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"toast\":{\"x\":14,\"y\":168,\"w\":832,\"h\":35,\"right\":846,\"bottom\":203},\"toastOn\":true,\"rightScroll\":0,\"overlaps\":{\"toast_ann\":0,\"toast_demo\":0,\"toast_cam\":0,\"ann_hint\":0,\"ann_tools\":0},\"labels\":1,\"phens\":4}"
+    },
+    "演示跑到最后一步后切换正对/俯视/左视/右视：批注卡与演示条/底部提示/工具条零重叠，各视角现象浮签与选中标签均避让浮动 UI 且不出视口": {
+      "pass": true,
+      "detail": "{\"front\":{\"ann\":{\"x\":858,\"y\":164,\"w\":330,\"h\":446,\"right\":1188,\"bottom\":610},\"demo\":{\"x\":380,\"y\":58,\"w\":520,\"h\":97,\"right\":900,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"rail\":{\"x\":1202,\"y\":231,\"w\":64,\"h\":298,\"right\":1266,\"bottom\":529},\"tools\":{\"x\":400,\"y\":704,\"w\":479,\"h\":44,\"right\":880,\"bottom\":748},\"hint\":{\"x\":260,\"y\":623,\"w\":760,\"h\":77,\"right\":1020,\"bottom\":700},\"labels\":1,\"phens\":4,\"overlaps\":{\"ann_demo\":0,\"ann_hint\":0,\"ann_tools\":0,\"demo_cam\":0,\"demo_rail\":0},\"obs\":0},\"top\":{\"ann\":{\"x\":858,\"y\":164,\"w\":330,\"h\":446,\"right\":1188,\"bottom\":610},\"demo\":{\"x\":380,\"y\":58,\"w\":520,\"h\":97,\"right\":900,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"rail\":{\"x\":1202,\"y\":231,\"w\":64,\"h\":298,\"right\":1266,\"bottom\":529},\"tools\":{\"x\":400,\"y\":704,\"w\":479,\"h\":44,\"right\":880,\"bottom\":748},\"hint\":{\"x\":260,\"y\":623,\"w\":760,\"h\":77,\"right\":1020,\"bottom\":700},\"labels\":1,\"phens\":4,\"overlaps\":{\"ann_demo\":0,\"ann_hint\":0,\"ann_tools\":0,\"demo_cam\":0,\"demo_rail\":0},\"obs\":0},\"left\":{\"ann\":{\"x\":858,\"y\":164,\"w\":330,\"h\":446,\"right\":1188,\"bottom\":610},\"demo\":{\"x\":380,\"y\":58,\"w\":520,\"h\":97,\"right\":900,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"rail\":{\"x\":1202,\"y\":231,\"w\":64,\"h\":298,\"right\":1266,\"bottom\":529},\"tools\":{\"x\":400,\"y\":704,\"w\":479,\"h\":44,\"right\":880,\"bottom\":748},\"hint\":{\"x\":260,\"y\":623,\"w\":760,\"h\":77,\"right\":1020,\"bottom\":700},\"labels\":1,\"phens\":4,\"overlaps\":{\"ann_demo\":0,\"ann_hint\":0,\"ann_tools\":0,\"demo_cam\":0,\"demo_rail\":0},\"obs\":0},\"right\":{\"ann\":{\"x\":858,\"y\":164,\"w\":330,\"h\":446,\"right\":1188,\"bottom\":610},\"demo\":{\"x\":380,\"y\":58,\"w\":520,\"h\":97,\"right\":900,\"bottom\":155},\"cam\":{\"x\":14,\"y\":60,\"w\":307,\"h\":61,\"right\":321,\"bottom\":121},\"rail\":{\"x\":1202,\"y\":231,\"w\":64,\"h\":298,\"right\":1266,\"bottom\":529},\"tools\":{\"x\":400,\"y\":704,\"w\":479,\"h\":44,\"right\":880,\"bottom\":748},\"hint\":{\"x\":260,\"y\":623,\"w\":760,\"h\":77,\"right\":1020,\"bottom\":700},\"labels\":1,\"phens\":4,\"overlaps\":{\"ann_demo\":0,\"ann_hint\":0,\"ann_tools\":0,\"demo_cam\":0,\"demo_rail\":0},\"obs\":0}}"
+    }
+  },
+  "states": {
+    "beforeDemo": {
+      "demo": null,
+      "view": {
+        "name": "left",
+        "yaw": -0.951,
+        "pitch": -0.44,
+        "zoom": 1.03,
+        "anim": false,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      },
+      "pane": "obj",
+      "sel": "b_cl2",
+      "focus": true,
+      "steps": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "task": "chem-halogen-displacement",
+      "notebook": {
+        "count": 0,
+        "open": false,
+        "page": null
+      },
+      "ops": 1
+    },
+    "demoStart": {
+      "demo": {
+        "taskId": "chem-halogen-displacement",
+        "i": 0,
+        "total": 7,
+        "playing": true,
+        "done": false,
+        "failed": null,
+        "text": "向①号 KBr 溶液滴加 2 滴氯水并振荡：无色溶液变为橙黄色。Cl₂ 把 Br⁻ 氧化成 Br₂（Cl₂ + 2Br⁻ = 2Cl⁻ + Br₂），说明氧化性 Cl₂ ＞ Br₂。接着加 CCl₄ 萃取验证。",
+        "recorded": false,
+        "step": 2
+      },
+      "ann": {
+        "available": true,
+        "open": true,
+        "visible": true,
+        "tab": "step",
+        "step": 2,
+        "total": 7,
+        "taskId": "chem-halogen-displacement",
+        "has": true,
+        "subject": "化学"
+      },
+      "view": {
+        "name": "front",
+        "yaw": -1.571,
+        "pitch": -0.4,
+        "zoom": 1,
+        "anim": false,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      },
+      "pane": null,
+      "sel": "b_cl2",
+      "annOn": true,
+      "toastOn": false,
+      "toastText": "向①号 KBr 溶液滴加 2 滴氯水并振荡：无色溶液变为橙黄色。Cl₂ 把 Br⁻ 氧化成 Br₂（Cl₂ + 2Br⁻ = 2Cl⁻ + Br₂），说明氧化性 Cl₂ ＞ Br₂。接着加 CCl₄ 萃取验证。",
+      "redoText": "↺ 重播演示",
+      "tidyDisabled": true,
+      "tidyTitle": "演示进行中不可整理物件；退出演示后可用",
+      "annHidden": false,
+      "barHidden": false
+    },
+    "dragDuringDemo": {
+      "yaw0": -1.571,
+      "after": {
+        "demo": {
+          "taskId": "chem-halogen-displacement",
+          "i": 2,
+          "total": 7,
+          "playing": true,
+          "done": false,
+          "failed": null,
+          "text": "操作「氯水（浅黄绿色）」：滴入②号 KI 溶液（2 滴）",
+          "recorded": false,
+          "step": 3
+        },
+        "view": {
+          "name": "自定义",
+          "yaw": -0.911,
+          "pitch": -0.6,
+          "zoom": 1,
+          "anim": false,
+          "presets": [
+            "front",
+            "top",
+            "left",
+            "right"
+          ],
+          "focus": true
+        },
+        "pane": null,
+        "sel": "b_cl2"
+      }
+    },
+    "replayDuringDemo": {
+      "demo": {
+        "taskId": "chem-halogen-displacement",
+        "i": 0,
+        "total": 7,
+        "playing": true,
+        "done": false,
+        "failed": null,
+        "text": "操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）",
+        "recorded": false,
+        "step": 1
+      },
+      "redoText": "↺ 重播演示",
+      "notebook": {
+        "count": 0,
+        "open": false,
+        "page": null
+      },
+      "annOn": true
+    },
+    "guardAct": {
+      "demo": {
+        "taskId": "chem-halogen-displacement",
+        "i": 0,
+        "total": 7,
+        "playing": true,
+        "done": false,
+        "failed": null,
+        "text": "操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）",
+        "recorded": false,
+        "step": 1
+      },
+      "ops": 0,
+      "toastOn": true,
+      "toastText": "标准流程演示进行中：想自己动手，请先点「退出演示」回到你的台面。",
+      "notebook": {
+        "count": 0,
+        "open": false,
+        "page": null
+      }
+    },
+    "guardRecord": {
+      "demo": {
+        "taskId": "chem-halogen-displacement",
+        "i": 0,
+        "total": 7,
+        "playing": true,
+        "done": false,
+        "failed": null,
+        "text": "操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）",
+        "recorded": false,
+        "step": 1
+      },
+      "toastOn": true,
+      "toastText": "演示中的结论不会写入你的实验记录本；退出演示后再亲自完成并记录。",
+      "notebook": {
+        "count": 0,
+        "open": false,
+        "page": null
+      }
+    },
+    "notebookPause": {
+      "demo": {
+        "taskId": "chem-halogen-displacement",
+        "i": 0,
+        "total": 7,
+        "playing": false,
+        "done": false,
+        "failed": null,
+        "text": "操作「氯水（浅黄绿色）」：滴入①号 KBr 溶液（2 滴）",
+        "recorded": false,
+        "step": 1
+      },
+      "notebook": {
+        "count": 0,
+        "open": true,
+        "page": null
+      },
+      "pauseText": "继续",
+      "nbOn": true
+    },
+    "afterExit": {
+      "demo": null,
+      "view": {
+        "name": "left",
+        "yaw": -0.951,
+        "pitch": -0.44,
+        "zoom": 1.03,
+        "anim": false,
+        "presets": [
+          "front",
+          "top",
+          "left",
+          "right"
+        ],
+        "focus": true
+      },
+      "pane": "obj",
+      "sel": "b_cl2",
+      "focus": true,
+      "steps": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "task": "chem-halogen-displacement",
+      "notebook": {
+        "count": 0,
+        "open": false,
+        "page": null
+      },
+      "annOn": false,
+      "annHidden": true,
+      "toastText": "已退出标准流程演示，回到你自己的台面和视角继续。",
+      "redoText": "↺ 重新开始",
+      "tidyDisabled": false
+    },
+    "dblclickBlank": {
+      "pre": {
+        "view": {
+          "name": "自定义",
+          "yaw": -0.911,
+          "pitch": -0.6,
+          "zoom": 1,
+          "anim": false,
+          "presets": [
+            "front",
+            "top",
+            "left",
+            "right"
+          ],
+          "focus": true
+        },
+        "demo": {
+          "taskId": "chem-halogen-displacement",
+          "i": 1,
+          "total": 7,
+          "playing": true,
+          "done": false,
+          "failed": null,
+          "text": "操作「CCl₄（无色，有毒易挥发）」：滴入①号试管（萃取）",
+          "recorded": false,
+          "step": 2
+        }
+      },
+      "pt": [
+        420,
+        430
+      ],
+      "after": {
+        "demo": {
+          "taskId": "chem-halogen-displacement",
+          "i": 1,
+          "total": 7,
+          "playing": true,
+          "done": false,
+          "failed": null,
+          "text": "向①号试管加入少量 CCl₄ 并振荡、静置：CCl₄ 不溶于水且密度比水大，沉在下层；下层（CCl₄ 层）呈橙红色、上层水层颜色变浅，证实生成了 Br₂。注意观察有机层在下层。",
+          "recorded": false,
+          "step": 3
+        },
+        "view": {
+          "name": "front",
+          "yaw": -1.571,
+          "pitch": -0.4,
+          "zoom": 1,
+          "anim": false,
+          "presets": [
+            "front",
+            "top",
+            "left",
+            "right"
+          ],
+          "focus": true
+        }
+      }
+    },
+    "front_1280x760": {
+      "ann": {
+        "x": 858,
+        "y": 164,
+        "w": 330,
+        "h": 446,
+        "right": 1188,
+        "bottom": 610
+      },
+      "demo": {
+        "x": 380,
+        "y": 58,
+        "w": 520,
+        "h": 97,
+        "right": 900,
+        "bottom": 155
+      },
+      "cam": {
+        "x": 14,
+        "y": 60,
+        "w": 307,
+        "h": 61,
+        "right": 321,
+        "bottom": 121
+      },
+      "rail": {
+        "x": 1202,
+        "y": 231,
+        "w": 64,
+        "h": 298,
+        "right": 1266,
+        "bottom": 529
+      },
+      "tools": {
+        "x": 400,
+        "y": 704,
+        "w": 479,
+        "h": 44,
+        "right": 880,
+        "bottom": 748
+      },
+      "hint": {
+        "x": 260,
+        "y": 623,
+        "w": 760,
+        "h": 77,
+        "right": 1020,
+        "bottom": 700
+      },
+      "overlaps": {
+        "ann_demo": 0,
+        "ann_cam": 0,
+        "ann_rail": 0,
+        "ann_tools": 0,
+        "ann_hint": 0,
+        "demo_cam": 0,
+        "demo_rail": 0,
+        "demo_ann": 0,
+        "hint_tools": 0
+      },
+      "chips": 1,
+      "labels": 1
+    },
+    "front_1024x700": {
+      "ann": {
+        "x": 636,
+        "y": 176,
+        "w": 300,
+        "h": 380,
+        "right": 936,
+        "bottom": 556
+      },
+      "demo": {
+        "x": 582,
+        "y": 58,
+        "w": 430,
+        "h": 97,
+        "right": 1012,
+        "bottom": 155
+      },
+      "cam": {
+        "x": 14,
+        "y": 60,
+        "w": 307,
+        "h": 61,
+        "right": 321,
+        "bottom": 121
+      },
+      "rail": {
+        "x": 946,
+        "y": 201,
+        "w": 64,
+        "h": 298,
+        "right": 1010,
+        "bottom": 499
+      },
+      "tools": {
+        "x": 272,
+        "y": 644,
+        "w": 479,
+        "h": 44,
+        "right": 752,
+        "bottom": 688
+      },
+      "hint": {
+        "x": 132,
+        "y": 563,
+        "w": 760,
+        "h": 77,
+        "right": 892,
+        "bottom": 640
+      },
+      "overlaps": {
+        "ann_demo": 0,
+        "ann_cam": 0,
+        "ann_rail": 0,
+        "ann_tools": 0,
+        "ann_hint": 0,
+        "demo_cam": 0,
+        "demo_rail": 0,
+        "demo_ann": 0,
+        "hint_tools": 0
+      },
+      "chips": 2,
+      "labels": 1
+    },
+    "front_860x640": {
+      "ann": {
+        "x": 472,
+        "y": 176,
+        "w": 300,
+        "h": 320,
+        "right": 772,
+        "bottom": 496
+      },
+      "demo": {
+        "x": 334,
+        "y": 58,
+        "w": 444,
+        "h": 97,
+        "right": 778,
+        "bottom": 155
+      },
+      "cam": {
+        "x": 14,
+        "y": 60,
+        "w": 307,
+        "h": 61,
+        "right": 321,
+        "bottom": 121
+      },
+      "rail": {
+        "x": 782,
+        "y": 171,
+        "w": 64,
+        "h": 298,
+        "right": 846,
+        "bottom": 469
+      },
+      "tools": {
+        "x": 190,
+        "y": 584,
+        "w": 479,
+        "h": 44,
+        "right": 670,
+        "bottom": 628
+      },
+      "hint": {
+        "x": 50,
+        "y": 503,
+        "w": 760,
+        "h": 77,
+        "right": 810,
+        "bottom": 580
+      },
+      "overlaps": {
+        "ann_demo": 0,
+        "ann_cam": 0,
+        "ann_rail": 0,
+        "ann_tools": 0,
+        "ann_hint": 0,
+        "demo_cam": 0,
+        "demo_rail": 0,
+        "demo_ann": 0,
+        "hint_tools": 0
+      },
+      "chips": 2,
+      "labels": 1
+    },
+    "paneObj_1280x760": {
+      "ann": {
+        "x": 602,
+        "y": 164,
+        "w": 330,
+        "h": 446,
+        "right": 932,
+        "bottom": 610
+      },
+      "annDisplay": "flex",
+      "demo": {
+        "x": 380,
+        "y": 58,
+        "w": 520,
+        "h": 97,
+        "right": 900,
+        "bottom": 155
+      },
+      "cam": {
+        "x": 14,
+        "y": 60,
+        "w": 307,
+        "h": 61,
+        "right": 321,
+        "bottom": 121
+      },
+      "toast": {
+        "x": 14,
+        "y": 168,
+        "w": 580,
+        "h": 35,
+        "right": 594,
+        "bottom": 203
+      },
+      "toastOn": true,
+      "rightScroll": 0,
+      "overlaps": {
+        "toast_ann": 0,
+        "toast_demo": 0,
+        "toast_cam": 0,
+        "ann_hint": 0,
+        "ann_tools": 0
+      },
+      "labels": 1,
+      "phens": 4
+    },
+    "paneObj_1024x700": {
+      "ann": {
+        "x": 382,
+        "y": 176,
+        "w": 300,
+        "h": 380,
+        "right": 682,
+        "bottom": 556
+      },
+      "annDisplay": "flex",
+      "demo": {
+        "x": 582,
+        "y": 58,
+        "w": 430,
+        "h": 97,
+        "right": 1012,
+        "bottom": 155
+      },
+      "cam": {
+        "x": 14,
+        "y": 60,
+        "w": 307,
+        "h": 61,
+        "right": 321,
+        "bottom": 121
+      },
+      "toast": {
+        "x": 14,
+        "y": 168,
+        "w": 360,
+        "h": 55,
+        "right": 374,
+        "bottom": 223
+      },
+      "toastOn": true,
+      "rightScroll": 0,
+      "overlaps": {
+        "toast_ann": 0,
+        "toast_demo": 0,
+        "toast_cam": 0,
+        "ann_hint": 0,
+        "ann_tools": 0
+      },
+      "labels": 1,
+      "phens": 4
+    },
+    "paneObj_860x640": {
+      "ann": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "annDisplay": "none",
+      "demo": {
+        "x": 334,
+        "y": 58,
+        "w": 444,
+        "h": 97,
+        "right": 778,
+        "bottom": 155
+      },
+      "cam": {
+        "x": 14,
+        "y": 60,
+        "w": 307,
+        "h": 61,
+        "right": 321,
+        "bottom": 121
+      },
+      "toast": {
+        "x": 14,
+        "y": 168,
+        "w": 832,
+        "h": 35,
+        "right": 846,
+        "bottom": 203
+      },
+      "toastOn": true,
+      "rightScroll": 0,
+      "overlaps": {
+        "toast_ann": 0,
+        "toast_demo": 0,
+        "toast_cam": 0,
+        "ann_hint": 0,
+        "ann_tools": 0
+      },
+      "labels": 1,
+      "phens": 4
+    },
+    "viewsDone": {
+      "done": true,
+      "views": {
+        "front": {
+          "ann": {
+            "x": 858,
+            "y": 164,
+            "w": 330,
+            "h": 446,
+            "right": 1188,
+            "bottom": 610
+          },
+          "demo": {
+            "x": 380,
+            "y": 58,
+            "w": 520,
+            "h": 97,
+            "right": 900,
+            "bottom": 155
+          },
+          "cam": {
+            "x": 14,
+            "y": 60,
+            "w": 307,
+            "h": 61,
+            "right": 321,
+            "bottom": 121
+          },
+          "rail": {
+            "x": 1202,
+            "y": 231,
+            "w": 64,
+            "h": 298,
+            "right": 1266,
+            "bottom": 529
+          },
+          "tools": {
+            "x": 400,
+            "y": 704,
+            "w": 479,
+            "h": 44,
+            "right": 880,
+            "bottom": 748
+          },
+          "hint": {
+            "x": 260,
+            "y": 623,
+            "w": 760,
+            "h": 77,
+            "right": 1020,
+            "bottom": 700
+          },
+          "labels": 1,
+          "phens": 4,
+          "overlaps": {
+            "ann_demo": 0,
+            "ann_hint": 0,
+            "ann_tools": 0,
+            "demo_cam": 0,
+            "demo_rail": 0
+          },
+          "obs": 0
+        },
+        "top": {
+          "ann": {
+            "x": 858,
+            "y": 164,
+            "w": 330,
+            "h": 446,
+            "right": 1188,
+            "bottom": 610
+          },
+          "demo": {
+            "x": 380,
+            "y": 58,
+            "w": 520,
+            "h": 97,
+            "right": 900,
+            "bottom": 155
+          },
+          "cam": {
+            "x": 14,
+            "y": 60,
+            "w": 307,
+            "h": 61,
+            "right": 321,
+            "bottom": 121
+          },
+          "rail": {
+            "x": 1202,
+            "y": 231,
+            "w": 64,
+            "h": 298,
+            "right": 1266,
+            "bottom": 529
+          },
+          "tools": {
+            "x": 400,
+            "y": 704,
+            "w": 479,
+            "h": 44,
+            "right": 880,
+            "bottom": 748
+          },
+          "hint": {
+            "x": 260,
+            "y": 623,
+            "w": 760,
+            "h": 77,
+            "right": 1020,
+            "bottom": 700
+          },
+          "labels": 1,
+          "phens": 4,
+          "overlaps": {
+            "ann_demo": 0,
+            "ann_hint": 0,
+            "ann_tools": 0,
+            "demo_cam": 0,
+            "demo_rail": 0
+          },
+          "obs": 0
+        },
+        "left": {
+          "ann": {
+            "x": 858,
+            "y": 164,
+            "w": 330,
+            "h": 446,
+            "right": 1188,
+            "bottom": 610
+          },
+          "demo": {
+            "x": 380,
+            "y": 58,
+            "w": 520,
+            "h": 97,
+            "right": 900,
+            "bottom": 155
+          },
+          "cam": {
+            "x": 14,
+            "y": 60,
+            "w": 307,
+            "h": 61,
+            "right": 321,
+            "bottom": 121
+          },
+          "rail": {
+            "x": 1202,
+            "y": 231,
+            "w": 64,
+            "h": 298,
+            "right": 1266,
+            "bottom": 529
+          },
+          "tools": {
+            "x": 400,
+            "y": 704,
+            "w": 479,
+            "h": 44,
+            "right": 880,
+            "bottom": 748
+          },
+          "hint": {
+            "x": 260,
+            "y": 623,
+            "w": 760,
+            "h": 77,
+            "right": 1020,
+            "bottom": 700
+          },
+          "labels": 1,
+          "phens": 4,
+          "overlaps": {
+            "ann_demo": 0,
+            "ann_hint": 0,
+            "ann_tools": 0,
+            "demo_cam": 0,
+            "demo_rail": 0
+          },
+          "obs": 0
+        },
+        "right": {
+          "ann": {
+            "x": 858,
+            "y": 164,
+            "w": 330,
+            "h": 446,
+            "right": 1188,
+            "bottom": 610
+          },
+          "demo": {
+            "x": 380,
+            "y": 58,
+            "w": 520,
+            "h": 97,
+            "right": 900,
+            "bottom": 155
+          },
+          "cam": {
+            "x": 14,
+            "y": 60,
+            "w": 307,
+            "h": 61,
+            "right": 321,
+            "bottom": 121
+          },
+          "rail": {
+            "x": 1202,
+            "y": 231,
+            "w": 64,
+            "h": 298,
+            "right": 1266,
+            "bottom": 529
+          },
+          "tools": {
+            "x": 400,
+            "y": 704,
+            "w": 479,
+            "h": 44,
+            "right": 880,
+            "bottom": 748
+          },
+          "hint": {
+            "x": 260,
+            "y": 623,
+            "w": 760,
+            "h": 77,
+            "right": 1020,
+            "bottom": 700
+          },
+          "labels": 1,
+          "phens": 4,
+          "overlaps": {
+            "ann_demo": 0,
+            "ann_hint": 0,
+            "ann_tools": 0,
+            "demo_cam": 0,
+            "demo_rail": 0
+          },
+          "obs": 0
+        }
+      }
+    }
+  },
+  "errors": [],
+  "fail": [],
+  "checksCount": 20
+}

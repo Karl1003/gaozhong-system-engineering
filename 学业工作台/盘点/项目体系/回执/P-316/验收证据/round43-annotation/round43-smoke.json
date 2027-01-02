@@ -1,5 +1,5 @@
 {
-  "time": "2027-01-02T12:05:24.335Z",
+  "time": "2027-01-02T12:41:08.708Z",
   "checks": {
     "页面启动并可进入全真实验室": {
       "pass": true,
@@ -13,9 +13,13 @@
       "pass": true,
       "detail": "{\"ann\":{\"available\":true,\"open\":true,\"visible\":false,\"tab\":\"step\",\"step\":1,\"total\":7,\"taskId\":\"chem-halogen-displacement\",\"has\":true,\"subject\":\"化学\"},\"card\":{\"hidden\":true,\"on\":false,\"display\":\"none\",\"alpha\":0.68,\"blur\":\"blur(11px) saturate(1.15)\",\"rect\":{\"x\":0,\"y\":0,\"w\":0,\"h\":0,\"right\":0,\"bottom\":0}},\"btn\":{\"text\":\"批注：开\",\"on\":true},\"demo\":null}"
     },
-    "点击标准流程演示：右侧出现半透明毛玻璃批注卡，位于视口内且不遮挡演示条/视角面板/工具轨/底部工具条": {
+    "点击标准流程演示：右侧出现半透明毛玻璃批注卡，位于视口内且不遮挡演示条/视角面板/工具轨/底部工具条，且不弹出普通 toast": {
       "pass": true,
-      "detail": "{\"card\":{\"hidden\":false,\"on\":true,\"display\":\"flex\",\"alpha\":0.68,\"blur\":\"blur(11px) saturate(1.15)\",\"rect\":{\"x\":858,\"y\":164,\"w\":330,\"h\":414,\"right\":1188,\"bottom\":578}},\"overlap\":{\"bar\":0,\"cam\":0,\"rail\":0,\"tools\":0,\"toast\":0},\"toastOn\":true,\"toastRect\":{\"x\":14,\"y\":168,\"w\":830,\"h\":55,\"right\":844,\"bottom\":223},\"annOn\":true}"
+      "detail": "{\"card\":{\"hidden\":false,\"on\":true,\"display\":\"flex\",\"alpha\":0.68,\"blur\":\"blur(11px) saturate(1.15)\",\"rect\":{\"x\":858,\"y\":164,\"w\":330,\"h\":414,\"right\":1188,\"bottom\":578}},\"overlap\":{\"bar\":0,\"cam\":0,\"rail\":0,\"tools\":0,\"toast\":0},\"toastOn\":false,\"toastRect\":{\"x\":14,\"y\":158,\"w\":830,\"h\":55,\"right\":844,\"bottom\":213},\"annOn\":true}"
+    },
+    "演示中触发警告提示（记录本守卫）：toast 显示在批注卡左侧且与批注卡/演示条/视角面板/右轨零重叠，演示不中断": {
+      "pass": true,
+      "detail": "{\"card\":0,\"bar\":0,\"cam\":0,\"rail\":0}"
     },
     "本步批注默认展示五类信息：注意 / 考点 / 术语 / 规范答题 / 计算，且与本步步骤文字对应": {
       "pass": true,
@@ -31,7 +35,7 @@
     },
     "切到“实验总览”：展示学科徽标、核心原理、高频考点、术语速查、计算与定量关系、规范答题表述": {
       "pass": true,
-      "detail": "{\"state\":{\"available\":true,\"open\":true,\"visible\":true,\"tab\":\"overview\",\"step\":2,\"total\":7,\"taskId\":\"chem-halogen-displacement\",\"has\":true,\"subject\":\"化学\"},\"keys\":[\"高频考点\",\"术语速查\",\"计算与定量关系\",\"规范答题表述\"],\"tabs\":[{\"tab\":\"step\",\"on\":false,\"text\":\"本步批注\"},{\"tab\":\"overview\",\"on\":true,\"text\":\"实验总览\"}],\"subj\":\"化学\",\"bodyLen\":770,\"overflow\":\"auto\",\"scrollH\":972,\"clientH\":472,\"bodySnippet\":\"化学Cl₂ 能从 KBr、KI 中置换 Br₂、I₂，Br₂ 能从 KI 中置换 I₂，说明氧化性 Cl₂>Br₂>I₂；CCl₄ 萃取使卤素单质在有机层显橙红或紫红色，便于观察。高频考点卤素单质氧化性顺序：Cl₂>Br₂>I₂；活泼性强的卤素单质能把较弱卤素从其盐溶液中置换出来。CCl₄ 萃取：卤素单质在 CCl₄ 中溶解度远大于水，且 CCl₄ 密度比水大、不溶于水，所以有色层在下层；Br₂ 的 CCl₄ 溶液呈橙红色，I₂ 呈紫红色。同主族元素从上到下氧化性逐渐减弱：F₂>Cl₂>Br₂>I₂；不能由卤素单质\"}"
+      "detail": "{\"state\":{\"available\":true,\"open\":true,\"visible\":true,\"tab\":\"overview\",\"step\":2,\"total\":7,\"taskId\":\"chem-halogen-displacement\",\"has\":true,\"subject\":\"化学\"},\"keys\":[\"高频考点\",\"术语速查\",\"计算与定量关系\",\"规范答题表述\"],\"tabs\":[{\"tab\":\"step\",\"on\":false,\"text\":\"本步批注\"},{\"tab\":\"overview\",\"on\":true,\"text\":\"实验总览\"}],\"subj\":\"化学\",\"bodyLen\":770,\"overflow\":\"auto\",\"scrollH\":972,\"clientH\":402,\"bodySnippet\":\"化学Cl₂ 能从 KBr、KI 中置换 Br₂、I₂，Br₂ 能从 KI 中置换 I₂，说明氧化性 Cl₂>Br₂>I₂；CCl₄ 萃取使卤素单质在有机层显橙红或紫红色，便于观察。高频考点卤素单质氧化性顺序：Cl₂>Br₂>I₂；活泼性强的卤素单质能把较弱卤素从其盐溶液中置换出来。CCl₄ 萃取：卤素单质在 CCl₄ 中溶解度远大于水，且 CCl₄ 密度比水大、不溶于水，所以有色层在下层；Br₂ 的 CCl₄ 溶液呈橙红色，I₂ 呈紫红色。同主族元素从上到下氧化性逐渐减弱：F₂>Cl₂>Br₂>I₂；不能由卤素单质\"}"
     },
     "可从总览切回“本步批注”，仍对应暂停时步骤": {
       "pass": true,
@@ -163,19 +167,37 @@
         "tools": 0,
         "toast": 0
       },
-      "toastOn": true,
+      "toastOn": false,
       "toastRect": {
         "x": 14,
-        "y": 168,
+        "y": 158,
         "w": 830,
         "h": 55,
         "right": 844,
-        "bottom": 223
+        "bottom": 213
       },
       "toastText": "向①号 KBr 溶液滴加 2 滴氯水并振荡：无色溶液变为橙黄色。Cl₂ 把 Br⁻ 氧化成 Br₂（Cl₂ + 2Br⁻ = 2Cl⁻ + Br₂），说明氧化性",
       "annOn": true,
       "bodyLen": 250,
       "bodySnippet": "1向①号 KBr 溶液滴加氯水，振荡后观察水层颜色注意氯水有刺激性和强氧化性，必须在通风柜中少量滴加；避免沾到皮肤，滴管不要混用。考点Cl₂ 将 Br⁻ 氧化为 Br₂，水层呈橙黄色；说明氧化性 Cl₂>Br₂，氯水少量即可，过量颜色更深。术语氯水、置换反应、橙黄色、Br₂、氧化性比较。规范答题现象：向 KBr 溶液中滴加氯水，溶液变为橙黄色；结论：Cl₂ 把 Br⁻ 氧化为 Br₂，氧化性 Cl₂>Br₂。计算Cl₂+2Br⁻=2Cl⁻+Br₂；1 mol Cl₂ 可氧化 2 mol Br⁻。"
+    },
+    "demoWarnToast": {
+      "toastOn": true,
+      "text": "演示中的结论不会写入你的实验记录本；退出演示后再亲自完成并记录。",
+      "overlap": {
+        "card": 0,
+        "bar": 0,
+        "cam": 0,
+        "rail": 0
+      },
+      "toastRect": {
+        "x": 14,
+        "y": 168,
+        "w": 830,
+        "h": 35,
+        "right": 844,
+        "bottom": 203
+      }
     },
     "stepSwitch": {
       "from": {
@@ -224,7 +246,7 @@
       "bodyLen": 770,
       "overflow": "auto",
       "scrollH": 972,
-      "clientH": 472,
+      "clientH": 402,
       "bodySnippet": "化学Cl₂ 能从 KBr、KI 中置换 Br₂、I₂，Br₂ 能从 KI 中置换 I₂，说明氧化性 Cl₂>Br₂>I₂；CCl₄ 萃取使卤素单质在有机层显橙红或紫红色，便于观察。高频考点卤素单质氧化性顺序：Cl₂>Br₂>I₂；活泼性强的卤素单质能把较弱卤素从其盐溶液中置换出来。CCl₄ 萃取：卤素单质在 CCl₄ 中溶解度远大于水，且 CCl₄ 密度比水大、不溶于水，所以有色层在下层；Br₂ 的 CCl₄ 溶液呈橙红色，I₂ 呈紫红色。同主族元素从上到下氧化性逐渐减弱：F₂>Cl₂>Br₂>I₂；不能由卤素单质"
     },
     "bio": {
@@ -276,8 +298,8 @@
   "fail": [],
   "pass": true,
   "summary": {
-    "checks": 14,
-    "total": 14,
+    "checks": 15,
+    "total": 15,
     "jsErrors": 0
   }
 }
